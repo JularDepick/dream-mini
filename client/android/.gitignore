@@ -1,0 +1,8 @@
+# 本模块树内的构建产物与本机配置(根 .gitignore 已覆盖同类规则, 此处保留以便模块自描述)
+/build/
+.gradle/
+.cxx/
+local.properties
+*.iml
+captures/
+.externalNativeBuild/

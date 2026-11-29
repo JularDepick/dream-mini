@@ -1,0 +1,53 @@
+[versions]
+agp = "8.13.2"
+compileSdk = "29"
+minSdk = "29"
+targetSdk = "29"
+buildTools = "36.1.0"
+ndk = "30.0.16248370"
+cmake = "3.31.6"
+
+# 官方构件清单的版本: 与客户端 dex 逐类比对后确定的版本, 不是随手取最新.
+androidSupport = "27.1.1"
+archLifecycle = "1.1.0"
+archCore = "1.1.0"
+qqOpenSdk = "1.0.0"
+wechatSdk = "6.6.4"
+jdom2 = "2.0.6"
+# 扫码用 zxing core: 纯 Java, Apache-2.0, 提供 com.google.zxing 解码器与 client.result 解析器.
+zxingCore = "3.5.4"
+# SO 加载与解压: com.getkeepsafe.relinker, Apache-2.0, 供 GameBaseActivity 手动装载 libengine.so.
+relinker = "1.4.5"
+# FTP 客户端: Apache Commons Net, Apache-2.0, 供 org.appplay.lib.FTPUtils 使用.
+commonsNet = "3.13.0"
+# support 体系 multidex: app 的 MainApplication 调 MultiDex.install, 与 support 27.1.1 同期.
+supportMultidex = "1.0.3"
+
+[libraries]
+android-support-fragment      = { module = "com.android.support:support-fragment",      version.ref = "androidSupport" }
+android-support-compat        = { module = "com.android.support:support-compat",        version.ref = "androidSupport" }
+android-support-core-ui       = { module = "com.android.support:support-core-ui",       version.ref = "androidSupport" }
+android-support-core-utils    = { module = "com.android.support:support-core-utils",    version.ref = "androidSupport" }
+android-support-media-compat  = { module = "com.android.support:support-media-compat",  version.ref = "androidSupport" }
+android-support-annotations   = { module = "com.android.support:support-annotations",   version.ref = "androidSupport" }
+
+arch-lifecycle-runtime        = { module = "android.arch.lifecycle:runtime",            version.ref = "archLifecycle" }
+arch-lifecycle-common         = { module = "android.arch.lifecycle:common",             version.ref = "archLifecycle" }
+arch-lifecycle-viewmodel      = { module = "android.arch.lifecycle:viewmodel",          version.ref = "archLifecycle" }
+arch-lifecycle-livedata-core  = { module = "android.arch.lifecycle:livedata-core",      version.ref = "archLifecycle" }
+arch-core-common              = { module = "android.arch.core:common",                  version.ref = "archCore" }
+arch-core-runtime             = { module = "android.arch.core:runtime",                 version.ref = "archCore" }
+
+tencent-qqopensdk             = { module = "com.tencent.tauth:qqopensdk",               version.ref = "qqOpenSdk" }
+tencent-wechat-sdk            = { module = "com.tencent.mm.opensdk:wechat-sdk-android", version.ref = "wechatSdk" }
+jdom2                         = { module = "org.jdom:jdom2",                            version.ref = "jdom2" }
+zxing-core                    = { module = "com.google.zxing:core",                       version.ref = "zxingCore" }
+relinker                      = { module = "com.getkeepsafe.relinker:relinker",           version.ref = "relinker" }
+commons-net                   = { module = "commons-net:commons-net",                      version.ref = "commonsNet" }
+# exifinterface 必须与其余 support 构件同版本, 故复用 androidSupport = 27.1.1.
+android-support-exifinterface = { module = "com.android.support:exifinterface",             version.ref = "androidSupport" }
+android-support-multidex      = { module = "com.android.support:multidex",                  version.ref = "supportMultidex" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }

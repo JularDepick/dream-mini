@@ -1,0 +1,11 @@
+SmartCropper
+Copyright 2017 pqpo
+
+This product includes software developed by pqpo
+(https://github.com/pqpo/SmartCropper), licensed under the Apache License,
+Version 2.0.
+
+The upstream repository does not ship a LICENSE or NOTICE file. The license
+statement above is copied verbatim from the "License" section of its README.md.
+The inlined sources are the native part of the smartcropperlib module at commit
+5dd82186b54a3b25a2acd2e0a73c777b982a4f08.
