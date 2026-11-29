@@ -1,0 +1,30 @@
+{
+  "name": "dream-mini-api-server",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.11.2",
+  "description": "MiniWorld 0.53.0 服务端 API 复现实现",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test --experimental-test-isolation=none \"src/test/*.test.js\" \"src/test/channels/*.test.js\"",
+    "test:channels": "node --test --experimental-test-isolation=none \"src/test/channels/*.test.js\"",
+    "test:inprocess": "node src/test/run.js",
+    "check": "node src/scripts/check-syntax.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "embedded-postgres": "^19.0.0-beta.20",
+    "fastify": "^5.0.0",
+    "pg": "^8.23.1",
+    "ws": "^8.18.0"
+  },
+  "optionalDependencies": {
+    "@embedded-postgres/windows-x64": "^19.0.0-beta.20"
+  }
+}

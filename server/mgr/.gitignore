@@ -1,0 +1,24 @@
+# 依赖
+node_modules/
+
+# Next.js 构建产物与缓存
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+.turbo/
+
+# 构建期生成的配置快照
+src/lib/build-config.generated.ts
+
+# 环境变量实例(示例文件 .env.example 需要入库)
+.env
+.env.local
+.env.*.local
+
+# 日志与临时文件
+*.log
+npm-debug.log*
+temp/

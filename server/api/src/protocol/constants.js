@@ -1,0 +1,119 @@
+/**
+ * 会话层协议常量
+ * Copyright (c) 2026 JularDepick
+ *
+ * 取值来源: src/protos/decoded/proto_tconn.meta.xml 的 PDU_CMD 与 PDU_STOP_REASON 宏组,
+ * 认证类型取自 proto_comm.meta.xml 的 AUTH 宏组.
+ */
+
+export const PDU_CMD = Object.freeze({
+  NONE: 0,
+  CHGSKEY: 1,
+  QUEINFO: 2,
+  AUTH: 3,
+  IDENT: 4,
+  PLAIN: 5,
+  RELAY: 6,
+  STOP: 7,
+  SYN: 8,
+  SYNACK: 9
+});
+
+export const PDU_CMD_NAME = Object.freeze({
+  0: 'PDU_CMD_NONE',
+  1: 'PDU_CMD_CHGSKEY',
+  2: 'PDU_CMD_QUEINFO',
+  3: 'PDU_CMD_AUTH',
+  4: 'PDU_CMD_IDENT',
+  5: 'PDU_CMD_PLAIN',
+  6: 'PDU_CMD_RELAY',
+  7: 'PDU_CMD_STOP',
+  8: 'PDU_CMD_SYN',
+  9: 'PDU_CMD_SYNACK'
+});
+
+export const PDU_STOP_REASON = Object.freeze({
+  NONE: 0,
+  CONNECTION_REFUSED: 1,
+  CONNECTION_SAMEACC_QUE: 2
+});
+
+export const AUTH_TYPE = Object.freeze({
+  NONE: 0,
+  JC: 1
+});
+
+/**
+ * PDUExtChgSkey.Type 的取值表未见文档, 默认 0 只作占位
+ */
+export const SESSION_KEY_TYPE_DEFAULT = 0;
+
+/**
+ * 房间服结果码, 来源 src/protos/room.proto 的 ePBRoomResCode 与 ePBJoinRoomResCode,
+ * 以及 proto_room.meta.xml 的 CSRoomAuthResCode 宏组
+ */
+export const ROOM_RESULT = Object.freeze({
+  SUCCESS: 1,
+  SUCCESS_LIMIT: 2,
+  NEARBY_SUCCESS: 3,
+  FAILED: 10,
+  ERROR_UNKNOWN: 250
+});
+
+export const JOIN_ROOM_RESULT = Object.freeze({
+  SUCCESS: 0,
+  FULL: 1,
+  WRONG_PASSWD: 2,
+  NOT_EXISTS: 3
+});
+
+export const ROOM_AUTH_RESULT = Object.freeze({
+  SUCCESS: 1,
+  SUCCESS_LIMIT: 2,
+  FAILED: 10,
+  BANNED: 11
+});
+
+/**
+ * 房间服命令号, 来源 proto_room.meta.xml 的 CSRoomCmd 宏组;
+ * 与 src/protos/room.proto 的 ePBRoomCmd 取值一致, 用于 PDU PLAIN 内的房间通道
+ */
+export const ROOM_CMD = Object.freeze({
+  LOGIN_ROOM_SERVER_REQ: 1,
+  LOGIN_ROOM_SERVER_RES: 2,
+  CREATE_ROOM_REQ: 11,
+  CREATE_ROOM_RES: 12,
+  UPDATE_ROOM_INFO_REQ: 31,
+  UPDATE_ROOM_INFO_RES: 32,
+  ROOM_HEARTBEAT_REQ: 33,
+  ROOM_HEARTBEAT_RES: 34,
+  GET_ROOMS_INFO_REQ: 101,
+  GET_ROOMS_INFO_RES: 102,
+  GET_ROOMS_INFO_BY_USERS_REQ: 103,
+  GET_ROOMS_INFO_BY_USERS_RES: 104,
+  GET_ROOMS_INFO_BY_IS_PASSWORD_REQ: 105,
+  GET_ROOMS_INFO_BY_IS_PASSWORD_RES: 106,
+  GET_ROOMS_INFO_BY_STRING_REQ: 107,
+  GET_ROOMS_INFO_BY_STRING_RES: 108,
+  GET_ROOMS_INFO_BY_GAME_TYPE_REQ: 109,
+  GET_ROOMS_INFO_BY_GAME_TYPE_RES: 110,
+  GET_ROOMS_INFO_BY_GPS_REQ: 111,
+  GET_ROOMS_INFO_BY_GPS_RES: 112,
+  GET_ROOMS_INFO_BY_MAX_PLAYER_REQ: 113,
+  GET_ROOMS_INFO_BY_MAX_PLAYER_RES: 114,
+  GET_ROOMS_INFO_BY_ISP_REQ: 115,
+  GET_ROOMS_INFO_BY_ISP_RES: 116,
+  GET_ROOMS_INFO_BY_GAME_LABEL_REQ: 117,
+  GET_ROOMS_INFO_BY_GAME_LABEL_RES: 118,
+  DELETE_ROOM_REQ: 201,
+  DELETE_ROOM_RES: 202,
+  JOIN_ROOM_NOTIFICATION: 211,
+  LEAVE_ROOM_NOTIFICATION: 213,
+  JOIN_ROOM_REQ: 214,
+  JOIN_ROOM_RES: 215,
+  UPDATE_ROOM_OWORLD_PIC_REQ: 216,
+  UPDATE_ROOM_OWORLD_PIC_RES: 217,
+  SELECT_ROOM_OWORLD_PIC_REQ: 218,
+  SELECT_ROOM_OWORLD_PIC_RES: 219,
+  MAX_ROOM_SERVER_CMD: 255
+});

@@ -1,0 +1,25 @@
+/*
+ * 二次确认按钮样式
+ * Copyright (c) 2026 JularDepick
+ */
+
+.armed {
+  color: #fff;
+  background: var(--danger);
+  border-color: var(--danger);
+  animation: armed-pulse 0.9s ease-in-out infinite alternate;
+}
+
+.armed:hover {
+  background: #b42318;
+  border-color: #b42318;
+}
+
+@keyframes armed-pulse {
+  from {
+    box-shadow: 0 0 0 0 rgba(217, 45, 32, 0.3);
+  }
+  to {
+    box-shadow: 0 0 0 5px rgba(217, 45, 32, 0);
+  }
+}

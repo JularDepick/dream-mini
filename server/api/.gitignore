@@ -1,0 +1,6 @@
+# 服务端包内忽略项
+node_modules/
+.npm-cache/
+.env
+var/
+*.log

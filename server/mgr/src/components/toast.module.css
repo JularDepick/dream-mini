@@ -1,0 +1,69 @@
+/*
+ * 飘窗提示样式
+ * Copyright (c) 2026 JularDepick
+ */
+
+.viewport {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--muted);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(16, 24, 40, 0.12);
+  font-size: 13px;
+  animation: toast-in 0.18s ease-out;
+}
+
+.toast[data-kind='success'] {
+  border-left-color: var(--ok);
+}
+
+.toast[data-kind='error'] {
+  border-left-color: var(--danger);
+}
+
+.text {
+  flex: 1;
+  word-break: break-word;
+}
+
+.close {
+  padding: 0 2px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--ink);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
