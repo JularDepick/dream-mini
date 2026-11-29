@@ -1,0 +1,832 @@
+{
+  "checkTask": [
+    {
+      "taskName": "Mobgi",
+      "adType": [
+        "splash",
+        "video",
+        "nativead",
+        "fixednativead",
+        "expressnativead",
+        "banner",
+        "nativead",
+        "interstitial"
+      ],
+      "checkConfig": {
+        "classCheck": [
+          "com.mobgi.platform.splash.MobgiSplash",
+          "com.mobgi.platform.video.MobgiVideo",
+          "com.mobgi.platform.nativead.MobgiNative",
+          "com.mobgi.platform.videonative.Mobgi_YSVideo",
+          "com.mobgi.platform.videonative.VideoNativeActivity",
+          "com.mobgi.platform.interstitial.MobgiInterstitial",
+          "com.mobgi.platform.interstitial.Mobgi_YSInterstitial",
+          "com.mobgi.platform.interstitialnative.InterstitialNativeActivity"
+        ],
+        "manifestCheck": [
+          "com.mobgi.adutil.download.ApkDownloadService",
+          "com.mobgi.adx.AdxVideoActivity",
+          "com.mobgi.adx.AdxInterstitialActivity",
+          "com.mobgi.platform.videonative.VideoNativeActivity",
+          "com.mobgi.platform.interstitialnative.InterstitialNativeActivity",
+          "com.mobgi.adx.api.DelegateActivity",
+          "com.mobgi.AdFileProvider"
+        ],
+        "metaDataCheck": [],
+        "assetsCheck": [
+          "IdreamskyLogo.png",
+          "adx_ad_logo.png",
+          "adx_close.png",
+          "adx_close_end.png",
+          "adx_download_button.png",
+          "adx_exit_button_down_minimal.png",
+          "adx_mute_off.png",
+          "adx_mute_on.png",
+          "adx_replay_button_down_minimal.png"
+        ],
+        "resourceCheck": []
+      }
+    },
+    {
+      "taskName": "Baidu-v5.8",
+      "adType": [
+        "splash",
+        "interstitial",
+        "video",
+        "banner"
+      ],
+      "checkConfig": {
+        "classCheck": [
+          "com.baidu.mobads.AdView",
+          "com.baidu.mobads.InterstitialAd",
+          "com.baidu.mobads.SplashAd",
+          "com.baidu.mobads.rewardvideo.RewardVideoAd"
+        ],
+        "manifestCheck": [
+          "com.baidu.mobads.openad.FileProvider",
+          "com.baidu.mobads.AppActivity",
+          "com.baidu.mobads.production.rewardvideo.MobRewardVideoActivity"
+        ],
+        "metaDataCheck": [],
+        "assetsCheck": [
+          "bdxadsdk.jar"
+        ],
+        "resourceCheck": [
+          {
+            "resourceName": "bd_provider_paths",
+            "type": "xml"
+          }
+        ]
+      }
+    },
+    {
+      "taskName": "GDT-v4.110.980",
+      "adType": [
+        "video",
+        "splash",
+        "nativead",
+        "interstitial",
+        "fixednativead",
+        "expressnativead",
+        "banner"
+      ],
+      "checkConfig": {
+        "classCheck": [
+          "com.qq.e.ads.interstitial.InterstitialAD",
+          "com.qq.e.ads.interstitial2.UnifiedInterstitialAD",
+          "com.qq.e.ads.rewardvideo.RewardVideoAD",
+          "com.qq.e.ads.nativ.NativeUnifiedAD",
+          "com.qq.e.ads.nativ.NativeExpressAD",
+          "com.qq.e.ads.nativ.NativeAD",
+          "com.qq.e.ads.banner2.UnifiedBannerView"
+        ],
+        "manifestCheck": [
+          "com.qq.e.ads.ADActivity",
+          "com.qq.e.comm.DownloadService",
+          "com.qq.e.ads.PortraitADActivity",
+          "com.qq.e.ads.LandscapeADActivity"
+        ],
+        "metaDataCheck": [],
+        "assetsCheck": [
+          "gdt_plugin/gdtadv2.jar"
+        ],
+        "resourceCheck": [
+          {
+            "resourceName": "gdt_ic_browse",
+            "type": "drawable"
+          },
+          {
+            "resourceName": "gdt_ic_pause",
+            "type": "drawable"
+          },
+          {
+            "resourceName": "gdt_file_path",
+            "type": "xml"
+          }
+        ]
+      }
+    },
+    {
+      "taskName": "Mintegral-v10.1.8",
+      "adType": [
+        "video",
+        "feedad",
+        "interstitial"
+      ],
+      "checkConfig": {
+        "classCheck": [
+          "com.mintegral.msdk.MIntegralSDK",
+          "com.mintegral.msdk.out.MIntegralSDKFactory",
+          "com.mintegral.msdk.out.MTGRewardVideoHandler",
+          "com.mintegral.msdk.out.RewardVideoListener",
+          "com.mintegral.msdk.out.MTGInterstitialHandler",
+          "com.mintegral.msdk.out.InterstitialListener",
+          "com.mintegral.msdk.interstitialvideo.out.MTGInterstitialVideoHandler"
+        ],
+        "manifestCheck": [
+          "com.mintegral.msdk.activity.MTGCommonActivity",
+          "com.mintegral.msdk.shell.MTGService"
+        ],
+        "metaDataCheck": [],
+        "assetsCheck": [],
+        "resourceCheck": [
+          {
+            "resourceName": "mintegral_reward_end_shape_oval",
+            "type": "drawable"
+          },
+          {
+            "resourceName": "mintegral_cm_backward",
+            "type": "drawable"
+          },
+          {
+            "resourceName": "loading_alert",
+            "type": "layout"
+          },
+          {
+            "resourceName": "mintegral_playercommon_player_view",
+            "type": "layout"
+          },
+          {
+            "resourceName": "mintegral_reward_activity_video_templete",
+            "type": "layout"
+          },
+          {
+            "resourceName": "mintegral_video_common_full_star",
+            "type": "drawable"
+          },
+          {
+            "resourceName": "mintegral_interstitial_over",
+            "type": "drawable"
+          },
+          {
+            "resourceName": "mintegral_interstitial_activity",
+            "type": "layout"
+          },
+          {
+            "resourceName": "loading_alert",
+            "type": "layout"
+          }
+        ]
+      }
+    },
+    {
+      "taskName": "OneWay-v2.4.0",
+      "adType": [
+        "video",
+        "interstitial"
+      ],
+      "checkConfig": {
+        "classCheck": [
+          "mobi.oneway.export.Ad.OnewaySdk",
+          "mobi.oneway.export.Ad.OWRewardedAd",
+          "mobi.oneway.export.Ad.OWInterstitialAd",
+          "mobi.oneway.common.OwGdtFileProvider",
+          "com.didi.virtualapk.PluginManager",
+          "com.liulishuo.okdownload.OkDownload",
+          "com.liulishuo.okdownload.core.connection.DownloadOkHttp3Connection",
+          "com.liulishuo.okdownload.core.breakpoint.BreakpointSQLiteHelper",
+          "okhttp3.OkHttpClient",
+          "okio.Okio"
+        ],
+        "manifestCheck": [
+          "mobi.oneway.export.AdShowActivity",
+          "com.didi.virtualapk.delegate.StubActivity",
+          "com.didi.virtualapk.core.A$1",
+          "com.didi.virtualapk.core.A$2",
+          "com.didi.virtualapk.core.B$1",
+          "com.didi.virtualapk.core.B$8",
+          "com.didi.virtualapk.core.C$1",
+          "com.didi.virtualapk.core.C$8",
+          "com.didi.virtualapk.core.D$1",
+          "com.didi.virtualapk.core.D$8",
+          "com.didi.virtualapk.delegate.LocalService",
+          "com.didi.virtualapk.delegate.RemoteService",
+          "com.didi.virtualapk.delegate.RemoteContentProvider",
+          "mobi.oneway.export.OWProvider"
+        ],
+        "metaDataCheck": [],
+        "assetsCheck": [
+          "plugin/OnewaySdk.jar"
+        ],
+        "resourceCheck": [
+          {
+            "resourceName": "ow_file_paths",
+            "type": "xml"
+          }
+        ]
+      }
+    },
+    {
+      "taskName": "TouTiao-v2.7.5.4",
+      "adType": [
+        "interstitial",
+        "splash",
+        "video",
+        "nativead",
+        "banner",
+        "feedad",
+        "fixednativead",
+        "expressnativead"
+      ],
+      "checkConfig": {
+        "classCheck": [
+          "com.bytedance.sdk.openadsdk.TTAdManager",
+          "com.bytedance.sdk.openadsdk.TTNativeExpressAd",
+          "pl.droidsonroids.gif.GifImageView"
+        ],
+        "manifestCheck": [
+          "com.bytedance.sdk.openadsdk.TTFileProvider",
+          "com.bytedance.sdk.openadsdk.multipro.TTMultiProvider",
+          "com.bytedance.sdk.openadsdk.activity.TTLandingPageActivity",
+          "com.bytedance.sdk.openadsdk.activity.TTVideoLandingPageActivity",
+          "com.bytedance.sdk.openadsdk.activity.TTRewardVideoActivity",
+          "com.bytedance.sdk.openadsdk.activity.TTFullScreenVideoActivity",
+          "com.bytedance.sdk.openadsdk.activity.TTDelegateActivity",
+          "com.bytedance.sdk.openadsdk.multipro.aidl.BinderPoolService",
+          "com.ss.android.socialbase.downloader.notification.DownloadNotificationService",
+          "com.ss.android.socialbase.downloader.downloader.DownloadService",
+          "com.ss.android.socialbase.downloader.downloader.IndependentProcessDownloadService",
+          "com.ss.android.socialbase.downloader.impls.DownloadHandleService",
+          "com.ss.android.socialbase.appdownloader.DownloadHandlerService",
+          "com.ss.android.socialbase.appdownloader.view.DownloadSizeLimitActivity",
+          "com.ss.android.socialbase.appdownloader.view.DownloadTaskDeleteActivity",
+          "com.ss.android.downloadlib.activity.TTDelegateActivity",
+          "com.ss.android.downloadlib.core.download.DownloadReceiver"
+        ],
+        "metaDataCheck": [],
+        "assetsCheck": [],
+        "resourceCheck": [
+          {
+            "resourceName": "appdownloader_action_bg",
+            "type": "drawable"
+          },
+          {
+            "resourceName": "tt_detail_video_btn_bg",
+            "type": "drawable"
+          },
+          {
+            "resourceName": "tt_video_traffic_continue_play_bg",
+            "type": "drawable"
+          },
+          {
+            "resourceName": "appdownloader_notification_layout",
+            "type": "layout"
+          },
+          {
+            "resourceName": "tt_activity_rewardvideo",
+            "type": "layout"
+          },
+          {
+            "resourceName": "tt_video_traffic_tips_layout",
+            "type": "layout"
+          },
+          {
+            "resourceName": "tt_provider_paths",
+            "type": "xml"
+          },
+          {
+            "resourceName": "appdownloader_detail_download_blue",
+            "type": "color"
+          },
+          {
+            "resourceName": "appdownloader_button_cancel_download",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "taskName": "Uniplay-v6.1.6",
+      "adType": [
+        "interstitial",
+        "video"
+      ],
+      "checkConfig": {
+        "classCheck": [
+          "com.uniplay.adsdk.VideoAd",
+          "com.uniplay.adsdk.AdManager",
+          "com.uniplay.adsdk.InterstitialAd",
+          "com.joomob.builder.FeedSlot",
+          "com.joomob.widget.MonitorView"
+        ],
+        "manifestCheck": [
+          "com.uniplay.adsdk.AdActivity",
+          "com.uniplay.adsdk.NetworkChangeActivity",
+          "com.uniplay.adsdk.InterstitialAdActivity",
+          "com.joomob.activity.AdVideoActivity",
+          "com.uniplay.adsdk.DownloadService",
+          "com.uniplay.adsdk.UniPlayFileProvider"
+        ],
+        "metaDataCheck": [],
+        "assetsCheck": [
+          "uniplayad_close.png",
+          "uniplayad_logo.png",
+          "uniplayad_sound.png"
+        ],
+        "resourceCheck": [
+          {
+            "resourceName": "uniplay_file_path",
+            "type": "xml"
+          }
+        ]
+      }
+    },
+    {
+      "taskName": "Sigmob-v2.12.1",
+      "adType": [
+        "splash",
+        "video",
+        "interstitial"
+      ],
+      "checkConfig": {
+        "classCheck": [
+          "com.sigmob.sdk.SigmobFileProvider",
+          "com.sigmob.windad.WindAds",
+          "com.sigmob.windad.Splash.WindSplashAD",
+          "com.sigmob.windad.rewardedVideo.WindRewardedVideoAd"
+        ],
+        "manifestCheck": [
+          "com.sigmob.sdk.SigmobFileProvider",
+          "com.sigmob.sdk.base.common.AdActivity"
+        ],
+        "metaDataCheck": [],
+        "assetsCheck": [],
+        "resourceCheck": [
+          {
+            "resourceName": "sigmob_provider_paths",
+            "type": "xml"
+          }
+        ]
+      }
+    },
+    {
+      "taskName": "Tuia-v2.0.1.0",
+      "adType": [
+        "video"
+      ],
+      "checkConfig": {
+        "classCheck": [
+          "com.qs.magic.sdk.view.MagicVideoView"
+        ],
+        "manifestCheck": [
+          "com.qs.magic.sdk.activity.BrowserActivity",
+          "com.qs.magic.sdk.util.UpdateFileProvider"
+        ],
+        "metaDataCheck": [],
+        "assetsCheck": [],
+        "resourceCheck": [
+          {
+            "resourceName": "magic_update_cache_path",
+            "type": "xml"
+          }
+        ]
+      }
+    },
+
+
+    {
+      "taskName": "AdColony-v3.3.10",
+      "adType": [
+        "video",
+        "interstitial"
+      ],
+      "checkConfig": {
+        "classCheck": [
+          "com.adcolony.sdk.AdColony"
+        ],
+        "manifestCheck": [
+          "com.adcolony.sdk.AdColonyInterstitialActivity"
+        ],
+        "metaDataCheck": [],
+        "assetsCheck": [],
+        "resourceCheck": []
+      }
+    },
+    {
+      "taskName": "AdMob-v17.1.3",
+      "adType": [
+        "banner",
+        "video",
+        "interstitial"
+      ],
+      "checkConfig": {
+        "classCheck": [
+          "com.google.android.gms.ads.MobileAds",
+          "com.google.android.gms.ads.InterstitialAd",
+          "com.google.android.gms.ads.reward.RewardedVideoAd",
+          "com.google.android.gms.common.AccountPicker",
+          "com.google.android.gms.common.api.GoogleApi",
+          "com.google.android.gms.tasks.Task"
+        ],
+        "manifestCheck": [
+          "com.google.android.gms.ads.AdActivity"
+        ],
+        "metaDataCheck": [
+          "com.google.android.gms.ads.APPLICATION_ID",
+          "com.google.android.gms.version"
+        ],
+        "assetsCheck": [],
+        "resourceCheck": []
+      }
+    },
+    {
+      "taskName": "AdView-v3.8.7",
+      "adType": [
+        "banner",
+        "interstitial",
+        "video"
+      ],
+      "checkConfig": {
+        "classCheck": [
+          "com.kuaiyou.loader.AdViewSpreadManager",
+          "com.kuaiyou.loader.AdViewInstlManager",
+          "com.kuaiyou.loader.AdViewVideoManager"
+        ],
+        "manifestCheck": [
+          "com.kyview.AdActivity",
+          "com.kyview.AdViewVideoActivity",
+          "com.kyview.DownloadService",
+          "com.kyview.AdViewLandingPage"
+        ],
+        "metaDataCheck": [],
+        "assetsCheck": [],
+        "resourceCheck": []
+      }
+    },
+    {
+      "taskName": "AppLovin-v9.7.1",
+      "adType": [
+        "banner",
+        "video",
+        "interstitial"
+      ],
+      "checkConfig": {
+        "classCheck": [
+          "com.applovin.sdk.AppLovinSdk",
+          "com.applovin.adview.AppLovinAdView",
+          "com.applovin.sdk.AppLovinAd",
+          "com.applovin.sdk.AppLovinSdk"
+        ],
+        "manifestCheck": [
+          "com.applovin.adview.AppLovinInterstitialActivity"
+        ],
+        "metaDataCheck": [
+          "applovin.sdk.key"
+        ],
+        "assetsCheck": [],
+        "resourceCheck": []
+      }
+    },
+    {
+      "taskName": "Facebook-v5.3.1",
+      "adType": [
+        "banner",
+        "interstitial",
+        "video"
+      ],
+      "checkConfig": {
+        "classCheck": [
+          "com.facebook.ads.RewardedVideoAd",
+          "com.facebook.ads.InterstitialAd",
+          "com.facebook.ads.AdView"
+        ],
+        "manifestCheck": [
+          "com.facebook.ads.AudienceNetworkActivity",
+          "com.facebook.ads.internal.ipc.RemoteANActivity",
+          "com.facebook.ads.internal.ipc.AdsProcessPriorityService",
+          "com.facebook.ads.internal.ipc.AdsMessengerService"
+        ],
+        "metaDataCheck": [],
+        "assetsCheck": [],
+        "resourceCheck": []
+      }
+    },
+    {
+      "taskName": "Inmobi-v8.1.1",
+      "adType": [
+        "banner",
+        "interstitial",
+        "video"
+      ],
+      "checkConfig": {
+        "classCheck": [
+          "com.inmobi.ads.InMobiBanner",
+          "com.inmobi.ads.InMobiInterstitial",
+          "android.support.v7.widget.RecyclerView",
+          "com.squareup.picasso.Picasso"
+        ],
+        "manifestCheck": [
+          "com.inmobi.ads.rendering.InMobiAdActivity"
+        ],
+        "metaDataCheck": [],
+        "assetsCheck": [],
+        "resourceCheck": []
+      }
+    },
+    {
+      "taskName": "Unity-v3.0.1",
+      "adType": [
+        "video",
+        "interstitial"
+      ],
+      "checkConfig": {
+        "classCheck": [
+          "com.unity3d.services.monetization.UnityMonetization"
+        ],
+        "manifestCheck": [
+          "com.unity3d.services.ads.adunit.AdUnitActivity",
+          "com.unity3d.services.ads.adunit.AdUnitTransparentSoftwareActivity",
+          "com.unity3d.services.ads.adunit.AdUnitSoftwareActivity",
+          "com.unity3d.services.ads.adunit.AdUnitTransparentActivity"
+        ],
+        "metaDataCheck": [],
+        "assetsCheck": [],
+        "resourceCheck": []
+      }
+    },
+    {
+      "taskName": "Vungle-v6.3.24",
+      "adType": [
+        "video"
+      ],
+      "checkConfig": {
+        "classCheck": [
+          "com.vungle.warren.AdConfig",
+          "com.vungle.warren.InitCallback",
+          "com.vungle.warren.Vungle",
+          "com.moat.analytics.mobile.vng.WebAdTracker",
+          "retrofit2.converter.gson.GsonConverterFactory",
+          "com.tonyodev.fetch.Fetch",
+          "com.google.gson.Gson",
+          "okhttp3.logging.HttpLoggingInterceptor",
+          "okhttp3.OkHttpClient",
+          "okio.Okio",
+          "retrofit2.Retrofit"
+        ],
+        "manifestCheck": [
+          "com.vungle.warren.ui.VungleActivity",
+          "com.vungle.warren.ui.VungleFlexViewActivity"
+        ],
+        "metaDataCheck": [],
+        "assetsCheck": [],
+        "resourceCheck": []
+      }
+    },
+
+
+    {
+      "taskName": "UC-v2.6.43",
+      "adType": [
+        "interstitial",
+        "video"
+      ],
+      "checkConfig": {
+        "classCheck": [
+          "cn.sirius.nga.NGASDK",
+          "cn.sirius.nga.properties.NGAInsertController",
+          "cn.sirius.nga.properties.NGAVideoController",
+          "com.androidquery.AQuery",
+          "com.qq.e.ads.rewardvideo.RewardVideoAD",
+          "com.qq.e.comm.DownloadService",
+          "com.alphab.Alphab",
+          "com.mintegral.msdk.MIntegralSDK",
+          "com.joomob.notchtools.NotchTools",
+          "com.bytedance.sdk.openadsdk.TTAdManager"
+        ],
+        "manifestCheck": [
+          "cn.sirius.nga.activity.ProxyActivity",
+          "com.mobgi.plugin.MgGdtFileProvider",
+          "com.mintegral.msdk.MintegralFileProvider",
+          "com.uniplay.adsdk.UniPlayFileProvider",
+          "com.qq.e.comm.DownloadService",
+          "com.qq.e.ads.ADActivity",
+          "com.qq.e.ads.PortraitADActivity",
+          "com.qq.e.ads.LandscapeADActivity",
+          "com.mintegral.msdk.activity.MTGCommonActivity",
+          "com.mintegral.msdk.click.AppReceiver",
+          "com.mintegral.msdk.shell.MTGService",
+          "com.mintegral.msdk.reward.player.MTGRewardVideoActivity",
+          "com.uniplay.adsdk.AdActivity",
+          "com.uniplay.adsdk.InterstitialAdActivity",
+          "com.uniplay.adsdk.NetworkChangeActivity",
+          "com.uniplay.adsdk.VideoAdActivity",
+          "com.uniplay.adsdk.PackageReceiver",
+          "com.uniplay.adsdk.DownloadService",
+          "com.bytedance.sdk.openadsdk.activity.TTLandingPageActivity",
+          "com.bytedance.sdk.openadsdk.activity.TTVideoLandingPageActivity",
+          "com.bytedance.sdk.openadsdk.activity.TTRewardVideoActivity",
+          "com.bytedance.sdk.openadsdk.activity.TTFullScreenVideoActivity",
+          "com.bytedance.sdk.openadsdk.activity.TTDelegateActivity",
+          "com.ss.android.socialbase.downloader.notification.DownloadNotificationService",
+          "com.ss.android.socialbase.downloader.downloader.DownloadService",
+          "com.ss.android.socialbase.appdownloader.view.DownloadSizeLimitActivity",
+          "com.ss.android.socialbase.appdownloader.view.DownloadTaskDeleteActivity",
+          "com.ss.android.downloadlib.activity.InteractionMiddleActivity",
+          "com.ss.android.downloadlib.core.download.DownloadReceiver"
+        ],
+        "metaDataCheck": [
+        ],
+        "assetsCheck": [
+          "adpsdk",
+          "mintegral_jscommon_authtext.html"
+        ],
+        "resourceCheck": [
+        ]
+      }
+    },
+    {
+      "taskName": "Lenovo-v3.3",
+      "adType": [
+        "interstitial",
+        "video"
+      ],
+      "checkConfig": {
+        "classCheck": [
+          "com.lestore.ad.sdk.VideoAdvert",
+          "com.lestore.ad.sdk.Interstitial"
+        ],
+        "manifestCheck": [
+          "com.chance.engine.ChanceAdService",
+          "com.chance.ads.AdActivity",
+          "com.chance.ads.VideoAdActivity"
+        ],
+        "metaDataCheck": [
+          "lenovo.open.appid"
+        ],
+        "assetsCheck": [
+          "csvideo_close@3xh.png",
+          "csvideo_download@3xh.png",
+          "punchbox_browser_close_selected_h.png"
+        ],
+        "resourceCheck": [
+        ]
+      }
+    },
+    {
+      "taskName": "Huawei-v13.4.26.304",
+      "adType": [
+        "interstitial",
+        "splash",
+        "video"
+      ],
+      "checkConfig": {
+        "classCheck": [
+          "com.huawei.openalliance.ad.views.PPSSplashView",
+          "com.uodis.opendevice.aidl.OpenDeviceIdentifierService"
+        ],
+        "manifestCheck": [
+          "com.huawei.openalliance.ad.download.DownloadFileProvider",
+          "com.huawei.openalliance.ad.activity.PPSActivity",
+          "com.huawei.openalliance.ad.activity.PPSLauncherActivity",
+          "com.huawei.openalliance.ad.activity.PPSBridgeActivity",
+          "com.huawei.openalliance.ad.activity.AppOpenDialogActivity",
+          "com.huawei.openalliance.ad.activity.PPSRewardActivity"
+        ],
+        "metaDataCheck": [],
+        "assetsCheck": [],
+        "resourceCheck": []
+      }
+    },
+    {
+      "taskName": "OPPO-v3.2.9",
+      "adType": [
+        "interstitial",
+        "splash",
+        "video",
+        "nativead"
+      ],
+      "checkConfig": {
+        "classCheck": [
+          "com.opos.mobad.api.MobAdManager",
+          "com.opos.mobad.api.ad.RewardVideoAd",
+          "pl.droidsonroids.gif.GifImageView",
+          "com.squareup.wire.Wire"
+        ],
+        "manifestCheck": [
+          "com.opos.mobad.service.AdService",
+          "com.opos.mobad.activity.AdActivity",
+          "com.opos.mobad.activity.VideoActivity",
+          "com.qq.e.comm.DownloadService",
+          "com.qq.e.ads.ADActivity",
+          "com.bytedance.sdk.openadsdk.activity.TTLandingPageActivity",
+          "com.bytedance.sdk.openadsdk.activity.TTRewardVideoActivity",
+          "com.bytedance.sdk.openadsdk.activity.TTFullScreenVideoActivity",
+          "com.bytedance.sdk.openadsdk.activity.TTDelegateActivity",
+          "com.bytedance.sdk.openadsdk.multipro.aidl.BinderPoolService",
+          "com.ss.android.socialbase.downloader.downloader.DownloadService",
+          "com.ss.android.socialbase.downloader.impls.DownloadHandleService",
+          "com.ss.android.socialbase.appdownloader.DownloadHandlerService",
+          "com.ss.android.downloadlib.core.download.DownloadReceiver",
+          "com.nearme.instant.router.ui.UpdateActivity",
+          "com.heytap.instant.upgrade.service.UpgradeDownloadService",
+          "com.nearme.instant.router.ui.UpdateFileProvider"
+        ],
+        "metaDataCheck": [
+          "com.tencent.rdm.uuid"
+        ],
+        "assetsCheck": [],
+        "resourceCheck": [
+          {
+            "resourceName": "router_upgrade_provider_paths",
+            "type": "xml"
+          }
+        ]
+      }
+    },
+    {
+      "taskName": "VIVO-v3.9.0.0",
+      "adType": [
+        "interstitial",
+        "splash",
+        "nativead",
+        "video"
+      ],
+      "checkConfig": {
+        "classCheck": [
+          "com.vivo.mobilead.splash.VivoSplashAd",
+          "com.vivo.mobilead.nativead.VivoNativeAd",
+          "com.vivo.mobilead.interstitial.VivoInterstitialAd",
+          "com.vivo.mobilead.video.VivoVideoAd"
+        ],
+        "manifestCheck": [
+          "com.vivo.mobilead.web.VivoADSDKWebView"
+        ],
+        "metaDataCheck": [
+          "vivo_ad_version_code"
+        ],
+        "assetsCheck": [
+          "afk_ctrl_mute.png",
+          "afk_ctrl_vol_resume.png",
+          "vivo_module_biz_ui_banner_click_bg_normal.png",
+          "vivo_module_biz_ui_interstitial_ad_tag.png",
+          "webview_btn_bg_normal.png"
+        ],
+        "resourceCheck": []
+      }
+    },
+    {
+      "taskName": "XiaoMi-v2.1.1",
+      "adType": [
+        "interstitial",
+        "video",
+        "splash"
+      ],
+      "checkConfig": {
+        "classCheck": [
+          "com.miui.zeus.mimo.sdk.MimoSdk"
+        ],
+        "manifestCheck": [
+          "com.miui.zeus.mimo.sdk.activityProxy.ProxyActivity"
+        ],
+        "metaDataCheck": [
+        ],
+        "assetsCheck": [
+          "mimo_asset.apk"
+        ],
+        "resourceCheck": []
+      }
+    },
+    {
+      "taskName": "XinYi-v2.2.0",
+      "adType":[
+        "splash",
+        "video",
+        "interstitial",
+        "banner"
+      ],
+      "classCheck": [
+        "com.xy.sdk.Controller",
+        "com.xy.sdk.View"
+      ]
+    },
+    {
+      "taskName": "Domob-v2.1.2",
+      "adType": [
+        "splash"
+      ],
+      "classCheck": [
+        "com.dm.sdk.ads.splash.SplashAD"
+      ]
+    }
+  ]
+}
