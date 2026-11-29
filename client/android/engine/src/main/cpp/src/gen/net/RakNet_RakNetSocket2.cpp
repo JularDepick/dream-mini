@@ -1,0 +1,90 @@
+// 还原: RakNet::RakNetSocket2 (0x01015ed8..0x01015f4c).
+// 偏移来自反编译: 0x4 事件处理器槽, 0x8 套接字类型, 0xc 起 SystemAddress 子对象,
+// 0x20 用户连接套接字下标. 6 个访问器都是纯字段读写, 逐字节可比.
+#include <new>
+#include "gen/net/RakNet_RakNetSocket2.h"
+#include "gen/net/RakNet_SystemAddress.h"
+#include "gen/net/netrt.h"
+
+// ---- RakNetSocket2 @ 01015ed8
+RakNet::RakNetSocket2::RakNetSocket2()
+{
+  ::new (static_cast<void *>(&__nf<uint32_t>(this, 0x0c))) RakNet::SystemAddress();
+  f0004_u32 = 0;
+}
+
+// ---- ~RakNetSocket2 @ 01015ef8
+RakNet::RakNetSocket2::~RakNetSocket2()
+{
+  // 原库空体: 只有编译器补的虚表回写与基类析构.
+}
+
+// ---- DomainNameToIP @ 01015f4c
+void RakNet::RakNetSocket2::DomainNameToIP(char const* p1, char* p2)
+{
+  // 原库调自由函数 DomainNameToIP_Berkley, 非本类原型, 重建侧无对应符号.
+  __unres(p1, p2);
+}
+
+// ---- GetBoundAddress @ 01015f30
+void RakNet::RakNetSocket2::GetBoundAddress()
+{
+  // 原库签名是 (输出地址, this), 本骨架丢掉了输出参数, 无法按原型还原,
+  // 保留占位以免写出错误语义.
+  __unres(this);
+}
+
+// ---- GetEventHandler @ 01015f48
+undefined4 RakNet::RakNetSocket2::GetEventHandler()
+{
+  return (undefined4)f0004_u32;
+}
+
+// ---- GetMyIP @ 01016388
+void RakNet::RakNetSocket2::GetMyIP(RakNet::SystemAddress* p1)
+{
+  // 原库内联到平台层; 重建侧无对应符号.
+  __unres(p1);
+}
+
+// ---- GetSocketType @ 01015f14
+undefined4 RakNet::RakNetSocket2::GetSocketType()
+{
+  return (undefined4)f0008_u32;
+}
+
+// ---- GetUserConnectionSocketIndex @ 01015f40
+undefined4 RakNet::RakNetSocket2::GetUserConnectionSocketIndex()
+{
+  return (undefined4)f0020_u32;
+}
+
+// ---- IsBerkleySocket @ 01015f1c
+bool RakNet::RakNetSocket2::IsBerkleySocket()
+{
+  return f0008_u32 != 0 && f0008_u32 != 3;
+}
+
+// ---- SetRecvEventHandler @ 01015f10
+void RakNet::RakNetSocket2::SetRecvEventHandler(RakNet::RNS2EventHandler* p1)
+{
+  f0004_u32 = (uint32_t)(uintptr_t)p1;
+}
+
+// ---- SetSocketType @ 01015f18
+void RakNet::RakNetSocket2::SetSocketType(RakNet::RNS2Type n1)
+{
+  // 原库这里是一个枚举值, 骨架把 RNS2Type 建模成 64 字节值对象, 取首 4 字节.
+  f0008_u32 = *reinterpret_cast<uint32_t *>(&n1);
+}
+
+// ---- SetUserConnectionSocketIndex @ 01015f44
+void RakNet::RakNetSocket2::SetUserConnectionSocketIndex(unsigned int n1)
+{
+  f0020_u32 = n1;
+}
+
+static_assert(sizeof(RakNet::RakNet_RakNetSocket2_layout32) == 36, "sizeof mismatch for RakNet::RakNetSocket2");
+static_assert(offsetof(RakNet::RakNet_RakNetSocket2_layout32, f0004_u32) == 4, "offset mismatch");
+static_assert(offsetof(RakNet::RakNet_RakNetSocket2_layout32, f0008_u32) == 8, "offset mismatch");
+static_assert(offsetof(RakNet::RakNet_RakNetSocket2_layout32, f0020_u32) == 32, "offset mismatch");

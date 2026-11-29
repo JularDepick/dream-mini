@@ -1,0 +1,12 @@
+{
+  global:
+    game_*;
+    pb_*;
+    /* JNI 入口: JVM 按名字查找 JNI_OnLoad, 必须可见;
+       Java_* 与原库一样一并导出, 便于 readelf 对账. */
+    JNI_OnLoad;
+    JNI_OnUnload;
+    Java_*;
+  local:
+    *;
+};

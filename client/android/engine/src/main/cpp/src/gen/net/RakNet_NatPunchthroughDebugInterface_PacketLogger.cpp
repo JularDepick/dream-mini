@@ -1,0 +1,26 @@
+// 还原: RakNet::NatPunchthroughDebugInterface_PacketLogger (0x0101248c..0x01012490).
+// OnClientMessage 在 0x4 槽有转发目标时把消息交给它; 该槽在原库是 4 字节指针槽,
+// arm64 上装不下真指针, 因此只保留槽位判定, 不解引用.
+#include "gen/net/RakNet_NatPunchthroughDebugInterface_PacketLogger.h"
+#include "gen/net/netrt.h"
+
+RakNet::NatPunchthroughDebugInterface_PacketLogger::NatPunchthroughDebugInterface_PacketLogger()
+{
+  // 无对应反编译块 (原库内联或已剥离), 保持空实现
+}
+
+// ---- ~NatPunchthroughDebugInterface_PacketLogger @ 0101248c
+RakNet::NatPunchthroughDebugInterface_PacketLogger::~NatPunchthroughDebugInterface_PacketLogger()
+{
+  // 原库空体
+}
+
+// ---- OnClientMessage @ 01012490
+void RakNet::NatPunchthroughDebugInterface_PacketLogger::OnClientMessage(char const* p1)
+{
+  if (__slot(this, 0x4) != 0)
+  {
+    // 4 字节槽里的目标在 arm64 上会截断, 按既定口径降级为占位调用.
+    __unres(p1);
+  }
+}

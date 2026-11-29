@@ -1,0 +1,9 @@
+{
+  global:
+    /* 只有 JNI_OnLoad 需要可见: 本库的 2 个 native 由它自己 RegisterNatives 注册,
+       JVM 只按名字找 JNI_OnLoad, 不需要导出 Java_* 入口. 本库也没有 JNI_OnUnload,
+       写进 global 会被 --fatal-warnings 判成未定义符号. */
+    JNI_OnLoad;
+  local:
+    *;
+};
