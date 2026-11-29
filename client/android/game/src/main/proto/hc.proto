@@ -1,0 +1,1197 @@
+// 由 libAppPlayJNI.so 镜像中的序列化 FileDescriptorProto 还原
+// 已证实: 消息名、字段名、字段号、标签、类型与枚举取值, 两条独立信源逐条一致
+// 语法: proto2 (描述符无 syntax 字段且存在 required 标签)
+// 判据与逐消息清单见 temp/proto2/field_numbers.md 与 src/protos/decoded/field_numbers.csv
+
+// game::hc, 服务端下行消息
+syntax = "proto2";
+
+package game.hc;
+
+import "common.proto";
+
+message PB_MsgErrorHC {
+  optional int32 ErrCode = 1;
+}
+
+message PB_HeartBeatHC {
+  optional int32 BeatCode = 1;
+}
+
+message PB_SyncChunkDataHC {
+  optional int32 SectionFlags = 1;
+  optional int32 Initialize = 2;
+  optional .game.common.PB_ChunkSaveDB ChunkData = 3;
+}
+
+message PB_BlockUpdateHC {
+  optional int32 ChunkX = 1;
+  optional int32 ChunkZ = 2;
+  optional int32 MapID = 3;
+  repeated uint32 Blocks = 4;
+  optional string ContainerBuf = 5;
+}
+
+message PB_RoleEnterWorldHC {
+  optional int32 Uin = 1;
+  optional .game.common.PB_PlayerInfo PlayerInfo = 2;
+  optional .game.common.PB_OWGlobal GlobalInfo = 3;
+  optional .game.common.PB_WorldDesc WorldDesc = 4;
+  optional .game.common.PB_SkillCDData SkillCDData = 5;
+  repeated int32 UnlockItems = 6;
+  optional string Url = 7;
+  optional bool HasRole = 8;
+}
+
+message PB_RoleLeaveWorldHC {
+  optional int32 Uin = 1;
+}
+
+message PB_ActorEnterAOIHC {
+  optional uint64 ObjID = 1;
+  optional int32 ActorType = 2;
+  optional .game.common.PB_ActorInfo ActorInfo = 3;
+  optional int32 Spectator_Mode = 4;
+  optional int32 Spectator_Type = 5;
+  optional uint64 HookID = 6;
+  optional uint32 PlayMode = 7;
+  optional uint32 PlayOperate = 8;
+  optional uint64 childUUID = 9;
+}
+
+message AssembleBlockInfo {
+  optional uint32 Block = 1;
+  optional uint32 data = 2;
+  optional uint32 Info = 3;
+}
+
+message PB_VehicleAssembleBlockUpdateHC {
+  optional uint64 ObjID = 1;
+  repeated AssembleBlockInfo BlockInfo = 2;
+  optional string ContainerBuf = 3;
+}
+
+message PB_VehicleAssembleBlockAllHC {
+  optional uint64 ObjID = 1;
+  optional int32 UnzipLen = 2;
+  optional int32 BlobLen = 3;
+  optional string BlobDetail = 4;
+}
+
+message PB_ActorLeaveAOIHC {
+  optional uint64 ObjID = 1;
+}
+
+message PB_ActorMoveHC {
+  optional uint64 ObjID = 1;
+  optional .game.common.PB_MoveMotion MoveMotion = 2;
+}
+
+message PB_TrainMoveHC {
+  optional uint64 ObjID = 1;
+  optional uint32 MapID = 2;
+  optional float CurveT = 3;
+  optional int32 CarReverse = 4;
+  optional uint64 HeadCar = 5;
+  optional uint64 TailCar = 6;
+  optional uint32 OutIndex = 7;
+  optional .game.common.PB_Vector3 RailKnot = 8;
+}
+
+message PB_ActorTeleportHC {
+  optional uint64 ObjID = 1;
+  optional int32 TargetMap = 2;
+  optional .game.common.PB_Vector3 TargetPos = 3;
+}
+
+message PB_ActorMotionHC {
+  optional uint64 ObjID = 1;
+  optional float x = 2;
+  optional float y = 3;
+  optional float z = 4;
+  optional bool isChangePos = 5;
+}
+
+message PB_MechaMotionHC {
+  optional uint64 ObjId = 1;
+  optional int32 MotionType = 2;
+  optional float MotionParam = 3;
+}
+
+message PB_SyncTriggerBlock {
+  optional int32 Uin = 1;
+  optional .game.common.PB_Vector3 BlockPos = 2;
+}
+
+message PB_BlockInteractHC {
+  optional uint64 ObjID = 1;
+  optional int32 face = 2;
+  optional .game.common.PB_Vector3 blockpos = 3;
+}
+
+message PB_BlockPunchHC {
+  optional uint64 ObjID = 1;
+  optional int32 status = 2;
+  optional int32 face = 3;
+  optional int32 digmethod = 4;
+  optional .game.common.PB_Vector3 blockpos = 5;
+}
+
+message PB_ItemUseHC {
+  optional uint64 ObjID = 1;
+  optional int32 itemid = 2;
+  optional int32 status = 3;
+  optional int32 shift = 4;
+}
+
+message PB_SetHookHC {
+  optional uint64 ObjID = 1;
+  optional uint64 hookID = 2;
+}
+
+message PB_ItemSkillUseHC {
+  optional uint64 ObjID = 1;
+  optional int32 itemid = 2;
+  optional int32 status = 3;
+  optional int32 skillid = 4;
+}
+
+message PB_ActorInteractHC {
+  optional uint64 ObjID = 1;
+  optional uint64 target = 2;
+  optional int32 itype = 3;
+  optional int32 iplot = 4;
+}
+
+message PB_ActorAnimHC {
+  optional uint64 actorid = 1;
+  optional int32 anim = 2;
+  optional int32 anim1 = 3;
+  optional int32 actid = 4;
+  optional float bodyscale_invalid = 5;
+  optional float customscale = 6;
+  optional int32 actidTrigger = 7;
+}
+
+message PB_BackPackGridUpdateHC {
+  repeated .game.common.PB_ItemData ItemInfo = 1;
+}
+
+message PB_BackPackEquipWeaponHC {
+  optional int32 GridId = 1;
+}
+
+message PB_CloseContainerHC {
+  optional int32 BaseIndex = 1;
+}
+
+message PB_OpenContainerHC {
+  optional int32 BaseIndex = 1;
+  optional int32 TotalItemGrids = 2;
+  repeated float AttribInfo = 3;
+  optional string Text = 4;
+  optional uint64 NpcID = 5;
+  optional .game.common.PB_Vector3 Pos = 6;
+  repeated .game.common.PB_ItemData ItemInfo = 7;
+  optional uint64 VehicleObjID = 8;
+}
+
+message PB_NeedContainerPasswordHC {
+  optional .game.common.PB_Vector3 Pos = 1;
+  optional int32 state = 2;
+  optional uint64 VehicleObjID = 3;
+}
+
+message PB_UpdateContainerHC {
+  optional int32 BaseIndex = 1;
+  repeated float AttribInfo = 2;
+  optional string Text = 3;
+  optional .game.common.PB_Vector3 Pos = 4;
+  repeated .game.common.PB_ItemData ItemInfo = 5;
+}
+
+message PB_ActorEquipItemHC {
+  optional uint64 ObjId = 1;
+  optional int32 SlotType = 2;
+  optional .game.common.PB_ItemData ItemInfo = 3;
+}
+
+message PB_EnchantItemSuccessHC {
+  optional int32 GridIndex = 1;
+}
+
+message PB_RepairItemSuccessHC {
+  optional int32 GridIndex = 1;
+}
+
+message PB_GunDoReloadHC {
+  optional int32 BulletID = 1;
+  optional int32 Num = 2;
+}
+
+message PB_AccountHorseHC {
+  optional int32 HorseID = 1;
+  optional int32 SyncType = 2;
+  optional int32 SyncData = 3;
+}
+
+message PB_ActorAttrChangeHC {
+  optional uint64 ObjID = 1;
+  optional float HP = 2;
+  optional uint64 BeHurtTarget = 3;
+}
+
+message PB_ActorBuffChangeHC {
+  optional uint64 ObjID = 1;
+  repeated .game.common.PB_ActorBuff Buffs = 2;
+}
+
+message PB_ActorReviveHC {
+  optional uint64 ObjID = 1;
+  optional int32 MapID = 2;
+  optional int32 ReviveType = 3;
+  optional float ReviveYaw = 4;
+  optional float RevivePitch = 5;
+  optional .game.common.PB_Vector3 RevivePosition = 6;
+}
+
+message PB_PlayerAttrChangeHC {
+  optional float HP = 1;
+  optional float Oxygen = 2;
+  optional int32 Exp = 3;
+  optional int32 FoodLevel = 4;
+}
+
+message PB_MobBodyChangeHC {
+  optional uint64 ObjId = 1;
+  optional int32 BodyColor = 2;
+  optional int32 Sheared = 3;
+}
+
+message PB_JruisdicTionHC {
+  optional int32 Ret = 1;
+}
+
+message PB_ChatHC {
+  optional int32 ChatType = 1;
+  optional int32 Uin = 2;
+  optional string Speaker = 3;
+  optional string Content = 4;
+  optional int32 Language = 5;
+}
+
+message PB_WGlobalUpdateHC {
+  optional int32 WorldTime = 1;
+  optional int32 ViewRange = 2;
+  optional int32 MapID = 3;
+  optional int32 Raining = 4;
+  optional int32 DayNightTime = 5;
+  optional int32 Darking = 6;
+  required int32 CurWeather = 7;
+}
+
+message PB_PlayersUpdateInfoHC {
+  repeated int32 TeamScores = 1;
+  repeated int32 TeamFlags = 2;
+  repeated .game.common.PB_PlayerBriefInfo Players = 3;
+}
+
+message PB_GameTipsHC {
+  optional int32 TipsType = 1;
+  optional int32 Id = 2;
+  optional int32 Num = 3;
+  optional string OtherName = 4;
+}
+
+message PB_PlayEffectHC {
+  optional int32 EffectType = 1;
+  optional .game.common.PB_EffectParticle Particle = 2;
+  optional .game.common.PB_EffectPickItem PickItem = 3;
+  optional .game.common.PB_EffectSound Sound = 4;
+  optional .game.common.PB_EffectActorBody ActorBody = 5;
+  optional .game.common.PB_EffectDestroyBlock DestroyBlock = 6;
+  optional .game.common.PB_EffectPlayMusicGrid PlayMusicGrid = 7;
+  optional .game.common.PB_EffectStopMusicGrid StopMusicGrid = 8;
+  optional .game.common.PB_EffectStringActorBody StringActorBody = 9;
+  optional .game.common.PB_EffectCrackBlock CrackBlock = 10;
+  optional float effectScale = 11;
+  optional int32 effectClass = 12;
+  optional .game.common.PB_EffectTriggerSound TriggerSound = 13;
+  optional .game.common.PB_EffectVehicle EffectVehicle = 14;
+}
+
+message PB_EffectScaleHC {
+  optional int32 EffectType = 1;
+  optional float effectScale = 2;
+  optional uint64 objID = 3;
+  optional string effectName = 4;
+  optional .game.common.PB_Vector3 Pos = 5;
+}
+
+message PB_PlayerMountActorHC {
+  optional int32 PlayerUIN = 1;
+  optional int32 RidePosIndex = 2;
+  optional uint64 ActorID = 3;
+  optional int32 force = 4;
+  optional int32 InteractBlockId = 5;
+}
+
+message PB_PlayerSleepHC {
+  optional int32 Flags = 1;
+  optional .game.common.PB_Vector3 Pos = 2;
+}
+
+message PB_OpenWindowHC {
+  optional int32 id = 1;
+}
+
+message PB_LastPingHC {
+  repeated int32 MPLastPingOne = 1;
+}
+
+message PB_CGameStageHC {
+  optional int32 Stage = 1;
+  optional int32 GameTime = 2;
+}
+
+message PB_PlayerPermitHC {
+  optional uint32 RoomFlags = 1;
+  optional uint32 PlayerFlags = 2;
+  optional uint32 SpamPreventionMinutes = 3;
+  repeated int32 BanItems = 4;
+  repeated uint32 MutePlayerlist = 5;
+  repeated uint32 PlayerSpeakingWhitelist = 6;
+}
+
+message PB_YMVoiceHC {
+  optional int32 Uin = 1;
+  optional int32 YMMemberID = 2;
+  optional int32 SpeakerSwitch = 3;
+  optional int32 MicSwitch = 4;
+  optional int32 YMMemberRole = 5;
+}
+
+message PB_SkillCDHC {
+  optional int32 ItemID = 1;
+  optional float CD = 2;
+}
+
+message PB_Horse_SkillCDHC {
+  optional uint64 ActorID = 1;
+  optional int32 Index = 2;
+  optional float CD = 3;
+}
+
+message PB_ActorMountActorHC {
+  optional uint64 ActorIDOwner = 1;
+  optional uint64 ActorID = 2;
+  optional int32 RidePosIndex = 3;
+}
+
+message PB_ActorReverseHC {
+  optional uint64 ActorID = 1;
+  optional int32 Reverse = 2;
+}
+
+message PB_ActorBindHC {
+  optional uint64 ActorID = 1;
+  optional uint64 ActorIDBind = 2;
+  optional .game.common.PB_Vector3 OffetBind = 3;
+}
+
+message PB_PlayWeaponEffectHC {
+  optional string EffectName = 1;
+  optional int32 EffectID = 2;
+  optional int32 EffectStatus = 3;
+  optional int32 EffectScale = 4;
+  optional uint64 ObjId = 5;
+}
+
+message PB_ScriptVarHC {
+  repeated float ScriptVars = 1;
+}
+
+message PB_GVChangeRoleHC {
+  optional int32 GVMemberRole = 1;
+}
+
+message PB_YMChangeRoleHC {
+  optional int32 YMMemberRole = 1;
+}
+
+message PB_SpecialItemUseHC {
+  optional sint32 ItemId = 1;
+  optional int32 ItemNum = 2;
+}
+
+message PB_LeaveRoomInfoHC {
+  optional int32 Cause = 1;
+  optional int32 KickerType = 2;
+}
+
+message PB_InviteJoinRoomHC {
+  optional int32 Uin = 1;
+  optional string RoomState = 2;
+  optional string PassWorld = 3;
+}
+
+message PB_SetSpectatorModeHC {
+  optional int32 Uin = 1;
+  optional int32 SpectatorMode = 2;
+}
+
+message PB_SetSpectatorTypeHC {
+  optional int32 Uin = 1;
+  optional int32 SpectatorType = 2;
+}
+
+message PB_SetSpectatorPlayerHC {
+  optional int32 SpectatorUin = 1;
+  optional int32 ToSpectatorUin = 2;
+}
+
+message PB_SetPlayerModelAniHC {
+  optional int32 SpectatorUin = 1;
+  optional int32 ToSpectatorUin = 2;
+  optional int32 ModelAnimalType = 3;
+  optional int32 ModelAnimalExt = 4;
+}
+
+message PB_SendMyViewmodeToSpectatorHC {
+  optional int32 SpectatorUin = 1;
+  optional int32 ToSpectatorUin = 2;
+  optional int32 MyViewmode = 3;
+}
+
+message PB_SetBobbingToSpectatorHC {
+  optional int32 SpectatorUin = 1;
+  optional int32 ToSpectatorUin = 2;
+  optional int32 Bobbing = 3;
+}
+
+message PB_BallOperateHC {
+  optional int32 Type = 1;
+  optional uint64 ActorID = 2;
+  optional int32 ExtendData = 3;
+  optional int32 Uin = 4;
+}
+
+message PB_BasketBallOperateHC {
+  optional int32 Type = 1;
+  optional uint64 ActorID = 2;
+  optional bool IsSelectedTarget = 3;
+  optional int32 FallResult = 4;
+  optional int32 ExtendData = 5;
+  optional int32 Uin = 6;
+}
+
+message PB_ResetRoundHC {
+  // 空消息, 无字段
+}
+
+message PB_RocketAttribChangeHC {
+  optional uint64 ObjID = 1;
+  optional int32 State = 2;
+  optional int32 Fuel = 3;
+}
+
+message PB_ActorBodyTextureHC {
+  optional uint64 ObjID = 1;
+  optional string TexName = 2;
+  optional string MeshName = 3;
+}
+
+message PB_AttractAttribChangeHC {
+  optional uint64 ObjID = 1;
+  optional int32 State = 2;
+  optional int32 blockID = 3;
+}
+
+message PB_WorldTimesHC {
+  repeated int32 Times = 1;
+}
+
+message PB_StatisticHC {
+  optional int32 EventID = 1;
+  optional int32 WorldType = 2;
+  optional string FristName = 3;
+  optional string Param1 = 4;
+  optional string Param2 = 5;
+  optional string Param3 = 6;
+  optional string Param4 = 7;
+  optional string Param5 = 8;
+  optional string Param6 = 9;
+  optional string Param7 = 10;
+}
+
+message PB_TotemPointHC {
+  required int32 Op = 1;
+  optional .game.common.PB_Vector3 Point = 2;
+  optional int32 MapID = 3;
+}
+
+message PB_HorseFlyStateHC {
+  optional float m_fEnergy = 1;
+  optional int32 m_bTired = 2;
+}
+
+message PB_OpenDialogueHC {
+  optional uint64 ObjID = 1;
+  repeated .game.common.PB_IntertactData InteractData = 2;
+  optional int32 ItemID = 3;
+}
+
+message PB_CloseDialogueHC {
+  // 空消息, 无字段
+}
+
+message PB_UpdateTaskHC {
+  optional int32 Type = 1;
+  optional int32 ID = 2;
+  optional int32 Num = 3;
+}
+
+message PB_SyncTaskEnterWorldHC {
+  repeated .game.common.PB_TaskInfoData TaskInfoData = 1;
+}
+
+message PB_CompleteTaskHC {
+  optional int32 TaskID = 1;
+}
+
+message PB_PlayerAddAvartarHC {
+  optional int32 Uin = 1;
+  optional int32 avatarmodel = 2;
+  optional int32 index = 3;
+}
+
+message PB_PlayerChangeModelHC {
+  optional int32 Uin = 1;
+  optional int32 playerindex = 2;
+  optional string customskins = 3;
+  optional int32 Reason = 4;
+}
+
+message PB_PlayerAvartarColorHC {
+  optional int32 Uin = 1;
+  optional float r = 2;
+  optional float g = 3;
+  optional float b = 4;
+  optional float partID = 5;
+  optional float modelID = 6;
+  optional float block = 7;
+}
+
+message PB_PlayActHC {
+  optional int32 Uin = 1;
+  optional int32 ActID = 2;
+  optional int32 ActIDTrigger = 3;
+}
+
+message PB_CreateBlueprintHC {
+  optional .game.common.PB_Vector3 Point = 1;
+  optional string sheetname = 2;
+  optional string authorname = 3;
+}
+
+message PB_MeasureDistanceHC {
+  optional int32 Uin = 1;
+  optional int32 MapID = 2;
+  optional .game.common.PB_Vector3 blockpos = 3;
+  repeated .game.common.PB_Vector3 findpos = 4;
+}
+
+message PB_BluePrintPreBlockHC {
+  optional .game.common.PB_Vector3 BlockPos = 1;
+  optional int32 MapID = 2;
+  repeated .game.common.PB_PreBlockData PreBlocks = 3;
+}
+
+message PB_GravityOperateHC {
+  optional int32 Type = 1;
+  optional uint64 ActorID = 2;
+  optional int32 ExtendData = 3;
+  optional int32 Uin = 4;
+}
+
+message PB_PlayerBodyColorHC {
+  optional uint32 DestColor = 1;
+  optional uint32 CurColor = 2;
+  optional int32 Uin = 3;
+}
+
+message PB_CustomModelHC {
+  optional int32 UnzipLen = 1;
+  optional int32 BlobLen = 2;
+  optional string BlobDetail = 3;
+  optional string FileName = 4;
+  optional int32 ItemID = 5;
+  optional string ModelName = 6;
+  optional string ModelDesc = 7;
+  optional string ClassName = 8;
+  optional int32 Type = 9;
+  optional .game.common.PB_Vector3 Box = 10;
+  optional int32 folderIndex = 11;
+  optional bool IsDownload = 12;
+  optional int32 AuthUin = 13;
+}
+
+message PB_CustomModelPrepareHC {
+  optional string FileName = 1;
+  optional int32 Index = 2;
+}
+
+message PB_CustomItemIDsHC {
+  repeated int32 CustomItemIDs = 1;
+  repeated string CustomModelFileNames = 2;
+  repeated string CustomModelClassNames = 3;
+  repeated int32 CustomTypes = 4;
+  repeated int32 InvolvedIds = 5;
+  repeated int32 CustomModelFolderIndexs = 6;
+}
+
+message PB_PlayerSpawnPointHC {
+  optional int32 x = 1;
+  optional int32 y = 2;
+  optional int32 z = 3;
+  optional int32 Uin = 4;
+}
+
+message PB_CustomModelClassHC {
+  repeated .game.common.PB_CustomModelClassData Data = 1;
+}
+
+message PB_TransferOneRecordHC {
+  optional int32 DesID = 1;
+  optional int32 TeamColor = 2;
+  optional int32 PassItemID = 3;
+  optional int32 PassItemNum = 4;
+  optional int32 ForbidItemID = 5;
+  optional bool IsExpendable = 6;
+}
+
+message PB_TransferRecordHC {
+  optional int32 SrcID = 1;
+  optional bool IsEdit = 2;
+  optional PB_TransferOneRecordHC OneRecord = 3;
+}
+
+message PB_TransferNameTipHC {
+  optional int32 SrcID = 1;
+  optional string TransferName = 2;
+  optional string TransferTip = 3;
+  optional bool ShowName = 4;
+  optional int32 Status = 5;
+}
+
+message PB_TransferAddDelHC {
+  optional bool AddDel = 1;
+  optional int32 MapID = 2;
+  optional .game.common.PB_Vector3 postion = 3;
+  optional int32 Status = 4;
+  optional int32 TransferID = 5;
+  optional uint64 vehicleObj = 6;
+  optional .game.common.PB_Vector3 postion_v = 7;
+}
+
+message PB_TransferDataHC {
+  optional int32 ID = 1;
+  optional string TransferName = 2;
+  optional string TransferTip = 3;
+  optional bool ShowName = 4;
+  optional int32 MapID = 5;
+  optional .game.common.PB_Vector3 postion = 6;
+  optional int32 Status = 7;
+  repeated PB_TransferOneRecordHC OneRecord = 8;
+  optional uint64 vehicleObj = 9;
+  optional .game.common.PB_Vector3 postion_v = 10;
+}
+
+message PB_TransferTargetHC {
+  optional int32 Uin = 1;
+  optional int32 DesID = 2;
+  optional int32 SrcID = 3;
+}
+
+message PB_OpenUIHC {
+  optional int32 Uin = 1;
+  optional int32 Type = 2;
+  optional int32 ID = 3;
+}
+
+message PB_RespNpcShopInfoHC {
+  optional .game.common.PB_NpcShopData NpcShopInfo = 1;
+}
+
+message PB_NotifyNpcShopBuySkuHC {
+  optional int32 Ret = 1;
+  optional int32 ShopID = 2;
+  optional int32 SkuID = 3;
+  optional int32 LeftNum = 4;
+  optional int32 EndTime = 5;
+  optional int32 Uin = 6;
+  optional int32 BuyCount = 7;
+}
+
+message PB_VehiclePosDesc {
+  optional .game.common.PB_Vector3 Position = 1;
+  optional .game.common.PB_Quaternion RotateQuat = 2;
+}
+
+message PB_VehicleSTrustersPowerLevel {
+  required .game.common.PB_Vector3 Position = 1;
+  required uint32 PowerLevel = 2;
+  optional int64 CurPower = 3;
+}
+
+message PB_VehicleMoveHC {
+  optional uint64 ObjID = 1;
+  repeated PB_VehiclePosDesc ChassisPos = 2;
+  repeated PB_VehiclePosDesc WheelPos = 3;
+  repeated PB_VehicleSTrustersPowerLevel STrustersPower = 4;
+}
+
+message PB_OpenEditActorModelHC {
+  optional .game.common.PB_Vector3 ContainerPos = 1;
+  optional int32 MapID = 2;
+}
+
+message PB_CloseEditActorModelHC {
+  repeated .game.common.PB_ActorOneBoneModelData BoneModels = 1;
+  optional int32 MapID = 2;
+  optional .game.common.PB_Vector3 ContainerPos = 3;
+  optional int32 ModelType = 4;
+  optional string ModelMark = 5;
+  optional string ModelName = 6;
+  optional bool SkinDisplay = 7;
+}
+
+message PB_OneCustomActorModelDataHC {
+  repeated .game.common.PB_ActorOneBoneModelData BoneModels = 1;
+  optional string ModelMark = 2;
+  optional int32 Type = 3;
+  optional string ModelName = 4;
+  optional bool SkinDisplay = 5;
+  optional int32 AuthUin = 6;
+}
+
+message PB_CustomActorModelDataHC {
+  repeated PB_OneCustomActorModelDataHC ModelDatas = 1;
+}
+
+message PB_VehiclePreBlockHC {
+  optional .game.common.PB_Vector3 BlockPos = 1;
+  optional int32 MapID = 2;
+  optional string AttrInfo = 3;
+  repeated .game.common.PB_PreBlockData PreBlocks = 4;
+}
+
+message PB_VehicleItemIdHC {
+  repeated int32 ItemID = 1;
+}
+
+message PB_VehicleAttribChangeHC {
+  optional uint64 ObjID = 1;
+  optional int32 Fuel = 2;
+  optional int32 PartIndex = 3;
+  optional int32 ActualSpeed = 4;
+  optional int32 ShowSpeed = 5;
+  optional float EngineRotationSpeed = 6;
+  optional int32 EngineState = 7;
+  repeated PB_VehicleSTrustersPowerLevel STrustersPower = 8;
+}
+
+message PB_WorkshopItemInfoHC {
+  optional int32 ItemID = 1;
+  optional string ItemName = 2;
+  optional string ItemDesc = 3;
+  optional bool IsStart = 4;
+}
+
+message PB_PlayerCameraRotateHC {
+  optional float Pitch = 1;
+  optional float Yaw = 2;
+}
+
+message PB_PlayerChangeViewModeHC {
+  optional int32 ViewMode = 1;
+  optional bool Lock = 2;
+  optional bool ClientMode = 3;
+}
+
+message PB_PlayerCanMoveHC {
+  optional bool CanMove = 1;
+}
+
+message PB_PlayerCanControlHC {
+  optional bool CanControl = 1;
+}
+
+message PB_PlayerSetAttrHC {
+  optional int32 AttrType = 1;
+  optional float Val = 2;
+}
+
+message PB_TriggerTimerDataHC {
+  optional int32 TimerID = 1;
+  optional int32 Time = 2;
+  optional int32 Type = 3;
+  optional string Title = 4;
+}
+
+message PB_PlayerFreezingHC {
+  optional int32 freezingflag = 1;
+}
+
+message PB_WorkshopBuildHC {
+  optional bool Isbuild = 1;
+  optional int32 Mapid = 2;
+  optional .game.common.PB_Vector3 ContainerPos = 3;
+}
+
+message PB_GameRuleHC {
+  optional int32 ruleid = 1;
+  optional int32 optionid = 2;
+  optional float value = 3;
+}
+
+message PB_PlayerScaleHC {
+  optional int32 Uin = 1;
+  optional float Scale = 2;
+  optional uint64 ObjID = 3;
+}
+
+message PB_PlayerNavigateHC {
+  optional .game.common.PB_Vector3 TargetPos = 1;
+  optional float Speed = 2;
+  optional bool CanControl = 3;
+  optional bool showTip = 4;
+}
+
+message PB_PlayerCommonSetHC {
+  optional int32 Uin = 1;
+  optional float Value = 2;
+}
+
+message PB_OpenEditFullyCustomModelHC {
+  optional .game.common.PB_Vector3 ContainerPos = 1;
+  optional int32 MapID = 2;
+  optional bool Edited = 3;
+  optional string url = 4;
+  optional int32 version = 5;
+  optional int32 result = 6;
+}
+
+message PB_CloseFullyCustomModelUIHC {
+  optional int32 Result = 1;
+  optional int32 MapID = 2;
+  optional .game.common.PB_Vector3 ContainerPos = 3;
+  optional string Skey = 4;
+}
+
+message PB_RespDownLoadResUrlHC {
+  optional int32 Type = 1;
+  optional string ExternData = 2;
+  optional string DownloadUrl = 3;
+}
+
+message PB_PreOpenEditFCMUIHC {
+  optional int32 State = 1;
+}
+
+message PB_VehicleAssembleLineHC {
+  optional uint64 ObjID = 1;
+  optional int32 from = 2;
+  optional int32 to = 3;
+}
+
+message PB_VehicleAssembleLineOperateHC {
+  optional uint64 ObjID = 1;
+  optional bool State = 2;
+  optional .game.common.PB_Vector3 BlockPos = 3;
+}
+
+message PB_VehicleBindActorHC {
+  optional uint64 vehicleObjID = 1;
+  optional uint64 bindObjID = 2;
+  optional .game.common.PB_Vector3 BlockPos = 3;
+}
+
+message PB_TriggerMusicHC {
+  optional int32 objid = 1;
+  optional string Name = 2;
+  optional float Volume = 3;
+  optional float Pitch = 4;
+  optional bool IsLoop = 5;
+  optional int32 PlayState = 6;
+}
+
+message PB_CSPlayerPermitHC {
+  optional int32 TargetUin = 1;
+  optional uint32 Flags = 2;
+  repeated int32 BanItems = 3;
+  optional int32 DataType = 4;
+  repeated .game.common.PB_CSPermitData Permits = 5;
+}
+
+message PB_CSAuthorityHC {
+  optional int32 DataType = 1;
+  repeated .game.common.PB_CSAuthorityData Authorities = 2;
+}
+
+message PB_SSTaskHC {
+  optional int32 TargetUin = 1;
+  optional int32 TaskId = 2;
+  optional string ParamJson = 3;
+}
+
+message PB_CloudServerChangeHC {
+  optional int32 type = 1;
+}
+
+message PB_TriggerOpenStoreHC {
+  optional uint64 ObjID = 1;
+}
+
+message PB_UsePackingFcmItemHC {
+  optional int32 result = 1;
+}
+
+message PB_CreatePackingCMHC {
+  optional int32 result = 1;
+}
+
+message PB_OnePackingCMDataHC {
+  optional .game.common.PB_Vector3 PackingPos = 1;
+  optional .game.common.PB_Quaternion Quat = 2;
+  optional string Name = 3;
+  optional string Model = 4;
+  optional int32 Dir = 5;
+}
+
+message PB_OnePackingFCMDataHC {
+  optional string Name = 1;
+  optional string Desc = 2;
+  optional string SKey = 3;
+  repeated PB_OnePackingCMDataHC PackingCMs = 4;
+  optional int32 Dir = 5;
+  optional .game.common.PB_Vector3 MinPos = 6;
+  optional .game.common.PB_Vector3 MaxPos = 7;
+  optional int32 AuthUin = 8;
+}
+
+message PB_PackingFCMDataHC {
+  repeated PB_OnePackingFCMDataHC PackingFCMs = 1;
+}
+
+message PB_CloudRoomStatusTimeHC {
+  optional int32 Status = 1;
+  optional int32 Time = 2;
+}
+
+message PB_SensorContainerDataHC {
+  optional .game.common.PB_Vector3 BlockPos = 1;
+  optional int32 SensorValue = 2;
+  optional bool IsBreverse = 3;
+  optional uint64 ObjID = 4;
+}
+
+message PB_DoorDataHC {
+  optional .game.common.PB_Vector3 BlockPos = 1;
+}
+
+message PB_PlayerCarryActorHC {
+  optional uint64 ActorID = 1;
+  optional int32 PlayerUIN = 2;
+}
+
+message PB_VillagerBodyChangeHC {
+  optional uint64 ObjId = 1;
+  optional int32 ChangeType = 2;
+  optional int64 ChangeValue = 3;
+  optional string OtherValue = 4;
+}
+
+message PB_PlayerTameActorHC {
+  optional uint64 ActorID = 1;
+  optional int32 PlayerUIN = 2;
+}
+
+message PB_VillagerCloth {
+  optional uint64 ActorID = 1;
+  optional bool bshow = 2;
+  optional string modlename = 3;
+}
+
+message PB_ActorHeadDisplayIconHC {
+  optional uint64 ActorID = 1;
+  optional int32 ItemID = 2;
+  optional int32 Tick = 3;
+}
+
+message PB_ActorPlayAnimByIdHC {
+  optional uint64 ActorID = 1;
+  optional int32 AnimID = 2;
+}
+
+message PB_VillageTotemTipHC {
+  optional int32 villagerNum = 1;
+  optional .game.common.PB_Vector3 blockPos = 2;
+}
+
+message PB_VillageTotemActiveHC {
+  optional int32 uin = 1;
+  optional .game.common.PB_Vector3 blockPos = 2;
+}
+
+message PB_SaveTombStoneHC {
+  optional .game.common.PB_Vector3 Point = 1;
+  optional string title = 2;
+}
+
+message PB_PlayerLevelModeHC {
+  optional int32 SumExp = 1;
+  optional int32 CurLevel = 2;
+  optional int32 CurExp = 3;
+}
+
+message PB_ActionAttrStateHC {
+  optional uint32 Attr = 1;
+}
+
+message PB_Edu_RolesInfoHC {
+  repeated .game.common.PB_Edu_RoleInfo rolesInfo = 1;
+}
+
+message PB_ImportModelHC {
+  repeated .game.common.PB_ImportModelData models = 1;
+}
+
+message PB_LightningHC {
+  required .game.common.PB_Vector3 targetpos = 1;
+}
+
+message PB_InteractMobPackHC {
+  required string uiName = 1;
+  required string param = 2;
+  required int64 mobID = 3;
+}
+
+message PB_UpdateMobBackpackHC {
+  required int64 mobID = 1;
+  repeated .game.common.PB_ItemData ItemInfo = 2;
+}
+
+message PB_PlayerTransformSkinHC {
+  optional int32 Uin = 1;
+  optional int32 playerindex = 2;
+  optional string customskins = 3;
+  optional int32 Reason = 4;
+  optional uint64 MainPlayerId = 5;
+}
+
+message PB_PlayerSaveArchHC {
+  optional int32 Uin = 1;
+  optional int32 playTime = 2;
+  optional bool showTip = 3;
+  optional string userdata = 4;
+}
+
+message PB_PrayTreeStageHC {
+  optional int32 stage = 1;
+}
+
+message PB_PrayTreeReqHC {
+  optional int32 Uin = 1;
+  optional int32 stage = 2;
+  optional string treeId = 3;
+}
+
+message PB_PrayTreeInfoHC {
+  optional int32 stage = 1;
+  optional string treeId = 2;
+  optional int32 hostuin = 3;
+}
+
+message PB_PrayTreeTimeUpdateHC {
+  optional int32 stage = 1;
+  optional string treeTime = 2;
+}
+
+message PB_HomeNpcOpenHC {
+  optional int32 Uin = 1;
+  optional int32 npcType = 2;
+}
+
+message PB_PrayErrorHC {
+  optional int32 Uin = 1;
+  optional int32 errorType = 2;
+}
+
+message PB_Open_HomeCloset_HC {
+  optional int32 Uin = 1;
+  optional string skinIDs = 2;
+  optional string skinPartIDs = 3;
+}
+
+message PB_OpenDevGoodsBuyDialogHC {
+  optional int32 itemid = 1;
+  optional string desc = 2;
+}
+
+message PB_PlayGraphicsHC {
+  optional int32 Operateid = 1;
+  repeated .game.common.PB_GraphicsAttr graphicsinfo = 2;
+}
+
+message PB_GodTempleCreateHC {
+  optional bool onoff = 1;
+  optional int32 worldid = 2;
+}
+
+message PB_SFActivity_HC {
+  optional int32 type = 1;
+  optional int32 taskId = 2;
+  optional int32 value = 3;
+}
+
+message PB_ShapeAdditionAnimHC {
+  required int32 Uin = 1;
+  required bool status = 2;
+}
+
+message PB_OneHomelandRanchAnimal {
+  optional int32 SeedID = 1;
+  optional int32 GrowthTime = 2;
+  optional int32 FeedTime = 3;
+  optional int32 HungerTime = 4;
+  optional int32 Stage = 5;
+  optional bool HungerFlag = 6;
+  optional string Serverid = 7;
+}
+
+message PB_HomelandRanchInfoHC {
+  required bool full = 1;
+  repeated PB_OneHomelandRanchAnimal Animals = 2;
+}
+
+message PB_UseItemByHomelandHC {
+  required int32 ItemID = 1;
+  required int32 ItemNum = 2;
+}
+
+message PB_CustomBaseModelHC {
+  optional int32 Uin = 1;
+  optional int32 TeamId = 2;
+  optional string ModelData = 3;
+}
+
+message PB_ChangeActorModelHC {
+  repeated uint64 ObjID = 1;
+  repeated string modelID = 2;
+}
+
+message PB_NotifiyActorModelHC {
+  repeated string modelID = 1;
+  repeated string modelData = 2;
+}

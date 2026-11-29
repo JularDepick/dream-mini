@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+    <ImageView android:id="@id/iv_banner" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="fitXY" android:minHeight="6e+01dip"/>
+    <ImageView android:layout_gravity="center|right|top" android:id="@id/iv_close" android:paddingLeft="1e+01dip" android:paddingTop="5dip" android:paddingRight="5dip" android:paddingBottom="1e+01dip" android:focusable="true" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/qys_close_layer"/>
+    <LinearLayout android:gravity="right" android:layout_gravity="bottom|center|right" android:orientation="horizontal" android:background="@drawable/qys_logo_bg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="4dip" android:layout_marginBottom="3dip">
+        <ImageView style="@style/qys_logo_pic"/>
+        <TextView style="@style/qys_logo_test"/>
+    </LinearLayout>
+</FrameLayout>

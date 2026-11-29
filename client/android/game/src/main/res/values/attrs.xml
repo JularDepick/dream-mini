@@ -1,0 +1,926 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  由 dex 的 R$styleable int[] 载荷与 resources.arsc 的 attr 定义反推重建。
+  顺序: attr 定义按资源 id 升序; declare-styleable 内 attr 按原 int[] 数组下标。
+-->
+<resources>
+
+    <!-- attr 定义 (格式与枚举/标志项取自 arsc) -->
+    <attr name="actionBarDivider" format="reference"/>
+    <attr name="actionBarItemBackground" format="reference"/>
+    <attr name="actionBarPopupTheme" format="reference"/>
+    <attr name="actionBarSize" format="dimension|enum">
+        <enum name="wrap_content" value="0x00000000"/>
+    </attr>
+    <attr name="actionBarSplitStyle" format="reference"/>
+    <attr name="actionBarStyle" format="reference"/>
+    <attr name="actionBarTabBarStyle" format="reference"/>
+    <attr name="actionBarTabStyle" format="reference"/>
+    <attr name="actionBarTabTextStyle" format="reference"/>
+    <attr name="actionBarTheme" format="reference"/>
+    <attr name="actionBarWidgetTheme" format="reference"/>
+    <attr name="actionButtonStyle" format="reference"/>
+    <attr name="actionDropDownStyle" format="reference"/>
+    <attr name="actionLayout" format="reference"/>
+    <attr name="actionMenuTextAppearance" format="reference"/>
+    <attr name="actionMenuTextColor" format="reference|color"/>
+    <attr name="actionModeBackground" format="reference"/>
+    <attr name="actionModeCloseButtonStyle" format="reference"/>
+    <attr name="actionModeCloseDrawable" format="reference"/>
+    <attr name="actionModeCopyDrawable" format="reference"/>
+    <attr name="actionModeCutDrawable" format="reference"/>
+    <attr name="actionModeFindDrawable" format="reference"/>
+    <attr name="actionModePasteDrawable" format="reference"/>
+    <attr name="actionModePopupWindowStyle" format="reference"/>
+    <attr name="actionModeSelectAllDrawable" format="reference"/>
+    <attr name="actionModeShareDrawable" format="reference"/>
+    <attr name="actionModeSplitBackground" format="reference"/>
+    <attr name="actionModeStyle" format="reference"/>
+    <attr name="actionModeWebSearchDrawable" format="reference"/>
+    <attr name="actionOverflowButtonStyle" format="reference"/>
+    <attr name="actionOverflowMenuStyle" format="reference"/>
+    <attr name="actionProviderClass" format="string"/>
+    <attr name="actionViewClass" format="string"/>
+    <attr name="activityChooserViewStyle" format="reference"/>
+    <attr name="alertDialogButtonGroupStyle" format="reference"/>
+    <attr name="alertDialogCenterButtons" format="boolean"/>
+    <attr name="alertDialogStyle" format="reference"/>
+    <attr name="alertDialogTheme" format="reference"/>
+    <attr name="allowStacking" format="boolean"/>
+    <attr name="alpha" format="float"/>
+    <attr name="alphabeticModifiers" format="flags">
+        <flag name="ALT" value="0x00000002"/>
+        <flag name="CTRL" value="0x00001000"/>
+        <flag name="FUNCTION" value="0x00000008"/>
+        <flag name="META" value="0x00010000"/>
+        <flag name="SHIFT" value="0x00000001"/>
+        <flag name="SYM" value="0x00000004"/>
+    </attr>
+    <attr name="arrowHeadLength" format="dimension"/>
+    <attr name="arrowShaftLength" format="dimension"/>
+    <attr name="aspectRatio" format="string"/>
+    <attr name="autoCompleteTextViewStyle" format="reference"/>
+    <attr name="autoFocus" format="boolean"/>
+    <attr name="autoSizeMaxTextSize" format="dimension"/>
+    <attr name="autoSizeMinTextSize" format="dimension"/>
+    <attr name="autoSizePresetSizes" format="reference"/>
+    <attr name="autoSizeStepGranularity" format="dimension"/>
+    <attr name="autoSizeTextType" format="enum">
+        <enum name="none" value="0x00000000"/>
+        <enum name="uniform" value="0x00000001"/>
+    </attr>
+    <attr name="background" format="reference"/>
+    <attr name="backgroundSplit" format="reference|color"/>
+    <attr name="backgroundStacked" format="reference|color"/>
+    <attr name="backgroundTint" format="color"/>
+    <attr name="backgroundTintMode" format="enum">
+        <enum name="add" value="0x00000010"/>
+        <enum name="multiply" value="0x0000000e"/>
+        <enum name="screen" value="0x0000000f"/>
+        <enum name="src_atop" value="0x00000009"/>
+        <enum name="src_in" value="0x00000005"/>
+        <enum name="src_over" value="0x00000003"/>
+    </attr>
+    <attr name="barLength" format="dimension"/>
+    <attr name="borderlessButtonStyle" format="reference"/>
+    <attr name="buttonBarButtonStyle" format="reference"/>
+    <attr name="buttonBarNegativeButtonStyle" format="reference"/>
+    <attr name="buttonBarNeutralButtonStyle" format="reference"/>
+    <attr name="buttonBarPositiveButtonStyle" format="reference"/>
+    <attr name="buttonBarStyle" format="reference"/>
+    <attr name="buttonGravity" format="flags">
+        <flag name="bottom" value="0x00000050"/>
+        <flag name="top" value="0x00000030"/>
+    </attr>
+    <attr name="buttonPanelSideLayout" format="reference"/>
+    <attr name="buttonStyle" format="reference"/>
+    <attr name="buttonStyleSmall" format="reference"/>
+    <attr name="buttonTint" format="color"/>
+    <attr name="buttonTintMode" format="enum">
+        <enum name="add" value="0x00000010"/>
+        <enum name="multiply" value="0x0000000e"/>
+        <enum name="screen" value="0x0000000f"/>
+        <enum name="src_atop" value="0x00000009"/>
+        <enum name="src_in" value="0x00000005"/>
+        <enum name="src_over" value="0x00000003"/>
+    </attr>
+    <attr name="checkboxStyle" format="reference"/>
+    <attr name="checkedTextViewStyle" format="reference"/>
+    <attr name="civAutoScanEnable" format="boolean"/>
+    <attr name="civGuideLineColor" format="color"/>
+    <attr name="civGuideLineWidth" format="dimension"/>
+    <attr name="civLineColor" format="color"/>
+    <attr name="civLineWidth" format="dimension"/>
+    <attr name="civMagnifierCrossColor" format="color"/>
+    <attr name="civMaskAlpha" format="integer"/>
+    <attr name="civPointColor" format="color"/>
+    <attr name="civPointFillAlpha" format="integer"/>
+    <attr name="civPointFillColor" format="color"/>
+    <attr name="civPointWidth" format="dimension"/>
+    <attr name="civShowEdgeMidPoint" format="boolean"/>
+    <attr name="civShowGuideLine" format="boolean"/>
+    <attr name="civShowMagnifier" format="boolean"/>
+    <attr name="closeIcon" format="reference"/>
+    <attr name="closeItemLayout" format="reference"/>
+    <attr name="collapseContentDescription" format="string"/>
+    <attr name="collapseIcon" format="reference"/>
+    <attr name="color" format="color"/>
+    <attr name="colorAccent" format="color"/>
+    <attr name="colorBackgroundFloating" format="color"/>
+    <attr name="colorButtonNormal" format="color"/>
+    <attr name="colorControlActivated" format="color"/>
+    <attr name="colorControlHighlight" format="color"/>
+    <attr name="colorControlNormal" format="color"/>
+    <attr name="colorError" format="reference|color"/>
+    <attr name="colorPrimary" format="color"/>
+    <attr name="colorPrimaryDark" format="color"/>
+    <attr name="colorSwitchThumbNormal" format="color"/>
+    <attr name="commitIcon" format="reference"/>
+    <attr name="contentDescription" format="string"/>
+    <attr name="contentInsetEnd" format="dimension"/>
+    <attr name="contentInsetEndWithActions" format="dimension"/>
+    <attr name="contentInsetLeft" format="dimension"/>
+    <attr name="contentInsetRight" format="dimension"/>
+    <attr name="contentInsetStart" format="dimension"/>
+    <attr name="contentInsetStartWithNavigation" format="dimension"/>
+    <attr name="controlBackground" format="reference"/>
+    <attr name="customNavigationLayout" format="reference"/>
+    <attr name="defaultQueryHint" format="string"/>
+    <attr name="dialogPreferredPadding" format="dimension"/>
+    <attr name="dialogTheme" format="reference"/>
+    <attr name="displayOptions" format="flags">
+        <flag name="disableHome" value="0x00000020"/>
+        <flag name="homeAsUp" value="0x00000004"/>
+        <flag name="none" value="0x00000000"/>
+        <flag name="showCustom" value="0x00000010"/>
+        <flag name="showHome" value="0x00000002"/>
+        <flag name="showTitle" value="0x00000008"/>
+        <flag name="useLogo" value="0x00000001"/>
+    </attr>
+    <attr name="divider" format="reference"/>
+    <attr name="dividerHorizontal" format="reference"/>
+    <attr name="dividerPadding" format="dimension"/>
+    <attr name="dividerVertical" format="reference"/>
+    <attr name="drawableSize" format="dimension"/>
+    <attr name="drawerArrowStyle" format="reference"/>
+    <attr name="dropDownListViewStyle" format="reference"/>
+    <attr name="dropdownListPreferredItemHeight" format="dimension"/>
+    <attr name="editTextBackground" format="reference"/>
+    <attr name="editTextColor" format="reference|color"/>
+    <attr name="editTextStyle" format="reference"/>
+    <attr name="elevation" format="dimension"/>
+    <attr name="expandActivityOverflowButtonDrawable" format="reference"/>
+    <attr name="facing" format="enum">
+        <enum name="back" value="0x00000000"/>
+        <enum name="front" value="0x00000001"/>
+    </attr>
+    <attr name="fastScrollEnabled" format="boolean"/>
+    <attr name="fastScrollHorizontalThumbDrawable" format="reference"/>
+    <attr name="fastScrollHorizontalTrackDrawable" format="reference"/>
+    <attr name="fastScrollVerticalThumbDrawable" format="reference"/>
+    <attr name="fastScrollVerticalTrackDrawable" format="reference"/>
+    <attr name="flash" format="enum">
+        <enum name="auto" value="0x00000003"/>
+        <enum name="off" value="0x00000000"/>
+        <enum name="on" value="0x00000001"/>
+        <enum name="redEye" value="0x00000004"/>
+        <enum name="torch" value="0x00000002"/>
+    </attr>
+    <attr name="fontFamily" format="string"/>
+    <attr name="freezesAnimation" format="boolean"/>
+    <attr name="gapBetweenBars" format="dimension"/>
+    <attr name="gifSource" format="reference|string"/>
+    <attr name="goIcon" format="reference"/>
+    <attr name="height" format="dimension"/>
+    <attr name="hideOnContentScroll" format="boolean"/>
+    <attr name="homeAsUpIndicator" format="reference"/>
+    <attr name="homeLayout" format="reference"/>
+    <attr name="icon" format="reference"/>
+    <attr name="iconTint" format="color"/>
+    <attr name="iconTintMode" format="enum">
+        <enum name="add" value="0x00000010"/>
+        <enum name="multiply" value="0x0000000e"/>
+        <enum name="screen" value="0x0000000f"/>
+        <enum name="src_atop" value="0x00000009"/>
+        <enum name="src_in" value="0x00000005"/>
+        <enum name="src_over" value="0x00000003"/>
+    </attr>
+    <attr name="iconifiedByDefault" format="boolean"/>
+    <attr name="imageButtonStyle" format="reference"/>
+    <attr name="indeterminateProgressStyle" format="reference"/>
+    <attr name="initialActivityCount" format="string"/>
+    <attr name="isLightTheme" format="boolean"/>
+    <attr name="isOpaque" format="boolean"/>
+    <attr name="itemPadding" format="dimension"/>
+    <attr name="ksad_clipBackground" format="boolean"/>
+    <attr name="ksad_radius" format="dimension"/>
+    <attr name="layout" format="reference"/>
+    <attr name="layoutManager" format="string"/>
+    <attr name="listChoiceBackgroundIndicator" format="reference"/>
+    <attr name="listDividerAlertDialog" format="reference"/>
+    <attr name="listItemLayout" format="reference"/>
+    <attr name="listLayout" format="reference"/>
+    <attr name="listMenuViewStyle" format="reference"/>
+    <attr name="listPopupWindowStyle" format="reference"/>
+    <attr name="listPreferredItemHeight" format="dimension"/>
+    <attr name="listPreferredItemHeightLarge" format="dimension"/>
+    <attr name="listPreferredItemHeightSmall" format="dimension"/>
+    <attr name="listPreferredItemPaddingLeft" format="dimension"/>
+    <attr name="listPreferredItemPaddingRight" format="dimension"/>
+    <attr name="logo" format="reference"/>
+    <attr name="logoDescription" format="string"/>
+    <attr name="maskview_area_bg_alpha" format="integer"/>
+    <attr name="maskview_area_bg_color" format="color"/>
+    <attr name="maskview_line_alpha" format="integer"/>
+    <attr name="maskview_line_color" format="color"/>
+    <attr name="maskview_line_stroke" format="dimension"/>
+    <attr name="maxButtonHeight" format="dimension"/>
+    <attr name="measureWithLargestChild" format="boolean"/>
+    <attr name="metaButtonBarButtonStyle" format="reference"/>
+    <attr name="metaButtonBarStyle" format="reference"/>
+    <attr name="multiChoiceItemLayout" format="reference"/>
+    <attr name="navigationContentDescription" format="string"/>
+    <attr name="navigationIcon" format="reference"/>
+    <attr name="navigationMode" format="enum">
+        <enum name="listMode" value="0x00000001"/>
+        <enum name="normal" value="0x00000000"/>
+        <enum name="tabMode" value="0x00000002"/>
+    </attr>
+    <attr name="numericModifiers" format="flags">
+        <flag name="ALT" value="0x00000002"/>
+        <flag name="CTRL" value="0x00001000"/>
+        <flag name="FUNCTION" value="0x00000008"/>
+        <flag name="META" value="0x00010000"/>
+        <flag name="SHIFT" value="0x00000001"/>
+        <flag name="SYM" value="0x00000004"/>
+    </attr>
+    <attr name="overlapAnchor" format="boolean"/>
+    <attr name="paddingBottomNoButtons" format="dimension"/>
+    <attr name="paddingEnd" format="dimension"/>
+    <attr name="paddingStart" format="dimension"/>
+    <attr name="paddingTopNoTitle" format="dimension"/>
+    <attr name="panelBackground" format="reference"/>
+    <attr name="panelMenuListTheme" format="reference"/>
+    <attr name="panelMenuListWidth" format="dimension"/>
+    <attr name="popupMenuStyle" format="reference"/>
+    <attr name="popupTheme" format="reference"/>
+    <attr name="popupWindowStyle" format="reference"/>
+    <attr name="preserveIconSpacing" format="boolean"/>
+    <attr name="progressBarPadding" format="dimension"/>
+    <attr name="progressBarStyle" format="reference"/>
+    <attr name="queryBackground" format="reference"/>
+    <attr name="queryHint" format="string"/>
+    <attr name="radioButtonStyle" format="reference"/>
+    <attr name="ratingBarStyle" format="reference"/>
+    <attr name="ratingBarStyleIndicator" format="reference"/>
+    <attr name="ratingBarStyleSmall" format="reference"/>
+    <attr name="reverseLayout" format="boolean"/>
+    <attr name="searchHintIcon" format="reference"/>
+    <attr name="searchIcon" format="reference"/>
+    <attr name="searchViewStyle" format="reference"/>
+    <attr name="seekBarStyle" format="reference"/>
+    <attr name="selectableItemBackground" format="reference"/>
+    <attr name="selectableItemBackgroundBorderless" format="reference"/>
+    <attr name="showAsAction" format="flags">
+        <flag name="always" value="0x00000002"/>
+        <flag name="collapseActionView" value="0x00000008"/>
+        <flag name="ifRoom" value="0x00000001"/>
+        <flag name="never" value="0x00000000"/>
+        <flag name="withText" value="0x00000004"/>
+    </attr>
+    <attr name="showDividers" format="flags">
+        <flag name="beginning" value="0x00000001"/>
+        <flag name="end" value="0x00000004"/>
+        <flag name="middle" value="0x00000002"/>
+        <flag name="none" value="0x00000000"/>
+    </attr>
+    <attr name="showText" format="boolean"/>
+    <attr name="showTitle" format="boolean"/>
+    <attr name="singleChoiceItemLayout" format="reference"/>
+    <attr name="spanCount" format="integer"/>
+    <attr name="spinBars" format="boolean"/>
+    <attr name="spinnerDropDownItemStyle" format="reference"/>
+    <attr name="spinnerStyle" format="reference"/>
+    <attr name="splitTrack" format="boolean"/>
+    <attr name="srcCompat" format="reference"/>
+    <attr name="stackFromEnd" format="boolean"/>
+    <attr name="state_above_anchor" format="boolean"/>
+    <attr name="subMenuArrow" format="reference"/>
+    <attr name="submitBackground" format="reference"/>
+    <attr name="subtitle" format="string"/>
+    <attr name="subtitleTextAppearance" format="reference"/>
+    <attr name="subtitleTextColor" format="color"/>
+    <attr name="subtitleTextStyle" format="reference"/>
+    <attr name="suggestionRowLayout" format="reference"/>
+    <attr name="switchMinWidth" format="dimension"/>
+    <attr name="switchPadding" format="dimension"/>
+    <attr name="switchStyle" format="reference"/>
+    <attr name="switchTextAppearance" format="reference"/>
+    <attr name="textAllCaps" format="reference|boolean"/>
+    <attr name="textAppearanceLargePopupMenu" format="reference"/>
+    <attr name="textAppearanceListItem" format="reference"/>
+    <attr name="textAppearanceListItemSecondary" format="reference"/>
+    <attr name="textAppearanceListItemSmall" format="reference"/>
+    <attr name="textAppearancePopupMenuHeader" format="reference"/>
+    <attr name="textAppearanceSearchResultSubtitle" format="reference"/>
+    <attr name="textAppearanceSearchResultTitle" format="reference"/>
+    <attr name="textAppearanceSmallPopupMenu" format="reference"/>
+    <attr name="textColorAlertDialogListItem" format="reference|color"/>
+    <attr name="textColorSearchUrl" format="reference|color"/>
+    <attr name="theme" format="reference"/>
+    <attr name="thickness" format="dimension"/>
+    <attr name="thumbTextPadding" format="dimension"/>
+    <attr name="thumbTint" format="color"/>
+    <attr name="thumbTintMode" format="enum">
+        <enum name="add" value="0x00000010"/>
+        <enum name="multiply" value="0x0000000e"/>
+        <enum name="screen" value="0x0000000f"/>
+        <enum name="src_atop" value="0x00000009"/>
+        <enum name="src_in" value="0x00000005"/>
+        <enum name="src_over" value="0x00000003"/>
+    </attr>
+    <attr name="tickMark" format="reference"/>
+    <attr name="tickMarkTint" format="color"/>
+    <attr name="tickMarkTintMode" format="enum">
+        <enum name="add" value="0x00000010"/>
+        <enum name="multiply" value="0x0000000e"/>
+        <enum name="screen" value="0x0000000f"/>
+        <enum name="src_atop" value="0x00000009"/>
+        <enum name="src_in" value="0x00000005"/>
+        <enum name="src_over" value="0x00000003"/>
+    </attr>
+    <attr name="tint" format="color"/>
+    <attr name="tintMode" format="enum">
+        <enum name="add" value="0x00000010"/>
+        <enum name="multiply" value="0x0000000e"/>
+        <enum name="screen" value="0x0000000f"/>
+        <enum name="src_atop" value="0x00000009"/>
+        <enum name="src_in" value="0x00000005"/>
+        <enum name="src_over" value="0x00000003"/>
+    </attr>
+    <attr name="title" format="string"/>
+    <attr name="titleMargin" format="dimension"/>
+    <attr name="titleMarginBottom" format="dimension"/>
+    <attr name="titleMarginEnd" format="dimension"/>
+    <attr name="titleMarginStart" format="dimension"/>
+    <attr name="titleMarginTop" format="dimension"/>
+    <attr name="titleMargins" format="dimension"/>
+    <attr name="titleTextAppearance" format="reference"/>
+    <attr name="titleTextColor" format="color"/>
+    <attr name="titleTextStyle" format="reference"/>
+    <attr name="toolbarNavigationButtonStyle" format="reference"/>
+    <attr name="toolbarStyle" format="reference"/>
+    <attr name="tooltipForegroundColor" format="reference|color"/>
+    <attr name="tooltipFrameBackground" format="reference"/>
+    <attr name="tooltipText" format="string"/>
+    <attr name="track" format="reference"/>
+    <attr name="trackTint" format="color"/>
+    <attr name="trackTintMode" format="enum">
+        <enum name="add" value="0x00000010"/>
+        <enum name="multiply" value="0x0000000e"/>
+        <enum name="screen" value="0x0000000f"/>
+        <enum name="src_atop" value="0x00000009"/>
+        <enum name="src_in" value="0x00000005"/>
+        <enum name="src_over" value="0x00000003"/>
+    </attr>
+    <attr name="unit_height" format="integer"/>
+    <attr name="unit_id" format="string"/>
+    <attr name="unit_size" format="enum">
+        <enum name="banner_size" value="0x00000000"/>
+        <enum name="native_11to4_size" value="0x00000007"/>
+        <enum name="native_16to9_size" value="0x00000004"/>
+        <enum name="native_1to1_size" value="0x00000006"/>
+        <enum name="native_2to1_size" value="0x00000002"/>
+        <enum name="native_3to2_size" value="0x00000003"/>
+        <enum name="native_4to3_size" value="0x00000005"/>
+        <enum name="native_size" value="0x00000001"/>
+    </attr>
+    <attr name="unit_width" format="integer"/>
+    <attr name="voiceIcon" format="reference"/>
+    <attr name="windowActionBar" format="boolean"/>
+    <attr name="windowActionBarOverlay" format="boolean"/>
+    <attr name="windowActionModeOverlay" format="boolean"/>
+    <attr name="windowFixedHeightMajor" format="dimension|fraction"/>
+    <attr name="windowFixedHeightMinor" format="dimension|fraction"/>
+    <attr name="windowFixedWidthMajor" format="dimension|fraction"/>
+    <attr name="windowFixedWidthMinor" format="dimension|fraction"/>
+    <attr name="windowMinWidthMajor" format="dimension|fraction"/>
+    <attr name="windowMinWidthMinor" format="dimension|fraction"/>
+    <attr name="windowNoTitle" format="boolean"/>
+
+    <!-- declare-styleable (顺序与内容取自 dex 的 int[] 载荷) -->
+    <declare-styleable name="ActionBar">
+        <attr name="background"/>
+        <attr name="backgroundSplit"/>
+        <attr name="backgroundStacked"/>
+        <attr name="contentInsetEnd"/>
+        <attr name="contentInsetEndWithActions"/>
+        <attr name="contentInsetLeft"/>
+        <attr name="contentInsetRight"/>
+        <attr name="contentInsetStart"/>
+        <attr name="contentInsetStartWithNavigation"/>
+        <attr name="customNavigationLayout"/>
+        <attr name="displayOptions"/>
+        <attr name="divider"/>
+        <attr name="elevation"/>
+        <attr name="height"/>
+        <attr name="hideOnContentScroll"/>
+        <attr name="homeAsUpIndicator"/>
+        <attr name="homeLayout"/>
+        <attr name="icon"/>
+        <attr name="indeterminateProgressStyle"/>
+        <attr name="itemPadding"/>
+        <attr name="logo"/>
+        <attr name="navigationMode"/>
+        <attr name="popupTheme"/>
+        <attr name="progressBarPadding"/>
+        <attr name="progressBarStyle"/>
+        <attr name="subtitle"/>
+        <attr name="subtitleTextStyle"/>
+        <attr name="title"/>
+        <attr name="titleTextStyle"/>
+    </declare-styleable>
+    <declare-styleable name="ActionBarLayout">
+        <attr name="android:layout_gravity"/>
+    </declare-styleable>
+    <declare-styleable name="ActionMenuItemView">
+        <attr name="android:minWidth"/>
+    </declare-styleable>
+    <declare-styleable name="ActionMenuView">
+    </declare-styleable>
+    <declare-styleable name="ActionMode">
+        <attr name="background"/>
+        <attr name="backgroundSplit"/>
+        <attr name="closeItemLayout"/>
+        <attr name="height"/>
+        <attr name="subtitleTextStyle"/>
+        <attr name="titleTextStyle"/>
+    </declare-styleable>
+    <declare-styleable name="ActivityChooserView">
+        <attr name="expandActivityOverflowButtonDrawable"/>
+        <attr name="initialActivityCount"/>
+    </declare-styleable>
+    <declare-styleable name="AlertDialog">
+        <attr name="android:layout"/>
+        <attr name="buttonPanelSideLayout"/>
+        <attr name="listItemLayout"/>
+        <attr name="listLayout"/>
+        <attr name="multiChoiceItemLayout"/>
+        <attr name="showTitle"/>
+        <attr name="singleChoiceItemLayout"/>
+    </declare-styleable>
+    <declare-styleable name="AppCompatImageView">
+        <attr name="android:src"/>
+        <attr name="srcCompat"/>
+        <attr name="tint"/>
+        <attr name="tintMode"/>
+    </declare-styleable>
+    <declare-styleable name="AppCompatSeekBar">
+        <attr name="android:thumb"/>
+        <attr name="tickMark"/>
+        <attr name="tickMarkTint"/>
+        <attr name="tickMarkTintMode"/>
+    </declare-styleable>
+    <declare-styleable name="AppCompatTextHelper">
+        <attr name="android:textAppearance"/>
+        <attr name="android:drawableTop"/>
+        <attr name="android:drawableBottom"/>
+        <attr name="android:drawableLeft"/>
+        <attr name="android:drawableRight"/>
+        <attr name="android:drawableStart"/>
+        <attr name="android:drawableEnd"/>
+    </declare-styleable>
+    <declare-styleable name="AppCompatTextView">
+        <attr name="android:textAppearance"/>
+        <attr name="autoSizeMaxTextSize"/>
+        <attr name="autoSizeMinTextSize"/>
+        <attr name="autoSizePresetSizes"/>
+        <attr name="autoSizeStepGranularity"/>
+        <attr name="autoSizeTextType"/>
+        <attr name="fontFamily"/>
+        <attr name="textAllCaps"/>
+    </declare-styleable>
+    <declare-styleable name="AppCompatTheme">
+        <attr name="android:windowIsFloating"/>
+        <attr name="android:windowAnimationStyle"/>
+        <attr name="actionBarDivider"/>
+        <attr name="actionBarItemBackground"/>
+        <attr name="actionBarPopupTheme"/>
+        <attr name="actionBarSize"/>
+        <attr name="actionBarSplitStyle"/>
+        <attr name="actionBarStyle"/>
+        <attr name="actionBarTabBarStyle"/>
+        <attr name="actionBarTabStyle"/>
+        <attr name="actionBarTabTextStyle"/>
+        <attr name="actionBarTheme"/>
+        <attr name="actionBarWidgetTheme"/>
+        <attr name="actionButtonStyle"/>
+        <attr name="actionDropDownStyle"/>
+        <attr name="actionMenuTextAppearance"/>
+        <attr name="actionMenuTextColor"/>
+        <attr name="actionModeBackground"/>
+        <attr name="actionModeCloseButtonStyle"/>
+        <attr name="actionModeCloseDrawable"/>
+        <attr name="actionModeCopyDrawable"/>
+        <attr name="actionModeCutDrawable"/>
+        <attr name="actionModeFindDrawable"/>
+        <attr name="actionModePasteDrawable"/>
+        <attr name="actionModePopupWindowStyle"/>
+        <attr name="actionModeSelectAllDrawable"/>
+        <attr name="actionModeShareDrawable"/>
+        <attr name="actionModeSplitBackground"/>
+        <attr name="actionModeStyle"/>
+        <attr name="actionModeWebSearchDrawable"/>
+        <attr name="actionOverflowButtonStyle"/>
+        <attr name="actionOverflowMenuStyle"/>
+        <attr name="activityChooserViewStyle"/>
+        <attr name="alertDialogButtonGroupStyle"/>
+        <attr name="alertDialogCenterButtons"/>
+        <attr name="alertDialogStyle"/>
+        <attr name="alertDialogTheme"/>
+        <attr name="autoCompleteTextViewStyle"/>
+        <attr name="borderlessButtonStyle"/>
+        <attr name="buttonBarButtonStyle"/>
+        <attr name="buttonBarNegativeButtonStyle"/>
+        <attr name="buttonBarNeutralButtonStyle"/>
+        <attr name="buttonBarPositiveButtonStyle"/>
+        <attr name="buttonBarStyle"/>
+        <attr name="buttonStyle"/>
+        <attr name="buttonStyleSmall"/>
+        <attr name="checkboxStyle"/>
+        <attr name="checkedTextViewStyle"/>
+        <attr name="colorAccent"/>
+        <attr name="colorBackgroundFloating"/>
+        <attr name="colorButtonNormal"/>
+        <attr name="colorControlActivated"/>
+        <attr name="colorControlHighlight"/>
+        <attr name="colorControlNormal"/>
+        <attr name="colorError"/>
+        <attr name="colorPrimary"/>
+        <attr name="colorPrimaryDark"/>
+        <attr name="colorSwitchThumbNormal"/>
+        <attr name="controlBackground"/>
+        <attr name="dialogPreferredPadding"/>
+        <attr name="dialogTheme"/>
+        <attr name="dividerHorizontal"/>
+        <attr name="dividerVertical"/>
+        <attr name="dropDownListViewStyle"/>
+        <attr name="dropdownListPreferredItemHeight"/>
+        <attr name="editTextBackground"/>
+        <attr name="editTextColor"/>
+        <attr name="editTextStyle"/>
+        <attr name="homeAsUpIndicator"/>
+        <attr name="imageButtonStyle"/>
+        <attr name="listChoiceBackgroundIndicator"/>
+        <attr name="listDividerAlertDialog"/>
+        <attr name="listMenuViewStyle"/>
+        <attr name="listPopupWindowStyle"/>
+        <attr name="listPreferredItemHeight"/>
+        <attr name="listPreferredItemHeightLarge"/>
+        <attr name="listPreferredItemHeightSmall"/>
+        <attr name="listPreferredItemPaddingLeft"/>
+        <attr name="listPreferredItemPaddingRight"/>
+        <attr name="panelBackground"/>
+        <attr name="panelMenuListTheme"/>
+        <attr name="panelMenuListWidth"/>
+        <attr name="popupMenuStyle"/>
+        <attr name="popupWindowStyle"/>
+        <attr name="radioButtonStyle"/>
+        <attr name="ratingBarStyle"/>
+        <attr name="ratingBarStyleIndicator"/>
+        <attr name="ratingBarStyleSmall"/>
+        <attr name="searchViewStyle"/>
+        <attr name="seekBarStyle"/>
+        <attr name="selectableItemBackground"/>
+        <attr name="selectableItemBackgroundBorderless"/>
+        <attr name="spinnerDropDownItemStyle"/>
+        <attr name="spinnerStyle"/>
+        <attr name="switchStyle"/>
+        <attr name="textAppearanceLargePopupMenu"/>
+        <attr name="textAppearanceListItem"/>
+        <attr name="textAppearanceListItemSecondary"/>
+        <attr name="textAppearanceListItemSmall"/>
+        <attr name="textAppearancePopupMenuHeader"/>
+        <attr name="textAppearanceSearchResultSubtitle"/>
+        <attr name="textAppearanceSearchResultTitle"/>
+        <attr name="textAppearanceSmallPopupMenu"/>
+        <attr name="textColorAlertDialogListItem"/>
+        <attr name="textColorSearchUrl"/>
+        <attr name="toolbarNavigationButtonStyle"/>
+        <attr name="toolbarStyle"/>
+        <attr name="tooltipForegroundColor"/>
+        <attr name="tooltipFrameBackground"/>
+        <attr name="windowActionBar"/>
+        <attr name="windowActionBarOverlay"/>
+        <attr name="windowActionModeOverlay"/>
+        <attr name="windowFixedHeightMajor"/>
+        <attr name="windowFixedHeightMinor"/>
+        <attr name="windowFixedWidthMajor"/>
+        <attr name="windowFixedWidthMinor"/>
+        <attr name="windowMinWidthMajor"/>
+        <attr name="windowMinWidthMinor"/>
+        <attr name="windowNoTitle"/>
+    </declare-styleable>
+    <declare-styleable name="AppPlayEditText">
+    </declare-styleable>
+    <declare-styleable name="AppPlayGLView">
+    </declare-styleable>
+    <declare-styleable name="AppPlayUpdateLayout">
+    </declare-styleable>
+    <declare-styleable name="ButtonBarContainerTheme">
+        <attr name="metaButtonBarButtonStyle"/>
+        <attr name="metaButtonBarStyle"/>
+    </declare-styleable>
+    <declare-styleable name="ButtonBarLayout">
+        <attr name="allowStacking"/>
+    </declare-styleable>
+    <declare-styleable name="CameraView">
+        <attr name="android:adjustViewBounds"/>
+        <attr name="aspectRatio"/>
+        <attr name="autoFocus"/>
+        <attr name="facing"/>
+        <attr name="flash"/>
+    </declare-styleable>
+    <declare-styleable name="ColorStateListItem">
+        <attr name="android:color"/>
+        <attr name="android:alpha"/>
+        <attr name="alpha"/>
+    </declare-styleable>
+    <declare-styleable name="CompoundButton">
+        <attr name="android:button"/>
+        <attr name="buttonTint"/>
+        <attr name="buttonTintMode"/>
+    </declare-styleable>
+    <declare-styleable name="CoordinatorLayout">
+        <attr name="keylines"/>
+        <attr name="statusBarBackground"/>
+    </declare-styleable>
+    <declare-styleable name="CoordinatorLayout_Layout">
+        <attr name="android:layout_gravity"/>
+        <attr name="layout_anchor"/>
+        <attr name="layout_anchorGravity"/>
+        <attr name="layout_behavior"/>
+        <attr name="layout_dodgeInsetEdges"/>
+        <attr name="layout_insetEdge"/>
+        <attr name="layout_keyline"/>
+    </declare-styleable>
+    <declare-styleable name="CropImageView">
+        <attr name="civAutoScanEnable"/>
+        <attr name="civGuideLineColor"/>
+        <attr name="civGuideLineWidth"/>
+        <attr name="civLineColor"/>
+        <attr name="civLineWidth"/>
+        <attr name="civMagnifierCrossColor"/>
+        <attr name="civMaskAlpha"/>
+        <attr name="civPointColor"/>
+        <attr name="civPointFillAlpha"/>
+        <attr name="civPointFillColor"/>
+        <attr name="civPointWidth"/>
+        <attr name="civShowEdgeMidPoint"/>
+        <attr name="civShowGuideLine"/>
+        <attr name="civShowMagnifier"/>
+    </declare-styleable>
+    <declare-styleable name="DrawerArrowToggle">
+        <attr name="arrowHeadLength"/>
+        <attr name="arrowShaftLength"/>
+        <attr name="barLength"/>
+        <attr name="color"/>
+        <attr name="drawableSize"/>
+        <attr name="gapBetweenBars"/>
+        <attr name="spinBars"/>
+        <attr name="thickness"/>
+    </declare-styleable>
+    <declare-styleable name="FontFamily">
+        <attr name="fontProviderAuthority"/>
+        <attr name="fontProviderCerts"/>
+        <attr name="fontProviderFetchStrategy"/>
+        <attr name="fontProviderFetchTimeout"/>
+        <attr name="fontProviderPackage"/>
+        <attr name="fontProviderQuery"/>
+    </declare-styleable>
+    <declare-styleable name="FontFamilyFont">
+        <attr name="android:font"/>
+        <attr name="android:fontWeight"/>
+        <attr name="android:fontStyle"/>
+        <attr name="font"/>
+        <attr name="fontStyle"/>
+        <attr name="fontWeight"/>
+    </declare-styleable>
+    <declare-styleable name="GifTextureView">
+        <attr name="gifSource"/>
+        <attr name="isOpaque"/>
+    </declare-styleable>
+    <declare-styleable name="GifView">
+        <attr name="freezesAnimation"/>
+    </declare-styleable>
+    <declare-styleable name="LinearLayoutCompat">
+        <attr name="android:gravity"/>
+        <attr name="android:orientation"/>
+        <attr name="android:baselineAligned"/>
+        <attr name="android:baselineAlignedChildIndex"/>
+        <attr name="android:weightSum"/>
+        <attr name="divider"/>
+        <attr name="dividerPadding"/>
+        <attr name="measureWithLargestChild"/>
+        <attr name="showDividers"/>
+    </declare-styleable>
+    <declare-styleable name="LinearLayoutCompat_Layout">
+        <attr name="android:layout_gravity"/>
+        <attr name="android:layout_width"/>
+        <attr name="android:layout_height"/>
+        <attr name="android:layout_weight"/>
+    </declare-styleable>
+    <declare-styleable name="ListPopupWindow">
+        <attr name="android:dropDownHorizontalOffset"/>
+        <attr name="android:dropDownVerticalOffset"/>
+    </declare-styleable>
+    <declare-styleable name="MenuGroup">
+        <attr name="android:enabled"/>
+        <attr name="android:id"/>
+        <attr name="android:visible"/>
+        <attr name="android:menuCategory"/>
+        <attr name="android:orderInCategory"/>
+        <attr name="android:checkableBehavior"/>
+    </declare-styleable>
+    <declare-styleable name="MenuItem">
+        <attr name="android:icon"/>
+        <attr name="android:enabled"/>
+        <attr name="android:id"/>
+        <attr name="android:checked"/>
+        <attr name="android:visible"/>
+        <attr name="android:menuCategory"/>
+        <attr name="android:orderInCategory"/>
+        <attr name="android:title"/>
+        <attr name="android:titleCondensed"/>
+        <attr name="android:alphabeticShortcut"/>
+        <attr name="android:numericShortcut"/>
+        <attr name="android:checkable"/>
+        <attr name="android:onClick"/>
+        <attr name="actionLayout"/>
+        <attr name="actionProviderClass"/>
+        <attr name="actionViewClass"/>
+        <attr name="alphabeticModifiers"/>
+        <attr name="contentDescription"/>
+        <attr name="iconTint"/>
+        <attr name="iconTintMode"/>
+        <attr name="numericModifiers"/>
+        <attr name="showAsAction"/>
+        <attr name="tooltipText"/>
+    </declare-styleable>
+    <declare-styleable name="MenuView">
+        <attr name="android:windowAnimationStyle"/>
+        <attr name="android:itemTextAppearance"/>
+        <attr name="android:horizontalDivider"/>
+        <attr name="android:verticalDivider"/>
+        <attr name="android:headerBackground"/>
+        <attr name="android:itemBackground"/>
+        <attr name="android:itemIconDisabledAlpha"/>
+        <attr name="preserveIconSpacing"/>
+        <attr name="subMenuArrow"/>
+    </declare-styleable>
+    <declare-styleable name="PopupWindow">
+        <attr name="android:popupBackground"/>
+        <attr name="android:popupAnimationStyle"/>
+        <attr name="overlapAnchor"/>
+    </declare-styleable>
+    <declare-styleable name="PopupWindowBackgroundState">
+        <attr name="state_above_anchor"/>
+    </declare-styleable>
+    <declare-styleable name="RecycleListView">
+        <attr name="paddingBottomNoButtons"/>
+        <attr name="paddingTopNoTitle"/>
+    </declare-styleable>
+    <declare-styleable name="RecyclerView">
+        <attr name="android:orientation"/>
+        <attr name="android:descendantFocusability"/>
+        <attr name="fastScrollEnabled"/>
+        <attr name="fastScrollHorizontalThumbDrawable"/>
+        <attr name="fastScrollHorizontalTrackDrawable"/>
+        <attr name="fastScrollVerticalThumbDrawable"/>
+        <attr name="fastScrollVerticalTrackDrawable"/>
+        <attr name="layoutManager"/>
+        <attr name="reverseLayout"/>
+        <attr name="spanCount"/>
+        <attr name="stackFromEnd"/>
+    </declare-styleable>
+    <declare-styleable name="SearchView">
+        <attr name="android:focusable"/>
+        <attr name="android:maxWidth"/>
+        <attr name="android:inputType"/>
+        <attr name="android:imeOptions"/>
+        <attr name="closeIcon"/>
+        <attr name="commitIcon"/>
+        <attr name="defaultQueryHint"/>
+        <attr name="goIcon"/>
+        <attr name="iconifiedByDefault"/>
+        <attr name="layout"/>
+        <attr name="queryBackground"/>
+        <attr name="queryHint"/>
+        <attr name="searchHintIcon"/>
+        <attr name="searchIcon"/>
+        <attr name="submitBackground"/>
+        <attr name="suggestionRowLayout"/>
+        <attr name="voiceIcon"/>
+    </declare-styleable>
+    <declare-styleable name="Spinner">
+        <attr name="android:entries"/>
+        <attr name="android:popupBackground"/>
+        <attr name="android:prompt"/>
+        <attr name="android:dropDownWidth"/>
+        <attr name="popupTheme"/>
+    </declare-styleable>
+    <declare-styleable name="SwitchCompat">
+        <attr name="android:textOn"/>
+        <attr name="android:textOff"/>
+        <attr name="android:thumb"/>
+        <attr name="showText"/>
+        <attr name="splitTrack"/>
+        <attr name="switchMinWidth"/>
+        <attr name="switchPadding"/>
+        <attr name="switchTextAppearance"/>
+        <attr name="thumbTextPadding"/>
+        <attr name="thumbTint"/>
+        <attr name="thumbTintMode"/>
+        <attr name="track"/>
+        <attr name="trackTint"/>
+        <attr name="trackTintMode"/>
+    </declare-styleable>
+    <declare-styleable name="TextAppearance">
+        <attr name="android:textSize"/>
+        <attr name="android:typeface"/>
+        <attr name="android:textStyle"/>
+        <attr name="android:textColor"/>
+        <attr name="android:textColorHint"/>
+        <attr name="android:textColorLink"/>
+        <attr name="android:shadowColor"/>
+        <attr name="android:shadowDx"/>
+        <attr name="android:shadowDy"/>
+        <attr name="android:shadowRadius"/>
+        <attr name="android:fontFamily"/>
+        <attr name="fontFamily"/>
+        <attr name="textAllCaps"/>
+    </declare-styleable>
+    <declare-styleable name="Toolbar">
+        <attr name="android:gravity"/>
+        <attr name="android:minHeight"/>
+        <attr name="buttonGravity"/>
+        <attr name="collapseContentDescription"/>
+        <attr name="collapseIcon"/>
+        <attr name="contentInsetEnd"/>
+        <attr name="contentInsetEndWithActions"/>
+        <attr name="contentInsetLeft"/>
+        <attr name="contentInsetRight"/>
+        <attr name="contentInsetStart"/>
+        <attr name="contentInsetStartWithNavigation"/>
+        <attr name="logo"/>
+        <attr name="logoDescription"/>
+        <attr name="maxButtonHeight"/>
+        <attr name="navigationContentDescription"/>
+        <attr name="navigationIcon"/>
+        <attr name="popupTheme"/>
+        <attr name="subtitle"/>
+        <attr name="subtitleTextAppearance"/>
+        <attr name="subtitleTextColor"/>
+        <attr name="title"/>
+        <attr name="titleMargin"/>
+        <attr name="titleMarginBottom"/>
+        <attr name="titleMarginEnd"/>
+        <attr name="titleMarginStart"/>
+        <attr name="titleMarginTop"/>
+        <attr name="titleMargins"/>
+        <attr name="titleTextAppearance"/>
+        <attr name="titleTextColor"/>
+    </declare-styleable>
+    <declare-styleable name="View">
+        <attr name="android:theme"/>
+        <attr name="android:focusable"/>
+        <attr name="paddingEnd"/>
+        <attr name="paddingStart"/>
+        <attr name="theme"/>
+        <attr name="unit_height"/>
+        <attr name="unit_id"/>
+        <attr name="unit_size"/>
+        <attr name="unit_width"/>
+    </declare-styleable>
+    <declare-styleable name="ViewBackgroundHelper">
+        <attr name="android:background"/>
+        <attr name="backgroundTint"/>
+        <attr name="backgroundTintMode"/>
+    </declare-styleable>
+    <declare-styleable name="ViewStubCompat">
+        <attr name="android:id"/>
+        <attr name="android:layout"/>
+        <attr name="android:inflatedId"/>
+    </declare-styleable>
+    <declare-styleable name="cameView_MaskView">
+        <attr name="maskview_area_bg_alpha"/>
+        <attr name="maskview_area_bg_color"/>
+        <attr name="maskview_line_alpha"/>
+        <attr name="maskview_line_color"/>
+        <attr name="maskview_line_stroke"/>
+    </declare-styleable>
+    <declare-styleable name="ksad_RCFrameLayout">
+        <attr name="ksad_clipBackground"/>
+        <attr name="ksad_radius"/>
+    </declare-styleable>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <ImageView android:id="@id/iv_flash" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="1e+02dip" android:minHeight="1e+02dip"/>
+    <com.quys.libs.video.QYVideoView android:id="@id/dialog_video" android:focusable="false" android:visibility="gone" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layerType="hardware"/>
+    <ImageButton android:id="@id/bn_sound" android:background="@drawable/qys_round_border" android:padding="@dimen/qys_round_border_padding" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/qys_ic_volume_off"/>
+    <ImageView android:layout_gravity="right" android:id="@id/iv_close" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/qys_icon_close"/>
+    <LinearLayout android:gravity="right" android:layout_gravity="bottom|center|right" android:orientation="horizontal" android:background="@drawable/qys_logo_bg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="4dip" android:layout_marginBottom="3dip">
+        <ImageView style="@style/qys_logo_pic"/>
+        <TextView style="@style/qys_logo_test"/>
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.kwad.sdk.feed.widget.base.RatioFrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@id/ksad_container" android:layout_width="fill_parent" android:layout_height="wrap_content">
+    <ImageView android:layout_gravity="center" android:id="@id/ksad_ad_image" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="centerCrop"/>
+    <com.kwad.sdk.widget.KsLogoView android:layout_gravity="center|left|top" android:id="@id/ksad_feed_logo" android:background="@drawable/ksad_splash_logo_bg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dip" android:layout_marginTop="12dip"/>
+    <LinearLayout android:layout_gravity="bottom" android:background="@drawable/ksad_feed_immerse_image_bg" android:layout_width="fill_parent" android:layout_height="56dip">
+        <TextView android:textSize="12dip" android:textColor="#ffffff" android:ellipsize="end" android:id="@id/ksad_ad_desc" android:layout_width="0dip" android:layout_height="15dip" android:layout_marginLeft="1e+01dip" android:layout_marginTop="31dip" android:layout_marginRight="1e+01dip" android:layout_marginBottom="1e+01dip" android:maxLines="1" android:includeFontPadding="false" android:layout_weight="1"/>
+        <ImageView android:id="@id/ksad_ad_dislike" android:layout_width="24dip" android:layout_height="24dip" android:layout_marginTop="27dip" android:layout_marginRight="1e+01dip" android:layout_marginBottom="6dip" android:src="@drawable/ksad_ad_dislike_white" android:scaleType="centerCrop"/>
+    </LinearLayout>
+</com.kwad.sdk.feed.widget.base.RatioFrameLayout>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="fill_parent">
+    <LinearLayout android:orientation="vertical" android:id="@id/content_ll" android:background="@drawable/ttdownloader_bg_ad_white_top_corner" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="-1e+03dip" android:layout_alignParentBottom="true">
+        <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16dip" android:layout_marginTop="25dip" android:layout_marginRight="16dip">
+            <com.ss.android.downloadlib.guide.install.ClipImageView android:id="@id/app_icon_iv" android:layout_width="56dip" android:layout_height="56dip" android:scaleType="centerCrop"/>
+            <LinearLayout android:layout_gravity="center_vertical" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dip">
+                <TextView android:textSize="15dip" android:textStyle="bold" android:textColor="#161823" android:ellipsize="end" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="下载完成" android:maxLines="1"/>
+                <TextView android:textSize="13dip" android:textColor="#80161823" android:ellipsize="end" android:id="@id/app_name_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dip" android:maxLines="1"/>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:id="@id/install_dialog_click_layout" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="16dip" android:layout_marginTop="2e+01dip" android:layout_marginRight="16dip">
+            <TextView android:textSize="14dip" android:textColor="@android:color/black" android:gravity="center_horizontal" android:id="@id/install_dialog_description" android:layout_width="fill_parent" android:layout_height="wrap_content" android:includeFontPadding="false"/>
+            <FrameLayout android:id="@id/local_install_hijack_layout" android:background="#ffeff1f6" android:layout_width="fill_parent" android:layout_height="148dip" android:layout_marginTop="16dip">
+                <RelativeLayout android:layout_gravity="center_horizontal" android:background="@drawable/ttdownloader_bg_phone_border" android:layout_width="272dip" android:layout_height="fill_parent" android:layout_marginLeft="35dip" android:layout_marginTop="1dip" android:layout_marginRight="35dip" android:layout_marginBottom="9dip">
+                    <LinearLayout android:gravity="center_horizontal" android:background="@drawable/ttdownloader_bg_phone_cover" android:layout_width="2.4e+02dip" android:layout_height="111dip" android:layout_centerHorizontal="true">
+                        <ViewStub android:id="@id/install_hijack_view" android:layout_width="fill_parent" android:layout_height="fill_parent"/>
+                    </LinearLayout>
+                </RelativeLayout>
+            </FrameLayout>
+        </LinearLayout>
+        <TextView android:textSize="15dip" android:textColor="@android:color/white" android:gravity="center" android:id="@id/install_app_tv" android:background="@drawable/ttdownloader_bg_ad_corner_red_button" android:layout_width="fill_parent" android:layout_height="44dip" android:layout_marginLeft="16dip" android:layout_marginTop="23dip" android:layout_marginRight="16dip" android:layout_marginBottom="16dip"/>
+    </LinearLayout>
+</RelativeLayout>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="vertical" android:background="@drawable/ksad_draw_card_white_bg" android:paddingLeft="16dip" android:paddingTop="12dip" android:paddingRight="16dip" android:paddingBottom="12dip" android:layout_width="fill_parent" android:layout_height="156dip">
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <ImageView android:id="@id/ksad_card_app_icon" android:layout_width="7e+01dip" android:layout_height="7e+01dip" android:src="@drawable/ksad_default_app_icon"/>
+        <ImageView android:id="@id/ksad_card_app_close" android:layout_width="2e+01dip" android:layout_height="2e+01dip" android:src="@drawable/ksad_draw_card_close" android:scaleType="centerCrop" android:layout_alignParentRight="true"/>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="12dip" android:layout_toRightOf="@id/ksad_card_app_icon">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="16dip" android:textStyle="bold" android:textColor="#ff303030" android:id="@id/ksad_card_app_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false"/>
+                <com.kwad.sdk.widget.KsLogoView android:id="@id/ksad_card_logo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="1e+01dip"/>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/ksad_card_app_score_container" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4dip">
+                <com.kwad.sdk.reward.widget.AppScoreView android:id="@id/ksad_card_app_score" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="1e+01dip"/>
+                <TextView android:textSize="1e+01dip" android:textColor="#6c6c6c" android:id="@id/ksad_card_app_download_count" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false"/>
+            </LinearLayout>
+            <TextView android:textSize="13dip" android:textColor="#777777" android:ellipsize="end" android:id="@id/ksad_card_app_desc" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4dip" android:maxLines="2" android:includeFontPadding="false"/>
+        </LinearLayout>
+    </RelativeLayout>
+    <com.kwad.sdk.draw.view.DrawDownloadProgressBar android:id="@id/ksad_card_app_download_btn" android:layout_width="fill_parent" android:layout_height="46dip" android:layout_marginTop="16dip"/>
+</LinearLayout>

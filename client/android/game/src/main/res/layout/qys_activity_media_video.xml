@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@android:color/black" android:layout_width="fill_parent" android:layout_height="fill_parent">
+    <FrameLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <com.quys.libs.video.QYVideoView android:id="@id/view_video" android:layout_width="fill_parent" android:layout_height="fill_parent"/>
+    </FrameLayout>
+    <RelativeLayout android:gravity="center_vertical" android:id="@id/top_layout" android:paddingLeft="1e+01dip" android:paddingRight="1e+01dip" android:layout_width="fill_parent" android:layout_height="5e+01dip" android:layout_marginTop="2e+01dip">
+        <TextView android:textSize="12sp" android:textColor="#ffffff" android:gravity="center" android:id="@id/tv_time" android:background="@drawable/qys_round_border" android:visibility="gone" android:layout_width="4e+01dip" android:layout_height="4e+01dip" android:layout_marginRight="15dip" android:layout_alignParentLeft="true" android:layout_centerVertical="true"/>
+        <ImageButton android:id="@id/bn_sound" android:background="@drawable/qys_round_border" android:padding="@dimen/qys_round_border_padding" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/qys_ic_volume_on" android:layout_toRightOf="@id/tv_time" android:layout_centerVertical="true"/>
+        <ImageButton android:id="@id/bn_close" android:background="@drawable/qys_round_border" android:padding="@dimen/qys_round_border_padding" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="15dip" android:src="@drawable/qys_ic_close" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+    </RelativeLayout>
+</FrameLayout>

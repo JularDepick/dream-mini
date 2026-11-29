@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@id/rl_reward_ad_root" android:layout_width="fill_parent" android:layout_height="fill_parent">
+    <ImageView android:id="@id/iv_image_bg" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="fitXY" android:layout_centerInParent="true"/>
+    <VideoView android:id="@id/vv_video_ad" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_centerInParent="true"/>
+    <ImageView android:id="@id/iv_sound" android:visibility="visible" android:clickable="true" android:layout_width="22dip" android:layout_height="22dip" android:layout_marginTop="2e+01dip" android:layout_marginRight="8dip" android:layout_toLeftOf="@id/tv_countdown"/>
+    <TextView android:textSize="1e+01dip" android:textColor="@android:color/white" android:gravity="center" android:id="@id/tv_countdown" android:background="@drawable/skip_bg_reward" android:clickable="true" android:layout_width="5e+01dip" android:layout_height="2e+01dip" android:layout_marginTop="2e+01dip" android:layout_marginRight="22dip" android:layout_alignParentTop="true" android:layout_alignParentRight="true"/>
+    <TextView android:textSize="12dip" android:textColor="@android:color/white" android:id="@id/tv_tip" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="2e+01dip" android:layout_marginTop="24dip" android:shadowColor="#992e2e2e" android:shadowDy="1" android:shadowRadius="3" android:layout_alignParentLeft="true" android:layout_alignParentTop="true"/>
+</RelativeLayout>

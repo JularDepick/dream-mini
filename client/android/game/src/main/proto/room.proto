@@ -1,0 +1,119 @@
+// 由 libAppPlayJNI.so 镜像中的序列化 FileDescriptorProto 还原
+// 已证实: 消息名、字段名、字段号、标签、类型与枚举取值, 两条独立信源逐条一致
+// 语法: proto2 (描述符无 syntax 字段且存在 required 标签)
+// 判据与逐消息清单见 temp/proto2/field_numbers.md 与 src/protos/decoded/field_numbers.csv
+
+// game::room, 房间服协议
+syntax = "proto2";
+
+package game.room;
+
+enum ePBRoomCmd {
+  PB_LOGIN_ROOM_SERVER_REQ = 1;
+  PB_LOGIN_ROOM_SERVER_RES = 2;
+  PB_CREATE_ROOM_REQ = 11;
+  PB_CREATE_ROOM_RES = 12;
+  PB_UPDATE_ROOM_INFO_REQ = 31;
+  PB_UPDATE_ROOM_INFO_RES = 32;
+  PB_ROOM_HEARTBEAT_REQ = 33;
+  PB_ROOM_HEARTBEAT_RES = 34;
+  PB_GET_ROOMS_INFO_REQ = 101;
+  PB_GET_ROOMS_INFO_RES = 102;
+  PB_GET_ROOMS_INFO_BY_USERS_REQ = 103;
+  PB_GET_ROOMS_INFO_BY_USERS_RES = 104;
+  PB_GET_ROOMS_INFO_BY_IS_PASSWORD_REQ = 105;
+  PB_GET_ROOMS_INFO_BY_IS_PASSWORD_RES = 106;
+  PB_GET_ROOMS_INFO_BY_STRING_REQ = 107;
+  PB_GET_ROOMS_INFO_BY_STRING_RES = 108;
+  PB_GET_ROOMS_INFO_BY_GAME_TYPE_REQ = 109;
+  PB_GET_ROOMS_INFO_BY_GAME_TYPE_RES = 110;
+  PB_GET_ROOMS_INFO_BY_GPS_REQ = 111;
+  PB_GET_ROOMS_INFO_BY_GPS_RES = 112;
+  PB_GET_ROOMS_INFO_BY_MAX_PLAYER_REQ = 113;
+  PB_GET_ROOMS_INFO_BY_MAX_PLAYER_RES = 114;
+  PB_GET_ROOMS_INFO_BY_ISP_REQ = 115;
+  PB_GET_ROOMS_INFO_BY_ISP_RES = 116;
+  PB_GET_ROOMS_INFO_BY_GAME_LABEL_REQ = 117;
+  PB_GET_ROOMS_INFO_BY_GAME_LABEL_RES = 118;
+  PB_DELETE_ROOM_REQ = 201;
+  PB_DELETE_ROOM_RES = 202;
+  PB_JOIN_ROOM_NOTIFICATION = 211;
+  PB_LEAVE_ROOM_NOTIFICATION = 213;
+  PB_JOIN_ROOM_REQ = 214;
+  PB_JOIN_ROOM_RES = 215;
+  PB_UPDATE_ROOM_OWORLD_PIC_REQ = 216;
+  PB_UPDATE_ROOM_OWORLD_PIC_RES = 217;
+  PB_SELECT_ROOM_OWORLD_PIC_REQ = 218;
+  PB_SELECT_ROOM_OWORLD_PIC_RES = 219;
+  PB_MAX_ROOM_SERVER_CMD = 255;
+}
+
+enum ePBJoinRoomResCode {
+  PB_JOIN_ROOM_SUCCESS = 0;
+  PB_JOIN_ROOM_FULL = 1;
+  PB_JOIN_ROOM_WRONG_PASSWD = 2;
+  PB_JOIN_ROOM_NOT_EXISTS = 3;
+}
+
+enum ePBRoomResCode {
+  PB_ROOM_OP_SUCCESS = 1;
+  PB_ROOM_OP_SUCCESS_LIMIT = 2;
+  PB_ROOM_OP_FAILED = 10;
+  PB_ROOM_OP_ERROR_UNKNOW = 250;
+  PB_ROOM_OP_NEARBY_SUCCESS = 3;
+}
+
+message PB_RoomInfo {
+  optional int32 OwnerUin = 1;
+  optional int32 PlayerCount = 2;
+  optional int32 MaxPlayerCount = 3;
+  optional int32 GameType = 4;
+  optional double GpsLatitude = 5;
+  optional double GpsLongtitude = 6;
+  optional int64 Timestamp = 7;
+  optional string RoomTitle = 8;
+  optional string OwnerName = 9;
+  optional string Password = 10;
+  optional string Description = 11;
+  optional string ExtraData = 12;
+  optional int32 LastPing = 13;
+  optional int32 Province = 14;
+  optional int32 Isp = 15;
+  optional int32 GameLabel = 16;
+  optional int64 OWID = 17;
+  optional int32 RegionIp = 18;
+  optional int32 ApiID = 19;
+  optional string RoomIP = 20;
+  optional int32 RoomPort = 21;
+  optional int32 GameEnv = 22;
+  optional string MapType = 23;
+  optional int32 ConnectMode = 24;
+}
+
+message PB_LoginRoomServerReq {
+  optional int32 Uin = 1;
+}
+
+message PB_SvrUrlInfo {
+  optional string Url = 1;
+  optional int32 Port = 2;
+}
+
+message PB_LoginRoomServerRes {
+  optional int32 ResultCode = 1;
+  optional int32 MaxVersion = 2;
+  optional int32 MinVersion = 3;
+  optional int32 LatestVersion = 4;
+  optional int32 Province = 5;
+  optional int32 Isp = 6;
+  optional int32 UseProxy = 7;
+}
+
+message PB_GetRoomsInfoRes {
+  optional int32 ResultCode = 1;
+  repeated PB_RoomInfo RoomInfoList = 2;
+}
+
+message PB_JoinRoomRes {
+  optional int32 Result = 1;
+}

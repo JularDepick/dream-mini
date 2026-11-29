@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="fill_parent">
+    <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ImageView android:background="@drawable/tt_playable_l_logo" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1e+01dip">
+            <ProgressBar android:id="@id/tt_playable_pb_view" android:layout_width="8e+01dip" android:layout_height="3dip" android:progress="1" android:progressDrawable="@drawable/tt_playable_progress_style" style="@android:style/Widget.ProgressBar.Horizontal"/>
+            <TextView android:textSize="12sp" android:textColor="#eeeeee" android:id="@id/tt_playable_progress_tip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="1e+01dip"/>
+        </LinearLayout>
+        <TextView android:textSize="14sp" android:textColor="#eeeeee" android:id="@id/tt_playable_play" android:background="@drawable/tt_playable_btn_bk" android:paddingLeft="24dip" android:paddingTop="8dip" android:paddingRight="24dip" android:paddingBottom="8dip" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="72dip" android:text="@string/tt_playable_btn_play"/>
+    </LinearLayout>
+</merge>

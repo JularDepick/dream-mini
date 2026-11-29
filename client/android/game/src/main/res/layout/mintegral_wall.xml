@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+    <RelativeLayout android:id="@id/mintegral_rlayout_title" android:layout_width="fill_parent" android:layout_height="56dip"/>
+    <RelativeLayout android:id="@id/mintegral_rl_indicater" android:layout_width="fill_parent" android:layout_height="5e+01dip">
+        <com.mintegral.msdk.appwall.viewpager.indicater.TabPageIndicator android:id="@id/mintegral_indicator" android:background="#000000" android:layout_width="fill_parent" android:layout_height="5e+01dip"/>
+        <com.mintegral.msdk.appwall.viewpager.indicater.UnderlinePageIndicator android:id="@id/mintegral_underline_indicator" android:layout_width="fill_parent" android:layout_height="2dip" android:layout_alignBottom="@id/mintegral_indicator"/>
+    </RelativeLayout>
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <com.mintegral.msdk.appwall.view.WallViewPager android:id="@id/mintegral_wall_pager" android:layout_width="fill_parent" android:layout_height="fill_parent"/>
+        <ImageView android:id="@id/mintegral_appwall_tab_shape" android:background="@drawable/mintegral_wall_tab_shape" android:layout_width="fill_parent" android:layout_height="8dip" android:layout_alignParentTop="true"/>
+    </RelativeLayout>
+</LinearLayout>

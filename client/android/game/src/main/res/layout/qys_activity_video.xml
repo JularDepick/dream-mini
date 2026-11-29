@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="vertical" android:background="@android:color/black" android:layout_width="fill_parent" android:layout_height="fill_parent">
+    <com.quys.libs.video.QYVideoView android:id="@id/video_view" android:focusable="false" android:clickable="false" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layerType="hardware"/>
+    <RelativeLayout android:layout_gravity="bottom" android:id="@id/layout_bottom" android:background="@drawable/qys_reward_bottom_bg" android:paddingLeft="1e+01dip" android:paddingRight="1e+01dip" android:descendantFocusability="blocksDescendants" android:layout_width="fill_parent" android:layout_height="9e+01dip" android:layout_marginLeft="1e+01dip" android:layout_marginRight="1e+01dip" android:layout_marginBottom="1e+01dip">
+        <ImageView android:id="@id/iv_icon" android:layout_width="55dip" android:layout_height="55dip" android:layout_marginRight="5dip" android:layout_alignParentLeft="true" android:layout_centerVertical="true"/>
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginRight="1e+01dip" android:layout_toLeftOf="@id/bn_detail" android:layout_toRightOf="@id/iv_icon" android:layout_centerVertical="true">
+            <TextView android:textSize="14sp" android:textColor="#404040" android:ellipsize="end" android:id="@id/tv_title" android:layout_width="fill_parent" android:layout_height="wrap_content" android:maxLines="2"/>
+            <TextView android:textSize="12sp" android:textColor="#404040" android:ellipsize="end" android:id="@id/tv_desc" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6dip" android:maxLines="2" android:layout_centerVertical="true"/>
+        </LinearLayout>
+        <Button android:textSize="12sp" android:textColor="#ffffff" android:id="@id/bn_detail" android:background="@drawable/qys_video_bn" android:layout_width="75dip" android:layout_height="4e+01dip" android:text="@string/qys_look_detail" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+        <LinearLayout android:gravity="right" android:orientation="horizontal" android:background="@drawable/qys_logo_bg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="3dip" android:layout_alignParentRight="true" android:layout_alignParentBottom="true">
+            <ImageView style="@style/qys_logo_pic"/>
+            <TextView style="@style/qys_logo_test"/>
+        </LinearLayout>
+    </RelativeLayout>
+    <RelativeLayout android:gravity="center_vertical" android:id="@id/top_layout" android:paddingLeft="1e+01dip" android:paddingRight="1e+01dip" android:layout_width="fill_parent" android:layout_height="5e+01dip" android:layout_marginTop="2e+01dip">
+        <TextView android:textSize="12sp" android:textColor="#ffffff" android:gravity="center" android:id="@id/tv_time" android:background="@drawable/qys_round_border" android:visibility="gone" android:layout_width="4e+01dip" android:layout_height="4e+01dip" android:layout_marginRight="15dip" android:layout_alignParentLeft="true" android:layout_centerVertical="true"/>
+        <ImageButton android:id="@id/bn_sound" android:background="@drawable/qys_round_border" android:padding="@dimen/qys_round_border_padding" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/qys_ic_volume_on" android:layout_toRightOf="@id/tv_time" android:layout_centerVertical="true"/>
+        <ImageButton android:id="@id/bn_close" android:background="@drawable/qys_round_border" android:padding="@dimen/qys_round_border_padding" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="15dip" android:src="@drawable/qys_ic_close" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+    </RelativeLayout>
+    <FrameLayout android:id="@id/layout_video_end" android:background="#b0000000" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <WebView android:id="@id/web_vodeo_end" android:focusable="true" android:visibility="gone" android:clickable="true" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layerType="hardware"/>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/native_end" android:paddingLeft="1e+01dip" android:paddingRight="1e+01dip" android:descendantFocusability="blocksDescendants" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <ImageView android:id="@id/iv_end_pic" android:layout_width="wrap_content" android:layout_height="wrap_content" android:adjustViewBounds="true" android:maxHeight="3.5e+02dip"/>
+            <TextView android:textSize="16sp" android:textColor="#ffffff" android:id="@id/tv_end_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1e+01dip"/>
+            <TextView android:textSize="12sp" android:textColor="#ffffff" android:id="@id/tv_end_desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1e+01dip"/>
+            <Button android:textSize="12sp" android:textColor="#ffffff" android:id="@id/bn_end_skip" android:background="@drawable/qys_bn_normal" android:layout_width="2e+02dip" android:layout_height="45dip" android:layout_marginTop="15dip" android:text="@string/qys_look_detail"/>
+        </LinearLayout>
+        <Button android:textSize="14sp" android:textColor="@android:color/white" android:layout_gravity="right" android:id="@id/bn_end_close" android:background="@drawable/qys_close_ad" android:paddingLeft="1e+01dip" android:paddingRight="1e+01dip" android:layout_width="wrap_content" android:layout_height="35dip" android:layout_marginTop="2e+01dip" android:layout_marginRight="15dip" android:text="@string/qys_close_ad"/>
+        <LinearLayout android:gravity="right" android:layout_gravity="bottom|center|right" android:orientation="horizontal" android:background="@drawable/qys_logo_bg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="1e+01dip" android:layout_marginBottom="1e+01dip">
+            <ImageView style="@style/qys_logo_pic"/>
+            <TextView style="@style/qys_logo_test"/>
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

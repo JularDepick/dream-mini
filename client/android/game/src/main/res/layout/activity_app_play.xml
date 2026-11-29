@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="#0099cc" android:layout_width="fill_parent" android:layout_height="fill_parent">
+    <TextView android:textSize="5e+01sp" android:textStyle="bold" android:textColor="#33b5e5" android:gravity="center" android:id="@id/fullscreen_content" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="@string/dummy_content" android:keepScreenOn="true"/>
+    <FrameLayout android:fitsSystemWindows="true" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:layout_gravity="bottom|center" android:orientation="horizontal" android:id="@id/fullscreen_content_controls" android:background="@color/black_overlay" android:layout_width="fill_parent" android:layout_height="wrap_content" style="?attr/metaButtonBarStyle">
+            <Button android:id="@id/dummy_button" android:layout_width="0dip" android:layout_height="wrap_content" android:text="@string/dummy_button" android:layout_weight="1" style="?attr/metaButtonBarButtonStyle"/>
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

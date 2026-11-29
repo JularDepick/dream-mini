@@ -1,0 +1,892 @@
+// 由 libAppPlayJNI.so 镜像中的序列化 FileDescriptorProto 还原
+// 已证实: 消息名、字段名、字段号、标签、类型与枚举取值, 两条独立信源逐条一致
+// 语法: proto2 (描述符无 syntax 字段且存在 required 标签)
+// 判据与逐消息清单见 temp/proto2/field_numbers.md 与 src/protos/decoded/field_numbers.csv
+
+// game::common, 公共结构与枚举
+syntax = "proto2";
+
+package game.common;
+
+enum ePBErrorCode {
+  PB_ERROR_UNKNOWN = 1;
+  PB_ERROR_WRONG_MSG_CODE = 11;
+  PB_ERROR_WRONG_REQUESTER = 12;
+  PB_ERROR_WRONG_ARGS = 13;
+  PB_ERROR_PLAYER_NOT_LOGIN = 14;
+  PB_ERROR_ILLEGAL_ARGS = 15;
+  PB_ERROR_OP_NOT_FOUND = 16;
+  PB_ERROR_BACKPACK_FULL = 21;
+  PB_ERROR_STORAGE_FULL = 22;
+  PB_ERROR_ENCHANT_NOT_ENOUGH = 25;
+  PB_ERROR_ENCHANT_FAILED = 26;
+  PB_ERROR_ENCHANT_NOT_CHANGED = 27;
+  PB_ERROR_CRAFT_NOT_ENOUGH = 28;
+  PB_ERROR_STAR_NOT_ENOUGH = 29;
+  PB_ERROR_REPAIR_NOT_ENOUGH = 30;
+  PB_ERROR_REPAIR_NOT_DAMAGED = 31;
+  PB_ERROR_ROLE_ENTER_BANNED = 10011;
+  PB_ERROR_ROLE_ENTER_TOO_OFTEN = 10012;
+  PB_ERROR_ROLE_ENTER_SERVER_FULL = 10013;
+  PB_ERROR_ROLE_MOVE_ILLEGAL_POS = 20031;
+  PB_MAX_ERROR_CODE = 102410;
+}
+
+enum ePBMsgCode {
+  PB_REQ_ERROR_HC = 10;
+  PB_HEARTBEAT_CH = 11;
+  PB_HEARTBEAT_HC = 12;
+  PB_SYNC_CHUNK_DATA_CH = 101;
+  PB_SYNC_CHUNK_DATA_HC = 102;
+  PB_BLOCK_DATA_UPDATE_CH = 103;
+  PB_BLOCK_DATA_UPDATE_HC = 104;
+  PB_ROLE_ENTER_WORLD_CH = 1001;
+  PB_ROLE_ENTER_WORLD_HC = 1002;
+  PB_ROLE_LEAVE_WORLD_CH = 1003;
+  PB_ROLE_LEAVE_WORLD_HC = 1004;
+  PB_ACTOR_ENTER_AOI_HC = 1006;
+  PB_ACTOR_LEAVE_AOI_HC = 1008;
+  PB_ROLE_MOVE_CH = 2001;
+  PB_TRAIN_MOVE_CH = 2002;
+  PB_ACTOR_MOVE_HC = 2004;
+  PB_TRAIN_MOVE_HC = 2005;
+  PB_ACTOR_TELEPORT_CH = 2007;
+  PB_ACTOR_TELEPORT_HC = 2008;
+  PB_ACTOR_MOTION_HC = 2009;
+  PB_MECHA_MOTION_HC = 2010;
+  PB_GUN_INFO_CH = 2011;
+  PB_SYNC_SETINFO_CH = 2012;
+  PB_SYNC_GRIDUSERDATA_CH = 2013;
+  PB_SYNC_GRIDUSERDATA_HC = 2014;
+  PB_SYNC_TRIGGERBLOCK_HC = 2015;
+  PB_BLOCK_INTERACT_HC = 2997;
+  PB_BLOCK_PUNCH_HC = 2998;
+  PB_ITEM_USE_HC = 2999;
+  PB_ACTOR_INTERACT_HC = 3000;
+  PB_BLOCK_INTERACT_CH = 3002;
+  PB_BLOCK_PUNCH_CH = 3003;
+  PB_ITEM_USE_CH = 3004;
+  PB_ACTOR_INTERACT_CH = 3005;
+  PB_ACTOR_ANIM_CH = 3006;
+  PB_ACTOR_ANIM_HC = 3007;
+  PB_BACKPACK_GRID_UPDATE_HC = 3008;
+  PB_BACKPACK_GRID_SWAP_CH = 3009;
+  PB_BACKPACK_MOVEITEM_CH = 3010;
+  PB_BACKPACK_GRID_DISCARD_CH = 3011;
+  PB_BACKPACK_EQUIP_WEAPON_CH = 3015;
+  PB_BACKPACK_EQUIP_WEAPON_HC = 3016;
+  PB_CLOSE_CONTAINER_CH = 3017;
+  PB_CLOSE_CONTAINER_HC = 3018;
+  PB_OPEN_CONTAINER_HC = 3020;
+  PB_UPDATE_CONTAINER_HC = 3022;
+  PB_SET_CONTAINERTEXT_CH = 3023;
+  PB_ACTOR_EQUIP_ITEM_HC = 3026;
+  PB_BACKPACK_STORE_CH = 3029;
+  PB_BACKPACK_LOOT_CH = 3031;
+  PB_BACKPACK_SORT_CH = 3033;
+  PB_BACKPACK_SETITEM_CH = 3034;
+  PB_STORAGEBOX_SORT_CH = 3035;
+  PB_CRAFT_ITEM_CH = 3037;
+  PB_ENCHANT_ITEM_CH = 3039;
+  PB_ENCHANT_ITEM_RANDOM_CH = 3041;
+  PB_ENCHANT_ITEM_SUCCESS_HC = 3042;
+  PB_REPAIR_ITEM_CH = 3043;
+  PB_REPAIR_ITEM_SUCCESS_HC = 3044;
+  PB_GUN_DORELOAD_CH = 3045;
+  PB_GUN_DORELOAD_HC = 3046;
+  PB_ACCOUNT_HORSE_CH = 3050;
+  PB_ACCOUNT_HORSE_HC = 3051;
+  PB_ACTOT_SET_CUSTOM_CH = 3052;
+  PB_ACTOT_SET_CUSTOM_HC = 3053;
+  PB_ACTOR_ATTR_CHANGE_HC = 4000;
+  PB_ACTOR_BUFF_CHANGE_HC = 4001;
+  PB_ACTOR_REVIVE_CH = 4002;
+  PB_ACTOR_REVIVE_HC = 4003;
+  PB_PLAYER_ATTR_CHANGE_HC = 4004;
+  PB_MOB_BODY_CHANGE_HC = 4005;
+  PB_ROOM_JRUISDICTION_CH = 4006;
+  PB_ROOM_JRUISDICTION_HC = 4007;
+  PB_CHAT_CH = 4010;
+  PB_CHAT_HC = 4011;
+  PB_WGLOBAL_UPDATE_HC = 4012;
+  PB_PLAYERS_UPDATEINFO_HC = 4013;
+  PB_GAME_TIPS_HC = 4014;
+  PB_PLAYEFFECT_HC = 4015;
+  PB_PLAYER_MOUNTACTOR_CH = 4016;
+  PB_PLAYER_MOUNTACTOR_HC = 4017;
+  PB_PLAYER_MOVEINPUT_CH = 4018;
+  PB_PLAYER_SLEEP_HC = 4020;
+  PB_PLAYER_SLEEP_CH = 4021;
+  PB_OPENWINDOW_HC = 4022;
+  PB_NPCTRADE_CH = 4023;
+  PB_LASTPING_HC = 4024;
+  PB_CGAMESTAGE_HC = 4025;
+  PB_PLAYERPERMIT_HC = 4026;
+  PB_SKILLCD_HC = 4029;
+  PB_ACTOR_MOUNTACTOR_HC = 4030;
+  PB_ACTOR_REVERSE_HC = 4031;
+  PB_ACTOR_BIND_HC = 4032;
+  PB_PLAYWEAPONEFFECT_HC = 4033;
+  PB_SCRIPTVAR_HC = 4034;
+  PB_SET_SPECTATORMODE_CH = 4037;
+  PB_SET_SPECTATORMODE_HC = 4038;
+  PB_SET_SPECTATORTYPE_CH = 4039;
+  PB_SET_SPECTATORTYPE_HC = 4040;
+  PB_SET_SPECTATOR_PLAYER_CH = 4041;
+  PB_OTHER_PLAYER_ATTR_CHANGE_HC = 4042;
+  PB_ACTOR_GET_ACCOUNT_ITEM = 5001;
+  PB_SPECIALITEM_USE_CH = 5002;
+  PB_SPECIALITEM_USE_HC = 5003;
+  PB_LEAVE_ROOM_INFO_HC = 5004;
+  PB_INVITEJOINROOM_HC = 5005;
+  PB_SET_SPECTATOR_PLAYER_HC = 5006;
+  PB_SET_PLAYER_MODEL_ANI_CH = 5007;
+  PB_SET_PLAYER_MODEL_ANI_HC = 5008;
+  PB_SEND_VIEWMODE_SPECTATOR_CH = 5009;
+  PB_SEND_VIEWMODE_SPECTATOR_HC = 5010;
+  PB_SET_BOBBING_SPECTATOR_CH = 5011;
+  PB_SET_BOBBING_SPECTATOR_HC = 5012;
+  PB_ITEM_SKILL_USE_CH = 5013;
+  PB_ITEM_SKILL_USE_HC = 5014;
+  PB_BALL_OPERATE_CH = 5015;
+  PB_BALL_OPERATE_HC = 5016;
+  PB_RESET_ROUND_HC = 5017;
+  PB_ROCKET_ATTRIB_CHANGE_HC = 5018;
+  PB_ROCKET_TELEPORT_CH = 5019;
+  PB_SET_HOOK_HC = 5020;
+  PB_SET_HOOK_CH = 5021;
+  PB_WORLD_TIMES_HC = 5022;
+  PB_STATISTIC_HC = 5023;
+  PB_TOTEMPOINT_HC = 5024;
+  PB_NEED_CONTAINER_PASSWORD_HC = 5025;
+  PB_NEED_CONTAINER_PASSWORD_CH = 5026;
+  PB_HORSEFLYSTATE_HC = 5027;
+  PB_OPENDIALOGUE_HC = 5028;
+  PB_CLOSEDIALOGUE_HC = 5029;
+  PB_CLOSEDIALOGUE_CH = 5030;
+  PB_ANSWERTASK_CH = 5031;
+  PB_UPDATETASK_HC = 5032;
+  PB_SYNCTASK_ENTERWORLD_HC = 5033;
+  PB_COMPLETE_TASK_HC = 5034;
+  PB_COMPLETE_TASK_CH = 5035;
+  PB_ATTRACT_ATTRIB_CHANGE_HC = 5036;
+  PB_ACTOR_BODY_TEXTURE_HC = 5037;
+  PB_PLAYER_ADDAVARTAR_HC = 5038;
+  PB_PLAYER_CHANGEMODEL_HC = 5039;
+  PB_PLAYER_AVARTARCOLOR_HC = 5040;
+  PB_PLAYER_ACT_CH = 5041;
+  PB_PLAYER_ACT_HC = 5042;
+  PB_CREATE_BLUEPRINT_HC = 5043;
+  PB_MEASURE_DISTANCE_HC = 5044;
+  PB_BLUEPRINT_PREBLOCK_CH = 5045;
+  PB_BLUEPRINT_PREBLOCK_HC = 5046;
+  PB_GRAVITY_OPERATE_CH = 5047;
+  PB_GRAVITY_OPERATE_HC = 5048;
+  PB_PLAYER_BODY_COLOR_HC = 5049;
+  PB_CUSTOM_MODEL_HC = 5050;
+  PB_CUSTOM_ITEMIDS_HC = 5051;
+  PB_PLAYER_SPAWN_POINT_HC = 5052;
+  PB_MAKE_CUSTOM_MODEL_CH = 5053;
+  PB_SELECT_MOB_SPAWN_CH = 5054;
+  PB_CUSTOM_MODELCLASS_HC = 5055;
+  PB_TRANSFER_RECORD_HC = 5056;
+  PB_TRANSFER_RECORD_CH = 5057;
+  PB_TRANSFER_ADD_DEL_HC = 5058;
+  PB_TRANSFER_STATUS_CH = 5059;
+  PB_TRANSFER_STATUS_HC = 5060;
+  PB_SYNC_LOVEAMBASSADOR_ICONID_HC = 5061;
+  PB_SYNC_LOVEAMBASSADOR_ICONID_CH = 5062;
+  PB_TRANSFER_DATA_HC = 5063;
+  PB_ACTOR_TRANSFER_CH = 5064;
+  PB_ACTOR_TRANSFER_HC = 5065;
+  PB_BACKPACK_SETITEMWITHOUTLIMIT_CH = 5066;
+  PB_NPCSHOP_GETSHOPINFO_CH = 5067;
+  PB_NPCSHOP_RESPGETSHOPINFO_HC = 5068;
+  PB_NPCSHOP_BUYSKU_CH = 5069;
+  PB_NPCSHOP_NOTIFYBUY_HC = 5070;
+  PB_VEHICLE_MOVE_HC = 5071;
+  PB_OPEN_EDIT_ACTORMODEL_HC = 5072;
+  PB_CLOSE_EDIT_ACTORMODEL_CH = 5073;
+  PB_CLOSE_EDIT_ACTORMODEL_HC = 5074;
+  PB_CUSTOMACTOR_MODELDATA_HC = 5075;
+  PB_PACKGIFT_NOTIFYITEMCHANGE_HC = 5076;
+  PB_VEHICLE_PREBLOCK_CH = 5077;
+  PB_VEHICLE_PREBLOCK_HC = 5078;
+  PB_VEHICLE_ITEMUSE_CH = 5079;
+  PB_VEHICLE_STARTBLOCK_CH = 5080;
+  PB_VEHICLE_ALL_ITEMID_HC = 5081;
+  PB_VEHICLE_ONE_ITEMID_HC = 5082;
+  PB_VEHICLE_ATTRIB_CHANGE_HC = 5083;
+  PB_VEHICLE_ATTRIB_CHANGE_CH = 5084;
+  PB_WORKSHOP_ITEMINFO_CH = 5085;
+  PB_WORKSHOP_ITEMINFO_HC = 5086;
+  PB_VEHICLEASSEMBLEBLOCK_UPDATE_HC = 5087;
+  PB_PLAYER_VEHICLE_MOVEINPUT_CH = 5088;
+  PB_PLAYER_RESETVEHICLE_CH = 5089;
+  PB_PLAYER_MOTIONSTATECHANGE_CH = 5090;
+  PB_PLAYER_CLICK_CH = 5091;
+  PB_PLAYER_CAMERAROTATE_HC = 5092;
+  PB_PLAYER_CHANGEVIEWMODE_HC = 5093;
+  PB_PLAYER_CANMOVE_HC = 5094;
+  PB_PLAYER_CANCONTROL_HC = 5095;
+  PB_PLAYER_SETATTR_HC = 5096;
+  PB_PLAYER_FREEZING_HC = 5097;
+  PB_PLAYER_SELECTSHORTCUT_CH = 5098;
+  PB_GAMERULE_HC = 5099;
+  PB_BASKETBALL_OPERATE_HC = 5100;
+  PB_BASKETBALL_OPERATE_CH = 5101;
+  PB_TRIGGER_TIMER_HC = 6000;
+  PB_WORKSHOP_BUILD_HC = 6001;
+  PB_TRIGGER_PLAYER_ATTRI_CH = 6002;
+  PB_PLAYER_ATTR_SCALE_HC = 6003;
+  PB_PLAYER_ATTR_SCALE_CH = 6004;
+  PB_PLAYER_NAVIGATE_HC = 6005;
+  PB_PLAYER_FACE_YAW_HC = 6006;
+  PB_OPENEDIT_FULLYCUSTOMMODEL_HC = 6007;
+  PB_REQ_DOWNLOADRES_URL_CH = 6008;
+  PB_CLOSE_FULLYCUSTOMMODEL_UI_CH = 6009;
+  PB_CLOSE_FULLYCUSTOMMODEL_UI_HC = 6010;
+  PB_RESP_DOWNLOADRES_URL_HC = 6011;
+  PB_PRE_OPEN_EDIT_FCM_UI = 6012;
+  PB_EFFECTSCALE_HC = 6013;
+  PB_PLAYER_NAVFINISHED_CH = 6014;
+  PB_TRIGGER_MUSIC_HC = 6015;
+  PB_TRIGGER_SOUND_CH = 6016;
+  PB_PLAYER_JUMP_HC = 6017;
+  PB_PLAYER_JUMP_CH = 6018;
+  PB_PLAYER_SPECIAL_SKILL_CH = 6019;
+  PB_HORSE_SKILLCD_HC = 6020;
+  PB_CLOUDSERVER_PERMIT_CH = 6021;
+  PB_CLOUDSERVER_PERMIT_HC = 6022;
+  PB_CLOUDSERVER_AUTHORITY_HC = 6023;
+  PB_CLOUDSERVER_AUTHORITY_CH = 6024;
+  PB_SS_SYNC_TASK_HC = 6025;
+  PB_SS_SYNC_TASK_CH = 6026;
+  PB_VEHICLEASSEMBLEBLOCK_ALL_HC = 6027;
+  PB_VEHICLE_ASSEMBLE_LINE_CH = 6028;
+  PB_VEHICLE_ASSEMBLE_LINE_HC = 6029;
+  PB_VEHICLE_ASSEMBLE_LINE_OPERATE_CH = 6030;
+  PB_VEHICLE_ASSEMBLE_LINE_OPERATE_HC = 6031;
+  PB_ACTIONEDATA_UPDATE_CH = 6032;
+  PB_VEHICLE_WORKSHOP_LINE_CH = 6033;
+  PB_CLOUDSERVER_CHANGE_TEAM_CH = 6034;
+  PB_CLOUDSERVER_CHANGE_STATE_HC = 6035;
+  PB_YM_CHANGEROLE_HC = 6036;
+  PB_YM_CHANGEROLE_CH = 6037;
+  PB_YM_VOICE_CH = 6038;
+  PB_YM_VOICE_HC = 6039;
+  PB_CLOUDSERVER_ROOM_AUTOMUTE_CH = 6040;
+  PB_VEHICLE_WORKSHOP_LINE_UPDATE_CH = 6041;
+  PB_MAP_EDIT_HANDLE_CH = 6042;
+  PB_MAP_EDIT_REVOKE_CH = 6043;
+  PB_CLOUD_ROOM_OWNER_START_GAME_CH = 6044;
+  PB_CLOUD_ROOM_KICK_OFF_CH = 6045;
+  PB_TRIGGER_OPENSTORE_HC = 6046;
+  PB_USE_PACKINGFCMITEM_CH = 6047;
+  PB_USE_PACKINGFCMITEM_HC = 6048;
+  PB_CREATE_PACKINGCM_CH = 6049;
+  PB_CREATE_PACKINGCM_HC = 6050;
+  PB_PACKING_FCMDATA_HC = 6051;
+  PB_PLAYER_INPUTCONTENT_CH = 6052;
+  PB_PLAYER_INPUTKEYS_CH = 6053;
+  PB_CLOUD_ROOM_STATUSTIME_HC = 6054;
+  PB_PLAYER_VEHICLE_SLEEP_HC = 6055;
+  PB_SENSOR_CONTAINER_DATA_CH = 6056;
+  PB_SENSOR_CONTAINER_DATA_HC = 6057;
+  PB_VEHICLE_BIND_ACTOR_HC = 6058;
+  PB_DOOR_DATA_HC = 6059;
+  PB_PLAYER_CARRYACTOR_CH = 6060;
+  PB_PLAYER_CARRYACTOR_HC = 6061;
+  PB_VILLAGER_BODY_CHANGE_HC = 6062;
+  PB_PLAYER_TAME_ACTOR_HC = 6063;
+  PB_VILLAGER_MODIFY_NAME_CH = 6064;
+  PB_VILLAGER_CLOTH_HC = 6065;
+  PB_ACTOR_HEAD_DISPLAY_ICON_HC = 6066;
+  PB_ACTOR_PLAY_ANIM_BY_ID_HC = 6067;
+  PB_VILLAGE_TOTEM_TIP_HC = 6068;
+  PB_VILLAGE_TOTEM_ACTIVE_HC = 6069;
+  PB_SAVE_TOMB_STONE_HC = 6070;
+  PB_PLAYER_LEVELMODE_HC = 6071;
+  PB_ACTION_ATTR_STATE_HC = 6072;
+  PB_EDU_ROLEINFO_HC = 6073;
+  PB_PLAYER_GOTOPOS_CH = 6074;
+  PB_IMPORT_MODEL_HC = 6075;
+  PB_CUSTOM_MODEL_PRE_HC = 6076;
+  PB_CUSTOM_MODEL_PRE_CH = 6077;
+  PB_RESETDEFORMATION_CH = 6078;
+  PB_DEFORMATION_SKIN_CH = 6079;
+  PB_PLAYERTRANSFORMSKIN_HC = 6080;
+  PB_RESTORE_DEFORMATION_CH = 6081;
+  PB_PLAYER_SAVE_ARCH_HC = 6082;
+  PB_PLAYER_PUSH_ARCH_CH = 6083;
+  PB_LIGHTNING_HC = 6084;
+  PB_INTERACT_MOBPACK_HC = 6085;
+  PB_UPDATE_MOB_BACKPACK_HC = 6086;
+  PB_MOVE_MOBBACKPACKITEM_CH = 6087;
+  PB_INTERACT_MOBBACKPACKITEM_CH = 6088;
+  PB_ALTAR_LUCKY_DRAW_CH = 6089;
+  PB_SFACTIVITY_HC = 6090;
+  PB_OPEN_DEVGOODSBUY_DIALOGHC = 6091;
+  PB_HOME_PRAY_INFO_HC = 6092;
+  PB_HOME_PRAY_TREE_STATE_HC = 6093;
+  PB_HOME_PRAY_REQ_HC = 6094;
+  PB_HOME_PRAY_TIME_CH = 6095;
+  PB_HOME_PRAY_TIMEUPDATE_HC = 6096;
+  PB_HOME_PRAY_ERROR_HC = 6097;
+  PB_OPEN_HOMENPC_HC = 6098;
+  PB_OPEN_HOMECLOSET_HC = 6099;
+  PB_GODTEMPLE_CREATE_HC = 6100;
+  PB_SHAPE_ADDITION_ANIM_HC = 6101;
+  PB_HOME_SUMMONPET_CH = 6102;
+  PB_HOMELAND_RANCH_HC = 6103;
+  PB_HOMELAND_RANCH_ANIMAL_UPDATE_CH = 6104;
+  PB_TRIGGER_GRAPHICS_HC = 6105;
+  PB_USEITEM_BY_HOMELAND_HC = 6106;
+  PB_PLAYER_CUSTOM_BASEMODEL_HC = 6107;
+  PB_CHANGE_ACTOR_MODEL_HC = 6108;
+  PB_REQUEST_MODEL_CH = 6109;
+  PB_NOTIFIY_MODEL_HC = 6110;
+  PB_WORLD_SYNC_SAVE_HC = 10002;
+  PB_MAX_MSG_CODE = 10240;
+}
+
+enum ePBActorTypes {
+  PB_ACTORTYPEGENERAL = 0;
+  PB_ACTORTYPEROLE = 1;
+  PB_ACTORTYPEMONSTER = 2;
+  PB_ACTORTYPEBOSS = 3;
+  PB_ACTORTYPEBLOCK = 4;
+  PB_ACTORTYPEITEM = 5;
+}
+
+enum ePBStanceType {
+  PB_STANCESTAND = 1;
+  PB_STANCEWALK = 2;
+  PB_STANCERUN = 3;
+  PB_STANCEJUMP = 4;
+  PB_STANCELAY = 5;
+  PB_STANCESWIM = 6;
+  PB_STANCEFLY = 7;
+}
+
+enum ePBEffectType {
+  PB_EFFECT_PARTICLE = 0;
+  PB_EFFECT_PICKITEM = 1;
+  PB_EFFECT_SOUND = 2;
+  PB_EFFECT_ACTORBODY = 3;
+  PB_EFFECT_DESTROYBLOCK = 4;
+  PB_EFFECT_PLAYMUSICGRID = 5;
+  PB_EFFECT_STOPMUSICGRID = 6;
+  PB_EFFECT_STRINGACTORBODY = 7;
+  PB_EFFECT_CRACKBLOCK = 8;
+  PB_EFFECT_TIRGGERSOUND = 9;
+  PB_EFFECT_VEHICLE = 10;
+  PB_EFFECT_STOPPARTICLE = 11;
+}
+
+message PB_Vector3 {
+  optional int32 X = 1;
+  optional int32 Y = 2;
+  optional int32 Z = 3;
+}
+
+message PB_Quaternion {
+  optional float X = 1;
+  optional float Y = 2;
+  optional float Z = 3;
+  optional float W = 4;
+}
+
+message PB_Pos {
+  optional int32 X = 1;
+  optional int32 Y = 2;
+  optional int32 Z = 3;
+  optional uint32 Map = 4;
+}
+
+message PB_BodyDir {
+  optional float RotationYaw = 1;
+  optional float RotationPitch = 2;
+  optional PB_Vector3 Motion = 3;
+}
+
+message PB_Item {
+  optional uint32 DefID = 1;
+  optional uint32 Idx = 2;
+  optional uint32 Pile = 3;
+  optional string UserDataStr = 4;
+}
+
+message PB_ArmFumo {
+  repeated int32 FumoIDs = 1;
+}
+
+message PB_Arm {
+  optional uint32 DefID = 1;
+  optional uint32 Idx = 2;
+  optional uint32 Color = 3;
+  optional uint32 Dur = 4;
+  optional uint32 RepairNum = 5;
+  optional string Name = 6;
+  optional PB_ArmFumo Fumo = 7;
+}
+
+message PB_ItemSpecial {
+  optional int32 SpecailTypeID = 1;
+  optional string Buff = 2;
+}
+
+message PB_ItemGridData {
+  optional PB_Item Item = 1;
+  optional PB_Arm Arm = 2;
+  optional PB_ItemSpecial ItemSpecial = 3;
+}
+
+message PB_ItemGrid {
+  optional PB_BodyDir Dir = 1;
+  optional float FallDistance = 2;
+  optional int32 SpecialFlag = 3;
+  optional int32 Type = 4;
+  optional PB_ItemGridData ItemGridData = 5;
+}
+
+message PB_RoleBackpack {
+  optional int32 PackTmp = 1;
+}
+
+message PB_PlayerVipInfo {
+  optional int32 VipType = 1;
+  optional int32 VipLevel = 2;
+  optional int32 VipExp = 3;
+}
+
+message PB_ChunkBlob {
+  optional int32 UnzipLen = 1;
+  optional int32 BlobLen = 2;
+  optional string BlobDetail = 3;
+}
+
+message PB_ChunkSaveDB {
+  optional uint64 OWID = 1;
+  optional uint32 MapID = 2;
+  optional int32 x = 3;
+  optional int32 z = 4;
+  optional int32 Version = 5;
+  optional int32 ShareFlag = 6;
+  optional PB_ChunkBlob ChunkBlob = 7;
+}
+
+message PB_GridPak {
+  repeated PB_ItemGrid Grids = 1;
+}
+
+message PB_ShortcutPak {
+  optional int32 HandIdx = 1;
+  repeated PB_ItemGrid Grids = 2;
+}
+
+message PB_ArmPak {
+  repeated PB_ItemGrid Grids = 1;
+}
+
+message PB_ActorBuff {
+  optional uint32 BuffID = 1;
+  optional uint32 BuffLV = 2;
+  optional int32 Ticks = 3;
+  optional int32 BuffInstanceId = 4;
+}
+
+message PB_BuffAttr {
+  optional uint32 AttrID = 1;
+  optional float Val = 2;
+}
+
+message PB_RolePackage {
+  optional PB_GridPak GridPak = 1;
+  optional PB_ShortcutPak ShortcutPak = 2;
+  optional PB_ArmPak ArmPak = 3;
+  optional PB_Pos RevicePos = 4;
+}
+
+message PB_ActorBuffList {
+  repeated PB_ActorBuff Buffs = 1;
+  repeated PB_BuffAttr RelBuffAttrs = 2;
+  repeated PB_BuffAttr AbsBuffAttrs = 3;
+}
+
+message PB_RoleData {
+  optional int32 Uin = 1;
+  optional uint64 OWID = 2;
+  optional int32 HP = 3;
+  optional int32 Oxygen = 4;
+  optional int32 FoodLevel = 5;
+  optional int32 FoodSatLevel = 6;
+  optional int32 UsedStamina = 7;
+  optional int32 Exp = 8;
+  optional int32 Level = 9;
+  optional int32 LastLoginTime = 10;
+  optional int32 LoginNum = 11;
+  optional float FallDist = 12;
+  optional int32 Flags = 13;
+  optional int32 LiveTicks = 14;
+  optional uint64 RideActorID = 15;
+  optional PB_Pos Pos = 16;
+  optional PB_BodyDir Dir = 17;
+  optional PB_RolePackage Package = 18;
+  optional PB_ActorBuffList Buff = 19;
+  optional uint64 CarringActorID = 20;
+}
+
+message PB_BodyEffectBrief {
+  optional int32 effectID = 1;
+  optional float effectScale = 2;
+  optional int32 effectClass = 3;
+}
+
+message PB_PlayerInfo {
+  optional uint64 ObjID = 1;
+  optional int32 anim = 2;
+  optional int32 anim1 = 3;
+  optional PB_RoleData RoleData = 4;
+  optional uint32 BodyColor = 5;
+  optional float bodyscale_invalid = 6;
+  repeated PB_BodyEffectBrief effectList = 7;
+  optional float customscale = 8;
+  repeated PB_EffectTriggerSound soundList = 9;
+  optional int32 actSeqId = 10;
+  optional int32 accountSkinID = 11;
+}
+
+message PB_RedStoneIdx {
+  optional int32 x = 1;
+  optional int32 z = 2;
+}
+
+message PB_RedStoneData {
+  repeated PB_RedStoneIdx RedStoneIdxList = 1;
+}
+
+message PB_GlobalBin {
+  optional int32 BinLen = 1;
+  optional string BinContent = 2;
+}
+
+message PB_OWGlobalMisc {
+  optional int32 GlobalFlag = 1;
+  optional int32 ChunkVer = 2;
+  optional int32 ChunkVerBroadCast = 3;
+  optional PB_Pos InitPos = 4;
+  optional PB_Pos RevicePos = 5;
+  optional PB_RedStoneData RedStoneData = 6;
+  optional PB_GlobalBin GlobalBin = 7;
+}
+
+message PB_OWGlobal {
+  optional uint64 OWID = 1;
+  optional int32 ID = 2;
+  optional int32 Uin = 3;
+  optional int32 SvrStart = 4;
+  optional int32 GridChgNum = 5;
+  optional PB_OWGlobalMisc Misc = 6;
+}
+
+message PB_WorldCreateData {
+  optional int32 TerrType = 1;
+  optional uint32 RandSeed1 = 2;
+  optional uint32 RandSeed2 = 3;
+  optional int32 RoleModel = 4;
+  optional string SeedStr = 5;
+  optional uint32 TilesX = 6;
+  optional uint32 TilesZ = 7;
+}
+
+message PB_WorldDesc {
+  optional uint64 WorldId = 1;
+  optional int32 WorldType = 2;
+  optional int32 OwnerUin = 3;
+  optional PB_WorldCreateData CreateData = 4;
+  optional int32 DeveloperFlag = 5;
+  optional uint64 FromOWID = 6;
+  optional int32 RealOwnerUin = 7;
+  optional int32 WorldOpen = 8;
+  optional string WorldName = 9;
+  optional int32 TempType = 10;
+  optional int64 pwid = 11;
+  optional uint32 SpecialType = 12;
+}
+
+message PB_SkillCDData {
+  optional int32 NumSkillCD = 1;
+  repeated int32 ItemID = 2;
+  repeated float CD = 3;
+}
+
+message PB_RoleInfo {
+  optional int32 Model = 1;
+  optional string NickName = 2;
+  optional int32 SkinID = 3;
+  optional string CustomJson = 4;
+  optional int32 FrameID = 5;
+}
+
+message PB_ActorRoleInfo {
+  optional PB_RoleInfo Info = 1;
+  optional PB_PlayerInfo Player = 2;
+}
+
+message PB_ActorGeneral {
+  optional int32 MapId = 1;
+  optional int32 InfoLen = 2;
+  optional string ActorDetail = 3;
+}
+
+message PB_ActorInfo {
+  optional PB_ActorGeneral ActorGeneral = 1;
+  optional PB_ActorRoleInfo RoleInfo = 2;
+}
+
+message PB_MoveMotion {
+  optional PB_Vector3 Position = 1;
+  optional uint32 Yaw = 2;
+  optional uint32 Pitch = 3;
+  optional uint32 MapID = 4;
+  optional int32 ChangeFlags = 5;
+}
+
+message PB_ItemData {
+  optional int32 Index = 1;
+  optional int32 ItemID = 2;
+  optional int32 Durable = 3;
+  optional uint32 Num = 4;
+  optional int32 UserData = 5;
+  repeated int32 Enchs = 6;
+  optional string UserDataStr = 7;
+}
+
+message PB_PlayerBriefInfo {
+  optional int32 Uin = 1;
+  optional int32 MapID = 2;
+  optional int32 HP = 3;
+  optional string NickName = 4;
+  optional int32 PlayerIndex = 5;
+  optional int32 TeamID = 6;
+  repeated int32 CGVars = 7;
+  optional int32 InSpectator = 8;
+  optional PB_Vector3 Pos = 9;
+  optional PB_PlayerVipInfo VipInfo = 10;
+  optional string CustomJson = 11;
+  optional int32 SkinID = 12;
+  optional int32 FrameID = 13;
+  optional string CustomModel = 14;
+  optional int32 AcctountSkinID = 15;
+}
+
+message PB_EffectParticle {
+  optional string Name = 1;
+  optional int32 Age = 2;
+  optional int32 Color = 3;
+  optional float Yaw = 4;
+  optional float Pitch = 5;
+  optional PB_Vector3 Pos = 6;
+}
+
+message PB_EffectPickItem {
+  optional uint64 PickerObj = 1;
+  optional uint64 ItemObj = 2;
+  optional int32 YOffset = 3;
+}
+
+message PB_EffectSound {
+  optional string Name = 1;
+  optional float Volume = 2;
+  optional float Pitch = 3;
+  optional int32 Flags = 4;
+  optional int32 Segment = 5;
+  optional PB_Vector3 Pos = 6;
+}
+
+message PB_EffectTriggerSound {
+  optional string Name = 1;
+  optional float Volume = 2;
+  optional float Pitch = 3;
+  optional bool IsLoop = 4;
+  optional int32 PlayState = 5;
+  optional uint64 ObjId = 6;
+  optional PB_Vector3 Pos = 7;
+  optional int32 position = 8;
+}
+
+message PB_EffectActorBody {
+  optional uint64 ObjId = 1;
+  optional int32 BodyEffect = 2;
+  optional int32 Status = 3;
+}
+
+message PB_EffectStringActorBody {
+  optional uint64 ObjId = 1;
+  optional string EffectName = 2;
+  optional int32 Status = 3;
+}
+
+message PB_EffectDestroyBlock {
+  optional int32 Face = 1;
+  optional int32 SubType = 2;
+  optional int32 Age = 3;
+  optional PB_Vector3 Pos = 4;
+  optional int32 ID = 5;
+}
+
+message PB_EffectCrackBlock {
+  optional int32 Stage = 1;
+  optional uint64 ActorId = 2;
+  optional PB_Vector3 BlockPos = 3;
+}
+
+message PB_EffectVehicle {
+  optional string Name = 1;
+  optional uint64 ActorId = 2;
+  optional PB_Vector3 BlockPos = 3;
+  optional int32 Age = 4;
+}
+
+message PB_EffectPlayMusicGrid {
+  optional string Name = 1;
+  optional float Pitch = 2;
+  optional int32 Flags = 3;
+  optional int32 Segment = 4;
+  optional PB_Vector3 BlockPos = 5;
+}
+
+message PB_EffectStopMusicGrid {
+  optional PB_Vector3 BlockPos = 1;
+}
+
+message PB_IntertactData {
+  optional int32 Type = 1;
+  optional int32 ID = 2;
+  optional int32 Show = 3;
+}
+
+message PB_TaskContentData {
+  optional int32 Type = 1;
+  optional int32 ID = 2;
+  optional int32 Num = 3;
+  optional int32 CompletedNum = 4;
+}
+
+message PB_TaskInfoData {
+  optional int32 ID = 1;
+  optional int32 State = 2;
+  optional int32 PlotID = 3;
+  repeated PB_TaskContentData Contents = 4;
+}
+
+message PB_PreBlockData {
+  optional int32 ID = 1;
+  optional PB_Vector3 BlockPos = 2;
+}
+
+message PB_CustomModelClassData {
+  optional string ClassName = 1;
+  repeated string ModelNames = 2;
+  optional int32 folderindex = 3;
+}
+
+message PB_MobDisplayData {
+  optional int32 mobId = 1;
+  optional int32 itemId = 2;
+  optional int32 itemCount = 3;
+  optional int32 animId = 4;
+}
+
+message PB_NpcShopItemData {
+  optional int32 SkuID = 1;
+  optional int32 ItemID = 2;
+  optional int32 OnceBuyNum = 3;
+  optional int32 MaxCanBuyCount = 4;
+  optional int32 RefreshDuration = 5;
+  optional int32 StarNum = 6;
+  optional int32 CostItemInfo1 = 7;
+  optional int32 CostItemInfo2 = 8;
+  optional int32 LeftCount = 9;
+  optional int32 EndTime = 10;
+}
+
+message PB_NpcShopData {
+  optional int32 ShopID = 1;
+  optional string ShopName = 2;
+  optional string ShopDesc = 3;
+  optional string InnerKey = 4;
+  repeated PB_NpcShopItemData ShopItemData = 5;
+}
+
+message PB_ActorOneAvatarModelData {
+  optional string ModelFilename = 1;
+  optional float Scale = 2;
+  optional int32 Yaw = 3;
+  optional int32 Pitch = 4;
+  optional PB_Vector3 OffsetPos = 5;
+  optional int32 Roll = 6;
+  optional bool NewRotateMode = 7;
+}
+
+message PB_ActorOneBoneModelData {
+  optional string BoneName = 1;
+  repeated PB_ActorOneAvatarModelData AvatarModels = 2;
+}
+
+message PB_BasketBallOperate {
+  optional int32 Type = 1;
+  optional uint64 ActorID = 2;
+  optional bool IsSelectedTarget = 3;
+  optional int32 FallResult = 4;
+  optional int32 ExtendData = 5;
+  optional int32 Uin = 6;
+  optional PB_Vector3 pos = 7;
+  optional float yaw = 8;
+  optional int32 SelectedActorID = 9;
+  optional float pitch = 10;
+}
+
+message PB_CSAuthorityData {
+  optional int32 Uin = 1;
+  optional int32 Type = 2;
+  optional uint32 Flag = 3;
+}
+
+message PB_CSPermitData {
+  optional int32 Uin = 1;
+  optional int32 Type = 2;
+  optional uint32 Flag = 3;
+}
+
+message PB_Edu_RoleInfo {
+  optional uint32 objId = 1;
+  optional float yaw = 2;
+}
+
+message PB_ImportModelData {
+  optional string Key = 1;
+  optional string Name = 2;
+  optional string Desc = 3;
+  optional int32 Type = 4;
+  optional int32 AuthUin = 5;
+  optional string AuthName = 6;
+  optional string FileName = 7;
+}
+
+message PB_GraphicsAttr {
+  optional int32 grapicsid = 1;
+  optional int32 Type = 2;
+  optional int32 Groupid = 3;
+  optional string Title = 4;
+  optional int32 Apha = 5;
+  optional int32 CurVal = 6;
+  optional int32 MaxVal = 7;
+  optional int32 Color = 8;
+  optional int32 Fontsize = 9;
+  optional PB_Vector3 WordPos = 10;
+  optional uint64 bindObjID = 11;
+  optional int32 x2 = 12;
+  optional int32 y2 = 13;
+}

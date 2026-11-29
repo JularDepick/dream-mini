@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+    <FrameLayout android:id="@id/tt_splash_express_container" android:layout_width="fill_parent" android:layout_height="fill_parent"/>
+    <FrameLayout android:id="@id/tt_splash_video_container" android:layout_width="fill_parent" android:layout_height="fill_parent"/>
+    <com.bytedance.sdk.openadsdk.core.widget.gif.GifView android:layout_gravity="center" android:id="@id/tt_splash_ad_gif" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="fitXY"/>
+    <ImageView android:layout_gravity="start|center|top" android:id="@id/tt_splash_video_ad_mute" android:layout_width="3e+01dip" android:layout_height="3e+01dip" android:layout_marginLeft="16dip" android:layout_marginTop="16dip" android:src="@drawable/tt_splash_mute" android:layout_marginStart="16dip"/>
+    <com.bytedance.sdk.openadsdk.core.widget.TTCountdownView android:layout_gravity="end|center|top" android:id="@id/tt_splash_skip_btn" android:layout_width="4e+01dip" android:layout_height="4e+01dip" android:layout_marginTop="16dip" android:layout_marginRight="16dip" android:layout_marginEnd="16dip"/>
+    <ImageView android:gravity="center" android:layout_gravity="start|bottom" android:id="@id/tt_ad_logo" android:background="@drawable/tt_splash_ad_logo" android:layout_width="3e+01dip" android:layout_height="14dip"/>
+</FrameLayout>

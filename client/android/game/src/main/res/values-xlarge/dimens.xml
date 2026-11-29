@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<dimen name="abc_dialog_fixed_width_major">5e+01%</dimen>
+<dimen name="abc_dialog_fixed_width_minor">70.00000477%</dimen>
+<dimen name="abc_dialog_min_width_major">45.00000477%</dimen>
+<dimen name="abc_dialog_min_width_minor">72.00000286%</dimen>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@id/miniworld_layout" android:layout_width="fill_parent" android:layout_height="fill_parent">
+    <org.appplay.lib.AppPlayGLView android:id="@id/miniworld_appplay_glview" android:layout_width="fill_parent" android:layout_height="fill_parent"/>
+    <org.appplay.lib.AppPlayEditText android:gravity="start|center|top" android:id="@id/miniworld_appplay_et" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:lines="1" android:imeOptions="actionDone"/>
+    <TextView android:textSize="@dimen/arcamera_ts_action_step" android:textColor="#ff3d4546" android:gravity="center" android:id="@id/miniworld_tv_finish_input" android:background="@drawable/btn_middle_yellow" android:visibility="gone" android:layout_width="@dimen/arcamera_w_tv_action_step" android:layout_height="@dimen/arcamera_h_tv_action_step" android:layout_marginRight="@dimen/arcamera_ml_img_help" android:layout_below="@id/miniworld_appplay_et" android:layout_alignRight="@id/miniworld_appplay_et"/>
+</RelativeLayout>

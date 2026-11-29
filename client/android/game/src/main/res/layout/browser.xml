@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="fill_parent">
+    <RelativeLayout android:id="@id/webViewTitle" android:background="@drawable/barbkg" android:layout_width="fill_parent" android:layout_height="35dip">
+        <TextView android:ellipsize="end" android:id="@id/textView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="迷你世界" android:maxEms="15" android:singleLine="true" android:layout_centerInParent="true"/>
+    </RelativeLayout>
+    <LinearLayout android:gravity="center_vertical" android:id="@id/webviewbar" android:background="@drawable/barbkg" android:layout_width="fill_parent" android:layout_height="4e+01dip" android:layout_alignParentBottom="true">
+        <Button android:id="@id/back" android:background="@drawable/backbtn_selector" android:layout_width="25dip" android:layout_height="25dip" android:layout_margin="15dip" android:onClick="back"/>
+        <android.widget.Space android:layout_width="0dip" android:layout_height="wrap_content" android:layout_weight="1"/>
+        <Button android:id="@id/forward" android:background="@drawable/forwardbtn_selector" android:layout_width="25dip" android:layout_height="25dip" android:onClick="forward"/>
+        <android.widget.Space android:layout_width="0dip" android:layout_height="wrap_content" android:layout_weight="1"/>
+        <Button android:id="@id/reload" android:background="@drawable/reloadbtn_selector" android:layout_width="25dip" android:layout_height="25dip" android:onClick="reload"/>
+        <android.widget.Space android:layout_width="0dip" android:layout_height="wrap_content" android:layout_weight="1"/>
+        <RelativeLayout android:id="@id/stop" android:layout_width="wrap_content" android:layout_height="wrap_content" android:onClick="stop">
+            <ImageView android:id="@id/stopbtn" android:background="@drawable/stopbtn_selector" android:layout_width="25dip" android:layout_height="25dip" android:layout_centerVertical="true"/>
+            <TextView android:textSize="2e+01sp" android:textColor="#b5b5c0" android:id="@id/textView2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="15dip" android:text="返回游戏" android:layout_toRightOf="@id/stopbtn" android:layout_alignParentBottom="true" android:layout_centerInParent="true" android:layout_centerHorizontal="true"/>
+        </RelativeLayout>
+    </LinearLayout>
+    <com.tencent.smtt.sdk.WebView android:id="@id/webview" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_above="@id/webviewbar" android:layout_below="@id/webViewTitle"/>
+</RelativeLayout>

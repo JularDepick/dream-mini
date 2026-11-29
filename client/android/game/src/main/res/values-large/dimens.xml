@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<dimen name="abc_config_prefDialogWidth">4.4e+02dip</dimen>
+<dimen name="abc_dialog_fixed_height_major">60.00000238%</dimen>
+<dimen name="abc_dialog_fixed_height_minor">89.99999762%</dimen>
+<dimen name="abc_dialog_fixed_width_major">60.00000238%</dimen>
+<dimen name="abc_dialog_fixed_width_minor">89.99999762%</dimen>
+<dimen name="abc_dialog_min_width_major">55.00000715%</dimen>
+<dimen name="abc_dialog_min_width_minor">79.99999523%</dimen>
+</resources>

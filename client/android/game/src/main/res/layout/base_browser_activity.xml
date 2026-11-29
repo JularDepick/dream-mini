@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:background="#a6000000" android:layout_width="fill_parent" android:layout_height="fill_parent">
+    <RelativeLayout android:id="@id/base_browser_layout_top" android:background="@drawable/barbkg" android:layout_width="fill_parent" android:layout_height="35dip">
+        <TextView android:ellipsize="end" android:id="@id/base_browser_tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="迷你世界" android:maxEms="15" android:singleLine="true" android:layout_centerInParent="true"/>
+        <ImageView android:id="@id/base_browser_img_share_top" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dip" android:layout_marginRight="8dip" android:layout_marginBottom="6dip" android:src="@drawable/base_browser_webview_share_bg_selector" android:layout_alignParentRight="true" android:layout_centerVertical="true" android:layout_alignParentEnd="true"/>
+    </RelativeLayout>
+    <LinearLayout android:gravity="center_vertical" android:id="@id/base_browser_layout_bottom" android:background="@drawable/barbkg" android:layout_width="fill_parent" android:layout_height="4e+01dip" android:layout_alignParentBottom="true">
+        <Button android:id="@id/base_browser_btn_back" android:background="@drawable/backbtn_selector" android:layout_width="25dip" android:layout_height="25dip" android:layout_margin="15dip" android:onClick="back"/>
+        <android.widget.Space android:layout_width="0dip" android:layout_height="wrap_content" android:layout_weight="1"/>
+        <Button android:id="@id/base_browser_btn_forward" android:background="@drawable/forwardbtn_selector" android:layout_width="25dip" android:layout_height="25dip" android:onClick="forward"/>
+        <android.widget.Space android:layout_width="0dip" android:layout_height="wrap_content" android:layout_weight="1"/>
+        <Button android:id="@id/base_browser_btn_reload" android:background="@drawable/reloadbtn_selector" android:layout_width="25dip" android:layout_height="25dip" android:onClick="reload"/>
+        <android.widget.Space android:layout_width="0dip" android:layout_height="wrap_content" android:layout_weight="1"/>
+        <ImageView android:id="@id/base_browser_img_share_bottom" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dip" android:layout_marginRight="8dip" android:layout_marginBottom="6dip" android:src="@drawable/base_browser_webview_share_bg_selector" android:layout_alignParentRight="true" android:layout_centerVertical="true" android:layout_alignParentEnd="true"/>
+        <android.widget.Space android:id="@id/base_browser_space_to_right_of_bottom_share" android:visibility="gone" android:layout_width="0dip" android:layout_height="wrap_content" android:layout_weight="1"/>
+        <RelativeLayout android:id="@id/base_browser_layout_stop" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:id="@id/base_browser_img_stop" android:background="@drawable/stopbtn_selector" android:layout_width="25dip" android:layout_height="25dip" android:layout_centerVertical="true"/>
+            <TextView android:textSize="2e+01sp" android:textColor="#b5b5c0" android:id="@id/base_browser_tv_stop" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="15dip" android:text="返回游戏" android:layout_toRightOf="@id/base_browser_img_stop" android:layout_alignParentBottom="true" android:layout_centerInParent="true" android:layout_centerHorizontal="true"/>
+        </RelativeLayout>
+    </LinearLayout>
+    <com.tencent.smtt.sdk.WebView android:id="@id/base_browser_wv" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_above="@id/base_browser_layout_bottom" android:layout_below="@id/base_browser_layout_top"/>
+    <ProgressBar android:id="@id/progress_bar" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="4dip" android:progressDrawable="@drawable/browser_progressbar" android:layout_below="@id/base_browser_layout_top" style="?android:attr/progressBarStyleHorizontal"/>
+</RelativeLayout>

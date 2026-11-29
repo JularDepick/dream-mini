@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="fill_parent">
+    <RelativeLayout android:id="@id/top_layout" android:background="@android:color/black" android:layout_width="fill_parent" android:layout_height="5e+01dip">
+        <TextView android:textSize="18sp" android:textColor="@android:color/white" android:id="@id/back_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="1e+01dip" android:text="@string/qys_back" android:layout_centerVertical="true"/>
+        <TextView android:textSize="18sp" android:textColor="@android:color/white" android:gravity="center" android:id="@id/close_btn" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_marginRight="15dip" android:text="@string/qys_close" android:layout_alignParentRight="true"/>
+    </RelativeLayout>
+    <WebView android:id="@id/web_view" android:focusable="false" android:clickable="false" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_below="@id/top_layout" android:layerType="hardware"/>
+</RelativeLayout>

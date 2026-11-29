@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="@drawable/splashscreen" android:layout_width="fill_parent" android:layout_height="fill_parent">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="0dip" android:layout_weight="287"/>
+    <LinearLayout android:layout_width="fill_parent" android:layout_height="0dip" android:layout_weight="73">
+        <RelativeLayout android:layout_gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="12dip" android:textColor="#1d67b3" android:gravity="center" android:id="@id/Tips1" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/miniworld_splash_screen_tips1"/>
+            <TextView android:textSize="12dip" android:textColor="#1d67b3" android:gravity="center" android:id="@id/Tips2" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/miniworld_splash_screen_tips2" android:layout_below="@id/Tips1"/>
+            <TextView android:textSize="8dip" android:textColor="#1d67b3" android:gravity="center" android:id="@id/Tips3" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/miniworld_splash_screen_tips3" android:layout_below="@id/Tips2"/>
+        </RelativeLayout>
+    </LinearLayout>
+</LinearLayout>

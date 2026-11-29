@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.kwad.sdk.feed.widget.base.RatioFrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@id/ksad_container" android:layout_width="fill_parent" android:layout_height="wrap_content">
+    <com.kwad.sdk.core.page.widget.webview.KsAdWebView android:scrollbarStyle="insideOverlay" android:id="@id/ksad_web_card_webView" android:layout_width="fill_parent" android:layout_height="2e+02dip"/>
+    <com.kwad.sdk.feed.widget.base.RatioFrameLayout android:id="@id/ksad_video_container" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8dip" android:layout_marginBottom="8dip">
+        <ImageView android:id="@id/ksad_video_first_frame_container" android:layout_width="fill_parent" android:layout_height="fill_parent"/>
+    </com.kwad.sdk.feed.widget.base.RatioFrameLayout>
+</com.kwad.sdk.feed.widget.base.RatioFrameLayout>

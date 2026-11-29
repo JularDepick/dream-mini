@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="fill_parent">
+    <TextView android:textSize="11dip" android:textColor="@android:color/white" android:gravity="center" android:id="@id/app_store_tv" android:background="@drawable/ttdownloader_bg_huawei_btn1" android:layout_width="142dip" android:layout_height="25dip" android:layout_marginTop="8dip" android:text="华为应用市场安装" android:layout_centerHorizontal="true"/>
+    <TextView android:textSize="14dip" android:textColor="#0074f0" android:gravity="center" android:id="@id/install_huawei_btn2" android:background="@drawable/ttdownloader_bg_huawei_btn2" android:layout_width="1.2e+02dip" android:layout_height="3e+01dip" android:layout_marginTop="1e+01dip" android:text="继续安装" android:layout_below="@id/app_store_tv" android:layout_centerHorizontal="true"/>
+    <TextView android:textSize="11dip" android:textColor="#e60074f0" android:gravity="center" android:layout_width="108dip" android:layout_height="wrap_content" android:layout_marginTop="1e+01dip" android:layout_marginBottom="1e+01dip" android:text="取消" android:includeFontPadding="false" android:layout_below="@id/install_huawei_btn2" android:layout_centerHorizontal="true"/>
+    <ImageView android:layout_width="5e+01dip" android:layout_height="5e+01dip" android:layout_marginLeft="143dip" android:layout_marginTop="48dip" android:src="@drawable/ttdownloader_icon_finger" android:scaleType="centerCrop"/>
+</RelativeLayout>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="#ffffff" android:layout_width="fill_parent" android:layout_height="fill_parent">
+    <RelativeLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="6e+01dip">
+        <TextView android:ellipsize="end" android:gravity="center" android:id="@id/tt_app_privacy_back_tv" android:background="@drawable/tt_app_detail_back_btn" android:layout_width="2e+01dip" android:layout_height="2e+01dip" android:layout_marginLeft="22dip" android:singleLine="true" android:layout_centerVertical="true" android:lineSpacingExtra="2sp"/>
+        <TextView android:textSize="16sp" android:textColor="#222222" android:gravity="center" android:layout_width="7e+01dip" android:layout_height="3e+01dip" android:text="@string/tt_app_privacy_dialog_title" android:layout_centerInParent="true"/>
+    </RelativeLayout>
+    <com.bytedance.sdk.openadsdk.core.widget.webview.SSWebView android:id="@id/tt_privacy_webview" android:layout_width="fill_parent" android:layout_height="fill_parent"/>
+</LinearLayout>

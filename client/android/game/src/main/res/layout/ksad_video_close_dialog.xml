@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+    <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:background="@drawable/ksad_video_closedialog_bg" android:layout_width="2.8e+02dip" android:layout_height="142dip">
+        <TextView android:textSize="17dip" android:textStyle="bold" android:textColor="#ff000000" android:gravity="center" android:id="@id/ksad_title" android:layout_width="fill_parent" android:layout_height="0dip" android:layout_weight="1"/>
+        <View android:background="#eaeaea" android:layout_width="fill_parent" android:layout_height="1dip"/>
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="49dip">
+            <TextView android:textSize="17dip" android:textColor="#666666" android:gravity="center" android:id="@id/ksad_close_btn" android:layout_width="0dip" android:layout_height="fill_parent" android:text="关闭广告" android:layout_weight="1"/>
+            <View android:background="#eaeaea" android:layout_width="1dip" android:layout_height="fill_parent"/>
+            <TextView android:textSize="17dip" android:textColor="#ff5000" android:gravity="center" android:id="@id/ksad_continue_btn" android:layout_width="0dip" android:layout_height="fill_parent" android:text="继续观看" android:layout_weight="1"/>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

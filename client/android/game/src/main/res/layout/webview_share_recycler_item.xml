@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center" android:orientation="vertical" android:id="@id/webview_share_layout_recycler_item" android:background="#00ffffff" android:layout_width="48dip" android:layout_height="56dip" android:layout_marginLeft="6dip" android:layout_marginRight="6dip">
+    <ImageView android:id="@id/webview_share_img" android:layout_width="fill_parent" android:layout_height="0dip" android:layout_weight="3e+01"/>
+    <TextView android:id="@id/webview_share_tv" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="2dip"/>
+</LinearLayout>

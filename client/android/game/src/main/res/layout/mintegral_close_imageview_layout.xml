@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_gravity="right" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content">
+    <ImageView android:layout_gravity="right" android:id="@id/mintegral_close_imageview" android:background="@drawable/mintegral_close_background" android:padding="6dip" android:layout_width="32dip" android:layout_height="32dip" android:layout_marginTop="16dip" android:layout_marginRight="16dip" android:src="@drawable/mintegral_close"/>
+</FrameLayout>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@id/layout_main" android:paddingTop="5dip" android:paddingBottom="5dip" android:descendantFocusability="blocksDescendants" android:layout_width="fill_parent" android:layout_height="wrap_content">
+    <TextView android:textSize="14sp" android:textColor="@android:color/black" android:id="@id/tv_title" android:layout_width="fill_parent" android:layout_height="wrap_content" android:maxLines="2"/>
+    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="8e+01dip">
+        <ImageView android:id="@id/iv_pic1" android:layout_width="0dip" android:layout_height="fill_parent" android:layout_marginTop="5dip" android:scaleType="fitXY" android:layout_weight="1"/>
+        <View android:layout_width="5dip" android:layout_height="fill_parent"/>
+        <ImageView android:id="@id/iv_pic2" android:layout_width="0dip" android:layout_height="fill_parent" android:layout_marginTop="5dip" android:scaleType="fitXY" android:layout_weight="1"/>
+        <View android:layout_width="5dip" android:layout_height="fill_parent"/>
+        <FrameLayout android:layout_width="0dip" android:layout_height="fill_parent" android:layout_marginTop="5dip" android:layout_weight="1">
+            <ImageView android:id="@id/iv_pic3" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="fitXY"/>
+            <LinearLayout android:gravity="right" android:layout_gravity="bottom|center|right" android:orientation="horizontal" android:background="@drawable/qys_logo_bg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="4dip" android:layout_marginBottom="3dip">
+                <ImageView style="@style/qys_logo_pic"/>
+                <TextView style="@style/qys_logo_test"/>
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="5dip">
+        <TextView android:textSize="14sp" android:textColor="#828282" android:id="@id/tv_label" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="5dip" android:layout_marginRight="1e+01dip" android:singleLine="true" android:layout_toLeftOf="@id/iv_close" android:layout_centerVertical="true"/>
+        <ImageButton android:id="@id/iv_close" android:background="@null" android:paddingLeft="1e+01dip" android:paddingRight="5dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/qys_icon_close" android:layout_alignParentRight="true" android:layout_centerVertical="true"/>
+    </RelativeLayout>
+</LinearLayout>

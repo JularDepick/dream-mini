@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="fill_parent">
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <TextView android:textSize="11dip" android:textColor="@android:color/white" android:gravity="center" android:id="@id/app_store_tv" android:background="@drawable/ttdownloader_bg_vivo_btn1" android:layout_width="222dip" android:layout_height="27dip" android:layout_marginTop="16dip" android:text="vivo应用商店安装" android:layout_centerHorizontal="true"/>
+        <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8dip" android:layout_below="@id/app_store_tv" android:layout_centerHorizontal="true">
+            <TextView android:textSize="14dip" android:textColor="#0088ff" android:gravity="center" android:background="@drawable/ttdownloader_bg_vivo_btn2" android:layout_width="1e+02dip" android:layout_height="3e+01dip" android:layout_marginLeft="17dip" android:text="继续安装"/>
+            <Space android:layout_width="0dip" android:layout_height="wrap_content" android:layout_weight="1"/>
+            <TextView android:textSize="11dip" android:textColor="#0088ff" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="45dip" android:text="取消"/>
+        </LinearLayout>
+        <ImageView android:layout_width="5e+01dip" android:layout_height="5e+01dip" android:layout_marginLeft="88dip" android:layout_marginTop="6e+01dip" android:src="@drawable/ttdownloader_icon_finger" android:scaleType="centerCrop"/>
+    </RelativeLayout>
+</FrameLayout>

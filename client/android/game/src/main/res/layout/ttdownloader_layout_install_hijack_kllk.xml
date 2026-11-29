@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="fill_parent">
+    <LinearLayout android:gravity="center" android:id="@id/install_kllk_btn1" android:background="@drawable/ttdownloader_bg_kllk_btn1" android:layout_width="162dip" android:layout_height="29dip" android:layout_marginTop="13dip" android:layout_centerHorizontal="true">
+        <TextView android:textSize="11dip" android:textColor="@android:color/white" android:id="@id/kllk_install_tv" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:id="@id/install_kllk_btn2" android:background="@drawable/ttdownloader_bg_kllk_btn2" android:layout_width="2e+02dip" android:layout_height="35dip" android:layout_marginTop="1e+01dip" android:layout_below="@id/install_kllk_btn1" android:layout_centerHorizontal="true">
+        <TextView android:textSize="15dip" android:textColor="#00cf76" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="继续安装"/>
+    </LinearLayout>
+    <ImageView android:layout_width="5e+01dip" android:layout_height="5e+01dip" android:layout_marginLeft="143.5dip" android:layout_marginTop="63dip" android:src="@drawable/ttdownloader_icon_finger" android:scaleType="centerCrop"/>
+</RelativeLayout>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:background="#ffffff" android:layout_width="fill_parent" android:layout_height="fill_parent">
+    <RelativeLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="6e+01dip">
+        <TextView android:ellipsize="end" android:gravity="center" android:id="@id/tt_app_detail_back_tv" android:background="@drawable/tt_app_detail_back_btn" android:layout_width="2e+01dip" android:layout_height="2e+01dip" android:layout_marginLeft="22dip" android:singleLine="true" android:layout_centerVertical="true" android:lineSpacingExtra="2sp"/>
+        <TextView android:textSize="16sp" android:textColor="#222222" android:gravity="center" android:layout_width="7e+01dip" android:layout_height="3e+01dip" android:text="@string/tt_common_download_app_detail" android:layout_centerInParent="true"/>
+    </RelativeLayout>
+    <ImageView android:background="@color/tt_app_detail_line_bg" android:layout_width="fill_parent" android:layout_height="1dip"/>
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <ListView android:id="@id/tt_privacy_list" android:layout_width="fill_parent" android:layout_height="0dip" android:layout_marginTop="2e+01dip" android:listSelector="@android:color/transparent" android:divider="@null" android:dividerHeight="24dip" android:layout_weight="1"/>
+        <Button android:id="@id/tt_download_app_btn" android:background="@drawable/tt_open_app_detail_download_btn_bg" android:layout_width="fill_parent" android:layout_height="44dip" android:layout_margin="16dip"/>
+    </LinearLayout>
+</LinearLayout>
