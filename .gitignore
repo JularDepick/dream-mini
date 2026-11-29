@@ -1,0 +1,78 @@
+# Agent Runtime
+AGENTS.md
+AGENTS.project.md
+version.index.md
+.agent/
+.agents/
+
+# temporary
+temp/
+tmp/
+
+# build & release
+build/
+dist/
+releases/
+
+# 构建产物与签名物料(与 client/ server/ 同级, 均不入库)
+release/
+sign/
+
+# docs for some versions
+v*-*.md
+
+# Python
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+.env
+*.log
+.next/
+
+# 服务端本地数据目录(内嵌 PostgreSQL 与快照)
+server/api/var/
+server/mgr/var/
+
+# signing material
+*.p12
+*.jks
+
+# 客户端二进制构建输入(可由 tools/ 脚本从原版重新取得, 不入库)
+# 迁移后统一收拢到 vendor/: vendor/game 为原版 apkroot/lib/assets, vendor/deps 为第三方库
+client/android/vendor/
+
+# 原版预编译 .so 的打包副本(由 client/android/tools/sync-original-libs.sh 从 vendor 复制生成, 不入库)
+client/android/app/src/legacy32/jniLibs/
+
+# 反编译与反汇编产物(可从 game/ 与 deps/ 重新生成, 不入库)
+client/android/src/java/decompiled/
+client/android/src/native/disasm/
+*.keystore
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+# 加固物料与原始包(按方针不入库; 仅作防误加, 当前仓库内无此类文件)
+libshellx-super.2019.so
+libshell-super.2019.so
+libshella-4.2.0.8.so
+0OO00l111l1l
+39285EFA.dex
+tencent_stub*
+*.apk
+# Gradle / Android 构建产物与本机配置
+.gradle/
+build/
+.cxx/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+
+# 引擎类骨架的生成中间产物: 与 src/gen 下已落地的源码重复, 只保留生成器与落地结果.
+# 生成器在 temp/trials/class-codegen/tools/codegen.py, 需要时重跑即可重建本目录.
+client/android/engine/generated/

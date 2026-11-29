@@ -1,0 +1,109 @@
+# Git 属性声明
+#
+# 本仓库的硬约束是「逐字节可重建」: client/android/src/ 下的资源必须与原始安装包条目字节一致。
+# 因此这里不启用全局文本化, 默认原样存取, 只对仓库自身维护的文本按 LF 显式声明。
+# 新增文件类型时, 先确认它属于「仓库自身文本」还是「原样保存的物料」, 再补对应一行。
+
+* -text
+
+# 仓库自身维护的文本: 统一以 LF 入库
+*.md           text eol=lf
+*.py           text eol=lf
+*.mjs          text eol=lf
+*.cjs          text eol=lf
+*.js           text eol=lf
+*.ts           text eol=lf
+*.tsx          text eol=lf
+*.json         text eol=lf
+*.yaml         text eol=lf
+*.yml          text eol=lf
+*.css          text eol=lf
+*.html         text eol=lf
+*.proto        text eol=lf
+*.sh           text eol=lf
+*.txt          text eol=lf
+.gitignore     text eol=lf
+.gitattributes text eol=lf
+
+# 二进制资源: 不做行尾转换, 不做文本比对与文本合并
+*.png           binary
+*.png_          binary
+*.jpg           binary
+*.jpeg          binary
+*.gif           binary
+*.webp          binary
+*.bmp           binary
+*.ico           binary
+*.thumb         binary
+*.ktx           binary
+*.ogg           binary
+*.mp3           binary
+*.wav           binary
+*.omod          binary
+*.omod.*        binary
+*.emo           binary
+*.ent           binary
+*.oanim         binary
+*.otex          binary
+*.fcm           binary
+*.cm            binary
+*.cmt           binary
+*.vox           binary
+*.vmo           binary
+*.bp            binary
+*.fb            binary
+*.r             binary
+*.obj           binary
+*.zip           binary
+*.jar           binary
+*.apk           binary
+*.so            binary
+*.dex           binary
+*.arsc          binary
+*.bin           binary
+*.dat           binary
+*.data          binary
+*.meta          binary
+*.key           binary
+*.ref           binary
+*.p12           binary
+*.jks           binary
+*.keystore      binary
+*.exe           binary
+*.dll           binary
+*.ttf           binary
+*.otf           binary
+*.kotlin_module binary
+*.class         binary
+
+# 客户端资源树: 原样保存, 禁止任何行尾转换(重建要求逐字节一致)
+client/android/src/**  -text -eol
+
+# 编译后的 Android XML 是二进制 AXML, 不做文本比对
+client/android/src/res/**/*.xml  binary
+
+# 客户端二进制构建输入与外部依赖(不入库, 保留规则以防误加)
+# 注: client/android/game 现在是 Gradle 模块(含 Java 源码与 res), 不再是原包解包物;
+# 原包解包物已迁到 client/android/vendor/game(gitignore). 因此这里只对资源与二进制
+# 目录标 binary, 源码目录按文本处理, 否则 Java 文件会被 git 当成二进制而无法 diff.
+client/android/game/src/main/res/**     binary
+client/android/game/src/main/assets/**  binary
+client/android/game/src/main/java/**    text eol=lf
+client/android/game/src/main/proto/**   text eol=lf
+client/android/deps/**  binary
+
+# 发布与签名物料(不入库)
+release/**  binary
+sign/**     binary
+
+# GitHub 语言统计: 客户端资源树为第三方游戏资产与派生还原产物, 不计入本仓库语言构成
+client/android/src/assets/**  linguist-vendored
+client/android/src/res/**     linguist-vendored
+client/android/src/media/**   linguist-vendored
+client/android/src/lua/**     linguist-vendored
+client/android/src/mods/**    linguist-vendored
+client/android/src/protos/**  linguist-vendored
+client/android/src/data/**    linguist-vendored
+client/android/src/engine/**  linguist-generated
+client/android/src/java/**    linguist-generated
+docs/**                       linguist-documentation
