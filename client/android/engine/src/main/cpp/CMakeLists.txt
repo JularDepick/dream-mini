@@ -34,6 +34,58 @@ file(GLOB_RECURSE ENGINE_THIRD_PARTY CONFIGURE_DEPENDS "third_party/*.cpp")
 # third_party/smartcropper 编进独立目标 libMiniwAr, 不进 libAppPlayJNI: 它依赖 OpenCV,
 # 只在 AR 相机裁剪真正被用到时加载, 不该让主引擎 .so 常驻这几 MB 代码与数据.
 list(FILTER ENGINE_THIRD_PARTY EXCLUDE REGEX "third_party/smartcropper/")
+# MMKV 由下面的显式收集接管(需单独设置 -fexceptions), 从通配里摘掉避免重复.
+list(FILTER ENGINE_THIRD_PARTY EXCLUDE REGEX "third_party/mmkv/")
+
+# MMKV 是上游开源库(Tencent/MMKV v1.2.8, BSD-3-Clause), 源码内联在 third_party/mmkv.
+# 原库把它的加密接口裁掉了(--gc-sections 后 reKey/checkReSetCryptKey/isKeyEmpty 均不存在),
+# 游戏侧 mmkvWithID 的 cryptKey 恒为 0, 因此这里同样关闭加密实现: 既与原库符号面一致,
+# 也避免 arm64 汇编(crypto 扩展)在不支持该扩展的设备上触发 SIGILL.
+file(GLOB_RECURSE ENGINE_MMKV_SRC CONFIGURE_DEPENDS "third_party/mmkv/Core/*.cpp")
+if(ENGINE_MMKV_SRC)
+    # MMKV 源码内部使用 try/catch, 而工程全局编译选项带 -fno-exceptions(见 build.gradle.kts),
+    # 不单独放开会直接编译失败.
+    set_source_files_properties(${ENGINE_MMKV_SRC} PROPERTIES
+        COMPILE_OPTIONS "-fexceptions;-DMMKV_DISABLE_CRYPT")
+    list(APPEND ENGINE_THIRD_PARTY ${ENGINE_MMKV_SRC})
+endif()
+
+
+# 上游 MMKV 的头文件里带 try/catch(MiniPBCoder 的 encodeDataWithObject 模板体),
+# 而工程全局是 -fno-exceptions. 所有直接引入这些头的翻译单元都要单独放开,
+# 否则编译期直接报 cannot use try with exceptions disabled.
+file(GLOB ENGINE_MMKV_BRIDGE CONFIGURE_DEPENDS "src/gen/data/mmkv_*.cpp" "src/gen/fs/MMKV.cpp")
+if(ENGINE_MMKV_BRIDGE)
+    set_source_files_properties(${ENGINE_MMKV_BRIDGE} PROPERTIES
+        COMPILE_OPTIONS "-fexceptions;-DMMKV_DISABLE_CRYPT")
+endif()
+# ---------------------------------------------------------------------------
+# 图像编解码: 原库静态链接的上游库, 按既定口径内联源码.
+#   third_party/libjpeg  IJG libjpeg 9f         (JPEG 内存解码, Ogre_CJpg)
+#   third_party/libwebp  Google libwebp 0.5.0   (WebP 解码 + 编码, Ogre_CWebp)
+#   third_party/giflib   giflib 5.1.4           (GIF 解码, Ogre_CGif)
+#   third_party/lodepng  lodepng 20151024       (PNG 编解码, Ogre_CJpg / Ogre_CWebp)
+# 四个库都是 C 源码, 上面的 *.cpp 通配收不到, 单独收集.
+file(GLOB ENGINE_JPEG_SRC CONFIGURE_DEPENDS "third_party/libjpeg/*.c")
+file(GLOB ENGINE_WEBP_SRC CONFIGURE_DEPENDS "third_party/libwebp/src/*/*.c")
+file(GLOB ENGINE_GIF_SRC  CONFIGURE_DEPENDS "third_party/giflib/*.c")
+list(APPEND ENGINE_THIRD_PARTY ${ENGINE_JPEG_SRC} ${ENGINE_WEBP_SRC} ${ENGINE_GIF_SRC})
+
+# armeabi-v7a 下 libwebp 的 dsp/cpu.c 走 Android 运行时 NEON 探测.
+# android_getCpuFeatures 不在 libc/libandroid 里导出, 只能连 NDK 自带的 cpufeatures 源码.
+if(ANDROID_ABI STREQUAL "armeabi-v7a")
+    list(APPEND ENGINE_THIRD_PARTY
+        "${ANDROID_NDK}/sources/android/cpufeatures/cpu-features.c")
+    # 该源文件需要的头路径, 与上面的源文件配对.
+    set(ENGINE_CPUF_INC "${ANDROID_NDK}/sources/android/cpufeatures")
+endif()
+
+# lodepng 上游是单文件 .cpp, 但文件头写明同一份源码可按 C 编译. 这里按 C 编译:
+# 产出未修饰的 lodepng_encode24_file, 与 Ogre_CJpg.cpp 的 extern "C" 声明对齐; 同时不产出
+# namespace lodepng 的符号, 避免与 src/gen/data/lodepng_State.cpp 的桩重复定义.
+list(FILTER ENGINE_THIRD_PARTY EXCLUDE REGEX "third_party/lodepng/")
+list(APPEND ENGINE_THIRD_PARTY "${CMAKE_CURRENT_SOURCE_DIR}/third_party/lodepng/lodepng.cpp")
+set_source_files_properties(third_party/lodepng/lodepng.cpp PROPERTIES LANGUAGE C)
 
 # Lua 解释器与 tolua++ 运行时是 .c 文件, 上面的 *.cpp glob 收不到, 单独收集.
 # 显式排除 lua.c / luac.c / print.c: 它们是独立可执行工具且含 main.
@@ -128,10 +180,16 @@ target_include_directories(AppPlayJNI PRIVATE
     third_party/signalsmith-stretch
     # Lua 5.1.5 解释器与 tolua++ 1.0.93 运行时.
     third_party/lua/src
-    third_party/lua/tolua/include)
+    third_party/lua/tolua/include
+    # MMKV 上游头: Core/aes/AESCrypt.h 用裸文件名 include "MMKVPredef.h",
+    # 必须把 Core 本身放进搜索路径, 否则所有引入 KeyValueHolder.h 的 TU 都会失败.
+    third_party/mmkv/Core
+    # 图像编解码上游头(源码内联).
+    third_party/libjpeg
+    third_party/libwebp/src
+    third_party/giflib
+    third_party/lodepng)
 
-# AUDIO-01: 让 SoLoud 的 miniaudio 后端真正编进来; 不定义时 soloud_miniaudio.cpp
-# 只产出 NOT_IMPLEMENTED 桩, 全库会退回"没有后端"的 #error 分支.
 target_compile_definitions(AppPlayJNI PRIVATE WITH_MINIAUDIO)
 
 # AUDIO-01: SoLoud 的 miniaudio 后端只用 ma_device(打开设备 + 回调式混音),
@@ -140,6 +198,11 @@ target_compile_definitions(AppPlayJNI PRIVATE WITH_MINIAUDIO)
 set_source_files_properties(third_party/soloud/src/backend/miniaudio/soloud_miniaudio.cpp
     PROPERTIES COMPILE_DEFINITIONS
     "MA_NO_ENGINE;MA_NO_NODE_GRAPH;MA_NO_RESOURCE_MANAGER;MA_NO_GENERATION")
+
+# armeabi-v7a 的 libwebp cpu.c 需要 NDK 的 cpufeatures 头, 与上面的源收集块配对.
+if(ENGINE_CPUF_INC)
+    target_include_directories(AppPlayJNI PRIVATE "${ENGINE_CPUF_INC}")
+endif()
 
 target_compile_features(AppPlayJNI PRIVATE cxx_std_17)
 
@@ -154,6 +217,9 @@ get_filename_component(EXPORTS_MAP "${CMAKE_CURRENT_SOURCE_DIR}/../../../exports
 
 target_link_options(AppPlayJNI PRIVATE
     -Wl,--no-undefined
+    # 链接器默认 20 条错误上限会把后面的 duplicate/undefined 全部吞掉,
+    # 导致「0 重复符号」的假象; 关掉上限才能看到真实缺口.
+    -Wl,--error-limit=0
     -Wl,-z,max-page-size=16384
     -Wl,--version-script=${EXPORTS_MAP})
 
