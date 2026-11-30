@@ -1,4 +1,7 @@
 --声明
+--[[ 可替换凭据常量, 见 ui/mobile/replacableConstants/ReplacableConstants.lua ]]
+local ReplacableConstants = require("res/ui/mobile/replacableConstants/ReplacableConstants")
+
 local BrowserReferenceHandle = Class("BrowserReferenceHandle")
 
 --实例
@@ -82,7 +85,7 @@ end
 
 function BrowserReferenceHandle:SetQQLoginedResult(authinfo,result)
 	if result == 0 then
-		GetInst("QQWeChatLoginManager"):QQWeChatLogin("101901986",'',authinfo.token,'')
+		GetInst("QQWeChatLoginManager"):QQWeChatLogin(ReplacableConstants.QQ_APPID_PC_WEB,'',authinfo.token,'')
 	else
 		self.data.QQOrWeChatLoginedCode.appid = "qq"
 		local LoginQQWeChatUserData = GetInst("QQWeChatLoginManager"):GetLoginQQWeChatSdkUserData()
@@ -98,7 +101,7 @@ end
 
 function BrowserReferenceHandle:SetWeChatLoginedResult(authinfo,result)
 	if result == 0 then
-		GetInst("QQWeChatLoginManager"):QQWeChatLogin("wx0344e7ba7bfcacaf",'',authinfo.token,'')
+		GetInst("QQWeChatLoginManager"):QQWeChatLogin(ReplacableConstants.WX_APPID_PC_WEB,'',authinfo.token,'')
 	else
 		local LoginQQWeChatUserData = GetInst("QQWeChatLoginManager"):GetLoginQQWeChatSdkUserData()
 		if LoginQQWeChatUserData.isInGame ~= 0 then
@@ -139,9 +142,9 @@ function BrowserReferenceHandle_SetLoginedResult(loginedResult)
 		local login_authinfo = json.authinfo or "" 
 		local login_result = json.result or -1
 		if json.appid and type(json.appid) == 'string' then
-			if json.appid == "wx0344e7ba7bfcacaf" then --微信登录返回
+			if json.appid == ReplacableConstants.WX_APPID_PC_WEB then --微信登录返回
 				GetInst("BrowserReferenceHandle"):SetWeChatLoginedResult(login_authinfo,login_result)
-			elseif json.appid == "101901986" then --qq登录返回
+			elseif json.appid == ReplacableConstants.QQ_APPID_PC_WEB then --qq登录返回
 				GetInst("BrowserReferenceHandle"):SetQQLoginedResult(login_authinfo,login_result)
 			end
 		end

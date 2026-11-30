@@ -1,6 +1,9 @@
 -- *friendservice.lua*
 --if not loadwwwcache then return end
 
+--[[ 可替换凭据常量, 见 ui/mobile/replacableConstants/ReplacableConstants.lua ]]
+local ReplacableConstants = require("res/ui/mobile/replacableConstants/ReplacableConstants")
+
 local CltVersion = LuaInterface and LuaInterface.getCltVersion and  LuaInterface:getCltVersion() or 0
 if CltVersion < 17 * 256 then return end
 
@@ -5230,9 +5233,9 @@ function ReqMyQQFriendList(ret_params)
     local openid = string.sub(openstring, string.len("openid=") + 1, string.find(openstring, "&token=") - 1)
     local token = string.sub(openstring, string.find(openstring, "&token=") + string.len("&token="), string.len(openstring))
 
-	local shouQAppid = "101891640"
+	local shouQAppid = ReplacableConstants.QQ_APPID_SHOUQ
 	if apiId == 45 then
-		shouQAppid = "1105786081"
+		shouQAppid = ReplacableConstants.QQ_APPID_SHOUQ_ALT
 	end
     local msgbody =
     {
@@ -5403,9 +5406,9 @@ function ReqShouQvip(ret_params)
 	if not openstring or openstring == ""then print("friendservice.myQQfriendsCfg.ret_code.openstringfailed"); return friendservice.myQQfriendsCfg.ret_code.openstringfailed; end
 	local openid = string.sub(openstring, string.len("openid=") + 1, string.find(openstring, "&token=") - 1)
 	local token = string.sub(openstring, string.find(openstring, "&token=") + string.len("&token="), string.len(openstring))
-	local shouQAppid = "101891640"
+	local shouQAppid = ReplacableConstants.QQ_APPID_SHOUQ
 	if isIOSShouQ() then
-		shouQAppid = "1105786081"
+		shouQAppid = ReplacableConstants.QQ_APPID_SHOUQ_ALT
 	end
 	local msgbody =
 	{

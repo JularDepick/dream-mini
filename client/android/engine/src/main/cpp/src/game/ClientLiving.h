@@ -5,11 +5,8 @@
 #include "ClientActor.h"
 
 class AITask;
-class ATTACK_TYPE;
 class ActorBody;
 class ActorLiving;
-class BLOCK_MINE_TYPE;
-class GAMEMAKER_RULE;
 class ModelView;
 class OneAttackData;
 class ToolDef;

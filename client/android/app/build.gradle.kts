@@ -50,6 +50,16 @@ android {
         ndk {
             abiFilters += if (legacy32) listOf("armeabi-v7a") else listOf("arm64-v8a", "armeabi-v7a")
         }
+
+        /* 第三方 SDK 凭据占位: 仓库内一律留空, 真实取值在部署打包时注入;
+         * AndroidManifest.xml 以 ${名字} 引用, AGP 合并清单时替换, 留空时对应 SDK 初始化会失败, 属预期. */
+        manifestPlaceholders["REPL_APPKEY_DENGTA"] = ""
+        /* QQ SDK 回调 scheme 为 tencent + QQ 互联 AppID, 与 manifest 内 scheme 同源. */
+        manifestPlaceholders["REPL_QQ_APPID"] = ""
+        manifestPlaceholders["REPL_BUGLY_APPID"] = ""
+        manifestPlaceholders["REPL_TA_APPKEY"] = ""
+        manifestPlaceholders["REPL_MOB_APP_KEY"] = ""
+        manifestPlaceholders["REPL_MOB_APP_SECRET"] = ""
     }
 
     buildTypes {

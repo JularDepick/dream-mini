@@ -1,4 +1,7 @@
 --声明
+--[[ 可替换凭据常量, 见 ui/mobile/replacableConstants/ReplacableConstants.lua ]]
+local ReplacableConstants = require("res/ui/mobile/replacableConstants/ReplacableConstants")
+
 local QQWeChatLoginPCModel = Class("QQWeChatLoginPCModel",ClassList["UIBaseModel"])
 
 --创建
@@ -74,9 +77,9 @@ function QQWeChatLoginPCModel:generateRedirectUri()
     print("=====bind redirectUrl=====",redirectUrl)
     redirectUrl = gFunc_urlEscape(redirectUrl)
     if self.data.bindPlatform == "qq" then
-        self.define.QQLoginUrl = "https://graph.qq.com/oauth2.0/show?which=Login&display=pc&client_id=101901986&redirect_uri=" .. redirectUrl .."&response_type=code&state=2"
+        self.define.QQLoginUrl = "https://graph.qq.com/oauth2.0/show?which=Login&display=pc&client_id=" .. ReplacableConstants.QQ_APPID_PC_WEB .. "&redirect_uri=" .. redirectUrl .."&response_type=code&state=2"
     elseif self.data.bindPlatform == "wechat" then
-        self.define.WeChatLoginUrl = "https://open.weixin.qq.com/connect/qrconnect?appid=wx0344e7ba7bfcacaf&redirect_uri=" .. redirectUrl .."&response_type=code&scope=snsapi_login"
+        self.define.WeChatLoginUrl = "https://open.weixin.qq.com/connect/qrconnect?appid=" .. ReplacableConstants.WX_APPID_PC_WEB .. "&redirect_uri=" .. redirectUrl .."&response_type=code&scope=snsapi_login"
     end
 end
 
@@ -105,11 +108,11 @@ function QQWeChatLoginPCModel:generateQQWeChatLoginUrl()
     local redirectUrl = gFunc_urlEscape(redirect_uri)
     local url = ""
     if self.data.bindPlatform == "wechat" then
-        url = "https://open.weixin.qq.com/connect/qrconnect?appid=wx0344e7ba7bfcacaf&response_type=code&scope=snsapi_login&redirect_uri="
+        url = "https://open.weixin.qq.com/connect/qrconnect?appid=" .. ReplacableConstants.WX_APPID_PC_WEB .. "&response_type=code&scope=snsapi_login&redirect_uri="
         url = url .. redirectUrl
         self.define.WeChatLoginUrl = url
     elseif self.data.bindPlatform == "qq" then
-        url = "https://graph.qq.com/oauth2.0/show?which=Login&display=pc&client_id=101901986&response_type=code&state=2&redirect_uri="
+        url = "https://graph.qq.com/oauth2.0/show?which=Login&display=pc&client_id=" .. ReplacableConstants.QQ_APPID_PC_WEB .. "&response_type=code&state=2&redirect_uri="
         url = url .. redirectUrl
         self.define.QQLoginUrl = url
     end

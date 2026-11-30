@@ -1,5 +1,7 @@
 package org.appplay.platformsdk;
 
+import org.appplay.common.ReplacableConstants;
+
 
 /*
  * 反编译标注 (乙类: jadx 1.5.7 缺陷的绕法, 见 temp/trials/own-java/v2/REPORT.md 第六节):
@@ -44,19 +46,19 @@ import org.appplay.lib.ToastCompat;
 import org.appplay.lib.WeixinH5PayActivity;
 
 public class TMobileSDK extends TPSDK {
-    public static final String APPID = "2016041901314904";
-    public static final String APP_KEY = "XDrvSXJjihTji69H";
-    public static final String BARGAINOR_ID = "1431685001";
+    public static final String APPID = ReplacableConstants.PAY_MSDK_APPID;
+    public static final String APP_KEY = ReplacableConstants.PAY_MSDK_APP_KEY;
+    public static final String BARGAINOR_ID = ReplacableConstants.PAY_QQWALLET_BARGAINOR_ID;
     public static String OrderId = "";
-    public static final String PARTNER = "2088121768419858";
+    public static final String PARTNER = ReplacableConstants.PAY_ALIPAY_PARTNER;
     public static final String QQ_APP_ID = "0000000000";
-    public static final String RSA_PRIVATE = "MIICXgIBAAKBgQDSxYC4aDV4hHRJipzD8sKLOI24f4ns/7zAQY1dbcD55dRWM0VWUF5Kf8E3ZLE4MtkBguX1nAsTnUlRgrRYEBKGIUq1X+iGQIsjEh/G46nqEnvAq6AJkyh5p7XrIAUoqyDpOL/PQ1lCEf0c6f5tuD7OQjG18mRFpw7UsUc8wgWKYwIDAQABAoGBAMKhSrn+0NGXTmLSsuxm8arp8ESc0Vqe1UebwNSzku2wg6GN+ss3r7qPunZSbyv8GFPC8mMZU0krhxbT4YEoZlD0yW8432wVcqxWtrkUOydDdhYiXbdOnzC7MiXZPBVcHg92U1PTl71wxMxQuHxtOkJJZeispa1p9VzrlKta9i/xAkEA6uj7tZzbsc1ebWDPvJ0LZKEmpwrnrYdr1MDOzlxASsabUsmN9TMZTvIIN+2zGLuEOc4dArI+rTp4FW2G3meDDQJBAOWxu/Tnd4nQbrTbuzc+BrpAQPaDgtERiUzmgPTvbiH8ZZXhxad5g51k21y5FX8OZ2IKvRffMk129wFRA3rjpy8CQQCsxz5T3xJr3XylgH5q4St/EVSHqmqq5J74NfQmLg4PsbKOmrax8aqcuUI4OLnw6AMiLSqDUCzvZsDqKcv4CzSFAkEAsX9LU9Ga2nCrXC+A2Quhf0Qv709pQ85dX4Owm5Z6cODuT4iMiQKp5nMN4PVV2z1yPp01ysC7yojoD6hfHBPYGQJADMFMA0OASbmPYax2S8pFUygZmXTL1Np/m+zoDL3r3FzOKsaiHlggT4EToTfCeHxfxtF7Bj2pjHggICd2ZwD5Jg==";
-    public static final String RSA_PUBLIC = "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDDI6d306Q8fIfCOaTXyiUeJHkrIvYISRcc73s3vF1ZT7XN8RNPwJxo8pWaJMmvyTn9N4HQ632qJBVHf8sxHi/fEsraprwCtzvzQETrNRwVxLO5jVmRGi60j8Ue1efIlzPXV9je9mkjzOmdssymZkh2QhUrCmZYI/FCEa3/cNMW0QIDAQAB";
+    public static final String RSA_PRIVATE = ReplacableConstants.PAY_ALIPAY_RSA_PRIVATE;
+    public static final String RSA_PUBLIC = ReplacableConstants.PAY_ALIPAY_RSA_PUBLIC;
     private static final int SDK_PAY_FLAG = 1;
-    public static final String SELLER = "miniwantech@163.com";
-    public static final String WX_APPID = "wx08edb7e87f77f9f2";
-    public static final String WX_KEY = "miniwan20150320minishijieapikeys";
-    public static final String WX_PARTNERID = "1338003801";
+    public static final String SELLER = ReplacableConstants.PAY_ALIPAY_SELLER;
+    public static final String WX_APPID = ReplacableConstants.WX_APPID_DEFAULT;
+    public static final String WX_KEY = ReplacableConstants.WX_PAY_KEY;
+    public static final String WX_PARTNERID = ReplacableConstants.WX_PAY_PARTNER_ID;
     public static String mProductId = "0";
     String callbackScheme;
     private AlertDialog mAlipayWornDialog;
@@ -108,8 +110,8 @@ public class TMobileSDK extends TPSDK {
     }
 
     public void WeChatRegisterApp() {
-        this.mWxApi = WXAPIFactory.createWXAPI(sTheActivtiy, "1338003801", false);
-        this.mWxApi.registerApp("wx08edb7e87f77f9f2");
+        this.mWxApi = WXAPIFactory.createWXAPI(sTheActivtiy, ReplacableConstants.WX_PAY_PARTNER_ID, false);
+        this.mWxApi.registerApp(ReplacableConstants.WX_APPID_DEFAULT);
         Log.d("appplay.lib", "MiniPay Init");
     }
 
@@ -163,7 +165,7 @@ public class TMobileSDK extends TPSDK {
 
     public void alipayPay(String str, String str2, float f, int i, String str3) {
         /* 已禁用: 支付宝 SDK (com.alipay.sdk). 原下单、签名与 PayTask 调起整体保留在注释内.
-        if (TextUtils.isEmpty("2088121768419858") || TextUtils.isEmpty("MIICXgIBAAKBgQDSxYC4aDV4hHRJipzD8sKLOI24f4ns/7zAQY1dbcD55dRWM0VWUF5Kf8E3ZLE4MtkBguX1nAsTnUlRgrRYEBKGIUq1X+iGQIsjEh/G46nqEnvAq6AJkyh5p7XrIAUoqyDpOL/PQ1lCEf0c6f5tuD7OQjG18mRFpw7UsUc8wgWKYwIDAQABAoGBAMKhSrn+0NGXTmLSsuxm8arp8ESc0Vqe1UebwNSzku2wg6GN+ss3r7qPunZSbyv8GFPC8mMZU0krhxbT4YEoZlD0yW8432wVcqxWtrkUOydDdhYiXbdOnzC7MiXZPBVcHg92U1PTl71wxMxQuHxtOkJJZeispa1p9VzrlKta9i/xAkEA6uj7tZzbsc1ebWDPvJ0LZKEmpwrnrYdr1MDOzlxASsabUsmN9TMZTvIIN+2zGLuEOc4dArI+rTp4FW2G3meDDQJBAOWxu/Tnd4nQbrTbuzc+BrpAQPaDgtERiUzmgPTvbiH8ZZXhxad5g51k21y5FX8OZ2IKvRffMk129wFRA3rjpy8CQQCsxz5T3xJr3XylgH5q4St/EVSHqmqq5J74NfQmLg4PsbKOmrax8aqcuUI4OLnw6AMiLSqDUCzvZsDqKcv4CzSFAkEAsX9LU9Ga2nCrXC+A2Quhf0Qv709pQ85dX4Owm5Z6cODuT4iMiQKp5nMN4PVV2z1yPp01ysC7yojoD6hfHBPYGQJADMFMA0OASbmPYax2S8pFUygZmXTL1Np/m+zoDL3r3FzOKsaiHlggT4EToTfCeHxfxtF7Bj2pjHggICd2ZwD5Jg==") || TextUtils.isEmpty("miniwantech@163.com")) {
+        if (TextUtils.isEmpty(ReplacableConstants.PAY_ALIPAY_PARTNER) || TextUtils.isEmpty(ReplacableConstants.PAY_ALIPAY_RSA_PRIVATE) || TextUtils.isEmpty(ReplacableConstants.PAY_ALIPAY_SELLER)) {
             if (this.mAlipayWornDialog == null || !this.mAlipayWornDialog.isShowing()) {
                 this.mAlipayWornDialog = new AlertDialog.Builder(sTheActivtiy).setTitle("警告").setMessage("需要配置PARTNER | RSA_PRIVATE| SELLER").setPositiveButton("确定", new DialogInterface.OnClickListener() { // from class: org.appplay.platformsdk.TMobileSDK.3
                     @Override // android.content.DialogInterface.OnClickListener
@@ -206,7 +208,7 @@ public class TMobileSDK extends TPSDK {
 
     private String getOrderInfo(String str, String str2, String str3, String str4, String str5) {
         Log.d("appplay.lib", "MiniPay orderId:" + str4);
-        return ((((((((((("partner=\"2088121768419858\"&seller_id=\"miniwantech@163.com\"") + "&out_trade_no=\"" + str4 + "\"") + "&subject=\"" + str + "\"") + "&body=\"" + str2 + "\"") + "&passback_params=\"" + str5 + "\"") + "&total_fee=\"" + str3 + "\"") + "&notify_url=\"http://notify.alipay.pay..invalid:807/alipay/bi_agent_alipay.php\"") + "&service=\"mobile.securitypay.pay\"") + "&payment_type=\"1\"") + "&_input_charset=\"utf-8\"") + "&it_b_pay=\"30m\"") + "&return_url=\"m.alipay.com\"";
+        return ((((((((((("partner=\"" + ReplacableConstants.PAY_ALIPAY_PARTNER + "\"&seller_id=\"" + ReplacableConstants.PAY_ALIPAY_SELLER + "\"") + "&out_trade_no=\"" + str4 + "\"") + "&subject=\"" + str + "\"") + "&body=\"" + str2 + "\"") + "&passback_params=\"" + str5 + "\"") + "&total_fee=\"" + str3 + "\"") + "&notify_url=\"http://notify.alipay.pay..invalid:807/alipay/bi_agent_alipay.php\"") + "&service=\"mobile.securitypay.pay\"") + "&payment_type=\"1\"") + "&_input_charset=\"utf-8\"") + "&it_b_pay=\"30m\"") + "&return_url=\"m.alipay.com\"";
     }
 
     private String getOutTradeNo() {
@@ -214,7 +216,7 @@ public class TMobileSDK extends TPSDK {
     }
 
     private String sign(String str) {
-        return SignUtils.sign(str, "MIICXgIBAAKBgQDSxYC4aDV4hHRJipzD8sKLOI24f4ns/7zAQY1dbcD55dRWM0VWUF5Kf8E3ZLE4MtkBguX1nAsTnUlRgrRYEBKGIUq1X+iGQIsjEh/G46nqEnvAq6AJkyh5p7XrIAUoqyDpOL/PQ1lCEf0c6f5tuD7OQjG18mRFpw7UsUc8wgWKYwIDAQABAoGBAMKhSrn+0NGXTmLSsuxm8arp8ESc0Vqe1UebwNSzku2wg6GN+ss3r7qPunZSbyv8GFPC8mMZU0krhxbT4YEoZlD0yW8432wVcqxWtrkUOydDdhYiXbdOnzC7MiXZPBVcHg92U1PTl71wxMxQuHxtOkJJZeispa1p9VzrlKta9i/xAkEA6uj7tZzbsc1ebWDPvJ0LZKEmpwrnrYdr1MDOzlxASsabUsmN9TMZTvIIN+2zGLuEOc4dArI+rTp4FW2G3meDDQJBAOWxu/Tnd4nQbrTbuzc+BrpAQPaDgtERiUzmgPTvbiH8ZZXhxad5g51k21y5FX8OZ2IKvRffMk129wFRA3rjpy8CQQCsxz5T3xJr3XylgH5q4St/EVSHqmqq5J74NfQmLg4PsbKOmrax8aqcuUI4OLnw6AMiLSqDUCzvZsDqKcv4CzSFAkEAsX9LU9Ga2nCrXC+A2Quhf0Qv709pQ85dX4Owm5Z6cODuT4iMiQKp5nMN4PVV2z1yPp01ysC7yojoD6hfHBPYGQJADMFMA0OASbmPYax2S8pFUygZmXTL1Np/m+zoDL3r3FzOKsaiHlggT4EToTfCeHxfxtF7Bj2pjHggICd2ZwD5Jg==");
+        return SignUtils.sign(str, ReplacableConstants.PAY_ALIPAY_RSA_PRIVATE);
     }
 
     public void wechatPay() {
@@ -222,11 +224,11 @@ public class TMobileSDK extends TPSDK {
             return;
         }
         PayReq payReq = new PayReq();
-        payReq.appId = "wx08edb7e87f77f9f2";
+        payReq.appId = ReplacableConstants.WX_APPID_DEFAULT;
         String str = (((int) (Math.random() * 1000.0d)) + 1) + "";
         String strValueOf = String.valueOf(System.currentTimeMillis() / 1000);
         Log.d("appplay.lib", "MiniPay WeChatPay currentTimeMillis:" + System.currentTimeMillis());
-        payReq.partnerId = "1338003801";
+        payReq.partnerId = ReplacableConstants.WX_PAY_PARTNER_ID;
         payReq.prepayId = TPSDKNatives.GetPayExtendParams(0);
         payReq.nonceStr = str;
         payReq.timeStamp = strValueOf;
@@ -260,8 +262,8 @@ public class TMobileSDK extends TPSDK {
             }
             Log.d("wxPayH5", "miniId: " + strSubstring);
             TreeMap treeMap = new TreeMap();
-            treeMap.put("appid", "wx08edb7e87f77f9f2");
-            treeMap.put("mch_id", "1338003801");
+            treeMap.put("appid", ReplacableConstants.WX_APPID_DEFAULT);
+            treeMap.put("mch_id", ReplacableConstants.WX_PAY_PARTNER_ID);
             treeMap.put("nonce_str", str3);
             treeMap.put("out_trade_no", randomString);
             treeMap.put("total_fee", i + "");
@@ -317,10 +319,10 @@ public class TMobileSDK extends TPSDK {
                 stringBuffer.append(str2 + "=" + value + "&");
             }
         }
-        stringBuffer.append("key=miniwan20150320minishijieapikeys");
+        stringBuffer.append("key=" + ReplacableConstants.WX_PAY_KEY);
         String upperCase = "";
         if (str.equals("HmacSHA256")) {
-            upperCase = HMACSHA256.sha256_HMAC(stringBuffer.toString(), "miniwan20150320minishijieapikeys");
+            upperCase = HMACSHA256.sha256_HMAC(stringBuffer.toString(), ReplacableConstants.WX_PAY_KEY);
         } else if (str.equals("MD5")) {
             upperCase = Md5.MD5Encode(stringBuffer.toString(), "UTF-8").toUpperCase();
         }
@@ -360,7 +362,7 @@ public class TMobileSDK extends TPSDK {
         payApi.pubAccHint = "";
         payApi.nonce = String.valueOf(System.currentTimeMillis());
         payApi.timeStamp = System.currentTimeMillis() / 1000;
-        payApi.bargainorId = "1431685001";
+        payApi.bargainorId = ReplacableConstants.PAY_QQWALLET_BARGAINOR_ID;
         try {
             signApi(payApi);
             if (payApi.checkParams()) {
@@ -387,7 +389,7 @@ public class TMobileSDK extends TPSDK {
 
     /* 已禁用: QQ 钱包 SDK (com.tencent.mobileqq.openpay). 参数签名只服务 PayApi, 一并停用.
     public void signApi(PayApi payApi) throws Exception {
-        SecretKeySpec secretKeySpec = new SecretKeySpec("XDrvSXJjihTji69H&".getBytes("UTF-8"), "HmacSHA1");
+        SecretKeySpec secretKeySpec = new SecretKeySpec(REPLACED_HMAC_KEY_PLACEHOLDER.getBytes("UTF-8"), "HmacSHA1");
         Mac mac = Mac.getInstance("HmacSHA1");
         mac.init(secretKeySpec);
         payApi.sig = android.util.Base64.encodeToString(mac.doFinal(("appId=" + payApi.appId + "&bargainorId=" + payApi.bargainorId + "&nonce=" + payApi.nonce + "&pubAcc=&tokenId=" + payApi.tokenId).getBytes("UTF-8")), 2);

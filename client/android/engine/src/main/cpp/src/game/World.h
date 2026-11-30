@@ -4,7 +4,6 @@
 #include "cm_rt.h"
 class ActorExcludes;
 class ActorMechaUnit;
-class BLOCK_MINE_TYPE;
 class BlockMaterial;
 class Chunk;
 class ChunkIndex;
@@ -12,9 +11,7 @@ class ChunkViewer;
 class ClientActor;
 class ClientPlayer;
 class CollideAABB;
-class DirectionType;
 class IntersectResult;
-class PICK_METHOD;
 class WCoord;
 
 class World {
@@ -22,7 +19,7 @@ public:
   // ---- 虚函数: 与原库 vtable 逐槽对应 (58 槽) ----
   virtual ~World();  // vt[0] +0x00
   // // vt[1] +0x04 析构的第二个槽, 与上一个槽同一实现 (D1/D2)
-  virtual void isRemoteMode();  // vt[2] +0x08
+  virtual bool isRemoteMode();  // vt[2] +0x08  原库返回 r0 (bool), 见 World.cpp
   virtual uint32_t isVehicleWorld();  // vt[3] +0x0c  原库 _ZN14WorldInterface14isVehicleWorldEv (继承未覆写)
   virtual uint32_t onServer();  // vt[4] +0x10
   virtual void resetPortalPoint(uintptr_t p1);  // vt[5] +0x14
@@ -32,7 +29,7 @@ public:
   virtual uint32_t checkChunksExist(uintptr_t p1, uintptr_t p2);  // vt[9] +0x24
   virtual uint32_t getChunk(uintptr_t p1);  // vt[10] +0x28
   virtual uint32_t getSection(uintptr_t p1);  // vt[11] +0x2c
-  virtual void getBlockMaterial(uintptr_t p1);  // vt[12] +0x30
+  virtual void getBlockMaterial(WCoord const& p1);  // vt[12] +0x30  原库 _ZN5World16getBlockMaterialERK6WCoord
   virtual int getBlock(uintptr_t p1, uintptr_t v2 = 0, uintptr_t v3 = 0);  // vt[13] +0x34
   virtual uint8_t * getBlockLight(uintptr_t p1);  // vt[14] +0x38
   virtual uint32_t getBlockID(uintptr_t p1);  // vt[15] +0x3c
@@ -49,7 +46,7 @@ public:
   virtual void markBlockForUpdate(uintptr_t p1, bool b2);  // vt[26] +0x68
   virtual uint32_t isGodMode();  // vt[27] +0x6c
   virtual uint32_t isGameMakerMode();  // vt[28] +0x70
-  virtual void isBlockNormalCube(uintptr_t p1);  // vt[29] +0x74
+  virtual bool isBlockNormalCube(uintptr_t p1);  // vt[29] +0x74  原库返回 r0 (bool), 见 World.cpp
   virtual uint32_t doesBlockHaveSolidTopSurface(uintptr_t p1);  // vt[30] +0x78
   virtual int getActorsInBox(uintptr_t p1, uintptr_t p2, int n3, bool b4);  // vt[31] +0x7c
   virtual int getBlockPowerInput(uintptr_t p1);  // vt[32] +0x80

@@ -724,7 +724,7 @@ function EnterGame()
 			MessageBox(4, DefMgr:getStringDef(158));
 			getglobal("MessageBoxFrame"):SetClientString( "存储空间不够" );
 		end
-		--[[if not AccountManager:requestEnterGameByOpenstring("F417A5C3EE2F8E6BB944373BFFE373E3", "pf=qq_m_qq-10021755-android-10021755-qq-1105856612-F417A5C3EE2F8E6BB944373BFFE373E3-android&openkey=AC316715CF933FC53837FDDC9311E92C&openid=F417A5C3EE2F8E6BB944373BFFE373E3") then
+		--[[if not AccountManager:requestEnterGameByOpenstring("REDACTED_OPENID", "pf=qq_m_qq-REDACTED_APPID-android-REDACTED_APPID-qq-REDACTED_APPID-REDACTED_OPENID-android&openkey=REDACTED_OPENKEY&openid=REDACTED_OPENID") then
 			MessageBox(4, DefMgr:getStringDef(158));
 			getglobal("MessageBoxFrame"):SetClientString( "存储空间不够" );
 		end]]

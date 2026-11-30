@@ -86,7 +86,8 @@
             android:launchMode="singleTop"
             android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize"
             android:windowSoftInputMode="stateAlwaysHidden"/>
-        <meta-data android:name="APPKEY_DENGTA" android:value="1ME88M6P8U1A2XC0"/>
+        <!-- 第三方 SDK 凭据走 gradle manifestPlaceholders, 仓库内留空, 部署时注入; 见 app/build.gradle.kts -->
+        <meta-data android:name="APPKEY_DENGTA" android:value="${REPL_APPKEY_DENGTA}"/>
         <activity
             android:name="org.appplay.platformsdk.QQWalletCallbackActivity"
             android:exported="true"
@@ -95,7 +96,7 @@
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <category android:name="android.intent.category.DEFAULT"/>
-                <data android:scheme="qwallet1105308248"/>
+                <data android:scheme="qwallet${REPL_BUGLY_APPID}"/>
             </intent-filter>
         </activity>
         <activity
@@ -111,7 +112,7 @@
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="tencent1105786081"/>
+                <data android:scheme="tencent${REPL_QQ_APPID}"/>
             </intent-filter>
         </activity>
         <provider
@@ -142,7 +143,7 @@
             android:value="http://www.***.com/test/DataUpdateAndroid/version.xml"/>
         <meta-data android:name="apiid" android:value="96"/>
         <meta-data android:name="tppay" android:value="true"/>
-        <meta-data android:name="BUGLY_APPID" android:value="1105308248"/>
+        <meta-data android:name="BUGLY_APPID" android:value="${REPL_BUGLY_APPID}"/>
         <meta-data android:name="BUGLY_APP_CHANNEL" android:value="1.0"/>
         <meta-data android:name="android.max_aspect" android:value="2.4"/>
         <meta-data android:name="android.notch_support" android:value="true"/>
@@ -259,10 +260,10 @@
             android:name="org.appplay.lib.TakingABreakActivity"
             android:windowSoftInputMode="stateAlwaysHidden"/>
         <uses-library android:name="org.apache.http.legacy" android:required="false"/>
-        <meta-data android:name="TA_APPKEY" android:value="ADF2FHZC834B"/>
+        <meta-data android:name="TA_APPKEY" android:value="${REPL_TA_APPKEY}"/>
         <meta-data android:name="InstallChannel" android:value="mini_ccyxcps"/>
-        <meta-data android:name="Mob-AppKey" android:value="222142b0d16fb"/>
-        <meta-data android:name="Mob-AppSecret" android:value="308cd7e4ae5f2a696893597875d7df50"/>
+        <meta-data android:name="Mob-AppKey" android:value="${REPL_MOB_APP_KEY}"/>
+        <meta-data android:name="Mob-AppSecret" android:value="${REPL_MOB_APP_SECRET}"/>
         <meta-data android:name="android.support.VERSION" android:value="26.0.2"/>
     </application>
 </manifest>

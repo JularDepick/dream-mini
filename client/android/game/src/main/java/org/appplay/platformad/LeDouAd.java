@@ -1,5 +1,7 @@
 package org.appplay.platformad;
 
+import org.appplay.common.ReplacableConstants;
+
 
 /*
  * 反编译标注 (乙类: jadx 1.5.7 缺陷的绕法, 见 temp/trials/own-java/v2/REPORT.md 第六节):
@@ -38,7 +40,7 @@ public class LeDouAd {
     public void Init() {
         /* 已禁用: 乐逗广告 MobGi (com.mobgi). 初始化与渠道校验全部停用.
         Log.d(this.TAG, "Init");
-        MobGiAdSDK.init(LeDouAdActivity, "4695D953C5F4DDAFCCCD", new MobGiAdSDK.InitCallback() { // from class: org.appplay.platformad.LeDouAd.1
+        MobGiAdSDK.init(LeDouAdActivity, ReplacableConstants.LEDOU_APP_KEY, new MobGiAdSDK.InitCallback() { // from class: org.appplay.platformad.LeDouAd.1
             public void onSuccess() {
                 Log.d(LeDouAd.this.TAG, "LeDouAd init Success");
             }

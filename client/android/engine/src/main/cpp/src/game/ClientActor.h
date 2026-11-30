@@ -2,12 +2,9 @@
 #define ENGINE_GAME_CLIENTACTOR_H
 #include "prelude.h"
 #include "cm_rt.h"
-class ACTORBODY_EFFECT;
-class ATTACK_TYPE;
 class BackPackGrid;
 class ClientPlayer;
 class CollideAABB;
-class GSOUND_TYPE;
 class OneAttackData;
 class WCoord;
 class World;
@@ -84,7 +81,7 @@ public:
   virtual uint32_t checkInteractPlot(uintptr_t p1);  // vt[65] +0x104
   virtual int getPathHideRange();  // vt[66] +0x108
   virtual uint32_t isPotionApplicable(int n1);  // vt[67] +0x10c
-  virtual int mountActor(uintptr_t p1, bool b2, int n3);  // vt[68] +0x110
+  virtual int mountActor(ClientActor *p1, bool b2, int n3);  // vt[68] +0x110 (_ZN11ClientActor10mountActorEPS_bi)
   virtual void onEnterWater();  // vt[69] +0x114
   virtual uint32_t canBeRided(uintptr_t p1);  // vt[70] +0x118
   virtual uint32_t canCarried(uintptr_t p1);  // vt[71] +0x11c

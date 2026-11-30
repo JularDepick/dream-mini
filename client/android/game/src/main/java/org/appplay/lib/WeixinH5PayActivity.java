@@ -1,5 +1,7 @@
 package org.appplay.lib;
 
+import org.appplay.common.ReplacableConstants;
+
 
 /*
  * 反编译标注 (乙类: jadx 1.5.7 缺陷的绕法, 见 temp/trials/own-java/v2/REPORT.md 第六节):
@@ -29,9 +31,9 @@ import org.appplay.platformsdk.TPSDKNatives;
 import org.appplay.platformsdk.ToolUtils;
 
 public class WeixinH5PayActivity extends Activity {
-    private static final String WX_APPID = "wx08edb7e87f77f9f2";
-    private static final String WX_KEY = "miniwan20150320minishijieapikeys";
-    private static final String WX_PARTNERID = "1338003801";
+    private static final String WX_APPID = ReplacableConstants.WX_APPID_DEFAULT;
+    private static final String WX_KEY = ReplacableConstants.WX_PAY_KEY;
+    private static final String WX_PARTNERID = ReplacableConstants.WX_PAY_PARTNER_ID;
     private boolean isEnterWeixin = false;
     private String out_trade_no = "";
     private String nonce_str = "";
@@ -101,8 +103,8 @@ public class WeixinH5PayActivity extends Activity {
         try {
             Log.d("wxPayH5Query", "nonce_str: " + this.nonce_str);
             TreeMap treeMap = new TreeMap();
-            treeMap.put("appid", "wx08edb7e87f77f9f2");
-            treeMap.put("mch_id", "1338003801");
+            treeMap.put("appid", ReplacableConstants.WX_APPID_DEFAULT);
+            treeMap.put("mch_id", ReplacableConstants.WX_PAY_PARTNER_ID);
             treeMap.put("nonce_str", this.nonce_str);
             treeMap.put("out_trade_no", this.out_trade_no);
             treeMap.put("sign_type", "HMAC-SHA256");
@@ -140,9 +142,9 @@ public class WeixinH5PayActivity extends Activity {
                 stringBuffer.append(str2 + "=" + value + "&");
             }
         }
-        stringBuffer.append("key=miniwan20150320minishijieapikeys");
+        stringBuffer.append("key=" + ReplacableConstants.WX_PAY_KEY);
         if (str.equals("HmacSHA256")) {
-            return HMACSHA256.sha256_HMAC(stringBuffer.toString(), "miniwan20150320minishijieapikeys");
+            return HMACSHA256.sha256_HMAC(stringBuffer.toString(), ReplacableConstants.WX_PAY_KEY);
         }
         return str.equals("MD5") ? Md5.MD5Encode(stringBuffer.toString(), "UTF-8").toUpperCase() : "";
     }

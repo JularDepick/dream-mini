@@ -6,12 +6,10 @@
 
 class AIBase;
 class AITask;
-class ATTACK_TYPE;
 class ActorBody;
 class ActorLiving;
 class ClientItem;
 class ClientPlayer;
-class GAMEMAKER_RULE;
 class MonsterDef;
 class OneAttackData;
 class WCoord;

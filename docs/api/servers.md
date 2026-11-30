@@ -119,13 +119,13 @@
 | HTTP_DNS_COOPERATOR_TEST | 182.254.16.100 |
 | IS_COOPERATOR | true |
 | IS_COOPERATOR_TEST | false |
-| COOPERATOR_APPID | 1ME88M6P8U1A2XC0 |
+| COOPERATOR_APPID | (部署时由构建注入, 仓库内留空) |
 | VERSION | 2.0.10a |
 | TIME_OUT | 1000 |
 | DNS_ID | 185 |
-| DNS_KEY | Ekuii)C\| |
+| DNS_KEY | (部署时由构建注入, 仓库内留空) |
 
-说明:以上三个地址是腾讯 DNSPod 公共 HTTPDNS 服务的解析入口, 不是游戏业务服务器, 但它们说明客户端通过 HTTPDNS 把业务域名解析为 IP。DNS_ID 与 DNS_KEY 是 HTTPDNS 的鉴权参数。DNS_KEY 含特殊字符, 原文为 `Ekuii)C|`, 表格中转义显示。
+说明:以上三个地址是腾讯 DNSPod 公共 HTTPDNS 服务的解析入口, 不是游戏业务服务器, 但它们说明客户端通过 HTTPDNS 把业务域名解析为 IP。DNS_ID 与 DNS_KEY 是 HTTPDNS 的鉴权参数, 取值不入库, 部署时由构建注入。
 
 ## 6. 已证实的业务域名
 

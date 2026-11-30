@@ -8,7 +8,6 @@ class ChunkRandGen;
 class ClientActor;
 class ClientPlayer;
 class Ecosystem;
-class MOB_TYPE;
 class MonsterDef;
 class World;
 

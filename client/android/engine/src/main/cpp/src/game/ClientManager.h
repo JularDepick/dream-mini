@@ -7,12 +7,10 @@
 #include "prelude.h"
 #include "cm_rt.h"
 class ClientGame;
-class GAME_RELOAD_TYPE;
 class GameEvent;
 class LoadStepCounter;
 class ModelView;
 class ObserverEvent;
-class ROOM_HOST_TYPE;
 
 class ClientManager {
 public:

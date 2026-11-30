@@ -1,5 +1,7 @@
 package org.appplay.platformsdk;
 
+import org.appplay.common.ReplacableConstants;
+
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -15,8 +17,8 @@ import org.appplay.lib.ToastCompat;
 import org.json.JSONObject;
 
 public class ShouQ {
-    public static String mAppid = "101444730";
-    public static String mAppkey = "bc1f0307e25ffa31e63472bc54d32cbb";
+    public static String mAppid = ReplacableConstants.QQ_APPID_MAIN;
+    public static String mAppkey = ReplacableConstants.QQ_APPKEY_SHOUQ;
     public static String mOpenId = "";
     public static String mQQUserInfo = "";
     public static Tencent mTencent;

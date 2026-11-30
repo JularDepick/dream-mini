@@ -1,3 +1,6 @@
+--[[ 可替换凭据常量, 见 ui/mobile/replacableConstants/ReplacableConstants.lua ]]
+local ReplacableConstants = require("res/ui/mobile/replacableConstants/ReplacableConstants")
+
 --没有current记录，但是有history记录的情况
 HasNotCurrentAndHasHistory = false
 
@@ -49,9 +52,9 @@ function NewLoginSystem_PCWebWeChatAndQQCallBack(platform, bindType, result, aut
 		if result == 0 then
 			local info = {}
 			if platform == "qq" then
-				info.appid = "101901986"
+				info.appid = ReplacableConstants.QQ_APPID_PC_WEB
 			elseif platform == "wechat" then
-				info.appid = "wx0344e7ba7bfcacaf"
+				info.appid = ReplacableConstants.WX_APPID_PC_WEB
 			end
 			info.code = authCode
 			info.apiid = ClientMgr:getApiId()
@@ -82,9 +85,9 @@ function NewLoginSystem_PCWebWeChatAndQQCallBack(platform, bindType, result, aut
 		if result == 0 then
 			local info = {}
 			if platform == "qq" then
-				info.appid = "101901986"
+				info.appid = ReplacableConstants.QQ_APPID_PC_WEB
 			elseif platform == "wechat" then
-				info.appid = "wx0344e7ba7bfcacaf"
+				info.appid = ReplacableConstants.WX_APPID_PC_WEB
 			end
 			info.code = authCode
 			info.apiid = ClientMgr:getApiId()

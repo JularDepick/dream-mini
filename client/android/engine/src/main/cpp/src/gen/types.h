@@ -5,6 +5,8 @@
 #define CODEGEN_TYPES_H
 #include "prelude.h"
 
+#include <string>
+
 // ---- generated classes ----
 class AES;
 class AIArrowAttack;
@@ -1857,21 +1859,15 @@ namespace Ogre::CGif {
   class CGifFrame;
   class CGifPixelBuffer;
 }
-namespace Ogre::CSVParser {
-  class TableItem;
-  class TableLine;
-}
-namespace Ogre::MaterialTemplate {
-  class TechCache;
-}
-namespace Ogre::ModelMotion {
-  class FlashChainPlayer;
-  class ForcePEPlayer;
-  class MotionPlayer;
-  class Player;
-}
-namespace Ogre::WebSocketSvr {
-  class Delegate;
+// CSVParser/MaterialTemplate/ModelMotion/WebSocketSvr 已改为真类
+// (types-class-fix 批次): 原命名空间前置声明改为类前置声明;
+// TechCache/Delegate/TableItem/TableLine/Player 系列为嵌套类, 在各类头文件内声明.
+namespace Ogre {
+  class CSVParser;
+  class MaterialTemplate;
+  class ModelMotion;
+  class UIObjectFactory;
+  class WebSocketSvr;
 }
 namespace RakNet {
   class AddressOrGUID;
@@ -3667,16 +3663,16 @@ class _cg_ns_Ogre_DownloadManager_LoadRequest { public: unsigned char _opaque[0x
 class _cg_ns_Ogre_Entity { public: unsigned char _opaque[0x40]; };
 class _cg_ns_Ogre_Entity_BindObj { public: unsigned char _opaque[0x40]; };
 class _cg_ns_Ogre_FmodSoundSystem_SoundType { public: unsigned char _opaque[0x40]; };
-class _cg_ns_Ogre_MaterialTemplate { public: unsigned char _opaque[0x40]; };
+using _cg_ns_Ogre_MaterialTemplate = Ogre::MaterialTemplate;  // 真类别名 (types-class-fix)
 class _cg_ns_Ogre_Model { public: unsigned char _opaque[0x40]; };
-class _cg_ns_Ogre_ModelMotion { public: unsigned char _opaque[0x40]; };
+using _cg_ns_Ogre_ModelMotion = Ogre::ModelMotion;  // 真类别名 (types-class-fix)
 class _cg_ns_Ogre_Model_Avatar_Parts { public: unsigned char _opaque[0x40]; };
 class _cg_ns_Ogre_OGLTextureRenderTarget { public: unsigned char _opaque[0x40]; };
 class _cg_ns_Ogre_OGLTextureRenderTarget_RenderTargetType { public: unsigned char _opaque[0x40]; };
 class _cg_ns_Ogre_RenderSystem_InitDesc { public: unsigned char _opaque[0x40]; };
 class _cg_ns_Ogre_ShaderContextPool { public: unsigned char _opaque[0x40]; };
 class _cg_ns_Ogre_ShaderContextPool_HardwareTexObj { public: unsigned char _opaque[0x40]; };
-class _cg_ns_Ogre_WebSocketSvr { public: unsigned char _opaque[0x40]; };
+using _cg_ns_Ogre_WebSocketSvr = Ogre::WebSocketSvr;  // 真类别名 (types-class-fix)
 class _cg_ns_Ogre_WheelArticulation_TurnType { public: unsigned char _opaque[0x40]; };
 class _cg_ns_RakNet_RakPeer { public: unsigned char _opaque[0x40]; };
 class _cg_ns_RakNet_RakPeer_RemoteSystemStruct { public: unsigned char _opaque[0x40]; };
@@ -3756,256 +3752,256 @@ class tagWatchOWRes { public: unsigned char _opaque[0x40]; };
 
 // ---- types passed or returned by value: placeholder definitions, the real
 //      layout is unknown but the declarations must be complete ----
-class ACHIEVEMENT_TYPE { public: unsigned char _opaque[0x40]; };
-class ACTORBODY_EFFECT { public: unsigned char _opaque[0x40]; };
-class ACTOR_MODEL_TYPE { public: unsigned char _opaque[0x40]; };
-class AI_BINDPOINT_TYPE { public: unsigned char _opaque[0x40]; };
-class ARROW_TYPE { public: unsigned char _opaque[0x40]; };
-class ATTACK_TARGET_TYPE { public: unsigned char _opaque[0x40]; };
-class ATTACK_TYPE { public: unsigned char _opaque[0x40]; };
-class AcceSignType { public: unsigned char _opaque[0x40]; };
-class AccelItem { public: unsigned char _opaque[0x40]; };
-class BIOME_TYPE { public: unsigned char _opaque[0x40]; };
-class BLOCK_DESTROY_REASON_T { public: unsigned char _opaque[0x40]; };
-class BLOCK_MINE_TYPE { public: unsigned char _opaque[0x40]; };
-class BOMB_TYPE { public: unsigned char _opaque[0x40]; };
-class BasketballFall { public: unsigned char _opaque[0x40]; };
-class BehaviorType { public: unsigned char _opaque[0x40]; };
-class BlockDrawType { public: unsigned char _opaque[0x40]; };
-class BuffAttrType { public: unsigned char _opaque[0x40]; };
-class CCModType { public: unsigned char _opaque[0x40]; };
-class CCScrollViewDirection { public: unsigned char _opaque[0x40]; };
-class CGAME_STAGE_TYPE { public: unsigned char _opaque[0x40]; };
-class COORD_TYPE { public: unsigned char _opaque[0x40]; };
-class COOR_ARROW { public: unsigned char _opaque[0x40]; };
-class CURVEFACEMTLTYPE { public: unsigned char _opaque[0x40]; };
-class CameraControlMode { public: unsigned char _opaque[0x40]; };
-class CameraControlType { public: unsigned char _opaque[0x40]; };
+enum ACHIEVEMENT_TYPE : int32_t { ACHIEVEMENT_TYPE_placeholder = 0 };
+enum ACTORBODY_EFFECT : int32_t { ACTORBODY_EFFECT_placeholder = 0 };
+enum ACTOR_MODEL_TYPE : int32_t { ACTOR_MODEL_TYPE_placeholder = 0 };
+enum AI_BINDPOINT_TYPE : int32_t { AI_BINDPOINT_TYPE_placeholder = 0 };
+enum ARROW_TYPE : int32_t { ARROW_TYPE_placeholder = 0 };
+enum ATTACK_TARGET_TYPE : int32_t { ATTACK_TARGET_TYPE_placeholder = 0 };
+enum ATTACK_TYPE : int32_t { ATTACK_TYPE_placeholder = 0 };
+enum AcceSignType : int32_t { AcceSignType_placeholder = 0 };
+enum AccelItem : int32_t { AccelItem_placeholder = 0 };
+enum BIOME_TYPE : int32_t { BIOME_TYPE_placeholder = 0 };
+enum BLOCK_DESTROY_REASON_T : int32_t { BLOCK_DESTROY_REASON_T_placeholder = 0 };
+enum BLOCK_MINE_TYPE : int32_t { BLOCK_MINE_TYPE_placeholder = 0 };
+enum BOMB_TYPE : int32_t { BOMB_TYPE_placeholder = 0 };
+enum BasketballFall : int32_t { BasketballFall_placeholder = 0 };
+enum BehaviorType : int32_t { BehaviorType_placeholder = 0 };
+enum BlockDrawType : int32_t { BlockDrawType_placeholder = 0 };
+enum BuffAttrType : int32_t { BuffAttrType_placeholder = 0 };
+enum CCModType : int32_t { CCModType_placeholder = 0 };
+enum CCScrollViewDirection : int32_t { CCScrollViewDirection_placeholder = 0 };
+enum CGAME_STAGE_TYPE : int32_t { CGAME_STAGE_TYPE_placeholder = 0 };
+enum COORD_TYPE : int32_t { COORD_TYPE_placeholder = 0 };
+enum COOR_ARROW : int32_t { COOR_ARROW_placeholder = 0 };
+enum CURVEFACEMTLTYPE : int32_t { CURVEFACEMTLTYPE_placeholder = 0 };
+enum CameraControlMode : int32_t { CameraControlMode_placeholder = 0 };
+enum CameraControlType : int32_t { CameraControlType_placeholder = 0 };
 class ChunkIndex { public: unsigned char _opaque[0x40]; };
 class CollideAABB { public: unsigned char _opaque[0x40]; };
-class ConnPhase { public: unsigned char _opaque[0x40]; };
-class CreatePackingFcmInfo { public: unsigned char _opaque[0x40]; };
-class CreatePackingFcmResult { public: unsigned char _opaque[0x40]; };
-class CustomType { public: unsigned char _opaque[0x40]; };
-class CvSlice { public: unsigned char _opaque[0x40]; };
-class DAYNIGHT_COLOR { public: unsigned char _opaque[0x40]; };
-class DIG_METHOD_T { public: unsigned char _opaque[0x40]; };
-class DRAWLAYER_T { public: unsigned char _opaque[0x40]; };
-class DefDisCardType { public: unsigned char _opaque[0x40]; };
-class DevicePermission { public: unsigned char _opaque[0x40]; };
-class DirectionType { public: unsigned char _opaque[0x40]; };
-class ENCHANT_TYPE { public: unsigned char _opaque[0x40]; };
-class EQUIP_SLOT_TYPE { public: unsigned char _opaque[0x40]; };
-namespace FBSave { class ContainerUnion { public: unsigned char _opaque[0x40]; }; }
-namespace FBSave { class SectionActorUnion { public: unsigned char _opaque[0x40]; }; }
-class FCD_SAVE_TYPE { public: unsigned char _opaque[0x40]; };
-class FMOD_DSP_TYPE { public: unsigned char _opaque[0x40]; };
-class FMOD_OUTPUTTYPE { public: unsigned char _opaque[0x40]; };
-class FRAMEPOINT_T { public: unsigned char _opaque[0x40]; };
-class FRAMESTRATA_T { public: unsigned char _opaque[0x40]; };
-class FarmLandData { public: unsigned char _opaque[0x40]; };
-class FlySnakeGodStatus { public: unsigned char _opaque[0x40]; };
-class GAMEMAKER_RULE { public: unsigned char _opaque[0x40]; };
-class GAME_RELOAD_TYPE { public: unsigned char _opaque[0x40]; };
-class GSOUND_TYPE { public: unsigned char _opaque[0x40]; };
-class HTTP_TASK_TYPE { public: unsigned char _opaque[0x40]; };
-class HomeLandNpcType { public: unsigned char _opaque[0x40]; };
-class HomeLandRegionType { public: unsigned char _opaque[0x40]; };
-class HomeLandSpawnPosType { public: unsigned char _opaque[0x40]; };
-class HomelandLivingType { public: unsigned char _opaque[0x40]; };
-class HomelandPetData { public: unsigned char _opaque[0x40]; };
-class ITEM_MESH_TYPE { public: unsigned char _opaque[0x40]; };
-class ITEM_MODELDISP_TYPE { public: unsigned char _opaque[0x40]; };
-class IdAllocated { public: unsigned char _opaque[0x40]; };
-class JUSTIFYH_T { public: unsigned char _opaque[0x40]; };
-class JUSTIFYV_T { public: unsigned char _opaque[0x40]; };
-class KEY_CATEGORY { public: unsigned char _opaque[0x40]; };
-class LEVEL_MODE_ATTR_TYPE { public: unsigned char _opaque[0x40]; };
-class LoadModFlags { public: unsigned char _opaque[0x40]; };
-class LodePNGColorType { public: unsigned char _opaque[0x40]; };
-class LuaColorRGBA { public: unsigned char _opaque[0x40]; };
-class MAP_EDIT_HANDLE_TYPE { public: unsigned char _opaque[0x40]; };
-class MECHA_MOVE_T { public: unsigned char _opaque[0x40]; };
-class MMKVLogLevel { public: unsigned char _opaque[0x40]; };
-class MMKVMode { public: unsigned char _opaque[0x40]; };
-class MOB_TYPE { public: unsigned char _opaque[0x40]; };
-class MODATTRIB_TYPE { public: unsigned char _opaque[0x40]; };
-class MapEdittPreHandleMove { public: unsigned char _opaque[0x40]; };
-class MiniCodeAIType { public: unsigned char _opaque[0x40]; };
-class MotionState { public: unsigned char _opaque[0x40]; };
-class OBACTORATTR { public: unsigned char _opaque[0x40]; };
-class OBACTORMOTION { public: unsigned char _opaque[0x40]; };
-class OBPLAYERMOTION { public: unsigned char _opaque[0x40]; };
-class OBWEATHER { public: unsigned char _opaque[0x40]; };
-class OFFSET_DIRECTION { public: unsigned char _opaque[0x40]; };
-namespace Ogre { class AnimPlayMode { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class BEAM_WAVE_TYPE { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class BlendModeFactor { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class BlendModeType { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class BlendOp { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class COMPILED_TYPE { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class ColorQuad { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class CompareFunction { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class CullMode { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class ENV_ParamEnum { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class FILEPKG_TYPE { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class FOG_TYPE { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class HardwareBufferLockOpt { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class HardwareBufferUsage { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class IntersectType { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class JointAxis { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class LOD_LEVEL { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class LightType { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class PARAMSHAPE_TYPE { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class PixelFormat { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class PrimitiveType { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class RIB_SEG_TYPE { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class RenderLayer { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class RenderUsage { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class SOUND_SYSTEM_TYPE { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class ShaderFeatureEnum { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class ShaderMacroEnum { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class ShaderParamType { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class ShaderParamUsage { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class StencilOp { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class UiUvType { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class Vector2 { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class VertexElementSemantic { public: unsigned char _opaque[0x40]; }; }
-namespace Ogre { class VertexElementType { public: unsigned char _opaque[0x40]; }; }
-class PACKING_CM_MODE { public: unsigned char _opaque[0x40]; };
-class PACKING_CM_RORATE_MODE { public: unsigned char _opaque[0x40]; };
-class PICK_METHOD { public: unsigned char _opaque[0x40]; };
-class PLANT_WORK_RANGE { public: unsigned char _opaque[0x40]; };
-class PLAYERST_TYPE { public: unsigned char _opaque[0x40]; };
-class PLAYERTASK_TYPE { public: unsigned char _opaque[0x40]; };
-class PLAYER_GENIUS_TYPE { public: unsigned char _opaque[0x40]; };
-class PLAYER_SPECTATOR_MODE { public: unsigned char _opaque[0x40]; };
-class PLAYER_SPECTATOR_TYPE { public: unsigned char _opaque[0x40]; };
-class PRIME_ATTR_TYPE { public: unsigned char _opaque[0x40]; };
-class PacketPriority { public: unsigned char _opaque[0x40]; };
-class PacketReliability { public: unsigned char _opaque[0x40]; };
-class ParseModType { public: unsigned char _opaque[0x40]; };
-class PlayerStateID { public: unsigned char _opaque[0x40]; };
-class PlayerStateTransition { public: unsigned char _opaque[0x40]; };
-class RES_LIB_TYPE { public: unsigned char _opaque[0x40]; };
-class ROCKET_STATE { public: unsigned char _opaque[0x40]; };
-class ROOM_HOST_TYPE { public: unsigned char _opaque[0x40]; };
-class RULEMOD_TYPE { public: unsigned char _opaque[0x40]; };
-namespace RakNet { class PI2_FailedConnectionAttemptReason { public: unsigned char _opaque[0x40]; }; }
-namespace RakNet { class PI2_LostConnectionReason { public: unsigned char _opaque[0x40]; }; }
-namespace RakNet { class RNS2Type { public: unsigned char _opaque[0x40]; }; }
-namespace RakNet { class uint24_t { public: unsigned char _opaque[0x40]; }; }
-class RankAnimalData { public: unsigned char _opaque[0x40]; };
-class RankAnimalDropData { public: unsigned char _opaque[0x40]; };
-class ResourceDefineType { public: unsigned char _opaque[0x40]; };
-class ResourceLocalStatus { public: unsigned char _opaque[0x40]; };
-class RoomResType { public: unsigned char _opaque[0x40]; };
-class SAVEFILETYPE { public: unsigned char _opaque[0x40]; };
-class STAMINA_METHOD { public: unsigned char _opaque[0x40]; };
-class ScriptLang { public: unsigned char _opaque[0x40]; };
-class StatisticsActionId { public: unsigned char _opaque[0x40]; };
-class SubModType { public: unsigned char _opaque[0x40]; };
-class SyncFlag { public: unsigned char _opaque[0x40]; };
-class TERRAIN_TYPE { public: unsigned char _opaque[0x40]; };
-class TEXTURE_DRAW_TYPE { public: unsigned char _opaque[0x40]; };
-class TextureUV { public: unsigned char _opaque[0x40]; };
-class UIButtonKey { public: unsigned char _opaque[0x40]; };
-class UIFont { public: unsigned char _opaque[0x40]; };
-class UI_LANG_VER { public: unsigned char _opaque[0x40]; };
-class UI_PLATFORM { public: unsigned char _opaque[0x40]; };
-class UPWDESC_TYPE { public: unsigned char _opaque[0x40]; };
-class VEHICLE_ENGINESOUND_STATE { public: unsigned char _opaque[0x40]; };
-class VEHICLE_WHEELSOUND_STATE { public: unsigned char _opaque[0x40]; };
-class WEVENT_SCRIPT_TYPE { public: unsigned char _opaque[0x40]; };
-class YOUME_RTC_SERVER_REGION { public: unsigned char _opaque[0x40]; };
-class YouMeBroadcast { public: unsigned char _opaque[0x40]; };
-class YouMeErrorCode { public: unsigned char _opaque[0x40]; };
-class YouMeEvent { public: unsigned char _opaque[0x40]; };
-class YouMeUserRole { public: unsigned char _opaque[0x40]; };
-namespace cv { class Range { public: unsigned char _opaque[0x40]; }; }
-namespace cv { class TermCriteria { public: unsigned char _opaque[0x40]; }; }
-namespace cv::gpu { class FeatureSet { public: unsigned char _opaque[0x40]; }; }
+enum ConnPhase : int32_t { ConnPhase_placeholder = 0 };
+enum CreatePackingFcmInfo : int32_t { CreatePackingFcmInfo_placeholder = 0 };
+enum CreatePackingFcmResult : int32_t { CreatePackingFcmResult_placeholder = 0 };
+enum CustomType : int32_t { CustomType_placeholder = 0 };
+enum CvSlice : int32_t { CvSlice_placeholder = 0 };
+enum DAYNIGHT_COLOR : int32_t { DAYNIGHT_COLOR_placeholder = 0 };
+enum DIG_METHOD_T : int32_t { DIG_METHOD_T_placeholder = 0 };
+enum DRAWLAYER_T : int32_t { DRAWLAYER_T_placeholder = 0 };
+enum DefDisCardType : int32_t { DefDisCardType_placeholder = 0 };
+enum DevicePermission : int32_t { DevicePermission_placeholder = 0 };
+enum DirectionType : int32_t { DirectionType_placeholder = 0 };
+enum ENCHANT_TYPE : int32_t { ENCHANT_TYPE_placeholder = 0 };
+enum EQUIP_SLOT_TYPE : int32_t { EQUIP_SLOT_TYPE_placeholder = 0 };
+namespace FBSave { enum ContainerUnion : int32_t { ContainerUnion_placeholder = 0 }; }
+namespace FBSave { enum SectionActorUnion : int32_t { SectionActorUnion_placeholder = 0 }; }
+enum FCD_SAVE_TYPE : int32_t { FCD_SAVE_TYPE_placeholder = 0 };
+enum FMOD_DSP_TYPE : int32_t { FMOD_DSP_TYPE_placeholder = 0 };
+enum FMOD_OUTPUTTYPE : int32_t { FMOD_OUTPUTTYPE_placeholder = 0 };
+enum FRAMEPOINT_T : int32_t { FRAMEPOINT_T_placeholder = 0 };
+enum FRAMESTRATA_T : int32_t { FRAMESTRATA_T_placeholder = 0 };
+enum FarmLandData : int32_t { FarmLandData_placeholder = 0 };
+enum FlySnakeGodStatus : int32_t { FlySnakeGodStatus_placeholder = 0 };
+enum GAMEMAKER_RULE : int32_t { GAMEMAKER_RULE_placeholder = 0 };
+enum GAME_RELOAD_TYPE : int32_t { GAME_RELOAD_TYPE_placeholder = 0 };
+enum GSOUND_TYPE : int32_t { GSOUND_TYPE_placeholder = 0 };
+enum HTTP_TASK_TYPE : int32_t { HTTP_TASK_TYPE_placeholder = 0 };
+enum HomeLandNpcType : int32_t { HomeLandNpcType_placeholder = 0 };
+enum HomeLandRegionType : int32_t { HomeLandRegionType_placeholder = 0 };
+enum HomeLandSpawnPosType : int32_t { HomeLandSpawnPosType_placeholder = 0 };
+enum HomelandLivingType : int32_t { HomelandLivingType_placeholder = 0 };
+enum HomelandPetData : int32_t { HomelandPetData_placeholder = 0 };
+enum ITEM_MESH_TYPE : int32_t { ITEM_MESH_TYPE_placeholder = 0 };
+enum ITEM_MODELDISP_TYPE : int32_t { ITEM_MODELDISP_TYPE_placeholder = 0 };
+enum IdAllocated : int32_t { IdAllocated_placeholder = 0 };
+enum JUSTIFYH_T : int32_t { JUSTIFYH_T_placeholder = 0 };
+enum JUSTIFYV_T : int32_t { JUSTIFYV_T_placeholder = 0 };
+enum KEY_CATEGORY : int32_t { KEY_CATEGORY_placeholder = 0 };
+enum LEVEL_MODE_ATTR_TYPE : int32_t { LEVEL_MODE_ATTR_TYPE_placeholder = 0 };
+enum LoadModFlags : int32_t { LoadModFlags_placeholder = 0 };
+enum LodePNGColorType : int32_t { LodePNGColorType_placeholder = 0 };
+enum LuaColorRGBA : int32_t { LuaColorRGBA_placeholder = 0 };
+enum MAP_EDIT_HANDLE_TYPE : int32_t { MAP_EDIT_HANDLE_TYPE_placeholder = 0 };
+enum MECHA_MOVE_T : int32_t { MECHA_MOVE_T_placeholder = 0 };
+enum MMKVLogLevel : int32_t { MMKVLogLevel_placeholder = 0 };
+enum MMKVMode : int32_t { MMKVMode_placeholder = 0 };
+enum MOB_TYPE : int32_t { MOB_TYPE_placeholder = 0 };
+enum MODATTRIB_TYPE : int32_t { MODATTRIB_TYPE_placeholder = 0 };
+enum MapEdittPreHandleMove : int32_t { MapEdittPreHandleMove_placeholder = 0 };
+enum MiniCodeAIType : int32_t { MiniCodeAIType_placeholder = 0 };
+enum MotionState : int32_t { MotionState_placeholder = 0 };
+enum OBACTORATTR : int32_t { OBACTORATTR_placeholder = 0 };
+enum OBACTORMOTION : int32_t { OBACTORMOTION_placeholder = 0 };
+enum OBPLAYERMOTION : int32_t { OBPLAYERMOTION_placeholder = 0 };
+enum OBWEATHER : int32_t { OBWEATHER_placeholder = 0 };
+enum OFFSET_DIRECTION : int32_t { OFFSET_DIRECTION_placeholder = 0 };
+namespace Ogre { enum AnimPlayMode : int32_t { AnimPlayMode_placeholder = 0 }; }
+namespace Ogre { enum BEAM_WAVE_TYPE : int32_t { BEAM_WAVE_TYPE_placeholder = 0 }; }
+namespace Ogre { enum BlendModeFactor : int32_t { BlendModeFactor_placeholder = 0 }; }
+namespace Ogre { enum BlendModeType : int32_t { BlendModeType_placeholder = 0 }; }
+namespace Ogre { enum BlendOp : int32_t { BlendOp_placeholder = 0 }; }
+namespace Ogre { enum COMPILED_TYPE : int32_t { COMPILED_TYPE_placeholder = 0 }; }
+namespace Ogre { enum ColorQuad : int32_t { ColorQuad_placeholder = 0 }; }
+namespace Ogre { enum CompareFunction : int32_t { CompareFunction_placeholder = 0 }; }
+namespace Ogre { enum CullMode : int32_t { CullMode_placeholder = 0 }; }
+namespace Ogre { enum ENV_ParamEnum : int32_t { ENV_ParamEnum_placeholder = 0 }; }
+namespace Ogre { enum FILEPKG_TYPE : int32_t { FILEPKG_TYPE_placeholder = 0 }; }
+namespace Ogre { enum FOG_TYPE : int32_t { FOG_TYPE_placeholder = 0 }; }
+namespace Ogre { enum HardwareBufferLockOpt : int32_t { HardwareBufferLockOpt_placeholder = 0 }; }
+namespace Ogre { enum HardwareBufferUsage : int32_t { HardwareBufferUsage_placeholder = 0 }; }
+namespace Ogre { enum IntersectType : int32_t { IntersectType_placeholder = 0 }; }
+namespace Ogre { enum JointAxis : int32_t { JointAxis_placeholder = 0 }; }
+namespace Ogre { enum LOD_LEVEL : int32_t { LOD_LEVEL_placeholder = 0 }; }
+namespace Ogre { enum LightType : int32_t { LightType_placeholder = 0 }; }
+namespace Ogre { enum PARAMSHAPE_TYPE : int32_t { PARAMSHAPE_TYPE_placeholder = 0 }; }
+namespace Ogre { enum PixelFormat : int32_t { PixelFormat_placeholder = 0 }; }
+namespace Ogre { enum PrimitiveType : int32_t { PrimitiveType_placeholder = 0 }; }
+namespace Ogre { enum RIB_SEG_TYPE : int32_t { RIB_SEG_TYPE_placeholder = 0 }; }
+namespace Ogre { enum RenderLayer : int32_t { RenderLayer_placeholder = 0 }; }
+namespace Ogre { enum RenderUsage : int32_t { RenderUsage_placeholder = 0 }; }
+namespace Ogre { enum SOUND_SYSTEM_TYPE : int32_t { SOUND_SYSTEM_TYPE_placeholder = 0 }; }
+namespace Ogre { enum ShaderFeatureEnum : int32_t { ShaderFeatureEnum_placeholder = 0 }; }
+namespace Ogre { enum ShaderMacroEnum : int32_t { ShaderMacroEnum_placeholder = 0 }; }
+namespace Ogre { enum ShaderParamType : int32_t { ShaderParamType_placeholder = 0 }; }
+namespace Ogre { enum ShaderParamUsage : int32_t { ShaderParamUsage_placeholder = 0 }; }
+namespace Ogre { enum StencilOp : int32_t { StencilOp_placeholder = 0 }; }
+namespace Ogre { enum UiUvType : int32_t { UiUvType_placeholder = 0 }; }
+namespace Ogre { enum Vector2 : int32_t { Vector2_placeholder = 0 }; }
+namespace Ogre { enum VertexElementSemantic : int32_t { VertexElementSemantic_placeholder = 0 }; }
+namespace Ogre { enum VertexElementType : int32_t { VertexElementType_placeholder = 0 }; }
+enum PACKING_CM_MODE : int32_t { PACKING_CM_MODE_placeholder = 0 };
+enum PACKING_CM_RORATE_MODE : int32_t { PACKING_CM_RORATE_MODE_placeholder = 0 };
+enum PICK_METHOD : int32_t { PICK_METHOD_placeholder = 0 };
+enum PLANT_WORK_RANGE : int32_t { PLANT_WORK_RANGE_placeholder = 0 };
+enum PLAYERST_TYPE : int32_t { PLAYERST_TYPE_placeholder = 0 };
+enum PLAYERTASK_TYPE : int32_t { PLAYERTASK_TYPE_placeholder = 0 };
+enum PLAYER_GENIUS_TYPE : int32_t { PLAYER_GENIUS_TYPE_placeholder = 0 };
+enum PLAYER_SPECTATOR_MODE : int32_t { PLAYER_SPECTATOR_MODE_placeholder = 0 };
+enum PLAYER_SPECTATOR_TYPE : int32_t { PLAYER_SPECTATOR_TYPE_placeholder = 0 };
+enum PRIME_ATTR_TYPE : int32_t { PRIME_ATTR_TYPE_placeholder = 0 };
+enum PacketPriority : int32_t { PacketPriority_placeholder = 0 };
+enum PacketReliability : int32_t { PacketReliability_placeholder = 0 };
+enum ParseModType : int32_t { ParseModType_placeholder = 0 };
+enum PlayerStateID : int32_t { PlayerStateID_placeholder = 0 };
+enum PlayerStateTransition : int32_t { PlayerStateTransition_placeholder = 0 };
+enum RES_LIB_TYPE : int32_t { RES_LIB_TYPE_placeholder = 0 };
+enum ROCKET_STATE : int32_t { ROCKET_STATE_placeholder = 0 };
+enum ROOM_HOST_TYPE : int32_t { ROOM_HOST_TYPE_placeholder = 0 };
+enum RULEMOD_TYPE : int32_t { RULEMOD_TYPE_placeholder = 0 };
+namespace RakNet { enum PI2_FailedConnectionAttemptReason : int32_t { PI2_FailedConnectionAttemptReason_placeholder = 0 }; }
+namespace RakNet { enum PI2_LostConnectionReason : int32_t { PI2_LostConnectionReason_placeholder = 0 }; }
+namespace RakNet { enum RNS2Type : int32_t { RNS2Type_placeholder = 0 }; }
+namespace RakNet { enum uint24_t : int32_t { uint24_t_placeholder = 0 }; }
+enum RankAnimalData : int32_t { RankAnimalData_placeholder = 0 };
+enum RankAnimalDropData : int32_t { RankAnimalDropData_placeholder = 0 };
+enum ResourceDefineType : int32_t { ResourceDefineType_placeholder = 0 };
+enum ResourceLocalStatus : int32_t { ResourceLocalStatus_placeholder = 0 };
+enum RoomResType : int32_t { RoomResType_placeholder = 0 };
+enum SAVEFILETYPE : int32_t { SAVEFILETYPE_placeholder = 0 };
+enum STAMINA_METHOD : int32_t { STAMINA_METHOD_placeholder = 0 };
+enum ScriptLang : int32_t { ScriptLang_placeholder = 0 };
+enum StatisticsActionId : int32_t { StatisticsActionId_placeholder = 0 };
+enum SubModType : int32_t { SubModType_placeholder = 0 };
+enum SyncFlag : int32_t { SyncFlag_placeholder = 0 };
+enum TERRAIN_TYPE : int32_t { TERRAIN_TYPE_placeholder = 0 };
+enum TEXTURE_DRAW_TYPE : int32_t { TEXTURE_DRAW_TYPE_placeholder = 0 };
+enum TextureUV : int32_t { TextureUV_placeholder = 0 };
+enum UIButtonKey : int32_t { UIButtonKey_placeholder = 0 };
+enum UIFont : int32_t { UIFont_placeholder = 0 };
+enum UI_LANG_VER : int32_t { UI_LANG_VER_placeholder = 0 };
+enum UI_PLATFORM : int32_t { UI_PLATFORM_placeholder = 0 };
+enum UPWDESC_TYPE : int32_t { UPWDESC_TYPE_placeholder = 0 };
+enum VEHICLE_ENGINESOUND_STATE : int32_t { VEHICLE_ENGINESOUND_STATE_placeholder = 0 };
+enum VEHICLE_WHEELSOUND_STATE : int32_t { VEHICLE_WHEELSOUND_STATE_placeholder = 0 };
+enum WEVENT_SCRIPT_TYPE : int32_t { WEVENT_SCRIPT_TYPE_placeholder = 0 };
+enum YOUME_RTC_SERVER_REGION : int32_t { YOUME_RTC_SERVER_REGION_placeholder = 0 };
+enum YouMeBroadcast : int32_t { YouMeBroadcast_placeholder = 0 };
+enum YouMeErrorCode : int32_t { YouMeErrorCode_placeholder = 0 };
+enum YouMeEvent : int32_t { YouMeEvent_placeholder = 0 };
+enum YouMeUserRole : int32_t { YouMeUserRole_placeholder = 0 };
+namespace cv { enum Range : int32_t { Range_placeholder = 0 }; }
+namespace cv { enum TermCriteria : int32_t { TermCriteria_placeholder = 0 }; }
+namespace cv::gpu { enum FeatureSet : int32_t { FeatureSet_placeholder = 0 }; }
 // ePBMsgCode 在真实 PB 头(src/pb/generated/game_common_pb.h)里是 enum, 不是类;
 // 这里若写成 class 占位会与之冲突(use of tag type that does not match previous declaration).
 // ePBMsgCode 的真实定义在 src/pb/generated/game_common_pb.h(enum), 由 src/pb 提供.
 // 不能在此前置声明: clang 在 C++17 下对无底层类型的 enum 前置声明报
 // "ISO C++ forbids forward references to 'enum' types", 指定底层类型又会与真实定义冲突.
 #include "pb/generated/game_common_pb.h"
-namespace gl { class DriverQuery { public: unsigned char _opaque[0x40]; }; }
-namespace gl { class GfxDeviceLevelGL { public: unsigned char _opaque[0x40]; }; }
-namespace gl { class OGLExtensionsEnum { public: unsigned char _opaque[0x40]; }; }
-namespace google::protobuf { class LogLevel { public: unsigned char _opaque[0x40]; }; }
+namespace gl { enum DriverQuery : int32_t { DriverQuery_placeholder = 0 }; }
+namespace gl { enum GfxDeviceLevelGL : int32_t { GfxDeviceLevelGL_placeholder = 0 }; }
+namespace gl { enum OGLExtensionsEnum : int32_t { OGLExtensionsEnum_placeholder = 0 }; }
+namespace google::protobuf { enum LogLevel : int32_t { LogLevel_placeholder = 0 }; }
 namespace google::protobuf::TextFormat { class ParseLocation { public: unsigned char _opaque[0x40]; }; }
-class lws_callback_reasons { public: unsigned char _opaque[0x40]; };
-namespace mmkv { class FileType { public: unsigned char _opaque[0x40]; }; }
-namespace mmkv { class LockType { public: unsigned char _opaque[0x40]; }; }
-namespace mmkv { class MMBufferCopyFlag { public: unsigned char _opaque[0x40]; }; }
-namespace ozcollide { class AABBTREE_LEAFTYPE { public: unsigned char _opaque[0x40]; }; }
-namespace physx::Bp::ElementType { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::Bp::FilterGroup { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::Bp::FilterType { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::Cct { class SweepPass { public: unsigned char _opaque[0x40]; }; }
-namespace physx::Cm { class RadixHint { public: unsigned char _opaque[0x40]; }; }
-namespace physx::Dy::ArticulationJointCoreDirtyFlag { class Enum { public: unsigned char _opaque[0x40]; }; }
+enum lws_callback_reasons : int32_t { lws_callback_reasons_placeholder = 0 };
+namespace mmkv { enum FileType : int32_t { FileType_placeholder = 0 }; }
+namespace mmkv { enum LockType : int32_t { LockType_placeholder = 0 }; }
+namespace mmkv { enum MMBufferCopyFlag : int32_t { MMBufferCopyFlag_placeholder = 0 }; }
+namespace ozcollide { enum AABBTREE_LEAFTYPE : int32_t { AABBTREE_LEAFTYPE_placeholder = 0 }; }
+namespace physx::Bp::ElementType { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::Bp::FilterGroup { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::Bp::FilterType { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::Cct { enum SweepPass : int32_t { SweepPass_placeholder = 0 }; }
+namespace physx::Cm { enum RadixHint : int32_t { RadixHint_placeholder = 0 }; }
+namespace physx::Dy::ArticulationJointCoreDirtyFlag { enum Enum : int32_t { Enum_placeholder = 0 }; }
 namespace physx::Dy { class PxcFsScratchAllocator { public: unsigned char _opaque[0x40]; }; }
-namespace physx::Gu::CallbackMode { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::Gu { class GjkStatus { public: unsigned char _opaque[0x40]; }; }
+namespace physx::Gu::CallbackMode { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::Gu { enum GjkStatus : int32_t { GjkStatus_placeholder = 0 }; }
 namespace physx::Gu { class RTreeNodeQ { public: unsigned char _opaque[0x40]; }; }
-namespace physx::IG::Edge { class EdgeType { public: unsigned char _opaque[0x40]; }; }
-namespace physx::IG::Node { class NodeType { public: unsigned char _opaque[0x40]; }; }
+namespace physx::IG::Edge { enum EdgeType : int32_t { EdgeType_placeholder = 0 }; }
+namespace physx::IG::Node { enum NodeType : int32_t { NodeType_placeholder = 0 }; }
 namespace physx::IG { class NodeIndex { public: unsigned char _opaque[0x40]; }; }
-namespace physx::NpConnectorType { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxActorFlag { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxActorType { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxArticulationAxis { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxArticulationDriveType { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxArticulationFlag { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxArticulationJointDriveType { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxArticulationJointType { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxArticulationMotion { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxBroadPhaseType { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxCapsuleClimbingMode { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxCombineMode { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxConcreteType { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxConstraintFlag { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxControllerNonWalkableMode { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxD6Axis { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxD6Drive { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxD6Motion { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxDeletionEventFlag { class Enum { public: unsigned char _opaque[0x40]; }; }
+namespace physx::NpConnectorType { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxActorFlag { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxActorType { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxArticulationAxis { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxArticulationDriveType { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxArticulationFlag { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxArticulationJointDriveType { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxArticulationJointType { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxArticulationMotion { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxBroadPhaseType { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxCapsuleClimbingMode { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxCombineMode { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxConcreteType { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxConstraintFlag { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxControllerNonWalkableMode { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxD6Axis { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxD6Drive { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxD6Motion { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxDeletionEventFlag { enum Enum : int32_t { Enum_placeholder = 0 }; }
 namespace physx { class PxEMPTY { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxErrorCode { class Enum { public: unsigned char _opaque[0x40]; }; }
+namespace physx::PxErrorCode { enum Enum : int32_t { Enum_placeholder = 0 }; }
 namespace physx { class PxFilterData { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxForceMode { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxFrictionType { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxGeometryType { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxJointActorIndex { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxMaterialFlag { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxMeshCookingHint { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxPairFilteringMode { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxPruningStructureType { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxPvdUpdateType { class Enum { public: unsigned char _opaque[0x40]; }; }
+namespace physx::PxForceMode { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxFrictionType { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxGeometryType { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxJointActorIndex { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxMaterialFlag { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxMeshCookingHint { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxPairFilteringMode { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxPruningStructureType { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxPvdUpdateType { enum Enum : int32_t { Enum_placeholder = 0 }; }
 namespace physx { class PxRepXInstantiationArgs { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxRigidBodyFlag { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxRigidDynamicLockFlag { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxSceneFlag { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxSceneQueryUpdateMode { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxShapeFlag { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxSphericalJointFlag { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxTaskType { class Enum { public: unsigned char _opaque[0x40]; }; }
+namespace physx::PxRigidBodyFlag { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxRigidDynamicLockFlag { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxSceneFlag { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxSceneQueryUpdateMode { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxShapeFlag { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxSphericalJointFlag { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxTaskType { enum Enum : int32_t { Enum_placeholder = 0 }; }
 namespace physx { class PxVec3 { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxVehicleGraphType { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxVehicleUpdateMode { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::PxVisualizationParameter { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::Sc::InteractionDirtyFlag { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::Sc::InteractionType { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::Sc::SimulationStage { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::ScbType { class Enum { public: unsigned char _opaque[0x40]; }; }
-namespace physx::Sq::CompoundFlag { class Enum { public: unsigned char _opaque[0x40]; }; }
+namespace physx::PxVehicleGraphType { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxVehicleUpdateMode { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::PxVisualizationParameter { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::Sc::InteractionDirtyFlag { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::Sc::InteractionType { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::Sc::SimulationStage { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::ScbType { enum Enum : int32_t { Enum_placeholder = 0 }; }
+namespace physx::Sq::CompoundFlag { enum Enum : int32_t { Enum_placeholder = 0 }; }
 namespace physx::Sq { class PrunerPayload { public: unsigned char _opaque[0x40]; }; }
-namespace physx::Sq::PruningIndex { class Enum { public: unsigned char _opaque[0x40]; }; }
+namespace physx::Sq::PruningIndex { enum Enum : int32_t { Enum_placeholder = 0 }; }
 namespace physx::profile { class PxProfileNames { public: unsigned char _opaque[0x40]; }; }
-namespace physx::shdfnd::ThreadPriority { class Enum { public: unsigned char _opaque[0x40]; }; }
+namespace physx::shdfnd::ThreadPriority { enum Enum : int32_t { Enum_placeholder = 0 }; }
 namespace physx::shdfnd::aos { class FloatV { public: unsigned char _opaque[0x40]; }; }
 namespace physx::shdfnd::aos { class Vec3V { public: unsigned char _opaque[0x40]; }; }
 class stRichChar { public: unsigned char _opaque[0x40]; };
@@ -4015,8 +4011,8 @@ class tagOBJ_TYPE { public: unsigned char _opaque[0x40]; };
 class tagOfflineChatDetail { public: unsigned char _opaque[0x40]; };
 class tagOwCommentListRes { public: unsigned char _opaque[0x40]; };
 class tagTriggerEffectType { public: unsigned char _opaque[0x40]; };
-namespace tinyxml2 { class Whitespace { public: unsigned char _opaque[0x40]; }; }
-namespace tinyxml2 { class XMLError { public: unsigned char _opaque[0x40]; }; }
+namespace tinyxml2 { enum Whitespace : int32_t { Whitespace_placeholder = 0 }; }
+namespace tinyxml2 { enum XMLError : int32_t { XMLError_placeholder = 0 }; }
 
 // ---- template types: one distinct placeholder class each, so that
 //      overloads differing only in a template argument stay distinct ----
@@ -4436,11 +4432,18 @@ class _cg_tmpl_physx_shdfnd_ReflectionAllocator_unsigned_int_const { public: uns
 class _cg_tmpl_std_basic_ifstream_char_std_char_traits_char { public: unsigned char _opaque[0x40]; };  // std::basic_ifstream<char, std::char_traits<char> >*
 class _cg_tmpl_std_basic_istream_char_std_char_traits_char { public: unsigned char _opaque[0x40]; };  // std::basic_istream<char, std::char_traits<char> >*
 class _cg_tmpl_std_basic_ostream_char_std_char_traits_char { public: unsigned char _opaque[0x40]; };  // std::basic_ostream<char, std::char_traits<char> >*
-class _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char { public: unsigned char _opaque[0x40]; };  // std::basic_string<char, std::char_traits<char>, std::allocator<char> >&
-class _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const { public: unsigned char _opaque[0x40]; };  // std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&
+// std::basic_string 改回真实标准库类型. 原先 0x40 字节不透明占位能编过, 但取不到
+// 字符串内容, 收文件名/路径的入口(Ogre::TextureDataGif::loadFromGif 等)只能空实现.
+// 影响面: 466 个文件共 3054 处引用全部是形参, 0 处成员字段, 0 处局部量, 所以换类型
+// 不改任何已实现函数体的字段偏移. 生成侧把 & 与按值都退化成同一个名字, 这里按原库
+// 调用点还原: 不带 _const 的名字保留按值语义(调用点存在 *(X*)(addr) 的按值构造写法),
+// 带 _const 的名字直接别名成 const& 引用类型, 声明处不必逐点改写.
+typedef std::basic_string<char, std::char_traits<char>, std::allocator<char> > _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char;
+typedef _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char const& _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const;
 class _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_cv_Algorithm { public: unsigned char _opaque[0x40]; };  // std::basic_string<char, std::char_traits<char>, std::allocator<char> > (cv::Algorithm::*)()
-class _cg_tmpl_std_basic_string_wchar_t_std_char_traits_wchar_t_std_allocator_wchar_t { public: unsigned char _opaque[0x40]; };  // std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >
-class _cg_tmpl_std_basic_string_wchar_t_std_char_traits_wchar_t_std_allocator_wchar_t_const { public: unsigned char _opaque[0x40]; };  // std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> > const&
+// wchar_t 版本同一口径(屏文本用, 与 char 版一起换掉).
+typedef std::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> > _cg_tmpl_std_basic_string_wchar_t_std_char_traits_wchar_t_std_allocator_wchar_t;
+typedef _cg_tmpl_std_basic_string_wchar_t_std_char_traits_wchar_t_std_allocator_wchar_t const& _cg_tmpl_std_basic_string_wchar_t_std_char_traits_wchar_t_std_allocator_wchar_t_const;
 class _cg_tmpl_std_deque_BlockCoord_std_allocator_BlockCoord { public: unsigned char _opaque[0x40]; };  // std::deque<BlockCoord, std::allocator<BlockCoord> >&
 class _cg_tmpl_std_function_bool_WCoord_const_const { public: unsigned char _opaque[0x40]; };  // std::function<bool (WCoord const&)> const&
 class _cg_tmpl_std_function_bool_int_int_const { public: unsigned char _opaque[0x40]; };  // std::function<bool (int, int)> const&

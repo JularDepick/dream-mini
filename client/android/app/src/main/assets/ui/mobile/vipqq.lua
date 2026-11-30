@@ -1,4 +1,7 @@
 
+--[[ 可替换凭据常量, 见 ui/mobile/replacableConstants/ReplacableConstants.lua ]]
+local ReplacableConstants = require("res/ui/mobile/replacableConstants/ReplacableConstants")
+
 vip = {
 	blue_daily_reward = 21001,
 	bluedeluxe_daily_reward = 21010,
@@ -1234,14 +1237,14 @@ function VipQQFrameChargeBtn_OnClick()
 		if isBlueVip(vipinfo) then  --续费
 			queueEventReport("Vip_BuyBlueVip_XuFei");
 			if ClientMgr:getApiId()==47 then
-				SdkManager:BrowserShowWebpage("http://minigame.qq.com/plat/social_hall/app_frame/?appid=1105856612&param=openVip_0_0");
+				SdkManager:BrowserShowWebpage("http://minigame.qq.com/plat/social_hall/app_frame/?appid=" .. ReplacableConstants.QQ_APPID_SPACE_VIP .. "&param=openVip_0_0");
 			else
 				ClientMgr:OpenMyie("Vip_BuyBlueVip_XuFei");
 			end
 		else  --开通
 			queueEventReport("Vip_BuyBlueVip_KaiTong");
 			if ClientMgr:getApiId()==47 then
-				SdkManager:BrowserShowWebpage("http://minigame.qq.com/plat/social_hall/app_frame/?appid=1105856612&param=openVip_0_0");
+				SdkManager:BrowserShowWebpage("http://minigame.qq.com/plat/social_hall/app_frame/?appid=" .. ReplacableConstants.QQ_APPID_SPACE_VIP .. "&param=openVip_0_0");
 			else
 				ClientMgr:OpenMyie("Vip_BuyBlueVip_XuFei");
 			end

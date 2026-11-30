@@ -1,3 +1,6 @@
+--[[ 可替换凭据常量, 见 ui/mobile/replacableConstants/ReplacableConstants.lua ]]
+local ReplacableConstants = require("res/ui/mobile/replacableConstants/ReplacableConstants")
+
 local BeforePlayer = nil;
 Not_Active_Value 	= 0;			--不活跃
 Active_Value		= 300;			--活跃
@@ -2822,9 +2825,9 @@ function PCWebWeChatAndQQCallBack(platform,bindType,result,authCode)
 		if result == 0 then
 			local info = {}
 			if platform == "qq" then
-				info.appid = "101901986"
+				info.appid = ReplacableConstants.QQ_APPID_PC_WEB
 			elseif platform == "wechat" then
-				info.appid = "wx0344e7ba7bfcacaf"
+				info.appid = ReplacableConstants.WX_APPID_PC_WEB
 			end
 			info.code = authCode
 			info.apiid = ClientMgr:getApiId()
@@ -2855,9 +2858,9 @@ function PCWebWeChatAndQQCallBack(platform,bindType,result,authCode)
 		if result == 0 then
 			local info = {}
 			if platform == "qq" then
-				info.appid = "101901986"
+				info.appid = ReplacableConstants.QQ_APPID_PC_WEB
 			elseif platform == "wechat" then
-				info.appid = "wx0344e7ba7bfcacaf"
+				info.appid = ReplacableConstants.WX_APPID_PC_WEB
 			end
 			info.code = authCode
 			info.apiid = ClientMgr:getApiId()

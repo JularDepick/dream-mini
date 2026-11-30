@@ -1,5 +1,7 @@
 package org.appplay.platformad;
 
+import org.appplay.common.ReplacableConstants;
+
 public final class AdConfig {
     public static final String DEATH_CONTINUE_POS_ID_VIDEO = "2019022116440427567277";
     public static final String DEVELOPER_MAP_POS_ID_VIDEO = "2020111220215516110561";
@@ -10,7 +12,7 @@ public final class AdConfig {
     public static final String H5_POS_ID_VIDEO = "2019022116510344578521";
     public static final String INTO_ROOM_FAILED_POS_ID_VIDEO = "2019022116495073639078";
     public static final String KIKC_OUT_POS_ID_VIDEO = "2019022116502973450303";
-    public static final String LeDouAppKey = "4695D953C5F4DDAFCCCD";
+    public static final String LeDouAppKey = ReplacableConstants.LEDOU_APP_KEY;
     public static final String MINI_COUPON_STORE_POS_ID_VIDEO = "2020051410401397222322";
     public static final String MINI_WORKSHOP_POS_ID_VIDEO = "2019121918473296231776";
     public static final String ONLINE_HALL_POS_ID_VIDEO = "2019121918470718633699";

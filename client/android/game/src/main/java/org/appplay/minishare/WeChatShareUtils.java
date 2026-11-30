@@ -1,5 +1,7 @@
 package org.appplay.minishare;
 
+import org.appplay.common.ReplacableConstants;
+
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.util.Log;
@@ -17,8 +19,8 @@ public class WeChatShareUtils {
     private static final String TAG = "WeChatShareUtils";
     private static final int TIMELINE_SUPPORTED_VERSION = 553779201;
     private static IWXAPI api = null;
-    private static final String miniProgramId = "wxfc2ca1c944963a22";
-    private static final String miniProgramOriginalId = "gh_f4dffa77724c";
+    private static final String miniProgramId = ReplacableConstants.WX_MINI_PROGRAM_ID;
+    private static final String miniProgramOriginalId = ReplacableConstants.WX_MINI_PROGRAM_ORIGINAL_ID;
     private static final String miniProgramPath = "pages/joinroom/joinRoom";
 
     public static int getWXSceneSession() {
@@ -73,7 +75,7 @@ public class WeChatShareUtils {
         WXMiniProgramObject wXMiniProgramObject = new WXMiniProgramObject();
         wXMiniProgramObject.webpageUrl = "www..invalid";
         wXMiniProgramObject.miniprogramType = 0;
-        wXMiniProgramObject.userName = "gh_f4dffa77724c";
+        wXMiniProgramObject.userName = ReplacableConstants.WX_MINI_PROGRAM_ORIGINAL_ID;
         wXMiniProgramObject.path = str + "&appPackagename=com.minitech.miniworld.nearme.gamecenter";
         WXMediaMessage wXMediaMessage = new WXMediaMessage(wXMiniProgramObject);
         wXMediaMessage.title = str2;

@@ -1,5 +1,7 @@
 package com.minitech.miniworld.wxapi;
 
+import org.appplay.common.ReplacableConstants;
+
 
 /*
  * 反编译标注 (乙类: jadx 1.5.7 缺陷的绕法, 见 temp/trials/own-java/v2/REPORT.md 第六节):
@@ -19,7 +21,7 @@ import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 import org.appplay.platformsdk.TMobileSDK;
 
 public class WXPayEntryActivity extends Activity implements IWXAPIEventHandler {
-    private static final String APP_ID = "wx08edb7e87f77f9f2";
+    private static final String APP_ID = ReplacableConstants.WX_APPID_DEFAULT;
     private static final String TAG = "MicroMsg.SDKSample.WXPayEntryActivity";
     private IWXAPI api;
 
@@ -29,7 +31,7 @@ public class WXPayEntryActivity extends Activity implements IWXAPIEventHandler {
     @Override // android.app.Activity
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        this.api = WXAPIFactory.createWXAPI(this, "wx08edb7e87f77f9f2");
+        this.api = WXAPIFactory.createWXAPI(this, ReplacableConstants.WX_APPID_DEFAULT);
         this.api.handleIntent(getIntent(), this);
     }
 

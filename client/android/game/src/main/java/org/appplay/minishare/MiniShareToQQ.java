@@ -1,5 +1,7 @@
 package org.appplay.minishare;
 
+import org.appplay.common.ReplacableConstants;
+
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
@@ -63,14 +65,14 @@ public class MiniShareToQQ implements IMiniShare {
 
     public void shareMiniProgram(String str, String str2, String str3) {
         Log.d("miniShareToQQ", "shareMiniProgram--url: " + str3);
-        String str4 = str3 + "&appBundleid=com.minitech.miniworld&appPackagename=com.minitech.miniworld&appConnectid=101444730";
+        String str4 = str3 + "&appBundleid=com.minitech.miniworld&appPackagename=com.minitech.miniworld&appConnectid=" + ReplacableConstants.QQ_APPID_MAIN + "";
         Log.d("miniShareToQQ", "shareMiniProgram--result: " + str4);
         Bundle bundle = new Bundle();
         bundle.putString("title", str);
         bundle.putString("summary", str2);
         bundle.putString("targetUrl", "www..invalid");
         bundle.putString("imageUrl", "https://mnweb..invalid/game/other/share/miniwanthumb.png");
-        bundle.putString("mini_program_appid", "1110579697");
+        bundle.putString("mini_program_appid", ReplacableConstants.QQ_MINI_PROGRAM_APPID);
         bundle.putString("mini_program_path", str4);
         bundle.putString("mini_program_type", "3");
         bundle.putInt("req_type", 7);

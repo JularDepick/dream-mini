@@ -1,5 +1,7 @@
 package org.appplay.lib;
 
+import org.appplay.common.ReplacableConstants;
+
 
 /*
  * 反编译标注 (乙类: jadx 1.5.7 缺陷的绕法, 见 temp/trials/own-java/v2/REPORT.md 第六节):
@@ -1071,7 +1073,7 @@ public class AppPlayBaseActivity extends GameBaseActivity {
     public static void SdkAccountBinding(int i) {
         switch (i) {
             case 2:
-                IWXAPI iwxapiCreateWXAPI = WXAPIFactory.createWXAPI(sTheActivity, "wx08edb7e87f77f9f2", false);
+                IWXAPI iwxapiCreateWXAPI = WXAPIFactory.createWXAPI(sTheActivity, ReplacableConstants.WX_APPID_DEFAULT, false);
                 SendAuth.Req req = new SendAuth.Req();
                 req.scope = "snsapi_userinfo";
                 req.state = "none";

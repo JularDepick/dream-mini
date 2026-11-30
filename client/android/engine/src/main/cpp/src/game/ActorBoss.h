@@ -4,7 +4,6 @@
 #include "cm_rt.h"
 #include "ClientLiving.h"
 
-class ATTACK_TYPE;
 class ClientActor;
 class World;
 
