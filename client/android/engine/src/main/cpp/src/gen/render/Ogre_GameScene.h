@@ -15,13 +15,9 @@ class GameScene : public Ogre::BaseObject
 public:
   GameScene();
   // ---- virtual functions, in vtable slot order ----
+  // vt[1][2][3][4][7] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据见 temp/override/REPORT.md)
   virtual undefined4 getRTTI();  // vt[0]
-  virtual void release();  // vt[1]
-  virtual void addRef();  // vt[2]
-  virtual undefined4 getRefCount();  // vt[3]
-  virtual void _serialize(Ogre::Archive&, int);  // vt[4]
   virtual ~GameScene();  // vt[5..6]
-  virtual void deleteThis();  // vt[7]
   virtual void update(unsigned int) = 0;  // vt[8] descendant own=__cxa_pure_virtual
   virtual void onAttachObject(Ogre::MovableObject*) = 0;  // vt[9] descendant own=__cxa_pure_virtual
   virtual void onDetachObject(Ogre::MovableObject*) = 0;  // vt[10] descendant own=__cxa_pure_virtual

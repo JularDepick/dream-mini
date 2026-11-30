@@ -14,11 +14,11 @@ physx::Sc::BodyCore::~BodyCore()
 {
 }
 
-void physx::Sc::BodyCore::addSpatialAcceleration(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData, physx::PxVec3 const*, physx::PxVec3 const*)
+void physx::Sc::BodyCore::addSpatialAcceleration(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData*, physx::PxVec3 const*, physx::PxVec3 const*)
 {
 }
 
-void physx::Sc::BodyCore::addSpatialVelocity(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData, physx::PxVec3 const*, physx::PxVec3 const*)
+void physx::Sc::BodyCore::addSpatialVelocity(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData*, physx::PxVec3 const*, physx::PxVec3 const*)
 {
 }
 
@@ -26,7 +26,7 @@ void physx::Sc::BodyCore::backup(physx::Sc::SimStateData&)
 {
 }
 
-bool physx::Sc::BodyCore::checkSimStateKinematicStatus(bool)
+bool physx::Sc::BodyCore::checkSimStateKinematicStatus(bool) const
 {
   return (bool)0;
 }
@@ -43,12 +43,12 @@ void physx::Sc::BodyCore::disableInternalCaching(bool)
 {
 }
 
-undefined4 physx::Sc::BodyCore::getAngularDamping()
+undefined4 physx::Sc::BodyCore::getAngularDamping() const
 {
   return (undefined4)0;
 }
 
-bool physx::Sc::BodyCore::getHasValidKinematicTarget()
+bool physx::Sc::BodyCore::getHasValidKinematicTarget() const
 {
   return (bool)0;
 }
@@ -58,37 +58,37 @@ uint physx::Sc::BodyCore::getInternalIslandNodeIndex()
   return (uint)0;
 }
 
-int physx::Sc::BodyCore::getInverseInertia()
+int physx::Sc::BodyCore::getInverseInertia() const
 {
   return (int)0;
 }
 
-undefined4 physx::Sc::BodyCore::getInverseMass()
+undefined4 physx::Sc::BodyCore::getInverseMass() const
 {
   return (undefined4)0;
 }
 
-undefined4 physx::Sc::BodyCore::getKinematicTarget(physx::PxTransform&)
+undefined4 physx::Sc::BodyCore::getKinematicTarget(physx::PxTransform&) const
 {
   return (undefined4)0;
 }
 
-undefined4 physx::Sc::BodyCore::getLinearDamping()
+undefined4 physx::Sc::BodyCore::getLinearDamping() const
 {
   return (undefined4)0;
 }
 
-undefined4 physx::Sc::BodyCore::getMaxAngVelSq()
+undefined4 physx::Sc::BodyCore::getMaxAngVelSq() const
 {
   return (undefined4)0;
 }
 
-undefined4 physx::Sc::BodyCore::getMaxLinVelSq()
+undefined4 physx::Sc::BodyCore::getMaxLinVelSq() const
 {
   return (undefined4)0;
 }
 
-undefined4 physx::Sc::BodyCore::getSim()
+undefined4 physx::Sc::BodyCore::getSim() const
 {
   return (undefined4)0;
 }
@@ -97,12 +97,12 @@ void physx::Sc::BodyCore::invalidateKinematicTarget()
 {
 }
 
-ushort physx::Sc::BodyCore::isFrozen()
+ushort physx::Sc::BodyCore::isFrozen() const
 {
   return (ushort)0;
 }
 
-bool physx::Sc::BodyCore::isSleeping()
+bool physx::Sc::BodyCore::isSleeping() const
 {
   return (bool)0;
 }
@@ -139,7 +139,7 @@ void physx::Sc::BodyCore::setBody2World(physx::PxTransform const&)
 {
 }
 
-void physx::Sc::BodyCore::setFlags(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData, _cg_tmpl_physx_PxFlags_physx_PxRigidBodyFlag_Enum_unsigned_char)
+void physx::Sc::BodyCore::setFlags(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData*, _cg_tmpl_physx_PxFlags_physx_PxRigidBodyFlag_Enum_unsigned_char)
 {
 }
 
@@ -159,7 +159,7 @@ void physx::Sc::BodyCore::setKinematicLink(bool)
 {
 }
 
-void physx::Sc::BodyCore::setKinematicTarget(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData, physx::PxTransform const&, float)
+void physx::Sc::BodyCore::setKinematicTarget(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData*, physx::PxTransform const&, float)
 {
 }
 
@@ -191,7 +191,7 @@ void physx::Sc::BodyCore::setSolverIterationCounts(unsigned short)
 {
 }
 
-void physx::Sc::BodyCore::setSpatialAcceleration(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData, physx::PxVec3 const*, physx::PxVec3 const*)
+void physx::Sc::BodyCore::setSpatialAcceleration(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData*, physx::PxVec3 const*, physx::PxVec3 const*)
 {
 }
 
@@ -199,10 +199,10 @@ void physx::Sc::BodyCore::setWakeCounter(float, bool)
 {
 }
 
-void physx::Sc::BodyCore::setupSimStateData(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData, bool, bool)
+void physx::Sc::BodyCore::setupSimStateData(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData*, bool, bool)
 {
 }
 
-void physx::Sc::BodyCore::tearDownSimStateData(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData, bool)
+void physx::Sc::BodyCore::tearDownSimStateData(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData*, bool)
 {
 }

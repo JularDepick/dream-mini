@@ -17,7 +17,7 @@ public:
   int GetType() override = 0;                           // vt[3] 原库为纯虚 (__cxa_pure_virtual)
   void Reset() override;                                // vt[9]
   undefined4 GetChildByIndex(int n1) override;          // vt[12]
-  uint RunActive(uintptr_t p1) override;                // vt[18]
+  uint RunActive(BTNodeRunData const& p1) override;     // vt[18] _ZN12BTNodeSingle9RunActiveERK13BTNodeRunData
   undefined4 AddChild(BTNodeBase *p1) override;         // vt[20]
   undefined4 RemoveChild(BTNodeBase *p1) override;      // vt[21]
 

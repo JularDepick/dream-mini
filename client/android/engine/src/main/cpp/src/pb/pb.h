@@ -89,38 +89,11 @@ u8* WriteRaw(const u8* src, int n, u8* p);
 int StringByteSize(const std::string& s);
 
 // ---------------------------------------------------------------------------
-// 读取器: 供生成的 MergePartialFromCodedStream 使用.
+// 未知字段: 按 wire 类型消费一个字段, 并把它的原始编码追加进未知字段块.
+// 供生成的 MergePartialFromCodedStream 的 default 分支使用.
 // ---------------------------------------------------------------------------
-class Reader {
- public:
-  Reader(const void* data, int size);
-  Reader(const u8* begin, const u8* end);
-
-  bool Eof() const { return p_ >= limit_; }
-  const u8* cursor() const { return p_; }
-  int BytesUntilLimit() const { return (int)(limit_ - p_); }
-
-  bool ReadVarint32(u32* out);
-  bool ReadVarint64(u64* out);
-  bool ReadTag(u32* field, int* wiretype);
-  bool ReadFixed32(u32* out);
-  bool ReadFixed64(u64* out);
-  bool ReadLength(int* len);          // 读 varint 长度, 并进入子区间
-  void EndLength(int len);            // 退出子区间
-  bool ReadBytes(::std::string* out); // 读 varint 长度 + 该长度字节
-  bool Skip(int n);
-  bool SkipField(int wiretype);
-  // 把 [start, 当前位置) 的原始字节收进未知字段块.
-  void CaptureUnknown(u32 handle, const u8* start);
-
- private:
-  enum { kMaxDepth = 16 };
-  const u8* p_;
-  const u8* limit_;
-  const u8* end_;
-  const u8* limits_[kMaxDepth];
-  int depth_ = 0;
-};
+bool SkipUnknownField(::google::protobuf::io::CodedInputStream* input, u32 tag,
+                      u32 unknown_handle);
 
 // ---------------------------------------------------------------------------
 // 重复字段块: 与原库 protobuf 2.5 的内联布局一致 (标量 12 字节 / 指针 16 字节).
@@ -203,52 +176,5 @@ inline i32 UnZigZag32(u32 v) { return (i32)(v >> 1) ^ -(i32)(v & 1); }
 inline i64 UnZigZag64(u64 v) { return (i64)(v >> 1) ^ -(i64)(v & 1); }
 
 }  // namespace pb
-
-// ---------------------------------------------------------------------------
-// 与原库同名的流类型. 只实现生成代码真正调用到的接口.
-// ---------------------------------------------------------------------------
-namespace google {
-namespace protobuf {
-namespace io {
-
-class CodedInputStream {
- public:
-  CodedInputStream(const void* data, int size) : r_((const uint8_t*)data, size) {}
-
-  bool ReadVarint32(uint32_t* v) { return r_.ReadVarint32(v); }
-  bool ReadVarint64(uint64_t* v) { return r_.ReadVarint64(v); }
-  bool ReadTag(uint32_t* field, int* wiretype) { return r_.ReadTag(field, wiretype); }
-  bool ReadLittleEndian32(uint32_t* v) { return r_.ReadFixed32(v); }
-  bool ReadLittleEndian64(uint64_t* v) { return r_.ReadFixed64(v); }
-  bool ReadLength(int* len) { return r_.ReadLength(len); }
-  bool ReadBytes(::std::string* out) { return r_.ReadBytes(out); }
-  bool Eof() const { return r_.Eof(); }
-  void PopLimit(int len) { r_.EndLength(len); }
-  int BytesUntilLimit() const { return r_.BytesUntilLimit(); }
-  bool Skip(int n) { return r_.Skip(n); }
-  bool SkipField(int wiretype) { return r_.SkipField(wiretype); }
-  const uint8_t* cursor() const { return r_.cursor(); }
-  void CaptureUnknown(uint32_t handle, const uint8_t* start) { r_.CaptureUnknown(handle, start); }
-  bool ConsumedEntireMessage() const { return true; }
-
- private:
-  pb::Reader r_;
-};
-
-// 只用于把消息串到一块连续缓冲: 生成代码不直接调用, 由 SerializeToString 使用.
-class CodedOutputStream {
- public:
-  explicit CodedOutputStream(uint8_t* target) : target_(target), cur_(target) {}
-  uint8_t* cur() const { return cur_; }
-  void Advance(int n) { cur_ += n; }
-
- private:
-  uint8_t* target_;
-  uint8_t* cur_;
-};
-
-}  // namespace io
-}  // namespace protobuf
-}  // namespace google
 
 #endif  // DREAM_MINI_PB_PB_H_

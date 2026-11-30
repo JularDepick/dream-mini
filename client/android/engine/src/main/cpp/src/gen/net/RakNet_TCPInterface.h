@@ -31,7 +31,7 @@ public:
   void DetachPlugin(RakNet::PluginInterface2*);  // 0x0102c624
   short GetConnectionCount() const;  // 0x0102c9d8
   void GetConnectionList(RakNet::SystemAddress*, unsigned short*);  // 0x0102c970
-  undefined4 GetInstance();  // 0x0102d95c
+  static RakNet::TCPInterface *GetInstance();  // 0x0102d95c
   void GetOutgoingDataBufferSize(RakNet::SystemAddress);  // 0x0102ca10
   undefined4 * HasCompletedConnectionAttempt();  // 0x0102c730
   undefined4 * HasFailedConnectionAttempt();  // 0x0102c850

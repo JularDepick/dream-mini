@@ -6,20 +6,19 @@
 #define CODEGEN_GOOGLE_PROTOBUF_INTERNAL_STRINGTYPEHANDLERBASE_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include <string>
 
 namespace google {
 namespace protobuf {
 namespace internal {
 
+// 空类: 32 位下 sizeof == 1; 两个成员都是静态函数, 原库没有构造符号.
 class StringTypeHandlerBase
 {
 public:
-  StringTypeHandlerBase();
-  // ---- non-virtual member functions ----
-  void Delete(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x016657e8
-  void New();  // 0x016657d0
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
+  // 分配并默认构造一个 std::string (32 位下 4 字节对象)
+  static std::string *New();  // 0x016657d0
+  static void Delete(std::string *value);  // 0x016657e8
 };
 }
 

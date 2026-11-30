@@ -259,7 +259,7 @@ UIActorBodyMgr::~UIActorBodyMgr()
     iVar3 = (*(uint32_t *)((char *)this + 0x1c0));
     do {
       while( true ) {
-        stub_stub_func_0x00731638(((uintptr_t)this) + 0x6e,*(uint32_t *)(iVar3 + 0xc));
+        stub_stub_func_0x00731638(((uintptr_t)this) + 0x1b8,*(uint32_t *)(iVar3 + 0xc));
         iVar5 = *(int *)(iVar3 + 8);
         iVar6 = *(int *)(iVar3 + 0x10) + -0xc;
         if ((iVar6 == iVar4) ||
@@ -279,7 +279,7 @@ LAB_00a8035a:
     iVar3 = (*(uint32_t *)((char *)this + 0x1a8));
     do {
       while( true ) {
-        stub_stub_func_0x00731638(((uintptr_t)this) + 0x68,*(uint32_t *)(iVar3 + 0xc));
+        stub_stub_func_0x00731638(((uintptr_t)this) + 0x1a0,*(uint32_t *)(iVar3 + 0xc));
         iVar5 = *(int *)(iVar3 + 8);
         iVar6 = *(int *)(iVar3 + 0x10) + -0xc;
         if ((iVar6 == iVar4) ||
@@ -296,7 +296,7 @@ LAB_00a8035a:
 LAB_00a803ba:
   iVar3 = (*(uint32_t *)((char *)this + 0x190));
   while (iVar3 != 0) {
-    stub_stub_func_0x00a7f15c(((uintptr_t)this) + 0x62,*(uint32_t *)(iVar3 + 0xc));
+    stub_stub_func_0x00a7f15c(((uintptr_t)this) + 0x188,*(uint32_t *)(iVar3 + 0xc));
     iVar5 = *(int *)(iVar3 + 8);
     iVar4 = *(int *)(iVar3 + 0x1c);
     while (iVar4 != 0) {
@@ -310,7 +310,7 @@ LAB_00a803ba:
   }
   iVar3 = (*(uint32_t *)((char *)this + 0x178));
   while (iVar3 != 0) {
-    stub_stub_func_0x00a7f15c(((uintptr_t)this) + 0x5c,*(uint32_t *)(iVar3 + 0xc));
+    stub_stub_func_0x00a7f15c(((uintptr_t)this) + 0x170,*(uint32_t *)(iVar3 + 0xc));
     iVar5 = *(int *)(iVar3 + 8);
     iVar4 = *(int *)(iVar3 + 0x1c);
     while (iVar4 != 0) {
@@ -324,7 +324,7 @@ LAB_00a803ba:
   }
   iVar3 = (*(uint32_t *)((char *)this + 0x160));
   while (iVar3 != 0) {
-    stub_stub_func_0x00a79a8c(((uintptr_t)this) + 0x56,*(uint32_t *)(iVar3 + 0xc));
+    stub_stub_func_0x00a79a8c(((uintptr_t)this) + 0x158,*(uint32_t *)(iVar3 + 0xc));
     iVar5 = *(int *)(iVar3 + 8);
     iVar4 = *(int *)(iVar3 + 0x1c);
     while (iVar4 != 0) {
@@ -341,7 +341,7 @@ LAB_00a803ba:
   }
   iVar3 = (*(uint32_t *)((char *)this + 0x13c));
   while (iVar3 != 0) {
-    stub_stub_func_0x00a78de4(((uintptr_t)this) + 0x4d,*(uint32_t *)(iVar3 + 0xc));
+    stub_stub_func_0x00a78de4(((uintptr_t)this) + 0x134,*(uint32_t *)(iVar3 + 0xc));
     iVar4 = *(int *)(iVar3 + 8);
     ::operator delete((void *)iVar3);
     iVar3 = iVar4;
@@ -351,7 +351,7 @@ LAB_00a803ba:
     iVar3 = (*(uint32_t *)((char *)this + 0x124));
     do {
       while( true ) {
-        stub_stub_func_0x00a78e24(((uintptr_t)this) + 0x47,*(uint32_t *)(iVar3 + 0xc));
+        stub_stub_func_0x00a78e24(((uintptr_t)this) + 0x11c,*(uint32_t *)(iVar3 + 0xc));
         iVar5 = *(int *)(iVar3 + 8);
         iVar6 = *(int *)(iVar3 + 0x10) + -0xc;
         if ((iVar6 == iVar4) ||
@@ -371,7 +371,7 @@ LAB_00a80546:
     iVar3 = (*(uint32_t *)((char *)this + 0x10c));
     do {
       while( true ) {
-        stub_stub_func_0x00a78e24(((uintptr_t)this) + 0x41,*(uint32_t *)(iVar3 + 0xc));
+        stub_stub_func_0x00a78e24(((uintptr_t)this) + 0x104,*(uint32_t *)(iVar3 + 0xc));
         iVar5 = *(int *)(iVar3 + 8);
         iVar6 = *(int *)(iVar3 + 0x10) + -0xc;
         if ((iVar6 == iVar4) ||
@@ -391,7 +391,7 @@ LAB_00a805ba:
     iVar3 = (*(uint32_t *)((char *)this + 0xf4));
     do {
       while( true ) {
-        stub_stub_func_0x00a78e24(((uintptr_t)this) + 0x3b,*(uint32_t *)(iVar3 + 0xc));
+        stub_stub_func_0x00a78e24(((uintptr_t)this) + 0xec,*(uint32_t *)(iVar3 + 0xc));
         iVar5 = *(int *)(iVar3 + 8);
         iVar6 = *(int *)(iVar3 + 0x10) + -0xc;
         if ((iVar6 == iVar4) ||
@@ -411,7 +411,7 @@ LAB_00a8061c:
     iVar3 = (*(uint32_t *)((char *)this + 0xdc));
     do {
       while( true ) {
-        stub_stub_func_0x00a78e24(((uintptr_t)this) + 0x35,*(uint32_t *)(iVar3 + 0xc));
+        stub_stub_func_0x00a78e24(((uintptr_t)this) + 0xd4,*(uint32_t *)(iVar3 + 0xc));
         iVar5 = *(int *)(iVar3 + 8);
         iVar6 = *(int *)(iVar3 + 0x10) + -0xc;
         if ((iVar6 == iVar4) ||
@@ -431,7 +431,7 @@ LAB_00a8067e:
     iVar3 = (*(uint32_t *)((char *)this + 0xc4));
     do {
       while( true ) {
-        stub_stub_func_0x00a78e24(((uintptr_t)this) + 0x2f,*(uint32_t *)(iVar3 + 0xc));
+        stub_stub_func_0x00a78e24(((uintptr_t)this) + 0xbc,*(uint32_t *)(iVar3 + 0xc));
         iVar5 = *(int *)(iVar3 + 8);
         iVar6 = *(int *)(iVar3 + 0x10) + -0xc;
         if ((iVar6 == iVar4) ||
@@ -451,7 +451,7 @@ LAB_00a806e0:
     iVar2 = (*(uint32_t *)((char *)this + 0xac));
     do {
       while( true ) {
-        stub_stub_func_0x00a78e24(((uintptr_t)this) + 0x29,*(uint32_t *)(iVar2 + 0xc));
+        stub_stub_func_0x00a78e24(((uintptr_t)this) + 0xa4,*(uint32_t *)(iVar2 + 0xc));
         iVar4 = *(int *)(iVar2 + 8);
         iVar5 = *(int *)(iVar2 + 0x10) + -0xc;
         if ((iVar5 == iVar3) ||
@@ -468,42 +468,42 @@ LAB_00a806e0:
 LAB_00a80744:
   iVar2 = (*(uint32_t *)((char *)this + 0x94));
   while (iVar2 != 0) {
-    stub_stub_func_0x00a78de4(((uintptr_t)this) + 0x23,*(uint32_t *)(iVar2 + 0xc));
+    stub_stub_func_0x00a78de4(((uintptr_t)this) + 0x8c,*(uint32_t *)(iVar2 + 0xc));
     iVar3 = *(int *)(iVar2 + 8);
     ::operator delete((void *)iVar2);
     iVar2 = iVar3;
   }
   iVar2 = (*(uint32_t *)((char *)this + 0x7c));
   while (iVar2 != 0) {
-    stub_stub_func_0x00a78de4(((uintptr_t)this) + 0x1d,*(uint32_t *)(iVar2 + 0xc));
+    stub_stub_func_0x00a78de4(((uintptr_t)this) + 0x74,*(uint32_t *)(iVar2 + 0xc));
     iVar3 = *(int *)(iVar2 + 8);
     ::operator delete((void *)iVar2);
     iVar2 = iVar3;
   }
   iVar2 = (*(uint32_t *)((char *)this + 0x64));
   while (iVar2 != 0) {
-    stub_stub_func_0x00a78e04(((uintptr_t)this) + 0x17,*(uint32_t *)(iVar2 + 0xc));
+    stub_stub_func_0x00a78e04(((uintptr_t)this) + 0x5c,*(uint32_t *)(iVar2 + 0xc));
     iVar3 = *(int *)(iVar2 + 8);
     ::operator delete((void *)iVar2);
     iVar2 = iVar3;
   }
   iVar2 = (*(uint32_t *)((char *)this + 0x44));
   while (iVar2 != 0) {
-    stub_stub_func_0x00a78e04(((uintptr_t)this) + 0xf,*(uint32_t *)(iVar2 + 0xc));
+    stub_stub_func_0x00a78e04(((uintptr_t)this) + 0x3c,*(uint32_t *)(iVar2 + 0xc));
     iVar3 = *(int *)(iVar2 + 8);
     ::operator delete((void *)iVar2);
     iVar2 = iVar3;
   }
   iVar2 = (*(uint32_t *)((char *)this + 0x2c));
   while (iVar2 != 0) {
-    stub_stub_func_0x00a78e04(((uintptr_t)this) + 9,*(uint32_t *)(iVar2 + 0xc));
+    stub_stub_func_0x00a78e04(((uintptr_t)this) + 0x24,*(uint32_t *)(iVar2 + 0xc));
     iVar3 = *(int *)(iVar2 + 8);
     ::operator delete((void *)iVar2);
     iVar2 = iVar3;
   }
   iVar2 = (*(uint32_t *)((char *)this + 0x14));
   while (iVar2 != 0) {
-    stub_stub_func_0x00a78de4(((uintptr_t)this) + 3,*(uint32_t *)(iVar2 + 0xc));
+    stub_stub_func_0x00a78de4(((uintptr_t)this) + 0xc,*(uint32_t *)(iVar2 + 0xc));
     iVar3 = *(int *)(iVar2 + 8);
     ::operator delete((void *)iVar2);
     iVar2 = iVar3;

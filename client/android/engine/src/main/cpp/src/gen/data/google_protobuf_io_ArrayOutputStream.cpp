@@ -14,8 +14,9 @@ google::protobuf::io::ArrayOutputStream::~ArrayOutputStream()
 {
 }
 
-void google::protobuf::io::ArrayOutputStream::Next(void**, int*)
+bool google::protobuf::io::ArrayOutputStream::Next(void**, int*)
 {
+  return false;
 }
 
 void google::protobuf::io::ArrayOutputStream::BackUp(int)

@@ -50,7 +50,7 @@ undefined4 BTNodeSingle::RemoveChild(BTNodeBase *p1)
 }
 
 // ---- RunActive @ 00fbb4b4  (_ZN12BTNodeSingle9RunActiveERK13BTNodeRunData)
-uint BTNodeSingle::RunActive(uintptr_t p1)
+uint BTNodeSingle::RunActive(BTNodeRunData const& p1)
 {
   BTNodeBase *child = g14Ptr<BTNodeBase *>(m_childSlot());
   if (child == 0)

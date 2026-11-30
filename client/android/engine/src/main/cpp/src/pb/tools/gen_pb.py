@@ -121,32 +121,45 @@ def size_value(m, expr):
 
 
 def read_stmt(m, target):
+    # 局部变量类型必须与 io::CodedInputStream 的形参类型逐字相同:
+    # ReadVarint64/ReadLittleEndian64 收 unsigned long long*, ReadVarint32/ReadLittleEndian32 收 unsigned int*.
+    # 用 ::pb::u64/::pb::u32 在 LP64 上会解析成 unsigned long/unsigned int, 与 unsigned long long* 不兼容.
     k = m["kind"]
     if k == "bool":
-        return "{ ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; %s = (v != 0); }" % target
+        return "{ unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; %s = (v != 0); }" % target
     if k == "int32":
-        return "{ ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; %s = (::int32_t)(::pb::u32)v; }" % target
+        return "{ unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; %s = (::int32_t)(::pb::u32)v; }" % target
     if k == "int64":
-        return "{ ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; %s = (::int64_t)v; }" % target
+        return "{ unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; %s = (::int64_t)v; }" % target
     if k == "uint32":
-        return "{ ::pb::u32 v = 0; if (!input->ReadVarint32(&v)) return false; %s = v; }" % target
+        return "{ unsigned int v = 0; if (!input->ReadVarint32(&v)) return false; %s = v; }" % target
     if k == "uint64":
-        return "{ ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; %s = v; }" % target
+        return "{ unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; %s = v; }" % target
     if k.startswith("enum:"):
-        return "{ ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; %s = (int)(::pb::u32)v; }" % target
+        return "{ unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; %s = (int)(::pb::u32)v; }" % target
     if k == "sint32":
-        return "{ ::pb::u32 v = 0; if (!input->ReadVarint32(&v)) return false; %s = ::pb::UnZigZag32(v); }" % target
+        return "{ unsigned int v = 0; if (!input->ReadVarint32(&v)) return false; %s = ::pb::UnZigZag32(v); }" % target
     if k == "sint64":
-        return "{ ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; %s = ::pb::UnZigZag64(v); }" % target
+        return "{ unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; %s = ::pb::UnZigZag64(v); }" % target
     if k in ("fixed32", "sfixed32"):
-        return "{ ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; %s = (%s)v; }" % (target, CTYPE[k])
+        return "{ unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; %s = (%s)v; }" % (target, CTYPE[k])
     if k == "float":
-        return "{ ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; %s = ::pb::BitsToFloat(v); }" % target
+        return "{ unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; %s = ::pb::BitsToFloat(v); }" % target
     if k in ("fixed64", "sfixed64"):
-        return "{ ::pb::u64 v = 0; if (!input->ReadLittleEndian64(&v)) return false; %s = (%s)v; }" % (target, CTYPE[k])
+        return "{ unsigned long long v = 0; if (!input->ReadLittleEndian64(&v)) return false; %s = (%s)v; }" % (target, CTYPE[k])
     if k == "double":
-        return "{ ::pb::u64 v = 0; if (!input->ReadLittleEndian64(&v)) return false; %s = ::pb::BitsToDouble(v); }" % target
+        return "{ unsigned long long v = 0; if (!input->ReadLittleEndian64(&v)) return false; %s = ::pb::BitsToDouble(v); }" % target
     raise SystemExit("bad read kind " + k)
+
+
+# 长度前缀片段的两种形态: 只读长度 (string/bytes) 与 读长度 + 进子区间 (子消息/packed).
+LEN_VARINT = [
+    "        ::uint32_t len_ = 0;",
+    "        if (!input->ReadVarint32(&len_)) return false;",
+]
+LEN_PUSH = LEN_VARINT + [
+    "        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);",
+]
 
 
 class Emitter(object):
@@ -591,30 +604,33 @@ class Emitter(object):
     def parse(self, full, info):
         pkg, cls = full.rsplit(".", 1)
         q = pkg.replace(".", "::") + "::" + cls
+        # 与 io::CodedInputStream 的公开接口对齐:
+        #   ReadTag() 返回 tag (0 表示本消息结束), 字段号 = tag >> 3, wire 类型 = tag & 7;
+        #   嵌套 { 子消息 / packed 定长 } 用 PushLimit/PopLimit 成对进入退出;
+        #   string/bytes 用 ReadString(目标, 长度), 长度先由 ReadVarint32 读出;
+        #   未知字段交给 pb::SkipUnknownField 消费并按 wire 规范追加.
         o = ["bool %s::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {" % q,
              "  for (;;) {",
-             "    if (input->BytesUntilLimit() == 0) return true;",
-             "    const ::uint8_t* tag_start = input->cursor();",
-             "    ::uint32_t field = 0; int wt = 0;",
-             "    if (!input->ReadTag(&field, &wt)) return false;",
+             "    const ::uint32_t tag = input->ReadTag();",
+             "    if (tag == 0) return true;",
+             "    const ::uint32_t field = tag >> 3;",
              "    switch (field) {"]
         for m in info["members"]:
             n, k, lab = m["name"], m["kind"], m["label"]
             o.append("      case %d: {" % m["no"])
             if lab == "repeated":
                 if is_msg(k):
-                    o.append("        int len = 0;")
-                    o.append("        if (!input->ReadLength(&len)) return false;")
+                    o.extend(LEN_PUSH)
                     o.append("        %s* sub = add_%s();" % (qc(k), n))
                     o.append("        if (!sub->MergePartialFromCodedStream(input)) return false;")
-                    o.append("        input->PopLimit(len);")
+                    o.append("        input->PopLimit(limit_);")
                 elif k in LENGTH:
+                    o.extend(LEN_VARINT)
                     o.append("        ::std::string* sv = add_%s();" % n)
-                    o.append("        if (!input->ReadBytes(sv)) return false;")
+                    o.append("        if (!input->ReadString(sv, (int)len_)) return false;")
                 else:
                     ct = ctype_of(k)
-                    o.append("        int len = 0;")
-                    o.append("        if (!input->ReadLength(&len)) return false;")
+                    o.extend(LEN_PUSH)
                     o.append("        while (input->BytesUntilLimit() > 0) {")
                     o.append("          %s tmp_ = 0;" % ct)
                     o.append("          " + read_stmt(m, "tmp_"))
@@ -622,17 +638,17 @@ class Emitter(object):
                     o.append("          ::pb::RepeatedSetSize(&%s_, idx + 1);" % n)
                     o.append("          set_%s(idx, tmp_);" % n)
                     o.append("        }")
-                    o.append("        input->PopLimit(len);")
+                    o.append("        input->PopLimit(limit_);")
                 o.append("        break;")
                 o.append("      }")
                 continue
             if k in LENGTH:
-                o.append("        if (!input->ReadBytes(mutable_%s())) return false;" % n)
+                o.extend(LEN_VARINT)
+                o.append("        if (!input->ReadString(mutable_%s(), (int)len_)) return false;" % n)
             elif is_msg(k):
-                o.append("        int len = 0;")
-                o.append("        if (!input->ReadLength(&len)) return false;")
+                o.extend(LEN_PUSH)
                 o.append("        if (!mutable_%s()->MergePartialFromCodedStream(input)) return false;" % n)
-                o.append("        input->PopLimit(len);")
+                o.append("        input->PopLimit(limit_);")
             else:
                 o.append("        " + read_stmt(m, n + "_"))
                 if lab == "optional":
@@ -640,9 +656,8 @@ class Emitter(object):
             o.append("        break;")
             o.append("      }")
         o.append("      default: {")
-        o.append("        if (!input->SkipField(wt)) return false;")
         o.append("        if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();")
-        o.append("        input->CaptureUnknown(_unknown_fields_, tag_start);")
+        o.append("        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;")
         o.append("        break;")
         o.append("      }")
         o.append("    }")
@@ -708,8 +723,10 @@ class Emitter(object):
         o.append("")
         o.append("bool %s::ParseFromArray(const void* data, int size) {" % q)
         o.append("  Clear();")
-        o.append("  ::google::protobuf::io::CodedInputStream in(data, size);")
+        o.append("  ::google::protobuf::io::CodedInputStream in(")
+        o.append("      static_cast<unsigned char const*>(data), size);")
         o.append("  if (!MergePartialFromCodedStream(&in)) return false;")
+        o.append("  if (!in.ConsumedEntireMessage()) return false;")
         o.append("  return IsInitialized();")
         o.append("}")
         o.append("")
@@ -719,7 +736,7 @@ class Emitter(object):
         ns = pkg.split(".")
         guard = "DREAM_MINI_PB_GEN_" + pkg.replace(".", "_").upper() + "_PB_H_"
         h = ["// 由 src/pb/tools/gen_pb.py 生成, 勿手改.",
-             "// 来源: client/android/game/src/main/proto/*.proto + 反编译产物的对象布局证据.",
+             "// 来源: client/android/game/src/main/proto/*.proto + 参考实现的对象布局证据.",
              "#ifndef " + guard,
              "#define " + guard,
              "",
@@ -763,6 +780,8 @@ class Emitter(object):
         c = ["// 由 src/pb/tools/gen_pb.py 生成, 勿手改.",
              "",
              '#include "pb/generated/%s_pb.h"' % pkg.replace(".", "_"),
+             "",
+             '#include "gen/data/google_protobuf_io_CodedInputStream.h"',
              "",
              "#include <stdlib.h>",
              "",

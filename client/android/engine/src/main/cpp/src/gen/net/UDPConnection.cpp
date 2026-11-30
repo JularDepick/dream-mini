@@ -2,8 +2,49 @@
 // class: UDPConnection
 #include "gen/net/UDPConnection.h"
 #include "gen/net/netrt.h"
+#include "gen/net/RakNet_BitStream.h"
+#include "gen/net/RakNet_Packet.h"
+#include "gen/net/RakNet_RakPeerInterface.h"
 #include "gen/net/RakNet_SystemAddress.h"
+#include "gen/net/UDPConnectionHandler.h"
+
+#include <cstdio>
+#include <ctime>
 #include "gen/net/RakNet_RakNetGUID.h"
+
+namespace {
+
+// 指针字段是 4 字节槽: 取槽值再还原成对象指针, 不做 int* 步进 (见 netrt.h 的槽位口径).
+template <class T>
+static inline T *__obj_at(void *base, size_t off)
+{
+  return reinterpret_cast<T *>(static_cast<uintptr_t>(__nf<uint32_t>(base, off)));
+}
+
+// m_handler: 0x9c 槽, 类型 UDPConnectionHandler (虚表 12 槽, 见 UDPConnectionHandler.h).
+static inline UDPConnectionHandler *handler_of(void *base)
+{
+  return __obj_at<UDPConnectionHandler>(base, 0x9c);
+}
+
+// m_peer: 0x90 槽, 类型 RakNet::RakPeerInterface (虚表 89 槽).
+static inline RakNet::RakPeerInterface *peer_of(void *base)
+{
+  return __obj_at<RakNet::RakPeerInterface>(base, 0x90);
+}
+
+// COW std::string 槽 (0xc): 槽值即 rep 数据指针, 长度在 p-0xc.
+static inline char const *cow_c_str(uint32_t slot)
+{
+  return reinterpret_cast<char const *>(static_cast<uintptr_t>(slot));
+}
+
+static inline int32_t cow_length(uint32_t slot)
+{
+  return *reinterpret_cast<int32_t const *>(static_cast<uintptr_t>(slot) - 0xc);
+}
+
+}  // namespace
 
 // ---- UDPConnection @ 008646e8
 UDPConnection::UDPConnection()
@@ -337,20 +378,11 @@ void UDPConnection::checkPing()
 // ---- checkTimeout @ 008643c8
 void UDPConnection::checkTimeout()
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  iVar2 = __nf<int32_t>(this, 0xc0);
-  if ((iVar2 == 0) || (iVar1 = __unres(0), iVar1 <= iVar2)) {
-  iVar2 = __nf<int32_t>(this, 0xc8);
-  }
-  else {
-  __unres(((uintptr_t)this));
-  iVar2 = __nf<int32_t>(this, 0xc8);
-  }
-  if ((iVar2 != 0) && (iVar1 = __unres(0), iVar2 < iVar1)) {
-  __unres(((uintptr_t)this),0xf);
-  }
-  return;
+  // 0x008643c8: 先看 f00c0 阶段超时 (超时即 doTimeout), 再看 f00c8 代理窗口超时 (超时转 connectToProxy(0xf)).
+  int32_t t = (int32_t)__nf<uint32_t>(this, 0xc0);
+  if (t != 0 && (int32_t)time(nullptr) > t) this->doTimeout();
+  int32_t w = (int32_t)__nf<uint32_t>(this, 0xc8);
+  if (w != 0 && (int32_t)time(nullptr) > w) this->connectToProxy(0xf);
 }
 
 // ---- connectToHost @ 008633f8
@@ -417,101 +449,102 @@ void UDPConnection::connectToPunch(int n1)
 }
 
 // ---- connectToServer @ 00863ff0
-void UDPConnection::connectToServer(int n1, RakNet::SystemAddress* p2)
+// ---- connectToServer @ 00863ff0
+// LogLocal("UDPConnection::connectToServer") -> m_peer 为空或 m_connPhase!=0 直接返回 ->
+// uin2raknetguid(uin, m_guid@0x38) -> p2 非空: connectToHost(p2->ToString(false,'|'),
+// p2->GetPort(), 0xf); 为空: connectToPunch(0xf).
+void UDPConnection::connectToServer(int n1, RakNet::SystemAddress *p2)
 {
-  uint32_t uVar1 = 0;
-  uint32_t uVar2 = 0;
-  __unres(__unres() + 0x863ffc);
-  if ((__nf<int32_t>(this, 0x90) != 0) && (__nf<int32_t>(this, 0x8) == 0)) {
-  __unres(n1,((uintptr_t)((uintptr_t)this) + 0x38));
-  if (p2 == 0) {
-  __unres(((uintptr_t)this),0xf);
+  LogLocal("UDPConnection::connectToServer");
+  if (peer_of(this) == 0) {
+    return;
   }
-  else {
-  uVar1 = __unres(p2,0,0x7c);
-  uVar2 = __unres(p2);
-  __unres(((uintptr_t)this),uVar1,uVar2,0xf);
+  if (__nf<int32_t>(this, 0x8) != 0) {
+    return;
   }
+  RakNet::RakNetGUID &guid =
+      *reinterpret_cast<RakNet::RakNetGUID *>(reinterpret_cast<char *>(this) + 0x38);
+  uin2raknetguid(n1, guid);
+  if (p2 != 0) {
+    char const *addr = p2->ToString(false, '|');
+    unsigned short port = p2->GetPort();
+    connectToHost(addr, port, 0xf);
+  } else {
+    connectToPunch(0xf);
   }
-  return;
 }
-
 // ---- connectionFailed @ 00863e9c
+// ---- connectionFailed @ 00863e9c
+// LogLocal("UDPConnection::connectionFailed: %d", reason) -> 3 个计时器清零 ->
+// m_connPhase==6 直接返回; 否则 m_handler 非空时按 f0005 (主机/客户端身份) 分派:
+// f0005==0 -> vt[3] onRnClientConnectFailed(reason); f0005!=0 -> vt[8] onRnHostConnectFailed();
+// 最后都落到 onFini().
 void UDPConnection::connectionFailed(int n1)
 {
-  uintptr_t x2 = 0;
-  uintptr_t x3 = 0;
-  uintptr_t piVar1 = 0;
-  __unres(__unres() + 0x863ea8);
+  LogLocal("UDPConnection::connectionFailed: %d", n1);
   __nf<uint32_t>(this, 0xc0) = 0;
   __nf<uint32_t>(this, 0xc4) = 0;
   __nf<uint32_t>(this, 0xc8) = 0;
-  if (__nf<int32_t>(this, 0x8) != 6) {
-  piVar1 = (uintptr_t)__nf<uint32_t>(this, 0x9c);
-  if (piVar1 != 0) {
-  if (__nf<int8_t>(this, 0x5) == '\0') {
-  __unres();
-  __unres(((uintptr_t)this));
-  return;
+  if (__nf<int32_t>(this, 0x8) == 6) {
+    return;
   }
-  __unres();
+  UDPConnectionHandler *h = handler_of(this);
+  if (h != 0) {
+    if (__flag(this, 0x5)) {
+      h->onRnHostConnectFailed();
+    } else {
+      h->onRnClientConnectFailed(n1);
+    }
   }
-  __unres(((uintptr_t)this));
-  }
-  return;
+  onFini();
 }
-
 // ---- connectionLost @ 00863534
 void UDPConnection::connectionLost(int n1)
 {
-  uintptr_t piVar1 = 0;
-  piVar1 = (uintptr_t)__nf<uint32_t>(this, 0x9c);
-  if (piVar1 != 0) {
-  if (__nf<int8_t>(this, 0x5) == '\0') {
-  __unres();
+  // 0x00863534: f009c 处理器为空则什么都不做; 客户端侧走虚表槽 5, 主机侧走槽 9.
+  // 两处虚调用都不传有效实参 (镜像里 r1 未设置).
+  UDPConnectionHandler *h = (UDPConnectionHandler *)(uintptr_t)__nf<uint32_t>(this, 0x9c);
+  if (h == 0) return;
+  if (__nf<uint8_t>(this, 5) == 0) {
+    h->onRnClientConnectionLost(0);
+    return;
   }
-  else {
-  __unres();
-  }
-  }
-  return;
+  h->onRnHostConnectionLost(0);
 }
 
 // ---- connectionSuccess @ 0086345c
+// ---- connectionSuccess @ 0086345c
+// 形参 guid 落栈后未被读 (r2/r3 只存不取); 体是 LogLocal + 3 个计时器清零 + m_handler 的
+// vt[2] (onRnClientConnectSuccess) 派发. 头部注释因此把 guid 标为未用.
 void UDPConnection::connectionSuccess(RakNet::RakNetGUID n1)
 {
-  uintptr_t UNRECOVERED_JUMPTABLE = 0;
-  __unres(__unres() + 0x86346c);
+  (void)n1;
+  LogLocal("UDPConnection::connectionSuccess");
   __nf<uint32_t>(this, 0xc0) = 0;
   __nf<uint32_t>(this, 0xc4) = 0;
   __nf<uint32_t>(this, 0xc8) = 0;
-  if ((uintptr_t)__nf<uint32_t>(this, 0x9c) != 0) {
-  __unres();
+  UDPConnectionHandler *h = handler_of(this);
+  if (h != 0) {
+    h->onRnClientConnectSuccess();
   }
-  // 未还原: /* WARNING: Could not recover jumptable at 0x00863490. Too many branches */
-  // 未还原: /* WARNING: Treating indirect jump as call */
-  // 未还原: (*UNRECOVERED_JUMPTABLE)();
-  return;
 }
-
 // ---- doTimeout @ 00864384
+// ---- doTimeout @ 00864384
+// LogLocal("m_connPhase %d time out", m_connPhase) -> 3 个计时器清零 ->
+// m_connPhase==4 走 onProxyFailed, !=1 走 connectionFailed(m_connPhase + 0x9088), ==1 直接返回.
 void UDPConnection::doTimeout()
 {
-  int32_t iVar1 = 0;
-  __unres(__unres() + 0x864390,__nf<uint32_t>(this, 0x8));
+  LogLocal("m_connPhase %d time out", __nf<uint32_t>(this, 0x8));
   __nf<uint32_t>(this, 0xc0) = 0;
   __nf<uint32_t>(this, 0xc4) = 0;
   __nf<uint32_t>(this, 0xc8) = 0;
-  iVar1 = __nf<int32_t>(this, 0x8);
-  if (iVar1 == 4) {
-  __unres(((uintptr_t)this));
+  int32_t phase = __nf<int32_t>(this, 0x8);
+  if (phase == 4) {
+    onProxyFailed();
+  } else if (phase != 1) {
+    connectionFailed(phase + 0x9088);
   }
-  else if (iVar1 != 1) {
-  __unres(((uintptr_t)this),iVar1 + __unres());
-  }
-  return;
 }
-
 // ---- getMaxMemberNum @ 00862fbc
 int UDPConnection::getMaxMemberNum()
 {
@@ -916,12 +949,11 @@ void UDPConnection::onFini()
 // ---- onHostAuthed @ 00863498
 void UDPConnection::onHostAuthed()
 {
-  uintptr_t x1 = 0;
-  if ((__nf<int32_t>(this, 0x9c) != 0) && (__nf<int8_t>(this, 0x5) == '\0')) {
-  __unres(((uintptr_t)this),x1,__nf<uint32_t>(this, 0x38), __nf<uint32_t>(this, 0x3c),__nf<uint32_t>(this, 0x40), __nf<uint32_t>(this, 0x44));
-  __unres(((uintptr_t)this),6,0x14);
-  }
-  return;
+  // 0x00863498: 已有处理器且为客户端侧时, 用 f0038 起的 guid 报连接成功, 再进阶段 6 (超时 0x14 秒).
+  if (__nf<uint32_t>(this, 0x9c) == 0) return;
+  if (__nf<uint8_t>(this, 5) != 0) return;
+  this->connectionSuccess(*(RakNet::RakNetGUID const *)(void *)((char *)this + 0x38));
+  this->setPhraseWithTimeout((ConnPhase)6, 0x14);
 }
 
 // ---- onHostReady @ 00862d0c
@@ -1001,12 +1033,7 @@ int UDPConnection::onInit(bool b1, int n2, int n3, char const* p4, bool b5)
 // ---- onNatpunchFailed @ 00864244
 void UDPConnection::onNatpunchFailed(RakNet::Packet* p1)
 {
-  uintptr_t x2 = 0;
-  uintptr_t x3 = 0;
-  if (__nf<int8_t>(this, 0x5) == '\0') {
-  __unres(((uintptr_t)this),0xf,x2,0,x3);
-  }
-  return;
+  if (__nf<uint8_t>(this, 5) == 0) this->connectToProxy(0xf);
 }
 
 // ---- onNatpunchSuccess @ 00863b6c
@@ -1038,50 +1065,47 @@ void UDPConnection::onNatpunchSuccess(RakNet::Packet* p1)
 // ---- onNewIncoming @ 00864db4
 void UDPConnection::onNewIncoming(RakNet::Packet* p1)
 {
-  uint32_t uVar1 = 0;
-  if (__nf<int8_t>(this, 0x5) != '\0') {
-  uVar1 = __unres(((uintptr_t)p1 + 6));
-  __unres(((uintptr_t)this),uVar1,((uint32_t)__unres()),__nf<uint32_t>(p1, 0x4),__nf<uint32_t>(p1, 0x8),__nf<uint32_t>(p1, 0xc),__nf<uint32_t>(p1, 0x10));
-  }
-  return;
+  // 0x00864db4: 仅主机侧处理; 对端 guid 取自 Packet+0x18, 地址按值取自 Packet 头部 0x14 字节.
+  if (__nf<uint8_t>(this, 5) == 0) return;
+  uint32_t n = RakNet::RakNetGUID::ToUint32(*(RakNet::RakNetGUID const *)(void *)((char *)p1 + 0x18));
+  this->addNewPartner((int)n, *(RakNet::SystemAddress *)(void *)p1);
 }
 
 // ---- onProcessMsg @ 00863cd4
-void UDPConnection::onProcessMsg(RakNet::Packet* p1)
+// ---- onProcessMsg @ 00863cd4
+// m_handler 为空或首字节 <= 0x85 直接返回; 否则用 BitStream(data,len,true) 跳过 1 字节,
+// 按网络序与否读 32 位 guid (非网络序时 ReverseBytes 到宿主序), 再按
+// m_handler 的 vt[10] onRnRecvPacket((long long)guid, data+9, len-9) 派发.
+void UDPConnection::onProcessMsg(RakNet::Packet *p1)
 {
-  int32_t iVar1 = 0;
-  uintptr_t pcVar2 = 0;
-  int32_t iStack_134 = 0;
-  uint8_t auStack_130[4];
-  uint8_t auStack_12c[32];
-if (0) {
-  __unres(((uintptr_t)auStack_12c),((uint32_t)__unres()),__nf<uint32_t>(p1, 0x28),1);
-  __unres(((uintptr_t)auStack_12c),1);
-  iVar1 = __unres();
-  if (iVar1 == 0) {
-  iVar1 = __unres(((uintptr_t)auStack_12c),((uintptr_t)auStack_130),0x20,1);
-  if (iVar1 != 0) {
-  __unres(((uintptr_t)auStack_130),&iStack_134,4);
+  UDPConnectionHandler *h = handler_of(this);
+  if (h == 0) {
+    return;
   }
+  unsigned char *data = p1->data;
+  if (data[0] <= 0x85) {
+    return;
   }
-  else {
-  __unres(((uintptr_t)auStack_12c),&iStack_134,0x20,1);
+  RakNet::BitStream bs(data, p1->length, true);
+  bs.IgnoreBytes(1);
+  uint32_t guid = 0;
+  if (bs.IsNetworkOrderInternal()) {
+    bs.ReadBits(reinterpret_cast<unsigned char *>(&guid), 0x20, true);
+  } else {
+    unsigned char tmp[4];
+    if (bs.ReadBits(tmp, 0x20, true)) {
+      RakNet::BitStream::ReverseBytes(tmp, reinterpret_cast<unsigned char *>(&guid), 4);
+    }
   }
-  pcVar2 = ((uint32_t)__unres());
-  // 未还原: (*pcVar2)(*(int **)(param_1 + 0x9c),pcVar2,iStack_134,iStack_134 >> 0x1f, *(int *)(param_2 + 0x30) + 9,*(int *)(param_2 + 0x28) + -9);
-  __unres(auStack_12c);
-  }
-  return;
+  h->onRnRecvPacket(static_cast<long long>(static_cast<int32_t>(guid)),
+                    reinterpret_cast<char const *>(data) + 9, p1->length - 9);
 }
-
 // ---- onProxyFailed @ 00862ce4
 void UDPConnection::onProxyFailed()
 {
-  int32_t iVar1 = 0;
+  // 0x00862ce4: f00c0 清 0, f00c8 = time(0) + 5 (代理失败重试窗口).
   __nf<uint32_t>(this, 0xc0) = 0;
-  iVar1 = __unres(0);
-  __nf<int32_t>(this, 0xc8) = iVar1 + 5;
-  return;
+  __nf<uint32_t>(this, 0xc8) = (uint32_t)time(nullptr) + 5;
 }
 
 // ---- onRequestAccepted @ 0086404c
@@ -1226,10 +1250,10 @@ void UDPConnection::openNatpunch()
 }
 
 // ---- raknetguid2uin @ 00863198
-void UDPConnection::raknetguid2uin(RakNet::RakNetGUID const& p1)
+int UDPConnection::raknetguid2uin(RakNet::RakNetGUID const& p1)
 {
-  __unres();
-  return;
+  // 0x00863198: 体只有一条 bl, 返回 RakNetGUID::ToUint32; 骨架头把返回类型误写成 void (符号表不带返回类型).
+  return (int)RakNet::RakNetGUID::ToUint32(p1);
 }
 
 // ---- send @ 00862db8
@@ -1445,20 +1469,20 @@ void UDPConnection::setPassword(char const* p1)
 // ---- setPhraseWithTimeout @ 008633e0
 void UDPConnection::setPhraseWithTimeout(ConnPhase n1, int n2)
 {
-  int32_t iVar1 = 0;
-// 编译降级: __nf<uint32_t>(this, 0x8) = (uint32_t)(uintptr_t)n1;
-  iVar1 = __unres(0);
-  __nf<int32_t>(this, 0xc0) = iVar1 + n2;
-  return;
+  // 0x008633e0: 记录连接阶段, 并把超时时刻设为 time(0) + n2.
+  __nf<uint32_t>(this, 8) = (uint32_t)n1;
+  __nf<uint32_t>(this, 0xc0) = (uint32_t)time(nullptr) + (uint32_t)n2;
 }
 
 // ---- setPingResponse @ 00862da4
-void UDPConnection::setPingResponse(char const* p1, int n2)
+// ---- setPingResponse @ 00862da4
+// m_peer 非空时按 vt[46] (SetOfflinePingResponse) 转发 (r0=peer, r1=p1, r2=n2 不变).
+void UDPConnection::setPingResponse(char const *p1, int n2)
 {
-  if ((uintptr_t)__nf<uint32_t>(this, 0x90) != 0) {
-  __unres();
+  RakNet::RakPeerInterface *peer = peer_of(this);
+  if (peer != 0) {
+    peer->SetOfflinePingResponse(p1, static_cast<unsigned int>(n2));
   }
-  return;
 }
 
 // ---- setProxyIPPort @ 00862d94
@@ -1570,68 +1594,12 @@ undefined4 UDPConnection::udpInit(int n1)
 }
 
 // ---- uin2raknetguid @ 00862fe0
-void UDPConnection::uin2raknetguid(int n1, RakNet::RakNetGUID& p2)
+// ---- uin2raknetguid @ 00862fe0
+// 静态成员: 体里不读 this, r0 直接当第一个实参 (snprintf 的 %d), r1 当 RakNetGUID 的 this.
+// 调用点 0x00864592 / 0x00864016 都传 r0=uin, r1=&guid, 不传 this, 与 static 一致.
+void UDPConnection::uin2raknetguid(int n1, RakNet::RakNetGUID &p2)
 {
-  uint8_t auStack_30[32];
-  __unres(((uintptr_t)auStack_30),0x20,__unres() + 0x862fee,((uintptr_t)this));
-  __unres(n1,auStack_30);
-  return;
+  char buf[0x20];
+  snprintf(buf, sizeof(buf), "%d", n1);
+  p2.FromString(buf);
 }
-
-static_assert(sizeof(UDPConnection_layout32) == 232, "sizeof mismatch for UDPConnection");
-static_assert(offsetof(UDPConnection_layout32, f0000_vfptr) == 0, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0004_u8) == 4, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0005_u8) == 5, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0006_u8) == 6, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0007_u8) == 7, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0008_u32) == 8, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f000c_u32) == 12, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0010_u32) == 16, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0014_u16) == 20, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0018_u32) == 24, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f001c_u16) == 28, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0020_u32) == 32, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0028_u32) == 40, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f002c_u32) == 44, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0030_u32) == 48, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0034_u32) == 52, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0038_u32) == 56, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f003c_u32) == 60, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0040_u32) == 64, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0044_u32) == 68, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0048_u32) == 72, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f004c_u32) == 76, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0050_u16) == 80, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0058_u32) == 88, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f005c_u32) == 92, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0060_u16) == 96, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0068_u32) == 104, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f006c_u32) == 108, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0070_u32) == 112, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0074_u32) == 116, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0078_u32) == 120, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f007c_u32) == 124, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0080_u32) == 128, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0084_u32) == 132, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0088_u32) == 136, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f008c_u32) == 140, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0090_ptr) == 144, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0094_ptr) == 148, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f0098_ptr) == 152, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f009c_ptr) == 156, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f00a0_ptr) == 160, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f00a4_ptr) == 164, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f00a8_u32) == 168, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f00ac_u32) == 172, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f00b0_u32) == 176, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f00b4_u32) == 180, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f00b8_u32) == 184, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f00bc_u32) == 188, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f00c0_u32) == 192, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f00c4_u32) == 196, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f00c8_u32) == 200, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f00d0_u32) == 208, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f00d4_u32) == 212, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f00d8_u32) == 216, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f00dc_u32) == 220, "offset mismatch");
-static_assert(offsetof(UDPConnection_layout32, f00e0_u32) == 224, "offset mismatch");

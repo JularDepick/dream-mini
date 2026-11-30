@@ -14,16 +14,18 @@ google::protobuf::io::ArrayInputStream::~ArrayInputStream()
 {
 }
 
-void google::protobuf::io::ArrayInputStream::Next(void const**, int*)
+bool google::protobuf::io::ArrayInputStream::Next(void const**, int*)
 {
+  return false;
 }
 
 void google::protobuf::io::ArrayInputStream::BackUp(int)
 {
 }
 
-void google::protobuf::io::ArrayInputStream::Skip(int)
+bool google::protobuf::io::ArrayInputStream::Skip(int)
 {
+  return false;
 }
 
 void google::protobuf::io::ArrayInputStream::ByteCount()

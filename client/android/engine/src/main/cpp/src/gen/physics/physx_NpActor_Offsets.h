@@ -7,17 +7,17 @@
 #include "gen/prelude.h"
 #include "gen/types.h"
 
-namespace physx {
-namespace NpActor {
+#include "gen/physics/physx_NpActor.h"
 
-class Offsets
+namespace physx {
+
+class NpActor::Offsets
 {
 public:
   Offsets();
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x90];
 };
-}
 
 }
 

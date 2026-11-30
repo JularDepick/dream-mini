@@ -17,26 +17,26 @@ public:
   BodyCore(physx::PxActorType::Enum, physx::PxTransform const&);
   ~BodyCore();
   // ---- non-virtual member functions ----
-  void addSpatialAcceleration(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData, physx::PxVec3 const*, physx::PxVec3 const*);  // 0x0128a2f4
-  void addSpatialVelocity(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData, physx::PxVec3 const*, physx::PxVec3 const*);  // 0x0128a47c
+  void addSpatialAcceleration(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData*, physx::PxVec3 const*, physx::PxVec3 const*);  // 0x0128a2f4
+  void addSpatialVelocity(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData*, physx::PxVec3 const*, physx::PxVec3 const*);  // 0x0128a47c
   void backup(physx::Sc::SimStateData&);  // 0x01289ae0
-  bool checkSimStateKinematicStatus(bool);  // 0x01289abc
+  bool checkSimStateKinematicStatus(bool) const;  // 0x01289abc
   void clearSpatialAcceleration(bool, bool);  // 0x01289338
   void clearSpatialVelocity(bool, bool);  // 0x012893a8
   void disableInternalCaching(bool);  // 0x01289ba4
-  undefined4 getAngularDamping();  // 0x01289620
-  bool getHasValidKinematicTarget();  // 0x01289db4
+  undefined4 getAngularDamping() const;  // 0x01289620
+  bool getHasValidKinematicTarget() const;  // 0x01289db4
   uint getInternalIslandNodeIndex();  // 0x01289854
-  int getInverseInertia();  // 0x012894b8
-  undefined4 getInverseMass();  // 0x01289418
-  undefined4 getKinematicTarget(physx::PxTransform&);  // 0x01289d48
-  undefined4 getLinearDamping();  // 0x01289580
-  undefined4 getMaxAngVelSq();  // 0x012896c0
-  undefined4 getMaxLinVelSq();  // 0x01289760
-  undefined4 getSim();  // 0x012890a0
+  int getInverseInertia() const;  // 0x012894b8
+  undefined4 getInverseMass() const;  // 0x01289418
+  undefined4 getKinematicTarget(physx::PxTransform&) const;  // 0x01289d48
+  undefined4 getLinearDamping() const;  // 0x01289580
+  undefined4 getMaxAngVelSq() const;  // 0x012896c0
+  undefined4 getMaxLinVelSq() const;  // 0x01289760
+  undefined4 getSim() const;  // 0x012890a0
   void invalidateKinematicTarget();  // 0x01289de4
-  ushort isFrozen();  // 0x01289d18
-  bool isSleeping();  // 0x012899b0
+  ushort isFrozen() const;  // 0x01289d18
+  bool isSleeping() const;  // 0x012899b0
   void onOriginShift(physx::PxVec3 const&);  // 0x01289c1c
   void putToSleep();  // 0x012899dc
   void restore();  // 0x01289b54
@@ -45,12 +45,12 @@ public:
   void setAngularVelocity(physx::PxVec3 const&);  // 0x0128919c
   void setBody2Actor(physx::PxTransform const&);  // 0x01289204
   void setBody2World(physx::PxTransform const&);  // 0x012890a8
-  void setFlags(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData, _cg_tmpl_physx_PxFlags_physx_PxRigidBodyFlag_Enum_unsigned_char);  // 0x0128a558
+  void setFlags(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData*, _cg_tmpl_physx_PxFlags_physx_PxRigidBodyFlag_Enum_unsigned_char);  // 0x0128a558
   void setFreezeThreshold(float);  // 0x0128995c
   void setInverseInertia(physx::PxVec3 const&);  // 0x012894e0
   void setInverseMass(float);  // 0x01289440
   void setKinematicLink(bool);  // 0x01289df4
-  void setKinematicTarget(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData, physx::PxTransform const&, float);  // 0x0128a758
+  void setKinematicTarget(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData*, physx::PxTransform const&, float);  // 0x0128a758
   void setLinearDamping(float);  // 0x012895a8
   void setLinearVelocity(physx::PxVec3 const&);  // 0x01289134
   void setMaxAngVelSq(float);  // 0x012896e8
@@ -58,10 +58,10 @@ public:
   void setMaxLinVelSq(float);  // 0x01289788
   void setSleepThreshold(float);  // 0x01289908
   void setSolverIterationCounts(unsigned short);  // 0x01289d2c
-  void setSpatialAcceleration(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData, physx::PxVec3 const*, physx::PxVec3 const*);  // 0x0128a3d0
+  void setSpatialAcceleration(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData*, physx::PxVec3 const*, physx::PxVec3 const*);  // 0x0128a3d0
   void setWakeCounter(float, bool);  // 0x01289870
-  void setupSimStateData(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData, bool, bool);  // 0x0128a104
-  void tearDownSimStateData(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData, bool);  // 0x01289bc4
+  void setupSimStateData(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData*, bool, bool);  // 0x0128a104
+  void tearDownSimStateData(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData*, bool);  // 0x01289bc4
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0xc0];
 };

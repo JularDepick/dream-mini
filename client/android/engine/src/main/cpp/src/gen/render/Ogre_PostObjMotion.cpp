@@ -2,6 +2,9 @@
 // class: Ogre::PostObjMotion
 #include "gen/render/Ogre_PostObjMotion.h"
 
+#include "gen/render/Ogre_MotionObjLife.h"
+#include "gen/render/render_ptr_slot.h"
+
 Ogre::PostObjMotion::PostObjMotion()
 {
 }
@@ -10,44 +13,44 @@ Ogre::PostObjMotion::~PostObjMotion()
 {
 }
 
-void Ogre::PostObjMotion::InitObject(_cg_ns_Ogre_Entity*)
+void Ogre::PostObjMotion::InitObject(Ogre::Entity*)
 {
 }
 
-void Ogre::PostObjMotion::StartObject(_cg_ns_Ogre_Entity*)
+void Ogre::PostObjMotion::StartObject(Ogre::Entity*)
 {
 }
 
-void Ogre::PostObjMotion::EndObject(_cg_ns_Ogre_Entity*)
+void Ogre::PostObjMotion::EndObject(Ogre::Entity*)
 {
 }
 
-void Ogre::PostObjMotion::StopObject(_cg_ns_Ogre_Entity*)
+void Ogre::PostObjMotion::StopObject(Ogre::Entity*)
 {
 }
 
-void Ogre::PostObjMotion::DelayStopObject(_cg_ns_Ogre_Entity*, float)
+void Ogre::PostObjMotion::DelayStopObject(Ogre::Entity*, float)
 {
 }
 
-void Ogre::PostObjMotion::UpdateData(float, _cg_ns_Ogre_Entity*)
+void Ogre::PostObjMotion::UpdateData(float, Ogre::Entity*)
 {
 }
 
-void Ogre::PostObjMotion::OnPause(bool, float, _cg_ns_Ogre_Entity*)
+void Ogre::PostObjMotion::OnPause(bool, float, Ogre::Entity*)
 {
 }
 
-undefined4 Ogre::PostObjMotion::GetParent()
+Ogre::ObjectMotion* Ogre::PostObjMotion::GetParent()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void Ogre::PostObjMotion::SetParent(Ogre::ObjectMotion*)
 {
 }
 
-void Ogre::PostObjMotion::OnRestartObject(_cg_ns_Ogre_Entity*, float)
+void Ogre::PostObjMotion::OnRestartObject(Ogre::Entity*, float)
 {
 }
 
@@ -59,25 +62,25 @@ void Ogre::PostObjMotion::SetLodLevel(int)
 {
 }
 
-void Ogre::PostObjMotion::OnChildStart(Ogre::ObjectMotion*, _cg_ns_Ogre_Entity*)
+void Ogre::PostObjMotion::OnChildStart(Ogre::ObjectMotion*, Ogre::Entity*)
 {
 }
 
-void Ogre::PostObjMotion::OnChildEnd(Ogre::ObjectMotion*, _cg_ns_Ogre_Entity*)
+void Ogre::PostObjMotion::OnChildEnd(Ogre::ObjectMotion*, Ogre::Entity*)
 {
 }
 
-void Ogre::PostObjMotion::OnChildStop(Ogre::ObjectMotion*, _cg_ns_Ogre_Entity*)
+void Ogre::PostObjMotion::OnChildStop(Ogre::ObjectMotion*, Ogre::Entity*)
 {
 }
 
-void Ogre::PostObjMotion::OnChildUpdate(Ogre::ObjectMotion*, float, _cg_ns_Ogre_Entity*)
+void Ogre::PostObjMotion::OnChildUpdate(Ogre::ObjectMotion*, float, Ogre::Entity*)
 {
 }
 
-undefined4 Ogre::PostObjMotion::GetLifeCtrl()
+Ogre::MotionObjLife* Ogre::PostObjMotion::GetLifeCtrl()
 {
-  return (undefined4)0;
+  return Ogre::RenderSlot::Ptr<Ogre::MotionObjLife>(this, 0x08, mLifeCtrlSlot);
 }
 
 undefined4 Ogre::PostObjMotion::GetState()

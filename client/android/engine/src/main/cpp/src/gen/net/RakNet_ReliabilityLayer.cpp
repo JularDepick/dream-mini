@@ -2,6 +2,16 @@
 // class: RakNet::ReliabilityLayer
 #include "gen/net/RakNet_ReliabilityLayer.h"
 #include "gen/net/netrt.h"
+#include "gen/net/RakNet.h"
+#include "gen/net/RakNet_BPSTracker.h"
+#include "gen/net/RakNet_CCRakNetSlidingWindow.h"
+
+#include <cstring>
+
+// 原库把源文件路径常量放在字面池里 (0x01025d.. 池位 -> 0x1a8b9bc), 供协议层的
+// 断言/池化调用记录出处. 重建侧同形保留, 只做记录不参与判定.
+static const char *const kSourceFile =
+    "F:/trunk/env2/client/miniModule/RakNet/Source/ReliabilityLayer.cpp";
 
 // ---- ReliabilityLayer @ 010266e4
 RakNet::ReliabilityLayer::ReliabilityLayer()
@@ -204,21 +214,14 @@ RakNet::ReliabilityLayer::~ReliabilityLayer()
 // ---- AckTimeout @ 010253e8
 byte RakNet::ReliabilityLayer::AckTimeout(unsigned long long n1)
 {
-  uintptr_t x2 = 0;
-  uintptr_t x3 = 0;
-  uint8_t bVar1 = 0;
-  uint32_t uVar2 = 0;
-  uVar2 = __nf<uint32_t>(this, 0x870);
-  if ((-(uint)(uVar2 < x2) == x3) && (uVar2 - x2 <= __unres())) {
-  bVar1 = 0;
-  }
-  else {
-  bVar1 = 1;
-  if (x3 == x2 < uVar2) {
-  bVar1 = -(__nf<uint32_t>(this, 0x8c0) < x2 - uVar2) & 1;
-  }
-  }
-  return bVar1;
+  // 0x010253e8: f0870 与 n1 做 64 位差; 高半为 0 且低半 <= 10000 时不算超时.
+  // 10000 取自字面池 0x01025428 (0x2710). 否则 n1 - f0870 高半非 0 直接真, 高半 0 时比 f08c0 与低半.
+  uint32_t u = __nf<uint32_t>(this, 0x870);
+  uint64_t d = (uint64_t)u - n1;
+  if ((uint32_t)(d >> 32) == 0 && (uint32_t)d <= 0x2710) return 0;
+  uint64_t e = n1 - (uint64_t)u;
+  if ((uint32_t)(e >> 32) != 0) return 1;
+  return (uint8_t)(__nf<uint32_t>(this, 0x8c0) >= (uint32_t)e);
 }
 
 // ---- AddFirstToDatagramHistory @ 01027c04
@@ -302,48 +305,43 @@ void RakNet::ReliabilityLayer::AddSubsequentToDatagramHistory(_cg_ns_RakNet_Reli
 // ---- AddToListTail @ 01025570
 void RakNet::ReliabilityLayer::AddToListTail(RakNet::InternalPacket* p1, bool b2)
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  if (b2 != 0) {
-  __nf<uint32_t>(this, 0xef0) = (__nf<int32_t>(p1, 0x40) + __nf<int32_t>(p1, 0x18) + 7U >> 3) + __nf<int32_t>(this, 0xef0) ;
+  // 0x01025570: b2 为真时先把该包的字数累加进 f0ef0 (字节数向下取整), 再挂到表尾.
+  if (b2) {
+    __nf<uint32_t>(this, 0xef0) += (__nf<uint32_t>(p1, 0x40) + __nf<uint32_t>(p1, 0x18) + 7) >> 3;
   }
-  iVar1 = __unres();
-  if (((uint32_t)__unres()) == 0) {
-// 编译降级: __nf<int32_t>(p1, 0x60) = p1;
-// 编译降级: __nf<int32_t>(p1, 0x5c) = p1;
-  // 未还原: *(int *)(param_1 + iVar1) = param_2;
+  uint32_t self = (uint32_t)(uintptr_t)p1;
+  if (__nf<uint32_t>(this, 0x868) == 0) {
+    __nf<uint32_t>(p1, 0x60) = self;
+    __nf<uint32_t>(p1, 0x5c) = self;
+    __nf<uint32_t>(this, 0x868) = self;
+    return;
   }
-  else {
-  __nf<int32_t>(p1, 0x60) = ((uint32_t)__unres());
-  iVar2 = ((uint32_t)__unres());
-  __nf<int32_t>(p1, 0x5c) = iVar2;
-  // 未还原: *(int *)(iVar2 + 0x60) = param_2;
-  // 未还原: *(int *)(*(int *)(param_1 + iVar1) + 0x5c) = param_2;
-  }
-  return;
+  RakNet::InternalPacket *head = (RakNet::InternalPacket *)(uintptr_t)__nf<uint32_t>(this, 0x868);
+  RakNet::InternalPacket *headPrev = (RakNet::InternalPacket *)(uintptr_t)__nf<uint32_t>(head, 0x5c);
+  __nf<uint32_t>(p1, 0x60) = __nf<uint32_t>(this, 0x868);
+  __nf<uint32_t>(p1, 0x5c) = (uint32_t)(uintptr_t)headPrev;
+  __nf<uint32_t>(headPrev, 0x60) = self;
+  __nf<uint32_t>(head, 0x5c) = self;
 }
 
 // ---- AddToUnreliableLinkedList @ 01025750
 void RakNet::ReliabilityLayer::AddToUnreliableLinkedList(RakNet::InternalPacket* p1)
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  iVar1 = __unres();
-  if ((__nf<uint32_t>(p1, 0x1c) == 5) || (__nf<uint32_t>(p1, 0x1c) < 2)) {
-  if (((uint32_t)__unres()) == 0) {
-// 编译降级: __nf<int32_t>(p1, 0x68) = p1;
-// 编译降级: __nf<int32_t>(p1, 0x64) = p1;
-  // 未还原: *(int *)(param_1 + iVar1) = param_2;
+  // 0x01025750: 只挂可靠性 0/1/5 的包; f086c 为表头, 节点 +0x64 前驱 / +0x68 后继.
+  if (__nf<uint32_t>(p1, 0x1c) != 5 && __nf<uint32_t>(p1, 0x1c) >= 2) return;
+  uint32_t self = (uint32_t)(uintptr_t)p1;
+  if (__nf<uint32_t>(this, 0x86c) == 0) {
+    __nf<uint32_t>(p1, 0x68) = self;
+    __nf<uint32_t>(p1, 0x64) = self;
+    __nf<uint32_t>(this, 0x86c) = self;
+    return;
   }
-  else {
-  __nf<int32_t>(p1, 0x68) = ((uint32_t)__unres());
-  iVar2 = ((uint32_t)__unres());
-  __nf<int32_t>(p1, 0x64) = iVar2;
-  // 未还原: *(int *)(iVar2 + 0x68) = param_2;
-  // 未还原: *(int *)(*(int *)(param_1 + iVar1) + 100) = param_2;
-  }
-  }
-  return;
+  RakNet::InternalPacket *head = (RakNet::InternalPacket *)(uintptr_t)__nf<uint32_t>(this, 0x86c);
+  RakNet::InternalPacket *headPrev = (RakNet::InternalPacket *)(uintptr_t)__nf<uint32_t>(head, 0x64);
+  __nf<uint32_t>(p1, 0x68) = __nf<uint32_t>(this, 0x86c);
+  __nf<uint32_t>(p1, 0x64) = (uint32_t)(uintptr_t)headPrev;
+  __nf<uint32_t>(headPrev, 0x68) = self;
+  __nf<uint32_t>(head, 0x64) = self;
 }
 
 // ---- AllocInternalPacketData @ 01025978
@@ -423,7 +421,8 @@ void RakNet::ReliabilityLayer::ApplyNetworkSimulator(double f1, unsigned int n2,
 // ---- AreAcksWaiting @ 01024fa8
 bool RakNet::ReliabilityLayer::AreAcksWaiting()
 {
-  return ((uint32_t)__unres()) != 0;
+  // 0x01024fa8: 字面池 0x01024fb4 = 0xf64, 单字段判非零.
+  return __nf<uint32_t>(this, 0xf64) != 0;
 }
 
 // ---- BuildPacketFromSplitPacketList @ 0102727c
@@ -540,19 +539,16 @@ void RakNet::ReliabilityLayer::BuildPacketFromSplitPacketList(unsigned short n1,
 }
 
 // ---- CheckSHA1 @ 010251f4
-void RakNet::ReliabilityLayer::CheckSHA1(char* p1, unsigned char* p2, unsigned int n3)
+bool RakNet::ReliabilityLayer::CheckSHA1(char* p1, unsigned char* p2, unsigned int n3)
 {
-  int32_t iVar1 = 0;
-  int8_t acStack_24[20];
-  __unres(((uintptr_t)this),p2,n3,acStack_24);
-  iVar1 = 0;
-  do {
-  if (((uint32_t)__unres()) != acStack_24[iVar1]) {
-  return;
+  // 0x010251f4: 原库返回 r0 为 0/1 (符号表不带返回类型, 骨架头误写成 void).
+  // 先算 20 字节摘要, 再与 p1 逐字节比; 全等返回 1.
+  char buf[20];
+  this->GetSHA1(p2, n3, buf);
+  for (int32_t i = 0; i < 0x14; ++i) {
+    if (p1[i] != buf[i]) return false;
   }
-  iVar1 = iVar1 + 1;
-  } while (iVar1 != 0x14);
-  return;
+  return true;
 }
 
 // ---- ClearPacketsAndDatagrams @ 01025b30
@@ -798,8 +794,8 @@ if (0) {
 // ---- FreeMemory @ 010266a8
 void RakNet::ReliabilityLayer::FreeMemory(bool b1)
 {
-  __unres();
-  return;
+  // 0x010266a8: 形参未用, 体只转发 FreeThreadSafeMemory.
+  this->FreeThreadSafeMemory();
 }
 
 // ---- FreeThreadSafeMemory @ 01026220
@@ -1043,29 +1039,27 @@ void RakNet::ReliabilityLayer::FreeThreadSafeMemory()
 // ---- GetMaxDatagramSizeExcludingMessageHeaderBits @ 01025bcc
 int RakNet::ReliabilityLayer::GetMaxDatagramSizeExcludingMessageHeaderBits()
 {
-  int32_t iVar1 = 0;
-  iVar1 = __unres();
+  int32_t iVar1 = this->GetMaxDatagramSizeExcludingMessageHeaderBytes();
   return iVar1 << 3;
 }
 
 // ---- GetMaxDatagramSizeExcludingMessageHeaderBytes @ 01025bb8
 int RakNet::ReliabilityLayer::GetMaxDatagramSizeExcludingMessageHeaderBytes()
 {
-  int32_t iVar1 = 0;
-  iVar1 = __unres(((uintptr_t)((uintptr_t)this) + 3744));
-  return iVar1 + -9;
+  // 0x01025bb8: 0xea0 是内嵌的 CCRakNetSlidingWindow, 取 MTU 后减 9 字节数据报头.
+  RakNet::CCRakNetSlidingWindow *sw = (RakNet::CCRakNetSlidingWindow *)(void *)((char *)this + 0xea0);
+  return (int)sw->GetMTU() - 9;
 }
 
 // ---- GetMaxMessageHeaderLengthBits @ 01025038
 void RakNet::ReliabilityLayer::GetMaxMessageHeaderLengthBits()
 {
-  uint8_t auStack_f8[20];
-  uint32_t uStack_e4 = 0;
-  uint32_t uStack_dc = 0;
-  uStack_dc = 4;
-  uStack_e4 = 1;
-  __unres(((uintptr_t)this),auStack_f8);
-  return;
+  // 0x01025038: 栈上摆一个不完整的 InternalPacket 假对象, 只写 +0x14=1 与 +0x1c=4,
+  // 其余字节是栈残值; GetMessageHeaderLengthBits 只读这两个偏移.
+  unsigned char pkt[0x20];
+  __nf<uint32_t>(pkt, 0x14) = 1;
+  __nf<uint32_t>(pkt, 0x1c) = 4;
+  this->GetMessageHeaderLengthBits((RakNet::InternalPacket const *)(void *)pkt);
 }
 
 // ---- GetMessageHeaderLengthBits @ 01024fec
@@ -1275,7 +1269,7 @@ if (0) {
 // ---- GetTimeBetweenPackets @ 0102543c
 undefined8 RakNet::ReliabilityLayer::GetTimeBetweenPackets()
 {
-  return ((uint32_t)__unres());
+  return __nf<uint64_t>(this, 0xe48);
 }
 
 // ---- GetTimeoutTime @ 01024f84
@@ -2388,119 +2382,78 @@ if (0) {
 // ---- InitHeapWeights @ 01025bd8
 void RakNet::ReliabilityLayer::InitHeapWeights()
 {
-  uintptr_t puVar1 = 0;
-  puVar1 = (uintptr_t)(((uintptr_t)this) + __unres());
-  // 未还原: *puVar1 = 0;
-  // 未还原: puVar1[1] = 0;
+  // 0x01025bd8: 两组堆权重初值 (0,3,0) 与 (10,0x1b,0), 各占 0x10 字节.
+  __nf<uint64_t>(this, 0x888) = 0;
   __nf<uint32_t>(this, 0x890) = 3;
   __nf<uint32_t>(this, 0x894) = 0;
-  puVar1 = (uintptr_t)(((uintptr_t)this) + __unres());
-  // 未还原: *puVar1 = 10;
-  // 未还原: puVar1[1] = 0;
+  __nf<uint64_t>(this, 0x898) = 10;
   __nf<uint32_t>(this, 0x8a0) = 0x1b;
   __nf<uint32_t>(this, 0x8a4) = 0;
-  return;
 }
 
 // ---- InitializeVariables @ 01025c20
 void RakNet::ReliabilityLayer::InitializeVariables()
 {
-  uint32_t uVar1 = 0;
-  int32_t iVar2 = 0;
-  uint32_t uVar3 = 0;
-  uintptr_t puVar4 = 0;
-  uintptr_t puVar5 = 0;
-  uintptr_t puVar6 = 0;
-  uint64_t uVar7 = 0;
-  __unres(((uintptr_t)this) + __unres(),0,0x80);
-  __unres(((uintptr_t)this) + __unres(),0,0x80);
-  __unres(((uintptr_t)this) + __unres(),0,0x80);
-  __unres(((uintptr_t)this) + __unres(),0,0x80);
-  __unres(((uintptr_t)this) + __unres(),0,0xe0);
-  __unres(((uintptr_t)this) + __unres(),0,0x80);
-  uVar7 = __unres();
-  // 未还原: *(undefined8 *)(param_1 + iRam01025e00) = uVar7;
-  // 未还原: *(undefined2 *)(param_1 + iRam01025e04) = 0;
+  // 0x01025c20: 6 段定长清零 + 时基/计数器/阈值复位, 最后把 7 个 BPSTracker (0x20 字节一个) 逐个 Reset.
+  // 0x55730 = 350000 (初始平滑 RTT 上限), 0x1ce = 462 行号, 文件串取自字面池 0x01025d.. 指向的 0x1a8b9bc.
+  memset((char *)this + 0x9a8, 0, 0x80);
+  memset((char *)this + 0xa28, 0, 0x80);
+  memset((char *)this + 0xaa8, 0, 0x80);
+  memset((char *)this + 0xb28, 0, 0x80);
+  memset((char *)this + 0x8c8, 0, 0xe0);
+  memset((char *)this + 0xda8, 0, 0x80);
+  __nf<uint64_t>(this, 0x938) = RakNet::GetTimeUS();
+  __nf<uint16_t>(this, 0x8be) = 0;
   __nf<uint32_t>(this, 0xe90) = 0;
   __nf<uint32_t>(this, 0xe94) = 0;
   __nf<uint32_t>(this, 0xe80) = 0;
   __nf<uint32_t>(this, 0xe84) = 0;
-  // 未还原: *(undefined4 *)(param_1 + iRam01025e08) = 0;
-  // 未还原: *(undefined4 *)(param_1 + iRam01025e0c) = 0;
-  puVar4 = (uintptr_t)(((uintptr_t)this) + __unres());
-  // 未还原: *puVar4 = 0;
-  // 未还原: puVar4[1] = 0;
-  // 未还原: *(undefined4 *)(param_1 + iRam01025e14) = 0;
-  uVar7 = __unres();
-  __nf<uint64_t>(this, 0xe40) = uVar7;
-  // 未还原: *(undefined1 *)(param_1 + iRam01025e18) = 0;
-  puVar4 = (uintptr_t)(((uintptr_t)this) + __unres());
-  // 未还原: *puVar4 = 0;
-  // 未还原: puVar4[1] = 0;
-  iVar2 = __unres();
+  __nf<uint32_t>(this, 0x8b4) = 0;
+  __nf<uint32_t>(this, 0x8b8) = 0;
+  __nf<uint64_t>(this, 0xf48) = 0;
+  __nf<uint32_t>(this, 0x86c) = 0;
+  __nf<uint64_t>(this, 0xe40) = RakNet::GetTimeUS();
+  __nf<uint8_t>(this, 0xe78) = 0;
+  __nf<uint64_t>(this, 0xe68) = 0;
   __nf<uint32_t>(this, 0x18) = 0;
   __nf<uint32_t>(this, 0x1c) = 0;
-  puVar6 = (uintptr_t)(iVar2 + ((uintptr_t)this));
-  // 未还原: *puVar6 = 0;
-  // 未还原: puVar6[1] = 0;
-  // 未还原: *(undefined4 *)(param_1 + iRam01025e24) = 0xf;
+  __nf<uint64_t>(this, 0x1070) = 0;
+  __nf<uint32_t>(this, 0xf5c) = 0xf;
   __nf<uint32_t>(this, 0xe70) = 0;
   __nf<uint32_t>(this, 0xe74) = 0;
-  // 未还原: *(undefined1 *)(param_1 + iRam01025e28) = 0;
-  // 未还原: *(undefined1 *)(param_1 + iRam01025e2c) = 0;
+  __nf<uint8_t>(this, 0x8bd) = 0;
+  __nf<uint8_t>(this, 0x8bc) = 0;
   __nf<uint32_t>(this, 0xf40) = 0;
   __nf<uint32_t>(this, 0xf44) = 0;
-  uVar3 = __unres();
-  __nf<uint32_t>(this, 0x870) = uVar3;
-  uVar1 = __unres();
-  uVar3 = __unres();
+  __nf<uint32_t>(this, 0x870) = RakNet::GetTimeMS();
   __nf<uint32_t>(this, 0x990) = 0;
-  puVar4 = (uintptr_t)(((uintptr_t)this) + __unres());
-  // 未还原: *puVar4 = 0;
-  // 未还原: puVar4[1] = 0;
-  // 未还原: *(undefined4 *)(param_1 + iRam01025e34) = 0;
-  // 未还原: *(undefined1 *)(param_1 + iRam01025e38) = 1;
-  // 未还原: *(undefined4 *)(param_1 + iRam01025e3c) = 0;
-  puVar4 = (uintptr_t)(((uintptr_t)this) + __unres());
-  // 未还原: *puVar4 = uVar3;
-  // 未还原: puVar4[1] = uVar1;
+  __nf<uint64_t>(this, 0x998) = 0;
+  __nf<uint32_t>(this, 0xe38) = 0;
+  __nf<uint8_t>(this, 0xe3c) = 1;
+  __nf<uint32_t>(this, 0xe88) = 0;
+  __nf<uint64_t>(this, 0xe48) = 0x55730;
   __nf<uint8_t>(this, 0xe60) = 0;
-  puVar4 = (uintptr_t)(((uintptr_t)this) + __unres());
-  // 未还原: *puVar4 = 0;
-  // 未还原: puVar4[1] = 0;
-  uVar1 = __unres();
-  uVar3 = __unres();
+  __nf<uint64_t>(this, 0xe58) = 0;
   __nf<uint32_t>(this, 0xe50) = __nf<uint32_t>(this, 0xe40);
   __nf<uint32_t>(this, 0xe54) = __nf<uint32_t>(this, 0xe44);
   __nf<uint32_t>(this, 0xef0) = 0;
-  // 未还原: *(undefined4 *)(param_1 + iRam01025e48) = 0;
-  puVar4 = (uintptr_t)(((uintptr_t)this) + __unres());
-  // 未还原: *puVar4 = uVar3;
-  // 未还原: puVar4[1] = uVar1;
+  __nf<uint32_t>(this, 0x868) = 0;
+  __nf<uint64_t>(this, 0xf38) = 0;
   __nf<uint32_t>(this, 0x50) = 0;
-  __unres(((uintptr_t)this));
+  this->InitHeapWeights();
   __nf<uint32_t>(this, 0x960) = 0;
-  __nf<uint32_t>(this, 0x970) = uVar3;
-  __nf<uint32_t>(this, 0x974) = uVar1;
-  // 未还原: *(undefined4 *)(param_1 + iRam01025e50) = 0;
-  puVar4 = (uintptr_t)(((uintptr_t)this) + __unres());
-  // 未还原: *puVar4 = uVar3;
-  // 未还原: puVar4[1] = uVar1;
-  // 未还原: *(undefined4 *)(param_1 + iRam01025e58) = 0;
-  __nf<uint32_t>(this, 0x980) = uVar3;
-  __nf<uint32_t>(this, 0x984) = uVar1;
-  // 未还原: *(undefined4 *)(param_1 + iRam01025e5c) = 0;
-  iVar2 = __unres();
-  puVar4 = (uintptr_t)(((uintptr_t)this) + __unres());
-  // 未还原: *puVar4 = uVar3;
-  // 未还原: puVar4[1] = uVar1;
-  puVar4 = (uintptr_t)(((uintptr_t)((uintptr_t)this) + 3984));
-  do {
-  puVar5 = puVar4 + 8;
-  __unres(puVar4,iVar2 + 0x1025dbc,0x1ce);
-  puVar4 = puVar5;
-  } while (puVar6 != puVar5);
-  return;
+  __nf<uint32_t>(this, 0x970) = 0;
+  __nf<uint32_t>(this, 0x974) = 0;
+  __nf<uint32_t>(this, 0x964) = 0;
+  __nf<uint64_t>(this, 0x978) = 0;
+  __nf<uint32_t>(this, 0x968) = 0;
+  __nf<uint32_t>(this, 0x980) = 0;
+  __nf<uint32_t>(this, 0x984) = 0;
+  __nf<uint32_t>(this, 0x96c) = 0;
+  __nf<uint64_t>(this, 0x988) = 0;
+  for (uint32_t off = 0xf90; off != 0x1070; off += 0x20) {
+    RakNet::BPSTracker::Reset((char *)this + off, kSourceFile, 0x1ce);
+  }
 }
 
 // ---- InsertIntoSplitPacketList @ 010277ec
@@ -2705,47 +2658,40 @@ void RakNet::ReliabilityLayer::InsertIntoSplitPacketList(RakNet::InternalPacket*
 // ---- InsertPacketIntoResendList @ 010255b8
 void RakNet::ReliabilityLayer::InsertPacketIntoResendList(RakNet::InternalPacket* p1, unsigned long long n2, bool b3, bool b4)
 {
-  uintptr_t x5 = 0;
-  __unres(((uintptr_t)this),p1,x5,&x5,b3);
-  return;
+  // 0x010255b8: 只取第 4 个形参 b4 (栈上 ldrb) 转发给 AddToListTail, n2 与 b3 丢弃.
+  this->AddToListTail(p1, *reinterpret_cast<uint8_t const *>(&b4) != 0);
 }
 
 // ---- IsDeadConnection @ 01025270
 undefined1 RakNet::ReliabilityLayer::IsDeadConnection()
 {
-  return ((uint32_t)__unres());
+  return __nf<uint8_t>(this, 0x8bc);
 }
 
 // ---- IsOlderOrderedPacket @ 01025220
 bool RakNet::ReliabilityLayer::IsOlderOrderedPacket(RakNet::uint24_t n1, RakNet::uint24_t n2)
 {
-  bool bVar1;
-  uint32_t uVar2 = 0;
-  uVar2 = ((uint32_t)__unres());
-  if (__unres() < uVar2) {
-  bVar1 = uVar2 * 0x100 + __unres() >> 8 <= ((uint32_t)__unres()) && ((uint32_t)__unres()) < uVar2;
+  // 0x01025220: 24 位序号环形比较, 分界 0x7fffff; 两处掩码都是 & 0xffffff.
+  uint32_t o = (uint32_t)n2;
+  uint32_t r = (uint32_t)n1;
+  if (o > 0x7fffff) {
+    return ((((o << 8) + 0x80000200u) >> 8) <= r) && (r < o);
   }
-  else {
-  bVar1 = (uVar2 + __unres() & 0xffffff) <= ((uint32_t)__unres()) || ((uint32_t)__unres()) < uVar2;
-  }
-  return bVar1;
+  return ((((o + 0xff800000u) << 8) >> 8) <= r) || (r < o);
 }
 
 // ---- IsOutgoingDataWaiting @ 01024f8c
 bool RakNet::ReliabilityLayer::IsOutgoingDataWaiting()
 {
-  bool bVar1;
-  bVar1 = true;
-  if (((uint32_t)__unres()) == 0) {
-  bVar1 = __nf<int32_t>(this, 0x990) != 0;
-  }
-  return bVar1;
+  // 0x01024f8c: f0878 非零即视为有数据待发, 否则看重发队列 f0990.
+  if (__nf<uint32_t>(this, 0x878) == 0) return __nf<uint32_t>(this, 0x990) != 0;
+  return true;
 }
 
 // ---- IsResendQueueEmpty @ 010255d8
 bool RakNet::ReliabilityLayer::IsResendQueueEmpty()
 {
-  return ((uint32_t)__unres()) == 0;
+  return __nf<uint32_t>(this, 0x868) == 0;
 }
 
 // ---- IsSendThrottled @ 01024fe0
@@ -2764,36 +2710,32 @@ void RakNet::ReliabilityLayer::KillConnection()
 // ---- MoveToListHead @ 010254f4
 void RakNet::ReliabilityLayer::MoveToListHead(RakNet::InternalPacket* p1)
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  iVar1 = __unres();
-if (0) {
-  if (((uint32_t)__unres()) == 0) {
-// 编译降级: __nf<int32_t>(p1, 0x60) = p1;
-// 编译降级: __nf<int32_t>(p1, 0x5c) = p1;
-  // 未还原: *(int *)(param_1 + iVar1) = param_2;
+  // 0x010254f4: 环状双向链表, f0868 为表头, 节点 +0x5c 前驱 / +0x60 后继.
+  uint32_t self = (uint32_t)(uintptr_t)p1;
+  if (__nf<uint32_t>(this, 0x868) == self) return;
+  if (__nf<uint32_t>(this, 0x868) == 0) {
+    __nf<uint32_t>(p1, 0x60) = self;
+    __nf<uint32_t>(p1, 0x5c) = self;
+    __nf<uint32_t>(this, 0x868) = self;
+    return;
   }
-  else {
-  // 未还原: *(undefined4 *)(*(int *)(param_2 + 0x5c) + 0x60) = *(undefined4 *)(param_2 + 0x60);
-  // 未还原: *(undefined4 *)(*(int *)(param_2 + 0x60) + 0x5c) = *(undefined4 *)(param_2 + 0x5c);
-  __nf<uint32_t>(p1, 0x60) = ((uint32_t)__unres());
-  iVar2 = ((uint32_t)__unres());
-  __nf<int32_t>(p1, 0x5c) = iVar2;
-  // 未还原: *(int *)(iVar2 + 0x60) = param_2;
-  // 未还原: *(int *)(*(int *)(param_1 + iVar1) + 0x5c) = param_2;
-  // 未还原: *(int *)(param_1 + iVar1) = param_2;
-  }
-  }
-  return;
+  RakNet::InternalPacket *head = (RakNet::InternalPacket *)(uintptr_t)__nf<uint32_t>(this, 0x868);
+  RakNet::InternalPacket *prev = (RakNet::InternalPacket *)(uintptr_t)__nf<uint32_t>(p1, 0x5c);
+  RakNet::InternalPacket *next = (RakNet::InternalPacket *)(uintptr_t)__nf<uint32_t>(p1, 0x60);
+  RakNet::InternalPacket *headPrev = (RakNet::InternalPacket *)(uintptr_t)__nf<uint32_t>(head, 0x5c);
+  __nf<uint32_t>(prev, 0x60) = __nf<uint32_t>(p1, 0x60);
+  __nf<uint32_t>(next, 0x5c) = __nf<uint32_t>(p1, 0x5c);
+  __nf<uint32_t>(p1, 0x60) = __nf<uint32_t>(this, 0x868);
+  __nf<uint32_t>(p1, 0x5c) = (uint32_t)(uintptr_t)headPrev;
+  __nf<uint32_t>(headPrev, 0x60) = self;
+  __nf<uint32_t>(head, 0x5c) = self;
+  __nf<uint32_t>(this, 0x868) = self;
 }
 
 // ---- PopListHead @ 010255c4
 void RakNet::ReliabilityLayer::PopListHead(bool b1)
 {
-  uintptr_t x2 = 0;
-  uintptr_t x3 = 0;
-  __unres(((uintptr_t)this),((uint32_t)__unres()),b1,__unres(),x3);
-  return;
+  this->RemoveFromList((RakNet::InternalPacket *)(uintptr_t)__nf<uint32_t>(this, 0x868), b1);
 }
 
 // ---- PushDatagram @ 01028e98
@@ -3123,20 +3065,21 @@ void RakNet::ReliabilityLayer::RemovePacketFromResendListAndDeleteOlderReliableS
 // ---- ResendBufferOverflow @ 01025794
 bool RakNet::ReliabilityLayer::ResendBufferOverflow()
 {
-  return ((uint32_t)__unres()) != 0;
+  // 0x01025794: 下标 = f08b4 & 0x1ff, 查 +0x68 起的 512 槽位表.
+  uint32_t idx = __nf<uint32_t>(this, 0x8b4) & 0x1ff;
+  return __nf<uint32_t>(this, 0x68 + idx * 4) != 0;
 }
 
 // ---- Reset @ 010266b0
 void RakNet::ReliabilityLayer::Reset(bool b1, int n2, bool b3)
 {
-  uint64_t uVar1 = 0;
-  __unres(((uintptr_t)this),1);
-  if (b1 != 0) {
-  __unres(((uintptr_t)this));
-  uVar1 = __unres();
-  __unres(((uintptr_t)((uintptr_t)this) + 3744),0xea0,(int)uVar1,(int)((uint64_t)uVar1 >> 0x20),n2 + -0x1c);
-  }
-  return;
+  // 0x010266b0: FreeMemory 的形参恒为 1; b1 为真时重建变量并把时基与 (n2 - 0x1c) 交给内嵌滑窗.
+  this->FreeMemory(true);
+  if (!b1) return;
+  this->InitializeVariables();
+  uint64_t t = RakNet::GetTimeUS();
+  RakNet::CCRakNetSlidingWindow *sw = (RakNet::CCRakNetSlidingWindow *)(void *)((char *)this + 0xea0);
+  sw->Init(t, (unsigned int)(n2 - 0x1c));
 }
 
 // ---- ResetPacketsAndDatagrams @ 0102544c
@@ -3401,10 +3344,8 @@ void RakNet::ReliabilityLayer::SetTimeoutTime(unsigned int n1)
 // ---- SetUnreliableTimeout @ 01024fc0
 void RakNet::ReliabilityLayer::SetUnreliableTimeout(unsigned int n1)
 {
-  uint64_t uVar1 = 0;
-  uVar1 = __unres(n1,0,__unres(),__unres());
-  __nf<uint64_t>(this, 0x18) = uVar1;
-  return;
+  // 0x01024fc0: 形参按毫秒转微秒后存 f0018 (64 位).
+  __nf<uint64_t>(this, 0x18) = (uint64_t)n1 * 1000ull;
 }
 
 // ---- SplitPacket @ 01028688
@@ -3615,17 +3556,14 @@ void RakNet::ReliabilityLayer::SplitPacket(RakNet::InternalPacket* p1)
 // ---- TagMostRecentPushAsSecondOfPacketPair @ 010254c0
 bool RakNet::ReliabilityLayer::TagMostRecentPushAsSecondOfPacketPair()
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  uint32_t uVar3 = 0;
-  iVar2 = __unres();
-  iVar1 = __unres();
-  uVar3 = ((uint32_t)__unres());
-  if (1 < uVar3) {
-  // 未还原: *(undefined1 *)(uVar3 + *(int *)(param_1 + iRam010254f0) + -2) = 1;
-  // 未还原: *(undefined1 *)(*(int *)(param_1 + iVar2) + *(int *)(param_1 + iVar1) + -1) = 1;
+  // 0x010254c0: 最近压栈的两条记录 (+0xf18 缓冲, +0xf1c 条数) 各自末字节置 1.
+  uint32_t n = __nf<uint32_t>(this, 0xf1c);
+  if (n > 1) {
+    uint8_t *data = (uint8_t *)(uintptr_t)__nf<uint32_t>(this, 0xf18);
+    data[n - 2] = 1;
+    data[n - 1] = 1;
   }
-  return 1 < uVar3;
+  return n > 1;
 }
 
 // ---- Update @ 01028f20

@@ -274,100 +274,105 @@ void Billboard::fillBillboardVert2(Ogre::BillboardVerts* verts, unsigned short* 
       alpha, (int)bdWord(bd, 0x3c)));
   const unsigned int quad = (pc != 0) ? pc->getColorQuad() : 0u;
 
-  unsigned int uvBase = bdWord(bd, 0x414);
-  float u0 = 0.0f;
-  float v0 = 0.0f;
-  float uSpan = 1.0f;
-  float vSpan = 1.0f;
+  /* uv 基址与两层格子: 原库 0xe9174e 起先取 uvBase (bd+0x414, bd+0xcd 非 0 时改 bd+0x41c),
+     再算一次"宽度量" = uvBase * bd[0x418] (bd+0xcd 非 0 时直接取 bd+0x420);
+     两路跨度取 1/gridW 与 1/gridH, 非正格子退化为 1.0f. */
   const int gridW = (int)bdWord(bd, 0x30);
   const int gridH = (int)bdWord(bd, 0x34);
-  if (bdByte(bd, 0xcd) == 0) {
-    uvBase = bdWord(bd, 0x414);
-    uSpan = (gridW > 0) ? 1.0f / (float)gridW : 1.0f;
-    vSpan = (gridH > 0) ? 1.0f / (float)gridH : 1.0f;
-  } else {
-    uvBase = bdWord(bd, 0x41c);
-    uSpan = (gridW > 0) ? 1.0f / (float)gridW : 1.0f;
-    vSpan = (gridH > 0) ? 1.0f / (float)gridH : 1.0f;
-  }
-  float fu = 0.0f;
-  float fv = 0.0f;
+  const bool useAltUvBase = (bdByte(bd, 0xcd) != 0);
+  const unsigned int uvBase = useAltUvBase ? bdWord(bd, 0x41c) : bdWord(bd, 0x414);
+  const float invGridW = (gridW > 0) ? 1.0f / (float)gridW : 1.0f;
+  const float invGridH = (gridH > 0) ? 1.0f / (float)gridH : 1.0f;
+  const float uvSpan = useAltUvBase
+      ? bitsToF(bdWord(bd, 0x420))
+      : bitsToF(uvBase) * bitsToF(bdWord(bd, 0x418));
+  /* 帧偏移: 偶数 uv 槽 (u) 取 (idx % gridH) * (1/gridH), 奇数槽 (v) 取 (idx / gridH) * (1/gridW).
+     两个除法的除数不对称 (列项除以高, 行项除以宽), 与 0xe917f8 / 0xe9180a 逐条对齐. */
+  float uOffset = 0.0f;
+  float vOffset = 0.0f;
   if ((int)bdWord(bd, 0xa0) == 0) {
     const float total = bitsToF(bdWord(bd, 0x38));
     if (total > 1e-5f) {
       const int frames = (int)((float)mFrame / 1000.0f / total);
-      int idx = frames % (gridH * gridW);
-      int row = idx / gridH;
-      fu = (float)(idx % gridH) * uSpan;
-      fv = (float)row * vSpan;
-    } else {
-      fu = 0.0f;
-      fv = 0.0f;
+      const int idx = frames % (gridH * gridW);
+      uOffset = (float)(idx % gridH) * invGridH;
+      vOffset = (float)(idx / gridH) * invGridW;
     }
   } else {
-    int idx = (int)bdWord(bd, 0x438) % (gridH * gridW);
-    int row = idx / gridH;
-    fu = (float)(idx % gridH) * uSpan;
-    fv = (float)row * vSpan;
+    const int idx = (int)bdWord(bd, 0x438) % (gridH * gridW);
+    uOffset = (float)(idx % gridH) * invGridH;
+    vOffset = (float)(idx / gridH) * invGridW;
   }
-  float fu2 = 0.0f;
-  float fv2 = 0.0f;
+  // 第二层偏移 (bd+0x458 非 0 时启用), 格子换成 bd+0xb8 / bd+0xbc, 帧索引用 bd+0x450.
+  float uOffset2 = 0.0f;
+  float vOffset2 = 0.0f;
   if (bdWord(bd, 0x458) != 0) {
     const int gridW2 = (int)bdWord(bd, 0xb8);
     const int gridH2 = (int)bdWord(bd, 0xbc);
+    const float invGridW2 = (gridW2 > 0) ? 1.0f / (float)gridW2 : 1.0f;
+    const float invGridH2 = (gridH2 > 0) ? 1.0f / (float)gridH2 : 1.0f;
+    int idx2 = 0;
     if ((int)bdWord(bd, 0xa0) == 0) {
       const float total = bitsToF(bdWord(bd, 0x38));
       if (total > 1e-5f) {
         const int frames = (int)((float)mFrame / 1000.0f / total);
-        fu2 = (float)(frames % gridW2) / (float)gridW2;
-        fv2 = (float)(frames / gridW2) / (float)gridH2;
+        idx2 = frames % (gridH2 * gridW2);
       }
     } else {
-      const int idx = (int)bdWord(bd, 0x450) % (gridW2 * gridH2);
-      fu2 = (float)(idx % gridW2) / (float)gridW2;
-      fv2 = (float)(idx / gridW2) / (float)gridH2;
+      idx2 = (int)bdWord(bd, 0x450) % (gridH2 * gridW2);
     }
+    uOffset2 = (float)(idx2 % gridH2) * invGridH2;
+    vOffset2 = (float)(idx2 / gridH2) * invGridW2;
   }
-  float sw;
-  float sh;
+  /* 顶点几何: bd+0xc0 为 0 时两路宽度量再乘 bd+0xc4 / bd+0xc8, 否则直接取这两处
+     (原库 0xe91862 处即此分支). 四角次序: 左上/左下/右下/右上. */
+  float spanX;
+  float spanY;
   if (bdByte(bd, 0xc0) == 0) {
-    sw = bitsToF(bdWord(bd, 0x414)) * bitsToF(bdWord(bd, 0xc4));
-    sh = bitsToF(uvBase) * bitsToF(bdWord(bd, 0xc8));
+    spanX = bitsToF(uvBase) * bitsToF(bdWord(bd, 0xc4));
+    spanY = uvSpan * bitsToF(bdWord(bd, 0xc8));
   } else {
-    sw = bitsToF(bdWord(bd, 0xc4));
-    sh = bitsToF(bdWord(bd, 0xc8));
+    spanX = bitsToF(bdWord(bd, 0xc4));
+    spanY = bitsToF(bdWord(bd, 0xc8));
   }
-  const float du = sw - bitsToF(bdWord(bd, 0x414));
-  const float dv = sh + bitsToF(bdWord(bd, 0xc8));
+  const float leftX = spanX - bitsToF(uvBase);
+  const float rightX = bitsToF(uvBase) + spanX;
+  const float topY = uvSpan + spanY;
+  const float bottomY = spanY - uvSpan;
+  /* 4 顶点 x 8 字 = 32 字: 位置 xyz + 颜色, 再 u/v/u2/v2 四个 uv (原库颜色固定在第 4 字). */
   unsigned int* v = reinterpret_cast<unsigned int*>(verts);
-  v[0] = bitsOf(du);
-  v[1] = bitsOf(sh + bitsToF(uvBase));
+  v[0] = bitsOf(leftX);
+  v[1] = bitsOf(topY);
   v[2] = 0;
   v[3] = quad;
-  v[4] = bitsOf(uSpan + mUV[0]);
-  v[5] = bitsOf(fv + mUV[1]);
-  v[6] = bitsOf(fu2 + mUV2[0]);
-  v[7] = bitsOf(fv2 + mUV2[1]);
-  v[8] = bitsOf(du);
-  v[9] = bitsOf(bitsToF(uvBase) - sh);
+  v[4] = bitsOf(uOffset + mUV[0]);
+  v[5] = bitsOf(vOffset + mUV[1]);
+  v[6] = bitsOf(uOffset2 + mUV2[0]);
+  v[7] = bitsOf(vOffset2 + mUV2[1]);
+  v[8] = bitsOf(leftX);
+  v[9] = bitsOf(bottomY);
   v[10] = 0;
   v[11] = quad;
-  v[12] = bitsOf(fv + mUV[2]);
-  v[13] = bitsOf(fu + mUV[3]);
-  v[14] = bitsOf(fu2 + mUV2[2]);
-  v[15] = bitsOf(fv2 + mUV2[3]);
-  v[16] = bitsOf(bitsToF(uvBase) + du);
-  v[17] = bitsOf(sh);
+  v[12] = bitsOf(uOffset + mUV[2]);
+  v[13] = bitsOf(vOffset + mUV[3]);
+  v[14] = bitsOf(uOffset2 + mUV2[2]);
+  v[15] = bitsOf(vOffset2 + mUV2[3]);
+  v[16] = bitsOf(rightX);
+  v[17] = bitsOf(bottomY);
   v[18] = 0;
   v[19] = quad;
-  v[20] = bitsOf(fv + mUV[4]);
-  v[21] = bitsOf(fu + mUV[5]);
-  v[22] = bitsOf(fu2 + mUV2[4]);
-  v[23] = bitsOf(fv2 + mUV2[5]);
-  v[24] = bitsOf(fv + mUV[6]);
-  v[25] = bitsOf(fu + mUV[7]);
-  v[26] = bitsOf(fu2 + mUV2[6]);
-  v[27] = bitsOf(fv2 + mUV2[7]);
+  v[20] = bitsOf(uOffset + mUV[4]);
+  v[21] = bitsOf(vOffset + mUV[5]);
+  v[22] = bitsOf(uOffset2 + mUV2[4]);
+  v[23] = bitsOf(vOffset2 + mUV2[5]);
+  v[24] = bitsOf(rightX);
+  v[25] = bitsOf(topY);
+  v[26] = 0;
+  v[27] = quad;
+  v[28] = bitsOf(uOffset + mUV[6]);
+  v[29] = bitsOf(vOffset + mUV[7]);
+  v[30] = bitsOf(uOffset2 + mUV2[6]);
+  v[31] = bitsOf(vOffset2 + mUV2[7]);
   indices[0] = 0;
   indices[1] = 1;
   indices[2] = 2;
@@ -395,10 +400,20 @@ static inline void setF32(void* base, unsigned int off, float v)
 {
   std::memcpy(reinterpret_cast<unsigned char*>(base) + off, &v, 4);
 }
+static inline void setU32(void* base, unsigned int off, unsigned int v)
+{
+  std::memcpy(reinterpret_cast<unsigned char*>(base) + off, &v, 4);
+}
 static inline Ogre::Matrix4 const& envMatrixAt(Ogre::ShaderEnvData const& env, unsigned int off)
 {
   return *reinterpret_cast<Ogre::Matrix4 const*>(
       reinterpret_cast<unsigned char const*>(&env) + off);
+}
+/* 相机 Z 轴: 环境视图矩阵 (env+0x358) 的 (0,2)(1,2)(2,2) 三个元素. */
+static inline Ogre::Vector3 envCameraZAxis(Ogre::ShaderEnvData const& env)
+{
+  Ogre::Matrix4 const& view = envMatrixAt(env, kEnvMatrixView);
+  return Ogre::Vector3(view.f0008_f32, view.f0018_f32, view.f0028_f32);
 }
 
 // Vector3 目前只有三轴存取 (扩展点归 ogre/core 批次), 叉乘/归一化在本文件内落地.
@@ -417,17 +432,23 @@ static inline Ogre::Vector3 bbNormalize(Ogre::Vector3 const& v)
   return Ogre::Vector3(0.0f, 0.0f, 0.0f);
 }
 
-// 由一根轴向构造正交基. 原库在 mode 0/1/2 里各内联展开一份等价的展开式:
-//   v0 = normalize(axis)
-//   v1 = normalize(cross(v0, v0 + UNIT_Y))   (展开式里第二向量 y 分量带 +1.0f)
-//   v2 = normalize(cross(v0, v1))
-static void buildBillboardBasis(Ogre::Vector3 const& axis, Ogre::Vector3& v0,
+/* 由一根轴向构造正交基. 原库在 mode 0/1/2 里各内联展开一份同式展开式 (第二向量 = 轴向 +
+   UNIT_Y), 但两侧交叉次序不同, mirrored 对应 mode 1/2 的反面朝向:
+     mode 0:    v1 = normalize(cross(withUp, v0));  v2 = normalize(cross(v0, v1))
+     mode 1/2:  v1 = normalize(cross(v0, withUp));  v2 = normalize(cross(v1, v0))
+   两种次序都保留: 它们给出的带符号零不同 (如 v2.z 为 -0.0f), 逐字节比较能区分. */
+static void buildBillboardBasis(Ogre::Vector3 const& axis, bool mirrored, Ogre::Vector3& v0,
                                 Ogre::Vector3& v1, Ogre::Vector3& v2)
 {
   v0 = bbNormalize(axis);
-  Ogre::Vector3 withUp(v0.x, v0.y + 1.0f, v0.z);
-  v1 = bbNormalize(bbCross(v0, withUp));
-  v2 = bbNormalize(bbCross(v0, v1));
+  const Ogre::Vector3 withUp(v0.x, v0.y + 1.0f, v0.z);
+  if (mirrored) {
+    v1 = bbNormalize(bbCross(v0, withUp));
+    v2 = bbNormalize(bbCross(v1, v0));
+  } else {
+    v1 = bbNormalize(bbCross(withUp, v0));
+    v2 = bbNormalize(bbCross(v0, v1));
+  }
 }
 
 // ---- render @ 00e91934
@@ -477,33 +498,42 @@ void Billboard::render(Ogre::SceneRenderer* renderer, Ogre::ShaderEnvData const&
 
   // C. 模式分支: 原库 ldr [mpBillboardData+0x14] 后依次比 0/1/2/3, 每个模式体结束都跳公共尾段.
   const int mode = (mpBillboardData != 0) ? static_cast<int>(bdWord(mpBillboardData, 0x14)) : 0;
-  // 环境矩阵第 0 列 (env+0x8/+0x18/+0x28) 当相机 X 轴; 模式 1/2 只取 x/z 压平到水平面.
-  const Ogre::Vector3 camAxis3D(f32At(&env, 0x8), f32At(&env, 0x18), f32At(&env, 0x28));
-  const Ogre::Vector3 camAxisFlat(f32At(&env, 0x8), 0.0f, f32At(&env, 0x28));
+  /* 相机轴 = 环境视图矩阵 (env+0x358) 的第 3 列 (元素 (0,2)(1,2)(2,2)).
+     原库 0xe91f30 / 0xe92af0 / 0xe93520 处的基址寄存器是 env+0x358, 随后读
+     [r5+8] / [r5+0x18] / [r5+0x28], 即 env+0x360 / +0x370 / +0x380; 模式 1/2 只取
+     x/z 并把 y 压成 0 (水平面). */
+  const Ogre::Vector3 camAxis3D = envCameraZAxis(env);
+  const Ogre::Vector3 camAxisFlat(camAxis3D.x, 0.0f, camAxis3D.z);
   Ogre::Vector3 v0;
   Ogre::Vector3 v1;
   Ogre::Vector3 v2;
   switch (mode) {
   case 0:
-    buildBillboardBasis(camAxis3D, v0, v1, v2);
+    buildBillboardBasis(camAxis3D, false, v0, v1, v2);
     mOut.makeRotateMatrix(v1, v2, v0);
     mOut *= mScale;
     mOut *= mTrans;
     break;
   case 1:
-    buildBillboardBasis(camAxisFlat, v0, v1, v2);
+    buildBillboardBasis(camAxisFlat, true, v0, v1, v2);
     mOut.makeRotateMatrix(v1, v2, v0);
     mOut *= mScale;
     mOut *= mTrans;
     break;
   case 2:
-    buildBillboardBasis(camAxisFlat, v0, v1, v2);
+    buildBillboardBasis(camAxisFlat, true, v0, v1, v2);
     // 与模式 1 只差第 2/3 轴向次序, 对应原库反面朝向.
     mOut.makeRotateMatrix(v1, v0, v2);
     mOut *= mScale;
     mOut *= mTrans;
     break;
   case 3:
+    /* 原库 0xe92970 处先再查一次脏标: ldrb [this+0xc0] 为真时经 0xe93f48 做 slot 0x48 的
+       虚调用, 回来才整块拷贝世界矩阵 (0xe9297e 用 operator= 拷 this+0x3c 到 +0x144 用的槽).
+       这条复查让脏标用例的虚调用次数为 4 次 (其余模式 3 次). */
+    if (mWorldDirty != 0) {
+      this->updateWorldCache();
+    }
     // 直接沿用世界矩阵朝向 (原库对 +0x144 之前的脏标更新后整块拷贝).
     mOut = Ogre::MovableObject::mMatrix;
     break;
@@ -533,9 +563,11 @@ void Billboard::render(Ogre::SceneRenderer* renderer, Ogre::ShaderEnvData const&
   unsigned short* indices = reinterpret_cast<unsigned short*>(
       static_cast<uintptr_t>(static_cast<unsigned int>(ib->lock())));
   this->fillBillboardVert2(verts, indices);
-  // 索引缓冲首索引 / 引用顶点数: 原库直写 +0x14 / +0x18, 重建头文件尚未命名该段.
-  setF32(ib, 0x14, 0.0f);
-  setF32(ib, 0x18, 4.0f);
+  /* 索引缓冲首索引 / 引用顶点数: 原库 0xe91ed2 处 movs r3,#0 / movs r0,#4 后 str 整数, 即
+     +0x14 = 0x00000000, +0x18 = 0x00000004 (整型 4, 不是 float 4.0f = 0x40800000);
+     重建头文件尚未命名该段. */
+  setU32(ib, 0x14, 0u);
+  setU32(ib, 0x18, 4u);
   // 原库第 5 实参是上面那个全局对象首字; 生成头只声明到第 8 个形参.
   Ogre::ShaderContext* ctx = renderer->newContext(
       gen_enum::enum_arg_make<Ogre::RenderLayer>(static_cast<int>(mLayer)), env, mpMaterial,

@@ -6,17 +6,17 @@
 #define CODEGEN_GOOGLE_PROTOBUF_INTERNAL_LOGFINISHER_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include "gen/data/google_protobuf_internal_LogMessage.h"
 
 namespace google {
 namespace protobuf {
 namespace internal {
 
+// 空类: 32 位下 sizeof == 1; 原库只有 operator= 一个符号 (没有构造符号, 构造为空).
 class LogFinisher
 {
 public:
-  LogFinisher();
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
+  void operator=(LogMessage &other);  // 0x01640168
 };
 }
 

@@ -127,4 +127,6 @@ undefined4 google::protobuf::MessageLite::SerializeToZeroCopyStream(google::prot
   return (undefined4)0;
 }
 
-static_assert(sizeof(google::protobuf::google_protobuf_MessageLite_layout32) == 48, "sizeof mismatch for google::protobuf::MessageLite");
+// 原库对象只有 vptr: 48 字节的 layout32 镜像 (struct-extract 猜测) 已按实测撤掉,
+// 依据见 google_protobuf_MessageLite.h 的文件头注释.
+static_assert(sizeof(google::protobuf::MessageLite) == sizeof(void *), "MessageLite 应只有 vptr");

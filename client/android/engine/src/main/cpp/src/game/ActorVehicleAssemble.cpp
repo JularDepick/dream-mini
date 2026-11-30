@@ -3198,7 +3198,7 @@ LAB_00d461fc:
   *(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d46420) = iVar6;
   *(uint32_t *)(uintptr_t)((int)((uintptr_t)this) + iVar18) = 0;
   *(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d46424) = iVar6;
-  *(uint32_t *)(uintptr_t)(iVar10 + (int)((uintptr_t)this) + 0x14) = 0;
+  *(uint32_t *)(uintptr_t)(iVar10 + ((uintptr_t)this) + 0x14) = 0;
   sendChunkUpdateToPlayers();
   if (iVar2 == 0) {
     if (*(char *)(uintptr_t)((int)((uintptr_t)this) + iRam00d46428) != '\0') {

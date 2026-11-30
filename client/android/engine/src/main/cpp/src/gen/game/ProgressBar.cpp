@@ -146,8 +146,8 @@ ProgressBar::ProgressBar(ProgressBar const& p1)
   }
   (*(uint32_t *)((char *)this + 0x168)) = *(int *)(__b_p1 + 0x168);
   (*(uint32_t *)((char *)this + 0x16c)) = *(int *)(__b_p1 + 0x16c);
-  stub_stub_func_0x0064237c(((uintptr_t)this) + 0x5c,__b_p1 + 0x170,0x10);
-  stub_stub_func_0x01871e84(((uintptr_t)this) + 0x60,__b_p1 + 0x180);
+  stub_stub_func_0x0064237c(((uintptr_t)this) + 0x170,__b_p1 + 0x170,0x10);
+  stub_stub_func_0x01871e84(((uintptr_t)this) + 0x180,__b_p1 + 0x180);
   return;
 }
 

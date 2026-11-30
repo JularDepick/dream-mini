@@ -238,11 +238,11 @@ void SubMeshInstance::prepareContext(Ogre::ShaderContext* ctx, Ogre::Material* o
   ctx->setIB(ib);
   ctx->setVB(vb);
   if (vb != 0) {
-    ctx->f001c_u32 = (unsigned int)vb->getVertexDecl();
+    ctx->mVertexDecl = (unsigned int)vb->getVertexDecl();
   }
-  ctx->f0024_u32 = mPrimitiveCount;
+  ctx->mPrimCount = mPrimitiveCount;
   if (mpSubMeshData != 0) {
-    ctx->f0020_u32 = mpSubMeshData->mPrimitiveType;
+    ctx->mPrimType = mpSubMeshData->mPrimitiveType;
   }
 }
 

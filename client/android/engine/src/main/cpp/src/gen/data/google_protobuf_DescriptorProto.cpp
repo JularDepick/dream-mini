@@ -40,12 +40,16 @@ void google::protobuf::DescriptorProto::CheckTypeAndMergeFrom(google::protobuf::
 {
 }
 
-void google::protobuf::DescriptorProto::MergePartialFromCodedStream(google::protobuf::io::CodedInputStream*)
+bool google::protobuf::DescriptorProto::MergePartialFromCodedStream(google::protobuf::io::CodedInputStream*)
 {
+  // 原库体未转写, 空档占位返回 false (该位是解析成败标志).
+  return false;
 }
 
-void google::protobuf::DescriptorProto::ByteSize()
+int google::protobuf::DescriptorProto::ByteSize() const
 {
+  // 原库体未转写, 空档占位返回 0.
+  return 0;
 }
 
 void google::protobuf::DescriptorProto::SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*)
@@ -82,14 +86,14 @@ void google::protobuf::DescriptorProto::SetCachedSize(int)
 {
 }
 
-undefined4 google::protobuf::DescriptorProto::GetReflection()
+google::protobuf::Reflection const *google::protobuf::DescriptorProto::GetReflection() const
 {
-  return (undefined4)0;
+  return GetMetadata().reflection;
 }
 
-undefined4 * google::protobuf::DescriptorProto::GetMetadata()
+google::protobuf::Metadata google::protobuf::DescriptorProto::GetMetadata() const
 {
-  return 0;
+  return google::protobuf::Metadata();
 }
 
 void google::protobuf::DescriptorProto::CopyFrom(google::protobuf::DescriptorProto const&)

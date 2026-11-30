@@ -260,7 +260,7 @@ EditBox::EditBox()
   (*(uint32_t *)((char *)this + 0x174)) = 0;
   (*(uint32_t *)((char *)this + 0x1d0)) = -1;
   (*(uint32_t *)((char *)this + 0x16c)) = iVar1;
-  (*(uint32_t *)((char *)this + 0x5c)) = 0;
+  (*(uint8_t *)((char *)this + 0x170)) = 0;
   (*(uint32_t *)((char *)this + 0x188)) = 0;
   (*(uint32_t *)((char *)this + 0x18c)) = 0;
   (*(uint32_t *)((char *)this + 0x190)) = 0;
@@ -274,14 +274,14 @@ EditBox::EditBox()
   iVar1 = iRam00f0701c;
   (*(uint32_t *)((char *)this + 0x1b8)) = iRam00f07018;
   (*(uint32_t *)((char *)this + 0x1bc)) = iVar1;
-  (*(uint32_t *)((char *)this + 0x76)) = 0xff;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x1d9) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x1da) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x1db) = 0x80;
-  (*(uint32_t *)((char *)this + 0x60)) = 0xff;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x181) = 0xff;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x182) = 0xff;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x183) = 0xff;
+  (*(uint8_t *)((char *)this + 0x1d8)) = 0xff;
+  *(uint8_t *)(((uintptr_t)this) + 0x1d9) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0x1da) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0x1db) = 0x80;
+  (*(uint8_t *)((char *)this + 0x180)) = 0xff;
+  *(uint8_t *)(((uintptr_t)this) + 0x181) = 0xff;
+  *(uint8_t *)(((uintptr_t)this) + 0x182) = 0xff;
+  *(uint8_t *)(((uintptr_t)this) + 0x183) = 0xff;
   (*(uint32_t *)((char *)this + 0x178)) = iRam00f07030;
   (*(uint32_t *)((char *)this + 0x184)) = 0;
   return;
@@ -320,10 +320,10 @@ EditBox::EditBox(EditBox const& p1)
     (*(uint32_t *)((char *)this + 0x168)) = iVar3;
   }
   (*(uint32_t *)((char *)this + 0x16c)) = *(int *)(__b_p1 + 0x16c);
-  (*(uint32_t *)((char *)this + 0x5c)) = *(uint8_t *)(__b_p1 + 0x170);
+  (*(uint8_t *)((char *)this + 0x170)) = *(uint8_t *)(__b_p1 + 0x170);
   (*(uint32_t *)((char *)this + 0x174)) = *(int *)(__b_p1 + 0x174);
   (*(uint32_t *)((char *)this + 0x178)) = *(int *)(__b_p1 + 0x178);
-  stub_stub_func_0x01871e84(((uintptr_t)this) + 0x5f,__b_p1 + 0x17c);
+  stub_stub_func_0x01871e84(((uintptr_t)this) + 0x17c,__b_p1 + 0x17c);
   (*(uint32_t *)((char *)this + 0x180)) = *(int *)(__b_p1 + 0x180);
   uVar4 = 0;
   (*(uint32_t *)((char *)this + 0x184)) = *(int *)(__b_p1 + 0x184);
@@ -350,7 +350,7 @@ EditBox::EditBox(EditBox const& p1)
       while( true ) {
         iVar2 = (*(uint32_t *)((char *)this + 0x1c8));
         if (iVar2 != (*(uint32_t *)((char *)this + 0x1cc))) break;
-        stub_stub_func_0x007aefbc(((uintptr_t)this) + 0x71);
+        stub_stub_func_0x007aefbc(((uintptr_t)this) + 0x1c4);
         iVar3 = *(int *)(__b_p1 + 0x1c4);
         uVar4 = uVar4 + 1;
         if ((uint)(*(int *)(__b_p1 + 0x1c8) - iVar3 >> 2) <= uVar4) goto LAB_00f084c6;
@@ -1564,7 +1564,7 @@ bool EditBox::QueryInputFlag(char const* p1, int n2)
       iVar2 = iVar3 << 0x1d;
     }
     else {
-      if (-1 < (char)bVar1) goto LAB_00f07428;
+      if (-1 < (signed char)bVar1) goto LAB_00f07428;
       iVar2 = iVar3 << 0x1c;
     }
     if (-1 < iVar2) {

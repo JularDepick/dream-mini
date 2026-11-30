@@ -54,8 +54,8 @@ Texture::Texture()
 {
   // 原库: name 清零, mUnk10 清零, 引用计数=1, 标志字节=1, vptr/二级虚指针入表.
   mName = Ogre::FixedString();
-  f0010_u32 = 0;
-  f0004_u32 = 1;
+  mCollectionArg = 0;
+  mRefCount = 1;
   mFlag0c = 1;
   mDebugVptr = 0;  // 32 位镜像此处为 ZTV+0x54; 64 位由锚点注释说明, 不伪造.
 }

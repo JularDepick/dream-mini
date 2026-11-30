@@ -40,12 +40,16 @@ void google::protobuf::SourceCodeInfo_Location::CheckTypeAndMergeFrom(google::pr
 {
 }
 
-void google::protobuf::SourceCodeInfo_Location::MergePartialFromCodedStream(google::protobuf::io::CodedInputStream*)
+bool google::protobuf::SourceCodeInfo_Location::MergePartialFromCodedStream(google::protobuf::io::CodedInputStream*)
 {
+  // 原库体未转写, 空档占位返回 false (该位是解析成败标志).
+  return false;
 }
 
-void google::protobuf::SourceCodeInfo_Location::ByteSize()
+int google::protobuf::SourceCodeInfo_Location::ByteSize() const
 {
+  // 原库体未转写, 空档占位返回 0.
+  return 0;
 }
 
 void google::protobuf::SourceCodeInfo_Location::SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*)
@@ -82,14 +86,14 @@ void google::protobuf::SourceCodeInfo_Location::SetCachedSize(int)
 {
 }
 
-undefined4 google::protobuf::SourceCodeInfo_Location::GetReflection()
+google::protobuf::Reflection const *google::protobuf::SourceCodeInfo_Location::GetReflection() const
 {
-  return (undefined4)0;
+  return GetMetadata().reflection;
 }
 
-undefined4 * google::protobuf::SourceCodeInfo_Location::GetMetadata()
+google::protobuf::Metadata google::protobuf::SourceCodeInfo_Location::GetMetadata() const
 {
-  return 0;
+  return google::protobuf::Metadata();
 }
 
 void google::protobuf::SourceCodeInfo_Location::CopyFrom(google::protobuf::SourceCodeInfo_Location const&)

@@ -456,7 +456,9 @@ int HttpDownloadMgr::downloadHttpFileHttps(_cg_tmpl_std_basic_string_char_std_ch
 // ---- getCostTime @ 0084e2e0
 undefined8 HttpDownloadMgr::getCostTime(int n1)
 {
-  return CONCAT44(__unres(),__unres());
+  // 0x0084e2e0: ldr r1,=0; ldr r0,=0 —— 原库这里就是恒返回 64 位 0 的空实现.
+  (void)n1;
+  return 0;
 }
 
 // ---- getDownloadHttpProgress @ 0084e68c
@@ -590,13 +592,19 @@ undefined4 * HttpDownloadMgr::getHttpContentStr(int n1)
 // ---- getNetSpeed @ 0084e2f0
 undefined8 HttpDownloadMgr::getNetSpeed(int n1)
 {
-  return CONCAT44(__unres(),__unres());
+  // 0x0084e2f0: 与 getCostTime 同构, 两个字面量都是 0, 恒返回 64 位 0.
+  (void)n1;
+  return 0;
 }
 
 // ---- getRemoteIp @ 0084e300
 int HttpDownloadMgr::getRemoteIp(int n1)
 {
-  return __unres() + 0x84e306;
+  // 0x0084e300: ldr r0,=<字面量池>; add r0,pc -> 返回 0x19aea10 处的 "no_ip"; 形参未用.
+  // 原库返回 char const*, 但 src/gen/lua/wrap/LW_HttpDownloadMgr.cpp 按 int 收返回值 (不在本批范围),
+  // 32 位镜像里指针与 int 同为 4 字节, 这里按声明类型强转, 机器行为一致.
+  (void)n1;
+  return (int)(intptr_t)"no_ip";
 }
 
 // ---- httpPost @ 0084f750

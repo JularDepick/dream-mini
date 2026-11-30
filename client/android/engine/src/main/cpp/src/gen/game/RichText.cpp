@@ -267,16 +267,16 @@ RichText::RichText()
   int iVar1;
 
   ((void)0);
-  (*(uint32_t *)((char *)this + 0x59)) = 0;
+  (*(uint16_t *)((char *)this + 0x164)) = 0;
   iVar1 = *(int *)(iRam00f34f50 + 0xf34dda);
-  (*(uint32_t *)((char *)this + 0x180)) = (int)(((uintptr_t)this) + 0x60);
-  (*(uint32_t *)((char *)this + 0x184)) = (int)(((uintptr_t)this) + 0x60);
+  (*(uint32_t *)((char *)this + 0x180)) = (int)(((uintptr_t)this) + 0x180);
+  (*(uint32_t *)((char *)this + 0x184)) = (int)(((uintptr_t)this) + 0x180);
   (*(uint32_t *)((char *)this + 0x188)) = iVar1 + 0xc;
   (*(uint32_t *)((char *)this + 0x18c)) = 0;
   (*(uint32_t *)((char *)this + 0x190)) = 0;
   (*(uint32_t *)((char *)this + 0x194)) = 0;
   (*(uint32_t *)((char *)this + 0x198)) = 0;
-  (*(uint32_t *)((char *)this + 0x68)) = 0;
+  (*(uint8_t *)((char *)this + 0x1a0)) = 0;
   (*(uint32_t *)((char *)this + 0x1b4)) = 0;
   (*(uint32_t *)((char *)this + 0x1b8)) = 0;
   (*(uint32_t *)((char *)this + 0x1bc)) = 0;
@@ -287,7 +287,7 @@ RichText::RichText()
   (*(uint32_t *)((char *)this + 0x1d0)) = 0;
   (*(uint32_t *)((char *)this + 0x1d4)) = 0;
   (*(uint32_t *)((char *)this + 0x1d8)) = 0;
-  stub_stub_func_0x00f34d00(((uintptr_t)this) + 0x6d,0);
+  stub_stub_func_0x00f34d00(((uintptr_t)this) + 0x1b4,0);
   (*(uint32_t *)((char *)this + 0x1fc)) = iVar1 + 0xc;
   (*(uint32_t *)((char *)this + 0x200)) = 0;
   (*(uint32_t *)((char *)this + 0x204)) = 0;
@@ -299,9 +299,9 @@ RichText::RichText()
   (*(uint32_t *)((char *)this + 0x230)) = 0;
   (*(uint32_t *)((char *)this + 0x234)) = 0;
   (*(uint32_t *)((char *)this + 0x240)) = 0;
-  (*(uint32_t *)((char *)this + 0x238)) = (int)(((uintptr_t)this) + 0x8c);
-  (*(uint32_t *)((char *)this + 0x23c)) = (int)(((uintptr_t)this) + 0x8c);
-  *(uint16_t *)((int)((uintptr_t)this) + 0x166) = 0;
+  (*(uint32_t *)((char *)this + 0x238)) = (int)(((uintptr_t)this) + 0x230);
+  (*(uint32_t *)((char *)this + 0x23c)) = (int)(((uintptr_t)this) + 0x230);
+  *(uint16_t *)(((uintptr_t)this) + 0x166) = 0;
   (*(uint32_t *)((char *)this + 0x19c)) = 0x3f800000;
   (*(uint32_t *)((char *)this + 0x17c)) = 100;
   **(int **)(iRam00f34f54 + 0xf34e9c) = **(int **)(iRam00f34f54 + 0xf34e9c) + 1;
@@ -312,20 +312,20 @@ RichText::RichText()
   (*(uint32_t *)((char *)this + 0x174)) = 0;
   (*(uint32_t *)((char *)this + 0x194)) = 0;
   (*(uint32_t *)((char *)this + 0x198)) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x17a) = 0xff;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x179) = 0x50;
-  (*(uint32_t *)((char *)this + 0x5e)) = 0x50;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x17b) = 0xff;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x172) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x171) = 0;
-  (*(uint32_t *)((char *)this + 0x5c)) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x173) = 0xff;
-  (*(uint32_t *)((char *)this + 0x7c)) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0x17a) = 0xff;
+  *(uint8_t *)(((uintptr_t)this) + 0x179) = 0x50;
+  (*(uint8_t *)((char *)this + 0x178)) = 0x50;
+  *(uint8_t *)(((uintptr_t)this) + 0x17b) = 0xff;
+  *(uint8_t *)(((uintptr_t)this) + 0x172) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0x171) = 0;
+  (*(uint8_t *)((char *)this + 0x170)) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0x173) = 0xff;
+  (*(uint8_t *)((char *)this + 0x1f0)) = 0;
   (*(uint32_t *)((char *)this + 0x1a4)) = 0;
   (*(uint32_t *)((char *)this + 0x1a8)) = 0;
   (*(uint32_t *)((char *)this + 0x1f4)) = 0;
   (*(uint32_t *)((char *)this + 0x1dc)) = 0;
-  (*(uint32_t *)((char *)this + 0x6b)) = 0;
+  (*(uint8_t *)((char *)this + 0x1ac)) = 0;
   (*(uint32_t *)((char *)this + 0x1b0)) = 0;
   return;
 }
@@ -1237,14 +1237,14 @@ void RichText::AddText(char const* p1, int n2, int n3, int n4)
     iStack_30 = iVar3 + 0xc;
     uVar2 = stub_stub_func_0x00642430(__b_p1);
     stub_stub_func_0x0187157c(&iStack_30,__b_p1,uVar2);
-    (*(uint32_t *)((char *)this + 0x7e)) = n4;
-    *(uint8_t *)((int)((uintptr_t)this) + 0x1f9) = n3;
-    *(uint8_t *)((int)((uintptr_t)this) + 0x1fa) = n2;
-    *(uint8_t *)((int)((uintptr_t)this) + 0x1fb) = 0xff;
+    (*(uint8_t *)((char *)this + 0x1f8)) = n4;
+    *(uint8_t *)(((uintptr_t)this) + 0x1f9) = n3;
+    *(uint8_t *)(((uintptr_t)this) + 0x1fa) = n2;
+    *(uint8_t *)(((uintptr_t)this) + 0x1fb) = 0xff;
     iStack_2c = (*(uint32_t *)((char *)this + 0x1f8));
     iVar4 = (*(uint32_t *)((char *)this + 0x1cc));
     if (iVar4 == (*(uint32_t *)((char *)this + 0x1d4)) + -8) {
-      stub_stub_func_0x00f34a1c(((uintptr_t)this) + 0x6d,&iStack_30);
+      stub_stub_func_0x00f34a1c(((uintptr_t)this) + 0x1b4,&iStack_30);
     }
     else {
       iVar5 = 0;
@@ -1256,7 +1256,7 @@ void RichText::AddText(char const* p1, int n2, int n3, int n4)
       (*(uint32_t *)((char *)this + 0x1cc)) = iVar5 + 8;
     }
     ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 0x20)))(this,0);
-    this->AddRenderText((char const *)(uintptr_t)(__b_p1), (*(Ogre::ColorQuad *)(uintptr_t)(((uintptr_t)this) + 0x7e)));
+    this->AddRenderText((char const *)(uintptr_t)(__b_p1), (*(Ogre::ColorQuad *)(uintptr_t)(((uintptr_t)this) + 0x1f8)));
     iVar4 = iStack_30 + -0xc;
     if ((iVar4 != iVar3) && (iVar3 = stub_stub_func_0x018858cc(iStack_30 + -4,0xffffffff), iVar3 < 1)) {
       stub_stub_func_0x01871148(iVar4,auStack_34);
@@ -1954,7 +1954,7 @@ void RichText::RenderFaces(Ogre::DrawRect* p1, int n2)
       stub_stub___aeabi_f2iz();
       ((ui01_Fn)(*(void **)(iVar11 + 0x80)))(piVar10,uVar9,uVar8,uVar3);
       iVar12 = iVar12 + 1;
-      __b_p1 = (uintptr_t) __b_p1 + 9;
+      __b_p1 = (uintptr_t) __b_p1 + 0x24;
     } while (iVar12 != n2);
   }
   ((ui01_Fn)(*(void **)(*(int *)*puVar6 + 0x74)))();
@@ -1998,7 +1998,7 @@ void RichText::RenderPictures(Ogre::DrawRect* p1, int n2)
       stub_stub_func_0x01884ef8(ui01_fldd((uintptr_t)__b_p1, (7) * 4),uVar5);
       stub_stub___aeabi_f2iz();
       ((ui01_Fn)(*(void **)(iVar6 + 0x80)))(piVar3,uVar9,uVar8,uVar1);
-      __b_p1 = (uintptr_t) __b_p1 + 9;
+      __b_p1 = (uintptr_t) __b_p1 + 0x24;
     } while (iVar7 != n2);
   }
   ((ui01_Fn)(*(void **)(*(int *)*puVar2 + 0x74)))();
@@ -2318,7 +2318,7 @@ void RichText::SetRenderText(char const* p1, Ogre::ColorQuad const& p2)
     uStack_24 = stub___fldd((uintptr_t)__b_p2, 0);
     iVar4 = (*(uint32_t *)((char *)this + 0x1cc));
     if (iVar4 == (*(uint32_t *)((char *)this + 0x1d4)) + -8) {
-      stub_stub_func_0x00f34a1c(((uintptr_t)this) + 0x6d,&iStack_28);
+      stub_stub_func_0x00f34a1c(((uintptr_t)this) + 0x1b4,&iStack_28);
     }
     else {
       iVar5 = 0;

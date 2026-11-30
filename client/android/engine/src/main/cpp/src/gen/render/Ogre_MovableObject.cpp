@@ -35,7 +35,7 @@ MovableObject::~MovableObject()
 // ---- MovableObject @ 00e97b7c
 MovableObject::MovableObject()
 {
-  f0004_u32 = 1;
+  mRefCount = 1;
   mSize = Ogre::Vector3(0.0f, 0.0f, 0.0f);
   // 四元数 x,y,z=0, w=1.0f (恒等).
   // 原库: 四元数 x,y,z 清零, w(+0xc, 即 f000c_f32) 置 1.0f.
@@ -265,12 +265,6 @@ void MovableObject::getParentScale(Ogre::Vector3& out)
   fatherMat.getScale(scaleMat);
   out = *reinterpret_cast<const Ogre::Vector3*>(&scaleMat);
 }
-
-void MovableObject::release() { Ogre::BaseObject::release(); }
-void MovableObject::addRef() { Ogre::BaseObject::addRef(); }
-undefined4 MovableObject::getRefCount() { return Ogre::BaseObject::getRefCount(); }
-void MovableObject::_serialize(Ogre::Archive& a, int v) { Ogre::BaseObject::_serialize(a, v); }
-void MovableObject::deleteThis() { Ogre::BaseObject::deleteThis(); }
 
 unsigned int MovableObject::m_RTTI = 0;
 

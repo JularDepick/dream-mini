@@ -40,12 +40,16 @@ void google::protobuf::DescriptorProto_ExtensionRange::CheckTypeAndMergeFrom(goo
 {
 }
 
-void google::protobuf::DescriptorProto_ExtensionRange::MergePartialFromCodedStream(google::protobuf::io::CodedInputStream*)
+bool google::protobuf::DescriptorProto_ExtensionRange::MergePartialFromCodedStream(google::protobuf::io::CodedInputStream*)
 {
+  // 原库体未转写, 空档占位返回 false (该位是解析成败标志).
+  return false;
 }
 
-void google::protobuf::DescriptorProto_ExtensionRange::ByteSize()
+int google::protobuf::DescriptorProto_ExtensionRange::ByteSize() const
 {
+  // 原库体未转写, 空档占位返回 0.
+  return 0;
 }
 
 void google::protobuf::DescriptorProto_ExtensionRange::SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*)
@@ -82,14 +86,14 @@ void google::protobuf::DescriptorProto_ExtensionRange::SetCachedSize(int)
 {
 }
 
-undefined4 google::protobuf::DescriptorProto_ExtensionRange::GetReflection()
+google::protobuf::Reflection const *google::protobuf::DescriptorProto_ExtensionRange::GetReflection() const
 {
-  return (undefined4)0;
+  return GetMetadata().reflection;
 }
 
-undefined4 * google::protobuf::DescriptorProto_ExtensionRange::GetMetadata()
+google::protobuf::Metadata google::protobuf::DescriptorProto_ExtensionRange::GetMetadata() const
 {
-  return 0;
+  return google::protobuf::Metadata();
 }
 
 void google::protobuf::DescriptorProto_ExtensionRange::CopyFrom(google::protobuf::DescriptorProto_ExtensionRange const&)

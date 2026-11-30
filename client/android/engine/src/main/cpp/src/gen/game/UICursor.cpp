@@ -84,8 +84,8 @@ UICursor::UICursor()
   (*(uint32_t *)((char *)this + 0x4)) = 0;
   (*(uint32_t *)((char *)this + 0x8)) = 0;
   *puVar1 = (int)(uintptr_t)this;
-  (::new ((void *)(((uintptr_t)this) + 4)) LayoutAnchor());
-  (*(uint32_t *)((char *)this + 0x9)) = 0;
+  (::new ((void *)(((uintptr_t)this) + 0x10)) LayoutAnchor());
+  (*(uint8_t *)((char *)this + 0x24)) = 0;
   (*(uint32_t *)((char *)this + 0x34)) = 0xffffffff;
   (*(uint32_t *)((char *)this + 0x38)) = 0;
   (*(uint32_t *)((char *)this + 0x3c)) = 0;
@@ -121,7 +121,7 @@ UICursor::~UICursor()
       iVar4 = iVar4 + 0x60;
     } while (uVar3 < (uint)(((*(uint32_t *)((char *)this + 0x4)) - iVar1 >> 5) * -0x55555555));
   }
-  (::new ((void *)(((uintptr_t)this) + 4)) LayoutAnchor());
+  (::new ((void *)(((uintptr_t)this) + 0x10)) LayoutAnchor());
   if ((*(uint32_t *)((char *)this + 0x0)) != 0) {
     ::operator delete((void *)0);
   }

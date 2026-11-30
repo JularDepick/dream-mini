@@ -16,10 +16,10 @@ class StringOutputStream : public google::protobuf::io::ZeroCopyOutputStream
 {
 public:
   StringOutputStream();
-  StringOutputStream(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);
+  StringOutputStream(std::string *target);
   // ---- virtual functions, in vtable slot order ----
   virtual ~StringOutputStream();  // vt[0..1]
-  virtual void Next(void**, int*);  // vt[2] aligned-to-base:google::protobuf::io::ZeroCopyOutputStream
+  virtual bool Next(void**, int*);  // vt[2] aligned-to-base:google::protobuf::io::ZeroCopyOutputStream
   virtual void BackUp(int);  // vt[3]
   virtual void ByteCount();  // vt[4] aligned-to-base:google::protobuf::io::ZeroCopyOutputStream
   virtual undefined4 WriteAliasedRaw(void const*, int);  // vt[5]

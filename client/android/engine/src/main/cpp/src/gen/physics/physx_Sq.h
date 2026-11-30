@@ -7,8 +7,8 @@
 
 namespace physx {
 namespace Sq {
-void computeDynamicWorldAABB(physx::PxBounds3&, physx::Scb::Shape const&, _cg_ns_physx_Scb_Actor&);  // 0x0137e390
-void computeStaticWorldAABB(physx::PxBounds3&, physx::Scb::Shape const&, _cg_ns_physx_Scb_Actor&);  // 0x0137ecfc
+void computeDynamicWorldAABB(physx::PxBounds3&, physx::Scb::Shape const&, _cg_ns_physx_Scb_Actor const&);  // 0x0137e390
+void computeStaticWorldAABB(physx::PxBounds3&, physx::Scb::Shape const&, _cg_ns_physx_Scb_Actor const&);  // 0x0137ecfc
 undefined4 createAABBPruner(bool);  // 0x01367194
 }
 }

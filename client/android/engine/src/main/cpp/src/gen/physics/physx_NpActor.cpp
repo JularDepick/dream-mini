@@ -32,7 +32,7 @@ void physx::NpActor::getGlobalPose(physx::PxTransform&, physx::NpShape const&, p
 {
 }
 
-void physx::NpActor::getGlobalPose(physx::PxTransform&, physx::Scb::Shape const&, _cg_ns_physx_Scb_Actor&)
+void physx::NpActor::getGlobalPose(physx::PxTransform&, physx::Scb::Shape const&, _cg_ns_physx_Scb_Actor const&)
 {
 }
 

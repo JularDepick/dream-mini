@@ -14,16 +14,18 @@ google::protobuf::io::ConcatenatingInputStream::~ConcatenatingInputStream()
 {
 }
 
-void google::protobuf::io::ConcatenatingInputStream::Next(void const**, int*)
+bool google::protobuf::io::ConcatenatingInputStream::Next(void const**, int*)
 {
+  return false;
 }
 
 void google::protobuf::io::ConcatenatingInputStream::BackUp(int)
 {
 }
 
-void google::protobuf::io::ConcatenatingInputStream::Skip(int)
+bool google::protobuf::io::ConcatenatingInputStream::Skip(int)
 {
+  return false;
 }
 
 void google::protobuf::io::ConcatenatingInputStream::ByteCount()

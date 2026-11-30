@@ -15,68 +15,7 @@ undefined4 Ogre::EffectObject::getRTTI()
   return (undefined4)0;
 }
 
-void Ogre::EffectObject::release()
-{
-}
-
-void Ogre::EffectObject::addRef()
-{
-}
-
-undefined4 Ogre::EffectObject::getRefCount()
-{
-  return (undefined4)0;
-}
-
-void Ogre::EffectObject::_serialize(Ogre::Archive&, int)
-{
-}
-
-void Ogre::EffectObject::deleteThis()
-{
-}
-
-void Ogre::EffectObject::enableUVMask(bool, bool)
-{
-}
-
-void Ogre::EffectObject::setLiuGuangTexture(Ogre::TextureData*)
-{
-}
-
-void Ogre::EffectObject::setLiuGuangTexture(char const*)
-{
-}
-
-void Ogre::EffectObject::update(unsigned int)
-{
-}
-
-void Ogre::EffectObject::resetUpdate(bool, unsigned int)
-{
-}
-
 void Ogre::EffectObject::attachToScene(Ogre::GameScene*, bool)
-{
-}
-
-void Ogre::EffectObject::detachFromScene()
-{
-}
-
-void Ogre::EffectObject::intersectRay(Ogre::IntersectType, Ogre::Ray const&, float*)
-{
-}
-
-undefined4 Ogre::EffectObject::getAnchorWorldMatrix(int)
-{
-}
-
-void Ogre::EffectObject::invalidWorldCache()
-{
-}
-
-void Ogre::EffectObject::updateWorldCache()
 {
 }
 

@@ -2,6 +2,7 @@
 // class: RakNet::RemoteClient
 #include "gen/net/RakNet_RemoteClient.h"
 #include "gen/net/netrt.h"
+#include <sys/socket.h>
 
 RakNet::RemoteClient::RemoteClient()
 {
@@ -11,16 +12,16 @@ RakNet::RemoteClient::RemoteClient()
 // ---- Recv @ 0102cffc
 void RakNet::RemoteClient::Recv(char* p1, int n2)
 {
-  uintptr_t x3 = 0;
-  __unres(__nf<uint32_t>(this, 0x0),p1,n2,0,x3);
+  // 0x0102cffc: r3=0; r0=[this] (套接字槽 0x00); blx 0x6433b4 (GOT 0x1bbcde0) = recv.
+  ::recv((int)__slot(this, 0x0), p1, n2, 0);
   return;
 }
 
 // ---- Send @ 0102cff0
 void RakNet::RemoteClient::Send(char const* p1, unsigned int n2)
 {
-  uintptr_t x3 = 0;
-  __unres(__nf<uint32_t>(this, 0x0),p1,n2,0,x3);
+  // 0x0102cff0: r3=0; r0=[this] (套接字槽 0x00); blx 0x6433a8 (GOT 0x1bbcddc) = send.
+  ::send((int)__slot(this, 0x0), p1, n2, 0);
   return;
 }
 

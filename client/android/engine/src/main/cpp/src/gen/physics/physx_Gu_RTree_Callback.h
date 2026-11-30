@@ -7,11 +7,12 @@
 #include "gen/prelude.h"
 #include "gen/types.h"
 
+#include "gen/physics/physx_Gu_RTree.h"
+
 namespace physx {
 namespace Gu {
-namespace RTree {
 
-class Callback
+class RTree::Callback
 {
 public:
   Callback();
@@ -22,7 +23,6 @@ public:
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };
-}
 
 }
 

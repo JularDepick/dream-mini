@@ -2643,6 +2643,7 @@ namespace physx {
   class MeshBulider;
   class MeshCleaner;
   class MultiQueryInput;
+  class NpActor;
   class NpAggregate;
   class NpArticulation;
   class NpArticulationJoint;
@@ -2656,6 +2657,7 @@ namespace physx {
   class NpFactory;
   class NpMaterial;
   class NpMaterialManager;
+  class NpPhysics;
   class NpPhysicsInsertionCallback;
   class NpPtrTableStorageManager;
   class NpRigidDynamic;
@@ -2865,6 +2867,7 @@ namespace physx {
   class PxVehicleClutchDataGeneratedInfo;
   class PxVehicleClutchDataGeneratedValues;
   class PxVehicleConcurrentUpdateData;
+  class PxVehicleConstraintShader;
   class PxVehicleCopyDynamicsMap;
   class PxVehicleDifferential4WData;
   class PxVehicleDifferential4WDataGeneratedInfo;
@@ -3261,6 +3264,7 @@ namespace physx::Gu {
   class PersistentContactManifold;
   class PolygonalBox;
   class PolygonalData;
+  class RTree;
   class RTreePage;
   class RTreeTriangleData;
   class RTreeTriangleMesh;
@@ -3283,11 +3287,6 @@ namespace physx::Gu {
   class TriggerTraceSegmentCallback;
   class Vec3p;
 }
-namespace physx::Gu::RTree {
-  class Callback;
-  class CallbackRaycast;
-  class CallbackRefit;
-}
 namespace physx::IG {
   class EdgeInstance;
   class Island;
@@ -3295,12 +3294,6 @@ namespace physx::IG {
   class PostThirdPassTask;
   class SimpleIslandManager;
   class ThirdPassTask;
-}
-namespace physx::NpActor {
-  class Offsets;
-}
-namespace physx::NpPhysics {
-  class MeshDeletionListener;
 }
 namespace physx::NpScene {
   class SceneCompletion;
@@ -3310,10 +3303,6 @@ namespace physx::PxConvexMeshCookingResult {
 }
 namespace physx::PxTriangleMeshCookingResult {
   class Enum;
-}
-namespace physx::PxVehicleConstraintShader {
-  class StickyTireConstraintData;
-  class SuspLimitConstraintData;
 }
 namespace physx::RTreeCooker {
   class RemapCallback;
@@ -3342,6 +3331,7 @@ namespace physx::Sc {
   class ContactReportAllocationManager;
   class ContactStreamManager;
   class ElementInteractionMarker;
+  class ElementSim;
   class ElementSimInteraction;
   class FilteringContext;
   class Interaction;
@@ -3367,11 +3357,8 @@ namespace physx::Sc {
   class TriggerInteraction;
   class TriggerPairExtraData;
 }
-namespace physx::Sc::ElementSim {
-  class ElementInteractionIterator;
-  class ElementInteractionReverseIterator;
-}
 namespace physx::Scb {
+  class Actor;
   class Aggregate;
   class Articulation;
   class ArticulationJoint;
@@ -3383,9 +3370,6 @@ namespace physx::Scb {
   class RigidStatic;
   class Scene;
   class Shape;
-}
-namespace physx::Scb::Actor {
-  class Offsets;
 }
 namespace physx::Sq {
   class AABBPruner;
@@ -3718,11 +3702,11 @@ class _cg_ns_ozcollide_AABBTreePoly_SphereColResult { public: unsigned char _opa
 class _cg_ns_physx_Dy_ThreadContext { public: unsigned char _opaque[0x40]; };
 class _cg_ns_physx_Dy_ThreadContext_ThreadSimStats { public: unsigned char _opaque[0x40]; };
 class _cg_ns_physx_GrbTrimeshCookerHelper_SortedNeighbor { public: unsigned char _opaque[0x40]; };
-class _cg_ns_physx_Gu_RTree { public: unsigned char _opaque[0x40]; };
+using _cg_ns_physx_Gu_RTree = physx::Gu::RTree;  // 真类别名 (types-ns-fix: RTree 已还原为真 class)
 class _cg_ns_physx_IG_Node { public: unsigned char _opaque[0x40]; };
 class _cg_ns_physx_NpScene { public: unsigned char _opaque[0x40]; };
-class _cg_ns_physx_Sc_ElementSim { public: unsigned char _opaque[0x40]; };
-class _cg_ns_physx_Scb_Actor { public: unsigned char _opaque[0x40]; };
+using _cg_ns_physx_Sc_ElementSim = physx::Sc::ElementSim;  // 真类别名 (types-ns-fix: ElementSim 已还原为真 class)
+using _cg_ns_physx_Scb_Actor = physx::Scb::Actor;  // 真类别名 (types-ns-fix: Actor 已还原为真 class)
 class _cg_ns_physx_pvdsdk_PvdInstanceDataStream { public: unsigned char _opaque[0x40]; };
 class _cg_ns_std_va_list { public: unsigned char _opaque[0x40]; };
 class _cg_ph_IplImage { public: unsigned char _opaque[0x40]; };
@@ -4265,7 +4249,7 @@ class _cg_tmpl_gnu_cxx_normal_iterator_google_protobuf_Message_std_vector_google
 class _cg_tmpl_gnu_cxx_normal_iterator_std_basic_string_char_std_char_traits_char_std_allocator_char_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char { public: unsigned char _opaque[0x40]; };  // __gnu_cxx::__normal_iterator<std::basic_string<char, std::char_traits<char>, std::allocator<char> >**, std::vector<std::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char> >*> > >
 class _cg_tmpl_google_protobuf_RepeatedField_float { public: unsigned char _opaque[0x40]; };  // google::protobuf::RepeatedField<float>*
 class _cg_tmpl_google_protobuf_RepeatedField_float_const { public: unsigned char _opaque[0x40]; };  // google::protobuf::RepeatedField<float> const*
-class _cg_tmpl_google_protobuf_RepeatedField_int { public: unsigned char _opaque[0x40]; };  // google::protobuf::RepeatedField<int>*
+namespace google::protobuf { template<class Element> class RepeatedField; }  // google::protobuf::RepeatedField<int>* (真模板见 gen/data/google_protobuf_RepeatedField.h)
 class _cg_tmpl_google_protobuf_RepeatedField_unsigned_int { public: unsigned char _opaque[0x40]; };  // google::protobuf::RepeatedField<unsigned int>*
 class _cg_tmpl_google_protobuf_RepeatedField_unsigned_long_long { public: unsigned char _opaque[0x40]; };  // google::protobuf::RepeatedField<unsigned long long>*
 class _cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_IntertactData { public: unsigned char _opaque[0x40]; };  // google::protobuf::RepeatedPtrField<game::common::PB_IntertactData>*

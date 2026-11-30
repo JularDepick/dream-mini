@@ -50,7 +50,7 @@ public:
   void onRequestAccepted(RakNet::Packet*);  // 0x0086404c
   int onTick();  // 0x00864de8
   void openNatpunch();  // 0x00863558
-  void raknetguid2uin(RakNet::RakNetGUID const&);  // 0x00863198
+  int raknetguid2uin(RakNet::RakNetGUID const&);  // 0x00863198  原库返回 ToUint32 结果
   bool send(int, char*, unsigned int, PacketReliability, PacketPriority, int);  // 0x00862db8
   void sendBroadcast(char*, unsigned int, PacketReliability);  // 0x00863660
   void setHandler(UDPConnectionHandler*);  // 0x00862d7c
@@ -61,7 +61,9 @@ public:
   void setPunchIPPort(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, unsigned short);  // 0x00862d84
   void setRentPassword(char const*);  // 0x008638c0
   undefined4 udpInit(int);  // 0x008631a0
-  void uin2raknetguid(int, RakNet::RakNetGUID&);  // 0x00862fe0
+  // 原库是 static 成员: 体里不读 this (r0 直接当第一个实参 = snprintf 的 %d),
+  // 两个调用点 (0x00864592 / 0x00864016) 都只传 r0=uin, r1=&guid, 不传 this.
+  static void uin2raknetguid(int, RakNet::RakNetGUID&);  // 0x00862fe0
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char f0004_u8;  // certain
   unsigned char f0005_u8;  // high

@@ -49,7 +49,7 @@ public:
   void setUserdataStr(char const*);  // 0x006f7fe4
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[2];
-  unsigned short f0002_u16;  // guess
+  unsigned char _pad_0002[2];
   unsigned int f0004_u32;  // certain
   unsigned int f0008_u32;  // high
   unsigned int f000c_u32;  // certain
@@ -73,7 +73,7 @@ public:
 struct BackPackGrid_layout32
 {
   unsigned char _pad_0000[2];
-  unsigned short f0002_u16;
+  unsigned char _pad_0002[2];
   unsigned int f0004_u32;
   unsigned int f0008_u32;
   unsigned int f000c_u32;

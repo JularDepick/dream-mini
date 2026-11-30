@@ -77,10 +77,10 @@ DialogueDef::DialogueDef()
   uint8_t auStack_1c [8];
 
   iVar1 = iRam007e64f8;
-  stub_stub_func_0x00a37990(((uintptr_t)this) + 1,__b_p1 + 1);
+  stub_stub_func_0x00a37990(((uintptr_t)this) + 0x4,__b_p1 + 0x4);
   (*(uint32_t *)((char *)this + 0x8)) = stub___fldd((uintptr_t)__b_p1, (2) * 4);
-  stub_stub_func_0x00a37990(((uintptr_t)this) + 3,__b_p1 + 3);
-  stub_stub_func_0x00a37990(((uintptr_t)this) + 4,__b_p1 + 4);
+  stub_stub_func_0x00a37990(((uintptr_t)this) + 0xc,__b_p1 + 0xc);
+  stub_stub_func_0x00a37990(((uintptr_t)this) + 0x10,__b_p1 + 0x10);
   iVar4 = stub___fldd((uintptr_t)__b_p1, (6) * 4) - stub___fldd((uintptr_t)__b_p1, (5) * 4);
   (*(uint32_t *)((char *)this + 0x14)) = 0;
   (*(uint32_t *)((char *)this + 0x18)) = 0;
@@ -111,7 +111,7 @@ DialogueDef::DialogueDef()
   (*(uint32_t *)((char *)this + 0x1c)) = iVar3 + iVar4;
   uVar2 = stub_stub_func_0x007e6164(ui01_fldd((uintptr_t)__b_p1, (5) * 4),ui01_fldd((uintptr_t)__b_p1, (6) * 4));
   (*(uint32_t *)((char *)this + 0x18)) = uVar2;
-  stub_stub_func_0x00a37990(((uintptr_t)this) + 8,__b_p1 + 8);
+  stub_stub_func_0x00a37990(((uintptr_t)this) + 0x20,__b_p1 + 0x20);
   return;
 }
 
@@ -126,10 +126,10 @@ DialogueDef::DialogueDef(DialogueDef const& p1)
   uint8_t auStack_1c [8];
 
   iVar1 = iRam007e64f8;
-  stub_stub_func_0x00a37990(((uintptr_t)this) + 1,__b_p1 + 1);
+  stub_stub_func_0x00a37990(((uintptr_t)this) + 0x4,__b_p1 + 0x4);
   (*(uint32_t *)((char *)this + 0x8)) = stub___fldd((uintptr_t)__b_p1, (2) * 4);
-  stub_stub_func_0x00a37990(((uintptr_t)this) + 3,__b_p1 + 3);
-  stub_stub_func_0x00a37990(((uintptr_t)this) + 4,__b_p1 + 4);
+  stub_stub_func_0x00a37990(((uintptr_t)this) + 0xc,__b_p1 + 0xc);
+  stub_stub_func_0x00a37990(((uintptr_t)this) + 0x10,__b_p1 + 0x10);
   iVar4 = stub___fldd((uintptr_t)__b_p1, (6) * 4) - stub___fldd((uintptr_t)__b_p1, (5) * 4);
   (*(uint32_t *)((char *)this + 0x14)) = 0;
   (*(uint32_t *)((char *)this + 0x18)) = 0;
@@ -160,7 +160,7 @@ DialogueDef::DialogueDef(DialogueDef const& p1)
   (*(uint32_t *)((char *)this + 0x1c)) = iVar3 + iVar4;
   uVar2 = stub_stub_func_0x007e6164(ui01_fldd((uintptr_t)__b_p1, (5) * 4),ui01_fldd((uintptr_t)__b_p1, (6) * 4));
   (*(uint32_t *)((char *)this + 0x18)) = uVar2;
-  stub_stub_func_0x00a37990(((uintptr_t)this) + 8,__b_p1 + 8);
+  stub_stub_func_0x00a37990(((uintptr_t)this) + 0x20,__b_p1 + 0x20);
   return;
 }
 

@@ -61,7 +61,10 @@ undefined4 TraceRoute::_run()
 // ---- getClassName @ 00b0319c
 int TraceRoute::getClassName()
 {
-  return __unres() + 0xb031a2;
+  // 0x00b0319c: ldr r0,=<字面量池>; add r0,pc -> 返回 0x19c6e58 处的 "\"TraceRoute\"".
+  // 原库返回 char const*, 但这条虚函数在 Ogre::OSThread (src/gen/render, 不在本批范围) 声明成
+  // int 且 override 链固定, 32 位镜像里指针与 int 同为 4 字节, 这里按声明类型强转, 机器行为一致.
+  return (int)(intptr_t)"TraceRoute";
 }
 
 // ---- addTraceRouteIpToList @ 00b03420

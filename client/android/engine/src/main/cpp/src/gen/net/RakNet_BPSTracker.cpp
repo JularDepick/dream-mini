@@ -4,7 +4,7 @@
 #include "gen/net/netrt.h"
 
 // ---- ClearExpired1 @ 01024c20
-void RakNet::BPSTracker::ClearExpired1(unsigned long long n1)
+void RakNet::BPSTracker::ClearExpired1(void* self, unsigned long long n1)
 {
   uintptr_t x2 = 0;
   uintptr_t x3 = 0;
@@ -54,13 +54,13 @@ if (0) {
 }
 
 // ---- GetTotal1 @ 01024c18
-undefined8 RakNet::BPSTracker::GetTotal1()
+undefined8 RakNet::BPSTracker::GetTotal1(void* self)
 {
 // 编译降级: return __nf<uint64_t>(this, 0x0);
 }
 
 // ---- Reset @ 01024bb8
-void RakNet::BPSTracker::Reset(char const* p1, unsigned int n2)
+void RakNet::BPSTracker::Reset(void* self, char const* p1, unsigned int n2)
 {
 // 编译降级: __nf<uint32_t>(this, 0x8) = 0;
 // 编译降级: __nf<uint32_t>(this, 0xc) = 0;

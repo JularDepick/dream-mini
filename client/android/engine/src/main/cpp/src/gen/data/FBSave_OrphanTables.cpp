@@ -650,3 +650,45 @@ bool FBSave::Condition::Verify(flatbuffers::Verifier &verifier) const
   verifier.EndTable();
   return true;
 }
+
+// CreatePlayInfoEffectNode @0x00786ce8 的三个可缺省偏移槽 (voffset 8/6/4); 元素循环体见
+// VerifyVectorOfTables<PlayInfoEffectNode> @0x00786ffc.
+bool FBSave::PlayInfoEffectNode::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 8)) return false;  // voffset 8 (0x8): 4 字节
+  verifier.EndTable();
+  return true;
+}
+
+// saveSpringFestivalActivityFBS @0x00fa52fc 内联 EndTable(...,2) 的两个 4 字节槽
+bool FBSave::SFActivityData::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  verifier.EndTable();
+  return true;
+}
+
+// CreateSFActivityInfo @0x00fa4f1c: voffset 4 = int, voffset 6 = 表向量 SFActivityData
+// (元素内联体在 VerifyVectorOfTables<SFActivityInfo> @0x16403184 的循环体里)
+bool FBSave::SFActivityInfo::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节 int
+  if (!VerifySubVectorOfTables<FBSave::SFActivityData>(verifier, 6)) return false;  // voffset 6 (0x6): 表向量 SFActivityData
+  verifier.EndTable();
+  return true;
+}
+
+// CreateSpringFestivalActivity @0x00fa4d2c: 单个偏移槽 voffset 4 (无 Verify 实例)
+bool FBSave::SpringFestivalActivity::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节偏移槽
+  verifier.EndTable();
+  return true;
+}

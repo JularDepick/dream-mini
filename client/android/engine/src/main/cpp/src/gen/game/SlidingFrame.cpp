@@ -188,8 +188,8 @@ SlidingFrame::SlidingFrame()
   iVar1 = iVar1 + 0xc;
   (*(uint32_t *)((char *)this + 0x1dc)) = iVar1;
   (*(uint32_t *)((char *)this + 0x1e0)) = iVar1;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x179) = 0;
-  (*(uint32_t *)((char *)this + 0x5e)) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0x179) = 0;
+  (*(uint8_t *)((char *)this + 0x178)) = 0;
   (*(uint32_t *)((char *)this + 0x17c)) = 0;
   (*(uint32_t *)((char *)this + 0x180)) = 0;
   (*(uint32_t *)((char *)this + 0x1a0)) = 0;
@@ -207,24 +207,24 @@ SlidingFrame::SlidingFrame()
   (*(uint32_t *)((char *)this + 0x1b0)) = 0;
   (*(uint32_t *)((char *)this + 0x1b8)) = 0;
   iVar1 = iRam00f3aaa4;
-  (*(uint32_t *)((char *)this + 0x6d)) = 0;
-  stub_stub_func_0x0187157c(((uintptr_t)this) + 0x77,iVar1 + 0xf3a9f8,0);
-  *(uint8_t *)((int)((uintptr_t)this) + 0x17a) = 1;
+  (*(uint8_t *)((char *)this + 0x1b4)) = 0;
+  stub_stub_func_0x0187157c(((uintptr_t)this) + 0x1dc,iVar1 + 0xf3a9f8,0);
+  *(uint8_t *)(((uintptr_t)this) + 0x17a) = 1;
   (*(uint32_t *)((char *)this + 0x164)) = -1;
   (*(uint32_t *)((char *)this + 0x16c)) = -1;
   (*(uint32_t *)((char *)this + 0x1bc)) = 0;
   (*(uint32_t *)((char *)this + 0x1c0)) = 0;
   (*(uint32_t *)((char *)this + 0x1c4)) = 0;
   (*(uint32_t *)((char *)this + 0x1c8)) = 0;
-  (*(uint32_t *)((char *)this + 0x73)) = 1;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x17b) = 0;
-  (*(uint32_t *)((char *)this + 0x75)) = 0;
+  (*(uint8_t *)((char *)this + 0x1cc)) = 1;
+  *(uint8_t *)(((uintptr_t)this) + 0x17b) = 0;
+  (*(uint8_t *)((char *)this + 0x1d4)) = 0;
   (*(uint32_t *)((char *)this + 0x1d8)) = 0;
-  (*(uint32_t *)((char *)this + 0x79)) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x169) = 0;
+  (*(uint8_t *)((char *)this + 0x1e4)) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0x169) = 0;
   (*(uint32_t *)((char *)this + 0xe8)) = 0xf;
   reinterpret_cast<Frame *>(this)->SetClipState(1);
-  *(uint8_t *)((int)((uintptr_t)this) + 0x1e5) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0x1e5) = 0;
   return;
 }
 
@@ -240,14 +240,14 @@ SlidingFrame::SlidingFrame(SlidingFrame const& p1)
   (*(uint32_t *)((char *)this + 0x1dc)) = iVar1;
   (*(uint32_t *)((char *)this + 0x1e0)) = iVar1;
   (*(uint32_t *)((char *)this + 0x164)) = *(int *)(__b_p1 + 0x164);
-  (*(uint32_t *)((char *)this + 0x5a)) = *(uint8_t *)(__b_p1 + 0x168);
+  (*(uint8_t *)((char *)this + 0x168)) = *(uint8_t *)(__b_p1 + 0x168);
   (*(uint32_t *)((char *)this + 0x16c)) = *(int *)(__b_p1 + 0x16c);
   (*(uint32_t *)((char *)this + 0x170)) = *(int *)(__b_p1 + 0x170);
   (*(uint32_t *)((char *)this + 0x174)) = *(int *)(__b_p1 + 0x174);
-  (*(uint32_t *)((char *)this + 0x5e)) = *(uint8_t *)(__b_p1 + 0x178);
-  *(uint8_t *)((int)((uintptr_t)this) + 0x179) = *(uint8_t *)(__b_p1 + 0x179);
-  *(uint8_t *)((int)((uintptr_t)this) + 0x17a) = *(uint8_t *)(__b_p1 + 0x17a);
-  *(uint8_t *)((int)((uintptr_t)this) + 0x17b) = *(uint8_t *)(__b_p1 + 0x17b);
+  (*(uint8_t *)((char *)this + 0x178)) = *(uint8_t *)(__b_p1 + 0x178);
+  *(uint8_t *)(((uintptr_t)this) + 0x179) = *(uint8_t *)(__b_p1 + 0x179);
+  *(uint8_t *)(((uintptr_t)this) + 0x17a) = *(uint8_t *)(__b_p1 + 0x17a);
+  *(uint8_t *)(((uintptr_t)this) + 0x17b) = *(uint8_t *)(__b_p1 + 0x17b);
   (*(uint32_t *)((char *)this + 0x17c)) = *(int *)(__b_p1 + 0x17c);
   (*(uint32_t *)((char *)this + 0x180)) = *(int *)(__b_p1 + 0x180);
   (*(uint32_t *)((char *)this + 0x184)) = *(int *)(__b_p1 + 0x184);
@@ -279,18 +279,18 @@ SlidingFrame::SlidingFrame(SlidingFrame const& p1)
     (*(uint32_t *)((char *)this + 0x1b0)) = iVar1;
   }
   (*(uint32_t *)((char *)this + 0x1b8)) = *(int *)(__b_p1 + 0x1b8);
-  (*(uint32_t *)((char *)this + 0x6d)) = *(uint8_t *)(__b_p1 + 0x1b4);
+  (*(uint8_t *)((char *)this + 0x1b4)) = *(uint8_t *)(__b_p1 + 0x1b4);
   (*(uint32_t *)((char *)this + 0x1bc)) = *(int *)(__b_p1 + 0x1bc);
   (*(uint32_t *)((char *)this + 0x1c0)) = *(int *)(__b_p1 + 0x1c0);
   (*(uint32_t *)((char *)this + 0x1c4)) = *(int *)(__b_p1 + 0x1c4);
   (*(uint32_t *)((char *)this + 0x1c8)) = *(int *)(__b_p1 + 0x1c8);
-  (*(uint32_t *)((char *)this + 0x73)) = *(uint8_t *)(__b_p1 + 0x1cc);
+  (*(uint8_t *)((char *)this + 0x1cc)) = *(uint8_t *)(__b_p1 + 0x1cc);
   (*(uint32_t *)((char *)this + 0x1d0)) = *(int *)(__b_p1 + 0x1d0);
-  stub_stub_func_0x01871e84(((uintptr_t)this) + 0x77,__b_p1 + 0x1dc);
-  stub_stub_func_0x01871e84(((uintptr_t)this) + 0x78,__b_p1 + 0x1e0);
-  (*(uint32_t *)((char *)this + 0x75)) = *(uint8_t *)(__b_p1 + 0x1d4);
+  stub_stub_func_0x01871e84(((uintptr_t)this) + 0x1dc,__b_p1 + 0x1dc);
+  stub_stub_func_0x01871e84(((uintptr_t)this) + 0x1e0,__b_p1 + 0x1e0);
+  (*(uint8_t *)((char *)this + 0x1d4)) = *(uint8_t *)(__b_p1 + 0x1d4);
   (*(uint32_t *)((char *)this + 0x1d8)) = *(int *)(__b_p1 + 0x1d8);
-  *(uint8_t *)((int)((uintptr_t)this) + 0x1e5) = *(uint8_t *)(__b_p1 + 0x1e5);
+  *(uint8_t *)(((uintptr_t)this) + 0x1e5) = *(uint8_t *)(__b_p1 + 0x1e5);
   return;
 }
 
@@ -772,7 +772,7 @@ void SlidingFrame::Tick()
   uint32_t v3 = 0;
   stub_stub_Frame_Tick();
   if ((char)(*(uint32_t *)((char *)this + 0x1e4)) != '\0') {
-    (*(uint32_t *)((char *)this + 0x79)) = 0;
+    (*(uint8_t *)((char *)this + 0x1e4)) = 0;
     if (*(ui01_Fn *)((*(uint32_t *)((char *)this + 0x0)) + 0x74) != *(ui01_Fn *)(iRam00f3dcec + 0xf3dcde)) {
       ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 0x74)))(this,this,1,*(ui01_Fn *)(iRam00f3dcec + 0xf3dcde),v3);
     }

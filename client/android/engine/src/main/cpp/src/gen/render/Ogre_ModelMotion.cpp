@@ -26,12 +26,12 @@ namespace {
 // 对 0x3c 播放器走 vt+4(slot1, 删除析构)delete.
 inline Ogre::MotionObjLife* life_of(Ogre::ObjectMotion* motion)
 {
-  return (Ogre::MotionObjLife*)(uintptr_t)motion->GetLifeCtrl();
+  return motion->GetLifeCtrl();
 }
 
 inline bool lod_pass(Ogre::ObjectMotion* motion, int lodLevel)
 {
-  return (int)motion->f0038_u32 <= lodLevel;
+  return motion->mLodLevel <= lodLevel;
 }
 
 // Entity 真类与生成期占位指针的边界转换(虚槽声明用占位, 本类签名按原库符号用真名)
@@ -106,7 +106,7 @@ void ModelMotion::Pause(bool pause, Ogre::Entity* entity)
   for (unsigned int i = 0; i < mMotions.size(); i++) {
     Ogre::ObjectMotion* motion = mMotions[i];
     if (motion != 0) {
-      motion->OnPause(mPaused, mTime, ent_arg(entity));
+      motion->OnPause(mPaused, mTime, entity);
     }
     pause = mPaused;
   }
@@ -122,7 +122,7 @@ void ModelMotion::resetUpdate(bool pause, float time, Ogre::Entity* entity)
   for (unsigned int i = 0; i < mMotions.size(); i++) {
     Ogre::ObjectMotion* motion = mMotions[i];
     if (motion != 0) {
-      motion->OnPause(mPaused, mTime, ent_arg(entity));
+      motion->OnPause(mPaused, mTime, entity);
     }
     pause = mPaused;
   }
@@ -145,7 +145,7 @@ void ModelMotion::Update(float dt, Ogre::Entity* entity)
       if (motion != 0) {
         Ogre::MotionObjLife* life = life_of(motion);
         if (life != 0) {
-          life->Update(ent_arg(entity), mTime);
+          life->Update(entity, mTime);
         }
       }
     }
@@ -157,7 +157,7 @@ void ModelMotion::Update(float dt, Ogre::Entity* entity)
       if (motion != 0) {
         Ogre::MotionObjLife* life = life_of(motion);
         if (life != 0) {
-          life->OnEnd(ent_arg(entity));
+          life->OnEnd(entity);
         }
       }
     }
@@ -170,7 +170,7 @@ void ModelMotion::Update(float dt, Ogre::Entity* entity)
       if (motion != 0) {
         Ogre::MotionObjLife* life = life_of(motion);
         if (life != 0) {
-          life->OnRestart(ent_arg(entity), mTime);
+          life->OnRestart(entity, mTime);
         }
       }
     }
@@ -185,7 +185,7 @@ void ModelMotion::Stop(Ogre::Entity* entity)
     if (motion != 0) {
       Ogre::MotionObjLife* life = life_of(motion);
       if (life != 0) {
-        life->OnStop(ent_arg(entity));
+        life->OnStop(entity);
       }
     }
   }
@@ -204,7 +204,7 @@ void ModelMotion::DelayStop(Ogre::Entity* entity, float delay)
     if (motion != 0) {
       Ogre::MotionObjLife* life = life_of(motion);
       if (life != 0) {
-        life->OnDelayStop(ent_arg(entity), delay);
+        life->OnDelayStop(entity, delay);
       }
     }
   }
@@ -235,12 +235,12 @@ void ModelMotion::PlayMotion(Ogre::Entity* entity)
   mPlaying = true;
   for (unsigned int i = 0; i < mMotions.size(); i++) {
     Ogre::ObjectMotion* motion = mMotions[i];
-    if ((int)motion->f0038_u32 <= mLodLevel) {
-      motion->InitObject(ent_arg(entity));
+    if (motion->mLodLevel <= mLodLevel) {
+      motion->InitObject(entity);
       Ogre::MotionObjLife* life = life_of(motion);
       if (life != 0) {
-        life->OnPlay(ent_arg(entity));
-        life->Update(ent_arg(entity), mTime);
+        life->OnPlay(entity);
+        life->Update(entity, mTime);
       }
     }
   }
@@ -269,11 +269,11 @@ void ModelMotion::PlayFlashChain(Ogre::Entity* entity, int id, Ogre::Vector3 pos
         // 原库把 id 写进 motion+0x10 指向的子对象 +0x30 (子对象字段不在本批范围)
       }
       if (lod_pass(motion, mLodLevel)) {
-        motion->InitObject(ent_arg(entity));
+        motion->InitObject(entity);
         Ogre::MotionObjLife* life = life_of(motion);
         if (life != 0) {
-          life->OnPlay(ent_arg(entity));
-          life->Update(ent_arg(entity), mTime);
+          life->OnPlay(entity);
+          life->Update(entity, mTime);
         }
       }
     }
@@ -300,11 +300,11 @@ void ModelMotion::PlayForcePE(Ogre::Entity* entity, Ogre::Vector3 pos, float arg
     for (unsigned int i = 0; i < mMotions.size(); i++) {
       Ogre::ObjectMotion* motion = mMotions[i];
       if (lod_pass(motion, mLodLevel)) {
-        motion->InitObject(ent_arg(entity));
+        motion->InitObject(entity);
         Ogre::MotionObjLife* life = life_of(motion);
         if (life != 0) {
-          life->OnPlay(ent_arg(entity));
-          life->Update(ent_arg(entity), mTime);
+          life->OnPlay(entity);
+          life->Update(entity, mTime);
         }
       }
     }

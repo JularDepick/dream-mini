@@ -39,12 +39,19 @@ void physx::NpDestroy(physx::Scb::Base&)
 {
 }
 
-void physx::NpRigidDynamicGetShapes(physx::Scb::Body&, void* const*&, bool*)
+/* 返回形状个数 (原库 0x012e82e8 的 r0 = *(u16*)(PxActor+0x18), 并且 shapes 出参指向
+ * (个数==1 ? PxActor+0x14 : *(PxActor+0x14)), isAggregate = (*(int*)(PxActor+0x24) != -1)).
+ * 函数体属 gen/game 自由函数批次 (依赖 Sc::RigidCore::getPxActor 的还原), 本批只把返回类型
+ * 由 void 改成个数, 让 Scb::Scene 的调用点拿得到计数; 体落地前恒 0. */
+unsigned int physx::NpRigidDynamicGetShapes(physx::Scb::Body&, void* const*&, bool*)
 {
+  return 0u;
 }
 
-void physx::NpRigidStaticGetShapes(physx::Scb::RigidStatic&, void* const*&)
+/* 同上 (原库 0x012ec5d0): 核 = actor + sOffsets.mCoreOffset[类型], 返回 *(u16*)(PxActor+0x18). */
+unsigned int physx::NpRigidStaticGetShapes(physx::Scb::RigidStatic&, void* const*&)
 {
+  return 0u;
 }
 
 void physx::NpSetArticulationOnJoint(physx::PxArticulationJointBase&, physx::PxArticulationImpl&)

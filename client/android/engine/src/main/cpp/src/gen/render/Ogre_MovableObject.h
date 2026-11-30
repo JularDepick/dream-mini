@@ -29,13 +29,9 @@ class MovableObject : public Ogre::BaseObject
 public:
   MovableObject();
   // ---- virtual functions, in vtable slot order ----
+  // vt[1][2][3][4][7] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据见 temp/override/REPORT.md)
   virtual undefined4 getRTTI();  // vt[0] orig 0x00e97900
-  virtual void release();  // vt[1] 原库未覆盖
-  virtual void addRef();  // vt[2] 原库未覆盖
-  virtual undefined4 getRefCount();  // vt[3] 原库未覆盖
-  virtual void _serialize(Ogre::Archive&, int);  // vt[4] 原库未覆盖
   virtual ~MovableObject();  // vt[5..6] orig 0x00e9790c
-  virtual void deleteThis();  // vt[7] 原库未覆盖
   virtual void enableUVMask(bool, bool);  // vt[8] orig 0x00e9617c
   virtual void setLiuGuangTexture(Ogre::TextureData*);  // vt[9] orig 0x00e96180
   virtual void setLiuGuangTexture(char const*);  // vt[10] orig 0x00e96184

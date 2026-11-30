@@ -115,7 +115,7 @@ HonorFrameContainer::HonorFrameContainer()
   int iVar1;
 
   (*(uint32_t *)((char *)this + 0x4)) = 0;
-  (*(uint32_t *)((char *)this + 0x2)) = 0;
+  (*(uint8_t *)((char *)this + 0x8)) = 0;
   (*(uint32_t *)((char *)this + 0xc)) = 0;
   (*(uint32_t *)((char *)this + 0x10)) = 0;
   (*(uint32_t *)((char *)this + 0x14)) = 0;
@@ -124,8 +124,8 @@ HonorFrameContainer::HonorFrameContainer()
   (*(uint32_t *)((char *)this + 0x28)) = 0;
   (*(uint32_t *)((char *)this + 0x2c)) = 0;
   (*(uint32_t *)((char *)this + 0x30)) = 0;
-  (*(uint32_t *)((char *)this + 0x10)) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x41) = 0;
+  (*(uint8_t *)((char *)this + 0x40)) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0x41) = 0;
   (*(uint32_t *)((char *)this + 0x1c)) = -1;
   iVar1 = iRam00dd8784;
   (*(uint32_t *)((char *)this + 0x44)) = 0;
@@ -133,8 +133,8 @@ HonorFrameContainer::HonorFrameContainer()
   iVar1 = *(int *)(iVar1 + 0xdd876e);
   (*(uint32_t *)((char *)this + 0x4c)) = 0;
   (*(uint32_t *)((char *)this + 0x18)) = 0;
-  (*(uint32_t *)((char *)this + 0x14)) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x52) = 0;
+  (*(uint16_t *)((char *)this + 0x50)) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0x52) = 0;
   (*(uint32_t *)((char *)this + 0x54)) = 0;
   return;
 }
@@ -147,7 +147,7 @@ HonorFrameContainer::HonorFrameContainer(int n1, int n2, WCoord const& p3)
 
   iVar1 = iRam00dd87dc;
   (*(uint32_t *)((char *)this + 0x4)) = 0;
-  (*(uint32_t *)((char *)this + 0x2)) = 0;
+  (*(uint8_t *)((char *)this + 0x8)) = 0;
   iVar1 = *(int *)(iVar1 + 0xdd8796);
   (*(uint32_t *)((char *)this + 0xc)) = 0;
   (*(uint32_t *)((char *)this + 0x10)) = 0;
@@ -158,7 +158,7 @@ HonorFrameContainer::HonorFrameContainer(int n1, int n2, WCoord const& p3)
   (*(uint32_t *)((char *)this + 0x2c)) = stub___fldd((uintptr_t)__b_p3, (1) * 4);
   (*(uint32_t *)((char *)this + 0x30)) = stub___fldd((uintptr_t)__b_p3, (2) * 4);
   (*(uint32_t *)((char *)this + 0x10)) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x41) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0x41) = 0;
   (*(uint32_t *)((char *)this + 0x1c)) = -1;
   iVar1 = iRam00dd87e0;
   (*(uint32_t *)((char *)this + 0x44)) = 0;
@@ -167,7 +167,7 @@ HonorFrameContainer::HonorFrameContainer(int n1, int n2, WCoord const& p3)
   (*(uint32_t *)((char *)this + 0x4c)) = 0;
   (*(uint32_t *)((char *)this + 0x18)) = 0;
   (*(uint32_t *)((char *)this + 0x14)) = n1;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x52) = n2;
+  *(uint8_t *)(((uintptr_t)this) + 0x52) = n2;
   (*(uint32_t *)((char *)this + 0x54)) = 0;
   return;
 }

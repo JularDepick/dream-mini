@@ -3210,9 +3210,9 @@ void RakNet::RakPeer::ChangeSystemAddress(RakNet::RakNetGUID n1, RakNet::SystemA
 // ---- AllocatePacket @ 0101a9e0
 void RakNet::RakPeer::AllocatePacket(unsigned int n1)
 {
-  uintptr_t x2 = 0;
-  uintptr_t x3 = 0;
-  __unres(((uintptr_t)this),n1,__unres() + 0x101a9ea,__unres(),x3);
+  // 0x0101a9e0: 尾调用 AllocPacket(n1, "RakNet/Source/RakPeer.cpp", 0xb48=2888); r2 是文件名字面量
+  // (0x1a8b708), r3 是原库 _FILE_AND_LINE_ 行号.
+  this->AllocPacket(n1, "F:/trunk/env2/client/miniModule/RakNet/Source/RakPeer.cpp", 0xb48);
   return;
 }
 

@@ -15,7 +15,7 @@ public:
   ~RichTextLine();
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[4];
-  unsigned int f0004_u32;  // certain
+  unsigned char _pad_0004[4];
   unsigned int f0008_u32;  // certain
   unsigned int f000c_u32;  // certain
   unsigned int f0010_ptr;  // certain
@@ -29,7 +29,7 @@ public:
 struct RichTextLine_layout32
 {
   unsigned char _pad_0000[4];
-  unsigned int f0004_u32;
+  unsigned char _pad_0004[4];
   unsigned int f0008_u32;
   unsigned int f000c_u32;
   unsigned int f0010_ptr;

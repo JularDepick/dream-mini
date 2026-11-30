@@ -25,12 +25,14 @@ void AddBitsAndReallocate(RakNet::BitStream *bs, unsigned int n)
     uint32_t bytes = (grown + 7u) >> 3;
     if (old == bs->f0011_u8x256) {
       if (0x100u < bytes) {
-        unsigned char *fresh = (unsigned char *)::malloc(bytes);
+        // 原库这里经 rakMalloc_Ex 钩子 (镜像 0x01bba71c, 行 0x2cf=719), 默认实现即 malloc.
+        unsigned char *fresh = (unsigned char *)rakMalloc_Ex(bytes, "BitStream.cpp", 0x2cf);
         bs->f000c_ptr = fresh;
         ::memcpy(fresh, old, (alloc + 7u) >> 3);
       }
     } else {
-      bs->f000c_ptr = (unsigned char *)::realloc(old, bytes);
+      // 堆缓冲走 rakRealloc_Ex (行 0x2d8=728), 与原库同一处钩子.
+      bs->f000c_ptr = (unsigned char *)rakRealloc_Ex(old, bytes, "BitStream.cpp", 0x2d8);
     }
   }
   if (bs->f0004_u32 < need) bs->f0004_u32 = need;

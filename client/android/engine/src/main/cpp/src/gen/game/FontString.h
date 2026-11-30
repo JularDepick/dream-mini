@@ -53,9 +53,9 @@ public:
   unsigned char _pad_002a[1];
   // f002b_unknown: width unknown (guess)
   unsigned char _pad_002b[1];
-  unsigned int f002c_u32;  // high
+  unsigned char _pad_002c[4];
   unsigned int f0030_u32;  // high
-  unsigned int f0034_u32;  // high
+  unsigned char _pad_0034[4];
   unsigned int f0038_u32;  // high
   unsigned char _pad_003c[8];
   // f0044_unknown: width unknown (guess)
@@ -133,9 +133,9 @@ struct FontString_layout32
   unsigned char f0029_u8;
   unsigned char _pad_002a[1];
   unsigned char _pad_002b[1];
-  unsigned int f002c_u32;
+  unsigned char _pad_002c[4];
   unsigned int f0030_u32;
-  unsigned int f0034_u32;
+  unsigned char _pad_0034[4];
   unsigned int f0038_u32;
   unsigned char _pad_003c[8];
   unsigned char _pad_0044[1];

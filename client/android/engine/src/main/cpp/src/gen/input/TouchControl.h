@@ -43,7 +43,7 @@ public:
   bool isLockCamera();  // 0x00a4aa84
   undefined1 isRockerMode();  // 0x00a4ab7c
   char isShowRocker();  // 0x00a4aa10
-  void onInputEvent(Ogre::InputEvent const&);  // 0x00a519e4
+  bool onInputEvent(Ogre::InputEvent const&);  // 0x00a519e4 (符号表按 void 记, 调用点用返回值)
   void renderDigProgress(float);  // 0x00a4c610
   void renderNoviceUIEffect();  // 0x00a4a9c4
   void renderOverheatProgress(float);  // 0x00a53184
@@ -242,8 +242,7 @@ public:
   unsigned char f02e0_u8;  // high
   unsigned char _pad_02e1[3];
   unsigned int f02e4_u32;  // certain
-  // f02e8_unknown: width unknown (guess)
-  unsigned char _pad_02e8[1];
+  unsigned char f02e8_u8;  // certain (构造期置 1)
   unsigned char f02e9_u8;  // certain
   unsigned char _pad_02ea[2];
   unsigned int f02ec_u32;  // certain
@@ -460,7 +459,7 @@ struct TouchControl_layout32
   unsigned char f02e0_u8;
   unsigned char _pad_02e1[3];
   unsigned int f02e4_u32;
-  unsigned char _pad_02e8[1];
+  unsigned char f02e8_u8;
   unsigned char f02e9_u8;
   unsigned char _pad_02ea[2];
   unsigned int f02ec_u32;

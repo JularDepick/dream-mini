@@ -93,7 +93,7 @@ static inline intptr_t stub_stub_func_0x00a37a0c(...) { return 0; }
 BlockButton::BlockButton()
 {
   ((void)0);
-  (*(uint32_t *)((char *)this + 0x2a)) = 0;
+  (*(uint8_t *)((char *)this + 0xa8)) = 0;
   (*(uint32_t *)((char *)this + 0xac)) = 0;
   (*(uint32_t *)((char *)this + 0xb0)) = 0;
   return;

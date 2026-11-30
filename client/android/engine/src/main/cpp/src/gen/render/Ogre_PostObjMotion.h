@@ -10,29 +10,33 @@
 
 namespace Ogre {
 
+class Entity;
+
+class MotionObjLife;
+
 class PostObjMotion : public Ogre::ObjectMotion
 {
 public:
   PostObjMotion();
   // ---- virtual functions, in vtable slot order ----
-  virtual void InitObject(_cg_ns_Ogre_Entity*);  // vt[0]
-  virtual void StartObject(_cg_ns_Ogre_Entity*);  // vt[1]
-  virtual void EndObject(_cg_ns_Ogre_Entity*);  // vt[2]
-  virtual void StopObject(_cg_ns_Ogre_Entity*);  // vt[3]
-  virtual void DelayStopObject(_cg_ns_Ogre_Entity*, float);  // vt[4]
-  virtual void UpdateData(float, _cg_ns_Ogre_Entity*);  // vt[5]
-  virtual void OnPause(bool, float, _cg_ns_Ogre_Entity*);  // vt[6]
-  virtual undefined4 GetParent();  // vt[7]
+  virtual void InitObject(Ogre::Entity*);  // vt[0]
+  virtual void StartObject(Ogre::Entity*);  // vt[1]
+  virtual void EndObject(Ogre::Entity*);  // vt[2]
+  virtual void StopObject(Ogre::Entity*);  // vt[3]
+  virtual void DelayStopObject(Ogre::Entity*, float);  // vt[4]
+  virtual void UpdateData(float, Ogre::Entity*);  // vt[5]
+  virtual void OnPause(bool, float, Ogre::Entity*);  // vt[6]
+  virtual Ogre::ObjectMotion* GetParent();  // vt[7]
   virtual void SetParent(Ogre::ObjectMotion*);  // vt[8]
-  virtual void OnRestartObject(_cg_ns_Ogre_Entity*, float);  // vt[9]
+  virtual void OnRestartObject(Ogre::Entity*, float);  // vt[9]
   virtual void SetLodLevel(Ogre::LOD_LEVEL);  // vt[10]
   virtual void SetLodLevel(int);  // vt[11]
-  virtual void OnChildStart(Ogre::ObjectMotion*, _cg_ns_Ogre_Entity*);  // vt[12]
-  virtual void OnChildEnd(Ogre::ObjectMotion*, _cg_ns_Ogre_Entity*);  // vt[13]
-  virtual void OnChildStop(Ogre::ObjectMotion*, _cg_ns_Ogre_Entity*);  // vt[14]
-  virtual void OnChildUpdate(Ogre::ObjectMotion*, float, _cg_ns_Ogre_Entity*);  // vt[15]
+  virtual void OnChildStart(Ogre::ObjectMotion*, Ogre::Entity*);  // vt[12]
+  virtual void OnChildEnd(Ogre::ObjectMotion*, Ogre::Entity*);  // vt[13]
+  virtual void OnChildStop(Ogre::ObjectMotion*, Ogre::Entity*);  // vt[14]
+  virtual void OnChildUpdate(Ogre::ObjectMotion*, float, Ogre::Entity*);  // vt[15]
   virtual ~PostObjMotion();  // vt[16..17]
-  virtual undefined4 GetLifeCtrl();  // vt[18]
+  virtual Ogre::MotionObjLife* GetLifeCtrl();  // vt[18]
   virtual undefined4 GetState();  // vt[19]
   virtual void ResourceLoaded(Ogre::Resource*, void*);  // vt[20]
   virtual void _vt21();  // vt[21] unresolved

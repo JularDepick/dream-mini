@@ -16,12 +16,12 @@ class ReflectionOps
 public:
   ReflectionOps();
   // ---- non-virtual member functions ----
-  void Clear(google::protobuf::Message*);  // 0x01664fe0
-  void Copy(google::protobuf::Message const&, google::protobuf::Message*);  // 0x016654fc
-  void DiscardUnknownFields(google::protobuf::Message*);  // 0x01665040
-  void FindInitializationErrors(google::protobuf::Message const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x016655f8
-  undefined4 IsInitialized(google::protobuf::Message const&);  // 0x01665518
-  void Merge(google::protobuf::Message const&, google::protobuf::Message*);  // 0x01665114
+  static void Clear(google::protobuf::Message*);  // 0x01664fe0
+  static void Copy(google::protobuf::Message const&, google::protobuf::Message*);  // 0x016654fc
+  static void DiscardUnknownFields(google::protobuf::Message*);  // 0x01665040
+  static void FindInitializationErrors(google::protobuf::Message const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x016655f8
+  static undefined4 IsInitialized(google::protobuf::Message const&);  // 0x01665518
+  static void Merge(google::protobuf::Message const&, google::protobuf::Message*);  // 0x01665114
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x50];
 };

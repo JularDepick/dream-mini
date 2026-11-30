@@ -15,24 +15,10 @@ class Camera : public Ogre::MovableObject
 public:
   Camera();
   // ---- virtual functions, in vtable slot order ----
+  // vt[1][2][3][4][7][8][9][10][12][13][14][15][16][17][18] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据见 temp/override/REPORT.md)
   virtual undefined4 getRTTI();  // vt[0]
-  virtual void release();  // vt[1]
-  virtual void addRef();  // vt[2]
-  virtual undefined4 getRefCount();  // vt[3]
-  virtual void _serialize(Ogre::Archive&, int);  // vt[4]
   virtual ~Camera();  // vt[5..6]
-  virtual void deleteThis();  // vt[7]
-  virtual void enableUVMask(bool, bool);  // vt[8]
-  virtual void setLiuGuangTexture(Ogre::TextureData*);  // vt[9]
-  virtual void setLiuGuangTexture(char const*);  // vt[10]
   virtual void update(unsigned int);  // vt[11]
-  virtual void resetUpdate(bool, unsigned int);  // vt[12]
-  virtual void attachToScene(Ogre::GameScene*, bool);  // vt[13]
-  virtual void detachFromScene();  // vt[14]
-  virtual void intersectRay(Ogre::IntersectType, Ogre::Ray const&, float*);  // vt[15]
-  virtual undefined4 getAnchorWorldMatrix(int);  // vt[16]
-  virtual void invalidWorldCache();  // vt[17]
-  virtual void updateWorldCache();  // vt[18]
   // ---- non-virtual member functions ----
   void canSeePointInWorld(Ogre::WorldPos const&);  // 0x00ebc214
   void copyMembers(Ogre::Camera*);  // 0x00ebb140

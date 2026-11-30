@@ -11,20 +11,20 @@
 #include "gen/types.h"
 
 #include "gen/physics/physx_Sc_ArticulationJointCore.h"
+#include "gen/physics/physx_Scb_Base.h"
 
 namespace physx {
 namespace Scb {
 
-class ArticulationJoint
+// 前 0x0c 字节与 Scb::Base 完全同构 (场景 / 控制标志 / 流), 直接继承基类.
+class ArticulationJoint : public Base
 {
 public:
   ArticulationJoint();
   // ---- non-virtual member functions ----
   void syncState();  // 0x011e4220
   // ---- fields ----
-  unsigned int mScene;      // +0x00 Scb::Scene* 的 4 字节指针槽
-  unsigned int mCtrlFlags;  // +0x04
-  unsigned int mStream;     // +0x08 流指针的 4 字节指针槽
+  // +0x00..0x0b 由 Scb::Base 提供
   physx::Sc::ArticulationJointCore mCore;  // +0x0c
 };
 }

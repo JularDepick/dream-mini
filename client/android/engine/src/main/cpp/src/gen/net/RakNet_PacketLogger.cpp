@@ -4,6 +4,7 @@
 #include "gen/net/netrt.h"
 #include "gen/net/RakNet_RakNetGUID.h"
 #include "gen/net/RakNet_SystemAddress.h"
+#include <stdio.h>
 
 // ---- PacketLogger @ 01014ff8
 RakNet::PacketLogger::PacketLogger()
@@ -418,8 +419,9 @@ void RakNet::PacketLogger::LogHeader()
 // ---- WriteLog @ 01014f58
 void RakNet::PacketLogger::WriteLog(char const* p1)
 {
-  __unres(p1);
-  return;
+  // 0x01014f58: r0=r1 后 blx PLT 0x6426ac, 该槽 (GOT 0x1bbc988) 是 puts —— 只把字符串打到
+  // stdout, 不碰 this. 与 RakNet 用 printf 族输出日志的口径一致.
+  ::puts(p1);
 }
 
 // ---- WriteMiscellaneous @ 0101536c
@@ -476,7 +478,9 @@ void RakNet::PacketLogger::SetPrintAcks(bool b1)
 // ---- SetPrefix @ 01014f7c
 void RakNet::PacketLogger::SetPrefix(char const* p1)
 {
-  __unres(((uintptr_t)((uintptr_t)this) + 15),p1,0xff);
+  // 0x01014f7c: r0=this+0x0f, r1=src, r2=0xff -> PLT 0x642424 (GOT 0x1bbc8b0) = strncpy;
+  // 再 strb #0 到 this+0x10e (= &f000f_u8x256[255]).
+  ::strncpy((char *)this->f000f_u8x256, p1, 0xff);
   this->f000f_u8x256[255] = 0;  // 0x10e = 0x0f + 0xff
   return;
 }
@@ -484,8 +488,10 @@ void RakNet::PacketLogger::SetPrefix(char const* p1)
 // ---- SetSuffix @ 01014f94
 void RakNet::PacketLogger::SetSuffix(char const* p1)
 {
-  __unres(((uintptr_t)((uintptr_t)this) + 271),p1,0xff);
-  // 未还原: *(undefined1 *)(param_1 + iRam01014fac) = 0;
+  // 0x01014f94: r0=this+0x10f, r1=src, r2=0xff -> 同一条 strncpy; 再把字面量 0x20e
+  // (= &f010f_u8x256[255]) 处写 0.
+  ::strncpy((char *)this->f010f_u8x256, p1, 0xff);
+  this->f010f_u8x256[255] = 0;
   return;
 }
 
@@ -543,12 +549,11 @@ void RakNet::PacketLogger::DestroyInstance(RakNet::PacketLogger* p1)
 }
 
 // ---- GetInstance @ 01015024
-undefined4 RakNet::PacketLogger::GetInstance()
+RakNet::PacketLogger *RakNet::PacketLogger::GetInstance()
 {
-  uint32_t uVar1 = 0;
-  uVar1 = __unres(0x210);
-  __unres();
-  return uVar1;
+  // 0x01015024: movs r0,#0x84; lsls r0,r0,#2 (=0x210 = sizeof) -> operator new -> PacketLogger()
+  // -> 返回该指针. 体里不读 this, 是静态工厂.
+  return new PacketLogger();
 }
 
 // ---- GetLocalTime @ 01015154

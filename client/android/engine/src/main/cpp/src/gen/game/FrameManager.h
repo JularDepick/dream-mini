@@ -125,11 +125,11 @@ public:
   unsigned int f004c_u32;  // certain
   // f0050_unknown: width unknown (guess)
   unsigned char _pad_0050[4];
-  unsigned int f0054_u32;  // certain
+  unsigned char _pad_0054[4];
   unsigned int f0058_u32;  // certain
-  unsigned int f005c_u32;  // certain
+  unsigned char _pad_005c[4];
   unsigned int f0060_u32;  // certain
-  unsigned int f0064_u32;  // certain
+  unsigned char _pad_0064[4];
   unsigned int f0068_ptr;  // certain
   unsigned int f006c_ptr;  // certain
   unsigned int f0070_ptr;  // certain
@@ -255,11 +255,11 @@ struct FrameManager_layout32
   unsigned int f0048_u32;
   unsigned int f004c_u32;
   unsigned char _pad_0050[4];
-  unsigned int f0054_u32;
+  unsigned char _pad_0054[4];
   unsigned int f0058_u32;
-  unsigned int f005c_u32;
+  unsigned char _pad_005c[4];
   unsigned int f0060_u32;
-  unsigned int f0064_u32;
+  unsigned char _pad_0064[4];
   unsigned int f0068_ptr;
   unsigned int f006c_ptr;
   unsigned int f0070_ptr;

@@ -17,8 +17,8 @@ public:
   SceneQueryManager(physx::Scb::Scene&, physx::PxPruningStructureType::Enum, physx::PxPruningStructureType::Enum, unsigned int, physx::PxSceneLimits const&);
   ~SceneQueryManager();
   // ---- non-virtual member functions ----
-  void addCompoundShape(physx::Gu::BVHStructure const&, unsigned int, physx::PxTransform const&, unsigned int*, physx::Scb::Shape const**, _cg_ns_physx_Scb_Actor&);  // 0x012847e4
-  uint addPrunerShape(physx::Scb::Shape const&, _cg_ns_physx_Scb_Actor&, bool, unsigned int, physx::PxBounds3 const*, bool);  // 0x012840cc
+  void addCompoundShape(physx::Gu::BVHStructure const&, unsigned int, physx::PxTransform const&, unsigned int*, physx::Scb::Shape const**, _cg_ns_physx_Scb_Actor const&);  // 0x012847e4
+  uint addPrunerShape(physx::Scb::Shape const&, _cg_ns_physx_Scb_Actor const&, bool, unsigned int, physx::PxBounds3 const*, bool);  // 0x012840cc
   void addPruningStructure(physx::Sq::PruningStructure const&);  // 0x01284754
   void afterSync(physx::PxSceneQueryUpdateMode::Enum);  // 0x01284468
   int flushMemory();  // 0x01284b7c

@@ -43,7 +43,7 @@ public:
   unsigned char _pad_0004[4];
   unsigned int f0008_u32;  // high
   unsigned char _pad_000c[30];
-  unsigned char f002a_u8;  // high
+  unsigned char _pad_002a[1];
   unsigned char _pad_002b[126];
   unsigned char f00a9_u8;  // high
   unsigned char _pad_00aa[18];
@@ -62,7 +62,7 @@ struct BlockBasketFrame_layout32
   unsigned char _pad_0004[4];
   unsigned int f0008_u32;
   unsigned char _pad_000c[30];
-  unsigned char f002a_u8;
+  unsigned char _pad_002a[1];
   unsigned char _pad_002b[126];
   unsigned char f00a9_u8;
   unsigned char _pad_00aa[18];

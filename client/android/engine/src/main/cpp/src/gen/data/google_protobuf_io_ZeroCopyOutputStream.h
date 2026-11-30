@@ -17,7 +17,7 @@ public:
   ZeroCopyOutputStream();
   // ---- virtual functions, in vtable slot order ----
   virtual ~ZeroCopyOutputStream();  // vt[0..1]
-  virtual void Next(void**, int*) = 0;  // vt[2] descendant own=__cxa_pure_virtual
+  virtual bool Next(void**, int*) = 0;  // vt[2] descendant own=__cxa_pure_virtual
   virtual void BackUp(int) = 0;  // vt[3] descendant own=__cxa_pure_virtual
   virtual void ByteCount() = 0;  // vt[4] descendant own=__cxa_pure_virtual
   virtual undefined4 WriteAliasedRaw(void const*, int);  // vt[5]

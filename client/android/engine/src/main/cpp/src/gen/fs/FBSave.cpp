@@ -886,7 +886,7 @@ flatbuffers::Offset<FBSave::ActorThrowBlock> FBSave::CreateActorThrowBlock(flatb
 {
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(8, p3);
-  a1.AddStruct(6, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p2));  // 12 内联结构
+  a1.AddStruct(6, reinterpret_cast<const flatbuffers::InlineStruct<6> *>(p2));  // 6 内联结构
   a1.AddOffset(4, p1);
   return flatbuffers::Offset<FBSave::ActorThrowBlock>(a1.EndTable(start, 3));
 }
@@ -1262,35 +1262,76 @@ flatbuffers::Offset<FBSave::ChunkSave> FBSave::CreateChunkSave(flatbuffers::Flat
 }
 
 // ---- CreateContainerActioner @ 0xdc9b18
+// 字段槽 voffset 4..14 共 6 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p4, p3, p2, p1, p6, p5 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerActioner> FBSave::CreateContainerActioner(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ActionerPart> > > p2,
     flatbuffers::Offset<flatbuffers::Vector<int> > p3, float p4, bool p5, bool p6)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<float>(10, p4, 0.0f);
+  a1.AddOffset(8, p3);
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  a1.AddElement<bool>(14, p6, false);
+  a1.AddElement<bool>(12, p5, false);
+  return flatbuffers::Offset<FBSave::ContainerActioner>(a1.EndTable(start, 6));
 }
 
 // ---- CreateContainerActorModel @ 0xdcb6b8
+// 字段槽 voffset 4..14 共 6 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p2, p1, p6, p3, p5, p4 (不是 voffset 升序).
+// 非零默认值: voffset 10=true.
 flatbuffers::Offset<FBSave::ContainerActorModel> FBSave::CreateContainerActorModel(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::BoneModelData> > > p2, short p3,
     bool p4, signed char p5, short p6)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  a1.AddElement<short>(14, p6, (short)0);
+  a1.AddElement<short>(8, p3, (short)0);
+  a1.AddElement<signed char>(12, p5, (signed char)0);
+  a1.AddElement<bool>(10, p4, true);
+  return flatbuffers::Offset<FBSave::ContainerActorModel>(a1.EndTable(start, 6));
 }
 
 // ---- CreateContainerAlienTotem @ 0xdcdad8
+// 字段槽 voffset 4..8 共 3 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerAlienTotem> FBSave::CreateContainerAlienTotem(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, int p2, int p3)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<int>(8, p3, 0);
+  a1.AddElement<int>(6, p2, 0);
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::ContainerAlienTotem>(a1.EndTable(start, 3));
 }
 
 // ---- CreateContainerArmPrismatic @ 0xdcf364
+// 字段槽 voffset 4..16 共 7 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p2, p7, p5, p4, p3, p1, p6 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerArmPrismatic> FBSave::CreateContainerArmPrismatic(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, unsigned long long p2, int p3, int p4, int p5, bool p6,
     int p7)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<unsigned long long>(6, p2, 0ULL);
+  a1.AddElement<int>(16, p7, 0);
+  a1.AddElement<int>(12, p5, 0);
+  a1.AddElement<int>(10, p4, 0);
+  a1.AddElement<int>(8, p3, 0);
+  a1.AddOffset(4, p1);
+  a1.AddElement<bool>(14, p6, false);
+  return flatbuffers::Offset<FBSave::ContainerArmPrismatic>(a1.EndTable(start, 7));
 }
 
 // ---- CreateContainerBlueprint @ 0x724e78
+// 字段槽 voffset 4..18 共 8 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p8, p7, p6, p5, p4, p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerBlueprint> FBSave::CreateContainerBlueprint(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemGrid> > > p2,
@@ -1298,118 +1339,267 @@ flatbuffers::Offset<FBSave::ContainerBlueprint> FBSave::CreateContainerBlueprint
     flatbuffers::Offset<flatbuffers::String> p5, FBSave::Coord3 const* p6, FBSave::Coord3 const* p7,
     FBSave::Coord3 const* p8)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddStruct(18, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p8));  // 12 内联结构
+  a1.AddStruct(16, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p7));  // 12 内联结构
+  a1.AddStruct(14, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p6));  // 12 内联结构
+  a1.AddOffset(12, p5);
+  a1.AddOffset(10, p4);
+  a1.AddOffset(8, p3);
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::ContainerBlueprint>(a1.EndTable(start, 8));
 }
 
 // ---- CreateContainerBonFire @ 0x7253c8
+// 字段槽 voffset 4..22 共 10 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p10, p9, p8, p7, p6, p5, p4, p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerBonFire> FBSave::CreateContainerBonFire(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemGrid> > > p2,
     flatbuffers::Offset<flatbuffers::Vector<unsigned char> > p3, int p4, int p5, int p6, int p7, int p8,
     int p9, flatbuffers::Offset<flatbuffers::Vector<unsigned long long> > p10)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(22, p10);
+  a1.AddElement<int>(20, p9, 0);
+  a1.AddElement<int>(18, p8, 0);
+  a1.AddElement<int>(16, p7, 0);
+  a1.AddElement<int>(14, p6, 0);
+  a1.AddElement<int>(12, p5, 0);
+  a1.AddElement<int>(10, p4, 0);
+  a1.AddOffset(8, p3);
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::ContainerBonFire>(a1.EndTable(start, 10));
 }
 
 // ---- CreateContainerBookEditorTable @ 0xdcfc20
+// 字段槽 voffset 4..8 共 3 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerBookEditorTable> FBSave::CreateContainerBookEditorTable(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemGrid> > > p2,
     flatbuffers::Offset<flatbuffers::Vector<unsigned char> > p3)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(8, p3);
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::ContainerBookEditorTable>(a1.EndTable(start, 3));
 }
 
 // ---- CreateContainerBuildBluePrint @ 0xdd1b3c
+// 字段槽 voffset 4..18 共 8 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p8, p7, p6, p5, p4, p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerBuildBluePrint> FBSave::CreateContainerBuildBluePrint(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemGrid> > > p2,
     flatbuffers::Offset<flatbuffers::String> p3, FBSave::Coord3 const* p4, int p5, FBSave::Coord3 const* p6,
     int p7, int p8)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<int>(18, p8, 0);
+  a1.AddElement<int>(16, p7, 0);
+  a1.AddStruct(14, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p6));  // 12 内联结构
+  a1.AddElement<int>(12, p5, 0);
+  a1.AddStruct(10, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p4));  // 12 内联结构
+  a1.AddOffset(8, p3);
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::ContainerBuildBluePrint>(a1.EndTable(start, 8));
 }
 
 // ---- CreateContainerCollider @ 0xdd3a5c
+// 字段槽 voffset 4..10 共 4 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p3, p2, p1, p4 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerCollider> FBSave::CreateContainerCollider(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemGrid> > > p2,
     flatbuffers::Offset<flatbuffers::Vector<unsigned char> > p3, signed char p4)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(8, p3);
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  a1.AddElement<signed char>(10, p4, (signed char)0);
+  return flatbuffers::Offset<FBSave::ContainerCollider>(a1.EndTable(start, 4));
 }
 
 // ---- CreateContainerCustomModel @ 0x705a4c
+// 字段槽 voffset 4..12 共 5 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p4, p3, p2, p1, p5 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerCustomModel> FBSave::CreateContainerCustomModel(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, FBSave::Coord3 const* p2, FBSave::Coord3 const* p3,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemGrid> > > p4, signed char p5)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(10, p4);
+  a1.AddStruct(8, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p3));  // 12 内联结构
+  a1.AddStruct(6, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p2));  // 12 内联结构
+  a1.AddOffset(4, p1);
+  a1.AddElement<signed char>(12, p5, (signed char)0);
+  return flatbuffers::Offset<FBSave::ContainerCustomModel>(a1.EndTable(start, 5));
 }
 
 // ---- CreateContainerDriverSeat @ 0x6fbf0c
+// 字段槽 voffset 4..8 共 3 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerDriverSeat> FBSave::CreateContainerDriverSeat(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::SeatPartData> > > p2,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::SeatKeyData> > > p3)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(8, p3);
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::ContainerDriverSeat>(a1.EndTable(start, 3));
 }
 
 // ---- CreateContainerEffect @ 0x6fe6dc
+// 字段槽 voffset 4..12 共 5 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p4, p1, p5, p3, p2 (不是 voffset 升序).
+// 非零默认值: voffset 12=(unsigned char)1.
 flatbuffers::Offset<FBSave::ContainerEffect> FBSave::CreateContainerEffect(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, unsigned char p2, unsigned char p3,
     FBSave::Coord3 const* p4, unsigned char p5)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddStruct(10, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p4));  // 12 内联结构
+  a1.AddOffset(4, p1);
+  a1.AddElement<unsigned char>(12, p5, (unsigned char)1);
+  a1.AddElement<unsigned char>(8, p3, (unsigned char)0);
+  a1.AddElement<unsigned char>(6, p2, (unsigned char)0);
+  return flatbuffers::Offset<FBSave::ContainerEffect>(a1.EndTable(start, 5));
 }
 
 // ---- CreateContainerEmitter @ 0xdd538c
+// 字段槽 voffset 4..10 共 4 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p4, p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerEmitter> FBSave::CreateContainerEmitter(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemGrid> > > p2,
     flatbuffers::Offset<flatbuffers::Vector<unsigned char> > p3, int p4)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<int>(10, p4, 0);
+  a1.AddOffset(8, p3);
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::ContainerEmitter>(a1.EndTable(start, 4));
 }
 
 // ---- CreateContainerFullyCustomModel @ 0x6ff5e4
+// 字段槽 voffset 4..10 共 4 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p2, p1, p4, p3 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerFullyCustomModel> FBSave::CreateContainerFullyCustomModel(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, flatbuffers::Offset<flatbuffers::String> p2, bool p3,
     signed char p4)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  a1.AddElement<signed char>(10, p4, (signed char)0);
+  a1.AddElement<bool>(8, p3, false);
+  return flatbuffers::Offset<FBSave::ContainerFullyCustomModel>(a1.EndTable(start, 4));
 }
 
 // ---- CreateContainerFunnel @ 0xdd652c
+// 字段槽 voffset 4..14 共 6 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p4, p3, p2, p1, p5, p6 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerFunnel> FBSave::CreateContainerFunnel(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemGrid> > > p2,
     flatbuffers::Offset<flatbuffers::Vector<unsigned char> > p3, int p4, short p5, signed char p6)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<int>(10, p4, 0);
+  a1.AddOffset(8, p3);
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  a1.AddElement<short>(12, p5, (short)0);
+  a1.AddElement<signed char>(14, p6, (signed char)0);
+  return flatbuffers::Offset<FBSave::ContainerFunnel>(a1.EndTable(start, 6));
 }
 
 // ---- CreateContainerFurnace @ 0x72386c
+// 字段槽 voffset 4..14 共 6 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p5, p4, p3, p2, p1, p6 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerFurnace> FBSave::CreateContainerFurnace(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemGrid> > > p2, int p3, int p4,
     int p5, signed char p6)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<int>(12, p5, 0);
+  a1.AddElement<int>(10, p4, 0);
+  a1.AddElement<int>(8, p3, 0);
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  a1.AddElement<signed char>(14, p6, (signed char)0);
+  return flatbuffers::Offset<FBSave::ContainerFurnace>(a1.EndTable(start, 6));
 }
 
 // ---- CreateContainerFurnaceOxy @ 0x723a28
+// 字段槽 voffset 4..18 共 8 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p8, p7, p5, p4, p3, p2, p1, p6 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerFurnaceOxy> FBSave::CreateContainerFurnaceOxy(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemGrid> > > p2, int p3, int p4,
     int p5, signed char p6, int p7, int p8)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<int>(18, p8, 0);
+  a1.AddElement<int>(16, p7, 0);
+  a1.AddElement<int>(12, p5, 0);
+  a1.AddElement<int>(10, p4, 0);
+  a1.AddElement<int>(8, p3, 0);
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  a1.AddElement<signed char>(14, p6, (signed char)0);
+  return flatbuffers::Offset<FBSave::ContainerFurnaceOxy>(a1.EndTable(start, 8));
 }
 
 // ---- CreateContainerHomelandPlant @ 0xdd8034
+// 字段槽 voffset 4..24 共 11 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p11, p10, p9, p8, p7, p6, p5, p4, p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerHomelandPlant> FBSave::CreateContainerHomelandPlant(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, int p2, flatbuffers::Offset<flatbuffers::String> p3,
     int p4, int p5, int p6, int p7, int p8, int p9, int p10, int p11)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<int>(24, p11, 0);
+  a1.AddElement<int>(22, p10, 0);
+  a1.AddElement<int>(20, p9, 0);
+  a1.AddElement<int>(18, p8, 0);
+  a1.AddElement<int>(16, p7, 0);
+  a1.AddElement<int>(14, p6, 0);
+  a1.AddElement<int>(12, p5, 0);
+  a1.AddElement<int>(10, p4, 0);
+  a1.AddOffset(8, p3);
+  a1.AddElement<int>(6, p2, 0);
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::ContainerHomelandPlant>(a1.EndTable(start, 11));
 }
 
 // ---- CreateContainerImportModel @ 0xdd9d1c
+// 字段槽 voffset 4..8 共 3 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p2, p1, p3 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerImportModel> FBSave::CreateContainerImportModel(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, flatbuffers::Offset<flatbuffers::String> p2,
     signed char p3)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  a1.AddElement<signed char>(8, p3, (signed char)0);
+  return flatbuffers::Offset<FBSave::ContainerImportModel>(a1.EndTable(start, 3));
 }
 
 // ---- CreateContainerInterpreterUnit @ 0xddb0d0
+// 字段槽 voffset 4..26 共 12 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p11, p10, p9, p8, p7, p6, p5, p4, p3, p1, p12, p2 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerInterpreterUnit> FBSave::CreateContainerInterpreterUnit(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, unsigned char p2,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemGrid> > > p3,
@@ -1419,170 +1609,422 @@ flatbuffers::Offset<FBSave::ContainerInterpreterUnit> FBSave::CreateContainerInt
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::RadioConnInfo> > > p10, int p11,
     unsigned char p12)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<int>(24, p11, 0);
+  a1.AddOffset(22, p10);
+  a1.AddOffset(20, p9);
+  a1.AddOffset(18, p8);
+  a1.AddElement<int>(16, p7, 0);
+  a1.AddElement<int>(14, p6, 0);
+  a1.AddOffset(12, p5);
+  a1.AddOffset(10, p4);
+  a1.AddOffset(8, p3);
+  a1.AddOffset(4, p1);
+  a1.AddElement<unsigned char>(26, p12, (unsigned char)0);
+  a1.AddElement<unsigned char>(6, p2, (unsigned char)0);
+  return flatbuffers::Offset<FBSave::ContainerInterpreterUnit>(a1.EndTable(start, 12));
 }
 
 // ---- CreateContainerMecha @ 0x702e9c
+// 字段槽 voffset 4..20 共 9 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p2, p9, p7, p6, p5, p4, p1, p8, p3 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerMecha> FBSave::CreateContainerMecha(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, unsigned long long p2, signed char p3, int p4, int p5,
     int p6, int p7, signed char p8, int p9)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<unsigned long long>(6, p2, 0ULL);
+  a1.AddElement<int>(20, p9, 0);
+  a1.AddElement<int>(16, p7, 0);
+  a1.AddElement<int>(14, p6, 0);
+  a1.AddElement<int>(12, p5, 0);
+  a1.AddElement<int>(10, p4, 0);
+  a1.AddOffset(4, p1);
+  a1.AddElement<signed char>(18, p8, (signed char)0);
+  a1.AddElement<signed char>(8, p3, (signed char)0);
+  return flatbuffers::Offset<FBSave::ContainerMecha>(a1.EndTable(start, 9));
 }
 
 // ---- CreateContainerMobSpawner @ 0x70384c
+// 字段槽 voffset 4..22 共 10 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p10, p9, p8, p7, p1, p4, p3, p2, p6, p5 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerMobSpawner> FBSave::CreateContainerMobSpawner(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, short p2, short p3, short p4, signed char p5,
     signed char p6, int p7, int p8, int p9, int p10)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<int>(22, p10, 0);
+  a1.AddElement<int>(20, p9, 0);
+  a1.AddElement<int>(18, p8, 0);
+  a1.AddElement<int>(16, p7, 0);
+  a1.AddOffset(4, p1);
+  a1.AddElement<short>(10, p4, (short)0);
+  a1.AddElement<short>(8, p3, (short)0);
+  a1.AddElement<short>(6, p2, (short)0);
+  a1.AddElement<signed char>(14, p6, (signed char)0);
+  a1.AddElement<signed char>(12, p5, (signed char)0);
+  return flatbuffers::Offset<FBSave::ContainerMobSpawner>(a1.EndTable(start, 10));
 }
 
 // ---- CreateContainerOneQuarterBlock @ 0x706aa4
+// 字段槽 voffset 4..8 共 3 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p3, p1, p2 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerOneQuarterBlock> FBSave::CreateContainerOneQuarterBlock(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, signed char p2,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::OneQuarterBlockData> > > p3)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(8, p3);
+  a1.AddOffset(4, p1);
+  a1.AddElement<signed char>(6, p2, (signed char)0);
+  return flatbuffers::Offset<FBSave::ContainerOneQuarterBlock>(a1.EndTable(start, 3));
 }
 
 // ---- CreateContainerPiston @ 0x700998
+// 字段槽 voffset 4..16 共 7 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p7, p1, p3, p2, p6, p5, p4 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerPiston> FBSave::CreateContainerPiston(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, unsigned short p2, unsigned short p3, signed char p4,
     signed char p5, signed char p6, float p7)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<float>(16, p7, 0.0f);
+  a1.AddOffset(4, p1);
+  a1.AddElement<unsigned short>(8, p3, (unsigned short)0);
+  a1.AddElement<unsigned short>(6, p2, (unsigned short)0);
+  a1.AddElement<signed char>(14, p6, (signed char)0);
+  a1.AddElement<signed char>(12, p5, (signed char)0);
+  a1.AddElement<signed char>(10, p4, (signed char)0);
+  return flatbuffers::Offset<FBSave::ContainerPiston>(a1.EndTable(start, 7));
 }
 
 // ---- CreateContainerRadioUnit @ 0xdddeb8
+// 字段槽 voffset 4..12 共 5 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p4, p1, p5, p3, p2 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerRadioUnit> FBSave::CreateContainerRadioUnit(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, unsigned char p2, unsigned char p3,
     flatbuffers::Offset<flatbuffers::Vector<FBSave::Coord3 const*> > p4, unsigned char p5)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(10, p4);
+  a1.AddOffset(4, p1);
+  a1.AddElement<unsigned char>(12, p5, (unsigned char)0);
+  a1.AddElement<unsigned char>(8, p3, (unsigned char)0);
+  a1.AddElement<unsigned char>(6, p2, (unsigned char)0);
+  return flatbuffers::Offset<FBSave::ContainerRadioUnit>(a1.EndTable(start, 5));
 }
 
 // ---- CreateContainerRailKnot @ 0x708808
+// 字段槽 voffset 4..10 共 4 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p4, p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerRailKnot> FBSave::CreateContainerRailKnot(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, FBSave::Coord3 const* p2,
     flatbuffers::Offset<flatbuffers::Vector<FBSave::Coord3 const*> > p3, FBSave::Coord3 const* p4)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddStruct(10, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p4));  // 12 内联结构
+  a1.AddOffset(8, p3);
+  a1.AddStruct(6, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p2));  // 12 内联结构
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::ContainerRailKnot>(a1.EndTable(start, 4));
 }
 
 // ---- CreateContainerSelectMobSpawner @ 0x7259e4
+// 字段槽 voffset 4..34 共 16 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p15, p14, p10, p9, p8, p7, p1, p4, p3, p2, p16, p13, p12, p11, p6, p5 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerSelectMobSpawner> FBSave::CreateContainerSelectMobSpawner(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, short p2, short p3, short p4, signed char p5,
     signed char p6, int p7, int p8, int p9, int p10, signed char p11, signed char p12, signed char p13,
     int p14, int p15, signed char p16)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<int>(32, p15, 0);
+  a1.AddElement<int>(30, p14, 0);
+  a1.AddElement<int>(22, p10, 0);
+  a1.AddElement<int>(20, p9, 0);
+  a1.AddElement<int>(18, p8, 0);
+  a1.AddElement<int>(16, p7, 0);
+  a1.AddOffset(4, p1);
+  a1.AddElement<short>(10, p4, (short)0);
+  a1.AddElement<short>(8, p3, (short)0);
+  a1.AddElement<short>(6, p2, (short)0);
+  a1.AddElement<signed char>(34, p16, (signed char)0);
+  a1.AddElement<signed char>(28, p13, (signed char)0);
+  a1.AddElement<signed char>(26, p12, (signed char)0);
+  a1.AddElement<signed char>(24, p11, (signed char)0);
+  a1.AddElement<signed char>(14, p6, (signed char)0);
+  a1.AddElement<signed char>(12, p5, (signed char)0);
+  return flatbuffers::Offset<FBSave::ContainerSelectMobSpawner>(a1.EndTable(start, 16));
 }
 
 // ---- CreateContainerSensor @ 0x70a7d4
+// 字段槽 voffset 4..12 共 5 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p5, p4, p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerSensor> FBSave::CreateContainerSensor(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1,
     flatbuffers::Offset<flatbuffers::Vector<unsigned short> > p2,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemGrid> > > p3,
     flatbuffers::Offset<flatbuffers::Vector<unsigned char> > p4, float p5)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<float>(12, p5, 0.0f);
+  a1.AddOffset(10, p4);
+  a1.AddOffset(8, p3);
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::ContainerSensor>(a1.EndTable(start, 5));
 }
 
 // ---- CreateContainerSigns @ 0x70be8c
+// 字段槽 voffset 4..10 共 4 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p2, p1, p4, p3 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerSigns> FBSave::CreateContainerSigns(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, flatbuffers::Offset<flatbuffers::String> p2,
     signed char p3, signed char p4)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  a1.AddElement<signed char>(10, p4, (signed char)0);
+  a1.AddElement<signed char>(8, p3, (signed char)0);
+  return flatbuffers::Offset<FBSave::ContainerSigns>(a1.EndTable(start, 4));
 }
 
 // ---- CreateContainerStoneCore @ 0x70c498
+// 字段槽 voffset 4..10 共 4 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p2, p4, p1, p3 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerStoneCore> FBSave::CreateContainerStoneCore(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, unsigned long long p2, signed char p3, int p4)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<unsigned long long>(6, p2, 0ULL);
+  a1.AddElement<int>(10, p4, 0);
+  a1.AddOffset(4, p1);
+  a1.AddElement<signed char>(8, p3, (signed char)0);
+  return flatbuffers::Offset<FBSave::ContainerStoneCore>(a1.EndTable(start, 4));
 }
 
 // ---- CreateContainerStorage @ 0x7249e0
+// 字段槽 voffset 4..10 共 4 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p4, p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerStorage> FBSave::CreateContainerStorage(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemGrid> > > p2,
     flatbuffers::Offset<flatbuffers::Vector<unsigned char> > p3, int p4)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<int>(10, p4, 0);
+  a1.AddOffset(8, p3);
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::ContainerStorage>(a1.EndTable(start, 4));
 }
 
 // ---- CreateContainerStoragePassword @ 0x7247a8
+// 字段槽 voffset 4..12 共 5 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p5, p4, p3, p2, p1 (不是 voffset 升序).
+// 非零默认值: voffset 12=-1.
 flatbuffers::Offset<FBSave::ContainerStoragePassword> FBSave::CreateContainerStoragePassword(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemGrid> > > p2,
     flatbuffers::Offset<flatbuffers::Vector<unsigned char> > p3, int p4, int p5)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<int>(12, p5, -1);
+  a1.AddElement<int>(10, p4, 0);
+  a1.AddOffset(8, p3);
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::ContainerStoragePassword>(a1.EndTable(start, 5));
 }
 
 // ---- CreateContainerTombStone @ 0x70d8c8
+// 字段槽 voffset 4..16 共 7 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p6, p5, p3, p2, p1, p7, p4 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerTombStone> FBSave::CreateContainerTombStone(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, flatbuffers::Offset<flatbuffers::String> p2,
     flatbuffers::Offset<flatbuffers::String> p3, signed char p4,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemGrid> > > p5,
     flatbuffers::Offset<flatbuffers::Vector<unsigned char> > p6, short p7)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(14, p6);
+  a1.AddOffset(12, p5);
+  a1.AddOffset(8, p3);
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  a1.AddElement<short>(16, p7, (short)0);
+  a1.AddElement<signed char>(10, p4, (signed char)0);
+  return flatbuffers::Offset<FBSave::ContainerTombStone>(a1.EndTable(start, 7));
 }
 
 // ---- CreateContainerTransfer @ 0x70e574
+// 字段槽 voffset 4..10 共 4 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p2, p1, p4, p3 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerTransfer> FBSave::CreateContainerTransfer(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, FBSave::Coord3 const* p2, short p3, short p4)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddStruct(6, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p2));  // 12 内联结构
+  a1.AddOffset(4, p1);
+  a1.AddElement<short>(10, p4, (short)0);
+  a1.AddElement<short>(8, p3, (short)0);
+  return flatbuffers::Offset<FBSave::ContainerTransfer>(a1.EndTable(start, 4));
 }
 
 // ---- CreateContainerValue @ 0xda470c
+// 字段槽 voffset 4..8 共 3 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerValue> FBSave::CreateContainerValue(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, int p2, int p3)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<int>(8, p3, 0);
+  a1.AddElement<int>(6, p2, 0);
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::ContainerValue>(a1.EndTable(start, 3));
 }
 
 // ---- CreateContainerVehicleActioner @ 0xd896d0
+// 字段槽 voffset 4..14 共 6 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p4, p3, p2, p1, p6, p5 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerVehicleActioner> FBSave::CreateContainerVehicleActioner(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ActionerPart> > > p2,
     flatbuffers::Offset<flatbuffers::Vector<int> > p3, float p4, bool p5, bool p6)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<float>(10, p4, 0.0f);
+  a1.AddOffset(8, p3);
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  a1.AddElement<bool>(14, p6, false);
+  a1.AddElement<bool>(12, p5, false);
+  return flatbuffers::Offset<FBSave::ContainerVehicleActioner>(a1.EndTable(start, 6));
 }
 
 // ---- CreateContainerVehicleMecha @ 0xd8c95c
+// 字段槽 voffset 4..36 共 17 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p2, p17, p15, p13, p12, p11, p10, p9, p8, p6, p5, p4, p1, p16, p14, p7, p3 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerVehicleMecha> FBSave::CreateContainerVehicleMecha(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, unsigned long long p2, signed char p3, int p4, int p5,
     int p6, signed char p7, int p8, int p9, FBSave::Coord3 const* p10, int p11, int p12, float p13, bool p14,
     int p15, signed char p16, int p17)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<unsigned long long>(6, p2, 0ULL);
+  a1.AddElement<int>(36, p17, 0);
+  a1.AddElement<int>(32, p15, 0);
+  a1.AddElement<float>(28, p13, 0.0f);
+  a1.AddElement<int>(26, p12, 0);
+  a1.AddElement<int>(24, p11, 0);
+  a1.AddStruct(22, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p10));  // 12 内联结构
+  a1.AddElement<int>(20, p9, 0);
+  a1.AddElement<int>(18, p8, 0);
+  a1.AddElement<int>(14, p6, 0);
+  a1.AddElement<int>(12, p5, 0);
+  a1.AddElement<int>(10, p4, 0);
+  a1.AddOffset(4, p1);
+  a1.AddElement<signed char>(34, p16, (signed char)0);
+  a1.AddElement<bool>(30, p14, false);
+  a1.AddElement<signed char>(16, p7, (signed char)0);
+  a1.AddElement<signed char>(8, p3, (signed char)0);
+  return flatbuffers::Offset<FBSave::ContainerVehicleMecha>(a1.EndTable(start, 17));
 }
 
 // ---- CreateContainerWheel @ 0x70eb6c
+// 字段槽 voffset 4..10 共 4 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p4, p1, p3, p2 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerWheel> FBSave::CreateContainerWheel(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, signed char p2, short p3, FBSave::Coord3 const* p4)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddStruct(10, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p4));  // 12 内联结构
+  a1.AddOffset(4, p1);
+  a1.AddElement<short>(8, p3, (short)0);
+  a1.AddElement<signed char>(6, p2, (signed char)0);
+  return flatbuffers::Offset<FBSave::ContainerWheel>(a1.EndTable(start, 4));
 }
 
 // ---- CreateContainerWorkshop @ 0x711434
+// 字段槽 voffset 4..26 共 12 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p12, p10, p9, p8, p6, p5, p3, p2, p1, p11, p7, p4 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ContainerWorkshop> FBSave::CreateContainerWorkshop(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, FBSave::Coord3 const* p2, FBSave::Coord3 const* p3,
     signed char p4, flatbuffers::Offset<FBSave::ItemGrid> p5, int p6, bool p7, int p8,
     flatbuffers::Offset<flatbuffers::String> p9, flatbuffers::Offset<flatbuffers::String> p10, bool p11,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::VehicleBlockLine> > > p12)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(26, p12);
+  a1.AddOffset(22, p10);
+  a1.AddOffset(20, p9);
+  a1.AddElement<int>(18, p8, 0);
+  a1.AddElement<int>(14, p6, 0);
+  a1.AddOffset(12, p5);
+  a1.AddStruct(8, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p3));  // 12 内联结构
+  a1.AddStruct(6, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p2));  // 12 内联结构
+  a1.AddOffset(4, p1);
+  a1.AddElement<bool>(24, p11, false);
+  a1.AddElement<bool>(16, p7, false);
+  a1.AddElement<signed char>(10, p4, (signed char)0);
+  return flatbuffers::Offset<FBSave::ContainerWorkshop>(a1.EndTable(start, 12));
 }
 
 // ---- CreateCreatingGodTemple @ 0x9afc9c
+// 字段槽 voffset 4..12 共 5 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p2, p1, p5, p4, p3 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::CreatingGodTemple> FBSave::CreateCreatingGodTemple(flatbuffers::FlatBufferBuilder& a1,
     FBSave::Coord3 const* p1, FBSave::Coord3 const* p2, signed char p3, signed char p4, signed char p5)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddStruct(6, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p2));  // 12 内联结构
+  a1.AddStruct(4, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p1));  // 12 内联结构
+  a1.AddElement<signed char>(12, p5, (signed char)0);
+  a1.AddElement<signed char>(10, p4, (signed char)0);
+  a1.AddElement<signed char>(8, p3, (signed char)0);
+  return flatbuffers::Offset<FBSave::CreatingGodTemple>(a1.EndTable(start, 5));
 }
 
 // ---- CreateCustomActorModelData @ 0x73e138
+// 字段槽 voffset 4..18 共 8 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p7, p5, p4, p2, p1, p8, p3, p6 (不是 voffset 升序).
+// 非零默认值: voffset 14=true.
 flatbuffers::Offset<FBSave::CustomActorModelData> FBSave::CreateCustomActorModelData(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::BoneModelData> > > p1,
     flatbuffers::Offset<flatbuffers::String> p2, short p3, flatbuffers::Offset<flatbuffers::String> p4, int p5,
     bool p6, unsigned long long p7, short p8)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<unsigned long long>(16, p7, 0ULL);
+  a1.AddElement<int>(12, p5, 0);
+  a1.AddOffset(10, p4);
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  a1.AddElement<short>(18, p8, (short)0);
+  a1.AddElement<short>(8, p3, (short)0);
+  a1.AddElement<bool>(14, p6, true);
+  return flatbuffers::Offset<FBSave::CustomActorModelData>(a1.EndTable(start, 8));
 }
 
 // ---- CreateCustomCameraData @ 0x79fd04
+// 字段槽 voffset 4..10 共 4 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p4, p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::CustomCameraData> FBSave::CreateCustomCameraData(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::Vector<unsigned char> > p1, FBSave::Coord3 const* p2,
     FBSave::Vec3 const* p3, float p4)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<float>(10, p4, 0.0f);
+  a1.AddStruct(8, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p3));  // 12 内联结构
+  a1.AddStruct(6, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p2));  // 12 内联结构
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::CustomCameraData>(a1.EndTable(start, 4));
 }
 
 // ---- CreateCustomModel @ 0xde0d10
+// 字段槽 voffset 4..26 共 12 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p12, p6, p5, p11, p10, p8, p7, p4, p3, p2, p1, p9 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::CustomModel> FBSave::CreateCustomModel(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::BPBlockData> > > p1, int p2,
     flatbuffers::Offset<flatbuffers::String> p3, int p4, unsigned long long p5, unsigned long long p6,
@@ -1590,9 +2032,25 @@ flatbuffers::Offset<FBSave::CustomModel> FBSave::CreateCustomModel(flatbuffers::
     int p10, flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::BPBlockDataBit> > > p11,
     unsigned long long p12)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<unsigned long long>(26, p12, 0ULL);
+  a1.AddElement<unsigned long long>(14, p6, 0ULL);
+  a1.AddElement<unsigned long long>(12, p5, 0ULL);
+  a1.AddOffset(24, p11);
+  a1.AddElement<int>(22, p10, 0);
+  a1.AddOffset(18, p8);
+  a1.AddOffset(16, p7);
+  a1.AddElement<int>(10, p4, 0);
+  a1.AddOffset(8, p3);
+  a1.AddElement<int>(6, p2, 0);
+  a1.AddOffset(4, p1);
+  a1.AddElement<signed char>(20, p9, (signed char)0);
+  return flatbuffers::Offset<FBSave::CustomModel>(a1.EndTable(start, 12));
 }
 
 // ---- CreateCustomModelClass @ 0x730450
+// 字段槽 voffset 4..14 共 6 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p6, p5, p4, p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::CustomModelClass> FBSave::CreateCustomModelClass(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::String> p1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<flatbuffers::String> > > p2,
@@ -1600,49 +2058,108 @@ flatbuffers::Offset<FBSave::CustomModelClass> FBSave::CreateCustomModelClass(fla
     flatbuffers::Offset<flatbuffers::Vector<int> > p4, flatbuffers::Offset<flatbuffers::Vector<int> > p5,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<flatbuffers::String> > > p6)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(14, p6);
+  a1.AddOffset(12, p5);
+  a1.AddOffset(10, p4);
+  a1.AddOffset(8, p3);
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::CustomModelClass>(a1.EndTable(start, 6));
 }
 
 // ---- CreateCustomModelItem @ 0x745b6c
+// 字段槽 voffset 4..14 共 6 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p6, p3, p2, p1, p5, p4 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::CustomModelItem> FBSave::CreateCustomModelItem(flatbuffers::FlatBufferBuilder& a1,
     int p1, flatbuffers::Offset<flatbuffers::String> p2, flatbuffers::Offset<flatbuffers::String> p3,
     signed char p4, short p5, int p6)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<int>(14, p6, 0);
+  a1.AddOffset(8, p3);
+  a1.AddOffset(6, p2);
+  a1.AddElement<int>(4, p1, 0);
+  a1.AddElement<short>(12, p5, (short)0);
+  a1.AddElement<signed char>(10, p4, (signed char)0);
+  return flatbuffers::Offset<FBSave::CustomModelItem>(a1.EndTable(start, 6));
 }
 
 // ---- CreateCustomModelMgrData @ 0x73071c
+// 字段槽 voffset 4..4 共 1 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
 flatbuffers::Offset<FBSave::CustomModelMgrData> FBSave::CreateCustomModelMgrData(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::CustomModelClass> > > p1)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::CustomModelMgrData>(a1.EndTable(start, 1));
 }
 
 // ---- CreateCustomMotion @ 0x774e9c
+// 字段槽 voffset 4..18 共 8 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p5, p8, p7, p4, p3, p2, p1, p6 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::CustomMotion> FBSave::CreateCustomMotion(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::String> p1, flatbuffers::Offset<flatbuffers::String> p2, int p3, int p4,
     unsigned long long p5, short p6, flatbuffers::Offset<flatbuffers::String> p7,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::OneBoneCustomMotion> > > p8)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<unsigned long long>(12, p5, 0ULL);
+  a1.AddOffset(18, p8);
+  a1.AddOffset(16, p7);
+  a1.AddElement<int>(10, p4, 0);
+  a1.AddElement<int>(8, p3, 0);
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  a1.AddElement<short>(14, p6, (short)0);
+  return flatbuffers::Offset<FBSave::CustomMotion>(a1.EndTable(start, 8));
 }
 
 // ---- CreateFansInfo @ 0xa11d3c
+// 字段槽 voffset 4..12 共 5 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p5, p2, p1, p4, p3 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::FansInfo> FBSave::CreateFansInfo(flatbuffers::FlatBufferBuilder& a1, int p1,
     flatbuffers::Offset<flatbuffers::String> p2, signed char p3, signed char p4,
     flatbuffers::Offset<FBSave::VipInfo> p5)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(12, p5);
+  a1.AddOffset(6, p2);
+  a1.AddElement<int>(4, p1, 0);
+  a1.AddElement<signed char>(10, p4, (signed char)0);
+  a1.AddElement<signed char>(8, p3, (signed char)0);
+  return flatbuffers::Offset<FBSave::FansInfo>(a1.EndTable(start, 5));
 }
 
 // ---- CreateFriendChat @ 0xa126cc
+// 字段槽 voffset 4..6 共 2 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::FriendChat> FBSave::CreateFriendChat(flatbuffers::FlatBufferBuilder& a1, int p1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<flatbuffers::String> > > p2)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(6, p2);
+  a1.AddElement<int>(4, p1, 0);
+  return flatbuffers::Offset<FBSave::FriendChat>(a1.EndTable(start, 2));
 }
 
 // ---- CreateFriendHomeChest @ 0xa1290c
+// 字段槽 voffset 4..8 共 3 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::FriendHomeChest> FBSave::CreateFriendHomeChest(flatbuffers::FlatBufferBuilder& a1,
     int p1, int p2, int p3)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<int>(8, p3, 0);
+  a1.AddElement<int>(6, p2, 0);
+  a1.AddElement<int>(4, p1, 0);
+  return flatbuffers::Offset<FBSave::FriendHomeChest>(a1.EndTable(start, 3));
 }
 
 // ---- CreateFullyCustomBoneData @ 0x75152c
+// 字段槽 voffset 4..36 共 17 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p16, p11, p10, p9, p8, p4, p3, p2, p1, p15, p14, p13, p7, p6, p5, p17, p12 (不是 voffset 升序).
+// 非零默认值: voffset 26=true.
 flatbuffers::Offset<FBSave::FullyCustomBoneData> FBSave::CreateFullyCustomBoneData(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::String> p1, flatbuffers::Offset<flatbuffers::String> p2,
     flatbuffers::Offset<flatbuffers::String> p3, FBSave::Vec3 const* p4, short p5, short p6, short p7,
@@ -1651,9 +2168,30 @@ flatbuffers::Offset<FBSave::FullyCustomBoneData> FBSave::CreateFullyCustomBoneDa
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::FullyCustomBoneData> > > p11, bool p12,
     short p13, short p14, short p15, float p16, bool p17)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<float>(34, p16, 0.0f);
+  a1.AddOffset(24, p11);
+  a1.AddOffset(22, p10);
+  a1.AddStruct(20, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p9));  // 12 内联结构
+  a1.AddElement<float>(18, p8, 0.0f);
+  a1.AddStruct(10, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p4));  // 12 内联结构
+  a1.AddOffset(8, p3);
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  a1.AddElement<short>(32, p15, (short)0);
+  a1.AddElement<short>(30, p14, (short)0);
+  a1.AddElement<short>(28, p13, (short)0);
+  a1.AddElement<short>(16, p7, (short)0);
+  a1.AddElement<short>(14, p6, (short)0);
+  a1.AddElement<short>(12, p5, (short)0);
+  a1.AddElement<bool>(36, p17, false);
+  a1.AddElement<bool>(26, p12, true);
+  return flatbuffers::Offset<FBSave::FullyCustomBoneData>(a1.EndTable(start, 17));
 }
 
 // ---- CreateFullyCustomModel @ 0x750cfc
+// 字段槽 voffset 4..24 共 11 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p5, p10, p7, p6, p4, p3, p2, p1, p11, p9, p8 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::FullyCustomModel> FBSave::CreateFullyCustomModel(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::String> p1, flatbuffers::Offset<flatbuffers::String> p2, int p3,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::FullyCustomBoneData> > > p4,
@@ -1662,9 +2200,24 @@ flatbuffers::Offset<FBSave::FullyCustomModel> FBSave::CreateFullyCustomModel(fla
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::CustomModelForwardDir> > > p10,
     short p11)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<unsigned long long>(12, p5, 0ULL);
+  a1.AddOffset(22, p10);
+  a1.AddOffset(16, p7);
+  a1.AddOffset(14, p6);
+  a1.AddOffset(10, p4);
+  a1.AddElement<int>(8, p3, 0);
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  a1.AddElement<short>(24, p11, (short)0);
+  a1.AddElement<short>(20, p9, (short)0);
+  a1.AddElement<short>(18, p8, (short)0);
+  return flatbuffers::Offset<FBSave::FullyCustomModel>(a1.EndTable(start, 11));
 }
 
 // ---- CreateGameMakerData @ 0x7a0e44
+// 字段槽 voffset 4..44 共 21 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p21, p20, p19, p18, p17, p16, p15, p14, p13, p12, p11, p10, p9, p8, p7, p6, p5, p4, p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::GameMakerData> FBSave::CreateGameMakerData(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::GameMakerRunData> p1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::GameRuleOption> > > p2,
@@ -1686,107 +2239,254 @@ flatbuffers::Offset<FBSave::GameMakerData> FBSave::CreateGameMakerData(flatbuffe
     flatbuffers::Offset<flatbuffers::Vector<int> > p20,
     flatbuffers::Offset<flatbuffers::Vector<FBSave::Coord3 const*> > p21)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(44, p21);
+  a1.AddOffset(42, p20);
+  a1.AddOffset(40, p19);
+  a1.AddOffset(38, p18);
+  a1.AddOffset(36, p17);
+  a1.AddOffset(34, p16);
+  a1.AddOffset(32, p15);
+  a1.AddOffset(30, p14);
+  a1.AddOffset(28, p13);
+  a1.AddOffset(26, p12);
+  a1.AddOffset(24, p11);
+  a1.AddOffset(22, p10);
+  a1.AddOffset(20, p9);
+  a1.AddStruct(18, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p8));  // 12 内联结构
+  a1.AddStruct(16, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p7));  // 12 内联结构
+  a1.AddOffset(14, p6);
+  a1.AddOffset(12, p5);
+  a1.AddOffset(10, p4);
+  a1.AddOffset(8, p3);
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::GameMakerData>(a1.EndTable(start, 21));
 }
 
 // ---- CreateGameRuleOption @ 0x79f9ec
+// 字段槽 voffset 4..8 共 3 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::GameRuleOption> FBSave::CreateGameRuleOption(flatbuffers::FlatBufferBuilder& a1,
     unsigned short p1, unsigned short p2, float p3)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<float>(8, p3, 0.0f);
+  a1.AddElement<unsigned short>(6, p2, (unsigned short)0);
+  a1.AddElement<unsigned short>(4, p1, (unsigned short)0);
+  return flatbuffers::Offset<FBSave::GameRuleOption>(a1.EndTable(start, 3));
 }
 
 // ---- CreateHomelandData @ 0xb08864
+// 字段槽 voffset 4..6 共 2 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::HomelandData> FBSave::CreateHomelandData(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::String> p1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::OnePetData> > > p2)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::HomelandData>(a1.EndTable(start, 2));
 }
 
 // ---- CreateImportCustomModel @ 0x769a90
+// 字段槽 voffset 4..16 共 7 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p7, p6, p5, p3, p2, p1, p4 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ImportCustomModel> FBSave::CreateImportCustomModel(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::String> p1, flatbuffers::Offset<flatbuffers::String> p2,
     flatbuffers::Offset<flatbuffers::String> p3, short p4, int p5, flatbuffers::Offset<flatbuffers::String> p6,
     flatbuffers::Offset<flatbuffers::String> p7)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(16, p7);
+  a1.AddOffset(14, p6);
+  a1.AddElement<int>(12, p5, 0);
+  a1.AddOffset(8, p3);
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  a1.AddElement<short>(10, p4, (short)0);
+  return flatbuffers::Offset<FBSave::ImportCustomModel>(a1.EndTable(start, 7));
 }
 
 // ---- CreateItemGrid @ 0x6f9438
+// 字段槽 voffset 4..16 共 7 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p7, p6, p4, p1, p5, p3, p2 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ItemGrid> FBSave::CreateItemGrid(flatbuffers::FlatBufferBuilder& a1, int p1,
     short p2, short p3, flatbuffers::Offset<flatbuffers::Vector<int> > p4, short p5,
     flatbuffers::Offset<flatbuffers::String> p6, flatbuffers::Offset<flatbuffers::String> p7)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(16, p7);
+  a1.AddOffset(14, p6);
+  a1.AddOffset(10, p4);
+  a1.AddElement<int>(4, p1, 0);
+  a1.AddElement<short>(12, p5, (short)0);
+  a1.AddElement<short>(8, p3, (short)0);
+  a1.AddElement<short>(6, p2, (short)0);
+  return flatbuffers::Offset<FBSave::ItemGrid>(a1.EndTable(start, 7));
 }
 
 // ---- CreateItemIndexGrid @ 0x6f9808
+// 字段槽 voffset 4..18 共 8 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p8, p7, p5, p2, p1, p6, p4, p3 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::ItemIndexGrid> FBSave::CreateItemIndexGrid(flatbuffers::FlatBufferBuilder& a1,
     int p1, int p2, short p3, short p4, flatbuffers::Offset<flatbuffers::Vector<int> > p5, short p6,
     flatbuffers::Offset<flatbuffers::String> p7, flatbuffers::Offset<flatbuffers::String> p8)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(18, p8);
+  a1.AddOffset(16, p7);
+  a1.AddOffset(12, p5);
+  a1.AddElement<int>(6, p2, 0);
+  a1.AddElement<int>(4, p1, 0);
+  a1.AddElement<short>(14, p6, (short)0);
+  a1.AddElement<short>(10, p4, (short)0);
+  a1.AddElement<short>(8, p3, (short)0);
+  return flatbuffers::Offset<FBSave::ItemIndexGrid>(a1.EndTable(start, 8));
 }
 
 // ---- CreateKeyFrameData @ 0x7510ec
+// 字段槽 voffset 4..14 共 6 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p6, p2, p5, p4, p3, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::KeyFrameData> FBSave::CreateKeyFrameData(flatbuffers::FlatBufferBuilder& a1,
     short p1, FBSave::Vec3 const* p2, short p3, short p4, short p5, float p6)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<float>(14, p6, 0.0f);
+  a1.AddStruct(6, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p2));  // 12 内联结构
+  a1.AddElement<short>(12, p5, (short)0);
+  a1.AddElement<short>(10, p4, (short)0);
+  a1.AddElement<short>(8, p3, (short)0);
+  a1.AddElement<short>(4, p1, (short)0);
+  return flatbuffers::Offset<FBSave::KeyFrameData>(a1.EndTable(start, 6));
 }
 
 // ---- CreateLangDesc @ 0x9f0f60
+// 字段槽 voffset 4..6 共 2 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::LangDesc> FBSave::CreateLangDesc(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::String> p1, flatbuffers::Offset<flatbuffers::String> p2)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::LangDesc>(a1.EndTable(start, 2));
 }
 
 // ---- CreateLivingTool @ 0xb13bc8
+// 字段槽 voffset 4..10 共 4 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p3, p4, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::LivingTool> FBSave::CreateLivingTool(flatbuffers::FlatBufferBuilder& a1, int p1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::LivingToolData> > > p2,
     unsigned long long p3, int p4)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<unsigned long long>(8, p3, 0ULL);
+  a1.AddElement<int>(10, p4, 0);
+  a1.AddOffset(6, p2);
+  a1.AddElement<int>(4, p1, 0);
+  return flatbuffers::Offset<FBSave::LivingTool>(a1.EndTable(start, 4));
 }
 
 // ---- CreateLivingToolData @ 0xb13e24
+// 字段槽 voffset 4..16 共 7 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p3, p7, p6, p4, p2, p1, p5 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::LivingToolData> FBSave::CreateLivingToolData(flatbuffers::FlatBufferBuilder& a1,
     int p1, int p2, unsigned long long p3, flatbuffers::Offset<flatbuffers::String> p4, short p5,
     FBSave::Coord3 const* p6, flatbuffers::Offset<flatbuffers::String> p7)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<unsigned long long>(8, p3, 0ULL);
+  a1.AddOffset(16, p7);
+  a1.AddStruct(14, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p6));  // 12 内联结构
+  a1.AddOffset(10, p4);
+  a1.AddElement<int>(6, p2, 0);
+  a1.AddElement<int>(4, p1, 0);
+  a1.AddElement<short>(12, p5, (short)0);
+  return flatbuffers::Offset<FBSave::LivingToolData>(a1.EndTable(start, 7));
 }
 
 // ---- CreateLoginReward @ 0x9fa8b0
+// 字段槽 voffset 4..8 共 3 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::LoginReward> FBSave::CreateLoginReward(flatbuffers::FlatBufferBuilder& a1, int p1,
     int p2, int p3)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<int>(8, p3, 0);
+  a1.AddElement<int>(6, p2, 0);
+  a1.AddElement<int>(4, p1, 0);
+  return flatbuffers::Offset<FBSave::LoginReward>(a1.EndTable(start, 3));
 }
 
 // ---- CreateMapEditContainer @ 0x78de8c
+// 字段槽 voffset 4..4 共 1 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
 flatbuffers::Offset<FBSave::MapEditContainer> FBSave::CreateMapEditContainer(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ChunkContainer> p1)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::MapEditContainer>(a1.EndTable(start, 1));
 }
 
 // ---- CreateMechaSlideData @ 0xd09df4
+// 字段槽 voffset 4..10 共 4 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p4, p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::MechaSlideData> FBSave::CreateMechaSlideData(flatbuffers::FlatBufferBuilder& a1,
     short p1, short p2, unsigned short p3, unsigned short p4)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<unsigned short>(10, p4, (unsigned short)0);
+  a1.AddElement<unsigned short>(8, p3, (unsigned short)0);
+  a1.AddElement<short>(6, p2, (short)0);
+  a1.AddElement<short>(4, p1, (short)0);
+  return flatbuffers::Offset<FBSave::MechaSlideData>(a1.EndTable(start, 4));
 }
 
 // ---- CreateMotionData @ 0x751340
+// 字段槽 voffset 4..8 共 3 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p3, p1, p2 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::MotionData> FBSave::CreateMotionData(flatbuffers::FlatBufferBuilder& a1, int p1,
     short p2, flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::KeyFrameData> > > p3)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(8, p3);
+  a1.AddElement<int>(4, p1, 0);
+  a1.AddElement<short>(6, p2, (short)0);
+  return flatbuffers::Offset<FBSave::MotionData>(a1.EndTable(start, 3));
 }
 
 // ---- CreateNpcShopSkuData_w @ 0x9af974
+// 字段槽 voffset 4..10 共 4 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p4, p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::NpcShopSkuData_w> FBSave::CreateNpcShopSkuData_w(flatbuffers::FlatBufferBuilder& a1,
     int p1, int p2, int p3, int p4)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<int>(10, p4, 0);
+  a1.AddElement<int>(8, p3, 0);
+  a1.AddElement<int>(6, p2, 0);
+  a1.AddElement<int>(4, p1, 0);
+  return flatbuffers::Offset<FBSave::NpcShopSkuData_w>(a1.EndTable(start, 4));
 }
 
 // ---- CreateOneBoneCustomMotion @ 0x774d38
+// 字段槽 voffset 4..6 共 2 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::OneBoneCustomMotion> FBSave::CreateOneBoneCustomMotion(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::String> p1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::KeyFrameData> > > p2)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::OneBoneCustomMotion>(a1.EndTable(start, 2));
 }
 
 // ---- CreatePlayHistory @ 0xa10edc
+// 字段槽 voffset 4..20 共 9 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p9, p8, p7, p6, p5, p4, p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::PlayHistory> FBSave::CreatePlayHistory(flatbuffers::FlatBufferBuilder& a1, int p1,
     flatbuffers::Offset<flatbuffers::Vector<int> > p2, flatbuffers::Offset<FBSave::PlaySetting> p3,
     flatbuffers::Offset<FBSave::PlayOWGrade> p4,
@@ -1794,55 +2494,123 @@ flatbuffers::Offset<FBSave::PlayHistory> FBSave::CreatePlayHistory(flatbuffers::
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::FriendChat> > > p6,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::FansInfo> > > p7, int p8, int p9)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<int>(20, p9, 0);
+  a1.AddElement<int>(18, p8, 0);
+  a1.AddOffset(16, p7);
+  a1.AddOffset(14, p6);
+  a1.AddOffset(12, p5);
+  a1.AddOffset(10, p4);
+  a1.AddOffset(8, p3);
+  a1.AddOffset(6, p2);
+  a1.AddElement<int>(4, p1, 0);
+  return flatbuffers::Offset<FBSave::PlayHistory>(a1.EndTable(start, 9));
 }
 
 // ---- CreatePlayInfoCharactorNode @ 0x787464
+// 字段槽 voffset 4..12 共 5 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p3, p2, p1, p5, p4 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::PlayInfoCharactorNode> FBSave::CreatePlayInfoCharactorNode(flatbuffers::FlatBufferBuilder& a1,
     unsigned int p1, unsigned int p2, flatbuffers::Offset<flatbuffers::String> p3, signed char p4,
     signed char p5)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(8, p3);
+  a1.AddElement<unsigned int>(6, p2, 0);
+  a1.AddElement<unsigned int>(4, p1, 0);
+  a1.AddElement<signed char>(12, p5, (signed char)0);
+  a1.AddElement<signed char>(10, p4, (signed char)0);
+  return flatbuffers::Offset<FBSave::PlayInfoCharactorNode>(a1.EndTable(start, 5));
 }
 
 // ---- CreatePlayInfoEffectNode @ 0x786ce8
+// 字段槽 voffset 4..8 共 3 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::PlayInfoEffectNode> FBSave::CreatePlayInfoEffectNode(flatbuffers::FlatBufferBuilder& a1,
     unsigned int p1, unsigned int p2, unsigned int p3)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<unsigned int>(8, p3, 0);
+  a1.AddElement<unsigned int>(6, p2, 0);
+  a1.AddElement<unsigned int>(4, p1, 0);
+  return flatbuffers::Offset<FBSave::PlayInfoEffectNode>(a1.EndTable(start, 3));
 }
 
 // ---- CreatePlayInfoSoundNode @ 0x787278
+// 字段槽 voffset 4..10 共 4 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p3, p2, p1, p4 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::PlayInfoSoundNode> FBSave::CreatePlayInfoSoundNode(flatbuffers::FlatBufferBuilder& a1,
     unsigned int p1, unsigned int p2, flatbuffers::Offset<flatbuffers::String> p3, signed char p4)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(8, p3);
+  a1.AddElement<unsigned int>(6, p2, 0);
+  a1.AddElement<unsigned int>(4, p1, 0);
+  a1.AddElement<signed char>(10, p4, (signed char)0);
+  return flatbuffers::Offset<FBSave::PlayInfoSoundNode>(a1.EndTable(start, 4));
 }
 
 // ---- CreatePlayOWGrade @ 0xa12b58
+// 字段槽 voffset 4..6 共 2 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::PlayOWGrade> FBSave::CreatePlayOWGrade(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::Vector<long long> > p1, int p2)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<int>(6, p2, 0);
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::PlayOWGrade>(a1.EndTable(start, 2));
 }
 
 // ---- CreatePlayerAttr @ 0x948e50
+// 字段槽 voffset 4..8 共 3 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p3, p1, p2 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::PlayerAttr> FBSave::CreatePlayerAttr(flatbuffers::FlatBufferBuilder& a1, float p1,
     bool p2, float p3)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<float>(8, p3, 0.0f);
+  a1.AddElement<float>(4, p1, 0.0f);
+  a1.AddElement<bool>(6, p2, false);
+  return flatbuffers::Offset<FBSave::PlayerAttr>(a1.EndTable(start, 3));
 }
 
 // ---- CreatePlayerSetterData @ 0x7a05d8
+// 字段槽 voffset 4..16 共 7 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p7, p6, p5, p4, p3, p1, p2 (不是 voffset 升序).
+// 非零默认值: voffset 8=1.0f.
 flatbuffers::Offset<FBSave::PlayerSetterData> FBSave::CreatePlayerSetterData(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::String> p1, signed char p2, float p3,
     flatbuffers::Offset<flatbuffers::Vector<short> > p4,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::GameBaseItem> > > p5, unsigned int p6,
     unsigned int p7)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<unsigned int>(16, p7, 0);
+  a1.AddElement<unsigned int>(14, p6, 0);
+  a1.AddOffset(12, p5);
+  a1.AddOffset(10, p4);
+  a1.AddElement<float>(8, p3, 1.0f);
+  a1.AddOffset(4, p1);
+  a1.AddElement<signed char>(6, p2, (signed char)0);
+  return flatbuffers::Offset<FBSave::PlayerSetterData>(a1.EndTable(start, 7));
 }
 
 // ---- CreateRadioConnInfo @ 0xddaf38
+// 字段槽 voffset 4..6 共 2 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::RadioConnInfo> FBSave::CreateRadioConnInfo(flatbuffers::FlatBufferBuilder& a1,
     int p1, flatbuffers::Offset<flatbuffers::Vector<FBSave::Coord3 const*> > p2)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(6, p2);
+  a1.AddElement<int>(4, p1, 0);
+  return flatbuffers::Offset<FBSave::RadioConnInfo>(a1.EndTable(start, 2));
 }
 
 // ---- CreateRainforestArchitectures @ 0x9afe88
+// 字段槽 voffset 4..12 共 5 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p5, p4, p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::RainforestArchitectures> FBSave::CreateRainforestArchitectures(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::Vector<FBSave::Coord3 const*> > p1,
     flatbuffers::Offset<flatbuffers::Vector<FBSave::Coord3 const*> > p2,
@@ -1850,9 +2618,18 @@ flatbuffers::Offset<FBSave::RainforestArchitectures> FBSave::CreateRainforestArc
     flatbuffers::Offset<flatbuffers::Vector<FBSave::Coord3 const*> > p4,
     flatbuffers::Offset<flatbuffers::Vector<signed char> > p5)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(12, p5);
+  a1.AddOffset(10, p4);
+  a1.AddOffset(8, p3);
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::RainforestArchitectures>(a1.EndTable(start, 5));
 }
 
 // ---- CreateRoleArchData @ 0xa5f720
+// 字段槽 voffset 4..14 共 6 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p6, p5, p4, p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::RoleArchData> FBSave::CreateRoleArchData(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemIndexGrid> > > p1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemIndexGrid> > > p2,
@@ -1861,142 +2638,324 @@ flatbuffers::Offset<FBSave::RoleArchData> FBSave::CreateRoleArchData(flatbuffers
     flatbuffers::Offset<flatbuffers::Vector<FBSave::ActorBuff const*> > p5,
     flatbuffers::Offset<flatbuffers::String> p6)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(14, p6);
+  a1.AddOffset(12, p5);
+  a1.AddOffset(10, p4);
+  a1.AddOffset(8, p3);
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::RoleArchData>(a1.EndTable(start, 6));
 }
 
 // ---- CreateRoleBaseAttr @ 0xa5fb30
+// 字段槽 voffset 4..26 共 12 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p12, p11, p10, p9, p8, p7, p6, p5, p4, p3, p2, p1 (不是 voffset 升序).
+// 非零默认值: voffset 4=-1.0f, voffset 6=-1.0f, voffset 8=-1.0f, voffset 10=-1.0f, voffset 12=-1.0f, voffset 14=-1.0f, voffset 16=-1.0f, voffset 18=-1.0f, voffset 20=-1.0f, voffset 22=-1, voffset 24=-1, voffset 26=-1.
 flatbuffers::Offset<FBSave::RoleBaseAttr> FBSave::CreateRoleBaseAttr(flatbuffers::FlatBufferBuilder& a1,
     float p1, float p2, float p3, float p4, float p5, float p6, float p7, float p8, float p9, int p10, int p11,
     int p12)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<int>(26, p12, -1);
+  a1.AddElement<int>(24, p11, -1);
+  a1.AddElement<int>(22, p10, -1);
+  a1.AddElement<float>(20, p9, -1.0f);
+  a1.AddElement<float>(18, p8, -1.0f);
+  a1.AddElement<float>(16, p7, -1.0f);
+  a1.AddElement<float>(14, p6, -1.0f);
+  a1.AddElement<float>(12, p5, -1.0f);
+  a1.AddElement<float>(10, p4, -1.0f);
+  a1.AddElement<float>(8, p3, -1.0f);
+  a1.AddElement<float>(6, p2, -1.0f);
+  a1.AddElement<float>(4, p1, -1.0f);
+  return flatbuffers::Offset<FBSave::RoleBaseAttr>(a1.EndTable(start, 12));
 }
 
 // ---- CreateRoleInfo @ 0xa121ec
+// 字段槽 voffset 4..10 共 4 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p1, p4, p3, p2 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::RoleInfo> FBSave::CreateRoleInfo(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::String> p1, signed char p2, signed char p3, unsigned short p4)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(4, p1);
+  a1.AddElement<unsigned short>(10, p4, (unsigned short)0);
+  a1.AddElement<signed char>(8, p3, (signed char)0);
+  a1.AddElement<signed char>(6, p2, (signed char)0);
+  return flatbuffers::Offset<FBSave::RoleInfo>(a1.EndTable(start, 4));
 }
 
 // ---- CreateRoomRecentlyEntered @ 0xa54520
+// 字段槽 voffset 4..8 共 3 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::RoomRecentlyEntered> FBSave::CreateRoomRecentlyEntered(flatbuffers::FlatBufferBuilder& a1,
     int p1, flatbuffers::Offset<flatbuffers::String> p2, int p3)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<int>(8, p3, 0);
+  a1.AddOffset(6, p2);
+  a1.AddElement<int>(4, p1, 0);
+  return flatbuffers::Offset<FBSave::RoomRecentlyEntered>(a1.EndTable(start, 3));
 }
 
 // ---- CreateSFActivityInfo @ 0xfa4f1c
+// 字段槽 voffset 4..6 共 2 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::SFActivityInfo> FBSave::CreateSFActivityInfo(flatbuffers::FlatBufferBuilder& a1,
     int p1, flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::SFActivityData> > > p2)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(6, p2);
+  a1.AddElement<int>(4, p1, 0);
+  return flatbuffers::Offset<FBSave::SFActivityInfo>(a1.EndTable(start, 2));
 }
 
 // ---- CreateSectionActor @ 0xce6024
+// 字段槽 voffset 4..6 共 2 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::SectionActor> FBSave::CreateSectionActor(flatbuffers::FlatBufferBuilder& a1,
     FBSave::SectionActorUnion p1, flatbuffers::Offset<void> p2)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(6, p2);
+  a1.AddElement<unsigned char>(4, (unsigned char)p1, (unsigned char)0);  // 联合类型码 1 字节
+  return flatbuffers::Offset<FBSave::SectionActor>(a1.EndTable(start, 2));
 }
 
 // ---- CreateSectionSave @ 0x9d4d28
+// 字段槽 voffset 4..16 共 7 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p5, p4, p3, p2, p7, p6, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::SectionSave> FBSave::CreateSectionSave(flatbuffers::FlatBufferBuilder& a1,
     unsigned char p1, flatbuffers::Offset<flatbuffers::Vector<unsigned short> > p2,
     flatbuffers::Offset<flatbuffers::Vector<unsigned char> > p3,
     flatbuffers::Offset<flatbuffers::Vector<unsigned int> > p4,
     flatbuffers::Offset<flatbuffers::Vector<unsigned int> > p5, short p6, short p7)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(12, p5);
+  a1.AddOffset(10, p4);
+  a1.AddOffset(8, p3);
+  a1.AddOffset(6, p2);
+  a1.AddElement<short>(16, p7, (short)0);
+  a1.AddElement<short>(14, p6, (short)0);
+  a1.AddElement<unsigned char>(4, p1, (unsigned char)0);
+  return flatbuffers::Offset<FBSave::SectionSave>(a1.EndTable(start, 7));
 }
 
 // ---- CreateSpringFestivalActivity @ 0xfa4d2c
+// 字段槽 voffset 4..4 共 1 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
 flatbuffers::Offset<FBSave::SpringFestivalActivity> FBSave::CreateSpringFestivalActivity(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::SFActivityInfo> > > p1)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::SpringFestivalActivity>(a1.EndTable(start, 1));
 }
 
 // ---- CreateTaskData @ 0x9828b4
+// 字段槽 voffset 4..10 共 4 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p4, p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::TaskData> FBSave::CreateTaskData(flatbuffers::FlatBufferBuilder& a1, int p1,
     int p2, int p3, flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::TaskContent> > > p4)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(10, p4);
+  a1.AddElement<int>(8, p3, 0);
+  a1.AddElement<int>(6, p2, 0);
+  a1.AddElement<int>(4, p1, 0);
+  return flatbuffers::Offset<FBSave::TaskData>(a1.EndTable(start, 4));
 }
 
 // ---- CreateTransferData @ 0xa73184
+// 字段槽 voffset 4..6 共 2 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::TransferData> FBSave::CreateTransferData(flatbuffers::FlatBufferBuilder& a1,
     int p1, flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::TransferRecord> > > p2)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(6, p2);
+  a1.AddElement<int>(4, p1, 0);
+  return flatbuffers::Offset<FBSave::TransferData>(a1.EndTable(start, 2));
 }
 
 // ---- CreateTransferRecord @ 0xa73294
+// 字段槽 voffset 4..22 共 10 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p9, p10, p8, p7, p6, p5, p3, p2, p1, p4 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::TransferRecord> FBSave::CreateTransferRecord(flatbuffers::FlatBufferBuilder& a1,
     int p1, int p2, flatbuffers::Offset<flatbuffers::String> p3, bool p4, int p5,
     flatbuffers::Offset<flatbuffers::String> p6, FBSave::Coord3 const* p7,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::Condition> > > p8,
     unsigned long long p9, FBSave::Coord3 const* p10)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<unsigned long long>(20, p9, 0ULL);
+  a1.AddStruct(22, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p10));  // 12 内联结构
+  a1.AddOffset(18, p8);
+  a1.AddStruct(16, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p7));  // 12 内联结构
+  a1.AddOffset(14, p6);
+  a1.AddElement<int>(12, p5, 0);
+  a1.AddOffset(8, p3);
+  a1.AddElement<int>(6, p2, 0);
+  a1.AddElement<int>(4, p1, 0);
+  a1.AddElement<bool>(10, p4, false);
+  return flatbuffers::Offset<FBSave::TransferRecord>(a1.EndTable(start, 10));
 }
 
 // ---- CreateTriggerAreaTool @ 0xb17868
+// 字段槽 voffset 4..4 共 1 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
 flatbuffers::Offset<FBSave::TriggerAreaTool> FBSave::CreateTriggerAreaTool(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::TriggerAreaToolData> > > p1)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::TriggerAreaTool>(a1.EndTable(start, 1));
 }
 
 // ---- CreateTriggerAreaToolData @ 0xb17b4c
+// 字段槽 voffset 4..10 共 4 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p4, p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::TriggerAreaToolData> FBSave::CreateTriggerAreaToolData(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::TriggerAreaToolDataPoint> > > p1,
     int p2, int p3, int p4)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<int>(10, p4, 0);
+  a1.AddElement<int>(8, p3, 0);
+  a1.AddElement<int>(6, p2, 0);
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::TriggerAreaToolData>(a1.EndTable(start, 4));
 }
 
 // ---- CreateTriggerAreaToolDataPoint @ 0xb1791c
+// 字段槽 voffset 4..14 共 6 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p6, p5, p4, p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::TriggerAreaToolDataPoint> FBSave::CreateTriggerAreaToolDataPoint(flatbuffers::FlatBufferBuilder& a1,
     short p1, FBSave::Coord3 const* p2, FBSave::Coord3 const* p3, int p4, int p5,
     flatbuffers::Offset<flatbuffers::String> p6)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(14, p6);
+  a1.AddElement<int>(12, p5, 0);
+  a1.AddElement<int>(10, p4, 0);
+  a1.AddStruct(8, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p3));  // 12 内联结构
+  a1.AddStruct(6, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p2));  // 12 内联结构
+  a1.AddElement<short>(4, p1, (short)0);
+  return flatbuffers::Offset<FBSave::TriggerAreaToolDataPoint>(a1.EndTable(start, 6));
 }
 
 // ---- CreateTriggerPosition @ 0xb18f88
+// 字段槽 voffset 4..6 共 2 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::TriggerPosition> FBSave::CreateTriggerPosition(flatbuffers::FlatBufferBuilder& a1,
     int p1, flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::TriggerPositionPoint> > > p2)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(6, p2);
+  a1.AddElement<int>(4, p1, 0);
+  return flatbuffers::Offset<FBSave::TriggerPosition>(a1.EndTable(start, 2));
 }
 
 // ---- CreateTriggerPositionPoint @ 0xb18d60
+// 字段槽 voffset 4..10 共 4 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p4, p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::TriggerPositionPoint> FBSave::CreateTriggerPositionPoint(flatbuffers::FlatBufferBuilder& a1,
     int p1, int p2, FBSave::Coord3 const* p3, flatbuffers::Offset<flatbuffers::String> p4)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(10, p4);
+  a1.AddStruct(8, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p3));  // 12 内联结构
+  a1.AddElement<int>(6, p2, 0);
+  a1.AddElement<int>(4, p1, 0);
+  return flatbuffers::Offset<FBSave::TriggerPositionPoint>(a1.EndTable(start, 4));
 }
 
 // ---- CreateUpServerRecords @ 0xa12490
+// 字段槽 voffset 4..6 共 2 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::UpServerRecords> FBSave::CreateUpServerRecords(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::UpServerWDesc> > > p1, int p2)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<int>(6, p2, 0);
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::UpServerRecords>(a1.EndTable(start, 2));
 }
 
 // ---- CreateVABlockData @ 0xd280bc
+// 字段槽 voffset 4..18 共 8 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p8, p7, p6, p5, p4, p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::VABlockData> FBSave::CreateVABlockData(flatbuffers::FlatBufferBuilder& a1,
     unsigned short p1, unsigned short p2, unsigned short p3, unsigned short p4, unsigned short p5,
     unsigned short p6, unsigned short p7, unsigned short p8)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<unsigned short>(18, p8, (unsigned short)0);
+  a1.AddElement<unsigned short>(16, p7, (unsigned short)0);
+  a1.AddElement<unsigned short>(14, p6, (unsigned short)0);
+  a1.AddElement<unsigned short>(12, p5, (unsigned short)0);
+  a1.AddElement<unsigned short>(10, p4, (unsigned short)0);
+  a1.AddElement<unsigned short>(8, p3, (unsigned short)0);
+  a1.AddElement<unsigned short>(6, p2, (unsigned short)0);
+  a1.AddElement<unsigned short>(4, p1, (unsigned short)0);
+  return flatbuffers::Offset<FBSave::VABlockData>(a1.EndTable(start, 8));
 }
 
 // ---- CreateVehicleBlockLine @ 0xd283b0
+// 字段槽 voffset 4..8 共 3 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p2, p1, p3 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::VehicleBlockLine> FBSave::CreateVehicleBlockLine(flatbuffers::FlatBufferBuilder& a1,
     unsigned short p1, unsigned short p2, signed char p3)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<unsigned short>(6, p2, (unsigned short)0);
+  a1.AddElement<unsigned short>(4, p1, (unsigned short)0);
+  a1.AddElement<signed char>(8, p3, (signed char)0);
+  return flatbuffers::Offset<FBSave::VehicleBlockLine>(a1.EndTable(start, 3));
 }
 
 // ---- CreateVehicleModel @ 0xa82a54
+// 字段槽 voffset 4..24 共 11 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p4, p3, p11, p10, p9, p8, p6, p5, p2, p1, p7 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::VehicleModel> FBSave::CreateVehicleModel(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::String> p1, int p2, unsigned long long p3, unsigned long long p4,
     flatbuffers::Offset<flatbuffers::String> p5, flatbuffers::Offset<flatbuffers::String> p6, signed char p7,
     int p8, flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::BPBlockDataBit> > > p9,
     int p10, int p11)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<unsigned long long>(10, p4, 0ULL);
+  a1.AddElement<unsigned long long>(8, p3, 0ULL);
+  a1.AddElement<int>(24, p11, 0);
+  a1.AddElement<int>(22, p10, 0);
+  a1.AddOffset(20, p9);
+  a1.AddElement<int>(18, p8, 0);
+  a1.AddOffset(14, p6);
+  a1.AddOffset(12, p5);
+  a1.AddElement<int>(6, p2, 0);
+  a1.AddOffset(4, p1);
+  a1.AddElement<signed char>(16, p7, (signed char)0);
+  return flatbuffers::Offset<FBSave::VehicleModel>(a1.EndTable(start, 11));
 }
 
 // ---- CreateVillageBedRelationship @ 0x9b03a8
+// 字段槽 voffset 4..12 共 5 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p1, p4, p3, p2, p5 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::VillageBedRelationship> FBSave::CreateVillageBedRelationship(flatbuffers::FlatBufferBuilder& a1,
     unsigned long long p1, int p2, int p3, int p4, signed char p5)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<unsigned long long>(4, p1, 0ULL);
+  a1.AddElement<int>(10, p4, 0);
+  a1.AddElement<int>(8, p3, 0);
+  a1.AddElement<int>(6, p2, 0);
+  a1.AddElement<signed char>(12, p5, (signed char)0);
+  return flatbuffers::Offset<FBSave::VillageBedRelationship>(a1.EndTable(start, 5));
 }
 
 // ---- CreateVillageData @ 0x9b059c
+// 字段槽 voffset 4..16 共 7 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p1, p7, p6, p5, p4, p3, p2 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::VillageData> FBSave::CreateVillageData(flatbuffers::FlatBufferBuilder& a1,
     unsigned long long p1, FBSave::Coord3 const* p2,
     flatbuffers::Offset<flatbuffers::Vector<FBSave::Coord3 const*> > p3,
@@ -2005,34 +2964,80 @@ flatbuffers::Offset<FBSave::VillageData> FBSave::CreateVillageData(flatbuffers::
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::VillageHelperRelationship> > > p6,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::VillageBedRelationship> > > p7)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<unsigned long long>(4, p1, 0ULL);
+  a1.AddOffset(16, p7);
+  a1.AddOffset(14, p6);
+  a1.AddOffset(12, p5);
+  a1.AddOffset(10, p4);
+  a1.AddOffset(8, p3);
+  a1.AddStruct(6, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p2));  // 12 内联结构
+  return flatbuffers::Offset<FBSave::VillageData>(a1.EndTable(start, 7));
 }
 
 // ---- CreateVillageHelperRelationship @ 0x9b01f0
+// 字段槽 voffset 4..10 共 4 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p2, p1, p3, p4 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::VillageHelperRelationship> FBSave::CreateVillageHelperRelationship(flatbuffers::FlatBufferBuilder& a1,
     unsigned long long p1, unsigned long long p2, int p3, signed char p4)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<unsigned long long>(6, p2, 0ULL);
+  a1.AddElement<unsigned long long>(4, p1, 0ULL);
+  a1.AddElement<int>(8, p3, 0);
+  a1.AddElement<signed char>(10, p4, (signed char)0);
+  return flatbuffers::Offset<FBSave::VillageHelperRelationship>(a1.EndTable(start, 4));
 }
 
 // ---- CreateVipInfo @ 0xa12d94
+// 字段槽 voffset 4..8 共 3 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::VipInfo> FBSave::CreateVipInfo(flatbuffers::FlatBufferBuilder& a1, int p1, int p2,
     int p3)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<int>(8, p3, 0);
+  a1.AddElement<int>(6, p2, 0);
+  a1.AddElement<int>(4, p1, 0);
+  return flatbuffers::Offset<FBSave::VipInfo>(a1.EndTable(start, 3));
 }
 
 // ---- CreateWorldCreateData @ 0xa33e78
+// 字段槽 voffset 4..20 共 9 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p9, p8, p7, p6, p3, p2, p1, p5, p4 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::WorldCreateData> FBSave::CreateWorldCreateData(flatbuffers::FlatBufferBuilder& a1,
     int p1, int p2, flatbuffers::Offset<flatbuffers::String> p3, unsigned short p4, unsigned short p5,
     unsigned int p6, unsigned int p7, flatbuffers::Offset<flatbuffers::String> p8, unsigned int p9)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<unsigned int>(20, p9, 0);
+  a1.AddOffset(18, p8);
+  a1.AddElement<unsigned int>(16, p7, 0);
+  a1.AddElement<unsigned int>(14, p6, 0);
+  a1.AddOffset(8, p3);
+  a1.AddElement<int>(6, p2, 0);
+  a1.AddElement<int>(4, p1, 0);
+  a1.AddElement<unsigned short>(12, p5, (unsigned short)0);
+  a1.AddElement<unsigned short>(10, p4, (unsigned short)0);
+  return flatbuffers::Offset<FBSave::WorldCreateData>(a1.EndTable(start, 9));
 }
 
 // ---- CreateWorldCutscenes @ 0xa6b8a0
+// 字段槽 voffset 4..6 共 2 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::WorldCutscenes> FBSave::CreateWorldCutscenes(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::CameraAnims> p1, flatbuffers::Offset<flatbuffers::String> p2)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddOffset(6, p2);
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::WorldCutscenes>(a1.EndTable(start, 2));
 }
 
 // ---- CreateWorldDesc @ 0xa12fe0
+// 字段槽 voffset 4..104 共 51 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p49, p48, p16, p1, p51, p50, p47, p43, p42, p41, p39, p38, p37, p36, p35, p33, p31, p30, p29, p28, p27, p25, p24, p23, p22, p21, p19, p18, p17, p14, p13, p12, p11, p7, p5, p4, p3, p46, p45, p44, p40, p34, p32, p26, p20, p15, p10, p9, p8, p6, p2 (不是 voffset 升序).
+// 非零默认值: voffset 64=-1, voffset 70=(signed char)1.
 flatbuffers::Offset<FBSave::WorldDesc> FBSave::CreateWorldDesc(flatbuffers::FlatBufferBuilder& a1,
     unsigned long long p1, signed char p2, flatbuffers::Offset<flatbuffers::String> p3, unsigned int p4,
     unsigned int p5, signed char p6, flatbuffers::Offset<flatbuffers::String> p7, signed char p8,
@@ -2045,9 +3050,65 @@ flatbuffers::Offset<FBSave::WorldDesc> FBSave::CreateWorldDesc(flatbuffers::Flat
     int p43, signed char p44, signed char p45, signed char p46, int p47, unsigned long long p48,
     unsigned long long p49, int p50, unsigned int p51)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<unsigned long long>(100, p49, 0ULL);
+  a1.AddElement<unsigned long long>(98, p48, 0ULL);
+  a1.AddElement<unsigned long long>(34, p16, 0ULL);
+  a1.AddElement<unsigned long long>(4, p1, 0ULL);
+  a1.AddElement<unsigned int>(104, p51, 0);
+  a1.AddElement<int>(102, p50, 0);
+  a1.AddElement<int>(96, p47, 0);
+  a1.AddElement<int>(88, p43, 0);
+  a1.AddElement<int>(86, p42, 0);
+  a1.AddElement<int>(84, p41, 0);
+  a1.AddOffset(80, p39);
+  a1.AddElement<int>(78, p38, 0);
+  a1.AddElement<int>(76, p37, 0);
+  a1.AddElement<int>(74, p36, 0);
+  a1.AddElement<int>(72, p35, 0);
+  a1.AddElement<int>(68, p33, 0);
+  a1.AddElement<int>(64, p31, -1);
+  a1.AddOffset(62, p30);
+  a1.AddElement<int>(60, p29, 0);
+  a1.AddElement<int>(58, p28, 0);
+  a1.AddElement<int>(56, p27, 0);
+  a1.AddElement<unsigned int>(52, p25, 0);
+  a1.AddElement<unsigned int>(50, p24, 0);
+  a1.AddElement<int>(48, p23, 0);
+  a1.AddElement<int>(46, p22, 0);
+  a1.AddElement<float>(44, p21, 0.0f);
+  a1.AddOffset(40, p19);
+  a1.AddElement<int>(38, p18, 0);
+  a1.AddOffset(36, p17);
+  a1.AddOffset(30, p14);
+  a1.AddElement<int>(28, p13, 0);
+  a1.AddElement<int>(26, p12, 0);
+  a1.AddElement<int>(24, p11, 0);
+  a1.AddOffset(16, p7);
+  a1.AddElement<unsigned int>(12, p5, 0);
+  a1.AddElement<unsigned int>(10, p4, 0);
+  a1.AddOffset(8, p3);
+  a1.AddElement<signed char>(94, p46, (signed char)0);
+  a1.AddElement<signed char>(92, p45, (signed char)0);
+  a1.AddElement<signed char>(90, p44, (signed char)0);
+  a1.AddElement<signed char>(82, p40, (signed char)0);
+  a1.AddElement<signed char>(70, p34, (signed char)1);
+  a1.AddElement<signed char>(66, p32, (signed char)0);
+  a1.AddElement<unsigned char>(54, p26, (unsigned char)0);
+  a1.AddElement<signed char>(42, p20, (signed char)0);
+  a1.AddElement<signed char>(32, p15, (signed char)0);
+  a1.AddElement<signed char>(22, p10, (signed char)0);
+  a1.AddElement<signed char>(20, p9, (signed char)0);
+  a1.AddElement<signed char>(18, p8, (signed char)0);
+  a1.AddElement<signed char>(14, p6, (signed char)0);
+  a1.AddElement<signed char>(6, p2, (signed char)0);
+  return flatbuffers::Offset<FBSave::WorldDesc>(a1.EndTable(start, 51));
 }
 
 // ---- CreateWorldGlobal @ 0x9b0940
+// 字段槽 voffset 4..64 共 31 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p15, p2, p31, p30, p29, p28, p27, p25, p24, p23, p22, p21, p20, p19, p18, p17, p16, p14, p13, p12, p11, p10, p8, p7, p6, p5, p4, p3, p1, p26, p9 (不是 voffset 升序).
+// 非零默认值: voffset 28=-1.
 flatbuffers::Offset<FBSave::WorldGlobal> FBSave::CreateWorldGlobal(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::WorldMap> > > p1,
     unsigned long long p2, int p3, flatbuffers::Offset<FBSave::CustomGameRule> p4,
@@ -2067,16 +3128,56 @@ flatbuffers::Offset<FBSave::WorldGlobal> FBSave::CreateWorldGlobal(flatbuffers::
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::VillageData> > > p30,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::SpcLightValue> > > p31)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<long long>(32, p15, 0LL);
+  a1.AddElement<unsigned long long>(6, p2, 0ULL);
+  a1.AddOffset(64, p31);
+  a1.AddOffset(62, p30);
+  a1.AddOffset(60, p29);
+  a1.AddOffset(58, p28);
+  a1.AddOffset(56, p27);
+  a1.AddElement<int>(52, p25, 0);
+  a1.AddOffset(50, p24);
+  a1.AddElement<unsigned int>(48, p23, 0);
+  a1.AddOffset(46, p22);
+  a1.AddOffset(44, p21);
+  a1.AddOffset(42, p20);
+  a1.AddElement<int>(40, p19, 0);
+  a1.AddOffset(38, p18);
+  a1.AddOffset(36, p17);
+  a1.AddOffset(34, p16);
+  a1.AddElement<int>(30, p14, 0);
+  a1.AddElement<int>(28, p13, -1);
+  a1.AddOffset(26, p12);
+  a1.AddOffset(24, p11);
+  a1.AddStruct(22, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p10));  // 12 内联结构
+  a1.AddStruct(18, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p8));  // 12 内联结构
+  a1.AddStruct(16, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p7));  // 12 内联结构
+  a1.AddElement<int>(14, p6, 0);
+  a1.AddOffset(12, p5);
+  a1.AddOffset(10, p4);
+  a1.AddElement<int>(8, p3, 0);
+  a1.AddOffset(4, p1);
+  a1.AddElement<bool>(54, p26, false);
+  a1.AddElement<signed char>(20, p9, (signed char)0);
+  return flatbuffers::Offset<FBSave::WorldGlobal>(a1.EndTable(start, 31));
 }
 
 // ---- CreateWorldLangContent @ 0x9f0db8
+// 字段槽 voffset 4..6 共 2 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
 flatbuffers::Offset<FBSave::WorldLangContent> FBSave::CreateWorldLangContent(flatbuffers::FlatBufferBuilder& a1,
     unsigned long long p1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::LangDesc> > > p2)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<unsigned long long>(4, p1, 0ULL);
+  a1.AddOffset(6, p2);
+  return flatbuffers::Offset<FBSave::WorldLangContent>(a1.EndTable(start, 2));
 }
 
 // ---- CreateWorldMap @ 0x9b18ec
+// 字段槽 voffset 4..38 共 18 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p17, p16, p15, p14, p12, p11, p9, p8, p7, p6, p5, p2, p1, p18, p13, p10, p4, p3 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::WorldMap> FBSave::CreateWorldMap(flatbuffers::FlatBufferBuilder& a1, int p1,
     FBSave::Coord3 const* p2, signed char p3, signed char p4, int p5, int p6, float p7, float p8,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::WorldMapBoss> > > p9, signed char p10,
@@ -2084,20 +3185,57 @@ flatbuffers::Offset<FBSave::WorldMap> FBSave::CreateWorldMap(flatbuffers::FlatBu
     flatbuffers::Offset<FBSave::RainforestArchitectures> p15,
     flatbuffers::Offset<FBSave::CreatingGodTemple> p16, int p17, short p18)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<int>(36, p17, 0);
+  a1.AddOffset(34, p16);
+  a1.AddOffset(32, p15);
+  a1.AddOffset(30, p14);
+  a1.AddElement<int>(26, p12, 0);
+  a1.AddElement<float>(24, p11, 0.0f);
+  a1.AddOffset(20, p9);
+  a1.AddElement<float>(18, p8, 0.0f);
+  a1.AddElement<float>(16, p7, 0.0f);
+  a1.AddElement<int>(14, p6, 0);
+  a1.AddElement<int>(12, p5, 0);
+  a1.AddStruct(6, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p2));  // 12 内联结构
+  a1.AddElement<int>(4, p1, 0);
+  a1.AddElement<short>(38, p18, (short)0);
+  a1.AddElement<short>(28, p13, (short)0);
+  a1.AddElement<signed char>(22, p10, (signed char)0);
+  a1.AddElement<signed char>(10, p4, (signed char)0);
+  a1.AddElement<signed char>(8, p3, (signed char)0);
+  return flatbuffers::Offset<FBSave::WorldMap>(a1.EndTable(start, 18));
 }
 
 // ---- CreateWorldMapBoss @ 0x9afaec
+// 字段槽 voffset 4..10 共 4 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p4, p3, p2, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::WorldMapBoss> FBSave::CreateWorldMapBoss(flatbuffers::FlatBufferBuilder& a1,
     int p1, float p2, unsigned int p3, FBSave::Coord3 const* p4)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddStruct(10, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p4));  // 12 内联结构
+  a1.AddElement<unsigned int>(8, p3, 0);
+  a1.AddElement<float>(6, p2, 0.0f);
+  a1.AddElement<int>(4, p1, 0);
+  return flatbuffers::Offset<FBSave::WorldMapBoss>(a1.EndTable(start, 4));
 }
 
 // ---- CreateworldRecord @ 0xa54330
+// 字段槽 voffset 4..16 共 7 个; 默认值与压栈顺序都取自原库二进制 (temp/fbsave/oracle.json).
+// 压栈顺序照原库二进制: p2, p7, p6, p5, p4, p3, p1 (不是 voffset 升序).
 flatbuffers::Offset<FBSave::worldRecord> FBSave::CreateworldRecord(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::String> p1, unsigned long long p2,
     flatbuffers::Offset<flatbuffers::String> p3, flatbuffers::Offset<flatbuffers::String> p4,
     flatbuffers::Offset<flatbuffers::String> p5, unsigned int p6, int p7)
 {
+  const flatbuffers::uoffset_t start = a1.GetSize();
+  a1.AddElement<unsigned long long>(6, p2, 0ULL);
+  a1.AddElement<int>(16, p7, 0);
+  a1.AddElement<unsigned int>(14, p6, 0);
+  a1.AddOffset(12, p5);
+  a1.AddOffset(10, p4);
+  a1.AddOffset(8, p3);
+  a1.AddOffset(4, p1);
+  return flatbuffers::Offset<FBSave::worldRecord>(a1.EndTable(start, 7));
 }
-
-// FBSave::VerifyContainerUnion 的实现在 gen/fs/FBSave_ContainerUnion.cpp (跳转表已解开).

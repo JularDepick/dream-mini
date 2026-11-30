@@ -40,4 +40,12 @@ typedef int code(...);
 
 extern "C" void halt_baddata(void) __attribute__((noreturn));
 
+// 原库 32 位镜像偏移 -> 宿主对象内同一成员的地址. 助手本体在 gen/th_abi.h
+// (thAt / thAtU / thOffset / thSize), 这里只做转发, 避免同一模板出现两份定义:
+// 只包含本垫片的 src/game 翻译单元也能直接用它. armv7 补偿 0, arm64 补偿 4.
+// 只对多态类成立; 非多态类没有虚表指针, 裸偏移本来就对, 不要套这个助手.
+#if __has_include("gen/th_abi.h")
+#include "gen/th_abi.h"
+#endif
+
 #endif

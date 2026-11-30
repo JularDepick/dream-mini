@@ -7,10 +7,11 @@
 #include "gen/prelude.h"
 #include "gen/types.h"
 
-namespace physx {
-namespace NpPhysics {
+#include "gen/physics/physx_NpPhysics.h"
 
-class MeshDeletionListener
+namespace physx {
+
+class NpPhysics::MeshDeletionListener
 {
 public:
   MeshDeletionListener();
@@ -20,7 +21,6 @@ public:
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };
-}
 
 }
 

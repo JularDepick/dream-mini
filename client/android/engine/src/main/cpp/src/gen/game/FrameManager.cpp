@@ -2132,7 +2132,7 @@ void FrameManager::UpdateAllSelfScale(float f1)
 {
   uint32_t __v_f1 = ui01_fb(f1);
   (*(uint32_t *)((char *)this + 0x0)) = __v_f1;
-  (*(uint32_t *)((char *)this + 0x3f)) = 1;
+  (*(uint8_t *)((char *)this + 0xfc)) = 1;
   return;
 }
 
@@ -3447,11 +3447,8 @@ static_assert(offsetof(FrameManager_layout32, f0040_u32) == 64, "offset mismatch
 static_assert(offsetof(FrameManager_layout32, f0044_u32) == 68, "offset mismatch");
 static_assert(offsetof(FrameManager_layout32, f0048_u32) == 72, "offset mismatch");
 static_assert(offsetof(FrameManager_layout32, f004c_u32) == 76, "offset mismatch");
-static_assert(offsetof(FrameManager_layout32, f0054_u32) == 84, "offset mismatch");
 static_assert(offsetof(FrameManager_layout32, f0058_u32) == 88, "offset mismatch");
-static_assert(offsetof(FrameManager_layout32, f005c_u32) == 92, "offset mismatch");
 static_assert(offsetof(FrameManager_layout32, f0060_u32) == 96, "offset mismatch");
-static_assert(offsetof(FrameManager_layout32, f0064_u32) == 100, "offset mismatch");
 static_assert(offsetof(FrameManager_layout32, f0068_ptr) == 104, "offset mismatch");
 static_assert(offsetof(FrameManager_layout32, f006c_ptr) == 108, "offset mismatch");
 static_assert(offsetof(FrameManager_layout32, f0070_ptr) == 112, "offset mismatch");

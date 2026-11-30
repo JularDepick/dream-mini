@@ -343,7 +343,34 @@ int RakNet::RakString::Deserialize(RakNet::BitStream *p1) {
   free(buf);
   return 1;
 }
-int RakNet::RakString::Deserialize(char *p1, RakNet::BitStream *p2) { (void)p1; return Deserialize(p2); }
+int RakNet::RakString::Deserialize(char *p1, RakNet::BitStream *p2)
+{
+  // 0x01022e10 逐条对照: 网络序时长度直接读到栈上, 非网络序时读到 raw 再 2 字节反序;
+  // 长度为 0 只写结尾 0 并返回 1; 读正文失败时 p1[0]=0 与 p1[len]=0 一起写, 返回 0.
+  // 原库这条路径不碰 RakString 本体 (不 Clear、不 Allocate), 与 Deserialize(BitStream*) 不同.
+  unsigned short raw = 0;
+  unsigned short len = 0;
+  if (!p2->IsNetworkOrderInternal()) {
+  if (!p2->ReadBits((unsigned char *)&raw, 0x10, true)) { p1[0] = 0; p1[len] = 0; return 0; }
+  RakNet::BitStream::ReverseBytes((unsigned char *)&raw, (unsigned char *)&len, 2);
+  }
+  else if (!p2->ReadBits((unsigned char *)&len, 0x10, true)) {
+  p1[0] = 0;
+  p1[len] = 0;
+  return 0;
+  }
+  if (len == 0) {
+  p1[0] = 0;
+  return 1;
+  }
+  if (!p2->ReadAlignedBytes((unsigned char *)p1, (unsigned int)len)) {
+  p1[0] = 0;
+  p1[len] = 0;
+  return 0;
+  }
+  p1[len] = 0;
+  return 1;
+}
 void RakNet::RakString::DeserializeCompressed(RakNet::BitStream *p1, bool b2) { (void)b2; Deserialize(p1); return; }
 void RakNet::RakString::DeserializeCompressed(char *p1, RakNet::BitStream *p2, bool b3) { (void)p1; DeserializeCompressed(p2, b3); return; }
 

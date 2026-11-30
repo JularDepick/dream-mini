@@ -94,8 +94,8 @@ BackPackGrid::BackPackGrid()
   (*(uint32_t *)((char *)this + 0x18)) = *(uint32_t *)(__b_p1 + 0x18);
   (*(uint32_t *)((char *)this + 0x1c)) = *(uint32_t *)(__b_p1 + 0x1c);
   (*(uint32_t *)((char *)this + 0x20)) = *(uint32_t *)(__b_p1 + 0x20);
-  stub_stub_func_0x00a37a18(((uintptr_t)this) + 0xd,__b_p1 + 0x34);
-  stub_stub_func_0x00a37a18(((uintptr_t)this) + 0xe,__b_p1 + 0x38);
+  stub_stub_func_0x00a37a18(((uintptr_t)this) + 0x34,__b_p1 + 0x34);
+  stub_stub_func_0x00a37a18(((uintptr_t)this) + 0x38,__b_p1 + 0x38);
   return;
 }
 
@@ -121,8 +121,8 @@ BackPackGrid::BackPackGrid(BackPackGrid const& p1)
   (*(uint32_t *)((char *)this + 0x18)) = *(uint32_t *)(__b_p1 + 0x18);
   (*(uint32_t *)((char *)this + 0x1c)) = *(uint32_t *)(__b_p1 + 0x1c);
   (*(uint32_t *)((char *)this + 0x20)) = *(uint32_t *)(__b_p1 + 0x20);
-  stub_stub_func_0x00a37a18(((uintptr_t)this) + 0xd,__b_p1 + 0x34);
-  stub_stub_func_0x00a37a18(((uintptr_t)this) + 0xe,__b_p1 + 0x38);
+  stub_stub_func_0x00a37a18(((uintptr_t)this) + 0x34,__b_p1 + 0x34);
+  stub_stub_func_0x00a37a18(((uintptr_t)this) + 0x38,__b_p1 + 0x38);
   return;
 }
 
@@ -610,7 +610,6 @@ void BackPackGrid::setUserdataStr(char const*)
 }
 
 static_assert(sizeof(BackPackGrid_layout32) == 60, "sizeof mismatch for BackPackGrid");
-static_assert(offsetof(BackPackGrid_layout32, f0002_u16) == 2, "offset mismatch");
 static_assert(offsetof(BackPackGrid_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(BackPackGrid_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(BackPackGrid_layout32, f000c_u32) == 12, "offset mismatch");

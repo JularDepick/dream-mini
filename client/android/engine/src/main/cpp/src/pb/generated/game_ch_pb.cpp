@@ -2,6 +2,8 @@
 
 #include "pb/generated/game_ch_pb.h"
 
+#include "gen/data/google_protobuf_io_CodedInputStream.h"
+
 #include <stdlib.h>
 
 #include <string>
@@ -79,30 +81,28 @@ unsigned char* game::ch::PB_AccountHorseCH::SerializeWithCachedSizesToArray(unsi
 
 bool game::ch::PB_AccountHorseCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; HorseID_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; HorseID_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; CmdType_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; CmdType_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; CmdData_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; CmdData_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -148,8 +148,10 @@ bool game::ch::PB_AccountHorseCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_AccountHorseCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -231,35 +233,33 @@ unsigned char* game::ch::PB_ActorAnimCH::SerializeWithCachedSizesToArray(unsigne
 
 bool game::ch::PB_ActorAnimCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; anim_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; anim_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; anim1_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; anim1_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; actid_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; actid_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       case 4: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; actidTrigger_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; actidTrigger_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 3);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -308,8 +308,10 @@ bool game::ch::PB_ActorAnimCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_ActorAnimCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -420,47 +422,46 @@ unsigned char* game::ch::PB_ActorInteractCH::SerializeWithCachedSizesToArray(uns
 
 bool game::ch::PB_ActorInteractCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; target_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; target_ = v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; itype_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; itype_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; iplot_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; iplot_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       case 4: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurYaw_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurYaw_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 3);
         break;
       }
       case 5: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurPitch_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurPitch_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 4);
         break;
       }
       case 6: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_CurPos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -516,8 +517,10 @@ bool game::ch::PB_ActorInteractCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_ActorInteractCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -583,25 +586,23 @@ unsigned char* game::ch::PB_ActorReviveCH::SerializeWithCachedSizesToArray(unsig
 
 bool game::ch::PB_ActorReviveCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ObjID_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ObjID_ = v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Type_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Type_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -644,8 +645,10 @@ bool game::ch::PB_ActorReviveCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_ActorReviveCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -732,32 +735,31 @@ unsigned char* game::ch::PB_ActorTeleportCH::SerializeWithCachedSizesToArray(uns
 
 bool game::ch::PB_ActorTeleportCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ObjID_ = (::int64_t)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ObjID_ = (::int64_t)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 3: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_TargetPos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; TargetMap_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; TargetMap_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -804,8 +806,10 @@ bool game::ch::PB_ActorTeleportCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_ActorTeleportCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -876,22 +880,21 @@ unsigned char* game::ch::PB_AltarLuckyDrawCH::SerializeWithCachedSizesToArray(un
 
 bool game::ch::PB_AltarLuckyDrawCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_Pos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -932,8 +935,10 @@ bool game::ch::PB_AltarLuckyDrawCH::SerializeToString(::std::string* out) const 
 
 bool game::ch::PB_AltarLuckyDrawCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -1007,30 +1012,28 @@ unsigned char* game::ch::PB_AnswerTaskCH::SerializeWithCachedSizesToArray(unsign
 
 bool game::ch::PB_AnswerTaskCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; TaskID_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; TaskID_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; PlotID_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; PlotID_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Type_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Type_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -1076,8 +1079,10 @@ bool game::ch::PB_AnswerTaskCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_AnswerTaskCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -1135,20 +1140,18 @@ unsigned char* game::ch::PB_BackPackEquipWeaponCH::SerializeWithCachedSizesToArr
 
 bool game::ch::PB_BackPackEquipWeaponCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; GridId_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; GridId_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -1188,8 +1191,10 @@ bool game::ch::PB_BackPackEquipWeaponCH::SerializeToString(::std::string* out) c
 
 bool game::ch::PB_BackPackEquipWeaponCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -1255,25 +1260,23 @@ unsigned char* game::ch::PB_BackPackGridDiscardCH::SerializeWithCachedSizesToArr
 
 bool game::ch::PB_BackPackGridDiscardCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; GridId_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; GridId_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Num_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Num_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -1316,8 +1319,10 @@ bool game::ch::PB_BackPackGridDiscardCH::SerializeToString(::std::string* out) c
 
 bool game::ch::PB_BackPackGridDiscardCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -1383,25 +1388,23 @@ unsigned char* game::ch::PB_BackPackGridSwapCH::SerializeWithCachedSizesToArray(
 
 bool game::ch::PB_BackPackGridSwapCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; FromGridId_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; FromGridId_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ToGridId_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ToGridId_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -1444,8 +1447,10 @@ bool game::ch::PB_BackPackGridSwapCH::SerializeToString(::std::string* out) cons
 
 bool game::ch::PB_BackPackGridSwapCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -1511,25 +1516,23 @@ unsigned char* game::ch::PB_BackPackLootCH::SerializeWithCachedSizesToArray(unsi
 
 bool game::ch::PB_BackPackLootCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; FromIndex_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; FromIndex_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Num_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Num_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -1572,8 +1575,10 @@ bool game::ch::PB_BackPackLootCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_BackPackLootCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -1647,30 +1652,28 @@ unsigned char* game::ch::PB_BackPackMoveItemCH::SerializeWithCachedSizesToArray(
 
 bool game::ch::PB_BackPackMoveItemCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; FromIndex_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; FromIndex_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ToIndex_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ToIndex_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Num_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Num_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -1716,8 +1719,10 @@ bool game::ch::PB_BackPackMoveItemCH::SerializeToString(::std::string* out) cons
 
 bool game::ch::PB_BackPackMoveItemCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -1791,30 +1796,28 @@ unsigned char* game::ch::PB_BackPackSetItemCH::SerializeWithCachedSizesToArray(u
 
 bool game::ch::PB_BackPackSetItemCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ItemId_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ItemId_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ToIndex_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ToIndex_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Num_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Num_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -1860,8 +1863,10 @@ bool game::ch::PB_BackPackSetItemCH::SerializeToString(::std::string* out) const
 
 bool game::ch::PB_BackPackSetItemCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -1964,34 +1969,34 @@ unsigned char* game::ch::PB_BackPackSetItemWithoutLimitCH::SerializeWithCachedSi
 
 bool game::ch::PB_BackPackSetItemWithoutLimitCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ItemId_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ItemId_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ToIndex_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ToIndex_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 4: {
-        if (!input->ReadBytes(mutable_Userdata_Str())) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        if (!input->ReadString(mutable_Userdata_Str(), (int)len_)) return false;
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Num_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Num_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -2040,8 +2045,10 @@ bool game::ch::PB_BackPackSetItemWithoutLimitCH::SerializeToString(::std::string
 
 bool game::ch::PB_BackPackSetItemWithoutLimitCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -2099,20 +2106,18 @@ unsigned char* game::ch::PB_BackPackSortCH::SerializeWithCachedSizesToArray(unsi
 
 bool game::ch::PB_BackPackSortCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; BaseIndex_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; BaseIndex_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -2152,8 +2157,10 @@ bool game::ch::PB_BackPackSortCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_BackPackSortCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -2219,25 +2226,23 @@ unsigned char* game::ch::PB_BackPackStoreCH::SerializeWithCachedSizesToArray(uns
 
 bool game::ch::PB_BackPackStoreCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; FromIndex_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; FromIndex_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Num_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Num_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -2280,8 +2285,10 @@ bool game::ch::PB_BackPackStoreCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_BackPackStoreCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -2355,30 +2362,28 @@ unsigned char* game::ch::PB_BallOperateCH::SerializeWithCachedSizesToArray(unsig
 
 bool game::ch::PB_BallOperateCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ActorID_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ActorID_ = v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Type_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Type_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ExtendData_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ExtendData_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -2424,8 +2429,10 @@ bool game::ch::PB_BallOperateCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_BallOperateCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -2528,42 +2535,41 @@ unsigned char* game::ch::PB_BlockInteractCH::SerializeWithCachedSizesToArray(uns
 
 bool game::ch::PB_BlockInteractCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; face_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; face_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; colptx_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; colptx_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; colpty_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; colpty_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       case 4: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; colptz_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; colptz_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 3);
         break;
       }
       case 5: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_blockpos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -2616,8 +2622,10 @@ bool game::ch::PB_BlockInteractCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_BlockInteractCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -2712,37 +2720,36 @@ unsigned char* game::ch::PB_BlockPunchCH::SerializeWithCachedSizesToArray(unsign
 
 bool game::ch::PB_BlockPunchCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; status_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; status_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; face_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; face_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 4: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_blockpos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; digmethod_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; digmethod_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -2792,8 +2799,10 @@ bool game::ch::PB_BlockPunchCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_BlockPunchCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -2864,22 +2873,21 @@ unsigned char* game::ch::PB_BluePrintPreBlockCH::SerializeWithCachedSizesToArray
 
 bool game::ch::PB_BluePrintPreBlockCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_blockpos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -2920,8 +2928,10 @@ bool game::ch::PB_BluePrintPreBlockCH::SerializeToString(::std::string* out) con
 
 bool game::ch::PB_BluePrintPreBlockCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -2995,30 +3005,28 @@ unsigned char* game::ch::PB_BuyNpcShopItemCH::SerializeWithCachedSizesToArray(un
 
 bool game::ch::PB_BuyNpcShopItemCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ShopID_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ShopID_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; SkuID_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; SkuID_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; BuyCount_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; BuyCount_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -3064,8 +3072,10 @@ bool game::ch::PB_BuyNpcShopItemCH::SerializeToString(::std::string* out) const 
 
 bool game::ch::PB_BuyNpcShopItemCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -3131,25 +3141,23 @@ unsigned char* game::ch::PB_CSChangePlayerTeamCH::SerializeWithCachedSizesToArra
 
 bool game::ch::PB_CSChangePlayerTeamCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Uin_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Uin_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; TeamId_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; TeamId_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -3192,8 +3200,10 @@ bool game::ch::PB_CSChangePlayerTeamCH::SerializeToString(::std::string* out) co
 
 bool game::ch::PB_CSChangePlayerTeamCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -3259,25 +3269,23 @@ unsigned char* game::ch::PB_CSKickOffDataCH::SerializeWithCachedSizesToArray(uns
 
 bool game::ch::PB_CSKickOffDataCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Uin_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Uin_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; KickerType_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; KickerType_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -3320,8 +3328,10 @@ bool game::ch::PB_CSKickOffDataCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_CSKickOffDataCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -3411,40 +3421,38 @@ unsigned char* game::ch::PB_CSPlayerPermitCH::SerializeWithCachedSizesToArray(un
 
 bool game::ch::PB_CSPlayerPermitCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Uin_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Uin_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Bit_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Bit_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 4: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; BanItem_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; BanItem_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 3);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; BitVal_ = (v != 0); }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; BitVal_ = (v != 0); }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       case 5: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; IsBan_ = (v != 0); }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; IsBan_ = (v != 0); }
         _has_bits_[0] |= (1u << 4);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -3496,8 +3504,10 @@ bool game::ch::PB_CSPlayerPermitCH::SerializeToString(::std::string* out) const 
 
 bool game::ch::PB_CSPlayerPermitCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -3555,20 +3565,18 @@ unsigned char* game::ch::PB_CSRentRoomAutoMuteCH::SerializeWithCachedSizesToArra
 
 bool game::ch::PB_CSRentRoomAutoMuteCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u32 v = 0; if (!input->ReadVarint32(&v)) return false; SpamPreventionMinutes_ = v; }
+        { unsigned int v = 0; if (!input->ReadVarint32(&v)) return false; SpamPreventionMinutes_ = v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -3608,8 +3616,10 @@ bool game::ch::PB_CSRentRoomAutoMuteCH::SerializeToString(::std::string* out) co
 
 bool game::ch::PB_CSRentRoomAutoMuteCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -3712,34 +3722,34 @@ unsigned char* game::ch::PB_ChatCH::SerializeWithCachedSizesToArray(unsigned cha
 
 bool game::ch::PB_ChatCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ChatType_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ChatType_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; TargetUin_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; TargetUin_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        if (!input->ReadBytes(mutable_Content())) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        if (!input->ReadString(mutable_Content(), (int)len_)) return false;
         break;
       }
       case 4: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Language_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Language_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 3);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -3788,8 +3798,10 @@ bool game::ch::PB_ChatCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_ChatCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -3847,20 +3859,18 @@ unsigned char* game::ch::PB_CloseContainerCH::SerializeWithCachedSizesToArray(un
 
 bool game::ch::PB_CloseContainerCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; BaseIndex_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; BaseIndex_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -3900,8 +3910,10 @@ bool game::ch::PB_CloseContainerCH::SerializeToString(::std::string* out) const 
 
 bool game::ch::PB_CloseContainerCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -3951,15 +3963,13 @@ unsigned char* game::ch::PB_CloseDialogueCH::SerializeWithCachedSizesToArray(uns
 
 bool game::ch::PB_CloseDialogueCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -3996,8 +4006,10 @@ bool game::ch::PB_CloseDialogueCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_CloseDialogueCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -4136,42 +4148,43 @@ unsigned char* game::ch::PB_CloseEditActorModelCH::SerializeWithCachedSizesToArr
 
 bool game::ch::PB_CloseEditActorModelCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         ::game::common::PB_ActorOneBoneModelData* sub = add_BoneModels();
         if (!sub->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; OperateType_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; OperateType_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ModelType_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ModelType_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 4: {
-        if (!input->ReadBytes(mutable_ModelName())) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        if (!input->ReadString(mutable_ModelName(), (int)len_)) return false;
         break;
       }
       case 5: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; SkinDisplay_ = (v != 0); }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; SkinDisplay_ = (v != 0); }
         _has_bits_[0] |= (1u << 3);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -4221,8 +4234,10 @@ bool game::ch::PB_CloseEditActorModelCH::SerializeToString(::std::string* out) c
 
 bool game::ch::PB_CloseEditActorModelCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -4404,41 +4419,47 @@ unsigned char* game::ch::PB_CloseFullyCustomModelUICH::SerializeWithCachedSizesT
 
 bool game::ch::PB_CloseFullyCustomModelUICH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 2: {
-        if (!input->ReadBytes(mutable_Url())) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        if (!input->ReadString(mutable_Url(), (int)len_)) return false;
         break;
       }
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; OperateType_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; OperateType_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 4: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; version_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; version_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 3);
         break;
       }
       case 3: {
-        if (!input->ReadBytes(mutable_Skey())) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        if (!input->ReadString(mutable_Skey(), (int)len_)) return false;
         break;
       }
       case 5: {
-        if (!input->ReadBytes(mutable_Name())) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        if (!input->ReadString(mutable_Name(), (int)len_)) return false;
         break;
       }
       case 6: {
-        if (!input->ReadBytes(mutable_Desc())) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        if (!input->ReadString(mutable_Desc(), (int)len_)) return false;
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -4493,8 +4514,10 @@ bool game::ch::PB_CloseFullyCustomModelUICH::SerializeToString(::std::string* ou
 
 bool game::ch::PB_CloseFullyCustomModelUICH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -4544,15 +4567,13 @@ unsigned char* game::ch::PB_CloudRoomOwnerStartGameCH::SerializeWithCachedSizesT
 
 bool game::ch::PB_CloudRoomOwnerStartGameCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -4589,8 +4610,10 @@ bool game::ch::PB_CloudRoomOwnerStartGameCH::SerializeToString(::std::string* ou
 
 bool game::ch::PB_CloudRoomOwnerStartGameCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -4648,20 +4671,18 @@ unsigned char* game::ch::PB_CompleteTaskCH::SerializeWithCachedSizesToArray(unsi
 
 bool game::ch::PB_CompleteTaskCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; TaskID_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; TaskID_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -4701,8 +4722,10 @@ bool game::ch::PB_CompleteTaskCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_CompleteTaskCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -4760,20 +4783,18 @@ unsigned char* game::ch::PB_CraftItemCH::SerializeWithCachedSizesToArray(unsigne
 
 bool game::ch::PB_CraftItemCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; CraftId_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; CraftId_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -4813,8 +4834,10 @@ bool game::ch::PB_CraftItemCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_CraftItemCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -5001,54 +5024,59 @@ unsigned char* game::ch::PB_CreatePackingCMCH::SerializeWithCachedSizesToArray(u
 
 bool game::ch::PB_CreatePackingCMCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_OffsetPos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 3: {
-        if (!input->ReadBytes(mutable_Name())) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        if (!input->ReadString(mutable_Name(), (int)len_)) return false;
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; RotateType_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; RotateType_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 5: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; CreateType_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; CreateType_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 4);
         break;
       }
       case 4: {
-        if (!input->ReadBytes(mutable_Desc())) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        if (!input->ReadString(mutable_Desc(), (int)len_)) return false;
         break;
       }
       case 6: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_StartPos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 7: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_EndPos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -5109,8 +5137,10 @@ bool game::ch::PB_CreatePackingCMCH::SerializeToString(::std::string* out) const
 
 bool game::ch::PB_CreatePackingCMCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -5176,25 +5206,23 @@ unsigned char* game::ch::PB_CustomModelPrepareCH::SerializeWithCachedSizesToArra
 
 bool game::ch::PB_CustomModelPrepareCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Index_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Index_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; HaveFile_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; HaveFile_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -5237,8 +5265,10 @@ bool game::ch::PB_CustomModelPrepareCH::SerializeToString(::std::string* out) co
 
 bool game::ch::PB_CustomModelPrepareCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -5331,38 +5361,37 @@ unsigned char* game::ch::PB_EnchantItemCH::SerializeWithCachedSizesToArray(unsig
 
 bool game::ch::PB_EnchantItemCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; GridIndex_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; GridIndex_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; FrmGridIndex_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; FrmGridIndex_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         while (input->BytesUntilLimit() > 0) {
           ::int32_t tmp_ = 0;
-          { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; tmp_ = (::int32_t)(::pb::u32)v; }
+          { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; tmp_ = (::int32_t)(::pb::u32)v; }
           int idx = EnchantIds_.cur;
           ::pb::RepeatedSetSize(&EnchantIds_, idx + 1);
           set_EnchantIds(idx, tmp_);
         }
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -5406,8 +5435,10 @@ bool game::ch::PB_EnchantItemCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_EnchantItemCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -5465,20 +5496,18 @@ unsigned char* game::ch::PB_EnchantItemRandomCH::SerializeWithCachedSizesToArray
 
 bool game::ch::PB_EnchantItemRandomCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; GridIndex_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; GridIndex_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -5518,8 +5547,10 @@ bool game::ch::PB_EnchantItemRandomCH::SerializeToString(::std::string* out) con
 
 bool game::ch::PB_EnchantItemRandomCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -5577,20 +5608,18 @@ unsigned char* game::ch::PB_GVChangeRoleCH::SerializeWithCachedSizesToArray(unsi
 
 bool game::ch::PB_GVChangeRoleCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ChangeResult_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ChangeResult_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -5630,8 +5659,10 @@ bool game::ch::PB_GVChangeRoleCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_GVChangeRoleCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -5697,25 +5728,23 @@ unsigned char* game::ch::PB_GetAccountItemsCH::SerializeWithCachedSizesToArray(u
 
 bool game::ch::PB_GetAccountItemsCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ItemId_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ItemId_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Num_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Num_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -5758,8 +5787,10 @@ bool game::ch::PB_GetAccountItemsCH::SerializeToString(::std::string* out) const
 
 bool game::ch::PB_GetAccountItemsCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -5817,20 +5848,18 @@ unsigned char* game::ch::PB_GetNpcShopInfoCH::SerializeWithCachedSizesToArray(un
 
 bool game::ch::PB_GetNpcShopInfoCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ShopID_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ShopID_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -5870,8 +5899,10 @@ bool game::ch::PB_GetNpcShopInfoCH::SerializeToString(::std::string* out) const 
 
 bool game::ch::PB_GetNpcShopInfoCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -5945,30 +5976,28 @@ unsigned char* game::ch::PB_GravityOperateCH::SerializeWithCachedSizesToArray(un
 
 bool game::ch::PB_GravityOperateCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ActorID_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ActorID_ = v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Type_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Type_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ExtendData_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ExtendData_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -6014,8 +6043,10 @@ bool game::ch::PB_GravityOperateCH::SerializeToString(::std::string* out) const 
 
 bool game::ch::PB_GravityOperateCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -6081,25 +6112,23 @@ unsigned char* game::ch::PB_GunDoReloadCH::SerializeWithCachedSizesToArray(unsig
 
 bool game::ch::PB_GunDoReloadCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; BulletID_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; BulletID_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Num_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Num_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -6142,8 +6171,10 @@ bool game::ch::PB_GunDoReloadCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_GunDoReloadCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -6238,37 +6269,36 @@ unsigned char* game::ch::PB_GunInfoCH::SerializeWithCachedSizesToArray(unsigned 
 
 bool game::ch::PB_GunInfoCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurSpread_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurSpread_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurJaw_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurJaw_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 4: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_CurPos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 3: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurPitch_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurPitch_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -6318,8 +6348,10 @@ bool game::ch::PB_GunInfoCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_GunInfoCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -6377,20 +6409,18 @@ unsigned char* game::ch::PB_HeartBeatCH::SerializeWithCachedSizesToArray(unsigne
 
 bool game::ch::PB_HeartBeatCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; BeatCode_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; BeatCode_ = v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -6430,8 +6460,10 @@ bool game::ch::PB_HeartBeatCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_HeartBeatCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -6526,29 +6558,29 @@ unsigned char* game::ch::PB_HomeLandRanchUpdateAnimalStateCH::SerializeWithCache
 
 bool game::ch::PB_HomeLandRanchUpdateAnimalStateCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; objid_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; objid_ = v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 3: {
-        if (!input->ReadBytes(mutable_serverid())) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        if (!input->ReadString(mutable_serverid(), (int)len_)) return false;
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; enterstate_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; enterstate_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -6594,8 +6626,10 @@ bool game::ch::PB_HomeLandRanchUpdateAnimalStateCH::SerializeToString(::std::str
 
 bool game::ch::PB_HomeLandRanchUpdateAnimalStateCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -6682,24 +6716,24 @@ unsigned char* game::ch::PB_InputContentCH::SerializeWithCachedSizesToArray(unsi
 
 bool game::ch::PB_InputContentCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; objId_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; objId_ = v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        if (!input->ReadBytes(mutable_content())) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        if (!input->ReadString(mutable_content(), (int)len_)) return false;
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -6742,8 +6776,10 @@ bool game::ch::PB_InputContentCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_InputContentCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -6838,29 +6874,29 @@ unsigned char* game::ch::PB_InputKeyCH::SerializeWithCachedSizesToArray(unsigned
 
 bool game::ch::PB_InputKeyCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; objId_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; objId_ = v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 3: {
-        if (!input->ReadBytes(mutable_eventType())) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        if (!input->ReadString(mutable_eventType(), (int)len_)) return false;
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; keyType_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; keyType_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -6906,8 +6942,10 @@ bool game::ch::PB_InputKeyCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_InputKeyCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -6967,23 +7005,21 @@ unsigned char* game::ch::PB_InteractMobBackpackItemCH::SerializeWithCachedSizesT
 
 bool game::ch::PB_InteractMobBackpackItemCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; fromIndex_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; fromIndex_ = (::int32_t)(::pb::u32)v; }
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; toIndex_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; toIndex_ = (::int32_t)(::pb::u32)v; }
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -7028,8 +7064,10 @@ bool game::ch::PB_InteractMobBackpackItemCH::SerializeToString(::std::string* ou
 
 bool game::ch::PB_InteractMobBackpackItemCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -7132,34 +7170,34 @@ unsigned char* game::ch::PB_ItemGridUserData::SerializeWithCachedSizesToArray(un
 
 bool game::ch::PB_ItemGridUserData::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Uin_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Uin_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; GridIndex_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; GridIndex_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        if (!input->ReadBytes(mutable_UserDataStr())) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        if (!input->ReadString(mutable_UserDataStr(), (int)len_)) return false;
         break;
       }
       case 4: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Type_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Type_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 3);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -7208,8 +7246,10 @@ bool game::ch::PB_ItemGridUserData::SerializeToString(::std::string* out) const 
 
 bool game::ch::PB_ItemGridUserData::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -7336,57 +7376,56 @@ unsigned char* game::ch::PB_ItemSkillUseCH::SerializeWithCachedSizesToArray(unsi
 
 bool game::ch::PB_ItemSkillUseCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; itemid_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; itemid_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; status_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; status_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; skillid_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; skillid_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       case 4: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurSpread_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurSpread_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 3);
         break;
       }
       case 5: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_CurPos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 6: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurDirX_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurDirX_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 5);
         break;
       }
       case 7: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurDirY_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurDirY_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 6);
         break;
       }
       case 8: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurDirZ_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurDirZ_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 7);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -7448,8 +7487,10 @@ bool game::ch::PB_ItemSkillUseCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_ItemSkillUseCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -7568,52 +7609,51 @@ unsigned char* game::ch::PB_ItemUseCH::SerializeWithCachedSizesToArray(unsigned 
 
 bool game::ch::PB_ItemUseCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; itemid_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; itemid_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; status_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; status_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; shift_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; shift_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       case 4: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurSpread_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurSpread_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 3);
         break;
       }
       case 5: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurYaw_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurYaw_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 4);
         break;
       }
       case 6: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurPitch_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurPitch_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 5);
         break;
       }
       case 7: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_CurPos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -7672,8 +7712,10 @@ bool game::ch::PB_ItemUseCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_ItemUseCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -7731,20 +7773,18 @@ unsigned char* game::ch::PB_JruisdicTionCH::SerializeWithCachedSizesToArray(unsi
 
 bool game::ch::PB_JruisdicTionCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Uin_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Uin_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -7784,8 +7824,10 @@ bool game::ch::PB_JruisdicTionCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_JruisdicTionCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -7922,35 +7964,38 @@ unsigned char* game::ch::PB_MakeCustomModelCH::SerializeWithCachedSizesToArray(u
 
 bool game::ch::PB_MakeCustomModelCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_Point()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 2: {
-        if (!input->ReadBytes(mutable_ModelName())) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        if (!input->ReadString(mutable_ModelName(), (int)len_)) return false;
         break;
       }
       case 3: {
-        if (!input->ReadBytes(mutable_ModelDesc())) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        if (!input->ReadString(mutable_ModelDesc(), (int)len_)) return false;
         break;
       }
       case 4: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ModelType_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ModelType_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 3);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -8000,8 +8045,10 @@ bool game::ch::PB_MakeCustomModelCH::SerializeToString(::std::string* out) const
 
 bool game::ch::PB_MakeCustomModelCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -8282,141 +8329,142 @@ unsigned char* game::ch::PB_MapEditHandleCH::SerializeWithCachedSizesToArray(uns
 
 bool game::ch::PB_MapEditHandleCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; EditMode_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; EditMode_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ShapeType_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ShapeType_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; HandleType_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; HandleType_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       case 4: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamLength_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamLength_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 3);
         break;
       }
       case 5: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamWidth_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamWidth_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 4);
         break;
       }
       case 6: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamHeight_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamHeight_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 5);
         break;
       }
       case 7: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamRadius_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamRadius_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 6);
         break;
       }
       case 9: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamScale_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamScale_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 8);
         break;
       }
       case 11: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamDir_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamDir_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 10);
         break;
       }
       case 12: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamFillerId_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamFillerId_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 11);
         break;
       }
       case 8: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamIsSolid_ = (v != 0); }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamIsSolid_ = (v != 0); }
         _has_bits_[0] |= (1u << 7);
         break;
       }
       case 10: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamIsContinue_ = (v != 0); }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamIsContinue_ = (v != 0); }
         _has_bits_[0] |= (1u << 9);
         break;
       }
       case 20: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamIsOnlyFillAtmosphere_ = (v != 0); }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamIsOnlyFillAtmosphere_ = (v != 0); }
         _has_bits_[0] |= (1u << 19);
         break;
       }
       case 13: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamReplaceId_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamReplaceId_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 12);
         break;
       }
       case 14: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamDistance_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamDistance_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 13);
         break;
       }
       case 15: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamOffsetX_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamOffsetX_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 14);
         break;
       }
       case 16: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamOffsetY_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamOffsetY_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 15);
         break;
       }
       case 17: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamOffsetZ_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamOffsetZ_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 16);
         break;
       }
       case 18: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamRotateAngle_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamRotateAngle_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 17);
         break;
       }
       case 19: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamTwoPointCPDir_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ExtraParamTwoPointCPDir_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 18);
         break;
       }
       case 21: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_CenterPos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 22: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_BeginPos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 23: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_EndPos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 24: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; SaveCmd_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; SaveCmd_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 23);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -8528,8 +8576,10 @@ bool game::ch::PB_MapEditHandleCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_MapEditHandleCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -8587,20 +8637,18 @@ unsigned char* game::ch::PB_MapEditRevokeCH::SerializeWithCachedSizesToArray(uns
 
 bool game::ch::PB_MapEditRevokeCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Revoke_ = (v != 0); }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Revoke_ = (v != 0); }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -8640,8 +8688,10 @@ bool game::ch::PB_MapEditRevokeCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_MapEditRevokeCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -8701,23 +8751,21 @@ unsigned char* game::ch::PB_MoveMobBackpackItemCH::SerializeWithCachedSizesToArr
 
 bool game::ch::PB_MoveMobBackpackItemCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; gridIndex_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; gridIndex_ = (::int32_t)(::pb::u32)v; }
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; moveType_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; moveType_ = (::int32_t)(::pb::u32)v; }
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -8762,8 +8810,10 @@ bool game::ch::PB_MoveMobBackpackItemCH::SerializeToString(::std::string* out) c
 
 bool game::ch::PB_MoveMobBackpackItemCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -8850,32 +8900,31 @@ unsigned char* game::ch::PB_NeedContainerPasswordCH::SerializeWithCachedSizesToA
 
 bool game::ch::PB_NeedContainerPasswordCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_Pos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; VehicleObjID_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; VehicleObjID_ = v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Password_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Password_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -8922,8 +8971,10 @@ bool game::ch::PB_NeedContainerPasswordCH::SerializeToString(::std::string* out)
 
 bool game::ch::PB_NeedContainerPasswordCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -9005,35 +9056,33 @@ unsigned char* game::ch::PB_NpcTradeCH::SerializeWithCachedSizesToArray(unsigned
 
 bool game::ch::PB_NpcTradeCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; OpType_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; OpType_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Index_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Index_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; WatchAD_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; WatchAD_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       case 4: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; RewardNum_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; RewardNum_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 3);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -9082,8 +9131,10 @@ bool game::ch::PB_NpcTradeCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_NpcTradeCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -9176,38 +9227,37 @@ unsigned char* game::ch::PB_PackGiftNotifyItemChgCH::SerializeWithCachedSizesToA
 
 bool game::ch::PB_PackGiftNotifyItemChgCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ShortCutIdx_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ShortCutIdx_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; CostItemInfo_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; CostItemInfo_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         while (input->BytesUntilLimit() > 0) {
           ::int32_t tmp_ = 0;
-          { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; tmp_ = (::int32_t)(::pb::u32)v; }
+          { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; tmp_ = (::int32_t)(::pb::u32)v; }
           int idx = addlist_.cur;
           ::pb::RepeatedSetSize(&addlist_, idx + 1);
           set_addlist(idx, tmp_);
         }
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -9251,8 +9301,10 @@ bool game::ch::PB_PackGiftNotifyItemChgCH::SerializeToString(::std::string* out)
 
 bool game::ch::PB_PackGiftNotifyItemChgCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -9318,25 +9370,23 @@ unsigned char* game::ch::PB_PlayActCH::SerializeWithCachedSizesToArray(unsigned 
 
 bool game::ch::PB_PlayActCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ActID_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ActID_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ActIDTrigger_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ActIDTrigger_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -9379,8 +9429,10 @@ bool game::ch::PB_PlayActCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_PlayActCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -9624,58 +9676,63 @@ unsigned char* game::ch::PB_PlayerArchEntityCH::SerializeWithCachedSizesToArray(
 
 bool game::ch::PB_PlayerArchEntityCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_BaseAttr()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 2: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         ::game::common::PB_ActorBuff* sub = add_RoleBuffs();
         if (!sub->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 3: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         ::game::common::PB_ItemData* sub = add_RoleEquips();
         if (!sub->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 4: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         ::game::common::PB_ItemData* sub = add_RoleBackpack();
         if (!sub->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 5: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         ::game::common::PB_ItemData* sub = add_RoleShortcut();
         if (!sub->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 6: {
-        if (!input->ReadBytes(mutable_CloudVars())) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        if (!input->ReadString(mutable_CloudVars(), (int)len_)) return false;
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -9723,8 +9780,10 @@ bool game::ch::PB_PlayerArchEntityCH::SerializeToString(::std::string* out) cons
 
 bool game::ch::PB_PlayerArchEntityCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -9870,75 +9929,73 @@ unsigned char* game::ch::PB_PlayerBaseAttrCH::SerializeWithCachedSizesToArray(un
 
 bool game::ch::PB_PlayerBaseAttrCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurHP_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurHP_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; MaxHP_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; MaxHP_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurFoodLv_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurFoodLv_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       case 4: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; MaxFoodLv_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; MaxFoodLv_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 3);
         break;
       }
       case 5: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; BaseSpeed_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; BaseSpeed_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 4);
         break;
       }
       case 6: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; AttackPunch_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; AttackPunch_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 5);
         break;
       }
       case 7: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; AttackRange_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; AttackRange_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 6);
         break;
       }
       case 8: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; DefensePunch_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; DefensePunch_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 7);
         break;
       }
       case 9: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; DefenseRange_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; DefenseRange_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 8);
         break;
       }
       case 10: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; CurExp_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; CurExp_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 9);
         break;
       }
       case 11: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; CurSexp_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; CurSexp_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 10);
         break;
       }
       case 12: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; CurLevel_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; CurLevel_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 11);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -10011,8 +10068,10 @@ bool game::ch::PB_PlayerBaseAttrCH::SerializeToString(::std::string* out) const 
 
 bool game::ch::PB_PlayerBaseAttrCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -10091,27 +10150,26 @@ unsigned char* game::ch::PB_PlayerCarryActorCH::SerializeWithCachedSizesToArray(
 
 bool game::ch::PB_PlayerCarryActorCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ActorID_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ActorID_ = v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_Pos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -10155,8 +10213,10 @@ bool game::ch::PB_PlayerCarryActorCH::SerializeToString(::std::string* out) cons
 
 bool game::ch::PB_PlayerCarryActorCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -10251,37 +10311,36 @@ unsigned char* game::ch::PB_PlayerClickCH::SerializeWithCachedSizesToArray(unsig
 
 bool game::ch::PB_PlayerClickCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ObjID_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ObjID_ = v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ActorID_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ActorID_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; BlockID_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; BlockID_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       case 4: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_BlockPos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -10331,8 +10390,10 @@ bool game::ch::PB_PlayerClickCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_PlayerClickCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -10398,25 +10459,23 @@ unsigned char* game::ch::PB_PlayerDeformationSkinCH::SerializeWithCachedSizesToA
 
 bool game::ch::PB_PlayerDeformationSkinCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ActorID_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ActorID_ = v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; IsShapeShift_ = (v != 0); }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; IsShapeShift_ = (v != 0); }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -10459,8 +10518,10 @@ bool game::ch::PB_PlayerDeformationSkinCH::SerializeToString(::std::string* out)
 
 bool game::ch::PB_PlayerDeformationSkinCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -10539,27 +10600,26 @@ unsigned char* game::ch::PB_PlayerGotoPosCH::SerializeWithCachedSizesToArray(uns
 
 bool game::ch::PB_PlayerGotoPosCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ObjId_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ObjId_ = v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_Pos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -10603,8 +10663,10 @@ bool game::ch::PB_PlayerGotoPosCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_PlayerGotoPosCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -10670,25 +10732,23 @@ unsigned char* game::ch::PB_PlayerMotionStateChangeCH::SerializeWithCachedSizesT
 
 bool game::ch::PB_PlayerMotionStateChangeCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; StateType_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; StateType_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; StateSwitch_ = (v != 0); }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; StateSwitch_ = (v != 0); }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -10731,8 +10791,10 @@ bool game::ch::PB_PlayerMotionStateChangeCH::SerializeToString(::std::string* ou
 
 bool game::ch::PB_PlayerMotionStateChangeCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -10806,30 +10868,28 @@ unsigned char* game::ch::PB_PlayerMountActorCH::SerializeWithCachedSizesToArray(
 
 bool game::ch::PB_PlayerMountActorCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ActorID_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ActorID_ = v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; IsShapeShift_ = (v != 0); }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; IsShapeShift_ = (v != 0); }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; InteractBlockId_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; InteractBlockId_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -10875,8 +10935,10 @@ bool game::ch::PB_PlayerMountActorCH::SerializeToString(::std::string* out) cons
 
 bool game::ch::PB_PlayerMountActorCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -10958,35 +11020,33 @@ unsigned char* game::ch::PB_PlayerMoveInputCH::SerializeWithCachedSizesToArray(u
 
 bool game::ch::PB_PlayerMoveInputCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; MoveForward_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; MoveForward_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; MoveStrafing_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; MoveStrafing_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Jumping_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Jumping_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       case 4: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Sneaking_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Sneaking_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 3);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -11035,8 +11095,10 @@ bool game::ch::PB_PlayerMoveInputCH::SerializeToString(::std::string* out) const
 
 bool game::ch::PB_PlayerMoveInputCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -11094,20 +11156,18 @@ unsigned char* game::ch::PB_PlayerNavFinishedCH::SerializeWithCachedSizesToArray
 
 bool game::ch::PB_PlayerNavFinishedCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; objid_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; objid_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -11147,8 +11207,10 @@ bool game::ch::PB_PlayerNavFinishedCH::SerializeToString(::std::string* out) con
 
 bool game::ch::PB_PlayerNavFinishedCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -11214,25 +11276,23 @@ unsigned char* game::ch::PB_PlayerResetDeformationCH::SerializeWithCachedSizesTo
 
 bool game::ch::PB_PlayerResetDeformationCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ActorID_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ActorID_ = v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; IsShapeShift_ = (v != 0); }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; IsShapeShift_ = (v != 0); }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -11275,8 +11335,10 @@ bool game::ch::PB_PlayerResetDeformationCH::SerializeToString(::std::string* out
 
 bool game::ch::PB_PlayerResetDeformationCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -11334,20 +11396,18 @@ unsigned char* game::ch::PB_PlayerResetVehicleCH::SerializeWithCachedSizesToArra
 
 bool game::ch::PB_PlayerResetVehicleCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ActorID_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ActorID_ = v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -11387,8 +11447,10 @@ bool game::ch::PB_PlayerResetVehicleCH::SerializeToString(::std::string* out) co
 
 bool game::ch::PB_PlayerResetVehicleCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -11438,15 +11500,13 @@ unsigned char* game::ch::PB_PlayerRestoreTransformSkinCH::SerializeWithCachedSiz
 
 bool game::ch::PB_PlayerRestoreTransformSkinCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -11483,8 +11543,10 @@ bool game::ch::PB_PlayerRestoreTransformSkinCH::SerializeToString(::std::string*
 
 bool game::ch::PB_PlayerRestoreTransformSkinCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -11558,30 +11620,28 @@ unsigned char* game::ch::PB_PlayerSelectShortcutCH::SerializeWithCachedSizesToAr
 
 bool game::ch::PB_PlayerSelectShortcutCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; objid_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; objid_ = v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; toolID_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; toolID_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; itemNum_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; itemNum_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -11627,8 +11687,10 @@ bool game::ch::PB_PlayerSelectShortcutCH::SerializeToString(::std::string* out) 
 
 bool game::ch::PB_PlayerSelectShortcutCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -11686,20 +11748,18 @@ unsigned char* game::ch::PB_PlayerSleepCH::SerializeWithCachedSizesToArray(unsig
 
 bool game::ch::PB_PlayerSleepCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Flags_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Flags_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -11739,8 +11799,10 @@ bool game::ch::PB_PlayerSleepCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_PlayerSleepCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -11822,35 +11884,33 @@ unsigned char* game::ch::PB_PlayerVehicleMoveInputCH::SerializeWithCachedSizesTo
 
 bool game::ch::PB_PlayerVehicleMoveInputCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; Accel_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; Accel_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; Brake_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; Brake_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; Left_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; Left_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       case 4: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; Right_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; Right_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 3);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -11899,8 +11959,10 @@ bool game::ch::PB_PlayerVehicleMoveInputCH::SerializeToString(::std::string* out
 
 bool game::ch::PB_PlayerVehicleMoveInputCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -11966,25 +12028,23 @@ unsigned char* game::ch::PB_PrayTreeTimeCH::SerializeWithCachedSizesToArray(unsi
 
 bool game::ch::PB_PrayTreeTimeCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; uin_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; uin_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; stage_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; stage_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -12027,8 +12087,10 @@ bool game::ch::PB_PrayTreeTimeCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_PrayTreeTimeCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -12102,30 +12164,28 @@ unsigned char* game::ch::PB_RepairItemCH::SerializeWithCachedSizesToArray(unsign
 
 bool game::ch::PB_RepairItemCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; GridIndex_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; GridIndex_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; MaterialID_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; MaterialID_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; UseNum_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; UseNum_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -12171,8 +12231,10 @@ bool game::ch::PB_RepairItemCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_RepairItemCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -12259,24 +12321,24 @@ unsigned char* game::ch::PB_ReqDownLoadResUrlCH::SerializeWithCachedSizesToArray
 
 bool game::ch::PB_ReqDownLoadResUrlCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 2: {
-        if (!input->ReadBytes(mutable_ExternData())) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        if (!input->ReadString(mutable_ExternData(), (int)len_)) return false;
         break;
       }
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Type_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Type_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -12319,8 +12381,10 @@ bool game::ch::PB_ReqDownLoadResUrlCH::SerializeToString(::std::string* out) con
 
 bool game::ch::PB_ReqDownLoadResUrlCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -12399,19 +12463,19 @@ unsigned char* game::ch::PB_RequestModelName::SerializeWithCachedSizesToArray(un
 
 bool game::ch::PB_RequestModelName::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        if (!input->ReadBytes(mutable_modelID())) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        if (!input->ReadString(mutable_modelID(), (int)len_)) return false;
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -12451,8 +12515,10 @@ bool game::ch::PB_RequestModelName::SerializeToString(::std::string* out) const 
 
 bool game::ch::PB_RequestModelName::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -12510,20 +12576,18 @@ unsigned char* game::ch::PB_RocketTeleportCH::SerializeWithCachedSizesToArray(un
 
 bool game::ch::PB_RocketTeleportCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; MapId_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; MapId_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -12563,8 +12627,10 @@ bool game::ch::PB_RocketTeleportCH::SerializeToString(::std::string* out) const 
 
 bool game::ch::PB_RocketTeleportCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -12733,63 +12799,65 @@ unsigned char* game::ch::PB_RoleEnterWorldCH::SerializeWithCachedSizesToArray(un
 
 bool game::ch::PB_RoleEnterWorldCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Uin_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Uin_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; GeniusLv_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; GeniusLv_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 4: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_RoleInfo()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; UICtrlMode_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; UICtrlMode_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       case 6: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; lang_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; lang_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 5);
         break;
       }
       case 5: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_VipInfo()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 7: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; apiid_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; apiid_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 6);
         break;
       }
       case 8: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; reserved_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; reserved_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 7);
         break;
       }
       case 9: {
-        if (!input->ReadBytes(mutable_Auth())) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        if (!input->ReadString(mutable_Auth(), (int)len_)) return false;
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -12855,8 +12923,10 @@ bool game::ch::PB_RoleEnterWorldCH::SerializeToString(::std::string* out) const 
 
 bool game::ch::PB_RoleEnterWorldCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -12914,20 +12984,18 @@ unsigned char* game::ch::PB_RoleLeaveWorldCH::SerializeWithCachedSizesToArray(un
 
 bool game::ch::PB_RoleLeaveWorldCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Uin_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Uin_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -12967,8 +13035,10 @@ bool game::ch::PB_RoleLeaveWorldCH::SerializeToString(::std::string* out) const 
 
 bool game::ch::PB_RoleLeaveWorldCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -13068,34 +13138,34 @@ unsigned char* game::ch::PB_RoleMoveCH::SerializeWithCachedSizesToArray(unsigned
 
 bool game::ch::PB_RoleMoveCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_MoveMotion()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 2: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_AddMotion()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; rentToken_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; rentToken_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -13143,8 +13213,10 @@ bool game::ch::PB_RoleMoveCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_RoleMoveCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -13255,39 +13327,39 @@ unsigned char* game::ch::PB_SUMMONPETCH::SerializeWithCachedSizesToArray(unsigne
 
 bool game::ch::PB_SUMMONPETCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 2: {
-        if (!input->ReadBytes(mutable_serverid())) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        if (!input->ReadString(mutable_serverid(), (int)len_)) return false;
         break;
       }
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; monsterid_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; monsterid_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; petid_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; petid_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       case 4: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; stage_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; stage_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 3);
         break;
       }
       case 5: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; quality_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; quality_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 4);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -13339,8 +13411,10 @@ bool game::ch::PB_SUMMONPETCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_SUMMONPETCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -13475,62 +13549,61 @@ unsigned char* game::ch::PB_SelectMobSpawnerCH::SerializeWithCachedSizesToArray(
 
 bool game::ch::PB_SelectMobSpawnerCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_Point()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; MobResID_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; MobResID_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; SpawnCount_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; SpawnCount_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       case 4: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; MaxNearbyMobs_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; MaxNearbyMobs_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 3);
         break;
       }
       case 5: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; SpawnWide_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; SpawnWide_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 4);
         break;
       }
       case 6: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; SpawnHigh_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; SpawnHigh_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 5);
         break;
       }
       case 7: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; MinSpawnDelay_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; MinSpawnDelay_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 6);
         break;
       }
       case 8: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; IsNumberDetection_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; IsNumberDetection_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 7);
         break;
       }
       case 9: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; IsSpawnDelay_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; IsSpawnDelay_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 8);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -13595,8 +13668,10 @@ bool game::ch::PB_SelectMobSpawnerCH::SerializeToString(::std::string* out) cons
 
 bool game::ch::PB_SelectMobSpawnerCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -13670,30 +13745,28 @@ unsigned char* game::ch::PB_SendMyViewmodeToSpectatorCH::SerializeWithCachedSize
 
 bool game::ch::PB_SendMyViewmodeToSpectatorCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; SpectatorUin_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; SpectatorUin_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ToSpectatorUin_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ToSpectatorUin_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; MyViewmode_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; MyViewmode_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -13739,8 +13812,10 @@ bool game::ch::PB_SendMyViewmodeToSpectatorCH::SerializeToString(::std::string* 
 
 bool game::ch::PB_SendMyViewmodeToSpectatorCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -13835,37 +13910,36 @@ unsigned char* game::ch::PB_SensorContainerDataCH::SerializeWithCachedSizesToArr
 
 bool game::ch::PB_SensorContainerDataCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_BlockPos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; SensorValue_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; SensorValue_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; IsBreverse_ = (v != 0); }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; IsBreverse_ = (v != 0); }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       case 4: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ObjID_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ObjID_ = v; }
         _has_bits_[0] |= (1u << 3);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -13915,8 +13989,10 @@ bool game::ch::PB_SensorContainerDataCH::SerializeToString(::std::string* out) c
 
 bool game::ch::PB_SensorContainerDataCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -13990,30 +14066,28 @@ unsigned char* game::ch::PB_SetBobbingToSpectatorCH::SerializeWithCachedSizesToA
 
 bool game::ch::PB_SetBobbingToSpectatorCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; SpectatorUin_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; SpectatorUin_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ToSpectatorUin_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ToSpectatorUin_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Bobbing_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Bobbing_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -14059,8 +14133,10 @@ bool game::ch::PB_SetBobbingToSpectatorCH::SerializeToString(::std::string* out)
 
 bool game::ch::PB_SetBobbingToSpectatorCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -14147,24 +14223,24 @@ unsigned char* game::ch::PB_SetContainerTextCH::SerializeWithCachedSizesToArray(
 
 bool game::ch::PB_SetContainerTextCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 2: {
-        if (!input->ReadBytes(mutable_Text())) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        if (!input->ReadString(mutable_Text(), (int)len_)) return false;
         break;
       }
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; BaseIndex_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; BaseIndex_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -14207,8 +14283,10 @@ bool game::ch::PB_SetContainerTextCH::SerializeToString(::std::string* out) cons
 
 bool game::ch::PB_SetContainerTextCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -14274,25 +14352,23 @@ unsigned char* game::ch::PB_SetHookCH::SerializeWithCachedSizesToArray(unsigned 
 
 bool game::ch::PB_SetHookCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ObjID_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ObjID_ = v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; hookID_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; hookID_ = v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -14335,8 +14411,10 @@ bool game::ch::PB_SetHookCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_SetHookCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -14394,20 +14472,18 @@ unsigned char* game::ch::PB_SetInfoCH::SerializeWithCachedSizesToArray(unsigned 
 
 bool game::ch::PB_SetInfoCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Color_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Color_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -14447,8 +14523,10 @@ bool game::ch::PB_SetInfoCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_SetInfoCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -14530,35 +14608,33 @@ unsigned char* game::ch::PB_SetPlayerModelAniCH::SerializeWithCachedSizesToArray
 
 bool game::ch::PB_SetPlayerModelAniCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; SpectatorUin_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; SpectatorUin_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ToSpectatorUin_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ToSpectatorUin_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ModelAnimalType_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ModelAnimalType_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       case 4: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ModelAnimalExt_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ModelAnimalExt_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 3);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -14607,8 +14683,10 @@ bool game::ch::PB_SetPlayerModelAniCH::SerializeToString(::std::string* out) con
 
 bool game::ch::PB_SetPlayerModelAniCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -14674,25 +14752,23 @@ unsigned char* game::ch::PB_SetSpectatorModeCH::SerializeWithCachedSizesToArray(
 
 bool game::ch::PB_SetSpectatorModeCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Uin_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Uin_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; SpectatorMode_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; SpectatorMode_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -14735,8 +14811,10 @@ bool game::ch::PB_SetSpectatorModeCH::SerializeToString(::std::string* out) cons
 
 bool game::ch::PB_SetSpectatorModeCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -14802,25 +14880,23 @@ unsigned char* game::ch::PB_SetSpectatorPlayerCH::SerializeWithCachedSizesToArra
 
 bool game::ch::PB_SetSpectatorPlayerCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; SpectatorUin_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; SpectatorUin_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ToSpectatorUin_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ToSpectatorUin_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -14863,8 +14939,10 @@ bool game::ch::PB_SetSpectatorPlayerCH::SerializeToString(::std::string* out) co
 
 bool game::ch::PB_SetSpectatorPlayerCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -14930,25 +15008,23 @@ unsigned char* game::ch::PB_SetSpectatorTypeCH::SerializeWithCachedSizesToArray(
 
 bool game::ch::PB_SetSpectatorTypeCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Uin_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Uin_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; SpectatorType_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; SpectatorType_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -14991,8 +15067,10 @@ bool game::ch::PB_SetSpectatorTypeCH::SerializeToString(::std::string* out) cons
 
 bool game::ch::PB_SetSpectatorTypeCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -15066,30 +15144,28 @@ unsigned char* game::ch::PB_SpecialItemUseCH::SerializeWithCachedSizesToArray(un
 
 bool game::ch::PB_SpecialItemUseCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u32 v = 0; if (!input->ReadVarint32(&v)) return false; GridIndex_ = ::pb::UnZigZag32(v); }
+        { unsigned int v = 0; if (!input->ReadVarint32(&v)) return false; GridIndex_ = ::pb::UnZigZag32(v); }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ItemId_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ItemId_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ItemNum_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ItemNum_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -15135,8 +15211,10 @@ bool game::ch::PB_SpecialItemUseCH::SerializeToString(::std::string* out) const 
 
 bool game::ch::PB_SpecialItemUseCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -15194,20 +15272,18 @@ unsigned char* game::ch::PB_SpecialSkillCH::SerializeWithCachedSizesToArray(unsi
 
 bool game::ch::PB_SpecialSkillCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; status_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; status_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -15247,8 +15323,10 @@ bool game::ch::PB_SpecialSkillCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_SpecialSkillCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -15306,20 +15384,18 @@ unsigned char* game::ch::PB_StorageBoxSortCH::SerializeWithCachedSizesToArray(un
 
 bool game::ch::PB_StorageBoxSortCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; BaseIndex_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; BaseIndex_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -15359,8 +15435,10 @@ bool game::ch::PB_StorageBoxSortCH::SerializeToString(::std::string* out) const 
 
 bool game::ch::PB_StorageBoxSortCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -15460,26 +15538,27 @@ unsigned char* game::ch::PB_SyncChunkDataCH::SerializeWithCachedSizesToArray(uns
 
 bool game::ch::PB_SyncChunkDataCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_SectionCoord()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 2: {
-        if (!input->ReadBytes(mutable_trunkmd5())) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        if (!input->ReadString(mutable_trunkmd5(), (int)len_)) return false;
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -15523,8 +15602,10 @@ bool game::ch::PB_SyncChunkDataCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_SyncChunkDataCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -15601,28 +15682,27 @@ unsigned char* game::ch::PB_TRIGGERPLAYERATTRICH::SerializeWithCachedSizesToArra
 
 bool game::ch::PB_TRIGGERPLAYERATTRICH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         while (input->BytesUntilLimit() > 0) {
           ::int32_t tmp_ = 0;
-          { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; tmp_ = (::int32_t)(::pb::u32)v; }
+          { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; tmp_ = (::int32_t)(::pb::u32)v; }
           int idx = ObActorAttrList_.cur;
           ::pb::RepeatedSetSize(&ObActorAttrList_, idx + 1);
           set_ObActorAttrList(idx, tmp_);
         }
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -15660,8 +15740,10 @@ bool game::ch::PB_TRIGGERPLAYERATTRICH::SerializeToString(::std::string* out) co
 
 bool game::ch::PB_TRIGGERPLAYERATTRICH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -15796,62 +15878,61 @@ unsigned char* game::ch::PB_TrainMoveCH::SerializeWithCachedSizesToArray(unsigne
 
 bool game::ch::PB_TrainMoveCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ObjID_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ObjID_ = v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u32 v = 0; if (!input->ReadVarint32(&v)) return false; MapID_ = v; }
+        { unsigned int v = 0; if (!input->ReadVarint32(&v)) return false; MapID_ = v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; CarReverse_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; CarReverse_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       case 4: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; OutIndex_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; OutIndex_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 3);
         break;
       }
       case 5: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurveT_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; CurveT_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 4);
         break;
       }
       case 6: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; MotionX_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; MotionX_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 5);
         break;
       }
       case 7: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; MotionY_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; MotionY_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 6);
         break;
       }
       case 9: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_RailKnot()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 8: {
-        { ::pb::u32 v = 0; if (!input->ReadLittleEndian32(&v)) return false; MotionZ_ = ::pb::BitsToFloat(v); }
+        { unsigned int v = 0; if (!input->ReadLittleEndian32(&v)) return false; MotionZ_ = ::pb::BitsToFloat(v); }
         _has_bits_[0] |= (1u << 7);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -15916,8 +15997,10 @@ bool game::ch::PB_TrainMoveCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_TrainMoveCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -16025,31 +16108,32 @@ unsigned char* game::ch::PB_UpdateActionerDataCH::SerializeWithCachedSizesToArra
 
 bool game::ch::PB_UpdateActionerDataCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ObjID_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ObjID_ = v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_BlockPos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 3: {
-        if (!input->ReadBytes(mutable_datastr())) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        if (!input->ReadString(mutable_datastr(), (int)len_)) return false;
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -16096,8 +16180,10 @@ bool game::ch::PB_UpdateActionerDataCH::SerializeToString(::std::string* out) co
 
 bool game::ch::PB_UpdateActionerDataCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -16176,27 +16262,26 @@ unsigned char* game::ch::PB_UsePackingFCMItemCH::SerializeWithCachedSizesToArray
 
 bool game::ch::PB_UsePackingFCMItemCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 2: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_UsePos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ItemId_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ItemId_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -16240,8 +16325,10 @@ bool game::ch::PB_UsePackingFCMItemCH::SerializeToString(::std::string* out) con
 
 bool game::ch::PB_UsePackingFCMItemCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -16315,30 +16402,28 @@ unsigned char* game::ch::PB_VehicleAssembleLineCH::SerializeWithCachedSizesToArr
 
 bool game::ch::PB_VehicleAssembleLineCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ObjID_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ObjID_ = v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; from_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; from_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; to_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; to_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -16384,8 +16469,10 @@ bool game::ch::PB_VehicleAssembleLineCH::SerializeToString(::std::string* out) c
 
 bool game::ch::PB_VehicleAssembleLineCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -16496,47 +16583,46 @@ unsigned char* game::ch::PB_VehicleAssembleLineOperateCH::SerializeWithCachedSiz
 
 bool game::ch::PB_VehicleAssembleLineOperateCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ObjID_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ObjID_ = v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 3: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_BlockPos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Blockid_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Blockid_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 4: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; IsClicked_ = (v != 0); }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; IsClicked_ = (v != 0); }
         _has_bits_[0] |= (1u << 3);
         break;
       }
       case 5: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Type_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Type_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 4);
         break;
       }
       case 6: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; KeyId_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; KeyId_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 5);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -16592,8 +16678,10 @@ bool game::ch::PB_VehicleAssembleLineOperateCH::SerializeToString(::std::string*
 
 bool game::ch::PB_VehicleAssembleLineOperateCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -16664,22 +16752,21 @@ unsigned char* game::ch::PB_VehicleAssembleLineUpdateCH::SerializeWithCachedSize
 
 bool game::ch::PB_VehicleAssembleLineUpdateCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_BlockPos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -16720,8 +16807,10 @@ bool game::ch::PB_VehicleAssembleLineUpdateCH::SerializeToString(::std::string* 
 
 bool game::ch::PB_VehicleAssembleLineUpdateCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -16803,35 +16892,33 @@ unsigned char* game::ch::PB_VehicleAttribChangeCH::SerializeWithCachedSizesToArr
 
 bool game::ch::PB_VehicleAttribChangeCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ObjID_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ObjID_ = v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; Fuel_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; Fuel_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; PartIndex_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; PartIndex_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       case 4: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; EngineState_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; EngineState_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 3);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -16880,8 +16967,10 @@ bool game::ch::PB_VehicleAttribChangeCH::SerializeToString(::std::string* out) c
 
 bool game::ch::PB_VehicleAttribChangeCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -16968,32 +17057,31 @@ unsigned char* game::ch::PB_VehicleItemUseCH::SerializeWithCachedSizesToArray(un
 
 bool game::ch::PB_VehicleItemUseCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ShortCutIdx_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ShortCutIdx_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; dir_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; dir_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_pos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -17040,8 +17128,10 @@ bool game::ch::PB_VehicleItemUseCH::SerializeToString(::std::string* out) const 
 
 bool game::ch::PB_VehicleItemUseCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -17112,22 +17202,21 @@ unsigned char* game::ch::PB_VehiclePreBlockCH::SerializeWithCachedSizesToArray(u
 
 bool game::ch::PB_VehiclePreBlockCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_blockpos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -17168,8 +17257,10 @@ bool game::ch::PB_VehiclePreBlockCH::SerializeToString(::std::string* out) const
 
 bool game::ch::PB_VehiclePreBlockCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -17240,22 +17331,21 @@ unsigned char* game::ch::PB_VehicleStartBlockCH::SerializeWithCachedSizesToArray
 
 bool game::ch::PB_VehicleStartBlockCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_blockpos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -17296,8 +17386,10 @@ bool game::ch::PB_VehicleStartBlockCH::SerializeToString(::std::string* out) con
 
 bool game::ch::PB_VehicleStartBlockCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -17410,36 +17502,37 @@ unsigned char* game::ch::PB_VehicleWorkshopLineCH::SerializeWithCachedSizesToArr
 
 bool game::ch::PB_VehicleWorkshopLineCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_ContainerPos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 2: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_FromPos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       case 3: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_ToPos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -17488,8 +17581,10 @@ bool game::ch::PB_VehicleWorkshopLineCH::SerializeToString(::std::string* out) c
 
 bool game::ch::PB_VehicleWorkshopLineCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -17576,24 +17671,24 @@ unsigned char* game::ch::PB_VillagerModifyName::SerializeWithCachedSizesToArray(
 
 bool game::ch::PB_VillagerModifyName::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ObjId_ = v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ObjId_ = v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        if (!input->ReadBytes(mutable_Name())) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        if (!input->ReadString(mutable_Name(), (int)len_)) return false;
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -17636,8 +17731,10 @@ bool game::ch::PB_VillagerModifyName::SerializeToString(::std::string* out) cons
 
 bool game::ch::PB_VillagerModifyName::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -17708,22 +17805,21 @@ unsigned char* game::ch::PB_WorkshopItemInfoCH::SerializeWithCachedSizesToArray(
 
 bool game::ch::PB_WorkshopItemInfoCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        int len = 0;
-        if (!input->ReadLength(&len)) return false;
+        ::uint32_t len_ = 0;
+        if (!input->ReadVarint32(&len_)) return false;
+        ::google::protobuf::io::CodedInputStream::Limit limit_ = input->PushLimit((int)len_);
         if (!mutable_ContainerPos()->MergePartialFromCodedStream(input)) return false;
-        input->PopLimit(len);
+        input->PopLimit(limit_);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -17764,8 +17860,10 @@ bool game::ch::PB_WorkshopItemInfoCH::SerializeToString(::std::string* out) cons
 
 bool game::ch::PB_WorkshopItemInfoCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -17823,20 +17921,18 @@ unsigned char* game::ch::PB_YMChangeRoleCH::SerializeWithCachedSizesToArray(unsi
 
 bool game::ch::PB_YMChangeRoleCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; ChangeResult_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; ChangeResult_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -17876,8 +17972,10 @@ bool game::ch::PB_YMChangeRoleCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_YMChangeRoleCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 
@@ -17959,35 +18057,33 @@ unsigned char* game::ch::PB_YMVoiceCH::SerializeWithCachedSizesToArray(unsigned 
 
 bool game::ch::PB_YMVoiceCH::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input) {
   for (;;) {
-    if (input->BytesUntilLimit() == 0) return true;
-    const ::uint8_t* tag_start = input->cursor();
-    ::uint32_t field = 0; int wt = 0;
-    if (!input->ReadTag(&field, &wt)) return false;
+    const ::uint32_t tag = input->ReadTag();
+    if (tag == 0) return true;
+    const ::uint32_t field = tag >> 3;
     switch (field) {
       case 1: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; YMMemberID_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; YMMemberID_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 0);
         break;
       }
       case 2: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; YMSpeakerSwitch_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; YMSpeakerSwitch_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 1);
         break;
       }
       case 3: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; YMMicSwitch_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; YMMicSwitch_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 2);
         break;
       }
       case 4: {
-        { ::pb::u64 v = 0; if (!input->ReadVarint64(&v)) return false; YMMemberRole_ = (::int32_t)(::pb::u32)v; }
+        { unsigned long long v = 0; if (!input->ReadVarint64(&v)) return false; YMMemberRole_ = (::int32_t)(::pb::u32)v; }
         _has_bits_[0] |= (1u << 3);
         break;
       }
       default: {
-        if (!input->SkipField(wt)) return false;
         if (_unknown_fields_ == 0) _unknown_fields_ = ::pb::UnknownNew();
-        input->CaptureUnknown(_unknown_fields_, tag_start);
+        if (!::pb::SkipUnknownField(input, tag, _unknown_fields_)) return false;
         break;
       }
     }
@@ -18036,8 +18132,10 @@ bool game::ch::PB_YMVoiceCH::SerializeToString(::std::string* out) const {
 
 bool game::ch::PB_YMVoiceCH::ParseFromArray(const void* data, int size) {
   Clear();
-  ::google::protobuf::io::CodedInputStream in(data, size);
+  ::google::protobuf::io::CodedInputStream in(
+      static_cast<unsigned char const*>(data), size);
   if (!MergePartialFromCodedStream(&in)) return false;
+  if (!in.ConsumedEntireMessage()) return false;
   return IsInitialized();
 }
 

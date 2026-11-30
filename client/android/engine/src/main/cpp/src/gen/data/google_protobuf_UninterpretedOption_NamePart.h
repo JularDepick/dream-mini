@@ -24,8 +24,8 @@ public:
   virtual void IsInitialized();  // vt[5] aligned-to-base:google::protobuf::Message
   virtual void InitializationErrorString();  // vt[6] aligned-to-base:google::protobuf::Message
   virtual void CheckTypeAndMergeFrom(google::protobuf::MessageLite const&);  // vt[7]
-  virtual void MergePartialFromCodedStream(google::protobuf::io::CodedInputStream*);  // vt[8]
-  virtual void ByteSize();  // vt[9] aligned-to-base:google::protobuf::Message
+  virtual bool MergePartialFromCodedStream(google::protobuf::io::CodedInputStream*);  // vt[8]
+  virtual int ByteSize() const;  // vt[9] aligned-to-base:google::protobuf::Message
   virtual void SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*);  // vt[10]
   virtual int SerializeWithCachedSizesToArray(unsigned char*);  // vt[11] aligned-to-base:google::protobuf::Message
   virtual undefined4 GetCachedSize();  // vt[12]
@@ -34,8 +34,8 @@ public:
   virtual void DiscardUnknownFields();  // vt[15]
   virtual void SpaceUsed();  // vt[16]
   virtual void SetCachedSize(int);  // vt[17]
-  virtual undefined4 GetReflection();  // vt[18]
-  virtual undefined4 * GetMetadata();  // vt[19]
+  virtual google::protobuf::Reflection const *GetReflection() const;  // vt[18]
+  virtual google::protobuf::Metadata GetMetadata() const;  // vt[19]
   // ---- non-virtual member functions ----
   void CopyFrom(google::protobuf::UninterpretedOption_NamePart const&);  // 0x0164f454
   void InitAsDefaultInstance();  // 0x0164f234

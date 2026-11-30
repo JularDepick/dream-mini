@@ -62,8 +62,22 @@ public:
   virtual void getMotionVelocity(unsigned int) = 0;  // vt[45] inferred own=__cxa_pure_virtual
   virtual void _vt46() = 0;  // vt[46] unresolved own=__cxa_pure_virtual
   virtual void _vt47() = 0;  // vt[47] unresolved own=__cxa_pure_virtual
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x70];
+  // ---- 字段 (原库 32 位偏移; 依据 temp/trials/decompile-all/out/physx__Dy__ArticulationV.c) ----
+  // 本类是纯接口: 27 个函数里 24 个是空体/固定 0, 只有 removeBody / resize / addBody
+  // 碰字段, 三者都只用到 +0x1c..+0x5c 这一段; 其余偏移无任何读写, 按区段具名保留.
+  unsigned char mReserved0004[0x18];   // 0x04..0x1b 无本类方法读写
+  unsigned int  mReserved001C;         // 0x1c resize 把 this 写进这里(4 字节指针槽, 侧表)
+  unsigned char mReserved0020[8];      // 0x20..0x27 无本类方法读写
+  unsigned int  mReserved0028;         // 0x28 resize 存下 +0x50 的槽值
+  unsigned char mReserved002C[0x20];   // 0x2c..0x4b 无本类方法读写
+  unsigned char mReserved004C;         // 0x4c resize 比较的"每记录字节数"字节(按零扩展比较)
+  unsigned char mReserved004D[3];      // 0x4d..0x4f
+  unsigned int  mBodyTableSlot;        // 0x50 Array<SpatialVector> 的 begin 槽: addBody 当基址
+                                       //      用, 4 字节指针槽, 解引用必须走 physx_rt::ptrSlotGet
+  unsigned int  mNbBodies;             // 0x54 addBody 递增, 与 +0x58 的低 31 位比较
+  unsigned int  mBodyCapacity;         // 0x58 容量, 最高位是"需要整理"标志
+  unsigned char mDirty;                // 0x5c addBody 置 1, resize 清 0
+  unsigned char mReserved005D[0x17];   // 0x5d..0x73 无本类方法读写
 };
 }
 

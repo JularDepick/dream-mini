@@ -151,14 +151,16 @@ if (0) {
 // ---- ProgressFunction @ 00f9b684
 void Mini::ReportTask::ProgressFunction(void* p1, double f2, double f3, double f4, double f5)
 {
-  __unres();
+  // 0x00f9b684: 回调把 userData (=p1) 直接当对象, 4 个 double 原样转给 OnProgress.
+  ((Mini::ReportTask *)p1)->OnProgress(f2, f3, f4, f5);
   return;
 }
 
 // ---- WriteFunction @ 00f9b648
 void Mini::ReportTask::WriteFunction(void* p1, unsigned int n2, unsigned int n3, void* p4)
 {
-// 编译降级: __unres(n3,((uintptr_t)this),p1 * n2);
+  // 0x00f9b648: p4 当对象, 长度取 n2*n3 (块数 x 块长), 缓冲区用 p1.
+  ((Mini::ReportTask *)p4)->OnWrite(p1, n2 * n3);
   return;
 }
 

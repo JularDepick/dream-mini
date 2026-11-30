@@ -17,9 +17,9 @@ public:
   ZeroCopyInputStream();
   // ---- virtual functions, in vtable slot order ----
   virtual ~ZeroCopyInputStream();  // vt[0..1]
-  virtual void Next(void const**, int*) = 0;  // vt[2] descendant own=__cxa_pure_virtual
+  virtual bool Next(void const**, int*) = 0;  // vt[2] descendant own=__cxa_pure_virtual
   virtual void BackUp(int) = 0;  // vt[3] descendant own=__cxa_pure_virtual
-  virtual void Skip(int) = 0;  // vt[4] descendant own=__cxa_pure_virtual
+  virtual bool Skip(int) = 0;  // vt[4] descendant own=__cxa_pure_virtual
   virtual void ByteCount() = 0;  // vt[5] descendant own=__cxa_pure_virtual
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];

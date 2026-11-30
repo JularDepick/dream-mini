@@ -3002,7 +3002,7 @@ int *piVar1;
   ((FnPtr_t)(*(void **)(*piVar1 + 4)))(piVar1);
   fld_0x5c_u32() = 0;
   fld_0x60_u32() = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 9) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 9) = 0;
   fld_0x30_u32() = 0;
   fld_0x34_u32() = 0;
   iVar4 = fld_0x38_u32();

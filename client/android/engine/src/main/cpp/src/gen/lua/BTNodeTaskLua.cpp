@@ -115,7 +115,7 @@ undefined4 BTNodeTaskLua::SetParam(
     reinterpret_cast<std::string *>(&f0038_u32)->assign(value == 0 ? "" : value);
     return 1;
   }
-  return BTNodeBase::SetParam((uintptr_t)&key, (uintptr_t)&data);
+  return BTNodeBase::SetParam(key, data);
 }
 
 // ---- GetShowData @ 00fbfa20 ----
@@ -130,7 +130,7 @@ undefined4 BTNodeTaskLua::GetShowData(
     out.SetValue_String(script->c_str());
     return 1;
   }
-  return BTNodeBase::GetShowData((uintptr_t)&key, (uintptr_t)&out);
+  return BTNodeBase::GetShowData(key, out);
 }
 
 // ---- OnStart @ 00fbf9c8 ----

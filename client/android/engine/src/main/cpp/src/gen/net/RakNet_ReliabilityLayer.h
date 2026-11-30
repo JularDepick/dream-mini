@@ -29,7 +29,7 @@ public:
   bool AreAcksWaiting();  // 0x01024fa8
   int BuildPacketFromSplitPacketList(RakNet::SplitPacketChannel*, unsigned long long);  // 0x0102727c
   void BuildPacketFromSplitPacketList(unsigned short, unsigned long long, RakNet::RakNetSocket2*, RakNet::SystemAddress&, RakNet::RakNetRandom*, RakNet::BitStream&);  // 0x01028294
-  void CheckSHA1(char*, unsigned char*, unsigned int);  // 0x010251f4
+  bool CheckSHA1(char*, unsigned char*, unsigned int);  // 0x010251f4
   void ClearPacketsAndDatagrams();  // 0x01025b30
   void CreateInternalPacketCopy(RakNet::InternalPacket*, int, int, unsigned long long);  // 0x010271f8
   void CreateInternalPacketFromBitStream(RakNet::BitStream*, unsigned long long);  // 0x01027588

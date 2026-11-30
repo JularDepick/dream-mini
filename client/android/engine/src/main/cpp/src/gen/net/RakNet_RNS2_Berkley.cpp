@@ -206,8 +206,8 @@ void RakNet::RNS2_Berkley::GetSystemAddressIPV4And6(int n1, RakNet::SystemAddres
 // ---- RecvFromBlocking @ 010162d0
 void RakNet::RNS2_Berkley::RecvFromBlocking(RakNet::RNS2RecvStruct* p1)
 {
-  __unres();
-  return;
+  // 0x010162d0: 纯尾转发 (r0=this, r1=struct 原样) 到 RecvFromBlockingIPV4.
+  this->RecvFromBlockingIPV4(p1);
 }
 
 // ---- RecvFromBlockingIPV4 @ 0101626c
@@ -249,7 +249,9 @@ void RakNet::RNS2_Berkley::RecvFromBlockingIPV4And6(RakNet::RNS2RecvStruct* p1)
 // ---- RecvFromLoop @ 01016374
 undefined4 RakNet::RNS2_Berkley::RecvFromLoop(void* p1)
 {
-  __unres();
+  // 0x01016374: bl RecvFromLoopInt() 后 movs r0,#0 —— 忽略形参, 恒返回 0.
+  (void)p1;
+  this->RecvFromLoopInt();
   return 0;
 }
 

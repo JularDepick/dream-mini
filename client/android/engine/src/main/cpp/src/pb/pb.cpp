@@ -1,6 +1,8 @@
 // 自写 protobuf 2.5 兼容序列化核心的实现.
 #include "pb/pb.h"
 
+#include "gen/data/google_protobuf_io_CodedInputStream.h"
+
 #include <stdlib.h>
 
 namespace pb {
@@ -177,110 +179,61 @@ int StringByteSize(const std::string& s) {
 }
 
 // ---------------------------------------------------------------------------
-// 读取
+// 未知字段: 按 wire 类型消费一个字段, 并把它的编码追加进未知字段块.
+// 消费只用 CodedInputStream 的公开接口 (ReadVarint64 / ReadLittleEndian32 / 64 /
+// ReadString), 与 WireFormatLite::SkipField(CodedInputStream*, uint32) 的取用集一致;
+// 追加按 wire 规范重写, 与原库 UnknownFieldSet 重新序列化的结果同形.
 // ---------------------------------------------------------------------------
-Reader::Reader(const void* data, int size)
-    : p_((const u8*)data), limit_((const u8*)data + size), end_((const u8*)data + size) {}
-
-Reader::Reader(const u8* begin, const u8* end) : p_(begin), limit_(end), end_(end) {}
-
-bool Reader::ReadVarint32(u32* out) {
-  u64 v = 0;
-  if (!ReadVarint64(&v)) return false;
-  *out = (u32)v;
-  return true;
-}
-
-bool Reader::ReadVarint64(u64* out) {
-  u64 v = 0;
-  int shift = 0;
-  while (p_ < limit_) {
-    u8 b = *p_++;
-    v |= (u64)(b & 0x7fu) << shift;
-    if (!(b & 0x80u)) {
-      *out = v;
+bool SkipUnknownField(::google::protobuf::io::CodedInputStream* input, u32 tag,
+                      u32 handle) {
+  if (!input || handle == 0) return false;
+  u8 tag_bytes[5];
+  u8* tag_end = WriteVarint32(tag, tag_bytes);
+  const int tag_len = (int)(tag_end - tag_bytes);
+  switch (tag & 7u) {
+    case 0: {
+      unsigned long long v = 0;
+      if (!input->ReadVarint64(&v)) return false;
+      u8 body[10];
+      u8* body_end = WriteVarint64(v, body);
+      UnknownAppend(handle, tag_bytes, tag_len);
+      UnknownAppend(handle, body, (int)(body_end - body));
       return true;
     }
-    shift += 7;
-    if (shift >= 64) return false;
-  }
-  return false;
-}
-
-bool Reader::ReadTag(u32* field, int* wiretype) {
-  u32 v = 0;
-  if (!ReadVarint32(&v)) return false;
-  *wiretype = (int)(v & 7u);
-  *field = v >> 3;
-  return *field != 0;
-}
-
-bool Reader::ReadFixed32(u32* out) {
-  if (limit_ - p_ < 4) return false;
-  *out = ReadU32LE(p_);
-  p_ += 4;
-  return true;
-}
-
-bool Reader::ReadFixed64(u64* out) {
-  if (limit_ - p_ < 8) return false;
-  *out = ReadU64LE(p_);
-  p_ += 8;
-  return true;
-}
-
-bool Reader::ReadLength(int* len) {
-  u32 n = 0;
-  if (!ReadVarint32(&n)) return false;
-  if ((u32)(limit_ - p_) < n) return false;
-  *len = (int)n;
-  limit_ = p_ + n;
-  return true;
-}
-
-bool Reader::ReadBytes(::std::string* out) {
-  u32 n = 0;
-  if (!ReadVarint32(&n)) return false;
-  if ((u32)(limit_ - p_) < n) return false;
-  out->assign((const char*)p_, (size_t)n);
-  p_ += n;
-  return true;
-}
-
-void Reader::EndLength(int len) {
-  (void)len;
-  limit_ = end_;
-}
-
-bool Reader::Skip(int n) {
-  if (limit_ - p_ < n) return false;
-  p_ += n;
-  return true;
-}
-
-bool Reader::SkipField(int wiretype) {
-  switch (wiretype) {
-    case 0: {
-      u64 v = 0;
-      return ReadVarint64(&v);
+    case 1: {
+      unsigned long long v = 0;
+      if (!input->ReadLittleEndian64(&v)) return false;
+      u8 body[8];
+      WriteU64LE(v, body);
+      UnknownAppend(handle, tag_bytes, tag_len);
+      UnknownAppend(handle, body, 8);
+      return true;
     }
-    case 1:
-      return Skip(8);
     case 2: {
-      u32 n = 0;
-      if (!ReadVarint32(&n)) return false;
-      return Skip((int)n);
+      unsigned int n = 0;
+      if (!input->ReadVarint32(&n)) return false;
+      std::string body;
+      if (!input->ReadString(&body, (int)n)) return false;
+      u8 len_bytes[5];
+      u8* len_end = WriteVarint32(n, len_bytes);
+      UnknownAppend(handle, tag_bytes, tag_len);
+      UnknownAppend(handle, len_bytes, (int)(len_end - len_bytes));
+      UnknownAppend(handle, (const u8*)body.data(), (int)body.size());
+      return true;
     }
-    case 5:
-      return Skip(4);
+    case 5: {
+      unsigned int v = 0;
+      if (!input->ReadLittleEndian32(&v)) return false;
+      u8 body[4];
+      WriteU32LE(v, body);
+      UnknownAppend(handle, tag_bytes, tag_len);
+      UnknownAppend(handle, body, 4);
+      return true;
+    }
     default:
+      // 3/4 为组起止 (原库走 WireFormat::SkipField 的组递归), 6/7 是保留位.
       return false;
   }
-}
-
-void Reader::CaptureUnknown(u32 handle, const u8* start) {
-  if (handle == 0) return;
-  UnknownAppend(handle, start, (int)(p_ - start));
 }
 
 // ---------------------------------------------------------------------------

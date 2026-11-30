@@ -92,8 +92,8 @@ ScrollFrame::ScrollFrame()
   (*(uint32_t *)((char *)this + 0x190)) = 0;
   (*(uint32_t *)((char *)this + 0x164)) = 1;
   (*(uint32_t *)((char *)this + 0x198)) = 0;
-  (*(uint32_t *)((char *)this + 0x67)) = 0;
-  (*(uint32_t *)((char *)this + 0x69)) = 0;
+  (*(uint8_t *)((char *)this + 0x19c)) = 0;
+  (*(uint8_t *)((char *)this + 0x1a4)) = 0;
   (*(uint32_t *)((char *)this + 0x16c)) = 0;
   (*(uint32_t *)((char *)this + 0x174)) = 0;
   (*(uint32_t *)((char *)this + 0x170)) = 0;
@@ -128,9 +128,9 @@ ScrollFrame::ScrollFrame(ScrollFrame const& p1)
   (*(uint32_t *)((char *)this + 0x190)) = *(int *)(__b_p1 + 400);
   (*(uint32_t *)((char *)this + 0x194)) = *(int *)(__b_p1 + 0x194);
   (*(uint32_t *)((char *)this + 0x198)) = *(int *)(__b_p1 + 0x198);
-  (*(uint32_t *)((char *)this + 0x67)) = *(uint8_t *)(__b_p1 + 0x19c);
+  (*(uint8_t *)((char *)this + 0x19c)) = *(uint8_t *)(__b_p1 + 0x19c);
   (*(uint32_t *)((char *)this + 0x1a0)) = *(int *)(__b_p1 + 0x1a0);
-  (*(uint32_t *)((char *)this + 0x69)) = *(uint8_t *)(__b_p1 + 0x1a4);
+  (*(uint8_t *)((char *)this + 0x1a4)) = *(uint8_t *)(__b_p1 + 0x1a4);
   return;
 }
 

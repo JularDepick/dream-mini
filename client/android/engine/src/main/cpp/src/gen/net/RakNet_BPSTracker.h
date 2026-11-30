@@ -7,9 +7,12 @@
 
 namespace RakNet {
 namespace BPSTracker {
-void ClearExpired1(unsigned long long);  // 0x01024c20
-undefined8 GetTotal1();  // 0x01024c18
-void Reset(char const*, unsigned int);  // 0x01024bb8
+// 原库这三个是 RakNet::BPSTracker 的**成员**函数: 反汇编里 r0 恒为 BPSTracker 对象,
+// 而不是由命名空间函数直接吃第一个声明形参. 骨架头曾把对象槽省掉, 调用方多传一个 this
+// 就会把对象指针错当文件串. 这里把对象槽显式列成 self, 与镜像调用约定一致.
+void ClearExpired1(void* self, unsigned long long);  // 0x01024c20
+undefined8 GetTotal1(void* self);  // 0x01024c18
+void Reset(void* self, char const*, unsigned int);  // 0x01024bb8
 }
 }
 

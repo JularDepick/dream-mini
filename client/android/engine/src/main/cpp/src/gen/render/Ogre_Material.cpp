@@ -77,18 +77,18 @@ static void initDefaults(Ogre::Material& m)
 // ---- Material_3 @ 00e740c0 (默认构造)
 Material::Material()
 {
-  f0004_u32 = 1;
+  mRefCount = 1;
   mFlag0c = 1;
-  f0010_u32 = 0;
+  mCollectionArg = 0;
   initDefaults(*this);
 }
 
 // ---- Material_4 @ 00e750d0 (拷贝构造)
 Material::Material(Ogre::Material& rhs)
 {
-  f0004_u32 = 1;
+  mRefCount = 1;
   mFlag0c = 1;
-  f0010_u32 = 0;
+  mCollectionArg = 0;
   initDefaults(*this);
   mTemplate = rhs.mTemplate;
   mTransparent = rhs.mTransparent;
@@ -117,9 +117,9 @@ Material::Material(Ogre::Material& rhs)
 // ---- Material @ 00e75360 (模板名 + 技术名)
 Material::Material(Ogre::FixedString const& templateName, char const* techName)
 {
-  f0004_u32 = 1;
+  mRefCount = 1;
   mFlag0c = 1;
-  f0010_u32 = 0;
+  mCollectionArg = 0;
   initDefaults(*this);
   mTemplate = (Ogre::MaterialTemplateObj*)(uintptr_t)Ogre::MaterialManager::instance()->getMtlTemplate(templateName);
   if (mTemplate == 0) {
@@ -150,9 +150,9 @@ Material::Material(Ogre::FixedString const& templateName, char const* techName)
 // ---- Material_2 @ 00e755e8 (模板名 + 技术下标)
 Material::Material(Ogre::FixedString const& templateName, int techIndex)
 {
-  f0004_u32 = 1;
+  mRefCount = 1;
   mFlag0c = 1;
-  f0010_u32 = 0;
+  mCollectionArg = 0;
   initDefaults(*this);
   mTemplate = (Ogre::MaterialTemplateObj*)(uintptr_t)Ogre::MaterialManager::instance()->getMtlTemplate(templateName);
   if (mTemplate == 0) {
@@ -186,7 +186,7 @@ Material::~Material()
   mTechName = Ogre::FixedString();
   mTemplateName = Ogre::FixedString();
   mName = Ogre::FixedString();
-  f0004_u32 = 0;  // 原库此处回写基类名并释放, FixedString::release 为空操作
+  mRefCount = 0;  // 原库此处回写基类名并释放, FixedString::release 为空操作
 }
 
 // ---- getRTTI @ 00e73eb0

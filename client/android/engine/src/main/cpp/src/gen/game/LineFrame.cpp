@@ -3,6 +3,7 @@
 #include "gen/game/LineFrame.h"
 #include "gen/types.h"
 #include "gen/game/Frame.h"
+#include "gen/th_abi.h"
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -79,10 +80,10 @@ static inline intptr_t stub_stub_func_0x01884ef8(...) { return 0; }
 LineFrame::LineFrame()
 {
   ((void)0);
-  (*(uint32_t *)((char *)this + 0x168)) = 0;
-  (*(uint32_t *)((char *)this + 0x16c)) = 0;
-  (*(uint32_t *)((char *)this + 0x170)) = 0;
-  (*(uint32_t *)((char *)this + 0x164)) = 0;
+  (*thAt<0x168, uint32_t>(this)) = 0;
+  (*thAt<0x16c, uint32_t>(this)) = 0;
+  (*thAt<0x170, uint32_t>(this)) = 0;
+  (*thAt<0x164, uint32_t>(this)) = 0;
   return;
 }
 
@@ -91,17 +92,17 @@ LineFrame::LineFrame(LineFrame const& p1)
 {
   uintptr_t __b_p1 = (uintptr_t)&p1;
   stub_stub_Frame_Frame_2();
-  (*(uint32_t *)((char *)this + 0x168)) = 0;
-  (*(uint32_t *)((char *)this + 0x16c)) = 0;
-  (*(uint32_t *)((char *)this + 0x170)) = 0;
-  (*(uint32_t *)((char *)this + 0x164)) = *(int *)(__b_p1 + 0x164);
+  (*thAt<0x168, uint32_t>(this)) = 0;
+  (*thAt<0x16c, uint32_t>(this)) = 0;
+  (*thAt<0x170, uint32_t>(this)) = 0;
+  (*thAt<0x164, uint32_t>(this)) = *thAtU<0x164, int>(__b_p1);
   return;
 }
 
 // ---- ~LineFrame @ 00f2651c
 LineFrame::~LineFrame()
 {
-  if ((*(uint32_t *)((char *)this + 0x168)) != 0) {
+  if ((*thAt<0x168, uint32_t>(this)) != 0) {
     ::operator delete((void *)0);
   }
   ((void)0);
@@ -113,7 +114,7 @@ int * LineFrame::CreateClone()
 {
   uint32_t uVar1;
 
-  uVar1 = (uintptr_t)::operator new(0x178);
+  uVar1 = (uintptr_t)::operator new(thSize(0x178));
   ((void)0);
   this->CopyMembers((LineFrame *)(uintptr_t)(uVar1));
   return (int *)(uintptr_t)(uVar1);
@@ -129,12 +130,12 @@ int LineFrame::GetTypeName()
 void LineFrame::Draw()
 {
   stub_stub_Frame_Draw();
-  if ((*(int32_t *)((char *)this + 0xdc)) << 0x1c < 0) {
+  if ((*thAt<0xdc, int32_t>(this)) << 0x1c < 0) {
     ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f26bfc + 0xf26be8) + 0xa4)))
-              ((int *)**(uint32_t **)(iRam00f26bfc + 0xf26be8),((uintptr_t)this) + 0x3c);
+              ((int *)**(uint32_t **)(iRam00f26bfc + 0xf26be8),(uintptr_t)thAt<0x3c>(this));
   }
   this->DrawLine();
-  if ((*(int32_t *)((char *)this + 0xdc)) << 0x1c < 0) {
+  if ((*thAt<0xdc, int32_t>(this)) << 0x1c < 0) {
     ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f26bf8 + 0xf26bd4) + 0xac)))();
   }
   return;
@@ -157,9 +158,9 @@ int LineFrame::Save(tinyxml2::XMLElement* p1, bool b2)
     return 0;
   }
   if (b2 != 0) {
-    pcVar2 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+    pcVar2 = ui01_ptr<char *>((*thAt<0x14, uint32_t>(this)));
     if ((pcVar2 == 0) || (*pcVar2 == '\0')) {
-      iVar4 = (*(int32_t *)((char *)this + 0x164));
+      iVar4 = (*thAt<0x164, int32_t>(this));
       if (iVar4 == 0) {
         return (int)(iVar1);
       }
@@ -167,14 +168,14 @@ int LineFrame::Save(tinyxml2::XMLElement* p1, bool b2)
       stub_stub_XMLAttribute_SetAttribute(uVar3, iVar4);
       return (int)(iVar1);
     }
-    if ((*(int8_t *)((char *)this + 0x5)) == '\0') {
+    if ((*thAt<0x5, int8_t>(this)) == '\0') {
       return (int)(iVar1);
     }
     iVar4 = **(int **)(iRam00f26b9c + 0xf26ac0);
     auStack_1c[0] = stub_stub_FixedString_insert(pcVar2, 0xffffffff);
     iVar4 = stub_stub_func_0x00f08558(iVar4 + 0x38,auStack_1c);
     stub_stub_FixedString_release(auStack_1c[0]);
-    iVar5 = (*(int32_t *)((char *)this + 0x164));
+    iVar5 = (*thAt<0x164, int32_t>(this));
     if (iVar5 == *(int *)(*(int *)(iVar4 + 0x14) + 0x164)) {
       return (int)(iVar1);
     }
@@ -188,9 +189,9 @@ int LineFrame::Save(tinyxml2::XMLElement* p1, bool b2)
   iVar5 = iRam00f26ba4 + 0xf26b08;
   iVar4 = stub_stub_XMLElement_Attribute(iVar1, iVar5, 0);
   if (iVar4 == 0) {
-    pcVar2 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+    pcVar2 = ui01_ptr<char *>((*thAt<0x14, uint32_t>(this)));
     if ((pcVar2 == 0) || (*pcVar2 == '\0')) {
-      iVar4 = (*(int32_t *)((char *)this + 0x164));
+      iVar4 = (*thAt<0x164, int32_t>(this));
       if (iVar4 == 0) {
         return (int)(iVar1);
       }
@@ -198,14 +199,14 @@ int LineFrame::Save(tinyxml2::XMLElement* p1, bool b2)
       stub_stub_XMLAttribute_SetAttribute(uVar3, iVar4);
       return (int)(iVar1);
     }
-    if ((*(int8_t *)((char *)this + 0x5)) == '\0') {
+    if ((*thAt<0x5, int8_t>(this)) == '\0') {
       return (int)(iVar1);
     }
     iVar4 = **(int **)(iRam00f26ba8 + 0xf26b44);
     auStack_1c[0] = stub_stub_FixedString_insert(pcVar2, 0xffffffff);
     iVar4 = stub_stub_func_0x00f08558(iVar4 + 0x38,auStack_1c);
     stub_stub_FixedString_release(auStack_1c[0]);
-    iVar6 = (*(int32_t *)((char *)this + 0x164));
+    iVar6 = (*thAt<0x164, int32_t>(this));
     if (iVar6 == *(int *)(*(int *)(iVar4 + 0x14) + 0x164)) {
       return (int)(iVar1);
     }
@@ -214,7 +215,7 @@ int LineFrame::Save(tinyxml2::XMLElement* p1, bool b2)
     }
   }
   else {
-    iVar6 = (*(int32_t *)((char *)this + 0x164));
+    iVar6 = (*thAt<0x164, int32_t>(this));
   }
   uVar3 = stub_stub_XMLElement_FindOrCreateAttribute(iVar1, iVar5);
   stub_stub_XMLAttribute_SetAttribute(uVar3, iVar6);
@@ -267,12 +268,12 @@ void LineFrame::DrawLine()
   uVar17 = stub___fb(ui01_asf(uVar17) * ui01_asf(puVar15[5]));
   piVar11 = (int *)*piVar10;
   piVar11[0xd7] = 0x40800000;
-  uVar2 = stub___fb((float)(int32_t)ui01_w32((*(uint32_t *)((char *)this + 0x2c))));
+  uVar2 = stub___fb((float)(int32_t)ui01_w32((*thAt<0x2c, uint32_t>(this))));
   uVar2 = stub___fb(ui01_asf(uVar2) / ui01_asf(uVar1));
-  uVar3 = stub___fb((float)(int32_t)ui01_w32((*(uint32_t *)((char *)this + 0x30))));
+  uVar3 = stub___fb((float)(int32_t)ui01_w32((*thAt<0x30, uint32_t>(this))));
   uVar3 = stub___fb(ui01_asf(uVar3) / ui01_asf(uVar17));
-  iVar8 = (*(int32_t *)((char *)this + 0x168));
-  if (((*(int32_t *)((char *)this + 0x16c)) - iVar8 >> 2) * -0x33333333 != 0) {
+  iVar8 = (*thAt<0x168, int32_t>(this));
+  if (((*thAt<0x16c, int32_t>(this)) - iVar8 >> 2) * -0x33333333 != 0) {
     uVar16 = 0;
     while( true ) {
       piVar9 = (int *)(iVar8 + uVar16 * 0x14);
@@ -282,7 +283,7 @@ void LineFrame::DrawLine()
       iVar13 = piVar9[2];
       iVar14 = piVar9[4];
       if (iVar19 == iVar12) {
-        iVar12 = (*(int32_t *)((char *)this + 0x164));
+        iVar12 = (*thAt<0x164, int32_t>(this));
         uVar4 = stub___fb((float)(int32_t)ui01_w32(iVar19 * iVar12));
         uVar4 = stub___fb(ui01_asf(uVar4) + ui01_asf(uVar3));
         uVar5 = stub___fb((float)(int32_t)ui01_w32(iVar12 / 2));
@@ -298,7 +299,7 @@ void LineFrame::DrawLine()
         ((ui01_Fn)(*(void **)(iVar19 + 0x84)))(piVar11,uVar5,uVar4,uVar6,uVar4,iVar14);
       }
       else {
-        iVar18 = (*(int32_t *)((char *)this + 0x164));
+        iVar18 = (*thAt<0x164, int32_t>(this));
         uVar4 = stub___fb((float)(int32_t)ui01_w32(iVar18 * iVar8));
         uVar4 = stub___fb(ui01_asf(uVar4) + ui01_asf(uVar2));
         uVar5 = stub___fb((float)(int32_t)ui01_w32(iVar18 / 2));
@@ -311,7 +312,7 @@ void LineFrame::DrawLine()
         iVar8 = *piVar11;
         uVar4 = stub___fb(ui01_asf(uVar4) * ui01_asf(uVar1));
         ((ui01_Fn)(*(void **)(iVar8 + 0x84)))(piVar11,uVar4,uVar6,uVar5,uVar6,iVar14);
-        iVar8 = (*(int32_t *)((char *)this + 0x164));
+        iVar8 = (*thAt<0x164, int32_t>(this));
         piVar11 = (int *)*piVar10;
         uVar4 = stub___fb((float)(int32_t)ui01_w32(iVar19 * iVar8));
         uVar4 = stub___fb(ui01_asf(uVar4) + ui01_asf(uVar3));
@@ -321,14 +322,14 @@ void LineFrame::DrawLine()
         ((ui01_Fn)(*(void **)(*piVar11 + 0x84)))(piVar11,uVar5,uVar6,uVar5,uVar4,iVar14);
         piVar11 = (int *)*piVar10;
         iVar8 = *piVar11;
-        uVar6 = stub___fb((float)(int32_t)ui01_w32((iVar13 + -1) * (*(int32_t *)((char *)this + 0x164))));
+        uVar6 = stub___fb((float)(int32_t)ui01_w32((iVar13 + -1) * (*thAt<0x164, int32_t>(this))));
         uVar6 = stub___fb(ui01_asf(uVar6) + ui01_asf(uVar2));
         uVar6 = stub___fb(ui01_asf(uVar6) * ui01_asf(uVar1));
         ((ui01_Fn)(*(void **)(iVar8 + 0x84)))(piVar11,uVar5,uVar4,uVar6,uVar4,iVar14);
       }
       uVar16 = uVar16 + 1;
-      iVar8 = (*(int32_t *)((char *)this + 0x168));
-      if ((uint)(((*(int32_t *)((char *)this + 0x16c)) - iVar8 >> 2) * -0x33333333) <= uVar16) break;
+      iVar8 = (*thAt<0x168, int32_t>(this));
+      if ((uint)(((*thAt<0x16c, int32_t>(this)) - iVar8 >> 2) * -0x33333333) <= uVar16) break;
       piVar11 = (int *)*piVar10;
     }
     piVar11 = (int *)*piVar10;
@@ -340,10 +341,12 @@ void LineFrame::DrawLine()
 // ---- clearLine @ 00f26798
 void LineFrame::clearLine()
 {
-  (*(uint32_t *)((char *)this + 0x16c)) = (*(uint32_t *)((char *)this + 0x168));
+  (*thAt<0x16c, uint32_t>(this)) = (*thAt<0x168, uint32_t>(this));
   return;
 }
 
+// thAt 补偿后的最大逻辑偏移 (含 4 字节字段宽度) 必须落在 32 位镜像 (加补偿量) 之内
+static_assert(thOffset<0x170>() + 4 <= sizeof(LineFrame_layout32) + thSlotBias, "thAt 逻辑偏移越出 32 位镜像");
 static_assert(sizeof(LineFrame_layout32) == 372, "sizeof mismatch for LineFrame");
 static_assert(offsetof(LineFrame_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(LineFrame_layout32, f0005_u8) == 5, "offset mismatch");

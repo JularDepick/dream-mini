@@ -2,6 +2,9 @@
 // class: Ogre::BindOjbectMotion
 #include "gen/render/Ogre_BindOjbectMotion.h"
 
+#include "gen/render/Ogre_MotionObjLife.h"
+#include "gen/render/render_ptr_slot.h"
+
 Ogre::BindOjbectMotion::BindOjbectMotion()
 {
 }
@@ -10,44 +13,44 @@ Ogre::BindOjbectMotion::~BindOjbectMotion()
 {
 }
 
-void Ogre::BindOjbectMotion::InitObject(_cg_ns_Ogre_Entity*)
+void Ogre::BindOjbectMotion::InitObject(Ogre::Entity*)
 {
 }
 
-void Ogre::BindOjbectMotion::StartObject(_cg_ns_Ogre_Entity*)
+void Ogre::BindOjbectMotion::StartObject(Ogre::Entity*)
 {
 }
 
-void Ogre::BindOjbectMotion::EndObject(_cg_ns_Ogre_Entity*)
+void Ogre::BindOjbectMotion::EndObject(Ogre::Entity*)
 {
 }
 
-void Ogre::BindOjbectMotion::StopObject(_cg_ns_Ogre_Entity*)
+void Ogre::BindOjbectMotion::StopObject(Ogre::Entity*)
 {
 }
 
-void Ogre::BindOjbectMotion::DelayStopObject(_cg_ns_Ogre_Entity*, float)
+void Ogre::BindOjbectMotion::DelayStopObject(Ogre::Entity*, float)
 {
 }
 
-void Ogre::BindOjbectMotion::UpdateData(float, _cg_ns_Ogre_Entity*)
+void Ogre::BindOjbectMotion::UpdateData(float, Ogre::Entity*)
 {
 }
 
-void Ogre::BindOjbectMotion::OnPause(bool, float, _cg_ns_Ogre_Entity*)
+void Ogre::BindOjbectMotion::OnPause(bool, float, Ogre::Entity*)
 {
 }
 
-undefined4 Ogre::BindOjbectMotion::GetParent()
+Ogre::ObjectMotion* Ogre::BindOjbectMotion::GetParent()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void Ogre::BindOjbectMotion::SetParent(Ogre::ObjectMotion*)
 {
 }
 
-void Ogre::BindOjbectMotion::OnRestartObject(_cg_ns_Ogre_Entity*, float)
+void Ogre::BindOjbectMotion::OnRestartObject(Ogre::Entity*, float)
 {
 }
 
@@ -59,25 +62,25 @@ void Ogre::BindOjbectMotion::SetLodLevel(int)
 {
 }
 
-void Ogre::BindOjbectMotion::OnChildStart(Ogre::ObjectMotion*, _cg_ns_Ogre_Entity*)
+void Ogre::BindOjbectMotion::OnChildStart(Ogre::ObjectMotion*, Ogre::Entity*)
 {
 }
 
-void Ogre::BindOjbectMotion::OnChildEnd(Ogre::ObjectMotion*, _cg_ns_Ogre_Entity*)
+void Ogre::BindOjbectMotion::OnChildEnd(Ogre::ObjectMotion*, Ogre::Entity*)
 {
 }
 
-void Ogre::BindOjbectMotion::OnChildStop(Ogre::ObjectMotion*, _cg_ns_Ogre_Entity*)
+void Ogre::BindOjbectMotion::OnChildStop(Ogre::ObjectMotion*, Ogre::Entity*)
 {
 }
 
-void Ogre::BindOjbectMotion::OnChildUpdate(Ogre::ObjectMotion*, float, _cg_ns_Ogre_Entity*)
+void Ogre::BindOjbectMotion::OnChildUpdate(Ogre::ObjectMotion*, float, Ogre::Entity*)
 {
 }
 
-undefined4 Ogre::BindOjbectMotion::GetLifeCtrl()
+Ogre::MotionObjLife* Ogre::BindOjbectMotion::GetLifeCtrl()
 {
-  return (undefined4)0;
+  return Ogre::RenderSlot::Ptr<Ogre::MotionObjLife>(this, 0x08, mLifeCtrlSlot);
 }
 
 undefined4 Ogre::BindOjbectMotion::GetState()

@@ -19,9 +19,9 @@ public:
   ArrayInputStream(void const*, int, int);
   // ---- virtual functions, in vtable slot order ----
   virtual ~ArrayInputStream();  // vt[0..1]
-  virtual void Next(void const**, int*);  // vt[2]
+  virtual bool Next(void const**, int*);  // vt[2]
   virtual void BackUp(int);  // vt[3]
-  virtual void Skip(int);  // vt[4] aligned-to-base:google::protobuf::io::ZeroCopyInputStream
+  virtual bool Skip(int);  // vt[4] aligned-to-base:google::protobuf::io::ZeroCopyInputStream
   virtual void ByteCount();  // vt[5]
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[8];

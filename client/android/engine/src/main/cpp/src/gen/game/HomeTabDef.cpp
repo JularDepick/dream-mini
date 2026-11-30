@@ -74,12 +74,12 @@ HomeTabDef::HomeTabDef()
   (*(uint32_t *)((char *)this + 0x2c)) = stub___fldd((uintptr_t)__b_p1, (0xb) * 4);
   (*(uint32_t *)((char *)this + 0x30)) = stub___fldd((uintptr_t)__b_p1, (0xc) * 4);
   (*(uint32_t *)((char *)this + 0x34)) = stub___fldd((uintptr_t)__b_p1, (0xd) * 4);
-  stub_stub_func_0x01871e10(((uintptr_t)this) + 0xe,__b_p1 + 0xe);
-  stub_stub_func_0x01871e10(((uintptr_t)this) + 0xf,__b_p1 + 0xf);
-  stub_stub_func_0x01871e10(((uintptr_t)this) + 0x10,__b_p1 + 0x10);
-  stub_stub_func_0x01871e10(((uintptr_t)this) + 0x11,__b_p1 + 0x11);
-  stub_stub_func_0x01871e10(((uintptr_t)this) + 0x12,__b_p1 + 0x12);
-  stub_stub_func_0x01871e10(((uintptr_t)this) + 0x13,__b_p1 + 0x13);
+  stub_stub_func_0x01871e10(((uintptr_t)this) + 0x38,__b_p1 + 0x38);
+  stub_stub_func_0x01871e10(((uintptr_t)this) + 0x3c,__b_p1 + 0x3c);
+  stub_stub_func_0x01871e10(((uintptr_t)this) + 0x40,__b_p1 + 0x40);
+  stub_stub_func_0x01871e10(((uintptr_t)this) + 0x44,__b_p1 + 0x44);
+  stub_stub_func_0x01871e10(((uintptr_t)this) + 0x48,__b_p1 + 0x48);
+  stub_stub_func_0x01871e10(((uintptr_t)this) + 0x4c,__b_p1 + 0x4c);
   return;
 }
 
@@ -100,12 +100,12 @@ HomeTabDef::HomeTabDef(HomeTabDef const& p1)
   (*(uint32_t *)((char *)this + 0x2c)) = stub___fldd((uintptr_t)__b_p1, (0xb) * 4);
   (*(uint32_t *)((char *)this + 0x30)) = stub___fldd((uintptr_t)__b_p1, (0xc) * 4);
   (*(uint32_t *)((char *)this + 0x34)) = stub___fldd((uintptr_t)__b_p1, (0xd) * 4);
-  stub_stub_func_0x01871e10(((uintptr_t)this) + 0xe,__b_p1 + 0xe);
-  stub_stub_func_0x01871e10(((uintptr_t)this) + 0xf,__b_p1 + 0xf);
-  stub_stub_func_0x01871e10(((uintptr_t)this) + 0x10,__b_p1 + 0x10);
-  stub_stub_func_0x01871e10(((uintptr_t)this) + 0x11,__b_p1 + 0x11);
-  stub_stub_func_0x01871e10(((uintptr_t)this) + 0x12,__b_p1 + 0x12);
-  stub_stub_func_0x01871e10(((uintptr_t)this) + 0x13,__b_p1 + 0x13);
+  stub_stub_func_0x01871e10(((uintptr_t)this) + 0x38,__b_p1 + 0x38);
+  stub_stub_func_0x01871e10(((uintptr_t)this) + 0x3c,__b_p1 + 0x3c);
+  stub_stub_func_0x01871e10(((uintptr_t)this) + 0x40,__b_p1 + 0x40);
+  stub_stub_func_0x01871e10(((uintptr_t)this) + 0x44,__b_p1 + 0x44);
+  stub_stub_func_0x01871e10(((uintptr_t)this) + 0x48,__b_p1 + 0x48);
+  stub_stub_func_0x01871e10(((uintptr_t)this) + 0x4c,__b_p1 + 0x4c);
   return;
 }
 

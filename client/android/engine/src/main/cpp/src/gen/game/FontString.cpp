@@ -218,23 +218,23 @@ static inline intptr_t stub_stub_func_0x0188508c(...) { return 0; }
 FontString::FontString()
 {
   ((void)0);
-  (::new ((void *)(((uintptr_t)this) + 0x28)) FontInstance());
-  (*(uint32_t *)((char *)this + 0x12c)) = (int)(((uintptr_t)this) + 0x49);
-  (*(uint32_t *)((char *)this + 0x130)) = (int)(((uintptr_t)this) + 0x49);
+  (::new ((void *)(((uintptr_t)this) + 0xa0)) FontInstance());
+  (*(uint32_t *)((char *)this + 0x12c)) = (int)(((uintptr_t)this) + 0x124);
+  (*(uint32_t *)((char *)this + 0x130)) = (int)(((uintptr_t)this) + 0x124);
   (*(uint32_t *)((char *)this + 0x124)) = 0;
   (*(uint32_t *)((char *)this + 0x128)) = 0;
   (*(uint32_t *)((char *)this + 0x134)) = 0;
   (*(uint32_t *)((char *)this + 0xe4)) = 0;
   (*(uint32_t *)((char *)this + 0xe8)) = 0;
-  (*(uint32_t *)((char *)this + 0x37)) = 0;
-  (*(uint32_t *)((char *)this + 0x38)) = 0;
+  (*(uint8_t *)((char *)this + 0xdc)) = 0;
+  (*(uint8_t *)((char *)this + 0xe0)) = 0;
   (*(uint32_t *)((char *)this + 0xec)) = 0x3f800000;
   (*(uint32_t *)((char *)this + 0x10c)) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0xdd) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0xdd) = 0;
   (*(uint32_t *)((char *)this + 0xf4)) = 0;
   (*(uint32_t *)((char *)this + 0xf0)) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0xde) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0xdf) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0xde) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0xdf) = 0;
   (*(uint32_t *)((char *)this + 0x100)) = 0;
   (*(uint32_t *)((char *)this + 0x104)) = 0;
   (*(uint32_t *)((char *)this + 0x108)) = 0;
@@ -250,17 +250,17 @@ FontString::FontString(FontString const& p1)
 {
   uintptr_t __b_p1 = (uintptr_t)&p1;
   stub_stub_LayoutFrame_LayoutFrame_2();
-  stub_stub_FontInstance_FontInstance_2(((uintptr_t)this) + 0x28, __b_p1 + 0xa0);
+  stub_stub_FontInstance_FontInstance_2(((uintptr_t)this) + 0xa0, __b_p1 + 0xa0);
   (*(uint32_t *)((char *)this + 0x124)) = 0;
   (*(uint32_t *)((char *)this + 0x128)) = 0;
   (*(uint32_t *)((char *)this + 0x134)) = 0;
-  (*(uint32_t *)((char *)this + 0x12c)) = (int)(((uintptr_t)this) + 0x49);
-  (*(uint32_t *)((char *)this + 0x130)) = (int)(((uintptr_t)this) + 0x49);
-  (*(uint32_t *)((char *)this + 0x37)) = *(uint8_t *)(__b_p1 + 0xdc);
-  (*(uint32_t *)((char *)this + 0x38)) = *(uint8_t *)(__b_p1 + 0xe0);
-  *(uint8_t *)((int)((uintptr_t)this) + 0xdd) = *(uint8_t *)(__b_p1 + 0xdd);
-  *(uint8_t *)((int)((uintptr_t)this) + 0xde) = *(uint8_t *)(__b_p1 + 0xde);
-  *(uint8_t *)((int)((uintptr_t)this) + 0xdf) = *(uint8_t *)(__b_p1 + 0xdf);
+  (*(uint32_t *)((char *)this + 0x12c)) = (int)(((uintptr_t)this) + 0x124);
+  (*(uint32_t *)((char *)this + 0x130)) = (int)(((uintptr_t)this) + 0x124);
+  (*(uint8_t *)((char *)this + 0xdc)) = *(uint8_t *)(__b_p1 + 0xdc);
+  (*(uint8_t *)((char *)this + 0xe0)) = *(uint8_t *)(__b_p1 + 0xe0);
+  *(uint8_t *)(((uintptr_t)this) + 0xdd) = *(uint8_t *)(__b_p1 + 0xdd);
+  *(uint8_t *)(((uintptr_t)this) + 0xde) = *(uint8_t *)(__b_p1 + 0xde);
+  *(uint8_t *)(((uintptr_t)this) + 0xdf) = *(uint8_t *)(__b_p1 + 0xdf);
   (*(uint32_t *)((char *)this + 0x10c)) = *(int *)(__b_p1 + 0x10c);
   (*(uint32_t *)((char *)this + 0xe4)) = *(int *)(__b_p1 + 0xe4);
   (*(uint32_t *)((char *)this + 0xe8)) = *(int *)(__b_p1 + 0xe8);
@@ -287,12 +287,12 @@ FontString::~FontString()
 
   iVar1 = (*(uint32_t *)((char *)this + 0x128));
   while (iVar1 != 0) {
-    stub_stub_func_0x00f0d6ec(((uintptr_t)this) + 0x48,*(uint32_t *)(iVar1 + 0xc));
+    stub_stub_func_0x00f0d6ec(((uintptr_t)this) + 0x120,*(uint32_t *)(iVar1 + 0xc));
     iVar2 = *(int *)(iVar1 + 8);
     ::operator delete((void *)iVar1);
     iVar1 = iVar2;
   }
-  (::new ((void *)(((uintptr_t)this) + 0x28)) FontInstance());
+  (::new ((void *)(((uintptr_t)this) + 0xa0)) FontInstance());
   ((void)0);
   return;
 }
@@ -1103,11 +1103,11 @@ void FontString::SetText(char const* p1)
   ui01_Fn pcVar7;
 
   if (__b_p1 == 0) {
-    stub_stub_func_0x0187157c(((uintptr_t)this) + 0x2d,iRam00f0d390 + 0xf0d380,0);
+    stub_stub_func_0x0187157c(((uintptr_t)this) + 0xb4,iRam00f0d390 + 0xf0d380,0);
   }
   else {
     uVar1 = stub_stub_func_0x00642430(__b_p1);
-    stub_stub_func_0x0187157c(((uintptr_t)this) + 0x2d,__b_p1,uVar1);
+    stub_stub_func_0x0187157c(((uintptr_t)this) + 0xb4,__b_p1,uVar1);
     (*(uint32_t *)((char *)this + 0xd0)) = 0;
     iVar2 = reinterpret_cast<LayoutFrame *>(this)->GetParent();
     if ((iVar2 != 0) && (piVar3 = (int *)reinterpret_cast<LayoutFrame *>(this)->GetParentFrame(), piVar3 != 0)
@@ -1142,7 +1142,7 @@ LAB_00f0d348:
           if (iVar2 != 0) goto LAB_00f0d324;
         }
         if (*(ui01_Fn *)((*(uint32_t *)((char *)this + 0x0)) + 0x34) == pcVar7) {
-          uVar5 = (uint)*(uint8_t *)((int)((uintptr_t)this) + 0x91);
+          uVar5 = (uint)*(uint8_t *)(((uintptr_t)this) + 0x91);
         }
         else {
           uVar5 = ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 0x34)))(this);
@@ -1297,9 +1297,7 @@ void FontString::SetTextColor(unsigned int)
 static_assert(sizeof(FontString_layout32) == 312, "sizeof mismatch for FontString");
 static_assert(offsetof(FontString_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(FontString_layout32, f0029_u8) == 41, "offset mismatch");
-static_assert(offsetof(FontString_layout32, f002c_u32) == 44, "offset mismatch");
 static_assert(offsetof(FontString_layout32, f0030_u32) == 48, "offset mismatch");
-static_assert(offsetof(FontString_layout32, f0034_u32) == 52, "offset mismatch");
 static_assert(offsetof(FontString_layout32, f0038_u32) == 56, "offset mismatch");
 static_assert(offsetof(FontString_layout32, f0054_f32) == 84, "offset mismatch");
 static_assert(offsetof(FontString_layout32, f0091_u8) == 145, "offset mismatch");

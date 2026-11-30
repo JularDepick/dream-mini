@@ -2,6 +2,10 @@
 // class: Mini::HttpReportMgr
 #include "gen/net/Mini_HttpReportMgr.h"
 #include "gen/net/netrt.h"
+#include "gen/render/Ogre_OSThread.h"
+
+// 0x00ee00e4 是 Ogre 命名空间下的自由函数, 原型在 src/gen/game/Ogre.h (不在本批范围).
+namespace Ogre { void GetNetworkState(); }
 
 // ---- HttpReportMgr @ 00f945e8
 Mini::HttpReportMgr::HttpReportMgr()
@@ -590,7 +594,8 @@ void Mini::HttpReportMgr::addTask(_cg_tmpl_std_basic_string_char_std_char_traits
 // ---- b64_decode @ 00f91b5c
 void Mini::HttpReportMgr::b64_decode(char const* p1, unsigned int n2)
 {
-  __unres();
+  // 0x00f91b5c: 第三参传 0, 结果落在 b64_decode_ex 的返回值里被丢弃.
+  this->b64_decode_ex(p1, n2, 0);
   return;
 }
 
@@ -620,7 +625,7 @@ int Mini::HttpReportMgr::b64_decode_ex(char const* p1, unsigned int n2, unsigned
   iVar10 = 0;
 if (0) {
   bVar1 = ((uint32_t)__unres());
-// 编译降级: if ((((char)bVar1 == 0x3d) || ((char)bVar1 < '\0')) || (((((uint32_t)__unres()) & 7) == 0 && ((bVar1 & 0xfb) != 0x2b)))) break;
+// 编译降级: if ((((signed char)bVar1 == 0x3d) || ((signed char)bVar1 < '\0')) || (((((uint32_t)__unres()) & 7) == 0 && ((bVar1 & 0xfb) != 0x2b)))) break;
   iVar7 = iVar10 + 1;
   abStack_2c[iVar10] = bVar1;
   if (iVar7 == 4) {
@@ -1646,7 +1651,9 @@ if (0) {
 // ---- getNetWorkState @ 00f91198
 void Mini::HttpReportMgr::getNetWorkState()
 {
-  __unres();
+  // 0x00f91198: 纯尾调用 Ogre::GetNetworkState() (r0 原样传入, 自己也返回 void, 与声明一致).
+  // 该自由函数在 src/gen/game/Ogre.h 声明为 void, 不在本批范围, 这里只做前置声明.
+  Ogre::GetNetworkState();
   return;
 }
 
@@ -2011,15 +2018,18 @@ void Mini::HttpReportMgr::readCache()
 // ---- release @ 00f90ef0
 void Mini::HttpReportMgr::release()
 {
-  __unres();
+  // 0x00f90ef0: bl Ogre::OSThread::shutdown, r0 未重设即仍是 this.
+  // 原库把上报管理器自身当线程对象停机, 这里按同一机器行为还原.
+  reinterpret_cast<Ogre::OSThread *>(this)->shutdown();
   return;
 }
 
 // ---- report @ 00f93524
 void Mini::HttpReportMgr::report(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p1)
 {
-  if ((__nf<int8_t>(this, 0x44) != '\0') && (__nf<int8_t>(this, 0x129) == '\0')) {
-  __unres();
+  // 0x00f93524: 仅在 f0044_u8 (运行中) 且 f0129_u8 (免上报) 为 0 时入队.
+  if ((this->f0044_u8 != 0) && (this->f0129_u8 == 0)) {
+    this->addTask(p1);
   }
   return;
 }
@@ -2027,8 +2037,8 @@ void Mini::HttpReportMgr::report(_cg_tmpl_std_basic_string_char_std_char_traits_
 // ---- reportPost @ 00f95a98
 void Mini::HttpReportMgr::reportPost(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p1)
 {
-  if ((__nf<int8_t>(this, 0x44) != '\0') && (__nf<int8_t>(this, 0x129) == '\0')) {
-  __unres();
+  if ((this->f0044_u8 != 0) && (this->f0129_u8 == 0)) {
+    this->addData(p1);
   }
   return;
 }
@@ -2185,14 +2195,15 @@ void Mini::HttpReportMgr::setReferrer(_cg_tmpl_std_basic_string_char_std_char_tr
 // ---- setRun @ 00f9117c
 void Mini::HttpReportMgr::setRun(bool b1)
 {
-  if (__nf<uint8_t>(this, 0x44) != b1) {
-  __nf<int8_t>(this, 0x44) = (char)b1;
-  if (b1 == 0) {
-  __unres();
-  }
-  else {
-  __unres();
-  }
+  // 0x00f9117c: f0044_u8 记录运行标志, 值变化才切换线程.
+  if (this->f0044_u8 != (unsigned char)(b1 != 0)) {
+    this->f0044_u8 = (unsigned char)(b1 != 0);
+    if (b1 == 0) {
+      this->stopThread();
+    }
+    else {
+      this->startThread();
+    }
   }
   return;
 }
@@ -3783,9 +3794,10 @@ void Mini::HttpReportMgr::standReport(Mini::MiniStandInData* p1)
 // ---- startThread @ 00f9115c
 void Mini::HttpReportMgr::startThread()
 {
-  if (__nf<int8_t>(this, 0x45) == '\0') {
-  __unres();
-  __nf<uint8_t>(this, 0x45) = 1;
+  // 0x00f9115c: f0045_u8 未置位时把自己当线程对象启动, 之后置位避免重复启动.
+  if (this->f0045_u8 == 0) {
+    reinterpret_cast<Ogre::OSThread *>(this)->start();
+    this->f0045_u8 = 1;
   }
   return;
 }
@@ -3793,7 +3805,7 @@ void Mini::HttpReportMgr::startThread()
 // ---- stopThread @ 00f91174
 void Mini::HttpReportMgr::stopThread()
 {
-  __unres();
+  reinterpret_cast<Ogre::OSThread *>(this)->shutdown();
   return;
 }
 

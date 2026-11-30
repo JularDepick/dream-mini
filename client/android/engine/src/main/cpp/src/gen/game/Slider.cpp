@@ -181,11 +181,11 @@ Slider::Slider()
   (*(uint32_t *)((char *)this + 0x174)) = 0x3f800000;
   (*(uint32_t *)((char *)this + 0x180)) = 1;
   (*(uint32_t *)((char *)this + 0x17c)) = 6;
-  (*(uint32_t *)((char *)this + 0x5e)) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x179) = 1;
+  (*(uint8_t *)((char *)this + 0x178)) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0x179) = 1;
   (*(uint32_t *)((char *)this + 0x184)) = iRam00f38e2c;
-  (*(uint32_t *)((char *)this + 0x63)) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x18d) = 0;
+  (*(uint8_t *)((char *)this + 0x18c)) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0x18d) = 0;
   return;
 }
 
@@ -208,13 +208,13 @@ Slider::Slider(Slider const& p1)
   (*(uint32_t *)((char *)this + 0x16c)) = *(int *)(__b_p1 + 0x16c);
   (*(uint32_t *)((char *)this + 0x170)) = *(int *)(__b_p1 + 0x170);
   (*(uint32_t *)((char *)this + 0x174)) = *(int *)(__b_p1 + 0x174);
-  (*(uint32_t *)((char *)this + 0x5e)) = *(uint8_t *)(__b_p1 + 0x178);
-  *(uint8_t *)((int)((uintptr_t)this) + 0x179) = *(uint8_t *)(__b_p1 + 0x179);
+  (*(uint8_t *)((char *)this + 0x178)) = *(uint8_t *)(__b_p1 + 0x178);
+  *(uint8_t *)(((uintptr_t)this) + 0x179) = *(uint8_t *)(__b_p1 + 0x179);
   (*(uint32_t *)((char *)this + 0x180)) = *(int *)(__b_p1 + 0x180);
   (*(uint32_t *)((char *)this + 0x17c)) = *(int *)(__b_p1 + 0x17c);
   (*(uint32_t *)((char *)this + 0x184)) = *(int *)(__b_p1 + 0x184);
   (*(uint32_t *)((char *)this + 0x188)) = *(int *)(__b_p1 + 0x188);
-  *(uint8_t *)((int)((uintptr_t)this) + 0x18d) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0x18d) = 0;
   return;
 }
 

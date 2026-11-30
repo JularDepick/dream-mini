@@ -14,16 +14,18 @@ google::protobuf::io::LimitingInputStream::~LimitingInputStream()
 {
 }
 
-void google::protobuf::io::LimitingInputStream::Next(void const**, int*)
+bool google::protobuf::io::LimitingInputStream::Next(void const**, int*)
 {
+  return false;
 }
 
 void google::protobuf::io::LimitingInputStream::BackUp(int)
 {
 }
 
-void google::protobuf::io::LimitingInputStream::Skip(int)
+bool google::protobuf::io::LimitingInputStream::Skip(int)
 {
+  return false;
 }
 
 void google::protobuf::io::LimitingInputStream::ByteCount()

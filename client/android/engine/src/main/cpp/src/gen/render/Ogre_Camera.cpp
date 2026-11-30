@@ -15,68 +15,7 @@ undefined4 Ogre::Camera::getRTTI()
   return (undefined4)0;
 }
 
-void Ogre::Camera::release()
-{
-}
-
-void Ogre::Camera::addRef()
-{
-}
-
-undefined4 Ogre::Camera::getRefCount()
-{
-  return (undefined4)0;
-}
-
-void Ogre::Camera::_serialize(Ogre::Archive&, int)
-{
-}
-
-void Ogre::Camera::deleteThis()
-{
-}
-
-void Ogre::Camera::enableUVMask(bool, bool)
-{
-}
-
-void Ogre::Camera::setLiuGuangTexture(Ogre::TextureData*)
-{
-}
-
-void Ogre::Camera::setLiuGuangTexture(char const*)
-{
-}
-
 void Ogre::Camera::update(unsigned int)
-{
-}
-
-void Ogre::Camera::resetUpdate(bool, unsigned int)
-{
-}
-
-void Ogre::Camera::attachToScene(Ogre::GameScene*, bool)
-{
-}
-
-void Ogre::Camera::detachFromScene()
-{
-}
-
-void Ogre::Camera::intersectRay(Ogre::IntersectType, Ogre::Ray const&, float*)
-{
-}
-
-undefined4 Ogre::Camera::getAnchorWorldMatrix(int)
-{
-}
-
-void Ogre::Camera::invalidWorldCache()
-{
-}
-
-void Ogre::Camera::updateWorldCache()
 {
 }
 

@@ -63,11 +63,11 @@ LayoutAnchor::LayoutAnchor()
 {
   int iVar1;
 
-  (*(uint32_t *)((char *)this + 0x2)) = 0;
+  (*(uint32_t *)((char *)this + 0x4)) = 0;
   (::new ((void *)(((uintptr_t)this) + 4)) LayoutDim());
   iVar1 = iRam00f218a4;
-  (*(uint32_t *)((char *)this + 0x4)) = 0;
-  stub_stub_operator_FixedString_assign(((uintptr_t)this) + 2,iVar1 + 0xf21880);
+  (*(uint16_t *)((char *)this + 0x2)) = 0;
+  stub_stub_operator_FixedString_assign(((uintptr_t)this) + 4,iVar1 + 0xf21880);
   reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 4)->SetAbsDim(0, 0);
   return;
 }
@@ -101,7 +101,7 @@ undefined4 LayoutAnchor::SetPoint(FRAMEPOINT_T v1, FRAMEPOINT_T v2, LayoutDim co
     (*(uint32_t *)((char *)this + 0x0)) = (short)__b_v1;
     (*(uint32_t *)((char *)this + 0x4)) = (short)__b_v2;
     (*(int8_t *)((char *)this + 0x4)) = (char)stub___fldd((uintptr_t)__b_p3, 0);
-    *(uint8_t *)((int)((uintptr_t)this) + 9) = *(uint8_t *)((intptr_t)__b_p3 + 1);
+    *(uint8_t *)(((uintptr_t)this) + 9) = *(uint8_t *)((intptr_t)__b_p3 + 1);
     (*(int8_t *)((char *)this + 0x5)) = (char)stub___fldd((uintptr_t)__b_p3, (1) * 4);
     (*(uint32_t *)((char *)this + 0x6)) = *(uint32_t *)(__b_p3 + 2);
     (*(uint32_t *)((char *)this + 0x8)) = *(uint32_t *)(__b_p3 + 4);

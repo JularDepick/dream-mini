@@ -2,6 +2,8 @@
 // class: GameNetManager
 #include "gen/net/GameNetManager.h"
 #include "gen/net/netrt.h"
+#include "gen/net/UDPConnection.h"
+#include "gen/net/RoomClient.h"
 
 // ---- GameNetManager @ 008499ec
 GameNetManager::GameNetManager()
@@ -768,14 +770,12 @@ int GameNetManager::getIpToStr(int n1)
 // ---- getMaxPlayerNum @ 00848e94
 undefined4 GameNetManager::getMaxPlayerNum()
 {
-  uint32_t uVar1 = 0;
-  if (__nf<int32_t>(this, 0x80) == 0) {
-  uVar1 = 0;
+  // 0x00848e94: f0080_ptr 为空返回 0, 否则转 UDP 连接取上限.
+  UDPConnection *u = (UDPConnection *)(uintptr_t)this->f0080_ptr;
+  if (u != 0) {
+    return (undefined4)u->getMaxMemberNum();
   }
-  else {
-  uVar1 = __unres();
-  }
-  return uVar1;
+  return 0;
 }
 
 // ---- getRoomClient @ 00848530
@@ -907,14 +907,11 @@ undefined1 GameNetManager::initConnectionAsClient(int n1)
 // ---- kickoffUin @ 00848e80
 undefined4 GameNetManager::kickoffUin(int n1, bool b2)
 {
-  uint32_t uVar1 = 0;
-  if (__nf<int32_t>(this, 0x80) == 0) {
-  uVar1 = 0;
+  UDPConnection *u = (UDPConnection *)(uintptr_t)this->f0080_ptr;
+  if (u != 0) {
+    u->kickoffClient(n1, b2);
   }
-  else {
-  uVar1 = __unres();
-  }
-  return uVar1;
+  return 0;
 }
 
 // ---- leaveRentRoom @ 0084a43c
@@ -1012,11 +1009,12 @@ undefined4 GameNetManager::logoutRoomServer()
 // ---- onGameEvent @ 008485a4
 void GameNetManager::onGameEvent(GameEvent* p1)
 {
-  if (__nf<int32_t>(this, 0x70) != 0) {
-  __unres();
+  // 0x008485a4: 两个 RoomClient 槽 (0x70/0x74) 依次转发同一事件.
+  if (this->f0070_ptr != 0) {
+    ((RoomClient *)(uintptr_t)this->f0070_ptr)->onGameEvent(p1);
   }
-  if (__nf<int32_t>(this, 0x74) != 0) {
-  __unres(__nf<int32_t>(this, 0x74),p1);
+  if (this->f0074_ptr != 0) {
+    ((RoomClient *)(uintptr_t)this->f0074_ptr)->onGameEvent(p1);
   }
   return;
 }
@@ -1925,8 +1923,9 @@ void GameNetManager::setHostMsgHandler(GameNetHostMsgHandler* p1)
 // ---- setRentPassword @ 00848f48
 void GameNetManager::setRentPassword(char const* p1)
 {
-  if (__nf<int32_t>(this, 0x80) != 0) {
-  __unres();
+  UDPConnection *u = (UDPConnection *)(uintptr_t)this->f0080_ptr;
+  if (u != 0) {
+    u->setRentPassword(p1);
   }
   return;
 }

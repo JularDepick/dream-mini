@@ -18,307 +18,479 @@ google::protobuf::internal::GeneratedMessageReflection::~GeneratedMessageReflect
 {
 }
 
-int google::protobuf::internal::GeneratedMessageReflection::GetUnknownFields(google::protobuf::Message const&)
+// ---- GetUnknownFields @ 0x0165ef40
+google::protobuf::UnknownFieldSet const & google::protobuf::internal::GeneratedMessageReflection::GetUnknownFields(google::protobuf::Message const&) const
 {
-  return (int)0;
+  return *static_cast<google::protobuf::UnknownFieldSet const *>(0);
 }
 
-int google::protobuf::internal::GeneratedMessageReflection::MutableUnknownFields(google::protobuf::Message*)
+
+// ---- MutableUnknownFields @ 0x0165ef46
+google::protobuf::UnknownFieldSet * google::protobuf::internal::GeneratedMessageReflection::MutableUnknownFields(google::protobuf::Message*) const
 {
-  return (int)0;
+  return 0;
 }
+
 
-int google::protobuf::internal::GeneratedMessageReflection::SpaceUsed(google::protobuf::Message const&)
+// ---- SpaceUsed @ 0x01662674
+int google::protobuf::internal::GeneratedMessageReflection::SpaceUsed(google::protobuf::Message const&) const
 {
-  return (int)0;
+  return 0;
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::HasField(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*)
+
+// ---- HasField @ 0x0165f6b0
+bool google::protobuf::internal::GeneratedMessageReflection::HasField(google::protobuf::Message const&, google::protobuf::FieldDescriptor const *) const
 {
+  return false;
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::FieldSize(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*)
+// ---- FieldSize @ 0x01660050
+int google::protobuf::internal::GeneratedMessageReflection::FieldSize(google::protobuf::Message const&, google::protobuf::FieldDescriptor const *) const
 {
+  return 0;
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::ClearField(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*)
+
+// ---- ClearField @ 0x01663804
+void google::protobuf::internal::GeneratedMessageReflection::ClearField(google::protobuf::Message*, google::protobuf::FieldDescriptor const *) const
 {
 }
+
 
-undefined4 google::protobuf::internal::GeneratedMessageReflection::HasOneof(google::protobuf::Message const&, google::protobuf::OneofDescriptor const*)
+// ---- HasOneof @ 0x0165f4b4
+bool google::protobuf::internal::GeneratedMessageReflection::HasOneof(google::protobuf::Message const&, google::protobuf::OneofDescriptor const*) const
 {
-  return (undefined4)0;
+  return false;
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::ClearOneof(google::protobuf::Message*, google::protobuf::OneofDescriptor const*)
+
+// ---- ClearOneof @ 0x016618f4
+void google::protobuf::internal::GeneratedMessageReflection::ClearOneof(google::protobuf::Message*, google::protobuf::OneofDescriptor const*) const
 {
 }
 
-undefined4 google::protobuf::internal::GeneratedMessageReflection::GetOneofFieldDescriptor(google::protobuf::Message const&, google::protobuf::OneofDescriptor const*)
+
+// ---- GetOneofFieldDescriptor @ 0x0165f49c
+google::protobuf::FieldDescriptor const * google::protobuf::internal::GeneratedMessageReflection::GetOneofFieldDescriptor(google::protobuf::Message const&, google::protobuf::OneofDescriptor const*) const
 {
-  return (undefined4)0;
+  return 0;
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::RemoveLast(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*)
+// ---- RemoveLast @ 0x01663a40
+void google::protobuf::internal::GeneratedMessageReflection::RemoveLast(google::protobuf::Message*, google::protobuf::FieldDescriptor const *) const
 {
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::ReleaseLast(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*)
+
+// ---- ReleaseLast @ 0x016610dc
+google::protobuf::Message * google::protobuf::internal::GeneratedMessageReflection::ReleaseLast(google::protobuf::Message*, google::protobuf::FieldDescriptor const *) const
 {
+  return 0;
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::Swap(google::protobuf::Message*, google::protobuf::Message*)
+// ---- Swap @ 0x016633a0
+void google::protobuf::internal::GeneratedMessageReflection::Swap(google::protobuf::Message*, google::protobuf::Message*) const
 {
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::SwapFields(google::protobuf::Message*, google::protobuf::Message*, _cg_tmpl_std_vector_google_protobuf_FieldDescriptor_const_std_allocator_google_protobuf_FieldDescriptor_const_const)
+
+// ---- SwapFields @ 0x016635f4
+void google::protobuf::internal::GeneratedMessageReflection::SwapFields(google::protobuf::Message*, google::protobuf::Message*, std::vector<google::protobuf::FieldDescriptor const *> const &) const
 {
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::SwapElements(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, int, int)
+// ---- SwapElements @ 0x01660f68
+void google::protobuf::internal::GeneratedMessageReflection::SwapElements(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, int, int) const
 {
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::ListFields(google::protobuf::Message const&, _cg_tmpl_std_vector_google_protobuf_FieldDescriptor_const_std_allocator_google_protobuf_FieldDescriptor_const)
+
+// ---- ListFields @ 0x01663ba4
+void google::protobuf::internal::GeneratedMessageReflection::ListFields(google::protobuf::Message const&, std::vector<google::protobuf::FieldDescriptor const *> *) const
 {
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::GetInt32(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*)
+// ---- GetInt32 @ 0x016628b0
+int32_t google::protobuf::internal::GeneratedMessageReflection::GetInt32(google::protobuf::Message const&, google::protobuf::FieldDescriptor const *) const
 {
+  return 0;
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::GetInt64(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*)
+
+// ---- GetInt64 @ 0x01662aa8
+int64_t google::protobuf::internal::GeneratedMessageReflection::GetInt64(google::protobuf::Message const&, google::protobuf::FieldDescriptor const *) const
 {
+  return 0;
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::GetUInt32(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*)
+
+// ---- GetUInt32 @ 0x01662b88
+uint32_t google::protobuf::internal::GeneratedMessageReflection::GetUInt32(google::protobuf::Message const&, google::protobuf::FieldDescriptor const *) const
 {
+  return 0;
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::GetUInt64(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*)
+// ---- GetUInt64 @ 0x01662c64
+uint64_t google::protobuf::internal::GeneratedMessageReflection::GetUInt64(google::protobuf::Message const&, google::protobuf::FieldDescriptor const *) const
 {
+  return 0;
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::GetFloat(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*)
+
+// ---- GetFloat @ 0x01662d44
+float google::protobuf::internal::GeneratedMessageReflection::GetFloat(google::protobuf::Message const&, google::protobuf::FieldDescriptor const *) const
 {
+  return 0.0f;
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::GetDouble(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*)
+// ---- GetDouble @ 0x01662e20
+double google::protobuf::internal::GeneratedMessageReflection::GetDouble(google::protobuf::Message const&, google::protobuf::FieldDescriptor const *) const
 {
+  return 0.0;
 }
 
-uint google::protobuf::internal::GeneratedMessageReflection::GetBool(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*)
+
+// ---- GetBool @ 0x01662f00
+bool google::protobuf::internal::GeneratedMessageReflection::GetBool(google::protobuf::Message const&, google::protobuf::FieldDescriptor const *) const
 {
-  return (uint)0;
+  return false;
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::GetString(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*)
+// ---- GetString @ 0x01662548
+std::string const & google::protobuf::internal::GeneratedMessageReflection::GetString(google::protobuf::Message const&, google::protobuf::FieldDescriptor const *) const
 {
+  return *static_cast<std::string const *>(0);
 }
 
-int google::protobuf::internal::GeneratedMessageReflection::GetEnum(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*)
+
+// ---- GetEnum @ 0x01662940
+google::protobuf::EnumValueDescriptor const * google::protobuf::internal::GeneratedMessageReflection::GetEnum(google::protobuf::Message const&, google::protobuf::FieldDescriptor const *) const
 {
-  return (int)0;
+  return 0;
 }
+
 
-int google::protobuf::internal::GeneratedMessageReflection::GetMessage(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::MessageFactory*)
+// ---- GetMessage @ 0x016623b8
+google::protobuf::Message const & google::protobuf::internal::GeneratedMessageReflection::GetMessage(google::protobuf::Message const&, google::protobuf::FieldDescriptor const *, google::protobuf::MessageFactory*) const
 {
-  return (int)0;
+  return *static_cast<google::protobuf::Message const *>(0);
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::GetStringReference(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+
+// ---- GetStringReference @ 0x016625e4
+std::string const & google::protobuf::internal::GeneratedMessageReflection::GetStringReference(google::protobuf::Message const&, google::protobuf::FieldDescriptor const *, std::string *) const
 {
+  return *static_cast<std::string const *>(0);
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::SetInt32(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, int)
+
+// ---- SetInt32 @ 0x016619bc
+void google::protobuf::internal::GeneratedMessageReflection::SetInt32(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, int) const
 {
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::SetInt64(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, long long)
+// ---- SetInt64 @ 0x01661b5c
+void google::protobuf::internal::GeneratedMessageReflection::SetInt64(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, long long) const
 {
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::SetUInt32(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, unsigned int)
+
+// ---- SetUInt32 @ 0x01661c44
+void google::protobuf::internal::GeneratedMessageReflection::SetUInt32(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, unsigned int) const
 {
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::SetUInt64(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, unsigned long long)
+// ---- SetUInt64 @ 0x01661d30
+void google::protobuf::internal::GeneratedMessageReflection::SetUInt64(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, unsigned long long) const
 {
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::SetFloat(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, float)
+
+// ---- SetFloat @ 0x01661e18
+void google::protobuf::internal::GeneratedMessageReflection::SetFloat(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, float) const
 {
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::SetDouble(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, double)
+// ---- SetDouble @ 0x01661f04
+void google::protobuf::internal::GeneratedMessageReflection::SetDouble(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, double) const
 {
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::SetBool(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, bool)
+
+// ---- SetBool @ 0x01661fec
+void google::protobuf::internal::GeneratedMessageReflection::SetBool(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, bool) const
 {
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::SetString(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+// ---- SetString @ 0x01662248
+void google::protobuf::internal::GeneratedMessageReflection::SetString(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, std::string const &) const
 {
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::SetEnum(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::EnumValueDescriptor const*)
+
+// ---- SetEnum @ 0x01661a50
+void google::protobuf::internal::GeneratedMessageReflection::SetEnum(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, google::protobuf::EnumValueDescriptor const*) const
 {
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::MutableMessage(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::MessageFactory*)
+
+// ---- MutableMessage @ 0x01662460
+// 原库回传子消息指针: ParseAndMergeMessageSetField @0x01669dc0 把 vt[37] 的 r0 直接当
+// WireFormatLite::ReadMessage 的第二实参 (MessageLite*); ParseAndMergeField 的单值
+// MESSAGE/GROUP 分支同样把 r0 当子消息用. 空档占位返回 0.
+google::protobuf::Message *google::protobuf::internal::GeneratedMessageReflection::MutableMessage(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, google::protobuf::MessageFactory*) const
 {
+  return 0;
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::SetAllocatedMessage(google::protobuf::Message*, google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*)
+// ---- SetAllocatedMessage @ 0x01661474
+void google::protobuf::internal::GeneratedMessageReflection::SetAllocatedMessage(google::protobuf::Message*, google::protobuf::Message*, google::protobuf::FieldDescriptor const *) const
 {
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::ReleaseMessage(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::MessageFactory*)
+
+// ---- ReleaseMessage @ 0x0166155c
+google::protobuf::Message * google::protobuf::internal::GeneratedMessageReflection::ReleaseMessage(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, google::protobuf::MessageFactory*) const
 {
+  return 0;
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::GetRepeatedInt32(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*, int)
+// ---- GetRepeatedInt32 @ 0x0165f784
+int32_t google::protobuf::internal::GeneratedMessageReflection::GetRepeatedInt32(google::protobuf::Message const&, google::protobuf::FieldDescriptor const *, int) const
 {
+  return 0;
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::GetRepeatedInt64(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*, int)
+
+// ---- GetRepeatedInt64 @ 0x0165f984
+int64_t google::protobuf::internal::GeneratedMessageReflection::GetRepeatedInt64(google::protobuf::Message const&, google::protobuf::FieldDescriptor const *, int) const
 {
+  return 0;
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::GetRepeatedUInt32(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*, int)
+// ---- GetRepeatedUInt32 @ 0x0165fa68
+uint32_t google::protobuf::internal::GeneratedMessageReflection::GetRepeatedUInt32(google::protobuf::Message const&, google::protobuf::FieldDescriptor const *, int) const
 {
+  return 0;
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::GetRepeatedUInt64(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*, int)
+
+// ---- GetRepeatedUInt64 @ 0x0165fb48
+uint64_t google::protobuf::internal::GeneratedMessageReflection::GetRepeatedUInt64(google::protobuf::Message const&, google::protobuf::FieldDescriptor const *, int) const
 {
+  return 0;
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::GetRepeatedFloat(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*, int)
+// ---- GetRepeatedFloat @ 0x0165fd10
+float google::protobuf::internal::GeneratedMessageReflection::GetRepeatedFloat(google::protobuf::Message const&, google::protobuf::FieldDescriptor const *, int) const
 {
+  return 0.0f;
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::GetRepeatedDouble(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*, int)
+
+// ---- GetRepeatedDouble @ 0x0165fc2c
+double google::protobuf::internal::GeneratedMessageReflection::GetRepeatedDouble(google::protobuf::Message const&, google::protobuf::FieldDescriptor const *, int) const
 {
+  return 0.0;
 }
 
-uint google::protobuf::internal::GeneratedMessageReflection::GetRepeatedBool(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*, int)
+
+// ---- GetRepeatedBool @ 0x0165fdf0
+bool google::protobuf::internal::GeneratedMessageReflection::GetRepeatedBool(google::protobuf::Message const&, google::protobuf::FieldDescriptor const *, int) const
 {
-  return (uint)0;
+  return false;
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::GetRepeatedString(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*, int)
+// ---- GetRepeatedString @ 0x0165ff64
+std::string const & google::protobuf::internal::GeneratedMessageReflection::GetRepeatedString(google::protobuf::Message const&, google::protobuf::FieldDescriptor const *, int) const
 {
+  return *static_cast<std::string const *>(0);
 }
 
-int google::protobuf::internal::GeneratedMessageReflection::GetRepeatedEnum(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*, int)
+
+// ---- GetRepeatedEnum @ 0x0165f818
+google::protobuf::EnumValueDescriptor const * google::protobuf::internal::GeneratedMessageReflection::GetRepeatedEnum(google::protobuf::Message const&, google::protobuf::FieldDescriptor const *, int) const
 {
-  return (int)0;
+  return 0;
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::GetRepeatedMessage(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*, int)
+// ---- GetRepeatedMessage @ 0x0166016c
+google::protobuf::Message const & google::protobuf::internal::GeneratedMessageReflection::GetRepeatedMessage(google::protobuf::Message const&, google::protobuf::FieldDescriptor const *, int) const
 {
+  return *static_cast<google::protobuf::Message const *>(0);
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::GetRepeatedStringReference(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+
+// ---- GetRepeatedStringReference @ 0x0165fed0
+std::string const & google::protobuf::internal::GeneratedMessageReflection::GetRepeatedStringReference(google::protobuf::Message const&, google::protobuf::FieldDescriptor const *, int, std::string *) const
 {
+  return *static_cast<std::string const *>(0);
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::SetRepeatedInt32(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, int, int)
+// ---- SetRepeatedInt32 @ 0x016603c8
+void google::protobuf::internal::GeneratedMessageReflection::SetRepeatedInt32(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, int, int) const
 {
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::SetRepeatedInt64(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, int, long long)
+
+// ---- SetRepeatedInt64 @ 0x01660528
+void google::protobuf::internal::GeneratedMessageReflection::SetRepeatedInt64(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, int, long long) const
 {
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::SetRepeatedUInt32(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, int, unsigned int)
+// ---- SetRepeatedUInt32 @ 0x016606ec
+void google::protobuf::internal::GeneratedMessageReflection::SetRepeatedUInt32(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, int, unsigned int) const
 {
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::SetRepeatedUInt64(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, int, unsigned long long)
+
+// ---- SetRepeatedUInt64 @ 0x01660898
+void google::protobuf::internal::GeneratedMessageReflection::SetRepeatedUInt64(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, int, unsigned long long) const
 {
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::SetRepeatedFloat(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, int, float)
+
+// ---- SetRepeatedFloat @ 0x01660a5c
+void google::protobuf::internal::GeneratedMessageReflection::SetRepeatedFloat(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, int, float) const
 {
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::SetRepeatedDouble(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, int, double)
+// ---- SetRepeatedDouble @ 0x01660c08
+void google::protobuf::internal::GeneratedMessageReflection::SetRepeatedDouble(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, int, double) const
 {
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::SetRepeatedBool(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, int, bool)
+
+// ---- SetRepeatedBool @ 0x01660dcc
+void google::protobuf::internal::GeneratedMessageReflection::SetRepeatedBool(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, int, bool) const
 {
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::SetRepeatedString(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+// ---- SetRepeatedString @ 0x016620b0
+void google::protobuf::internal::GeneratedMessageReflection::SetRepeatedString(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, int, std::string const &) const
 {
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::SetRepeatedEnum(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, int, google::protobuf::EnumValueDescriptor const*)
+
+// ---- SetRepeatedEnum @ 0x01660250
+void google::protobuf::internal::GeneratedMessageReflection::SetRepeatedEnum(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, int, google::protobuf::EnumValueDescriptor const*) const
 {
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::MutableRepeatedMessage(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, int)
+// ---- MutableRepeatedMessage @ 0x01661188
+google::protobuf::Message * google::protobuf::internal::GeneratedMessageReflection::MutableRepeatedMessage(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, int) const
 {
+  return 0;
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::AddInt32(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, int)
+
+// ---- AddInt32 @ 0x01660460
+void google::protobuf::internal::GeneratedMessageReflection::AddInt32(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, int) const
 {
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::AddInt64(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, long long)
+// ---- AddInt64 @ 0x016605cc
+void google::protobuf::internal::GeneratedMessageReflection::AddInt64(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, long long) const
 {
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::AddUInt32(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, unsigned int)
+
+// ---- AddUInt32 @ 0x01660784
+void google::protobuf::internal::GeneratedMessageReflection::AddUInt32(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, unsigned int) const
 {
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::AddUInt64(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, unsigned long long)
+
+// ---- AddUInt64 @ 0x0166093c
+void google::protobuf::internal::GeneratedMessageReflection::AddUInt64(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, unsigned long long) const
 {
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::AddFloat(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, float)
+// ---- AddFloat @ 0x01660af4
+void google::protobuf::internal::GeneratedMessageReflection::AddFloat(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, float) const
 {
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::AddDouble(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, double)
+
+// ---- AddDouble @ 0x01660cac
+void google::protobuf::internal::GeneratedMessageReflection::AddDouble(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, double) const
 {
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::AddBool(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, bool)
+// ---- AddBool @ 0x01660e68
+void google::protobuf::internal::GeneratedMessageReflection::AddBool(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, bool) const
 {
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::AddString(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+
+// ---- AddString @ 0x01662150
+void google::protobuf::internal::GeneratedMessageReflection::AddString(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, std::string const &) const
 {
 }
+
 
-void google::protobuf::internal::GeneratedMessageReflection::AddEnum(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::EnumValueDescriptor const*)
+// ---- AddEnum @ 0x01660308
+void google::protobuf::internal::GeneratedMessageReflection::AddEnum(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, google::protobuf::EnumValueDescriptor const*) const
 {
 }
 
-int google::protobuf::internal::GeneratedMessageReflection::AddMessage(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::MessageFactory*)
+
+// ---- AddMessage @ 0x0166121c
+google::protobuf::Message * google::protobuf::internal::GeneratedMessageReflection::AddMessage(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, google::protobuf::MessageFactory*) const
 {
-  return (int)0;
+  return 0;
 }
+
 
-int google::protobuf::internal::GeneratedMessageReflection::FindKnownExtensionByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+// ---- FindKnownExtensionByName @ 0x0165f14e
+google::protobuf::FieldDescriptor const * google::protobuf::internal::GeneratedMessageReflection::FindKnownExtensionByName(std::string const &) const
 {
-  return (int)0;
+  return 0;
 }
 
-void google::protobuf::internal::GeneratedMessageReflection::FindKnownExtensionByNumber(int)
+
+// ---- FindKnownExtensionByNumber @ 0x0165f134
+google::protobuf::FieldDescriptor const * google::protobuf::internal::GeneratedMessageReflection::FindKnownExtensionByNumber(int) const
 {
+  return 0;
 }
 
-int google::protobuf::internal::GeneratedMessageReflection::MutableRawRepeatedField(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, _cg_ns_google_protobuf_FieldDescriptor_CppType, int, _cg_ns_google_protobuf_Descriptor*)
+
+// ---- MutableRawRepeatedField @ 0x0165f358
+void * google::protobuf::internal::GeneratedMessageReflection::MutableRawRepeatedField(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, google::protobuf::FieldDescriptor::CppType, int, google::protobuf::Descriptor const *) const
 {
-  return (int)0;
+  return 0;
 }
+
 
+// ---- ClearBit @ 0x0165f658
 void google::protobuf::internal::GeneratedMessageReflection::ClearBit(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*)
 {
 }
@@ -331,11 +503,13 @@ void google::protobuf::internal::GeneratedMessageReflection::GetRaw(google::prot
 {
 }
 
+// ---- HasBit @ 0x0165f5dc
 bool google::protobuf::internal::GeneratedMessageReflection::HasBit(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*)
 {
   return (bool)0;
 }
 
+// ---- HasOneofField @ 0x0165f698
 bool google::protobuf::internal::GeneratedMessageReflection::HasOneofField(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*)
 {
   return (bool)0;
@@ -362,6 +536,7 @@ void google::protobuf::internal::GeneratedMessageReflection::RepeatedPtrField(go
 {
 }
 
+// ---- SetBit @ 0x0165f618
 void google::protobuf::internal::GeneratedMessageReflection::SetBit(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*)
 {
 }
@@ -394,14 +569,17 @@ void google::protobuf::internal::GeneratedMessageReflection::SetField(google::pr
 {
 }
 
+// ---- SetOneofCase @ 0x0165f720
 void google::protobuf::internal::GeneratedMessageReflection::SetOneofCase(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*)
 {
 }
 
+// ---- SwapField @ 0x01661654
 void google::protobuf::internal::GeneratedMessageReflection::SwapField(google::protobuf::Message*, google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*)
 {
 }
 
+// ---- SwapOneofField @ 0x01662f90
 void google::protobuf::internal::GeneratedMessageReflection::SwapOneofField(google::protobuf::Message*, google::protobuf::Message*, google::protobuf::OneofDescriptor const*)
 {
 }

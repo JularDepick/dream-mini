@@ -19,9 +19,9 @@ public:
   LimitingInputStream(google::protobuf::io::ZeroCopyInputStream*, long long);
   // ---- virtual functions, in vtable slot order ----
   virtual ~LimitingInputStream();  // vt[0..1]
-  virtual void Next(void const**, int*);  // vt[2] aligned-to-base:google::protobuf::io::ZeroCopyInputStream
+  virtual bool Next(void const**, int*);  // vt[2] aligned-to-base:google::protobuf::io::ZeroCopyInputStream
   virtual void BackUp(int);  // vt[3]
-  virtual void Skip(int);  // vt[4] aligned-to-base:google::protobuf::io::ZeroCopyInputStream
+  virtual bool Skip(int);  // vt[4] aligned-to-base:google::protobuf::io::ZeroCopyInputStream
   virtual void ByteCount();  // vt[5] aligned-to-base:google::protobuf::io::ZeroCopyInputStream
   // ---- fields (offset / type / confidence), from struct-extract ----
   // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----

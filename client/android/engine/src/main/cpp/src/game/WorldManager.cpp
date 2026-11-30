@@ -11676,7 +11676,7 @@ LAB_009bf04c:
       piVar23 = (int *)(iVar7 + (intptr_t)puVar22[5]);
       if ((((puVar22[5] != 0) && (piVar23 = (int *)((intptr_t)piVar23 + *piVar23), piVar23 != (int *)0x0)
            ) && (0x14 < uVar13)) &&
-         ((puVar22[10] != 0 && ('\0' < *(char *)(iVar7 + (intptr_t)puVar22[10]))))) {
+         ((puVar22[10] != 0 && ('\0' < *(signed char *)(iVar7 + (intptr_t)puVar22[10]))))) {
         iVar7 = *(int *)(*(int *)((intptr_t)auStack_224 + iVar6 + 0x220) + 0x18);
         *(int *)((intptr_t)auStack_224 + iVar6 + 0x210) = iVar7;
         if (iVar7 == 0) {
@@ -11710,7 +11710,7 @@ LAB_009bf04c:
         stub_ClientCSMgr_alterWorldType(uVar8, iVar31, uVar16, uVar26);
         if (((0x10 < *(uint16_t *)((intptr_t)piVar23 - *piVar23)) &&
             (uVar14 = (uint)((uint16_t *)((intptr_t)piVar23 - *piVar23))[8], uVar14 != 0)) &&
-           ('\0' < *(char *)((intptr_t)piVar23 + uVar14))) {
+           ('\0' < *(signed char *)((intptr_t)piVar23 + uVar14))) {
           iVar17 = *(int *)((intptr_t)auStack_224 + iVar6 + 0x220);
           *(uint32_t *)((intptr_t)auStack_224 + iVar6 + 0x210) = *(uint32_t *)(iVar17 + 0xd0);
           *(uint *)(iVar17 + 0xd0) = *(uint *)((intptr_t)auStack_224 + iVar6 + 0x210) | 3;

@@ -35,11 +35,11 @@ undefined4 BTNodeBase::GetParent() { return fld_0x18_u32(); }
 // ---- GetChildByIndex @ 00fbaf3c ----
 undefined4 BTNodeBase::GetChildByIndex(int) { return 0; }
 
-// ---- RunBefore @ 00fbaf40 ----
-bool BTNodeBase::RunBefore(uintptr_t) { return fld_0x1c_u32() != 0; }
+// ---- RunBefore @ 00fbaf40 (_ZN10BTNodeBase9RunBeforeERK13BTNodeRunData) ----
+bool BTNodeBase::RunBefore(BTNodeRunData const&) { return fld_0x1c_u32() != 0; }
 
-// ---- RunBack @ 00fbaf48 ----
-void BTNodeBase::RunBack(uintptr_t) {}
+// ---- RunBack @ 00fbaf48 (_ZN10BTNodeBase7RunBackERK13BTNodeRunData) ----
+void BTNodeBase::RunBack(BTNodeRunData const&) {}
 
 // ---- Init @ 00fbaf58 ----
 undefined4 BTNodeBase::Init()
@@ -61,10 +61,10 @@ void BTNodeBase::OnEnd()
   }
 }
 
-// ---- ActivateCondition @ 00fbaf80 ----
-bool BTNodeBase::ActivateCondition(uintptr_t p1)
+// ---- ActivateCondition @ 00fbaf80 (_ZN10BTNodeBase17ActivateConditionERK13BTNodeRunData) ----
+bool BTNodeBase::ActivateCondition(BTNodeRunData const& p1)
 {
-  uint32_t v = gpLdU32(p1, 4);
+  uint32_t v = btrd(p1).f0004;
   fld_0x1c_u32() = v;
   return v != 0;
 }
@@ -93,8 +93,8 @@ void BTNodeBase::OnStart(BTNodeRunData const&)
   fld_0x30_u32() = fld_0x2c_u32();
 }
 
-// ---- GetShowData @ 00fbb034 (桩依赖, 保留可判定的字段分支) ----
-undefined4 BTNodeBase::GetShowData(uintptr_t, uintptr_t)
+// ---- GetShowData @ 00fbb034 (_ZN10BTNodeBase11GetShowDataERKSsR9BTLuaData, 桩依赖, 保留可判定的字段分支) ----
+undefined4 BTNodeBase::GetShowData(std::string const&, BTLuaData &)
 {
   uint8_t c = fld_0x8_u8();
   if (c == 0) c = fld_0x21_u8();
@@ -111,11 +111,11 @@ void BTNodeBase::Reset()
   }
 }
 
-// ---- Run @ 00fbb118 (虚调用全部写 this->method(), 无槽位算术) ----
-uint BTNodeBase::Run(uintptr_t p1)
+// ---- Run @ 00fbb118 (_ZN10BTNodeBase3RunERK13BTNodeRunData, 虚调用全部写 this->method(), 无槽位算术) ----
+uint BTNodeBase::Run(BTNodeRunData const& p1)
 {
   if (fld_0x8_u8() == 0) {
-    uint32_t v = gpLdU32(p1, 4);
+    uint32_t v = btrd(p1).f0004;
     fld_0x1c_u32() = v;
     if (v == 0) return 1;
     if (!this->RunBefore(p1)) return 1;
@@ -135,12 +135,12 @@ void BTNodeBase::ReleaseByParent()
   this->ReleaseSelf();
 }
 
-// ---- SetParam @ 00fbb230 (桩依赖, 落地可判定的数值参数分支) ----
-undefined4 BTNodeBase::SetParam(uintptr_t p1, uintptr_t p2)
+// ---- SetParam @ 00fbb230 (_ZN10BTNodeBase8SetParamERKSsRK9BTLuaData, 键比较依赖 ms_paramkey_*, 保留可判定的数值参数分支) ----
+undefined4 BTNodeBase::SetParam(std::string const& p1, BTLuaData const& p2)
 {
-  uint32_t idx = gpLdU32(p2, 0);
+  uint32_t idx = gpLdU32((uintptr_t)&p2, 0);
   if (idx == 2) {
-    fld_0x2c_u32() = gpLdU32(p1, 0);
+    fld_0x2c_u32() = gpLdU32((uintptr_t)&p1, 0);
     return 1;
   }
   return 0;

@@ -194,7 +194,10 @@ undefined4 HttpFileUpDownMgr::_run()
 // ---- getClassName @ 0084ca2c
 int HttpFileUpDownMgr::getClassName()
 {
-  return __unres() + 0x84ca32;
+  // 0x0084ca2c: ldr r0,=<字面量池>; add r0,pc -> 返回 0x19a25f0 处的 "\"HttpFileUpDownMgr\"".
+  // 原库返回 char const*, 但这条虚函数在 Ogre::OSThread (src/gen/render, 不在本批范围) 声明成
+  // int 且 override 链固定, 32 位镜像里指针与 int 同为 4 字节, 这里按声明类型强转, 机器行为一致.
+  return (int)(intptr_t)"HttpFileUpDownMgr";
 }
 
 // ---- clearOldTask @ 0084d33c

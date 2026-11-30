@@ -69,18 +69,18 @@ static inline intptr_t stub_stub_func_0x00a37a0c(...) { return 0; }
 BlockRepairTable::BlockRepairTable()
 {
   ((void)0);
-  (*(uint32_t *)((char *)this + 0x2a)) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0xa9) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0xaa) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0xab) = 0;
-  (*(uint32_t *)((char *)this + 0x2b)) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0xad) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0xae) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0xaf) = 0;
-  (*(uint32_t *)((char *)this + 0x2c)) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0xb1) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0xb2) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0xb3) = 0;
+  (*(uint8_t *)((char *)this + 0xa8)) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0xa9) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0xaa) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0xab) = 0;
+  (*(uint8_t *)((char *)this + 0xac)) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0xad) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0xae) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0xaf) = 0;
+  (*(uint8_t *)((char *)this + 0xb0)) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0xb1) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0xb2) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0xb3) = 0;
   return;
 }
 
@@ -174,7 +174,7 @@ void BlockRepairTable::createBlockMesh(BaseSection* p1, WCoord const& p2, Sectio
 
   if (*(ui01_Fn *)(stub___fldd((uintptr_t)__b_p1, 0) + 0x14) == *(ui01_Fn *)(iRam006da540 + 0x6da3fa)) {
     if (stub___fldd((uintptr_t)__b_p1, (6) * 4) == 0) {
-      puVar3 = (uint16_t *)(__b_p1 + 0x25);
+      puVar3 = (uint16_t *)(__b_p1 + 0x94);
     }
     else {
       puVar3 = (uint16_t *)(stub___fldd((uintptr_t)__b_p1, (6) * 4) + (stub___fldd((uintptr_t)__b_p2, 0) | stub___fldd((uintptr_t)__b_p2, (2) * 4) << 4 | stub___fldd((uintptr_t)__b_p2, (1) * 4) << 8) * 2);

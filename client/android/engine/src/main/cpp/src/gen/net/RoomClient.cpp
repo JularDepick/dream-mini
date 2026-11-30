@@ -681,8 +681,8 @@ undefined4 RoomClient::getLanRooms()
 // ---- getManorRoomByUin @ 00852ffc
 void RoomClient::getManorRoomByUin(int n1)
 {
-  __unres();
-  return;
+  // 0x00852ffc: 纯尾转发 (r0 原样) 到 reqManorRoom(int).
+  this->reqManorRoom(n1);
 }
 
 // ---- getNetCfg @ 00850b64
@@ -7610,11 +7610,12 @@ void RoomClient::setRoomSvrAddr(RakNet::SystemAddress& p1)
 // ---- update @ 0085f0dc
 void RoomClient::update()
 {
-  if (__nf<int8_t>(this, 0xc) == '\0') {
-  __unres();
+  // 0x0085f0dc: ldrb r1,[r0,#0xc] / cmp r1,#0 / beq 走 HTTP 心跳, 否则走局域网心跳.
+  if (this->f000c_u8 == 0) {
+    this->updateHeartbeatHttp();
   }
   else {
-  __unres();
+    this->updateHeartbeatLan();
   }
   return;
 }
@@ -7699,8 +7700,9 @@ undefined4 RoomClient::updateHeartbeatRent()
 // ---- updateNearByHeartBeatLan @ 0085ebd4
 undefined4 RoomClient::updateNearByHeartBeatLan()
 {
+  // 0x0085ebd4: this->f0004 非空才 bl updateNearbyRoomlistLan(); 恒返回 1 (尾部 movs r0,#1).
   if (__nf<int32_t>(this, 0x4) != 0) {
-  __unres();
+  this->updateNearbyRoomlistLan();
   }
   return 1;
 }

@@ -15,12 +15,10 @@ class HttpReportThread : public Ogre::OSThread
 public:
   HttpReportThread();
   // ---- virtual functions, in vtable slot order ----
+  // vt[4][5][6] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据见 temp/override/REPORT.md)
   virtual ~HttpReportThread();  // vt[0..1]
   virtual undefined4 getDefaultWaitTime();  // vt[2] aligned-to-base:Ogre::OSThread
   virtual undefined4 _run();  // vt[3]
-  virtual void _onThreadStart();  // vt[4]
-  virtual void _onThreadEnd();  // vt[5]
-  virtual int getClassName();  // vt[6]
   // ---- non-virtual member functions ----
   void init(char const*, Mini::HttpReportMgr*);  // 0x00f90b4c
   // ---- fields (offset / type / confidence), from struct-extract ----

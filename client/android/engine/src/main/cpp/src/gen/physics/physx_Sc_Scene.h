@@ -7,6 +7,8 @@
 #include "gen/prelude.h"
 #include "gen/types.h"
 
+#include "gen/physics/physx_shdfnd_InlineArray.h"
+
 namespace physx {
 namespace Sc {
 
@@ -53,7 +55,7 @@ public:
   void collide(float, physx::PxBaseTask*);  // 0x012a3efc
   void collideStep(physx::PxBaseTask*);  // 0x0129ee24
   void constraintProjection(physx::PxBaseTask*);  // 0x012a26d8
-  void createAggregate(void*, bool);  // 0x012aadac
+  uint createAggregate(void*, bool);  // 0x012aadac (返回 Bp 层聚合句柄, 原库经 r0 传出)
   uint createClient();  // 0x012a7688
   undefined4 * createLLArticulation(physx::Sc::ArticulationSim*);  // 0x012b7d74
   void deallocateConstraintBlock(void*, unsigned int);  // 0x0129ed10
@@ -159,7 +161,7 @@ public:
   void removeArticulation(physx::Sc::ArticulationCore&);  // 0x0129e810
   void removeArticulationJoint(physx::Sc::ArticulationJointCore&);  // 0x0129eaa4
   void removeArticulationSimControl(physx::Sc::ArticulationCore&);  // 0x0129eb7c
-  void removeBody(physx::Sc::BodyCore&, _cg_tmpl_physx_shdfnd_InlineArray_physx_Sc_ShapeCore_const_64u_physx_shdfnd_ReflectionAllocator_physx_Sc_ShapeCore_const, bool);  // 0x012af53c
+  void removeBody(physx::Sc::BodyCore&, physx::shdfnd::ShapeCorePtrInlineArray64&, bool);  // 0x012af53c
   void removeBody(physx::Sc::BodySim&);  // 0x0129e3c8
   undefined4 removeBroadPhaseRegion(unsigned int);  // 0x0129e0bc
   void removeConstraint(physx::Sc::ConstraintCore&);  // 0x0129e674
@@ -167,7 +169,7 @@ public:
   void removeFromActiveCompoundBodyList(physx::Sc::BodySim&);  // 0x0129dbf8
   void removeShape(physx::Sc::ShapeSim&, bool);  // 0x012af238
   void removeShapes(physx::Sc::RigidSim&, _cg_tmpl_physx_shdfnd_InlineArray_physx_Sc_ShapeSim_64u_physx_shdfnd_ReflectionAllocator_physx_Sc_ShapeSim, _cg_tmpl_physx_shdfnd_InlineArray_physx_Sc_ShapeCore_const_64u_physx_shdfnd_ReflectionAllocator_physx_Sc_ShapeCore_const, bool);  // 0x012af2a4
-  void removeStatic(physx::Sc::StaticCore&, _cg_tmpl_physx_shdfnd_InlineArray_physx_Sc_ShapeCore_const_64u_physx_shdfnd_ReflectionAllocator_physx_Sc_ShapeCore_const, bool);  // 0x012af404
+  void removeStatic(physx::Sc::StaticCore&, physx::shdfnd::ShapeCorePtrInlineArray64&, bool);  // 0x012af404
   void reserveTriggerReportBufferSpace(unsigned int, physx::PxTriggerPair*&, physx::Sc::TriggerPairExtraData*&);  // 0x012ab44c
   void resizeReleasedBodyIDMaps(unsigned int, unsigned int);  // 0x012aae68
   void rigidBodyNarrowPhase(physx::PxBaseTask*);  // 0x012a1f64

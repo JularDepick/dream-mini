@@ -6,16 +6,19 @@ google::protobuf::io::StringOutputStream::StringOutputStream()
 {
 }
 
-google::protobuf::io::StringOutputStream::StringOutputStream(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+// 原库形参是 std::string* (修饰名 _ZN6google8protobuf2io18StringOutputStreamC1EPSs), 不是按值.
+google::protobuf::io::StringOutputStream::StringOutputStream(std::string *target)
 {
+  (void)target;
 }
 
 google::protobuf::io::StringOutputStream::~StringOutputStream()
 {
 }
 
-void google::protobuf::io::StringOutputStream::Next(void**, int*)
+bool google::protobuf::io::StringOutputStream::Next(void**, int*)
 {
+  return false;
 }
 
 void google::protobuf::io::StringOutputStream::BackUp(int)

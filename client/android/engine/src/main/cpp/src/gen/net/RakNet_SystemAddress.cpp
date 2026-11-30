@@ -381,7 +381,8 @@ void RakNet::SystemAddress::ToInteger(RakNet::SystemAddress const& p1)
 }
 
 // ---- ToString @ 01016600
-int RakNet::SystemAddress::ToString(bool b1, char n2)
+// 返回静态缓冲指针 (原库尾部 adds r0,r4 后直接返回, 无截断), 类型由 int 修正为 char*.
+char *RakNet::SystemAddress::ToString(bool b1, char n2)
 {
   static unsigned char s_index = 0;
   static unsigned char s_buf[8][0x1c];
@@ -389,7 +390,7 @@ int RakNet::SystemAddress::ToString(bool b1, char n2)
   s_index = (unsigned char)(i + 1);
   char *dest = (char *)s_buf[i & 7];
   ToString_Old(b1, dest, n2);
-  return (int)(uintptr_t)dest;
+  return dest;
 }
 
 // ---- ToString @ 01016618 (3 参数版本, 原库是到 ToString_Old 的尾调用)

@@ -19,7 +19,9 @@ public:
   void getMicrosecondsCPU();  // 0x00eadbf0
   void getMilliseconds();  // 0x00eadb84
   void getMillisecondsCPU();  // 0x00eadbc0
-  int getSystemTick();  // 0x00eadb0c
+  // 静态判据: 0x00eadb0c 的函数体完全不读 this (只用全局基准 timeval 与 gettimeofday),
+  // 调用点 (RandomGenerator::reset / getMilliseconds) 也不传 this.
+  static int getSystemTick();  // 0x00eadb0c
   void reset();  // 0x00eadb70
   undefined4 setOption(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, void const*);  // 0x00eadb6c
   // ---- fields (offset / type / confidence), from struct-extract ----

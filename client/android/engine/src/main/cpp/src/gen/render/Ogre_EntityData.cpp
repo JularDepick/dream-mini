@@ -42,7 +42,7 @@ undefined4 EntityData::getRTTI()
 // ---- EntityData @ 00ec75f4
 EntityData::EntityData()
 {
-  f0004_u32 = 1;
+  mRefCount = 1;
   mFlag0c = 1;
   mName = Ogre::FixedString();
   mUnk10 = 0;

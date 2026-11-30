@@ -6,62 +6,66 @@
 // 宿主类通过 VerifySubVectorOfTables<FBSave::X> 等辅助使用这些类型.
 // 注意: TeamSetterData 依赖 FBSave_PlayerSetterData.h (宿主类), 实现在 .cpp 中包含.
 // 索引 (类名 -> FBSave_OrphanTables.h 行号 -> FBSave_OrphanTables.cpp 行号):
-//   BoneModelData              h:74  cpp:14
-//   OnePetData                 h:81  cpp:24
-//   UpServerWDesc              h:88  cpp:38
-//   LivingToolData             h:95  cpp:48
-//   LangDesc                   h:102  cpp:63
-//   KeyFrameData               h:109  cpp:73
-//   MotionData                 h:116  cpp:87
-//   CustomModelForwardDir      h:123  cpp:98
-//   OneBoneCustomMotion        h:130  cpp:108
-//   ItemIndexGrid              h:137  cpp:118
-//   Achievement                h:144  cpp:134
-//   AccountHorseData           h:151  cpp:146
-//   SkillCDData                h:158  cpp:159
-//   ContainerPassword          h:165  cpp:169
-//   TaskContent                h:172  cpp:179
-//   TaskData                   h:179  cpp:191
-//   NpcShopSkuData             h:186  cpp:203
-//   NpcShopSkuData_w           h:193  cpp:215
-//   RadioConnInfo              h:200  cpp:227
-//   VehicleBlockLine           h:207  cpp:237
-//   SeatKeyData                h:214  cpp:248
-//   BPBlockData                h:221  cpp:259
-//   BPBlockDataBit             h:228  cpp:269
-//   WorldMapBoss               h:235  cpp:279
-//   GameRuleMod                h:242  cpp:291
-//   GameInitItem               h:249  cpp:301
-//   GameRuleOption             h:256  cpp:314
-//   GameTeam                   h:263  cpp:325
-//   GameBaseItem               h:270  cpp:334
-//   GameIntroData              h:277  cpp:345
-//   VillagerFlagData           h:284  cpp:358
-//   VillageHelperRelationship  h:291  cpp:368
-//   VillageBedRelationship     h:298  cpp:380
-//   BluePrintData              h:305  cpp:393
-//   CustomItemData             h:312  cpp:404
-//   VillageData                h:319  cpp:417
-//   SpcLightValue              h:326  cpp:432
-//   PurchaseLimit              h:333  cpp:442
-//   OwnedRoleSkin              h:340  cpp:452
-//   OWScore                    h:347  cpp:462
-//   UnlockHorse                h:354  cpp:472
-//   BuddyInfo                  h:361  cpp:482
-//   FriendHomeChest            h:368  cpp:494
-//   FriendChat                 h:375  cpp:505
-//   FansInfo                   h:382  cpp:515
-//   VipInfo                    h:389  cpp:528
-//   SeatPartData               h:401  cpp:539
-//   TeamSetterData             h:407  cpp:548
-//   PlaySetting                h:413  cpp:561
-//   AccountItem                h:419  cpp:570
-//   UnlockRole                 h:426  cpp:580
-//   WorldMap                   h:432  cpp:589
-//   ActionerPart               h:440  cpp:615
-//   OneQuarterBlockData        h:448  cpp:632
-//   Condition                  h:458  cpp:641
-// 孤儿表共 55 类; 字段规格互为别名的对照见文件尾注释.
+//   BoneModelData              h:78  cpp:14
+//   OnePetData                 h:85  cpp:24
+//   UpServerWDesc              h:92  cpp:38
+//   LivingToolData             h:99  cpp:48
+//   LangDesc                   h:106  cpp:63
+//   KeyFrameData               h:113  cpp:73
+//   MotionData                 h:120  cpp:87
+//   CustomModelForwardDir      h:127  cpp:98
+//   OneBoneCustomMotion        h:134  cpp:108
+//   ItemIndexGrid              h:141  cpp:118
+//   Achievement                h:148  cpp:134
+//   AccountHorseData           h:155  cpp:146
+//   SkillCDData                h:162  cpp:159
+//   ContainerPassword          h:169  cpp:169
+//   TaskContent                h:176  cpp:179
+//   TaskData                   h:183  cpp:191
+//   NpcShopSkuData             h:190  cpp:203
+//   NpcShopSkuData_w           h:197  cpp:215
+//   RadioConnInfo              h:204  cpp:227
+//   VehicleBlockLine           h:211  cpp:237
+//   SeatKeyData                h:218  cpp:248
+//   BPBlockData                h:225  cpp:259
+//   BPBlockDataBit             h:232  cpp:269
+//   WorldMapBoss               h:239  cpp:279
+//   GameRuleMod                h:246  cpp:291
+//   GameInitItem               h:253  cpp:301
+//   GameRuleOption             h:260  cpp:314
+//   GameTeam                   h:267  cpp:325
+//   GameBaseItem               h:274  cpp:334
+//   GameIntroData              h:281  cpp:345
+//   VillagerFlagData           h:288  cpp:358
+//   VillageHelperRelationship  h:295  cpp:368
+//   VillageBedRelationship     h:302  cpp:380
+//   BluePrintData              h:309  cpp:393
+//   CustomItemData             h:316  cpp:404
+//   VillageData                h:323  cpp:417
+//   SpcLightValue              h:330  cpp:432
+//   PurchaseLimit              h:337  cpp:442
+//   OwnedRoleSkin              h:344  cpp:452
+//   OWScore                    h:351  cpp:462
+//   UnlockHorse                h:358  cpp:472
+//   BuddyInfo                  h:365  cpp:482
+//   FriendHomeChest            h:372  cpp:494
+//   FriendChat                 h:379  cpp:505
+//   FansInfo                   h:386  cpp:515
+//   VipInfo                    h:393  cpp:528
+//   SeatPartData               h:405  cpp:539
+//   TeamSetterData             h:411  cpp:548
+//   PlaySetting                h:417  cpp:561
+//   AccountItem                h:423  cpp:570
+//   UnlockRole                 h:430  cpp:580
+//   WorldMap                   h:436  cpp:589
+//   ActionerPart               h:444  cpp:615
+//   OneQuarterBlockData        h:452  cpp:632
+//   Condition                  h:462  cpp:641
+//   PlayInfoEffectNode         h:470  cpp:656
+//   SFActivityData             h:478  cpp:667
+//   SFActivityInfo             h:487  cpp:678
+//   SpringFestivalActivity     h:495  cpp:688
+// 孤儿表共 59 类; 字段规格互为别名的对照见文件尾注释.
 #ifndef CODEGEN_FBSAVE_ORPHANTABLES_H
 #define CODEGEN_FBSAVE_ORPHANTABLES_H
 #include "gen/prelude.h"
@@ -456,6 +460,39 @@ public:
 // CreateTransferRecord @0x00a73294 第 9 参 Offset<Vector<Offset<FBSave::Condition> > > 确认.
 // 该表在原库里没有 Create/Verify 独立符号, 只被 TransferRecord 的表向量读取.
 class Condition : private flatbuffers::Table
+{
+public:
+  bool Verify(flatbuffers::Verifier &verifier) const;
+};
+
+// CreatePlayInfoEffectNode @0x00786ce8 逐参反推: EndTable 字段数 3, voffset 8/6/4 各压 1 个
+// 可缺省的 4 字节偏移 (两个参为 0 且未 forceDefaults 时不入槽), 故校验只做宽度判定.
+class PlayInfoEffectNode : private flatbuffers::Table
+{
+public:
+  bool Verify(flatbuffers::Verifier &verifier) const;
+};
+
+// saveSpringFestivalActivityFBS @0x00fa52fc 内联 EndTable(...,2): voffset 4 = 头字段 int,
+// voffset 6 = 恒压 0 的第二个 int. 本表无独立 Create/Verify 符号.
+class SFActivityData : private flatbuffers::Table
+{
+public:
+  bool Verify(flatbuffers::Verifier &verifier) const;
+};
+
+// CreateSFActivityInfo @0x00fa4f1c 逐参反推: voffset 4 = 第 2 参 (PushElement<int>),
+// voffset 6 = 第 3 参 Offset<Vector<Offset<SFActivityData>>> (saveSpringFestivalActivityFBS
+// @0x00fa52fc 的 offset 向量). 元素循环体落在 VerifyVectorOfTables<SFActivityInfo> @0x16403184.
+class SFActivityInfo : private flatbuffers::Table
+{
+public:
+  bool Verify(flatbuffers::Verifier &verifier) const;
+};
+
+// CreateSpringFestivalActivity @0x00fa4d2c: 唯一字段 voffset 4 =
+// Offset<Vector<Offset<SFActivityInfo>>>. 无 Verify 实例, 按生成器口径只留偏移槽宽度判定.
+class SpringFestivalActivity : private flatbuffers::Table
 {
 public:
   bool Verify(flatbuffers::Verifier &verifier) const;

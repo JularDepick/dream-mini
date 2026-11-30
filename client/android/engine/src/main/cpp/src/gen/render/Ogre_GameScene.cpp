@@ -15,27 +15,6 @@ undefined4 Ogre::GameScene::getRTTI()
   return (undefined4)0;
 }
 
-void Ogre::GameScene::release()
-{
-}
-
-void Ogre::GameScene::addRef()
-{
-}
-
-undefined4 Ogre::GameScene::getRefCount()
-{
-  return (undefined4)0;
-}
-
-void Ogre::GameScene::_serialize(Ogre::Archive&, int)
-{
-}
-
-void Ogre::GameScene::deleteThis()
-{
-}
-
 void Ogre::GameScene::getShaderEnvData(Ogre::ShaderEnvData&, Ogre::RenderUsage)
 {
 }

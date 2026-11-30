@@ -14,16 +14,18 @@ google::protobuf::io::CopyingInputStreamAdaptor::~CopyingInputStreamAdaptor()
 {
 }
 
-void google::protobuf::io::CopyingInputStreamAdaptor::Next(void const**, int*)
+bool google::protobuf::io::CopyingInputStreamAdaptor::Next(void const**, int*)
 {
+  return false;
 }
 
 void google::protobuf::io::CopyingInputStreamAdaptor::BackUp(int)
 {
 }
 
-void google::protobuf::io::CopyingInputStreamAdaptor::Skip(int)
+bool google::protobuf::io::CopyingInputStreamAdaptor::Skip(int)
 {
+  return false;
 }
 
 void google::protobuf::io::CopyingInputStreamAdaptor::ByteCount()

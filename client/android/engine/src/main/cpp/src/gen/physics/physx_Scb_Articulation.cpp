@@ -39,7 +39,7 @@ struct ArticulationStream
 }  // namespace
 
 physx::Scb::Articulation::Articulation()
-  : mScene(0), mCtrlFlags(0), mStream(0)
+  : Base()  // 前三个槽 (场景/控制标志/流) 由 Scb::Base 构造清零
 {
 }
 

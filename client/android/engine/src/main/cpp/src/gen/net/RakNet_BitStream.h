@@ -33,27 +33,30 @@ public:
   int CopyData(unsigned char**);  // 0x01011c50
   void DestroyInstance(RakNet::BitStream*);  // 0x01011278
   void EndianSwapBytes(int, int);  // 0x01011f4c
-  undefined4 GetInstance();  // 0x01011174
+  // 0x01011174: operator new(0x114) 后调 BitStream() 构造, 返回该指针 (0x114 = sizeof).
+  static RakNet::BitStream *GetInstance();  // 0x01011174
   undefined4 GetNumberOfBitsAllocated();  // 0x01011900
   void IgnoreBits(unsigned int);  // 0x01011c8c
   void IgnoreBytes(unsigned int);  // 0x01011c98
   bool IsNetworkOrderInternal();  // 0x01011cf4
-  void NumberOfLeadingZeroes(int);  // 0x010119dc
-  void NumberOfLeadingZeroes(long long);  // 0x01011a44
-  void NumberOfLeadingZeroes(short);  // 0x010119a0
-  void NumberOfLeadingZeroes(signed char);  // 0x0101196c
-  int NumberOfLeadingZeroes(unsigned char);  // 0x0101194c
-  int NumberOfLeadingZeroes(unsigned int);  // 0x010119ac
-  int NumberOfLeadingZeroes(unsigned long long);  // 0x010119e4
-  int NumberOfLeadingZeroes(unsigned short);  // 0x01011978
+  // 全部 8 个重载都是 static: 体里把 r0 当被移位量直接算, 不读 this;
+  // 0x0101196c 转发 0x0101194c 时只传零扩展后的 r0, 不传 this. 原库返回 r0, 非 void.
+  static int NumberOfLeadingZeroes(int);  // 0x010119dc
+  static int NumberOfLeadingZeroes(long long);  // 0x01011a44
+  static int NumberOfLeadingZeroes(short);  // 0x010119a0
+  static int NumberOfLeadingZeroes(signed char);  // 0x0101196c
+  static int NumberOfLeadingZeroes(unsigned char);  // 0x0101194c
+  static int NumberOfLeadingZeroes(unsigned int);  // 0x010119ac
+  static int NumberOfLeadingZeroes(unsigned long long);  // 0x010119e4
+  static int NumberOfLeadingZeroes(unsigned short);  // 0x01011978
   void PadWithZeroToByteLength(unsigned int);  // 0x01011904
   void PrintBits();  // 0x01011bc8
   void PrintBits(char*);  // 0x01011a50
   void PrintHex();  // 0x01011c28
   void PrintHex(char*);  // 0x01011bf0
-  void Read(RakNet::BitStream&);  // 0x010116a8
+  bool Read(RakNet::BitStream&);  // 0x010116a8  原库尾部 movs r0,#1
   bool Read(RakNet::BitStream&, unsigned int);  // 0x010116dc
-  void Read(RakNet::BitStream*);  // 0x01011698
+  bool Read(RakNet::BitStream*);  // 0x01011698  原库尾部 movs r0,#1
   bool Read(RakNet::BitStream*, unsigned int);  // 0x010116c0
   void Read(char*);  // 0x01011f68
   undefined4 Read(char*, unsigned int);  // 0x010113c8
@@ -61,7 +64,8 @@ public:
   undefined4 ReadAlignedBytes(unsigned char*, unsigned int);  // 0x010112c8
   void ReadAlignedBytesSafe(char*, int&, int);  // 0x01011e98
   int ReadAlignedBytesSafe(char*, unsigned int&, unsigned int);  // 0x01011e24
-  void ReadAlignedBytesSafeAlloc(char**, int&, unsigned int);  // 0x01011e1c
+  // 0x01011e1c 是纯转发 (尾部 bl 到无符号重载, 无额外指令), 返回值即被调者的 r0.
+  int ReadAlignedBytesSafeAlloc(char**, int&, unsigned int);  // 0x01011e1c
   int ReadAlignedBytesSafeAlloc(char**, unsigned int&, unsigned int);  // 0x01011d68
   undefined4 ReadAlignedVar16(char*);  // 0x01012018
   undefined4 ReadAlignedVar32(char*);  // 0x010120f0
@@ -73,8 +77,11 @@ public:
   void Reset();  // 0x0101128c
   void ResetReadPointer();  // 0x01011294
   void ResetWritePointer();  // 0x0101129c
-  void ReverseBytes(unsigned char*, unsigned char*, unsigned int);  // 0x01011d50
-  void ReverseBytesInPlace(unsigned char*, unsigned int);  // 0x01011f2c
+  // 两者在镜像里都是无 this 的静态成员: 0x01011d50 / 0x01011f2c 的全部调用点都是
+  // "r0=src/ptr, r1=dst/n" 直接传参 (见 0x01011e8a / 0x01011ef8 / 0x01011f12 / 0x01011f5c),
+  // 函数体也从不解引用 [r0] 取 this. 声明成非静态会多传一个 this, ABI 与原库不一致.
+  static void ReverseBytes(unsigned char*, unsigned char*, unsigned int);  // 0x01011d50
+  static void ReverseBytesInPlace(unsigned char*, unsigned int);  // 0x01011f2c
   void SerializeFloat16(bool, float&, float, float);  // 0x010122b8
   void SetData(unsigned char*);  // 0x01011304
   void SetNumberOfBitsAllocated(unsigned int);  // 0x01011240

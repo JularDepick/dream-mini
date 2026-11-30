@@ -174,7 +174,7 @@ void MiniCodeActionDealer::action_clearMapEditItem(uintptr_t p1, uintptr_t p2, u
   iVar1 = stub_MapEditManager_GetIsStartEdit(**(uint32_t **)(uintptr_t)(iRam00fe0160 + 0xfe0140));
   if (iVar1 != 0) {
     uVar2 = stub_ScriptVM_game();
-    stub_ScriptVM_callFunction(uVar2, iRam00fe0164 + 0xfe0158, 0);
+    stub_ScriptVM_callFunction(uVar2, ("MinicodeExitMapEdit"), 0);
   }
   *in_r3 = 1;
   return;
@@ -271,7 +271,7 @@ void MiniCodeActionDealer::action_startRecord(uintptr_t p1, uintptr_t p2, uintpt
     iVar2 = fld_0x28_i32() + 1;
     fld_0x28_i32() = iVar2;
     stub_func_0x0064240c(auStack_98, 0, 0x80);
-    stub_func_0x00642448(auStack_98, iRam00fe035c + 0xfe031c, iVar2);
+    stub_func_0x00642448(auStack_98, ("minicodeRecord%d.mp4"), iVar2);
     uVar1 = stub_func_0x00642430(auStack_98);
     stub_func_0x0187157c(((uintptr_t)this) + 0x24, auStack_98, uVar1);
     uVar1 = stub_RecordPkgManager_getInstance();
@@ -291,7 +291,7 @@ void MiniCodeActionDealer::action_getCodeGameEnv(uintptr_t p1, uintptr_t p2, uin
   uintptr_t __b_p3 = (uintptr_t)p3;
   int iVar1;
 
-  iVar1 = stub_ClientManager_getGameData(**(uint32_t **)(uintptr_t)(iRam00fe03b0 + 0xfe0370), iRam00fe03b4 + 0xfe037a);
+  iVar1 = stub_ClientManager_getGameData(**(uint32_t **)(uintptr_t)(iRam00fe03b0 + 0xfe0370), ("game_env"));
   if (iVar1 == 0) {
     stub_func_0x0187157c(__b_p2, iRam00fe03bc + 0xfe039a, 3);
   }
@@ -326,7 +326,7 @@ void MiniCodeActionDealer::action_getCurWorldMapid(uintptr_t p1, uintptr_t p2, u
   uVar1 = stub_MiniCodeUtils_getInstance();
   stub_MiniCodeUtils_ANSItoUTF8(uVar1, &iStack_64);
   stub_func_0x0064240c(auStack_60, 0, 0x40);
-  stub_func_0x00642448(auStack_60, iRam00fe04b0 + 0xfe0418, (int)(uintptr_t)uVar5, uVar2);
+  stub_func_0x00642448(auStack_60, ("%lld"), (int)(uintptr_t)uVar5, uVar2);
   stub_func_0x0187157c(__b_p2, iRam00fe04b4 + 0xfe0426, 3);
   uVar1 = stub_func_0x00642430(auStack_60);
   stub_func_0x01871b44(__b_p2, auStack_60, uVar1);
@@ -552,507 +552,507 @@ void MiniCodeActionDealer::registerAllActionFuncs() {
   iVar2 = (int)(uintptr_t)auStack_7ffffffc + iRam00fe0c20 + 0x7ffffff4;
   stub_func_0x018722e4(iVar2, iRam00fe0c24 + 0xfe08b2, (int)(uintptr_t)register0x00000054 + iRam00fe0c20 + 0x3e4);
   iVar5 = iRam00fe0c2c + 0xfe08c6;
-  stub_func_0x0187157c(iVar2, iRam00fe0c28 + 0xfe08c2, 0xb);
+  stub_func_0x0187157c(iVar2, ("setPosition"), 0xb);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0c30);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0c34 + 0xfe08e2, 0xb);
+  stub_func_0x0187157c(iVar2, ("getPosition"), 0xb);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0c38);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0c3c + 0xfe0900, 6);
+  stub_func_0x0187157c(iVar2, ("rotate"), 6);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0c40);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0c44 + 0xfe091e, 0x10);
+  stub_func_0x0187157c(iVar2, ("syncYawDirJS2Lua"), 0x10);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0c48);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0c4c + 0xfe093c, 0x12);
+  stub_func_0x0187157c(iVar2, ("setPlayerDirection"), 0x12);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0c50);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0c54 + 0xfe095a, 0xb);
+  stub_func_0x0187157c(iVar2, ("getRotation"), 0xb);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0c58);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0c5c + 0xfe0978, 10);
+  stub_func_0x0187157c(iVar2, ("PlaceBlock"), 10);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0c60);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0c64 + 0xfe0996, 8);
+  stub_func_0x0187157c(iVar2, ("DelBlock"), 8);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0c68);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0c6c + 0xfe09b4, 0xe);
+  stub_func_0x0187157c(iVar2, ("getCodeGameEnv"), 0xe);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0c70);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0c74 + 0xfe09d2, 0xf);
+  stub_func_0x0187157c(iVar2, ("setMapUploadUin"), 0xf);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0c78);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0c7c + 0xfe09f0, 0x10);
+  stub_func_0x0187157c(iVar2, ("clearMapEditItem"), 0x10);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0c80);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0c84 + 0xfe0a0e, 0x16);
+  stub_func_0x0187157c(iVar2, ("checkPositionAvailable"), 0x16);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0c88);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0c8c + 0xfe0a2c, 0x17);
+  stub_func_0x0187157c(iVar2, ("checkPositionAvailable2"), 0x17);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0c90);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0c94 + 0xfe0a4a, 0x10);
+  stub_func_0x0187157c(iVar2, ("PlaceMultiBlocks"), 0x10);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0c98);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0c9c + 0xfe0a68, 0xe);
+  stub_func_0x0187157c(iVar2, ("DelMultiBlocks"), 0xe);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0ca0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0ca4 + 0xfe0a86, 7);
+  stub_func_0x0187157c(iVar2, ("addRole"), 7);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0ca8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0cac + 0xfe0aa4, 10);
+  stub_func_0x0187157c(iVar2, ("deleteRole"), 10);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0cb0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0cb4 + 0xfe0ac2, 0xc);
+  stub_func_0x0187157c(iVar2, ("setMoveSpeed"), 0xc);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0cb8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0cbc + 0xfe0ae0, 10);
+  stub_func_0x0187157c(iVar2, ("copyBlocks"), 10);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0cc0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0cc4 + 0xfe0afe, 0x10);
+  stub_func_0x0187157c(iVar2, ("setArrowsVisible"), 0x10);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0cc8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0ccc + 0xfe0b1c, 0x10);
+  stub_func_0x0187157c(iVar2, ("getArrowsVisible"), 0x10);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0cd0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0cd4 + 0xfe0b3a, 0x11);
+  stub_func_0x0187157c(iVar2, ("checkIsBlockExist"), 0x11);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0cd8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0cdc + 0xfe0b58, 7);
+  stub_func_0x0187157c(iVar2, ("playAni"), 7);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0ce0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0ce4 + 0xfe0b76, 0xd);
+  stub_func_0x0187157c(iVar2, ("loadLuaString"), 0xd);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0ce8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0cec + 0xfe0b94, 0x14);
+  stub_func_0x0187157c(iVar2, ("callLuaStringForTask"), 0x14);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0cf0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0cf4 + 0xfe0bb2, 0xe);
+  stub_func_0x0187157c(iVar2, ("callLuaForTest"), 0xe);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0cf8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0cfc + 0xfe0bd0, 0xb);
+  stub_func_0x0187157c(iVar2, ("setStarMode"), 0xb);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0d00);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0d04 + 0xfe0bee, 0xb);
+  stub_func_0x0187157c(iVar2, ("startRecord"), 0xb);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0d08);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe0d0c + 0xfe0c0c, 0xc);
+  stub_func_0x0187157c(iVar2, ("finishRecord"), 0xc);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe0d10);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe109c + 0xfe0d20, 0xc);
+  stub_func_0x0187157c(iVar2, ("uploadRecord"), 0xc);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe10a0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe10a4 + 0xfe0d3e, 0x15);
+  stub_func_0x0187157c(iVar2, ("finishRecordAndUpload"), 0x15);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe10a8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe10ac + 0xfe0d5c, 0xc);
+  stub_func_0x0187157c(iVar2, ("cancelRecord"), 0xc);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe10b0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe10b4 + 0xfe0d7a, 0x10);
+  stub_func_0x0187157c(iVar2, ("getCurWorldMapid"), 0x10);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe10b8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe10bc + 0xfe0d98, 0xd);
+  stub_func_0x0187157c(iVar2, ("getOneMapPath"), 0xd);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe10c0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe10c4 + 0xfe0db6, 0xd);
+  stub_func_0x0187157c(iVar2, ("getNewMapPath"), 0xd);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe10c8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe10cc + 0xfe0dd4, 0xd);
+  stub_func_0x0187157c(iVar2, ("copyMp4ToDesk"), 0xd);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe10d0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe10d4 + 0xfe0df2, 0xe);
+  stub_func_0x0187157c(iVar2, ("jimuRunOnBegin"), 0xe);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe10d8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe10dc + 0xfe0e10, 0xc);
+  stub_func_0x0187157c(iVar2, ("jimuRunOnEnd"), 0xc);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe10e0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe10e4 + 0xfe0e2e, 10);
+  stub_func_0x0187157c(iVar2, ("flushChunk"), 10);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe10e8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe10ec + 0xfe0e4c, 0x11);
+  stub_func_0x0187157c(iVar2, ("setPlayerInitInfo"), 0x11);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe10f0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe10f4 + 0xfe0e6a, 8);
+  stub_func_0x0187157c(iVar2, ("snapShot"), 8);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe10f8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe10fc + 0xfe0e88, 0xd);
+  stub_func_0x0187157c(iVar2, ("checkSnapShot"), 0xd);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1100);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1104 + 0xfe0ea6, 10);
+  stub_func_0x0187157c(iVar2, ("setMapName"), 10);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1108);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe110c + 0xfe0ec4, 0xe);
+  stub_func_0x0187157c(iVar2, ("setMapPlayMode"), 0xe);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1110);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1114 + 0xfe0ee2, 0xb);
+  stub_func_0x0187157c(iVar2, ("setMapLabel"), 0xb);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1118);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe111c + 0xfe0f00, 0xe);
+  stub_func_0x0187157c(iVar2, ("setMapOpenMode"), 0xe);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1120);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1124 + 0xfe0f1e, 0xe);
+  stub_func_0x0187157c(iVar2, ("setMapOpenCode"), 0xe);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1128);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe112c + 0xfe0f3c, 10);
+  stub_func_0x0187157c(iVar2, ("setMapMemo"), 10);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1130);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1134 + 0xfe0f5a, 0xf);
+  stub_func_0x0187157c(iVar2, ("setMapCanRecord"), 0xf);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1138);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe113c + 0xfe0f78, 0xb);
+  stub_func_0x0187157c(iVar2, ("setGameRule"), 0xb);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1140);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1144 + 0xfe0f96, 0xf);
+  stub_func_0x0187157c(iVar2, ("setAutoSaveMode"), 0xf);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1148);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe114c + 0xfe0fb4, 0xf);
+  stub_func_0x0187157c(iVar2, ("preDestoryWorld"), 0xf);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1150);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1154 + 0xfe0fd2, 0xd);
+  stub_func_0x0187157c(iVar2, ("setTerrainMod"), 0xd);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1158);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe115c + 0xfe0ff0, 0x11);
+  stub_func_0x0187157c(iVar2, ("placeBlocksAtLine"), 0x11);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1160);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1164 + 0xfe100e, 0x13);
+  stub_func_0x0187157c(iVar2, ("placeBlocksAtCircle"), 0x13);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1168);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe116c + 0xfe102c, 0x13);
+  stub_func_0x0187157c(iVar2, ("placeBlocksAtSphere"), 0x13);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1170);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1174 + 0xfe104a, 0x11);
+  stub_func_0x0187157c(iVar2, ("placeBlocksAtCube"), 0x11);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1178);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe117c + 0xfe1068, 0x13);
+  stub_func_0x0187157c(iVar2, ("replaceBlocksAtCube"), 0x13);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1180);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1184 + 0xfe1086, 0xe);
+  stub_func_0x0187157c(iVar2, ("changeRoleName"), 0xe);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1188);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1514 + 0xfe1198, 0x10);
+  stub_func_0x0187157c(iVar2, ("playChosenEffect"), 0x10);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1518);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe151c + 0xfe11b6, 0xe);
+  stub_func_0x0187157c(iVar2, ("changeGameMode"), 0xe);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1520);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1524 + 0xfe11d4, 0xb);
+  stub_func_0x0187157c(iVar2, ("getGameMode"), 0xb);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1528);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe152c + 0xfe11f2, 0xc);
+  stub_func_0x0187157c(iVar2, ("freeAutoSave"), 0xc);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1530);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1534 + 0xfe1210, 0xe);
+  stub_func_0x0187157c(iVar2, ("setRTInputMode"), 0xe);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1538);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe153c + 0xfe122e, 0x12);
+  stub_func_0x0187157c(iVar2, ("generate3DPrintSTL"), 0x12);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1540);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1544 + 0xfe124c, 0xf);
+  stub_func_0x0187157c(iVar2, ("saveMinicodeLua"), 0xf);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1548);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe154c + 0xfe126a, 0xc);
+  stub_func_0x0187157c(iVar2, ("saveKeyWorld"), 0xc);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1550);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1554 + 0xfe1288, 7);
+  stub_func_0x0187157c(iVar2, ("setMute"), 7);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1558);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe155c + 0xfe12a6, 10);
+  stub_func_0x0187157c(iVar2, ("enterLevel"), 10);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1560);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1564 + 0xfe12c4, 0x12);
+  stub_func_0x0187157c(iVar2, ("notifyEventTrigger"), 0x12);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1568);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe156c + 0xfe12e2, 0x16);
+  stub_func_0x0187157c(iVar2, ("startLevelSetRoleAfter"), 0x16);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1570);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1574 + 0xfe1300, 0x14);
+  stub_func_0x0187157c(iVar2, ("notifyfaceYawChanged"), 0x14);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1578);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe157c + 0xfe131e, 0x1c);
+  stub_func_0x0187157c(iVar2, ("broadcastReceivedRunGameMode"), 0x1c);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1580);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1584 + 0xfe133c, 0x12);
+  stub_func_0x0187157c(iVar2, ("askMsgThreadFinish"), 0x12);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1588);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe158c + 0xfe135a, 10);
+  stub_func_0x0187157c(iVar2, ("operateVar"), 10);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1590);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1594 + 0xfe1378, 0xc);
+  stub_func_0x0187157c(iVar2, ("restoreLevel"), 0xc);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1598);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe159c + 0xfe1396, 4);
+  stub_func_0x0187157c(iVar2, ("redo"), 4);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe15a0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe15a4 + 0xfe13b4, 4);
+  stub_func_0x0187157c(iVar2, ("undo"), 4);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe15a8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe15ac + 0xfe13d2, 0xe);
+  stub_func_0x0187157c(iVar2, ("reqUploadMCode"), 0xe);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe15b0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe15b4 + 0xfe13f0, 0x11);
+  stub_func_0x0187157c(iVar2, ("cancelUploadMCode"), 0x11);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe15b8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe15bc + 0xfe140e, 0x17);
+  stub_func_0x0187157c(iVar2, ("reqUploadMCodeGringotts"), 0x17);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe15c0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe15c4 + 0xfe142c, 0x1a);
+  stub_func_0x0187157c(iVar2, ("cancelUploadMCodeGringotts"), 0x1a);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe15c8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe15cc + 0xfe144a, 0xf);
+  stub_func_0x0187157c(iVar2, ("saveLocalBackup"), 0xf);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe15d0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe15d4 + 0xfe1468, 0x11);
+  stub_func_0x0187157c(iVar2, ("getLocalMCodeList"), 0x11);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe15d8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe15dc + 0xfe1486, 0x10);
+  stub_func_0x0187157c(iVar2, ("enterLocalBackup"), 0x10);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe15e0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe15e4 + 0xfe14a4, 0x15);
+  stub_func_0x0187157c(iVar2, ("guestLocalBackupToUin"), 0x15);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe15e8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe15ec + 0xfe14c2, 0x12);
+  stub_func_0x0187157c(iVar2, ("getBackupMcodePath"), 0x12);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe15f0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe15f4 + 0xfe14e0, 0x19);
+  stub_func_0x0187157c(iVar2, ("createAutoLocalBackupCopy"), 0x19);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe15f8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe15fc + 0xfe14fe, 0x15);
+  stub_func_0x0187157c(iVar2, ("createLocalBackupCopy"), 0x15);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1600);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe198c + 0xfe1610, 0x1a);
+  stub_func_0x0187157c(iVar2, ("getAutoLocalBackupCopyList"), 0x1a);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1990);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1994 + 0xfe162e, 0x11);
+  stub_func_0x0187157c(iVar2, ("preRecomposeMCode"), 0x11);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1998);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe199c + 0xfe164c, 0x16);
+  stub_func_0x0187157c(iVar2, ("getLocalBackupCopyList"), 0x16);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe19a0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe19a4 + 0xfe166a, 0x1a);
+  stub_func_0x0187157c(iVar2, ("restoreAutoLocalBackupCopy"), 0x1a);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe19a8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe19ac + 0xfe1688, 0x16);
+  stub_func_0x0187157c(iVar2, ("restoreLocalBackupCopy"), 0x16);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe19b0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe19b4 + 0xfe16a6, 0x16);
+  stub_func_0x0187157c(iVar2, ("delAutoLocalBackupCopy"), 0x16);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe19b8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe19bc + 0xfe16c4, 0x12);
+  stub_func_0x0187157c(iVar2, ("delLocalBackupCopy"), 0x12);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe19c0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe19c4 + 0xfe16e2, 0xe);
+  stub_func_0x0187157c(iVar2, ("delLocalBackup"), 0xe);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe19c8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe19cc + 0xfe1700, 0x12);
+  stub_func_0x0187157c(iVar2, ("saveCourseHomeWork"), 0x12);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe19d0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe19d4 + 0xfe171e, 0x11);
+  stub_func_0x0187157c(iVar2, ("delCourseHomeWork"), 0x11);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe19d8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe19dc + 0xfe173c, 0x15);
+  stub_func_0x0187157c(iVar2, ("getCourseHomeWorkList"), 0x15);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe19e0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe19e4 + 0xfe175a, 0x13);
+  stub_func_0x0187157c(iVar2, ("enterCourseHomeWork"), 0x13);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe19e8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe19ec + 0xfe1778, 0x17);
+  stub_func_0x0187157c(iVar2, ("reqUploadCourseHomeWork"), 0x17);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe19f0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe19f4 + 0xfe1796, 0x1a);
+  stub_func_0x0187157c(iVar2, ("cancelUploadCourseHomeWork"), 0x1a);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe19f8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe19fc + 0xfe17b4, 0xd);
+  stub_func_0x0187157c(iVar2, ("configGetView"), 0xd);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1a00);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1a04 + 0xfe17d2, 0xd);
+  stub_func_0x0187157c(iVar2, ("configSetView"), 0xd);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1a08);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1a0c + 0xfe17f0, 0x13);
+  stub_func_0x0187157c(iVar2, ("mobileSetViewUseful"), 0x13);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1a10);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1a14 + 0xfe180e, 0x15);
+  stub_func_0x0187157c(iVar2, ("configGetViewDistance"), 0x15);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1a18);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1a1c + 0xfe182c, 0x15);
+  stub_func_0x0187157c(iVar2, ("configSetViewDistance"), 0x15);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1a20);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1a24 + 0xfe184a, 0x11);
+  stub_func_0x0187157c(iVar2, ("gotoMainMenuStage"), 0x11);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1a28);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1a2c + 0xfe1868, 0xc);
+  stub_func_0x0187157c(iVar2, ("enterWorldEx"), 0xc);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1a30);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1a34 + 0xfe1886, 0xf);
+  stub_func_0x0187157c(iVar2, ("downloadFileReq"), 0xf);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1a38);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1a3c + 0xfe18a4, 0xf);
+  stub_func_0x0187157c(iVar2, ("reqDeleteUpload"), 0xf);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1a40);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1a44 + 0xfe18c2, 0xd);
+  stub_func_0x0187157c(iVar2, ("setPlayerAttr"), 0xd);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1a48);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1a4c + 0xfe18e0, 7);
+  stub_func_0x0187157c(iVar2, ("endGame"), 7);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1a50);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1a54 + 0xfe18fe, 0xf);
+  stub_func_0x0187157c(iVar2, ("setTimerVisible"), 0xf);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1a58);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1a5c + 0xfe191c, 10);
+  stub_func_0x0187157c(iVar2, ("startTimer"), 10);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1a60);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1a64 + 0xfe193a, 0xd);
+  stub_func_0x0187157c(iVar2, ("playEffectNew"), 0xd);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1a68);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1a6c + 0xfe1958, 0x16);
+  stub_func_0x0187157c(iVar2, ("setUndoOperationSwitch"), 0x16);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1a70);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1a74 + 0xfe1976, 10);
+  stub_func_0x0187157c(iVar2, ("setGameEnv"), 10);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1a78);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1b9c + 0xfe1a88, 0xb);
+  stub_func_0x0187157c(iVar2, ("gameSetting"), 0xb);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1ba0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1ba4 + 0xfe1aa6, 10);
+  stub_func_0x0187157c(iVar2, ("setSound_B"), 10);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1ba8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1bac + 0xfe1ac4, 10);
+  stub_func_0x0187157c(iVar2, ("saveBlocks"), 10);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1bb0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1bb4 + 0xfe1ae2, 0xe);
+  stub_func_0x0187157c(iVar2, ("recoveryBlocks"), 0xe);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1bb8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1bbc + 0xfe1b00, 0x10);
+  stub_func_0x0187157c(iVar2, ("showGuildEffect1"), 0x10);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1bc0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1bc4 + 0xfe1b1e, 0xd);
+  stub_func_0x0187157c(iVar2, ("enterStarMode"), 0xd);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1bc8);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   addAction((uintptr_t)(this), iVar2);
-  stub_func_0x0187157c(iVar2, iRam00fe1bcc + 0xfe1b3c, 0x16);
+  stub_func_0x0187157c(iVar2, ("setVisible_ModelLibBtn"), 0x16);
   uVar3 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00fe1bd0);
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar1 + 0x7fffffec) = uVar3;
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar1 + 0x3e4) = uVar3;
@@ -1207,7 +1207,7 @@ void MiniCodeActionDealer::setRoleInfoForMap(int64_t v1, int n2) {
   stub_Value_reset(auStack_30);
   uVar4 = **(uint32_t **)(uintptr_t)(iVar2 + iRam00fe1e9c);
   stub_Array_json(&iStack_80, auStack_7c);
-  stub_ClientManager_Dev2GameCallAsync(uVar4, uRam00fe1ea8, iRam00fe1ea0 + 0xfe1dde, iRam00fe1ea4 + 0xfe1de0, iStack_80, 1);
+  stub_ClientManager_Dev2GameCallAsync(uVar4, uRam00fe1ea8, ("player"), ("setRoleInfoForEducationMap"), iStack_80, 1);
   if ((iStack_80 + -0xc != iVar3) && (iVar2 = stub_func_0x018858cc(iStack_80 + -4, 0xffffffff), iVar2 < 1)) {
     stub_func_0x01871148(iStack_80 + -0xc, auStack_30);
   }
@@ -1267,7 +1267,7 @@ void MiniCodeActionDealer::requestEnterWorld(int64_t v1) {
   stub_Value_reset(auStack_28);
   uVar2 = **(uint32_t **)(uintptr_t)(iVar1 + iRam00fe202c);
   stub_Array_json(&iStack_68, auStack_64);
-  stub_ClientManager_Dev2GameCallAsync(uVar2, uRam00fe2038, iRam00fe2030 + 0xfe1f8e, iRam00fe2034 + 0xfe1f90, iStack_68, 1);
+  stub_ClientManager_Dev2GameCallAsync(uVar2, uRam00fe2038, ("developermgr"), ("requestEnterWorld"), iStack_68, 1);
   if ((iStack_68 + -0xc != *(int *)(uintptr_t)(iVar1 + iRam00fe203c)) &&
      (iVar1 = stub_func_0x018858cc(iStack_68 + -4, 0xffffffff), iVar1 < 1)) {
     stub_func_0x01871148(iStack_68 + -0xc, auStack_28);
@@ -1279,7 +1279,7 @@ void MiniCodeActionDealer::requestEnterWorld(int64_t v1) {
 void MiniCodeActionDealer::getGifFullPath(uintptr_t p1) {
   uintptr_t __b_p1 = (uintptr_t)p1;
   stub_func_0x0187157c(__b_p1, iRam00fe2064 + 0xfe204e, 0);
-  stub_FileManager_gamePath2StdioPath(**(uint32_t **)(uintptr_t)(iRam00fe2068 + 0xfe205a), __b_p1, iRam00fe206c + 0xfe205e);
+  stub_FileManager_gamePath2StdioPath(**(uint32_t **)(uintptr_t)(iRam00fe2068 + 0xfe205a), __b_p1, ("data/video/minicodeRecord.gif"));
   return;
 }
 
@@ -1290,7 +1290,7 @@ void MiniCodeActionDealer::getMp4FullPath(uintptr_t p1) {
 
   stub_func_0x0187157c(__b_p1, iRam00fe20b0 + 0xfe2082, 0);
   stub_func_0x0064240c(auStack_90, 0, 0x80);
-  stub_func_0x00642448(auStack_90, iRam00fe20b4 + 0xfe2098, fld_0x24_u32());
+  stub_func_0x00642448(auStack_90, ("data/video/%s"), fld_0x24_u32());
   stub_FileManager_gamePath2StdioPath(**(uint32_t **)(uintptr_t)(iRam00fe20b8 + 0xfe20a2), __b_p1, auStack_90);
   return;
 }
@@ -1438,7 +1438,7 @@ void MiniCodeActionDealer::placeMultiBlocks(int n1, int n2, int n3, int n4, uint
   iVar3 = iRam00fe2574 + 0xfe23d8;
   iVar1 = stub_DefManager_getItemDef(**(uint32_t **)(uintptr_t)(iVar3 + iRam00fe2578), n2, 0);
   if ((((iVar1 == 0) ||
-       (iVar1 = stub_func_0x00642454(*(uint32_t *)(uintptr_t)(iVar1 + 0xd8), iRam00fe257c + 0xfe23f6), iVar1 != 0))
+       (iVar1 = stub_func_0x00642454(*(uint32_t *)(uintptr_t)(iVar1 + 0xd8), ("unavailable in this version")), iVar1 != 0))
       && ((n1 == 0 || (iVar1 = stub_MiniCodeManager_getRoleByObjId(fld_0x0_u32(), n1), iVar1 != 0)))
       ) && ((fld_0x4_u32() != 0 && (*(int *)(uintptr_t)(fld_0x4_u32() + 0x90) != 0)))) {
     *(uint8_t *)(uintptr_t)(fld_0x0_u32() + 0x3c) = 1;
@@ -1621,7 +1621,7 @@ LAB_00fe268c:
     }
   }
 LAB_00fe282e:
-  stub_func_0x0187157c(__b_p4, iRam00fe286c + 0xfe2838, 4);
+  stub_func_0x0187157c(__b_p4, ("[-1]"), 4);
   return;
 }
 
@@ -1640,7 +1640,7 @@ uint32_t * MiniCodeActionDealer::getPosFromString(uintptr_t p1) {
   uint32_t uStack_10;
   uint32_t uStack_c;
 
-  stub_func_0x006424c0(__fldd((uintptr_t)__b_p1, 0), iRam00fe28e0 + 0xfe28c4, &uStack_14, &uStack_10, &uStack_c);
+  stub_func_0x006424c0(__fldd((uintptr_t)__b_p1, 0), ("%d_%d_%d"), &uStack_14, &uStack_10, &uStack_c);
   *__sret = uStack_14;
   __sret[1] = (uint32_t)(uintptr_t)(uStack_10);
   __sret[2] = (uint32_t)(uintptr_t)(uStack_c);
@@ -1704,7 +1704,7 @@ void MiniCodeActionDealer::update(float f1) {
         iStack_20 = iVar1 + 0xc;
         uVar2 = stub_MiniCodeUtils_getInstance();
         stub_MiniCodeUtils_intToString(uVar2, &iStack_20, *(uint32_t *)(uintptr_t)(fld_0x0_u32() + 200));
-        stub_func_0x0073df70(&iStack_1c, iRam00fe2f30 + 0xfe2e64, &iStack_20);
+        stub_func_0x0073df70(&iStack_1c, ("MiniTimer:deleteTimer("), &iStack_20);
         piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_1c, iRam00fe2f34 + 0xfe2e70, 1));
         iVar5 = *piVar3;
         *piVar3 = iVar1 + 0xc;
@@ -1897,7 +1897,7 @@ void MiniCodeActionDealer::action_configGetViewDistance(uintptr_t p1, uintptr_t 
   uint32_t uStack_2c;
 
   iVar13 = iRam00fe350c + 0xfe3250;
-  uVar1 = stub_ClientManager_getGameData(**(uint32_t **)(uintptr_t)(iVar13 + iRam00fe3510), iRam00fe3514 + 0xfe325a);
+  uVar1 = stub_ClientManager_getGameData(**(uint32_t **)(uintptr_t)(iVar13 + iRam00fe3510), ("view_distance"));
   stub_func_0x018457cc(aiStack_b0);
   iVar9 = *(int *)(uintptr_t)(iVar13 + iRam00fe3518);
   aiStack_b0[0] = iVar9 + 8;
@@ -2013,7 +2013,7 @@ void MiniCodeActionDealer::action_cancelUploadCourseHomeWork(uintptr_t p1, uintp
     iStack_e8 = iVar6 + 0xc;
     stub_func_0x0185af7c(aiStack_dc + 2, uVar2);
     stub_func_0x01847778(aiStack_dc, &iStack_e8);
-    stub_func_0x0073df70(&iStack_e4, iRam00fe370c + 0xfe3596, &iStack_e8);
+    stub_func_0x0073df70(&iStack_e4, ("[1, "), &iStack_e8);
     piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_e4, iRam00fe3710 + 0xfe35a4, 1));
     iStack_e0 = *piVar3;
     *piVar3 = iVar6 + 0xc;
@@ -2087,7 +2087,7 @@ void MiniCodeActionDealer::action_cancelUploadMCode(uintptr_t p1, uintptr_t p2, 
     iStack_e8 = iVar6 + 0xc;
     stub_func_0x0185af7c(aiStack_dc + 2, uVar2);
     stub_func_0x01847778(aiStack_dc, &iStack_e8);
-    stub_func_0x0073df70(&iStack_e4, iRam00fe3918 + 0xfe3786, &iStack_e8);
+    stub_func_0x0073df70(&iStack_e4, ("[1, "), &iStack_e8);
     piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_e4, iRam00fe391c + 0xfe3794, 1));
     iStack_e0 = *piVar3;
     *piVar3 = iVar6 + 0xc;
@@ -2162,7 +2162,7 @@ void MiniCodeActionDealer::action_cancelUploadMCodeGringotts(uintptr_t p1, uintp
     iStack_e8 = iVar6 + 0xc;
     stub_func_0x0185af7c(aiStack_dc + 2, uVar2);
     stub_func_0x01847778(aiStack_dc, &iStack_e8);
-    stub_func_0x0073df70(&iStack_e4, iRam00fe3b28 + 0xfe3996, &iStack_e8);
+    stub_func_0x0073df70(&iStack_e4, ("[1, "), &iStack_e8);
     piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_e4, iRam00fe3b2c + 0xfe39a4, 1));
     iStack_e0 = *piVar3;
     *piVar3 = iVar6 + 0xc;
@@ -2245,7 +2245,7 @@ void MiniCodeActionDealer::action_getArrowsVisible(uintptr_t p1, uintptr_t p2, u
   uint32_t uStack_2c;
 
   iVar13 = iRam00fe3e1c + 0xfe3b60;
-  uVar1 = stub_ClientManager_getGameData(**(uint32_t **)(uintptr_t)(iVar13 + iRam00fe3e20), iRam00fe3e24 + 0xfe3b6a);
+  uVar1 = stub_ClientManager_getGameData(**(uint32_t **)(uintptr_t)(iVar13 + iRam00fe3e20), ("minicode_show_arrow"));
   stub_func_0x018457cc(aiStack_b0);
   iVar9 = *(int *)(uintptr_t)(iVar13 + iRam00fe3e28);
   aiStack_b0[0] = iVar9 + 8;
@@ -2377,9 +2377,9 @@ void MiniCodeActionDealer::action_reqDeleteUpload(uintptr_t p1, uintptr_t p2, ui
   iVar7 = iRam00fe4300 + 0xfe3fc6;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar4 = stub_func_0x00fe0188(__b_p1, 1), iVar4 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fe4330 + 0xfe4146, uRam00fe4334, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe4334, 2);
     stub_Array_json(aiStack_dc, __b_p1);
-    stub_Ogre_LogMessage(iRam00fe4338 + 0xfe415a, aiStack_dc[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_dc[0]);
     iVar7 = *(int *)(uintptr_t)(iVar7 + iRam00fe4318);
     if (aiStack_dc[0] + -0xc != iVar7) {
       iVar4 = stub_func_0x018858cc(aiStack_dc[0] + -4, 0xffffffff);
@@ -2388,7 +2388,7 @@ void MiniCodeActionDealer::action_reqDeleteUpload(uintptr_t p1, uintptr_t p2, ui
       }
     }
     stub_Array_json(&iStack_e8, __b_p1);
-    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, iRam00fe433c + 0xfe4184, 0x19));
+    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar4 = iRam00fe4340;
     aiStack_dc[0] = *piVar3;
     *piVar3 = iVar7 + 0xc;
@@ -2420,7 +2420,7 @@ void MiniCodeActionDealer::action_reqDeleteUpload(uintptr_t p1, uintptr_t p2, ui
   stub_func_0x0187157c(fld_0x0_u32() + 0xb0, iRam00fe4304 + 0xfe4020, 0);
   iVar4 = stub_ClientCSOWorld_reqDeleteUpload(*(uint32_t *)(uintptr_t)(**(int **)(uintptr_t)(iVar7 + iRam00fe4308) + iRam00fe430c), extraout_r1, iStack_e8, uStack_e4, 0);
   if (iVar4 == 0) {
-    stub_func_0x0187157c(__b_p2, iRam00fe4348 + 0xfe4240, 0x1a);
+    stub_func_0x0187157c(__b_p2, ("[-1, \"check wdesc failed\"]"), 0x1a);
 LAB_00fe41ec:
     aiStack_dc[2] = *(int *)(uintptr_t)(iVar7 + iRam00fe431c);
     aiStack_dc[0] = aiStack_dc[2] + 0xc;
@@ -2435,10 +2435,10 @@ LAB_00fe41ec:
   }
   else {
     if (*(int *)(uintptr_t)(*(int *)(uintptr_t)(fld_0x0_u32() + 0xb0) + -0xc) == 0) {
-      stub_func_0x0187157c(__b_p2, iRam00fe4344 + 0xfe41e8, 0x1b);
+      stub_func_0x0187157c(__b_p2, ("[-1, \"reqDelete url empty\"]"), 0x1b);
       goto LAB_00fe41ec;
     }
-    stub_func_0x0073df70(&iStack_f0, iRam00fe4310 + 0xfe405a, fld_0x0_u32() + 0xb0);
+    stub_func_0x0073df70(&iStack_f0, ("[0,\""), fld_0x0_u32() + 0xb0);
     piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_f0, iRam00fe4314 + 0xfe4064, 2));
     iStack_ec = *piVar3;
     iVar5 = *(int *)(uintptr_t)(iVar7 + iRam00fe4318);
@@ -2551,15 +2551,15 @@ void MiniCodeActionDealer::action_enterLevel(uintptr_t p1, uintptr_t p2, uintptr
   iStack_ec = iStack_100;
   uVar2 = stub_Array_size(__b_p1);
   if ((uVar2 < 2) || (iVar3 = stub_func_0x00fe0188(__b_p1, 1), iVar3 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fe4690 + 0xfe44b8, uRam00fe4694, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe4694, 2);
     stub_Array_json(&iStack_15c, __b_p1);
-    stub_Ogre_LogMessage(iRam00fe4698 + 0xfe44ca, iStack_15c);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_15c);
     if ((iStack_15c + -0xc != iVar8) &&
        (iVar9 = stub_func_0x018858cc(iStack_15c + -4, 0xffffffff), iVar9 < 1)) {
       stub_func_0x01871148(iStack_15c + -0xc, aiStack_e4);
     }
     stub_Array_json(&iStack_158, __b_p1);
-    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_158, 0, iRam00fe469c + 0xfe44ec, 0x19));
+    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_158, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar9 = iRam00fe46a0;
     aiStack_e4[0] = *piVar5;
     *piVar5 = iVar8 + 0xc;
@@ -2581,15 +2581,15 @@ void MiniCodeActionDealer::action_enterLevel(uintptr_t p1, uintptr_t p2, uintptr
     stub_func_0x01871e84(&iStack_fc, uVar4);
     uVar2 = stub_Array_size(__b_p1);
     if ((uVar2 < 3) || (iVar3 = stub_func_0x00fe0188(__b_p1, 2), iVar3 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00fe467c + 0xfe4432, uRam00fe4680, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe4680, 2);
       stub_Array_json(&iStack_154, __b_p1);
-      stub_Ogre_LogMessage(iRam00fe4684 + 0xfe4444, iStack_154);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_154);
       if ((iStack_154 + -0xc != iVar8) &&
          (iVar9 = stub_func_0x018858cc(iStack_154 + -4, 0xffffffff), iVar9 < 1)) {
         stub_func_0x01871148(iStack_154 + -0xc, aiStack_e4);
       }
       stub_Array_json(&iStack_150, __b_p1);
-      piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_150, 0, iRam00fe4688 + 0xfe4466, 0x19));
+      piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_150, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar9 = iRam00fe468c;
       aiStack_e4[0] = *piVar5;
       *piVar5 = iVar8 + 0xc;
@@ -2653,7 +2653,7 @@ void MiniCodeActionDealer::action_enterLevel(uintptr_t p1, uintptr_t p2, uintptr
           stub_MiniCodeFileManager_removeDirectory(uVar1, iStack_104);
           setRoleInfoForMap((uintptr_t)(this), extraout_r1_00);
           requestEnterWorld((uintptr_t)(this));
-          stub_func_0x0187157c(__b_p2, iRam00fe4af4 + 0xfe4820, 4);
+          stub_func_0x0187157c(__b_p2, ("[0,\""), 4);
           stub_func_0x01871e10(&iStack_134, &iStack_108);
           stub_func_0x01871b44(&iStack_134, iRam00fe4af8 + 0xfe4838, 3);
           stub_func_0x018719ac(__b_p2, &iStack_134);
@@ -2738,7 +2738,7 @@ void MiniCodeActionDealer::action_enterLevel(uintptr_t p1, uintptr_t p2, uintptr
           stub_func_0x01845910(aiStack_b0);
           return;
         }
-        stub_func_0x0073df70(&iStack_140, iRam00fe4b18 + 0xfe4a20, &iStack_144);
+        stub_func_0x0073df70(&iStack_140, ("[-1,\""), &iStack_144);
         piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_140, iRam00fe4b1c + 0xfe4a2e, 2));
         iStack_120 = *piVar6;
         *piVar6 = iVar8 + 0xc;
@@ -2775,15 +2775,15 @@ void MiniCodeActionDealer::action_enterLevel(uintptr_t p1, uintptr_t p2, uintptr
         stub_func_0x01845910(aiStack_b0);
         goto LAB_00fe4544;
       }
-      stub_Ogre_LogSetCurParam(iRam00fe46a4 + 0xfe458c, uRam00fe46a8, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe46a8, 2);
       stub_Array_json(&iStack_14c, __b_p1);
-      stub_Ogre_LogMessage(iRam00fe46ac + 0xfe459e, iStack_14c);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_14c);
       if ((iStack_14c + -0xc != iVar8) &&
          (iVar9 = stub_func_0x018858cc(iStack_14c + -4, 0xffffffff), iVar9 < 1)) {
         stub_func_0x01871148(iStack_14c + -0xc, aiStack_e4);
       }
       stub_Array_json(&iStack_144, __b_p1);
-      piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_144, 0, iRam00fe46b0 + 0xfe45c2, 0x19));
+      piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_144, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar9 = iRam00fe46b4;
       aiStack_e4[0] = *piVar5;
       *piVar5 = iVar8 + 0xc;
@@ -2870,15 +2870,15 @@ void MiniCodeActionDealer::action_enterLocalBackup(uintptr_t p1, uintptr_t p2, u
   iStack_ec = iStack_100;
   uVar2 = stub_Array_size(__b_p1);
   if ((uVar2 < 2) || (iVar3 = stub_func_0x00fe0188(__b_p1, 1), iVar3 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fe50b4 + 0xfe4ec0, uRam00fe50b8, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe50b8, 2);
     stub_Array_json(&iStack_154, __b_p1);
-    stub_Ogre_LogMessage(iRam00fe50bc + 0xfe4ed2, iStack_154);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_154);
     if ((iStack_154 + -0xc != iVar7) &&
        (iVar8 = stub_func_0x018858cc(iStack_154 + -4, 0xffffffff), iVar8 < 1)) {
       stub_func_0x01871148(iStack_154 + -0xc, aiStack_e4);
     }
     stub_Array_json(&iStack_150, __b_p1);
-    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_150, 0, iRam00fe50c0 + 0xfe4ef4, 0x19));
+    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_150, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar8 = iRam00fe50c4;
     aiStack_e4[0] = *piVar5;
     *piVar5 = iVar7 + 0xc;
@@ -2904,15 +2904,15 @@ void MiniCodeActionDealer::action_enterLocalBackup(uintptr_t p1, uintptr_t p2, u
       stub_func_0x01871e10(&iStack_144, uVar4);
       uVar2 = stub_Array_size(__b_p1);
       if ((uVar2 < 4) || (iVar3 = stub_func_0x00fe0188(__b_p1, 3), iVar3 == 0)) {
-        stub_Ogre_LogSetCurParam(iRam00fe50c8 + 0xfe4f98, uRam00fe50cc, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe50cc, 2);
         stub_Array_json(&iStack_140, __b_p1);
-        stub_Ogre_LogMessage(iRam00fe50d0 + 0xfe4faa, iStack_140);
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_140);
         if ((iStack_140 + -0xc != iVar7) &&
            (iVar8 = stub_func_0x018858cc(iStack_140 + -4, 0xffffffff), iVar8 < 1)) {
           stub_func_0x01871148(iStack_140 + -0xc, aiStack_e4);
         }
         stub_Array_json(&iStack_13c, __b_p1);
-        piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_13c, 0, iRam00fe50d4 + 0xfe4fcc, 0x19));
+        piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_13c, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar8 = iRam00fe50d8;
         aiStack_e4[0] = *piVar5;
         *piVar5 = iVar7 + 0xc;
@@ -2950,7 +2950,7 @@ void MiniCodeActionDealer::action_enterLocalBackup(uintptr_t p1, uintptr_t p2, u
         iStack_104 = iStack_138;
         iVar3 = stub_MCodeStorage_unarchiveMCode(uVar1, &iStack_100, &iStack_114, &iStack_138);
         if (iVar3 < 0) {
-          stub_func_0x0073df70(&iStack_134, iRam00fe54d4 + 0xfe5406, &iStack_138);
+          stub_func_0x0073df70(&iStack_134, ("[-1,\""), &iStack_138);
           piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_134, iRam00fe54d8 + 0xfe5414, 2));
           aiStack_e4[0] = *piVar5;
           *piVar5 = iVar7 + 0xc;
@@ -2989,7 +2989,7 @@ void MiniCodeActionDealer::action_enterLocalBackup(uintptr_t p1, uintptr_t p2, u
         stub_MiniCodeFileManager_removeDirectory(uVar4, iStack_104);
         setRoleInfoForMap((uintptr_t)(this), extraout_r1);
         requestEnterWorld((uintptr_t)(this));
-        stub_func_0x0187157c(__b_p2, iRam00fe54b0 + 0xfe522e, 4);
+        stub_func_0x0187157c(__b_p2, ("[0,\""), 4);
         stub_func_0x018719ac(__b_p2, &iStack_108);
         stub_func_0x01871b44(__b_p2, iRam00fe54b4 + 0xfe5242, 3);
         stub_func_0x018719ac(__b_p2, &iStack_10c);
@@ -2997,7 +2997,7 @@ void MiniCodeActionDealer::action_enterLocalBackup(uintptr_t p1, uintptr_t p2, u
         *(uint32_t *)(uintptr_t)(fld_0x0_u32() + 0x30) = 0;
         uVar4 = stub_MiniCodeUtils_getInstance();
         stub_MiniCodeUtils_getJsCurTime(&iStack_128, uVar4);
-        stub_func_0x018722e4(&iStack_124, iRam00fe54bc + 0xfe5280, &iStack_134);
+        stub_func_0x018722e4(&iStack_124, ("updateTime"), &iStack_134);
         stub_MCodeStorage_setLocalMCodeJmi(uVar1, &iStack_fc, &iStack_144, &iStack_124, &iStack_128);
         if ((iStack_124 + -0xc != iVar7) &&
            (iVar3 = stub_func_0x018858cc(iStack_124 + -4, 0xffffffff), iVar3 < 1)) {
@@ -3066,15 +3066,15 @@ void MiniCodeActionDealer::action_enterLocalBackup(uintptr_t p1, uintptr_t p2, u
       }
       goto joined_r0x00fe4f48;
     }
-    stub_Ogre_LogSetCurParam(iRam00fe50a0 + 0xfe4e3a, uRam00fe50a4, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe50a4, 2);
     stub_Array_json(&iStack_14c, __b_p1);
-    stub_Ogre_LogMessage(iRam00fe50a8 + 0xfe4e4c, iStack_14c);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_14c);
     if ((iStack_14c + -0xc != iVar7) &&
        (iVar8 = stub_func_0x018858cc(iStack_14c + -4, 0xffffffff), iVar8 < 1)) {
       stub_func_0x01871148(iStack_14c + -0xc, aiStack_e4);
     }
     stub_Array_json(&iStack_148, __b_p1);
-    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_148, 0, iRam00fe50ac + 0xfe4e6e, 0x19));
+    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_148, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar8 = iRam00fe50b0;
     aiStack_e4[0] = *piVar5;
     *piVar5 = iVar7 + 0xc;
@@ -3122,9 +3122,9 @@ void MiniCodeActionDealer::action_guestLocalBackupToUin(uintptr_t p1, uintptr_t 
   iVar6 = iRam00fe58fc + 0xfe5738;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe0188(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fe590c + 0xfe57ae, 0x6f0, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), 0x6f0, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00fe5910 + 0xfe57c2, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00fe5908);
     if (iStack_24 + -0xc != iVar6) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -3133,7 +3133,7 @@ void MiniCodeActionDealer::action_guestLocalBackupToUin(uintptr_t p1, uintptr_t 
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fe5914 + 0xfe57ec, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00fe5918;
     iStack_24 = *piVar4;
     *piVar4 = iVar6 + 0xc;
@@ -3197,9 +3197,9 @@ void MiniCodeActionDealer::action_getBackupMcodePath(uintptr_t p1, uintptr_t p2,
   }
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar4 = stub_func_0x00fe0188(__b_p1, 1), iVar4 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fe5c94 + 0xfe5a42, uRam00fe5c98, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe5c98, 2);
     stub_Array_json(aiStack_2c, __b_p1);
-    stub_Ogre_LogMessage(iRam00fe5c9c + 0xfe5a56, aiStack_2c[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_2c[0]);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00fe5c7c);
     if (aiStack_2c[0] + -0xc != iVar6) {
       iVar4 = stub_func_0x018858cc(aiStack_2c[0] + -4, 0xffffffff);
@@ -3208,7 +3208,7 @@ void MiniCodeActionDealer::action_getBackupMcodePath(uintptr_t p1, uintptr_t p2,
       }
     }
     stub_Array_json(&iStack_30, __b_p1);
-    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, iRam00fe5ca0 + 0xfe5a82, 0x19));
+    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar4 = iRam00fe5ca4;
     aiStack_2c[0] = *piVar3;
     *piVar3 = iVar6 + 0xc;
@@ -3236,16 +3236,16 @@ void MiniCodeActionDealer::action_getBackupMcodePath(uintptr_t p1, uintptr_t p2,
   stub_func_0x01871e10(&iStack_40, uVar2);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 3) || (iVar4 = stub_func_0x00fe0188(__b_p1, 2), iVar4 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fe5c80 + 0xfe5984, uRam00fe5c84, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe5c84, 2);
     stub_Array_json(aiStack_2c, __b_p1);
-    stub_Ogre_LogMessage(iRam00fe5c88 + 0xfe59a0, aiStack_2c[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_2c[0]);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00fe5c7c);
     if ((aiStack_2c[0] + -0xc != iVar6) &&
        (iVar4 = stub_func_0x018858cc(aiStack_2c[0] + -4, 0xffffffff), iVar4 < 1)) {
       stub_func_0x01871148(aiStack_2c[0] + -0xc, &iStack_30);
     }
     stub_Array_json(&iStack_3c, __b_p1);
-    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_3c, 0, iRam00fe5c8c + 0xfe59ca, 0x19));
+    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_3c, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar4 = iRam00fe5c90;
     aiStack_2c[0] = *piVar3;
     *piVar3 = iVar6 + 0xc;
@@ -3271,7 +3271,7 @@ void MiniCodeActionDealer::action_getBackupMcodePath(uintptr_t p1, uintptr_t p2,
     stub_func_0x01871e10(&iStack_38, uVar2);
     uVar2 = stub_MCodeStorage_GetInstance();
     stub_MCodeStorage_getBackupMcodePath(&iStack_34, uVar2, &iStack_40, &iStack_38);
-    stub_func_0x0073df70(&iStack_30, iRam00fe5ca8 + 0xfe5b36, &iStack_34);
+    stub_func_0x0073df70(&iStack_30, ("[0,\""), &iStack_34);
     piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_30, iRam00fe5cac + 0xfe5b44, 2));
     aiStack_2c[0] = *piVar3;
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00fe5c7c);
@@ -3342,9 +3342,9 @@ void MiniCodeActionDealer::action_operateVar(uintptr_t p1, uintptr_t p2, uintptr
   iVar6 = iRam00fe6090 + 0xfe5dc2;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar4 = stub_func_0x00fe0188(__b_p1, 1), iVar4 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fe60ac + 0xfe5ece, uRam00fe60b0, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe60b0, 2);
     stub_Array_json(aiStack_2c, __b_p1);
-    stub_Ogre_LogMessage(iRam00fe60b4 + 0xfe5ee2, aiStack_2c[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_2c[0]);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00fe6094);
     if (aiStack_2c[0] + -0xc != iVar6) {
       iVar4 = stub_func_0x018858cc(aiStack_2c[0] + -4, 0xffffffff);
@@ -3353,7 +3353,7 @@ void MiniCodeActionDealer::action_operateVar(uintptr_t p1, uintptr_t p2, uintptr
       }
     }
     stub_Array_json(&iStack_30, __b_p1);
-    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, iRam00fe60b8 + 0xfe5f0c, 0x19));
+    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar4 = iRam00fe60bc;
     aiStack_2c[0] = *piVar3;
     *piVar3 = iVar6 + 0xc;
@@ -3381,16 +3381,16 @@ void MiniCodeActionDealer::action_operateVar(uintptr_t p1, uintptr_t p2, uintptr
   stub_func_0x01871e10(&iStack_6c, uVar2);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 3) || (iVar4 = stub_func_0x00fe0188(__b_p1, 2), iVar4 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fe6098 + 0xfe5e0a, uRam00fe609c, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe609c, 2);
     stub_Array_json(&iStack_68, __b_p1);
-    stub_Ogre_LogMessage(iRam00fe60a0 + 0xfe5e24, iStack_68);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_68);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00fe6094);
     if ((iStack_68 + -0xc != iVar6) &&
        (iVar4 = stub_func_0x018858cc(iStack_68 + -4, 0xffffffff), iVar4 < 1)) {
       stub_func_0x01871148(iStack_68 + -0xc, aiStack_2c);
     }
     stub_Array_json(&iStack_64, __b_p1);
-    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_64, 0, iRam00fe60a4 + 0xfe5e4a, 0x19));
+    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_64, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar4 = iRam00fe60a8;
     aiStack_2c[0] = *piVar3;
     *piVar3 = iVar6 + 0xc;
@@ -3416,16 +3416,16 @@ void MiniCodeActionDealer::action_operateVar(uintptr_t p1, uintptr_t p2, uintptr
     stub_func_0x01871e10(&iStack_60, uVar2);
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 4) || (iVar4 = stub_func_0x00fe0188(__b_p1, 3), iVar4 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00fe60c0 + 0xfe5fb6, uRam00fe60c4, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe60c4, 2);
       stub_Array_json(&iStack_5c, __b_p1);
-      stub_Ogre_LogMessage(iRam00fe60c8 + 0xfe5fd0, iStack_5c);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_5c);
       iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00fe6094);
       if ((iStack_5c + -0xc != iVar6) &&
          (iVar4 = stub_func_0x018858cc(iStack_5c + -4, 0xffffffff), iVar4 < 1)) {
         stub_func_0x01871148(iStack_5c + -0xc, aiStack_2c);
       }
       stub_Array_json(&iStack_58, __b_p1);
-      piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_58, 0, iRam00fe60cc + 0xfe5ff6, 0x19));
+      piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_58, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar4 = iRam00fe60d0;
       aiStack_2c[0] = *piVar3;
       *piVar3 = iVar6 + 0xc;
@@ -3451,16 +3451,16 @@ void MiniCodeActionDealer::action_operateVar(uintptr_t p1, uintptr_t p2, uintptr
       stub_func_0x01871e10(&iStack_54, uVar2);
       uVar1 = stub_Array_size(__b_p1);
       if ((uVar1 < 5) || (iVar4 = stub_func_0x00fe0188(__b_p1, 4), iVar4 == 0)) {
-        stub_Ogre_LogSetCurParam(iRam00fe640c + 0xfe611c, uRam00fe6410, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe6410, 2);
         stub_Array_json(aiStack_2c, __b_p1);
-        stub_Ogre_LogMessage(iRam00fe6414 + 0xfe6138, aiStack_2c[0]);
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_2c[0]);
         iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00fe6408);
         if ((aiStack_2c[0] + -0xc != iVar6) &&
            (iVar4 = stub_func_0x018858cc(aiStack_2c[0] + -4, 0xffffffff), iVar4 < 1)) {
           stub_func_0x01871148(aiStack_2c[0] + -0xc, &iStack_30);
         }
         stub_Array_json(&iStack_50, __b_p1);
-        piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_50, 0, iRam00fe6418 + 0xfe6162, 0x19));
+        piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_50, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar4 = iRam00fe641c;
         aiStack_2c[0] = *piVar3;
         *piVar3 = iVar6 + 0xc;
@@ -3564,7 +3564,7 @@ void MiniCodeActionDealer::action_operateVar(uintptr_t p1, uintptr_t p2, uintptr
            (iVar4 = stub_func_0x018858cc(iStack_30 + -4, 0xffffffff), iVar4 < 1)) {
           stub_func_0x01871148(iStack_30 + -0xc, aiStack_2c);
         }
-        stub_func_0x01871b44(&iStack_44, iRam00fe6444 + 0xfe6392, 6);
+        stub_func_0x01871b44(&iStack_44, ("); end"), 6);
         iStack_34 = 0;
         iStack_30 = iVar6 + 0xc;
         aiStack_2c[0] = iStack_30;
@@ -3645,9 +3645,9 @@ void MiniCodeActionDealer::action_askMsgThreadFinish(uintptr_t p1, uintptr_t p2,
   iVar7 = iRam00fe6bd0 + 0xfe6904;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe0188(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fe6be4 + 0xfe69d6, uRam00fe6be8, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe6be8, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00fe6bec + 0xfe69ea, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar7 = *(int *)(uintptr_t)(iVar7 + iRam00fe6bdc);
     if (iStack_24 + -0xc != iVar7) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -3656,7 +3656,7 @@ void MiniCodeActionDealer::action_askMsgThreadFinish(uintptr_t p1, uintptr_t p2,
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fe6bf0 + 0xfe6a14, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00fe6bf4;
     iStack_24 = *piVar4;
     *piVar4 = iVar7 + 0xc;
@@ -3682,7 +3682,7 @@ void MiniCodeActionDealer::action_askMsgThreadFinish(uintptr_t p1, uintptr_t p2,
   else {
     uVar3 = stub_func_0x009f34f0(__b_p1, 1);
     stub_func_0x01871e10(&iStack_30, uVar3);
-    stub_func_0x0073df70(&iStack_24, iRam00fe6bd4 + 0xfe6938, &iStack_30);
+    stub_func_0x0073df70(&iStack_24, ("return _G._tMiniCodeContentFromScratchJs_ and _G._tMiniCodeContentFromScratchJs_.tMiniCode.checkMessageThreadAllFinish(\""), &iStack_30);
     piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_24, iRam00fe6bd8 + 0xfe6944, 3));
     iVar7 = *(int *)(uintptr_t)(iVar7 + iRam00fe6bdc);
     iVar2 = *piVar4;
@@ -3694,11 +3694,11 @@ void MiniCodeActionDealer::action_askMsgThreadFinish(uintptr_t p1, uintptr_t p2,
     iStack_2c = 0;
     iStack_28 = iVar7 + 0xc;
     iStack_24 = iStack_28;
-    stub_func_0x0187157c(__b_p2, iRam00fe6be0 + 0xfe6974, 6);
+    stub_func_0x0187157c(__b_p2, ("[0, 0]"), 6);
     uVar3 = stub_ScriptVM_developer();
     stub_ScriptVM_callStringForMiniCode_Task(uVar3, iVar2, &iStack_2c, &iStack_28, &iStack_24);
     if (iStack_2c == 1) {
-      stub_func_0x0187157c(__b_p2, iRam00fe6bf8 + 0xfe6a84, 6);
+      stub_func_0x0187157c(__b_p2, ("[0, 1]"), 6);
     }
     iVar6 = iStack_24 + -0xc;
     if ((iVar6 != iVar7) && (iVar5 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff), iVar5 < 1)) {
@@ -3743,9 +3743,9 @@ void MiniCodeActionDealer::action_broadcastReceivedRunGameMode(uintptr_t p1, uin
   iVar6 = iRam00fe6e54 + 0xfe6c10;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe0188(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fe6e68 + 0xfe6cb2, uRam00fe6e6c, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe6e6c, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00fe6e70 + 0xfe6cc6, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00fe6e60);
     if (iStack_24 + -0xc != iVar6) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -3754,7 +3754,7 @@ void MiniCodeActionDealer::action_broadcastReceivedRunGameMode(uintptr_t p1, uin
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fe6e74 + 0xfe6cf0, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00fe6e78;
     iStack_24 = *piVar4;
     *piVar4 = iVar6 + 0xc;
@@ -3835,7 +3835,7 @@ void MiniCodeActionDealer::action_jsNotifyEventTrigger(uintptr_t p1, uintptr_t p
   uVar1 = stub_func_0x009f34f0(__b_p1, 1);
   stub_func_0x01871e10(&iStack_100, uVar1);
   iVar7 = iRam00fe71cc + 0xfe6eb0;
-  stub_func_0x0073df70(&iStack_e8, iRam00fe71c8 + 0xfe6eac, &iStack_100);
+  stub_func_0x0073df70(&iStack_e8, ("return _G._tMiniCodeContentFromScratchJs_ and _G._tMiniCodeContentFromScratchJs_.jsNotifyEventTrigger('"), &iStack_100);
   piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_e8, iRam00fe71d0 + 0xfe6eba, 3));
   iVar5 = *piVar2;
   iVar6 = *(int *)(uintptr_t)(iVar7 + iRam00fe71d4);
@@ -3945,9 +3945,9 @@ void MiniCodeActionDealer::action_saveMinicodeLua(uintptr_t p1, uintptr_t p2, ui
   iVar7 = iRam00fe74f8 + 0xfe7210;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe0188(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fe7514 + 0xfe7316, uRam00fe7518, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe7518, 2);
     stub_Array_json(aiStack_e4, __b_p1);
-    stub_Ogre_LogMessage(iRam00fe751c + 0xfe732a, aiStack_e4[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_e4[0]);
     iVar7 = *(int *)(uintptr_t)(iVar7 + iRam00fe74fc);
     if (aiStack_e4[0] + -0xc != iVar7) {
       iVar2 = stub_func_0x018858cc(aiStack_e4[0] + -4, 0xffffffff);
@@ -3956,7 +3956,7 @@ void MiniCodeActionDealer::action_saveMinicodeLua(uintptr_t p1, uintptr_t p2, ui
       }
     }
     stub_Array_json(&iStack_f0, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_f0, 0, iRam00fe7520 + 0xfe7354, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_f0, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00fe7524;
     aiStack_e4[0] = *piVar4;
     *piVar4 = iVar7 + 0xc;
@@ -3984,16 +3984,16 @@ void MiniCodeActionDealer::action_saveMinicodeLua(uintptr_t p1, uintptr_t p2, ui
   stub_func_0x01871e10(&iStack_118, uVar3);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 3) || (iVar2 = stub_func_0x00fe0188(__b_p1, 2), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fe7500 + 0xfe7252, uRam00fe7504, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe7504, 2);
     stub_Array_json(&iStack_114, __b_p1);
-    stub_Ogre_LogMessage(iRam00fe7508 + 0xfe726c, iStack_114);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_114);
     iVar6 = *(int *)(uintptr_t)(iVar7 + iRam00fe74fc);
     if ((iStack_114 + -0xc != iVar6) &&
        (iVar7 = stub_func_0x018858cc(iStack_114 + -4, 0xffffffff), iVar7 < 1)) {
       stub_func_0x01871148(iStack_114 + -0xc, aiStack_e4);
     }
     stub_Array_json(&iStack_104, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_104, 0, iRam00fe750c + 0xfe7292, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_104, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar7 = iRam00fe7510;
     aiStack_e4[0] = *piVar4;
     *piVar4 = iVar6 + 0xc;
@@ -4021,16 +4021,16 @@ void MiniCodeActionDealer::action_saveMinicodeLua(uintptr_t p1, uintptr_t p2, ui
     stub_MiniCodeUtils_encrypt(&iStack_10c, uVar3, &iStack_110, 0, 0);
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 4) || (iVar2 = stub_func_0x00fe0188(__b_p1, 3), iVar2 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00fe7528 + 0xfe740e, uRam00fe752c, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe752c, 2);
       stub_Array_json(&iStack_100, __b_p1);
-      stub_Ogre_LogMessage(iRam00fe7530 + 0xfe7428, iStack_100);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_100);
       iVar6 = *(int *)(uintptr_t)(iVar7 + iRam00fe74fc);
       iVar7 = iStack_100 + -0xc;
       if ((iVar7 != iVar6) && (iVar2 = stub_func_0x018858cc(iStack_100 + -4, 0xffffffff), iVar2 < 1)) {
         stub_func_0x01871148(iVar7, aiStack_e4);
       }
       stub_Array_json(&iStack_fc, __b_p1);
-      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_fc, 0, iRam00fe7534 + 0xfe7450, 0x19));
+      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_fc, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar7 = iRam00fe7538;
       aiStack_e4[0] = *piVar4;
       *piVar4 = iVar6 + 0xc;
@@ -4054,12 +4054,12 @@ void MiniCodeActionDealer::action_saveMinicodeLua(uintptr_t p1, uintptr_t p2, ui
     else {
       uVar3 = stub_func_0x009f34f0(__b_p1, 3);
       stub_func_0x01871e10(&iStack_108, uVar3);
-      stub_func_0x01871b44(&iStack_108, iRam00fe78c0 + 0xfe7572, 4);
+      stub_func_0x01871b44(&iStack_108, (".lua"), 4);
       stub_func_0x0185d3c8(aiStack_e4, 0x18);
       stub_func_0x0185a8a0(aiStack_e4 + 2, iStack_118, *(uint32_t *)(uintptr_t)(iStack_118 + -0xc));
       stub_func_0x018471ec(aiStack_e4, &iStack_f0);
       stub_ClientAccountMgr_getOneMapPath(&iStack_f8, **(uint32_t **)(uintptr_t)(iVar7 + iRam00fe78c4), iStack_f0, uStack_ec, 0);
-      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_f8, iRam00fe78c8 + 0xfe75ba, 9));
+      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_f8, ("/minicode"), 9));
       iStack_104 = *piVar4;
       iVar6 = *(int *)(uintptr_t)(iVar7 + iRam00fe78bc);
       *piVar4 = iVar6 + 0xc;
@@ -4080,14 +4080,14 @@ void MiniCodeActionDealer::action_saveMinicodeLua(uintptr_t p1, uintptr_t p2, ui
       }
       uVar3 = stub_MiniCodeFileManager_getInstance();
       stub_MiniCodeFileManager_writeToFile(uVar3, iStack_100, iStack_10c, *(uint32_t *)(uintptr_t)(iStack_10c + -0xc));
-      iVar2 = stub_ClientManager_getGameData(**(uint32_t **)(uintptr_t)(iVar7 + iRam00fe78d0), iRam00fe78d4 + 0xfe763c);
+      iVar2 = stub_ClientManager_getGameData(**(uint32_t **)(uintptr_t)(iVar7 + iRam00fe78d0), ("game_env"));
       if (iVar2 == 1) {
         stub_func_0x01871e10(&iStack_fc, &iStack_100);
         stub_func_0x01871b44(&iStack_fc, iRam00fe78f0 + 0xfe7752, 1);
         uVar3 = stub_MiniCodeFileManager_getInstance();
         stub_MiniCodeFileManager_writeToFile(uVar3, iStack_fc, iStack_110, *(uint32_t *)(uintptr_t)(iStack_110 + -0xc));
         stub_func_0x01871e10(&iStack_f8, fld_0x0_u32() + 0xac);
-        stub_func_0x01871b44(&iStack_f8, iRam00fe78f4 + 0xfe777c, 0x12);
+        stub_func_0x01871b44(&iStack_f8, ("/event_start_d.lua"), 0x12);
         stub_MiniCodeManager_getWorldLua(&iStack_f4, fld_0x0_u32(), iStack_f0, uStack_ec);
         uVar3 = stub_MiniCodeFileManager_getInstance();
         stub_MiniCodeFileManager_writeToFile(uVar3, iStack_f8, iStack_f4, *(uint32_t *)(uintptr_t)(iStack_f4 + -0xc));
@@ -4189,9 +4189,9 @@ uintptr_t MiniCodeActionDealer::action_setMapName(uintptr_t p1, uintptr_t p2, ui
   iVar6 = iRam00fe7d70 + 0xfe7b6c;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe0188(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fe7d84 + 0xfe7c06, uRam00fe7d88, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe7d88, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00fe7d8c + 0xfe7c1a, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00fe7d80);
     if (iStack_24 + -0xc != iVar6) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -4200,7 +4200,7 @@ uintptr_t MiniCodeActionDealer::action_setMapName(uintptr_t p1, uintptr_t p2, ui
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fe7d90 + 0xfe7c44, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00fe7d94;
     iStack_24 = *piVar4;
     *piVar4 = iVar6 + 0xc;
@@ -4228,12 +4228,12 @@ uintptr_t MiniCodeActionDealer::action_setMapName(uintptr_t p1, uintptr_t p2, ui
     lVar7 = stub_ClientAccountMgr_getCurWorldId(**(uint32_t **)(uintptr_t)(iVar6 + iRam00fe7d74));
     uVar3 = (uint32_t)((uint64_t)lVar7 >> 0x20);
     if (lVar7 < 1) {
-      stub_func_0x0187157c(__b_p2, iRam00fe7d98 + 0xfe7cb2, 4);
+      stub_func_0x0187157c(__b_p2, ("[-1]"), 4);
     }
     else {
       iVar2 = stub_ClientCSMgr_findWorldDesc(**(uint32_t **)(uintptr_t)(iVar6 + iRam00fe7d78), uVar3, (int)(uintptr_t)lVar7, uVar3);
       if (iVar2 == 0) {
-        stub_func_0x0187157c(__b_p2, iRam00fe7d9c + 0xfe7cdc, 4);
+        stub_func_0x0187157c(__b_p2, ("[-1]"), 4);
       }
       else {
         stub_func_0x00642424(iVar2 + 8, iStack_24, 0x20);
@@ -4270,9 +4270,9 @@ uintptr_t MiniCodeActionDealer::action_setMapMemo(uintptr_t p1, uintptr_t p2, ui
   iVar6 = iRam00fe7fbc + 0xfe7db4;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe0188(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fe7fd4 + 0xfe7e52, uRam00fe7fd8, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe7fd8, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00fe7fdc + 0xfe7e66, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00fe7fd0);
     if (iStack_24 + -0xc != iVar6) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -4281,7 +4281,7 @@ uintptr_t MiniCodeActionDealer::action_setMapMemo(uintptr_t p1, uintptr_t p2, ui
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fe7fe0 + 0xfe7e90, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00fe7fe4;
     iStack_24 = *piVar4;
     *piVar4 = iVar6 + 0xc;
@@ -4309,12 +4309,12 @@ uintptr_t MiniCodeActionDealer::action_setMapMemo(uintptr_t p1, uintptr_t p2, ui
     lVar7 = stub_ClientAccountMgr_getCurWorldId(**(uint32_t **)(uintptr_t)(iVar6 + iRam00fe7fc0));
     uVar3 = (uint32_t)((uint64_t)lVar7 >> 0x20);
     if (lVar7 < 1) {
-      stub_func_0x0187157c(__b_p2, iRam00fe7fe8 + 0xfe7efe, 4);
+      stub_func_0x0187157c(__b_p2, ("[-1]"), 4);
     }
     else {
       iVar2 = stub_ClientCSMgr_findWorldDesc(**(uint32_t **)(uintptr_t)(iVar6 + iRam00fe7fc4), uVar3, (int)(uintptr_t)lVar7, uVar3);
       if (iVar2 == 0) {
-        stub_func_0x0187157c(__b_p2, iRam00fe7fec + 0xfe7f28, 4);
+        stub_func_0x0187157c(__b_p2, ("[-1]"), 4);
       }
       else {
         stub_func_0x00642424(iVar2 + 0x1e8, iStack_24, 0x100);
@@ -4351,9 +4351,9 @@ void MiniCodeActionDealer::action_loadLuaString(uintptr_t p1, uintptr_t p2, uint
   iVar6 = iRam00fe8248 + 0xfe8004;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe0188(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fe8264 + 0xfe80b2, uRam00fe8268, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe8268, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00fe826c + 0xfe80c6, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00fe8258);
     if (iStack_24 + -0xc != iVar6) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -4362,7 +4362,7 @@ void MiniCodeActionDealer::action_loadLuaString(uintptr_t p1, uintptr_t p2, uint
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fe8270 + 0xfe80ee, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00fe8274;
     iStack_24 = *piVar4;
     *piVar4 = iVar6 + 0xc;
@@ -4388,8 +4388,8 @@ void MiniCodeActionDealer::action_loadLuaString(uintptr_t p1, uintptr_t p2, uint
   else {
     uVar3 = stub_func_0x009f34f0(__b_p1, 1);
     stub_func_0x01871e10(&iStack_30, uVar3);
-    stub_Ogre_LogSetCurParam(iRam00fe824c + 0xfe8036, uRam00fe8250, 2);
-    stub_Ogre_LogMessage(iRam00fe8254 + 0xfe8040, iStack_30);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe8250, 2);
+    stub_Ogre_LogMessage(("MiniCodeManager::action_loadLuaString %s"), iStack_30);
     iStack_2c = 0;
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00fe8258);
     iStack_28 = iVar6 + 0xc;
@@ -4437,9 +4437,9 @@ void MiniCodeActionDealer::action_setPlayerInitInfo(uintptr_t p1, uintptr_t p2, 
   iVar6 = iRam00fe8440 + 0xfe828e;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe0188(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fe844c + 0xfe82f2, uRam00fe8450, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe8450, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00fe8454 + 0xfe8306, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00fe8448);
     if (iStack_24 + -0xc != iVar6) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -4448,7 +4448,7 @@ void MiniCodeActionDealer::action_setPlayerInitInfo(uintptr_t p1, uintptr_t p2, 
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fe8458 + 0xfe8330, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00fe845c;
     iStack_24 = *piVar4;
     *piVar4 = iVar6 + 0xc;
@@ -4502,9 +4502,9 @@ void MiniCodeActionDealer::action_setTerrainMod(uintptr_t p1, uintptr_t p2, uint
   iVar6 = iRam00fe862c + 0xfe8476;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe0188(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fe8638 + 0xfe84dc, uRam00fe863c, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe863c, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00fe8640 + 0xfe84f0, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00fe8634);
     if (iStack_24 + -0xc != iVar6) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -4513,7 +4513,7 @@ void MiniCodeActionDealer::action_setTerrainMod(uintptr_t p1, uintptr_t p2, uint
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fe8644 + 0xfe851a, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00fe8648;
     iStack_24 = *piVar4;
     *piVar4 = iVar6 + 0xc;
@@ -4569,9 +4569,9 @@ void MiniCodeActionDealer::action_setSound_B(uintptr_t p1, uintptr_t p2, uintptr
   iVar8 = iRam00fe8810 + 0xfe8660;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fe881c + 0xfe86da, uRam00fe8820, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe8820, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00fe8824 + 0xfe86ee, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar8 = *(int *)(uintptr_t)(iVar8 + iRam00fe8828);
     if (iStack_24 + -0xc != iVar8) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -4580,7 +4580,7 @@ void MiniCodeActionDealer::action_setSound_B(uintptr_t p1, uintptr_t p2, uintptr
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fe882c + 0xfe8718, 0x19));
+    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00fe8830;
     iStack_24 = *piVar5;
     *piVar5 = iVar8 + 0xc;
@@ -4640,9 +4640,9 @@ void MiniCodeActionDealer::action_endGame(uintptr_t p1, uintptr_t p2, uintptr_t 
     if ((iVar5 != 0) && (*(int *)(uintptr_t)(iVar5 + 0x60) == 5)) {
       uVar1 = stub_Array_size(__b_p1);
       if ((uVar1 < 2) || (iVar5 = stub_func_0x00fe01b0(__b_p1, 1), iVar5 == 0)) {
-        stub_Ogre_LogSetCurParam(iRam00fe8a20 + 0xfe88d8, 0x330, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), 0x330, 2);
         stub_Array_json(&iStack_24, __b_p1);
-        stub_Ogre_LogMessage(iRam00fe8a24 + 0xfe88ec, iStack_24);
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
         iVar7 = *(int *)(uintptr_t)(iVar7 + iRam00fe8a28);
         if (iStack_24 + -0xc != iVar7) {
           iVar5 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -4651,7 +4651,7 @@ void MiniCodeActionDealer::action_endGame(uintptr_t p1, uintptr_t p2, uintptr_t 
           }
         }
         stub_Array_json(&iStack_28, __b_p1);
-        piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fe8a2c + 0xfe8916, 0x19));
+        piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar5 = iRam00fe8a30;
         iStack_24 = *piVar6;
         *piVar6 = iVar7 + 0xc;
@@ -4683,7 +4683,7 @@ void MiniCodeActionDealer::action_endGame(uintptr_t p1, uintptr_t p2, uintptr_t 
       iVar7 = __aeabi_d2iz(*puVar2, puVar2[1]);
       if (iVar7 - 1U < 2) {
         uVar3 = stub_ScriptVM_game();
-        stub_ScriptVM_callString(uVar3, iRam00fe8a1c + 0xfe88b6, 0);
+        stub_ScriptVM_callString(uVar3, ("_G.MiniCodeGuanQiaFrame = false"), 0);
         stub_ClientPlayer_setGameResults(fld_0x4_u32(), iVar7);
         stub_GameMakerManager_doGameEnd(*(uint32_t *)(uintptr_t)(*piVar6 + 0x18));
       }
@@ -4721,9 +4721,9 @@ LAB_00fe8a5e:
   else {
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00fe8d94 + 0xfe8b76, uRam00fe8d98, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe8d98, 2);
       stub_Array_json(aiStack_2c, __b_p1);
-      stub_Ogre_LogMessage(iRam00fe8d9c + 0xfe8b8a, aiStack_2c[0]);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_2c[0]);
       iVar8 = *(int *)(uintptr_t)(iVar8 + iRam00fe8d88);
       if (aiStack_2c[0] + -0xc != iVar8) {
         iVar2 = stub_func_0x018858cc(aiStack_2c[0] + -4, 0xffffffff);
@@ -4732,7 +4732,7 @@ LAB_00fe8a5e:
         }
       }
       stub_Array_json(&iStack_30, __b_p1);
-      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, iRam00fe8da0 + 0xfe8bb2, 0x19));
+      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam00fe8da4;
       aiStack_2c[0] = *piVar4;
       *piVar4 = iVar8 + 0xc;
@@ -4760,8 +4760,8 @@ LAB_00fe8a5e:
         if ((iVar2 - 1U < 2) &&
            ((iVar5 = __aeabi_d2iz(*puVar3, puVar3[1]), 0 < iVar5 || (iVar2 != 2)))) {
           if (iVar2 == 1) {
-            stub_func_0x018722e4(aiStack_2c, iRam00fe8db0 + 0xfe8cfa, &iStack_30);
-            stub_func_0x01871b44(aiStack_2c, iRam00fe8db4 + 0xfe8d0a, 0x93);
+            stub_func_0x018722e4(aiStack_2c, ("local function showMiniCodeTimer1() local result, Timerid = MiniTimer:createTimer(\"MiniCodeTimer\") if result == ErrorCode.OK then MiniCode:setTimerId(Timerid) MiniTimer:startForwardTimer(Timerid)"), &iStack_30);
+            stub_func_0x01871b44(aiStack_2c, ("local ret, uin = Player:getHostUin() if ret == ErrorCode.OK then MiniTimer:showTimerTips({uin}, Timerid, \"\", true) end end end showMiniCodeTimer1()"), 0x93);
             uVar6 = stub_ScriptVM_developer();
             stub_ScriptVM_callString(uVar6, aiStack_2c[0], 0);
             iVar5 = __fb((float)(int32_t)__w32(iVar5));
@@ -4776,9 +4776,9 @@ LAB_00fe8a5e:
             iStack_30 = iVar2 + 0xc;
             uVar6 = stub_MiniCodeUtils_getInstance();
             stub_MiniCodeUtils_intToString(uVar6, &iStack_30, iVar5);
-            stub_func_0x018722e4(aiStack_2c, iRam00fe8da8 + 0xfe8c58, &iStack_34);
+            stub_func_0x018722e4(aiStack_2c, ("local function showMiniCodeTimer2() local result, Timerid = MiniTimer:createTimer(\"MiniCodeTimer\") if result == ErrorCode.OK then MiniCode:setTimerId(Timerid) MiniTimer:startBackwardTimer(Timerid,"), &iStack_34);
             stub_func_0x018719ac(aiStack_2c, &iStack_30);
-            stub_func_0x01871b44(aiStack_2c, iRam00fe8dac + 0xfe8c6e, 0x9c);
+            stub_func_0x01871b44(aiStack_2c, (", false) local ret, uin = Player:getHostUin() if ret == ErrorCode.OK then MiniTimer:showTimerTips({uin}, Timerid, \"\", true) end end end showMiniCodeTimer2()"), 0x9c);
             uVar6 = stub_ScriptVM_developer();
             stub_ScriptVM_callString(uVar6, aiStack_2c[0], 0);
             iVar8 = __fb((float)(int32_t)__w32(iVar5));
@@ -4793,9 +4793,9 @@ LAB_00fe8a5e:
         }
         goto LAB_00fe8a5e;
       }
-      stub_Ogre_LogSetCurParam(iRam00fe8d80 + 0xfe8ac0, 0x364, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), 0x364, 2);
       stub_Array_json(aiStack_2c, __b_p1);
-      stub_Ogre_LogMessage(iRam00fe8d84 + 0xfe8ad4, aiStack_2c[0]);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_2c[0]);
       iVar8 = *(int *)(uintptr_t)(iVar8 + iRam00fe8d88);
       if (aiStack_2c[0] + -0xc != iVar8) {
         iVar2 = stub_func_0x018858cc(aiStack_2c[0] + -4, 0xffffffff);
@@ -4804,7 +4804,7 @@ LAB_00fe8a5e:
         }
       }
       stub_Array_json(&iStack_30, __b_p1);
-      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, iRam00fe8d8c + 0xfe8afc, 0x19));
+      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam00fe8d90;
       aiStack_2c[0] = *piVar4;
       *piVar4 = iVar8 + 0xc;
@@ -4877,9 +4877,9 @@ LAB_00fe8f4c:
     uVar2 = stub_Array_size(__b_p1);
     if ((uVar2 < 2) || (iVar3 = stub_func_0x00fe01b0(__b_p1, 1), iVar3 == 0)) {
       puVar15 = (decltype(puVar15))(uintptr_t)(&v13+ iVar1);
-      stub_Ogre_LogSetCurParam(iRam00fe91e4 + 0xfe8f74, uRam00fe91e8, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe91e8, 2);
       stub_Array_json(puVar15, __b_p1);
-      stub_Ogre_LogMessage(iRam00fe91ec + 0xfe8f88, *(uint32_t *)(uintptr_t)(&v13 + iVar1));
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), *(uint32_t *)(uintptr_t)(&v13 + iVar1));
       iVar12 = *(int *)(uintptr_t)(iVar11 + iRam00fe91d4);
       iVar16 = *(int *)(uintptr_t)(&v13 + iVar1) + -0xc;
       if (iVar16 == iVar12) {
@@ -4893,7 +4893,7 @@ LAB_00fe8f4c:
         }
       }
       stub_Array_json(puVar14, __b_p1);
-      piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v12 + iVar1, 0, iRam00fe91f0 + 0xfe8fb2, 0x19));
+      piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v12 + iVar1, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar16 = iRam00fe91f4;
       *(int *)(uintptr_t)(&v13 + iVar1) = (uint32_t)(uintptr_t)(*piVar5);
       *piVar5 = iVar12 + 0xc;
@@ -4920,9 +4920,9 @@ LAB_00fe8f4c:
       uVar2 = stub_Array_size(__b_p1);
       if ((uVar2 < 3) || (iVar3 = stub_func_0x00fe01b0(__b_p1, 2), iVar3 == 0)) {
         puVar15 = (decltype(puVar15))(uintptr_t)(&v13+ iVar1);
-        stub_Ogre_LogSetCurParam(iRam00fe91c8 + 0xfe8ec8, uRam00fe91cc, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe91cc, 2);
         stub_Array_json(puVar15, __b_p1);
-        stub_Ogre_LogMessage(iRam00fe91d0 + 0xfe8edc, *(uint32_t *)(uintptr_t)(&v13 + iVar1));
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), *(uint32_t *)(uintptr_t)(&v13 + iVar1));
         iVar12 = *(int *)(uintptr_t)(iVar11 + iRam00fe91d4);
         iVar16 = *(int *)(uintptr_t)(&v13 + iVar1) + -0xc;
         if (iVar16 == iVar12) {
@@ -4936,7 +4936,7 @@ LAB_00fe8f4c:
           }
         }
         stub_Array_json(puVar14, __b_p1);
-        piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v12 + iVar1, 0, iRam00fe91d8 + 0xfe8f06, 0x19));
+        piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v12 + iVar1, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar16 = iRam00fe91dc;
         *(int *)(uintptr_t)(&v13 + iVar1) = (uint32_t)(uintptr_t)(*piVar5);
         *piVar5 = iVar12 + 0xc;
@@ -4963,9 +4963,9 @@ LAB_00fe8f4c:
         uVar2 = stub_Array_size(__b_p1);
         if ((uVar2 < 4) || (iVar3 = stub_func_0x00fe01b0(__b_p1, 3), iVar3 == 0)) {
           puVar15 = (decltype(puVar15))(uintptr_t)(&v13+ iVar1);
-          stub_Ogre_LogSetCurParam(iRam00fe91f8 + 0xfe9050, uRam00fe91fc, 2);
+          stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe91fc, 2);
           stub_Array_json(puVar15, __b_p1);
-          stub_Ogre_LogMessage(iRam00fe9200 + 0xfe9064, *(uint32_t *)(uintptr_t)(&v13 + iVar1));
+          stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), *(uint32_t *)(uintptr_t)(&v13 + iVar1));
           iVar12 = *(int *)(uintptr_t)(iVar11 + iRam00fe91d4);
           iVar16 = *(int *)(uintptr_t)(&v13 + iVar1) + -0xc;
           if (iVar16 == iVar12) {
@@ -4979,7 +4979,7 @@ LAB_00fe8f4c:
             }
           }
           stub_Array_json(puVar14, __b_p1);
-          piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v12 + iVar1, 0, iRam00fe9204 + 0xfe908e, 0x19));
+          piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v12 + iVar1, 0, ("[-1001, \"json parse err\","), 0x19));
           iVar16 = iRam00fe9208;
           *(int *)(uintptr_t)(&v13 + iVar1) = (uint32_t)(uintptr_t)(*piVar5);
           *piVar5 = iVar12 + 0xc;
@@ -5012,15 +5012,15 @@ LAB_00fe8f4c:
             uVar2 = stub_Array_size(__b_p1);
             if ((uVar2 < 6) || (iVar3 = stub_func_0x00fe01b0(__b_p1, 5), iVar3 == 0)) {
               puVar15 = (decltype(puVar15))(uintptr_t)(&v13+ iVar1);
-              stub_Ogre_LogSetCurParam(iRam00fe95b4 + 0xfe926e, uRam00fe95b8, 2);
+              stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe95b8, 2);
               stub_Array_json(puVar15, __b_p1);
-              stub_Ogre_LogMessage(iRam00fe95bc + 0xfe9282, *(uint32_t *)(uintptr_t)(&v13 + iVar1));
+              stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), *(uint32_t *)(uintptr_t)(&v13 + iVar1));
               iVar12 = *(int *)(uintptr_t)(iVar11 + iRam00fe95c0);
               if (*(int *)(uintptr_t)(&v13 + iVar1) + -0xc != iVar12) {
                 stub_func_0x00fe0168(*(int *)(uintptr_t)(&v13 + iVar1) + -0xc, &v12 + iVar1);
               }
               stub_Array_json(&v12 + iVar1, __b_p1);
-              piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v12 + iVar1, 0, iRam00fe95c4 + 0xfe92a6, 0x19));
+              piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v12 + iVar1, 0, ("[-1001, \"json parse err\","), 0x19));
               iVar16 = iRam00fe95c8;
               *(int *)(uintptr_t)(&v13 + iVar1) = (uint32_t)(uintptr_t)(*piVar5);
               *piVar5 = iVar12 + 0xc;
@@ -5049,15 +5049,15 @@ LAB_00fe92e6:
             uVar2 = stub_Array_size(__b_p1);
             if ((uVar2 < 7) || (iVar3 = stub_func_0x00fe01b0(__b_p1, 6), iVar3 == 0)) {
               puVar15 = (decltype(puVar15))(uintptr_t)(&v13+ iVar1);
-              stub_Ogre_LogSetCurParam(iRam00fe95cc + 0xfe9380, uRam00fe95d0, 2);
+              stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe95d0, 2);
               stub_Array_json(puVar15, __b_p1);
-              stub_Ogre_LogMessage(iRam00fe95d4 + 0xfe9394, *(uint32_t *)(uintptr_t)(&v13 + iVar1));
+              stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), *(uint32_t *)(uintptr_t)(&v13 + iVar1));
               iVar12 = *(int *)(uintptr_t)(iVar11 + iRam00fe95c0);
               if (*(int *)(uintptr_t)(&v13 + iVar1) + -0xc != iVar12) {
                 stub_func_0x00fe0168(*(int *)(uintptr_t)(&v13 + iVar1) + -0xc, &v12 + iVar1);
               }
               stub_Array_json(&v12 + iVar1, __b_p1);
-              piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v12 + iVar1, 0, iRam00fe95d8 + 0xfe93b8, 0x19));
+              piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v12 + iVar1, 0, ("[-1001, \"json parse err\","), 0x19));
               iVar16 = iRam00fe95dc;
               *(int *)(uintptr_t)(&v13 + iVar1) = (uint32_t)(uintptr_t)(*piVar5);
               *piVar5 = iVar12 + 0xc;
@@ -5083,7 +5083,7 @@ LAB_00fe92e6:
               uVar9 = __aeabi_d2iz(*(uint32_t *)(uintptr_t)(&v5 + iVar1), *(uint32_t *)(uintptr_t)(&v6 + iVar1));
               iVar11 = stub_DefManager_getParticleDef(uVar13, uVar9);
               if (iVar11 != 0) {
-                stub_func_0x00642448(puVar15, iRam00fe95e4 + 0xfe94a6, *(uint32_t *)(uintptr_t)(iVar11 + 0x1c));
+                stub_func_0x00642448(puVar15, ("particles/%s.ent"), *(uint32_t *)(uintptr_t)(iVar11 + 0x1c));
               }
               uVar9 = __aeabi_d2iz(*(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar1 + 0x210), *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar1 + 0x214));
               uVar13 = __aeabi_d2iz(*(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar1 + 0x218), *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar1 + 0x21c));
@@ -5109,9 +5109,9 @@ LAB_00fe92e6:
             goto LAB_00fe8f4c;
           }
           puVar15 = (decltype(puVar15))(uintptr_t)(&v13+ iVar1);
-          stub_Ogre_LogSetCurParam(iRam00fe920c + 0xfe9106, uRam00fe9210, 2);
+          stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe9210, 2);
           stub_Array_json(puVar15, __b_p1);
-          stub_Ogre_LogMessage(iRam00fe9214 + 0xfe911a, *(uint32_t *)(uintptr_t)(&v13 + iVar1));
+          stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), *(uint32_t *)(uintptr_t)(&v13 + iVar1));
           iVar12 = *(int *)(uintptr_t)(iVar11 + iRam00fe91d4);
           iVar16 = *(int *)(uintptr_t)(&v13 + iVar1) + -0xc;
           if (iVar16 == iVar12) {
@@ -5125,7 +5125,7 @@ LAB_00fe92e6:
             }
           }
           stub_Array_json(puVar14, __b_p1);
-          piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v12 + iVar1, 0, iRam00fe9218 + 0xfe9144, 0x19));
+          piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v12 + iVar1, 0, ("[-1001, \"json parse err\","), 0x19));
           iVar16 = iRam00fe921c;
           *(int *)(uintptr_t)(&v13 + iVar1) = (uint32_t)(uintptr_t)(*piVar5);
           *piVar5 = iVar12 + 0xc;
@@ -5176,9 +5176,9 @@ void MiniCodeActionDealer::action_setGameEnv(uintptr_t p1, uintptr_t p2, uintptr
   iVar7 = iRam00fe97dc + 0xfe9644;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fe97ec + 0xfe96a6, uRam00fe97f0, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe97f0, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00fe97f4 + 0xfe96ba, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar7 = *(int *)(uintptr_t)(iVar7 + iRam00fe97f8);
     if (iStack_24 + -0xc != iVar7) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -5187,7 +5187,7 @@ void MiniCodeActionDealer::action_setGameEnv(uintptr_t p1, uintptr_t p2, uintptr
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fe97fc + 0xfe96e4, 0x19));
+    piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00fe9800;
     iStack_24 = *piVar6;
     *piVar6 = iVar7 + 0xc;
@@ -5214,7 +5214,7 @@ void MiniCodeActionDealer::action_setGameEnv(uintptr_t p1, uintptr_t p2, uintptr
     piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)**(int **)(uintptr_t)(iVar7 + iRam00fe97e0));
     if (piVar6 != (int *)(uintptr_t)0x0) {
       uVar4 = __aeabi_d2iz(*puVar3, puVar3[1]);
-      ((FnPtr_t)(*(void **)(uintptr_t)(*piVar6 + 0x48)))(piVar6,iRam00fe97e4 + 0xfe9684,uVar4);
+      ((FnPtr_t)(*(void **)(uintptr_t)(*piVar6 + 0x48)))(piVar6,("game_env"),uVar4);
     }
     stub_func_0x0187157c(__b_p2, iRam00fe97e8 + 0xfe968c, 3);
   }
@@ -5239,9 +5239,9 @@ void MiniCodeActionDealer::action_gameSetting(uintptr_t p1, uintptr_t p2, uintpt
   iVar5 = iRam00fe9a94 + 0xfe9818;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fe9ab0 + 0xfe98dc, uRam00fe9ab4, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe9ab4, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00fe9ab8 + 0xfe98f0, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar5 = *(int *)(uintptr_t)(iVar5 + iRam00fe9aa4);
     if (iStack_24 + -0xc != iVar5) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -5250,7 +5250,7 @@ void MiniCodeActionDealer::action_gameSetting(uintptr_t p1, uintptr_t p2, uintpt
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fe9abc + 0xfe9918, 0x19));
+    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00fe9ac0;
     iStack_24 = *piVar3;
     *piVar3 = iVar5 + 0xc;
@@ -5275,9 +5275,9 @@ void MiniCodeActionDealer::action_gameSetting(uintptr_t p1, uintptr_t p2, uintpt
       stub_func_0x0187157c(__b_p2, iRam00fe9ac4 + 0xfe9992, 3);
       return;
     }
-    stub_Ogre_LogSetCurParam(iRam00fe9a98 + 0xfe984e, uRam00fe9a9c, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe9a9c, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00fe9aa0 + 0xfe9862, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar5 = *(int *)(uintptr_t)(iVar5 + iRam00fe9aa4);
     if (iStack_24 + -0xc != iVar5) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -5286,7 +5286,7 @@ void MiniCodeActionDealer::action_gameSetting(uintptr_t p1, uintptr_t p2, uintpt
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fe9aa8 + 0xfe988c, 0x19));
+    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00fe9aac;
     iStack_24 = *piVar3;
     *piVar3 = iVar5 + 0xc;
@@ -5383,9 +5383,9 @@ void MiniCodeActionDealer::action_reqUploadCourseHomeWork(uintptr_t p1, uintptr_
   iVar14 = iRam00fe9db0 + 0xfe9ade;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe0188(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fe9dcc + 0xfe9bec, 0x508, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), 0x508, 2);
     stub_Array_json(aiStack_e4, __b_p1);
-    stub_Ogre_LogMessage(iRam00fe9dd0 + 0xfe9c00, aiStack_e4[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_e4[0]);
     piVar10 = (decltype(piVar10))(uintptr_t)(*(int **)(uintptr_t)(iVar14 + iRam00fe9db4));
     if ((int *)(uintptr_t)(aiStack_e4[0] + -0xc) != piVar10) {
       iVar14 = stub_func_0x018858cc(aiStack_e4[0] + -4, 0xffffffff);
@@ -5394,7 +5394,7 @@ void MiniCodeActionDealer::action_reqUploadCourseHomeWork(uintptr_t p1, uintptr_
       }
     }
     stub_Array_json(&piStack_104, __b_p1);
-    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&piStack_104, 0, iRam00fe9dd4 + 0xfe9c2a, 0x19));
+    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&piStack_104, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar14 = iRam00fe9dd8;
     aiStack_e4[0] = *piVar5;
     *piVar5 = (int)(uintptr_t)(piVar10 + 3);
@@ -5426,16 +5426,16 @@ void MiniCodeActionDealer::action_reqUploadCourseHomeWork(uintptr_t p1, uintptr_
   stub_func_0x01871e10(&iStack_190, uVar3);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 3) || (iVar2 = stub_func_0x00fe0188(__b_p1, 2), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fe9db8 + 0xfe9b26, uRam00fe9dbc, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe9dbc, 2);
     stub_Array_json(&iStack_18c, __b_p1);
-    stub_Ogre_LogMessage(iRam00fe9dc0 + 0xfe9b40, iStack_18c);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_18c);
     piVar10 = (decltype(piVar10))(uintptr_t)(*(int **)(uintptr_t)(iVar14 + iRam00fe9db4));
     if (((int *)(uintptr_t)(iStack_18c + -0xc) != piVar10) &&
        (iVar14 = stub_func_0x018858cc(iStack_18c + -4, 0xffffffff), iVar14 < 1)) {
       stub_func_0x01871148((int *)(uintptr_t)(iStack_18c + -0xc), aiStack_e4);
     }
     stub_Array_json(&iStack_188, __b_p1);
-    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_188, 0, iRam00fe9dc4 + 0xfe9b66, 0x19));
+    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_188, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar14 = iRam00fe9dc8;
     aiStack_e4[0] = *piVar5;
     *piVar5 = (int)(uintptr_t)(piVar10 + 3);
@@ -5463,16 +5463,16 @@ void MiniCodeActionDealer::action_reqUploadCourseHomeWork(uintptr_t p1, uintptr_
   stub_func_0x01871e10(&iStack_184, uVar3);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 4) || (iVar2 = stub_func_0x00fe0188(__b_p1, 3), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fe9ddc + 0xfe9cd6, uRam00fe9de0, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fe9de0, 2);
     stub_Array_json(&iStack_180, __b_p1);
-    stub_Ogre_LogMessage(iRam00fe9de4 + 0xfe9cf0, iStack_180);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_180);
     piVar10 = (decltype(piVar10))(uintptr_t)(*(int **)(uintptr_t)(iVar14 + iRam00fe9db4));
     if (((int *)(uintptr_t)(iStack_180 + -0xc) != piVar10) &&
        (iVar14 = stub_func_0x018858cc(iStack_180 + -4, 0xffffffff), iVar14 < 1)) {
       stub_func_0x01871148((int *)(uintptr_t)(iStack_180 + -0xc), aiStack_e4);
     }
     stub_Array_json(&iStack_17c, __b_p1);
-    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_17c, 0, iRam00fe9de8 + 0xfe9d16, 0x19));
+    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_17c, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar14 = iRam00fe9dec;
     aiStack_e4[0] = *piVar5;
     *piVar5 = (int)(uintptr_t)(piVar10 + 3);
@@ -5500,16 +5500,16 @@ void MiniCodeActionDealer::action_reqUploadCourseHomeWork(uintptr_t p1, uintptr_
     stub_func_0x01871e10(&iStack_178, uVar3);
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 5) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 4), iVar2 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00fea150 + 0xfe9e36, uRam00fea154, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fea154, 2);
       stub_Array_json(&iStack_174, __b_p1);
-      stub_Ogre_LogMessage(iRam00fea158 + 0xfe9e50, iStack_174);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_174);
       piVar10 = (decltype(piVar10))(uintptr_t)(*(int **)(uintptr_t)(iVar14 + iRam00fea14c));
       if (((int *)(uintptr_t)(iStack_174 + -0xc) != piVar10) &&
          (iVar14 = stub_func_0x018858cc(iStack_174 + -4, 0xffffffff), iVar14 < 1)) {
         stub_func_0x01871148((int *)(uintptr_t)(iStack_174 + -0xc), aiStack_e4);
       }
       stub_Array_json(&iStack_170, __b_p1);
-      piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_170, 0, iRam00fea15c + 0xfe9e76, 0x19));
+      piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_170, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar14 = iRam00fea160;
       aiStack_e4[0] = *piVar5;
       *piVar5 = (int)(uintptr_t)(piVar10 + 3);
@@ -5539,16 +5539,16 @@ LAB_00fe9ebc:
       uVar11 = puVar4[1];
       uVar1 = stub_Array_size(__b_p1);
       if ((uVar1 < 6) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 5), iVar2 == 0)) {
-        stub_Ogre_LogSetCurParam(iRam00fea164 + 0xfe9f84, 0x510, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), 0x510, 2);
         stub_Array_json(&iStack_16c, __b_p1);
-        stub_Ogre_LogMessage(iRam00fea168 + 0xfe9f9e, iStack_16c);
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_16c);
         piVar10 = (decltype(piVar10))(uintptr_t)(*(int **)(uintptr_t)(iVar14 + iRam00fea14c));
         if (((int *)(uintptr_t)(iStack_16c + -0xc) != piVar10) &&
            (iVar14 = stub_func_0x018858cc(iStack_16c + -4, 0xffffffff), iVar14 < 1)) {
           stub_func_0x01871148((int *)(uintptr_t)(iStack_16c + -0xc), aiStack_e4);
         }
         stub_Array_json(&iStack_168, __b_p1);
-        piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_168, 0, iRam00fea16c + 0xfe9fc4, 0x19));
+        piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_168, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar14 = iRam00fea170;
         aiStack_e4[0] = *piVar5;
         *piVar5 = (int)(uintptr_t)(piVar10 + 3);
@@ -5572,15 +5572,15 @@ LAB_00fe9ebc:
       uVar12 = puVar4[1];
       uVar1 = stub_Array_size(__b_p1);
       if ((uVar1 < 7) || (iVar2 = stub_func_0x00fe0188(__b_p1, 6), iVar2 == 0)) {
-        stub_Ogre_LogSetCurParam(iRam00fea174 + 0xfea0b4, uRam00fea178, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fea178, 2);
         stub_Array_json(&iStack_164, __b_p1);
-        stub_Ogre_LogMessage(iRam00fea17c + 0xfea0ce, iStack_164);
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_164);
         piVar10 = (decltype(piVar10))(uintptr_t)(*(int **)(uintptr_t)(iVar14 + iRam00fea14c));
         if ((int *)(uintptr_t)(iStack_164 + -0xc) != piVar10) {
           stub_func_0x00fe0168((int *)(uintptr_t)(iStack_164 + -0xc), aiStack_e4);
         }
         stub_Array_json(&iStack_160, __b_p1);
-        piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_160, 0, iRam00fea180 + 0xfea0f2, 0x19));
+        piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_160, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar14 = iRam00fea184;
         aiStack_e4[0] = *piVar5;
         *piVar5 = (int)(uintptr_t)(piVar10 + 3);
@@ -5604,15 +5604,15 @@ LAB_00fe9ebc:
         stub_func_0x01871e10(&iStack_15c, uVar6);
         uVar1 = stub_Array_size(__b_p1);
         if ((uVar1 < 8) || (iVar2 = stub_func_0x00fe0188(__b_p1, 7), iVar2 == 0)) {
-          stub_Ogre_LogSetCurParam(iRam00fea570 + 0xfea252, uRam00fea574, 2);
+          stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fea574, 2);
           stub_Array_json(&piStack_154, __b_p1);
-          stub_Ogre_LogMessage(iRam00fea578 + 0xfea26c, piStack_154);
+          stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), piStack_154);
           piVar10 = (decltype(piVar10))(uintptr_t)(*(int **)(uintptr_t)(iVar14 + iRam00fea56c));
           if (piStack_154 + -3 != piVar10) {
             stub_func_0x00fe0168(piStack_154 + -3, aiStack_e4);
           }
           stub_Array_json(&iStack_14c, __b_p1);
-          piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_14c, 0, iRam00fea57c + 0xfea290, 0x19));
+          piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_14c, 0, ("[-1001, \"json parse err\","), 0x19));
           iVar14 = iRam00fea580;
           aiStack_e4[0] = *piVar5;
           *piVar5 = (int)(uintptr_t)(piVar10 + 3);
@@ -5636,15 +5636,15 @@ LAB_00fe9ebc:
           stub_func_0x01871e10(&iStack_158, uVar6);
           uVar1 = stub_Array_size(__b_p1);
           if ((uVar1 < 9) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 8), iVar2 == 0)) {
-            stub_Ogre_LogSetCurParam(iRam00fea584 + 0xfea38a, uRam00fea588, 2);
+            stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fea588, 2);
             stub_Array_json(&iStack_148, __b_p1);
-            stub_Ogre_LogMessage(iRam00fea58c + 0xfea3a4, iStack_148);
+            stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_148);
             piVar10 = (decltype(piVar10))(uintptr_t)(*(int **)(uintptr_t)(iVar14 + iRam00fea56c));
             if ((int *)(uintptr_t)(iStack_148 + -0xc) != piVar10) {
               stub_func_0x00fe0168((int *)(uintptr_t)(iStack_148 + -0xc), aiStack_e4);
             }
             stub_Array_json(&uStack_144, __b_p1);
-            piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&uStack_144, 0, iRam00fea590 + 0xfea3ca, 0x19));
+            piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&uStack_144, 0, ("[-1001, \"json parse err\","), 0x19));
             iVar14 = iRam00fea594;
             aiStack_e4[0] = *piVar5;
             *piVar5 = (int)(uintptr_t)(piVar10 + 3);
@@ -5691,7 +5691,7 @@ LAB_00fe9ebc:
             uVar11 = stub_MiniCodeFileManager_getInstance();
             iVar2 = stub_MiniCodeFileManager_isExist(uVar11, piStack_118);
             if (iVar2 == 0) {
-              stub_func_0x0187157c(__b_p2, iRam00fea59c + 0xfea54e, 0x1a);
+              stub_func_0x0187157c(__b_p2, ("[-100, \"mcode not exists\"]"), 0x1a);
 LAB_00fea552:
               if (piStack_154 + -3 != piVar10) {
                 stub_func_0x00fe0168(piStack_154 + -3, &piStack_104);
@@ -5707,7 +5707,7 @@ LAB_00fea552:
               piStack_124 = (decltype(piStack_124))(uintptr_t)(piStack_150);
               iVar2 = stub_MCodeStorage_unarchiveMCode(uVar6, &piStack_120, ppiVar16, &piStack_150);
               if (iVar2 < 0) {
-                stub_func_0x01871670(__b_p2, iRam00fea974 + 0xfea824);
+                stub_func_0x01871670(__b_p2, ("[-101, \"unarchiveMCode failed\"]"));
                 if (piStack_150 + -3 != piVar10) {
                   stub_func_0x00fe0168(piStack_150 + -3, &piStack_104);
                 }
@@ -5727,11 +5727,11 @@ LAB_00fea552:
               uVar11 = stub_MiniCodeFileManager_getInstance();
               stub_MiniCodeFileManager_removeDirectory(uVar11, piStack_124);
               uStack_144 = 0;
-              iVar2 = stub_ClientManager_getGameData(**(uint32_t **)(uintptr_t)(iVar14 + iRam00fea94c), iRam00fea950 + 0xfea64c);
+              iVar2 = stub_ClientManager_getGameData(**(uint32_t **)(uintptr_t)(iVar14 + iRam00fea94c), ("game_env"));
               if (iVar2 == 0) {
-                piStack_1d0 = (decltype(piStack_1d0))(uintptr_t)((int *)(uintptr_t)ReadWholeFile(iRam00fea988 + 0xfea86e, &uStack_144));
+                piStack_1d0 = (decltype(piStack_1d0))(uintptr_t)((int *)(uintptr_t)ReadWholeFile(("data/history.fb"), &uStack_144));
                 if (piStack_1d0 == (int *)(uintptr_t)0x0) {
-                  piStack_1d0 = (decltype(piStack_1d0))(uintptr_t)((int *)(uintptr_t)ReadWholeFile(iRam00fea98c + 0xfea882, &uStack_144));
+                  piStack_1d0 = (decltype(piStack_1d0))(uintptr_t)((int *)(uintptr_t)ReadWholeFile(("data/history.fb.tmp"), &uStack_144));
                   goto LAB_00fea684;
                 }
 LAB_00fea68c:
@@ -5751,19 +5751,19 @@ LAB_00fea68c:
                   if (((*(uint16_t *)(uintptr_t)((int)(uintptr_t)piStack_1d0 - *piStack_1d0) < 5) ||
                       (uVar1 = (uint)(uintptr_t)((uint16_t *)(uintptr_t)((int)(uintptr_t)piStack_1d0 - *piStack_1d0))[2], uVar1 == 0))
                      || (*(int *)(uintptr_t)((int)(uintptr_t)piStack_1d0 + uVar1) != 1)) {
-                    stub_Ogre_LogSetCurParam(iRam00fea978 + 0xfea842, uRam00fea97c, 2);
-                    stub_Ogre_LogMessage(iRam00fea980 + 0xfea84c, uVar3);
+                    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fea97c, 2);
+                    stub_Ogre_LogMessage(("pyf test action_reqUploadCourseHomeWork loadUinData uin = %d"), uVar3);
                     stub_ClientCSMgr_loadUinData(**(uint32_t **)(uintptr_t)(iVar14 + iRam00fea984), uVar3);
                   }
                 }
               }
               else {
                 if (iVar2 == 2) {
-                  piStack_1d0 = (decltype(piStack_1d0))(uintptr_t)((int *)(uintptr_t)ReadWholeFile(iRam00fea998 + 0xfea8fc, &uStack_144));
+                  piStack_1d0 = (decltype(piStack_1d0))(uintptr_t)((int *)(uintptr_t)ReadWholeFile(("data/history_debug2.fb"), &uStack_144));
                 }
                 else {
                   stub_func_0x0064240c(&piStack_104, 0, 0x20);
-                  stub_func_0x00642448(&piStack_104, iRam00fea954 + 0xfea674, iVar2);
+                  stub_func_0x00642448(&piStack_104, ("data/history_%d.fb"), iVar2);
                   piStack_1d0 = (decltype(piStack_1d0))(uintptr_t)((int *)(uintptr_t)ReadWholeFile(&piStack_104, &uStack_144));
                 }
 LAB_00fea684:
@@ -5778,8 +5778,8 @@ LAB_00fea684:
               if (piStack_154 + -3 != piVar10) {
                 stub_func_0x00fe0168(piStack_154 + -3, &piStack_104);
               }
-              stub_Ogre_LogSetCurParam(iRam00fea95c + 0xfea72e, uRam00fea960, 2);
-              stub_Ogre_LogMessage(iRam00fea964 + 0xfea73c, uVar3, uStack_140, uStack_13c);
+              stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fea960, 2);
+              stub_Ogre_LogMessage(("pyf test action_reqUploadCourseHomeWork reqUploadMCode uin = %d, realWid = %lld"), uVar3, uStack_140, uStack_13c);
               uVar7 = stub_MiniCodeWorldUpload_getInstance();
               uVar6 = uStack_13c;
               uVar11 = uStack_140;
@@ -5801,8 +5801,8 @@ LAB_00fea684:
               if (piStack_134 + -3 != piVar10) {
                 stub_func_0x00fe0168(piStack_134 + -3, &piStack_104);
               }
-              stub_Ogre_LogSetCurParam(iRam00fea968 + 0xfea7ba, uRam00fea96c, 2);
-              stub_Ogre_LogMessage(iRam00fea970 + 0xfea7c8, uVar3, uStack_140, uStack_13c, iVar14);
+              stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fea96c, 2);
+              stub_Ogre_LogMessage(("pyf test action_reqUploadCourseHomeWork reqUploadMCode uin = %d realWid = %lld resRet = %d"), uVar3, uStack_140, uStack_13c, iVar14);
               if (iVar14 == 0) {
                 __fldd((uintptr_t)__b_p3, 0) = 1;
               }
@@ -5813,7 +5813,7 @@ LAB_00fea684:
                 stub_func_0x01847778(aiStack_e4, &piStack_104);
                 stub_func_0x01871670(__b_p2, iRam00fea990 + 0xfea8ac);
                 stub_func_0x018719ac(__b_p2, &piStack_104);
-                stub_func_0x01871c44(__b_p2, iRam00fea994 + 0xfea8be);
+                stub_func_0x01871c44(__b_p2, (", \"reqUploadMCode failed\"]"));
                 if (piStack_104 + -3 != piVar10) {
                   stub_func_0x00fe0168(piStack_104 + -3, &piStack_120);
                 }
@@ -5984,16 +5984,16 @@ uintptr_t MiniCodeActionDealer::action_preRecomposeMCode(uintptr_t p1, uintptr_t
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar9 + 0x7fffffe0) = uVar10;
   uVar11 = stub_Array_size(__b_p1);
   if ((uVar11 < 2) || (iVar18 = stub_func_0x00fe0188(__b_p1, 1), iVar18 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00feb008 + 0xfeae14, uRam00feb00c, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00feb00c, 2);
     stub_Array_json(&v11 + iVar9, __b_p1);
-    stub_Ogre_LogMessage(iRam00feb010 + 0xfeae26, *(uint32_t *)(uintptr_t)(&v11 + iVar9));
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), *(uint32_t *)(uintptr_t)(&v11 + iVar9));
     iVar23 = *(int *)(uintptr_t)(&v11 + iVar9) + -0xc;
     if ((iVar23 != iVar21) &&
        (iVar13 = stub_func_0x018858cc(*(int *)(uintptr_t)(&v11 + iVar9) + -4, 0xffffffff), iVar13 < 1)) {
       stub_func_0x01871148(iVar23, &uStack000001bc + iVar9);
     }
     stub_Array_json(&v12 + iVar9, __b_p1);
-    piVar12 = (decltype(piVar12))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v12 + iVar9, 0, iRam00feb014 + 0xfeae4e, 0x19));
+    piVar12 = (decltype(piVar12))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v12 + iVar9, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar23 = iRam00feb018;
     puVar1 = (decltype(puVar1))(uintptr_t)(&uStack000001bc+ iVar9);
     *(int *)(uintptr_t)(&uStack000001bc + iVar9) = (uint32_t)(uintptr_t)(*piVar12);
@@ -6025,16 +6025,16 @@ uintptr_t MiniCodeActionDealer::action_preRecomposeMCode(uintptr_t p1, uintptr_t
   stub_func_0x01871e10(&v13 + iVar9, uVar10);
   uVar11 = stub_Array_size(__b_p1);
   if ((uVar11 < 3) || (iVar18 = stub_func_0x00fe0188(__b_p1, 2), iVar18 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00feaff0 + 0xfead02, uRam00feaff4, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00feaff4, 2);
     stub_Array_json(&v14 + iVar9, __b_p1);
-    stub_Ogre_LogMessage(iRam00feaff8 + 0xfead14, *(uint32_t *)(uintptr_t)(&v14 + iVar9));
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), *(uint32_t *)(uintptr_t)(&v14 + iVar9));
     iVar23 = *(int *)(uintptr_t)(&v14 + iVar9) + -0xc;
     if ((iVar23 != iVar21) &&
        (iVar13 = stub_func_0x018858cc(*(int *)(uintptr_t)(&v14 + iVar9) + -4, 0xffffffff), iVar13 < 1)) {
       stub_func_0x01871148(iVar23, &uStack000001bc + iVar9);
     }
     stub_Array_json(&v15 + iVar9, __b_p1);
-    piVar12 = (decltype(piVar12))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v15 + iVar9, 0, iRam00feaffc + 0xfead3c, 0x19));
+    piVar12 = (decltype(piVar12))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v15 + iVar9, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar23 = iRam00feb000;
     puVar1 = (decltype(puVar1))(uintptr_t)(&uStack000001bc+ iVar9);
     *(int *)(uintptr_t)(&uStack000001bc + iVar9) = (uint32_t)(uintptr_t)(*piVar12);
@@ -6066,16 +6066,16 @@ uintptr_t MiniCodeActionDealer::action_preRecomposeMCode(uintptr_t p1, uintptr_t
     stub_func_0x01871e10(&v16 + iVar9, uVar10);
     uVar11 = stub_Array_size(__b_p1);
     if ((uVar11 < 4) || (iVar18 = stub_func_0x00fe0188(__b_p1, 3), iVar18 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00feb01c + 0xfeaf06, 0x668, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), 0x668, 2);
       stub_Array_json(&v17 + iVar9, __b_p1);
-      stub_Ogre_LogMessage(iRam00feb020 + 0xfeaf18, *(uint32_t *)(uintptr_t)(&v17 + iVar9));
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), *(uint32_t *)(uintptr_t)(&v17 + iVar9));
       iVar23 = *(int *)(uintptr_t)(&v17 + iVar9) + -0xc;
       if ((iVar23 != iVar21) &&
          (iVar13 = stub_func_0x018858cc(*(int *)(uintptr_t)(&v17 + iVar9) + -4, 0xffffffff), iVar13 < 1)) {
         stub_func_0x01871148(iVar23, &uStack000001bc + iVar9);
       }
       stub_Array_json(&v18 + iVar9, __b_p1);
-      piVar12 = (decltype(piVar12))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v18 + iVar9, 0, iRam00feb024 + 0xfeaf40, 0x19));
+      piVar12 = (decltype(piVar12))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v18 + iVar9, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar23 = iRam00feb028;
       puVar1 = (decltype(puVar1))(uintptr_t)(&uStack000001bc+ iVar9);
       *(int *)(uintptr_t)(&uStack000001bc + iVar9) = (uint32_t)(uintptr_t)(*piVar12);
@@ -6108,16 +6108,16 @@ uintptr_t MiniCodeActionDealer::action_preRecomposeMCode(uintptr_t p1, uintptr_t
       stub_func_0x01871e10(&v19 + iVar9, uVar10);
       uVar11 = stub_Array_size(__b_p1);
       if ((uVar11 < 5) || (iVar18 = stub_func_0x00fe0188(__b_p1, 4), iVar18 == 0)) {
-        stub_Ogre_LogSetCurParam(iRam00feb49c + 0xfeb14c, uRam00feb4a0, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00feb4a0, 2);
         stub_Array_json(&v20 + iVar9, __b_p1);
-        stub_Ogre_LogMessage(iRam00feb4a4 + 0xfeb15e, *(uint32_t *)(uintptr_t)(&v20 + iVar9));
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), *(uint32_t *)(uintptr_t)(&v20 + iVar9));
         iVar23 = *(int *)(uintptr_t)(&v20 + iVar9) + -0xc;
         if ((iVar23 != iVar21) &&
            (iVar13 = stub_func_0x018858cc(*(int *)(uintptr_t)(&v20 + iVar9) + -4, 0xffffffff), iVar13 < 1)) {
           stub_func_0x01871148(iVar23, &uStack000001bc + iVar9);
         }
         stub_Array_json(&v21 + iVar9, __b_p1);
-        piVar12 = (decltype(piVar12))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v21 + iVar9, 0, iRam00feb4a8 + 0xfeb186, 0x19));
+        piVar12 = (decltype(piVar12))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v21 + iVar9, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar23 = iRam00feb4ac;
         puVar1 = (decltype(puVar1))(uintptr_t)(&uStack000001bc+ iVar9);
         *(int *)(uintptr_t)(&uStack000001bc + iVar9) = (uint32_t)(uintptr_t)(*piVar12);
@@ -6149,16 +6149,16 @@ uintptr_t MiniCodeActionDealer::action_preRecomposeMCode(uintptr_t p1, uintptr_t
         stub_func_0x01871e10(&v22 + iVar9, uVar10);
         uVar11 = stub_Array_size(__b_p1);
         if ((uVar11 < 6) || (iVar18 = stub_func_0x00fe01b0(__b_p1, 5), iVar18 == 0)) {
-          stub_Ogre_LogSetCurParam(iRam00feb4b0 + 0xfeb246, uRam00feb4b4, 2);
+          stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00feb4b4, 2);
           stub_Array_json(&v23 + iVar9, __b_p1);
-          stub_Ogre_LogMessage(iRam00feb4b8 + 0xfeb258, *(uint32_t *)(uintptr_t)(&v23 + iVar9));
+          stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), *(uint32_t *)(uintptr_t)(&v23 + iVar9));
           iVar23 = *(int *)(uintptr_t)(&v23 + iVar9) + -0xc;
           if ((iVar23 != iVar21) &&
              (iVar13 = stub_func_0x018858cc(*(int *)(uintptr_t)(&v23 + iVar9) + -4, 0xffffffff), iVar13 < 1)) {
             stub_func_0x01871148(iVar23, &uStack000001bc + iVar9);
           }
           stub_Array_json(&v24 + iVar9, __b_p1);
-          piVar12 = (decltype(piVar12))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v24 + iVar9, 0, iRam00feb4bc + 0xfeb280, 0x19));
+          piVar12 = (decltype(piVar12))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v24 + iVar9, 0, ("[-1001, \"json parse err\","), 0x19));
           iVar23 = iRam00feb4c0;
           puVar1 = (decltype(puVar1))(uintptr_t)(&uStack000001bc+ iVar9);
           *(int *)(uintptr_t)(&uStack000001bc + iVar9) = (uint32_t)(uintptr_t)(*piVar12);
@@ -6192,14 +6192,14 @@ uintptr_t MiniCodeActionDealer::action_preRecomposeMCode(uintptr_t p1, uintptr_t
           *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar9 + 0x7ffffff4) = uVar10;
           uVar11 = stub_Array_size(__b_p1);
           if ((uVar11 < 7) || (iVar18 = stub_func_0x00fe01b0(__b_p1, 6), iVar18 == 0)) {
-            stub_Ogre_LogSetCurParam(iRam00feb4c4 + 0xfeb3a6, uRam00feb4c8, 2);
+            stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00feb4c8, 2);
             stub_Array_json(&v28 + iVar9, __b_p1);
-            stub_Ogre_LogMessage(iRam00feb4cc + 0xfeb3b8, *(uint32_t *)(uintptr_t)(&v28 + iVar9));
+            stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), *(uint32_t *)(uintptr_t)(&v28 + iVar9));
             if (*(int *)(uintptr_t)(&v28 + iVar9) + -0xc != iVar21) {
               stub_func_0x00fe0168(*(int *)(uintptr_t)(&v28 + iVar9) + -0xc, &uStack000001bc + iVar9);
             }
             stub_Array_json(&v29 + iVar9, __b_p1);
-            piVar12 = (decltype(piVar12))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v29 + iVar9, 0, iRam00feb4d0 + 0xfeb3da, 0x19));
+            piVar12 = (decltype(piVar12))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v29 + iVar9, 0, ("[-1001, \"json parse err\","), 0x19));
             iVar23 = iRam00feb4d4;
             puVar1 = (decltype(puVar1))(uintptr_t)(&uStack000001bc+ iVar9);
             *(int *)(uintptr_t)(&uStack000001bc + iVar9) = (uint32_t)(uintptr_t)(*piVar12);
@@ -6229,8 +6229,8 @@ uintptr_t MiniCodeActionDealer::action_preRecomposeMCode(uintptr_t p1, uintptr_t
             stub_func_0x0187157c(puVar2, iRam00feb888 + 0xfeb516, 0);
             iVar18 = stub_MCodeStorage_unarchiveMCode(*(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar9 + 0x7fffffe0), puVar2, puVar1, &v10 + iVar9);
             if (-1 < iVar18) {
-              stub_Ogre_LogSetCurParam(iRam00feb88c + 0xfeb538, uRam00feb890, 2);
-              stub_Ogre_LogMessage(iRam00feb894 + 0xfeb540);
+              stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00feb890, 2);
+              stub_Ogre_LogMessage(("preRecomposeMCode Step 1 finish"));
               puVar3 = (decltype(puVar3))(uintptr_t)(&v68+ iVar9);
               *(uint8_t **)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar9 + 0x7fffffe8) = (uint8_t *)(uintptr_t)(puVar3);
               stub_func_0x0185d3c8(puVar3, 0x18);
@@ -6246,17 +6246,17 @@ uintptr_t MiniCodeActionDealer::action_preRecomposeMCode(uintptr_t p1, uintptr_t
               *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar23) = 0;
               iVar23 = stub_ClientCSMgr_loadOWDesc(uVar10, &uStack000001bc + iVar9, *(uint32_t *)(uintptr_t)(&v33 + iVar9), *(uint32_t *)(uintptr_t)(&v34 + iVar9));
               if (iVar23 == 0) {
-                stub_func_0x0187157c(__b_p2, iRam00feb89c + 0xfeb5a4, 0x1c);
+                stub_func_0x0187157c(__b_p2, ("[-1, \"findWorldDesc failed\"]"), 0x1c);
               }
               else {
-                stub_Ogre_LogSetCurParam(iRam00feb8c0 + 0xfeb6d2, uRam00feb8c4, 2);
-                stub_Ogre_LogMessage(iRam00feb8c8 + 0xfeb6da);
+                stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00feb8c4, 2);
+                stub_Ogre_LogMessage(("preRecomposeMCode Step 2 finish"));
                 stub_func_0x018455bc(puVar4, 0);
                 stub_func_0x0185a8a0(*(uint32_t *)(uintptr_t)(&v7 + iVar9), *(uint32_t *)(uintptr_t)(&v13 + iVar9), *(uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(&v13 + iVar9) + -0xc));
                 stub_func_0x01846560(*(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar9 + 0x7fffffe8), &v25 + iVar9);
                 stub_MiniCodeManager_getNewMapPathOfUin(fld_0x0_u32(), *(uint32_t *)(uintptr_t)(&v25 + iVar9), &v35 + iVar9, 0);
-                stub_Ogre_LogSetCurParam(iRam00feb8cc + 0xfeb712, uRam00feb8d0, 2);
-                stub_Ogre_LogMessage(iRam00feb8d4 + 0xfeb71a);
+                stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00feb8d0, 2);
+                stub_Ogre_LogMessage(("preRecomposeMCode Step 3 finish"));
                 stub_func_0x01871e10(&v26 + iVar9, &v39 + iVar9);
                 puVar14 = (decltype(puVar14))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar17 + iRam00feb8d8));
                 *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar13) = *(uint32_t *)(uintptr_t)(&v26 + iVar9)
@@ -6265,11 +6265,11 @@ uintptr_t MiniCodeActionDealer::action_preRecomposeMCode(uintptr_t p1, uintptr_t
                 *(int *)(uintptr_t)(&v35 + iVar9) = (int)(uintptr_t)lVar24;
                 *(int *)(uintptr_t)(&v36 + iVar9) = (int)((uint64_t)lVar24 >> 0x20);
                 if (lVar24 < 1) {
-                  stub_func_0x01871670(__b_p2, iRam00febc40 + 0xfeb96e);
+                  stub_func_0x01871670(__b_p2, ("[-1, \"doCreateWorldForEducation failed\"]"));
                 }
                 else {
-                  stub_Ogre_LogSetCurParam(iRam00feb8dc + 0xfeb752, uRam00feb8e0, 2);
-                  stub_Ogre_LogMessage(iRam00feb8e4 + 0xfeb75a);
+                  stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00feb8e0, 2);
+                  stub_Ogre_LogMessage(("preRecomposeMCode Step 4 finish"));
                   *(uint8_t **)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar9 + 0x7fffffec) = (uint8_t *)(uintptr_t)(&v27 + iVar9);
                   uVar10 = *puVar14;
                   *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar15) = 0;
@@ -6286,11 +6286,11 @@ uintptr_t MiniCodeActionDealer::action_preRecomposeMCode(uintptr_t p1, uintptr_t
                     uVar10 = **(uint32_t **)(uintptr_t)(&v4 + iVar9);
                     *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar20) = 0;
                     stub_ClientCSMgr_deleteWorld(uVar10, (int)((uint64_t)uVar25 >> 0x20), *(uint32_t *)(uintptr_t)(&v35 + iVar9), *(uint32_t *)(uintptr_t)(&v36 + iVar9));
-                    stub_func_0x0187157c(__b_p2, iRam00feb8e8 + 0xfeb7ba, 0x17);
+                    stub_func_0x0187157c(__b_p2, ("[-1, \"copy map failed\"]"), 0x17);
                   }
                   else {
-                    stub_Ogre_LogSetCurParam(iRam00febc30 + 0xfeb8fe, uRam00febc34, 2);
-                    stub_Ogre_LogMessage(iRam00febc38 + 0xfeb906);
+                    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00febc34, 2);
+                    stub_Ogre_LogMessage(("preRecomposeMCode Step 5 finish"));
                     uVar10 = *(uint32_t *)(uintptr_t)(&v35 + iVar9);
                     uVar19 = *(uint32_t *)(uintptr_t)(&v36 + iVar9);
                     uVar16 = *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar9 + 0x25c);
@@ -6302,11 +6302,11 @@ uintptr_t MiniCodeActionDealer::action_preRecomposeMCode(uintptr_t p1, uintptr_t
                       stub_ClientCSMgr_deleteWorld(uVar10, (int)((uint64_t)uVar25 >> 0x20), *(uint32_t *)(uintptr_t)(&v35 + iVar9), *(uint32_t *)(uintptr_t)(&v36 + iVar9));
                       uVar10 = stub_MiniCodeFileManager_getInstance();
                       stub_MiniCodeFileManager_removeDirectory(uVar10, *(uint32_t *)(uintptr_t)(&v27 + iVar9));
-                      stub_func_0x01871670(__b_p2, iRam00febc3c + 0xfeb940);
+                      stub_func_0x01871670(__b_p2, ("[-1, \"reSignChunkData failed\"]"));
                     }
                     else {
-                      stub_Ogre_LogSetCurParam(iRam00febc44 + 0xfeb984, uRam00febc48, 2);
-                      stub_Ogre_LogMessage(iRam00febc4c + 0xfeb98c);
+                      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00febc48, 2);
+                      stub_Ogre_LogMessage(("preRecomposeMCode Step 6 finish"));
                       uVar10 = **(uint32_t **)(uintptr_t)(&v4 + iVar9);
                       *(uint32_t *)(uintptr_t)(&v8 + iVar9) = uVar10;
                       iVar13 = stub_ClientCSMgr_findWorldDesc(uVar10, extraout_r1, *(uint32_t *)(uintptr_t)(&v35 + iVar9), *(uint32_t *)(uintptr_t)(&v36 + iVar9));
@@ -6321,7 +6321,7 @@ uintptr_t MiniCodeActionDealer::action_preRecomposeMCode(uintptr_t p1, uintptr_t
                       *(uint8_t *)(uintptr_t)(iVar13 + iRam00febc58) = 1;
                       *(uint32_t *)(uintptr_t)(iVar13 + 0xa0) = *(uint32_t *)(uintptr_t)(&v25 + iVar9);
                       stub_Ogre_LogSetCurParam(iVar23 + 0xfeb9da, uRam00febc60, 2);
-                      stub_Ogre_LogMessage(iRam00febc64 + 0xfeb9e8);
+                      stub_Ogre_LogMessage(("preRecomposeMCode Step 7 finish"));
                       uVar10 = **(uint32_t **)(uintptr_t)(&v4 + iVar9);
                       *(uint32_t *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar9 + 0x7ffffff0) = uVar10;
                       uVar25 = stub_ClientCSMgr_saveOWDesc(uVar10, extraout_r1_00, *(uint32_t *)(uintptr_t)(&v35 + iVar9), *(uint32_t *)(uintptr_t)(&v36 + iVar9));
@@ -6331,11 +6331,11 @@ uintptr_t MiniCodeActionDealer::action_preRecomposeMCode(uintptr_t p1, uintptr_t
                         stub_ClientCSMgr_deleteWorld(uVar10, (int)((uint64_t)uVar25 >> 0x20), *(uint32_t *)(uintptr_t)(&v35 + iVar9), *(uint32_t *)(uintptr_t)(&v36 + iVar9));
                         uVar10 = stub_MiniCodeFileManager_getInstance();
                         stub_MiniCodeFileManager_removeDirectory(uVar10, *(uint32_t *)(uintptr_t)(&v27 + iVar9));
-                        stub_func_0x01871670(__b_p2, iRam00febc68 + 0xfeba1e);
+                        stub_func_0x01871670(__b_p2, ("[-1, \"saveOWDesc failed\"]"));
                       }
                       else {
-                        stub_Ogre_LogSetCurParam(iRam00febc6c + 0xfeba2c, uRam00febc70, 2);
-                        stub_Ogre_LogMessage(iRam00febc74 + 0xfeba34);
+                        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00febc70, 2);
+                        stub_Ogre_LogMessage(("preRecomposeMCode Step 8-1 finish"));
                         *(int *)(uintptr_t)(&v28 + iVar9) = iVar21 + 0xc;
                         stub_func_0x018455bc(puVar4, 0);
                         stub_func_0x0185b3c0(*(uint32_t *)(uintptr_t)(&v7 + iVar9), extraout_r1_01, *(uint32_t *)(uintptr_t)(&v35 + iVar9), *(uint32_t *)(uintptr_t)(&v36 + iVar9));
@@ -6378,9 +6378,9 @@ uintptr_t MiniCodeActionDealer::action_preRecomposeMCode(uintptr_t p1, uintptr_t
                         uVar25 = stub_MCodeStorage_saveRecomposeMapToMCode(*(uint32_t *)(uintptr_t)
                                              ((int)(uintptr_t)auStack_7ffffffc + iVar9 + 0x7fffffe0), &v30 + iVar9, puVar5, &v29 + iVar9);
                         if (-1 < (int)(uintptr_t)uVar25) {
-                          stub_Ogre_LogSetCurParam(iRam00febc84 + 0xfebaf8, 0x6e8, 2);
-                          stub_Ogre_LogMessage(iRam00febc88 + 0xfebb00);
-                          stub_func_0x0073df70(&v31 + iVar9, iRam00febc8c + 0xfebb0c, *(uint32_t *)(uintptr_t)
+                          stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), 0x6e8, 2);
+                          stub_Ogre_LogMessage(("preRecomposeMCode Step 9 finish"));
+                          stub_func_0x0073df70(&v31 + iVar9, ("[0,\""), *(uint32_t *)(uintptr_t)
                                            ((int)(uintptr_t)auStack_7ffffffc + iVar9 + 0x7fffffec));
                           piVar12 = (int *)(uintptr_t)stub_func_0x01871c44(&v31 + iVar9, iRam00febc90 + 0xfebb1a);
                           *(int *)(uintptr_t)(&v32 + iVar9) = (uint32_t)(uintptr_t)(*piVar12);
@@ -6433,7 +6433,7 @@ uintptr_t MiniCodeActionDealer::action_preRecomposeMCode(uintptr_t p1, uintptr_t
                         stub_ClientCSMgr_deleteWorld(uVar10, (int)((uint64_t)uVar25 >> 0x20), *(uint32_t *)(uintptr_t)(&v35 + iVar9), *(uint32_t *)(uintptr_t)(&v36 + iVar9));
                         uVar10 = stub_MiniCodeFileManager_getInstance();
                         stub_MiniCodeFileManager_removeDirectory(uVar10, *(uint32_t *)(uintptr_t)(&v27 + iVar9));
-                        stub_func_0x01871670(__b_p2, iRam00febc94 + 0xfebc00);
+                        stub_func_0x01871670(__b_p2, ("[-1, \"saveRecomposeMapToMCode failed\"]"));
                         if (*(int *)(uintptr_t)(&v30 + iVar9) + -0xc != iVar21) {
                           stub_func_0x00fe0168(*(int *)(uintptr_t)(&v30 + iVar9) + -0xc, &v32 + iVar9);
                         }
@@ -6494,7 +6494,7 @@ uintptr_t MiniCodeActionDealer::action_preRecomposeMCode(uintptr_t p1, uintptr_t
               stub_func_0x01845910(puVar4);
               goto LAB_00feb2e4;
             }
-            stub_func_0x0073df70(&v32 + iVar9, iRam00feb8ec + 0xfeb7e4, &v10 + iVar9);
+            stub_func_0x0073df70(&v32 + iVar9, ("[-1,\""), &v10 + iVar9);
             piVar12 = (decltype(piVar12))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&v32 + iVar9, iRam00feb8f0 + 0xfeb7f2, 2));
             puVar1 = (decltype(puVar1))(uintptr_t)(&uStack000001bc+ iVar9);
             *(int *)(uintptr_t)(&uStack000001bc + iVar9) = (uint32_t)(uintptr_t)(*piVar12);
@@ -6635,9 +6635,9 @@ uintptr_t MiniCodeActionDealer::action_reqUploadMCode(uintptr_t p1, uintptr_t p2
   iVar7 = iRam00fec1f8 + 0xfebf6c;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fec214 + 0xfec034, uRam00fec218, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fec218, 2);
     stub_Array_json(aiStack_e4, __b_p1);
-    stub_Ogre_LogMessage(iRam00fec21c + 0xfec04a, aiStack_e4[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_e4[0]);
     piVar9 = (decltype(piVar9))(uintptr_t)(*(int **)(uintptr_t)(iVar7 + iRam00fec208));
     if ((int *)(uintptr_t)(aiStack_e4[0] + -0xc) != piVar9) {
       iVar7 = stub_func_0x018858cc(aiStack_e4[0] + -4, 0xffffffff);
@@ -6646,7 +6646,7 @@ uintptr_t MiniCodeActionDealer::action_reqUploadMCode(uintptr_t p1, uintptr_t p2
       }
     }
     stub_Array_json(&piStack_104, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&piStack_104, 0, iRam00fec220 + 0xfec072, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&piStack_104, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar7 = iRam00fec224;
     aiStack_e4[0] = *piVar4;
     *piVar4 = (int)(uintptr_t)(piVar9 + 3);
@@ -6673,16 +6673,16 @@ uintptr_t MiniCodeActionDealer::action_reqUploadMCode(uintptr_t p1, uintptr_t p2
       stub_func_0x01871e10(&piStack_174, uVar5);
       uVar1 = stub_Array_size(__b_p1);
       if ((uVar1 < 4) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 3), iVar2 == 0)) {
-        stub_Ogre_LogSetCurParam(iRam00fec228 + 0xfec118, uRam00fec22c, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fec22c, 2);
         stub_Array_json(&iStack_170, __b_p1);
-        stub_Ogre_LogMessage(iRam00fec230 + 0xfec132, iStack_170);
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_170);
         piVar9 = (decltype(piVar9))(uintptr_t)(*(int **)(uintptr_t)(iVar7 + iRam00fec208));
         if (((int *)(uintptr_t)(iStack_170 + -0xc) != piVar9) &&
            (iVar7 = stub_func_0x018858cc(iStack_170 + -4, 0xffffffff), iVar7 < 1)) {
           stub_func_0x01871148((int *)(uintptr_t)(iStack_170 + -0xc), aiStack_e4);
         }
         stub_Array_json(&iStack_16c, __b_p1);
-        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_16c, 0, iRam00fec234 + 0xfec15a, 0x19));
+        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_16c, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar7 = iRam00fec238;
         aiStack_e4[0] = *piVar4;
         *piVar4 = (int)(uintptr_t)(piVar9 + 3);
@@ -6717,16 +6717,16 @@ LAB_00fec55a:
         uVar10 = puVar3[1];
         uVar1 = stub_Array_size(__b_p1);
         if ((uVar1 < 5) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 4), iVar2 == 0)) {
-          stub_Ogre_LogSetCurParam(iRam00fec5ac + 0xfec284, uRam00fec5b0, 2);
+          stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fec5b0, 2);
           stub_Array_json(&iStack_168, __b_p1);
-          stub_Ogre_LogMessage(iRam00fec5b4 + 0xfec29e, iStack_168);
+          stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_168);
           piVar9 = (decltype(piVar9))(uintptr_t)(*(int **)(uintptr_t)(iVar7 + iRam00fec5a8));
           if (((int *)(uintptr_t)(iStack_168 + -0xc) != piVar9) &&
              (iVar7 = stub_func_0x018858cc(iStack_168 + -4, 0xffffffff), iVar7 < 1)) {
             stub_func_0x01871148((int *)(uintptr_t)(iStack_168 + -0xc), aiStack_e4);
           }
           stub_Array_json(&piStack_15c, __b_p1);
-          piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&piStack_15c, 0, iRam00fec5b8 + 0xfec2c6, 0x19));
+          piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&piStack_15c, 0, ("[-1001, \"json parse err\","), 0x19));
           iVar7 = iRam00fec5bc;
           aiStack_e4[0] = *piVar4;
           *piVar4 = (int)(uintptr_t)(piVar9 + 3);
@@ -6751,9 +6751,9 @@ LAB_00fec55a:
         uVar11 = puVar3[1];
         uVar1 = stub_Array_size(__b_p1);
         if ((uVar1 < 6) || (iVar2 = stub_func_0x00fe0188(__b_p1, 5), iVar2 == 0)) {
-          stub_Ogre_LogSetCurParam(iRam00fec5c0 + 0xfec38a, uRam00fec5c4, 2);
+          stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fec5c4, 2);
           stub_Array_json(&piStack_158, __b_p1);
-          stub_Ogre_LogMessage(iRam00fec5c8 + 0xfec3a4, piStack_158);
+          stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), piStack_158);
           piVar4 = (decltype(piVar4))(uintptr_t)(piStack_158 + -3);
           piVar9 = (decltype(piVar9))(uintptr_t)(*(int **)(uintptr_t)(iVar7 + iRam00fec5a8));
           if ((piVar4 != piVar9) &&
@@ -6761,7 +6761,7 @@ LAB_00fec55a:
             stub_func_0x01871148(piVar4, aiStack_e4);
           }
           stub_Array_json(&iStack_154, __b_p1);
-          piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_154, 0, iRam00fec5cc + 0xfec3cc, 0x19));
+          piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_154, 0, ("[-1001, \"json parse err\","), 0x19));
           iVar7 = iRam00fec5d0;
           aiStack_e4[0] = *piVar4;
           *piVar4 = (int)(uintptr_t)(piVar9 + 3);
@@ -6784,15 +6784,15 @@ LAB_00fec55a:
         stub_func_0x01871e10(&piStack_164, uVar6);
         uVar1 = stub_Array_size(__b_p1);
         if ((uVar1 < 7) || (iVar2 = stub_func_0x00fe0188(__b_p1, 6), iVar2 == 0)) {
-          stub_Ogre_LogSetCurParam(iRam00fec5d4 + 0xfec4ba, uRam00fec5d8, 2);
+          stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fec5d8, 2);
           stub_Array_json(&iStack_14c, __b_p1);
-          stub_Ogre_LogMessage(iRam00fec5dc + 0xfec4d4, iStack_14c);
+          stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_14c);
           piVar9 = (decltype(piVar9))(uintptr_t)(*(int **)(uintptr_t)(iVar7 + iRam00fec5a8));
           if ((int *)(uintptr_t)(iStack_14c + -0xc) != piVar9) {
             stub_func_0x00fe0168((int *)(uintptr_t)(iStack_14c + -0xc), aiStack_e4);
           }
           stub_Array_json(&iStack_148, __b_p1);
-          piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_148, 0, iRam00fec5e0 + 0xfec4fa, 0x19));
+          piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_148, 0, ("[-1001, \"json parse err\","), 0x19));
           iVar7 = iRam00fec5e4;
           aiStack_e4[0] = *piVar4;
           *piVar4 = (int)(uintptr_t)(piVar9 + 3);
@@ -6815,15 +6815,15 @@ LAB_00fec55a:
           stub_func_0x01871e10(&iStack_160, uVar6);
           uVar1 = stub_Array_size(__b_p1);
           if ((uVar1 < 8) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 7), iVar2 == 0)) {
-            stub_Ogre_LogSetCurParam(iRam00fec8e0 + 0xfec656, uRam00fec8e4, 2);
+            stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fec8e4, 2);
             stub_Array_json(&uStack_144, __b_p1);
-            stub_Ogre_LogMessage(iRam00fec8e8 + 0xfec670, uStack_144);
+            stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), uStack_144);
             piVar9 = (decltype(piVar9))(uintptr_t)(*(int **)(uintptr_t)(iVar7 + iRam00fec8dc));
             if ((int *)(uintptr_t)(uStack_144 - 0xc) != piVar9) {
               stub_func_0x00fe0168((int *)(uintptr_t)(uStack_144 - 0xc), aiStack_e4);
             }
             stub_Array_json(&iStack_140, __b_p1);
-            piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_140, 0, iRam00fec8ec + 0xfec696, 0x19));
+            piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_140, 0, ("[-1001, \"json parse err\","), 0x19));
             iVar7 = iRam00fec8f0;
             aiStack_e4[0] = *piVar4;
             *piVar4 = (int)(uintptr_t)(piVar9 + 3);
@@ -6884,7 +6884,7 @@ LAB_00fec7c2:
                 stub_func_0x01847778(aiStack_e4, &piStack_104);
                 stub_func_0x01871670(__b_p2, iRam00fecca8 + 0xfecc06);
                 stub_func_0x018719ac(__b_p2, &piStack_104);
-                stub_func_0x01871c44(__b_p2, iRam00feccac + 0xfecc18);
+                stub_func_0x01871c44(__b_p2, (", \"reqUploadMCode failed\"]"));
                 if (piStack_104 + -3 != piVar9) {
                   stub_func_0x00fe0168(piStack_104 + -3, &piStack_120);
                 }
@@ -6921,7 +6921,7 @@ LAB_00fec7c2:
               uVar10 = stub_MiniCodeFileManager_getInstance();
               iVar2 = stub_MiniCodeFileManager_isExist(uVar10, piStack_118);
               if (iVar2 == 0) {
-                stub_func_0x0187157c(__b_p2, iRam00fecc8c + 0xfec9cc, 0x1a);
+                stub_func_0x0187157c(__b_p2, ("[-100, \"mcode not exists\"]"), 0x1a);
               }
               else {
                 piStack_150 = (decltype(piStack_150))(uintptr_t)(piVar9 + 3);
@@ -6952,11 +6952,11 @@ LAB_00fec7c2:
                   uVar5 = stub_MiniCodeFileManager_getInstance();
                   stub_MiniCodeFileManager_removeDirectory(uVar5, piStack_124);
                   uStack_144 = 0;
-                  iVar2 = stub_ClientManager_getGameData(*puVar3, iRam00fecc9c + 0xfecb14);
+                  iVar2 = stub_ClientManager_getGameData(*puVar3, ("game_env"));
                   if (iVar2 == 0) {
-                    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)ReadWholeFile(iRam00fecf98 + 0xfeccc2, &uStack_144));
+                    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)ReadWholeFile(("data/history.fb"), &uStack_144));
                     if (piVar4 == (int *)(uintptr_t)0x0) {
-                      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)ReadWholeFile(iRam00fecf9c + 0xfeccd2, &uStack_144));
+                      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)ReadWholeFile(("data/history.fb.tmp"), &uStack_144));
                       goto LAB_00fecb44;
                     }
 LAB_00fecb48:
@@ -6981,11 +6981,11 @@ LAB_00fecb48:
                   }
                   else {
                     if (iVar2 == 2) {
-                      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)ReadWholeFile(iRam00fecfa4 + 0xfeccf6, &uStack_144));
+                      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)ReadWholeFile(("data/history_debug2.fb"), &uStack_144));
                     }
                     else {
                       stub_func_0x0064240c(&piStack_104, 0, 0x20);
-                      stub_func_0x00642448(&piStack_104, iRam00fecca0 + 0xfecb38, iVar2);
+                      stub_func_0x00642448(&piStack_104, ("data/history_%d.fb"), iVar2);
                       piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)ReadWholeFile(&piStack_104, &uStack_144));
                     }
 LAB_00fecb44:
@@ -7008,7 +7008,7 @@ LAB_00fecb44:
                   }
                   goto LAB_00fec7c2;
                 }
-                stub_func_0x01871670(__b_p2, iRam00fecfa8 + 0xfecd02);
+                stub_func_0x01871670(__b_p2, ("[-101, \"unarchiveMCode failed\"]"));
                 if (piStack_150 + -3 != piVar9) {
                   stub_func_0x00fe0168(piStack_150 + -3, &piStack_104);
                 }
@@ -7061,9 +7061,9 @@ LAB_00fec6f4:
       }
       goto LAB_00fec1c0;
     }
-    stub_Ogre_LogSetCurParam(iRam00fec1fc + 0xfebfa6, uRam00fec200, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fec200, 2);
     stub_Array_json(aiStack_e4, __b_p1);
-    stub_Ogre_LogMessage(iRam00fec204 + 0xfebfbc, aiStack_e4[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_e4[0]);
     piVar9 = (decltype(piVar9))(uintptr_t)(*(int **)(uintptr_t)(iVar7 + iRam00fec208));
     if ((int *)(uintptr_t)(aiStack_e4[0] + -0xc) != piVar9) {
       iVar7 = stub_func_0x018858cc(aiStack_e4[0] + -4, 0xffffffff);
@@ -7072,7 +7072,7 @@ LAB_00fec6f4:
       }
     }
     stub_Array_json(&piStack_104, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&piStack_104, 0, iRam00fec20c + 0xfebfe4, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&piStack_104, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar7 = iRam00fec210;
     aiStack_e4[0] = *piVar4;
     *piVar4 = (int)(uintptr_t)(piVar9 + 3);
@@ -7133,9 +7133,9 @@ void MiniCodeActionDealer::action_reqUploadMCodeGringotts(uintptr_t p1, uintptr_
   iVar11 = iRam00fed270 + 0xfecfc6;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fed28c + 0xfed094, uRam00fed290, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fed290, 2);
     stub_Array_json(aiStack_e4, __b_p1);
-    stub_Ogre_LogMessage(iRam00fed294 + 0xfed0a8, aiStack_e4[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_e4[0]);
     iVar11 = *(int *)(uintptr_t)(iVar11 + iRam00fed280);
     if (aiStack_e4[0] + -0xc != iVar11) {
       iVar2 = stub_func_0x018858cc(aiStack_e4[0] + -4, 0xffffffff);
@@ -7144,7 +7144,7 @@ void MiniCodeActionDealer::action_reqUploadMCodeGringotts(uintptr_t p1, uintptr_
       }
     }
     stub_Array_json(&iStack_e8, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, iRam00fed298 + 0xfed0d4, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00fed29c;
     aiStack_e4[0] = *piVar4;
     *piVar4 = iVar11 + 0xc;
@@ -7173,9 +7173,9 @@ LAB_00fed118:
   uVar10 = puVar3[1];
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 3) || (iVar2 = stub_func_0x00fe0188(__b_p1, 2), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fed274 + 0xfed004, uRam00fed278, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fed278, 2);
     stub_Array_json(aiStack_e4, __b_p1);
-    stub_Ogre_LogMessage(iRam00fed27c + 0xfed018, aiStack_e4[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_e4[0]);
     iVar11 = *(int *)(uintptr_t)(iVar11 + iRam00fed280);
     if (aiStack_e4[0] + -0xc != iVar11) {
       iVar2 = stub_func_0x018858cc(aiStack_e4[0] + -4, 0xffffffff);
@@ -7184,7 +7184,7 @@ LAB_00fed118:
       }
     }
     stub_Array_json(&iStack_e8, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, iRam00fed284 + 0xfed044, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00fed288;
     aiStack_e4[0] = *piVar4;
     *piVar4 = iVar11 + 0xc;
@@ -7206,16 +7206,16 @@ LAB_00fed118:
   stub_func_0x01871e10(&iStack_104, uVar5);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 4) || (iVar2 = stub_func_0x00fe0188(__b_p1, 3), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fed2a0 + 0xfed174, uRam00fed2a4, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fed2a4, 2);
     stub_Array_json(&iStack_100, __b_p1);
-    stub_Ogre_LogMessage(iRam00fed2a8 + 0xfed18e, iStack_100);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_100);
     iVar11 = *(int *)(uintptr_t)(iVar11 + iRam00fed280);
     if ((iStack_100 + -0xc != iVar11) &&
        (iVar2 = stub_func_0x018858cc(iStack_100 + -4, 0xffffffff), iVar2 < 1)) {
       stub_func_0x01871148(iStack_100 + -0xc, aiStack_e4);
     }
     stub_Array_json(&iStack_fc, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_fc, 0, iRam00fed2ac + 0xfed1b4, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_fc, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00fed2b0;
     aiStack_e4[0] = *piVar4;
     *piVar4 = iVar11 + 0xc;
@@ -7242,16 +7242,16 @@ LAB_00fed118:
   stub_func_0x01871e10(&iStack_f8, uVar5);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 5) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 4), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fed600 + 0xfed2fc, uRam00fed604, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fed604, 2);
     stub_Array_json(&iStack_f4, __b_p1);
-    stub_Ogre_LogMessage(iRam00fed608 + 0xfed316, iStack_f4);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_f4);
     iVar11 = *(int *)(uintptr_t)(iVar11 + iRam00fed5fc);
     if ((iStack_f4 + -0xc != iVar11) &&
        (iVar2 = stub_func_0x018858cc(iStack_f4 + -4, 0xffffffff), iVar2 < 1)) {
       stub_func_0x01871148(iStack_f4 + -0xc, aiStack_e4);
     }
     stub_Array_json(&iStack_f0, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_f0, 0, iRam00fed60c + 0xfed33c, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_f0, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00fed610;
     aiStack_e4[0] = *piVar4;
     *piVar4 = iVar11 + 0xc;
@@ -7340,9 +7340,9 @@ void MiniCodeActionDealer::action_notifyfaceYawChanged(uintptr_t p1, uintptr_t p
 
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fed8f8 + 0xfed7a4, uRam00fed8fc, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fed8fc, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00fed900 + 0xfed7b8, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar2 = *(int *)(uintptr_t)(iRam00fed904 + 0xfed7c8);
     if (iStack_24 + -0xc != iVar2) {
       iVar9 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -7351,7 +7351,7 @@ void MiniCodeActionDealer::action_notifyfaceYawChanged(uintptr_t p1, uintptr_t p
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fed908 + 0xfed7e4, 0x19));
+    piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar9 = iRam00fed90c;
     iStack_24 = *piVar6;
     *piVar6 = iVar2 + 0xc;
@@ -7409,9 +7409,9 @@ void MiniCodeActionDealer::action_setMute(uintptr_t p1, uintptr_t p2, uintptr_t 
   iVar6 = iRam00fedac8 + 0xfed92c;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fedad4 + 0xfed97c, uRam00fedad8, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fedad8, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00fedadc + 0xfed990, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00fedae0);
     if (iStack_24 + -0xc != iVar6) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -7420,7 +7420,7 @@ void MiniCodeActionDealer::action_setMute(uintptr_t p1, uintptr_t p2, uintptr_t 
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fedae4 + 0xfed9ba, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00fedae8;
     iStack_24 = *piVar4;
     *piVar4 = iVar6 + 0xc;
@@ -7479,9 +7479,9 @@ void MiniCodeActionDealer::action_changeRoleName(uintptr_t p1, uintptr_t p2, uin
   iVar7 = iRam00fedde0 + 0xfedb02;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00feddfc + 0xfedbca, uRam00fede00, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fede00, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00fede04 + 0xfedbde, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar7 = *(int *)(uintptr_t)(iVar7 + iRam00feddf0);
     if (iStack_24 + -0xc != iVar7) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -7490,7 +7490,7 @@ void MiniCodeActionDealer::action_changeRoleName(uintptr_t p1, uintptr_t p2, uin
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fede08 + 0xfedc08, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00fede0c;
     iStack_24 = *piVar4;
     *piVar4 = iVar7 + 0xc;
@@ -7532,9 +7532,9 @@ void MiniCodeActionDealer::action_changeRoleName(uintptr_t p1, uintptr_t p2, uin
       }
       return;
     }
-    stub_Ogre_LogSetCurParam(iRam00fedde4 + 0xfedb3c, uRam00fedde8, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fedde8, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00feddec + 0xfedb50, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar7 = *(int *)(uintptr_t)(iVar7 + iRam00feddf0);
     if (iStack_24 + -0xc != iVar7) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -7543,7 +7543,7 @@ void MiniCodeActionDealer::action_changeRoleName(uintptr_t p1, uintptr_t p2, uin
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00feddf4 + 0xfedb7a, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00feddf8;
     iStack_24 = *piVar4;
     *piVar4 = iVar7 + 0xc;
@@ -7592,9 +7592,9 @@ uintptr_t MiniCodeActionDealer::action_setMapLabel(uintptr_t p1, uintptr_t p2, u
   iVar8 = iRam00fedfe8 + 0xfede28;
   uVar2 = stub_Array_size(__b_p1);
   if ((uVar2 < 2) || (iVar3 = stub_func_0x00fe01b0(__b_p1, 1), iVar3 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fedff8 + 0xfede92, uRam00fedffc, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fedffc, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00fee000 + 0xfedea6, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar8 = *(int *)(uintptr_t)(iVar8 + iRam00fee004);
     if (iStack_24 + -0xc != iVar8) {
       iVar3 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -7603,7 +7603,7 @@ uintptr_t MiniCodeActionDealer::action_setMapLabel(uintptr_t p1, uintptr_t p2, u
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fee008 + 0xfedece, 0x19));
+    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar3 = iRam00fee00c;
     iStack_24 = *piVar5;
     *piVar5 = iVar8 + 0xc;
@@ -7634,7 +7634,7 @@ uintptr_t MiniCodeActionDealer::action_setMapLabel(uintptr_t p1, uintptr_t p2, u
     if ((lVar11 < 1) ||
        (iVar8 = stub_ClientCSMgr_findWorldDesc(**(uint32_t **)(uintptr_t)(iVar8 + iRam00fedff0), uVar7, (int)(uintptr_t)lVar11, uVar7),
        iVar8 == 0)) {
-      stub_func_0x0187157c(__b_p2, iRam00fee010 + 0xfedf3c, 4);
+      stub_func_0x0187157c(__b_p2, ("[-1]"), 4);
     }
     else {
       uVar1 = __aeabi_d2iz(uVar9, uVar10);
@@ -7666,9 +7666,9 @@ void MiniCodeActionDealer::action_setMapOpenCode(uintptr_t p1, uintptr_t p2, uin
   iVar7 = iRam00fee1b4 + 0xfee028;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fee1c0 + 0xfee080, 0xa50, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), 0xa50, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00fee1c4 + 0xfee094, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar7 = *(int *)(uintptr_t)(iVar7 + iRam00fee1c8);
     if (iStack_24 + -0xc != iVar7) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -7677,7 +7677,7 @@ void MiniCodeActionDealer::action_setMapOpenCode(uintptr_t p1, uintptr_t p2, uin
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fee1cc + 0xfee0be, 0x19));
+    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00fee1d0;
     iStack_24 = *piVar5;
     *piVar5 = iVar7 + 0xc;
@@ -7733,9 +7733,9 @@ uintptr_t MiniCodeActionDealer::action_setMapOpenMode(uintptr_t p1, uintptr_t p2
   iVar7 = iRam00fee3b0 + 0xfee1e8;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fee3c4 + 0xfee25a, uRam00fee3c8, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fee3c8, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00fee3cc + 0xfee26e, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar7 = *(int *)(uintptr_t)(iVar7 + iRam00fee3d0);
     if (iStack_24 + -0xc != iVar7) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -7744,7 +7744,7 @@ uintptr_t MiniCodeActionDealer::action_setMapOpenMode(uintptr_t p1, uintptr_t p2
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fee3d4 + 0xfee296, 0x19));
+    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00fee3d8;
     iStack_24 = *piVar5;
     *piVar5 = iVar7 + 0xc;
@@ -7775,7 +7775,7 @@ uintptr_t MiniCodeActionDealer::action_setMapOpenMode(uintptr_t p1, uintptr_t p2
     if ((lVar10 < 1) ||
        (iVar2 = stub_ClientCSMgr_findWorldDesc(**(uint32_t **)(uintptr_t)(iVar7 + iRam00fee3b8), uVar4, (int)(uintptr_t)lVar10, uVar4),
        iVar2 == 0)) {
-      stub_func_0x0187157c(__b_p2, iRam00fee3dc + 0xfee304, 4);
+      stub_func_0x0187157c(__b_p2, ("[-1]"), 4);
     }
     else {
       iVar2 = **(int **)(uintptr_t)(iVar7 + iRam00fee3bc);
@@ -7812,9 +7812,9 @@ uintptr_t MiniCodeActionDealer::action_setMapCanRecord(uintptr_t p1, uintptr_t p
   iVar8 = iRam00fee5b4 + 0xfee3f4;
   uVar2 = stub_Array_size(__b_p1);
   if ((uVar2 < 2) || (iVar3 = stub_func_0x00fe01b0(__b_p1, 1), iVar3 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fee5c4 + 0xfee45e, uRam00fee5c8, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fee5c8, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00fee5cc + 0xfee472, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar8 = *(int *)(uintptr_t)(iVar8 + iRam00fee5d0);
     if (iStack_24 + -0xc != iVar8) {
       iVar3 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -7823,7 +7823,7 @@ uintptr_t MiniCodeActionDealer::action_setMapCanRecord(uintptr_t p1, uintptr_t p
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fee5d4 + 0xfee49a, 0x19));
+    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar3 = iRam00fee5d8;
     iStack_24 = *piVar5;
     *piVar5 = iVar8 + 0xc;
@@ -7854,7 +7854,7 @@ uintptr_t MiniCodeActionDealer::action_setMapCanRecord(uintptr_t p1, uintptr_t p
     if ((lVar11 < 1) ||
        (iVar8 = stub_ClientCSMgr_findWorldDesc(**(uint32_t **)(uintptr_t)(iVar8 + iRam00fee5bc), uVar7, (int)(uintptr_t)lVar11, uVar7),
        iVar8 == 0)) {
-      stub_func_0x0187157c(__b_p2, iRam00fee5dc + 0xfee508, 4);
+      stub_func_0x0187157c(__b_p2, ("[-1]"), 4);
     }
     else {
       uVar1 = __aeabi_d2iz(uVar9, uVar10);
@@ -7894,9 +7894,9 @@ void MiniCodeActionDealer::action_setGameRule(uintptr_t p1, uintptr_t p2, uintpt
   else {
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00fee95c + 0xfee6d4, uRam00fee960, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fee960, 2);
       stub_Array_json(&iStack_24, __b_p1);
-      stub_Ogre_LogMessage(iRam00fee964 + 0xfee6e8, iStack_24);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
       iVar10 = *(int *)(uintptr_t)(iVar10 + iRam00fee950);
       if (iStack_24 + -0xc != iVar10) {
         iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -7905,7 +7905,7 @@ void MiniCodeActionDealer::action_setGameRule(uintptr_t p1, uintptr_t p2, uintpt
         }
       }
       stub_Array_json(&iStack_28, __b_p1);
-      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fee968 + 0xfee712, 0x19));
+      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam00fee96c;
       iStack_24 = *piVar4;
       *piVar4 = iVar10 + 0xc;
@@ -7928,9 +7928,9 @@ void MiniCodeActionDealer::action_setGameRule(uintptr_t p1, uintptr_t p2, uintpt
       uVar8 = puVar3[1];
       uVar1 = stub_Array_size(__b_p1);
       if ((uVar1 < 3) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 2), iVar2 == 0)) {
-        stub_Ogre_LogSetCurParam(iRam00fee944 + 0xfee646, uRam00fee948, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fee948, 2);
         stub_Array_json(&iStack_24, __b_p1);
-        stub_Ogre_LogMessage(iRam00fee94c + 0xfee65a, iStack_24);
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
         iVar10 = *(int *)(uintptr_t)(iVar10 + iRam00fee950);
         if (iStack_24 + -0xc != iVar10) {
           iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -7939,7 +7939,7 @@ void MiniCodeActionDealer::action_setGameRule(uintptr_t p1, uintptr_t p2, uintpt
           }
         }
         stub_Array_json(&iStack_28, __b_p1);
-        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fee954 + 0xfee684, 0x19));
+        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar2 = iRam00fee958;
         iStack_24 = *piVar4;
         *piVar4 = iVar10 + 0xc;
@@ -7971,9 +7971,9 @@ void MiniCodeActionDealer::action_setGameRule(uintptr_t p1, uintptr_t p2, uintpt
           stub_func_0x0187157c(__b_p2, iRam00fee988 + 0xfee8b6, 3);
           return;
         }
-        stub_Ogre_LogSetCurParam(iRam00fee974 + 0xfee7b2, uRam00fee978, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fee978, 2);
         stub_Array_json(&iStack_24, __b_p1);
-        stub_Ogre_LogMessage(iRam00fee97c + 0xfee7c6, iStack_24);
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
         iVar10 = *(int *)(uintptr_t)(iVar10 + iRam00fee950);
         if (iStack_24 + -0xc != iVar10) {
           iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -7982,7 +7982,7 @@ void MiniCodeActionDealer::action_setGameRule(uintptr_t p1, uintptr_t p2, uintpt
           }
         }
         stub_Array_json(&iStack_28, __b_p1);
-        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fee980 + 0xfee7f0, 0x19));
+        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar2 = iRam00fee984;
         iStack_24 = *piVar4;
         *piVar4 = iVar10 + 0xc;
@@ -8026,9 +8026,9 @@ void MiniCodeActionDealer::action_setAutoSaveMode(uintptr_t p1, uintptr_t p2, ui
 
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00feebc0 + 0xfeea86, uRam00feebc4, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00feebc4, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00feebc8 + 0xfeea9a, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar2 = *(int *)(uintptr_t)(iRam00feebcc + 0xfeeaaa);
     if (iStack_24 + -0xc != iVar2) {
       iVar5 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -8037,7 +8037,7 @@ void MiniCodeActionDealer::action_setAutoSaveMode(uintptr_t p1, uintptr_t p2, ui
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00feebd0 + 0xfeeac6, 0x19));
+    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar5 = iRam00feebd4;
     iStack_24 = *piVar3;
     *piVar3 = iVar2 + 0xc;
@@ -8090,9 +8090,9 @@ void MiniCodeActionDealer::action_getNewMapPath(uintptr_t p1, uintptr_t p2, uint
   iVar7 = iRam00feeec4 + 0xfeebf2;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar9 = stub_func_0x00fe01b0(__b_p1, 1), iVar9 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00feeef4 + 0xfeed3a, uRam00feeef8, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00feeef8, 2);
     stub_Array_json(aiStack_120, __b_p1);
-    stub_Ogre_LogMessage(iRam00feeefc + 0xfeed4e, aiStack_120[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_120[0]);
     iVar7 = *(int *)(uintptr_t)(iVar7 + iRam00feeed4);
     if (aiStack_120[0] + -0xc != iVar7) {
       iVar9 = stub_func_0x018858cc(aiStack_120[0] + -4, 0xffffffff);
@@ -8101,7 +8101,7 @@ void MiniCodeActionDealer::action_getNewMapPath(uintptr_t p1, uintptr_t p2, uint
       }
     }
     stub_Array_json(aiStack_160, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_160, 0, iRam00feef00 + 0xfeed7a, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_160, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar9 = iRam00feef04;
     aiStack_120[0] = *piVar4;
     *piVar4 = iVar7 + 0xc;
@@ -8143,7 +8143,7 @@ void MiniCodeActionDealer::action_getNewMapPath(uintptr_t p1, uintptr_t p2, uint
     } while (iVar5 != 0);
     iVar5 = *(int *)(uintptr_t)(iVar7 + iRam00feeed4);
     iStack_168 = iVar5 + 0xc;
-    stub_func_0x00642448(aiStack_120, iRam00feeed8 + 0xfeec6e, iVar9, uVar8);
+    stub_func_0x00642448(aiStack_120, ("data/w%lld"), iVar9, uVar8);
     stub_FileManager_gamePath2StdioPath(**(uint32_t **)(uintptr_t)(iVar7 + iRam00feeedc), &iStack_168, aiStack_120);
     uVar3 = stub_MiniCodeFileManager_getInstance();
     stub_MiniCodeFileManager_createDirectory(uVar3, iStack_168);
@@ -8151,7 +8151,7 @@ void MiniCodeActionDealer::action_getNewMapPath(uintptr_t p1, uintptr_t p2, uint
     uVar3 = stub_MiniCodeUtils_getInstance();
     stub_MiniCodeUtils_ANSItoUTF8(uVar3, &iStack_164);
     stub_func_0x0064240c(aiStack_160, 0, 0x40);
-    stub_func_0x00642448(aiStack_160, iRam00feeee4 + 0xfeeccc, iVar9, uVar8);
+    stub_func_0x00642448(aiStack_160, ("%lld"), iVar9, uVar8);
     stub_func_0x0187157c(__b_p2, iRam00feeee8 + 0xfeecda, 3);
     uVar3 = stub_func_0x00642430(aiStack_160);
     stub_func_0x01871b44(__b_p2, aiStack_160, uVar3);
@@ -8191,9 +8191,9 @@ void MiniCodeActionDealer::action_getOneMapPath(uintptr_t p1, uintptr_t p2, uint
   iVar7 = iRam00fef108 + 0xfeef1c;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fef120 + 0xfeefb8, uRam00fef124, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fef124, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00fef128 + 0xfeefcc, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar7 = *(int *)(uintptr_t)(iVar7 + iRam00fef11c);
     if (iStack_24 + -0xc != iVar7) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -8202,7 +8202,7 @@ void MiniCodeActionDealer::action_getOneMapPath(uintptr_t p1, uintptr_t p2, uint
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fef12c + 0xfeeff6, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00fef130;
     iStack_24 = *piVar4;
     *piVar4 = iVar7 + 0xc;
@@ -8297,9 +8297,9 @@ uintptr_t MiniCodeActionDealer::action_uploadRecord(uintptr_t p1, uintptr_t p2, 
   iVar14 = iVar14 + 0xfef168;
   uVar2 = stub_Array_size(__b_p1);
   if ((uVar2 < 2) || (iVar3 = stub_func_0x00fe01b0(__b_p1, 1), iVar3 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fef428 + 0xfef232, 0xbc0, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), 0xbc0, 2);
     stub_Array_json(aiStack_e4, __b_p1);
-    stub_Ogre_LogMessage(iRam00fef42c + 0xfef246, aiStack_e4[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_e4[0]);
     iVar14 = *(int *)(uintptr_t)(iVar14 + iRam00fef41c);
     if (aiStack_e4[0] + -0xc != iVar14) {
       iVar3 = stub_func_0x018858cc(aiStack_e4[0] + -4, 0xffffffff);
@@ -8308,7 +8308,7 @@ uintptr_t MiniCodeActionDealer::action_uploadRecord(uintptr_t p1, uintptr_t p2, 
       }
     }
     stub_Array_json(&iStack_e8, __b_p1);
-    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, iRam00fef430 + 0xfef272, 0x19));
+    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar3 = iRam00fef434;
     aiStack_e4[0] = *piVar5;
     *piVar5 = iVar14 + 0xc;
@@ -8337,9 +8337,9 @@ LAB_00fef2b6:
   uVar11 = puVar4[1];
   uVar2 = stub_Array_size(__b_p1);
   if ((uVar2 < 3) || (iVar3 = stub_func_0x00fe0188(__b_p1, 2), iVar3 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fef410 + 0xfef1a0, uRam00fef414, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fef414, 2);
     stub_Array_json(aiStack_e4, __b_p1);
-    stub_Ogre_LogMessage(iRam00fef418 + 0xfef1b4, aiStack_e4[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_e4[0]);
     iVar14 = *(int *)(uintptr_t)(iVar14 + iRam00fef41c);
     if (aiStack_e4[0] + -0xc != iVar14) {
       iVar3 = stub_func_0x018858cc(aiStack_e4[0] + -4, 0xffffffff);
@@ -8348,7 +8348,7 @@ LAB_00fef2b6:
       }
     }
     stub_Array_json(&iStack_e8, __b_p1);
-    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, iRam00fef420 + 0xfef1e0, 0x19));
+    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar3 = iRam00fef424;
     aiStack_e4[0] = *piVar5;
     *piVar5 = iVar14 + 0xc;
@@ -8370,16 +8370,16 @@ LAB_00fef2b6:
   stub_func_0x01871e10(&iStack_12c, uVar6);
   uVar2 = stub_Array_size(__b_p1);
   if ((uVar2 < 4) || (iVar3 = stub_func_0x00fe01b0(__b_p1, 3), iVar3 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fef438 + 0xfef312, uRam00fef43c, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fef43c, 2);
     stub_Array_json(&iStack_128, __b_p1);
-    stub_Ogre_LogMessage(iRam00fef440 + 0xfef32c, iStack_128);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_128);
     iVar3 = *(int *)(uintptr_t)(iVar14 + iRam00fef41c);
     if ((iStack_128 + -0xc != iVar3) &&
        (iVar14 = stub_func_0x018858cc(iStack_128 + -4, 0xffffffff), iVar14 < 1)) {
       stub_func_0x01871148(iStack_128 + -0xc, aiStack_e4);
     }
     stub_Array_json(&iStack_124, __b_p1);
-    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_124, 0, iRam00fef444 + 0xfef352, 0x19));
+    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_124, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar14 = iRam00fef448;
     aiStack_e4[0] = *piVar5;
     *piVar5 = iVar3 + 0xc;
@@ -8402,16 +8402,16 @@ LAB_00fef2b6:
     uVar12 = puVar4[1];
     uVar2 = stub_Array_size(__b_p1);
     if ((uVar2 < 5) || (iVar3 = stub_func_0x00fe01b0(__b_p1, 4), iVar3 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00fef7a4 + 0xfef48a, uRam00fef7a8, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fef7a8, 2);
       stub_Array_json(&iStack_120, __b_p1);
-      stub_Ogre_LogMessage(iRam00fef7ac + 0xfef4a4, iStack_120);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_120);
       iVar3 = *(int *)(uintptr_t)(iVar14 + iRam00fef7a0);
       if ((iStack_120 + -0xc != iVar3) &&
          (iVar14 = stub_func_0x018858cc(iStack_120 + -4, 0xffffffff), iVar14 < 1)) {
         stub_func_0x01871148(iStack_120 + -0xc, aiStack_e4);
       }
       stub_Array_json(&iStack_11c, __b_p1);
-      piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_11c, 0, iRam00fef7b0 + 0xfef4ca, 0x19));
+      piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_11c, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar14 = iRam00fef7b4;
       aiStack_e4[0] = *piVar5;
       *piVar5 = iVar3 + 0xc;
@@ -8439,15 +8439,15 @@ LAB_00fef2b6:
         stub_func_0x01871e10(&iStack_118, uVar8);
         uVar2 = stub_Array_size(__b_p1);
         if ((uVar2 < 7) || (iVar3 = stub_func_0x00fe0188(__b_p1, 6), iVar3 == 0)) {
-          stub_Ogre_LogSetCurParam(iRam00fef7cc + 0xfef6ca, uRam00fef7d0, 2);
+          stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fef7d0, 2);
           stub_Array_json(&iStack_108, __b_p1);
-          stub_Ogre_LogMessage(iRam00fef7d4 + 0xfef6e4, iStack_108);
+          stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_108);
           iVar3 = *(int *)(uintptr_t)(iVar14 + iRam00fef7a0);
           if (iStack_108 + -0xc != iVar3) {
             stub_func_0x00fe0168(iStack_108 + -0xc, aiStack_e4);
           }
           stub_Array_json(&iStack_fc, __b_p1);
-          piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_fc, 0, iRam00fef7d8 + 0xfef70a, 0x19));
+          piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_fc, 0, ("[-1001, \"json parse err\","), 0x19));
           iVar14 = iRam00fef7dc;
           aiStack_e4[0] = *piVar5;
           *piVar5 = iVar3 + 0xc;
@@ -8599,16 +8599,16 @@ LAB_00fef2b6:
         }
         goto LAB_00fef3ae;
       }
-      stub_Ogre_LogSetCurParam(iRam00fef7b8 + 0xfef588, uRam00fef7bc, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fef7bc, 2);
       stub_Array_json(&iStack_110, __b_p1);
-      stub_Ogre_LogMessage(iRam00fef7c0 + 0xfef5a2, iStack_110);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_110);
       iVar3 = *(int *)(uintptr_t)(iVar14 + iRam00fef7a0);
       iVar14 = iStack_110 + -0xc;
       if ((iVar14 != iVar3) && (iVar7 = stub_func_0x018858cc(iStack_110 + -4, 0xffffffff), iVar7 < 1)) {
         stub_func_0x01871148(iVar14, aiStack_e4);
       }
       stub_Array_json(&iStack_10c, __b_p1);
-      piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_10c, 0, iRam00fef7c4 + 0xfef5ca, 0x19));
+      piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_10c, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar14 = iRam00fef7c8;
       aiStack_e4[0] = *piVar5;
       *piVar5 = iVar3 + 0xc;
@@ -8699,9 +8699,9 @@ uintptr_t MiniCodeActionDealer::action_finishRecordAndUpload(uintptr_t p1, uintp
   iVar14 = iVar14 + 0xfefec4;
   uVar2 = stub_Array_size(__b_p1);
   if ((uVar2 < 2) || (iVar3 = stub_func_0x00fe01b0(__b_p1, 1), iVar3 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff017c + 0xfeff8a, uRam00ff0180, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff0180, 2);
     stub_Array_json(aiStack_e4, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff0184 + 0xfeff9e, aiStack_e4[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_e4[0]);
     iVar14 = *(int *)(uintptr_t)(iVar14 + iRam00ff0170);
     if (aiStack_e4[0] + -0xc != iVar14) {
       iVar3 = stub_func_0x018858cc(aiStack_e4[0] + -4, 0xffffffff);
@@ -8710,7 +8710,7 @@ uintptr_t MiniCodeActionDealer::action_finishRecordAndUpload(uintptr_t p1, uintp
       }
     }
     stub_Array_json(&iStack_e8, __b_p1);
-    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, iRam00ff0188 + 0xfeffc8, 0x19));
+    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar3 = iRam00ff018c;
     aiStack_e4[0] = *piVar5;
     *piVar5 = iVar14 + 0xc;
@@ -8739,9 +8739,9 @@ LAB_00ff000c:
   uVar11 = puVar4[1];
   uVar2 = stub_Array_size(__b_p1);
   if ((uVar2 < 3) || (iVar3 = stub_func_0x00fe0188(__b_p1, 2), iVar3 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff0164 + 0xfefefc, uRam00ff0168, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff0168, 2);
     stub_Array_json(aiStack_e4, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff016c + 0xfeff10, aiStack_e4[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_e4[0]);
     iVar14 = *(int *)(uintptr_t)(iVar14 + iRam00ff0170);
     if (aiStack_e4[0] + -0xc != iVar14) {
       iVar3 = stub_func_0x018858cc(aiStack_e4[0] + -4, 0xffffffff);
@@ -8750,7 +8750,7 @@ LAB_00ff000c:
       }
     }
     stub_Array_json(&iStack_e8, __b_p1);
-    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, iRam00ff0174 + 0xfeff3a, 0x19));
+    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar3 = iRam00ff0178;
     aiStack_e4[0] = *piVar5;
     *piVar5 = iVar14 + 0xc;
@@ -8772,16 +8772,16 @@ LAB_00ff000c:
   stub_func_0x01871e10(&iStack_134, uVar6);
   uVar2 = stub_Array_size(__b_p1);
   if ((uVar2 < 4) || (iVar3 = stub_func_0x00fe01b0(__b_p1, 3), iVar3 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff0190 + 0xff0068, uRam00ff0194, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff0194, 2);
     stub_Array_json(&iStack_130, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff0198 + 0xff0082, iStack_130);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_130);
     iVar14 = *(int *)(uintptr_t)(iVar14 + iRam00ff0170);
     if ((iStack_130 + -0xc != iVar14) &&
        (iVar3 = stub_func_0x018858cc(iStack_130 + -4, 0xffffffff), iVar3 < 1)) {
       stub_func_0x01871148(iStack_130 + -0xc, aiStack_e4);
     }
     stub_Array_json(&iStack_12c, __b_p1);
-    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_12c, 0, iRam00ff019c + 0xff00a8, 0x19));
+    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_12c, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar3 = iRam00ff01a0;
     aiStack_e4[0] = *piVar5;
     *piVar5 = iVar14 + 0xc;
@@ -8804,16 +8804,16 @@ LAB_00ff000c:
     uVar12 = puVar4[1];
     uVar2 = stub_Array_size(__b_p1);
     if ((uVar2 < 5) || (iVar3 = stub_func_0x00fe01b0(__b_p1, 4), iVar3 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00ff050c + 0xff01e2, uRam00ff0510, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff0510, 2);
       stub_Array_json(&iStack_128, __b_p1);
-      stub_Ogre_LogMessage(iRam00ff0514 + 0xff01fc, iStack_128);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_128);
       iVar14 = *(int *)(uintptr_t)(iVar14 + iRam00ff0508);
       if ((iStack_128 + -0xc != iVar14) &&
          (iVar3 = stub_func_0x018858cc(iStack_128 + -4, 0xffffffff), iVar3 < 1)) {
         stub_func_0x01871148(iStack_128 + -0xc, aiStack_e4);
       }
       stub_Array_json(&iStack_124, __b_p1);
-      piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_124, 0, iRam00ff0518 + 0xff0222, 0x19));
+      piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_124, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar3 = iRam00ff051c;
       aiStack_e4[0] = *piVar5;
       *piVar5 = iVar14 + 0xc;
@@ -8841,15 +8841,15 @@ LAB_00ff000c:
         stub_func_0x01871e10(&iStack_118, uVar8);
         uVar2 = stub_Array_size(__b_p1);
         if ((uVar2 < 7) || (iVar3 = stub_func_0x00fe0188(__b_p1, 6), iVar3 == 0)) {
-          stub_Ogre_LogSetCurParam(iRam00ff0534 + 0xff041a, uRam00ff0538, 2);
+          stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff0538, 2);
           stub_Array_json(&iStack_110, __b_p1);
-          stub_Ogre_LogMessage(iRam00ff053c + 0xff0434, iStack_110);
+          stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_110);
           iVar14 = *(int *)(uintptr_t)(iVar14 + iRam00ff0508);
           if (iStack_110 + -0xc != iVar14) {
             stub_func_0x00fe0168(iStack_110 + -0xc, aiStack_e4);
           }
           stub_Array_json(&iStack_10c, __b_p1);
-          piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_10c, 0, iRam00ff0540 + 0xff0458, 0x19));
+          piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_10c, 0, ("[-1001, \"json parse err\","), 0x19));
           iVar3 = iRam00ff0544;
           aiStack_e4[0] = *piVar5;
           *piVar5 = iVar14 + 0xc;
@@ -8873,15 +8873,15 @@ LAB_00ff000c:
           stub_func_0x01871e10(&iStack_114, uVar8);
           uVar2 = stub_Array_size(__b_p1);
           if ((uVar2 < 8) || (iVar3 = stub_func_0x00fe01b0(__b_p1, 7), iVar3 == 0)) {
-            stub_Ogre_LogSetCurParam(iRam00ff08c8 + 0xff05aa, uRam00ff08cc, 2);
+            stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff08cc, 2);
             stub_Array_json(&iStack_108, __b_p1);
-            stub_Ogre_LogMessage(iRam00ff08d0 + 0xff05c4, iStack_108);
+            stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_108);
             iVar14 = *(int *)(uintptr_t)(iVar14 + iRam00ff08c4);
             if (iStack_108 + -0xc != iVar14) {
               stub_func_0x00fe0168(iStack_108 + -0xc, aiStack_e4);
             }
             stub_Array_json(&iStack_fc, __b_p1);
-            piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_fc, 0, iRam00ff08d4 + 0xff05ea, 0x19));
+            piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_fc, 0, ("[-1001, \"json parse err\","), 0x19));
             iVar3 = iRam00ff08d8;
             aiStack_e4[0] = *piVar5;
             *piVar5 = iVar14 + 0xc;
@@ -9012,16 +9012,16 @@ LAB_00ff000c:
         }
         goto LAB_00ff0102;
       }
-      stub_Ogre_LogSetCurParam(iRam00ff0520 + 0xff02de, uRam00ff0524, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff0524, 2);
       stub_Array_json(&iStack_120, __b_p1);
-      stub_Ogre_LogMessage(iRam00ff0528 + 0xff02f8, iStack_120);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_120);
       iVar14 = *(int *)(uintptr_t)(iVar14 + iRam00ff0508);
       if ((iStack_120 + -0xc != iVar14) &&
          (iVar3 = stub_func_0x018858cc(iStack_120 + -4, 0xffffffff), iVar3 < 1)) {
         stub_func_0x01871148(iStack_120 + -0xc, aiStack_e4);
       }
       stub_Array_json(&iStack_11c, __b_p1);
-      piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_11c, 0, iRam00ff052c + 0xff031e, 0x19));
+      piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_11c, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar3 = iRam00ff0530;
       aiStack_e4[0] = *piVar5;
       *piVar5 = iVar14 + 0xc;
@@ -9075,9 +9075,9 @@ void MiniCodeActionDealer::action_setStarMode(uintptr_t p1, uintptr_t p2, uintpt
 
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff0e24 + 0xff0cd6, uRam00ff0e28, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff0e28, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff0e2c + 0xff0cea, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar2 = *(int *)(uintptr_t)(iRam00ff0e30 + 0xff0cfa);
     if (iStack_24 + -0xc != iVar2) {
       iVar6 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -9086,7 +9086,7 @@ void MiniCodeActionDealer::action_setStarMode(uintptr_t p1, uintptr_t p2, uintpt
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00ff0e34 + 0xff0d16, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar6 = iRam00ff0e38;
     iStack_24 = *piVar4;
     *piVar4 = iVar2 + 0xc;
@@ -9146,9 +9146,9 @@ void MiniCodeActionDealer::action_callLuaForTest(uintptr_t p1, uintptr_t p2, uin
   iVar9 = iRam00ff1194 + 0xff0e56;
   uVar2 = stub_Array_size(__b_p1);
   if ((uVar2 < 2) || (iVar7 = stub_func_0x00fe0188(__b_p1, 1), iVar7 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff11b0 + 0xff0f6e, uRam00ff11b4, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff11b4, 2);
     stub_Array_json(aiStack_128, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff11b8 + 0xff0f84, aiStack_128[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_128[0]);
     iVar9 = *(int *)(uintptr_t)(iVar9 + iRam00ff1198);
     if (aiStack_128[0] + -0xc != iVar9) {
       iVar7 = stub_func_0x018858cc(aiStack_128[0] + -4, 0xffffffff);
@@ -9157,7 +9157,7 @@ void MiniCodeActionDealer::action_callLuaForTest(uintptr_t p1, uintptr_t p2, uin
       }
     }
     stub_Array_json(aiStack_1b0 + 2, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_1b0 + 2, 0, iRam00ff11bc + 0xff0fb0, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_1b0 + 2, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar7 = iRam00ff11c0;
     aiStack_128[0] = *piVar4;
     *piVar4 = iVar9 + 0xc;
@@ -9184,16 +9184,16 @@ void MiniCodeActionDealer::action_callLuaForTest(uintptr_t p1, uintptr_t p2, uin
     stub_func_0x01871e10(&iStack_1bc, uVar3);
     uVar2 = stub_Array_size(__b_p1);
     if ((uVar2 < 3) || (iVar7 = stub_func_0x00fe01b0(__b_p1, 2), iVar7 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00ff119c + 0xff0ea0, uRam00ff11a0, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff11a0, 2);
       stub_Array_json(aiStack_1b0 + 1, __b_p1);
-      stub_Ogre_LogMessage(iRam00ff11a4 + 0xff0ebe, aiStack_1b0[1]);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_1b0[1]);
       iVar9 = *(int *)(uintptr_t)(iVar9 + iRam00ff1198);
       if ((aiStack_1b0[1] + -0xc != iVar9) &&
          (iVar7 = stub_func_0x018858cc(aiStack_1b0[1] + -4, 0xffffffff), iVar7 < 1)) {
         stub_func_0x01871148(aiStack_1b0[1] + -0xc, aiStack_128);
       }
       stub_Array_json(aiStack_1b0 + 2, __b_p1);
-      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_1b0 + 2, 0, iRam00ff11a8 + 0xff0eea, 0x19));
+      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_1b0 + 2, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar7 = iRam00ff11ac;
       aiStack_128[0] = *piVar4;
       *piVar4 = iVar9 + 0xc;
@@ -9250,7 +9250,7 @@ void MiniCodeActionDealer::action_callLuaForTest(uintptr_t p1, uintptr_t p2, uin
             uVar2 = stub_func_0x01870cd8(piVar1, iRam00ff13f0 + 0xff124a, 0xffffffff, 1);
             if (uVar2 != 0xffffffff) {
               if (*(uint *)(uintptr_t)(aiStack_1b0[1] + -0xc) < uVar2) {
-                stub_func_0x018702cc(iRam00ff13fc + 0xff139e, iRam00ff1400 + 0xff13a0, uVar2);
+                stub_func_0x018702cc(("%s: __pos (which is %zu) > this->size() (which is %zu)"), ("basic_string::erase"), uVar2);
                 if (aiStack_1b0[1] + -0xc != iVar9) {
                   stub_func_0x00fe0168(aiStack_1b0[1] + -0xc, piVar4);
                 }
@@ -9273,10 +9273,10 @@ void MiniCodeActionDealer::action_callLuaForTest(uintptr_t p1, uintptr_t p2, uin
               }
               stub_func_0x018711d4(piVar1, uVar2, *(uint *)(uintptr_t)(aiStack_1b0[1] + -0xc) - uVar2, 0);
             }
-            stub_func_0x00642460(piVar4, 0x80, iRam00ff13f4 + 0xff127c, iStack_1b8, aiStack_1b0[1]);
+            stub_func_0x00642460(piVar4, 0x80, ("[0,0,%d,%s]"), iStack_1b8, aiStack_1b0[1]);
           }
           else {
-            stub_func_0x00642448(piVar4, iRam00ff11d8 + 0xff1164);
+            stub_func_0x00642448(piVar4, ("[0,0,%d]"));
           }
           uVar3 = stub_func_0x00642430(piVar4);
           stub_func_0x0187157c(__b_p2, piVar4, uVar3);
@@ -9288,7 +9288,7 @@ void MiniCodeActionDealer::action_callLuaForTest(uintptr_t p1, uintptr_t p2, uin
         while (iVar6 = stub_func_0x01870a7c(&iStack_1b4, iVar8, 0, 1), iVar6 != -1) {
           stub_func_0x018720e4(&iStack_1b4, iVar6, 1, iVar7, 1);
         }
-        stub_func_0x0187157c(__b_p2, iRam00ff11d0 + 0xff10d4, 7);
+        stub_func_0x0187157c(__b_p2, ("[0,-1,'"), 7);
         stub_func_0x018719ac(__b_p2, &iStack_1b4);
         stub_func_0x01871b44(__b_p2, iRam00ff11d4 + 0xff10e8, 2);
       }
@@ -9338,9 +9338,9 @@ void MiniCodeActionDealer::action_callLuaStringForTask(uintptr_t p1, uintptr_t p
   iVar8 = iRam00ff175c + 0xff141a;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar6 = stub_func_0x00fe0188(__b_p1, 1), iVar6 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff1784 + 0xff1550, uRam00ff1788, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff1788, 2);
     stub_Array_json(aiStack_128, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff178c + 0xff1566, aiStack_128[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_128[0]);
     iVar8 = *(int *)(uintptr_t)(iVar8 + iRam00ff1764);
     if (aiStack_128[0] + -0xc != iVar8) {
       iVar6 = stub_func_0x018858cc(aiStack_128[0] + -4, 0xffffffff);
@@ -9349,7 +9349,7 @@ void MiniCodeActionDealer::action_callLuaStringForTask(uintptr_t p1, uintptr_t p
       }
     }
     stub_Array_json(aiStack_1a8, __b_p1);
-    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_1a8, 0, iRam00ff1790 + 0xff1592, 0x19));
+    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_1a8, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar6 = iRam00ff1794;
     aiStack_128[0] = *piVar3;
     *piVar3 = iVar8 + 0xc;
@@ -9374,20 +9374,20 @@ void MiniCodeActionDealer::action_callLuaStringForTask(uintptr_t p1, uintptr_t p
   else {
     uVar2 = stub_func_0x009f34f0(__b_p1, 1);
     stub_func_0x01871e10(&iStack_1bc, uVar2);
-    stub_Ogre_LogSetCurParam(iRam00ff1760 + 0xff1454, uRam00ff1768, 2);
-    stub_Ogre_LogMessage(iRam00ff176c + 0xff1464, iStack_1bc);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff1768, 2);
+    stub_Ogre_LogMessage(("MiniCodeManager::action_callLuaStringForTask %s"), iStack_1bc);
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 3) || (iVar6 = stub_func_0x00fe01b0(__b_p1, 2), iVar6 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00ff1770 + 0xff1482, uRam00ff1774, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff1774, 2);
       stub_Array_json(&iStack_1ac, __b_p1);
-      stub_Ogre_LogMessage(iRam00ff1778 + 0xff14a0, iStack_1ac);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_1ac);
       iVar8 = *(int *)(uintptr_t)(iVar8 + iRam00ff1764);
       if ((iStack_1ac + -0xc != iVar8) &&
          (iVar6 = stub_func_0x018858cc(iStack_1ac + -4, 0xffffffff), iVar6 < 1)) {
         stub_func_0x01871148(iStack_1ac + -0xc, aiStack_128);
       }
       stub_Array_json(aiStack_1a8, __b_p1);
-      piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_1a8, 0, iRam00ff177c + 0xff14cc, 0x19));
+      piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_1a8, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar6 = iRam00ff1780;
       aiStack_128[0] = *piVar3;
       *piVar3 = iVar8 + 0xc;
@@ -9441,7 +9441,7 @@ void MiniCodeActionDealer::action_callLuaStringForTask(uintptr_t p1, uintptr_t p
             uVar1 = stub_func_0x01870cd8(&iStack_1ac, iRam00ff19f8 + 0xff1838, 0xffffffff, 1);
             if (uVar1 != 0xffffffff) {
               if (*(uint *)(uintptr_t)(iStack_1ac + -0xc) < uVar1) {
-                stub_func_0x018702cc(iRam00ff1a04 + 0xff192e, iRam00ff1a08 + 0xff1930, uVar1);
+                stub_func_0x018702cc(("%s: __pos (which is %zu) > this->size() (which is %zu)"), ("basic_string::erase"), uVar1);
                 if (iStack_1ac + -0xc != iVar8) {
                   stub_func_0x00fe0168();
                 }
@@ -9458,14 +9458,14 @@ void MiniCodeActionDealer::action_callLuaStringForTask(uintptr_t p1, uintptr_t p
               stub_func_0x018711d4(&iStack_1ac, uVar1, *(uint *)(uintptr_t)(iStack_1ac + -0xc) - uVar1, 0);
             }
             if (*(int *)(uintptr_t)(iStack_1ac + -0xc) == 0) {
-              stub_func_0x00642460(aiStack_1a8, 0x80, iRam00ff1a00 + 0xff191e, iStack_1b8);
+              stub_func_0x00642460(aiStack_1a8, 0x80, ("[0,0,%d]"), iStack_1b8);
             }
             else {
-              stub_func_0x00642460(aiStack_1a8, 0x80, iRam00ff19fc + 0xff1872, iStack_1b8, iStack_1ac);
+              stub_func_0x00642460(aiStack_1a8, 0x80, ("[0,0,%d,%s]"), iStack_1b8, iStack_1ac);
             }
           }
           else {
-            stub_func_0x00642448(aiStack_1a8, iRam00ff17ac + 0xff1746);
+            stub_func_0x00642448(aiStack_1a8, ("[0,0,%d]"));
           }
           uVar2 = stub_func_0x00642430(aiStack_1a8);
           stub_func_0x0187157c(__b_p2, aiStack_1a8, uVar2);
@@ -9477,7 +9477,7 @@ void MiniCodeActionDealer::action_callLuaStringForTask(uintptr_t p1, uintptr_t p
         while (iVar5 = stub_func_0x01870a7c(&iStack_1b4, iVar7, 0, 1), iVar5 != -1) {
           stub_func_0x018720e4(&iStack_1b4, iVar5, 1, iVar6, 1);
         }
-        stub_func_0x0187157c(__b_p2, iRam00ff17a4 + 0xff16b6, 7);
+        stub_func_0x0187157c(__b_p2, ("[0,-1,'"), 7);
         stub_func_0x018719ac(__b_p2, &iStack_1b4);
         stub_func_0x01871b44(__b_p2, iRam00ff17a8 + 0xff16ca, 2);
       }
@@ -9523,9 +9523,9 @@ void MiniCodeActionDealer::action_playAni(uintptr_t p1, uintptr_t p2, uintptr_t 
   iVar6 = iRam00ff1d30 + 0xff1a26;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff1d4c + 0xff1aee, uRam00ff1d50, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff1d50, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff1d54 + 0xff1b02, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00ff1d40);
     if (iStack_24 + -0xc != iVar6) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -9534,7 +9534,7 @@ void MiniCodeActionDealer::action_playAni(uintptr_t p1, uintptr_t p2, uintptr_t 
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00ff1d58 + 0xff1b2a, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff1d5c;
     iStack_24 = *piVar4;
     *piVar4 = iVar6 + 0xc;
@@ -9587,9 +9587,9 @@ void MiniCodeActionDealer::action_playAni(uintptr_t p1, uintptr_t p2, uintptr_t 
       stub_func_0x0187157c(__b_p2, iRam00ff1d64 + 0xff1bd2, 3);
       return;
     }
-    stub_Ogre_LogSetCurParam(iRam00ff1d34 + 0xff1a60, uRam00ff1d38, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff1d38, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff1d3c + 0xff1a74, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00ff1d40);
     if (iStack_24 + -0xc != iVar6) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -9598,7 +9598,7 @@ void MiniCodeActionDealer::action_playAni(uintptr_t p1, uintptr_t p2, uintptr_t 
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00ff1d44 + 0xff1a9e, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff1d48;
     iStack_24 = *piVar4;
     *piVar4 = iVar6 + 0xc;
@@ -9651,9 +9651,9 @@ void MiniCodeActionDealer::action_checkIsBlockExist(uintptr_t p1, uintptr_t p2, 
   if ((fld_0x4_i32() != 0) && (*(int *)(uintptr_t)(fld_0x4_i32() + 0x90) != 0)) {
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00ff20d8 + 0xff1e7c, uRam00ff20dc, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff20dc, 2);
       stub_Array_json(&iStack_2c, __b_p1);
-      stub_Ogre_LogMessage(iRam00ff20e0 + 0xff1e90, iStack_2c);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_2c);
       iVar12 = *(int *)(uintptr_t)(iVar12 + iRam00ff20cc);
       if (iStack_2c + -0xc != iVar12) {
         iVar2 = stub_func_0x018858cc(iStack_2c + -4, 0xffffffff);
@@ -9662,7 +9662,7 @@ void MiniCodeActionDealer::action_checkIsBlockExist(uintptr_t p1, uintptr_t p2, 
         }
       }
       stub_Array_json(&iStack_30, __b_p1);
-      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, iRam00ff20e4 + 0xff1eba, 0x19));
+      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam00ff20e8;
       iStack_2c = *piVar4;
       *piVar4 = iVar12 + 0xc;
@@ -9685,9 +9685,9 @@ void MiniCodeActionDealer::action_checkIsBlockExist(uintptr_t p1, uintptr_t p2, 
       uVar9 = puVar3[1];
       uVar1 = stub_Array_size(__b_p1);
       if ((uVar1 < 3) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 2), iVar2 == 0)) {
-        stub_Ogre_LogSetCurParam(iRam00ff20c0 + 0xff1dd2, uRam00ff20c4, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff20c4, 2);
         stub_Array_json(&iStack_2c, __b_p1);
-        stub_Ogre_LogMessage(iRam00ff20c8 + 0xff1de6, iStack_2c);
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_2c);
         iVar12 = *(int *)(uintptr_t)(iVar12 + iRam00ff20cc);
         if (iStack_2c + -0xc != iVar12) {
           iVar2 = stub_func_0x018858cc(iStack_2c + -4, 0xffffffff);
@@ -9696,7 +9696,7 @@ void MiniCodeActionDealer::action_checkIsBlockExist(uintptr_t p1, uintptr_t p2, 
           }
         }
         stub_Array_json(&iStack_30, __b_p1);
-        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, iRam00ff20d0 + 0xff1e10, 0x19));
+        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar2 = iRam00ff20d4;
         iStack_2c = *piVar4;
         *piVar4 = iVar12 + 0xc;
@@ -9719,9 +9719,9 @@ void MiniCodeActionDealer::action_checkIsBlockExist(uintptr_t p1, uintptr_t p2, 
         uVar10 = puVar3[1];
         uVar1 = stub_Array_size(__b_p1);
         if ((uVar1 < 4) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 3), iVar2 == 0)) {
-          stub_Ogre_LogSetCurParam(iRam00ff20ec + 0xff1f32, uRam00ff20f0, 2);
+          stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff20f0, 2);
           stub_Array_json(&iStack_2c, __b_p1);
-          stub_Ogre_LogMessage(iRam00ff20f4 + 0xff1f46, iStack_2c);
+          stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_2c);
           iVar12 = *(int *)(uintptr_t)(iVar12 + iRam00ff20cc);
           if (iStack_2c + -0xc != iVar12) {
             iVar2 = stub_func_0x018858cc(iStack_2c + -4, 0xffffffff);
@@ -9730,7 +9730,7 @@ void MiniCodeActionDealer::action_checkIsBlockExist(uintptr_t p1, uintptr_t p2, 
             }
           }
           stub_Array_json(&iStack_30, __b_p1);
-          piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, iRam00ff20f8 + 0xff1f6e, 0x19));
+          piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, ("[-1001, \"json parse err\","), 0x19));
           iVar2 = iRam00ff20fc;
           iStack_2c = *piVar4;
           *piVar4 = iVar12 + 0xc;
@@ -9777,9 +9777,9 @@ void MiniCodeActionDealer::action_checkIsBlockExist(uintptr_t p1, uintptr_t p2, 
             stub_func_0x0187157c(__b_p2, iRam00ff2304 + 0xff21c6, 3);
             return;
           }
-          stub_Ogre_LogSetCurParam(iRam00ff2100 + 0xff2036, uRam00ff2104, 2);
+          stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff2104, 2);
           stub_Array_json(&iStack_2c, __b_p1);
-          stub_Ogre_LogMessage(iRam00ff2108 + 0xff204a, iStack_2c);
+          stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_2c);
           iVar12 = *(int *)(uintptr_t)(iVar12 + iRam00ff20cc);
           if (iStack_2c + -0xc != iVar12) {
             iVar2 = stub_func_0x018858cc(iStack_2c + -4, 0xffffffff);
@@ -9788,7 +9788,7 @@ void MiniCodeActionDealer::action_checkIsBlockExist(uintptr_t p1, uintptr_t p2, 
             }
           }
           stub_Array_json(&iStack_30, __b_p1);
-          piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, iRam00ff210c + 0xff2074, 0x19));
+          piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, ("[-1001, \"json parse err\","), 0x19));
           iVar2 = iRam00ff2110;
           iStack_2c = *piVar4;
           *piVar4 = iVar12 + 0xc;
@@ -9836,9 +9836,9 @@ void MiniCodeActionDealer::action_setArrowsVisible(uintptr_t p1, uintptr_t p2, u
   iVar6 = iRam00ff24fc + 0xff2322;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff250c + 0xff2396, uRam00ff2510, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff2510, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff2514 + 0xff23aa, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00ff2518);
     if (iStack_24 + -0xc != iVar6) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -9847,7 +9847,7 @@ void MiniCodeActionDealer::action_setArrowsVisible(uintptr_t p1, uintptr_t p2, u
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00ff251c + 0xff23d4, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff2520;
     iStack_24 = *piVar4;
     *piVar4 = iVar6 + 0xc;
@@ -9874,13 +9874,13 @@ void MiniCodeActionDealer::action_setArrowsVisible(uintptr_t p1, uintptr_t p2, u
     iVar2 = __aeabi_d2iz(*puVar3, puVar3[1]);
     piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)**(uint32_t **)(uintptr_t)(iVar6 + iRam00ff2500));
     if (iVar2 == 0) {
-      ((FnPtr_t)(*(void **)(uintptr_t)(*piVar4 + 0x48)))(piVar4,iRam00ff2524 + 0xff2438,0);
+      ((FnPtr_t)(*(void **)(uintptr_t)(*piVar4 + 0x48)))(piVar4,("minicode_show_arrow"),0);
       *(uint8_t *)(uintptr_t)(*(int *)(uintptr_t)(fld_0x0_u32() + 0x84) + 0xc3) = 0;
       *(uint8_t *)(uintptr_t)(*(int *)(uintptr_t)(fld_0x0_u32() + 0x88) + 0xc3) = 0;
       *(uint8_t *)(uintptr_t)(*(int *)(uintptr_t)(fld_0x0_u32() + 0x8c) + 0xc3) = 0;
     }
     else {
-      ((FnPtr_t)(*(void **)(uintptr_t)(*piVar4 + 0x48)))(piVar4,iRam00ff2504 + 0xff2362,1);
+      ((FnPtr_t)(*(void **)(uintptr_t)(*piVar4 + 0x48)))(piVar4,("minicode_show_arrow"),1);
       *(uint8_t *)(uintptr_t)(*(int *)(uintptr_t)(fld_0x0_u32() + 0x84) + 0xc3) = 1;
       *(uint8_t *)(uintptr_t)(*(int *)(uintptr_t)(fld_0x0_u32() + 0x88) + 0xc3) = 1;
       *(uint8_t *)(uintptr_t)(*(int *)(uintptr_t)(fld_0x0_u32() + 0x8c) + 0xc3) = 1;
@@ -9911,9 +9911,9 @@ void MiniCodeActionDealer::action_setMoveSpeed(uintptr_t p1, uintptr_t p2, uintp
   iVar6 = iRam00ff282c + 0xff253e;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff2848 + 0xff2606, uRam00ff284c, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff284c, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff2850 + 0xff261a, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00ff283c);
     if (iStack_24 + -0xc != iVar6) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -9922,7 +9922,7 @@ void MiniCodeActionDealer::action_setMoveSpeed(uintptr_t p1, uintptr_t p2, uintp
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00ff2854 + 0xff2644, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff2858;
     iStack_24 = *piVar4;
     *piVar4 = iVar6 + 0xc;
@@ -9970,9 +9970,9 @@ void MiniCodeActionDealer::action_setMoveSpeed(uintptr_t p1, uintptr_t p2, uintp
       stub_func_0x0187157c(__b_p2, iRam00ff2860 + 0xff2702, 3);
       return;
     }
-    stub_Ogre_LogSetCurParam(iRam00ff2830 + 0xff2578, uRam00ff2834, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff2834, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff2838 + 0xff258c, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00ff283c);
     if (iStack_24 + -0xc != iVar6) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -9981,7 +9981,7 @@ void MiniCodeActionDealer::action_setMoveSpeed(uintptr_t p1, uintptr_t p2, uintp
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00ff2840 + 0xff25b6, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff2844;
     iStack_24 = *piVar4;
     *piVar4 = iVar6 + 0xc;
@@ -10025,9 +10025,9 @@ void MiniCodeActionDealer::action_removeRole(uintptr_t p1, uintptr_t p2, uintptr
 
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff2a2c + 0xff28ea, uRam00ff2a30, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff2a30, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff2a34 + 0xff28fe, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar2 = *(int *)(uintptr_t)(iRam00ff2a38 + 0xff290e);
     if (iStack_24 + -0xc != iVar2) {
       iVar7 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -10036,7 +10036,7 @@ void MiniCodeActionDealer::action_removeRole(uintptr_t p1, uintptr_t p2, uintptr
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00ff2a3c + 0xff292a, 0x19));
+    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar7 = iRam00ff2a40;
     iStack_24 = *piVar5;
     *piVar5 = iVar2 + 0xc;
@@ -10110,9 +10110,9 @@ void MiniCodeActionDealer::action_setPosition(uintptr_t p1, uintptr_t p2, uintpt
   iVar14 = iRam00ff2d90 + 0xff2a60;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff2dac + 0xff2b24, uRam00ff2db0, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff2db0, 2);
     stub_Array_json(&iStack_34, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff2db4 + 0xff2b38, iStack_34);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_34);
     iVar14 = *(int *)(uintptr_t)(iVar14 + iRam00ff2da0);
     if (iStack_34 + -0xc != iVar14) {
       iVar2 = stub_func_0x018858cc(iStack_34 + -4, 0xffffffff);
@@ -10121,7 +10121,7 @@ void MiniCodeActionDealer::action_setPosition(uintptr_t p1, uintptr_t p2, uintpt
       }
     }
     stub_Array_json(&iStack_40, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_40, 0, iRam00ff2db8 + 0xff2b5e, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_40, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff2dbc;
     iStack_34 = *piVar4;
     *piVar4 = iVar14 + 0xc;
@@ -10144,9 +10144,9 @@ void MiniCodeActionDealer::action_setPosition(uintptr_t p1, uintptr_t p2, uintpt
     uVar13 = puVar3[1];
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 3) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 2), iVar2 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00ff2d94 + 0xff2a9a, uRam00ff2d98, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff2d98, 2);
       stub_Array_json(&iStack_34, __b_p1);
-      stub_Ogre_LogMessage(iRam00ff2d9c + 0xff2aae, iStack_34);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_34);
       iVar14 = *(int *)(uintptr_t)(iVar14 + iRam00ff2da0);
       if (iStack_34 + -0xc != iVar14) {
         iVar2 = stub_func_0x018858cc(iStack_34 + -4, 0xffffffff);
@@ -10155,7 +10155,7 @@ void MiniCodeActionDealer::action_setPosition(uintptr_t p1, uintptr_t p2, uintpt
         }
       }
       stub_Array_json(&iStack_40, __b_p1);
-      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_40, 0, iRam00ff2da4 + 0xff2ad4, 0x19));
+      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_40, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam00ff2da8;
       iStack_34 = *piVar4;
       *piVar4 = iVar14 + 0xc;
@@ -10178,9 +10178,9 @@ void MiniCodeActionDealer::action_setPosition(uintptr_t p1, uintptr_t p2, uintpt
       uVar10 = puVar3[1];
       uVar1 = stub_Array_size(__b_p1);
       if ((uVar1 < 4) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 3), iVar2 == 0)) {
-        stub_Ogre_LogSetCurParam(iRam00ff2dc0 + 0xff2bf4, uRam00ff2dc4, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff2dc4, 2);
         stub_Array_json(&iStack_34, __b_p1);
-        stub_Ogre_LogMessage(iRam00ff2dc8 + 0xff2c08, iStack_34);
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_34);
         iVar14 = *(int *)(uintptr_t)(iVar14 + iRam00ff2da0);
         if (iStack_34 + -0xc != iVar14) {
           iVar2 = stub_func_0x018858cc(iStack_34 + -4, 0xffffffff);
@@ -10189,7 +10189,7 @@ void MiniCodeActionDealer::action_setPosition(uintptr_t p1, uintptr_t p2, uintpt
           }
         }
         stub_Array_json(&iStack_40, __b_p1);
-        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_40, 0, iRam00ff2dcc + 0xff2c2e, 0x19));
+        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_40, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar2 = iRam00ff2dd0;
         iStack_34 = *piVar4;
         *piVar4 = iVar14 + 0xc;
@@ -10220,7 +10220,7 @@ void MiniCodeActionDealer::action_setPosition(uintptr_t p1, uintptr_t p2, uintpt
           getJimuIDFromJson((uintptr_t)(&iStack_5c), (uintptr_t)(this));
           iVar6 = stub_MiniCodeManager_checkPositionAvailable(fld_0x0_u32(), iVar7, uVar12, iVar5, iVar2, 1);
           if (iVar6 == 0) {
-            stub_func_0x0187157c(__b_p2, iRam00ff31a8 + 0xff307c, 4);
+            stub_func_0x0187157c(__b_p2, ("[-5]"), 4);
           }
           else if (iVar2 == 0) {
             iStack_4c = iVar7;
@@ -10246,7 +10246,7 @@ void MiniCodeActionDealer::action_setPosition(uintptr_t p1, uintptr_t p2, uintpt
           else {
             iVar6 = stub_MiniCodeManager_getRoleByObjId(fld_0x0_u32(), iVar2);
             if (iVar6 == 0) {
-              stub_func_0x0187157c(__b_p2, iRam00ff31ac + 0xff312a, 4);
+              stub_func_0x0187157c(__b_p2, ("[-5]"), 4);
             }
             else {
               iStack_58 = iVar7;
@@ -10284,9 +10284,9 @@ void MiniCodeActionDealer::action_setPosition(uintptr_t p1, uintptr_t p2, uintpt
           }
           return;
         }
-        stub_Ogre_LogSetCurParam(iRam00ff2dd4 + 0xff2cdc, uRam00ff2dd8, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff2dd8, 2);
         stub_Array_json(&iStack_34, __b_p1);
-        stub_Ogre_LogMessage(iRam00ff2ddc + 0xff2cf0, iStack_34);
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_34);
         iVar14 = *(int *)(uintptr_t)(iVar14 + iRam00ff2da0);
         if (iStack_34 + -0xc != iVar14) {
           iVar2 = stub_func_0x018858cc(iStack_34 + -4, 0xffffffff);
@@ -10295,7 +10295,7 @@ void MiniCodeActionDealer::action_setPosition(uintptr_t p1, uintptr_t p2, uintpt
           }
         }
         stub_Array_json(&iStack_40, __b_p1);
-        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_40, 0, iRam00ff2de0 + 0xff2d16, 0x19));
+        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_40, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar2 = iRam00ff2de4;
         iStack_34 = *piVar4;
         *piVar4 = iVar14 + 0xc;
@@ -10349,9 +10349,9 @@ void MiniCodeActionDealer::action_rotate(uintptr_t p1, uintptr_t p2, uintptr_t p
   iVar8 = iRam00ff3514 + 0xff31c8;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff352c + 0xff3292, uRam00ff3530, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff3530, 2);
     stub_Array_json(&iStack_34, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff3534 + 0xff32a6, iStack_34);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_34);
     iVar8 = *(int *)(uintptr_t)(iVar8 + iRam00ff3520);
     if (iStack_34 + -0xc != iVar8) {
       iVar2 = stub_func_0x018858cc(iStack_34 + -4, 0xffffffff);
@@ -10360,7 +10360,7 @@ void MiniCodeActionDealer::action_rotate(uintptr_t p1, uintptr_t p2, uintptr_t p
       }
     }
     stub_Array_json(&iStack_40, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_40, 0, iRam00ff3538 + 0xff32ce, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_40, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff353c;
     iStack_34 = *piVar4;
     *piVar4 = iVar8 + 0xc;
@@ -10415,9 +10415,9 @@ void MiniCodeActionDealer::action_rotate(uintptr_t p1, uintptr_t p2, uintptr_t p
       }
       return;
     }
-    stub_Ogre_LogSetCurParam(iRam00ff3518 + 0xff3204, 0xe90, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), 0xe90, 2);
     stub_Array_json(&iStack_34, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff351c + 0xff3218, iStack_34);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_34);
     iVar8 = *(int *)(uintptr_t)(iVar8 + iRam00ff3520);
     if (iStack_34 + -0xc != iVar8) {
       iVar2 = stub_func_0x018858cc(iStack_34 + -4, 0xffffffff);
@@ -10426,7 +10426,7 @@ void MiniCodeActionDealer::action_rotate(uintptr_t p1, uintptr_t p2, uintptr_t p
       }
     }
     stub_Array_json(&iStack_40, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_40, 0, iRam00ff3524 + 0xff3242, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_40, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff3528;
     iStack_34 = *piVar4;
     *piVar4 = iVar8 + 0xc;
@@ -10474,9 +10474,9 @@ void MiniCodeActionDealer::action_syncYawDirJS2Lua(uintptr_t p1, uintptr_t p2, u
   iVar8 = iRam00ff38e4 + 0xff35a8;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff3900 + 0xff3678, uRam00ff3904, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff3904, 2);
     stub_Array_json(aiStack_2c, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff3908 + 0xff368c, aiStack_2c[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_2c[0]);
     iVar8 = *(int *)(uintptr_t)(iVar8 + iRam00ff38f4);
     if (aiStack_2c[0] + -0xc != iVar8) {
       iVar2 = stub_func_0x018858cc(aiStack_2c[0] + -4, 0xffffffff);
@@ -10485,7 +10485,7 @@ void MiniCodeActionDealer::action_syncYawDirJS2Lua(uintptr_t p1, uintptr_t p2, u
       }
     }
     stub_Array_json(&iStack_30, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, iRam00ff390c + 0xff36b8, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff3910;
     aiStack_2c[0] = *piVar4;
     *piVar4 = iVar8 + 0xc;
@@ -10530,9 +10530,9 @@ void MiniCodeActionDealer::action_syncYawDirJS2Lua(uintptr_t p1, uintptr_t p2, u
       }
       goto LAB_00ff37a6;
     }
-    stub_Ogre_LogSetCurParam(iRam00ff38e8 + 0xff35e8, uRam00ff38ec, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff38ec, 2);
     stub_Array_json(aiStack_2c, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff38f0 + 0xff35fc, aiStack_2c[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_2c[0]);
     iVar8 = *(int *)(uintptr_t)(iVar8 + iRam00ff38f4);
     if (aiStack_2c[0] + -0xc != iVar8) {
       iVar2 = stub_func_0x018858cc(aiStack_2c[0] + -4, 0xffffffff);
@@ -10541,7 +10541,7 @@ void MiniCodeActionDealer::action_syncYawDirJS2Lua(uintptr_t p1, uintptr_t p2, u
       }
     }
     stub_Array_json(&iStack_30, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, iRam00ff38f8 + 0xff3628, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff38fc;
     aiStack_2c[0] = *piVar4;
     *piVar4 = iVar8 + 0xc;
@@ -10590,9 +10590,9 @@ void MiniCodeActionDealer::action_setPlayerDirection(uintptr_t p1, uintptr_t p2,
 
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff3aec + 0xff39a8, uRam00ff3af0, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff3af0, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff3af4 + 0xff39bc, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar2 = *(int *)(uintptr_t)(iRam00ff3af8 + 0xff39cc);
     if (iStack_24 + -0xc != iVar2) {
       iVar6 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -10601,7 +10601,7 @@ void MiniCodeActionDealer::action_setPlayerDirection(uintptr_t p1, uintptr_t p2,
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00ff3afc + 0xff39e8, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar6 = iRam00ff3b00;
     iStack_24 = *piVar4;
     *piVar4 = iVar2 + 0xc;
@@ -10670,9 +10670,9 @@ uintptr_t MiniCodeActionDealer::action_PlaceBlock(uintptr_t p1, uintptr_t p2, ui
   iVar19 = iRam00ff3e64 + 0xff3b20;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff3e80 + 0xff3bec, uRam00ff3e84, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff3e84, 2);
     stub_Array_json(&iStack_34, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff3e88 + 0xff3c00, iStack_34);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_34);
     iVar19 = *(int *)(uintptr_t)(iVar19 + iRam00ff3e74);
     if (iStack_34 + -0xc != iVar19) {
       iVar2 = stub_func_0x018858cc(iStack_34 + -4, 0xffffffff);
@@ -10681,7 +10681,7 @@ uintptr_t MiniCodeActionDealer::action_PlaceBlock(uintptr_t p1, uintptr_t p2, ui
       }
     }
     stub_Array_json(&iStack_38, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, iRam00ff3e8c + 0xff3c2a, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff3e90;
     iStack_34 = *piVar4;
     *piVar4 = iVar19 + 0xc;
@@ -10710,9 +10710,9 @@ LAB_00ff3c6e:
   uVar13 = puVar3[1];
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 3) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 2), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff3e68 + 0xff3b5e, uRam00ff3e6c, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff3e6c, 2);
     stub_Array_json(&iStack_34, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff3e70 + 0xff3b72, iStack_34);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_34);
     iVar19 = *(int *)(uintptr_t)(iVar19 + iRam00ff3e74);
     if (iStack_34 + -0xc != iVar19) {
       iVar2 = stub_func_0x018858cc(iStack_34 + -4, 0xffffffff);
@@ -10721,7 +10721,7 @@ LAB_00ff3c6e:
       }
     }
     stub_Array_json(&iStack_38, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, iRam00ff3e78 + 0xff3b9c, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff3e7c;
     iStack_34 = *piVar4;
     *piVar4 = iVar19 + 0xc;
@@ -10744,9 +10744,9 @@ LAB_00ff3c6e:
   uVar14 = puVar3[1];
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 4) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 3), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff3e94 + 0xff3cc0, uRam00ff3e98, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff3e98, 2);
     stub_Array_json(&iStack_34, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff3e9c + 0xff3cd4, iStack_34);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_34);
     iVar19 = *(int *)(uintptr_t)(iVar19 + iRam00ff3e74);
     if (iStack_34 + -0xc != iVar19) {
       iVar2 = stub_func_0x018858cc(iStack_34 + -4, 0xffffffff);
@@ -10755,7 +10755,7 @@ LAB_00ff3c6e:
       }
     }
     stub_Array_json(&iStack_38, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, iRam00ff3ea0 + 0xff3cfe, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff3ea4;
     iStack_34 = *piVar4;
     *piVar4 = iVar19 + 0xc;
@@ -10778,9 +10778,9 @@ LAB_00ff3c6e:
   uVar15 = puVar3[1];
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 5) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 4), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff3ea8 + 0xff3dac, uRam00ff3eac, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff3eac, 2);
     stub_Array_json(&iStack_34, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff3eb0 + 0xff3dc0, iStack_34);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_34);
     iVar19 = *(int *)(uintptr_t)(iVar19 + iRam00ff3e74);
     if (iStack_34 + -0xc != iVar19) {
       iVar2 = stub_func_0x018858cc(iStack_34 + -4, 0xffffffff);
@@ -10789,7 +10789,7 @@ LAB_00ff3c6e:
       }
     }
     stub_Array_json(&iStack_38, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, iRam00ff3eb4 + 0xff3dea, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff3eb8;
     iStack_34 = *piVar4;
     *piVar4 = iVar19 + 0xc;
@@ -10812,9 +10812,9 @@ LAB_00ff3c6e:
   uVar16 = puVar3[1];
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 6) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 5), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff41c8 + 0xff3eee, uRam00ff41cc, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff41cc, 2);
     stub_Array_json(&iStack_34, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff41d0 + 0xff3f02, iStack_34);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_34);
     iVar19 = *(int *)(uintptr_t)(iVar19 + iRam00ff41d4);
     if (iStack_34 + -0xc != iVar19) {
       iVar2 = stub_func_0x018858cc(iStack_34 + -4, 0xffffffff);
@@ -10823,7 +10823,7 @@ LAB_00ff3c6e:
       }
     }
     stub_Array_json(&iStack_38, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, iRam00ff41d8 + 0xff3f2c, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff41dc;
     iStack_34 = *piVar4;
     *piVar4 = iVar19 + 0xc;
@@ -10846,15 +10846,15 @@ LAB_00ff3c6e:
   uVar17 = puVar3[1];
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 7) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 6), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff41e0 + 0xff3ff2, uRam00ff41e4, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff41e4, 2);
     stub_Array_json(&iStack_34, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff41e8 + 0xff4006, iStack_34);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_34);
     iVar19 = *(int *)(uintptr_t)(iVar19 + iRam00ff41d4);
     if (iStack_34 + -0xc != iVar19) {
       stub_func_0x00fe0168(iStack_34 + -0xc, &iStack_38);
     }
     stub_Array_json(&iStack_38, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, iRam00ff41ec + 0xff402a, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff41f0;
     iStack_34 = *piVar4;
     *piVar4 = iVar19 + 0xc;
@@ -10879,15 +10879,15 @@ LAB_00ff406a:
   stub_func_0x00688794(__b_p1, 6);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 8) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 7), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff41f4 + 0xff40fe, uRam00ff41f8, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff41f8, 2);
     stub_Array_json(&iStack_34, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff41fc + 0xff4112, iStack_34);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_34);
     iVar19 = *(int *)(uintptr_t)(iVar19 + iRam00ff41d4);
     if (iStack_34 + -0xc != iVar19) {
       stub_func_0x00fe0168(iStack_34 + -0xc, &iStack_38);
     }
     stub_Array_json(&iStack_38, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, iRam00ff4200 + 0xff4136, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff4204;
     iStack_34 = *piVar4;
     *piVar4 = iVar19 + 0xc;
@@ -10912,7 +10912,7 @@ LAB_00ff406a:
   uVar11 = __aeabi_d2iz(uVar11, uVar17);
   iVar2 = stub_DefManager_getItemDef(**(uint32_t **)(uintptr_t)(iVar19 + iRam00ff4524), uVar11, 0);
   if ((iVar2 == 0) ||
-     (iVar2 = stub_func_0x00642454(*(uint32_t *)(uintptr_t)(iVar2 + 0xd8), iRam00ff4528 + 0xff4272), iVar2 != 0)) {
+     (iVar2 = stub_func_0x00642454(*(uint32_t *)(uintptr_t)(iVar2 + 0xd8), ("unavailable in this version")), iVar2 != 0)) {
     iVar2 = __aeabi_d2iz(uVar7, uVar13);
     if ((iVar2 == 0) || (iVar5 = stub_MiniCodeManager_getRoleByObjId(fld_0x0_u32(), iVar2), iVar5 != 0)) {
       stub_func_0x01871e10(&iStack_3c, &iStack_40);
@@ -10991,9 +10991,9 @@ void MiniCodeActionDealer::action_DelBlock(uintptr_t p1, uintptr_t p2, uintptr_t
   iVar12 = iRam00ff489c + 0xff4554;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff48b8 + 0xff4624, 0xf30, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), 0xf30, 2);
     stub_Array_json(&iStack_34, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff48bc + 0xff463a, iStack_34);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_34);
     iVar12 = *(int *)(uintptr_t)(iVar12 + iRam00ff48ac);
     if (iStack_34 + -0xc != iVar12) {
       iVar2 = stub_func_0x018858cc(iStack_34 + -4, 0xffffffff);
@@ -11002,7 +11002,7 @@ void MiniCodeActionDealer::action_DelBlock(uintptr_t p1, uintptr_t p2, uintptr_t
       }
     }
     stub_Array_json(&iStack_38, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, iRam00ff48c0 + 0xff4664, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff48c4;
     iStack_34 = *piVar4;
     *piVar4 = iVar12 + 0xc;
@@ -11025,9 +11025,9 @@ void MiniCodeActionDealer::action_DelBlock(uintptr_t p1, uintptr_t p2, uintptr_t
     uVar10 = puVar3[1];
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 3) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 2), iVar2 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00ff48a0 + 0xff4592, uRam00ff48a4, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff48a4, 2);
       stub_Array_json(&iStack_34, __b_p1);
-      stub_Ogre_LogMessage(iRam00ff48a8 + 0xff45a8, iStack_34);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_34);
       iVar12 = *(int *)(uintptr_t)(iVar12 + iRam00ff48ac);
       if (iStack_34 + -0xc != iVar12) {
         iVar2 = stub_func_0x018858cc(iStack_34 + -4, 0xffffffff);
@@ -11036,7 +11036,7 @@ void MiniCodeActionDealer::action_DelBlock(uintptr_t p1, uintptr_t p2, uintptr_t
         }
       }
       stub_Array_json(&iStack_38, __b_p1);
-      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, iRam00ff48b0 + 0xff45d2, 0x19));
+      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam00ff48b4;
       iStack_34 = *piVar4;
       *piVar4 = iVar12 + 0xc;
@@ -11089,9 +11089,9 @@ void MiniCodeActionDealer::action_DelBlock(uintptr_t p1, uintptr_t p2, uintptr_t
         }
         goto LAB_00ff4880;
       }
-      stub_Ogre_LogSetCurParam(iRam00ff48c8 + 0xff46fa, uRam00ff48cc, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff48cc, 2);
       stub_Array_json(&iStack_34, __b_p1);
-      stub_Ogre_LogMessage(iRam00ff48d0 + 0xff4710, iStack_34);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_34);
       iVar12 = *(int *)(uintptr_t)(iVar12 + iRam00ff48ac);
       if (iStack_34 + -0xc != iVar12) {
         iVar2 = stub_func_0x018858cc(iStack_34 + -4, 0xffffffff);
@@ -11100,7 +11100,7 @@ void MiniCodeActionDealer::action_DelBlock(uintptr_t p1, uintptr_t p2, uintptr_t
         }
       }
       stub_Array_json(&iStack_38, __b_p1);
-      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, iRam00ff48d4 + 0xff473a, 0x19));
+      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam00ff48d8;
       iStack_34 = *piVar4;
       *piVar4 = iVar12 + 0xc;
@@ -11158,9 +11158,9 @@ void MiniCodeActionDealer::action_checkPositionAvailable(uintptr_t p1, uintptr_t
   iVar11 = iRam00ff4da0 + 0xff4a62;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff4dbc + 0xff4b2a, uRam00ff4dc0, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff4dc0, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff4dc4 + 0xff4b3e, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar11 = *(int *)(uintptr_t)(iVar11 + iRam00ff4db0);
     if (iStack_24 + -0xc != iVar11) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -11169,7 +11169,7 @@ void MiniCodeActionDealer::action_checkPositionAvailable(uintptr_t p1, uintptr_t
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00ff4dc8 + 0xff4b68, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff4dcc;
     iStack_24 = *piVar4;
     *piVar4 = iVar11 + 0xc;
@@ -11192,9 +11192,9 @@ void MiniCodeActionDealer::action_checkPositionAvailable(uintptr_t p1, uintptr_t
     uVar13 = puVar3[1];
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 3) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 2), iVar2 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00ff4da4 + 0xff4a9c, uRam00ff4da8, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff4da8, 2);
       stub_Array_json(&iStack_24, __b_p1);
-      stub_Ogre_LogMessage(iRam00ff4dac + 0xff4ab0, iStack_24);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
       iVar11 = *(int *)(uintptr_t)(iVar11 + iRam00ff4db0);
       if (iStack_24 + -0xc != iVar11) {
         iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -11203,7 +11203,7 @@ void MiniCodeActionDealer::action_checkPositionAvailable(uintptr_t p1, uintptr_t
         }
       }
       stub_Array_json(&iStack_28, __b_p1);
-      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00ff4db4 + 0xff4ada, 0x19));
+      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam00ff4db8;
       iStack_24 = *piVar4;
       *piVar4 = iVar11 + 0xc;
@@ -11226,9 +11226,9 @@ void MiniCodeActionDealer::action_checkPositionAvailable(uintptr_t p1, uintptr_t
       uVar8 = puVar3[1];
       uVar1 = stub_Array_size(__b_p1);
       if ((uVar1 < 4) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 3), iVar2 == 0)) {
-        stub_Ogre_LogSetCurParam(iRam00ff4dd0 + 0xff4bfc, uRam00ff4dd4, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff4dd4, 2);
         stub_Array_json(&iStack_24, __b_p1);
-        stub_Ogre_LogMessage(iRam00ff4dd8 + 0xff4c10, iStack_24);
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
         iVar11 = *(int *)(uintptr_t)(iVar11 + iRam00ff4db0);
         if (iStack_24 + -0xc != iVar11) {
           iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -11237,7 +11237,7 @@ void MiniCodeActionDealer::action_checkPositionAvailable(uintptr_t p1, uintptr_t
           }
         }
         stub_Array_json(&iStack_28, __b_p1);
-        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00ff4ddc + 0xff4c3a, 0x19));
+        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar2 = iRam00ff4de0;
         iStack_24 = *piVar4;
         *piVar4 = iVar11 + 0xc;
@@ -11274,9 +11274,9 @@ void MiniCodeActionDealer::action_checkPositionAvailable(uintptr_t p1, uintptr_t
           stub_func_0x0187157c(__b_p2, iRam00ff4fbc + 0xff4eb8, 3);
           return;
         }
-        stub_Ogre_LogSetCurParam(iRam00ff4de4 + 0xff4ce8, uRam00ff4de8, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff4de8, 2);
         stub_Array_json(&iStack_24, __b_p1);
-        stub_Ogre_LogMessage(iRam00ff4dec + 0xff4cfc, iStack_24);
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
         iVar11 = *(int *)(uintptr_t)(iVar11 + iRam00ff4db0);
         if (iStack_24 + -0xc != iVar11) {
           iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -11285,7 +11285,7 @@ void MiniCodeActionDealer::action_checkPositionAvailable(uintptr_t p1, uintptr_t
           }
         }
         stub_Array_json(&iStack_28, __b_p1);
-        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00ff4df0 + 0xff4d26, 0x19));
+        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar2 = iRam00ff4df4;
         iStack_24 = *piVar4;
         *piVar4 = iVar11 + 0xc;
@@ -11344,9 +11344,9 @@ void MiniCodeActionDealer::action_checkPositionAvailable2(uintptr_t p1, uintptr_
   iVar13 = iRam00ff5314 + 0xff4fda;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff5330 + 0xff509e, uRam00ff5334, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff5334, 2);
     stub_Array_json(aiStack_dc, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff5338 + 0xff50b2, aiStack_dc[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_dc[0]);
     iVar13 = *(int *)(uintptr_t)(iVar13 + iRam00ff5324);
     if (aiStack_dc[0] + -0xc != iVar13) {
       iVar2 = stub_func_0x018858cc(aiStack_dc[0] + -4, 0xffffffff);
@@ -11355,7 +11355,7 @@ void MiniCodeActionDealer::action_checkPositionAvailable2(uintptr_t p1, uintptr_
       }
     }
     stub_Array_json(&iStack_e8, __b_p1);
-    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, iRam00ff533c + 0xff50dc, 0x19));
+    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff5340;
     aiStack_dc[0] = *piVar3;
     *piVar3 = iVar13 + 0xc;
@@ -11376,9 +11376,9 @@ void MiniCodeActionDealer::action_checkPositionAvailable2(uintptr_t p1, uintptr_
     stub_func_0x00688794(__b_p1, 1);
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 3) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 2), iVar2 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00ff5318 + 0xff5010, uRam00ff531c, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff531c, 2);
       stub_Array_json(aiStack_dc, __b_p1);
-      stub_Ogre_LogMessage(iRam00ff5320 + 0xff5024, aiStack_dc[0]);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_dc[0]);
       iVar13 = *(int *)(uintptr_t)(iVar13 + iRam00ff5324);
       if (aiStack_dc[0] + -0xc != iVar13) {
         iVar2 = stub_func_0x018858cc(aiStack_dc[0] + -4, 0xffffffff);
@@ -11387,7 +11387,7 @@ void MiniCodeActionDealer::action_checkPositionAvailable2(uintptr_t p1, uintptr_
         }
       }
       stub_Array_json(&iStack_e8, __b_p1);
-      piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, iRam00ff5328 + 0xff504e, 0x19));
+      piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam00ff532c;
       aiStack_dc[0] = *piVar3;
       *piVar3 = iVar13 + 0xc;
@@ -11411,9 +11411,9 @@ void MiniCodeActionDealer::action_checkPositionAvailable2(uintptr_t p1, uintptr_
       uVar10 = puVar4[1];
       uVar1 = stub_Array_size(__b_p1);
       if ((uVar1 < 4) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 3), iVar2 == 0)) {
-        stub_Ogre_LogSetCurParam(iRam00ff5344 + 0xff5170, uRam00ff5348, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff5348, 2);
         stub_Array_json(aiStack_dc, __b_p1);
-        stub_Ogre_LogMessage(iRam00ff534c + 0xff5184, aiStack_dc[0]);
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_dc[0]);
         iVar13 = *(int *)(uintptr_t)(iVar13 + iRam00ff5324);
         if (aiStack_dc[0] + -0xc != iVar13) {
           iVar2 = stub_func_0x018858cc(aiStack_dc[0] + -4, 0xffffffff);
@@ -11422,7 +11422,7 @@ void MiniCodeActionDealer::action_checkPositionAvailable2(uintptr_t p1, uintptr_
           }
         }
         stub_Array_json(&iStack_e8, __b_p1);
-        piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, iRam00ff5350 + 0xff51ae, 0x19));
+        piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar2 = iRam00ff5354;
         aiStack_dc[0] = *piVar3;
         *piVar3 = iVar13 + 0xc;
@@ -11445,9 +11445,9 @@ void MiniCodeActionDealer::action_checkPositionAvailable2(uintptr_t p1, uintptr_
         uVar11 = puVar4[1];
         uVar1 = stub_Array_size(__b_p1);
         if ((uVar1 < 5) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 4), iVar2 == 0)) {
-          stub_Ogre_LogSetCurParam(iRam00ff5358 + 0xff525c, uRam00ff535c, 2);
+          stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff535c, 2);
           stub_Array_json(aiStack_dc, __b_p1);
-          stub_Ogre_LogMessage(iRam00ff5360 + 0xff5270, aiStack_dc[0]);
+          stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_dc[0]);
           iVar13 = *(int *)(uintptr_t)(iVar13 + iRam00ff5324);
           if (aiStack_dc[0] + -0xc != iVar13) {
             iVar2 = stub_func_0x018858cc(aiStack_dc[0] + -4, 0xffffffff);
@@ -11456,7 +11456,7 @@ void MiniCodeActionDealer::action_checkPositionAvailable2(uintptr_t p1, uintptr_
             }
           }
           stub_Array_json(&iStack_e8, __b_p1);
-          piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, iRam00ff5364 + 0xff529a, 0x19));
+          piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, ("[-1001, \"json parse err\","), 0x19));
           iVar2 = iRam00ff5368;
           aiStack_dc[0] = *piVar3;
           *piVar3 = iVar13 + 0xc;
@@ -11535,9 +11535,9 @@ void MiniCodeActionDealer::action_checkPositionAvailable2(uintptr_t p1, uintptr_
             stub_func_0x00fe0168(iStack_f0 + -0xc, aiStack_dc);
             return;
           }
-          stub_Ogre_LogSetCurParam(iRam00ff56f8 + 0xff539e, uRam00ff56fc, 2);
+          stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff56fc, 2);
           stub_Array_json(aiStack_dc, __b_p1);
-          stub_Ogre_LogMessage(iRam00ff5700 + 0xff53b2, aiStack_dc[0]);
+          stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_dc[0]);
           iVar13 = *(int *)(uintptr_t)(iVar13 + iRam00ff5704);
           if (aiStack_dc[0] + -0xc != iVar13) {
             iVar2 = stub_func_0x018858cc(aiStack_dc[0] + -4, 0xffffffff);
@@ -11546,7 +11546,7 @@ void MiniCodeActionDealer::action_checkPositionAvailable2(uintptr_t p1, uintptr_
             }
           }
           stub_Array_json(&iStack_e8, __b_p1);
-          piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, iRam00ff5708 + 0xff53dc, 0x19));
+          piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, ("[-1001, \"json parse err\","), 0x19));
           iVar2 = iRam00ff570c;
           aiStack_dc[0] = *piVar3;
           *piVar3 = iVar13 + 0xc;
@@ -11595,14 +11595,14 @@ void MiniCodeActionDealer::action_jimuRunOnBegin(uintptr_t p1, uintptr_t p2, uin
   iVar6 = iRam00ff5944 + 0xff5790;
   iVar7 = **(int **)(uintptr_t)(iVar6 + iRam00ff5948);
   if ((iVar7 == 0) || (*(int *)(uintptr_t)(iVar7 + 0x60) == 5)) {
-    stub_func_0x0187157c(__b_p2, iRam00ff5968 + 0xff58b0, 5);
+    stub_func_0x0187157c(__b_p2, ("[0,0]"), 5);
   }
   else {
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 2) || (iVar7 = stub_func_0x00fe01b0(__b_p1, 1), iVar7 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00ff5950 + 0xff5802, uRam00ff5954, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff5954, 2);
       stub_Array_json(&iStack_24, __b_p1);
-      stub_Ogre_LogMessage(iRam00ff5958 + 0xff5816, iStack_24);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
       iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00ff595c);
       if (iStack_24 + -0xc != iVar6) {
         iVar7 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -11611,7 +11611,7 @@ void MiniCodeActionDealer::action_jimuRunOnBegin(uintptr_t p1, uintptr_t p2, uin
         }
       }
       stub_Array_json(&iStack_28, __b_p1);
-      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00ff5960 + 0xff5840, 0x19));
+      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar7 = iRam00ff5964;
       iStack_24 = *piVar4;
       *piVar4 = iVar6 + 0xc;
@@ -11669,7 +11669,7 @@ void MiniCodeActionDealer::action_jimuRunOnEnd(uintptr_t p1, uintptr_t p2, uintp
   iVar7 = iVar7 + 0xff5998;
   if ((**(int **)(uintptr_t)(iVar7 + iRam00ff5bcc) == 0) ||
      (*(int *)(uintptr_t)(**(int **)(uintptr_t)(iVar7 + iRam00ff5bcc) + 0x60) == 5)) {
-    stub_func_0x0187157c(__b_p2, iRam00ff5bd8 + 0xff5a3c, 5);
+    stub_func_0x0187157c(__b_p2, ("[0,0]"), 5);
     iVar7 = *(int *)(uintptr_t)(iVar7 + iRam00ff5bd0);
   }
   else {
@@ -11694,9 +11694,9 @@ void MiniCodeActionDealer::action_jimuRunOnEnd(uintptr_t p1, uintptr_t p2, uintp
       }
       return;
     }
-    stub_Ogre_LogSetCurParam(iRam00ff5bdc + 0xff5a66, uRam00ff5be0, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff5be0, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff5be4 + 0xff5a82, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar7 = *(int *)(uintptr_t)(iVar7 + iRam00ff5bd0);
     if (iStack_24 + -0xc != iVar7) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -11705,7 +11705,7 @@ void MiniCodeActionDealer::action_jimuRunOnEnd(uintptr_t p1, uintptr_t p2, uintp
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00ff5be8 + 0xff5aaa, 0x19));
+    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff5bec;
     iStack_24 = *piVar5;
     *piVar5 = iVar7 + 0xc;
@@ -11756,9 +11756,9 @@ void MiniCodeActionDealer::action_recoveryBlocks(uintptr_t p1, uintptr_t p2, uin
   iVar9 = iRam00ff5f4c + 0xff5c08;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff5f68 + 0xff5cd6, uRam00ff5f6c, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff5f6c, 2);
     stub_Array_json(aiStack_34, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff5f70 + 0xff5cea, aiStack_34[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_34[0]);
     iVar9 = *(int *)(uintptr_t)(iVar9 + iRam00ff5f5c);
     if (aiStack_34[0] + -0xc != iVar9) {
       iVar2 = stub_func_0x018858cc(aiStack_34[0] + -4, 0xffffffff);
@@ -11767,7 +11767,7 @@ void MiniCodeActionDealer::action_recoveryBlocks(uintptr_t p1, uintptr_t p2, uin
       }
     }
     stub_Array_json(&iStack_38, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, iRam00ff5f74 + 0xff5d16, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff5f78;
     aiStack_34[0] = *piVar4;
     *piVar4 = iVar9 + 0xc;
@@ -11815,16 +11815,16 @@ void MiniCodeActionDealer::action_recoveryBlocks(uintptr_t p1, uintptr_t p2, uin
         }
         return;
       }
-      stub_Ogre_LogSetCurParam(iRam00ff5f7c + 0xff5db4, uRam00ff5f80, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff5f80, 2);
       stub_Array_json(&iStack_40, __b_p1);
-      stub_Ogre_LogMessage(iRam00ff5f84 + 0xff5dd2, iStack_40);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_40);
       iVar9 = *(int *)(uintptr_t)(iVar9 + iRam00ff5f5c);
       if ((iStack_40 + -0xc != iVar9) &&
          (iVar2 = stub_func_0x018858cc(iStack_40 + -4, 0xffffffff), iVar2 < 1)) {
         stub_func_0x01871148(iStack_40 + -0xc, aiStack_34);
       }
       stub_Array_json(&iStack_3c, __b_p1);
-      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_3c, 0, iRam00ff5f88 + 0xff5df8, 0x19));
+      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_3c, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam00ff5f8c;
       aiStack_34[0] = *piVar4;
       *piVar4 = iVar9 + 0xc;
@@ -11851,9 +11851,9 @@ void MiniCodeActionDealer::action_recoveryBlocks(uintptr_t p1, uintptr_t p2, uin
       }
       goto LAB_00ff5e5c;
     }
-    stub_Ogre_LogSetCurParam(iRam00ff5f50 + 0xff5c46, uRam00ff5f54, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff5f54, 2);
     stub_Array_json(aiStack_34, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff5f58 + 0xff5c5a, aiStack_34[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_34[0]);
     iVar9 = *(int *)(uintptr_t)(iVar9 + iRam00ff5f5c);
     if (aiStack_34[0] + -0xc != iVar9) {
       iVar2 = stub_func_0x018858cc(aiStack_34[0] + -4, 0xffffffff);
@@ -11862,7 +11862,7 @@ void MiniCodeActionDealer::action_recoveryBlocks(uintptr_t p1, uintptr_t p2, uin
       }
     }
     stub_Array_json(&iStack_38, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, iRam00ff5f60 + 0xff5c86, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff5f64;
     aiStack_34[0] = *piVar4;
     *piVar4 = iVar9 + 0xc;
@@ -11920,9 +11920,9 @@ void MiniCodeActionDealer::action_downloadFile(uintptr_t p1, uintptr_t p2, uintp
   iVar8 = iRam00ff641c + 0xff614c;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe0188(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff6438 + 0xff6252, uRam00ff643c, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff643c, 2);
     stub_Array_json(aiStack_e4, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff6440 + 0xff6266, aiStack_e4[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_e4[0]);
     iVar8 = *(int *)(uintptr_t)(iVar8 + iRam00ff6420);
     if (aiStack_e4[0] + -0xc != iVar8) {
       iVar2 = stub_func_0x018858cc(aiStack_e4[0] + -4, 0xffffffff);
@@ -11931,7 +11931,7 @@ void MiniCodeActionDealer::action_downloadFile(uintptr_t p1, uintptr_t p2, uintp
       }
     }
     stub_Array_json(&iStack_e8, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, iRam00ff6444 + 0xff6292, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff6448;
     aiStack_e4[0] = *piVar4;
     *piVar4 = iVar8 + 0xc;
@@ -11964,16 +11964,16 @@ LAB_00ff658e:
     stub_func_0x01871e10(&iStack_fc, uVar3);
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 3) || (iVar2 = stub_func_0x00fe0188(__b_p1, 2), iVar2 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00ff6424 + 0xff618e, uRam00ff6428, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff6428, 2);
       stub_Array_json(&iStack_f8, __b_p1);
-      stub_Ogre_LogMessage(iRam00ff642c + 0xff61a8, iStack_f8);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_f8);
       iVar8 = *(int *)(uintptr_t)(iVar8 + iRam00ff6420);
       if ((iStack_f8 + -0xc != iVar8) &&
          (iVar2 = stub_func_0x018858cc(iStack_f8 + -4, 0xffffffff), iVar2 < 1)) {
         stub_func_0x01871148(iStack_f8 + -0xc, aiStack_e4);
       }
       stub_Array_json(&iStack_f4, __b_p1);
-      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_f4, 0, iRam00ff6430 + 0xff61ce, 0x19));
+      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_f4, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam00ff6434;
       aiStack_e4[0] = *piVar4;
       *piVar4 = iVar8 + 0xc;
@@ -12000,16 +12000,16 @@ LAB_00ff658e:
       stub_func_0x01871e10(&iStack_f0, uVar3);
       uVar1 = stub_Array_size(__b_p1);
       if ((uVar1 < 4) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 3), iVar2 == 0)) {
-        stub_Ogre_LogSetCurParam(iRam00ff644c + 0xff633a, uRam00ff6450, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff6450, 2);
         stub_Array_json(&iStack_ec, __b_p1);
-        stub_Ogre_LogMessage(iRam00ff6454 + 0xff6358, iStack_ec);
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_ec);
         iVar8 = *(int *)(uintptr_t)(iVar8 + iRam00ff6420);
         if ((iStack_ec + -0xc != iVar8) &&
            (iVar2 = stub_func_0x018858cc(iStack_ec + -4, 0xffffffff), iVar2 < 1)) {
           stub_func_0x01871148(iStack_ec + -0xc, aiStack_e4);
         }
         stub_Array_json(&iStack_e8, __b_p1);
-        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, iRam00ff6458 + 0xff6380, 0x19));
+        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar2 = iRam00ff645c;
         aiStack_e4[0] = *piVar4;
         *piVar4 = iVar8 + 0xc;
@@ -12084,7 +12084,7 @@ LAB_00ff658e:
           }
           goto LAB_00ff658e;
         }
-        stub_func_0x0187157c(__b_p2, iRam00ff67dc + 0xff65e6, 7);
+        stub_func_0x0187157c(__b_p2, ("[1, -1]"), 7);
         iVar8 = *(int *)(uintptr_t)(iVar8 + iRam00ff67bc);
       }
       if ((iStack_f0 + -0xc != iVar8) &&
@@ -12126,9 +12126,9 @@ void MiniCodeActionDealer::action_flushChunk(uintptr_t p1, uintptr_t p2, uintptr
     else {
       uVar1 = stub_Array_size(__b_p1);
       if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-        stub_Ogre_LogSetCurParam(iRam00ff6a1c + 0xff68da, uRam00ff6a20, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff6a20, 2);
         stub_Array_json(&iStack_24, __b_p1);
-        stub_Ogre_LogMessage(iRam00ff6a24 + 0xff68ee, iStack_24);
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
         iVar7 = *(int *)(uintptr_t)(iVar7 + iRam00ff6a28);
         if (iStack_24 + -0xc != iVar7) {
           iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -12137,7 +12137,7 @@ void MiniCodeActionDealer::action_flushChunk(uintptr_t p1, uintptr_t p2, uintptr
           }
         }
         stub_Array_json(&iStack_28, __b_p1);
-        piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00ff6a2c + 0xff6916, 0x19));
+        piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar2 = iRam00ff6a30;
         iStack_24 = *piVar6;
         *piVar6 = iVar7 + 0xc;
@@ -12202,9 +12202,9 @@ void MiniCodeActionDealer::action_setMapUploadUin(uintptr_t p1, uintptr_t p2, ui
   iVar6 = iRam00ff6d64 + 0xff6a48;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff6d80 + 0xff6b10, uRam00ff6d84, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff6d84, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff6d88 + 0xff6b24, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00ff6d74);
     if (iStack_24 + -0xc != iVar6) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -12213,7 +12213,7 @@ void MiniCodeActionDealer::action_setMapUploadUin(uintptr_t p1, uintptr_t p2, ui
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00ff6d8c + 0xff6b4e, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff6d90;
     iStack_24 = *piVar4;
     *piVar4 = iVar6 + 0xc;
@@ -12259,9 +12259,9 @@ void MiniCodeActionDealer::action_setMapUploadUin(uintptr_t p1, uintptr_t p2, ui
       stub_func_0x0187157c(__b_p2, iRam00ff6da0 + 0xff6c3c, 3);
       return;
     }
-    stub_Ogre_LogSetCurParam(iRam00ff6d68 + 0xff6a82, uRam00ff6d6c, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff6d6c, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff6d70 + 0xff6a96, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00ff6d74);
     if (iStack_24 + -0xc != iVar6) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -12270,7 +12270,7 @@ void MiniCodeActionDealer::action_setMapUploadUin(uintptr_t p1, uintptr_t p2, ui
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00ff6d78 + 0xff6ac0, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff6d7c;
     iStack_24 = *piVar4;
     *piVar4 = iVar6 + 0xc;
@@ -12319,9 +12319,9 @@ void MiniCodeActionDealer::action_snapShot(uintptr_t p1, uintptr_t p2, uintptr_t
   iVar7 = iVar7 + 0xff6dc0;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff6f94 + 0xff6e26, uRam00ff6f98, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff6f98, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff6f9c + 0xff6e3a, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar7 = *(int *)(uintptr_t)(iVar7 + iRam00ff6fa0);
     if (iStack_24 + -0xc != iVar7) {
       iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -12330,7 +12330,7 @@ void MiniCodeActionDealer::action_snapShot(uintptr_t p1, uintptr_t p2, uintptr_t
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00ff6fa4 + 0xff6e64, 0x19));
+    piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff6fa8;
     iStack_24 = *piVar6;
     *piVar6 = iVar7 + 0xc;
@@ -12393,9 +12393,9 @@ void MiniCodeActionDealer::action_setRTInputMode(uintptr_t p1, uintptr_t p2, uin
 
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff7154 + 0xff7018, uRam00ff7158, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff7158, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff715c + 0xff702c, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar2 = *(int *)(uintptr_t)(iRam00ff7160 + 0xff703c);
     if (iStack_24 + -0xc != iVar2) {
       iVar7 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -12404,7 +12404,7 @@ void MiniCodeActionDealer::action_setRTInputMode(uintptr_t p1, uintptr_t p2, uin
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00ff7164 + 0xff7058, 0x19));
+    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar7 = iRam00ff7168;
     iStack_24 = *piVar5;
     *piVar5 = iVar2 + 0xc;
@@ -12478,9 +12478,9 @@ void MiniCodeActionDealer::action_placeBlocksAtLine(uintptr_t p1, uintptr_t p2, 
   iVar15 = iRam00ff742c + 0xff7188;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff7448 + 0xff7256, uRam00ff744c, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff744c, 2);
     stub_Array_json(aiStack_34, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff7450 + 0xff726a, aiStack_34[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_34[0]);
     iVar15 = *(int *)(uintptr_t)(iVar15 + iRam00ff743c);
     if (aiStack_34[0] + -0xc != iVar15) {
       iVar2 = stub_func_0x018858cc(aiStack_34[0] + -4, 0xffffffff);
@@ -12489,7 +12489,7 @@ void MiniCodeActionDealer::action_placeBlocksAtLine(uintptr_t p1, uintptr_t p2, 
       }
     }
     stub_Array_json(&iStack_40, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_40, 0, iRam00ff7454 + 0xff7296, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_40, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff7458;
     aiStack_34[0] = *piVar4;
     *piVar4 = iVar15 + 0xc;
@@ -12518,9 +12518,9 @@ LAB_00ff72da:
   uVar11 = puVar3[1];
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 3) || (iVar2 = stub_func_0x00fe0188(__b_p1, 2), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff7430 + 0xff71c6, uRam00ff7434, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff7434, 2);
     stub_Array_json(aiStack_34, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff7438 + 0xff71da, aiStack_34[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_34[0]);
     iVar15 = *(int *)(uintptr_t)(iVar15 + iRam00ff743c);
     if (aiStack_34[0] + -0xc != iVar15) {
       iVar2 = stub_func_0x018858cc(aiStack_34[0] + -4, 0xffffffff);
@@ -12529,7 +12529,7 @@ LAB_00ff72da:
       }
     }
     stub_Array_json(&iStack_40, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_40, 0, iRam00ff7440 + 0xff7206, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_40, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff7444;
     aiStack_34[0] = *piVar4;
     *piVar4 = iVar15 + 0xc;
@@ -12551,16 +12551,16 @@ LAB_00ff72da:
   stub_func_0x01871e10(&iStack_7c, uVar5);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 4) || (iVar2 = stub_func_0x00fe0188(__b_p1, 3), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff745c + 0xff7336, uRam00ff7460, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff7460, 2);
     stub_Array_json(&iStack_78, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff7464 + 0xff7350, iStack_78);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_78);
     iVar15 = *(int *)(uintptr_t)(iVar15 + iRam00ff743c);
     if ((iStack_78 + -0xc != iVar15) &&
        (iVar2 = stub_func_0x018858cc(iStack_78 + -4, 0xffffffff), iVar2 < 1)) {
       stub_func_0x01871148(iStack_78 + -0xc, aiStack_34);
     }
     stub_Array_json(&iStack_74, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_74, 0, iRam00ff7468 + 0xff7376, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_74, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff746c;
     aiStack_34[0] = *piVar4;
     *piVar4 = iVar15 + 0xc;
@@ -12587,16 +12587,16 @@ LAB_00ff72da:
   stub_func_0x01871e10(&iStack_70, uVar5);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 5) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 4), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff77d0 + 0xff74b6, uRam00ff77d4, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff77d4, 2);
     stub_Array_json(&iStack_6c, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff77d8 + 0xff74d0, iStack_6c);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_6c);
     iVar15 = *(int *)(uintptr_t)(iVar15 + iRam00ff77cc);
     if ((iStack_6c + -0xc != iVar15) &&
        (iVar2 = stub_func_0x018858cc(iStack_6c + -4, 0xffffffff), iVar2 < 1)) {
       stub_func_0x01871148(iStack_6c + -0xc, aiStack_34);
     }
     stub_Array_json(&iStack_68, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_68, 0, iRam00ff77dc + 0xff74f6, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_68, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff77e0;
     aiStack_34[0] = *piVar4;
     *piVar4 = iVar15 + 0xc;
@@ -12625,16 +12625,16 @@ LAB_00ff753c:
     uVar12 = puVar3[1];
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 6) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 5), iVar2 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00ff77e4 + 0xff75e6, uRam00ff77e8, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff77e8, 2);
       stub_Array_json(&iStack_64, __b_p1);
-      stub_Ogre_LogMessage(iRam00ff77ec + 0xff7600, iStack_64);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_64);
       iVar15 = *(int *)(uintptr_t)(iVar15 + iRam00ff77cc);
       if ((iStack_64 + -0xc != iVar15) &&
          (iVar2 = stub_func_0x018858cc(iStack_64 + -4, 0xffffffff), iVar2 < 1)) {
         stub_func_0x01871148(iStack_64 + -0xc, aiStack_34);
       }
       stub_Array_json(&iStack_60, __b_p1);
-      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_60, 0, iRam00ff77f0 + 0xff7626, 0x19));
+      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_60, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam00ff77f4;
       aiStack_34[0] = *piVar4;
       *piVar4 = iVar15 + 0xc;
@@ -12658,15 +12658,15 @@ LAB_00ff753c:
     uVar13 = puVar3[1];
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 7) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 6), iVar2 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00ff77f8 + 0xff7700, uRam00ff77fc, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff77fc, 2);
       stub_Array_json(aiStack_34, __b_p1);
-      stub_Ogre_LogMessage(iRam00ff7800 + 0xff771c, aiStack_34[0]);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_34[0]);
       iVar15 = *(int *)(uintptr_t)(iVar15 + iRam00ff77cc);
       if (aiStack_34[0] + -0xc != iVar15) {
         stub_func_0x00fe0168(aiStack_34[0] + -0xc, &iStack_40);
       }
       stub_Array_json(&iStack_5c, __b_p1);
-      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_5c, 0, iRam00ff7804 + 0xff7740, 0x19));
+      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_5c, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam00ff7808;
       aiStack_34[0] = *piVar4;
       *piVar4 = iVar15 + 0xc;
@@ -12824,10 +12824,10 @@ uintptr_t MiniCodeActionDealer::action_placeBlocksAtCircle(uintptr_t p1, uintptr
   iVar22 = iRam00ff7f34 + 0xff7c84;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff7f50 + 0xff7d54, uRam00ff7f54, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff7f54, 2);
     piVar6 = (decltype(piVar6))(uintptr_t)(aiStack_40 + 3);
     stub_Array_json(piVar6, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff7f58 + 0xff7d6a, aiStack_40[3]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_40[3]);
     iVar22 = *(int *)(uintptr_t)(iVar22 + iRam00ff7f44);
     if (aiStack_40[3] + -0xc != iVar22) {
       iVar2 = stub_func_0x018858cc(aiStack_40[3] + -4, 0xffffffff);
@@ -12836,7 +12836,7 @@ uintptr_t MiniCodeActionDealer::action_placeBlocksAtCircle(uintptr_t p1, uintptr
       }
     }
     stub_Array_json(aiStack_40, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_40, 0, iRam00ff7f5c + 0xff7d96, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_40, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff7f60;
     aiStack_40[3] = *piVar4;
     *piVar4 = iVar22 + 0xc;
@@ -12866,10 +12866,10 @@ LAB_00ff7dda:
   uVar15 = puVar3[1];
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 3) || (iVar2 = stub_func_0x00fe0188(__b_p1, 2), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff7f38 + 0xff7cc2, uRam00ff7f3c, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff7f3c, 2);
     piVar6 = (decltype(piVar6))(uintptr_t)(aiStack_40 + 3);
     stub_Array_json(piVar6, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff7f40 + 0xff7cd8, aiStack_40[3]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_40[3]);
     iVar22 = *(int *)(uintptr_t)(iVar22 + iRam00ff7f44);
     if (aiStack_40[3] + -0xc != iVar22) {
       iVar2 = stub_func_0x018858cc(aiStack_40[3] + -4, 0xffffffff);
@@ -12878,7 +12878,7 @@ LAB_00ff7dda:
       }
     }
     stub_Array_json(aiStack_40, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_40, 0, iRam00ff7f48 + 0xff7d04, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_40, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff7f4c;
     aiStack_40[3] = *piVar4;
     *piVar4 = iVar22 + 0xc;
@@ -12900,16 +12900,16 @@ LAB_00ff7dda:
   stub_func_0x01871e10(&iStack_e8, uVar5);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 4) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 3), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff7f64 + 0xff7e36, uRam00ff7f68, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff7f68, 2);
     stub_Array_json(&iStack_e4, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff7f6c + 0xff7e50, iStack_e4);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_e4);
     iVar22 = *(int *)(uintptr_t)(iVar22 + iRam00ff7f44);
     if ((iStack_e4 + -0xc != iVar22) &&
        (iVar2 = stub_func_0x018858cc(iStack_e4 + -4, 0xffffffff), iVar2 < 1)) {
       stub_func_0x01871148(iStack_e4 + -0xc, aiStack_40 + 3);
     }
     stub_Array_json(&iStack_e0, __b_p1);
-    piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e0, 0, iRam00ff7f70 + 0xff7e7a, 0x19));
+    piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e0, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff7f74;
     aiStack_40[3] = *piVar6;
     *piVar6 = iVar22 + 0xc;
@@ -12932,16 +12932,16 @@ LAB_00ff7dda:
     uVar16 = puVar3[1];
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 5) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 4), iVar2 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00ff82dc + 0xff7fb6, uRam00ff82e0, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff82e0, 2);
       stub_Array_json(&iStack_dc, __b_p1);
-      stub_Ogre_LogMessage(iRam00ff82e4 + 0xff7fd0, iStack_dc);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_dc);
       iVar22 = *(int *)(uintptr_t)(iVar22 + iRam00ff82d8);
       if ((iStack_dc + -0xc != iVar22) &&
          (iVar2 = stub_func_0x018858cc(iStack_dc + -4, 0xffffffff), iVar2 < 1)) {
         stub_func_0x01871148(iStack_dc + -0xc, aiStack_40 + 3);
       }
       stub_Array_json(&iStack_d8, __b_p1);
-      piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_d8, 0, iRam00ff82e8 + 0xff7ffa, 0x19));
+      piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_d8, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam00ff82ec;
       aiStack_40[3] = *piVar6;
       *piVar6 = iVar22 + 0xc;
@@ -12970,15 +12970,15 @@ LAB_00ff7dda:
         uVar18 = puVar3[1];
         uVar1 = stub_Array_size(__b_p1);
         if ((uVar1 < 7) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 6), iVar2 == 0)) {
-          stub_Ogre_LogSetCurParam(iRam00ff8304 + 0xff81f0, uRam00ff8308, 2);
+          stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff8308, 2);
           stub_Array_json(&iStack_cc, __b_p1);
-          stub_Ogre_LogMessage(iRam00ff830c + 0xff820a, iStack_cc);
+          stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_cc);
           iVar22 = *(int *)(uintptr_t)(iVar22 + iRam00ff82d8);
           if (iStack_cc + -0xc != iVar22) {
             stub_func_0x00fe0168(iStack_cc + -0xc, aiStack_40 + 3);
           }
           stub_Array_json(&iStack_c8, __b_p1);
-          piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_c8, 0, iRam00ff8310 + 0xff822e, 0x19));
+          piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_c8, 0, ("[-1001, \"json parse err\","), 0x19));
           iVar2 = iRam00ff8314;
           aiStack_40[3] = *piVar6;
           *piVar6 = iVar22 + 0xc;
@@ -13003,15 +13003,15 @@ LAB_00ff8272:
           uVar19 = puVar3[1];
           uVar1 = stub_Array_size(__b_p1);
           if ((uVar1 < 8) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 7), iVar2 == 0)) {
-            stub_Ogre_LogSetCurParam(iRam00ff8644 + 0xff8356, uRam00ff8648, 2);
+            stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff8648, 2);
             stub_Array_json(&iStack_c4, __b_p1);
-            stub_Ogre_LogMessage(iRam00ff864c + 0xff8370, iStack_c4);
+            stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_c4);
             iVar22 = *(int *)(uintptr_t)(iVar22 + iRam00ff8640);
             if (iStack_c4 + -0xc != iVar22) {
               stub_func_0x00fe0168(iStack_c4 + -0xc, aiStack_40 + 3);
             }
             stub_Array_json(&iStack_c0, __b_p1);
-            piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_c0, 0, iRam00ff8650 + 0xff8394, 0x19));
+            piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_c0, 0, ("[-1001, \"json parse err\","), 0x19));
             iVar2 = iRam00ff8654;
             aiStack_40[3] = *piVar6;
             *piVar6 = iVar22 + 0xc;
@@ -13130,16 +13130,16 @@ LAB_00ff86e4:
             }
             goto LAB_00ff7ed4;
           }
-          stub_Ogre_LogSetCurParam(iRam00ff8658 + 0xff8464, uRam00ff865c, 2);
+          stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff865c, 2);
           piVar6 = (decltype(piVar6))(uintptr_t)(aiStack_40 + 3);
           stub_Array_json(piVar6, __b_p1);
-          stub_Ogre_LogMessage(iRam00ff8660 + 0xff8482, aiStack_40[3]);
+          stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_40[3]);
           iVar22 = *(int *)(uintptr_t)(iVar22 + iRam00ff8640);
           if (aiStack_40[3] + -0xc != iVar22) {
             stub_func_0x00fe0168(aiStack_40[3] + -0xc, aiStack_40);
           }
           stub_Array_json(aiStack_40, __b_p1);
-          piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_40, 0, iRam00ff8664 + 0xff84a8, 0x19));
+          piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_40, 0, ("[-1001, \"json parse err\","), 0x19));
           iVar2 = iRam00ff8668;
           aiStack_40[3] = *piVar4;
           *piVar4 = iVar22 + 0xc;
@@ -13160,16 +13160,16 @@ LAB_00ff86e4:
         stub_func_0x00fe0168(iVar2, aiStack_40 + 3);
         goto LAB_00ff7ed4;
       }
-      stub_Ogre_LogSetCurParam(iRam00ff82f0 + 0xff80b6, uRam00ff82f4, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff82f4, 2);
       stub_Array_json(&iStack_d4, __b_p1);
-      stub_Ogre_LogMessage(iRam00ff82f8 + 0xff80d0, iStack_d4);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_d4);
       iVar22 = *(int *)(uintptr_t)(iVar22 + iRam00ff82d8);
       if ((iStack_d4 + -0xc != iVar22) &&
          (iVar2 = stub_func_0x018858cc(iStack_d4 + -4, 0xffffffff), iVar2 < 1)) {
         stub_func_0x01871148(iStack_d4 + -0xc, aiStack_40 + 3);
       }
       stub_Array_json(&iStack_d0, __b_p1);
-      piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_d0, 0, iRam00ff82fc + 0xff80fa, 0x19));
+      piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_d0, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam00ff8300;
       aiStack_40[3] = *piVar6;
       *piVar6 = iVar22 + 0xc;
@@ -13255,9 +13255,9 @@ uintptr_t MiniCodeActionDealer::action_placeBlocksAtSphere(uintptr_t p1, uintptr
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     piVar6 = (decltype(piVar6))(uintptr_t)(aiStack_40 + 3);
-    stub_Ogre_LogSetCurParam(iRam00ff9238 + 0xff9046, uRam00ff923c, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff923c, 2);
     stub_Array_json(piVar6, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff9240 + 0xff905a, aiStack_40[3]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_40[3]);
     iVar19 = *(int *)(uintptr_t)(iVar19 + iRam00ff922c);
     if (aiStack_40[3] + -0xc != iVar19) {
       iVar2 = stub_func_0x018858cc(aiStack_40[3] + -4, 0xffffffff);
@@ -13266,7 +13266,7 @@ uintptr_t MiniCodeActionDealer::action_placeBlocksAtSphere(uintptr_t p1, uintptr
       }
     }
     stub_Array_json(aiStack_40, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_40, 0, iRam00ff9244 + 0xff9086, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_40, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff9248;
     aiStack_40[3] = *piVar4;
     *piVar4 = iVar19 + 0xc;
@@ -13297,9 +13297,9 @@ LAB_00ff90ca:
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 3) || (iVar2 = stub_func_0x00fe0188(__b_p1, 2), iVar2 == 0)) {
     piVar6 = (decltype(piVar6))(uintptr_t)(aiStack_40 + 3);
-    stub_Ogre_LogSetCurParam(iRam00ff9220 + 0xff8fb6, uRam00ff9224, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff9224, 2);
     stub_Array_json(piVar6, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff9228 + 0xff8fca, aiStack_40[3]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_40[3]);
     iVar19 = *(int *)(uintptr_t)(iVar19 + iRam00ff922c);
     if (aiStack_40[3] + -0xc != iVar19) {
       iVar2 = stub_func_0x018858cc(aiStack_40[3] + -4, 0xffffffff);
@@ -13308,7 +13308,7 @@ LAB_00ff90ca:
       }
     }
     stub_Array_json(aiStack_40, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_40, 0, iRam00ff9230 + 0xff8ff6, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_40, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff9234;
     aiStack_40[3] = *piVar4;
     *piVar4 = iVar19 + 0xc;
@@ -13330,16 +13330,16 @@ LAB_00ff90ca:
   stub_func_0x01871e10(&iStack_98, uVar5);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 4) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 3), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff924c + 0xff9124, uRam00ff9250, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff9250, 2);
     stub_Array_json(&iStack_94, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff9254 + 0xff913e, iStack_94);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_94);
     iVar19 = *(int *)(uintptr_t)(iVar19 + iRam00ff922c);
     if ((iStack_94 + -0xc != iVar19) &&
        (iVar2 = stub_func_0x018858cc(iStack_94 + -4, 0xffffffff), iVar2 < 1)) {
       stub_func_0x01871148(iStack_94 + -0xc, aiStack_40 + 3);
     }
     stub_Array_json(&iStack_90, __b_p1);
-    piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_90, 0, iRam00ff9258 + 0xff9164, 0x19));
+    piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_90, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff925c;
     aiStack_40[3] = *piVar6;
     *piVar6 = iVar19 + 0xc;
@@ -13362,16 +13362,16 @@ LAB_00ff90ca:
     uVar14 = puVar3[1];
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 5) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 4), iVar2 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00ff95b8 + 0xff92a0, 0x1040, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), 0x1040, 2);
       stub_Array_json(&iStack_8c, __b_p1);
-      stub_Ogre_LogMessage(iRam00ff95bc + 0xff92ba, iStack_8c);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_8c);
       iVar19 = *(int *)(uintptr_t)(iVar19 + iRam00ff95b4);
       if ((iStack_8c + -0xc != iVar19) &&
          (iVar2 = stub_func_0x018858cc(iStack_8c + -4, 0xffffffff), iVar2 < 1)) {
         stub_func_0x01871148(iStack_8c + -0xc, aiStack_40 + 3);
       }
       stub_Array_json(&iStack_88, __b_p1);
-      piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_88, 0, iRam00ff95c0 + 0xff92e0, 0x19));
+      piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_88, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam00ff95c4;
       aiStack_40[3] = *piVar6;
       *piVar6 = iVar19 + 0xc;
@@ -13400,15 +13400,15 @@ LAB_00ff90ca:
         uVar16 = puVar3[1];
         uVar1 = stub_Array_size(__b_p1);
         if ((uVar1 < 7) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 6), iVar2 == 0)) {
-          stub_Ogre_LogSetCurParam(iRam00ff95dc + 0xff94ce, uRam00ff95e0, 2);
+          stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff95e0, 2);
           stub_Array_json(&iStack_7c, __b_p1);
-          stub_Ogre_LogMessage(iRam00ff95e4 + 0xff94e8, iStack_7c);
+          stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_7c);
           iVar19 = *(int *)(uintptr_t)(iVar19 + iRam00ff95b4);
           if (iStack_7c + -0xc != iVar19) {
             stub_func_0x00fe0168(iStack_7c + -0xc, aiStack_40 + 3);
           }
           stub_Array_json(&iStack_78, __b_p1);
-          piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_78, 0, iRam00ff95e8 + 0xff950c, 0x19));
+          piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_78, 0, ("[-1001, \"json parse err\","), 0x19));
           iVar2 = iRam00ff95ec;
           aiStack_40[3] = *piVar6;
           *piVar6 = iVar19 + 0xc;
@@ -13540,16 +13540,16 @@ LAB_00ff9846:
             stub_func_0x00fe0168(iStack_98 + -0xc, piVar6);
   return 0;
           }
-          stub_Ogre_LogSetCurParam(iRam00ff98d8 + 0xff962e, uRam00ff98dc, 2);
+          stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff98dc, 2);
           piVar6 = (decltype(piVar6))(uintptr_t)(aiStack_40 + 3);
           stub_Array_json(piVar6, __b_p1);
-          stub_Ogre_LogMessage(iRam00ff98e0 + 0xff964a, aiStack_40[3]);
+          stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_40[3]);
           iVar19 = *(int *)(uintptr_t)(iVar19 + iRam00ff98d4);
           if (aiStack_40[3] + -0xc != iVar19) {
             stub_func_0x00fe0168(aiStack_40[3] + -0xc, aiStack_40);
           }
           stub_Array_json(aiStack_40, __b_p1);
-          piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_40, 0, iRam00ff98e4 + 0xff9670, 0x19));
+          piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_40, 0, ("[-1001, \"json parse err\","), 0x19));
           iVar2 = iRam00ff98e8;
           aiStack_40[3] = *piVar4;
           *piVar4 = iVar19 + 0xc;
@@ -13570,16 +13570,16 @@ LAB_00ff9846:
         stub_func_0x00fe0168(iVar2, aiStack_40 + 3);
         goto LAB_00ff91bc;
       }
-      stub_Ogre_LogSetCurParam(iRam00ff95c8 + 0xff939a, uRam00ff95cc, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff95cc, 2);
       stub_Array_json(&iStack_84, __b_p1);
-      stub_Ogre_LogMessage(iRam00ff95d0 + 0xff93b4, iStack_84);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_84);
       iVar19 = *(int *)(uintptr_t)(iVar19 + iRam00ff95b4);
       if ((iStack_84 + -0xc != iVar19) &&
          (iVar2 = stub_func_0x018858cc(iStack_84 + -4, 0xffffffff), iVar2 < 1)) {
         stub_func_0x01871148(iStack_84 + -0xc, aiStack_40 + 3);
       }
       stub_Array_json(&iStack_80, __b_p1);
-      piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_80, 0, iRam00ff95d4 + 0xff93da, 0x19));
+      piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_80, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam00ff95d8;
       aiStack_40[3] = *piVar6;
       *piVar6 = iVar19 + 0xc;
@@ -13663,9 +13663,9 @@ uintptr_t MiniCodeActionDealer::action_placeBlocksAtCube(uintptr_t p1, uintptr_t
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     piVar6 = (decltype(piVar6))(uintptr_t)(aiStack_40 + 3);
-    stub_Ogre_LogSetCurParam(iRam00ff9f84 + 0xff9d92, uRam00ff9f88, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff9f88, 2);
     stub_Array_json(piVar6, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff9f8c + 0xff9da6, aiStack_40[3]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_40[3]);
     iVar18 = *(int *)(uintptr_t)(iVar18 + iRam00ff9f78);
     if (aiStack_40[3] + -0xc != iVar18) {
       iVar2 = stub_func_0x018858cc(aiStack_40[3] + -4, 0xffffffff);
@@ -13674,7 +13674,7 @@ uintptr_t MiniCodeActionDealer::action_placeBlocksAtCube(uintptr_t p1, uintptr_t
       }
     }
     stub_Array_json(aiStack_40, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_40, 0, iRam00ff9f90 + 0xff9dd2, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_40, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff9f94;
     aiStack_40[3] = *piVar4;
     *piVar4 = iVar18 + 0xc;
@@ -13704,9 +13704,9 @@ LAB_00ff9e16:
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 3) || (iVar2 = stub_func_0x00fe0188(__b_p1, 2), iVar2 == 0)) {
     piVar6 = (decltype(piVar6))(uintptr_t)(aiStack_40 + 3);
-    stub_Ogre_LogSetCurParam(iRam00ff9f6c + 0xff9d02, uRam00ff9f70, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff9f70, 2);
     stub_Array_json(piVar6, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff9f74 + 0xff9d16, aiStack_40[3]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_40[3]);
     iVar18 = *(int *)(uintptr_t)(iVar18 + iRam00ff9f78);
     if (aiStack_40[3] + -0xc != iVar18) {
       iVar2 = stub_func_0x018858cc(aiStack_40[3] + -4, 0xffffffff);
@@ -13715,7 +13715,7 @@ LAB_00ff9e16:
       }
     }
     stub_Array_json(aiStack_40, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_40, 0, iRam00ff9f7c + 0xff9d42, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_40, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff9f80;
     aiStack_40[3] = *piVar4;
     *piVar4 = iVar18 + 0xc;
@@ -13737,16 +13737,16 @@ LAB_00ff9e16:
   stub_func_0x01871e10(&iStack_c0, uVar5);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 4) || (iVar2 = stub_func_0x00fe0188(__b_p1, 3), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ff9f98 + 0xff9e70, uRam00ff9f9c, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ff9f9c, 2);
     stub_Array_json(&iStack_bc, __b_p1);
-    stub_Ogre_LogMessage(iRam00ff9fa0 + 0xff9e8a, iStack_bc);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_bc);
     iVar18 = *(int *)(uintptr_t)(iVar18 + iRam00ff9f78);
     if ((iStack_bc + -0xc != iVar18) &&
        (iVar2 = stub_func_0x018858cc(iStack_bc + -4, 0xffffffff), iVar2 < 1)) {
       stub_func_0x01871148(iStack_bc + -0xc, aiStack_40 + 3);
     }
     stub_Array_json(&iStack_b8, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_b8, 0, iRam00ff9fa4 + 0xff9eb0, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_b8, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ff9fa8;
     aiStack_40[3] = *piVar4;
     piVar6 = (decltype(piVar6))(uintptr_t)(aiStack_40 + 3);
@@ -13774,16 +13774,16 @@ LAB_00ff9e16:
   stub_func_0x01871e10(&iStack_b4, uVar5);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 5) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 4), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ffa310 + 0xff9ff4, uRam00ffa314, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffa314, 2);
     stub_Array_json(&iStack_b0, __b_p1);
-    stub_Ogre_LogMessage(iRam00ffa318 + 0xffa00e, iStack_b0);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_b0);
     iVar18 = *(int *)(uintptr_t)(iVar18 + iRam00ffa30c);
     if ((iStack_b0 + -0xc != iVar18) &&
        (iVar2 = stub_func_0x018858cc(iStack_b0 + -4, 0xffffffff), iVar2 < 1)) {
       stub_func_0x01871148(iStack_b0 + -0xc, aiStack_40 + 3);
     }
     stub_Array_json(&iStack_ac, __b_p1);
-    piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_ac, 0, iRam00ffa31c + 0xffa034, 0x19));
+    piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_ac, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ffa320;
     aiStack_40[3] = *piVar6;
     *piVar6 = iVar18 + 0xc;
@@ -13812,16 +13812,16 @@ LAB_00ffa07a:
     uVar14 = puVar3[1];
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 6) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 5), iVar2 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00ffa324 + 0xffa124, uRam00ffa328, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffa328, 2);
       stub_Array_json(&iStack_a8, __b_p1);
-      stub_Ogre_LogMessage(iRam00ffa32c + 0xffa13e, iStack_a8);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_a8);
       iVar18 = *(int *)(uintptr_t)(iVar18 + iRam00ffa30c);
       if ((iStack_a8 + -0xc != iVar18) &&
          (iVar2 = stub_func_0x018858cc(iStack_a8 + -4, 0xffffffff), iVar2 < 1)) {
         stub_func_0x01871148(iStack_a8 + -0xc, aiStack_40 + 3);
       }
       stub_Array_json(&iStack_a4, __b_p1);
-      piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_a4, 0, iRam00ffa330 + 0xffa164, 0x19));
+      piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_a4, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam00ffa334;
       aiStack_40[3] = *piVar6;
       *piVar6 = iVar18 + 0xc;
@@ -13845,15 +13845,15 @@ LAB_00ffa07a:
     uVar15 = puVar3[1];
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 7) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 6), iVar2 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00ffa338 + 0xffa23e, uRam00ffa33c, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffa33c, 2);
       stub_Array_json(&iStack_a0, __b_p1);
-      stub_Ogre_LogMessage(iRam00ffa340 + 0xffa258, iStack_a0);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_a0);
       iVar18 = *(int *)(uintptr_t)(iVar18 + iRam00ffa30c);
       if (iStack_a0 + -0xc != iVar18) {
         stub_func_0x00fe0168(iStack_a0 + -0xc, aiStack_40 + 3);
       }
       stub_Array_json(&iStack_9c, __b_p1);
-      piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_9c, 0, iRam00ffa344 + 0xffa27c, 0x19));
+      piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_9c, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam00ffa348;
       aiStack_40[3] = *piVar6;
       *piVar6 = iVar18 + 0xc;
@@ -13880,16 +13880,16 @@ LAB_00ffa2ce:
       uVar16 = puVar3[1];
       uVar1 = stub_Array_size(__b_p1);
       if ((uVar1 < 8) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 7), iVar2 == 0)) {
-        stub_Ogre_LogSetCurParam(iRam00ffa69c + 0xffa3d8, uRam00ffa6a0, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffa6a0, 2);
         piVar6 = (decltype(piVar6))(uintptr_t)(aiStack_40 + 3);
         stub_Array_json(piVar6, __b_p1);
-        stub_Ogre_LogMessage(iRam00ffa6a4 + 0xffa3f4, aiStack_40[3]);
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_40[3]);
         iVar18 = *(int *)(uintptr_t)(iVar18 + iRam00ffa698);
         if (aiStack_40[3] + -0xc != iVar18) {
           stub_func_0x00fe0168(aiStack_40[3] + -0xc, aiStack_40);
         }
         stub_Array_json(aiStack_40, __b_p1);
-        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_40, 0, iRam00ffa6a8 + 0xffa41a, 0x19));
+        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_40, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar2 = iRam00ffa6ac;
         aiStack_40[3] = *piVar4;
         *piVar4 = iVar18 + 0xc;
@@ -14028,9 +14028,9 @@ uintptr_t MiniCodeActionDealer::action_replaceBlocksAtCube(uintptr_t p1, uintptr
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
     piVar6 = (decltype(piVar6))(uintptr_t)(aiStack_40 + 3);
-    stub_Ogre_LogSetCurParam(iRam00ffaef8 + 0xffad22, uRam00ffaefc, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffaefc, 2);
     stub_Array_json(piVar6, __b_p1);
-    stub_Ogre_LogMessage(iRam00ffaf00 + 0xffad36, aiStack_40[3]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_40[3]);
     iVar16 = *(int *)(uintptr_t)(iVar16 + iRam00ffaeec);
     if (aiStack_40[3] + -0xc != iVar16) {
       iVar2 = stub_func_0x018858cc(aiStack_40[3] + -4, 0xffffffff);
@@ -14039,7 +14039,7 @@ uintptr_t MiniCodeActionDealer::action_replaceBlocksAtCube(uintptr_t p1, uintptr
       }
     }
     stub_Array_json(aiStack_40, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_40, 0, iRam00ffaf04 + 0xffad62, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_40, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ffaf08;
     aiStack_40[3] = *piVar4;
     *piVar4 = iVar16 + 0xc;
@@ -14066,16 +14066,16 @@ uintptr_t MiniCodeActionDealer::action_replaceBlocksAtCube(uintptr_t p1, uintptr
       stub_func_0x01871e10(&iStack_84, uVar5);
       uVar1 = stub_Array_size(__b_p1);
       if ((uVar1 < 4) || (iVar2 = stub_func_0x00fe0188(__b_p1, 3), iVar2 == 0)) {
-        stub_Ogre_LogSetCurParam(iRam00ffaf0c + 0xffae00, uRam00ffaf10, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffaf10, 2);
         stub_Array_json(&iStack_80, __b_p1);
-        stub_Ogre_LogMessage(iRam00ffaf14 + 0xffae1a, iStack_80);
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_80);
         iVar16 = *(int *)(uintptr_t)(iVar16 + iRam00ffaeec);
         if ((iStack_80 + -0xc != iVar16) &&
            (iVar2 = stub_func_0x018858cc(iStack_80 + -4, 0xffffffff), iVar2 < 1)) {
           stub_func_0x01871148(iStack_80 + -0xc, aiStack_40 + 3);
         }
         stub_Array_json(&iStack_7c, __b_p1);
-        piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_7c, 0, iRam00ffaf18 + 0xffae40, 0x19));
+        piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_7c, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar2 = iRam00ffaf1c;
         aiStack_40[3] = *piVar6;
         *piVar6 = iVar16 + 0xc;
@@ -14101,16 +14101,16 @@ uintptr_t MiniCodeActionDealer::action_replaceBlocksAtCube(uintptr_t p1, uintptr
         stub_func_0x01871e10(&iStack_78, uVar5);
         uVar1 = stub_Array_size(__b_p1);
         if ((uVar1 < 5) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 4), iVar2 == 0)) {
-          stub_Ogre_LogSetCurParam(iRam00ffb284 + 0xffaf68, uRam00ffb288, 2);
+          stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffb288, 2);
           stub_Array_json(&iStack_74, __b_p1);
-          stub_Ogre_LogMessage(iRam00ffb28c + 0xffaf82, iStack_74);
+          stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_74);
           iVar16 = *(int *)(uintptr_t)(iVar16 + iRam00ffb280);
           if ((iStack_74 + -0xc != iVar16) &&
              (iVar2 = stub_func_0x018858cc(iStack_74 + -4, 0xffffffff), iVar2 < 1)) {
             stub_func_0x01871148(iStack_74 + -0xc, aiStack_40 + 3);
           }
           stub_Array_json(&iStack_70, __b_p1);
-          piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_70, 0, iRam00ffb290 + 0xffafa8, 0x19));
+          piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_70, 0, ("[-1001, \"json parse err\","), 0x19));
           iVar2 = iRam00ffb294;
           aiStack_40[3] = *piVar6;
           *piVar6 = iVar16 + 0xc;
@@ -14141,16 +14141,16 @@ LAB_00ffafee:
           uVar13 = puVar3[1];
           uVar1 = stub_Array_size(__b_p1);
           if ((uVar1 < 6) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 5), iVar2 == 0)) {
-            stub_Ogre_LogSetCurParam(iRam00ffb298 + 0xffb098, uRam00ffb29c, 2);
+            stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffb29c, 2);
             stub_Array_json(&iStack_6c, __b_p1);
-            stub_Ogre_LogMessage(iRam00ffb2a0 + 0xffb0b2, iStack_6c);
+            stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_6c);
             iVar16 = *(int *)(uintptr_t)(iVar16 + iRam00ffb280);
             if ((iStack_6c + -0xc != iVar16) &&
                (iVar2 = stub_func_0x018858cc(iStack_6c + -4, 0xffffffff), iVar2 < 1)) {
               stub_func_0x01871148(iStack_6c + -0xc, aiStack_40 + 3);
             }
             stub_Array_json(&iStack_68, __b_p1);
-            piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_68, 0, iRam00ffb2a4 + 0xffb0d8, 0x19));
+            piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_68, 0, ("[-1001, \"json parse err\","), 0x19));
             iVar2 = iRam00ffb2a8;
             aiStack_40[3] = *piVar6;
             *piVar6 = iVar16 + 0xc;
@@ -14174,16 +14174,16 @@ LAB_00ffafee:
           uVar14 = puVar3[1];
           uVar1 = stub_Array_size(__b_p1);
           if ((uVar1 < 7) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 6), iVar2 == 0)) {
-            stub_Ogre_LogSetCurParam(iRam00ffb2ac + 0xffb1b2, uRam00ffb2b0, 2);
+            stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffb2b0, 2);
             piVar6 = (decltype(piVar6))(uintptr_t)(aiStack_40 + 3);
             stub_Array_json(piVar6, __b_p1);
-            stub_Ogre_LogMessage(iRam00ffb2b4 + 0xffb1ce, aiStack_40[3]);
+            stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_40[3]);
             iVar16 = *(int *)(uintptr_t)(iVar16 + iRam00ffb280);
             if (aiStack_40[3] + -0xc != iVar16) {
               stub_func_0x00fe0168(aiStack_40[3] + -0xc, aiStack_40);
             }
             stub_Array_json(aiStack_40, __b_p1);
-            piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_40, 0, iRam00ffb2b8 + 0xffb1f4, 0x19));
+            piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_40, 0, ("[-1001, \"json parse err\","), 0x19));
             iVar2 = iRam00ffb2bc;
             aiStack_40[3] = *piVar4;
             *piVar4 = iVar16 + 0xc;
@@ -14288,9 +14288,9 @@ LAB_00ffb00c:
       goto LAB_00ffaea4;
     }
     piVar6 = (decltype(piVar6))(uintptr_t)(aiStack_40 + 3);
-    stub_Ogre_LogSetCurParam(iRam00ffaee0 + 0xffac92, uRam00ffaee4, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffaee4, 2);
     stub_Array_json(piVar6, __b_p1);
-    stub_Ogre_LogMessage(iRam00ffaee8 + 0xffaca6, aiStack_40[3]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_40[3]);
     iVar16 = *(int *)(uintptr_t)(iVar16 + iRam00ffaeec);
     if (aiStack_40[3] + -0xc != iVar16) {
       iVar2 = stub_func_0x018858cc(aiStack_40[3] + -4, 0xffffffff);
@@ -14299,7 +14299,7 @@ LAB_00ffb00c:
       }
     }
     stub_Array_json(aiStack_40, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_40, 0, iRam00ffaef0 + 0xffacd2, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_40, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam00ffaef4;
     aiStack_40[3] = *piVar4;
     *piVar4 = iVar16 + 0xc;
@@ -14430,9 +14430,9 @@ uintptr_t MiniCodeActionDealer::action_PlaceMultiBlocks(uintptr_t p1, uintptr_t 
     uVar3 = stub_Array_size(__b_p1);
     if ((uVar3 < 2) || (iVar9 = stub_func_0x00fe01b0(__b_p1, 1), iVar9 == 0)) {
       iVar18 = (int)(uintptr_t)register0x00000054 + iVar2 + 0x218;
-      stub_Ogre_LogSetCurParam(iRam00ffb9bc + 0xffb830, uRam00ffb9c0, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffb9c0, 2);
       stub_Array_json(iVar18, __b_p1);
-      stub_Ogre_LogMessage(iRam00ffb9c4 + 0xffb844, *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar2 + 0x218));
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar2 + 0x218));
       iVar10 = *(int *)(uintptr_t)(*(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar2 + 0x7fffffe4) + iRam00ffb9ac);
       iVar19 = *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar2 + 0x218) + -0xc;
       if (iVar19 == iVar10) {
@@ -14446,7 +14446,7 @@ uintptr_t MiniCodeActionDealer::action_PlaceMultiBlocks(uintptr_t p1, uintptr_t 
         }
       }
       stub_Array_json(puVar17, __b_p1);
-      piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&uStack0000015c + iVar2, 0, iRam00ffb9c8 + 0xffb86e, 0x19));
+      piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&uStack0000015c + iVar2, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar19 = iRam00ffb9cc;
       *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar2 + 0x218) = (uint32_t)(uintptr_t)(*piVar5);
       *piVar5 = iVar10 + 0xc;
@@ -14474,9 +14474,9 @@ uintptr_t MiniCodeActionDealer::action_PlaceMultiBlocks(uintptr_t p1, uintptr_t 
       uVar3 = stub_Array_size(__b_p1);
       if ((uVar3 < 3) || (iVar9 = stub_func_0x00fe01b0(__b_p1, 2), iVar9 == 0)) {
         iVar18 = (int)(uintptr_t)register0x00000054 + iVar2 + 0x218;
-        stub_Ogre_LogSetCurParam(iRam00ffb9a0 + 0xffb784, uRam00ffb9a4, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffb9a4, 2);
         stub_Array_json(iVar18, __b_p1);
-        stub_Ogre_LogMessage(iRam00ffb9a8 + 0xffb798, *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar2 + 0x218));
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar2 + 0x218));
         iVar10 = *(int *)(uintptr_t)(*(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar2 + 0x7fffffe4) + iRam00ffb9ac);
         iVar19 = *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar2 + 0x218) + -0xc;
         if (iVar19 == iVar10) {
@@ -14491,7 +14491,7 @@ uintptr_t MiniCodeActionDealer::action_PlaceMultiBlocks(uintptr_t p1, uintptr_t 
           }
         }
         stub_Array_json(puVar17, __b_p1);
-        piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&uStack0000015c + iVar2, 0, iRam00ffb9b0 + 0xffb7c2, 0x19));
+        piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&uStack0000015c + iVar2, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar19 = iRam00ffb9b4;
         *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar2 + 0x218) = (uint32_t)(uintptr_t)(*piVar5);
         *piVar5 = iVar10 + 0xc;
@@ -14526,17 +14526,17 @@ uintptr_t MiniCodeActionDealer::action_PlaceMultiBlocks(uintptr_t p1, uintptr_t 
              (iVar9 = *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar2 + 0x7fffffe4),
              iVar9 = stub_func_0x00fe01b0(__b_p1, 4, iVar9, *(uint32_t *)(uintptr_t)(iVar9 + iRam00ffbd34)),
              iVar9 == 0)) {
-            stub_Ogre_LogSetCurParam(iRam00ffbd38 + 0xffba24, uRam00ffbd3c, 2, *(uint32_t *)(uintptr_t)
+            stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffbd3c, 2, *(uint32_t *)(uintptr_t)
                         (*(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar2 + 0x7fffffe4) + iRam00ffbd34));
             iVar18 = *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar2 + 0x7fffffe4);
             stub_Array_json(&v35 + iVar2, __b_p1);
-            stub_Ogre_LogMessage(iRam00ffbd40 + 0xffba42, *(uint32_t *)(uintptr_t)(&v35 + iVar2));
+            stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), *(uint32_t *)(uintptr_t)(&v35 + iVar2));
             iVar18 = *(int *)(uintptr_t)(iVar18 + iRam00ffbd34);
             if (*(int *)(uintptr_t)(&v35 + iVar2) + -0xc != iVar18) {
               stub_func_0x00ffc608();
             }
             stub_Array_json(&v38 + iVar2, __b_p1);
-            piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v38 + iVar2, 0, iRam00ffbd44 + 0xffba6e, 0x19));
+            piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v38 + iVar2, 0, ("[-1001, \"json parse err\","), 0x19));
             iVar10 = iRam00ffbd48;
             *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar2 + 0x218) = (uint32_t)(uintptr_t)(*piVar5);
             *piVar5 = iVar18 + 0xc;
@@ -14570,18 +14570,18 @@ uintptr_t MiniCodeActionDealer::action_PlaceMultiBlocks(uintptr_t p1, uintptr_t 
                (iVar9 = *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar2 + 0x7fffffe4),
                iVar9 = stub_func_0x00fe01b0(__b_p1, 5, iVar9, *(uint32_t *)(uintptr_t)(iVar9 + iRam00ffbd34)),
                iVar9 == 0)) {
-              stub_Ogre_LogSetCurParam(iRam00ffbd4c + 0xffbb92, uRam00ffbd50, 2, *(uint32_t *)(uintptr_t)
+              stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffbd50, 2, *(uint32_t *)(uintptr_t)
                           (*(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar2 + 0x7fffffe4) + iRam00ffbd34));
               *(uint8_t **)(uintptr_t)(&v16 + iVar2) = (uint8_t *)(uintptr_t)(&v41 + iVar2);
               iVar18 = *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar2 + 0x7fffffe4);
               stub_Array_json(&v41 + iVar2, __b_p1);
-              stub_Ogre_LogMessage(iRam00ffbd54 + 0xffbbb4, *(uint32_t *)(uintptr_t)(&v41 + iVar2));
+              stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), *(uint32_t *)(uintptr_t)(&v41 + iVar2));
               iVar18 = *(int *)(uintptr_t)(iVar18 + iRam00ffbd34);
               if (*(int *)(uintptr_t)(&v41 + iVar2) + -0xc != iVar18) {
                 stub_func_0x00ffc626();
               }
               stub_Array_json(&v44 + iVar2, __b_p1);
-              piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v44 + iVar2, 0, iRam00ffbd58 + 0xffbbdc, 0x19));
+              piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v44 + iVar2, 0, ("[-1001, \"json parse err\","), 0x19));
               iVar10 = iRam00ffbd5c;
               *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar2 + 0x218) = (uint32_t)(uintptr_t)(*piVar5);
               *piVar5 = iVar18 + 0xc;
@@ -14618,7 +14618,7 @@ uintptr_t MiniCodeActionDealer::action_PlaceMultiBlocks(uintptr_t p1, uintptr_t 
               *(uint32_t *)(uintptr_t)(&v23 + iVar2) = uVar11;
               iVar9 = stub_DefManager_getItemDef(**(uint32_t **)(uintptr_t)(iVar9 + iRam00ffbd60), uVar11, 0);
               if ((iVar9 == 0) ||
-                 (iVar9 = stub_func_0x00642454(*(uint32_t *)(uintptr_t)(iVar9 + 0xd8), iRam00ffbd64 + 0xffbd06),
+                 (iVar9 = stub_func_0x00642454(*(uint32_t *)(uintptr_t)(iVar9 + 0xd8), ("unavailable in this version")),
                  iVar9 != 0)) {
                 iVar9 = __aeabi_d2iz(uVar15, uVar16);
                 *(int *)(uintptr_t)(&v20 + iVar2) = iVar9;
@@ -15045,9 +15045,9 @@ LAB_00ffc0e0:
   return 0;
         }
         iVar18 = (int)(uintptr_t)register0x00000054 + iVar2 + 0x218;
-        stub_Ogre_LogSetCurParam(iRam00ffb9d0 + 0xffb90c, uRam00ffb9d4, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffb9d4, 2);
         stub_Array_json(iVar18, __b_p1);
-        stub_Ogre_LogMessage(iRam00ffb9d8 + 0xffb920, *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar2 + 0x218));
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar2 + 0x218));
         iVar10 = *(int *)(uintptr_t)(*(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar2 + 0x7fffffe4) + iRam00ffb9ac);
         iVar19 = *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar2 + 0x218) + -0xc;
         if (iVar19 == iVar10) {
@@ -15062,7 +15062,7 @@ LAB_00ffc0e0:
           }
         }
         stub_Array_json(puVar17, __b_p1);
-        piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&uStack0000015c + iVar2, 0, iRam00ffb9dc + 0xffb94c, 0x19));
+        piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&uStack0000015c + iVar2, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar19 = iRam00ffb9e0;
         *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar2 + 0x218) = (uint32_t)(uintptr_t)(*piVar5);
         *piVar5 = iVar10 + 0xc;
@@ -15170,9 +15170,9 @@ void MiniCodeActionDealer::action_DelMultiBlocks(uintptr_t p1, uintptr_t p2, uin
   uVar2 = stub_Array_size(__b_p1);
   if ((uVar2 < 2) || (iVar8 = stub_func_0x00fe0188(__b_p1, 1), iVar8 == 0)) {
     piVar14 = (decltype(piVar14))(uintptr_t)((int *)(uintptr_t)(&uStack000001e8 + iVar1));
-    stub_Ogre_LogSetCurParam(iRam00ffca1c + 0xffc950, uRam00ffca20, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffca20, 2);
     stub_Array_json(piVar14, __b_p1);
-    stub_Ogre_LogMessage(iRam00ffca24 + 0xffc964, *(uint32_t *)(uintptr_t)(&uStack000001e8 + iVar1));
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), *(uint32_t *)(uintptr_t)(&uStack000001e8 + iVar1));
     iVar4 = *(int *)(uintptr_t)(&uStack000001e8 + iVar1);
     iVar8 = *(int *)(uintptr_t)(*(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar1 + 0x7fffffec) + iRam00ffca04);
     iVar16 = iVar4 + -0xc;
@@ -15188,7 +15188,7 @@ void MiniCodeActionDealer::action_DelMultiBlocks(uintptr_t p1, uintptr_t p2, uin
       }
     }
     stub_Array_json(puVar15, __b_p1);
-    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&uStack0000012c + iVar1, 0, iRam00ffca28 + 0xffc98e, 0x19));
+    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&uStack0000012c + iVar1, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar4 = iRam00ffca2c;
     iVar8 = *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar1 + 0x7fffffe4);
     *(int *)(uintptr_t)(&uStack000001e8 + iVar1) = (uint32_t)(uintptr_t)(*piVar5);
@@ -15224,12 +15224,12 @@ void MiniCodeActionDealer::action_DelMultiBlocks(uintptr_t p1, uintptr_t p2, uin
 LAB_00ffc86a:
     *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar1 + 0x7fffffe4) =
          *(uint32_t *)(uintptr_t)(*(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar1 + 0x7fffffec) + iRam00ffca04);
-    stub_Ogre_LogSetCurParam(iRam00ffca08 + 0xffc878, uRam00ffca0c, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffca0c, 2);
     iVar4 = *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar1 + 0x7fffffec);
     *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar1 + 0x7fffffe4) =
          *(uint32_t *)(uintptr_t)(iVar4 + iRam00ffca04);
     stub_Array_json(&v29 + iVar1, __b_p1);
-    stub_Ogre_LogMessage(iRam00ffca10 + 0xffc89a, *(uint32_t *)(uintptr_t)(&v29 + iVar1));
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), *(uint32_t *)(uintptr_t)(&v29 + iVar1));
     iVar8 = *(int *)(uintptr_t)(&v29 + iVar1);
     iVar4 = *(int *)(uintptr_t)(iVar4 + iRam00ffca04);
     iVar16 = iVar8 + -0xc;
@@ -15238,7 +15238,7 @@ LAB_00ffc86a:
       stub_func_0x01871148(iVar16, &uStack000001e8 + iVar1);
     }
     stub_Array_json(&v32 + iVar1, __b_p1);
-    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v32 + iVar1, 0, iRam00ffca14 + 0xffc8c2, 0x19));
+    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v32 + iVar1, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar4 = iRam00ffca18;
     iVar8 = *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar1 + 0x7fffffe4);
     *(int *)(uintptr_t)(&uStack000001e8 + iVar1) = (uint32_t)(uintptr_t)(*piVar5);
@@ -15623,15 +15623,15 @@ uintptr_t MiniCodeActionDealer::action_addRole(uintptr_t p1, uintptr_t p2, uintp
   iVar6 = iRam00ffd518 + 0x7fffffd8;
   iVar14 = iRam00ffd518 + 0x7fffffd8;
   if ((fld_0x4_u32() == 0) || (*(int *)(uintptr_t)(fld_0x4_u32() + 0x90) == 0)) {
-    stub_func_0x0187157c(__b_p2, iRam00ffd534 + 0xffd2a4, 4);
+    stub_func_0x0187157c(__b_p2, ("[-1]"), 4);
   return 0;
   }
   uVar2 = stub_Array_size(__b_p1);
   if ((uVar2 < 2) || (iVar15 = stub_func_0x00fe01b0(__b_p1, 1), iVar15 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ffd538 + 0xffd2c4, uRam00ffd53c, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffd53c, 2);
     iVar6 = (int)(uintptr_t)register0x00000054 + iVar5 + 0x210;
     stub_Array_json(iVar6, __b_p1);
-    stub_Ogre_LogMessage(iRam00ffd540 + 0xffd2da, *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x210));
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x210));
     iVar15 = *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x210) + -0xc;
     iVar14 = *(int *)(uintptr_t)(iVar11 + iRam00ffd528);
     if (iVar15 == iVar14) {
@@ -15645,7 +15645,7 @@ uintptr_t MiniCodeActionDealer::action_addRole(uintptr_t p1, uintptr_t p2, uintp
       }
     }
     stub_Array_json(puVar18, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&uStack00000154 + iVar5, 0, iRam00ffd544 + 0xffd304, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&uStack00000154 + iVar5, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar11 = iRam00ffd548;
     *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x210) = (uint32_t)(uintptr_t)(*piVar4);
     *piVar4 = iVar14 + 0xc;
@@ -15679,10 +15679,10 @@ LAB_00ffd348:
   *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7ffffff4) = uVar13;
   uVar2 = stub_Array_size(__b_p1);
   if ((uVar2 < 3) || (iVar15 = stub_func_0x00fe01b0(__b_p1, 2), iVar15 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ffd51c + 0xffd216, uRam00ffd520, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffd520, 2);
     iVar6 = (int)(uintptr_t)register0x00000054 + iVar5 + 0x210;
     stub_Array_json(iVar6, __b_p1);
-    stub_Ogre_LogMessage(iRam00ffd524 + 0xffd22c, *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x210));
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x210));
     iVar15 = *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x210) + -0xc;
     iVar14 = *(int *)(uintptr_t)(iVar11 + iRam00ffd528);
     if (iVar15 == iVar14) {
@@ -15696,7 +15696,7 @@ LAB_00ffd348:
       }
     }
     stub_Array_json(puVar18, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&uStack00000154 + iVar5, 0, iRam00ffd52c + 0xffd256, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&uStack00000154 + iVar5, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar11 = iRam00ffd530;
     *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x210) = (uint32_t)(uintptr_t)(*piVar4);
     *piVar4 = iVar14 + 0xc;
@@ -15723,10 +15723,10 @@ LAB_00ffd348:
   *(uint32_t *)(uintptr_t)(&v4 + iVar5) = uVar13;
   uVar2 = stub_Array_size(__b_p1);
   if ((uVar2 < 4) || (iVar15 = stub_func_0x00fe01b0(__b_p1, 3), iVar15 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ffd54c + 0xffd3a2, uRam00ffd550, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffd550, 2);
     iVar6 = (int)(uintptr_t)register0x00000054 + iVar5 + 0x210;
     stub_Array_json(iVar6, __b_p1);
-    stub_Ogre_LogMessage(iRam00ffd554 + 0xffd3b8, *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x210));
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x210));
     iVar15 = *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x210) + -0xc;
     iVar14 = *(int *)(uintptr_t)(iVar11 + iRam00ffd528);
     if (iVar15 == iVar14) {
@@ -15740,7 +15740,7 @@ LAB_00ffd348:
       }
     }
     stub_Array_json(puVar18, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&uStack00000154 + iVar5, 0, iRam00ffd558 + 0xffd3e2, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&uStack00000154 + iVar5, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar11 = iRam00ffd55c;
     *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x210) = (uint32_t)(uintptr_t)(*piVar4);
     *piVar4 = iVar14 + 0xc;
@@ -15767,10 +15767,10 @@ LAB_00ffd348:
   *(uint32_t *)(uintptr_t)(&v6 + iVar5) = uVar13;
   uVar2 = stub_Array_size(__b_p1);
   if ((uVar2 < 5) || (iVar15 = stub_func_0x00fe01b0(__b_p1, 4), iVar15 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ffd560 + 0xffd45a, uRam00ffd564, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffd564, 2);
     iVar6 = (int)(uintptr_t)register0x00000054 + iVar5 + 0x210;
     stub_Array_json(iVar6, __b_p1);
-    stub_Ogre_LogMessage(iRam00ffd568 + 0xffd470, *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x210));
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x210));
     iVar15 = *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x210) + -0xc;
     iVar14 = *(int *)(uintptr_t)(iVar11 + iRam00ffd528);
     if (iVar15 == iVar14) {
@@ -15784,7 +15784,7 @@ LAB_00ffd348:
       }
     }
     stub_Array_json(puVar18, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&uStack00000154 + iVar5, 0, iRam00ffd56c + 0xffd49a, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&uStack00000154 + iVar5, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar11 = iRam00ffd570;
     *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x210) = (uint32_t)(uintptr_t)(*piVar4);
     *piVar4 = iVar14 + 0xc;
@@ -15811,16 +15811,16 @@ LAB_00ffd348:
   *(uint32_t *)(uintptr_t)(&v8 + iVar5) = uVar13;
   uVar2 = stub_Array_size(__b_p1);
   if ((uVar2 < 6) || (iVar15 = stub_func_0x00fe0188(__b_p1, 5), iVar15 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ffd7f8 + 0xffd5c6, uRam00ffd7fc, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffd7fc, 2);
     iVar6 = (int)(uintptr_t)register0x00000054 + iVar5 + 0x210;
     stub_Array_json(iVar6, __b_p1);
-    stub_Ogre_LogMessage(iRam00ffd800 + 0xffd5dc, *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x210));
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), *(uint32_t *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x210));
     iVar14 = *(int *)(uintptr_t)(iVar11 + iRam00ffd804);
     if (*(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x210) + -0xc != iVar14) {
       stub_func_0x00ffdf1c();
     }
     stub_Array_json(&uStack00000154 + iVar5, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&uStack00000154 + iVar5, 0, iRam00ffd808 + 0xffd606, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&uStack00000154 + iVar5, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar11 = iRam00ffd80c;
     *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x210) = (uint32_t)(uintptr_t)(*piVar4);
     *piVar4 = iVar14 + 0xc;
@@ -15846,15 +15846,15 @@ LAB_00ffd348:
   stub_func_0x01871e10(&v30 + iVar5, uVar13);
   uVar2 = stub_Array_size(__b_p1);
   if ((uVar2 < 7) || (iVar15 = stub_func_0x00fe0188(__b_p1, 6), iVar15 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ffd810 + 0xffd6f6, uRam00ffd814, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffd814, 2);
     stub_Array_json(&v35 + iVar5, __b_p1);
-    stub_Ogre_LogMessage(iRam00ffd818 + 0xffd710, *(uint32_t *)(uintptr_t)(&v35 + iVar5));
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), *(uint32_t *)(uintptr_t)(&v35 + iVar5));
     iVar15 = *(int *)(uintptr_t)(iVar11 + iRam00ffd804);
     if (*(int *)(uintptr_t)(&v35 + iVar5) + -0xc != iVar15) {
       stub_func_0x00ffdf3a();
     }
     stub_Array_json(&v36 + iVar5, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v36 + iVar5, 0, iRam00ffd81c + 0xffd73a, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&v36 + iVar5, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar6 = iRam00ffd820;
     *(int *)(uintptr_t)((int)(uintptr_t)register0x00000054 + iVar5 + 0x210) = (uint32_t)(uintptr_t)(*piVar4);
     *piVar4 = iVar15 + 0xc;
@@ -16088,7 +16088,7 @@ LAB_00ffd890:
   }
   iVar7 = __aeabi_d2iz(*(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7ffffff0), *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7ffffff4));
   if (iVar7 == 0) {
-    stub_func_0x0187157c(__b_p2, iRam00ffe024 + 0xffdef4, 4);
+    stub_func_0x0187157c(__b_p2, ("[-1]"), 4);
   }
   else {
     iVar8 = fld_0x0_u32();
@@ -16109,7 +16109,7 @@ LAB_00ffd890:
           }
           piVar10 = (decltype(piVar10))(uintptr_t)(piVar10 + 1);
         } while (piVar17 != piVar10);
-        pvthis = (uintptr_t)(uintptr_t)(*(int **)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7ffffff8));
+        pvthis = (uintptr_t)(*(int **)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7ffffff8));
       } while (bVar1);
       *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7ffffff8) = iVar15;
       iVar15 = *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7ffffff0);
@@ -16126,7 +16126,7 @@ LAB_00ffd890:
       *(int *)(uintptr_t)(&uStack00000158 + iVar5) = *(int *)(uintptr_t)(&v26 + iVar5);
       *(uint32_t *)(uintptr_t)(&uStack0000015c + iVar5) = *(uint32_t *)(uintptr_t)(&v27 + iVar5);
       if (*(int *)(uintptr_t)(&v26 + iVar5) == iRam00ffe028) {
-        stub_func_0x01871670(__b_p2, iRam00ffe02c + 0xffdf7e);
+        stub_func_0x01871670(__b_p2, ("[-1]"));
         goto LAB_00ffdb56;
       }
     }
@@ -16227,7 +16227,7 @@ LAB_00ffd65a:
       stub_func_0x00fe0168(iVar5, iVar6);
   return 0;
     }
-    stub_func_0x0187157c(__b_p2, iRam00ffdbc0 + 0xffdb52, 4);
+    stub_func_0x0187157c(__b_p2, ("[-1]"), 4);
   }
 LAB_00ffdb56:
   piVar17 = (decltype(piVar17))(uintptr_t)(*(int **)(uintptr_t)(*(int *)(uintptr_t)(&v5 + iVar5) + 4));
@@ -16276,9 +16276,9 @@ void MiniCodeActionDealer::action_getPosition(uintptr_t p1, uintptr_t p2, uintpt
   iVar8 = iRam00ffe500 + 0xffe1f8;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar9 = stub_func_0x00fe01b0(__b_p1, 1), iVar9 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ffe528 + 0xffe34a, uRam00ffe52c, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffe52c, 2);
     stub_Array_json(aiStack_e4, __b_p1);
-    stub_Ogre_LogMessage(iRam00ffe530 + 0xffe35e, aiStack_e4[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_e4[0]);
     iVar8 = *(int *)(uintptr_t)(iVar8 + iRam00ffe510);
     if (aiStack_e4[0] + -0xc != iVar8) {
       iVar9 = stub_func_0x018858cc(aiStack_e4[0] + -4, 0xffffffff);
@@ -16287,7 +16287,7 @@ void MiniCodeActionDealer::action_getPosition(uintptr_t p1, uintptr_t p2, uintpt
       }
     }
     stub_Array_json(&iStack_e8, __b_p1);
-    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, iRam00ffe534 + 0xffe388, 0x19));
+    piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar9 = iRam00ffe538;
     aiStack_e4[0] = *piVar3;
     *piVar3 = iVar8 + 0xc;
@@ -16399,9 +16399,9 @@ void MiniCodeActionDealer::action_getRotation(uintptr_t p1, uintptr_t p2, uintpt
   iVar6 = iRam00ffe804 + 0xffe554;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar7 = stub_func_0x00fe01b0(__b_p1, 1), iVar7 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ffe828 + 0xffe67e, uRam00ffe82c, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffe82c, 2);
     stub_Array_json(aiStack_e4, __b_p1);
-    stub_Ogre_LogMessage(iRam00ffe830 + 0xffe692, aiStack_e4[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_e4[0]);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam00ffe810);
     if (aiStack_e4[0] + -0xc != iVar6) {
       iVar7 = stub_func_0x018858cc(aiStack_e4[0] + -4, 0xffffffff);
@@ -16410,7 +16410,7 @@ void MiniCodeActionDealer::action_getRotation(uintptr_t p1, uintptr_t p2, uintpt
       }
     }
     stub_Array_json(&iStack_e8, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, iRam00ffe834 + 0xffe6bc, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_e8, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar7 = iRam00ffe838;
     aiStack_e4[0] = *piVar4;
     *piVar4 = iVar6 + 0xc;
@@ -16495,9 +16495,9 @@ void MiniCodeActionDealer::action_showGuildEffect1(uintptr_t p1, uintptr_t p2, u
 
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01d8(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00ffea3c + 0xffe900, uRam00ffea40, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffea40, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00ffea44 + 0xffe914, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar2 = *(int *)(uintptr_t)(iRam00ffea48 + 0xffe924);
     if (iStack_24 + -0xc != iVar2) {
       iVar6 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -16506,7 +16506,7 @@ void MiniCodeActionDealer::action_showGuildEffect1(uintptr_t p1, uintptr_t p2, u
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00ffea4c + 0xffe940, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar6 = iRam00ffea50;
     iStack_24 = *piVar4;
     *piVar4 = iVar2 + 0xc;
@@ -16564,9 +16564,9 @@ LAB_00ffea86:
   else {
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00ffed60 + 0xffeb68, uRam00ffed64, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffed64, 2);
       stub_Array_json(&iStack_24, __b_p1);
-      stub_Ogre_LogMessage(iRam00ffed68 + 0xffeb7c, iStack_24);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
       iVar9 = *(int *)(uintptr_t)(iVar9 + iRam00ffed54);
       if (iStack_24 + -0xc != iVar9) {
         iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -16575,7 +16575,7 @@ LAB_00ffea86:
         }
       }
       stub_Array_json(&iStack_28, __b_p1);
-      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00ffed6c + 0xffeba6, 0x19));
+      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam00ffed70;
       iStack_24 = *piVar4;
       *piVar4 = iVar9 + 0xc;
@@ -16608,9 +16608,9 @@ LAB_00ffea86:
         }
         goto LAB_00ffea86;
       }
-      stub_Ogre_LogSetCurParam(iRam00ffed48 + 0xffeada, uRam00ffed4c, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00ffed4c, 2);
       stub_Array_json(&iStack_24, __b_p1);
-      stub_Ogre_LogMessage(iRam00ffed50 + 0xffeaee, iStack_24);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
       iVar9 = *(int *)(uintptr_t)(iVar9 + iRam00ffed54);
       if (iStack_24 + -0xc != iVar9) {
         iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -16619,7 +16619,7 @@ LAB_00ffea86:
         }
       }
       stub_Array_json(&iStack_28, __b_p1);
-      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00ffed58 + 0xffeb18, 0x19));
+      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam00ffed5c;
       iStack_24 = *piVar4;
       *piVar4 = iVar9 + 0xc;
@@ -16667,9 +16667,9 @@ void MiniCodeActionDealer::action_setTimerVisible(uintptr_t p1, uintptr_t p2, ui
      (*(int *)(uintptr_t)(**(int **)(uintptr_t)(iVar7 + iRam00fff02c) + 0x60) == 5)) {
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01d8(__b_p1, 1), iVar2 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00fff040 + 0xffee90, uRam00fff044, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fff044, 2);
       stub_Array_json(&iStack_24, __b_p1);
-      stub_Ogre_LogMessage(iRam00fff048 + 0xffeea4, iStack_24);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
       iVar7 = *(int *)(uintptr_t)(iVar7 + iRam00fff034);
       if (iStack_24 + -0xc != iVar7) {
         iVar2 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -16678,7 +16678,7 @@ void MiniCodeActionDealer::action_setTimerVisible(uintptr_t p1, uintptr_t p2, ui
         }
       }
       stub_Array_json(&iStack_28, __b_p1);
-      piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fff04c + 0xffeece, 0x19));
+      piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam00fff050;
       iStack_24 = *piVar5;
       *piVar5 = iVar7 + 0xc;
@@ -16712,7 +16712,7 @@ void MiniCodeActionDealer::action_setTimerVisible(uintptr_t p1, uintptr_t p2, ui
       iStack_28 = iVar7 + 0xc;
       uVar4 = stub_MiniCodeUtils_getInstance();
       stub_MiniCodeUtils_intToString(uVar4, &iStack_28, *(uint32_t *)(uintptr_t)(fld_0x0_u32() + 200));
-      stub_func_0x0073df70(&iStack_24, iRam00fff038 + 0xffee0e, &iStack_28);
+      stub_func_0x0073df70(&iStack_24, ("MiniTimer:deleteTimer("), &iStack_28);
       piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_24, iRam00fff03c + 0xffee1a, 1));
       iVar2 = *piVar5;
       *piVar5 = iVar7 + 0xc;
@@ -16757,9 +16757,9 @@ void MiniCodeActionDealer::action_setUndoOperationSwitch(uintptr_t p1, uintptr_t
 
   uVar2 = stub_Array_size(__b_p1);
   if ((uVar2 < 2) || (iVar3 = stub_func_0x00fe01d8(__b_p1, 1), iVar3 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fff1ec + 0xfff0b2, uRam00fff1f0, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fff1f0, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam00fff1f4 + 0xfff0c6, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar3 = *(int *)(uintptr_t)(iRam00fff1f8 + 0xfff0d6);
     if (iStack_24 + -0xc != iVar3) {
       iVar8 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -16768,7 +16768,7 @@ void MiniCodeActionDealer::action_setUndoOperationSwitch(uintptr_t p1, uintptr_t
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fff1fc + 0xfff0f2, 0x19));
+    piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar8 = iRam00fff200;
     iStack_24 = *piVar6;
     *piVar6 = iVar3 + 0xc;
@@ -16821,9 +16821,9 @@ void MiniCodeActionDealer::action_mobileSetViewUseful(uintptr_t p1, uintptr_t p2
   if (iVar1 != 0) {
     uVar2 = stub_Array_size(__b_p1);
     if ((uVar2 < 2) || (iVar1 = stub_func_0x00fe01d8(__b_p1, 1), iVar1 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam00fff3bc + 0xfff27a, uRam00fff3c0, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fff3c0, 2);
       stub_Array_json(&iStack_24, __b_p1);
-      stub_Ogre_LogMessage(iRam00fff3c4 + 0xfff28e, iStack_24);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
       iVar1 = *(int *)(uintptr_t)(iVar6 + iRam00fff3c8);
       if (iStack_24 + -0xc != iVar1) {
         iVar6 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -16832,7 +16832,7 @@ void MiniCodeActionDealer::action_mobileSetViewUseful(uintptr_t p1, uintptr_t p2
         }
       }
       stub_Array_json(&iStack_28, __b_p1);
-      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam00fff3cc + 0xfff2b8, 0x19));
+      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar6 = iRam00fff3d0;
       iStack_24 = *piVar4;
       *piVar4 = iVar1 + 0xc;
@@ -16933,15 +16933,15 @@ void MiniCodeActionDealer::action_enterCourseHomeWork(uintptr_t p1, uintptr_t p2
   iStack_ec = iStack_100;
   uVar2 = stub_Array_size(__b_p1);
   if ((uVar2 < 2) || (iVar3 = stub_func_0x00fe0188(__b_p1, 1), iVar3 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam00fff6d0 + 0xfff4da, uRam00fff6d4, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fff6d4, 2);
     stub_Array_json(&iStack_160, __b_p1);
-    stub_Ogre_LogMessage(iRam00fff6d8 + 0xfff4ec, iStack_160);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_160);
     if ((iStack_160 + -0xc != iVar8) &&
        (iVar9 = stub_func_0x018858cc(iStack_160 + -4, 0xffffffff), iVar9 < 1)) {
       stub_func_0x01871148(iStack_160 + -0xc, aiStack_e4);
     }
     stub_Array_json(&iStack_15c, __b_p1);
-    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_15c, 0, iRam00fff6dc + 0xfff50e, 0x19));
+    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_15c, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar9 = iRam00fff6e0;
     aiStack_e4[0] = *piVar5;
     *piVar5 = iVar8 + 0xc;
@@ -16967,15 +16967,15 @@ void MiniCodeActionDealer::action_enterCourseHomeWork(uintptr_t p1, uintptr_t p2
       stub_func_0x01871e10(&iStack_150, uVar4);
       uVar2 = stub_Array_size(__b_p1);
       if ((uVar2 < 4) || (iVar3 = stub_func_0x00fe0188(__b_p1, 3), iVar3 == 0)) {
-        stub_Ogre_LogSetCurParam(iRam00fff6e4 + 0xfff5b2, uRam00fff6e8, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fff6e8, 2);
         stub_Array_json(&iStack_14c, __b_p1);
-        stub_Ogre_LogMessage(iRam00fff6ec + 0xfff5c4, iStack_14c);
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_14c);
         if ((iStack_14c + -0xc != iVar8) &&
            (iVar9 = stub_func_0x018858cc(iStack_14c + -4, 0xffffffff), iVar9 < 1)) {
           stub_func_0x01871148(iStack_14c + -0xc, aiStack_e4);
         }
         stub_Array_json(&iStack_148, __b_p1);
-        piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_148, 0, iRam00fff6f0 + 0xfff5e6, 0x19));
+        piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_148, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar9 = iRam00fff6f4;
         aiStack_e4[0] = *piVar5;
         *piVar5 = iVar8 + 0xc;
@@ -17000,15 +17000,15 @@ void MiniCodeActionDealer::action_enterCourseHomeWork(uintptr_t p1, uintptr_t p2
         stub_func_0x01871e10(&iStack_144, uVar4);
         uVar2 = stub_Array_size(__b_p1);
         if ((uVar2 < 5) || (iVar3 = stub_func_0x00fe0188(__b_p1, 4), iVar3 == 0)) {
-          stub_Ogre_LogSetCurParam(iRam00fff7e0 + 0xfff72e, uRam00fff7e4, 2);
+          stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fff7e4, 2);
           stub_Array_json(&iStack_140, __b_p1);
-          stub_Ogre_LogMessage(iRam00fff7e8 + 0xfff740, iStack_140);
+          stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_140);
           if ((iStack_140 + -0xc != iVar8) &&
              (iVar9 = stub_func_0x018858cc(iStack_140 + -4, 0xffffffff), iVar9 < 1)) {
             stub_func_0x01871148(iStack_140 + -0xc, aiStack_e4);
           }
           stub_Array_json(&iStack_13c, __b_p1);
-          piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_13c, 0, iRam00fff7ec + 0xfff762, 0x19));
+          piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_13c, 0, ("[-1001, \"json parse err\","), 0x19));
           iVar9 = iRam00fff7f0;
           aiStack_e4[0] = *piVar5;
           *piVar5 = iVar8 + 0xc;
@@ -17090,7 +17090,7 @@ void MiniCodeActionDealer::action_enterCourseHomeWork(uintptr_t p1, uintptr_t p2
           iStack_108 = iStack_138;
           iVar3 = stub_MCodeStorage_unarchiveMCode(uVar1, &iStack_100, &iStack_118, &iStack_138);
           if (iVar3 < 0) {
-            stub_func_0x0073df70(&iStack_134, iRam00ffff28 + 0xfffcde, &iStack_138);
+            stub_func_0x0073df70(&iStack_134, ("[-1,\""), &iStack_138);
             piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(&iStack_134, iRam00ffff2c + 0xfffcec, 2));
             aiStack_e4[0] = *piVar5;
             *piVar5 = iVar8 + 0xc;
@@ -17128,7 +17128,7 @@ void MiniCodeActionDealer::action_enterCourseHomeWork(uintptr_t p1, uintptr_t p2
           stub_MiniCodeFileManager_removeDirectory(uVar4, iStack_108);
           setRoleInfoForMap((uintptr_t)(this), extraout_r1);
           requestEnterWorld((uintptr_t)(this));
-          stub_func_0x0187157c(__b_p2, iRam00fffb1c + 0xfff958, 4);
+          stub_func_0x0187157c(__b_p2, ("[0,\""), 4);
           stub_func_0x018719ac(__b_p2, &iStack_10c);
           stub_func_0x01871b44(__b_p2, iRam00fffb20 + 0xfff96c, 3);
           stub_func_0x018719ac(__b_p2, &iStack_110);
@@ -17138,7 +17138,7 @@ void MiniCodeActionDealer::action_enterCourseHomeWork(uintptr_t p1, uintptr_t p2
           *(uint32_t *)(uintptr_t)(fld_0x0_u32() + 0x30) = 0;
           uVar4 = stub_MiniCodeUtils_getInstance();
           stub_MiniCodeUtils_getJsCurTime(&iStack_128, uVar4);
-          stub_func_0x018722e4(&iStack_124, iRam00fffb2c + 0xfff9be, &iStack_134);
+          stub_func_0x018722e4(&iStack_124, ("updateTime"), &iStack_134);
           stub_MCodeStorage_setCourseHWJmi(uVar1, &iStack_fc, &iStack_150, &iStack_144, &iStack_124, &iStack_128);
           if ((iStack_124 + -0xc != iVar8) &&
              (iVar3 = stub_func_0x018858cc(iStack_124 + -4, 0xffffffff), iVar3 < 1)) {
@@ -17220,14 +17220,14 @@ joined_r0x00fff63a:
       }
       goto joined_r0x00fff562;
     }
-    stub_Ogre_LogSetCurParam(iRam00fff6bc + 0xfff44e, uRam00fff6c0, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam00fff6c0, 2);
     stub_Array_json(&iStack_158, __b_p1);
-    stub_Ogre_LogMessage(iRam00fff6c4 + 0xfff460, iStack_158);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_158);
     if (iStack_158 + -0xc != iVar8) {
       stub_func_0x00fffc2c();
     }
     stub_Array_json(&iStack_154, __b_p1);
-    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_154, 0, iRam00fff6c8 + 0xfff484, 0x19));
+    piVar5 = (decltype(piVar5))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_154, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar9 = iRam00fff6cc;
     aiStack_e4[0] = *piVar5;
     *piVar5 = iVar8 + 0xc;
@@ -17272,9 +17272,9 @@ void MiniCodeActionDealer::action_setVisible_ModelLibBtn(uintptr_t p1, uintptr_t
 
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01d8(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam010001ec + 0x10000b2, uRam010001f0, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam010001f0, 2);
     stub_Array_json(&iStack_24, __b_p1);
-    stub_Ogre_LogMessage(iRam010001f4 + 0x10000c6, iStack_24);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_24);
     iVar2 = *(int *)(uintptr_t)(iRam010001f8 + 0x10000d6);
     if (iStack_24 + -0xc != iVar2) {
       iVar6 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff);
@@ -17283,7 +17283,7 @@ void MiniCodeActionDealer::action_setVisible_ModelLibBtn(uintptr_t p1, uintptr_t
       }
     }
     stub_Array_json(&iStack_28, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, iRam010001fc + 0x10000f2, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_28, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar6 = iRam01000200;
     iStack_24 = *piVar4;
     *piVar4 = iVar2 + 0xc;
@@ -17332,14 +17332,14 @@ void MiniCodeActionDealer::action_gotoMainMenuStage(uintptr_t p1, uintptr_t p2, 
   iVar6 = iRam01000498 + 0x1000260;
   uVar1 = stub_Array_size(__b_p1);
   if (uVar1 < 2) {
-    stub_ClientManager_gotoGame(**(uint32_t **)(uintptr_t)(iVar6 + iRam010004a0), iRam010004bc + 0x1000392, 0);
+    stub_ClientManager_gotoGame(**(uint32_t **)(uintptr_t)(iVar6 + iRam010004a0), ("MainMenuStage"), 0);
   }
   else {
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe0188(__b_p1, 1), iVar2 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam010004a8 + 0x10002ee, 0x3f4, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), 0x3f4, 2);
       stub_Array_json(aiStack_2c, __b_p1);
-      stub_Ogre_LogMessage(iRam010004ac + 0x1000302, aiStack_2c[0]);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_2c[0]);
       iVar6 = *(int *)(uintptr_t)(iVar6 + iRam010004b0);
       if (aiStack_2c[0] + -0xc != iVar6) {
         iVar2 = stub_func_0x018858cc(aiStack_2c[0] + -4, 0xffffffff);
@@ -17348,7 +17348,7 @@ void MiniCodeActionDealer::action_gotoMainMenuStage(uintptr_t p1, uintptr_t p2, 
         }
       }
       stub_Array_json(&iStack_30, __b_p1);
-      piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, iRam010004b4 + 0x100032a, 0x19));
+      piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam010004b8;
       aiStack_2c[0] = *piVar3;
       *piVar3 = iVar6 + 0xc;
@@ -17377,14 +17377,14 @@ void MiniCodeActionDealer::action_gotoMainMenuStage(uintptr_t p1, uintptr_t p2, 
       return;
     }
     stub_func_0x01000208(&iStack_30, aiStack_2c, 1);
-    iVar2 = stub_func_0x01870f5c(&iStack_30, iRam0100049c + 0x10002a8);
+    iVar2 = stub_func_0x01870f5c(&iStack_30, ("none"));
     if (iVar2 == 0) {
       puVar5 = (decltype(puVar5))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar6 + iRam010004a0));
       iVar2 = stub_ClientManager_getCurGame(*puVar5);
       if (iVar2 != 0) {
         piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_ClientManager_getCurGame(*puVar5));
         iVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar3 + 0x10)))());
-        if (iVar2 == iRam010004a4 + 0x10002d2) {
+        if (iVar2 == (intptr_t)(uintptr_t)("SurviveGame")) {
           stub_ClientManager_gotoGame(*puVar5, iStack_30, 0);
         }
       }
@@ -17423,9 +17423,9 @@ void MiniCodeActionDealer::action_getCourseHomeWorkList(uintptr_t p1, uintptr_t 
   if (1 < uVar1) {
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe0188(__b_p1, 1), iVar2 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam010007b0 + 0x10005b2, uRam010007b4, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam010007b4, 2);
       stub_Array_json(aiStack_2c, __b_p1);
-      stub_Ogre_LogMessage(iRam010007b8 + 0x10005c6, aiStack_2c[0]);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_2c[0]);
       iVar5 = *(int *)(uintptr_t)(iVar5 + iRam010007a4);
       if (aiStack_2c[0] + -0xc != iVar5) {
         iVar2 = stub_func_0x018858cc(aiStack_2c[0] + -4, 0xffffffff);
@@ -17434,7 +17434,7 @@ void MiniCodeActionDealer::action_getCourseHomeWorkList(uintptr_t p1, uintptr_t 
         }
       }
       stub_Array_json(&iStack_30, __b_p1);
-      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, iRam010007bc + 0x10005f0, 0x19));
+      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam010007c0;
       aiStack_2c[0] = *piVar4;
       *piVar4 = iVar5 + 0xc;
@@ -17461,7 +17461,7 @@ void MiniCodeActionDealer::action_getCourseHomeWorkList(uintptr_t p1, uintptr_t 
       stub_func_0x01000208(&iStack_38, aiStack_2c, 1);
       iVar2 = stub_func_0x01870f5c(&iStack_38, iRam010007a0 + 0x100051e);
       if (iVar2 == 0) {
-        stub_func_0x0187157c(__b_p2, iRam010007c4 + 0x1000660, 0x15);
+        stub_func_0x0187157c(__b_p2, ("[-1, \"args(uin) err\"]"), 0x15);
         iVar2 = iStack_38 + -0xc;
         if (iVar2 == *(int *)(uintptr_t)(iVar5 + iRam010007a4)) {
           return;
@@ -17526,9 +17526,9 @@ void MiniCodeActionDealer::action_getLocalMCodeList(uintptr_t p1, uintptr_t p2, 
   if (1 < uVar1) {
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe0188(__b_p1, 1), iVar2 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam01000ab4 + 0x10008b6, uRam01000ab8, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01000ab8, 2);
       stub_Array_json(aiStack_2c, __b_p1);
-      stub_Ogre_LogMessage(iRam01000abc + 0x10008ca, aiStack_2c[0]);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_2c[0]);
       iVar5 = *(int *)(uintptr_t)(iVar5 + iRam01000aa8);
       if (aiStack_2c[0] + -0xc != iVar5) {
         iVar2 = stub_func_0x018858cc(aiStack_2c[0] + -4, 0xffffffff);
@@ -17537,7 +17537,7 @@ void MiniCodeActionDealer::action_getLocalMCodeList(uintptr_t p1, uintptr_t p2, 
         }
       }
       stub_Array_json(&iStack_30, __b_p1);
-      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, iRam01000ac0 + 0x10008f4, 0x19));
+      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam01000ac4;
       aiStack_2c[0] = *piVar4;
       *piVar4 = iVar5 + 0xc;
@@ -17564,7 +17564,7 @@ void MiniCodeActionDealer::action_getLocalMCodeList(uintptr_t p1, uintptr_t p2, 
       stub_func_0x01000208(&iStack_38, aiStack_2c, 1);
       iVar2 = stub_func_0x01870f5c(&iStack_38, iRam01000aa4 + 0x1000822);
       if (iVar2 == 0) {
-        stub_func_0x0187157c(__b_p2, iRam01000ac8 + 0x1000964, 0x15);
+        stub_func_0x0187157c(__b_p2, ("[-1, \"args(uin) err\"]"), 0x15);
         iVar2 = iStack_38 + -0xc;
         if (iVar2 == *(int *)(uintptr_t)(iVar5 + iRam01000aa8)) {
           return;
@@ -17633,9 +17633,9 @@ void MiniCodeActionDealer::action_createAutoLocalBackupCopy(uintptr_t p1, uintpt
   }
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar5 = stub_func_0x00fe0188(__b_p1, 1), iVar5 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam01000e48 + 0x1000c18, uRam01000e4c, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01000e4c, 2);
     stub_Array_json(aiStack_34, __b_p1);
-    stub_Ogre_LogMessage(iRam01000e50 + 0x1000c2c, aiStack_34[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_34[0]);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam01000e30);
     if (aiStack_34[0] + -0xc != iVar6) {
       iVar5 = stub_func_0x018858cc(aiStack_34[0] + -4, 0xffffffff);
@@ -17644,7 +17644,7 @@ void MiniCodeActionDealer::action_createAutoLocalBackupCopy(uintptr_t p1, uintpt
       }
     }
     stub_Array_json(&iStack_38, __b_p1);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, iRam01000e54 + 0x1000c58, 0x19));
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar5 = iRam01000e58;
     aiStack_34[0] = *piVar2;
     *piVar2 = iVar6 + 0xc;
@@ -17671,16 +17671,16 @@ void MiniCodeActionDealer::action_createAutoLocalBackupCopy(uintptr_t p1, uintpt
   stub_func_0x01000208(&iStack_4c, aiStack_34, 1);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 3) || (iVar5 = stub_func_0x00fe0188(__b_p1, 2), iVar5 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam01000e34 + 0x1000b4e, uRam01000e38, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01000e38, 2);
     stub_Array_json(&iStack_48, __b_p1);
-    stub_Ogre_LogMessage(iRam01000e3c + 0x1000b68, iStack_48);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_48);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam01000e30);
     if ((iStack_48 + -0xc != iVar6) &&
        (iVar5 = stub_func_0x018858cc(iStack_48 + -4, 0xffffffff), iVar5 < 1)) {
       stub_func_0x01871148(iStack_48 + -0xc, aiStack_34);
     }
     stub_Array_json(&iStack_44, __b_p1);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_44, 0, iRam01000e40 + 0x1000b92, 0x19));
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_44, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar5 = iRam01000e44;
     aiStack_34[0] = *piVar2;
     *piVar2 = iVar6 + 0xc;
@@ -17771,9 +17771,9 @@ void MiniCodeActionDealer::action_createLocalBackupCopy(uintptr_t p1, uintptr_t 
   }
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar5 = stub_func_0x00fe0188(__b_p1, 1), iVar5 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam01001300 + 0x10010d0, uRam01001304, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01001304, 2);
     stub_Array_json(aiStack_34, __b_p1);
-    stub_Ogre_LogMessage(iRam01001308 + 0x10010e4, aiStack_34[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_34[0]);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam010012e8);
     if (aiStack_34[0] + -0xc != iVar6) {
       iVar5 = stub_func_0x018858cc(aiStack_34[0] + -4, 0xffffffff);
@@ -17782,7 +17782,7 @@ void MiniCodeActionDealer::action_createLocalBackupCopy(uintptr_t p1, uintptr_t 
       }
     }
     stub_Array_json(&iStack_38, __b_p1);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, iRam0100130c + 0x1001110, 0x19));
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar5 = iRam01001310;
     aiStack_34[0] = *piVar2;
     *piVar2 = iVar6 + 0xc;
@@ -17809,16 +17809,16 @@ void MiniCodeActionDealer::action_createLocalBackupCopy(uintptr_t p1, uintptr_t 
   stub_func_0x01000208(&iStack_4c, aiStack_34, 1);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 3) || (iVar5 = stub_func_0x00fe0188(__b_p1, 2), iVar5 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam010012ec + 0x1001006, uRam010012f0, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam010012f0, 2);
     stub_Array_json(&iStack_48, __b_p1);
-    stub_Ogre_LogMessage(iRam010012f4 + 0x1001020, iStack_48);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_48);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam010012e8);
     if ((iStack_48 + -0xc != iVar6) &&
        (iVar5 = stub_func_0x018858cc(iStack_48 + -4, 0xffffffff), iVar5 < 1)) {
       stub_func_0x01871148(iStack_48 + -0xc, aiStack_34);
     }
     stub_Array_json(&iStack_44, __b_p1);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_44, 0, iRam010012f8 + 0x100104a, 0x19));
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_44, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar5 = iRam010012fc;
     aiStack_34[0] = *piVar2;
     *piVar2 = iVar6 + 0xc;
@@ -17908,9 +17908,9 @@ void MiniCodeActionDealer::action_getAutoLocalBackupCopyList(uintptr_t p1, uintp
   }
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar5 = stub_func_0x00fe0188(__b_p1, 1), iVar5 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam010017b4 + 0x100158a, uRam010017b8, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam010017b8, 2);
     stub_Array_json(aiStack_34, __b_p1);
-    stub_Ogre_LogMessage(iRam010017bc + 0x100159e, aiStack_34[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_34[0]);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam0100179c);
     if (aiStack_34[0] + -0xc != iVar6) {
       iVar5 = stub_func_0x018858cc(aiStack_34[0] + -4, 0xffffffff);
@@ -17919,7 +17919,7 @@ void MiniCodeActionDealer::action_getAutoLocalBackupCopyList(uintptr_t p1, uintp
       }
     }
     stub_Array_json(&iStack_38, __b_p1);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, iRam010017c0 + 0x10015c8, 0x19));
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar5 = iRam010017c4;
     aiStack_34[0] = *piVar2;
     *piVar2 = iVar6 + 0xc;
@@ -17946,16 +17946,16 @@ void MiniCodeActionDealer::action_getAutoLocalBackupCopyList(uintptr_t p1, uintp
   stub_func_0x01000208(&iStack_48, aiStack_34, 1);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 3) || (iVar5 = stub_func_0x00fe0188(__b_p1, 2), iVar5 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam010017a0 + 0x10014be, uRam010017a4, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam010017a4, 2);
     stub_Array_json(&iStack_44, __b_p1);
-    stub_Ogre_LogMessage(iRam010017a8 + 0x10014d8, iStack_44);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_44);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam0100179c);
     if ((iStack_44 + -0xc != iVar6) &&
        (iVar5 = stub_func_0x018858cc(iStack_44 + -4, 0xffffffff), iVar5 < 1)) {
       stub_func_0x01871148(iStack_44 + -0xc, aiStack_34);
     }
     stub_Array_json(&iStack_3c, __b_p1);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_3c, 0, iRam010017ac + 0x1001504, 0x19));
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_3c, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar5 = iRam010017b0;
     aiStack_34[0] = *piVar2;
     *piVar2 = iVar6 + 0xc;
@@ -18045,9 +18045,9 @@ void MiniCodeActionDealer::action_getLocalBackupCopyList(uintptr_t p1, uintptr_t
   }
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar5 = stub_func_0x00fe0188(__b_p1, 1), iVar5 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam01001c60 + 0x1001a36, uRam01001c64, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01001c64, 2);
     stub_Array_json(aiStack_34, __b_p1);
-    stub_Ogre_LogMessage(iRam01001c68 + 0x1001a4a, aiStack_34[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_34[0]);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam01001c48);
     if (aiStack_34[0] + -0xc != iVar6) {
       iVar5 = stub_func_0x018858cc(aiStack_34[0] + -4, 0xffffffff);
@@ -18056,7 +18056,7 @@ void MiniCodeActionDealer::action_getLocalBackupCopyList(uintptr_t p1, uintptr_t
       }
     }
     stub_Array_json(&iStack_38, __b_p1);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, iRam01001c6c + 0x1001a74, 0x19));
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar5 = iRam01001c70;
     aiStack_34[0] = *piVar2;
     *piVar2 = iVar6 + 0xc;
@@ -18083,16 +18083,16 @@ void MiniCodeActionDealer::action_getLocalBackupCopyList(uintptr_t p1, uintptr_t
   stub_func_0x01000208(&iStack_48, aiStack_34, 1);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 3) || (iVar5 = stub_func_0x00fe0188(__b_p1, 2), iVar5 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam01001c4c + 0x100196a, uRam01001c50, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01001c50, 2);
     stub_Array_json(&iStack_44, __b_p1);
-    stub_Ogre_LogMessage(iRam01001c54 + 0x1001984, iStack_44);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_44);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam01001c48);
     if ((iStack_44 + -0xc != iVar6) &&
        (iVar5 = stub_func_0x018858cc(iStack_44 + -4, 0xffffffff), iVar5 < 1)) {
       stub_func_0x01871148(iStack_44 + -0xc, aiStack_34);
     }
     stub_Array_json(&iStack_3c, __b_p1);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_3c, 0, iRam01001c58 + 0x10019b0, 0x19));
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_3c, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar5 = iRam01001c5c;
     aiStack_34[0] = *piVar2;
     *piVar2 = iVar6 + 0xc;
@@ -18186,9 +18186,9 @@ void MiniCodeActionDealer::action_delLocalBackup(uintptr_t p1, uintptr_t p2, uin
   }
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar5 = stub_func_0x00fe0188(__b_p1, 1), iVar5 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam01002120 + 0x1001ee0, uRam01002124, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01002124, 2);
     stub_Array_json(aiStack_34, __b_p1);
-    stub_Ogre_LogMessage(iRam01002128 + 0x1001ef4, aiStack_34[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_34[0]);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam01002108);
     if (aiStack_34[0] + -0xc != iVar6) {
       iVar5 = stub_func_0x018858cc(aiStack_34[0] + -4, 0xffffffff);
@@ -18197,7 +18197,7 @@ void MiniCodeActionDealer::action_delLocalBackup(uintptr_t p1, uintptr_t p2, uin
       }
     }
     stub_Array_json(&iStack_38, __b_p1);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, iRam0100212c + 0x1001f1e, 0x19));
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar5 = iRam01002130;
     aiStack_34[0] = *piVar2;
     *piVar2 = iVar6 + 0xc;
@@ -18224,16 +18224,16 @@ void MiniCodeActionDealer::action_delLocalBackup(uintptr_t p1, uintptr_t p2, uin
   stub_func_0x01000208(&iStack_54, aiStack_34, 1);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 3) || (iVar5 = stub_func_0x00fe0188(__b_p1, 2), iVar5 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam0100210c + 0x1001e16, uRam01002110, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01002110, 2);
     stub_Array_json(&iStack_48, __b_p1);
-    stub_Ogre_LogMessage(iRam01002114 + 0x1001e30, iStack_48);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_48);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam01002108);
     iVar5 = iStack_48 + -0xc;
     if ((iVar5 != iVar6) && (iVar4 = stub_func_0x018858cc(iStack_48 + -4, 0xffffffff), iVar4 < 1)) {
       stub_func_0x01871148(iVar5, aiStack_34);
     }
     stub_Array_json(&iStack_44, __b_p1);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_44, 0, iRam01002118 + 0x1001e5a, 0x19));
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_44, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar5 = iRam0100211c;
     aiStack_34[0] = *piVar2;
     *piVar2 = iVar6 + 0xc;
@@ -18366,9 +18366,9 @@ void MiniCodeActionDealer::action_checkSnapShot(uintptr_t p1, uintptr_t p2, uint
   }
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar5 = stub_func_0x00fe0188(__b_p1, 1), iVar5 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam010026f0 + 0x1002512, uRam010026f4, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam010026f4, 2);
     stub_Array_json(aiStack_e4, __b_p1);
-    stub_Ogre_LogMessage(iRam010026f8 + 0x1002526, aiStack_e4[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_e4[0]);
     iVar7 = *(int *)(uintptr_t)(iVar7 + iRam010026d8);
     if (aiStack_e4[0] + -0xc != iVar7) {
       iVar5 = stub_func_0x018858cc(aiStack_e4[0] + -4, 0xffffffff);
@@ -18377,7 +18377,7 @@ void MiniCodeActionDealer::action_checkSnapShot(uintptr_t p1, uintptr_t p2, uint
       }
     }
     stub_Array_json(aiStack_f0, __b_p1);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_f0, 0, iRam010026fc + 0x1002552, 0x19));
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_f0, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar5 = iRam01002700;
     aiStack_e4[0] = *piVar2;
     *piVar2 = iVar7 + 0xc;
@@ -18404,16 +18404,16 @@ void MiniCodeActionDealer::action_checkSnapShot(uintptr_t p1, uintptr_t p2, uint
   stub_func_0x01000208(&iStack_114, aiStack_e4, 1);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 3) || (iVar5 = stub_func_0x00fe0188(__b_p1, 2), iVar5 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam010026dc + 0x1002446, uRam010026e0, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam010026e0, 2);
     stub_Array_json(&iStack_104, __b_p1);
-    stub_Ogre_LogMessage(iRam010026e4 + 0x1002460, iStack_104);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_104);
     iVar4 = *(int *)(uintptr_t)(iVar7 + iRam010026d8);
     iVar7 = iStack_104 + -0xc;
     if ((iVar7 != iVar4) && (iVar5 = stub_func_0x018858cc(iStack_104 + -4, 0xffffffff), iVar5 < 1)) {
       stub_func_0x01871148(iVar7, aiStack_e4);
     }
     stub_Array_json(&iStack_100, __b_p1);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_100, 0, iRam010026e8 + 0x100248c, 0x19));
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_100, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar7 = iRam010026ec;
     aiStack_e4[0] = *piVar2;
     *piVar2 = iVar4 + 0xc;
@@ -18438,16 +18438,16 @@ void MiniCodeActionDealer::action_checkSnapShot(uintptr_t p1, uintptr_t p2, uint
     stub_func_0x01000208(&iStack_110, aiStack_f0, 2);
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 4) || (iVar5 = stub_func_0x00fe0188(__b_p1, 3), iVar5 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam01002704 + 0x10025fa, uRam01002708, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01002708, 2);
       stub_Array_json(&iStack_f8, __b_p1);
-      stub_Ogre_LogMessage(iRam0100270c + 0x1002618, iStack_f8);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_f8);
       iVar4 = *(int *)(uintptr_t)(iVar7 + iRam010026d8);
       iVar7 = iStack_f8 + -0xc;
       if ((iVar7 != iVar4) && (iVar5 = stub_func_0x018858cc(iStack_f8 + -4, 0xffffffff), iVar5 < 1)) {
         stub_func_0x01871148(iVar7, aiStack_e4);
       }
       stub_Array_json(&iStack_f4, __b_p1);
-      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_f4, 0, iRam01002710 + 0x1002640, 0x19));
+      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_f4, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar7 = iRam01002714;
       aiStack_e4[0] = *piVar2;
       *piVar2 = iVar4 + 0xc;
@@ -18471,11 +18471,11 @@ void MiniCodeActionDealer::action_checkSnapShot(uintptr_t p1, uintptr_t p2, uint
     else {
       stub_func_0x01000208(&iStack_10c, aiStack_e4, 3);
       stub_func_0x01871e10(&iStack_108, &iStack_110);
-      stub_func_0x01871b44(&iStack_108, iRam01002a98 + 0x100275a, 0xb);
+      stub_func_0x01871b44(&iStack_108, ("/thumb.png_"), 0xb);
       uVar3 = stub_MiniCodeFileManager_getInstance();
       iVar5 = stub_MiniCodeFileManager_isExist(uVar3, iStack_108);
       if (iVar5 == 0) {
-        stub_func_0x0187157c(__b_p2, iRam01002a9c + 0x1002774, 0x10);
+        stub_func_0x0187157c(__b_p2, ("[0, \"not exist\"]"), 0x10);
         iVar4 = *(int *)(uintptr_t)(iVar7 + iRam01002a94);
       }
       else {
@@ -18611,9 +18611,9 @@ void MiniCodeActionDealer::action_delCourseHomeWork(uintptr_t p1, uintptr_t p2, 
   }
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar5 = stub_func_0x00fe0188(__b_p1, 1), iVar5 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam01002f94 + 0x1002dc0, uRam01002f98, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01002f98, 2);
     stub_Array_json(aiStack_34, __b_p1);
-    stub_Ogre_LogMessage(iRam01002f9c + 0x1002dd4, aiStack_34[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_34[0]);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam01002f7c);
     if (aiStack_34[0] + -0xc != iVar6) {
       iVar5 = stub_func_0x018858cc(aiStack_34[0] + -4, 0xffffffff);
@@ -18622,7 +18622,7 @@ void MiniCodeActionDealer::action_delCourseHomeWork(uintptr_t p1, uintptr_t p2, 
       }
     }
     stub_Array_json(&iStack_38, __b_p1);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, iRam01002fa0 + 0x1002dfe, 0x19));
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_38, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar5 = iRam01002fa4;
     aiStack_34[0] = *piVar2;
     *piVar2 = iVar6 + 0xc;
@@ -18649,16 +18649,16 @@ void MiniCodeActionDealer::action_delCourseHomeWork(uintptr_t p1, uintptr_t p2, 
   stub_func_0x01000208(&iStack_5c, aiStack_34, 1);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 3) || (iVar5 = stub_func_0x00fe0188(__b_p1, 2), iVar5 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam01002f80 + 0x1002cf6, uRam01002f84, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01002f84, 2);
     stub_Array_json(&iStack_58, __b_p1);
-    stub_Ogre_LogMessage(iRam01002f88 + 0x1002d10, iStack_58);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_58);
     iVar6 = *(int *)(uintptr_t)(iVar6 + iRam01002f7c);
     if ((iStack_58 + -0xc != iVar6) &&
        (iVar5 = stub_func_0x018858cc(iStack_58 + -4, 0xffffffff), iVar5 < 1)) {
       stub_func_0x01871148(iStack_58 + -0xc, aiStack_34);
     }
     stub_Array_json(&iStack_48, __b_p1);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_48, 0, iRam01002f8c + 0x1002d3a, 0x19));
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_48, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar5 = iRam01002f90;
     aiStack_34[0] = *piVar2;
     *piVar2 = iVar6 + 0xc;
@@ -18684,16 +18684,16 @@ void MiniCodeActionDealer::action_delCourseHomeWork(uintptr_t p1, uintptr_t p2, 
     stub_func_0x01871e10(&iStack_54, uVar3);
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 4) || (iVar5 = stub_func_0x00fe0188(__b_p1, 3), iVar5 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam01002fa8 + 0x1002e9e, uRam01002fac, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01002fac, 2);
       stub_Array_json(&iStack_44, __b_p1);
-      stub_Ogre_LogMessage(iRam01002fb0 + 0x1002eb8, iStack_44);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_44);
       iVar6 = *(int *)(uintptr_t)(iVar6 + iRam01002f7c);
       iVar5 = iStack_44 + -0xc;
       if ((iVar5 != iVar6) && (iVar4 = stub_func_0x018858cc(iStack_44 + -4, 0xffffffff), iVar4 < 1)) {
         stub_func_0x01871148(iVar5, aiStack_34);
       }
       stub_Array_json(&iStack_3c, __b_p1);
-      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_3c, 0, iRam01002fb4 + 0x1002ee2, 0x19));
+      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_3c, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar5 = iRam01002fb8;
       aiStack_34[0] = *piVar2;
       *piVar2 = iVar6 + 0xc;
@@ -18881,16 +18881,16 @@ uintptr_t MiniCodeActionDealer::action_enterWorldEx(uintptr_t p1, uintptr_t p2, 
   stub_Value_reset(auStack_98);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar8 = stub_func_0x00fe0188(__b_p1, 1), iVar8 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam01003824 + 0x1003664, uRam01003828, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01003828, 2);
     stub_Array_json(&iStack_144, __b_p1);
-    stub_Ogre_LogMessage(iRam0100382c + 0x1003676, iStack_144);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_144);
     iVar8 = *(int *)(uintptr_t)(iVar6 + iRam0100380c);
     if ((iStack_144 + -0xc != iVar8) &&
        (iVar6 = stub_func_0x018858cc(iStack_144 + -4, 0xffffffff), iVar6 < 1)) {
       stub_func_0x01871148(iStack_144 + -0xc, aiStack_38);
     }
     stub_Array_json(&iStack_140, __b_p1);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_140, 0, iRam01003830 + 0x10036a4, 0x19));
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_140, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar6 = iRam01003834;
     aiStack_38[0] = *piVar2;
     *piVar2 = iVar8 + 0xc;
@@ -18924,15 +18924,15 @@ uintptr_t MiniCodeActionDealer::action_enterWorldEx(uintptr_t p1, uintptr_t p2, 
     }
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 3) || (iVar3 = stub_func_0x00fe01b0(__b_p1, 2), iVar3 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam01003810 + 0x10035c0, uRam01003814, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01003814, 2);
       stub_Array_json(&iStack_138, __b_p1);
-      stub_Ogre_LogMessage(iRam01003818 + 0x10035d2, iStack_138);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_138);
       if ((iStack_138 + -0xc != iVar8) &&
          (iVar6 = stub_func_0x018858cc(iStack_138 + -4, 0xffffffff), iVar6 < 1)) {
         stub_func_0x01871148(iStack_138 + -0xc, aiStack_38);
       }
       stub_Array_json(&iStack_134, __b_p1);
-      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_134, 0, iRam0100381c + 0x10035fa, 0x19));
+      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_134, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar6 = iRam01003820;
       aiStack_38[0] = *piVar2;
       *piVar2 = iVar8 + 0xc;
@@ -18982,14 +18982,14 @@ uintptr_t MiniCodeActionDealer::action_enterWorldEx(uintptr_t p1, uintptr_t p2, 
               uVar1 = stub_Array_size(__b_p1);
               if (uVar1 < 6) {
 LAB_01003a1e:
-                stub_Ogre_LogSetCurParam(iRam01003c44 + 0x1003a28, uRam01003c48, 2);
+                stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01003c48, 2);
                 stub_Array_json(&iStack_120, __b_p1);
-                stub_Ogre_LogMessage(iRam01003c4c + 0x1003a3a, iStack_120);
+                stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_120);
                 if (iStack_120 + -0xc != iVar8) {
                   stub_func_0x00fe0168(iStack_120 + -0xc, aiStack_38);
                 }
                 stub_Array_json(&iStack_11c, __b_p1);
-                piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_11c, 0, iRam01003c50 + 0x1003a5c, 0x19));
+                piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_11c, 0, ("[-1001, \"json parse err\","), 0x19));
                 iVar6 = iRam01003c54;
                 aiStack_38[0] = *piVar2;
                 *piVar2 = iVar8 + 0xc;
@@ -19022,14 +19022,14 @@ LAB_01003a1e:
                 uVar1 = stub_Array_size(__b_p1);
                 if (uVar1 < 7) {
 LAB_01003b7a:
-                  stub_Ogre_LogSetCurParam(iRam01003c58 + 0x1003b84, uRam01003c5c, 2);
+                  stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01003c5c, 2);
                   stub_Array_json(&iStack_114, __b_p1);
-                  stub_Ogre_LogMessage(iRam01003c60 + 0x1003b96, iStack_114);
+                  stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_114);
                   if (iStack_114 + -0xc != iVar8) {
                     stub_func_0x00fe0168(iStack_114 + -0xc, aiStack_38);
                   }
                   stub_Array_json(&iStack_110, __b_p1);
-                  piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_110, 0, iRam01003c64 + 0x1003bb8, 0x19));
+                  piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_110, 0, ("[-1001, \"json parse err\","), 0x19));
                   iVar6 = iRam01003c68;
                   aiStack_38[0] = *piVar2;
                   *piVar2 = iVar8 + 0xc;
@@ -19067,7 +19067,7 @@ LAB_01003b7a:
                       uVar5 = __aeabi_d2iz(*puVar4, puVar4[1]);
                       uVar7 = **(uint32_t **)(uintptr_t)(iVar6 + iRam01004010);
                       stub_Array_json(&iStack_100, auStack_fc);
-                      stub_ClientManager_Dev2GameCallAsync(uVar7, uVar5, iRam01004014 + 0x1003df8, iRam01004018 + 0x1003dfa, iStack_100, 1);
+                      stub_ClientManager_Dev2GameCallAsync(uVar7, uVar5, ("developermgr"), ("requestCreateWorldByEducation"), iStack_100, 1);
                       if (iStack_100 + -0xc != iVar8) {
                         stub_func_0x00fe0168(iStack_100 + -0xc, aiStack_38);
                       }
@@ -19076,14 +19076,14 @@ LAB_01003b7a:
   return 0;
                     }
                   }
-                  stub_Ogre_LogSetCurParam(iRam01003ffc + 0x1003cf0, uRam01004000, 2);
+                  stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01004000, 2);
                   stub_Array_json(&iStack_108, __b_p1);
-                  stub_Ogre_LogMessage(iRam01004004 + 0x1003d02, iStack_108);
+                  stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_108);
                   if (iStack_108 + -0xc != iVar8) {
                     stub_func_0x00fe0168(iStack_108 + -0xc, aiStack_38);
                   }
                   stub_Array_json(&iStack_104, __b_p1);
-                  piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_104, 0, iRam01004008 + 0x1003d24, 0x19));
+                  piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_104, 0, ("[-1001, \"json parse err\","), 0x19));
                   iVar6 = iRam0100400c;
                   aiStack_38[0] = *piVar2;
                   *piVar2 = iVar8 + 0xc;
@@ -19106,9 +19106,9 @@ LAB_01003b7a:
               goto LAB_01003652;
             }
           }
-          stub_Ogre_LogSetCurParam(iRam01003c34 + 0x10038d0, 0x418, 2);
+          stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), 0x418, 2);
           stub_Array_json(&iStack_128, __b_p1);
-          stub_Ogre_LogMessage(iRam01003c38 + 0x10038e2, iStack_128);
+          stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_128);
           if (iStack_128 + -0xc != iVar8) {
             iVar6 = stub_func_0x018858cc(iStack_128 + -4, 0xffffffff);
             if (iVar6 < 1) {
@@ -19116,7 +19116,7 @@ LAB_01003b7a:
             }
           }
           stub_Array_json(&iStack_124, __b_p1);
-          piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_124, 0, iRam01003c3c + 0x100390a, 0x19));
+          piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_124, 0, ("[-1001, \"json parse err\","), 0x19));
           iVar6 = iRam01003c40;
           aiStack_38[0] = *piVar2;
           *piVar2 = iVar8 + 0xc;
@@ -19140,9 +19140,9 @@ LAB_01003b7a:
           goto LAB_01003642;
         }
       }
-      stub_Ogre_LogSetCurParam(iRam01003838 + 0x1003758, uRam0100383c, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam0100383c, 2);
       stub_Array_json(&iStack_130, __b_p1);
-      stub_Ogre_LogMessage(iRam01003840 + 0x100376a, iStack_130);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_130);
       if (iStack_130 + -0xc != iVar8) {
         iVar6 = stub_func_0x018858cc(iStack_130 + -4, 0xffffffff);
         if (iVar6 < 1) {
@@ -19150,7 +19150,7 @@ LAB_01003b7a:
         }
       }
       stub_Array_json(&iStack_12c, __b_p1);
-      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_12c, 0, iRam01003844 + 0x1003790, 0x19));
+      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_12c, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar6 = iRam01003848;
       aiStack_38[0] = *piVar2;
       *piVar2 = iVar8 + 0xc;
@@ -19210,9 +19210,9 @@ void MiniCodeActionDealer::action_configSetView(uintptr_t p1, uintptr_t p2, uint
      (uVar2 = stub_Array_size(__b_p1), 1 < uVar2)) {
     uVar2 = stub_Array_size(__b_p1);
     if ((uVar2 < 2) || (iVar1 = stub_func_0x00fe01b0(__b_p1, 1), iVar1 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam0100428c + 0x1004138, uRam01004290, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01004290, 2);
       stub_Array_json(aiStack_2c, __b_p1);
-      stub_Ogre_LogMessage(iRam01004294 + 0x100414e, aiStack_2c[0]);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_2c[0]);
       iVar1 = *(int *)(uintptr_t)(iVar5 + iRam01004298);
       if (aiStack_2c[0] + -0xc != iVar1) {
         iVar5 = stub_func_0x018858cc(aiStack_2c[0] + -4, 0xffffffff);
@@ -19221,7 +19221,7 @@ void MiniCodeActionDealer::action_configSetView(uintptr_t p1, uintptr_t p2, uint
         }
       }
       stub_Array_json(&iStack_30, __b_p1);
-      piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, iRam0100429c + 0x1004172, 0x19));
+      piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar5 = iRam010042a0;
       aiStack_2c[0] = *piVar3;
       *piVar3 = iVar1 + 0xc;
@@ -19256,7 +19256,7 @@ void MiniCodeActionDealer::action_configSetView(uintptr_t p1, uintptr_t p2, uint
       *(uint32_t *)(uintptr_t)(fld_0x0_u32() + 4) = 3;
       if (iVar5 < 4) {
         piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)*puVar6);
-        ((FnPtr_t)(*(void **)(uintptr_t)(*piVar3 + 0x48)))(piVar3,iRam010042a4 + 0x10041e6,iVar5 + 1);
+        ((FnPtr_t)(*(void **)(uintptr_t)(*piVar3 + 0x48)))(piVar3,("view"),iVar5 + 1);
       }
     }
   }
@@ -19285,9 +19285,9 @@ void MiniCodeActionDealer::action_configSetViewDistance(uintptr_t p1, uintptr_t 
   if (1 < uVar1) {
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam010044b4 + 0x1004340, uRam010044b8, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam010044b8, 2);
       stub_Array_json(aiStack_2c, __b_p1);
-      stub_Ogre_LogMessage(iRam010044bc + 0x1004356, aiStack_2c[0]);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_2c[0]);
       iVar5 = *(int *)(uintptr_t)(iVar5 + iRam010044c0);
       if (aiStack_2c[0] + -0xc != iVar5) {
         iVar2 = stub_func_0x018858cc(aiStack_2c[0] + -4, 0xffffffff);
@@ -19296,7 +19296,7 @@ void MiniCodeActionDealer::action_configSetViewDistance(uintptr_t p1, uintptr_t 
         }
       }
       stub_Array_json(&iStack_30, __b_p1);
-      piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, iRam010044c4 + 0x1004380, 0x19));
+      piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar2 = iRam010044c8;
       aiStack_2c[0] = *piVar3;
       *piVar3 = iVar5 + 0xc;
@@ -19328,7 +19328,7 @@ void MiniCodeActionDealer::action_configSetViewDistance(uintptr_t p1, uintptr_t 
     iVar2 = __aeabi_d2iz();
     if ((iVar2 == 5 || iVar2 == 8) || (iVar2 - 1U < 3)) {
       puVar6 = (decltype(puVar6))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar5 + iRam010044cc));
-      iVar4 = iRam010044d0 + 0x10043f0;
+      iVar4 = (intptr_t)(uintptr_t)("view_distance");
       iVar5 = stub_ClientManager_getGameData(*puVar6, iVar4);
       ((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)*puVar6 + 0x48)))((int *)(uintptr_t)*puVar6,iVar4,iVar2);
       stub_ClientManager_appalyGameSetData(*puVar6, iVar2 != iVar5);
@@ -19372,9 +19372,9 @@ void MiniCodeActionDealer::action_restoreAutoLocalBackupCopy(uintptr_t p1, uintp
   }
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar6 = stub_func_0x00fe0188(__b_p1, 1), iVar6 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam010047fc + 0x1004622, uRam01004800, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01004800, 2);
     stub_Array_json(aiStack_e4, __b_p1);
-    stub_Ogre_LogMessage(iRam01004804 + 0x1004636, aiStack_e4[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_e4[0]);
     iVar8 = *(int *)(uintptr_t)(iVar8 + iRam010047e4);
     if (aiStack_e4[0] + -0xc != iVar8) {
       iVar6 = stub_func_0x018858cc(aiStack_e4[0] + -4, 0xffffffff);
@@ -19383,7 +19383,7 @@ void MiniCodeActionDealer::action_restoreAutoLocalBackupCopy(uintptr_t p1, uintp
       }
     }
     stub_Array_json(aiStack_f0, __b_p1);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_f0, 0, iRam01004808 + 0x1004662, 0x19));
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_f0, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar6 = iRam0100480c;
     aiStack_e4[0] = *piVar2;
     *piVar2 = iVar8 + 0xc;
@@ -19410,16 +19410,16 @@ void MiniCodeActionDealer::action_restoreAutoLocalBackupCopy(uintptr_t p1, uintp
   stub_func_0x01000208(&iStack_118, aiStack_e4, 1);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 3) || (iVar6 = stub_func_0x00fe0188(__b_p1, 2), iVar6 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam010047e8 + 0x1004556, uRam010047ec, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam010047ec, 2);
     stub_Array_json(&iStack_114, __b_p1);
-    stub_Ogre_LogMessage(iRam010047f0 + 0x1004570, iStack_114);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_114);
     iVar5 = *(int *)(uintptr_t)(iVar8 + iRam010047e4);
     if ((iStack_114 + -0xc != iVar5) &&
        (iVar8 = stub_func_0x018858cc(iStack_114 + -4, 0xffffffff), iVar8 < 1)) {
       stub_func_0x01871148(iStack_114 + -0xc, aiStack_e4);
     }
     stub_Array_json(&iStack_10c, __b_p1);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_10c, 0, iRam010047f4 + 0x100459c, 0x19));
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_10c, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar8 = iRam010047f8;
     aiStack_e4[0] = *piVar2;
     *piVar2 = iVar5 + 0xc;
@@ -19444,16 +19444,16 @@ void MiniCodeActionDealer::action_restoreAutoLocalBackupCopy(uintptr_t p1, uintp
     stub_func_0x01000208(&iStack_110, aiStack_fc, 2);
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 4) || (iVar6 = stub_func_0x00fe01b0(__b_p1, 3), iVar6 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam01004810 + 0x100470a, uRam01004814, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01004814, 2);
       stub_Array_json(&iStack_108, __b_p1);
-      stub_Ogre_LogMessage(iRam01004818 + 0x1004724, iStack_108);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_108);
       iVar5 = *(int *)(uintptr_t)(iVar8 + iRam010047e4);
       iVar8 = iStack_108 + -0xc;
       if ((iVar8 != iVar5) && (iVar6 = stub_func_0x018858cc(iStack_108 + -4, 0xffffffff), iVar6 < 1)) {
         stub_func_0x01871148(iVar8, aiStack_e4);
       }
       stub_Array_json(&iStack_100, __b_p1);
-      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_100, 0, iRam0100481c + 0x100474c, 0x19));
+      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_100, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar8 = iRam01004820;
       aiStack_e4[0] = *piVar2;
       *piVar2 = iVar5 + 0xc;
@@ -19604,9 +19604,9 @@ void MiniCodeActionDealer::action_restoreLocalBackupCopy(uintptr_t p1, uintptr_t
   }
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar6 = stub_func_0x00fe0188(__b_p1, 1), iVar6 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam01004ff8 + 0x1004e20, uRam01004ffc, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01004ffc, 2);
     stub_Array_json(aiStack_e4, __b_p1);
-    stub_Ogre_LogMessage(iRam01005000 + 0x1004e34, aiStack_e4[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_e4[0]);
     iVar8 = *(int *)(uintptr_t)(iVar8 + iRam01004fe4);
     if (aiStack_e4[0] + -0xc != iVar8) {
       iVar6 = stub_func_0x018858cc(aiStack_e4[0] + -4, 0xffffffff);
@@ -19615,7 +19615,7 @@ void MiniCodeActionDealer::action_restoreLocalBackupCopy(uintptr_t p1, uintptr_t
       }
     }
     stub_Array_json(aiStack_f0, __b_p1);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_f0, 0, iRam01005004 + 0x1004e60, 0x19));
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_f0, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar6 = iRam01005008;
     aiStack_e4[0] = *piVar2;
     *piVar2 = iVar8 + 0xc;
@@ -19642,16 +19642,16 @@ void MiniCodeActionDealer::action_restoreLocalBackupCopy(uintptr_t p1, uintptr_t
   stub_func_0x01000208(&iStack_118, aiStack_e4, 1);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 3) || (iVar6 = stub_func_0x00fe0188(__b_p1, 2), iVar6 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam01004fe8 + 0x1004d54, 0x760, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), 0x760, 2);
     stub_Array_json(&iStack_114, __b_p1);
-    stub_Ogre_LogMessage(iRam01004fec + 0x1004d6e, iStack_114);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_114);
     iVar5 = *(int *)(uintptr_t)(iVar8 + iRam01004fe4);
     if ((iStack_114 + -0xc != iVar5) &&
        (iVar8 = stub_func_0x018858cc(iStack_114 + -4, 0xffffffff), iVar8 < 1)) {
       stub_func_0x01871148(iStack_114 + -0xc, aiStack_e4);
     }
     stub_Array_json(&iStack_10c, __b_p1);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_10c, 0, iRam01004ff0 + 0x1004d9a, 0x19));
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_10c, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar8 = iRam01004ff4;
     aiStack_e4[0] = *piVar2;
     *piVar2 = iVar5 + 0xc;
@@ -19676,16 +19676,16 @@ void MiniCodeActionDealer::action_restoreLocalBackupCopy(uintptr_t p1, uintptr_t
     stub_func_0x01000208(&iStack_110, aiStack_fc, 2);
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 4) || (iVar6 = stub_func_0x00fe01b0(__b_p1, 3), iVar6 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam0100500c + 0x1004f08, uRam01005010, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01005010, 2);
       stub_Array_json(&iStack_108, __b_p1);
-      stub_Ogre_LogMessage(iRam01005014 + 0x1004f22, iStack_108);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_108);
       iVar5 = *(int *)(uintptr_t)(iVar8 + iRam01004fe4);
       iVar8 = iStack_108 + -0xc;
       if ((iVar8 != iVar5) && (iVar6 = stub_func_0x018858cc(iStack_108 + -4, 0xffffffff), iVar6 < 1)) {
         stub_func_0x01871148(iVar8, aiStack_e4);
       }
       stub_Array_json(&iStack_100, __b_p1);
-      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_100, 0, iRam01005018 + 0x1004f4a, 0x19));
+      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_100, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar8 = iRam0100501c;
       aiStack_e4[0] = *piVar2;
       *piVar2 = iVar5 + 0xc;
@@ -19836,9 +19836,9 @@ void MiniCodeActionDealer::action_delAutoLocalBackupCopy(uintptr_t p1, uintptr_t
   }
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar6 = stub_func_0x00fe0188(__b_p1, 1), iVar6 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam010057f4 + 0x100561a, uRam010057f8, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam010057f8, 2);
     stub_Array_json(aiStack_e4, __b_p1);
-    stub_Ogre_LogMessage(iRam010057fc + 0x100562e, aiStack_e4[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_e4[0]);
     iVar8 = *(int *)(uintptr_t)(iVar8 + iRam010057dc);
     if (aiStack_e4[0] + -0xc != iVar8) {
       iVar6 = stub_func_0x018858cc(aiStack_e4[0] + -4, 0xffffffff);
@@ -19847,7 +19847,7 @@ void MiniCodeActionDealer::action_delAutoLocalBackupCopy(uintptr_t p1, uintptr_t
       }
     }
     stub_Array_json(aiStack_f0, __b_p1);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_f0, 0, iRam01005800 + 0x100565a, 0x19));
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_f0, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar6 = iRam01005804;
     aiStack_e4[0] = *piVar2;
     *piVar2 = iVar8 + 0xc;
@@ -19874,16 +19874,16 @@ void MiniCodeActionDealer::action_delAutoLocalBackupCopy(uintptr_t p1, uintptr_t
   stub_func_0x01000208(&iStack_118, aiStack_e4, 1);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 3) || (iVar6 = stub_func_0x00fe0188(__b_p1, 2), iVar6 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam010057e0 + 0x100554e, uRam010057e4, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam010057e4, 2);
     stub_Array_json(&iStack_114, __b_p1);
-    stub_Ogre_LogMessage(iRam010057e8 + 0x1005568, iStack_114);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_114);
     iVar5 = *(int *)(uintptr_t)(iVar8 + iRam010057dc);
     if ((iStack_114 + -0xc != iVar5) &&
        (iVar8 = stub_func_0x018858cc(iStack_114 + -4, 0xffffffff), iVar8 < 1)) {
       stub_func_0x01871148(iStack_114 + -0xc, aiStack_e4);
     }
     stub_Array_json(&iStack_10c, __b_p1);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_10c, 0, iRam010057ec + 0x1005594, 0x19));
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_10c, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar8 = iRam010057f0;
     aiStack_e4[0] = *piVar2;
     *piVar2 = iVar5 + 0xc;
@@ -19908,16 +19908,16 @@ void MiniCodeActionDealer::action_delAutoLocalBackupCopy(uintptr_t p1, uintptr_t
     stub_func_0x01000208(&iStack_110, aiStack_fc, 2);
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 4) || (iVar6 = stub_func_0x00fe01b0(__b_p1, 3), iVar6 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam01005808 + 0x1005702, uRam0100580c, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam0100580c, 2);
       stub_Array_json(&iStack_108, __b_p1);
-      stub_Ogre_LogMessage(iRam01005810 + 0x100571c, iStack_108);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_108);
       iVar5 = *(int *)(uintptr_t)(iVar8 + iRam010057dc);
       iVar8 = iStack_108 + -0xc;
       if ((iVar8 != iVar5) && (iVar6 = stub_func_0x018858cc(iStack_108 + -4, 0xffffffff), iVar6 < 1)) {
         stub_func_0x01871148(iVar8, aiStack_e4);
       }
       stub_Array_json(&iStack_100, __b_p1);
-      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_100, 0, iRam01005814 + 0x1005744, 0x19));
+      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_100, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar8 = iRam01005818;
       aiStack_e4[0] = *piVar2;
       *piVar2 = iVar5 + 0xc;
@@ -20068,9 +20068,9 @@ void MiniCodeActionDealer::action_delLocalBackupCopy(uintptr_t p1, uintptr_t p2,
   }
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar6 = stub_func_0x00fe0188(__b_p1, 1), iVar6 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam01005ff4 + 0x1005e18, 0x788, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), 0x788, 2);
     stub_Array_json(aiStack_e4, __b_p1);
-    stub_Ogre_LogMessage(iRam01005ff8 + 0x1005e2c, aiStack_e4[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_e4[0]);
     iVar8 = *(int *)(uintptr_t)(iVar8 + iRam01005fdc);
     if (aiStack_e4[0] + -0xc != iVar8) {
       iVar6 = stub_func_0x018858cc(aiStack_e4[0] + -4, 0xffffffff);
@@ -20079,7 +20079,7 @@ void MiniCodeActionDealer::action_delLocalBackupCopy(uintptr_t p1, uintptr_t p2,
       }
     }
     stub_Array_json(aiStack_f0, __b_p1);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_f0, 0, iRam01005ffc + 0x1005e58, 0x19));
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(aiStack_f0, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar6 = iRam01006000;
     aiStack_e4[0] = *piVar2;
     *piVar2 = iVar8 + 0xc;
@@ -20106,16 +20106,16 @@ void MiniCodeActionDealer::action_delLocalBackupCopy(uintptr_t p1, uintptr_t p2,
   stub_func_0x01000208(&iStack_118, aiStack_e4, 1);
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 3) || (iVar6 = stub_func_0x00fe0188(__b_p1, 2), iVar6 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam01005fe0 + 0x1005d4a, uRam01005fe4, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01005fe4, 2);
     stub_Array_json(&iStack_114, __b_p1);
-    stub_Ogre_LogMessage(iRam01005fe8 + 0x1005d64, iStack_114);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_114);
     iVar5 = *(int *)(uintptr_t)(iVar8 + iRam01005fdc);
     if ((iStack_114 + -0xc != iVar5) &&
        (iVar8 = stub_func_0x018858cc(iStack_114 + -4, 0xffffffff), iVar8 < 1)) {
       stub_func_0x01871148(iStack_114 + -0xc, aiStack_e4);
     }
     stub_Array_json(&iStack_10c, __b_p1);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_10c, 0, iRam01005fec + 0x1005d90, 0x19));
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_10c, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar8 = iRam01005ff0;
     aiStack_e4[0] = *piVar2;
     *piVar2 = iVar5 + 0xc;
@@ -20140,16 +20140,16 @@ void MiniCodeActionDealer::action_delLocalBackupCopy(uintptr_t p1, uintptr_t p2,
     stub_func_0x01000208(&iStack_110, aiStack_fc, 2);
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 4) || (iVar6 = stub_func_0x00fe01b0(__b_p1, 3), iVar6 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam01006004 + 0x1005f00, uRam01006008, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01006008, 2);
       stub_Array_json(&iStack_108, __b_p1);
-      stub_Ogre_LogMessage(iRam0100600c + 0x1005f1a, iStack_108);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_108);
       iVar5 = *(int *)(uintptr_t)(iVar8 + iRam01005fdc);
       iVar8 = iStack_108 + -0xc;
       if ((iVar8 != iVar5) && (iVar6 = stub_func_0x018858cc(iStack_108 + -4, 0xffffffff), iVar6 < 1)) {
         stub_func_0x01871148(iVar8, aiStack_e4);
       }
       stub_Array_json(&iStack_100, __b_p1);
-      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_100, 0, iRam01006010 + 0x1005f42, 0x19));
+      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_100, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar8 = iRam01006014;
       aiStack_e4[0] = *piVar2;
       *piVar2 = iVar5 + 0xc;
@@ -20304,9 +20304,9 @@ void MiniCodeActionDealer::action_finishRecord(uintptr_t p1, uintptr_t p2, uintp
   stub_func_0x01003458(aiStack_e4, 2);
   iVar3 = __aeabi_d2iz();
   if ((iVar3 == 0) || (lVar7 == 0)) {
-    stub_func_0x0187157c(__b_p2, iRam0100685c + 0x10066e4, 4);
+    stub_func_0x0187157c(__b_p2, ("[-1,"), 4);
     stub_func_0x01871b44(__b_p2, iRam01006860 + 0x10066f0, 1);
-    stub_func_0x01871b44(__b_p2, iRam01006864 + 0x10066fc, 8);
+    stub_func_0x01871b44(__b_p2, ("args err"), 8);
     stub_func_0x01871b44(__b_p2, iRam01006868 + 0x1006708, 2);
   }
   else {
@@ -20400,9 +20400,9 @@ void MiniCodeActionDealer::action_playChosenEffect(uintptr_t p1, uintptr_t p2, u
 
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam01006a4c + 0x1006904, uRam01006a50, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01006a50, 2);
     stub_Array_json(aiStack_2c, __b_p1);
-    stub_Ogre_LogMessage(iRam01006a54 + 0x1006918, aiStack_2c[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_2c[0]);
     iVar2 = *(int *)(uintptr_t)(iRam01006a58 + 0x1006928);
     if (aiStack_2c[0] + -0xc != iVar2) {
       iVar6 = stub_func_0x018858cc(aiStack_2c[0] + -4, 0xffffffff);
@@ -20411,7 +20411,7 @@ void MiniCodeActionDealer::action_playChosenEffect(uintptr_t p1, uintptr_t p2, u
       }
     }
     stub_Array_json(&iStack_30, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, iRam01006a5c + 0x1006944, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_30, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar6 = iRam01006a60;
     aiStack_2c[0] = *piVar4;
     *piVar4 = iVar2 + 0xc;
@@ -20489,7 +20489,7 @@ void MiniCodeActionDealer::action_changeGameMode(uintptr_t p1, uintptr_t p2, uin
     iStack_e8 = iVar1 + 0xc;
     uVar2 = stub_MiniCodeUtils_getInstance();
     stub_MiniCodeUtils_intToString(uVar2, &iStack_e8, *(uint32_t *)(uintptr_t)(fld_0x0_u32() + 200));
-    stub_func_0x0073df70(aiStack_e4, iRam01006da8 + 0x1006b0c, &iStack_e8);
+    stub_func_0x0073df70(aiStack_e4, ("MiniTimer:deleteTimer("), &iStack_e8);
     piVar3 = (decltype(piVar3))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871b44(aiStack_e4, iRam01006dac + 0x1006b18, 1));
     iVar8 = *piVar3;
     *piVar3 = iVar1 + 0xc;
@@ -20512,7 +20512,7 @@ void MiniCodeActionDealer::action_changeGameMode(uintptr_t p1, uintptr_t p2, uin
   stub_MiniCodeManager_removeChosenEffect(iVar1);
   stub_MiniCodeManager_removeAllRoles(*(uint32_t *)(uintptr_t)this);
   uVar2 = stub_ScriptVM_game();
-  stub_ScriptVM_callFunction(uVar2, iRam01006db0 + 0x1006b7a, iRam01006db4 + 0x1006b7c);
+  stub_ScriptVM_callFunction(uVar2, ("ChangeGameModeBtn_OnClick"), iRam01006db4 + 0x1006b7c);
   iVar1 = *(int *)(uintptr_t)(*piVar6 + 0x18);
   iVar8 = *(int *)(uintptr_t)(*piVar6 + 0x60);
   if (iVar1 != 0) {
@@ -20667,15 +20667,15 @@ uintptr_t MiniCodeActionDealer::action_saveCourseHomeWork(uintptr_t p1, uintptr_
   uVar2 = stub_MCodeStorage_GetInstance();
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar3 = stub_func_0x00fe0188(__b_p1, 1), iVar3 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam010070f4 + 0x1006f46, uRam010070f8, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam010070f8, 2);
     stub_Array_json(&iStack_158, __b_p1);
-    stub_Ogre_LogMessage(iRam010070fc + 0x1006f58, iStack_158);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_158);
     if ((iStack_158 + -0xc != iVar6) &&
        (iVar3 = stub_func_0x018858cc(iStack_158 + -4, 0xffffffff), iVar3 < 1)) {
       stub_func_0x01871148(iStack_158 + -0xc, aiStack_80);
     }
     stub_Array_json(&iStack_154, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_154, 0, iRam01007100 + 0x1006f80, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_154, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar3 = iRam01007104;
     aiStack_80[0] = *piVar4;
     *piVar4 = iVar6 + 0xc;
@@ -20701,15 +20701,15 @@ uintptr_t MiniCodeActionDealer::action_saveCourseHomeWork(uintptr_t p1, uintptr_
     }
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 3) || (iVar3 = stub_func_0x00fe0188(__b_p1, 2), iVar3 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam010070e0 + 0x1006ea0, uRam010070e4, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam010070e4, 2);
       stub_Array_json(&iStack_14c, __b_p1);
-      stub_Ogre_LogMessage(iRam010070e8 + 0x1006eb2, iStack_14c);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_14c);
       if ((iStack_14c + -0xc != iVar6) &&
          (iVar3 = stub_func_0x018858cc(iStack_14c + -4, 0xffffffff), iVar3 < 1)) {
         stub_func_0x01871148(iStack_14c + -0xc, aiStack_80);
       }
       stub_Array_json(&iStack_148, __b_p1);
-      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_148, 0, iRam010070ec + 0x1006eda, 0x19));
+      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_148, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar3 = iRam010070f0;
       aiStack_80[0] = *piVar4;
       *piVar4 = iVar6 + 0xc;
@@ -20735,15 +20735,15 @@ uintptr_t MiniCodeActionDealer::action_saveCourseHomeWork(uintptr_t p1, uintptr_
       }
       uVar1 = stub_Array_size(__b_p1);
       if ((uVar1 < 4) || (iVar3 = stub_func_0x00fe0188(__b_p1, 3), iVar3 == 0)) {
-        stub_Ogre_LogSetCurParam(iRam01007108 + 0x1007026, uRam0100710c, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam0100710c, 2);
         stub_Array_json(&iStack_140, __b_p1);
-        stub_Ogre_LogMessage(iRam01007110 + 0x1007038, iStack_140);
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_140);
         if ((iStack_140 + -0xc != iVar6) &&
            (iVar3 = stub_func_0x018858cc(iStack_140 + -4, 0xffffffff), iVar3 < 1)) {
           stub_func_0x01871148(iStack_140 + -0xc, aiStack_80);
         }
         stub_Array_json(&iStack_13c, __b_p1);
-        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_13c, 0, iRam01007114 + 0x100705e, 0x19));
+        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_13c, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar3 = iRam01007118;
         aiStack_80[0] = *piVar4;
         *piVar4 = iVar6 + 0xc;
@@ -20778,14 +20778,14 @@ uintptr_t MiniCodeActionDealer::action_saveCourseHomeWork(uintptr_t p1, uintptr_
           }
           uVar1 = stub_Array_size(__b_p1);
           if ((uVar1 < 6) || (iVar3 = stub_func_0x00fe0188(__b_p1, 5), iVar3 == 0)) {
-            stub_Ogre_LogSetCurParam(iRam010074e8 + 0x10072be, uRam010074ec, 2);
+            stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam010074ec, 2);
             stub_Array_json(&iStack_128, __b_p1);
-            stub_Ogre_LogMessage(iRam010074f0 + 0x10072d0, iStack_128);
+            stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_128);
             if (iStack_128 + -0xc != iVar6) {
               stub_func_0x00fe0168(iStack_128 + -0xc, aiStack_80);
             }
             stub_Array_json(&iStack_124, __b_p1);
-            piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_124, 0, iRam010074f4 + 0x10072f2, 0x19));
+            piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_124, 0, ("[-1001, \"json parse err\","), 0x19));
             iVar3 = iRam010074f8;
             aiStack_80[0] = *piVar4;
             *piVar4 = iVar6 + 0xc;
@@ -20811,14 +20811,14 @@ LAB_01007336:
             }
             uVar1 = stub_Array_size(__b_p1);
             if ((uVar1 < 7) || (iVar3 = stub_func_0x00fe0188(__b_p1, 6), iVar3 == 0)) {
-              stub_Ogre_LogSetCurParam(iRam010074fc + 0x100740c, uRam01007500, 2);
+              stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01007500, 2);
               stub_Array_json(&iStack_11c, __b_p1);
-              stub_Ogre_LogMessage(iRam01007504 + 0x100741e, iStack_11c);
+              stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_11c);
               if (iStack_11c + -0xc != iVar6) {
                 stub_func_0x00fe0168(iStack_11c + -0xc, aiStack_80);
               }
               stub_Array_json(&iStack_118, __b_p1);
-              piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_118, 0, iRam01007508 + 0x1007440, 0x19));
+              piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_118, 0, ("[-1001, \"json parse err\","), 0x19));
               iVar3 = iRam0100750c;
               aiStack_80[0] = *piVar4;
               *piVar4 = iVar6 + 0xc;
@@ -20841,14 +20841,14 @@ LAB_01007336:
             }
             uVar1 = stub_Array_size(__b_p1);
             if ((uVar1 < 8) || (iVar3 = stub_func_0x00fe0188(__b_p1, 7), iVar3 == 0)) {
-              stub_Ogre_LogSetCurParam(iRam01007818 + 0x1007564, uRam0100781c, 2);
+              stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam0100781c, 2);
               stub_Array_json(&iStack_110, __b_p1);
-              stub_Ogre_LogMessage(iRam01007820 + 0x1007576, iStack_110);
+              stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_110);
               if (iStack_110 + -0xc != iVar6) {
                 stub_func_0x00fe0168(iStack_110 + -0xc, aiStack_80);
               }
               stub_Array_json(&iStack_10c, __b_p1);
-              piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_10c, 0, iRam01007824 + 0x1007598, 0x19));
+              piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_10c, 0, ("[-1001, \"json parse err\","), 0x19));
               iVar3 = iRam01007828;
               aiStack_80[0] = *piVar4;
               *piVar4 = iVar6 + 0xc;
@@ -20871,14 +20871,14 @@ LAB_01007336:
             }
             uVar1 = stub_Array_size(__b_p1);
             if ((uVar1 < 9) || (iVar3 = stub_func_0x00fe0188(__b_p1, 8), iVar3 == 0)) {
-              stub_Ogre_LogSetCurParam(iRam0100782c + 0x100769a, uRam01007830, 2);
+              stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01007830, 2);
               stub_Array_json(&iStack_104, __b_p1);
-              stub_Ogre_LogMessage(iRam01007834 + 0x10076ac, iStack_104);
+              stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_104);
               if (iStack_104 + -0xc != iVar6) {
                 stub_func_0x00fe0168(iStack_104 + -0xc, aiStack_80);
               }
               stub_Array_json(&iStack_100, __b_p1);
-              piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871854(&iStack_100, 0, iRam01007838 + 0x10076ce));
+              piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871854(&iStack_100, 0, ("[-1001, \"json parse err\",")));
               iVar3 = iRam0100783c;
               aiStack_80[0] = *piVar4;
               *piVar4 = iVar6 + 0xc;
@@ -20901,14 +20901,14 @@ LAB_01007336:
             }
             uVar1 = stub_Array_size(__b_p1);
             if ((uVar1 < 10) || (iVar3 = stub_func_0x00fe0188(__b_p1, 9), iVar3 == 0)) {
-              stub_Ogre_LogSetCurParam(iRam01007840 + 0x1007782, uRam01007844, 2);
+              stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01007844, 2);
               stub_Array_json(&iStack_f8, __b_p1);
-              stub_Ogre_LogMessage(iRam01007848 + 0x1007794, iStack_f8);
+              stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_f8);
               if (iStack_f8 + -0xc != iVar6) {
                 stub_func_0x00fe0168(iStack_f8 + -0xc, aiStack_80);
               }
               stub_Array_json(&iStack_f4, __b_p1);
-              piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871854(&iStack_f4, 0, iRam0100784c + 0x10077b6));
+              piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871854(&iStack_f4, 0, ("[-1001, \"json parse err\",")));
               iVar3 = iRam01007850;
               aiStack_80[0] = *piVar4;
               *piVar4 = iVar6 + 0xc;
@@ -20982,15 +20982,15 @@ LAB_01007336:
           }
           goto SUB_01006f34;
         }
-        stub_Ogre_LogSetCurParam(iRam010074d4 + 0x1007176, uRam010074d8, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam010074d8, 2);
         stub_Array_json(&iStack_134, __b_p1);
-        stub_Ogre_LogMessage(iRam010074dc + 0x1007188, iStack_134);
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_134);
         if ((iStack_134 + -0xc != iVar6) &&
            (iVar3 = stub_func_0x018858cc(iStack_134 + -4, 0xffffffff), iVar3 < 1)) {
           stub_func_0x01871148(iStack_134 + -0xc, aiStack_80);
         }
         stub_Array_json(&iStack_130, __b_p1);
-        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_130, 0, iRam010074e0 + 0x10071b0, 0x19));
+        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_130, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar3 = iRam010074e4;
         aiStack_80[0] = *piVar4;
         *piVar4 = iVar6 + 0xc;
@@ -21125,15 +21125,15 @@ uintptr_t MiniCodeActionDealer::action_saveLocalBackup(uintptr_t p1, uintptr_t p
   uVar2 = stub_MCodeStorage_GetInstance();
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar3 = stub_func_0x00fe0188(__b_p1, 1), iVar3 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam01007fe8 + 0x1007e3a, uRam01007fec, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01007fec, 2);
     stub_Array_json(&iStack_18c, __b_p1);
-    stub_Ogre_LogMessage(iRam01007ff0 + 0x1007e4c, iStack_18c);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_18c);
     if ((iStack_18c + -0xc != iVar7) &&
        (iVar3 = stub_func_0x018858cc(iStack_18c + -4, 0xffffffff), iVar3 < 1)) {
       stub_func_0x01871148(iStack_18c + -0xc, aiStack_80);
     }
     stub_Array_json(&iStack_188, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_188, 0, iRam01007ff4 + 0x1007e74, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_188, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar3 = iRam01007ff8;
     aiStack_80[0] = *piVar4;
     *piVar4 = iVar7 + 0xc;
@@ -21159,15 +21159,15 @@ uintptr_t MiniCodeActionDealer::action_saveLocalBackup(uintptr_t p1, uintptr_t p
     }
     uVar1 = stub_Array_size(__b_p1);
     if ((uVar1 < 3) || (iVar3 = stub_func_0x00fe0188(__b_p1, 2), iVar3 == 0)) {
-      stub_Ogre_LogSetCurParam(iRam01007fd4 + 0x1007d94, uRam01007fd8, 2);
+      stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01007fd8, 2);
       stub_Array_json(&iStack_180, __b_p1);
-      stub_Ogre_LogMessage(iRam01007fdc + 0x1007da6, iStack_180);
+      stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_180);
       if ((iStack_180 + -0xc != iVar7) &&
          (iVar3 = stub_func_0x018858cc(iStack_180 + -4, 0xffffffff), iVar3 < 1)) {
         stub_func_0x01871148(iStack_180 + -0xc, aiStack_80);
       }
       stub_Array_json(&iStack_17c, __b_p1);
-      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_17c, 0, iRam01007fe0 + 0x1007dce, 0x19));
+      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_17c, 0, ("[-1001, \"json parse err\","), 0x19));
       iVar3 = iRam01007fe4;
       aiStack_80[0] = *piVar4;
       *piVar4 = iVar7 + 0xc;
@@ -21193,15 +21193,15 @@ uintptr_t MiniCodeActionDealer::action_saveLocalBackup(uintptr_t p1, uintptr_t p
       }
       uVar1 = stub_Array_size(__b_p1);
       if ((uVar1 < 4) || (iVar3 = stub_func_0x00fe0188(__b_p1, 3), iVar3 == 0)) {
-        stub_Ogre_LogSetCurParam(iRam01007ffc + 0x1007f1a, uRam01008000, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01008000, 2);
         stub_Array_json(&iStack_174, __b_p1);
-        stub_Ogre_LogMessage(iRam01008004 + 0x1007f2c, iStack_174);
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_174);
         if ((iStack_174 + -0xc != iVar7) &&
            (iVar3 = stub_func_0x018858cc(iStack_174 + -4, 0xffffffff), iVar3 < 1)) {
           stub_func_0x01871148(iStack_174 + -0xc, aiStack_80);
         }
         stub_Array_json(&iStack_170, __b_p1);
-        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_170, 0, iRam01008008 + 0x1007f52, 0x19));
+        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_170, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar3 = iRam0100800c;
         aiStack_80[0] = *piVar4;
         *piVar4 = iVar7 + 0xc;
@@ -21236,14 +21236,14 @@ uintptr_t MiniCodeActionDealer::action_saveLocalBackup(uintptr_t p1, uintptr_t p
           }
           uVar1 = stub_Array_size(__b_p1);
           if ((uVar1 < 6) || (iVar3 = stub_func_0x00fe0188(__b_p1, 5), iVar3 == 0)) {
-            stub_Ogre_LogSetCurParam(iRam010083dc + 0x10081b2, uRam010083e0, 2);
+            stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam010083e0, 2);
             stub_Array_json(&iStack_15c, __b_p1);
-            stub_Ogre_LogMessage(iRam010083e4 + 0x10081c4, iStack_15c);
+            stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_15c);
             if (iStack_15c + -0xc != iVar7) {
               stub_func_0x00fe0168(iStack_15c + -0xc, aiStack_80);
             }
             stub_Array_json(&iStack_158, __b_p1);
-            piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_158, 0, iRam010083e8 + 0x10081e6, 0x19));
+            piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_158, 0, ("[-1001, \"json parse err\","), 0x19));
             iVar3 = iRam010083ec;
             aiStack_80[0] = *piVar4;
             *piVar4 = iVar7 + 0xc;
@@ -21269,14 +21269,14 @@ LAB_0100822a:
             }
             uVar1 = stub_Array_size(__b_p1);
             if ((uVar1 < 7) || (iVar3 = stub_func_0x00fe0188(__b_p1, 6), iVar3 == 0)) {
-              stub_Ogre_LogSetCurParam(iRam010083f0 + 0x1008300, uRam010083f4, 2);
+              stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam010083f4, 2);
               stub_Array_json(&iStack_150, __b_p1);
-              stub_Ogre_LogMessage(iRam010083f8 + 0x1008312, iStack_150);
+              stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_150);
               if (iStack_150 + -0xc != iVar7) {
                 stub_func_0x00fe0168(iStack_150 + -0xc, aiStack_80);
               }
               stub_Array_json(&iStack_14c, __b_p1);
-              piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_14c, 0, iRam010083fc + 0x1008334, 0x19));
+              piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_14c, 0, ("[-1001, \"json parse err\","), 0x19));
               iVar3 = iRam01008400;
               aiStack_80[0] = *piVar4;
               *piVar4 = iVar7 + 0xc;
@@ -21299,14 +21299,14 @@ LAB_0100822a:
             }
             uVar1 = stub_Array_size(__b_p1);
             if ((uVar1 < 8) || (iVar3 = stub_func_0x00fe0188(__b_p1, 7), iVar3 == 0)) {
-              stub_Ogre_LogSetCurParam(iRam010087cc + 0x1008458, uRam010087d0, 2);
+              stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam010087d0, 2);
               stub_Array_json(&iStack_144, __b_p1);
-              stub_Ogre_LogMessage(iRam010087d4 + 0x100846a, iStack_144);
+              stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_144);
               if (iStack_144 + -0xc != iVar7) {
                 stub_func_0x00fe0168(iStack_144 + -0xc, aiStack_80);
               }
               stub_Array_json(&iStack_140, __b_p1);
-              piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_140, 0, iRam010087d8 + 0x100848c, 0x19));
+              piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_140, 0, ("[-1001, \"json parse err\","), 0x19));
               iVar3 = iRam010087dc;
               aiStack_80[0] = *piVar4;
               *piVar4 = iVar7 + 0xc;
@@ -21329,14 +21329,14 @@ LAB_0100822a:
             }
             uVar1 = stub_Array_size(__b_p1);
             if ((uVar1 < 9) || (iVar3 = stub_func_0x00fe01b0(__b_p1, 8), iVar3 == 0)) {
-              stub_Ogre_LogSetCurParam(iRam010087e0 + 0x100858e, uRam010087e4, 2);
+              stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam010087e4, 2);
               stub_Array_json(&iStack_138, __b_p1);
-              stub_Ogre_LogMessage(iRam010087e8 + 0x10085a0, iStack_138);
+              stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_138);
               if (iStack_138 + -0xc != iVar7) {
                 stub_func_0x00fe0168(iStack_138 + -0xc, aiStack_80);
               }
               stub_Array_json(&iStack_134, __b_p1);
-              piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871854(&iStack_134, 0, iRam010087ec + 0x10085c2));
+              piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871854(&iStack_134, 0, ("[-1001, \"json parse err\",")));
               iVar3 = iRam010087f0;
               aiStack_80[0] = *piVar4;
               *piVar4 = iVar7 + 0xc;
@@ -21356,14 +21356,14 @@ LAB_0100822a:
             uStack_54 = __aeabi_d2iz();
             uVar1 = stub_Array_size(__b_p1);
             if ((uVar1 < 10) || (iVar3 = stub_func_0x00fe0188(__b_p1, 9), iVar3 == 0)) {
-              stub_Ogre_LogSetCurParam(iRam010087f4 + 0x1008664, uRam010087f8, 2);
+              stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam010087f8, 2);
               stub_Array_json(&iStack_130, __b_p1);
-              stub_Ogre_LogMessage(iRam010087fc + 0x1008676, iStack_130);
+              stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_130);
               if (iStack_130 + -0xc != iVar7) {
                 stub_func_0x00fe0168(iStack_130 + -0xc, aiStack_80);
               }
               stub_Array_json(&iStack_12c, __b_p1);
-              piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871854(&iStack_12c, 0, iRam01008800 + 0x1008698));
+              piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871854(&iStack_12c, 0, ("[-1001, \"json parse err\",")));
               iVar3 = iRam01008804;
               aiStack_80[0] = *piVar4;
               *piVar4 = iVar7 + 0xc;
@@ -21386,14 +21386,14 @@ LAB_0100822a:
             }
             uVar1 = stub_Array_size(__b_p1);
             if ((uVar1 < 0xb) || (iVar3 = stub_func_0x00fe0188(__b_p1, 10), iVar3 == 0)) {
-              stub_Ogre_LogSetCurParam(iRam01008808 + 0x100874e, uRam0100880c, 2);
+              stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam0100880c, 2);
               stub_Array_json(&iStack_124, __b_p1);
-              stub_Ogre_LogMessage(iRam01008810 + 0x1008760, iStack_124);
+              stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_124);
               if (iStack_124 + -0xc != iVar7) {
                 stub_func_0x00fe0168(iStack_124 + -0xc, aiStack_80);
               }
               stub_Array_json(&iStack_120, __b_p1);
-              piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871854(&iStack_120, 0, iRam01008814 + 0x1008782));
+              piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x01871854(&iStack_120, 0, ("[-1001, \"json parse err\",")));
               iVar3 = iRam01008818;
               aiStack_80[0] = *piVar4;
               *piVar4 = iVar7 + 0xc;
@@ -21487,15 +21487,15 @@ LAB_0100822a:
           }
           goto SUB_01007e28;
         }
-        stub_Ogre_LogSetCurParam(iRam010083c8 + 0x100806a, uRam010083cc, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam010083cc, 2);
         stub_Array_json(&iStack_168, __b_p1);
-        stub_Ogre_LogMessage(iRam010083d0 + 0x100807c, iStack_168);
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_168);
         if ((iStack_168 + -0xc != iVar7) &&
            (iVar3 = stub_func_0x018858cc(iStack_168 + -4, 0xffffffff), iVar3 < 1)) {
           stub_func_0x01871148(iStack_168 + -0xc, aiStack_80);
         }
         stub_Array_json(&iStack_164, __b_p1);
-        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_164, 0, iRam010083d4 + 0x10080a4, 0x19));
+        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_164, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar3 = iRam010083d8;
         aiStack_80[0] = *piVar4;
         *piVar4 = iVar7 + 0xc;
@@ -21695,7 +21695,7 @@ uintptr_t MiniCodeActionDealer::copyBlocks(int n1, int n2, uintptr_t p3, uintptr
               if (iStack_bc <= iStack_b0) {
                 do {
                   if (iStack_b4 <= iStack_a8) {
-                    iVar11 = iRam01009974 + 0x1009968;
+                    iVar11 = (intptr_t)(uintptr_t)("%d_%d_%d");
                     iVar10 = iStack_b4;
                     do {
                       while(true) {
@@ -21755,7 +21755,7 @@ LAB_01009a76:
           if (iStack_bc <= iStack_b0) {
             do {
               if (iStack_b4 <= iStack_a8) {
-                iVar11 = iRam01009638 + 0x1009626;
+                iVar11 = (intptr_t)(uintptr_t)("%d_%d_%d");
                 iVar10 = iStack_b4;
                 do {
                   while(true) {
@@ -21889,7 +21889,7 @@ LAB_010096f2:
   return 0;
     }
   }
-  stub_func_0x0187157c(__b_p6, iRam01009be8 + 0x1009b2a, 4);
+  stub_func_0x0187157c(__b_p6, ("[-1]"), 4);
   return 0;
 }
 
@@ -21931,9 +21931,9 @@ void MiniCodeActionDealer::action_copyBlocks(uintptr_t p1, uintptr_t p2, uintptr
   iVar11 = iRam01009ea8 + 0x1009c04;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam01009ec4 + 0x1009cd2, uRam01009ec8, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01009ec8, 2);
     stub_Array_json(aiStack_34, __b_p1);
-    stub_Ogre_LogMessage(iRam01009ecc + 0x1009ce6, aiStack_34[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_34[0]);
     iVar11 = *(int *)(uintptr_t)(iVar11 + iRam01009eb8);
     if (aiStack_34[0] + -0xc != iVar11) {
       iVar2 = stub_func_0x018858cc(aiStack_34[0] + -4, 0xffffffff);
@@ -21942,7 +21942,7 @@ void MiniCodeActionDealer::action_copyBlocks(uintptr_t p1, uintptr_t p2, uintptr
       }
     }
     stub_Array_json(&iStack_40, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_40, 0, iRam01009ed0 + 0x1009d12, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_40, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam01009ed4;
     aiStack_34[0] = *piVar4;
     *piVar4 = iVar11 + 0xc;
@@ -21969,16 +21969,16 @@ void MiniCodeActionDealer::action_copyBlocks(uintptr_t p1, uintptr_t p2, uintptr
       stub_func_0x01871e10(&iStack_78, uVar5);
       uVar1 = stub_Array_size(__b_p1);
       if ((uVar1 < 4) || (iVar2 = stub_func_0x00fe0188(__b_p1, 3), iVar2 == 0)) {
-        stub_Ogre_LogSetCurParam(iRam01009ed8 + 0x1009db2, uRam01009edc, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01009edc, 2);
         stub_Array_json(&iStack_74, __b_p1);
-        stub_Ogre_LogMessage(iRam01009ee0 + 0x1009dcc, iStack_74);
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_74);
         iVar11 = *(int *)(uintptr_t)(iVar11 + iRam01009eb8);
         if ((iStack_74 + -0xc != iVar11) &&
            (iVar2 = stub_func_0x018858cc(iStack_74 + -4, 0xffffffff), iVar2 < 1)) {
           stub_func_0x01871148(iStack_74 + -0xc, aiStack_34);
         }
         stub_Array_json(&iStack_70, __b_p1);
-        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_70, 0, iRam01009ee4 + 0x1009df2, 0x19));
+        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_70, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar2 = iRam01009ee8;
         aiStack_34[0] = *piVar4;
         *piVar4 = iVar11 + 0xc;
@@ -22005,16 +22005,16 @@ void MiniCodeActionDealer::action_copyBlocks(uintptr_t p1, uintptr_t p2, uintptr
         stub_func_0x01871e10(&iStack_6c, uVar5);
         uVar1 = stub_Array_size(__b_p1);
         if ((uVar1 < 5) || (iVar2 = stub_func_0x00fe0188(__b_p1, 4), iVar2 == 0)) {
-          stub_Ogre_LogSetCurParam(iRam0100a24c + 0x1009f32, uRam0100a250, 2);
+          stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam0100a250, 2);
           stub_Array_json(&iStack_68, __b_p1);
-          stub_Ogre_LogMessage(iRam0100a254 + 0x1009f4c, iStack_68);
+          stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_68);
           iVar11 = *(int *)(uintptr_t)(iVar11 + iRam0100a248);
           if ((iStack_68 + -0xc != iVar11) &&
              (iVar2 = stub_func_0x018858cc(iStack_68 + -4, 0xffffffff), iVar2 < 1)) {
             stub_func_0x01871148(iStack_68 + -0xc, aiStack_34);
           }
           stub_Array_json(&iStack_64, __b_p1);
-          piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_64, 0, iRam0100a258 + 0x1009f72, 0x19));
+          piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_64, 0, ("[-1001, \"json parse err\","), 0x19));
           iVar2 = iRam0100a25c;
           aiStack_34[0] = *piVar4;
           *piVar4 = iVar11 + 0xc;
@@ -22043,16 +22043,16 @@ void MiniCodeActionDealer::action_copyBlocks(uintptr_t p1, uintptr_t p2, uintptr
           stub_func_0x01871e10(&iStack_60, uVar5);
           uVar1 = stub_Array_size(__b_p1);
           if ((uVar1 < 6) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 5), iVar2 == 0)) {
-            stub_Ogre_LogSetCurParam(iRam0100a260 + 0x100a06c, uRam0100a264, 2);
+            stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam0100a264, 2);
             stub_Array_json(&iStack_5c, __b_p1);
-            stub_Ogre_LogMessage(iRam0100a268 + 0x100a086, iStack_5c);
+            stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_5c);
             iVar11 = *(int *)(uintptr_t)(iVar11 + iRam0100a248);
             if ((iStack_5c + -0xc != iVar11) &&
                (iVar2 = stub_func_0x018858cc(iStack_5c + -4, 0xffffffff), iVar2 < 1)) {
               stub_func_0x01871148(iStack_5c + -0xc, aiStack_34);
             }
             stub_Array_json(&iStack_58, __b_p1);
-            piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_58, 0, iRam0100a26c + 0x100a0ac, 0x19));
+            piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_58, 0, ("[-1001, \"json parse err\","), 0x19));
             iVar2 = iRam0100a270;
             aiStack_34[0] = *piVar4;
             *piVar4 = iVar11 + 0xc;
@@ -22141,9 +22141,9 @@ void MiniCodeActionDealer::action_copyBlocks(uintptr_t p1, uintptr_t p2, uintptr
       }
       return;
     }
-    stub_Ogre_LogSetCurParam(iRam01009eac + 0x1009c42, uRam01009eb0, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam01009eb0, 2);
     stub_Array_json(aiStack_34, __b_p1);
-    stub_Ogre_LogMessage(iRam01009eb4 + 0x1009c56, aiStack_34[0]);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), aiStack_34[0]);
     iVar11 = *(int *)(uintptr_t)(iVar11 + iRam01009eb8);
     if (aiStack_34[0] + -0xc != iVar11) {
       iVar2 = stub_func_0x018858cc(aiStack_34[0] + -4, 0xffffffff);
@@ -22152,7 +22152,7 @@ void MiniCodeActionDealer::action_copyBlocks(uintptr_t p1, uintptr_t p2, uintptr
       }
     }
     stub_Array_json(&iStack_40, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_40, 0, iRam01009ebc + 0x1009c82, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_40, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam01009ec0;
     aiStack_34[0] = *piVar4;
     *piVar4 = iVar11 + 0xc;
@@ -22226,7 +22226,7 @@ void MiniCodeActionDealer::saveBlocks(int n1, uintptr_t p2, uintptr_t p3, int n4
   iVar8 = iRam0100aa34 + 0x100a72c;
   if ((fld_0x4_u32() == 0) || (*(int *)(uintptr_t)(fld_0x4_u32() + 0x90) == 0)) {
 LAB_0100aab4:
-    stub_func_0x0187157c(__b_p5, iRam0100aadc + 0x100aabe, 4);
+    stub_func_0x0187157c(__b_p5, ("[-1]"), 4);
     return;
   }
   iStack_bc = __fldd((uintptr_t)__b_p3, 0);
@@ -22271,7 +22271,7 @@ LAB_0100aab4:
     do {
       for (iVar10 = iStack_b4; iVar10 <= iStack_bc; iVar10 = iVar10 + 1) {
         if (iStack_c0 <= iStack_e0) {
-          iVar9 = iRam0100aa38 + 0x100a7e4;
+          iVar9 = (intptr_t)(uintptr_t)("%d_%d_%d");
           iVar2 = iStack_c0;
           do {
             while(true) {
@@ -22301,7 +22301,7 @@ LAB_0100a7ea:
             iStack_3c = iStack_60 - __fldd((uintptr_t)__b_p2, (2) * 4);
             iStack_48 = CONCAT22(((uint16_t)((uint64_t)iStack_48 >> 16)),*puVar4);
             stub_func_0x010092c8(&iStack_8c, &iStack_48);
-            stub_func_0x00642448(&iStack_48, iRam0100aa40 + 0x100a890, iVar10, iStack_e8, iVar2);
+            stub_func_0x00642448(&iStack_48, ("%d_%d_%d"), iVar10, iStack_e8, iVar2);
             stub_func_0x018722e4(&uStack_9c, &iStack_48, auStack_ac);
             iStack_48 = uStack_9c;
             uStack_9c = iVar7 + 0xc;
@@ -22408,9 +22408,9 @@ void MiniCodeActionDealer::action_saveBlocks(uintptr_t p1, uintptr_t p2, uintptr
   iVar10 = iRam0100ad9c + 0x100aaf8;
   uVar1 = stub_Array_size(__b_p1);
   if ((uVar1 < 2) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 1), iVar2 == 0)) {
-    stub_Ogre_LogSetCurParam(iRam0100adb8 + 0x100abc6, uRam0100adbc, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam0100adbc, 2);
     stub_Array_json(&iStack_34, __b_p1);
-    stub_Ogre_LogMessage(iRam0100adc0 + 0x100abda, iStack_34);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_34);
     iVar10 = *(int *)(uintptr_t)(iVar10 + iRam0100adac);
     if (iStack_34 + -0xc != iVar10) {
       iVar2 = stub_func_0x018858cc(iStack_34 + -4, 0xffffffff);
@@ -22419,7 +22419,7 @@ void MiniCodeActionDealer::action_saveBlocks(uintptr_t p1, uintptr_t p2, uintptr
       }
     }
     stub_Array_json(&iStack_40, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_40, 0, iRam0100adc4 + 0x100ac06, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_40, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam0100adc8;
     iStack_34 = *piVar4;
     *piVar4 = iVar10 + 0xc;
@@ -22446,16 +22446,16 @@ void MiniCodeActionDealer::action_saveBlocks(uintptr_t p1, uintptr_t p2, uintptr
       stub_func_0x01871e10(&iStack_5c, uVar5);
       uVar1 = stub_Array_size(__b_p1);
       if ((uVar1 < 4) || (iVar2 = stub_func_0x00fe0188(__b_p1, 3), iVar2 == 0)) {
-        stub_Ogre_LogSetCurParam(iRam0100adcc + 0x100aca4, uRam0100add0, 2);
+        stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam0100add0, 2);
         stub_Array_json(&iStack_58, __b_p1);
-        stub_Ogre_LogMessage(iRam0100add4 + 0x100acbe, iStack_58);
+        stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_58);
         iVar10 = *(int *)(uintptr_t)(iVar10 + iRam0100adac);
         if ((iStack_58 + -0xc != iVar10) &&
            (iVar2 = stub_func_0x018858cc(iStack_58 + -4, 0xffffffff), iVar2 < 1)) {
           stub_func_0x01871148(iStack_58 + -0xc, &iStack_34);
         }
         stub_Array_json(&iStack_54, __b_p1);
-        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_54, 0, iRam0100add8 + 0x100ace4, 0x19));
+        piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_54, 0, ("[-1001, \"json parse err\","), 0x19));
         iVar2 = iRam0100addc;
         iStack_34 = *piVar4;
         *piVar4 = iVar10 + 0xc;
@@ -22482,16 +22482,16 @@ void MiniCodeActionDealer::action_saveBlocks(uintptr_t p1, uintptr_t p2, uintptr
         stub_func_0x01871e10(&iStack_50, uVar5);
         uVar1 = stub_Array_size(__b_p1);
         if ((uVar1 < 5) || (iVar2 = stub_func_0x00fe01b0(__b_p1, 4), iVar2 == 0)) {
-          stub_Ogre_LogSetCurParam(iRam0100b140 + 0x100ae28, uRam0100b144, 2);
+          stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam0100b144, 2);
           stub_Array_json(&iStack_4c, __b_p1);
-          stub_Ogre_LogMessage(iRam0100b148 + 0x100ae42, iStack_4c);
+          stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_4c);
           iVar10 = *(int *)(uintptr_t)(iVar10 + iRam0100b13c);
           if ((iStack_4c + -0xc != iVar10) &&
              (iVar2 = stub_func_0x018858cc(iStack_4c + -4, 0xffffffff), iVar2 < 1)) {
             stub_func_0x01871148(iStack_4c + -0xc, &iStack_34);
           }
           stub_Array_json(&iStack_48, __b_p1);
-          piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_48, 0, iRam0100b14c + 0x100ae68, 0x19));
+          piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_48, 0, ("[-1001, \"json parse err\","), 0x19));
           iVar2 = iRam0100b150;
           iStack_34 = *piVar4;
           *piVar4 = iVar10 + 0xc;
@@ -22562,9 +22562,9 @@ void MiniCodeActionDealer::action_saveBlocks(uintptr_t p1, uintptr_t p2, uintptr
       }
       return;
     }
-    stub_Ogre_LogSetCurParam(iRam0100ada0 + 0x100ab36, uRam0100ada4, 2);
+    stub_Ogre_LogSetCurParam(("F:/trunk/env2/client/miniModule/MiniCode/MiniCodeActionDealer.cpp"), uRam0100ada4, 2);
     stub_Array_json(&iStack_34, __b_p1);
-    stub_Ogre_LogMessage(iRam0100ada8 + 0x100ab4a, iStack_34);
+    stub_Ogre_LogMessage(("JSON_HAS_CHECK failed, %s"), iStack_34);
     iVar10 = *(int *)(uintptr_t)(iVar10 + iRam0100adac);
     if (iStack_34 + -0xc != iVar10) {
       iVar2 = stub_func_0x018858cc(iStack_34 + -4, 0xffffffff);
@@ -22573,7 +22573,7 @@ void MiniCodeActionDealer::action_saveBlocks(uintptr_t p1, uintptr_t p2, uintptr
       }
     }
     stub_Array_json(&iStack_40, __b_p1);
-    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_40, 0, iRam0100adb0 + 0x100ab76, 0x19));
+    piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)stub_func_0x018716c0(&iStack_40, 0, ("[-1001, \"json parse err\","), 0x19));
     iVar2 = iRam0100adb4;
     iStack_34 = *piVar4;
     *piVar4 = iVar10 + 0xc;

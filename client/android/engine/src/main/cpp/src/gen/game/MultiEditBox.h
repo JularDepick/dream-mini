@@ -100,7 +100,7 @@ public:
   unsigned char _pad_0068[10];
   unsigned char f0072_u8;  // certain
   unsigned char _pad_0073[5];
-  unsigned char f0078_u8;  // certain
+  unsigned char _pad_0078[1];
   // f0079_unknown: width unknown (guess)
   unsigned char _pad_0079[99];
   unsigned int f00dc_u32;  // certain
@@ -168,7 +168,7 @@ struct MultiEditBox_layout32
   unsigned char _pad_0068[10];
   unsigned char f0072_u8;
   unsigned char _pad_0073[5];
-  unsigned char f0078_u8;
+  unsigned char _pad_0078[1];
   unsigned char _pad_0079[99];
   unsigned int f00dc_u32;
   unsigned char _pad_00e0[132];

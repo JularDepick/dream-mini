@@ -42,7 +42,9 @@ public:
   void SetToLoopback();  // 0x010168f8
   void SetToLoopback(unsigned char);  // 0x010168c4
   void ToInteger(RakNet::SystemAddress const&);  // 0x01016510
-  int ToString(bool, char);  // 0x01016600
+  // 原库符号是 char const* ToString(bool, char) const (0x01016600 尾部 add r0,r4 返回静态缓冲),
+  // 8 组 0x1c 字节轮转缓冲; 旧骨架写成 int, 会把 %s 实参变成整数.
+  char *ToString(bool, char);  // 0x01016600
   void ToString(bool, char*, char);  // 0x010165f8
   void ToString_Old(bool, char*, char);  // 0x01016580
   undefined4 size();  // 0x0101650c

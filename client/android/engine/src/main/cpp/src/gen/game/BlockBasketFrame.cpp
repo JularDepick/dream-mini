@@ -326,7 +326,7 @@ LAB_00d943b6:
     piVar3 = piVar3 + 3;
   } while (piVar3 != piVar7);
 LAB_00d9435e:
-  if ((*(char *)((int)((uintptr_t)this) + 0xa9) == '\0') || ((*(uint32_t *)((char *)this + 0x8)) != iRam00d94430)) {
+  if ((*(char *)(((uintptr_t)this) + 0xa9) == '\0') || ((*(uint32_t *)((char *)this + 0x8)) != iRam00d94430)) {
     if ((int)uVar6 <= (int)uStack_3c) {
       if (uStack_3c == 0) goto LAB_00d94388;
       goto LAB_00d943c2;
@@ -463,5 +463,4 @@ LAB_00d94e92:
 static_assert(sizeof(BlockBasketFrame_layout32) == 264, "sizeof mismatch for BlockBasketFrame");
 static_assert(offsetof(BlockBasketFrame_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BlockBasketFrame_layout32, f0008_u32) == 8, "offset mismatch");
-static_assert(offsetof(BlockBasketFrame_layout32, f002a_u8) == 42, "offset mismatch");
 static_assert(offsetof(BlockBasketFrame_layout32, f00a9_u8) == 169, "offset mismatch");

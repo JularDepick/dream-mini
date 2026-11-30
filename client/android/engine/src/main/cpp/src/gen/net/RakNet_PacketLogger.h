@@ -54,7 +54,7 @@ public:
   // ---- non-virtual member functions ----
   undefined4 BaseIDTOString(unsigned char);  // 0x01015044
   void DestroyInstance(RakNet::PacketLogger*);  // 0x01014fd0
-  undefined4 GetInstance();  // 0x01015024
+  static RakNet::PacketLogger *GetInstance();  // 0x01015024
   void GetLocalTime(char*);  // 0x01015154
   int IDTOString(unsigned char);  // 0x0101507c
   void SetLogDirectMessages(bool);  // 0x0101540c

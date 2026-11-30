@@ -237,26 +237,26 @@ MultiEditBox::MultiEditBox()
   (*(uint32_t *)((char *)this + 0x17c)) = 10;
   (*(uint32_t *)((char *)this + 0x1d4)) = 700;
   (*(uint32_t *)((char *)this + 0x1d8)) = 400;
-  stub_stub_func_0x0187157c(((uintptr_t)this) + 0x59,iRam00f2da9c + 0xf2d926,0);
+  stub_stub_func_0x0187157c(((uintptr_t)this) + 0x164,iRam00f2da9c + 0xf2d926,0);
   (*(uint32_t *)((char *)this + 0x184)) = -1;
-  (*(uint32_t *)((char *)this + 0x63)) = 1;
+  (*(uint8_t *)((char *)this + 0x18c)) = 1;
   (*(uint32_t *)((char *)this + 0x188)) = 0;
-  (*(uint32_t *)((char *)this + 0x72)) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x1c9) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x1ca) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x1cb) = 0xff;
-  (*(uint32_t *)((char *)this + 0x5e)) = 0xff;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x179) = 0xff;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x17a) = 0xff;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x17b) = 0xff;
-  (*(uint32_t *)((char *)this + 0x5c)) = 0xff;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x171) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x172) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x173) = 0x80;
-  (*(uint32_t *)((char *)this + 0x5d)) = 0x46;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x175) = 0x45;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x176) = 0x3d;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x177) = 0xff;
+  (*(uint8_t *)((char *)this + 0x1c8)) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0x1c9) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0x1ca) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0x1cb) = 0xff;
+  (*(uint8_t *)((char *)this + 0x178)) = 0xff;
+  *(uint8_t *)(((uintptr_t)this) + 0x179) = 0xff;
+  *(uint8_t *)(((uintptr_t)this) + 0x17a) = 0xff;
+  *(uint8_t *)(((uintptr_t)this) + 0x17b) = 0xff;
+  (*(uint8_t *)((char *)this + 0x170)) = 0xff;
+  *(uint8_t *)(((uintptr_t)this) + 0x171) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0x172) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0x173) = 0x80;
+  (*(uint8_t *)((char *)this + 0x174)) = 0x46;
+  *(uint8_t *)(((uintptr_t)this) + 0x175) = 0x45;
+  *(uint8_t *)(((uintptr_t)this) + 0x176) = 0x3d;
+  *(uint8_t *)(((uintptr_t)this) + 0x177) = 0xff;
   piVar1 = (int *)**(int **)(iRam00f2daa0 + 0xf2d9b4);
   if ((piVar1 != 0) && (iVar2 = **(int **)(iRam00f2daa4 + 0xf2d9c0), iVar2 != 0)) {
     if ((uint)(*(uint32_t *)((char *)this + 0x17c)) <
@@ -271,12 +271,12 @@ MultiEditBox::MultiEditBox()
   (*(uint32_t *)((char *)this + 0x1dc)) = 5;
 LAB_00f2da10:
   (*(uint32_t *)((char *)this + 0xdc)) = 0x200000;
-  (*(uint32_t *)((char *)this + 0x67)) = 0;
+  (*(uint8_t *)((char *)this + 0x19c)) = 0;
   (*(uint32_t *)((char *)this + 0x194)) = 0;
-  (*(uint32_t *)((char *)this + 0x66)) = 0xff;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x199) = 0xff;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x19a) = 0xff;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x19b) = 0xff;
+  (*(uint8_t *)((char *)this + 0x198)) = 0xff;
+  *(uint8_t *)(((uintptr_t)this) + 0x199) = 0xff;
+  *(uint8_t *)(((uintptr_t)this) + 0x19a) = 0xff;
+  *(uint8_t *)(((uintptr_t)this) + 0x19b) = 0xff;
   return;
 }
 
@@ -1916,7 +1916,6 @@ static_assert(offsetof(MultiEditBox_layout32, f0063_u8) == 99, "offset mismatch"
 static_assert(offsetof(MultiEditBox_layout32, f0066_u8) == 102, "offset mismatch");
 static_assert(offsetof(MultiEditBox_layout32, f0067_u8) == 103, "offset mismatch");
 static_assert(offsetof(MultiEditBox_layout32, f0072_u8) == 114, "offset mismatch");
-static_assert(offsetof(MultiEditBox_layout32, f0078_u8) == 120, "offset mismatch");
 static_assert(offsetof(MultiEditBox_layout32, f00dc_u32) == 220, "offset mismatch");
 static_assert(offsetof(MultiEditBox_layout32, f0164_u32) == 356, "offset mismatch");
 static_assert(offsetof(MultiEditBox_layout32, f0168_u32) == 360, "offset mismatch");

@@ -144,24 +144,24 @@ ListViewFrame::ListViewFrame()
 
   stub_stub_SlidingFrame_SlidingFrame_2();
   (*(uint32_t *)((char *)this + 0x1e8)) = 0;
-  (*(uint32_t *)((char *)this + 0x1fc)) = (int)(((uintptr_t)this) + 0x7d);
-  (*(uint32_t *)((char *)this + 0x200)) = (int)(((uintptr_t)this) + 0x7d);
+  (*(uint32_t *)((char *)this + 0x1fc)) = (int)(((uintptr_t)this) + 0x1f4);
+  (*(uint32_t *)((char *)this + 0x200)) = (int)(((uintptr_t)this) + 0x1f4);
   (*(uint32_t *)((char *)this + 0x1f4)) = 0;
   (*(uint32_t *)((char *)this + 0x1f8)) = 0;
   (*(uint32_t *)((char *)this + 0x204)) = 0;
   (*(uint32_t *)((char *)this + 0x208)) = 0;
   (*(uint32_t *)((char *)this + 0x20c)) = 0;
   (*(uint32_t *)((char *)this + 0x210)) = 0;
-  (*(uint32_t *)((char *)this + 0x220)) = (int)(((uintptr_t)this) + 0x86);
-  (*(uint32_t *)((char *)this + 0x224)) = (int)(((uintptr_t)this) + 0x86);
+  (*(uint32_t *)((char *)this + 0x220)) = (int)(((uintptr_t)this) + 0x218);
+  (*(uint32_t *)((char *)this + 0x224)) = (int)(((uintptr_t)this) + 0x218);
   (*(uint32_t *)((char *)this + 0x218)) = 0;
   (*(uint32_t *)((char *)this + 0x21c)) = 0;
   (*(uint32_t *)((char *)this + 0x228)) = 0;
   (*(uint32_t *)((char *)this + 0x22c)) = 0;
   (*(uint32_t *)((char *)this + 0x230)) = 0;
   (*(uint32_t *)((char *)this + 0x234)) = 0;
-  (::new ((void *)(((uintptr_t)this) + 0x8e)) LayoutDim());
-  (::new ((void *)(((uintptr_t)this) + 0x91)) LayoutDim());
+  (::new ((void *)(((uintptr_t)this) + 0x238)) LayoutDim());
+  (::new ((void *)(((uintptr_t)this) + 0x244)) LayoutDim());
   (*(uint32_t *)((char *)this + 0x250)) = 0;
   (*(uint32_t *)((char *)this + 0x254)) = 0;
   (*(uint32_t *)((char *)this + 0x258)) = 0;
@@ -170,7 +170,7 @@ ListViewFrame::ListViewFrame()
   (*(uint32_t *)((char *)this + 0x264)) = 0;
   (*(uint32_t *)((char *)this + 0x268)) = 0;
   (*(uint32_t *)((char *)this + 0x26c)) = 0;
-  stub_stub_func_0x018722e4(((uintptr_t)this) + 0x9c,iRam00f2993c + 0xf29894,auStack_24);
+  stub_stub_func_0x018722e4(((uintptr_t)this) + 0x270,iRam00f2993c + 0xf29894,auStack_24);
   this->reset();
   return;
 }
@@ -180,24 +180,24 @@ ListViewFrame::ListViewFrame(ListViewFrame const& p1)
 {
   uintptr_t __b_p1 = (uintptr_t)&p1;
   stub_stub_SlidingFrame_SlidingFrame_2();
-  (*(uint32_t *)((char *)this + 0x1fc)) = (int)(((uintptr_t)this) + 0x7d);
-  (*(uint32_t *)((char *)this + 0x200)) = (int)(((uintptr_t)this) + 0x7d);
+  (*(uint32_t *)((char *)this + 0x1fc)) = (int)(((uintptr_t)this) + 0x1f4);
+  (*(uint32_t *)((char *)this + 0x200)) = (int)(((uintptr_t)this) + 0x1f4);
   (*(uint32_t *)((char *)this + 0x1f4)) = 0;
   (*(uint32_t *)((char *)this + 0x1f8)) = 0;
   (*(uint32_t *)((char *)this + 0x204)) = 0;
   (*(uint32_t *)((char *)this + 0x208)) = 0;
   (*(uint32_t *)((char *)this + 0x20c)) = 0;
   (*(uint32_t *)((char *)this + 0x210)) = 0;
-  (*(uint32_t *)((char *)this + 0x220)) = (int)(((uintptr_t)this) + 0x86);
-  (*(uint32_t *)((char *)this + 0x224)) = (int)(((uintptr_t)this) + 0x86);
+  (*(uint32_t *)((char *)this + 0x220)) = (int)(((uintptr_t)this) + 0x218);
+  (*(uint32_t *)((char *)this + 0x224)) = (int)(((uintptr_t)this) + 0x218);
   (*(uint32_t *)((char *)this + 0x218)) = 0;
   (*(uint32_t *)((char *)this + 0x21c)) = 0;
   (*(uint32_t *)((char *)this + 0x228)) = 0;
   (*(uint32_t *)((char *)this + 0x22c)) = 0;
   (*(uint32_t *)((char *)this + 0x230)) = 0;
   (*(uint32_t *)((char *)this + 0x234)) = 0;
-  (::new ((void *)(((uintptr_t)this) + 0x8e)) LayoutDim());
-  (::new ((void *)(((uintptr_t)this) + 0x91)) LayoutDim());
+  (::new ((void *)(((uintptr_t)this) + 0x238)) LayoutDim());
+  (::new ((void *)(((uintptr_t)this) + 0x244)) LayoutDim());
   (*(uint32_t *)((char *)this + 0x270)) = *(int *)(iRam00f29648 + 0xf295ce) + 0xc;
   return;
 }
@@ -214,14 +214,14 @@ ListViewFrame::~ListViewFrame()
      (iVar2 = stub_stub_func_0x018858cc((*(uint32_t *)((char *)this + 0x270)) + -4,0xffffffff), iVar2 < 1)) {
     stub_stub_func_0x01871148(iVar1,auStack_1c);
   }
-  (::new ((void *)(((uintptr_t)this) + 0x91)) LayoutDim());
-  (::new ((void *)(((uintptr_t)this) + 0x8e)) LayoutDim());
+  (::new ((void *)(((uintptr_t)this) + 0x244)) LayoutDim());
+  (::new ((void *)(((uintptr_t)this) + 0x238)) LayoutDim());
   if ((*(uint32_t *)((char *)this + 0x22c)) != 0) {
     ::operator delete((void *)0);
   }
   iVar1 = (*(uint32_t *)((char *)this + 0x21c));
   while (iVar1 != 0) {
-    stub_stub_func_0x00f29530(((uintptr_t)this) + 0x85,*(uint32_t *)(iVar1 + 0xc));
+    stub_stub_func_0x00f29530(((uintptr_t)this) + 0x214,*(uint32_t *)(iVar1 + 0xc));
     iVar2 = *(int *)(iVar1 + 8);
     ::operator delete((void *)iVar1);
     iVar1 = iVar2;
@@ -231,7 +231,7 @@ ListViewFrame::~ListViewFrame()
   }
   iVar1 = (*(uint32_t *)((char *)this + 0x1f8));
   while (iVar1 != 0) {
-    stub_stub_func_0x006bb0d0(((uintptr_t)this) + 0x7c,*(uint32_t *)(iVar1 + 0xc));
+    stub_stub_func_0x006bb0d0(((uintptr_t)this) + 0x1f0,*(uint32_t *)(iVar1 + 0xc));
     iVar2 = *(int *)(iVar1 + 8);
     ::operator delete((void *)iVar1);
     iVar1 = iVar2;

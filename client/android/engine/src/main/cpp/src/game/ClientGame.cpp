@@ -189,8 +189,8 @@ return;
 ClientGame::ClientGame() {
 fld_0x4_u32() = 0;
   fld_0x2_u32() = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 9) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 10) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 9) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 10) = 0;
   return;
 }
 

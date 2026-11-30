@@ -827,12 +827,11 @@ void RakNet::TCPInterface::GetConnectionList(RakNet::SystemAddress* p1, unsigned
 }
 
 // ---- GetInstance @ 0102d95c
-undefined4 RakNet::TCPInterface::GetInstance()
+RakNet::TCPInterface *RakNet::TCPInterface::GetInstance()
 {
-  uint32_t uVar1 = 0;
-  uVar1 = __unres(0x1a0);
-  __unres();
-  return uVar1;
+  // 0x0102d95c: movs r0,#0xd0; lsls r0,r0,#1 (=0x1a0 = sizeof) -> operator new -> TCPInterface()
+  // -> 返回该指针. 体里不读 this, 是静态工厂.
+  return new TCPInterface();
 }
 
 // ---- GetOutgoingDataBufferSize @ 0102ca10

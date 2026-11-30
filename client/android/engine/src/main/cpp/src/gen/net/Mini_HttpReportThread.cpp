@@ -79,22 +79,6 @@ undefined4 Mini::HttpReportThread::_run()
   return uVar4;
 }
 
-void Mini::HttpReportThread::_onThreadStart()
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
-
-void Mini::HttpReportThread::_onThreadEnd()
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
-
-int Mini::HttpReportThread::getClassName()
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-  return (int)0;
-}
-
 // ---- init @ 00f90b4c
 void Mini::HttpReportThread::init(char const* p1, Mini::HttpReportMgr* p2)
 {

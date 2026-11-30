@@ -30,7 +30,9 @@ public:
   void Clone();  // 0x01023f50
   undefined4 ContainsNonprintableExceptSpaces();  // 0x01022c04
   int Deserialize(RakNet::BitStream*);  // 0x010238f4
-  int Deserialize(char*, RakNet::BitStream*);  // 0x01022e10
+  // 0x01022e10 是静态成员: 体里只把 r0 当目标字符缓冲、r1 当 BitStream, 从不读 this;
+  // BitStream::Read(char*)/(unsigned char*) 在镜像里也是 (r0=缓冲, r1=缓冲所属 BitStream) 直呼.
+  static int Deserialize(char*, RakNet::BitStream*);  // 0x01022e10
   void DeserializeCompressed(RakNet::BitStream*, bool);  // 0x01022e84
   void DeserializeCompressed(char*, RakNet::BitStream*, bool);  // 0x01022ec0
   void Erase(unsigned int, unsigned int);  // 0x0102412c

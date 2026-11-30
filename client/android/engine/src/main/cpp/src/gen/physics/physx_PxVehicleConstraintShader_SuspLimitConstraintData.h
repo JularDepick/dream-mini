@@ -7,17 +7,17 @@
 #include "gen/prelude.h"
 #include "gen/types.h"
 
-namespace physx {
-namespace PxVehicleConstraintShader {
+#include "gen/physics/physx_PxVehicleConstraintShader.h"
 
-class SuspLimitConstraintData
+namespace physx {
+
+class PxVehicleConstraintShader::SuspLimitConstraintData
 {
 public:
   SuspLimitConstraintData();
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };
-}
 
 }
 

@@ -55,7 +55,13 @@ public:
   static unsigned int Iden;
   static unsigned int Zero;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  // 原库矩阵 = 16 个 float 从偏移 0 起连续排布, 证据三条:
+  //   拷贝构造 0x00e56408 / 0x00e5644c 逐元素写 param_1[0]..param_1[0xf];
+  //   operator= 0x00e56490 是 memcpy(0x40), 长度正好 64 字节;
+  //   operator+= 0x00e564a0 按 [0]..[0xf] 逐元素 fadd.
+  // 该类无 `_ZTV`(非多态, 无 vptr), 偏移 0 处即矩阵第 0 元素本身,
+  // 不是 vptr/pad 槽, 故不声明 `_pad_0000[4]`.
+  float f0000_f32;  // certain (行主序元素 0, 偏移 0)
   float f0004_f32;  // certain
   float f0008_f32;  // certain
   float f000c_f32;  // certain
@@ -79,7 +85,7 @@ public:
 #pragma pack(push, 1)
 struct Ogre_Matrix4_layout32
 {
-  unsigned char _pad_0000[4];
+  float f0000_f32;
   float f0004_f32;
   float f0008_f32;
   float f000c_f32;

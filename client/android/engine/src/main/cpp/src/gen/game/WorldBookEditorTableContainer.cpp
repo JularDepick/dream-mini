@@ -80,7 +80,7 @@ WorldBookEditorTableContainer::WorldBookEditorTableContainer()
   int iVar3;
 
   (*(uint32_t *)((char *)this + 0x4)) = 32000;
-  (*(uint32_t *)((char *)this + 0x2)) = 0;
+  (*(uint8_t *)((char *)this + 0x8)) = 0;
   (*(uint32_t *)((char *)this + 0xc)) = 0;
   (*(uint32_t *)((char *)this + 0x10)) = 0;
   (*(uint32_t *)((char *)this + 0x14)) = 0;
@@ -89,8 +89,8 @@ WorldBookEditorTableContainer::WorldBookEditorTableContainer()
   (*(uint32_t *)((char *)this + 0x28)) = 0;
   (*(uint32_t *)((char *)this + 0x2c)) = 0;
   (*(uint32_t *)((char *)this + 0x30)) = 0;
-  (*(uint32_t *)((char *)this + 0x10)) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x41) = 0;
+  (*(uint8_t *)((char *)this + 0x40)) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0x41) = 0;
   (*(uint32_t *)((char *)this + 0x1c)) = -1;
   iVar1 = *(int *)(iRam00dd00e0 + 0xdd0062);
   (*(uint32_t *)((char *)this + 0x44)) = 0;
@@ -100,7 +100,7 @@ WorldBookEditorTableContainer::WorldBookEditorTableContainer()
   (*(uint32_t *)((char *)this + 0x50)) = 0;
   (*(uint32_t *)((char *)this + 0x54)) = 0;
   (*(uint32_t *)((char *)this + 0x58)) = 0;
-  stub_stub_func_0x006fac94(((uintptr_t)this) + 0x14,0x1a);
+  stub_stub_func_0x006fac94(((uintptr_t)this) + 0x50,0x1a);
   iVar1 = (*(uint32_t *)((char *)this + 0x50));
   iVar3 = 0;
   uVar2 = 0;
@@ -125,7 +125,7 @@ WorldBookEditorTableContainer::WorldBookEditorTableContainer(WCoord const& p1)
 
   (*(uint32_t *)((char *)this + 0x4)) = 32000;
   iVar1 = iRam00dd01a4;
-  (*(uint32_t *)((char *)this + 0x2)) = 0;
+  (*(uint8_t *)((char *)this + 0x8)) = 0;
   (*(uint32_t *)((char *)this + 0xc)) = 0;
   iVar1 = *(int *)(iVar1 + 0xdd00f8);
   (*(uint32_t *)((char *)this + 0x10)) = 0;
@@ -136,7 +136,7 @@ WorldBookEditorTableContainer::WorldBookEditorTableContainer(WCoord const& p1)
   (*(uint32_t *)((char *)this + 0x2c)) = stub___fldd((uintptr_t)__b_p1, (1) * 4);
   (*(uint32_t *)((char *)this + 0x30)) = stub___fldd((uintptr_t)__b_p1, (2) * 4);
   (*(uint32_t *)((char *)this + 0x10)) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x41) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0x41) = 0;
   (*(uint32_t *)((char *)this + 0x1c)) = -1;
   iVar1 = iRam00dd01a8;
   (*(uint32_t *)((char *)this + 0x44)) = 0;
@@ -147,7 +147,7 @@ WorldBookEditorTableContainer::WorldBookEditorTableContainer(WCoord const& p1)
   (*(uint32_t *)((char *)this + 0x50)) = 0;
   (*(uint32_t *)((char *)this + 0x54)) = 0;
   (*(uint32_t *)((char *)this + 0x58)) = 0;
-  stub_stub_func_0x006fac94(((uintptr_t)this) + 0x14,0x1a);
+  stub_stub_func_0x006fac94(((uintptr_t)this) + 0x50,0x1a);
   iVar1 = (*(uint32_t *)((char *)this + 0x50));
   iVar3 = 0;
   uVar2 = 0;

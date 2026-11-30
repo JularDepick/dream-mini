@@ -14,11 +14,11 @@ physx::Sq::SceneQueryManager::~SceneQueryManager()
 {
 }
 
-void physx::Sq::SceneQueryManager::addCompoundShape(physx::Gu::BVHStructure const&, unsigned int, physx::PxTransform const&, unsigned int*, physx::Scb::Shape const**, _cg_ns_physx_Scb_Actor&)
+void physx::Sq::SceneQueryManager::addCompoundShape(physx::Gu::BVHStructure const&, unsigned int, physx::PxTransform const&, unsigned int*, physx::Scb::Shape const**, _cg_ns_physx_Scb_Actor const&)
 {
 }
 
-uint physx::Sq::SceneQueryManager::addPrunerShape(physx::Scb::Shape const&, _cg_ns_physx_Scb_Actor&, bool, unsigned int, physx::PxBounds3 const*, bool)
+uint physx::Sq::SceneQueryManager::addPrunerShape(physx::Scb::Shape const&, _cg_ns_physx_Scb_Actor const&, bool, unsigned int, physx::PxBounds3 const*, bool)
 {
   return (uint)0;
 }

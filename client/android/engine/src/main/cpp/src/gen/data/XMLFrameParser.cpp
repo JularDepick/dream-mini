@@ -6,6 +6,7 @@
 #include "gen/game/Frame.h"
 #include "gen/game/LayoutFrame.h"
 #include "gen/data/XMLLayoutFrameParser.h"
+#include "gen/th_abi.h"
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -135,26 +136,26 @@ undefined4 XMLFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, boo
 
   uStack_34 = __b_v2;
   reinterpret_cast<XMLLayoutFrameParser *>(this)->LoadUIObjectParam(0, (*(Ogre::XMLNode *)(void *)ui01_zero), 0);
-  (*(uint32_t *)((char *)this + 0x8)) = __b_p1;
+  (*thAt<0x8, uint32_t>(this)) = __b_p1;
   iVar6 = iRam00f4b764 + 0xf4b4f0;
   iVar7 = iRam00f4b768 + 0xf4b4f6;
   iVar2 = stub_stub_XMLNode_attribToString(&uStack_34, iVar6);
   if (iVar2 != 0) {
-    uVar5 = (*(uint32_t *)((char *)this + 0x8));
+    uVar5 = (*thAt<0x8, uint32_t>(this));
     uVar3 = stub_stub_XMLNode_attribToInt(&uStack_34, iVar6);
     reinterpret_cast<Frame *>(uVar5)->SetClientID(uVar3);
   }
   iVar6 = iRam00f4b76c + 0xf4b518;
   iVar2 = stub_stub_XMLNode_attribToString(&uStack_34, iVar6);
   if (iVar2 != 0) {
-    iVar2 = (*(int32_t *)((char *)this + 0x8));
+    iVar2 = (*thAt<0x8, int32_t>(this));
     uVar1 = stub_stub_XMLNode_attribToBool(&uStack_34, iVar6);
     *(uint8_t *)(iVar2 + 0xb0) = uVar1;
   }
   iVar6 = iRam00f4b770 + 0xf4b53a;
   iVar2 = stub_stub_XMLNode_attribToString(&uStack_34, iVar6);
   if (iVar2 == 0) {
-    reinterpret_cast<LayoutFrame *>((*(uint32_t *)((char *)this + 0x8)))->SetFrameStrata((*(FRAMESTRATA_T *)(void *)ui01_zero));
+    reinterpret_cast<LayoutFrame *>((*thAt<0x8, uint32_t>(this)))->SetFrameStrata((*(FRAMESTRATA_T *)(void *)ui01_zero));
   }
   else {
     uVar3 = stub_stub_XMLNode_attribToString(&uStack_34, iVar6);
@@ -163,10 +164,10 @@ undefined4 XMLFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, boo
   iVar6 = iRam00f4b774 + 0xf4b55c;
   iVar2 = stub_stub_XMLNode_attribToString(&uStack_34, iVar6);
   if (iVar2 != 0) {
-    iVar2 = (*(int32_t *)((char *)this + 0x8));
+    iVar2 = (*thAt<0x8, int32_t>(this));
     uVar3 = stub_stub_XMLNode_attribToInt(&uStack_34, iVar6);
     *(uint32_t *)(iVar2 + 0xe4) = uVar3;
-    iVar6 = *(int *)((*(int32_t *)((char *)this + 0x8)) + 0xe4);
+    iVar6 = *(int *)((*thAt<0x8, int32_t>(this)) + 0xe4);
     iVar4 = **(int **)(iVar7 + iRam00f4b778);
     iVar2 = *(int *)(iVar4 + 0x1c);
     if (iVar2 < iVar6) {
@@ -177,21 +178,21 @@ undefined4 XMLFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, boo
   iVar6 = iRam00f4b77c + 0xf4b592;
   iVar2 = stub_stub_XMLNode_attribToString(&uStack_34, iVar6);
   if (iVar2 != 0) {
-    iVar2 = (*(int32_t *)((char *)this + 0x8));
+    iVar2 = (*thAt<0x8, int32_t>(this));
     uVar1 = stub_stub_XMLNode_attribToBool(&uStack_34, iVar6);
     *(uint8_t *)(iVar2 + 0xb6) = uVar1;
   }
   iVar6 = iRam00f4b780 + 0xf4b5b4;
   iVar2 = stub_stub_XMLNode_attribToString(&uStack_34, iVar6);
   if (iVar2 != 0) {
-    uVar5 = (*(uint32_t *)((char *)this + 0x8));
+    uVar5 = (*thAt<0x8, uint32_t>(this));
     uVar3 = stub_stub_XMLNode_attribToBool(&uStack_34, iVar6);
     reinterpret_cast<Frame *>(uVar5)->SetClipState(uVar3);
   }
   iVar6 = iRam00f4b784 + 0xf4b5d8;
   iVar2 = stub_stub_XMLNode_attribToString(&uStack_34, iVar6);
   if (iVar2 != 0) {
-    uVar5 = (*(uint32_t *)((char *)this + 0x8));
+    uVar5 = (*thAt<0x8, uint32_t>(this));
     uVar3 = stub_stub_XMLNode_attribToBool(&uStack_34, iVar6);
     reinterpret_cast<Frame *>(uVar5)->SetClipByParentState(uVar3);
   }
@@ -200,7 +201,7 @@ undefined4 XMLFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, boo
   if (iVar2 != 0) {
     uVar3 = stub_stub_XMLNode_attribToString(&uStack_34, iVar6);
     stub_stub_func_0x018722e4(aiStack_2c,uVar3,auStack_30);
-    reinterpret_cast<Frame *>((*(uint32_t *)((char *)this + 0x8)))->setModalFrame((char const *)(uintptr_t)(aiStack_2c[0]));
+    reinterpret_cast<Frame *>((*thAt<0x8, uint32_t>(this)))->setModalFrame((char const *)(uintptr_t)(aiStack_2c[0]));
     iVar2 = *(int *)(iVar7 + iRam00f4b78c);
     if ((aiStack_2c[0] + -0xc != iVar2) &&
        (iVar2 = stub_stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff,iVar2,aiStack_2c[0],iVar2), iVar2 < 1)
@@ -211,7 +212,7 @@ undefined4 XMLFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, boo
   iVar6 = iRam00f4b790 + 0xf4b63e;
   iVar2 = stub_stub_XMLNode_attribToString(&uStack_34, iVar6);
   if (iVar2 != 0) {
-    iVar2 = (*(int32_t *)((char *)this + 0x8));
+    iVar2 = (*thAt<0x8, int32_t>(this));
     uVar1 = stub_stub_XMLNode_attribToBool(&uStack_34, iVar6);
     *(uint8_t *)(iVar2 + 0x91) = uVar1;
   }
@@ -223,7 +224,7 @@ undefined4 XMLFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, boo
       uVar3 = stub_stub_XMLNode_getName(aiStack_2c);
       iVar7 = stub_stub_func_0x00642508(uVar3,iVar2);
       if ((iVar7 == 0) &&
-         (iVar7 = this->BackDropParser((Frame *)(uintptr_t)((*(uint32_t *)((char *)this + 0x8))), (*(Ogre::XMLNode *)(uintptr_t)(aiStack_2c[0]))), iVar7 == 0)) {
+         (iVar7 = this->BackDropParser((Frame *)(uintptr_t)((*thAt<0x8, uint32_t>(this))), (*(Ogre::XMLNode *)(uintptr_t)(aiStack_2c[0]))), iVar7 == 0)) {
         return 0;
       }
       uVar3 = stub_stub_XMLNode_getName(aiStack_2c);
@@ -233,25 +234,25 @@ undefined4 XMLFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, boo
         if (iVar7 == 0) {
           return 0;
         }
-        *(uint8_t *)((*(int32_t *)((char *)this + 0x8)) + 7) = 1;
+        *(uint8_t *)((*thAt<0x8, int32_t>(this)) + 7) = 1;
       }
       uVar3 = stub_stub_XMLNode_getName(aiStack_2c);
       iVar7 = stub_stub_func_0x00642508(uVar3,iRam00f4b79c + 0xf4b6c0);
       if (iVar7 == 0) {
-        iVar7 = this->FrameParserRecursive((Frame *)(uintptr_t)((*(uint32_t *)((char *)this + 0x8))), (*(Ogre::XMLNode *)(uintptr_t)(aiStack_2c[0])));
+        iVar7 = this->FrameParserRecursive((Frame *)(uintptr_t)((*thAt<0x8, uint32_t>(this))), (*(Ogre::XMLNode *)(uintptr_t)(aiStack_2c[0])));
         if (iVar7 == 0) {
           return 0;
         }
-        *(uint8_t *)((*(int32_t *)((char *)this + 0x8)) + 8) = 1;
+        *(uint8_t *)((*thAt<0x8, int32_t>(this)) + 8) = 1;
       }
       uVar3 = stub_stub_XMLNode_getName(aiStack_2c);
       iVar7 = stub_stub_func_0x00642508(uVar3,iRam00f4b7a0 + 0xf4b6e6);
       if (iVar7 == 0) {
-        iVar7 = this->LoadFrameScript((Frame *)(uintptr_t)((*(uint32_t *)((char *)this + 0x8))), (*(Ogre::XMLNode *)(uintptr_t)(aiStack_2c[0])));
+        iVar7 = this->LoadFrameScript((Frame *)(uintptr_t)((*thAt<0x8, uint32_t>(this))), (*(Ogre::XMLNode *)(uintptr_t)(aiStack_2c[0])));
         if (iVar7 == 0) {
           return 0;
         }
-        *(uint8_t *)((*(int32_t *)((char *)this + 0x8)) + 0xe) = 1;
+        *(uint8_t *)((*thAt<0x8, int32_t>(this)) + 0xe) = 1;
       }
       aiStack_2c[0] = stub_stub_XMLNode_iterateChild_2(&uStack_34, aiStack_2c[0]);
     } while (aiStack_2c[0] != 0);
@@ -458,6 +459,8 @@ undefined4 XMLFrameParser::LoadFrameScript(Frame* p1, Ogre::XMLNode v2)
   return (undefined4)(1);
 }
 
+// thAt 补偿后的最大逻辑偏移 (含 4 字节字段宽度) 必须落在 32 位镜像 (加补偿量) 之内
+static_assert(thOffset<0x8>() + 4 <= sizeof(XMLFrameParser_layout32) + thSlotBias, "thAt 逻辑偏移越出 32 位镜像");
 static_assert(sizeof(XMLFrameParser_layout32) == 12, "sizeof mismatch for XMLFrameParser");
 static_assert(offsetof(XMLFrameParser_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(XMLFrameParser_layout32, f0008_u32) == 8, "offset mismatch");

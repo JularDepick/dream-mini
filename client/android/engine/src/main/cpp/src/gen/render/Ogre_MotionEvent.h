@@ -9,13 +9,15 @@
 
 namespace Ogre {
 
+class Entity;
+
 class MotionEvent
 {
 public:
   MotionEvent();
   // ---- non-virtual member functions ----
   void Reset();  // 0x00ecc564
-  void TriggerMe(_cg_ns_Ogre_Entity*);  // 0x00ecc460
+  void TriggerMe(Ogre::Entity*);  // 0x00ecc460
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[4];
   unsigned int f0004_u32;  // high

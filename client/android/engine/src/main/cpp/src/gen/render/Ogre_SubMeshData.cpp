@@ -36,10 +36,10 @@ SubMeshData::SubMeshData()
 {
   // 原库只写这些槽: 引用计数=1, 标志字节=1, 名称空, +0x10 清零,
   // +0x1c 清零, 材质空, 向量空; +0x14/+0x18 (类型/图元数) 不初始化, 照抄.
-  f0004_u32 = 1;
+  mRefCount = 1;
   mFlag0c = 1;
   mName = Ogre::FixedString();
-  f0010_u32 = 0;
+  mCollectionArg = 0;
   mUnk1c = 0;
   mpMaterial = 0;
   mpVertexData = new Ogre::VertexData();
@@ -51,10 +51,10 @@ SubMeshData::SubMeshData()
 SubMeshData::SubMeshData(Ogre::VertexData* vdata, Ogre::IndexData* idata,
                          Ogre::PrimitiveType primType, Ogre::Material* material)
 {
-  f0004_u32 = 1;
+  mRefCount = 1;
   mFlag0c = 1;
   mName = Ogre::FixedString();
-  f0010_u32 = 0;
+  mCollectionArg = 0;
   mPrimitiveType = primType;
   mUnk1c = 0;
   mpIndexData = idata;

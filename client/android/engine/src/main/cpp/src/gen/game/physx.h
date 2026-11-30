@@ -14,8 +14,8 @@ int NpArticulationGetRootFromScb(physx::Scb::Articulation&);  // 0x012c4f24
 void NpArticulationJointGetBodiesFromScb(physx::Scb::ArticulationJoint&, physx::Scb::Body*&, physx::Scb::Body*&);  // 0x012c7fbc
 void NpConstraintGetRigidObjectsFromScb(physx::Scb::Constraint const&, physx::Scb::RigidObject*&, physx::Scb::RigidObject*&);  // 0x012d3a94
 void NpDestroy(physx::Scb::Base&);  // 0x012d5bd8
-void NpRigidDynamicGetShapes(physx::Scb::Body&, void* const*&, bool*);  // 0x012e82e8
-void NpRigidStaticGetShapes(physx::Scb::RigidStatic&, void* const*&);  // 0x012ec5d0
+unsigned int NpRigidDynamicGetShapes(physx::Scb::Body&, void* const*&, bool*);  // 0x012e82e8 返回形状个数 (原库 r0)
+unsigned int NpRigidStaticGetShapes(physx::Scb::RigidStatic&, void* const*&);  // 0x012ec5d0 返回形状个数 (原库 r0)
 void NpSetArticulationOnJoint(physx::PxArticulationJointBase&, physx::PxArticulationImpl&);  // 0x012c4f48
 void NpShapeDecRefCount(physx::Scb::Shape&);  // 0x011dbaac
 undefined4 NpShapeGetScPtrOffset();  // 0x011dba9c

@@ -94,7 +94,7 @@ EffectText3D::EffectText3D()
   uint32_t uStack_30;
   uint32_t uStack_2c;
 
-  (*(uint32_t *)((char *)this + 0x1)) = 0;
+  (*(uint8_t *)((char *)this + 0x4)) = 0;
   (*(uint32_t *)((char *)this + 0x8)) = 0;
   puVar6 = *(uint32_t **)(iRam009a6108 + 0x9a5fe8);
   uStack_34 = *puVar6;
@@ -157,7 +157,7 @@ EffectText3D::EffectText3D(World* p1, char const* p2, WCoord const& p3, int n4, 
   uint32_t uStack_30;
   uint32_t uStack_2c;
 
-  (*(uint32_t *)((char *)this + 0x1)) = 0;
+  (*(uint8_t *)((char *)this + 0x4)) = 0;
   (*(uint32_t *)((char *)this + 0x8)) = 0;
   puVar6 = *(uint32_t **)(iRam009a6108 + 0x9a5fe8);
   uStack_34 = *puVar6;

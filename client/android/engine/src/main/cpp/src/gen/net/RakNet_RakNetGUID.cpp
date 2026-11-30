@@ -91,9 +91,8 @@ char const* RakNet::RakNetGUID::ToString() const
 // ---- ToUint32 @ 01016b80
 uint RakNet::RakNetGUID::ToUint32(RakNet::RakNetGUID const& p1)
 {
-  (void)p1;
-  // 反编译只读本对象 guid 的两个 32 位字并异或; 形参未参与运算.
-  return (uint)((uint32_t)guid ^ (uint32_t)(guid >> 32));
+  // 0x01016b80: ldr r3,[r0] / ldr r0,[r0,#4] / eors r0,r3 —— 只读形参指向的 8 字节 guid.
+  return (uint)((uint32_t)p1.guid ^ (uint32_t)(p1.guid >> 32));
 }
 
 static_assert(sizeof(RakNet::RakNet_RakNetGUID_layout32) == 16, "sizeof mismatch for RakNet::RakNetGUID");

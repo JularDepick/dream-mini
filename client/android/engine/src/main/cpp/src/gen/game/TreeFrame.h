@@ -44,12 +44,12 @@ public:
   unsigned int f0038_u32;  // high
   // f003c_unknown: width unknown (guess)
   unsigned char _pad_003c[37];
-  unsigned char f0061_u8;  // certain
+  unsigned char _pad_0061[1];
   unsigned char _pad_0062[1];
-  unsigned char f0063_u8;  // certain
+  unsigned char _pad_0063[1];
   // f0064_unknown: width unknown (guess)
   unsigned char _pad_0064[8];
-  unsigned char f006c_u8;  // certain
+  unsigned char _pad_006c[1];
   unsigned char _pad_006d[111];
   unsigned int f00dc_u32;  // high
   unsigned char _pad_00e0[132];
@@ -93,11 +93,11 @@ struct TreeFrame_layout32
   unsigned char _pad_0034[4];
   unsigned int f0038_u32;
   unsigned char _pad_003c[37];
-  unsigned char f0061_u8;
+  unsigned char _pad_0061[1];
   unsigned char _pad_0062[1];
-  unsigned char f0063_u8;
+  unsigned char _pad_0063[1];
   unsigned char _pad_0064[8];
-  unsigned char f006c_u8;
+  unsigned char _pad_006c[1];
   unsigned char _pad_006d[111];
   unsigned int f00dc_u32;
   unsigned char _pad_00e0[132];

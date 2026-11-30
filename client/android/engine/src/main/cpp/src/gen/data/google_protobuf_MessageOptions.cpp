@@ -40,12 +40,16 @@ void google::protobuf::MessageOptions::CheckTypeAndMergeFrom(google::protobuf::M
 {
 }
 
-void google::protobuf::MessageOptions::MergePartialFromCodedStream(google::protobuf::io::CodedInputStream*)
+bool google::protobuf::MessageOptions::MergePartialFromCodedStream(google::protobuf::io::CodedInputStream*)
 {
+  // 原库体未转写, 空档占位返回 false (该位是解析成败标志).
+  return false;
 }
 
-void google::protobuf::MessageOptions::ByteSize()
+int google::protobuf::MessageOptions::ByteSize() const
 {
+  // 原库体未转写, 空档占位返回 0.
+  return 0;
 }
 
 void google::protobuf::MessageOptions::SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*)
@@ -82,14 +86,14 @@ void google::protobuf::MessageOptions::SetCachedSize(int)
 {
 }
 
-undefined4 google::protobuf::MessageOptions::GetReflection()
+google::protobuf::Reflection const *google::protobuf::MessageOptions::GetReflection() const
 {
-  return (undefined4)0;
+  return GetMetadata().reflection;
 }
 
-undefined4 * google::protobuf::MessageOptions::GetMetadata()
+google::protobuf::Metadata google::protobuf::MessageOptions::GetMetadata() const
 {
-  return 0;
+  return google::protobuf::Metadata();
 }
 
 void google::protobuf::MessageOptions::CopyFrom(google::protobuf::MessageOptions const&)

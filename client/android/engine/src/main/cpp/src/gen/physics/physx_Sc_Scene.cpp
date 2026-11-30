@@ -159,8 +159,9 @@ void physx::Sc::Scene::constraintProjection(physx::PxBaseTask*)
 {
 }
 
-void physx::Sc::Scene::createAggregate(void*, bool)
+uint physx::Sc::Scene::createAggregate(void*, bool)
 {
+  return (uint)0;
 }
 
 uint physx::Sc::Scene::createClient()
@@ -615,7 +616,7 @@ void physx::Sc::Scene::removeArticulationSimControl(physx::Sc::ArticulationCore&
 {
 }
 
-void physx::Sc::Scene::removeBody(physx::Sc::BodyCore&, _cg_tmpl_physx_shdfnd_InlineArray_physx_Sc_ShapeCore_const_64u_physx_shdfnd_ReflectionAllocator_physx_Sc_ShapeCore_const, bool)
+void physx::Sc::Scene::removeBody(physx::Sc::BodyCore&, physx::shdfnd::ShapeCorePtrInlineArray64&, bool)
 {
 }
 
@@ -648,7 +649,7 @@ void physx::Sc::Scene::removeShapes(physx::Sc::RigidSim&, _cg_tmpl_physx_shdfnd_
 {
 }
 
-void physx::Sc::Scene::removeStatic(physx::Sc::StaticCore&, _cg_tmpl_physx_shdfnd_InlineArray_physx_Sc_ShapeCore_const_64u_physx_shdfnd_ReflectionAllocator_physx_Sc_ShapeCore_const, bool)
+void physx::Sc::Scene::removeStatic(physx::Sc::StaticCore&, physx::shdfnd::ShapeCorePtrInlineArray64&, bool)
 {
 }
 

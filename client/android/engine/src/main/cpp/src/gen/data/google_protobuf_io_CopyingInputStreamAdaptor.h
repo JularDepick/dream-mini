@@ -19,9 +19,9 @@ public:
   CopyingInputStreamAdaptor(google::protobuf::io::CopyingInputStream*, int);
   // ---- virtual functions, in vtable slot order ----
   virtual ~CopyingInputStreamAdaptor();  // vt[0..1]
-  virtual void Next(void const**, int*);  // vt[2]
+  virtual bool Next(void const**, int*);  // vt[2]
   virtual void BackUp(int);  // vt[3]
-  virtual void Skip(int);  // vt[4] aligned-to-base:google::protobuf::io::ZeroCopyInputStream
+  virtual bool Skip(int);  // vt[4] aligned-to-base:google::protobuf::io::ZeroCopyInputStream
   virtual void ByteCount();  // vt[5] aligned-to-base:google::protobuf::io::ZeroCopyInputStream
   // ---- non-virtual member functions ----
   void AllocateBufferIfNeeded();  // 0x0166e038

@@ -22,7 +22,9 @@ public:
   bool FromString(char const*);  // 0x01016b60
   char const* ToString() const;  // 0x01016b08  8 组轮转静态缓冲, 每组 0x40 字节
   void ToString(char*) const;  // 0x01016a98
-  uint ToUint32(RakNet::RakNetGUID const&);  // 0x01016b80
+  // 0x01016b80 本体只读 r0 (整个函数 8 字节: ldr/ldr/eors/bx), 从不取 this,
+  // 全部调用点也只传一个 guid 指针 —— 原库是 static 成员, 骨架头漏写 static 会多传一个 this.
+  static uint ToUint32(RakNet::RakNetGUID const&);
   bool operator==(RakNet::RakNetGUID const&) const;  // 0x01016a2d
   bool operator!=(RakNet::RakNetGUID const&) const;  // 0x01016a44
   bool operator<(RakNet::RakNetGUID const&) const;  // 0x01016a78

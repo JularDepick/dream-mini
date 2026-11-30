@@ -4,6 +4,7 @@
 #include "gen/types.h"
 #include "gen/game/Frame.h"
 #include "gen/game/TreeInfo.h"
+#include "gen/th_abi.h"
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -94,42 +95,42 @@ TreeFrame::TreeFrame()
   uint32_t auStack_1c [2];
 
   ((void)0);
-  (*(uint32_t *)((char *)this + 0x164)) = 0;
-  (*(uint32_t *)((char *)this + 0x168)) = 0;
-  (*(uint32_t *)((char *)this + 0x16c)) = 0;
-  (*(uint32_t *)((char *)this + 0x170)) = 0;
-  (*(uint32_t *)((char *)this + 0x174)) = 0;
-  (*(uint32_t *)((char *)this + 0x178)) = 0;
-  (*(uint32_t *)((char *)this + 0x17c)) = 0;
-  (*(uint32_t *)((char *)this + 0x180)) = 0;
-  (*(uint32_t *)((char *)this + 0x61)) = 1;
-  (*(uint32_t *)((char *)this + 0x188)) = 0;
-  (*(uint32_t *)((char *)this + 0x63)) = 1;
-  (*(uint32_t *)((char *)this + 0x190)) = 0;
-  (*(uint32_t *)((char *)this + 0x194)) = 0;
-  (*(uint32_t *)((char *)this + 0x198)) = 0;
-  (*(uint32_t *)((char *)this + 0x19c)) = 0;
-  (*(uint32_t *)((char *)this + 0x1a0)) = 0;
-  (*(uint32_t *)((char *)this + 0x1a4)) = 0x3f800000;
-  (*(uint32_t *)((char *)this + 0x1a8)) = iRam00f4a23c;
-  (*(uint32_t *)((char *)this + 0x1ac)) = iRam00f4a240;
-  (*(uint32_t *)((char *)this + 0x6c)) = 0;
-  (*(uint32_t *)((char *)this + 0x1b4)) = 0;
-  (*(uint32_t *)((char *)this + 0x1b8)) = 0;
+  (*thAt<0x164, uint32_t>(this)) = 0;
+  (*thAt<0x168, uint32_t>(this)) = 0;
+  (*thAt<0x16c, uint32_t>(this)) = 0;
+  (*thAt<0x170, uint32_t>(this)) = 0;
+  (*thAt<0x174, uint32_t>(this)) = 0;
+  (*thAt<0x178, uint32_t>(this)) = 0;
+  (*thAt<0x17c, uint32_t>(this)) = 0;
+  (*thAt<0x180, uint32_t>(this)) = 0;
+  (*thAt<0x184, uint8_t>(this)) = 1;
+  (*thAt<0x188, uint32_t>(this)) = 0;
+  (*thAt<0x18c, uint8_t>(this)) = 1;
+  (*thAt<0x190, uint32_t>(this)) = 0;
+  (*thAt<0x194, uint32_t>(this)) = 0;
+  (*thAt<0x198, uint32_t>(this)) = 0;
+  (*thAt<0x19c, uint32_t>(this)) = 0;
+  (*thAt<0x1a0, uint32_t>(this)) = 0;
+  (*thAt<0x1a4, uint32_t>(this)) = 0x3f800000;
+  (*thAt<0x1a8, uint32_t>(this)) = iRam00f4a23c;
+  (*thAt<0x1ac, uint32_t>(this)) = iRam00f4a240;
+  (*thAt<0x1b0, uint8_t>(this)) = 0;
+  (*thAt<0x1b4, uint32_t>(this)) = 0;
+  (*thAt<0x1b8, uint32_t>(this)) = 0;
   auStack_1c[0] = 0xffc83c64;
-  stub_stub_func_0x00f4a080(((uintptr_t)this) + 100,auStack_1c);
+  stub_stub_func_0x00f4a080((uintptr_t)thAt<0x190>(this),auStack_1c);
   auStack_1c[0] = 0xff3cc864;
-  puVar1 = (uint32_t *)(*(uint32_t *)((char *)this + 0x194));
-  if ((uint32_t *)(*(uint32_t *)((char *)this + 0x198)) == puVar1) {
-    stub_stub_func_0x00f4a080(((uintptr_t)this) + 100,auStack_1c);
+  puVar1 = (uint32_t *)(*thAt<0x194, uint32_t>(this));
+  if ((uint32_t *)(*thAt<0x198, uint32_t>(this)) == puVar1) {
+    stub_stub_func_0x00f4a080((uintptr_t)thAt<0x190>(this),auStack_1c);
   }
   else {
     iVar2 = 0;
     if (puVar1 != 0) {
       *puVar1 = 0xff3cc864;
-      iVar2 = (*(uint32_t *)((char *)this + 0x194));
+      iVar2 = (*thAt<0x194, uint32_t>(this));
     }
-    (*(uint32_t *)((char *)this + 0x194)) = iVar2 + 4;
+    (*thAt<0x194, uint32_t>(this)) = iVar2 + 4;
   }
   return;
 }
@@ -141,18 +142,18 @@ TreeFrame::~TreeFrame()
   int iVar2;
   int iVar3;
 
-  if ((*(uint32_t *)((char *)this + 0x190)) != 0) {
+  if ((*thAt<0x190, uint32_t>(this)) != 0) {
     ::operator delete((void *)0);
   }
-  iVar3 = (*(uint32_t *)((char *)this + 0x168));
-  iVar1 = (*(uint32_t *)((char *)this + 0x164));
-  if ((*(uint32_t *)((char *)this + 0x164)) != iVar3) {
+  iVar3 = (*thAt<0x168, uint32_t>(this));
+  iVar1 = (*thAt<0x164, uint32_t>(this));
+  if ((*thAt<0x164, uint32_t>(this)) != iVar3) {
     do {
       iVar2 = iVar1 + 0x28;
       (::new ((void *)(iVar1)) TreeInfo());
       iVar1 = iVar2;
     } while (iVar3 != iVar2);
-    iVar3 = (*(uint32_t *)((char *)this + 0x164));
+    iVar3 = (*thAt<0x164, uint32_t>(this));
   }
   if (iVar3 != 0) {
     ::operator delete((void *)iVar3);
@@ -166,7 +167,7 @@ int * TreeFrame::CreateClone()
 {
   uint32_t uVar1;
 
-  uVar1 = (uintptr_t)::operator new(0x1c0);
+  uVar1 = (uintptr_t)::operator new(thSize(0x1c0));
   ((void)0);
   this->CopyMembers((TreeFrame *)(uintptr_t)(uVar1));
   return (int *)(uintptr_t)(uVar1);
@@ -183,12 +184,12 @@ void TreeFrame::Draw()
 {
   stub_stub_Frame_Draw();
   this->Normalize();
-  if ((*(int32_t *)((char *)this + 0xdc)) << 0x1c < 0) {
+  if ((*thAt<0xdc, int32_t>(this)) << 0x1c < 0) {
     ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f4a888 + 0xf4a876) + 0xa4)))
-              ((int *)**(uint32_t **)(iRam00f4a888 + 0xf4a876),((uintptr_t)this) + 0x3c);
+              ((int *)**(uint32_t **)(iRam00f4a888 + 0xf4a876),(uintptr_t)thAt<0x3c>(this));
   }
   this->DrawTree();
-  if ((*(int32_t *)((char *)this + 0xdc)) << 0x1c < 0) {
+  if ((*thAt<0xdc, int32_t>(this)) << 0x1c < 0) {
     ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f4a884 + 0xf4a862) + 0xac)))();
   }
   return;
@@ -236,8 +237,8 @@ undefined4 TreeFrame::AddNode(_cg_tmpl_std_basic_string_char_std_char_traits_cha
 // ---- ClearNodes @ 00f49dc0
 void TreeFrame::ClearNodes()
 {
-  reinterpret_cast<TreeInfo *>(((uintptr_t)this) + 0x164)->Clear();
-  (*(uint32_t *)((char *)this + 0x18c)) = 0;
+  reinterpret_cast<TreeInfo *>((uintptr_t)thAt<0x164>(this))->Clear();
+  (*thAt<0x18c, uint32_t>(this)) = 0;
   return;
 }
 
@@ -303,7 +304,7 @@ LAB_00f49bb6:
     }
     if (piVar7 == 0) {
       if (uVar2 != 0) goto LAB_00f49bb6;
-      piVar7 = (int *)(((uintptr_t)this) + 0x164);
+      piVar7 = (int *)((uintptr_t)thAt<0x164>(this));
     }
     else {
       uVar1 = (piVar7[1] - *piVar7 >> 3) * -0x33333333;
@@ -353,7 +354,7 @@ LAB_00f49d70:
   if (-1 < iVar3) {
     if (piVar7 == 0) {
       if (iVar3 == 0) {
-        reinterpret_cast<TreeInfo *>(((uintptr_t)this) + 0x164)->Clear();
+        reinterpret_cast<TreeInfo *>((uintptr_t)thAt<0x164>(this))->Clear();
         goto LAB_00f49c08;
       }
     }
@@ -434,7 +435,7 @@ LAB_00f49ba4:
         iVar3 = 0;
       }
       else {
-        (*(uint32_t *)((char *)this + 0x18c)) = 0;
+        (*thAt<0x18c, uint32_t>(this)) = 0;
       }
       return (int)(iVar3);
     }
@@ -510,7 +511,7 @@ int * TreeFrame::GetInfoByKey(_cg_tmpl_std_basic_string_char_std_char_traits_cha
       if (-1 < (int)uVar5) {
         if (piVar8 == 0) {
           if (uVar5 == 0) {
-            piVar8 = (int *)(((uintptr_t)this) + 0x164);
+            piVar8 = (int *)((uintptr_t)thAt<0x164>(this));
           }
         }
         else {
@@ -570,9 +571,9 @@ undefined4 TreeFrame::IsNeedShow(_cg_tmpl_std_basic_string_char_std_char_traits_
 // ---- Normalize @ 00f49dd8
 void TreeFrame::Normalize()
 {
-  if (((*(int8_t *)((char *)this + 0x18c)) == '\0') && ((*(int32_t *)((char *)this + 0x188)) != 0)) {
-    reinterpret_cast<TreeInfo *>(((uintptr_t)this) + 0x164)->Normalize((*(uint32_t *)((char *)this + 0x1a8)), (*(uint32_t *)((char *)this + 0x1ac)), 0, 0, 0);
-    (*(uint32_t *)((char *)this + 0x18c)) = 1;
+  if (((*thAt<0x18c, int8_t>(this)) == '\0') && ((*thAt<0x188, int32_t>(this)) != 0)) {
+    reinterpret_cast<TreeInfo *>((uintptr_t)thAt<0x164>(this))->Normalize((*thAt<0x1a8, uint32_t>(this)), (*thAt<0x1ac, uint32_t>(this)), 0, 0, 0);
+    (*thAt<0x18c, uint32_t>(this)) = 1;
   }
   return;
 }
@@ -611,20 +612,19 @@ void TreeFrame::SetOffsetTree(int n1, int n2)
   uint32_t uVar1;
 
   uVar1 = stub___fb((float)(int32_t)ui01_w32(n1));
-  (*(uint32_t *)((char *)this + 0x19c)) = uVar1;
+  (*thAt<0x19c, uint32_t>(this)) = uVar1;
   uVar1 = stub___fb((float)(int32_t)ui01_w32(n2));
-  (*(uint32_t *)((char *)this + 0x1a0)) = uVar1;
+  (*thAt<0x1a0, uint32_t>(this)) = uVar1;
   return;
 }
 
+// thAt 补偿后的最大逻辑偏移 (含 4 字节字段宽度) 必须落在 32 位镜像 (加补偿量) 之内
+static_assert(thOffset<0x1b8>() + 4 <= sizeof(TreeFrame_layout32) + thSlotBias, "thAt 逻辑偏移越出 32 位镜像");
 static_assert(sizeof(TreeFrame_layout32) == 444, "sizeof mismatch for TreeFrame");
 static_assert(offsetof(TreeFrame_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(TreeFrame_layout32, f002c_u32) == 44, "offset mismatch");
 static_assert(offsetof(TreeFrame_layout32, f0030_u32) == 48, "offset mismatch");
 static_assert(offsetof(TreeFrame_layout32, f0038_u32) == 56, "offset mismatch");
-static_assert(offsetof(TreeFrame_layout32, f0061_u8) == 97, "offset mismatch");
-static_assert(offsetof(TreeFrame_layout32, f0063_u8) == 99, "offset mismatch");
-static_assert(offsetof(TreeFrame_layout32, f006c_u8) == 108, "offset mismatch");
 static_assert(offsetof(TreeFrame_layout32, f00dc_u32) == 220, "offset mismatch");
 static_assert(offsetof(TreeFrame_layout32, f0164_u32) == 356, "offset mismatch");
 static_assert(offsetof(TreeFrame_layout32, f0168_u32) == 360, "offset mismatch");

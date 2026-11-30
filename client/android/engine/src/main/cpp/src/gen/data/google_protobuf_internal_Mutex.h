@@ -6,11 +6,14 @@
 #define CODEGEN_GOOGLE_PROTOBUF_INTERNAL_MUTEX_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include <pthread.h>
 
 namespace google {
 namespace protobuf {
 namespace internal {
 
+// 布局 (32 位): 0x00 mu_ (pthread_mutex_t*), sizeof == 4.
+// 依据: Mutex 构造 22 字节 (new(4) + pthread_mutex_init), 析构 20 字节.
 class Mutex
 {
 public:
@@ -20,9 +23,17 @@ public:
   void AssertHeld();  // 0x01640358
   void Lock();  // 0x016402b4
   void Unlock();  // 0x016400c4
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
+
+  pthread_mutex_t *mu_;  // 0x00 互斥体指针
 };
+
+// 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
+#pragma pack(push, 1)
+struct google_protobuf_internal_Mutex_layout32
+{
+  unsigned int f0000_mu;
+};
+#pragma pack(pop)
 }
 
 }

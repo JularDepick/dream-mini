@@ -297,7 +297,10 @@ undefined4 HttpDownloadThread::_run()
 // ---- getClassName @ 0084a4b0
 int HttpDownloadThread::getClassName()
 {
-  return __unres() + 0x84a4b6;
+  // 0x0084a4b0: ldr r0,=<字面量池>; add r0,pc -> 返回 0x19ae148 处的 "\"HttpDownloadThread\"".
+  // 原库返回 char const*, 但这条虚函数在 Ogre::OSThread (src/gen/render, 不在本批范围) 声明成
+  // int 且 override 链固定, 32 位镜像里指针与 int 同为 4 字节, 这里按声明类型强转, 机器行为一致.
+  return (int)(intptr_t)"HttpDownloadThread";
 }
 
 // ---- addTask @ 0084a6bc

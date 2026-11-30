@@ -12,30 +12,32 @@ namespace google {
 namespace protobuf {
 namespace internal {
 
+// 布局 (32 位): 0x00 vptr / 0x04 function_ / 0x08 self_deleting_ / sizeof 12.
+// 原库没有独立构造符号 (构造函数在各 NewCallback 实例里内联), 这里同样内联.
 class FunctionClosure0 : public google::protobuf::Closure
 {
 public:
-  FunctionClosure0();
+  FunctionClosure0(void (*function)(), bool self_deleting)
+      : function_(function),
+        self_deleting_(*reinterpret_cast<unsigned char const *>(&self_deleting))
+  {
+  }
   // ---- virtual functions, in vtable slot order ----
   virtual ~FunctionClosure0();  // vt[0..1]
   virtual void Run();  // vt[2]
-  // ---- fields (offset / type / confidence), from struct-extract ----
-  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
-  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
 
-  unsigned int f0004_u32;  // high
-  unsigned int f0008_u32;  // guess
+  void (*function_)();  // 0x04 回调函数指针
+  // 0x08 自我删除标志: 原库按字节存取 (Run 里先取字节再判非 0), 故不用 bool 存储
+  unsigned char self_deleting_;
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
-// pack(1) so that the compiler does not insert padding of its own: the
-// recovered offsets are the ground truth, not the host ABI.
 #pragma pack(push, 1)
 struct google_protobuf_internal_FunctionClosure0_layout32
 {
-  unsigned char _pad_0000[4];
-  unsigned int f0004_u32;
-  unsigned int f0008_u32;
+  unsigned int f0000_vptr;
+  unsigned int f0004_function;
+  unsigned char f0008_self_deleting;
 };
 #pragma pack(pop)
 }

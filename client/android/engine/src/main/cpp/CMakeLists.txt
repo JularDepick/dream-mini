@@ -210,6 +210,11 @@ target_compile_options(AppPlayJNI PRIVATE
     -O2
     -fPIC
     -fno-strict-aliasing
+    # 原库是软浮点(每次乘/加/减各自舍入), 而 clang 默认 -ffp-contract=on 会把
+    # "a*b±c" 融合成 fmsub/fmadd 只舍入一次, 结果与原库差若干 ULP.
+    # 实测: RandomGenerator 的 "1.0f - y*y" 融合与不融合在 seed 0x00400000 上
+    # 差 14 ULP, 直接改变 getDirection 的角度. 故全局关闭融合.
+    -ffp-contract=off
     -fvisibility=hidden)
 
 # 导出面脚本在模块根目录(engine/exports.map), 相对本文件所在的 cpp 目录要上三级.

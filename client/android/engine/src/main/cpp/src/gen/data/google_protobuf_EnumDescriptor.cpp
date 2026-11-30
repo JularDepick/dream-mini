@@ -24,8 +24,12 @@ void google::protobuf::EnumDescriptor::FindValueByName(_cg_tmpl_std_basic_string
 {
 }
 
-void google::protobuf::EnumDescriptor::FindValueByNumber(int)
+// 原库体: 遍历 values_ 取 number_ == number 的第一个 (修饰名 _ZNK6google8protobuf14EnumDescriptor
+// 17FindValueByNumberEi, 回传 EnumValueDescriptor const*). 本类的 values_/value_count_ 字段
+// 尚未具名 (struct-extract 骨架), 体留空档返回 0.
+google::protobuf::EnumValueDescriptor const *google::protobuf::EnumDescriptor::FindValueByNumber(int) const
 {
+  return 0;
 }
 
 undefined8 google::protobuf::EnumDescriptor::GetLocationPath(_cg_tmpl_std_vector_int_std_allocator_int)

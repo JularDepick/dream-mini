@@ -251,29 +251,29 @@ LayoutFrame::LayoutFrame()
   int iStack_30;
   int iStack_2c;
 
-  (*(uint32_t *)((char *)this + 0x1)) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 5) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 6) = 0;
+  (*(uint8_t *)((char *)this + 0x4)) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 5) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 6) = 0;
   (*(uint32_t *)((char *)this + 0x10)) = 0;
   (*(uint32_t *)((char *)this + 0x14)) = 0;
   (*(uint32_t *)((char *)this + 0x18)) = 1;
-  *(uint8_t *)((int)((uintptr_t)this) + 7) = 0;
-  (*(uint32_t *)((char *)this + 0x2)) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 9) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 10) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0xb) = 0;
-  (*(uint32_t *)((char *)this + 0x3)) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0xd) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0xe) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0xf) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 7) = 0;
+  (*(uint8_t *)((char *)this + 0x8)) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 9) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 10) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0xb) = 0;
+  (*(uint8_t *)((char *)this + 0xc)) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0xd) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0xe) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0xf) = 0;
   uStack_3c = stub_stub_FixedString_insert(iRam00f22588 + 0xf223b2, 0xffffffff);
-  stub_stub_FixedString_operator_assign(((uintptr_t)this) + 4,&uStack_3c);
+  stub_stub_FixedString_operator_assign(((uintptr_t)this) + 0x10,&uStack_3c);
   stub_stub_FixedString_release(uStack_3c);
-  *(uint8_t *)((int)((uintptr_t)this) + 0x29) = 1;
+  *(uint8_t *)(((uintptr_t)this) + 0x29) = 1;
   (*(uint32_t *)((char *)this + 0x50)) = 0;
-  (::new ((void *)(((uintptr_t)this) + 0x16)) LayoutDim());
-  (::new ((void *)(((uintptr_t)this) + 0x19)) LayoutAnchor());
-  (::new ((void *)(((uintptr_t)this) + 0x1e)) LayoutAnchor());
+  (::new ((void *)(((uintptr_t)this) + 0x58)) LayoutDim());
+  (::new ((void *)(((uintptr_t)this) + 0x64)) LayoutAnchor());
+  (::new ((void *)(((uintptr_t)this) + 0x78)) LayoutAnchor());
   (*(uint32_t *)((char *)this + 0x94)) = 0;
   (*(uint32_t *)((char *)this + 0x98)) = 0;
   (*(uint32_t *)((char *)this + 0x9c)) = 0;
@@ -281,9 +281,9 @@ LayoutFrame::LayoutFrame()
   iVar1 = iRam00f22590;
   (*(uint32_t *)((char *)this + 0x20)) = 0;
   (*(uint32_t *)((char *)this + 0x24)) = 0;
-  stub_stub_operator_FixedString_assign(((uintptr_t)this) + 5,iVar1 + 0xf22424);
-  (*(uint32_t *)((char *)this + 0xa)) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x2a) = 0;
+  stub_stub_operator_FixedString_assign(((uintptr_t)this) + 0x14,iVar1 + 0xf22424);
+  (*(uint8_t *)((char *)this + 0x28)) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0x2a) = 0;
   (*(uint32_t *)((char *)this + 0x2c)) = 0;
   (*(uint32_t *)((char *)this + 0x30)) = 0;
   (*(uint32_t *)((char *)this + 0x34)) = 0;
@@ -294,35 +294,35 @@ LayoutFrame::LayoutFrame()
   (*(uint32_t *)((char *)this + 0x48)) = 0;
   (*(uint32_t *)((char *)this + 0x4c)) = 0;
   (::new ((void *)(&uStack_3c)) LayoutAnchor());
-  (*(uint32_t *)((char *)this + 0x1e)) = (uint16_t)uStack_3c;
-  *(uint16_t *)((int)((uintptr_t)this) + 0x7a) = ((uint16_t)((uint64_t)uStack_3c >> 16));
-  stub_stub_FixedString_operator_assign(((uintptr_t)this) + 0x1f,auStack_38);
-  (*(uint32_t *)((char *)this + 0x20)) = uStack_34;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x81) = uStack_33;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x82) = uStack_32;
+  (*(uint16_t *)((char *)this + 0x78)) = (uint16_t)uStack_3c;
+  *(uint16_t *)(((uintptr_t)this) + 0x7a) = ((uint16_t)((uint64_t)uStack_3c >> 16));
+  stub_stub_FixedString_operator_assign(((uintptr_t)this) + 0x7c,auStack_38);
+  (*(uint8_t *)((char *)this + 0x80)) = uStack_34;
+  *(uint8_t *)(((uintptr_t)this) + 0x81) = uStack_33;
+  *(uint8_t *)(((uintptr_t)this) + 0x82) = uStack_32;
   (*(uint32_t *)((char *)this + 0x84)) = iStack_30;
   (*(uint32_t *)((char *)this + 0x88)) = iStack_2c;
-  (*(int16_t *)((char *)this + 0x19)) = (short)(*(uint32_t *)((char *)this + 0x78));
-  *(uint16_t *)((int)((uintptr_t)this) + 0x66) = *(uint16_t *)((int)((uintptr_t)this) + 0x7a);
-  stub_stub_FixedString_operator_assign(((uintptr_t)this) + 0x1a,((uintptr_t)this) + 0x1f);
-  (*(int8_t *)((char *)this + 0x1b)) = (char)(*(uint32_t *)((char *)this + 0x80));
-  *(uint8_t *)((int)((uintptr_t)this) + 0x6d) = *(uint8_t *)((int)((uintptr_t)this) + 0x81);
-  *(uint8_t *)((int)((uintptr_t)this) + 0x6e) = *(uint8_t *)((int)((uintptr_t)this) + 0x82);
+  (*(int16_t *)((char *)this + 0x64)) = (short)(*(uint32_t *)((char *)this + 0x78));
+  *(uint16_t *)(((uintptr_t)this) + 0x66) = *(uint16_t *)(((uintptr_t)this) + 0x7a);
+  stub_stub_FixedString_operator_assign(((uintptr_t)this) + 0x68,((uintptr_t)this) + 0x7c);
+  (*(int8_t *)((char *)this + 0x6c)) = (char)(*(uint32_t *)((char *)this + 0x80));
+  *(uint8_t *)(((uintptr_t)this) + 0x6d) = *(uint8_t *)(((uintptr_t)this) + 0x81);
+  *(uint8_t *)(((uintptr_t)this) + 0x6e) = *(uint8_t *)(((uintptr_t)this) + 0x82);
   (*(uint32_t *)((char *)this + 0x70)) = (*(uint32_t *)((char *)this + 0x84));
   (*(uint32_t *)((char *)this + 0x74)) = (*(uint32_t *)((char *)this + 0x88));
   (::new ((void *)(&uStack_3c)) LayoutAnchor());
   (*(uint32_t *)((char *)this + 0x8c)) = 0;
   (::new ((void *)(&uStack_48)) LayoutDim());
-  (*(uint32_t *)((char *)this + 0x16)) = uStack_48;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x59) = uStack_47;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x5a) = uStack_46;
+  (*(uint8_t *)((char *)this + 0x58)) = uStack_48;
+  *(uint8_t *)(((uintptr_t)this) + 0x59) = uStack_47;
+  *(uint8_t *)(((uintptr_t)this) + 0x5a) = uStack_46;
   (*(uint32_t *)((char *)this + 0x5c)) = iStack_44;
   (*(uint32_t *)((char *)this + 0x60)) = iStack_40;
   (::new ((void *)(&uStack_48)) LayoutDim());
   (*(uint32_t *)((char *)this + 0x54)) = 0x3f800000;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x2b) = 1;
-  (*(uint32_t *)((char *)this + 0x24)) = 0;
-  *(uint8_t *)((int)((uintptr_t)this) + 0x91) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0x2b) = 1;
+  (*(uint8_t *)((char *)this + 0x90)) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0x91) = 0;
   return;
 }
 
@@ -825,7 +825,7 @@ undefined1 LayoutFrame::isAutoTextLangScale()
 // ---- Show @ 00f220a4
 void LayoutFrame::Show()
 {
-  *(uint8_t *)((int)((uintptr_t)this) + 0x29) = 1;
+  *(uint8_t *)(((uintptr_t)this) + 0x29) = 1;
   if ((*(uint32_t *)((char *)this + 0x1c)) == 6) {
     reinterpret_cast<Frame *>(this)->AddLevelRecursive(1);
   }
@@ -836,7 +836,7 @@ void LayoutFrame::Show()
 // ---- Hide @ 00f21fec
 void LayoutFrame::Hide()
 {
-  *(uint8_t *)((int)((uintptr_t)this) + 0x29) = 0;
+  *(uint8_t *)(((uintptr_t)this) + 0x29) = 0;
   ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 0x2c)))();
   return;
 }
@@ -1473,7 +1473,7 @@ void LayoutFrame::SetAnchorOffset(float f1, float f2)
   uVar1 = ((int32_t)stub___asf(__v_f1));
   uVar2 = ((int32_t)stub___asf(__v_f2));
   reinterpret_cast<LayoutDim *>(auStack_24)->SetAbsDim(uVar1, uVar2);
-  reinterpret_cast<LayoutAnchor *>(((uintptr_t)this) + 0x19)->SetPoint((*(FRAMEPOINT_T *)(uintptr_t)((int)(short)(*(uint32_t *)((char *)this + 0x64)))), (*(FRAMEPOINT_T *)(uintptr_t)((int)*(short *)((int)((uintptr_t)this) + 0x66))), (*(LayoutDim *)(uintptr_t)(auStack_24)));
+  reinterpret_cast<LayoutAnchor *>(((uintptr_t)this) + 0x64)->SetPoint((*(FRAMEPOINT_T *)(uintptr_t)((int)(short)(*(uint32_t *)((char *)this + 0x64)))), (*(FRAMEPOINT_T *)(uintptr_t)((int)*(short *)(((uintptr_t)this) + 0x66))), (*(LayoutDim *)(uintptr_t)(auStack_24)));
   ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 0x4c)))(this);
   (::new ((void *)(auStack_24)) LayoutDim());
   return;
@@ -1533,9 +1533,9 @@ void LayoutFrame::SetHeightEx(float f1)
 void LayoutFrame::SetLayOutSize(LayoutDim v1)
 {
   uintptr_t __b_v1 = (uintptr_t)&v1;
-  (*(uint32_t *)((char *)this + 0x16)) = stub___fldd((uintptr_t)__b_v1, 0);
-  *(uint8_t *)((int)((uintptr_t)this) + 0x59) = stub___fldd((uintptr_t)__b_v1, (1) * 4);
-  *(uint8_t *)((int)((uintptr_t)this) + 0x5a) = stub___fldd((uintptr_t)__b_v1, (2) * 4);
+  (*(uint8_t *)((char *)this + 0x58)) = stub___fldd((uintptr_t)__b_v1, 0);
+  *(uint8_t *)(((uintptr_t)this) + 0x59) = stub___fldd((uintptr_t)__b_v1, (1) * 4);
+  *(uint8_t *)(((uintptr_t)this) + 0x5a) = stub___fldd((uintptr_t)__b_v1, (2) * 4);
   (*(uint32_t *)((char *)this + 0x5c)) = *(int *)(__b_v1 + 4);
   (*(uint32_t *)((char *)this + 0x60)) = *(int *)(__b_v1 + 8);
   ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 0x4c)))();
@@ -1559,7 +1559,7 @@ void LayoutFrame::SetPoint(FRAMEPOINT_T v1, char const* p2, FRAMEPOINT_T v3, int
   iVar1 = stub_stub_func_0x00642454((*(uint32_t *)((char *)this + 0x68)),__b_p2);
   if (iVar1 != 0) {
     puVar3 = *(uint32_t **)(iRam00f23b64 + 0xf23b16);
-    iVar1 = stub_stub_FrameManager_FindLayoutFrame_3(*puVar3, ((uintptr_t)this) + 0x1a);
+    iVar1 = stub_stub_FrameManager_FindLayoutFrame_3(*puVar3, ((uintptr_t)this) + 0x68);
     if (iVar1 != 0) {
       this->removeRelFrames((LayoutFrame *)(uintptr_t)(iVar1));
     }
@@ -1567,11 +1567,11 @@ void LayoutFrame::SetPoint(FRAMEPOINT_T v1, char const* p2, FRAMEPOINT_T v3, int
     if ((iVar1 != 0) && (iVar2 = this->FindRelFrame((LayoutFrame *)(uintptr_t)(iVar1)), iVar2 == 0)) {
       this->AddRelFrame((LayoutFrame *)(uintptr_t)(iVar1));
     }
-    stub_stub_operator_FixedString_assign(((uintptr_t)this) + 0x1a,__b_p2);
+    stub_stub_operator_FixedString_assign(((uintptr_t)this) + 0x68,__b_p2);
   }
   (::new ((void *)(auStack_2c)) LayoutDim());
   reinterpret_cast<LayoutDim *>(auStack_2c)->SetAbsDim(n4, n5);
-  reinterpret_cast<LayoutAnchor *>(((uintptr_t)this) + 0x19)->SetPoint((*(FRAMEPOINT_T *)(uintptr_t)(__b_v1)), (*(FRAMEPOINT_T *)(uintptr_t)(__b_v3)), (*(LayoutDim *)(uintptr_t)(auStack_2c)));
+  reinterpret_cast<LayoutAnchor *>(((uintptr_t)this) + 0x64)->SetPoint((*(FRAMEPOINT_T *)(uintptr_t)(__b_v1)), (*(FRAMEPOINT_T *)(uintptr_t)(__b_v3)), (*(LayoutDim *)(uintptr_t)(auStack_2c)));
   ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 0x4c)))(this);
   (::new ((void *)(auStack_2c)) LayoutDim());
   return;

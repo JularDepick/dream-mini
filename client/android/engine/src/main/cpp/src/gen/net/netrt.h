@@ -38,6 +38,20 @@ static inline void __setflag(void *base, size_t off, bool v)
 // 目标库里 RakNet 的 24 位整数类型, 还原代码里有它的强转.
 typedef uint32_t uint24_t;
 
+// 原库 net 模块的变参日志包装 (0x00862bdc, _Z8LogLocalPKcz), 全 net 共用一个.
+// 体: vsprintf 到 0x20000 字节栈缓冲 -> time()/localtime() ->
+//     Ogre::LogSetCurParam(<本文件>, 0x37, 2) ->
+//     Ogre::LogMessage("[%04d-%02d-%02d %02d:%02d:%02d]:%s", 年月日时分秒, 缓冲).
+// 定义在 netrt_log.cpp; 调用点按原库格式串直接写 LogLocal(...).
+void LogLocal(char const *format, ...);
+
+// RakNet 的内存钩子 (原库 RakMemoryOverride: 三个全局函数指针, 实参都是 size/ptr + 文件 + 行号).
+// 镜像里的读取点: 0x01bba714 (AssertCopyData) / 0x01bba718 (ReadAlignedBytesSafeAlloc 的释放) /
+// 0x01bba71c (AddBitsAndReallocate). 默认实现走 libc, 与 RakNet 的 DefaultMalloc/DefaultRealloc 同义.
+extern void *(*rakMalloc_Ex)(size_t size, char const *file, unsigned int line);
+extern void *(*rakRealloc_Ex)(void *p, size_t size, char const *file, unsigned int line);
+extern void (*rakFree_Ex)(void *p, char const *file, unsigned int line);
+
 // 原型外调用的占位: 原镜像里这些调用落在别的模块/虚表槽, 重建侧没有对应符号,
 // 统一返回 0 保留控制流骨架, 保证链接 0 undefined.
 template <class... A>

@@ -14,8 +14,9 @@ google::protobuf::io::CopyingOutputStreamAdaptor::~CopyingOutputStreamAdaptor()
 {
 }
 
-void google::protobuf::io::CopyingOutputStreamAdaptor::Next(void**, int*)
+bool google::protobuf::io::CopyingOutputStreamAdaptor::Next(void**, int*)
 {
+  return false;
 }
 
 void google::protobuf::io::CopyingOutputStreamAdaptor::BackUp(int)
