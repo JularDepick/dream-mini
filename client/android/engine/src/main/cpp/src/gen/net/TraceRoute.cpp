@@ -6,8 +6,8 @@
 // ---- TraceRoute @ 00b03268
 TraceRoute::TraceRoute()
 {
-  __unres();
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);
+  // 0x00b03268: bl Ogre::OSThread::OSThread() 由基类默认构造隐式完成 (C++ 语义一致);
+  // vptr 由编译器隐式写; 体内只剩 [0x1c]/[0x20]/[0x24]/[0x28 字节]/[0x2c] 清零.
   __nf<uint32_t>(this, 0x1c) = 0;
   __nf<uint32_t>(this, 0x20) = 0;
   __nf<uint32_t>(this, 0x24) = 0;

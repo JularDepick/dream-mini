@@ -2,6 +2,7 @@
 // class: RoomClient
 #include "gen/net/RoomClient.h"
 #include "gen/net/netrt.h"
+#include "gen/net/RakNet_SystemAddress.h"
 
 // ---- RoomClient @ 00851778
 RoomClient::RoomClient()
@@ -525,9 +526,10 @@ void RoomClient::createRoom(int n1, tagRoomInfo const& p2, int n3, _cg_tmpl_std_
 // ---- deleteRoom @ 008543d0
 void RoomClient::deleteRoom(int n1)
 {
+  // 0x008543d0: 先 [0x10]=0; 再判 [0xc] 字节为 0 时 bl reqCloseRoom(原样 r1 = n1).
   __nf<uint32_t>(this, 0x10) = 0;
-  if (__nf<int8_t>(this, 0xc) == '\0') {
-  __unres(((uintptr_t)this));
+  if (__nf<uint8_t>(this, 0x0c) == 0) {
+    this->reqCloseRoom(n1);
   }
   return;
 }
@@ -7601,9 +7603,10 @@ undefined4 RoomClient::searchUins(int* p1, int n2)
 }
 
 // ---- setRoomSvrAddr @ 00850b18
-void RoomClient::setRoomSvrAddr(RakNet::SystemAddress& p1)
+void RoomClient::setRoomSvrAddr(RakNet::SystemAddress &p1)
 {
-  __unres(((uintptr_t)((uintptr_t)this) + 0x588));
+  // 0x00850b18: r0 = this + 0x588 (0xb1<<3); bl SystemAddress::operator=(p1).
+  __nf<RakNet::SystemAddress>(this, 0x588) = p1;
   return;
 }
 

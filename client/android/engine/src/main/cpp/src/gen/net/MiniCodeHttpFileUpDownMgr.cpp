@@ -2,6 +2,7 @@
 // class: MiniCodeHttpFileUpDownMgr
 #include "gen/net/MiniCodeHttpFileUpDownMgr.h"
 #include "gen/net/netrt.h"
+#include "gen/render/Ogre_OSEvent.h"
 
 // ---- MiniCodeHttpFileUpDownMgr @ 0100f854
 MiniCodeHttpFileUpDownMgr::MiniCodeHttpFileUpDownMgr()
@@ -725,8 +726,9 @@ void MiniCodeHttpFileUpDownMgr::setDownloadSpeed(int n1)
 // ---- start_next @ 0100f34c
 void MiniCodeHttpFileUpDownMgr::start_next()
 {
-  if (__nf<int32_t>(this, 0x14) == 0) {
-  __unres(((uintptr_t)((uintptr_t)this) + 8));
+  // 0x0100f34c: 与 HttpFileUpDownMgr::start_next 同形 ([0x14] 为 0 才 trigger, 对象在 this+8).
+  if (__nf<uint32_t>(this, 0x14) == 0) {
+    reinterpret_cast<Ogre::OSEvent *>(reinterpret_cast<char *>(this) + 8)->trigger();
   }
   return;
 }

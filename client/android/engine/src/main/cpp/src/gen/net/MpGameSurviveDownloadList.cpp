@@ -2,6 +2,7 @@
 // class: MpGameSurviveDownloadList
 #include "gen/net/MpGameSurviveDownloadList.h"
 #include "gen/net/netrt.h"
+#include "gen/net/MpGameSurviveDownload.h"
 
 // ---- MpGameSurviveDownloadList @ 00aa4d18
 MpGameSurviveDownloadList::MpGameSurviveDownloadList()
@@ -39,91 +40,64 @@ MpGameSurviveDownloadList::~MpGameSurviveDownloadList()
 // ---- IsFailed @ 00aa4d98
 uint MpGameSurviveDownloadList::IsFailed()
 {
-  int32_t iVar1 = 0;
-  uintptr_t piVar2 = 0;
-  int32_t iVar3 = 0;
-  iVar3 = __nf<int32_t>(this, 0x4);
-  if ((iVar3 != __nf<int32_t>(this, 0x8)) && (((uint32_t)__unres()) == 2)) {
-  iVar1 = 0;
-  do {
-  iVar1 = iVar1 + (uint)(((uint32_t)__unres()) != '\0');
-  if (__nf<int32_t>(this, 0x8) == iVar3 + 0x30) {
-  return (uint)((iVar1 >> 0x1f) - iVar1) >> 0x1f;
+  // 0x00aa4d98: 空表返回 0; 每个元素 +4 必须等于 2 (否则返回 0);
+  // 再统计 +0x2c 字节非零的个数 (sbcs 归一成 >=1), 末尾 asrs/sub/lsrs 等价于 (计数 != 0).
+  MpGameSurviveDownload *p = reinterpret_cast<MpGameSurviveDownload *>((uintptr_t)__nf<uint32_t>(this, 0x4));
+  MpGameSurviveDownload *e = reinterpret_cast<MpGameSurviveDownload *>((uintptr_t)__nf<uint32_t>(this, 0x8));
+  uint32_t cnt = 0;
+
+  if (p == e) return 0;
+  if (__nf<uint32_t>(p, 0x4) != 2) return 0;
+  for (;;) {
+    if (__nf<uint8_t>(p, 0x2c) != 0) cnt++;
+    ++p;
+    if (p == e) break;
+    if (__nf<uint32_t>(p, 0x4) != 2) return 0;
   }
-  piVar2 = (uintptr_t)(iVar3 + 0x34);
-  iVar3 = iVar3 + 0x30;
-  } while (((uint32_t)__unres()) == 2);
-  }
-  return 0;
+  return (cnt != 0) ? 1u : 0u;
 }
 
 // ---- IsFinished @ 00aa4d30
 undefined4 MpGameSurviveDownloadList::IsFinished()
 {
-  uint32_t uVar1 = 0;
-  int32_t iVar2 = 0;
-  int32_t iVar3 = 0;
-  iVar3 = __nf<int32_t>(this, 0x4);
-  if (iVar3 == __nf<int32_t>(this, 0x8)) {
-  LAB_00aa4d52:
-  uVar1 = 1;
+  // 0x00aa4d30: 空表返回 1; 否则每个元素 +4 都必须等于 2, 任一不等返回 0.
+  MpGameSurviveDownload *p = reinterpret_cast<MpGameSurviveDownload *>((uintptr_t)__nf<uint32_t>(this, 0x4));
+  MpGameSurviveDownload *e = reinterpret_cast<MpGameSurviveDownload *>((uintptr_t)__nf<uint32_t>(this, 0x8));
+
+  if (p == e) return 1;
+  for (; p != e; ++p) {
+    if (__nf<uint32_t>(p, 0x4) != 2) return 0;
   }
-  else {
-  iVar2 = ((uint32_t)__unres());
-  while (iVar2 == 2) {
-  if (__nf<int32_t>(this, 0x8) == iVar3 + 0x30) goto LAB_00aa4d52;
-  iVar2 = ((uint32_t)__unres());
-  iVar3 = iVar3 + 0x30;
-  }
-  uVar1 = 0;
-  }
-  return uVar1;
+  return 1;
 }
 
 // ---- IsSuccessed @ 00aa4d5c
 undefined1 MpGameSurviveDownloadList::IsSuccessed()
 {
-  uint8_t uVar1 = 0;
-  uintptr_t pcVar2 = 0;
-  int32_t iVar3 = 0;
-  iVar3 = __nf<int32_t>(this, 0x4);
-  if (iVar3 == __nf<int32_t>(this, 0x8)) {
-  LAB_00aa4d6e:
-  uVar1 = 1;
+  // 0x00aa4d5c: 空表返回 1; 否则每个元素 +4 必须等于 2 且 +0x2c 字节必须为 0, 任一不满足返回 0.
+  MpGameSurviveDownload *p = reinterpret_cast<MpGameSurviveDownload *>((uintptr_t)__nf<uint32_t>(this, 0x4));
+  MpGameSurviveDownload *e = reinterpret_cast<MpGameSurviveDownload *>((uintptr_t)__nf<uint32_t>(this, 0x8));
+
+  if (p == e) return 1;
+  for (; p != e; ++p) {
+    if (__nf<uint32_t>(p, 0x4) != 2) return 0;
+    if (__nf<uint8_t>(p, 0x2c) != 0) return 0;
   }
-  else {
-  uVar1 = 0;
-  if (((uint32_t)__unres()) == 2) {
-  if (((uint32_t)__unres()) == '\0') {
-  do {
-  if (__nf<int32_t>(this, 0x8) == iVar3 + 0x30) goto LAB_00aa4d6e;
-  uVar1 = 0;
-  } while ((((uint32_t)__unres()) == 2) && (pcVar2 = (uintptr_t)(iVar3 + 0x5c), iVar3 = iVar3 + 0x30, ((uint32_t)__unres()) == '\0'));
-  }
-  else {
-  uVar1 = 0;
-  }
-  }
-  }
-  return uVar1;
+  return 1;
 }
 
 // ---- OnFailed @ 00aa4e34
 void MpGameSurviveDownloadList::OnFailed(int n1)
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  iVar2 = __nf<int32_t>(this, 0x4);
-  if (iVar2 != __nf<int32_t>(this, 0x8)) {
-  iVar1 = ((uint32_t)__unres());
-  while (iVar1 != n1) {
-  if (iVar2 + 0x30 == __nf<int32_t>(this, 0x8)) {
-  return;
-  }
-  iVar1 = ((uint32_t)__unres());
-  iVar2 = iVar2 + 0x30;
-  }
-  __unres(iVar2);
+  // 0x00aa4e34: 与 OnSuccessed 同形, 被调者换 MpGameSurviveDownload::OnFailed().
+  MpGameSurviveDownload *p = reinterpret_cast<MpGameSurviveDownload *>((uintptr_t)__nf<uint32_t>(this, 0x4));
+  MpGameSurviveDownload *e = reinterpret_cast<MpGameSurviveDownload *>((uintptr_t)__nf<uint32_t>(this, 0x8));
+
+  for (; p != e; ++p) {
+    if (__nf<int32_t>(p, 0x8) == n1) {
+      p->OnFailed();
+      return;
+    }
   }
   return;
 }
@@ -131,19 +105,15 @@ void MpGameSurviveDownloadList::OnFailed(int n1)
 // ---- OnSuccessed @ 00aa4e00
 void MpGameSurviveDownloadList::OnSuccessed(int n1)
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  iVar2 = __nf<int32_t>(this, 0x4);
-  if (iVar2 != __nf<int32_t>(this, 0x8)) {
-  iVar1 = ((uint32_t)__unres());
-  while (iVar1 != n1) {
-  if (iVar2 + 0x30 == __nf<int32_t>(this, 0x8)) {
-  return;
-  }
-  iVar1 = ((uint32_t)__unres());
-  iVar2 = iVar2 + 0x30;
-  }
-  __unres(iVar2);
+  // 0x00aa4e00: 找元素 +8 等于 n1 的那一个 (元素步长 0x30), 命中后调该元素 OnSuccessed().
+  MpGameSurviveDownload *p = reinterpret_cast<MpGameSurviveDownload *>((uintptr_t)__nf<uint32_t>(this, 0x4));
+  MpGameSurviveDownload *e = reinterpret_cast<MpGameSurviveDownload *>((uintptr_t)__nf<uint32_t>(this, 0x8));
+
+  for (; p != e; ++p) {
+    if (__nf<int32_t>(p, 0x8) == n1) {
+      p->OnSuccessed();
+      return;
+    }
   }
   return;
 }
@@ -169,22 +139,13 @@ void MpGameSurviveDownloadList::PushBackDownload(MpGameSurviveDownload const& p1
 // ---- Run @ 00aa4dd4
 void MpGameSurviveDownloadList::Run()
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  iVar2 = __nf<int32_t>(this, 0x4);
-  iVar1 = __nf<int32_t>(this, 0x8);
-  if (iVar2 != iVar1) {
-  do {
-  while (((uint32_t)__unres()) != 0) {
-  iVar2 = iVar2 + 0x30;
-  if (iVar1 == iVar2) {
-  return;
-  }
-  }
-  __unres(iVar2);
-  iVar1 = __nf<int32_t>(this, 0x8);
-  iVar2 = iVar2 + 0x30;
-  } while (iVar1 != iVar2);
+  // 0x00aa4dd4: begin=[4], end=[8], 元素步长 0x30 (=sizeof(MpGameSurviveDownload));
+  // 元素 +4 为 0 才调该元素 MpGameSurviveDownload::Download().
+  MpGameSurviveDownload *p = reinterpret_cast<MpGameSurviveDownload *>((uintptr_t)__nf<uint32_t>(this, 0x4));
+  MpGameSurviveDownload *e = reinterpret_cast<MpGameSurviveDownload *>((uintptr_t)__nf<uint32_t>(this, 0x8));
+
+  for (; p != e; ++p) {
+    if (__nf<uint32_t>(p, 0x4) == 0) p->Download();
   }
   return;
 }

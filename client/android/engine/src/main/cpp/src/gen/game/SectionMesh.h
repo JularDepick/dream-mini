@@ -35,54 +35,8 @@ public:
   static unsigned int m_VertDecl;
   static unsigned int m_VertFmt;
   static unsigned char ms_GenMeshForThread;
-  // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[11];
-  // f000f_unknown: width unknown (guess)
-  unsigned char _pad_000f[23];
-  // f0026_unknown: width unknown (guess)
-  unsigned char _pad_0026[22];
-  unsigned int f003c_u32;  // guess
-  unsigned int f0040_u32;  // guess
-  unsigned char f0044_u8;  // high
-  unsigned char _pad_0045[3];
-  unsigned int f0048_u32;  // high
-  unsigned int f004c_u32;  // guess
-  unsigned int f0050_u32;  // guess
-  unsigned int f0054_u32;  // guess
-  unsigned int f0058_u32;  // guess
-  unsigned int f005c_u32;  // guess
-  unsigned int f0060_u32;  // guess
-  unsigned int f0064_u32;  // guess
-  unsigned int f0068_u32;  // guess
-  unsigned int f006c_u32;  // guess
-  unsigned int f0070_u32;  // guess
-  unsigned int f0074_u32;  // high
-  unsigned int f0078_u32;  // guess
-  unsigned char _pad_007c[28];
-  unsigned int f0098_u32;  // guess
-  unsigned int f009c_u32;  // guess
-  unsigned int f00a0_u32;  // guess
-  unsigned int f00a4_u32;  // guess
-  unsigned int f00a8_u32;  // guess
-  unsigned int f00ac_u32;  // guess
-  unsigned int f00b0_u32;  // guess
-  unsigned char _pad_00b4[12];
-  unsigned int f00c0_u32;  // high
-  unsigned char _pad_00c4[28];
-  unsigned int f00e0_u32;  // certain
-  unsigned int f00e4_u32;  // certain
-  unsigned char _pad_00e8[17];
-  unsigned char f00f9_u8;  // certain
-  unsigned char _pad_00fa[2];
-  unsigned int f00fc_u32;  // certain
-  unsigned int f0100_u32;  // certain
-  unsigned int f0104_u32;  // certain
-  unsigned int f0108_u32;  // certain
-  unsigned int f010c_u32;  // certain
-  unsigned char _pad_0110[1];
-  unsigned char f0111_u8;  // certain
-  unsigned char f0112_u8;  // certain
-  unsigned char f0113_u8;  // certain
+  // ---- fields (具名成员, 原库 32 位偏移以注释为准; 只列基类尾之后的派生层) ----
+  // 基类范围内另有未知宽度的取址访问: 0xf, 0x26 (反编译证据, 本类不再声明)
   unsigned int f0114_ptr;  // certain
   unsigned int f0118_ptr;  // certain
   unsigned int f011c_ptr;  // certain

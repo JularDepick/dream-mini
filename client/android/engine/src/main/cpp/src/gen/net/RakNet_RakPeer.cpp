@@ -3,6 +3,9 @@
 #include "gen/net/RakNet_RakPeer.h"
 #include "gen/net/netrt.h"
 #include "gen/net/RakNet_SimpleMutex.h"
+#include "gen/net/RakNet_SystemAddress.h"
+#include "gen/net/RakNet_ReliabilityLayer.h"
+#include "gen/net/RakNet_RakNetSocket2.h"
 
 namespace {
 
@@ -689,45 +692,39 @@ uint RakNet::RakPeer::NumberOfConnections() const
 }
 
 // ---- SetIncomingPassword @ 010171bc
-void RakNet::RakPeer::SetIncomingPassword(char const* p1, int n2)
+void RakNet::RakPeer::SetIncomingPassword(char const *p1, int n2)
 {
-  uintptr_t x3 = 0;
-  uint8_t uVar1 = 0;
-  if (0xff < n2) {
-  n2 = 0xff;
+  // 0x010171bc: n2 压到 0xff; p1 为空时长度归 0;
+  // 长度为正才 memcpy 到 this+0x128 (adds #0x29 + #0xff); 最后写字节到 [0x228] (f0228_u8).
+  int n = n2;
+
+  if (n > 0xff) n = 0xff;
+  if (p1 == 0) n = 0;
+  if (n > 0) {
+    ::memcpy(reinterpret_cast<char *>(this) + 0x128, p1, (size_t)n);
   }
-  if (p1 == 0) {
-  uVar1 = 0;
-  }
-  else {
-  if (0 < n2) {
-  __unres(((uintptr_t)((uintptr_t)this) + 296),p1,n2,x3,x3);
-  }
-  uVar1 = (uint8_t)n2;
-  }
-  __nf<uint8_t>(this, 0x228) = uVar1;
+  __nf<uint8_t>(this, 0x228) = (unsigned char)n;
   return;
 }
 
 // ---- GetIncomingPassword @ 010171ec
-void RakNet::RakPeer::GetIncomingPassword(char* p1, int* p2)
+void RakNet::RakPeer::GetIncomingPassword(char *p1, int *p2)
 {
-  uint32_t uVar1 = 0;
-  uint32_t uVar2 = 0;
+  // 0x010171ec: p1 为空 -> *p2 = [0x228] 后返回;
+  // 否则 *p2 大于 [0x228] 时先夹到 [0x228] 并回写 *p2; 长度为正再 memcpy 出到 p1.
+  int n;
+
   if (p1 == 0) {
-  __nf<uint32_t>(p2, 0x0) = (uint32_t)((uint)((uint32_t)__unres()));
+    *p2 = (int)__nf<uint8_t>(this, 0x228);
+    return;
   }
-  else {
-  uVar1 = (uint)__nf<uint8_t>(this, 0x228);
-  uVar2 = ((uint32_t)__unres());
-  if ((int)uVar1 < (int)((uint32_t)__unres())) {
-  __nf<uint32_t>(p2, 0x0) = (uint32_t)(uVar1);
-  uVar2 = uVar1;
+  n = *p2;
+  if (n > (int)__nf<uint8_t>(this, 0x228)) {
+    n = (int)__nf<uint8_t>(this, 0x228);
+    *p2 = n;
   }
-  if (0 < (int)uVar2) {
-  __unres(p1,((uintptr_t)((uintptr_t)this) + 296),uVar2);
-  }
-  }
+  if (n <= 0) return;
+  ::memcpy(p1, reinterpret_cast<char *>(this) + 0x128, (size_t)n);
   return;
 }
 
@@ -1967,13 +1964,11 @@ void RakNet::RakPeer::SetLimitIPConnectionFrequency(bool b1)
 }
 
 // ---- Ping @ 010196bc
-void RakNet::RakPeer::Ping(RakNet::SystemAddress n1)
+void RakNet::RakPeer::Ping(RakNet::SystemAddress p1)
 {
-  uintptr_t UNRECOVERED_JUMPTABLE = 0;
-  __unres();
-  // 未还原: /* WARNING: Could not recover jumptable at 0x010196e6. Too many branches */
-  // 未还原: /* WARNING: Treating indirect jump as call */
-  // 未还原: (*UNRECOVERED_JUMPTABLE)();
+  // 0x010196bc: r0=this, r1..r3+[sp]/[sp+4] 是 20 字节 SystemAddress 全程转发;
+  // movs r5,#0 后两处 str 到出栈实参位 = bool 与 PacketReliability 都传 0.
+  this->PingInternal(p1, false, (PacketReliability)0);
   return;
 }
 
@@ -2226,12 +2221,16 @@ void RakNet::RakPeer::SetOfflinePingResponse(char const* p1, unsigned int n2)
 }
 
 // ---- GetOfflinePingResponse @ 01016d48
-void RakNet::RakPeer::GetOfflinePingResponse(char** p1, unsigned int* p2)
+void RakNet::RakPeer::GetOfflinePingResponse(char **p1, unsigned int *p2)
 {
-  __unres(((uintptr_t)((uintptr_t)this) + 600));
-  __nf<uint32_t>(p1, 0x0) = (uint32_t)(((uint32_t)__unres()));
-  __nf<uint32_t>(p2, 0x0) = (uint32_t)(((uint32_t)__unres()) + 7U >> 3);
-  __unres(((uintptr_t)((uintptr_t)this) + 600));
+  // 0x01016d48: r5 = this + 0x258 (0x96<<2) 当 SimpleMutex;
+  // Lock -> *p1 = [0x20]; *p2 = ([0x14] + 7) >> 3 -> Unlock.
+  RakNet::SimpleMutex *mtx = reinterpret_cast<RakNet::SimpleMutex *>(reinterpret_cast<char *>(this) + 0x258);
+
+  mtx->Lock();
+  *p1 = (char *)(uintptr_t)__nf<uint32_t>(this, 0x20);
+  *p2 = (__nf<uint32_t>(this, 0x14) + 7) >> 3;
+  mtx->Unlock();
   return;
 }
 
@@ -2302,23 +2301,11 @@ void RakNet::RakPeer::GetInternalID(RakNet::SystemAddress n1, int n2) const
 }
 
 // ---- SetInternalID @ 01016da0
-void RakNet::RakPeer::SetInternalID(RakNet::SystemAddress n1, int n2)
+void RakNet::RakPeer::SetInternalID(RakNet::SystemAddress p1, int n2)
 {
-  uintptr_t x3 = 0;
-  uintptr_t x4 = 0;
-  uintptr_t x5 = 0;
-  uintptr_t x6 = 0;
-  uintptr_t UNRECOVERED_JUMPTABLE = 0;
-  uint32_t uStack_c = 0;
-  uint32_t uStack_8 = 0;
-  uint32_t uStack_4 = 0;
-// 编译降级: uStack_c = n1;
-  uStack_8 = n2;
-  uStack_4 = x3;
-  __unres(((uintptr_t)this) + x6 * 0x14 + 0x3d4,&uStack_c);
-  // 未还原: /* WARNING: Could not recover jumptable at 0x01016dca. Too many branches */
-  // 未还原: /* WARNING: Treating indirect jump as call */
-  // 未还原: (*UNRECOVERED_JUMPTABLE)();
+  // 0x01016da0: r3 = n2*0x14 (lsls #2 -> *5 -> <<2), r0 = this + 0x3d4 + r3;
+  // r1 = 栈上 SystemAddress 副本; bl SystemAddress::operator= -> 写第 n2 个 0x14 槽.
+  __nf<RakNet::SystemAddress>(this, 0x3d4 + (size_t)n2 * 0x14) = p1;
   return;
 }
 
@@ -2843,20 +2830,16 @@ void RakNet::RakPeer::AdvertiseSystem(char const* p1, unsigned short n2, char co
 // ---- SetSplitMessageProgressInterval @ 010173bc
 void RakNet::RakPeer::SetSplitMessageProgressInterval(int n1)
 {
-  uintptr_t x2 = 0;
-  uintptr_t x3 = 0;
-  uint32_t extraout_r2 = 0;
-  uint32_t uVar1 = 0;
-  __nf<uint32_t>(this, 0x3bc) = n1;
-  if (__nf<int32_t>(this, 0xc) != 0) {
-  uVar1 = 0;
-  while( true ) {
-  __unres(uVar1 * 0x1210 + __nf<int32_t>(this, 0x22c) + 0xf8,n1,x2, __nf<int32_t>(this, 0x22c),x3);
-  uVar1 = uVar1 + 1 & 0xffff;
-  if (__nf<uint32_t>(this, 0xc) <= uVar1) break;
-  n1 = __nf<uint32_t>(this, 0x3bc);
-  x2 = extraout_r2;
-  }
+  // 0x010173bc: [0x3bc] = n1, 然后对 [0xc] 个元素 (每元素 0x1210, 层在元素+0xf8) 逐个同调,
+  // 实参每次从 [0x3bc] 重读; 计数按 16 位截断后无符号比较 (lsls/lsrs #0x10).
+  uint16_t cnt;
+
+  __nf<uint32_t>(this, 0x3bc) = (uint32_t)n1;
+  cnt = (uint16_t)__nf<uint32_t>(this, 0xc);
+  for (uint16_t i = 0; i < cnt; i++) {
+    uintptr_t rs = (uintptr_t)(__nf<uint32_t>(this, 0x22c) + (uint32_t)i * 0x1210);
+    reinterpret_cast<RakNet::ReliabilityLayer *>(rs + 0xf8)
+        ->SetSplitMessageProgressInterval((int)__nf<uint32_t>(this, 0x3bc));
   }
   return;
 }
@@ -2870,20 +2853,15 @@ undefined4 RakNet::RakPeer::GetSplitMessageProgressInterval() const
 // ---- SetUnreliableTimeout @ 01017400
 void RakNet::RakPeer::SetUnreliableTimeout(unsigned int n1)
 {
-  uintptr_t x2 = 0;
-  uintptr_t x3 = 0;
-  uint32_t extraout_r2 = 0;
-  uint32_t uVar1 = 0;
+  // 0x01017400: 与 SetSplitMessageProgressInterval 同形, 字段换 0x3c0, 被调者换 SetUnreliableTimeout.
+  uint16_t cnt;
+
   __nf<uint32_t>(this, 0x3c0) = n1;
-  if (__nf<int32_t>(this, 0xc) != 0) {
-  uVar1 = 0;
-  while( true ) {
-  __unres(uVar1 * 0x1210 + __nf<int32_t>(this, 0x22c) + 0xf8,n1,x2, __nf<int32_t>(this, 0x22c),x3);
-  uVar1 = uVar1 + 1 & 0xffff;
-  if (__nf<uint32_t>(this, 0xc) <= uVar1) break;
-  n1 = __nf<uint32_t>(this, 0x3c0);
-  x2 = extraout_r2;
-  }
+  cnt = (uint16_t)__nf<uint32_t>(this, 0xc);
+  for (uint16_t i = 0; i < cnt; i++) {
+    uintptr_t rs = (uintptr_t)(__nf<uint32_t>(this, 0x22c) + (uint32_t)i * 0x1210);
+    reinterpret_cast<RakNet::ReliabilityLayer *>(rs + 0xf8)
+        ->SetUnreliableTimeout(__nf<uint32_t>(this, 0x3c0));
   }
   return;
 }
@@ -3455,23 +3433,27 @@ undefined4 RakNet::RakPeer::IsNetworkSimulatorActive()
 }
 
 // ---- GetStatistics @ 0101753c
-void RakNet::RakPeer::GetStatistics(RakNet::SystemAddress n1, RakNet::RakNetStatistics* p2)
+char RakNet::RakPeer::GetStatistics(unsigned int n1, RakNet::RakNetStatistics *p2)
 {
-  uintptr_t pcVar1 = 0;
-  int8_t cVar2 = 0;
-  cVar2 = '\0';
-if (0) {
-// 编译降级: pcVar1 = (uintptr_t)(__nf<int32_t>(this, 0x22c) + n1 * 0x1210);
-  cVar2 = ((uint32_t)__unres());
-  if (cVar2 != '\0') {
-  __unres(pcVar1 + 0xf8,p2);
+  // 0x0101753c: n1 >= [0xc] 直接返回 0; 元素 = [0x22c] + n1*0x1210;
+  // 元素首字节为 0 返回 0, 否则调 (元素+0xf8) 的 ReliabilityLayer::GetStatistics(p2), 返回该字节.
+  char st;
+  uintptr_t rs;
+
+  if (__nf<uint32_t>(this, 0xc) <= n1) return 0;
+  rs = (uintptr_t)(__nf<uint32_t>(this, 0x22c) + n1 * 0x1210);
+  st = *reinterpret_cast<char *>(rs);
+  if (st != 0) {
+    reinterpret_cast<RakNet::ReliabilityLayer *>(rs + 0xf8)->GetStatistics(p2);
   }
-  }
-  return;
+  return st;
 }
 
 // ---- GetStatistics @ 01018a44
-char RakNet::RakPeer::GetStatistics(unsigned int n1, RakNet::RakNetStatistics* p2)
+// 该地址的修饰名是 _ZN6RakNet7RakPeer13GetStatisticsENS_13SystemAddressEPNS_16RakNetStatisticsE,
+// 即 vt[83] 的 SystemAddress 重载; 旧骨架把它误写成 unsigned int, 与本文件 0101753c 的定义撞名.
+// 形参还原成按值 SystemAddress (20 字节), 体首字写回 uStack_c 的实参取 p1 的第 0 个字.
+void RakNet::RakPeer::GetStatistics(RakNet::SystemAddress p1, RakNet::RakNetStatistics* p2)
 {
   uintptr_t x3 = 0;
   uintptr_t x4 = 0;
@@ -3532,7 +3514,7 @@ char RakNet::RakPeer::GetStatistics(unsigned int n1, RakNet::RakNetStatistics* p
   if (x6 == 0) {
   x6 = (uintptr_t)(__unres() + 0x1018c9c);
   }
-  uStack_c = n1;
+  uStack_c = __nf<uint32_t>(&p1, 0x0);
 // 编译降级: uStack_8 = p2;
   uStack_4 = x3;
   iVar1 = __unres(&uStack_c,__unres() + 0x1018a6a);
@@ -5573,9 +5555,11 @@ void RakNet::RakPeer::FillIPList()
 // ---- GenerateGUID @ 01019c08
 void RakNet::RakPeer::GenerateGUID()
 {
-  uint64_t uVar1 = 0;
-  uVar1 = __unres();
-  __nf<uint64_t>(this, 0x390) = uVar1;
+  // 0x01019c08: bl Get64BitUniqueRandomNumber -> r0:r1, 原样落到 this+0x390 / +0x394.
+  unsigned long long g = RakNet::RakPeerInterface::Get64BitUniqueRandomNumber();
+
+  __nf<uint32_t>(this, 0x390) = (uint32_t)g;
+  __nf<uint32_t>(this, 0x394) = (uint32_t)(g >> 32);
   return;
 }
 
@@ -5728,20 +5712,10 @@ void RakNet::RakPeer::GetIndexFromSystemAddress(RakNet::SystemAddress n1, bool b
 }
 
 // ---- GetLoopbackAddress @ 01019118
-void RakNet::RakPeer::GetLoopbackAddress()
+RakNet::SystemAddress RakNet::RakPeer::GetLoopbackAddress()
 {
-  uintptr_t x1 = 0;
-  uint32_t uVar1 = 0;
-  uint32_t uVar2 = 0;
-  uVar1 = ((uint32_t)__unres());
-  uVar2 = ((uint32_t)__unres());
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()));
-  __nf<uint32_t>(this, 0x4) = uVar1;
-  __nf<uint32_t>(this, 0x8) = uVar2;
-  uVar1 = ((uint32_t)__unres());
-  __nf<uint32_t>(this, 0xc) = ((uint32_t)__unres());
-  __nf<uint32_t>(this, 0x10) = uVar1;
-  return;
+  // 0x01019118: sret=r0, this=r1; ip=0x3d4; 从 this+0x3d4 搬 5 个字 (=0x14 字节 SystemAddress) 到 sret.
+  return __nf<RakNet::SystemAddress>(this, 0x3d4);
 }
 
 // ---- GetNumberOfRemoteInitiatedConnections @ 010182ec
@@ -5778,19 +5752,17 @@ int RakNet::RakPeer::GetNumberOfRemoteInitiatedConnections()
 // ---- GetRakNetSocketFromUserConnectionSocketIndex @ 01019c68
 uint RakNet::RakPeer::GetRakNetSocketFromUserConnectionSocketIndex(unsigned int n1)
 {
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  uVar2 = 0;
-  if (__nf<int32_t>(this, 0x368) != 0) {
-  do {
-  iVar1 = __unres(((uint32_t)__unres()));
-  if (iVar1 == n1) {
-  return uVar2;
+  // 0x01019c68: 长度 [0x368] 为 0 返回 -1; 数组基址 [0x364];
+  // 逐元素 bl GetUserConnectionSocketIndex() 比对 n1, 命中返回下标, 否则 -1.
+  uint32_t size = __nf<uint32_t>(this, 0x368);
+  RakNet::RakNetSocket2 **list;
+
+  if (size == 0) return (uint)-1;
+  list = reinterpret_cast<RakNet::RakNetSocket2 **>((uintptr_t)__nf<uint32_t>(this, 0x364));
+  for (uint32_t i = 0; i < size; i++) {
+    if (list[i]->GetUserConnectionSocketIndex() == n1) return (uint)i;
   }
-  uVar2 = uVar2 + 1;
-  } while (uVar2 < __nf<uint32_t>(this, 0x368));
-  }
-  return 0xffffffff;
+  return (uint)-1;
 }
 
 // ---- GetRemoteSystem @ 01018ca4
@@ -5810,15 +5782,12 @@ void RakNet::RakPeer::GetRemoteSystem(RakNet::AddressOrGUID n1, bool b2, bool b3
 // ---- GetRemoteSystem @ 01018fac
 int RakNet::RakPeer::GetRemoteSystem(RakNet::SystemAddress const& p1)
 {
-  int32_t iVar1 = 0;
-  iVar1 = __unres();
-  if (iVar1 == -1) {
-  iVar1 = 0;
-  }
-  else {
-  iVar1 = __nf<int32_t>(this, 0x22c) + iVar1 * 0x1210;
-  }
-  return iVar1;
+  // 0x01018fac: bl GetRemoteSystemIndex(p1); 得 -1 返回 0;
+  // 否则返回 [0x22c] + idx*0x1210 (RemoteSystemStruct 步长 0x1210).
+  int idx = this->GetRemoteSystemIndex(p1);
+
+  if (idx == -1) return 0;
+  return (int)(__nf<uint32_t>(this, 0x22c) + (uint32_t)idx * 0x1210);
 }
 
 // ---- GetRemoteSystemFromGUID @ 01018264

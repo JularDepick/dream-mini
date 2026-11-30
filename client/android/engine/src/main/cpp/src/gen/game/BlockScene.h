@@ -42,13 +42,7 @@ public:
   void setSkyLightColor(Ogre::ColourValue const&);  // 0x00de573c
   void setSkyLightDir(Ogre::Vector3 const&);  // 0x00de574c
   void setTorchLightColor(Ogre::ColourValue const&);  // 0x00de5784
-  // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[16];
-  unsigned char f0014_u8;  // certain
-  unsigned char _pad_0015[39];
-  unsigned int f003c_u32;  // high
-  unsigned int f0040_u32;  // high
-  unsigned int f0044_u32;  // high
+  // ---- fields (具名成员, 原库 32 位偏移以注释为准; 只列基类尾之后的派生层) ----
   unsigned int f0048_u32;  // high
   unsigned int f004c_ptr;  // certain
   unsigned char f0050_u8;  // guess

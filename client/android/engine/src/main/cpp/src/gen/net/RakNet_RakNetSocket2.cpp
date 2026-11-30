@@ -27,11 +27,10 @@ void RakNet::RakNetSocket2::DomainNameToIP(char const* p1, char* p2)
 }
 
 // ---- GetBoundAddress @ 01015f30
-void RakNet::RakNetSocket2::GetBoundAddress()
+RakNet::SystemAddress RakNet::RakNetSocket2::GetBoundAddress()
 {
-  // 原库签名是 (输出地址, this), 本骨架丢掉了输出参数, 无法按原型还原,
-  // 保留占位以免写出错误语义.
-  __unres(this);
+  // 0x01015f30: sret=r0, this=r1 (ldm/stm 各 3+2 字 = 0x14 字节); 源是 this+0xc 的 SystemAddress 子对象.
+  return __nf<RakNet::SystemAddress>(this, 0x0c);
 }
 
 // ---- GetEventHandler @ 01015f48

@@ -28,8 +28,8 @@ public:
   virtual undefined4 getModelType() = 0;  // vt[39] descendant own=__cxa_pure_virtual
   virtual void setMeshModel(bool);  // vt[40]
   // ---- non-virtual member functions ----
-  // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[308];
+  // ---- fields (具名成员, 原库 32 位偏移以注释为准; 只列基类尾之后的派生层) ----
+  unsigned char _pad_0114[36];  // 原库 +0x114..0x137 基类之外的空洞
   unsigned char f0138_u8;  // guess
   unsigned char _pad_0139[3];  // tail to sizeof
 };

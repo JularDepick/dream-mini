@@ -19,40 +19,7 @@ public:
   // ---- non-virtual member functions ----
   void onCreate();  // 0x00d0d9e0
   void setLight(float, float);  // 0x00d09aa4
-  // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[56];
-  unsigned int f003c_u32;  // guess
-  unsigned int f0040_u32;  // guess
-  unsigned int f0044_u32;  // guess
-  unsigned int f0048_u32;  // high
-  unsigned int f004c_u32;  // guess
-  unsigned int f0050_u32;  // guess
-  unsigned int f0054_u32;  // guess
-  unsigned int f0058_u32;  // guess
-  unsigned int f005c_u32;  // guess
-  unsigned int f0060_u32;  // guess
-  unsigned int f0064_u32;  // guess
-  unsigned int f0068_u32;  // guess
-  unsigned int f006c_u32;  // guess
-  unsigned int f0070_u32;  // guess
-  unsigned int f0074_u32;  // guess
-  unsigned int f0078_u32;  // guess
-  unsigned char _pad_007c[68];
-  unsigned int f00c0_u32;  // guess
-  unsigned char _pad_00c4[28];
-  unsigned int f00e0_u32;  // guess
-  unsigned char _pad_00e4[32];
-  unsigned int f0104_u32;  // guess
-  unsigned char _pad_0108[10];
-  unsigned char f0112_u8;  // guess
-  unsigned char _pad_0113[1];
-  unsigned int f0114_u32;  // high
-  unsigned int f0118_u32;  // high
-  unsigned char _pad_011c[4];
-  unsigned int f0120_u32;  // guess
-  unsigned int f0124_u32;  // guess
-  unsigned int f0128_u32;  // guess
-  unsigned char _pad_012c[32];
+  // ---- fields (具名成员, 原库 32 位偏移以注释为准; 只列基类尾之后的派生层) ----
   float f014c_f32;  // high
   float f0150_f32;  // high
   unsigned int f0154_u32;  // high

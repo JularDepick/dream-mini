@@ -20,40 +20,12 @@ public:
   void addShadow(World*, WCoord const&, int, float);  // 0x00f02f94
   void addShadowQuad(WCoord, WCoord const&, float, int);  // 0x00f02cd0
   void updateOrigin(WCoord const&);  // 0x00f02c2c
-  // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[58];
-  unsigned char f003e_u8;  // certain
-  unsigned char _pad_003f[5];
-  unsigned char f0044_u8;  // certain
-  unsigned char _pad_0045[4];
-  // f0049_unknown: width unknown (guess)
-  unsigned char _pad_0049[79];
-  unsigned int f0098_u32;  // guess
-  unsigned int f009c_u32;  // guess
-  unsigned int f00a0_u32;  // guess
-  unsigned int f00a4_u32;  // guess
-  unsigned int f00a8_u32;  // guess
-  unsigned int f00ac_u32;  // guess
-  unsigned int f00b0_u32;  // guess
-  unsigned char _pad_00b4[44];
-  unsigned int f00e0_u32;  // certain
-  unsigned int f00e4_u32;  // certain
-  unsigned char _pad_00e8[17];
-  unsigned char f00f9_u8;  // certain
-  unsigned char _pad_00fa[2];
-  unsigned int f00fc_u32;  // certain
-  unsigned int f0100_u32;  // certain
-  unsigned int f0104_u32;  // certain
-  unsigned int f0108_u32;  // certain
-  unsigned int f010c_u32;  // certain
-  unsigned char _pad_0110[1];
-  unsigned char f0111_u8;  // certain
-  unsigned char _pad_0112[2];
+  // ---- fields (具名成员, 原库 32 位偏移以注释为准; 只列基类尾之后的派生层) ----
+  // 基类范围内另有未知宽度的取址访问: 0x49 (反编译证据, 本类不再声明)
   unsigned int f0114_u32;  // certain
   unsigned int f0118_u32;  // certain
   unsigned int f011c_u32;  // certain
   unsigned int f0120_u32;  // high
-  // f0124_unknown: width unknown (guess)
   unsigned char _pad_0124[12];
   unsigned int f0130_u32;  // certain
   unsigned int f0134_u32;  // certain

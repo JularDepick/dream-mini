@@ -75,6 +75,8 @@ void SectionMergeObject_subvt1::_vt6()
 }
 
 static_assert(sizeof(SectionMergeObject_layout32) == 336, "sizeof mismatch for SectionMergeObject");
+static_assert(sizeof(void*) == 8 ? sizeof(SectionMergeObject) == 368 : sizeof(SectionMergeObject) == 336,
+              "sizeof mismatch for SectionMergeObject (a64/v7)");
 static_assert(offsetof(SectionMergeObject_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(SectionMergeObject_layout32, f003e_u8) == 62, "offset mismatch");
 static_assert(offsetof(SectionMergeObject_layout32, f0044_u8) == 68, "offset mismatch");

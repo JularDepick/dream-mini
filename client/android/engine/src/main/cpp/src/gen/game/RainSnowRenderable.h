@@ -26,16 +26,9 @@ public:
   static unsigned char m_RainCoordInit;
   static unsigned int m_RainXCoord;
   static unsigned int m_RainZCoord;
-  // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[68];
-  // f0048_unknown: width unknown (guess)
-  unsigned char _pad_0048[80];
-  unsigned int f0098_u32;  // guess
-  unsigned int f009c_u32;  // guess
-  unsigned int f00a0_u32;  // guess
-  unsigned char _pad_00a4[60];
-  unsigned int f00e0_u32;  // high
-  unsigned char _pad_00e4[52];
+  // ---- fields (具名成员, 原库 32 位偏移以注释为准; 只列基类尾之后的派生层) ----
+  // 基类范围内另有未知宽度的取址访问: 0x48 (反编译证据, 本类不再声明)
+  unsigned char _pad_0114[4];  // 原库 +0x114..0x117 基类之外的空洞
   unsigned int f0118_u32;  // high
   unsigned int f011c_u32;  // high
   unsigned char _pad_0120[36];

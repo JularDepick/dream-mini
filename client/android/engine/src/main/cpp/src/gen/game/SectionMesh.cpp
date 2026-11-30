@@ -92,6 +92,8 @@ void SectionMesh_subvt1::_vt1()
 }
 
 static_assert(sizeof(SectionMesh_layout32) == 332, "sizeof mismatch for SectionMesh");
+static_assert(sizeof(void*) == 8 ? sizeof(SectionMesh) == 360 : sizeof(SectionMesh) == 332,
+              "sizeof mismatch for SectionMesh (a64/v7)");
 static_assert(offsetof(SectionMesh_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(SectionMesh_layout32, f003c_u32) == 60, "offset mismatch");
 static_assert(offsetof(SectionMesh_layout32, f0040_u32) == 64, "offset mismatch");

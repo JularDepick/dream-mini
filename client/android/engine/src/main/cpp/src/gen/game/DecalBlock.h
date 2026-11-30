@@ -20,26 +20,8 @@ public:
   // ---- non-virtual member functions ----
   int getSubMesh(RenderBlockMaterial*, bool);  // 0x00dc8b3c, 覆盖 SectionMesh::getSubMesh
   void setBlock(World*, WCoord const&, int);  // 0x00dc8c68
-  // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[68];
-  // f0048_unknown: width unknown (guess)
-  unsigned char _pad_0048[52];
-  // f007c_unknown: width unknown (guess)
-  unsigned char _pad_007c[28];
-  unsigned int f0098_u32;  // guess
-  unsigned int f009c_u32;  // guess
-  unsigned int f00a0_u32;  // guess
-  unsigned int f00a4_u32;  // guess
-  unsigned int f00a8_u32;  // guess
-  unsigned int f00ac_u32;  // guess
-  unsigned int f00b0_u32;  // guess
-  unsigned char _pad_00b4[44];
-  unsigned int f00e0_u32;  // certain
-  unsigned char _pad_00e4[60];
-  unsigned int f0120_u32;  // guess
-  unsigned int f0124_u32;  // guess
-  unsigned int f0128_u32;  // guess
-  unsigned char _pad_012c[32];
+  // ---- fields (具名成员, 原库 32 位偏移以注释为准; 只列基类尾之后的派生层) ----
+  // 基类范围内另有未知宽度的取址访问: 0x48, 0x7c (反编译证据, 本类不再声明)
   unsigned int f014c_u32;  // high
   unsigned int f0150_u32;  // certain
   unsigned int f0154_u32;  // certain

@@ -24,56 +24,7 @@ public:
   void setCenter(Ogre::Vector3 const&);  // 0x00784e9c
   void setLightDir(Ogre::Vector3 const&);  // 0x00784df0
   void setReplaceTex(Ogre::Texture*);  // 0x00784eb0
-  // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[56];
-  unsigned int f003c_u32;  // high
-  unsigned int f0040_u32;  // high
-  unsigned int f0044_u32;  // high
-  unsigned int f0048_u32;  // high
-  unsigned int f004c_u32;  // high
-  unsigned int f0050_u32;  // high
-  unsigned int f0054_u32;  // high
-  unsigned int f0058_u32;  // high
-  unsigned int f005c_u32;  // high
-  unsigned int f0060_u32;  // high
-  unsigned int f0064_u32;  // high
-  unsigned int f0068_u32;  // high
-  unsigned int f006c_u32;  // high
-  unsigned int f0070_u32;  // high
-  unsigned int f0074_u32;  // high
-  unsigned int f0078_u32;  // high
-  unsigned char _pad_007c[28];
-  unsigned int f0098_u32;  // high
-  unsigned int f009c_u32;  // high
-  unsigned int f00a0_u32;  // high
-  unsigned int f00a4_u32;  // high
-  unsigned int f00a8_u32;  // high
-  unsigned int f00ac_u32;  // high
-  unsigned int f00b0_u32;  // high
-  unsigned char _pad_00b4[44];
-  unsigned int f00e0_u32;  // certain
-  unsigned int f00e4_u32;  // certain
-  unsigned char _pad_00e8[17];
-  unsigned char f00f9_u8;  // certain
-  unsigned char _pad_00fa[2];
-  unsigned int f00fc_u32;  // certain
-  unsigned int f0100_u32;  // certain
-  unsigned int f0104_u32;  // certain
-  unsigned int f0108_u32;  // certain
-  unsigned int f010c_u32;  // certain
-  unsigned char _pad_0110[1];
-  unsigned char f0111_u8;  // certain
-  unsigned char _pad_0112[2];
-  unsigned int f0114_u32;  // certain
-  unsigned int f0118_u32;  // certain
-  unsigned int f011c_u32;  // certain
-  unsigned int f0120_u32;  // certain
-  unsigned int f0124_u32;  // certain
-  unsigned int f0128_u32;  // certain
-  unsigned int f012c_u32;  // certain
-  unsigned int f0130_u32;  // certain
-  unsigned int f0134_u32;  // certain
-  unsigned char _pad_0138[4];
+  // ---- fields (具名成员, 原库 32 位偏移以注释为准; 只列基类尾之后的派生层) ----
   unsigned int f013c_u32;  // certain
   unsigned int f0140_u32;  // certain
   unsigned int f0144_u32;  // certain

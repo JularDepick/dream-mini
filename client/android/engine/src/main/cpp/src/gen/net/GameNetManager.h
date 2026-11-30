@@ -34,7 +34,8 @@ public:
   uint afterJoinRoom(int);  // 0x00848da4
   void clearMsgQueue();  // 0x00849c18
   undefined4 getConnection();  // 0x0084859c
-  undefined4 getInstance();  // 0x00846d38
+  // 原库 `_ZN14GameNetManager11getInstanceEv`: 体内 r0 从不被读作 this, 只读全局指针槽 -> 静态成员.
+  static GameNetManager *getInstance();  // 0x00846d38
   int getIpFromStr(char const*);  // 0x00848888
   int getIpToStr(int);  // 0x00848850
   undefined4 getMaxPlayerNum();  // 0x00848e94

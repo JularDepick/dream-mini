@@ -25,29 +25,8 @@ public:
   void mergeSectionsThreadPre(Section**, unsigned int);  // 0x00de9e00
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
-  // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[58];
-  unsigned char f003e_u8;  // certain
-  unsigned char _pad_003f[5];
-  unsigned char f0044_u8;  // certain
-  unsigned char _pad_0045[9];
-  // f004e_unknown: width unknown (guess)
-  unsigned char _pad_004e[5];
-  unsigned char f0053_u8;  // certain
-  unsigned char _pad_0054[140];
-  unsigned int f00e0_u32;  // certain
-  unsigned int f00e4_u32;  // certain
-  unsigned char _pad_00e8[17];
-  unsigned char f00f9_u8;  // certain
-  unsigned char _pad_00fa[2];
-  unsigned int f00fc_u32;  // certain
-  unsigned int f0100_u32;  // certain
-  unsigned int f0104_u32;  // certain
-  unsigned int f0108_u32;  // certain
-  unsigned int f010c_u32;  // certain
-  unsigned char _pad_0110[1];
-  unsigned char f0111_u8;  // certain
-  unsigned char _pad_0112[2];
+  // ---- fields (具名成员, 原库 32 位偏移以注释为准; 只列基类尾之后的派生层) ----
+  // 基类范围内另有未知宽度的取址访问: 0x4e (反编译证据, 本类不再声明)
   unsigned int f0114_u32;  // certain
   unsigned int f0118_u32;  // certain
   unsigned int f011c_u32;  // certain

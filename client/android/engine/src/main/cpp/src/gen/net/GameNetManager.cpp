@@ -333,11 +333,11 @@ void GameNetManager::onRnHostConnectionLost(int n1)
 }
 
 // ---- onRnRecvPacket @ 0084992c
-void GameNetManager::onRnRecvPacket(long long n1, char const* p2, unsigned int n3)
+void GameNetManager::onRnRecvPacket(long long n1, char const *p2, unsigned int n3)
 {
-  uintptr_t x4 = 0;
-  uintptr_t x5 = 0;
-  __unres(((uintptr_t)this),p2,x4,x5,n3);
+  // 0x0084992c: r1 = r2 (64 位形参的高半字), r2 = p2 (取自 [sp+8]), r3 = n3 (取自 [sp+0xc]);
+  // bl recvFromPartner(int, char const*, unsigned int).
+  this->recvFromPartner((int)(n1 >> 32), p2, n3);
   return;
 }
 
@@ -698,9 +698,13 @@ undefined4 GameNetManager::getConnection()
 }
 
 // ---- getInstance @ 00846d38
-undefined4 GameNetManager::getInstance()
+GameNetManager *GameNetManager::getInstance()
 {
-  return ((uint32_t)__unres());
+  // 0x00846d38: ldr r3,[pc,#4]; add r3,pc; ldr r0,[r3] -> 只读全局指针槽 (0x1bff7b0), r0 从不被当 this,
+  // 按静态成员还原; 槽在镜像里零初值, 重建侧用函数内静态副本.
+  static GameNetManager *s_instance = 0;
+
+  return s_instance;
 }
 
 // ---- getIpFromStr @ 00848888

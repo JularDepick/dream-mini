@@ -18,7 +18,8 @@ public:
   virtual void Send(RakNet::RNS2_SendParameters*, char const*, unsigned int) = 0;  // vt[2] descendant own=__cxa_pure_virtual
   // ---- non-virtual member functions ----
   void DomainNameToIP(char const*, char*);  // 0x01015f4c
-  void GetBoundAddress();  // 0x01015f30
+  // 原库 `_ZNK6RakNet13RakNetSocket215GetBoundAddressEv`: 按值返回 this+0xc 的 SystemAddress 子对象.
+  RakNet::SystemAddress GetBoundAddress();  // 0x01015f30
   undefined4 GetEventHandler();  // 0x01015f48
   void GetMyIP(RakNet::SystemAddress*);  // 0x01016388
   undefined4 GetSocketType();  // 0x01015f14

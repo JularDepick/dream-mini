@@ -2,6 +2,7 @@
 // class: HttpFileUpDownMgr
 #include "gen/net/HttpFileUpDownMgr.h"
 #include "gen/net/netrt.h"
+#include "gen/render/Ogre_OSEvent.h"
 
 // ---- HttpFileUpDownMgr @ 0084d06c
 HttpFileUpDownMgr::HttpFileUpDownMgr()
@@ -784,8 +785,9 @@ void HttpFileUpDownMgr::setDownloadSpeed(int n1)
 // ---- start_next @ 0084cad4
 void HttpFileUpDownMgr::start_next()
 {
-  if (__nf<int32_t>(this, 0x14) == 0) {
-  __unres(((uintptr_t)((uintptr_t)this) + 8));
+  // 0x0084cad4: [0x14] 为 0 才 blx Ogre::OSEvent::trigger(), 对象基址 = this+8.
+  if (__nf<uint32_t>(this, 0x14) == 0) {
+    reinterpret_cast<Ogre::OSEvent *>(reinterpret_cast<char *>(this) + 8)->trigger();
   }
   return;
 }

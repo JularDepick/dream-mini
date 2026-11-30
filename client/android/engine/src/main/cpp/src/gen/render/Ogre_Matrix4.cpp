@@ -2,6 +2,8 @@
 // class: Ogre::Matrix4
 #include "gen/render/Ogre_Matrix4.h"
 
+#include "gen/render/Ogre_Vector3.h"
+
 // ---- Matrix4 @ 00e56404 (默认构造: 反编译体即空实现, 不动任何元素)
 Ogre::Matrix4::Matrix4()
 {
@@ -65,11 +67,11 @@ void Ogre::Matrix4::det()
 {
 }
 
-void Ogre::Matrix4::getMatrix3(Ogre::Matrix3&)
+void Ogre::Matrix4::getMatrix3(Ogre::Matrix3&) const
 {
 }
 
-void Ogre::Matrix4::getScale(Ogre::Matrix4&)
+void Ogre::Matrix4::getScale(Ogre::Matrix4&) const
 {
 }
 
@@ -82,7 +84,7 @@ undefined4 Ogre::Matrix4::inverse()
   return (undefined4)0;
 }
 
-void Ogre::Matrix4::inverse(Ogre::Matrix4&)
+void Ogre::Matrix4::inverse(Ogre::Matrix4&) const
 {
 }
 
@@ -167,16 +169,41 @@ void Ogre::Matrix4::transformCoord(Ogre::Vector3&, Ogre::Vector3 const&)
 {
 }
 
-void Ogre::Matrix4::transformNormal(Ogre::Vector3&, Ogre::Vector3 const&)
+// ---- transformNormal @ 00e57f54 ----
+// 原库: out = M3x3 * in, 行主序; 三个分量各按 ((x*m0 + y*m4) + z*m8) 归一结合,
+// 写入次序 y,x,z(0x00e57f74 先写 param_2[1]).
+void Ogre::Matrix4::transformNormal(Ogre::Vector3& out, Ogre::Vector3 const& in) const
 {
+  const float* m = reinterpret_cast<float const*>(this);
+  const float x = in.x;
+  const float y = in.y;
+  const float z = in.z;
+  const float oy = (x * m[1] + y * m[5]) + z * m[9];
+  const float ox = (x * m[0] + y * m[4]) + z * m[8];
+  const float oz = (x * m[2] + y * m[6]) + z * m[10];
+  out.x = ox;
+  out.y = oy;
+  out.z = oz;
 }
 
 void Ogre::Matrix4::transformVec4(Ogre::Vector4&, Ogre::Vector4 const&)
 {
 }
 
+// ---- transpose @ 00e57a8c ----
+// 原库原地交换 6 对元素: (0,1)<->(1,0), (0,2)<->(2,0), (0,3)<->(3,0),
+// (1,2)<->(2,1), (1,3)<->(3,1), (2,3)<->(3,2), 即偏移 4<->0x10, 8<->0x20, 0xc<->0x30,
+// 0x18<->0x24, 0x1c<->0x34, 0x2c<->0x38.
 void Ogre::Matrix4::transpose()
 {
+  float* m = reinterpret_cast<float*>(this);
+  float t;
+  t = m[1]; m[1] = m[4]; m[4] = t;
+  t = m[2]; m[2] = m[8]; m[8] = t;
+  t = m[3]; m[3] = m[0xc]; m[0xc] = t;
+  t = m[6]; m[6] = m[9]; m[9] = t;
+  t = m[7]; m[7] = m[0xd]; m[0xd] = t;
+  t = m[0xb]; m[0xb] = m[0xe]; m[0xe] = t;
 }
 
 unsigned int Ogre::Matrix4::HandMode = 0;

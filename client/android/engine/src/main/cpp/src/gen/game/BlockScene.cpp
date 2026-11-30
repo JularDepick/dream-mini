@@ -127,6 +127,10 @@ void BlockScene::setTorchLightColor(Ogre::ColourValue const&)
 }
 
 static_assert(sizeof(BlockScene_layout32) == 140, "sizeof mismatch for BlockScene");
+static_assert(sizeof(void*) == 8 ? sizeof(BlockScene) == 144 : sizeof(BlockScene) == 140,
+              "sizeof mismatch for BlockScene (a64/v7)");  // a64 用 GameScene 的 dsize 76 作起点 (其 sizeof 是 80, 尾部 4 字节对齐填充可复用)
+
+
 static_assert(offsetof(BlockScene_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(BlockScene_layout32, f0014_u8) == 20, "offset mismatch");
 static_assert(offsetof(BlockScene_layout32, f003c_u32) == 60, "offset mismatch");

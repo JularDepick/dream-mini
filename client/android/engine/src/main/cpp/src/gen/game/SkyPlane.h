@@ -42,32 +42,8 @@ public:
   void setCloudDensity(int);  // 0x00dee680
   void setCloudGenFullSpeed(bool);  // 0x00dedbf0
   void setMoonPhrase(int);  // 0x00dedc14
-  // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned int f0004_u32;  // high
-  unsigned int f0008_u32;  // high
-  unsigned int f000c_u32;  // guess
-  unsigned char _pad_0010[46];
-  unsigned char f003e_u8;  // certain
-  unsigned char _pad_003f[1];
-  // f0040_unknown: width unknown (guess)
-  unsigned char _pad_0040[4];
-  unsigned char f0044_u8;  // certain
-  unsigned char _pad_0045[34];
-  // f0067_unknown: width unknown (guess)
-  unsigned char _pad_0067[121];
-  unsigned int f00e0_u32;  // certain
-  unsigned int f00e4_u32;  // certain
-  unsigned char _pad_00e8[17];
-  unsigned char f00f9_u8;  // certain
-  unsigned char _pad_00fa[2];
-  unsigned int f00fc_u32;  // certain
-  unsigned int f0100_u32;  // certain
-  unsigned int f0104_u32;  // certain
-  unsigned int f0108_u32;  // certain
-  unsigned int f010c_u32;  // certain
-  unsigned char _pad_0110[1];
-  unsigned char f0111_u8;  // certain
-  unsigned char _pad_0112[2];
+  // ---- fields (具名成员, 原库 32 位偏移以注释为准; 只列基类尾之后的派生层) ----
+  // 基类范围内另有未知宽度的取址访问: 0x40, 0x67 (反编译证据, 本类不再声明)
   unsigned int f0114_u32;  // certain
   float f0118_f32;  // high
   float f011c_f32;  // high

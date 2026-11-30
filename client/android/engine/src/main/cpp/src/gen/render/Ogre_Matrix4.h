@@ -22,11 +22,11 @@ public:
   void operator*=(Ogre::Matrix4 const& rhs);
   void debugOutput();  // 0x00e58e3c
   void det();  // 0x00e56ba4
-  void getMatrix3(Ogre::Matrix3&);  // 0x00e57ac0
-  void getScale(Ogre::Matrix4&);  // 0x00e57ae8
+  void getMatrix3(Ogre::Matrix3&) const;  // 0x00e57ac0 (_ZNK4Ogre7Matrix410getMatrix3ERNS_7Matrix3E)
+  void getScale(Ogre::Matrix4&) const;  // 0x00e57ae8 (_ZNK...)
   void identity();  // 0x00e56dac
   undefined4 inverse();  // 0x00e57a54
-  void inverse(Ogre::Matrix4&);  // 0x00e56dc0
+  void inverse(Ogre::Matrix4&) const;  // 0x00e56dc0 (_ZNK4Ogre7Matrix47inverseERS0_)
   bool isOrthonormal();  // 0x00e58b18
   void makeOrthoMatrix(float, float, float, float);  // 0x00e587d0
   void makeOrthoMatrix(float, float, float, float, float, float);  // 0x00e5889c
@@ -47,7 +47,8 @@ public:
   void quickInverse();  // 0x00e57a70
   void quickInverse(Ogre::Matrix4&);  // 0x00e57720
   void transformCoord(Ogre::Vector3&, Ogre::Vector3 const&);  // 0x00e57e90
-  void transformNormal(Ogre::Vector3&, Ogre::Vector3 const&);  // 0x00e57f54
+  // 原库符号是 _ZNK4Ogre7Matrix415transformNormalERNS_7Vector3ERKS1_ (const).
+  void transformNormal(Ogre::Vector3&, Ogre::Vector3 const&) const;  // 0x00e57f54
   void transformVec4(Ogre::Vector4&, Ogre::Vector4 const&);  // 0x00e57d58
   void transpose();  // 0x00e57a8c
   // ---- static data members ----

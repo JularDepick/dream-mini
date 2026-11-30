@@ -56,6 +56,8 @@ void ImageMesh_subvt1::_vt4()
 }
 
 static_assert(sizeof(ImageMesh_layout32) == 328, "sizeof mismatch for ImageMesh");
+static_assert(sizeof(void*) == 8 ? sizeof(ImageMesh) == 360 : sizeof(ImageMesh) == 328,
+              "sizeof mismatch for ImageMesh (a64/v7)");
 static_assert(offsetof(ImageMesh_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(ImageMesh_layout32, f003e_u8) == 62, "offset mismatch");
 static_assert(offsetof(ImageMesh_layout32, f0044_u8) == 68, "offset mismatch");

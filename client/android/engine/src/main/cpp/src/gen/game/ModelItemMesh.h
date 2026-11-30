@@ -32,26 +32,8 @@ public:
   // ---- non-virtual member functions ----
   void stopMotion(int);  // 0x00b04120
   void switchModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00b042dc
-  // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[56];
-  // f003c_unknown: width unknown (guess)
-  unsigned char _pad_003c[24];
-  // f0054_unknown: width unknown (guess)
-  unsigned char _pad_0054[68];
-  unsigned int f0098_u32;  // high
-  unsigned int f009c_u32;  // high
-  unsigned int f00a0_u32;  // high
-  unsigned int f00a4_u32;  // high
-  unsigned int f00a8_u32;  // high
-  unsigned int f00ac_u32;  // high
-  unsigned int f00b0_u32;  // high
-  unsigned char _pad_00b4[44];
-  unsigned int f00e0_u32;  // high
-  unsigned char _pad_00e4[48];
-  unsigned int f0114_u32;  // high
-  unsigned char _pad_0118[32];
-  unsigned char f0138_u8;  // guess
-  unsigned char _pad_0139[3];
+  // ---- fields (具名成员, 原库 32 位偏移以注释为准; 只列基类尾之后的派生层) ----
+  // 基类范围内另有未知宽度的取址访问: 0x3c, 0x54 (反编译证据, 本类不再声明)
   unsigned int f013c_ptr;  // high
   unsigned int f0140_ptr;  // high
   unsigned int f0144_ptr;  // high

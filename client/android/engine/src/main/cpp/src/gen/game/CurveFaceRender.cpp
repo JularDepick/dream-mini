@@ -63,6 +63,8 @@ void CurveFaceRender_subvt1::_vt6()
 }
 
 static_assert(sizeof(CurveFaceRender_layout32) == 304, "sizeof mismatch for CurveFaceRender");
+static_assert(sizeof(void*) == 8 ? sizeof(CurveFaceRender) == 336 : sizeof(CurveFaceRender) == 304,
+              "sizeof mismatch for CurveFaceRender (a64/v7)");
 static_assert(offsetof(CurveFaceRender_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(CurveFaceRender_layout32, f0098_u32) == 152, "offset mismatch");
 static_assert(offsetof(CurveFaceRender_layout32, f009c_u32) == 156, "offset mismatch");

@@ -108,6 +108,8 @@ void ParticleNode_subvt1::_vt4()
 }
 
 static_assert(sizeof(ParticleNode_layout32) == 736, "sizeof mismatch for ParticleNode");
+static_assert(sizeof(void*) == 8 ? sizeof(ParticleNode) == 768 : sizeof(ParticleNode) == 736,
+              "sizeof mismatch for ParticleNode (a64/v7)");
 static_assert(offsetof(ParticleNode_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(ParticleNode_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(ParticleNode_layout32, f000c_u32) == 12, "offset mismatch");

@@ -34,59 +34,8 @@ public:
   void transformDirRandom(ParticleUnit&);  // 0x00efe7f0
   void transformParticle(ParticleUnit&, float);  // 0x00efe598
   void updateParticles(float);  // 0x00efe724
-  // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[4];
-  unsigned int f0008_u32;  // guess
-  unsigned int f000c_u32;  // guess
-  unsigned int f0010_u32;  // guess
-  unsigned char _pad_0014[40];
-  float f003c_f32;  // guess
-  float f0040_f32;  // guess
-  unsigned char f0044_u8;  // high
-  unsigned char _pad_0045[3];
-  // f0048_unknown: width unknown (guess)
-  unsigned char _pad_0048[1];
-  unsigned char f0049_u8;  // certain
-  unsigned char _pad_004a[2];
-  float f004c_f32;  // guess
-  float f0050_f32;  // guess
-  float f0054_f32;  // guess
-  unsigned char _pad_0058[4];
-  float f005c_f32;  // guess
-  float f0060_f32;  // guess
-  float f0064_f32;  // guess
-  unsigned char _pad_0068[4];
-  float f006c_f32;  // guess
-  float f0070_f32;  // guess
-  float f0074_f32;  // guess
-  unsigned char _pad_0078[10];
-  // f0082_unknown: width unknown (guess)
-  unsigned char _pad_0082[16];
-  // f0092_unknown: width unknown (guess)
-  unsigned char _pad_0092[6];
-  unsigned int f0098_u32;  // certain
-  unsigned int f009c_u32;  // certain
-  unsigned int f00a0_u32;  // certain
-  unsigned int f00a4_u32;  // certain
-  unsigned int f00a8_u32;  // certain
-  unsigned int f00ac_u32;  // certain
-  unsigned int f00b0_u32;  // certain
-  unsigned char _pad_00b4[12];
-  unsigned int f00c0_u32;  // high
-  unsigned char _pad_00c4[28];
-  unsigned int f00e0_u32;  // certain
-  unsigned int f00e4_u32;  // certain
-  unsigned char _pad_00e8[17];
-  unsigned char f00f9_u8;  // certain
-  unsigned char _pad_00fa[2];
-  unsigned int f00fc_u32;  // certain
-  unsigned int f0100_u32;  // certain
-  unsigned int f0104_u32;  // certain
-  unsigned int f0108_u32;  // certain
-  unsigned int f010c_u32;  // certain
-  unsigned char _pad_0110[1];
-  unsigned char f0111_u8;  // certain
-  unsigned char _pad_0112[2];
+  // ---- fields (具名成员, 原库 32 位偏移以注释为准; 只列基类尾之后的派生层) ----
+  // 基类范围内另有未知宽度的取址访问: 0x48, 0x82, 0x92 (反编译证据, 本类不再声明)
   unsigned int f0114_u32;  // certain
   unsigned int f0118_u32;  // certain
   unsigned int f011c_u32;  // certain
@@ -166,7 +115,6 @@ public:
   unsigned char _pad_0244[132];
   float f02c8_f32;  // certain
   unsigned int f02cc_u32;  // certain
-  // f02d0_unknown: width unknown (guess)
   unsigned char _pad_02d0[8];
   float f02d8_f32;  // guess
   float f02dc_f32;  // guess

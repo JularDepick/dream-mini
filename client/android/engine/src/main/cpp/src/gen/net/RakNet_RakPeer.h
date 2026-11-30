@@ -130,7 +130,8 @@ public:
   undefined8 GetClockDifferentialInt(_cg_ns_RakNet_RakPeer_RemoteSystemStruct*);  // 0x01017ff4
   void GetIndexFromGuid(RakNet::RakNetGUID);  // 0x01018168
   void GetIndexFromSystemAddress(RakNet::SystemAddress, bool);  // 0x01018504
-  void GetLoopbackAddress();  // 0x01019118
+  // 原库 `_ZNK6RakNet7RakPeer18GetLoopbackAddressEv`: 按值返回 SystemAddress (sret=r0, this=r1).
+  RakNet::SystemAddress GetLoopbackAddress();  // 0x01019118
   int GetNumberOfRemoteInitiatedConnections();  // 0x010182ec
   uint GetRakNetSocketFromUserConnectionSocketIndex(unsigned int);  // 0x01019c68
   void GetRemoteSystem(RakNet::AddressOrGUID, bool, bool);  // 0x01018ca4
