@@ -30,7 +30,7 @@ extern "C" void fsin_free(void* p)
 
 namespace Ogre {
 /* orig: 0x00ed0994 / 0x00ed09b4 */
-void LogSetCurParam(char const* param, int line, int level);
+void LogSetCurParam(char const* param, int line, unsigned int level);
 void LogMessage(char const* fmt, ...);
 }  // namespace Ogre
 

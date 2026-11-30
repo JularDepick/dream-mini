@@ -102,7 +102,7 @@ undefined4 LogInit();  // 0x00ed0724
 void LogMessage(char const*, ...);  // 0x00ed09b4
 void LogMessageCrash(char const*, ...);  // 0x00ed0ae8
 void LogRelease();  // 0x00ed07ac
-void LogSetCurParam(char const*, int, int);  // 0x00ed0994
+void LogSetCurParam(char const*, int, unsigned int);  // 0x00ed0994
 void Logout();  // 0x00ee04dc
 void MtaTrackEvent(char const*, char const*, char const*);  // 0x00ee0194
 void Normalize(Ogre::Vector3&);  // 0x00792c0c

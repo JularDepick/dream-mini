@@ -19,7 +19,7 @@ void ProcessNetworkPacket(RakNet::SystemAddress, char const*, int, _cg_ns_RakNet
 void ProcessOfflineNetworkPacket(RakNet::SystemAddress, char const*, int, _cg_ns_RakNet_RakPeer*, RakNet::RakNetSocket2*, bool*, unsigned long long);  // 0x0101bae8
 void RangeNode(int, char const*, unsigned int);  // 0x01029c90
 uint SplitPacketChannelComp(unsigned short const&, RakNet::SplitPacketChannel* const&);  // 0x010248e8
-void StrAndBoolComp(char* const&, StrAndBool const&);  // 0x0102bd20
+int StrAndBoolComp(char* const&, StrAndBool const&);  // 0x0102bd20  strcmp 结果直传
 undefined4 UpdateNetworkLoop(void*);  // 0x01017444
 undefined4 UpdateTCPInterfaceLoop(void*);  // 0x0102ea50
 undefined4 _DLMallocDirectMMap(unsigned int);  // 0x010159fc

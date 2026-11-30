@@ -129,7 +129,7 @@ void LogAddFileHandler(const char* fileName, uint32_t mask);
 // orig: 0x00ed0970
 void LogAddConsoleHandler(uint32_t mask);
 // orig: 0x00ed0994
-void LogSetCurParam(const char* source, int32_t line, int32_t level);
+void LogSetCurParam(const char* source, int32_t line, uint32_t level);
 // orig: 0x00ed09b4
 void LogMessage(const char* fmt, ...) __attribute__((format(printf, 1, 2)));
 // orig: 0x00ed0acc

@@ -151,8 +151,8 @@ undefined4 CWebp::clearBuffer(unsigned char* buf)
 
 // ---- decodeWebpBuffer @ 00e833d4 ----
 // 输出固定 MODE_RGBA(1) 外部内存缓冲, 由调用方 clearBuffer 释放.
-void CWebp::decodeWebpBuffer(unsigned char const* data, unsigned int size,
-                             unsigned char** out, unsigned int* outSize, int* w, int* h)
+int CWebp::decodeWebpBuffer(unsigned char const* data, unsigned int size,
+                            unsigned char** out, unsigned int* outSize, int* w, int* h)
 {
   WebPDecoderConfig cfg;
   std::memset(&cfg, 0, sizeof(cfg));
@@ -161,7 +161,7 @@ void CWebp::decodeWebpBuffer(unsigned char const* data, unsigned int size,
         "F:/trunk/env2/client/miniEngine/OgreMain/render/OgreWebp.cpp", 0xcf, 4);
     LogMessage("WebPInitDecoderConfigInternal failed");
     *out = 0;
-    return;
+    return 1;
   }
   if (WebPGetFeaturesInternal(data, static_cast<size_t>(size), &cfg.input,
                               WEBP_DECODER_ABI_VERSION) != 0) {
@@ -169,7 +169,7 @@ void CWebp::decodeWebpBuffer(unsigned char const* data, unsigned int size,
         "F:/trunk/env2/client/miniEngine/OgreMain/render/OgreWebp.cpp", 0xd5, 4);
     LogMessage("WebPGetFeaturesInternal failed");
     *out = 0;
-    return;
+    return 1;
   }
   const unsigned int width = static_cast<unsigned int>(cfg.input.width);
   const unsigned int height = static_cast<unsigned int>(cfg.input.height);
@@ -181,7 +181,7 @@ void CWebp::decodeWebpBuffer(unsigned char const* data, unsigned int size,
   unsigned char* buf = static_cast<unsigned char*>(std::malloc(total));
   *out = buf;
   if (buf == 0) {
-    return;
+    return 1;
   }
   // output: colorspace=MODE_RGBA(1), is_external_memory=1, u.RGBA{rgba,stride,size}.
   cfg.output.colorspace = MODE_RGBA;
@@ -194,7 +194,7 @@ void CWebp::decodeWebpBuffer(unsigned char const* data, unsigned int size,
         "F:/trunk/env2/client/miniEngine/OgreMain/render/OgreWebp.cpp", 0x108, 2);
     LogMessage("WebPDecode ok");
     WebPFreeDecBuffer(&cfg.output);
-    return;
+    return 0;
   }
   LogSetCurParam(
       "F:/trunk/env2/client/miniEngine/OgreMain/render/OgreWebp.cpp", 0x100, 4);
@@ -202,6 +202,7 @@ void CWebp::decodeWebpBuffer(unsigned char const* data, unsigned int size,
   WebPFreeDecBuffer(&cfg.output);
   std::free(*out);
   *out = 0;
+  return 1;
 }
 
 // ---- cropARRGBA2Webp @ 00e83500 ----

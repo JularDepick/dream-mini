@@ -393,6 +393,255 @@ extern "C" int32_t uRam00a53ac8;
 extern "C" int32_t uRam00a53acc;
 extern "C" int32_t uRam00a53ad0;
 
+// ===================== 32 位红黑树仿真 =====================
+// 原库对象从 +0x00 起是 4 字节虚表指针; 宿主 aarch64 上是 8 字节, 因此原库偏移进宿主对象
+// 要整体右移 (sizeof(void*) - 4) 字节. armv7 上该值为 0, 两侧 ABI 用同一份代码.
+namespace {
+
+enum : unsigned int {
+  tcRbColor = 0x04,   // 树 + 0x04: 头结点颜色 (_M_color)
+  tcRbRoot = 0x08,    // 树 + 0x08: 根
+  tcRbLeft = 0x0c,    // 树 + 0x0c: 最左 (header._M_left)
+  tcRbRight = 0x10,   // 树 + 0x10: 最右 (header._M_right)
+  tcRbCount = 0x14    // 树 + 0x14: 元素数
+};
+
+inline unsigned int tcR32(unsigned int uAddr)
+{
+  return *reinterpret_cast<unsigned int *>(static_cast<uintptr_t>(uAddr));
+}
+
+inline void tcW32(unsigned int uAddr, unsigned int uVal)
+{
+  *reinterpret_cast<unsigned int *>(static_cast<uintptr_t>(uAddr)) = uVal;
+}
+
+inline unsigned char tcR8(unsigned int uAddr)
+{
+  return *reinterpret_cast<unsigned char *>(static_cast<uintptr_t>(uAddr));
+}
+
+inline void tcW8(unsigned int uAddr, unsigned char uVal)
+{
+  *reinterpret_cast<unsigned char *>(static_cast<uintptr_t>(uAddr)) = uVal;
+}
+
+inline unsigned int tcAddr(void const *p) { return (unsigned int)(uintptr_t)p; }
+inline void *tcPtr(unsigned int uAddr) { return reinterpret_cast<void *>((uintptr_t)uAddr); }
+
+// 原库 32 位对象基址 (含 4 字节 vptr) -> 宿主对象内同一成员的地址
+inline unsigned int tcSelf(void const *pThis)
+{
+  return tcAddr(pThis) + (unsigned int)(sizeof(void *) - 4);
+}
+
+inline unsigned int tcTreeBase(void const *pThis, unsigned int uOff) { return tcSelf(pThis) + uOff; }
+inline TouchRbTree32 &tcTree(void const *pThis, unsigned int uOff)
+{
+  return *reinterpret_cast<TouchRbTree32 *>(tcPtr(tcTreeBase(pThis, uOff)));
+}
+
+inline unsigned int tcNdParent(unsigned int uNode) { return tcR32(uNode + 0x04); }
+inline unsigned int tcNdLeft(unsigned int uNode) { return tcR32(uNode + 0x08); }
+inline unsigned int tcNdRight(unsigned int uNode) { return tcR32(uNode + 0x0c); }
+
+void tcRbRotateLeft(unsigned int uX, unsigned int uHeader)
+{
+  unsigned int uRoot = tcR32(uHeader + 0x04);
+  unsigned int uY = tcNdRight(uX);
+  tcW32(uX + 0x0c, tcNdLeft(uY));
+  if (tcNdLeft(uY) != 0) {
+    tcW32(tcNdLeft(uY) + 0x04, uX);
+  }
+  unsigned int uParent = tcNdParent(uX);
+  tcW32(uY + 0x04, uParent);
+  if (uX == uRoot) {
+    tcW32(uHeader + 0x04, uY);
+  } else if (uX == tcNdLeft(uParent)) {
+    tcW32(uParent + 0x08, uY);
+  } else {
+    tcW32(uParent + 0x0c, uY);
+  }
+  tcW32(uY + 0x08, uX);
+  tcW32(uX + 0x04, uY);
+}
+
+void tcRbRotateRight(unsigned int uX, unsigned int uHeader)
+{
+  unsigned int uRoot = tcR32(uHeader + 0x04);
+  unsigned int uY = tcNdLeft(uX);
+  tcW32(uX + 0x08, tcNdRight(uY));
+  if (tcNdRight(uY) != 0) {
+    tcW32(tcNdRight(uY) + 0x04, uX);
+  }
+  unsigned int uParent = tcNdParent(uX);
+  tcW32(uY + 0x04, uParent);
+  if (uX == uRoot) {
+    tcW32(uHeader + 0x04, uY);
+  } else if (uX == tcNdRight(uParent)) {
+    tcW32(uParent + 0x0c, uY);
+  } else {
+    tcW32(uParent + 0x08, uY);
+  }
+  tcW32(uY + 0x0c, uX);
+  tcW32(uX + 0x04, uY);
+}
+
+// _Rb_tree_insert_and_rebalance (原库 0x0185ec2c)
+void tcRbInsertRebalance(bool bLeft, unsigned int uNode, unsigned int uParent, unsigned int uHeader)
+{
+  tcW32(uNode + 0x04, uParent);
+  tcW32(uNode + 0x08, 0);
+  tcW32(uNode + 0x0c, 0);
+  tcW32(uNode + 0x00, 0);
+  if (bLeft) {
+    tcW32(uParent + 0x08, uNode);
+    if (uParent == uHeader) {
+      tcW32(uHeader + 0x04, uNode);
+      tcW32(uHeader + 0x0c, uNode);
+    } else if (uParent == tcNdLeft(uHeader)) {
+      tcW32(uHeader + 0x08, uNode);
+    }
+  } else {
+    tcW32(uParent + 0x0c, uNode);
+    if (uParent == tcNdRight(uHeader)) {
+      tcW32(uHeader + 0x0c, uNode);
+    }
+  }
+  unsigned int uX = uNode;
+  while (uX != tcR32(uHeader + 0x04) && tcR32(tcNdParent(uX)) == 0) {
+    unsigned int uGrand = tcNdParent(tcNdParent(uX));
+    if (tcNdParent(uX) == tcNdLeft(uGrand)) {
+      unsigned int uUncle = tcNdRight(uGrand);
+      if (uUncle != 0 && tcR32(uUncle) == 0) {
+        tcW32(tcNdParent(uX) + 0x00, 1);
+        tcW32(uUncle + 0x00, 1);
+        tcW32(uGrand + 0x00, 0);
+        uX = uGrand;
+      } else {
+        if (uX == tcNdRight(tcNdParent(uX))) {
+          uX = tcNdParent(uX);
+          tcRbRotateLeft(uX, uHeader);
+        }
+        tcW32(tcNdParent(uX) + 0x00, 1);
+        tcW32(uGrand + 0x00, 0);
+        tcRbRotateRight(uGrand, uHeader);
+      }
+    } else {
+      unsigned int uUncle = tcNdLeft(uGrand);
+      if (uUncle != 0 && tcR32(uUncle) == 0) {
+        tcW32(tcNdParent(uX) + 0x00, 1);
+        tcW32(uUncle + 0x00, 1);
+        tcW32(uGrand + 0x00, 0);
+        uX = uGrand;
+      } else {
+        if (uX == tcNdLeft(tcNdParent(uX))) {
+          uX = tcNdParent(uX);
+          tcRbRotateRight(uX, uHeader);
+        }
+        tcW32(tcNdParent(uX) + 0x00, 1);
+        tcW32(uGrand + 0x00, 0);
+        tcRbRotateLeft(uGrand, uHeader);
+      }
+    }
+  }
+  tcW32(tcR32(uHeader + 0x04) + 0x00, 1);
+}
+
+// map<char,bool>::operator[]: 键在结点 +0x10 (1 字节), 值在 +0x11; 结点 0x14 字节.
+unsigned int tcMapByteAt(TouchRbTree32 &t, unsigned char uKey)
+{
+  unsigned int uTree = tcAddr(&t);
+  unsigned int uHeader = uTree + tcRbColor;
+  unsigned int uParent = uHeader;
+  unsigned int uCur = tcR32(uTree + tcRbRoot);
+  bool bLeft = true;
+  while (uCur != 0) {
+    unsigned char uCurKey = tcR8(uCur + 0x10);
+    uParent = uCur;
+    if (uKey < uCurKey) {
+      bLeft = true;
+      uCur = tcNdLeft(uCur);
+    } else if (uCurKey < uKey) {
+      bLeft = false;
+      uCur = tcNdRight(uCur);
+    } else {
+      return uCur;
+    }
+  }
+  unsigned int uNode = tcAddr(::operator new(0x14));
+  tcW32(uNode + 0x00, 0);
+  tcW32(uNode + 0x04, 0);
+  tcW32(uNode + 0x08, 0);
+  tcW32(uNode + 0x0c, 0);
+  tcW8(uNode + 0x10, uKey);
+  tcW8(uNode + 0x11, 0);
+  tcRbInsertRebalance(bLeft, uNode, uParent, uHeader);
+  tcW32(uTree + tcRbCount, tcR32(uTree + tcRbCount) + 1);
+  return uNode;
+}
+
+// map<int,bool>::operator[]: 键在结点 +0x10 (4 字节), 值在 +0x14; 结点 0x18 字节.
+unsigned int tcMapIntAt(TouchRbTree32 &t, int nKey)
+{
+  unsigned int uTree = tcAddr(&t);
+  unsigned int uHeader = uTree + tcRbColor;
+  unsigned int uParent = uHeader;
+  unsigned int uCur = tcR32(uTree + tcRbRoot);
+  bool bLeft = true;
+  while (uCur != 0) {
+    int nCurKey = (int)tcR32(uCur + 0x10);
+    uParent = uCur;
+    if (nKey < nCurKey) {
+      bLeft = true;
+      uCur = tcNdLeft(uCur);
+    } else if (nCurKey < nKey) {
+      bLeft = false;
+      uCur = tcNdRight(uCur);
+    } else {
+      return uCur;
+    }
+  }
+  unsigned int uNode = tcAddr(::operator new(0x18));
+  tcW32(uNode + 0x00, 0);
+  tcW32(uNode + 0x04, 0);
+  tcW32(uNode + 0x08, 0);
+  tcW32(uNode + 0x0c, 0);
+  tcW32(uNode + 0x10, (unsigned int)nKey);
+  tcW8(uNode + 0x14, 0);
+  tcRbInsertRebalance(bLeft, uNode, uParent, uHeader);
+  tcW32(uTree + tcRbCount, tcR32(uTree + tcRbCount) + 1);
+  return uNode;
+}
+
+// _Rb_tree::_M_erase: 先递归右子树, 再释放值与结点, 转左子树继续
+void tcRbEraseSubtree(unsigned int uNode, void (*pfnValue)(unsigned int))
+{
+  while (uNode != 0) {
+    tcRbEraseSubtree(tcNdRight(uNode), pfnValue);
+    pfnValue(uNode);
+    unsigned int uNext = tcNdLeft(uNode);
+    ::operator delete(tcPtr(uNode));
+    uNode = uNext;
+  }
+}
+
+void tcRbValueNothing(unsigned int) {}
+
+// clear(): _M_erase(root) 之后复位根/左右/计数 (颜色不动)
+void tcRbClear(TouchRbTree32 &t, void (*pfnValue)(unsigned int))
+{
+  unsigned int uTree = tcAddr(&t);
+  tcRbEraseSubtree(tcR32(uTree + tcRbRoot), pfnValue);
+  tcW32(uTree + tcRbRoot, 0);
+  tcW32(uTree + tcRbLeft, uTree + tcRbColor);
+  tcW32(uTree + tcRbRight, uTree + tcRbColor);
+  tcW32(uTree + tcRbCount, 0);
+}
+
+}  // namespace
+
+
 // ---- 翻译依赖: 未解析的跨类符号退化为变参桩/零槽, 语义为空 ----
 static int stub_TouchControl_ActorVehicleAssemble_GetPartOverheatPercent(...) { return 0; }
 static int stub_TouchControl_ActorVehicleAssemble_checkifOverheatPartCanWork(...) { return 0; }
@@ -515,7 +764,7 @@ TouchControl::~TouchControl()
     intptr_t iVar2;
 
     __m<uint8_t>(this) = *(intptr_t *)((uintptr_t)iRam00a4c5c0 + 0xa4c4a2) + 8;
-    __ma<uint8_t>(&this->_pad_0036, 1) = 0;
+    __ma<uint8_t>(reinterpret_cast<unsigned char *>(&this->mKeyUp) + 2, 1) = 0;
     __ma<uint8_t>(&this->_pad_00be, 1) = 0;
     if (__ma<uint8_t>(&this->_pad_00cd, 1) != 0) {
       ::operator delete((void *)0);
@@ -570,42 +819,76 @@ TouchControl::~TouchControl()
     return;
 }
 
-undefined1 TouchControl::GetButton(UIButtonKey)
+// ---- GetButton @ 00a50914
+// map<int,bool>::operator[] (树 @ 0x1d4, 结点 0x18, 键 +0x10 / 值 +0x14), 缺失即插 false.
+undefined1 TouchControl::GetButton(UIButtonKey eKey)
 {
-  return (undefined1)0;
+  return tcR8(tcMapIntAt(tcTree(this, 0x1d4), (int)eKey) + 0x14);
 }
 
-undefined1 TouchControl::GetButtonDown(UIButtonKey)
+// ---- GetButtonDown @ 00a509c0
+// 同 GetButton, 树 @ 0x1ec.
+undefined1 TouchControl::GetButtonDown(UIButtonKey eKey)
 {
-  return (undefined1)0;
+  return tcR8(tcMapIntAt(tcTree(this, 0x1ec), (int)eKey) + 0x14);
 }
 
-undefined1 TouchControl::GetButtonUp(UIButtonKey)
+// ---- GetButtonUp @ 00a50864
+// 同 GetButton, 树 @ 0x204.
+undefined1 TouchControl::GetButtonUp(UIButtonKey eKey)
 {
-  return (undefined1)0;
+  return tcR8(tcMapIntAt(tcTree(this, 0x204), (int)eKey) + 0x14);
 }
 
-undefined1 TouchControl::GetKey(int)
+// ---- GetKey @ 00a50d34
+// map<char,bool>::operator[] (树 @ 0x1c, 结点 0x14, 键 +0x10 / 值 +0x11), 缺失即插 false.
+undefined1 TouchControl::GetKey(int nKey)
 {
-  return (undefined1)0;
+  return tcR8(tcMapByteAt(tcTree(this, 0x1c), (unsigned char)nKey) + 0x11);
 }
 
-undefined1 TouchControl::GetKeyDown(int)
+// ---- GetKeyDown @ 00a50ea4
+// 同 GetKey, 树 @ 0x4c (计数落在 0x60).
+undefined1 TouchControl::GetKeyDown(int nKey)
 {
-  return (undefined1)0;
+  return tcR8(tcMapByteAt(tcTree(this, 0x4c), (unsigned char)nKey) + 0x11);
 }
 
-undefined1 TouchControl::GetKeyUp(int)
+// ---- GetKeyUp @ 00a50dec
+// 同 GetKey, 树 @ 0x34 (计数落在 0x48).
+undefined1 TouchControl::GetKeyUp(int nKey)
 {
-  return (undefined1)0;
+  return tcR8(tcMapByteAt(tcTree(this, 0x34), (unsigned char)nKey) + 0x11);
 }
 
-void TouchControl::ResetKey(int)
+// ---- ResetKey @ 00a50f5c
+// 树 @ 0x1c 的 operator[] 之后把值清 0 (缺失时也会建结点, 与原库一致).
+void TouchControl::ResetKey(int nKey)
 {
+  tcW8(tcMapByteAt(tcTree(this, 0x1c), (unsigned char)nKey) + 0x11, 0);
 }
 
+// ---- ResetAllInput @ 00a50528
+// 依次清空 12 棵容器树并把头结点复位:
+//   0x1c/0x34/0x4c 字节键表 (结点 0x14), 0x68/0x7c/0x94 整数键表,
+//   0x1d4/0x1ec/0x204 按键表 (结点 0x18), 0x21c/0x234 另外两棵整数键表.
+// 末尾再用 0x204 那棵树的 operator[] 把 1 号与 0x0e 号按位置 1.
 void TouchControl::ResetAllInput()
 {
+  tcRbClear(tcTree(this, 0x1c), tcRbValueNothing);
+  tcRbClear(tcTree(this, 0x34), tcRbValueNothing);
+  tcRbClear(tcTree(this, 0x4c), tcRbValueNothing);
+  tcRbClear(tcTree(this, 0x68), tcRbValueNothing);
+  tcRbClear(tcTree(this, 0x7c), tcRbValueNothing);
+  tcRbClear(tcTree(this, 0x94), tcRbValueNothing);
+  tcRbClear(tcTree(this, 0x1d4), tcRbValueNothing);
+  tcRbClear(tcTree(this, 0x1ec), tcRbValueNothing);
+  tcRbClear(tcTree(this, 0x204), tcRbValueNothing);
+  tcRbClear(tcTree(this, 0x21c), tcRbValueNothing);
+  tcRbClear(tcTree(this, 0x234), tcRbValueNothing);
+  // 原库只复位了这 11 棵 (0xac/0xc4 两棵在 ResetAllInput 里没有出现)
+  tcW8(tcMapIntAt(tcTree(this, 0x204), 1) + 0x14, 1);
+  tcW8(tcMapIntAt(tcTree(this, 0x204), 0x0e) + 0x14, 1);
 }
 
 void TouchControl::GetDpadValueRaw(float&, float&)
@@ -726,11 +1009,11 @@ undefined4 TouchControl::GetAxis(int)
   return (undefined4)0;
 }
 
-// GetRockerTouchDy @ 00a4b5ac
-void TouchControl::GetRockerTouchDy()
+// ---- GetRockerTouchDy @ 00a4b5ac
+// 原库返回 (float)this->0x26c (0x00a4b5ae 的池值 0x9b<<2), 符号表标 void, 真实返回 float.
+float TouchControl::GetRockerTouchDy()
 {
-    __fb((float)(int32_t)__w32(__m<uint32_t>(&this->f026c_u32)));
-    return;
+  return (float)(int)tcR32(tcSelf(this) + 0x26c);
 }
 
 uint TouchControl::IsInControl(int, int, int&)
@@ -1070,22 +1353,12 @@ static_assert(offsetof(TouchControl_layout32, f000c_u32) == 12, "offset mismatch
 static_assert(offsetof(TouchControl_layout32, f0010_u32) == 16, "offset mismatch");
 static_assert(offsetof(TouchControl_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(TouchControl_layout32, f0018_u32) == 24, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f0020_u32) == 32, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f0024_u32) == 36, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f0028_u32) == 40, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f002c_u32) == 44, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f0030_u32) == 48, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f0035_u8) == 53, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f0038_u32) == 56, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f003c_u32) == 60, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f0040_u32) == 64, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f0044_u32) == 68, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f0048_u32) == 72, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f0050_u32) == 80, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f0054_u32) == 84, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f0058_u32) == 88, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f005c_u32) == 92, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f0060_u32) == 96, "offset mismatch");
+static_assert(offsetof(TouchControl_layout32, mKeyGet) == 0x1c, "offset mismatch");
+static_assert(offsetof(TouchControl_layout32, mKeyUp) == 0x34, "offset mismatch");
+static_assert(offsetof(TouchControl_layout32, mKeyDown) == 0x4c, "offset mismatch");
+static_assert(offsetof(TouchControl_layout32, mButtonGet) == 0x1d4, "offset mismatch");
+static_assert(offsetof(TouchControl_layout32, mButtonDown) == 0x1ec, "offset mismatch");
+static_assert(offsetof(TouchControl_layout32, mButtonUp) == 0x204, "offset mismatch");
 static_assert(offsetof(TouchControl_layout32, f0066_u8) == 102, "offset mismatch");
 static_assert(offsetof(TouchControl_layout32, f0068_u32) == 104, "offset mismatch");
 static_assert(offsetof(TouchControl_layout32, f006c_u32) == 108, "offset mismatch");
@@ -1174,21 +1447,6 @@ static_assert(offsetof(TouchControl_layout32, f01c4_u32) == 452, "offset mismatc
 static_assert(offsetof(TouchControl_layout32, f01c8_u32) == 456, "offset mismatch");
 static_assert(offsetof(TouchControl_layout32, f01cc_u32) == 460, "offset mismatch");
 static_assert(offsetof(TouchControl_layout32, f01d0_u32) == 464, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f01d8_u32) == 472, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f01dc_u32) == 476, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f01e0_u32) == 480, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f01e4_u32) == 484, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f01e8_u32) == 488, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f01f0_u32) == 496, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f01f4_u32) == 500, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f01f8_u32) == 504, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f01fc_u32) == 508, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f0200_u32) == 512, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f0208_u32) == 520, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f020c_u32) == 524, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f0210_u32) == 528, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f0214_u32) == 532, "offset mismatch");
-static_assert(offsetof(TouchControl_layout32, f0218_u32) == 536, "offset mismatch");
 static_assert(offsetof(TouchControl_layout32, f0220_u32) == 544, "offset mismatch");
 static_assert(offsetof(TouchControl_layout32, f0224_u32) == 548, "offset mismatch");
 static_assert(offsetof(TouchControl_layout32, f0228_u32) == 552, "offset mismatch");

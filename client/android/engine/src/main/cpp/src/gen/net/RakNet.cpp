@@ -3,7 +3,9 @@
 #include "gen/net/RakNet.h"
 #include "gen/net/netrt.h"
 #include "gen/net/RakNet_SystemAddress.h"
+#include "gen/net/RakNet_SplitPacketChannel.h"
 #include <stdlib.h>
+#include <string.h>
 #include <sys/time.h>
 
 namespace {
@@ -924,24 +926,29 @@ void RakNet::RangeNode(int n1, char const* p2, unsigned int n3)
 // ---- SplitPacketChannelComp @ 010248e8
 uint RakNet::SplitPacketChannelComp(unsigned short const& p1, RakNet::SplitPacketChannel* const& p2)
 {
-  uint16_t uVar1 = 0;
-  uint32_t uVar2 = 0;
-  uVar1 = ((uint32_t)__unres());
-if (0) {
-  uVar2 = 0xffffffff;
+  // 0x010248e8: ldr r2,[r1] / ldrh r3,[r0] / ldr r2,[r2,#8] / ldr r2,[r2] /
+  // ldrh r0,[r2,#0xe] / cmp r3,r0 / blo -> return -1 / 否则 return (r3 != r0).
+  // 即用分片组号与最早到达的内部包比较: 小于返回 -1, 不等返回 1, 相等返回 0.
+  const RakNet::InternalPacketPrefix *first =
+      reinterpret_cast<RakNet::InternalPacketPrefix const *>(p2->splitPacketList[0]);
+  const unsigned short key = *(unsigned short const *)&p1;
+  const unsigned short val = first->splitPacketId;
+
+  if (key < val)
+  {
+    return 0xffffffffu;
   }
-  else {
-// 编译降级: uVar2 = (uint)(__nf<uint16_t>(this, 0x0) != uVar1);
-  }
-  return uVar2;
+  return (uint)(key != val);
 }
 
 // ---- StrAndBoolComp @ 0102bd20
-void RakNet::StrAndBoolComp(char* const& p1, StrAndBool const& p2)
+int RakNet::StrAndBoolComp(char* const& p1, StrAndBool const& p2)
 {
-  uintptr_t x3 = 0;
-// 编译降级: __unres(__nf<uint32_t>(this, 0x0),((uint32_t)__unres()),p2,x3,x3);
-  return;
+  // 0x0102bd20: push {r3,lr} / ldr r0,[r0] / ldr r1,[r1] / blx strcmp / pop {r3,pc}.
+  // 两个实参各只取首字: p1 是 char* 的引用, p2 是 StrAndBool 且首字段就是 char*.
+  // 返回值即 strcmp 结果 (尾调用原样返回 r0).
+  char *const *pstr = reinterpret_cast<char *const *>(&p2);
+  return ::strcmp(p1, *pstr);
 }
 
 // ---- UpdateNetworkLoop @ 01017444

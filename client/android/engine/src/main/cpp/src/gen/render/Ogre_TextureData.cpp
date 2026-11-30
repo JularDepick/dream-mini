@@ -1,8 +1,8 @@
 // class: Ogre::TextureData
 // 逐函数对照 temp/trials/decompile-all/out/Ogre__TextureData.c (0x00eee81c..0x00ef7988).
-// 说明: 编解码类入口 (Jpg/Webp/Png/PVR/DDS/KTX/PKM/Gif) 依赖外部解码库封装
-// (CJpg/CWebp/CGif/lodepng/IsPVRFile), 本批保留签名与原库返回值约定, 待接入解码;
-// 其余逻辑函数按反编译逐条转写.
+// 说明: 编解码类入口 (Jpg/Webp/Png/PVR/DDS/KTX/PKM/Gif) 全部落地: Jpg/Png 走
+// CJpg/lodepng, Webp 走 CWebp, Gif 走 CGif 四类, PVR/DDS/KTX/PKM 走本文件内的
+// 头解析; IsPVRFile 仍在 gen 侧. 全部按反编译逐条转写.
 #include "gen/render/Ogre_TextureData.h"
 
 #include <cstdlib>
@@ -11,9 +11,14 @@
 #include <zlib.h>
 
 #include "gen/fs/MemStat.h"
+#include "gen/render/Ogre_CGif_CGifAnimate.h"
+#include "gen/render/Ogre_CGif_CGifDevice.h"
+#include "gen/render/Ogre_CGif_CGifFrame.h"
 #include "gen/render/Ogre_CJpg.h"
+#include "gen/render/Ogre_CWebp.h"
 #include "ogre/render/OgreRecordSupport.h"
 #include "ogre/utils/OgreDataStream.h"
+#include "ogre/utils/OgreFileManager.h"
 #include "ogre/utils/OgreMemoryDataStream.h"
 #include "gen/render/Ogre_Archive.h"
 #include "gen/render/Ogre_HardwarePixelBufferManager.h"
@@ -312,8 +317,10 @@ void TextureData::clearColor(int r, int g, int b, int a)
 }
 
 // ---- loadFromOtherImage @ 00ef07cc
-undefined4 TextureData::loadFromOtherImage(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, Ogre::DataStream*, int)
+// 原库函数体只有两句: setDebugName(name) 后直接返回 1(没有读流、没有改描述块).
+undefined4 TextureData::loadFromOtherImage(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const name, Ogre::DataStream*, int)
 {
+  setDebugName(name);
   return (undefined4)1;
 }
 
@@ -1365,21 +1372,46 @@ undefined4 TextureData::loadFromKTXBuffer(Ogre::DataStream* stream, int)
 }
 
 // ---- loadFromKTX @ 00ef7510
+// 先载主纹理, 成功后在扩展名前插入 "_alpha" 再查一次文件(xxx.ktx -> xxx_alpha.ktx),
+// 打开成功后新建一个 TextureData 把该分块装进去, 挂到 mpAlphaTexture(+0x58) 链上;
+// 分块装载失败只释放那个 TextureData, 流不关(与原库一致). 返回主纹理的载入结果.
 int TextureData::loadFromKTX(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const name, Ogre::DataStream* stream, int flag)
 {
-  // 原库: 先 loadFromKTXBuffer 载入主纹理, 成功后再在文件名后拼 "_alpha" 找同族
-  // Alpha 分块(KTX 文件名形如 xxx.ktx + "_alpha"), 由 FileManager 打开后挂到
-  // mpAlphaTexture 链上. 拼名/开文件两段都依赖 std::string 形参口径, 与 render-9
-  // 对 gif 的处理一致, 这里只保留主纹理载入并把 Alpha 链缺口注明.
-  return static_cast<int>(loadFromKTXBuffer(stream, flag));
+  const int ret = static_cast<int>(loadFromKTXBuffer(stream, flag));
+  if (ret != 0) {
+    // 原库 0x01870bf8 = rfind(char, npos): 取最后一个 '.' 的位置; 无扩展名时为 npos,
+    // 此时原库的 substr 会抛 out_of_range(本工程 -fno-exceptions), 这里跳过 Alpha 探路.
+    const std::string::size_type dot = name.rfind('.');
+    if (dot != std::string::npos) {
+      std::string alphaName(name, 0, dot);
+      alphaName += "_alpha";
+      alphaName += name.substr(dot);
+      Ogre::DataStream* alphaStream =
+          Ogre::FileManager::getSingleton().openFile(alphaName.c_str(), true);
+      if (alphaStream != 0) {
+        Ogre::TextureData* alpha = new Ogre::TextureData();
+        if (loadFromKTXBuffer(alphaStream, flag) == 0) {
+          alpha->release();
+        } else {
+          mpAlphaTexture = alpha;
+          delete alphaStream;
+        }
+      }
+    }
+  }
+  return ret;
 }
 
 // ---- loadFromDDS @ 00ef28a8
-undefined4 TextureData::loadFromDDS(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, Ogre::DataStream* stream)
+undefined4 TextureData::loadFromDDS(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const name, Ogre::DataStream* stream)
 {
+  // 原库入口第一条就是 Resource::setDebugName(std::string const&)(0x00ee26b0),
+  // 与 loadFromPNG/Jpg/Webp/Gif/PVRImage 一致; 早期批次漏了这一句.
+  setDebugName(name);
   if (stream == 0) {
     Ogre::LogSetCurParam(kLogSource, 0x5b4, 4);
-    Ogre::LogMessage("load texture file error: %s", "(null stream)");
+    // 原库把 std::string 对象当 %s 实参传进去(日志文本本来就是乱的), 重建侧传真实 C 串.
+    Ogre::LogMessage("load texture file error: %s", name.c_str());
     return 0;
   }
   DDSHeader header;
@@ -1703,24 +1735,177 @@ int TextureData::loadFromJpg(_cg_tmpl_std_basic_string_char_std_char_traits_char
 }
 
 // ---- loadFromWebp @ 00ef1c04
-int TextureData::loadFromWebp(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, Ogre::DataStream*, int)
+// 解码走 CWebp::decodeWebpBuffer(返回 0 成功), 像素固定 RGBA8; 源行从第 0 行递增
+// (与 Jpg 的上下翻转相反), 32 位按渲染后端交换 R/B, 24 位取两侧通道; flags 低 8 位是 mipmap 粒度,
+// 0x100 预乘 Alpha, 0x200 转 16 位, 0x800 清 +0x0c 标志字节, 0x7ff 高 3 位到 mUnk44.
+int TextureData::loadFromWebp(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const name, Ogre::DataStream* stream, int flags)
 {
-  // 依赖 Ogre_CWebp 的内存解码入口与 ABI 尺寸(另一批正在修), 本批只保留签名.
-  return 0;
+  setDebugName(name);
+  unsigned char* pixels = 0;
+  unsigned int outSize = 0;
+  int width = 0;
+  int height = 0;
+  const int decoded = Ogre::CWebp::decodeWebpBuffer(
+      static_cast<unsigned char const*>(stream->getMemoryImage()),
+      static_cast<unsigned int>(stream->size()), &pixels, &outSize, &width, &height);
+  if (decoded != 0) {
+    Ogre::LogSetCurParam(kLogSource, 0x869, 2);
+    Ogre::LogMessage("[%s] can not decode as webp.", name.c_str());
+    return 0;
+  }
+  mUnk44 = static_cast<unsigned char>((static_cast<unsigned int>(flags) & 0x7ffu) >> 10);
+  if ((flags & 0x800) != 0) {
+    mFlag0c = 0;
+  }
+  mType = 0;
+  mWidth = static_cast<unsigned int>(width);
+  mHeight = static_cast<unsigned int>(height);
+  mDepth = 1;
+  mMipmapCount = 1;
+  mFormat = 0xc;
+  mUnk30 = 0;
+  const int renderType = static_cast<int>(Ogre::record::getRenderType());
+  Ogre::SurfaceData* surface = newSurface(0);
+  const unsigned int rowBytes = static_cast<unsigned int>(width) << 2;
+  if (height != 0) {
+    const int firstColor = (renderType == 1) ? 2 : 0;
+    const int thirdColor = (renderType == 1) ? 0 : 2;
+    for (int row = 0; row < height; ++row) {
+      unsigned char* dst = reinterpret_cast<unsigned char*>(
+          surface->getRowBits(static_cast<unsigned int>(row), 0));
+      // WebP 与 Jpg 不同: 源行从 0 递增, 不做上下翻转.
+      unsigned char const* src = pixels + static_cast<size_t>(rowBytes) * static_cast<size_t>(row);
+      if (mFormat == 0xc) {
+        unsigned char* const rowStart = dst;
+        if (renderType == 1) {
+          for (int x = 0; x < width; ++x) {
+            dst[0] = src[2];
+            dst[1] = src[1];
+            dst[2] = src[0];
+            dst[3] = src[3];
+            dst += 4;
+            src += 4;
+          }
+        } else {
+          std::memcpy(dst, src, static_cast<size_t>(rowBytes));
+        }
+        if ((flags & 0x100) != 0) {
+          premultiplyAlphaRow(rowStart, static_cast<unsigned int>(width));
+        }
+      } else if (width != 0) {
+        for (int x = 0; x < width; ++x) {
+          dst[0] = src[firstColor];
+          dst[1] = src[1];
+          dst[2] = src[thirdColor];
+          dst += 3;
+          src += 4;
+        }
+      }
+    }
+  }
+  mSurfaces.push_back(surface);
+  mMipmapGranularity = static_cast<unsigned int>(flags) & 0xffu;
+  if (mUnk44 == 0) {
+    genMipmaps(flags & 0xff, 0, 0);
+  }
+  if ((flags & 0x200) != 0) {
+    // 与 Jpg 的 convertToBit16(0) 不同, WebP 把 "是否 32 位" 当实参传进去.
+    convertToBit16((mFormat == 0xc) ? 1 : 0);
+  }
+  Ogre::CWebp::clearBuffer(pixels);
+  return 1;
 }
 
 // ---- loadFromGif @ 00ef2c1c
-int TextureData::loadFromGif(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, Ogre::DataStream*, int)
+// 原库: 建 CGifDevice 用流缓冲解 gif, 成功再建 CGifAnimate 取首帧像素(RGBA8),
+// 逐行写进新 SurfaceData。Gif 没有预乘 Alpha 与 16 位转换分支, 源行不翻转.
+int TextureData::loadFromGif(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const name, Ogre::DataStream* stream, int flags)
 {
-  // 依赖 CGif 共享表与 gif 解码路径 (render-9 已注明 giflib 与 std::string 两处缺口).
-  return 0;
+  setDebugName(name);
+  Ogre::LogSetCurParam(kLogSource, 0x8ba, 2);
+  Ogre::LogMessage("[%s] try decode as jpg.", name.c_str());
+  void* data = stream->getMemoryImage();
+  int result = 0;
+  if (data != 0) {
+    Ogre::CGif::CGifDevice device;
+    result = static_cast<int>(device.LoadGifByMemory(data, static_cast<unsigned int>(stream->size())));
+    if (result != 0) {
+      Ogre::CGif::CGifAnimate animate(&device);
+      Ogre::CGif::CGifFrame* frame = animate.LoadFirstFrame();
+      if (frame == 0) {
+        result = 0;
+      } else {
+        unsigned char* src = frame->mBuffer.pixelData();
+        const unsigned int width = animate.mWidth;
+        const unsigned int height = animate.mHeight;
+        mUnk44 = static_cast<unsigned char>((static_cast<unsigned int>(flags) & 0x7ffu) >> 10);
+        if ((flags & 0x800) != 0) {
+          mFlag0c = 0;
+        }
+        mWidth = width;
+        mType = 0;
+        mHeight = height;
+        mDepth = 1;
+        mMipmapCount = 1;
+        mFormat = 0xc;
+        mUnk30 = 0;
+        const int renderType = static_cast<int>(Ogre::record::getRenderType());
+        Ogre::SurfaceData* surface = newSurface(0);
+        const unsigned int rowBytes = width << 2;
+        if (height != 0) {
+          const int firstColor = (renderType == 1) ? 2 : 0;
+          const int thirdColor = (renderType == 1) ? 0 : 2;
+          for (unsigned int row = 0; row < height; ++row) {
+            unsigned char* dst = reinterpret_cast<unsigned char*>(surface->getRowBits(row, 0));
+            if (mFormat == 0xc) {
+              if (renderType != 1) {
+                std::memcpy(dst, src, static_cast<size_t>(rowBytes));
+              } else if (width != 0) {
+                // 原库这条分支用独立游标(puVar8), 行尾只由 puVar13 统一前进.
+                unsigned char* out = dst;
+                unsigned char const* in = src;
+                for (unsigned int x = 0; x < width; ++x) {
+                  out[0] = in[2];
+                  out[1] = in[1];
+                  out[2] = in[0];
+                  out[3] = in[3];
+                  out += 4;
+                  in += 4;
+                }
+              }
+            } else if (width != 0) {
+              unsigned char* out = dst;
+              unsigned char const* in = src;
+              const unsigned int count = width;
+              for (unsigned int x = 0; x < count; ++x) {
+                out[0] = in[firstColor];
+                out[1] = in[1];
+                out[2] = in[thirdColor];
+                out += 3;
+                in += 4;
+              }
+            }
+            src += rowBytes;
+          }
+        }
+        mSurfaces.push_back(surface);
+        mMipmapGranularity = static_cast<unsigned int>(flags) & 0xffu;
+        if (mUnk44 == 0) {
+          genMipmaps(flags & 0xff, 0, 0);
+        }
+      }
+    }
+  }
+  return result;
 }
 
 // ---- loadFromImageFile @ 00ef30b0
 int TextureData::loadFromImageFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const name, int, Ogre::DataStream* stream)
 {
-  // 原库两条入口: stream 为空时用文件名字符串在 FileManager 里探路(含 .png_/.thumb
-  // 兄弟文件), 有流时按魔数分派. 前者依赖 std::string 形参口径, 本批不实现.
+  // 原库两条入口: stream 为空时先按文件名字符串在 FileManager 里探路(0x00ef3274 起:
+  // rfind(".png") 命中后把名字截短再拼 ".ktx" 作为兄弟文件, isFileExistLocal + openFile),
+  // 有流时按魔数分派. std::string 形参已是真实类型, 但截短口径(rfind 结果的 -3 偏移)在
+  // 反汇编里与被比较串的语义对不上, 未定论前不接, 免得拿错的兄弟文件去开流.
   if (stream == 0) {
     return 0;
   }

@@ -54,8 +54,29 @@ public:
   void updateDriveCache(physx::Dy::FsData&, float, unsigned int);  // 0x0128584c
   void wakeUp(float);  // 0x012857e0
   void zeroCache(physx::PxArticulationCache&);  // 0x012858fc
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x70];
+  // ---- fields (按 Scb::Articulation::syncState @ 0x011e40f0 的访问点补齐) ----
+  // 原库把本类内嵌在 Scb::Articulation 的 +0x0c, 同步时把流里的待写值先落到下面这些槽:
+  //   mCtrlFlags & 0x01 -> mStreamedValue0   (流 +0x00)
+  //   mCtrlFlags & 0x02 -> mStreamedValue1   (流 +0x04)
+  //   mCtrlFlags & 0x04 -> mStreamedValue2   (流 +0x08)
+  //   mCtrlFlags & 0x08 -> mStreamedValue3   (流 +0x0c)
+  //   mCtrlFlags & 0x10 -> mStreamedValue4   (流 +0x10)
+  //   mCtrlFlags & 0x20 -> mStreamedValue5   (流 +0x14, 2 字节)
+  //   mCtrlFlags & 0x40 -> mStreamedValue6   (流 +0x18)
+  unsigned int mArticulation;      // +0x00 底层 articulation 的 4 字节指针槽 (isSleeping 解引用)
+  unsigned int mStreamedValue0;    // +0x04
+  unsigned int mStreamedValue1;    // +0x08
+  unsigned int mStreamedValue2;    // +0x0c
+  unsigned short mStreamedValue5;  // +0x10
+  unsigned char _pad_0012[2];
+  unsigned int mStreamedValue3;    // +0x14
+  unsigned int mStreamedValue4;    // +0x18
+  unsigned int mStreamedValue6;    // +0x1c
+  float mWakeCounter;              // +0x20 setWakeCounter/wakeUp/putToSleep 都写这里
+  unsigned char _unknown_0024[8];  // +0x24..+0x2b
+  float mStagedWakeCounter;        // +0x2c syncState 先从这里取待写唤醒计数
+  unsigned char mSleeping;         // +0x30 isSleeping 的结果落这里
+  unsigned char _unknown_0031[0x70 - 0x31];  // +0x31..+0x6f 本轮未展开
 };
 }
 

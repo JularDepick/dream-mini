@@ -1,19 +1,19 @@
-// class: physx::Scb::Actor::Offsets
+/* Scb::Actor::Offsets 构造 @ 0x011e2628: 六个槽统一置 0x10, 其余保持 0 (.bss 语义).
+ * sOffsets 是 const 对象, 定义在 .data, 由 C++ 静态初始化调用本构造 (与原库一致). */
 #include "gen/physics/physx_Scb_Actor_Offsets.h"
 
 // ---- Offsets @ 0x011e2628
-// 六个槽统一置 0x10 (初始 "偏移到末尾" 的哨兵), 0x0c/0x10/0x14 三槽不在构造里初始化.
 physx::Scb::Actor::Offsets::Offsets()
 {
-  mOffset0 = 0x10;
-  mOffset1 = 0x10;
-  mOffset2 = 0x10;
-  mOffset3 = 0x10;
-  mOffset4 = 0x10;
-  mOffset5 = 0x10;
+  mPad0 = 0x10;
+  mPad1 = 0x10;
+  mPad2 = 0x10;
+  mCoreOffset[3] = 0x10;
+  mCoreOffset[4] = 0x10;
+  mCoreOffset[5] = 0x10;
 }
 
-static_assert(sizeof(physx::Scb::Actor::Offsets) == 36, "sizeof mismatch for physx::Scb::Actor::Offsets");
-static_assert(offsetof(physx::Scb::Actor::physx_Scb_Actor_Offsets_layout32, mOffset0) == 0, "offset mismatch");
-static_assert(offsetof(physx::Scb::Actor::physx_Scb_Actor_Offsets_layout32, mOffset3) == 24, "offset mismatch");
-static_assert(offsetof(physx::Scb::Actor::physx_Scb_Actor_Offsets_layout32, mOffset5) == 32, "offset mismatch");
+// ---- sOffsets @ 0x02129828
+physx::Scb::Actor::Offsets const physx::Scb::Actor::sOffsets;
+
+static_assert(sizeof(physx::Scb::Actor::Offsets) == 52, "sizeof mismatch for physx::Scb::Actor::Offsets");

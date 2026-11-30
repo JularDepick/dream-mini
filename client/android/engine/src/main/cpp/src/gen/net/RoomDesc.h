@@ -2,6 +2,9 @@
 // class: RoomDesc
 // RTTI chain: RoomDesc
 // vtable: none (not polymorphic)
+// 批次 net-10 修正: 按 0x0084f964 构造的写入宽度改字段宽度 --
+//   +0x14/+0x18 是 4 字节写入 (str), 不是单字节; +0x28/+0x50 才是单字节 (strb).
+//   另 +0x00 由构造写 0, 具名为 f0000_u32.
 #ifndef CODEGEN_ROOMDESC_H
 #define CODEGEN_ROOMDESC_H
 #include "gen/prelude.h"
@@ -15,24 +18,20 @@ public:
   RoomDesc(RoomDesc&&);
   ~RoomDesc();
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
-  unsigned int f0004_u32;  // certain
+  unsigned int f0000_u32;  // 0x00 ctor 写 0
+  unsigned int f0004_u32;  // certain (ctor 写 1)
   unsigned int f0008_u32;  // certain
   unsigned int f000c_u32;  // certain
   unsigned int f0010_u32;  // certain
-  unsigned char f0014_u8;  // high
-  unsigned char _pad_0015[3];
-  unsigned char f0018_u8;  // high
-  // f0019_unknown: width unknown (guess)
-  unsigned char _pad_0019[2];
-  // f001b_unknown: width unknown (guess)
-  unsigned char _pad_001b[1];
-  unsigned int f001c_u32;  // certain
-  unsigned int f0020_u32;  // certain
-  unsigned int f0024_u32;  // certain
-  unsigned char _pad_0028[4];
-  unsigned int f002c_u32;  // certain
-  unsigned int f0030_u32;  // certain
+  unsigned int f0014_u32;  // certain (ctor 4 字节写 0)
+  unsigned int f0018_u32;  // certain (ctor 4 字节写 0)
+  unsigned int f001c_u32;  // certain (std::string 槽)
+  unsigned int f0020_u32;  // certain (std::string 槽)
+  unsigned int f0024_u32;  // certain (std::string 槽)
+  unsigned char f0028_u8;  // certain (ctor 单字节写 0)
+  unsigned char _pad_0029[3];
+  unsigned int f002c_u32;  // certain (std::string 槽)
+  unsigned int f0030_u32;  // certain (std::string 槽)
   unsigned int f0034_u32;  // certain
   unsigned int f0038_u32;  // certain
   unsigned int f003c_u32;  // certain
@@ -40,22 +39,23 @@ public:
   unsigned char _pad_0044[4];
   unsigned int f0048_u32;  // certain
   unsigned int f004c_u32;  // certain
-  unsigned char _pad_0050[4];
+  unsigned char f0050_u8;  // certain (ctor 单字节写 0)
+  unsigned char _pad_0051[3];
   unsigned int f0054_u32;  // certain
   unsigned int f0058_u32;  // certain
   unsigned int f005c_u32;  // certain
-  unsigned char _pad_0060[1];
-  unsigned char f0061_u8;  // certain
+  unsigned char f0060_u8;  // certain (ctor 单字节写 0)
+  unsigned char f0061_u8;  // certain (ctor 单字节写 0)
   unsigned char _pad_0062[2];
-  unsigned int f0064_u32;  // certain
+  unsigned int f0064_u32;  // certain (std::string 槽)
   unsigned int f0068_u32;  // certain
-  unsigned int f006c_u32;  // certain
+  unsigned int f006c_u32;  // certain (std::string 槽)
   unsigned int f0070_u32;  // certain
-  unsigned int f0074_u32;  // certain
-  unsigned int f0078_u32;  // certain
-  unsigned int f007c_u32;  // certain
-  unsigned int f0080_u32;  // certain
-  unsigned int f0084_u32;  // certain
+  unsigned int f0074_u32;  // certain (std::string 槽)
+  unsigned int f0078_u32;  // certain (std::string 槽)
+  unsigned int f007c_u32;  // certain (std::string 槽)
+  unsigned int f0080_u32;  // certain (std::string 槽)
+  unsigned int f0084_u32;  // certain (std::string 槽)
   unsigned int f0088_u32;  // certain
   unsigned int f008c_u32;  // certain
   unsigned int f0090_u32;  // certain
@@ -70,20 +70,18 @@ public:
 #pragma pack(push, 1)
 struct RoomDesc_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;
   unsigned int f0004_u32;
   unsigned int f0008_u32;
   unsigned int f000c_u32;
   unsigned int f0010_u32;
-  unsigned char f0014_u8;
-  unsigned char _pad_0015[3];
-  unsigned char f0018_u8;
-  unsigned char _pad_0019[2];
-  unsigned char _pad_001b[1];
+  unsigned int f0014_u32;
+  unsigned int f0018_u32;
   unsigned int f001c_u32;
   unsigned int f0020_u32;
   unsigned int f0024_u32;
-  unsigned char _pad_0028[4];
+  unsigned char f0028_u8;
+  unsigned char _pad_0029[3];
   unsigned int f002c_u32;
   unsigned int f0030_u32;
   unsigned int f0034_u32;
@@ -93,11 +91,12 @@ struct RoomDesc_layout32
   unsigned char _pad_0044[4];
   unsigned int f0048_u32;
   unsigned int f004c_u32;
-  unsigned char _pad_0050[4];
+  unsigned char f0050_u8;
+  unsigned char _pad_0051[3];
   unsigned int f0054_u32;
   unsigned int f0058_u32;
   unsigned int f005c_u32;
-  unsigned char _pad_0060[1];
+  unsigned char f0060_u8;
   unsigned char f0061_u8;
   unsigned char _pad_0062[2];
   unsigned int f0064_u32;

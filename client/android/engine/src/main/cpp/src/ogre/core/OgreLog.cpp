@@ -385,11 +385,11 @@ void LogAddConsoleHandler(uint32_t mask)
 }
 
 /* orig: 0x00ed0994 */
-void LogSetCurParam(const char* source, int32_t line, int32_t level)
+void LogSetCurParam(const char* source, int32_t line, uint32_t level)
 {
     gCurSource = source;
     gCurLine = line;
-    gCurLevel = level;
+    gCurLevel = static_cast<int32_t>(level);
 }
 
 /* orig: 0x00ed09b4 */

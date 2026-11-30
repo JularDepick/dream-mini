@@ -7,6 +7,12 @@
 #include "gen/prelude.h"
 #include "gen/types.h"
 
+// 32 位容器视图: 红黑树 6 个 4 字节槽, 两侧 ABI 宽度一致, 槽内语义见 .cpp.
+struct TouchRbTree32
+{
+  unsigned int mSlot[6];
+};
+
 class TouchControl
 {
 public:
@@ -27,7 +33,7 @@ public:
   // ---- non-virtual member functions ----
   void CheckColorCursor();  // 0x00a4b5bc
   undefined4 GetAxis(int);  // 0x00a51014
-  void GetRockerTouchDy();  // 0x00a4b5ac
+  float GetRockerTouchDy();  // 0x00a4b5ac
   uint IsInControl(int, int, int&);  // 0x00a4ac8c
   void IsInLeftOrRight(int, int, float);  // 0x00a4a598
   void RotateCamera();  // 0x00a4a92c
@@ -63,29 +69,11 @@ public:
   unsigned int f0010_u32;  // certain
   unsigned int f0014_u32;  // certain
   unsigned int f0018_u32;  // certain
-  // f001c_unknown: width unknown (guess)
-  unsigned char _pad_001c[4];
-  unsigned int f0020_u32;  // certain
-  unsigned int f0024_u32;  // certain
-  unsigned int f0028_u32;  // certain
-  unsigned int f002c_u32;  // certain
-  unsigned int f0030_u32;  // certain
-  // f0034_unknown: width unknown (guess)
-  unsigned char _pad_0034[1];
-  unsigned char f0035_u8;  // certain
-  unsigned char _pad_0036[2];
-  unsigned int f0038_u32;  // certain
-  unsigned int f003c_u32;  // certain
-  unsigned int f0040_u32;  // certain
-  unsigned int f0044_u32;  // certain
-  unsigned int f0048_u32;  // certain
-  // f004c_unknown: width unknown (guess)
-  unsigned char _pad_004c[4];
-  unsigned int f0050_u32;  // certain
-  unsigned int f0054_u32;  // certain
-  unsigned int f0058_u32;  // certain
-  unsigned int f005c_u32;  // certain
-  unsigned int f0060_u32;  // certain
+  // 三棵键盘红黑树, 各 0x18 字节 = 6 个 32 位槽
+  // (分配器 / 颜色 / 根 / 左 / 右 / 计数; 头结点 = 树基址 + 0x04).
+  TouchRbTree32 mKeyGet;      // +0x1c  std::map<int,bool>
+  TouchRbTree32 mKeyUp;       // +0x34  同上
+  TouchRbTree32 mKeyDown;     // +0x4c  同上
   // f0064_unknown: width unknown (guess)
   unsigned char _pad_0064[2];
   unsigned char f0066_u8;  // certain
@@ -195,27 +183,10 @@ public:
   unsigned int f01c8_u32;  // certain
   unsigned int f01cc_u32;  // certain
   unsigned int f01d0_u32;  // certain
-  // f01d4_unknown: width unknown (guess)
-  unsigned char _pad_01d4[4];
-  unsigned int f01d8_u32;  // certain
-  unsigned int f01dc_u32;  // certain
-  unsigned int f01e0_u32;  // certain
-  unsigned int f01e4_u32;  // certain
-  unsigned int f01e8_u32;  // certain
-  // f01ec_unknown: width unknown (guess)
-  unsigned char _pad_01ec[4];
-  unsigned int f01f0_u32;  // certain
-  unsigned int f01f4_u32;  // certain
-  unsigned int f01f8_u32;  // certain
-  unsigned int f01fc_u32;  // certain
-  unsigned int f0200_u32;  // certain
-  // f0204_unknown: width unknown (guess)
-  unsigned char _pad_0204[4];
-  unsigned int f0208_u32;  // certain
-  unsigned int f020c_u32;  // certain
-  unsigned int f0210_u32;  // certain
-  unsigned int f0214_u32;  // certain
-  unsigned int f0218_u32;  // certain
+  // 三棵按键红黑树, 各 0x18 字节, 槽位含义同上.
+  TouchRbTree32 mButtonGet;   // +0x1d4 std::map<int,bool>
+  TouchRbTree32 mButtonDown;  // +0x1ec 同上
+  TouchRbTree32 mButtonUp;    // +0x204 同上
   // f021c_unknown: width unknown (guess)
   unsigned char _pad_021c[4];
   unsigned int f0220_u32;  // certain
@@ -325,26 +296,9 @@ struct TouchControl_layout32
   unsigned int f0010_u32;
   unsigned int f0014_u32;
   unsigned int f0018_u32;
-  unsigned char _pad_001c[4];
-  unsigned int f0020_u32;
-  unsigned int f0024_u32;
-  unsigned int f0028_u32;
-  unsigned int f002c_u32;
-  unsigned int f0030_u32;
-  unsigned char _pad_0034[1];
-  unsigned char f0035_u8;
-  unsigned char _pad_0036[2];
-  unsigned int f0038_u32;
-  unsigned int f003c_u32;
-  unsigned int f0040_u32;
-  unsigned int f0044_u32;
-  unsigned int f0048_u32;
-  unsigned char _pad_004c[4];
-  unsigned int f0050_u32;
-  unsigned int f0054_u32;
-  unsigned int f0058_u32;
-  unsigned int f005c_u32;
-  unsigned int f0060_u32;
+  TouchRbTree32 mKeyGet;      // +0x1c
+  TouchRbTree32 mKeyUp;       // +0x34
+  TouchRbTree32 mKeyDown;     // +0x4c
   unsigned char _pad_0064[2];
   unsigned char f0066_u8;
   unsigned char _pad_0067[1];
@@ -450,24 +404,9 @@ struct TouchControl_layout32
   unsigned int f01c8_u32;
   unsigned int f01cc_u32;
   unsigned int f01d0_u32;
-  unsigned char _pad_01d4[4];
-  unsigned int f01d8_u32;
-  unsigned int f01dc_u32;
-  unsigned int f01e0_u32;
-  unsigned int f01e4_u32;
-  unsigned int f01e8_u32;
-  unsigned char _pad_01ec[4];
-  unsigned int f01f0_u32;
-  unsigned int f01f4_u32;
-  unsigned int f01f8_u32;
-  unsigned int f01fc_u32;
-  unsigned int f0200_u32;
-  unsigned char _pad_0204[4];
-  unsigned int f0208_u32;
-  unsigned int f020c_u32;
-  unsigned int f0210_u32;
-  unsigned int f0214_u32;
-  unsigned int f0218_u32;
+  TouchRbTree32 mButtonGet;   // +0x1d4
+  TouchRbTree32 mButtonDown;  // +0x1ec
+  TouchRbTree32 mButtonUp;    // +0x204
   unsigned char _pad_021c[4];
   unsigned int f0220_u32;
   unsigned int f0224_u32;

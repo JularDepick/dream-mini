@@ -43,7 +43,7 @@ public:
   // ---- non-virtual member functions ----
   void AddDownLoadResource(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceDefineType);  // 0x00a48058
   void AddResToLibs(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x00a41d64
-  void addClass(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceDefineType);  // 0x00a46084
+  undefined4 addClass(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceDefineType);  // 0x00a46084
   void addDownloadItemInfoToHashMap(int, ResourceDefineType, ItemInfo*);  // 0x00a46fa4
   void addItemInfoToClass(int, ResourceDefineType, ResourceFolderSetInfo*, ItemInfo*);  // 0x00a47300
   void addItemInfoToHashMap(int, ResourceDefineType, ItemInfo*);  // 0x00a46a28
@@ -55,37 +55,37 @@ public:
   void clearResClass(int);  // 0x00a4325c
   void clearResItemInfoHashMap(int);  // 0x00a42ba8
   undefined4 copyNeededUploadFileToTempFolder(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a418f0
-  void copyOrShearItemInfoByClass(int, ResourceDefineType, ResourceFolderSetInfo*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool, ItemInfo*);  // 0x00a43b04
+  undefined4 copyOrShearItemInfoByClass(int, ResourceDefineType, ResourceFolderSetInfo*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool, ItemInfo*);  // 0x00a43b04
   undefined4 copyReourceFolder(long long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool, ResourceDefineType, int);  // 0x00a41854
   undefined4 copyResFileAndLoadResByMoveRes(ResourceDefineType, int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceFolderSetInfo*);  // 0x00a414c8
   void createResourceImage(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceDefineType);  // 0x00a41920
   undefined4 delClass(int, int, ResourceDefineType);  // 0x00a47820
   void deleteResFileByRemoveRes(ResourceDefineType, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a41658
   int findDownloadItemInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, long long, ResourceDefineType);  // 0x00a457c0
-  void findItemInfoByDownloadHashMap(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceDefineType);  // 0x00a454f8
+  undefined4 findItemInfoByDownloadHashMap(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceDefineType);  // 0x00a454f8
   int * getClassInfo(int, int, ResourceDefineType);  // 0x00a42eb0
   std::string getClassName(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceDefineType);  // 0x00a42d54
   std::string getCurMapLibDir(ResourceDefineType);  // 0x00a41344
   undefined4 getDownloadResFileName(int);  // 0x00a41a70
   int getDownloadResNum(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a42514
   std::string getFolderNameByResType(ResourceDefineType);  // 0x00a41244
-  void getItemInfoByFileName(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceDefineType);  // 0x00a4520c
+  undefined4 getItemInfoByFileName(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceDefineType);  // 0x00a4520c
   undefined4 getItemInfoByResId(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a44ea4
   int getResClassNum(int, ResourceDefineType);  // 0x00a45b04
   int getResFolderSetInfos(int, ResourceDefineType);  // 0x00a45bf8
-  void getResNameByResId(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a450e0
-  void getResourceId(int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceDefineType);  // 0x00a453c8
+  std::string getResNameByResId(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a450e0
+  std::string getResourceId(int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceDefineType);  // 0x00a453c8
   undefined1 hasCustFlag(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a419ec
   void initMapLibResourceManifest(long long, int);  // 0x00a492f4
   void initPublicLibResourceManifest(bool);  // 0x00a48dd0
-  void isExistItemInfoByResLib(int, ResourceDefineType, ItemInfo*);  // 0x00a42f70
+  undefined4 isExistItemInfoByResLib(int, ResourceDefineType, ItemInfo*);  // 0x00a42f70
   void leaveWorld();  // 0x00a43510
-  void loadMapClassManifest(ResourceDefineType, long long, bool&);  // 0x00a49144
+  undefined4 loadMapClassManifest(ResourceDefineType, long long, bool&);  // 0x00a49144
   void loadMapModelData(long long);  // 0x00a49660
-  void loadPublicClassManifest(ResourceDefineType, bool&);  // 0x00a48bcc
+  undefined4 loadPublicClassManifest(ResourceDefineType, bool&);  // 0x00a48bcc
   void loadPublicLibRes();  // 0x00a417ac
   void loadPulicLibResource(bool, ResourceDefineType);  // 0x00a41838
-  void modifyClassName(int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceDefineType);  // 0x00a44870
+  undefined4 modifyClassName(int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceDefineType);  // 0x00a44870
   void moveResToClass(int, int, int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceDefineType);  // 0x00a47540
   void onSwitchAccountSucceed(int);  // 0x00a49138
   void removeDownloadItemInfoToHashMap(int, ResourceDefineType, ItemInfo*);  // 0x00a439d8
@@ -93,8 +93,8 @@ public:
   void removeResource(int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceDefineType);  // 0x00a44a94
   void reqSetGoodsBlack(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool);  // 0x00a41e98
   void reqSetGoodsChosen(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool);  // 0x00a41e94
-  void saveMapClassManifest(ResourceDefineType);  // 0x00a4421c
-  void savePublicClassManifest(ResourceDefineType);  // 0x00a43d8c
+  undefined4 saveMapClassManifest(ResourceDefineType);  // 0x00a4421c
+  undefined4 savePublicClassManifest(ResourceDefineType);  // 0x00a43d8c
   void setClassInfoByHost(game::hc::PB_CustomModelClassHC*, ResourceDefineType);  // 0x00a49d9c
   void setResClassInfo(FBSave::CustomModelMgrData const*, ResourceDefineType, int, _cg_tmpl_std_map_ResourceDefineType_std_vector_ResourceFolderSetInfo_std_allocator_ResourceFolderSetInfo_std_less_ResourceDefineType_std_allocator_std_pair_ResourceDefineType_const_std_vector_ResourceFolderSetInfo_std_allocator_ResourceFolderSetInfo);  // 0x00a486e4
   void setResClassInfo(FBSave::ResourceClassInfo const*, ResourceDefineType, int, _cg_tmpl_std_map_ResourceDefineType_std_vector_ResourceFolderSetInfo_std_allocator_ResourceFolderSetInfo_std_less_ResourceDefineType_std_allocator_std_pair_ResourceDefineType_const_std_vector_ResourceFolderSetInfo_std_allocator_ResourceFolderSetInfo);  // 0x00a481fc

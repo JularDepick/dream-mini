@@ -46,7 +46,7 @@ public:
   virtual void convertToBit16(int);  // vt[18] orig 0x00ef0be4
   virtual undefined4 lockSurface(unsigned int, unsigned int, bool);  // vt[19] orig 0x00ef263c
   virtual void unlockSurface(unsigned int, unsigned int);  // vt[20] orig 0x00eee8a4
-  virtual int loadFromGif(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, Ogre::DataStream*, int);  // vt[21] orig 0x00ef2c1c
+  virtual int loadFromGif(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, Ogre::DataStream*, int);  // vt[21] orig 0x00ef2c1c, CGifDevice 解首帧
   // ---- non-virtual member functions ----
   undefined4 convertDDSFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int&);  // 0x00eefd48
   undefined4 convertToARGBBuffer(int&);  // 0x00eefd44
@@ -56,9 +56,9 @@ public:
   undefined4 loadFromDDS(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, Ogre::DataStream*);  // 0x00ef28a8
   int loadFromImageFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, Ogre::DataStream*);  // 0x00ef30b0
   int loadFromJpg(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, Ogre::DataStream*, int);  // 0x00ef19b4, 原库返回 0/1
-  int loadFromKTX(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, Ogre::DataStream*, int);  // 0x00ef7510
+  int loadFromKTX(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, Ogre::DataStream*, int);  // 0x00ef7510, 成功后再探 _alpha 兄弟文件挂 mpAlphaTexture
   undefined4 loadFromKTXBuffer(Ogre::DataStream*, int);  // 0x00ef7354
-  undefined4 loadFromOtherImage(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, Ogre::DataStream*, int);  // 0x00ef07cc
+  undefined4 loadFromOtherImage(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, Ogre::DataStream*, int);  // 0x00ef07cc, 只 setDebugName 后返回 1
   undefined4 loadFromPKMBuffer(Ogre::DataStream*, int);  // 0x00ef72c0
   int loadFromPNG(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, Ogre::DataStream*, int);  // 0x00ef3084, 尾调用透传 loadFromPngBuffer 结果
   undefined4 loadFromPVRCCZ(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, Ogre::DataStream*, int);  // 0x00ef3690
@@ -66,7 +66,7 @@ public:
   undefined4 loadFromPVRv2ImageMemory(char const*, int);  // 0x00ef1e04
   undefined4 loadFromPVRv3ImageMemory(char const*, int);  // 0x00ef2074
   int loadFromPngBuffer(void const*, unsigned int, int);  // 0x00ef2ecc, 原库返回 0/1
-  int loadFromWebp(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, Ogre::DataStream*, int);  // 0x00ef1c04, 原库返回 0/1
+  int loadFromWebp(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, Ogre::DataStream*, int);  // 0x00ef1c04, 原库返回 0/1, 解码走 CWebp::decodeWebpBuffer
   undefined4 newObject();  // 0x00eefa5c
   Ogre::SurfaceData* newSurface(int level);  // 0x00ef108c
   void onLoad();  // 0x00eefbf8
