@@ -14,7 +14,7 @@ void BasicBlockMaterial::init(int)
 {
 }
 
-int BasicBlockMaterial::getClassName()
+int BasicBlockMaterial::getClassName() const
 {
   return (int)0;
 }

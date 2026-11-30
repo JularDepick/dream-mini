@@ -41,7 +41,7 @@ ColorHerbMaterial *ColorHerbMaterial::newObject()
 }
 
 // ---- getClassName @ 00d9f5a4  (_ZN17ColorHerbMaterial12getClassNameEv)
-int ColorHerbMaterial::getClassName()
+int ColorHerbMaterial::getClassName() const
 {
   return (int)(uintptr_t) "ColorHerbMaterial";
 }

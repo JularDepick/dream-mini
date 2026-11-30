@@ -14,7 +14,7 @@ void ModelBlockMaterial::init(int)
 {
 }
 
-int ModelBlockMaterial::getClassName()
+int ModelBlockMaterial::getClassName() const
 {
   return (int)0;
 }

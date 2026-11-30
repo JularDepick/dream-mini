@@ -24,7 +24,7 @@ public:
   virtual void OnClosedConnection(RakNet::SystemAddress const&, RakNet::RakNetGUID, RakNet::PI2_LostConnectionReason);  // vt[8]
   virtual void OnNewConnection(RakNet::SystemAddress const&, RakNet::RakNetGUID, bool);  // vt[9]
   virtual void OnFailedConnectionAttempt(RakNet::Packet*, RakNet::PI2_FailedConnectionAttemptReason);  // vt[10]
-  virtual undefined4 UsesReliabilityLayer();  // vt[11]
+  virtual undefined4 UsesReliabilityLayer() const;  // vt[11]
   virtual void OnDirectSocketSend(char const*, unsigned int, RakNet::SystemAddress);  // vt[12]
   virtual void OnDirectSocketReceive(char const*, unsigned int, RakNet::SystemAddress);  // vt[13]
   virtual void OnReliabilityLayerNotification(char const*, unsigned int, RakNet::SystemAddress, bool);  // vt[14]

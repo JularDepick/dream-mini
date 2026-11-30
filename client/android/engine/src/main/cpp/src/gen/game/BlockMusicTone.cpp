@@ -33,7 +33,7 @@ void BlockMusicTone::init(int n1)
 }
 
 // getClassName @ 006cfa90
-int BlockMusicTone::getClassName()
+int BlockMusicTone::getClassName() const
 {
     return (int)(iRam006cfa98 + 0x6cfa96);
 }

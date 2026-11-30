@@ -20,15 +20,12 @@ public:
   virtual ~TextBoardIn3D();  // vt[5..6]
   virtual void update(unsigned int);  // vt[11]
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
-  virtual void setOverlay(int);  // vt[29] descendant aligned-to-base:Ogre::RenderableObject
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] unresolved aligned-to-base:Ogre::RenderableObject own=typeinfo for Ogre::TextBoardIn3D
-  virtual void printMemStat_vt31(_cg_ph_sFILE*);  // vt[31]
   // ---- non-virtual member functions ----
   void AddDrawRect(Ogre::UIRenderer*, float, float, float, float, unsigned int, SimpleTextureUV const&, unsigned int);  // 0x00eed108
   void DrawAsNineSquareCenter(Ogre::UIRenderer*, int, int, int, int);  // 0x00eed46c
   void StretchRectBound(Ogre::UIRenderer*, int, int, int, int, unsigned long, int, int, int, int);  // 0x00eed0a0
   void calBoardWH(char*, int);  // 0x00eec738
-  undefined4 newObject();  // 0x00eed068
+  static Ogre::BaseObject* newObject();  // 0x00eed068
   void setAlpha(int);  // 0x00eed090
   void setBounds();  // 0x00eec578
   void setColor(unsigned int);  // 0x00eed088

@@ -14,7 +14,7 @@ void UnloadBlockMaterial::init(int)
 {
 }
 
-int UnloadBlockMaterial::getClassName()
+int UnloadBlockMaterial::getClassName() const
 {
   return (int)0;
 }

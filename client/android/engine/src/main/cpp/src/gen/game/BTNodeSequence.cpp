@@ -10,7 +10,7 @@ BTNodeSequence::~BTNodeSequence()
 {
 }
 
-int BTNodeSequence::GetType()
+int BTNodeSequence::GetType() const
 {
   return (int)0;
 }

@@ -17,7 +17,7 @@ public:
   virtual void Clear();  // vt[0]
   virtual void Refresh();  // vt[1]
   virtual void Draw(World*);  // vt[2]
-  virtual undefined4 IsActive(World*);  // vt[3] aligned-to-base:SceneEffectGeom
+  virtual undefined4 IsActive(World*) const;  // vt[3] aligned-to-base:SceneEffectGeom
   virtual ~SceneEffectLine();  // vt[4..5]
   // ---- non-virtual member functions ----
   void CalcVertexsAndIndices(Ogre::Vector3 const&);  // 0x00e48b40

@@ -14,7 +14,7 @@ void BlockReplicator::init(int)
 {
 }
 
-int BlockReplicator::getClassName()
+int BlockReplicator::getClassName() const
 {
   return (int)0;
 }

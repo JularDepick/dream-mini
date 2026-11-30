@@ -14,7 +14,7 @@ public:
   BlockBananaLeaf();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockBananaLeaf();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7]
   virtual undefined4 getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int);  // vt[39]
   virtual undefined4 onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // vt[42] aligned-to-base:ModelBlockMaterial

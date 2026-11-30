@@ -10,7 +10,7 @@ LilyPadMaterial::~LilyPadMaterial()
 {
 }
 
-int LilyPadMaterial::getClassName()
+int LilyPadMaterial::getClassName() const
 {
   return (int)0;
 }

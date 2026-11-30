@@ -15,7 +15,7 @@ google::protobuf::FieldOptions::~FieldOptions()
 }
 
 
-undefined4 google::protobuf::FieldOptions::New()
+undefined4 google::protobuf::FieldOptions::New() const
 {
   return (undefined4)0;
 }
@@ -24,7 +24,7 @@ void google::protobuf::FieldOptions::Clear()
 {
 }
 
-void google::protobuf::FieldOptions::IsInitialized()
+void google::protobuf::FieldOptions::IsInitialized() const
 {
 }
 
@@ -42,16 +42,16 @@ int google::protobuf::FieldOptions::ByteSize() const
   return 0;
 }
 
-void google::protobuf::FieldOptions::SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*)
+void google::protobuf::FieldOptions::SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*) const
 {
 }
 
-int google::protobuf::FieldOptions::SerializeWithCachedSizesToArray(unsigned char*)
+int google::protobuf::FieldOptions::SerializeWithCachedSizesToArray(unsigned char*) const
 {
   return (int)0;
 }
 
-undefined4 google::protobuf::FieldOptions::GetCachedSize()
+undefined4 google::protobuf::FieldOptions::GetCachedSize() const
 {
   return (undefined4)0;
 }
@@ -66,7 +66,7 @@ void google::protobuf::FieldOptions::MergeFrom(google::protobuf::Message const&)
 
 
 
-void google::protobuf::FieldOptions::SetCachedSize(int)
+void google::protobuf::FieldOptions::SetCachedSize(int) const
 {
 }
 

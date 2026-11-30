@@ -16,7 +16,7 @@ public:
   OGLPlugin();
   // ---- virtual functions, in vtable slot order ----
   virtual ~OGLPlugin();  // vt[0..1]
-  virtual int getName();  // vt[2]
+  virtual int getName() const;  // vt[2]
   virtual void install();  // vt[3]
   virtual void initialise();  // vt[4]
   virtual void shutdown();  // vt[5]

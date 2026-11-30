@@ -14,11 +14,8 @@ public:
   TriggerText();
   // ---- virtual functions, in vtable slot order ----
   virtual ~TriggerText();  // vt[5..6]
-  virtual void setOverlay(int);  // vt[29] aligned-to-base:Ogre::TextBoardIn3D own=TriggerText::update(float)
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] unresolved aligned-to-base:Ogre::TextBoardIn3D
-  virtual void printMemStat(_cg_ph_sFILE*);  // vt[31] own=typeinfo for TriggerText
+  virtual void update(float);  // vt[29] orig 0x00e46c78
   // ---- non-virtual member functions ----
-  void update(float);  // 0x00e46c78
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[115];
   unsigned char f0077_u8;  // certain

@@ -14,7 +14,7 @@ void WheatMaterial::init(int)
 {
 }
 
-int WheatMaterial::getClassName()
+int WheatMaterial::getClassName() const
 {
   return (int)0;
 }

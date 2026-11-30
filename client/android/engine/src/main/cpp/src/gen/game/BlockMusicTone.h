@@ -15,7 +15,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockMusicTone();  // vt[0..1]
   virtual void init(int);  // vt[2]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual undefined4 onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // vt[42]
   virtual undefined4 getSegmentMask();  // vt[83]
   // ---- non-virtual member functions ----

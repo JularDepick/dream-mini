@@ -10,7 +10,7 @@ RockOilBlockMaterial::~RockOilBlockMaterial()
 {
 }
 
-int RockOilBlockMaterial::getClassName()
+int RockOilBlockMaterial::getClassName() const
 {
   return (int)0;
 }

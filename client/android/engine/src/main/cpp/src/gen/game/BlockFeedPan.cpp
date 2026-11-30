@@ -10,7 +10,7 @@ BlockFeedPan::~BlockFeedPan()
 {
 }
 
-int BlockFeedPan::getClassName()
+int BlockFeedPan::getClassName() const
 {
   return (int)0;
 }

@@ -14,7 +14,7 @@ public:
   SnowBlockMaterial();
   // ---- virtual functions, in vtable slot order ----
   virtual ~SnowBlockMaterial();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual undefined4 isOpaqueCube();  // vt[23]
   virtual undefined4 getRenderType();  // vt[24]
   virtual void hasSolidTopSurface(int);  // vt[26] aligned-to-base:BasicBlockMaterial

@@ -28,7 +28,7 @@ bool google::protobuf::io::ArrayInputStream::Skip(int)
   return false;
 }
 
-void google::protobuf::io::ArrayInputStream::ByteCount()
+void google::protobuf::io::ArrayInputStream::ByteCount() const
 {
 }
 

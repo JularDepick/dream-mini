@@ -15,7 +15,7 @@ google::protobuf::UninterpretedOption_NamePart::~UninterpretedOption_NamePart()
 }
 
 
-undefined4 google::protobuf::UninterpretedOption_NamePart::New()
+undefined4 google::protobuf::UninterpretedOption_NamePart::New() const
 {
   return (undefined4)0;
 }
@@ -24,7 +24,7 @@ void google::protobuf::UninterpretedOption_NamePart::Clear()
 {
 }
 
-void google::protobuf::UninterpretedOption_NamePart::IsInitialized()
+void google::protobuf::UninterpretedOption_NamePart::IsInitialized() const
 {
 }
 
@@ -42,16 +42,16 @@ int google::protobuf::UninterpretedOption_NamePart::ByteSize() const
   return 0;
 }
 
-void google::protobuf::UninterpretedOption_NamePart::SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*)
+void google::protobuf::UninterpretedOption_NamePart::SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*) const
 {
 }
 
-int google::protobuf::UninterpretedOption_NamePart::SerializeWithCachedSizesToArray(unsigned char*)
+int google::protobuf::UninterpretedOption_NamePart::SerializeWithCachedSizesToArray(unsigned char*) const
 {
   return (int)0;
 }
 
-undefined4 google::protobuf::UninterpretedOption_NamePart::GetCachedSize()
+undefined4 google::protobuf::UninterpretedOption_NamePart::GetCachedSize() const
 {
   return (undefined4)0;
 }
@@ -66,7 +66,7 @@ void google::protobuf::UninterpretedOption_NamePart::MergeFrom(google::protobuf:
 
 
 
-void google::protobuf::UninterpretedOption_NamePart::SetCachedSize(int)
+void google::protobuf::UninterpretedOption_NamePart::SetCachedSize(int) const
 {
 }
 

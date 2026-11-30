@@ -83,21 +83,6 @@ TriggerText::~TriggerText()
   return;
 }
 
-// ---- setOverlay @ -
-void TriggerText::setOverlay(int)
-{
-}
-
-// ---- playMotion @ -
-void TriggerText::playMotion(char const*, bool, int, float)
-{
-}
-
-// ---- printMemStat @ -
-void TriggerText::printMemStat(_cg_ph_sFILE*)
-{
-}
-
 // ---- update @ 00e46c78
 void TriggerText::update(float)
 {

@@ -14,7 +14,7 @@ void GrayHerbMaterial::init(int)
 {
 }
 
-int GrayHerbMaterial::getClassName()
+int GrayHerbMaterial::getClassName() const
 {
   return (int)0;
 }

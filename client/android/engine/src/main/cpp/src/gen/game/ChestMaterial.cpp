@@ -10,7 +10,7 @@ ChestMaterial::~ChestMaterial()
 {
 }
 
-int ChestMaterial::getClassName()
+int ChestMaterial::getClassName() const
 {
   return (int)0;
 }

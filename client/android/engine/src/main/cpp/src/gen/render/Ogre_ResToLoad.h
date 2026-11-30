@@ -19,7 +19,7 @@ public:
   virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0]
   virtual ~ResToLoad();  // vt[5..6]
   // ---- non-virtual member functions ----
-  void newObject();  // 0x00ed22e0
+  static Ogre::BaseObject* newObject();  // 0x00ed22e0
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----

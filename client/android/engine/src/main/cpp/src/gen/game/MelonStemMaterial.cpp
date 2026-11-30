@@ -14,7 +14,7 @@ void MelonStemMaterial::init(int)
 {
 }
 
-int MelonStemMaterial::getClassName()
+int MelonStemMaterial::getClassName() const
 {
   return (int)0;
 }

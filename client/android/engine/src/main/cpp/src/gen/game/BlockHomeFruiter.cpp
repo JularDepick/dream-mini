@@ -14,7 +14,7 @@ void BlockHomeFruiter::init(int)
 {
 }
 
-int BlockHomeFruiter::getClassName()
+int BlockHomeFruiter::getClassName() const
 {
   return (int)0;
 }

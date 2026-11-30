@@ -10,7 +10,7 @@ BlockPiecePlaque::~BlockPiecePlaque()
 {
 }
 
-int BlockPiecePlaque::getClassName()
+int BlockPiecePlaque::getClassName() const
 {
   return (int)0;
 }

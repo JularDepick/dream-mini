@@ -10,12 +10,12 @@ cv::MatOp_AddEx::~MatOp_AddEx()
 {
 }
 
-undefined4 cv::MatOp_AddEx::elementWise(cv::MatExpr const&)
+undefined4 cv::MatOp_AddEx::elementWise(cv::MatExpr const&) const
 {
   return (undefined4)0;
 }
 
-void cv::MatOp_AddEx::assign(cv::MatExpr const&, cv::Mat&, int)
+void cv::MatOp_AddEx::assign(cv::MatExpr const&, cv::Mat&, int) const
 {
 }
 
@@ -39,20 +39,20 @@ void cv::MatOp_AddEx::subtract(_cg_tmpl_cv_Scalar_double_const, cv::MatExpr cons
 }
 
 
-void cv::MatOp_AddEx::multiply(cv::MatExpr const&, double, cv::MatExpr&)
+void cv::MatOp_AddEx::multiply(cv::MatExpr const&, double, cv::MatExpr&) const
 {
 }
 
 
-void cv::MatOp_AddEx::divide(double, cv::MatExpr const&, cv::MatExpr&)
+void cv::MatOp_AddEx::divide(double, cv::MatExpr const&, cv::MatExpr&) const
 {
 }
 
-void cv::MatOp_AddEx::abs(cv::MatExpr const&, cv::MatExpr&)
+void cv::MatOp_AddEx::abs(cv::MatExpr const&, cv::MatExpr&) const
 {
 }
 
-void cv::MatOp_AddEx::transpose(cv::MatExpr const&, cv::MatExpr&)
+void cv::MatOp_AddEx::transpose(cv::MatExpr const&, cv::MatExpr&) const
 {
 }
 

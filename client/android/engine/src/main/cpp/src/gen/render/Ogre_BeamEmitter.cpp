@@ -56,18 +56,6 @@ void Ogre::BeamEmitter::getRenderPassRequired(Ogre::RenderPassDesc&)
 }
 
 
-void Ogre::BeamEmitter::setOverlay(int)
-{
-}
-
-void Ogre::BeamEmitter::playMotion(char const*, bool, int, float)
-{
-}
-
-void Ogre::BeamEmitter::printMemStat_vt31(_cg_ph_sFILE*)
-{
-}
-
 void Ogre::BeamEmitter::ComputeUV(Ogre::Vector2, int, int, int, float, float, float, float, float)
 {
 }
@@ -88,12 +76,13 @@ void Ogre::BeamEmitter::UpdateBeamLife(unsigned int)
 {
 }
 
-undefined4 Ogre::BeamEmitter::newObject()
+// ---- newObject @ 00e8d9a0
+Ogre::BaseObject* Ogre::BeamEmitter::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::BeamEmitter((Ogre::BeamEmitterData*)0);
 }
 
-Ogre::RuntimeClass Ogre::BeamEmitter::m_RTTI("BeamEmitter", &Ogre::RenderableObject::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::BeamEmitter::m_RTTI("BeamEmitter", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::BeamEmitter::newObject);
 
 unsigned int Ogre::BeamEmitter::m_Rand = 0;
 

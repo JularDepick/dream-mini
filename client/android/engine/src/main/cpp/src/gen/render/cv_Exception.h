@@ -16,7 +16,7 @@ public:
   Exception(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int);
   // ---- virtual functions, in vtable slot order ----
   virtual ~Exception();  // vt[0..1]
-  virtual undefined4 what();  // vt[2]
+  virtual undefined4 what() const;  // vt[2]
   // ---- non-virtual member functions ----
   void formatMessage();  // 0x016e2398
   // ---- fields (offset / type / confidence), from struct-extract ----

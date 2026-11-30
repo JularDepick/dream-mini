@@ -10,7 +10,7 @@ BlockChickenNest::~BlockChickenNest()
 {
 }
 
-int BlockChickenNest::getClassName()
+int BlockChickenNest::getClassName() const
 {
   return (int)0;
 }

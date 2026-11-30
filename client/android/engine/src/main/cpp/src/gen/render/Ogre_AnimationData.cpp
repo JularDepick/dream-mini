@@ -74,9 +74,10 @@ void Ogre::AnimationData::insertCustomKeyFrameArray(_cg_tmpl_std_vector_Ogre_Fix
 {
 }
 
-undefined4 Ogre::AnimationData::newObject()
+// ---- newObject @ 00eb94f8
+Ogre::BaseObject* Ogre::AnimationData::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::AnimationData();
 }
 
 void Ogre::AnimationData::optimizeKeyframes()
@@ -91,7 +92,7 @@ void Ogre::AnimationData::setEndTime(int, unsigned int)
 {
 }
 
-Ogre::RuntimeClass Ogre::AnimationData::m_RTTI("AnimationData", &Ogre::BaseAnimationData::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::AnimationData::m_RTTI("AnimationData", &Ogre::BaseAnimationData::m_RTTI, 100, &Ogre::AnimationData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_AnimationData_layout32) == 80, "sizeof mismatch for Ogre::AnimationData");
 static_assert(offsetof(Ogre::Ogre_AnimationData_layout32, f0003_u8) == 3, "offset mismatch");

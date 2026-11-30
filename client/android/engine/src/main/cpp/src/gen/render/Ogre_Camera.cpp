@@ -71,9 +71,10 @@ void Ogre::Camera::moveCamera(Ogre::Vector3 const&)
 {
 }
 
-undefined4 Ogre::Camera::newObject()
+// ---- newObject @ 00ebb120
+Ogre::BaseObject* Ogre::Camera::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::Camera();
 }
 
 void Ogre::Camera::pointViewToWorld(Ogre::WorldPos&, Ogre::Vector3 const&)
@@ -170,7 +171,7 @@ void Ogre::Camera::setWorldMorph(Ogre::Matrix4 const&)
 {
 }
 
-Ogre::RuntimeClass Ogre::Camera::m_RTTI("Camera", &Ogre::MovableObject::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::Camera::m_RTTI("Camera", &Ogre::MovableObject::m_RTTI, 100, &Ogre::Camera::newObject);
 
 static_assert(sizeof(Ogre::Ogre_Camera_layout32) == 580, "sizeof mismatch for Ogre::Camera");
 static_assert(offsetof(Ogre::Ogre_Camera_layout32, f0008_u32) == 8, "offset mismatch");

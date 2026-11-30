@@ -15,7 +15,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockReplicator();  // vt[0..1]
   virtual void init(int);  // vt[2]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void onPlayRandEffect(World*, WCoord const&);  // vt[34]
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
   // ---- non-virtual member functions ----

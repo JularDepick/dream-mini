@@ -131,9 +131,9 @@ Billboard::Billboard(Ogre::BillboardData* data)
 }
 
 // ---- newObject @ 00e90ea8
-undefined4 Billboard::newObject()
+Ogre::BaseObject* Ogre::Billboard::newObject()
 {
-  return (undefined4)(uintptr_t)new Ogre::Billboard((Ogre::BillboardData*)0);
+  return new Ogre::Billboard((Ogre::BillboardData*)0);
 }
 
 // ---- updateBillboard2 @ 00e90ec8
@@ -582,14 +582,8 @@ void Billboard::render(Ogre::SceneRenderer* renderer, Ogre::ShaderEnvData const&
                      gen_enum::enum_arg_make<Ogre::ShaderParamType>(7), 1u);
 }
 
-// ---- getMemStat @ 原库继承 RenderableObject 未改写
-void Billboard::printMemStat_vt31(_cg_ph_sFILE* f) { Ogre::RenderableObject::printMemStat_vt31(f); }
-
 // 原库继承未覆盖, 转发 RenderableObject/MovableObject.
-void Billboard::setOverlay(int) { return; }
-void Billboard::playMotion(char const*, bool, int, float) { return; }
-
-Ogre::RuntimeClass Ogre::Billboard::m_RTTI("Billboard", &Ogre::RenderableObject::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::Billboard::m_RTTI("Billboard", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::Billboard::newObject);
 
 static_assert(sizeof(Ogre::Ogre_Billboard_layout32) == 0x1c4, "sizeof mismatch for Ogre::Billboard");
 static_assert(offsetof(Ogre::Ogre_Billboard_layout32, mDebugVptr) == 0xe0, "offset mismatch");

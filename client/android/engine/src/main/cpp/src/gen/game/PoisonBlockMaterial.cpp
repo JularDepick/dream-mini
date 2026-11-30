@@ -10,7 +10,7 @@ PoisonBlockMaterial::~PoisonBlockMaterial()
 {
 }
 
-int PoisonBlockMaterial::getClassName()
+int PoisonBlockMaterial::getClassName() const
 {
   return (int)0;
 }

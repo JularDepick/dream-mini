@@ -10,7 +10,7 @@ BlockWing::~BlockWing()
 {
 }
 
-int BlockWing::getClassName()
+int BlockWing::getClassName() const
 {
   return (int)0;
 }

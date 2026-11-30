@@ -20,7 +20,7 @@ public:
   virtual void _serialize(Ogre::Archive&, int);  // vt[4]
   virtual ~ParamShapeData();  // vt[5..6]
   // ---- non-virtual member functions ----
-  undefined4 newObject();  // 0x0103f5c0
+  static Ogre::BaseObject* newObject();  // 0x0103f5c0
   void prepareData(unsigned int, Ogre::ParamShapeFrameData&);  // 0x0103f9c4
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;

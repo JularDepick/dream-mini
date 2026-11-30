@@ -10,7 +10,7 @@ BlockSimpleCloset::~BlockSimpleCloset()
 {
 }
 
-int BlockSimpleCloset::getClassName()
+int BlockSimpleCloset::getClassName() const
 {
   return (int)0;
 }

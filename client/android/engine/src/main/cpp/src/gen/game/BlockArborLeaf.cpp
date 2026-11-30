@@ -10,7 +10,7 @@ BlockArborLeaf::~BlockArborLeaf()
 {
 }
 
-int BlockArborLeaf::getClassName()
+int BlockArborLeaf::getClassName() const
 {
   return (int)0;
 }

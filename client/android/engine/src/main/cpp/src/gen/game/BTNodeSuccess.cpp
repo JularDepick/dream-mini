@@ -10,7 +10,7 @@ BTNodeSuccess::~BTNodeSuccess()
 {
 }
 
-int BTNodeSuccess::GetType()
+int BTNodeSuccess::GetType() const
 {
   return (int)0;
 }

@@ -14,7 +14,7 @@ void BlockPortal::init(int)
 {
 }
 
-int BlockPortal::getClassName()
+int BlockPortal::getClassName() const
 {
   return (int)0;
 }

@@ -10,7 +10,7 @@ BlockChrismasTree::~BlockChrismasTree()
 {
 }
 
-int BlockChrismasTree::getClassName()
+int BlockChrismasTree::getClassName() const
 {
   return (int)0;
 }

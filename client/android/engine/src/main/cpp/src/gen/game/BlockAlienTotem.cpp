@@ -10,7 +10,7 @@ BlockAlienTotem::~BlockAlienTotem()
 {
 }
 
-int BlockAlienTotem::getClassName()
+int BlockAlienTotem::getClassName() const
 {
   return (int)0;
 }

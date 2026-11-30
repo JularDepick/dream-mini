@@ -55,18 +55,6 @@ void Ogre::RibbonEmitter::getRenderPassRequired(Ogre::RenderPassDesc&)
 }
 
 
-void Ogre::RibbonEmitter::setOverlay(int)
-{
-}
-
-void Ogre::RibbonEmitter::playMotion(char const*, bool, int, float)
-{
-}
-
-void Ogre::RibbonEmitter::printMemStat_vt31(_cg_ph_sFILE*)
-{
-}
-
 void Ogre::RibbonEmitter::EmitteRibbon(unsigned int, Ogre::RibbonEmitterFrameData const&)
 {
 }
@@ -84,12 +72,13 @@ undefined4 Ogre::RibbonEmitter::fillVertex(Ogre::SceneRenderer*, Ogre::VertexBuf
   return (undefined4)0;
 }
 
-undefined4 Ogre::RibbonEmitter::newObject()
+// ---- newObject @ 010386a8
+Ogre::BaseObject* Ogre::RibbonEmitter::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::RibbonEmitter((Ogre::RibbonEmitterData*)0);
 }
 
-Ogre::RuntimeClass Ogre::RibbonEmitter::m_RTTI("RibbonEmitter", &Ogre::RenderableObject::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::RibbonEmitter::m_RTTI("RibbonEmitter", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::RibbonEmitter::newObject);
 
 static_assert(sizeof(Ogre::Ogre_RibbonEmitter_layout32) == 624, "sizeof mismatch for Ogre::RibbonEmitter");
 static_assert(offsetof(Ogre::Ogre_RibbonEmitter_layout32, f003c_u32) == 60, "offset mismatch");

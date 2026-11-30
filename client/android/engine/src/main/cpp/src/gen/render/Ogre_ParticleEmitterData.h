@@ -32,7 +32,7 @@ public:
   uint getAspectInLife(float);  // 0x00e685d8
   void getColorInLife(float);  // 0x00e6d104
   uint getSizeInLife(float);  // 0x00e682d4
-  undefined4 newObject();  // 0x00e682b4
+  static Ogre::BaseObject* newObject();  // 0x00e682b4
   void prepareGenParticle(Ogre::ParticleEmitterFrameData&, int, unsigned int, Ogre::Matrix4 const&);  // 0x00e6d8f0
   void prepareSimpleGenParticle(Ogre::ParticleEmitterFrameData&, Ogre::Matrix4 const&);  // 0x00e68c70
   void transformDirRandom(Ogre::Particle&, Ogre::ParticleEmitterFrameData const&);  // 0x00e68ca0

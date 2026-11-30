@@ -14,7 +14,7 @@ void BlockSparkler::init(int)
 {
 }
 
-int BlockSparkler::getClassName()
+int BlockSparkler::getClassName() const
 {
   return (int)0;
 }

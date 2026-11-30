@@ -14,7 +14,7 @@ class PxControllerDesc
 public:
   PxControllerDesc();
   // ---- virtual functions, in vtable slot order ----
-  virtual bool isValid();  // vt[0]
+  virtual bool isValid() const;  // vt[0]
   virtual ~PxControllerDesc();  // vt[1..2]
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x60];

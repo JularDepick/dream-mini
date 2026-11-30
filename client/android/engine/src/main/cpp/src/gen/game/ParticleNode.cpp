@@ -34,14 +34,6 @@ void ParticleNode::getRenderPassRequired(Ogre::RenderPassDesc&)
 {
 }
 
-void ParticleNode::setOverlay(int)
-{
-}
-
-void ParticleNode::playMotion(char const*, bool, int, float)
-{
-}
-
 void ParticleNode::calWorldBounds()
 {
 }

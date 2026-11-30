@@ -52,21 +52,10 @@ void Ogre::OnlyText3D::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 
 
 
-void Ogre::OnlyText3D::setOverlay(int)
+// ---- newObject @ 00eedac0
+Ogre::BaseObject* Ogre::OnlyText3D::newObject()
 {
-}
-
-void Ogre::OnlyText3D::playMotion(char const*, bool, int, float)
-{
-}
-
-void Ogre::OnlyText3D::printMemStat_vt31(_cg_ph_sFILE*)
-{
-}
-
-undefined4 Ogre::OnlyText3D::newObject()
-{
-  return (undefined4)0;
+  return new Ogre::OnlyText3D();
 }
 
 void Ogre::OnlyText3D::setColor(int, int, int, int)
@@ -85,7 +74,7 @@ void Ogre::OnlyText3D::setVisible(bool)
 {
 }
 
-Ogre::RuntimeClass Ogre::OnlyText3D::m_RTTI("OnlyText3D", &Ogre::RenderableObject::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::OnlyText3D::m_RTTI("OnlyText3D", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::OnlyText3D::newObject);
 
 static_assert(sizeof(Ogre::Ogre_OnlyText3D_layout32) == 300, "sizeof mismatch for Ogre::OnlyText3D");
 static_assert(offsetof(Ogre::Ogre_OnlyText3D_layout32, f0008_u32) == 8, "offset mismatch");

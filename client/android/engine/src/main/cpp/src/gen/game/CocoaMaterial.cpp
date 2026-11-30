@@ -14,7 +14,7 @@ void CocoaMaterial::init(int)
 {
 }
 
-int CocoaMaterial::getClassName()
+int CocoaMaterial::getClassName() const
 {
   return (int)0;
 }

@@ -15,7 +15,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockCollider();  // vt[0..1]
   virtual void init(int);  // vt[2]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual undefined4 isSolid();  // vt[17]
   virtual undefined4 isLiquid();  // vt[18]
   virtual undefined4 isOpaqueCube();  // vt[23]

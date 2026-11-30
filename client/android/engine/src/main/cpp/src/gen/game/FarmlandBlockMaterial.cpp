@@ -14,7 +14,7 @@ void FarmlandBlockMaterial::init(int)
 {
 }
 
-int FarmlandBlockMaterial::getClassName()
+int FarmlandBlockMaterial::getClassName() const
 {
   return (int)0;
 }

@@ -14,7 +14,7 @@ public:
   AirBlockMaterial();
   // ---- virtual functions, in vtable slot order ----
   virtual ~AirBlockMaterial();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual undefined4 isSolid();  // vt[17]
   virtual undefined4 isAir();  // vt[19]
   virtual undefined4 getRenderType();  // vt[24]

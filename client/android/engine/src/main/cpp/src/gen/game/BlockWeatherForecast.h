@@ -14,7 +14,7 @@ public:
   BlockWeatherForecast();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockWeatherForecast();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual undefined4 getTickRandomly();  // vt[32]
   virtual void onBlockAdded(World*, WCoord const&);  // vt[37]
   virtual void onBlockRemoved(World*, WCoord const&, int, int);  // vt[38]

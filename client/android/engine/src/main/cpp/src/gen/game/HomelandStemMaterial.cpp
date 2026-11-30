@@ -14,7 +14,7 @@ void HomelandStemMaterial::init(int)
 {
 }
 
-int HomelandStemMaterial::getClassName()
+int HomelandStemMaterial::getClassName() const
 {
   return (int)0;
 }

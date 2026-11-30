@@ -10,7 +10,7 @@ BlockStar::~BlockStar()
 {
 }
 
-int BlockStar::getClassName()
+int BlockStar::getClassName() const
 {
   return (int)0;
 }

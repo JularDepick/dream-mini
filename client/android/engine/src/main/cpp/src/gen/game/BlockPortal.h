@@ -15,7 +15,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockPortal();  // vt[0..1]
   virtual void init(int);  // vt[2]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void createBlockMesh(BaseSection*, WCoord const&, SectionMesh*);  // vt[9]
   virtual undefined4 isSolid();  // vt[17]
   virtual undefined4 isLiquid();  // vt[18]

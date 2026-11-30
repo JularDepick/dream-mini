@@ -14,7 +14,7 @@ void BlockJointArmPrismatic::init(int)
 {
 }
 
-int BlockJointArmPrismatic::getClassName()
+int BlockJointArmPrismatic::getClassName() const
 {
   return (int)0;
 }

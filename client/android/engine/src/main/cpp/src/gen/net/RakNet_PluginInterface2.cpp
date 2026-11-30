@@ -132,7 +132,7 @@ void RakNet::PluginInterface2::OnFailedConnectionAttempt(RakNet::Packet* p1, Rak
 }
 
 // ---- UsesReliabilityLayer @ 01012454
-undefined4 RakNet::PluginInterface2::UsesReliabilityLayer()
+undefined4 RakNet::PluginInterface2::UsesReliabilityLayer() const
 {
   return 0;
 }

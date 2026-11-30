@@ -24,12 +24,13 @@ void Ogre::MotionBindElementData::_serialize(Ogre::Archive&, int)
 }
 
 
-undefined4 Ogre::MotionBindElementData::newObject()
+// ---- newObject @ 00ec9880
+Ogre::BaseObject* Ogre::MotionBindElementData::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::MotionBindElementData();
 }
 
-Ogre::RuntimeClass Ogre::MotionBindElementData::m_RTTI("MotionBindElementData", &Ogre::MotionElementData::m_RTTI, 102, 0);
+Ogre::RuntimeClass Ogre::MotionBindElementData::m_RTTI("MotionBindElementData", &Ogre::MotionElementData::m_RTTI, 102, &Ogre::MotionBindElementData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_MotionBindElementData_layout32) == 384, "sizeof mismatch for Ogre::MotionBindElementData");
 static_assert(offsetof(Ogre::Ogre_MotionBindElementData_layout32, f0058_u32) == 88, "offset mismatch");

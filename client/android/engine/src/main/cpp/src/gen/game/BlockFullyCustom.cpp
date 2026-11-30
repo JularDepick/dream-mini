@@ -10,7 +10,7 @@ BlockFullyCustom::~BlockFullyCustom()
 {
 }
 
-int BlockFullyCustom::getClassName()
+int BlockFullyCustom::getClassName() const
 {
   return (int)0;
 }

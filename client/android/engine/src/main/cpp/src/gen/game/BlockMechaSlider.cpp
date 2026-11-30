@@ -144,7 +144,7 @@ void BlockMechaSlider::init(int n1)
 }
 
 // ---- getClassName @ 006cb4b8
-int BlockMechaSlider::getClassName()
+int BlockMechaSlider::getClassName() const
 {
   return (int)(iRam006cb4c0 + 0x6cb4be);
 }

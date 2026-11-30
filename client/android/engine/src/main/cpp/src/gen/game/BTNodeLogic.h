@@ -14,7 +14,7 @@ public:
   BTNodeLogic();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BTNodeLogic();  // vt[0..1]
-  virtual int GetType() = 0;  // vt[3] descendant own=__cxa_pure_virtual
+  virtual int GetType() const = 0;  // vt[3] descendant own=__cxa_pure_virtual
   virtual undefined4 SetParam(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, BTLuaData const&);  // vt[7]
   virtual void Reset();  // vt[9]
   virtual undefined4 GetChildByIndex(int);  // vt[12]

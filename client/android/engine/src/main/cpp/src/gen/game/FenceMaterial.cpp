@@ -10,7 +10,7 @@ FenceMaterial::~FenceMaterial()
 {
 }
 
-int FenceMaterial::getClassName()
+int FenceMaterial::getClassName() const
 {
   return (int)0;
 }

@@ -15,7 +15,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockSensorDistance();  // vt[0..1]
   virtual void init(int);  // vt[2]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual undefined4 createBlockProtoMesh(int);  // vt[12] aligned-to-base:SolidBlockMaterial
   virtual undefined4 getDestroyTexture(Block*, BlockTexDesc&);  // vt[13] aligned-to-base:SolidBlockMaterial
   virtual undefined4 canProvidePower();  // vt[25]

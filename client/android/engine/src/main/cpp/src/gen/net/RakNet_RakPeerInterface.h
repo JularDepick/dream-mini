@@ -43,7 +43,7 @@ public:
   virtual void CloseConnection(RakNet::AddressOrGUID, bool, unsigned char, PacketPriority) = 0;  // vt[27] descendant own=__cxa_pure_virtual
   virtual undefined4 GetConnectionState(RakNet::AddressOrGUID) = 0;  // vt[28] descendant own=__cxa_pure_virtual
   virtual void CancelConnectionAttempt(RakNet::SystemAddress) = 0;  // vt[29] descendant own=__cxa_pure_virtual
-  virtual void GetIndexFromSystemAddress(RakNet::SystemAddress) = 0;  // vt[30] descendant own=__cxa_pure_virtual
+  virtual void GetIndexFromSystemAddress(RakNet::SystemAddress) const = 0;  // vt[30] descendant own=__cxa_pure_virtual
   virtual void GetSystemAddressFromIndex(unsigned int) = 0;  // vt[31] descendant own=__cxa_pure_virtual
   virtual undefined4 GetGUIDFromIndex(unsigned int) = 0;  // vt[32] descendant own=__cxa_pure_virtual
   virtual void GetSystemList(_cg_tmpl_DataStructures_List_RakNet_SystemAddress, _cg_tmpl_DataStructures_List_RakNet_RakNetGUID) = 0;  // vt[33] descendant own=__cxa_pure_virtual

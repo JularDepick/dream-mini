@@ -14,7 +14,7 @@ void RainbowGrassMaterial::init(int)
 {
 }
 
-int RainbowGrassMaterial::getClassName()
+int RainbowGrassMaterial::getClassName() const
 {
   return (int)0;
 }

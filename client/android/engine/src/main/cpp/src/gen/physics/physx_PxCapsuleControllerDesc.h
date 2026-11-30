@@ -15,7 +15,7 @@ class PxCapsuleControllerDesc : public physx::PxControllerDesc
 public:
   PxCapsuleControllerDesc();
   // ---- virtual functions, in vtable slot order ----
-  virtual bool isValid();  // vt[0]
+  virtual bool isValid() const;  // vt[0]
   virtual ~PxCapsuleControllerDesc();  // vt[1..2]
   virtual void setToDefault();  // vt[3]
   // ---- no field evidence: placeholder storage ----

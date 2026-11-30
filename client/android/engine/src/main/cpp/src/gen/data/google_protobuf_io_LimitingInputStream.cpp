@@ -28,7 +28,7 @@ bool google::protobuf::io::LimitingInputStream::Skip(int)
   return false;
 }
 
-void google::protobuf::io::LimitingInputStream::ByteCount()
+void google::protobuf::io::LimitingInputStream::ByteCount() const
 {
 }
 

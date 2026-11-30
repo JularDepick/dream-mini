@@ -16,9 +16,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~SkyPlane();  // vt[5..6]
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
-  virtual void setOverlay(int);  // vt[29] aligned-to-base:Ogre::RenderableObject own=SkyPlane::update(float)
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] unresolved aligned-to-base:Ogre::RenderableObject
-  virtual void printMemStat(_cg_ph_sFILE*);  // vt[31] own=typeinfo for SkyPlane
+  virtual void update(float);  // vt[29] orig 0x00deeaec
   // ---- non-virtual member functions ----
   void CreateCloudVB();  // 0x00dee29c
   void CreateSkyVB();  // 0x00dede60
@@ -44,7 +42,6 @@ public:
   void setCloudDensity(int);  // 0x00dee680
   void setCloudGenFullSpeed(bool);  // 0x00dedbf0
   void setMoonPhrase(int);  // 0x00dedc14
-  void update(float);  // 0x00deeaec
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // high
   unsigned int f0008_u32;  // high

@@ -15,7 +15,7 @@ google::protobuf::DynamicMessage::~DynamicMessage()
 }
 
 
-undefined4 google::protobuf::DynamicMessage::New()
+undefined4 google::protobuf::DynamicMessage::New() const
 {
   return (undefined4)0;
 }
@@ -28,7 +28,7 @@ undefined4 google::protobuf::DynamicMessage::New()
 
 
 
-undefined4 google::protobuf::DynamicMessage::GetCachedSize()
+undefined4 google::protobuf::DynamicMessage::GetCachedSize() const
 {
   return (undefined4)0;
 }
@@ -37,7 +37,7 @@ undefined4 google::protobuf::DynamicMessage::GetCachedSize()
 
 
 
-void google::protobuf::DynamicMessage::SetCachedSize(int)
+void google::protobuf::DynamicMessage::SetCachedSize(int) const
 {
 }
 

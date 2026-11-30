@@ -35,7 +35,7 @@ BlockMusicUncoil::~BlockMusicUncoil()
 }
 
 // getClassName @ 006cfa78
-int BlockMusicUncoil::getClassName()
+int BlockMusicUncoil::getClassName() const
 {
     return (int)(iRam006cfa80 + 0x6cfa7e);
 }

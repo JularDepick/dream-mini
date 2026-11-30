@@ -14,7 +14,7 @@ public:
   BlockEmitter();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockEmitter();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7]
   virtual void hasSolidTopSurface(int);  // vt[26] aligned-to-base:ModelBlockMaterial
   virtual bool isBuddyBlockID(int);  // vt[27]

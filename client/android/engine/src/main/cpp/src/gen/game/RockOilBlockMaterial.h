@@ -14,7 +14,7 @@ public:
   RockOilBlockMaterial();
   // ---- virtual functions, in vtable slot order ----
   virtual ~RockOilBlockMaterial();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void onPlayRandEffect(World*, WCoord const&);  // vt[34]
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c4c8c

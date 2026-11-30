@@ -48,18 +48,6 @@ void Ogre::TextBoardIn3D::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const
 
 
 
-void Ogre::TextBoardIn3D::setOverlay(int)
-{
-}
-
-void Ogre::TextBoardIn3D::playMotion(char const*, bool, int, float)
-{
-}
-
-void Ogre::TextBoardIn3D::printMemStat_vt31(_cg_ph_sFILE*)
-{
-}
-
 void Ogre::TextBoardIn3D::AddDrawRect(Ogre::UIRenderer*, float, float, float, float, unsigned int, SimpleTextureUV const&, unsigned int)
 {
 }
@@ -76,9 +64,10 @@ void Ogre::TextBoardIn3D::calBoardWH(char*, int)
 {
 }
 
-undefined4 Ogre::TextBoardIn3D::newObject()
+// ---- newObject @ 00eed068
+Ogre::BaseObject* Ogre::TextBoardIn3D::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::TextBoardIn3D();
 }
 
 void Ogre::TextBoardIn3D::setAlpha(int)
@@ -109,7 +98,7 @@ void Ogre::TextBoardIn3D::setVisible(bool)
 {
 }
 
-Ogre::RuntimeClass Ogre::TextBoardIn3D::m_RTTI("TextBoardIn3D", &Ogre::RenderableObject::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::TextBoardIn3D::m_RTTI("TextBoardIn3D", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::TextBoardIn3D::newObject);
 
 static_assert(sizeof(Ogre::Ogre_TextBoardIn3D_layout32) == 432, "sizeof mismatch for Ogre::TextBoardIn3D");
 static_assert(offsetof(Ogre::Ogre_TextBoardIn3D_layout32, f0008_u32) == 8, "offset mismatch");

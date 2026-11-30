@@ -75,7 +75,7 @@ BlockEnchantTable::~BlockEnchantTable()
 }
 
 // ---- getClassName @ 00da88f0
-int BlockEnchantTable::getClassName()
+int BlockEnchantTable::getClassName() const
 {
   return (int)(iRam00da88f8 + 0xda88f6);
 }

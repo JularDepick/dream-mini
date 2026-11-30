@@ -14,7 +14,7 @@ void BlockVillagerFlag::init(int)
 {
 }
 
-int BlockVillagerFlag::getClassName()
+int BlockVillagerFlag::getClassName() const
 {
   return (int)0;
 }

@@ -88,7 +88,7 @@ void BlockPhysicsParts::init(int n1)
 }
 
 // getClassName @ 006d1ce4
-int BlockPhysicsParts::getClassName()
+int BlockPhysicsParts::getClassName() const
 {
     return (int)(iRam006d1cec + 0x6d1cea);
 }

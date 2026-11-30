@@ -10,7 +10,7 @@ BlockGodStatueBase::~BlockGodStatueBase()
 {
 }
 
-int BlockGodStatueBase::getClassName()
+int BlockGodStatueBase::getClassName() const
 {
   return (int)0;
 }

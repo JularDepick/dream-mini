@@ -14,12 +14,9 @@ public:
   TriggerProgress();
   // ---- virtual functions, in vtable slot order ----
   virtual ~TriggerProgress();  // vt[5..6]
-  virtual void setOverlay(int);  // vt[29] aligned-to-base:Ogre::ProgressBarIn3D own=TriggerProgress::setVale(int, int)
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] aligned-to-base:Ogre::ProgressBarIn3D own=TriggerProgress::update(float)
-  virtual void printMemStat(_cg_ph_sFILE*);  // vt[32] own=typeinfo for TriggerProgress
+  virtual void update(float);  // vt[30] orig 0x00e46c2c
   // ---- non-virtual member functions ----
   void setVale(int, int);  // 0x00e47aa0
-  void update(float);  // 0x00e46c2c
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[97];
   unsigned char f0065_u8;  // certain

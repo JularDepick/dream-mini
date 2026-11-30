@@ -10,7 +10,7 @@ BlockWeatherForecast::~BlockWeatherForecast()
 {
 }
 
-int BlockWeatherForecast::getClassName()
+int BlockWeatherForecast::getClassName() const
 {
   return (int)0;
 }

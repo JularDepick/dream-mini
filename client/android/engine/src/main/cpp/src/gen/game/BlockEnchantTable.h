@@ -14,7 +14,7 @@ public:
   BlockEnchantTable();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockEnchantTable();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7]
   virtual void onPlayRandEffect(World*, WCoord const&);  // vt[34]
   virtual undefined4 onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // vt[42] aligned-to-base:ModelBlockMaterial

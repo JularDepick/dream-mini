@@ -10,7 +10,7 @@ BlockSimpleDesk::~BlockSimpleDesk()
 {
 }
 
-int BlockSimpleDesk::getClassName()
+int BlockSimpleDesk::getClassName() const
 {
   return (int)0;
 }

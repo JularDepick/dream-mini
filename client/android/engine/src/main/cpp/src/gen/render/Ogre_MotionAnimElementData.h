@@ -20,7 +20,7 @@ public:
   virtual void _serialize(Ogre::Archive&, int);  // vt[4]
   virtual ~MotionAnimElementData();  // vt[5..6]
   // ---- non-virtual member functions ----
-  int * newObject();  // 0x00ec9640
+  static Ogre::BaseObject* newObject();  // 0x00ec9640
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- no field evidence: placeholder storage ----

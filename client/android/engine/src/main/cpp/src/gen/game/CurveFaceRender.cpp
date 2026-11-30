@@ -18,14 +18,6 @@ void CurveFaceRender::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 {
 }
 
-void CurveFaceRender::setOverlay(int)
-{
-}
-
-void CurveFaceRender::playMotion(char const*, bool, int, float)
-{
-}
-
 void CurveFaceRender::addCurve(int, Ogre::CatmullRomCurve const&, WCoord const&, float, float)
 {
 }

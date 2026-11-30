@@ -10,7 +10,7 @@ LilyModelMaterial::~LilyModelMaterial()
 {
 }
 
-int LilyModelMaterial::getClassName()
+int LilyModelMaterial::getClassName() const
 {
   return (int)0;
 }

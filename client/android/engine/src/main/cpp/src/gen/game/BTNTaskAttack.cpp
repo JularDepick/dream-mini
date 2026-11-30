@@ -10,7 +10,7 @@ BTNTaskAttack::~BTNTaskAttack()
 {
 }
 
-int BTNTaskAttack::GetType()
+int BTNTaskAttack::GetType() const
 {
   return (int)0;
 }

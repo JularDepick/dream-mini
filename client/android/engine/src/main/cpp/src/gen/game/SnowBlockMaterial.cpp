@@ -10,7 +10,7 @@ SnowBlockMaterial::~SnowBlockMaterial()
 {
 }
 
-int SnowBlockMaterial::getClassName()
+int SnowBlockMaterial::getClassName() const
 {
   return (int)0;
 }

@@ -10,7 +10,7 @@ BlockWeatherStone::~BlockWeatherStone()
 {
 }
 
-int BlockWeatherStone::getClassName()
+int BlockWeatherStone::getClassName() const
 {
   return (int)0;
 }

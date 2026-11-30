@@ -61,7 +61,7 @@ public:
   undefined4 loadFromPVRv3ImageMemory(char const*, int);  // 0x00ef2074
   int loadFromPngBuffer(void const*, unsigned int, int);  // 0x00ef2ecc, 原库返回 0/1
   int loadFromWebp(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, Ogre::DataStream*, int);  // 0x00ef1c04, 原库返回 0/1, 解码走 CWebp::decodeWebpBuffer
-  undefined4 newObject();  // 0x00eefa5c
+  static Ogre::BaseObject* newObject();  // 0x00eefa5c
   Ogre::SurfaceData* newSurface(int level);  // 0x00ef108c
   void onLoad();  // 0x00eefbf8
   void premultAlpha();  // 0x00ef0748

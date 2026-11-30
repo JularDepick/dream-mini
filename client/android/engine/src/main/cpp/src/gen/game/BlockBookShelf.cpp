@@ -10,7 +10,7 @@ BlockBookShelf::~BlockBookShelf()
 {
 }
 
-int BlockBookShelf::getClassName()
+int BlockBookShelf::getClassName() const
 {
   return (int)0;
 }

@@ -14,7 +14,7 @@ public:
   BlockJarEx();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockJarEx();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void onPlayRandEffect(World*, WCoord const&);  // vt[34]
   virtual void onBlockRemoved(World*, WCoord const&, int, int);  // vt[38]
   virtual void onBlockDestroyedBy(World*, WCoord const&, int, BLOCK_DESTROY_REASON_T, ClientActor*);  // vt[41]

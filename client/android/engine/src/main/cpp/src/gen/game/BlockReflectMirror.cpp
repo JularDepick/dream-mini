@@ -14,7 +14,7 @@ void BlockReflectMirror::init(int)
 {
 }
 
-int BlockReflectMirror::getClassName()
+int BlockReflectMirror::getClassName() const
 {
   return (int)0;
 }

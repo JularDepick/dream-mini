@@ -14,7 +14,7 @@ public:
   BlockStar();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockStar();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7]
   virtual void createPickData(CollisionDetect*, World*, WCoord const&);  // vt[15]
   virtual undefined4 hasContainer();  // vt[30]

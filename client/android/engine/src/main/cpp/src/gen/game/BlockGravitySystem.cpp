@@ -10,7 +10,7 @@ BlockGravitySystem::~BlockGravitySystem()
 {
 }
 
-int BlockGravitySystem::getClassName()
+int BlockGravitySystem::getClassName() const
 {
   return (int)0;
 }

@@ -10,7 +10,7 @@ BTNTaskWander::~BTNTaskWander()
 {
 }
 
-int BTNTaskWander::GetType()
+int BTNTaskWander::GetType() const
 {
   return (int)0;
 }

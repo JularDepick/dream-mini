@@ -24,16 +24,17 @@ void Ogre::ParamShapeData::_serialize(Ogre::Archive&, int)
 }
 
 
-undefined4 Ogre::ParamShapeData::newObject()
+// ---- newObject @ 0103f5c0
+Ogre::BaseObject* Ogre::ParamShapeData::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::ParamShapeData();
 }
 
 void Ogre::ParamShapeData::prepareData(unsigned int, Ogre::ParamShapeFrameData&)
 {
 }
 
-Ogre::RuntimeClass Ogre::ParamShapeData::m_RTTI("ParamShapeData", &Ogre::Resource::m_RTTI, 101, 0);
+Ogre::RuntimeClass Ogre::ParamShapeData::m_RTTI("ParamShapeData", &Ogre::Resource::m_RTTI, 101, &Ogre::ParamShapeData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_ParamShapeData_layout32) == 1132, "sizeof mismatch for Ogre::ParamShapeData");
 static_assert(offsetof(Ogre::Ogre_ParamShapeData_layout32, f0003_u8) == 3, "offset mismatch");

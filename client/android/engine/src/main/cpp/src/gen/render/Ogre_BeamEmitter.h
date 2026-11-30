@@ -22,16 +22,13 @@ public:
   virtual void update(unsigned int);  // vt[11]
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
   virtual void getRenderPassRequired(Ogre::RenderPassDesc&);  // vt[27]
-  virtual void setOverlay(int);  // vt[29] inferred
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] unresolved aligned-to-base:Ogre::RenderableObject own=typeinfo for Ogre::BeamEmitter
-  virtual void printMemStat_vt31(_cg_ph_sFILE*);  // vt[31]
   // ---- non-virtual member functions ----
   void ComputeUV(Ogre::Vector2, int, int, int, float, float, float, float, float);  // 0x00e8da34
   void EmitBeam();  // 0x00e8ec98
   void FillBeamVert(Ogre::BEAM_VERT*, unsigned short*, unsigned int, Ogre::BEAM_DATA&);  // 0x00e8db7c
   void SetTargetPos(Ogre::Vector3);  // 0x00e8d9c0
   void UpdateBeamLife(unsigned int);  // 0x00e8e994
-  undefined4 newObject();  // 0x00e8d9a0
+  static Ogre::BaseObject* newObject();  // 0x00e8d9a0
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   static unsigned int m_Rand;

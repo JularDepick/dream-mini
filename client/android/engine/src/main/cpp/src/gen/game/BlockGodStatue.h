@@ -14,7 +14,7 @@ public:
   BlockGodStatue();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockGodStatue();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7]
   virtual undefined4 isOpaqueCube();  // vt[23]
   virtual undefined4 getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int);  // vt[39] aligned-to-base:ModelBlockMaterial
@@ -22,8 +22,8 @@ public:
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:ModelBlockMaterial
   virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   virtual int startCreateGodTemple(World*, WCoord const&, int);  // vt[84]
-  virtual uint isCompleteStatue(int);  // vt[85]
-  virtual uint isSystemCreateStatue(int);  // vt[86]
+  virtual uint isCompleteStatue(int) const;  // vt[85]
+  virtual uint isSystemCreateStatue(int) const;  // vt[86]
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c3d70
   // ---- fields (offset / type / confidence), from struct-extract ----

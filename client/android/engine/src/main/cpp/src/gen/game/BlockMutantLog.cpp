@@ -10,7 +10,7 @@ BlockMutantLog::~BlockMutantLog()
 {
 }
 
-int BlockMutantLog::getClassName()
+int BlockMutantLog::getClassName() const
 {
   return (int)0;
 }

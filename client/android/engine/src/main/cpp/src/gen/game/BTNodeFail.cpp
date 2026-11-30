@@ -10,7 +10,7 @@ BTNodeFail::~BTNodeFail()
 {
 }
 
-int BTNodeFail::GetType()
+int BTNodeFail::GetType() const
 {
   return (int)0;
 }

@@ -14,7 +14,7 @@ public:
   BlockSpringExten();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockSpringExten();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void onBlockRemoved(World*, WCoord const&, int, int);  // vt[38]
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
   virtual uint canPutOntoPos(WorldProxy*, WCoord const&);  // vt[49] aligned-to-base:BlockMaterial

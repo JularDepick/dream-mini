@@ -28,12 +28,13 @@ void Ogre::RibbonEmitterData::PrepareGenRibbon(Ogre::RibbonEmitterFrameData&, in
 {
 }
 
-undefined4 Ogre::RibbonEmitterData::newObject()
+// ---- newObject @ 010379c8
+Ogre::BaseObject* Ogre::RibbonEmitterData::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::RibbonEmitterData();
 }
 
-Ogre::RuntimeClass Ogre::RibbonEmitterData::m_RTTI("RibbonEmitterData", &Ogre::Resource::m_RTTI, 102, 0);
+Ogre::RuntimeClass Ogre::RibbonEmitterData::m_RTTI("RibbonEmitterData", &Ogre::Resource::m_RTTI, 102, &Ogre::RibbonEmitterData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_RibbonEmitterData_layout32) == 784, "sizeof mismatch for Ogre::RibbonEmitterData");
 static_assert(offsetof(Ogre::Ogre_RibbonEmitterData_layout32, f0008_u32) == 8, "offset mismatch");

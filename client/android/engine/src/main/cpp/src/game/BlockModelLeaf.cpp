@@ -25,7 +25,7 @@ BlockModelLeaf *BlockModelLeaf::newObject()
 }
 
 // ---- getClassName @ 006cf0e4  (_ZN14BlockModelLeaf12getClassNameEv)
-int BlockModelLeaf::getClassName()
+int BlockModelLeaf::getClassName() const
 {
   return (int)(uintptr_t) "BlockModelLeaf";
 }

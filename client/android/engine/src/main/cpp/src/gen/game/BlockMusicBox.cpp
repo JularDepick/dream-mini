@@ -38,7 +38,7 @@ BlockMusicBox::~BlockMusicBox()
 }
 
 // getClassName @ 006d09b0
-int BlockMusicBox::getClassName()
+int BlockMusicBox::getClassName() const
 {
     return (int)(iRam006d09b8 + 0x6d09b6);
 }

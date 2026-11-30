@@ -23,9 +23,6 @@ public:
   virtual void resetUpdate(bool, unsigned int);  // vt[12]
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
   virtual void getRenderPassRequired(Ogre::RenderPassDesc&);  // vt[27]
-  virtual void setOverlay(int);  // vt[29] inferred
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] unresolved aligned-to-base:Ogre::RenderableObject own=typeinfo for Ogre::ParametricShape
-  virtual void printMemStat_vt31(_cg_ph_sFILE*);  // vt[31]
   // ---- non-virtual member functions ----
   void SetAABB();  // 0x0103d58c
   void SetBlendMode(int);  // 0x0103d600
@@ -35,7 +32,7 @@ public:
   void SetTubeRadius(float, float, float);  // 0x0103d598
   void fillContext(Ogre::SceneRenderer*, Ogre::DynamicVertexBuffer*&, Ogre::DynamicIndexBuffer*&, Ogre::PARAMSHAPE_TYPE, unsigned int, unsigned int);  // 0x0103dbc8
   void getLocalBound(Ogre::BoxSphereBound&);  // 0x0103d760
-  undefined4 newObject();  // 0x0103dba8
+  static Ogre::BaseObject* newObject();  // 0x0103dba8
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----

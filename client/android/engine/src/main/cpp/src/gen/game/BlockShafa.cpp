@@ -10,7 +10,7 @@ BlockShafa::~BlockShafa()
 {
 }
 
-int BlockShafa::getClassName()
+int BlockShafa::getClassName() const
 {
   return (int)0;
 }

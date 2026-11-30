@@ -14,7 +14,7 @@ void BlockRangeHydarm::init(int)
 {
 }
 
-int BlockRangeHydarm::getClassName()
+int BlockRangeHydarm::getClassName() const
 {
   return (int)0;
 }

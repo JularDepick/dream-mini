@@ -10,7 +10,7 @@ FurnaceOxygenBlockMaterial::~FurnaceOxygenBlockMaterial()
 {
 }
 
-int FurnaceOxygenBlockMaterial::getClassName()
+int FurnaceOxygenBlockMaterial::getClassName() const
 {
   return (int)0;
 }

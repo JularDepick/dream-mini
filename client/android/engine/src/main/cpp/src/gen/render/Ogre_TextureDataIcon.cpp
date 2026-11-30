@@ -10,7 +10,7 @@
 
 namespace Ogre {
 
-Ogre::RuntimeClass Ogre::TextureDataIcon::m_RTTI("TextureDataIcon", &Ogre::Texture::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::TextureDataIcon::m_RTTI("TextureDataIcon", &Ogre::Texture::m_RTTI, 100, &Ogre::TextureDataIcon::newObject);
 
 // ---- getRTTI @ 00eee840
 Ogre::RuntimeClass const* Ogre::TextureDataIcon::getRTTI() const
@@ -45,9 +45,9 @@ TextureDataIcon::~TextureDataIcon()
 // 原库为删除型析构(deleteThis 路径), 重建侧由 delete 表达式承担, 不单独导出.
 
 // ---- newObject @ 00ef11ac
-undefined4 TextureDataIcon::newObject()
+Ogre::BaseObject* Ogre::TextureDataIcon::newObject()
 {
-  return (undefined4)(uintptr_t) new Ogre::TextureDataIcon();
+  return new Ogre::TextureDataIcon();
 }
 
 // ---- setTextureRelated @ 00ef11c8

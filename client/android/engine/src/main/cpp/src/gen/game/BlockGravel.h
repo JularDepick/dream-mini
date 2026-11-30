@@ -14,7 +14,7 @@ public:
   BlockGravel();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockGravel();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void update(unsigned int);  // vt[6]
   virtual undefined4 getTickRandomly();  // vt[32]
   virtual void blockTick(World*, WCoord const&);  // vt[33]

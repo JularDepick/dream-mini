@@ -31,14 +31,6 @@ undefined4 BlockMesh::getModelType()
   return (undefined4)0;
 }
 
-void BlockMesh::_vt41()
-{
-}
-
-void BlockMesh::_vt42()
-{
-}
-
 void BlockMesh::checkMaterial()
 {
 }

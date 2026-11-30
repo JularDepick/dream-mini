@@ -10,7 +10,7 @@ BlockArbor::~BlockArbor()
 {
 }
 
-int BlockArbor::getClassName()
+int BlockArbor::getClassName() const
 {
   return (int)0;
 }

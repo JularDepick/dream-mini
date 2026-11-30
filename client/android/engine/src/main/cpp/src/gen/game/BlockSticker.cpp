@@ -10,7 +10,7 @@ BlockSticker::~BlockSticker()
 {
 }
 
-int BlockSticker::getClassName()
+int BlockSticker::getClassName() const
 {
   return (int)0;
 }

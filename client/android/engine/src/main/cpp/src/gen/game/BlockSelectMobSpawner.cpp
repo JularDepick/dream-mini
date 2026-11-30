@@ -14,7 +14,7 @@ void BlockSelectMobSpawner::init(int)
 {
 }
 
-int BlockSelectMobSpawner::getClassName()
+int BlockSelectMobSpawner::getClassName() const
 {
   return (int)0;
 }

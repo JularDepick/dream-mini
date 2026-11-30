@@ -24,11 +24,13 @@ void Ogre::SkinPatch::_serialize(Ogre::Archive&, int)
 }
 
 
-void Ogre::SkinPatch::newObject()
+// ---- newObject @ 00edc494
+Ogre::BaseObject* Ogre::SkinPatch::newObject()
 {
+  return new Ogre::SkinPatch();
 }
 
-Ogre::RuntimeClass Ogre::SkinPatch::m_RTTI("SkinPatch", &Ogre::Resource::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::SkinPatch::m_RTTI("SkinPatch", &Ogre::Resource::m_RTTI, 100, &Ogre::SkinPatch::newObject);
 
 static_assert(sizeof(Ogre::Ogre_SkinPatch_layout32) == 52, "sizeof mismatch for Ogre::SkinPatch");
 static_assert(offsetof(Ogre::Ogre_SkinPatch_layout32, f0008_u32) == 8, "offset mismatch");

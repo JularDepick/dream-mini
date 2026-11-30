@@ -10,7 +10,7 @@ BlueprintBlockMaterial::~BlueprintBlockMaterial()
 {
 }
 
-int BlueprintBlockMaterial::getClassName()
+int BlueprintBlockMaterial::getClassName() const
 {
   return (int)0;
 }

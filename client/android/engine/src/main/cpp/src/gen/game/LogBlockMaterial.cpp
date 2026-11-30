@@ -14,7 +14,7 @@ void LogBlockMaterial::init(int)
 {
 }
 
-int LogBlockMaterial::getClassName()
+int LogBlockMaterial::getClassName() const
 {
   return (int)0;
 }

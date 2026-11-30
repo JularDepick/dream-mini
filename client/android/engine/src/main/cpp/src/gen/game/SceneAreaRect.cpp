@@ -14,7 +14,7 @@ SceneAreaRect::~SceneAreaRect()
 {
 }
 
-uint SceneAreaRect::CheckPositionInArea(int, int, int)
+uint SceneAreaRect::CheckPositionInArea(int, int, int) const
 {
   return (uint)0;
 }

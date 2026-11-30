@@ -28,11 +28,13 @@ void Ogre::BSPData::_serialize(Ogre::Archive&, int)
 }
 
 
-void Ogre::BSPData::newObject()
+// ---- newObject @ 00edc4c4
+Ogre::BaseObject* Ogre::BSPData::newObject()
 {
+  return new Ogre::BSPData();
 }
 
-Ogre::RuntimeClass Ogre::BSPData::m_RTTI("BSPData", &Ogre::Resource::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::BSPData::m_RTTI("BSPData", &Ogre::Resource::m_RTTI, 100, &Ogre::BSPData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_BSPData_layout32) == 56, "sizeof mismatch for Ogre::BSPData");
 static_assert(offsetof(Ogre::Ogre_BSPData_layout32, f0003_u8) == 3, "offset mismatch");

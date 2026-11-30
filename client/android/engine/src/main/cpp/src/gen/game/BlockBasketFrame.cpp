@@ -96,7 +96,7 @@ void BlockBasketFrame::init(int n1)
 }
 
 // ---- getClassName @ 00d941b0
-int BlockBasketFrame::getClassName()
+int BlockBasketFrame::getClassName() const
 {
   return (int)(iRam00d941b8 + 0xd941b6);
 }

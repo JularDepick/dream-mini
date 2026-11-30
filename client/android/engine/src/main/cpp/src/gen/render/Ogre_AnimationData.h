@@ -31,7 +31,7 @@ public:
   int getNumBoneTrack();  // 0x00eb95d0
   int getNumMtlParamTrack();  // 0x00eb9624
   void insertCustomKeyFrameArray(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, unsigned int);  // 0x00eb964c
-  undefined4 newObject();  // 0x00eb94f8
+  static Ogre::BaseObject* newObject();  // 0x00eb94f8
   void optimizeKeyframes();  // 0x00eb9cac
   void reCreateByBoneChange(_cg_tmpl_std_map_Ogre_FixedString_int_std_less_Ogre_FixedString_std_allocator_std_pair_Ogre_FixedString_const_int);  // 0x00eb9b88
   void setEndTime(int, unsigned int);  // 0x00eb9738

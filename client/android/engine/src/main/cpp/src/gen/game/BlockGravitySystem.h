@@ -14,7 +14,7 @@ public:
   BlockGravitySystem();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockGravitySystem();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7] aligned-to-base:ModelBlockMaterial
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]
   virtual void onBlockPlacedBy(World*, WCoord const&, ClientPlayer*);  // vt[40]

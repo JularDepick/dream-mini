@@ -20,7 +20,7 @@ public:
   virtual int saveBinary(char const*);  // vt[2]
   virtual undefined4 saveBinary(ozcollide::DataOut&);  // vt[3]
   virtual void scale(float);  // vt[4]
-  virtual int getMemoryConsumption();  // vt[5]
+  virtual int getMemoryConsumption() const;  // vt[5]
   // ---- non-virtual member functions ----
   void collideWithBox(ozcollide::AABBTreeNode const&);  // 0x0118a8d0
   void collideWithBox(ozcollide::Box const&, void *, void*);  // 0x0118ab30

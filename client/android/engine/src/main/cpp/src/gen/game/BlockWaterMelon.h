@@ -14,7 +14,7 @@ public:
   BlockWaterMelon();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockWaterMelon();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float);  // vt[60]
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c42f8

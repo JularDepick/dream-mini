@@ -14,7 +14,7 @@ public:
   BTNodeTask();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BTNodeTask();  // vt[0..1]
-  virtual int GetType() = 0;  // vt[3] descendant own=__cxa_pure_virtual
+  virtual int GetType() const = 0;  // vt[3] descendant own=__cxa_pure_virtual
   virtual void OnStart(BTNodeRunData const&);  // vt[14]
   virtual void OnEnd();  // vt[15]
   virtual undefined4 RunActive(BTNodeRunData const&) = 0;  // vt[18] descendant aligned-to-base:BTNodeBase own=__cxa_pure_virtual

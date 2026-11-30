@@ -10,7 +10,7 @@ BlockSpringExten::~BlockSpringExten()
 {
 }
 
-int BlockSpringExten::getClassName()
+int BlockSpringExten::getClassName() const
 {
   return (int)0;
 }

@@ -57,7 +57,7 @@ public:
   Ogre::MaterialParam* findOrNewParam(Ogre::FixedString const& name);  // 0x00e74b44
   int getBlendModeType();  // 0x00e74780
   bool getParamValue(Ogre::FixedString const& name, void* out);  // 0x00e74cc0
-  Ogre::Material* newObject();  // 0x00e741ac
+  static Ogre::BaseObject* newObject();  // 0x00e741ac
   void setAlphaTest(bool enable);  // 0x00e747bc
   void setBlendAlpha(bool enable, Ogre::BlendModeFactor src, Ogre::BlendModeFactor dst);  // 0x00e7478c
   void setBlendMode(Ogre::BlendModeFactor src, Ogre::BlendModeFactor dst);  // 0x00e74770

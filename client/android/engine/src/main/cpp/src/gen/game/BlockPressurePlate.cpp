@@ -14,7 +14,7 @@ void BlockPressurePlate::init(int)
 {
 }
 
-int BlockPressurePlate::getClassName()
+int BlockPressurePlate::getClassName() const
 {
   return (int)0;
 }

@@ -10,7 +10,7 @@ BlockTwoBlockRug::~BlockTwoBlockRug()
 {
 }
 
-int BlockTwoBlockRug::getClassName()
+int BlockTwoBlockRug::getClassName() const
 {
   return (int)0;
 }

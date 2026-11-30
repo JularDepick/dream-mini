@@ -14,7 +14,7 @@ void BlockTombTone::init(int)
 {
 }
 
-int BlockTombTone::getClassName()
+int BlockTombTone::getClassName() const
 {
   return (int)0;
 }

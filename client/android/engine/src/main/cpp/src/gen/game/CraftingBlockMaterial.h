@@ -14,7 +14,7 @@ public:
   CraftingBlockMaterial();
   // ---- virtual functions, in vtable slot order ----
   virtual ~CraftingBlockMaterial();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]
   virtual void onBlockPlacedBy(World*, WCoord const&, ClientPlayer*);  // vt[40]
   virtual undefined4 onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // vt[42] aligned-to-base:ModelBlockMaterial

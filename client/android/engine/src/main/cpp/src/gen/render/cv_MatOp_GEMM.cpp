@@ -10,12 +10,12 @@ cv::MatOp_GEMM::~MatOp_GEMM()
 {
 }
 
-undefined4 cv::MatOp_GEMM::elementWise(cv::MatExpr const&)
+undefined4 cv::MatOp_GEMM::elementWise(cv::MatExpr const&) const
 {
   return (undefined4)0;
 }
 
-void cv::MatOp_GEMM::assign(cv::MatExpr const&, cv::Mat&, int)
+void cv::MatOp_GEMM::assign(cv::MatExpr const&, cv::Mat&, int) const
 {
 }
 
@@ -28,25 +28,25 @@ void cv::MatOp_GEMM::assign(cv::MatExpr const&, cv::Mat&, int)
 
 
 
-void cv::MatOp_GEMM::add(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&)
+void cv::MatOp_GEMM::add(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&) const
 {
 }
 
 
-void cv::MatOp_GEMM::subtract(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&)
-{
-}
-
-
-
-void cv::MatOp_GEMM::multiply(cv::MatExpr const&, double, cv::MatExpr&)
+void cv::MatOp_GEMM::subtract(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&) const
 {
 }
 
 
 
+void cv::MatOp_GEMM::multiply(cv::MatExpr const&, double, cv::MatExpr&) const
+{
+}
 
-void cv::MatOp_GEMM::transpose(cv::MatExpr const&, cv::MatExpr&)
+
+
+
+void cv::MatOp_GEMM::transpose(cv::MatExpr const&, cv::MatExpr&) const
 {
 }
 

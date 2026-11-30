@@ -14,7 +14,7 @@ void BlockSensorDistance::init(int)
 {
 }
 
-int BlockSensorDistance::getClassName()
+int BlockSensorDistance::getClassName() const
 {
   return (int)0;
 }

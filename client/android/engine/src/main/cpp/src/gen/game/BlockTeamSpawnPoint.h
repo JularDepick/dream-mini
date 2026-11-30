@@ -14,7 +14,7 @@ public:
   BlockTeamSpawnPoint();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockTeamSpawnPoint();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]
   virtual undefined4 hasContainer();  // vt[30]
   virtual undefined4 createContainer(World*, WCoord const&);  // vt[31]

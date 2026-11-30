@@ -16,8 +16,6 @@ public:
   virtual ~CurveFaceRender();  // vt[5..6]
   virtual void updateWorldCache();  // vt[18]
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
-  virtual void setOverlay(int);  // vt[29] inferred
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] unresolved aligned-to-base:Ogre::RenderableObject own=typeinfo for CurveFaceRender
   // ---- non-virtual member functions ----
   void addCurve(int, Ogre::CatmullRomCurve const&, WCoord const&, float, float);  // 0x00eb5498
   void addMtl(int, char const*, Ogre::BlendModeType);  // 0x00eb51c4

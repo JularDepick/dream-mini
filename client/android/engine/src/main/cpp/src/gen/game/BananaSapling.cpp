@@ -10,7 +10,7 @@ BananaSapling::~BananaSapling()
 {
 }
 
-int BananaSapling::getClassName()
+int BananaSapling::getClassName() const
 {
   return (int)0;
 }

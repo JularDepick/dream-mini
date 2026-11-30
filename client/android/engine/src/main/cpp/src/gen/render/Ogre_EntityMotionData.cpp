@@ -24,12 +24,13 @@ void Ogre::EntityMotionData::_serialize(Ogre::Archive&, int)
 }
 
 
-undefined4 Ogre::EntityMotionData::newObject()
+// ---- newObject @ 00ec98c4
+Ogre::BaseObject* Ogre::EntityMotionData::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::EntityMotionData();
 }
 
-Ogre::RuntimeClass Ogre::EntityMotionData::m_RTTI("EntityMotionData", &Ogre::Resource::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::EntityMotionData::m_RTTI("EntityMotionData", &Ogre::Resource::m_RTTI, 100, &Ogre::EntityMotionData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_EntityMotionData_layout32) == 48, "sizeof mismatch for Ogre::EntityMotionData");
 static_assert(offsetof(Ogre::Ogre_EntityMotionData_layout32, f0003_u8) == 3, "offset mismatch");

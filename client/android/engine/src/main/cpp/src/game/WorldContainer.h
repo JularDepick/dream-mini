@@ -107,7 +107,7 @@ public:
   virtual void resetEntityBySyncData(uintptr_t p1);             // vt[82]
   virtual void convertRotateByBluePrint(int n1);                // vt[83]
   virtual undefined4 doOpenContainer();                         // vt[84]
-  virtual int getContainerName();                               // vt[85]
+  virtual int getContainerName() const;                               // vt[85]
 
   // ---- non-virtual ----
   void dropOneItem(uintptr_t p1);

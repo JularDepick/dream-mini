@@ -51,16 +51,17 @@ undefined4 Ogre::IndexData::lock()
   return (undefined4)0;
 }
 
-undefined4 Ogre::IndexData::newObject()
+// ---- newObject @ 00e82c68
+Ogre::BaseObject* Ogre::IndexData::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::IndexData();
 }
 
 void Ogre::IndexData::unlock()
 {
 }
 
-Ogre::RuntimeClass Ogre::IndexData::m_RTTI("IndexData", &Ogre::IndexBuffer::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::IndexData::m_RTTI("IndexData", &Ogre::IndexBuffer::m_RTTI, 100, &Ogre::IndexData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_IndexData_layout32) == 40, "sizeof mismatch for Ogre::IndexData");
 static_assert(offsetof(Ogre::Ogre_IndexData_layout32, f0003_u8) == 3, "offset mismatch");

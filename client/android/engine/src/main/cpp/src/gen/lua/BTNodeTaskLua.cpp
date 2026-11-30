@@ -63,7 +63,7 @@ BTNodeTaskLua::~BTNodeTaskLua()
 
 // ---- GetType @ 00fbf7e8 ----
 // 原库 3 条指令: 返回类型名串 "BTNodeTaskLua" (字面量 @ 0x1a86a44) 的地址.
-int BTNodeTaskLua::GetType()
+int BTNodeTaskLua::GetType() const
 {
   return (int)(uintptr_t)"BTNodeTaskLua";
 }

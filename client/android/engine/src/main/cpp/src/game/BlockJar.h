@@ -21,7 +21,7 @@ public:
   ~BlockJar() override;
 
   /* ---- 覆写基类虚槽 + 本类新增槽 ---- */
-  int getClassName() override;                                                       // vt[5]
+  int getClassName() const override;                                                       // vt[5]
   undefined4 getPlaceBlockData(World *w1, WCoord const &p2, DirectionType d3, float f4,
                                float f5, float f6, int n7) override;                  // vt[39]
   void dropBlockAsItem(World *w1, WCoord const &p2, int n3, BLOCK_MINE_TYPE m4,

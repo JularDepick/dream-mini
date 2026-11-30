@@ -44,18 +44,6 @@ void Ogre::MoveByText::update(unsigned int)
 
 
 
-void Ogre::MoveByText::setOverlay(int)
-{
-}
-
-void Ogre::MoveByText::playMotion(char const*, bool, int, float)
-{
-}
-
-void Ogre::MoveByText::printMemStat_vt31(_cg_ph_sFILE*)
-{
-}
-
 void Ogre::MoveByText::runAction()
 {
 }

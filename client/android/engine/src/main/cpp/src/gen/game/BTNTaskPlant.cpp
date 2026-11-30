@@ -10,7 +10,7 @@ BTNTaskPlant::~BTNTaskPlant()
 {
 }
 
-int BTNTaskPlant::GetType()
+int BTNTaskPlant::GetType() const
 {
   return (int)0;
 }

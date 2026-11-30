@@ -27,7 +27,7 @@ public:
   virtual void convertToBit16(int);  // vt[18] unresolved aligned-to-base:Ogre::Texture own=typeinfo for Ogre::DummyTexture
   virtual void printMemStat_vt19(_cg_ph_sFILE*);  // vt[19]
   // ---- non-virtual member functions ----
-  int * newObject();  // 0x00eeec18
+  static Ogre::BaseObject* newObject();  // 0x00eeec18
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----

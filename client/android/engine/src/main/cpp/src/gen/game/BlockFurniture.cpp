@@ -10,7 +10,7 @@ BlockFurniture::~BlockFurniture()
 {
 }
 
-int BlockFurniture::getClassName()
+int BlockFurniture::getClassName() const
 {
   return (int)0;
 }

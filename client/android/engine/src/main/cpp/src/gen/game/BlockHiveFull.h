@@ -14,7 +14,7 @@ public:
   BlockHiveFull();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockHiveFull();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void onBlockDestroyedBy(World*, WCoord const&, int, BLOCK_DESTROY_REASON_T, ClientActor*);  // vt[41]
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c4b84

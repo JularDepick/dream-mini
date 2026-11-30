@@ -16,7 +16,7 @@ public:
   virtual void init(int);  // vt[2]
   virtual void changeGeom();  // vt[3]
   virtual bool hasGeom();  // vt[4]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void update(unsigned int);  // vt[6]
   virtual int getGeomName();  // vt[7]
   virtual undefined4 getDefaultGeomName();  // vt[8]

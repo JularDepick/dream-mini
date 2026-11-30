@@ -10,33 +10,33 @@ google::protobuf::TextFormat::FieldValuePrinter::~FieldValuePrinter()
 {
 }
 
-void google::protobuf::TextFormat::FieldValuePrinter::PrintBool(bool)
+void google::protobuf::TextFormat::FieldValuePrinter::PrintBool(bool) const
 {
 }
 
-void google::protobuf::TextFormat::FieldValuePrinter::PrintInt32(int)
+void google::protobuf::TextFormat::FieldValuePrinter::PrintInt32(int) const
 {
 }
 
-void google::protobuf::TextFormat::FieldValuePrinter::PrintUInt32(unsigned int)
+void google::protobuf::TextFormat::FieldValuePrinter::PrintUInt32(unsigned int) const
 {
 }
 
-undefined4 google::protobuf::TextFormat::FieldValuePrinter::PrintInt64(long long)
-{
-  return (undefined4)0;
-}
-
-undefined4 google::protobuf::TextFormat::FieldValuePrinter::PrintUInt64(unsigned long long)
+undefined4 google::protobuf::TextFormat::FieldValuePrinter::PrintInt64(long long) const
 {
   return (undefined4)0;
 }
 
-void google::protobuf::TextFormat::FieldValuePrinter::PrintFloat(float)
+undefined4 google::protobuf::TextFormat::FieldValuePrinter::PrintUInt64(unsigned long long) const
+{
+  return (undefined4)0;
+}
+
+void google::protobuf::TextFormat::FieldValuePrinter::PrintFloat(float) const
 {
 }
 
-undefined4 google::protobuf::TextFormat::FieldValuePrinter::PrintDouble(double)
+undefined4 google::protobuf::TextFormat::FieldValuePrinter::PrintDouble(double) const
 {
   return (undefined4)0;
 }
@@ -58,10 +58,10 @@ undefined4 google::protobuf::TextFormat::FieldValuePrinter::PrintFieldName(googl
   return (undefined4)0;
 }
 
-void google::protobuf::TextFormat::FieldValuePrinter::PrintMessageStart(google::protobuf::Message const&, int, int, bool)
+void google::protobuf::TextFormat::FieldValuePrinter::PrintMessageStart(google::protobuf::Message const&, int, int, bool) const
 {
 }
 
-void google::protobuf::TextFormat::FieldValuePrinter::PrintMessageEnd(google::protobuf::Message const&, int, int, bool)
+void google::protobuf::TextFormat::FieldValuePrinter::PrintMessageEnd(google::protobuf::Message const&, int, int, bool) const
 {
 }

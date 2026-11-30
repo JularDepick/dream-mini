@@ -10,7 +10,7 @@ HearthBlockMaterial::~HearthBlockMaterial()
 {
 }
 
-int HearthBlockMaterial::getClassName()
+int HearthBlockMaterial::getClassName() const
 {
   return (int)0;
 }

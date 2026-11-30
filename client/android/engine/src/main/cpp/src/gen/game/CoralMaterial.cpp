@@ -10,7 +10,7 @@ CoralMaterial::~CoralMaterial()
 {
 }
 
-int CoralMaterial::getClassName()
+int CoralMaterial::getClassName() const
 {
   return (int)0;
 }

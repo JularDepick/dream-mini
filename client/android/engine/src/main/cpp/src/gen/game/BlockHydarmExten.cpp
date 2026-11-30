@@ -10,7 +10,7 @@ BlockHydarmExten::~BlockHydarmExten()
 {
 }
 
-int BlockHydarmExten::getClassName()
+int BlockHydarmExten::getClassName() const
 {
   return (int)0;
 }

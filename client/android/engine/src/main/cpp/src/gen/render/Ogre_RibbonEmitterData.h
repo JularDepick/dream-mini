@@ -21,7 +21,7 @@ public:
   virtual ~RibbonEmitterData();  // vt[5..6]
   // ---- non-virtual member functions ----
   void PrepareGenRibbon(Ogre::RibbonEmitterFrameData&, int, unsigned int);  // 0x01037f2c
-  undefined4 newObject();  // 0x010379c8
+  static Ogre::BaseObject* newObject();  // 0x010379c8
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----

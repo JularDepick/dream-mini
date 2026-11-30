@@ -24,16 +24,17 @@ void Ogre::DecalData::_serialize(Ogre::Archive&, int)
 }
 
 
-undefined4 Ogre::DecalData::newObject()
+// ---- newObject @ 0103c768
+Ogre::BaseObject* Ogre::DecalData::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::DecalData();
 }
 
 void Ogre::DecalData::prepareData(unsigned int)
 {
 }
 
-Ogre::RuntimeClass Ogre::DecalData::m_RTTI("DecalData", &Ogre::Resource::m_RTTI, 101, 0);
+Ogre::RuntimeClass Ogre::DecalData::m_RTTI("DecalData", &Ogre::Resource::m_RTTI, 101, &Ogre::DecalData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_DecalData_layout32) == 1040, "sizeof mismatch for Ogre::DecalData");
 static_assert(offsetof(Ogre::Ogre_DecalData_layout32, f0003_u8) == 3, "offset mismatch");

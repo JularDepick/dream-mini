@@ -10,7 +10,7 @@ LogCropperBlockMaterial::~LogCropperBlockMaterial()
 {
 }
 
-int LogCropperBlockMaterial::getClassName()
+int LogCropperBlockMaterial::getClassName() const
 {
   return (int)0;
 }

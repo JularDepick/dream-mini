@@ -14,7 +14,7 @@ public:
   ~BTNodeSingle() override;
 
   /* ---- 覆写基类虚槽 (槽号 = 原库 vtable 下标) ---- */
-  int GetType() override = 0;                           // vt[3] 原库为纯虚 (__cxa_pure_virtual)
+  int GetType() const override = 0;                           // vt[3] 原库为纯虚 (__cxa_pure_virtual)
   void Reset() override;                                // vt[9]
   undefined4 GetChildByIndex(int n1) override;          // vt[12]
   uint RunActive(BTNodeRunData const& p1) override;     // vt[18] _ZN12BTNodeSingle9RunActiveERK13BTNodeRunData

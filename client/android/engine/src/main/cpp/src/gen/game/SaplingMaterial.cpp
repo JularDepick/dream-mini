@@ -10,7 +10,7 @@ SaplingMaterial::~SaplingMaterial()
 {
 }
 
-int SaplingMaterial::getClassName()
+int SaplingMaterial::getClassName() const
 {
   return (int)0;
 }

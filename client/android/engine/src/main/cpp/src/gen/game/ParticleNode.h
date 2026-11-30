@@ -20,8 +20,6 @@ public:
   virtual void updateWorldCache();  // vt[18]
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
   virtual void getRenderPassRequired(Ogre::RenderPassDesc&);  // vt[27]
-  virtual void setOverlay(int);  // vt[29] inferred
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] unresolved aligned-to-base:Ogre::RenderableObject own=typeinfo for ParticleNode
   // ---- non-virtual member functions ----
   void calWorldBounds();  // 0x00f017d0
   void calculateUpdate(float);  // 0x00f01dc8

@@ -10,7 +10,7 @@ BTNodeSelector::~BTNodeSelector()
 {
 }
 
-int BTNodeSelector::GetType()
+int BTNodeSelector::GetType() const
 {
   return (int)0;
 }

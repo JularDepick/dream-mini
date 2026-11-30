@@ -14,7 +14,7 @@ void BlockSensor::init(int)
 {
 }
 
-int BlockSensor::getClassName()
+int BlockSensor::getClassName() const
 {
   return (int)0;
 }

@@ -10,7 +10,7 @@ TorchMaterial::~TorchMaterial()
 {
 }
 
-int TorchMaterial::getClassName()
+int TorchMaterial::getClassName() const
 {
   return (int)0;
 }

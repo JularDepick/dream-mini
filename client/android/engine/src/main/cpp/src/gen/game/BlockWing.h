@@ -14,7 +14,7 @@ public:
   BlockWing();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockWing();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void onBlockPlacedBy(World*, WCoord const&, ClientPlayer*);  // vt[40]
   virtual undefined4 * getPhisicMeshBit(BaseSection*, WCoord const&);  // vt[72]
   virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]

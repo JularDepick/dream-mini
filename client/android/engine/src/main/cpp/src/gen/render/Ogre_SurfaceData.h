@@ -37,7 +37,7 @@ public:
   int getRowBits(unsigned int, unsigned int);  // 0x00eef144
   bool init(Ogre::PixelFormat, unsigned int, unsigned int, unsigned int);  // 0x00eef07c
   bool loadFromDDSStream(Ogre::DataStream*);  // 0x00eef120
-  undefined4 newObject();  // 0x00eef060
+  static Ogre::BaseObject* newObject();  // 0x00eef060
   void premultiAlpha();  // 0x00ef0720
   bool saveToPngBuffer(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char);  // 0x00ef0c8c
   void saveToPngFile(char const*);  // 0x00ef0ffc

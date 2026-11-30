@@ -29,7 +29,7 @@ BlockPlaque::~BlockPlaque()
 }
 
 // ---- getClassName @ 006d29c0  (_ZNK11BlockPlaque12getClassNameEv)
-int BlockPlaque::getClassName() { return (int)(uintptr_t) "BlockPlaque"; }
+int BlockPlaque::getClassName() const { return (int)(uintptr_t) "BlockPlaque"; }
 
 // ---- hasContainer @ 006d29cc  (_ZN11BlockPlaque12hasContainerEv)
 undefined4 BlockPlaque::hasContainer() { return 1; }

@@ -39,10 +39,6 @@ void ModelItemMesh::playMotion(char const*, bool, int, float)
 {
 }
 
-void ModelItemMesh::printMemStat(_cg_ph_sFILE*)
-{
-}
-
 void ModelItemMesh::playAnim(int)
 {
 }
@@ -75,14 +71,6 @@ void ModelItemMesh::updateTick()
 undefined4 ModelItemMesh::getModelType()
 {
   return (undefined4)0;
-}
-
-void ModelItemMesh::_vt41()
-{
-}
-
-void ModelItemMesh::_vt42()
-{
 }
 
 void ModelItemMesh::stopMotion(int)

@@ -25,7 +25,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   // vt[2][3][4][5][6][7][8][9][10] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~PacketLogger();  // vt[0..1]
-  virtual undefined4 UsesReliabilityLayer();  // vt[11]
+  virtual undefined4 UsesReliabilityLayer() const;  // vt[11]
   virtual void OnDirectSocketSend(char const*, unsigned int, RakNet::SystemAddress);  // vt[12]
   virtual void OnDirectSocketReceive(char const*, unsigned int, RakNet::SystemAddress);  // vt[13]
   virtual void OnReliabilityLayerNotification(char const*, unsigned int, RakNet::SystemAddress, bool);  // vt[14]

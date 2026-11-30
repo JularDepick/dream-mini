@@ -84,9 +84,10 @@ void Ogre::BackGameScene::clear()
 {
 }
 
-undefined4 Ogre::BackGameScene::newObject()
+// ---- newObject @ 00e8d3e4
+Ogre::BaseObject* Ogre::BackGameScene::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::BackGameScene();
 }
 
 void Ogre::BackGameScene::setActiveBackMaterial0()
@@ -101,7 +102,7 @@ void Ogre::BackGameScene::setNoBack()
 {
 }
 
-Ogre::RuntimeClass Ogre::BackGameScene::m_RTTI("BackGameScene", &Ogre::GameScene::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::BackGameScene::m_RTTI("BackGameScene", &Ogre::GameScene::m_RTTI, 100, &Ogre::BackGameScene::newObject);
 
 static_assert(sizeof(Ogre::Ogre_BackGameScene_layout32) == 80, "sizeof mismatch for Ogre::BackGameScene");
 static_assert(offsetof(Ogre::Ogre_BackGameScene_layout32, f003c_ptr) == 60, "offset mismatch");

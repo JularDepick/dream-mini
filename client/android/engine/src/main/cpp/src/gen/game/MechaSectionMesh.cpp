@@ -18,18 +18,6 @@ void MechaSectionMesh::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 {
 }
 
-void MechaSectionMesh::printMemStat(_cg_ph_sFILE*)
-{
-}
-
-void MechaSectionMesh::_vt32()
-{
-}
-
-void MechaSectionMesh::_vt33()
-{
-}
-
 void MechaSectionMesh::onCreate()
 {
 }

@@ -14,7 +14,7 @@ public:
   BlockReborn();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockReborn();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void blockTick(World*, WCoord const&);  // vt[33]
   virtual void onBlockPlacedBy(World*, WCoord const&, ClientPlayer*);  // vt[40]
   virtual void onBlockDestroyedBy(World*, WCoord const&, int, BLOCK_DESTROY_REASON_T, ClientActor*);  // vt[41]

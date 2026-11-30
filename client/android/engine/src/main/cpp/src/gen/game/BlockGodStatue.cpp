@@ -10,7 +10,7 @@ BlockGodStatue::~BlockGodStatue()
 {
 }
 
-int BlockGodStatue::getClassName()
+int BlockGodStatue::getClassName() const
 {
   return (int)0;
 }
@@ -49,12 +49,12 @@ int BlockGodStatue::startCreateGodTemple(World*, WCoord const&, int)
   return (int)0;
 }
 
-uint BlockGodStatue::isCompleteStatue(int)
+uint BlockGodStatue::isCompleteStatue(int) const
 {
   return (uint)0;
 }
 
-uint BlockGodStatue::isSystemCreateStatue(int)
+uint BlockGodStatue::isSystemCreateStatue(int) const
 {
   return (uint)0;
 }

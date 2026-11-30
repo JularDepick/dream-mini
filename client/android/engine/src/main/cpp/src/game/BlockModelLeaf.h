@@ -13,7 +13,7 @@ public:
   ~BlockModelLeaf() override;
 
   /* ---- 覆写基类虚槽 (槽号 = 原库 vtable 下标) ---- */
-  int getClassName() override;                                                             // vt[5]
+  int getClassName() const override;                                                             // vt[5]
   int getGeomName() override;                                                              // vt[7]
   undefined4 getTickRandomly() override;                                                   // vt[32]
   void blockTick(World *w1, WCoord const &p2) override;                                     // vt[33]

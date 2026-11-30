@@ -14,7 +14,7 @@ public:
   BlockFridge();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockFridge();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void createBlockMesh(BaseSection*, WCoord const&, SectionMesh*);  // vt[9]
   virtual undefined4 getDrawType();  // vt[67]
   virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]

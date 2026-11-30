@@ -22,7 +22,7 @@ public:
   virtual ~ArrayOutputStream();  // vt[0..1]
   virtual bool Next(void**, int*);  // vt[2]
   virtual void BackUp(int);  // vt[3]
-  virtual void ByteCount();  // vt[4]
+  virtual void ByteCount() const;  // vt[4]
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[16];
   unsigned int f0010_u32;  // high

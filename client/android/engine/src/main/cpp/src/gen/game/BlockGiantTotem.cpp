@@ -10,7 +10,7 @@ BlockGiantTotem::~BlockGiantTotem()
 {
 }
 
-int BlockGiantTotem::getClassName()
+int BlockGiantTotem::getClassName() const
 {
   return (int)0;
 }

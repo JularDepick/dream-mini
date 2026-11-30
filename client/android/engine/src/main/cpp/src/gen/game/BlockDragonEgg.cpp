@@ -10,7 +10,7 @@ BlockDragonEgg::~BlockDragonEgg()
 {
 }
 
-int BlockDragonEgg::getClassName()
+int BlockDragonEgg::getClassName() const
 {
   return (int)0;
 }

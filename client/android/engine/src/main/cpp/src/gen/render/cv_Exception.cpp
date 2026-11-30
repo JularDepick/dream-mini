@@ -14,7 +14,7 @@ cv::Exception::~Exception()
 {
 }
 
-undefined4 cv::Exception::what()
+undefined4 cv::Exception::what() const
 {
   return (undefined4)0;
 }

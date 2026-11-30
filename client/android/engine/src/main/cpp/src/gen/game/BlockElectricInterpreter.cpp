@@ -10,7 +10,7 @@ BlockElectricInterpreter::~BlockElectricInterpreter()
 {
 }
 
-int BlockElectricInterpreter::getClassName()
+int BlockElectricInterpreter::getClassName() const
 {
   return (int)0;
 }

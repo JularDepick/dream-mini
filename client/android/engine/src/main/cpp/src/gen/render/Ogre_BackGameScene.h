@@ -32,7 +32,7 @@ public:
   virtual void updateFocusArea(Ogre::WorldPos, float);  // vt[22]
   // ---- non-virtual member functions ----
   void clear();  // 0x00e8d4fc
-  undefined4 newObject();  // 0x00e8d3e4
+  static Ogre::BaseObject* newObject();  // 0x00e8d3e4
   void setActiveBackMaterial0();  // 0x00e8d400
   void setActiveBackMaterial1();  // 0x00e8d454
   void setNoBack();  // 0x00e8d4a8

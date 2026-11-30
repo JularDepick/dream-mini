@@ -10,7 +10,7 @@ BlockRice::~BlockRice()
 {
 }
 
-int BlockRice::getClassName()
+int BlockRice::getClassName() const
 {
   return (int)0;
 }

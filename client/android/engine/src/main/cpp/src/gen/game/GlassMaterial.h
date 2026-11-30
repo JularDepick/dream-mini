@@ -14,7 +14,7 @@ public:
   GlassMaterial();
   // ---- virtual functions, in vtable slot order ----
   virtual ~GlassMaterial();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual undefined4 isOpaqueCube();  // vt[23]
   virtual undefined4 coverNeighbor(int, SolidBlockMaterial*, int, DirectionType);  // vt[65]
   virtual undefined4 getDrawType();  // vt[67]

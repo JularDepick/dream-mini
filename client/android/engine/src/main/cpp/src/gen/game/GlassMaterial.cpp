@@ -10,7 +10,7 @@ GlassMaterial::~GlassMaterial()
 {
 }
 
-int GlassMaterial::getClassName()
+int GlassMaterial::getClassName() const
 {
   return (int)0;
 }

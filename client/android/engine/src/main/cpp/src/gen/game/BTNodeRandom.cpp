@@ -10,7 +10,7 @@ BTNodeRandom::~BTNodeRandom()
 {
 }
 
-int BTNodeRandom::GetType()
+int BTNodeRandom::GetType() const
 {
   return (int)0;
 }

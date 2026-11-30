@@ -10,7 +10,7 @@ BlockFunnel::~BlockFunnel()
 {
 }
 
-int BlockFunnel::getClassName()
+int BlockFunnel::getClassName() const
 {
   return (int)0;
 }

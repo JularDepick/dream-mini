@@ -16,8 +16,6 @@ public:
   virtual ~ShadowFaceRender();  // vt[5..6]
   virtual void updateWorldCache();  // vt[18]
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
-  virtual void setOverlay(int);  // vt[29] inferred
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] unresolved aligned-to-base:Ogre::RenderableObject own=typeinfo for ShadowFaceRender
   // ---- non-virtual member functions ----
   void addShadow(World*, WCoord const&, int, float);  // 0x00f02f94
   void addShadowQuad(WCoord, WCoord const&, float, int);  // 0x00f02cd0

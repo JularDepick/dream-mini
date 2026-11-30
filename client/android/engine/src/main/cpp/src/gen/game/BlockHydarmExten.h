@@ -14,7 +14,7 @@ public:
   BlockHydarmExten();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockHydarmExten();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7]
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]
   virtual void onBlockRemoved(World*, WCoord const&, int, int);  // vt[38]

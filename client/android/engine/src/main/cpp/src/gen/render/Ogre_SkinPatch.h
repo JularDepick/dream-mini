@@ -20,7 +20,7 @@ public:
   virtual void _serialize(Ogre::Archive&, int);  // vt[4]
   virtual ~SkinPatch();  // vt[5..6]
   // ---- non-virtual member functions ----
-  void newObject();  // 0x00edc494
+  static Ogre::BaseObject* newObject();  // 0x00edc494
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----

@@ -10,7 +10,7 @@ BlockBangalore::~BlockBangalore()
 {
 }
 
-int BlockBangalore::getClassName()
+int BlockBangalore::getClassName() const
 {
   return (int)0;
 }

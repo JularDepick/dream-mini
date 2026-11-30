@@ -14,7 +14,7 @@ void BlockSimpleWallBrick::init(int)
 {
 }
 
-int BlockSimpleWallBrick::getClassName()
+int BlockSimpleWallBrick::getClassName() const
 {
   return (int)0;
 }

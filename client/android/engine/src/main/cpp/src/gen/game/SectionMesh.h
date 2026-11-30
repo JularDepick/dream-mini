@@ -18,18 +18,13 @@ public:
   virtual void intersectRay(Ogre::IntersectType, Ogre::Ray const&, float*);  // vt[15] aligned-to-base:Ogre::RenderableObject
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
   virtual void getMemStat(MemStat&);  // vt[20]
-  virtual void setOverlay(int);  // vt[29] aligned-to-base:Ogre::RenderableObject own=SectionMesh::getSubMeshByEngineMtl(Ogre::Material*)
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] aligned-to-base:Ogre::RenderableObject own=SectionMesh::getSubMesh(RenderBlockMaterial*, bool)
-  virtual void printMemStat(_cg_ph_sFILE*);  // vt[31] aligned-to-base:Ogre::RenderableObject own=SectionMesh::onCreate()
-  virtual void _vt32();  // vt[32] unresolved
-  virtual void _vt33();  // vt[33] unresolved own=typeinfo for SectionMesh
+  virtual void getSubMeshByEngineMtl(Ogre::Material*);  // vt[29] orig 0x009a9048
+  virtual int getSubMesh(RenderBlockMaterial*, bool);  // vt[30] orig 0x009a7744
+  virtual void onCreate();  // vt[31] orig 0x009a79cc
   // ---- non-virtual member functions ----
   void clearSectionOffset();  // 0x009a82a4
   int createSubMesh(Ogre::Material*);  // 0x009a8ee4
-  int getSubMesh(RenderBlockMaterial*, bool);  // 0x009a7744
-  void getSubMeshByEngineMtl(Ogre::Material*);  // 0x009a9048
   undefined4 isEmpty();  // 0x009a82c4
-  void onCreate();  // 0x009a79cc
   void renderDynamic(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // 0x009a8864
   void renderStatic(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // 0x009a8300
   void reset(bool);  // 0x009a820c

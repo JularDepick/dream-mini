@@ -27,7 +27,7 @@ public:
   virtual void _serialize(Ogre::Archive&, int);  // vt[4] orig 0x00ec77cc
   virtual ~EntityData();  // vt[5..6] orig 0x00ec7530
   // ---- non-virtual member functions ----
-  undefined4 newObject();  // 0x00ec7620
+  static Ogre::BaseObject* newObject();  // 0x00ec7620
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (具名成员, 原库 32 位偏移以注释为准) ----

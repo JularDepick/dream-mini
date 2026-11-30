@@ -15,11 +15,11 @@ bool StatisticRainforestScene::isPlayerInNowWhenBeforeIn(WCoord const&, World*)
   return (bool)0;
 }
 
-void StatisticRainforestScene::statisticEnter()
+void StatisticRainforestScene::statisticEnter() const
 {
 }
 
-void StatisticRainforestScene::statisticExit()
+void StatisticRainforestScene::statisticExit() const
 {
 }
 

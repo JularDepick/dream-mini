@@ -25,7 +25,7 @@ public:
   virtual void detachFromScene();  // vt[14]
   // ---- non-virtual member functions ----
   undefined4 isPlaying();  // 0x01040494
-  int * newObject();  // 0x01040034
+  static Ogre::BaseObject* newObject();  // 0x01040034
   void pause(bool);  // 0x010404c8
   void play();  // 0x010402ec
   void setDistance(float, float);  // 0x01040700

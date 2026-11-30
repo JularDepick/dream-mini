@@ -35,14 +35,7 @@ public:
   virtual void addRenderUsageBits(Ogre::RenderUsage);  // vt[25]
   virtual void clearRenderUsageBits(Ogre::RenderUsage);  // vt[26]
   virtual void getRenderPassRequired(Ogre::RenderPassDesc&);  // vt[27]
-  virtual void setOverlay(int);  // vt[29] aligned-to-base:Ogre::RenderableObject own=Ogre::Entity::ResourceLoaded(Ogre::Resource*, void*)
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] unresolved aligned-to-base:Ogre::RenderableObject
-  virtual void printMemStat_vt32(_cg_ph_sFILE*);  // vt[32]
-  virtual void _vt33();  // vt[33] unresolved
-  virtual void _vt34();  // vt[34] unresolved own=typeinfo for Ogre::Entity
-  virtual void _vt35();  // vt[35] unresolved own=non-virtual thunk to Ogre::Entity::~Entity()
-  virtual void _vt36();  // vt[36] unresolved own=non-virtual thunk to Ogre::Entity::~Entity()
-  virtual void ResourceLoaded(Ogre::Resource*, void*);  // vt[37]
+  virtual void ResourceLoaded(Ogre::Resource*, void*);  // vt[29] orig
   // ---- non-virtual member functions ----
   char IsPlaying();  // 0x00ec23b4
   void addCustomBone(Ogre::FixedString, Ogre::FixedString, Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const&, bool);  // 0x00ec3380
@@ -102,7 +95,7 @@ public:
   int load(Ogre::FixedString const&, bool);  // 0x00ec41d0
   void load(_cg_ns_Ogre_Model*);  // 0x00ec39d0
   void load(Ogre::Resource*);  // 0x00ec3aa4
-  undefined4 newObject();  // 0x00ec1c90
+  static Ogre::BaseObject* newObject();  // 0x00ec1c90
   void packBindCunstomObjs();  // 0x00ec4588
   undefined4 playAnim(int, int);  // 0x00ec2200
   undefined4 playAnimCrossfade(int, float);  // 0x00ec2254

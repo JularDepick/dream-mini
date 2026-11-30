@@ -15,7 +15,7 @@ google::protobuf::MethodDescriptorProto::~MethodDescriptorProto()
 }
 
 
-undefined4 google::protobuf::MethodDescriptorProto::New()
+undefined4 google::protobuf::MethodDescriptorProto::New() const
 {
   return (undefined4)0;
 }
@@ -24,7 +24,7 @@ void google::protobuf::MethodDescriptorProto::Clear()
 {
 }
 
-void google::protobuf::MethodDescriptorProto::IsInitialized()
+void google::protobuf::MethodDescriptorProto::IsInitialized() const
 {
 }
 
@@ -42,16 +42,16 @@ int google::protobuf::MethodDescriptorProto::ByteSize() const
   return 0;
 }
 
-void google::protobuf::MethodDescriptorProto::SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*)
+void google::protobuf::MethodDescriptorProto::SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*) const
 {
 }
 
-int google::protobuf::MethodDescriptorProto::SerializeWithCachedSizesToArray(unsigned char*)
+int google::protobuf::MethodDescriptorProto::SerializeWithCachedSizesToArray(unsigned char*) const
 {
   return (int)0;
 }
 
-undefined4 google::protobuf::MethodDescriptorProto::GetCachedSize()
+undefined4 google::protobuf::MethodDescriptorProto::GetCachedSize() const
 {
   return (undefined4)0;
 }
@@ -66,7 +66,7 @@ void google::protobuf::MethodDescriptorProto::MergeFrom(google::protobuf::Messag
 
 
 
-void google::protobuf::MethodDescriptorProto::SetCachedSize(int)
+void google::protobuf::MethodDescriptorProto::SetCachedSize(int) const
 {
 }
 

@@ -20,7 +20,7 @@ public:
   ~BlockPowerBasic() override;
 
   /* ---- 覆写基类虚槽 (槽号 = 原库 vtable 下标) ---- */
-  int getClassName() override;                                                  // vt[5]
+  int getClassName() const override;                                                  // vt[5]
   undefined4 canProvidePower() override;                                        // vt[25]
   void onBlockAdded(World *w1, WCoord const &p2) override;                      // vt[37]
   void onBlockRemoved(World *w1, WCoord const &p2, int n3, int n4) override;     // vt[38]

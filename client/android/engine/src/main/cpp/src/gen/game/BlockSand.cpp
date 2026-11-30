@@ -10,7 +10,7 @@ BlockSand::~BlockSand()
 {
 }
 
-int BlockSand::getClassName()
+int BlockSand::getClassName() const
 {
   return (int)0;
 }

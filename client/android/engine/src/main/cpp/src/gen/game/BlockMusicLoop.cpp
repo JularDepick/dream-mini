@@ -39,7 +39,7 @@ BlockMusicLoop::~BlockMusicLoop()
 }
 
 // getClassName @ 006cfa68
-int BlockMusicLoop::getClassName()
+int BlockMusicLoop::getClassName() const
 {
     return (int)(iRam006cfa70 + 0x6cfa6e);
 }

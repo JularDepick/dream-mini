@@ -10,7 +10,7 @@ BlockHydarmMoving::~BlockHydarmMoving()
 {
 }
 
-int BlockHydarmMoving::getClassName()
+int BlockHydarmMoving::getClassName() const
 {
   return (int)0;
 }

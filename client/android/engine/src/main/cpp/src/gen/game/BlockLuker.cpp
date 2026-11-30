@@ -10,7 +10,7 @@ BlockLuker::~BlockLuker()
 {
 }
 
-int BlockLuker::getClassName()
+int BlockLuker::getClassName() const
 {
   return (int)0;
 }

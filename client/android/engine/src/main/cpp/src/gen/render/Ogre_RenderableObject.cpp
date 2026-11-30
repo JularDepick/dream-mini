@@ -75,11 +75,6 @@ void RenderableObject::printMemStat(_cg_ph_sFILE*)
 
 // ---- printMemStat(__sFILE*) thunk @ 00e98674
 // DebugObject 分表 _ZThn224 thunk: this 调整 -0xe0 后跳主表 printMemStat.
-void RenderableObject::printMemStat_vt31(_cg_ph_sFILE* f)
-{
-  this->printMemStat(f);
-}
-
 // ---- setCanSel @ 00e98688
 void RenderableObject::setCanSel(bool flag)
 {
@@ -125,16 +120,8 @@ RenderableObject::~RenderableObject()
 // ---- setOverlay @ vt[29] descendant 覆盖 ----
 // 反编译产物里 RenderableObject.c 没有该槽的独立实体(各派生类各自给空体,
 // 见 Ogre_Billboard.cpp / Ogre_Entity.cpp / Ogre_Model.cpp), 基类同样空体.
-void RenderableObject::setOverlay(int)
-{
-}
-
 // ---- playMotion @ vt[30] descendant 覆盖 ----
 // 同上, 派生类覆盖项全为空体, 基类同形.
-void RenderableObject::playMotion(char const*, bool, int, float)
-{
-}
-
 // 原库继承未覆盖, 转发基类.
 
 Ogre::RuntimeClass Ogre::RenderableObject::m_RTTI("RenderableObject", &Ogre::MovableObject::m_RTTI, 100, 0);

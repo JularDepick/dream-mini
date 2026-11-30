@@ -14,7 +14,7 @@ public:
   BlockRadioReceiver();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockRadioReceiver();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual undefined4 outputStrongEnergy(World*, WCoord const&, DirectionType);  // vt[52]
   virtual undefined4 outputStrongEnergy(World*, WCoord const&, WCoord const&);  // vt[53] aligned-to-base:BlockRadioBase
   virtual undefined4 outputWeakEnergy(World*, WCoord const&, DirectionType);  // vt[54] aligned-to-base:BlockRadioBase

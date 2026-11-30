@@ -15,7 +15,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~GrassBlockMaterial();  // vt[0..1]
   virtual void init(int);  // vt[2]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual undefined4 getDestroyTexture(Block*, BlockTexDesc&);  // vt[13] aligned-to-base:SolidBlockMaterial
   virtual undefined4 getTickRandomly();  // vt[32]
   virtual void blockTick(World*, WCoord const&);  // vt[33]

@@ -14,7 +14,7 @@ void GrassBlockMaterial::init(int)
 {
 }
 
-int GrassBlockMaterial::getClassName()
+int GrassBlockMaterial::getClassName() const
 {
   return (int)0;
 }

@@ -14,7 +14,7 @@ void HomelandPlantMaterial::init(int)
 {
 }
 
-int HomelandPlantMaterial::getClassName()
+int HomelandPlantMaterial::getClassName() const
 {
   return (int)0;
 }

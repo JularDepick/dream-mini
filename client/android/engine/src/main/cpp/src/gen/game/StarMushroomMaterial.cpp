@@ -10,7 +10,7 @@ StarMushroomMaterial::~StarMushroomMaterial()
 {
 }
 
-int StarMushroomMaterial::getClassName()
+int StarMushroomMaterial::getClassName() const
 {
   return (int)0;
 }

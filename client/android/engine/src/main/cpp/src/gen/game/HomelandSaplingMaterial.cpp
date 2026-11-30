@@ -10,7 +10,7 @@ HomelandSaplingMaterial::~HomelandSaplingMaterial()
 {
 }
 
-int HomelandSaplingMaterial::getClassName()
+int HomelandSaplingMaterial::getClassName() const
 {
   return (int)0;
 }

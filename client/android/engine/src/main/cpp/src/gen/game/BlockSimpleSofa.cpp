@@ -10,7 +10,7 @@ BlockSimpleSofa::~BlockSimpleSofa()
 {
 }
 
-int BlockSimpleSofa::getClassName()
+int BlockSimpleSofa::getClassName() const
 {
   return (int)0;
 }

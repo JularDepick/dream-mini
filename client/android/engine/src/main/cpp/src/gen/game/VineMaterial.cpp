@@ -10,7 +10,7 @@ VineMaterial::~VineMaterial()
 {
 }
 
-int VineMaterial::getClassName()
+int VineMaterial::getClassName() const
 {
   return (int)0;
 }

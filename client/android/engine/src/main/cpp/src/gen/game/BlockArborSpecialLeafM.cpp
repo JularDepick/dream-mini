@@ -10,7 +10,7 @@ BlockArborSpecialLeafM::~BlockArborSpecialLeafM()
 {
 }
 
-int BlockArborSpecialLeafM::getClassName()
+int BlockArborSpecialLeafM::getClassName() const
 {
   return (int)0;
 }

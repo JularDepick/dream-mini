@@ -22,7 +22,7 @@ public:
   ~BlockPlaque() override;
 
   /* ---- 覆写基类虚槽 (槽号 = 原库 vtable 下标) ---- */
-  int getClassName() override;                                                     // vt[5]
+  int getClassName() const override;                                                     // vt[5]
   undefined4 hasContainer() override;                                              // vt[30]
   undefined4 createContainer(World *w1, WCoord const &p2) override;                 // vt[31]
   undefined4 getPlaceBlockData(World *w1, WCoord const &p2, DirectionType d3, float f4,

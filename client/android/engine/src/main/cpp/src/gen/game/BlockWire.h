@@ -14,7 +14,7 @@ public:
   BlockWire();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockWire();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7]
   virtual void onBlockPlacedBy(World*, WCoord const&, ClientPlayer*);  // vt[40]
   virtual undefined4 getDrawType();  // vt[67]

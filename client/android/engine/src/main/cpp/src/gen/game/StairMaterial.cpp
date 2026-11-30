@@ -10,7 +10,7 @@ StairMaterial::~StairMaterial()
 {
 }
 
-int StairMaterial::getClassName()
+int StairMaterial::getClassName() const
 {
   return (int)0;
 }

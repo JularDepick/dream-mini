@@ -10,7 +10,7 @@ BlockRug::~BlockRug()
 {
 }
 
-int BlockRug::getClassName()
+int BlockRug::getClassName() const
 {
   return (int)0;
 }

@@ -14,7 +14,7 @@ public:
   BlockBookShelf();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockBookShelf();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual undefined4 onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // vt[42]
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c3ed0

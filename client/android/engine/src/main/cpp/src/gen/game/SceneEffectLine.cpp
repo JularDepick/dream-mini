@@ -26,7 +26,7 @@ void SceneEffectLine::Draw(World*)
 {
 }
 
-undefined4 SceneEffectLine::IsActive(World*)
+undefined4 SceneEffectLine::IsActive(World*) const
 {
   return (undefined4)0;
 }

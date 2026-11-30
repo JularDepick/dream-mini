@@ -10,12 +10,12 @@ cv::MatOp_Identity::~MatOp_Identity()
 {
 }
 
-undefined4 cv::MatOp_Identity::elementWise(cv::MatExpr const&)
+undefined4 cv::MatOp_Identity::elementWise(cv::MatExpr const&) const
 {
   return (undefined4)0;
 }
 
-void cv::MatOp_Identity::assign(cv::MatExpr const&, cv::Mat&, int)
+void cv::MatOp_Identity::assign(cv::MatExpr const&, cv::Mat&, int) const
 {
 }
 

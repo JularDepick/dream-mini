@@ -22,12 +22,9 @@ public:
   virtual void update(unsigned int);  // vt[11]
   virtual void resetUpdate(bool, unsigned int);  // vt[12]
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
-  virtual void setOverlay(int);  // vt[29] inferred
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] unresolved aligned-to-base:Ogre::RenderableObject own=typeinfo for Ogre::Footprints
-  virtual void printMemStat_vt31(_cg_ph_sFILE*);  // vt[31]
   // ---- non-virtual member functions ----
   void addFootprint(Ogre::Vector3 const&, Ogre::Vector3 const&, Ogre::Vector3 const&, float, float, float);  // 0x00ecd8d8
-  undefined4 newObject();  // 0x00ecd4bc
+  static Ogre::BaseObject* newObject();  // 0x00ecd4bc
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   static unsigned int m_VertDecl;

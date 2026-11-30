@@ -14,7 +14,7 @@ void BlockJointSpherical::init(int)
 {
 }
 
-int BlockJointSpherical::getClassName()
+int BlockJointSpherical::getClassName() const
 {
   return (int)0;
 }

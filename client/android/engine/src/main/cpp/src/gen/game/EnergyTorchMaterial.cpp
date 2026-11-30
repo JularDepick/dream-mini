@@ -14,7 +14,7 @@ void EnergyTorchMaterial::init(int)
 {
 }
 
-int EnergyTorchMaterial::getClassName()
+int EnergyTorchMaterial::getClassName() const
 {
   return (int)0;
 }

@@ -14,7 +14,7 @@ public:
   BTNTaskBreakDoor();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BTNTaskBreakDoor();  // vt[0..1]
-  virtual int GetType();  // vt[3]
+  virtual int GetType() const;  // vt[3]
   virtual void OnStart(BTNodeRunData const&);  // vt[14]
   virtual void OnEnd();  // vt[15]
   virtual bool ActivateCondition(BTNodeRunData const&);  // vt[16] aligned-to-base:BTNTaskDoorInteract

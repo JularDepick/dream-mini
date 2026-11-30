@@ -10,7 +10,7 @@ BlockBookCabinet::~BlockBookCabinet()
 {
 }
 
-int BlockBookCabinet::getClassName()
+int BlockBookCabinet::getClassName() const
 {
   return (int)0;
 }

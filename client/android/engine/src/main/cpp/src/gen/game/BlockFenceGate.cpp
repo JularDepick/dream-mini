@@ -10,7 +10,7 @@ BlockFenceGate::~BlockFenceGate()
 {
 }
 
-int BlockFenceGate::getClassName()
+int BlockFenceGate::getClassName() const
 {
   return (int)0;
 }

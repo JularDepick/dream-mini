@@ -10,7 +10,7 @@ BlockHomelandSculpture::~BlockHomelandSculpture()
 {
 }
 
-int BlockHomelandSculpture::getClassName()
+int BlockHomelandSculpture::getClassName() const
 {
   return (int)0;
 }

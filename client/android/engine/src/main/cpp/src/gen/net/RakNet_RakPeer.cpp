@@ -1569,7 +1569,7 @@ void RakNet::RakPeer::CancelConnectionAttempt(RakNet::SystemAddress n1)
 }
 
 // ---- GetIndexFromSystemAddress @ 01018504
-void RakNet::RakPeer::GetIndexFromSystemAddress(RakNet::SystemAddress n1)
+void RakNet::RakPeer::GetIndexFromSystemAddress(RakNet::SystemAddress n1) const
 {
   uintptr_t x2 = 0;
   uintptr_t x3 = 0;

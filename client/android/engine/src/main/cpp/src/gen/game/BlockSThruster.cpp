@@ -14,7 +14,7 @@ void BlockSThruster::init(int)
 {
 }
 
-int BlockSThruster::getClassName()
+int BlockSThruster::getClassName() const
 {
   return (int)0;
 }

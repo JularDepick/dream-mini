@@ -18,18 +18,6 @@ void SkyPlane::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 {
 }
 
-void SkyPlane::setOverlay(int)
-{
-}
-
-void SkyPlane::playMotion(char const*, bool, int, float)
-{
-}
-
-void SkyPlane::printMemStat(_cg_ph_sFILE*)
-{
-}
-
 void SkyPlane::CreateCloudVB()
 {
 }

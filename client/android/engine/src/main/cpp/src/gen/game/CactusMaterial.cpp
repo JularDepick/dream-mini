@@ -14,7 +14,7 @@ void CactusMaterial::init(int)
 {
 }
 
-int CactusMaterial::getClassName()
+int CactusMaterial::getClassName() const
 {
   return (int)0;
 }

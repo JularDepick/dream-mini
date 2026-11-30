@@ -33,7 +33,7 @@ public:
   // ---- non-virtual member functions ----
   void clear();  // 0x00e9541c
   undefined4 getBorderStrength();  // 0x00e95418
-  undefined4 newObject();  // 0x00e952ec
+  static Ogre::BaseObject* newObject();  // 0x00e952ec
   void setActiveBorderMaterial();  // 0x00e95308
   void setActiveBorderMaterial1();  // 0x00e9535c
   void setBorderColor(Ogre::Vector3);  // 0x00e95404

@@ -10,7 +10,7 @@ BlockFirework::~BlockFirework()
 {
 }
 
-int BlockFirework::getClassName()
+int BlockFirework::getClassName() const
 {
   return (int)0;
 }

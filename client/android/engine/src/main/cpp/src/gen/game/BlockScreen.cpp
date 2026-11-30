@@ -14,7 +14,7 @@ void BlockScreen::init(int)
 {
 }
 
-int BlockScreen::getClassName()
+int BlockScreen::getClassName() const
 {
   return (int)0;
 }

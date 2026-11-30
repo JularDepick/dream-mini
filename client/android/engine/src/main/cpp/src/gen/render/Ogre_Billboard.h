@@ -30,11 +30,8 @@ public:
   virtual void resetUpdate(bool, unsigned int);  // vt[12] orig 0x00e90c04
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19] orig 0x00e91934
   virtual void getRenderPassRequired(Ogre::RenderPassDesc&);  // vt[27] orig 0x00e90bec
-  virtual void setOverlay(int);  // vt[29] descendant 覆盖
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] descendant 覆盖
-  virtual void printMemStat_vt31(_cg_ph_sFILE*);  // vt[31] DebugObject 分表 thunk
   // ---- non-virtual member functions ----
-  undefined4 newObject();  // 0x00e90ea8
+  static Ogre::BaseObject* newObject();  // 0x00e90ea8
   void updateBillboard2(unsigned int);  // 0x00e90ec8
   void fillBillboardVert2(Ogre::BillboardVerts*, unsigned short*);  // 0x00e913fc
   // ---- static data members ----

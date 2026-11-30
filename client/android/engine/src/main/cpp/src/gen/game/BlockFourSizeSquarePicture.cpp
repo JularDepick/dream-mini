@@ -10,7 +10,7 @@ BlockFourSizeSquarePicture::~BlockFourSizeSquarePicture()
 {
 }
 
-int BlockFourSizeSquarePicture::getClassName()
+int BlockFourSizeSquarePicture::getClassName() const
 {
   return (int)0;
 }

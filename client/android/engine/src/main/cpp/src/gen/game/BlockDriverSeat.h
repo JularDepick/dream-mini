@@ -14,7 +14,7 @@ public:
   BlockDriverSeat();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockDriverSeat();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual undefined4 hasContainer();  // vt[30]
   virtual undefined4 createContainer(World*, WCoord const&);  // vt[31] aligned-to-base:BlockPhysicsParts
   virtual void onBlockRemoved(World*, WCoord const&, int, int);  // vt[38]

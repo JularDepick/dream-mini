@@ -23,7 +23,7 @@ void google::protobuf::io::CopyingOutputStreamAdaptor::BackUp(int)
 {
 }
 
-void google::protobuf::io::CopyingOutputStreamAdaptor::ByteCount()
+void google::protobuf::io::CopyingOutputStreamAdaptor::ByteCount() const
 {
 }
 

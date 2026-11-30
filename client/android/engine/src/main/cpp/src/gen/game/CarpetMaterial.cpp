@@ -10,7 +10,7 @@ CarpetMaterial::~CarpetMaterial()
 {
 }
 
-int CarpetMaterial::getClassName()
+int CarpetMaterial::getClassName() const
 {
   return (int)0;
 }

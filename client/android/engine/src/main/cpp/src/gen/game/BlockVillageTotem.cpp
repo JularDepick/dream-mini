@@ -14,7 +14,7 @@ void BlockVillageTotem::init(int)
 {
 }
 
-int BlockVillageTotem::getClassName()
+int BlockVillageTotem::getClassName() const
 {
   return (int)0;
 }

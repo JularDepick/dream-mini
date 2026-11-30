@@ -58,7 +58,7 @@ BlockHomelandHive::~BlockHomelandHive()
 }
 
 // ---- getClassName @ 00dbd124  (_ZN17BlockHomelandHive12getClassNameEv)
-int BlockHomelandHive::getClassName() { return (int)(uintptr_t) "BlockHomelandHive"; }
+int BlockHomelandHive::getClassName() const { return (int)(uintptr_t) "BlockHomelandHive"; }
 
 // ---- hasContainer @ 00dbd130  (_ZN17BlockHomelandHive12hasContainerEv)
 undefined4 BlockHomelandHive::hasContainer() { return 1; }

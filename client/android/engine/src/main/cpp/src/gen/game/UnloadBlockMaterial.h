@@ -15,7 +15,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~UnloadBlockMaterial();  // vt[0..1]
   virtual void init(int);  // vt[2]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual undefined4 getRenderType();  // vt[24]
   virtual uint canBlocksMovement(World*, WCoord const&);  // vt[28] aligned-to-base:BlockMaterial
   virtual undefined4 coverNeighbor(int, SolidBlockMaterial*, int, DirectionType);  // vt[65]

@@ -19,9 +19,6 @@ public:
   // vt[0][1][2][3][4][7][8][9][10][12][13][14][15][16][17][18][19][20][21][22][23][24][25][26][27][28] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~MoveByText();  // vt[5..6]
   virtual void update(unsigned int);  // vt[11]
-  virtual void setOverlay(int);  // vt[29] descendant aligned-to-base:Ogre::OnlyText3D
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] unresolved aligned-to-base:Ogre::OnlyText3D own=typeinfo for Ogre::MoveByText
-  virtual void printMemStat_vt31(_cg_ph_sFILE*);  // vt[31]
   // ---- non-virtual member functions ----
   void runAction();  // 0x00eede78
   void setAlphaEnd(int);  // 0x00eede6c

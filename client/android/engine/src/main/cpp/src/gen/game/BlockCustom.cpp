@@ -10,7 +10,7 @@ BlockCustom::~BlockCustom()
 {
 }
 
-int BlockCustom::getClassName()
+int BlockCustom::getClassName() const
 {
   return (int)0;
 }

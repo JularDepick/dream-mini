@@ -10,7 +10,7 @@ BlockAlienAir::~BlockAlienAir()
 {
 }
 
-int BlockAlienAir::getClassName()
+int BlockAlienAir::getClassName() const
 {
   return (int)0;
 }

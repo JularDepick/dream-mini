@@ -29,7 +29,7 @@ BlockAirWall::~BlockAirWall()
 }
 
 // ---- getClassName @ 00d90e0c  (_ZNK12BlockAirWall12getClassNameEv)
-int BlockAirWall::getClassName() { return (int)(uintptr_t) "BlockAirWall"; }
+int BlockAirWall::getClassName() const { return (int)(uintptr_t) "BlockAirWall"; }
 
 // ---- isOpaqueCube @ 00d90e18  (_ZN12BlockAirWall11isOpaqueCubeEv)
 undefined4 BlockAirWall::isOpaqueCube() { return 0; }

@@ -10,12 +10,12 @@ cv::MatOp_Solve::~MatOp_Solve()
 {
 }
 
-undefined4 cv::MatOp_Solve::elementWise(cv::MatExpr const&)
+undefined4 cv::MatOp_Solve::elementWise(cv::MatExpr const&) const
 {
   return (undefined4)0;
 }
 
-void cv::MatOp_Solve::assign(cv::MatExpr const&, cv::Mat&, int)
+void cv::MatOp_Solve::assign(cv::MatExpr const&, cv::Mat&, int) const
 {
 }
 

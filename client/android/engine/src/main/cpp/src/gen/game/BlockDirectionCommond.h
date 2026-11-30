@@ -15,7 +15,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockDirectionCommond();  // vt[0..1]
   virtual void init(int);  // vt[2]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void createBlockMesh(BaseSection*, WCoord const&, SectionMesh*);  // vt[9]
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]
   virtual void onBlockAdded(World*, WCoord const&);  // vt[37]

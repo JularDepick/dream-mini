@@ -87,7 +87,7 @@ void BlockSimpleWindow::init(int n1)
 }
 
 // ---- getClassName @ 006e6fa8
-int BlockSimpleWindow::getClassName()
+int BlockSimpleWindow::getClassName() const
 {
   return (int)(iRam006e6fb0 + 0x6e6fae);
 }

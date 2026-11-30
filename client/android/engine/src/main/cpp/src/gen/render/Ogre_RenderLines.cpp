@@ -55,18 +55,6 @@ void Ogre::RenderLines::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 
 
 
-void Ogre::RenderLines::setOverlay(int)
-{
-}
-
-void Ogre::RenderLines::playMotion(char const*, bool, int, float)
-{
-}
-
-void Ogre::RenderLines::printMemStat_vt31(_cg_ph_sFILE*)
-{
-}
-
 void Ogre::RenderLines::addLine(Ogre::Vector3 const&, Ogre::Vector3 const&, Ogre::ColorQuad)
 {
 }
@@ -95,16 +83,17 @@ void Ogre::RenderLines::addTriangleList(Ogre::Vector3 const*, Ogre::ColorQuad co
 {
 }
 
-undefined4 Ogre::RenderLines::newObject()
+// ---- newObject @ 00e96e84
+Ogre::BaseObject* Ogre::RenderLines::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::RenderLines(false);
 }
 
 void Ogre::RenderLines::reset()
 {
 }
 
-Ogre::RuntimeClass Ogre::RenderLines::m_RTTI("RenderLines", &Ogre::RenderableObject::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::RenderLines::m_RTTI("RenderLines", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::RenderLines::newObject);
 
 static_assert(sizeof(Ogre::Ogre_RenderLines_layout32) == 336, "sizeof mismatch for Ogre::RenderLines");
 static_assert(offsetof(Ogre::Ogre_RenderLines_layout32, f003e_u8) == 62, "offset mismatch");

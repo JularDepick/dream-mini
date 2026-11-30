@@ -16,9 +16,6 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~MechaSectionMesh();  // vt[5..6]
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
-  virtual void printMemStat(_cg_ph_sFILE*);  // vt[31] aligned-to-base:SectionMesh own=MechaSectionMesh::onCreate()
-  virtual void _vt32();  // vt[32] unresolved
-  virtual void _vt33();  // vt[33] unresolved own=typeinfo for MechaSectionMesh
   // ---- non-virtual member functions ----
   void onCreate();  // 0x00d0d9e0
   void setLight(float, float);  // 0x00d09aa4

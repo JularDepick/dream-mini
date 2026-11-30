@@ -15,7 +15,7 @@ google::protobuf::FileDescriptorSet::~FileDescriptorSet()
 }
 
 
-undefined4 google::protobuf::FileDescriptorSet::New()
+undefined4 google::protobuf::FileDescriptorSet::New() const
 {
   return (undefined4)0;
 }
@@ -24,7 +24,7 @@ void google::protobuf::FileDescriptorSet::Clear()
 {
 }
 
-void google::protobuf::FileDescriptorSet::IsInitialized()
+void google::protobuf::FileDescriptorSet::IsInitialized() const
 {
 }
 
@@ -42,16 +42,16 @@ int google::protobuf::FileDescriptorSet::ByteSize() const
   return 0;
 }
 
-void google::protobuf::FileDescriptorSet::SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*)
+void google::protobuf::FileDescriptorSet::SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*) const
 {
 }
 
-int google::protobuf::FileDescriptorSet::SerializeWithCachedSizesToArray(unsigned char*)
+int google::protobuf::FileDescriptorSet::SerializeWithCachedSizesToArray(unsigned char*) const
 {
   return (int)0;
 }
 
-undefined4 google::protobuf::FileDescriptorSet::GetCachedSize()
+undefined4 google::protobuf::FileDescriptorSet::GetCachedSize() const
 {
   return (undefined4)0;
 }
@@ -66,7 +66,7 @@ void google::protobuf::FileDescriptorSet::MergeFrom(google::protobuf::Message co
 
 
 
-void google::protobuf::FileDescriptorSet::SetCachedSize(int)
+void google::protobuf::FileDescriptorSet::SetCachedSize(int) const
 {
 }
 

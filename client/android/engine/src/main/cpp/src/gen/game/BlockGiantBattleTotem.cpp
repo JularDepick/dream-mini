@@ -14,7 +14,7 @@ void BlockGiantBattleTotem::init(int)
 {
 }
 
-int BlockGiantBattleTotem::getClassName()
+int BlockGiantBattleTotem::getClassName() const
 {
   return (int)0;
 }

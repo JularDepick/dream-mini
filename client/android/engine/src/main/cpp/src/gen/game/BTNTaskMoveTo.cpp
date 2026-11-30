@@ -10,7 +10,7 @@ BTNTaskMoveTo::~BTNTaskMoveTo()
 {
 }
 
-int BTNTaskMoveTo::GetType()
+int BTNTaskMoveTo::GetType() const
 {
   return (int)0;
 }

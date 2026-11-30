@@ -14,7 +14,7 @@ void BlockWheel::init(int)
 {
 }
 
-int BlockWheel::getClassName()
+int BlockWheel::getClassName() const
 {
   return (int)0;
 }

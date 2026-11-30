@@ -14,7 +14,7 @@ public:
   TorchMaterial();
   // ---- virtual functions, in vtable slot order ----
   virtual ~TorchMaterial();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7]
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]
   virtual void onPlayRandEffect(World*, WCoord const&);  // vt[34]

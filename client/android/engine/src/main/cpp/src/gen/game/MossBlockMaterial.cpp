@@ -10,7 +10,7 @@ MossBlockMaterial::~MossBlockMaterial()
 {
 }
 
-int MossBlockMaterial::getClassName()
+int MossBlockMaterial::getClassName() const
 {
   return (int)0;
 }

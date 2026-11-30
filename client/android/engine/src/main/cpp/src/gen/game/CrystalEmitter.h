@@ -15,7 +15,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~CrystalEmitter();  // vt[0..1]
   virtual void init(int);  // vt[2]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void hasSolidTopSurface(int);  // vt[26] aligned-to-base:CubeBlockMaterial
   virtual void blockTick(World*, WCoord const&);  // vt[33]
   virtual undefined4 getTickInterval();  // vt[35]

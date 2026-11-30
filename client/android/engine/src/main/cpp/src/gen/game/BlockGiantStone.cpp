@@ -10,7 +10,7 @@ BlockGiantStone::~BlockGiantStone()
 {
 }
 
-int BlockGiantStone::getClassName()
+int BlockGiantStone::getClassName() const
 {
   return (int)0;
 }

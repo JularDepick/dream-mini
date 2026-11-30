@@ -15,7 +15,7 @@ public:
 
   /* ---- 覆写基类虚槽 (槽号 = 原库 vtable 下标) ---- */
   void init(int n1) override;                                                             // vt[2]
-  int getClassName() override;                                                             // vt[5]
+  int getClassName() const override;                                                             // vt[5]
   undefined4 getDestroyTexture(Block *p1, BlockTexDesc &r2) override;                        // vt[13]
   void createCollideData(CollisionDetect *p1, World *w2, WCoord const &p3) override;         // vt[14]
   undefined4 isOpaqueCube() override;                                                      // vt[23]

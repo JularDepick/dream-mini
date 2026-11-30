@@ -10,7 +10,7 @@ BlockAlienCloud::~BlockAlienCloud()
 {
 }
 
-int BlockAlienCloud::getClassName()
+int BlockAlienCloud::getClassName() const
 {
   return (int)0;
 }

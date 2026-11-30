@@ -10,7 +10,7 @@ BlockRadioProducer::~BlockRadioProducer()
 {
 }
 
-int BlockRadioProducer::getClassName()
+int BlockRadioProducer::getClassName() const
 {
   return (int)0;
 }

@@ -10,7 +10,7 @@ BlockBamboo::~BlockBamboo()
 {
 }
 
-int BlockBamboo::getClassName()
+int BlockBamboo::getClassName() const
 {
   return (int)0;
 }

@@ -78,7 +78,7 @@ BlockJar::~BlockJar()
 }
 
 // ---- getClassName @ 00dc205c  (_ZN7BlockJar12getClassNameEv)
-int BlockJar::getClassName() { return (int)(uintptr_t) "BlockJar"; }
+int BlockJar::getClassName() const { return (int)(uintptr_t) "BlockJar"; }
 
 // ---- getSelectMethod @ 00dc20a4  (_ZN7BlockJar15getSelectMethodEv)
 bool BlockJar::getSelectMethod()

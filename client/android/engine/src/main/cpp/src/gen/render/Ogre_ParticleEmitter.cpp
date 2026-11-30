@@ -58,18 +58,6 @@ void Ogre::ParticleEmitter::getRenderPassRequired(Ogre::RenderPassDesc&)
 }
 
 
-void Ogre::ParticleEmitter::setOverlay(int)
-{
-}
-
-void Ogre::ParticleEmitter::playMotion(char const*, bool, int, float)
-{
-}
-
-void Ogre::ParticleEmitter::printMemStat_vt31(_cg_ph_sFILE*)
-{
-}
-
 void Ogre::ParticleEmitter::calculateUpdate(float, Ogre::Matrix4 const&)
 {
 }
@@ -96,9 +84,10 @@ undefined1 Ogre::ParticleEmitter::isForceStopEmit()
   return (undefined1)0;
 }
 
-int * Ogre::ParticleEmitter::newObject()
+// ---- newObject @ 00e60844
+Ogre::BaseObject* Ogre::ParticleEmitter::newObject()
 {
-  return 0;
+  return new Ogre::ParticleEmitter();
 }
 
 void Ogre::ParticleEmitter::renderFace(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
@@ -117,7 +106,7 @@ void Ogre::ParticleEmitter::updateParticles(float, Ogre::ParticleEmitterFrameDat
 {
 }
 
-Ogre::RuntimeClass Ogre::ParticleEmitter::m_RTTI("ParticleEmitter", &Ogre::RenderableObject::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::ParticleEmitter::m_RTTI("ParticleEmitter", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::ParticleEmitter::newObject);
 
 unsigned int Ogre::ParticleEmitter::m_VertDecl = 0;
 

@@ -30,7 +30,7 @@ public:
   virtual void printMemStat_vt19(_cg_ph_sFILE*);  // vt[19]
   // ---- non-virtual member functions ----
   undefined4 getRenderTarget();  // 0x00ef1574
-  undefined4 newObject();  // 0x00ef1558
+  static Ogre::BaseObject* newObject();  // 0x00ef1558
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----

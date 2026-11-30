@@ -10,7 +10,7 @@ BlockHalfCabinet::~BlockHalfCabinet()
 {
 }
 
-int BlockHalfCabinet::getClassName()
+int BlockHalfCabinet::getClassName() const
 {
   return (int)0;
 }

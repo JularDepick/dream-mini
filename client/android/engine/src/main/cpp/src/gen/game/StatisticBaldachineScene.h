@@ -16,8 +16,8 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual void clear();  // vt[1]
   virtual void isPlayerInNowWhenBeforeOut(WCoord const&, World*);  // vt[7] aligned-to-base:StatisticTempleScene
-  virtual void statisticEnter();  // vt[9]
-  virtual void statisticExit();  // vt[10]
+  virtual void statisticEnter() const;  // vt[9]
+  virtual void statisticExit() const;  // vt[10]
   virtual void onAddAABB(WCoord const&, WCoord const&);  // vt[11]
   virtual void onAddAABB(WCoord const&, WCoord const&, bool);  // vt[16]
   // ---- fields (offset / type / confidence), from struct-extract ----

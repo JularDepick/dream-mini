@@ -15,7 +15,7 @@ void BlockFuelTank::init(int)
 {
 }
 
-int BlockFuelTank::getClassName()
+int BlockFuelTank::getClassName() const
 {
   return (int)0;
 }

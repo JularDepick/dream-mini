@@ -14,7 +14,7 @@ public:
   BTNodeReset();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BTNodeReset();  // vt[0..1]
-  virtual int GetType();  // vt[3]
+  virtual int GetType() const;  // vt[3]
   virtual undefined4 RunActive(BTNodeRunData const&);  // vt[18] aligned-to-base:BTNodeTask
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[48];  // tail to sizeof

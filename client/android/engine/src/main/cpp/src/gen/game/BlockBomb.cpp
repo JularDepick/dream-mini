@@ -10,7 +10,7 @@ BlockBomb::~BlockBomb()
 {
 }
 
-int BlockBomb::getClassName()
+int BlockBomb::getClassName() const
 {
   return (int)0;
 }

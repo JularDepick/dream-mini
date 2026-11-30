@@ -10,7 +10,7 @@ BlockRadioReceiver::~BlockRadioReceiver()
 {
 }
 
-int BlockRadioReceiver::getClassName()
+int BlockRadioReceiver::getClassName() const
 {
   return (int)0;
 }

@@ -10,7 +10,7 @@ BTNodeReset::~BTNodeReset()
 {
 }
 
-int BTNodeReset::GetType()
+int BTNodeReset::GetType() const
 {
   return (int)0;
 }

@@ -17,7 +17,7 @@ public:
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&) = 0;  // vt[19] descendant own=__cxa_pure_virtual
   virtual void setOverlay(int);  // vt[29]
   virtual void playMotion(char const*, bool, int, float);  // vt[30]
-  virtual void printMemStat(_cg_ph_sFILE*);  // vt[31] aligned-to-base:Ogre::RenderableObject own=BaseItemMesh::stopMotion(int)
+  virtual void stopMotion(int);  // vt[31] orig 0x0078440c
   virtual void playAnim(int);  // vt[32]
   virtual void stopAnim(int);  // vt[33]
   virtual undefined4 hasAnimPlaying(int);  // vt[34]
@@ -27,10 +27,7 @@ public:
   virtual void updateTick();  // vt[38]
   virtual undefined4 getModelType() = 0;  // vt[39] descendant own=__cxa_pure_virtual
   virtual void setMeshModel(bool);  // vt[40]
-  virtual void _vt41();  // vt[41] unresolved
-  virtual void _vt42();  // vt[42] unresolved own=typeinfo for BaseItemMesh
   // ---- non-virtual member functions ----
-  void stopMotion(int);  // 0x0078440c
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[308];
   unsigned char f0138_u8;  // guess

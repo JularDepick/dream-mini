@@ -26,7 +26,7 @@ public:
   // ---- non-virtual member functions ----
   int getMemSize();  // 0x00e82efc
   undefined4 lock();  // 0x00e82f20
-  undefined4 newObject();  // 0x00e82c68
+  static Ogre::BaseObject* newObject();  // 0x00e82c68
   void unlock();  // 0x00e82f24
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;

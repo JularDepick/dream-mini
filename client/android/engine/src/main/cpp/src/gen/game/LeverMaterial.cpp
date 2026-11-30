@@ -14,7 +14,7 @@ void LeverMaterial::init(int)
 {
 }
 
-int LeverMaterial::getClassName()
+int LeverMaterial::getClassName() const
 {
   return (int)0;
 }

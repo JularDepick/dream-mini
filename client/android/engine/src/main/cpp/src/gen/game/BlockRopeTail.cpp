@@ -14,7 +14,7 @@ void BlockRopeTail::init(int)
 {
 }
 
-int BlockRopeTail::getClassName()
+int BlockRopeTail::getClassName() const
 {
   return (int)0;
 }

@@ -24,7 +24,7 @@ public:
   ~BlockChair() override;
 
   /* ---- 覆写基类虚槽 (槽号 = 原库 vtable 下标) ---- */
-  int getClassName() override;                                                       // vt[5]
+  int getClassName() const override;                                                       // vt[5]
   void createCollideData(CollisionDetect *p1, World *w2, WCoord const &p3) override;   // vt[14]
   undefined4 hasContainer() override;                                                // vt[30]
   undefined4 createContainer(World *w1, WCoord const &p2) override;                    // vt[31]

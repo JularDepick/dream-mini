@@ -14,7 +14,7 @@ void BlockWorksite::init(int)
 {
 }
 
-int BlockWorksite::getClassName()
+int BlockWorksite::getClassName() const
 {
   return (int)0;
 }

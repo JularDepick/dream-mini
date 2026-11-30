@@ -23,7 +23,7 @@ bool BlockMaterial::hasGeom()
   return (bool)0;
 }
 
-int BlockMaterial::getClassName()
+int BlockMaterial::getClassName() const
 {
   return (int)0;
 }

@@ -14,7 +14,7 @@ public:
   BlockMutantLog();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockMutantLog();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual undefined4 getTickRandomly();  // vt[32]
   virtual void blockTick(World*, WCoord const&);  // vt[33]
   // ---- non-virtual member functions ----

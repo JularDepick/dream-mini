@@ -45,7 +45,7 @@ public:
   virtual void CloseConnection(RakNet::AddressOrGUID, bool, unsigned char, PacketPriority) override;  // vt[27]
   virtual undefined4 GetConnectionState(RakNet::AddressOrGUID) override;  // vt[28]
   virtual void CancelConnectionAttempt(RakNet::SystemAddress) override;  // vt[29]
-  virtual void GetIndexFromSystemAddress(RakNet::SystemAddress) override;  // vt[30]
+  virtual void GetIndexFromSystemAddress(RakNet::SystemAddress) const override;  // vt[30]
   virtual void GetSystemAddressFromIndex(unsigned int) override;  // vt[31]
   virtual undefined4 GetGUIDFromIndex(unsigned int) override;  // vt[32]
   virtual void GetSystemList(_cg_tmpl_DataStructures_List_RakNet_SystemAddress, _cg_tmpl_DataStructures_List_RakNet_RakNetGUID) override;  // vt[33]

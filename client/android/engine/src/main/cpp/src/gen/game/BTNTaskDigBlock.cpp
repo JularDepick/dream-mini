@@ -10,7 +10,7 @@ BTNTaskDigBlock::~BTNTaskDigBlock()
 {
 }
 
-int BTNTaskDigBlock::GetType()
+int BTNTaskDigBlock::GetType() const
 {
   return (int)0;
 }

@@ -41,7 +41,7 @@ public:
   // ---- BTObj 继承槽 ----
   virtual void ReleaseSelf();                             // vt[2]
   // ---- BTNodeBase 本类槽 ----
-  virtual int GetType() = 0;                              // vt[3]
+  virtual int GetType() const = 0;                              // vt[3]
   virtual undefined4 Init();                              // vt[4]
   virtual void Release();                                 // vt[5]
   virtual void ReleaseByParent();                         // vt[6]

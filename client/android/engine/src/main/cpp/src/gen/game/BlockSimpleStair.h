@@ -14,7 +14,7 @@ public:
   BlockSimpleStair();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockSimpleStair();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c4068

@@ -29,7 +29,7 @@ BlockWorkshop::~BlockWorkshop()
 }
 
 // ---- getClassName @ 006f5500  (_ZNK13BlockWorkshop12getClassNameEv)
-int BlockWorkshop::getClassName() { return (int)(uintptr_t) "BlockWorkshop"; }
+int BlockWorkshop::getClassName() const { return (int)(uintptr_t) "BlockWorkshop"; }
 
 // ---- hasContainer @ 006f550c  (_ZN13BlockWorkshop12hasContainerEv)
 undefined4 BlockWorkshop::hasContainer() { return 1; }

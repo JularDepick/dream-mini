@@ -14,7 +14,7 @@ void BookshelfMaterial::init(int)
 {
 }
 
-int BookshelfMaterial::getClassName()
+int BookshelfMaterial::getClassName() const
 {
   return (int)0;
 }

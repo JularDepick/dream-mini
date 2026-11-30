@@ -14,7 +14,7 @@ void BlockFlowerPot::init(int)
 {
 }
 
-int BlockFlowerPot::getClassName()
+int BlockFlowerPot::getClassName() const
 {
   return (int)0;
 }

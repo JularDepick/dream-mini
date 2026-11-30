@@ -21,7 +21,7 @@ public:
   virtual ~BillboardData();  // vt[5..6]
   // ---- non-virtual member functions ----
   void PrepareData(unsigned int);  // 0x00e94d5c
-  undefined4 newObject();  // 0x00e94ad4
+  static Ogre::BaseObject* newObject();  // 0x00e94ad4
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----

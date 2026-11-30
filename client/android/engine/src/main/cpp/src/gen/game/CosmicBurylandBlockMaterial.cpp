@@ -10,7 +10,7 @@ CosmicBurylandBlockMaterial::~CosmicBurylandBlockMaterial()
 {
 }
 
-int CosmicBurylandBlockMaterial::getClassName()
+int CosmicBurylandBlockMaterial::getClassName() const
 {
   return (int)0;
 }

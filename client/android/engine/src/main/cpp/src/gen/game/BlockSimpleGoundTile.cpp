@@ -14,7 +14,7 @@ void BlockSimpleGoundTile::init(int)
 {
 }
 
-int BlockSimpleGoundTile::getClassName()
+int BlockSimpleGoundTile::getClassName() const
 {
   return (int)0;
 }

@@ -10,7 +10,7 @@ physx::PxBoxControllerDesc::~PxBoxControllerDesc()
 {
 }
 
-bool physx::PxBoxControllerDesc::isValid()
+bool physx::PxBoxControllerDesc::isValid() const
 {
   return (bool)0;
 }

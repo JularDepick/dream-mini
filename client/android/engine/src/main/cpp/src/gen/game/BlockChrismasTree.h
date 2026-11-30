@@ -14,7 +14,7 @@ public:
   BlockChrismasTree();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockChrismasTree();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void onPlayRandEffect(World*, WCoord const&);  // vt[34]
   virtual undefined4 canAttachedToMecha(int, DirectionType, int, int);  // vt[57] aligned-to-base:BlockModelHerb
   virtual undefined4 canOnlyOnDirt();  // vt[84]

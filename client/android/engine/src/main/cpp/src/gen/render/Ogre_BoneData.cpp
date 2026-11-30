@@ -24,12 +24,13 @@ void Ogre::BoneData::_serialize(Ogre::Archive&, int)
 }
 
 
-int * Ogre::BoneData::newObject()
+// ---- newObject @ 00ee7aa0
+Ogre::BaseObject* Ogre::BoneData::newObject()
 {
-  return 0;
+  return new Ogre::BoneData();
 }
 
-Ogre::RuntimeClass Ogre::BoneData::m_RTTI("BoneData", &Ogre::Resource::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::BoneData::m_RTTI("BoneData", &Ogre::Resource::m_RTTI, 100, &Ogre::BoneData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_BoneData_layout32) == 36, "sizeof mismatch for Ogre::BoneData");
 static_assert(offsetof(Ogre::Ogre_BoneData_layout32, f0008_u32) == 8, "offset mismatch");

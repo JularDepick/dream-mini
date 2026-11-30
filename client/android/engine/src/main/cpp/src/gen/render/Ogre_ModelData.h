@@ -52,7 +52,7 @@ public:
   undefined4 getWorldTranslationOfBone(int const&);  // 0x00edd814
   void insertCustomKeyFrame(int, Ogre::FixedString, unsigned int, Ogre::Vector3&, Ogre::Quaternion&, Ogre::Vector3&);  // 0x00edd484
   undefined4 isForeFathers(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, Ogre::BoneData*, Ogre::BoneData*);  // 0x00edd7a4
-  undefined4 newObject();  // 0x00edcc8c
+  static Ogre::BaseObject* newObject();  // 0x00edcc8c
   void optimizeKeyFrames(int);  // 0x00edd604
   void setCustomBone(Ogre::FixedString, Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const&);  // 0x00edcf84
   void setCustomKeyFrame(int, Ogre::FixedString, unsigned int, Ogre::Vector3&, Ogre::Quaternion&, Ogre::Vector3&);  // 0x00edd564

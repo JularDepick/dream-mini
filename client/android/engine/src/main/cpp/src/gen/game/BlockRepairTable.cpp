@@ -95,7 +95,7 @@ void BlockRepairTable::init(int)
 }
 
 // ---- getClassName @ 006da228
-int BlockRepairTable::getClassName()
+int BlockRepairTable::getClassName() const
 {
   return (int)(iRam006da230 + 0x6da22e);
 }

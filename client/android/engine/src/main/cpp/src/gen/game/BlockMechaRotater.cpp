@@ -14,7 +14,7 @@ void BlockMechaRotater::init(int)
 {
 }
 
-int BlockMechaRotater::getClassName()
+int BlockMechaRotater::getClassName() const
 {
   return (int)0;
 }

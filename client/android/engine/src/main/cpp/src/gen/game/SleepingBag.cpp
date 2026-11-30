@@ -10,7 +10,7 @@ SleepingBag::~SleepingBag()
 {
 }
 
-int SleepingBag::getClassName()
+int SleepingBag::getClassName() const
 {
   return (int)0;
 }
@@ -23,7 +23,7 @@ void SleepingBag::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-void SleepingBag::doSleep(World*, ClientPlayer*, WCoord const&)
+void SleepingBag::doSleep(World*, ClientPlayer*, WCoord const&) const
 {
 }
 

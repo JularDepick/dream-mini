@@ -35,9 +35,6 @@ public:
   virtual void clearRenderUsageBits(Ogre::RenderUsage);  // vt[26] orig 0x007843e8
   virtual void getRenderPassRequired(Ogre::RenderPassDesc&);  // vt[27] orig 0x007843fc
   virtual void visitSceneRenderer(Ogre::SceneRenderer*);  // vt[28] orig 0x00784400
-  virtual void setOverlay(int);  // vt[29] descendant 覆盖
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] descendant 覆盖
-  virtual void printMemStat_vt31(_cg_ph_sFILE*);  // vt[31] orig 0x00e98674, DebugObject 分表 thunk
   // ---- non-virtual member functions ----
   unsigned char getCanSel();  // 0x00e986ac
   // ---- static data members ----

@@ -14,7 +14,7 @@ void BlockActioner::init(int)
 {
 }
 
-int BlockActioner::getClassName()
+int BlockActioner::getClassName() const
 {
   return (int)0;
 }

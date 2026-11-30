@@ -15,7 +15,7 @@ google::protobuf::DescriptorProto_ExtensionRange::~DescriptorProto_ExtensionRang
 }
 
 
-undefined4 google::protobuf::DescriptorProto_ExtensionRange::New()
+undefined4 google::protobuf::DescriptorProto_ExtensionRange::New() const
 {
   return (undefined4)0;
 }
@@ -24,7 +24,7 @@ void google::protobuf::DescriptorProto_ExtensionRange::Clear()
 {
 }
 
-void google::protobuf::DescriptorProto_ExtensionRange::IsInitialized()
+void google::protobuf::DescriptorProto_ExtensionRange::IsInitialized() const
 {
 }
 
@@ -42,16 +42,16 @@ int google::protobuf::DescriptorProto_ExtensionRange::ByteSize() const
   return 0;
 }
 
-void google::protobuf::DescriptorProto_ExtensionRange::SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*)
+void google::protobuf::DescriptorProto_ExtensionRange::SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*) const
 {
 }
 
-int google::protobuf::DescriptorProto_ExtensionRange::SerializeWithCachedSizesToArray(unsigned char*)
+int google::protobuf::DescriptorProto_ExtensionRange::SerializeWithCachedSizesToArray(unsigned char*) const
 {
   return (int)0;
 }
 
-undefined4 google::protobuf::DescriptorProto_ExtensionRange::GetCachedSize()
+undefined4 google::protobuf::DescriptorProto_ExtensionRange::GetCachedSize() const
 {
   return (undefined4)0;
 }
@@ -66,7 +66,7 @@ void google::protobuf::DescriptorProto_ExtensionRange::MergeFrom(google::protobu
 
 
 
-void google::protobuf::DescriptorProto_ExtensionRange::SetCachedSize(int)
+void google::protobuf::DescriptorProto_ExtensionRange::SetCachedSize(int) const
 {
 }
 

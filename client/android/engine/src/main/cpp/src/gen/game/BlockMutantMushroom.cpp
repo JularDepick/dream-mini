@@ -10,7 +10,7 @@ BlockMutantMushroom::~BlockMutantMushroom()
 {
 }
 
-int BlockMutantMushroom::getClassName()
+int BlockMutantMushroom::getClassName() const
 {
   return (int)0;
 }

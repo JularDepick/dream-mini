@@ -28,12 +28,13 @@ void Ogre::BillboardData::PrepareData(unsigned int)
 {
 }
 
-undefined4 Ogre::BillboardData::newObject()
+// ---- newObject @ 00e94ad4
+Ogre::BaseObject* Ogre::BillboardData::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::BillboardData();
 }
 
-Ogre::RuntimeClass Ogre::BillboardData::m_RTTI("BillboardData", &Ogre::Resource::m_RTTI, 105, 0);
+Ogre::RuntimeClass Ogre::BillboardData::m_RTTI("BillboardData", &Ogre::Resource::m_RTTI, 105, &Ogre::BillboardData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_BillboardData_layout32) == 1116, "sizeof mismatch for Ogre::BillboardData");
 static_assert(offsetof(Ogre::Ogre_BillboardData_layout32, f0003_u8) == 3, "offset mismatch");

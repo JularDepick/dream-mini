@@ -22,14 +22,6 @@ void RainSnowRenderable::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&
 {
 }
 
-void RainSnowRenderable::setOverlay(int)
-{
-}
-
-void RainSnowRenderable::playMotion(char const*, bool, int, float)
-{
-}
-
 void RainSnowRenderable::addRainParticle()
 {
 }

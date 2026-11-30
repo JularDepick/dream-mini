@@ -87,9 +87,10 @@ bool Ogre::SurfaceData::loadFromDDSStream(Ogre::DataStream*)
   return (bool)0;
 }
 
-undefined4 Ogre::SurfaceData::newObject()
+// ---- newObject @ 00eef060
+Ogre::BaseObject* Ogre::SurfaceData::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::SurfaceData();
 }
 
 void Ogre::SurfaceData::premultiAlpha()
@@ -109,7 +110,7 @@ void Ogre::SurfaceData::setPixel(void const*, unsigned int, unsigned int, unsign
 {
 }
 
-Ogre::RuntimeClass Ogre::SurfaceData::m_RTTI("SurfaceData", &Ogre::BaseObject::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::SurfaceData::m_RTTI("SurfaceData", &Ogre::BaseObject::m_RTTI, 100, &Ogre::SurfaceData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_SurfaceData_layout32) == 40, "sizeof mismatch for Ogre::SurfaceData");
 static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, mFormat) == 0x08, "offset mismatch");

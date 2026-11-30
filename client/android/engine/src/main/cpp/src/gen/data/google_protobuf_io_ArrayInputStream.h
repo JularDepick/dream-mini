@@ -22,7 +22,7 @@ public:
   virtual bool Next(void const**, int*);  // vt[2]
   virtual void BackUp(int);  // vt[3]
   virtual bool Skip(int);  // vt[4] aligned-to-base:google::protobuf::io::ZeroCopyInputStream
-  virtual void ByteCount();  // vt[5]
+  virtual void ByteCount() const;  // vt[5]
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[8];
   unsigned int f0008_u32;  // high

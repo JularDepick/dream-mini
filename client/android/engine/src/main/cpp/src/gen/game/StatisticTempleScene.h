@@ -18,12 +18,12 @@ public:
   virtual void clear();  // vt[1]
   virtual void isPlayerInNowWhenBeforeOut(WCoord const&, World*);  // vt[7] aligned-to-base:StatisticSpecialScene
   virtual bool isPlayerInNowWhenBeforeIn(WCoord const&, World*);  // vt[8] aligned-to-base:StatisticSpecialScene
-  virtual void statisticEnter();  // vt[9]
-  virtual void statisticExit();  // vt[10]
+  virtual void statisticEnter() const;  // vt[9]
+  virtual void statisticExit() const;  // vt[10]
   virtual void onAddAABB(WCoord const&, WCoord const&);  // vt[11]
-  virtual bool isPosInAABB(WCoord const&, CollideAABB const&, int);  // vt[12]
-  virtual uint findIndexByPosInAABBs(WCoord const&, int);  // vt[13]
-  virtual int isPosInSignedTrunks(WCoord const&);  // vt[14]
+  virtual bool isPosInAABB(WCoord const&, CollideAABB const&, int) const;  // vt[12]
+  virtual uint findIndexByPosInAABBs(WCoord const&, int) const;  // vt[13]
+  virtual int isPosInSignedTrunks(WCoord const&) const;  // vt[14]
   virtual void signTrunk(CollideAABB const&);  // vt[15]
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[32];

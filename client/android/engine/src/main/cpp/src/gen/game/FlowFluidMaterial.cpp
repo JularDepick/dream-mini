@@ -10,7 +10,7 @@ FlowFluidMaterial::~FlowFluidMaterial()
 {
 }
 
-int FlowFluidMaterial::getClassName()
+int FlowFluidMaterial::getClassName() const
 {
   return (int)0;
 }

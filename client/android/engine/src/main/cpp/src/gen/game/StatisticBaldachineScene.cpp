@@ -18,11 +18,11 @@ void StatisticBaldachineScene::isPlayerInNowWhenBeforeOut(WCoord const&, World*)
 {
 }
 
-void StatisticBaldachineScene::statisticEnter()
+void StatisticBaldachineScene::statisticEnter() const
 {
 }
 
-void StatisticBaldachineScene::statisticExit()
+void StatisticBaldachineScene::statisticExit() const
 {
 }
 

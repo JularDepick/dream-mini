@@ -14,7 +14,7 @@ public:
   BTNodeSimpleParallel();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BTNodeSimpleParallel();  // vt[0..1]
-  virtual int GetType();  // vt[3]
+  virtual int GetType() const;  // vt[3]
   virtual undefined4 SetParam(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, BTLuaData const&);  // vt[7]
   virtual void Reset();  // vt[9]
   virtual void OnStart(BTNodeRunData const&);  // vt[14]

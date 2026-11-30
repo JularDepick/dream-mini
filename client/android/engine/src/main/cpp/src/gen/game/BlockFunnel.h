@@ -14,7 +14,7 @@ public:
   BlockFunnel();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockFunnel();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7]
   virtual void createBlockMesh(BaseSection*, WCoord const&, SectionMesh*);  // vt[9]
   virtual void hasSolidTopSurface(int);  // vt[26] aligned-to-base:ModelBlockMaterial

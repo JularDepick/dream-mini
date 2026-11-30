@@ -10,7 +10,7 @@ BlockEmitter::~BlockEmitter()
 {
 }
 
-int BlockEmitter::getClassName()
+int BlockEmitter::getClassName() const
 {
   return (int)0;
 }

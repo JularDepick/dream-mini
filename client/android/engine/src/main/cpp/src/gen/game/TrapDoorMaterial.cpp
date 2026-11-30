@@ -10,7 +10,7 @@ TrapDoorMaterial::~TrapDoorMaterial()
 {
 }
 
-int TrapDoorMaterial::getClassName()
+int TrapDoorMaterial::getClassName() const
 {
   return (int)0;
 }

@@ -10,7 +10,7 @@ Ogre::OGLPlugin::~OGLPlugin()
 {
 }
 
-int Ogre::OGLPlugin::getName()
+int Ogre::OGLPlugin::getName() const
 {
   return (int)0;
 }

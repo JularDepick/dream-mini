@@ -14,7 +14,7 @@ void BlockThicket::init(int)
 {
 }
 
-int BlockThicket::getClassName()
+int BlockThicket::getClassName() const
 {
   return (int)0;
 }

@@ -61,18 +61,6 @@ void Ogre::DecalNode::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 
 
 
-void Ogre::DecalNode::setOverlay(int)
-{
-}
-
-void Ogre::DecalNode::playMotion(char const*, bool, int, float)
-{
-}
-
-void Ogre::DecalNode::printMemStat_vt31(_cg_ph_sFILE*)
-{
-}
-
 void Ogre::DecalNode::BuildMesh(_cg_tmpl_std_vector_Ogre_RenderableObject_std_allocator_Ogre_RenderableObject)
 {
 }
@@ -86,9 +74,10 @@ void Ogre::DecalNode::buildMesh(Ogre::Vector3*, unsigned short*, int, int)
 {
 }
 
-undefined4 Ogre::DecalNode::newObject()
+// ---- newObject @ 0103bbc0
+Ogre::BaseObject* Ogre::DecalNode::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::DecalNode((Ogre::DecalData*)0);
 }
 
 undefined4 Ogre::DecalNode::shouldRebuild()
@@ -96,7 +85,7 @@ undefined4 Ogre::DecalNode::shouldRebuild()
   return (undefined4)0;
 }
 
-Ogre::RuntimeClass Ogre::DecalNode::m_RTTI("DecalNode", &Ogre::RenderableObject::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::DecalNode::m_RTTI("DecalNode", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::DecalNode::newObject);
 
 static_assert(sizeof(Ogre::Ogre_DecalNode_layout32) == 348, "sizeof mismatch for Ogre::DecalNode");
 static_assert(offsetof(Ogre::Ogre_DecalNode_layout32, f0004_u32) == 4, "offset mismatch");

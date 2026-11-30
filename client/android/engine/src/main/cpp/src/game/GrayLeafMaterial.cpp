@@ -48,7 +48,7 @@ void GrayLeafMaterial::init(int n1)
 }
 
 // ---- getClassName @ 00db91b4  (_ZN16GrayLeafMaterial12getClassNameEv)
-int GrayLeafMaterial::getClassName()
+int GrayLeafMaterial::getClassName() const
 {
   /* 原库返回 .rodata 里的类名串 (D1 名称串偏移 0x01a56e20). */
   return (int)(uintptr_t) "GrayLeafMaterial";

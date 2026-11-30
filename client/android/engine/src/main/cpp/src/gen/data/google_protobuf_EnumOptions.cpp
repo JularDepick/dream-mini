@@ -15,7 +15,7 @@ google::protobuf::EnumOptions::~EnumOptions()
 }
 
 
-undefined4 google::protobuf::EnumOptions::New()
+undefined4 google::protobuf::EnumOptions::New() const
 {
   return (undefined4)0;
 }
@@ -24,7 +24,7 @@ void google::protobuf::EnumOptions::Clear()
 {
 }
 
-void google::protobuf::EnumOptions::IsInitialized()
+void google::protobuf::EnumOptions::IsInitialized() const
 {
 }
 
@@ -42,16 +42,16 @@ int google::protobuf::EnumOptions::ByteSize() const
   return 0;
 }
 
-void google::protobuf::EnumOptions::SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*)
+void google::protobuf::EnumOptions::SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*) const
 {
 }
 
-int google::protobuf::EnumOptions::SerializeWithCachedSizesToArray(unsigned char*)
+int google::protobuf::EnumOptions::SerializeWithCachedSizesToArray(unsigned char*) const
 {
   return (int)0;
 }
 
-undefined4 google::protobuf::EnumOptions::GetCachedSize()
+undefined4 google::protobuf::EnumOptions::GetCachedSize() const
 {
   return (undefined4)0;
 }
@@ -66,7 +66,7 @@ void google::protobuf::EnumOptions::MergeFrom(google::protobuf::Message const&)
 
 
 
-void google::protobuf::EnumOptions::SetCachedSize(int)
+void google::protobuf::EnumOptions::SetCachedSize(int) const
 {
 }
 

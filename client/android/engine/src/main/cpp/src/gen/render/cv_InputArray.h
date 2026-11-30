@@ -23,18 +23,18 @@ public:
   _InputArray(_cg_ns_cv_ogl_Buffer&);
   _InputArray(_cg_ns_cv_ogl_Texture2D&);
   // ---- virtual functions, in vtable slot order ----
-  virtual void getMat(int);  // vt[0]
+  virtual void getMat(int) const;  // vt[0]
   virtual void getMatVector(_cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat);  // vt[1]
-  virtual undefined4 getGlBuffer();  // vt[2]
-  virtual undefined4 getGlTexture();  // vt[3]
-  virtual undefined4 getGpuMat();  // vt[4]
-  virtual uint kind();  // vt[5]
-  virtual int * size(int);  // vt[6]
-  virtual int total(int);  // vt[7]
-  virtual uint type(int);  // vt[8]
-  virtual uint depth(int);  // vt[9]
-  virtual int channels(int);  // vt[10]
-  virtual bool empty();  // vt[11]
+  virtual undefined4 getGlBuffer() const;  // vt[2]
+  virtual undefined4 getGlTexture() const;  // vt[3]
+  virtual undefined4 getGpuMat() const;  // vt[4]
+  virtual uint kind() const;  // vt[5]
+  virtual int * size(int) const;  // vt[6]
+  virtual int total(int) const;  // vt[7]
+  virtual uint type(int) const;  // vt[8]
+  virtual uint depth(int) const;  // vt[9]
+  virtual int channels(int) const;  // vt[10]
+  virtual bool empty() const;  // vt[11]
   // ---- non-virtual member functions ----
   undefined4 * getOGlBuffer();  // 0x016af0f0
   undefined4 * getOGlTexture2D();  // 0x016af284

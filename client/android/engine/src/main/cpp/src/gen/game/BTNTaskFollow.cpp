@@ -10,7 +10,7 @@ BTNTaskFollow::~BTNTaskFollow()
 {
 }
 
-int BTNTaskFollow::GetType()
+int BTNTaskFollow::GetType() const
 {
   return (int)0;
 }

@@ -10,7 +10,7 @@ MushroomMaterial::~MushroomMaterial()
 {
 }
 
-int MushroomMaterial::getClassName()
+int MushroomMaterial::getClassName() const
 {
   return (int)0;
 }

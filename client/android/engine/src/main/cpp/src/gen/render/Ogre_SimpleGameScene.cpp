@@ -80,12 +80,13 @@ void Ogre::SimpleGameScene::updateFocusArea(Ogre::WorldPos, float)
 
 
 
-undefined4 Ogre::SimpleGameScene::newObject()
+// ---- newObject @ 00ecf820
+Ogre::BaseObject* Ogre::SimpleGameScene::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::SimpleGameScene();
 }
 
-Ogre::RuntimeClass Ogre::SimpleGameScene::m_RTTI("SimpleGameScene", &Ogre::GameScene::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::SimpleGameScene::m_RTTI("SimpleGameScene", &Ogre::GameScene::m_RTTI, 100, &Ogre::SimpleGameScene::newObject);
 
 static_assert(sizeof(Ogre::Ogre_SimpleGameScene_layout32) == 72, "sizeof mismatch for Ogre::SimpleGameScene");
 static_assert(offsetof(Ogre::Ogre_SimpleGameScene_layout32, f0008_ptr) == 8, "offset mismatch");

@@ -29,7 +29,7 @@ BlockFlag::~BlockFlag()
 }
 
 // ---- getClassName @ 00dab630  (_ZNK9BlockFlag12getClassNameEv)
-int BlockFlag::getClassName() { return (int)(uintptr_t) "BlockFlag"; }
+int BlockFlag::getClassName() const { return (int)(uintptr_t) "BlockFlag"; }
 
 // ---- getGeomName @ 00dab63c  (_ZN9BlockFlag11getGeomNameEv)
 int BlockFlag::getGeomName() { return (int)(uintptr_t) "flag"; }

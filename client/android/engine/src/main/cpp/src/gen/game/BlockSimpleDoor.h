@@ -15,7 +15,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockSimpleDoor();  // vt[0..1]
   virtual void init(int);  // vt[2]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7] aligned-to-base:DoorMaterial
   virtual void getBaseTexName(char*, BlockDef const*, int&);  // vt[77]
   // ---- non-virtual member functions ----

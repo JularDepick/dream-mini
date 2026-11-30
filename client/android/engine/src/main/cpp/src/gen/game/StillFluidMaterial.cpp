@@ -10,7 +10,7 @@ StillFluidMaterial::~StillFluidMaterial()
 {
 }
 
-int StillFluidMaterial::getClassName()
+int StillFluidMaterial::getClassName() const
 {
   return (int)0;
 }

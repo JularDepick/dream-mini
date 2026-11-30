@@ -20,8 +20,6 @@ public:
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
   virtual void setOverlay(int);  // vt[29]
   virtual undefined4 getModelType();  // vt[39]
-  virtual void _vt41();  // vt[41] unresolved
-  virtual void _vt42();  // vt[42] unresolved own=typeinfo for ImageMesh
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[11];
   // f000f_unknown: width unknown (guess)

@@ -14,7 +14,7 @@ public:
   BlockCustom();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockCustom();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7]
   virtual undefined4 getDefaultGeomName();  // vt[8]
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]

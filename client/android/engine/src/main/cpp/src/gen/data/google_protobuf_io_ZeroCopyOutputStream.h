@@ -19,9 +19,9 @@ public:
   virtual ~ZeroCopyOutputStream();  // vt[0..1]
   virtual bool Next(void**, int*) = 0;  // vt[2] descendant own=__cxa_pure_virtual
   virtual void BackUp(int) = 0;  // vt[3] descendant own=__cxa_pure_virtual
-  virtual void ByteCount() = 0;  // vt[4] descendant own=__cxa_pure_virtual
+  virtual void ByteCount() const = 0;  // vt[4] descendant own=__cxa_pure_virtual
   virtual undefined4 WriteAliasedRaw(void const*, int);  // vt[5]
-  virtual undefined4 AllowsAliasing();  // vt[6]
+  virtual undefined4 AllowsAliasing() const;  // vt[6]
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

@@ -10,7 +10,7 @@ void SceneEffectGeom::Clear()
 {
 }
 
-undefined4 SceneEffectGeom::IsActive(World*)
+undefined4 SceneEffectGeom::IsActive(World*) const
 {
   return (undefined4)0;
 }

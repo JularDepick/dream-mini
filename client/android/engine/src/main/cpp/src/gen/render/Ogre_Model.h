@@ -26,15 +26,8 @@ public:
   virtual undefined4 getAnchorWorldMatrix(int);  // vt[16] aligned-to-base:Ogre::RenderableObject
   virtual void updateWorldCache();  // vt[18]
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
-  virtual void setOverlay(int);  // vt[29] aligned-to-base:Ogre::RenderableObject own=Ogre::Model::setCanUseStaticLight(bool)
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] aligned-to-base:Ogre::RenderableObject own=Ogre::Model::ResourceLoaded(Ogre::Resource*, void*)
-  virtual void _vt32();  // vt[32] unresolved own=typeinfo for Ogre::Model
-  virtual void printMemStat_vt33(_cg_ph_sFILE*);  // vt[33]
-  virtual void _vt34();  // vt[34] unresolved
-  virtual void _vt35();  // vt[35] unresolved own=typeinfo for Ogre::Model
-  virtual void _vt36();  // vt[36] unresolved own=non-virtual thunk to Ogre::Model::~Model()
-  virtual void _vt37();  // vt[37] unresolved own=non-virtual thunk to Ogre::Model::~Model()
-  virtual void ResourceLoaded(Ogre::Resource*, void*);  // vt[38]
+  virtual void setCanUseStaticLight(bool);  // vt[29] orig 0x00ed22d8
+  virtual void ResourceLoaded(Ogre::Resource*, void*);  // vt[30] orig
   // ---- non-virtual member functions ----
   void AddAnimation(Ogre::FixedString&);  // 0x00ed6850
   void AddAnimation(Ogre::Resource*);  // 0x00ed683c
@@ -83,7 +76,7 @@ public:
   void insertCustomKeyFrame(int, Ogre::FixedString, unsigned int, Ogre::Vector3&, Ogre::Quaternion&, Ogre::Vector3&);  // 0x00ed8488
   undefined4 load(Ogre::ModelData*);  // 0x00ed9030
   int load(char const*);  // 0x00ed9674
-  undefined4 newObject();  // 0x00ed4398
+  static Ogre::BaseObject* newObject();  // 0x00ed4398
   int playAnim(int, float, float, int);  // 0x00ed729c
   int playAnimCrossfade(int, float);  // 0x00ed744c
   void playAnimReturnTrack(int, float, float);  // 0x00ed737c
@@ -97,7 +90,6 @@ public:
   void renderStaticMesh(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&, Ogre::MeshInstance*, Ogre::Material*);  // 0x00ed58a0
   void resetTexture(Ogre::FixedString const&);  // 0x00ed71c4
   void setAvatarTexture(Ogre::FixedString const&, Ogre::Texture*, int);  // 0x00ed9ef8
-  void setCanUseStaticLight(bool);  // 0x00ed22d8
   void setCustomBone(Ogre::FixedString, Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const&);  // 0x00ed7c9c
   void setCustomKeyFrame(int, Ogre::FixedString, unsigned int, Ogre::Vector3&, Ogre::Quaternion&, Ogre::Vector3&);  // 0x00ed83ec
   void setCustomKeyFrames(int, Ogre::FixedString, unsigned int, unsigned int const*, Ogre::Vector3*, Ogre::Quaternion*, Ogre::Vector3*);  // 0x00ed84d0

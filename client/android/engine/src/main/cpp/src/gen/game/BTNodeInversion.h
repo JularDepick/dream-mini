@@ -14,7 +14,7 @@ public:
   BTNodeInversion();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BTNodeInversion();  // vt[0..1]
-  virtual int GetType();  // vt[3]
+  virtual int GetType() const;  // vt[3]
   virtual undefined4 RunActive(BTNodeRunData const&);  // vt[18] aligned-to-base:BTNodeSingle
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[52];  // tail to sizeof

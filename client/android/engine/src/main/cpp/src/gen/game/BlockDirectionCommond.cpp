@@ -14,7 +14,7 @@ void BlockDirectionCommond::init(int)
 {
 }
 
-int BlockDirectionCommond::getClassName()
+int BlockDirectionCommond::getClassName() const
 {
   return (int)0;
 }

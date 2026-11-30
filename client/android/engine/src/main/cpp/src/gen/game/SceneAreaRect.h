@@ -15,7 +15,7 @@ public:
   SceneAreaRect(World*, unsigned int, WCoord const&, WCoord const&);
   // ---- virtual functions, in vtable slot order ----
   virtual ~SceneAreaRect();  // vt[0..1]
-  virtual uint CheckPositionInArea(int, int, int);  // vt[6]
+  virtual uint CheckPositionInArea(int, int, int) const;  // vt[6]
   virtual void SetPositionOffset(int, int, int);  // vt[7]
   virtual void ExpandRange(int, int, int);  // vt[8]
   virtual void updateActor();  // vt[11]

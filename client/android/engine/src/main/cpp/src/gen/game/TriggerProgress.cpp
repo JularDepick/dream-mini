@@ -90,21 +90,6 @@ TriggerProgress::~TriggerProgress()
   return;
 }
 
-// ---- setOverlay @ -
-void TriggerProgress::setOverlay(int)
-{
-}
-
-// ---- playMotion @ -
-void TriggerProgress::playMotion(char const*, bool, int, float)
-{
-}
-
-// ---- printMemStat @ -
-void TriggerProgress::printMemStat(_cg_ph_sFILE*)
-{
-}
-
 // ---- setVale @ 00e47aa0
 void TriggerProgress::setVale(int n1, int n2)
 {

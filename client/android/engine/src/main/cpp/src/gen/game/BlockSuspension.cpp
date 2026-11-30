@@ -14,7 +14,7 @@ void BlockSuspension::init(int)
 {
 }
 
-int BlockSuspension::getClassName()
+int BlockSuspension::getClassName() const
 {
   return (int)0;
 }

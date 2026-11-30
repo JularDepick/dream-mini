@@ -111,21 +111,6 @@ TriggerFloatingText::~TriggerFloatingText()
   return;
 }
 
-// ---- setOverlay @ -
-void TriggerFloatingText::setOverlay(int)
-{
-}
-
-// ---- playMotion @ -
-void TriggerFloatingText::playMotion(char const*, bool, int, float)
-{
-}
-
-// ---- printMemStat @ -
-void TriggerFloatingText::printMemStat(_cg_ph_sFILE*)
-{
-}
-
 // ---- update @ 00e46cd8
 void TriggerFloatingText::update(float)
 {

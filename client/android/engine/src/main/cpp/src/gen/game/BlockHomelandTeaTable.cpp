@@ -73,7 +73,7 @@ BlockHomelandTeaTable::~BlockHomelandTeaTable()
 }
 
 // ---- getClassName @ 00dc0078
-int BlockHomelandTeaTable::getClassName()
+int BlockHomelandTeaTable::getClassName() const
 {
   return (int)(iRam00dc0080 + 0xdc007e);
 }

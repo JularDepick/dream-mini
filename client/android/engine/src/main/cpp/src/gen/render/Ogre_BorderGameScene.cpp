@@ -90,9 +90,10 @@ undefined4 Ogre::BorderGameScene::getBorderStrength()
   return (undefined4)0;
 }
 
-undefined4 Ogre::BorderGameScene::newObject()
+// ---- newObject @ 00e952ec
+Ogre::BaseObject* Ogre::BorderGameScene::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::BorderGameScene();
 }
 
 void Ogre::BorderGameScene::setActiveBorderMaterial()
@@ -115,7 +116,7 @@ void Ogre::BorderGameScene::setNoBorder()
 {
 }
 
-Ogre::RuntimeClass Ogre::BorderGameScene::m_RTTI("BorderGameScene", &Ogre::GameScene::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::BorderGameScene::m_RTTI("BorderGameScene", &Ogre::GameScene::m_RTTI, 100, &Ogre::BorderGameScene::newObject);
 
 static_assert(sizeof(Ogre::Ogre_BorderGameScene_layout32) == 104, "sizeof mismatch for Ogre::BorderGameScene");
 static_assert(offsetof(Ogre::Ogre_BorderGameScene_layout32, f003c_ptr) == 60, "offset mismatch");

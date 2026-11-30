@@ -14,7 +14,7 @@ public:
   BlockSimpleSofa();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockSimpleSofa();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7] aligned-to-base:BlockChair
   virtual undefined4 createBlockProtoMesh(int);  // vt[12] aligned-to-base:BlockChair
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]

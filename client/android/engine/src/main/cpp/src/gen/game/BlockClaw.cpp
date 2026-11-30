@@ -14,7 +14,7 @@ void BlockClaw::init(int)
 {
 }
 
-int BlockClaw::getClassName()
+int BlockClaw::getClassName() const
 {
   return (int)0;
 }

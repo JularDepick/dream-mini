@@ -10,7 +10,7 @@ BlockActorModel::~BlockActorModel()
 {
 }
 
-int BlockActorModel::getClassName()
+int BlockActorModel::getClassName() const
 {
   return (int)0;
 }

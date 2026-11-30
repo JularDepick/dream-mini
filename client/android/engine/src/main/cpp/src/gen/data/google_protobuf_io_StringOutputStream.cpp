@@ -25,7 +25,7 @@ void google::protobuf::io::StringOutputStream::BackUp(int)
 {
 }
 
-void google::protobuf::io::StringOutputStream::ByteCount()
+void google::protobuf::io::StringOutputStream::ByteCount() const
 {
 }
 

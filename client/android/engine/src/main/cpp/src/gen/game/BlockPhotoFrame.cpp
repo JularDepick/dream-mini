@@ -86,7 +86,7 @@ BlockPhotoFrame::~BlockPhotoFrame()
 }
 
 // ---- getClassName @ 006d1b20
-int BlockPhotoFrame::getClassName()
+int BlockPhotoFrame::getClassName() const
 {
   return (int)(iRam006d1b28 + 0x6d1b26);
 }

@@ -24,7 +24,7 @@ public:
   virtual ~TextureDataIcon();  // vt[5..6] orig 0x00eefb2c / 0x00eefb5c
   // ---- non-virtual member functions ----
   undefined4 getTextureRelated();  // 0x00ef11f0
-  undefined4 newObject();  // 0x00ef11ac
+  static Ogre::BaseObject* newObject();  // 0x00ef11ac
   void setTextureRelated(Ogre::Texture*);  // 0x00ef11c8
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;

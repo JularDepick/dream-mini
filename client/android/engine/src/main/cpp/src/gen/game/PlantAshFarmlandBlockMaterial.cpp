@@ -14,7 +14,7 @@ void PlantAshFarmlandBlockMaterial::init(int)
 {
 }
 
-int PlantAshFarmlandBlockMaterial::getClassName()
+int PlantAshFarmlandBlockMaterial::getClassName() const
 {
   return (int)0;
 }

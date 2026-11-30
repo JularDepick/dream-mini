@@ -27,11 +27,11 @@ bool StatisticTempleScene::isPlayerInNowWhenBeforeIn(WCoord const&, World*)
   return (bool)0;
 }
 
-void StatisticTempleScene::statisticEnter()
+void StatisticTempleScene::statisticEnter() const
 {
 }
 
-void StatisticTempleScene::statisticExit()
+void StatisticTempleScene::statisticExit() const
 {
 }
 
@@ -39,17 +39,17 @@ void StatisticTempleScene::onAddAABB(WCoord const&, WCoord const&)
 {
 }
 
-bool StatisticTempleScene::isPosInAABB(WCoord const&, CollideAABB const&, int)
+bool StatisticTempleScene::isPosInAABB(WCoord const&, CollideAABB const&, int) const
 {
   return (bool)0;
 }
 
-uint StatisticTempleScene::findIndexByPosInAABBs(WCoord const&, int)
+uint StatisticTempleScene::findIndexByPosInAABBs(WCoord const&, int) const
 {
   return (uint)0;
 }
 
-int StatisticTempleScene::isPosInSignedTrunks(WCoord const&)
+int StatisticTempleScene::isPosInSignedTrunks(WCoord const&) const
 {
   return (int)0;
 }

@@ -10,7 +10,7 @@ BlockSimpleCupBoard::~BlockSimpleCupBoard()
 {
 }
 
-int BlockSimpleCupBoard::getClassName()
+int BlockSimpleCupBoard::getClassName() const
 {
   return (int)0;
 }

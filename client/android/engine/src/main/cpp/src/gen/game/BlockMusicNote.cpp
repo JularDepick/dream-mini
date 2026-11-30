@@ -35,7 +35,7 @@ BlockMusicNote::~BlockMusicNote()
 }
 
 // getClassName @ 006cfa84
-int BlockMusicNote::getClassName()
+int BlockMusicNote::getClassName() const
 {
     return (int)(iRam006cfa8c + 0x6cfa8a);
 }

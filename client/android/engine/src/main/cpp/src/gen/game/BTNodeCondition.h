@@ -14,7 +14,7 @@ public:
   BTNodeCondition();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BTNodeCondition();  // vt[0..1]
-  virtual int GetType();  // vt[3]
+  virtual int GetType() const;  // vt[3]
   virtual void OnStart(BTNodeRunData const&);  // vt[14]
   virtual void OnEnd();  // vt[15]
   virtual undefined4 MaxChildren();  // vt[22]

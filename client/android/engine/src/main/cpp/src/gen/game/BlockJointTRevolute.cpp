@@ -14,7 +14,7 @@ void BlockJointTRevolute::init(int)
 {
 }
 
-int BlockJointTRevolute::getClassName()
+int BlockJointTRevolute::getClassName() const
 {
   return (int)0;
 }

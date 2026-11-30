@@ -10,7 +10,7 @@ SeaPlantMaterial::~SeaPlantMaterial()
 {
 }
 
-int SeaPlantMaterial::getClassName()
+int SeaPlantMaterial::getClassName() const
 {
   return (int)0;
 }

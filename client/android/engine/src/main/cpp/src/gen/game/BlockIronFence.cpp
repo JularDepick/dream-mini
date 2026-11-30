@@ -10,7 +10,7 @@ BlockIronFence::~BlockIronFence()
 {
 }
 
-int BlockIronFence::getClassName()
+int BlockIronFence::getClassName() const
 {
   return (int)0;
 }

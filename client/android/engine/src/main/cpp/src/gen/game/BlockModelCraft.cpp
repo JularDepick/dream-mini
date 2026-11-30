@@ -14,7 +14,7 @@ void BlockModelCraft::init(int)
 {
 }
 
-int BlockModelCraft::getClassName()
+int BlockModelCraft::getClassName() const
 {
   return (int)0;
 }

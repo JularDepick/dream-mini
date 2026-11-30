@@ -10,7 +10,7 @@ BlockGlassBottle::~BlockGlassBottle()
 {
 }
 
-int BlockGlassBottle::getClassName()
+int BlockGlassBottle::getClassName() const
 {
   return (int)0;
 }

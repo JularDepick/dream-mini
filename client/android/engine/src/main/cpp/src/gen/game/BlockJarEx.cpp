@@ -10,7 +10,7 @@ BlockJarEx::~BlockJarEx()
 {
 }
 
-int BlockJarEx::getClassName()
+int BlockJarEx::getClassName() const
 {
   return (int)0;
 }

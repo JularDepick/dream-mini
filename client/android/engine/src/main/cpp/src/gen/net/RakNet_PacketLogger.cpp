@@ -35,7 +35,7 @@ RakNet::PacketLogger::~PacketLogger()
 
 
 // ---- UsesReliabilityLayer @ 01014b98
-undefined4 RakNet::PacketLogger::UsesReliabilityLayer()
+undefined4 RakNet::PacketLogger::UsesReliabilityLayer() const
 {
   return 1;
 }

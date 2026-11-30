@@ -19,8 +19,6 @@ public:
   virtual void updateWorldCache();  // vt[18]
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
   virtual undefined4 getModelType();  // vt[39]
-  virtual void _vt41();  // vt[41] unresolved
-  virtual void _vt42();  // vt[42] unresolved own=typeinfo for BlockMesh
   // ---- non-virtual member functions ----
   void checkMaterial();  // 0x00784b48
   void setCenter(Ogre::Vector3 const&);  // 0x00784e9c

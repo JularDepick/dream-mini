@@ -10,12 +10,12 @@ cv::MatOp_T::~MatOp_T()
 {
 }
 
-undefined4 cv::MatOp_T::elementWise(cv::MatExpr const&)
+undefined4 cv::MatOp_T::elementWise(cv::MatExpr const&) const
 {
   return (undefined4)0;
 }
 
-void cv::MatOp_T::assign(cv::MatExpr const&, cv::Mat&, int)
+void cv::MatOp_T::assign(cv::MatExpr const&, cv::Mat&, int) const
 {
 }
 
@@ -33,14 +33,14 @@ void cv::MatOp_T::assign(cv::MatExpr const&, cv::Mat&, int)
 
 
 
-void cv::MatOp_T::multiply(cv::MatExpr const&, double, cv::MatExpr&)
+void cv::MatOp_T::multiply(cv::MatExpr const&, double, cv::MatExpr&) const
 {
 }
 
 
 
 
-void cv::MatOp_T::transpose(cv::MatExpr const&, cv::MatExpr&)
+void cv::MatOp_T::transpose(cv::MatExpr const&, cv::MatExpr&) const
 {
 }
 

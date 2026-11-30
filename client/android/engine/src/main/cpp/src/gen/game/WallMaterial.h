@@ -14,7 +14,7 @@ public:
   WallMaterial();
   // ---- virtual functions, in vtable slot order ----
   virtual ~WallMaterial();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7]
   virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80] aligned-to-base:ModelBlockMaterial
   virtual void getProtoBlockGeomID(int*, int*);  // vt[81]

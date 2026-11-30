@@ -18,7 +18,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~FileStorage();  // vt[0..1]
   virtual void open(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // vt[2]
-  virtual undefined1 isOpened();  // vt[3]
+  virtual undefined1 isOpened() const;  // vt[3]
   virtual void release();  // vt[4]
   // ---- non-virtual member functions ----
   void getDefaultObjectName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x017a4414

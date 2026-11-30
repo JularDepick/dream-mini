@@ -10,7 +10,7 @@ BTNodeLoop::~BTNodeLoop()
 {
 }
 
-int BTNodeLoop::GetType()
+int BTNodeLoop::GetType() const
 {
   return (int)0;
 }

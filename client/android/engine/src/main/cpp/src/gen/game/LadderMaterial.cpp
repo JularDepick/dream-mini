@@ -10,7 +10,7 @@ LadderMaterial::~LadderMaterial()
 {
 }
 
-int LadderMaterial::getClassName()
+int LadderMaterial::getClassName() const
 {
   return (int)0;
 }

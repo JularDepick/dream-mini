@@ -10,48 +10,48 @@ cv::MatOp::~MatOp()
 {
 }
 
-undefined4 cv::MatOp::elementWise(cv::MatExpr const&)
+undefined4 cv::MatOp::elementWise(cv::MatExpr const&) const
 {
   return (undefined4)0;
 }
 
-void cv::MatOp::roi(cv::MatExpr const&, cv::Range const&, cv::Range const&, cv::MatExpr&)
+void cv::MatOp::roi(cv::MatExpr const&, cv::Range const&, cv::Range const&, cv::MatExpr&) const
 {
 }
 
-void cv::MatOp::diag(cv::MatExpr const&, int, cv::MatExpr&)
+void cv::MatOp::diag(cv::MatExpr const&, int, cv::MatExpr&) const
 {
 }
 
-void cv::MatOp::augAssignAdd(cv::MatExpr const&, cv::Mat&)
+void cv::MatOp::augAssignAdd(cv::MatExpr const&, cv::Mat&) const
 {
 }
 
-void cv::MatOp::augAssignSubtract(cv::MatExpr const&, cv::Mat&)
+void cv::MatOp::augAssignSubtract(cv::MatExpr const&, cv::Mat&) const
 {
 }
 
-void cv::MatOp::augAssignMultiply(cv::MatExpr const&, cv::Mat&)
+void cv::MatOp::augAssignMultiply(cv::MatExpr const&, cv::Mat&) const
 {
 }
 
-void cv::MatOp::augAssignDivide(cv::MatExpr const&, cv::Mat&)
+void cv::MatOp::augAssignDivide(cv::MatExpr const&, cv::Mat&) const
 {
 }
 
-void cv::MatOp::augAssignAnd(cv::MatExpr const&, cv::Mat&)
+void cv::MatOp::augAssignAnd(cv::MatExpr const&, cv::Mat&) const
 {
 }
 
-void cv::MatOp::augAssignOr(cv::MatExpr const&, cv::Mat&)
+void cv::MatOp::augAssignOr(cv::MatExpr const&, cv::Mat&) const
 {
 }
 
-void cv::MatOp::augAssignXor(cv::MatExpr const&, cv::Mat&)
+void cv::MatOp::augAssignXor(cv::MatExpr const&, cv::Mat&) const
 {
 }
 
-void cv::MatOp::add(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&)
+void cv::MatOp::add(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&) const
 {
 }
 
@@ -59,7 +59,7 @@ void cv::MatOp::add(cv::MatExpr const&, _cg_tmpl_cv_Scalar_double_const, cv::Mat
 {
 }
 
-void cv::MatOp::subtract(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&)
+void cv::MatOp::subtract(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&) const
 {
 }
 
@@ -67,43 +67,43 @@ void cv::MatOp::subtract(_cg_tmpl_cv_Scalar_double_const, cv::MatExpr const&, cv
 {
 }
 
-void cv::MatOp::multiply(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&, double)
+void cv::MatOp::multiply(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&, double) const
 {
 }
 
-void cv::MatOp::multiply(cv::MatExpr const&, double, cv::MatExpr&)
+void cv::MatOp::multiply(cv::MatExpr const&, double, cv::MatExpr&) const
 {
 }
 
-void cv::MatOp::divide(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&, double)
+void cv::MatOp::divide(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&, double) const
 {
 }
 
-void cv::MatOp::divide(double, cv::MatExpr const&, cv::MatExpr&)
+void cv::MatOp::divide(double, cv::MatExpr const&, cv::MatExpr&) const
 {
 }
 
-void cv::MatOp::abs(cv::MatExpr const&, cv::MatExpr&)
+void cv::MatOp::abs(cv::MatExpr const&, cv::MatExpr&) const
 {
 }
 
-void cv::MatOp::transpose(cv::MatExpr const&, cv::MatExpr&)
+void cv::MatOp::transpose(cv::MatExpr const&, cv::MatExpr&) const
 {
 }
 
-void cv::MatOp::matmul(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&)
+void cv::MatOp::matmul(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&) const
 {
 }
 
-void cv::MatOp::invert(cv::MatExpr const&, int, cv::MatExpr&)
+void cv::MatOp::invert(cv::MatExpr const&, int, cv::MatExpr&) const
 {
 }
 
-void cv::MatOp::size(cv::MatExpr const&)
+void cv::MatOp::size(cv::MatExpr const&) const
 {
 }
 
-uint cv::MatOp::type(cv::MatExpr const&)
+uint cv::MatOp::type(cv::MatExpr const&) const
 {
   return (uint)0;
 }

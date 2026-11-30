@@ -31,7 +31,7 @@ BlockPowerBasic::~BlockPowerBasic()
 }
 
 // ---- getClassName @ 00d938f4  (_ZNK16BlockPowerBasic12getClassNameEv)
-int BlockPowerBasic::getClassName() { return (int)(uintptr_t) "BlockPowerBasic"; }
+int BlockPowerBasic::getClassName() const { return (int)(uintptr_t) "BlockPowerBasic"; }
 
 // ---- canProvidePower @ 00d93900  (_ZN16BlockPowerBasic15canProvidePowerEv)
 undefined4 BlockPowerBasic::canProvidePower() { return 1; }

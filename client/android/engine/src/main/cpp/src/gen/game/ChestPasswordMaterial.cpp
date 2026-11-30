@@ -10,7 +10,7 @@ ChestPasswordMaterial::~ChestPasswordMaterial()
 {
 }
 
-int ChestPasswordMaterial::getClassName()
+int ChestPasswordMaterial::getClassName() const
 {
   return (int)0;
 }

@@ -10,7 +10,7 @@ CraftingBlockMaterial::~CraftingBlockMaterial()
 {
 }
 
-int CraftingBlockMaterial::getClassName()
+int CraftingBlockMaterial::getClassName() const
 {
   return (int)0;
 }

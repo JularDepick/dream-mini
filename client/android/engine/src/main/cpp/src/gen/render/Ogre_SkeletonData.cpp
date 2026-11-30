@@ -71,16 +71,17 @@ undefined4 * Ogre::SkeletonData::getWorldVector(int const&)
   return 0;
 }
 
-undefined4 Ogre::SkeletonData::newObject()
+// ---- newObject @ 00ee7b2c
+Ogre::BaseObject* Ogre::SkeletonData::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::SkeletonData();
 }
 
 void Ogre::SkeletonData::setBone(Ogre::FixedString, Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const&)
 {
 }
 
-Ogre::RuntimeClass Ogre::SkeletonData::m_RTTI("SkeletonData", &Ogre::Resource::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::SkeletonData::m_RTTI("SkeletonData", &Ogre::Resource::m_RTTI, 100, &Ogre::SkeletonData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_SkeletonData_layout32) == 56, "sizeof mismatch for Ogre::SkeletonData");
 static_assert(offsetof(Ogre::Ogre_SkeletonData_layout32, f0003_u8) == 3, "offset mismatch");

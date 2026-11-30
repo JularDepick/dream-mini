@@ -10,7 +10,7 @@ BlockArithmatic::~BlockArithmatic()
 {
 }
 
-int BlockArithmatic::getClassName()
+int BlockArithmatic::getClassName() const
 {
   return (int)0;
 }

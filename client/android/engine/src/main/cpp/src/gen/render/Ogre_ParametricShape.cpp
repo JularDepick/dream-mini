@@ -58,18 +58,6 @@ void Ogre::ParametricShape::getRenderPassRequired(Ogre::RenderPassDesc&)
 }
 
 
-void Ogre::ParametricShape::setOverlay(int)
-{
-}
-
-void Ogre::ParametricShape::playMotion(char const*, bool, int, float)
-{
-}
-
-void Ogre::ParametricShape::printMemStat_vt31(_cg_ph_sFILE*)
-{
-}
-
 void Ogre::ParametricShape::SetAABB()
 {
 }
@@ -102,12 +90,13 @@ void Ogre::ParametricShape::getLocalBound(Ogre::BoxSphereBound&)
 {
 }
 
-undefined4 Ogre::ParametricShape::newObject()
+// ---- newObject @ 0103dba8
+Ogre::BaseObject* Ogre::ParametricShape::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::ParametricShape((Ogre::ParamShapeData*)0);
 }
 
-Ogre::RuntimeClass Ogre::ParametricShape::m_RTTI("ParametricShape", &Ogre::RenderableObject::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::ParametricShape::m_RTTI("ParametricShape", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::ParametricShape::newObject);
 
 static_assert(sizeof(Ogre::Ogre_ParametricShape_layout32) == 376, "sizeof mismatch for Ogre::ParametricShape");
 static_assert(offsetof(Ogre::Ogre_ParametricShape_layout32, f0031_u8) == 49, "offset mismatch");

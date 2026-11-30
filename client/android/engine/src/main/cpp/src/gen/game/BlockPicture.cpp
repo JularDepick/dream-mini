@@ -10,7 +10,7 @@ BlockPicture::~BlockPicture()
 {
 }
 
-int BlockPicture::getClassName()
+int BlockPicture::getClassName() const
 {
   return (int)0;
 }

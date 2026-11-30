@@ -19,14 +19,6 @@ void ShadowFaceRender::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 {
 }
 
-void ShadowFaceRender::setOverlay(int)
-{
-}
-
-void ShadowFaceRender::playMotion(char const*, bool, int, float)
-{
-}
-
 void ShadowFaceRender::addShadow(World*, WCoord const&, int, float)
 {
 }

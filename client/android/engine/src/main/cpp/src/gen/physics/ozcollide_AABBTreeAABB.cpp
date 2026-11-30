@@ -28,7 +28,7 @@ void ozcollide::AABBTreeAABB::scale(float)
 {
 }
 
-int ozcollide::AABBTreeAABB::getMemoryConsumption()
+int ozcollide::AABBTreeAABB::getMemoryConsumption() const
 {
   return (int)0;
 }

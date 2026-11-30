@@ -36,16 +36,17 @@ int Ogre::DynamicVertexBuffer::lock()
   return (int)0;
 }
 
-int * Ogre::DynamicVertexBuffer::newObject()
+// ---- newObject @ 00e82190
+Ogre::BaseObject* Ogre::DynamicVertexBuffer::newObject()
 {
-  return 0;
+  return new Ogre::DynamicVertexBuffer();
 }
 
 void Ogre::DynamicVertexBuffer::reset(Ogre::DynamicBufferPool*, unsigned int, Ogre::VertexFormat const&, unsigned int)
 {
 }
 
-Ogre::RuntimeClass Ogre::DynamicVertexBuffer::m_RTTI("DynamicVertexBuffer", &Ogre::VertexBuffer::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::DynamicVertexBuffer::m_RTTI("DynamicVertexBuffer", &Ogre::VertexBuffer::m_RTTI, 100, &Ogre::DynamicVertexBuffer::newObject);
 
 static_assert(sizeof(Ogre::Ogre_DynamicVertexBuffer_layout32) == 48, "sizeof mismatch for Ogre::DynamicVertexBuffer");
 static_assert(offsetof(Ogre::Ogre_DynamicVertexBuffer_layout32, f0008_u32) == 8, "offset mismatch");

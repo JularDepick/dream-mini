@@ -14,7 +14,7 @@ public:
   StarMushroomMaterial();
   // ---- virtual functions, in vtable slot order ----
   virtual ~StarMushroomMaterial();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual undefined4 onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // vt[42] aligned-to-base:BasicBlockMaterial
   // ---- non-virtual member functions ----
   int Leaf_OnTrigger(BlockMaterial*, World*, WCoord const&, DirectionType, ClientPlayer*);  // 0x006eab14

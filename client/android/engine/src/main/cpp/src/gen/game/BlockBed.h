@@ -14,7 +14,7 @@ public:
   BlockBed();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockBed();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7] aligned-to-base:ModelBlockMaterial
   virtual undefined4 createBlockProtoMesh(int);  // vt[12] aligned-to-base:ModelBlockMaterial
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]
@@ -26,7 +26,7 @@ public:
   virtual void dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float);  // vt[60]
   virtual void ignoreCheckUpBlockWhenNotify(bool);  // vt[74]
   virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
-  virtual void doSleep(World*, ClientPlayer*, WCoord const&);  // vt[84]
+  virtual void doSleep(World*, ClientPlayer*, WCoord const&) const;  // vt[84]
   // ---- non-virtual member functions ----
   uint IsBedOccupied(int);  // 0x006bff60
   undefined8 getBindActor(World*, WCoord const&);  // 0x006c06a4

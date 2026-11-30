@@ -42,7 +42,7 @@ cv::_InputArray::_InputArray(_cg_ns_cv_ogl_Texture2D&)
 {
 }
 
-void cv::_InputArray::getMat(int)
+void cv::_InputArray::getMat(int) const
 {
 }
 
@@ -50,52 +50,52 @@ void cv::_InputArray::getMatVector(_cg_tmpl_std_vector_cv_Mat_std_allocator_cv_M
 {
 }
 
-undefined4 cv::_InputArray::getGlBuffer()
+undefined4 cv::_InputArray::getGlBuffer() const
 {
   return (undefined4)0;
 }
 
-undefined4 cv::_InputArray::getGlTexture()
+undefined4 cv::_InputArray::getGlTexture() const
 {
   return (undefined4)0;
 }
 
-undefined4 cv::_InputArray::getGpuMat()
+undefined4 cv::_InputArray::getGpuMat() const
 {
   return (undefined4)0;
 }
 
-uint cv::_InputArray::kind()
+uint cv::_InputArray::kind() const
 {
   return (uint)0;
 }
 
-int * cv::_InputArray::size(int)
+int * cv::_InputArray::size(int) const
 {
   return 0;
 }
 
-int cv::_InputArray::total(int)
+int cv::_InputArray::total(int) const
 {
   return (int)0;
 }
 
-uint cv::_InputArray::type(int)
+uint cv::_InputArray::type(int) const
 {
   return (uint)0;
 }
 
-uint cv::_InputArray::depth(int)
+uint cv::_InputArray::depth(int) const
 {
   return (uint)0;
 }
 
-int cv::_InputArray::channels(int)
+int cv::_InputArray::channels(int) const
 {
   return (int)0;
 }
 
-bool cv::_InputArray::empty()
+bool cv::_InputArray::empty() const
 {
   return (bool)0;
 }

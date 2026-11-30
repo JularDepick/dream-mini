@@ -54,9 +54,10 @@ undefined4 Ogre::SoundNode::isPlaying()
   return (undefined4)0;
 }
 
-int * Ogre::SoundNode::newObject()
+// ---- newObject @ 01040034
+Ogre::BaseObject* Ogre::SoundNode::newObject()
 {
-  return 0;
+  return new Ogre::SoundNode();
 }
 
 void Ogre::SoundNode::pause(bool)
@@ -103,7 +104,7 @@ void Ogre::SoundNode::stop()
 {
 }
 
-Ogre::RuntimeClass Ogre::SoundNode::m_RTTI("SoundNode", &Ogre::MovableObject::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::SoundNode::m_RTTI("SoundNode", &Ogre::MovableObject::m_RTTI, 100, &Ogre::SoundNode::newObject);
 
 static_assert(sizeof(Ogre::Ogre_SoundNode_layout32) == 572, "sizeof mismatch for Ogre::SoundNode");
 static_assert(offsetof(Ogre::Ogre_SoundNode_layout32, f006c_u32) == 108, "offset mismatch");

@@ -14,7 +14,7 @@ void BlockSigns::init(int)
 {
 }
 
-int BlockSigns::getClassName()
+int BlockSigns::getClassName() const
 {
   return (int)0;
 }

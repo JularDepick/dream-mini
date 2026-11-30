@@ -15,9 +15,9 @@ public:
   Algorithm();
   // ---- virtual functions, in vtable slot order ----
   virtual ~Algorithm();  // vt[0..1]
-  virtual void write(cv::FileStorage&);  // vt[2]
+  virtual void write(cv::FileStorage&) const;  // vt[2]
   virtual void read(cv::FileNode const&);  // vt[3]
-  virtual undefined4 info();  // vt[4]
+  virtual undefined4 info() const;  // vt[4]
   // ---- non-virtual member functions ----
   int * _create(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x018177d4
   undefined4 * getAlgorithm(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181d684

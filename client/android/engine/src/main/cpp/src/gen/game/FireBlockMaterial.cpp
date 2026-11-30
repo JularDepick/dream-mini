@@ -14,7 +14,7 @@ void FireBlockMaterial::init(int)
 {
 }
 
-int FireBlockMaterial::getClassName()
+int FireBlockMaterial::getClassName() const
 {
   return (int)0;
 }

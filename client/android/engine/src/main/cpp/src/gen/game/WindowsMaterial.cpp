@@ -10,7 +10,7 @@ WindowsMaterial::~WindowsMaterial()
 {
 }
 
-int WindowsMaterial::getClassName()
+int WindowsMaterial::getClassName() const
 {
   return (int)0;
 }

@@ -10,7 +10,7 @@ BlockChestInitial::~BlockChestInitial()
 {
 }
 
-int BlockChestInitial::getClassName()
+int BlockChestInitial::getClassName() const
 {
   return (int)0;
 }

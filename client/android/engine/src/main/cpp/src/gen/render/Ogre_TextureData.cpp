@@ -46,7 +46,7 @@ unsigned char TextureData::m_KeepOriginImage = 0;
 
 // PixelUtil 成员为实例方法, 原库走全局单例; 重建侧用文件级实例承接.
 static Ogre::PixelUtil s_pixelUtil;
-Ogre::RuntimeClass Ogre::TextureData::m_RTTI("TextureData", &Ogre::Texture::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::TextureData::m_RTTI("TextureData", &Ogre::Texture::m_RTTI, 100, &Ogre::TextureData::newObject);
 unsigned int TextureData::m_ilLoadLMutex = 0;
 
 // 原库 getImageFileFormat 返回驻留池扩展名字符串 (".png"/".ktx"/".jpg"/".webp"/
@@ -194,9 +194,9 @@ TextureData::TextureData(Ogre::TextureDesc const& desc, bool flag)
 }
 
 // ---- newObject @ 00eefa5c
-undefined4 TextureData::newObject()
+Ogre::BaseObject* Ogre::TextureData::newObject()
 {
-  return (undefined4)(uintptr_t)new Ogre::TextureData();
+  return new Ogre::TextureData();
 }
 
 // ---- clear @ 00eefa78

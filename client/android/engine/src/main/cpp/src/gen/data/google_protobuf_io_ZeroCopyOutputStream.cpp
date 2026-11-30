@@ -15,7 +15,7 @@ undefined4 google::protobuf::io::ZeroCopyOutputStream::WriteAliasedRaw(void cons
   return (undefined4)0;
 }
 
-undefined4 google::protobuf::io::ZeroCopyOutputStream::AllowsAliasing()
+undefined4 google::protobuf::io::ZeroCopyOutputStream::AllowsAliasing() const
 {
   return (undefined4)0;
 }

@@ -23,7 +23,7 @@ void google::protobuf::io::ArrayOutputStream::BackUp(int)
 {
 }
 
-void google::protobuf::io::ArrayOutputStream::ByteCount()
+void google::protobuf::io::ArrayOutputStream::ByteCount() const
 {
 }
 

@@ -10,7 +10,7 @@ BTNodeCondition::~BTNodeCondition()
 {
 }
 
-int BTNodeCondition::GetType()
+int BTNodeCondition::GetType() const
 {
   return (int)0;
 }

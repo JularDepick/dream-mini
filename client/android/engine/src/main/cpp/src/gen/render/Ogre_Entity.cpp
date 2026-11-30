@@ -96,34 +96,6 @@ void Ogre::Entity::getRenderPassRequired(Ogre::RenderPassDesc&)
 }
 
 
-void Ogre::Entity::setOverlay(int)
-{
-}
-
-void Ogre::Entity::playMotion(char const*, bool, int, float)
-{
-}
-
-void Ogre::Entity::printMemStat_vt32(_cg_ph_sFILE*)
-{
-}
-
-void Ogre::Entity::_vt33()
-{
-}
-
-void Ogre::Entity::_vt34()
-{
-}
-
-void Ogre::Entity::_vt35()
-{
-}
-
-void Ogre::Entity::_vt36()
-{
-}
-
 void Ogre::Entity::ResourceLoaded(Ogre::Resource*, void*)
 {
 }
@@ -383,9 +355,10 @@ void Ogre::Entity::load(Ogre::Resource*)
 {
 }
 
-undefined4 Ogre::Entity::newObject()
+// ---- newObject @ 00ec1c90
+Ogre::BaseObject* Ogre::Entity::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::Entity();
 }
 
 void Ogre::Entity::packBindCunstomObjs()
@@ -573,7 +546,7 @@ bool Ogre::Entity::zipLoad(char*, char const*)
   return (bool)0;
 }
 
-Ogre::RuntimeClass Ogre::Entity::m_RTTI("Entity", &Ogre::RenderableObject::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::Entity::m_RTTI("Entity", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::Entity::newObject);
 
 unsigned char Ogre::Entity::ms_bShowBindObject = 0;
 

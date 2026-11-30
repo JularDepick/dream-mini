@@ -43,21 +43,21 @@ public:
   Message();
   // ---- virtual functions, in vtable slot order ----
   virtual ~Message();  // vt[0..1]
-  virtual undefined4 GetTypeName();  // vt[2] 原库按值回传 std::string (sret), 属未还原项
-  virtual undefined4 New() = 0;  // vt[3] descendant own=__cxa_pure_virtual
+  virtual undefined4 GetTypeName() const;  // vt[2] 原库按值回传 std::string (sret), 属未还原项
+  virtual undefined4 New() const = 0;  // vt[3] descendant own=__cxa_pure_virtual
   virtual void Clear();  // vt[4]
-  virtual void IsInitialized();  // vt[5]
-  virtual void InitializationErrorString();  // vt[6] aligned-to-base:google::protobuf::MessageLite
+  virtual void IsInitialized() const;  // vt[5]
+  virtual void InitializationErrorString() const;  // vt[6] aligned-to-base:google::protobuf::MessageLite
   virtual void CheckTypeAndMergeFrom(google::protobuf::MessageLite const&);  // vt[7]
   virtual bool MergePartialFromCodedStream(google::protobuf::io::CodedInputStream*);  // vt[8]
   virtual int ByteSize() const;  // vt[9]
-  virtual void SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*);  // vt[10]
-  virtual undefined4 GetCachedSize() = 0;  // vt[12] descendant own=__cxa_pure_virtual
+  virtual void SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*) const;  // vt[10]
+  virtual undefined4 GetCachedSize() const = 0;  // vt[12] descendant own=__cxa_pure_virtual
   virtual void CopyFrom(google::protobuf::Message const&);  // vt[13]
   virtual void MergeFrom(google::protobuf::Message const&);  // vt[14]
   virtual void DiscardUnknownFields();  // vt[15]
-  virtual void SpaceUsed();  // vt[16]
-  virtual void SetCachedSize(int);  // vt[17]
+  virtual void SpaceUsed() const;  // vt[16]
+  virtual void SetCachedSize(int) const;  // vt[17]
   virtual Reflection const *GetReflection() const;  // vt[18]
   virtual Metadata GetMetadata() const = 0;  // vt[19] descendant own=__cxa_pure_virtual
   // ---- non-virtual member functions ----

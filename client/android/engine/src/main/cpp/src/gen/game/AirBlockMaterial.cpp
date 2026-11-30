@@ -10,7 +10,7 @@ AirBlockMaterial::~AirBlockMaterial()
 {
 }
 
-int AirBlockMaterial::getClassName()
+int AirBlockMaterial::getClassName() const
 {
   return (int)0;
 }

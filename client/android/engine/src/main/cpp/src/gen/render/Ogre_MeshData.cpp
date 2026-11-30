@@ -24,12 +24,13 @@ void Ogre::MeshData::_serialize(Ogre::Archive&, int)
 }
 
 
-undefined4 Ogre::MeshData::newObject()
+// ---- newObject @ 00edc544
+Ogre::BaseObject* Ogre::MeshData::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::MeshData();
 }
 
-Ogre::RuntimeClass Ogre::MeshData::m_RTTI("MeshData", &Ogre::Resource::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::MeshData::m_RTTI("MeshData", &Ogre::Resource::m_RTTI, 100, &Ogre::MeshData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_MeshData_layout32) == 72, "sizeof mismatch for Ogre::MeshData");
 static_assert(offsetof(Ogre::Ogre_MeshData_layout32, f0003_u8) == 3, "offset mismatch");

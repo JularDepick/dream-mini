@@ -10,7 +10,7 @@ BurylandBlockMaterial::~BurylandBlockMaterial()
 {
 }
 
-int BurylandBlockMaterial::getClassName()
+int BurylandBlockMaterial::getClassName() const
 {
   return (int)0;
 }

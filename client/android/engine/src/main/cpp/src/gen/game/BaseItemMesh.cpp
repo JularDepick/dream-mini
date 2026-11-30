@@ -19,10 +19,6 @@ void BaseItemMesh::playMotion(char const*, bool, int, float)
 {
 }
 
-void BaseItemMesh::printMemStat(_cg_ph_sFILE*)
-{
-}
-
 void BaseItemMesh::playAnim(int)
 {
 }
@@ -53,14 +49,6 @@ void BaseItemMesh::updateTick()
 }
 
 void BaseItemMesh::setMeshModel(bool)
-{
-}
-
-void BaseItemMesh::_vt41()
-{
-}
-
-void BaseItemMesh::_vt42()
 {
 }
 

@@ -24,14 +24,11 @@ public:
   virtual void attachToScene(Ogre::GameScene*, bool);  // vt[13]
   virtual void updateWorldCache();  // vt[18]
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
-  virtual void setOverlay(int);  // vt[29] inferred
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] unresolved aligned-to-base:Ogre::RenderableObject own=typeinfo for Ogre::DecalNode
-  virtual void printMemStat_vt31(_cg_ph_sFILE*);  // vt[31]
   // ---- non-virtual member functions ----
   void BuildMesh(_cg_tmpl_std_vector_Ogre_RenderableObject_std_allocator_Ogre_RenderableObject);  // 0x0103bd7c
   undefined4 * GetWorldFatAabb();  // 0x0103bbe0
   void buildMesh(Ogre::Vector3*, unsigned short*, int, int);  // 0x0103bc84
-  undefined4 newObject();  // 0x0103bbc0
+  static Ogre::BaseObject* newObject();  // 0x0103bbc0
   undefined4 shouldRebuild();  // 0x0103bc80
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;

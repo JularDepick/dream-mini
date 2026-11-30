@@ -14,7 +14,7 @@ public:
   HearthBlockMaterial();
   // ---- virtual functions, in vtable slot order ----
   virtual ~HearthBlockMaterial();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7] aligned-to-base:ModelBlockMaterial
   virtual void createBlockMesh(BaseSection*, WCoord const&, SectionMesh*);  // vt[9]
   virtual void onBlockPlacedBy(World*, WCoord const&, ClientPlayer*);  // vt[40]

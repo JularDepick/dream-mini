@@ -14,7 +14,7 @@ void BlockBuildBluePrint::init(int)
 {
 }
 
-int BlockBuildBluePrint::getClassName()
+int BlockBuildBluePrint::getClassName() const
 {
   return (int)0;
 }

@@ -14,7 +14,7 @@ public:
   BlockSimpleDesk();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockSimpleDesk();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7] aligned-to-base:ModelBlockMaterial
   virtual undefined4 createBlockProtoMesh(int);  // vt[12] aligned-to-base:ModelBlockMaterial
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]

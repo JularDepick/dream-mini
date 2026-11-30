@@ -21,7 +21,7 @@ namespace Ogre {
 // (LogInit/getLogFileSaveState 返回类型不一致), 故只做签名前向声明.
 void LoadingForOldVersion(Ogre::FixedString& templateName, Ogre::FixedString& techName, int& outFlag);
 
-Ogre::RuntimeClass Ogre::Material::m_RTTI("Material", &Ogre::Resource::m_RTTI, 102, 0);
+Ogre::RuntimeClass Ogre::Material::m_RTTI("Material", &Ogre::Resource::m_RTTI, 102, &Ogre::Material::newObject);
 unsigned char Material::m_bDayTime = 0;
 
 // 原库字符串基线(镜像 0x01a6b970 附近).
@@ -490,7 +490,7 @@ void Material::commitToShaderContext(Ogre::RenderUsage usage, Ogre::ShaderContex
 }
 
 // ---- newObject @ 00e741ac
-Ogre::Material* Material::newObject()
+Ogre::BaseObject* Ogre::Material::newObject()
 {
   return new Ogre::Material();
 }

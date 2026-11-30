@@ -14,7 +14,7 @@ void BlockStoneCore::init(int)
 {
 }
 
-int BlockStoneCore::getClassName()
+int BlockStoneCore::getClassName() const
 {
   return (int)0;
 }

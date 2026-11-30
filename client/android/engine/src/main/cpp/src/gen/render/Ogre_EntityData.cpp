@@ -75,9 +75,9 @@ EntityData::~EntityData()
 }
 
 // ---- newObject @ 00ec7620
-undefined4 EntityData::newObject()
+Ogre::BaseObject* Ogre::EntityData::newObject()
 {
-  return (undefined4)(uintptr_t)new Ogre::EntityData();
+  return new Ogre::EntityData();
 }
 
 // ---- _serialize @ 00ec77cc
@@ -127,7 +127,7 @@ void EntityData::_serialize(Ogre::Archive& archive, int)
 
 // 原库继承未覆盖, 转发 Resource.
 
-Ogre::RuntimeClass Ogre::EntityData::m_RTTI("EntityData", &Ogre::Resource::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::EntityData::m_RTTI("EntityData", &Ogre::Resource::m_RTTI, 100, &Ogre::EntityData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_EntityData_layout32) == 0x30, "sizeof mismatch for Ogre::EntityData");
 static_assert(offsetof(Ogre::Ogre_EntityData_layout32, mUnk10) == 0x10, "offset mismatch");

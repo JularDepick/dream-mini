@@ -10,7 +10,7 @@ ComparatorMaterial::~ComparatorMaterial()
 {
 }
 
-int ComparatorMaterial::getClassName()
+int ComparatorMaterial::getClassName() const
 {
   return (int)0;
 }

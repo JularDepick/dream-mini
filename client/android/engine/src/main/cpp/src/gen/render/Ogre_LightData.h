@@ -20,7 +20,7 @@ public:
   virtual void _serialize(Ogre::Archive&, int);  // vt[4]
   virtual ~LightData();  // vt[5..6]
   // ---- non-virtual member functions ----
-  void newObject();  // 0x0103d408
+  static Ogre::BaseObject* newObject();  // 0x0103d408
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----

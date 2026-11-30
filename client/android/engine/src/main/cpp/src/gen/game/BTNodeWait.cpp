@@ -10,7 +10,7 @@ BTNodeWait::~BTNodeWait()
 {
 }
 
-int BTNodeWait::GetType()
+int BTNodeWait::GetType() const
 {
   return (int)0;
 }

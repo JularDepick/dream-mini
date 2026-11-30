@@ -14,7 +14,7 @@ public:
   SnowCubeMaterial();
   // ---- virtual functions, in vtable slot order ----
   virtual ~SnowCubeMaterial();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void blockTick(World*, WCoord const&);  // vt[33]
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[236];

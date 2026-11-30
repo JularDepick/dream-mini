@@ -21,12 +21,9 @@ public:
   virtual ~Text3D();  // vt[5..6]
   virtual void update(unsigned int);  // vt[11]
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
-  virtual void setOverlay(int);  // vt[29] inferred
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] unresolved aligned-to-base:Ogre::RenderableObject own=typeinfo for Ogre::Text3D
-  virtual void printMemStat_vt31(_cg_ph_sFILE*);  // vt[31]
   // ---- non-virtual member functions ----
   void addNameTexId(int);  // 0x00ee9244
-  undefined4 newObject();  // 0x00ee8ef8
+  static Ogre::BaseObject* newObject();  // 0x00ee8ef8
   void renderHomeFruit(Ogre::ShaderEnvData const&);  // 0x00ee9e58
   void renderHonor(Ogre::ShaderEnvData const&);  // 0x00ee95e0
   void renderProgress();  // 0x00ee92c8

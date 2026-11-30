@@ -21,19 +21,16 @@ public:
   virtual ~ProgressBarIn3D();  // vt[5..6]
   virtual void update(unsigned int);  // vt[11]
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
-  virtual void setOverlay(int);  // vt[29] aligned-to-base:Ogre::RenderableObject own=Ogre::ProgressBarIn3D::setVale(int, int)
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] descendant aligned-to-base:Ogre::RenderableObject
-  virtual void printMemStat_vt32(_cg_ph_sFILE*);  // vt[32]
+  virtual void setVale(int, int);  // vt[29] orig 0x00ee8790
   // ---- non-virtual member functions ----
   int getFontSizeByHeight();  // 0x00eec200
   undefined4 getHeight();  // 0x00eec1f8
-  undefined4 newObject();  // 0x00eebd8c
+  static Ogre::BaseObject* newObject();  // 0x00eebd8c
   void setBounds();  // 0x00eebdb0
   void setColor(int, int, int, int);  // 0x00eec1d0
   void setScaleByWidth(float);  // 0x00eebf40
   void setTextVisible(bool);  // 0x00eec1f0
   void setTextrueName(char const*, char const*);  // 0x00eebfc8
-  void setVale(int, int);  // 0x00ee8790
   void setVisible(bool);  // 0x00eebf38
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;

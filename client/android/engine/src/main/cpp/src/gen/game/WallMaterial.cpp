@@ -10,7 +10,7 @@ WallMaterial::~WallMaterial()
 {
 }
 
-int WallMaterial::getClassName()
+int WallMaterial::getClassName() const
 {
   return (int)0;
 }

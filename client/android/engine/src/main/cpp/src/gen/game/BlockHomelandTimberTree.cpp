@@ -14,7 +14,7 @@ void BlockHomelandTimberTree::init(int)
 {
 }
 
-int BlockHomelandTimberTree::getClassName()
+int BlockHomelandTimberTree::getClassName() const
 {
   return (int)0;
 }

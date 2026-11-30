@@ -24,12 +24,13 @@ void Ogre::DummyNodeData::_serialize(Ogre::Archive&, int)
 }
 
 
-undefined4 Ogre::DummyNodeData::newObject()
+// ---- newObject @ 0103d3a0
+Ogre::BaseObject* Ogre::DummyNodeData::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::DummyNodeData();
 }
 
-Ogre::RuntimeClass Ogre::DummyNodeData::m_RTTI("DummyNodeData", &Ogre::Resource::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::DummyNodeData::m_RTTI("DummyNodeData", &Ogre::Resource::m_RTTI, 100, &Ogre::DummyNodeData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_DummyNodeData_layout32) == 28, "sizeof mismatch for Ogre::DummyNodeData");
 static_assert(offsetof(Ogre::Ogre_DummyNodeData_layout32, f0003_u8) == 3, "offset mismatch");

@@ -23,7 +23,7 @@ public:
   ~BlockAirWall() override;
 
   /* ---- 覆写基类虚槽 (槽号 = 原库 vtable 下标) ---- */
-  int getClassName() override;                                                    // vt[5]
+  int getClassName() const override;                                                    // vt[5]
   void createBlockMesh(BaseSection *p1, WCoord const &p2, SectionMesh *p3) override;  // vt[9]
   undefined4 isOpaqueCube() override;                                             // vt[23]
   undefined4 getRenderType() override;                                            // vt[24]

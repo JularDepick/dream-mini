@@ -14,7 +14,7 @@ void BlockHydarmBase::init(int)
 {
 }
 
-int BlockHydarmBase::getClassName()
+int BlockHydarmBase::getClassName() const
 {
   return (int)0;
 }

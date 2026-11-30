@@ -10,7 +10,7 @@ BTNTaskDoorInteract::~BTNTaskDoorInteract()
 {
 }
 
-int BTNTaskDoorInteract::GetType()
+int BTNTaskDoorInteract::GetType() const
 {
   return (int)0;
 }

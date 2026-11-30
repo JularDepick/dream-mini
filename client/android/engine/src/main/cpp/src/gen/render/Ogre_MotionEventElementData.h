@@ -20,7 +20,7 @@ public:
   virtual void _serialize(Ogre::Archive&, int);  // vt[4]
   virtual ~MotionEventElementData();  // vt[5..6]
   // ---- non-virtual member functions ----
-  int * newObject();  // 0x00ec966c
+  static Ogre::BaseObject* newObject();  // 0x00ec966c
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----

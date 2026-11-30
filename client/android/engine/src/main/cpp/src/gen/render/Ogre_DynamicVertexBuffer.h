@@ -22,7 +22,7 @@ public:
   virtual undefined4 getNumVertex();  // vt[9]
   // ---- non-virtual member functions ----
   int lock();  // 0x00e82f90
-  int * newObject();  // 0x00e82190
+  static Ogre::BaseObject* newObject();  // 0x00e82190
   void reset(Ogre::DynamicBufferPool*, unsigned int, Ogre::VertexFormat const&, unsigned int);  // 0x00e82f9c
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;

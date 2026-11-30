@@ -18,7 +18,7 @@ public:
   virtual void getActorArray(tagOBJ_TYPE, _cg_tmpl_std_vector_long_long_std_allocator_long_long);  // vt[3]
   virtual int getActorArrayByIdx(int, _cg_tmpl_std_vector_long_long_std_allocator_long_long);  // vt[4]
   virtual int getMultiActorArray(int, _cg_tmpl_std_vector_long_long_std_allocator_long_long);  // vt[5]
-  virtual uint CheckPositionInArea(int, int, int) = 0;  // vt[6] descendant own=__cxa_pure_virtual
+  virtual uint CheckPositionInArea(int, int, int) const = 0;  // vt[6] descendant own=__cxa_pure_virtual
   virtual void SetPositionOffset(int, int, int) = 0;  // vt[7] descendant own=__cxa_pure_virtual
   virtual void ExpandRange(int, int, int) = 0;  // vt[8] descendant own=__cxa_pure_virtual
   virtual void CheckIsAreaPlayer(long long);  // vt[9]

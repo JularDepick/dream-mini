@@ -14,7 +14,7 @@ void BlockSimpleDoor::init(int)
 {
 }
 
-int BlockSimpleDoor::getClassName()
+int BlockSimpleDoor::getClassName() const
 {
   return (int)0;
 }

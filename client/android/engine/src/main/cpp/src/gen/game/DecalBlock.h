@@ -17,11 +17,8 @@ public:
   virtual ~DecalBlock();  // vt[5..6]
   virtual void updateWorldCache();  // vt[18]
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] aligned-to-base:SectionMesh own=DecalBlock::getSubMesh(RenderBlockMaterial*, bool)
-  virtual void _vt32();  // vt[32] unresolved
-  virtual void _vt33();  // vt[33] unresolved own=typeinfo for DecalBlock
   // ---- non-virtual member functions ----
-  undefined4 getSubMesh(RenderBlockMaterial*, bool);  // 0x00dc8b3c
+  int getSubMesh(RenderBlockMaterial*, bool);  // 0x00dc8b3c, 覆盖 SectionMesh::getSubMesh
   void setBlock(World*, WCoord const&, int);  // 0x00dc8c68
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[68];

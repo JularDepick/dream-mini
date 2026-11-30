@@ -10,7 +10,7 @@ HomelandReedMaterial::~HomelandReedMaterial()
 {
 }
 
-int HomelandReedMaterial::getClassName()
+int HomelandReedMaterial::getClassName() const
 {
   return (int)0;
 }

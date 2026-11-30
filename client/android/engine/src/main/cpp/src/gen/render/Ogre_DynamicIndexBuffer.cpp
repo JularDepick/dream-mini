@@ -31,11 +31,13 @@ int Ogre::DynamicIndexBuffer::lock()
   return (int)0;
 }
 
-void Ogre::DynamicIndexBuffer::newObject()
+// ---- newObject @ 00e81de0
+Ogre::BaseObject* Ogre::DynamicIndexBuffer::newObject()
 {
+  return new Ogre::DynamicIndexBuffer();
 }
 
-Ogre::RuntimeClass Ogre::DynamicIndexBuffer::m_RTTI("DynamicIndexBuffer", &Ogre::IndexBuffer::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::DynamicIndexBuffer::m_RTTI("DynamicIndexBuffer", &Ogre::IndexBuffer::m_RTTI, 100, &Ogre::DynamicIndexBuffer::newObject);
 
 static_assert(sizeof(Ogre::Ogre_DynamicIndexBuffer_layout32) == 36, "sizeof mismatch for Ogre::DynamicIndexBuffer");
 static_assert(offsetof(Ogre::Ogre_DynamicIndexBuffer_layout32, f0008_u32) == 8, "offset mismatch");

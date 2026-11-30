@@ -42,22 +42,22 @@ cv::_OutputArray::_OutputArray(_cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat_c
 
 
 
-uint cv::_OutputArray::fixedSize()
+uint cv::_OutputArray::fixedSize() const
 {
   return (uint)0;
 }
 
-uint cv::_OutputArray::fixedType()
+uint cv::_OutputArray::fixedType() const
 {
   return (uint)0;
 }
 
-bool cv::_OutputArray::needed()
+bool cv::_OutputArray::needed() const
 {
   return (bool)0;
 }
 
-int cv::_OutputArray::getMatRef(int)
+int cv::_OutputArray::getMatRef(int) const
 {
   return (int)0;
 }
@@ -66,19 +66,19 @@ void cv::_OutputArray::create(_cg_tmpl_cv_Size_int, int, int, bool, int)
 {
 }
 
-void cv::_OutputArray::create(int, int, int, int, bool, int)
+void cv::_OutputArray::create(int, int, int, int, bool, int) const
 {
 }
 
-void cv::_OutputArray::create(int, int const*, int, int, bool, int)
+void cv::_OutputArray::create(int, int const*, int, int, bool, int) const
 {
 }
 
-void cv::_OutputArray::release()
+void cv::_OutputArray::release() const
 {
 }
 
-void cv::_OutputArray::clear()
+void cv::_OutputArray::clear() const
 {
 }
 

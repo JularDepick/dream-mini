@@ -14,7 +14,7 @@ public:
   BlockChickenNest();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockChickenNest();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual undefined4 getDrawType();  // vt[67]
   virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----

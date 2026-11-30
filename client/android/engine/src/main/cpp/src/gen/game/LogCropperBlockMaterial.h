@@ -14,7 +14,7 @@ public:
   LogCropperBlockMaterial();
   // ---- virtual functions, in vtable slot order ----
   virtual ~LogCropperBlockMaterial();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void onBlockAdded(World*, WCoord const&);  // vt[37]
   virtual void onBlockRemoved(World*, WCoord const&, int, int);  // vt[38]
   // ---- non-virtual member functions ----

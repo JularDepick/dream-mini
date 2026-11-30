@@ -26,7 +26,7 @@ BlockSimpleChest::~BlockSimpleChest()
 }
 
 // ---- getClassName @ 00d9c7e0  (_ZN16BlockSimpleChest12getClassNameEv)
-int BlockSimpleChest::getClassName() { return (int)(uintptr_t) "BlockSimpleChest"; }
+int BlockSimpleChest::getClassName() const { return (int)(uintptr_t) "BlockSimpleChest"; }
 
 // ---- getGeomName @ 00d9c80c  (_ZN16BlockSimpleChest11getGeomNameEv)
 int BlockSimpleChest::getGeomName() { return (int)(uintptr_t) "box"; }

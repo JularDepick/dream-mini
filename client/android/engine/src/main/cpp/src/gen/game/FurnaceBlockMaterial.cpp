@@ -10,7 +10,7 @@ FurnaceBlockMaterial::~FurnaceBlockMaterial()
 {
 }
 
-int FurnaceBlockMaterial::getClassName()
+int FurnaceBlockMaterial::getClassName() const
 {
   return (int)0;
 }

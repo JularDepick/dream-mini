@@ -177,14 +177,14 @@ void SubMeshData::_serialize(Ogre::Archive& archive, int version)
 }
 
 // ---- newObject @ 00edc560
-undefined4 SubMeshData::newObject()
+Ogre::BaseObject* Ogre::SubMeshData::newObject()
 {
-  return (undefined4)(uintptr_t)new Ogre::SubMeshData();
+  return new Ogre::SubMeshData();
 }
 
 // 原库继承未覆盖, 转发 Resource.
 
-Ogre::RuntimeClass Ogre::SubMeshData::m_RTTI("SubMeshData", &Ogre::Resource::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::SubMeshData::m_RTTI("SubMeshData", &Ogre::Resource::m_RTTI, 100, &Ogre::SubMeshData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_SubMeshData_layout32) == 0x38, "sizeof mismatch for Ogre::SubMeshData");
 static_assert(offsetof(Ogre::Ogre_SubMeshData_layout32, mPrimitiveType) == 0x14, "offset mismatch");

@@ -15,7 +15,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockGiantBattleTotem();  // vt[0..1]
   virtual void init(int);  // vt[2]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void onBlockAdded(World*, WCoord const&);  // vt[37]
   virtual void onBlockRemoved(World*, WCoord const&, int, int);  // vt[38]
   virtual undefined4 getGeomMtl(BaseSection*, WCoord const&);  // vt[83] aligned-to-base:ModelBlockMaterial

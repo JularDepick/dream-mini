@@ -10,7 +10,7 @@ BookEditorBlockMaterial::~BookEditorBlockMaterial()
 {
 }
 
-int BookEditorBlockMaterial::getClassName()
+int BookEditorBlockMaterial::getClassName() const
 {
   return (int)0;
 }

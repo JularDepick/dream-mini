@@ -10,7 +10,7 @@ BlockColliderEx::~BlockColliderEx()
 {
 }
 
-int BlockColliderEx::getClassName()
+int BlockColliderEx::getClassName() const
 {
   return (int)0;
 }

@@ -17,8 +17,6 @@ public:
   virtual ~RainSnowRenderable();  // vt[5..6]
   virtual void update(unsigned int);  // vt[11]
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
-  virtual void setOverlay(int);  // vt[29] inferred
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] unresolved aligned-to-base:Ogre::RenderableObject own=typeinfo for RainSnowRenderable
   // ---- non-virtual member functions ----
   void addRainParticle();  // 0x00debb84
   void collectMesh(int);  // 0x00dec650

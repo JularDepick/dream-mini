@@ -28,7 +28,7 @@ bool google::protobuf::io::CopyingInputStreamAdaptor::Skip(int)
   return false;
 }
 
-void google::protobuf::io::CopyingInputStreamAdaptor::ByteCount()
+void google::protobuf::io::CopyingInputStreamAdaptor::ByteCount() const
 {
 }
 

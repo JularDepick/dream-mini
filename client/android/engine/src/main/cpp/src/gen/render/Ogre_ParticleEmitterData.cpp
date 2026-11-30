@@ -75,9 +75,10 @@ uint Ogre::ParticleEmitterData::getSizeInLife(float)
   return (uint)0;
 }
 
-undefined4 Ogre::ParticleEmitterData::newObject()
+// ---- newObject @ 00e682b4
+Ogre::BaseObject* Ogre::ParticleEmitterData::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::ParticleEmitterData();
 }
 
 void Ogre::ParticleEmitterData::prepareGenParticle(Ogre::ParticleEmitterFrameData&, int, unsigned int, Ogre::Matrix4 const&)
@@ -92,7 +93,7 @@ void Ogre::ParticleEmitterData::transformDirRandom(Ogre::Particle&, Ogre::Partic
 {
 }
 
-Ogre::RuntimeClass Ogre::ParticleEmitterData::m_RTTI("ParticleEmitterData", &Ogre::Resource::m_RTTI, 106, 0);
+Ogre::RuntimeClass Ogre::ParticleEmitterData::m_RTTI("ParticleEmitterData", &Ogre::Resource::m_RTTI, 106, &Ogre::ParticleEmitterData::newObject);
 
 unsigned int Ogre::ParticleEmitterData::m_Rand = 0;
 

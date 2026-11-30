@@ -10,7 +10,7 @@ GrayLeafMaterialFast::~GrayLeafMaterialFast()
 {
 }
 
-int GrayLeafMaterialFast::getClassName()
+int GrayLeafMaterialFast::getClassName() const
 {
   return (int)0;
 }

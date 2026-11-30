@@ -10,7 +10,7 @@ BlockCatapult::~BlockCatapult()
 {
 }
 
-int BlockCatapult::getClassName()
+int BlockCatapult::getClassName() const
 {
   return (int)0;
 }

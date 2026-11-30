@@ -14,7 +14,7 @@ void BlockCollider::init(int)
 {
 }
 
-int BlockCollider::getClassName()
+int BlockCollider::getClassName() const
 {
   return (int)0;
 }

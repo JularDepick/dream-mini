@@ -15,7 +15,7 @@ void BlockRopeHeader::init(int)
 {
 }
 
-int BlockRopeHeader::getClassName()
+int BlockRopeHeader::getClassName() const
 {
   return (int)0;
 }

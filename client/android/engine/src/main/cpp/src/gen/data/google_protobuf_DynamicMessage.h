@@ -19,9 +19,9 @@ public:
   // ---- virtual functions, in vtable slot order ----
   // vt[2][4][5][6][7][8][9][10][11][13][14][15][16][18] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~DynamicMessage();  // vt[0..1]
-  virtual undefined4 New();  // vt[3] aligned-to-base:google::protobuf::Message
-  virtual undefined4 GetCachedSize();  // vt[12]
-  virtual void SetCachedSize(int);  // vt[17]
+  virtual undefined4 New() const;  // vt[3] aligned-to-base:google::protobuf::Message
+  virtual undefined4 GetCachedSize() const;  // vt[12]
+  virtual void SetCachedSize(int) const;  // vt[17]
   virtual google::protobuf::Metadata GetMetadata() const;  // vt[19] aligned-to-base:google::protobuf::Message
   // ---- non-virtual member functions ----
   void CrossLinkPrototypes();  // 0x01659c64

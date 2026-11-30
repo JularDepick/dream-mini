@@ -14,7 +14,7 @@ void BlockTransferCore::init(int)
 {
 }
 
-int BlockTransferCore::getClassName()
+int BlockTransferCore::getClassName() const
 {
   return (int)0;
 }

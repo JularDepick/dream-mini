@@ -21,7 +21,6 @@ public:
   virtual void updateWorldCache();  // vt[18]
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
   virtual void playMotion(char const*, bool, int, float);  // vt[30]
-  virtual void printMemStat(_cg_ph_sFILE*);  // vt[31] aligned-to-base:BaseItemMesh own=ModelItemMesh::stopMotion(int)
   virtual void playAnim(int);  // vt[32]
   virtual void stopAnim(int);  // vt[33]
   virtual undefined4 hasAnimPlaying(int);  // vt[34]
@@ -30,8 +29,6 @@ public:
   virtual void setInstanceData(Ogre::Vector4 const&);  // vt[37]
   virtual void updateTick();  // vt[38]
   virtual undefined4 getModelType();  // vt[39]
-  virtual void _vt41();  // vt[41] unresolved
-  virtual void _vt42();  // vt[42] unresolved own=typeinfo for ModelItemMesh
   // ---- non-virtual member functions ----
   void stopMotion(int);  // 0x00b04120
   void switchModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00b042dc

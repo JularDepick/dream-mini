@@ -135,7 +135,7 @@ void BlockButton::init(int n1)
 }
 
 // ---- getClassName @ 00d988a0
-int BlockButton::getClassName()
+int BlockButton::getClassName() const
 {
   return (int)(iRam00d988a8 + 0xd988a6);
 }

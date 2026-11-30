@@ -30,16 +30,16 @@ void StatisticSpecialScene::change2Exit(int)
 {
 }
 
-uint StatisticSpecialScene::isPlayerIn(int)
+uint StatisticSpecialScene::isPlayerIn(int) const
 {
   return (uint)0;
 }
 
-void StatisticSpecialScene::statisticEnter()
+void StatisticSpecialScene::statisticEnter() const
 {
 }
 
-void StatisticSpecialScene::statisticExit()
+void StatisticSpecialScene::statisticExit() const
 {
 }
 

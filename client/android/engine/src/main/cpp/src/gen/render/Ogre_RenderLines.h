@@ -22,9 +22,6 @@ public:
   virtual void update(unsigned int);  // vt[11]
   virtual void updateWorldCache();  // vt[18]
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
-  virtual void setOverlay(int);  // vt[29] inferred
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] unresolved aligned-to-base:Ogre::RenderableObject own=typeinfo for Ogre::RenderLines
-  virtual void printMemStat_vt31(_cg_ph_sFILE*);  // vt[31]
   // ---- non-virtual member functions ----
   void addLine(Ogre::Vector3 const&, Ogre::Vector3 const&, Ogre::ColorQuad);  // 0x00e97248
   void addLineList(Ogre::Vector3 const*, unsigned int, Ogre::ColorQuad);  // 0x00e974f0
@@ -33,7 +30,7 @@ public:
   void addTriangle(Ogre::Vector3 const&, Ogre::Vector3 const&, Ogre::Vector3 const&, Ogre::ColorQuad);  // 0x00e975cc
   void addTriangleFan(Ogre::Vector3 const*, unsigned int, Ogre::ColorQuad);  // 0x00e97000
   void addTriangleList(Ogre::Vector3 const*, Ogre::ColorQuad const*, unsigned int, unsigned short*, unsigned int);  // 0x00e97520
-  undefined4 newObject();  // 0x00e96e84
+  static Ogre::BaseObject* newObject();  // 0x00e96e84
   void reset();  // 0x00e96ea4
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;

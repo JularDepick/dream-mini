@@ -14,7 +14,7 @@ void BlockGoal::init(int)
 {
 }
 
-int BlockGoal::getClassName()
+int BlockGoal::getClassName() const
 {
   return (int)0;
 }

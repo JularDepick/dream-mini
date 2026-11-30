@@ -60,12 +60,13 @@ void Ogre::DummyTexture::printMemStat_vt19(_cg_ph_sFILE*)
 {
 }
 
-int * Ogre::DummyTexture::newObject()
+// ---- newObject @ 00eeec18
+Ogre::BaseObject* Ogre::DummyTexture::newObject()
 {
-  return 0;
+  return new Ogre::DummyTexture();
 }
 
-Ogre::RuntimeClass Ogre::DummyTexture::m_RTTI("DummyTexture", &Ogre::Texture::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::DummyTexture::m_RTTI("DummyTexture", &Ogre::Texture::m_RTTI, 100, &Ogre::DummyTexture::newObject);
 
 static_assert(sizeof(Ogre::Ogre_DummyTexture_layout32) == 24, "sizeof mismatch for Ogre::DummyTexture");
 static_assert(offsetof(Ogre::Ogre_DummyTexture_layout32, f0014_u32) == 20, "offset mismatch");

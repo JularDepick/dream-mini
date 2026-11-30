@@ -21,12 +21,9 @@ public:
   virtual ~DummyNode();  // vt[5..6]
   virtual void deleteThis();  // vt[7]
   virtual void update(unsigned int);  // vt[11]
-  virtual void setOverlay(int);  // vt[29] inferred
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] unresolved aligned-to-base:Ogre::RenderLines own=typeinfo for Ogre::DummyNode
-  virtual void printMemStat_vt31(_cg_ph_sFILE*);  // vt[31]
   // ---- non-virtual member functions ----
   void DrawBox(Ogre::Matrix4, float, Ogre::ColorQuad);  // 0x0103cbc8
-  undefined4 newObject();  // 0x0103cba8
+  static Ogre::BaseObject* newObject();  // 0x0103cba8
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----

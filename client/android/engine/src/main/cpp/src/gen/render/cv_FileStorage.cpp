@@ -22,7 +22,7 @@ void cv::FileStorage::open(_cg_tmpl_std_basic_string_char_std_char_traits_char_s
 {
 }
 
-undefined1 cv::FileStorage::isOpened()
+undefined1 cv::FileStorage::isOpened() const
 {
   return (undefined1)0;
 }

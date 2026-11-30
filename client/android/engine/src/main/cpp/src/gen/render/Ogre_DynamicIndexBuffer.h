@@ -21,7 +21,7 @@ public:
   virtual int * getHBuf();  // vt[8]
   // ---- non-virtual member functions ----
   int lock();  // 0x00e82fc0
-  void newObject();  // 0x00e81de0
+  static Ogre::BaseObject* newObject();  // 0x00e81de0
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----

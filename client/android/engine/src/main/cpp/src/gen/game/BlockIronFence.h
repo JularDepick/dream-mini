@@ -14,7 +14,7 @@ public:
   BlockIronFence();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockIronFence();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual undefined4 singleNeedCross();  // vt[84]
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c3088

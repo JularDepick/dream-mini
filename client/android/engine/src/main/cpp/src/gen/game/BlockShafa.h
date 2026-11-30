@@ -14,7 +14,7 @@ public:
   BlockShafa();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockShafa();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void createBlockMesh(BaseSection*, WCoord const&, SectionMesh*);  // vt[9]
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:BlockChair

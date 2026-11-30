@@ -10,7 +10,7 @@ BTNTaskFollowDirection::~BTNTaskFollowDirection()
 {
 }
 
-int BTNTaskFollowDirection::GetType()
+int BTNTaskFollowDirection::GetType() const
 {
   return (int)0;
 }

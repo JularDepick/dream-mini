@@ -15,11 +15,8 @@ public:
   TriggerFloatingText(char const*, int, Ogre::ColorQuad, Ogre::MoveByTextMgr*);
   // ---- virtual functions, in vtable slot order ----
   virtual ~TriggerFloatingText();  // vt[5..6]
-  virtual void setOverlay(int);  // vt[29] aligned-to-base:Ogre::MoveByText own=TriggerFloatingText::update(float)
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] unresolved aligned-to-base:Ogre::MoveByText
-  virtual void printMemStat(_cg_ph_sFILE*);  // vt[31] own=typeinfo for TriggerFloatingText
+  virtual void update(float);  // vt[29] orig 0x00e46cd8
   // ---- non-virtual member functions ----
-  void update(float);  // 0x00e46cd8
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[220];
   unsigned int f00e0_u32;  // high

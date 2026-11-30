@@ -39,7 +39,7 @@ BlockChair::~BlockChair()
 }
 
 // ---- getClassName @ 00db0888  (_ZN9BlockChair12getClassNameEv)
-int BlockChair::getClassName() { return (int)(uintptr_t) "BlockChair"; }
+int BlockChair::getClassName() const { return (int)(uintptr_t) "BlockChair"; }
 
 // ---- hasContainer @ 006e3dd0  (_ZN9BlockChair12hasContainerEv)
 undefined4 BlockChair::hasContainer() { return 1; }

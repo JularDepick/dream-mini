@@ -53,25 +53,14 @@ void Ogre::Text3D::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 
 
 
-void Ogre::Text3D::setOverlay(int)
-{
-}
-
-void Ogre::Text3D::playMotion(char const*, bool, int, float)
-{
-}
-
-void Ogre::Text3D::printMemStat_vt31(_cg_ph_sFILE*)
-{
-}
-
 void Ogre::Text3D::addNameTexId(int)
 {
 }
 
-undefined4 Ogre::Text3D::newObject()
+// ---- newObject @ 00ee8ef8
+Ogre::BaseObject* Ogre::Text3D::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::Text3D();
 }
 
 void Ogre::Text3D::renderHomeFruit(Ogre::ShaderEnvData const&)
@@ -134,7 +123,7 @@ void Ogre::Text3D::setVisible(bool)
 {
 }
 
-Ogre::RuntimeClass Ogre::Text3D::m_RTTI("Text3D", &Ogre::RenderableObject::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::Text3D::m_RTTI("Text3D", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::Text3D::newObject);
 
 static_assert(sizeof(Ogre::Ogre_Text3D_layout32) == 444, "sizeof mismatch for Ogre::Text3D");
 static_assert(offsetof(Ogre::Ogre_Text3D_layout32, f0008_u32) == 8, "offset mismatch");

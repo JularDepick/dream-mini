@@ -21,11 +21,8 @@ public:
   virtual ~OnlyText3D();  // vt[5..6]
   virtual void update(unsigned int);  // vt[11]
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
-  virtual void setOverlay(int);  // vt[29] descendant aligned-to-base:Ogre::RenderableObject
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] unresolved aligned-to-base:Ogre::RenderableObject own=typeinfo for Ogre::OnlyText3D
-  virtual void printMemStat_vt31(_cg_ph_sFILE*);  // vt[31]
   // ---- non-virtual member functions ----
-  undefined4 newObject();  // 0x00eedac0
+  static Ogre::BaseObject* newObject();  // 0x00eedac0
   void setColor(int, int, int, int);  // 0x00eedba0
   void setFontSize(int);  // 0x00eedbc0
   void setString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00eedbc8

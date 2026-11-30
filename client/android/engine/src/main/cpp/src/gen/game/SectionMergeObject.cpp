@@ -28,14 +28,6 @@ void SectionMergeObject::visitSceneRenderer(Ogre::SceneRenderer*)
 {
 }
 
-void SectionMergeObject::setOverlay(int)
-{
-}
-
-void SectionMergeObject::playMotion(char const*, bool, int, float)
-{
-}
-
 void SectionMergeObject::exportToObj(_cg_ph_sFILE*, WCoord const&, int&, char const*)
 {
 }

@@ -17,12 +17,12 @@ public:
   // ---- virtual functions, in vtable slot order ----
   // vt[4][5][6][7][8][9][10][11][12][14][16][17][19][20][21][23][24][25][26] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~MatOp_GEMM();  // vt[0..1]
-  virtual undefined4 elementWise(cv::MatExpr const&);  // vt[2]
-  virtual void assign(cv::MatExpr const&, cv::Mat&, int);  // vt[3]
-  virtual void add(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&);  // vt[13]
-  virtual void subtract(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&);  // vt[15]
-  virtual void multiply(cv::MatExpr const&, double, cv::MatExpr&);  // vt[18]
-  virtual void transpose(cv::MatExpr const&, cv::MatExpr&);  // vt[22]
+  virtual undefined4 elementWise(cv::MatExpr const&) const;  // vt[2]
+  virtual void assign(cv::MatExpr const&, cv::Mat&, int) const;  // vt[3]
+  virtual void add(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&) const;  // vt[13]
+  virtual void subtract(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&) const;  // vt[15]
+  virtual void multiply(cv::MatExpr const&, double, cv::MatExpr&) const;  // vt[18]
+  virtual void transpose(cv::MatExpr const&, cv::MatExpr&) const;  // vt[22]
   // ---- non-virtual member functions ----
   void makeExpr(cv::MatExpr&, int, cv::Mat const&, cv::Mat const&, double, cv::Mat const&, double);  // 0x0169d450
   // ---- no field evidence: placeholder storage ----

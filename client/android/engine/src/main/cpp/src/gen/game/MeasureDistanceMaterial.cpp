@@ -14,7 +14,7 @@ void MeasureDistanceMaterial::init(int)
 {
 }
 
-int MeasureDistanceMaterial::getClassName()
+int MeasureDistanceMaterial::getClassName() const
 {
   return (int)0;
 }

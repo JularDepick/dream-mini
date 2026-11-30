@@ -14,7 +14,7 @@ void CrystalEmitter::init(int)
 {
 }
 
-int CrystalEmitter::getClassName()
+int CrystalEmitter::getClassName() const
 {
   return (int)0;
 }

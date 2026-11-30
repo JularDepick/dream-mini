@@ -24,7 +24,7 @@ public:
   void GernerateLFPoints(_cg_tmpl_std_vector_float_std_allocator_float, int, Ogre::BEAM_WAVE_TYPE, float, float, float);  // 0x00e8fad8
   void PrepareData(unsigned int);  // 0x00e8f730
   void UpdatePos(Ogre::BEAM_DATA*);  // 0x00e9050c
-  undefined4 newObject();  // 0x00e8f35c
+  static Ogre::BaseObject* newObject();  // 0x00e8f35c
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----

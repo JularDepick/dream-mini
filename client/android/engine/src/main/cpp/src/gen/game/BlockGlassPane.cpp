@@ -14,7 +14,7 @@ void BlockGlassPane::init(int)
 {
 }
 
-int BlockGlassPane::getClassName()
+int BlockGlassPane::getClassName() const
 {
   return (int)0;
 }

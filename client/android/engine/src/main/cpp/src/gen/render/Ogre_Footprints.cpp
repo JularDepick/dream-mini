@@ -55,28 +55,17 @@ void Ogre::Footprints::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 
 
 
-void Ogre::Footprints::setOverlay(int)
-{
-}
-
-void Ogre::Footprints::playMotion(char const*, bool, int, float)
-{
-}
-
-void Ogre::Footprints::printMemStat_vt31(_cg_ph_sFILE*)
-{
-}
-
 void Ogre::Footprints::addFootprint(Ogre::Vector3 const&, Ogre::Vector3 const&, Ogre::Vector3 const&, float, float, float)
 {
 }
 
-undefined4 Ogre::Footprints::newObject()
+// ---- newObject @ 00ecd4bc
+Ogre::BaseObject* Ogre::Footprints::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::Footprints();
 }
 
-Ogre::RuntimeClass Ogre::Footprints::m_RTTI("Footprints", &Ogre::RenderableObject::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::Footprints::m_RTTI("Footprints", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::Footprints::newObject);
 
 unsigned int Ogre::Footprints::m_VertDecl = 0;
 

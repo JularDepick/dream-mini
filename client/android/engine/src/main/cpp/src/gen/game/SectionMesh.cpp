@@ -26,26 +26,6 @@ void SectionMesh::getMemStat(MemStat&)
 {
 }
 
-void SectionMesh::setOverlay(int)
-{
-}
-
-void SectionMesh::playMotion(char const*, bool, int, float)
-{
-}
-
-void SectionMesh::printMemStat(_cg_ph_sFILE*)
-{
-}
-
-void SectionMesh::_vt32()
-{
-}
-
-void SectionMesh::_vt33()
-{
-}
-
 void SectionMesh::clearSectionOffset()
 {
 }

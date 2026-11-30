@@ -14,7 +14,7 @@ public:
   BlockBananaWood();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockBananaWood();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7]
   virtual undefined4 getTickRandomly();  // vt[32]
   virtual void blockTick(World*, WCoord const&);  // vt[33]

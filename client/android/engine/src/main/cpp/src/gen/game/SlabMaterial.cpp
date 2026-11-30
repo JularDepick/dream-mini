@@ -14,7 +14,7 @@ void SlabMaterial::init(int)
 {
 }
 
-int SlabMaterial::getClassName()
+int SlabMaterial::getClassName() const
 {
   return (int)0;
 }

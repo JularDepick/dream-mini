@@ -15,7 +15,7 @@ public:
   virtual void Clear();  // vt[0]
   virtual void Refresh() = 0;  // vt[1] descendant own=__cxa_pure_virtual
   virtual void Draw(World*) = 0;  // vt[2] descendant own=__cxa_pure_virtual
-  virtual undefined4 IsActive(World*);  // vt[3]
+  virtual undefined4 IsActive(World*) const;  // vt[3]
   // ---- fields (offset / type / confidence), from struct-extract ----
 };
 

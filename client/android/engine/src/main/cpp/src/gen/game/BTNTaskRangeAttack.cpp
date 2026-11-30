@@ -10,7 +10,7 @@ BTNTaskRangeAttack::~BTNTaskRangeAttack()
 {
 }
 
-int BTNTaskRangeAttack::GetType()
+int BTNTaskRangeAttack::GetType() const
 {
   return (int)0;
 }

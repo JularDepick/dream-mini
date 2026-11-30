@@ -21,11 +21,13 @@ Ogre::RuntimeClass const* Ogre::ResToLoad::getRTTI() const
 
 
 
-void Ogre::ResToLoad::newObject()
+// ---- newObject @ 00ed22e0
+Ogre::BaseObject* Ogre::ResToLoad::newObject()
 {
+  return new Ogre::ResToLoad();
 }
 
-Ogre::RuntimeClass Ogre::ResToLoad::m_RTTI("ResToLoad", &Ogre::BaseObject::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::ResToLoad::m_RTTI("ResToLoad", &Ogre::BaseObject::m_RTTI, 100, &Ogre::ResToLoad::newObject);
 
 static_assert(sizeof(Ogre::Ogre_ResToLoad_layout32) == 12, "sizeof mismatch for Ogre::ResToLoad");
 static_assert(offsetof(Ogre::Ogre_ResToLoad_layout32, f0008_u32) == 8, "offset mismatch");

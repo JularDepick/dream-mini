@@ -11,7 +11,7 @@ BlockModelHerb::~BlockModelHerb()
 {
 }
 
-int BlockModelHerb::getClassName()
+int BlockModelHerb::getClassName() const
 {
   return (int)0;
 }

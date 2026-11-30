@@ -14,7 +14,7 @@ void BlockLamp::init(int)
 {
 }
 
-int BlockLamp::getClassName()
+int BlockLamp::getClassName() const
 {
   return (int)0;
 }

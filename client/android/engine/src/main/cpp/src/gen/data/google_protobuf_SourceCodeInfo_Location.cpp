@@ -15,7 +15,7 @@ google::protobuf::SourceCodeInfo_Location::~SourceCodeInfo_Location()
 }
 
 
-undefined4 google::protobuf::SourceCodeInfo_Location::New()
+undefined4 google::protobuf::SourceCodeInfo_Location::New() const
 {
   return (undefined4)0;
 }
@@ -24,7 +24,7 @@ void google::protobuf::SourceCodeInfo_Location::Clear()
 {
 }
 
-void google::protobuf::SourceCodeInfo_Location::IsInitialized()
+void google::protobuf::SourceCodeInfo_Location::IsInitialized() const
 {
 }
 
@@ -42,16 +42,16 @@ int google::protobuf::SourceCodeInfo_Location::ByteSize() const
   return 0;
 }
 
-void google::protobuf::SourceCodeInfo_Location::SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*)
+void google::protobuf::SourceCodeInfo_Location::SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*) const
 {
 }
 
-int google::protobuf::SourceCodeInfo_Location::SerializeWithCachedSizesToArray(unsigned char*)
+int google::protobuf::SourceCodeInfo_Location::SerializeWithCachedSizesToArray(unsigned char*) const
 {
   return (int)0;
 }
 
-undefined4 google::protobuf::SourceCodeInfo_Location::GetCachedSize()
+undefined4 google::protobuf::SourceCodeInfo_Location::GetCachedSize() const
 {
   return (undefined4)0;
 }
@@ -66,7 +66,7 @@ void google::protobuf::SourceCodeInfo_Location::MergeFrom(google::protobuf::Mess
 
 
 
-void google::protobuf::SourceCodeInfo_Location::SetCachedSize(int)
+void google::protobuf::SourceCodeInfo_Location::SetCachedSize(int) const
 {
 }
 

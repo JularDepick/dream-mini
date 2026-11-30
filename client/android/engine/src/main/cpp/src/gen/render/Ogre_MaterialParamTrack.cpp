@@ -24,12 +24,13 @@ void Ogre::MaterialParamTrack::_serialize(Ogre::Archive&, int)
 }
 
 
-undefined4 Ogre::MaterialParamTrack::newObject()
+// ---- newObject @ 00eb9790
+Ogre::BaseObject* Ogre::MaterialParamTrack::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::MaterialParamTrack();
 }
 
-Ogre::RuntimeClass Ogre::MaterialParamTrack::m_RTTI("MaterialParamTrack", &Ogre::Resource::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::MaterialParamTrack::m_RTTI("MaterialParamTrack", &Ogre::Resource::m_RTTI, 100, &Ogre::MaterialParamTrack::newObject);
 
 static_assert(sizeof(Ogre::Ogre_MaterialParamTrack_layout32) == 40, "sizeof mismatch for Ogre::MaterialParamTrack");
 static_assert(offsetof(Ogre::Ogre_MaterialParamTrack_layout32, f0003_u8) == 3, "offset mismatch");

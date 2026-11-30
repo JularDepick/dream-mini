@@ -22,15 +22,12 @@ public:
   virtual void update(unsigned int);  // vt[11]
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
   virtual void getRenderPassRequired(Ogre::RenderPassDesc&);  // vt[27]
-  virtual void setOverlay(int);  // vt[29] inferred
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] unresolved aligned-to-base:Ogre::RenderableObject own=typeinfo for Ogre::RibbonEmitter
-  virtual void printMemStat_vt31(_cg_ph_sFILE*);  // vt[31]
   // ---- non-virtual member functions ----
   void EmitteRibbon(unsigned int, Ogre::RibbonEmitterFrameData const&);  // 0x010386c8
   void FillSingleVert(Ogre::RIBBON_T&, Ogre::RIBBON_VERT&, Ogre::Vector3 const&, Ogre::Vector2 const&);  // 0x01039048
   void UpdateRibbonLife(unsigned int);  // 0x01038d14
   undefined4 fillVertex(Ogre::SceneRenderer*, Ogre::VertexBuffer*&, Ogre::IndexBuffer*&);  // 0x01039398
-  undefined4 newObject();  // 0x010386a8
+  static Ogre::BaseObject* newObject();  // 0x010386a8
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----

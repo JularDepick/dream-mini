@@ -24,11 +24,13 @@ void Ogre::SoundData::_serialize(Ogre::Archive&, int)
 }
 
 
-void Ogre::SoundData::newObject()
+// ---- newObject @ 0103fc38
+Ogre::BaseObject* Ogre::SoundData::newObject()
 {
+  return new Ogre::SoundData();
 }
 
-Ogre::RuntimeClass Ogre::SoundData::m_RTTI("SoundData", &Ogre::Resource::m_RTTI, 103, 0);
+Ogre::RuntimeClass Ogre::SoundData::m_RTTI("SoundData", &Ogre::Resource::m_RTTI, 103, &Ogre::SoundData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_SoundData_layout32) == 80, "sizeof mismatch for Ogre::SoundData");
 static_assert(offsetof(Ogre::Ogre_SoundData_layout32, f0008_u32) == 8, "offset mismatch");

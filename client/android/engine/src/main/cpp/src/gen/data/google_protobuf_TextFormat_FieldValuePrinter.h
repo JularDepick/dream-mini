@@ -17,19 +17,19 @@ public:
   FieldValuePrinter();
   // ---- virtual functions, in vtable slot order ----
   virtual ~FieldValuePrinter();  // vt[0..1]
-  virtual void PrintBool(bool);  // vt[2]
-  virtual void PrintInt32(int);  // vt[3]
-  virtual void PrintUInt32(unsigned int);  // vt[4]
-  virtual undefined4 PrintInt64(long long);  // vt[5]
-  virtual undefined4 PrintUInt64(unsigned long long);  // vt[6]
-  virtual void PrintFloat(float);  // vt[7]
-  virtual undefined4 PrintDouble(double);  // vt[8]
+  virtual void PrintBool(bool) const;  // vt[2]
+  virtual void PrintInt32(int) const;  // vt[3]
+  virtual void PrintUInt32(unsigned int) const;  // vt[4]
+  virtual undefined4 PrintInt64(long long) const;  // vt[5]
+  virtual undefined4 PrintUInt64(unsigned long long) const;  // vt[6]
+  virtual void PrintFloat(float) const;  // vt[7]
+  virtual undefined4 PrintDouble(double) const;  // vt[8]
   virtual void PrintString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // vt[9]
   virtual void PrintBytes(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // vt[10]
   virtual void PrintEnum(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // vt[11]
   virtual undefined4 PrintFieldName(google::protobuf::Message const&, google::protobuf::Reflection const*, _cg_ns_google_protobuf_FieldDescriptor*);  // vt[12]
-  virtual void PrintMessageStart(google::protobuf::Message const&, int, int, bool);  // vt[13]
-  virtual void PrintMessageEnd(google::protobuf::Message const&, int, int, bool);  // vt[14]
+  virtual void PrintMessageStart(google::protobuf::Message const&, int, int, bool) const;  // vt[13]
+  virtual void PrintMessageEnd(google::protobuf::Message const&, int, int, bool) const;  // vt[14]
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

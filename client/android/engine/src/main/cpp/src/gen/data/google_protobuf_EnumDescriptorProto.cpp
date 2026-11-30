@@ -15,7 +15,7 @@ google::protobuf::EnumDescriptorProto::~EnumDescriptorProto()
 }
 
 
-undefined4 google::protobuf::EnumDescriptorProto::New()
+undefined4 google::protobuf::EnumDescriptorProto::New() const
 {
   return (undefined4)0;
 }
@@ -24,7 +24,7 @@ void google::protobuf::EnumDescriptorProto::Clear()
 {
 }
 
-void google::protobuf::EnumDescriptorProto::IsInitialized()
+void google::protobuf::EnumDescriptorProto::IsInitialized() const
 {
 }
 
@@ -42,16 +42,16 @@ int google::protobuf::EnumDescriptorProto::ByteSize() const
   return 0;
 }
 
-void google::protobuf::EnumDescriptorProto::SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*)
+void google::protobuf::EnumDescriptorProto::SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*) const
 {
 }
 
-int google::protobuf::EnumDescriptorProto::SerializeWithCachedSizesToArray(unsigned char*)
+int google::protobuf::EnumDescriptorProto::SerializeWithCachedSizesToArray(unsigned char*) const
 {
   return (int)0;
 }
 
-undefined4 google::protobuf::EnumDescriptorProto::GetCachedSize()
+undefined4 google::protobuf::EnumDescriptorProto::GetCachedSize() const
 {
   return (undefined4)0;
 }
@@ -66,7 +66,7 @@ void google::protobuf::EnumDescriptorProto::MergeFrom(google::protobuf::Message 
 
 
 
-void google::protobuf::EnumDescriptorProto::SetCachedSize(int)
+void google::protobuf::EnumDescriptorProto::SetCachedSize(int) const
 {
 }
 

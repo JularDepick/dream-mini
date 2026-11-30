@@ -10,12 +10,12 @@ cv::MatOp_Bin::~MatOp_Bin()
 {
 }
 
-undefined4 cv::MatOp_Bin::elementWise(cv::MatExpr const&)
+undefined4 cv::MatOp_Bin::elementWise(cv::MatExpr const&) const
 {
   return (undefined4)0;
 }
 
-void cv::MatOp_Bin::assign(cv::MatExpr const&, cv::Mat&, int)
+void cv::MatOp_Bin::assign(cv::MatExpr const&, cv::Mat&, int) const
 {
 }
 
@@ -33,12 +33,12 @@ void cv::MatOp_Bin::assign(cv::MatExpr const&, cv::Mat&, int)
 
 
 
-void cv::MatOp_Bin::multiply(cv::MatExpr const&, double, cv::MatExpr&)
+void cv::MatOp_Bin::multiply(cv::MatExpr const&, double, cv::MatExpr&) const
 {
 }
 
 
-void cv::MatOp_Bin::divide(double, cv::MatExpr const&, cv::MatExpr&)
+void cv::MatOp_Bin::divide(double, cv::MatExpr const&, cv::MatExpr&) const
 {
 }
 

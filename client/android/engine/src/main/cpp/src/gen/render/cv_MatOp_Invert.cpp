@@ -10,12 +10,12 @@ cv::MatOp_Invert::~MatOp_Invert()
 {
 }
 
-undefined4 cv::MatOp_Invert::elementWise(cv::MatExpr const&)
+undefined4 cv::MatOp_Invert::elementWise(cv::MatExpr const&) const
 {
   return (undefined4)0;
 }
 
-void cv::MatOp_Invert::assign(cv::MatExpr const&, cv::Mat&, int)
+void cv::MatOp_Invert::assign(cv::MatExpr const&, cv::Mat&, int) const
 {
 }
 
@@ -38,7 +38,7 @@ void cv::MatOp_Invert::assign(cv::MatExpr const&, cv::Mat&, int)
 
 
 
-void cv::MatOp_Invert::matmul(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&)
+void cv::MatOp_Invert::matmul(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&) const
 {
 }
 

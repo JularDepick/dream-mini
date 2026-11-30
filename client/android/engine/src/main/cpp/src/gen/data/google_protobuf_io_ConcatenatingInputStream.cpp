@@ -28,7 +28,7 @@ bool google::protobuf::io::ConcatenatingInputStream::Skip(int)
   return false;
 }
 
-void google::protobuf::io::ConcatenatingInputStream::ByteCount()
+void google::protobuf::io::ConcatenatingInputStream::ByteCount() const
 {
 }
 

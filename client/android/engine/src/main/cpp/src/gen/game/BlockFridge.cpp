@@ -10,7 +10,7 @@ BlockFridge::~BlockFridge()
 {
 }
 
-int BlockFridge::getClassName()
+int BlockFridge::getClassName() const
 {
   return (int)0;
 }

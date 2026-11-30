@@ -30,7 +30,7 @@ public:
   undefined4 findBoneID(Ogre::FixedString const&);  // 0x00ee7f70
   undefined4 getWorldTM(int const&);  // 0x00ee7b48
   undefined4 * getWorldVector(int const&);  // 0x00ee7b80
-  undefined4 newObject();  // 0x00ee7b2c
+  static Ogre::BaseObject* newObject();  // 0x00ee7b2c
   void setBone(Ogre::FixedString, Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const&);  // 0x00ee803c
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;

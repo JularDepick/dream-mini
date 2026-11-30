@@ -10,12 +10,12 @@ cv::MatOp_Initializer::~MatOp_Initializer()
 {
 }
 
-undefined4 cv::MatOp_Initializer::elementWise(cv::MatExpr const&)
+undefined4 cv::MatOp_Initializer::elementWise(cv::MatExpr const&) const
 {
   return (undefined4)0;
 }
 
-void cv::MatOp_Initializer::assign(cv::MatExpr const&, cv::Mat&, int)
+void cv::MatOp_Initializer::assign(cv::MatExpr const&, cv::Mat&, int) const
 {
 }
 
@@ -33,7 +33,7 @@ void cv::MatOp_Initializer::assign(cv::MatExpr const&, cv::Mat&, int)
 
 
 
-void cv::MatOp_Initializer::multiply(cv::MatExpr const&, double, cv::MatExpr&)
+void cv::MatOp_Initializer::multiply(cv::MatExpr const&, double, cv::MatExpr&) const
 {
 }
 

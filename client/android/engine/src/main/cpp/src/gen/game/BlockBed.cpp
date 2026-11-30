@@ -10,7 +10,7 @@ BlockBed::~BlockBed()
 {
 }
 
-int BlockBed::getClassName()
+int BlockBed::getClassName() const
 {
   return (int)0;
 }
@@ -64,7 +64,7 @@ void BlockBed::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-void BlockBed::doSleep(World*, ClientPlayer*, WCoord const&)
+void BlockBed::doSleep(World*, ClientPlayer*, WCoord const&) const
 {
 }
 

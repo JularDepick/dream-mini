@@ -10,7 +10,7 @@ BookcaseMaterial::~BookcaseMaterial()
 {
 }
 
-int BookcaseMaterial::getClassName()
+int BookcaseMaterial::getClassName() const
 {
   return (int)0;
 }

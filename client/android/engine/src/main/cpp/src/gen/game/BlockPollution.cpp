@@ -10,7 +10,7 @@ BlockPollution::~BlockPollution()
 {
 }
 
-int BlockPollution::getClassName()
+int BlockPollution::getClassName() const
 {
   return (int)0;
 }

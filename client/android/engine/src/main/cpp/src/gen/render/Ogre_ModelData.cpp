@@ -163,9 +163,10 @@ undefined4 Ogre::ModelData::isForeFathers(_cg_tmpl_std_vector_Ogre_FixedString_s
   return (undefined4)0;
 }
 
-undefined4 Ogre::ModelData::newObject()
+// ---- newObject @ 00edcc8c
+Ogre::BaseObject* Ogre::ModelData::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::ModelData();
 }
 
 void Ogre::ModelData::optimizeKeyFrames(int)
@@ -188,7 +189,7 @@ void Ogre::ModelData::setCustomSequenceEndtime(int, int)
 {
 }
 
-Ogre::RuntimeClass Ogre::ModelData::m_RTTI("ModelData", &Ogre::Resource::m_RTTI, 101, 0);
+Ogre::RuntimeClass Ogre::ModelData::m_RTTI("ModelData", &Ogre::Resource::m_RTTI, 101, &Ogre::ModelData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_ModelData_layout32) == 112, "sizeof mismatch for Ogre::ModelData");
 static_assert(offsetof(Ogre::Ogre_ModelData_layout32, f0003_u8) == 3, "offset mismatch");

@@ -22,7 +22,7 @@ public:
 
   /* ---- 覆写基类虚槽 (槽号 = 原库 vtable 下标) ---- */
   void init(int n1) override;                                                  // vt[2]
-  int getClassName() override;                                                 // vt[5]
+  int getClassName() const override;                                                 // vt[5]
   undefined4 getRenderType() override;                                         // vt[24]
   undefined4 hasContainer() override;                                          // vt[30]
   void onBlockAdded(World *w1, WCoord const &p2) override;                      // vt[37]

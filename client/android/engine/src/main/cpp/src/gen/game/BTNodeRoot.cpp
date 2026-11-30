@@ -14,7 +14,7 @@ BTNodeRoot::~BTNodeRoot()
 {
 }
 
-int BTNodeRoot::GetType()
+int BTNodeRoot::GetType() const
 {
   return (int)0;
 }

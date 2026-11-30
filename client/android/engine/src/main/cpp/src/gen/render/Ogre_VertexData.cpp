@@ -63,16 +63,17 @@ int Ogre::VertexData::lock()
   return (int)0;
 }
 
-undefined4 Ogre::VertexData::newObject()
+// ---- newObject @ 00e82a24
+Ogre::BaseObject* Ogre::VertexData::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::VertexData();
 }
 
 void Ogre::VertexData::unlock()
 {
 }
 
-Ogre::RuntimeClass Ogre::VertexData::m_RTTI("VertexData", &Ogre::VertexBuffer::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::VertexData::m_RTTI("VertexData", &Ogre::VertexBuffer::m_RTTI, 100, &Ogre::VertexData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_VertexData_layout32) == 84, "sizeof mismatch for Ogre::VertexData");
 static_assert(offsetof(Ogre::Ogre_VertexData_layout32, f0003_u8) == 3, "offset mismatch");

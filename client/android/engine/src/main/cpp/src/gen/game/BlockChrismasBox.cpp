@@ -14,7 +14,7 @@ void BlockChrismasBox::init(int)
 {
 }
 
-int BlockChrismasBox::getClassName()
+int BlockChrismasBox::getClassName() const
 {
   return (int)0;
 }

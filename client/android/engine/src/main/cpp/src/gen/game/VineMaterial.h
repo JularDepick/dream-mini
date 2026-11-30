@@ -14,7 +14,7 @@ public:
   VineMaterial();
   // ---- virtual functions, in vtable slot order ----
   virtual ~VineMaterial();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual undefined4 getDestroyTexture(Block*, BlockTexDesc&);  // vt[13] aligned-to-base:FlatPieceMaterial
   virtual undefined4 getTickRandomly();  // vt[32]
   virtual void blockTick(World*, WCoord const&);  // vt[33]

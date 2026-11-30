@@ -10,7 +10,7 @@ BlockDriverSeat::~BlockDriverSeat()
 {
 }
 
-int BlockDriverSeat::getClassName()
+int BlockDriverSeat::getClassName() const
 {
   return (int)0;
 }

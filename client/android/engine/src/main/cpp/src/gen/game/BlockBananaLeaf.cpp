@@ -10,7 +10,7 @@ BlockBananaLeaf::~BlockBananaLeaf()
 {
 }
 
-int BlockBananaLeaf::getClassName()
+int BlockBananaLeaf::getClassName() const
 {
   return (int)0;
 }

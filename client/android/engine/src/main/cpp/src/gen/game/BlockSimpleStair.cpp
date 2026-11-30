@@ -10,7 +10,7 @@ BlockSimpleStair::~BlockSimpleStair()
 {
 }
 
-int BlockSimpleStair::getClassName()
+int BlockSimpleStair::getClassName() const
 {
   return (int)0;
 }

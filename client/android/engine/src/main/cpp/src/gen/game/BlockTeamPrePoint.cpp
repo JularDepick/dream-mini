@@ -10,7 +10,7 @@ BlockTeamPrePoint::~BlockTeamPrePoint()
 {
 }
 
-int BlockTeamPrePoint::getClassName()
+int BlockTeamPrePoint::getClassName() const
 {
   return (int)0;
 }

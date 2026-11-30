@@ -23,9 +23,6 @@ public:
   virtual void resetUpdate(bool, unsigned int);  // vt[12]
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
   virtual void getRenderPassRequired(Ogre::RenderPassDesc&);  // vt[27]
-  virtual void setOverlay(int);  // vt[29] inferred
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] unresolved aligned-to-base:Ogre::RenderableObject own=typeinfo for Ogre::ParticleEmitter
-  virtual void printMemStat_vt31(_cg_ph_sFILE*);  // vt[31]
   // ---- non-virtual member functions ----
   void calculateUpdate(float, Ogre::Matrix4 const&);  // 0x00e65e28
   undefined4 emitParticles(unsigned int, Ogre::ParticleEmitterFrameData const&);  // 0x00e65e0c
@@ -33,7 +30,7 @@ public:
   void forceStopEmit(bool);  // 0x00e60f70
   void getCollisionFaceTrans(Ogre::PECollisionFace&, Ogre::Matrix4&);  // 0x00e616cc
   undefined1 isForceStopEmit();  // 0x00e60f78
-  int * newObject();  // 0x00e60844
+  static Ogre::BaseObject* newObject();  // 0x00e60844
   void renderFace(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // 0x00e64b20
   void renderObject(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // 0x00e61f68
   void transformParticle(Ogre::Particle&, float, Ogre::ParticleEmitterFrameData const&);  // 0x00e616d0

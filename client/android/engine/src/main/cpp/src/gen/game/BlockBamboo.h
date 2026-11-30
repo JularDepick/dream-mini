@@ -14,7 +14,7 @@ public:
   BlockBamboo();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockBamboo();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7]
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
   virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80] aligned-to-base:ModelBlockMaterial

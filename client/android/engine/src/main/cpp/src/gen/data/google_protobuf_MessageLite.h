@@ -24,17 +24,17 @@ public:
   MessageLite();
   // ---- virtual functions, in vtable slot order ----
   virtual ~MessageLite();  // vt[0..1]
-  virtual undefined4 GetTypeName() = 0;  // vt[2] descendant own=__cxa_pure_virtual
-  virtual undefined4 New() = 0;  // vt[3] descendant own=__cxa_pure_virtual
+  virtual undefined4 GetTypeName() const = 0;  // vt[2] descendant own=__cxa_pure_virtual
+  virtual undefined4 New() const = 0;  // vt[3] descendant own=__cxa_pure_virtual
   virtual void Clear() = 0;  // vt[4] descendant own=__cxa_pure_virtual
-  virtual void IsInitialized() = 0;  // vt[5] descendant own=__cxa_pure_virtual
-  virtual void InitializationErrorString();  // vt[6]
+  virtual void IsInitialized() const = 0;  // vt[5] descendant own=__cxa_pure_virtual
+  virtual void InitializationErrorString() const;  // vt[6]
   virtual void CheckTypeAndMergeFrom(google::protobuf::MessageLite const&) = 0;  // vt[7] descendant own=__cxa_pure_virtual
   virtual bool MergePartialFromCodedStream(google::protobuf::io::CodedInputStream*) = 0;  // vt[8] descendant own=__cxa_pure_virtual
   virtual int ByteSize() const = 0;  // vt[9] descendant own=__cxa_pure_virtual
-  virtual void SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*) = 0;  // vt[10] descendant own=__cxa_pure_virtual
-  virtual int SerializeWithCachedSizesToArray(unsigned char*);  // vt[11]
-  virtual undefined4 GetCachedSize() = 0;  // vt[12] descendant own=__cxa_pure_virtual
+  virtual void SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*) const = 0;  // vt[10] descendant own=__cxa_pure_virtual
+  virtual int SerializeWithCachedSizesToArray(unsigned char*) const;  // vt[11]
+  virtual undefined4 GetCachedSize() const = 0;  // vt[12] descendant own=__cxa_pure_virtual
   // ---- non-virtual member functions ----
   undefined4 AppendPartialToString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x01664db0
   void AppendToString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x01664e04

@@ -14,7 +14,7 @@ public:
   FenceMaterial();
   // ---- virtual functions, in vtable slot order ----
   virtual ~FenceMaterial();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]
   virtual void createPickData(CollisionDetect*, World*, WCoord const&);  // vt[15]
   virtual uint canBlocksMovement(World*, WCoord const&);  // vt[28] aligned-to-base:ModelBlockMaterial

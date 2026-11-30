@@ -10,7 +10,7 @@ BlockGravel::~BlockGravel()
 {
 }
 
-int BlockGravel::getClassName()
+int BlockGravel::getClassName() const
 {
   return (int)0;
 }

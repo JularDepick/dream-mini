@@ -14,7 +14,7 @@ public:
   MossBlockMaterial();
   // ---- virtual functions, in vtable slot order ----
   virtual ~MossBlockMaterial();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual undefined4 getDestroyTexture(Block*, BlockTexDesc&);  // vt[13] aligned-to-base:FlatPieceMaterial
   virtual undefined4 getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int);  // vt[39]
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]

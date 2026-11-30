@@ -10,7 +10,7 @@ BlockDirt::~BlockDirt()
 {
 }
 
-int BlockDirt::getClassName()
+int BlockDirt::getClassName() const
 {
   return (int)0;
 }

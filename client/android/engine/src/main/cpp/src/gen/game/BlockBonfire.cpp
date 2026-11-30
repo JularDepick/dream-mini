@@ -14,7 +14,7 @@ void BlockBonfire::init(int)
 {
 }
 
-int BlockBonfire::getClassName()
+int BlockBonfire::getClassName() const
 {
   return (int)0;
 }

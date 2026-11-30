@@ -10,7 +10,7 @@ BlockHiveFull::~BlockHiveFull()
 {
 }
 
-int BlockHiveFull::getClassName()
+int BlockHiveFull::getClassName() const
 {
   return (int)0;
 }

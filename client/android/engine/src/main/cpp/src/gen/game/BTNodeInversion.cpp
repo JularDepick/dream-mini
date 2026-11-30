@@ -10,7 +10,7 @@ BTNodeInversion::~BTNodeInversion()
 {
 }
 
-int BTNodeInversion::GetType()
+int BTNodeInversion::GetType() const
 {
   return (int)0;
 }

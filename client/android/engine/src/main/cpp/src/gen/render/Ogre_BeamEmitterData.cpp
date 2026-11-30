@@ -40,12 +40,13 @@ void Ogre::BeamEmitterData::UpdatePos(Ogre::BEAM_DATA*)
 {
 }
 
-undefined4 Ogre::BeamEmitterData::newObject()
+// ---- newObject @ 00e8f35c
+Ogre::BaseObject* Ogre::BeamEmitterData::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::BeamEmitterData();
 }
 
-Ogre::RuntimeClass Ogre::BeamEmitterData::m_RTTI("BeamEmitterData", &Ogre::Resource::m_RTTI, 102, 0);
+Ogre::RuntimeClass Ogre::BeamEmitterData::m_RTTI("BeamEmitterData", &Ogre::Resource::m_RTTI, 102, &Ogre::BeamEmitterData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_BeamEmitterData_layout32) == 712, "sizeof mismatch for Ogre::BeamEmitterData");
 static_assert(offsetof(Ogre::Ogre_BeamEmitterData_layout32, f0003_u8) == 3, "offset mismatch");

@@ -10,7 +10,7 @@ BTNodeSimpleParallel::~BTNodeSimpleParallel()
 {
 }
 
-int BTNodeSimpleParallel::GetType()
+int BTNodeSimpleParallel::GetType() const
 {
   return (int)0;
 }

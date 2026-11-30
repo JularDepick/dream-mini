@@ -18,8 +18,6 @@ public:
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
   virtual void getMemStat(MemStat&);  // vt[20]
   virtual void visitSceneRenderer(Ogre::SceneRenderer*);  // vt[28]
-  virtual void setOverlay(int);  // vt[29] unresolved aligned-to-base:Ogre::RenderableObject
-  virtual void playMotion(char const*, bool, int, float);  // vt[30] unresolved aligned-to-base:Ogre::RenderableObject own=typeinfo for SectionMergeObject
   // ---- non-virtual member functions ----
   void exportToObj(_cg_ph_sFILE*, WCoord const&, int&, char const*);  // 0x00de9450
   void mergeSections(Section**, unsigned int);  // 0x00deab44

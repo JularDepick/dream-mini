@@ -10,7 +10,7 @@ cv::Algorithm::~Algorithm()
 {
 }
 
-void cv::Algorithm::write(cv::FileStorage&)
+void cv::Algorithm::write(cv::FileStorage&) const
 {
 }
 
@@ -18,7 +18,7 @@ void cv::Algorithm::read(cv::FileNode const&)
 {
 }
 
-undefined4 cv::Algorithm::info()
+undefined4 cv::Algorithm::info() const
 {
   return (undefined4)0;
 }

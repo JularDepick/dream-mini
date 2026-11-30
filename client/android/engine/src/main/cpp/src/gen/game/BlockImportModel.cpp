@@ -10,7 +10,7 @@ BlockImportModel::~BlockImportModel()
 {
 }
 
-int BlockImportModel::getClassName()
+int BlockImportModel::getClassName() const
 {
   return (int)0;
 }

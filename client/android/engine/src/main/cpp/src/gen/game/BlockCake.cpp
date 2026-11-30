@@ -10,7 +10,7 @@ BlockCake::~BlockCake()
 {
 }
 
-int BlockCake::getClassName()
+int BlockCake::getClassName() const
 {
   return (int)0;
 }

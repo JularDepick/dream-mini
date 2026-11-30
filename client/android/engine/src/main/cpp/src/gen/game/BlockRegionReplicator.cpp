@@ -14,7 +14,7 @@ void BlockRegionReplicator::init(int)
 {
 }
 
-int BlockRegionReplicator::getClassName()
+int BlockRegionReplicator::getClassName() const
 {
   return (int)0;
 }

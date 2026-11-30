@@ -14,7 +14,7 @@ public:
   BlockDirt();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockDirt();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void onBlockPlacedBy(World*, WCoord const&, ClientPlayer*);  // vt[40]
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
   // ---- non-virtual member functions ----

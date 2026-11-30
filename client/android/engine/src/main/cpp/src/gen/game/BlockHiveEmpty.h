@@ -14,7 +14,7 @@ public:
   BlockHiveEmpty();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockHiveEmpty();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void blockTick(World*, WCoord const&);  // vt[33]
   virtual undefined4 getTickInterval();  // vt[35]
   virtual void onBlockAdded(World*, WCoord const&);  // vt[37]

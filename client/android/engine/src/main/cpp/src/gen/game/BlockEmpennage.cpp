@@ -10,7 +10,7 @@ BlockEmpennage::~BlockEmpennage()
 {
 }
 
-int BlockEmpennage::getClassName()
+int BlockEmpennage::getClassName() const
 {
   return (int)0;
 }

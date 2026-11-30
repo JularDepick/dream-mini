@@ -35,14 +35,6 @@ undefined4 ImageMesh::getModelType()
   return (undefined4)0;
 }
 
-void ImageMesh::_vt41()
-{
-}
-
-void ImageMesh::_vt42()
-{
-}
-
 void ImageMesh_subvt1::printMemStat(_cg_ph_sFILE*)
 {
 }

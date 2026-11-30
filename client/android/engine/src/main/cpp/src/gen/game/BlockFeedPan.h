@@ -14,7 +14,7 @@ public:
   BlockFeedPan();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockFeedPan();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]
   virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   virtual void getProtoBlockGeomID(int*, int*);  // vt[81]

@@ -47,8 +47,10 @@ void Ogre::BoneTrack::insertKeyFrame(Ogre::Vector3, Ogre::Quaternion, Ogre::Vect
 {
 }
 
-void Ogre::BoneTrack::newObject()
+// ---- newObject @ 00eb6bf4
+Ogre::BaseObject* Ogre::BoneTrack::newObject()
 {
+  return new Ogre::BoneTrack();
 }
 
 void Ogre::BoneTrack::optimize()
@@ -67,7 +69,7 @@ void Ogre::BoneTrack::setKeyFrames(int, unsigned int, unsigned int const*, Ogre:
 {
 }
 
-Ogre::RuntimeClass Ogre::BoneTrack::m_RTTI("BoneTrack", &Ogre::Resource::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::BoneTrack::m_RTTI("BoneTrack", &Ogre::Resource::m_RTTI, 100, &Ogre::BoneTrack::newObject);
 
 static_assert(sizeof(Ogre::Ogre_BoneTrack_layout32) == 164, "sizeof mismatch for Ogre::BoneTrack");
 static_assert(offsetof(Ogre::Ogre_BoneTrack_layout32, f0008_u32) == 8, "offset mismatch");

@@ -10,7 +10,7 @@ SnowCubeMaterial::~SnowCubeMaterial()
 {
 }
 
-int SnowCubeMaterial::getClassName()
+int SnowCubeMaterial::getClassName() const
 {
   return (int)0;
 }

@@ -15,7 +15,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockWheel();  // vt[0..1]
   virtual void init(int);  // vt[2]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual undefined4 getRenderType();  // vt[24]
   virtual undefined4 hasContainer();  // vt[30]
   virtual void onBlockAdded(World*, WCoord const&);  // vt[37]

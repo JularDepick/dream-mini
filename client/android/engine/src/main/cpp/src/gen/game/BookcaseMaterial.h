@@ -14,7 +14,7 @@ public:
   BookcaseMaterial();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BookcaseMaterial();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7]
   virtual void createBlockMesh(BaseSection*, WCoord const&, SectionMesh*);  // vt[9]
   virtual undefined4 createBlockProtoMesh(int);  // vt[12] aligned-to-base:ModelBlockMaterial

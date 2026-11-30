@@ -15,7 +15,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockSimpleGoundTile();  // vt[0..1]
   virtual void init(int);  // vt[2]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual undefined4 getRenderType();  // vt[24]
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c43a8

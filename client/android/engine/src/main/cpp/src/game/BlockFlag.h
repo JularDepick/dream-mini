@@ -22,7 +22,7 @@ public:
   ~BlockFlag() override;
 
   /* ---- 覆写基类虚槽 (槽号 = 原库 vtable 下标) ---- */
-  int getClassName() override;                                                     // vt[5]
+  int getClassName() const override;                                                     // vt[5]
   int getGeomName() override;                                                      // vt[7]
   void onBlockAdded(World *w1, WCoord const &p2) override;                          // vt[37]
   void onBlockPlacedBy(World *w1, WCoord const &p2, ClientPlayer *p3) override;      // vt[40]

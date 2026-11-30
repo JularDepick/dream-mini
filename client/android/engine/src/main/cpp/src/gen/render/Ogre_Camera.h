@@ -32,7 +32,7 @@ public:
   void getViewSizeOnNearPlane(float&, float&);  // 0x00ebb94c
   void mirror(Ogre::Camera*, Ogre::WorldPlane const&);  // 0x00ebb530
   void moveCamera(Ogre::Vector3 const&);  // 0x00ebb654
-  undefined4 newObject();  // 0x00ebb120
+  static Ogre::BaseObject* newObject();  // 0x00ebb120
   void pointViewToWorld(Ogre::WorldPos&, Ogre::Vector3 const&);  // 0x00ebb838
   void pointViewportToWorld(Ogre::WorldPos&, float, float);  // 0x00ebb9bc
   void pointWindowToWorld(Ogre::WorldPos&, float, float);  // 0x00ebbf98

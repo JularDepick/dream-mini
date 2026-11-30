@@ -24,9 +24,10 @@ void Ogre::MotionAnimElementData::_serialize(Ogre::Archive&, int)
 }
 
 
-int * Ogre::MotionAnimElementData::newObject()
+// ---- newObject @ 00ec9640
+Ogre::BaseObject* Ogre::MotionAnimElementData::newObject()
 {
-  return 0;
+  return new Ogre::MotionAnimElementData();
 }
 
-Ogre::RuntimeClass Ogre::MotionAnimElementData::m_RTTI("MotionAnimElementData", &Ogre::MotionElementData::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::MotionAnimElementData::m_RTTI("MotionAnimElementData", &Ogre::MotionElementData::m_RTTI, 100, &Ogre::MotionAnimElementData::newObject);

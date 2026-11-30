@@ -14,7 +14,7 @@ void BlockModelEditor::init(int)
 {
 }
 
-int BlockModelEditor::getClassName()
+int BlockModelEditor::getClassName() const
 {
   return (int)0;
 }

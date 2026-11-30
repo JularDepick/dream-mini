@@ -14,7 +14,7 @@ void FlowerGrowMaterial::init(int)
 {
 }
 
-int FlowerGrowMaterial::getClassName()
+int FlowerGrowMaterial::getClassName() const
 {
   return (int)0;
 }

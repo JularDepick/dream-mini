@@ -10,7 +10,7 @@ BTNodeBranch::~BTNodeBranch()
 {
 }
 
-int BTNodeBranch::GetType()
+int BTNodeBranch::GetType() const
 {
   return (int)0;
 }

@@ -14,7 +14,7 @@ void EnergyLightMaterial::init(int)
 {
 }
 
-int EnergyLightMaterial::getClassName()
+int EnergyLightMaterial::getClassName() const
 {
   return (int)0;
 }

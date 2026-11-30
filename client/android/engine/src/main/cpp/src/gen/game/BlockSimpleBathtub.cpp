@@ -10,7 +10,7 @@ BlockSimpleBathtub::~BlockSimpleBathtub()
 {
 }
 
-int BlockSimpleBathtub::getClassName()
+int BlockSimpleBathtub::getClassName() const
 {
   return (int)0;
 }

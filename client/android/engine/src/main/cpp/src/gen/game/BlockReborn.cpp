@@ -10,7 +10,7 @@ BlockReborn::~BlockReborn()
 {
 }
 
-int BlockReborn::getClassName()
+int BlockReborn::getClassName() const
 {
   return (int)0;
 }

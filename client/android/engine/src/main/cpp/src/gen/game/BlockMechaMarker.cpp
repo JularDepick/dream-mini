@@ -10,7 +10,7 @@ BlockMechaMarker::~BlockMechaMarker()
 {
 }
 
-int BlockMechaMarker::getClassName()
+int BlockMechaMarker::getClassName() const
 {
   return (int)0;
 }

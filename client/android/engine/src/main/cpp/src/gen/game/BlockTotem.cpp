@@ -14,7 +14,7 @@ void BlockTotem::init(int)
 {
 }
 
-int BlockTotem::getClassName()
+int BlockTotem::getClassName() const
 {
   return (int)0;
 }

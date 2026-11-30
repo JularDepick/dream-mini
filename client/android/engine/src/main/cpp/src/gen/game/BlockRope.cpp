@@ -14,7 +14,7 @@ void BlockRope::init(int)
 {
 }
 
-int BlockRope::getClassName()
+int BlockRope::getClassName() const
 {
   return (int)0;
 }

@@ -14,7 +14,7 @@ void BlockRailKnot::init(int)
 {
 }
 
-int BlockRailKnot::getClassName()
+int BlockRailKnot::getClassName() const
 {
   return (int)0;
 }

@@ -10,7 +10,7 @@ BlockBreakable::~BlockBreakable()
 {
 }
 
-int BlockBreakable::getClassName()
+int BlockBreakable::getClassName() const
 {
   return (int)0;
 }

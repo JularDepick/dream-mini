@@ -10,7 +10,7 @@ BlockHorseEgg::~BlockHorseEgg()
 {
 }
 
-int BlockHorseEgg::getClassName()
+int BlockHorseEgg::getClassName() const
 {
   return (int)0;
 }

@@ -22,15 +22,15 @@ public:
   _OutputArray(_cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat_const);
   // ---- virtual functions, in vtable slot order ----
   // vt[0][1][2][3][4][5][6][7][8][9][10][11] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
-  virtual uint fixedSize();  // vt[12]
-  virtual uint fixedType();  // vt[13]
-  virtual bool needed();  // vt[14]
-  virtual int getMatRef(int);  // vt[15]
+  virtual uint fixedSize() const;  // vt[12]
+  virtual uint fixedType() const;  // vt[13]
+  virtual bool needed() const;  // vt[14]
+  virtual int getMatRef(int) const;  // vt[15]
   virtual void create(_cg_tmpl_cv_Size_int, int, int, bool, int);  // vt[16]
-  virtual void create(int, int, int, int, bool, int);  // vt[17]
-  virtual void create(int, int const*, int, int, bool, int);  // vt[18]
-  virtual void release();  // vt[19]
-  virtual void clear();  // vt[20]
+  virtual void create(int, int, int, int, bool, int) const;  // vt[17]
+  virtual void create(int, int const*, int, int, bool, int) const;  // vt[18]
+  virtual void release() const;  // vt[19]
+  virtual void clear() const;  // vt[20]
   // ---- non-virtual member functions ----
   int getGpuMatRef();  // 0x016b0e14
   int getOGlBufferRef();  // 0x016b0f70

@@ -14,7 +14,7 @@ public:
   BlockRadioProducer();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockRadioProducer();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void notifyOutputBlocks(World*, WCoord const&);  // vt[92]
   virtual int calInputPower(World*, WCoord const&);  // vt[97]
   virtual undefined4 isProducer();  // vt[98]

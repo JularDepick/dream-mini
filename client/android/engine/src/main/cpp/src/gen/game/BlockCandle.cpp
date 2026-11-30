@@ -14,7 +14,7 @@ void BlockCandle::init(int)
 {
 }
 
-int BlockCandle::getClassName()
+int BlockCandle::getClassName() const
 {
   return (int)0;
 }

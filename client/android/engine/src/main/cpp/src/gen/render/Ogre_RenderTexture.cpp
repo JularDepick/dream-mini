@@ -73,12 +73,13 @@ undefined4 Ogre::RenderTexture::getRenderTarget()
   return (undefined4)0;
 }
 
-undefined4 Ogre::RenderTexture::newObject()
+// ---- newObject @ 00ef1558
+Ogre::BaseObject* Ogre::RenderTexture::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::RenderTexture();
 }
 
-Ogre::RuntimeClass Ogre::RenderTexture::m_RTTI("RenderTexture", &Ogre::Texture::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::RenderTexture::m_RTTI("RenderTexture", &Ogre::Texture::m_RTTI, 100, &Ogre::RenderTexture::newObject);
 
 static_assert(sizeof(Ogre::Ogre_RenderTexture_layout32) == 60, "sizeof mismatch for Ogre::RenderTexture");
 static_assert(offsetof(Ogre::Ogre_RenderTexture_layout32, f0014_u32) == 20, "offset mismatch");

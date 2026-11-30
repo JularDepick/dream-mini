@@ -31,7 +31,7 @@ public:
   virtual undefined4 pickGround(int, int, int*, Ogre::Vector3*, float*);  // vt[21]
   virtual void updateFocusArea(Ogre::WorldPos, float);  // vt[22]
   // ---- non-virtual member functions ----
-  undefined4 newObject();  // 0x00ecf820
+  static Ogre::BaseObject* newObject();  // 0x00ecf820
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----

@@ -10,7 +10,7 @@ BlockElectricResist::~BlockElectricResist()
 {
 }
 
-int BlockElectricResist::getClassName()
+int BlockElectricResist::getClassName() const
 {
   return (int)0;
 }

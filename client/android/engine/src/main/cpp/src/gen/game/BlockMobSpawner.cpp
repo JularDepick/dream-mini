@@ -14,7 +14,7 @@ void BlockMobSpawner::init(int)
 {
 }
 
-int BlockMobSpawner::getClassName()
+int BlockMobSpawner::getClassName() const
 {
   return (int)0;
 }

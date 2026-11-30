@@ -10,7 +10,7 @@ AltarMaterial::~AltarMaterial()
 {
 }
 
-int AltarMaterial::getClassName()
+int AltarMaterial::getClassName() const
 {
   return (int)0;
 }

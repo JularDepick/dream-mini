@@ -15,7 +15,7 @@ public:
   Plugin();
   // ---- virtual functions, in vtable slot order ----
   virtual ~Plugin();  // vt[0..1]
-  virtual int getName() = 0;  // vt[2] descendant own=__cxa_pure_virtual
+  virtual int getName() const = 0;  // vt[2] descendant own=__cxa_pure_virtual
   virtual void install() = 0;  // vt[3] descendant own=__cxa_pure_virtual
   virtual void initialise() = 0;  // vt[4] descendant own=__cxa_pure_virtual
   virtual void shutdown() = 0;  // vt[5] descendant own=__cxa_pure_virtual

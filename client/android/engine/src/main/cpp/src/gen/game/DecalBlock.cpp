@@ -22,19 +22,7 @@ void DecalBlock::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 {
 }
 
-void DecalBlock::playMotion(char const*, bool, int, float)
-{
-}
-
-void DecalBlock::_vt32()
-{
-}
-
-void DecalBlock::_vt33()
-{
-}
-
-undefined4 DecalBlock::getSubMesh(RenderBlockMaterial*, bool)
+int DecalBlock::getSubMesh(RenderBlockMaterial*, bool)
 {
   return (undefined4)0;
 }

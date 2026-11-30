@@ -10,7 +10,7 @@ BlockBanana::~BlockBanana()
 {
 }
 
-int BlockBanana::getClassName()
+int BlockBanana::getClassName() const
 {
   return (int)0;
 }

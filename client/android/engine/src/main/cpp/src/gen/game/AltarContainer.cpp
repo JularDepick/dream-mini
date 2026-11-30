@@ -61,7 +61,7 @@ void AltarContainer::updateTick()
 {
 }
 
-int AltarContainer::getContainerName()
+int AltarContainer::getContainerName() const
 {
   return (int)0;
 }

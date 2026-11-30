@@ -14,7 +14,7 @@ void OxygenJarMaterial::init(int)
 {
 }
 
-int OxygenJarMaterial::getClassName()
+int OxygenJarMaterial::getClassName() const
 {
   return (int)0;
 }

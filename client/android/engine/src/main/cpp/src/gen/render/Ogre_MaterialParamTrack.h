@@ -20,7 +20,7 @@ public:
   virtual void _serialize(Ogre::Archive&, int);  // vt[4]
   virtual ~MaterialParamTrack();  // vt[5..6]
   // ---- non-virtual member functions ----
-  undefined4 newObject();  // 0x00eb9790
+  static Ogre::BaseObject* newObject();  // 0x00eb9790
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----

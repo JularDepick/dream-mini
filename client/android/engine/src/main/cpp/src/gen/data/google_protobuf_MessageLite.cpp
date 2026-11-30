@@ -10,11 +10,11 @@ google::protobuf::MessageLite::~MessageLite()
 {
 }
 
-void google::protobuf::MessageLite::InitializationErrorString()
+void google::protobuf::MessageLite::InitializationErrorString() const
 {
 }
 
-int google::protobuf::MessageLite::SerializeWithCachedSizesToArray(unsigned char*)
+int google::protobuf::MessageLite::SerializeWithCachedSizesToArray(unsigned char*) const
 {
   return (int)0;
 }

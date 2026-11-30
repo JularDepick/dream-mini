@@ -10,7 +10,7 @@ BTNTaskBreakDoor::~BTNTaskBreakDoor()
 {
 }
 
-int BTNTaskBreakDoor::GetType()
+int BTNTaskBreakDoor::GetType() const
 {
   return (int)0;
 }

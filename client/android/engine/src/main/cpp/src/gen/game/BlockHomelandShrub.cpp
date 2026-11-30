@@ -14,7 +14,7 @@ void BlockHomelandShrub::init(int)
 {
 }
 
-int BlockHomelandShrub::getClassName()
+int BlockHomelandShrub::getClassName() const
 {
   return (int)0;
 }

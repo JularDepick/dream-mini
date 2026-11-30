@@ -10,7 +10,7 @@ BlockOneQuarter::~BlockOneQuarter()
 {
 }
 
-int BlockOneQuarter::getClassName()
+int BlockOneQuarter::getClassName() const
 {
   return (int)0;
 }

@@ -17,14 +17,14 @@ public:
   // ---- virtual functions, in vtable slot order ----
   // vt[4][5][6][7][8][9][10][11][12][13][15][17][19][23][24][25][26] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~MatOp_AddEx();  // vt[0..1]
-  virtual undefined4 elementWise(cv::MatExpr const&);  // vt[2]
-  virtual void assign(cv::MatExpr const&, cv::Mat&, int);  // vt[3]
+  virtual undefined4 elementWise(cv::MatExpr const&) const;  // vt[2]
+  virtual void assign(cv::MatExpr const&, cv::Mat&, int) const;  // vt[3]
   virtual void add(cv::MatExpr const&, _cg_tmpl_cv_Scalar_double_const, cv::MatExpr&);  // vt[14]
   virtual void subtract(_cg_tmpl_cv_Scalar_double_const, cv::MatExpr const&, cv::MatExpr&);  // vt[16]
-  virtual void multiply(cv::MatExpr const&, double, cv::MatExpr&);  // vt[18]
-  virtual void divide(double, cv::MatExpr const&, cv::MatExpr&);  // vt[20]
-  virtual void abs(cv::MatExpr const&, cv::MatExpr&);  // vt[21]
-  virtual void transpose(cv::MatExpr const&, cv::MatExpr&);  // vt[22]
+  virtual void multiply(cv::MatExpr const&, double, cv::MatExpr&) const;  // vt[18]
+  virtual void divide(double, cv::MatExpr const&, cv::MatExpr&) const;  // vt[20]
+  virtual void abs(cv::MatExpr const&, cv::MatExpr&) const;  // vt[21]
+  virtual void transpose(cv::MatExpr const&, cv::MatExpr&) const;  // vt[22]
   // ---- non-virtual member functions ----
   void makeExpr(cv::MatExpr&, cv::Mat const&, cv::Mat const&, double, double, _cg_tmpl_cv_Scalar_double_const);  // 0x01699540
   // ---- no field evidence: placeholder storage ----

@@ -14,7 +14,7 @@ public:
   BlockOneQuarter();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockOneQuarter();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void createBlockMeshWithContainer(BaseSection*, WCoord const&, SectionMesh*, WorldContainer*);  // vt[11]
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]
   virtual undefined4 canPlacedAgain(World*, int, Ogre::Vector3 const&, WCoord const&, bool, int);  // vt[21] aligned-to-base:ModelBlockMaterial

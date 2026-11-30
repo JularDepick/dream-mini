@@ -53,28 +53,17 @@ void Ogre::DummyNode::update(unsigned int)
 
 
 
-void Ogre::DummyNode::setOverlay(int)
-{
-}
-
-void Ogre::DummyNode::playMotion(char const*, bool, int, float)
-{
-}
-
-void Ogre::DummyNode::printMemStat_vt31(_cg_ph_sFILE*)
-{
-}
-
 void Ogre::DummyNode::DrawBox(Ogre::Matrix4, float, Ogre::ColorQuad)
 {
 }
 
-undefined4 Ogre::DummyNode::newObject()
+// ---- newObject @ 0103cba8
+Ogre::BaseObject* Ogre::DummyNode::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::DummyNode((Ogre::DummyNodeData*)0);
 }
 
-Ogre::RuntimeClass Ogre::DummyNode::m_RTTI("DummyNode", &Ogre::RenderLines::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::DummyNode::m_RTTI("DummyNode", &Ogre::RenderLines::m_RTTI, 100, &Ogre::DummyNode::newObject);
 
 static_assert(sizeof(Ogre::Ogre_DummyNode_layout32) == 352, "sizeof mismatch for Ogre::DummyNode");
 static_assert(offsetof(Ogre::Ogre_DummyNode_layout32, f00c0_u32) == 192, "offset mismatch");

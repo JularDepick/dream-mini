@@ -15,7 +15,7 @@ google::protobuf::FileOptions::~FileOptions()
 }
 
 
-undefined4 google::protobuf::FileOptions::New()
+undefined4 google::protobuf::FileOptions::New() const
 {
   return (undefined4)0;
 }
@@ -24,7 +24,7 @@ void google::protobuf::FileOptions::Clear()
 {
 }
 
-void google::protobuf::FileOptions::IsInitialized()
+void google::protobuf::FileOptions::IsInitialized() const
 {
 }
 
@@ -42,16 +42,16 @@ int google::protobuf::FileOptions::ByteSize() const
   return 0;
 }
 
-void google::protobuf::FileOptions::SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*)
+void google::protobuf::FileOptions::SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*) const
 {
 }
 
-int google::protobuf::FileOptions::SerializeWithCachedSizesToArray(unsigned char*)
+int google::protobuf::FileOptions::SerializeWithCachedSizesToArray(unsigned char*) const
 {
   return (int)0;
 }
 
-undefined4 google::protobuf::FileOptions::GetCachedSize()
+undefined4 google::protobuf::FileOptions::GetCachedSize() const
 {
   return (undefined4)0;
 }
@@ -66,7 +66,7 @@ void google::protobuf::FileOptions::MergeFrom(google::protobuf::Message const&)
 
 
 
-void google::protobuf::FileOptions::SetCachedSize(int)
+void google::protobuf::FileOptions::SetCachedSize(int) const
 {
 }
 

@@ -14,7 +14,7 @@ public:
   BlockGiantTotem();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockGiantTotem();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual undefined4 hasContainer();  // vt[30]
   virtual undefined4 createContainer(World*, WCoord const&);  // vt[31] aligned-to-base:ModelBlockMaterial
   virtual void onBlockAdded(World*, WCoord const&);  // vt[37]

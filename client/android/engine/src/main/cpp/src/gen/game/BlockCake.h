@@ -14,7 +14,7 @@ public:
   BlockCake();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockCake();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual undefined4 onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // vt[42] aligned-to-base:ModelBlockMaterial
   virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80] aligned-to-base:ModelBlockMaterial
   virtual void getProtoBlockGeomID(int*, int*);  // vt[81]

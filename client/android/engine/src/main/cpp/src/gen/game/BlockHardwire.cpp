@@ -14,7 +14,7 @@ void BlockHardwire::init(int)
 {
 }
 
-int BlockHardwire::getClassName()
+int BlockHardwire::getClassName() const
 {
   return (int)0;
 }

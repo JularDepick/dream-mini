@@ -24,11 +24,13 @@ void Ogre::LightData::_serialize(Ogre::Archive&, int)
 }
 
 
-void Ogre::LightData::newObject()
+// ---- newObject @ 0103d408
+Ogre::BaseObject* Ogre::LightData::newObject()
 {
+  return new Ogre::LightData();
 }
 
-Ogre::RuntimeClass Ogre::LightData::m_RTTI("LightData", &Ogre::Resource::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::LightData::m_RTTI("LightData", &Ogre::Resource::m_RTTI, 100, &Ogre::LightData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_LightData_layout32) == 44, "sizeof mismatch for Ogre::LightData");
 static_assert(offsetof(Ogre::Ogre_LightData_layout32, f0008_u32) == 8, "offset mismatch");

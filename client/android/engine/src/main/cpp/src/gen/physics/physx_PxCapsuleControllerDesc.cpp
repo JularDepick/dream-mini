@@ -10,7 +10,7 @@ physx::PxCapsuleControllerDesc::~PxCapsuleControllerDesc()
 {
 }
 
-bool physx::PxCapsuleControllerDesc::isValid()
+bool physx::PxCapsuleControllerDesc::isValid() const
 {
   return (bool)0;
 }

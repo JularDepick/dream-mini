@@ -14,7 +14,7 @@ public:
   ChestPasswordMaterial();
   // ---- virtual functions, in vtable slot order ----
   virtual ~ChestPasswordMaterial();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7]
   virtual undefined4 createContainer(World*, WCoord const&);  // vt[31] aligned-to-base:BlockLockedChest
   virtual undefined4 onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // vt[42] aligned-to-base:BlockLockedChest

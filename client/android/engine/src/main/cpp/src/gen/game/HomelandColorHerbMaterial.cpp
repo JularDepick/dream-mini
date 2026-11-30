@@ -14,7 +14,7 @@ void HomelandColorHerbMaterial::init(int)
 {
 }
 
-int HomelandColorHerbMaterial::getClassName()
+int HomelandColorHerbMaterial::getClassName() const
 {
   return (int)0;
 }

@@ -10,7 +10,7 @@ ReedMaterial::~ReedMaterial()
 {
 }
 
-int ReedMaterial::getClassName()
+int ReedMaterial::getClassName() const
 {
   return (int)0;
 }

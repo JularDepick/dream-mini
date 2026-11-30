@@ -10,7 +10,7 @@ BlockLockedChest::~BlockLockedChest()
 {
 }
 
-int BlockLockedChest::getClassName()
+int BlockLockedChest::getClassName() const
 {
   return (int)0;
 }

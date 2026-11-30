@@ -14,7 +14,7 @@ void BlockSpringBase::init(int)
 {
 }
 
-int BlockSpringBase::getClassName()
+int BlockSpringBase::getClassName() const
 {
   return (int)0;
 }

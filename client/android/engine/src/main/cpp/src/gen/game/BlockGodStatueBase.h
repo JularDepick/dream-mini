@@ -14,7 +14,7 @@ public:
   BlockGodStatueBase();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockGodStatueBase();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7]
   virtual undefined4 isOpaqueCube();  // vt[23]
   virtual undefined4 getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int);  // vt[39] aligned-to-base:ModelBlockMaterial

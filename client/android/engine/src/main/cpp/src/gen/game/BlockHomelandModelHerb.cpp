@@ -11,7 +11,7 @@ BlockHomelandModelHerb::~BlockHomelandModelHerb()
 {
 }
 
-int BlockHomelandModelHerb::getClassName()
+int BlockHomelandModelHerb::getClassName() const
 {
   return (int)0;
 }

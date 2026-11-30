@@ -70,38 +70,6 @@ void Ogre::Model::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 
 
 
-void Ogre::Model::setOverlay(int)
-{
-}
-
-void Ogre::Model::playMotion(char const*, bool, int, float)
-{
-}
-
-void Ogre::Model::_vt32()
-{
-}
-
-void Ogre::Model::printMemStat_vt33(_cg_ph_sFILE*)
-{
-}
-
-void Ogre::Model::_vt34()
-{
-}
-
-void Ogre::Model::_vt35()
-{
-}
-
-void Ogre::Model::_vt36()
-{
-}
-
-void Ogre::Model::_vt37()
-{
-}
-
 void Ogre::Model::ResourceLoaded(Ogre::Resource*, void*)
 {
 }
@@ -313,9 +281,10 @@ int Ogre::Model::load(char const*)
   return (int)0;
 }
 
-undefined4 Ogre::Model::newObject()
+// ---- newObject @ 00ed4398
+Ogre::BaseObject* Ogre::Model::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::Model();
 }
 
 int Ogre::Model::playAnim(int, float, float, int)
@@ -456,7 +425,7 @@ void Ogre::Model::stopAnim(int)
 {
 }
 
-Ogre::RuntimeClass Ogre::Model::m_RTTI("Model", &Ogre::RenderableObject::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::Model::m_RTTI("Model", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::Model::newObject);
 
 static_assert(sizeof(Ogre::Ogre_Model_layout32) == 580, "sizeof mismatch for Ogre::Model");
 static_assert(offsetof(Ogre::Ogre_Model_layout32, f0004_u32) == 4, "offset mismatch");

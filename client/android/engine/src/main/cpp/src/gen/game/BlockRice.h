@@ -14,7 +14,7 @@ public:
   BlockRice();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockRice();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7]
   virtual void onBlockRemoved(World*, WCoord const&, int, int);  // vt[38]
   virtual uint canPutOntoPos(WorldProxy*, WCoord const&);  // vt[49] aligned-to-base:WheatMaterial

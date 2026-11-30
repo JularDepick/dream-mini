@@ -14,7 +14,7 @@ public:
   BlockElectricInterpreter();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BlockElectricInterpreter();  // vt[0..1]
-  virtual int getClassName();  // vt[5]
+  virtual int getClassName() const;  // vt[5]
   virtual void createBlockMesh(BaseSection*, WCoord const&, SectionMesh*);  // vt[9]
   virtual undefined4 createContainer(World*, WCoord const&);  // vt[31] aligned-to-base:BlockRadioProducer
   virtual void blockTick(World*, WCoord const&);  // vt[33]

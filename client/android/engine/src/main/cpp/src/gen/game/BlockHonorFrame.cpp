@@ -82,7 +82,7 @@ BlockHonorFrame::~BlockHonorFrame()
 }
 
 // ---- getClassName @ 00dc06c0
-int BlockHonorFrame::getClassName()
+int BlockHonorFrame::getClassName() const
 {
   return (int)(iRam00dc06c8 + 0xdc06c6);
 }

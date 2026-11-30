@@ -42,7 +42,7 @@ void google::protobuf::Message::Clear()
 // ---- IsInitialized @ 0x01663d5e (2 字节)
 // 原库体: 尾调 internal::ReflectionOps::IsInitialized(*this).
 // 原库回传 bool; 本骨架声明仍是 void (bool 返回未还原, 见 REPORT 第 3 处结构问题).
-void google::protobuf::Message::IsInitialized()
+void google::protobuf::Message::IsInitialized() const
 {
   google::protobuf::internal::ReflectionOps::IsInitialized(*this);
 }
@@ -63,7 +63,7 @@ bool google::protobuf::Message::MergePartialFromCodedStream(google::protobuf::io
 
 // ---- SerializeWithCachedSizes @ 0x01663d7c (12 字节)
 // 原库体: size = this->GetCachedSize(); WireFormat::SerializeWithCachedSizes(*this, size, output).
-void google::protobuf::Message::SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream *output)
+void google::protobuf::Message::SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream *output) const
 {
   const int size = GetCachedSize();
   google::protobuf::internal::WireFormat::SerializeWithCachedSizes(*this, size, output);
@@ -91,7 +91,7 @@ void google::protobuf::Message::CheckTypeAndMergeFrom(google::protobuf::MessageL
 // ---- SpaceUsed @ 0x01663cb8 (14 字节)
 // 原库体: reflection = this->GetReflection(); 再调 reflection 的 vt[4] (SpaceUsed(*this)).
 // 原库回传 int; 本骨架声明仍是 void (窄返回未还原).
-void google::protobuf::Message::SpaceUsed()
+void google::protobuf::Message::SpaceUsed() const
 {
   GetReflection()->SpaceUsed(*this);
 }
@@ -114,7 +114,7 @@ void google::protobuf::Message::CopyFrom(google::protobuf::Message const &from)
 // ---- GetTypeName @ 0x01663f74 (24 字节)
 // 原库体: std::string 按值回传 (sret), 内容 = descriptor->full_name().
 // 本骨架回传 undefined4, 与 std::string 按值返回不兼容, 属未还原项.
-undefined4 google::protobuf::Message::GetTypeName()
+undefined4 google::protobuf::Message::GetTypeName() const
 {
   return (undefined4)0;
 }
@@ -123,7 +123,7 @@ undefined4 google::protobuf::Message::GetTypeName()
 // 原库体: LOG(FATAL) 报 "Message::SetCachedSize() was not overridden by the derived type.
 //         This method is for internal use only ..." 后不返回.
 // 日志文本在字面量池 iRam01663fd8+..., 尚未解出; 空体保留占位.
-void google::protobuf::Message::SetCachedSize(int)
+void google::protobuf::Message::SetCachedSize(int) const
 {
 }
 
@@ -144,7 +144,7 @@ void google::protobuf::Message::FindInitializationErrors(_cg_tmpl_std_vector_std
 // ---- InitializationErrorString @ 0x01664010 (52 字节)
 // 原库体: FindInitializationErrors 收集后以 ", " 连接; 回传 std::string 按值.
 // 卡在 std::string 未落地, 属未还原项.
-void google::protobuf::Message::InitializationErrorString()
+void google::protobuf::Message::InitializationErrorString() const
 {
 }
 

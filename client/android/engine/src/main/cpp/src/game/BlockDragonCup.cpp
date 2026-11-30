@@ -25,7 +25,7 @@ BlockDragonCup::~BlockDragonCup()
 }
 
 // ---- getClassName @ 00da2abc  (_ZN14BlockDragonCup12getClassNameEv)
-int BlockDragonCup::getClassName() { return (int)(uintptr_t) "BlockDragonCup"; }
+int BlockDragonCup::getClassName() const { return (int)(uintptr_t) "BlockDragonCup"; }
 
 // ---- getGeomName @ 00da2ac8  (_ZN14BlockDragonCup11getGeomNameEv)
 int BlockDragonCup::getGeomName() { return (int)(uintptr_t) "dragoncup"; }

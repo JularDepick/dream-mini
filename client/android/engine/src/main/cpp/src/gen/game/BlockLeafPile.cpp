@@ -10,7 +10,7 @@ BlockLeafPile::~BlockLeafPile()
 {
 }
 
-int BlockLeafPile::getClassName()
+int BlockLeafPile::getClassName() const
 {
   return (int)0;
 }

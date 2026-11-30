@@ -10,7 +10,7 @@ BlockWire::~BlockWire()
 {
 }
 
-int BlockWire::getClassName()
+int BlockWire::getClassName() const
 {
   return (int)0;
 }

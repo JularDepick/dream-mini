@@ -25,7 +25,7 @@ public:
   void delSameKeyFrame();  // 0x00eb84d4
   void getValue(int, unsigned int, Ogre::Vector3&, Ogre::Quaternion&, Ogre::Vector3&, bool);  // 0x00eb75f0
   void insertKeyFrame(Ogre::Vector3, Ogre::Quaternion, Ogre::Vector3, unsigned int);  // 0x00eb8704
-  void newObject();  // 0x00eb6bf4
+  static Ogre::BaseObject* newObject();  // 0x00eb6bf4
   void optimize();  // 0x00eb71b4
   void setBoneInfo(Ogre::FixedString, int);  // 0x00eb6e40
   void setKeyFrame(Ogre::Vector3, Ogre::Quaternion, Ogre::Vector3, unsigned int);  // 0x00eb6e50

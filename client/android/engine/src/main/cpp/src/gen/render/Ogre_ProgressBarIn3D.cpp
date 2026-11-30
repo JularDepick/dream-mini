@@ -52,18 +52,6 @@ void Ogre::ProgressBarIn3D::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData con
 
 
 
-void Ogre::ProgressBarIn3D::setOverlay(int)
-{
-}
-
-void Ogre::ProgressBarIn3D::playMotion(char const*, bool, int, float)
-{
-}
-
-void Ogre::ProgressBarIn3D::printMemStat_vt32(_cg_ph_sFILE*)
-{
-}
-
 int Ogre::ProgressBarIn3D::getFontSizeByHeight()
 {
   return (int)0;
@@ -74,9 +62,10 @@ undefined4 Ogre::ProgressBarIn3D::getHeight()
   return (undefined4)0;
 }
 
-undefined4 Ogre::ProgressBarIn3D::newObject()
+// ---- newObject @ 00eebd8c
+Ogre::BaseObject* Ogre::ProgressBarIn3D::newObject()
 {
-  return (undefined4)0;
+  return new Ogre::ProgressBarIn3D();
 }
 
 void Ogre::ProgressBarIn3D::setBounds()
@@ -107,7 +96,7 @@ void Ogre::ProgressBarIn3D::setVisible(bool)
 {
 }
 
-Ogre::RuntimeClass Ogre::ProgressBarIn3D::m_RTTI("ProgressBarIn3D", &Ogre::RenderableObject::m_RTTI, 100, 0);
+Ogre::RuntimeClass Ogre::ProgressBarIn3D::m_RTTI("ProgressBarIn3D", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::ProgressBarIn3D::newObject);
 
 static_assert(sizeof(Ogre::Ogre_ProgressBarIn3D_layout32) == 360, "sizeof mismatch for Ogre::ProgressBarIn3D");
 static_assert(offsetof(Ogre::Ogre_ProgressBarIn3D_layout32, f0008_u32) == 8, "offset mismatch");

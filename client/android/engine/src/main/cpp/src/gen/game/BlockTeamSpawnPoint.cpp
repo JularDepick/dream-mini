@@ -10,7 +10,7 @@ BlockTeamSpawnPoint::~BlockTeamSpawnPoint()
 {
 }
 
-int BlockTeamSpawnPoint::getClassName()
+int BlockTeamSpawnPoint::getClassName() const
 {
   return (int)0;
 }

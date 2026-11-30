@@ -10,7 +10,7 @@ RepeaterMaterial::~RepeaterMaterial()
 {
 }
 
-int RepeaterMaterial::getClassName()
+int RepeaterMaterial::getClassName() const
 {
   return (int)0;
 }

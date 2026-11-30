@@ -10,7 +10,7 @@ BlockWaterMelon::~BlockWaterMelon()
 {
 }
 
-int BlockWaterMelon::getClassName()
+int BlockWaterMelon::getClassName() const
 {
   return (int)0;
 }

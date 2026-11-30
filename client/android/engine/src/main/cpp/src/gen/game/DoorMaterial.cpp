@@ -14,7 +14,7 @@ void DoorMaterial::init(int)
 {
 }
 
-int DoorMaterial::getClassName()
+int DoorMaterial::getClassName() const
 {
   return (int)0;
 }

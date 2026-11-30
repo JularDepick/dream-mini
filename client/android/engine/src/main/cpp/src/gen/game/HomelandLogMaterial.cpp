@@ -14,7 +14,7 @@ void HomelandLogMaterial::init(int)
 {
 }
 
-int HomelandLogMaterial::getClassName()
+int HomelandLogMaterial::getClassName() const
 {
   return (int)0;
 }
