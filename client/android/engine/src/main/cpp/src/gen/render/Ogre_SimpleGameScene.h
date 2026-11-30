@@ -15,34 +15,25 @@ class SimpleGameScene : public Ogre::GameScene
 public:
   SimpleGameScene();
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0]
-  virtual void release();  // vt[1]
-  virtual void addRef();  // vt[2]
-  virtual undefined4 getRefCount();  // vt[3]
-  virtual void _serialize(Ogre::Archive&, int);  // vt[4]
+  // vt[1][2][3][4][7][13][15][18][23][24] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0]
   virtual ~SimpleGameScene();  // vt[5..6]
-  virtual void deleteThis();  // vt[7]
   virtual void update(unsigned int);  // vt[8]
   virtual void onAttachObject(Ogre::MovableObject*);  // vt[9]
   virtual void onDetachObject(Ogre::MovableObject*);  // vt[10]
   virtual void onObjectPosChange(Ogre::MovableObject*);  // vt[11]
   virtual void onRender(Ogre::SceneRenderer*);  // vt[12]
-  virtual void getShaderEnvData(Ogre::ShaderEnvData&, Ogre::RenderUsage);  // vt[13]
   virtual undefined4 getTerrainTile();  // vt[14]
-  virtual void getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_std_allocator_Ogre_RenderableEffectInfo);  // vt[15]
   virtual int getRenderObjCount();  // vt[16]
   virtual void onCull(Ogre::Camera*, Ogre::RenderUsage);  // vt[17]
-  virtual void caculateShadowCamera(Ogre::Camera*, Ogre::Camera*);  // vt[18]
   virtual undefined4 pickObject(Ogre::IntersectType, Ogre::WorldRay const&, float*, unsigned int);  // vt[19] aligned-to-base:Ogre::GameScene
   virtual undefined4 pickGround(Ogre::WorldRay const&, float*);  // vt[20]
   virtual undefined4 pickGround(int, int, int*, Ogre::Vector3*, float*);  // vt[21]
   virtual void updateFocusArea(Ogre::WorldPos, float);  // vt[22]
-  virtual undefined4 getReflecteffect();  // vt[23]
-  virtual int getShadowLight();  // vt[24]
   // ---- non-virtual member functions ----
   undefined4 newObject();  // 0x00ecf820
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[8];
   unsigned int f0008_ptr;  // high

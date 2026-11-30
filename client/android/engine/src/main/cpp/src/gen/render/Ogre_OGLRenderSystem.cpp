@@ -130,14 +130,7 @@ void Ogre::OGLRenderSystem::GetScreenColor(int, int)
 {
 }
 
-undefined4 Ogre::OGLRenderSystem::getD3DDevice()
-{
-  return (undefined4)0;
-}
 
-void Ogre::OGLRenderSystem::setCurRenderTarget(Ogre::RenderTarget*)
-{
-}
 
 void Ogre::OGLRenderSystem::DestroyOpenGLDevice()
 {

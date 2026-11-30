@@ -13,24 +13,15 @@ RuntimeClass* RuntimeClass::msClassList = 0;
 // ---- RuntimeClass @ 00e8d5cc
 // 原库末尾五条 str 的顺序: +0x08 取第三个入参, +0x04 第二个, +0x00 第一个,
 // +0x0c 取第四个(走栈), 然后 +0x10 = 旧头, 头 = this.
-RuntimeClass::RuntimeClass(char const* name, RuntimeClass const* parent, int kind, void* user)
+RuntimeClass::RuntimeClass(char const* name, RuntimeClass const* parent, int kind,
+                          Ogre::BaseObject* (*factory)())
 {
   mName = name;
   mpParent = parent;
   mKind = kind;
-  mpUser = user;
+  mpFactory = factory;
   mpNext = msClassList;
   msClassList = this;
-}
-
-// ---- 生成器补齐的默认构造 (原库无对应体; 反编译里只有四参构造)
-RuntimeClass::RuntimeClass()
-{
-  mName = 0;
-  mpParent = 0;
-  mKind = 0;
-  mpUser = 0;
-  mpNext = 0;
 }
 
 // ---- fromName @ 00e8d5e8
@@ -48,7 +39,7 @@ RuntimeClass* RuntimeClass::fromName(char const* name)
 static_assert(sizeof(Ogre::Ogre_RuntimeClass_layout32) == 20, "sizeof mismatch for Ogre::RuntimeClass");
 static_assert(offsetof(Ogre::Ogre_RuntimeClass_layout32, mpParent) == 4, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_RuntimeClass_layout32, mKind) == 8, "offset mismatch");
-static_assert(offsetof(Ogre::Ogre_RuntimeClass_layout32, mpUser) == 12, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_RuntimeClass_layout32, mpFactory) == 12, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_RuntimeClass_layout32, mpNext) == 16, "offset mismatch");
 
 }

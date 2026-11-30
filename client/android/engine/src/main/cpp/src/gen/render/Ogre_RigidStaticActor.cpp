@@ -14,36 +14,10 @@ Ogre::RigidStaticActor::~RigidStaticActor()
 {
 }
 
-void Ogre::RigidStaticActor::SetLinearVelocity(Ogre::Vector3 const&)
-{
-}
 
-void Ogre::RigidStaticActor::SetAngularVelocity(Ogre::Vector3 const&)
-{
-}
 
-void Ogre::RigidStaticActor::GetAngularVelocity()
-{
-}
 
-void Ogre::RigidStaticActor::SetLinearDamping(float)
-{
-}
 
-void Ogre::RigidStaticActor::SetAngularDamping(float)
-{
-}
 
-void Ogre::RigidStaticActor::GetLinearVelocity()
-{
-}
 
-undefined4 Ogre::RigidStaticActor::IsSleeping()
-{
-  return (undefined4)0;
-}
 
-undefined4 Ogre::RigidStaticActor::GetMass()
-{
-  return (undefined4)0;
-}

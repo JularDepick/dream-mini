@@ -15,32 +15,11 @@ class MatOp_Invert : public cv::MatOp
 public:
   MatOp_Invert();
   // ---- virtual functions, in vtable slot order ----
+  // vt[4][5][6][7][8][9][10][11][12][13][14][15][16][17][18][19][20][21][22][24][25][26] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~MatOp_Invert();  // vt[0..1]
   virtual undefined4 elementWise(cv::MatExpr const&);  // vt[2]
   virtual void assign(cv::MatExpr const&, cv::Mat&, int);  // vt[3]
-  virtual void roi(cv::MatExpr const&, cv::Range const&, cv::Range const&, cv::MatExpr&);  // vt[4]
-  virtual void diag(cv::MatExpr const&, int, cv::MatExpr&);  // vt[5]
-  virtual void augAssignAdd(cv::MatExpr const&, cv::Mat&);  // vt[6]
-  virtual void augAssignSubtract(cv::MatExpr const&, cv::Mat&);  // vt[7]
-  virtual void augAssignMultiply(cv::MatExpr const&, cv::Mat&);  // vt[8]
-  virtual void augAssignDivide(cv::MatExpr const&, cv::Mat&);  // vt[9]
-  virtual void augAssignAnd(cv::MatExpr const&, cv::Mat&);  // vt[10]
-  virtual void augAssignOr(cv::MatExpr const&, cv::Mat&);  // vt[11]
-  virtual void augAssignXor(cv::MatExpr const&, cv::Mat&);  // vt[12]
-  virtual void add(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&);  // vt[13]
-  virtual void add(cv::MatExpr const&, _cg_tmpl_cv_Scalar_double_const, cv::MatExpr&);  // vt[14]
-  virtual void subtract(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&);  // vt[15]
-  virtual void subtract(_cg_tmpl_cv_Scalar_double_const, cv::MatExpr const&, cv::MatExpr&);  // vt[16]
-  virtual void multiply(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&, double);  // vt[17]
-  virtual void multiply(cv::MatExpr const&, double, cv::MatExpr&);  // vt[18]
-  virtual void divide(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&, double);  // vt[19]
-  virtual void divide(double, cv::MatExpr const&, cv::MatExpr&);  // vt[20]
-  virtual void abs(cv::MatExpr const&, cv::MatExpr&);  // vt[21]
-  virtual void transpose(cv::MatExpr const&, cv::MatExpr&);  // vt[22]
   virtual void matmul(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&);  // vt[23]
-  virtual void invert(cv::MatExpr const&, int, cv::MatExpr&);  // vt[24]
-  virtual void size(cv::MatExpr const&);  // vt[25]
-  virtual uint type(cv::MatExpr const&);  // vt[26]
   // ---- non-virtual member functions ----
   void makeExpr(cv::MatExpr&, int, cv::Mat const&);  // 0x0169db18
   // ---- no field evidence: placeholder storage ----

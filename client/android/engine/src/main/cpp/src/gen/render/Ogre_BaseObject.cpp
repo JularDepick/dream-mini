@@ -28,9 +28,9 @@ undefined4 BaseObject::getRefCount()
 
 // ---- getRTTI @ 0x00776e68 ----
 // 原库: 池字 0x014407fe + add pc -> 0x01bb766c 指针槽 -> 0x020c9e74, 即 &m_RTTI.
-undefined4 BaseObject::getRTTI()
+Ogre::RuntimeClass const* Ogre::BaseObject::getRTTI() const
 {
-  return (undefined4)(uintptr_t)&Ogre::BaseObject::m_RTTI;
+  return &Ogre::BaseObject::m_RTTI;
 }
 
 // ---- _serialize @ 0x00776e74 (bx lr) ----
@@ -64,11 +64,11 @@ void BaseObject::release()
 
 // ---- isKindOf @ 0x00e8d618 ----
 // 原库: vt[0] 指回基类 getRTTI 时直接取静态 RTTI 对象, 否则调虚函数并判空;
-// 随后沿 RTTI 节点的 next 链找同一个 RuntimeClass.
-undefined4 BaseObject::isKindOf(Ogre::RuntimeClass const* kind)
+// 随后沿 RTTI 的 +0x04 父链上溯比对同一个 RuntimeClass.
+// 快路径只是省一次虚调用, 结果与虚调用等价, 这里统一走虚调用.
+undefined4 BaseObject::isKindOf(Ogre::RuntimeClass const* kind) const
 {
-  Ogre::RuntimeClass const* cur =
-      reinterpret_cast<Ogre::RuntimeClass const*>(static_cast<uintptr_t>(getRTTI()));
+  Ogre::RuntimeClass const* cur = getRTTI();
   if (cur == 0) {
     return 0;
   }
@@ -76,12 +76,12 @@ undefined4 BaseObject::isKindOf(Ogre::RuntimeClass const* kind)
     if (kind == cur) {
       return 1;
     }
-    cur = cur->mpNext;
+    cur = cur->mpParent;
   } while (cur != 0);
   return 0;
 }
 
-unsigned int BaseObject::m_RTTI = 0;
+Ogre::RuntimeClass Ogre::BaseObject::m_RTTI("BaseObject", 0, 100, 0);
 
 static_assert(sizeof(Ogre::Ogre_BaseObject_layout32) == 8, "sizeof mismatch for Ogre::BaseObject");
 static_assert(offsetof(Ogre::Ogre_BaseObject_layout32, mRefCount) == 4, "offset mismatch");

@@ -14,10 +14,6 @@ google::protobuf::FileDescriptorProto::~FileDescriptorProto()
 {
 }
 
-undefined4 google::protobuf::FileDescriptorProto::GetTypeName()
-{
-  return (undefined4)0;
-}
 
 undefined4 google::protobuf::FileDescriptorProto::New()
 {
@@ -32,13 +28,7 @@ void google::protobuf::FileDescriptorProto::IsInitialized()
 {
 }
 
-void google::protobuf::FileDescriptorProto::InitializationErrorString()
-{
-}
 
-void google::protobuf::FileDescriptorProto::CheckTypeAndMergeFrom(google::protobuf::MessageLite const&)
-{
-}
 
 bool google::protobuf::FileDescriptorProto::MergePartialFromCodedStream(google::protobuf::io::CodedInputStream*)
 {
@@ -74,22 +64,12 @@ void google::protobuf::FileDescriptorProto::MergeFrom(google::protobuf::Message 
 {
 }
 
-void google::protobuf::FileDescriptorProto::DiscardUnknownFields()
-{
-}
 
-void google::protobuf::FileDescriptorProto::SpaceUsed()
-{
-}
 
 void google::protobuf::FileDescriptorProto::SetCachedSize(int)
 {
 }
 
-google::protobuf::Reflection const *google::protobuf::FileDescriptorProto::GetReflection() const
-{
-  return GetMetadata().reflection;
-}
 
 google::protobuf::Metadata google::protobuf::FileDescriptorProto::GetMetadata() const
 {

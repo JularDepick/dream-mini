@@ -13,15 +13,9 @@ extern Ogre::ResourceManager* gSubMeshResMgr;
 // getDesc 用的另一处管理器槽 (0x01bbc860), 同样待接入.
 static Ogre::ResourceManager* gSubMeshResMgrGetDesc = 0;
 
-unsigned int TextureDataToLoad::m_RTTI = 0;
-
 // ---- getRTTI @ 原库未覆盖(继承 TextureData::getRTTI @ 0x00eee81c) ----
 // 该槽是类里首个非纯虚函数的具名定义位置, 也就是编译器取 vtable 的 key function;
 // 缺它则 _ZTVN4Ogre17TextureDataToLoadE 无人发射, 链接期报 "vtable ... undefined".
-undefined4 TextureDataToLoad::getRTTI()
-{
-  return Ogre::TextureData::getRTTI();
-}
 
 // ---- TextureDataToLoad @ 00ef11f4
 TextureDataToLoad::TextureDataToLoad()
@@ -230,13 +224,6 @@ void TextureDataToLoad::loadDefaultTex(_cg_tmpl_std_basic_string_char_std_char_t
 }
 
 // 原库继承未覆盖, 转发 TextureData.
-void TextureDataToLoad::release() { Ogre::TextureData::release(); }
-void TextureDataToLoad::addRef() { Ogre::TextureData::addRef(); }
-undefined4 TextureDataToLoad::getRefCount() { return Ogre::TextureData::getRefCount(); }
-void TextureDataToLoad::_serialize(Ogre::Archive& a, int v) { Ogre::TextureData::_serialize(a, v); }
-void TextureDataToLoad::deleteThis() { Ogre::TextureData::deleteThis(); }
-void TextureDataToLoad::printMemStat(_cg_ph_sFILE* f) { Ogre::TextureData::printMemStat(f); }
-void TextureDataToLoad::UpdateSelf(float f) { Ogre::TextureData::UpdateSelf(f); }
 int TextureDataToLoad::loadFromGif(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const n, Ogre::DataStream* d, int f) { return Ogre::TextureData::loadFromGif(n, d, f); }
 
 static_assert(sizeof(Ogre::Ogre_TextureDataToLoad_layout32) == 0x78, "sizeof mismatch for Ogre::TextureDataToLoad");

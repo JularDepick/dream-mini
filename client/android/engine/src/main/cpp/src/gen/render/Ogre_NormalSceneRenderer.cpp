@@ -22,9 +22,6 @@ void Ogre::NormalSceneRenderer::doRender()
 {
 }
 
-void Ogre::NormalSceneRenderer::vistRenderable(Ogre::RenderableObject*, Ogre::Material*)
-{
-}
 
 int Ogre::NormalSceneRenderer::allocCameraShakeChannel(float)
 {

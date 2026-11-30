@@ -32,7 +32,7 @@ public:
   Shadowmap();
   // ---- virtual functions, in vtable slot order ----
   ~Shadowmap();  // no vtable slot seen for the destructor
-  virtual undefined4 getRTTI();  // vt[0]
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0]
   virtual void prepare(Ogre::SceneRenderer*, unsigned int);  // vt[1]
   virtual void queryShaderEnv(Ogre::ShaderEnvData&, Ogre::Matrix4 const&);  // vt[2] 0x00e98c28 空实现
   virtual undefined4 getEffectWeight(Ogre::Vector3 const&, float);  // vt[3] 0x00e98c2c 恒返回 0
@@ -41,7 +41,7 @@ public:
   void onLostDevice();  // 0x00e9a170
   void onRestoreDevice();  // 0x00e9a1d4
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- fields (原库 32 位偏移, 具名) ----
   // 0x04 阴影相机矩阵(原库 64 字节). 按值内嵌 Ogre::Matrix4:
   // Matrix4 重建后是 16 个 float 从偏移 0 起, sizeof 64 / 对齐 4, 与 0x40 字节数组完全同形,

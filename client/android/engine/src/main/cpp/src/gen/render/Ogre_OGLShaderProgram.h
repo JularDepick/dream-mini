@@ -15,13 +15,8 @@ class OGLShaderProgram : public Ogre::BaseObject
 public:
   OGLShaderProgram();
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0]
-  virtual void release();  // vt[1]
-  virtual void addRef();  // vt[2]
-  virtual undefined4 getRefCount();  // vt[3]
-  virtual void _serialize(Ogre::Archive&, int);  // vt[4]
+  // vt[0][1][2][3][4][7] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~OGLShaderProgram();  // vt[5..6]
-  virtual void deleteThis();  // vt[7]
   // ---- non-virtual member functions ----
   void cacheParamHandle();  // 0x00f8833c
   void getSamplerIndex(char const*);  // 0x00f881c4

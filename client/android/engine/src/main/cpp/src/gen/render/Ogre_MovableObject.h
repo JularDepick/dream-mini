@@ -30,7 +30,7 @@ public:
   MovableObject();
   // ---- virtual functions, in vtable slot order ----
   // vt[1][2][3][4][7] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据见 temp/override/REPORT.md)
-  virtual undefined4 getRTTI();  // vt[0] orig 0x00e97900
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0] orig 0x00e97900
   virtual ~MovableObject();  // vt[5..6] orig 0x00e9790c
   virtual void enableUVMask(bool, bool);  // vt[8] orig 0x00e9617c
   virtual void setLiuGuangTexture(Ogre::TextureData*);  // vt[9] orig 0x00e96180
@@ -52,7 +52,7 @@ public:
   // 内部: 只构建本地 SRT 矩阵 (updateWorldCache 两个分支共用, 原库内联).
   void buildLocalMatrix();
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- fields (具名成员, 原库 32 位偏移以注释为准) ----
   Ogre::Vector3 mSize;               // 原库 +0x08
   Ogre::Quaternion mQuat;            // 原库 +0x14

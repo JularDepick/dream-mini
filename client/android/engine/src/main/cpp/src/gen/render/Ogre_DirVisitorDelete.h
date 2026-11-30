@@ -15,7 +15,7 @@ class DirVisitorDelete : public Ogre::DirVisitor
 public:
   DirVisitorDelete();
   // ---- virtual functions, in vtable slot order ----
-  virtual void handleDirBegin(char const*);  // vt[0]
+  // vt[0] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual void handleDir(char const*);  // vt[1]
   virtual void handleFile(char const*);  // vt[2]
   // ---- no field evidence: placeholder storage ----

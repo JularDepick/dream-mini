@@ -15,11 +15,11 @@ class NormalSceneRenderer : public Ogre::SceneRenderer
 public:
   NormalSceneRenderer();
   // ---- virtual functions, in vtable slot order ----
+  // vt[5] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~NormalSceneRenderer();  // vt[0..1]
   virtual void onLostDevice();  // vt[2]
   virtual void onRestoreDevice();  // vt[3]
   virtual void doRender();  // vt[4]
-  virtual void vistRenderable(Ogre::RenderableObject*, Ogre::Material*);  // vt[5]
   // ---- non-virtual member functions ----
   int allocCameraShakeChannel(float);  // 0x00e714e8
   void clearClipPlane();  // 0x00e6feec

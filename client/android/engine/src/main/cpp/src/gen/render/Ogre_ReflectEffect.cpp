@@ -2,6 +2,8 @@
 // 对照 temp/trials/decompile-all/out/Ogre__ReflectEffect.c 逐函数落地.
 // 指针槽口径: 4 字节槽留在对象体, 真实指针登记在 render_ptr_slot 侧表.
 #include "gen/render/Ogre_ReflectEffect.h"
+#include "gen/render/Ogre_EffectObject.h"
+#include "gen/render/Ogre_RuntimeClass.h"
 
 #include <string.h>
 
@@ -13,7 +15,7 @@
 
 namespace Ogre {
 
-unsigned int ReflectEffect::m_RTTI = 0;
+Ogre::RuntimeClass Ogre::ReflectEffect::m_RTTI("ReflectEffect", &Ogre::EffectObject::m_RTTI, 100, 0);
 
 // 原库 Ogre::Singleton<Ogre::ReflectEffect>::ms_Singleton @0x020c9bb0 的宿主替身:
 // 构造把 this 写进该槽, 析构清 0 (原库单例槽是裸 4 字节指针).
@@ -136,9 +138,9 @@ byte ReflectEffect::ValidateCreateResult()
 
 // ---- 以下为未落地函数的占位实现 ----
 // 原因见本文件头: 写全局单例槽或引用 iRam 绝对取址, 归 lead 正在统一改写的那一批.
-undefined4 ReflectEffect::getRTTI()
+Ogre::RuntimeClass const* Ogre::ReflectEffect::getRTTI() const
 {
-  return 0;
+  return &Ogre::ReflectEffect::m_RTTI;
 }
 
 void ReflectEffect::onRestoreDevice()

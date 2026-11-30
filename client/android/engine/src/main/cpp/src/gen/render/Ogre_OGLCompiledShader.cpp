@@ -14,31 +14,11 @@ Ogre::OGLCompiledShader::~OGLCompiledShader()
 {
 }
 
-undefined4 Ogre::OGLCompiledShader::getRTTI()
-{
-  return (undefined4)0;
-}
 
-void Ogre::OGLCompiledShader::release()
-{
-}
 
-void Ogre::OGLCompiledShader::addRef()
-{
-}
 
-undefined4 Ogre::OGLCompiledShader::getRefCount()
-{
-  return (undefined4)0;
-}
 
-void Ogre::OGLCompiledShader::_serialize(Ogre::Archive&, int)
-{
-}
 
-void Ogre::OGLCompiledShader::deleteThis()
-{
-}
 
 void Ogre::OGLCompiledShader::compileCode(_cg_ns_Ogre_MaterialTemplate*, Ogre::ContextMacro&, char const*)
 {

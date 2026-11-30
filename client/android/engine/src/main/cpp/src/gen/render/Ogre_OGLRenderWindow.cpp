@@ -14,27 +14,10 @@ Ogre::OGLRenderWindow::~OGLRenderWindow()
 {
 }
 
-undefined4 Ogre::OGLRenderWindow::getRTTI()
-{
-  return (undefined4)0;
-}
 
-void Ogre::OGLRenderWindow::release()
-{
-}
 
-void Ogre::OGLRenderWindow::addRef()
-{
-}
 
-undefined4 Ogre::OGLRenderWindow::getRefCount()
-{
-  return (undefined4)0;
-}
 
-void Ogre::OGLRenderWindow::_serialize(Ogre::Archive&, int)
-{
-}
 
 void Ogre::OGLRenderWindow::deleteThis()
 {
@@ -53,19 +36,8 @@ void Ogre::OGLRenderWindow::endScene()
 {
 }
 
-undefined4 Ogre::OGLRenderWindow::isSuccessCreateRenderTarget()
-{
-  return (undefined4)0;
-}
 
-undefined4 Ogre::OGLRenderWindow::isSuccessCreateDSBuffer()
-{
-  return (undefined4)0;
-}
 
-void Ogre::OGLRenderWindow::setStretchRect(int, int, int, int, int, int, int, int)
-{
-}
 
 undefined4 Ogre::OGLRenderWindow::present()
 {

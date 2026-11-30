@@ -20,13 +20,10 @@ public:
   SurfaceData();
   SurfaceData(Ogre::PixelFormat, unsigned int, unsigned int, unsigned int);
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0]
-  virtual void release();  // vt[1]
-  virtual void addRef();  // vt[2]
-  virtual undefined4 getRefCount();  // vt[3]
+  // vt[1][2][3][7] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0]
   virtual void _serialize(Ogre::Archive&, int);  // vt[4]
   virtual ~SurfaceData();  // vt[5..6]
-  virtual void deleteThis();  // vt[7]
   undefined4 getMemStat(MemStat&);  // vt[8], 原库返回该表面字节数, TextureData::getMemStat 会累加
   // ---- non-virtual member functions ----
   void alphaBlend(unsigned int, unsigned int, Ogre::SurfaceData const*, unsigned int, unsigned int, unsigned int, unsigned int);  // 0x00eef694
@@ -46,7 +43,7 @@ public:
   void saveToPngFile(char const*);  // 0x00ef0ffc
   void setPixel(void const*, unsigned int, unsigned int, unsigned int);  // 0x00eef158
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- fields (具名成员, 原库 32 位偏移以注释为准) ----
   // 多态类不声明 vptr 占位: 虚表指针由编译器按宿主 ABI 生成.
   unsigned int mFormat;   // 原库 +0x08, PixelFormats

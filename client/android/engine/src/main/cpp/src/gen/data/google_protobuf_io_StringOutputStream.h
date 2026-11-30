@@ -18,12 +18,11 @@ public:
   StringOutputStream();
   StringOutputStream(std::string *target);
   // ---- virtual functions, in vtable slot order ----
+  // vt[5][6] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~StringOutputStream();  // vt[0..1]
   virtual bool Next(void**, int*);  // vt[2] aligned-to-base:google::protobuf::io::ZeroCopyOutputStream
   virtual void BackUp(int);  // vt[3]
   virtual void ByteCount();  // vt[4] aligned-to-base:google::protobuf::io::ZeroCopyOutputStream
-  virtual undefined4 WriteAliasedRaw(void const*, int);  // vt[5]
-  virtual undefined4 AllowsAliasing();  // vt[6]
   // ---- fields (offset / type / confidence), from struct-extract ----
   // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
   static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");

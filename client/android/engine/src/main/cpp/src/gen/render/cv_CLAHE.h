@@ -15,10 +15,8 @@ class CLAHE : public cv::Algorithm
 public:
   CLAHE();
   // ---- virtual functions, in vtable slot order ----
+  // vt[2][3][4] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~CLAHE();  // vt[0..1]
-  virtual void write(cv::FileStorage&);  // vt[2]
-  virtual void read(cv::FileNode const&);  // vt[3]
-  virtual undefined4 info();  // vt[4]
   virtual bool isKindOf(char const*) = 0;  // vt[5] inferred own=__cxa_pure_virtual
   virtual void InitializationErrorString() = 0;  // vt[6] inferred own=__cxa_pure_virtual
   virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3) = 0;  // vt[7] inferred own=__cxa_pure_virtual

@@ -27,15 +27,7 @@ void google::protobuf::io::CopyingOutputStreamAdaptor::ByteCount()
 {
 }
 
-undefined4 google::protobuf::io::CopyingOutputStreamAdaptor::WriteAliasedRaw(void const*, int)
-{
-  return (undefined4)0;
-}
 
-undefined4 google::protobuf::io::CopyingOutputStreamAdaptor::AllowsAliasing()
-{
-  return (undefined4)0;
-}
 
 void google::protobuf::io::CopyingOutputStreamAdaptor::AllocateBufferIfNeeded()
 {

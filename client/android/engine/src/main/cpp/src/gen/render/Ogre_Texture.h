@@ -20,13 +20,9 @@ class Texture : public Ogre::Resource
 public:
   Texture();
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0] orig 0x00e7c128
-  virtual void release();  // vt[1] 原库未覆盖, 转发 Resource
-  virtual void addRef();  // vt[2] 原库未覆盖, 转发 Resource
-  virtual undefined4 getRefCount();  // vt[3] 原库未覆盖, 转发 Resource
-  virtual void _serialize(Ogre::Archive&, int);  // vt[4] 原库未覆盖, 转发 Resource
+  // vt[1][2][3][4][7] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0] orig 0x00e7c128
   virtual ~Texture();  // vt[5..6] orig 0x00e7c18c
-  virtual void deleteThis();  // vt[7] 原库未覆盖, 转发 Resource
   virtual void getDesc(Ogre::TextureDesc&) = 0;  // vt[8] __cxa_pure_virtual
   virtual int getHardwareTexture() = 0;  // vt[9] __cxa_pure_virtual
   virtual undefined4 lock(unsigned int, unsigned int, bool, Ogre::LockResult&) = 0;  // vt[10] __cxa_pure_virtual
@@ -40,7 +36,7 @@ public:
   virtual void convertToBit16(int);  // vt[18] descendant 覆盖
   virtual void printMemStat_vt19(_cg_ph_sFILE*);  // vt[19] orig 0x00e7c154, DebugObject 分表 thunk
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- fields (具名成员, 原库 32 位偏移以注释为准) ----
   // 原库 +0x10 由 Resource::f0010_u32 承担, 这里不再重复声明.
   void* mDebugVptr;                  // 原库 +0x14: DebugObject 二级基类子对象虚指针.

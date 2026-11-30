@@ -14,115 +14,35 @@ Ogre::MoveByText::~MoveByText()
 {
 }
 
-undefined4 Ogre::MoveByText::getRTTI()
-{
-  return (undefined4)0;
-}
 
-void Ogre::MoveByText::release()
-{
-}
 
-void Ogre::MoveByText::addRef()
-{
-}
 
-undefined4 Ogre::MoveByText::getRefCount()
-{
-  return (undefined4)0;
-}
 
-void Ogre::MoveByText::_serialize(Ogre::Archive&, int)
-{
-}
 
-void Ogre::MoveByText::deleteThis()
-{
-}
 
-void Ogre::MoveByText::enableUVMask(bool, bool)
-{
-}
 
-void Ogre::MoveByText::setLiuGuangTexture(Ogre::TextureData*)
-{
-}
 
-void Ogre::MoveByText::setLiuGuangTexture(char const*)
-{
-}
 
 void Ogre::MoveByText::update(unsigned int)
 {
 }
 
-void Ogre::MoveByText::resetUpdate(bool, unsigned int)
-{
-}
 
-void Ogre::MoveByText::attachToScene(Ogre::GameScene*, bool)
-{
-}
 
-void Ogre::MoveByText::detachFromScene()
-{
-}
 
-void Ogre::MoveByText::intersectRay(Ogre::IntersectType, Ogre::Ray const&, float*)
-{
-}
 
-undefined4 Ogre::MoveByText::getAnchorWorldMatrix(int)
-{
-}
 
-void Ogre::MoveByText::invalidWorldCache()
-{
-}
 
-void Ogre::MoveByText::updateWorldCache()
-{
-}
 
-void Ogre::MoveByText::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
-{
-}
 
-void Ogre::MoveByText::getMemStat(MemStat&)
-{
-}
 
-void Ogre::MoveByText::printMemStat(_cg_ph_sFILE*)
-{
-}
 
-void Ogre::MoveByText::setCanSel(bool)
-{
-}
 
-void Ogre::MoveByText::setLayer(Ogre::RenderLayer)
-{
-}
 
-void Ogre::MoveByText::BuildDecalMesh(Ogre::BoxBound const&, Ogre::Vector3*, unsigned short*, int, int, int&, int&)
-{
-}
 
-void Ogre::MoveByText::addRenderUsageBits(Ogre::RenderUsage)
-{
-}
 
-void Ogre::MoveByText::clearRenderUsageBits(Ogre::RenderUsage)
-{
-}
 
-void Ogre::MoveByText::getRenderPassRequired(Ogre::RenderPassDesc&)
-{
-}
 
-void Ogre::MoveByText::visitSceneRenderer(Ogre::SceneRenderer*)
-{
-}
 
 void Ogre::MoveByText::setOverlay(int)
 {

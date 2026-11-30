@@ -16,11 +16,11 @@ public:
   TextureRenderGen();
   TextureRenderGen(int, int);
   // ---- virtual functions, in vtable slot order ----
+  // vt[5] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~TextureRenderGen();  // vt[0..1]
   virtual void onLostDevice();  // vt[2]
   virtual void onRestoreDevice();  // vt[3]
   virtual void doRender();  // vt[4]
-  virtual void vistRenderable(Ogre::RenderableObject*, Ogre::Material*);  // vt[5]
   // ---- non-virtual member functions ----
   int * addLight(Ogre::LightType);  // 0x00ef4408
   void gen(int, int, Ogre::RenderableObject**, int);  // 0x00ef4674

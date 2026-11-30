@@ -16,7 +16,7 @@ public:
   EffectObject();
   // ---- virtual functions, in vtable slot order ----
   // vt[1][2][3][4][7][8][9][10][11][12][14][15][16][17][18] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据见 temp/override/REPORT.md)
-  virtual undefined4 getRTTI();  // vt[0]
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0]
   virtual ~EffectObject();  // vt[5..6]
   virtual void attachToScene(Ogre::GameScene*, bool);  // vt[13]
   virtual void prepare(Ogre::SceneRenderer*, unsigned int) = 0;  // vt[19] descendant own=__cxa_pure_virtual
@@ -24,7 +24,7 @@ public:
   virtual void queryShaderEnv(Ogre::ShaderEnvData&) = 0;  // vt[21] descendant own=__cxa_pure_virtual
   virtual undefined4 getEffectWeight(Ogre::Vector3 const&, float) = 0;  // vt[22] descendant own=__cxa_pure_virtual
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

@@ -19,98 +19,28 @@ void cv::MatOp_Identity::assign(cv::MatExpr const&, cv::Mat&, int)
 {
 }
 
-void cv::MatOp_Identity::roi(cv::MatExpr const&, cv::Range const&, cv::Range const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Identity::diag(cv::MatExpr const&, int, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Identity::augAssignAdd(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Identity::augAssignSubtract(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Identity::augAssignMultiply(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Identity::augAssignDivide(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Identity::augAssignAnd(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Identity::augAssignOr(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Identity::augAssignXor(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Identity::add(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Identity::add(cv::MatExpr const&, _cg_tmpl_cv_Scalar_double_const, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Identity::subtract(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Identity::subtract(_cg_tmpl_cv_Scalar_double_const, cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Identity::multiply(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&, double)
-{
-}
 
-void cv::MatOp_Identity::multiply(cv::MatExpr const&, double, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Identity::divide(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&, double)
-{
-}
 
-void cv::MatOp_Identity::divide(double, cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Identity::abs(cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Identity::transpose(cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Identity::matmul(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Identity::invert(cv::MatExpr const&, int, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Identity::size(cv::MatExpr const&)
-{
-}
 
-uint cv::MatOp_Identity::type(cv::MatExpr const&)
-{
-  return (uint)0;
-}
 
 void cv::MatOp_Identity::makeExpr(cv::MatExpr&, cv::Mat const&)
 {

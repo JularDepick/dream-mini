@@ -10,28 +10,11 @@ Ogre::BaseKeyFrameArray::~BaseKeyFrameArray()
 {
 }
 
-undefined4 Ogre::BaseKeyFrameArray::getRTTI()
-{
-  return (undefined4)0;
-}
 
-void Ogre::BaseKeyFrameArray::release()
-{
-}
 
-void Ogre::BaseKeyFrameArray::addRef()
-{
-}
 
-undefined4 Ogre::BaseKeyFrameArray::getRefCount()
-{
-  return (undefined4)0;
-}
 
 void Ogre::BaseKeyFrameArray::_serialize(Ogre::Archive&, int)
 {
 }
 
-void Ogre::BaseKeyFrameArray::deleteThis()
-{
-}

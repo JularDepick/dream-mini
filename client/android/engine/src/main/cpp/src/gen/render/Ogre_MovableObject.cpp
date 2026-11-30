@@ -3,6 +3,7 @@
 // (0x00e9617c..0x00e97d68), 构造与常量字面量已按反汇编/字面量池核对:
 //   缩放哨兵 0x7f7fffff (FLT_MAX), DPI 除数 10.0 (double 0x4024000000000000).
 #include "gen/render/Ogre_MovableObject.h"
+#include "gen/render/Ogre_RuntimeClass.h"
 
 #include <cmath>
 #include <cstring>
@@ -21,9 +22,9 @@ static const unsigned int kScaleSentinel = 0x7f7fffffu;
 static const float kDpiScaleDivisor = 10.0f;
 
 // ---- getRTTI @ 00e97900
-undefined4 MovableObject::getRTTI()
+Ogre::RuntimeClass const* Ogre::MovableObject::getRTTI() const
 {
-  return (undefined4)(uintptr_t)&Ogre::MovableObject::m_RTTI;
+  return &Ogre::MovableObject::m_RTTI;
 }
 
 // ---- ~MovableObject @ 00e9790c
@@ -266,7 +267,7 @@ void MovableObject::getParentScale(Ogre::Vector3& out)
   out = *reinterpret_cast<const Ogre::Vector3*>(&scaleMat);
 }
 
-unsigned int MovableObject::m_RTTI = 0;
+Ogre::RuntimeClass Ogre::MovableObject::m_RTTI("MovableObject", &Ogre::BaseObject::m_RTTI, 100, 0);
 
 static_assert(sizeof(Ogre::Ogre_MovableObject_layout32) == 0xe0, "sizeof mismatch for Ogre::MovableObject");
 static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mSize) == 0x08, "offset mismatch");

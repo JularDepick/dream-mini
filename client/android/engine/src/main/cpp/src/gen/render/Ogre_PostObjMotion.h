@@ -19,25 +19,14 @@ class PostObjMotion : public Ogre::ObjectMotion
 public:
   PostObjMotion();
   // ---- virtual functions, in vtable slot order ----
+  // vt[6][7][8][9][10][11][12][13][14][15][18][19] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual void InitObject(Ogre::Entity*);  // vt[0]
   virtual void StartObject(Ogre::Entity*);  // vt[1]
   virtual void EndObject(Ogre::Entity*);  // vt[2]
   virtual void StopObject(Ogre::Entity*);  // vt[3]
   virtual void DelayStopObject(Ogre::Entity*, float);  // vt[4]
   virtual void UpdateData(float, Ogre::Entity*);  // vt[5]
-  virtual void OnPause(bool, float, Ogre::Entity*);  // vt[6]
-  virtual Ogre::ObjectMotion* GetParent();  // vt[7]
-  virtual void SetParent(Ogre::ObjectMotion*);  // vt[8]
-  virtual void OnRestartObject(Ogre::Entity*, float);  // vt[9]
-  virtual void SetLodLevel(Ogre::LOD_LEVEL);  // vt[10]
-  virtual void SetLodLevel(int);  // vt[11]
-  virtual void OnChildStart(Ogre::ObjectMotion*, Ogre::Entity*);  // vt[12]
-  virtual void OnChildEnd(Ogre::ObjectMotion*, Ogre::Entity*);  // vt[13]
-  virtual void OnChildStop(Ogre::ObjectMotion*, Ogre::Entity*);  // vt[14]
-  virtual void OnChildUpdate(Ogre::ObjectMotion*, float, Ogre::Entity*);  // vt[15]
   virtual ~PostObjMotion();  // vt[16..17]
-  virtual Ogre::MotionObjLife* GetLifeCtrl();  // vt[18]
-  virtual undefined4 GetState();  // vt[19]
   virtual void ResourceLoaded(Ogre::Resource*, void*);  // vt[20]
   virtual void _vt21();  // vt[21] unresolved
   virtual void _vt22();  // vt[22] unresolved own=typeinfo for Ogre::PostObjMotion

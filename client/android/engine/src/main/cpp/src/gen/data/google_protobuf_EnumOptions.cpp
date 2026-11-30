@@ -14,10 +14,6 @@ google::protobuf::EnumOptions::~EnumOptions()
 {
 }
 
-undefined4 google::protobuf::EnumOptions::GetTypeName()
-{
-  return (undefined4)0;
-}
 
 undefined4 google::protobuf::EnumOptions::New()
 {
@@ -32,13 +28,7 @@ void google::protobuf::EnumOptions::IsInitialized()
 {
 }
 
-void google::protobuf::EnumOptions::InitializationErrorString()
-{
-}
 
-void google::protobuf::EnumOptions::CheckTypeAndMergeFrom(google::protobuf::MessageLite const&)
-{
-}
 
 bool google::protobuf::EnumOptions::MergePartialFromCodedStream(google::protobuf::io::CodedInputStream*)
 {
@@ -74,22 +64,12 @@ void google::protobuf::EnumOptions::MergeFrom(google::protobuf::Message const&)
 {
 }
 
-void google::protobuf::EnumOptions::DiscardUnknownFields()
-{
-}
 
-void google::protobuf::EnumOptions::SpaceUsed()
-{
-}
 
 void google::protobuf::EnumOptions::SetCachedSize(int)
 {
 }
 
-google::protobuf::Reflection const *google::protobuf::EnumOptions::GetReflection() const
-{
-  return GetMetadata().reflection;
-}
 
 google::protobuf::Metadata google::protobuf::EnumOptions::GetMetadata() const
 {

@@ -15,7 +15,7 @@ public:
   Shadowcubemap();
   // ---- virtual functions, in vtable slot order ----
   ~Shadowcubemap();  // no vtable slot seen for the destructor
-  virtual undefined4 getRTTI();  // vt[0]
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0]
   virtual void prepare(Ogre::SceneRenderer*, unsigned int);  // vt[1]
   virtual void queryShaderEnv(Ogre::ShaderEnvData&, Ogre::Matrix4 const&);  // vt[2]
   virtual undefined4 getEffectWeight(Ogre::Vector3 const&, float);  // vt[3]
@@ -23,7 +23,7 @@ public:
   void SetLightPosRange(Ogre::WorldPos const&, float);  // 0x00e9a810
   void getCameras(Ogre::Camera**);  // 0x00e9a7a4
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
   // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
   static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");

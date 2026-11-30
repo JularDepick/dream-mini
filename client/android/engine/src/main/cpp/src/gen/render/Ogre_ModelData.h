@@ -15,13 +15,10 @@ class ModelData : public Ogre::Resource
 public:
   ModelData();
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0]
-  virtual void release();  // vt[1]
-  virtual void addRef();  // vt[2]
-  virtual undefined4 getRefCount();  // vt[3]
+  // vt[1][2][3][7] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0]
   virtual void _serialize(Ogre::Archive&, int);  // vt[4]
   virtual ~ModelData();  // vt[5..6]
-  virtual void deleteThis();  // vt[7]
   // ---- non-virtual member functions ----
   void CheckRemoveAnims(long long);  // 0x00edccc0
   void ReleaseSkeleton();  // 0x00edcca8
@@ -62,7 +59,7 @@ public:
   void setCustomKeyFrames(int, Ogre::FixedString, unsigned int, unsigned int const*, Ogre::Vector3*, Ogre::Quaternion*, Ogre::Vector3*);  // 0x00edd148
   void setCustomSequenceEndtime(int, int);  // 0x00edcee4
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[3];
   unsigned char f0003_u8;  // certain

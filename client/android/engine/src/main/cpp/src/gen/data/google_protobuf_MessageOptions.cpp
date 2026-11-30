@@ -14,10 +14,6 @@ google::protobuf::MessageOptions::~MessageOptions()
 {
 }
 
-undefined4 google::protobuf::MessageOptions::GetTypeName()
-{
-  return (undefined4)0;
-}
 
 undefined4 google::protobuf::MessageOptions::New()
 {
@@ -32,13 +28,7 @@ void google::protobuf::MessageOptions::IsInitialized()
 {
 }
 
-void google::protobuf::MessageOptions::InitializationErrorString()
-{
-}
 
-void google::protobuf::MessageOptions::CheckTypeAndMergeFrom(google::protobuf::MessageLite const&)
-{
-}
 
 bool google::protobuf::MessageOptions::MergePartialFromCodedStream(google::protobuf::io::CodedInputStream*)
 {
@@ -74,22 +64,12 @@ void google::protobuf::MessageOptions::MergeFrom(google::protobuf::Message const
 {
 }
 
-void google::protobuf::MessageOptions::DiscardUnknownFields()
-{
-}
 
-void google::protobuf::MessageOptions::SpaceUsed()
-{
-}
 
 void google::protobuf::MessageOptions::SetCachedSize(int)
 {
 }
 
-google::protobuf::Reflection const *google::protobuf::MessageOptions::GetReflection() const
-{
-  return GetMetadata().reflection;
-}
 
 google::protobuf::Metadata google::protobuf::MessageOptions::GetMetadata() const
 {

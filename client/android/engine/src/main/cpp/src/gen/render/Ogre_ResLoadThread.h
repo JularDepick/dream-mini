@@ -16,11 +16,10 @@ public:
   ResLoadThread();
   ResLoadThread(Ogre::ResourceManager*);
   // ---- virtual functions, in vtable slot order ----
+  // vt[4][5] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~ResLoadThread();  // vt[0..1]
   virtual undefined4 getDefaultWaitTime();  // vt[2]
   virtual undefined4 _run();  // vt[3] aligned-to-base:Ogre::OSThread
-  virtual void _onThreadStart();  // vt[4]
-  virtual void _onThreadEnd();  // vt[5]
   virtual int getClassName();  // vt[6]
   // ---- non-virtual member functions ----
   void addRecord(_cg_tmpl_Ogre_HashTable_Ogre_FixedString_Ogre_ResLoadRecord_Ogre_FixedStringHashCoder_Element);  // 0x00ee2bdc

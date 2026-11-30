@@ -19,6 +19,7 @@ class BindOjbect2Motion : public Ogre::ObjectMotion
 public:
   BindOjbect2Motion();
   // ---- virtual functions, in vtable slot order ----
+  // vt[10][11][18][19] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual void InitObject(Ogre::Entity*);  // vt[0]
   virtual void StartObject(Ogre::Entity*);  // vt[1]
   virtual void EndObject(Ogre::Entity*);  // vt[2]
@@ -29,15 +30,11 @@ public:
   virtual Ogre::ObjectMotion* GetParent();  // vt[7] 0x00eca4bc 读 +0x48 指针槽
   virtual void SetParent(Ogre::ObjectMotion*);  // vt[8]
   virtual void OnRestartObject(Ogre::Entity*, float);  // vt[9]
-  virtual void SetLodLevel(Ogre::LOD_LEVEL);  // vt[10]
-  virtual void SetLodLevel(int);  // vt[11]
   virtual void OnChildStart(Ogre::ObjectMotion*, Ogre::Entity*);  // vt[12]
   virtual void OnChildEnd(Ogre::ObjectMotion*, Ogre::Entity*);  // vt[13]
   virtual void OnChildStop(Ogre::ObjectMotion*, Ogre::Entity*);  // vt[14]
   virtual void OnChildUpdate(Ogre::ObjectMotion*, float, Ogre::Entity*);  // vt[15]
   virtual ~BindOjbect2Motion();  // vt[16..17]
-  virtual Ogre::MotionObjLife* GetLifeCtrl();  // vt[18]
-  virtual undefined4 GetState();  // vt[19]
   virtual void SetNodePause(Ogre::MovableObject*, bool, float);  // vt[20]
   // ---- non-virtual member functions ----
   void GetDataOnTime(float, Ogre::FRAME_DATA&);  // 0x00ecb17c

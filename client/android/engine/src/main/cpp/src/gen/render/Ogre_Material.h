@@ -34,13 +34,10 @@ public:
   Material(Ogre::FixedString const& templateName, char const* techName);
   Material(Ogre::FixedString const& templateName, int techIndex);
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0] orig 0x00e73eb0
-  virtual void release();  // vt[1] 原库未覆盖, 转发基类
-  virtual void addRef();  // vt[2] 原库未覆盖, 转发基类
-  virtual undefined4 getRefCount();  // vt[3] 原库未覆盖, 转发基类
+  // vt[1][2][3][7] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0] orig 0x00e73eb0
   virtual void _serialize(Ogre::Archive& archive, int version);  // vt[4] orig 0x00e74d94
   virtual ~Material();  // vt[5..6]
-  virtual void deleteThis();  // vt[7] 原库未覆盖, 转发基类
   virtual int getShaderMacroKey();  // vt[8] orig 0x00e73ebc
   // ---- non-virtual member functions ----
   void AddTechName(Ogre::FixedString);  // 0x00e740bc
@@ -83,7 +80,7 @@ public:
   void setZWrite(bool enable, Ogre::CompareFunction func);  // 0x00e747f4
   void sortParams();  // 0x00e74adc
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   static unsigned char m_bDayTime;
   // ---- fields (具名成员, offset 对齐 temp/trials/struct-extract) ----
   Ogre::ShaderMacroKey mMacroKey;      // 0x18 着色器宏键(0x114 字节)

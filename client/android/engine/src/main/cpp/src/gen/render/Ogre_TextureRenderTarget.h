@@ -28,7 +28,7 @@ class TextureRenderTarget : public Ogre::RenderTarget
 public:
   TextureRenderTarget();
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0] 本类
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0] 本类
   // vt[1..7] 继承 Ogre::BaseObject; vt[11..13] 继承 Ogre::RenderTarget
   virtual ~TextureRenderTarget();  // vt[5..6] 原库两槽均为 0
   virtual void getSize(unsigned int&, unsigned int&) = 0;  // vt[8] descendant own=__cxa_pure_virtual
@@ -37,7 +37,7 @@ public:
   virtual undefined4 getColorTexture() = 0;  // vt[14] descendant own=__cxa_pure_virtual
   virtual undefined4 getTargetData(Ogre::PixelFormat) = 0;  // vt[15] descendant own=__cxa_pure_virtual
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

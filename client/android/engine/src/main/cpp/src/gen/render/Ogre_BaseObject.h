@@ -20,7 +20,7 @@ class BaseObject
 public:
   BaseObject();
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0] 0x00776e68, 返回本类静态 RTTI 对象地址
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0] 0x00776e68, 返回本类静态 RTTI 对象地址
   virtual void release();  // vt[1] 0x007777a0, 原库走 __kuser_cmpxchg 原子递减
   virtual void addRef();  // vt[2] 0x006c5664, 原库走 __kuser_cmpxchg 原子递增
   virtual undefined4 getRefCount();  // vt[3] 0x006f5974
@@ -28,9 +28,9 @@ public:
   virtual ~BaseObject();  // vt[5..6] 0x00776e78 / 0x00776eb8
   virtual void deleteThis();  // vt[7] 0x00776e7c, 等同 delete this
   // ---- non-virtual member functions ----
-  undefined4 isKindOf(Ogre::RuntimeClass const*);  // 0x00e8d618, 沿 +0x04 链比对
+  undefined4 isKindOf(Ogre::RuntimeClass const*) const;  // 0x00e8d618 _ZNK..., 沿 +0x04 父链比对
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- fields (具名成员, 原库 32 位偏移以注释为准) ----
   int mRefCount;  // 原库 +0x04
 };
@@ -39,7 +39,7 @@ public:
 #pragma pack(push, 1)
 struct Ogre_BaseObject_layout32
 {
-  unsigned char _pad_0000[4];  // 0x00 vptr
+  unsigned int mVfptr;         // 0x00 vptr
   int mRefCount;               // 0x04
 };
 #pragma pack(pop)

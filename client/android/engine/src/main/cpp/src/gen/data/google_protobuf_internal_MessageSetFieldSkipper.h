@@ -17,10 +17,8 @@ class MessageSetFieldSkipper : public google::protobuf::internal::UnknownFieldSe
 public:
   MessageSetFieldSkipper();
   // ---- virtual functions, in vtable slot order ----
+  // vt[2][3][4] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~MessageSetFieldSkipper();  // vt[0..1]
-  virtual void SkipField(google::protobuf::io::CodedInputStream*, unsigned int);  // vt[2]
-  virtual void SkipMessage(google::protobuf::io::CodedInputStream*);  // vt[3]
-  virtual void SkipUnknownEnum(int, int);  // vt[4]
   virtual void SkipMessageSetField(google::protobuf::io::CodedInputStream*, int);  // vt[5]
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];

@@ -15,13 +15,10 @@ class BaseAnimationData : public Ogre::Resource
 public:
   BaseAnimationData();
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0]
-  virtual void release();  // vt[1]
-  virtual void addRef();  // vt[2]
-  virtual undefined4 getRefCount();  // vt[3]
+  // vt[1][2][3][7] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0]
   virtual void _serialize(Ogre::Archive&, int);  // vt[4]
   virtual ~BaseAnimationData();  // vt[5..6]
-  virtual void deleteThis();  // vt[7]
   virtual undefined4 getType() = 0;  // vt[8] descendant own=__cxa_pure_virtual
   // ---- non-virtual member functions ----
   void addTrigger(Ogre::TriggerDesc const&);  // 0x00eb9410
@@ -29,7 +26,7 @@ public:
   int getSequenceIndex(int);  // 0x00eb93d0
   uint hasSequence(int);  // 0x00eb9404
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[20];
   unsigned int f0014_u32;  // high

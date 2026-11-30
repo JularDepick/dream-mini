@@ -10,9 +10,6 @@ void Ogre::DirVisitorCopy::handleDirBegin(char const*)
 {
 }
 
-void Ogre::DirVisitorCopy::handleDir(char const*)
-{
-}
 
 void Ogre::DirVisitorCopy::handleFile(char const*)
 {

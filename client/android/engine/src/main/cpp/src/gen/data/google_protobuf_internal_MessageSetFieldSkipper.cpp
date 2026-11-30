@@ -10,17 +10,8 @@ google::protobuf::internal::MessageSetFieldSkipper::~MessageSetFieldSkipper()
 {
 }
 
-void google::protobuf::internal::MessageSetFieldSkipper::SkipField(google::protobuf::io::CodedInputStream*, unsigned int)
-{
-}
 
-void google::protobuf::internal::MessageSetFieldSkipper::SkipMessage(google::protobuf::io::CodedInputStream*)
-{
-}
 
-void google::protobuf::internal::MessageSetFieldSkipper::SkipUnknownEnum(int, int)
-{
-}
 
 void google::protobuf::internal::MessageSetFieldSkipper::SkipMessageSetField(google::protobuf::io::CodedInputStream*, int)
 {

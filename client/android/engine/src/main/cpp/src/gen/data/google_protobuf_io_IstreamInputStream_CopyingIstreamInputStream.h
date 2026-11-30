@@ -19,9 +19,9 @@ public:
   CopyingIstreamInputStream();
   CopyingIstreamInputStream(_cg_tmpl_std_basic_istream_char_std_char_traits_char);
   // ---- virtual functions, in vtable slot order ----
+  // vt[3] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~CopyingIstreamInputStream();  // vt[0..1]
   virtual int Read(void*, int);  // vt[2]
-  virtual void Skip(int);  // vt[3]
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

@@ -234,71 +234,18 @@ void RakNet::UDPProxyClient::ProxyToProxy(RakNet::SystemAddress n1, RakNet::RakN
   return;
 }
 
-void RakNet::UDPProxyClient::OnAttach()
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
-void RakNet::UDPProxyClient::OnDetach()
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
-void RakNet::UDPProxyClient::OnRakPeerStartup()
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
-void RakNet::UDPProxyClient::OnClosedConnection(RakNet::SystemAddress const& p1, RakNet::RakNetGUID n2, RakNet::PI2_LostConnectionReason n3)
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
-void RakNet::UDPProxyClient::OnNewConnection(RakNet::SystemAddress const& p1, RakNet::RakNetGUID n2, bool b3)
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
-void RakNet::UDPProxyClient::OnFailedConnectionAttempt(RakNet::Packet* p1, RakNet::PI2_FailedConnectionAttemptReason n2)
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
-undefined4 RakNet::UDPProxyClient::UsesReliabilityLayer()
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-  return (undefined4)0;
-}
 
-void RakNet::UDPProxyClient::OnDirectSocketSend(char const* p1, unsigned int n2, RakNet::SystemAddress n3)
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
-void RakNet::UDPProxyClient::OnDirectSocketReceive(char const* p1, unsigned int n2, RakNet::SystemAddress n3)
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
-void RakNet::UDPProxyClient::OnReliabilityLayerNotification(char const* p1, unsigned int n2, RakNet::SystemAddress n3, bool b4)
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
-void RakNet::UDPProxyClient::OnInternalPacket(RakNet::InternalPacket* p1, unsigned int n2, RakNet::SystemAddress n3, unsigned int n4, int n5)
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
-void RakNet::UDPProxyClient::OnAck(unsigned int n1, RakNet::SystemAddress n2, unsigned int n3)
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
-void RakNet::UDPProxyClient::OnPushBackPacket(char const* p1, unsigned int n2, RakNet::SystemAddress n3)
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
 static_assert(sizeof(RakNet::RakNet_UDPProxyClient_layout32) == 16, "sizeof mismatch for RakNet::UDPProxyClient");
 static_assert(offsetof(RakNet::RakNet_UDPProxyClient_layout32, f000c_u32) == 12, "offset mismatch");

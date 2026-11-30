@@ -20,14 +20,14 @@ public:
   TextureDataIcon();
   TextureDataIcon(Ogre::TextureDesc const&, bool);
   // 原库只覆盖 vt[0] getRTTI 与 vt[5..6] 析构, 其余槽位继承 TextureData.
-  virtual undefined4 getRTTI();  // vt[0] orig 0x00eee840
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0] orig 0x00eee840
   virtual ~TextureDataIcon();  // vt[5..6] orig 0x00eefb2c / 0x00eefb5c
   // ---- non-virtual member functions ----
   undefined4 getTextureRelated();  // 0x00ef11f0
   undefined4 newObject();  // 0x00ef11ac
   void setTextureRelated(Ogre::Texture*);  // 0x00ef11c8
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- fields ----
   // 原库 +0x5c: 关联纹理指针; 析构时对其虚表槽 1(release) 下发一次引用计数递减,
   // 设置时对槽 2(addRef) 递增. 以具名指针保存, 不做槽位算术.

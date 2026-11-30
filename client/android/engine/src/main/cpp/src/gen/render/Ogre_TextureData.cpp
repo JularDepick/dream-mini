@@ -4,6 +4,8 @@
 // CJpg/lodepng, Webp 走 CWebp, Gif 走 CGif 四类, PVR/DDS/KTX/PKM 走本文件内的
 // 头解析; IsPVRFile 仍在 gen 侧. 全部按反编译逐条转写.
 #include "gen/render/Ogre_TextureData.h"
+#include "gen/render/Ogre_Texture.h"
+#include "gen/render/Ogre_RuntimeClass.h"
 
 #include <cstdlib>
 #include <cstring>
@@ -44,7 +46,7 @@ unsigned char TextureData::m_KeepOriginImage = 0;
 
 // PixelUtil 成员为实例方法, 原库走全局单例; 重建侧用文件级实例承接.
 static Ogre::PixelUtil s_pixelUtil;
-unsigned int TextureData::m_RTTI = 0;
+Ogre::RuntimeClass Ogre::TextureData::m_RTTI("TextureData", &Ogre::Texture::m_RTTI, 100, 0);
 unsigned int TextureData::m_ilLoadLMutex = 0;
 
 // 原库 getImageFileFormat 返回驻留池扩展名字符串 (".png"/".ktx"/".jpg"/".webp"/
@@ -65,9 +67,9 @@ static int s_canDecompress(unsigned int format)
 }
 
 // ---- getRTTI @ 00eee81c
-undefined4 TextureData::getRTTI()
+Ogre::RuntimeClass const* Ogre::TextureData::getRTTI() const
 {
-  return (undefined4)(uintptr_t)&Ogre::TextureData::m_RTTI;
+  return &Ogre::TextureData::m_RTTI;
 }
 
 // ---- getAlphaTexture @ 00eee828
@@ -1947,13 +1949,6 @@ int TextureData::loadFromImageFile(_cg_tmpl_std_basic_string_char_std_char_trait
 }
 
 // 原库继承未覆盖, 转发 Texture.
-void TextureData::release() { Ogre::Texture::release(); }
-void TextureData::addRef() { Ogre::Texture::addRef(); }
-undefined4 TextureData::getRefCount() { return Ogre::Texture::getRefCount(); }
-void TextureData::deleteThis() { Ogre::Texture::deleteThis(); }
-void TextureData::printMemStat(_cg_ph_sFILE* f) { Ogre::Texture::printMemStat(f); }
-void TextureData::UpdateSelf(float f) { Ogre::Texture::UpdateSelf(f); }
-undefined4 TextureData::isLoaded() { return Ogre::Texture::isLoaded(); }
 
 static_assert(sizeof(Ogre::Ogre_TextureData_layout32) == 0x5c, "sizeof mismatch for Ogre::TextureData");
 static_assert(offsetof(Ogre::Ogre_TextureData_layout32, mType) == 0x18, "offset mismatch");

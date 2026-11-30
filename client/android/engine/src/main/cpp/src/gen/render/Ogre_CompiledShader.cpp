@@ -14,31 +14,11 @@ Ogre::CompiledShader::~CompiledShader()
 {
 }
 
-undefined4 Ogre::CompiledShader::getRTTI()
-{
-  return (undefined4)0;
-}
 
-void Ogre::CompiledShader::release()
-{
-}
 
-void Ogre::CompiledShader::addRef()
-{
-}
 
-undefined4 Ogre::CompiledShader::getRefCount()
-{
-  return (undefined4)0;
-}
 
-void Ogre::CompiledShader::_serialize(Ogre::Archive&, int)
-{
-}
 
-void Ogre::CompiledShader::deleteThis()
-{
-}
 
 static_assert(sizeof(Ogre::Ogre_CompiledShader_layout32) == 24, "sizeof mismatch for Ogre::CompiledShader");
 static_assert(offsetof(Ogre::Ogre_CompiledShader_layout32, f0004_u32) == 4, "offset mismatch");

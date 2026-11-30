@@ -5,10 +5,11 @@
 // 原库本类只有这四个函数; release/addRef/getRefCount/_serialize/deleteThis
 // 的虚表槽都指向 BaseObject 的实现 (见 Ogre_RenderTarget.h 里的逐槽核对).
 #include "gen/render/Ogre_RenderTarget.h"
+#include "gen/render/Ogre_RuntimeClass.h"
 
 namespace Ogre {
 
-unsigned int Ogre::RenderTarget::m_RTTI = 0;
+Ogre::RuntimeClass Ogre::RenderTarget::m_RTTI("RenderTarget", &Ogre::BaseObject::m_RTTI, 100, 0);
 
 // ---- RenderTarget 构造 @ (原库无符号; 生成器补齐的空构造, 保留)
 RenderTarget::RenderTarget()
@@ -24,9 +25,9 @@ RenderTarget::~RenderTarget()
 // 原库: ldr r0,[pc,#4] 取池字 0x00d0551e; add r0,pc (PC=指令地址+4) 得 0x01bb9bb0;
 // ldr r0,[r0] 读该指针槽 -> 0x020dfb50, 即零初始化静态 RTTI 对象的地址.
 // 用 Unicorn 直接跑原库确认返回值 = 0x020dfb50 (temp/render16/oracle.py).
-undefined4 RenderTarget::getRTTI()
+Ogre::RuntimeClass const* Ogre::RenderTarget::getRTTI() const
 {
-  return (undefined4)(uintptr_t)&Ogre::RenderTarget::m_RTTI;
+  return &Ogre::RenderTarget::m_RTTI;
 }
 
 // ---- isSuccessCreateRenderTarget @ 00eb469c

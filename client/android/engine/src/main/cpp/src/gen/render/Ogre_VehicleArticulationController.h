@@ -15,7 +15,7 @@ class VehicleArticulationController : public Ogre::VehicleController
 public:
   VehicleArticulationController();
   // ---- virtual functions, in vtable slot order ----
-  virtual void update(float, physx::PxVehicleWheelQueryResult const&, physx::PxVehicleWheels&);  // vt[0]
+  // vt[0] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~VehicleArticulationController();  // vt[1..2]
   virtual void update(float, Ogre::VehicleArticulation&);  // vt[3]
   // ---- non-virtual member functions ----

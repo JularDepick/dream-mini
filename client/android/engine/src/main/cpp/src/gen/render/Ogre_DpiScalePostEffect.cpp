@@ -14,10 +14,6 @@ void Ogre::DpiScalePostEffect::blit(Ogre::RenderTexture*, Ogre::PostEffectMgr*)
 {
 }
 
-undefined4 Ogre::DpiScalePostEffect::getOutputRt()
-{
-  return (undefined4)0;
-}
 
 static_assert(sizeof(Ogre::Ogre_DpiScalePostEffect_layout32) == 20, "sizeof mismatch for Ogre::DpiScalePostEffect");
 static_assert(offsetof(Ogre::Ogre_DpiScalePostEffect_layout32, f0010_u32) == 16, "offset mismatch");

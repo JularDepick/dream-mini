@@ -25,51 +25,14 @@ RakNet::PacketLogger::~PacketLogger()
   return;
 }
 
-void RakNet::PacketLogger::OnAttach()
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
-void RakNet::PacketLogger::OnDetach()
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
-void RakNet::PacketLogger::Update()
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
-undefined4 RakNet::PacketLogger::OnReceive(RakNet::Packet* p1)
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-  return (undefined4)0;
-}
 
-void RakNet::PacketLogger::OnRakPeerStartup()
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
-void RakNet::PacketLogger::OnRakPeerShutdown()
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
-void RakNet::PacketLogger::OnClosedConnection(RakNet::SystemAddress const& p1, RakNet::RakNetGUID n2, RakNet::PI2_LostConnectionReason n3)
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
-void RakNet::PacketLogger::OnNewConnection(RakNet::SystemAddress const& p1, RakNet::RakNetGUID n2, bool b3)
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
-void RakNet::PacketLogger::OnFailedConnectionAttempt(RakNet::Packet* p1, RakNet::PI2_FailedConnectionAttemptReason n2)
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
 // ---- UsesReliabilityLayer @ 01014b98
 undefined4 RakNet::PacketLogger::UsesReliabilityLayer()

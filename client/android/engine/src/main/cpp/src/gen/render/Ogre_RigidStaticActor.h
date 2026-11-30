@@ -16,14 +16,7 @@ public:
   RigidStaticActor();
   RigidStaticActor(physx::PxRigidActor*, physx::PxMaterial*);
   // ---- virtual functions, in vtable slot order ----
-  virtual void SetLinearVelocity(Ogre::Vector3 const&);  // vt[0]
-  virtual void SetAngularVelocity(Ogre::Vector3 const&);  // vt[1]
-  virtual void GetAngularVelocity();  // vt[2]
-  virtual void SetLinearDamping(float);  // vt[3]
-  virtual void SetAngularDamping(float);  // vt[4]
-  virtual void GetLinearVelocity();  // vt[5]
-  virtual undefined4 IsSleeping();  // vt[6]
-  virtual undefined4 GetMass();  // vt[7]
+  // vt[0][1][2][3][4][5][6][7] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~RigidStaticActor();  // vt[8..9]
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];

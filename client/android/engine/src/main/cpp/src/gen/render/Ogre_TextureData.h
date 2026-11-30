@@ -26,22 +26,16 @@ public:
   TextureData();
   TextureData(Ogre::TextureDesc const& desc, bool flag);
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0] orig 0x00eee81c
-  virtual void release();  // vt[1] 原库未覆盖
-  virtual void addRef();  // vt[2] 原库未覆盖
-  virtual undefined4 getRefCount();  // vt[3] 原库未覆盖
+  // vt[1][2][3][7][14][15][16] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0] orig 0x00eee81c
   virtual void _serialize(Ogre::Archive&, int);  // vt[4] orig 0x00ef171c
   virtual ~TextureData();  // vt[5..6] orig 0x00eefac4
-  virtual void deleteThis();  // vt[7] 原库未覆盖
   virtual void getDesc(Ogre::TextureDesc&);  // vt[8] orig 0x00eee82c
   virtual int getHardwareTexture();  // vt[9] orig 0x00ef1768
   virtual undefined4 lock(unsigned int, unsigned int, bool, Ogre::LockResult&);  // vt[10] orig 0x00eee874
   virtual void unlock(unsigned int, unsigned int);  // vt[11] orig 0x00eee898
   virtual undefined4 getAlphaTexture();  // vt[12] orig 0x00eee828
   virtual void getMemStat(MemStat&);  // vt[13] orig 0x00eeea18
-  virtual void printMemStat(_cg_ph_sFILE*);  // vt[14] 原库未覆盖
-  virtual void UpdateSelf(float);  // vt[15] 原库未覆盖
-  virtual undefined4 isLoaded();  // vt[16] 原库未覆盖
   virtual void genMipmaps(int, int, int);  // vt[17] orig 0x00ef2ad0
   virtual void convertToBit16(int);  // vt[18] orig 0x00ef0be4
   virtual undefined4 lockSurface(unsigned int, unsigned int, bool);  // vt[19] orig 0x00ef263c
@@ -77,7 +71,7 @@ public:
   void clear();  // 0x00eefa78
   // ---- static data members ----
   static unsigned char m_KeepOriginImage;
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   static unsigned int m_ilLoadLMutex;
   // ---- fields (具名成员, 原库 32 位偏移以注释为准) ----
   unsigned int mType;                    // 原库 +0x18, 描述块[0], 1=2D 2=cube

@@ -4,6 +4,7 @@
 // 1000.0f 帧率换算, 50.0f(update 钳制), 1e-5(BD+0x38 比较), 0x414/0x41c(UV基址).
 // render() (0x00e91934, 10468 字节) 本批未及转写, 保持接口与待办注释.
 #include "gen/render/Ogre_Billboard.h"
+#include "gen/render/Ogre_RuntimeClass.h"
 
 #include <cmath>
 #include <cstring>
@@ -43,9 +44,9 @@ static const unsigned int kInfBits = 0x7f7fffffu;       // FLT_MAX
 static const unsigned int kFrameRateBits = 0x447a0000u; // 1000.0f
 
 // ---- getRTTI @ 00e90be0
-undefined4 Billboard::getRTTI()
+Ogre::RuntimeClass const* Ogre::Billboard::getRTTI() const
 {
-  return (undefined4)(uintptr_t)&Ogre::Billboard::m_RTTI;
+  return &Ogre::Billboard::m_RTTI;
 }
 
 // ---- getRenderPassRequired @ 00e90bec
@@ -582,36 +583,13 @@ void Billboard::render(Ogre::SceneRenderer* renderer, Ogre::ShaderEnvData const&
 }
 
 // ---- getMemStat @ 原库继承 RenderableObject 未改写
-void Billboard::getMemStat(MemStat& stat) { Ogre::RenderableObject::getMemStat(stat); }
-void Billboard::printMemStat(_cg_ph_sFILE* f) { Ogre::RenderableObject::printMemStat(f); }
 void Billboard::printMemStat_vt31(_cg_ph_sFILE* f) { Ogre::RenderableObject::printMemStat_vt31(f); }
-void Billboard::setCanSel(bool b) { Ogre::RenderableObject::setCanSel(b); }
-void Billboard::setLayer(Ogre::RenderLayer l) { Ogre::RenderableObject::setLayer(l); }
-void Billboard::BuildDecalMesh(Ogre::BoxBound const& b, Ogre::Vector3* v, unsigned short* i,
-                               int a, int bb, int& o1, int& o2) { Ogre::RenderableObject::BuildDecalMesh(b, v, i, a, bb, o1, o2); }
-void Billboard::addRenderUsageBits(Ogre::RenderUsage u) { Ogre::RenderableObject::addRenderUsageBits(u); }
-void Billboard::clearRenderUsageBits(Ogre::RenderUsage u) { Ogre::RenderableObject::clearRenderUsageBits(u); }
-void Billboard::visitSceneRenderer(Ogre::SceneRenderer* s) { Ogre::RenderableObject::visitSceneRenderer(s); }
 
 // 原库继承未覆盖, 转发 RenderableObject/MovableObject.
-void Billboard::release() { Ogre::RenderableObject::release(); }
-void Billboard::addRef() { Ogre::RenderableObject::addRef(); }
-undefined4 Billboard::getRefCount() { return Ogre::RenderableObject::getRefCount(); }
-void Billboard::_serialize(Ogre::Archive& a, int v) { Ogre::RenderableObject::_serialize(a, v); }
-void Billboard::deleteThis() { Ogre::RenderableObject::deleteThis(); }
-void Billboard::enableUVMask(bool a, bool b) { Ogre::RenderableObject::enableUVMask(a, b); }
-void Billboard::setLiuGuangTexture(Ogre::TextureData* t) { Ogre::RenderableObject::setLiuGuangTexture(t); }
-void Billboard::setLiuGuangTexture(char const* t) { Ogre::RenderableObject::setLiuGuangTexture(t); }
-void Billboard::attachToScene(Ogre::GameScene* s, bool b) { Ogre::RenderableObject::attachToScene(s, b); }
-void Billboard::detachFromScene() { Ogre::RenderableObject::detachFromScene(); }
-void Billboard::intersectRay(Ogre::IntersectType t, Ogre::Ray const& r, float* o) { Ogre::RenderableObject::intersectRay(t, r, o); }
-undefined4 Billboard::getAnchorWorldMatrix(int o) { return Ogre::RenderableObject::getAnchorWorldMatrix(o); }
-void Billboard::invalidWorldCache() { Ogre::RenderableObject::invalidWorldCache(); }
-void Billboard::updateWorldCache() { Ogre::RenderableObject::updateWorldCache(); }
 void Billboard::setOverlay(int) { return; }
 void Billboard::playMotion(char const*, bool, int, float) { return; }
 
-unsigned int Billboard::m_RTTI = 0;
+Ogre::RuntimeClass Ogre::Billboard::m_RTTI("Billboard", &Ogre::RenderableObject::m_RTTI, 100, 0);
 
 static_assert(sizeof(Ogre::Ogre_Billboard_layout32) == 0x1c4, "sizeof mismatch for Ogre::Billboard");
 static_assert(offsetof(Ogre::Ogre_Billboard_layout32, mDebugVptr) == 0xe0, "offset mismatch");

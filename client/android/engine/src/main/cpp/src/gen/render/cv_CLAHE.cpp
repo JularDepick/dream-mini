@@ -10,15 +10,5 @@ cv::CLAHE::~CLAHE()
 {
 }
 
-void cv::CLAHE::write(cv::FileStorage&)
-{
-}
 
-void cv::CLAHE::read(cv::FileNode const&)
-{
-}
 
-undefined4 cv::CLAHE::info()
-{
-  return (undefined4)0;
-}

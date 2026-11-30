@@ -14,82 +14,33 @@ google::protobuf::DynamicMessage::~DynamicMessage()
 {
 }
 
-undefined4 google::protobuf::DynamicMessage::GetTypeName()
-{
-  return (undefined4)0;
-}
 
 undefined4 google::protobuf::DynamicMessage::New()
 {
   return (undefined4)0;
 }
 
-void google::protobuf::DynamicMessage::Clear()
-{
-}
 
-void google::protobuf::DynamicMessage::IsInitialized()
-{
-}
 
-void google::protobuf::DynamicMessage::InitializationErrorString()
-{
-}
 
-void google::protobuf::DynamicMessage::CheckTypeAndMergeFrom(google::protobuf::MessageLite const&)
-{
-}
 
-bool google::protobuf::DynamicMessage::MergePartialFromCodedStream(google::protobuf::io::CodedInputStream*)
-{
-  // 原库体未转写, 空档占位返回 false (该位是解析成败标志).
-  return false;
-}
 
-int google::protobuf::DynamicMessage::ByteSize() const
-{
-  // 原库体未转写, 空档占位返回 0.
-  return 0;
-}
 
-void google::protobuf::DynamicMessage::SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*)
-{
-}
 
-int google::protobuf::DynamicMessage::SerializeWithCachedSizesToArray(unsigned char*)
-{
-  return (int)0;
-}
 
 undefined4 google::protobuf::DynamicMessage::GetCachedSize()
 {
   return (undefined4)0;
 }
 
-void google::protobuf::DynamicMessage::CopyFrom(google::protobuf::Message const&)
-{
-}
 
-void google::protobuf::DynamicMessage::MergeFrom(google::protobuf::Message const&)
-{
-}
 
-void google::protobuf::DynamicMessage::DiscardUnknownFields()
-{
-}
 
-void google::protobuf::DynamicMessage::SpaceUsed()
-{
-}
 
 void google::protobuf::DynamicMessage::SetCachedSize(int)
 {
 }
 
-google::protobuf::Reflection const *google::protobuf::DynamicMessage::GetReflection() const
-{
-  return GetMetadata().reflection;
-}
 
 google::protobuf::Metadata google::protobuf::DynamicMessage::GetMetadata() const
 {

@@ -20,21 +20,14 @@ class TextureDataToLoad : public Ogre::TextureData
 public:
   TextureDataToLoad();
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0] 原库未覆盖
-  virtual void release();  // vt[1] 原库未覆盖
-  virtual void addRef();  // vt[2] 原库未覆盖
-  virtual undefined4 getRefCount();  // vt[3] 原库未覆盖
-  virtual void _serialize(Ogre::Archive&, int);  // vt[4] 原库未覆盖
+  // vt[0][1][2][3][4][7][14][15] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~TextureDataToLoad();  // vt[5..6] orig 0x00eefb70
-  virtual void deleteThis();  // vt[7] 原库未覆盖
   virtual void getDesc(Ogre::TextureDesc&);  // vt[8] orig 0x00eeef30
   virtual int getHardwareTexture();  // vt[9] orig 0x00ef13b0
   virtual undefined4 lock(unsigned int, unsigned int, bool, Ogre::LockResult&);  // vt[10] orig 0x00eee90c
   virtual void unlock(unsigned int, unsigned int);  // vt[11] orig 0x00eee928
   virtual undefined4 getAlphaTexture();  // vt[12] orig 0x00eee84c
   virtual void getMemStat(MemStat&);  // vt[13] orig 0x00eee8f8
-  virtual void printMemStat(_cg_ph_sFILE*);  // vt[14] 原库未覆盖
-  virtual void UpdateSelf(float);  // vt[15] 原库未覆盖
   virtual undefined4 isLoaded();  // vt[16] orig 0x00eee860
   virtual void genMipmaps(int, int, int);  // vt[17] orig 0x00eee95c
   virtual void convertToBit16(int);  // vt[18] orig 0x00eee964
@@ -46,8 +39,6 @@ public:
   void loadDefaultTex(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x00ef1274
   void loadDefaultTex(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, unsigned int, int);  // 0x00ef34d8
   void loadTex(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x00ef12fc
-  // ---- static data members ----
-  static unsigned int m_RTTI;
   // ---- fields (具名成员, 原库 32 位偏移以注释为准) ----
   Ogre::TextureData* mpLoaded;   // 原库 +0x5c, 已就绪数据, 引用计数
   undefined4 mLoadRecord;        // 原库 +0x60, backgroundLoad 句柄, 0 表示完成

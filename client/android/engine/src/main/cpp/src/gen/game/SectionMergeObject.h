@@ -13,7 +13,7 @@ class SectionMergeObject : public Ogre::RenderableObject
 public:
   SectionMergeObject();
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0]
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0]
   virtual ~SectionMergeObject();  // vt[5..6]
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
   virtual void getMemStat(MemStat&);  // vt[20]
@@ -26,7 +26,7 @@ public:
   void mergeSectionsThreadEnd();  // 0x00dea840
   void mergeSectionsThreadPre(Section**, unsigned int);  // 0x00de9e00
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[58];
   unsigned char f003e_u8;  // certain

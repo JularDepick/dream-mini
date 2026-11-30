@@ -30,63 +30,17 @@ cv::_OutputArray::_OutputArray(_cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat_c
 {
 }
 
-void cv::_OutputArray::getMat(int)
-{
-}
 
-void cv::_OutputArray::getMatVector(_cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat)
-{
-}
 
-undefined4 cv::_OutputArray::getGlBuffer()
-{
-  return (undefined4)0;
-}
 
-undefined4 cv::_OutputArray::getGlTexture()
-{
-  return (undefined4)0;
-}
 
-undefined4 cv::_OutputArray::getGpuMat()
-{
-  return (undefined4)0;
-}
 
-uint cv::_OutputArray::kind()
-{
-  return (uint)0;
-}
 
-int * cv::_OutputArray::size(int)
-{
-  return 0;
-}
 
-int cv::_OutputArray::total(int)
-{
-  return (int)0;
-}
 
-uint cv::_OutputArray::type(int)
-{
-  return (uint)0;
-}
 
-uint cv::_OutputArray::depth(int)
-{
-  return (uint)0;
-}
 
-int cv::_OutputArray::channels(int)
-{
-  return (int)0;
-}
 
-bool cv::_OutputArray::empty()
-{
-  return (bool)0;
-}
 
 uint cv::_OutputArray::fixedSize()
 {

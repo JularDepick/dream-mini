@@ -21,18 +21,7 @@ public:
   _OutputArray(_cg_ns_cv_ogl_Texture2D&);
   _OutputArray(_cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat_const);
   // ---- virtual functions, in vtable slot order ----
-  virtual void getMat(int);  // vt[0]
-  virtual void getMatVector(_cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat);  // vt[1]
-  virtual undefined4 getGlBuffer();  // vt[2]
-  virtual undefined4 getGlTexture();  // vt[3]
-  virtual undefined4 getGpuMat();  // vt[4]
-  virtual uint kind();  // vt[5]
-  virtual int * size(int);  // vt[6]
-  virtual int total(int);  // vt[7]
-  virtual uint type(int);  // vt[8]
-  virtual uint depth(int);  // vt[9]
-  virtual int channels(int);  // vt[10]
-  virtual bool empty();  // vt[11]
+  // vt[0][1][2][3][4][5][6][7][8][9][10][11] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual uint fixedSize();  // vt[12]
   virtual uint fixedType();  // vt[13]
   virtual bool needed();  // vt[14]

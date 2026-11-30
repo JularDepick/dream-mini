@@ -2,6 +2,7 @@
 // 逐函数对照 temp/trials/decompile-all/out/Ogre__Resource.c.
 // 原库 addRef/getRefCount/_serialize/deleteThis 由 BaseObject 提供, 本文件不重复实现.
 #include "gen/render/Ogre_Resource.h"
+#include "gen/render/Ogre_RuntimeClass.h"
 
 #include "gen/render/Ogre_ResourceManager.h"
 
@@ -18,9 +19,9 @@ Resource::Resource()
 
 // ---- getRTTI @ 0x00ee2610 ----
 // 原库: 池字 0x00cd72fa + add pc -> 0x01bb9910 指针槽 -> 0x020dfec0, 即 &m_RTTI.
-undefined4 Resource::getRTTI()
+Ogre::RuntimeClass const* Ogre::Resource::getRTTI() const
 {
-  return (undefined4)(uintptr_t)&Ogre::Resource::m_RTTI;
+  return &Ogre::Resource::m_RTTI;
 }
 
 // ---- ~Resource @ 0x00ee261c (D1) ----
@@ -60,7 +61,7 @@ void Resource::setDebugName(_cg_tmpl_std_basic_string_char_std_char_traits_char_
 {
 }
 
-unsigned int Resource::m_RTTI = 0;
+Ogre::RuntimeClass Ogre::Resource::m_RTTI("Resource", &Ogre::BaseObject::m_RTTI, 100, 0);
 
 static_assert(sizeof(Ogre::Ogre_Resource_layout32) == 24, "sizeof mismatch for Ogre::Resource");
 static_assert(offsetof(Ogre::Ogre_Resource_layout32, mRefCount) == 4, "offset mismatch");

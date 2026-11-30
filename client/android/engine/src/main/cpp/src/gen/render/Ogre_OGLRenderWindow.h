@@ -16,19 +16,12 @@ public:
   OGLRenderWindow();
   OGLRenderWindow(Ogre::OGLRenderSystem*, _cg_ns_Ogre_RenderSystem_InitDesc&, bool);
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0]
-  virtual void release();  // vt[1]
-  virtual void addRef();  // vt[2]
-  virtual undefined4 getRefCount();  // vt[3]
-  virtual void _serialize(Ogre::Archive&, int);  // vt[4]
+  // vt[0][1][2][3][4][11][12][13] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~OGLRenderWindow();  // vt[5..6]
   virtual void deleteThis();  // vt[7]
   virtual void getSize(unsigned int&, unsigned int&);  // vt[8]
   virtual undefined4 beginScene();  // vt[9]
   virtual void endScene();  // vt[10]
-  virtual undefined4 isSuccessCreateRenderTarget();  // vt[11]
-  virtual undefined4 isSuccessCreateDSBuffer();  // vt[12]
-  virtual void setStretchRect(int, int, int, int, int, int, int, int);  // vt[13]
   virtual undefined4 present();  // vt[14]
   virtual undefined4 getHWnd();  // vt[15]
   virtual void onSizeOrMove();  // vt[16]

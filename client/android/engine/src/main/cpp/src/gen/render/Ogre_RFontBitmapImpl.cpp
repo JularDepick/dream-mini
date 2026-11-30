@@ -15,41 +15,14 @@ bool Ogre::RFontBitmapImpl::IsSameness(int, int, char const*, unsigned int)
   return (bool)0;
 }
 
-void Ogre::RFontBitmapImpl::GetFontSize(int&, int&)
-{
-}
 
-void Ogre::RFontBitmapImpl::SetCharSize(int, int)
-{
-}
 
-void Ogre::RFontBitmapImpl::GetLineInterval(float&)
-{
-}
 
-void Ogre::RFontBitmapImpl::SetLineInterval(float)
-{
-}
 
-void Ogre::RFontBitmapImpl::SetDrawAngle(float, float, float)
-{
-}
 
-void Ogre::RFontBitmapImpl::GetCharExtent(unsigned char const*, float&, float&)
-{
-}
 
-void Ogre::RFontBitmapImpl::GetTextExtent(char const*, float&, float&, bool)
-{
-}
 
-void Ogre::RFontBitmapImpl::GetTextExtentFitInWidth(char const*, float, float&, int&, bool, bool, int)
-{
-}
 
-void Ogre::RFontBitmapImpl::TextOutRect(char const*, _cg_tmpl_Ogre_TRect_float_const, float, float, bool, Ogre::ColorQuad const&, unsigned int, bool, float, Ogre::ColorQuad const&)
-{
-}
 
 void Ogre::RFontBitmapImpl::JustBeforeRender()
 {
@@ -71,23 +44,9 @@ void Ogre::RFontBitmapImpl::getCharSize(wchar_t, int&, int&)
 {
 }
 
-undefined4 Ogre::RFontBitmapImpl::checkGlyph(wchar_t)
-{
-  return (undefined4)0;
-}
 
-bool Ogre::RFontBitmapImpl::Init(Ogre::UIRenderer*, int, int, char const*, unsigned int)
-{
-  return (bool)0;
-}
 
-void Ogre::RFontBitmapImpl::GetCharExtent(wchar_t, float&, float&)
-{
-}
 
-void Ogre::RFontBitmapImpl::GetTextExtent(wchar_t const*, float&, float&, bool)
-{
-}
 
 undefined4 Ogre::RFontBitmapImpl::getCharBitmap(unsigned short, Ogre::FontGlyphSlot&)
 {

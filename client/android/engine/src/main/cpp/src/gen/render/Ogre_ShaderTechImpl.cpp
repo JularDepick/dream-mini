@@ -10,31 +10,11 @@ Ogre::ShaderTechImpl::~ShaderTechImpl()
 {
 }
 
-undefined4 Ogre::ShaderTechImpl::getRTTI()
-{
-  return (undefined4)0;
-}
 
-void Ogre::ShaderTechImpl::release()
-{
-}
 
-void Ogre::ShaderTechImpl::addRef()
-{
-}
 
-undefined4 Ogre::ShaderTechImpl::getRefCount()
-{
-  return (undefined4)0;
-}
 
-void Ogre::ShaderTechImpl::_serialize(Ogre::Archive&, int)
-{
-}
 
-void Ogre::ShaderTechImpl::deleteThis()
-{
-}
 
 void Ogre::ShaderTechImpl::init(Ogre::ContextMacro&, _cg_ns_Ogre_MaterialTemplate&, Ogre::FixedString&)
 {

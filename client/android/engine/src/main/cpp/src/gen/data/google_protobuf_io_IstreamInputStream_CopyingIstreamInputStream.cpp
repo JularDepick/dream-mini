@@ -19,6 +19,3 @@ int google::protobuf::io::IstreamInputStream::CopyingIstreamInputStream::Read(vo
   return (int)0;
 }
 
-void google::protobuf::io::IstreamInputStream::CopyingIstreamInputStream::Skip(int)
-{
-}

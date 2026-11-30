@@ -14,10 +14,6 @@ google::protobuf::EnumValueDescriptorProto::~EnumValueDescriptorProto()
 {
 }
 
-undefined4 google::protobuf::EnumValueDescriptorProto::GetTypeName()
-{
-  return (undefined4)0;
-}
 
 undefined4 google::protobuf::EnumValueDescriptorProto::New()
 {
@@ -32,13 +28,7 @@ void google::protobuf::EnumValueDescriptorProto::IsInitialized()
 {
 }
 
-void google::protobuf::EnumValueDescriptorProto::InitializationErrorString()
-{
-}
 
-void google::protobuf::EnumValueDescriptorProto::CheckTypeAndMergeFrom(google::protobuf::MessageLite const&)
-{
-}
 
 bool google::protobuf::EnumValueDescriptorProto::MergePartialFromCodedStream(google::protobuf::io::CodedInputStream*)
 {
@@ -74,22 +64,12 @@ void google::protobuf::EnumValueDescriptorProto::MergeFrom(google::protobuf::Mes
 {
 }
 
-void google::protobuf::EnumValueDescriptorProto::DiscardUnknownFields()
-{
-}
 
-void google::protobuf::EnumValueDescriptorProto::SpaceUsed()
-{
-}
 
 void google::protobuf::EnumValueDescriptorProto::SetCachedSize(int)
 {
 }
 
-google::protobuf::Reflection const *google::protobuf::EnumValueDescriptorProto::GetReflection() const
-{
-  return GetMetadata().reflection;
-}
 
 google::protobuf::Metadata google::protobuf::EnumValueDescriptorProto::GetMetadata() const
 {

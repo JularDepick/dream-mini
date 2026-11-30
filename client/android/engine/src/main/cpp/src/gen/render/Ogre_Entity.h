@@ -16,13 +16,9 @@ public:
   Entity();
   Entity(_cg_ns_Ogre_Entity&);
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0]
-  virtual void release();  // vt[1]
-  virtual void addRef();  // vt[2]
-  virtual undefined4 getRefCount();  // vt[3]
-  virtual void _serialize(Ogre::Archive&, int);  // vt[4]
+  // vt[1][2][3][4][7][20][21][23][24][28] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0]
   virtual ~Entity();  // vt[5..6]
-  virtual void deleteThis();  // vt[7]
   virtual void enableUVMask(bool, bool);  // vt[8]
   virtual void setLiuGuangTexture(Ogre::TextureData*);  // vt[9]
   virtual void setLiuGuangTexture(char const*);  // vt[10]
@@ -35,15 +31,10 @@ public:
   virtual void invalidWorldCache();  // vt[17]
   virtual void updateWorldCache();  // vt[18]
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
-  virtual void getMemStat(MemStat&);  // vt[20]
-  virtual void printMemStat(_cg_ph_sFILE*);  // vt[21]
   virtual void setCanSel(bool);  // vt[22]
-  virtual void setLayer(Ogre::RenderLayer);  // vt[23]
-  virtual void BuildDecalMesh(Ogre::BoxBound const&, Ogre::Vector3*, unsigned short*, int, int, int&, int&);  // vt[24]
   virtual void addRenderUsageBits(Ogre::RenderUsage);  // vt[25]
   virtual void clearRenderUsageBits(Ogre::RenderUsage);  // vt[26]
   virtual void getRenderPassRequired(Ogre::RenderPassDesc&);  // vt[27]
-  virtual void visitSceneRenderer(Ogre::SceneRenderer*);  // vt[28]
   virtual void setOverlay(int);  // vt[29] aligned-to-base:Ogre::RenderableObject own=Ogre::Entity::ResourceLoaded(Ogre::Resource*, void*)
   virtual void playMotion(char const*, bool, int, float);  // vt[30] unresolved aligned-to-base:Ogre::RenderableObject
   virtual void printMemStat_vt32(_cg_ph_sFILE*);  // vt[32]
@@ -158,7 +149,7 @@ public:
   void updateNoBindFather();  // 0x00ec2b5c
   bool zipLoad(char*, char const*);  // 0x00ec4450
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   static unsigned char ms_bShowBindObject;
   // ---- fields (offset / type / confidence), from struct-extract ----
   // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----

@@ -37,56 +37,17 @@ void Ogre::BindOjbectMotion::UpdateData(float, Ogre::Entity*)
 {
 }
 
-void Ogre::BindOjbectMotion::OnPause(bool, float, Ogre::Entity*)
-{
-}
 
-Ogre::ObjectMotion* Ogre::BindOjbectMotion::GetParent()
-{
-  return 0;
-}
 
-void Ogre::BindOjbectMotion::SetParent(Ogre::ObjectMotion*)
-{
-}
 
-void Ogre::BindOjbectMotion::OnRestartObject(Ogre::Entity*, float)
-{
-}
 
-void Ogre::BindOjbectMotion::SetLodLevel(Ogre::LOD_LEVEL)
-{
-}
 
-void Ogre::BindOjbectMotion::SetLodLevel(int)
-{
-}
 
-void Ogre::BindOjbectMotion::OnChildStart(Ogre::ObjectMotion*, Ogre::Entity*)
-{
-}
 
-void Ogre::BindOjbectMotion::OnChildEnd(Ogre::ObjectMotion*, Ogre::Entity*)
-{
-}
 
-void Ogre::BindOjbectMotion::OnChildStop(Ogre::ObjectMotion*, Ogre::Entity*)
-{
-}
 
-void Ogre::BindOjbectMotion::OnChildUpdate(Ogre::ObjectMotion*, float, Ogre::Entity*)
-{
-}
 
-Ogre::MotionObjLife* Ogre::BindOjbectMotion::GetLifeCtrl()
-{
-  return Ogre::RenderSlot::Ptr<Ogre::MotionObjLife>(this, 0x08, mLifeCtrlSlot);
-}
 
-undefined4 Ogre::BindOjbectMotion::GetState()
-{
-  return (undefined4)0;
-}
 
 static_assert(sizeof(Ogre::Ogre_BindOjbectMotion_layout32) == 100, "sizeof mismatch for Ogre::BindOjbectMotion");
 static_assert(offsetof(Ogre::Ogre_BindOjbectMotion_layout32, f0004_u32) == 4, "offset mismatch");

@@ -19,41 +19,14 @@ bool Ogre::RFontCommonImpl::IsSameness(int, int, char const*, unsigned int)
   return (bool)0;
 }
 
-void Ogre::RFontCommonImpl::GetFontSize(int&, int&)
-{
-}
 
-void Ogre::RFontCommonImpl::SetCharSize(int, int)
-{
-}
 
-void Ogre::RFontCommonImpl::GetLineInterval(float&)
-{
-}
 
-void Ogre::RFontCommonImpl::SetLineInterval(float)
-{
-}
 
-void Ogre::RFontCommonImpl::SetDrawAngle(float, float, float)
-{
-}
 
-void Ogre::RFontCommonImpl::GetCharExtent(unsigned char const*, float&, float&)
-{
-}
 
-void Ogre::RFontCommonImpl::GetTextExtent(char const*, float&, float&, bool)
-{
-}
 
-void Ogre::RFontCommonImpl::GetTextExtentFitInWidth(char const*, float, float&, int&, bool, bool, int)
-{
-}
 
-void Ogre::RFontCommonImpl::TextOutRect(char const*, _cg_tmpl_Ogre_TRect_float_const, float, float, bool, Ogre::ColorQuad const&, unsigned int, bool, float, Ogre::ColorQuad const&)
-{
-}
 
 void Ogre::RFontCommonImpl::JustBeforeRender()
 {
@@ -85,13 +58,7 @@ bool Ogre::RFontCommonImpl::Init(Ogre::UIRenderer*, int, int, char const*, unsig
   return (bool)0;
 }
 
-void Ogre::RFontCommonImpl::GetCharExtent(wchar_t, float&, float&)
-{
-}
 
-void Ogre::RFontCommonImpl::GetTextExtent(wchar_t const*, float&, float&, bool)
-{
-}
 
 void Ogre::RFontCommonImpl::destroyFontCache()
 {

@@ -19,98 +19,28 @@ void cv::MatOp_Solve::assign(cv::MatExpr const&, cv::Mat&, int)
 {
 }
 
-void cv::MatOp_Solve::roi(cv::MatExpr const&, cv::Range const&, cv::Range const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Solve::diag(cv::MatExpr const&, int, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Solve::augAssignAdd(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Solve::augAssignSubtract(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Solve::augAssignMultiply(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Solve::augAssignDivide(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Solve::augAssignAnd(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Solve::augAssignOr(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Solve::augAssignXor(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Solve::add(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Solve::add(cv::MatExpr const&, _cg_tmpl_cv_Scalar_double_const, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Solve::subtract(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Solve::subtract(_cg_tmpl_cv_Scalar_double_const, cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Solve::multiply(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&, double)
-{
-}
 
-void cv::MatOp_Solve::multiply(cv::MatExpr const&, double, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Solve::divide(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&, double)
-{
-}
 
-void cv::MatOp_Solve::divide(double, cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Solve::abs(cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Solve::transpose(cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Solve::matmul(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Solve::invert(cv::MatExpr const&, int, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Solve::size(cv::MatExpr const&)
-{
-}
 
-uint cv::MatOp_Solve::type(cv::MatExpr const&)
-{
-  return (uint)0;
-}
 
 void cv::MatOp_Solve::makeExpr(cv::MatExpr&, int, cv::Mat const&, cv::Mat const&)
 {

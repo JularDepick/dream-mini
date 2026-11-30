@@ -10,31 +10,11 @@ Ogre::OGLShaderProgram::~OGLShaderProgram()
 {
 }
 
-undefined4 Ogre::OGLShaderProgram::getRTTI()
-{
-  return (undefined4)0;
-}
 
-void Ogre::OGLShaderProgram::release()
-{
-}
 
-void Ogre::OGLShaderProgram::addRef()
-{
-}
 
-undefined4 Ogre::OGLShaderProgram::getRefCount()
-{
-  return (undefined4)0;
-}
 
-void Ogre::OGLShaderProgram::_serialize(Ogre::Archive&, int)
-{
-}
 
-void Ogre::OGLShaderProgram::deleteThis()
-{
-}
 
 void Ogre::OGLShaderProgram::cacheParamHandle()
 {

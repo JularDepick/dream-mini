@@ -14,10 +14,6 @@ google::protobuf::FieldDescriptorProto::~FieldDescriptorProto()
 {
 }
 
-undefined4 google::protobuf::FieldDescriptorProto::GetTypeName()
-{
-  return (undefined4)0;
-}
 
 undefined4 google::protobuf::FieldDescriptorProto::New()
 {
@@ -32,13 +28,7 @@ void google::protobuf::FieldDescriptorProto::IsInitialized()
 {
 }
 
-void google::protobuf::FieldDescriptorProto::InitializationErrorString()
-{
-}
 
-void google::protobuf::FieldDescriptorProto::CheckTypeAndMergeFrom(google::protobuf::MessageLite const&)
-{
-}
 
 bool google::protobuf::FieldDescriptorProto::MergePartialFromCodedStream(google::protobuf::io::CodedInputStream*)
 {
@@ -74,22 +64,12 @@ void google::protobuf::FieldDescriptorProto::MergeFrom(google::protobuf::Message
 {
 }
 
-void google::protobuf::FieldDescriptorProto::DiscardUnknownFields()
-{
-}
 
-void google::protobuf::FieldDescriptorProto::SpaceUsed()
-{
-}
 
 void google::protobuf::FieldDescriptorProto::SetCachedSize(int)
 {
 }
 
-google::protobuf::Reflection const *google::protobuf::FieldDescriptorProto::GetReflection() const
-{
-  return GetMetadata().reflection;
-}
 
 google::protobuf::Metadata google::protobuf::FieldDescriptorProto::GetMetadata() const
 {

@@ -18,12 +18,11 @@ public:
   CopyingOutputStreamAdaptor();
   CopyingOutputStreamAdaptor(google::protobuf::io::CopyingOutputStream*, int);
   // ---- virtual functions, in vtable slot order ----
+  // vt[5][6] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~CopyingOutputStreamAdaptor();  // vt[0..1]
   virtual bool Next(void**, int*);  // vt[2]
   virtual void BackUp(int);  // vt[3]
   virtual void ByteCount();  // vt[4] aligned-to-base:google::protobuf::io::ZeroCopyOutputStream
-  virtual undefined4 WriteAliasedRaw(void const*, int);  // vt[5]
-  virtual undefined4 AllowsAliasing();  // vt[6]
   // ---- non-virtual member functions ----
   void AllocateBufferIfNeeded();  // 0x0166e1ca
   void Flush();  // 0x0166e1c2

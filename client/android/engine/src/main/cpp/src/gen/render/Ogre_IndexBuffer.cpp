@@ -2,10 +2,11 @@
 // 逐函数对照 temp/trials/decompile-all/out/Ogre__IndexBuffer.c
 // (getRTTI 0x00e81d2c; 原库本类没有其它自有函数).
 #include "gen/render/Ogre_IndexBuffer.h"
+#include "gen/render/Ogre_RuntimeClass.h"
 
 namespace Ogre {
 
-unsigned int Ogre::IndexBuffer::m_RTTI = 0;
+Ogre::RuntimeClass Ogre::IndexBuffer::m_RTTI("IndexBuffer", &Ogre::Resource::m_RTTI, 100, 0);
 
 // ---- IndexBuffer 构造 @ (原库无符号, 生成器补齐)
 IndexBuffer::IndexBuffer()
@@ -20,9 +21,9 @@ IndexBuffer::~IndexBuffer()
 // ---- getRTTI @ 00e81d2c
 // 原库: ldr r0,[pc,#4] 池字 0x00d37c56 (池在 0x00e81d34); add r0,pc (PC=指令地址+4);
 // ldr r0,[r0] 读指针槽. Unicorn 实跑返回 0x020c9c50 (temp/render16/oracle.py).
-undefined4 IndexBuffer::getRTTI()
+Ogre::RuntimeClass const* Ogre::IndexBuffer::getRTTI() const
 {
-  return (undefined4)(uintptr_t)&Ogre::IndexBuffer::m_RTTI;
+  return &Ogre::IndexBuffer::m_RTTI;
 }
 
 }

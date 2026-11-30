@@ -17,13 +17,11 @@ public:
   DescriptorProto_ExtensionRange();
   DescriptorProto_ExtensionRange(google::protobuf::DescriptorProto_ExtensionRange const&);
   // ---- virtual functions, in vtable slot order ----
+  // vt[2][6][7][15][16][18] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~DescriptorProto_ExtensionRange();  // vt[0..1]
-  virtual undefined4 GetTypeName();  // vt[2]
   virtual undefined4 New();  // vt[3]
   virtual void Clear();  // vt[4]
   virtual void IsInitialized();  // vt[5] aligned-to-base:google::protobuf::Message
-  virtual void InitializationErrorString();  // vt[6] aligned-to-base:google::protobuf::Message
-  virtual void CheckTypeAndMergeFrom(google::protobuf::MessageLite const&);  // vt[7]
   virtual bool MergePartialFromCodedStream(google::protobuf::io::CodedInputStream*);  // vt[8]
   virtual int ByteSize() const;  // vt[9] aligned-to-base:google::protobuf::Message
   virtual void SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*);  // vt[10]
@@ -31,10 +29,7 @@ public:
   virtual undefined4 GetCachedSize();  // vt[12]
   virtual void CopyFrom(google::protobuf::Message const&);  // vt[13]
   virtual void MergeFrom(google::protobuf::Message const&);  // vt[14]
-  virtual void DiscardUnknownFields();  // vt[15]
-  virtual void SpaceUsed();  // vt[16]
   virtual void SetCachedSize(int);  // vt[17]
-  virtual google::protobuf::Reflection const *GetReflection() const;  // vt[18]
   virtual google::protobuf::Metadata GetMetadata() const;  // vt[19]
   // ---- non-virtual member functions ----
   void CopyFrom(google::protobuf::DescriptorProto_ExtensionRange const&);  // 0x0164df14

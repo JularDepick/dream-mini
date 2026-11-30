@@ -24,13 +24,7 @@ undefined4 Ogre::ResLoadThread::_run()
   return (undefined4)0;
 }
 
-void Ogre::ResLoadThread::_onThreadStart()
-{
-}
 
-void Ogre::ResLoadThread::_onThreadEnd()
-{
-}
 
 int Ogre::ResLoadThread::getClassName()
 {

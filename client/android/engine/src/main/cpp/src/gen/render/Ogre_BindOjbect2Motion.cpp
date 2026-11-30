@@ -54,13 +54,7 @@ void Ogre::BindOjbect2Motion::OnRestartObject(Ogre::Entity*, float)
 {
 }
 
-void Ogre::BindOjbect2Motion::SetLodLevel(Ogre::LOD_LEVEL)
-{
-}
 
-void Ogre::BindOjbect2Motion::SetLodLevel(int)
-{
-}
 
 void Ogre::BindOjbect2Motion::OnChildStart(Ogre::ObjectMotion*, Ogre::Entity*)
 {
@@ -78,15 +72,7 @@ void Ogre::BindOjbect2Motion::OnChildUpdate(Ogre::ObjectMotion*, float, Ogre::En
 {
 }
 
-Ogre::MotionObjLife* Ogre::BindOjbect2Motion::GetLifeCtrl()
-{
-  return Ogre::RenderSlot::Ptr<Ogre::MotionObjLife>(this, 0x08, mLifeCtrlSlot);
-}
 
-undefined4 Ogre::BindOjbect2Motion::GetState()
-{
-  return (undefined4)0;
-}
 
 void Ogre::BindOjbect2Motion::SetNodePause(Ogre::MovableObject*, bool, float)
 {

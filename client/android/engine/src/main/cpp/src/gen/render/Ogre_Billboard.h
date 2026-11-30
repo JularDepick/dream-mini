@@ -23,34 +23,13 @@ public:
   Billboard();
   Billboard(Ogre::BillboardData*);
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0] orig 0x00e90be0
-  virtual void release();  // vt[1] 原库未覆盖
-  virtual void addRef();  // vt[2] 原库未覆盖
-  virtual undefined4 getRefCount();  // vt[3] 原库未覆盖
-  virtual void _serialize(Ogre::Archive&, int);  // vt[4] 原库未覆盖
+  // vt[1][2][3][4][7][8][9][10][13][14][15][16][17][18][20][21][22][23][24][25][26][28] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0] orig 0x00e90be0
   virtual ~Billboard();  // vt[5..6] orig 0x00e90c14
-  virtual void deleteThis();  // vt[7] 原库未覆盖
-  virtual void enableUVMask(bool, bool);  // vt[8] 原库未覆盖
-  virtual void setLiuGuangTexture(Ogre::TextureData*);  // vt[9] 原库未覆盖
-  virtual void setLiuGuangTexture(char const*);  // vt[10] 原库未覆盖
   virtual void update(unsigned int);  // vt[11] orig 0x00e9133c
   virtual void resetUpdate(bool, unsigned int);  // vt[12] orig 0x00e90c04
-  virtual void attachToScene(Ogre::GameScene*, bool);  // vt[13] 原库未覆盖
-  virtual void detachFromScene();  // vt[14] 原库未覆盖
-  virtual void intersectRay(Ogre::IntersectType, Ogre::Ray const&, float*);  // vt[15] 原库未覆盖
-  virtual undefined4 getAnchorWorldMatrix(int);  // vt[16] 原库未覆盖
-  virtual void invalidWorldCache();  // vt[17] 原库未覆盖
-  virtual void updateWorldCache();  // vt[18] 原库未覆盖
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19] orig 0x00e91934
-  virtual void getMemStat(MemStat&);  // vt[20] 原库未覆盖
-  virtual void printMemStat(_cg_ph_sFILE*);  // vt[21] 原库未覆盖
-  virtual void setCanSel(bool);  // vt[22] 原库未覆盖
-  virtual void setLayer(Ogre::RenderLayer);  // vt[23] 原库未覆盖
-  virtual void BuildDecalMesh(Ogre::BoxBound const&, Ogre::Vector3*, unsigned short*, int, int, int&, int&);  // vt[24] 原库未覆盖
-  virtual void addRenderUsageBits(Ogre::RenderUsage);  // vt[25] 原库未覆盖
-  virtual void clearRenderUsageBits(Ogre::RenderUsage);  // vt[26] 原库未覆盖
   virtual void getRenderPassRequired(Ogre::RenderPassDesc&);  // vt[27] orig 0x00e90bec
-  virtual void visitSceneRenderer(Ogre::SceneRenderer*);  // vt[28] 原库未覆盖
   virtual void setOverlay(int);  // vt[29] descendant 覆盖
   virtual void playMotion(char const*, bool, int, float);  // vt[30] descendant 覆盖
   virtual void printMemStat_vt31(_cg_ph_sFILE*);  // vt[31] DebugObject 分表 thunk
@@ -59,7 +38,7 @@ public:
   void updateBillboard2(unsigned int);  // 0x00e90ec8
   void fillBillboardVert2(Ogre::BillboardVerts*, unsigned short*);  // 0x00e913fc
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- fields (具名成员, 原库 32 位偏移以注释为准) ----
   void* mDebugVptr;                 // 原库 +0xe0: DebugObject 二级基类虚指针锚点(64 位覆盖风险见 RenderableObject 注释)
   unsigned char _pad_00e4[20];      // 原库 +0xe4..0xf7

@@ -17,22 +17,14 @@ public:
   RenderTexture(Ogre::RenderSurfaceSetUp const&);
   RenderTexture(Ogre::TextureDesc const&, Ogre::HardwareBufferUsage const&);
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0]
-  virtual void release();  // vt[1]
-  virtual void addRef();  // vt[2]
-  virtual undefined4 getRefCount();  // vt[3]
-  virtual void _serialize(Ogre::Archive&, int);  // vt[4]
+  // vt[1][2][3][4][7][12][14][15][16] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0]
   virtual ~RenderTexture();  // vt[5..6]
-  virtual void deleteThis();  // vt[7]
   virtual void getDesc(Ogre::TextureDesc&);  // vt[8]
   virtual int getHardwareTexture();  // vt[9] aligned-to-base:Ogre::Texture
   virtual undefined4 lock(unsigned int, unsigned int, bool, Ogre::LockResult&);  // vt[10]
   virtual void unlock(unsigned int, unsigned int);  // vt[11]
-  virtual undefined4 getAlphaTexture();  // vt[12]
   virtual void getMemStat(MemStat&);  // vt[13]
-  virtual void printMemStat(_cg_ph_sFILE*);  // vt[14]
-  virtual void UpdateSelf(float);  // vt[15]
-  virtual undefined4 isLoaded();  // vt[16]
   virtual void genMipmaps(int, int, int);  // vt[17] inferred
   virtual void convertToBit16(int);  // vt[18] unresolved aligned-to-base:Ogre::Texture own=typeinfo for Ogre::RenderTexture
   virtual void printMemStat_vt19(_cg_ph_sFILE*);  // vt[19]
@@ -40,7 +32,7 @@ public:
   undefined4 getRenderTarget();  // 0x00ef1574
   undefined4 newObject();  // 0x00ef1558
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[5];
   // f0005_unknown: width unknown (guess)

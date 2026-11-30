@@ -18,12 +18,11 @@ public:
   ArrayOutputStream();
   ArrayOutputStream(void*, int, int);
   // ---- virtual functions, in vtable slot order ----
+  // vt[5][6] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~ArrayOutputStream();  // vt[0..1]
   virtual bool Next(void**, int*);  // vt[2]
   virtual void BackUp(int);  // vt[3]
   virtual void ByteCount();  // vt[4]
-  virtual undefined4 WriteAliasedRaw(void const*, int);  // vt[5]
-  virtual undefined4 AllowsAliasing();  // vt[6]
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[16];
   unsigned int f0010_u32;  // high

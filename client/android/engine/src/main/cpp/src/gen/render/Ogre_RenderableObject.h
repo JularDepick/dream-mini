@@ -19,24 +19,12 @@ class RenderableObject : public Ogre::MovableObject
 public:
   RenderableObject();
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0] orig 0x007843b0
-  virtual void release();  // vt[1] 原库未覆盖
-  virtual void addRef();  // vt[2] 原库未覆盖
-  virtual undefined4 getRefCount();  // vt[3] 原库未覆盖
-  virtual void _serialize(Ogre::Archive&, int);  // vt[4] 原库未覆盖
+  // vt[1][2][3][4][7][11][12][13][14][15][16][17][18] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0] orig 0x007843b0
   virtual ~RenderableObject();  // vt[5..6] 原库未覆盖
-  virtual void deleteThis();  // vt[7] 原库未覆盖
   virtual void enableUVMask(bool, bool);  // vt[8] orig 0x007843bc
   virtual void setLiuGuangTexture(Ogre::TextureData*);  // vt[9] orig 0x007843c0
   virtual void setLiuGuangTexture(char const*);  // vt[10] orig 0x007843c4
-  virtual void update(unsigned int);  // vt[11] 原库未覆盖
-  virtual void resetUpdate(bool, unsigned int);  // vt[12] 原库未覆盖
-  virtual void attachToScene(Ogre::GameScene*, bool);  // vt[13] 原库未覆盖
-  virtual void detachFromScene();  // vt[14] 原库未覆盖
-  virtual void intersectRay(Ogre::IntersectType, Ogre::Ray const&, float*);  // vt[15] 原库未覆盖
-  virtual undefined4 getAnchorWorldMatrix(int);  // vt[16] 原库未覆盖
-  virtual void invalidWorldCache();  // vt[17] 原库未覆盖
-  virtual void updateWorldCache();  // vt[18] 原库未覆盖
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&) = 0;  // vt[19] __cxa_pure_virtual
   virtual void getMemStat(MemStat&);  // vt[20] orig 0x00e98690
   virtual void printMemStat(_cg_ph_sFILE*);  // vt[21] orig 0x00e98660
@@ -53,7 +41,7 @@ public:
   // ---- non-virtual member functions ----
   unsigned char getCanSel();  // 0x00e986ac
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- fields (具名成员, 原库 32 位偏移以注释为准) ----
   void* mDebugVptr;              // 原库 +0xe0: DebugObject 二级基类虚指针锚点.
       // 32 位镜像存 ZTV 组 +0x84 处的 _ZThn224 分表; 64 位覆盖风险见类注释.

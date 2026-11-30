@@ -2,6 +2,7 @@
 // 逐函数对照 temp/trials/decompile-all/out/Ogre__Texture.c (0x00e7c128..0x00e7c1d8),
 // 构造/析构另用 capstone 反汇编逐条核对.
 #include "gen/render/Ogre_Texture.h"
+#include "gen/render/Ogre_RuntimeClass.h"
 
 #include "gen/fs/MemStat.h"
 #include "ogre/core/OgreFixedString.h"
@@ -9,9 +10,9 @@
 namespace Ogre {
 
 // ---- getRTTI @ 00e7c128
-undefined4 Texture::getRTTI()
+Ogre::RuntimeClass const* Ogre::Texture::getRTTI() const
 {
-  return (undefined4)(uintptr_t)&Ogre::Texture::m_RTTI;
+  return &Ogre::Texture::m_RTTI;
 }
 
 // ---- getAlphaTexture @ 00e7c134
@@ -70,30 +71,10 @@ Texture::~Texture()
 
 // ---- ~Texture_2 @ 00e7c1b8
 // 原库 deleting destructor 由编译器生成, 标准 C++ 析构已覆盖该语义.
-void Texture::release()
-{
-  Ogre::Resource::release();
-}
 
-void Texture::addRef()
-{
-  Ogre::Resource::addRef();
-}
 
-undefined4 Texture::getRefCount()
-{
-  return Ogre::Resource::getRefCount();
-}
 
-void Texture::_serialize(Ogre::Archive& a, int v)
-{
-  Ogre::Resource::_serialize(a, v);
-}
 
-void Texture::deleteThis()
-{
-  Ogre::Resource::deleteThis();
-}
 
 // ---- genMipmaps / convertToBit16: 原库 Texture 层未给出实现体, 由派生类覆盖.
 void Texture::genMipmaps(int, int, int)
@@ -106,7 +87,7 @@ void Texture::convertToBit16(int)
   return;
 }
 
-unsigned int Texture::m_RTTI = 0;
+Ogre::RuntimeClass Ogre::Texture::m_RTTI("Texture", &Ogre::Resource::m_RTTI, 100, 0);
 
 static_assert(sizeof(Ogre::Ogre_Texture_layout32) == 0x18, "sizeof mismatch for Ogre::Texture");
 static_assert(offsetof(Ogre::Ogre_Texture_layout32, refCount) == 0x04, "offset mismatch");

@@ -19,98 +19,34 @@ void cv::MatOp_Bin::assign(cv::MatExpr const&, cv::Mat&, int)
 {
 }
 
-void cv::MatOp_Bin::roi(cv::MatExpr const&, cv::Range const&, cv::Range const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Bin::diag(cv::MatExpr const&, int, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Bin::augAssignAdd(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Bin::augAssignSubtract(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Bin::augAssignMultiply(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Bin::augAssignDivide(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Bin::augAssignAnd(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Bin::augAssignOr(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Bin::augAssignXor(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Bin::add(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Bin::add(cv::MatExpr const&, _cg_tmpl_cv_Scalar_double_const, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Bin::subtract(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Bin::subtract(_cg_tmpl_cv_Scalar_double_const, cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Bin::multiply(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&, double)
-{
-}
 
 void cv::MatOp_Bin::multiply(cv::MatExpr const&, double, cv::MatExpr&)
 {
 }
 
-void cv::MatOp_Bin::divide(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&, double)
-{
-}
 
 void cv::MatOp_Bin::divide(double, cv::MatExpr const&, cv::MatExpr&)
 {
 }
 
-void cv::MatOp_Bin::abs(cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Bin::transpose(cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Bin::matmul(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Bin::invert(cv::MatExpr const&, int, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Bin::size(cv::MatExpr const&)
-{
-}
 
-uint cv::MatOp_Bin::type(cv::MatExpr const&)
-{
-  return (uint)0;
-}
 
 void cv::MatOp_Bin::makeExpr(cv::MatExpr&, char, cv::Mat const&, cv::Mat const&, double)
 {

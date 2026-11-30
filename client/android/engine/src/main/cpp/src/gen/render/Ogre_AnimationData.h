@@ -15,13 +15,10 @@ class AnimationData : public Ogre::BaseAnimationData
 public:
   AnimationData();
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0]
-  virtual void release();  // vt[1]
-  virtual void addRef();  // vt[2]
-  virtual undefined4 getRefCount();  // vt[3]
+  // vt[1][2][3][7] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0]
   virtual void _serialize(Ogre::Archive&, int);  // vt[4]
   virtual ~AnimationData();  // vt[5..6]
-  virtual void deleteThis();  // vt[7]
   virtual undefined4 getType();  // vt[8]
   // ---- non-virtual member functions ----
   void addBoneTrack(Ogre::BoneTrack*);  // 0x00eb99ac
@@ -39,7 +36,7 @@ public:
   void reCreateByBoneChange(_cg_tmpl_std_map_Ogre_FixedString_int_std_less_Ogre_FixedString_std_allocator_std_pair_Ogre_FixedString_const_int);  // 0x00eb9b88
   void setEndTime(int, unsigned int);  // 0x00eb9738
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[3];
   unsigned char f0003_u8;  // certain

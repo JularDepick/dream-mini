@@ -15,13 +15,10 @@ class ParticleEmitterData : public Ogre::Resource
 public:
   ParticleEmitterData();
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0]
-  virtual void release();  // vt[1]
-  virtual void addRef();  // vt[2]
-  virtual undefined4 getRefCount();  // vt[3]
+  // vt[1][2][3][7] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0]
   virtual void _serialize(Ogre::Archive&, int);  // vt[4]
   virtual ~ParticleEmitterData();  // vt[5..6]
-  virtual void deleteThis();  // vt[7]
   // ---- non-virtual member functions ----
   void genParticle(Ogre::Particle&, Ogre::ParticleEmitterFrameData const&);  // 0x00e6cdb0
   void genParticleCircle(Ogre::Particle&, Ogre::ParticleEmitterFrameData const&);  // 0x00e69ffc
@@ -40,7 +37,7 @@ public:
   void prepareSimpleGenParticle(Ogre::ParticleEmitterFrameData&, Ogre::Matrix4 const&);  // 0x00e68c70
   void transformDirRandom(Ogre::Particle&, Ogre::ParticleEmitterFrameData const&);  // 0x00e68ca0
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   static unsigned int m_Rand;
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[8];

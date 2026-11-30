@@ -1,6 +1,7 @@
 // class: Ogre::EntityData
 // 逐函数对照 temp/trials/decompile-all/out/Ogre__EntityData.c (0x00ec7524..0x00ec791c).
 #include "gen/render/Ogre_EntityData.h"
+#include "gen/render/Ogre_RuntimeClass.h"
 
 #include "gen/render/Ogre_Archive.h"
 #include "gen/render/Ogre_EntityMotionData.h"
@@ -34,9 +35,9 @@ static void serializeMotionDatas(Ogre::Archive& archive, std::vector<Ogre::Entit
 }
 
 // ---- getRTTI @ 00ec7524
-undefined4 EntityData::getRTTI()
+Ogre::RuntimeClass const* Ogre::EntityData::getRTTI() const
 {
-  return (undefined4)(uintptr_t)&Ogre::EntityData::m_RTTI;
+  return &Ogre::EntityData::m_RTTI;
 }
 
 // ---- EntityData @ 00ec75f4
@@ -125,12 +126,8 @@ void EntityData::_serialize(Ogre::Archive& archive, int)
 }
 
 // 原库继承未覆盖, 转发 Resource.
-void EntityData::release() { Ogre::Resource::release(); }
-void EntityData::addRef() { Ogre::Resource::addRef(); }
-undefined4 EntityData::getRefCount() { return Ogre::Resource::getRefCount(); }
-void EntityData::deleteThis() { Ogre::Resource::deleteThis(); }
 
-unsigned int EntityData::m_RTTI = 0;
+Ogre::RuntimeClass Ogre::EntityData::m_RTTI("EntityData", &Ogre::Resource::m_RTTI, 100, 0);
 
 static_assert(sizeof(Ogre::Ogre_EntityData_layout32) == 0x30, "sizeof mismatch for Ogre::EntityData");
 static_assert(offsetof(Ogre::Ogre_EntityData_layout32, mUnk10) == 0x10, "offset mismatch");

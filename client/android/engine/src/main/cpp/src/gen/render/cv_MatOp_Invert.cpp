@@ -19,98 +19,31 @@ void cv::MatOp_Invert::assign(cv::MatExpr const&, cv::Mat&, int)
 {
 }
 
-void cv::MatOp_Invert::roi(cv::MatExpr const&, cv::Range const&, cv::Range const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Invert::diag(cv::MatExpr const&, int, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Invert::augAssignAdd(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Invert::augAssignSubtract(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Invert::augAssignMultiply(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Invert::augAssignDivide(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Invert::augAssignAnd(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Invert::augAssignOr(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Invert::augAssignXor(cv::MatExpr const&, cv::Mat&)
-{
-}
 
-void cv::MatOp_Invert::add(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Invert::add(cv::MatExpr const&, _cg_tmpl_cv_Scalar_double_const, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Invert::subtract(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Invert::subtract(_cg_tmpl_cv_Scalar_double_const, cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Invert::multiply(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&, double)
-{
-}
 
-void cv::MatOp_Invert::multiply(cv::MatExpr const&, double, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Invert::divide(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&, double)
-{
-}
 
-void cv::MatOp_Invert::divide(double, cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Invert::abs(cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Invert::transpose(cv::MatExpr const&, cv::MatExpr&)
-{
-}
 
 void cv::MatOp_Invert::matmul(cv::MatExpr const&, cv::MatExpr const&, cv::MatExpr&)
 {
 }
 
-void cv::MatOp_Invert::invert(cv::MatExpr const&, int, cv::MatExpr&)
-{
-}
 
-void cv::MatOp_Invert::size(cv::MatExpr const&)
-{
-}
 
-uint cv::MatOp_Invert::type(cv::MatExpr const&)
-{
-  return (uint)0;
-}
 
 void cv::MatOp_Invert::makeExpr(cv::MatExpr&, int, cv::Mat const&)
 {

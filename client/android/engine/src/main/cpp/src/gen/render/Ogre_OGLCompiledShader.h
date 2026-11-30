@@ -16,13 +16,8 @@ public:
   OGLCompiledShader();
   OGLCompiledShader(Ogre::COMPILED_TYPE);
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0]
-  virtual void release();  // vt[1]
-  virtual void addRef();  // vt[2]
-  virtual undefined4 getRefCount();  // vt[3]
-  virtual void _serialize(Ogre::Archive&, int);  // vt[4]
+  // vt[0][1][2][3][4][7] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~OGLCompiledShader();  // vt[5..6]
-  virtual void deleteThis();  // vt[7]
   virtual void compileCode(_cg_ns_Ogre_MaterialTemplate*, Ogre::ContextMacro&, char const*);  // vt[8]
   virtual undefined4 onCreate();  // vt[9]
   virtual void onLostDevice();  // vt[10]

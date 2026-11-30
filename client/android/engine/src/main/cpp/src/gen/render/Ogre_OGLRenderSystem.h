@@ -15,6 +15,7 @@ class OGLRenderSystem : public Ogre::RenderSystem
 public:
   OGLRenderSystem();
   // ---- virtual functions, in vtable slot order ----
+  // vt[27][28] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   ~OGLRenderSystem();  // no vtable slot seen for the destructor
   virtual int initialise(_cg_ns_Ogre_RenderSystem_InitDesc&);  // vt[0]
   virtual void shutdown();  // vt[1]
@@ -43,8 +44,6 @@ public:
   virtual void draw(Ogre::PrimitiveType, unsigned int, unsigned int, Ogre::HardwareBuffer*, unsigned int, unsigned int);  // vt[24]
   virtual bool isTextureFormatSupported(Ogre::PixelFormat);  // vt[25]
   virtual void GetScreenColor(int, int);  // vt[26]
-  virtual undefined4 getD3DDevice();  // vt[27]
-  virtual void setCurRenderTarget(Ogre::RenderTarget*);  // vt[28]
   // ---- non-virtual member functions ----
   void DestroyOpenGLDevice();  // 0x00f84ba0
   undefined4 InitOpenGLDevice();  // 0x00f84b9c

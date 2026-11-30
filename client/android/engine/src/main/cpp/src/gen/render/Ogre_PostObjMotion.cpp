@@ -37,56 +37,17 @@ void Ogre::PostObjMotion::UpdateData(float, Ogre::Entity*)
 {
 }
 
-void Ogre::PostObjMotion::OnPause(bool, float, Ogre::Entity*)
-{
-}
 
-Ogre::ObjectMotion* Ogre::PostObjMotion::GetParent()
-{
-  return 0;
-}
 
-void Ogre::PostObjMotion::SetParent(Ogre::ObjectMotion*)
-{
-}
 
-void Ogre::PostObjMotion::OnRestartObject(Ogre::Entity*, float)
-{
-}
 
-void Ogre::PostObjMotion::SetLodLevel(Ogre::LOD_LEVEL)
-{
-}
 
-void Ogre::PostObjMotion::SetLodLevel(int)
-{
-}
 
-void Ogre::PostObjMotion::OnChildStart(Ogre::ObjectMotion*, Ogre::Entity*)
-{
-}
 
-void Ogre::PostObjMotion::OnChildEnd(Ogre::ObjectMotion*, Ogre::Entity*)
-{
-}
 
-void Ogre::PostObjMotion::OnChildStop(Ogre::ObjectMotion*, Ogre::Entity*)
-{
-}
 
-void Ogre::PostObjMotion::OnChildUpdate(Ogre::ObjectMotion*, float, Ogre::Entity*)
-{
-}
 
-Ogre::MotionObjLife* Ogre::PostObjMotion::GetLifeCtrl()
-{
-  return Ogre::RenderSlot::Ptr<Ogre::MotionObjLife>(this, 0x08, mLifeCtrlSlot);
-}
 
-undefined4 Ogre::PostObjMotion::GetState()
-{
-  return (undefined4)0;
-}
 
 void Ogre::PostObjMotion::ResourceLoaded(Ogre::Resource*, void*)
 {

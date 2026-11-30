@@ -10,9 +10,6 @@ Ogre::VehicleArticulationController::~VehicleArticulationController()
 {
 }
 
-void Ogre::VehicleArticulationController::update(float, physx::PxVehicleWheelQueryResult const&, physx::PxVehicleWheels&)
-{
-}
 
 void Ogre::VehicleArticulationController::update(float, Ogre::VehicleArticulation&)
 {

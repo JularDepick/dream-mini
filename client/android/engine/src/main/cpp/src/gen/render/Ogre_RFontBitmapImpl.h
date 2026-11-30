@@ -15,26 +15,14 @@ class RFontBitmapImpl : public Ogre::RFontBase
 public:
   RFontBitmapImpl();
   // ---- virtual functions, in vtable slot order ----
+  // vt[3][4][5][6][7][8][9][10][11][17][18][19][20] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~RFontBitmapImpl();  // vt[0..1]
   virtual bool IsSameness(int, int, char const*, unsigned int);  // vt[2]
-  virtual void GetFontSize(int&, int&);  // vt[3]
-  virtual void SetCharSize(int, int);  // vt[4]
-  virtual void GetLineInterval(float&);  // vt[5]
-  virtual void SetLineInterval(float);  // vt[6]
-  virtual void SetDrawAngle(float, float, float);  // vt[7]
-  virtual void GetCharExtent(unsigned char const*, float&, float&);  // vt[8]
-  virtual void GetTextExtent(char const*, float&, float&, bool);  // vt[9]
-  virtual void GetTextExtentFitInWidth(char const*, float, float&, int&, bool, bool, int);  // vt[10]
-  virtual void TextOutRect(char const*, _cg_tmpl_Ogre_TRect_float_const, float, float, bool, Ogre::ColorQuad const&, unsigned int, bool, float, Ogre::ColorQuad const&);  // vt[11]
   virtual void JustBeforeRender();  // vt[12]
   virtual void TextureMap(wchar_t, _cg_tmpl_Ogre_TRect_float, Ogre::FontGlyphSlot&);  // vt[13]
   virtual void getFontParam(Ogre::RFontParam&);  // vt[14]
   virtual void getCharSize(unsigned char const*, int&, int&);  // vt[15]
   virtual void getCharSize(wchar_t, int&, int&);  // vt[16]
-  virtual undefined4 checkGlyph(wchar_t);  // vt[17]
-  virtual bool Init(Ogre::UIRenderer*, int, int, char const*, unsigned int);  // vt[18]
-  virtual void GetCharExtent(wchar_t, float&, float&);  // vt[19]
-  virtual void GetTextExtent(wchar_t const*, float&, float&, bool);  // vt[20]
   virtual undefined4 getCharBitmap(unsigned short, Ogre::FontGlyphSlot&);  // vt[21]
   virtual void _vt22();  // vt[22] unresolved
   virtual void _vt23();  // vt[23] unresolved own=typeinfo for Ogre::RFontBitmapImpl

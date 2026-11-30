@@ -14,27 +14,10 @@ Ogre::OGLTextureRenderTarget::~OGLTextureRenderTarget()
 {
 }
 
-undefined4 Ogre::OGLTextureRenderTarget::getRTTI()
-{
-  return (undefined4)0;
-}
 
-void Ogre::OGLTextureRenderTarget::release()
-{
-}
 
-void Ogre::OGLTextureRenderTarget::addRef()
-{
-}
 
-undefined4 Ogre::OGLTextureRenderTarget::getRefCount()
-{
-  return (undefined4)0;
-}
 
-void Ogre::OGLTextureRenderTarget::_serialize(Ogre::Archive&, int)
-{
-}
 
 void Ogre::OGLTextureRenderTarget::deleteThis()
 {

@@ -15,8 +15,8 @@ class DirVisitorCopy : public Ogre::DirVisitor
 public:
   DirVisitorCopy();
   // ---- virtual functions, in vtable slot order ----
+  // vt[1] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual void handleDirBegin(char const*);  // vt[0]
-  virtual void handleDir(char const*);  // vt[1]
   virtual void handleFile(char const*);  // vt[2]
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[8];

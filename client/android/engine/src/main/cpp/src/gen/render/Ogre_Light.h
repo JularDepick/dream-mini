@@ -30,23 +30,10 @@ public:
   Light(Ogre::LightType type);
   Light(Ogre::LightData* data);
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0] orig 0x00e96384
-  virtual void release();  // vt[1] 原库未覆盖
-  virtual void addRef();  // vt[2] 原库未覆盖
-  virtual undefined4 getRefCount();  // vt[3] 原库未覆盖
+  // vt[1][2][3][7][8][9][10][11][12][13][14][15][16][17] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0] orig 0x00e96384
   virtual void _serialize(Ogre::Archive&, int);  // vt[4] orig 0x00e9660c
   virtual ~Light();  // vt[5..6] orig 0x00e963d8
-  virtual void deleteThis();  // vt[7] 原库未覆盖
-  virtual void enableUVMask(bool, bool);  // vt[8] 原库未覆盖
-  virtual void setLiuGuangTexture(Ogre::TextureData*);  // vt[9] 原库未覆盖
-  virtual void setLiuGuangTexture(char const*);  // vt[10] 原库未覆盖
-  virtual void update(unsigned int);  // vt[11] 原库未覆盖
-  virtual void resetUpdate(bool, unsigned int);  // vt[12] 原库未覆盖
-  virtual void attachToScene(Ogre::GameScene*, bool);  // vt[13] 原库未覆盖
-  virtual void detachFromScene();  // vt[14] 原库未覆盖
-  virtual void intersectRay(Ogre::IntersectType, Ogre::Ray const&, float*);  // vt[15] 原库未覆盖
-  virtual undefined4 getAnchorWorldMatrix(int);  // vt[16] 原库未覆盖
-  virtual void invalidWorldCache();  // vt[17] 原库未覆盖
   virtual void updateWorldCache();  // vt[18] orig 0x00e96398
   virtual void prepare(Ogre::SceneRenderer*, unsigned int);  // vt[19] orig 0x00e96390
   virtual void queryShaderEnv(Ogre::ShaderEnvData&, Ogre::Matrix4 const&);  // vt[20] orig 0x00e96394
@@ -57,7 +44,7 @@ public:
   void enableShadow();  // 0x00e968cc
   void setDirection(Ogre::Vector3 const&);  // 0x00e968dc
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- fields (具名成员, 原库 32 位偏移以注释为准) ----
   unsigned int mLightType;      // 原库 +0xe0, 取自 LightData+0x14 或构造参数
   unsigned char mShadow;        // 原库 +0xe4

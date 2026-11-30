@@ -2,6 +2,8 @@
 // 逐函数对照 temp/trials/decompile-all/out/Ogre__Light.c (0x00e96384..0x00e9694c).
 // 字面量: 默认范围/哨兵 0x7f7fffff(FLT_MAX), 方向初值 (0,0,-1) = 0xbf800000.
 #include "gen/render/Ogre_Light.h"
+#include "gen/render/Ogre_EffectObject.h"
+#include "gen/render/Ogre_RuntimeClass.h"
 
 #include <cmath>
 #include <cstring>
@@ -34,9 +36,9 @@ static inline unsigned int ldWord(const Ogre::LightData* ld, int index)
 }
 
 // ---- getRTTI @ 00e96384
-undefined4 Light::getRTTI()
+Ogre::RuntimeClass const* Ogre::Light::getRTTI() const
 {
-  return (undefined4)(uintptr_t)&Ogre::Light::m_RTTI;
+  return &Ogre::Light::m_RTTI;
 }
 
 // ---- prepare @ 00e96390
@@ -262,22 +264,8 @@ void Light::setDirection(Ogre::Vector3 const& dir)
 }
 
 // 原库继承未覆盖, 转发基类.
-void Light::release() { Ogre::EffectObject::release(); }
-void Light::addRef() { Ogre::EffectObject::addRef(); }
-undefined4 Light::getRefCount() { return Ogre::EffectObject::getRefCount(); }
-void Light::deleteThis() { Ogre::EffectObject::deleteThis(); }
-void Light::enableUVMask(bool a, bool b) { Ogre::EffectObject::enableUVMask(a, b); }
-void Light::setLiuGuangTexture(Ogre::TextureData* t) { Ogre::EffectObject::setLiuGuangTexture(t); }
-void Light::setLiuGuangTexture(char const* t) { Ogre::EffectObject::setLiuGuangTexture(t); }
-void Light::update(unsigned int t) { Ogre::EffectObject::update(t); }
-void Light::resetUpdate(bool a, unsigned int b) { Ogre::EffectObject::resetUpdate(a, b); }
-void Light::attachToScene(Ogre::GameScene* s, bool b) { Ogre::EffectObject::attachToScene(s, b); }
-void Light::detachFromScene() { Ogre::EffectObject::detachFromScene(); }
-void Light::intersectRay(Ogre::IntersectType t, Ogre::Ray const& r, float* o) { Ogre::EffectObject::intersectRay(t, r, o); }
-undefined4 Light::getAnchorWorldMatrix(int o) { return Ogre::EffectObject::getAnchorWorldMatrix(o); }
-void Light::invalidWorldCache() { Ogre::EffectObject::invalidWorldCache(); }
 
-unsigned int Light::m_RTTI = 0;
+Ogre::RuntimeClass Ogre::Light::m_RTTI("Light", &Ogre::EffectObject::m_RTTI, 100, 0);
 
 static_assert(sizeof(Ogre::Ogre_Light_layout32) == 0x128, "sizeof mismatch for Ogre::Light");
 static_assert(offsetof(Ogre::Ogre_Light_layout32, mUnkDD) == 0xdd, "offset mismatch");

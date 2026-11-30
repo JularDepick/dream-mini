@@ -15,13 +15,10 @@ class BoneTrack : public Ogre::Resource
 public:
   BoneTrack();
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0]
-  virtual void release();  // vt[1]
-  virtual void addRef();  // vt[2]
-  virtual undefined4 getRefCount();  // vt[3]
+  // vt[1][2][3][7] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0]
   virtual void _serialize(Ogre::Archive&, int);  // vt[4]
   virtual ~BoneTrack();  // vt[5..6]
-  virtual void deleteThis();  // vt[7]
   // ---- non-virtual member functions ----
   void clearKeyframes();  // 0x00eb71b8
   void delKeyFrame(unsigned int);  // 0x00eb8b14
@@ -34,7 +31,7 @@ public:
   void setKeyFrame(Ogre::Vector3, Ogre::Quaternion, Ogre::Vector3, unsigned int);  // 0x00eb6e50
   void setKeyFrames(int, unsigned int, unsigned int const*, Ogre::Vector3*, Ogre::Quaternion*, Ogre::Vector3*);  // 0x00eb89b8
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[8];
   unsigned int f0008_u32;  // high

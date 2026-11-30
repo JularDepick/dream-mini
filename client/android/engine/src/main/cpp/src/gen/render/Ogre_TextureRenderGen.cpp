@@ -26,9 +26,6 @@ void Ogre::TextureRenderGen::doRender()
 {
 }
 
-void Ogre::TextureRenderGen::vistRenderable(Ogre::RenderableObject*, Ogre::Material*)
-{
-}
 
 int * Ogre::TextureRenderGen::addLight(Ogre::LightType)
 {

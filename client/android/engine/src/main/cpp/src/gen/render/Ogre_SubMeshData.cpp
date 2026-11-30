@@ -2,6 +2,7 @@
 // 逐函数对照 temp/trials/decompile-all/out/Ogre__SubMeshData.c
 // (0x00ed1660..0x00edc5a8), 字面量池字符串与 PLT 桩 (memset/sprintf) 已解析核对.
 #include "gen/render/Ogre_SubMeshData.h"
+#include "gen/render/Ogre_RuntimeClass.h"
 
 #include <cstdio>
 #include <cstring>
@@ -26,9 +27,9 @@ namespace Ogre {
 Ogre::ResourceManager* gSubMeshResMgr = 0;
 
 // ---- getRTTI @ 00ed1660
-undefined4 SubMeshData::getRTTI()
+Ogre::RuntimeClass const* Ogre::SubMeshData::getRTTI() const
 {
-  return (undefined4)(uintptr_t)&Ogre::SubMeshData::m_RTTI;
+  return &Ogre::SubMeshData::m_RTTI;
 }
 
 // ---- SubMeshData_2 @ 00ed1814 (默认构造)
@@ -182,12 +183,8 @@ undefined4 SubMeshData::newObject()
 }
 
 // 原库继承未覆盖, 转发 Resource.
-void SubMeshData::release() { Ogre::Resource::release(); }
-void SubMeshData::addRef() { Ogre::Resource::addRef(); }
-undefined4 SubMeshData::getRefCount() { return Ogre::Resource::getRefCount(); }
-void SubMeshData::deleteThis() { Ogre::Resource::deleteThis(); }
 
-unsigned int SubMeshData::m_RTTI = 0;
+Ogre::RuntimeClass Ogre::SubMeshData::m_RTTI("SubMeshData", &Ogre::Resource::m_RTTI, 100, 0);
 
 static_assert(sizeof(Ogre::Ogre_SubMeshData_layout32) == 0x38, "sizeof mismatch for Ogre::SubMeshData");
 static_assert(offsetof(Ogre::Ogre_SubMeshData_layout32, mPrimitiveType) == 0x14, "offset mismatch");

@@ -22,17 +22,14 @@ class EntityData : public Ogre::Resource
 public:
   EntityData();
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0] orig 0x00ec7524
-  virtual void release();  // vt[1] 原库未覆盖
-  virtual void addRef();  // vt[2] 原库未覆盖
-  virtual undefined4 getRefCount();  // vt[3] 原库未覆盖
+  // vt[1][2][3][7] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0] orig 0x00ec7524
   virtual void _serialize(Ogre::Archive&, int);  // vt[4] orig 0x00ec77cc
   virtual ~EntityData();  // vt[5..6] orig 0x00ec7530
-  virtual void deleteThis();  // vt[7] 原库未覆盖
   // ---- non-virtual member functions ----
   undefined4 newObject();  // 0x00ec7620
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- fields (具名成员, 原库 32 位偏移以注释为准) ----
   unsigned int mUnk10;                 // 原库 +0x10, 构造清零
   Ogre::Resource* mpMainRes;           // 原库 +0x14, 主资源, 析构 release

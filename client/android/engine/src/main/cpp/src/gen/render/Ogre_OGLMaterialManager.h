@@ -16,12 +16,11 @@ public:
   OGLMaterialManager();
   OGLMaterialManager(Ogre::OGLRenderSystem*);
   // ---- virtual functions, in vtable slot order ----
+  // vt[2] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
+  // vt[3][6] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~OGLMaterialManager();  // vt[0..1]
-  virtual int loadTemplates(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // vt[2]
-  virtual void loadShaderCache();  // vt[3]
   virtual void onLostDevice();  // vt[4]
   virtual void onResetDevice();  // vt[5]
-  virtual void saveShaders();  // vt[6]
   virtual undefined4 newCompiledShader(Ogre::COMPILED_TYPE);  // vt[7]
   virtual undefined4 newShaderTechImpl();  // vt[8]
   // ---- non-virtual member functions ----

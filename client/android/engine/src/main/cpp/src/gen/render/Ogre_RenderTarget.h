@@ -32,7 +32,7 @@ class RenderTarget : public Ogre::BaseObject
 public:
   RenderTarget();
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0] 本类
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0] 本类
   // vt[1..4] vt[7] 继承 Ogre::BaseObject
   virtual ~RenderTarget();  // vt[5..6] 原库两槽均为 0
   virtual void getSize(unsigned int&, unsigned int&) = 0;  // vt[8] descendant own=__cxa_pure_virtual
@@ -43,7 +43,7 @@ public:
   virtual void setStretchRect(int, int, int, int, int, int, int, int);  // vt[13] 本类
   // ---- static data members ----
   // 原库 0x020dfb50: 零初始化静态 RTTI 对象; 0x01bb9bb0 是它的 (R_ARM_RELATIVE) 指针槽.
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

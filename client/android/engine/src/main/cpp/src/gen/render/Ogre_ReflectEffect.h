@@ -36,7 +36,7 @@ public:
   virtual void onRestoreDevice();  // vt[3]
   virtual void doRender();  // vt[4] 0x00e9a344 空实现
   // vt[5] vistRenderable: 原库无 Ogre::ReflectEffect 自有符号, 继承 SceneRenderer 的空实现.
-  virtual undefined4 getRTTI();  // vt[6]
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[6]
   virtual void prepare(Ogre::SceneRenderer*, unsigned int);  // vt[7] 0x00e9a2e4 空实现
   virtual void queryShaderEnv(Ogre::ShaderEnvData&, Ogre::Matrix4 const&);  // vt[8] 0x00e9a3a0
   virtual undefined4 getEffectWeight(Ogre::Vector3 const&, float);  // vt[9] 0x00e9a2e8 恒返回 0
@@ -44,7 +44,7 @@ public:
   byte ValidateCreateResult();  // 0x00e9a65c
   void caculateReflectCamera(Ogre::SceneRenderer*, Ogre::Camera*);  // 0x00e9a4d8
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- fields (原库 32 位偏移, 具名; 基类之后的尾部) ----
   unsigned int mUnk27c;               // 0x27c 基类末字之后的 4 字节未识别区
   // 0x280 反射相机矩阵(原库 64 字节). 按值内嵌 Ogre::Matrix4:

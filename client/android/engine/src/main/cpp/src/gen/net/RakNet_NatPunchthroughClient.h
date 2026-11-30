@@ -15,23 +15,15 @@ class NatPunchthroughClient : public RakNet::PluginInterface2
 public:
   NatPunchthroughClient();
   // ---- virtual functions, in vtable slot order ----
+  // vt[6][10][11][12][13][14][15][16][17] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~NatPunchthroughClient();  // vt[0..1]
   virtual void OnAttach();  // vt[2]
   virtual void OnDetach();  // vt[3]
   virtual void Update();  // vt[4]
   virtual undefined4 OnReceive(RakNet::Packet*);  // vt[5] aligned-to-base:RakNet::PluginInterface2
-  virtual void OnRakPeerStartup();  // vt[6]
   virtual void OnRakPeerShutdown();  // vt[7]
   virtual void OnClosedConnection(RakNet::SystemAddress const&, RakNet::RakNetGUID, RakNet::PI2_LostConnectionReason);  // vt[8]
   virtual void OnNewConnection(RakNet::SystemAddress const&, RakNet::RakNetGUID, bool);  // vt[9]
-  virtual void OnFailedConnectionAttempt(RakNet::Packet*, RakNet::PI2_FailedConnectionAttemptReason);  // vt[10]
-  virtual undefined4 UsesReliabilityLayer();  // vt[11]
-  virtual void OnDirectSocketSend(char const*, unsigned int, RakNet::SystemAddress);  // vt[12]
-  virtual void OnDirectSocketReceive(char const*, unsigned int, RakNet::SystemAddress);  // vt[13]
-  virtual void OnReliabilityLayerNotification(char const*, unsigned int, RakNet::SystemAddress, bool);  // vt[14]
-  virtual void OnInternalPacket(RakNet::InternalPacket*, unsigned int, RakNet::SystemAddress, unsigned int, int);  // vt[15]
-  virtual void OnAck(unsigned int, RakNet::SystemAddress, unsigned int);  // vt[16]
-  virtual void OnPushBackPacket(char const*, unsigned int, RakNet::SystemAddress);  // vt[17]
   // ---- non-virtual member functions ----
   void Clear();  // 0x0101332c
   void DestroyInstance(RakNet::NatPunchthroughClient*);  // 0x010133f0

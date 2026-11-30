@@ -27,15 +27,7 @@ void google::protobuf::io::ArrayOutputStream::ByteCount()
 {
 }
 
-undefined4 google::protobuf::io::ArrayOutputStream::WriteAliasedRaw(void const*, int)
-{
-  return (undefined4)0;
-}
 
-undefined4 google::protobuf::io::ArrayOutputStream::AllowsAliasing()
-{
-  return (undefined4)0;
-}
 
 static_assert(sizeof(google::protobuf::io::google_protobuf_io_ArrayOutputStream_layout32) == 24, "sizeof mismatch for google::protobuf::io::ArrayOutputStream");
 static_assert(offsetof(google::protobuf::io::google_protobuf_io_ArrayOutputStream_layout32, f0010_u32) == 16, "offset mismatch");

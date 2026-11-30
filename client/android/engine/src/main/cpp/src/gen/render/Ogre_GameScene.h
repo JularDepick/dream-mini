@@ -16,7 +16,7 @@ public:
   GameScene();
   // ---- virtual functions, in vtable slot order ----
   // vt[1][2][3][4][7] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据见 temp/override/REPORT.md)
-  virtual undefined4 getRTTI();  // vt[0]
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0]
   virtual ~GameScene();  // vt[5..6]
   virtual void update(unsigned int) = 0;  // vt[8] descendant own=__cxa_pure_virtual
   virtual void onAttachObject(Ogre::MovableObject*) = 0;  // vt[9] descendant own=__cxa_pure_virtual
@@ -39,7 +39,7 @@ public:
   void PreloadSound();  // 0x00ecf7c4
   void caculateReflectCamera(Ogre::Camera*, Ogre::Plane&, Ogre::Camera*, Ogre::Plane&);  // 0x00ecf158
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
   // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
   static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");

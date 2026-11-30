@@ -28,7 +28,7 @@ class RenderWindow : public Ogre::RenderTarget
 public:
   RenderWindow();
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0] 本类
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0] 本类
   // vt[1..7] 继承 Ogre::BaseObject; vt[11..13] 继承 Ogre::RenderTarget
   virtual ~RenderWindow();  // vt[5..6] 原库两槽均为 0
   virtual void getSize(unsigned int&, unsigned int&) = 0;  // vt[8] descendant own=__cxa_pure_virtual
@@ -41,7 +41,7 @@ public:
   virtual void setSyncRefresh(bool) = 0;  // vt[18] descendant own=__cxa_pure_virtual
   virtual void setMultiSampleLevel(int) = 0;  // vt[19] descendant own=__cxa_pure_virtual
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

@@ -6,9 +6,6 @@ Ogre::DirVisitorDelete::DirVisitorDelete()
 {
 }
 
-void Ogre::DirVisitorDelete::handleDirBegin(char const*)
-{
-}
 
 void Ogre::DirVisitorDelete::handleDir(char const*)
 {

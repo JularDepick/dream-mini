@@ -2,15 +2,16 @@
 // 逐函数对照 temp/trials/decompile-all/out/Ogre__RenderableObject.c
 // (0x0074cc80..0x00e986bc).
 #include "gen/render/Ogre_RenderableObject.h"
+#include "gen/render/Ogre_RuntimeClass.h"
 
 #include "gen/fs/MemStat.h"
 
 namespace Ogre {
 
 // ---- getRTTI @ 007843b0
-undefined4 RenderableObject::getRTTI()
+Ogre::RuntimeClass const* Ogre::RenderableObject::getRTTI() const
 {
-  return (undefined4)(uintptr_t)&Ogre::RenderableObject::m_RTTI;
+  return &Ogre::RenderableObject::m_RTTI;
 }
 
 // ---- enableUVMask @ 007843bc
@@ -135,21 +136,8 @@ void RenderableObject::playMotion(char const*, bool, int, float)
 }
 
 // 原库继承未覆盖, 转发基类.
-void RenderableObject::release() { Ogre::MovableObject::release(); }
-void RenderableObject::addRef() { Ogre::MovableObject::addRef(); }
-undefined4 RenderableObject::getRefCount() { return Ogre::MovableObject::getRefCount(); }
-void RenderableObject::_serialize(Ogre::Archive& a, int v) { Ogre::MovableObject::_serialize(a, v); }
-void RenderableObject::deleteThis() { Ogre::MovableObject::deleteThis(); }
-void RenderableObject::update(unsigned int t) { Ogre::MovableObject::update(t); }
-void RenderableObject::resetUpdate(bool a, unsigned int b) { Ogre::MovableObject::resetUpdate(a, b); }
-void RenderableObject::attachToScene(Ogre::GameScene* s, bool b) { Ogre::MovableObject::attachToScene(s, b); }
-void RenderableObject::detachFromScene() { Ogre::MovableObject::detachFromScene(); }
-void RenderableObject::intersectRay(Ogre::IntersectType t, Ogre::Ray const& r, float* o) { Ogre::MovableObject::intersectRay(t, r, o); }
-undefined4 RenderableObject::getAnchorWorldMatrix(int o) { return Ogre::MovableObject::getAnchorWorldMatrix(o); }
-void RenderableObject::invalidWorldCache() { Ogre::MovableObject::invalidWorldCache(); }
-void RenderableObject::updateWorldCache() { Ogre::MovableObject::updateWorldCache(); }
 
-unsigned int RenderableObject::m_RTTI = 0;
+Ogre::RuntimeClass Ogre::RenderableObject::m_RTTI("RenderableObject", &Ogre::MovableObject::m_RTTI, 100, 0);
 
 static_assert(sizeof(Ogre::Ogre_RenderableObject_layout32) == 0x114, "sizeof mismatch for Ogre::RenderableObject");
 static_assert(offsetof(Ogre::Ogre_RenderableObject_layout32, mDebugVptr) == 0xe0, "offset mismatch");

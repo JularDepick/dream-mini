@@ -15,9 +15,9 @@ class DpiScalePostEffect : public Ogre::PostEffect
 public:
   DpiScalePostEffect();
   // ---- virtual functions, in vtable slot order ----
+  // vt[3] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~DpiScalePostEffect();  // vt[0..1]
   virtual void blit(Ogre::RenderTexture*, Ogre::PostEffectMgr*);  // vt[2]
-  virtual undefined4 getOutputRt();  // vt[3]
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[16];
   unsigned int f0010_u32;  // certain

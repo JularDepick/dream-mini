@@ -4,17 +4,18 @@
 //   newObject 0x00ef11ac, setTextureRelated 0x00ef11c8, getTextureRelated 0x00ef11f0,
 //   ctor_2 0x00ef2884.
 #include "gen/render/Ogre_TextureDataIcon.h"
+#include "gen/render/Ogre_RuntimeClass.h"
 
 #include "gen/render/Ogre_Texture.h"
 
 namespace Ogre {
 
-unsigned int TextureDataIcon::m_RTTI = 0;
+Ogre::RuntimeClass Ogre::TextureDataIcon::m_RTTI("TextureDataIcon", &Ogre::Texture::m_RTTI, 100, 0);
 
 // ---- getRTTI @ 00eee840
-undefined4 TextureDataIcon::getRTTI()
+Ogre::RuntimeClass const* Ogre::TextureDataIcon::getRTTI() const
 {
-  return (undefined4)(uintptr_t)&Ogre::TextureDataIcon::m_RTTI;
+  return &Ogre::TextureDataIcon::m_RTTI;
 }
 
 // ---- TextureDataIcon @ 00ef1188

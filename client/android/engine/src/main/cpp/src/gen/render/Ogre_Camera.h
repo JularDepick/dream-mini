@@ -16,7 +16,7 @@ public:
   Camera();
   // ---- virtual functions, in vtable slot order ----
   // vt[1][2][3][4][7][8][9][10][12][13][14][15][16][17][18] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据见 temp/override/REPORT.md)
-  virtual undefined4 getRTTI();  // vt[0]
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0]
   virtual ~Camera();  // vt[5..6]
   virtual void update(unsigned int);  // vt[11]
   // ---- non-virtual member functions ----
@@ -57,7 +57,7 @@ public:
   void setWidthFov(float, int, int);  // 0x00ebaf74
   void setWorldMorph(Ogre::Matrix4 const&);  // 0x00ebb1c0
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[5];
   // f0005_unknown: width unknown (guess)

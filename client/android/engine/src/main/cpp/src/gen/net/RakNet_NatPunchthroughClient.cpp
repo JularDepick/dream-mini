@@ -779,10 +779,6 @@ if (0) {
   return 1;
 }
 
-void RakNet::NatPunchthroughClient::OnRakPeerStartup()
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
 // ---- OnRakPeerShutdown @ 01013428
 void RakNet::NatPunchthroughClient::OnRakPeerShutdown()
@@ -845,46 +841,13 @@ void RakNet::NatPunchthroughClient::OnNewConnection(RakNet::SystemAddress const&
   return;
 }
 
-void RakNet::NatPunchthroughClient::OnFailedConnectionAttempt(RakNet::Packet* p1, RakNet::PI2_FailedConnectionAttemptReason n2)
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
-undefined4 RakNet::NatPunchthroughClient::UsesReliabilityLayer()
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-  return (undefined4)0;
-}
 
-void RakNet::NatPunchthroughClient::OnDirectSocketSend(char const* p1, unsigned int n2, RakNet::SystemAddress n3)
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
-void RakNet::NatPunchthroughClient::OnDirectSocketReceive(char const* p1, unsigned int n2, RakNet::SystemAddress n3)
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
-void RakNet::NatPunchthroughClient::OnReliabilityLayerNotification(char const* p1, unsigned int n2, RakNet::SystemAddress n3, bool b4)
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
-void RakNet::NatPunchthroughClient::OnInternalPacket(RakNet::InternalPacket* p1, unsigned int n2, RakNet::SystemAddress n3, unsigned int n4, int n5)
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
-void RakNet::NatPunchthroughClient::OnAck(unsigned int n1, RakNet::SystemAddress n2, unsigned int n3)
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
-void RakNet::NatPunchthroughClient::OnPushBackPacket(char const* p1, unsigned int n2, RakNet::SystemAddress n3)
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
 
 // ---- Clear @ 0101332c
 void RakNet::NatPunchthroughClient::Clear()

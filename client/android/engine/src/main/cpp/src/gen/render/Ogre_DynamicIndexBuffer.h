@@ -15,19 +15,15 @@ class DynamicIndexBuffer : public Ogre::IndexBuffer
 public:
   DynamicIndexBuffer();
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0]
-  virtual void release();  // vt[1]
-  virtual void addRef();  // vt[2]
-  virtual undefined4 getRefCount();  // vt[3]
-  virtual void _serialize(Ogre::Archive&, int);  // vt[4]
+  // vt[1][2][3][4][7] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0]
   virtual ~DynamicIndexBuffer();  // vt[5..6]
-  virtual void deleteThis();  // vt[7]
   virtual int * getHBuf();  // vt[8]
   // ---- non-virtual member functions ----
   int lock();  // 0x00e82fc0
   void newObject();  // 0x00e81de0
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[8];
   unsigned int f0008_u32;  // high

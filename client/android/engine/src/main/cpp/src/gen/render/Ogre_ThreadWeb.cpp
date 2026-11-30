@@ -20,13 +20,7 @@ undefined4 Ogre::ThreadWeb::_run()
   return (undefined4)0;
 }
 
-void Ogre::ThreadWeb::_onThreadStart()
-{
-}
 
-void Ogre::ThreadWeb::_onThreadEnd()
-{
-}
 
 int Ogre::ThreadWeb::getClassName()
 {

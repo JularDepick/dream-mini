@@ -15,11 +15,10 @@ class ThreadWeb : public Ogre::OSThread
 public:
   ThreadWeb();
   // ---- virtual functions, in vtable slot order ----
+  // vt[4][5] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~ThreadWeb();  // vt[0..1]
   virtual undefined4 getDefaultWaitTime();  // vt[2]
   virtual undefined4 _run();  // vt[3] aligned-to-base:Ogre::OSThread
-  virtual void _onThreadStart();  // vt[4]
-  virtual void _onThreadEnd();  // vt[5]
   virtual int getClassName();  // vt[6]
   // ---- non-virtual member functions ----
   void spawn(Ogre::IRunnable*, int, int);  // 0x010408f8

@@ -24,13 +24,13 @@ class VertexBuffer : public Ogre::Resource
 public:
   VertexBuffer();
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0] 本类
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0] 本类
   // vt[1..4] vt[7] 继承 Ogre::Resource / Ogre::BaseObject
   virtual ~VertexBuffer();  // vt[5..6] 原库两槽均为 0
   virtual int * getHBuf() = 0;  // vt[8] descendant own=__cxa_pure_virtual
   virtual undefined4 getNumVertex() = 0;  // vt[9] descendant own=__cxa_pure_virtual
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

@@ -14,10 +14,6 @@ google::protobuf::ServiceOptions::~ServiceOptions()
 {
 }
 
-undefined4 google::protobuf::ServiceOptions::GetTypeName()
-{
-  return (undefined4)0;
-}
 
 undefined4 google::protobuf::ServiceOptions::New()
 {
@@ -32,13 +28,7 @@ void google::protobuf::ServiceOptions::IsInitialized()
 {
 }
 
-void google::protobuf::ServiceOptions::InitializationErrorString()
-{
-}
 
-void google::protobuf::ServiceOptions::CheckTypeAndMergeFrom(google::protobuf::MessageLite const&)
-{
-}
 
 bool google::protobuf::ServiceOptions::MergePartialFromCodedStream(google::protobuf::io::CodedInputStream*)
 {
@@ -74,22 +64,12 @@ void google::protobuf::ServiceOptions::MergeFrom(google::protobuf::Message const
 {
 }
 
-void google::protobuf::ServiceOptions::DiscardUnknownFields()
-{
-}
 
-void google::protobuf::ServiceOptions::SpaceUsed()
-{
-}
 
 void google::protobuf::ServiceOptions::SetCachedSize(int)
 {
 }
 
-google::protobuf::Reflection const *google::protobuf::ServiceOptions::GetReflection() const
-{
-  return GetMetadata().reflection;
-}
 
 google::protobuf::Metadata google::protobuf::ServiceOptions::GetMetadata() const
 {

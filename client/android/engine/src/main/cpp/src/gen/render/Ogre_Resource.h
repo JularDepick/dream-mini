@@ -19,7 +19,7 @@ class Resource : public Ogre::BaseObject
 public:
   Resource();
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getRTTI();  // vt[0] 0x00ee2610
+  virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0] 0x00ee2610
   virtual void release();  // vt[1] 0x00ee265c
   virtual ~Resource();  // vt[5..6] 0x00ee261c / 0x00ee2638
   // ---- non-virtual member functions ----
@@ -27,7 +27,7 @@ public:
   void setDebugName(char const*);  // 0x00ee26ac 空体
   void setDebugName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00ee26b0 空体
   // ---- static data members ----
-  static unsigned int m_RTTI;
+  static Ogre::RuntimeClass m_RTTI;
   // ---- fields (具名成员, 原库 32 位偏移以注释为准) ----
   Ogre::FixedString mName;      // 原库 +0x08, 析构时 FixedString::release
   unsigned char mFlag0c;        // 原库 +0x0c

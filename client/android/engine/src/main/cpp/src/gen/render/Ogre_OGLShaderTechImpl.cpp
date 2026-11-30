@@ -10,35 +10,12 @@ Ogre::OGLShaderTechImpl::~OGLShaderTechImpl()
 {
 }
 
-undefined4 Ogre::OGLShaderTechImpl::getRTTI()
-{
-  return (undefined4)0;
-}
 
-void Ogre::OGLShaderTechImpl::release()
-{
-}
 
-void Ogre::OGLShaderTechImpl::addRef()
-{
-}
 
-undefined4 Ogre::OGLShaderTechImpl::getRefCount()
-{
-  return (undefined4)0;
-}
 
-void Ogre::OGLShaderTechImpl::_serialize(Ogre::Archive&, int)
-{
-}
 
-void Ogre::OGLShaderTechImpl::deleteThis()
-{
-}
 
-void Ogre::OGLShaderTechImpl::init(Ogre::ContextMacro&, _cg_ns_Ogre_MaterialTemplate&, Ogre::FixedString&)
-{
-}
 
 undefined4 Ogre::OGLShaderTechImpl::isParamUsed(Ogre::ShaderParamUsage)
 {

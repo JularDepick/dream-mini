@@ -2,6 +2,7 @@
 // 依据: temp/trials/decompile-all/out/Ogre__Material.c (0x00e73eb0..0x00e758bc),
 //       并用 0x00e74758(setter 组) / 0x00e745a0(commit 尾) / 0x00e75360(ctor) 反汇编核对.
 #include "gen/render/Ogre_Material.h"
+#include "gen/render/Ogre_RuntimeClass.h"
 
 #include <algorithm>
 #include <cstring>
@@ -20,7 +21,7 @@ namespace Ogre {
 // (LogInit/getLogFileSaveState 返回类型不一致), 故只做签名前向声明.
 void LoadingForOldVersion(Ogre::FixedString& templateName, Ogre::FixedString& techName, int& outFlag);
 
-unsigned int Material::m_RTTI = 0;
+Ogre::RuntimeClass Ogre::Material::m_RTTI("Material", &Ogre::Resource::m_RTTI, 102, 0);
 unsigned char Material::m_bDayTime = 0;
 
 // 原库字符串基线(镜像 0x01a6b970 附近).
@@ -190,9 +191,9 @@ Material::~Material()
 }
 
 // ---- getRTTI @ 00e73eb0
-undefined4 Material::getRTTI()
+Ogre::RuntimeClass const* Ogre::Material::getRTTI() const
 {
-  return (undefined4)(uintptr_t)&Ogre::Material::m_RTTI;
+  return &Ogre::Material::m_RTTI;
 }
 
 // ---- getShaderMacroKey @ 00e73ebc
@@ -204,10 +205,6 @@ int Material::getShaderMacroKey()
 }
 
 // 三个虚函数原库未覆盖(Material.c 里没有对应函数体), 语义等同基类实现.
-void Material::release() { Ogre::Resource::release(); }
-void Material::addRef() { Ogre::Resource::addRef(); }
-undefined4 Material::getRefCount() { return Ogre::Resource::getRefCount(); }
-void Material::deleteThis() { Ogre::Resource::deleteThis(); }
 
 // ---- setEnvFlag @ 00e74098
 void Material::setEnvFlag(Ogre::ShaderEnvData const& env)

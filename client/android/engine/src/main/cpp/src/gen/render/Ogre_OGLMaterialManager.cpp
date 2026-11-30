@@ -14,14 +14,7 @@ Ogre::OGLMaterialManager::~OGLMaterialManager()
 {
 }
 
-int Ogre::OGLMaterialManager::loadTemplates(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
-{
-  return (int)0;
-}
 
-void Ogre::OGLMaterialManager::loadShaderCache()
-{
-}
 
 void Ogre::OGLMaterialManager::onLostDevice()
 {
@@ -31,9 +24,6 @@ void Ogre::OGLMaterialManager::onResetDevice()
 {
 }
 
-void Ogre::OGLMaterialManager::saveShaders()
-{
-}
 
 undefined4 Ogre::OGLMaterialManager::newCompiledShader(Ogre::COMPILED_TYPE)
 {
