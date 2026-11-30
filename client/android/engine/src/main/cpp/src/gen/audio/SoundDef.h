@@ -13,6 +13,8 @@ public:
   SoundDef();
   ~SoundDef();
   // ---- fields (offset / type / confidence), from struct-extract ----
+  // 0x10 / 0x14 / 0x18 是三个 libstdc++ COW std::string (4 字节 rep 指针);
+  // 前 16 字节的原库访问未被任何方法触及, 保持不透明.
   unsigned char _pad_0000[16];
   unsigned int f0010_u32;  // high
   unsigned int f0014_u32;  // high

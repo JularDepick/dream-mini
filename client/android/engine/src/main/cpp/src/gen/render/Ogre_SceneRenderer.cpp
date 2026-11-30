@@ -44,16 +44,19 @@ void Ogre::SceneRenderer::newContext(Ogre::RenderLayer)
 {
 }
 
-void Ogre::SceneRenderer::newContext(Ogre::RenderLayer, Ogre::ShaderEnvData const&, Ogre::Material*, unsigned long, Ogre::VertexBuffer*, Ogre::IndexBuffer*, Ogre::PrimitiveType, unsigned int)
+Ogre::ShaderContext* Ogre::SceneRenderer::newContext(Ogre::RenderLayer, Ogre::ShaderEnvData const&, Ogre::Material*, unsigned long, Ogre::VertexBuffer*, Ogre::IndexBuffer*, Ogre::PrimitiveType, unsigned int)
 {
+  return 0;
 }
 
-void Ogre::SceneRenderer::newDynamicIB(unsigned int, bool)
+Ogre::DynamicIndexBuffer* Ogre::SceneRenderer::newDynamicIB(unsigned int, bool)
 {
+  return 0;
 }
 
-void Ogre::SceneRenderer::newDynamicVB(Ogre::VertexFormat const&, unsigned int, bool)
+Ogre::DynamicVertexBuffer* Ogre::SceneRenderer::newDynamicVB(Ogre::VertexFormat const&, unsigned int, bool)
 {
+  return 0;
 }
 
 void Ogre::SceneRenderer::setClearParams(unsigned int, unsigned int, float, unsigned int)

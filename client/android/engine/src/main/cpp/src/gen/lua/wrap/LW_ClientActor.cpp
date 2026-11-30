@@ -392,7 +392,8 @@ int lw_00bd9918(lua_State *L) {
   ++::LuaWrap::g_calls;
   ClientActor *self = (ClientActor *)::LuaWrap::Self(L, 1, "ClientActor");
   if (!self) return ::LuaWrap::MissSelf();
-  uintptr_t a2 = (uintptr_t)::LuaWrap::Num(L, 2);
+  ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
+  if (!a2) return ::LuaWrap::MissArg();
   bool a3 = (bool)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
   int r = self->mountActor(a2, a3, a4);

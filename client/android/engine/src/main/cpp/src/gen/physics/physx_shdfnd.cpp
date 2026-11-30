@@ -2,6 +2,10 @@
 // namespace: physx::shdfnd
 #include "gen/physics/physx_shdfnd.h"
 
+#include "gen/physics/physx_shdfnd_Foundation.h"
+
+#include <stdlib.h>
+
 void physx::shdfnd::TlsAlloc()
 {
 }
@@ -65,9 +69,46 @@ void physx::shdfnd::enableFPExceptions()
 {
 }
 
-int physx::shdfnd::getAllocator()
+namespace {
+
+// 引导失败时的直通分配器: 与原库发布版一样只做 malloc/free, 保证取分配器的调用方
+// 永远拿到非空实现 (原库没有这条路径, 因为原库由宿主先建 Foundation).
+class FallbackAllocator : public physx::PxAllocatorCallback
 {
-  return (int)0;
+public:
+  virtual void* allocate(unsigned int size, char const*, char const*, int);
+  virtual void deallocate(void* ptr);
+};
+
+}  // namespace
+
+void* FallbackAllocator::allocate(unsigned int size, char const*, char const*, int)
+{
+  return ::malloc(size);
+}
+
+void FallbackAllocator::deallocate(void* ptr)
+{
+  ::free(ptr);
+}
+
+// ---- getAllocator @ 0x0162f2a8
+// 原库: return physx::shdfnd::Foundation::getInstance() + 0xc; 即全局 Foundation 的广播分配器.
+// 重建侧直接取成员, 成员偏移由编译器按重建 ABI 计算 (原库 32 位镜像偏移 0xc 见 Foundation.h).
+// 偏差: 原库要求先 PxCreateFoundation; 本工程尚无引导调用, 首次取用时按默认回调补建单例,
+//       否则 Sq::BitArray 等调用方会直接解引用空分配器 (bootstrapFoundation 内有说明).
+physx::PxAllocatorCallback& physx::shdfnd::getAllocator()
+{
+  if (physx::shdfnd::Foundation::mInstance == 0)
+  {
+    physx::shdfnd::bootstrapFoundation();
+  }
+  if (physx::shdfnd::Foundation::mInstance == 0)
+  {
+    static FallbackAllocator fallback;
+    return fallback;
+  }
+  return physx::shdfnd::Foundation::getInstance().getAllocator();
 }
 
 void physx::shdfnd::integrateTransform(physx::PxTransform const&, physx::PxVec3 const&, physx::PxVec3 const&, float, physx::PxTransform&)

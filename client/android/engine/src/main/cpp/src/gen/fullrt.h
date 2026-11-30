@@ -3,6 +3,7 @@
 #ifndef ENGINE_GEN_FULLRT_H
 #define ENGINE_GEN_FULLRT_H
 
+#include "game/cm_rt.h"
 #include "gen/prelude.h"
 
 // 原库函数体里直接调用的 libc/数学入口按原语义走, 不退化成桩.

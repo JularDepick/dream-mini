@@ -72,7 +72,7 @@ void Ogre::Footprints::intersectRay(Ogre::IntersectType, Ogre::Ray const&, float
 {
 }
 
-void Ogre::Footprints::getAnchorWorldMatrix(int)
+undefined4 Ogre::Footprints::getAnchorWorldMatrix(int)
 {
 }
 

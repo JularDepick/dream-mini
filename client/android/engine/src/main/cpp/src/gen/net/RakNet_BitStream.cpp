@@ -2,15 +2,17 @@
 // class: RakNet::BitStream
 #include "gen/net/RakNet_BitStream.h"
 #include "gen/net/netrt.h"
+#include "gen/net/netrt_compress_bridge.h"
+#include <stdlib.h>
 
 // ---- BitStream @ 0101115c
 RakNet::BitStream::BitStream()
 {
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(0);
-  __nf<uint32_t>(this, 0x8) = 0;
-  __nf<uint32_t>(this, 0xc) = (uintptr_t)((uintptr_t)((uintptr_t)this) + 68);
-  __nf<uint32_t>(this, 0x4) = 0x800;
-  __nf<uint8_t>(this, 0x10) = 1;
+  this->f0000_u32 = (uint32_t)(0);
+  this->f0008_u32 = 0;
+  this->setDataPtr((uintptr_t)((uintptr_t)this->f0011_u8x256));
+  this->f0004_u32 = 0x800;
+  this->f0010_u8 = 1;
   return;
 }
 
@@ -20,44 +22,44 @@ RakNet::BitStream::BitStream(unsigned int n1)
   uintptr_t x2 = 0;
   uintptr_t x3 = 0;
   uint32_t uVar1 = 0;
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(0);
-  __nf<uint32_t>(this, 0x8) = 0;
+  this->f0000_u32 = (uint32_t)(0);
+  this->f0008_u32 = 0;
   if (n1 < 0x101) {
-  __nf<uint32_t>(this, 0xc) = (uintptr_t)((uintptr_t)((uintptr_t)this) + 68);
-  __nf<uint32_t>(this, 0x4) = 0x800;
+  this->setDataPtr((uintptr_t)((uintptr_t)this->f0011_u8x256));
+  this->f0004_u32 = 0x800;
   }
   else {
   // 未还原: uVar1 = (*(code *)**(undefined4 **)(iRam010111d8 + 0x10111c4)) (param_2,iRam010111dc + 0x10111ce,0x5a, (code *)**(undefined4 **)(iRam010111d8 + 0x10111c4),param_4);
-  __nf<uint32_t>(this, 0xc) = uVar1;
-  __nf<uint32_t>(this, 0x4) = n1 << 3;
+  this->setDataPtr((uintptr_t)(uVar1));
+  this->f0004_u32 = n1 << 3;
   }
-  __nf<uint8_t>(this, 0x10) = 1;
+  this->f0010_u8 = 1;
   return;
 }
 
 // ---- BitStream @ 010111e0
 RakNet::BitStream::BitStream(unsigned char* p1, unsigned int n2, bool b3)
 {
-  int32_t iVar1 = 0;
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(n2 << 3);
-  __nf<uint32_t>(this, 0x8) = 0;
-  __nf<int8_t>(this, 0x10) = (char)b3;
-  __nf<uint32_t>(this, 0x4) = n2 << 3;
+  uintptr_t iVar1 = 0;
+  this->f0000_u32 = (uint32_t)(n2 << 3);
+  this->f0008_u32 = 0;
+  this->f0010_u8 = (unsigned char)b3;
+  this->f0004_u32 = n2 << 3;
   if (b3 == 0) {
-  __nf<uint32_t>(this, 0xc) = (uint32_t)(uintptr_t)p1;
+  this->setDataPtr((uintptr_t)p1);
   }
   else if (n2 == 0) {
-  __nf<uint32_t>(this, 0xc) = 0;
+  this->setDataPtr((uintptr_t)(0));
   }
   else {
   if (n2 < 0x100) {
-  iVar1 = (uintptr_t)((uintptr_t)((uintptr_t)this) + 68);
-  __nf<uint32_t>(this, 0xc) = iVar1;
-  __nf<uint32_t>(this, 0x4) = 0x800;
+  iVar1 = (uintptr_t)this->f0011_u8x256;
+  this->setDataPtr((uintptr_t)(iVar1));
+  this->f0004_u32 = 0x800;
   }
   else {
   // 未还原: iVar1 = (*(code *)**(undefined4 **)(iRam01011238 + 0x101122a)) (param_3,iRam0101123c + 0x101122e,0x76);
-  __nf<uint32_t>(this, 0xc) = iVar1;
+  this->setDataPtr((uintptr_t)(iVar1));
   }
   __unres(iVar1,p1,n2);
   }
@@ -67,8 +69,10 @@ RakNet::BitStream::BitStream(unsigned char* p1, unsigned int n2, bool b3)
 // ---- ~BitStream @ 01011244
 RakNet::BitStream::~BitStream()
 {
-  if ((__nf<int8_t>(this, 0x10) != '\0') && (0x800 < __nf<uint32_t>(this, 0x4))) {
-  // 未还原: (*(code *)**(undefined4 **)(iRam01011270 + 0x1011266)) (*(undefined4 *)(param_1 + 0xc),iRam01011274 + 0x101126a,0x90);
+  // 原库 @0x1011244: 仅当 copyData != 0 且 0x800 < bitsAllocated 才 RakFree(data);
+  // 0x800 正是内联 stackData 的 2048 bit 容量, 说明 stackData 占 0x11..0x110 共 256 字节.
+  if ((this->f0010_u8 != 0) && (0x800 < this->f0004_u32)) {
+  ::free((void *)this->f000c_ptr);
   }
   return;
 }
@@ -76,44 +80,8 @@ RakNet::BitStream::~BitStream()
 // ---- AddBitsAndReallocate @ 010114e0
 void RakNet::BitStream::AddBitsAndReallocate(unsigned int n1)
 {
-  uintptr_t x2 = 0;
-  uintptr_t x3 = 0;
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  uint32_t uVar3 = 0;
-  uint32_t uVar4 = 0;
-  int32_t iVar5 = 0;
-  uVar3 = n1 + __nf<uint32_t>(this, 0x0);
-  if (uVar3 != 0) {
-  uVar4 = __nf<uint32_t>(this, 0x4);
-  if (uVar4 - 1 >> 3 < uVar3 - 1 >> 3) {
-  if (uVar3 < 0x100001) {
-  uVar3 = uVar3 * 2;
-  }
-  else {
-  uVar3 = uVar3 + 0x100000;
-  }
-  iVar5 = __nf<uint32_t>(this, 0xc);
-  uVar2 = uVar3 + 7 >> 3;
-  if (iVar5 == (uintptr_t)((uintptr_t)((uintptr_t)this) + 68)) {
-  if (0x100 < uVar2) {
-  // 未还原: iVar1 = (*(code *)**(undefined4 **)(iRam01011574 + 0x101154e)) (uVar2,iRam01011578 + 0x1011558,uRam0101157c, (code *)**(undefined4 **)(iRam01011574 + 0x101154e),param_4);
-  __nf<uint32_t>(this, 0xc) = iVar1;
-  __unres(iVar1,iVar5,__nf<uint32_t>(this, 0x4) + 7U >> 3);
-  uVar4 = __nf<uint32_t>(this, 0x4);
-  }
-  }
-  else {
-  // 未还原: iVar5 = (*(code *)**(undefined4 **)(iRam0101156c + 0x1011524)) (iVar5,uVar2,iRam01011570 + 0x1011528,0x2d8);
-  uVar4 = __nf<uint32_t>(this, 0x4);
-  __nf<uint32_t>(this, 0xc) = iVar5;
-  }
-  }
-  if (uVar4 < uVar3) {
-  __nf<uint32_t>(this, 0x4) = uVar3;
-  }
-  }
-  return;
+  // 真实实现: 委托 netrt::compress:: 桥接 (反编译体 @010114e0 逐行还原, 内联缓冲转堆/realloc 语义一致).
+  netrt::compress::AddBitsAndReallocate(this, n1);
 }
 
 // ---- AssertCopyData @ 01011ca8
@@ -123,15 +91,15 @@ void RakNet::BitStream::AssertCopyData()
   uintptr_t x2 = 0;
   uintptr_t x3 = 0;
   uint32_t uVar1 = 0;
-  if (__nf<int8_t>(this, 0x10) == '\0') {
-  __nf<uint8_t>(this, 0x10) = 1;
-  if (__nf<int32_t>(this, 0x4) == 0) {
-  __nf<uint32_t>(this, 0xc) = 0;
+  if ((int8_t)this->f0010_u8 == '\0') {
+  this->f0010_u8 = 1;
+  if ((int32_t)this->f0004_u32 == 0) {
+  this->setDataPtr((uintptr_t)(0));
   }
   else {
   // 未还原: uVar1 = (*(code *)**(undefined4 **)(iRam01011ce8 + 0x1011cc8)) (*(int *)(param_1 + 4) + 7U >> 3,iRam01011cec + 0x1011cce,uRam01011cf0, (code *)**(undefined4 **)(iRam01011ce8 + 0x1011cc8),param_4);
-  __unres(uVar1,__nf<uint32_t>(this, 0xc),__nf<int32_t>(this, 0x4) + 7U >> 3);
-  __nf<uint32_t>(this, 0xc) = uVar1;
+  __unres(uVar1,(uint32_t)this->dataPtr(),(int32_t)this->f0004_u32 + 7U >> 3);
+  this->setDataPtr((uintptr_t)(uVar1));
   }
   }
   return;
@@ -149,10 +117,21 @@ int RakNet::BitStream::CopyData(unsigned char** p1)
   uintptr_t x2 = 0;
   uintptr_t x3 = 0;
   uint32_t uVar1 = 0;
-  // 未还原: uVar1 = (*(code *)**(undefined4 **)(iRam01011c80 + 0x1011c5c)) (*param_1 + 7U >> 3,iRam01011c84 + 0x1011c66,uRam01011c88, (code *)**(undefined4 **)(iRam01011c80 + 0x1011c5c),param_4);
-  __nf<uint32_t>(p1, 0x0) = (uint32_t)(uVar1);
-  __unres(uVar1,__nf<uint32_t>(this, 0xc),__nf<uint32_t>(this, 0x0) + 7U >> 3);
-  return __nf<uint32_t>(this, 0x0);
+  // 原库 @0x1011c50: 按 (bitsUsed+7)>>3 申请缓冲, 整段 memcpy, 末尾补 0,
+  // 返回 bitsUsed (调用方按位长使用, HuffmanEncodingTree 取 & 0xff).
+  uVar1 = this->f0000_u32;
+  if (uVar1 == 0) {
+  *p1 = 0;
+  return 0;
+  }
+  x3 = (uVar1 + 7) >> 3;
+  x2 = (uintptr_t)::malloc(x3 + 1);
+  if (x2 != 0) {
+  ::memcpy((void *)x2, this->f000c_ptr, x3);
+  *(unsigned char *)(x2 + x3) = 0;
+  }
+  *p1 = (unsigned char *)x2;
+  return (int)uVar1;
 }
 
 // ---- DestroyInstance @ 01011278
@@ -171,7 +150,7 @@ void RakNet::BitStream::EndianSwapBytes(int n1, int n2)
   int32_t iVar1 = 0;
   iVar1 = __unres();
   if (iVar1 == 0) {
-  __unres(__nf<int32_t>(this, 0xc) + n1,n2);
+  __unres((int32_t)this->dataPtr() + n1,n2);
   }
   return;
 }
@@ -188,13 +167,13 @@ undefined4 RakNet::BitStream::GetInstance()
 // ---- GetNumberOfBitsAllocated @ 01011900
 undefined4 RakNet::BitStream::GetNumberOfBitsAllocated()
 {
-  return __nf<uint32_t>(this, 0x4);
+  return this->f0004_u32;
 }
 
 // ---- IgnoreBits @ 01011c8c
 void RakNet::BitStream::IgnoreBits(unsigned int n1)
 {
-  __nf<int32_t>(this, 0x8) = n1 + __nf<int32_t>(this, 0x8);
+  this->f0008_u32 = n1 + this->f0008_u32;
   return;
 }
 
@@ -210,22 +189,8 @@ void RakNet::BitStream::IgnoreBytes(unsigned int n1)
 // ---- IsNetworkOrderInternal @ 01011cf4
 bool RakNet::BitStream::IsNetworkOrderInternal()
 {
-  int32_t iVar1 = 0;
-  uintptr_t piVar2 = 0;
-  piVar2 = (uintptr_t)(__unres() + 0x1011cfc);
-  if (((uint32_t)__unres()) << 0x1f < 0) {
-  piVar2 = (uintptr_t)(__unres() + 0x1011d06);
-  }
-  else {
-  iVar1 = __unres(piVar2);
-  if (iVar1 != 0) {
-  // 未还原: *(undefined4 *)(iRam01011d48 + 0x1011d2e) = uRam01011d4c;
-  __unres(piVar2);
-  return false;
-  }
-  piVar2 = (uintptr_t)(__unres() + 0x1011d24);
-  }
-  return ((uint32_t)__unres()) + __unres() == 0;
+  // 真实实现: 委托桥接 (原库为静态局部量守卫初始化, 运行时恒返回 false).
+  return netrt::compress::IsNetworkOrderInternal(this);
 }
 
 // ---- NumberOfLeadingZeroes @ 0101194c
@@ -369,15 +334,15 @@ void RakNet::BitStream::PadWithZeroToByteLength(unsigned int n1)
 {
   int32_t iVar1 = 0;
   int32_t iVar2 = 0;
-  iVar1 = __nf<uint32_t>(this, 0x0);
+  iVar1 = this->f0000_u32;
   if (iVar1 + 7U >> 3 < n1) {
   iVar1 = (-iVar1 & 7U) + iVar1;
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(iVar1);
+  this->f0000_u32 = (uint32_t)(iVar1);
   iVar1 = n1 - (iVar1 + 7U >> 3);
   iVar2 = iVar1 * 8;
   __unres(((uintptr_t)this),iVar2);
-  __unres((__nf<uint32_t>(this, 0x0) + 7U >> 3) + __nf<uint32_t>(this, 0xc),0,iVar1);
-// 编译降级: __nf<uint32_t>(this, 0x0) = (uint32_t)(iVar2 + *((uintptr_t)this));
+  __unres((this->f0000_u32 + 7U >> 3) + (uint32_t)this->dataPtr(),0,iVar1);
+// 编译降级: this->f0000_u32 = (uint32_t)(iVar2 + *((uintptr_t)this));
   }
   return;
 }
@@ -391,7 +356,7 @@ void RakNet::BitStream::PrintBits()
   int32_t iVar3 = 0;
   uint32_t uVar4 = 0;
   uint32_t uVar5 = 0;
-  iVar3 = __nf<uint32_t>(this, 0x0);
+  iVar3 = this->f0000_u32;
   if (iVar3 == 0) {
   __unres(x1,__unres() + 0x1011bb6,9);
   }
@@ -485,7 +450,7 @@ void RakNet::BitStream::PrintBits()
   }
   // 未还原: *(undefined1 *)(param_2 + iVar2) = 0x20;
   uVar5 = iVar2 + 1;
-  iVar3 = __nf<uint32_t>(this, 0x0);
+  iVar3 = this->f0000_u32;
   uVar1 = uVar1 + 1;
   } while ((uVar5 <= __unres()) && (uVar1 < iVar3 + 7U >> 3));
   iVar2 = iVar2 + 2;
@@ -516,13 +481,13 @@ void RakNet::BitStream::PrintHex()
   uint32_t uVar1 = 0;
   int32_t iVar2 = 0;
   uVar1 = 0;
-  if (__nf<uint32_t>(this, 0x0) + 7U >> 3 != 0) {
+  if (this->f0000_u32 + 7U >> 3 != 0) {
   iVar2 = __unres() + 0x1011c08;
   do {
-  __unres(x1,iVar2,((uint32_t)__unres()),__nf<uint32_t>(this, 0xc),x3);
+  __unres(x1,iVar2,((uint32_t)__unres()),(uint32_t)this->dataPtr(),x3);
   uVar1 = uVar1 + 1;
   x1 = x1 + 3;
-  } while (uVar1 < __nf<uint32_t>(this, 0x0) + 7U >> 3);
+  } while (uVar1 < this->f0000_u32 + 7U >> 3);
   }
   return;
 }
@@ -545,13 +510,13 @@ void RakNet::BitStream::Read(RakNet::BitStream& p1)
   uintptr_t x3 = 0;
   uint32_t uVar1 = 0;
   uint32_t uVar2 = 0;
-  uVar2 = __nf<uint32_t>(this, 0x8);
+  uVar2 = this->f0008_u32;
   if ((uVar2 & 7) == 0) {
   uVar1 = 0;
-  if (x2 * 8 + uVar2 <= __nf<uint32_t>(this, 0x0)) {
-  __unres(p1,(uVar2 >> 3) + __nf<uint32_t>(this, 0xc));
+  if (x2 * 8 + uVar2 <= this->f0000_u32) {
+  __unres(p1,(uVar2 >> 3) + (uint32_t)this->dataPtr());
   uVar1 = 1;
-  __nf<uint32_t>(this, 0x8) = x2 * 8 + __nf<uint32_t>(this, 0x8);
+  this->f0008_u32 = x2 * 8 + this->f0008_u32;
   }
   }
   else {
@@ -582,8 +547,8 @@ bool RakNet::BitStream::Read(RakNet::BitStream* p1, unsigned int n2)
 {
   int32_t iVar1 = 0;
   int32_t iVar2 = 0;
-  iVar2 = __nf<uint32_t>(this, 0x8);
-  iVar1 = __nf<uint32_t>(this, 0x0);
+  iVar2 = this->f0008_u32;
+  iVar1 = this->f0000_u32;
   if (n2 <= (uint)(iVar1 - iVar2)) {
   __unres(p1,((uintptr_t)this));
   }
@@ -596,8 +561,8 @@ void RakNet::BitStream::Read(char* p1)
   uintptr_t x2 = 0;
   int32_t iVar1 = 0;
   int32_t iVar2 = 0;
-  iVar2 = __nf<uint32_t>(this, 0x8);
-  iVar1 = __nf<uint32_t>(this, 0x0);
+  iVar2 = this->f0008_u32;
+  iVar1 = this->f0000_u32;
   if (x2 <= (uint)(iVar1 - iVar2)) {
   __unres(p1,((uintptr_t)this));
   }
@@ -626,11 +591,11 @@ undefined4 RakNet::BitStream::ReadAlignedBytes(unsigned char* p1, unsigned int n
 {
   uint32_t uVar1 = 0;
   if (n2 != 0) {
-  uVar1 = (-__nf<uint32_t>(this, 0x8) & 7) + __nf<uint32_t>(this, 0x8);
-  __nf<uint32_t>(this, 0x8) = uVar1;
-  if (uVar1 + n2 * 8 <= __nf<uint32_t>(this, 0x0)) {
-  __unres(p1,__nf<uint32_t>(this, 0xc) + (uVar1 >> 3));
-  __nf<uint32_t>(this, 0x8) = n2 * 8 + __nf<uint32_t>(this, 0x8);
+  uVar1 = (-this->f0008_u32 & 7) + this->f0008_u32;
+  this->f0008_u32 = uVar1;
+  if (uVar1 + n2 * 8 <= this->f0000_u32) {
+  __unres(p1,(uint32_t)this->dataPtr() + (uVar1 >> 3));
+  this->f0008_u32 = n2 * 8 + this->f0008_u32;
   return 1;
   }
   }
@@ -722,7 +687,7 @@ undefined4 RakNet::BitStream::ReadAlignedVar16(char* p1)
   int32_t iVar1 = 0;
   uint32_t uVar2 = 0;
   uVar2 = 0;
-  if (__nf<uint32_t>(this, 0x8) + 0x10 <= __nf<uint32_t>(this, 0x0)) {
+  if (this->f0008_u32 + 0x10 <= this->f0000_u32) {
   iVar1 = __unres();
   if (iVar1 == 0) {
   __nf<uint8_t>(p1, 0x0) = (uint8_t)(((uint32_t)__unres()));
@@ -733,7 +698,7 @@ undefined4 RakNet::BitStream::ReadAlignedVar16(char* p1)
   __nf<uint32_t>(p1, 0x1) = ((uint32_t)__unres());
   }
   uVar2 = 1;
-  __nf<uint32_t>(this, 0x8) = __nf<uint32_t>(this, 0x8) + 0x10;
+  this->f0008_u32 = this->f0008_u32 + 0x10;
   }
   return uVar2;
 }
@@ -744,7 +709,7 @@ undefined4 RakNet::BitStream::ReadAlignedVar32(char* p1)
   uint32_t uVar1 = 0;
   int32_t iVar2 = 0;
   uVar1 = 0;
-  if (__nf<uint32_t>(this, 0x8) + 0x20 <= __nf<uint32_t>(this, 0x0)) {
+  if (this->f0008_u32 + 0x20 <= this->f0000_u32) {
   iVar2 = __unres(0);
   if (iVar2 == 0) {
   __nf<uint8_t>(p1, 0x0) = (uint8_t)(((uint32_t)__unres()));
@@ -759,7 +724,7 @@ undefined4 RakNet::BitStream::ReadAlignedVar32(char* p1)
   __nf<uint32_t>(p1, 0x3) = ((uint32_t)__unres());
   }
   uVar1 = 1;
-  __nf<uint32_t>(this, 0x8) = __nf<uint32_t>(this, 0x8) + 0x20;
+  this->f0008_u32 = this->f0008_u32 + 0x20;
   }
   return uVar1;
 }
@@ -769,11 +734,11 @@ bool RakNet::BitStream::ReadAlignedVar8(char* p1)
 {
   uint32_t uVar1 = 0;
   uint32_t uVar2 = 0;
-  uVar2 = __nf<uint32_t>(this, 0x0);
-  uVar1 = __nf<uint32_t>(this, 0x8) + 8;
+  uVar2 = this->f0000_u32;
+  uVar1 = this->f0008_u32 + 8;
   if (uVar1 <= uVar2) {
   __nf<uint8_t>(p1, 0x0) = (uint8_t)(((uint32_t)__unres()));
-  __nf<uint32_t>(this, 0x8) = __nf<uint32_t>(this, 0x8) + 8;
+  this->f0008_u32 = this->f0008_u32 + 8;
   }
   return uVar1 <= uVar2;
 }
@@ -783,113 +748,25 @@ bool RakNet::BitStream::ReadBit()
 {
   uint8_t bVar1 = 0;
   uint32_t uVar2 = 0;
-  uVar2 = __nf<uint32_t>(this, 0x8);
-  bVar1 = ((uint32_t)__unres());
-  __nf<uint32_t>(this, 0x8) = uVar2 + 1;
-  return (0x80 >> (uVar2 & 7) & (uint)bVar1) != 0;
+  uVar2 = this->f0008_u32;
+  // 原库 @0x10112a4: ldr r1,[r0,#8]; ldr r2,[r0,#0xc]; ldrb r2,[r2, r1>>3]; 测 0x80>>(r1&7); readOffset++
+  bVar1 = this->f000c_ptr[uVar2 >> 3];
+  this->f0008_u32 = uVar2 + 1;
+  return ((0x80 >> (uVar2 & 7)) & (unsigned int)bVar1) != 0;
 }
 
 // ---- ReadBits @ 0101130c
 undefined4 RakNet::BitStream::ReadBits(unsigned char* p1, unsigned int n2, bool b3)
 {
-  uint8_t bVar1 = 0;
-  uint32_t uVar2 = 0;
-  uint32_t uVar3 = 0;
-  uint32_t uVar4 = 0;
-  uVar2 = 0;
-  if ((n2 != 0) && (uVar3 = __nf<uint32_t>(this, 0x8), n2 + uVar3 <= __nf<uint32_t>(this, 0x0))) {
-  uVar4 = uVar3 & 7;
-  if (((n2 | uVar3) & 7) == 0) {
-  __unres(p1,__nf<uint32_t>(this, 0xc) + (uVar3 >> 3),n2 >> 3);
-  uVar2 = 1;
-  __nf<uint32_t>(this, 0x8) = n2 + __nf<uint32_t>(this, 0x8);
-  }
-  else {
-  __unres(p1,0,n2 + 7 >> 3);
-  uVar3 = __nf<uint32_t>(this, 0x8);
-  do {
-  bVar1 = ((uint32_t)__unres()) << uVar4 | ((uint32_t)__unres());
-  __nf<uint8_t>(p1, 0x0) = (uint8_t)(bVar1);
-  if (uVar4 != 0) {
-  if (n2 <= 8 - uVar4) goto LAB_01011392;
-  __nf<uint8_t>(p1, 0x0) = (uint8_t)(bVar1 | (uint8_t)((int)(uint)((uint32_t)__unres()) >> (8 - uVar4 & 0xff)));
-  }
-  if (n2 < 8) {
-  LAB_01011392:
-  if (b3 != 0) {
-  __nf<uint8_t>(p1, 0x0) = (uint8_t)((uint8_t)((int)(uint)((uint32_t)__unres()) >> (-(n2 - 8) & 0xff)));
-  }
-  __nf<uint32_t>(this, 0x8) = __nf<uint32_t>(this, 0x8) + 8 + (n2 - 8);
-  return 1;
-  }
-  n2 = n2 - 8;
-// 编译降级: p1 = ((uintptr_t)p1 + 1);
-  uVar3 = __nf<uint32_t>(this, 0x8) + 8;
-  __nf<uint32_t>(this, 0x8) = uVar3;
-  } while (n2 != 0);
-  uVar2 = 1;
-  }
-  }
-  return uVar2;
+  // 真实实现: 委托桥接 (反编译体 @0101130c 逐行还原, memcpy 快路 + MSB 优先拼位).
+  return (undefined4)netrt::compress::ReadBits(this, p1, n2, b3);
 }
 
 // ---- ReadCompressed @ 01011408
 int RakNet::BitStream::ReadCompressed(unsigned char* p1, unsigned int n2, bool b3)
 {
-  uint8_t bVar1 = 0;
-  int32_t iVar2 = 0;
-  uint32_t uVar3 = 0;
-  uint8_t bVar4 = 0;
-  uint8_t bVar5 = 0;
-  iVar2 = (n2 >> 3) - 1;
-  if (b3 == 0) {
-  bVar4 = 0xf0;
-  bVar5 = 0xff;
-  }
-  else {
-  bVar4 = 0;
-  bVar5 = 0;
-  }
-  if (iVar2 != 0) {
-  uVar3 = __nf<uint32_t>(this, 0x8);
-  if (__nf<uint32_t>(this, 0x0) < uVar3 + 1) {
-  return 0;
-  }
-  bVar1 = ((uint32_t)__unres());
-  __nf<uint32_t>(this, 0x8) = uVar3 + 1;
-  uVar3 = 0x80 >> (uVar3 & 7) & (uint)bVar1;
-  while( true ) {
-  if (uVar3 == 0) {
-  iVar2 = __unres(((uintptr_t)this),p1,(iVar2 + 1) * 8,1);
-  return iVar2;
-  }
-  // 未还原: param_2[iVar2] = bVar5;
-  iVar2 = iVar2 + -1;
-  if (iVar2 == 0) break;
-  uVar3 = __nf<uint32_t>(this, 0x8);
-  if (__nf<uint32_t>(this, 0x0) < uVar3 + 1) {
-  return 0;
-  }
-  bVar1 = ((uint32_t)__unres());
-  __nf<uint32_t>(this, 0x8) = uVar3 + 1;
-  uVar3 = 0x80 >> (uVar3 & 7) & (uint)bVar1;
-  }
-  }
-  uVar3 = __nf<uint32_t>(this, 0x8);
-  if (uVar3 + 1 <= __nf<uint32_t>(this, 0x0)) {
-  bVar5 = ((uint32_t)__unres());
-  __nf<uint32_t>(this, 0x8) = uVar3 + 1;
-  if ((0x80 >> (uVar3 & 7) & (uint)bVar5) == 0) {
-  iVar2 = __unres(((uintptr_t)this),p1,8,1);
-  return iVar2;
-  }
-  iVar2 = __unres(((uintptr_t)this),p1,4,1);
-  if (iVar2 != 0) {
-  __nf<uint8_t>(p1, 0x0) = (uint8_t)(bVar4 | ((uint32_t)__unres()));
-  return iVar2;
-  }
-  }
-  return 0;
+  // 真实实现: 委托桥接 (反编译体 @01011408 逐行还原, 与 WriteCompressed 哨兵语义对称).
+  return netrt::compress::ReadCompressed(this, p1, n2, b3);
 }
 
 // ---- ReadFloat16 @ 0101217c
@@ -938,40 +815,30 @@ int RakNet::BitStream::ReadFloat16(float& p1, float f2, float f3)
 // ---- Reset @ 0101128c
 void RakNet::BitStream::Reset()
 {
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(0);
-  __nf<uint32_t>(this, 0x8) = 0;
+  this->f0000_u32 = (uint32_t)(0);
+  this->f0008_u32 = 0;
   return;
 }
 
 // ---- ResetReadPointer @ 01011294
 void RakNet::BitStream::ResetReadPointer()
 {
-  __nf<uint32_t>(this, 0x8) = 0;
+  this->f0008_u32 = 0;
   return;
 }
 
 // ---- ResetWritePointer @ 0101129c
 void RakNet::BitStream::ResetWritePointer()
 {
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(0);
+  this->f0000_u32 = (uint32_t)(0);
   return;
 }
 
 // ---- ReverseBytes @ 01011d50
 void RakNet::BitStream::ReverseBytes(unsigned char* p1, unsigned char* p2, unsigned int n3)
 {
-  uint8_t uVar1 = 0;
-  uintptr_t puVar2 = 0;
-  if (p2 != 0) {
-  puVar2 = (uintptr_t)(((uintptr_t)this) + p2 + -1);
-  do {
-  uVar1 = ((uint32_t)__unres());
-  puVar2 = puVar2 + -1;
-  __nf<uint8_t>(p1, 0x0) = (uint8_t)(uVar1);
-// 编译降级: p1 = ((uintptr_t)p1 + 1);
-  } while (puVar2 != (uintptr_t)(((uintptr_t)this) + -1));
-  }
-  return;
+  // 真实实现: 委托桥接 (反编译体 @01011d50 逐行还原, p1=src p2=dst, 从 src 末字节往前拷).
+  netrt::compress::ReverseBytes(p1, p2, n3);
 }
 
 // ---- ReverseBytesInPlace @ 01011f2c
@@ -984,8 +851,8 @@ if (0) {
 // 编译降级: puVar3 = ((uintptr_t)this) + (p1 >> 1);
 // 编译降级: puVar2 = ((uintptr_t)this) + (p1 - 1);
   do {
-  uVar1 = __nf<uint8_t>(this, 0x0);
-  __nf<uint8_t>(this, 0x0) = (uint8_t)(((uint32_t)__unres()));
+  uVar1 = (uint8_t)(this->f0000_u32 & 0xffu);
+  this->f0000_u32 = (this->f0000_u32 & 0xffffff00u) | (uint8_t)(((uint32_t)__unres()));
   // 未还原: param_1 = param_1 + 1;
   // 未还原: *puVar2 = uVar1;
   puVar2 = puVar2 + -1;
@@ -1011,22 +878,22 @@ void RakNet::BitStream::SerializeFloat16(bool b1, float& p2, float f3, float f4)
 // ---- SetData @ 01011304
 void RakNet::BitStream::SetData(unsigned char* p1)
 {
-  __nf<uint32_t>(this, 0xc) = (uint32_t)(uintptr_t)p1;
-  __nf<uint8_t>(this, 0x10) = 0;
+  this->setDataPtr((uintptr_t)p1);
+  this->f0010_u8 = 0;
   return;
 }
 
 // ---- SetNumberOfBitsAllocated @ 01011240
 void RakNet::BitStream::SetNumberOfBitsAllocated(unsigned int n1)
 {
-  __nf<uint32_t>(this, 0x4) = n1;
+  this->f0004_u32 = n1;
   return;
 }
 
 // ---- SetWriteOffset @ 01011ca4
 void RakNet::BitStream::SetWriteOffset(unsigned int n1)
 {
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(n1);
+  this->f0000_u32 = (uint32_t)(n1);
   return;
 }
 
@@ -1040,20 +907,20 @@ void RakNet::BitStream::Write(RakNet::BitStream& p1)
   uint32_t uVar4 = 0;
   uint32_t uVar5 = 0;
   __unres(((uintptr_t)this),x2);
-  if (((__nf<uint32_t>(&p1, 0x8) & 7) == 0) && ((__nf<uint32_t>(this, 0x0) & 7) == 0)) {
+  if (((__nf<uint32_t>(&p1, 0x8) & 7) == 0) && ((this->f0000_u32 & 7) == 0)) {
   uVar4 = x2 >> 3;
   uVar5 = __nf<uint32_t>(&p1, 0x8) >> 3;
-  __unres((__nf<uint32_t>(this, 0x0) >> 3) + __nf<uint32_t>(this, 0xc),__nf<uint32_t>(&p1, 0xc) + uVar5,uVar4);
+  __unres((this->f0000_u32 >> 3) + (uint32_t)this->dataPtr(),__nf<uint32_t>(&p1, 0xc) + uVar5,uVar4);
   __nf<uint32_t>(&p1, 0x8) = (uVar5 + uVar4) * 8;
   x2 = x2 + uVar4 * -8;
-// 编译降级: __nf<uint32_t>(this, 0x0) = (uint32_t)(uVar4 * 8 + *((uintptr_t)this));
+// 编译降级: this->f0000_u32 = (uint32_t)(uVar4 * 8 + *((uintptr_t)this));
   }
   if (x2 != 0) {
   uVar4 = __nf<uint32_t>(&p1, 0x8);
   uVar5 = uVar4 + 1;
   if (uVar5 <= ((uint32_t)__unres())) {
   iVar3 = x2 - 2;
-  uVar1 = __nf<uint32_t>(this, 0x0);
+  uVar1 = this->f0000_u32;
   do {
   if ((uVar1 & 7) == 0) {
   if ((0x80 >> (uVar4 & 7) & (uint)((uint32_t)__unres())) == 0) {
@@ -1066,13 +933,13 @@ void RakNet::BitStream::Write(RakNet::BitStream& p1)
   }
   }
   else if ((0x80 >> (uVar4 & 7) & (uint)((uint32_t)__unres())) != 0) {
-  pbVar2 = (uintptr_t)((uVar1 >> 3) + __nf<uint32_t>(this, 0xc));
+  pbVar2 = (uintptr_t)((uVar1 >> 3) + (uint32_t)this->dataPtr());
   // 未还原: *pbVar2 = (byte)(0x80 >> (uVar1 & 7)) | *pbVar2;
   uVar5 = __nf<uint32_t>(&p1, 0x8) + 1;
   }
   __nf<uint32_t>(&p1, 0x8) = uVar5;
-  uVar1 = __nf<uint32_t>(this, 0x0) + 1;
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(uVar1);
+  uVar1 = this->f0000_u32 + 1;
+  this->f0000_u32 = (uint32_t)(uVar1);
   if (iVar3 == -1) {
   return;
   }
@@ -1113,10 +980,10 @@ void RakNet::BitStream::Write(RakNet::SystemAddress const& p1)
   uintptr_t x2 = 0;
   uintptr_t x3 = 0;
   if (x2 != 0) {
-  if ((__nf<uint32_t>(this, 0x0) & 7) == 0) {
+  if ((this->f0000_u32 & 7) == 0) {
   __unres(((uintptr_t)this),x2 * 8,x2,0,x3);
-  __unres((__nf<uint32_t>(this, 0x0) + 7 >> 3) + __nf<uint32_t>(this, 0xc),p1,x2);
-// 编译降级: __nf<uint32_t>(this, 0x0) = (uint32_t)(x2 * 8 + *((uintptr_t)this));
+  __unres((this->f0000_u32 + 7 >> 3) + (uint32_t)this->dataPtr(),p1,x2);
+// 编译降级: this->f0000_u32 = (uint32_t)(x2 * 8 + *((uintptr_t)this));
   }
   else {
   __unres(((uintptr_t)this),p1,x2 << 3,1);
@@ -1139,13 +1006,14 @@ void RakNet::BitStream::Write(char const* p1, unsigned int n2)
 void RakNet::BitStream::Write0()
 {
   uint32_t uVar1 = 0;
-  __unres(((uintptr_t)this),1);
-  uVar1 = __nf<uint32_t>(this, 0x0);
+  // 原库 @0x10116f8: bl AddBitsAndReallocate(1); 字节边界上先整字节清零, 再 bitsUsed++
+  this->AddBitsAndReallocate(1);
+  uVar1 = this->f0000_u32;
   if ((uVar1 & 7) == 0) {
-  // 未还原: *(undefined1 *)(param_1[3] + (uVar1 >> 3)) = 0;
-  uVar1 = __nf<uint32_t>(this, 0x0);
+  this->f000c_ptr[uVar1 >> 3] = 0;
+  uVar1 = this->f0000_u32;
   }
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(uVar1 + 1);
+  this->f0000_u32 = (uint32_t)(uVar1 + 1);
   return;
 }
 
@@ -1154,25 +1022,24 @@ void RakNet::BitStream::Write1()
 {
   uint32_t uVar1 = 0;
   uint32_t uVar2 = 0;
-  uintptr_t pbVar3 = 0;
-  __unres(((uintptr_t)this),1);
-  uVar1 = __nf<uint32_t>(this, 0x0) & 7;
-  uVar2 = __nf<uint32_t>(this, 0x0) >> 3;
+  // 原库 @0x1011718: bl AddBitsAndReallocate(1); 字节边界整字节写 0x80, 否则按位或
+  this->AddBitsAndReallocate(1);
+  uVar1 = this->f0000_u32 & 7;
+  uVar2 = this->f0000_u32 >> 3;
   if (uVar1 == 0) {
-  // 未还原: *(undefined1 *)(param_1[3] + uVar2) = 0x80;
+  this->f000c_ptr[uVar2] = 0x80;
   }
   else {
-  pbVar3 = (uintptr_t)(uVar2 + __nf<uint32_t>(this, 0xc));
-  // 未还原: *pbVar3 = (byte)(0x80 >> uVar1) | *pbVar3;
+  this->f000c_ptr[uVar2] = (unsigned char)((0x80 >> uVar1) | this->f000c_ptr[uVar2]);
   }
-// 编译降级: __nf<uint32_t>(this, 0x0) = (uint32_t)(*((uintptr_t)this) + 1);
+  this->f0000_u32 = (uint32_t)(this->f0000_u32 + 1);
   return;
 }
 
 // ---- WriteAlignedBytes @ 010118ec
 void RakNet::BitStream::WriteAlignedBytes(unsigned char const* p1, unsigned int n2)
 {
-// 编译降级: __nf<uint32_t>(this, 0x0) = (uint32_t)((-*((uintptr_t)this) & 7U) + *((uintptr_t)this));
+// 编译降级: this->f0000_u32 = (uint32_t)((-*((uintptr_t)this) & 7U) + *((uintptr_t)this));
   __unres();
   return;
 }
@@ -1228,7 +1095,7 @@ void RakNet::BitStream::WriteAlignedVar16(char const* p1)
   // 未还原: *(undefined1 *)(param_1[3] + (*param_1 >> 3)) = *param_2;
   // 未还原: *(undefined1 *)((*param_1 >> 3) + param_1[3] + 1) = param_2[1];
   }
-// 编译降级: __nf<uint32_t>(this, 0x0) = (uint32_t)(*((uintptr_t)this) + 0x10);
+// 编译降级: this->f0000_u32 = (uint32_t)(*((uintptr_t)this) + 0x10);
   return;
 }
 
@@ -1252,7 +1119,7 @@ void RakNet::BitStream::WriteAlignedVar32(char const* p1)
   // 未还原: *(undefined1 *)((*param_1 >> 3) + param_1[3] + 2) = param_2[2];
   // 未还原: *(undefined1 *)((*param_1 >> 3) + param_1[3] + 3) = param_2[3];
   }
-// 编译降级: __nf<uint32_t>(this, 0x0) = (uint32_t)(*((uintptr_t)this) + 0x20);
+// 编译降级: this->f0000_u32 = (uint32_t)(*((uintptr_t)this) + 0x20);
   return;
 }
 
@@ -1263,90 +1130,24 @@ void RakNet::BitStream::WriteAlignedVar8(char const* p1)
   uintptr_t x3 = 0;
   __unres(((uintptr_t)this),8,x2,x3,x3);
   // 未还原: *(undefined1 *)(param_1[3] + (*param_1 >> 3)) = *param_2;
-// 编译降级: __nf<uint32_t>(this, 0x0) = (uint32_t)(*((uintptr_t)this) + 8);
+// 编译降级: this->f0000_u32 = (uint32_t)(*((uintptr_t)this) + 8);
   return;
 }
 
 // ---- WriteBits @ 01011750
+// 真实实现: 委托桥接 (反编译体 @01011750 逐行还原). 反编译体是 do-while 语义:
+// 剩余位数减到 0 时立即退出; 旧稿的 for(;;) 死循环在 n 为 8 的倍数且写位未对齐时
+// 会多迭代一轮, 越界读 src 并多写一个输出字节, 已修正为桥接的 do-while 实现.
 void RakNet::BitStream::WriteBits(unsigned char const* p1, unsigned int n2, bool b3)
 {
-  uint32_t uVar1 = 0;
-  uint32_t uVar2 = 0;
-  uint32_t uVar3 = 0;
-  uintptr_t pbVar4 = 0;
-  uint32_t uStack_2c = 0;
-  __unres(((uintptr_t)this),n2);
-  uVar3 = __nf<uint32_t>(this, 0x0);
-  uVar2 = uVar3 & 7;
-  if (((n2 | uVar3) & 7) == 0) {
-  __unres(__nf<uint32_t>(this, 0xc) + (uVar3 >> 3),p1,n2 >> 3);
-// 编译降级: __nf<uint32_t>(this, 0x0) = (uint32_t)(*((uintptr_t)this) + n2);
-  }
-  else if (n2 != 0) {
-  uStack_2c = -n2;
-  do {
-  uStack_2c = uStack_2c + 8;
-  uVar1 = (uint)((uint32_t)__unres());
-  if ((n2 < 8) && (b3 != 0)) {
-  uVar1 = uVar1 << (uStack_2c & 0xff) & 0xff;
-  }
-  if (uVar2 == 0) {
-  // 未还原: *(char *)(param_1[3] + (uVar3 >> 3)) = (char)uVar1;
-  }
-  else {
-  pbVar4 = (uintptr_t)(__nf<uint32_t>(this, 0xc) + (uVar3 >> 3));
-  // 未还原: *pbVar4 = *pbVar4 | (byte)((int)uVar1 >> uVar2);
-  if (n2 <= 8 - uVar2) goto LAB_010117c8;
-  // 未还原: *(char *)((*param_1 >> 3) + param_1[3] + 1) = (char)(uVar1 << (8 - uVar2 & 0xff));
-  }
-  if (n2 < 8) {
-  LAB_010117c8:
-// 编译降级: __nf<uint32_t>(this, 0x0) = (uint32_t)(*((uintptr_t)this) + n2);
-  return;
-  }
-  n2 = n2 - 8;
-  uVar3 = __nf<uint32_t>(this, 0x0) + 8;
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(uVar3);
-// 编译降级: p1 = ((uintptr_t)p1 + 1);
-  } while (n2 != 0);
-  }
-  return;
+  netrt::compress::WriteBits(this, p1, n2, b3);
 }
 
 // ---- WriteCompressed @ 01011814
+// 真实实现: 委托桥接 (反编译体 @01011814 逐行还原, 压缩哨兵逐字节扫描 + 首 nibble 判定).
 void RakNet::BitStream::WriteCompressed(unsigned char const* p1, unsigned int n2, bool b3)
 {
-  uint8_t bVar1 = 0;
-  uint32_t uVar2 = 0;
-  int32_t iVar3 = 0;
-  iVar3 = (n2 >> 3) - 1;
-  uVar2 = (b3 ^ 1) * -0x1000000 >> 0x18;
-  if (iVar3 != 0) {
-  bVar1 = ((uint32_t)__unres());
-  while( true ) {
-  if (bVar1 != uVar2) {
-  __unres(((uintptr_t)this));
-  __unres(((uintptr_t)this),p1,(iVar3 + 1) * 8,1);
-  return;
-  }
-  iVar3 = iVar3 + -1;
-  __unres(((uintptr_t)this));
-  if (iVar3 == 0) break;
-  uVar2 = (uintptr_t)((uint32_t)__unres());
-  }
-  }
-  if (b3 == 0) {
-  if ((((uint32_t)__unres()) & 0xf0) == 0xf0) {
-  LAB_0101187c:
-  __unres(((uintptr_t)this));
-  __unres(((uintptr_t)this),p1,4,1);
-  return;
-  }
-  }
-  else if ((((uint32_t)__unres()) & 0xf0) == 0) goto LAB_0101187c;
-  __unres(((uintptr_t)this));
-  __unres(((uintptr_t)this),p1,8,1);
-  return;
+  netrt::compress::WriteCompressed(this, p1, n2, b3);
 }
 
 // ---- WriteFloat16 @ 01012230
@@ -1388,8 +1189,17 @@ void RakNet::BitStream::WriteFloat16(float f1, float f2, float f3)
   return;
 }
 
-static_assert(sizeof(RakNet::RakNet_BitStream_layout32) == 20, "sizeof mismatch for RakNet::BitStream");
+// 0x114 = 276: GetInstance @0x1011174 的 movs r0,#0x8a; lsls r0,r0,#1
+static_assert(sizeof(RakNet::RakNet_BitStream_layout32) == 276, "sizeof mismatch for RakNet::BitStream");
+static_assert(sizeof(RakNet::BitStream) >= 276, "layout below decompiled lower bound");
 static_assert(offsetof(RakNet::RakNet_BitStream_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(RakNet::RakNet_BitStream_layout32, f0008_u32) == 8, "offset mismatch");
-static_assert(offsetof(RakNet::RakNet_BitStream_layout32, f000c_u32) == 12, "offset mismatch");
+static_assert(offsetof(RakNet::RakNet_BitStream_layout32, f000c_ptr) == 12, "data 槽必须在 0x0c");
 static_assert(offsetof(RakNet::RakNet_BitStream_layout32, f0010_u8) == 16, "offset mismatch");
+static_assert(offsetof(RakNet::RakNet_BitStream_layout32, f0011_u8x256) == 17, "stackData 必须从 0x11 起");
+#if UINTPTR_MAX == 0xffffffffu
+static_assert(offsetof(RakNet::BitStream, f000c_ptr) == 12, "32 位下 data 槽必须在 0x0c");
+static_assert(offsetof(RakNet::BitStream, f0010_u8) == 16, "32 位下 copyData 必须在 0x10");
+static_assert(offsetof(RakNet::BitStream, f0011_u8x256) == 17, "32 位下 stackData 必须从 0x11 起");
+static_assert(sizeof(RakNet::BitStream) == 276, "32 位镜像 sizeof 必须精确等于 0x114");
+#endif

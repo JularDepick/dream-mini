@@ -14,7 +14,7 @@ int lw_00b8f660(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   WCoord *p2 = (WCoord *)::LuaWrap::Self(L, 2, "WCoord");
   if (!p2) return ::LuaWrap::MissArg();
-  uint r = self->GetKeyBindPartState(*p2);
+  uint r = self->GetKeyBindPartState((uintptr_t)p2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -25,7 +25,7 @@ int lw_00b8f750(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   WCoord *p2 = (WCoord *)::LuaWrap::Self(L, 2, "WCoord");
   if (!p2) return ::LuaWrap::MissArg();
-  self->GetPartSThrusterPowerPercent(*p2);
+  self->GetPartSThrusterPowerPercent((uintptr_t)p2);
   return 0;
 }
 
@@ -36,7 +36,7 @@ int lw_00b8f808(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   WCoord *p2 = (WCoord *)::LuaWrap::Self(L, 2, "WCoord");
   if (!p2) return ::LuaWrap::MissArg();
-  self->GetPartOverheatPercent(*p2);
+  self->GetPartOverheatPercent((uintptr_t)p2);
   return 0;
 }
 
@@ -65,7 +65,7 @@ int lw_00b8fae0(lua_State *L) {
   bool a5 = (bool)::LuaWrap::Num(L, 5);
   int a6 = (int)::LuaWrap::Num(L, 6);
   int a7 = (int)::LuaWrap::Num(L, 7);
-  self->uiInteractBlock(a2, *p3, a4, a5, a6, a7);
+  self->uiInteractBlock(a2, (uintptr_t)p3, a4, a5, a6, a7);
   return 0;
 }
 
@@ -188,7 +188,7 @@ int lw_00c417ac(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   WCoord *p2 = (WCoord *)::LuaWrap::Self(L, 2, "WCoord");
   if (!p2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getActionerLineNode(*p2);
+  undefined4 r = self->getActionerLineNode((uintptr_t)p2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 

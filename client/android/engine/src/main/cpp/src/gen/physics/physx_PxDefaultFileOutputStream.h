@@ -6,6 +6,7 @@
 #define CODEGEN_PHYSX_PXDEFAULTFILEOUTPUTSTREAM_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include <stdio.h>
 
 namespace physx {
 
@@ -19,8 +20,10 @@ public:
   virtual ~PxDefaultFileOutputStream();  // vt[1..2]
   virtual bool isValid();  // vt[3]
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
-  unsigned int f0004_u32;  // certain
+  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
+  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
+
+  FILE* mFile;  // 0x04, certain
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -30,7 +33,7 @@ public:
 struct physx_PxDefaultFileOutputStream_layout32
 {
   unsigned char _pad_0000[4];
-  unsigned int f0004_u32;
+  unsigned int mFile;
 };
 #pragma pack(pop)
 }

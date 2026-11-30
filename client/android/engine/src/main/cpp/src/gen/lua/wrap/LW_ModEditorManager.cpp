@@ -18,7 +18,7 @@ int lw_00b97960(lua_State *L) {
   bool a5 = (bool)::LuaWrap::Num(L, 5);
   int a6 = (int)::LuaWrap::Num(L, 6);
   char *a7 = ::LuaWrap::Str(L, 7);
-  bool r = self->isModSetting(a2, a3, a4, a5, a6, a7);
+  bool r = self->isModSetting((uintptr_t)a2, (uintptr_t)a3, a4, a5, a6, (uintptr_t)a7);
   return ::LuaWrap::PushBool(L, r);
 }
 
@@ -32,7 +32,7 @@ int lw_00b97ab8(lua_State *L) {
   _cg_ph_sFILE *a3 = (_cg_ph_sFILE *)::LuaWrap::Self(L, 3, "_cg_ph_sFILE");
   if (!a3) return ::LuaWrap::MissArg();
   bool a4 = (bool)::LuaWrap::Num(L, 4);
-  bool r = self->fwriteJsonToFile(*p2, a3, a4);
+  bool r = self->fwriteJsonToFile((uintptr_t)p2, (uintptr_t)a3, a4);
   return ::LuaWrap::PushBool(L, r);
 }
 
@@ -43,7 +43,7 @@ int lw_00b97bb4(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
-  undefined4 r = self->resetAcceSignListFile(a2, a3);
+  undefined4 r = self->resetAcceSignListFile((uintptr_t)a2, (uintptr_t)a3);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -55,7 +55,7 @@ int lw_00b97c68(lua_State *L) {
   char *a2 = ::LuaWrap::Str(L, 2);
   long long a3 = (long long)::LuaWrap::Num(L, 3);
   char *a4 = ::LuaWrap::Str(L, 4);
-  self->gensAcceSignListFile(a2, a3, a4);
+  self->gensAcceSignListFile((uintptr_t)a2, a3, (uintptr_t)a4);
   return 0;
 }
 
@@ -67,7 +67,7 @@ int lw_00b97d58(lua_State *L) {
   char *a2 = ::LuaWrap::Str(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
   bool a4 = (bool)::LuaWrap::Num(L, 4);
-  undefined4 r = self->resetDisableIDListFile(a2, a3, a4);
+  undefined4 r = self->resetDisableIDListFile((uintptr_t)a2, (uintptr_t)a3, a4);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -81,7 +81,7 @@ int lw_00b97e2c(lua_State *L) {
   bool a4 = (bool)::LuaWrap::Num(L, 4);
   char *a5 = ::LuaWrap::Str(L, 5);
   bool a6 = (bool)::LuaWrap::Num(L, 6);
-  self->resetUserModListFile(a2, a3, a4, a5, a6);
+  self->resetUserModListFile((uintptr_t)a2, (uintptr_t)a3, a4, (uintptr_t)a5, a6);
   return 0;
 }
 
@@ -91,7 +91,7 @@ int lw_00b97f54(lua_State *L) {
   ModEditorManager *self = (ModEditorManager *)::LuaWrap::Self(L, 1, "ModEditorManager");
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
-  undefined4 r = self->saveAllocatedIds(a2);
+  undefined4 r = self->saveAllocatedIds((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -103,7 +103,7 @@ int lw_00b97fe8(lua_State *L) {
   char *a2 = ::LuaWrap::Str(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
-  undefined4 r = self->newRequestParseData(a2, a3, a4);
+  undefined4 r = self->newRequestParseData((uintptr_t)a2, (uintptr_t)a3, a4);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -113,7 +113,7 @@ int lw_00b980d0(lua_State *L) {
   ModEditorManager *self = (ModEditorManager *)::LuaWrap::Self(L, 1, "ModEditorManager");
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
-  self->newRequestCreateMod(a2);
+  self->newRequestCreateMod((uintptr_t)a2);
   return 0;
 }
 
@@ -752,7 +752,7 @@ int lw_00b9ad90(lua_State *L) {
   ModEditorManager *self = (ModEditorManager *)::LuaWrap::Self(L, 1, "ModEditorManager");
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
-  self->checkFileExit(a2);
+  self->checkFileExit((uintptr_t)a2);
   return 0;
 }
 
@@ -768,7 +768,7 @@ int lw_00b9ae28(lua_State *L) {
   bool a6 = (bool)::LuaWrap::Num(L, 6);
   int a7 = (int)::LuaWrap::Num(L, 7);
   char *a8 = ::LuaWrap::Str(L, 8);
-  self->requestSaveModSetting(a2, a3, a4, a5, a6, a7, a8);
+  self->requestSaveModSetting((uintptr_t)a2, (uintptr_t)a3, (uintptr_t)a4, a5, a6, a7, (uintptr_t)a8);
   return 0;
 }
 
@@ -781,7 +781,7 @@ int lw_00b9afa8(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   GameMod *a3 = (GameMod *)::LuaWrap::Self(L, 3, "GameMod");
   if (!a3) return ::LuaWrap::MissArg();
-  self->requestEditMod(a2, a3);
+  self->requestEditMod((uintptr_t)a2, (uintptr_t)a3);
   return 0;
 }
 
@@ -817,7 +817,7 @@ int lw_00b9b1c0(lua_State *L) {
   if (!a4) return ::LuaWrap::MissArg();
   GameModDesc *a5 = (GameModDesc *)::LuaWrap::Self(L, 5, "GameModDesc");
   if (!a5) return ::LuaWrap::MissArg();
-  self->copyPhyMaterial(a2, a3, a4, a5);
+  self->copyPhyMaterial(a2, (uintptr_t)a3, (uintptr_t)a4, (uintptr_t)a5);
   return 0;
 }
 
@@ -831,7 +831,7 @@ int lw_00b9b2e0(lua_State *L) {
   GameModDesc *a4 = (GameModDesc *)::LuaWrap::Self(L, 4, "GameModDesc");
   if (!a4) return ::LuaWrap::MissArg();
   int a5 = (int)::LuaWrap::Num(L, 5);
-  self->copyPlugin(a2, a3, a4, a5);
+  self->copyPlugin((uintptr_t)a2, (uintptr_t)a3, (uintptr_t)a4, a5);
   return 0;
 }
 
@@ -853,7 +853,7 @@ int lw_00b9b4c0(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
-  self->requestCreateStatus(a2, a3);
+  self->requestCreateStatus((uintptr_t)a2, (uintptr_t)a3);
   return 0;
 }
 
@@ -863,7 +863,7 @@ int lw_00b9b574(lua_State *L) {
   ModEditorManager *self = (ModEditorManager *)::LuaWrap::Self(L, 1, "ModEditorManager");
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
-  self->requestCreatePhysicsMaterial(a2);
+  self->requestCreatePhysicsMaterial((uintptr_t)a2);
   return 0;
 }
 
@@ -874,7 +874,7 @@ int lw_00b9b608(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
-  undefined4 r = self->requestCreateOre(a2, a3);
+  undefined4 r = self->requestCreateOre((uintptr_t)a2, (uintptr_t)a3);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -885,7 +885,7 @@ int lw_00b9b6bc(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
-  undefined4 r = self->requestCreateBiome(a2, a3);
+  undefined4 r = self->requestCreateBiome((uintptr_t)a2, (uintptr_t)a3);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -896,7 +896,7 @@ int lw_00b9b770(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
-  self->requestCreateShop(a2, a3);
+  self->requestCreateShop((uintptr_t)a2, (uintptr_t)a3);
   return 0;
 }
 
@@ -907,7 +907,7 @@ int lw_00b9b824(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
-  undefined4 r = self->requestCreateTask(a2, a3);
+  undefined4 r = self->requestCreateTask((uintptr_t)a2, (uintptr_t)a3);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -918,7 +918,7 @@ int lw_00b9b8d8(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
-  undefined4 r = self->requestCreatePlot(a2, a3);
+  undefined4 r = self->requestCreatePlot((uintptr_t)a2, (uintptr_t)a3);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -929,7 +929,7 @@ int lw_00b9b98c(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
-  undefined4 r = self->requestCreateFurnace(a2, a3);
+  undefined4 r = self->requestCreateFurnace((uintptr_t)a2, (uintptr_t)a3);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -940,7 +940,7 @@ int lw_00b9ba40(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
-  self->requestCreateCrafting(a2, a3);
+  self->requestCreateCrafting((uintptr_t)a2, (uintptr_t)a3);
   return 0;
 }
 
@@ -951,7 +951,7 @@ int lw_00b9baf4(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
-  undefined4 r = self->requestCreateItem(a2, a3);
+  undefined4 r = self->requestCreateItem((uintptr_t)a2, (uintptr_t)a3);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -962,7 +962,7 @@ int lw_00b9bba8(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
-  undefined4 r = self->requestCreateActor(a2, a3);
+  undefined4 r = self->requestCreateActor((uintptr_t)a2, (uintptr_t)a3);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -973,7 +973,7 @@ int lw_00b9bc5c(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
-  undefined4 r = self->requestCreateBlock(a2, a3);
+  undefined4 r = self->requestCreateBlock((uintptr_t)a2, (uintptr_t)a3);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -988,7 +988,7 @@ int lw_00b9bd10(lua_State *L) {
   bool a5 = (bool)::LuaWrap::Num(L, 5);
   bool a6 = (bool)::LuaWrap::Num(L, 6);
   int a7 = (int)::LuaWrap::Num(L, 7);
-  self->requestCreateMod(a2, a3, a4, a5, a6, a7);
+  self->requestCreateMod((uintptr_t)a2, (uintptr_t)a3, (uintptr_t)a4, a5, a6, a7);
   return 0;
 }
 
@@ -1288,7 +1288,7 @@ int lw_00c40110(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   NpcTaskDef *a2 = (NpcTaskDef *)::LuaWrap::Self(L, 2, "NpcTaskDef");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getNpcTaskKey(a2);
+  undefined4 r = self->getNpcTaskKey((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1299,7 +1299,7 @@ int lw_00c401f8(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   BuffDef *a2 = (BuffDef *)::LuaWrap::Self(L, 2, "BuffDef");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getStatusKey(a2);
+  undefined4 r = self->getStatusKey((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1310,7 +1310,7 @@ int lw_00c402e0(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   MonsterDef *a2 = (MonsterDef *)::LuaWrap::Self(L, 2, "MonsterDef");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getActorKey(a2);
+  undefined4 r = self->getActorKey((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1321,7 +1321,7 @@ int lw_00c403c8(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   CraftingDef *a2 = (CraftingDef *)::LuaWrap::Self(L, 2, "CraftingDef");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getCraftingKey(a2);
+  undefined4 r = self->getCraftingKey((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1332,7 +1332,7 @@ int lw_00c40598(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   NpcPlotDef *a2 = (NpcPlotDef *)::LuaWrap::Self(L, 2, "NpcPlotDef");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getNpcPlotKey(a2);
+  undefined4 r = self->getNpcPlotKey((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1343,7 +1343,7 @@ int lw_00c40680(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ItemDef *a2 = (ItemDef *)::LuaWrap::Self(L, 2, "ItemDef");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getItemKey(a2);
+  undefined4 r = self->getItemKey((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1354,7 +1354,7 @@ int lw_00c40768(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   BlockDef *a2 = (BlockDef *)::LuaWrap::Self(L, 2, "BlockDef");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getBlockKey(a2);
+  undefined4 r = self->getBlockKey((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1364,7 +1364,7 @@ int lw_00c40850(lua_State *L) {
   ModEditorManager *self = (ModEditorManager *)::LuaWrap::Self(L, 1, "ModEditorManager");
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
-  self->requestImportPngTexture(a2);
+  self->requestImportPngTexture((uintptr_t)a2);
   return 0;
 }
 
@@ -1375,7 +1375,7 @@ int lw_00c40ce0(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ItemDef *a2 = (ItemDef *)::LuaWrap::Self(L, 2, "ItemDef");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getItemForeignIds(a2);
+  undefined4 r = self->getItemForeignIds((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1386,7 +1386,7 @@ int lw_00c40dc8(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   BlockDef *a2 = (BlockDef *)::LuaWrap::Self(L, 2, "BlockDef");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getBlockForeignIds(a2);
+  undefined4 r = self->getBlockForeignIds((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1397,7 +1397,7 @@ int lw_00c4107c(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   MonsterDef *a2 = (MonsterDef *)::LuaWrap::Self(L, 2, "MonsterDef");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getActorForeignIds(a2);
+  undefined4 r = self->getActorForeignIds((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1408,7 +1408,7 @@ int lw_00c41164(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   CraftingDef *a2 = (CraftingDef *)::LuaWrap::Self(L, 2, "CraftingDef");
   if (!a2) return ::LuaWrap::MissArg();
-  self->getCraftingForeignIds(a2);
+  self->getCraftingForeignIds((uintptr_t)a2);
   return 0;
 }
 
@@ -1419,7 +1419,7 @@ int lw_00c4124c(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   FurnaceDef *a2 = (FurnaceDef *)::LuaWrap::Self(L, 2, "FurnaceDef");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getFurnaceForeignIds(a2);
+  undefined4 r = self->getFurnaceForeignIds((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1430,7 +1430,7 @@ int lw_00c41334(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   NpcPlotDef *a2 = (NpcPlotDef *)::LuaWrap::Self(L, 2, "NpcPlotDef");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getNpcPlotForeignIds(a2);
+  undefined4 r = self->getNpcPlotForeignIds((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1441,7 +1441,7 @@ int lw_00c4141c(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   NpcTaskDef *a2 = (NpcTaskDef *)::LuaWrap::Self(L, 2, "NpcTaskDef");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getNpcTaskForeignIds(a2);
+  undefined4 r = self->getNpcTaskForeignIds((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1452,7 +1452,7 @@ int lw_00c41504(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   BuffDef *a2 = (BuffDef *)::LuaWrap::Self(L, 2, "BuffDef");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getStatusForeignIds(a2);
+  undefined4 r = self->getStatusForeignIds((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 

@@ -6,6 +6,7 @@
 #define CODEGEN_PHYSX_PXDEFAULTFILEINPUTDATA_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include <stdio.h>
 
 namespace physx {
 
@@ -15,17 +16,19 @@ public:
   PxDefaultFileInputData();
   PxDefaultFileInputData(char const*);
   // ---- virtual functions, in vtable slot order ----
-  virtual void read(void*, unsigned int);  // vt[0]
+  virtual uint read(void*, unsigned int);  // vt[0]
   virtual ~PxDefaultFileInputData();  // vt[1..2]
   virtual undefined4 getLength();  // vt[3]
   virtual void seek(unsigned int);  // vt[4]
-  virtual void tell();  // vt[5]
+  virtual undefined4 tell();  // vt[5]
   // ---- non-virtual member functions ----
   bool isValid();  // 0x01423358
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
-  unsigned int f0004_u32;  // certain
-  unsigned int f0008_u32;  // certain
+  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
+  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
+
+  FILE* mFile;       // 0x04, certain
+  unsigned int mLength;  // 0x08, certain
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -35,8 +38,8 @@ public:
 struct physx_PxDefaultFileInputData_layout32
 {
   unsigned char _pad_0000[4];
-  unsigned int f0004_u32;
-  unsigned int f0008_u32;
+  unsigned int mFile;
+  unsigned int mLength;
 };
 #pragma pack(pop)
 }

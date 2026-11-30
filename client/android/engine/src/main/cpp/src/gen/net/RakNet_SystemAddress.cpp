@@ -4,7 +4,8 @@
 //   0x00 sockaddr_in.sin_family (2 = IPv4)   0x02 sockaddr_in.sin_port (网络序)
 //   0x04 sockaddr_in.sin_addr                0x08 sin_zero[8]
 //   0x10 port (主机序)                       0x12 debugPort (未指定时 0xffff)
-//   0x14..0x27 尾部保留 (原库构造函数也只清前 16 字节)
+//   对象到此结束: sizeof = 0x14 (GetFirstBindableIP 按 0x14 步长构造 SystemAddress[10],
+//   整对象 memcpy 长度也是 0x14); 旧头多算的 0x14..0x27 二十字节是幻影填充.
 #include "gen/net/RakNet_SystemAddress.h"
 #include "gen/net/RakNet.h"
 #include "gen/net/netrt.h"
@@ -426,7 +427,8 @@ undefined4 RakNet::SystemAddress::size()
   return 7;
 }
 
-static_assert(sizeof(RakNet::RakNet_SystemAddress_layout32) == 40, "sizeof mismatch for RakNet::SystemAddress");
+static_assert(sizeof(RakNet::RakNet_SystemAddress_layout32) == 20, "sizeof mismatch for RakNet::SystemAddress");
+static_assert(sizeof(RakNet::SystemAddress) == 20, "sizeof 必须精确等于 0x14: GetFirstBindableIP 按 0x14 步长造 SystemAddress[10]");
 static_assert(offsetof(RakNet::RakNet_SystemAddress_layout32, f0002_u16) == 2, "offset mismatch");
 static_assert(offsetof(RakNet::RakNet_SystemAddress_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(RakNet::RakNet_SystemAddress_layout32, f0010_u16) == 16, "offset mismatch");

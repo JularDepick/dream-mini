@@ -1,6 +1,7 @@
 #include "ClientPlayer.h"
 #include "ClientActor.h"
 #include "ClientActorMgr.h"
+#include "gen/game/WCoord.h"   // carryActor 的按值形参 WCoord (12 字节, 寄存器 r2/r3 + 栈) 需要完整类型
 
 #define BASE ((ClientPlayer_base_fields *)(void *)this)
 #define SELF ((ClientPlayer_own_fields *)(void *)(&_own))
@@ -34,15 +35,22 @@ undefined4 ClientPlayer::needSaveInChunk(void)
 //@END
 
 //@FUNC 0x938b38 addAchievement
-void ClientPlayer::addAchievement(void)
+// 原库函数体只有 bx lr (2 字节), 4 个形参原样丢弃.
+void ClientPlayer::addAchievement(int param_1, ACHIEVEMENT_TYPE param_2, int param_3, int param_4)
 {
+  (void)param_1;
+  (void)param_2;
+  (void)param_3;
+  (void)param_4;
   return;
 }
 //@END
 
 //@FUNC 0x938b3c addOWScore
-void ClientPlayer::addOWScore(void)
+// 原库函数体只有 bx lr (2 字节).
+void ClientPlayer::addOWScore(float param_1)
 {
+  (void)param_1;
   return;
 }
 //@END
@@ -55,8 +63,10 @@ void ClientPlayer::checkNewbieWorldProgress(void)
 //@END
 
 //@FUNC 0x938b48 checkNewbieWorldTask
-void ClientPlayer::checkNewbieWorldTask(void)
+// 原库函数体只有 bx lr (2 字节).
+void ClientPlayer::checkNewbieWorldTask(int param_1)
 {
+  (void)param_1;
   return;
 }
 //@END
@@ -97,8 +107,10 @@ undefined4 ClientPlayer::managedByChunk(void)
 //@END
 
 //@FUNC 0x938b64 postInfoTips
-void ClientPlayer::postInfoTips(void)
+// 原库函数体只有 bx lr (2 字节).
+void ClientPlayer::postInfoTips(int param_1)
 {
+  (void)param_1;
   return;
 }
 //@END
@@ -3587,21 +3599,23 @@ int ClientPlayer::gainItems(int param_2, int param_3, int param_4)
 //@END
 
 //@FUNC 0x93dd44 storeItem
-int ClientPlayer::storeItem(intptr_t param_1,int param_2,int param_3,undefined4 param_4)
+// 原库真符号 _ZN12ClientPlayer9storeItemEii: r0=this, r1=slot, r2=count;
+// addStorageItem(BackPack*,int,int,int) 的第三实参取 *(this+0x240) (r3), 原库没有第四个实参
+// (参考实现里的 param_4 是寄存器残值).
+int ClientPlayer::storeItem(int param_1, int param_2)
 {
   int iVar1;
   int iVar2;
   int iVar3;
-  
-  if ((((param_2 < 0) || (param_3 < 1)) || (iVar1 = stub_m_getBackPack(), iVar1 == 0)) ||
-     (iVar2 = stub_BackPack_index2Grid(iVar1,param_2), iVar2 == 0)) {
+
+  if ((((param_1 < 0) || (param_2 < 1)) || (iVar1 = stub_m_getBackPack(), iVar1 == 0)) ||
+     (iVar2 = stub_BackPack_index2Grid(iVar1,param_1), iVar2 == 0)) {
     iVar2 = -1;
   }
   else {
-    iVar2 = stub_BackPack_addStorageItem(iVar1,param_2,param_3,*(undefined4 *)(param_1 + 0x240),param_4)
-    ;
-    if ((0 < iVar2) && (iVar3 = (**(code **)(intptr_t)(**(int **)(param_1 + 0x90) + 0x6c))(), iVar3 == 0)) {
-      stub_BackPack_removeItem(iVar1,param_2,iVar2);
+    iVar2 = stub_BackPack_addStorageItem(iVar1,param_1,param_2,*(undefined4 *)((uintptr_t)this + 0x240));
+    if ((0 < iVar2) && (iVar3 = (**(code **)(intptr_t)(**(int **)((uintptr_t)this + 0x90) + 0x6c))(), iVar3 == 0)) {
+      stub_BackPack_removeItem(iVar1,param_1,iVar2);
     }
   }
   return iVar2;
@@ -12127,7 +12141,7 @@ void ClientPlayer::gotoPosEx(undefined4 param_2, int param_3, undefined4 param_4
 //@END
 
 //@FUNC 0x954550 mountActor
-int ClientPlayer::mountActor(uintptr_t p1, bool p2, int p3)
+int ClientPlayer::mountActor(ClientActor *p1, bool p2, int p3)
 {
   int *param_2 = (int *)p1;
   undefined4 param_3 = (undefined4)p2;
@@ -12137,8 +12151,15 @@ int ClientPlayer::mountActor(uintptr_t p1, bool p2, int p3)
 //@END
 
 //@FUNC 0x9551d8 carryActor
-void ClientPlayer::carryActor(int *param_1,intptr_t param_2,undefined4 param_3,undefined4 param_4)
+void ClientPlayer::carryActor(ClientActor *in_actor, WCoord in_coord)
 {
+  /* 原库实参位型 (AAPCS, 12 字节按值): r0=this, r1=ClientActor*, r2/r3=WCoord 首两字,
+     第三字在调用者栈上 (本函数体不读). 参考实现按自由函数形态把 r0 展开成 param_1,
+     这里按寄存器位型还给旧名, 函数体保持逐字不变, 以免改写未验证的分支. */
+  int *const param_1 = (int *)(uintptr_t)this;                        // r0
+  intptr_t const param_2 = (intptr_t)in_actor;                        // r1
+  undefined4 const param_3 = ((const undefined4 *)(const void *)&in_coord)[0];  // r2
+  undefined4 const param_4 = ((const undefined4 *)(const void *)&in_coord)[1];  // r3
   intptr_t iVar1;
   int iVar2;
   undefined4 extraout_r1 = 0;  // 待复核: 参考实现残留寄存器/栈残值, 原库该路径无确定值
@@ -14126,8 +14147,13 @@ undefined4 ClientPlayer::sitInChair(int *param_2)
 //@END
 
 //@FUNC 0x95a174 wakeUp
-void ClientPlayer::wakeUp(int *param_1, int param_2)
+void ClientPlayer::wakeUp(bool p1, bool p2, bool p3)
 {
+  // 反编译把成员函数的 this 落成了显式首参 int*; 按原库真 mangle (Ebbb) 落三参 bool, 
+  // 这里把 this 还原成同名局部, 保持下方 32 位偏移访问原样. 
+  int *param_1 = reinterpret_cast<int *>(this);
+  (void)p2;
+  (void)p3;
   int *piVar1;
   intptr_t iVar2;
   undefined4 uVar3;
@@ -14216,7 +14242,7 @@ void ClientPlayer::wakeUp(int *param_1, int param_2)
   if (iVar2 != 0) {
     stub_GameEventQue_postRidingChange(**(undefined4 **)(uintptr_t)(iRam0095a4d8 + 0x95a3b6),0);
   }
-  if (param_2 == 0) {
+  if (p1 == 0) {
     param_1[0xe1] = 100;
     iVar2 = (**(code **)(intptr_t)(*(int *)(intptr_t)param_1[0x24] + 8))();
     if (iVar2 != 0) {
@@ -15644,8 +15670,11 @@ LAB_0095cace:
 //@END
 
 //@FUNC 0x95cf54 interactActor
-int ClientPlayer::interactActor(int *param_2, int param_3, int param_4)
+int ClientPlayer::interactActor(ClientActor *param_1, int param_2, bool param_3)
 {
+  (void)param_1;
+  (void)param_2;
+  (void)param_3;
   return 0;
 }
 //@END

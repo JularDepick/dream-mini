@@ -39,7 +39,7 @@ void PlayerLocoMotion::addRealMove(CollideAABB const&, WCoord&)
 {
 }
 
-void PlayerLocoMotion::doMoveStep(Ogre::Vector3 const&)
+uint32_t PlayerLocoMotion::doMoveStep(Ogre::Vector3 const&)
 {
 }
 

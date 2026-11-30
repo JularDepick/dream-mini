@@ -16,7 +16,7 @@ public:
   virtual ~JointLocoMotion();  // vt[0..1]
   virtual void tick();  // vt[2]
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned int f0004_u32;  // certain
+  VehicleJoint* mJoint;  // 0x04, certain
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -26,7 +26,7 @@ public:
 struct JointLocoMotion_layout32
 {
   unsigned int f0000_vfptr;
-  unsigned int f0004_u32;
+  unsigned int mJoint;
 };
 #pragma pack(pop)
 #endif

@@ -389,7 +389,7 @@ int lw_00bcb0d0(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   bool a2 = (bool)::LuaWrap::Num(L, 2);
   bool a3 = (bool)::LuaWrap::Num(L, 3);
-  self->doPick(a2, a3);
+  self->doPick((undefined4 *)(uintptr_t)a2, (undefined4 *)(uintptr_t)a3);
   return 0;
 }
 
@@ -722,7 +722,7 @@ int lw_00c0d8b0(lua_State *L) {
   ++::LuaWrap::g_calls;
   PlayerControl *self = (PlayerControl *)::LuaWrap::Self(L, 1, "PlayerControl");
   if (!self) return ::LuaWrap::MissSelf();
-  self->doSpecialSkill();
+  self->doSpecialSkill(0, 0, 0, 0);
   return 0;
 }
 

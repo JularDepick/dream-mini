@@ -25,7 +25,9 @@ public:
   void garbageCollect();  // 0x01036e70
   undefined1 * getTmpBuffer(unsigned int);  // 0x01036da8
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
+  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
+
   unsigned int f0004_ptr;  // certain
   unsigned int f0008_ptr;  // certain
   unsigned int f000c_ptr;  // certain

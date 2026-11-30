@@ -73,7 +73,7 @@ void Ogre::BeamEmitter::intersectRay(Ogre::IntersectType, Ogre::Ray const&, floa
 {
 }
 
-void Ogre::BeamEmitter::getAnchorWorldMatrix(int)
+undefined4 Ogre::BeamEmitter::getAnchorWorldMatrix(int)
 {
 }
 

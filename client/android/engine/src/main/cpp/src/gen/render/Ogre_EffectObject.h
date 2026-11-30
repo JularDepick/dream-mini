@@ -30,7 +30,7 @@ public:
   virtual void attachToScene(Ogre::GameScene*, bool);  // vt[13]
   virtual void detachFromScene();  // vt[14]
   virtual void intersectRay(Ogre::IntersectType, Ogre::Ray const&, float*);  // vt[15]
-  virtual void getAnchorWorldMatrix(int);  // vt[16]
+  virtual undefined4 getAnchorWorldMatrix(int);  // vt[16]
   virtual void invalidWorldCache();  // vt[17]
   virtual void updateWorldCache();  // vt[18]
   virtual void prepare(Ogre::SceneRenderer*, unsigned int) = 0;  // vt[19] descendant own=__cxa_pure_virtual

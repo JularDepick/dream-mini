@@ -16,10 +16,8 @@ public:
   PxDefaultAllocator();
   // ---- virtual functions, in vtable slot order ----
   virtual ~PxDefaultAllocator();  // vt[0..1]
-  virtual void allocate(unsigned int, char const*, char const*, int);  // vt[2]
+  virtual void* allocate(unsigned int, char const*, char const*, int);  // vt[2]
   virtual void deallocate(void*);  // vt[3]
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
 };
 }
 

@@ -7,6 +7,7 @@
 #include "gen/prelude.h"
 #include "gen/types.h"
 #include "gen/physics/IYouMeEventCallback.h"
+#include "gen/audio/audio_rt.h"
 
 class YouMeVoiceEngineImp : public IYouMeEventCallback
 {
@@ -90,96 +91,50 @@ public:
   void youMeJoinRoomSuccessCallBack(YouMeVoiceCallBackEvent const&);  // 0x00ab25b8
   void youMeListenOtherVoiceCallBack(YouMeVoiceCallBackEvent const&);  // 0x00ab17bc
   void youMeMicrophoneMuteCallBack(YouMeVoiceCallBackEvent const&);  // 0x00ab1680
-  void youMeOtherMicrophoneMuteCallBack(YouMeVoiceCallBackEvent const&);  // 0x00ab16cc
-  void youMeOtherSpeakerMuteCallBack(YouMeVoiceCallBackEvent const&);  // 0x00ab16ac
+  void youMeOtherMicrophoneMuteCallBack(YouMeVoiceCallBackEvent const&);  // 0x00ab16ac
+  void youMeOtherSpeakerMuteCallBack(YouMeVoiceCallBackEvent const&);  // 0x00ab16cc
   void youMeProcessMoreOtherEventsCallBack(YouMeVoiceCallBackEvent const&);  // 0x00ab2b0c
   void youMeQuitRoomSuccessCallBack(YouMeVoiceCallBackEvent const&);  // 0x00ab1728
   void youMeSpeakerMuteCallBack(YouMeVoiceCallBackEvent const&);  // 0x00ab1654
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned int f0004_u32;  // certain
-  unsigned int f0008_u32;  // certain
-  unsigned int f000c_u32;  // certain
-  unsigned char _pad_0010[4];
-  unsigned int f0014_u32;  // certain
-  unsigned char _pad_0018[4];
-  unsigned int f001c_u32;  // certain
-  unsigned char _pad_0020[4];
-  unsigned int f0024_u32;  // certain
-  unsigned char _pad_0028[12];
-  unsigned int f0034_u32;  // certain
-  unsigned char _pad_0038[84];
-  unsigned int f008c_u32;  // certain
-  unsigned char _pad_0090[4];
-  unsigned int f0094_u32;  // certain
-  unsigned char _pad_0098[4];
-  unsigned int f009c_u32;  // certain
-  unsigned char _pad_00a0[4];
-  unsigned int f00a4_u32;  // certain
-  unsigned char _pad_00a8[4];
-  unsigned int f00ac_u32;  // certain
-  unsigned char _pad_00b0[4];
-  unsigned int f00b4_u32;  // certain
-  unsigned char _pad_00b8[60];
-  unsigned int f00f4_u32;  // certain
-  unsigned char _pad_00f8[4];
-  unsigned int f00fc_u32;  // certain
-  unsigned char _pad_0100[4];
-  unsigned int f0104_u32;  // certain
-  unsigned char _pad_0108[4];
-  unsigned int f010c_u32;  // certain
-  unsigned char _pad_0110[1752];
-  // f07e8_unknown: width unknown (guess)
-  unsigned char _pad_07e8[6040];
-  unsigned int f1f80_u32;  // certain
-  unsigned int f1f84_u32;  // certain
-  unsigned int f1f88_u32;  // certain
-  unsigned int f1f8c_u32;  // certain
+  // 0x00 基类虚表指针; 0x04..0x1f4c 内部状态 (原库构造时整体清 0, 无逐字段访问).
+  unsigned char _pad_0004[0x1f48];
+  audio_rt::Deque f1f4c_events;      // 0x1f4c 回调事件队列 (元素 0x10)
+  audio_rt::Lock f1f74_eventsLock;   // 0x1f74 队列锁
+  audio_rt::Deque f1f78_grabs;       // 0x1f78 抢麦事件队列 (元素 0x14)
+  audio_rt::Lock f1fa0_grabsLock;    // 0x1fa0 队列锁
+  unsigned char f1fa4_inited;        // 0x1fa4 初始化标志
+  unsigned int f1fa8_channel;        // 0x1fa8 当前频道 (COW std::string)
+  unsigned char f1fac_micmute;       // 0x1fac 麦克风静音标志
+  unsigned int f1fb0_soundstate;     // 0x1fb0 待设置的声音系统状态
+  unsigned char f1fb4_filtered;      // 0x1fb4 滤镜标志
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
 // pack(1) so that the compiler does not insert padding of its own: the
 // recovered offsets are the ground truth, not the host ABI.
+// 下界 0x1fb8 = 8120 字节: 记录里的 8080 只到 f1f8c, 漏掉了尾部 0x1f90 起的
+// 抢麦队列 (0x28) / 锁 (4) / 标志与频道 (0x14 起); 按 ctor 的 new(0x200)/new(500)
+// 与 dtor 的 LockSection 位置补全后是 8120.
 #pragma pack(push, 1)
 struct YouMeVoiceEngineImp_layout32
 {
   unsigned int f0000_vfptr;
-  unsigned int f0004_u32;
-  unsigned int f0008_u32;
-  unsigned int f000c_u32;
-  unsigned char _pad_0010[4];
-  unsigned int f0014_u32;
-  unsigned char _pad_0018[4];
-  unsigned int f001c_u32;
-  unsigned char _pad_0020[4];
-  unsigned int f0024_u32;
-  unsigned char _pad_0028[12];
-  unsigned int f0034_u32;
-  unsigned char _pad_0038[84];
-  unsigned int f008c_u32;
-  unsigned char _pad_0090[4];
-  unsigned int f0094_u32;
-  unsigned char _pad_0098[4];
-  unsigned int f009c_u32;
-  unsigned char _pad_00a0[4];
-  unsigned int f00a4_u32;
-  unsigned char _pad_00a8[4];
-  unsigned int f00ac_u32;
-  unsigned char _pad_00b0[4];
-  unsigned int f00b4_u32;
-  unsigned char _pad_00b8[60];
-  unsigned int f00f4_u32;
-  unsigned char _pad_00f8[4];
-  unsigned int f00fc_u32;
-  unsigned char _pad_0100[4];
-  unsigned int f0104_u32;
-  unsigned char _pad_0108[4];
-  unsigned int f010c_u32;
-  unsigned char _pad_0110[1752];
-  unsigned char _pad_07e8[6040];
-  unsigned int f1f80_u32;
-  unsigned int f1f84_u32;
-  unsigned int f1f88_u32;
-  unsigned int f1f8c_u32;
+  unsigned char _pad_0004[0x1f48];
+  unsigned int f1f4c_u32;
+  unsigned char _pad_1f50[0x24];
+  unsigned int f1f74_u32;
+  unsigned int f1f78_u32;
+  unsigned char _pad_1f7c[0x24];
+  unsigned int f1fa0_u32;
+  unsigned char f1fa4_u8;
+  unsigned char _pad_1fa5[3];
+  unsigned int f1fa8_u32;
+  unsigned char f1fac_u8;
+  unsigned char _pad_1fad[3];
+  unsigned int f1fb0_u32;
+  unsigned char f1fb4_u8;
+  unsigned char _pad_1fb5[3];
 };
 #pragma pack(pop)
 

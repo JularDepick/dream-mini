@@ -4,6 +4,7 @@
 #define CODEGEN_PHYSX_SHDFND_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include "gen/physics/physx_PxAllocatorCallback.h"
 
 namespace physx {
 namespace shdfnd {
@@ -22,7 +23,7 @@ void atomicIncrement(int volatile*);  // 0x016324b8
 int atomicMax(int volatile*, int);  // 0x016324e4
 void disableFPExceptions();  // 0x0163255c
 void enableFPExceptions();  // 0x01632558
-int getAllocator();  // 0x0162f2a8
+physx::PxAllocatorCallback& getAllocator();  // 0x0162f2a8
 void integrateTransform(physx::PxTransform const&, physx::PxVec3 const&, physx::PxVec3 const&, float, physx::PxTransform&);  // 0x01631b88
 void log(physx::PxQuat const&);  // 0x011ebc00
 undefined4 * optimizeBoundingBox(physx::PxMat33&);  // 0x0163133c

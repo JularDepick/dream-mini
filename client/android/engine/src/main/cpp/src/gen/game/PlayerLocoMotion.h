@@ -21,7 +21,7 @@ public:
   virtual bool isOnLadder();  // vt[11] aligned-to-base:LivingLocoMotion
   virtual void moveFlying(float, float, float);  // vt[14]
   virtual void addRealMove(CollideAABB const&, WCoord&);  // vt[18]
-  virtual void doMoveStep(Ogre::Vector3 const&);  // vt[19]
+  virtual uint32_t doMoveStep(Ogre::Vector3 const&);  // vt[19] 返回类型按基类 ActorLocoMotion 对齐
   virtual undefined4 findBottomBlock(int, WCoord&, long long&);  // vt[21] aligned-to-base:LivingLocoMotion
   virtual void backToLastStep();  // vt[22]
   virtual void doJump();  // vt[25]

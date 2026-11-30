@@ -1,0 +1,652 @@
+// FBSave 孤儿表类集合实现 (与 FBSave_OrphanTables.h 配对).
+// 每个 Verify 都没有独立符号: 函数体由宿主类 Verify 的内联元素
+// 校验循环体或 flatbuffers::Verifier 模板实例化体内联体逐条反推,
+// 来源写在各函数前的注释里.
+#include "gen/data/FBSave_OrphanTables.h"
+#include "gen/data/FBSave_RainforestArchitectures.h"
+#include "gen/data/FBSave_CreatingGodTemple.h"
+#include "gen/data/FBSave_PlayerSetterData.h"
+#include "gen/data/FBSave_AvatarModelData.h"
+#include "gen/data/FBSave_OrphanTables.h"
+#include "gen/data/FBSave_RoleInfo.h"
+
+// FBSave::ContainerActorModel::Verify @0x0099bb08 / FBSave::CustomActorModelData::Verify @0x0073c414 的表向量元素内联体反推 (参照 CreateBoneModelData @0x0073dfd4)
+bool FBSave::BoneModelData::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifySubString(verifier, 4)) return false;  // voffset 4 (0x4): 字符串
+  if (!VerifySubVectorOfTables<FBSave::AvatarModelData>(verifier, 6)) return false;  // voffset 6 (0x6): 表向量 AvatarModelData
+  verifier.EndTable();
+  return true;
+}
+
+// FBSave::HomelandData::Verify @0x00b06ab0 的表向量元素内联体反推
+bool FBSave::OnePetData::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 4)) return false;  // voffset 4 (0x4): 12 字节内联结构
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  if (!VerifySubString(verifier, 8)) return false;  // voffset 8 (0x8): 字符串
+  if (!VerifyField<unsigned int>(verifier, 10)) return false;  // voffset 10 (0xa): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 12)) return false;  // voffset 12 (0xc): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 14)) return false;  // voffset 14 (0xe): 4 字节
+  verifier.EndTable();
+  return true;
+}
+
+// FBSave::UpServerRecords::Verify @0x00a0c46c 的表向量元素内联体反推
+bool FBSave::UpServerWDesc::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned long long>(verifier, 4)) return false;  // voffset 4 (0x4): 8 字节
+  if (!VerifyField<unsigned char>(verifier, 6)) return false;  // voffset 6 (0x6): 1 字节
+  verifier.EndTable();
+  return true;
+}
+
+// FBSave::LivingTool::Verify @0x00b12ffc 的表向量元素内联体反推 (参照 CreateLivingToolData @0x00b13e24)
+bool FBSave::LivingToolData::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  if (!VerifyField<unsigned long long>(verifier, 8)) return false;  // voffset 8 (0x8): 8 字节
+  if (!VerifySubString(verifier, 10)) return false;  // voffset 10 (0xa): 字符串
+  if (!VerifyField<unsigned short>(verifier, 12)) return false;  // voffset 12 (0xc): 2 字节
+  if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 14)) return false;  // voffset 14 (0xe): 12 字节内联结构 (Coord3)
+  if (!VerifySubString(verifier, 16)) return false;  // voffset 16 (0x10): 字符串
+  verifier.EndTable();
+  return true;
+}
+
+// FBSave::WorldLangContent::Verify @0x009f0964 的表向量元素内联体反推 (参照 CreateLangDesc @0x009f0f60)
+bool FBSave::LangDesc::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifySubString(verifier, 4)) return false;  // voffset 4 (0x4): 字符串
+  if (!VerifySubString(verifier, 6)) return false;  // voffset 6 (0x6): 字符串
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::KeyFrameData> @0x007500d0 内联体反推
+bool FBSave::KeyFrameData::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 6)) return false;  // voffset 6 (0x6): 12 字节内联结构
+  if (!VerifyField<unsigned int>(verifier, 8)) return false;  // voffset 8 (0x8): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 10)) return false;  // voffset 10 (0xa): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 12)) return false;  // voffset 12 (0xc): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 14)) return false;  // voffset 14 (0xe): 4 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::MotionData> @0x00750298 内联体反推
+bool FBSave::MotionData::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifyField<unsigned short>(verifier, 6)) return false;  // voffset 6 (0x6): 2 字节
+  if (!VerifySubVectorOfTables<FBSave::KeyFrameData>(verifier, 8)) return false;  // voffset 8 (0x8): 表向量 KeyFrameData
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::CustomModelForwardDir> @0x007507c8 内联体反推
+bool FBSave::CustomModelForwardDir::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifySubString(verifier, 4)) return false;  // voffset 4 (0x4): 字符串
+  if (!VerifyField<unsigned short>(verifier, 6)) return false;  // voffset 6 (0x6): 2 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::OneBoneCustomMotion> @0x00774530 内联体反推
+bool FBSave::OneBoneCustomMotion::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifySubString(verifier, 4)) return false;  // voffset 4 (0x4): 字符串
+  if (!VerifySubVectorOfTables<FBSave::KeyFrameData>(verifier, 6)) return false;  // voffset 6 (0x6): 表向量 KeyFrameData
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::ItemIndexGrid> @0x00946dd0 内联体反推
+bool FBSave::ItemIndexGrid::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  if (!VerifyField<unsigned short>(verifier, 8)) return false;  // voffset 8 (0x8): 2 字节
+  if (!VerifyField<unsigned short>(verifier, 10)) return false;  // voffset 10 (0xa): 2 字节
+  if (!VerifySubVector<unsigned int>(verifier, 12)) return false;  // voffset 12 (0xc): 4 字节元素向量
+  if (!VerifyField<unsigned short>(verifier, 14)) return false;  // voffset 14 (0xe): 2 字节
+  if (!VerifySubString(verifier, 16)) return false;  // voffset 16 (0x10): 字符串
+  if (!VerifySubString(verifier, 18)) return false;  // voffset 18 (0x12): 字符串
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::Achievement> @0x00946ff8 内联体反推 (参照 CreateAchievement @0x00a12000)
+bool FBSave::Achievement::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  if (!VerifyField<unsigned char>(verifier, 8)) return false;  // voffset 8 (0x8): 1 字节
+  if (!VerifyField<unsigned char>(verifier, 10)) return false;  // voffset 10 (0xa): 1 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::AccountHorseData> @0x00947164 内联体反推
+bool FBSave::AccountHorseData::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 8)) return false;  // voffset 8 (0x8): 4 字节
+  if (!VerifyField<unsigned short>(verifier, 10)) return false;  // voffset 10 (0xa): 2 字节
+  if (!VerifyField<unsigned short>(verifier, 12)) return false;  // voffset 12 (0xc): 2 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::SkillCDData> @0x009472ec 内联体反推
+bool FBSave::SkillCDData::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::ContainerPassword> @0x009473e0 内联体反推
+bool FBSave::ContainerPassword::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 4)) return false;  // voffset 4 (0x4): 12 字节内联结构
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::TaskContent> @0x00946c64 内联体反推
+bool FBSave::TaskContent::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 8)) return false;  // voffset 8 (0x8): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 10)) return false;  // voffset 10 (0xa): 4 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::TaskData> @0x00947500 内联体反推 (参照 CreateTaskData @0x009828b4)
+bool FBSave::TaskData::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 8)) return false;  // voffset 8 (0x8): 4 字节
+  if (!VerifySubVectorOfTables<FBSave::TaskContent>(verifier, 10)) return false;  // voffset 10 (0xa): 表向量 TaskContent
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::NpcShopSkuData> @0x00947664 内联体反推
+bool FBSave::NpcShopSkuData::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 8)) return false;  // voffset 8 (0x8): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 10)) return false;  // voffset 10 (0xa): 4 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::NpcShopSkuData_w> @0x009af338 内联体反推 (字段与 NpcShopSkuData 完全一致, 为别名表)
+bool FBSave::NpcShopSkuData_w::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 8)) return false;  // voffset 8 (0x8): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 10)) return false;  // voffset 10 (0xa): 4 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::RadioConnInfo> @0x0099cad4 内联体反推 (参照 CreateRadioConnInfo @0x00ddaf38)
+bool FBSave::RadioConnInfo::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifySubVector<flatbuffers::InlineStruct<12>>(verifier, 6)) return false;  // voffset 6 (0x6): 12 字节元素向量 (Coord3)
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::VehicleBlockLine> @0x0099ce38 内联体反推
+bool FBSave::VehicleBlockLine::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned short>(verifier, 4)) return false;  // voffset 4 (0x4): 2 字节
+  if (!VerifyField<unsigned short>(verifier, 6)) return false;  // voffset 6 (0x6): 2 字节
+  if (!VerifyField<unsigned char>(verifier, 8)) return false;  // voffset 8 (0x8): 1 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::SeatKeyData> @0x0099d508 内联体反推
+bool FBSave::SeatKeyData::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 4)) return false;  // voffset 4 (0x4): 12 字节内联结构
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 8)) return false;  // voffset 8 (0x8): 4 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::BPBlockData> @0x0099df28 内联体反推 (参照 CreateBPBlockData @0x00e1ffd0)
+bool FBSave::BPBlockData::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned short>(verifier, 4)) return false;  // voffset 4 (0x4): 2 字节
+  if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 6)) return false;  // voffset 6 (0x6): 12 字节内联结构 (Coord3)
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::BPBlockDataBit> @0x00de0568 内联体反推
+bool FBSave::BPBlockDataBit::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned short>(verifier, 4)) return false;  // voffset 4 (0x4): 2 字节
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::WorldMapBoss> @0x009ad95c 内联体反推 (参照 CreateWorldMapBoss @0x009afaec)
+bool FBSave::WorldMapBoss::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 8)) return false;  // voffset 8 (0x8): 4 字节
+  if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 10)) return false;  // voffset 10 (0xa): 12 字节内联结构 (Coord3)
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::GameRuleMod> @0x009adaf0 内联体反推
+bool FBSave::GameRuleMod::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned short>(verifier, 4)) return false;  // voffset 4 (0x4): 2 字节
+  if (!VerifySubString(verifier, 6)) return false;  // voffset 6 (0x6): 字符串
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::GameInitItem> @0x009adca4 内联体反推
+bool FBSave::GameInitItem::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned short>(verifier, 4)) return false;  // voffset 4 (0x4): 2 字节
+  if (!VerifyField<unsigned char>(verifier, 6)) return false;  // voffset 6 (0x6): 1 字节
+  if (!VerifyField<unsigned char>(verifier, 8)) return false;  // voffset 8 (0x8): 1 字节
+  if (!VerifySubString(verifier, 10)) return false;  // voffset 10 (0xa): 字符串
+  if (!VerifySubVector<unsigned int>(verifier, 12)) return false;  // voffset 12 (0xc): 4 字节元素向量
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::GameRuleOption> @0x009ade80 内联体反推 (参照 CreateGameRuleOption @0x0079f9ec)
+bool FBSave::GameRuleOption::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 8)) return false;  // voffset 8 (0x8): 4 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::GameTeam> @0x009adfc4 内联体反推
+bool FBSave::GameTeam::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifySubVector<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节元素向量
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::GameBaseItem> @0x009ae224 内联体反推
+bool FBSave::GameBaseItem::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned short>(verifier, 4)) return false;  // voffset 4 (0x4): 2 字节
+  if (!VerifyField<unsigned short>(verifier, 6)) return false;  // voffset 6 (0x6): 2 字节
+  if (!VerifyField<unsigned char>(verifier, 8)) return false;  // voffset 8 (0x8): 1 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::GameIntroData> @0x009ae5c8 内联体反推
+bool FBSave::GameIntroData::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifySubString(verifier, 4)) return false;  // voffset 4 (0x4): 字符串
+  if (!VerifySubString(verifier, 6)) return false;  // voffset 6 (0x6): 字符串
+  if (!VerifySubString(verifier, 8)) return false;  // voffset 8 (0x8): 字符串
+  if (!VerifySubString(verifier, 10)) return false;  // voffset 10 (0xa): 字符串
+  if (!VerifyField<unsigned int>(verifier, 12)) return false;  // voffset 12 (0xc): 4 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::VillagerFlagData> @0x009aebd4 内联体反推
+bool FBSave::VillagerFlagData::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifySubVector<flatbuffers::InlineStruct<12>>(verifier, 6)) return false;  // voffset 6 (0x6): 12 字节元素向量 (Coord3)
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::VillageHelperRelationship> @0x009aed04 内联体反推 (参照 CreateVillageHelperRelationship @0x009b01f0)
+bool FBSave::VillageHelperRelationship::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned long long>(verifier, 4)) return false;  // voffset 4 (0x4): 8 字节
+  if (!VerifyField<unsigned long long>(verifier, 6)) return false;  // voffset 6 (0x6): 8 字节
+  if (!VerifyField<unsigned int>(verifier, 8)) return false;  // voffset 8 (0x8): 4 字节
+  if (!VerifyField<unsigned char>(verifier, 10)) return false;  // voffset 10 (0xa): 1 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::VillageBedRelationship> @0x009aee7c 内联体反推 (参照 CreateVillageBedRelationship @0x009b03a8)
+bool FBSave::VillageBedRelationship::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned long long>(verifier, 4)) return false;  // voffset 4 (0x4): 8 字节
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 8)) return false;  // voffset 8 (0x8): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 10)) return false;  // voffset 10 (0xa): 4 字节
+  if (!VerifyField<unsigned char>(verifier, 12)) return false;  // voffset 12 (0xc): 1 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::BluePrintData> @0x009af024 内联体反推
+bool FBSave::BluePrintData::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 4)) return false;  // voffset 4 (0x4): 12 字节内联结构 (Coord3)
+  if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 6)) return false;  // voffset 6 (0x6): 12 字节内联结构 (Coord3)
+  if (!VerifySubString(verifier, 8)) return false;  // voffset 8 (0x8): 字符串
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::CustomItemData> @0x009af178 内联体反推
+bool FBSave::CustomItemData::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifySubString(verifier, 6)) return false;  // voffset 6 (0x6): 字符串
+  if (!VerifySubString(verifier, 8)) return false;  // voffset 8 (0x8): 字符串
+  if (!VerifyField<unsigned char>(verifier, 10)) return false;  // voffset 10 (0xa): 1 字节
+  if (!VerifyField<unsigned char>(verifier, 12)) return false;  // voffset 12 (0xc): 1 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::VillageData> @0x009af454 内联体反推 (参照 CreateVillageData @0x009b059c)
+bool FBSave::VillageData::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned long long>(verifier, 4)) return false;  // voffset 4 (0x4): 8 字节
+  if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 6)) return false;  // voffset 6 (0x6): 12 字节内联结构 (Coord3)
+  if (!VerifySubVector<flatbuffers::InlineStruct<12>>(verifier, 8)) return false;  // voffset 8 (0x8): 12 字节元素向量 (Coord3)
+  if (!VerifySubVectorOfTables<FBSave::VillagerFlagData>(verifier, 10)) return false;  // voffset 10 (0xa): 表向量 VillagerFlagData
+  if (!VerifySubVector<unsigned long long>(verifier, 12)) return false;  // voffset 12 (0xc): 8 字节元素向量
+  if (!VerifySubVectorOfTables<FBSave::VillageHelperRelationship>(verifier, 14)) return false;  // voffset 14 (0xe): 表向量 VillageHelperRelationship
+  if (!VerifySubVectorOfTables<FBSave::VillageBedRelationship>(verifier, 16)) return false;  // voffset 16 (0x10): 表向量 VillageBedRelationship
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::SpcLightValue> @0x009af7b4 内联体反推
+bool FBSave::SpcLightValue::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 4)) return false;  // voffset 4 (0x4): 12 字节内联结构
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::PurchaseLimit> @0x009f9d8c 内联体反推
+bool FBSave::PurchaseLimit::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::OwnedRoleSkin> @0x009f9e80 内联体反推
+bool FBSave::OwnedRoleSkin::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned short>(verifier, 4)) return false;  // voffset 4 (0x4): 2 字节
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::OWScore> @0x009f9fb4 内联体反推
+bool FBSave::OWScore::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned long long>(verifier, 4)) return false;  // voffset 4 (0x4): 8 字节
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::UnlockHorse> @0x009fa0d4 内联体反推 (字段与 PurchaseLimit 完全一致, 为别名表)
+bool FBSave::UnlockHorse::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::BuddyInfo> @0x00a0fe20 内联体反推 (参照 CreateBuddyInfo @0x00a113d4)
+bool FBSave::BuddyInfo::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifySubTable<FBSave::RoleInfo>(verifier, 6)) return false;  // voffset 6 (0x6): 子表 RoleInfo
+  if (!VerifyField<unsigned int>(verifier, 8)) return false;  // voffset 8 (0x8): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 10)) return false;  // voffset 10 (0xa): 4 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::FriendHomeChest> @0x00a10334 内联体反推
+bool FBSave::FriendHomeChest::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 8)) return false;  // voffset 8 (0x8): 4 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::FriendChat> @0x00a10440 内联体反推 (参照 CreateFriendChat @0x00a126cc)
+bool FBSave::FriendChat::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifySubVectorOfStrings(verifier, 6)) return false;  // voffset 6 (0x6): 字符串向量
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::FansInfo> @0x00a10624 内联体反推 (参照 CreateFansInfo @0x00a11d3c)
+bool FBSave::FansInfo::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifySubString(verifier, 6)) return false;  // voffset 6 (0x6): 字符串
+  if (!VerifyField<unsigned char>(verifier, 8)) return false;  // voffset 8 (0x8): 1 字节
+  if (!VerifyField<unsigned char>(verifier, 10)) return false;  // voffset 10 (0xa): 1 字节
+  if (!VerifySubTable<FBSave::VipInfo>(verifier, 12)) return false;  // voffset 12 (0xc): 子表 VipInfo
+  verifier.EndTable();
+  return true;
+}
+
+// FBSave::FansInfo::Verify 的 VerifyVectorOfTables<FBSave::FansInfo> @0x00a10624 内联嵌套子表体反推 (参照 CreateFansInfo 末参 VipInfo)
+bool FBSave::VipInfo::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 8)) return false;  // voffset 8 (0x8): 4 字节
+  verifier.EndTable();
+  return true;
+}
+
+//  FBSave::ContainerDriverSeat::Verify @0x0099d614 的表向量元素内联体反推 (元素类名由 CreateContainerDriverSeat @0x006fbf0c 第 2 参确认为 SeatPartData)
+bool FBSave::SeatPartData::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 4)) return false;  // voffset 4 (0x4): 12 字节内联结构
+  if (!VerifyField<unsigned char>(verifier, 6)) return false;  // voffset 6 (0x6): 1 字节
+  verifier.EndTable();
+  return true;
+}
+// FBSave::BaseSetterData::Verify @0x009ae760 的表向量元素内联体反推 (元素类名由 CreateBaseSetterData @0x007a0a0c 第 1 参确认为 TeamSetterData)
+bool FBSave::TeamSetterData::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifySubTable<FBSave::PlayerSetterData>(verifier, 4)) return false;  // voffset 4 (0x4): 子表 PlayerSetterData
+  if (!VerifyField<unsigned char>(verifier, 6)) return false;  // voffset 6 (0x6): 1 字节
+  if (!VerifyField<unsigned char>(verifier, 8)) return false;  // voffset 8 (0x8): 1 字节
+  if (!VerifySubString(verifier, 10)) return false;  // voffset 10 (0xa): 字符串
+  if (!VerifySubString(verifier, 12)) return false;  // voffset 12 (0xc): 字符串
+  if (!VerifyField<unsigned char>(verifier, 14)) return false;  // voffset 14 (0xe): 1 字节
+  verifier.EndTable();
+  return true;
+}
+// FBSave::PlayHistory::Verify @0x00a10834 的内联子表体反推 (类名由 CreatePlayHistory @0x00a10edc 第 3 参确认为 PlaySetting)
+bool FBSave::PlaySetting::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifySubVector<unsigned long long>(verifier, 4)) return false;  // voffset 4 (0x4): 8 字节元素向量
+  verifier.EndTable();
+  return true;
+}
+
+// FBSave::AccountPackData::Verify @0x009fa1c8 的表向量元素内联体反推 (类名由 CreateAccountPackData @0x009fa9c8 第 1 参确认为 AccountItem)
+bool FBSave::AccountItem::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  verifier.EndTable();
+  return true;
+}
+
+// FBSave::AccountPackData::Verify @0x009fa1c8 的表向量元素内联体反推 (类名由 CreateAccountPackData @0x009fa9c8 第 2 参确认为 UnlockRole)
+bool FBSave::UnlockRole::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  verifier.EndTable();
+  return true;
+}
+// FBSave::WorldGlobal::Verify @0x009b2af8 的表向量元素内联体反推 (类名由 CreateWorldGlobal @0x009b0940 第 1 参确认为 WorldMap; 字段与 CreateWorldMap @0x009b18ec 签名逐参核对)
+bool FBSave::WorldMap::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 6)) return false;  // voffset 6 (0x6): 12 字节内联结构 (Coord3)
+  if (!VerifyField<unsigned char>(verifier, 8)) return false;  // voffset 8 (0x8): 1 字节
+  if (!VerifyField<unsigned char>(verifier, 10)) return false;  // voffset 10 (0xa): 1 字节
+  if (!VerifyField<unsigned int>(verifier, 12)) return false;  // voffset 12 (0xc): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 14)) return false;  // voffset 14 (0xe): 4 字节
+  if (!VerifyField<float>(verifier, 16)) return false;  // voffset 16 (0x10): 4 字节
+  if (!VerifyField<float>(verifier, 18)) return false;  // voffset 18 (0x12): 4 字节
+  if (!VerifySubVectorOfTables<FBSave::WorldMapBoss>(verifier, 20)) return false;  // voffset 20 (0x14): 表向量 WorldMapBoss
+  if (!VerifyField<unsigned char>(verifier, 22)) return false;  // voffset 22 (0x16): 1 字节
+  if (!VerifyField<float>(verifier, 24)) return false;  // voffset 24 (0x18): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 26)) return false;  // voffset 26 (0x1a): 4 字节
+  if (!VerifyField<unsigned short>(verifier, 28)) return false;  // voffset 28 (0x1c): 2 字节
+  if (!VerifySubVector<flatbuffers::InlineStruct<12>>(verifier, 30)) return false;  // voffset 30 (0x1e): 12 字节元素向量 (Coord3)
+  if (!VerifySubTable<FBSave::RainforestArchitectures>(verifier, 32)) return false;  // voffset 32 (0x20): 子表 RainforestArchitectures
+  if (!VerifySubTable<FBSave::CreatingGodTemple>(verifier, 34)) return false;  // voffset 34 (0x22): 子表 CreatingGodTemple
+  if (!VerifyField<unsigned int>(verifier, 36)) return false;  // voffset 36 (0x24): 4 字节
+  if (!VerifyField<unsigned short>(verifier, 38)) return false;  // voffset 38 (0x26): 2 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::ActionerPart> @0x0099d130 的内联元素循环体反推
+bool FBSave::ActionerPart::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 4)) return false;  // voffset 4 (0x4): 12 字节内联结构
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  if (!VerifySubVector<int>(verifier, 8)) return false;  // voffset 8 (0x8): 定长元素向量 int
+  if (!VerifyField<int>(verifier, 10)) return false;  // voffset 10 (0xa): 4 字节
+  if (!VerifyField<int>(verifier, 12)) return false;  // voffset 12 (0xc): 4 字节
+  if (!VerifyField<int>(verifier, 14)) return false;  // voffset 14 (0xe): 4 字节
+  if (!VerifyField<int>(verifier, 16)) return false;  // voffset 16 (0x10): 4 字节
+  if (!VerifyField<int>(verifier, 18)) return false;  // voffset 18 (0x12): 4 字节
+  if (!VerifyField<int>(verifier, 20)) return false;  // voffset 20 (0x14): 4 字节
+  verifier.EndTable();
+  return true;
+}
+
+// FBSave::ContainerOneQuarterBlock::Verify @0x0099a70c 的向量循环内联体反推 (元素体 0x0099a820-0x0099a858)
+bool FBSave::OneQuarterBlockData::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned char>(verifier, 4)) return false;  // voffset 4 (0x4): 1 字节
+  verifier.EndTable();
+  return true;
+}
+
+// flatbuffers::Verifier::VerifyVectorOfTables<FBSave::Condition> @0x00a72fb8 的内联元素循环体反推
+bool FBSave::Condition::Verify(flatbuffers::Verifier &verifier) const
+{
+  if (!VerifyTableStart(verifier)) return false;
+  if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
+  if (!VerifyField<unsigned char>(verifier, 8)) return false;  // voffset 8 (0x8): 1 字节
+  if (!VerifyField<unsigned int>(verifier, 10)) return false;  // voffset 10 (0xa): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 12)) return false;  // voffset 12 (0xc): 4 字节
+  if (!VerifyField<unsigned int>(verifier, 14)) return false;  // voffset 14 (0xe): 4 字节
+  verifier.EndTable();
+  return true;
+}

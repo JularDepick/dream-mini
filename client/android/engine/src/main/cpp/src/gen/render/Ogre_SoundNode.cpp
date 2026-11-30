@@ -76,7 +76,7 @@ void Ogre::SoundNode::intersectRay(Ogre::IntersectType, Ogre::Ray const&, float*
 {
 }
 
-void Ogre::SoundNode::getAnchorWorldMatrix(int)
+undefined4 Ogre::SoundNode::getAnchorWorldMatrix(int)
 {
 }
 

@@ -142,7 +142,7 @@ void IYouMeVoiceEngine::setReleaseMicWhenMute(bool)
 {
 }
 
-void IYouMeVoiceEngine::setRestApiCallback(IRestApiCallback*)
+void IYouMeVoiceEngine::setRestApiCallback(void*)
 {
 }
 

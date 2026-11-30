@@ -118,7 +118,9 @@ public:
   void basic_string(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x01662508
   void basic_string(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x0166162c
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
+  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
+
   unsigned int f0004_u32;  // high
   unsigned int f0008_u32;  // high
   unsigned char _pad_000c[20];

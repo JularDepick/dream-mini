@@ -17,6 +17,9 @@ public:
   Matrix4(float const*);
   // ---- non-virtual member functions ----
   void apply4x4(Ogre::Vector3&, Ogre::Vector3 const&);  // 0x00e58008
+  // 原库矩阵乘法重载 (0x00e56744), MovableObject::updateWorldCache 调用点使用;
+  // 代码生成器漏收, 这里按 0x00e56744 的行主序乘法补出.
+  void operator*=(Ogre::Matrix4 const& rhs);
   void debugOutput();  // 0x00e58e3c
   void det();  // 0x00e56ba4
   void getMatrix3(Ogre::Matrix3&);  // 0x00e57ac0

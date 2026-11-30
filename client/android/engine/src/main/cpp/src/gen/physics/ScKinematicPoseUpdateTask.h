@@ -6,6 +6,7 @@
 #define CODEGEN_SCKINEMATICPOSEUPDATETASK_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include "gen/physics/physx_Sc_BodyCore.h"
 
 class ScKinematicPoseUpdateTask
 {
@@ -13,12 +14,12 @@ public:
   ScKinematicPoseUpdateTask();
   // ---- virtual functions, in vtable slot order ----
   virtual ~ScKinematicPoseUpdateTask();  // vt[0..1]
-  virtual int getName();  // vt[3]
+  virtual const char* getName() const;  // vt[3]
   virtual void runInternal();  // vt[8]
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[24];
-  unsigned int f001c_u32;  // high
-  unsigned int f0020_u32;  // high
+  physx::Sc::BodyCore* const* mBodies;  // 0x1c, high
+  unsigned int mNbBodies;               // 0x20, high
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -29,8 +30,8 @@ struct ScKinematicPoseUpdateTask_layout32
 {
   unsigned int f0000_vfptr;
   unsigned char _pad_0004[24];
-  unsigned int f001c_u32;
-  unsigned int f0020_u32;
+  unsigned int mBodies;
+  unsigned int mNbBodies;
 };
 #pragma pack(pop)
 #endif

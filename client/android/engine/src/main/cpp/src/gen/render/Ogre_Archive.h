@@ -9,6 +9,8 @@
 
 namespace Ogre {
 
+class DataStream;
+
 class Archive
 {
 public:
@@ -26,10 +28,25 @@ public:
   void serializeResPath(Ogre::FixedString&);  // 0x00e9cd40
   void writeObject(Ogre::BaseObject*);  // 0x00e9cb6c
   void writeResPath(Ogre::FixedString const&);  // 0x00e9cd0c
-  // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
-  unsigned int f0004_ptr;  // high
-  unsigned int f0008_u32;  // high
+  // ---- 由 Material/MaterialParam::serialize 的调用点反推出来的流原语 ----
+  // 原库把 FixedString 的读写做成 Archive 的 operator<< (调用点在
+  // Material::_serialize 0x00e74d94 与 MaterialParam::serialize 0x00e73fc4),
+  // 代码生成器没有收录该重载; 这里按同一条流补出等价的具名入口.
+  Ogre::Archive& operator<<(Ogre::FixedString& value);
+  // 原库对非字符串参数走 Archive 内部的 DataStream 虚表槽(写=slot2, 读=slot3),
+  // 这里用 DataStream::write/read 表达同一语义.
+  Ogre::Archive& streamRaw(void* data, unsigned int size);
+  // Archive+0x08 == 1 表示当前是"读"方向, 否则是"写"方向.
+  bool isLoading() const { return mIsReading == 1; }
+  // ---- fields (具名成员, offset 对齐 temp/trials/struct-extract) ----
+  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
+  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
+  // 0x00 vptr
+  Ogre::DataStream* mStream;   // 0x04 底层数据流
+  int mIsReading;              // 0x08 1=读, 否则写
+  // 0x0c: Material::_serialize 在读 BLEND_MODE 时会临时按位掩码改写这个字再还原
+  // (原库偏移 0x0c, 见 0x00e74f36 段), struct-extract 只量到 0x0c, 这里补出该字.
+  unsigned int mFlags;
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

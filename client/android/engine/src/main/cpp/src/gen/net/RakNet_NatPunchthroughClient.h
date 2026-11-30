@@ -56,7 +56,9 @@ public:
   void SendTTL(RakNet::SystemAddress const&);  // 0x01012aa0
   void SetDebugInterface(RakNet::NatPunchthroughDebugInterface*);  // 0x010127c0
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
+  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
+
   unsigned int f0004_ptr;  // high
   unsigned char _pad_0008[3];
   // f000b_unknown: width unknown (guess)

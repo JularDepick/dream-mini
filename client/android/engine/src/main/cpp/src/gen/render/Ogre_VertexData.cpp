@@ -59,8 +59,11 @@ int Ogre::VertexData::getMemSize()
   return (int)0;
 }
 
-void Ogre::VertexData::getVertexDecl()
+// 返回值签名修正: 原库 0x00e82c00 返回一个声明字(非 void), 由 SubMeshInstance::prepareContext
+// 写入 ShaderContext+0x1c. 具体取值待 VertexData 实装批次补充.
+undefined4 Ogre::VertexData::getVertexDecl()
 {
+  return (undefined4)0;
 }
 
 void Ogre::VertexData::init(Ogre::VertexFormat const&, unsigned int)

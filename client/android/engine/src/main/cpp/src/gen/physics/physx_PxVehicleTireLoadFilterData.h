@@ -14,7 +14,7 @@ class PxVehicleTireLoadFilterData
 public:
   PxVehicleTireLoadFilterData();
   // ---- non-virtual member functions ----
-  undefined4 isValid();  // 0x013a6418
+  undefined4 isValid() const;  // 0x013a6418
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

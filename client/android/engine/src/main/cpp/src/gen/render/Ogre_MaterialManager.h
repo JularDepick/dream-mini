@@ -28,7 +28,10 @@ public:
   undefined4 getMtlTemplate(Ogre::FixedString const&);  // 0x00e759fc
   undefined4 getShaderCacheMgr();  // 0x00e75a54
   void loadKeyWordCfg(Ogre::XMLNode);  // 0x00e759f0
-  int loadOneTemplate(Ogre::XMLNode);  // 0x00e75d44
+  int loadOneTemplate(Ogre::XMLNode);
+  // 原库走 Ogre::Singleton<MaterialManager>::ms_Singleton 全局槽, 这里给出同名入口.
+  static Ogre::MaterialManager* ms_Singleton;
+  static Ogre::MaterialManager* instance() { return ms_Singleton; }  // 0x00e75d44
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[1];
   // f0001_unknown: width unknown (guess)

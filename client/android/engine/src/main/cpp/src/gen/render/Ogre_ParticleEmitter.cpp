@@ -72,7 +72,7 @@ void Ogre::ParticleEmitter::intersectRay(Ogre::IntersectType, Ogre::Ray const&, 
 {
 }
 
-void Ogre::ParticleEmitter::getAnchorWorldMatrix(int)
+undefined4 Ogre::ParticleEmitter::getAnchorWorldMatrix(int)
 {
 }
 

@@ -68,7 +68,7 @@ void Ogre::EffectObject::intersectRay(Ogre::IntersectType, Ogre::Ray const&, flo
 {
 }
 
-void Ogre::EffectObject::getAnchorWorldMatrix(int)
+undefined4 Ogre::EffectObject::getAnchorWorldMatrix(int)
 {
 }
 

@@ -2,6 +2,10 @@
 // class: Ogre::SurfaceData
 // RTTI chain: Ogre::SurfaceData -> Ogre::BaseObject
 // vtable: 9 slots (44 bytes)
+// 布局依据 temp/trials/decompile-all/out/Ogre__SurfaceData.c:
+//   init(0x00eef07c) 逐字写入 +0x08 格式, +0x0c 宽, +0x10 高, +0x14 深,
+//   +0x18 单像素字节, +0x1c 行距, +0x20 层距, +0x24 数据缓冲指针;
+//   getRowBits(0x00eef144) = 数据 + 层*层距 + 行*行距.
 #ifndef CODEGEN_OGRE_SURFACEDATA_H
 #define CODEGEN_OGRE_SURFACEDATA_H
 #include "gen/prelude.h"
@@ -23,7 +27,7 @@ public:
   virtual void _serialize(Ogre::Archive&, int);  // vt[4]
   virtual ~SurfaceData();  // vt[5..6]
   virtual void deleteThis();  // vt[7]
-  virtual void getMemStat(MemStat&);  // vt[8]
+  undefined4 getMemStat(MemStat&);  // vt[8], 原库返回该表面字节数, TextureData::getMemStat 会累加
   // ---- non-virtual member functions ----
   void alphaBlend(unsigned int, unsigned int, Ogre::SurfaceData const*, unsigned int, unsigned int, unsigned int, unsigned int);  // 0x00eef694
   void bitBlt(unsigned int, unsigned int, Ogre::SurfaceData const*, unsigned int, unsigned int, unsigned int, unsigned int);  // 0x00eef36c
@@ -43,35 +47,33 @@ public:
   void setPixel(void const*, unsigned int, unsigned int, unsigned int);  // 0x00eef158
   // ---- static data members ----
   static unsigned int m_RTTI;
-  // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
-  unsigned int f0004_u32;  // certain
-  unsigned int f0008_u32;  // high
-  unsigned int f000c_u32;  // high
-  unsigned int f0010_u32;  // high
-  unsigned int f0014_u32;  // high
-  unsigned int f0018_u32;  // high
-  unsigned int f001c_u32;  // high
-  unsigned int f0020_u32;  // high
-  unsigned int f0024_ptr;  // certain
+  // ---- fields (具名成员, 原库 32 位偏移以注释为准) ----
+  // 多态类不声明 vptr 占位: 虚表指针由编译器按宿主 ABI 生成.
+  unsigned int mFormat;   // 原库 +0x08, PixelFormats
+  unsigned int mWidth;    // 原库 +0x0c
+  unsigned int mHeight;   // 原库 +0x10
+  unsigned int mDepth;    // 原库 +0x14, 层数(2D 为 1)
+  unsigned int mElemBytes;  // 原库 +0x18, 单像素字节数(压缩格式为 0)
+  unsigned int mRowPitch;   // 原库 +0x1c, 行距
+  unsigned int mLayerPitch; // 原库 +0x20, 层距
+  void* mData;              // 原库 +0x24, 数据缓冲指针(32 位镜像 4 字节槽)
 };
 
-// 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
-// pack(1) so that the compiler does not insert padding of its own: the
-// recovered offsets are the ground truth, not the host ABI.
+// 32-bit target layout: sizeof 与每个字段偏移在 .cpp 里断言.
+// pack(1) 仅用于镜像断言, 不代表类的真实排布(真实排布由编译器按宿主 ABI 决定).
 #pragma pack(push, 1)
 struct Ogre_SurfaceData_layout32
 {
   unsigned char _pad_0000[4];
-  unsigned int f0004_u32;
-  unsigned int f0008_u32;
-  unsigned int f000c_u32;
-  unsigned int f0010_u32;
-  unsigned int f0014_u32;
-  unsigned int f0018_u32;
-  unsigned int f001c_u32;
-  unsigned int f0020_u32;
-  unsigned int f0024_ptr;
+  unsigned int refCount;      // 0x04
+  unsigned int mFormat;       // 0x08
+  unsigned int mWidth;        // 0x0c
+  unsigned int mHeight;       // 0x10
+  unsigned int mDepth;        // 0x14
+  unsigned int mElemBytes;    // 0x18
+  unsigned int mRowPitch;     // 0x1c
+  unsigned int mLayerPitch;   // 0x20
+  unsigned int mData;         // 0x24
 };
 #pragma pack(pop)
 }

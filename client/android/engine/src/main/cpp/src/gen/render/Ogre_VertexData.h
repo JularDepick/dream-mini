@@ -28,7 +28,7 @@ public:
   virtual undefined4 getNumVertex();  // vt[9]
   // ---- non-virtual member functions ----
   int getMemSize();  // 0x00e82be8
-  void getVertexDecl();  // 0x00e82c00
+  undefined4 getVertexDecl();  // 0x00e82c00, 原库返回顶点声明字, SubMeshInstance::prepareContext 会写进 ShaderContext+0x1c
   void init(Ogre::VertexFormat const&, unsigned int);  // 0x00e82ba0
   int lock();  // 0x00e82c28
   undefined4 newObject();  // 0x00e82a24

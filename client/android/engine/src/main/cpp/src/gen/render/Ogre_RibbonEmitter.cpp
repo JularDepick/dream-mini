@@ -72,7 +72,7 @@ void Ogre::RibbonEmitter::intersectRay(Ogre::IntersectType, Ogre::Ray const&, fl
 {
 }
 
-void Ogre::RibbonEmitter::getAnchorWorldMatrix(int)
+undefined4 Ogre::RibbonEmitter::getAnchorWorldMatrix(int)
 {
 }
 

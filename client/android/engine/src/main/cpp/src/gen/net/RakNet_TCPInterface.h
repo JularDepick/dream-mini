@@ -29,7 +29,7 @@ public:
   void DeallocatePacket(RakNet::Packet*);  // 0x0102da40
   void DestroyInstance(RakNet::TCPInterface*);  // 0x0102e1dc
   void DetachPlugin(RakNet::PluginInterface2*);  // 0x0102c624
-  short GetConnectionCount();  // 0x0102c9d8
+  short GetConnectionCount() const;  // 0x0102c9d8
   void GetConnectionList(RakNet::SystemAddress*, unsigned short*);  // 0x0102c970
   undefined4 GetInstance();  // 0x0102d95c
   void GetOutgoingDataBufferSize(RakNet::SystemAddress);  // 0x0102ca10
@@ -41,9 +41,11 @@ public:
   int SocketConnect(char const*, unsigned short, unsigned short, char const*);  // 0x0102cb0c
   void Start(unsigned short, unsigned short, unsigned short, int, unsigned short, char const*);  // 0x0102d0fc
   void Stop();  // 0x0102dccc
-  bool WasStarted();  // 0x0102c728
+  bool WasStarted() const;  // 0x0102c728
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
+  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
+
   unsigned int f0004_ptr;  // certain
   unsigned int f0008_u32;  // certain
   unsigned int f000c_u32;  // certain

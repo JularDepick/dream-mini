@@ -41,10 +41,12 @@ public:
   void SendUnified(char const*, int, PacketPriority, PacketReliability, char, RakNet::AddressOrGUID, bool);  // 0x010156dc
   void SetRakPeerInterface(RakNet::RakPeerInterface*);  // 0x01015574
   void SetTCPInterface(RakNet::TCPInterface*);  // 0x01015578
-  // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
-  unsigned int f0004_ptr;  // certain
-  unsigned int f0008_u32;  // certain
+  // ---- fields (32 位镜像偏移 / 类型 / 证据) ----
+  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
+  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
+  // 旧写法 _pad_0000[4] 会把 vptr 重复计数, 让 PacketLogger 派生字段整体后移 4 字节.
+  unsigned int f0004_ptr;  // 0x04 RakPeerInterface*, .cpp 里 __nf(this,0x4)
+  unsigned int f0008_u32;  // 0x08 TCPInterface*,     .cpp 里 __nf(this,0x8)
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -53,11 +55,17 @@ public:
 #pragma pack(push, 1)
 struct RakNet_PluginInterface2_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_vfptr;  // 虚表指针, 原库只占 4 字节
   unsigned int f0004_ptr;
   unsigned int f0008_u32;
 };
 #pragma pack(pop)
 }
+
+
+static_assert(sizeof(RakNet::RakNet_PluginInterface2_layout32) == 12, "sizeof mismatch for RakNet::PluginInterface2");
+#if UINTPTR_MAX == 0xffffffffu
+static_assert(sizeof(RakNet::PluginInterface2) == 12, "32 位下 vptr(4) + 两个指针槽 = 0x0c");
+#endif
 
 #endif

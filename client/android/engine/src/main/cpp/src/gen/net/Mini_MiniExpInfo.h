@@ -15,7 +15,7 @@ public:
   MiniExpInfo();
   ~MiniExpInfo();
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;  // COW std::string 槽 (dtor 回收, 见 netrt_string_cow.h)
   unsigned int f0004_u32;  // high
   unsigned int f0008_u32;  // high
 };
@@ -26,7 +26,7 @@ public:
 #pragma pack(push, 1)
 struct Mini_MiniExpInfo_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;  // COW std::string 槽 (dtor 回收, 见 netrt_string_cow.h)
   unsigned int f0004_u32;
   unsigned int f0008_u32;
 };

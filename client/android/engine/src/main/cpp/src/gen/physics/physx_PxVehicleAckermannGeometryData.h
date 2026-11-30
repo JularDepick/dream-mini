@@ -14,7 +14,7 @@ class PxVehicleAckermannGeometryData
 public:
   PxVehicleAckermannGeometryData();
   // ---- non-virtual member functions ----
-  undefined4 isValid();  // 0x013a6408
+  undefined4 isValid() const;  // 0x013a6408
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

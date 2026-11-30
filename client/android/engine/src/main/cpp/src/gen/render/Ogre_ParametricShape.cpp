@@ -72,7 +72,7 @@ void Ogre::ParametricShape::intersectRay(Ogre::IntersectType, Ogre::Ray const&, 
 {
 }
 
-void Ogre::ParametricShape::getAnchorWorldMatrix(int)
+undefined4 Ogre::ParametricShape::getAnchorWorldMatrix(int)
 {
 }
 

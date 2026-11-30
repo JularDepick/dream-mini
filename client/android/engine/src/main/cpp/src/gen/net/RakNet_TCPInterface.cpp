@@ -3,16 +3,39 @@
 #include "gen/net/RakNet_TCPInterface.h"
 #include "gen/net/netrt.h"
 #include "gen/net/RakNet_SystemAddress.h"
+#include "gen/net/RakNet_LocklessUint32_t.h"
+#include "gen/net/RakNet_SimpleMutex.h"
+#include "gen/net/RakNet_StringCompressor.h"
+#include "gen/net/RakNet_StringTable.h"
+#include <stdlib.h>
+
+namespace {
+
+// 按字节基址取裸地址 (放置构造/析构用).
+inline void *raw_at(const void *base, size_t off)
+{
+  return reinterpret_cast<char *>(const_cast<char *>(reinterpret_cast<const char *>(base))) + off;
+}
+
+// 4 字节指针槽 -> 真指针.
+inline void *ptr_slot(const void *base, size_t off)
+{
+  return reinterpret_cast<void *>(static_cast<uintptr_t>(__nf<uint32_t>(base, off)));
+}
+
+} // namespace
 
 // ---- TCPInterface @ 0102d558
 RakNet::TCPInterface::TCPInterface()
 {
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);
-  __nf<uint32_t>(this, 0xc) = 0;
-  __nf<uint32_t>(this, 0x4) = 0;
-  __nf<uint32_t>(this, 0x8) = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 16));
-  __unres(((uintptr_t)((uintptr_t)this) + 28));
+  // 原库: vptr 重定向 + 全部标量槽清零 + 放置构造 2 个 LocklessUint32_t (0x10/0x1c) +
+  // 13 个 SimpleMutex (0x68 0x80 0x9c 0xb4 0xd0 0xe8 0x104 0x11c 0x138 0x150 0x158 0x160 0x198)
+  // + StringCompressor/StringTable 引用计数. vptr 由 C++ 构造序列写入, 不手写 0x0 槽.
+  __nf<uint32_t>(this, 0x4) = 0;   // f0004_ptr
+  __nf<uint32_t>(this, 0x8) = 0;   // f0008_u32
+  __nf<uint32_t>(this, 0xc) = 0;   // f000c_u32
+  ::new (raw_at(this, 0x10)) RakNet::LocklessUint32_t();
+  ::new (raw_at(this, 0x1c)) RakNet::LocklessUint32_t();
   __nf<uint32_t>(this, 0x38) = 0;
   __nf<uint32_t>(this, 0x2c) = 0;
   __nf<uint32_t>(this, 0x30) = 0;
@@ -24,130 +47,131 @@ RakNet::TCPInterface::TCPInterface()
   __nf<uint32_t>(this, 0x5c) = 0;
   __nf<uint32_t>(this, 0x60) = 0;
   __nf<uint32_t>(this, 0x64) = 0x4000;
-  __unres(((uintptr_t)((uintptr_t)this) + 104));
+  ::new (raw_at(this, 0x68)) RakNet::SimpleMutex();
   __nf<uint32_t>(this, 0x7c) = 0;
   __nf<uint32_t>(this, 0x70) = 0;
   __nf<uint32_t>(this, 0x74) = 0;
   __nf<uint32_t>(this, 0x78) = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 128));
+  ::new (raw_at(this, 0x80)) RakNet::SimpleMutex();
   __nf<uint32_t>(this, 0x90) = 0;
   __nf<uint32_t>(this, 0x94) = 0;
   __nf<uint32_t>(this, 0x98) = 0x4000;
-  __unres(((uintptr_t)((uintptr_t)this) + 156));
+  ::new (raw_at(this, 0x9c)) RakNet::SimpleMutex();
   __nf<uint32_t>(this, 0xb0) = 0;
   __nf<uint32_t>(this, 0xa4) = 0;
   __nf<uint32_t>(this, 0xa8) = 0;
   __nf<uint32_t>(this, 0xac) = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 180));
+  ::new (raw_at(this, 0xb4)) RakNet::SimpleMutex();
   __nf<uint32_t>(this, 0xc4) = 0;
   __nf<uint32_t>(this, 0xc8) = 0;
   __nf<uint32_t>(this, 0xcc) = 0x4000;
-  __unres(((uintptr_t)((uintptr_t)this) + 208));
+  ::new (raw_at(this, 0xd0)) RakNet::SimpleMutex();
   __nf<uint32_t>(this, 0xe4) = 0;
   __nf<uint32_t>(this, 0xd8) = 0;
   __nf<uint32_t>(this, 0xdc) = 0;
   __nf<uint32_t>(this, 0xe0) = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 232));
+  ::new (raw_at(this, 0xe8)) RakNet::SimpleMutex();
   __nf<uint32_t>(this, 0xf8) = 0;
   __nf<uint32_t>(this, 0xfc) = 0;
   __nf<uint32_t>(this, 0x100) = 0x4000;
-  __unres(((uintptr_t)((uintptr_t)this) + 260));
+  ::new (raw_at(this, 0x104)) RakNet::SimpleMutex();
   __nf<uint32_t>(this, 0x118) = 0;
   __nf<uint32_t>(this, 0x10c) = 0;
   __nf<uint32_t>(this, 0x110) = 0;
   __nf<uint32_t>(this, 0x114) = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 284));
+  ::new (raw_at(this, 0x11c)) RakNet::SimpleMutex();
   __nf<uint32_t>(this, 0x12c) = 0;
   __nf<uint32_t>(this, 0x130) = 0;
   __nf<uint32_t>(this, 0x134) = 0x4000;
-  __unres(((uintptr_t)((uintptr_t)this) + 312));
+  ::new (raw_at(this, 0x138)) RakNet::SimpleMutex();
   __nf<uint32_t>(this, 0x14c) = 0;
   __nf<uint32_t>(this, 0x140) = 0;
   __nf<uint32_t>(this, 0x144) = 0;
   __nf<uint32_t>(this, 0x148) = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 336));
-  __unres(((uintptr_t)((uintptr_t)this) + 344));
-  __unres(((uintptr_t)((uintptr_t)this) + 352));
+  ::new (raw_at(this, 0x150)) RakNet::SimpleMutex();
+  ::new (raw_at(this, 0x158)) RakNet::SimpleMutex();
+  ::new (raw_at(this, 0x160)) RakNet::SimpleMutex();
   __nf<uint32_t>(this, 0x174) = 0;
   __nf<uint32_t>(this, 0x168) = 0;
   __nf<uint32_t>(this, 0x170) = 0;
   __nf<uint32_t>(this, 0x16c) = 0;
   __nf<uint32_t>(this, 0x184) = 0;
-  __nf<uint32_t>(this, 0x178) = 0;
-  __nf<uint32_t>(this, 0x180) = 0;
-  __nf<uint32_t>(this, 0x17c) = 0;
-  __nf<uint32_t>(this, 0x194) = 0;
   __nf<uint32_t>(this, 0x18c) = 0;
   __nf<uint32_t>(this, 0x190) = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 408));
+  ::new (raw_at(this, 0x198)) RakNet::SimpleMutex();
   __nf<uint32_t>(this, 0x28) = 0;
   __nf<uint32_t>(this, 0x4c) = 0;
   __nf<uint32_t>(this, 0x50) = 0;
-  __unres();
-  __unres();
+  // 原库: StringCompressor/StringTable 单例 AddReference (静态引用计数);
+  // 骨架头文件把它们声明成实例方法, 重建侧不实际计数, 生命周期由常驻单例保证.
+  __unres();  // StringCompressor::AddReference
+  __unres();  // StringTable::AddReference
   return;
 }
 
 // ---- ~TCPInterface @ 0102dfd0
 RakNet::TCPInterface::~TCPInterface()
 {
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);
-  __unres();
+  // 原库: Stop() -> 回收远端列表 -> 引用计数释放 -> 逐个析构 SimpleMutex ->
+  // 释放各 Queue 数组对 (两字段非零才释放) -> 析构 LocklessUint32_t 内嵌互斥量.
+  // 队列数组分配器是原库 rakFree, 重建侧用 free 同语义; MemoryPool::Clear 未还原
+  // (DataStructures::MemoryPool 未还原), 保持占位.
+  this->Stop();
   __unres(__nf<uint32_t>(this, 0x4c));
-  __unres();
-  __unres();
-  __unres(((uintptr_t)((uintptr_t)this) + 408));
+  __unres();  // StringCompressor::RemoveReference
+  __unres();  // StringTable::RemoveReference
+  reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x198))->~SimpleMutex();
   if ((__nf<uint32_t>(this, 0x194) != 0) && (__nf<uint32_t>(this, 0x18c) != 0)) {
-  __unres();
+    ::free(ptr_slot(this, 0x18c));
   }
   if ((__nf<uint32_t>(this, 0x184) != 0) && (__nf<uint32_t>(this, 0x178) != 0)) {
-  __unres();
+    ::free(ptr_slot(this, 0x178));
   }
   if ((__nf<uint32_t>(this, 0x174) != 0) && (__nf<uint32_t>(this, 0x168) != 0)) {
-  __unres();
+    ::free(ptr_slot(this, 0x168));
   }
-  __unres(((uintptr_t)((uintptr_t)this) + 352));
-  __unres(((uintptr_t)((uintptr_t)this) + 344));
-  __unres(((uintptr_t)((uintptr_t)this) + 336));
+  reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x160))->~SimpleMutex();
+  reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x158))->~SimpleMutex();
+  reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x150))->~SimpleMutex();
   if ((__nf<uint32_t>(this, 0x14c) != 0) && (__nf<uint32_t>(this, 0x140) != 0)) {
-  __unres();
+    ::free(ptr_slot(this, 0x140));
   }
-  __unres(((uintptr_t)((uintptr_t)this) + 312));
-// 编译降级: __unres()<__unres()*>::__unres(((uintptr_t)((uintptr_t)this) + 292),__unres() + 0x102e096,0x5b);
-  __unres(((uintptr_t)((uintptr_t)this) + 284));
+  reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x138))->~SimpleMutex();
+  __unres(((uintptr_t)((uintptr_t)this) + 292));  // MemoryPool<RemoteClient*>::Clear 未还原
+  reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x11c))->~SimpleMutex();
   if ((__nf<uint32_t>(this, 0x118) != 0) && (__nf<uint32_t>(this, 0x10c) != 0)) {
-  __unres();
+    ::free(ptr_slot(this, 0x10c));
   }
-  __unres(((uintptr_t)((uintptr_t)this) + 260));
-// 编译降级: __unres()<__unres()>::__unres(((uintptr_t)((uintptr_t)this) + 240),__unres() + 0x102e0d2,0x5b);
-  __unres(((uintptr_t)((uintptr_t)this) + 232));
+  reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x104))->~SimpleMutex();
+  __unres(((uintptr_t)((uintptr_t)this) + 240));  // MemoryPool<SystemAddress*>::Clear 未还原
+  reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0xe8))->~SimpleMutex();
   if ((__nf<uint32_t>(this, 0xe4) != 0) && (__nf<uint32_t>(this, 0xd8) != 0)) {
-  __unres();
+    ::free(ptr_slot(this, 0xd8));
   }
-  __unres(((uintptr_t)((uintptr_t)this) + 208));
-// 编译降级: __unres()<__unres()>::__unres(((uintptr_t)((uintptr_t)this) + 188),__unres() + 0x102e106,0x5b);
-  __unres(((uintptr_t)((uintptr_t)this) + 180));
+  reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0xd0))->~SimpleMutex();
+  __unres(((uintptr_t)((uintptr_t)this) + 188));  // MemoryPool<SystemAddress*>::Clear 未还原
+  reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0xb4))->~SimpleMutex();
   if ((__nf<uint32_t>(this, 0xb0) != 0) && (__nf<uint32_t>(this, 0xa4) != 0)) {
-  __unres();
+    ::free(ptr_slot(this, 0xa4));
   }
-  __unres(((uintptr_t)((uintptr_t)this) + 156));
-// 编译降级: __unres()<__unres()>::__unres(((uintptr_t)((uintptr_t)this) + 136),__unres() + 0x102e13a,0x5b);
-  __unres(((uintptr_t)((uintptr_t)this) + 128));
+  reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x9c))->~SimpleMutex();
+  __unres(((uintptr_t)((uintptr_t)this) + 136));  // MemoryPool<SystemAddress*>::Clear 未还原
+  reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x80))->~SimpleMutex();
   if ((__nf<uint32_t>(this, 0x7c) != 0) && (__nf<uint32_t>(this, 0x70) != 0)) {
-  __unres();
+    ::free(ptr_slot(this, 0x70));
   }
-  __unres(((uintptr_t)((uintptr_t)this) + 104));
-// 编译降级: __unres()<__unres()>::__unres(((uintptr_t)((uintptr_t)this) + 84),__unres() + 0x102e168,0x5b);
+  reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x68))->~SimpleMutex();
+  __unres(((uintptr_t)((uintptr_t)this) + 84));   // MemoryPool<Packet*>::Clear 未还原
   if ((__nf<uint32_t>(this, 0x48) != 0) && (__nf<uint32_t>(this, 0x3c) != 0)) {
-  __unres();
+    ::free(ptr_slot(this, 0x3c));
   }
   if ((__nf<uint32_t>(this, 0x38) != 0) && (__nf<uint32_t>(this, 0x2c) != 0)) {
-  __unres();
+    ::free(ptr_slot(this, 0x2c));
   }
-  __unres(((uintptr_t)((uintptr_t)this) + 28));
-  __unres(((uintptr_t)((uintptr_t)this) + 16));
+  reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x1c))->~SimpleMutex();  // LocklessUint32_t 内嵌互斥量
+  reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x10))->~SimpleMutex();
   if ((__nf<uint32_t>(this, 0xc) != 0) && (__nf<uint32_t>(this, 0x4) != 0)) {
-  __unres();
+    ::free(ptr_slot(this, 0x4));
   }
   return;
 }
@@ -224,14 +248,15 @@ bool RakNet::TCPInterface::ReceiveHasPackets()
 {
   int32_t iVar1 = 0;
   int32_t iVar2 = 0;
+  // 原库: 0x30/0x34 收包队列空 -> 锁 0x80 查 0x74/0x78; 仍空再看 0x40/0x44.
   if (__nf<int32_t>(this, 0x30) == __nf<int32_t>(this, 0x34)) {
-  __unres(((uintptr_t)((uintptr_t)this) + 128));
-  iVar2 = __nf<int32_t>(this, 0x74);
-  iVar1 = __nf<int32_t>(this, 0x78);
-  __unres(((uintptr_t)((uintptr_t)this) + 128));
-  if (iVar2 == iVar1) {
-  return __nf<int32_t>(this, 0x40) != __nf<int32_t>(this, 0x44);
-  }
+    reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x80))->Lock();
+    int32_t front2 = __nf<int32_t>(this, 0x74);
+    int32_t back2 = __nf<int32_t>(this, 0x78);
+    reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x80))->Unlock();
+    if (front2 == back2) {
+      return __nf<int32_t>(this, 0x40) != __nf<int32_t>(this, 0x44);
+    }
   }
   return true;
 }
@@ -746,7 +771,7 @@ if (0) {
 }
 
 // ---- GetConnectionCount @ 0102c9d8
-short RakNet::TCPInterface::GetConnectionCount()
+short RakNet::TCPInterface::GetConnectionCount() const
 {
   int16_t sVar1 = 0;
   uintptr_t pcVar2 = 0;
@@ -754,14 +779,17 @@ short RakNet::TCPInterface::GetConnectionCount()
   sVar1 = 0;
   }
   else {
-  sVar1 = 0;
-  pcVar2 = (uintptr_t)(__nf<int32_t>(this, 0x4c) + 0x28);
-  do {
-  if (((uint32_t)__unres()) != '\0') {
-  sVar1 = sVar1 + 1;
-  }
-  pcVar2 = pcVar2 + 0x3c;
-  } while (pcVar2 != (uintptr_t)(__nf<int32_t>(this, 0x4c) + __nf<int32_t>(this, 0x50) * 0x3c + 0x28));
+    // RemoteClient 列表: f004c 数组基址, f0050 容量, 元素步长 0x3c, 活跃标志 @+0x28.
+    sVar1 = 0;
+    uintptr_t list = static_cast<uintptr_t>(__nf<uint32_t>(this, 0x4c));
+    uintptr_t cursor = list + 0x28;
+    uintptr_t end = list + static_cast<uint32_t>(__nf<int32_t>(this, 0x50)) * 0x3c + 0x28;
+    do {
+      if (*reinterpret_cast<uint8_t *>(cursor) != 0) {
+        sVar1 = static_cast<int16_t>(sVar1 + 1);
+      }
+      cursor = cursor + 0x3c;
+    } while (cursor != end);
   }
   return sVar1;
 }
@@ -1673,7 +1701,7 @@ void RakNet::TCPInterface::Stop()
 }
 
 // ---- WasStarted @ 0102c728
-bool RakNet::TCPInterface::WasStarted()
+bool RakNet::TCPInterface::WasStarted() const
 {
   return __nf<int32_t>(this, 0x24) != 0;
 }

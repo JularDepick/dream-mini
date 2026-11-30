@@ -31,7 +31,7 @@ public:
   virtual void attachToScene(Ogre::GameScene*, bool);  // vt[13]
   virtual void detachFromScene();  // vt[14]
   virtual void intersectRay(Ogre::IntersectType, Ogre::Ray const&, float*);  // vt[15]
-  virtual void getAnchorWorldMatrix(int);  // vt[16]
+  virtual undefined4 getAnchorWorldMatrix(int);  // vt[16]
   virtual void invalidWorldCache();  // vt[17]
   virtual void updateWorldCache();  // vt[18]
   virtual void render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&);  // vt[19]
@@ -56,7 +56,9 @@ public:
   // ---- static data members ----
   static unsigned int m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
+  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
+
   unsigned int f0004_u32;  // guess
   unsigned int f0008_u32;  // guess
   unsigned int f000c_u32;  // guess

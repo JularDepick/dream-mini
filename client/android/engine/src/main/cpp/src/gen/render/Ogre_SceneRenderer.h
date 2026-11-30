@@ -25,14 +25,16 @@ public:
   undefined4 getRenderTarget();  // 0x00e7d404
   undefined4 getShaderContextPool();  // 0x00e7d40c
   void newContext(Ogre::RenderLayer);  // 0x00e7d35c
-  void newContext(Ogre::RenderLayer, Ogre::ShaderEnvData const&, Ogre::Material*, unsigned long, Ogre::VertexBuffer*, Ogre::IndexBuffer*, Ogre::PrimitiveType, unsigned int);  // 0x00e7d370
-  void newDynamicIB(unsigned int, bool);  // 0x00e7d3a0
-  void newDynamicVB(Ogre::VertexFormat const&, unsigned int, bool);  // 0x00e7d3b0
+  Ogre::ShaderContext* newContext(Ogre::RenderLayer, Ogre::ShaderEnvData const&, Ogre::Material*, unsigned long, Ogre::VertexBuffer*, Ogre::IndexBuffer*, Ogre::PrimitiveType, unsigned int);  // 0x00e7d370
+  Ogre::DynamicIndexBuffer* newDynamicIB(unsigned int, bool);  // 0x00e7d3a0
+  Ogre::DynamicVertexBuffer* newDynamicVB(Ogre::VertexFormat const&, unsigned int, bool);  // 0x00e7d3b0
   void setClearParams(unsigned int, unsigned int, float, unsigned int);  // 0x00e7d33c
   // ---- static data members ----
   static unsigned char ms_bBorderBackSceneAlreadyExist;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
+  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
+
   unsigned char f0004_u8;  // certain
   unsigned char _pad_0005[2];
   // f0007_unknown: width unknown (guess)

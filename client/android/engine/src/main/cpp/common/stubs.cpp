@@ -2935,3 +2935,31 @@ extern "C" int stub_ClientAccountMgr_getSvrTime(...) { return (int)0; }
 extern "C" unsigned int stub_d_jsonxx_Object_get = 0;
 extern "C" unsigned int stub_d_jsonxx_Array_get = 0;
 extern "C" int stub_Ogre_FileManager_openStdioFile(...) { return (int)0; }
+// ModManager::tryGetBiomeDef(int): 取 ModManager 侧挂载的生物群系定义.
+// DefManager::getBiomeDef/getBiomeDefNum 的调用点是 "返 0 则回落到本地定义表"
+// (见 DefManager.cpp 的非空判定), 所以受控 0 与 "未挂载 mod 群系" 语义等价;
+// 真实实现待后续批次(需先重建 ModManager 的群系表).
+extern "C" int stub_ModManager_tryGetBiomeDef(...) { return (int)0; }
+// BackPack::setItemWithoutLimit(int,int,int,char const*,char const*): 执行侧背包接口未重建; 受控 0 表示未完成写入.
+extern "C" int stub_BackPack_setItemWithoutLimit(...) { return (int)0; }
+// CameraModel::isShowMoveDir(): 相机模型子系统未重建; 受控 0 表示未显示移动方向.
+extern "C" int stub_CameraModel_isShowMoveDir(...) { return (int)0; }
+// CameraModel::showMoveDir(on/off): 相机模型子系统未重建; 受控 0 无副作用.
+extern "C" int stub_CameraModel_showMoveDir(...) { return (int)0; }
+// ClientAccountMgr::addOWScore(float): 账号数据接口未归属重建; 受控 0 无副作用.
+extern "C" int stub_ClientAccountMgr_addOWScore(...) { return (int)0; }
+// GameCamera::setFov(GameCamera*,float): 相机子系统实装前以受控 0 转发, 调用方不再回写视野.
+extern "C" int stub_GameCamera_setFov(...) { return (int)0; }
+// GameCamera::setMode(GameCamera*,int): 相机子系统未实装; 受控 0 表示未切换成功,
+// 调用方(setViewMode)不再写第三视角视距, 与 "相机拒绝切模式" 同一行为.
+extern "C" int stub_GameCamera_setMode(...) { return (int)0; }
+// GameEventQue::postEnchantResult: 事件队列投递未重建; 受控 0 不投递.
+extern "C" int stub_GameEventQue_postEnchantResult(...) { return (int)0; }
+// GameEventQue::postInfoTips(int,int): 事件队列投递未重建; 受控 0 不投递.
+extern "C" int stub_GameEventQue_postInfoTips(...) { return (int)0; }
+// GameEventQue::postRepairResult: 事件队列投递未重建; 受控 0 不投递.
+extern "C" int stub_GameEventQue_postRepairResult(...) { return (int)0; }
+// GameSettings::setOneKeyBindState(bool,int): 设置项存储未重建; 受控 0 无副作用.
+extern "C" int stub_GameSettings_setOneKeyBindState(...) { return (int)0; }
+// WorldManager::buyNpcShopSku: 世界管理器侧交易未重建; 受控 0 表示未成交.
+extern "C" int stub_WorldManager_buyNpcShopSku(...) { return (int)0; }

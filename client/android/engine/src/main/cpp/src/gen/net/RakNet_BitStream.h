@@ -9,6 +9,16 @@
 
 namespace RakNet {
 
+// 布局地面真值 (32 位镜像, 三条独立证据交叉一致):
+//   ctor @0x101115c  adds r3,r0,#0x11; str r3,[r0,#0xc]   -> data = this + 0x11
+//                    movs r2,#0x80; lsls r2,r2,#4; str r2,[r0,#4] -> bitsAllocated = 0x800 (2048 bit = 256 字节)
+//                    strb r3,[r0,#0x10]                    -> copyData = 1
+//   GetInstance @0x1011174  movs r0,#0x8a; lsls r0,r0,#1 (= 0x114) -> new(0x114)
+//   ~BitStream @0x1011244   ldrb r3,[r0,#0x10]; ldr r2,[r0,#4]; cmp r2,#0x800; bhi -> 仅当 0x800 < bitsAllocated 才 RakFree
+// 0x11 + 0x100 = 0x111, 按 4 字节对齐即 sizeof = 0x114, 与 new(0x114) 吻合.
+//
+// 字段名后缀保留 32 位镜像偏移 (f%04x_<类型>), 64 位下 data 占 8 字节, 由编译器按
+// ABI 重排: 只要求 sizeof >= 0x114, 成员取值一律用具名成员而不再用字节偏移.
 class BitStream
 {
 public:
@@ -86,16 +96,17 @@ public:
   void WriteBits(unsigned char const*, unsigned int, bool);  // 0x01011750
   void WriteCompressed(unsigned char const*, unsigned int, bool);  // 0x01011814
   void WriteFloat16(float, float, float);  // 0x01012230
-  // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[1];
-  // f0001_unknown: width unknown (guess)
-  unsigned char _pad_0001[3];
-  unsigned int f0004_u32;  // high
-  unsigned int f0008_u32;  // certain
-  unsigned int f000c_u32;  // high
-  unsigned char f0010_u8;  // high
-  // f0011_unknown: width unknown (guess)
-  unsigned char _pad_0011[3];  // tail to sizeof
+  // ---- data 槽访问器: 32 位镜像把 data 当 4 字节槽, 64 位是真指针, 调用点一律经过这里 ----
+  uintptr_t dataPtr() const { return (uintptr_t)f000c_ptr; }
+  void setDataPtr(uintptr_t v) { f000c_ptr = (unsigned char *)v; }
+  // ---- fields (32 位镜像偏移 / 类型 / 证据) ----
+  unsigned int f0000_u32;  // 0x00 numberOfBitsUsed       (ctor str r3,[r0])
+  unsigned int f0004_u32;  // 0x04 numberOfBitsAllocated  (ctor str r2,[r0,#4] = 0x800)
+  unsigned int f0008_u32;  // 0x08 readOffset             (ctor str r3,[r0,#8])
+  unsigned char *f000c_ptr;  // 0x0c data; 指向 this + 0x11 (ctor adds r3,r0,#0x11)
+  unsigned char f0010_u8;  // 0x10 copyData               (ctor strb r3,[r0,#0x10])
+  unsigned char f0011_u8x256[256];  // 0x11..0x110 stackData 内联缓冲, 与 bitsAllocated = 0x800 bit 对应
+  unsigned char _pad_0111[3];  // 0x111..0x113 对齐到 4 字节
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -104,15 +115,23 @@ public:
 #pragma pack(push, 1)
 struct RakNet_BitStream_layout32
 {
-  unsigned char _pad_0000[1];
-  unsigned char _pad_0001[3];
+  unsigned int f0000_u32;
   unsigned int f0004_u32;
   unsigned int f0008_u32;
-  unsigned int f000c_u32;
+  unsigned int f000c_ptr;  // 32 位指针槽; 镜像结构用定宽类型, 不随宿主指针宽度变
   unsigned char f0010_u8;
-  unsigned char _pad_0011[3];
+  unsigned char f0011_u8x256[256];
+  unsigned char _pad_0111[3];
 };
 #pragma pack(pop)
 }
 
+
+// 布局下界由反编译的 param_1 偏移 + 字段宽度给出, 越界写在编译期失败.
+static_assert(sizeof(RakNet::BitStream) >= 276, "layout below decompiled lower bound");
+static_assert(sizeof(RakNet::RakNet_BitStream_layout32) == 276, "sizeof mismatch after layout extend");
+#if UINTPTR_MAX == 0xffffffffu
+// 32 位镜像 sizeof 必须精确等于 0x114: GetInstance 的 new(0x114) 与 dtor 的 0x800 门限都依赖它.
+static_assert(sizeof(RakNet::BitStream) == 276, "32 位镜像 sizeof 必须精确等于 0x114");
+#endif
 #endif

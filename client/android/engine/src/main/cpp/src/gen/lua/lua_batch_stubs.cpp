@@ -25,6 +25,11 @@ extern "C" intptr_t lua_stub_Ogre_GetMachineLocation(...) { return 0; }
 extern "C" intptr_t lua_stub_Ogre_LogMessage(...) { return 0; }
 extern "C" intptr_t lua_stub_Ogre_LogSetCurParam(...) { return 0; }
 extern "C" intptr_t lua_stub_SSEventData_SSEventData(...) { return 0; }
+extern "C" intptr_t lua_stub_SSEventData_dtor(...) { return 0; }
+extern "C" intptr_t lua_stub_SSEventDefault_dtor(...) { return 0; }
+extern "C" intptr_t lua_stub_SSEventData_RegEvent(...) { return 0; }
+extern "C" intptr_t lua_stub_SSEventData_UnregEvent(...) { return 0; }
+extern "C" intptr_t lua_stub_SSEventData_OnEvent(...) { return 0; }
 extern "C" intptr_t lua_stub_SSEventData_UnregAllEvents(...) { return 0; }
 extern "C" intptr_t lua_stub_SSEventDefault_LoadEvents(...) { return 0; }
 extern "C" intptr_t lua_stub_SSEventDefault_ReleaseEvents(...) { return 0; }

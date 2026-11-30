@@ -72,7 +72,7 @@ void Ogre::DecalNode::intersectRay(Ogre::IntersectType, Ogre::Ray const&, float*
 {
 }
 
-void Ogre::DecalNode::getAnchorWorldMatrix(int)
+undefined4 Ogre::DecalNode::getAnchorWorldMatrix(int)
 {
 }
 

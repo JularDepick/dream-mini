@@ -73,7 +73,7 @@ void Ogre::DummyNode::intersectRay(Ogre::IntersectType, Ogre::Ray const&, float*
 {
 }
 
-void Ogre::DummyNode::getAnchorWorldMatrix(int)
+undefined4 Ogre::DummyNode::getAnchorWorldMatrix(int)
 {
 }
 

@@ -25,7 +25,9 @@ public:
   void processDigitalValue(unsigned int, physx::PxVehicleKeySmoothingData const&, bool, float, float);  // 0x00e332f8
   void processRawInputs(physx::PxVehicleDrive4WRawInputData&);  // 0x00e32b84
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
+  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
+
   unsigned char f0004_u8;  // high
   unsigned char f0005_u8;  // high
   unsigned char f0006_u8;  // high

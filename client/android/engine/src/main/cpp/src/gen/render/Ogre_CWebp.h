@@ -12,16 +12,16 @@ namespace Ogre {
 class CWebp
 {
 public:
-  CWebp();
-  // ---- non-virtual member functions ----
-  undefined1 ARPictureHasAlpha(char const*, char const*);  // 0x00e83b9c
-  undefined4 clearBuffer(unsigned char*);  // 0x00e833c4
-  void cropARRGBA2Webp(char const*, unsigned char const*, int, int, int);  // 0x00e83500
-  char cropArPng2Wepb(char const*, char const*, int);  // 0x00e83b24
-  void decodeWebpBuffer(unsigned char const*, unsigned int, unsigned char**, unsigned int*, int*, int*);  // 0x00e833d4
-  void loadGlobalPngRawData(char const*, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, unsigned int&, unsigned int&);  // 0x00e839e0
-  int loadPngRawData(char const*, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, unsigned int&, unsigned int&);  // 0x00e83734
-  int png2webp(char const*, char const*, int);  // 0x00e83804
+  // 全部方法为静态成员: 原库调用链无 this 实参 (与 CJpg 同证).
+  // ---- static member functions ----
+  static undefined1 ARPictureHasAlpha(char const*, char const*);  // 0x00e83b9c
+  static undefined4 clearBuffer(unsigned char*);  // 0x00e833c4
+  static int cropARRGBA2Webp(char const*, unsigned char const*, int, int, int);  // 0x00e83500 (返回码 0/4..9/10/0xb, 由反汇编证实)
+  static char cropArPng2Wepb(char const*, char const*, int);  // 0x00e83b24
+  static void decodeWebpBuffer(unsigned char const*, unsigned int, unsigned char**, unsigned int*, int*, int*);  // 0x00e833d4
+  static int loadGlobalPngRawData(char const*, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char&, unsigned int&, unsigned int&);  // 0x00e839e0 (返回 lodepng 解码码)
+  static int loadPngRawData(char const*, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char&, unsigned int&, unsigned int&);  // 0x00e83734
+  static int png2webp(char const*, char const*, int);  // 0x00e83804
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

@@ -3,6 +3,38 @@
 #include "gen/net/RakNet.h"
 #include "gen/net/netrt.h"
 #include "gen/net/RakNet_SystemAddress.h"
+#include <stdlib.h>
+#include <sys/time.h>
+
+namespace {
+
+// GetTimeUS_Linux (0x010122d8) 的算术口径: gettimeofday(&tv,0) 之后
+// (long long)tv_sec * 1000000 + (long long)tv_usec. 反编译里 sec*1e6 是
+// 一串移位相加, 已按 ARM 标志位逐条复核等于乘 1000000.
+unsigned long long __now_us()
+{
+  struct timeval tv;
+  ::gettimeofday(&tv, 0);
+  return (unsigned long long)(long long)(int)tv.tv_sec * 1000000ull +
+         (unsigned long long)(long long)(int)tv.tv_usec;
+}
+
+// 原库 GetTimeUS_Linux 自带基线: 静态初始化标志 + 静态 64 位基线, 首次调用把
+// 当前 (sec*1e6+usec) 存成基线并返回 0, 之后返回与基线之差 (即经过的微秒数).
+unsigned long long __time_us_since_first_call()
+{
+  static bool inited = false;
+  static unsigned long long base = 0;
+  unsigned long long now = __now_us();
+  if (!inited) {
+    inited = true;
+    base = now;
+    return 0;
+  }
+  return now - base;
+}
+
+}
 
 // ---- ConnectionAttemptLoop @ 0102e794
 undefined4 RakNet::ConnectionAttemptLoop(void* p1)
@@ -54,30 +86,25 @@ undefined4 RakNet::ConnectionAttemptLoop(void* p1)
 }
 
 // ---- GetTime @ 010123d8
-void RakNet::GetTime()
+// 反编译: __aeabi_uldivmod(GetTimeUS(), 1000) 的商, 除数常量在 0x010123e8 = 0x3e8.
+unsigned long long RakNet::GetTime()
 {
-  uint32_t in_r3 = 0;
-  uint64_t uVar1 = 0;
-  uVar1 = __unres();
-  __unres((int)uVar1,(int)((uint64_t)uVar1 >> 0x20),__unres(),__unres(),in_r3);
-  return;
+  return GetTimeUS() / 1000ull;
 }
 
 // ---- GetTimeMS @ 010123f0
-void RakNet::GetTimeMS()
+// 反编译: __aeabi_uldivmod(GetTimeUS(), 1000) 的商, 返回类型是 32 位 TimeMS,
+// 所以只取商的低 32 位 (显式截断).
+unsigned int RakNet::GetTimeMS()
 {
-  uint32_t in_r3 = 0;
-  uint64_t uVar1 = 0;
-  uVar1 = __unres();
-  __unres((int)uVar1,(int)((uint64_t)uVar1 >> 0x20),__unres(),__unres(),in_r3);
-  return;
+  return (unsigned int)(GetTimeUS() / 1000ull);
 }
 
 // ---- GetTimeUS @ 010123d0
-void RakNet::GetTimeUS()
+// 原库是尾调 GetTimeUS_Linux, 函数体为空的跳板; 返回值是 64 位微秒计数.
+unsigned long long RakNet::GetTimeUS()
 {
-  __unres();
-  return;
+  return __time_us_since_first_call();
 }
 
 // ---- GreaterThan @ 01012408
@@ -114,36 +141,23 @@ if (0) {
 }
 
 // ---- NonNumericHostString @ 01016390
+// "主机名里含字母" 判定: 逐字节扫到 '\0' 为止, 命中两条范围之一即返回 true.
+// 两条范围来自反编译的折叠常量: c + 0xbf < 0x1a ('A'..'Z'), c + 0x99 < 0x14
+// (0x67..0x7a). 原库首字符单独判一次, 之后进循环; 循环里遇到 '\0' 返回首字符
+// 的判定结果 (此时必为 false), 与下面的单循环写法等价.
 bool RakNet::NonNumericHostString(char const* p1)
 {
-  int8_t cVar1 = 0;
-  bool bVar2;
-  bool bVar3;
-  bool bVar4;
-  bool bVar5;
-// 编译降级: cVar1 = __nf<uint8_t>(this, 0x0);
-  if (cVar1 == '\0') {
-  bVar3 = false;
+  unsigned char const *p = (unsigned char const *)p1;
+  for (;;) {
+    uint8_t cVar1 = *p;
+    if (cVar1 == 0) {
+      return false;
+    }
+    if ((uint8_t)(cVar1 + 0xbfu) < 0x1au || (uint8_t)(cVar1 + 0x99u) < 0x14u) {
+      return true;
+    }
+    p = p + 1;
   }
-  else {
-  bVar4 = (uint8_t)(cVar1 + 0xbfU) < 0x1a;
-  bVar5 = (uint8_t)(cVar1 + 0x99U) < 0x14;
-  bVar2 = bVar4 || bVar5;
-  bVar3 = bVar2;
-  if (!bVar4 && !bVar5) {
-  do {
-  // 未还原: param_1 = param_1 + 1;
-// 编译降级: cVar1 = __nf<uint8_t>(this, 0x0);
-  if (cVar1 == '\0') {
-  return bVar2;
-  }
-  bVar4 = (uint8_t)(cVar1 + 0xbfU) < 0x1a;
-  bVar5 = (uint8_t)(cVar1 + 0x99U) < 0x14;
-  bVar3 = bVar5 || bVar4;
-  } while (!bVar5 && !bVar4);
-  }
-  }
-  return bVar3;
 }
 
 int RakNet::OP_NEW_ARRAY(int n1, char const* p2, unsigned int n3)
@@ -1209,43 +1223,49 @@ undefined4 RakNet::_DLMallocMUnmap(void* p1, unsigned int n2)
 }
 
 // ---- _RakFree @ 01015a24
+// 反编译是 free 的尾调 (PLT 槽 0x006424a8 -> free), 实参原样透传.
 void RakNet::_RakFree(void* p1)
 {
-  __unres();
-  return;
+  ::free(p1);
 }
 
 // ---- _RakFree_Ex @ 01015a2c
+// 反编译是 free 的尾调, 文件名/行号两个形参在 Debug 版里才用, 这里按原库忽略.
 void RakNet::_RakFree_Ex(void* p1, char const* p2, unsigned int n3)
 {
-  __unres();
-  return;
+  (void)p2;
+  (void)n3;
+  ::free(p1);
 }
 
 // ---- _RakMalloc @ 01015a04
-void RakNet::_RakMalloc(unsigned int n1)
+// 反编译是 malloc 的尾调 (PLT 槽 0x00642370 -> malloc), 返回值是分配到的指针.
+void* RakNet::_RakMalloc(unsigned int n1)
 {
-  __unres();
-  return;
+  return ::malloc(n1);
 }
 
 // ---- _RakMalloc_Ex @ 01015a0c
-void RakNet::_RakMalloc_Ex(unsigned int n1, char const* p2, unsigned int n3)
+// 反编译是 malloc 的尾调, 只把首个实参透传.
+void* RakNet::_RakMalloc_Ex(unsigned int n1, char const* p2, unsigned int n3)
 {
-  __unres();
-  return;
+  (void)p2;
+  (void)n3;
+  return ::malloc(n1);
 }
 
 // ---- _RakRealloc @ 01015a14
-void RakNet::_RakRealloc(void* p1, unsigned int n2)
+// 反编译是 realloc 的尾调 (PLT 槽 0x00642b20 -> realloc).
+void* RakNet::_RakRealloc(void* p1, unsigned int n2)
 {
-  __unres();
-  return;
+  return ::realloc(p1, n2);
 }
 
 // ---- _RakRealloc_Ex @ 01015a1c
-void RakNet::_RakRealloc_Ex(void* p1, unsigned int n2, char const* p3, unsigned int n4)
+// 反编译是 realloc 的尾调, 文件名/行号两个形参按原库忽略.
+void* RakNet::_RakRealloc_Ex(void* p1, unsigned int n2, char const* p3, unsigned int n4)
 {
-  __unres();
-  return;
+  (void)p3;
+  (void)n4;
+  return ::realloc(p1, n2);
 }

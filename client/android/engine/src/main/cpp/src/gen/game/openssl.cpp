@@ -6,10 +6,10 @@ openssl::openssl()
 {
 }
 
-int openssl::MD5(unsigned char const*, unsigned int, unsigned char*)
-{
-  return (int)0;
-}
+// 原库符号 0x018406cc 的 openssl::MD5(int 返回) 与 MMKV 内联的 openssl 副本
+// (unsigned char* 返回, size_t 长度) 在 32 位 ABI 下 mangled 名相同, 会撞重复符号.
+// MMKV 是唯一调用方, 且上游实现是真实 MD5, 故本条不提供定义, 由 third_party/mmkv 提供.
+// 保留声明以免其它 TU 的 include 断链.
 
 undefined4 openssl::MD5_Final(unsigned char*, _cg_ns_openssl_MD5state_st*)
 {

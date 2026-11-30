@@ -10,8 +10,9 @@ VehicleWorld::~VehicleWorld()
 {
 }
 
-void VehicleWorld::isRemoteMode()
+bool VehicleWorld::isRemoteMode()
 {
+  return false;
 }
 
 undefined4 VehicleWorld::isVehicleWorld()
@@ -134,8 +135,9 @@ undefined4 VehicleWorld::isGameMakerMode()
   return (undefined4)0;
 }
 
-void VehicleWorld::isBlockNormalCube(WCoord const&)
+bool VehicleWorld::isBlockNormalCube(WCoord const&)
 {
+  return false;
 }
 
 undefined4 VehicleWorld::doesBlockHaveSolidTopSurface(WCoord const&)

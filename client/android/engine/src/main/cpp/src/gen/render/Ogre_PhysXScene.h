@@ -68,7 +68,9 @@ public:
   void attachShapesToRigidActor(physx::PxRigidBody&, physx::PxMaterial*, Ogre::BoxMesh const&, void*, bool, _cg_tmpl_std_vector_physx_PxShape_std_allocator_physx_PxShape);  // 0x00b1c3b0
   void detachShapeFromRigidActor(physx::PxRigidActor&, physx::PxShape&);  // 0x00b1c5c8
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
+  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
+
   unsigned char f0004_u8;  // high
   // f0005_unknown: width unknown (guess)
   unsigned char _pad_0005[3];

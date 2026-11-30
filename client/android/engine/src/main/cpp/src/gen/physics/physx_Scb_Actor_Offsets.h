@@ -16,13 +16,13 @@ class Offsets
 public:
   Offsets();
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
-  unsigned int f0004_u32;  // certain
-  unsigned int f0008_u32;  // certain
+  unsigned int mOffset0;  // 0x00
+  unsigned int mOffset1;  // 0x04, certain
+  unsigned int mOffset2;  // 0x08, certain
   unsigned char _pad_000c[12];
-  unsigned int f0018_u32;  // certain
-  unsigned int f001c_u32;  // certain
-  unsigned int f0020_u32;  // certain
+  unsigned int mOffset3;  // 0x18, certain
+  unsigned int mOffset4;  // 0x1c, certain
+  unsigned int mOffset5;  // 0x20, certain
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -31,13 +31,13 @@ public:
 #pragma pack(push, 1)
 struct physx_Scb_Actor_Offsets_layout32
 {
-  unsigned char _pad_0000[4];
-  unsigned int f0004_u32;
-  unsigned int f0008_u32;
+  unsigned int mOffset0;
+  unsigned int mOffset1;
+  unsigned int mOffset2;
   unsigned char _pad_000c[12];
-  unsigned int f0018_u32;
-  unsigned int f001c_u32;
-  unsigned int f0020_u32;
+  unsigned int mOffset3;
+  unsigned int mOffset4;
+  unsigned int mOffset5;
 };
 #pragma pack(pop)
 }

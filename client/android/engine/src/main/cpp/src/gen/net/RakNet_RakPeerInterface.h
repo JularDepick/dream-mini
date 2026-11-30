@@ -22,15 +22,15 @@ public:
   virtual void RemoveFromSecurityExceptionList(char const*) = 0;  // vt[6] descendant own=__cxa_pure_virtual
   virtual int IsInSecurityExceptionList(char const*) = 0;  // vt[7] descendant own=__cxa_pure_virtual
   virtual void SetMaximumIncomingConnections(unsigned short) = 0;  // vt[8] descendant own=__cxa_pure_virtual
-  virtual undefined4 GetMaximumIncomingConnections() = 0;  // vt[9] descendant own=__cxa_pure_virtual
-  virtual uint NumberOfConnections() = 0;  // vt[10] descendant own=__cxa_pure_virtual
+  virtual undefined4 GetMaximumIncomingConnections() const = 0;  // vt[9] descendant own=__cxa_pure_virtual
+  virtual uint NumberOfConnections() const = 0;  // vt[10] descendant own=__cxa_pure_virtual
   virtual void SetIncomingPassword(char const*, int) = 0;  // vt[11] descendant own=__cxa_pure_virtual
   virtual void GetIncomingPassword(char*, int*) = 0;  // vt[12] descendant own=__cxa_pure_virtual
   virtual void Connect(char const*, unsigned short, char const*, int, RakNet::PublicKey*, unsigned int, unsigned int, unsigned int, unsigned int) = 0;  // vt[13] descendant own=__cxa_pure_virtual
   virtual undefined4 ConnectWithSocket(char const*, unsigned short, char const*, int, RakNet::RakNetSocket2*, RakNet::PublicKey*, unsigned int, unsigned int, unsigned int) = 0;  // vt[14] descendant own=__cxa_pure_virtual
   virtual void Shutdown(unsigned int, unsigned char, PacketPriority) = 0;  // vt[15] descendant own=__cxa_pure_virtual
-  virtual byte IsActive() = 0;  // vt[16] descendant own=__cxa_pure_virtual
-  virtual undefined4 GetConnectionList(RakNet::SystemAddress*, unsigned short*) = 0;  // vt[17] descendant own=__cxa_pure_virtual
+  virtual byte IsActive() const = 0;  // vt[16] descendant own=__cxa_pure_virtual
+  virtual undefined4 GetConnectionList(RakNet::SystemAddress*, unsigned short*) const = 0;  // vt[17] descendant own=__cxa_pure_virtual
   virtual undefined4 GetNextSendReceipt() = 0;  // vt[18] descendant own=__cxa_pure_virtual
   virtual int IncrementNextSendReceipt() = 0;  // vt[19] descendant own=__cxa_pure_virtual
   virtual int Send(char const*, int, PacketPriority, PacketReliability, char, RakNet::AddressOrGUID, bool, unsigned int) = 0;  // vt[20] descendant own=__cxa_pure_virtual
@@ -39,7 +39,7 @@ public:
   virtual int SendList(char const**, int const*, int, PacketPriority, PacketReliability, char, RakNet::AddressOrGUID, bool, unsigned int) = 0;  // vt[23] descendant own=__cxa_pure_virtual
   virtual int Receive() = 0;  // vt[24] descendant own=__cxa_pure_virtual
   virtual void DeallocatePacket(RakNet::Packet*) = 0;  // vt[25] descendant own=__cxa_pure_virtual
-  virtual undefined4 GetMaximumNumberOfPeers() = 0;  // vt[26] descendant own=__cxa_pure_virtual
+  virtual undefined4 GetMaximumNumberOfPeers() const = 0;  // vt[26] descendant own=__cxa_pure_virtual
   virtual void CloseConnection(RakNet::AddressOrGUID, bool, unsigned char, PacketPriority) = 0;  // vt[27] descendant own=__cxa_pure_virtual
   virtual undefined4 GetConnectionState(RakNet::AddressOrGUID) = 0;  // vt[28] descendant own=__cxa_pure_virtual
   virtual void CancelConnectionAttempt(RakNet::SystemAddress) = 0;  // vt[29] descendant own=__cxa_pure_virtual
@@ -55,31 +55,31 @@ public:
   virtual void Ping(RakNet::SystemAddress) = 0;  // vt[39] descendant own=__cxa_pure_virtual
   virtual void Ping(char const*, unsigned short, bool, unsigned int) = 0;  // vt[40] descendant own=__cxa_pure_virtual
   virtual undefined4 GetAveragePing(RakNet::AddressOrGUID) = 0;  // vt[41] descendant own=__cxa_pure_virtual
-  virtual uint GetLastPing(RakNet::AddressOrGUID) = 0;  // vt[42] descendant own=__cxa_pure_virtual
-  virtual uint GetLowestPing(RakNet::AddressOrGUID) = 0;  // vt[43] descendant own=__cxa_pure_virtual
+  virtual uint GetLastPing(RakNet::AddressOrGUID) const = 0;  // vt[42] descendant own=__cxa_pure_virtual
+  virtual uint GetLowestPing(RakNet::AddressOrGUID) const = 0;  // vt[43] descendant own=__cxa_pure_virtual
   virtual void SetOccasionalPing(bool) = 0;  // vt[44] descendant own=__cxa_pure_virtual
   virtual undefined4 GetClockDifferential(RakNet::AddressOrGUID) = 0;  // vt[45] descendant own=__cxa_pure_virtual
   virtual void SetOfflinePingResponse(char const*, unsigned int) = 0;  // vt[46] descendant own=__cxa_pure_virtual
   virtual void GetOfflinePingResponse(char**, unsigned int*) = 0;  // vt[47] descendant own=__cxa_pure_virtual
-  virtual void GetInternalID(RakNet::SystemAddress, int) = 0;  // vt[48] descendant own=__cxa_pure_virtual
+  virtual void GetInternalID(RakNet::SystemAddress, int) const = 0;  // vt[48] descendant own=__cxa_pure_virtual
   virtual void SetInternalID(RakNet::SystemAddress, int) = 0;  // vt[49] descendant own=__cxa_pure_virtual
-  virtual void GetExternalID(RakNet::SystemAddress) = 0;  // vt[50] descendant own=__cxa_pure_virtual
-  virtual undefined4 GetMyGUID() = 0;  // vt[51] descendant own=__cxa_pure_virtual
+  virtual void GetExternalID(RakNet::SystemAddress) const = 0;  // vt[50] descendant own=__cxa_pure_virtual
+  virtual undefined4 GetMyGUID() const = 0;  // vt[51] descendant own=__cxa_pure_virtual
   virtual void setMyGUID(RakNet::RakNetGUID) = 0;  // vt[52] descendant own=__cxa_pure_virtual
   virtual undefined4 * GetMyBoundAddress(int) = 0;  // vt[53] descendant own=__cxa_pure_virtual
-  virtual void GetGuidFromSystemAddress(RakNet::SystemAddress) = 0;  // vt[54] descendant own=__cxa_pure_virtual
-  virtual void GetSystemAddressFromGuid(RakNet::RakNetGUID) = 0;  // vt[55] descendant own=__cxa_pure_virtual
-  virtual undefined4 GetClientPublicKeyFromSystemAddress(RakNet::SystemAddress, char*) = 0;  // vt[56] descendant own=__cxa_pure_virtual
+  virtual void GetGuidFromSystemAddress(RakNet::SystemAddress) const = 0;  // vt[54] descendant own=__cxa_pure_virtual
+  virtual void GetSystemAddressFromGuid(RakNet::RakNetGUID) const = 0;  // vt[55] descendant own=__cxa_pure_virtual
+  virtual undefined4 GetClientPublicKeyFromSystemAddress(RakNet::SystemAddress, char*) const = 0;  // vt[56] descendant own=__cxa_pure_virtual
   virtual void SetTimeoutTime(unsigned int, RakNet::SystemAddress) = 0;  // vt[57] descendant own=__cxa_pure_virtual
   virtual void GetTimeoutTime(RakNet::SystemAddress) = 0;  // vt[58] descendant own=__cxa_pure_virtual
-  virtual void GetMTUSize(RakNet::SystemAddress) = 0;  // vt[59] descendant own=__cxa_pure_virtual
+  virtual void GetMTUSize(RakNet::SystemAddress) const = 0;  // vt[59] descendant own=__cxa_pure_virtual
   virtual int GetNumberOfAddresses() = 0;  // vt[60] descendant own=__cxa_pure_virtual
   virtual int GetLocalIP(unsigned int) = 0;  // vt[61] descendant own=__cxa_pure_virtual
   virtual undefined4 IsLocalIP(char const*) = 0;  // vt[62] descendant own=__cxa_pure_virtual
   virtual void AllowConnectionResponseIPMigration(bool) = 0;  // vt[63] descendant own=__cxa_pure_virtual
   virtual void AdvertiseSystem(char const*, unsigned short, char const*, int, unsigned int) = 0;  // vt[64] descendant own=__cxa_pure_virtual
   virtual void SetSplitMessageProgressInterval(int) = 0;  // vt[65] descendant own=__cxa_pure_virtual
-  virtual undefined4 GetSplitMessageProgressInterval() = 0;  // vt[66] descendant own=__cxa_pure_virtual
+  virtual undefined4 GetSplitMessageProgressInterval() const = 0;  // vt[66] descendant own=__cxa_pure_virtual
   virtual void SetUnreliableTimeout(unsigned int) = 0;  // vt[67] descendant own=__cxa_pure_virtual
   virtual void SendTTL(char const*, unsigned short, int, unsigned int) = 0;  // vt[68] descendant own=__cxa_pure_virtual
   virtual void AttachPlugin(RakNet::PluginInterface2*) = 0;  // vt[69] descendant own=__cxa_pure_virtual
@@ -91,8 +91,8 @@ public:
   virtual void GetSockets(_cg_tmpl_DataStructures_List_RakNet_RakNetSocket2) = 0;  // vt[75] descendant own=__cxa_pure_virtual
   virtual void ReleaseSockets(_cg_tmpl_DataStructures_List_RakNet_RakNetSocket2) = 0;  // vt[76] descendant own=__cxa_pure_virtual
   virtual void WriteOutOfBandHeader(RakNet::BitStream*) = 0;  // vt[77] descendant own=__cxa_pure_virtual
-  virtual void SetUserUpdateThread(void *, void*) = 0;  // vt[78] descendant own=__cxa_pure_virtual
-  virtual void SetIncomingDatagramEventHandler(void *) = 0;  // vt[79] descendant own=__cxa_pure_virtual
+  virtual void SetUserUpdateThread(void (*)(RakNet::RakPeerInterface*, void*), void *) = 0;  // vt[78] descendant own=__cxa_pure_virtual
+  virtual void SetIncomingDatagramEventHandler(bool (*)(RakNet::RNS2RecvStruct*)) = 0;  // vt[79] descendant own=__cxa_pure_virtual
   virtual void ApplyNetworkSimulator(float, unsigned short, unsigned short) = 0;  // vt[80] descendant own=__cxa_pure_virtual
   virtual void SetPerConnectionOutgoingBandwidthLimit(unsigned int) = 0;  // vt[81] descendant own=__cxa_pure_virtual
   virtual undefined4 IsNetworkSimulatorActive() = 0;  // vt[82] descendant own=__cxa_pure_virtual
@@ -103,11 +103,10 @@ public:
   virtual void RunUpdateCycle(RakNet::BitStream&) = 0;  // vt[87] descendant own=__cxa_pure_virtual
   virtual void SendOutOfBand(char const*, unsigned short, char const*, unsigned int, unsigned int) = 0;  // vt[88] descendant own=__cxa_pure_virtual
   // ---- non-virtual member functions ----
-  void DestroyInstance(RakNet::RakPeerInterface*);  // 0x01020c84
-  void Get64BitUniqueRandomNumber();  // 0x01019be0
-  undefined4 GetInstance();  // 0x0101e5f8
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
+  // 三个都是工厂/工具静态函数: 反编译里 r0 直接是入参或返回值, 没有 this.
+  static void DestroyInstance(RakNet::RakPeerInterface*);  // 0x01020c84
+  static unsigned long long Get64BitUniqueRandomNumber();  // 0x01019be0  64 位微秒
+  static RakNet::RakPeerInterface* GetInstance();  // 0x0101e5f8  new(0x508) + RakPeer ctor
 };
 }
 

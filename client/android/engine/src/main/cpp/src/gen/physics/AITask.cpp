@@ -2,6 +2,8 @@
 // class: AITask
 #include "gen/physics/AITask.h"
 
+#include "game/AIBase.h"
+
 AITask::AITask()
 {
 }
@@ -18,9 +20,12 @@ void AITask::addTask(int, AIBase*)
 {
 }
 
-bool AITask::areTasksCompatible(AIBase*, AIBase*)
+// ---- areTasksCompatible @ 0x006bd13c
+// 原库: 返回 ((u32)(b+4) & (u32)(a+4)) == 0, 即两个任务在 +0x04 的互斥位掩码无交集.
+// +0x04 字段在 game/AIBase.h 里由 fld_0x4_u32() 承载, 这里不写裸偏移.
+bool AITask::areTasksCompatible(AIBase* a, AIBase* b)
 {
-  return (bool)0;
+  return (b->fld_0x4_u32() & a->fld_0x4_u32()) == 0;
 }
 
 void AITask::biotaActionTrigger(ClientMob*, AIBase*, bool)

@@ -2,6 +2,8 @@
 // LW_ClientAccountMgr: 该类的 lua 包装函数(真身转发, 逐参转换后调用真实成员).
 #include "gen/lua/lua_wrap_rt.h"
 #include "gen/game/ClientAccountMgr.h"
+#include "gen/types.h"
+#include "gen/net/RoomDesc.h"
 #include "gen/lua/lua_wrap_decl.h"
 
 namespace LuaWrapFn {
@@ -54,7 +56,7 @@ int lw_00bbff68(lua_State *L) {
   ClientAccountMgr *self = (ClientAccountMgr *)::LuaWrap::Self(L, 1, "ClientAccountMgr");
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
-  undefined4 r = self->setCurWorldName(a2);
+  undefined4 r = self->setCurWorldName((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -116,7 +118,7 @@ int lw_00bc0328(lua_State *L) {
   int a2 = (int)::LuaWrap::Num(L, 2);
   tagOWWatchRes *a3 = (tagOWWatchRes *)::LuaWrap::Self(L, 3, "tagOWWatchRes");
   if (!a3) return ::LuaWrap::MissArg();
-  self->respSearchMap(a2, a3);
+  self->respSearchMap(a2, (uintptr_t)a3);
   return 0;
 }
 
@@ -188,7 +190,7 @@ int lw_00bc07e8(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   int a2 = (int)::LuaWrap::Num(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
-  self->addMyChat(a2, a3);
+  self->addMyChat(a2, (uintptr_t)a3);
   return 0;
 }
 
@@ -324,7 +326,7 @@ int lw_00bc11f0(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
   int a3 = (int)::LuaWrap::Num(L, 3);
-  self->setNoviceGuideStateInt(a2, a3);
+  self->setNoviceGuideStateInt((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -334,7 +336,7 @@ int lw_00bc12a8(lua_State *L) {
   ClientAccountMgr *self = (ClientAccountMgr *)::LuaWrap::Self(L, 1, "ClientAccountMgr");
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
-  undefined4 r = self->getNoviceGuideStateInt(a2);
+  undefined4 r = self->getNoviceGuideStateInt((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -345,7 +347,7 @@ int lw_00bc1344(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
   bool a3 = (bool)::LuaWrap::Num(L, 3);
-  self->setNoviceGuideState(a2, a3);
+  self->setNoviceGuideState((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -355,7 +357,7 @@ int lw_00bc13f0(lua_State *L) {
   ClientAccountMgr *self = (ClientAccountMgr *)::LuaWrap::Self(L, 1, "ClientAccountMgr");
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
-  undefined4 r = self->getNoviceGuideState(a2);
+  undefined4 r = self->getNoviceGuideState((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -501,7 +503,7 @@ int lw_00bc1dd0(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   long long a2 = (long long)::LuaWrap::Num(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
-  self->requestChangeOWorldName(a2, a3);
+  self->requestChangeOWorldName(a2, (uintptr_t)a3);
   return 0;
 }
 
@@ -512,7 +514,7 @@ int lw_00bc1e98(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   long long a2 = (long long)::LuaWrap::Num(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
-  self->requestMemoOWorld(a2, a3);
+  self->requestMemoOWorld(a2, (uintptr_t)a3);
   return 0;
 }
 
@@ -564,7 +566,7 @@ int lw_00bc2140(lua_State *L) {
   int a12 = (int)::LuaWrap::Num(L, 12);
   int a13 = (int)::LuaWrap::Num(L, 13);
   int a14 = (int)::LuaWrap::Num(L, 14);
-  self->requestOpenOWorld(a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14);
+  self->requestOpenOWorld(a2, a3, a4, (uintptr_t)a5, (uintptr_t)a6, a7, a8, (uintptr_t)a9, (uintptr_t)a10, a11, a12, a13, a14);
   return 0;
 }
 
@@ -586,7 +588,7 @@ int lw_00bc2470(lua_State *L) {
   char *a2 = ::LuaWrap::Str(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
   unsigned short a4 = (unsigned short)::LuaWrap::Num(L, 4);
-  self->addRentHostAddress(a2, a3, a4);
+  self->addRentHostAddress((uintptr_t)a2, (uintptr_t)a3, a4);
   return 0;
 }
 
@@ -597,7 +599,7 @@ int lw_00bc2548(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   int a2 = (int)::LuaWrap::Num(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
-  int r = self->requestJoinRentWorld(a2, a3);
+  int r = self->requestJoinRentWorld(a2, (uintptr_t)a3);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -612,7 +614,7 @@ int lw_00bc2610(lua_State *L) {
   int a5 = (int)::LuaWrap::Num(L, 5);
   int a6 = (int)::LuaWrap::Num(L, 6);
   char *a7 = ::LuaWrap::Str(L, 7);
-  self->requestConnectRentWorld(a2, a3, a4, a5, a6, a7);
+  self->requestConnectRentWorld(a2, (uintptr_t)a3, a4, a5, a6, (uintptr_t)a7);
   return 0;
 }
 
@@ -636,7 +638,7 @@ int lw_00bc2820(lua_State *L) {
   int a4 = (int)::LuaWrap::Num(L, 4);
   int a5 = (int)::LuaWrap::Num(L, 5);
   int a6 = (int)::LuaWrap::Num(L, 6);
-  self->requestConnectWorld(a2, a3, a4, a5, a6);
+  self->requestConnectWorld(a2, (uintptr_t)a3, a4, a5, a6);
   return 0;
 }
 
@@ -656,7 +658,7 @@ int lw_00bc2a10(lua_State *L) {
   ClientAccountMgr *self = (ClientAccountMgr *)::LuaWrap::Self(L, 1, "ClientAccountMgr");
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
-  self->getModDescByUUID(a2);
+  self->getModDescByUUID((uintptr_t)a2);
   return 0;
 }
 
@@ -708,7 +710,7 @@ int lw_00bc2d88(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   long long a2 = (long long)::LuaWrap::Num(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
-  undefined4 r = self->createWorldTools(a2, a3);
+  undefined4 r = self->createWorldTools(a2, (uintptr_t)a3);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -729,7 +731,7 @@ int lw_00bc2ef8(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   long long a2 = (long long)::LuaWrap::Num(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
-  self->setMultiLangDesc(a2, a3);
+  self->setMultiLangDesc(a2, (uintptr_t)a3);
   return 0;
 }
 
@@ -740,7 +742,7 @@ int lw_00bc2fb8(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   long long a2 = (long long)::LuaWrap::Num(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
-  self->setMultiLangName(a2, a3);
+  self->setMultiLangName(a2, (uintptr_t)a3);
   return 0;
 }
 
@@ -815,7 +817,7 @@ int lw_00bc34f0(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   long long a2 = (long long)::LuaWrap::Num(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
-  self->requestCreateWorldByTempAsync(a2, a3);
+  self->requestCreateWorldByTempAsync(a2, (uintptr_t)a3);
   return 0;
 }
 
@@ -829,7 +831,7 @@ int lw_00bc35b0(lua_State *L) {
   char *a4 = ::LuaWrap::Str(L, 4);
   int a5 = (int)::LuaWrap::Num(L, 5);
   char *a6 = ::LuaWrap::Str(L, 6);
-  self->requestCreateWorldByTemp(a2, a3, a4, a5, a6);
+  self->requestCreateWorldByTemp(a2, a3, (uintptr_t)a4, a5, (uintptr_t)a6);
   return 0;
 }
 
@@ -859,7 +861,7 @@ int lw_00bc37a8(lua_State *L) {
   unsigned int a10 = (unsigned int)::LuaWrap::Num(L, 10);
   bool a11 = (bool)::LuaWrap::Num(L, 11);
   int a12 = (int)::LuaWrap::Num(L, 12);
-  self->requestCreateWorld(a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
+  self->requestCreateWorld(a2, (uintptr_t)a3, a4, (uintptr_t)a5, a6, a7, a8, a9, a10, a11, a12);
   return 0;
 }
 
@@ -879,7 +881,7 @@ int lw_00bc39c8(lua_State *L) {
   unsigned int a10 = (unsigned int)::LuaWrap::Num(L, 10);
   char *a11 = ::LuaWrap::Str(L, 11);
   int a12 = (int)::LuaWrap::Num(L, 12);
-  self->requestCreateWorld(a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
+  self->requestCreateWorld(a2, (uintptr_t)a3, a4, (uintptr_t)a5, a6, a7, a8, a9, a10, (uintptr_t)a11, a12);
   return 0;
 }
 
@@ -897,7 +899,7 @@ int lw_00bc3be0(lua_State *L) {
   int a8 = (int)::LuaWrap::Num(L, 8);
   unsigned int a9 = (unsigned int)::LuaWrap::Num(L, 9);
   int a10 = (int)::LuaWrap::Num(L, 10);
-  self->requestCreateWorldByEducation(a2, a3, a4, a5, a6, a7, a8, a9, a10);
+  self->requestCreateWorldByEducation(a2, a3, a4, (uintptr_t)a5, a6, a7, a8, a9, a10);
   return 0;
 }
 
@@ -910,7 +912,7 @@ int lw_00bc3dc0(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   long long a3 = (long long)::LuaWrap::Num(L, 3);
   char *a4 = ::LuaWrap::Str(L, 4);
-  self->doCreateWorldForEducation(a2, a3, a4);
+  self->doCreateWorldForEducation((uintptr_t)a2, a3, (uintptr_t)a4);
   return 0;
 }
 
@@ -926,7 +928,7 @@ int lw_00bc3eb8(lua_State *L) {
   int a6 = (int)::LuaWrap::Num(L, 6);
   int a7 = (int)::LuaWrap::Num(L, 7);
   unsigned long long a8 = (unsigned long long)::LuaWrap::Num(L, 8);
-  self->requestCreateWorldMap(a2, a3, a4, a5, a6, a7, a8);
+  self->requestCreateWorldMap(a2, (uintptr_t)a3, a4, a5, a6, a7, a8);
   return 0;
 }
 
@@ -970,7 +972,7 @@ int lw_00bc4288(lua_State *L) {
   RoomDesc *a2 = (RoomDesc *)::LuaWrap::Self(L, 2, "RoomDesc");
   if (!a2) return ::LuaWrap::MissArg();
   bool a3 = (bool)::LuaWrap::Num(L, 3);
-  self->InsertRoomDescToRoomList(a2, a3);
+  self->InsertRoomDescToRoomList((uintptr_t)a2, a3);
   return 0;
 }
 

@@ -7,6 +7,7 @@
 #include "gen/prelude.h"
 #include "gen/types.h"
 
+// 0x00 / 0x04 / 0x08 / 0x10 是四个 libstdc++ COW std::string, 0x0c 是一个整数.
 class ScriptLoadInfo
 {
 public:
@@ -14,24 +15,21 @@ public:
   ScriptLoadInfo(ScriptLoadInfo const&);
   ~ScriptLoadInfo();
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
-  unsigned int f0004_u32;  // certain
-  unsigned int f0008_u32;  // certain
-  unsigned int f000c_u32;  // certain
-  unsigned int f0010_u32;  // certain
+  unsigned int f0000_str;  // certain
+  unsigned int f0004_str;  // certain
+  unsigned int f0008_str;  // certain
+  unsigned int f000c_i32;  // certain
+  unsigned int f0010_str;  // certain
 };
 
-// 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
-// pack(1) so that the compiler does not insert padding of its own: the
-// recovered offsets are the ground truth, not the host ABI.
 #pragma pack(push, 1)
 struct ScriptLoadInfo_layout32
 {
-  unsigned char _pad_0000[4];
-  unsigned int f0004_u32;
-  unsigned int f0008_u32;
-  unsigned int f000c_u32;
-  unsigned int f0010_u32;
+  unsigned int f0000_str;
+  unsigned int f0004_str;
+  unsigned int f0008_str;
+  unsigned int f000c_i32;
+  unsigned int f0010_str;
 };
 #pragma pack(pop)
 #endif

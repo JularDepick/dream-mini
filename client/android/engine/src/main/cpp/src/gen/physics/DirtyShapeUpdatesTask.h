@@ -6,6 +6,7 @@
 #define CODEGEN_DIRTYSHAPEUPDATESTASK_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include "gen/physics/physx_Sc_ShapeSim.h"
 
 class DirtyShapeUpdatesTask
 {
@@ -13,14 +14,14 @@ public:
   DirtyShapeUpdatesTask();
   // ---- virtual functions, in vtable slot order ----
   virtual ~DirtyShapeUpdatesTask();  // vt[0..1]
-  virtual int getName();  // vt[3]
+  virtual const char* getName() const;  // vt[3]
   virtual void runInternal();  // vt[8]
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[24];
-  unsigned int f001c_u32;  // guess
-  unsigned int f0020_u32;  // high
-  unsigned char _pad_0024[1024];
-  unsigned int f0424_u32;  // high
+  physx::PxsTransformCache* mTransformCache;  // 0x1c, guess
+  physx::Bp::BoundsArray* mBoundsArray;       // 0x20, high
+  physx::Sc::ShapeSim* mShapes[256];          // 0x24..0x424
+  unsigned int mNbShapes;                     // 0x424, high
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -31,10 +32,10 @@ struct DirtyShapeUpdatesTask_layout32
 {
   unsigned int f0000_vfptr;
   unsigned char _pad_0004[24];
-  unsigned int f001c_u32;
-  unsigned int f0020_u32;
-  unsigned char _pad_0024[1024];
-  unsigned int f0424_u32;
+  unsigned int mTransformCache;
+  unsigned int mBoundsArray;
+  unsigned int mShapes[256];
+  unsigned int mNbShapes;
 };
 #pragma pack(pop)
 #endif

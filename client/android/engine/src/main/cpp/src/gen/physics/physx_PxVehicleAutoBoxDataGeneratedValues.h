@@ -14,8 +14,10 @@ class PxVehicleAutoBoxDataGeneratedValues
 public:
   PxVehicleAutoBoxDataGeneratedValues();
   PxVehicleAutoBoxDataGeneratedValues(physx::PxVehicleAutoBoxData const*);
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x30];
+  // ---- 4 字节值槽: 原库按 dword 索引读写; 用 u32 数组保持 32 位步长, arm64 上不因指针放大改变布局 ----
+  undefined4 mValues[65];
+  static_assert(sizeof(mValues) >= 260, "GeneratedValues storage too small");
+  unsigned char _opaque[272 - 260];
 };
 }
 

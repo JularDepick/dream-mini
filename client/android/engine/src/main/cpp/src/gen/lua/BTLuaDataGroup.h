@@ -6,7 +6,13 @@
 #define CODEGEN_BTLUADATAGROUP_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include "gen/lua/BTLuaData.h"
+#include <map>
+#include <string>
 
+// 原库成员是一棵 std::map<std::string, BTLuaData> 的 rb_tree:
+// +0x04 树头 (color/parent/left/right/count 从 +0x04 起), 键 0x10, 值 0x18.
+// 这是容器内部结构, 外部不依赖其偏移, 这里直接用标准容器表达同一语义.
 class BTLuaDataGroup
 {
 public:
@@ -21,27 +27,11 @@ public:
   bool IsExist(char const*);  // 0x00fba6ec
   undefined4 SetData(char const*, BTLuaData const*);  // 0x00fba7bc
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
-  // f0004_unknown: width unknown (guess)
-  unsigned char _pad_0004[4];
-  unsigned int f0008_u32;  // high
-  unsigned int f000c_u32;  // high
-  unsigned int f0010_u32;  // guess
-  unsigned int f0014_u32;  // high
+  unsigned char _pad_0000[4];  // 0x00 空基类占位
+  std::map<std::string, BTLuaData> f0004_map;  // 0x04 键值表
 };
 
-// 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
-// pack(1) so that the compiler does not insert padding of its own: the
-// recovered offsets are the ground truth, not the host ABI.
-#pragma pack(push, 1)
-struct BTLuaDataGroup_layout32
-{
-  unsigned char _pad_0000[4];
-  unsigned char _pad_0004[4];
-  unsigned int f0008_u32;
-  unsigned int f000c_u32;
-  unsigned int f0010_u32;
-  unsigned int f0014_u32;
-};
-#pragma pack(pop)
+// 原库实例 0x18 字节 (rb_tree 头部); 用标准容器后尺寸由实现决定, 外部不依赖,
+// 这里只断言容器确实占位, 不再对齐 0x18.
+static_assert(sizeof(BTLuaDataGroup) >= 0x10, "BTLuaDataGroup 至少容纳一个容器");
 #endif

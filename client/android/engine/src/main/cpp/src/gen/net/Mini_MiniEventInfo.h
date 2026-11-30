@@ -14,15 +14,10 @@ class MiniEventInfo
 public:
   MiniEventInfo();
   MiniEventInfo(Mini::MiniEventInfo const&);
+  MiniEventInfo& operator=(Mini::MiniEventInfo const&);
   ~MiniEventInfo();
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[1];
-  // f0001_unknown: width unknown (guess)
-  unsigned char _pad_0001[1];
-  // f0002_unknown: width unknown (guess)
-  unsigned char _pad_0002[1];
-  // f0003_unknown: width unknown (guess)
-  unsigned char _pad_0003[1];
+  unsigned int f0000_u32;  // 4 字节整数字段 (copy ctor ldm/stm 直拷, 不回收)
   unsigned int f0004_u32;  // certain
   unsigned int f0008_u32;  // certain
   unsigned int f000c_u32;  // certain
@@ -47,10 +42,7 @@ public:
 #pragma pack(push, 1)
 struct Mini_MiniEventInfo_layout32
 {
-  unsigned char _pad_0000[1];
-  unsigned char _pad_0001[1];
-  unsigned char _pad_0002[1];
-  unsigned char _pad_0003[1];
+  unsigned int f0000_u32;
   unsigned int f0004_u32;
   unsigned int f0008_u32;
   unsigned int f000c_u32;

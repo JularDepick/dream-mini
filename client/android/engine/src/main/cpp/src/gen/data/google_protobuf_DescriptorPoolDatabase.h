@@ -23,7 +23,9 @@ public:
   virtual void FindFileContainingExtension(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, google::protobuf::FileDescriptorProto*);  // vt[4]
   virtual undefined4 FindAllExtensionNumbers(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_int_std_allocator_int);  // vt[5] aligned-to-base:google::protobuf::DescriptorDatabase
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
+  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
+
   unsigned int f0004_u32;  // certain
 };
 

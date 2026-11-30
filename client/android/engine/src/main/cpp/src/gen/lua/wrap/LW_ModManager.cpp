@@ -13,7 +13,7 @@ int lw_00b9fec4(lua_State *L) {
   ModManager *self = (ModManager *)::LuaWrap::Self(L, 1, "ModManager");
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
-  undefined4 r = self->getModNumByUUID(a2);
+  undefined4 r = self->getModNumByUUID((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -25,7 +25,7 @@ int lw_00b9ff60(lua_State *L) {
   char *a2 = ::LuaWrap::Str(L, 2);
   long long a3 = (long long)::LuaWrap::Num(L, 3);
   bool a4 = (bool)::LuaWrap::Num(L, 4);
-  self->addMapModByUUID(a2, a3, a4);
+  self->addMapModByUUID((uintptr_t)a2, a3, a4);
   return 0;
 }
 
@@ -36,7 +36,7 @@ int lw_00ba0058(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
   int a3 = (int)::LuaWrap::Num(L, 3);
-  int r = self->createGameModByUUID(a2, a3);
+  int r = self->createGameModByUUID((uintptr_t)a2, a3);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -50,7 +50,7 @@ int lw_00ba0120(lua_State *L) {
   if (!p3) return ::LuaWrap::MissArg();
   bool a4 = (bool)::LuaWrap::Num(L, 4);
   long long a5 = (long long)::LuaWrap::Num(L, 5);
-  self->loadWorldModsFromPkg(a2, *p3, a4, a5);
+  self->loadWorldModsFromPkg((uintptr_t)a2, *p3, a4, a5);
   return 0;
 }
 
@@ -60,7 +60,7 @@ int lw_00ba0240(lua_State *L) {
   ModManager *self = (ModManager *)::LuaWrap::Self(L, 1, "ModManager");
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
-  self->reloadCustomMods(a2);
+  self->reloadCustomMods((uintptr_t)a2);
   return 0;
 }
 
@@ -73,7 +73,7 @@ int lw_00ba02c8(lua_State *L) {
   int a3 = (int)::LuaWrap::Num(L, 3);
   BiomeDef *a4 = (BiomeDef *)::LuaWrap::Self(L, 4, "BiomeDef");
   if (!a4) return ::LuaWrap::MissArg();
-  self->SetBiomeMonsterValByID(a2, a3, a4);
+  self->SetBiomeMonsterValByID(a2, a3, (uintptr_t)a4);
   return 0;
 }
 
@@ -87,7 +87,7 @@ int lw_00ba04b0(lua_State *L) {
   GameMod *a4 = (GameMod *)::LuaWrap::Self(L, 4, "GameMod");
   if (!a4) return ::LuaWrap::MissArg();
   int a5 = (int)::LuaWrap::Num(L, 5);
-  self->idValidate(a2, a3, a4, a5);
+  self->idValidate(a2, a3, (uintptr_t)a4, a5);
   return 0;
 }
 
@@ -102,7 +102,7 @@ int lw_00ba05d8(lua_State *L) {
   int a4 = (int)::LuaWrap::Num(L, 4);
   GameMod *a5 = (GameMod *)::LuaWrap::Self(L, 5, "GameMod");
   if (!a5) return ::LuaWrap::MissArg();
-  self->foreignStatusId2InnerId(a2, a3, a4, a5);
+  self->foreignStatusId2InnerId((uintptr_t)a2, a3, a4, (uintptr_t)a5);
   return 0;
 }
 
@@ -118,7 +118,7 @@ int lw_00ba0708(lua_State *L) {
   GameMod *a5 = (GameMod *)::LuaWrap::Self(L, 5, "GameMod");
   if (!a5) return ::LuaWrap::MissArg();
   int a6 = (int)::LuaWrap::Num(L, 6);
-  self->foreignNpcTaskId2InnerId(a2, a3, a4, a5, a6);
+  self->foreignNpcTaskId2InnerId((uintptr_t)a2, a3, a4, (uintptr_t)a5, a6);
   return 0;
 }
 
@@ -134,7 +134,7 @@ int lw_00ba0860(lua_State *L) {
   GameMod *a5 = (GameMod *)::LuaWrap::Self(L, 5, "GameMod");
   if (!a5) return ::LuaWrap::MissArg();
   int a6 = (int)::LuaWrap::Num(L, 6);
-  self->foreignNpcPlotId2InnerId(a2, a3, a4, a5, a6);
+  self->foreignNpcPlotId2InnerId((uintptr_t)a2, a3, a4, (uintptr_t)a5, a6);
   return 0;
 }
 
@@ -150,7 +150,7 @@ int lw_00ba09b8(lua_State *L) {
   GameMod *a5 = (GameMod *)::LuaWrap::Self(L, 5, "GameMod");
   if (!a5) return ::LuaWrap::MissArg();
   int a6 = (int)::LuaWrap::Num(L, 6);
-  self->foreignFurnaceId2InnerId(a2, a3, a4, a5, a6);
+  self->foreignFurnaceId2InnerId((uintptr_t)a2, a3, a4, (uintptr_t)a5, a6);
   return 0;
 }
 
@@ -166,7 +166,7 @@ int lw_00ba0b10(lua_State *L) {
   GameMod *a5 = (GameMod *)::LuaWrap::Self(L, 5, "GameMod");
   if (!a5) return ::LuaWrap::MissArg();
   int a6 = (int)::LuaWrap::Num(L, 6);
-  self->foreignCraftingId2InnerId(a2, a3, a4, a5, a6);
+  self->foreignCraftingId2InnerId((uintptr_t)a2, a3, a4, (uintptr_t)a5, a6);
   return 0;
 }
 
@@ -182,7 +182,7 @@ int lw_00ba0c68(lua_State *L) {
   GameMod *a5 = (GameMod *)::LuaWrap::Self(L, 5, "GameMod");
   if (!a5) return ::LuaWrap::MissArg();
   int a6 = (int)::LuaWrap::Num(L, 6);
-  self->foreignActorId2InnerId(a2, a3, a4, a5, a6);
+  self->foreignActorId2InnerId((uintptr_t)a2, a3, a4, (uintptr_t)a5, a6);
   return 0;
 }
 
@@ -198,7 +198,7 @@ int lw_00ba0dc0(lua_State *L) {
   GameMod *a5 = (GameMod *)::LuaWrap::Self(L, 5, "GameMod");
   if (!a5) return ::LuaWrap::MissArg();
   int a6 = (int)::LuaWrap::Num(L, 6);
-  self->foreignBlockId2InnerId(a2, a3, a4, a5, a6);
+  self->foreignBlockId2InnerId((uintptr_t)a2, a3, a4, (uintptr_t)a5, a6);
   return 0;
 }
 
@@ -214,7 +214,7 @@ int lw_00ba0f18(lua_State *L) {
   GameMod *a5 = (GameMod *)::LuaWrap::Self(L, 5, "GameMod");
   if (!a5) return ::LuaWrap::MissArg();
   int a6 = (int)::LuaWrap::Num(L, 6);
-  self->foreignItemId2InnerId(a2, a3, a4, a5, a6);
+  self->foreignItemId2InnerId((uintptr_t)a2, a3, a4, (uintptr_t)a5, a6);
   return 0;
 }
 
@@ -225,7 +225,7 @@ int lw_00ba1070(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   GameMod *a2 = (GameMod *)::LuaWrap::Self(L, 2, "GameMod");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getGameModStatusCount(a2);
+  undefined4 r = self->getGameModStatusCount((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -236,7 +236,7 @@ int lw_00ba1114(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   GameMod *a2 = (GameMod *)::LuaWrap::Self(L, 2, "GameMod");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getGameModNpcShopCount(a2);
+  undefined4 r = self->getGameModNpcShopCount((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -247,7 +247,7 @@ int lw_00ba11b8(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   GameMod *a2 = (GameMod *)::LuaWrap::Self(L, 2, "GameMod");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getGameModBiomeCount(a2);
+  undefined4 r = self->getGameModBiomeCount((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -258,7 +258,7 @@ int lw_00ba125c(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   GameMod *a2 = (GameMod *)::LuaWrap::Self(L, 2, "GameMod");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getGameModNpcTaskCount(a2);
+  undefined4 r = self->getGameModNpcTaskCount((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -269,7 +269,7 @@ int lw_00ba1300(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   GameMod *a2 = (GameMod *)::LuaWrap::Self(L, 2, "GameMod");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getGameModNpcPlotCount(a2);
+  undefined4 r = self->getGameModNpcPlotCount((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -280,7 +280,7 @@ int lw_00ba13a4(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   GameMod *a2 = (GameMod *)::LuaWrap::Self(L, 2, "GameMod");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getGameModFurnaceCount(a2);
+  undefined4 r = self->getGameModFurnaceCount((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -291,7 +291,7 @@ int lw_00ba1448(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   GameMod *a2 = (GameMod *)::LuaWrap::Self(L, 2, "GameMod");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getGameModCraftCount(a2);
+  undefined4 r = self->getGameModCraftCount((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -302,7 +302,7 @@ int lw_00ba14ec(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   GameMod *a2 = (GameMod *)::LuaWrap::Self(L, 2, "GameMod");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getGameModItemCount(a2);
+  undefined4 r = self->getGameModItemCount((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -313,7 +313,7 @@ int lw_00ba1590(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   GameMod *a2 = (GameMod *)::LuaWrap::Self(L, 2, "GameMod");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getGameModActorCount(a2);
+  undefined4 r = self->getGameModActorCount((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -324,7 +324,7 @@ int lw_00ba1634(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   GameMod *a2 = (GameMod *)::LuaWrap::Self(L, 2, "GameMod");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getGameModBlockCount(a2);
+  undefined4 r = self->getGameModBlockCount((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -334,7 +334,7 @@ int lw_00ba16d8(lua_State *L) {
   ModManager *self = (ModManager *)::LuaWrap::Self(L, 1, "ModManager");
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
-  undefined4 r = self->getMapModDescByUUID(a2);
+  undefined4 r = self->getMapModDescByUUID((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -344,7 +344,7 @@ int lw_00ba1774(lua_State *L) {
   ModManager *self = (ModManager *)::LuaWrap::Self(L, 1, "ModManager");
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
-  undefined4 r = self->getMapModByUUID(a2);
+  undefined4 r = self->getMapModByUUID((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -374,7 +374,7 @@ int lw_00ba1970(lua_State *L) {
   ModManager *self = (ModManager *)::LuaWrap::Self(L, 1, "ModManager");
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
-  self->requestDeleteModByPath(a2);
+  self->requestDeleteModByPath((uintptr_t)a2);
   return 0;
 }
 
@@ -384,7 +384,7 @@ int lw_00ba19f8(lua_State *L) {
   ModManager *self = (ModManager *)::LuaWrap::Self(L, 1, "ModManager");
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
-  self->deleteModByPath(a2);
+  self->deleteModByPath((uintptr_t)a2);
   return 0;
 }
 
@@ -394,7 +394,7 @@ int lw_00ba1a80(lua_State *L) {
   ModManager *self = (ModManager *)::LuaWrap::Self(L, 1, "ModManager");
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
-  void *r = (void *)self->getModDescByUUID(a2);
+  void *r = (void *)self->getModDescByUUID((uintptr_t)a2);
   return ::LuaWrap::PushLight(L, r);
 }
 
@@ -404,7 +404,7 @@ int lw_00ba1b1c(lua_State *L) {
   ModManager *self = (ModManager *)::LuaWrap::Self(L, 1, "ModManager");
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
-  int r = self->getModByUUID(a2);
+  int r = self->getModByUUID((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -564,7 +564,7 @@ int lw_00ba2698(lua_State *L) {
   ModManager *self = (ModManager *)::LuaWrap::Self(L, 1, "ModManager");
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
-  undefined4 r = self->getMonsterIdByName(a2);
+  undefined4 r = self->getMonsterIdByName((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -574,7 +574,7 @@ int lw_00ba2734(lua_State *L) {
   ModManager *self = (ModManager *)::LuaWrap::Self(L, 1, "ModManager");
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
-  int r = self->isLoadCompleted(a2);
+  int r = self->isLoadCompleted((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -584,7 +584,7 @@ int lw_00ba27d0(lua_State *L) {
   ModManager *self = (ModManager *)::LuaWrap::Self(L, 1, "ModManager");
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
-  self->downLoadModFile(a2);
+  self->downLoadModFile((uintptr_t)a2);
   return 0;
 }
 
@@ -594,7 +594,7 @@ int lw_00ba2858(lua_State *L) {
   ModManager *self = (ModManager *)::LuaWrap::Self(L, 1, "ModManager");
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
-  undefined4 r = self->isModExisted(a2);
+  undefined4 r = self->isModExisted((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -607,7 +607,7 @@ int lw_00ba28f8(lua_State *L) {
   char *a3 = ::LuaWrap::Str(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
   int a5 = (int)::LuaWrap::Num(L, 5);
-  undefined4 r = self->modIsImportInMap(a2, a3, a4, a5);
+  undefined4 r = self->modIsImportInMap(a2, (uintptr_t)a3, a4, a5);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -628,7 +628,7 @@ int lw_00ba2af0(lua_State *L) {
   ModManager *self = (ModManager *)::LuaWrap::Self(L, 1, "ModManager");
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
-  bool r = self->restoreOfficalMod(a2);
+  bool r = self->restoreOfficalMod((uintptr_t)a2);
   return ::LuaWrap::PushBool(L, r);
 }
 
@@ -639,7 +639,7 @@ int lw_00ba2b88(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
   int a3 = (int)::LuaWrap::Num(L, 3);
-  self->saveModPreview(a2, a3);
+  self->saveModPreview((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -654,7 +654,7 @@ int lw_00ba2c50(lua_State *L) {
   if (!p3) return ::LuaWrap::MissArg();
   LoadModFlags *p4 = (LoadModFlags *)::LuaWrap::Self(L, 4, "LoadModFlags");
   if (!p4) return ::LuaWrap::MissArg();
-  self->parseMod(a2, *p3, *p4);
+  self->parseMod((uintptr_t)a2, *p3, *p4);
   return 0;
 }
 
@@ -719,7 +719,7 @@ int lw_00ba30f0(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char_const *p2 = (_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char_const *)::LuaWrap::Self(L, 2, "_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char_const");
   if (!p2) return ::LuaWrap::MissArg();
-  undefined4 r = self->loadSelectModsFromLib(*p2);
+  undefined4 r = self->loadSelectModsFromLib((uintptr_t)p2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -732,7 +732,7 @@ int lw_00ba31a0(lua_State *L) {
   LoadModFlags *p3 = (LoadModFlags *)::LuaWrap::Self(L, 3, "LoadModFlags");
   if (!p3) return ::LuaWrap::MissArg();
   long long a4 = (long long)::LuaWrap::Num(L, 4);
-  self->loadWorldModsFromDir(a2, *p3, a4);
+  self->loadWorldModsFromDir((uintptr_t)a2, *p3, a4);
   return 0;
 }
 
@@ -755,7 +755,7 @@ int lw_00ba3370(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
   long long a3 = (long long)::LuaWrap::Num(L, 3);
-  self->copyModFromWroldToLibrary(a2, a3);
+  self->copyModFromWroldToLibrary((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -767,7 +767,7 @@ int lw_00ba3430(lua_State *L) {
   char *a2 = ::LuaWrap::Str(L, 2);
   long long a3 = (long long)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
-  self->copyModFromLibraryToWorld(a2, a3, a4);
+  self->copyModFromLibraryToWorld((uintptr_t)a2, a3, a4);
   return 0;
 }
 
@@ -777,7 +777,7 @@ int lw_00ba3528(lua_State *L) {
   ModManager *self = (ModManager *)::LuaWrap::Self(L, 1, "ModManager");
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
-  void *r = (void *)self->findModDescFromLibrary(a2);
+  void *r = (void *)self->findModDescFromLibrary((uintptr_t)a2);
   return ::LuaWrap::PushLight(L, r);
 }
 
@@ -787,7 +787,7 @@ int lw_00ba35c4(lua_State *L) {
   ModManager *self = (ModManager *)::LuaWrap::Self(L, 1, "ModManager");
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
-  int r = self->findModFromLibrary(a2);
+  int r = self->findModFromLibrary((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -799,7 +799,7 @@ int lw_00ba3660(lua_State *L) {
   char *a2 = ::LuaWrap::Str(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
   long a4 = (long)::LuaWrap::Num(L, 4);
-  self->modifyModTimeStamp(a2, a3, a4);
+  self->modifyModTimeStamp((uintptr_t)a2, (uintptr_t)a3, a4);
   return 0;
 }
 

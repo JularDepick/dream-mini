@@ -2,6 +2,7 @@
 // LW_AIFunctionMgr: 该类的 lua 包装函数(真身转发, 逐参转换后调用真实成员).
 #include "gen/lua/lua_wrap_rt.h"
 #include "gen/game/AIFunctionMgr.h"
+#include "gen/game/ClientActor.h"
 #include "gen/types.h"
 #include "gen/lua/lua_wrap_decl.h"
 
@@ -17,7 +18,7 @@ int lw_00b80c58(lua_State *L) {
   int a3 = (int)::LuaWrap::Num(L, 3);
   ClientActor *a4 = (ClientActor *)::LuaWrap::Self(L, 4, "ClientActor");
   if (!a4) return ::LuaWrap::MissArg();
-  self->discardEquipItem(a2, a3, a4);
+  self->discardEquipItem((uintptr_t)a2, a3, (uintptr_t)a4);
   return 0;
 }
 
@@ -30,7 +31,7 @@ int lw_00b80d38(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   ClientActor *a3 = (ClientActor *)::LuaWrap::Self(L, 3, "ClientActor");
   if (!a3) return ::LuaWrap::MissArg();
-  self->stealItem(a2, a3);
+  self->stealItem((uintptr_t)a2, (uintptr_t)a3);
   return 0;
 }
 
@@ -41,7 +42,7 @@ int lw_00b80dec(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->getHurtType(a2);
+  self->getHurtType((uintptr_t)a2);
   return 0;
 }
 
@@ -52,7 +53,7 @@ int lw_00b80e90(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->getTamedId(a2);
+  self->getTamedId((uintptr_t)a2);
   return 0;
 }
 
@@ -63,7 +64,7 @@ int lw_00b80f34(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->GetItemUseBuffer(a2);
+  undefined4 r = self->GetItemUseBuffer((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -74,7 +75,7 @@ int lw_00b80fd0(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->FindBlockUseBuffer(a2);
+  self->FindBlockUseBuffer((uintptr_t)a2);
   return 0;
 }
 
@@ -85,7 +86,7 @@ int lw_00b8106c(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->FindItemsFromBoxUseBuffer(a2);
+  self->FindItemsFromBoxUseBuffer((uintptr_t)a2);
   return 0;
 }
 
@@ -96,7 +97,7 @@ int lw_00b81108(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  bool r = self->isCarried(a2);
+  bool r = self->isCarried((uintptr_t)a2);
   return ::LuaWrap::PushBool(L, r);
 }
 
@@ -115,7 +116,7 @@ int lw_00b811a8(lua_State *L) {
   int a8 = (int)::LuaWrap::Num(L, 8);
   int a9 = (int)::LuaWrap::Num(L, 9);
   int a10 = (int)::LuaWrap::Num(L, 10);
-  uint r = self->GetSurvivableStorePosInRange(a2, a3, a4, a5, a6, a7, a8, a9, a10);
+  uint r = self->GetSurvivableStorePosInRange((uintptr_t)a2, a3, a4, a5, a6, a7, a8, a9, a10);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -146,7 +147,7 @@ int lw_00b81470(lua_State *L) {
   int a10 = (int)::LuaWrap::Num(L, 10);
   int a11 = (int)::LuaWrap::Num(L, 11);
   int a12 = (int)::LuaWrap::Num(L, 12);
-  self->GetOneOfBlockPosInRange(a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
+  self->GetOneOfBlockPosInRange((uintptr_t)a2, a3, a4, a5, a6, a7, a8, (uintptr_t)a9, a10, a11, a12);
   return 0;
 }
 
@@ -157,7 +158,7 @@ int lw_00b816d0(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->GetMobAttackedType(a2);
+  self->GetMobAttackedType((uintptr_t)a2);
   return 0;
 }
 
@@ -214,7 +215,7 @@ int lw_00b81ab8(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientPlayer *a2 = (ClientPlayer *)::LuaWrap::Self(L, 2, "ClientPlayer");
   if (!a2) return ::LuaWrap::MissArg();
-  bool r = self->IsPlayerHaveBindPoint(a2);
+  bool r = self->IsPlayerHaveBindPoint((uintptr_t)a2);
   return ::LuaWrap::PushBool(L, r);
 }
 
@@ -226,7 +227,7 @@ int lw_00b81b58(lua_State *L) {
   ClientPlayer *a2 = (ClientPlayer *)::LuaWrap::Self(L, 2, "ClientPlayer");
   if (!a2) return ::LuaWrap::MissArg();
   int a3 = (int)::LuaWrap::Num(L, 3);
-  int r = self->GetPlayerSavageCount(a2, a3);
+  int r = self->GetPlayerSavageCount((uintptr_t)a2, a3);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -240,7 +241,7 @@ int lw_00b81c28(lua_State *L) {
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
   int a5 = (int)::LuaWrap::Num(L, 5);
-  self->GetPlayerPos(a2, a3, a4, a5);
+  self->GetPlayerPos((uintptr_t)a2, a3, a4, a5);
   return 0;
 }
 
@@ -251,7 +252,7 @@ int lw_00b81d68(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->GetIsInWater(a2);
+  self->GetIsInWater((uintptr_t)a2);
   return 0;
 }
 
@@ -262,7 +263,7 @@ int lw_00b81e04(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->GetViewDis(a2);
+  self->GetViewDis((uintptr_t)a2);
   return 0;
 }
 
@@ -273,7 +274,7 @@ int lw_00b81ea8(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->CancelVillageHelperTask(a2);
+  self->CancelVillageHelperTask((uintptr_t)a2);
   return 0;
 }
 
@@ -286,7 +287,7 @@ int lw_00b81f38(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
-  self->AskForVillageHelper(a2, a3, a4);
+  self->AskForVillageHelper((uintptr_t)a2, a3, a4);
   return 0;
 }
 
@@ -297,7 +298,7 @@ int lw_00b82030(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->IsVillagerHasHelper(a2);
+  undefined4 r = self->IsVillagerHasHelper((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -308,7 +309,7 @@ int lw_00b820cc(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->RemoveHelperRelationship(a2);
+  self->RemoveHelperRelationship((uintptr_t)a2);
   return 0;
 }
 
@@ -322,7 +323,7 @@ int lw_00b82160(lua_State *L) {
   long long a3 = (long long)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
   int a5 = (int)::LuaWrap::Num(L, 5);
-  self->IsHelperHasWorkTarget(a2, a3, a4, a5);
+  self->IsHelperHasWorkTarget((uintptr_t)a2, a3, a4, a5);
   return 0;
 }
 
@@ -336,7 +337,7 @@ int lw_00b822a8(lua_State *L) {
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
   int a5 = (int)::LuaWrap::Num(L, 5);
-  self->setWorkBindPos(a2, a3, a4, a5);
+  self->setWorkBindPos((uintptr_t)a2, a3, a4, a5);
   return 0;
 }
 
@@ -347,7 +348,7 @@ int lw_00b823b8(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->getScale(a2);
+  self->getScale((uintptr_t)a2);
   return 0;
 }
 
@@ -359,7 +360,7 @@ int lw_00b82460(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   float a3 = (float)::LuaWrap::Num(L, 3);
-  self->setScale(a2, a3);
+  self->setScale((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -371,7 +372,7 @@ int lw_00b82520(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   int a3 = (int)::LuaWrap::Num(L, 3);
-  undefined4 r = self->GetDefenseBase(a2, a3);
+  undefined4 r = self->GetDefenseBase((uintptr_t)a2, a3);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -384,7 +385,7 @@ int lw_00b825f0(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   float a3 = (float)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
-  self->SetDefenseBase(a2, a3, a4);
+  self->SetDefenseBase((uintptr_t)a2, a3, a4);
   return 0;
 }
 
@@ -395,7 +396,7 @@ int lw_00b826d0(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->getHp(a2);
+  self->getHp((uintptr_t)a2);
   return 0;
 }
 
@@ -407,7 +408,7 @@ int lw_00b82778(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   float a3 = (float)::LuaWrap::Num(L, 3);
-  self->setHp(a2, a3);
+  self->setHp((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -418,7 +419,7 @@ int lw_00b82838(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->getMaxHp(a2);
+  self->getMaxHp((uintptr_t)a2);
   return 0;
 }
 
@@ -430,7 +431,7 @@ int lw_00b828e0(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   float a3 = (float)::LuaWrap::Num(L, 3);
-  self->setMaxHp(a2, a3);
+  self->setMaxHp((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -441,7 +442,7 @@ int lw_00b829a0(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->getSpeedOfBreakingBlock(a2);
+  self->getSpeedOfBreakingBlock((uintptr_t)a2);
   return 0;
 }
 
@@ -453,7 +454,7 @@ int lw_00b82a48(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   float a3 = (float)::LuaWrap::Num(L, 3);
-  self->setSpeedOfBreakingBlock(a2, a3);
+  self->setSpeedOfBreakingBlock((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -464,7 +465,7 @@ int lw_00b82b08(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  int r = self->getFoodByTamed(a2);
+  int r = self->getFoodByTamed((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -477,7 +478,7 @@ int lw_00b82c80(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
-  self->setCoolingTime(a2, a3, a4);
+  self->setCoolingTime((uintptr_t)a2, a3, a4);
   return 0;
 }
 
@@ -489,7 +490,7 @@ int lw_00b82d60(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   int a3 = (int)::LuaWrap::Num(L, 3);
-  undefined4 r = self->eatHandFood(a2, a3);
+  undefined4 r = self->eatHandFood((uintptr_t)a2, a3);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -502,7 +503,7 @@ int lw_00b82e40(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
-  self->CraftingItemMaterials(a2, a3, a4);
+  self->CraftingItemMaterials((uintptr_t)a2, a3, a4);
   return 0;
 }
 
@@ -516,7 +517,7 @@ int lw_00b82f38(lua_State *L) {
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
   int a5 = (int)::LuaWrap::Num(L, 5);
-  self->CraftingItemRecursion(a2, a3, a4, a5);
+  self->CraftingItemRecursion((uintptr_t)a2, a3, a4, a5);
   return 0;
 }
 
@@ -529,7 +530,7 @@ int lw_00b83068(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   long long a3 = (long long)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
-  int r = self->CraftingCondation(a2, a3, a4);
+  int r = self->CraftingCondation((uintptr_t)a2, a3, a4);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -544,7 +545,7 @@ int lw_00b83168(lua_State *L) {
   int a4 = (int)::LuaWrap::Num(L, 4);
   int a5 = (int)::LuaWrap::Num(L, 5);
   int a6 = (int)::LuaWrap::Num(L, 6);
-  int r = self->NewCraftingItem(a2, a3, a4, a5, a6);
+  int r = self->NewCraftingItem((uintptr_t)a2, a3, a4, a5, a6);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -558,7 +559,7 @@ int lw_00b832d0(lua_State *L) {
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
   int a5 = (int)::LuaWrap::Num(L, 5);
-  int r = self->CraftingItem(a2, a3, a4, a5);
+  int r = self->CraftingItem((uintptr_t)a2, a3, a4, a5);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -569,7 +570,7 @@ int lw_00b83410(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->getActorDefId(a2);
+  undefined4 r = self->getActorDefId((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -580,7 +581,7 @@ int lw_00b834b4(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined8 r = self->getActorObjId(a2);
+  undefined8 r = self->getActorObjId((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -592,7 +593,7 @@ int lw_00b83558(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   long long a3 = (long long)::LuaWrap::Num(L, 3);
-  self->getActorByObjId(a2, a3);
+  self->getActorByObjId((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -603,7 +604,7 @@ int lw_00b83628(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->stopLookAt(a2);
+  self->stopLookAt((uintptr_t)a2);
   return 0;
 }
 
@@ -616,7 +617,7 @@ int lw_00b836b8(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   float a3 = (float)::LuaWrap::Num(L, 3);
   float a4 = (float)::LuaWrap::Num(L, 4);
-  self->keepLookAt(a2, a3, a4);
+  self->keepLookAt((uintptr_t)a2, a3, a4);
   return 0;
 }
 
@@ -628,7 +629,7 @@ int lw_00b83778(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   long long a3 = (long long)::LuaWrap::Num(L, 3);
-  self->keepLookAt(a2, a3);
+  self->keepLookAt((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -640,7 +641,7 @@ int lw_00b83858(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   bool a3 = (bool)::LuaWrap::Num(L, 3);
-  self->setStayingUp(a2, a3);
+  self->setStayingUp((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -651,7 +652,7 @@ int lw_00b8390c(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->isStayingUp(a2);
+  self->isStayingUp((uintptr_t)a2);
   return 0;
 }
 
@@ -662,7 +663,7 @@ int lw_00b839a8(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->getFaceId(a2);
+  self->getFaceId((uintptr_t)a2);
   return 0;
 }
 
@@ -674,7 +675,7 @@ int lw_00b83a50(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   int a3 = (int)::LuaWrap::Num(L, 3);
-  self->setFaceId(a2, a3);
+  self->setFaceId((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -685,7 +686,7 @@ int lw_00b83b10(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->getHairId(a2);
+  self->getHairId((uintptr_t)a2);
   return 0;
 }
 
@@ -697,7 +698,7 @@ int lw_00b83bb8(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   int a3 = (int)::LuaWrap::Num(L, 3);
-  self->setHairId(a2, a3);
+  self->setHairId((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -709,7 +710,7 @@ int lw_00b83c78(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   int a3 = (int)::LuaWrap::Num(L, 3);
-  self->setRandHair(a2, a3);
+  self->setRandHair((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -720,7 +721,7 @@ int lw_00b83d38(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->getHairColor(a2);
+  self->getHairColor((uintptr_t)a2);
   return 0;
 }
 
@@ -733,7 +734,7 @@ int lw_00b83de0(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   unsigned int a3 = (unsigned int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
-  self->setHairColor(a2, a3, a4);
+  self->setHairColor((uintptr_t)a2, a3, a4);
   return 0;
 }
 
@@ -744,7 +745,7 @@ int lw_00b83ec0(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  uint r = self->isSleeping(a2);
+  uint r = self->isSleeping((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -756,7 +757,7 @@ int lw_00b83f60(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   float a3 = (float)::LuaWrap::Num(L, 3);
-  self->setStayupTime(a2, a3);
+  self->setStayupTime((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -767,7 +768,7 @@ int lw_00b84020(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->getStayupTime(a2);
+  self->getStayupTime((uintptr_t)a2);
   return 0;
 }
 
@@ -779,7 +780,7 @@ int lw_00b840c8(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   float a3 = (float)::LuaWrap::Num(L, 3);
-  self->setSleepTime(a2, a3);
+  self->setSleepTime((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -790,7 +791,7 @@ int lw_00b84188(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->getSleepTime(a2);
+  self->getSleepTime((uintptr_t)a2);
   return 0;
 }
 
@@ -802,7 +803,7 @@ int lw_00b84230(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   float a3 = (float)::LuaWrap::Num(L, 3);
-  self->setWakeupTime(a2, a3);
+  self->setWakeupTime((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -813,7 +814,7 @@ int lw_00b842f0(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->getWakeupTime(a2);
+  self->getWakeupTime((uintptr_t)a2);
   return 0;
 }
 
@@ -826,7 +827,7 @@ int lw_00b84398(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
-  self->SetHeadDisplayIcon(a2, a3, a4);
+  self->SetHeadDisplayIcon((uintptr_t)a2, a3, a4);
   return 0;
 }
 
@@ -842,7 +843,7 @@ int lw_00b84480(lua_State *L) {
   int a5 = (int)::LuaWrap::Num(L, 5);
   int a6 = (int)::LuaWrap::Num(L, 6);
   int a7 = (int)::LuaWrap::Num(L, 7);
-  self->placeBlock(a2, a3, a4, a5, a6, a7);
+  self->placeBlock((uintptr_t)a2, a3, a4, a5, a6, a7);
   return 0;
 }
 
@@ -855,7 +856,7 @@ int lw_00b845e0(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   float a3 = (float)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
-  self->SetAttackBase(a2, a3, a4);
+  self->SetAttackBase((uintptr_t)a2, a3, a4);
   return 0;
 }
 
@@ -868,7 +869,7 @@ int lw_00b846c0(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   float a3 = (float)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
-  self->SetMoveBaseSpeed(a2, a3, a4);
+  self->SetMoveBaseSpeed((uintptr_t)a2, a3, a4);
   return 0;
 }
 
@@ -883,7 +884,7 @@ int lw_00b847a0(lua_State *L) {
   int a4 = (int)::LuaWrap::Num(L, 4);
   int a5 = (int)::LuaWrap::Num(L, 5);
   float a6 = (float)::LuaWrap::Num(L, 6);
-  self->TryMoveToPos(a2, a3, a4, a5, a6);
+  self->TryMoveToPos((uintptr_t)a2, a3, a4, a5, a6);
   return 0;
 }
 
@@ -896,7 +897,7 @@ int lw_00b848d8(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
-  self->addItemToBags(a2, a3, a4);
+  self->addItemToBags((uintptr_t)a2, a3, a4);
   return 0;
 }
 
@@ -913,7 +914,7 @@ int lw_00b849b8(lua_State *L) {
   int a5 = (int)::LuaWrap::Num(L, 5);
   int a6 = (int)::LuaWrap::Num(L, 6);
   int a7 = (int)::LuaWrap::Num(L, 7);
-  self->AttackWithProjectile(a2, a3, a4, a5, a6, a7);
+  self->AttackWithProjectile((uintptr_t)a2, (uintptr_t)a3, a4, a5, a6, a7);
   return 0;
 }
 
@@ -925,7 +926,7 @@ int lw_00b84b20(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   short a3 = (short)::LuaWrap::Num(L, 3);
-  self->setDisposition(a2, a3);
+  self->setDisposition((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -937,7 +938,7 @@ int lw_00b84be8(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   short a3 = (short)::LuaWrap::Num(L, 3);
-  self->setProfession(a2, a3);
+  self->setProfession((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -949,7 +950,7 @@ int lw_00b84cb0(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   short a3 = (short)::LuaWrap::Num(L, 3);
-  self->setFoodByTamed(a2, a3);
+  self->setFoodByTamed((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -961,7 +962,7 @@ int lw_00b84d78(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   short a3 = (short)::LuaWrap::Num(L, 3);
-  self->setDemand(a2, a3);
+  self->setDemand((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -973,7 +974,7 @@ int lw_00b84e40(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   short a3 = (short)::LuaWrap::Num(L, 3);
-  self->setFavor(a2, a3);
+  self->setFavor((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -985,7 +986,7 @@ int lw_00b84f08(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   short a3 = (short)::LuaWrap::Num(L, 3);
-  self->setHuggerStatus(a2, a3);
+  self->setHuggerStatus((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -997,7 +998,7 @@ int lw_00b84fd0(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   short a3 = (short)::LuaWrap::Num(L, 3);
-  self->setHugger(a2, a3);
+  self->setHugger((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -1009,7 +1010,7 @@ int lw_00b85098(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   short a3 = (short)::LuaWrap::Num(L, 3);
-  self->setExtremisVal(a2, a3);
+  self->setExtremisVal((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -1021,7 +1022,7 @@ int lw_00b85160(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   short a3 = (short)::LuaWrap::Num(L, 3);
-  self->setFatigue(a2, a3);
+  self->setFatigue((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -1033,7 +1034,7 @@ int lw_00b85228(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   float a3 = (float)::LuaWrap::Num(L, 3);
-  self->setFullUp(a2, a3);
+  self->setFullUp((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -1045,7 +1046,7 @@ int lw_00b852e8(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   short a3 = (short)::LuaWrap::Num(L, 3);
-  self->addHP(a2, a3);
+  self->addHP((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -1057,7 +1058,7 @@ int lw_00b853b0(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   short a3 = (short)::LuaWrap::Num(L, 3);
-  self->addFavor(a2, a3);
+  self->addFavor((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -1069,7 +1070,7 @@ int lw_00b85478(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   short a3 = (short)::LuaWrap::Num(L, 3);
-  self->addHuggerStatus(a2, a3);
+  self->addHuggerStatus((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -1081,7 +1082,7 @@ int lw_00b85540(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   short a3 = (short)::LuaWrap::Num(L, 3);
-  self->addHugger(a2, a3);
+  self->addHugger((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -1093,7 +1094,7 @@ int lw_00b85608(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   short a3 = (short)::LuaWrap::Num(L, 3);
-  self->addExtremisVal(a2, a3);
+  self->addExtremisVal((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -1105,7 +1106,7 @@ int lw_00b856d0(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   short a3 = (short)::LuaWrap::Num(L, 3);
-  self->addFatigue(a2, a3);
+  self->addFatigue((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -1117,7 +1118,7 @@ int lw_00b85798(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   float a3 = (float)::LuaWrap::Num(L, 3);
-  self->addFullUp(a2, a3);
+  self->addFullUp((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -1131,7 +1132,7 @@ int lw_00b85858(lua_State *L) {
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
   int a5 = (int)::LuaWrap::Num(L, 5);
-  self->setBedBindPos(a2, a3, a4, a5);
+  self->setBedBindPos((uintptr_t)a2, a3, a4, a5);
   return 0;
 }
 
@@ -1145,7 +1146,7 @@ int lw_00b85968(lua_State *L) {
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
   float a5 = (float)::LuaWrap::Num(L, 5);
-  self->addBufferByType(a2, a3, a4, a5);
+  self->addBufferByType((uintptr_t)a2, a3, a4, a5);
   return 0;
 }
 
@@ -1161,7 +1162,7 @@ int lw_00b85bc8(lua_State *L) {
   int a5 = (int)::LuaWrap::Num(L, 5);
   int a6 = (int)::LuaWrap::Num(L, 6);
   int a7 = (int)::LuaWrap::Num(L, 7);
-  uint r = self->PutCrops(a2, a3, a4, a5, a6, a7);
+  uint r = self->PutCrops((uintptr_t)a2, a3, a4, a5, a6, a7);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1185,7 +1186,7 @@ int lw_00b85e48(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->findFoodByBags(a2);
+  self->findFoodByBags((uintptr_t)a2);
   return 0;
 }
 
@@ -1197,7 +1198,7 @@ int lw_00b85eec(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   bool a3 = (bool)::LuaWrap::Num(L, 3);
-  self->setSleeping(a2, a3);
+  self->setSleeping((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -1209,7 +1210,7 @@ int lw_00b85fa0(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   bool a3 = (bool)::LuaWrap::Num(L, 3);
-  self->setSitting(a2, a3);
+  self->setSitting((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -1220,7 +1221,7 @@ int lw_00b86054(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->standUp(a2);
+  undefined4 r = self->standUp((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1231,7 +1232,7 @@ int lw_00b860f8(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined4 r = self->sitDown(a2);
+  undefined4 r = self->sitDown((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1245,7 +1246,7 @@ int lw_00b86218(lua_State *L) {
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
   int a5 = (int)::LuaWrap::Num(L, 5);
-  self->sitDown(a2, a3, a4, a5);
+  self->sitDown((uintptr_t)a2, a3, a4, a5);
   return 0;
 }
 
@@ -1256,7 +1257,7 @@ int lw_00b862b0(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->wakeUp(a2);
+  self->wakeUp((uintptr_t)a2);
   return 0;
 }
 
@@ -1270,7 +1271,7 @@ int lw_00b86340(lua_State *L) {
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
   int a5 = (int)::LuaWrap::Num(L, 5);
-  self->sleepInBed(a2, a3, a4, a5);
+  self->sleepInBed((uintptr_t)a2, a3, a4, a5);
   return 0;
 }
 
@@ -1281,7 +1282,7 @@ int lw_00b86460(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->putHandItemInBags(a2);
+  self->putHandItemInBags((uintptr_t)a2);
   return 0;
 }
 
@@ -1294,7 +1295,7 @@ int lw_00b864f0(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
-  self->equipWeapon(a2, a3, a4);
+  self->equipWeapon((uintptr_t)a2, a3, a4);
   return 0;
 }
 
@@ -1308,7 +1309,7 @@ int lw_00b865d0(lua_State *L) {
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
   bool a5 = (bool)::LuaWrap::Num(L, 5);
-  self->removeItem(a2, a3, a4, a5);
+  self->removeItem((uintptr_t)a2, a3, a4, a5);
   return 0;
 }
 
@@ -1321,7 +1322,7 @@ int lw_00b866e0(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
-  self->dropItem(a2, a3, a4);
+  self->dropItem((uintptr_t)a2, a3, a4);
   return 0;
 }
 
@@ -1334,7 +1335,7 @@ int lw_00b867c0(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
-  self->discardItem(a2, a3, a4);
+  self->discardItem((uintptr_t)a2, a3, a4);
   return 0;
 }
 
@@ -1347,7 +1348,7 @@ int lw_00b868a0(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   ClientActor *a3 = (ClientActor *)::LuaWrap::Self(L, 3, "ClientActor");
   if (!a3) return ::LuaWrap::MissArg();
-  self->pickItem(a2, a3);
+  self->pickItem((uintptr_t)a2, (uintptr_t)a3);
   return 0;
 }
 
@@ -1360,7 +1361,7 @@ int lw_00b86958(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
-  int r = self->checkPutItem(a2, a3, a4);
+  int r = self->checkPutItem((uintptr_t)a2, a3, a4);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1373,7 +1374,7 @@ int lw_00b86a48(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   ClientActor *a3 = (ClientActor *)::LuaWrap::Self(L, 3, "ClientActor");
   if (!a3) return ::LuaWrap::MissArg();
-  self->giveAllItem(a2, a3);
+  self->giveAllItem((uintptr_t)a2, (uintptr_t)a3);
   return 0;
 }
 
@@ -1389,7 +1390,7 @@ int lw_00b86b00(lua_State *L) {
   ClientActor *a5 = (ClientActor *)::LuaWrap::Self(L, 5, "ClientActor");
   if (!a5) return ::LuaWrap::MissArg();
   bool a6 = (bool)::LuaWrap::Num(L, 6);
-  int r = self->giveItem(a2, a3, a4, a5, a6);
+  int r = self->giveItem(a2, a3, (uintptr_t)a4, (uintptr_t)a5, a6);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1402,7 +1403,7 @@ int lw_00b86c48(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   ClientActor *a3 = (ClientActor *)::LuaWrap::Self(L, 3, "ClientActor");
   if (!a3) return ::LuaWrap::MissArg();
-  self->attackActor(a2, a3);
+  self->attackActor((uintptr_t)a2, (uintptr_t)a3);
   return 0;
 }
 
@@ -1414,7 +1415,7 @@ int lw_00b86d00(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   int a3 = (int)::LuaWrap::Num(L, 3);
-  undefined8 r = self->findNearPlayer(a2, a3);
+  undefined8 r = self->findNearPlayer((uintptr_t)a2, a3);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1428,7 +1429,7 @@ int lw_00b86dd0(lua_State *L) {
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
   int a5 = (int)::LuaWrap::Num(L, 5);
-  self->findNearestActor(a2, a3, a4, a5);
+  self->findNearestActor((uintptr_t)a2, a3, a4, a5);
   return 0;
 }
 
@@ -1443,7 +1444,7 @@ int lw_00b86ef0(lua_State *L) {
   float a4 = (float)::LuaWrap::Num(L, 4);
   float a5 = (float)::LuaWrap::Num(L, 5);
   int a6 = (int)::LuaWrap::Num(L, 6);
-  self->playSound(a2, a3, a4, a5, a6);
+  self->playSound((uintptr_t)a2, (uintptr_t)a3, a4, a5, a6);
   return 0;
 }
 
@@ -1456,7 +1457,7 @@ int lw_00b87020(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   ACTORBODY_EFFECT *p3 = (ACTORBODY_EFFECT *)::LuaWrap::Self(L, 3, "ACTORBODY_EFFECT");
   if (!p3) return ::LuaWrap::MissArg();
-  self->stopEffect(a2, *p3);
+  self->stopEffect((uintptr_t)a2, (uintptr_t)p3);
   return 0;
 }
 
@@ -1469,7 +1470,7 @@ int lw_00b870e0(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   char *a3 = ::LuaWrap::Str(L, 3);
   bool a4 = (bool)::LuaWrap::Num(L, 4);
-  self->stopEffect(a2, a3, a4);
+  self->stopEffect((uintptr_t)a2, (uintptr_t)a3, a4);
   return 0;
 }
 
@@ -1482,7 +1483,7 @@ int lw_00b871a8(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   ACTORBODY_EFFECT *p3 = (ACTORBODY_EFFECT *)::LuaWrap::Self(L, 3, "ACTORBODY_EFFECT");
   if (!p3) return ::LuaWrap::MissArg();
-  self->playEffect(a2, *p3);
+  self->playEffect((uintptr_t)a2, (uintptr_t)p3);
   return 0;
 }
 
@@ -1495,7 +1496,7 @@ int lw_00b87268(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   char *a3 = ::LuaWrap::Str(L, 3);
   bool a4 = (bool)::LuaWrap::Num(L, 4);
-  self->playEffect(a2, a3, a4);
+  self->playEffect((uintptr_t)a2, (uintptr_t)a3, a4);
   return 0;
 }
 
@@ -1510,7 +1511,7 @@ int lw_00b87330(lua_State *L) {
   if (!a3) return ::LuaWrap::MissArg();
   int a4 = (int)::LuaWrap::Num(L, 4);
   bool a5 = (bool)::LuaWrap::Num(L, 5);
-  bool r = self->playAnimToTarget(a2, a3, a4, a5);
+  bool r = self->playAnimToTarget((uintptr_t)a2, (uintptr_t)a3, a4, a5);
   return ::LuaWrap::PushBool(L, r);
 }
 
@@ -1521,7 +1522,7 @@ int lw_00b87450(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->clearFlagBit(a2);
+  self->clearFlagBit((uintptr_t)a2);
   return 0;
 }
 
@@ -1535,7 +1536,7 @@ int lw_00b874e0(lua_State *L) {
   int a3 = (int)::LuaWrap::Num(L, 3);
   bool a4 = (bool)::LuaWrap::Num(L, 4);
   bool a5 = (bool)::LuaWrap::Num(L, 5);
-  uint r = self->setFlagBit(a2, a3, a4, a5);
+  uint r = self->setFlagBit((uintptr_t)a2, a3, a4, a5);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1547,7 +1548,7 @@ int lw_00b87600(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   int a3 = (int)::LuaWrap::Num(L, 3);
-  self->playAnimBySeqId(a2, a3);
+  self->playAnimBySeqId((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -1560,7 +1561,7 @@ int lw_00b876c8(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   int a3 = (int)::LuaWrap::Num(L, 3);
   bool a4 = (bool)::LuaWrap::Num(L, 4);
-  undefined4 r = self->playAnim(a2, a3, a4);
+  undefined4 r = self->playAnim((uintptr_t)a2, a3, a4);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1573,7 +1574,7 @@ int lw_00b877b8(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   ClientActor *a3 = (ClientActor *)::LuaWrap::Self(L, 3, "ClientActor");
   if (!a3) return ::LuaWrap::MissArg();
-  bool r = self->rotateBodyToActor(a2, a3);
+  bool r = self->rotateBodyToActor((uintptr_t)a2, (uintptr_t)a3);
   return ::LuaWrap::PushBool(L, r);
 }
 
@@ -1586,7 +1587,7 @@ int lw_00b87878(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   ClientActor *a3 = (ClientActor *)::LuaWrap::Self(L, 3, "ClientActor");
   if (!a3) return ::LuaWrap::MissArg();
-  bool r = self->rotateFaceToActor(a2, a3);
+  bool r = self->rotateFaceToActor((uintptr_t)a2, (uintptr_t)a3);
   return ::LuaWrap::PushBool(L, r);
 }
 
@@ -1598,7 +1599,7 @@ int lw_00b87938(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   char *a3 = ::LuaWrap::Str(L, 3);
-  undefined4 r = self->hideSkinByName(a2, a3);
+  undefined4 r = self->hideSkinByName((uintptr_t)a2, (uintptr_t)a3);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1610,7 +1611,7 @@ int lw_00b879f4(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   char *a3 = ::LuaWrap::Str(L, 3);
-  undefined4 r = self->showSkinByName(a2, a3);
+  undefined4 r = self->showSkinByName((uintptr_t)a2, (uintptr_t)a3);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1621,7 +1622,7 @@ int lw_00b87ab0(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  int r = self->isWalkOrRun(a2);
+  int r = self->isWalkOrRun((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1638,7 +1639,7 @@ int lw_00b87b58(lua_State *L) {
   int a5 = (int)::LuaWrap::Num(L, 5);
   int a6 = (int)::LuaWrap::Num(L, 6);
   int a7 = (int)::LuaWrap::Num(L, 7);
-  bool r = self->getEscapePos(a2, a3, a4, a5, a6, a7);
+  bool r = self->getEscapePos((uintptr_t)a2, (uintptr_t)a3, a4, a5, a6, a7);
   return ::LuaWrap::PushBool(L, r);
 }
 
@@ -1651,7 +1652,7 @@ int lw_00b87cf0(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
-  undefined4 r = self->DigBlock(a2, a3, a4);
+  undefined4 r = self->DigBlock((uintptr_t)a2, a3, a4);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1665,7 +1666,7 @@ int lw_00b87de0(lua_State *L) {
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
   int a5 = (int)::LuaWrap::Num(L, 5);
-  self->StoreAllItem(a2, a3, a4, a5);
+  self->StoreAllItem((uintptr_t)a2, a3, a4, a5);
   return 0;
 }
 
@@ -1681,7 +1682,7 @@ int lw_00b87ef8(lua_State *L) {
   int a5 = (int)::LuaWrap::Num(L, 5);
   int a6 = (int)::LuaWrap::Num(L, 6);
   int a7 = (int)::LuaWrap::Num(L, 7);
-  self->StoreItem(a2, a3, a4, a5, a6, a7);
+  self->StoreItem((uintptr_t)a2, a3, a4, a5, a6, a7);
   return 0;
 }
 
@@ -1698,7 +1699,7 @@ int lw_00b88060(lua_State *L) {
   int a6 = (int)::LuaWrap::Num(L, 6);
   int a7 = (int)::LuaWrap::Num(L, 7);
   bool a8 = (bool)::LuaWrap::Num(L, 8);
-  int r = self->TakeItem(a2, a3, a4, a5, a6, a7, a8);
+  int r = self->TakeItem((uintptr_t)a2, a3, a4, a5, a6, a7, a8);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1711,7 +1712,7 @@ int lw_00b881f8(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   int a3 = (int)::LuaWrap::Num(L, 3);
   bool a4 = (bool)::LuaWrap::Num(L, 4);
-  self->getItemCountByBags(a2, a3, a4);
+  self->getItemCountByBags((uintptr_t)a2, a3, a4);
   return 0;
 }
 
@@ -1722,7 +1723,7 @@ int lw_00b882e8(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  bool r = self->GetTamedStatus(a2);
+  bool r = self->GetTamedStatus((uintptr_t)a2);
   return ::LuaWrap::PushBool(L, r);
 }
 
@@ -1734,7 +1735,7 @@ int lw_00b88388(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   int a3 = (int)::LuaWrap::Num(L, 3);
-  undefined4 r = self->GetAttackBase(a2, a3);
+  undefined4 r = self->GetAttackBase((uintptr_t)a2, a3);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1757,7 +1758,7 @@ int lw_00b88550(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  uint r = self->getSitState(a2);
+  uint r = self->getSitState((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1768,7 +1769,7 @@ int lw_00b885ec(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  int r = self->getDemand(a2);
+  int r = self->getDemand((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1779,7 +1780,7 @@ int lw_00b88690(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  int r = self->getFavor(a2);
+  int r = self->getFavor((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1790,7 +1791,7 @@ int lw_00b88734(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  undefined8 r = self->GetAttackTarget(a2);
+  undefined8 r = self->GetAttackTarget((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1802,7 +1803,7 @@ int lw_00b887d8(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   long long a3 = (long long)::LuaWrap::Num(L, 3);
-  self->canSeeInAICache(a2, a3);
+  self->canSeeInAICache((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -1818,7 +1819,7 @@ int lw_00b888a8(lua_State *L) {
   int a5 = (int)::LuaWrap::Num(L, 5);
   int a6 = (int)::LuaWrap::Num(L, 6);
   int a7 = (int)::LuaWrap::Num(L, 7);
-  self->GetRandStrollPosBySelf(a2, a3, a4, a5, a6, a7);
+  self->GetRandStrollPosBySelf((uintptr_t)a2, a3, a4, a5, a6, a7);
   return 0;
 }
 
@@ -1837,7 +1838,7 @@ int lw_00b88a30(lua_State *L) {
   int a8 = (int)::LuaWrap::Num(L, 8);
   int a9 = (int)::LuaWrap::Num(L, 9);
   int a10 = (int)::LuaWrap::Num(L, 10);
-  self->GetRandStrollPos(a2, a3, a4, a5, a6, a7, a8, a9, a10);
+  self->GetRandStrollPos((uintptr_t)a2, a3, a4, a5, a6, a7, a8, a9, a10);
   return 0;
 }
 
@@ -1853,7 +1854,7 @@ int lw_00b88c38(lua_State *L) {
   int a5 = (int)::LuaWrap::Num(L, 5);
   int a6 = (int)::LuaWrap::Num(L, 6);
   int a7 = (int)::LuaWrap::Num(L, 7);
-  self->GetNearestPlayerPos(a2, a3, a4, a5, a6, a7);
+  self->GetNearestPlayerPos((uintptr_t)a2, a3, a4, a5, a6, a7);
   return 0;
 }
 
@@ -1869,7 +1870,7 @@ int lw_00b88de0(lua_State *L) {
   int a5 = (int)::LuaWrap::Num(L, 5);
   int a6 = (int)::LuaWrap::Num(L, 6);
   bool a7 = (bool)::LuaWrap::Num(L, 7);
-  uint r = self->GetNearBlockPosByType(a2, a3, a4, a5, a6, a7);
+  uint r = self->GetNearBlockPosByType((uintptr_t)a2, a3, a4, a5, a6, a7);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1887,7 +1888,7 @@ int lw_00b89110(lua_State *L) {
   int a7 = (int)::LuaWrap::Num(L, 7);
   int a8 = (int)::LuaWrap::Num(L, 8);
   int a9 = (int)::LuaWrap::Num(L, 9);
-  self->GetNearestActorPos(a2, a3, a4, a5, a6, a7, a8, a9);
+  self->GetNearestActorPos((uintptr_t)a2, a3, a4, a5, a6, a7, a8, a9);
   return 0;
 }
 
@@ -1898,7 +1899,7 @@ int lw_00b89308(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  int r = self->getDisposition(a2);
+  int r = self->getDisposition((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1909,7 +1910,7 @@ int lw_00b893ac(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  int r = self->getProfession(a2);
+  int r = self->getProfession((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1920,7 +1921,7 @@ int lw_00b89450(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->getMonsterId(a2);
+  self->getMonsterId((uintptr_t)a2);
   return 0;
 }
 
@@ -1931,7 +1932,7 @@ int lw_00b894f4(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  int r = self->getHuggerStatus(a2);
+  int r = self->getHuggerStatus((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1942,7 +1943,7 @@ int lw_00b89598(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  int r = self->getHugger(a2);
+  int r = self->getHugger((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1954,7 +1955,7 @@ int lw_00b89640(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   int a3 = (int)::LuaWrap::Num(L, 3);
-  undefined4 r = self->GetMoveBaseSpeed(a2, a3);
+  undefined4 r = self->GetMoveBaseSpeed((uintptr_t)a2, a3);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1967,7 +1968,7 @@ int lw_00b89710(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   float a3 = (float)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
-  self->SetMoveSpeed(a2, a3, a4);
+  self->SetMoveSpeed((uintptr_t)a2, a3, a4);
   return 0;
 }
 
@@ -1979,7 +1980,7 @@ int lw_00b897f0(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   int a3 = (int)::LuaWrap::Num(L, 3);
-  undefined4 r = self->GetMoveSpeed(a2, a3);
+  undefined4 r = self->GetMoveSpeed((uintptr_t)a2, a3);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -1992,7 +1993,7 @@ int lw_00b898c0(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   ClientActor *a3 = (ClientActor *)::LuaWrap::Self(L, 3, "ClientActor");
   if (!a3) return ::LuaWrap::MissArg();
-  undefined8 r = self->getMeleeAttackDist(a2, a3);
+  undefined8 r = self->getMeleeAttackDist((uintptr_t)a2, (uintptr_t)a3);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -2008,7 +2009,7 @@ int lw_00b89980(lua_State *L) {
   int a4 = (int)::LuaWrap::Num(L, 4);
   int a5 = (int)::LuaWrap::Num(L, 5);
   int a6 = (int)::LuaWrap::Num(L, 6);
-  bool r = self->IsBindWithPoint(a2, *p3, a4, a5, a6);
+  bool r = self->IsBindWithPoint((uintptr_t)a2, *p3, a4, a5, a6);
   return ::LuaWrap::PushBool(L, r);
 }
 
@@ -2021,7 +2022,7 @@ int lw_00b89ac0(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
-  bool r = self->IsCooling(a2, a3, a4);
+  bool r = self->IsCooling((uintptr_t)a2, a3, a4);
   return ::LuaWrap::PushBool(L, r);
 }
 
@@ -2033,7 +2034,7 @@ int lw_00b89bb0(lua_State *L) {
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
   bool a3 = (bool)::LuaWrap::Num(L, 3);
-  self->SetIsDefection(a2, a3);
+  self->SetIsDefection((uintptr_t)a2, a3);
   return 0;
 }
 
@@ -2044,7 +2045,7 @@ int lw_00b89c64(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->IsDefection(a2);
+  self->IsDefection((uintptr_t)a2);
   return 0;
 }
 
@@ -2058,7 +2059,7 @@ int lw_00b89d00(lua_State *L) {
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
   int a5 = (int)::LuaWrap::Num(L, 5);
-  self->getWorkBindPos(a2, a3, a4, a5);
+  self->getWorkBindPos((uintptr_t)a2, a3, a4, a5);
   return 0;
 }
 
@@ -2072,7 +2073,7 @@ int lw_00b89e40(lua_State *L) {
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
   int a5 = (int)::LuaWrap::Num(L, 5);
-  self->GetVillagePoint(a2, a3, a4, a5);
+  self->GetVillagePoint((uintptr_t)a2, a3, a4, a5);
   return 0;
 }
 
@@ -2086,7 +2087,7 @@ int lw_00b89f80(lua_State *L) {
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
   int a5 = (int)::LuaWrap::Num(L, 5);
-  self->getBedBindPos(a2, a3, a4, a5);
+  self->getBedBindPos((uintptr_t)a2, a3, a4, a5);
   return 0;
 }
 
@@ -2102,7 +2103,7 @@ int lw_00b8a0c0(lua_State *L) {
   int a5 = (int)::LuaWrap::Num(L, 5);
   int a6 = (int)::LuaWrap::Num(L, 6);
   int a7 = (int)::LuaWrap::Num(L, 7);
-  int r = self->hasitemByType(a2, a3, a4, a5, a6, a7);
+  int r = self->hasitemByType((uintptr_t)a2, a3, a4, a5, a6, a7);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -2118,7 +2119,7 @@ int lw_00b8a260(lua_State *L) {
   int a5 = (int)::LuaWrap::Num(L, 5);
   int a6 = (int)::LuaWrap::Num(L, 6);
   bool a7 = (bool)::LuaWrap::Num(L, 7);
-  self->hasProp(a2, a3, a4, a5, a6, a7);
+  self->hasProp((uintptr_t)a2, a3, a4, a5, a6, a7);
   return 0;
 }
 
@@ -2129,7 +2130,7 @@ int lw_00b8a3f8(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  int r = self->getExtremisVal(a2);
+  int r = self->getExtremisVal((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -2140,7 +2141,7 @@ int lw_00b8a49c(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  int r = self->findEnemyAttacked(a2);
+  int r = self->findEnemyAttacked((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -2155,7 +2156,7 @@ int lw_00b8a540(lua_State *L) {
   int a4 = (int)::LuaWrap::Num(L, 4);
   int a5 = (int)::LuaWrap::Num(L, 5);
   int a6 = (int)::LuaWrap::Num(L, 6);
-  self->GetActorInFrontPos(a2, a3, a4, a5, a6);
+  self->GetActorInFrontPos((uintptr_t)a2, a3, a4, a5, a6);
   return 0;
 }
 
@@ -2166,7 +2167,7 @@ int lw_00b8a6a8(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  int r = self->GetFatigue(a2);
+  int r = self->GetFatigue((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -2177,7 +2178,7 @@ int lw_00b8a74c(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->GetFullUp(a2);
+  self->GetFullUp((uintptr_t)a2);
   return 0;
 }
 
@@ -2191,7 +2192,7 @@ int lw_00b8a7f0(lua_State *L) {
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
   int a5 = (int)::LuaWrap::Num(L, 5);
-  self->GetOwnerRevivePos(a2, a3, a4, a5);
+  self->GetOwnerRevivePos((uintptr_t)a2, a3, a4, a5);
   return 0;
 }
 
@@ -2202,7 +2203,7 @@ int lw_00b8a930(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->GetOwner(a2);
+  self->GetOwner((uintptr_t)a2);
   return 0;
 }
 
@@ -2216,7 +2217,7 @@ int lw_00b8a9d8(lua_State *L) {
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
   int a5 = (int)::LuaWrap::Num(L, 5);
-  self->GetActorPos(a2, a3, a4, a5);
+  self->GetActorPos((uintptr_t)a2, a3, a4, a5);
   return 0;
 }
 
@@ -2227,7 +2228,7 @@ int lw_00b8ab18(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  int r = self->GetOwnedFoodCount(a2);
+  int r = self->GetOwnedFoodCount((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -2238,7 +2239,7 @@ int lw_00b8abbc(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  int r = self->GetEmptyGridCount(a2);
+  int r = self->GetEmptyGridCount((uintptr_t)a2);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -2251,7 +2252,7 @@ int lw_00b8ac60(lua_State *L) {
   if (!a2) return ::LuaWrap::MissArg();
   int a3 = (int)::LuaWrap::Num(L, 3);
   bool a4 = (bool)::LuaWrap::Num(L, 4);
-  int r = self->GetItemOwnedCount(a2, a3, a4);
+  int r = self->GetItemOwnedCount((uintptr_t)a2, a3, a4);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -2265,7 +2266,7 @@ int lw_00b8ad50(lua_State *L) {
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
   int a5 = (int)::LuaWrap::Num(L, 5);
-  self->GetTargetDis(a2, a3, a4, a5);
+  self->GetTargetDis((uintptr_t)a2, a3, a4, a5);
   return 0;
 }
 
@@ -2286,7 +2287,7 @@ int lw_00b8af20(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   ClientActor *a2 = (ClientActor *)::LuaWrap::Self(L, 2, "ClientActor");
   if (!a2) return ::LuaWrap::MissArg();
-  self->GetHoldItemId(a2);
+  self->GetHoldItemId((uintptr_t)a2);
   return 0;
 }
 

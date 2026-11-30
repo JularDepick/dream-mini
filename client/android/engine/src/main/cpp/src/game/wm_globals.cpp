@@ -692,8 +692,11 @@ int32_t iRam009eb620 = 0;
 int32_t iRam009eb780 = 0;
 int32_t iRam009eb784 = 0;
 int32_t iRam009eb788 = 0;
-int32_t iRam009eb79c = 0;
-int32_t iRam009eb7b4 = 0;
+/* World 的 remote-mode 标志位于对象 +0x5BC, 两个函数共用同一偏移.
+ * 取值来自原库字面池: isRemoteMode @0x009eb7a0 的 ldr r3,[pc,#0x10] 后跟 .word 0x5bc;
+ * setRemoteMode @0x009eb79c 同池同值. */
+int32_t iRam009eb79c = 0x5bc;
+int32_t iRam009eb7b4 = 0x5bc;
 int32_t iRam009eb7d8 = 0;
 int32_t iRam009eb82c = 0;
 int32_t iRam009eb844 = 0;

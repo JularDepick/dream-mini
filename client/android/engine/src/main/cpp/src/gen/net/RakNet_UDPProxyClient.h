@@ -43,8 +43,9 @@ public:
   void ProxyToProxy(RakNet::SystemAddress, RakNet::RakNetGUID, RakNet::RakNetGUID);  // 0x0102f194
   void SetResultHandler(RakNet::UDPProxyClientResultHandler*);  // 0x0102f074
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[12];
-  unsigned int f000c_u32;  // certain
+  // ---- vptr 锚点: 0x00..0x0b 由 PluginInterface2 提供 (vptr + 两个指针槽), 这里只声明自己的字段 ----
+  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
+  unsigned int f000c_u32;  // 0x0c resultHandler (UDPProxyClientResultHandler*, 4 字节指针槽)
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

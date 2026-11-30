@@ -3,6 +3,7 @@
 #ifndef TRIAL_CLIENTPLAYER_H
 #define TRIAL_CLIENTPLAYER_H
 #include "prelude.h"
+#include "gen/types.h"
 #include "stubs.h"
 #include "ClientLiving.h"
 
@@ -857,7 +858,8 @@ public:
   bool forceOpenBoxUI(int param_2); // 0x954268 size 52
   void teleportHome(void); // 0x95429c size 328
   void gotoPosEx(undefined4 param_2, int param_3, undefined4 param_4, int param_5); // 0x9543e4 size 364
-  int mountActor(uintptr_t p1, bool p2, int p3) override; // 0x954550 size 3208
+  /* 原库真符号 _ZN12ClientPlayer10mountActorEP11ClientActorbi: 首参是 ClientActor*, 不是整型. */
+  int mountActor(ClientActor *p1, bool p2, int p3) override; // 0x954550 size 3208
   void calFallMotion(float param_2, bool param_3) override; // 0x95544c size 50
   void setCanControl(bool param_2) override; // 0x955480 size 148
   void setMotionChange(uintptr_t p1, bool p2, bool p3) override; // 0x955514 size 24
@@ -873,7 +875,7 @@ public:
   undefined4 sleep(int *param_2, int param_3); // 0x959b34 size 868
   void sleepInBed(undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4); // 0x959e98 size 10
   undefined4 sitInChair(int *param_2); // 0x959ea4 size 720
-  void wakeUp(int *param_1, int param_2); // 0x95a174 size 880
+  void wakeUp(bool p1, bool p2, bool p3); // 0x95a174 size 880 (原库真 mangle _ZN12ClientPlayer6wakeUpEbbb)
   void standUpFromChair(void); // 0x95a4e4 size 516
   void setLastTriggerBlock(int *param_2); // 0x95a6e8 size 196
   void fall(float param_2) override; // 0x95a7ac size 88
@@ -937,15 +939,16 @@ public:
   virtual char initAvatar(void);  // vt[182] @ 0x938db0
   virtual void initCusMotion(void);  // vt[183] @ 0x938d48
   virtual void replacePlayer(intptr_t param_1,undefined4 param_2,int param_3,undefined4 param_4);  // vt[184] @ 0x93d4e0
-  virtual void carryActor(int *param_1,intptr_t param_2,undefined4 param_3,undefined4 param_4);  // vt[185] @ 0x9551d8
+  /* 原库真符号 _ZN12ClientPlayer10carryActorEP11ClientActor6WCoord: WCoord 按值 (mangle 无 R), 12 字节. */
+  virtual void carryActor(ClientActor *param_1, WCoord param_2);  // vt[185] @ 0x9551d8
   virtual void onSetCurShortcut(intptr_t param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);  // vt[186] @ 0x943610
-  virtual void addAchievement(void);  // vt[187] @ 0x938b38
-  virtual void addOWScore(void);  // vt[188] @ 0x938b3c
+  virtual void addAchievement(int param_1, ACHIEVEMENT_TYPE param_2, int param_3, int param_4);  // vt[187] @ 0x938b38 (_ZN12ClientPlayer14addAchievementEi16ACHIEVEMENT_TYPEii)
+  virtual void addOWScore(float param_1);  // vt[188] @ 0x938b3c (_ZN12ClientPlayer10addOWScoreEf)
   virtual void checkNewbieWorldProgress(void);  // vt[189] @ 0x938b40
   virtual void checkNewbieWorldProgress(int a1, int a2);  // vt[190]  新增占位: 原库槽 190 为重载
-  virtual void checkNewbieWorldTask(void);  // vt[191] @ 0x938b48
+  virtual void checkNewbieWorldTask(int param_1);  // vt[191] @ 0x938b48 (_ZN12ClientPlayer20checkNewbieWorldTaskEi)
   virtual undefined4 hasUIControl(void);  // vt[192] @ 0x6feb9c
-  virtual int interactActor(int *param_2, int param_3, int param_4);  // vt[193] @ 0x95cf54
+  virtual int interactActor(ClientActor *param_1, int param_2, bool param_3);  // vt[193] @ 0x95cf54 (_ZN12ClientPlayer13interactActorEP11ClientActorib)
   virtual uint interactBlock(uint *param_2, int param_3, undefined4 *param_4);  // vt[194] @ 0x95df44
   virtual void digBlock(void *coord, int dir, int n, int method);  // vt[195]  新增占位: 原库 UNRECOVERED
   virtual undefined4 recoverBlock(int *param_2, undefined4 param_3, int param_4);  // vt[196] @ 0x9652ec
@@ -1001,7 +1004,7 @@ public:
   virtual void walkRight(undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5);  // vt[246] @ 0x93a9a4
   virtual void walkAlongY(undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5);  // vt[247] @ 0x93a924
   virtual void jumpOnce(void);  // vt[248] @ 0x93919c
-  virtual void postInfoTips(void);  // vt[249] @ 0x938b64
+  virtual void postInfoTips(int param_1);  // vt[249] @ 0x938b64 (_ZN12ClientPlayer12postInfoTipsEi)
   virtual void sortPack(int param_2);  // vt[250] @ 0x93dda0
   virtual void sortStorageBox(void);  // vt[251] @ 0x93ddc0
   virtual int enchant(int param_2, int param_3, int *param_4);  // vt[252] @ 0x965bc8
@@ -1012,7 +1015,7 @@ public:
   virtual undefined4 writeLetters(int n, void *s);  // vt[257]  新增占位: 原库 UNRECOVERED
   virtual undefined4 writeBlueprint(undefined4 param_2, int *param_3);  // vt[258] @ 0x93f9a0
   virtual undefined4 writeInstruction(undefined4 param_2, int *param_3);  // vt[259] @ 0x94e110
-  virtual int storeItem(intptr_t param_1,int param_2,int param_3,undefined4 param_4);  // vt[260] @ 0x93dd44
+  virtual int storeItem(int param_1, int param_2);  // vt[260] @ 0x93dd44 (_ZN12ClientPlayer9storeItemEii)
   virtual int repair(int param_2, int param_3, int param_4);  // vt[261] @ 0x93ea40
   virtual uint canRepair(int param_2, int param_3, int param_4);  // vt[262] @ 0x93ed3c
   virtual int calcRepairCost(int param_2, int param_3, int param_4);  // vt[263] @ 0x93e3f8

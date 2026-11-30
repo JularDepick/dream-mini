@@ -7,6 +7,7 @@
 #include "gen/prelude.h"
 #include "gen/types.h"
 
+// 四个 32 位坐标: 左 / 右 / 上 / 下.
 class tagRect_ToLua
 {
 public:
@@ -16,22 +17,19 @@ public:
   void getHeight();  // 0x00f22358
   void getWidth();  // 0x00f22348
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
-  unsigned int f0004_u32;  // guess
-  unsigned int f0008_u32;  // high
-  unsigned int f000c_u32;  // high
+  unsigned int f0000_left;    // guess
+  unsigned int f0004_right;   // guess
+  unsigned int f0008_top;     // high
+  unsigned int f000c_bottom;  // high
 };
 
-// 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
-// pack(1) so that the compiler does not insert padding of its own: the
-// recovered offsets are the ground truth, not the host ABI.
 #pragma pack(push, 1)
 struct tagRect_ToLua_layout32
 {
-  unsigned char _pad_0000[4];
-  unsigned int f0004_u32;
-  unsigned int f0008_u32;
-  unsigned int f000c_u32;
+  unsigned int f0000_left;
+  unsigned int f0004_right;
+  unsigned int f0008_top;
+  unsigned int f000c_bottom;
 };
 #pragma pack(pop)
 #endif

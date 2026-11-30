@@ -9470,7 +9470,7 @@ int ClientMonster::mountActor(uintptr_t p1) {
   uint32_t uStack_1c;
 
   if ((fld_0x38_u32() == 0 && fld_0x3c_u32() == 0) || (__b_p1 != 0)) {
-    iVar1 = ClientActor::mountActor(__b_p1, 0, 0xffffffff);
+    iVar1 = ClientActor::mountActor((ClientActor *)__b_p1, 0, 0xffffffff);
     if (iVar1 == 0) {
       return 0;
     }

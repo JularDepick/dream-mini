@@ -8,21 +8,19 @@
 // ---- PacketLogger @ 01014ff8
 RakNet::PacketLogger::PacketLogger()
 {
-  __unres();
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);
-  __nf<uint8_t>(this, 0x34) = 1;
-  __nf<uint8_t>(this, 0x38) = 1;
-  __nf<uint8_t>(this, 0x3c) = 0;
-  __nf<uint8_t>(this, 0x43c) = 0;
-  __nf<uint8_t>(this, 0xc) = 1;
+  // 原库在这里把 _ZTV 写进 0x0 并置 ctor 首值; 重建侧虚表指针由编译器写, 不再手写.
+  this->f000c_u8 = 1;  // 0x0c logDirectMessages
+  this->f000d_u8 = 1;  // 0x0d printID
+  this->f000e_u8 = 1;  // 0x0e printAcks
+  this->f000f_u8x256[0] = 0;  // 0x0f prefix[0]
+  this->f010f_u8x256[0] = 0;  // 0x10f suffix[0]
   return;
 }
 
 // ---- ~PacketLogger @ 01014cec
 RakNet::PacketLogger::~PacketLogger()
 {
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);
-  __unres();
+  // 虚表回退由编译器生成的析构序列负责, 重建侧不手写 vptr.
   return;
 }
 
@@ -96,7 +94,7 @@ void RakNet::PacketLogger::OnDirectSocketSend(char const* p1, unsigned int n2, R
   uint32_t uStack_4 = 0;
 // 编译降级: uVar4 = CONCAT44(p1,((uintptr_t)this));
 // 编译降级: uStack_4 = n3;
-  if ((char)__nf<uint32_t>(this, 0xc) != '\0') {
+  if ((char)this->f000c_u8 != '\0') {
   pcVar3 = ((uint32_t)__unres());
   uVar1 = ((uint32_t)__unres());
   uVar2 = __unres();
@@ -123,7 +121,7 @@ void RakNet::PacketLogger::OnDirectSocketReceive(char const* p1, unsigned int n2
   uint32_t uStack_4 = 0;
 // 编译降级: uVar3 = CONCAT44(p1,((uintptr_t)this));
 // 编译降级: uStack_4 = n3;
-  if ((char)__nf<uint32_t>(this, 0xc) != '\0') {
+  if ((char)this->f000c_u8 != '\0') {
   pcVar2 = ((uint32_t)__unres());
   uVar1 = ((uint32_t)__unres());
   uVar3 = __unres();
@@ -365,7 +363,7 @@ void RakNet::PacketLogger::FormatLine(char* p1, char const* p2, char const* p3, 
   uintptr_t x15 = 0;
   uintptr_t puVar1 = 0;
   uint8_t auStack_30[20];
-  if (__nf<int8_t>(this, 0x34) != '\0') {
+  if (this->f000d_u8 != 0) {
   if (n14 - 1U < 0xfffffffd || n14 == -2) {
   puVar1 = (uintptr_t)(__unres() + 0x101513e);
   goto LAB_010150ea;
@@ -464,14 +462,14 @@ void RakNet::PacketLogger::WriteMiscellaneous(char const* p1, char const* p2)
 // ---- SetPrintID @ 01014ce4
 void RakNet::PacketLogger::SetPrintID(bool b1)
 {
-  __nf<uint8_t>(this, 0xd) = b1;
+  this->f000d_u8 = b1;
   return;
 }
 
 // ---- SetPrintAcks @ 01014ce8
 void RakNet::PacketLogger::SetPrintAcks(bool b1)
 {
-  __nf<uint8_t>(this, 0xe) = b1;
+  this->f000e_u8 = b1;
   return;
 }
 
@@ -479,7 +477,7 @@ void RakNet::PacketLogger::SetPrintAcks(bool b1)
 void RakNet::PacketLogger::SetPrefix(char const* p1)
 {
   __unres(((uintptr_t)((uintptr_t)this) + 15),p1,0xff);
-  __nf<uint8_t>(this, 0x10e) = 0;
+  this->f000f_u8x256[255] = 0;  // 0x10e = 0x0f + 0xff
   return;
 }
 
@@ -584,16 +582,24 @@ int RakNet::PacketLogger::IDTOString(unsigned char n1)
 // ---- SetLogDirectMessages @ 0101540c
 void RakNet::PacketLogger::SetLogDirectMessages(bool b1)
 {
-  __nf<uint8_t>(this, 0xc) = b1;
+  this->f000c_u8 = b1;
   return;
 }
 
-static_assert(sizeof(RakNet::RakNet_PacketLogger_layout32) == 272, "sizeof mismatch for RakNet::PacketLogger");
-static_assert(offsetof(RakNet::RakNet_PacketLogger_layout32, f0003_u8) == 3, "offset mismatch");
-static_assert(offsetof(RakNet::RakNet_PacketLogger_layout32, f0004_u32) == 4, "offset mismatch");
+// 0x210 = 528: GetInstance @0x1015024 的 movs r0,#0x84; lsls r0,r0,#2
+static_assert(sizeof(RakNet::RakNet_PacketLogger_layout32) == 528, "sizeof mismatch for RakNet::PacketLogger");
+static_assert(sizeof(RakNet::PacketLogger) >= 528, "layout below decompiled lower bound");
+static_assert(offsetof(RakNet::RakNet_PacketLogger_layout32, f0004_ptr) == 4, "offset mismatch");
+static_assert(offsetof(RakNet::RakNet_PacketLogger_layout32, f0008_ptr) == 8, "offset mismatch");
 static_assert(offsetof(RakNet::RakNet_PacketLogger_layout32, f000c_u8) == 12, "offset mismatch");
 static_assert(offsetof(RakNet::RakNet_PacketLogger_layout32, f000d_u8) == 13, "offset mismatch");
 static_assert(offsetof(RakNet::RakNet_PacketLogger_layout32, f000e_u8) == 14, "offset mismatch");
-static_assert(offsetof(RakNet::RakNet_PacketLogger_layout32, f000f_u8) == 15, "offset mismatch");
-static_assert(offsetof(RakNet::RakNet_PacketLogger_layout32, f010e_u8) == 270, "offset mismatch");
-static_assert(offsetof(RakNet::RakNet_PacketLogger_layout32, f010f_u8) == 271, "offset mismatch");
+static_assert(offsetof(RakNet::RakNet_PacketLogger_layout32, f000f_u8x256) == 15, "offset mismatch");
+static_assert(offsetof(RakNet::RakNet_PacketLogger_layout32, f010f_u8x256) == 271, "offset mismatch");
+#if UINTPTR_MAX == 0xffffffffu
+// 32 位下 PluginInterface2 的 sizeof 恰为 0x0c (vptr 落在 _pad_0000[4] 里), 派生字段从 0x0c 起.
+static_assert(offsetof(RakNet::PacketLogger, f000c_u8) == 12, "prefix/suffix 起点必须钉在 0x0c/0x0f/0x10f");
+static_assert(offsetof(RakNet::PacketLogger, f000f_u8x256) == 15, "prefix 起点必须 0x0f");
+static_assert(offsetof(RakNet::PacketLogger, f010f_u8x256) == 271, "suffix 起点必须 0x10f");
+static_assert(sizeof(RakNet::PacketLogger) == 528, "32 位镜像 sizeof 必须精确等于 0x210");
+#endif

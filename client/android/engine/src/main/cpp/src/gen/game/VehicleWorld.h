@@ -14,7 +14,7 @@ public:
   VehicleWorld();
   // ---- virtual functions, in vtable slot order ----
   virtual ~VehicleWorld();  // vt[0..1]
-  virtual void isRemoteMode();  // vt[2]
+  virtual bool isRemoteMode();  // vt[2] 覆写基类, 返回类型随 World.h 改为 bool
   virtual undefined4 isVehicleWorld();  // vt[3]
   virtual uint32_t onServer();  // vt[4] aligned-to-base:World
   virtual void resetPortalPoint(WCoord const&);  // vt[5]
@@ -41,7 +41,7 @@ public:
   virtual void markBlockForUpdate(WCoord const&, bool);  // vt[26]
   virtual undefined4 isGodMode();  // vt[27] aligned-to-base:World
   virtual undefined4 isGameMakerMode();  // vt[28] aligned-to-base:World
-  virtual void isBlockNormalCube(WCoord const&);  // vt[29]
+  virtual bool isBlockNormalCube(WCoord const&);  // vt[29] 返回类型随 World.h 改为 bool
   virtual undefined4 doesBlockHaveSolidTopSurface(WCoord const&);  // vt[30]
   virtual int getActorsInBox(_cg_tmpl_std_vector_ClientActor_std_allocator_ClientActor, CollideAABB const&, int, bool);  // vt[31] aligned-to-base:World
   virtual int getBlockPowerInput(WCoord const&);  // vt[32]

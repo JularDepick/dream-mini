@@ -15,10 +15,9 @@ public:
   PxAllocatorCallback();
   // ---- virtual functions, in vtable slot order ----
   virtual ~PxAllocatorCallback();  // vt[0..1]
-  virtual void allocate(unsigned int, char const*, char const*, int) = 0;  // vt[2] descendant own=__cxa_pure_virtual
+  virtual void* allocate(unsigned int, char const*, char const*, int) = 0;  // vt[2] descendant own=__cxa_pure_virtual
   virtual void deallocate(void*) = 0;  // vt[3] descendant own=__cxa_pure_virtual
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
+  // 纯接口, 无数据成员: 生成头的 _opaque[0x100] 是误加的占位, 作为基类会把派生类字段推后 256 字节.
 };
 }
 

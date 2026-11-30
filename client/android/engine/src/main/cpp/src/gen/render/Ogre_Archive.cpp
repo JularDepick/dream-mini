@@ -2,8 +2,41 @@
 // class: Ogre::Archive
 #include "gen/render/Ogre_Archive.h"
 
+#include <cstring>
+
+#include "ogre/utils/OgreDataStream.h"
+
 Ogre::Archive::Archive()
+    : mStream(0)
+    , mIsReading(0)
+    , mFlags(0)
 {
+}
+
+// 原库 Archive 对 FixedString 的流入口(调用点见 Material::_serialize 与
+// MaterialParam::serialize). 按读/写方向分别走 readResPath / writeResPath,
+// 与原库对该成员使用的是同一套字符串编码.
+Ogre::Archive& Ogre::Archive::operator<<(Ogre::FixedString& value)
+{
+  if (mIsReading == 1) {
+    readResPath(value);
+  } else {
+    writeResPath(value);
+  }
+  return *this;
+}
+
+// 原库对定长参数块走 DataStream 的虚表槽: 写=slot2, 读=slot3.
+Ogre::Archive& Ogre::Archive::streamRaw(void* data, unsigned int size)
+{
+  if (mStream != 0) {
+    if (mIsReading == 1) {
+      mStream->read(data, size);
+    } else {
+      mStream->write(data, size);
+    }
+  }
+  return *this;
 }
 
 Ogre::Archive::~Archive()

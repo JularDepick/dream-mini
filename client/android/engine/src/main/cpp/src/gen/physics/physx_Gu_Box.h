@@ -16,8 +16,11 @@ public:
   Box();
   // ---- non-virtual member functions ----
   void create(physx::Gu::Capsule const&);  // 0x01446d74
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
+  // ---- 4 字节值槽: 原库按 dword 索引读写(rotation 9 槽 + center 3 槽 + extents 3 槽) ----
+  float mRot[9];
+  float mCenter[3];
+  float mExtents[3];
+  unsigned char _opaque[0x100 - 60];
 };
 }
 

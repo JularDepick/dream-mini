@@ -6,6 +6,7 @@
 #define CODEGEN_SPECULATIVECCDCONTACTDISTANCEUPDATETASK_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include "gen/physics/physx_Sc_BodySim.h"
 
 class SpeculativeCCDContactDistanceUpdateTask
 {
@@ -13,15 +14,15 @@ public:
   SpeculativeCCDContactDistanceUpdateTask();
   // ---- virtual functions, in vtable slot order ----
   virtual ~SpeculativeCCDContactDistanceUpdateTask();  // vt[0..1]
-  virtual int getName();  // vt[3]
+  virtual const char* getName() const;  // vt[3]
   virtual void runInternal();  // vt[8]
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[24];
-  unsigned int f001c_u32;  // guess
-  unsigned int f0020_u32;  // high
-  unsigned char _pad_0024[512];
-  unsigned int f0224_u32;  // high
-  unsigned int f0228_u32;  // guess
+  float* mContactDistance;                    // 0x1c, guess
+  float mContactDistanceBase;                 // 0x20, high
+  physx::Sc::BodySim* mBodies[128];           // 0x24..0x224
+  unsigned int mNbBodies;                     // 0x224, high
+  physx::Bp::BoundsArray* mBoundsArray;       // 0x228, guess
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -32,11 +33,11 @@ struct SpeculativeCCDContactDistanceUpdateTask_layout32
 {
   unsigned int f0000_vfptr;
   unsigned char _pad_0004[24];
-  unsigned int f001c_u32;
-  unsigned int f0020_u32;
-  unsigned char _pad_0024[512];
-  unsigned int f0224_u32;
-  unsigned int f0228_u32;
+  unsigned int mContactDistance;
+  unsigned int mContactDistanceBase;
+  unsigned int mBodies[128];
+  unsigned int mNbBodies;
+  unsigned int mBoundsArray;
 };
 #pragma pack(pop)
 #endif

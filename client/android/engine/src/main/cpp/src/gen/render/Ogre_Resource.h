@@ -7,6 +7,7 @@
 #include "gen/prelude.h"
 #include "gen/types.h"
 #include "gen/render/Ogre_BaseObject.h"
+#include "ogre/core/OgreFixedString.h"
 
 namespace Ogre {
 
@@ -28,14 +29,19 @@ public:
   void setDebugName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00ee26b0
   // ---- static data members ----
   static unsigned int m_RTTI;
-  // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
-  unsigned int f0004_u32;  // high
-  unsigned int f0008_u32;  // high
-  unsigned char _pad_000c[4];
-  unsigned int f0010_u32;  // guess
-  unsigned char _pad_0014[4];
-  // f0018_unknown: width unknown (guess)
+  // ---- fields (具名成员, offset 对齐 temp/trials/struct-extract) ----
+  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
+  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
+       // 0x00 vptr
+  unsigned int f0004_u32;           // 0x04 引用计数, BaseObject::addRef/getRefCount 用
+  Ogre::FixedString mName;          // 0x08 资源名, 析构时 release
+  unsigned char mFlag0c;            // 0x0c 构造时置 1
+  unsigned char _pad_000d[3];       // 0x0d
+  unsigned int f0010_u32;           // 0x10
+  unsigned char _pad_0014[4];       // 0x14
+  unsigned char _pad_0018[4];       // 0x18
+  // 供 Material 等上层按名字取出资源名.
+  Ogre::FixedString const& getResourceName() const { return mName; }
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

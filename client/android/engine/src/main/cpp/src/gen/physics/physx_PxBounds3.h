@@ -17,8 +17,10 @@ public:
   void basisExtent(physx::PxVec3 const&, physx::PxMat33 const&, physx::PxVec3 const&);  // 0x01526b0c
   void poseExtent(physx::PxTransform const&, physx::PxVec3 const&);  // 0x015ea90c
   void transformFast(physx::PxTransform const&, physx::PxBounds3 const&);  // 0x0137f6a4
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
+  // ---- 4 字节值槽: 原库按 dword 索引读写(minimum.xyz + maximum.xyz) ----
+  float mMinimum[3];
+  float mMaximum[3];
+  unsigned char _opaque[0x100 - 24];
 };
 }
 

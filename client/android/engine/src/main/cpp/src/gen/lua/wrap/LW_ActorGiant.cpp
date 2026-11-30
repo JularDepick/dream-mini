@@ -14,7 +14,7 @@ int lw_00b60ee8(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   _cg_ns_ActorGiant_TransformState *p2 = (_cg_ns_ActorGiant_TransformState *)::LuaWrap::Self(L, 2, "_cg_ns_ActorGiant_TransformState");
   if (!p2) return ::LuaWrap::MissArg();
-  self->setTransformState(*p2);
+  self->setTransformState((uintptr_t)p2);
   return 0;
 }
 

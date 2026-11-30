@@ -17,9 +17,8 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~RefCountable();  // vt[0..1]
   virtual void onRefCountZero();  // vt[2]
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
 };
+
 }
 
 }

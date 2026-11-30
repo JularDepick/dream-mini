@@ -109,7 +109,8 @@ int lw_00b662e0(lua_State *L) {
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
   int a5 = (int)::LuaWrap::Num(L, 5);
-  self->sendChat(a2, a3, a4, a5);
+  /* 原库签名 sendChat(char const*, int, int, int); 手写侧收口为 uintptr_t */
+  self->sendChat((uintptr_t)(void *)a2, a3, a4, a5);
   return 0;
 }
 
@@ -175,7 +176,8 @@ int lw_00bc91e0(lua_State *L) {
   int a2 = (int)::LuaWrap::Num(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
   char *a4 = ::LuaWrap::Str(L, 4);
-  self->InviteJoinRoom(a2, a3, a4);
+  /* 原库签名 InviteJoinRoom(int, char*, char*); 手写侧收口为 uintptr_t */
+  self->InviteJoinRoom(a2, (uintptr_t)(void *)a3, (uintptr_t)(void *)a4);
   return 0;
 }
 
@@ -216,7 +218,8 @@ int lw_00bc94a8(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   int a2 = (int)::LuaWrap::Num(L, 2);
   int a3 = (int)::LuaWrap::Num(L, 3);
-  int r = self->requireArrayOfPlayers(a2, a3);
+  /* 原库签名 requireArrayOfPlayers(int, int); 手写声明多出第 3 参待修, 此处补 0 对齐 */
+  int r = self->requireArrayOfPlayers(a2, a3, 0u);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 
@@ -248,7 +251,8 @@ int lw_00bc96f8(lua_State *L) {
   SurviveGame *self = (SurviveGame *)::LuaWrap::Self(L, 1, "SurviveGame");
   if (!self) return ::LuaWrap::MissSelf();
   int a2 = (int)::LuaWrap::Num(L, 2);
-  self->getTeamScore(a2);
+  /* 原库签名 uint32_t getTeamScore(int); 手写声明多出 2 参待修, 此处补 0 对齐 */
+  self->getTeamScore(a2, 0u, 0u);
   return 0;
 }
 
@@ -270,7 +274,8 @@ int lw_00bc9868(lua_State *L) {
   if (!self) return ::LuaWrap::MissSelf();
   int a2 = (int)::LuaWrap::Num(L, 2);
   char *a3 = ::LuaWrap::Str(L, 3);
-  self->addmob(a2, a3);
+  /* 原库签名 addmob(int, char const*); 手写侧收口为 uintptr_t */
+  self->addmob(a2, (uintptr_t)(void *)a3);
   return 0;
 }
 
@@ -289,7 +294,8 @@ int lw_00bc99c0(lua_State *L) {
   SurviveGame *self = (SurviveGame *)::LuaWrap::Self(L, 1, "SurviveGame");
   if (!self) return ::LuaWrap::MissSelf();
   char *a2 = ::LuaWrap::Str(L, 2);
-  self->playEffectInRoleFront(a2);
+  /* 原库签名 playEffectInRoleFront(char const*); 手写侧收口为 uintptr_t */
+  self->playEffectInRoleFront((uintptr_t)(void *)a2);
   return 0;
 }
 
@@ -303,7 +309,8 @@ int lw_00bc9a48(lua_State *L) {
   int a4 = (int)::LuaWrap::Num(L, 4);
   char *a5 = ::LuaWrap::Str(L, 5);
   int a6 = (int)::LuaWrap::Num(L, 6);
-  self->playEffect(a2, a3, a4, a5, a6);
+  /* 原库签名 playEffect(int, int, int, char const*, int); 手写侧第 4 参收口为 uintptr_t */
+  self->playEffect(a2, a3, a4, (uintptr_t)(void *)a5, a6);
   return 0;
 }
 
@@ -346,7 +353,8 @@ int lw_00bc9d48(lua_State *L) {
   int a3 = (int)::LuaWrap::Num(L, 3);
   int a4 = (int)::LuaWrap::Num(L, 4);
   int a5 = (int)::LuaWrap::Num(L, 5);
-  self->SetSigns(a2, a3, a4, a5);
+  /* 原库签名 SetSigns(char const*, int, int, int); 手写侧第 1 参收口为 uintptr_t */
+  self->SetSigns((uintptr_t)(void *)a2, a3, a4, a5);
   return 0;
 }
 
@@ -437,7 +445,8 @@ int lw_00c270fc(lua_State *L) {
   SurviveGame *self = (SurviveGame *)::LuaWrap::Self(L, 1, "SurviveGame");
   if (!self) return ::LuaWrap::MissSelf();
   int a2 = (int)::LuaWrap::Num(L, 2);
-  self->stopEffect(a2);
+  /* 原库为 stopEffect(int); 手写侧无 1 参重载, 只有 (int,uint32_t,uint32_t) 与 () 待修 */
+  self->stopEffect(a2, 0u, 0u);
   return 0;
 }
 

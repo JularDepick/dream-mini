@@ -72,7 +72,7 @@ void Ogre::RenderLines::intersectRay(Ogre::IntersectType, Ogre::Ray const&, floa
 {
 }
 
-void Ogre::RenderLines::getAnchorWorldMatrix(int)
+undefined4 Ogre::RenderLines::getAnchorWorldMatrix(int)
 {
 }
 

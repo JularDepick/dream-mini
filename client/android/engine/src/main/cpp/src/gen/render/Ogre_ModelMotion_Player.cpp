@@ -18,5 +18,11 @@ void Ogre::ModelMotion::Player::setModel(_cg_ns_Ogre_Entity*)
 {
 }
 
-static_assert(sizeof(Ogre::ModelMotion::Ogre_ModelMotion_Player_layout32) == 8, "sizeof mismatch for Ogre::ModelMotion::Player");
-static_assert(offsetof(Ogre::ModelMotion::Ogre_ModelMotion_Player_layout32, f0004_u32) == 4, "offset mismatch");
+/* 原库 vt[2] 是 pure virtual, 但 PlayMotion 会直接构造 8 字节占位 Player 且从不调用
+ * 它的 onPlay; 头文件按此给非纯虚声明, 这里补同形空定义让占位播放器可实例化. */
+void Ogre::ModelMotion::Player::onPlay(_cg_ns_Ogre_ModelMotion*, _cg_ns_Ogre_Entity*)
+{
+}
+
+static_assert(sizeof(Ogre_ModelMotion_Player_layout32) == 8, "sizeof mismatch for Ogre::ModelMotion::Player");
+static_assert(offsetof(Ogre_ModelMotion_Player_layout32, f0004_u32) == 4, "offset mismatch");

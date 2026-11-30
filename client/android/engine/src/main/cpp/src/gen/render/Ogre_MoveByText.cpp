@@ -72,7 +72,7 @@ void Ogre::MoveByText::intersectRay(Ogre::IntersectType, Ogre::Ray const&, float
 {
 }
 
-void Ogre::MoveByText::getAnchorWorldMatrix(int)
+undefined4 Ogre::MoveByText::getAnchorWorldMatrix(int)
 {
 }
 

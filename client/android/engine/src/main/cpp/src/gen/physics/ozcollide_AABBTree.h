@@ -24,7 +24,9 @@ public:
   void destroy();  // 0x01186f64
   int loadBinary(char const*, ozcollide::AABBTree**);  // 0x01186f74
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
+  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
+
   unsigned int f0004_u32;  // certain
   unsigned char _pad_0008[4];
   unsigned int f000c_u32;  // certain

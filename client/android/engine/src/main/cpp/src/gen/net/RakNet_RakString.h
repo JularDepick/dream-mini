@@ -55,7 +55,7 @@ public:
   undefined4 NonVariadic(char const*);  // 0x01023a50
   void Printf();  // 0x01022b78
   void RakStringComp(_cg_ns_RakNet_RakString&, _cg_ns_RakNet_RakString&);  // 0x01022b50
-  undefined4 ReadIntFromSubstring(char const*, unsigned int, unsigned int);  // 0x01022fc0
+  static undefined4 ReadIntFromSubstring(char const*, unsigned int, unsigned int);  // 0x01022fc0
   void Realloc(_cg_ns_RakNet_RakString_SharedString*, unsigned int);  // 0x01022890
   void RemoveCharacter(char);  // 0x010241e4
   void Replace(unsigned int, unsigned int, unsigned char);  // 0x01024068
@@ -77,7 +77,7 @@ public:
   void TerminateAtFirstCharacter(char);  // 0x0102419c
   void TerminateAtLastCharacter(char);  // 0x01024164
   void ToInteger(_cg_ns_RakNet_RakString&);  // 0x01022fb4
-  int ToInteger(char const*);  // 0x01022f8c
+  static int ToInteger(char const*);  // 0x01022f8c
   int ToLower();  // 0x01024000
   uint ToLower(unsigned char);  // 0x01022fec
   int ToString(long long);  // 0x01022efc

@@ -72,7 +72,7 @@ void Ogre::ProgressBarIn3D::intersectRay(Ogre::IntersectType, Ogre::Ray const&, 
 {
 }
 
-void Ogre::ProgressBarIn3D::getAnchorWorldMatrix(int)
+undefined4 Ogre::ProgressBarIn3D::getAnchorWorldMatrix(int)
 {
 }
 

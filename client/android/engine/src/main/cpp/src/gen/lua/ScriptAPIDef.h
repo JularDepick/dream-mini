@@ -7,6 +7,7 @@
 #include "gen/prelude.h"
 #include "gen/types.h"
 
+// 0x00 两个整数, 0x08 起八个 libstdc++ COW std::string.
 class ScriptAPIDef
 {
 public:
@@ -14,38 +15,29 @@ public:
   ScriptAPIDef(ScriptAPIDef const&);
   ~ScriptAPIDef();
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[2];
-  // f0002_unknown: width unknown (guess)
-  unsigned char _pad_0002[1];
-  // f0003_unknown: width unknown (guess)
-  unsigned char _pad_0003[1];
-  unsigned int f0004_u32;  // certain
-  unsigned int f0008_u32;  // certain
-  unsigned int f000c_u32;  // high
-  unsigned int f0010_u32;  // high
-  unsigned int f0014_u32;  // high
-  unsigned int f0018_u32;  // high
-  unsigned int f001c_u32;  // high
-  unsigned int f0020_u32;  // high
+  unsigned int f0000_i32;  // certain
+  unsigned int f0004_i32;  // certain
+  unsigned int f0008_str;  // certain
+  unsigned int f000c_str;  // high
+  unsigned int f0010_str;  // high
+  unsigned int f0014_str;  // high
+  unsigned int f0018_str;  // high
+  unsigned int f001c_str;  // high
+  unsigned int f0020_str;  // high
 };
 
-// 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
-// pack(1) so that the compiler does not insert padding of its own: the
-// recovered offsets are the ground truth, not the host ABI.
 #pragma pack(push, 1)
 struct ScriptAPIDef_layout32
 {
-  unsigned char _pad_0000[2];
-  unsigned char _pad_0002[1];
-  unsigned char _pad_0003[1];
-  unsigned int f0004_u32;
-  unsigned int f0008_u32;
-  unsigned int f000c_u32;
-  unsigned int f0010_u32;
-  unsigned int f0014_u32;
-  unsigned int f0018_u32;
-  unsigned int f001c_u32;
-  unsigned int f0020_u32;
+  unsigned int f0000_i32;
+  unsigned int f0004_i32;
+  unsigned int f0008_str;
+  unsigned int f000c_str;
+  unsigned int f0010_str;
+  unsigned int f0014_str;
+  unsigned int f0018_str;
+  unsigned int f001c_str;
+  unsigned int f0020_str;
 };
 #pragma pack(pop)
 #endif

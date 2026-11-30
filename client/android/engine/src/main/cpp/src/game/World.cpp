@@ -410,8 +410,10 @@ int World::getBlock(uintptr_t p1, uintptr_t v2, uintptr_t v3) {
 }
 
 // ---- getBlockMaterial @ 009ddbd4  (_ZN5World16getBlockMaterialERK6WCoord)
-void World::getBlockMaterial(uintptr_t p1) {
-  uintptr_t __b_p1 = (uintptr_t)p1;
+// 形参类型必须是 WCoord const&: 原库真 mangle 即 RK6WCoord, 用 uintptr_t 会落成
+// 另一个重载符号(且多占一个虚表槽), 与 PhysicsLocoMotion 的 asm 绑定和链接需求都对不上.
+void World::getBlockMaterial(WCoord const& p1) {
+  (void)p1;
   uint32_t uVar1;
   uint32_t uVar2;
 
@@ -546,11 +548,12 @@ uint8_t * World::getBlockLight(uintptr_t p1) {
 }
 
 // ---- isBlockNormalCube @ 009dddd8  (_ZN5World17isBlockNormalCubeERK6WCoord)
-void World::isBlockNormalCube(uintptr_t p1) {
+/* 原库 Thumb 14 字节: push {r3,lr}; ldr r3,[r0]; ldr r3,[r3,#0x3c]; blx r3; bl isNormalCube;
+ * pop {r3,pc}. pop 之前没有清零 r0, 末次调用的 r0 原样返回, 故返回类型是 bool 而非 void. */
+bool World::isBlockNormalCube(uintptr_t p1) {
   uintptr_t __b_p1 = (uintptr_t)p1;
   ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x3c)))();
-  stub_BlockMaterial_isNormalCube();
-  return;
+  return stub_BlockMaterial_isNormalCube() != 0;
 }
 
 // ---- replaceBlock @ 009ddde8  (_ZN5World12replaceBlockEiiiii)
@@ -11065,12 +11068,15 @@ void World::setRemoteMode(bool b1) {
 }
 
 // ---- isRemoteMode @ 009eb7a0  (_ZN5World12isRemoteModeEv)
-void World::isRemoteMode() {
-  if (*(char *)(((uintptr_t)this) + iRam009eb7b4) == '\0') {
-    stub_RecordPkgManager_getInstance();
-    stub_RecordPkgManager_isRecordPlaying();
+/* 原库 Thumb 24 字节 (含字面池 0x5bc): push {r3,lr}; ldr r3,[pc,#0x10]; ldrb r0,[r0,r3];
+ * cmp r0,#0; bne .ret; bl getInstance; bl isRecordPlaying; .ret: pop {r3,pc}.
+ * 两条分支都以 r0 返回 (标志字节或 isRecordPlaying 的返回值), 故返回类型是 bool 而非 void. */
+bool World::isRemoteMode() {
+  if (*(char *)(((uintptr_t)this) + iRam009eb7b4) != '\0') {
+    return true;
   }
-  return;
+  stub_RecordPkgManager_getInstance();
+  return stub_RecordPkgManager_isRecordPlaying() != 0;
 }
 
 // ---- onServer @ 009eb7b8  (_ZN5World8onServerEv)

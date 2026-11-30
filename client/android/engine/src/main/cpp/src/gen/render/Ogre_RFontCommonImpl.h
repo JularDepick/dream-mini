@@ -41,7 +41,9 @@ public:
   void getGlyph(unsigned short, Ogre::FontGlyphSlot&);  // 0x01034810
   void initFontCache(Ogre::UIRenderer*);  // 0x010346d0
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
+  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
+
   unsigned int f0004_u32;  // certain
   unsigned int f0008_u32;  // certain
   unsigned char _pad_000c[4];

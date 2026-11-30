@@ -21,10 +21,12 @@ public:
   virtual void seek(unsigned int);  // vt[4]
   virtual undefined4 tell();  // vt[5]
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
-  unsigned int f0004_u32;  // certain
-  unsigned int f0008_u32;  // certain
-  unsigned int f000c_u32;  // certain
+  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
+  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
+
+  unsigned int mLength;                    // 0x04, certain
+  unsigned char const* mData;              // 0x08, certain
+  unsigned int mOffset;                    // 0x0c, certain
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -34,9 +36,9 @@ public:
 struct physx_PxDefaultMemoryInputData_layout32
 {
   unsigned char _pad_0000[4];
-  unsigned int f0004_u32;
-  unsigned int f0008_u32;
-  unsigned int f000c_u32;
+  unsigned int mLength;
+  unsigned int mData;
+  unsigned int mOffset;
 };
 #pragma pack(pop)
 }

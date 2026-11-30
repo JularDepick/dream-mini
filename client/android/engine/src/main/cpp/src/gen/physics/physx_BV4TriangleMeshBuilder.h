@@ -21,7 +21,9 @@ public:
   virtual void saveMidPhaseStructure(physx::PxOutputStream&, bool);  // vt[4]
   virtual void onMeshIndexFormatChange();  // vt[5]
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
+  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
+
   // f0004_unknown: width unknown (guess)
   unsigned char _pad_0004[2];
   unsigned char f0006_u8;  // certain

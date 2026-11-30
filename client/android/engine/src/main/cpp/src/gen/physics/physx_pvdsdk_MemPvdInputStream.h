@@ -18,9 +18,9 @@ public:
   bool read(unsigned char*, unsigned int&);  // 0x01613bdc
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[4];
-  unsigned int f0004_u32;  // high
-  unsigned int f0008_u32;  // guess
-  unsigned char f000c_u8;  // high
+  unsigned char const* mData;  // 0x04, high: 当前读位置
+  unsigned char const* mEnd;   // 0x08, guess: 缓冲末尾
+  unsigned char mOpen;         // 0x0c, high: 仍有数据可读
   unsigned char _pad_000d[3];  // tail to sizeof
 };
 
@@ -31,9 +31,9 @@ public:
 struct physx_pvdsdk_MemPvdInputStream_layout32
 {
   unsigned char _pad_0000[4];
-  unsigned int f0004_u32;
-  unsigned int f0008_u32;
-  unsigned char f000c_u8;
+  unsigned int mData;
+  unsigned int mEnd;
+  unsigned char mOpen;
   unsigned char _pad_000d[3];
 };
 #pragma pack(pop)

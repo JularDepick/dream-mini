@@ -57,8 +57,9 @@ undefined4 Ogre::PixelUtil::getFormatName(Ogre::PixelFormat)
   return (undefined4)0;
 }
 
-void Ogre::PixelUtil::getMemorySize(unsigned int, unsigned int, unsigned int, Ogre::PixelFormat)
+undefined4 Ogre::PixelUtil::getMemorySize(unsigned int, unsigned int, unsigned int, Ogre::PixelFormat)
 {
+  return (undefined4)0;
 }
 
 int Ogre::PixelUtil::getNumElemBits(Ogre::PixelFormat)

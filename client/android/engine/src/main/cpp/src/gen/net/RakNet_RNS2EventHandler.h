@@ -9,17 +9,19 @@
 
 namespace RakNet {
 
+/* 无数据成员的纯接口: sizeof = 4 (仅虚表指针), 作为 RakPeer 的第二基类落在 +4,
+ * 与原库次虚表 offset-to-top = -4 一致. 原先误抄 RakPeerInterface 前三个纯虚,
+ * 且带 0x100 字节占位存储, 会把 RakPeer 全字段整体后移, 已按 _ZTV...RNS2EventHandler
+ * (28 字节 = 8 字节表头 + 5 槽) 与 0101ddf4/0101dd7c/010176b0 三个 thunk 的落点修正. */
 class RNS2EventHandler
 {
 public:
   RNS2EventHandler();
   // ---- virtual functions, in vtable slot order ----
   virtual ~RNS2EventHandler();  // vt[0..1]
-  virtual undefined4 Startup(unsigned int, RakNet::SocketDescriptor*, unsigned int, int) = 0;  // vt[2] descendant own=__cxa_pure_virtual
-  virtual undefined4 InitializeSecurity(char const*, char const*, bool) = 0;  // vt[3] descendant own=__cxa_pure_virtual
-  virtual void DisableSecurity() = 0;  // vt[4] descendant own=__cxa_pure_virtual
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
+  virtual void OnRNS2Recv(RakNet::RNS2RecvStruct*) = 0;  // vt[2]
+  virtual void DeallocRNS2RecvStruct(RakNet::RNS2RecvStruct*, char const*, unsigned int) = 0;  // vt[3]
+  virtual int AllocRNS2RecvStruct(char const*, unsigned int) = 0;  // vt[4]
 };
 }
 

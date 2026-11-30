@@ -20,7 +20,9 @@ public:
   // ---- non-virtual member functions ----
   undefined4 GetPxArticulationJoint();  // 0x00b1a9f8
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
+  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
+
   unsigned int f0004_u32;  // certain
 };
 

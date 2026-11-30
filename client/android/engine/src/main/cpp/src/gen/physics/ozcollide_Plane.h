@@ -18,8 +18,10 @@ public:
   void fromPointAndNormal(ozcollide::Vec3f const&, ozcollide::Vec3f const&);  // 0x01191d70
   void fromPoints(ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Vec3f const&);  // 0x01191b04
   void fromPointsNN(ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Vec3f const&);  // 0x01191c6c
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
+  // ---- 4 字节值槽: 原库按 dword 索引读写(normal.xyz + d); 用 float 数组保持 32 位步长 ----
+  float mNormal[3];
+  float mD;
+  unsigned char _opaque[0x100 - 16];
 };
 }
 

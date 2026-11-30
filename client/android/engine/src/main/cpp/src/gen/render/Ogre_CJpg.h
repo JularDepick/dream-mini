@@ -12,19 +12,17 @@ namespace Ogre {
 class CJpg
 {
 public:
-  CJpg();
-  // ---- non-virtual member functions ----
-  void bgr_flip_rgb(unsigned char*, int, int);  // 0x00e739e8
-  void jpgmem_to_rgb(unsigned char*, int, unsigned char**, int*, int*, int*, int*);  // 0x00e73a70
-  void jpgmem_to_rgba(unsigned char const*, int, unsigned char**, int*, int*, int*, int*);  // 0x00e73b98
-  int load_jpg_to_rgb(char const*, unsigned char**, int*, int*, int*, int*);  // 0x00e73d08
-  int load_jpg_to_rgba(char const*, unsigned char**, int*, int*, int*, int*);  // 0x00e73dec
-  void load_mem_to_rgba(unsigned char const*, unsigned int, unsigned char**, int*, int*, int*, int*);  // 0x00e73dc4
-  void read_file_to_mem(char const*, unsigned char**, int*);  // 0x00e73a0c
-  void rgb_mem_flip_y(unsigned char*, int, int, int);  // 0x00e73d68
-  int save_jpg_to_png(char const*, char const*);  // 0x00e73e4c
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
+  // 全部方法为静态成员: 原库调用链无 this 实参 (load_jpg_to_rgb 的 r0 即文件名).
+  // ---- static member functions ----
+  static void bgr_flip_rgb(unsigned char*, int, int);  // 0x00e739e8
+  static int jpgmem_to_rgb(unsigned char*, int, unsigned char**, int*, int*, int*, int*);  // 0x00e73a70 (返回 0/1/2, 反汇编证实)
+  static int jpgmem_to_rgba(unsigned char const*, int, unsigned char**, int*, int*, int*, int*);  // 0x00e73b98 (返回 0/1/2, 反汇编证实)
+  static int load_jpg_to_rgb(char const*, unsigned char**, int*, int*, int*, int*);  // 0x00e73d08
+  static int load_jpg_to_rgba(char const*, unsigned char**, int*, int*, int*, int*);  // 0x00e73dec
+  static void load_mem_to_rgba(unsigned char const*, unsigned int, unsigned char**, int*, int*, int*, int*);  // 0x00e73dc4
+  static int read_file_to_mem(char const*, unsigned char**, int*);  // 0x00e73a0c (返回值由 load_jpg_to_rgb 反汇编证实)
+  static void rgb_mem_flip_y(unsigned char*, int, int, int);  // 0x00e73d68
+  static int save_jpg_to_png(char const*, char const*);  // 0x00e73e4c
 };
 }
 

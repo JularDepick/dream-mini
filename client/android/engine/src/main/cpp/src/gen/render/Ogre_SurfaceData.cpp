@@ -40,8 +40,10 @@ void Ogre::SurfaceData::deleteThis()
 {
 }
 
-void Ogre::SurfaceData::getMemStat(MemStat&)
+// 返回值签名修正: 原库 0x00eef694 前后该虚槽返回字节数, 由 TextureData::getMemStat 累加.
+undefined4 Ogre::SurfaceData::getMemStat(MemStat&)
 {
+  return (undefined4)0;
 }
 
 void Ogre::SurfaceData::alphaBlend(unsigned int, unsigned int, Ogre::SurfaceData const*, unsigned int, unsigned int, unsigned int, unsigned int)
@@ -77,9 +79,14 @@ void Ogre::SurfaceData::getPixel(void*, unsigned int, unsigned int, unsigned int
 {
 }
 
-int Ogre::SurfaceData::getRowBits(unsigned int, unsigned int)
+// ---- getRowBits @ 00eef144 ----
+// 返回 (data + row * f001c_rowStride + layer * f0020_layerStride);
+// 原库按 32 位语义计算, 直接以 int 返回.
+int Ogre::SurfaceData::getRowBits(unsigned int row, unsigned int layer)
 {
-  return (int)0;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(mData))
+       + static_cast<int>(row) * static_cast<int>(mRowPitch)
+       + static_cast<int>(layer) * static_cast<int>(mLayerPitch);
 }
 
 bool Ogre::SurfaceData::init(Ogre::PixelFormat, unsigned int, unsigned int, unsigned int)
@@ -117,12 +124,11 @@ void Ogre::SurfaceData::setPixel(void const*, unsigned int, unsigned int, unsign
 unsigned int Ogre::SurfaceData::m_RTTI = 0;
 
 static_assert(sizeof(Ogre::Ogre_SurfaceData_layout32) == 40, "sizeof mismatch for Ogre::SurfaceData");
-static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, f0004_u32) == 4, "offset mismatch");
-static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, f0008_u32) == 8, "offset mismatch");
-static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, f000c_u32) == 12, "offset mismatch");
-static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, f0010_u32) == 16, "offset mismatch");
-static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, f0014_u32) == 20, "offset mismatch");
-static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, f0018_u32) == 24, "offset mismatch");
-static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, f001c_u32) == 28, "offset mismatch");
-static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, f0020_u32) == 32, "offset mismatch");
-static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, f0024_ptr) == 36, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, mFormat) == 0x08, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, mWidth) == 0x0c, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, mHeight) == 0x10, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, mDepth) == 0x14, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, mElemBytes) == 0x18, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, mRowPitch) == 0x1c, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, mLayerPitch) == 0x20, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, mData) == 0x24, "offset mismatch");

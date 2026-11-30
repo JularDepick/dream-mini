@@ -7,6 +7,21 @@
 #include "ClientActor.h"
 #include "ca_globals.h"
 
+// ---- save @ 虚表槽 0  (_ZN11ClientActor4saveEm)
+// 头里标为纯虚(原库 vt[0] 是 __cxa_pure_virtual), 但 ClientActorProjectile::save 用
+// 限定名显式调基类版本(与 enterWorld/tick/update 同形), 原库基类因此必须有实体,
+// 否则原库自身也无法链接. 这里补同形空实现, 真实序列化待后续批次.
+void ClientActor::save(uintptr_t p1) {
+  (void)p1;
+}
+
+// ---- load @ 虚表槽 2  (_ZN11ClientActor4loadEmi)
+// 同上: 被 ClientActorProjectile::load 限定名调用, 原库基类有实体.
+void ClientActor::load(uintptr_t p1, int p2) {
+  (void)p1;
+  (void)p2;
+}
+
 // ---- needSaveInChunk @ 0067fae4  (_ZN11ClientActor15needSaveInChunkEv)
 uint32_t ClientActor::needSaveInChunk() {
   return 1;
@@ -3600,7 +3615,7 @@ void ClientActor::setMotionChange(uintptr_t p1, bool b2, bool b3) {
 }
 
 // ---- mountActor @ 00d51fc0  (_ZN11ClientActor10mountActorEPS_bi)
-int ClientActor::mountActor(uintptr_t p1, bool b2, int n3) {
+int ClientActor::mountActor(ClientActor *p1, bool b2, int n3) {
   uintptr_t __b_p1 = (uintptr_t)p1;
   int iVar1;
   int *piVar2;

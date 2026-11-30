@@ -9,6 +9,15 @@
 
 namespace RakNet {
 
+// 布局地面真值 (32 位镜像, 三条独立证据交叉一致):
+//   GetFirstBindableIP @0x1032004  sub sp,#0xcc; 数组从 sp 到 sp+0xc8, 循环 add r4,#0x14
+//                                  -> SystemAddress[10] 共 200 字节, 元素步长 0x14
+//   SystemAddress ctor @0x1016630  memset(r0,0,0x10); strh #2 [r0]; strh #0xffff [r0,#0x12]; strh #0 [r0,#0x10]
+//                                  -> 最后一个字段落在 0x12..0x13, sizeof >= 0x14
+//   SetPortHostOrder @0x1016494    写 [r0,#2] 与 [r0,#0x10] 两个半字; operator= 只 memcpy 0x10 字节再搬 0x10/0x12 两个半字
+//   RakPeer 整对象搬移             memcpy(dst, src, 0x14)
+// 即 sockaddr_in (0x00..0x0f) + port@0x10 + debugPort@0x12, sizeof = 0x14 = 20;
+// 旧头的 0x14..0x27 二十字节是幻影填充, 会让按值传参与数组下标整体错位.
 class SystemAddress
 {
 public:
@@ -37,14 +46,13 @@ public:
   void ToString(bool, char*, char);  // 0x010165f8
   void ToString_Old(bool, char*, char);  // 0x01016580
   undefined4 size();  // 0x0101650c
-  // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[2];
-  unsigned short f0002_u16;  // high
-  unsigned int f0004_u32;  // high
-  unsigned char _pad_0008[8];
-  unsigned short f0010_u16;  // certain
-  unsigned short f0012_u16;  // certain
-  unsigned char _pad_0014[20];  // tail to sizeof
+  // ---- fields (32 位镜像偏移 / 类型 / 证据) ----
+  unsigned short f0000_u16;  // 0x00 sin_family, ctor 写 2 (AF_INET), GetIPVersion 比较 2
+  unsigned short f0002_u16;  // 0x02 sin_port, 网络序 (GetPortNetworkOrder 直读)
+  unsigned int f0004_u32;  // 0x04 sin_addr, ToInteger 从 +4 起算 4 字节
+  unsigned char f0008_u8x8[8];  // 0x08..0x0f sin_zero, ctor 的 memset 0x10 覆盖到这里
+  unsigned short f0010_u16;  // 0x10 port, 主机序 (SetPortHostOrder 第二处写)
+  unsigned short f0012_u16;  // 0x12 debugPort, 未指定时 0xffff
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -53,15 +61,20 @@ public:
 #pragma pack(push, 1)
 struct RakNet_SystemAddress_layout32
 {
-  unsigned char _pad_0000[2];
+  unsigned short f0000_u16;
   unsigned short f0002_u16;
   unsigned int f0004_u32;
-  unsigned char _pad_0008[8];
+  unsigned char f0008_u8x8[8];
   unsigned short f0010_u16;
   unsigned short f0012_u16;
-  unsigned char _pad_0014[20];
 };
 #pragma pack(pop)
 }
 
+
+// 布局下界由反编译的 param_1 偏移 + 字段宽度给出, 越界写在编译期失败.
+static_assert(sizeof(RakNet::SystemAddress) >= 20, "layout below decompiled lower bound");
+static_assert(sizeof(RakNet::RakNet_SystemAddress_layout32) == 20, "sizeof mismatch after layout extend");
+// 本类无指针成员, 两个 ABI 的 sizeof 都必须精确等于 0x14 (GetFirstBindableIP 的 0x14 步长).
+static_assert(sizeof(RakNet::SystemAddress) == 20, "sizeof 必须精确等于 0x14");
 #endif

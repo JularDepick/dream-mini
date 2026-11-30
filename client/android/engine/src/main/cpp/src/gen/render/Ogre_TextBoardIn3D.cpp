@@ -68,7 +68,7 @@ void Ogre::TextBoardIn3D::intersectRay(Ogre::IntersectType, Ogre::Ray const&, fl
 {
 }
 
-void Ogre::TextBoardIn3D::getAnchorWorldMatrix(int)
+undefined4 Ogre::TextBoardIn3D::getAnchorWorldMatrix(int)
 {
 }
 

@@ -17,7 +17,12 @@ public:
   virtual ~JointSphericalLocoMotion();  // vt[0..1]
   virtual void tick();  // vt[2]
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[36];  // tail to sizeof
+  unsigned char _pad_0008[12];
+  float mQuatX;        // 0x14
+  float mQuatY;        // 0x18
+  float mQuatZ;        // 0x1c
+  float mQuatW;        // 0x20
+  float mLimit;        // 0x24
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -27,7 +32,13 @@ public:
 struct JointSphericalLocoMotion_layout32
 {
   unsigned int f0000_vfptr;
-  unsigned char _pad_0004[36];
+  unsigned int f0004_u32;
+  unsigned char _pad_0008[12];
+  unsigned int mQuatX;
+  unsigned int mQuatY;
+  unsigned int mQuatZ;
+  unsigned int mQuatW;
+  unsigned int mLimit;
 };
 #pragma pack(pop)
 #endif

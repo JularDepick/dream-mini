@@ -7,9 +7,9 @@
 
 namespace RakNet {
 undefined4 ConnectionAttemptLoop(void*);  // 0x0102e794
-void GetTime();  // 0x010123d8
-void GetTimeMS();  // 0x010123f0
-void GetTimeUS();  // 0x010123d0
+unsigned long long GetTime();  // 0x010123d8  64 位微秒/1000
+unsigned int GetTimeMS();  // 0x010123f0  32 位毫秒
+unsigned long long GetTimeUS();  // 0x010123d0  64 位微秒
 uint GreaterThan(unsigned long long, unsigned long long);  // 0x01012408
 undefined4 LessThan(unsigned long long, unsigned long long);  // 0x0101241c
 bool NonNumericHostString(char const*);  // 0x01016390
@@ -27,10 +27,10 @@ undefined4 _DLMallocMMap(unsigned int);  // 0x010159f8
 undefined4 _DLMallocMUnmap(void*, unsigned int);  // 0x01015a00
 void _RakFree(void*);  // 0x01015a24
 void _RakFree_Ex(void*, char const*, unsigned int);  // 0x01015a2c
-void _RakMalloc(unsigned int);  // 0x01015a04
-void _RakMalloc_Ex(unsigned int, char const*, unsigned int);  // 0x01015a0c
-void _RakRealloc(void*, unsigned int);  // 0x01015a14
-void _RakRealloc_Ex(void*, unsigned int, char const*, unsigned int);  // 0x01015a1c
+void* _RakMalloc(unsigned int);  // 0x01015a04
+void* _RakMalloc_Ex(unsigned int, char const*, unsigned int);  // 0x01015a0c
+void* _RakRealloc(void*, unsigned int);  // 0x01015a14
+void* _RakRealloc_Ex(void*, unsigned int, char const*, unsigned int);  // 0x01015a1c
 }
 
 #endif

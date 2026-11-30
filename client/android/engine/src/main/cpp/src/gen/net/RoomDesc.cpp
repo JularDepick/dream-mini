@@ -2,6 +2,7 @@
 // class: RoomDesc
 #include "gen/net/RoomDesc.h"
 #include "gen/net/netrt.h"
+#include "gen/net/netrt_string_cow.h"
 
 // ---- RoomDesc @ 0084f964
 RoomDesc::RoomDesc()
@@ -69,60 +70,21 @@ RoomDesc::RoomDesc(RoomDesc&& p1)
 // ---- ~RoomDesc @ 008505f8
 RoomDesc::~RoomDesc()
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  int32_t iVar3 = 0;
-  uint8_t auStack_14[4];
-  iVar2 = ((uint32_t)__unres());
-  iVar3 = __nf<int32_t>(this, 0x84) + -0xc;
-  if ((iVar3 != iVar2) && (iVar1 = __unres(__nf<int32_t>(this, 0x84) + -4,0xffffffff), iVar1 < 1)) {
-  __unres(iVar3,auStack_14);
-  }
-  iVar3 = __nf<int32_t>(this, 0x80) + -0xc;
-  if ((iVar3 != iVar2) && (iVar1 = __unres(__nf<int32_t>(this, 0x80) + -4,0xffffffff), iVar1 < 1)) {
-  __unres(iVar3,auStack_14);
-  }
-  iVar3 = __nf<int32_t>(this, 0x7c) + -0xc;
-  if ((iVar3 != iVar2) && (iVar1 = __unres(__nf<int32_t>(this, 0x7c) + -4,0xffffffff), iVar1 < 1)) {
-  __unres(iVar3,auStack_14);
-  }
-  iVar3 = __nf<int32_t>(this, 0x78) + -0xc;
-  if ((iVar3 != iVar2) && (iVar1 = __unres(__nf<int32_t>(this, 0x78) + -4,0xffffffff), iVar1 < 1)) {
-  __unres(iVar3,auStack_14);
-  }
-  iVar3 = __nf<int32_t>(this, 0x74) + -0xc;
-  if ((iVar3 != iVar2) && (iVar1 = __unres(__nf<int32_t>(this, 0x74) + -4,0xffffffff), iVar1 < 1)) {
-  __unres(iVar3,auStack_14);
-  }
-  iVar3 = __nf<int32_t>(this, 0x6c) + -0xc;
-  if ((iVar3 != iVar2) && (iVar1 = __unres(__nf<int32_t>(this, 0x6c) + -4,0xffffffff), iVar1 < 1)) {
-  __unres(iVar3,auStack_14);
-  }
-  iVar3 = __nf<int32_t>(this, 0x64) + -0xc;
-  if ((iVar3 != iVar2) && (iVar1 = __unres(__nf<int32_t>(this, 0x64) + -4,0xffffffff), iVar1 < 1)) {
-  __unres(iVar3,auStack_14);
-  }
-  iVar3 = __nf<int32_t>(this, 0x30) + -0xc;
-  if ((iVar3 != iVar2) && (iVar1 = __unres(__nf<int32_t>(this, 0x30) + -4,0xffffffff), iVar1 < 1)) {
-  __unres(iVar3,auStack_14);
-  }
-  iVar3 = __nf<int32_t>(this, 0x2c) + -0xc;
-  if ((iVar3 != iVar2) && (iVar1 = __unres(__nf<int32_t>(this, 0x2c) + -4,0xffffffff), iVar1 < 1)) {
-  __unres(iVar3,auStack_14);
-  }
-  iVar3 = __nf<int32_t>(this, 0x24) + -0xc;
-  if ((iVar3 != iVar2) && (iVar1 = __unres(__nf<int32_t>(this, 0x24) + -4,0xffffffff), iVar1 < 1)) {
-  __unres(iVar3,auStack_14);
-  }
-  iVar3 = __nf<int32_t>(this, 0x20) + -0xc;
-  if ((iVar3 != iVar2) && (iVar1 = __unres(__nf<int32_t>(this, 0x20) + -4,0xffffffff), iVar1 < 1)) {
-  __unres(iVar3,auStack_14);
-  }
-  iVar3 = __nf<int32_t>(this, 0x1c) + -0xc;
-  if ((iVar3 != iVar2) && (iVar2 = __unres(__nf<int32_t>(this, 0x1c) + -4,0xffffffff), iVar2 < 1)) {
-  __unres(iVar3,auStack_14);
-  }
-  return;
+  // 反编译的 dispose 顺序 (成员逆序): 0x84,0x80,0x7c,0x78,0x74,0x6c,0x64,0x30,
+  // 0x2c,0x24,0x20,0x1c 共 12 个 std::string 数据指针槽; 每槽都是
+  // "空串 rep 跳过, 否则引用计数减一, 旧值 <= 0 才归还 rep".
+  netrt::cow::dispose_slot((netrt::cow::Slot *)&f0084_u32);
+  netrt::cow::dispose_slot((netrt::cow::Slot *)&f0080_u32);
+  netrt::cow::dispose_slot((netrt::cow::Slot *)&f007c_u32);
+  netrt::cow::dispose_slot((netrt::cow::Slot *)&f0078_u32);
+  netrt::cow::dispose_slot((netrt::cow::Slot *)&f0074_u32);
+  netrt::cow::dispose_slot((netrt::cow::Slot *)&f006c_u32);
+  netrt::cow::dispose_slot((netrt::cow::Slot *)&f0064_u32);
+  netrt::cow::dispose_slot((netrt::cow::Slot *)&f0030_u32);
+  netrt::cow::dispose_slot((netrt::cow::Slot *)&f002c_u32);
+  netrt::cow::dispose_slot((netrt::cow::Slot *)&f0024_u32);
+  netrt::cow::dispose_slot((netrt::cow::Slot *)&f0020_u32);
+  netrt::cow::dispose_slot((netrt::cow::Slot *)&f001c_u32);
 }
 
 static_assert(sizeof(RoomDesc_layout32) == 160, "sizeof mismatch for RoomDesc");

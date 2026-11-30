@@ -2937,5 +2937,9 @@ extern "C" int stub_ClientAccountMgr_getSvrTime(...);
 extern "C" unsigned int stub_d_jsonxx_Object_get;
 extern "C" unsigned int stub_d_jsonxx_Array_get;
 extern "C" int stub_Ogre_FileManager_openStdioFile(...);
+extern "C" int stub_ModManager_tryGetBiomeDef(...);
+extern "C" int stub_CameraModel_isShowMoveDir(...);
+extern "C" int stub_CameraModel_showMoveDir(...);
+extern "C" int stub_GameCamera_setMode(...);
 
 #endif

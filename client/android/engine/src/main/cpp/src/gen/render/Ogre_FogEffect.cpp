@@ -72,7 +72,7 @@ void Ogre::FogEffect::intersectRay(Ogre::IntersectType, Ogre::Ray const&, float*
 {
 }
 
-void Ogre::FogEffect::getAnchorWorldMatrix(int)
+undefined4 Ogre::FogEffect::getAnchorWorldMatrix(int)
 {
 }
 

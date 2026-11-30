@@ -9,6 +9,36 @@
 
 namespace RakNet {
 
+class BitStream;
+
+// 哈夫曼树节点, 32 位镜像 sizeof = 0x14:
+//   GenerateFromFrequencyTable @0x1031a8c 的 new(0x14); 字段
+//   value@0x00 weight@0x04 left@0x08 right@0x0c parent@0x10
+struct HuffmanEncodingTreeNode
+{
+  unsigned char value;  // 0x00
+  unsigned int weight;  // 0x04
+  HuffmanEncodingTreeNode *left;  // 0x08
+  HuffmanEncodingTreeNode *right;  // 0x0c
+  HuffmanEncodingTreeNode *parent;  // 0x10
+};
+
+// 编码表一项, 32 位镜像里占 8 字节: code@0 codeLength@4(位长)
+struct HuffmanEncodingTableEntry
+{
+  unsigned char *code;
+  unsigned short codeLength;
+  unsigned short _pad;
+};
+
+// 原库的有序表是 DataStructures::LinkedList<HuffmanEncodingTreeNode*> (按 weight 升序),
+// 该容器在重建侧尚未还原; 这里用等价定长数组代替: 最多 256 个叶子, 合并只减不增.
+struct HuffmanSortedList
+{
+  unsigned int count;
+  HuffmanEncodingTreeNode *items[256];
+};
+
 class HuffmanEncodingTree
 {
 public:
@@ -20,12 +50,13 @@ public:
   void EncodeArray(unsigned char*, unsigned int, RakNet::BitStream*);  // 0x010315a0
   void FreeMemory();  // 0x010317b0
   void GenerateFromFrequencyTable(unsigned int*);  // 0x01031a8c
-  void InsertNodeIntoSortedList(HuffmanEncodingTreeNode*, _cg_tmpl_DataStructures_LinkedList_HuffmanEncodingTreeNode);  // 0x01031968
-  // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[1];
-  // f0001_unknown: width unknown (guess)
-  unsigned char _pad_0001[3];  // tail to sizeof
-  unsigned char _pad_0004[2048];  // 0x0004..0x0803
+  void InsertNodeIntoSortedList(HuffmanEncodingTreeNode*, RakNet::HuffmanSortedList*);  // 0x01031968
+  // ---- fields (32 位镜像偏移 / 类型 / 证据) ----
+  // root@0x00; encodingTable@0x04 起 256 项, 每项 8 字节. 证据: EncodeArray @0x10315a0
+  //   ldrb r2,[r4]; lsls r2,r2,#3; adds r2,r6,r2; ldr r1,[r2,#4]; ldrh r2,[r2,#8]
+  // 32 位 sizeof = 0x04 + 256*8 = 0x804 = 2052; 64 位指针 8 字节, 由编译器重排.
+  HuffmanEncodingTreeNode *root;
+  HuffmanEncodingTableEntry encodingTable[256];
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -34,15 +65,22 @@ public:
 #pragma pack(push, 1)
 struct RakNet_HuffmanEncodingTree_layout32
 {
-  unsigned char _pad_0000[1];
-  unsigned char _pad_0001[3];
-  unsigned char _pad_0004[2048];  // 0x0004..0x0803
+  unsigned int f0000_root;
+  unsigned char f0004_entries[2048];  // 0x0004..0x0803, 256 项 * 8 字节
 };
 #pragma pack(pop)
 }
 
 
 // 布局下界由反编译的 param_1 偏移 + 字段宽度给出, 越界写在编译期失败.
+static_assert(sizeof(RakNet::RakNet_HuffmanEncodingTree_layout32) == 2052, "sizeof mismatch for RakNet::HuffmanEncodingTree");
 static_assert(sizeof(RakNet::HuffmanEncodingTree) >= 2052, "layout below decompiled lower bound");
-static_assert(sizeof(RakNet::RakNet_HuffmanEncodingTree_layout32) == 2052, "sizeof mismatch after layout extend");
+#if UINTPTR_MAX == 0xffffffffu
+static_assert(sizeof(RakNet::HuffmanEncodingTree) == 2052, "32 位镜像 sizeof 必须精确等于 0x804");
+static_assert(sizeof(RakNet::HuffmanEncodingTreeNode) == 20, "节点必须是 new(0x14)");
+static_assert(offsetof(RakNet::HuffmanEncodingTreeNode, weight) == 4, "weight 必须在 0x04");
+static_assert(offsetof(RakNet::HuffmanEncodingTreeNode, left) == 8, "left 必须在 0x08");
+static_assert(offsetof(RakNet::HuffmanEncodingTreeNode, right) == 12, "right 必须在 0x0c");
+static_assert(offsetof(RakNet::HuffmanEncodingTreeNode, parent) == 16, "parent 必须在 0x10");
+#endif
 #endif

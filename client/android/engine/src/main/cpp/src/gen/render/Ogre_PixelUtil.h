@@ -25,7 +25,7 @@ public:
   int getFormatForBitDepths(Ogre::PixelFormat, unsigned short, unsigned short);  // 0x00e77e18
   int getFormatFromName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, bool, bool);  // 0x00e77d0c
   undefined4 getFormatName(Ogre::PixelFormat);  // 0x00e77ca8
-  void getMemorySize(unsigned int, unsigned int, unsigned int, Ogre::PixelFormat);  // 0x00e77a40
+  undefined4 getMemorySize(unsigned int, unsigned int, unsigned int, Ogre::PixelFormat);  // 0x00e77a40, 原库返回字节数
   int getNumElemBits(Ogre::PixelFormat);  // 0x00e779f0
   undefined1 getNumElemBytes(Ogre::PixelFormat);  // 0x00e779dc
   uint hasAlpha(Ogre::PixelFormat);  // 0x00e77a1c

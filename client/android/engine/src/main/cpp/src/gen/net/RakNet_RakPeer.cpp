@@ -2,6 +2,17 @@
 // class: RakNet::RakPeer
 #include "gen/net/RakNet_RakPeer.h"
 #include "gen/net/netrt.h"
+#include "gen/net/RakNet_SimpleMutex.h"
+
+namespace {
+
+// 按字节基址取裸地址.
+inline void *raw_at(const void *base, size_t off)
+{
+  return reinterpret_cast<char *>(const_cast<char *>(reinterpret_cast<const char *>(base))) + off;
+}
+
+} // namespace
 #include "gen/net/RakNet_AddressOrGUID.h"
 #include "gen/net/RakNet_SystemAddress.h"
 #include "gen/net/RakNet_RakNetGUID.h"
@@ -15,9 +26,7 @@ RakNet::RakPeer::RakPeer()
   uintptr_t piVar4 = 0;
   uintptr_t piVar5 = 0;
   int32_t iVar6 = 0;
-  iVar2 = ((uint32_t)__unres());
-  __nf<uint32_t>(this, 0x4) = iVar2 + 0x180;
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(iVar2 + 8);
+  // +0x0 主虚表 / +0x4 次虚表指针由两个多态基类的构造函数写入, 不再手写.
   __unres(((uintptr_t)((uintptr_t)this) + 20));
   __nf<uint32_t>(this, 0x244) = 0;
   __nf<uint32_t>(this, 0x248) = 0;
@@ -155,9 +164,7 @@ RakNet::RakPeer::~RakPeer()
 {
   int32_t iVar1 = 0;
   uintptr_t piVar2 = 0;
-  iVar1 = ((uint32_t)__unres());
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(iVar1 + 8);
-  __nf<uint32_t>(this, 0x4) = iVar1 + 0x180;
+  // +0x0 / +0x4 虚表指针的改写由编译器在析构序中生成, 不再手写.
   __unres(((uintptr_t)this),0,0,3);
   __unres(((uintptr_t)this));
   __unres();
@@ -651,13 +658,13 @@ void RakNet::RakPeer::SetMaximumIncomingConnections(unsigned short n1)
 }
 
 // ---- GetMaximumIncomingConnections @ 01016bbc
-undefined4 RakNet::RakPeer::GetMaximumIncomingConnections()
+undefined4 RakNet::RakPeer::GetMaximumIncomingConnections() const
 {
   return __nf<uint32_t>(this, 0x10);
 }
 
 // ---- NumberOfConnections @ 01016dcc
-uint RakNet::RakPeer::NumberOfConnections()
+uint RakNet::RakPeer::NumberOfConnections() const
 {
   uint32_t uVar1 = 0;
   int32_t iStack_28 = 0;
@@ -952,13 +959,13 @@ if (0) {
 }
 
 // ---- IsActive @ 01016bc0
-byte RakNet::RakPeer::IsActive()
+byte RakNet::RakPeer::IsActive() const
 {
   return __nf<uint8_t>(this, 0x8) ^ 1;
 }
 
 // ---- GetConnectionList @ 01016e40
-undefined4 RakNet::RakPeer::GetConnectionList(RakNet::SystemAddress* p1, unsigned short* p2)
+undefined4 RakNet::RakPeer::GetConnectionList(RakNet::SystemAddress* p1, unsigned short* p2) const
 {
   uint32_t uVar1 = 0;
   uint32_t uStack_30 = 0;
@@ -1010,27 +1017,26 @@ undefined4 RakNet::RakPeer::GetConnectionList(RakNet::SystemAddress* p1, unsigne
 // ---- GetNextSendReceipt @ 01016cfc
 undefined4 RakNet::RakPeer::GetNextSendReceipt()
 {
-  uint32_t uVar1 = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 1272));
-  uVar1 = __nf<uint32_t>(this, 0x500);
-  __unres(((uintptr_t)((uintptr_t)this) + 1272));
-  return uVar1;
+  // 原库: SimpleMutex::Lock(0x4f8) -> 读 0x500 -> Unlock.
+  reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x4f8))->Lock();
+  uint32_t value = __nf<uint32_t>(this, 0x500);
+  reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x4f8))->Unlock();
+  return static_cast<undefined4>(value);
 }
 
 // ---- IncrementNextSendReceipt @ 01016d1c
 int RakNet::RakPeer::IncrementNextSendReceipt()
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 1272));
-  iVar2 = __nf<int32_t>(this, 0x500);
-  iVar1 = iVar2 + 1;
-  if (iVar1 == 0) {
-  iVar1 = 1;
+  // 原库: SimpleMutex::Lock(0x4f8) -> 取旧值, +1, 回 0 时跳到 1, 写回, Unlock; 返回旧值.
+  reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x4f8))->Lock();
+  int32_t old = __nf<int32_t>(this, 0x500);
+  int32_t next = old + 1;
+  if (next == 0) {
+    next = 1;
   }
-  __nf<int32_t>(this, 0x500) = iVar1;
-  __unres(((uintptr_t)((uintptr_t)this) + 1272));
-  return iVar2;
+  __nf<int32_t>(this, 0x500) = next;
+  reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x4f8))->Unlock();
+  return old;
 }
 
 // ---- Send @ 0101f758
@@ -1371,7 +1377,7 @@ void RakNet::RakPeer::DeallocatePacket(RakNet::Packet* p1)
 }
 
 // ---- GetMaximumNumberOfPeers @ 01016bc8
-undefined4 RakNet::RakPeer::GetMaximumNumberOfPeers()
+undefined4 RakNet::RakPeer::GetMaximumNumberOfPeers() const
 {
   return __nf<uint32_t>(this, 0xc);
 }
@@ -2119,7 +2125,7 @@ undefined4 RakNet::RakPeer::GetAveragePing(RakNet::AddressOrGUID n1)
 }
 
 // ---- GetLastPing @ 01018da0
-uint RakNet::RakPeer::GetLastPing(RakNet::AddressOrGUID n1)
+uint RakNet::RakPeer::GetLastPing(RakNet::AddressOrGUID n1) const
 {
   int32_t iVar1 = 0;
   uint32_t uVar2 = 0;
@@ -2151,7 +2157,7 @@ if (0) {
 }
 
 // ---- GetLowestPing @ 01018e14
-uint RakNet::RakPeer::GetLowestPing(RakNet::AddressOrGUID n1)
+uint RakNet::RakPeer::GetLowestPing(RakNet::AddressOrGUID n1) const
 {
   int32_t iVar1 = 0;
   uint32_t uVar2 = 0;
@@ -2230,7 +2236,7 @@ void RakNet::RakPeer::GetOfflinePingResponse(char** p1, unsigned int* p2)
 }
 
 // ---- GetInternalID @ 01018864
-void RakNet::RakPeer::GetInternalID(RakNet::SystemAddress n1, int n2)
+void RakNet::RakPeer::GetInternalID(RakNet::SystemAddress n1, int n2) const
 {
   uintptr_t x3 = 0;
   uintptr_t x4 = 0;
@@ -2317,7 +2323,7 @@ void RakNet::RakPeer::SetInternalID(RakNet::SystemAddress n1, int n2)
 }
 
 // ---- GetExternalID @ 01017228
-void RakNet::RakPeer::GetExternalID(RakNet::SystemAddress n1)
+void RakNet::RakPeer::GetExternalID(RakNet::SystemAddress n1) const
 {
   uintptr_t x2 = 0;
   uintptr_t x3 = 0;
@@ -2403,7 +2409,7 @@ void RakNet::RakPeer::GetExternalID(RakNet::SystemAddress n1)
 }
 
 // ---- GetMyGUID @ 01016c7c
-undefined4 RakNet::RakPeer::GetMyGUID()
+undefined4 RakNet::RakPeer::GetMyGUID() const
 {
   uintptr_t x1 = 0;
   __unres(((uintptr_t)this),x1 + 0x390,0x10);
@@ -2413,12 +2419,10 @@ undefined4 RakNet::RakPeer::GetMyGUID()
 // ---- setMyGUID @ 01016c94
 void RakNet::RakPeer::setMyGUID(RakNet::RakNetGUID n1)
 {
-  uintptr_t x2 = 0;
-  uintptr_t x3 = 0;
-  uintptr_t x4 = 0;
-  __nf<uint32_t>(this, 0x390) = x2;
-  __nf<uint32_t>(this, 0x394) = x3;
-  __nf<uint16_t>(this, 0x398) = x4;
+  // 原库: myGUID(0x10 字节 RakNetGUID) 前 10 字节写入 0x390..0x398.
+  __nf<uint32_t>(this, 0x390) = __nf<uint32_t>(&n1, 0x0);
+  __nf<uint32_t>(this, 0x394) = __nf<uint32_t>(&n1, 0x4);
+  __nf<uint16_t>(this, 0x398) = __nf<uint16_t>(&n1, 0x8);
   return;
 }
 
@@ -2459,7 +2463,7 @@ undefined4 * RakNet::RakPeer::GetMyBoundAddress(int n1)
 }
 
 // ---- GetGuidFromSystemAddress @ 0101705c
-void RakNet::RakPeer::GetGuidFromSystemAddress(RakNet::SystemAddress n1)
+void RakNet::RakPeer::GetGuidFromSystemAddress(RakNet::SystemAddress n1) const
 {
   uintptr_t x2 = 0;
   uintptr_t x3 = 0;
@@ -2525,7 +2529,7 @@ void RakNet::RakPeer::GetGuidFromSystemAddress(RakNet::SystemAddress n1)
 }
 
 // ---- GetSystemAddressFromGuid @ 01016f18
-void RakNet::RakPeer::GetSystemAddressFromGuid(RakNet::RakNetGUID n1)
+void RakNet::RakPeer::GetSystemAddressFromGuid(RakNet::RakNetGUID n1) const
 {
   uintptr_t x2 = 0;
   uintptr_t x3 = 0;
@@ -2618,7 +2622,7 @@ void RakNet::RakPeer::GetSystemAddressFromGuid(RakNet::RakNetGUID n1)
 }
 
 // ---- GetClientPublicKeyFromSystemAddress @ 01016cb4
-undefined4 RakNet::RakPeer::GetClientPublicKeyFromSystemAddress(RakNet::SystemAddress n1, char* p2)
+undefined4 RakNet::RakPeer::GetClientPublicKeyFromSystemAddress(RakNet::SystemAddress n1, char* p2) const
 {
   return 0;
 }
@@ -2705,7 +2709,7 @@ void RakNet::RakPeer::GetTimeoutTime(RakNet::SystemAddress n1)
 }
 
 // ---- GetMTUSize @ 010189e8
-void RakNet::RakPeer::GetMTUSize(RakNet::SystemAddress n1)
+void RakNet::RakPeer::GetMTUSize(RakNet::SystemAddress n1) const
 {
   uintptr_t x2 = 0;
   uintptr_t x3 = 0;
@@ -2858,7 +2862,7 @@ void RakNet::RakPeer::SetSplitMessageProgressInterval(int n1)
 }
 
 // ---- GetSplitMessageProgressInterval @ 01016ccc
-undefined4 RakNet::RakPeer::GetSplitMessageProgressInterval()
+undefined4 RakNet::RakPeer::GetSplitMessageProgressInterval() const
 {
   return __nf<uint32_t>(this, 0x3bc);
 }
@@ -3417,7 +3421,7 @@ void RakNet::RakPeer::WriteOutOfBandHeader(RakNet::BitStream* p1)
 }
 
 // ---- SetUserUpdateThread @ 01016ce4
-void RakNet::RakPeer::SetUserUpdateThread(void * p1, void* p2)
+void RakNet::RakPeer::SetUserUpdateThread(void (*p1)(RakNet::RakPeerInterface*, void*), void* p2)
 {
   __nf<uint32_t>(this, 0x4a0) = (uint32_t)(uintptr_t)p1;
   // 未还原: *(undefined4 *)(param_1 + iRam01016cf0) = param_3;
@@ -3425,7 +3429,7 @@ void RakNet::RakPeer::SetUserUpdateThread(void * p1, void* p2)
 }
 
 // ---- SetIncomingDatagramEventHandler @ 01016cf4
-void RakNet::RakPeer::SetIncomingDatagramEventHandler(void * p1)
+void RakNet::RakPeer::SetIncomingDatagramEventHandler(bool (*p1)(RakNet::RNS2RecvStruct*))
 {
   __nf<uint32_t>(this, 0x3c4) = (uint32_t)(uintptr_t)p1;
   return;
@@ -3731,16 +3735,15 @@ void RakNet::RakPeer::GetStatisticsList(_cg_tmpl_DataStructures_List_RakNet_Syst
 // ---- GetReceiveBufferSize @ 01016d70
 int RakNet::RakPeer::GetReceiveBufferSize()
 {
-  uint32_t uVar1 = 0;
-  uint32_t uVar2 = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 1248));
-  uVar1 = __nf<uint32_t>(this, 0x4ec);
-  uVar2 = __nf<uint32_t>(this, 0x4f0);
-  if (uVar2 < uVar1) {
-  uVar2 = uVar2 + __nf<int32_t>(this, 0x4f4);
+  // 原库: SimpleMutex::Lock(0x4e0) -> 环形队列头 0x4ec 尾 0x4f0 容量 0x4f4 -> Unlock.
+  reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x4e0))->Lock();
+  uint32_t head = __nf<uint32_t>(this, 0x4ec);
+  uint32_t tail = __nf<uint32_t>(this, 0x4f0);
+  if (tail < head) {
+    tail = tail + static_cast<uint32_t>(__nf<int32_t>(this, 0x4f4));
   }
-  __unres(((uintptr_t)((uintptr_t)this) + 1248));
-  return uVar2 - uVar1;
+  reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x4e0))->Unlock();
+  return static_cast<int>(tail - head);
 }
 
 // ---- RunUpdateCycle @ 01020e68
@@ -4736,42 +4739,10 @@ void RakNet::RakPeer::OnRNS2Recv(RakNet::RNS2RecvStruct* p1)
   return;
 }
 
-void RakNet::RakPeer::_vt92()
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
-
-void RakNet::RakPeer::_vt93()
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
-
-/* 收尾补槽: 生成器漏掉的两个接收者调整 thunk(虚表 94/95), 缺定义会让
- * --no-undefined 链接失败. 与 _vt92/_vt93 同为占位体. */
-void RakNet::RakPeer::_vt94()
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
-
-void RakNet::RakPeer::_vt95()
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
-
-void RakNet::RakPeer::OnRNS2Recv_vt96(RakNet::RNS2RecvStruct* p1)
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
-
-void RakNet::RakPeer::DeallocRNS2RecvStruct_vt97(RakNet::RNS2RecvStruct* p1, char const* p2, unsigned int n3)
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
-
-void RakNet::RakPeer::AllocRNS2RecvStruct_vt98(char const* p1, unsigned int n2)
-{
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
-}
+/* 原 _vt92/_vt93/_vt94/_vt95 与 *_vt96/_vt97/_vt98 七个补槽桩已删除: 原库
+ * _ZTVN6RakNet7RakPeerE 404 字节 = 主表 92 槽(8 字节表头 + 368) + 次表 5 槽
+ * (8 字节表头 + 20), 其中次表 [0..4] 是 RNS2EventHandler 的 析构 x2 / OnRNS2Recv /
+ * DeallocRNS2RecvStruct / AllocRNS2RecvStruct, 由第二基类生成, 不是七个人工槽. */
 
 // ---- AddToActiveSystemList @ 01018fd4
 void RakNet::RakPeer::AddToActiveSystemList(unsigned int n1)
@@ -6603,9 +6574,10 @@ void RakNet::RakPeer::RemoveFromActiveSystemList(RakNet::SystemAddress const& p1
 // ---- ResetSendReceipt @ 01019acc
 void RakNet::RakPeer::ResetSendReceipt()
 {
-  __unres(((uintptr_t)((uintptr_t)this) + 1272));
+  // 原库: SimpleMutex::Lock(0x4f8) -> nextSendReceipt(0x500)=1 -> Unlock.
+  reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x4f8))->Lock();
   __nf<uint32_t>(this, 0x500) = 1;
-  __unres(((uintptr_t)((uintptr_t)this) + 1272));
+  reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x4f8))->Unlock();
   return;
 }
 
@@ -7091,7 +7063,13 @@ void RakNet::RakPeer::ValidateRemoteSystemLookup()
   return;
 }
 
-static_assert(sizeof(RakNet::RakNet_RakPeer_layout32) == 1284, "sizeof mismatch for RakNet::RakPeer");
+static_assert(sizeof(RakNet::RakNet_RakPeer_layout32) == 1288, "sizeof mismatch for RakNet::RakPeer");  // = operator new(0x508)
+
+// 类现在有两个多态基类 (RakPeerInterface 主表 + RNS2EventHandler 次表), 虚表指针
+// 由继承隐式提供, 因此 sizeof 只由 _pad_.../f.... 字段决定; 与 operator new(0x508) 对齐.
+#if UINTPTR_MAX == 0xFFFFFFFFu
+static_assert(sizeof(RakNet::RakPeer) == 0x508, "sizeof(RakPeer) 必须等于 0x508");
+#endif
 static_assert(offsetof(RakNet::RakNet_RakPeer_layout32, f0002_u8) == 2, "offset mismatch");
 static_assert(offsetof(RakNet::RakNet_RakPeer_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(RakNet::RakNet_RakPeer_layout32, f0008_u32) == 8, "offset mismatch");

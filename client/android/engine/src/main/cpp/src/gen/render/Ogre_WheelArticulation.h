@@ -21,7 +21,9 @@ public:
   void setSteer(_cg_ns_Ogre_WheelArticulation_TurnType);  // 0x00e31c50
   void setVelocity(float);  // 0x00e31c1c
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
+  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
+
   unsigned int f0004_ptr;  // high
   unsigned char _pad_0008[8];  // 0x0008..0x000f
   unsigned char f0010_u8;  // 0x0010 宽 1

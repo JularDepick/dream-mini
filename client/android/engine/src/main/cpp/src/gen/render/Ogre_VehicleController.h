@@ -25,7 +25,9 @@ public:
   void processRawInputs(float, bool, physx::PxVehicleDriveTankRawInputData&);  // 0x00e366b8
   void restart();  // 0x00e370cc
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
+  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
+
   unsigned char f0004_u8;  // guess
   unsigned char f0005_u8;  // guess
   unsigned char f0006_u8;  // guess

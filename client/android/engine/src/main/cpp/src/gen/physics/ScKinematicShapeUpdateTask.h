@@ -6,6 +6,7 @@
 #define CODEGEN_SCKINEMATICSHAPEUPDATETASK_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include "gen/physics/physx_Sc_BodyCore.h"
 
 class ScKinematicShapeUpdateTask
 {
@@ -13,14 +14,14 @@ public:
   ScKinematicShapeUpdateTask();
   // ---- virtual functions, in vtable slot order ----
   virtual ~ScKinematicShapeUpdateTask();  // vt[0..1]
-  virtual int getName();  // vt[3]
+  virtual const char* getName() const;  // vt[3]
   virtual void runInternal();  // vt[8]
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[24];
-  unsigned int f001c_u32;  // guess
-  unsigned int f0020_u32;  // high
-  unsigned int f0024_u32;  // guess
-  unsigned int f0028_u32;  // guess
+  physx::Sc::BodyCore* const* mBodies;        // 0x1c, guess
+  unsigned int mNbBodies;                     // 0x20, guess
+  physx::PxsTransformCache* mTransformCache;  // 0x24, guess
+  physx::Bp::BoundsArray* mBoundsArray;       // 0x28, guess
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -31,10 +32,10 @@ struct ScKinematicShapeUpdateTask_layout32
 {
   unsigned int f0000_vfptr;
   unsigned char _pad_0004[24];
-  unsigned int f001c_u32;
-  unsigned int f0020_u32;
-  unsigned int f0024_u32;
-  unsigned int f0028_u32;
+  unsigned int mBodies;
+  unsigned int mNbBodies;
+  unsigned int mTransformCache;
+  unsigned int mBoundsArray;
 };
 #pragma pack(pop)
 #endif

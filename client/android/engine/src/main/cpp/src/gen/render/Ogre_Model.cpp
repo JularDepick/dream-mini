@@ -78,7 +78,7 @@ void Ogre::Model::intersectRay(Ogre::IntersectType, Ogre::Ray const&, float*)
 {
 }
 
-void Ogre::Model::getAnchorWorldMatrix(int)
+undefined4 Ogre::Model::getAnchorWorldMatrix(int)
 {
 }
 

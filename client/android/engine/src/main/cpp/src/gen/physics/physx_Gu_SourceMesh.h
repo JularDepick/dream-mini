@@ -16,11 +16,11 @@ public:
   SourceMesh();
   ~SourceMesh();
   // ---- non-virtual member functions ----
-  bool isValid();  // 0x0153fa84
+  bool isValid() const;  // 0x0153fa84, 原库 mangled 为 _ZNK...(const)
   void remapTopology(unsigned int const*);  // 0x0153f75c
   void reset();  // 0x0153f6e0
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  undefined4 f0000_u32;  // high
   unsigned int f0004_u32;  // high
   unsigned int f0008_u32;  // high
   unsigned int f000c_u32;  // high
@@ -34,7 +34,7 @@ public:
 #pragma pack(push, 1)
 struct physx_Gu_SourceMesh_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;
   unsigned int f0004_u32;
   unsigned int f0008_u32;
   unsigned int f000c_u32;

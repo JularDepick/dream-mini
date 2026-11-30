@@ -162,3 +162,20 @@ static_assert(offsetof(Ogre::Ogre_Matrix4_layout32, f0030_f32) == 48, "offset mi
 static_assert(offsetof(Ogre::Ogre_Matrix4_layout32, f0034_f32) == 52, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Matrix4_layout32, f0038_f32) == 56, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Matrix4_layout32, f003c_f32) == 60, "offset mismatch");
+
+// ---- operator*= @ 00e56744 (矩阵 x 矩阵, 行主序: this[i][j] = sum_k this[i][k] * rhs[k][j])
+void Ogre::Matrix4::operator*=(Ogre::Matrix4 const& rhs)
+{
+  Ogre::Matrix4 tmp(*this);
+  const float* a = reinterpret_cast<const float*>(&tmp);
+  const float* b = reinterpret_cast<const float*>(&rhs);
+  float* d = reinterpret_cast<float*>(this);
+  for (int i = 0; i < 4; ++i) {
+    for (int j = 0; j < 4; ++j) {
+      d[i * 4 + j] = a[i * 4 + 0] * b[0 * 4 + j]
+                   + a[i * 4 + 1] * b[1 * 4 + j]
+                   + a[i * 4 + 2] * b[2 * 4 + j]
+                   + a[i * 4 + 3] * b[3 * 4 + j];
+    }
+  }
+}

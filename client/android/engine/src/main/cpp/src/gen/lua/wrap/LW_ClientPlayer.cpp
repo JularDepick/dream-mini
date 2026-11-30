@@ -112,7 +112,7 @@ int lw_00b59200(lua_State *L) {
   ++::LuaWrap::g_calls;
   ClientPlayer *self = (ClientPlayer *)::LuaWrap::Self(L, 1, "ClientPlayer");
   if (!self) return ::LuaWrap::MissSelf();
-  self->postInfoTips();
+  self->postInfoTips(0);
   return 0;
 }
 
@@ -145,11 +145,9 @@ int lw_00b62460(lua_State *L) {
   ++::LuaWrap::g_calls;
   ClientPlayer *self = (ClientPlayer *)::LuaWrap::Self(L, 1, "ClientPlayer");
   if (!self) return ::LuaWrap::MissSelf();
-  intptr_t a2 = (intptr_t)::LuaWrap::Num(L, 2);
+  int a2 = (int)::LuaWrap::Num(L, 2);
   int a3 = (int)::LuaWrap::Num(L, 3);
-  int a4 = (int)::LuaWrap::Num(L, 4);
-  undefined4 a5 = (undefined4)::LuaWrap::Num(L, 5);
-  int r = self->storeItem(a2, a3, a4, a5);
+  int r = self->storeItem(a2, a3);
   return ::LuaWrap::PushNum(L, (double)r);
 }
 

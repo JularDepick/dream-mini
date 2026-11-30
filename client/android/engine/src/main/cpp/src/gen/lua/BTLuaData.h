@@ -7,6 +7,37 @@
 #include "gen/prelude.h"
 #include "gen/types.h"
 
+// 数组元素 (12 字节): 两个整数 + 一个布尔 (行为里只写首字节).
+struct BTLuaItem
+{
+  int f0000_i32;
+  int f0004_i32;
+  unsigned char f0008_u8;
+  unsigned char _pad_0009[3];
+};
+
+// 负载区 (自 0x08 起 0x170 字节). 各类型解释互相压盖, 与原库 union 一致:
+//   字符串  0x08 起 0x100 字节 | 数值 0x08 起 8 字节 | 向量 0x08 起 12 字节
+//   数值数组 计数在 0x08, 元素 8 字节自 0x10 起 | 项数组 计数在 0x08, 元素 12 字节自 0x0c 起
+union BTLuaValue
+{
+  unsigned char f_raw[0x170];
+  unsigned char f_text[0x100];
+  double f_number;
+  long long f_object;
+  float f_vec3[3];
+  struct
+  {
+    unsigned int f0000_count;
+    double f0004_item[30];
+  } f_numbers;
+  struct
+  {
+    unsigned int f0000_count;
+    BTLuaItem f0004_item[30];
+  } f_items;
+};
+
 class BTLuaData
 {
 public:
@@ -14,43 +45,41 @@ public:
   ~BTLuaData();
   // ---- non-virtual member functions ----
   void Clear();  // 0x00fba3dc
-  int * GetValue_ArrItem();  // 0x00fba470
-  int * GetValue_ArrNumber();  // 0x00fba440
-  undefined1 GetValue_Bool();  // 0x00fba3f0
-  int * GetValue_Item();  // 0x00fba460
-  undefined8 GetValue_Number();  // 0x00fba400
-  int * GetValue_Object();  // 0x00fba450
-  int * GetValue_String();  // 0x00fba420
-  int * GetValue_Vector3();  // 0x00fba430
+  int * GetValue_ArrItem() const;  // 0x00fba470
+  int * GetValue_ArrNumber() const;  // 0x00fba440
+  undefined1 GetValue_Bool() const;  // 0x00fba3f0
+  int * GetValue_Item() const;  // 0x00fba460
+  undefined8 GetValue_Number() const;  // 0x00fba400
+  int * GetValue_Object() const;  // 0x00fba450
+  int * GetValue_String() const;  // 0x00fba420
+  int * GetValue_Vector3() const;  // 0x00fba430
   int SetValue_ArrayItem(int);  // 0x00fba534
-  void SetValue_ArrayItem_ByIndex(int, int, int, bool);  // 0x00fba544
+  undefined4 SetValue_ArrayItem_ByIndex(int, int, int, bool);  // 0x00fba544
   int SetValue_ArrayNumber(int);  // 0x00fba4d8
   undefined4 SetValue_ArrayNumber_ByIndex(int, double);  // 0x00fba4e8
   undefined4 SetValue_Bool(bool);  // 0x00fba480
-  void SetValue_Item(int, int, bool);  // 0x00fba524
-  void SetValue_Number(double);  // 0x00fba48c
-  void SetValue_Object(long long);  // 0x00fba518
-  void SetValue_String(char const*);  // 0x00fba498
-  void SetValue_Vector3(float, float, float);  // 0x00fba4c8
+  undefined4 SetValue_Item(int, int, bool);  // 0x00fba524
+  undefined4 SetValue_Number(double);  // 0x00fba48c
+  undefined4 SetValue_Object(long long);  // 0x00fba518
+  undefined4 SetValue_String(char const*);  // 0x00fba498
+  undefined4 SetValue_Vector3(float, float, float);  // 0x00fba4c8
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[2];
-  unsigned char f0002_u8;  // high
-  unsigned char _pad_0003[5];
-  unsigned int f0008_u32;  // high
-  unsigned int f000c_u32;  // guess
+  // 0x00 类型标记 (0 空 / 1 布尔 / 2 数值 / 3 串 / 4 向量 / 5 数值数组 / 6 对象 /
+  // 7 项 / 8 项数组); 0x04 未被任何方法访问; 0x08 起是负载区.
+  unsigned int f0000_type;  // certain
+  unsigned int f0004_u32;   // guess
+  BTLuaValue f0008_value;   // 0x08 负载
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
-// pack(1) so that the compiler does not insert padding of its own: the
-// recovered offsets are the ground truth, not the host ABI.
+// 记录里的 16 字节只是"固定访问"的上界; 数组元素最多 30 个, Clear 的 memset 长度
+// 0x170 与 ArrayItem 的上界 (12 + 30*12 = 372) 都落在 0x178 之内, 故真实大小 0x178.
 #pragma pack(push, 1)
 struct BTLuaData_layout32
 {
-  unsigned char _pad_0000[2];
-  unsigned char f0002_u8;
-  unsigned char _pad_0003[5];
-  unsigned int f0008_u32;
-  unsigned int f000c_u32;
+  unsigned int f0000_u32;
+  unsigned int f0004_u32;
+  unsigned char f0008_value[0x170];
 };
 #pragma pack(pop)
 #endif

@@ -10,6 +10,14 @@
 
 namespace RakNet {
 
+// 布局地面真值 (32 位镜像, 四条独立证据交叉一致):
+//   ctor @0x1014ff8            strb #1 [r4,#0xc]; strb #1 [r4,#0xd]; strb #1 [r4,#0xe];
+//                              strb #0 [r4,#0xf]; adds r1,#0x10; adds r1,#0xff -> strb #0 [r4,#0x10f]
+//   SetPrefix @0x1014f7c       memset(r0+0x0f, src, 0xff); strb #0 [r4, 0x10e]   -> prefix[0..0xff] 落在 0x0f..0x10e
+//   SetSuffix @0x1014f94       memset(r0+0x10f, src, 0xff); 字面量 @0x1014fac = 0x20e -> suffix[0..0xff] 落在 0x10f..0x20e
+//                              (此前 ctor 把 0x10f 误抄成 0x43c, 是把 Ghidra 的 int* 步长当字节用了)
+//   GetInstance @0x1015024     movs r0,#0x84; lsls r0,r0,#2 (= 0x210) -> new(0x210)
+// 即 suffix 尾部结束于 0x20e, sizeof = 0x210; 旧头只到 0x10f (sizeof 0x110), 少了整个 suffix[256].
 class PacketLogger : public RakNet::PluginInterface2
 {
 public:
@@ -50,22 +58,13 @@ public:
   void GetLocalTime(char*);  // 0x01015154
   int IDTOString(unsigned char);  // 0x0101507c
   void SetLogDirectMessages(bool);  // 0x0101540c
-  // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[3];
-  unsigned char f0003_u8;  // certain
-  unsigned int f0004_u32;  // guess
-  unsigned char _pad_0008[4];
-  unsigned char f000c_u8;  // guess
-  unsigned char f000d_u8;  // certain
-  unsigned char f000e_u8;  // certain
-  unsigned char f000f_u8;  // certain
-  unsigned char _pad_0010[68];
-  // f0054_unknown: width unknown (guess)
-  unsigned char _pad_0054[24];
-  // f006c_unknown: width unknown (guess)
-  unsigned char _pad_006c[162];
-  unsigned char f010e_u8;  // guess
-  unsigned char f010f_u8;  // certain
+  // ---- fields (32 位镜像偏移 / 类型 / 证据), 0x00..0x0b 由 PluginInterface2 提供 ----
+  unsigned char f000c_u8;  // 0x0c logDirectMessages (SetLogDirectMessages 写这里; ctor 置 1)
+  unsigned char f000d_u8;  // 0x0d printID (SetPrintID 写; FormatLine 读它决定是否打印 ID)
+  unsigned char f000e_u8;  // 0x0e printAcks (SetPrintAcks 写)
+  unsigned char f000f_u8x256[256];  // 0x0f..0x10e prefix, SetPrefix 的 memset 0xff + 结尾 0x10e
+  unsigned char f010f_u8x256[256];  // 0x10f..0x20e suffix, SetSuffix 的 memset 0xff + 结尾 0x20e (字面量 0x1014fac)
+  unsigned char _pad_020f[1];  // 0x20f 对齐到 4 字节, 与 GetInstance 的 new(0x210) 吻合
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -74,21 +73,21 @@ public:
 #pragma pack(push, 1)
 struct RakNet_PacketLogger_layout32
 {
-  unsigned char _pad_0000[3];
-  unsigned char f0003_u8;
-  unsigned int f0004_u32;
-  unsigned char _pad_0008[4];
+  unsigned int f0000_vfptr;  // PluginInterface2 的虚表指针
+  unsigned int f0004_ptr;  // PluginInterface2::rakPeerInterface
+  unsigned int f0008_ptr;  // PluginInterface2::tcpInterface
   unsigned char f000c_u8;
   unsigned char f000d_u8;
   unsigned char f000e_u8;
-  unsigned char f000f_u8;
-  unsigned char _pad_0010[68];
-  unsigned char _pad_0054[24];
-  unsigned char _pad_006c[162];
-  unsigned char f010e_u8;
-  unsigned char f010f_u8;
+  unsigned char f000f_u8x256[256];
+  unsigned char f010f_u8x256[256];
+  unsigned char _pad_020f[1];
 };
 #pragma pack(pop)
 }
 
+
+// 布局下界由反编译的 param_1 偏移 + 字段宽度给出, 越界写在编译期失败.
+static_assert(sizeof(RakNet::PacketLogger) >= 528, "layout below decompiled lower bound");
+static_assert(sizeof(RakNet::RakNet_PacketLogger_layout32) == 528, "sizeof mismatch after layout extend");
 #endif

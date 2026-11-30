@@ -9,18 +9,34 @@
 
 namespace physx {
 
+// 三角形邻接记录: 三条边的引用, 每条边低 29 位是邻接三角形索引,
+// 0x1fffffff 表示 "没有邻接" (边界边).
 class AdjTriangle
 {
 public:
+  static const unsigned int EDGE_MASK = 0x1fffffffu;
+
   AdjTriangle();
   // ---- non-virtual member functions ----
-  char ComputeNbBoundaryEdges();  // 0x011ad944
-  char ComputeNbNeighbors();  // 0x011ad980
+  char ComputeNbBoundaryEdges() const;  // 0x011ad944
+  char ComputeNbNeighbors() const;  // 0x011ad980
   void Flip();  // 0x011ad930
-  undefined1 HasNeighbor(unsigned int, unsigned int*);  // 0x011ad9b8
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
+  undefined1 HasNeighbor(unsigned int, unsigned int*) const;  // 0x011ad9b8
+  // ---- fields (offset / type / confidence), from decompile ----
+  unsigned int mRef0;  // 0x00
+  unsigned int mRef1;  // 0x04
+  unsigned int mRef2;  // 0x08
 };
+
+// 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
+#pragma pack(push, 1)
+struct physx_AdjTriangle_layout32
+{
+  unsigned int mRef0;
+  unsigned int mRef1;
+  unsigned int mRef2;
+};
+#pragma pack(pop)
 }
 
 #endif

@@ -428,7 +428,7 @@ void WorldBookEditorTableContainer::dropItems()
   uVar3 = iVar2 * 0x11111111;
   if (uVar3 != 0) {
     do {
-      reinterpret_cast<WorldContainer *>(this)->dropOneItem((*(BackPackGrid *)(uintptr_t)(iVar1 + uVar4 * 0x3c)));
+      reinterpret_cast<WorldContainer *>(this)->dropOneItem((uintptr_t)((BackPackGrid *)(uintptr_t)(iVar1 + uVar4 * 0x3c)));
       iVar1 = (*(int32_t *)((char *)this + 0x50));
       uVar4 = uVar4 + 1;
       iVar2 = (*(int32_t *)((char *)this + 0x54)) - iVar1 >> 2;
