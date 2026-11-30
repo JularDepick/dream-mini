@@ -59,8 +59,9 @@ public:
   Ogre::Vector3 mPosition;           // 原库 +0x24
   Ogre::Vector3 mScale;              // 原库 +0x30, 构造为 FLT_MAX, 更新时按 DPI 缩放
   Ogre::Matrix4 mMatrix;             // 原库 +0x3c 世界矩阵
+  unsigned char _pad_007c[24];  // 原库 +0x7c..0x93 无已知字段
   unsigned char mUnk94;              // 原库 +0x94, 构造清零
-  unsigned char _pad_0095[3];        // 原库 +0x95..0x97
+  unsigned char _pad_0095[3];  // 原库 +0x95..0x97 无已知字段
   Ogre::Vector3 mCachedPos;          // 原库 +0x98 世界缓存位置
   unsigned int mCachedExtra[4];      // 原库 +0xa4..0xb3, Light 缓存 range
   Ogre::MovableObject* mpSRTFather;  // 原库 +0xb4
@@ -71,13 +72,13 @@ public:
   unsigned char mInScene;            // 原库 +0xc2
   unsigned char mUnkC3;              // 原库 +0xc3, 构造置 1
   unsigned char mUpdateFlag;         // 原库 +0xc4
-  unsigned char _pad_00c5[3];        // 原库 +0xc5..0xc7
+  unsigned char _pad_00c5[3];  // 原库 +0xc5..0xc7 无已知字段
   float mTransparent;                // 原库 +0xc8, 构造 1.0f
   Ogre::GameScene* mpAnchor;         // 原库 +0xcc
   unsigned int mUnkD0[3];            // 原库 +0xd0..0xdb
   unsigned char mUnkDC;              // 原库 +0xdc
   unsigned char mUnkDD;              // 原库 +0xdd, Light 构造清零并随档序列化
-  unsigned char _pad_00de[2];        // 原库 +0xde..0xdf
+  unsigned char _pad_00de[2];  // 原库 +0xde..0xdf 无已知字段
 };
 
 // 32 位目标布局: sizeof 与每个字段偏移在 .cpp 里断言.

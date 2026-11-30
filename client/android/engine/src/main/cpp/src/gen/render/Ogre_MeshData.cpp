@@ -33,6 +33,8 @@ Ogre::BaseObject* Ogre::MeshData::newObject()
 Ogre::RuntimeClass Ogre::MeshData::m_RTTI("MeshData", &Ogre::Resource::m_RTTI, 100, &Ogre::MeshData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_MeshData_layout32) == 72, "sizeof mismatch for Ogre::MeshData");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::MeshData) == 88 : sizeof(Ogre::MeshData) == 72,
+              "MeshData 原库 new 尺寸 72 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_MeshData_layout32, f0003_u8) == 3, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_MeshData_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_MeshData_layout32, f0008_u32) == 8, "offset mismatch");

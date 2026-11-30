@@ -46,6 +46,8 @@ uint Ogre::BaseAnimationData::hasSequence(int)
 Ogre::RuntimeClass Ogre::BaseAnimationData::m_RTTI("BaseAnimationData", &Ogre::Resource::m_RTTI, 100, 0);
 
 static_assert(sizeof(Ogre::Ogre_BaseAnimationData_layout32) == 40, "sizeof mismatch for Ogre::BaseAnimationData");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::BaseAnimationData) == 56 : sizeof(Ogre::BaseAnimationData) == 40,
+              "BaseAnimationData 原库 new 尺寸 40 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_BaseAnimationData_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_BaseAnimationData_layout32, f0018_ptr) == 24, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_BaseAnimationData_layout32, f001c_ptr) == 28, "offset mismatch");

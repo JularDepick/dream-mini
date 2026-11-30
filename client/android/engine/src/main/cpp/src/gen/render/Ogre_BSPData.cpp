@@ -37,6 +37,8 @@ Ogre::BaseObject* Ogre::BSPData::newObject()
 Ogre::RuntimeClass Ogre::BSPData::m_RTTI("BSPData", &Ogre::Resource::m_RTTI, 100, &Ogre::BSPData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_BSPData_layout32) == 56, "sizeof mismatch for Ogre::BSPData");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::BSPData) == 72 : sizeof(Ogre::BSPData) == 56,
+              "BSPData 原库 new 尺寸 56 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_BSPData_layout32, f0003_u8) == 3, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_BSPData_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_BSPData_layout32, f0008_u32) == 8, "offset mismatch");

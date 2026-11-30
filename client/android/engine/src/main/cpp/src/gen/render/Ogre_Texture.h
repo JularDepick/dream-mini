@@ -32,17 +32,15 @@ public:
   virtual void printMemStat(_cg_ph_sFILE*);  // vt[14] orig 0x00e7c140
   virtual void UpdateSelf(float);  // vt[15] orig 0x00e7c138
   virtual undefined4 isLoaded();  // vt[16] orig 0x00e7c13c
-  virtual void genMipmaps(int, int, int);  // vt[17] descendant 覆盖
-  virtual void convertToBit16(int);  // vt[18] descendant 覆盖
-  virtual void printMemStat_vt19(_cg_ph_sFILE*);  // vt[19] orig 0x00e7c154, DebugObject 分表 thunk
+  // 主组到此为止共 17 槽. 原库 _ZTV 第 17 字起是次虚表组:
+  //   [17] -20 offset_to_top / [18] typeinfo / [19] _ZThn20 thunk to printMemStat.
+  // 该组由 +0x14 处的次基类给出, 不是本类主表槽; genMipmaps / convertToBit16 在原库
+  // 只有 TextureData 及以下才成为虚函数, 本层无同名符号.
+
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (具名成员, 原库 32 位偏移以注释为准) ----
-  // 原库 +0x10 由 Resource::f0010_u32 承担, 这里不再重复声明.
   void* mDebugVptr;                  // 原库 +0x14: DebugObject 二级基类子对象虚指针.
-      // 32 位镜像存 ZTV+0x54; 64 位重建不引入真实二级基类(game/DebugObject.h 在
-      // 本目录范围之外), 用 void* 锚点占位并加注释说明 64 位覆盖风险:
-      // 若上层把 this+0x14 当 DebugObject* 用, 此处不是可分发的虚表.
 };
 
 // 32 位目标布局: sizeof 与每个字段偏移在 .cpp 里断言.

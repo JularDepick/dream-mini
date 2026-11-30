@@ -64,6 +64,8 @@ void Ogre::IndexData::unlock()
 Ogre::RuntimeClass Ogre::IndexData::m_RTTI("IndexData", &Ogre::IndexBuffer::m_RTTI, 100, &Ogre::IndexData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_IndexData_layout32) == 40, "sizeof mismatch for Ogre::IndexData");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::IndexData) == 56 : sizeof(Ogre::IndexData) == 40,
+              "IndexData 原库 new 尺寸 40 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_IndexData_layout32, f0003_u8) == 3, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_IndexData_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_IndexData_layout32, f0008_u32) == 8, "offset mismatch");

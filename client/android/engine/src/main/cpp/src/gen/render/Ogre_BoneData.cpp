@@ -33,6 +33,8 @@ Ogre::BaseObject* Ogre::BoneData::newObject()
 Ogre::RuntimeClass Ogre::BoneData::m_RTTI("BoneData", &Ogre::Resource::m_RTTI, 100, &Ogre::BoneData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_BoneData_layout32) == 36, "sizeof mismatch for Ogre::BoneData");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::BoneData) == 112 : sizeof(Ogre::BoneData) == 100,
+              "BoneData 原库 new 尺寸 100 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_BoneData_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_BoneData_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_BoneData_layout32, f0018_u32) == 24, "offset mismatch");

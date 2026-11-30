@@ -23,16 +23,13 @@ public:
   virtual undefined4 lock(unsigned int, unsigned int, bool, Ogre::LockResult&);  // vt[10]
   virtual void unlock(unsigned int, unsigned int);  // vt[11]
   virtual void getMemStat(MemStat&);  // vt[13] aligned-to-base:Ogre::Texture
-  virtual void genMipmaps(int, int, int);  // vt[17] inferred
-  virtual void convertToBit16(int);  // vt[18] unresolved aligned-to-base:Ogre::Texture own=typeinfo for Ogre::DummyTexture
-  virtual void printMemStat_vt19(_cg_ph_sFILE*);  // vt[19]
+  // 主组 17 槽到此为止: 原库第 17 字起是次虚表组 (-20 offset_to_top / typeinfo / _ZThn20 thunk),
+  // 由 +0x14 处的次基类给出, 不是本类主表槽.
   // ---- non-virtual member functions ----
   static Ogre::BaseObject* newObject();  // 0x00eeec18
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[20];
-  unsigned int f0014_u32;  // high
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

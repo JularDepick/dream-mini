@@ -1951,6 +1951,8 @@ int TextureData::loadFromImageFile(_cg_tmpl_std_basic_string_char_std_char_trait
 // 原库继承未覆盖, 转发 Texture.
 
 static_assert(sizeof(Ogre::Ogre_TextureData_layout32) == 0x5c, "sizeof mismatch for Ogre::TextureData");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::TextureData) == 136 : sizeof(Ogre::TextureData) == 92,
+              "TextureData 原库 new 尺寸 92 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_TextureData_layout32, mType) == 0x18, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_TextureData_layout32, mWidth) == 0x1c, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_TextureData_layout32, mHeight) == 0x20, "offset mismatch");

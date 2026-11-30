@@ -105,6 +105,8 @@ void Ogre::BackGameScene::setNoBack()
 Ogre::RuntimeClass Ogre::BackGameScene::m_RTTI("BackGameScene", &Ogre::GameScene::m_RTTI, 100, &Ogre::BackGameScene::newObject);
 
 static_assert(sizeof(Ogre::Ogre_BackGameScene_layout32) == 80, "sizeof mismatch for Ogre::BackGameScene");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::BackGameScene) == 88 : sizeof(Ogre::BackGameScene) == 80,
+              "BackGameScene 原库 new 尺寸 80 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_BackGameScene_layout32, f003c_ptr) == 60, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_BackGameScene_layout32, f0040_ptr) == 64, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_BackGameScene_layout32, f0044_ptr) == 68, "offset mismatch");

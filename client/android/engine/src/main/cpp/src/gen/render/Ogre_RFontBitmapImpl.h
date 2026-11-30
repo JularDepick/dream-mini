@@ -24,12 +24,10 @@ public:
   virtual void getCharSize(unsigned char const*, int&, int&);  // vt[15]
   virtual void getCharSize(wchar_t, int&, int&);  // vt[16]
   virtual undefined4 getCharBitmap(unsigned short, Ogre::FontGlyphSlot&);  // vt[21]
-  virtual void _vt22();  // vt[22] unresolved
-  virtual void _vt23();  // vt[23] unresolved own=typeinfo for Ogre::RFontBitmapImpl
-  virtual void _vt24();  // vt[24] unresolved own=non-virtual thunk to Ogre::RFontBitmapImpl::~RFontBitmapImpl()
-  virtual void _vt25();  // vt[25] unresolved own=non-virtual thunk to Ogre::RFontBitmapImpl::~RFontBitmapImpl()
-  virtual void getCharBitmap_vt26(unsigned short, Ogre::FontGlyphSlot&);  // vt[26]
-  virtual undefined4 checkCharGlyph(unsigned short);  // vt[27]
+  // 主组 22 槽到此为止. 原库第 22 字起是次虚表组:
+  //   [22] -100 offset_to_top / [23] typeinfo / [24][25] _ZThn100 析构 thunk /
+  //   [26] _ZThn100 thunk to getCharBitmap / [27] IFontGlyphMap::checkCharGlyph.
+  // 该组属 +0x64 处的次基类, 本类不重写 checkCharGlyph(原库该槽直接落基类实现).
   // ---- non-virtual member functions ----
   int Init(Ogre::UIRenderer*, char const*);  // 0x01034058
   // ---- fields (offset / type / confidence), from struct-extract ----

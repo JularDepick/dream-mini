@@ -37,6 +37,8 @@ Ogre::BaseObject* Ogre::BillboardData::newObject()
 Ogre::RuntimeClass Ogre::BillboardData::m_RTTI("BillboardData", &Ogre::Resource::m_RTTI, 105, &Ogre::BillboardData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_BillboardData_layout32) == 1116, "sizeof mismatch for Ogre::BillboardData");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::BillboardData) == 1128 : sizeof(Ogre::BillboardData) == 1116,
+              "BillboardData 原库 new 尺寸 1116 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_BillboardData_layout32, f0003_u8) == 3, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_BillboardData_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_BillboardData_layout32, f0008_u32) == 8, "offset mismatch");

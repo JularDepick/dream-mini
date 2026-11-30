@@ -33,6 +33,8 @@ Ogre::BaseObject* Ogre::MaterialParamTrack::newObject()
 Ogre::RuntimeClass Ogre::MaterialParamTrack::m_RTTI("MaterialParamTrack", &Ogre::Resource::m_RTTI, 100, &Ogre::MaterialParamTrack::newObject);
 
 static_assert(sizeof(Ogre::Ogre_MaterialParamTrack_layout32) == 40, "sizeof mismatch for Ogre::MaterialParamTrack");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::MaterialParamTrack) == 56 : sizeof(Ogre::MaterialParamTrack) == 40,
+              "MaterialParamTrack 原库 new 尺寸 40 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_MaterialParamTrack_layout32, f0003_u8) == 3, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_MaterialParamTrack_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_MaterialParamTrack_layout32, f0008_u32) == 8, "offset mismatch");

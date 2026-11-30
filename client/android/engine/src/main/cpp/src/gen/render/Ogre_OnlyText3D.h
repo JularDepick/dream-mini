@@ -30,39 +30,12 @@ public:
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[8];
-  unsigned int f0008_u32;  // guess
-  unsigned int f000c_u32;  // guess
-  unsigned int f0010_u32;  // guess
-  unsigned char _pad_0014[42];
-  unsigned char f003e_u8;  // certain
-  unsigned char _pad_003f[5];
-  unsigned char f0044_u8;  // certain
-  unsigned char _pad_0045[1];
-  // f0046_unknown: width unknown (guess)
-  unsigned char _pad_0046[1];
-  unsigned char f0047_u8;  // certain
-  unsigned char f0048_u8;  // certain
-  unsigned char _pad_0049[151];
-  unsigned int f00e0_u32;  // certain
-  unsigned int f00e4_u32;  // certain
-  unsigned char _pad_00e8[17];
-  unsigned char f00f9_u8;  // certain
-  unsigned char _pad_00fa[2];
-  unsigned int f00fc_u32;  // certain
-  unsigned int f0100_u32;  // certain
-  unsigned int f0104_u32;  // certain
-  unsigned int f0108_u32;  // certain
-  unsigned int f010c_u32;  // certain
-  unsigned char _pad_0110[1];
-  unsigned char f0111_u8;  // certain
-  unsigned char _pad_0112[2];
   unsigned int f0114_u32;  // certain
   unsigned int f0118_u32;  // certain
   unsigned int f011c_u32;  // certain
   unsigned char f0120_u8;  // high
   unsigned char f0121_u8;  // certain
-  unsigned char _pad_0122[2];
+  unsigned char _pad_0122[2];  // 原库 +0x122..0x123 无已知字段
   float f0124_f32;  // certain
   float f0128_f32;  // certain
 };

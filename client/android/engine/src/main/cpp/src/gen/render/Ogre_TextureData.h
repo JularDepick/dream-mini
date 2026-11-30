@@ -83,13 +83,14 @@ public:
   unsigned int mUnk30;                   // 原库 +0x30, 描述块尾字
   std::vector<Ogre::SurfaceData*> mSurfaces;  // 原库 +0x34 begin/end/cap
   void* mHardwareBuffer;                 // 原库 +0x40, 引用计数缓冲对象, 4字节指针槽.
-      // 64 位覆盖风险: 原库把该槽当对象指针解引用(+8 引用计数, +0xc 池), 重建用
-      // void* 锚点保留语义, 不做槽位算术.
   unsigned char mUnk44;                  // 原库 +0x44
+  unsigned char _pad_0045[3];  // 原库 +0x45..0x47 无已知字段
   unsigned int mMipmapGranularity;       // 原库 +0x48, 构造 0x100
   unsigned char mUnk4C;                  // 原库 +0x4c
+  unsigned char _pad_004d[3];  // 原库 +0x4d..0x4f 无已知字段
   unsigned int mLockState;               // 原库 +0x50
   unsigned char mUnk54;                  // 原库 +0x54
+  unsigned char _pad_0055[3];  // 原库 +0x55..0x57 无已知字段
   Ogre::TextureData* mpAlphaTexture;     // 原库 +0x58
 };
 

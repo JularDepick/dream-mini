@@ -113,6 +113,8 @@ void Ogre::SurfaceData::setPixel(void const*, unsigned int, unsigned int, unsign
 Ogre::RuntimeClass Ogre::SurfaceData::m_RTTI("SurfaceData", &Ogre::BaseObject::m_RTTI, 100, &Ogre::SurfaceData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_SurfaceData_layout32) == 40, "sizeof mismatch for Ogre::SurfaceData");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::SurfaceData) == 48 : sizeof(Ogre::SurfaceData) == 40,
+              "SurfaceData 原库 new 尺寸 40 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, mFormat) == 0x08, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, mWidth) == 0x0c, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_SurfaceData_layout32, mHeight) == 0x10, "offset mismatch");

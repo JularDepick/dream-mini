@@ -33,5 +33,7 @@ Ogre::BaseObject* Ogre::MotionEventElementData::newObject()
 Ogre::RuntimeClass Ogre::MotionEventElementData::m_RTTI("MotionEventElementData", &Ogre::MotionElementData::m_RTTI, 100, &Ogre::MotionEventElementData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_MotionEventElementData_layout32) == 56, "sizeof mismatch for Ogre::MotionEventElementData");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::MotionEventElementData) == 72 : sizeof(Ogre::MotionEventElementData) == 60,
+              "MotionEventElementData 原库 new 尺寸 60 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_MotionEventElementData_layout32, f0030_u32) == 48, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_MotionEventElementData_layout32, f0034_u32) == 52, "offset mismatch");

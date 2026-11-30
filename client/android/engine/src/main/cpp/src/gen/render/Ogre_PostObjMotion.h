@@ -28,11 +28,10 @@ public:
   virtual void UpdateData(float, Ogre::Entity*);  // vt[5]
   virtual ~PostObjMotion();  // vt[16..17]
   virtual void ResourceLoaded(Ogre::Resource*, void*);  // vt[20]
-  virtual void _vt21();  // vt[21] unresolved
-  virtual void _vt22();  // vt[22] unresolved own=typeinfo for Ogre::PostObjMotion
-  virtual void _vt23();  // vt[23] unresolved own=non-virtual thunk to Ogre::PostObjMotion::~PostObjMotion()
-  virtual void _vt24();  // vt[24] unresolved own=non-virtual thunk to Ogre::PostObjMotion::~PostObjMotion()
-  virtual void ResourceLoaded_vt25(Ogre::Resource*, void*);  // vt[25]
+  // 主组 21 槽到此为止. 原库第 21 字起是次虚表组:
+  //   [21] -60 offset_to_top / [22] typeinfo / [23][24] _ZThn60 析构 thunk /
+  //   [25] _ZThn60 thunk to ResourceLoaded. 该组属 +0x3c 处的次基类(声明析构与
+  //   ResourceLoaded), 不是本类主表槽.
   // ---- fields (offset / type / confidence), from struct-extract ----
   // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
   static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");

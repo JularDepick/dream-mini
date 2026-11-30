@@ -25,16 +25,9 @@ public:
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[3];
-  unsigned char f0003_u8;  // certain
-  unsigned int f0004_u32;  // certain
-  unsigned int f0008_u32;  // certain
-  unsigned char _pad_000c[4];
-  unsigned int f0010_u32;  // certain
-  // f0014_unknown: width unknown (guess)
-  unsigned char _pad_0014[31];
+  unsigned char _pad_0014[31];  // 原库 +0x14..0x32 无已知字段
   unsigned char f0033_u8;  // certain
-  unsigned char _pad_0034[16];
+  unsigned char _pad_0034[16];  // 原库 +0x34..0x43 无已知字段
   unsigned int f0044_u32;  // certain
   unsigned int f0048_u32;  // certain
   unsigned int f004c_u32;  // certain
@@ -47,20 +40,19 @@ public:
   unsigned int f0068_u32;  // certain
   unsigned int f006c_u32;  // certain
   unsigned int f0070_u32;  // certain
-  unsigned char _pad_0074[24];
-  // f008c_unknown: width unknown (guess)
-  unsigned char _pad_008c[28];
+  unsigned char _pad_0074[24];  // 原库 +0x74..0x8b 无已知字段
+  unsigned char _pad_008c[28];  // 原库 +0x8c..0xa7 无已知字段
   unsigned int f00a8_u32;  // guess
-  unsigned char _pad_00ac[8];
+  unsigned char _pad_00ac[8];  // 原库 +0xac..0xb3 无已知字段
   unsigned int f00b4_u32;  // guess
-  unsigned char _pad_00b8[8];
+  unsigned char _pad_00b8[8];  // 原库 +0xb8..0xbf 无已知字段
   unsigned char f00c0_u8;  // guess
-  unsigned char _pad_00c1[3];
+  unsigned char _pad_00c1[3];  // 原库 +0xc1..0xc3 无已知字段
   unsigned int f00c4_u32;  // guess
   unsigned int f00c8_u32;  // guess
   unsigned char f00cc_u8;  // high
   unsigned char f00cd_u8;  // certain
-  unsigned char _pad_00ce[2];
+  unsigned char _pad_00ce[2];  // 原库 +0xce..0xcf 无已知字段
   unsigned int f00d0_u32;  // certain
   unsigned int f00d4_u32;  // certain
   unsigned int f00d8_u32;  // certain
@@ -266,23 +258,17 @@ public:
   unsigned int f03f8_u32;  // certain
   unsigned int f03fc_u32;  // certain
   unsigned int f0400_u32;  // certain
-  unsigned char _pad_0404[20];
-  // f0418_unknown: width unknown (guess)
-  unsigned char _pad_0418[8];
-  // f0420_unknown: width unknown (guess)
-  unsigned char _pad_0420[8];
-  // f0428_unknown: width unknown (guess)
-  unsigned char _pad_0428[8];
-  // f0430_unknown: width unknown (guess)
-  unsigned char _pad_0430[8];
+  unsigned char _pad_0404[20];  // 原库 +0x404..0x417 无已知字段
+  unsigned char _pad_0418[8];  // 原库 +0x418..0x41f 无已知字段
+  unsigned char _pad_0420[8];  // 原库 +0x420..0x427 无已知字段
+  unsigned char _pad_0428[8];  // 原库 +0x428..0x42f 无已知字段
+  unsigned char _pad_0430[8];  // 原库 +0x430..0x437 无已知字段
   unsigned int f0438_u32;  // guess
-  unsigned char _pad_043c[4];
-  // f0440_unknown: width unknown (guess)
-  unsigned char _pad_0440[8];
-  // f0448_unknown: width unknown (guess)
-  unsigned char _pad_0448[8];
+  unsigned char _pad_043c[4];  // 原库 +0x43c..0x43f 无已知字段
+  unsigned char _pad_0440[8];  // 原库 +0x440..0x447 无已知字段
+  unsigned char _pad_0448[8];  // 原库 +0x448..0x44f 无已知字段
   unsigned int f0450_u32;  // guess
-  unsigned char _pad_0454[4];
+  unsigned char _pad_0454[4];  // 原库 +0x454..0x457 无已知字段
   unsigned int f0458_u32;  // certain
 };
 

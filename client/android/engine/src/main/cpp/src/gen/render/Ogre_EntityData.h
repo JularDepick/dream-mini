@@ -31,7 +31,6 @@ public:
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (具名成员, 原库 32 位偏移以注释为准) ----
-  unsigned int mUnk10;                 // 原库 +0x10, 构造清零
   Ogre::Resource* mpMainRes;           // 原库 +0x14, 主资源, 析构 release
   std::vector<Ogre::EntityMotionData*> mMotionDatas;  // 原库 +0x18 begin/end/cap
   std::vector<Ogre::Resource*> mExtraReses;           // 原库 +0x24 begin/end/cap
@@ -46,7 +45,7 @@ struct Ogre_EntityData_layout32
   unsigned int name;            // 0x08
   unsigned char flag0c;         // 0x0c
   unsigned char _pad_000d[3];
-  unsigned int mUnk10;
+  unsigned int mCollectionArg;  // 0x10 继承自 Resource, 非本类新增字段
   unsigned int mpMainRes;       // 0x14
   unsigned int mMotionDatas[3]; // 0x18
   unsigned int mExtraReses[3];  // 0x24

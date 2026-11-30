@@ -10,7 +10,7 @@ cv::warpAffineInvoker::~warpAffineInvoker()
 {
 }
 
-void cv::warpAffineInvoker::operator()(cv::Range const&)
+void cv::warpAffineInvoker::operator()(cv::Range const&) const
 {
 }
 

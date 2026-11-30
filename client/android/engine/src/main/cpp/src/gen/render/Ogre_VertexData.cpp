@@ -76,6 +76,8 @@ void Ogre::VertexData::unlock()
 Ogre::RuntimeClass Ogre::VertexData::m_RTTI("VertexData", &Ogre::VertexBuffer::m_RTTI, 100, &Ogre::VertexData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_VertexData_layout32) == 84, "sizeof mismatch for Ogre::VertexData");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::VertexData) == 96 : sizeof(Ogre::VertexData) == 84,
+              "VertexData 原库 new 尺寸 84 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_VertexData_layout32, f0003_u8) == 3, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_VertexData_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_VertexData_layout32, f0008_u32) == 8, "offset mismatch");

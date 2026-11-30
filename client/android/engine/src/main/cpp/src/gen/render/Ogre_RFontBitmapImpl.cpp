@@ -53,31 +53,6 @@ undefined4 Ogre::RFontBitmapImpl::getCharBitmap(unsigned short, Ogre::FontGlyphS
   return (undefined4)0;
 }
 
-void Ogre::RFontBitmapImpl::_vt22()
-{
-}
-
-void Ogre::RFontBitmapImpl::_vt23()
-{
-}
-
-void Ogre::RFontBitmapImpl::_vt24()
-{
-}
-
-void Ogre::RFontBitmapImpl::_vt25()
-{
-}
-
-void Ogre::RFontBitmapImpl::getCharBitmap_vt26(unsigned short, Ogre::FontGlyphSlot&)
-{
-}
-
-undefined4 Ogre::RFontBitmapImpl::checkCharGlyph(unsigned short)
-{
-  return (undefined4)0;
-}
-
 int Ogre::RFontBitmapImpl::Init(Ogre::UIRenderer*, char const*)
 {
   return (int)0;

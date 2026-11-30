@@ -28,7 +28,6 @@ public:
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[20];
   unsigned int f0014_u32;  // high
   unsigned int f0018_ptr;  // high
   unsigned int f001c_ptr;  // high

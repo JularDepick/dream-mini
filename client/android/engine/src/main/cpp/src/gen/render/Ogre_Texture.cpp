@@ -42,14 +42,6 @@ void Texture::printMemStat(_cg_ph_sFILE*)
   this->getMemStat(s_printStat);
 }
 
-// ---- printMemStat(__sFILE*) thunk @ 00e7c154
-// 原库入口是 DebugObject 分表的 _ZThn20 thunk: this 调整 -0x14 后跳主表
-// printMemStat. 反编译侧跳转表不可恢复, 语义即一次 this 调整加转发.
-void Texture::printMemStat_vt19(_cg_ph_sFILE* f)
-{
-  this->printMemStat(f);
-}
-
 // ---- Texture @ 00e7c168
 Texture::Texture()
 {
@@ -75,21 +67,11 @@ Texture::~Texture()
 
 
 
-
-// ---- genMipmaps / convertToBit16: 原库 Texture 层未给出实现体, 由派生类覆盖.
-void Texture::genMipmaps(int, int, int)
-{
-  return;
-}
-
-void Texture::convertToBit16(int)
-{
-  return;
-}
-
 Ogre::RuntimeClass Ogre::Texture::m_RTTI("Texture", &Ogre::Resource::m_RTTI, 100, 0);
 
 static_assert(sizeof(Ogre::Ogre_Texture_layout32) == 0x18, "sizeof mismatch for Ogre::Texture");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::Texture) == 40 : sizeof(Ogre::Texture) == 24,
+              "Texture 原库 new 尺寸 24 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_Texture_layout32, refCount) == 0x04, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Texture_layout32, name) == 0x08, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Texture_layout32, flag0c) == 0x0c, "offset mismatch");

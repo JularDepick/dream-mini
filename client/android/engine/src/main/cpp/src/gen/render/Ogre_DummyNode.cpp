@@ -66,6 +66,8 @@ Ogre::BaseObject* Ogre::DummyNode::newObject()
 Ogre::RuntimeClass Ogre::DummyNode::m_RTTI("DummyNode", &Ogre::RenderLines::m_RTTI, 100, &Ogre::DummyNode::newObject);
 
 static_assert(sizeof(Ogre::Ogre_DummyNode_layout32) == 352, "sizeof mismatch for Ogre::DummyNode");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::DummyNode) == 384 : sizeof(Ogre::DummyNode) == 352,
+              "DummyNode 原库 new 尺寸 352 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_DummyNode_layout32, f00c0_u32) == 192, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_DummyNode_layout32, f00cc_u8) == 204, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_DummyNode_layout32, f00e0_u32) == 224, "offset mismatch");

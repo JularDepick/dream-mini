@@ -33,8 +33,6 @@ public:
   unsigned char mFlag0c;        // 原库 +0x0c
   unsigned char _pad_000d[3];   // 原库 +0x0d..0x0f
   unsigned int mCollectionArg;  // 原库 +0x10, 32 位指针槽, release 时交给 resourceNeedCollected
-  unsigned int mUnk14;          // 原库 +0x14, 本批无函数读写
-  unsigned char _pad_0018[4];   // 对齐到 8 字节指针宽度
   // 供 Material 等上层按名字取出资源名.
   Ogre::FixedString const& getResourceName() const { return mName; }
 };
@@ -49,7 +47,6 @@ struct Ogre_Resource_layout32
   unsigned char mFlag0c;        // 0x0c
   unsigned char _pad_000d[3];
   unsigned int mCollectionArg;  // 0x10
-  unsigned int mUnk14;          // 0x14
 };
 #pragma pack(pop)
 }

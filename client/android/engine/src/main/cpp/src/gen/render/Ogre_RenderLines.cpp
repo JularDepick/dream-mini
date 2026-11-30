@@ -96,6 +96,8 @@ void Ogre::RenderLines::reset()
 Ogre::RuntimeClass Ogre::RenderLines::m_RTTI("RenderLines", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::RenderLines::newObject);
 
 static_assert(sizeof(Ogre::Ogre_RenderLines_layout32) == 336, "sizeof mismatch for Ogre::RenderLines");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::RenderLines) == 376 : sizeof(Ogre::RenderLines) == 348,
+              "RenderLines 原库 new 尺寸 348 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_RenderLines_layout32, f003e_u8) == 62, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_RenderLines_layout32, f0044_u8) == 68, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_RenderLines_layout32, f0051_u8) == 81, "offset mismatch");

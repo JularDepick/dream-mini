@@ -41,26 +41,20 @@ public:
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
-  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
-
-  unsigned int f0004_u32;  // certain
   unsigned int f0008_u32;  // high
   unsigned int f000c_u32;  // certain
   unsigned int f0010_u32;  // certain
   unsigned int f0014_u32;  // certain
   unsigned int f0018_u32;  // certain
   unsigned int f001c_u32;  // certain
-  unsigned char _pad_0020[4];
+  unsigned char _pad_0020[4];  // 原库 +0x20..0x23 无已知字段
   unsigned int f0024_u32;  // certain
   unsigned int f0028_u32;  // certain
   unsigned int f002c_u32;  // certain
   unsigned int f0030_u32;  // certain
   unsigned int f0034_u32;  // certain
   unsigned int f0038_u32;  // certain
-  // f003c_unknown: width unknown (guess)
-  unsigned char _pad_003c[36];
-  // f0060_unknown: width unknown (guess)
+  unsigned char _pad_003c[12];  // 原库 +0x3c..0x47 无已知字段
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -84,7 +78,7 @@ struct Ogre_GameScene_layout32
   unsigned int f0030_u32;
   unsigned int f0034_u32;
   unsigned int f0038_u32;
-  unsigned char _pad_003c[36];
+  unsigned char _pad_003c[12];
 };
 #pragma pack(pop)
 }

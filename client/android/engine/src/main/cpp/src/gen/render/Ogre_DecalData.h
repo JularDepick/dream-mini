@@ -25,18 +25,11 @@ public:
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[3];
-  unsigned char f0003_u8;  // certain
-  unsigned int f0004_u32;  // certain
-  unsigned int f0008_u32;  // certain
-  unsigned char _pad_000c[4];
-  unsigned int f0010_u32;  // certain
-  // f0014_unknown: width unknown (guess)
-  unsigned char _pad_0014[28];
+  unsigned char _pad_0014[28];  // 原库 +0x14..0x2f 无已知字段
   unsigned char f0030_u8;  // guess
-  unsigned char _pad_0031[3];
+  unsigned char _pad_0031[3];  // 原库 +0x31..0x33 无已知字段
   unsigned int f0034_u32;  // guess
-  unsigned char _pad_0038[192];
+  unsigned char _pad_0038[192];  // 原库 +0x38..0xf7 无已知字段
   unsigned int f00f8_u32;  // certain
   unsigned int f00fc_u32;  // certain
   unsigned int f0100_u32;  // certain
@@ -219,30 +212,21 @@ public:
   unsigned int f03c4_u32;  // certain
   unsigned int f03c8_u32;  // certain
   unsigned int f03cc_u32;  // certain
-  // f03d0_unknown: width unknown (guess)
-  unsigned char _pad_03d0[4];
-  // f03d4_unknown: width unknown (guess)
-  unsigned char _pad_03d4[4];
+  unsigned char _pad_03d0[4];  // 原库 +0x3d0..0x3d3 无已知字段
+  unsigned char _pad_03d4[4];  // 原库 +0x3d4..0x3d7 无已知字段
   unsigned int f03d8_u32;  // certain
   unsigned int f03dc_u32;  // certain
   unsigned int f03e0_u32;  // certain
   unsigned int f03e4_u32;  // certain
-  // f03e8_unknown: width unknown (guess)
-  unsigned char _pad_03e8[4];
-  // f03ec_unknown: width unknown (guess)
-  unsigned char _pad_03ec[4];
-  // f03f0_unknown: width unknown (guess)
-  unsigned char _pad_03f0[4];
-  // f03f4_unknown: width unknown (guess)
-  unsigned char _pad_03f4[4];
-  // f03f8_unknown: width unknown (guess)
-  unsigned char _pad_03f8[4];
+  unsigned char _pad_03e8[4];  // 原库 +0x3e8..0x3eb 无已知字段
+  unsigned char _pad_03ec[4];  // 原库 +0x3ec..0x3ef 无已知字段
+  unsigned char _pad_03f0[4];  // 原库 +0x3f0..0x3f3 无已知字段
+  unsigned char _pad_03f4[4];  // 原库 +0x3f4..0x3f7 无已知字段
+  unsigned char _pad_03f8[4];  // 原库 +0x3f8..0x3fb 无已知字段
   unsigned int f03fc_u32;  // guess
-  // f0400_unknown: width unknown (guess)
-  unsigned char _pad_0400[8];
-  // f0408_unknown: width unknown (guess)
-  unsigned char _pad_0408[8];
-  // f0410_unknown: width unknown (guess)
+  unsigned char _pad_0400[8];  // 原库 +0x400..0x407 无已知字段
+  unsigned char _pad_0408[8];  // 原库 +0x408..0x40f 无已知字段
+  unsigned char _pad_0410[8];  // 原库 +0x410..0x417 无已知字段
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

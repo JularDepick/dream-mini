@@ -551,6 +551,8 @@ Ogre::RuntimeClass Ogre::Entity::m_RTTI("Entity", &Ogre::RenderableObject::m_RTT
 unsigned char Ogre::Entity::ms_bShowBindObject = 0;
 
 static_assert(sizeof(Ogre::Ogre_Entity_layout32) == 608, "sizeof mismatch for Ogre::Entity");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::Entity) == 640 : sizeof(Ogre::Entity) == 608,
+              "Entity 原库 new 尺寸 608 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_Entity_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Entity_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Entity_layout32, f000c_u32) == 12, "offset mismatch");

@@ -107,6 +107,8 @@ void Ogre::SoundNode::stop()
 Ogre::RuntimeClass Ogre::SoundNode::m_RTTI("SoundNode", &Ogre::MovableObject::m_RTTI, 100, &Ogre::SoundNode::newObject);
 
 static_assert(sizeof(Ogre::Ogre_SoundNode_layout32) == 572, "sizeof mismatch for Ogre::SoundNode");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::SoundNode) == 600 : sizeof(Ogre::SoundNode) == 572,
+              "SoundNode 原库 new 尺寸 572 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_SoundNode_layout32, f006c_u32) == 108, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_SoundNode_layout32, f0070_u32) == 112, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_SoundNode_layout32, f0074_u32) == 116, "offset mismatch");

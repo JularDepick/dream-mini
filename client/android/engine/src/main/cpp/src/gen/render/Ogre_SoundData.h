@@ -24,26 +24,17 @@ public:
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[8];
-  unsigned int f0008_u32;  // high
-  unsigned char _pad_000c[8];
   unsigned int f0014_u32;  // high
-  // f0018_unknown: width unknown (guess)
-  unsigned char _pad_0018[4];
-  // f001c_unknown: width unknown (guess)
-  unsigned char _pad_001c[4];
-  // f0020_unknown: width unknown (guess)
-  unsigned char _pad_0020[8];
-  // f0028_unknown: width unknown (guess)
-  unsigned char _pad_0028[12];
-  // f0034_unknown: width unknown (guess)
-  unsigned char _pad_0034[12];
-  // f0040_unknown: width unknown (guess)
-  unsigned char _pad_0040[4];
+  unsigned char _pad_0018[4];  // 原库 +0x18..0x1b 无已知字段
+  unsigned char _pad_001c[4];  // 原库 +0x1c..0x1f 无已知字段
+  unsigned char _pad_0020[8];  // 原库 +0x20..0x27 无已知字段
+  unsigned char _pad_0028[12];  // 原库 +0x28..0x33 无已知字段
+  unsigned char _pad_0034[12];  // 原库 +0x34..0x3f 无已知字段
+  unsigned char _pad_0040[4];  // 原库 +0x40..0x43 无已知字段
   unsigned int f0044_u32;  // high
   unsigned int f0048_u32;  // high
   unsigned int f004c_u32;  // high
-  // f0050_unknown: width unknown (guess)
+  unsigned char _pad_0050[8];  // 原库 +0x50..0x57 无已知字段
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

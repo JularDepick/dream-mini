@@ -10,6 +10,6 @@ cv::BatchDistInvoker::~BatchDistInvoker()
 {
 }
 
-void cv::BatchDistInvoker::operator()(cv::Range const&)
+void cv::BatchDistInvoker::operator()(cv::Range const&) const
 {
 }

@@ -87,11 +87,11 @@ Billboard::~Billboard()
 Billboard::Billboard(Ogre::BillboardData* data)
 {
   mDebugVptr = 0;  // 32 位镜像为 ZTV 组 +0x84 分表, 64 位覆盖风险见头文件注释.
-  mAnimType = 2;
+  mLayer = 2;
   mUnk108 = 0;
-  mUnk110 = 0;
+  mCanSel = 0;
   mUnkFC = 0;
-  mBlendMode = 3;
+  mRenderUsageBits = 3;
   mUnkF8 = 0;
   mUnkF9 = 0;
   mUnk100 = 0;
@@ -125,7 +125,7 @@ Billboard::Billboard(Ogre::BillboardData* data)
     mCachedExtra[2] = bitsOf(100.0f);
     mCachedExtra[3] = bitsOf(173.2046f);
     if (bdByte(data, 0xa4) != 0) {
-      mBlendMode = 0x20;
+      mRenderUsageBits = 0x20;
     }
   }
 }
@@ -586,6 +586,8 @@ void Billboard::render(Ogre::SceneRenderer* renderer, Ogre::ShaderEnvData const&
 Ogre::RuntimeClass Ogre::Billboard::m_RTTI("Billboard", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::Billboard::newObject);
 
 static_assert(sizeof(Ogre::Ogre_Billboard_layout32) == 0x1c4, "sizeof mismatch for Ogre::Billboard");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::Billboard) == 488 : sizeof(Ogre::Billboard) == 452,
+              "Billboard 原库 new 尺寸 452 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_Billboard_layout32, mDebugVptr) == 0xe0, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Billboard_layout32, mUnkF8) == 0xf8, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Billboard_layout32, mUnkFC) == 0xfc, "offset mismatch");

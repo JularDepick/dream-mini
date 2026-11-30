@@ -89,6 +89,8 @@ Ogre::BaseObject* Ogre::SimpleGameScene::newObject()
 Ogre::RuntimeClass Ogre::SimpleGameScene::m_RTTI("SimpleGameScene", &Ogre::GameScene::m_RTTI, 100, &Ogre::SimpleGameScene::newObject);
 
 static_assert(sizeof(Ogre::Ogre_SimpleGameScene_layout32) == 72, "sizeof mismatch for Ogre::SimpleGameScene");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::SimpleGameScene) == 80 : sizeof(Ogre::SimpleGameScene) == 72,
+              "SimpleGameScene 原库 new 尺寸 72 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_SimpleGameScene_layout32, f0008_ptr) == 8, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_SimpleGameScene_layout32, f000c_ptr) == 12, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_SimpleGameScene_layout32, f0010_ptr) == 16, "offset mismatch");

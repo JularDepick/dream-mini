@@ -10,7 +10,7 @@ cv::resizeNNInvoker::~resizeNNInvoker()
 {
 }
 
-void cv::resizeNNInvoker::operator()(cv::Range const&)
+void cv::resizeNNInvoker::operator()(cv::Range const&) const
 {
 }
 

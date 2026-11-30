@@ -95,6 +95,8 @@ void Ogre::AnimationData::setEndTime(int, unsigned int)
 Ogre::RuntimeClass Ogre::AnimationData::m_RTTI("AnimationData", &Ogre::BaseAnimationData::m_RTTI, 100, &Ogre::AnimationData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_AnimationData_layout32) == 80, "sizeof mismatch for Ogre::AnimationData");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::AnimationData) == 96 : sizeof(Ogre::AnimationData) == 80,
+              "AnimationData 原库 new 尺寸 80 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_AnimationData_layout32, f0003_u8) == 3, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_AnimationData_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_AnimationData_layout32, f0008_u32) == 8, "offset mismatch");

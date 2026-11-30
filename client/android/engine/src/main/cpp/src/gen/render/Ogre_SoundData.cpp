@@ -33,6 +33,8 @@ Ogre::BaseObject* Ogre::SoundData::newObject()
 Ogre::RuntimeClass Ogre::SoundData::m_RTTI("SoundData", &Ogre::Resource::m_RTTI, 103, &Ogre::SoundData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_SoundData_layout32) == 80, "sizeof mismatch for Ogre::SoundData");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::SoundData) == 104 : sizeof(Ogre::SoundData) == 88,
+              "SoundData 原库 new 尺寸 88 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_SoundData_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_SoundData_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_SoundData_layout32, f0044_u32) == 68, "offset mismatch");

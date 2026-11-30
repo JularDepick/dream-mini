@@ -36,58 +36,12 @@ public:
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[8];
-  unsigned int f0008_u32;  // high
-  unsigned int f000c_u32;  // high
-  unsigned int f0010_u32;  // high
-  unsigned char _pad_0014[42];
-  unsigned char f003e_u8;  // certain
-  unsigned char _pad_003f[5];
-  unsigned char f0044_u8;  // certain
-  unsigned char _pad_0045[2];
-  // f0047_unknown: width unknown (guess)
-  unsigned char _pad_0047[1];
-  unsigned char f0048_u8;  // certain
-  unsigned char _pad_0049[7];
-  unsigned char f0050_u8;  // certain
-  unsigned char _pad_0051[9];
-  unsigned short f005a_u16;  // certain
-  unsigned short f005c_u16;  // certain
-  unsigned short f005e_u16;  // certain
-  unsigned short f0060_u16;  // certain
-  unsigned short f0062_u16;  // certain
-  unsigned short f0064_u16;  // certain
-  unsigned short f0066_u16;  // certain
-  unsigned short f0068_u16;  // certain
-  unsigned short f006a_u16;  // certain
-  unsigned char _pad_006c[44];
-  unsigned int f0098_u32;  // guess
-  unsigned int f009c_u32;  // guess
-  unsigned int f00a0_u32;  // guess
-  unsigned int f00a4_u32;  // guess
-  unsigned int f00a8_u32;  // guess
-  unsigned int f00ac_u32;  // guess
-  unsigned int f00b0_u32;  // guess
-  unsigned char _pad_00b4[44];
-  unsigned int f00e0_u32;  // certain
-  unsigned int f00e4_u32;  // certain
-  unsigned char _pad_00e8[17];
-  unsigned char f00f9_u8;  // certain
-  unsigned char _pad_00fa[2];
-  unsigned int f00fc_u32;  // certain
-  unsigned int f0100_u32;  // certain
-  unsigned int f0104_u32;  // certain
-  unsigned int f0108_u32;  // certain
-  unsigned int f010c_u32;  // certain
-  unsigned char _pad_0110[1];
-  unsigned char f0111_u8;  // certain
-  unsigned char _pad_0112[2];
   unsigned int f0114_u32;  // certain
   unsigned int f0118_u32;  // certain
   unsigned int f011c_u32;  // certain
   unsigned char f0120_u8;  // high
   unsigned char f0121_u8;  // certain
-  unsigned char _pad_0122[2];
+  unsigned char _pad_0122[2];  // 原库 +0x122..0x123 无已知字段
   unsigned int f0124_u32;  // certain
   unsigned int f0128_u32;  // certain
   unsigned int f012c_u32;  // high

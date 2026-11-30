@@ -10,7 +10,7 @@ cv::warpPerspectiveInvoker::~warpPerspectiveInvoker()
 {
 }
 
-void cv::warpPerspectiveInvoker::operator()(cv::Range const&)
+void cv::warpPerspectiveInvoker::operator()(cv::Range const&) const
 {
 }
 

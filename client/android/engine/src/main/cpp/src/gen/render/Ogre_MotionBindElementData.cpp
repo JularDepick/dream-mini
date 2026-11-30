@@ -33,6 +33,8 @@ Ogre::BaseObject* Ogre::MotionBindElementData::newObject()
 Ogre::RuntimeClass Ogre::MotionBindElementData::m_RTTI("MotionBindElementData", &Ogre::MotionElementData::m_RTTI, 102, &Ogre::MotionBindElementData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_MotionBindElementData_layout32) == 384, "sizeof mismatch for Ogre::MotionBindElementData");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::MotionBindElementData) == 400 : sizeof(Ogre::MotionBindElementData) == 384,
+              "MotionBindElementData 原库 new 尺寸 384 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_MotionBindElementData_layout32, f0058_u32) == 88, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_MotionBindElementData_layout32, f0060_u32) == 96, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_MotionBindElementData_layout32, f0070_u32) == 112, "offset mismatch");

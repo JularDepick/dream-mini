@@ -15,7 +15,7 @@ public:
   ParallelLoopBody();
   // ---- virtual functions, in vtable slot order ----
   virtual ~ParallelLoopBody();  // vt[0..1]
-  virtual void operator()(cv::Range const&) = 0;  // vt[2] descendant own=__cxa_pure_virtual
+  virtual void operator()(cv::Range const&) const = 0;  // vt[2] descendant own=__cxa_pure_virtual
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

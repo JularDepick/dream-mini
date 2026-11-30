@@ -41,12 +41,18 @@ public:
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (具名成员, 原库 32 位偏移以注释为准) ----
   void* mDebugVptr;              // 原库 +0xe0: DebugObject 二级基类虚指针锚点.
-      // 32 位镜像存 ZTV 组 +0x84 处的 _ZThn224 分表; 64 位覆盖风险见类注释.
-  unsigned char _pad_00e4[32];   // 原库 +0xe4..0x103
+  unsigned char _pad_00e4[20];   // 原库 +0xe4..0xf7
+  unsigned char mUnkF8;          // 原库 +0xf8
+  unsigned char mUnkF9;          // 原库 +0xf9
+  unsigned char _pad_00fa[2];    // 原库 +0xfa..0xfb
+  unsigned int mUnkFC;           // 原库 +0xfc
+  unsigned int mUnk100;          // 原库 +0x100
   unsigned int mLayer;           // 原库 +0x104, RenderLayer
-  unsigned char _pad_0108[4];    // 原库 +0x108..0x10b
+  unsigned int mUnk108;          // 原库 +0x108
   unsigned int mRenderUsageBits; // 原库 +0x10c, 1 << usage 位集
   unsigned char mCanSel;         // 原库 +0x110
+  unsigned char mUnk111;        // 原库 +0x111
+  unsigned char _pad_0112[2];    // 原库 +0x112..0x113
 };
 
 // 32 位目标布局: sizeof 与每个字段偏移在 .cpp 里断言.

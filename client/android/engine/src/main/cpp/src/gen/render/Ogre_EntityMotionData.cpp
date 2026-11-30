@@ -33,6 +33,8 @@ Ogre::BaseObject* Ogre::EntityMotionData::newObject()
 Ogre::RuntimeClass Ogre::EntityMotionData::m_RTTI("EntityMotionData", &Ogre::Resource::m_RTTI, 100, &Ogre::EntityMotionData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_EntityMotionData_layout32) == 48, "sizeof mismatch for Ogre::EntityMotionData");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::EntityMotionData) == 64 : sizeof(Ogre::EntityMotionData) == 48,
+              "EntityMotionData 原库 new 尺寸 48 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_EntityMotionData_layout32, f0003_u8) == 3, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_EntityMotionData_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_EntityMotionData_layout32, f0008_u32) == 8, "offset mismatch");

@@ -22,13 +22,10 @@ public:
   virtual void getBehaviorFlags(physx::PxShape const&, physx::PxActor const&);  // vt[5]
   virtual void getBehaviorFlags(physx::PxController const&);  // vt[6]
   virtual void getBehaviorFlags(physx::PxObstacle const&);  // vt[7]
-  virtual void _vt8();  // vt[8] unresolved
-  virtual void _vt9();  // vt[9] unresolved own=typeinfo for Ogre::RoleController
-  virtual void getBehaviorFlags_vt10(physx::PxShape const&, physx::PxActor const&);  // vt[10]
-  virtual void getBehaviorFlags_vt11(physx::PxController const&);  // vt[11]
-  virtual void getBehaviorFlags_vt12(physx::PxObstacle const&);  // vt[12]
-  virtual void _vt13();  // vt[13] unresolved own=non-virtual thunk to Ogre::RoleController::~RoleController()
-  virtual void _vt14();  // vt[14] unresolved own=non-virtual thunk to Ogre::RoleController::~RoleController()
+  // 主组 8 槽到此为止. 原库第 8 字起是次虚表组:
+  //   [8] -4 offset_to_top / [9] typeinfo / [10..12] 三个 getBehaviorFlags 的
+  //   _ZThn4 thunk / [13][14] _ZThn4 析构 thunk. 该组属 +0x04 处的次基类
+  //   (声明三个 getBehaviorFlags 与虚析构), 不是本类主表槽.
   // ---- non-virtual member functions ----
   bool GetActorFlag(physx::PxActorFlag::Enum);  // 0x00b1b954
   undefined4 GetHalfHeight();  // 0x00b1b82c

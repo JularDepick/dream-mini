@@ -145,84 +145,8 @@ public:
   static Ogre::RuntimeClass m_RTTI;
   static unsigned char ms_bShowBindObject;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
-  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
-
-  unsigned int f0004_u32;  // guess
-  unsigned int f0008_u32;  // certain
-  unsigned int f000c_u32;  // certain
-  unsigned int f0010_u32;  // certain
-  unsigned int f0014_u32;  // certain
-  unsigned int f0018_u32;  // certain
-  unsigned int f001c_u32;  // certain
-  unsigned int f0020_u32;  // certain
-  unsigned int f0024_u32;  // certain
-  unsigned int f0028_u32;  // certain
-  unsigned int f002c_u32;  // certain
-  unsigned char _pad_0030[8];
-  // f0038_unknown: width unknown (guess)
-  unsigned char _pad_0038[6];
-  unsigned char f003e_u8;  // certain
-  unsigned char _pad_003f[5];
-  unsigned char f0044_u8;  // certain
-  // f0045_unknown: width unknown (guess)
-  unsigned char _pad_0045[1];
-  // f0046_unknown: width unknown (guess)
-  unsigned char _pad_0046[1];
-  // f0047_unknown: width unknown (guess)
-  unsigned char _pad_0047[1];
-  // f0048_unknown: width unknown (guess)
-  unsigned char _pad_0048[10];
-  // f0052_unknown: width unknown (guess)
-  unsigned char _pad_0052[16];
-  unsigned char f0062_u8;  // certain
-  unsigned char _pad_0063[1];
-  unsigned char f0064_u8;  // certain
-  unsigned char _pad_0065[7];
-  unsigned int f006c_u32;  // guess
-  unsigned int f0070_u32;  // certain
-  unsigned char f0074_u8;  // high
-  unsigned char _pad_0075[16];
-  unsigned char f0085_u8;  // certain
-  unsigned char _pad_0086[1];
-  // f0087_unknown: width unknown (guess)
-  unsigned char _pad_0087[7];
-  // f008e_unknown: width unknown (guess)
-  unsigned char _pad_008e[1];
-  // f008f_unknown: width unknown (guess)
-  unsigned char _pad_008f[9];
-  unsigned int f0098_u32;  // high
-  unsigned int f009c_u32;  // high
-  unsigned int f00a0_u32;  // high
-  unsigned int f00a4_u32;  // high
-  unsigned int f00a8_u32;  // high
-  unsigned int f00ac_u32;  // high
-  unsigned int f00b0_u32;  // high
-  unsigned char _pad_00b4[12];
-  unsigned char f00c0_u8;  // high
-  unsigned char f00c1_u8;  // high
-  unsigned char _pad_00c2[2];
-  unsigned char f00c4_u8;  // guess
-  unsigned char _pad_00c5[3];
-  unsigned int f00c8_u32;  // certain
-  unsigned int f00cc_u32;  // certain
-  unsigned char _pad_00d0[16];
-  unsigned int f00e0_u32;  // certain
-  unsigned int f00e4_u32;  // certain
-  unsigned char _pad_00e8[17];
-  unsigned char f00f9_u8;  // certain
-  unsigned char _pad_00fa[2];
-  unsigned int f00fc_u32;  // certain
-  unsigned int f0100_u32;  // certain
-  unsigned int f0104_u32;  // certain
-  unsigned int f0108_u32;  // certain
-  unsigned int f010c_u32;  // certain
-  unsigned char _pad_0110[1];
-  unsigned char f0111_u8;  // certain
-  unsigned char _pad_0112[2];
   unsigned int f0114_u32;  // certain
-  // f0118_unknown: width unknown (guess)
-  unsigned char _pad_0118[4];
+  unsigned char _pad_0118[4];  // 原库 +0x118..0x11b 无已知字段
   unsigned int f011c_u32;  // certain
   unsigned int f0120_u32;  // certain
   unsigned int f0124_u32;  // certain
@@ -251,10 +175,10 @@ public:
   unsigned int f0180_u32;  // guess
   unsigned int f0184_ptr;  // certain
   unsigned char f0188_u8;  // high
-  unsigned char _pad_0189[3];
+  unsigned char _pad_0189[3];  // 原库 +0x189..0x18b 无已知字段
   unsigned int f018c_u32;  // certain
   unsigned char f0190_u8;  // guess
-  unsigned char _pad_0191[3];
+  unsigned char _pad_0191[3];  // 原库 +0x191..0x193 无已知字段
   unsigned int f0194_u32;  // certain
   unsigned int f0198_u32;  // certain
   unsigned int f019c_u32;  // certain
@@ -270,9 +194,9 @@ public:
   unsigned int f01c4_u32;  // certain
   unsigned int f01c8_u32;  // certain
   unsigned int f01cc_u32;  // certain
-  unsigned char _pad_01d0[1];
+  unsigned char _pad_01d0[1];  // 原库 +0x1d0..0x1d0 无已知字段
   unsigned char f01d1_u8;  // certain
-  unsigned char _pad_01d2[2];
+  unsigned char _pad_01d2[2];  // 原库 +0x1d2..0x1d3 无已知字段
   unsigned int f01d4_u32;  // certain
   unsigned int f01d8_u32;  // certain
   unsigned int f01dc_u32;  // certain
@@ -286,7 +210,7 @@ public:
   unsigned int f01fc_u32;  // certain
   unsigned int f0200_u32;  // certain
   float f0204_f32;  // certain
-  unsigned char _pad_0208[16];
+  unsigned char _pad_0208[16];  // 原库 +0x208..0x217 无已知字段
   unsigned int f0218_ptr;  // certain
   unsigned int f021c_u32;  // certain
   unsigned int f0220_u32;  // certain
@@ -295,8 +219,7 @@ public:
   unsigned int f022c_u32;  // certain
   unsigned int f0230_u32;  // certain
   unsigned int f0234_u32;  // certain
-  // f0238_unknown: width unknown (guess)
-  unsigned char _pad_0238[4];
+  unsigned char _pad_0238[4];  // 原库 +0x238..0x23b 无已知字段
   unsigned int f023c_u32;  // certain
   unsigned int f0240_u32;  // certain
   unsigned int f0244_u32;  // certain

@@ -70,6 +70,8 @@ Ogre::RuntimeClass Ogre::Footprints::m_RTTI("Footprints", &Ogre::RenderableObjec
 unsigned int Ogre::Footprints::m_VertDecl = 0;
 
 static_assert(sizeof(Ogre::Ogre_Footprints_layout32) == 292, "sizeof mismatch for Ogre::Footprints");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::Footprints) == 328 : sizeof(Ogre::Footprints) == 296,
+              "Footprints 原库 new 尺寸 296 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_Footprints_layout32, f003e_u8) == 62, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Footprints_layout32, f0044_u8) == 68, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Footprints_layout32, f0098_u32) == 152, "offset mismatch");

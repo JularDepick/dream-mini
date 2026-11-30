@@ -99,6 +99,8 @@ Ogre::BaseObject* Ogre::ParametricShape::newObject()
 Ogre::RuntimeClass Ogre::ParametricShape::m_RTTI("ParametricShape", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::ParametricShape::newObject);
 
 static_assert(sizeof(Ogre::Ogre_ParametricShape_layout32) == 376, "sizeof mismatch for Ogre::ParametricShape");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::ParametricShape) == 456 : sizeof(Ogre::ParametricShape) == 428,
+              "ParametricShape 原库 new 尺寸 428 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_ParametricShape_layout32, f0031_u8) == 49, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_ParametricShape_layout32, f003e_u8) == 62, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_ParametricShape_layout32, f0044_u8) == 68, "offset mismatch");

@@ -187,6 +187,8 @@ Ogre::BaseObject* Ogre::SubMeshData::newObject()
 Ogre::RuntimeClass Ogre::SubMeshData::m_RTTI("SubMeshData", &Ogre::Resource::m_RTTI, 100, &Ogre::SubMeshData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_SubMeshData_layout32) == 0x38, "sizeof mismatch for Ogre::SubMeshData");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::SubMeshData) == 96 : sizeof(Ogre::SubMeshData) == 56,
+              "SubMeshData 原库 new 尺寸 56 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_SubMeshData_layout32, mPrimitiveType) == 0x14, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_SubMeshData_layout32, mPrimitiveCount) == 0x18, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_SubMeshData_layout32, mUnk1c) == 0x1c, "offset mismatch");

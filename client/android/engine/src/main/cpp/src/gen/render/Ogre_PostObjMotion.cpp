@@ -52,27 +52,6 @@ void Ogre::PostObjMotion::UpdateData(float, Ogre::Entity*)
 void Ogre::PostObjMotion::ResourceLoaded(Ogre::Resource*, void*)
 {
 }
-
-void Ogre::PostObjMotion::_vt21()
-{
-}
-
-void Ogre::PostObjMotion::_vt22()
-{
-}
-
-void Ogre::PostObjMotion::_vt23()
-{
-}
-
-void Ogre::PostObjMotion::_vt24()
-{
-}
-
-void Ogre::PostObjMotion::ResourceLoaded_vt25(Ogre::Resource*, void*)
-{
-}
-
 static_assert(sizeof(Ogre::Ogre_PostObjMotion_layout32) == 76, "sizeof mismatch for Ogre::PostObjMotion");
 static_assert(offsetof(Ogre::Ogre_PostObjMotion_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_PostObjMotion_layout32, f0010_u32) == 16, "offset mismatch");

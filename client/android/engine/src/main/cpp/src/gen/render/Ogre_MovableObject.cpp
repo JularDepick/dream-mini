@@ -270,6 +270,8 @@ void MovableObject::getParentScale(Ogre::Vector3& out)
 Ogre::RuntimeClass Ogre::MovableObject::m_RTTI("MovableObject", &Ogre::BaseObject::m_RTTI, 100, 0);
 
 static_assert(sizeof(Ogre::Ogre_MovableObject_layout32) == 0xe0, "sizeof mismatch for Ogre::MovableObject");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::MovableObject) == 248 : sizeof(Ogre::MovableObject) == 224,
+              "MovableObject 原库 new 尺寸 224 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mSize) == 0x08, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mQuat) == 0x14, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mPosition) == 0x24, "offset mismatch");

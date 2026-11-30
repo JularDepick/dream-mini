@@ -192,6 +192,8 @@ void Ogre::ModelData::setCustomSequenceEndtime(int, int)
 Ogre::RuntimeClass Ogre::ModelData::m_RTTI("ModelData", &Ogre::Resource::m_RTTI, 101, &Ogre::ModelData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_ModelData_layout32) == 112, "sizeof mismatch for Ogre::ModelData");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::ModelData) == 128 : sizeof(Ogre::ModelData) == 112,
+              "ModelData 原库 new 尺寸 112 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_ModelData_layout32, f0003_u8) == 3, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_ModelData_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_ModelData_layout32, f0008_u32) == 8, "offset mismatch");

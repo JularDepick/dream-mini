@@ -10,6 +10,6 @@ cv::BilateralFilter_32f_Invoker::~BilateralFilter_32f_Invoker()
 {
 }
 
-void cv::BilateralFilter_32f_Invoker::operator()(cv::Range const&)
+void cv::BilateralFilter_32f_Invoker::operator()(cv::Range const&) const
 {
 }

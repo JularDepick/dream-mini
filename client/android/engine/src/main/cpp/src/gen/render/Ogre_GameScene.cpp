@@ -52,7 +52,9 @@ void Ogre::GameScene::caculateReflectCamera(Ogre::Camera*, Ogre::Plane&, Ogre::C
 
 Ogre::RuntimeClass Ogre::GameScene::m_RTTI("GameScene", &Ogre::BaseObject::m_RTTI, 100, 0);
 
-static_assert(sizeof(Ogre::Ogre_GameScene_layout32) == 96, "sizeof mismatch for Ogre::GameScene");
+static_assert(sizeof(Ogre::Ogre_GameScene_layout32) == 72, "sizeof mismatch for Ogre::GameScene");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::GameScene) == 80 : sizeof(Ogre::GameScene) == 72,
+              "GameScene 原库 new 尺寸 72 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_GameScene_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_GameScene_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_GameScene_layout32, f000c_u32) == 12, "offset mismatch");

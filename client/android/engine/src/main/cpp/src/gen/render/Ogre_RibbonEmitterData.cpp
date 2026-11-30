@@ -37,6 +37,8 @@ Ogre::BaseObject* Ogre::RibbonEmitterData::newObject()
 Ogre::RuntimeClass Ogre::RibbonEmitterData::m_RTTI("RibbonEmitterData", &Ogre::Resource::m_RTTI, 102, &Ogre::RibbonEmitterData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_RibbonEmitterData_layout32) == 784, "sizeof mismatch for Ogre::RibbonEmitterData");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::RibbonEmitterData) == 800 : sizeof(Ogre::RibbonEmitterData) == 784,
+              "RibbonEmitterData 原库 new 尺寸 784 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_RibbonEmitterData_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_RibbonEmitterData_layout32, f0030_u32) == 48, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_RibbonEmitterData_layout32, f0034_u32) == 52, "offset mismatch");

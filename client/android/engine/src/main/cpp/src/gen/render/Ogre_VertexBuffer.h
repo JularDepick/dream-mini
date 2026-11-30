@@ -31,8 +31,9 @@ public:
   virtual undefined4 getNumVertex() = 0;  // vt[9] descendant own=__cxa_pure_virtual
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
+  // ---- fields ----
+  // 原库本类不新增数据成员: 布局 = Resource 的 0x18 字节, 子类 (VertexData / DynamicVertexBuffer 等)
+  // 的原库 new 尺寸与自身映射一致, 反证本类没有额外存储.
 };
 }
 

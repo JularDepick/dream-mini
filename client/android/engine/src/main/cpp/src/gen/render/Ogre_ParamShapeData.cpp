@@ -37,6 +37,8 @@ void Ogre::ParamShapeData::prepareData(unsigned int, Ogre::ParamShapeFrameData&)
 Ogre::RuntimeClass Ogre::ParamShapeData::m_RTTI("ParamShapeData", &Ogre::Resource::m_RTTI, 101, &Ogre::ParamShapeData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_ParamShapeData_layout32) == 1132, "sizeof mismatch for Ogre::ParamShapeData");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::ParamShapeData) == 1160 : sizeof(Ogre::ParamShapeData) == 1144,
+              "ParamShapeData 原库 new 尺寸 1144 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_ParamShapeData_layout32, f0003_u8) == 3, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_ParamShapeData_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_ParamShapeData_layout32, f0008_u32) == 8, "offset mismatch");

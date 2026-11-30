@@ -99,6 +99,8 @@ void Ogre::ProgressBarIn3D::setVisible(bool)
 Ogre::RuntimeClass Ogre::ProgressBarIn3D::m_RTTI("ProgressBarIn3D", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::ProgressBarIn3D::newObject);
 
 static_assert(sizeof(Ogre::Ogre_ProgressBarIn3D_layout32) == 360, "sizeof mismatch for Ogre::ProgressBarIn3D");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::ProgressBarIn3D) == 392 : sizeof(Ogre::ProgressBarIn3D) == 360,
+              "ProgressBarIn3D 原库 new 尺寸 360 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_ProgressBarIn3D_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_ProgressBarIn3D_layout32, f000c_u32) == 12, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_ProgressBarIn3D_layout32, f0010_u32) == 16, "offset mismatch");

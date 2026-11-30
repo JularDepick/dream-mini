@@ -46,7 +46,7 @@ EntityData::EntityData()
   mRefCount = 1;
   mFlag0c = 1;
   mName = Ogre::FixedString();
-  mUnk10 = 0;
+  mCollectionArg = 0;  // 原库 +0x10 (Resource::mCollectionArg)
   mpMainRes = 0;
   mMotionDatas.clear();
   mExtraReses.clear();
@@ -130,7 +130,9 @@ void EntityData::_serialize(Ogre::Archive& archive, int)
 Ogre::RuntimeClass Ogre::EntityData::m_RTTI("EntityData", &Ogre::Resource::m_RTTI, 100, &Ogre::EntityData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_EntityData_layout32) == 0x30, "sizeof mismatch for Ogre::EntityData");
-static_assert(offsetof(Ogre::Ogre_EntityData_layout32, mUnk10) == 0x10, "offset mismatch");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::EntityData) == 88 : sizeof(Ogre::EntityData) == 48,
+              "EntityData 原库 new 尺寸 48 字节, 宿主机只允许 vptr 宽度差");
+static_assert(offsetof(Ogre::Ogre_EntityData_layout32, mCollectionArg) == 0x10, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_EntityData_layout32, mpMainRes) == 0x14, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_EntityData_layout32, mMotionDatas) == 0x18, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_EntityData_layout32, mExtraReses) == 0x24, "offset mismatch");

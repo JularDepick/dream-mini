@@ -25,15 +25,7 @@ public:
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[3];
-  unsigned char f0003_u8;  // certain
-  unsigned int f0004_u32;  // certain
-  unsigned int f0008_u32;  // certain
-  unsigned char _pad_000c[2];
-  unsigned char f000e_u8;  // certain
-  unsigned char _pad_000f[1];
-  unsigned int f0010_u32;  // certain
-  unsigned char _pad_0014[4];
+  unsigned char _pad_0014[4];  // 原库 +0x14..0x17 无已知字段
   unsigned int f0018_u32;  // certain
   unsigned int f001c_u32;  // certain
   unsigned int f0020_u32;  // certain
@@ -42,7 +34,7 @@ public:
   unsigned int f002c_u32;  // certain
   unsigned int f0030_u32;  // certain
   unsigned int f0034_u32;  // certain
-  unsigned char _pad_0038[4];
+  unsigned char _pad_0038[4];  // 原库 +0x38..0x3b 无已知字段
   unsigned int f003c_u32;  // certain
   unsigned int f0040_u32;  // certain
   unsigned int f0044_u32;  // certain
@@ -287,7 +279,7 @@ public:
   unsigned int f0400_u32;  // certain
   unsigned int f0404_u32;  // certain
   unsigned int f0408_u32;  // certain
-  unsigned char _pad_040c[12];
+  unsigned char _pad_040c[12];  // 原库 +0x40c..0x417 无已知字段
   unsigned int f0418_u32;  // certain
   unsigned int f041c_u32;  // certain
   unsigned int f0420_u32;  // certain
@@ -297,7 +289,7 @@ public:
   unsigned int f0430_u32;  // certain
   unsigned int f0434_u32;  // certain
   unsigned int f0438_u32;  // certain
-  unsigned char _pad_043c[12];
+  unsigned char _pad_043c[12];  // 原库 +0x43c..0x447 无已知字段
   unsigned int f0448_u32;  // certain
   unsigned int f044c_u32;  // certain
   unsigned int f0450_u32;  // certain
@@ -307,6 +299,7 @@ public:
   unsigned int f0460_u32;  // certain
   unsigned int f0464_u32;  // certain
   unsigned int f0468_u32;  // certain
+  unsigned char _pad_046c[12];  // 原库 +0x46c..0x477 无已知字段
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

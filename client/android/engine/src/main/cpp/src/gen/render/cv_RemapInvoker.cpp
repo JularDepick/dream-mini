@@ -10,6 +10,6 @@ cv::RemapInvoker::~RemapInvoker()
 {
 }
 
-void cv::RemapInvoker::operator()(cv::Range const&)
+void cv::RemapInvoker::operator()(cv::Range const&) const
 {
 }

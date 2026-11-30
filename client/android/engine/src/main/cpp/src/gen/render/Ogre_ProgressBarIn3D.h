@@ -35,47 +35,12 @@ public:
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[8];
-  unsigned int f0008_u32;  // high
-  unsigned int f000c_u32;  // high
-  unsigned int f0010_u32;  // high
-  unsigned char _pad_0014[42];
-  unsigned char f003e_u8;  // certain
-  unsigned char _pad_003f[5];
-  unsigned char f0044_u8;  // certain
-  unsigned char _pad_0045[4];
-  unsigned char f0049_u8;  // certain
-  unsigned char _pad_004a[11];
-  unsigned char f0055_u8;  // certain
-  unsigned char f0056_u8;  // certain
-  unsigned char _pad_0057[65];
-  unsigned int f0098_u32;  // guess
-  unsigned int f009c_u32;  // guess
-  unsigned int f00a0_u32;  // guess
-  unsigned int f00a4_u32;  // guess
-  unsigned int f00a8_u32;  // guess
-  unsigned int f00ac_u32;  // guess
-  unsigned int f00b0_u32;  // guess
-  unsigned char _pad_00b4[44];
-  unsigned int f00e0_u32;  // certain
-  unsigned int f00e4_u32;  // certain
-  unsigned char _pad_00e8[17];
-  unsigned char f00f9_u8;  // certain
-  unsigned char _pad_00fa[2];
-  unsigned int f00fc_u32;  // certain
-  unsigned int f0100_u32;  // certain
-  unsigned int f0104_u32;  // certain
-  unsigned int f0108_u32;  // certain
-  unsigned int f010c_u32;  // certain
-  unsigned char _pad_0110[1];
-  unsigned char f0111_u8;  // certain
-  unsigned char _pad_0112[2];
   unsigned int f0114_u32;  // certain
   unsigned int f0118_u32;  // certain
   unsigned int f011c_u32;  // certain
   unsigned int f0120_u32;  // certain
   unsigned char f0124_u8;  // high
-  unsigned char _pad_0125[3];
+  unsigned char _pad_0125[3];  // 原库 +0x125..0x127 无已知字段
   unsigned int f0128_u32;  // certain
   unsigned int f012c_u32;  // certain
   unsigned int f0130_u32;  // certain
@@ -87,12 +52,12 @@ public:
   unsigned int f0148_u32;  // certain
   unsigned int f014c_u32;  // certain
   unsigned int f0150_u32;  // certain
-  unsigned char _pad_0154[1];
+  unsigned char _pad_0154[1];  // 原库 +0x154..0x154 无已知字段
   unsigned char f0155_u8;  // certain
   unsigned char f0156_u8;  // certain
   unsigned char f0157_u8;  // certain
   unsigned char f0158_u8;  // high
-  unsigned char _pad_0159[3];
+  unsigned char _pad_0159[3];  // 原库 +0x159..0x15b 无已知字段
   unsigned int f015c_u32;  // certain
   float f0160_f32;  // certain
   float f0164_f32;  // certain

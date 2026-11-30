@@ -24,15 +24,9 @@ public:
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[3];
-  unsigned char f0003_u8;  // certain
-  unsigned int f0004_u32;  // certain
-  unsigned int f0008_u32;  // certain
-  unsigned char _pad_000c[4];
-  unsigned int f0010_u32;  // certain
-  unsigned char _pad_0014[4];
+  unsigned char _pad_0014[4];  // 原库 +0x14..0x17 无已知字段
   unsigned int f0018_u32;  // certain
-  unsigned char _pad_001c[8];
+  unsigned char _pad_001c[8];  // 原库 +0x1c..0x23 无已知字段
   unsigned int f0024_u32;  // certain
   unsigned int f0028_u32;  // certain
   unsigned int f002c_u32;  // certain

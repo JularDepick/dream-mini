@@ -16,7 +16,7 @@ public:
   warpAffineInvoker();
   // ---- virtual functions, in vtable slot order ----
   virtual ~warpAffineInvoker();  // vt[0..1]
-  virtual void operator()(cv::Range const&);  // vt[2] own=cv::warpAffineInvoker::operator()(cv::Range const&) const
+  virtual void operator()(cv::Range const&) const;  // vt[2] own=cv::warpAffineInvoker::operator()(cv::Range const&) const
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[1];
   // f0001_unknown: width unknown (guess)

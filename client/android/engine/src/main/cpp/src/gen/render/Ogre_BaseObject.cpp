@@ -84,6 +84,8 @@ undefined4 BaseObject::isKindOf(Ogre::RuntimeClass const* kind) const
 Ogre::RuntimeClass Ogre::BaseObject::m_RTTI("BaseObject", 0, 100, 0);
 
 static_assert(sizeof(Ogre::Ogre_BaseObject_layout32) == 8, "sizeof mismatch for Ogre::BaseObject");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::BaseObject) == 16 : sizeof(Ogre::BaseObject) == 8,
+              "BaseObject 原库 new 尺寸 8 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_BaseObject_layout32, mRefCount) == 4, "offset mismatch");
 
 }  // namespace Ogre

@@ -23,8 +23,6 @@ public:
   static Ogre::BaseObject* newObject();  // 0x00ec9640
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x40];
 };
 }
 

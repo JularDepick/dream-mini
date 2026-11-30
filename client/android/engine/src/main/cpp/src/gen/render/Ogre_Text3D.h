@@ -42,51 +42,6 @@ public:
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[8];
-  unsigned int f0008_u32;  // high
-  unsigned int f000c_u32;  // high
-  unsigned int f0010_u32;  // high
-  unsigned char _pad_0014[40];
-  unsigned int f003c_u32;  // high
-  unsigned int f0040_u32;  // high
-  unsigned int f0044_u32;  // high
-  unsigned int f0048_u32;  // high
-  unsigned int f004c_u32;  // high
-  unsigned int f0050_u32;  // high
-  unsigned int f0054_u32;  // high
-  unsigned int f0058_u32;  // high
-  unsigned int f005c_u32;  // high
-  unsigned int f0060_u32;  // high
-  unsigned int f0064_u32;  // high
-  unsigned int f0068_u32;  // high
-  unsigned int f006c_u32;  // high
-  unsigned int f0070_u32;  // high
-  unsigned int f0074_u32;  // high
-  unsigned int f0078_u32;  // high
-  unsigned char _pad_007c[28];
-  unsigned int f0098_u32;  // guess
-  unsigned int f009c_u32;  // guess
-  unsigned int f00a0_u32;  // guess
-  unsigned int f00a4_u32;  // guess
-  unsigned int f00a8_u32;  // guess
-  unsigned int f00ac_u32;  // guess
-  unsigned int f00b0_u32;  // guess
-  unsigned char _pad_00b4[12];
-  unsigned char f00c0_u8;  // high
-  unsigned char _pad_00c1[31];
-  unsigned int f00e0_u32;  // certain
-  unsigned int f00e4_u32;  // certain
-  unsigned char _pad_00e8[17];
-  unsigned char f00f9_u8;  // certain
-  unsigned char _pad_00fa[2];
-  unsigned int f00fc_u32;  // certain
-  unsigned int f0100_u32;  // certain
-  unsigned int f0104_u32;  // certain
-  unsigned int f0108_u32;  // certain
-  unsigned int f010c_u32;  // certain
-  unsigned char _pad_0110[1];
-  unsigned char f0111_u8;  // certain
-  unsigned char _pad_0112[2];
   unsigned int f0114_u32;  // certain
   unsigned int f0118_u32;  // certain
   unsigned int f011c_u32;  // certain
@@ -96,7 +51,7 @@ public:
   unsigned char f012c_u8;  // high
   unsigned char f012d_u8;  // high
   unsigned char f012e_u8;  // high
-  unsigned char _pad_012f[1];
+  unsigned char _pad_012f[1];  // 原库 +0x12f..0x12f 无已知字段
   unsigned int f0130_u32;  // high
   unsigned int f0134_u32;  // high
   float f0138_f32;  // high
@@ -109,16 +64,16 @@ public:
   unsigned int f0154_u32;  // high
   unsigned int f0158_u32;  // high
   unsigned int f015c_u32;  // certain
-  unsigned char _pad_0160[8];
+  unsigned char _pad_0160[8];  // 原库 +0x160..0x167 无已知字段
   unsigned char f0168_u8;  // guess
   unsigned char f0169_u8;  // certain
   unsigned char f016a_u8;  // guess
-  unsigned char _pad_016b[1];
+  unsigned char _pad_016b[1];  // 原库 +0x16b..0x16b 无已知字段
   unsigned int f016c_u32;  // high
   unsigned int f0170_u32;  // certain
   unsigned int f0174_u32;  // high
   unsigned char f0178_u8;  // high
-  unsigned char _pad_0179[3];
+  unsigned char _pad_0179[3];  // 原库 +0x179..0x17b 无已知字段
   unsigned int f017c_u32;  // guess
   unsigned int f0180_u32;  // high
   unsigned int f0184_u32;  // guess
@@ -131,7 +86,7 @@ public:
   unsigned int f01a0_u32;  // guess
   float f01a4_f32;  // high
   float f01a8_f32;  // high
-  unsigned char _pad_01ac[4];
+  unsigned char _pad_01ac[4];  // 原库 +0x1ac..0x1af 无已知字段
   unsigned int f01b0_u32;  // certain
   unsigned int f01b4_u32;  // high
   unsigned int f01b8_u32;  // high

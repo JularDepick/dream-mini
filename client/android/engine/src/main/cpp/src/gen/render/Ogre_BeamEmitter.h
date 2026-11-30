@@ -34,40 +34,13 @@ public:
   static unsigned int m_Rand;
   static unsigned int m_VertDecl;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[15];
-  // f000f_unknown: width unknown (guess)
-  unsigned char _pad_000f[47];
-  unsigned char f003e_u8;  // certain
-  unsigned char _pad_003f[5];
-  unsigned char f0044_u8;  // certain
-  unsigned char _pad_0045[3];
-  // f0048_unknown: width unknown (guess)
-  unsigned char _pad_0048[16];
-  // f0058_unknown: width unknown (guess)
-  unsigned char _pad_0058[104];
-  unsigned int f00c0_u32;  // guess
-  unsigned char f00c4_u8;  // guess
-  unsigned char _pad_00c5[27];
-  unsigned int f00e0_u32;  // certain
-  unsigned int f00e4_u32;  // certain
-  unsigned char _pad_00e8[17];
-  unsigned char f00f9_u8;  // certain
-  unsigned char _pad_00fa[2];
-  unsigned int f00fc_u32;  // certain
-  unsigned int f0100_u32;  // certain
-  unsigned int f0104_u32;  // certain
-  unsigned int f0108_u32;  // certain
-  unsigned int f010c_u32;  // certain
-  unsigned char _pad_0110[1];
-  unsigned char f0111_u8;  // certain
-  unsigned char _pad_0112[2];
   float f0114_f32;  // high
   unsigned int f0118_u32;  // high
   unsigned int f011c_u32;  // high
   unsigned int f0120_u32;  // high
-  unsigned char _pad_0124[16];
+  unsigned char _pad_0124[16];  // 原库 +0x124..0x133 无已知字段
   unsigned int f0134_u32;  // certain
-  unsigned char _pad_0138[4];
+  unsigned char _pad_0138[4];  // 原库 +0x138..0x13b 无已知字段
   unsigned int f013c_u32;  // certain
   unsigned int f0140_u32;  // certain
   unsigned int f0144_u32;  // certain
@@ -83,7 +56,7 @@ public:
   unsigned int f016c_u32;  // guess
   unsigned int f0170_u32;  // guess
   unsigned int f0174_u32;  // guess
-  unsigned char _pad_0178[8];
+  unsigned char _pad_0178[8];  // 原库 +0x178..0x17f 无已知字段
   unsigned int f0180_u32;  // certain
   unsigned int f0184_u32;  // certain
   float f0188_f32;  // certain

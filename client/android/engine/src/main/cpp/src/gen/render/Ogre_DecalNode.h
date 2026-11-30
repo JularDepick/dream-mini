@@ -33,60 +33,13 @@ public:
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
-  static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
-
-  unsigned int f0004_u32;  // guess
-  unsigned int f0008_u32;  // guess
-  unsigned int f000c_u32;  // guess
-  unsigned int f0010_u32;  // guess
-  unsigned int f0014_u32;  // guess
-  unsigned char _pad_0018[38];
-  unsigned char f003e_u8;  // certain
-  unsigned char _pad_003f[5];
-  unsigned char f0044_u8;  // certain
-  unsigned char _pad_0045[3];
-  // f0048_unknown: width unknown (guess)
-  unsigned char _pad_0048[3];
-  // f004b_unknown: width unknown (guess)
-  unsigned char _pad_004b[12];
-  unsigned char f0057_u8;  // certain
-  unsigned char _pad_0058[20];
-  unsigned int f006c_u32;  // high
-  unsigned int f0070_u32;  // high
-  unsigned int f0074_u32;  // high
-  unsigned char _pad_0078[32];
-  unsigned int f0098_u32;  // guess
-  unsigned int f009c_u32;  // guess
-  unsigned int f00a0_u32;  // guess
-  unsigned int f00a4_u32;  // guess
-  unsigned int f00a8_u32;  // guess
-  unsigned int f00ac_u32;  // guess
-  unsigned int f00b0_u32;  // guess
-  unsigned char _pad_00b4[12];
-  unsigned int f00c0_u32;  // high
-  unsigned char f00c4_u8;  // high
-  unsigned char _pad_00c5[27];
-  unsigned int f00e0_u32;  // certain
-  unsigned int f00e4_u32;  // certain
-  unsigned char _pad_00e8[17];
-  unsigned char f00f9_u8;  // certain
-  unsigned char _pad_00fa[2];
-  unsigned int f00fc_u32;  // certain
-  unsigned int f0100_u32;  // certain
-  unsigned int f0104_u32;  // certain
-  unsigned int f0108_u32;  // certain
-  unsigned int f010c_u32;  // certain
-  unsigned char _pad_0110[1];
-  unsigned char f0111_u8;  // certain
-  unsigned char _pad_0112[2];
   unsigned int f0114_u32;  // certain
   unsigned int f0118_u32;  // certain
   unsigned int f011c_u32;  // certain
   unsigned int f0120_u32;  // certain
   unsigned int f0124_u32;  // certain
   float f0128_f32;  // certain
-  unsigned char _pad_012c[12];
+  unsigned char _pad_012c[12];  // 原库 +0x12c..0x137 无已知字段
   unsigned int f0138_u32;  // certain
   unsigned int f013c_u32;  // certain
   unsigned int f0140_u32;  // certain
@@ -96,6 +49,7 @@ public:
   unsigned int f0150_u32;  // certain
   unsigned int f0154_u32;  // certain
   unsigned int f0158_u32;  // certain
+  unsigned char _pad_015c[4];  // 原库 +0x15c..0x15f 无已知字段
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

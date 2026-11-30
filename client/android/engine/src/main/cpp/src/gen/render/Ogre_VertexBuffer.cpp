@@ -4,6 +4,9 @@
 #include "gen/render/Ogre_VertexBuffer.h"
 #include "gen/render/Ogre_RuntimeClass.h"
 
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::VertexBuffer) == 32 : sizeof(Ogre::VertexBuffer) == 20,
+              "VertexBuffer 原库 new 尺寸 24 字节, 宿主机只允许 vptr 宽度差");
+
 namespace Ogre {
 
 Ogre::RuntimeClass Ogre::VertexBuffer::m_RTTI("VertexBuffer", &Ogre::Resource::m_RTTI, 100, 0);

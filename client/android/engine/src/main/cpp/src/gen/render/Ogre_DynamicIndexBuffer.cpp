@@ -40,6 +40,8 @@ Ogre::BaseObject* Ogre::DynamicIndexBuffer::newObject()
 Ogre::RuntimeClass Ogre::DynamicIndexBuffer::m_RTTI("DynamicIndexBuffer", &Ogre::IndexBuffer::m_RTTI, 100, &Ogre::DynamicIndexBuffer::newObject);
 
 static_assert(sizeof(Ogre::Ogre_DynamicIndexBuffer_layout32) == 36, "sizeof mismatch for Ogre::DynamicIndexBuffer");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::DynamicIndexBuffer) == 56 : sizeof(Ogre::DynamicIndexBuffer) == 40,
+              "DynamicIndexBuffer 原库 new 尺寸 40 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_DynamicIndexBuffer_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_DynamicIndexBuffer_layout32, f001c_ptr) == 28, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_DynamicIndexBuffer_layout32, f0020_u32) == 32, "offset mismatch");

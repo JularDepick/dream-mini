@@ -16,7 +16,7 @@ public:
   BilateralFilter_8u_Invoker();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BilateralFilter_8u_Invoker();  // vt[0..1]
-  virtual void operator()(cv::Range const&);  // vt[2] own=cv::BilateralFilter_8u_Invoker::operator()(cv::Range const&) const
+  virtual void operator()(cv::Range const&) const;  // vt[2] own=cv::BilateralFilter_8u_Invoker::operator()(cv::Range const&) const
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x30];
 };

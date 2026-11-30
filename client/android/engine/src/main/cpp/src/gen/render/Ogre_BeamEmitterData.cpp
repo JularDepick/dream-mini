@@ -49,6 +49,8 @@ Ogre::BaseObject* Ogre::BeamEmitterData::newObject()
 Ogre::RuntimeClass Ogre::BeamEmitterData::m_RTTI("BeamEmitterData", &Ogre::Resource::m_RTTI, 102, &Ogre::BeamEmitterData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_BeamEmitterData_layout32) == 712, "sizeof mismatch for Ogre::BeamEmitterData");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::BeamEmitterData) == 728 : sizeof(Ogre::BeamEmitterData) == 712,
+              "BeamEmitterData 原库 new 尺寸 712 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_BeamEmitterData_layout32, f0003_u8) == 3, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_BeamEmitterData_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_BeamEmitterData_layout32, f0008_u32) == 8, "offset mismatch");

@@ -126,6 +126,8 @@ void Ogre::Text3D::setVisible(bool)
 Ogre::RuntimeClass Ogre::Text3D::m_RTTI("Text3D", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::Text3D::newObject);
 
 static_assert(sizeof(Ogre::Ogre_Text3D_layout32) == 444, "sizeof mismatch for Ogre::Text3D");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::Text3D) == 472 : sizeof(Ogre::Text3D) == 444,
+              "Text3D 原库 new 尺寸 444 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_Text3D_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Text3D_layout32, f000c_u32) == 12, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Text3D_layout32, f0010_u32) == 16, "offset mismatch");

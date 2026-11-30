@@ -29,8 +29,6 @@ public:
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields ----
-  // 原库 +0x5c: 关联纹理指针; 析构时对其虚表槽 1(release) 下发一次引用计数递减,
-  // 设置时对槽 2(addRef) 递增. 以具名指针保存, 不做槽位算术.
   Ogre::Texture* mpTextureRelated;
 };
 

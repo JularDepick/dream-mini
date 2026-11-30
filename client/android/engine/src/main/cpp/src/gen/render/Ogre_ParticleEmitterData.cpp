@@ -98,6 +98,8 @@ Ogre::RuntimeClass Ogre::ParticleEmitterData::m_RTTI("ParticleEmitterData", &Ogr
 unsigned int Ogre::ParticleEmitterData::m_Rand = 0;
 
 static_assert(sizeof(Ogre::Ogre_ParticleEmitterData_layout32) == 1244, "sizeof mismatch for Ogre::ParticleEmitterData");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::ParticleEmitterData) == 1256 : sizeof(Ogre::ParticleEmitterData) == 1244,
+              "ParticleEmitterData 原库 new 尺寸 1244 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_ParticleEmitterData_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_ParticleEmitterData_layout32, f0020_u32) == 32, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_ParticleEmitterData_layout32, f002c_f32) == 44, "offset mismatch");

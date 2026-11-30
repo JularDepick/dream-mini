@@ -49,6 +49,8 @@ void Ogre::DynamicVertexBuffer::reset(Ogre::DynamicBufferPool*, unsigned int, Og
 Ogre::RuntimeClass Ogre::DynamicVertexBuffer::m_RTTI("DynamicVertexBuffer", &Ogre::VertexBuffer::m_RTTI, 100, &Ogre::DynamicVertexBuffer::newObject);
 
 static_assert(sizeof(Ogre::Ogre_DynamicVertexBuffer_layout32) == 48, "sizeof mismatch for Ogre::DynamicVertexBuffer");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::DynamicVertexBuffer) == 64 : sizeof(Ogre::DynamicVertexBuffer) == 48,
+              "DynamicVertexBuffer 原库 new 尺寸 48 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_DynamicVertexBuffer_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_DynamicVertexBuffer_layout32, f0020_u32) == 32, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_DynamicVertexBuffer_layout32, f0024_u32) == 36, "offset mismatch");

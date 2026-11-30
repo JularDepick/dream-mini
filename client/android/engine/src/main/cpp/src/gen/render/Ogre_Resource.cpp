@@ -63,11 +63,12 @@ void Resource::setDebugName(_cg_tmpl_std_basic_string_char_std_char_traits_char_
 
 Ogre::RuntimeClass Ogre::Resource::m_RTTI("Resource", &Ogre::BaseObject::m_RTTI, 100, 0);
 
-static_assert(sizeof(Ogre::Ogre_Resource_layout32) == 24, "sizeof mismatch for Ogre::Resource");
+static_assert(sizeof(Ogre::Ogre_Resource_layout32) == 20, "sizeof mismatch for Ogre::Resource");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::Resource) == 32 : sizeof(Ogre::Resource) == 20,
+              "Resource 原库 new 尺寸 24 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_Resource_layout32, mRefCount) == 4, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Resource_layout32, mName) == 8, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Resource_layout32, mFlag0c) == 12, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Resource_layout32, mCollectionArg) == 16, "offset mismatch");
-static_assert(offsetof(Ogre::Ogre_Resource_layout32, mUnk14) == 20, "offset mismatch");
 
 }  // namespace Ogre

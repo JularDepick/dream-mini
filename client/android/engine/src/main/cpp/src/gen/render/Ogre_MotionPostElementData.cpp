@@ -33,6 +33,8 @@ Ogre::BaseObject* Ogre::MotionPostElementData::newObject()
 Ogre::RuntimeClass Ogre::MotionPostElementData::m_RTTI("MotionPostElementData", &Ogre::MotionElementData::m_RTTI, 102, &Ogre::MotionPostElementData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_MotionPostElementData_layout32) == 168, "sizeof mismatch for Ogre::MotionPostElementData");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::MotionPostElementData) == 184 : sizeof(Ogre::MotionPostElementData) == 168,
+              "MotionPostElementData 原库 new 尺寸 168 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_MotionPostElementData_layout32, f0034_u32) == 52, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_MotionPostElementData_layout32, f003c_u32) == 60, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_MotionPostElementData_layout32, f004c_u32) == 76, "offset mismatch");

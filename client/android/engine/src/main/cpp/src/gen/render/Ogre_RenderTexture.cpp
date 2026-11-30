@@ -56,18 +56,6 @@ void Ogre::RenderTexture::getMemStat(MemStat&)
 
 
 
-void Ogre::RenderTexture::genMipmaps(int, int, int)
-{
-}
-
-void Ogre::RenderTexture::convertToBit16(int)
-{
-}
-
-void Ogre::RenderTexture::printMemStat_vt19(_cg_ph_sFILE*)
-{
-}
-
 undefined4 Ogre::RenderTexture::getRenderTarget()
 {
   return (undefined4)0;
@@ -82,6 +70,8 @@ Ogre::BaseObject* Ogre::RenderTexture::newObject()
 Ogre::RuntimeClass Ogre::RenderTexture::m_RTTI("RenderTexture", &Ogre::Texture::m_RTTI, 100, &Ogre::RenderTexture::newObject);
 
 static_assert(sizeof(Ogre::Ogre_RenderTexture_layout32) == 60, "sizeof mismatch for Ogre::RenderTexture");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::RenderTexture) == 80 : sizeof(Ogre::RenderTexture) == 60,
+              "RenderTexture 原库 new 尺寸 60 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_RenderTexture_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_RenderTexture_layout32, f0018_u32) == 24, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_RenderTexture_layout32, f001c_u32) == 28, "offset mismatch");

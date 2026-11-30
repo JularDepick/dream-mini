@@ -24,25 +24,21 @@ public:
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[48];
-  // f0030_unknown: width unknown (guess)
-  unsigned char _pad_0030[4];
-  unsigned int f0034_u32;  // high
-  unsigned char _pad_0038[4];
+  unsigned char _pad_0038[4];  // 原库 +0x38..0x3b 无已知字段
   unsigned int f003c_u32;  // high
-  unsigned char _pad_0040[12];
+  unsigned char _pad_0040[12];  // 原库 +0x40..0x4b 无已知字段
   unsigned int f004c_u32;  // high
-  unsigned char _pad_0050[8];
+  unsigned char _pad_0050[8];  // 原库 +0x50..0x57 无已知字段
   unsigned int f0058_u32;  // high
-  unsigned char _pad_005c[8];
+  unsigned char _pad_005c[8];  // 原库 +0x5c..0x63 无已知字段
   unsigned int f0064_u32;  // high
-  unsigned char _pad_0068[4];
+  unsigned char _pad_0068[4];  // 原库 +0x68..0x6b 无已知字段
   unsigned int f006c_u32;  // high
-  unsigned char _pad_0070[12];
+  unsigned char _pad_0070[12];  // 原库 +0x70..0x7b 无已知字段
   unsigned int f007c_u32;  // high
-  unsigned char _pad_0080[8];
+  unsigned char _pad_0080[8];  // 原库 +0x80..0x87 无已知字段
   unsigned int f0088_u32;  // high
-  unsigned char _pad_008c[16];
+  unsigned char _pad_008c[16];  // 原库 +0x8c..0x9b 无已知字段
   unsigned int f009c_u32;  // high
   unsigned int f00a0_u32;  // high
   unsigned int f00a4_u32;  // high

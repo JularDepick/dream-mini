@@ -10,7 +10,7 @@ cv::ThresholdRunner::~ThresholdRunner()
 {
 }
 
-void cv::ThresholdRunner::operator()(cv::Range const&)
+void cv::ThresholdRunner::operator()(cv::Range const&) const
 {
 }
 

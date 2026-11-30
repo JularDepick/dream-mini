@@ -119,6 +119,8 @@ void Ogre::BorderGameScene::setNoBorder()
 Ogre::RuntimeClass Ogre::BorderGameScene::m_RTTI("BorderGameScene", &Ogre::GameScene::m_RTTI, 100, &Ogre::BorderGameScene::newObject);
 
 static_assert(sizeof(Ogre::Ogre_BorderGameScene_layout32) == 104, "sizeof mismatch for Ogre::BorderGameScene");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::BorderGameScene) == 112 : sizeof(Ogre::BorderGameScene) == 104,
+              "BorderGameScene 原库 new 尺寸 104 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_BorderGameScene_layout32, f003c_ptr) == 60, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_BorderGameScene_layout32, f0040_ptr) == 64, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_BorderGameScene_layout32, f0044_ptr) == 68, "offset mismatch");

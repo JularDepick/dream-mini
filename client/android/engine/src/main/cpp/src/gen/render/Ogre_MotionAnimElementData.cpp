@@ -3,6 +3,9 @@
 #include "gen/render/Ogre_MotionAnimElementData.h"
 #include "gen/render/Ogre_RuntimeClass.h"
 
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::MotionAnimElementData) == 72 : sizeof(Ogre::MotionAnimElementData) == 56,
+              "MotionAnimElementData 原库 new 尺寸 56 字节, 宿主机只允许 vptr 宽度差");
+
 Ogre::MotionAnimElementData::MotionAnimElementData()
 {
 }

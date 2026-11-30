@@ -24,25 +24,15 @@ public:
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[3];
-  unsigned char f0003_u8;  // certain
-  unsigned int f0004_u32;  // certain
-  unsigned int f0008_u32;  // certain
-  unsigned char _pad_000c[4];
-  unsigned int f0010_u32;  // certain
   unsigned int f0014_u32;  // certain
   unsigned int f0018_u32;  // certain
   unsigned int f001c_u32;  // certain
   unsigned int f0020_u32;  // certain
-  // f0024_unknown: width unknown (guess)
-  unsigned char _pad_0024[12];
-  // f0030_unknown: width unknown (guess)
-  unsigned char _pad_0030[12];
-  // f003c_unknown: width unknown (guess)
-  unsigned char _pad_003c[4];
+  unsigned char _pad_0024[12];  // 原库 +0x24..0x2f 无已知字段
+  unsigned char _pad_0030[12];  // 原库 +0x30..0x3b 无已知字段
+  unsigned char _pad_003c[4];  // 原库 +0x3c..0x3f 无已知字段
   unsigned int f0040_u32;  // certain
-  // f0044_unknown: width unknown (guess)
-  unsigned char _pad_0044[4];  // tail to sizeof
+  unsigned char _pad_0044[4];  // 原库 +0x44..0x47 无已知字段
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

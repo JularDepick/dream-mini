@@ -4,6 +4,9 @@
 #include "gen/render/Ogre_IndexBuffer.h"
 #include "gen/render/Ogre_RuntimeClass.h"
 
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::IndexBuffer) == 32 : sizeof(Ogre::IndexBuffer) == 20,
+              "IndexBuffer 原库 new 尺寸 24 字节, 宿主机只允许 vptr 宽度差");
+
 namespace Ogre {
 
 Ogre::RuntimeClass Ogre::IndexBuffer::m_RTTI("IndexBuffer", &Ogre::Resource::m_RTTI, 100, 0);

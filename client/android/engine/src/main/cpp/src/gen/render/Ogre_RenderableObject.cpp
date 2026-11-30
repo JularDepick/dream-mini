@@ -127,6 +127,8 @@ RenderableObject::~RenderableObject()
 Ogre::RuntimeClass Ogre::RenderableObject::m_RTTI("RenderableObject", &Ogre::MovableObject::m_RTTI, 100, 0);
 
 static_assert(sizeof(Ogre::Ogre_RenderableObject_layout32) == 0x114, "sizeof mismatch for Ogre::RenderableObject");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::RenderableObject) == 304 : sizeof(Ogre::RenderableObject) == 276,
+              "RenderableObject 原库 new 尺寸 276 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_RenderableObject_layout32, mDebugVptr) == 0xe0, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_RenderableObject_layout32, mLayer) == 0x104, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_RenderableObject_layout32, mRenderUsageBits) == 0x10c, "offset mismatch");

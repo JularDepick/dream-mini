@@ -34,34 +34,6 @@ void Ogre::RoleController::getBehaviorFlags(physx::PxObstacle const&)
 {
 }
 
-void Ogre::RoleController::_vt8()
-{
-}
-
-void Ogre::RoleController::_vt9()
-{
-}
-
-void Ogre::RoleController::getBehaviorFlags_vt10(physx::PxShape const&, physx::PxActor const&)
-{
-}
-
-void Ogre::RoleController::getBehaviorFlags_vt11(physx::PxController const&)
-{
-}
-
-void Ogre::RoleController::getBehaviorFlags_vt12(physx::PxObstacle const&)
-{
-}
-
-void Ogre::RoleController::_vt13()
-{
-}
-
-void Ogre::RoleController::_vt14()
-{
-}
-
 bool Ogre::RoleController::GetActorFlag(physx::PxActorFlag::Enum)
 {
   return (bool)0;

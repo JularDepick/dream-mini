@@ -22,16 +22,14 @@ public:
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[3];
-  unsigned char f0003_u8;  // certain
-  unsigned int f0004_u32;  // certain
-  unsigned int f0008_u32;  // certain
-  unsigned char _pad_000c[4];
-  unsigned int f0010_u32;  // certain
-  unsigned char _pad_0014[20];
+  unsigned char _pad_0014[20];  // 原库 +0x14..0x27 无已知字段
   unsigned int f0028_u32;  // certain
   unsigned int f002c_u32;  // certain
-  unsigned char _pad_0030[8];  // tail to sizeof
+  // 原库 +0x30/+0x34: EventTriggerObjectMotion::LoadFromEventList (0x00ecc7b4) 按
+  // src+0x30/+0x34 取事件源表 begin/end 逐项克隆; 派生层 new(0x3c) 构造清
+  // +0x30/+0x34/+0x38 三字, 析构 delete +0x30. 两个槽位可读, 不是纯填充.
+  unsigned int f0030_u32;  // high
+  unsigned int f0034_u32;  // high
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -49,7 +47,8 @@ struct Ogre_MotionElementData_layout32
   unsigned char _pad_0014[20];
   unsigned int f0028_u32;
   unsigned int f002c_u32;
-  unsigned char _pad_0030[8];
+  unsigned int f0030_u32;
+  unsigned int f0034_u32;
 };
 #pragma pack(pop)
 }

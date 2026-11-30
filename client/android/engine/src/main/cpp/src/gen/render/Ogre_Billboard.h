@@ -37,25 +37,12 @@ public:
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (具名成员, 原库 32 位偏移以注释为准) ----
-  void* mDebugVptr;                 // 原库 +0xe0: DebugObject 二级基类虚指针锚点(64 位覆盖风险见 RenderableObject 注释)
-  unsigned char _pad_00e4[20];      // 原库 +0xe4..0xf7
-  unsigned char mUnkF8;             // 原库 +0xf8
-  unsigned char mUnkF9;             // 原库 +0xf9
-  unsigned char _pad_00fa[2];       // 原库 +0xfa..0xfb
-  unsigned int mUnkFC;              // 原库 +0xfc
-  unsigned int mUnk100;             // 原库 +0x100
-  unsigned int mAnimType;           // 原库 +0x104, 构造 2
-  unsigned int mUnk108;             // 原库 +0x108
-  unsigned int mBlendMode;          // 原库 +0x10c, 构造 3, 数据 0xa4 字节置位时改 0x20
-  unsigned char mUnk110;            // 原库 +0x110
-  unsigned char mUnk111;            // 原库 +0x111
-  unsigned char _pad_0112[2];       // 原库 +0x112..0x113
   Ogre::BillboardData* mpBillboardData;  // 原库 +0x114, 引用计数对象, 析构 release
   unsigned int mFrame;              // 原库 +0x118, 帧序号(毫秒)
   unsigned int mDurationMs;         // 原库 +0x11c, 数据尺寸推得的时长
-  unsigned char _pad_0120[8];       // 原库 +0x120..0x127
+  unsigned char _pad_0120[8];  // 原库 +0x120..0x127 无已知字段
   float mCorners[4];                // 原库 +0x128..0x137, 构造 1.0f x4
-  unsigned char _pad_0138[8];       // 原库 +0x138..0x13f
+  unsigned char _pad_0138[8];  // 原库 +0x138..0x13f 无已知字段
   Ogre::Material* mpMaterial;       // 原库 +0x140, CreateParticleMaterial 产物, 析构 release
   Ogre::Matrix4 mMatrix;            // 原库 +0x144
   float mUV[8];                     // 原库 +0x184..0x1a3, updateBillboard2 主 UV 四角

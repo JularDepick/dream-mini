@@ -72,6 +72,8 @@ void Ogre::BoneTrack::setKeyFrames(int, unsigned int, unsigned int const*, Ogre:
 Ogre::RuntimeClass Ogre::BoneTrack::m_RTTI("BoneTrack", &Ogre::Resource::m_RTTI, 100, &Ogre::BoneTrack::newObject);
 
 static_assert(sizeof(Ogre::Ogre_BoneTrack_layout32) == 164, "sizeof mismatch for Ogre::BoneTrack");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::BoneTrack) == 184 : sizeof(Ogre::BoneTrack) == 172,
+              "BoneTrack 原库 new 尺寸 172 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_BoneTrack_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_BoneTrack_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_BoneTrack_layout32, f0018_u32) == 24, "offset mismatch");

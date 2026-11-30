@@ -24,7 +24,7 @@ public:
   virtual Ogre::RuntimeClass const* getRTTI() const;  // vt[0]
   virtual void _serialize(Ogre::Archive&, int);  // vt[4]
   virtual ~SurfaceData();  // vt[5..6]
-  undefined4 getMemStat(MemStat&);  // vt[8], 原库返回该表面字节数, TextureData::getMemStat 会累加
+  virtual undefined4 getMemStat(MemStat&);  // vt[8] 基底无同名虚函数, 本类新增槽; 原库返回该表面字节数
   // ---- non-virtual member functions ----
   void alphaBlend(unsigned int, unsigned int, Ogre::SurfaceData const*, unsigned int, unsigned int, unsigned int, unsigned int);  // 0x00eef694
   void bitBlt(unsigned int, unsigned int, Ogre::SurfaceData const*, unsigned int, unsigned int, unsigned int, unsigned int);  // 0x00eef36c
@@ -45,7 +45,6 @@ public:
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (具名成员, 原库 32 位偏移以注释为准) ----
-  // 多态类不声明 vptr 占位: 虚表指针由编译器按宿主 ABI 生成.
   unsigned int mFormat;   // 原库 +0x08, PixelFormats
   unsigned int mWidth;    // 原库 +0x0c
   unsigned int mHeight;   // 原库 +0x10

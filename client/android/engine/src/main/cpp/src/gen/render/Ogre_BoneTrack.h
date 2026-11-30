@@ -33,40 +33,38 @@ public:
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[8];
-  unsigned int f0008_u32;  // high
-  unsigned char _pad_000c[8];
   unsigned int f0014_u32;  // high
   unsigned int f0018_u32;  // high
   unsigned int f001c_u32;  // high
-  unsigned char _pad_0020[4];
+  unsigned char _pad_0020[4];  // 原库 +0x20..0x23 无已知字段
   unsigned int f0024_ptr;  // high
   unsigned int f0028_u32;  // high
-  unsigned char _pad_002c[8];
+  unsigned char _pad_002c[8];  // 原库 +0x2c..0x33 无已知字段
   unsigned int f0034_u32;  // high
   unsigned int f0038_u32;  // high
-  unsigned char _pad_003c[4];
+  unsigned char _pad_003c[4];  // 原库 +0x3c..0x3f 无已知字段
   unsigned int f0040_u32;  // high
-  unsigned char _pad_0044[8];
+  unsigned char _pad_0044[8];  // 原库 +0x44..0x4b 无已知字段
   unsigned int f004c_u32;  // high
-  unsigned char _pad_0050[4];
+  unsigned char _pad_0050[4];  // 原库 +0x50..0x53 无已知字段
   unsigned int f0054_ptr;  // high
   unsigned int f0058_u32;  // high
-  unsigned char _pad_005c[8];
+  unsigned char _pad_005c[8];  // 原库 +0x5c..0x63 无已知字段
   unsigned int f0064_u32;  // high
   unsigned int f0068_u32;  // high
-  unsigned char _pad_006c[4];
+  unsigned char _pad_006c[4];  // 原库 +0x6c..0x6f 无已知字段
   unsigned int f0070_u32;  // high
-  unsigned char _pad_0074[8];
+  unsigned char _pad_0074[8];  // 原库 +0x74..0x7b 无已知字段
   unsigned int f007c_u32;  // high
-  unsigned char _pad_0080[4];
+  unsigned char _pad_0080[4];  // 原库 +0x80..0x83 无已知字段
   unsigned int f0084_ptr;  // high
   unsigned int f0088_u32;  // high
-  unsigned char _pad_008c[8];
+  unsigned char _pad_008c[8];  // 原库 +0x8c..0x93 无已知字段
   unsigned int f0094_u32;  // high
   unsigned int f0098_u32;  // high
-  unsigned char _pad_009c[4];
+  unsigned char _pad_009c[4];  // 原库 +0x9c..0x9f 无已知字段
   unsigned int f00a0_u32;  // high
+  unsigned char _pad_00a4[8];  // 原库 +0xa4..0xab 无已知字段
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

@@ -48,18 +48,6 @@ void Ogre::DummyTexture::getMemStat(MemStat&)
 
 
 
-void Ogre::DummyTexture::genMipmaps(int, int, int)
-{
-}
-
-void Ogre::DummyTexture::convertToBit16(int)
-{
-}
-
-void Ogre::DummyTexture::printMemStat_vt19(_cg_ph_sFILE*)
-{
-}
-
 // ---- newObject @ 00eeec18
 Ogre::BaseObject* Ogre::DummyTexture::newObject()
 {
@@ -69,4 +57,6 @@ Ogre::BaseObject* Ogre::DummyTexture::newObject()
 Ogre::RuntimeClass Ogre::DummyTexture::m_RTTI("DummyTexture", &Ogre::Texture::m_RTTI, 100, &Ogre::DummyTexture::newObject);
 
 static_assert(sizeof(Ogre::Ogre_DummyTexture_layout32) == 24, "sizeof mismatch for Ogre::DummyTexture");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::DummyTexture) == 40 : sizeof(Ogre::DummyTexture) == 24,
+              "DummyTexture 原库 new 尺寸 24 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_DummyTexture_layout32, f0014_u32) == 20, "offset mismatch");

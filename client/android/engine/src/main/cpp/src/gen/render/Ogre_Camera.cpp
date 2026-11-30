@@ -174,6 +174,8 @@ void Ogre::Camera::setWorldMorph(Ogre::Matrix4 const&)
 Ogre::RuntimeClass Ogre::Camera::m_RTTI("Camera", &Ogre::MovableObject::m_RTTI, 100, &Ogre::Camera::newObject);
 
 static_assert(sizeof(Ogre::Ogre_Camera_layout32) == 580, "sizeof mismatch for Ogre::Camera");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::Camera) == 608 : sizeof(Ogre::Camera) == 580,
+              "Camera 原库 new 尺寸 580 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_Camera_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Camera_layout32, f000c_u32) == 12, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Camera_layout32, f0010_u32) == 16, "offset mismatch");

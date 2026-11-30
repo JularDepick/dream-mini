@@ -10,6 +10,6 @@ cv::KMeansDistanceComputer::~KMeansDistanceComputer()
 {
 }
 
-void cv::KMeansDistanceComputer::operator()(cv::Range const&)
+void cv::KMeansDistanceComputer::operator()(cv::Range const&) const
 {
 }

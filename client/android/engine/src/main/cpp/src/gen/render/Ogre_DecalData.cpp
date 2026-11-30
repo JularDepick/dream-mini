@@ -37,6 +37,8 @@ void Ogre::DecalData::prepareData(unsigned int)
 Ogre::RuntimeClass Ogre::DecalData::m_RTTI("DecalData", &Ogre::Resource::m_RTTI, 101, &Ogre::DecalData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_DecalData_layout32) == 1040, "sizeof mismatch for Ogre::DecalData");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::DecalData) == 1064 : sizeof(Ogre::DecalData) == 1048,
+              "DecalData 原库 new 尺寸 1048 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_DecalData_layout32, f0003_u8) == 3, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_DecalData_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_DecalData_layout32, f0008_u32) == 8, "offset mismatch");

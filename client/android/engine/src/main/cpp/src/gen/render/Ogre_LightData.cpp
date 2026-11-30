@@ -33,4 +33,6 @@ Ogre::BaseObject* Ogre::LightData::newObject()
 Ogre::RuntimeClass Ogre::LightData::m_RTTI("LightData", &Ogre::Resource::m_RTTI, 100, &Ogre::LightData::newObject);
 
 static_assert(sizeof(Ogre::Ogre_LightData_layout32) == 44, "sizeof mismatch for Ogre::LightData");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::LightData) == 64 : sizeof(Ogre::LightData) == 48,
+              "LightData 原库 new 尺寸 48 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_LightData_layout32, f0008_u32) == 8, "offset mismatch");

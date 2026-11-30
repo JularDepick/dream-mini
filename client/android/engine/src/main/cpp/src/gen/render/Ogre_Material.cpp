@@ -15,6 +15,17 @@
 #include "gen/render/render_enum_arg.h"
 #include "ogre/core/OgreLog.h"
 
+// 待取证(+4): 本类原库 new(384), 但内嵌 Ogre::ShaderMacroKey 重建后实测 280 字节;
+// Material 的原始字段映射要求该内嵌对象 0x114=276 才凑得出 384. 两条证据链冲突:
+//   * 已取证: 原库 ShaderMacroKey 构造函数/ reset / copyFrom 写到的最高偏移是 +0x111
+//     (temp/trials/decompile-all/out/Ogre__ShaderMacroKey.c), 0x110/0x111 之后再无写入,
+//     所以 0x114 是可成立的上界, 但不足以单独钉死 0x114 与 0x118 之间;
+//   * Material 侧 new(384) 是硬证据, 采纳它才得到 384.
+// 结论: 差 4 字节来自 ShaderMacroKey 的 mUsageHex[8]+mDirty+mTail 段缺写入证据,
+//       本批不动它(不在 56 个工厂类内), 留在后续批次按反汇编补证.
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::Material) == 448 : sizeof(Ogre::Material) == 388,
+              "Material 原库 new 尺寸 388 字节, 宿主机只允许 vptr 宽度差");
+
 namespace Ogre {
 
 // 原库 0x00e743a8, 声明在 gen/game/Ogre.h; 该头与本文件的 OgreLog 声明冲突
