@@ -48,8 +48,9 @@ union MemFnBox {
 void MiniCodeKeyEvent::registerEventByKey()
 {
   const int mode = minicode_evt_queryInputMode();
-  ObserverEventRegisterIns* reg =
-      reinterpret_cast<ObserverEventRegisterIns*>(static_cast<uintptr_t>(f0004_u32));
+  // +0x04 槽原库存的是 ObserverEventRegisterIns*, 基类按 ObserverEventListen* 持有;
+  // 两者无继承关系, 故按原库的同址复用语义用 reinterpret_cast 还原真实类型.
+  ObserverEventRegisterIns* reg = reinterpret_cast<ObserverEventRegisterIns*>(m_pListen);
   if (minicode_evt_queryPlatformTag() == 4) {
     if ((unsigned int)(mode - 2) < 2u) {
       MemFnBox down; down.fn = reinterpret_cast<void (ObserverEventListen::*)(char const*, void const*)>(&MiniCodeKeyEvent::onKeyDown);
@@ -127,15 +128,14 @@ void MiniCodeKeyEvent::onKeyPress(char const* name, char const* payload)
 }
 
 // ---- ~MiniCodeKeyEvent @ 00fc4298
-// 原库: 释放 +0x0c 字符串后, 对 +0x04 的 ObserverEventRegisterIns* 调其虚槽 1
-// (即完整析构). mLastKey 由成员析构覆盖; +0x04 槽值在 32 位重建里是全地址,
-// 64 位截断为非零仍会调(与原库"非空即调"的守卫等价), 风险已注明.
+// 原库: 释放 +0x0c 字符串后, 对 +0x04 的 ObserverEventRegisterIns* 调其虚槽 1 (删除析构).
+// 该 +0x04 槽由基类 ObserverEventListenIns 拥有(原库 0x00d8fee4 同一套动作),
+// 因此本层只保留 mLastKey 的成员析构, 不再重复释放.
 // orig: 0x00fc4298
 MiniCodeKeyEvent::~MiniCodeKeyEvent()
 {
-  if (f0004_u32 != 0) {
-    reinterpret_cast<ObserverEventRegisterIns*>(static_cast<uintptr_t>(f0004_u32))->~ObserverEventRegisterIns();
-  }
+  // +0x04 的监听对象由基类 ~ObserverEventListenIns 释放(原库 0x00d8fee4 走虚表槽 1),
+  // 本层不再重复释放, 否则同一指针被 delete 两次.
 }
 
 // ---- MiniCodeKeyEvent @ 00fc42ec(隐含构造, 由析构链反推)

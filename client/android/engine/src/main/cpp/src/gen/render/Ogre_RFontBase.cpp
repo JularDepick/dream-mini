@@ -2,78 +2,110 @@
 // class: Ogre::RFontBase
 #include "gen/render/Ogre_RFontBase.h"
 
+#include <cstring>
+
 Ogre::RFontBase::RFontBase()
+
 {
 }
 
 Ogre::RFontBase::~RFontBase()
+
 {
 }
 
-void Ogre::RFontBase::GetFontSize(int&, int&)
+// ---- GetFontSize @ 00e72224
+void Ogre::RFontBase::GetFontSize(int& width, int& height)
+
 {
+  std::memcpy(&width, &f0010_u32, 4);
+  std::memcpy(&height, &f0014_u32, 4);
 }
 
 void Ogre::RFontBase::SetCharSize(int, int)
+
 {
 }
 
-void Ogre::RFontBase::GetLineInterval(float&)
+// ---- GetLineInterval @ 00e72248
+void Ogre::RFontBase::GetLineInterval(float& interval)
+
 {
+  std::memcpy(&interval, &f0020_u32, 4);
 }
 
-void Ogre::RFontBase::SetLineInterval(float)
+// ---- SetLineInterval @ 00e72250
+void Ogre::RFontBase::SetLineInterval(float interval)
+
 {
+  std::memcpy(&f0020_u32, &interval, 4);
 }
 
-void Ogre::RFontBase::SetDrawAngle(float, float, float)
+// ---- SetDrawAngle @ 00e72254
+void Ogre::RFontBase::SetDrawAngle(float angleX, float angleY, float angleZ)
+
 {
+  std::memcpy(&f002c_u32, &angleX, 4);
+  std::memcpy(&f0030_u32, &angleY, 4);
+  std::memcpy(&f0028_f32, &angleZ, 4);
 }
 
 void Ogre::RFontBase::GetCharExtent(unsigned char const*, float&, float&)
+
 {
 }
 
 void Ogre::RFontBase::GetTextExtent(char const*, float&, float&, bool)
+
 {
 }
 
 void Ogre::RFontBase::GetTextExtentFitInWidth(char const*, float, float&, int&, bool, bool, int)
+
 {
 }
 
 void Ogre::RFontBase::TextOutRect(char const*, _cg_tmpl_Ogre_TRect_float_const, float, float, bool, Ogre::ColorQuad const&, unsigned int, bool, float, Ogre::ColorQuad const&)
+
 {
 }
 
+// ---- checkGlyph @ 00e72220
 undefined4 Ogre::RFontBase::checkGlyph(wchar_t)
+
 {
-  return (undefined4)0;
+  return 1;
 }
 
 bool Ogre::RFontBase::Init(Ogre::UIRenderer*, int, int, char const*, unsigned int)
+
 {
   return (bool)0;
 }
 
 void Ogre::RFontBase::GetCharExtent(wchar_t, float&, float&)
+
 {
 }
 
 void Ogre::RFontBase::GetTextExtent(wchar_t const*, float&, float&, bool)
+
 {
 }
 
 undefined4 Ogre::RFontBase::MinDisToNewLine(wchar_t const*, bool)
+
 {
   return (undefined4)0;
 }
 
 void Ogre::RFontBase::RenderText(float)
+
 {
 }
 
 void Ogre::RFontBase::checkArabicCharsExist()
+
 {
 }
 

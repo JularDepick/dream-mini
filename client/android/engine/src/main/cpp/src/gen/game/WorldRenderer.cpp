@@ -25,6 +25,11 @@ void WorldRenderer::addShadow(WCoord const&, int, float)
 
 void WorldRenderer::clearWireBlock()
 {
+  if ((((int32_t)f0008_ptr) != 0))
+  {
+    (*(uint8_t *)((char *)(uintptr_t)f0008_ptr + 0xc3)) = 0;
+  }
+  return;
 }
 
 void WorldRenderer::doBlockRandomEffects(WCoord const&)

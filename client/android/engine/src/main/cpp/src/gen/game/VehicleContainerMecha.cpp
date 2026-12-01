@@ -21,6 +21,12 @@ void VehicleContainerMecha::startVehicle()
 
 void VehicleContainerMecha::leaveWorld()
 {
+  if ((((int32_t)f0050_u32) != 0))
+  {
+    (*(uint32_t *)((char *)(uintptr_t)f0050_u32 + 0x30)) = 0;
+  }
+  f0050_u32 = 0;
+  return;
 }
 
 undefined4 VehicleContainerMecha::save(flatbuffers::FlatBufferBuilder&)
@@ -41,8 +47,10 @@ void VehicleContainerMecha::SetActionerPos(WCoord)
 {
 }
 
-void VehicleContainerMecha::SetActionerVal(int)
+void VehicleContainerMecha::SetActionerVal(int arg1)
 {
+  f0070_u32 = arg1;
+  return;
 }
 
 void VehicleContainerMecha::SetLastActionerPos(WCoord)
@@ -113,36 +121,50 @@ undefined4 VehicleContainerMecha::getSuspensionLevel()
   return (undefined4)0;
 }
 
-void VehicleContainerMecha::setAngle(int)
+void VehicleContainerMecha::setAngle(int arg1)
 {
+  f0058_u32 = arg1;
+  return;
 }
 
-void VehicleContainerMecha::setAxisType(char)
+void VehicleContainerMecha::setAxisType(char arg1)
 {
+  f0055_u8 = arg1;
+  return;
 }
 
-void VehicleContainerMecha::setBindJoint(VehicleJoint*)
+void VehicleContainerMecha::setBindJoint(VehicleJoint* arg1)
 {
+  f0050_u32 = (uint32_t)(uintptr_t)arg1;
+  return;
 }
 
-void VehicleContainerMecha::setCurAngle(int)
+void VehicleContainerMecha::setCurAngle(int arg1)
 {
+  f005c_u32 = arg1;
+  return;
 }
 
-void VehicleContainerMecha::setFuel(int)
+void VehicleContainerMecha::setFuel(int arg1)
 {
+  f0090_u32 = arg1;
+  return;
 }
 
-void VehicleContainerMecha::setJointState(bool)
+void VehicleContainerMecha::setJointState(bool arg1)
 {
+  f0088_u8 = arg1;
+  return;
 }
 
 void VehicleContainerMecha::setLoopType(char)
 {
 }
 
-void VehicleContainerMecha::setSuspensionLevel(int)
+void VehicleContainerMecha::setSuspensionLevel(int arg1)
 {
+  f008c_u32 = arg1;
+  return;
 }
 
 static_assert(sizeof(VehicleContainerMecha_layout32) == 160, "sizeof mismatch for VehicleContainerMecha");

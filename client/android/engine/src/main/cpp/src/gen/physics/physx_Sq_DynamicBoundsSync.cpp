@@ -6,6 +6,7 @@ physx::Sq::DynamicBoundsSync::DynamicBoundsSync()
 {
 }
 
+// ---- ~DynamicBoundsSync @ 0x01283334 ----
 physx::Sq::DynamicBoundsSync::~DynamicBoundsSync()
 {
 }

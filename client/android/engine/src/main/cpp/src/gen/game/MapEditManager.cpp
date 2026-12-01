@@ -209,8 +209,10 @@ void MapEditManager::SetEndPos(WCoord, bool)
 {
 }
 
-void MapEditManager::SetIsStartEdit(bool)
+void MapEditManager::SetIsStartEdit(bool arg1)
 {
+  f0004_u8 = arg1;
+  return;
 }
 
 void MapEditManager::Tick()

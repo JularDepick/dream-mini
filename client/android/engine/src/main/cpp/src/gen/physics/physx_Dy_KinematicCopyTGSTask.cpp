@@ -6,6 +6,7 @@ physx::Dy::KinematicCopyTGSTask::KinematicCopyTGSTask()
 {
 }
 
+// ---- ~KinematicCopyTGSTask @ 0x0134176c ----
 physx::Dy::KinematicCopyTGSTask::~KinematicCopyTGSTask()
 {
 }

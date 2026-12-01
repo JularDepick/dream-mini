@@ -49,8 +49,10 @@ undefined4 ActorFlySnakeGod::getBlockPathWeight(WCoord const&)
   return (undefined4)0;
 }
 
-void ActorFlySnakeGod::addAtkNum(int)
+void ActorFlySnakeGod::addAtkNum(int arg1)
 {
+  f0258_u32 = (arg1 + ((int32_t)f0258_u32));
+  return;
 }
 
 void ActorFlySnakeGod::atkActor(ClientActor*)
@@ -125,8 +127,15 @@ void ActorFlySnakeGod::setSpawnPoint(WCoord const&)
 {
 }
 
-void ActorFlySnakeGod::setStatus(FlySnakeGodStatus)
+void ActorFlySnakeGod::setStatus(FlySnakeGodStatus arg1)
 {
+  if ((((int32_t)f0254_u32) != arg1))
+  {
+    f0254_u32 = arg1;
+    f0240_u32 = 0;
+    f0274_u32 = 0;
+  }
+  return;
 }
 
 void ActorFlySnakeGod::shootPoisonBall(ClientActor*)

@@ -6,35 +6,49 @@
 #include "gen/render/render_ptr_slot.h"
 
 Ogre::BindOjbectMotion::BindOjbectMotion()
+
 {
 }
 
 Ogre::BindOjbectMotion::~BindOjbectMotion()
+
 {
 }
 
 void Ogre::BindOjbectMotion::InitObject(Ogre::Entity*)
+
 {
 }
 
 void Ogre::BindOjbectMotion::StartObject(Ogre::Entity*)
+
 {
 }
 
 void Ogre::BindOjbectMotion::EndObject(Ogre::Entity*)
+
 {
 }
 
+// ---- StopObject @ 00eca4b0
 void Ogre::BindOjbectMotion::StopObject(Ogre::Entity*)
+
 {
+  // 原库空实现.
 }
 
+// ---- DelayStopObject @ 00eca4b4
 void Ogre::BindOjbectMotion::DelayStopObject(Ogre::Entity*, float)
+
 {
+  // 原库空实现.
 }
 
+// ---- UpdateData @ 00eca4b8
 void Ogre::BindOjbectMotion::UpdateData(float, Ogre::Entity*)
+
 {
+  // 原库空实现.
 }
 
 

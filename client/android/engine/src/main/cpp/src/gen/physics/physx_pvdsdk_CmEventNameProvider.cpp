@@ -6,6 +6,7 @@ physx::pvdsdk::CmEventNameProvider::CmEventNameProvider()
 {
 }
 
+// ---- ~CmEventNameProvider @ 0x0160fa34 ----
 physx::pvdsdk::CmEventNameProvider::~CmEventNameProvider()
 {
 }

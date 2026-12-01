@@ -20,6 +20,7 @@ ObjectMotion::ObjectMotion()
   , mFlag24(0)
   , mRate34(1.0f)
   , mLodLevel(0)
+
 {
 }
 
@@ -28,6 +29,7 @@ ObjectMotion::ObjectMotion()
 // 则内联成 operator delete; 语义等价于 delete。清槽后再置 0。
 // +0x10 的 AnimData 同样走删除析构, 但原库**不**清该槽, 这里保持槽字节原样, 只撤侧表登记。
 ObjectMotion::~ObjectMotion()
+
 {
   if (mLifeCtrlSlot != 0)
   {
@@ -47,74 +49,98 @@ ObjectMotion::~ObjectMotion()
 
 // ---- InitObject @ 0x00eca478: 只把状态清 0, 实参不使用 ----
 void ObjectMotion::InitObject(Ogre::Entity*)
+
 {
   mState = 0;
 }
 
 // ---- DelayStopObject @ 0x00eca480: 空实现(原库 2 字节 bx lr) ----
 void ObjectMotion::DelayStopObject(Ogre::Entity*, float)
+
 {
 }
 
 // ---- OnPause @ 0x00eca484: 空实现 ----
 void ObjectMotion::OnPause(bool, float, Ogre::Entity*)
+
 {
 }
 
 // ---- GetParent @ 0x00eca488: 基类无父指针, 恒返回 0 ----
 Ogre::ObjectMotion* ObjectMotion::GetParent()
+
 {
   return 0;
 }
 
 // ---- SetParent @ 0x00eca48c: 空实现(基类不保存父指针) ----
 void ObjectMotion::SetParent(Ogre::ObjectMotion*)
+
 {
 }
 
 // ---- OnRestartObject @ 0x00eca490: 空实现 ----
 void ObjectMotion::OnRestartObject(Ogre::Entity*, float)
+
 {
 }
 
 // ---- SetLodLevel(LOD_LEVEL) @ 0x00eca494: LOD 写 +0x38 ----
+// ---- SetLodLevel#0 @ 00eca494
 void ObjectMotion::SetLodLevel(Ogre::LOD_LEVEL level)
+
 {
-  mLodLevel = (int)level;
+  mLodLevel = static_cast<int>(level);
 }
 
 // ---- SetLodLevel(int) @ 0x00eca498: LOD 写 +0x38 ----
+// ---- SetLodLevel#1 @ 00eca498
 void ObjectMotion::SetLodLevel(int level)
+
 {
   mLodLevel = level;
 }
 
 // ---- OnChildStart..OnChildUpdate @ 0x00eca49c..0x00eca4a8: 全部空实现 ----
+// ---- OnChildStart @ 00eca49c
 void ObjectMotion::OnChildStart(Ogre::ObjectMotion*, Ogre::Entity*)
+
 {
+  // 原库空实现.
 }
 
+// ---- OnChildEnd @ 00eca4a0
 void ObjectMotion::OnChildEnd(Ogre::ObjectMotion*, Ogre::Entity*)
+
 {
+  // 原库空实现.
 }
 
+// ---- OnChildStop @ 00eca4a4
 void ObjectMotion::OnChildStop(Ogre::ObjectMotion*, Ogre::Entity*)
+
 {
+  // 原库空实现.
 }
 
+// ---- OnChildUpdate @ 00eca4a8
 void ObjectMotion::OnChildUpdate(Ogre::ObjectMotion*, float, Ogre::Entity*)
+
 {
+  // 原库空实现.
 }
 
 // ---- GetLifeCtrl @ 0x00ec799c: 返回 +0x08 指针槽的真实指针 ----
 // 原库 32 位返回槽内 4 字节; 宿主侧表优先, 未命中时把槽值零扩展(与差分夹具同形)。
 Ogre::MotionObjLife* ObjectMotion::GetLifeCtrl()
+
 {
   return RenderSlot::Ptr<Ogre::MotionObjLife>(this, 0x08, mLifeCtrlSlot);
 }
 
 // ---- GetState @ 0x00eca4ac: 读 +0x04 状态 ----
 undefined4 ObjectMotion::GetState()
+
 {
   return (undefined4)mState;
 }

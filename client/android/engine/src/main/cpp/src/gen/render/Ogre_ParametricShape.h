@@ -49,7 +49,10 @@ public:
   unsigned char _pad_0144[4];  // 原库 +0x144..0x147 无已知字段
   unsigned int f0148_u32;  // guess
   unsigned int f014c_u32;  // guess
-  unsigned char _pad_0150[24];  // 原库 +0x150..0x167 无已知字段
+  unsigned int f0150_u32;  // 原库 +0x150 SetTubeRadius 写
+  unsigned int f0154_u32;  // 原库 +0x154 SetTubeRadius 写
+  unsigned int f0158_u32;  // 原库 +0x158 SetTubeRadius 写
+  unsigned char _pad_015c[12];  // 原库 +0x15c..0x167 无已知字段
   unsigned int f0168_u32;  // certain
   unsigned int f016c_u32;  // certain
   unsigned int f0170_u32;  // certain

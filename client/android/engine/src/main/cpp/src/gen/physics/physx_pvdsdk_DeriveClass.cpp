@@ -6,6 +6,7 @@ physx::pvdsdk::DeriveClass::DeriveClass()
 {
 }
 
+// ---- ~DeriveClass @ 0x01628ff0 ----
 physx::pvdsdk::DeriveClass::~DeriveClass()
 {
 }

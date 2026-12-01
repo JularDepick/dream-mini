@@ -26,8 +26,29 @@ void PackingFullyCustomModelMgr::clearReviewMesh()
 {
 }
 
-void PackingFullyCustomModelMgr::converRelativePosByPlaceDir(WCoord&, int)
+void PackingFullyCustomModelMgr::converRelativePosByPlaceDir(WCoord& arg1, int arg2)
 {
+  int32_t iVar1 = 0;
+  if ((arg2 == 0))
+  {
+    iVar1 = (*(uint32_t *)&arg1);
+    (((uint32_t *)&arg1)[0]) = (((uint32_t *)&arg1)[2]);
+    (((uint32_t *)&arg1)[2]) = (-(iVar1));
+  }
+  else
+    if ((arg2 == 3))
+    {
+      (((uint32_t *)&arg1)[0]) = (-((*(uint32_t *)&arg1)));
+      (((uint32_t *)&arg1)[2]) = (-((((uint32_t *)&arg1)[2])));
+    }
+    else
+      if ((arg2 == 1))
+      {
+        iVar1 = (*(uint32_t *)&arg1);
+        (((uint32_t *)&arg1)[0]) = (-((((uint32_t *)&arg1)[2])));
+        (((uint32_t *)&arg1)[2]) = iVar1;
+      }
+  return;
 }
 
 void PackingFullyCustomModelMgr::createReviewMesh(_cg_tmpl_std_map_WCoord_std_vector_WCoord_std_allocator_WCoord_std_less_WCoord_std_allocator_std_pair_WCoord_const_std_vector_WCoord_std_allocator_WCoord, _cg_tmpl_std_map_WCoord_std_vector_WCoord_std_allocator_WCoord_std_less_WCoord_std_allocator_std_pair_WCoord_const_std_vector_WCoord_std_allocator_WCoord)

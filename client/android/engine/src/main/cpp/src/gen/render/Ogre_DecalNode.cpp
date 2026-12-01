@@ -4,18 +4,22 @@
 #include "gen/render/Ogre_RuntimeClass.h"
 
 Ogre::DecalNode::DecalNode()
+
 {
 }
 
 Ogre::DecalNode::DecalNode(Ogre::DecalData*)
+
 {
 }
 
 Ogre::DecalNode::~DecalNode()
+
 {
 }
 
 Ogre::RuntimeClass const* Ogre::DecalNode::getRTTI() const
+
 {
   return &Ogre::DecalNode::m_RTTI;
 }
@@ -29,15 +33,25 @@ Ogre::RuntimeClass const* Ogre::DecalNode::getRTTI() const
 
 
 void Ogre::DecalNode::update(unsigned int)
+
 {
 }
 
-void Ogre::DecalNode::resetUpdate(bool, unsigned int)
+// ---- resetUpdate @ 01039b74
+void Ogre::DecalNode::resetUpdate(bool update, unsigned int frame)
+
 {
+  mUpdateFlag = update ? 1 : 0;
+  if (static_cast<int>(frame) != -1) {
+    f0114_u32 = frame;
+  }
 }
 
-void Ogre::DecalNode::attachToScene(Ogre::GameScene*, bool)
+// ---- attachToScene @ 01039b84
+void Ogre::DecalNode::attachToScene(Ogre::GameScene* scene, bool flag)
+
 {
+  Ogre::MovableObject::attachToScene(scene, false);
 }
 
 
@@ -45,10 +59,12 @@ void Ogre::DecalNode::attachToScene(Ogre::GameScene*, bool)
 
 
 void Ogre::DecalNode::updateWorldCache()
+
 {
 }
 
 void Ogre::DecalNode::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
+
 {
 }
 
@@ -62,27 +78,33 @@ void Ogre::DecalNode::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 
 
 void Ogre::DecalNode::BuildMesh(_cg_tmpl_std_vector_Ogre_RenderableObject_std_allocator_Ogre_RenderableObject)
+
 {
 }
 
 undefined4 * Ogre::DecalNode::GetWorldFatAabb()
+
 {
   return 0;
 }
 
 void Ogre::DecalNode::buildMesh(Ogre::Vector3*, unsigned short*, int, int)
+
 {
 }
 
 // ---- newObject @ 0103bbc0
 Ogre::BaseObject* Ogre::DecalNode::newObject()
+
 {
   return new Ogre::DecalNode((Ogre::DecalData*)0);
 }
 
+// ---- shouldRebuild @ 0103bc80
 undefined4 Ogre::DecalNode::shouldRebuild()
+
 {
-  return (undefined4)0;
+  return 1;
 }
 
 Ogre::RuntimeClass Ogre::DecalNode::m_RTTI("DecalNode", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::DecalNode::newObject);

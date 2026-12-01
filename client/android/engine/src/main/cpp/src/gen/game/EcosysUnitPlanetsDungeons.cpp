@@ -29,8 +29,10 @@ bool EcosysUnitPlanetsDungeons::isAirBlock(WorldProxy*, int, int, int)
   return (bool)0;
 }
 
-void EcosysUnitPlanetsDungeons::setIsIntialJew(bool)
+void EcosysUnitPlanetsDungeons::setIsIntialJew(bool arg1)
 {
+  f0010_u8 = arg1;
+  return;
 }
 
 static_assert(sizeof(EcosysUnitPlanetsDungeons_layout32) == 20, "sizeof mismatch for EcosysUnitPlanetsDungeons");

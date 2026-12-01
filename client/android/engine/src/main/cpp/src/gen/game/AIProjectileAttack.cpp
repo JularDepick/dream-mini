@@ -29,6 +29,11 @@ void AIProjectileAttack::start()
 
 void AIProjectileAttack::reset()
 {
+  f0010_u32 = 0;
+  f0014_u32 = 0;
+  f0028_u32 = 0;
+  f001c_u32 = 0xffffffffU;
+  return;
 }
 
 void AIProjectileAttack::update()

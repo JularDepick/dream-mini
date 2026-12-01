@@ -24,11 +24,13 @@ public:
   virtual bool Skip(int);  // vt[4] aligned-to-base:google::protobuf::io::ZeroCopyInputStream
   virtual void ByteCount() const;  // vt[5]
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[8];
-  unsigned int f0008_u32;  // high
-  unsigned char _pad_000c[4];
-  unsigned int f0010_u32;  // high
-  unsigned int f0014_u32;  // high
+  // ---- 字段 (原库 32 位偏移, 具名) ----
+  // 0x00..0x03 是基类 vptr (编译器插入), 原骨架的 _pad_0000[8] 把 vptr 又算了一遍.
+  unsigned char const *data_;        // 0x04
+  int size_;                          // 0x08
+  int block_size_;                    // 0x0c 构造时 block_size < 1 则取 size_
+  int pos_;                           // 0x10 ByteCount 直读该字
+  int last_returned_size_;            // 0x14 供 BackUp 校验
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

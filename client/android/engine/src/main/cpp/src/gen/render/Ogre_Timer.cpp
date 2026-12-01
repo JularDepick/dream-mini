@@ -6,28 +6,41 @@
 
 #include <sys/time.h>
 
+// ---- Timer @ 00eadb74
 Ogre::Timer::Timer()
+
 {
+  f0020_u32 = 0;
+  reset();
 }
 
+// ---- ~Timer @ 00eadb08
 Ogre::Timer::~Timer()
+
 {
+  // 原库空实现.
 }
 
 int Ogre::Timer::getMicroseconds()
+
 {
   return (int)0;
 }
 
 void Ogre::Timer::getMicrosecondsCPU()
+
 {
 }
 
-void Ogre::Timer::getMilliseconds()
+// ---- getMilliseconds @ 00eadb84
+int Ogre::Timer::getMilliseconds()
+
 {
+  return getSystemTick();
 }
 
 void Ogre::Timer::getMillisecondsCPU()
+
 {
 }
 
@@ -37,6 +50,7 @@ void Ogre::Timer::getMillisecondsCPU()
 // 除数是池字 0x00eadb68 = 1000000 (不是 1000); 与 getMicroseconds 的 /1000 不同,
 // 这里按原库逐字保留, 不改成"看起来更对"的写法.
 int Ogre::Timer::getSystemTick()
+
 {
   static bool sBaseCaptured = false;
   static struct timeval sBase;
@@ -55,13 +69,18 @@ int Ogre::Timer::getSystemTick()
   return secDiff * 1000 + usecDiff;
 }
 
+// ---- reset @ 00eadb70
 void Ogre::Timer::reset()
+
 {
+  // 原库空实现.
 }
 
+// ---- setOption @ 00eadb6c
 undefined4 Ogre::Timer::setOption(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, void const*)
+
 {
-  return (undefined4)0;
+  return 0;
 }
 
 static_assert(sizeof(Ogre::Ogre_Timer_layout32) == 36, "sizeof mismatch for Ogre::Timer");

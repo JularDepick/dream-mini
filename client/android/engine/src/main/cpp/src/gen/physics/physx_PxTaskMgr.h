@@ -16,7 +16,7 @@ public:
   PxTaskMgr(physx::PxErrorCallback&, physx::PxCpuDispatcher*);
   // ---- virtual functions, in vtable slot order ----
   virtual void setCpuDispatcher(physx::PxCpuDispatcher&);  // vt[0]
-  virtual undefined4 getCpuDispatcher();  // vt[1]
+  virtual undefined4 getCpuDispatcher() const;  // vt[1]
   virtual void resetDependencies();  // vt[2]
   virtual void startSimulation();  // vt[3]
   virtual void stopSimulation();  // vt[4]
@@ -31,14 +31,21 @@ public:
   virtual void startAfter(physx::PxTask&, unsigned int);  // vt[14]
   virtual void addReference(unsigned int);  // vt[15]
   virtual void decrReference(unsigned int);  // vt[16]
-  virtual undefined4 getReference(unsigned int);  // vt[17]
+  virtual undefined4 getReference(unsigned int) const;  // vt[17]
   virtual void decrReference(physx::PxLightCpuTask&);  // vt[18]
   virtual void addReference(physx::PxLightCpuTask&);  // vt[19]
   // ---- non-virtual member functions ----
   void dispatchTask(unsigned int);  // 0x013654c8
   void resolveRow(unsigned int);  // 0x01365614
   // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x70];
+  // ---- 字段 (原库 32 位逻辑偏移; 64 位下物理偏移 = 逻辑 + 4) ----
+  unsigned int mUnk0004;      // +0x04
+  unsigned int mCpuDispatcher; // +0x08 指针槽
+  unsigned int mUnk000c[0xb]; // +0x0c..+0x37
+  unsigned int mMutex;        // +0x38 指针槽
+  unsigned int mUnk003c[3];   // +0x3c..+0x47
+  unsigned int mTaskTable;    // +0x48 指针槽 (每条 0x14 字节: +0 任务, +4 引用计数)
+  unsigned int mUnk004c[9];   // +0x4c..+0x6f
 };
 }
 

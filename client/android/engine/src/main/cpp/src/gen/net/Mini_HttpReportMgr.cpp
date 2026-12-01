@@ -1929,7 +1929,12 @@ void Mini::HttpReportMgr::getTaskFromMmkv()
 // ---- getXXTeaKey @ 00f915dc
 int Mini::HttpReportMgr::getXXTeaKey()
 {
-  return __unres() + 0xf915e2;
+  // 0x00f915dc: 返回 .rodata 里 16 字节 XXTea 密钥首地址 (镜像 0x01aed668 起 16 字节).
+  static unsigned char const s_key[16] = {
+    0xb4, 0x8e, 0x6e, 0xf4, 0x4e, 0xd1, 0x3e, 0xee,
+    0x60, 0x61, 0x41, 0x75, 0x0e, 0x72, 0x9c, 0xf4,
+  };
+  return (int)(uintptr_t)s_key;
 }
 
 // ---- init @ 00f90b6c

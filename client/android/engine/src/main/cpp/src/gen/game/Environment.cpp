@@ -103,6 +103,11 @@ void Environment::removeWeaterForecastBlock(WCoord const&)
 
 void Environment::resetRainThunder()
 {
+  f004c_u8 = 0;
+  f0050_u32 = 0;
+  f004d_u8 = 0;
+  f0054_u32 = 0;
+  return;
 }
 
 void Environment::save(WorldMapData*)
@@ -115,10 +120,15 @@ void Environment::setDark(bool)
 
 void Environment::toggleRain()
 {
+  f0050_u32 = 1;
+  f0074_u32 = 1;
+  return;
 }
 
 void Environment::toggleThunder()
 {
+  f0054_u32 = 1;
+  return;
 }
 
 void Environment::updateWeaterForecastBlock()

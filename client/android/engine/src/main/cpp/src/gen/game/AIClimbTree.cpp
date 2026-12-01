@@ -34,6 +34,11 @@ void AIClimbTree::start()
 
 void AIClimbTree::reset()
 {
+  f002c_u32 = 0;
+  f0030_u32 = 0;
+  f0034_u32 = 0;
+  f0038_u32 = 0;
+  return;
 }
 
 void AIClimbTree::update()

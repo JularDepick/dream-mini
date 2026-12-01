@@ -2,61 +2,92 @@
 // class: Ogre::ArRenderer
 #include "gen/render/Ogre_ArRenderer.h"
 
+#include <cstring>
+
 Ogre::ArRenderer::ArRenderer()
+
 {
 }
 
 Ogre::ArRenderer::ArRenderer(Ogre::SceneRenderer*)
+
 {
 }
 
 Ogre::ArRenderer::~ArRenderer()
+
 {
 }
 
 void Ogre::ArRenderer::ApplyArCamera(Ogre::Camera*, Ogre::WorldPos const&)
+
 {
 }
 
 void Ogre::ArRenderer::DrawArCamera(Ogre::RenderableObject*, Ogre::ShaderEnvData const&, Ogre::SceneRenderer*, Ogre::RenderTarget*, Ogre::RenderUsage, Ogre::RenderLayer, _cg_ns_Ogre_ShaderContextPool*)
+
 {
 }
 
+// ---- GetArCameraEnable @ 00e71db8
 undefined1 Ogre::ArRenderer::GetArCameraEnable()
+
 {
-  return (undefined1)0;
+  return f003c_u8;
 }
 
+// ---- GetArSceneRenderer @ 00e717a4
 undefined4 Ogre::ArRenderer::GetArSceneRenderer()
+
 {
-  return (undefined4)0;
+  return f0010_u32;
 }
 
+// ---- InitArRenderer @ 00e71dc0
 void Ogre::ArRenderer::InitArRenderer()
+
 {
+  // 原库空实现.
 }
 
-void Ogre::ArRenderer::SetArCameraEnable(bool)
+// ---- SetArCameraEnable @ 00e71910
+void Ogre::ArRenderer::SetArCameraEnable(bool enable)
+
 {
+  f003c_u8 = enable ? 1 : 0;
 }
 
 void Ogre::ArRenderer::SetArCameraMatrix(Ogre::Matrix4 const&, Ogre::Matrix4 const&)
+
 {
 }
 
-void Ogre::ArRenderer::SetArCameraTexture(int, int, int)
+// ---- SetArCameraTexture @ 00e71da0
+void Ogre::ArRenderer::SetArCameraTexture(int a, int b, int c)
+
 {
+  f0100_u32 = static_cast<unsigned int>(a);
+  f0104_u32 = static_cast<unsigned int>(b);
+  f0108_u32 = static_cast<unsigned int>(c);
 }
 
-void Ogre::ArRenderer::SetCameraPerspective(float, float, float, float)
+// ---- SetCameraPerspective @ 00e717c4
+void Ogre::ArRenderer::SetCameraPerspective(float fovY, float aspect, float nearClip, float farClip)
+
 {
+  std::memcpy(&f002c_u32, &fovY, 4);
+  std::memcpy(&f0030_u32, &aspect, 4);
+  std::memcpy(&f0034_u32, &nearClip, 4);
+  std::memcpy(&f0038_u32, &farClip, 4);
 }
 
 void Ogre::ArRenderer::SetCameraView(Ogre::Vector3&, Ogre::Vector3&)
+
 {
 }
 
 void Ogre::ArRenderer::_NewTextureData()
+
 {
 }
 

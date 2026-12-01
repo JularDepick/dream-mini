@@ -2,6 +2,29 @@
 // class: physx::NpArticulationJoint
 #include "gen/physics/physx_NpArticulationJoint.h"
 
+#include "gen/physics/physx_ptr_slot.h"
+
+#include <stddef.h>
+
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+
+#define PHYSX_CLASS_SIZE(logical) (((logical) - 4 + sizeof(void*) + sizeof(void*) - 1) & ~(sizeof(void*) - 1))
+
+static_assert(sizeof(physx::NpArticulationJoint) == PHYSX_CLASS_SIZE(0x1a0), "NpArticulationJoint size");
+static_assert(offsetof(physx::NpArticulationJoint, mFlags) == 0x0c - 4 + sizeof(void*), "mFlags");
+static_assert(offsetof(physx::NpArticulationJoint, mCore) == 0x10 - 4 + sizeof(void*), "mCore");
+static_assert(offsetof(physx::NpArticulationJoint, mStiffness) == 0x144 - 4 + sizeof(void*), "mStiffness");
+
+namespace {
+
+// core 指针槽 -> core 块基址 (原库直接解引用 +0x10 的 32 位指针).
+inline const unsigned char* jointCore(unsigned int const& slot)
+{
+  return static_cast<const unsigned char*>(physx_rt::ptrSlotGet(slot));
+}
+
+}  // namespace
+
 physx::NpArticulationJoint::NpArticulationJoint()
 {
 }
@@ -87,115 +110,177 @@ void physx::NpArticulationJoint::setDriveType(physx::PxArticulationJointDriveTyp
 {
 }
 
-uint physx::NpArticulationJoint::getDriveType()
+uint physx::NpArticulationJoint::getDriveType() const
 {
-  return (uint)0;
+  if ((mFlags & 0x10000u) == 0)
+  {
+    return mDriveType;
+  }
+  return *reinterpret_cast<const unsigned int*>(jointCore(mCore) + 0x84);
 }
 
 void physx::NpArticulationJoint::setStiffness(float)
 {
 }
 
-undefined4 physx::NpArticulationJoint::getStiffness()
+undefined4 physx::NpArticulationJoint::getStiffness() const
 {
-  return (undefined4)0;
+  if ((mFlags & 0x10u) == 0)
+  {
+    return *reinterpret_cast<const unsigned int*>(&mStiffness);
+  }
+  return *reinterpret_cast<const unsigned int*>(jointCore(mCore) + 0x54);
 }
 
 void physx::NpArticulationJoint::setDamping(float)
 {
 }
 
-undefined4 physx::NpArticulationJoint::getDamping()
+undefined4 physx::NpArticulationJoint::getDamping() const
 {
-  return (undefined4)0;
+  if ((mFlags & 0x20u) == 0)
+  {
+    return *reinterpret_cast<const unsigned int*>(&mDamping);
+  }
+  return *reinterpret_cast<const unsigned int*>(jointCore(mCore) + 0x58);
 }
 
 void physx::NpArticulationJoint::setInternalCompliance(float)
 {
 }
 
-undefined4 physx::NpArticulationJoint::getInternalCompliance()
+undefined4 physx::NpArticulationJoint::getInternalCompliance() const
 {
-  return (undefined4)0;
+  if ((mFlags & 0x100u) == 0)
+  {
+    return *reinterpret_cast<const unsigned int*>(&mInternalCompliance);
+  }
+  return *reinterpret_cast<const unsigned int*>(jointCore(mCore) + 0x64);
 }
 
 void physx::NpArticulationJoint::setExternalCompliance(float)
 {
 }
 
-undefined4 physx::NpArticulationJoint::getExternalCompliance()
+undefined4 physx::NpArticulationJoint::getExternalCompliance() const
 {
-  return (undefined4)0;
+  if ((mFlags & 0x200u) == 0)
+  {
+    return *reinterpret_cast<const unsigned int*>(&mExternalCompliance);
+  }
+  return *reinterpret_cast<const unsigned int*>(jointCore(mCore) + 0x68);
 }
 
 void physx::NpArticulationJoint::setSwingLimit(float, float)
 {
 }
 
-void physx::NpArticulationJoint::getSwingLimit(float&, float&)
+void physx::NpArticulationJoint::getSwingLimit(float& low, float& high) const
 {
+  if ((mFlags & 0x20000u) == 0)
+  {
+    low = mSwingLimit0;
+    high = mSwingLimit1;
+    return;
+  }
+  const unsigned char* core = jointCore(mCore);
+  low = *reinterpret_cast<const float*>(core + 0x8c);
+  high = *reinterpret_cast<const float*>(core + 0x90);
 }
 
 void physx::NpArticulationJoint::setTangentialStiffness(float)
 {
 }
 
-undefined4 physx::NpArticulationJoint::getTangentialStiffness()
+undefined4 physx::NpArticulationJoint::getTangentialStiffness() const
 {
-  return (undefined4)0;
+  if ((mFlags & 0x1000u) == 0)
+  {
+    return *reinterpret_cast<const unsigned int*>(&mTangentialStiffness);
+  }
+  return *reinterpret_cast<const unsigned int*>(jointCore(mCore) + 0x74);
 }
 
 void physx::NpArticulationJoint::setTangentialDamping(float)
 {
 }
 
-undefined4 physx::NpArticulationJoint::getTangentialDamping()
+undefined4 physx::NpArticulationJoint::getTangentialDamping() const
 {
-  return (undefined4)0;
+  if ((mFlags & 0x2000u) == 0)
+  {
+    return *reinterpret_cast<const unsigned int*>(&mTangentialDamping);
+  }
+  return *reinterpret_cast<const unsigned int*>(jointCore(mCore) + 0x78);
 }
 
 void physx::NpArticulationJoint::setSwingLimitContactDistance(float)
 {
 }
 
-undefined4 physx::NpArticulationJoint::getSwingLimitContactDistance()
+undefined4 physx::NpArticulationJoint::getSwingLimitContactDistance() const
 {
-  return (undefined4)0;
+  if ((mFlags & 0x400u) == 0)
+  {
+    return *reinterpret_cast<const unsigned int*>(&mSwingLimitContactDistance);
+  }
+  return *reinterpret_cast<const unsigned int*>(jointCore(mCore) + 0x6c);
 }
 
 void physx::NpArticulationJoint::setSwingLimitEnabled(bool)
 {
 }
 
-undefined1 physx::NpArticulationJoint::getSwingLimitEnabled()
+undefined1 physx::NpArticulationJoint::getSwingLimitEnabled() const
 {
-  return (undefined1)0;
+  if ((mFlags & 0x800u) == 0)
+  {
+    return mSwingLimitEnabled;
+  }
+  return jointCore(mCore)[0x70];
 }
 
 void physx::NpArticulationJoint::setTwistLimit(float, float)
 {
 }
 
-void physx::NpArticulationJoint::getTwistLimit(float&, float&)
+void physx::NpArticulationJoint::getTwistLimit(float& low, float& high) const
 {
+  if ((mFlags & 0x40000u) == 0)
+  {
+    low = mTwistLimitLow;
+    high = mTwistLimitHigh;
+    return;
+  }
+  const unsigned char* core = jointCore(mCore);
+  low = *reinterpret_cast<const float*>(core + 0x94);
+  high = *reinterpret_cast<const float*>(core + 0x98);
 }
 
 void physx::NpArticulationJoint::setTwistLimitEnabled(bool)
 {
 }
 
-undefined1 physx::NpArticulationJoint::getTwistLimitEnabled()
+undefined1 physx::NpArticulationJoint::getTwistLimitEnabled() const
 {
-  return (undefined1)0;
+  if ((mFlags & 0x8000u) == 0)
+  {
+    return mTwistLimitEnabled;
+  }
+  return jointCore(mCore)[0x80];
 }
 
 void physx::NpArticulationJoint::setTwistLimitContactDistance(float)
 {
 }
 
-undefined4 physx::NpArticulationJoint::getTwistLimitContactDistance()
+undefined4 physx::NpArticulationJoint::getTwistLimitContactDistance() const
 {
-  return (undefined4)0;
+  if ((mFlags & 0x4000u) == 0)
+  {
+    return *reinterpret_cast<const unsigned int*>(&mTwistLimitContactDistance);
+  }
+  return *reinterpret_cast<const unsigned int*>(jointCore(mCore) + 0x7c);
 }
 
 void physx::NpArticulationJoint::resolveReferences(physx::PxDeserializationContext&)
@@ -204,38 +289,51 @@ void physx::NpArticulationJoint::resolveReferences(physx::PxDeserializationConte
 
 void physx::NpArticulationJoint::requiresObjects(physx::PxProcessPxBaseCallback&)
 {
+  return;  // 原库体为空
 }
 
-undefined4 physx::NpArticulationJoint::isSubordinate()
+undefined4 physx::NpArticulationJoint::isSubordinate() const
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void physx::NpArticulationJoint::setJointType(physx::PxArticulationJointType::Enum)
 {
 }
 
-uint physx::NpArticulationJoint::getJointType()
+uint physx::NpArticulationJoint::getJointType() const
 {
-  return (uint)0;
+  if ((mFlags & 0x80000u) == 0)
+  {
+    return mJointType;
+  }
+  return *reinterpret_cast<const unsigned int*>(jointCore(mCore) + 0x88);
 }
 
 void physx::NpArticulationJoint::setMotion(physx::PxArticulationAxis::Enum, physx::PxArticulationMotion::Enum)
 {
 }
 
-uint physx::NpArticulationJoint::getMotion(physx::PxArticulationAxis::Enum)
+uint physx::NpArticulationJoint::getMotion(physx::PxArticulationAxis::Enum axis) const
 {
-  return (uint)0;
+  if ((mFlags & 0x800000u) == 0)
+  {
+    return mMotion[axis];
+  }
+  return *reinterpret_cast<const unsigned int*>(jointCore(mCore) + (unsigned int)axis * 4u + 0x15cu);
 }
 
 void physx::NpArticulationJoint::setFrictionCoefficient(float)
 {
 }
 
-undefined4 physx::NpArticulationJoint::getFrictionCoefficient()
+undefined4 physx::NpArticulationJoint::getFrictionCoefficient() const
 {
-  return (undefined4)0;
+  if ((mFlags & 0x40u) == 0)
+  {
+    return *reinterpret_cast<const unsigned int*>(&mFrictionCoefficient);
+  }
+  return *reinterpret_cast<const unsigned int*>(jointCore(mCore) + 0x5c);
 }
 
 int * physx::NpArticulationJoint::createObject(unsigned char*&, physx::PxDeserializationContext&)

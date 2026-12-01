@@ -37,6 +37,8 @@ void HWBodyAR::setSkeletonData(IBodyARSDKData*)
 
 void HWBodyAR::clearWorldHipPosition()
 {
+  f0208_u8 = 0;
+  return;
 }
 
 void HWBodyAR::luaShowConfidence(IBodyARSDKData*)

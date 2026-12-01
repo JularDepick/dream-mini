@@ -3,14 +3,17 @@
 #include "gen/render/Ogre_RFontBitmapImpl.h"
 
 Ogre::RFontBitmapImpl::RFontBitmapImpl()
+
 {
 }
 
 Ogre::RFontBitmapImpl::~RFontBitmapImpl()
+
 {
 }
 
 bool Ogre::RFontBitmapImpl::IsSameness(int, int, char const*, unsigned int)
+
 {
   return (bool)0;
 }
@@ -24,23 +27,36 @@ bool Ogre::RFontBitmapImpl::IsSameness(int, int, char const*, unsigned int)
 
 
 
+// ---- JustBeforeRender @ 01033c38
 void Ogre::RFontBitmapImpl::JustBeforeRender()
+
 {
+  // 原库空实现.
 }
 
 void Ogre::RFontBitmapImpl::TextureMap(wchar_t, _cg_tmpl_Ogre_TRect_float, Ogre::FontGlyphSlot&)
+
 {
 }
 
-void Ogre::RFontBitmapImpl::getFontParam(Ogre::RFontParam&)
+// ---- getFontParam @ 01033c3c
+void Ogre::RFontBitmapImpl::getFontParam(Ogre::RFontParam& out)
+
 {
+  unsigned int* p = reinterpret_cast<unsigned int*>(&out);
+  p[0] = f0010_u32;
+  p[1] = f0014_u32;
+  p[2] = f0014_u32;
+  p[3] = 0;
 }
 
 void Ogre::RFontBitmapImpl::getCharSize(unsigned char const*, int&, int&)
+
 {
 }
 
 void Ogre::RFontBitmapImpl::getCharSize(wchar_t, int&, int&)
+
 {
 }
 
@@ -48,12 +64,15 @@ void Ogre::RFontBitmapImpl::getCharSize(wchar_t, int&, int&)
 
 
 
-undefined4 Ogre::RFontBitmapImpl::getCharBitmap(unsigned short, Ogre::FontGlyphSlot&)
+// ---- getCharBitmap @ 01033c50
+undefined4 Ogre::RFontBitmapImpl::getCharBitmap(unsigned short ch, Ogre::FontGlyphSlot& slot)
+
 {
-  return (undefined4)0;
+  return 0;
 }
 
 int Ogre::RFontBitmapImpl::Init(Ogre::UIRenderer*, char const*)
+
 {
   return (int)0;
 }

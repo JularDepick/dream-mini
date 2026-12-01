@@ -29,28 +29,43 @@ public:
   virtual int NpArticulationJointTemplate_vt12();  // vt[12] own=physx::NpArticulationJointTemplate<physx::PxArticulationJointReducedCoordinate>::getImpl()
   virtual int NpArticulationJointTemplate_vt13();  // vt[13] own=physx::NpArticulationJointTemplate<physx::PxArticulationJointReducedCoordinate>::getImpl() const
   virtual void setJointType(physx::PxArticulationJointType::Enum);  // vt[14]
-  virtual uint getJointType();  // vt[15]
+  virtual uint getJointType() const;  // vt[15]
   virtual void setMotion(physx::PxArticulationAxis::Enum, physx::PxArticulationMotion::Enum);  // vt[16]
-  virtual uint getMotion(physx::PxArticulationAxis::Enum);  // vt[17]
+  virtual uint getMotion(physx::PxArticulationAxis::Enum) const;  // vt[17]
   virtual void setLimit(physx::PxArticulationAxis::Enum, float, float);  // vt[18]
-  virtual void getLimit(physx::PxArticulationAxis::Enum, float&, float&);  // vt[19]
+  virtual void getLimit(physx::PxArticulationAxis::Enum, float&, float&) const;  // vt[19]
   virtual void setDrive(physx::PxArticulationAxis::Enum, float, float, float, physx::PxArticulationDriveType::Enum);  // vt[20]
   virtual void getDrive(physx::PxArticulationAxis::Enum, float&, float&, float&, physx::PxArticulationDriveType::Enum&);  // vt[21]
   virtual void setDriveTarget(physx::PxArticulationAxis::Enum, float);  // vt[22]
   virtual void setDriveVelocity(physx::PxArticulationAxis::Enum, float);  // vt[23]
-  virtual undefined4 getDriveTarget(physx::PxArticulationAxis::Enum);  // vt[24]
-  virtual undefined4 getDriveVelocity(physx::PxArticulationAxis::Enum);  // vt[25]
+  virtual undefined4 getDriveTarget(physx::PxArticulationAxis::Enum) const;  // vt[24]
+  virtual undefined4 getDriveVelocity(physx::PxArticulationAxis::Enum) const;  // vt[25]
   virtual void setFrictionCoefficient(float);  // vt[26]
-  virtual undefined4 getFrictionCoefficient();  // vt[27]
+  virtual undefined4 getFrictionCoefficient() const;  // vt[27]
   virtual void setMaxJointVelocity(float);  // vt[28]
   virtual undefined4 getMaxJointVelocity();  // vt[29]
   virtual void resolveReferences(physx::PxDeserializationContext&);  // vt[30]
   virtual void requiresObjects(physx::PxProcessPxBaseCallback&);  // vt[31]
-  virtual undefined4 isSubordinate();  // vt[32]
+  virtual undefined4 isSubordinate() const;  // vt[32]
   // ---- non-virtual member functions ----
   int * createObject(unsigned char*&, physx::PxDeserializationContext&);  // 0x0139d4c4
   // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x1a0];
+  // ---- 字段 (与原库 32 位布局一致, 证据见 physx_NpArticulationJoint.h; 64 位下物理偏移 = 逻辑 + 4) ----
+  unsigned int mUnk0004;              // +0x04
+  unsigned int mUnk0008;              // +0x08
+  unsigned int mFlags;                // +0x0c 脏位图
+  unsigned int mCore;                 // +0x10 Sc::ArticulationJointCore 指针槽
+  unsigned int mUnk0014[0xf];         // +0x14..+0x4f
+  unsigned char mLimitData[0x28];     // +0x50..+0x77 每轴 8 字节 (低/高 float)
+  unsigned char mUnk0078[0x68];       // +0x78..+0xdf
+  unsigned char mDriveTargetData[0x18];   // +0xe0..+0xf7 每轴 1 个 float
+  unsigned char mDriveVelocityData[0x18]; // +0xf8..+0x10f 每轴 1 个 float
+  float mFrictionCoefficient;         // +0x110
+  unsigned char mUnk0114[6];          // +0x114..+0x119
+  unsigned char mMotion[9];           // +0x11a..+0x122
+  unsigned char mUnk0123[3];          // +0x123..+0x125
+  unsigned char mJointType;           // +0x126
+  unsigned char mUnk0127[0x79];       // +0x127..+0x19f
 };
 }
 

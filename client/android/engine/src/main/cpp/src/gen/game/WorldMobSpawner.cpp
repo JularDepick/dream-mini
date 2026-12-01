@@ -44,7 +44,7 @@ void WorldMobSpawner::updateTick()
 
 undefined4 WorldMobSpawner::getSpawnWorld()
 {
-  return (undefined4)0;
+  return f0020_ptr;
 }
 
 void WorldMobSpawner::getSpawnCenter()

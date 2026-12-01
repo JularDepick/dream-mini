@@ -24,26 +24,36 @@ public:
   virtual undefined4 removeActor(physx::PxActor&);  // vt[7]
   virtual undefined4 addArticulation(physx::PxArticulationBase&);  // vt[8]
   virtual int removeArticulation(physx::PxArticulationBase&);  // vt[9]
-  virtual undefined4 getNbActors();  // vt[10]
-  virtual undefined4 getMaxNbActors();  // vt[11]
-  virtual uint getActors(physx::PxActor**, unsigned int, unsigned int);  // vt[12]
-  virtual int getScene();  // vt[13]
-  virtual undefined1 getSelfCollision();  // vt[14]
+  virtual undefined4 getNbActors() const;  // vt[10]
+  virtual undefined4 getMaxNbActors() const;  // vt[11]
+  virtual uint getActors(physx::PxActor**, unsigned int, unsigned int) const;  // vt[12]
+  virtual physx::PxScene* getScene();  // vt[13]
+  virtual undefined1 getSelfCollision() const;  // vt[14]
   virtual void exportExtraData(physx::PxSerializationContext&);  // vt[15]
   virtual void requiresObjects(physx::PxProcessPxBaseCallback&);  // vt[16]
   // ---- non-virtual member functions ----
   void addActorInternal(physx::PxActor&, _cg_ns_physx_NpScene&, physx::PxBVHStructure const*);  // 0x012c2da0
   int * createObject(unsigned char*&, physx::PxDeserializationContext&);  // 0x012c3a18
-  int getAPIScene();  // 0x012c30a4
-  int getOwnerScene();  // 0x012c3898
+  physx::PxScene* getAPIScene() const;  // 0x012c30a4
+  physx::PxScene* getOwnerScene() const;  // 0x012c3898
   void importExtraData(physx::PxDeserializationContext&);  // 0x012c38b4
   void preExportDataReset();  // 0x012c38a8
   undefined4 removeActorAndReinsert(physx::PxActor&, bool);  // 0x012c2ee0
   void removeAndReinsert(physx::PxActor&, bool);  // 0x012c2d4c
   int removeArticulationAndReinsert(physx::PxArticulationBase&, bool);  // 0x012c2f8c
   void resolveReferences(physx::PxDeserializationContext&);  // 0x012c38e0
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x30];
+  // ---- 字段 (原库 32 位逻辑偏移; 64 位下物理偏移 = 逻辑 + 4) ----
+  unsigned int mUnk0004;         // +0x04
+  unsigned int mSceneRef;        // +0x08 指针槽; getScene/getAPIScene 取槽值再减 0x10
+  unsigned int mState;           // +0x0c 高 2 位是场景挂接状态 (1/2 表示已挂)
+  unsigned int mUnk0010;         // +0x10
+  unsigned int mUnk0014[2];      // +0x14..+0x1b
+  unsigned int mMaxNbActors;     // +0x1c
+  unsigned char mSelfCollision;  // +0x20
+  unsigned char mUnk0021[3];     // +0x21..+0x23
+  unsigned int mNbActors;        // +0x24
+  unsigned int mActors;          // +0x28 指针槽 (PxActor* 数组)
+  unsigned int mUnk002c;         // +0x2c
 };
 }
 

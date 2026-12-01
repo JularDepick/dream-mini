@@ -27,7 +27,8 @@ public:
   void Connect(char const*, unsigned short, bool, unsigned short, char const*);  // 0x0102e58c
   void CreateListenSocket(unsigned short, unsigned short, unsigned short, char const*);  // 0x0102c420
   void DeallocatePacket(RakNet::Packet*);  // 0x0102da40
-  void DestroyInstance(RakNet::TCPInterface*);  // 0x0102e1dc
+  // 体只读 r0 (被删对象), 从不取 this; 同 RakPeerInterface 一样是静态成员.
+  static void DestroyInstance(RakNet::TCPInterface*);  // 0x0102e1dc
   void DetachPlugin(RakNet::PluginInterface2*);  // 0x0102c624
   short GetConnectionCount() const;  // 0x0102c9d8
   void GetConnectionList(RakNet::SystemAddress*, unsigned short*);  // 0x0102c970

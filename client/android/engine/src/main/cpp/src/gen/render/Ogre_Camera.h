@@ -7,6 +7,7 @@
 #include "gen/prelude.h"
 #include "gen/types.h"
 #include "gen/render/Ogre_MovableObject.h"
+#include "gen/render/Ogre_Matrix4.h"
 
 namespace Ogre {
 
@@ -24,10 +25,10 @@ public:
   void copyMembers(Ogre::Camera*);  // 0x00ebb140
   void getCullFrustum(Ogre::CullFrustum&);  // 0x00ebc25c
   undefined1 getCustomizeCamera();  // 0x00ebaf50
-  int getProjectMatrix();  // 0x00ebb714
+  Ogre::Matrix4* getProjectMatrix();  // 0x00ebb714
   void getProjectMatrix(float, float);  // 0x00ebb71c
   void getViewDir();  // 0x00ebc1e0
-  int getViewMatrix();  // 0x00ebb70c
+  Ogre::Matrix4* getViewMatrix();  // 0x00ebb70c
   void getViewRayByScreenPt(Ogre::WorldRay*, float, float);  // 0x00ebbff8
   void getViewSizeOnNearPlane(float&, float&);  // 0x00ebb94c
   void mirror(Ogre::Camera*, Ogre::WorldPlane const&);  // 0x00ebb530
@@ -70,9 +71,10 @@ public:
   unsigned int f0104_u32;  // certain
   unsigned int f0108_u32;  // certain
   unsigned int f010c_u32;  // certain
-  unsigned char _pad_0110[64];  // 原库 +0x110..0x14f 无已知字段
-  unsigned char _pad_0150[64];  // 原库 +0x150..0x18f 无已知字段
-  unsigned char _pad_0190[76];  // 原库 +0x190..0x1db 无已知字段
+  Ogre::Matrix4 mProjMatrix;  // 原库 +0x110 投影矩阵 (setProjectionTransform 写入)
+  Ogre::Matrix4 mWorldMorph;  // 原库 +0x150 世界形变矩阵 (setWorldMorph 写入)
+  Ogre::Matrix4 mViewMatrix;  // 原库 +0x190 视图矩阵 (setViewTransform 写入)
+  unsigned char _pad_01d0[12];  // 原库 +0x1d0..0x1db 无已知字段
   unsigned char _pad_01dc[96];  // 原库 +0x1dc..0x23b 无已知字段
   unsigned int f023c_u32;  // certain
   unsigned char f0240_u8;  // high

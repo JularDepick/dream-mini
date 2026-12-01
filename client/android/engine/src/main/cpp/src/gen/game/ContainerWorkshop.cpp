@@ -115,8 +115,10 @@ undefined4 ContainerWorkshop::getVehicleBuildInfo()
   return (undefined4)0;
 }
 
-void ContainerWorkshop::VehicleCentroidDisplay(bool)
+void ContainerWorkshop::VehicleCentroidDisplay(bool arg1)
 {
+  f0224_u8 = arg1;
+  return;
 }
 
 undefined4 ContainerWorkshop::doOpenContainer()

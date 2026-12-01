@@ -16,6 +16,12 @@ SceneEffectLine::~SceneEffectLine()
 
 void SceneEffectLine::Clear()
 {
+  f0034_u32 = f0030_u32;
+  f0040_u32 = f003c_u32;
+  f004c_u32 = f0048_u32;
+  f0058_u32 = f0054_u32;
+  f0064_u32 = f0060_u32;
+  return;
 }
 
 void SceneEffectLine::Refresh()

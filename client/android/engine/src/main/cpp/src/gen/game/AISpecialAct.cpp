@@ -29,6 +29,9 @@ void AISpecialAct::start()
 
 void AISpecialAct::reset()
 {
+  f000c_u32 = 0;
+  (*(uint32_t *)((char *)(uintptr_t)f0008_u32 + 0x98)) = ((*(uint32_t *)((char *)(uintptr_t)f0008_u32 + 0x98)) & (~((1 << (f0018_u32 & 0xff)))));
+  return;
 }
 
 void AISpecialAct::update()

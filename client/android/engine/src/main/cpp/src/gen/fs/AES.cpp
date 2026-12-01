@@ -776,6 +776,7 @@ void AES::MakeKey(char const* key, char const* seed, int sizeA, int sizeB)
   expandKey((const unsigned char*)key);
 }
 
+// ---- expandKey @ ---- (原库内联于 MakeKey/构造, 无独立符号)
 void AES::expandKey(const unsigned char* key)
 {
   const int nk = (int)(mSizeB >> 2);

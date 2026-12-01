@@ -149,10 +149,12 @@ void physx::Dy::Articulation::pxcFsApplyImpulses(unsigned int, physx::shdfnd::ao
 {
 }
 
+// ---- solveInternalConstraints @ 0x011e9ed8 ----
 void physx::Dy::Articulation::solveInternalConstraints(float, float, physx::Cm::SpatialVectorF*, physx::Cm::SpatialVectorF*, bool, bool, float)
 {
 }
 
+// ---- writebackInternalConstraints @ 0x011e9c18 ----
 void physx::Dy::Articulation::writebackInternalConstraints(bool)
 {
 }

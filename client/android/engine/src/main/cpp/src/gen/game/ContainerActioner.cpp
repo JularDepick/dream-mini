@@ -17,10 +17,14 @@ ContainerActioner::~ContainerActioner()
 
 void ContainerActioner::onAttachUI()
 {
+  f0008_u8 = 1;
+  return;
 }
 
 void ContainerActioner::onDetachUI()
 {
+  f0008_u8 = 0;
+  return;
 }
 
 void ContainerActioner::enterWorld(World*)

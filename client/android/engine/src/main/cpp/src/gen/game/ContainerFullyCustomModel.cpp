@@ -29,6 +29,8 @@ void ContainerFullyCustomModel::onAttachUI()
 
 void ContainerFullyCustomModel::onDetachUI()
 {
+  f0008_u8 = 0;
+  return;
 }
 
 void ContainerFullyCustomModel::enterWorld(World*)

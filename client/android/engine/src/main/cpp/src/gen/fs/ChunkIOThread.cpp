@@ -14,6 +14,7 @@ int ChunkIOThread::getClassName() { return 0x019B9158; }
 // orig: 0x009ce344
 ChunkIOThread::~ChunkIOThread() {}
 
+// ---- ChunkIOThread @ ---- (原库无构造符号, 内联)
 ChunkIOThread::ChunkIOThread() {}
 
 // ---- freeAndContinue @ 009cf320

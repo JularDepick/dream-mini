@@ -48,8 +48,10 @@ void BaseItemMesh::updateTick()
 {
 }
 
-void BaseItemMesh::setMeshModel(bool)
+void BaseItemMesh::setMeshModel(bool arg1)
 {
+  f0138_u8 = arg1;
+  return;
 }
 
 void BaseItemMesh::stopMotion(int)

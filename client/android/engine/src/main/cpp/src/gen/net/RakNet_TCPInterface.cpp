@@ -179,11 +179,10 @@ RakNet::TCPInterface::~TCPInterface()
 // ---- Send @ 0102c38c
 void RakNet::TCPInterface::Send(char const* p1, unsigned int n2, RakNet::SystemAddress const& p3, bool b4)
 {
-  uint32_t uStack_10 = 0;
-  uint32_t uStack_c = 0;
-  uStack_10 = n2;
-// 编译降级: uStack_c = p1;
-  __unres();
+  // 0x0102c38c: 本体只把 (data,length) 收进栈上一对槽, 再按 1 个元素走虚函数 vt[3] SendList.
+  char const *data = p1;
+  unsigned int length = n2;
+  this->SendList(&data, &length, 1, p3, b4);
   return;
 }
 
@@ -709,15 +708,12 @@ void RakNet::TCPInterface::DeallocatePacket(RakNet::Packet* p1)
 // ---- DestroyInstance @ 0102e1dc
 void RakNet::TCPInterface::DestroyInstance(RakNet::TCPInterface* p1)
 {
-  if (((uintptr_t)this) != 0) {
-  if (((uint32_t)__unres()) == (uintptr_t)(__unres() + 0x102e1ee)) {
-  ~__unres();
-  __unres(((uintptr_t)this));
+  if (p1 == 0) {
+    return;
   }
-  else {
-  __unres();
-  }
-  }
+  // 反编译比较删除析构槽 (vt[1]) 与本类的删除析构: 相等就 inline 析构 + operator delete,
+  // 否则走对象自己的删除析构. 两条路径都等价于经由具名虚析构 delete, 不写槽位算术.
+  delete p1;
   return;
 }
 

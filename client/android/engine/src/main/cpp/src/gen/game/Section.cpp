@@ -158,6 +158,8 @@ void Section::setMeshInvalid(bool)
 
 void Section::setPhyInvalid()
 {
+  f0032_u8 = 1;
+  return;
 }
 
 void Section::updateViewPos(WCoord const&)

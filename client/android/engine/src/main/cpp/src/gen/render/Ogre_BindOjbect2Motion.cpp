@@ -6,79 +6,104 @@
 #include "gen/render/render_ptr_slot.h"
 
 Ogre::BindOjbect2Motion::BindOjbect2Motion()
+
 {
 }
 
 Ogre::BindOjbect2Motion::~BindOjbect2Motion()
+
 {
 }
 
 void Ogre::BindOjbect2Motion::InitObject(Ogre::Entity*)
+
 {
 }
 
 void Ogre::BindOjbect2Motion::StartObject(Ogre::Entity*)
+
 {
 }
 
 void Ogre::BindOjbect2Motion::EndObject(Ogre::Entity*)
+
 {
 }
 
 void Ogre::BindOjbect2Motion::StopObject(Ogre::Entity*)
+
 {
 }
 
 void Ogre::BindOjbect2Motion::DelayStopObject(Ogre::Entity*, float)
+
 {
 }
 
 void Ogre::BindOjbect2Motion::UpdateData(float, Ogre::Entity*)
+
 {
 }
 
 void Ogre::BindOjbect2Motion::OnPause(bool, float, Ogre::Entity*)
+
 {
 }
 
+// ---- GetParent @ 00eca4bc
 Ogre::ObjectMotion* Ogre::BindOjbect2Motion::GetParent()
+
 {
-  return Ogre::RenderSlot::Ptr<Ogre::ObjectMotion>(this, 0x48, f0048_u32);
+  return reinterpret_cast<Ogre::ObjectMotion*>(static_cast<uintptr_t>(f0048_u32));
 }
 
-void Ogre::BindOjbect2Motion::SetParent(Ogre::ObjectMotion*)
+// ---- SetParent @ 00eca4d0
+void Ogre::BindOjbect2Motion::SetParent(Ogre::ObjectMotion* parent)
+
 {
+  f0048_u32 = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(parent));
 }
 
 void Ogre::BindOjbect2Motion::OnRestartObject(Ogre::Entity*, float)
+
 {
 }
 
 
 
 void Ogre::BindOjbect2Motion::OnChildStart(Ogre::ObjectMotion*, Ogre::Entity*)
+
 {
 }
 
+// ---- OnChildEnd @ 00eca4d4
 void Ogre::BindOjbect2Motion::OnChildEnd(Ogre::ObjectMotion*, Ogre::Entity*)
+
 {
+  // 原库空实现.
 }
 
+// ---- OnChildStop @ 00eca4d8
 void Ogre::BindOjbect2Motion::OnChildStop(Ogre::ObjectMotion*, Ogre::Entity*)
+
 {
+  // 原库空实现.
 }
 
 void Ogre::BindOjbect2Motion::OnChildUpdate(Ogre::ObjectMotion*, float, Ogre::Entity*)
+
 {
 }
 
 
 
 void Ogre::BindOjbect2Motion::SetNodePause(Ogre::MovableObject*, bool, float)
+
 {
 }
 
 void Ogre::BindOjbect2Motion::GetDataOnTime(float, Ogre::FRAME_DATA&)
+
 {
 }
 

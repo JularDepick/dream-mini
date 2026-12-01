@@ -82,8 +82,10 @@ void GunLogical::setIsReload(bool)
 {
 }
 
-void GunLogical::setMagazine(int)
+void GunLogical::setMagazine(int arg1)
 {
+  f000c_u32 = arg1;
+  return;
 }
 
 void GunLogical::setZoom(bool)

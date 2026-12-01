@@ -36,6 +36,7 @@ ChunkIOMgr::~ChunkIOMgr()
   for (ChunkRegionFile* p : mSingleFiles) { delete p; }
 }
 
+// ---- getInstance @ ---- (原库单例访问器内联, 无独立符号)
 ChunkIOMgr* ChunkIOMgr::getInstance() { return gInstance; }
 
 // ---- clear @ 009cf6ac
@@ -51,12 +52,15 @@ void ChunkIOMgr::onSaveChunk(ChunkIOCmd const& cmd)
 }
 
 // ---- onLoadChunk @ 009cf4c0 / onLoadCacheChunk @ 009cf5e0 /
-// onSaveCacheChunk @ 009cf628 / onLoadUndoRedoChunk @ 009d0278
+// ---- onSaveCacheChunk @ 009cf628 / onLoadUndoRedoChunk @ 009d0278
 // 这些函数依赖 Chunk/WorldManager/MpGameSurvive/SetBlockChunkCache, 当前骨架保留行为空实现.
 // orig: 0x009cf4c0, 0x009cf5e0, 0x009cf628, 0x009d0278
 void ChunkIOMgr::onLoadChunk(ChunkIOCmd const&) {}
+// ---- onLoadCacheChunk @ 009cf5e0 (未还原: 依赖 MpGameSurvive::loadCacheChunkData)
 void ChunkIOMgr::onLoadCacheChunk(ChunkIOCmd const&) {}
+// ---- onSaveCacheChunk @ 009cf628 (未还原: 依赖 MpGameSurvive::saveCacheChunkData)
 void ChunkIOMgr::onSaveCacheChunk(ChunkIOCmd const&) {}
+// ---- onLoadUndoRedoChunk @ 009d0278 (未还原: 38 行)
 void ChunkIOMgr::onLoadUndoRedoChunk(ChunkIOCmd const&) {}
 
 // ---- popCmd @ 009cf6b0

@@ -17,11 +17,11 @@ public:
   DefaultCpuDispatcher(unsigned int, unsigned int*);
   // ---- virtual functions, in vtable slot order ----
   virtual void submitTask(physx::PxBaseTask&);  // vt[0]
-  virtual undefined4 getWorkerCount();  // vt[1]
+  virtual undefined4 getWorkerCount() const;  // vt[1]
   virtual ~DefaultCpuDispatcher();  // vt[2..3]
   virtual void release();  // vt[4]
   virtual void setRunProfiled(bool);  // vt[5]
-  virtual undefined1 getRunProfiled();  // vt[6]
+  virtual undefined1 getRunProfiled() const;  // vt[6]
   // ---- non-virtual member functions ----
   int fetchNextTask();  // 0x01422bd4
   void getAffinityMasks(unsigned int*, unsigned int);  // 0x014225cc
@@ -29,7 +29,13 @@ public:
   void resetWakeSignal();  // 0x01422bf8
   int stealJob();  // 0x01422b78
   // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x30];
+  // ---- 字段 (原库 32 位逻辑偏移; 64 位下物理偏移 = 逻辑 + 4) ----
+  unsigned int mUnk0004[6];   // +0x04..+0x1b
+  unsigned int mWorkerCount;  // +0x1c
+  unsigned char mUnk0020;     // +0x20
+  unsigned char mRunProfiled; // +0x21
+  unsigned char mUnk0022[2];  // +0x22..+0x23
+  unsigned int mUnk0024[3];   // +0x24..+0x2f
 };
 }
 

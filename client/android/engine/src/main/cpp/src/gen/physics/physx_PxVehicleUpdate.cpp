@@ -43,6 +43,7 @@ void physx::PxVehicleUpdate::update(float, physx::PxVec3 const&, physx::PxVehicl
 {
 }
 
+// ---- updateDrive4W @ 0x013e23c0 ----
 void physx::PxVehicleUpdate::updateDrive4W(float, physx::PxVec3 const&, float, float, physx::PxVehicleDrivableSurfaceToTireFrictionPairs const&, physx::PxVehicleDrive4W*, physx::PxVehicleWheelQueryResult*, physx::PxVehicleConcurrentUpdateData*)
 {
 }

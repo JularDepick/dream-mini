@@ -5,18 +5,22 @@
 // class: FMOD::DSP
 #include "gen/audio/FMOD_DSP.h"
 
+// ---- DSP @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 FMOD::DSP::DSP()
 {
 }
 
+// ---- getParameterFloat @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::DSP::getParameterFloat(int, float*, char*, int)
 {
 }
 
+// ---- release @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::DSP::release()
 {
 }
 
+// ---- setParameterFloat @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::DSP::setParameterFloat(int, float)
 {
 }

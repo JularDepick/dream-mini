@@ -45,6 +45,8 @@ int PerfSampler::alloc()
 
 void PerfSampler::close()
 {
+  f0004_u32 = 0;
+  return;
 }
 
 int PerfSampler::context()
@@ -100,6 +102,8 @@ undefined4 PerfSampler::max_count()
 
 void PerfSampler::pause()
 {
+  f0004_u32 = 2;
+  return;
 }
 
 void PerfSampler::resetContext(PerfContext_t*)
@@ -108,10 +112,14 @@ void PerfSampler::resetContext(PerfContext_t*)
 
 void PerfSampler::resume()
 {
+  f0004_u32 = 1;
+  return;
 }
 
 void PerfSampler::start()
 {
+  f0004_u32 = 1;
+  return;
 }
 
 void PerfSampler::startFrame()

@@ -33,44 +33,74 @@ public:
   virtual void setTargetVelocity(physx::PxVec3 const&);  // vt[16]
   virtual void getTargetVelocity();  // vt[17]
   virtual void setDriveType(physx::PxArticulationJointDriveType::Enum);  // vt[18]
-  virtual uint getDriveType();  // vt[19]
+  virtual uint getDriveType() const;  // vt[19]
   virtual void setStiffness(float);  // vt[20]
-  virtual undefined4 getStiffness();  // vt[21]
+  virtual undefined4 getStiffness() const;  // vt[21]
   virtual void setDamping(float);  // vt[22]
-  virtual undefined4 getDamping();  // vt[23]
+  virtual undefined4 getDamping() const;  // vt[23]
   virtual void setInternalCompliance(float);  // vt[24]
-  virtual undefined4 getInternalCompliance();  // vt[25]
+  virtual undefined4 getInternalCompliance() const;  // vt[25]
   virtual void setExternalCompliance(float);  // vt[26]
-  virtual undefined4 getExternalCompliance();  // vt[27]
+  virtual undefined4 getExternalCompliance() const;  // vt[27]
   virtual void setSwingLimit(float, float);  // vt[28]
-  virtual void getSwingLimit(float&, float&);  // vt[29]
+  virtual void getSwingLimit(float&, float&) const;  // vt[29]
   virtual void setTangentialStiffness(float);  // vt[30]
-  virtual undefined4 getTangentialStiffness();  // vt[31]
+  virtual undefined4 getTangentialStiffness() const;  // vt[31]
   virtual void setTangentialDamping(float);  // vt[32]
-  virtual undefined4 getTangentialDamping();  // vt[33]
+  virtual undefined4 getTangentialDamping() const;  // vt[33]
   virtual void setSwingLimitContactDistance(float);  // vt[34]
-  virtual undefined4 getSwingLimitContactDistance();  // vt[35]
+  virtual undefined4 getSwingLimitContactDistance() const;  // vt[35]
   virtual void setSwingLimitEnabled(bool);  // vt[36]
-  virtual undefined1 getSwingLimitEnabled();  // vt[37]
+  virtual undefined1 getSwingLimitEnabled() const;  // vt[37]
   virtual void setTwistLimit(float, float);  // vt[38]
-  virtual void getTwistLimit(float&, float&);  // vt[39]
+  virtual void getTwistLimit(float&, float&) const;  // vt[39]
   virtual void setTwistLimitEnabled(bool);  // vt[40]
-  virtual undefined1 getTwistLimitEnabled();  // vt[41]
+  virtual undefined1 getTwistLimitEnabled() const;  // vt[41]
   virtual void setTwistLimitContactDistance(float);  // vt[42]
-  virtual undefined4 getTwistLimitContactDistance();  // vt[43]
+  virtual undefined4 getTwistLimitContactDistance() const;  // vt[43]
   virtual void resolveReferences(physx::PxDeserializationContext&);  // vt[44]
   virtual void requiresObjects(physx::PxProcessPxBaseCallback&);  // vt[45]
-  virtual undefined4 isSubordinate();  // vt[46]
+  virtual undefined4 isSubordinate() const;  // vt[46]
   virtual void setJointType(physx::PxArticulationJointType::Enum);  // vt[47]
-  virtual uint getJointType();  // vt[48]
+  virtual uint getJointType() const;  // vt[48]
   virtual void setMotion(physx::PxArticulationAxis::Enum, physx::PxArticulationMotion::Enum);  // vt[49]
-  virtual uint getMotion(physx::PxArticulationAxis::Enum);  // vt[50]
+  virtual uint getMotion(physx::PxArticulationAxis::Enum) const;  // vt[50]
   virtual void setFrictionCoefficient(float);  // vt[51]
-  virtual undefined4 getFrictionCoefficient();  // vt[52]
+  virtual undefined4 getFrictionCoefficient() const;  // vt[52]
   // ---- non-virtual member functions ----
   int * createObject(unsigned char*&, physx::PxDeserializationContext&);  // 0x012c7e48
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x1a0];
+  // ---- 字段 (原库 32 位逻辑偏移; 64 位下物理偏移 = 逻辑 + 4) ----
+  // 统一形态: flags(+0x0c) 的某一位为 0 时读本对象里的缓存值, 否则读 core(+0x10) 里的值.
+  unsigned int mUnk0004;              // +0x04
+  unsigned int mUnk0008;              // +0x08
+  unsigned int mFlags;                // +0x0c 脏位图
+  unsigned int mCore;                 // +0x10 Sc::ArticulationJointCore 指针槽
+  unsigned int mUnk0014[0xf];         // +0x14..+0x4f
+  float mTwistLimitLow;               // +0x50
+  float mTwistLimitHigh;              // +0x54
+  float mSwingLimit0;                 // +0x58
+  unsigned int mUnk005c;              // +0x5c
+  float mSwingLimit1;                 // +0x60
+  unsigned int mUnk0064[0x2b];        // +0x64..+0x10f
+  float mFrictionCoefficient;         // +0x110
+  unsigned char mUnk0114[6];          // +0x114..+0x119
+  unsigned char mMotion[9];           // +0x11a..+0x122
+  unsigned char mUnk0123[3];          // +0x123..+0x125
+  unsigned char mJointType;           // +0x126
+  unsigned char mUnk0127[0x1d];       // +0x127..+0x143
+  float mStiffness;                   // +0x144
+  float mDamping;                     // +0x148
+  float mInternalCompliance;          // +0x14c
+  float mExternalCompliance;          // +0x150
+  float mSwingLimitContactDistance;   // +0x154
+  float mTangentialStiffness;         // +0x158
+  float mTangentialDamping;           // +0x15c
+  unsigned char mSwingLimitEnabled;   // +0x160
+  unsigned char mTwistLimitEnabled;   // +0x161
+  unsigned char mDriveType;           // +0x162
+  unsigned char mUnk0163;             // +0x163
+  float mTwistLimitContactDistance;   // +0x164
+  unsigned int mUnk0168[0xe];         // +0x168..+0x19f
 };
 }
 

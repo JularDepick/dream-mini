@@ -5,6 +5,7 @@
 #include <cstring>
 #include <vector>
 
+// ---- FileChunk @ ---- (原库无构造符号, 内联)
 FileChunk::FileChunk() : mChildCount(0), mChildren(0), mChildrenEnd(0), mChildrenCap(0) {}
 
 // ---- ~FileChunk @ 00998fc0

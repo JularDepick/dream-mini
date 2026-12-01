@@ -24,16 +24,16 @@ public:
   void clearSpatialAcceleration(bool, bool);  // 0x01289338
   void clearSpatialVelocity(bool, bool);  // 0x012893a8
   void disableInternalCaching(bool);  // 0x01289ba4
-  undefined4 getAngularDamping() const;  // 0x01289620
+  float getAngularDamping() const;  // 0x01289620
   bool getHasValidKinematicTarget() const;  // 0x01289db4
   uint getInternalIslandNodeIndex();  // 0x01289854
-  int getInverseInertia() const;  // 0x012894b8
-  undefined4 getInverseMass() const;  // 0x01289418
+  physx::PxVec3 const& getInverseInertia() const;  // 0x012894b8
+  float getInverseMass() const;  // 0x01289418
   undefined4 getKinematicTarget(physx::PxTransform&) const;  // 0x01289d48
-  undefined4 getLinearDamping() const;  // 0x01289580
-  undefined4 getMaxAngVelSq() const;  // 0x012896c0
-  undefined4 getMaxLinVelSq() const;  // 0x01289760
-  undefined4 getSim() const;  // 0x012890a0
+  float getLinearDamping() const;  // 0x01289580
+  float getMaxAngVelSq() const;  // 0x012896c0
+  float getMaxLinVelSq() const;  // 0x01289760
+  unsigned int getSim() const;  // 0x012890a0
   void invalidateKinematicTarget();  // 0x01289de4
   ushort isFrozen() const;  // 0x01289d18
   bool isSleeping() const;  // 0x012899b0
@@ -62,11 +62,42 @@ public:
   void setWakeCounter(float, bool);  // 0x01289870
   void setupSimStateData(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData*, bool, bool);  // 0x0128a104
   void tearDownSimStateData(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData*, bool);  // 0x01289bc4
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0xc0];
+  // ---- fields (按本类函数体的立即数还原, 32 位镜像偏移) ----
+  unsigned int mSimSlot;              // +0x00 BodySim 的 4 字节槽 (getSim 直读)
+  unsigned char _unknown_0004[0x2a];  // +0x04..+0x2d
+  unsigned short mSolverIterationCounts; // +0x2e
+  unsigned char _unknown_0030[0x40];  // +0x30..+0x6f
+  float mMaxAngVelSq;                 // +0x70
+  float mMaxLinVelSq;                 // +0x74
+  float mLinearDamping;               // +0x78
+  float mAngularDamping;              // +0x7c
+  float mInverseInertia[3];           // +0x80 PxVec3 (共享体缺省时读这里)
+  float mInverseMass;                 // +0x8c
+  unsigned char _unknown_0090[0x20];  // +0x90..+0xaf
+  unsigned int mLLBodySlot;           // +0xb0 低层共享体的 4 字节槽
+  unsigned char _unknown_00b4[0x0c];  // +0xb4..+0xbf
 };
-}
 
+// 32 位目标布局: 字段偏移在 .cpp 里断言.
+#pragma pack(push, 1)
+struct physx_Sc_BodyCore_layout32
+{
+  unsigned int mSimSlot;
+  unsigned char _pad_0004[0x2a];
+  unsigned short mSolverIterationCounts;
+  unsigned char _pad_0030[0x40];
+  float mMaxAngVelSq;
+  float mMaxLinVelSq;
+  float mLinearDamping;
+  float mAngularDamping;
+  float mInverseInertia[3];
+  float mInverseMass;
+  unsigned char _pad_0090[0x20];
+  unsigned int mLLBodySlot;
+  unsigned char _pad_00b4[0x0c];
+};
+#pragma pack(pop)
+}
 }
 
 #endif

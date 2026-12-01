@@ -54,7 +54,9 @@ public:
   unsigned int f0030_u32;  // certain
   unsigned int f0034_u32;  // certain
   unsigned int f0038_u32;  // certain
-  unsigned char _pad_003c[12];  // 原库 +0x3c..0x47 无已知字段
+  unsigned int f003c_ptr;  // 原库 +0x3c 渲染对象 vector begin (getRenderObjCount 读取)
+  unsigned int f0040_ptr;  // 原库 +0x40 渲染对象 vector end
+  unsigned int f0044_ptr;  // 原库 +0x44 渲染对象 vector capacity 槽
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

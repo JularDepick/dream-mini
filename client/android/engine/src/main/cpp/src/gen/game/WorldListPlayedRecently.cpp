@@ -26,6 +26,9 @@ int WorldListPlayedRecently::GetWorldListRecentlyNum()
 
 void WorldListPlayedRecently::ResetDirtyFlag()
 {
+  f000c_u8 = 1;
+  f000d_u8 = 1;
+  return;
 }
 
 void WorldListPlayedRecently::checkRecentlyPlayedWorldList(profile_struct*)

@@ -22,10 +22,12 @@ void physx::Dy::DynamicsContext::update(physx::IG::SimpleIslandManager&, physx::
 {
 }
 
+// ---- processLostPatches @ 0x01251244 ----
 void physx::Dy::DynamicsContext::processLostPatches(physx::IG::SimpleIslandManager&, physx::PxsContactManager**, unsigned int, physx::PxsContactManagerOutputIterator&)
 {
 }
 
+// ---- updateBodyCore @ 0x0125131c ----
 void physx::Dy::DynamicsContext::updateBodyCore(physx::PxBaseTask*)
 {
 }
@@ -38,6 +40,7 @@ void physx::Dy::DynamicsContext::setSimulationController(physx::PxsSimulationCon
 {
 }
 
+// ---- getDataStreamBase @ 0x01251250 ----
 void physx::Dy::DynamicsContext::getDataStreamBase(void*&, void*&, void*&)
 {
 }

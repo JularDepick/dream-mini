@@ -24,8 +24,10 @@ void ClientNoviceGuide::setCurGuideLevel(int)
 {
 }
 
-void ClientNoviceGuide::setCurGuideStep(int)
+void ClientNoviceGuide::setCurGuideStep(int arg1)
 {
+  f0004_u32 = arg1;
+  return;
 }
 
 static_assert(sizeof(ClientNoviceGuide_layout32) == 8, "sizeof mismatch for ClientNoviceGuide");

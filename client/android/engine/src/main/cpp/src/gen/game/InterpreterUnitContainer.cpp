@@ -34,6 +34,8 @@ void InterpreterUnitContainer::onAttachUI()
 
 void InterpreterUnitContainer::onDetachUI()
 {
+  f0008_u8 = 0;
+  return;
 }
 
 undefined4 InterpreterUnitContainer::onInsertItem(BackPackGrid const&, int, int)
@@ -89,8 +91,10 @@ undefined4 InterpreterUnitContainer::getGridNum()
   return (undefined4)0;
 }
 
-void InterpreterUnitContainer::setValueInt(int, int)
+void InterpreterUnitContainer::setValueInt(int arg1, int arg2)
 {
+  (*(uint32_t *)(((char *)this + ((arg2 + 0x1e) * 4)) + 4)) = arg1;
+  return;
 }
 
 undefined4 InterpreterUnitContainer::getValueInt(int)

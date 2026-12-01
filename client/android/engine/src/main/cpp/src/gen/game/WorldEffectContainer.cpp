@@ -57,6 +57,12 @@ undefined4 WorldEffectContainer::dir2Yaw(int)
 
 void WorldEffectContainer::refresh()
 {
+  if ((((int32_t)f0058_u32) != 0))
+  {
+    (*(uint8_t *)((char *)(uintptr_t)f0058_u32 + 4)) = 1;
+  }
+  f0058_u32 = 0;
+  return;
 }
 
 void WorldEffectContainer::setScale(float)

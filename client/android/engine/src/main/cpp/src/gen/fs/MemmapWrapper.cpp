@@ -68,6 +68,7 @@ void slot_release(const void* obj)
 
 }  // namespace
 
+// ---- MemmapWrapper @ ---- (默认构造; 0x00e5e824 为带 path 的构造)
 MemmapWrapper::MemmapWrapper()
     : mMemMap(0)
     , mSections()

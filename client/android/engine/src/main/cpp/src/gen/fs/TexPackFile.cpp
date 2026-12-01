@@ -13,6 +13,7 @@ size_t lengthNoExt(char const* name)
 }
 }
 
+// ---- TexPackFile @ ---- (原库无构造符号, 内联)
 TexPackFile::TexPackFile() : mVersion(0) {}
 
 // ---- findElement @ 00f4e824

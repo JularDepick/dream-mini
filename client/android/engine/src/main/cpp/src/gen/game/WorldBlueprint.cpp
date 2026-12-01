@@ -35,6 +35,8 @@ void WorldBlueprint::onAttachUI()
 
 void WorldBlueprint::onDetachUI()
 {
+  f0008_u8 = 0;
+  return;
 }
 
 undefined4 WorldBlueprint::onInsertItem(BackPackGrid const&, int, int)

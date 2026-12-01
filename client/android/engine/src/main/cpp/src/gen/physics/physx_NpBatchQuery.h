@@ -16,24 +16,30 @@ public:
   NpBatchQuery(_cg_ns_physx_NpScene&, physx::PxBatchQueryDesc const&);
   // ---- virtual functions, in vtable slot order ----
   virtual void execute();  // vt[0]
-  virtual undefined4 getPreFilterShader();  // vt[1]
-  virtual undefined4 getPostFilterShader();  // vt[2]
-  virtual undefined4 getFilterShaderData();  // vt[3]
-  virtual undefined4 getFilterShaderDataSize();  // vt[4]
+  virtual undefined4 getPreFilterShader() const;  // vt[1]
+  virtual undefined4 getPostFilterShader() const;  // vt[2]
+  virtual undefined4 getFilterShaderData() const;  // vt[3]
+  virtual undefined4 getFilterShaderDataSize() const;  // vt[4]
   virtual void setUserMemory(physx::PxBatchQueryMemory const&);  // vt[5]
-  virtual int getUserMemory();  // vt[6]
+  virtual physx::PxBatchQueryMemory* getUserMemory();  // vt[6]
   virtual void release();  // vt[7]
   virtual void raycast(physx::PxVec3 const&, physx::PxVec3 const&, float, unsigned short, _cg_tmpl_physx_PxFlags_physx_PxHitFlag_Enum_unsigned_short, physx::PxQueryFilterData const&, void*, physx::PxQueryCache const*);  // vt[8]
   virtual void overlap(physx::PxGeometry const&, physx::PxTransform const&, unsigned short, physx::PxQueryFilterData const&, void*, physx::PxQueryCache const*);  // vt[9]
   virtual void sweep(physx::PxGeometry const&, physx::PxTransform const&, physx::PxVec3 const&, float, unsigned short, _cg_tmpl_physx_PxFlags_physx_PxHitFlag_Enum_unsigned_short, physx::PxQueryFilterData const&, void*, physx::PxQueryCache const*, float);  // vt[10]
   virtual ~NpBatchQuery();  // vt[11..12]
-  virtual int getDesc();  // vt[13]
+  virtual physx::PxBatchQueryDesc const* getDesc() const;  // vt[13]
   // ---- non-virtual member functions ----
   void finalizeExecute();  // 0x012d206c
   void resetResultBuffers();  // 0x012d1f78
   void writeBatchHeader(physx::BatchStreamHeader const&);  // 0x012d287c
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x80];
+  // ---- 字段 (原库 32 位逻辑偏移; 64 位下物理偏移 = 逻辑 + 4) ----
+  unsigned int mUnk0004;               // +0x04
+  unsigned int mUnk0008[9];            // +0x08..+0x2b
+  unsigned int mFilterShaderData;      // +0x2c 指针槽; getDesc 返回本地址, getFilterShaderData 返回槽值
+  unsigned int mFilterShaderDataSize;  // +0x30
+  unsigned int mPreFilterShader;       // +0x34 函数指针槽
+  unsigned int mPostFilterShader;      // +0x38 函数指针槽
+  unsigned int mUserMemory[0x11];      // +0x3c..+0x7f; getUserMemory 返回本地址
 };
 }
 

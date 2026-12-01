@@ -74,8 +74,10 @@ void physx::Gu::SweepShapeTriangle(physx::Gu::GeometryUnion const&, physx::Gu::G
 {
 }
 
+// ---- UnimplementedSweep @ 0x01496064 ----
 undefined4 physx::Gu::UnimplementedSweep(physx::Gu::CCDShape const&, physx::Gu::CCDShape const&, physx::PxTransform const&, physx::PxTransform const&, physx::PxTransform const&, physx::PxTransform const&, float, physx::PxVec3&, physx::PxVec3&, float, unsigned int&, float)
 {
+
   return (undefined4)0;
 }
 
@@ -775,6 +777,7 @@ int * physx::Gu::isValidTriangleBarycentricCoord2(physx::shdfnd::aos::Vec4V cons
 {
   return 0;
 }
+// ---- pcmContactBoxBox @ 0x0156af10 ----
 
 void physx::Gu::pcmContactBoxBox(physx::Gu::GeometryUnion const&, physx::Gu::GeometryUnion const&, physx::PxTransform const&, physx::PxTransform const&, physx::Gu::NarrowPhaseParams const&, physx::Gu::Cache&, physx::Gu::ContactBuffer&, physx::Cm::RenderOutput*)
 {

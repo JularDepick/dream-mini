@@ -3,14 +3,17 @@
 #include "gen/render/Ogre_OGLRenderWindow.h"
 
 Ogre::OGLRenderWindow::OGLRenderWindow()
+
 {
 }
 
 Ogre::OGLRenderWindow::OGLRenderWindow(Ogre::OGLRenderSystem*, _cg_ns_Ogre_RenderSystem_InitDesc&, bool)
+
 {
 }
 
 Ogre::OGLRenderWindow::~OGLRenderWindow()
+
 {
 }
 
@@ -20,75 +23,119 @@ Ogre::OGLRenderWindow::~OGLRenderWindow()
 
 
 void Ogre::OGLRenderWindow::deleteThis()
+
 {
 }
 
-void Ogre::OGLRenderWindow::getSize(unsigned int&, unsigned int&)
+// ---- getSize @ 00f852a8
+void Ogre::OGLRenderWindow::getSize(unsigned int& w, unsigned int& h)
+
 {
+  w = f001c_u32;
+  h = f0020_u32;
 }
 
+// ---- beginScene @ 00f852c8
 undefined4 Ogre::OGLRenderWindow::beginScene()
+
 {
-  return (undefined4)0;
+  // 把窗口宽高同步到上下文对象的 +0x80/+0x84.
+  unsigned int* ctx = reinterpret_cast<unsigned int*>(static_cast<uintptr_t>(f0010_u32));
+  ctx[0x20] = f001c_u32;
+  ctx[0x21] = f0020_u32;
+  return 1;
 }
 
+// ---- endScene @ 00f852dc
 void Ogre::OGLRenderWindow::endScene()
+
 {
+  // 原库空实现.
 }
 
 
 
 
+// ---- present @ 00f852e0
 undefined4 Ogre::OGLRenderWindow::present()
+
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getHWnd @ 00f83cc8
 undefined4 Ogre::OGLRenderWindow::getHWnd()
+
 {
-  return (undefined4)0;
+  return f0014_u32;
 }
 
+// ---- onSizeOrMove @ 00f852b4
 void Ogre::OGLRenderWindow::onSizeOrMove()
+
 {
+  // 原库空实现.
 }
 
+// ---- forceReset @ 00f852c0
 void Ogre::OGLRenderWindow::forceReset()
+
 {
+  f000b_u8 = 1;
 }
 
+// ---- setSyncRefresh @ 00f852b8
 void Ogre::OGLRenderWindow::setSyncRefresh(bool)
+
 {
+  // 原库空实现 (GLES 后端无同步刷新开关).
 }
 
+// ---- setMultiSampleLevel @ 00f852bc
 void Ogre::OGLRenderWindow::setMultiSampleLevel(int)
+
 {
+  // 原库空实现 (GLES 后端创建时已定采样级).
 }
 
+// ---- createDeviceObj @ 00f85380
 undefined4 Ogre::OGLRenderWindow::createDeviceObj()
+
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- destroyDeviceObj @ 00f8539c
 void Ogre::OGLRenderWindow::destroyDeviceObj()
+
 {
+  // 原库空实现.
 }
 
+// ---- onInitialise @ 00f85318
 undefined4 Ogre::OGLRenderWindow::onInitialise()
+
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- onLostDevice @ 00f853a0
 void Ogre::OGLRenderWindow::onLostDevice()
+
 {
+  destroyDeviceObj();
 }
 
 void Ogre::OGLRenderWindow::onResetDevice(int, int)
+
 {
 }
 
+// ---- onShutdown @ 00f8531c
 void Ogre::OGLRenderWindow::onShutdown()
+
 {
+  // 原库空实现.
 }
 
 static_assert(sizeof(Ogre::Ogre_OGLRenderWindow_layout32) == 36, "sizeof mismatch for Ogre::OGLRenderWindow");

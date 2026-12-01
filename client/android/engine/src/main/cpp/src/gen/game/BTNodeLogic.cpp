@@ -92,6 +92,17 @@ undefined4 BTNodeLogic::GetThirdChild()
 
 void BTNodeLogic::LastChild()
 {
+  uint32_t uVar1 = 0;
+  if ((((int32_t)f0034_ptr) == ((int32_t)f0038_ptr)))
+  {
+    uVar1 = 0;
+  }
+  else
+  {
+    uVar1 = (*(uint32_t *)((char *)(uintptr_t)f0038_ptr + (-(4))));
+  }
+  f0040_ptr = uVar1;
+  return;
 }
 
 int BTNodeLogic::NextChild()

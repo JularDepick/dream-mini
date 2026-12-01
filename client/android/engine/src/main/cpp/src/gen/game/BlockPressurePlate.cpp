@@ -134,8 +134,26 @@ undefined4 BlockPressurePlate::getPlateState(World*, WCoord const&)
   return (undefined4)0;
 }
 
-void BlockPressurePlate::getSensitiveAABB(CollideAABB&, WCoord const&, int)
+void BlockPressurePlate::getSensitiveAABB(CollideAABB& arg1, WCoord const& arg2, int arg3)
 {
+  int32_t iVar1 = 0;
+  int32_t iVar2 = 0;
+  if (((arg3 << 0x1e) < 0))
+  {
+    iVar2 = (((((uint32_t *)&arg2)[1]) * 100) + 0x4b);
+  }
+  else
+  {
+    iVar2 = ((((uint32_t *)&arg2)[1]) * 100);
+  }
+  iVar1 = (((uint32_t *)&arg2)[2]);
+  (((uint32_t *)&arg1)[0]) = (((*(uint32_t *)&arg2) * 100) + 0xc);
+  (((uint32_t *)&arg1)[1]) = iVar2;
+  (((uint32_t *)&arg1)[2]) = ((iVar1 * 100) + 0xc);
+  (((uint32_t *)&arg1)[3]) = 0x4b;
+  (((uint32_t *)&arg1)[4]) = 0x19;
+  (((uint32_t *)&arg1)[5]) = 0x4b;
+  return;
 }
 
 int * BlockPressurePlate::newObject()

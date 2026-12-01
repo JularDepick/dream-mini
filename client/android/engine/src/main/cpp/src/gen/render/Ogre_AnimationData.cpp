@@ -4,14 +4,17 @@
 #include "gen/render/Ogre_RuntimeClass.h"
 
 Ogre::AnimationData::AnimationData()
+
 {
 }
 
 Ogre::AnimationData::~AnimationData()
+
 {
 }
 
 Ogre::RuntimeClass const* Ogre::AnimationData::getRTTI() const
+
 {
   return &Ogre::AnimationData::m_RTTI;
 }
@@ -20,75 +23,95 @@ Ogre::RuntimeClass const* Ogre::AnimationData::getRTTI() const
 
 
 void Ogre::AnimationData::_serialize(Ogre::Archive&, int)
+
 {
 }
 
 
+// ---- getType @ 00eb8f24
 undefined4 Ogre::AnimationData::getType()
+
 {
-  return (undefined4)0;
+  return 3;
 }
 
 void Ogre::AnimationData::addBoneTrack(Ogre::BoneTrack*)
+
 {
 }
 
 void Ogre::AnimationData::addMtlParamTrack(Ogre::MaterialParamTrack*)
+
 {
 }
 
 void Ogre::AnimationData::clearKeyframes()
+
 {
 }
 
 void Ogre::AnimationData::delCustomKeyFrame(Ogre::FixedString&, unsigned int)
+
 {
 }
 
 int Ogre::AnimationData::findBoneTrackByName(Ogre::FixedString const&)
+
 {
   return (int)0;
 }
 
 undefined4 Ogre::AnimationData::getBoneTrack(unsigned int)
+
 {
   return (undefined4)0;
 }
 
-undefined4 Ogre::AnimationData::getMtlParamTrack(unsigned int)
+// ---- getMtlParamTrack @ 00eb9630
+undefined4 Ogre::AnimationData::getMtlParamTrack(unsigned int index)
+
 {
-  return (undefined4)0;
+  return *reinterpret_cast<unsigned int*>(static_cast<uintptr_t>(f0038_ptr) + static_cast<unsigned int>(index) * 4u);
 }
 
+// ---- getNumBoneTrack @ 00eb95d0
 int Ogre::AnimationData::getNumBoneTrack()
+
 {
-  return (int)0;
+  return (static_cast<int>(f0030_ptr) - static_cast<int>(f002c_ptr)) >> 2;
 }
 
+// ---- getNumMtlParamTrack @ 00eb9624
 int Ogre::AnimationData::getNumMtlParamTrack()
+
 {
-  return (int)0;
+  return (static_cast<int>(f003c_ptr) - static_cast<int>(f0038_ptr)) >> 2;
 }
 
 void Ogre::AnimationData::insertCustomKeyFrameArray(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, unsigned int)
+
 {
 }
 
 // ---- newObject @ 00eb94f8
 Ogre::BaseObject* Ogre::AnimationData::newObject()
+
 {
   return new Ogre::AnimationData();
 }
 
 void Ogre::AnimationData::optimizeKeyframes()
+
 {
 }
 
 void Ogre::AnimationData::reCreateByBoneChange(_cg_tmpl_std_map_Ogre_FixedString_int_std_less_Ogre_FixedString_std_allocator_std_pair_Ogre_FixedString_const_int)
+
 {
 }
 
 void Ogre::AnimationData::setEndTime(int, unsigned int)
+
 {
 }
 

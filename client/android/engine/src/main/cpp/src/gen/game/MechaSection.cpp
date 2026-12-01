@@ -83,8 +83,10 @@ undefined4 MechaSection::getVehicleWorld()
   return (undefined4)0;
 }
 
-void MechaSection::setVehicleWorld(VehicleWorld*)
+void MechaSection::setVehicleWorld(VehicleWorld* arg1)
 {
+  f0028_ptr = (uint32_t)(uintptr_t)arg1;
+  return;
 }
 
 static_assert(sizeof(MechaSection_layout32) == 44, "sizeof mismatch for MechaSection");

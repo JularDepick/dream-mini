@@ -45,7 +45,8 @@ public:
   virtual int UserIDTOString(unsigned char);  // vt[28]
   // ---- non-virtual member functions ----
   undefined4 BaseIDTOString(unsigned char);  // 0x01015044
-  void DestroyInstance(RakNet::PacketLogger*);  // 0x01014fd0
+  // 体只读 r0 (被删对象), 从不取 this; 同 RakPeerInterface 一样是静态成员.
+  static void DestroyInstance(RakNet::PacketLogger*);  // 0x01014fd0
   static RakNet::PacketLogger *GetInstance();  // 0x01015024
   void GetLocalTime(char*);  // 0x01015154
   int IDTOString(unsigned char);  // 0x0101507c

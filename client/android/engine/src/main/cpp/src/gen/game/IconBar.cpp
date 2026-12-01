@@ -54,16 +54,23 @@ void IconBar::CopyMembers(IconBar*)
 {
 }
 
-void IconBar::SetBackgroundIcon(int)
+void IconBar::SetBackgroundIcon(int arg1)
 {
+  f01a4_u32 = arg1;
+  return;
 }
 
 void IconBar::SetCurValue(float, bool, float, int)
 {
 }
 
-void IconBar::ShowSpecialIcon(bool)
+void IconBar::ShowSpecialIcon(bool arg1)
 {
+  if ((f01cc_u8 != arg1))
+  {
+    f01cc_u8 = ((int8_t)arg1);
+  }
+  return;
 }
 
 void IconBar::drawIcon(int, int, float, OFFSET_DIRECTION)

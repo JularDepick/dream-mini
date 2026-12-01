@@ -16,6 +16,8 @@ ActionIdleState::~ActionIdleState()
 
 void ActionIdleState::doBeforeEntering()
 {
+  f002c_u32 = 0xffffffffU;
+  return;
 }
 
 undefined4 ActionIdleState::update(float)

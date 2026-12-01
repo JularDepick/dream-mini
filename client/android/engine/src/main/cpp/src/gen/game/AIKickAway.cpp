@@ -25,10 +25,17 @@ void AIKickAway::continueRun()
 
 void AIKickAway::start()
 {
+  f0024_u32 = 200;
+  return;
 }
 
 void AIKickAway::reset()
 {
+  f0018_u32 = 0;
+  f001c_u32 = 0;
+  f0024_u32 = 0;
+  f0028_u32 = 0;
+  return;
 }
 
 void AIKickAway::update()

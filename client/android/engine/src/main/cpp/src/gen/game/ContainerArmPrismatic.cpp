@@ -21,6 +21,12 @@ void ContainerArmPrismatic::startVehicle()
 
 void ContainerArmPrismatic::leaveWorld()
 {
+  if ((((int32_t)f0050_u32) != 0))
+  {
+    (*(uint32_t *)((char *)(uintptr_t)f0050_u32 + 0x30)) = 0;
+  }
+  f0050_u32 = 0;
+  return;
 }
 
 undefined4 ContainerArmPrismatic::getObjType()
@@ -56,8 +62,22 @@ undefined4 ContainerArmPrismatic::remoteMarkBlockForUpdate()
   return (undefined4)0;
 }
 
-void ContainerArmPrismatic::SetActionMode(int)
+void ContainerArmPrismatic::SetActionMode(int arg1)
 {
+  if ((arg1 == 2))
+  {
+    f0074_u32 = f0084_u32;
+  }
+  else
+    if (((arg1 == 1) && (((int32_t)f0064_u32) != 1)))
+    {
+      f0084_u32 = 0;
+      f0088_u32 = 0;
+    }
+  f0098_u32 = 0;
+  f009c_u32 = 1;
+  f0064_u32 = arg1;
+  return;
 }
 
 void ContainerArmPrismatic::SetActionerPos(WCoord)
@@ -70,6 +90,8 @@ void ContainerArmPrismatic::SetLastActionerPos(WCoord)
 
 void ContainerArmPrismatic::actionerStopOlder()
 {
+  f0070_u32 = f0084_u32;
+  return;
 }
 
 int ContainerArmPrismatic::getActionerCount()
@@ -91,12 +113,29 @@ void ContainerArmPrismatic::setActionerStep(int, int)
 {
 }
 
-void ContainerArmPrismatic::setBindJoint(VehicleJoint*)
+void ContainerArmPrismatic::setBindJoint(VehicleJoint* arg1)
 {
+  f0050_u32 = (uint32_t)(uintptr_t)arg1;
+  return;
 }
 
-void ContainerArmPrismatic::setBindUnit(ActorMechaUnit*)
+void ContainerArmPrismatic::setBindUnit(ActorMechaUnit* arg1)
 {
+  uint32_t uVar1 = 0;
+  uint32_t uVar2 = 0;
+  if ((arg1 == 0))
+  {
+    uVar1 = 0;
+    uVar2 = 0;
+  }
+  else
+  {
+    uVar1 = (*(uint32_t *)((char *)arg1 + 0xe0));
+    uVar2 = (*(uint32_t *)((char *)arg1 + 0xe4));
+  }
+  f0058_u32 = uVar1;
+  f005c_u32 = uVar2;
+  return;
 }
 
 void ContainerArmPrismatic::setPower(int)

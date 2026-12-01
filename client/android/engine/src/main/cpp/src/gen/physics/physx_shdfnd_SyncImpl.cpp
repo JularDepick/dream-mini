@@ -10,6 +10,7 @@ physx::shdfnd::SyncImpl::~SyncImpl()
 {
 }
 
+// ---- getSize @ 0x01633310 ----
 undefined4 physx::shdfnd::SyncImpl::getSize()
 {
   return (undefined4)0;

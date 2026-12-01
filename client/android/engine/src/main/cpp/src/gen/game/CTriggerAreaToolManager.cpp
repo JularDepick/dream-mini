@@ -65,8 +65,17 @@ undefined4 CTriggerAreaToolManager::GetWorldID()
   return (undefined4)0;
 }
 
-void CTriggerAreaToolManager::Init(int, int)
+void CTriggerAreaToolManager::Init(int arg1, int arg2)
 {
+  f000c_u32 = arg1;
+  f0014_u32 = arg2;
+  f0058_u32 = 2;
+  if ((arg2 < 0))
+  {
+    f0014_u32 = 0;
+  }
+  f005c_u32 = 0;
+  return;
 }
 
 bool CTriggerAreaToolManager::IsAreaTooBig()
@@ -97,8 +106,10 @@ void CTriggerAreaToolManager::SetColorId(int, int)
 {
 }
 
-void CTriggerAreaToolManager::SetDirtyState(bool)
+void CTriggerAreaToolManager::SetDirtyState(bool arg1)
 {
+  f0060_u8 = arg1;
+  return;
 }
 
 void CTriggerAreaToolManager::ShowEffect(bool)
@@ -115,6 +126,8 @@ void CTriggerAreaToolManager::UpdateRect(World*, unsigned int)
 
 void CTriggerAreaToolManager::gotoToolMode()
 {
+  f0050_u32 = 0;
+  return;
 }
 
 undefined4 CTriggerAreaToolManager::syncArea(TriggerAreaToolData const&, _cg_ns_CTriggerAreaToolManager_SYNCAREAMODE&)

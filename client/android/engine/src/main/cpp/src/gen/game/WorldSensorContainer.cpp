@@ -30,6 +30,8 @@ void WorldSensorContainer::onAttachUI()
 
 void WorldSensorContainer::onDetachUI()
 {
+  f0008_u8 = 0;
+  return;
 }
 
 undefined4 WorldSensorContainer::onInsertItem(BackPackGrid const&, int, int)

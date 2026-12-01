@@ -181,8 +181,18 @@ void BaseSettingManager::setMapIntroMd5(int, unsigned int)
 {
 }
 
-void BaseSettingManager::setPlayerAttrState(int, bool)
+void BaseSettingManager::setPlayerAttrState(int arg1, bool arg2)
 {
+  if ((arg2 == 0))
+  {
+    arg1 = (f0448_u32 & (~(arg1)));
+  }
+  else
+  {
+    arg1 = (arg1 | f0448_u32);
+  }
+  f0448_u32 = arg1;
+  return;
 }
 
 void BaseSettingManager::setPlayerBaseAttr(PRIME_ATTR_TYPE, float, int)
@@ -205,8 +215,10 @@ void BaseSettingManager::setPlayerPermit(int, bool, int)
 {
 }
 
-void BaseSettingManager::setTeamAssignMode(int)
+void BaseSettingManager::setTeamAssignMode(int arg1)
 {
+  f0440_u32 = arg1;
+  return;
 }
 
 void BaseSettingManager::setTeamEnable(int, bool)

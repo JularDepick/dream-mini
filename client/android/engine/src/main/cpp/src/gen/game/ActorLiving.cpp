@@ -102,8 +102,24 @@ undefined4 ActorLiving::playActForTrigger(int)
   return (undefined4)0;
 }
 
-void ActorLiving::setRidingActor(ClientActor*)
+void ActorLiving::setRidingActor(ClientActor* arg1)
 {
+  uint32_t uVar1 = 0;
+  uint32_t uVar2 = 0;
+  if ((arg1 == 0))
+  {
+    uVar1 = 0;
+    uVar2 = 0;
+  }
+  else
+  {
+    uVar1 = (*(uint32_t *)((char *)arg1 + 0xe0));
+    uVar2 = (*(uint32_t *)((char *)arg1 + 0xe4));
+  }
+  f0038_u32 = uVar1;
+  f003c_u32 = uVar2;
+  f0208_u8 = 1;
+  return;
 }
 
 void ActorLiving::addHPEffect(float)
@@ -171,8 +187,11 @@ undefined4 ActorLiving::getOxygenUseRate()
   return (undefined4)0;
 }
 
-void ActorLiving::setTeam(int)
+void ActorLiving::setTeam(int arg1)
 {
+  f01c4_u32 = arg1;
+  f0208_u8 = 1;
+  return;
 }
 
 void ActorLiving::doActualItemSkillAttack(ClientActor*, ATTACK_TYPE, int)
@@ -258,6 +277,8 @@ void ActorLiving::setAtkingTarget(ClientActor*)
 
 void ActorLiving::setHPProgressDirty()
 {
+  f0208_u8 = 1;
+  return;
 }
 
 void ActorLiving::updateLastAttackTime()

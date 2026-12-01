@@ -2,12 +2,55 @@
 // class: physx::Cct::BoxController
 // RTTI chain: physx::Cct::BoxController
 // vtable: 43 slots (180 bytes)
+// 本批落地 19 个 <=15 行函数, 逐函数对照
+// temp/trials/decompile-all/out/physx__Cct__BoxController.c (0x013fe568..0x01400aa8).
+//
+// 布局依据 (原库是 32 位 EABI, 所有偏移都是 32 位逻辑偏移):
+//   +0x00 vptr                Cct::Controller 子对象虚表 (析构写 *(this) = vtable+8)
+//   +0x04 mUnk0004            无访问点
+//   +0x08 mPxControllerVtbl   PxController 子对象虚表 (析构写 this[2] = vtable+0xa0);
+//                             getPxController 的 _ZThn8_ thunk 返回 this-8 即证子对象在 +8
+//   +0x0c mType               getType: ldr [this+0xc]
+//   +0x10 mNonWalkableMode    set/getNonWalkableMode 唯一读写点
+//   +0x30 mSlopeLimit         setSlopeLimit(+0x30, float 比较 >0) / getSlopeLimit
+//   +0x34 mContactOffset      setContactOffset(+0x34, >0) / getContactOffset
+//   +0x38 mStepOffset         setStepOffset(+0x38, >=0) / getStepOffset
+//   +0x58 mUserData           指针槽; set/getUserData
+//   +0x60 mSweepTest          Cct::SweepTest 起点 (invalidateCache 用 this+0x60), 本批不展开
+//   +0x1b0 mBoundActor        指针槽; getActor: ldr [this+0x1b0]
+//   +0x1b4 mUnk01b4           无访问点
+//   +0x1b8 mPosition          PxExtendedVec3 (3 个 double = 24 字节); getPosition 返回本地址
+//   +0x1e8 mScene             指针槽; getScene: ldr [this+0x1e8]
+//   +0x20c mMutex             指针槽; invalidateCache 的 lock 实参
+//   +0x210 mSceneHandle       指针槽; invalidateCache 读 [该指针+0x8c] 的字节
+//   +0x214 mHalfHeight        getHalfHeight/getHalfHeightInternal: ldr [this+0x214]
+//   +0x218 mHalfSideExtent    getHalfSideExtent
+//   +0x21c mHalfForwardExtent getHalfForwardExtent
+// 64 位 ABI 下隐式 vptr 占 8 字节, 因此全部字段的物理偏移 = 逻辑偏移 + 4 (逐条 static_assert).
+//
+// 指针字段统一按 physx_ptr_slot.h 的 4 字节槽口径 (原库 32 位), 两个 ABI 下类布局逐字节相同.
 #ifndef CODEGEN_PHYSX_CCT_BOXCONTROLLER_H
 #define CODEGEN_PHYSX_CCT_BOXCONTROLLER_H
 #include "gen/prelude.h"
 #include "gen/types.h"
 
 namespace physx {
+
+#ifndef CODEGEN_PHYSX_PXEXTENDEDVEC3_DEFINED
+#define CODEGEN_PHYSX_PXEXTENDEDVEC3_DEFINED
+// PxExtendedVec3 在 types.h 里只有前置声明; 原库是 3 个 double (getPosition 返回 +0x1b8,
+// 后续 +0x1d0 处是下一个字段). 按 4 字节对齐打包, 保证作为成员时物理偏移 = 逻辑 + 4.
+#pragma pack(push, 4)
+class PxExtendedVec3
+{
+public:
+  double x;
+  double y;
+  double z;
+};
+#pragma pack(pop)
+#endif
+
 namespace Cct {
 
 class BoxController
@@ -16,41 +59,41 @@ public:
   BoxController();
   BoxController(physx::PxControllerDesc const&, physx::PxPhysics&, physx::PxScene*);
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getType();  // vt[0]
+  virtual int getType();  // vt[0]
   virtual void release();  // vt[1]
   virtual void move(physx::PxVec3 const&, float, float, physx::PxControllerFilters const&, physx::PxObstacleContext const*);  // vt[2]
   virtual undefined4 setPosition(physx::PxExtendedVec3 const&);  // vt[3]
-  virtual int getPosition();  // vt[4]
+  virtual physx::PxExtendedVec3 const& getPosition();  // vt[4]
   virtual void setFootPosition(physx::PxExtendedVec3 const&);  // vt[5]
   virtual undefined8 * getFootPosition();  // vt[6]
-  virtual undefined4 getActor();  // vt[7]
+  virtual physx::PxRigidDynamic* getActor();  // vt[7]
   virtual void setStepOffset(float);  // vt[8]
-  virtual undefined4 getStepOffset();  // vt[9]
+  virtual float getStepOffset();  // vt[9]
   virtual void setNonWalkableMode(physx::PxControllerNonWalkableMode::Enum);  // vt[10]
-  virtual undefined4 getNonWalkableMode();  // vt[11]
-  virtual undefined4 getContactOffset();  // vt[12]
+  virtual physx::PxControllerNonWalkableMode::Enum getNonWalkableMode();  // vt[11]
+  virtual float getContactOffset();  // vt[12]
   virtual void setContactOffset(float);  // vt[13]
   virtual void getUpDirection();  // vt[14]
   virtual void setUpDirection(physx::PxVec3 const&);  // vt[15]
-  virtual undefined4 getSlopeLimit();  // vt[16]
+  virtual float getSlopeLimit();  // vt[16]
   virtual void setSlopeLimit(float);  // vt[17]
   virtual void invalidateCache();  // vt[18]
-  virtual undefined4 getScene();  // vt[19]
-  virtual undefined4 getUserData();  // vt[20]
+  virtual physx::PxScene* getScene();  // vt[19]
+  virtual void* getUserData();  // vt[20]
   virtual void setUserData(void*);  // vt[21]
   virtual void getState(physx::PxControllerState&);  // vt[22]
   virtual void getStats(physx::PxControllerStats&);  // vt[23]
   virtual void resize(float);  // vt[24]
   virtual ~BoxController();  // vt[25..26]
-  virtual undefined4 getHalfHeight();  // vt[27]
-  virtual undefined4 getHalfSideExtent();  // vt[28]
-  virtual undefined4 getHalfForwardExtent();  // vt[29]
+  virtual float getHalfHeight();  // vt[27]
+  virtual float getHalfSideExtent();  // vt[28]
+  virtual float getHalfForwardExtent();  // vt[29]
   virtual undefined4 setHalfHeight(float);  // vt[30]
   virtual undefined4 setHalfSideExtent(float);  // vt[31]
   virtual undefined4 setHalfForwardExtent(float);  // vt[32]
-  virtual undefined4 getHalfHeightInternal();  // vt[33]
+  virtual float getHalfHeightInternal();  // vt[33]
   virtual void getWorldBox(physx::PxExtendedBounds3&);  // vt[34]
-  virtual void getPxController();  // vt[35]
+  virtual physx::PxController* getPxController();  // vt[35]
   virtual void _vt36();  // vt[36] unresolved
   virtual void _vt37();  // vt[37] unresolved
   virtual void _vt38();  // vt[38] unresolved own=non-virtual thunk to physx::Cct::BoxController::~BoxController()
@@ -61,8 +104,32 @@ public:
   // ---- non-virtual member functions ----
   void getOBB(physx::PxExtendedBox&);  // 0x01400fd4
   undefined4 updateKinematicProxy();  // 0x01400cd4
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x230];
+
+  // ---- 字段 (原库 32 位逻辑偏移; 64 位下物理偏移 = 逻辑 + 4) ----
+  unsigned int mUnk0004;                    // +0x04
+  unsigned int mPxControllerVtbl;           // +0x08 第二个子对象 (PxController) 的 vptr 槽
+  int mType;                                // +0x0c
+  physx::PxControllerNonWalkableMode::Enum mNonWalkableMode;  // +0x10
+  unsigned int mUnk0014[7];                 // +0x14..+0x2f
+  float mSlopeLimit;                        // +0x30
+  float mContactOffset;                     // +0x34
+  float mStepOffset;                        // +0x38
+  unsigned int mUnk003c[7];                 // +0x3c..+0x57
+  unsigned int mUserData;                   // +0x58 指针槽
+  unsigned int mUnk005c;                    // +0x5c
+  unsigned int mSweepTest[0x54];            // +0x60..+0x1af Cct::SweepTest (0x150 字节)
+  unsigned int mBoundActor;                 // +0x1b0 指针槽
+  unsigned int mUnk01b4;                    // +0x1b4
+  physx::PxExtendedVec3 mPosition;          // +0x1b8
+  unsigned int mUnk01d0[6];                 // +0x1d0..+0x1e7
+  unsigned int mScene;                      // +0x1e8 指针槽
+  unsigned int mUnk01ec[8];                 // +0x1ec..+0x20b
+  unsigned int mMutex;                      // +0x20c 指针槽
+  unsigned int mSceneHandle;                // +0x210 指针槽
+  float mHalfHeight;                        // +0x214
+  float mHalfSideExtent;                    // +0x218
+  float mHalfForwardExtent;                 // +0x21c
+  unsigned int mUnk0220[4];                 // +0x220..+0x22f
 };
 }
 

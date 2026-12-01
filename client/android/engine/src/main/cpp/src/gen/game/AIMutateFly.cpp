@@ -33,6 +33,11 @@ void AIMutateFly::reset()
 
 void AIMutateFly::update()
 {
+  if ((((int32_t)f0028_ptr) != 0))
+  {
+    (*(uint8_t *)((char *)(uintptr_t)f0028_ptr + 0xa8)) = 0;
+  }
+  return;
 }
 
 static_assert(sizeof(AIMutateFly_layout32) == 48, "sizeof mismatch for AIMutateFly");

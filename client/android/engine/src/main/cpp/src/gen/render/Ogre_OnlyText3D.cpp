@@ -4,18 +4,22 @@
 #include "gen/render/Ogre_RuntimeClass.h"
 
 Ogre::OnlyText3D::OnlyText3D()
+
 {
 }
 
 Ogre::OnlyText3D::OnlyText3D(char const*, int, Ogre::ColorQuad const&)
+
 {
 }
 
 Ogre::OnlyText3D::~OnlyText3D()
+
 {
 }
 
 Ogre::RuntimeClass const* Ogre::OnlyText3D::getRTTI() const
+
 {
   return &Ogre::OnlyText3D::m_RTTI;
 }
@@ -28,8 +32,11 @@ Ogre::RuntimeClass const* Ogre::OnlyText3D::getRTTI() const
 
 
 
-void Ogre::OnlyText3D::update(unsigned int)
+// ---- update @ 00ee8578
+void Ogre::OnlyText3D::update(unsigned int timeSinceLastFrame)
+
 {
+  Ogre::MovableObject::update(timeSinceLastFrame);
 }
 
 
@@ -40,6 +47,7 @@ void Ogre::OnlyText3D::update(unsigned int)
 
 
 void Ogre::OnlyText3D::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
+
 {
 }
 
@@ -54,24 +62,40 @@ void Ogre::OnlyText3D::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 
 // ---- newObject @ 00eedac0
 Ogre::BaseObject* Ogre::OnlyText3D::newObject()
+
 {
   return new Ogre::OnlyText3D();
 }
 
-void Ogre::OnlyText3D::setColor(int, int, int, int)
+// ---- setColor @ 00eedba0
+void Ogre::OnlyText3D::setColor(int r, int g, int b, int a)
+
 {
+  // 原库颜色按 BGRA 落盘在 +0x11c..+0x11f.
+  unsigned char* p = reinterpret_cast<unsigned char*>(&f011c_u32);
+  p[0] = static_cast<unsigned char>(b);
+  p[1] = static_cast<unsigned char>(g);
+  p[2] = static_cast<unsigned char>(r);
+  p[3] = static_cast<unsigned char>(a);
 }
 
-void Ogre::OnlyText3D::setFontSize(int)
+// ---- setFontSize @ 00eedbc0
+void Ogre::OnlyText3D::setFontSize(int size)
+
 {
+  f0114_u32 = static_cast<unsigned int>(size);
 }
 
 void Ogre::OnlyText3D::setString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+
 {
 }
 
-void Ogre::OnlyText3D::setVisible(bool)
+// ---- setVisible @ 00eedbd4
+void Ogre::OnlyText3D::setVisible(bool visible)
+
 {
+  f0120_u8 = visible ? 1 : 0;
 }
 
 Ogre::RuntimeClass Ogre::OnlyText3D::m_RTTI("OnlyText3D", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::OnlyText3D::newObject);

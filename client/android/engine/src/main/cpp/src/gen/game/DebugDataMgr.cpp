@@ -77,6 +77,8 @@ void DebugDataMgr::renderInfoSwitchFPS()
 
 void DebugDataMgr::renderInfoSwitchPhysx()
 {
+  f001a_u8 = (f001a_u8 ^ 1);
+  return;
 }
 
 void DebugDataMgr::renderTerrBisect()
@@ -91,24 +93,32 @@ void DebugDataMgr::screenshot(int)
 {
 }
 
-void DebugDataMgr::setDebugRenderer(Ogre::DebugRenderer*)
+void DebugDataMgr::setDebugRenderer(Ogre::DebugRenderer* arg1)
 {
+  f0010_u32 = (uint32_t)(uintptr_t)arg1;
+  return;
 }
 
 void DebugDataMgr::setEnablePHY(bool)
 {
 }
 
-void DebugDataMgr::setRenderInfoFPS(bool)
+void DebugDataMgr::setRenderInfoFPS(bool arg1)
 {
+  f0019_u8 = arg1;
+  return;
 }
 
-void DebugDataMgr::setRenderInfoPhysx(bool)
+void DebugDataMgr::setRenderInfoPhysx(bool arg1)
 {
+  f001a_u8 = arg1;
+  return;
 }
 
-void DebugDataMgr::showTerrBisect(bool)
+void DebugDataMgr::showTerrBisect(bool arg1)
 {
+  f0004_u8 = arg1;
+  return;
 }
 
 void DebugDataMgr::speedDown()

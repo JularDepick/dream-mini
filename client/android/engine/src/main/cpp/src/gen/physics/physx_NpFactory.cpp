@@ -747,7 +747,7 @@ physx::NpShape* physx::NpFactory::createShape(
     for (unsigned int i = 0; i < count; ++i)
     {
       physx::NpMaterial* material = reinterpret_cast<physx::NpMaterial*>(const_cast<physx::PxMaterial*>(materials[i]));
-      physx::shdfnd::atomicIncrement(reinterpret_cast<int volatile*>(&material->f0010_u32));
+      physx::shdfnd::atomicIncrement(reinterpret_cast<int volatile*>(&material->mRefCount));
     }
   }
 

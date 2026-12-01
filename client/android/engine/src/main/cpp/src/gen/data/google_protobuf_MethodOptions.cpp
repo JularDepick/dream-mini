@@ -10,8 +10,10 @@ google::protobuf::MethodOptions::MethodOptions(google::protobuf::MethodOptions c
 {
 }
 
+// ---- ~MethodOptions @ 0x0165516c
 google::protobuf::MethodOptions::~MethodOptions()
 {
+  SharedDtor();
 }
 
 
@@ -51,9 +53,10 @@ int google::protobuf::MethodOptions::SerializeWithCachedSizesToArray(unsigned ch
   return (int)0;
 }
 
+// ---- GetCachedSize @ 0x0164bbd8
 undefined4 google::protobuf::MethodOptions::GetCachedSize() const
 {
-  return (undefined4)0;
+  return (undefined4)cached_size_;
 }
 
 void google::protobuf::MethodOptions::CopyFrom(google::protobuf::Message const&)
@@ -66,8 +69,10 @@ void google::protobuf::MethodOptions::MergeFrom(google::protobuf::Message const&
 
 
 
-void google::protobuf::MethodOptions::SetCachedSize(int) const
+// ---- SetCachedSize @ 0x0164c148
+void google::protobuf::MethodOptions::SetCachedSize(int size) const
 {
+  cached_size_ = size;
 }
 
 
@@ -80,20 +85,28 @@ void google::protobuf::MethodOptions::CopyFrom(google::protobuf::MethodOptions c
 {
 }
 
+// ---- InitAsDefaultInstance @ 0x0164f154
 void google::protobuf::MethodOptions::InitAsDefaultInstance()
 {
+
 }
 
 void google::protobuf::MethodOptions::MergeFrom(google::protobuf::MethodOptions const&)
 {
 }
 
+// ---- SharedCtor @ 0x0164f156
 void google::protobuf::MethodOptions::SharedCtor()
 {
+  cached_size_ = 0;
+  deprecated_ = 0;
+  has_bits_ = 0;
 }
 
+// ---- SharedDtor @ 0x0164f1d6
 void google::protobuf::MethodOptions::SharedDtor()
 {
+
 }
 
 void google::protobuf::MethodOptions::Swap(google::protobuf::MethodOptions*)
@@ -124,3 +137,8 @@ static_assert(offsetof(google::protobuf::google_protobuf_MethodOptions_layout32,
 static_assert(offsetof(google::protobuf::google_protobuf_MethodOptions_layout32, f0030_u32) == 48, "offset mismatch");
 static_assert(offsetof(google::protobuf::google_protobuf_MethodOptions_layout32, f0034_u32) == 52, "offset mismatch");
 static_assert(offsetof(google::protobuf::google_protobuf_MethodOptions_layout32, f0038_u8) == 56, "offset mismatch");
+
+// [32 位布局自证] (原库 sizeof = 0x3c), 64 位下指针 8 字节, 布局自然不同, 故只在 32 位档断言 ----
+#if defined(__SIZEOF_POINTER__) && __SIZEOF_POINTER__ == 4
+static_assert(sizeof(google::protobuf::MethodOptions) == 60, "SIZE32_METHODOPTIONS: 32 位 sizeof 应为 60");
+#endif

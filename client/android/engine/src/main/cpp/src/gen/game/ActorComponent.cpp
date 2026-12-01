@@ -43,8 +43,10 @@ int ActorComponent::getObjType()
   return (undefined4)0;
 }
 
-void ActorComponent::init(int)
+void ActorComponent::init(int arg1)
 {
+  f01bc_u32 = arg1;
+  return;
 }
 
 int * ActorComponent::create(int, World*, int, int, int, float, float)

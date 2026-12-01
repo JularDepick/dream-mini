@@ -30,6 +30,8 @@ void WorldFunnelContainer::onAttachUI()
 
 void WorldFunnelContainer::onDetachUI()
 {
+  f0008_u8 = 0;
+  return;
 }
 
 undefined4 WorldFunnelContainer::onInsertItem(BackPackGrid const&, int, int)

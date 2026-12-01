@@ -5,14 +5,17 @@
 #include "gen/render/Ogre_WorldPos.h"
 
 Ogre::SimpleGameScene::SimpleGameScene()
+
 {
 }
 
 Ogre::SimpleGameScene::~SimpleGameScene()
+
 {
 }
 
 Ogre::RuntimeClass const* Ogre::SimpleGameScene::getRTTI() const
+
 {
   return &Ogre::SimpleGameScene::m_RTTI;
 }
@@ -22,66 +25,91 @@ Ogre::RuntimeClass const* Ogre::SimpleGameScene::getRTTI() const
 
 
 
+// ---- update @ 00ecda58
 void Ogre::SimpleGameScene::update(unsigned int)
+
 {
+  // 原库空实现.
 }
 
 void Ogre::SimpleGameScene::onAttachObject(Ogre::MovableObject*)
+
 {
 }
 
 void Ogre::SimpleGameScene::onDetachObject(Ogre::MovableObject*)
+
 {
 }
 
+// ---- onObjectPosChange @ 00ecda5c
 void Ogre::SimpleGameScene::onObjectPosChange(Ogre::MovableObject*)
+
 {
+  // 原库空实现.
 }
 
+// ---- onRender @ 00ecda60
 void Ogre::SimpleGameScene::onRender(Ogre::SceneRenderer*)
+
 {
+  // 原库空实现.
 }
 
 
+// ---- getTerrainTile @ 00ecda54
 undefined4 Ogre::SimpleGameScene::getTerrainTile()
+
 {
-  return (undefined4)0;
+  return 0;
 }
 
 
+// ---- getRenderObjCount @ 00ecda6c
 int Ogre::SimpleGameScene::getRenderObjCount()
+
 {
-  return (int)0;
+  return (static_cast<int>(f0040_ptr) - static_cast<int>(f003c_ptr)) >> 2;
 }
 
 void Ogre::SimpleGameScene::onCull(Ogre::Camera*, Ogre::RenderUsage)
+
 {
 }
 
 
 undefined4 Ogre::SimpleGameScene::pickObject(Ogre::IntersectType, Ogre::WorldRay const&, float*, unsigned int)
+
 {
   return (undefined4)0;
 }
 
+// ---- pickGround#0 @ 00ecda64
 undefined4 Ogre::SimpleGameScene::pickGround(Ogre::WorldRay const&, float*)
+
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- pickGround#1 @ 00ecda68
 undefined4 Ogre::SimpleGameScene::pickGround(int, int, int*, Ogre::Vector3*, float*)
+
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- updateFocusArea @ 00ecda4c
 void Ogre::SimpleGameScene::updateFocusArea(Ogre::WorldPos, float)
+
 {
+  // 原库空实现.
 }
 
 
 
 // ---- newObject @ 00ecf820
 Ogre::BaseObject* Ogre::SimpleGameScene::newObject()
+
 {
   return new Ogre::SimpleGameScene();
 }

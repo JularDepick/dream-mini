@@ -177,8 +177,11 @@ undefined1 CustomModelMgr::getCurEditActorSkinDisplay()
   return (undefined1)0;
 }
 
-void CustomModelMgr::getCurEditActorTemplateInfo(bool&, int&)
+void CustomModelMgr::getCurEditActorTemplateInfo(bool& arg1, int& arg2)
 {
+  (*(bool *)(char *)&arg1) = (((int32_t)f01b0_u32) == 0);
+  (((uint32_t *)&arg2)[0]) = f01b8_u32;
+  return;
 }
 
 int CustomModelMgr::getCustomActorModelData(int, int)

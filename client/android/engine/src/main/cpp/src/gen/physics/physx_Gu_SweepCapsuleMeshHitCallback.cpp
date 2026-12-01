@@ -10,6 +10,7 @@ physx::Gu::SweepCapsuleMeshHitCallback::SweepCapsuleMeshHitCallback(physx::PxSwe
 {
 }
 
+// ---- ~SweepCapsuleMeshHitCallback @ 0x01560a04 ----
 physx::Gu::SweepCapsuleMeshHitCallback::~SweepCapsuleMeshHitCallback()
 {
 }

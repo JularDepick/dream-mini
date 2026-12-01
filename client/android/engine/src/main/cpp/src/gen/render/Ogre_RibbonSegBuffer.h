@@ -18,24 +18,22 @@ public:
   void BeginIterate();  // 0x010382dc
   void Create(int);  // 0x010381bc
   undefined4 GetCount();  // 0x010382d8
-  int GetCurrent();  // 0x010382e4
-  int GetHead();  // 0x01038268
-  int GetPrevRealSeg(int);  // 0x0103833c
-  int GetPrevSeg(int);  // 0x01038390
-  int GetTail();  // 0x0103824c
+  unsigned char* GetCurrent();  // 0x010382e4
+  unsigned char* GetHead();  // 0x01038268
+  unsigned char* GetPrevRealSeg(int);  // 0x0103833c
+  unsigned char* GetPrevSeg(int);  // 0x01038390
+  unsigned char* GetTail();  // 0x0103824c
   bool IsEndOfQueue();  // 0x01038328
   bool Next();  // 0x01038310
   void PopTail();  // 0x01038210
-  int PushHead(Ogre::RIB_SEG_TYPE);  // 0x01038294
+  unsigned char* PushHead(Ogre::RIB_SEG_TYPE);  // 0x01038294
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[1];
-  // f0001_unknown: width unknown (guess)
-  unsigned char _pad_0001[3];
-  unsigned int f0004_u32;  // certain
-  unsigned int f0008_u32;  // certain
-  unsigned int f000c_u32;  // certain
-  unsigned int f0010_u32;  // certain
-  unsigned int f0014_u32;  // certain
+  unsigned int f0000_u32;  // 原库 +0x00 写入下标, PushHead 自增取模
+  unsigned int f0004_u32;  // 原库 +0x04 读取下标, PopTail/GetTail 使用
+  unsigned int f0008_u32;  // 原库 +0x08 容量
+  unsigned int f000c_ptr;  // 原库 +0x0c 段缓冲基址 (32 位槽, 使用处显式拓宽), 每段 0x21c 字节
+  unsigned int f0010_u32;  // 原库 +0x10 迭代游标
+  unsigned int f0014_u32;  // 原库 +0x14 元素数
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

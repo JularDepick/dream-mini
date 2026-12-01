@@ -102,6 +102,7 @@ void physx::Gu::BV4TriangleMesh::onRefCountZero()
 {
 }
 
+// ---- getMidphaseID @ 0x015672c8 ----
 undefined4 physx::Gu::BV4TriangleMesh::getMidphaseID()
 {
   return (undefined4)0;

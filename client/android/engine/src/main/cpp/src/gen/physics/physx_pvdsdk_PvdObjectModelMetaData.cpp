@@ -20,6 +20,7 @@ int * physx::pvdsdk::PvdObjectModelMetaData::create(physx::pvdsdk::PvdInputStrea
   return 0;
 }
 
+// ---- getCurrentPvdObjectModelVersion @ 0x016189b8 ----
 undefined4 physx::pvdsdk::PvdObjectModelMetaData::getCurrentPvdObjectModelVersion()
 {
   return (undefined4)0;

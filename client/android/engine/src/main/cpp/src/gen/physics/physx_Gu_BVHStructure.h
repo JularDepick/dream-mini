@@ -25,8 +25,8 @@ public:
   virtual void raycast(physx::PxVec3 const&, physx::PxVec3 const&, float, unsigned int, unsigned int*);  // vt[6]
   virtual void sweep(physx::PxBounds3 const&, physx::PxVec3 const&, float, unsigned int, unsigned int*);  // vt[7]
   virtual void overlap(physx::PxBounds3 const&, unsigned int, unsigned int*);  // vt[8]
-  virtual undefined4 getBounds();  // vt[9]
-  virtual undefined4 getNbBounds();  // vt[10]
+  virtual undefined4 getBounds() const;  // vt[9]
+  virtual undefined4 getNbBounds() const;  // vt[10]
   virtual void onRefCountZero();  // vt[11]
   virtual void _vt12();  // vt[12] unresolved
   virtual void _vt13();  // vt[13] unresolved
@@ -36,8 +36,13 @@ public:
   // ---- non-virtual member functions ----
   void createVolumes();  // 0x01489e9c
   int load(physx::PxInputStream&);  // 0x01489cb4
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x30];
+  // ---- 字段 (原库 32 位逻辑偏移; 64 位下物理偏移 = 逻辑 + 4) ----
+  unsigned int mUnk0004;      // +0x04
+  unsigned int mUnk0008[3];   // +0x08..+0x13
+  unsigned int mNbBounds;     // +0x14
+  unsigned int mUnk0018;      // +0x18
+  unsigned int mBounds;       // +0x1c 指针槽
+  unsigned int mUnk0020[4];   // +0x20..+0x2f
 };
 }
 

@@ -6,6 +6,7 @@ physx::NpContactCallbackTask::NpContactCallbackTask()
 {
 }
 
+// ---- ~NpContactCallbackTask @ 0x011c60d4 ----
 physx::NpContactCallbackTask::~NpContactCallbackTask()
 {
 }

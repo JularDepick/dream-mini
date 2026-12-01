@@ -50,6 +50,10 @@ undefined4 PlayerLocoMotion::findBottomBlock(int, WCoord&, long long&)
 
 void PlayerLocoMotion::backToLastStep()
 {
+  f003c_u32 = f0048_u32;
+  f0040_u32 = f004c_u32;
+  f0044_u32 = f0050_u32;
+  return;
 }
 
 void PlayerLocoMotion::doJump()
@@ -78,8 +82,12 @@ void PlayerLocoMotion::getAddMotion()
 {
 }
 
-void PlayerLocoMotion::setAddMotion(WCoord&)
+void PlayerLocoMotion::setAddMotion(WCoord& arg1)
 {
+  f0120_u32 = (*(uint32_t *)&arg1);
+  f0124_u32 = (((uint32_t *)&arg1)[1]);
+  f0128_u32 = (((uint32_t *)&arg1)[2]);
+  return;
 }
 
 void PlayerLocoMotion::attachPhysActor()

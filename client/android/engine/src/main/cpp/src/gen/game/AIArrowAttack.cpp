@@ -25,10 +25,18 @@ void AIArrowAttack::continueRun()
 
 void AIArrowAttack::start()
 {
+  f0018_u32 = 0;
+  return;
 }
 
 void AIArrowAttack::reset()
 {
+  f0010_u32 = 0;
+  f0014_u32 = 0;
+  f0028_u32 = 0;
+  f001c_u32 = 0xffffffffU;
+  f0038_u32 = 0;
+  return;
 }
 
 void AIArrowAttack::update()

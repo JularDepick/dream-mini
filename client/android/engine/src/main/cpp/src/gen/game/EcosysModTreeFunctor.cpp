@@ -14,8 +14,13 @@ EcosysModTreeFunctor::~EcosysModTreeFunctor()
 {
 }
 
-void EcosysModTreeFunctor::doModTreeFunction(WorldProxy*, ChunkRandGen*, int, int)
+void EcosysModTreeFunctor::doModTreeFunction(WorldProxy* arg1, ChunkRandGen* arg2, int arg3, int arg4)
 {
+  f000c_u32 = arg3;
+  f0004_ptr = (uint32_t)(uintptr_t)arg1;
+  f0008_u32 = (uint32_t)(uintptr_t)arg2;
+  f0010_u32 = arg4;
+  return;
 }
 
 int EcosysModTreeFunctor::genModTree(int, EcosysUnit*)

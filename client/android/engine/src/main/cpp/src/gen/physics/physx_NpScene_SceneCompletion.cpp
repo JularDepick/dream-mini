@@ -6,6 +6,7 @@ physx::NpScene::SceneCompletion::SceneCompletion()
 {
 }
 
+// ---- ~SceneCompletion @ 0x011c60d0 ----
 physx::NpScene::SceneCompletion::~SceneCompletion()
 {
 }
@@ -36,6 +37,7 @@ void physx::NpScene::SceneCompletion::release()
 {
 }
 
+// ---- runInternal @ 0x011c5c0c ----
 void physx::NpScene::SceneCompletion::runInternal()
 {
 }

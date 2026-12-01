@@ -16,8 +16,10 @@ public:
   AddressOrGUID(RakNet::Packet*);
   // ---- non-virtual member functions ----
   void ToInteger(RakNet::AddressOrGUID const&);  // 0x01016b88
-  void ToString(bool);  // 0x01016b34
-  void ToString(bool, char*);  // 0x01016ad4
+  // 符号表口径 (_ZNK6RakNet13AddressOrGUID8ToStringEb / EbPc): 两个重载都是 const,
+  // 且 0x01016b34 单实参版本按 char* 返回 (尾部直接返回调用者给的静态缓冲).
+  char *ToString(bool) const;  // 0x01016b34
+  void ToString(bool, char*) const;  // 0x01016ad4
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[2];
   unsigned short f0002_u16;  // certain

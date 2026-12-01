@@ -3,36 +3,49 @@
 #include "gen/render/Ogre_OSThread.h"
 
 Ogre::OSThread::OSThread()
+
 {
 }
 
 Ogre::OSThread::~OSThread()
+
 {
 }
 
+// ---- getDefaultWaitTime @ 0084a4a8
 undefined4 Ogre::OSThread::getDefaultWaitTime()
+
 {
-  return (undefined4)0;
+  return 0xffffffffu;
 }
 
+// ---- _onThreadStart @ 00747230
 void Ogre::OSThread::_onThreadStart()
+
 {
+  // 原库空实现.
 }
 
+// ---- _onThreadEnd @ 00747234
 void Ogre::OSThread::_onThreadEnd()
+
 {
+  // 原库空实现.
 }
 
 int Ogre::OSThread::getClassName()
+
 {
   return (int)0;
 }
 
 void Ogre::OSThread::shutdown()
+
 {
 }
 
 void Ogre::OSThread::start()
+
 {
 }
 

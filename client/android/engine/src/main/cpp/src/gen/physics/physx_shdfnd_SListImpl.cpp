@@ -6,6 +6,7 @@ physx::shdfnd::SListImpl::SListImpl()
 {
 }
 
+// ---- ~SListImpl @ 0x016328cc ----
 physx::shdfnd::SListImpl::~SListImpl()
 {
 }
@@ -15,8 +16,10 @@ undefined4 physx::shdfnd::SListImpl::flush()
   return (undefined4)0;
 }
 
+// ---- getSize @ 0x016329c4 ----
 undefined4 physx::shdfnd::SListImpl::getSize()
 {
+
   return (undefined4)0;
 }
 

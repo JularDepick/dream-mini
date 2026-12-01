@@ -63,12 +63,32 @@ uint PlayerSetter::setBaseModelDataById(_cg_tmpl_std_basic_string_char_std_char_
   return (uint)0;
 }
 
-void PlayerSetter::setCustomFuncState(int, bool)
+void PlayerSetter::setCustomFuncState(int arg1, bool arg2)
 {
+  if ((arg2 == 0))
+  {
+    arg1 = (f0058_u32 & (~(arg1)));
+  }
+  else
+  {
+    arg1 = (arg1 | f0058_u32);
+  }
+  f0058_u32 = arg1;
+  return;
 }
 
-void PlayerSetter::setPermitState(int, bool)
+void PlayerSetter::setPermitState(int arg1, bool arg2)
 {
+  if ((arg2 == 0))
+  {
+    arg1 = (f0054_u32 & (~(arg1)));
+  }
+  else
+  {
+    arg1 = (arg1 | f0054_u32);
+  }
+  f0054_u32 = arg1;
+  return;
 }
 
 static_assert(sizeof(PlayerSetter_layout32) == 92, "sizeof mismatch for PlayerSetter");

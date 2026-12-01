@@ -29,6 +29,14 @@ void AIFishBeg::start()
 
 void AIFishBeg::reset()
 {
+  uint32_t uVar1 = 0;
+  f0034_u8 = 0;
+  uVar1 = (*(uint32_t *)((char *)(uintptr_t)f0010_u32 + 0x158));
+  if (((uVar1 & 0x800) == 0x800))
+  {
+    (*(uint32_t *)((char *)(uintptr_t)f0010_u32 + 0x158)) = (uVar1 ^ 0x800);
+  }
+  return;
 }
 
 void AIFishBeg::update()

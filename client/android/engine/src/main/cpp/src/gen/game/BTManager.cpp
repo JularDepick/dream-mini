@@ -10,8 +10,10 @@ BTManager::~BTManager()
 {
 }
 
-void BTManager::BTreeBindBlackboard(BTreeIns*, BTBlackboard*)
+void BTManager::BTreeBindBlackboard(BTreeIns* arg1, BTBlackboard* arg2)
 {
+  (*(uint32_t *)((char *)arg1 + 0x30)) = (uint32_t)(uintptr_t)arg2;
+  return;
 }
 
 void BTManager::CreateBTree(char const*)

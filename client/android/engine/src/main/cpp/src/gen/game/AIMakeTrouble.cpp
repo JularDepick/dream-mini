@@ -25,6 +25,9 @@ void AIMakeTrouble::continueRun()
 
 void AIMakeTrouble::start()
 {
+  f0030_u32 = 0;
+  f0010_u32 = 200;
+  return;
 }
 
 void AIMakeTrouble::reset()

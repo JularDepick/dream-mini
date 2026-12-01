@@ -38,6 +38,8 @@ void ContainerModelCraft::onAttachUI()
 
 void ContainerModelCraft::onDetachUI()
 {
+  f0008_u8 = 0;
+  return;
 }
 
 void ContainerModelCraft::enterWorld(World*)

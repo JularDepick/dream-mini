@@ -35,16 +35,22 @@ void BlockMesh::checkMaterial()
 {
 }
 
-void BlockMesh::setCenter(Ogre::Vector3 const&)
+void BlockMesh::setCenter(Ogre::Vector3 const& arg1)
 {
+  f0140_u32 = (*(uint32_t *)&arg1);
+  f0144_u32 = (((uint32_t *)&arg1)[1]);
+  f0148_u32 = (((uint32_t *)&arg1)[2]);
+  return;
 }
 
 void BlockMesh::setLightDir(Ogre::Vector3 const&)
 {
 }
 
-void BlockMesh::setReplaceTex(Ogre::Texture*)
+void BlockMesh::setReplaceTex(Ogre::Texture* arg1)
 {
+  f015c_u32 = (uint32_t)(uintptr_t)arg1;
+  return;
 }
 
 void BlockMesh_subvt1::printMemStat(_cg_ph_sFILE*)

@@ -82,8 +82,10 @@ void AchievementManager::setAchievementState(int, int)
 {
 }
 
-void AchievementManager::setCurTrackID(int)
+void AchievementManager::setCurTrackID(int arg1)
 {
+  f0018_u32 = arg1;
+  return;
 }
 
 void AchievementManager::setTotalGameStatistics(int, int, int)

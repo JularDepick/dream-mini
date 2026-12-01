@@ -72,8 +72,16 @@ void VehicleAssembleLocoMotion::calculateCarPos()
 {
 }
 
-void VehicleAssembleLocoMotion::forceGearChange(unsigned int)
+void VehicleAssembleLocoMotion::forceGearChange(unsigned int arg1)
 {
+  int32_t iVar1 = 0;
+  iVar1 = ((int32_t)f01a4_u32);
+  if ((iVar1 != 0))
+  {
+    (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0xe8)) = arg1;
+    (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0xe4)) = arg1;
+  }
+  return;
 }
 
 void VehicleAssembleLocoMotion::getAccelAnalog()

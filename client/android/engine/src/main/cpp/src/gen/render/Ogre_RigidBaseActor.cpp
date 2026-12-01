@@ -3,144 +3,188 @@
 #include "gen/render/Ogre_RigidBaseActor.h"
 
 Ogre::RigidBaseActor::RigidBaseActor()
+
 {
 }
 
 Ogre::RigidBaseActor::RigidBaseActor(physx::PxRigidActor*, physx::PxMaterial*)
+
 {
 }
 
 Ogre::RigidBaseActor::~RigidBaseActor()
+
 {
 }
 
+// ---- SetLinearVelocity @ 00b1a108
 void Ogre::RigidBaseActor::SetLinearVelocity(Ogre::Vector3 const&)
+
 {
+  // 原库基类空实现, 派生类覆盖.
 }
 
+// ---- SetAngularVelocity @ 00b1a10c
 void Ogre::RigidBaseActor::SetAngularVelocity(Ogre::Vector3 const&)
+
 {
+  // 原库基类空实现, 派生类覆盖.
 }
 
 void Ogre::RigidBaseActor::GetAngularVelocity()
+
 {
 }
 
+// ---- SetLinearDamping @ 00b1a110
 void Ogre::RigidBaseActor::SetLinearDamping(float)
+
 {
+  // 原库基类空实现, 派生类覆盖.
 }
 
+// ---- SetAngularDamping @ 00b1a114
 void Ogre::RigidBaseActor::SetAngularDamping(float)
+
 {
+  // 原库基类空实现, 派生类覆盖.
 }
 
 void Ogre::RigidBaseActor::GetLinearVelocity()
+
 {
 }
 
+// ---- IsSleeping @ 00b1a130
 undefined4 Ogre::RigidBaseActor::IsSleeping()
+
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- GetMass @ 00b1a134
 undefined4 Ogre::RigidBaseActor::GetMass()
+
 {
-  return (undefined4)0;
+  return 0;
 }
 
 uint Ogre::RigidBaseActor::GetDisableGravity()
+
 {
   return (uint)0;
 }
 
 uint Ogre::RigidBaseActor::GetDisableSimulation()
+
 {
   return (uint)0;
 }
 
 undefined4 Ogre::RigidBaseActor::GetGroup()
+
 {
   return (undefined4)0;
 }
 
 void Ogre::RigidBaseActor::GetMaterial(float&, float&, float&)
+
 {
 }
 
 void Ogre::RigidBaseActor::GetPos(Ogre::Vector3&, Ogre::Quaternion&)
+
 {
 }
 
+// ---- GetPxRigidActor @ 00b1adc0
 undefined4 Ogre::RigidBaseActor::GetPxRigidActor()
+
 {
-  return (undefined4)0;
+  return f0004_ptr;
 }
 
 uint Ogre::RigidBaseActor::GetSceneQueryState()
+
 {
   return (uint)0;
 }
 
 uint Ogre::RigidBaseActor::GetTriggerState()
+
 {
   return (uint)0;
 }
 
 undefined4 Ogre::RigidBaseActor::GetType()
+
 {
   return (undefined4)0;
 }
 
 undefined4 Ogre::RigidBaseActor::GetUserData()
+
 {
   return (undefined4)0;
 }
 
 void Ogre::RigidBaseActor::SetDisableGravity(bool)
+
 {
 }
 
 void Ogre::RigidBaseActor::SetDisableSimulation(bool)
+
 {
 }
 
 void Ogre::RigidBaseActor::SetGroup(unsigned int)
+
 {
 }
 
 void Ogre::RigidBaseActor::SetMaterial(float, float, float)
+
 {
 }
 
 void Ogre::RigidBaseActor::SetPos(Ogre::Vector3 const&, Ogre::Quaternion const&)
+
 {
 }
 
 void Ogre::RigidBaseActor::SetSceneQueryState(bool)
+
 {
 }
 
 void Ogre::RigidBaseActor::SetTriggerState(bool)
+
 {
 }
 
 void Ogre::RigidBaseActor::SetUserData(void*)
+
 {
 }
 
 void Ogre::RigidBaseActor::computeForwardSpeed()
+
 {
 }
 
 void Ogre::RigidBaseActor::computeMagnitudeSpeed()
+
 {
 }
 
 void Ogre::RigidBaseActor::computeSidewaysSpeed()
+
 {
 }
 
 void Ogre::RigidBaseActor::computeVerticalSpeed()
+
 {
 }
 

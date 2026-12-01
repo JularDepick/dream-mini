@@ -2,6 +2,23 @@
 // class: physx::NpArticulationJointReducedCoordinate
 #include "gen/physics/physx_NpArticulationJointReducedCoordinate.h"
 
+#include "gen/physics/physx_ptr_slot.h"
+
+#include <stddef.h>
+
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+
+#define PHYSX_CLASS_SIZE(l) (((l) - 4 + sizeof(void*) + sizeof(void*) - 1) & ~(sizeof(void*) - 1))
+
+static_assert(sizeof(physx::NpArticulationJointReducedCoordinate) == PHYSX_CLASS_SIZE(0x1a0), "NpArticulationJointReducedCoordinate size");
+static_assert(offsetof(physx::NpArticulationJointReducedCoordinate, mFlags) == 0x0c - 4 + sizeof(void*), "mFlags");
+static_assert(offsetof(physx::NpArticulationJointReducedCoordinate, mCore) == 0x10 - 4 + sizeof(void*), "mCore");
+static_assert(offsetof(physx::NpArticulationJointReducedCoordinate, mLimitData) == 0x50 - 4 + sizeof(void*), "mLimitData");
+static_assert(offsetof(physx::NpArticulationJointReducedCoordinate, mDriveTargetData) == 0xe0 - 4 + sizeof(void*), "mDriveTargetData");
+static_assert(offsetof(physx::NpArticulationJointReducedCoordinate, mDriveVelocityData) == 0xf8 - 4 + sizeof(void*), "mDriveVelocityData");
+static_assert(offsetof(physx::NpArticulationJointReducedCoordinate, mMotion) == 0x11a - 4 + sizeof(void*), "mMotion");
+static_assert(offsetof(physx::NpArticulationJointReducedCoordinate, mJointType) == 0x126 - 4 + sizeof(void*), "mJointType");
+
 physx::NpArticulationJointReducedCoordinate::NpArticulationJointReducedCoordinate()
 {
 }
@@ -71,26 +88,44 @@ void physx::NpArticulationJointReducedCoordinate::setJointType(physx::PxArticula
 {
 }
 
-uint physx::NpArticulationJointReducedCoordinate::getJointType()
+uint physx::NpArticulationJointReducedCoordinate::getJointType() const
 {
-  return (uint)0;
+  if ((mFlags & 0x80000u) == 0)
+  {
+    return mJointType;
+  }
+  return *reinterpret_cast<const unsigned int*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + 0x88);
 }
 
 void physx::NpArticulationJointReducedCoordinate::setMotion(physx::PxArticulationAxis::Enum, physx::PxArticulationMotion::Enum)
 {
 }
 
-uint physx::NpArticulationJointReducedCoordinate::getMotion(physx::PxArticulationAxis::Enum)
+uint physx::NpArticulationJointReducedCoordinate::getMotion(physx::PxArticulationAxis::Enum axis) const
 {
-  return (uint)0;
+  if ((mFlags & 0x800000u) == 0)
+  {
+    return mMotion[axis];
+  }
+  return *reinterpret_cast<const unsigned int*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + (unsigned int)axis * 4u + 0x15cu);
 }
 
 void physx::NpArticulationJointReducedCoordinate::setLimit(physx::PxArticulationAxis::Enum, float, float)
 {
 }
 
-void physx::NpArticulationJointReducedCoordinate::getLimit(physx::PxArticulationAxis::Enum, float&, float&)
+void physx::NpArticulationJointReducedCoordinate::getLimit(physx::PxArticulationAxis::Enum axis, float& low, float& high) const
 {
+  if ((mFlags & 0x100000u) == 0)
+  {
+    const float* pair = reinterpret_cast<const float*>(mLimitData + (unsigned int)axis * 8u);
+    low = pair[0];
+    high = pair[1];
+    return;
+  }
+  const unsigned char* core = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + (unsigned int)axis * 8u;
+  low = *reinterpret_cast<const float*>(core + 0x9c);
+  high = *reinterpret_cast<const float*>(core + 0xa0);
 }
 
 void physx::NpArticulationJointReducedCoordinate::setDrive(physx::PxArticulationAxis::Enum, float, float, float, physx::PxArticulationDriveType::Enum)
@@ -109,23 +144,35 @@ void physx::NpArticulationJointReducedCoordinate::setDriveVelocity(physx::PxArti
 {
 }
 
-undefined4 physx::NpArticulationJointReducedCoordinate::getDriveTarget(physx::PxArticulationAxis::Enum)
+undefined4 physx::NpArticulationJointReducedCoordinate::getDriveTarget(physx::PxArticulationAxis::Enum axis) const
 {
-  return (undefined4)0;
+  if ((mFlags & 0x400000u) == 0)
+  {
+    return *reinterpret_cast<const unsigned int*>(mDriveTargetData + (unsigned int)axis * 4u);
+  }
+  return *reinterpret_cast<const unsigned int*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + (unsigned int)axis * 4u + 0x12cu);
 }
 
-undefined4 physx::NpArticulationJointReducedCoordinate::getDriveVelocity(physx::PxArticulationAxis::Enum)
+undefined4 physx::NpArticulationJointReducedCoordinate::getDriveVelocity(physx::PxArticulationAxis::Enum axis) const
 {
-  return (undefined4)0;
+  if ((mFlags & 0x400000u) == 0)
+  {
+    return *reinterpret_cast<const unsigned int*>(mDriveVelocityData + (unsigned int)axis * 4u);
+  }
+  return *reinterpret_cast<const unsigned int*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + (unsigned int)axis * 4u + 0x144u);
 }
 
 void physx::NpArticulationJointReducedCoordinate::setFrictionCoefficient(float)
 {
 }
 
-undefined4 physx::NpArticulationJointReducedCoordinate::getFrictionCoefficient()
+undefined4 physx::NpArticulationJointReducedCoordinate::getFrictionCoefficient() const
 {
-  return (undefined4)0;
+  if ((mFlags & 0x40u) == 0)
+  {
+    return *reinterpret_cast<const unsigned int*>(&mFrictionCoefficient);
+  }
+  return *reinterpret_cast<const unsigned int*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + 0x5c);
 }
 
 void physx::NpArticulationJointReducedCoordinate::setMaxJointVelocity(float)
@@ -143,11 +190,12 @@ void physx::NpArticulationJointReducedCoordinate::resolveReferences(physx::PxDes
 
 void physx::NpArticulationJointReducedCoordinate::requiresObjects(physx::PxProcessPxBaseCallback&)
 {
+  return;  // 原库体为空
 }
 
-undefined4 physx::NpArticulationJointReducedCoordinate::isSubordinate()
+undefined4 physx::NpArticulationJointReducedCoordinate::isSubordinate() const
 {
-  return (undefined4)0;
+  return 1;
 }
 
 int * physx::NpArticulationJointReducedCoordinate::createObject(unsigned char*&, physx::PxDeserializationContext&)

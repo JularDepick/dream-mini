@@ -17,10 +17,10 @@ public:
   ArticulationJointCore(physx::PxTransform const&, physx::PxTransform const&, bool);
   ~ArticulationJointCore();
   // ---- non-virtual member functions ----
-  undefined4 getFrictionCoefficient();  // 0x01285e98
-  undefined1 getJointType();  // 0x01285e7c
-  undefined4 getMaxJointVelocity();  // 0x01285ea8
-  undefined1 getMotion(physx::PxArticulationAxis::Enum);  // 0x01285e84
+  float getFrictionCoefficient() const;  // 0x01285e98
+  unsigned char getJointType() const;  // 0x01285e7c
+  float getMaxJointVelocity() const;  // 0x01285ea8
+  unsigned char getMotion(physx::PxArticulationAxis::Enum) const;  // 0x01285e84
   int getPxArticulationJointBase();  // 0x012860d8
   void setChildPose(physx::PxTransform const&);  // 0x01286020
   void setDamping(float);  // 0x01285eb8
@@ -48,11 +48,86 @@ public:
   void setTwistLimit(float, float);  // 0x01285f4c
   void setTwistLimitContactDistance(float);  // 0x01285f94
   void setTwistLimitEnabled(bool);  // 0x01285f8c
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x180];
+  // ---- fields (按本类函数体的立即数还原, 32 位镜像偏移) ----
+  unsigned char _unknown_0000[0x3c];   // +0x00..+0x3b 本批无访问点
+  float mTwistLimitLow;                // +0x3c
+  float mTwistLimitHigh;               // +0x40
+  float mSwingLimitY;                  // +0x44
+  unsigned char _unknown_0048[4];      // +0x48
+  float mSwingLimitZ;                  // +0x4c
+  unsigned char _unknown_0050[0xac];   // +0x50..+0xfb
+  float mFrictionCoefficient;          // +0xfc
+  unsigned char _unknown_0100[6];      // +0x100..+0x105
+  unsigned char mDriveMotion[6];       // +0x106 每轴一个字节 (getMotion 的索引基址)
+  float mMaxJointVelocity;             // +0x10c
+  unsigned char _unknown_0110[2];      // +0x110..+0x111
+  unsigned char mJointType;            // +0x112
+  unsigned char _unknown_0113[0x11];   // +0x113..+0x123
+  float mTargetVelocity[3];            // +0x124/+0x128/+0x12c
+  float mStiffness;                    // +0x130
+  float mDamping;                      // +0x134
+  float mInternalCompliance;           // +0x138
+  float mExternalCompliance;           // +0x13c
+  float mSwingLimitContactDistance;    // +0x140
+  float mTangentialStiffness;          // +0x144
+  float mTangentialDamping;            // +0x148
+  unsigned char mSwingLimitEnabled;    // +0x14c
+  unsigned char mTwistLimitEnabled;    // +0x14d
+  unsigned char mDriveType;            // +0x14e
+  unsigned char _unknown_014f[1];      // +0x14f
+  float mTwistLimitContactDistance;    // +0x150
+  float mTanSwingLimitY;               // +0x154 = tanf(mSwingLimitY * 0.25f)
+  float mTanSwingLimitZ;               // +0x158 = tanf(mSwingLimitZ * 0.25f)
+  float mTanSwingLimitContactDistance; // +0x15c = tanf(mSwingLimitContactDistance * 0.25f)
+  float mTanTwistLimitHigh;            // +0x160 = tanf(mTwistLimitHigh * 0.25f)
+  float mTanTwistLimitLow;             // +0x164 = tanf(mTwistLimitLow * 0.25f)
+  float mTanTwistLimitContactDistance; // +0x168 = tanf(mTwistLimitContactDistance * 0.25f)
+  unsigned int mExternalSlot;          // +0x16c 4 字节外部对象槽 (getPxArticulationJointBase 用)
+  unsigned char _unknown_0170[0x10];   // +0x170..+0x17f
 };
-}
 
+// 32 位目标布局: 字段偏移在 .cpp 里断言.
+#pragma pack(push, 1)
+struct physx_Sc_ArticulationJointCore_layout32
+{
+  unsigned char _pad_0000[0x3c];
+  float mTwistLimitLow;
+  float mTwistLimitHigh;
+  float mSwingLimitY;
+  unsigned char _pad_0048[4];
+  float mSwingLimitZ;
+  unsigned char _pad_0050[0xac];
+  float mFrictionCoefficient;
+  unsigned char _pad_0100[6];
+  unsigned char mDriveMotion[6];
+  float mMaxJointVelocity;
+  unsigned char _pad_0110[2];
+  unsigned char mJointType;
+  unsigned char _pad_0113[0x11];
+  float mTargetVelocity[3];
+  float mStiffness;
+  float mDamping;
+  float mInternalCompliance;
+  float mExternalCompliance;
+  float mSwingLimitContactDistance;
+  float mTangentialStiffness;
+  float mTangentialDamping;
+  unsigned char mSwingLimitEnabled;
+  unsigned char mTwistLimitEnabled;
+  unsigned char mDriveType;
+  unsigned char _pad_014f[1];
+  float mTwistLimitContactDistance;
+  float mTanSwingLimitY;
+  float mTanSwingLimitZ;
+  float mTanSwingLimitContactDistance;
+  float mTanTwistLimitHigh;
+  float mTanTwistLimitLow;
+  float mTanTwistLimitContactDistance;
+  unsigned int mExternalSlot;
+  unsigned char _pad_0170[0x10];
+};
+#pragma pack(pop)
+}
 }
 
 #endif

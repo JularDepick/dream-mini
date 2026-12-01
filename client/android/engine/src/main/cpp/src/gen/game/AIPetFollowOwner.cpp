@@ -25,6 +25,10 @@ void AIPetFollowOwner::continueRun()
 
 void AIPetFollowOwner::start()
 {
+  f001c_u32 = 0;
+  f0014_u8 = (*(uint8_t *)((char *)(uintptr_t)f0008_ptr + 0xa1));
+  (*(uint8_t *)((char *)(uintptr_t)f0008_ptr + 0xa1)) = 0;
+  return;
 }
 
 void AIPetFollowOwner::reset()

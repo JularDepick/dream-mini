@@ -15,6 +15,7 @@ undefined4 physx::Sq::IncrementalAABBTree::build(physx::Gu::AABBTreeBuildParams&
   return (undefined4)0;
 }
 
+// ---- checkTreeLeaf @ 0x01378340 ----
 void physx::Sq::IncrementalAABBTree::checkTreeLeaf(physx::Sq::IncrementalAABBTreeNode*, unsigned int)
 {
 }

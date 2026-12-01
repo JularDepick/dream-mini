@@ -29,6 +29,8 @@ void AILayEggs::start()
 
 void AILayEggs::reset()
 {
+  f0018_u32 = 0;
+  return;
 }
 
 void AILayEggs::update()

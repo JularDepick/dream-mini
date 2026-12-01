@@ -1,6 +1,7 @@
 // ArchiveEntity: 逐函数对照 temp/trials/decompile-all/out/ArchiveEntity.c.
 #include "gen/fs/ArchiveEntity.h"
 
+// ---- ArchiveEntity @ ---- (原库无构造符号, 内联)
 ArchiveEntity::ArchiveEntity()
     : mNames(0), mVecA(0), mVecAEnd(0), mVecB(0), mVecBEnd(0), mVecC(0), mVecCEnd(0) {}
 

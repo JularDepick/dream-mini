@@ -23,8 +23,24 @@ void Region::optimizeMemory()
 {
 }
 
-void Region::prepareBIPPruning(MBPOS_TmpBuffers const&)
+void Region::prepareBIPPruning(MBPOS_TmpBuffers const& arg1)
 {
+  uint32_t uVar1 = 0;
+  if (((((int32_t)f0074_u32) == 0) || (((int32_t)f0054_u32) == 0)))
+  {
+    f003c_u8 = 0;
+    return;
+  }
+  uVar1 = (*(uint32_t *)((char *)&arg1 + 0x3210));
+  f0024_u32 = ((int32_t)f0074_u32);
+  f002c_u32 = uVar1;
+  f0028_u32 = ((int32_t)f0054_u32);
+  f0020_u32 = f004c_u32;
+  f0030_u32 = f0060_ptr;
+  f0034_u32 = f0068_u32;
+  f0038_u32 = f0090_u32;
+  f003c_u8 = 1;
+  return;
 }
 
 void Region::prepareOverlaps()

@@ -2,6 +2,25 @@
 // class: physx::NpRigidDynamic
 #include "gen/physics/physx_NpRigidDynamic.h"
 
+#include "gen/physics/physx_ptr_slot.h"
+
+#include <stddef.h>
+
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+
+#define PHYSX_CLASS_SIZE(l) (((l) - 4 + sizeof(void*) + sizeof(void*) - 1) & ~(sizeof(void*) - 1))
+
+static_assert(sizeof(physx::NpRigidDynamic) == PHYSX_CLASS_SIZE(0x150), "NpRigidDynamic size");
+static_assert(offsetof(physx::NpRigidDynamic, mCore) == 0x38 - 4 + sizeof(void*), "mCore");
+static_assert(offsetof(physx::NpRigidDynamic, mSolverIterations) == 0x6e - 4 + sizeof(void*), "mSolverIterations");
+static_assert(offsetof(physx::NpRigidDynamic, mContactReportThreshold) == 0xac - 4 + sizeof(void*), "mContactReportThreshold");
+static_assert(offsetof(physx::NpRigidDynamic, mLinearDamping) == 0xb8 - 4 + sizeof(void*), "mLinearDamping");
+static_assert(offsetof(physx::NpRigidDynamic, mSleepThreshold) == 0xd4 - 4 + sizeof(void*), "mSleepThreshold");
+static_assert(offsetof(physx::NpRigidDynamic, mBody) == 0xf0 - 4 + sizeof(void*), "mBody");
+static_assert(offsetof(physx::NpRigidDynamic, mWakeCounter) == 0x134 - 4 + sizeof(void*), "mWakeCounter");
+static_assert(offsetof(physx::NpRigidDynamic, mSleeping) == 0x138 - 4 + sizeof(void*), "mSleeping");
+static_assert(offsetof(physx::NpRigidDynamic, mFlags) == 0x13c - 4 + sizeof(void*), "mFlags");
+
 physx::NpRigidDynamic::NpRigidDynamic()
 {
 }
@@ -33,9 +52,9 @@ bool physx::NpRigidDynamic::isKindOf(char const*)
   return (bool)0;
 }
 
-undefined4 physx::NpRigidDynamic::getType()
+undefined4 physx::NpRigidDynamic::getType() const
 {
-  return (undefined4)0;
+  return 1;
 }
 
 int physx::NpRigidDynamic::NpActorTemplate()
@@ -165,18 +184,36 @@ void physx::NpRigidDynamic::setLinearDamping(float)
 {
 }
 
-undefined4 physx::NpRigidDynamic::getLinearDamping()
+float physx::NpRigidDynamic::getLinearDamping() const
 {
-  return (undefined4)0;
+  if ((mFlags & 4u) != 0)
+  {
+    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + 0x6c);
+  }
+  const unsigned char* body = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mBody));
+  if (body == 0 || body[0x1f] != 1)
+  {
+    return mLinearDamping;
+  }
+  return *reinterpret_cast<const float*>(body + 0x30);
 }
 
 void physx::NpRigidDynamic::setAngularDamping(float)
 {
 }
 
-undefined4 physx::NpRigidDynamic::getAngularDamping()
+float physx::NpRigidDynamic::getAngularDamping() const
 {
-  return (undefined4)0;
+  if ((mFlags & 8u) != 0)
+  {
+    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + 0x70);
+  }
+  const unsigned char* body = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mBody));
+  if (body == 0 || body[0x1f] != 1)
+  {
+    return mAngularDamping;
+  }
+  return *reinterpret_cast<const float*>(body + 0x34);
 }
 
 void physx::NpRigidDynamic::NpRigidBodyTemplate_vt39()
@@ -283,27 +320,35 @@ undefined4 physx::NpRigidDynamic::getKinematicTarget(physx::PxTransform&)
   return (undefined4)0;
 }
 
-bool physx::NpRigidDynamic::isSleeping()
+bool physx::NpRigidDynamic::isSleeping() const
 {
-  return (bool)0;
+  return mSleeping != 0;
 }
 
 void physx::NpRigidDynamic::setSleepThreshold(float)
 {
 }
 
-undefined4 physx::NpRigidDynamic::getSleepThreshold()
+float physx::NpRigidDynamic::getSleepThreshold() const
 {
-  return (undefined4)0;
+  if ((mFlags & 0x40u) == 0)
+  {
+    return mSleepThreshold;
+  }
+  return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + 0x7c);
 }
 
 void physx::NpRigidDynamic::setStabilizationThreshold(float)
 {
 }
 
-undefined4 physx::NpRigidDynamic::getStabilizationThreshold()
+float physx::NpRigidDynamic::getStabilizationThreshold() const
 {
-  return (undefined4)0;
+  if ((mFlags & 0x1000u) == 0)
+  {
+    return mStabilizationThreshold;
+  }
+  return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + 0xb0);
 }
 
 void physx::NpRigidDynamic::getRigidDynamicLockFlags()
@@ -322,9 +367,9 @@ void physx::NpRigidDynamic::setWakeCounter(float)
 {
 }
 
-undefined4 physx::NpRigidDynamic::getWakeCounter()
+float physx::NpRigidDynamic::getWakeCounter() const
 {
-  return (undefined4)0;
+  return mWakeCounter;
 }
 
 void physx::NpRigidDynamic::wakeUp()
@@ -339,13 +384,28 @@ void physx::NpRigidDynamic::setSolverIterationCounts(unsigned int, unsigned int)
 {
 }
 
-void physx::NpRigidDynamic::getSolverIterationCounts(unsigned int&, unsigned int&)
+void physx::NpRigidDynamic::getSolverIterationCounts(unsigned int& minCount, unsigned int& maxCount) const
 {
+  unsigned short counts;
+  if ((mFlags & 0x200u) == 0)
+  {
+    counts = mSolverIterations;
+  }
+  else
+  {
+    counts = *reinterpret_cast<const unsigned short*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + 0x88);
+  }
+  maxCount = (unsigned int)counts >> 8;
+  minCount = counts & 0xffu;
 }
 
-undefined4 physx::NpRigidDynamic::getContactReportThreshold()
+float physx::NpRigidDynamic::getContactReportThreshold() const
 {
-  return (undefined4)0;
+  if ((mFlags & 0x100u) == 0)
+  {
+    return mContactReportThreshold;
+  }
+  return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + 0x84);
 }
 
 void physx::NpRigidDynamic::setContactReportThreshold(float)

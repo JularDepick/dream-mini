@@ -9,6 +9,7 @@
  */
 #include "gen/input/KeyBinding.h"
 
+// ---- KeyBinding @ ---- (原库只有四参构造 0x00a39864, 无默认构造符号; 本默认构造供骨架占位成员)
 KeyBinding::KeyBinding()
     : mCurrentKeyCode(0), mDefaultKeyCode(0), mSlot(0), mEnabled(0), mActiveKeyCode(0),
       mKeyCategory(0), mKeyName(0)

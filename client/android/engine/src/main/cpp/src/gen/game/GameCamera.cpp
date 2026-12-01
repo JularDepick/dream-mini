@@ -83,6 +83,14 @@ void GameCamera::playAnim(int)
 
 void GameCamera::resetZoom()
 {
+  f0061_u8 = 0;
+  f0094_u32 = f0050_u32;
+  f0054_u32 = f0050_u32;
+  f0090_u32 = 0;
+  f0085_u8 = 0;
+  f0064_u32 = 0;
+  f008c_u32 = 0;
+  return;
 }
 
 void GameCamera::rotate(float, float)
@@ -101,8 +109,14 @@ void GameCamera::setBobbing(bool)
 {
 }
 
-void GameCamera::setCameraMode(CameraModel*)
+void GameCamera::setCameraMode(CameraModel* arg1)
 {
+  f005c_ptr = (uint32_t)(uintptr_t)arg1;
+  if ((arg1 != 0))
+  {
+    (*(int32_t *)((char *)arg1 + 8)) = (uint32_t)(uintptr_t)this;
+  }
+  return;
 }
 
 void GameCamera::setFov(float)
@@ -113,8 +127,12 @@ void GameCamera::setMode(CameraControlMode)
 {
 }
 
-void GameCamera::setPosition(Ogre::WorldPos const&)
+void GameCamera::setPosition(Ogre::WorldPos const& arg1)
 {
+  f0030_u32 = (*(uint32_t *)&arg1);
+  f0034_u32 = (((uint32_t *)&arg1)[1]);
+  f0038_u32 = (((uint32_t *)&arg1)[2]);
+  return;
 }
 
 void GameCamera::setRotate(float, float)

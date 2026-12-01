@@ -16,6 +16,8 @@ DribbleRunBasketBallState::~DribbleRunBasketBallState()
 
 void DribbleRunBasketBallState::doBeforeEntering()
 {
+  f002c_u32 = 0x3e800000;
+  return;
 }
 
 undefined4 DribbleRunBasketBallState::update(float)

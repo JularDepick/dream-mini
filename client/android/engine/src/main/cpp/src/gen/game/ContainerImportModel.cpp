@@ -29,6 +29,8 @@ void ContainerImportModel::onAttachUI()
 
 void ContainerImportModel::onDetachUI()
 {
+  f0008_u8 = 0;
+  return;
 }
 
 void ContainerImportModel::enterWorld(World*)

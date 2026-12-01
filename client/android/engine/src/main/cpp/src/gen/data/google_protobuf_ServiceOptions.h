@@ -7,6 +7,7 @@
 #include "gen/prelude.h"
 #include "gen/types.h"
 #include "gen/data/google_protobuf_Message.h"
+#include "gen/data/google_protobuf_UnknownFieldSet.h"
 
 namespace google {
 namespace protobuf {
@@ -44,26 +45,16 @@ public:
   static unsigned int default_instance_;
   static unsigned int kDeprecatedFieldNumber;
   static unsigned int kUninterpretedOptionFieldNumber;
-  // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[1];
-  // f0001_unknown: width unknown (guess)
-  unsigned char _pad_0001[3];
-  unsigned int f0004_u32;  // high
-  unsigned char _pad_0008[2];
-  // f000a_unknown: width unknown (guess)
-  unsigned char _pad_000a[6];
-  // f0010_unknown: width unknown (guess)
-  unsigned char _pad_0010[12];
-  // f001c_unknown: width unknown (guess)
-  unsigned char _pad_001c[4];
-  unsigned int f0020_u32;  // high
-  unsigned char _pad_0024[4];
-  unsigned int f0028_u32;  // certain
-  unsigned int f002c_u32;  // certain
-  unsigned int f0030_u32;  // certain
-  unsigned int f0034_u32;  // certain
-  unsigned char f0038_u8;  // high
-  unsigned char _pad_0039[3];  // tail to sizeof
+  // ---- 字段 (原库 32 位偏移, 具名) ----
+  // 0x00..0x03 是基类 vptr, 由编译器插入 (MessageLite 侧已 static_assert 只有 vptr);
+  // 原骨架在这里又写了 4 字节 _pad, 使整块后移 4 字节, 这里不再重复占位.
+  unsigned char extension_set_[0x18];                 // 0x04 internal::ExtensionSet (树内被误判成命名空间, 无类类型)
+  google::protobuf::UnknownFieldSet unknown_fields_;  // 0x1c Clear/empty/MergeFrom 的实参
+  unsigned int has_bits_;                             // 0x20
+  mutable int cached_size_;                           // 0x24 ByteSize/SetCachedSize 在 const 函数里写
+  unsigned char uninterpreted_option_[0x10];          // 0x28 RepeatedPtrField<UninterpretedOption> (0x28..0x37)
+  bool deprecated_;  // 0x38 字段号 33
+  unsigned char tail_pad_[3];  // 尾到 sizeof 0x3c
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

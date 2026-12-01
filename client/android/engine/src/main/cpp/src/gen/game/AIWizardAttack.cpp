@@ -25,6 +25,12 @@ void AIWizardAttack::continueRun()
 
 void AIWizardAttack::start()
 {
+  f001c_u32 = 0;
+  if ((((int32_t)f0018_u32) != 0))
+  {
+    (*(uint32_t *)((char *)(uintptr_t)f0018_u32 + 0x13c)) = 0;
+  }
+  return;
 }
 
 void AIWizardAttack::reset()

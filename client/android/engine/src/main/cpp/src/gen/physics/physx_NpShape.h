@@ -21,9 +21,9 @@ public:
   virtual ushort isReleasable();  // vt[2]
   virtual ~NpShape();  // vt[3..4]
   virtual bool isKindOf(char const*);  // vt[5]
-  virtual undefined4 getReferenceCount();  // vt[6]
+  virtual undefined4 getReferenceCount() const;  // vt[6]
   virtual void acquireReference();  // vt[7]
-  virtual undefined4 getGeometryType();  // vt[8]
+  virtual undefined4 getGeometryType() const;  // vt[8]
   virtual void setGeometry(physx::PxGeometry const&);  // vt[9]
   virtual undefined4 * getGeometry();  // vt[10]
   virtual undefined4 getBoxGeometry(physx::PxBoxGeometry&);  // vt[11]
@@ -33,7 +33,7 @@ public:
   virtual undefined4 getConvexMeshGeometry(physx::PxConvexMeshGeometry&);  // vt[15]
   virtual undefined4 getTriangleMeshGeometry(physx::PxTriangleMeshGeometry&);  // vt[16]
   virtual undefined4 getHeightFieldGeometry(physx::PxHeightFieldGeometry&);  // vt[17]
-  virtual undefined4 getActor();  // vt[18]
+  virtual void* getActor() const;  // vt[18]
   virtual void setLocalPose(physx::PxTransform const&);  // vt[19]
   virtual void getLocalPose();  // vt[20]
   virtual void setSimulationFilterData(physx::PxFilterData const&);  // vt[21]
@@ -45,19 +45,19 @@ public:
   virtual void getMaterials(physx::PxMaterial**, unsigned int, unsigned int);  // vt[27]
   virtual undefined4 getMaterialFromInternalFaceIndex(unsigned int);  // vt[28]
   virtual void setContactOffset(float);  // vt[29]
-  virtual undefined4 getContactOffset();  // vt[30]
+  virtual float getContactOffset() const;  // vt[30]
   virtual void setRestOffset(float);  // vt[31]
-  virtual undefined4 getRestOffset();  // vt[32]
+  virtual float getRestOffset() const;  // vt[32]
   virtual void setTorsionalPatchRadius(float);  // vt[33]
-  virtual undefined4 getTorsionalPatchRadius();  // vt[34]
+  virtual float getTorsionalPatchRadius() const;  // vt[34]
   virtual void setMinTorsionalPatchRadius(float);  // vt[35]
-  virtual undefined4 getMinTorsionalPatchRadius();  // vt[36]
+  virtual float getMinTorsionalPatchRadius() const;  // vt[36]
   virtual void setFlag(physx::PxShapeFlag::Enum, bool);  // vt[37]
   virtual void setFlags(_cg_tmpl_physx_PxFlags_physx_PxShapeFlag_Enum_unsigned_char);  // vt[38]
-  virtual void getFlags();  // vt[39]
-  virtual uint isExclusive();  // vt[40]
+  virtual unsigned char getFlags() const;  // vt[39]
+  virtual uint isExclusive() const;  // vt[40]
   virtual void setName(char const*);  // vt[41]
-  virtual undefined4 getName();  // vt[42]
+  virtual void* getName() const;  // vt[42]
   virtual void exportExtraData(physx::PxSerializationContext&);  // vt[43]
   virtual void requiresObjects(physx::PxProcessPxBaseCallback&);  // vt[44]
   virtual void onRefCountZero();  // vt[45]
@@ -73,7 +73,7 @@ public:
   int getAPIScene();  // 0x011db080
   int getMeshRefCountable();  // 0x011dbae4
   int getOwnerScene();  // 0x011db070
-  int getScRigidObjectExclusive();  // 0x011daf38
+  void* getScRigidObjectExclusive() const;  // 0x011daf38
   void importExtraData(physx::PxDeserializationContext&);  // 0x011daec4
   void incMeshRefCount();  // 0x011dbbb8
   ushort isWritable();  // 0x011dbb80
@@ -84,9 +84,61 @@ public:
   void resolveReferences(physx::PxDeserializationContext&);  // 0x011dbc98
   void setFlagsInternal(_cg_tmpl_physx_PxFlags_physx_PxShapeFlag_Enum_unsigned_char);  // 0x011db74c
   void updateSQ(char const*);  // 0x011daf44
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0xe0];
+  // ---- fields (按本类函数体的立即数还原, 32 位镜像偏移) ----
+  unsigned char _unknown_0000[6];     // +0x00..+0x05
+  unsigned short mBaseFlags;          // +0x06 isWritable: (u16 @+6) >> 1 & 1
+  unsigned char _unknown_0008[4];     // +0x08..+0x0b
+  unsigned int mRefCountBaseSlot;     // +0x0c 引用计数基对象 4 字节槽 (release 取它的 vptr)
+  unsigned int mRefCount;             // +0x10
+  unsigned int mActorSlot;            // +0x14 所属 actor 4 字节槽
+  unsigned char _unknown_0018[0xc];   // +0x18..+0x23
+  unsigned int mCoreFlags;            // +0x24 共享数据位掩码 (0x10/0x20/0x40/0x80/0x100)
+  unsigned int mSharedDescSlot;       // +0x28 共享 shape 数据 4 字节槽
+  unsigned char _unknown_002c[4];     // +0x2c..+0x2f
+  unsigned char _unknown_0030[0x3c];  // +0x30..+0x6b 内嵌 Sc::ShapeCore (本批不展开)
+  float mContactOffset;               // +0x6c
+  unsigned char mFlags;               // +0x70 PxShapeFlags
+  unsigned char _unknown_0071[3];     // +0x71..+0x73
+  unsigned int mGeometryType;         // +0x74 PxGeometryType::Enum
+  unsigned char _unknown_0078[0x38];  // +0x78..+0xaf
+  float mRestOffset;                  // +0xb0
+  float mTorsionalPatchRadius;        // +0xb4
+  float mMinTorsionalPatchRadius;     // +0xb8
+  unsigned char _unknown_00bc[4];     // +0xbc..+0xbf
+  unsigned int mNameSlot;             // +0xc0 char const* 4 字节槽
+  unsigned int mExclusiveFlags;       // +0xc4 bit31 = exclusive
+  unsigned char _unknown_00c8[0x18];  // +0xc8..+0xdf
 };
+
+// 32 位目标布局: 字段偏移在 .cpp 里断言.
+#pragma pack(push, 1)
+struct physx_NpShape_layout32
+{
+  unsigned char _pad_0000[6];
+  unsigned short mBaseFlags;
+  unsigned char _pad_0008[4];
+  unsigned int mRefCountBaseSlot;
+  unsigned int mRefCount;
+  unsigned int mActorSlot;
+  unsigned char _pad_0018[0x0c];
+  unsigned int mCoreFlags;
+  unsigned int mSharedDescSlot;
+  unsigned char _pad_002c[4];
+  unsigned char _pad_0030[0x3c];
+  float mContactOffset;
+  unsigned char mFlags;
+  unsigned char _pad_0071[3];
+  unsigned int mGeometryType;
+  unsigned char _pad_0078[0x38];
+  float mRestOffset;
+  float mTorsionalPatchRadius;
+  float mMinTorsionalPatchRadius;
+  unsigned char _pad_00bc[4];
+  unsigned int mNameSlot;
+  unsigned int mExclusiveFlags;
+  unsigned char _pad_00c8[0x18];
+};
+#pragma pack(pop)
 }
 
 #endif

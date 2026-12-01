@@ -6,6 +6,7 @@ physx::PxBoxControllerDesc::PxBoxControllerDesc()
 {
 }
 
+// ---- ~PxBoxControllerDesc @ 0x00b1a090 ----
 physx::PxBoxControllerDesc::~PxBoxControllerDesc()
 {
 }

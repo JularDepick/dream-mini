@@ -5,22 +5,27 @@
 #include "gen/render/Ogre_RuntimeClass.h"
 
 Ogre::RenderTexture::RenderTexture()
+
 {
 }
 
 Ogre::RenderTexture::RenderTexture(Ogre::RenderSurfaceSetUp const&)
+
 {
 }
 
 Ogre::RenderTexture::RenderTexture(Ogre::TextureDesc const&, Ogre::HardwareBufferUsage const&)
+
 {
 }
 
 Ogre::RenderTexture::~RenderTexture()
+
 {
 }
 
 Ogre::RuntimeClass const* Ogre::RenderTexture::getRTTI() const
+
 {
   return &Ogre::RenderTexture::m_RTTI;
 }
@@ -31,38 +36,50 @@ Ogre::RuntimeClass const* Ogre::RenderTexture::getRTTI() const
 
 
 void Ogre::RenderTexture::getDesc(Ogre::TextureDesc&)
+
 {
 }
 
+// ---- getHardwareTexture @ 009f5044
 int Ogre::RenderTexture::getHardwareTexture()
+
 {
-  return (int)0;
+  return static_cast<int>(f0034_u32);
 }
 
+// ---- lock @ 00eee968
 undefined4 Ogre::RenderTexture::lock(unsigned int, unsigned int, bool, Ogre::LockResult&)
+
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- unlock @ 00eee96c
 void Ogre::RenderTexture::unlock(unsigned int, unsigned int)
+
 {
+  // 原库空实现.
 }
 
 
 void Ogre::RenderTexture::getMemStat(MemStat&)
+
 {
 }
 
 
 
 
+// ---- getRenderTarget @ 00ef1574
 undefined4 Ogre::RenderTexture::getRenderTarget()
+
 {
-  return (undefined4)0;
+  return f0038_u32;
 }
 
 // ---- newObject @ 00ef1558
 Ogre::BaseObject* Ogre::RenderTexture::newObject()
+
 {
   return new Ogre::RenderTexture();
 }

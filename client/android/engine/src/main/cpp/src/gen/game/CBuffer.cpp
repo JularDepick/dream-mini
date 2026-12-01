@@ -97,6 +97,8 @@ undefined4 CBuffer::ResetBuffer(unsigned int, bool)
 
 void CBuffer::ResetData()
 {
+  f0008_u32 = 0;
+  return;
 }
 
 void CBuffer::SkipReader(unsigned int)

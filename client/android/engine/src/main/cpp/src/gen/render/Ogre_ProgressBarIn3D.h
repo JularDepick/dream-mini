@@ -52,7 +52,7 @@ public:
   unsigned int f0148_u32;  // certain
   unsigned int f014c_u32;  // certain
   unsigned int f0150_u32;  // certain
-  unsigned char _pad_0154[1];  // 原库 +0x154..0x154 无已知字段
+  unsigned char f0154_u8;  // 原库 +0x154 setColor 写 (BGRA 的 B 位)
   unsigned char f0155_u8;  // certain
   unsigned char f0156_u8;  // certain
   unsigned char f0157_u8;  // certain

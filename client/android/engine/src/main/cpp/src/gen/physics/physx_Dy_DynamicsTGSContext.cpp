@@ -22,14 +22,17 @@ void physx::Dy::DynamicsTGSContext::update(physx::IG::SimpleIslandManager&, phys
 {
 }
 
+// ---- processLostPatches @ 0x01341500 ----
 void physx::Dy::DynamicsTGSContext::processLostPatches(physx::IG::SimpleIslandManager&, physx::PxsContactManager**, unsigned int, physx::PxsContactManagerOutputIterator&)
 {
 }
 
+// ---- updateBodyCore @ 0x0134171c ----
 void physx::Dy::DynamicsTGSContext::updateBodyCore(physx::PxBaseTask*)
 {
 }
 
+// ---- mergeResults @ 0x01341720 ----
 void physx::Dy::DynamicsTGSContext::mergeResults()
 {
 }
@@ -38,6 +41,7 @@ void physx::Dy::DynamicsTGSContext::setSimulationController(physx::PxsSimulation
 {
 }
 
+// ---- getDataStreamBase @ 0x0134150c ----
 void physx::Dy::DynamicsTGSContext::getDataStreamBase(void*&, void*&, void*&)
 {
 }

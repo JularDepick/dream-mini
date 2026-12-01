@@ -189,8 +189,10 @@ void physx::Dy::FeatherstoneArticulation::storeStaticConstraint(physx::PxSolverC
 {
 }
 
+// ---- willStoreStaticConstraint @ 0x01209784 ----
 undefined4 physx::Dy::FeatherstoneArticulation::willStoreStaticConstraint()
 {
+
   return (undefined4)0;
 }
 
@@ -425,6 +427,7 @@ void physx::Dy::FeatherstoneArticulation::getImpulseSelfResponse(physx::Dy::Arti
 void physx::Dy::FeatherstoneArticulation::getImpulseSelfResponseInv(bool, unsigned int, unsigned int, physx::Cm::SpatialVectorF*, physx::Cm::SpatialVector const&, physx::Cm::SpatialVector const&, physx::Cm::SpatialVector&, physx::Cm::SpatialVector&, float*)
 {
 }
+// ---- getKMatrix @ 0x0123d830 ----
 
 void physx::Dy::FeatherstoneArticulation::getKMatrix(physx::Dy::ArticulationJointCore*, unsigned int, unsigned int, physx::PxArticulationCache&)
 {
@@ -493,6 +496,7 @@ void physx::Dy::FeatherstoneArticulation::recordDeltaMotion(physx::Dy::Articulat
 void physx::Dy::FeatherstoneArticulation::saveVelocity(physx::Dy::ArticulationSolverDesc const&, physx::Cm::SpatialVectorF*)
 {
 }
+// ---- saveVelocityTGS @ 0x0120994c ----
 
 void physx::Dy::FeatherstoneArticulation::saveVelocityTGS(physx::Dy::ArticulationSolverDesc const&, float)
 {

@@ -14,6 +14,7 @@ physx::BV4TriangleMeshBuilder::~BV4TriangleMeshBuilder()
 {
 }
 
+// ---- getMidphaseID @ 0x0119454c ----
 undefined4 physx::BV4TriangleMeshBuilder::getMidphaseID()
 {
   return (undefined4)0;

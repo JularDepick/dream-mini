@@ -40,9 +40,7 @@ public:
   static unsigned int s_DeveloperScriptVM;
   static unsigned int s_ScriptVM;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[2];
-  // f0002_unknown: width unknown (guess)
-  unsigned char _pad_0002[2];
+  unsigned int f0000_u32;  // 原库 +0x00 lua_State* 槽 (getLuaState 读取)
   unsigned int f0004_u32;  // certain
   unsigned char _pad_0008[4];  // tail to sizeof
 };

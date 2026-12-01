@@ -17,38 +17,59 @@ public:
   BroadPhaseMBP(unsigned int, unsigned int, unsigned int, unsigned int, unsigned long long);
   // ---- virtual functions, in vtable slot order ----
   virtual ~BroadPhaseMBP();  // vt[0..1]
-  virtual void getCaps(physx::PxBroadPhaseCaps&);  // vt[2]
-  virtual undefined4 getNbRegions();  // vt[3]
-  virtual void getRegions(physx::PxBroadPhaseRegionInfo*, unsigned int, unsigned int);  // vt[4]
+  virtual void getCaps(physx::PxBroadPhaseCaps&) const;  // vt[2]
+  virtual undefined4 getNbRegions() const;  // vt[3]
+  virtual void getRegions(physx::PxBroadPhaseRegionInfo*, unsigned int, unsigned int) const;  // vt[4]
   virtual uint addRegion(physx::PxBroadPhaseRegion const&, bool, physx::PxBounds3 const*, float const*);  // vt[5]
   virtual undefined4 removeRegion(unsigned int);  // vt[6]
-  virtual undefined4 getNbOutOfBoundsObjects();  // vt[7]
-  virtual undefined4 getOutOfBoundsObjects();  // vt[8]
-  virtual undefined4 getType();  // vt[9]
+  virtual undefined4 getNbOutOfBoundsObjects() const;  // vt[7]
+  virtual undefined4 getOutOfBoundsObjects() const;  // vt[8]
+  virtual undefined4 getType() const;  // vt[9]
   virtual void destroy();  // vt[10]
   virtual int update(unsigned int, physx::PxcScratchAllocator*, physx::Bp::BroadPhaseUpdateData const&, physx::PxBaseTask*, physx::PxBaseTask*);  // vt[11]
   virtual void fetchBroadPhaseResults(physx::PxBaseTask*);  // vt[12]
-  virtual undefined4 getNbCreatedPairs();  // vt[13]
+  virtual undefined4 getNbCreatedPairs() const;  // vt[13]
   virtual undefined4 getCreatedPairs();  // vt[14]
-  virtual undefined4 getNbDeletedPairs();  // vt[15]
+  virtual undefined4 getNbDeletedPairs() const;  // vt[15]
   virtual undefined4 getDeletedPairs();  // vt[16]
   virtual void freeBuffers();  // vt[17]
   virtual void shiftOrigin(physx::PxVec3 const&, physx::PxBounds3 const*, float const*);  // vt[18]
-  virtual undefined4 getBroadPhasePairs();  // vt[19]
+  virtual undefined4 getBroadPhasePairs() const;  // vt[19]
   virtual void deletePairs();  // vt[20]
   virtual int singleThreadedUpdate(physx::PxcScratchAllocator*, physx::Bp::BroadPhaseUpdateData const&);  // vt[21]
   // ---- non-virtual member functions ----
   void addObjects(physx::Bp::BroadPhaseUpdateData const&);  // 0x0131989c
   void allocateMappingArray(unsigned int);  // 0x01317670
-  undefined4 getCurrentNbPairs();  // 0x0131781c
+  undefined4 getCurrentNbPairs() const;  // 0x0131781c
   int postUpdate();  // 0x01317bd4
   void removeObjects(physx::Bp::BroadPhaseUpdateData const&);  // 0x013177b4
   void setUpdateData(physx::Bp::BroadPhaseUpdateData const&);  // 0x0131a7f8
   void update();  // 0x01317800
   void updateObjects(physx::Bp::BroadPhaseUpdateData const&);  // 0x01318a54
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x90];
+  // ---- fields (按本类函数体的立即数还原, 32 位镜像偏移) ----
+  unsigned char _unknown_0004[0x60];  // +0x04..+0x63 本批无访问点 (+0x58 是 MBP_Manager 槽, 未展开)
+  unsigned int mCreatedPairs;         // +0x64 新建对数组槽
+  unsigned int mNbCreatedPairs;       // +0x68
+  unsigned char _unknown_006c[4];     // +0x6c
+  unsigned int mDeletedPairs;         // +0x70 删除对数组槽
+  unsigned int mNbDeletedPairs;       // +0x74
+  unsigned char _unknown_0078[0x18];  // +0x78..+0x8f
 };
+
+// 32 位目标布局: 字段偏移在 .cpp 里断言.
+#pragma pack(push, 1)
+struct physx_Bp_BroadPhaseMBP_layout32
+{
+  unsigned char _pad_0000[4];
+  unsigned char _pad_0004[0x60];
+  unsigned int mCreatedPairs;
+  unsigned int mNbCreatedPairs;
+  unsigned char _pad_006c[4];
+  unsigned int mDeletedPairs;
+  unsigned int mNbDeletedPairs;
+  unsigned char _pad_0078[0x18];
+};
+#pragma pack(pop)
 }
 
 }

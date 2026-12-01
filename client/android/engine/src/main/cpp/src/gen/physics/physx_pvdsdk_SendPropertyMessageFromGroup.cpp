@@ -6,6 +6,7 @@ physx::pvdsdk::SendPropertyMessageFromGroup::SendPropertyMessageFromGroup()
 {
 }
 
+// ---- ~SendPropertyMessageFromGroup @ 0x01628fc0 ----
 physx::pvdsdk::SendPropertyMessageFromGroup::~SendPropertyMessageFromGroup()
 {
 }

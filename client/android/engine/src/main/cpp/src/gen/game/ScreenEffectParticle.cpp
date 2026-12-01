@@ -34,8 +34,13 @@ void ScreenEffectParticle::setScale(float)
 {
 }
 
-void ScreenEffectParticle::show(bool)
+void ScreenEffectParticle::show(bool arg1)
 {
+  if ((((int32_t)f0008_ptr) != 0))
+  {
+    (*(uint8_t *)((char *)(uintptr_t)f0008_ptr + 0xc3)) = arg1;
+  }
+  return;
 }
 
 static_assert(sizeof(ScreenEffectParticle_layout32) == 16, "sizeof mismatch for ScreenEffectParticle");

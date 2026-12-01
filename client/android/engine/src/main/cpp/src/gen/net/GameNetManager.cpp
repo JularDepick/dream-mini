@@ -4,6 +4,8 @@
 #include "gen/net/netrt.h"
 #include "gen/net/UDPConnection.h"
 #include "gen/net/RoomClient.h"
+#include "gen/net/GameNetClientMsgHandler.h"
+#include "gen/net/GameNetHostMsgHandler.h"
 
 // ---- GameNetManager @ 008499ec
 GameNetManager::GameNetManager()
@@ -211,12 +213,9 @@ GameNetManager::~GameNetManager()
 // ---- onRnClientConnectSuccess @ 00846c24
 void GameNetManager::onRnClientConnectSuccess()
 {
-  uintptr_t pcVar1 = 0;
-  if ((__nf<int32_t>(this, 0x90) << 0x1e < 0) && ((uintptr_t)__nf<uint32_t>(this, 0x7c) != 0)) {
-  pcVar1 = ((uint32_t)__unres());
-  if (pcVar1 != ((uint32_t)__unres())) {
-  // 未还原: (*pcVar1)();
-  }
+  // 0x00846c24: 0x90 的 bit1 表示客户端侧; 0x7c 是 GameNetClientMsgHandler*, 目标槽 vt[2].
+  if ((__nf<uint32_t>(this, 0x90) & 2) != 0 && this->f007c_ptr != 0) {
+    ((GameNetClientMsgHandler *)(uintptr_t)this->f007c_ptr)->onClientConnectSuccess();
   }
   return;
 }
@@ -224,12 +223,9 @@ void GameNetManager::onRnClientConnectSuccess()
 // ---- onRnClientConnectFailed @ 00846bac
 void GameNetManager::onRnClientConnectFailed(int n1)
 {
-  uintptr_t pcVar1 = 0;
-  if ((__nf<int32_t>(this, 0x90) << 0x1e < 0) && ((uintptr_t)__nf<uint32_t>(this, 0x7c) != 0)) {
-  pcVar1 = ((uint32_t)__unres());
-  if (pcVar1 != ((uint32_t)__unres())) {
-  // 未还原: (*pcVar1)();
-  }
+  // vt[3]; r1 未被调用点改写, 原样下发 n1.
+  if ((__nf<uint32_t>(this, 0x90) & 2) != 0 && this->f007c_ptr != 0) {
+    ((GameNetClientMsgHandler *)(uintptr_t)this->f007c_ptr)->onClientConnectFailed(n1);
   }
   return;
 }
@@ -237,12 +233,9 @@ void GameNetManager::onRnClientConnectFailed(int n1)
 // ---- onRnClientAuthenFailed @ 00846bfc
 void GameNetManager::onRnClientAuthenFailed()
 {
-  uintptr_t pcVar1 = 0;
-  if ((__nf<int32_t>(this, 0x90) << 0x1e < 0) && ((uintptr_t)__nf<uint32_t>(this, 0x7c) != 0)) {
-  pcVar1 = ((uint32_t)__unres());
-  if (pcVar1 != ((uint32_t)__unres())) {
-  // 未还原: (*pcVar1)();
-  }
+  // vt[4].
+  if ((__nf<uint32_t>(this, 0x90) & 2) != 0 && this->f007c_ptr != 0) {
+    ((GameNetClientMsgHandler *)(uintptr_t)this->f007c_ptr)->onClientAuthenFailed();
   }
   return;
 }
@@ -264,12 +257,9 @@ if (0) {
 // ---- onRnClientAddPartner @ 00846bd4
 void GameNetManager::onRnClientAddPartner(int n1)
 {
-  uintptr_t pcVar1 = 0;
-  if ((__nf<int32_t>(this, 0x90) << 0x1e < 0) && ((uintptr_t)__nf<uint32_t>(this, 0x7c) != 0)) {
-  pcVar1 = ((uint32_t)__unres());
-  if (pcVar1 != ((uint32_t)__unres())) {
-  // 未还原: (*pcVar1)();
-  }
+  // vt[5]; r1 = n1.
+  if ((__nf<uint32_t>(this, 0x90) & 2) != 0 && this->f007c_ptr != 0) {
+    ((GameNetClientMsgHandler *)(uintptr_t)this->f007c_ptr)->onClientAddPartner(n1);
   }
   return;
 }
@@ -277,12 +267,9 @@ void GameNetManager::onRnClientAddPartner(int n1)
 // ---- onRnHostAddPartner @ 00846b84
 void GameNetManager::onRnHostAddPartner(int n1)
 {
-  uintptr_t pcVar1 = 0;
-  if ((__nf<int32_t>(this, 0x90) << 0x1f < 0) && ((uintptr_t)__nf<uint32_t>(this, 0x78) != 0)) {
-  pcVar1 = ((uint32_t)__unres());
-  if (pcVar1 != ((uint32_t)__unres())) {
-  // 未还原: (*pcVar1)();
-  }
+  // 0x90 的 bit0 表示主机侧; 0x78 是 GameNetHostMsgHandler*, 目标槽 vt[2].
+  if ((__nf<uint32_t>(this, 0x90) & 1) != 0 && this->f0078_ptr != 0) {
+    ((GameNetHostMsgHandler *)(uintptr_t)this->f0078_ptr)->onHostAddPartner(n1);
   }
   return;
 }
@@ -290,12 +277,9 @@ void GameNetManager::onRnHostAddPartner(int n1)
 // ---- onRnHostConnectFailed @ 00846c4c
 void GameNetManager::onRnHostConnectFailed()
 {
-  uintptr_t pcVar1 = 0;
-  if ((__nf<int32_t>(this, 0x90) << 0x1f < 0) && ((uintptr_t)__nf<uint32_t>(this, 0x78) != 0)) {
-  pcVar1 = ((uint32_t)__unres());
-  if (pcVar1 != ((uint32_t)__unres())) {
-  // 未还原: (*pcVar1)();
-  }
+  // vt[3].
+  if ((__nf<uint32_t>(this, 0x90) & 1) != 0 && this->f0078_ptr != 0) {
+    ((GameNetHostMsgHandler *)(uintptr_t)this->f0078_ptr)->onHostConnectFailed();
   }
   return;
 }

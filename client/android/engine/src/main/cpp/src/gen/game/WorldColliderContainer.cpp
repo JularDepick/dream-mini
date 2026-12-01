@@ -30,6 +30,8 @@ void WorldColliderContainer::onAttachUI()
 
 void WorldColliderContainer::onDetachUI()
 {
+  f0008_u8 = 0;
+  return;
 }
 
 undefined4 WorldColliderContainer::onInsertItem(BackPackGrid const&, int, int)

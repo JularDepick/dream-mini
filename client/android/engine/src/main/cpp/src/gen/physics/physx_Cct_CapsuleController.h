@@ -2,12 +2,34 @@
 // class: physx::Cct::CapsuleController
 // RTTI chain: physx::Cct::CapsuleController
 // vtable: 43 slots (180 bytes)
+// 本批落地 20 个 <=15 行函数, 逐函数对照
+// temp/trials/decompile-all/out/physx__Cct__CapsuleController.c (0x0140123c..0x014015dc).
+//
+// 布局与 BoxController 同源 (同一个 Cct::Controller 基类), 差异只在尾部 3 个 float:
+//   +0x214 mRadius        getRadius / getHalfHeightInternal (height*0.5 + radius)
+//   +0x218 mHeight        getHeight / getHalfHeightInternal
+//   +0x21c mClimbingMode  setClimbingMode (值 < 2 才写, 返回值同为 mode < 2)
+// 其余偏移的证据见 physx_Cct_BoxController.h 顶部注释 (同一批函数体).
 #ifndef CODEGEN_PHYSX_CCT_CAPSULECONTROLLER_H
 #define CODEGEN_PHYSX_CCT_CAPSULECONTROLLER_H
 #include "gen/prelude.h"
 #include "gen/types.h"
 
 namespace physx {
+
+#ifndef CODEGEN_PHYSX_PXEXTENDEDVEC3_DEFINED
+#define CODEGEN_PHYSX_PXEXTENDEDVEC3_DEFINED
+#pragma pack(push, 4)
+class PxExtendedVec3
+{
+public:
+  double x;
+  double y;
+  double z;
+};
+#pragma pack(pop)
+#endif
+
 namespace Cct {
 
 class CapsuleController
@@ -16,41 +38,41 @@ public:
   CapsuleController();
   CapsuleController(physx::PxControllerDesc const&, physx::PxPhysics&, physx::PxScene*);
   // ---- virtual functions, in vtable slot order ----
-  virtual undefined4 getType();  // vt[0]
+  virtual int getType();  // vt[0]
   virtual void release();  // vt[1]
   virtual void move(physx::PxVec3 const&, float, float, physx::PxControllerFilters const&, physx::PxObstacleContext const*);  // vt[2]
   virtual undefined4 setPosition(physx::PxExtendedVec3 const&);  // vt[3]
-  virtual int getPosition();  // vt[4]
+  virtual physx::PxExtendedVec3 const& getPosition();  // vt[4]
   virtual void setFootPosition(physx::PxExtendedVec3 const&);  // vt[5]
   virtual undefined8 * getFootPosition();  // vt[6]
-  virtual undefined4 getActor();  // vt[7]
+  virtual physx::PxRigidDynamic* getActor();  // vt[7]
   virtual void setStepOffset(float);  // vt[8]
-  virtual undefined4 getStepOffset();  // vt[9]
+  virtual float getStepOffset();  // vt[9]
   virtual void setNonWalkableMode(physx::PxControllerNonWalkableMode::Enum);  // vt[10]
-  virtual undefined4 getNonWalkableMode();  // vt[11]
-  virtual undefined4 getContactOffset();  // vt[12]
+  virtual physx::PxControllerNonWalkableMode::Enum getNonWalkableMode();  // vt[11]
+  virtual float getContactOffset();  // vt[12]
   virtual void setContactOffset(float);  // vt[13]
   virtual void getUpDirection();  // vt[14]
   virtual void setUpDirection(physx::PxVec3 const&);  // vt[15]
-  virtual undefined4 getSlopeLimit();  // vt[16]
+  virtual float getSlopeLimit();  // vt[16]
   virtual void setSlopeLimit(float);  // vt[17]
   virtual void invalidateCache();  // vt[18]
-  virtual undefined4 getScene();  // vt[19]
-  virtual undefined4 getUserData();  // vt[20]
+  virtual physx::PxScene* getScene();  // vt[19]
+  virtual void* getUserData();  // vt[20]
   virtual void setUserData(void*);  // vt[21]
   virtual void getState(physx::PxControllerState&);  // vt[22]
   virtual void getStats(physx::PxControllerStats&);  // vt[23]
   virtual void resize(float);  // vt[24]
   virtual ~CapsuleController();  // vt[25..26]
-  virtual undefined4 getRadius();  // vt[27]
+  virtual float getRadius();  // vt[27]
   virtual undefined4 setRadius(float);  // vt[28]
-  virtual undefined4 getHeight();  // vt[29]
+  virtual float getHeight();  // vt[29]
   virtual undefined4 setHeight(float);  // vt[30]
-  virtual undefined4 getClimbingMode();  // vt[31]
+  virtual physx::PxCapsuleClimbingMode::Enum getClimbingMode();  // vt[31]
   virtual bool setClimbingMode(physx::PxCapsuleClimbingMode::Enum);  // vt[32]
-  virtual void getHalfHeightInternal();  // vt[33]
+  virtual float getHalfHeightInternal();  // vt[33]
   virtual void getWorldBox(physx::PxExtendedBounds3&);  // vt[34]
-  virtual void getPxController();  // vt[35]
+  virtual physx::PxController* getPxController();  // vt[35]
   virtual void _vt36();  // vt[36] unresolved
   virtual void _vt37();  // vt[37] unresolved
   virtual void _vt38();  // vt[38] unresolved own=non-virtual thunk to physx::Cct::CapsuleController::~CapsuleController()
@@ -60,8 +82,32 @@ public:
   virtual int getPxController_vt42();  // vt[42]
   // ---- non-virtual member functions ----
   void getCapsule(physx::PxExtendedCapsule&);  // 0x01401b60
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x230];
+
+  // ---- 字段 (原库 32 位逻辑偏移; 64 位下物理偏移 = 逻辑 + 4) ----
+  unsigned int mUnk0004;                    // +0x04
+  unsigned int mPxControllerVtbl;           // +0x08 第二个子对象 (PxController) 的 vptr 槽
+  int mType;                                // +0x0c
+  physx::PxControllerNonWalkableMode::Enum mNonWalkableMode;  // +0x10
+  unsigned int mUnk0014[7];                 // +0x14..+0x2f
+  float mSlopeLimit;                        // +0x30
+  float mContactOffset;                     // +0x34
+  float mStepOffset;                        // +0x38
+  unsigned int mUnk003c[7];                 // +0x3c..+0x57
+  unsigned int mUserData;                   // +0x58 指针槽
+  unsigned int mUnk005c;                    // +0x5c
+  unsigned int mSweepTest[0x54];            // +0x60..+0x1af Cct::SweepTest (0x150 字节)
+  unsigned int mBoundActor;                 // +0x1b0 指针槽
+  unsigned int mUnk01b4;                    // +0x1b4
+  physx::PxExtendedVec3 mPosition;          // +0x1b8
+  unsigned int mUnk01d0[6];                 // +0x1d0..+0x1e7
+  unsigned int mScene;                      // +0x1e8 指针槽
+  unsigned int mUnk01ec[8];                 // +0x1ec..+0x20b
+  unsigned int mMutex;                      // +0x20c 指针槽
+  unsigned int mSceneHandle;                // +0x210 指针槽
+  float mRadius;                            // +0x214
+  float mHeight;                            // +0x218
+  physx::PxCapsuleClimbingMode::Enum mClimbingMode;  // +0x21c
+  unsigned int mUnk0220[4];                 // +0x220..+0x22f
 };
 }
 

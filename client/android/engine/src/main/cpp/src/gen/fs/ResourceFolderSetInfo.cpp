@@ -15,6 +15,7 @@ ResourceFolderSetInfo::ResourceFolderSetInfo(ResourceFolderSetInfo const& other)
 {
 }
 
+// ---- ResourceFolderSetInfo @ ---- (默认构造; 0x00a45cd0 为拷贝构造)
 ResourceFolderSetInfo::ResourceFolderSetInfo()
     : mFolderName()
     , mSubFolders()

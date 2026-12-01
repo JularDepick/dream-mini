@@ -3,6 +3,7 @@
 #include "gen/fullrt.h"
 #include "gen/audio/audio_rt.h"
 
+// ---- YouMeGrabMicCallBackEvent @ ---- (默认构造; 0x00ab1a58 为拷贝构造)
 YouMeGrabMicCallBackEvent::YouMeGrabMicCallBackEvent()
 {
   // 无对应反编译块 (原库内联): 事件类型清 0, 四个 COW 串置空.

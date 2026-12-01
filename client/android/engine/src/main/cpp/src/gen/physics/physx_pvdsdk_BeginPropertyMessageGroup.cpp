@@ -6,6 +6,7 @@ physx::pvdsdk::BeginPropertyMessageGroup::BeginPropertyMessageGroup()
 {
 }
 
+// ---- ~BeginPropertyMessageGroup @ 0x01628fc4 ----
 physx::pvdsdk::BeginPropertyMessageGroup::~BeginPropertyMessageGroup()
 {
 }

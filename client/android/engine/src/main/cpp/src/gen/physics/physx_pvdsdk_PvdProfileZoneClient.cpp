@@ -19,8 +19,10 @@ undefined4 physx::pvdsdk::PvdProfileZoneClient::getDataStream()
   return (undefined4)0;
 }
 
+// ---- getUserRender @ 0x016226a8 ----
 undefined4 physx::pvdsdk::PvdProfileZoneClient::getUserRender()
 {
+
   return (undefined4)0;
 }
 
@@ -64,6 +66,7 @@ void physx::pvdsdk::PvdProfileZoneClient::onZoneAdded_vt14(physx::profile::PxPro
 void physx::pvdsdk::PvdProfileZoneClient::onZoneRemoved_vt15(physx::profile::PxProfileZone&)
 {
 }
+// ---- setObjectRegistrar @ 0x01622c08 ----
 
 void physx::pvdsdk::PvdProfileZoneClient::setObjectRegistrar(physx::pvdsdk::ObjectRegistrar*)
 {

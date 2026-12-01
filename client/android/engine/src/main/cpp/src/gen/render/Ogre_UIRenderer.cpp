@@ -2,345 +2,453 @@
 // class: Ogre::UIRenderer
 #include "gen/render/Ogre_UIRenderer.h"
 
+#include <cstring>
+
 Ogre::UIRenderer::UIRenderer()
+
 {
 }
 
 Ogre::UIRenderer::~UIRenderer()
+
 {
 }
 
+// ---- onLostDevice @ 00ef8498
 void Ogre::UIRenderer::onLostDevice()
+
 {
+  // 原库空实现.
 }
 
+// ---- onRestoreDevice @ 00ef849c
 void Ogre::UIRenderer::onRestoreDevice()
+
 {
+  // 原库空实现.
 }
 
 void Ogre::UIRenderer::doRender()
+
 {
 }
 
 void Ogre::UIRenderer::vistRenderable(Ogre::RenderableObject*, Ogre::Material*)
+
 {
 }
 
 int * Ogre::UIRenderer::CreateTrueTypeFont(int, int, char const*, unsigned int, int)
+
 {
   return 0;
 }
 
 int * Ogre::UIRenderer::CreateBitmapFont(char const*)
+
 {
   return 0;
 }
 
+// ---- ReleaseTrueTypeFont @ 00ef81fc
 void Ogre::UIRenderer::ReleaseTrueTypeFont(void*)
+
 {
+  // 原库空实现 (GLES 字体资源由字体对象自身释放).
 }
 
 int Ogre::UIRenderer::GetFontHeight(void*)
+
 {
   return (int)0;
 }
 
 void Ogre::UIRenderer::renderText(void*, unsigned int, char const*, float, float, Ogre::ColorQuad const&, float, bool, float, Ogre::ColorQuad const&)
+
 {
 }
 
 void Ogre::UIRenderer::renderTextRect(void*, unsigned int, char const*, _cg_tmpl_Ogre_TRect_float_const, float, float, bool, Ogre::ColorQuad const&, float, bool, Ogre::ColorQuad const&)
+
 {
 }
 
 void Ogre::UIRenderer::renderTextRect(void*, unsigned int, unsigned int, char const*, _cg_tmpl_Ogre_TRect_float_const, Ogre::ColorQuad const&, float, bool, Ogre::ColorQuad const&)
+
 {
 }
 
 void Ogre::UIRenderer::GetCharExtent(void*, char const*, float&, float&)
+
 {
 }
 
 void Ogre::UIRenderer::GetTextExtent(void*, char const*, float&, float&, bool)
+
 {
 }
 
 void Ogre::UIRenderer::GetTextExtentFitInWidth(void*, char const*, float, float&, int&, bool, int)
+
 {
 }
 
 int Ogre::UIRenderer::GetLineInterval(void*)
+
 {
   return (int)0;
 }
 
 void Ogre::UIRenderer::SetLineInterval(void*, float)
+
 {
 }
 
 int * Ogre::UIRenderer::GetTexture(char const*)
+
 {
   return 0;
 }
 
 int * Ogre::UIRenderer::CreateTexture(char const*, int*, int*, bool, bool, bool)
+
 {
   return 0;
 }
 
 int Ogre::UIRenderer::AddTextureRes(char const*, Ogre::Texture*, int*, int*, Ogre::UIResLoader*)
+
 {
   return (int)0;
 }
 
 undefined4 Ogre::UIRenderer::getTextureByHandle(void*)
+
 {
   return (undefined4)0;
 }
 
 void Ogre::UIRenderer::rebindTexture(void*, Ogre::Texture*)
+
 {
 }
 
 void Ogre::UIRenderer::destroyUIRes(void*)
+
 {
 }
 
 void Ogre::UIRenderer::destroyUIByPath(char const*)
+
 {
 }
 
+// ---- GetNullTexture @ 00ef84c4
 undefined4 Ogre::UIRenderer::GetNullTexture()
+
 {
-  return (undefined4)0;
+  return f02d0_u32;
 }
 
+// ---- AddRef @ 00ef84cc
 void Ogre::UIRenderer::AddRef(void*)
+
 {
+  // 原库空实现.
 }
 
+// ---- ReleaseUIRes @ 00ef84d0
 void Ogre::UIRenderer::ReleaseUIRes(void*)
+
 {
+  // 原库空实现.
 }
 
 void Ogre::UIRenderer::BeginDraw(void*, Ogre::BlendModeType, void*, float, int, int)
+
 {
 }
 
+// ---- EndDraw @ 00ef84d4
 void Ogre::UIRenderer::EndDraw()
+
 {
+  // 原库空实现.
 }
 
 void Ogre::UIRenderer::FlushDraw()
+
 {
 }
 
 void Ogre::UIRenderer::DrawRect(int, int, int, int, unsigned long, int, int, float)
+
 {
 }
 
 void Ogre::UIRenderer::StretchRect(float, float, float, float, unsigned long, int, int, int, int, Ogre::UiUvType, float)
+
 {
 }
 
 void Ogre::UIRenderer::DrawLine(float, float, float, float, unsigned long)
+
 {
 }
 
 void Ogre::UIRenderer::DrawLineRaw(float, float, float, float, unsigned long)
+
 {
 }
 
 void Ogre::UIRenderer::DrawBar(float, float, float, float, unsigned long)
+
 {
 }
 
 void Ogre::UIRenderer::DrawBox(float, float, float, float, unsigned long)
+
 {
 }
 
 void Ogre::UIRenderer::DrawTriangleList(Ogre::Vector2*, unsigned int, unsigned long)
+
 {
 }
 
 void Ogre::UIRenderer::DrawTriangleFan(Ogre::Vector2*, unsigned int, unsigned long)
+
 {
 }
 
 void Ogre::UIRenderer::DrawTriangleFan(Ogre::Vector2*, unsigned int, Ogre::ColorQuad*)
+
 {
 }
 
 void Ogre::UIRenderer::PushClipRect(_cg_tmpl_Ogre_TRect_float_const)
+
 {
 }
 
 void Ogre::UIRenderer::PushClipRect(_cg_tmpl_Ogre_TRect_int_const)
+
 {
 }
 
+// ---- GetClipRect @ 00ef867c
 undefined4 Ogre::UIRenderer::GetClipRect()
+
 {
-  return (undefined4)0;
+  return f0370_u32;
 }
 
+// ---- PopClipRect @ 00ef8684
 void Ogre::UIRenderer::PopClipRect()
+
 {
+  f0374_ptr = f0374_ptr - 0x10u;
 }
 
 void Ogre::UIRenderer::setCursor(void*, int, int, int, int, int, int)
+
 {
 }
 
+// ---- AddUIRenderTarget @ 00ef9cf0
 void Ogre::UIRenderer::AddUIRenderTarget(char const*, Ogre::Texture*, Ogre::TextureRenderTarget*)
+
 {
+  // 原库空实现.
 }
 
 void Ogre::UIRenderer::CheckRes()
+
 {
 }
 
 void Ogre::UIRenderer::DrawRectMemoryGuard()
+
 {
 }
 
 void Ogre::UIRenderer::DrawUIElement(Ogre::PrimitiveType, Ogre::VertexBuffer*, unsigned int, Ogre::BlendModeType, Ogre::Texture*, int)
+
 {
 }
 
 void Ogre::UIRenderer::DrawUIElementFairy(Ogre::PrimitiveType, Ogre::VertexBuffer*, unsigned int, Ogre::IndexBuffer*, unsigned int, Ogre::BlendModeType, Ogre::Texture*, Ogre::Matrix4&, int)
+
 {
 }
 
 void Ogre::UIRenderer::FindSamenessFont(int, int, char const*, unsigned int)
+
 {
 }
 
 int * Ogre::UIRenderer::GetTextureRes(char const*)
+
 {
   return 0;
 }
 
-void Ogre::UIRenderer::GetTextureSize(void*, int&, int&)
+// ---- GetTextureSize @ 00ef9d6c
+void Ogre::UIRenderer::GetTextureSize(void* tex, int& w, int& h)
+
 {
+  const unsigned char* p = static_cast<const unsigned char*>(tex);
+  std::memcpy(&w, p + 0xc, 4);
+  std::memcpy(&h, p + 0x10, 4);
 }
 
+// ---- IsBadHandle @ 00efaa60
 undefined4 Ogre::UIRenderer::IsBadHandle(void*)
+
 {
-  return (undefined4)0;
+  return 0;
 }
 
 bool Ogre::UIRenderer::IsCreatedUIRenderTarget(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+
 {
   return (bool)0;
 }
 
 undefined4 Ogre::UIRenderer::IsVaild(void*)
+
 {
   return (undefined4)0;
 }
 
 void Ogre::UIRenderer::StretchTriangle(Ogre::Vector2&, Ogre::Vector2&, Ogre::Vector2&, Ogre::Vector2&, Ogre::Vector2&, Ogre::Vector2&, unsigned long)
+
 {
 }
 
 void Ogre::UIRenderer::UpdateUIResTextureSelf(void*, float)
+
 {
 }
 
 void Ogre::UIRenderer::collectResGarbage(bool)
+
 {
 }
 
 void Ogre::UIRenderer::doRenderEx()
+
 {
 }
 
 void Ogre::UIRenderer::drawCursor()
+
 {
 }
 
 void Ogre::UIRenderer::drawScreenLines()
+
 {
 }
 
 void Ogre::UIRenderer::drawScreenRects()
+
 {
 }
 
 void Ogre::UIRenderer::drawScreenRectsRange(unsigned int, unsigned int, Ogre::Texture*, float, float)
+
 {
 }
 
 void Ogre::UIRenderer::drawScreenTriangles()
+
 {
 }
 
 undefined4 Ogre::UIRenderer::findNearestFont(int, int, int)
+
 {
   return (undefined4)0;
 }
 
 void Ogre::UIRenderer::forceLoadTexture(void*, bool)
+
 {
 }
 
 undefined4 Ogre::UIRenderer::getUIResTexture(void*)
+
 {
   return (undefined4)0;
 }
 
 int Ogre::UIRenderer::getUITargetEffect(char const*)
+
 {
   return (int)0;
 }
 
 void Ogre::UIRenderer::init(Ogre::RenderTarget*, void *)
+
 {
 }
 
 void Ogre::UIRenderer::initUIVert(Ogre::UIFaceVert&, float, float, float, Ogre::ColorQuad, float, float)
+
 {
 }
 
 void Ogre::UIRenderer::loadResTable()
+
 {
 }
 
 void Ogre::UIRenderer::newDynamicVB_(int)
+
 {
 }
 
 void Ogre::UIRenderer::renderClearScreenTexture(void*, int, int, int, int)
+
 {
 }
 
 void Ogre::UIRenderer::renderSceneToTarget(Ogre::GameScene*, Ogre::Camera*, _cg_tmpl_Ogre_TRect_int_const, _cg_tmpl_Ogre_TRect_int_const, Ogre::RenderTarget*)
+
 {
 }
 
 void Ogre::UIRenderer::renderSceneToUI(Ogre::GameScene*, Ogre::Camera*, bool)
+
 {
 }
 
 void Ogre::UIRenderer::renderSceneToUI(Ogre::GameScene*, Ogre::CullResult*, bool)
+
 {
 }
 
 void Ogre::UIRenderer::saveResTable()
+
 {
 }
 
 void Ogre::UIRenderer::setDrawIn3D(Ogre::UIDrawIn3DParam*)
+
 {
 }
 
 void Ogre::UIRenderer::setTextDrawAngle(void*, float, float, float)
+
 {
 }
 
-void Ogre::UIRenderer::showCursor(bool)
+// ---- showCursor @ 00efac4c
+void Ogre::UIRenderer::showCursor(bool flag)
+
 {
+  f0358_u8 = flag ? 1 : 0;
 }
 
 static_assert(sizeof(Ogre::Ogre_UIRenderer_layout32) == 2220, "sizeof mismatch for Ogre::UIRenderer");

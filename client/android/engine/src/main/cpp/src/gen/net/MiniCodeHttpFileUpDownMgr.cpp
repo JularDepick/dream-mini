@@ -493,16 +493,13 @@ undefined8 MiniCodeHttpFileUpDownMgr::getCostTime(int n1)
 // ---- getInstance @ 0100fa20
 int MiniCodeHttpFileUpDownMgr::getInstance()
 {
-  int32_t iVar1 = 0;
-  uintptr_t piVar2 = 0;
-  piVar2 = ((uint32_t)__unres());
-  iVar1 = ((uint32_t)__unres());
-  if (iVar1 == 0) {
-  iVar1 = __unres(0x6c);
-  __unres();
-  // 未还原: *piVar2 = iVar1;
+  // 0x0100fa20: 静态实例槽 s_instance 为 0 时 new 0x6c 字节并构造, 再回填.
+  if (s_instance == 0) {
+    MiniCodeHttpFileUpDownMgr *p = (MiniCodeHttpFileUpDownMgr *)::operator new(0x6c);
+    ::new (p) MiniCodeHttpFileUpDownMgr();
+    s_instance = (unsigned int)(uintptr_t)p;
   }
-  return iVar1;
+  return (int)s_instance;
 }
 
 // ---- getNetSpeed @ 0100f678

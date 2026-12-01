@@ -6,6 +6,7 @@ physx::Cm::PtrTable::PtrTable()
 {
 }
 
+// ---- ~PtrTable @ 0x0143ea5c ----
 physx::Cm::PtrTable::~PtrTable()
 {
 }

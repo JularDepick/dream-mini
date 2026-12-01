@@ -33,6 +33,7 @@ bool physx::NpRigidStatic::isKindOf(char const*)
   return (bool)0;
 }
 
+// ---- getType @ 0x012eae8c ----
 undefined4 physx::NpRigidStatic::getType()
 {
   return (undefined4)0;

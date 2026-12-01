@@ -3,6 +3,13 @@
 #include "gen/net/HttpFileDownloadMgr.h"
 #include "gen/net/netrt.h"
 
+namespace {
+
+// 原库的单例槽是文件级全局 (镜像里 GetInstance 读写同一个 .bss 字), 这里同口径落一个文件静态.
+unsigned int s_httpFileDownloadMgrInstance = 0;
+
+}
+
 // ---- HttpFileDownloadMgr @ 0084a5ec
 HttpFileDownloadMgr::HttpFileDownloadMgr()
 {
@@ -36,14 +43,13 @@ HttpFileDownloadMgr::~HttpFileDownloadMgr()
 // ---- GetInstance @ 0084a608
 int HttpFileDownloadMgr::GetInstance()
 {
-  int32_t iVar1 = 0;
-  iVar1 = ((uint32_t)__unres());
-  if (iVar1 == 0) {
-  iVar1 = __unres(0x20);
-  __unres();
-  // 未还原: *(int *)(iRam0084a63c + 0x84a62a) = iVar1;
+  // 0x0084a608: 单例槽为 0 时 new 0x20 字节并构造, 再回填 (原库是文件级全局).
+  if (s_httpFileDownloadMgrInstance == 0) {
+    HttpFileDownloadMgr *p = (HttpFileDownloadMgr *)::operator new(0x20);
+    ::new (p) HttpFileDownloadMgr();
+    s_httpFileDownloadMgrInstance = (unsigned int)(uintptr_t)p;
   }
-  return iVar1;
+  return (int)s_httpFileDownloadMgrInstance;
 }
 
 // ---- clearOldTask @ 0084b1b0

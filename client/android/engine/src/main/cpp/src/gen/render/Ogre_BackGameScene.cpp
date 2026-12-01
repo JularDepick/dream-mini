@@ -5,14 +5,17 @@
 #include "gen/render/Ogre_WorldPos.h"
 
 Ogre::BackGameScene::BackGameScene()
+
 {
 }
 
 Ogre::BackGameScene::~BackGameScene()
+
 {
 }
 
 Ogre::RuntimeClass const* Ogre::BackGameScene::getRTTI() const
+
 {
   return &Ogre::BackGameScene::m_RTTI;
 }
@@ -22,83 +25,113 @@ Ogre::RuntimeClass const* Ogre::BackGameScene::getRTTI() const
 
 
 
+// ---- update @ 00e8d11c
 void Ogre::BackGameScene::update(unsigned int)
+
 {
+  // 原库空实现.
 }
 
 void Ogre::BackGameScene::onAttachObject(Ogre::MovableObject*)
+
 {
 }
 
 void Ogre::BackGameScene::onDetachObject(Ogre::MovableObject*)
+
 {
 }
 
+// ---- onObjectPosChange @ 00e8d120
 void Ogre::BackGameScene::onObjectPosChange(Ogre::MovableObject*)
+
 {
+  // 原库空实现.
 }
 
+// ---- onRender @ 00e8d124
 void Ogre::BackGameScene::onRender(Ogre::SceneRenderer*)
+
 {
+  // 原库空实现.
 }
 
 
+// ---- getTerrainTile @ 00e8d118
 undefined4 Ogre::BackGameScene::getTerrainTile()
+
 {
-  return (undefined4)0;
+  return 0;
 }
 
 
+// ---- getRenderObjCount @ 00e8d10c
 int Ogre::BackGameScene::getRenderObjCount()
+
 {
-  return (int)0;
+  return (static_cast<int>(f0040_ptr) - static_cast<int>(f003c_ptr)) >> 2;
 }
 
 void Ogre::BackGameScene::onCull(Ogre::Camera*, Ogre::RenderUsage)
+
 {
 }
 
 
+// ---- pickObject @ 00e8d128
 undefined4 Ogre::BackGameScene::pickObject(Ogre::IntersectType, Ogre::WorldRay const&, float*, unsigned int)
+
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- pickGround @ 00e8d12c
 undefined4 Ogre::BackGameScene::pickGround(Ogre::WorldRay const&, float*)
+
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- pickGround @ 00e8d12c
 undefined4 Ogre::BackGameScene::pickGround(int, int, int*, Ogre::Vector3*, float*)
+
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- updateFocusArea @ 00e8d134
 void Ogre::BackGameScene::updateFocusArea(Ogre::WorldPos, float)
+
 {
+  // 原库空实现.
 }
 
 
 
 void Ogre::BackGameScene::clear()
+
 {
 }
 
 // ---- newObject @ 00e8d3e4
 Ogre::BaseObject* Ogre::BackGameScene::newObject()
+
 {
   return new Ogre::BackGameScene();
 }
 
 void Ogre::BackGameScene::setActiveBackMaterial0()
+
 {
 }
 
 void Ogre::BackGameScene::setActiveBackMaterial1()
+
 {
 }
 
 void Ogre::BackGameScene::setNoBack()
+
 {
 }
 

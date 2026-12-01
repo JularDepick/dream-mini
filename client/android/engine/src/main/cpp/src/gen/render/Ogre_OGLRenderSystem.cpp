@@ -3,162 +3,223 @@
 #include "gen/render/Ogre_OGLRenderSystem.h"
 
 Ogre::OGLRenderSystem::OGLRenderSystem()
+
 {
 }
 
 Ogre::OGLRenderSystem::~OGLRenderSystem()
+
 {
 }
 
 int Ogre::OGLRenderSystem::initialise(_cg_ns_Ogre_RenderSystem_InitDesc&)
+
 {
   return (int)0;
 }
 
 void Ogre::OGLRenderSystem::shutdown()
+
 {
 }
 
 int * Ogre::OGLRenderSystem::createRenderWindow(_cg_ns_Ogre_RenderSystem_InitDesc&)
+
 {
   return 0;
 }
 
 void Ogre::OGLRenderSystem::clear(unsigned int, unsigned int, float, unsigned int)
+
 {
 }
 
 void Ogre::OGLRenderSystem::setViewport(Ogre::Viewport const&)
+
 {
 }
 
 undefined4 Ogre::OGLRenderSystem::beginFrame()
+
 {
   return (undefined4)0;
 }
 
 void Ogre::OGLRenderSystem::endFrame()
+
 {
 }
 
 int Ogre::OGLRenderSystem::present()
+
 {
   return (int)0;
 }
 
+// ---- getMainWindow @ 00f83d60
 undefined4 Ogre::OGLRenderSystem::getMainWindow()
+
 {
-  return (undefined4)0;
+  // 主窗口指针槽 +0x120, 取其对象首字 (窗口基址).
+  return *reinterpret_cast<unsigned int*>(static_cast<uintptr_t>(f0120_ptr));
 }
 
 int Ogre::OGLRenderSystem::getInputLayout(Ogre::VertexFormat const&)
+
 {
   return (int)0;
 }
 
+// ---- resetDevice @ 00f83d6c
 undefined4 Ogre::OGLRenderSystem::resetDevice()
+
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- testDeviceReset @ 00f83d70
 undefined4 Ogre::OGLRenderSystem::testDeviceReset()
+
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- restoreLostDevice @ 00f83d74
 undefined4 Ogre::OGLRenderSystem::restoreLostDevice()
+
 {
-  return (undefined4)0;
+  return 1;
 }
 
 uint Ogre::OGLRenderSystem::resetRenderDevice(int, int)
+
 {
   return (uint)0;
 }
 
-void Ogre::OGLRenderSystem::findRenderWindow(void*)
+// ---- findRenderWindow @ 00f84a94
+void Ogre::OGLRenderSystem::findRenderWindow(void* hwnd)
+
 {
+  // 原库是尾转发: 寄存器未改动, this/hwnd 原样下传.
+  findRenderWindowByHWnd(reinterpret_cast<ANativeWindow*>(hwnd));
 }
 
 void Ogre::OGLRenderSystem::setContextQueDesc(Ogre::ContextQueDesc const&, bool)
+
 {
 }
 
+// ---- setCursorProperty @ 00f83d78
 void Ogre::OGLRenderSystem::setCursorProperty(Ogre::TextureData*, int, int, int, int, int, int)
+
 {
+  // 原库 GLES 后端不维护光标, 空实现.
 }
 
+// ---- setCursorPosition @ 00f83d7c
 void Ogre::OGLRenderSystem::setCursorPosition(int, int)
+
 {
+  // 原库 GLES 后端不维护光标, 空实现.
 }
 
+// ---- showCursor @ 00f83d80
 void Ogre::OGLRenderSystem::showCursor(bool)
+
 {
+  // 原库 GLES 后端不维护光标, 空实现.
 }
 
+// ---- isCursorShow @ 00f83d84
 undefined4 Ogre::OGLRenderSystem::isCursorShow()
+
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- setVertexShader @ 00f83d88
 void Ogre::OGLRenderSystem::setVertexShader(Ogre::CompiledShader*)
+
 {
+  // 原库 GLES2 着色器由 OGLShaderTechImpl 绑定, 此处空实现.
 }
 
+// ---- setPixelShader @ 00f83d8c
 void Ogre::OGLRenderSystem::setPixelShader(Ogre::CompiledShader*)
+
 {
+  // 原库 GLES2 着色器由 OGLShaderTechImpl 绑定, 此处空实现.
 }
 
 void Ogre::OGLRenderSystem::setVertexBuffer(unsigned long, Ogre::HardwareBuffer*)
+
 {
 }
 
 void Ogre::OGLRenderSystem::draw(Ogre::PrimitiveType, unsigned int, unsigned int)
+
 {
 }
 
 void Ogre::OGLRenderSystem::draw(Ogre::PrimitiveType, unsigned int, unsigned int, Ogre::HardwareBuffer*, unsigned int, unsigned int)
+
 {
 }
 
-bool Ogre::OGLRenderSystem::isTextureFormatSupported(Ogre::PixelFormat)
+// ---- isTextureFormatSupported @ 00f83de0
+bool Ogre::OGLRenderSystem::isTextureFormatSupported(Ogre::PixelFormat format)
+
 {
-  return (bool)0;
+  // 两个区间判定: (fmt-0x28) > 3 且 (fmt-0x11) > 4, 全按无符号比较.
+  const unsigned int f = static_cast<unsigned int>(format);
+  return 3u < (f - 0x28u) && 4u < (f - 0x11u);
 }
 
 void Ogre::OGLRenderSystem::GetScreenColor(int, int)
+
 {
 }
 
 
 
+// ---- DestroyOpenGLDevice @ 00f84ba0
 void Ogre::OGLRenderSystem::DestroyOpenGLDevice()
+
 {
+  // 原库空实现.
 }
 
+// ---- InitOpenGLDevice @ 00f84b9c
 undefined4 Ogre::OGLRenderSystem::InitOpenGLDevice()
+
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void Ogre::OGLRenderSystem::_initOpenGLESFrameBuffer()
+
 {
 }
 
 undefined4 Ogre::OGLRenderSystem::findRenderWindowByHWnd(ANativeWindow*)
+
 {
   return (undefined4)0;
 }
 
 void Ogre::OGLRenderSystem::fromPixelFormat(Ogre::PixelFormat, int&, unsigned int&, unsigned int&)
+
 {
 }
 
 void Ogre::OGLRenderSystem::readRenderTarget(Ogre::SurfaceData*)
+
 {
 }
 
 void Ogre::OGLRenderSystem::removeOGLRenderWindow(Ogre::OGLRenderWindow*)
+
 {
 }
 

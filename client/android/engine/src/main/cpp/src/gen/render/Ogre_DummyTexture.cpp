@@ -5,14 +5,17 @@
 #include "gen/render/Ogre_RuntimeClass.h"
 
 Ogre::DummyTexture::DummyTexture()
+
 {
 }
 
 Ogre::DummyTexture::~DummyTexture()
+
 {
 }
 
 Ogre::RuntimeClass const* Ogre::DummyTexture::getRTTI() const
+
 {
   return &Ogre::DummyTexture::m_RTTI;
 }
@@ -22,27 +25,38 @@ Ogre::RuntimeClass const* Ogre::DummyTexture::getRTTI() const
 
 
 
+// ---- getDesc @ 00eee80c
 void Ogre::DummyTexture::getDesc(Ogre::TextureDesc&)
+
 {
+  // 原库空实现.
 }
 
+// ---- getHardwareTexture @ 00eee810
 int Ogre::DummyTexture::getHardwareTexture()
+
 {
-  return (int)0;
+  return 0;
 }
 
+// ---- lock @ 00eee814
 undefined4 Ogre::DummyTexture::lock(unsigned int, unsigned int, bool, Ogre::LockResult&)
+
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- unlock @ 00eee818
 void Ogre::DummyTexture::unlock(unsigned int, unsigned int)
+
 {
+  // 原库空实现.
 }
 
 
 void Ogre::DummyTexture::getMemStat(MemStat&)
 {
+  // 反编译体为 "return 0", 与基类 void getMemStat(MemStat&) 签名冲突, 语义待复核.
 }
 
 
@@ -50,6 +64,7 @@ void Ogre::DummyTexture::getMemStat(MemStat&)
 
 // ---- newObject @ 00eeec18
 Ogre::BaseObject* Ogre::DummyTexture::newObject()
+
 {
   return new Ogre::DummyTexture();
 }

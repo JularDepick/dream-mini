@@ -6,6 +6,7 @@ physx::Bp::ProcessSelfCollisionPairsParallel::ProcessSelfCollisionPairsParallel(
 {
 }
 
+// ---- ~ProcessSelfCollisionPairsParallel @ 0x01306f3c ----
 physx::Bp::ProcessSelfCollisionPairsParallel::~ProcessSelfCollisionPairsParallel()
 {
 }

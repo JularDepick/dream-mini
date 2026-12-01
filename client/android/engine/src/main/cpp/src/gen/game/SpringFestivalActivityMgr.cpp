@@ -54,8 +54,10 @@ undefined4 SpringFestivalActivityMgr::saveSpringFestivalActivityFBS()
   return (undefined4)0;
 }
 
-void SpringFestivalActivityMgr::setActivityState(bool)
+void SpringFestivalActivityMgr::setActivityState(bool arg1)
 {
+  f001c_u8 = arg1;
+  return;
 }
 
 void SpringFestivalActivityMgr::setConditionProgress(int, int, int)

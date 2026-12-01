@@ -6,6 +6,7 @@ physx::pvdsdk::CreatePropertyMessage::CreatePropertyMessage()
 {
 }
 
+// ---- ~CreatePropertyMessage @ 0x01628fe0 ----
 physx::pvdsdk::CreatePropertyMessage::~CreatePropertyMessage()
 {
 }

@@ -5,50 +5,62 @@
 // class: FMOD::ChannelControl
 #include "gen/audio/FMOD_ChannelControl.h"
 
+// ---- ChannelControl @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 FMOD::ChannelControl::ChannelControl()
 {
 }
 
+// ---- addDSP @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::ChannelControl::addDSP(int, FMOD::DSP*)
 {
 }
 
+// ---- getPitch @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::ChannelControl::getPitch(float*)
 {
 }
 
+// ---- getVolume @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::ChannelControl::getVolume(float*)
 {
 }
 
+// ---- isPlaying @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::ChannelControl::isPlaying(bool*)
 {
 }
 
+// ---- set3DAttributes @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::ChannelControl::set3DAttributes(FMOD_VECTOR const*, FMOD_VECTOR const*)
 {
 }
 
+// ---- set3DMinMaxDistance @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::ChannelControl::set3DMinMaxDistance(float, float)
 {
 }
 
+// ---- setMute @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::ChannelControl::setMute(bool)
 {
 }
 
+// ---- setPaused @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::ChannelControl::setPaused(bool)
 {
 }
 
+// ---- setPitch @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::ChannelControl::setPitch(float)
 {
 }
 
+// ---- setVolume @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::ChannelControl::setVolume(float)
 {
 }
 
+// ---- stop @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::ChannelControl::stop()
 {
 }

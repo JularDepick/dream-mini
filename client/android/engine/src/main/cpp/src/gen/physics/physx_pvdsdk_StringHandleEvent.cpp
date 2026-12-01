@@ -6,6 +6,7 @@ physx::pvdsdk::StringHandleEvent::StringHandleEvent()
 {
 }
 
+// ---- ~StringHandleEvent @ 0x01628ff8 ----
 physx::pvdsdk::StringHandleEvent::~StringHandleEvent()
 {
 }

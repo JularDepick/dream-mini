@@ -34,8 +34,13 @@ void BallLocoMotion::doPickThrough(ClientActor*)
 {
 }
 
-void BallLocoMotion::getRotation(Ogre::Quaternion&)
+void BallLocoMotion::getRotation(Ogre::Quaternion& arg1)
 {
+  (((uint32_t *)&arg1)[0]) = f0128_u32;
+  (((uint32_t *)&arg1)[1]) = f012c_u32;
+  (((uint32_t *)&arg1)[2]) = f0130_u32;
+  (((uint32_t *)&arg1)[3]) = f0134_u32;
+  return;
 }
 
 undefined4 BallLocoMotion::needFullRotation()

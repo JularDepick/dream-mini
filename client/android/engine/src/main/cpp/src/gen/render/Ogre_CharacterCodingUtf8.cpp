@@ -3,67 +3,88 @@
 #include "gen/render/Ogre_CharacterCodingUtf8.h"
 
 Ogre::CharacterCodingUtf8::CharacterCodingUtf8()
+
 {
 }
 
+// ---- ~CharacterCodingUtf8 @ 00f06714
 Ogre::CharacterCodingUtf8::~CharacterCodingUtf8()
+
 {
+  // 原库空实现.
 }
 
 int Ogre::CharacterCodingUtf8::JumpOverSpaces(wchar_t const*)
+
 {
   return (int)0;
 }
 
 int Ogre::CharacterCodingUtf8::GetAChar(char const*, unsigned char*)
+
 {
   return (int)0;
 }
 
 int Ogre::CharacterCodingUtf8::GetCharBytes(unsigned char const*)
+
 {
   return (int)0;
 }
 
 void Ogre::CharacterCodingUtf8::GetControlCode(char const*, Ogre::EControlCode&, bool)
+
 {
 }
 
 void Ogre::CharacterCodingUtf8::GetControlCode(wchar_t const*, Ogre::EControlCode&, bool)
+
 {
 }
 
-bool Ogre::CharacterCodingUtf8::IsEnglish(unsigned char const*)
+// ---- IsEnglish#0 @ 01040acc
+bool Ogre::CharacterCodingUtf8::IsEnglish(unsigned char const* str)
+
 {
-  return (bool)0;
+  return static_cast<unsigned char>(*str - 0x21u) < 0x5eu;
 }
 
-bool Ogre::CharacterCodingUtf8::IsPunctuation(unsigned char const*)
+// ---- IsPunctuation#0 @ 01040ae4
+bool Ogre::CharacterCodingUtf8::IsPunctuation(unsigned char const* str)
+
 {
-  return (bool)0;
+  const unsigned char c = *str;
+  return static_cast<unsigned char>(c - 0x3au) < 2u ||
+         (c & 0xfdu) == 0x2cu || c == 0x3fu || c == 0x21u;
 }
 
-bool Ogre::CharacterCodingUtf8::IsEnglish(wchar_t)
+// ---- IsEnglish#1 @ 01040b24
+bool Ogre::CharacterCodingUtf8::IsEnglish(wchar_t ch)
+
 {
-  return (bool)0;
+  return static_cast<unsigned int>(ch - 0x21u) < 0x5eu;
 }
 
 bool Ogre::CharacterCodingUtf8::IsLatinLetter(wchar_t)
+
 {
   return (bool)0;
 }
 
 bool Ogre::CharacterCodingUtf8::IsPunctuation(wchar_t)
+
 {
   return (bool)0;
 }
 
 undefined2 Ogre::CharacterCodingUtf8::ToUnicode(unsigned char const*)
+
 {
   return (undefined2)0;
 }
 
 uint Ogre::CharacterCodingUtf8::ToUniqueID(unsigned char const*)
+
 {
   return (uint)0;
 }

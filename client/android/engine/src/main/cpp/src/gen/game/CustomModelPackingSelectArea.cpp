@@ -28,8 +28,15 @@ void CustomModelPackingSelectArea::createAreaBoxMesh(_cg_tmpl_std_map_WCoord_std
 {
 }
 
-void CustomModelPackingSelectArea::getAreaSize(WCoord&, WCoord&)
+void CustomModelPackingSelectArea::getAreaSize(WCoord& arg1, WCoord& arg2)
 {
+  (((uint32_t *)&arg1)[0]) = f0004_u32;
+  (((uint32_t *)&arg1)[1]) = f0008_u32;
+  (((uint32_t *)&arg1)[2]) = f000c_u32;
+  (((uint32_t *)&arg2)[0]) = f0010_u32;
+  (((uint32_t *)&arg2)[1]) = f0014_u32;
+  (((uint32_t *)&arg2)[2]) = f0018_u32;
+  return;
 }
 
 int * CustomModelPackingSelectArea::getCurOperatePos()
@@ -51,8 +58,10 @@ uint CustomModelPackingSelectArea::isValidPos(WCoord&)
   return (uint)0;
 }
 
-void CustomModelPackingSelectArea::setOperateDistance(int)
+void CustomModelPackingSelectArea::setOperateDistance(int arg1)
 {
+  f002e_u16 = arg1;
+  return;
 }
 
 void CustomModelPackingSelectArea::setOperateMode(PACKING_CM_MODE)

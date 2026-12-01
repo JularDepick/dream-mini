@@ -6,6 +6,7 @@ physx::PxCapsuleControllerDesc::PxCapsuleControllerDesc()
 {
 }
 
+// ---- ~PxCapsuleControllerDesc @ 0x00b1a094 ----
 physx::PxCapsuleControllerDesc::~PxCapsuleControllerDesc()
 {
 }

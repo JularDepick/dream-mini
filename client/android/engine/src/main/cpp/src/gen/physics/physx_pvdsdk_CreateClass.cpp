@@ -6,6 +6,7 @@ physx::pvdsdk::CreateClass::CreateClass()
 {
 }
 
+// ---- ~CreateClass @ 0x01628ff4 ----
 physx::pvdsdk::CreateClass::~CreateClass()
 {
 }

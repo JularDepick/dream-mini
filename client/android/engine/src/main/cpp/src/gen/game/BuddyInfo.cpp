@@ -16,6 +16,8 @@ void BuddyInfo::addChatInfo(bool, char const*)
 
 void BuddyInfo::addCredit()
 {
+  f0018_u32 = (((int32_t)f0018_u32) + 1);
+  return;
 }
 
 void BuddyInfo::getAchievementInfo()

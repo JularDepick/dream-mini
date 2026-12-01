@@ -98,32 +98,72 @@ void BlockScene::onCullForMinimap(Ogre::Camera*, WCoord const&, int)
 {
 }
 
-void BlockScene::setAmbientColor(Ogre::ColourValue const&)
+void BlockScene::setAmbientColor(Ogre::ColourValue const& arg1)
 {
+  uint32_t uVar1 = 0;
+  int32_t iVar2 = 0;
+  uint32_t uVar3 = 0;
+  iVar2 = ((int32_t)f0054_u32);
+  uVar1 = (((uint32_t *)&arg1)[1]);
+  uVar3 = (((uint32_t *)&arg1)[2]);
+  (*(uint32_t *)((char *)(uintptr_t)iVar2 + 0xfc)) = (*(uint32_t *)&arg1);
+  (*(uint32_t *)((char *)(uintptr_t)iVar2 + 0x100)) = uVar1;
+  (*(uint32_t *)((char *)(uintptr_t)iVar2 + 0x104)) = uVar3;
+  (*(uint32_t *)((char *)(uintptr_t)iVar2 + 0x108)) = (((uint32_t *)&arg1)[3]);
+  return;
 }
 
 void BlockScene::setBackground(Ogre::RenderableObject*)
 {
 }
 
-void BlockScene::setFogColor(Ogre::ColourValue const&)
+void BlockScene::setFogColor(Ogre::ColourValue const& arg1)
 {
+  uint32_t uVar1 = 0;
+  int32_t iVar2 = 0;
+  uint32_t uVar3 = 0;
+  iVar2 = ((int32_t)f0058_u32);
+  uVar1 = (((uint32_t *)&arg1)[1]);
+  uVar3 = (((uint32_t *)&arg1)[2]);
+  (*(uint32_t *)((char *)(uintptr_t)iVar2 + 0xe4)) = (*(uint32_t *)&arg1);
+  (*(uint32_t *)((char *)(uintptr_t)iVar2 + 0xe8)) = uVar1;
+  (*(uint32_t *)((char *)(uintptr_t)iVar2 + 0xec)) = uVar3;
+  (*(uint32_t *)((char *)(uintptr_t)iVar2 + 0xf0)) = (((uint32_t *)&arg1)[3]);
+  return;
 }
 
 void BlockScene::setFogRange(float, float)
 {
 }
 
-void BlockScene::setSkyLightColor(Ogre::ColourValue const&)
+void BlockScene::setSkyLightColor(Ogre::ColourValue const& arg1)
 {
+  uint32_t uVar1 = 0;
+  uint32_t uVar2 = 0;
+  uVar1 = (((uint32_t *)&arg1)[1]);
+  uVar2 = (((uint32_t *)&arg1)[2]);
+  f0060_u32 = (*(uint32_t *)&arg1);
+  f0064_u32 = uVar1;
+  f0068_u32 = uVar2;
+  f006c_u32 = (((uint32_t *)&arg1)[3]);
+  return;
 }
 
 void BlockScene::setSkyLightDir(Ogre::Vector3 const&)
 {
 }
 
-void BlockScene::setTorchLightColor(Ogre::ColourValue const&)
+void BlockScene::setTorchLightColor(Ogre::ColourValue const& arg1)
 {
+  uint32_t uVar1 = 0;
+  uint32_t uVar2 = 0;
+  uVar1 = (((uint32_t *)&arg1)[1]);
+  uVar2 = (((uint32_t *)&arg1)[2]);
+  f0070_u32 = (*(uint32_t *)&arg1);
+  f0074_u32 = uVar1;
+  f0078_u32 = uVar2;
+  f007c_u32 = (((uint32_t *)&arg1)[3]);
+  return;
 }
 
 static_assert(sizeof(BlockScene_layout32) == 140, "sizeof mismatch for BlockScene");

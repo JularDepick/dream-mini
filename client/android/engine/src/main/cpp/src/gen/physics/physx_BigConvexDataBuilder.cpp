@@ -10,6 +10,7 @@ physx::BigConvexDataBuilder::BigConvexDataBuilder(physx::Gu::ConvexHullData cons
 {
 }
 
+// ---- ~BigConvexDataBuilder @ 0x011b7ce8 ----
 physx::BigConvexDataBuilder::~BigConvexDataBuilder()
 {
 }

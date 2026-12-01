@@ -6,6 +6,7 @@ physx::Bp::SortAggregateBoundsParallel::SortAggregateBoundsParallel()
 {
 }
 
+// ---- ~SortAggregateBoundsParallel @ 0x01306f40 ----
 physx::Bp::SortAggregateBoundsParallel::~SortAggregateBoundsParallel()
 {
 }

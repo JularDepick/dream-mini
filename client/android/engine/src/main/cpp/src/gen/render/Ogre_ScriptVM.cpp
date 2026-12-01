@@ -3,104 +3,131 @@
 #include "gen/render/Ogre_ScriptVM.h"
 
 Ogre::ScriptVM::ScriptVM()
+
 {
 }
 
 Ogre::ScriptVM::ScriptVM(unsigned long)
+
 {
 }
 
 Ogre::ScriptVM::~ScriptVM()
+
 {
 }
 
 void Ogre::ScriptVM::LuaStateAlloc(void*, void*, unsigned int, unsigned int)
+
 {
 }
 
 undefined4 Ogre::ScriptVM::callFile(char const*)
+
 {
   return (undefined4)0;
 }
 
 void Ogre::ScriptVM::callFunction(char const*, char const*, ...)
+
 {
 }
 
 undefined4 Ogre::ScriptVM::callString(char const*, int)
+
 {
   return (undefined4)0;
 }
 
 void Ogre::ScriptVM::callStringForMiniCode_Task(char const*, int&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+
 {
 }
 
 bool Ogre::ScriptVM::callStringNoBack(char const*, int)
+
 {
   return (bool)0;
 }
 
 void Ogre::ScriptVM::callStringWithLuaThreadPool(char const*, int)
+
 {
 }
 
-undefined4 Ogre::ScriptVM::checkCallValid(char const*)
+// ---- checkCallValid @ 00ee5c20
+undefined4 Ogre::ScriptVM::checkCallValid(char const* expr)
+
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void Ogre::ScriptVM::clearUserTypePointer(char const*)
+
 {
 }
 
 void Ogre::ScriptVM::destroy()
+
 {
 }
 
 undefined4 Ogre::ScriptVM::developer()
+
 {
   return (undefined4)0;
 }
 
 undefined4 Ogre::ScriptVM::game()
+
 {
   return (undefined4)0;
 }
 
 void Ogre::ScriptVM::getLuaMemCount()
+
 {
 }
 
+// ---- getLuaState @ 00ee6b54
 undefined4 Ogre::ScriptVM::getLuaState()
+
 {
-  return (undefined4)0;
+  return f0000_u32;
 }
 
 undefined4 Ogre::ScriptVM::loadPackage(char const*)
+
 {
   return (undefined4)0;
 }
 
 undefined4 Ogre::ScriptVM::loadString(char const*)
+
 {
   return (undefined4)0;
 }
 
 void Ogre::ScriptVM::luagc()
+
 {
 }
 
 void Ogre::ScriptVM::preInitLuaState()
+
 {
 }
 
 void Ogre::ScriptVM::setUserTypePointer(char const*, char const*, void*)
+
 {
 }
 
-void Ogre::ScriptVM::setValue(char const*, int)
+// ---- setValue @ 00ee6b50
+void Ogre::ScriptVM::setValue(char const* name, int value)
+
 {
+  // 原库空实现.
 }
 
 unsigned int Ogre::ScriptVM::s_DeveloperScriptVM = 0;

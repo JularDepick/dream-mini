@@ -106,6 +106,8 @@ void CTriggerObjLibManager::SetPreviewPos(WCoord&, int)
 
 void CTriggerObjLibManager::UnlockAreaUUIDs()
 {
+  f0020_ptr = f001c_ptr;
+  return;
 }
 
 void CTriggerObjLibManager::UpdateAreaRect(World*, unsigned int)

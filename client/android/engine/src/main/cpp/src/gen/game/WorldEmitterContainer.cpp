@@ -30,6 +30,8 @@ void WorldEmitterContainer::onAttachUI()
 
 void WorldEmitterContainer::onDetachUI()
 {
+  f0008_u8 = 0;
+  return;
 }
 
 undefined4 WorldEmitterContainer::onInsertItem(BackPackGrid const&, int, int)

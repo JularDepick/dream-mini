@@ -10,6 +10,7 @@ physx::shdfnd::SocketImpl::SocketImpl(bool)
 {
 }
 
+// ---- ~SocketImpl @ 0x016329cc ----
 physx::shdfnd::SocketImpl::~SocketImpl()
 {
 }
@@ -19,8 +20,10 @@ uint physx::shdfnd::SocketImpl::write(unsigned char const*, unsigned int)
   return (uint)0;
 }
 
+// ---- flush @ 0x016329d0 ----
 undefined4 physx::shdfnd::SocketImpl::flush()
 {
+
   return (undefined4)0;
 }
 

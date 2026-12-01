@@ -25,6 +25,10 @@ void AIFollowOwner::continueRun()
 
 void AIFollowOwner::start()
 {
+  f0020_u32 = 0;
+  f0018_u8 = (*(uint8_t *)((char *)(uintptr_t)f0008_ptr + 0xa1));
+  (*(uint8_t *)((char *)(uintptr_t)f0008_ptr + 0xa1)) = 0;
+  return;
 }
 
 void AIFollowOwner::reset()

@@ -18,6 +18,7 @@ void physx::PxsNphaseImplementationContext::updateContactManager(float, bool, bo
 {
 }
 
+// ---- postBroadPhaseUpdateContactManager @ 0x013003dc ----
 void physx::PxsNphaseImplementationContext::postBroadPhaseUpdateContactManager()
 {
 }
@@ -26,6 +27,7 @@ void physx::PxsNphaseImplementationContext::secondPassUpdateContactManager(float
 {
 }
 
+// ---- fetchUpdateContactManager @ 0x01300404 ----
 void physx::PxsNphaseImplementationContext::fetchUpdateContactManager()
 {
 }
@@ -46,34 +48,43 @@ void physx::PxsNphaseImplementationContext::refreshContactManager(physx::PxsCont
 {
 }
 
+// ---- registerShape @ 0x01300490 ----
 void physx::PxsNphaseImplementationContext::registerShape(physx::PxsShapeCore const&)
 {
 }
 
+// ---- unregisterShape @ 0x0130049c ----
 void physx::PxsNphaseImplementationContext::unregisterShape(physx::PxsShapeCore const&)
 {
 }
 
+// ---- registerMaterial @ 0x013004a0 ----
 void physx::PxsNphaseImplementationContext::registerMaterial(physx::PxsMaterialCore const&)
 {
 }
 
+// ---- updateMaterial @ 0x013004a4 ----
 void physx::PxsNphaseImplementationContext::updateMaterial(physx::PxsMaterialCore const&)
 {
 }
 
+// ---- unregisterMaterial @ 0x013004a8 ----
 void physx::PxsNphaseImplementationContext::unregisterMaterial(physx::PxsMaterialCore const&)
 {
 }
 
+// ---- updateShapeMaterial @ 0x01300494 ----
 void physx::PxsNphaseImplementationContext::updateShapeMaterial(physx::PxsShapeCore const&)
 {
 }
 
+// ---- getGPUContactManagerOutputBase @ 0x013003f0 ----
 undefined4 physx::PxsNphaseImplementationContext::getGPUContactManagerOutputBase()
 {
+
   return (undefined4)0;
 }
+// ---- startNarrowPhaseTasks @ 0x01300408 ----
 
 void physx::PxsNphaseImplementationContext::startNarrowPhaseTasks()
 {
@@ -95,14 +106,17 @@ void physx::PxsNphaseImplementationContext::getContactManagerOutputs()
 void physx::PxsNphaseImplementationContext::setContactModifyCallback(physx::PxContactModifyCallback*)
 {
 }
+// ---- acquireContext @ 0x013003f8 ----
 
 void physx::PxsNphaseImplementationContext::acquireContext()
 {
 }
+// ---- releaseContext @ 0x013003fc ----
 
 void physx::PxsNphaseImplementationContext::releaseContext()
 {
 }
+// ---- preallocateNewBuffers @ 0x01300400 ----
 
 void physx::PxsNphaseImplementationContext::preallocateNewBuffers(unsigned int, unsigned int)
 {
@@ -123,6 +137,7 @@ void physx::PxsNphaseImplementationContext::unregisterContactManagerFallback(phy
 void physx::PxsNphaseImplementationContext::refreshContactManagerFallback(physx::PxsContactManager*, physx::PxsContactManagerOutput*)
 {
 }
+// ---- updateShapeContactOffset @ 0x01300498 ----
 
 void physx::PxsNphaseImplementationContext::updateShapeContactOffset(physx::PxsShapeCore const&)
 {

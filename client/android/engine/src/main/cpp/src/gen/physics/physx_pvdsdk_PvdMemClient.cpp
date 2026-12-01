@@ -19,8 +19,10 @@ undefined4 physx::pvdsdk::PvdMemClient::getDataStream()
   return (undefined4)0;
 }
 
+// ---- getUserRender @ 0x01611e44 ----
 undefined4 physx::pvdsdk::PvdMemClient::getUserRender()
 {
+
   return (undefined4)0;
 }
 
@@ -44,6 +46,7 @@ void physx::pvdsdk::PvdMemClient::flush()
 void physx::pvdsdk::PvdMemClient::handleBufferFlush(unsigned char const*, unsigned int)
 {
 }
+// ---- handleClientRemoved @ 0x01611ed4 ----
 
 void physx::pvdsdk::PvdMemClient::handleClientRemoved()
 {
@@ -73,6 +76,7 @@ void physx::pvdsdk::PvdMemClient::onAllocation(unsigned int, char const*, char c
 void physx::pvdsdk::PvdMemClient::onDeallocation(void*)
 {
 }
+// ---- setObjectRegistrar @ 0x016121f8 ----
 
 void physx::pvdsdk::PvdMemClient::setObjectRegistrar(physx::pvdsdk::ObjectRegistrar*)
 {

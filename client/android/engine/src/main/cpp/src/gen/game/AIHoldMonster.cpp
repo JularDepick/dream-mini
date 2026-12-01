@@ -25,6 +25,11 @@ void AIHoldMonster::continueRun()
 
 void AIHoldMonster::start()
 {
+  if ((((int32_t)f0028_u32) == 1))
+  {
+    f0024_u32 = 200;
+  }
+  return;
 }
 
 void AIHoldMonster::reset()

@@ -22,6 +22,7 @@ void noteShortIo()
 
 }  /* namespace */
 
+// ---- FileAutoClose @ ---- (默认构造; 0x0099875c 为 path/flags 构造)
 FileAutoClose::FileAutoClose()
     : mFd(-1)
 {

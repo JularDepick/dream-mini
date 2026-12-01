@@ -10,8 +10,10 @@ google::protobuf::EnumOptions::EnumOptions(google::protobuf::EnumOptions const&)
 {
 }
 
+// ---- ~EnumOptions @ 0x01655088
 google::protobuf::EnumOptions::~EnumOptions()
 {
+  SharedDtor();
 }
 
 
@@ -51,9 +53,10 @@ int google::protobuf::EnumOptions::SerializeWithCachedSizesToArray(unsigned char
   return (int)0;
 }
 
+// ---- GetCachedSize @ 0x0164bbcc
 undefined4 google::protobuf::EnumOptions::GetCachedSize() const
 {
-  return (undefined4)0;
+  return (undefined4)cached_size_;
 }
 
 void google::protobuf::EnumOptions::CopyFrom(google::protobuf::Message const&)
@@ -66,8 +69,10 @@ void google::protobuf::EnumOptions::MergeFrom(google::protobuf::Message const&)
 
 
 
-void google::protobuf::EnumOptions::SetCachedSize(int) const
+// ---- SetCachedSize @ 0x0164c0e8
+void google::protobuf::EnumOptions::SetCachedSize(int size) const
 {
+  cached_size_ = size;
 }
 
 
@@ -80,20 +85,29 @@ void google::protobuf::EnumOptions::CopyFrom(google::protobuf::EnumOptions const
 {
 }
 
+// ---- InitAsDefaultInstance @ 0x0164eea8
 void google::protobuf::EnumOptions::InitAsDefaultInstance()
 {
+
 }
 
 void google::protobuf::EnumOptions::MergeFrom(google::protobuf::EnumOptions const&)
 {
 }
 
+// ---- SharedCtor @ 0x0164eeaa
 void google::protobuf::EnumOptions::SharedCtor()
 {
+  cached_size_ = 0;
+  allow_alias_ = 0;
+  deprecated_ = 0;
+  has_bits_ = 0;
 }
 
+// ---- SharedDtor @ 0x0164ef2e
 void google::protobuf::EnumOptions::SharedDtor()
 {
+
 }
 
 void google::protobuf::EnumOptions::Swap(google::protobuf::EnumOptions*)
@@ -127,3 +141,8 @@ static_assert(offsetof(google::protobuf::google_protobuf_EnumOptions_layout32, f
 static_assert(offsetof(google::protobuf::google_protobuf_EnumOptions_layout32, f0034_u32) == 52, "offset mismatch");
 static_assert(offsetof(google::protobuf::google_protobuf_EnumOptions_layout32, f0038_u8) == 56, "offset mismatch");
 static_assert(offsetof(google::protobuf::google_protobuf_EnumOptions_layout32, f0039_u8) == 57, "offset mismatch");
+
+// [32 位布局自证] (原库 sizeof = 0x3c), 64 位下指针 8 字节, 布局自然不同, 故只在 32 位档断言 ----
+#if defined(__SIZEOF_POINTER__) && __SIZEOF_POINTER__ == 4
+static_assert(sizeof(google::protobuf::EnumOptions) == 60, "SIZE32_ENUMOPTIONS: 32 位 sizeof 应为 60");
+#endif

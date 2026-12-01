@@ -39,8 +39,10 @@ void VillagerAttrib::addExtremisVal(short)
 {
 }
 
-void VillagerAttrib::addHugger(short)
+void VillagerAttrib::addHugger(short arg1)
 {
+  f00be_u16 = (arg1 + ((int16_t)f00be_u16));
+  return;
 }
 
 void VillagerAttrib::getExtremisStage()
@@ -55,8 +57,10 @@ void VillagerAttrib::setExtremisVal(short)
 {
 }
 
-void VillagerAttrib::setHugger(short)
+void VillagerAttrib::setHugger(short arg1)
 {
+  f00be_u16 = arg1;
+  return;
 }
 
 static_assert(sizeof(VillagerAttrib_layout32) == 216, "sizeof mismatch for VillagerAttrib");

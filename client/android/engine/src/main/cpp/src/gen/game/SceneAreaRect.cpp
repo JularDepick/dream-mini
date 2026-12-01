@@ -19,12 +19,26 @@ uint SceneAreaRect::CheckPositionInArea(int, int, int) const
   return (uint)0;
 }
 
-void SceneAreaRect::SetPositionOffset(int, int, int)
+void SceneAreaRect::SetPositionOffset(int arg1, int arg2, int arg3)
 {
+  f0070_u32 = (((int32_t)f0070_u32) + arg1);
+  f0074_u32 = (((int32_t)f0074_u32) + arg2);
+  f0078_u32 = (((int32_t)f0078_u32) + arg3);
+  f007c_u32 = (arg1 + ((int32_t)f007c_u32));
+  f0080_u32 = (arg2 + ((int32_t)f0080_u32));
+  f0084_u32 = (arg3 + ((int32_t)f0084_u32));
+  return;
 }
 
-void SceneAreaRect::ExpandRange(int, int, int)
+void SceneAreaRect::ExpandRange(int arg1, int arg2, int arg3)
 {
+  f0070_u32 = (((int32_t)f0070_u32) - ((int32_t)arg1 / (int32_t)2));
+  f0074_u32 = (((int32_t)f0074_u32) - ((int32_t)arg2 / (int32_t)2));
+  f0078_u32 = (((int32_t)f0078_u32) - ((int32_t)arg3 / (int32_t)2));
+  f007c_u32 = (((int32_t)arg1 / (int32_t)2) + ((int32_t)f007c_u32));
+  f0080_u32 = (((int32_t)arg2 / (int32_t)2) + ((int32_t)f0080_u32));
+  f0084_u32 = (((int32_t)arg3 / (int32_t)2) + ((int32_t)f0084_u32));
+  return;
 }
 
 void SceneAreaRect::updateActor()

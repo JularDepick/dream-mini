@@ -24,19 +24,19 @@ public:
   virtual bool isKindOf(char const*);  // vt[5]
   virtual uint saveCells(void*, unsigned int);  // vt[6]
   virtual void modifySamples(int, int, physx::PxHeightFieldDesc const&, bool);  // vt[7]
-  virtual undefined4 getNbRows();  // vt[8]
-  virtual undefined4 getNbColumns();  // vt[9]
-  virtual undefined4 getFormat();  // vt[10]
-  virtual undefined4 getSampleStride();  // vt[11]
-  virtual undefined4 getConvexEdgeThreshold();  // vt[12]
-  virtual void getFlags();  // vt[13]
+  virtual undefined4 getNbRows() const;  // vt[8]
+  virtual undefined4 getNbColumns() const;  // vt[9]
+  virtual undefined4 getFormat() const;  // vt[10]
+  virtual undefined4 getSampleStride() const;  // vt[11]
+  virtual float getConvexEdgeThreshold() const;  // vt[12]
+  virtual unsigned short getFlags() const;  // vt[13]
   virtual void getHeight(float, float);  // vt[14]
-  virtual undefined4 getReferenceCount();  // vt[15]
+  virtual undefined4 getReferenceCount() const;  // vt[15]
   virtual void acquireReference();  // vt[16]
-  virtual byte getTriangleMaterialIndex(unsigned int);  // vt[17]
+  virtual byte getTriangleMaterialIndex(unsigned int) const;  // vt[17]
   virtual int * getTriangleNormal(unsigned int);  // vt[18]
-  virtual int getSample(unsigned int, unsigned int);  // vt[19]
-  virtual undefined4 getTimestamp();  // vt[20]
+  virtual void* getSample(unsigned int, unsigned int) const;  // vt[19]
+  virtual undefined4 getTimestamp() const;  // vt[20]
   virtual void exportExtraData(physx::PxSerializationContext&);  // vt[21]
   virtual void requiresObjects(physx::PxProcessPxBaseCallback&);  // vt[22]
   virtual void onRefCountZero();  // vt[23]
@@ -56,11 +56,46 @@ public:
   undefined4 loadFromDesc(physx::PxHeightFieldDesc const&);  // 0x0151b240
   void parseTrianglesForCollisionVertices(unsigned short);  // 0x0151ad84
   void releaseMemory();  // 0x015199f8
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x70];
+  // ---- fields (按本类函数体的立即数还原, 32 位镜像偏移) ----
+  unsigned char _unknown_0000[8];    // +0x00..+0x07 (vptr 之外的 4 字节)
+  unsigned int mRefCountBaseSlot;    // +0x08 引用计数基对象的 4 字节槽 (release 里取它的 vptr)
+  unsigned int mRefCount;            // +0x0c
+  unsigned char _unknown_0010[0x18]; // +0x10..+0x27
+  unsigned int mNbRows;              // +0x28
+  unsigned int mNbColumns;           // +0x2c
+  unsigned char _unknown_0030[0xc];  // +0x30..+0x3b
+  unsigned int mSamplesSlot;         // +0x3c 样本数组 4 字节槽 (侧表见 physx_ptr_slot.h)
+  float mConvexEdgeThreshold;        // +0x40
+  unsigned short mFlags;             // +0x44
+  unsigned char _unknown_0046[2];    // +0x46..+0x47
+  unsigned int mFormat;              // +0x48
+  unsigned char _unknown_004c[0x10]; // +0x4c..+0x5b
+  unsigned int mTimestamp;           // +0x5c
+  unsigned char _unknown_0060[0x10]; // +0x60..+0x6f
 };
-}
 
+// 32 位目标布局: 字段偏移在 .cpp 里断言.
+#pragma pack(push, 1)
+struct physx_Gu_HeightField_layout32
+{
+  unsigned char _pad_0000[0x08];
+  unsigned int mRefCountBaseSlot;
+  unsigned int mRefCount;
+  unsigned char _pad_0010[0x18];
+  unsigned int mNbRows;
+  unsigned int mNbColumns;
+  unsigned char _pad_0030[0x0c];
+  unsigned int mSamplesSlot;
+  float mConvexEdgeThreshold;
+  unsigned short mFlags;
+  unsigned char _pad_0046[2];
+  unsigned int mFormat;
+  unsigned char _pad_004c[0x10];
+  unsigned int mTimestamp;
+  unsigned char _pad_0060[0x10];
+};
+#pragma pack(pop)
+}
 }
 
 #endif

@@ -138,10 +138,14 @@ bool SceneAreaManager::SyncLua()
 
 void SceneAreaManager::UnlockAllObj()
 {
+  f0024_u32 = f0020_u32;
+  return;
 }
 
 void SceneAreaManager::UnlockAllObjsInAreaRange()
 {
+  f0024_u32 = f0020_u32;
+  return;
 }
 
 void SceneAreaManager::blockInAreaRange(int, int, int, int, int, int, int)

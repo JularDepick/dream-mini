@@ -58,10 +58,12 @@ void physx::Sq::BVHCompoundPruner::shiftOrigin(physx::PxVec3 const&)
 {
 }
 
+// ---- visualize @ 0x0137f184 ----
 void physx::Sq::BVHCompoundPruner::visualize(physx::Cm::RenderOutput&, unsigned int)
 {
 }
 
+// ---- release @ 0x0137fc58 ----
 void physx::Sq::BVHCompoundPruner::release()
 {
 }

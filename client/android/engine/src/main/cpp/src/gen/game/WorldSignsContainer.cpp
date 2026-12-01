@@ -85,8 +85,13 @@ void WorldSignsContainer::init()
 {
 }
 
-void WorldSignsContainer::setFontColor(int, int, int)
+void WorldSignsContainer::setFontColor(int arg1, int arg2, int arg3)
 {
+  f005d_u8 = arg2;
+  f005e_u8 = arg1;
+  f005c_u8 = arg3;
+  f005f_u8 = 0xff;
+  return;
 }
 
 static_assert(sizeof(WorldSignsContainer_layout32) == 160, "sizeof mismatch for WorldSignsContainer");

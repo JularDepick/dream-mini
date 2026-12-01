@@ -14,8 +14,10 @@ EcosysMgrNormal::~EcosysMgrNormal()
 {
 }
 
-void EcosysMgrNormal::setDebugBiome(int)
+void EcosysMgrNormal::setDebugBiome(int arg1)
 {
+  f001c_u32 = arg1;
+  return;
 }
 
 void EcosysMgrNormal::getGenEcosystems(_cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem, int, int, int, int)

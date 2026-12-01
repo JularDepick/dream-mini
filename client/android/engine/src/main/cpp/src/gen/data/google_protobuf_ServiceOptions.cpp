@@ -10,8 +10,10 @@ google::protobuf::ServiceOptions::ServiceOptions(google::protobuf::ServiceOption
 {
 }
 
+// ---- ~ServiceOptions @ 0x01655120
 google::protobuf::ServiceOptions::~ServiceOptions()
 {
+  SharedDtor();
 }
 
 
@@ -51,9 +53,10 @@ int google::protobuf::ServiceOptions::SerializeWithCachedSizesToArray(unsigned c
   return (int)0;
 }
 
+// ---- GetCachedSize @ 0x0164bbd4
 undefined4 google::protobuf::ServiceOptions::GetCachedSize() const
 {
-  return (undefined4)0;
+  return (undefined4)cached_size_;
 }
 
 void google::protobuf::ServiceOptions::CopyFrom(google::protobuf::Message const&)
@@ -66,8 +69,10 @@ void google::protobuf::ServiceOptions::MergeFrom(google::protobuf::Message const
 
 
 
-void google::protobuf::ServiceOptions::SetCachedSize(int) const
+// ---- SetCachedSize @ 0x0164c128
+void google::protobuf::ServiceOptions::SetCachedSize(int size) const
 {
+  cached_size_ = size;
 }
 
 
@@ -80,20 +85,28 @@ void google::protobuf::ServiceOptions::CopyFrom(google::protobuf::ServiceOptions
 {
 }
 
+// ---- InitAsDefaultInstance @ 0x0164f074
 void google::protobuf::ServiceOptions::InitAsDefaultInstance()
 {
+
 }
 
 void google::protobuf::ServiceOptions::MergeFrom(google::protobuf::ServiceOptions const&)
 {
 }
 
+// ---- SharedCtor @ 0x0164f076
 void google::protobuf::ServiceOptions::SharedCtor()
 {
+  cached_size_ = 0;
+  deprecated_ = 0;
+  has_bits_ = 0;
 }
 
+// ---- SharedDtor @ 0x0164f0f6
 void google::protobuf::ServiceOptions::SharedDtor()
 {
+
 }
 
 void google::protobuf::ServiceOptions::Swap(google::protobuf::ServiceOptions*)
@@ -124,3 +137,8 @@ static_assert(offsetof(google::protobuf::google_protobuf_ServiceOptions_layout32
 static_assert(offsetof(google::protobuf::google_protobuf_ServiceOptions_layout32, f0030_u32) == 48, "offset mismatch");
 static_assert(offsetof(google::protobuf::google_protobuf_ServiceOptions_layout32, f0034_u32) == 52, "offset mismatch");
 static_assert(offsetof(google::protobuf::google_protobuf_ServiceOptions_layout32, f0038_u8) == 56, "offset mismatch");
+
+// [32 位布局自证] (原库 sizeof = 0x3c), 64 位下指针 8 字节, 布局自然不同, 故只在 32 位档断言 ----
+#if defined(__SIZEOF_POINTER__) && __SIZEOF_POINTER__ == 4
+static_assert(sizeof(google::protobuf::ServiceOptions) == 60, "SIZE32_SERVICEOPTIONS: 32 位 sizeof 应为 60");
+#endif

@@ -7,6 +7,7 @@ void physx::Dy::PxcFsApplyJointDrives(physx::Dy::FsData&, physx::shdfnd::aos::Ve
 {
 }
 
+// ---- PxcFsComputeJointLoadsSimd @ 0x011f55b0 ----
 void physx::Dy::PxcFsComputeJointLoadsSimd(physx::Dy::FsData const&, physx::Dy::FsInertia const*, physx::shdfnd::aos::Mat33V*, float const*, unsigned int, unsigned int, physx::Dy::PxcFsScratchAllocator)
 {
 }
@@ -129,6 +130,7 @@ void physx::Dy::concludeContact(physx::PxSolverConstraintDesc const&, physx::Dy:
 {
 }
 
+// ---- concludeContact4_Block @ 0x01365018 ----
 void physx::Dy::concludeContact4_Block(physx::PxSolverConstraintDesc const*)
 {
 }
@@ -372,6 +374,7 @@ void physx::Dy::solve1D(physx::PxSolverConstraintDesc const&, physx::Dy::SolverC
 {
 }
 
+// ---- solve1D4 @ 0x01364498 ----
 void physx::Dy::solve1D4(physx::PxConstraintBatchHeader const&, physx::PxSolverConstraintDesc const*, physx::PxTGSSolverBodyTxInertia const*, float, float, physx::Dy::SolverContext&)
 {
 }
@@ -408,6 +411,7 @@ void physx::Dy::solve1DStep(physx::PxSolverConstraintDesc const&, physx::PxTGSSo
 {
 }
 
+// ---- solve1DStep4 @ 0x0135dd6c ----
 void physx::Dy::solve1DStep4(physx::PxSolverConstraintDesc const*, physx::PxTGSSolverBodyTxInertia const*, float)
 {
 }

@@ -59,8 +59,13 @@ void ClientActorArrow::init(ARROW_TYPE)
 {
 }
 
-void ClientActorArrow::setShootingActor(ClientActor*)
+void ClientActorArrow::setShootingActor(ClientActor* arg1)
 {
+  uint32_t uVar1 = 0;
+  uVar1 = (*(uint32_t *)((char *)arg1 + 0xe4));
+  f01d8_u32 = (*(uint32_t *)((char *)arg1 + 0xe0));
+  f01dc_u32 = uVar1;
+  return;
 }
 
 int ClientActorArrow::shootArrow(World*, ClientActor*, ClientActor*, float, float, bool, ARROW_TYPE)

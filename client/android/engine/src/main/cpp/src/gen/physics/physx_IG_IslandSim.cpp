@@ -59,6 +59,7 @@ undefined4 physx::IG::IslandSim::canFindRoot(physx::IG::NodeIndex, physx::IG::No
   return (undefined4)0;
 }
 
+// ---- checkInternalConsistency @ 0x0139ec04 ----
 undefined4 physx::IG::IslandSim::checkInternalConsistency()
 {
   return (undefined4)0;

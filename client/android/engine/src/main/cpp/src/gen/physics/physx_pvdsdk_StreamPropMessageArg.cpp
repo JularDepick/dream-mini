@@ -6,6 +6,7 @@ physx::pvdsdk::StreamPropMessageArg::StreamPropMessageArg()
 {
 }
 
+// ---- ~StreamPropMessageArg @ 0x01628fe4 ----
 physx::pvdsdk::StreamPropMessageArg::~StreamPropMessageArg()
 {
 }

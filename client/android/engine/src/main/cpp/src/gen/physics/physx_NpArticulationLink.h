@@ -50,9 +50,9 @@ public:
   virtual void NpRigidBodyTemplate_vt33();  // vt[33] own=physx::NpRigidBodyTemplate<physx::PxArticulationLink>::getMassSpaceInertiaTensor() const
   virtual void NpRigidBodyTemplate_vt34();  // vt[34] own=physx::NpRigidBodyTemplate<physx::PxArticulationLink>::getMassSpaceInvInertiaTensor() const
   virtual void setLinearDamping(float);  // vt[35]
-  virtual undefined4 getLinearDamping();  // vt[36]
+  virtual float getLinearDamping() const;  // vt[36]
   virtual void setAngularDamping(float);  // vt[37]
-  virtual undefined4 getAngularDamping();  // vt[38]
+  virtual float getAngularDamping() const;  // vt[38]
   virtual void NpRigidBodyTemplate_vt39();  // vt[39] own=physx::NpRigidBodyTemplate<physx::PxArticulationLink>::getLinearVelocity() const
   virtual void setLinearVelocity(physx::PxVec3 const&, bool);  // vt[40]
   virtual void NpRigidBodyTemplate_vt41();  // vt[41] own=physx::NpRigidBodyTemplate<physx::PxArticulationLink>::getAngularVelocity() const
@@ -76,19 +76,19 @@ public:
   virtual void NpRigidBodyTemplate_vt59(float);  // vt[59] own=physx::NpRigidBodyTemplate<physx::PxArticulationLink>::setMaxContactImpulse(float)
   virtual undefined4 NpRigidBodyTemplate_vt60();  // vt[60] own=physx::NpRigidBodyTemplate<physx::PxArticulationLink>::getMaxContactImpulse() const
   virtual uint NpRigidBodyTemplate_vt61();  // vt[61] own=physx::NpRigidBodyTemplate<physx::PxArticulationLink>::getInternalIslandNodeIndex() const
-  virtual undefined4 getArticulation();  // vt[62]
-  virtual undefined4 getInboundJoint();  // vt[63]
-  virtual undefined4 getInboundJointDof();  // vt[64]
-  virtual undefined4 getNbChildren();  // vt[65]
-  virtual undefined4 getLinkIndex();  // vt[66]
-  virtual uint getChildren(physx::PxArticulationLink**, unsigned int, unsigned int);  // vt[67]
+  virtual undefined4 getArticulation() const;  // vt[62]
+  virtual undefined4 getInboundJoint() const;  // vt[63]
+  virtual undefined4 getInboundJointDof() const;  // vt[64]
+  virtual undefined4 getNbChildren() const;  // vt[65]
+  virtual undefined4 getLinkIndex() const;  // vt[66]
+  virtual uint getChildren(physx::PxArticulationLink**, unsigned int, unsigned int) const;  // vt[67]
   virtual void exportExtraData(physx::PxSerializationContext&);  // vt[68]
   virtual void importExtraData(physx::PxDeserializationContext&);  // vt[69]
   virtual void resolveReferences(physx::PxDeserializationContext&);  // vt[70]
   virtual void requiresObjects(physx::PxProcessPxBaseCallback&);  // vt[71]
   virtual void NpRigidActorTemplate_vt72();  // vt[72] own=physx::NpRigidActorTemplate<physx::PxArticulationLink>::switchToNoSim()
   virtual void NpRigidActorTemplate_vt73();  // vt[73] own=physx::NpRigidActorTemplate<physx::PxArticulationLink>::switchFromNoSim()
-  virtual undefined4 isSubordinate();  // vt[74]
+  virtual undefined4 isSubordinate() const;  // vt[74]
   virtual void setGlobalPose(physx::PxTransform const&);  // vt[75]
   // ---- non-virtual member functions ----
   uint * createObject(unsigned char*&, physx::PxDeserializationContext&);  // 0x012ccac4
@@ -97,8 +97,25 @@ public:
   void setKinematicLink(bool);  // 0x012cd5f0
   void visualize(physx::Cm::RenderOutput&, _cg_ns_physx_NpScene*);  // 0x012d11ac
   void visualizeJoint(physx::PxConstraintVisualizer&);  // 0x012ced74
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x180];
+  // ---- 字段 (原库 32 位逻辑偏移; 64 位下物理偏移 = 逻辑 + 4) ----
+  unsigned int mUnk0004[0xd];     // +0x04..+0x37
+  unsigned int mCore;             // +0x38 Sc::BodyCore 指针槽
+  unsigned int mUnk003c[0x1f];    // +0x3c..+0xb7
+  float mLinearDamping;           // +0xb8
+  float mAngularDamping;          // +0xbc
+  unsigned int mUnk00c0[0xc];     // +0xc0..+0xef
+  unsigned int mBody;             // +0xf0 Sc::BodySim 类指针槽
+  unsigned int mUnk00f4[0x12];    // +0xf4..+0x13b
+  unsigned int mFlags;            // +0x13c 脏位图 (4 = 线阻尼, 8 = 角阻尼)
+  unsigned int mArticulation;     // +0x140 指针槽
+  unsigned int mInboundJoint;     // +0x144 指针槽
+  unsigned int mUnk0148[6];       // +0x148..+0x15f
+  unsigned int mChildren;         // +0x160 指针槽 (PxArticulationLink* 数组)
+  unsigned int mNbChildren;       // +0x164
+  unsigned int mChildrenCapacity; // +0x168
+  unsigned int mLinkIndex;        // +0x16c
+  unsigned int mInboundJointDof;  // +0x170
+  unsigned int mUnk0174[3];       // +0x174..+0x17f
 };
 }
 

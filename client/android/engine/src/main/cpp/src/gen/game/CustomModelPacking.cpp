@@ -12,8 +12,29 @@ CustomModelPacking::~CustomModelPacking()
 {
 }
 
-void CustomModelPacking::converRelativePosByPlaceDir(WCoord&, int)
+void CustomModelPacking::converRelativePosByPlaceDir(WCoord& arg1, int arg2)
 {
+  int32_t iVar1 = 0;
+  if ((arg2 == 0))
+  {
+    iVar1 = (*(uint32_t *)&arg1);
+    (((uint32_t *)&arg1)[0]) = (((uint32_t *)&arg1)[2]);
+    (((uint32_t *)&arg1)[2]) = (-(iVar1));
+  }
+  else
+    if ((arg2 == 3))
+    {
+      (((uint32_t *)&arg1)[0]) = (-((*(uint32_t *)&arg1)));
+      (((uint32_t *)&arg1)[2]) = (-((((uint32_t *)&arg1)[2])));
+    }
+    else
+      if ((arg2 == 1))
+      {
+        iVar1 = (*(uint32_t *)&arg1);
+        (((uint32_t *)&arg1)[0]) = (-((((uint32_t *)&arg1)[2])));
+        (((uint32_t *)&arg1)[2]) = iVar1;
+      }
+  return;
 }
 
 undefined4 CustomModelPacking::createFcmToPackEdit(PACKING_CM_MODE)
@@ -50,8 +71,15 @@ undefined4 CustomModelPacking::getEditActorBody()
   return (undefined4)0;
 }
 
-void CustomModelPacking::getOffsetRange(int&, int&, int&, int&, int&, int&)
+void CustomModelPacking::getOffsetRange(int& arg1, int& arg2, int& arg3, int& arg4, int& arg5, int& arg6)
 {
+  (((uint32_t *)&arg1)[0]) = f0040_u32;
+  (((uint32_t *)&arg2)[0]) = f0044_u32;
+  (((uint32_t *)&arg3)[0]) = f0048_u32;
+  (((uint32_t *)&arg4)[0]) = f0034_u32;
+  (((uint32_t *)&arg5)[0]) = f0038_u32;
+  (((uint32_t *)&arg6)[0]) = f003c_u32;
+  return;
 }
 
 uint CustomModelPacking::getRealPlaceDir(int, int)

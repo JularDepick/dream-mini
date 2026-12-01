@@ -57,8 +57,13 @@ void EffectParticle::setScale(float)
 {
 }
 
-void EffectParticle::show(bool)
+void EffectParticle::show(bool arg1)
 {
+  if ((((int32_t)f0020_ptr) != 0))
+  {
+    (*(uint8_t *)((char *)(uintptr_t)f0020_ptr + 0xc3)) = arg1;
+  }
+  return;
 }
 
 static_assert(sizeof(EffectParticle_layout32) == 36, "sizeof mismatch for EffectParticle");

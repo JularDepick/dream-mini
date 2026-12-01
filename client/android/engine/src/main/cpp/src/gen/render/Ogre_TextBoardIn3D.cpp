@@ -4,14 +4,17 @@
 #include "gen/render/Ogre_RuntimeClass.h"
 
 Ogre::TextBoardIn3D::TextBoardIn3D()
+
 {
 }
 
 Ogre::TextBoardIn3D::~TextBoardIn3D()
+
 {
 }
 
 Ogre::RuntimeClass const* Ogre::TextBoardIn3D::getRTTI() const
+
 {
   return &Ogre::TextBoardIn3D::m_RTTI;
 }
@@ -24,8 +27,11 @@ Ogre::RuntimeClass const* Ogre::TextBoardIn3D::getRTTI() const
 
 
 
-void Ogre::TextBoardIn3D::update(unsigned int)
+// ---- update @ 00ee8570
+void Ogre::TextBoardIn3D::update(unsigned int timeSinceLastFrame)
+
 {
+  Ogre::MovableObject::update(timeSinceLastFrame);
 }
 
 
@@ -36,6 +42,7 @@ void Ogre::TextBoardIn3D::update(unsigned int)
 
 
 void Ogre::TextBoardIn3D::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
+
 {
 }
 
@@ -49,53 +56,74 @@ void Ogre::TextBoardIn3D::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const
 
 
 void Ogre::TextBoardIn3D::AddDrawRect(Ogre::UIRenderer*, float, float, float, float, unsigned int, SimpleTextureUV const&, unsigned int)
+
 {
 }
 
 void Ogre::TextBoardIn3D::DrawAsNineSquareCenter(Ogre::UIRenderer*, int, int, int, int)
+
 {
 }
 
 void Ogre::TextBoardIn3D::StretchRectBound(Ogre::UIRenderer*, int, int, int, int, unsigned long, int, int, int, int)
+
 {
 }
 
 void Ogre::TextBoardIn3D::calBoardWH(char*, int)
+
 {
 }
 
 // ---- newObject @ 00eed068
 Ogre::BaseObject* Ogre::TextBoardIn3D::newObject()
+
 {
   return new Ogre::TextBoardIn3D();
 }
 
-void Ogre::TextBoardIn3D::setAlpha(int)
+// ---- setAlpha @ 00eed090
+void Ogre::TextBoardIn3D::setAlpha(int alpha)
+
 {
+  if (alpha > 0xff) {
+    alpha = 0xff;
+  }
+  f0144_u32 = static_cast<unsigned int>(alpha);
 }
 
 void Ogre::TextBoardIn3D::setBounds()
+
 {
 }
 
-void Ogre::TextBoardIn3D::setColor(unsigned int)
+// ---- setColor @ 00eed088
+void Ogre::TextBoardIn3D::setColor(unsigned int color)
+
 {
+  f0140_u32 = color;
 }
 
 void Ogre::TextBoardIn3D::setFontSize(int)
+
 {
 }
 
 void Ogre::TextBoardIn3D::setString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+
 {
 }
 
 void Ogre::TextBoardIn3D::setTextrueName()
+
 {
 }
 
-void Ogre::TextBoardIn3D::setVisible(bool)
+// ---- setVisible @ 00eeccec
+void Ogre::TextBoardIn3D::setVisible(bool visible)
+
 {
+  f0120_u8 = visible ? 1 : 0;
 }
 
 Ogre::RuntimeClass Ogre::TextBoardIn3D::m_RTTI("TextBoardIn3D", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::TextBoardIn3D::newObject);

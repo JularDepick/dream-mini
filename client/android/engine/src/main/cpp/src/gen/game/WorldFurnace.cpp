@@ -34,6 +34,8 @@ void WorldFurnace::onAttachUI()
 
 void WorldFurnace::onDetachUI()
 {
+  f0008_u8 = 0;
+  return;
 }
 
 undefined4 WorldFurnace::onInsertItem(BackPackGrid const&, int, int)

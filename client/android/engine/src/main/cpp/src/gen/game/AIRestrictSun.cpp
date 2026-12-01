@@ -21,10 +21,14 @@ undefined4 AIRestrictSun::willRun()
 
 void AIRestrictSun::start()
 {
+  (*(uint8_t *)((char *)(uintptr_t)f0008_u32 + 0xc0)) = 1;
+  return;
 }
 
 void AIRestrictSun::reset()
 {
+  (*(uint8_t *)((char *)(uintptr_t)f0008_u32 + 0xc0)) = 0;
+  return;
 }
 
 static_assert(sizeof(AIRestrictSun_layout32) == 12, "sizeof mismatch for AIRestrictSun");

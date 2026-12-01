@@ -2,6 +2,18 @@
 // class: physx::Gu::ConvexMesh
 // RTTI chain: physx::Gu::ConvexMesh
 // vtable: 24 slots (104 bytes)
+// 本批落地 8 个 <=15 行函数, 逐函数对照
+// temp/trials/decompile-all/out/physx__Gu__ConvexMesh.c.
+//
+// 布局 (原库 32 位逻辑偏移):
+//   +0x04 / +0x08 无访问点 (第二个子对象从 +8 开始, _ZThn8_ thunk 为证)
+//   +0x0c mReferenceCount   getReferenceCount 读点 / acquireReference 的原子加目标
+//   +0x34 mFlags            isGpuCompatible: >>15 取兼容位; getIndexBuffer 的低 15 位是索引数,
+//                           最高位 (0x8000) 表示索引有 4 字节备份
+//   +0x36 mNbVertices       getNbVertices 唯一读点; getIndexBuffer 里 *15
+//   +0x37 mNbPolygons       getNbPolygons 唯一读点; getVertices 里 *0x14
+//   +0x38 mData             hull 数据块基址 (指针槽); getVertices/getIndexBuffer/isGpuCompatible 都经它
+//   +0x3c..+0x83            无访问点
 #ifndef CODEGEN_PHYSX_GU_CONVEXMESH_H
 #define CODEGEN_PHYSX_GU_CONVEXMESH_H
 #include "gen/prelude.h"
@@ -21,16 +33,16 @@ public:
   virtual ushort isReleasable();  // vt[2]
   virtual ~ConvexMesh();  // vt[3..4]
   virtual bool isKindOf(char const*);  // vt[5]
-  virtual undefined1 getNbVertices();  // vt[6]
-  virtual int getVertices();  // vt[7]
-  virtual int getIndexBuffer();  // vt[8]
-  virtual undefined1 getNbPolygons();  // vt[9]
+  virtual undefined1 getNbVertices() const;  // vt[6]
+  virtual int getVertices() const;  // vt[7]
+  virtual int getIndexBuffer() const;  // vt[8]
+  virtual undefined1 getNbPolygons() const;  // vt[9]
   virtual undefined4 getPolygonData(unsigned int, physx::PxHullPolygon&);  // vt[10]
-  virtual undefined4 getReferenceCount();  // vt[11]
+  virtual undefined4 getReferenceCount() const;  // vt[11]
   virtual void acquireReference();  // vt[12]
   virtual void getMassInformation(float&, physx::PxMat33&, physx::PxVec3&);  // vt[13]
   virtual undefined4 * getLocalBounds();  // vt[14]
-  virtual ushort isGpuCompatible();  // vt[15]
+  virtual ushort isGpuCompatible() const;  // vt[15]
   virtual void exportExtraData(physx::PxSerializationContext&);  // vt[16]
   virtual void onRefCountZero();  // vt[17]
   virtual void requiresObjects(physx::PxProcessPxBaseCallback&);  // vt[18]
@@ -43,89 +55,31 @@ public:
   int * createObject(unsigned char*&, physx::PxDeserializationContext&);  // 0x01502400
   void importExtraData(physx::PxDeserializationContext&);  // 0x01502354
   int load(physx::PxInputStream&);  // 0x01502454
-  // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[1];
-  unsigned short f0001_u16;  // high
-  unsigned char _pad_0003[1];
-  unsigned int f0004_u32;  // guess
-  unsigned int f0008_u32;  // certain
-  unsigned int f000c_u32;  // certain
-  unsigned int f0010_u32;  // certain
-  unsigned int f0014_u32;  // certain
-  unsigned int f0018_u32;  // certain
-  unsigned int f001c_u32;  // certain
-  unsigned int f0020_u32;  // certain
-  unsigned int f0024_u32;  // certain
-  unsigned int f0028_u32;  // certain
-  unsigned int f002c_u32;  // high
-  unsigned int f0030_u32;  // certain
-  unsigned short f0034_u16;  // high
-  unsigned char f0036_u8;  // certain
-  unsigned char f0037_u8;  // certain
-  unsigned int f0038_u32;  // certain
-  unsigned int f003c_u32;  // certain
-  unsigned int f0040_u32;  // certain
-  unsigned int f0044_u32;  // certain
-  unsigned int f0048_u32;  // certain
-  unsigned int f004c_u32;  // certain
-  unsigned int f0050_u32;  // certain
-  unsigned int f0054_u32;  // certain
-  unsigned int f0058_u32;  // certain
-  unsigned int f005c_u32;  // certain
-  unsigned int f0060_u32;  // certain
-  unsigned int f0064_u32;  // certain
-  unsigned int f0068_u32;  // certain
-  unsigned int f006c_u32;  // certain
-  unsigned int f0070_u32;  // certain
-  unsigned int f0074_u32;  // certain
-  unsigned int f0078_u32;  // certain
-  unsigned int f007c_u32;  // certain
-  unsigned int f0080_u32;  // certain
+  // ---- 字段 (原库 32 位逻辑偏移; 64 位下物理偏移 = 逻辑 + 4) ----
+  unsigned int mUnk0004;              // +0x04
+  unsigned int mUnk0008;              // +0x08 第二个子对象 vptr 槽
+  unsigned int mReferenceCount;       // +0x0c
+  unsigned int mUnk0010[9];           // +0x10..+0x33
+  unsigned short mFlags;              // +0x34
+  unsigned char mNbVertices;          // +0x36
+  unsigned char mNbPolygons;          // +0x37
+  unsigned int mData;                 // +0x38 指针槽
+  unsigned int mUnk003c[0x12];        // +0x3c..+0x83
 };
 
-// 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
-// pack(1) so that the compiler does not insert padding of its own: the
-// recovered offsets are the ground truth, not the host ABI.
 #pragma pack(push, 1)
 struct physx_Gu_ConvexMesh_layout32
 {
-  unsigned char _pad_0000[1];
-  unsigned short f0001_u16;
-  unsigned char _pad_0003[1];
-  unsigned int f0004_u32;
-  unsigned int f0008_u32;
-  unsigned int f000c_u32;
-  unsigned int f0010_u32;
-  unsigned int f0014_u32;
-  unsigned int f0018_u32;
-  unsigned int f001c_u32;
-  unsigned int f0020_u32;
-  unsigned int f0024_u32;
-  unsigned int f0028_u32;
-  unsigned int f002c_u32;
-  unsigned int f0030_u32;
-  unsigned short f0034_u16;
-  unsigned char f0036_u8;
-  unsigned char f0037_u8;
-  unsigned int f0038_u32;
-  unsigned int f003c_u32;
-  unsigned int f0040_u32;
-  unsigned int f0044_u32;
-  unsigned int f0048_u32;
-  unsigned int f004c_u32;
-  unsigned int f0050_u32;
-  unsigned int f0054_u32;
-  unsigned int f0058_u32;
-  unsigned int f005c_u32;
-  unsigned int f0060_u32;
-  unsigned int f0064_u32;
-  unsigned int f0068_u32;
-  unsigned int f006c_u32;
-  unsigned int f0070_u32;
-  unsigned int f0074_u32;
-  unsigned int f0078_u32;
-  unsigned int f007c_u32;
-  unsigned int f0080_u32;
+  unsigned char _pad_0000[4];
+  unsigned int mUnk0004;
+  unsigned int mUnk0008;
+  unsigned int mReferenceCount;
+  unsigned int mUnk0010[9];
+  unsigned short mFlags;
+  unsigned char mNbVertices;
+  unsigned char mNbPolygons;
+  unsigned int mData;
+  unsigned int mUnk003c[0x12];
 };
 #pragma pack(pop)
 }

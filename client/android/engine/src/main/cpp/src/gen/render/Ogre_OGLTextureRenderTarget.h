@@ -35,7 +35,7 @@ public:
   // f0009_unknown: width unknown (guess)
   unsigned char _pad_0009[3];
   unsigned int f000c_u32;  // high
-  unsigned char _pad_0010[4];
+  unsigned int f0010_ptr;  // 原库 +0x10 OGLPixelBufferPool* (deleteThis 用)
   unsigned int f0014_u32;  // high
   unsigned int f0018_u32;  // high
   unsigned int f001c_u32;  // guess

@@ -16,13 +16,13 @@ public:
   BroadPhaseBase();
   // ---- virtual functions, in vtable slot order ----
   virtual ~BroadPhaseBase();  // vt[0..1]
-  virtual undefined4 getCaps(physx::PxBroadPhaseCaps&);  // vt[2]
-  virtual undefined4 getNbRegions();  // vt[3]
-  virtual undefined4 getRegions(physx::PxBroadPhaseRegionInfo*, unsigned int, unsigned int);  // vt[4]
+  virtual undefined4 getCaps(physx::PxBroadPhaseCaps&) const;  // vt[2]
+  virtual undefined4 getNbRegions() const;  // vt[3]
+  virtual undefined4 getRegions(physx::PxBroadPhaseRegionInfo*, unsigned int, unsigned int) const;  // vt[4]
   virtual undefined4 addRegion(physx::PxBroadPhaseRegion const&, bool, physx::PxBounds3 const*, float const*);  // vt[5]
   virtual undefined4 removeRegion(unsigned int);  // vt[6]
-  virtual undefined4 getNbOutOfBoundsObjects();  // vt[7]
-  virtual undefined4 getOutOfBoundsObjects();  // vt[8]
+  virtual undefined4 getNbOutOfBoundsObjects() const;  // vt[7]
+  virtual undefined4 getOutOfBoundsObjects() const;  // vt[8]
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

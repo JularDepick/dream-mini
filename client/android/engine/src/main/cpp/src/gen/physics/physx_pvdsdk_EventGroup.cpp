@@ -6,6 +6,7 @@ physx::pvdsdk::EventGroup::EventGroup()
 {
 }
 
+// ---- ~EventGroup @ 0x01628ffc ----
 physx::pvdsdk::EventGroup::~EventGroup()
 {
 }

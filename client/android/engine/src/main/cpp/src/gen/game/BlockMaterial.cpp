@@ -418,8 +418,24 @@ bool BlockMaterial::isSameType(int, int)
   return (bool)0;
 }
 
-void BlockMaterial::setBlockSettingAttState(int, bool)
+void BlockMaterial::setBlockSettingAttState(int arg1, bool arg2)
 {
+  uint32_t uVar1 = 0;
+  uVar1 = f00a0_u32;
+  if ((((int32_t)uVar1) < 0))
+  {
+    uVar1 = 0xff;
+  }
+  if ((arg2 == 0))
+  {
+    uVar1 = (uVar1 & (~(arg1)));
+  }
+  else
+  {
+    uVar1 = (uVar1 | arg1);
+  }
+  f00a0_u32 = uVar1;
+  return;
 }
 
 unsigned int BlockMaterial::m_DigLuckBuff = 0;

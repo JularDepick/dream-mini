@@ -17,10 +17,14 @@ ContainerDriverSeat::~ContainerDriverSeat()
 
 void ContainerDriverSeat::onAttachUI()
 {
+  f0008_u8 = 1;
+  return;
 }
 
 void ContainerDriverSeat::onDetachUI()
 {
+  f0008_u8 = 0;
+  return;
 }
 
 void ContainerDriverSeat::enterWorld(World*)

@@ -1275,7 +1275,7 @@ TouchControl::TouchControl(Ogre::UIRenderer *pRenderer, PlayerControl *pPlayer)
   __m<uint32_t>(&this->f03d4_u32) = 0x6c;
 }
 
-// ~TouchControl @ 00a4c498
+// ---- ~TouchControl @ 00a4c498
 TouchControl::~TouchControl()
 {
     intptr_t iVar1;
@@ -1681,7 +1681,7 @@ void TouchControl::GetDpadValue(float& fX, float& fY)
   fY = fNx + fNx;
 }
 
-// CheckColorCursor @ 00a4b5bc
+// ---- CheckColorCursor @ 00a4b5bc
 void TouchControl::CheckColorCursor()
 {
     intptr_t iVar1;
@@ -1786,9 +1786,34 @@ void TouchControl::CheckColorCursor()
     return;
 }
 
-undefined4 TouchControl::GetAxis(int)
+// ---- GetAxis @ 00a51014
+// 竖轴(0): 'W'(0x57) -> 1.0f, 'S'(0x53) -> -1.0f; 横轴(1): 'D'(0x44) -> 1.0f, 'A'(0x41) -> -1.0f;
+// 其余轴号或未按键 -> 0. 查表用 0x1c 的 map<char,bool>::operator[] (缺失即插 false 结点).
+// 池值 -1.0f 取自原镜像 0x00a51144 = 0xbf800000 (十进制字面量不可写).
+// 注意原库对同一键查两次: 第二次必命中第一次插入的 false 结点, 这正是 S/A 分支返回 -1.0f 的路径,
+// 合并成单次查表会改变结果.
+undefined4 TouchControl::GetAxis(int nAxis)
 {
-  return (undefined4)0;
+  TouchRbTree32 &tKey = tcTree(this, 0x1c);
+  if (nAxis == 1) {
+    if (tcR8(tcMapByteAt(tKey, 'D') + 0x11) != 0) {
+      return 0x3f800000u;
+    }
+    if (tcR8(tcMapByteAt(tKey, 'A') + 0x11) == 0) {
+      return 0;
+    }
+    return 0xbf800000u;
+  }
+  if (nAxis != 0) {
+    return 0;
+  }
+  if (tcR8(tcMapByteAt(tKey, 'W') + 0x11) != 0) {
+    return 0x3f800000u;
+  }
+  if (tcR8(tcMapByteAt(tKey, 'S') + 0x11) != 0) {
+    return 0xbf800000u;
+  }
+  return 0;
 }
 
 // ---- GetRockerTouchDy @ 00a4b5ac
@@ -1798,12 +1823,13 @@ float TouchControl::GetRockerTouchDy()
   return (float)(int)tcR32(tcSelf(this) + 0x26c);
 }
 
+// ---- IsInControl @ 00a4ac8c (未还原: 250 行方向命中判定, 依赖 10 余处池常量与 GetScreenUIScale)
 uint TouchControl::IsInControl(int, int, int&)
 {
   return (uint)0;
 }
 
-// IsInLeftOrRight @ 00a4a598
+// ---- IsInLeftOrRight @ 00a4a598
 void TouchControl::IsInLeftOrRight(int n1, int n2, float f3)
 {
     intptr_t iVar1;
@@ -1834,7 +1860,7 @@ void TouchControl::IsInLeftOrRight(int n1, int n2, float f3)
     return;
 }
 
-// RotateCamera @ 00a4a92c
+// ---- RotateCamera @ 00a4a92c
 void TouchControl::RotateCamera()
 {
     uintptr_t uVar1;
@@ -1864,7 +1890,7 @@ void TouchControl::RotateCamera()
     return;
 }
 
-// addBeforeDir @ 00a4a9c8
+// ---- addBeforeDir @ 00a4a9c8
 void TouchControl::addBeforeDir()
 {
     if (__m<uint32_t>(&this->f0190_u32) << 0x1f < 0) {
@@ -1878,7 +1904,7 @@ void TouchControl::addBeforeDir()
     return;
 }
 
-// canOnclick @ 00a4aae0
+// ---- canOnclick @ 00a4aae0
 bool TouchControl::canOnclick()
 {
     bool bVar1;
@@ -1900,7 +1926,7 @@ bool TouchControl::canOnclick()
     return (bool)(bVar1);
 }
 
-// canPunch @ 00a4ab28
+// ---- canPunch @ 00a4ab28
 bool TouchControl::canPunch()
 {
     bool bVar1;
@@ -1925,7 +1951,7 @@ bool TouchControl::canPunch()
     return (bool)(bVar1);
 }
 
-// isLockCamera @ 00a4aa84
+// ---- isLockCamera @ 00a4aa84
 bool TouchControl::isLockCamera()
 {
     intptr_t iVar1;
@@ -1950,7 +1976,7 @@ bool TouchControl::isLockCamera()
     return (bool)(bVar4);
 }
 
-// isRockerMode @ 00a4ab7c
+// ---- isRockerMode @ 00a4ab7c
 undefined1 TouchControl::isRockerMode()
 {
     uint64_t uVar1;
@@ -1964,7 +1990,7 @@ undefined1 TouchControl::isRockerMode()
     return (undefined1)(__m<uint8_t>(&this->f018b_u8));
 }
 
-// isShowRocker @ 00a4aa10
+// ---- isShowRocker @ 00a4aa10
 char TouchControl::isShowRocker()
 {
     char cVar1;
@@ -2644,7 +2670,7 @@ void TouchControl::renderDigProgress(float fDt)
   return;
 }
 
-// renderNoviceUIEffect @ 00a4a9c4
+// ---- renderNoviceUIEffect @ 00a4a9c4
 void TouchControl::renderNoviceUIEffect()
 {
     return;
@@ -3085,14 +3111,14 @@ void TouchControl::renderUI(bool bSkipAim, void *pTexture)
   return;
 }
 
-// setAccumulatorState @ 00a4b23c
+// ---- setAccumulatorState @ 00a4b23c
 void TouchControl::setAccumulatorState(float f1)
 {
     __m<uint32_t>(&this->f01bc_u32) = f1;
     return;
 }
 
-// setBasketBallLockState @ 00a4c344
+// ---- setBasketBallLockState @ 00a4c344
 void TouchControl::setBasketBallLockState(bool b1, float f2, float f3)
 {
     __m<uint8_t>(&this->f01c0_u8) = (char)b1;
@@ -3106,21 +3132,21 @@ void TouchControl::setBasketBallLockState(bool b1, float f2, float f3)
     return;
 }
 
-// setReversalY @ 00a4b574
+// ---- setReversalY @ 00a4b574
 void TouchControl::setReversalY(int n1)
 {
     __m<uint8_t>(&this->f0188_u8) = (uint8_t)((uintptr_t)((n1 >> 0x1f) - n1) >> 0x1f);
     return;
 }
 
-// setRockerControl @ 00a4b594
+// ---- setRockerControl @ 00a4b594
 void TouchControl::setRockerControl(int n1)
 {
     __m<uint8_t>(&this->f018b_u8) = (uint8_t)((uintptr_t)((n1 >> 0x1f) - n1) >> 0x1f);
     return;
 }
 
-// setSensitivity @ 00a4b548
+// ---- setSensitivity @ 00a4b548
 void TouchControl::setSensitivity(int n1)
 {
     uintptr_t uVar1;
@@ -3132,14 +3158,14 @@ void TouchControl::setSensitivity(int n1)
     return;
 }
 
-// setSensitivity2 @ 00a4b56c
+// ---- setSensitivity2 @ 00a4b56c
 void TouchControl::setSensitivity2(float f1)
 {
     __m<uint32_t>(&this->f0184_u32) = f1;
     return;
 }
 
-// setSightModel @ 00a4b584
+// ---- setSightModel @ 00a4b584
 void TouchControl::setSightModel(int n1)
 {
     __m<uint8_t>(&this->f0189_u8) = (uint8_t)((uintptr_t)((n1 >> 0x1f) - n1) >> 0x1f);
@@ -3455,7 +3481,7 @@ void TouchControl::setVehicleControlUI()
   return;
 }
 
-// showOperateUI @ 00a4b5a4
+// ---- showOperateUI @ 00a4b5a4
 void TouchControl::showOperateUI(bool b1)
 {
     __m<uint8_t>(&this->f018e_u8) = b1;
@@ -3576,7 +3602,7 @@ void TouchControl::tick()
   return;
 }
 
-// triggerHeadshotTip @ 00a4b244
+// ---- triggerHeadshotTip @ 00a4b244
 void TouchControl::triggerHeadshotTip()
 {
     uintptr_t uVar1;
@@ -3589,7 +3615,7 @@ void TouchControl::triggerHeadshotTip()
     return;
 }
 
-// triggerNormalshotTip @ 00a4b26c
+// ---- triggerNormalshotTip @ 00a4b26c
 void TouchControl::triggerNormalshotTip()
 {
     uintptr_t uVar1;

@@ -2,6 +2,21 @@
 // class: physx::Gu::TriangleMesh
 // RTTI chain: physx::Gu::TriangleMesh
 // vtable: 27 slots (116 bytes)
+// 本批落地 9 个 <=15 行函数, 逐函数对照
+// temp/trials/decompile-all/out/physx__Gu__TriangleMesh.c.
+//
+// 布局 (原库 32 位逻辑偏移, 均来自本类函数体的立即数):
+//   +0x04 / +0x08 无访问点 (第二个子对象起点在 +8, 见 _ZThn8_ thunk)
+//   +0x0c mReferenceCount    getReferenceCount 唯一读点; acquireReference 的原子加目标
+//   +0x10 mNbVertices        getNbVertices
+//   +0x14 mNbTriangles       getNbTriangles
+//   +0x18 mVertices          getVertices 返回槽值 (不在这里解引用)
+//   +0x1c mTriangles         getTriangles 返回槽值
+//   +0x20..+0x3c            无访问点
+//   +0x40 mFlags             getTriangleMeshFlags: ldrb [this+0x40]
+//   +0x44 mMaterialIndices   getTriangleMaterialIndex: 非空时按 u16 数组索引
+//   +0x48 mTrianglesRemap    getTrianglesRemap 返回槽值
+//   +0x4c..+0x60            无访问点
 #ifndef CODEGEN_PHYSX_GU_TRIANGLEMESH_H
 #define CODEGEN_PHYSX_GU_TRIANGLEMESH_H
 #include "gen/prelude.h"
@@ -21,17 +36,17 @@ public:
   virtual ushort isReleasable();  // vt[2]
   virtual ~TriangleMesh();  // vt[3..4]
   virtual bool isKindOf(char const*);  // vt[5]
-  virtual undefined4 getNbVertices();  // vt[6]
-  virtual undefined4 getVertices();  // vt[7]
+  virtual undefined4 getNbVertices() const;  // vt[6]
+  virtual undefined4 getVertices() const;  // vt[7]
   virtual void getVerticesForModification();  // vt[8]
   virtual undefined4 * refitBVH();  // vt[9]
-  virtual undefined4 getNbTriangles();  // vt[10]
-  virtual undefined4 getTriangles();  // vt[11]
-  virtual void getTriangleMeshFlags();  // vt[12]
-  virtual undefined4 getTrianglesRemap();  // vt[13]
-  virtual undefined2 getTriangleMaterialIndex(unsigned int);  // vt[14]
+  virtual undefined4 getNbTriangles() const;  // vt[10]
+  virtual undefined4 getTriangles() const;  // vt[11]
+  virtual void getTriangleMeshFlags() const;  // vt[12]
+  virtual undefined4 getTrianglesRemap() const;  // vt[13]
+  virtual undefined2 getTriangleMaterialIndex(unsigned int) const;  // vt[14]
   virtual undefined4 * getLocalBounds();  // vt[15]
-  virtual undefined4 getReferenceCount();  // vt[16]
+  virtual undefined4 getReferenceCount() const;  // vt[16]
   virtual void acquireReference();  // vt[17]
   virtual void exportExtraData(physx::PxSerializationContext&);  // vt[18]
   virtual void requiresObjects(physx::PxProcessPxBaseCallback&);  // vt[19]
@@ -44,71 +59,40 @@ public:
   virtual void onRefCountZero_vt26();  // vt[26]
   // ---- non-virtual member functions ----
   void importExtraData(physx::PxDeserializationContext&);  // 0x01604600
-  // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[1];
-  unsigned short f0001_u16;  // high
-  unsigned char _pad_0003[1];
-  unsigned int f0004_u32;  // high
-  unsigned int f0008_u32;  // certain
-  unsigned int f000c_u32;  // certain
-  unsigned int f0010_u32;  // high
-  unsigned int f0014_u32;  // certain
-  unsigned int f0018_u32;  // certain
-  unsigned int f001c_u32;  // certain
-  unsigned int f0020_u32;  // certain
-  unsigned int f0024_u32;  // certain
-  unsigned int f0028_u32;  // certain
-  unsigned int f002c_u32;  // certain
-  unsigned int f0030_u32;  // certain
-  unsigned int f0034_u32;  // certain
-  unsigned int f0038_u32;  // certain
-  unsigned int f003c_u32;  // certain
-  unsigned char f0040_u8;  // high
-  unsigned char _pad_0041[3];
-  unsigned int f0044_u32;  // certain
-  unsigned int f0048_u32;  // certain
-  unsigned int f004c_u32;  // certain
-  unsigned int f0050_u32;  // certain
-  unsigned int f0054_u32;  // certain
-  unsigned int f0058_u32;  // certain
-  unsigned int f005c_u32;  // certain
-  unsigned int f0060_u32;  // certain
+  // ---- 字段 (原库 32 位逻辑偏移; 64 位下物理偏移 = 逻辑 + 4) ----
+  unsigned int mUnk0004;              // +0x04
+  unsigned int mUnk0008;              // +0x08 第二个子对象 vptr 槽
+  unsigned int mReferenceCount;       // +0x0c
+  int mNbVertices;                    // +0x10
+  int mNbTriangles;                   // +0x14
+  unsigned int mVertices;             // +0x18 指针槽
+  unsigned int mTriangles;            // +0x1c 指针槽
+  unsigned int mUnk0020[8];           // +0x20..+0x3f
+  unsigned char mFlags;               // +0x40
+  unsigned char mUnk0041[3];          // +0x41..+0x43
+  unsigned int mMaterialIndices;      // +0x44 指针槽
+  unsigned int mTrianglesRemap;       // +0x48 指针槽
+  unsigned int mUnk004c[6];           // +0x4c..+0x63
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
-// pack(1) so that the compiler does not insert padding of its own: the
-// recovered offsets are the ground truth, not the host ABI.
 #pragma pack(push, 1)
 struct physx_Gu_TriangleMesh_layout32
 {
-  unsigned char _pad_0000[1];
-  unsigned short f0001_u16;
-  unsigned char _pad_0003[1];
-  unsigned int f0004_u32;
-  unsigned int f0008_u32;
-  unsigned int f000c_u32;
-  unsigned int f0010_u32;
-  unsigned int f0014_u32;
-  unsigned int f0018_u32;
-  unsigned int f001c_u32;
-  unsigned int f0020_u32;
-  unsigned int f0024_u32;
-  unsigned int f0028_u32;
-  unsigned int f002c_u32;
-  unsigned int f0030_u32;
-  unsigned int f0034_u32;
-  unsigned int f0038_u32;
-  unsigned int f003c_u32;
-  unsigned char f0040_u8;
-  unsigned char _pad_0041[3];
-  unsigned int f0044_u32;
-  unsigned int f0048_u32;
-  unsigned int f004c_u32;
-  unsigned int f0050_u32;
-  unsigned int f0054_u32;
-  unsigned int f0058_u32;
-  unsigned int f005c_u32;
-  unsigned int f0060_u32;
+  unsigned char _pad_0000[4];
+  unsigned int mUnk0004;
+  unsigned int mUnk0008;
+  unsigned int mReferenceCount;
+  int mNbVertices;
+  int mNbTriangles;
+  unsigned int mVertices;
+  unsigned int mTriangles;
+  unsigned int mUnk0020[8];
+  unsigned char mFlags;
+  unsigned char mUnk0041[3];
+  unsigned int mMaterialIndices;
+  unsigned int mTrianglesRemap;
+  unsigned int mUnk004c[6];
 };
 #pragma pack(pop)
 }

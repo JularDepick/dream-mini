@@ -37,8 +37,10 @@ bool RecoverState::isSameAnimal(ClientActor*)
   return (bool)0;
 }
 
-void RecoverState::setRecoverAnimal(ClientActor*)
+void RecoverState::setRecoverAnimal(ClientActor* arg1)
 {
+  f0048_u32 = (uint32_t)(uintptr_t)arg1;
+  return;
 }
 
 void RecoverState::updateRecoverState(float, float)

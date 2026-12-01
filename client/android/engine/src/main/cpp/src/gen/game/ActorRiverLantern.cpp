@@ -63,8 +63,10 @@ void ActorRiverLantern::create(int, World*, int, int, int)
 {
 }
 
-void ActorRiverLantern::init(int)
+void ActorRiverLantern::init(int arg1)
 {
+  f01bc_u32 = arg1;
+  return;
 }
 
 static_assert(sizeof(ActorRiverLantern_layout32) == 452, "sizeof mismatch for ActorRiverLantern");

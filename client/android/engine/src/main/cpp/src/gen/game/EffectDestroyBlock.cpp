@@ -16,6 +16,14 @@ EffectDestroyBlock::~EffectDestroyBlock()
 
 void EffectDestroyBlock::tick()
 {
+  int32_t iVar1 = 0;
+  iVar1 = (((int32_t)f0018_u32) + 1);
+  f0018_u32 = iVar1;
+  if ((((int32_t)f001c_u32) <= iVar1))
+  {
+    f0004_u8 = 1;
+  }
+  return;
 }
 
 void EffectDestroyBlock::update(float)

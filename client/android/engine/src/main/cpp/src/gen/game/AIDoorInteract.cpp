@@ -25,10 +25,25 @@ void AIDoorInteract::continueRun()
 
 void AIDoorInteract::start()
 {
+  int32_t iVar1 = 0;
+  int32_t iVar2 = 0;
+  f001c_u8 = 0;
+  iVar1 = (*(int32_t *)((char *)(uintptr_t)f0008_u32 + 0xa8));
+  iVar2 = (*(int32_t *)((char *)(uintptr_t)iVar1 + 0x44));
+  f0020_u32 = ((((int32_t)f0010_u32) + 0x32) - (*(int32_t *)((char *)(uintptr_t)iVar1 + 0x3c)));
+  f0024_u32 = ((((int32_t)f0018_u32) + 0x32) - iVar2);
+  return;
 }
 
 void AIDoorInteract::update()
 {
+  int32_t iVar1 = 0;
+  iVar1 = (*(int32_t *)((char *)(uintptr_t)f0008_u32 + 0xa8));
+  if ((((((((int32_t)f0010_u32) + 0x32) - (*(int32_t *)((char *)(uintptr_t)iVar1 + 0x3c))) * ((int32_t)f0020_u32)) + (((((int32_t)f0018_u32) + 0x32) - (*(int32_t *)((char *)(uintptr_t)iVar1 + 0x44))) * ((int32_t)f0024_u32))) < 0))
+  {
+    f001c_u8 = 1;
+  }
+  return;
 }
 
 ushort * AIDoorInteract::findUsableDoor(WCoord&)

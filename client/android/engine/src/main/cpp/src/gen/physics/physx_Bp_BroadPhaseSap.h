@@ -24,17 +24,17 @@ public:
   virtual undefined4 removeRegion(unsigned int);  // vt[6]
   virtual undefined4 getNbOutOfBoundsObjects();  // vt[7]
   virtual undefined4 getOutOfBoundsObjects();  // vt[8]
-  virtual undefined4 getType();  // vt[9]
+  virtual undefined4 getType() const;  // vt[9]
   virtual void destroy();  // vt[10]
   virtual void update(unsigned int, physx::PxcScratchAllocator*, physx::Bp::BroadPhaseUpdateData const&, physx::PxBaseTask*, physx::PxBaseTask*);  // vt[11]
   virtual void fetchBroadPhaseResults(physx::PxBaseTask*);  // vt[12]
-  virtual undefined4 getNbCreatedPairs();  // vt[13]
+  virtual undefined4 getNbCreatedPairs() const;  // vt[13]
   virtual undefined4 getCreatedPairs();  // vt[14]
-  virtual undefined4 getNbDeletedPairs();  // vt[15]
+  virtual undefined4 getNbDeletedPairs() const;  // vt[15]
   virtual undefined4 getDeletedPairs();  // vt[16]
   virtual void freeBuffers();  // vt[17]
   virtual void shiftOrigin(physx::PxVec3 const&, physx::PxBounds3 const*, float const*);  // vt[18]
-  virtual undefined4 getBroadPhasePairs();  // vt[19]
+  virtual undefined4 getBroadPhasePairs() const;  // vt[19]
   virtual void deletePairs();  // vt[20]
   virtual void singleThreadedUpdate(physx::PxcScratchAllocator*, physx::Bp::BroadPhaseUpdateData const&);  // vt[21]
   // ---- non-virtual member functions ----
@@ -47,9 +47,34 @@ public:
   void resizeBuffers();  // 0x0131c6f0
   undefined4 setUpdateData(physx::Bp::BroadPhaseUpdateData const&);  // 0x0131bbac
   void update();  // 0x0131de18
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x1c0];
+  // ---- fields (按本类函数体的立即数还原, 32 位镜像偏移) ----
+  unsigned char _unknown_0004[0xe8];  // +0x04..+0xeb 本批无访问点
+  unsigned int mBroadPhasePairs;      // +0xec 广相对表槽
+  unsigned char _unknown_00f0[0x10];  // +0xf0..+0xff
+  unsigned int mCreatedPairs;         // +0x100 新建对数组槽
+  unsigned int mNbCreatedPairs;       // +0x104
+  unsigned char _unknown_0108[4];     // +0x108
+  unsigned int mDeletedPairs;         // +0x10c 删除对数组槽
+  unsigned int mNbDeletedPairs;       // +0x110
+  unsigned char _unknown_0114[0xac];  // +0x114..+0x1bf
 };
+
+// 32 位目标布局: 字段偏移在 .cpp 里断言.
+#pragma pack(push, 1)
+struct physx_Bp_BroadPhaseSap_layout32
+{
+  unsigned char _pad_0000[4];
+  unsigned char _pad_0004[0xe8];
+  unsigned int mBroadPhasePairs;
+  unsigned char _pad_00f0[0x10];
+  unsigned int mCreatedPairs;
+  unsigned int mNbCreatedPairs;
+  unsigned char _pad_0108[4];
+  unsigned int mDeletedPairs;
+  unsigned int mNbDeletedPairs;
+  unsigned char _pad_0114[0xac];
+};
+#pragma pack(pop)
 }
 
 }

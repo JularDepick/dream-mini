@@ -61,8 +61,19 @@ void ActorBall::onClear()
 {
 }
 
-void ActorBall::moveToPosition(WCoord const&, Ogre::Quaternion&, int)
+void ActorBall::moveToPosition(WCoord const& arg1, Ogre::Quaternion& arg2, int arg3)
 {
+  int32_t iVar1 = 0;
+  iVar1 = ((int32_t)f00a8_ptr);
+  (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0x138)) = arg3;
+  (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0x13c)) = (*(uint32_t *)&arg1);
+  (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0x140)) = (((uint32_t *)&arg1)[1]);
+  (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0x144)) = (((uint32_t *)&arg1)[2]);
+  (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0x148)) = (*(uint32_t *)&arg2);
+  (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0x14c)) = (((uint32_t *)&arg2)[1]);
+  (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0x150)) = (((uint32_t *)&arg2)[2]);
+  (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0x154)) = (((uint32_t *)&arg2)[3]);
+  return;
 }
 
 undefined4 ActorBall::leftClickInteract(ClientPlayer*)

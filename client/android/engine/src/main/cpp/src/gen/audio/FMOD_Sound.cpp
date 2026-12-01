@@ -5,26 +5,32 @@
 // class: FMOD::Sound
 #include "gen/audio/FMOD_Sound.h"
 
+// ---- Sound @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 FMOD::Sound::Sound()
 {
 }
 
+// ---- getLength @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::Sound::getLength(unsigned int*, unsigned int)
 {
 }
 
+// ---- getMode @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::Sound::getMode(unsigned int*)
 {
 }
 
+// ---- release @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::Sound::release()
 {
 }
 
+// ---- setMode @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::Sound::setMode(unsigned int)
 {
 }
 
+// ---- setUserData @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::Sound::setUserData(void*)
 {
 }

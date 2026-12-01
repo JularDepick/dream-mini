@@ -20,6 +20,8 @@ void AITarget::continueRun()
 
 void AITarget::start()
 {
+  f0010_u32 = 0;
+  return;
 }
 
 void AITarget::reset()

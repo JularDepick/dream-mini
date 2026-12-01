@@ -3,86 +3,112 @@
 #include "gen/render/Ogre_RoleController.h"
 
 Ogre::RoleController::RoleController()
+
 {
 }
 
 Ogre::RoleController::~RoleController()
+
 {
 }
 
 void Ogre::RoleController::onShapeHit(physx::PxControllerShapeHit const&)
+
 {
 }
 
+// ---- onControllerHit @ 00b1a098
 void Ogre::RoleController::onControllerHit(physx::PxControllersHit const&)
+
 {
+  // 原库空实现.
 }
 
+// ---- onObstacleHit @ 00b1a09c
 void Ogre::RoleController::onObstacleHit(physx::PxControllerObstacleHit const&)
+
 {
+  // 原库空实现.
 }
 
 void Ogre::RoleController::getBehaviorFlags(physx::PxShape const&, physx::PxActor const&)
+
 {
 }
 
 void Ogre::RoleController::getBehaviorFlags(physx::PxController const&)
+
 {
 }
 
 void Ogre::RoleController::getBehaviorFlags(physx::PxObstacle const&)
+
 {
 }
 
 bool Ogre::RoleController::GetActorFlag(physx::PxActorFlag::Enum)
+
 {
   return (bool)0;
 }
 
 undefined4 Ogre::RoleController::GetHalfHeight()
+
 {
   return (undefined4)0;
 }
 
 undefined4 * Ogre::RoleController::GetPosition()
+
 {
   return 0;
 }
 
 undefined4 Ogre::RoleController::GetRadius()
+
 {
   return (undefined4)0;
 }
 
 void Ogre::RoleController::Move(Ogre::Vector3 const&, float, bool)
+
 {
 }
 
 void Ogre::RoleController::SetActorFlag(physx::PxActorFlag::Enum, bool)
+
 {
 }
 
 void Ogre::RoleController::SetCCTFlag()
+
 {
 }
 
-void Ogre::RoleController::SetMassLimit(int)
+// ---- SetMassLimit @ 00b1b934
+void Ogre::RoleController::SetMassLimit(int limit)
+
 {
+  f000c_u32 = static_cast<unsigned int>(limit);
 }
 
 void Ogre::RoleController::SetPosition(Ogre::Vector3 const&)
+
 {
 }
 
 void Ogre::RoleController::SetUserData(void*)
+
 {
 }
 
 void Ogre::RoleController::defaultCCTInteraction(physx::PxControllerShapeHit const&)
+
 {
 }
 
 void Ogre::RoleController::init(physx::PxController*, void*)
+
 {
 }
 

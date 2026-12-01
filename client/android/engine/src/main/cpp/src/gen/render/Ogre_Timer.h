@@ -17,7 +17,7 @@ public:
   // ---- non-virtual member functions ----
   int getMicroseconds();  // 0x00eadb8c
   void getMicrosecondsCPU();  // 0x00eadbf0
-  void getMilliseconds();  // 0x00eadb84
+  int getMilliseconds();  // 0x00eadb84, 原库直接尾转发 getSystemTick 的返回值
   void getMillisecondsCPU();  // 0x00eadbc0
   // 静态判据: 0x00eadb0c 的函数体完全不读 this (只用全局基准 timeval 与 gettimeofday),
   // 调用点 (RandomGenerator::reset / getMilliseconds) 也不传 this.

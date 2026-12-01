@@ -15,6 +15,7 @@ int * physx::PxsDefaultMemoryManager::createHostMemoryAllocator(unsigned int)
   return 0;
 }
 
+// ---- createDeviceMemoryAllocator @ 0x012ffd58 ----
 undefined4 physx::PxsDefaultMemoryManager::createDeviceMemoryAllocator(unsigned int)
 {
   return (undefined4)0;

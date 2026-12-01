@@ -372,10 +372,9 @@ void RakNet::PacketLogger::FormatLine(char* p1, char const* p2, char const* p3, 
 // ---- LogHeader @ 01014b9c
 void RakNet::PacketLogger::LogHeader()
 {
-  uintptr_t x1 = 0;
-  uintptr_t x2 = 0;
-  uintptr_t x3 = 0;
-  __unres();
+  // 0x01014b9c: 只有一处虚调用, 槽字节 0x6c = vt[27] AddToLog; 实参是 .rodata 的 48 字节表头
+  // (镜像 0x01a8a588), 无格式符, 原样下传.
+  this->AddToLog("Clock,S|R,Typ,Reliable#,Frm #,PktID,BitLn,Time  ");
   return;
 }
 
@@ -499,15 +498,11 @@ undefined4 RakNet::PacketLogger::BaseIDTOString(unsigned char n1)
 // ---- DestroyInstance @ 01014fd0
 void RakNet::PacketLogger::DestroyInstance(RakNet::PacketLogger* p1)
 {
-  if (((uintptr_t)this) != 0) {
-  if (((uint32_t)__unres()) == (uintptr_t)(__unres() + 0x1014fe2)) {
-  ~__unres();
-  __unres(((uintptr_t)this));
+  if (p1 == 0) {
+    return;
   }
-  else {
-  __unres();
-  }
-  }
+  // 同 TCPInterface::DestroyInstance: 删除析构槽自比较等价于经由具名虚析构 delete.
+  delete p1;
   return;
 }
 

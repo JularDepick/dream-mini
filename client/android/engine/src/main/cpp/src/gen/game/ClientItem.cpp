@@ -141,8 +141,10 @@ void ClientItem::searchForOtherItemsNearby()
 {
 }
 
-void ClientItem::setPickOnce(bool)
+void ClientItem::setPickOnce(bool arg1)
 {
+  f0210_u8 = arg1;
+  return;
 }
 
 void ClientItem::setServerID(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

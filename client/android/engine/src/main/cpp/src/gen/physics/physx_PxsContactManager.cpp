@@ -10,6 +10,7 @@ physx::PxsContactManager::PxsContactManager(physx::PxsContext*, unsigned int)
 {
 }
 
+// ---- ~PxsContactManager @ 0x012fccc4 ----
 physx::PxsContactManager::~PxsContactManager()
 {
 }

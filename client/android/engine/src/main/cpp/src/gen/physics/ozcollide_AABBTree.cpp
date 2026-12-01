@@ -10,6 +10,7 @@ ozcollide::AABBTree::AABBTree(ozcollide::AABBTREE_LEAFTYPE, int)
 {
 }
 
+// ---- ~AABBTree @ 0x01186f4c ----
 ozcollide::AABBTree::~AABBTree()
 {
 }

@@ -2,6 +2,8 @@
 // class: RakNet::RNS2_Berkley
 #include "gen/net/RakNet_RNS2_Berkley.h"
 #include "gen/net/netrt.h"
+#include <sys/socket.h>
+#include <fcntl.h>
 
 // ---- RNS2_Berkley @ 01015ff0
 RakNet::RNS2_Berkley::RNS2_Berkley()
@@ -288,9 +290,9 @@ undefined4 RakNet::RNS2_Berkley::RecvFromLoopInt()
 // ---- SetBroadcastSocket @ 01015d50
 void RakNet::RNS2_Berkley::SetBroadcastSocket(int n1)
 {
-  uint32_t auStack_c[4];
-  auStack_c[0] = n1;
-  __unres(__nf<uint32_t>(this, 0x24),1,6,((uintptr_t)auStack_c),4);
+  // 0x01015d50: setsockopt(fd, SOL_SOCKET=1, SO_BROADCAST=6, &value, 4).
+  int value = n1;
+  ::setsockopt((int)__nf<uint32_t>(this, 0x24), 1, 6, &value, 4);
   return;
 }
 
@@ -303,19 +305,18 @@ void RakNet::RNS2_Berkley::SetDoNotFragment(int n1)
 // ---- SetIPHdrIncl @ 01015d6c
 void RakNet::RNS2_Berkley::SetIPHdrIncl(int n1)
 {
-  uint32_t auStack_c[4];
-  auStack_c[0] = n1;
-  __unres(__nf<uint32_t>(this, 0x24),0,3,((uintptr_t)auStack_c),4);
+  // 0x01015d6c: setsockopt(fd, IPPROTO_IP=0, IP_HDRINCL=3, &value, 4).
+  int value = n1;
+  ::setsockopt((int)__nf<uint32_t>(this, 0x24), 0, 3, &value, 4);
   return;
 }
 
 // ---- SetNonBlockingSocket @ 01015d3c
 void RakNet::RNS2_Berkley::SetNonBlockingSocket(unsigned long n1)
 {
-  uintptr_t x2 = 0;
-  uintptr_t x3 = 0;
+  // 0x01015d3c: fcntl(fd, F_SETFL=4, O_NONBLOCK=0x800).
   if (n1 != 0) {
-  __unres(__nf<uint32_t>(this, 0x24),4,0x800,x3,x3);
+    ::fcntl((int)__nf<uint32_t>(this, 0x24), 4, 0x800);
   }
   return;
 }

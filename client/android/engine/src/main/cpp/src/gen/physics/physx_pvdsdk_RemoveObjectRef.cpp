@@ -6,6 +6,7 @@ physx::pvdsdk::RemoveObjectRef::RemoveObjectRef()
 {
 }
 
+// ---- ~RemoveObjectRef @ 0x01628fb4 ----
 physx::pvdsdk::RemoveObjectRef::~RemoveObjectRef()
 {
 }

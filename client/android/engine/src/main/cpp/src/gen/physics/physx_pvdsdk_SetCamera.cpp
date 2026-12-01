@@ -6,6 +6,7 @@ physx::pvdsdk::SetCamera::SetCamera()
 {
 }
 
+// ---- ~SetCamera @ 0x01628fa0 ----
 physx::pvdsdk::SetCamera::~SetCamera()
 {
 }

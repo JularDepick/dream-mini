@@ -2,6 +2,25 @@
 // class: physx::NpArticulationLink
 #include "gen/physics/physx_NpArticulationLink.h"
 
+#include "gen/physics/physx_ptr_slot.h"
+
+#include <stddef.h>
+#include <string.h>
+
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+
+#define PHYSX_CLASS_SIZE(l) (((l) - 4 + sizeof(void*) + sizeof(void*) - 1) & ~(sizeof(void*) - 1))
+
+static_assert(sizeof(physx::NpArticulationLink) == PHYSX_CLASS_SIZE(0x180), "NpArticulationLink size");
+static_assert(offsetof(physx::NpArticulationLink, mCore) == 0x38 - 4 + sizeof(void*), "mCore");
+static_assert(offsetof(physx::NpArticulationLink, mLinearDamping) == 0xb8 - 4 + sizeof(void*), "mLinearDamping");
+static_assert(offsetof(physx::NpArticulationLink, mBody) == 0xf0 - 4 + sizeof(void*), "mBody");
+static_assert(offsetof(physx::NpArticulationLink, mFlags) == 0x13c - 4 + sizeof(void*), "mFlags");
+static_assert(offsetof(physx::NpArticulationLink, mArticulation) == 0x140 - 4 + sizeof(void*), "mArticulation");
+static_assert(offsetof(physx::NpArticulationLink, mChildren) == 0x160 - 4 + sizeof(void*), "mChildren");
+static_assert(offsetof(physx::NpArticulationLink, mLinkIndex) == 0x16c - 4 + sizeof(void*), "mLinkIndex");
+static_assert(offsetof(physx::NpArticulationLink, mInboundJointDof) == 0x170 - 4 + sizeof(void*), "mInboundJointDof");
+
 physx::NpArticulationLink::NpArticulationLink()
 {
 }
@@ -33,9 +52,8 @@ bool physx::NpArticulationLink::isKindOf(char const*)
   return (bool)0;
 }
 
-undefined4 physx::NpArticulationLink::getType()
-{
-  return (undefined4)0;
+undefined4 physx::NpArticulationLink::getType(){
+  return 2;
 }
 
 int physx::NpArticulationLink::NpActorTemplate()
@@ -165,18 +183,34 @@ void physx::NpArticulationLink::setLinearDamping(float)
 {
 }
 
-undefined4 physx::NpArticulationLink::getLinearDamping()
-{
-  return (undefined4)0;
+float physx::NpArticulationLink::getLinearDamping() const{
+  if ((mFlags & 4u) != 0)
+  {
+    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + 0x6c);
+  }
+  const unsigned char* body = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mBody));
+  if (body == 0 || body[0x1f] != 1)
+  {
+    return mLinearDamping;
+  }
+  return *reinterpret_cast<const float*>(body + 0x30);
 }
 
 void physx::NpArticulationLink::setAngularDamping(float)
 {
 }
 
-undefined4 physx::NpArticulationLink::getAngularDamping()
-{
-  return (undefined4)0;
+float physx::NpArticulationLink::getAngularDamping() const{
+  if ((mFlags & 8u) != 0)
+  {
+    return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + 0x70);
+  }
+  const unsigned char* body = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mBody));
+  if (body == 0 || body[0x1f] != 1)
+  {
+    return mAngularDamping;
+  }
+  return *reinterpret_cast<const float*>(body + 0x34);
 }
 
 void physx::NpArticulationLink::NpRigidBodyTemplate_vt39()
@@ -274,34 +308,39 @@ uint physx::NpArticulationLink::NpRigidBodyTemplate_vt61()
   return (uint)0;
 }
 
-undefined4 physx::NpArticulationLink::getArticulation()
-{
-  return (undefined4)0;
+undefined4 physx::NpArticulationLink::getArticulation() const{
+  return mArticulation;
 }
 
-undefined4 physx::NpArticulationLink::getInboundJoint()
-{
-  return (undefined4)0;
+undefined4 physx::NpArticulationLink::getInboundJoint() const{
+  return mInboundJoint;
 }
 
-undefined4 physx::NpArticulationLink::getInboundJointDof()
-{
-  return (undefined4)0;
+undefined4 physx::NpArticulationLink::getInboundJointDof() const{
+  return mInboundJointDof;
 }
 
-undefined4 physx::NpArticulationLink::getNbChildren()
-{
-  return (undefined4)0;
+undefined4 physx::NpArticulationLink::getNbChildren() const{
+  return mNbChildren;
 }
 
-undefined4 physx::NpArticulationLink::getLinkIndex()
-{
-  return (undefined4)0;
+undefined4 physx::NpArticulationLink::getLinkIndex() const{
+  return mLinkIndex;
 }
 
-uint physx::NpArticulationLink::getChildren(physx::PxArticulationLink**, unsigned int, unsigned int)
-{
-  return (uint)0;
+uint physx::NpArticulationLink::getChildren(physx::PxArticulationLink** userBuffer, unsigned int bufferSize, unsigned int startIndex) const{
+  unsigned int nb = mNbChildren - startIndex;
+  nb &= ~(unsigned int)((int)nb >> 31);
+  if (bufferSize <= nb)
+  {
+    nb = bufferSize;
+  }
+  if (nb != 0)
+  {
+    const unsigned char* src = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mChildren));
+    memcpy(userBuffer, src + startIndex * 4u, nb << 2);
+  }
+  return nb;
 }
 
 void physx::NpArticulationLink::exportExtraData(physx::PxSerializationContext&)
@@ -328,9 +367,8 @@ void physx::NpArticulationLink::NpRigidActorTemplate_vt73()
 {
 }
 
-undefined4 physx::NpArticulationLink::isSubordinate()
-{
-  return (undefined4)0;
+undefined4 physx::NpArticulationLink::isSubordinate() const{
+  return 1;
 }
 
 void physx::NpArticulationLink::setGlobalPose(physx::PxTransform const&)

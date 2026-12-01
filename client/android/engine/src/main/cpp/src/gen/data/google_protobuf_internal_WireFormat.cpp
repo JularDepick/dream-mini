@@ -89,8 +89,7 @@ inline long long WireZigZagDecode64(unsigned long long value)
 }
 
 // 原库读 message_set_wire_format 的口径: Descriptor::options() 的 MessageOptions 对象
-// +0x38 处一个布尔. 树内 MessageOptions 还是 struct-extract 骨架 (字段按 fNNNN_u8 具名),
-// 该字节落在 f0038_u8, 语义名未定, 但偏移与宽度都与原库一致, 故按同一字节判真假.
+// +0x38 处一个布尔. MessageOptions 本批已具名 (message_set_wire_format_ 在 0x38), 直接按名取用.
 inline bool WireMessageSetWireFormat(google::protobuf::Descriptor const *descriptor)
 {
   google::protobuf::MessageOptions const *options = descriptor->options();
@@ -98,7 +97,7 @@ inline bool WireMessageSetWireFormat(google::protobuf::Descriptor const *descrip
   {
     return false;
   }
-  return options->f0038_u8 != 0;
+  return options->message_set_wire_format_;
 }
 
 // 原库读 FieldOptions::packed 的口径: options 对象 +0x2c 处一个布尔, 树内落在 f002c_u8.

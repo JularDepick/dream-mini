@@ -1098,6 +1098,7 @@ void ResourceCenter::AddResToLibs(int nId,
 // ---- reqSetGoodsChosen @ 00a41e94 / reqSetGoodsBlack @ 00a41e98
 // 原库两个函数体只有一句 return (空体), 保留具名入口.
 void ResourceCenter::reqSetGoodsChosen(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool) {}
+// ---- reqSetGoodsBlack @ 00a41e98
 void ResourceCenter::reqSetGoodsBlack(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool) {}
 
 // ---- clearResItemInfoHashMap @ 00a42ba8
@@ -2596,6 +2597,7 @@ void ResourceCenter::setResClassInfo(
   (void)mapTarget;
 }
 
+// ---- setResClassInfo @ ---- (未还原: 原库无该重载符号, 骨架空实现)
 void ResourceCenter::setResClassInfo(
     FBSave::ResourceClassInfo const *pRecord, ResourceDefineType eType, int nSelector,
     _cg_tmpl_std_map_ResourceDefineType_std_vector_ResourceFolderSetInfo_std_allocator_ResourceFolderSetInfo_std_less_ResourceDefineType_std_allocator_std_pair_ResourceDefineType_const_std_vector_ResourceFolderSetInfo_std_allocator_ResourceFolderSetInfo

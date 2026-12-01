@@ -115,7 +115,7 @@ static int stub_PlayerInputHelper_func_0x0097e0f8(...) { return 0; }
 static int stub_PlayerInputHelper_func_0x0097e3b2(...) { return 0; }
 static int stub_PlayerInputHelper_func_0x0185ead8(...) { return 0; }
 
-// PlayerInputHelper @ 0097c294
+// ---- PlayerInputHelper @ 0097c294
 PlayerInputHelper::PlayerInputHelper()
 {
     uintptr_t uVar1;
@@ -131,7 +131,7 @@ PlayerInputHelper::PlayerInputHelper()
     return;
 }
 
-// PlayerInputHelper @ 0097c294
+// ---- PlayerInputHelper @ 0097c294
 PlayerInputHelper::PlayerInputHelper(PlayerControl* p1)
 {
     uintptr_t uVar1;
@@ -147,11 +147,13 @@ PlayerInputHelper::PlayerInputHelper(PlayerControl* p1)
     return;
 }
 
+// ---- KeyBanInVehicleMode @ 0097c2b8 (未还原: 52 行, 依赖 PlayerControl/ActorVehicleAssemble/ContainerDriverSeat)
 int PlayerInputHelper::KeyBanInVehicleMode()
 {
   return (int)0;
 }
 
+// ---- onUpdate @ 0097c3c4 (未还原: 774 行主更新, 依赖 ClientManager/PCControl 全域)
 void PlayerInputHelper::onUpdate(float)
 {
 }

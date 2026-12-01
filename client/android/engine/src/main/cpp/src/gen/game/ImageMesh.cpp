@@ -14,8 +14,13 @@ ImageMesh::~ImageMesh()
 {
 }
 
-void ImageMesh::update(unsigned int)
+void ImageMesh::update(unsigned int arg1)
 {
+  if (((-(1)) < ((int32_t)f0140_u32)))
+  {
+    f0140_u32 = (arg1 + ((int32_t)f0140_u32));
+  }
+  return;
 }
 
 void ImageMesh::updateWorldCache()

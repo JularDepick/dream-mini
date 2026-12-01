@@ -25,10 +25,20 @@ void AIFlyLoveBlock::continueRun()
 
 void AIFlyLoveBlock::start()
 {
+  int32_t iVar1 = 0;
+  (*(uint8_t *)((char *)(uintptr_t)f0030_u32 + 0x134)) = 1;
+  iVar1 = ((int32_t)f0030_u32);
+  (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0x118)) = f0010_u32;
+  (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0x11c)) = f0014_u32;
+  (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0x120)) = f0018_u32;
+  (*(uint32_t *)((char *)(uintptr_t)f0030_u32 + 0x158)) = ((*(uint32_t *)((char *)(uintptr_t)f0030_u32 + 0x158)) | 0x800);
+  return;
 }
 
 void AIFlyLoveBlock::reset()
 {
+  f002c_u32 = f0028_u32;
+  return;
 }
 
 undefined4 AIFlyLoveBlock::getMotionType()

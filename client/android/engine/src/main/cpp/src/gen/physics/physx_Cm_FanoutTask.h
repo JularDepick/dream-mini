@@ -18,14 +18,22 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~FanoutTask();  // vt[0..1]
   virtual void run();  // vt[2]
-  virtual undefined4 getName();  // vt[3]
+  virtual undefined4 getName() const;  // vt[3]
   virtual void addReference();  // vt[4]
   virtual void removeReference();  // vt[5]
-  virtual undefined4 getReference();  // vt[6]
+  virtual undefined4 getReference() const;  // vt[6]
   virtual void release();  // vt[7]
   virtual void runInternal();  // vt[8]
   // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x70];
+  // ---- 字段 (原库 32 位逻辑偏移; 64 位下物理偏移 = 逻辑 + 4) ----
+  unsigned int mUnk0004[4];   // +0x04..+0x13
+  unsigned int mReference;    // +0x14 引用计数 (原库 atomicIncrement 目标)
+  unsigned int mName;         // +0x18 指针槽 (任务名)
+  unsigned int mUnk001c[0x10];// +0x1c..+0x5b
+  unsigned char mFlag;        // +0x5c
+  unsigned char mUnk005d[3];  // +0x5d..+0x5f
+  unsigned int mMutex;        // +0x60 指针槽
+  unsigned int mUnk0064[3];   // +0x64..+0x6f
 };
 }
 

@@ -3,48 +3,65 @@
 #include "gen/render/Ogre_NormalSceneRenderer.h"
 
 Ogre::NormalSceneRenderer::NormalSceneRenderer()
+
 {
 }
 
 Ogre::NormalSceneRenderer::~NormalSceneRenderer()
+
 {
 }
 
+// ---- onLostDevice @ 00e6fda4
 void Ogre::NormalSceneRenderer::onLostDevice()
+
 {
+  // 原库空实现.
 }
 
+// ---- onRestoreDevice @ 00e6fda8
 void Ogre::NormalSceneRenderer::onRestoreDevice()
+
 {
+  // 原库空实现.
 }
 
 void Ogre::NormalSceneRenderer::doRender()
+
 {
 }
 
 
 int Ogre::NormalSceneRenderer::allocCameraShakeChannel(float)
+
 {
   return (int)0;
 }
 
+// ---- clearClipPlane @ 00e6feec
 void Ogre::NormalSceneRenderer::clearClipPlane()
+
 {
+  f0280_u32 = 0;
 }
 
 void Ogre::NormalSceneRenderer::freeCameraShakeChannel(int)
+
 {
 }
 
 void Ogre::NormalSceneRenderer::setCameraShake(int, float, Ogre::Vector3 const&)
+
 {
 }
 
 void Ogre::NormalSceneRenderer::setClipPlane(unsigned int, float*)
+
 {
 }
 
 void Ogre::NormalSceneRenderer::shakeCamera(Ogre::Vector3 const&)
+
 {
 }
 

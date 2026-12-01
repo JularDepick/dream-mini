@@ -459,8 +459,9 @@ undefined4* physx::Scb::Body::getGlobalInertiaTensorInverse() const
   const float* m;
   if ((mSyncFlags & 2u) == 0)
   {
-    m = reinterpret_cast<float const*>(static_cast<uintptr_t>(
-        static_cast<unsigned int>(const_cast<physx::Scb::Body*>(this)->bodyCore().getInverseInertia())));
+    // 原库 puVar15 = BodyCore::getInverseInertia(...) 即指向那 3 个 float 的指针.
+    m = reinterpret_cast<float const*>(
+        &const_cast<physx::Scb::Body*>(this)->bodyCore().getInverseInertia());
   }
   else
   {

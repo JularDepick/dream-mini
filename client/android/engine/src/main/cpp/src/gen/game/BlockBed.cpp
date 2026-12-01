@@ -56,8 +56,10 @@ void BlockBed::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, floa
 {
 }
 
-void BlockBed::ignoreCheckUpBlockWhenNotify(bool)
+void BlockBed::ignoreCheckUpBlockWhenNotify(bool arg1)
 {
+  f00a8_u8 = arg1;
+  return;
 }
 
 void BlockBed::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)

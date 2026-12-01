@@ -4,6 +4,7 @@
  * 再虚析构 +0x04 处持有的一个 Observer 对象. 这里用容器成员承接, 销毁由容器自身完成. */
 #include "gen/input/VirtualInput.h"
 
+// ---- VirtualInput @ ---- (原库无构造符号, 只有析构 0x00a3dabc)
 VirtualInput::VirtualInput()
 {
 }

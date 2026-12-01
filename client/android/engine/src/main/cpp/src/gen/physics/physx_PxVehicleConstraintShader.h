@@ -14,16 +14,18 @@ public:
 
   void getBinaryMetaData(physx::PxOutputStream&);  // 0x013a89c8
   undefined4 getConstantBlock();  // 0x013eff8c
-  void getExternalReference(unsigned int&);  // 0x013eeea4
+  void getExternalReference(unsigned int&);  // 0x013eeea4 写 1
   undefined4 getPrep();  // 0x013eff84
   undefined4 getSerializable();  // 0x013eeeb0
   void onComShift(unsigned int);  // 0x013eee8c
   void onConstraintRelease();  // 0x013f1474
   void onOriginShift(physx::PxVec3 const&);  // 0x013eee90
-  int prepareData();  // 0x013eee94
+  void* prepareData();  // 0x013eee94 原库 add r0,#4; bx lr
   undefined4 updatePvdProperties(physx::pvdsdk::PvdDataStream&, physx::PxConstraint const*, physx::PxPvdUpdateType::Enum);  // 0x013eee9c
   int vehicleSuspLimitConstraintSolverPrep(physx::Px1DConstraint*, physx::PxVec3&, unsigned int, physx::PxConstraintInvMassScale&, void const*, physx::PxTransform const&, physx::PxTransform const&, bool, physx::PxVec3&, physx::PxVec3&);  // 0x013eeeb8
   void visualiseConstraint(physx::PxConstraintVisualizer&, void const*, physx::PxTransform const&, physx::PxTransform const&, unsigned int);  // 0x013eff80
+  // 原库 D1 @ 0x013eee88 是空体; 这里显式声明以便保留符号.
+  ~PxVehicleConstraintShader();
 };
 }
 

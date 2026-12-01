@@ -6,6 +6,7 @@ physx::pvdsdk::BeginSection::BeginSection()
 {
 }
 
+// ---- ~BeginSection @ 0x01628fac ----
 physx::pvdsdk::BeginSection::~BeginSection()
 {
 }

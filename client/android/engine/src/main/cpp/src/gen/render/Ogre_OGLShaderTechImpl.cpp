@@ -3,10 +3,12 @@
 #include "gen/render/Ogre_OGLShaderTechImpl.h"
 
 Ogre::OGLShaderTechImpl::OGLShaderTechImpl()
+
 {
 }
 
 Ogre::OGLShaderTechImpl::~OGLShaderTechImpl()
+
 {
 }
 
@@ -18,48 +20,73 @@ Ogre::OGLShaderTechImpl::~OGLShaderTechImpl()
 
 
 undefined4 Ogre::OGLShaderTechImpl::isParamUsed(Ogre::ShaderParamUsage)
+
 {
   return (undefined4)0;
 }
 
 void Ogre::OGLShaderTechImpl::getSamplerIndex(char const*)
+
 {
 }
 
 void Ogre::OGLShaderTechImpl::beginPass(Ogre::ShaderContext*)
+
 {
 }
 
+// ---- endPass @ 00f88528
 void Ogre::OGLShaderTechImpl::endPass()
+
 {
+  // 原库空实现.
 }
 
+// ---- setConstant#0 @ 00f8852c
 void Ogre::OGLShaderTechImpl::setConstant(char const*, void const*, Ogre::ShaderParamType, unsigned int)
+
 {
+  // 原库空实现.
 }
 
+// ---- setConstant#1 @ 00f8852c
 void Ogre::OGLShaderTechImpl::setConstant(Ogre::ShaderParamUsage, void const*, Ogre::ShaderParamType, unsigned int)
+
 {
+  // 原库空实现.
 }
 
+// ---- setTexture#0 @ 00f88530
 void Ogre::OGLShaderTechImpl::setTexture(char const*, Ogre::HardwarePixelBuffer*, int)
+
 {
+  // 原库空实现.
 }
 
+// ---- setTexture#1 @ 00f88530
 void Ogre::OGLShaderTechImpl::setTexture(Ogre::ShaderParamUsage, Ogre::HardwarePixelBuffer*, int)
+
 {
+  // 原库空实现.
 }
 
 void Ogre::OGLShaderTechImpl::initProgram()
+
 {
 }
 
+// ---- begin @ 00f88520
 void Ogre::OGLShaderTechImpl::begin()
+
 {
+  // 原库空实现 (GLES2 状态由 OGLState 管理).
 }
 
+// ---- end @ 00f88524
 void Ogre::OGLShaderTechImpl::end()
+
 {
+  // 原库空实现.
 }
 
 static_assert(sizeof(Ogre::Ogre_OGLShaderTechImpl_layout32) == 232, "sizeof mismatch for Ogre::OGLShaderTechImpl");

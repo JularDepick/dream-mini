@@ -10,6 +10,7 @@ physx::Bp::PersistentPairs::~PersistentPairs()
 {
 }
 
+// ---- update @ 0x01306f0c ----
 undefined4 physx::Bp::PersistentPairs::update(physx::Bp::AABBManager&, physx::Bp::BpCacheData*)
 {
   return (undefined4)0;

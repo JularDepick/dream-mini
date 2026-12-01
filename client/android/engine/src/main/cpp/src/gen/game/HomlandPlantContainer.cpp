@@ -55,16 +55,20 @@ void HomlandPlantContainer::initData(FarmLandData)
 {
 }
 
-void HomlandPlantContainer::setDisplay(bool)
+void HomlandPlantContainer::setDisplay(bool arg1)
 {
+  f0084_u8 = arg1;
+  return;
 }
 
 void HomlandPlantContainer::setHarvestEffectOffset(WCoord)
 {
 }
 
-void HomlandPlantContainer::setIsBeHarvest(bool)
+void HomlandPlantContainer::setIsBeHarvest(bool arg1)
 {
+  f00a0_u8 = arg1;
+  return;
 }
 
 void HomlandPlantContainer::setText3DPos(WCoord)

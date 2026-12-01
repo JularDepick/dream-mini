@@ -1010,8 +1010,10 @@ int ClientMob::selectNearMob(int, int, int)
   return (int)0;
 }
 
-void ClientMob::setCollarColor(int)
+void ClientMob::setCollarColor(int arg1)
 {
+  f0218_u32 = arg1;
+  return;
 }
 
 void ClientMob::setColor(int)
@@ -1034,8 +1036,10 @@ void ClientMob::setHomeLandServerId(_cg_tmpl_std_basic_string_char_std_char_trai
 {
 }
 
-void ClientMob::setImmuneToFire(int)
+void ClientMob::setImmuneToFire(int arg1)
 {
+  (*(uint32_t *)((char *)(uintptr_t)f00b0_ptr + 0x14)) = arg1;
+  return;
 }
 
 void ClientMob::setRandWildmanName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

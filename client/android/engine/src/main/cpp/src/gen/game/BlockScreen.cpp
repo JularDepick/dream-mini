@@ -65,8 +65,10 @@ undefined4 BlockScreen::getDrawType()
   return (undefined4)0;
 }
 
-void BlockScreen::ignoreCheckUpBlockWhenNotify(bool)
+void BlockScreen::ignoreCheckUpBlockWhenNotify(bool arg1)
 {
+  f00b4_u8 = arg1;
+  return;
 }
 
 void BlockScreen::getBaseTexName(char*, BlockDef const*, int&)

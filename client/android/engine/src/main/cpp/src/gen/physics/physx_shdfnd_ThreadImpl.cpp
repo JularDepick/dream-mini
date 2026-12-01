@@ -14,8 +14,10 @@ physx::shdfnd::ThreadImpl::~ThreadImpl()
 {
 }
 
+// ---- getDefaultStackSize @ 0x016338e4 ----
 undefined4 physx::shdfnd::ThreadImpl::getDefaultStackSize()
 {
+
   return (undefined4)0;
 }
 
@@ -31,9 +33,11 @@ undefined4 physx::shdfnd::ThreadImpl::getPriority(unsigned int)
 {
   return (undefined4)0;
 }
+// ---- getSize @ 0x0163356c ----
 
 undefined4 physx::shdfnd::ThreadImpl::getSize()
 {
+
   return (undefined4)0;
 }
 

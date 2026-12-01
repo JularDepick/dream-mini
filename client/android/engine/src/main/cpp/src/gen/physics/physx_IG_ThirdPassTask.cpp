@@ -10,6 +10,7 @@ physx::IG::ThirdPassTask::ThirdPassTask(unsigned long long, physx::IG::SimpleIsl
 {
 }
 
+// ---- ~ThirdPassTask @ 0x0130377c ----
 physx::IG::ThirdPassTask::~ThirdPassTask()
 {
 }

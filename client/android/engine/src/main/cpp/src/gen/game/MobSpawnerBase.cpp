@@ -29,6 +29,17 @@ void MobSpawnerBase::onEnterWorld(World*)
 
 void MobSpawnerBase::onLeaveWorld()
 {
+  if ((((int32_t)f002c_u32) != 0))
+  {
+    (*(uint8_t *)((char *)(uintptr_t)f002c_u32 + 4)) = 1;
+    f002c_u32 = 0;
+  }
+  if ((((int32_t)f0030_u32) != 0))
+  {
+    (*(uint8_t *)((char *)(uintptr_t)f0030_u32 + 4)) = 1;
+    f0030_u32 = 0;
+  }
+  return;
 }
 
 void MobSpawnerBase::updateSpawn()

@@ -6,6 +6,7 @@ physx::Cooking::Cooking()
 {
 }
 
+// ---- ~Cooking @ 0x0119262c ----
 physx::Cooking::~Cooking()
 {
 }
@@ -23,8 +24,10 @@ int physx::Cooking::getParams()
   return (int)0;
 }
 
+// ---- platformMismatch @ 0x01192624 ----
 undefined4 physx::Cooking::platformMismatch()
 {
+
   return (undefined4)0;
 }
 

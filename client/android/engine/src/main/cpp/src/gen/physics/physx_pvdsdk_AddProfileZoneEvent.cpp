@@ -6,6 +6,7 @@ physx::pvdsdk::AddProfileZoneEvent::AddProfileZoneEvent()
 {
 }
 
+// ---- ~AddProfileZoneEvent @ 0x01628f94 ----
 physx::pvdsdk::AddProfileZoneEvent::~AddProfileZoneEvent()
 {
 }

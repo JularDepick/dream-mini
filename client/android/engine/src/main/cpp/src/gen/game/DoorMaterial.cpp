@@ -80,8 +80,10 @@ undefined4 DoorMaterial::getPhisicMeshBitWithWorld(World*, WCoord const&, int&, 
   return (undefined4)0;
 }
 
-void DoorMaterial::ignoreCheckUpBlockWhenNotify(bool)
+void DoorMaterial::ignoreCheckUpBlockWhenNotify(bool arg1)
 {
+  f00ac_u8 = arg1;
+  return;
 }
 
 void DoorMaterial::getBaseTexName(char*, BlockDef const*, int&)

@@ -43,8 +43,10 @@ undefined4 MiniCodeManager::getRTInputMode()
   return (undefined4)0;
 }
 
-void MiniCodeManager::allowFlying(bool)
+void MiniCodeManager::allowFlying(bool arg1)
 {
+  f0026_u8 = arg1;
+  return;
 }
 
 void MiniCodeManager::asynRespond(char const*)
@@ -305,24 +307,48 @@ void MiniCodeManager::setAutoSaveFlagLong(bool)
 {
 }
 
-void MiniCodeManager::setChannel(int)
+void MiniCodeManager::setChannel(int arg1)
 {
+  f0040_u32 = arg1;
+  return;
 }
 
-void MiniCodeManager::setJimuRunning(bool)
+void MiniCodeManager::setJimuRunning(bool arg1)
 {
+  f000c_u8 = arg1;
+  return;
 }
 
-void MiniCodeManager::setMapLoadingState(int)
+void MiniCodeManager::setMapLoadingState(int arg1)
 {
+  f0054_u32 = arg1;
+  return;
 }
 
-void MiniCodeManager::setMouseFilter(bool, int)
+void MiniCodeManager::setMouseFilter(bool arg1, int arg2)
 {
+  if ((arg2 == 0))
+  {
+    f0020_u8 = arg1;
+    f0021_u8 = arg1;
+  }
+  else
+    if ((arg2 == 1))
+    {
+      f0020_u8 = arg1;
+    }
+    else
+      if ((arg2 == 2))
+      {
+        f0021_u8 = arg1;
+      }
+  return;
 }
 
-void MiniCodeManager::setPlayerBackpackPriority(int)
+void MiniCodeManager::setPlayerBackpackPriority(int arg1)
 {
+  f0128_u32 = arg1;
+  return;
 }
 
 void MiniCodeManager::setPlayerInitInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
@@ -347,8 +373,11 @@ void MiniCodeManager::setRTInputMode(int, bool)
 {
 }
 
-void MiniCodeManager::setRenderTexBuff(char*, int)
+void MiniCodeManager::setRenderTexBuff(char* arg1, int arg2)
 {
+  f0108_u32 = (uint32_t)(uintptr_t)arg1;
+  f010c_u32 = arg2;
+  return;
 }
 
 void MiniCodeManager::setRule(int, bool)
@@ -359,8 +388,10 @@ void MiniCodeManager::setTime(float)
 {
 }
 
-void MiniCodeManager::setTimerId(int)
+void MiniCodeManager::setTimerId(int arg1)
 {
+  f00c8_u32 = arg1;
+  return;
 }
 
 void MiniCodeManager::setView(int, bool)
@@ -371,8 +402,16 @@ void MiniCodeManager::setWeather(int)
 {
 }
 
-void MiniCodeManager::setWindowState(int)
+void MiniCodeManager::setWindowState(int arg1)
 {
+  uint32_t uVar1 = 0;
+  uVar1 = 0;
+  if ((((int32_t)f0110_u32) == 0))
+  {
+    uVar1 = arg1;
+  }
+  f0094_u32 = uVar1;
+  return;
 }
 
 void MiniCodeManager::showFloatingMsg(char const*)

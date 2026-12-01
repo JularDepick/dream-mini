@@ -108,16 +108,33 @@ void SkyPlane::loadSkyColor(Ogre::TextureData*)
 {
 }
 
-void SkyPlane::setCloudDensity(int)
+void SkyPlane::setCloudDensity(int arg1)
 {
+  if ((((int32_t)arg1) < 0x100))
+  {
+    arg1 = (arg1 & (((int32_t)(~(arg1))) >> 0x1f));
+  }
+  else
+  {
+    arg1 = 0xff;
+  }
+  f034c_u32 = (0xff - arg1);
+  return;
 }
 
-void SkyPlane::setCloudGenFullSpeed(bool)
+void SkyPlane::setCloudGenFullSpeed(bool arg1)
 {
+  if ((((int32_t)f03a0_u32) != 0))
+  {
+    (*(uint8_t *)((char *)(uintptr_t)f03a0_u32 + 0x78)) = arg1;
+  }
+  return;
 }
 
-void SkyPlane::setMoonPhrase(int)
+void SkyPlane::setMoonPhrase(int arg1)
 {
+  f032c_u32 = ((int32_t)arg1 % (int32_t)8);
+  return;
 }
 
 void SkyPlane::update(float)

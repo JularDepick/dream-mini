@@ -3,71 +3,92 @@
 #include "gen/render/Ogre_OGLPixelBufferPool.h"
 
 Ogre::OGLPixelBufferPool::OGLPixelBufferPool()
+
 {
 }
 
 Ogre::OGLPixelBufferPool::OGLPixelBufferPool(Ogre::OGLRenderSystem*, Ogre::HardwareBufferUsage, Ogre::TextureDesc const&)
+
 {
 }
 
 Ogre::OGLPixelBufferPool::~OGLPixelBufferPool()
+
 {
 }
 
 int * Ogre::OGLPixelBufferPool::newPixelBuffer()
+
 {
   return 0;
 }
 
+// ---- lock @ 00f86eb4
 undefined4 Ogre::OGLPixelBufferPool::lock(Ogre::HardwarePixelBuffer*, unsigned int, Ogre::HardwareBufferLockOpt, Ogre::LockResult&)
+
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- unlock @ 00f86eb8
 void Ogre::OGLPixelBufferPool::unlock(Ogre::HardwarePixelBuffer*, unsigned int)
+
 {
+  // 原库空实现.
 }
 
 void Ogre::OGLPixelBufferPool::loadSurfaceData(Ogre::HardwarePixelBuffer*, unsigned int, Ogre::SurfaceData*)
+
 {
 }
 
 int Ogre::OGLPixelBufferPool::createRenderTarget(Ogre::HardwarePixelBuffer*, unsigned int, int, int, bool)
+
 {
   return (int)0;
 }
 
 int Ogre::OGLPixelBufferPool::createDepthStencil(Ogre::HardwarePixelBuffer*, unsigned int)
+
 {
   return (int)0;
 }
 
 void Ogre::OGLPixelBufferPool::createPixelBufferSysTexture(Ogre::OGLHardwarePixelBuffer*)
+
 {
 }
 
 void Ogre::OGLPixelBufferPool::getSupportedParam(Ogre::HardwareBufferUsage, Ogre::TextureDesc const&)
+
 {
 }
 
 void Ogre::OGLPixelBufferPool::getSurfaceSize(unsigned int, unsigned int&, unsigned int&)
+
 {
 }
 
+// ---- onLostDevice @ 00f87294
 void Ogre::OGLPixelBufferPool::onLostDevice()
+
 {
+  // 原库空实现.
 }
 
 undefined4 Ogre::OGLPixelBufferPool::onResetDevice()
+
 {
   return (undefined4)0;
 }
 
 void Ogre::OGLPixelBufferPool::releasePixelBufferSysTexture(Ogre::OGLHardwarePixelBuffer*, bool)
+
 {
 }
 
 void Ogre::OGLPixelBufferPool::releaseRenderTarget(_cg_ns_Ogre_OGLTextureRenderTarget*)
+
 {
 }
 

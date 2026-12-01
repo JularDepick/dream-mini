@@ -80,8 +80,10 @@ void UndoOperationManager::saveSetBlockOperation(WCoord, int, int, int, int)
 {
 }
 
-void UndoOperationManager::setSwitchOpen(bool)
+void UndoOperationManager::setSwitchOpen(bool arg1)
 {
+  f0048_u8 = arg1;
+  return;
 }
 
 void UndoOperationManager::undo()

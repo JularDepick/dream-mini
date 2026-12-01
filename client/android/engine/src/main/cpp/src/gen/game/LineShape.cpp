@@ -37,16 +37,28 @@ void LineShape::CopyMembers(LineShape*)
 {
 }
 
-void LineShape::SetCircle(int, int, int)
+void LineShape::SetCircle(int arg1, int arg2, int arg3)
 {
+  f00a0_u32 = 2;
+  f00b4_u32 = arg1;
+  f00b8_u32 = arg2;
+  f00c0_u32 = arg3;
+  f00bc_u32 = arg3;
+  return;
 }
 
 void LineShape::SetColor(int, int, int, int)
 {
 }
 
-void LineShape::SetLine(int, int, int, int)
+void LineShape::SetLine(int arg1, int arg2, int arg3, int arg4)
 {
+  f00a0_u32 = 1;
+  f00b4_u32 = arg1;
+  f00b8_u32 = arg2;
+  f00bc_u32 = (arg3 - arg1);
+  f00c0_u32 = (arg4 - arg2);
+  return;
 }
 
 void LineShape::drawClipSegment(int, int, int, int, unsigned long)

@@ -50,8 +50,18 @@ int * CTriggerPositionToolManager::GetDataByUUID(unsigned int)
   return 0;
 }
 
-void CTriggerPositionToolManager::Init(int)
+void CTriggerPositionToolManager::Init(int arg1)
 {
+  if ((arg1 < 0))
+  {
+    f000c_u32 = 0;
+  }
+  else
+  {
+    f000c_u32 = arg1;
+  }
+  f0040_u8 = 0;
+  return;
 }
 
 undefined1 CTriggerPositionToolManager::IsNeedSave()
@@ -75,8 +85,20 @@ void CTriggerPositionToolManager::ShowEffect(bool)
 {
 }
 
-void CTriggerPositionToolManager::UpdatePreviewPos(WCoord&)
+void CTriggerPositionToolManager::UpdatePreviewPos(WCoord& arg1)
 {
+  if ((((int32_t)f0030_u32) < 6))
+  {
+    f0030_u32 = (((int32_t)f0030_u32) + 1);
+  }
+  else
+  {
+    f0030_u32 = 0;
+    f0018_u32 = (*(uint32_t *)&arg1);
+    f001c_u32 = (((uint32_t *)&arg1)[1]);
+    f0020_u32 = (((uint32_t *)&arg1)[2]);
+  }
+  return;
 }
 
 int CTriggerPositionToolManager::getCount()
@@ -96,6 +118,8 @@ int CTriggerPositionToolManager::getPositionByIndex(int, int)
 
 void CTriggerPositionToolManager::gotoToolMode()
 {
+  f0030_u32 = 0;
+  return;
 }
 
 static_assert(sizeof(CTriggerPositionToolManager_layout32) == 88, "sizeof mismatch for CTriggerPositionToolManager");

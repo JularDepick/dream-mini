@@ -6,11 +6,9 @@
 // ---- UDPConnectionResult @ 00862cd0
 UDPConnectionResult::UDPConnectionResult()
 {
-  uintptr_t x1 = 0;
-  int32_t iVar1 = 0;
-  iVar1 = __unres();
-  __nf<uint32_t>(this, 0x4) = x1;
-  // 未还原: *param_1 = *(int *)(iVar1 + 0x862cd8) + 8;
+  // 反编译头部写 vptr = _ZTV + 8 由编译器自动完成 (类带虚析构), 这里不再重写;
+  // 本体只剩 f0004 清零.
+  this->f0004_u32 = 0;
   return;
 }
 

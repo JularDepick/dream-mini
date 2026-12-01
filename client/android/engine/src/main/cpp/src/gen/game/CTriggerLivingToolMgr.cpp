@@ -86,8 +86,10 @@ void CTriggerLivingToolMgr::loadLivingToolData(long long, World*)
 {
 }
 
-void CTriggerLivingToolMgr::onEnterWorld(World*)
+void CTriggerLivingToolMgr::onEnterWorld(World* arg1)
 {
+  f0048_ptr = (uint32_t)(uintptr_t)arg1;
+  return;
 }
 
 undefined4 CTriggerLivingToolMgr::saveLivingToolData()

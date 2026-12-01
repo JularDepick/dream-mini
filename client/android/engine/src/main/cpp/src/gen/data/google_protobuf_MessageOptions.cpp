@@ -10,8 +10,10 @@ google::protobuf::MessageOptions::MessageOptions(google::protobuf::MessageOption
 {
 }
 
+// ---- ~MessageOptions @ 0x0165503c
 google::protobuf::MessageOptions::~MessageOptions()
 {
+  SharedDtor();
 }
 
 
@@ -51,9 +53,10 @@ int google::protobuf::MessageOptions::SerializeWithCachedSizesToArray(unsigned c
   return (int)0;
 }
 
+// ---- GetCachedSize @ 0x0164bbc4
 undefined4 google::protobuf::MessageOptions::GetCachedSize() const
 {
-  return (undefined4)0;
+  return (undefined4)cached_size_;
 }
 
 void google::protobuf::MessageOptions::CopyFrom(google::protobuf::Message const&)
@@ -66,8 +69,10 @@ void google::protobuf::MessageOptions::MergeFrom(google::protobuf::Message const
 
 
 
-void google::protobuf::MessageOptions::SetCachedSize(int) const
+// ---- SetCachedSize @ 0x0164c0a8
+void google::protobuf::MessageOptions::SetCachedSize(int size) const
 {
+  cached_size_ = size;
 }
 
 
@@ -80,20 +85,30 @@ void google::protobuf::MessageOptions::CopyFrom(google::protobuf::MessageOptions
 {
 }
 
+// ---- InitAsDefaultInstance @ 0x0164ec38
 void google::protobuf::MessageOptions::InitAsDefaultInstance()
 {
+
 }
 
 void google::protobuf::MessageOptions::MergeFrom(google::protobuf::MessageOptions const&)
 {
 }
 
+// ---- SharedCtor @ 0x0164ec3a
 void google::protobuf::MessageOptions::SharedCtor()
 {
+  cached_size_ = 0;
+  message_set_wire_format_ = 0;
+  no_standard_descriptor_accessor_ = 0;
+  deprecated_ = 0;
+  has_bits_ = 0;
 }
 
+// ---- SharedDtor @ 0x0164ecbe
 void google::protobuf::MessageOptions::SharedDtor()
 {
+
 }
 
 void google::protobuf::MessageOptions::Swap(google::protobuf::MessageOptions*)
@@ -130,3 +145,8 @@ static_assert(offsetof(google::protobuf::google_protobuf_MessageOptions_layout32
 static_assert(offsetof(google::protobuf::google_protobuf_MessageOptions_layout32, f0038_u8) == 56, "offset mismatch");
 static_assert(offsetof(google::protobuf::google_protobuf_MessageOptions_layout32, f0039_u8) == 57, "offset mismatch");
 static_assert(offsetof(google::protobuf::google_protobuf_MessageOptions_layout32, f003a_u8) == 58, "offset mismatch");
+
+// [32 位布局自证] (原库 sizeof = 0x3c), 64 位下指针 8 字节, 布局自然不同, 故只在 32 位档断言 ----
+#if defined(__SIZEOF_POINTER__) && __SIZEOF_POINTER__ == 4
+static_assert(sizeof(google::protobuf::MessageOptions) == 60, "SIZE32_MESSAGEOPTIONS: 32 位 sizeof 应为 60");
+#endif

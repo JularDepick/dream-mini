@@ -20,21 +20,21 @@ public:
   virtual ushort isReleasable();  // vt[2]
   virtual ~NpMaterial();  // vt[3..4]
   virtual bool isKindOf(char const*);  // vt[5]
-  virtual undefined4 getReferenceCount();  // vt[6]
+  virtual undefined4 getReferenceCount() const;  // vt[6]
   virtual void acquireReference();  // vt[7]
   virtual void setDynamicFriction(float);  // vt[8]
-  virtual undefined4 getDynamicFriction();  // vt[9]
+  virtual float getDynamicFriction() const;  // vt[9]
   virtual void setStaticFriction(float);  // vt[10]
-  virtual undefined4 getStaticFriction();  // vt[11]
+  virtual float getStaticFriction() const;  // vt[11]
   virtual void setRestitution(float);  // vt[12]
-  virtual undefined4 getRestitution();  // vt[13]
+  virtual float getRestitution() const;  // vt[13]
   virtual void setFlag(physx::PxMaterialFlag::Enum, bool);  // vt[14]
   virtual void setFlags(_cg_tmpl_physx_PxFlags_physx_PxMaterialFlag_Enum_unsigned_short);  // vt[15]
-  virtual void getFlags();  // vt[16]
+  virtual unsigned short getFlags() const;  // vt[16]
   virtual void setFrictionCombineMode(physx::PxCombineMode::Enum);  // vt[17]
-  virtual byte getFrictionCombineMode();  // vt[18]
+  virtual byte getFrictionCombineMode() const;  // vt[18]
   virtual void setRestitutionCombineMode(physx::PxCombineMode::Enum);  // vt[19]
-  virtual byte getRestitutionCombineMode();  // vt[20]
+  virtual byte getRestitutionCombineMode() const;  // vt[20]
   virtual void onRefCountZero();  // vt[21]
   virtual undefined4 * resolveReferences(physx::PxDeserializationContext&);  // vt[22]
   virtual void requiresObjects(physx::PxProcessPxBaseCallback&);  // vt[23]
@@ -52,13 +52,13 @@ public:
   unsigned short f0006_u16;  // certain
   unsigned int f0008_u32;  // certain
   unsigned int f000c_u32;  // certain
-  unsigned int f0010_u32;  // certain
+  unsigned int mRefCount;  // certain
   unsigned char _pad_0014[12];
-  unsigned int f0020_u32;  // certain
-  unsigned int f0024_u32;  // certain
-  unsigned int f0028_u32;  // certain
-  unsigned short f002c_u16;  // high
-  unsigned char f002e_u8;  // certain
+  unsigned int mDynamicFriction;  // certain
+  unsigned int mStaticFriction;  // certain
+  unsigned int mRestitution;  // certain
+  unsigned short mFlags;  // high
+  unsigned char mCombineModes;  // certain
   unsigned char f002f_u8;  // certain
   unsigned int f0030_u32;  // certain
   unsigned short f0034_u16;  // high
@@ -77,13 +77,13 @@ struct physx_NpMaterial_layout32
   unsigned short f0006_u16;
   unsigned int f0008_u32;
   unsigned int f000c_u32;
-  unsigned int f0010_u32;
+  unsigned int mRefCount;
   unsigned char _pad_0014[12];
-  unsigned int f0020_u32;
-  unsigned int f0024_u32;
-  unsigned int f0028_u32;
-  unsigned short f002c_u16;
-  unsigned char f002e_u8;
+  unsigned int mDynamicFriction;
+  unsigned int mStaticFriction;
+  unsigned int mRestitution;
+  unsigned short mFlags;
+  unsigned char mCombineModes;
   unsigned char f002f_u8;
   unsigned int f0030_u32;
   unsigned short f0034_u16;

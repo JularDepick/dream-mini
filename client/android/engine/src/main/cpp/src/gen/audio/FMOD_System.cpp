@@ -5,54 +5,67 @@
 // class: FMOD::System
 #include "gen/audio/FMOD_System.h"
 
+// ---- System @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 FMOD::System::System()
 {
 }
 
+// ---- createChannelGroup @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::System::createChannelGroup(char const*, FMOD::ChannelGroup**)
 {
 }
 
+// ---- createDSPByType @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::System::createDSPByType(FMOD_DSP_TYPE, FMOD::DSP**)
 {
 }
 
+// ---- createSound @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::System::createSound(char const*, unsigned int, FMOD_CREATESOUNDEXINFO*, FMOD::Sound**)
 {
 }
 
+// ---- getVersion @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::System::getVersion(unsigned int*)
 {
 }
 
+// ---- init @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::System::init(int, unsigned int, void*)
 {
 }
 
+// ---- lockDSP @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::System::lockDSP()
 {
 }
 
+// ---- playSound @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::System::playSound(FMOD::Sound*, FMOD::ChannelGroup*, bool, FMOD::Channel**)
 {
 }
 
+// ---- release @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::System::release()
 {
 }
 
+// ---- set3DListenerAttributes @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::System::set3DListenerAttributes(int, FMOD_VECTOR const*, FMOD_VECTOR const*, FMOD_VECTOR const*, FMOD_VECTOR const*)
 {
 }
 
+// ---- setOutput @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::System::setOutput(FMOD_OUTPUTTYPE)
 {
 }
 
+// ---- unlockDSP @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::System::unlockDSP()
 {
 }
 
+// ---- update @ ---- (原镜像无函数体(外部 libfmod C++ API, dec=0); 本仓音频实现见 src/ogre/audio/OgreFmodSoundSystem.cpp)
 void FMOD::System::update()
 {
 }

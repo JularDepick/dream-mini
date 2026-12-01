@@ -17,8 +17,10 @@ public:
   MutexLockMaybe();
   MutexLockMaybe(google::protobuf::internal::Mutex*);
   ~MutexLockMaybe();
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
+  // ---- 字段 (原库 32 位偏移, 具名) ----
+  // 原骨架的 _opaque[0x100] 把 sizeof 从 8 抬到 0x108; 反编译体直接 *this = param_2,
+  // 且 Lock/Unlock 都以该字为实参, 所以 0x04 是真字段而不是填充.
+  google::protobuf::internal::Mutex *mu_;  // 0x00 为 0 表示"不持有"
 };
 }
 

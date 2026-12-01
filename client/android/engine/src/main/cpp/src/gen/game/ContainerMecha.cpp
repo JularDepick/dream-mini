@@ -83,32 +83,59 @@ undefined4 ContainerMecha::getSuspensionLevel()
   return (undefined4)0;
 }
 
-void ContainerMecha::setAngle(int)
+void ContainerMecha::setAngle(int arg1)
 {
+  f005c_u32 = arg1;
+  return;
 }
 
-void ContainerMecha::setAxisType(char)
+void ContainerMecha::setAxisType(char arg1)
 {
+  f0078_u8 = arg1;
+  return;
 }
 
-void ContainerMecha::setBindUnit(ActorMechaUnit*)
+void ContainerMecha::setBindUnit(ActorMechaUnit* arg1)
 {
+  uint32_t uVar1 = 0;
+  uint32_t uVar2 = 0;
+  if ((arg1 == 0))
+  {
+    uVar1 = 0;
+    uVar2 = 0;
+  }
+  else
+  {
+    uVar1 = (*(uint32_t *)((char *)arg1 + 0xe0));
+    uVar2 = (*(uint32_t *)((char *)arg1 + 0xe4));
+  }
+  f0050_u32 = uVar1;
+  f0054_u32 = uVar2;
+  return;
 }
 
-void ContainerMecha::setCurAngle(int)
+void ContainerMecha::setCurAngle(int arg1)
 {
+  f0060_u32 = arg1;
+  return;
 }
 
-void ContainerMecha::setFuel(int)
+void ContainerMecha::setFuel(int arg1)
 {
+  f007c_u32 = arg1;
+  return;
 }
 
-void ContainerMecha::setLoopType(char)
+void ContainerMecha::setLoopType(char arg1)
 {
+  f0058_u8 = arg1;
+  return;
 }
 
-void ContainerMecha::setSuspensionLevel(int)
+void ContainerMecha::setSuspensionLevel(int arg1)
 {
+  f0074_u32 = arg1;
+  return;
 }
 
 static_assert(sizeof(ContainerMecha_layout32) == 128, "sizeof mismatch for ContainerMecha");

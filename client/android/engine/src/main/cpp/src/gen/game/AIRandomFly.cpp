@@ -25,10 +25,27 @@ void AIRandomFly::continueRun()
 
 void AIRandomFly::start()
 {
+  int32_t iVar1 = 0;
+  f0010_u32 = 0;
+  (*(uint8_t *)((char *)(uintptr_t)f0014_u32 + 0x134)) = 1;
+  iVar1 = ((int32_t)f0014_u32);
+  (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0x118)) = f0018_u32;
+  (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0x11c)) = f001c_u32;
+  (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0x120)) = f0020_u32;
+  (*(uint32_t *)((char *)(uintptr_t)f0014_u32 + 0x158)) = ((*(uint32_t *)((char *)(uintptr_t)f0014_u32 + 0x158)) | 0x10);
+  return;
 }
 
 void AIRandomFly::reset()
 {
+  uint32_t uVar1 = 0;
+  f0010_u32 = 0;
+  uVar1 = (*(uint32_t *)((char *)(uintptr_t)f0014_u32 + 0x158));
+  if (((uVar1 & 0x10) == 0x10))
+  {
+    (*(uint32_t *)((char *)(uintptr_t)f0014_u32 + 0x158)) = (uVar1 ^ 0x10);
+  }
+  return;
 }
 
 void AIRandomFly::update()

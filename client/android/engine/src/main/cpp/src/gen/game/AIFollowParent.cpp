@@ -25,6 +25,8 @@ void AIFollowParent::continueRun()
 
 void AIFollowParent::start()
 {
+  f0010_u32 = 0;
+  return;
 }
 
 void AIFollowParent::reset()

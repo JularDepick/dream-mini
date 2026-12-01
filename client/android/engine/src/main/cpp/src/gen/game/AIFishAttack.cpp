@@ -29,6 +29,15 @@ void AIFishAttack::start()
 
 void AIFishAttack::reset()
 {
+  uint32_t uVar1 = 0;
+  f0024_u32 = 0;
+  (*(uint32_t *)((char *)(uintptr_t)f0010_u32 + 0x13c)) = 0x3f800000;
+  uVar1 = (*(uint32_t *)((char *)(uintptr_t)f0010_u32 + 0x158));
+  if (((uVar1 & 0x800) == 0x800))
+  {
+    (*(uint32_t *)((char *)(uintptr_t)f0010_u32 + 0x158)) = (uVar1 ^ 0x800);
+  }
+  return;
 }
 
 void AIFishAttack::update()

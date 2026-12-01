@@ -27,8 +27,12 @@ void ShadowFaceRender::addShadowQuad(WCoord, WCoord const&, float, int)
 {
 }
 
-void ShadowFaceRender::updateOrigin(WCoord const&)
+void ShadowFaceRender::updateOrigin(WCoord const& arg1)
 {
+  f0134_u32 = (*(uint32_t *)&arg1);
+  f0138_u32 = (((uint32_t *)&arg1)[1]);
+  f013c_u32 = (((uint32_t *)&arg1)[2]);
+  return;
 }
 
 void ShadowFaceRender_subvt1::printMemStat(_cg_ph_sFILE*)

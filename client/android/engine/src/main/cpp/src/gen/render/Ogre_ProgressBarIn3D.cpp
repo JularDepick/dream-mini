@@ -4,18 +4,22 @@
 #include "gen/render/Ogre_RuntimeClass.h"
 
 Ogre::ProgressBarIn3D::ProgressBarIn3D()
+
 {
 }
 
 Ogre::ProgressBarIn3D::ProgressBarIn3D(char const*, char const*)
+
 {
 }
 
 Ogre::ProgressBarIn3D::~ProgressBarIn3D()
+
 {
 }
 
 Ogre::RuntimeClass const* Ogre::ProgressBarIn3D::getRTTI() const
+
 {
   return &Ogre::ProgressBarIn3D::m_RTTI;
 }
@@ -28,8 +32,11 @@ Ogre::RuntimeClass const* Ogre::ProgressBarIn3D::getRTTI() const
 
 
 
-void Ogre::ProgressBarIn3D::update(unsigned int)
+// ---- update @ 00ee8568
+void Ogre::ProgressBarIn3D::update(unsigned int timeSinceLastFrame)
+
 {
+  Ogre::MovableObject::update(timeSinceLastFrame);
 }
 
 
@@ -40,6 +47,7 @@ void Ogre::ProgressBarIn3D::update(unsigned int)
 
 
 void Ogre::ProgressBarIn3D::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
+
 {
 }
 
@@ -53,47 +61,68 @@ void Ogre::ProgressBarIn3D::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData con
 
 
 int Ogre::ProgressBarIn3D::getFontSizeByHeight()
+
 {
   return (int)0;
 }
 
+// ---- getHeight @ 00eec1f8
 undefined4 Ogre::ProgressBarIn3D::getHeight()
+
 {
-  return (undefined4)0;
+  return f012c_u32;
 }
 
 // ---- newObject @ 00eebd8c
 Ogre::BaseObject* Ogre::ProgressBarIn3D::newObject()
+
 {
   return new Ogre::ProgressBarIn3D();
 }
 
 void Ogre::ProgressBarIn3D::setBounds()
+
 {
 }
 
-void Ogre::ProgressBarIn3D::setColor(int, int, int, int)
+// ---- setColor @ 00eec1d0
+void Ogre::ProgressBarIn3D::setColor(int r, int g, int b, int a)
+
 {
+  // 原库颜色按 BGRA 落盘: +0x154=B, +0x155=G, +0x156=R, +0x157=A.
+  f0154_u8 = static_cast<unsigned char>(b);
+  f0155_u8 = static_cast<unsigned char>(g);
+  f0156_u8 = static_cast<unsigned char>(r);
+  f0157_u8 = static_cast<unsigned char>(a);
 }
 
 void Ogre::ProgressBarIn3D::setScaleByWidth(float)
+
 {
 }
 
-void Ogre::ProgressBarIn3D::setTextVisible(bool)
+// ---- setTextVisible @ 00eec1f0
+void Ogre::ProgressBarIn3D::setTextVisible(bool visible)
+
 {
+  f0158_u8 = visible ? 1 : 0;
 }
 
 void Ogre::ProgressBarIn3D::setTextrueName(char const*, char const*)
+
 {
 }
 
 void Ogre::ProgressBarIn3D::setVale(int, int)
+
 {
 }
 
-void Ogre::ProgressBarIn3D::setVisible(bool)
+// ---- setVisible @ 00eebf38
+void Ogre::ProgressBarIn3D::setVisible(bool visible)
+
 {
+  f0124_u8 = visible ? 1 : 0;
 }
 
 Ogre::RuntimeClass Ogre::ProgressBarIn3D::m_RTTI("ProgressBarIn3D", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::ProgressBarIn3D::newObject);

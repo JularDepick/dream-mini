@@ -3,6 +3,7 @@
 
 ArchiveTempMgr* ArchiveTempMgr::m_pInstance = 0;
 
+// ---- ArchiveTempMgr @ 00a64b04
 ArchiveTempMgr::ArchiveTempMgr()
     : mCurrentUin(0), mCurrentWorld(0), mVersion(0) {}
 
@@ -98,14 +99,17 @@ void ArchiveTempMgr::Create(long long uin, int worldId, int style)
 }
 
 // ---- IsUsedDownloadedCM @ 00a65054 / IsUsedDownloadedModpkg @ 00a64cb4 /
-// Load @ 00a66b80 / Save @ 00a662dc
+// ---- Load @ 00a66b80 / Save @ 00a662dc
 // 四个函数依赖 ClientAccountMgr/GameMod/CustomModel/jsonxx/flatbuffers, 保留具名入口.
 // orig: 0x00a65054, 0x00a64cb4, 0x00a66b80, 0x00a662dc
 uint ArchiveTempMgr::IsUsedDownloadedCM(long long) { return 0; }
+// ---- IsUsedDownloadedModpkg @ 00a64cb4 (未还原: 170 行 modpkg 遍历, 依赖 DirVisitor/NewModFileManager/GameMod)
 void ArchiveTempMgr::IsUsedDownloadedModpkg(long long) {}
+// ---- Load @ 00a66b80 (未还原: 219 行)
 void ArchiveTempMgr::Load(long long uin, int worldId)
 {
   mCurrentUin = uin;
   mCurrentWorld = worldId;
 }
+// ---- Save @ 00a662dc (未还原: 280 行)
 undefined4 ArchiveTempMgr::Save() { return 1; }

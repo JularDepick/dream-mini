@@ -44,8 +44,10 @@ void MechaLocoMotion::sendMechaMotionToClient(int)
 {
 }
 
-void MechaLocoMotion::setEnd(bool)
+void MechaLocoMotion::setEnd(bool arg1)
 {
+  f0144_u8 = arg1;
+  return;
 }
 
 void MechaLocoMotion::setMotionFromServer(int, float)

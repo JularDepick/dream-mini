@@ -124,6 +124,7 @@ int writeChunkTmpFile(const std::string& path, int chunkX, int chunkZ, void cons
 
 }  /* namespace */
 
+// ---- ChunkRegionFile @ 009ceb10
 ChunkRegionFile::ChunkRegionFile()
     : mWorldKey(0), mDim(0), mRegionX(0), mRegionZ(0), mLastTick(0), mFile(0),
       mTail_101c(0), mCheckTmpfile(1), mKeyTable(0)

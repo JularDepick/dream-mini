@@ -3,6 +3,7 @@
 #include "gen/fullrt.h"
 #include "gen/audio/audio_rt.h"
 
+// ---- SoundDef @ ---- (原库无构造符号, 内联于调用点)
 SoundDef::SoundDef()
 {
   // 无对应反编译块 (原库内联), 按三个 COW 空串的默认构造落初值.

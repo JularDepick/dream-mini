@@ -97,6 +97,14 @@ void ContainerRailKnot::removedFromNet()
 
 void ContainerRailKnot::resetVal()
 {
+  f0050_u32 = 0;
+  f0058_u32 = 0;
+  f005c_u32 = 0;
+  f0064_u32 = 0;
+  f0054_u32 = 0xffffffffU;
+  f0060_u32 = 0xffffffffU;
+  f006c_ptr = f0068_ptr;
+  return;
 }
 
 int ContainerRailKnot::selectKnotNearPos(WCoord const&)

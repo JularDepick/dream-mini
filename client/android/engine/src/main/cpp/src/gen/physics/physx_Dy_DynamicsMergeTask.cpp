@@ -6,6 +6,7 @@ physx::Dy::DynamicsMergeTask::DynamicsMergeTask()
 {
 }
 
+// ---- ~DynamicsMergeTask @ 0x01341770 ----
 physx::Dy::DynamicsMergeTask::~DynamicsMergeTask()
 {
 }
@@ -36,6 +37,7 @@ void physx::Dy::DynamicsMergeTask::release()
 {
 }
 
+// ---- runInternal @ 0x01341520 ----
 void physx::Dy::DynamicsMergeTask::runInternal()
 {
 }

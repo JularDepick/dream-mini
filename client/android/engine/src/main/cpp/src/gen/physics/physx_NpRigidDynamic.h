@@ -20,7 +20,7 @@ public:
   virtual ushort isReleasable();  // vt[2]
   virtual ~NpRigidDynamic();  // vt[3..4]
   virtual bool isKindOf(char const*);  // vt[5]
-  virtual undefined4 getType();  // vt[6]
+  virtual undefined4 getType() const;  // vt[6]
   virtual int NpActorTemplate();  // vt[7] own=physx::NpActorTemplate<physx::PxRigidDynamic>::getScene() const
   virtual void NpActorTemplate(char const*);  // vt[8] own=physx::NpActorTemplate<physx::PxRigidDynamic>::setName(char const*)
   virtual undefined4 NpActorTemplate_vt9();  // vt[9] own=physx::NpActorTemplate<physx::PxRigidDynamic>::getName() const
@@ -50,9 +50,9 @@ public:
   virtual void NpRigidBodyTemplate_vt33();  // vt[33] own=physx::NpRigidBodyTemplate<physx::PxRigidDynamic>::getMassSpaceInertiaTensor() const
   virtual void NpRigidBodyTemplate_vt34();  // vt[34] own=physx::NpRigidBodyTemplate<physx::PxRigidDynamic>::getMassSpaceInvInertiaTensor() const
   virtual void setLinearDamping(float);  // vt[35]
-  virtual undefined4 getLinearDamping();  // vt[36]
+  virtual float getLinearDamping() const;  // vt[36]
   virtual void setAngularDamping(float);  // vt[37]
-  virtual undefined4 getAngularDamping();  // vt[38]
+  virtual float getAngularDamping() const;  // vt[38]
   virtual void NpRigidBodyTemplate_vt39();  // vt[39] own=physx::NpRigidBodyTemplate<physx::PxRigidDynamic>::getLinearVelocity() const
   virtual void setLinearVelocity(physx::PxVec3 const&, bool);  // vt[40]
   virtual void NpRigidBodyTemplate_vt41();  // vt[41] own=physx::NpRigidBodyTemplate<physx::PxRigidDynamic>::getAngularVelocity() const
@@ -78,21 +78,21 @@ public:
   virtual uint NpRigidBodyTemplate_vt61();  // vt[61] own=physx::NpRigidBodyTemplate<physx::PxRigidDynamic>::getInternalIslandNodeIndex() const
   virtual void setKinematicTarget(physx::PxTransform const&);  // vt[62]
   virtual undefined4 getKinematicTarget(physx::PxTransform&);  // vt[63]
-  virtual bool isSleeping();  // vt[64]
+  virtual bool isSleeping() const;  // vt[64]
   virtual void setSleepThreshold(float);  // vt[65]
-  virtual undefined4 getSleepThreshold();  // vt[66]
+  virtual float getSleepThreshold() const;  // vt[66]
   virtual void setStabilizationThreshold(float);  // vt[67]
-  virtual undefined4 getStabilizationThreshold();  // vt[68]
+  virtual float getStabilizationThreshold() const;  // vt[68]
   virtual void getRigidDynamicLockFlags();  // vt[69]
   virtual void setRigidDynamicLockFlag(physx::PxRigidDynamicLockFlag::Enum, bool);  // vt[70]
   virtual void setRigidDynamicLockFlags(_cg_tmpl_physx_PxFlags_physx_PxRigidDynamicLockFlag_Enum_unsigned_char);  // vt[71]
   virtual void setWakeCounter(float);  // vt[72]
-  virtual undefined4 getWakeCounter();  // vt[73]
+  virtual float getWakeCounter() const;  // vt[73]
   virtual void wakeUp();  // vt[74]
   virtual void putToSleep();  // vt[75]
   virtual void setSolverIterationCounts(unsigned int, unsigned int);  // vt[76]
-  virtual void getSolverIterationCounts(unsigned int&, unsigned int&);  // vt[77]
-  virtual undefined4 getContactReportThreshold();  // vt[78]
+  virtual void getSolverIterationCounts(unsigned int&, unsigned int&) const;  // vt[77]
+  virtual float getContactReportThreshold() const;  // vt[78]
   virtual void setContactReportThreshold(float);  // vt[79]
   virtual void NpRigidActorTemplate(physx::PxSerializationContext&);  // vt[80] own=physx::NpRigidActorTemplate<physx::PxRigidDynamic>::exportExtraData(physx::PxSerializationContext&)
   virtual void NpRigidActorTemplate(physx::PxDeserializationContext&);  // vt[81] own=physx::NpRigidActorTemplate<physx::PxRigidDynamic>::importExtraData(physx::PxDeserializationContext&)
@@ -106,7 +106,26 @@ public:
   void visualize(physx::Cm::RenderOutput&, _cg_ns_physx_NpScene*);  // 0x012e951c
   void wakeUpInternalNoKinematicTest(physx::Scb::Body&, bool, bool);  // 0x012e8330
   // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x150];
+  // ---- 字段 (原库 32 位逻辑偏移; 64 位下物理偏移 = 逻辑 + 4) ----
+  unsigned int mUnk0004[0xd];          // +0x04..+0x37
+  unsigned int mCore;                  // +0x38 Sc::BodyCore 指针槽
+  unsigned char mUnk003c[0x32];        // +0x3c..+0x6d
+  unsigned short mSolverIterations;    // +0x6e (低 8 位 min, 高 8 位 max)
+  unsigned char mUnk0070[0x3c];        // +0x70..+0xab
+  float mContactReportThreshold;       // +0xac
+  unsigned char mUnk00b0[8];           // +0xb0..+0xb7
+  float mLinearDamping;                // +0xb8
+  float mAngularDamping;               // +0xbc
+  unsigned int mUnk00c0[5];            // +0xc0..+0xd3
+  float mSleepThreshold;               // +0xd4
+  float mStabilizationThreshold;       // +0xd8
+  unsigned int mUnk00dc[5];            // +0xdc..+0xef
+  unsigned int mBody;                  // +0xf0 Sc::BodySim 类指针槽
+  unsigned int mUnk00f4[0x10];         // +0xf4..+0x133
+  float mWakeCounter;                  // +0x134
+  int mSleeping;                       // +0x138 (非 0 即睡眠)
+  unsigned int mFlags;                 // +0x13c 脏位图
+  unsigned int mUnk0140[4];            // +0x140..+0x14f
 };
 }
 

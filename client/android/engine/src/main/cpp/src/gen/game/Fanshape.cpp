@@ -53,8 +53,10 @@ void Fanshape::SetFanShape(int, int, int)
 {
 }
 
-void Fanshape::SetRadius(int)
+void Fanshape::SetRadius(int arg1)
 {
+  f0164_u32 = (arg1 & (((int32_t)(~(arg1))) >> 0x1f));
+  return;
 }
 
 static_assert(sizeof(Fanshape_layout32) == 372, "sizeof mismatch for Fanshape");

@@ -27,6 +27,11 @@ undefined4 MapEditCmdCopy::Recover()
 
 void MapEditCmdCopy::ClearBlocks()
 {
+  if (((((((int32_t)f0008_u32) - ((int32_t)f0004_u32)) >> 2) * 0x38e38e39) != 0))
+  {
+    f0008_u32 = ((int32_t)f0004_u32);
+  }
+  return;
 }
 
 undefined4 MapEditCmdCopy::ExcuteWithSaveBlocks(MAP_EDIT_PARAM*, MAP_EDIT_POS*, _cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData, _cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData)

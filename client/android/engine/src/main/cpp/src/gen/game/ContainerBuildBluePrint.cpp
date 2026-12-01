@@ -34,6 +34,8 @@ void ContainerBuildBluePrint::onAttachUI()
 
 void ContainerBuildBluePrint::onDetachUI()
 {
+  f0008_u8 = 0;
+  return;
 }
 
 void ContainerBuildBluePrint::enterWorld(World*)

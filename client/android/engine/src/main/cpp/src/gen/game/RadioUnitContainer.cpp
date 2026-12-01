@@ -51,8 +51,10 @@ undefined4 RadioUnitContainer::remoteMarkBlockForUpdate()
   return (undefined4)0;
 }
 
-void RadioUnitContainer::setValueInt(int, int)
+void RadioUnitContainer::setValueInt(int arg1, int arg2)
 {
+  f0054_u32 = arg1;
+  return;
 }
 
 undefined4 RadioUnitContainer::getValueInt(int)
@@ -60,8 +62,10 @@ undefined4 RadioUnitContainer::getValueInt(int)
   return (undefined4)0;
 }
 
-void RadioUnitContainer::setStateValueInt(int)
+void RadioUnitContainer::setStateValueInt(int arg1)
 {
+  f0058_u32 = arg1;
+  return;
 }
 
 undefined4 RadioUnitContainer::getStateValueInt()

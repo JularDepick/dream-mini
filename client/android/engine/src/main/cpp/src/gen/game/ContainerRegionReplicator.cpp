@@ -68,8 +68,10 @@ void ContainerRegionReplicator::setKnot(WCoord)
 {
 }
 
-void ContainerRegionReplicator::setState(int)
+void ContainerRegionReplicator::setState(int arg1)
 {
+  f005c_u32 = arg1;
+  return;
 }
 
 static_assert(sizeof(ContainerRegionReplicator_layout32) == 96, "sizeof mismatch for ContainerRegionReplicator");

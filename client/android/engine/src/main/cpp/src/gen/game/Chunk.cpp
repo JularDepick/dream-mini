@@ -158,8 +158,10 @@ void Chunk::onNeighbourChunkEnterWorld(int, int, Chunk*)
 {
 }
 
-void Chunk::onNeighbourChunkLeaveWorld(int, int, Chunk*)
+void Chunk::onNeighbourChunkLeaveWorld(int arg1, int arg2, Chunk* arg3)
 {
+  (*(uint32_t *)(((char *)this + (((((arg2 + 1) * 3) + arg1) + 0x149) * 4)) + 4)) = 0;
+  return;
 }
 
 undefined4 Chunk::printMemStat(_cg_ph_sFILE*)
