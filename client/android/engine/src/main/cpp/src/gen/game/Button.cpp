@@ -143,8 +143,6 @@ static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871b44(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871e84(...) { return 0; }
 static inline intptr_t stub_stub_func_0x018722e4(...) { return 0; }
-static inline intptr_t stub_stub_func_0x01884ef8(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 
 // ---- Button @ 00f74814
 Button::Button()
@@ -210,11 +208,11 @@ Button::~Button()
   iVar2 = iRam00f747fc;
   iVar2 = *(int *)(iVar2 + 0xf747a2);
   iVar3 = (*(uint32_t *)((char *)this + 0x1cc)) + -0xc;
-  if ((iVar3 != iVar2) && (iVar1 = stub_stub_func_0x018858cc((*(uint32_t *)((char *)this + 0x1cc)) + -4,0xffffffff), iVar1 < 1)) {
+  if ((iVar3 != iVar2) && (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)this + 0x1cc)) + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_stub_func_0x01871148(iVar3,auStack_14);
   }
   iVar3 = (*(uint32_t *)((char *)this + 0x1c4)) + -0xc;
-  if ((iVar3 != iVar2) && (iVar2 = stub_stub_func_0x018858cc((*(uint32_t *)((char *)this + 0x1c4)) + -4,0xffffffff), iVar2 < 1)) {
+  if ((iVar3 != iVar2) && (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)this + 0x1c4)) + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
     stub_stub_func_0x01871148(iVar3,auStack_14);
   }
   ((void)0);
@@ -524,7 +522,7 @@ void Button::DrawCooldown()
   uVar1 = stub___fb(ui01_asf((*(uint32_t *)((char *)this + 0x1a0))) / ui01_asf((*(uint32_t *)((char *)this + 0x1a4))));
   uVar1 = stub___fb(ui01_asf(uVar1) * ui01_asf(uRam00f762f4));
   if ((*(int8_t *)((char *)this + 0x19d)) != '\0') {
-    uVar1 = stub_stub_func_0x01884ef8(uRam00f762f4,uVar1);
+    uVar1 = ui01_fb(ui01_asf(uRam00f762f4) - ui01_asf(uVar1));
   }
   stub___fb(ui01_asf(uVar1) / ui01_asf(uRam00f762f8));
   iVar2 = stub_stub___aeabi_f2iz();
@@ -666,7 +664,7 @@ void Button::DrawCooldownLastTriangle(Ogre::Vector2* p1, int n2, float f3, float
       uRam00000090 = stub___fb(ui01_asf(uVar2) + ui01_asf(uVar3));
       uVar2 = stub___fb(ui01_asf(__v_f4) * ui01_asf(0x3f000000));
       uVar3 = stub___fb(ui01_asf(__v_f3) * ui01_asf(0x3f000000));
-      uVar4 = stub_stub_func_0x01884ef8(uRam00f75a94,__v_f5);
+      uVar4 = ui01_fb(ui01_asf(uRam00f75a94) - ui01_asf(__v_f5));
       stub___fb(ui01_asf(uVar4) * ui01_asf(uRam00f75a98));
       stub_stub___aeabi_f2d();
       uVar8 = stub_stub_func_0x006429b8();
@@ -675,7 +673,7 @@ void Button::DrawCooldownLastTriangle(Ogre::Vector2* p1, int n2, float f3, float
       uVar5 = stub___fb(ui01_asf(uVar5) + ui01_asf(uVar2));
       uVar6 = stub_stub___aeabi_d2f((int)uVar8,(int)((uint64_t)uVar8 >> 0x20));
       uVar6 = stub___fb(ui01_asf(uVar3) * ui01_asf(uVar6));
-      uVar5 = stub_stub_func_0x01884ef8(uVar5,uVar6);
+      uVar5 = ui01_fb(ui01_asf(uVar5) - ui01_asf(uVar6));
       uVar5 = stub___fb(ui01_asf(uVar5) * ui01_asf(uVar1));
       uRam00000094 = stub___fb(ui01_asf(uVar4) + ui01_asf(uVar5));
       uVar4 = stub___fb((float)(int32_t)ui01_w32(*(uint32_t *)(n2 + 0x2c)));
@@ -883,7 +881,7 @@ void Button::DrawFadeLastTriangle(Ogre::Vector2* p1, int n2, float f3, float f4,
       uVar5 = stub___fb(ui01_asf(uVar2) + ui01_asf(uVar5));
       uVar2 = uRam00f76dac;
       *(uint32_t *)(iVar6 + 0xa0) = uVar5;
-      uVar2 = stub_stub_func_0x01884ef8(__v_f5,uVar2);
+      uVar2 = ui01_fb(ui01_asf(__v_f5) - ui01_asf(uVar2));
       stub___fb(ui01_asf(uVar2) * ui01_asf(uRam00f76db0));
       stub_stub___aeabi_f2d();
       uVar7 = stub_stub_func_0x006429b8();
@@ -892,7 +890,7 @@ void Button::DrawFadeLastTriangle(Ogre::Vector2* p1, int n2, float f3, float f4,
       uVar3 = stub___fb(ui01_asf(uVar3) + ui01_asf(uVar5));
       uVar5 = stub_stub___aeabi_d2f((int)uVar7,(int)((uint64_t)uVar7 >> 0x20));
       uVar4 = stub___fb(ui01_asf(uVar4) * ui01_asf(uVar5));
-      uVar3 = stub_stub_func_0x01884ef8(uVar3,uVar4);
+      uVar3 = ui01_fb(ui01_asf(uVar3) - ui01_asf(uVar4));
       uVar1 = stub___fb(ui01_asf(uVar3) * ui01_asf(uVar1));
       uVar1 = stub___fb(ui01_asf(uVar2) + ui01_asf(uVar1));
       *(uint32_t *)(iVar6 + 0xa4) = uVar1;
@@ -1213,7 +1211,7 @@ void Button::SetGray(bool b1)
         }
         iVar2 = aiStack_24[0] + -0xc;
         if ((iVar2 == *(int *)(iRam00f77710 + 0xf7767e)) ||
-           (iVar3 = stub_stub_func_0x018858cc(aiStack_24[0] + -4,0xffffffff), 0 < iVar3)) break;
+           (iVar3 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_24[0] + -4)),-1,__ATOMIC_SEQ_CST), 0 < iVar3)) break;
         stub_stub_func_0x01871148(iVar2,auStack_28);
         puVar4 = puVar4 + 2;
         if (ui01_ptr<uint32_t *>((*(uint32_t *)((char *)this + 0xa4))) == puVar4) {
@@ -1315,12 +1313,12 @@ LAB_00f77b0a:
     reinterpret_cast<FontString *>(iVar2)->SetText((char const *)(uintptr_t)(__b_p2));
   }
   iVar5 = *(int *)(iVar5 + iRam00f77c54);
-  if ((iStack_24 + -0xc != iVar5) && (iVar2 = stub_stub_func_0x018858cc(iStack_24 + -4,0xffffffff), iVar2 < 1)
+  if ((iStack_24 + -0xc != iVar5) && (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_24 + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)
      ) {
     stub_stub_func_0x01871148(iStack_24 + -0xc,auStack_2c);
   }
 LAB_00f77b1e:
-  if ((iStack_28 + -0xc != iVar5) && (iVar5 = stub_stub_func_0x018858cc(iStack_28 + -4,0xffffffff), iVar5 < 1)
+  if ((iStack_28 + -0xc != iVar5) && (iVar5 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_28 + -4)),-1,__ATOMIC_SEQ_CST), iVar5 < 1)
      ) {
     stub_stub_func_0x01871148(iStack_28 + -0xc,&iStack_24);
   }

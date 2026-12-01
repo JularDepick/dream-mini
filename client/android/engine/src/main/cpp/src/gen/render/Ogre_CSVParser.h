@@ -34,8 +34,8 @@ public:
   public:
     TableLine();  // 0x00e9d0b0 (空构造, 字段由 CSVParser 写入)
 
-    unsigned int mOwnerSlot;  // 0x00 所属 CSVParser 指针槽(4 字节, 只存不解)
-    int mIndex;               // 0x04 行号, 缺省行置 -1
+    unsigned int mOwnerSlot;  // +0x00 所属 CSVParser 指针槽(4 字节, 只存不解)
+    int mIndex;               // +0x04 行号, 缺省行置 -1
   };
 
   CSVParser();   // 0x00e9d0b4
@@ -70,18 +70,18 @@ public:
   bool Double(unsigned int row, unsigned int col, double& out) const;          // 0x00e9d860
 
   // ---- fields (具名成员, 偏移对齐 temp/trials/struct-extract, 见文件头) ----
-  unsigned int mVptrSlot;      // 0x00 原库虚表指针槽(重建不声明虚表, 置 0)
-  char mSeparator;             // 0x04 分隔符, 构造置 ','
-  unsigned char _pad_0005[3];  // 0x05..0x07
-  unsigned int mSecondSlot;    // 0x08 原库构造写入的 vtable+0xc 指针槽, 保留为数据
-  unsigned int mBufferSlot;    // 0x0c 文本缓冲指针槽(4 字节, 侧表见文件头)
-  unsigned int mCellsSlot;     // 0x10 单元格表指针槽(char* [行数*列数])
-  unsigned int mLinesSlot;     // 0x14 行对象表指针槽(TableLine [行数])
-  TableLine mSelfLine;         // 0x18 内嵌缺省行(owner=本对象, index=-1)
-  int mRowCount;               // 0x20
-  int mColCount;               // 0x24 行内步长
-  int mHeaderRow;              // 0x28 列名查找所用表头行号, 构造置 0
-  int mKeyCol;                 // 0x2c operator[] 按此列匹配行名, 构造置 0
+  unsigned int mVptrSlot;      // +0x00 原库虚表指针槽(重建不声明虚表, 置 0)
+  char mSeparator;             // +0x04 分隔符, 构造置 ','
+  unsigned char _pad_0005[3];  // +0x05..0x07
+  unsigned int mSecondSlot;    // +0x08 原库构造写入的 vtable+0xc 指针槽, 保留为数据
+  unsigned int mBufferSlot;    // +0x0c 文本缓冲指针槽(4 字节, 侧表见文件头)
+  unsigned int mCellsSlot;     // +0x10 单元格表指针槽(char* [行数*列数])
+  unsigned int mLinesSlot;     // +0x14 行对象表指针槽(TableLine [行数])
+  TableLine mSelfLine;         // +0x18 内嵌缺省行(owner=本对象, index=-1)
+  int mRowCount;               // +0x20
+  int mColCount;               // +0x24 行内步长
+  int mHeaderRow;              // +0x28 列名查找所用表头行号, 构造置 0
+  int mKeyCol;                 // +0x2c operator[] 按此列匹配行名, 构造置 0
 
 private:
   char* bufferPtr() const;          // 0x0c 槽解引用(侧表优先)

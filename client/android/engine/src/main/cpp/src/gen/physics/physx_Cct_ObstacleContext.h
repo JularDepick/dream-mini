@@ -10,6 +10,8 @@
 namespace physx {
 namespace Cct {
 
+class CharacterControllerManager;
+
 class ObstacleContext
 {
 public:
@@ -18,20 +20,41 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~ObstacleContext();  // vt[0..1]
   virtual void release();  // vt[2]
-  virtual undefined4 getControllerManager();  // vt[3]
+  virtual physx::Cct::CharacterControllerManager* getControllerManager() const;  // vt[3]
   virtual undefined4 addObstacle(physx::PxObstacle const&);  // vt[4]
   virtual undefined4 removeObstacle(unsigned int);  // vt[5]
   virtual void updateObstacle(unsigned int, physx::PxObstacle const&);  // vt[6]
-  virtual int getNbObstacles();  // vt[7]
+  virtual int getNbObstacles() const;  // vt[7]
   virtual int getObstacle(unsigned int);  // vt[8]
   virtual int getObstacleByHandle(unsigned int);  // vt[9]
   // ---- non-virtual member functions ----
   void onOriginShift(physx::PxVec3 const&);  // 0x013fff0c
   int raycastSingle(physx::PxRaycastHit&, physx::PxVec3 const&, physx::PxVec3 const&, float, unsigned int&);  // 0x013ff9b0
   int raycastSingle(physx::PxRaycastHit&, unsigned int const&, physx::PxVec3 const&, physx::PxVec3 const&, float);  // 0x013ffdd0
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x40];
+  // ---- fields (按 getControllerManager / getNbObstacles 的访问点还原, 32 位镜像偏移) ----
+  unsigned char mUnk0004[4];          // +0x04..+0x07
+  int mNbObstacles0;                  // +0x08 双缓冲的当前计数
+  unsigned char mUnk000c[8];          // +0x0c..+0x13
+  int mNbObstacles1;                  // +0x14 双缓冲的另一份计数
+  unsigned char mUnk0018[0x20];       // +0x18..+0x37
+  unsigned int mControllerManager;    // +0x38 CharacterControllerManager* 4 字节指针槽
+  unsigned char mUnk003c[8];          // +0x3c..+0x43
 };
+
+// 32 位目标布局 (含 4 字节 vptr): sizeof 与逐槽偏移在 .cpp 里断言.
+#pragma pack(push, 1)
+struct physx_Cct_ObstacleContext_layout32
+{
+  unsigned char _pad_0000[4];
+  unsigned char mUnk0004[4];
+  int mNbObstacles0;
+  unsigned char mUnk000c[8];
+  int mNbObstacles1;
+  unsigned char mUnk0018[0x20];
+  unsigned int mControllerManager;
+  unsigned char mUnk003c[8];
+};
+#pragma pack(pop)
 }
 
 }

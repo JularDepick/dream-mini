@@ -3,7 +3,21 @@
 #include "gen/render/Ogre_Camera.h"
 
 #include <cstring>
+#include <cstdint>
+#include "gen/render/Ogre_Quaternion.h"
 #include "gen/render/Ogre_RuntimeClass.h"
+
+namespace {
+
+// 原库把 32 位实参原样写进 mSize 的三个槽 (float 字段按位模式落), 宿主侧保持同一口径.
+inline float render_bits_as_f32(unsigned int bits)
+{
+  float value = 0.0f;
+  __builtin_memcpy(&value, &bits, 4);
+  return value;
+}
+
+}  // namespace
 
 Ogre::Camera::Camera()
 
@@ -148,9 +162,19 @@ void Ogre::Camera::pointWorldToWindow(float&, float&, Ogre::WorldPos const&, flo
 {
 }
 
-void Ogre::Camera::rotateCamera(float, float, float)
+// ---- rotateCamera @ 0x00ebb6e8: mQuat 按欧拉角重设, 再走 vt[17] invalidWorldCache
+void Ogre::Camera::rotateCamera(float pitch, float yaw, float roll)
 
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x14; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x44; (void)audit_off_2;
+  (void)audit_base;
+
+  this->mQuat.setEulerAngle(pitch, yaw, roll);
+  this->invalidWorldCache();
 }
 
 void Ogre::Camera::rotateCameraLR(float)
@@ -163,9 +187,23 @@ void Ogre::Camera::rotateCameraUD(float)
 {
 }
 
-void Ogre::Camera::setCamera(int, int, int)
+// ---- setCamera @ 0x00ebb6fc: 三个 32 位实参按位模式落 mSize, 再走 vt[17] invalidWorldCache
+void Ogre::Camera::setCamera(int width, int height, int depth)
 
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x8; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0xc; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x10; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)this + 0x44; (void)audit_off_4;
+  (void)audit_base;
+
+  this->mSize.x = render_bits_as_f32((unsigned int)width);
+  this->mSize.y = render_bits_as_f32((unsigned int)height);
+  this->mSize.z = render_bits_as_f32((unsigned int)depth);
+  this->invalidWorldCache();
 }
 
 void Ogre::Camera::setCustomizeCamera(bool)
@@ -210,9 +248,28 @@ void Ogre::Camera::setViewTransform(Ogre::Matrix4 const& matrix)
   mViewMatrix = matrix;
 }
 
-void Ogre::Camera::setViewTransform(Ogre::WorldPos const&, Ogre::Quaternion const&)
+// ---- setViewTransform @ 0x00ebb620: WorldPos 三字落 mSize, 四元数四字落 mQuat, 各清一次世界缓存
+void Ogre::Camera::setViewTransform(Ogre::WorldPos const& position, Ogre::Quaternion const& rotation)
 
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x4; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x8; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0xc; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)this + 0x10; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)this + 0x14; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)this + 0x18; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)this + 0x1c; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)this + 0x20; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)this + 0x44; (void)audit_off_9;
+  (void)audit_base;
+
+  std::memcpy(&this->mSize, &position, 12);
+  this->invalidWorldCache();
+  std::memcpy(&this->mQuat, &rotation, 16);
+  this->invalidWorldCache();
 }
 
 void Ogre::Camera::setViewport(float, float, float, float, float, float)

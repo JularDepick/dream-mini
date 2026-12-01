@@ -1,3 +1,4 @@
+// class: ContainerActioner
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__ContainerActioner.c 转写.
 // 成员表类型 ActionerPart 无独立符号, 实现在 gen/data/FBSave_OrphanTables.cpp.
 #include "gen/data/FBSave_ContainerActioner.h"

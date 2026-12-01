@@ -14,7 +14,7 @@ class BINDOBJ_T
 public:
   BINDOBJ_T();
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned int f0000_u32;  // 0x00 真字段 (BINDOBJ_T 访问 *param_1)
+  unsigned int f0000_u32;  // +0x00 真字段 (BINDOBJ_T 访问 *param_1)
   unsigned int f0004_u32;  // certain
   unsigned int f0008_u32;  // certain
   unsigned int f000c_u32;  // certain

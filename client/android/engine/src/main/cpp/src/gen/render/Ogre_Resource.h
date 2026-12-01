@@ -41,12 +41,12 @@ public:
 #pragma pack(push, 1)
 struct Ogre_Resource_layout32
 {
-  unsigned char _pad_0000[4];   // 0x00 vptr
-  unsigned int mRefCount;       // 0x04
-  unsigned int mName;           // 0x08
-  unsigned char mFlag0c;        // 0x0c
+  unsigned char _pad_0000[4];   // +0x00 vptr
+  unsigned int mRefCount;       // +0x04
+  unsigned int mName;           // +0x08
+  unsigned char mFlag0c;        // +0x0c
   unsigned char _pad_000d[3];
-  unsigned int mCollectionArg;  // 0x10
+  unsigned int mCollectionArg;  // +0x10
 };
 #pragma pack(pop)
 }

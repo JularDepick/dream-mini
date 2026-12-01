@@ -42,8 +42,8 @@ public:
   // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
   static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
   // 0x00 vptr
-  Ogre::DataStream* mStream;   // 0x04 底层数据流
-  int mIsReading;              // 0x08 1=读, 否则写
+  Ogre::DataStream* mStream;   // +0x04 底层数据流
+  int mIsReading;              // +0x08 1=读, 否则写
   // 0x0c: Material::_serialize 在读 BLEND_MODE 时会临时按位掩码改写这个字再还原
   // (原库偏移 0x0c, 见 0x00e74f36 段), struct-extract 只量到 0x0c, 这里补出该字.
   unsigned int mFlags;

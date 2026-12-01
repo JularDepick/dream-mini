@@ -38,9 +38,9 @@ public:
   void collideWithSphere(ozcollide::Sphere const&, _cg_ns_ozcollide_AABBTreePoly_SphereColResult&);  // 0x01189688
   void collideWithSphere(ozcollide::Sphere const&, void *, void*);  // 0x01189660
   void final();  // 0x011887ac
-  undefined4 getNbCollidedPrimitives();  // 0x01188bfc
-  undefined4 getNbPoints();  // 0x01188bf4
-  undefined4 getPointsList();  // 0x01188bf8
+  undefined4 getNbCollidedPrimitives() const;  // 0x01188bfc (_ZNK 口径)
+  undefined4 getNbPoints() const;  // 0x01188bf4 (_ZNK 口径)
+  undefined4 getPointsList() const;  // 0x01188bf8 (_ZNK 口径)
   int isCollideWithBox(ozcollide::AABBTreeNode const&);  // 0x01188cd4
   void isCollideWithBox(ozcollide::Box const&);  // 0x01188e10
   uint isCollideWithBox(ozcollide::Box const&, _cg_ns_ozcollide_AABBTreePoly_BoxColResult&);  // 0x01188e30
@@ -63,14 +63,7 @@ public:
   // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
   static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
 
-  unsigned int f0004_u32;  // high
-  unsigned int f0008_u32;  // high
-  unsigned int f000c_u32;  // high
-  unsigned char _pad_0010[8];
-  unsigned char f0018_u8;  // guess
-  unsigned char _pad_0019[3];
-  unsigned int f001c_u32;  // guess
-  unsigned int f0020_u32;  // guess
+  // 基类 AABBTree 已声明 +0x04..+0x20 的字段, 这里不再重复 (重复会使布局翻倍).
   unsigned int f0024_u32;  // certain
   unsigned int f0028_u32;  // high
   unsigned int f002c_u32;  // certain

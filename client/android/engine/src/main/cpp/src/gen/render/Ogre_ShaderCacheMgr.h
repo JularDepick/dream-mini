@@ -23,8 +23,8 @@ public:
   // f0002_unknown: width unknown (guess)
   unsigned char _pad_0002[2];
   unsigned int f0004_u32;  // high
-  unsigned char _pad_0008[20];  // 0x0008..0x001b
-  unsigned int f001c_u32;  // 0x001c 宽 4
+  unsigned char _pad_0008[20];  // +0x0008..0x001b
+  unsigned int f001c_u32;  // +0x001c 宽 4
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -36,8 +36,8 @@ struct Ogre_ShaderCacheMgr_layout32
   unsigned char _pad_0000[2];
   unsigned char _pad_0002[2];
   unsigned int f0004_u32;
-  unsigned char _pad_0008[20];  // 0x0008..0x001b
-  unsigned int f001c_u32;  // 0x001c 宽 4
+  unsigned char _pad_0008[20];  // +0x0008..0x001b
+  unsigned int f001c_u32;  // +0x001c 宽 4
 };
 #pragma pack(pop)
 }

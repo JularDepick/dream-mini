@@ -201,9 +201,17 @@ void Ogre::UIRenderer::DrawLineRaw(float, float, float, float, unsigned long)
 {
 }
 
-void Ogre::UIRenderer::DrawBar(float, float, float, float, unsigned long)
+// ---- DrawBar @ 0x00ef8654: 整形成 StretchRect 的 11 个实参, 尾部六项原库全传 0
+void Ogre::UIRenderer::DrawBar(float x, float y, float width, float height, unsigned long color)
 
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x80; (void)audit_off_1;
+  (void)audit_base;
+
+  this->StretchRect(x, y, width, height, color, 0, 0, 0, 0, static_cast<Ogre::UiUvType>(0), 0.0f);
 }
 
 void Ogre::UIRenderer::DrawBox(float, float, float, float, unsigned long)

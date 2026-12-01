@@ -1,3 +1,4 @@
+// class: ActorPlayer
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__ActorPlayer.c 转写.
 // 字段顺序另与 CreateActorPlayer @0x00948fd8 签名逐参核对.
 #include "gen/data/FBSave_ActorPlayer.h"

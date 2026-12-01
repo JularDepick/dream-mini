@@ -84,26 +84,26 @@ public:
   static unsigned char m_bDayTime;
   // ---- fields (具名成员, offset 对齐 temp/trials/struct-extract) ----
   unsigned char _pad_0014[4];  // 原库 +0x14..0x17 无已知字段
-  Ogre::ShaderMacroKey mMacroKey;      // 0x18 着色器宏键(0x114 字节)
+  Ogre::ShaderMacroKey mMacroKey;      // +0x18 着色器宏键(0x114 字节)
   unsigned char _pad_012c[4];  // 原库 +0x12c..0x12f 无已知字段
-  Ogre::FixedString mName;             // 0x130
-  Ogre::FixedString mTemplateName;     // 0x134
-  Ogre::FixedString mTechName;         // 0x138
-  Ogre::MaterialTemplateObj* mTemplate;  // 0x13c
-  unsigned char mTransparent;          // 0x140
-  unsigned char mUnk141;               // 0x141
-  unsigned char mUnk142;               // 0x142
+  Ogre::FixedString mName;             // +0x130
+  Ogre::FixedString mTemplateName;     // +0x134
+  Ogre::FixedString mTechName;         // +0x138
+  Ogre::MaterialTemplateObj* mTemplate;  // +0x13c
+  unsigned char mTransparent;          // +0x140
+  unsigned char mUnk141;               // +0x141
+  unsigned char mUnk142;               // +0x142
   unsigned char _pad_0143;  // 原库 +0x143
-  std::vector<Ogre::MaterialParam*> mParams;  // 0x144
-  Ogre::BlendMode mBlendMode;          // 0x150
-  unsigned int mCullMode;              // 0x160
-  int mDepthBias;                      // 0x164
-  unsigned int mUnk168;                // 0x168
-  unsigned char mZWrite;               // 0x16c
-  unsigned char mZFunc;                // 0x16d
-  unsigned char mZTest;                // 0x16e
+  std::vector<Ogre::MaterialParam*> mParams;  // +0x144
+  Ogre::BlendMode mBlendMode;          // +0x150
+  unsigned int mCullMode;              // +0x160
+  int mDepthBias;                      // +0x164
+  unsigned int mUnk168;                // +0x168
+  unsigned char mZWrite;               // +0x16c
+  unsigned char mZFunc;                // +0x16d
+  unsigned char mZTest;                // +0x16e
   unsigned char _pad_016f;  // 原库 +0x16f
-  unsigned char mState170[12];         // 0x170..0x17b
+  unsigned char mState170[12];         // +0x170..0x17b
   unsigned char _pad_017c[4];  // 原库 +0x17c..0x17f 无已知字段
   Ogre::ShaderMacroKey* macroKey() { return &mMacroKey; }
 };

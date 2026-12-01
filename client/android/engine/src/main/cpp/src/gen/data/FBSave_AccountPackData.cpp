@@ -1,3 +1,4 @@
+// class: AccountPackData
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__AccountPackData.c 转写.
 #include "gen/data/FBSave_AccountPackData.h"
 #include "gen/data/FBSave_LoginReward.h"

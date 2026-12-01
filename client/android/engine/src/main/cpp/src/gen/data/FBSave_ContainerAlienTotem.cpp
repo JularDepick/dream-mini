@@ -1,3 +1,4 @@
+// class: ContainerAlienTotem
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__ContainerAlienTotem.c 转写.
 #include "gen/data/FBSave_ContainerAlienTotem.h"
 #include "gen/data/FBSave_ContainerCommon.h"

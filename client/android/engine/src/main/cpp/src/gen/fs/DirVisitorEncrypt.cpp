@@ -1,3 +1,4 @@
+// class: DirVisitorEncrypt
 /* DirVisitorEncrypt: 原库 0x0080b7c0, 1 个函数.
  * 依据 temp/trials/decompile-all/out/DirVisitorEncrypt.c 逐函数对照重写.
  * handleFile: mCurDepth != 1 时读入整文件, 按字节与 mKey[i % 16] 异或后写回;

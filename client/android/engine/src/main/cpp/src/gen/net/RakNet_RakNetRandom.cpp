@@ -1,3 +1,4 @@
+// class: RakNetRandom
 // 手工补全 (批次 net-10) -- RakNet::RakNetRandom
 // 类外还有 5 个文件静态 MT19937 基元 (原库 0x0102456c / 0x010245b0 / 0x010246f8 /
 // 0x01024758 / 0x010247f8), 无符号名, 本文件内以 static 函数复刻.

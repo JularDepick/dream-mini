@@ -1,3 +1,4 @@
+// class: ContainerSensor
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__ContainerSensor.c 转写.
 #include "gen/data/FBSave_ContainerSensor.h"
 #include "gen/data/FBSave_ContainerCommon.h"

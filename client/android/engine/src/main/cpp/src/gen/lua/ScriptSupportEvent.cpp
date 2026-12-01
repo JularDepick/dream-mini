@@ -1,3 +1,4 @@
+// class: ScriptSupportEvent
 // ScriptSupportEvent: 脚本事件注册/触发门面 (原库 0x00f8d580..0x00f8e440).
 // 成员是 SSEventData (0x04 起) 与 SSEventDefault (0x58 起) 两个内嵌子对象.
 // 原库反编译里 param_1 是 int*, 故 param_1+1=+0x04, param_1+0x16=+0x58.
@@ -50,7 +51,7 @@ void ScriptSupportEvent::RegListen(char const *name)
   lua_stub_func_0x018722e4(&parts[0], (intptr_t)name, (intptr_t)&parts[1]);
   lua_stub_SSEventData_RegEvent(((uintptr_t)this) + 0x04, &parts[0]);
   if (parts[0] - 0x0c != (intptr_t)iRam00f8d594) {
-    intptr_t refcount = lua_stub_func_0x018858cc(parts[0] - 0x04, 0xffffffff);
+    intptr_t refcount = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(parts[0] - 0x04)),-1,__ATOMIC_SEQ_CST);
     if (refcount < 1) {
       lua_stub_func_0x01871148(parts[0] - 0x0c, (intptr_t)&parts[1]);
     }
@@ -94,7 +95,7 @@ void ScriptSupportEvent::UnregListen(char const *name)
   lua_stub_func_0x018722e4(&parts[0], (intptr_t)name, (intptr_t)&parts[1]);
   lua_stub_SSEventData_UnregEvent(((uintptr_t)this) + 0x04, &parts[0]);
   if (parts[0] - 0x0c != (intptr_t)iRam00f8d594) {
-    intptr_t refcount = lua_stub_func_0x018858cc(parts[0] - 0x04, 0xffffffff);
+    intptr_t refcount = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(parts[0] - 0x04)),-1,__ATOMIC_SEQ_CST);
     if (refcount < 1) {
       lua_stub_func_0x01871148(parts[0] - 0x0c, (intptr_t)&parts[1]);
     }

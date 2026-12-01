@@ -81,36 +81,36 @@ public:
   // ---- 非原库方法: +0x80 ContextMacro 子对象侧表(create 为假时只查不建) ----
   Ogre::ContextMacro* macroView(bool create);
   // ---- fields (原库 32 位偏移, 具名) ----
-  unsigned int mVertexBufferSlot;   // 0x00 VertexBuffer* 指针槽
-  unsigned int mIndexBufferSlot;    // 0x04 IndexBuffer* 指针槽
-  unsigned int mTemplateSlot;       // 0x08 MaterialTemplateObj* 指针槽
-  unsigned int mTechSlot;           // 0x0c ShaderTechImpl* 指针槽
-  unsigned int mPoolSlot;           // 0x10 ShaderContextPool* 指针槽
-  float mSortDistance;              // 0x14 排序距离
-  unsigned int mSortKey;            // 0x18 layer<<24 | afterSort<<8 | transparent<<16
-  unsigned int mVertexDecl;         // 0x1c 顶点声明
-  unsigned int mPrimType;           // 0x20 图元类型
-  unsigned int mPrimCount;          // 0x24 图元数
-  unsigned int mIndexStart;         // 0x28 起始索引
-  unsigned int mVertexBase;         // 0x2c 引用的顶点基址(来自 IB+0x14)
-  unsigned int mVertexCount;        // 0x30 引用的顶点数(来自 IB+0x18)
-  unsigned int mParamId;            // 0x34 材质参数号
-  float mEnvColor[4];               // 0x38..0x47 环境色四分量
-  unsigned char mUnk48[28];         // 0x48..0x63
-  unsigned int mRenderUsage;        // 0x64 渲染用途
-  unsigned char mUnk68[4];          // 0x68..0x6b reset 单独清零
-  unsigned int mValueParamCount;    // 0x6c 数值参数个数
-  unsigned int mValueParamFirst;    // 0x70 数值参数首索引
-  unsigned int mTextureParamFirst;  // 0x74 纹理参数首索引
-  unsigned int mTextureParamCount;  // 0x78 纹理参数个数
-  unsigned int mUnk7c;              // 0x7c
-  unsigned int mMacroSlot;          // 0x80 ContextMacro 子对象指针槽(见文件头口径)
-  unsigned char mMacroReserved[20]; // 0x84..0x97 原库 ContextMacro 其余 20 字节
-  Ogre::BlendMode mBlendMode;       // 0x98 混合状态(16 字节)
-  unsigned int mRasterState[3];     // 0xa8..0xb3 光栅状态
-  unsigned char mDepthState[4];     // 0xb4..0xb7 深度状态(第 4 字节原库从不写)
-  unsigned char mStencilState[12];  // 0xb8..0xc3 模板状态
-  unsigned int mUnkC4;              // 0xc4..0xc7 仅被 memset 覆盖
+  unsigned int mVertexBufferSlot;   // +0x00 VertexBuffer* 指针槽
+  unsigned int mIndexBufferSlot;    // +0x04 IndexBuffer* 指针槽
+  unsigned int mTemplateSlot;       // +0x08 MaterialTemplateObj* 指针槽
+  unsigned int mTechSlot;           // +0x0c ShaderTechImpl* 指针槽
+  unsigned int mPoolSlot;           // +0x10 ShaderContextPool* 指针槽
+  float mSortDistance;              // +0x14 排序距离
+  unsigned int mSortKey;            // +0x18 layer<<24 | afterSort<<8 | transparent<<16
+  unsigned int mVertexDecl;         // +0x1c 顶点声明
+  unsigned int mPrimType;           // +0x20 图元类型
+  unsigned int mPrimCount;          // +0x24 图元数
+  unsigned int mIndexStart;         // +0x28 起始索引
+  unsigned int mVertexBase;         // +0x2c 引用的顶点基址(来自 IB+0x14)
+  unsigned int mVertexCount;        // +0x30 引用的顶点数(来自 IB+0x18)
+  unsigned int mParamId;            // +0x34 材质参数号
+  float mEnvColor[4];               // +0x38..0x47 环境色四分量
+  unsigned char mUnk48[28];         // +0x48..0x63
+  unsigned int mRenderUsage;        // +0x64 渲染用途
+  unsigned char mUnk68[4];          // +0x68..0x6b reset 单独清零
+  unsigned int mValueParamCount;    // +0x6c 数值参数个数
+  unsigned int mValueParamFirst;    // +0x70 数值参数首索引
+  unsigned int mTextureParamFirst;  // +0x74 纹理参数首索引
+  unsigned int mTextureParamCount;  // +0x78 纹理参数个数
+  unsigned int mUnk7c;              // +0x7c
+  unsigned int mMacroSlot;          // +0x80 ContextMacro 子对象指针槽(见文件头口径)
+  unsigned char mMacroReserved[20]; // +0x84..0x97 原库 ContextMacro 其余 20 字节
+  Ogre::BlendMode mBlendMode;       // +0x98 混合状态(16 字节)
+  unsigned int mRasterState[3];     // +0xa8..0xb3 光栅状态
+  unsigned char mDepthState[4];     // +0xb4..0xb7 深度状态(第 4 字节原库从不写)
+  unsigned char mStencilState[12];  // +0xb8..0xc3 模板状态
+  unsigned int mUnkC4;              // +0xc4..0xc7 仅被 memset 覆盖
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

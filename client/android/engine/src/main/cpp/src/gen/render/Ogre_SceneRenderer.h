@@ -54,18 +54,18 @@ public:
   // ---- static data members ----
   static unsigned char ms_bBorderBackSceneAlreadyExist;
   // ---- fields (原库 32 位偏移, 具名) ----
-  unsigned char mFlag04;              // 0x04 单字节标志
-  unsigned char _pad_0005[2];         // 0x05..0x06
-  unsigned char _pad_0007[5];         // 0x07..0x0b
-  unsigned int mRenderLayer;          // 0x0c 渲染层(RenderLayer)
-  unsigned char _pad_0010[0x22c];     // 0x10..0x23b
-  unsigned int mShaderContextPoolSlot;// 0x23c ShaderContextPool* 指针槽
-  unsigned int mDynamicBufferPoolSlot;// 0x240 DynamicBufferPool* 指针槽
-  unsigned int mUnk244[7];            // 0x244..0x25f
-  unsigned int mRenderTargetSlot;     // 0x260 RenderTarget* 指针槽
-  unsigned int mUnk264;               // 0x264
-  unsigned int mUnk268;               // 0x268
-  unsigned int mClearParams[4];       // 0x26c 清屏参数(第三项按 float 位模式存)
+  unsigned char mFlag04;              // +0x04 单字节标志
+  unsigned char _pad_0005[2];         // +0x05..0x06
+  unsigned char _pad_0007[5];         // +0x07..0x0b
+  unsigned int mRenderLayer;          // +0x0c 渲染层(RenderLayer)
+  unsigned char _pad_0010[0x22c];     // +0x10..0x23b
+  unsigned int mShaderContextPoolSlot;// +0x23c ShaderContextPool* 指针槽
+  unsigned int mDynamicBufferPoolSlot;// +0x240 DynamicBufferPool* 指针槽
+  unsigned int mUnk244[7];            // +0x244..0x25f
+  unsigned int mRenderTargetSlot;     // +0x260 RenderTarget* 指针槽
+  unsigned int mUnk264;               // +0x264
+  unsigned int mUnk268;               // +0x268
+  unsigned int mClearParams[4];       // +0x26c 清屏参数(第三项按 float 位模式存)
 };
 
 // 32 位目标布局: sizeof 与每个字段偏移在 .cpp 里断言.

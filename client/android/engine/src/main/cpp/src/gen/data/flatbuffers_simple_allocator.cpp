@@ -1,3 +1,4 @@
+// class: simple_allocator
 // 逐函数对照 temp/trials/decompile-all/out/flatbuffers__simple_allocator.c 转写.
 #include "gen/data/flatbuffers_simple_allocator.h"
 

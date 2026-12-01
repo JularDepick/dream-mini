@@ -1,3 +1,4 @@
+// class: ZeroCopyOutputStream
 // 逐函数对照 temp/trials/decompile-all/out/google__protobuf__io__ZeroCopyOutputStream.c 转写.
 #include "gen/data/google_protobuf_io_ZeroCopyOutputStream.h"
 #include "gen/data/google_protobuf_internal_LogMessage.h"

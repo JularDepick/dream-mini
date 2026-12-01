@@ -1,3 +1,4 @@
+// class: ContainerOneQuarterBlock
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__ContainerOneQuarterBlock.c 转写.
 // 成员表类型 OneQuarterBlockData 无独立符号 (Verify 被内联进本函数 0x0099a7f6 起的向量循环),
 // 实现在 gen/data/FBSave_OrphanTables.cpp.

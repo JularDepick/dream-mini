@@ -1,3 +1,4 @@
+// class: ChunkContainer
 // 逐函数对照原库 Thumb 反汇编 (0x0099de9c) 转写.
 #include "gen/data/FBSave_ChunkContainer.h"
 #include "gen/fs/FBSave.h"

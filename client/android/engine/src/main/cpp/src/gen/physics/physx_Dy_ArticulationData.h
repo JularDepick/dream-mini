@@ -16,12 +16,24 @@ public:
   ArticulationData();
   ~ArticulationData();
   // ---- non-virtual member functions ----
-  int getLinkData(unsigned int);  // 0x0120a6e0
+  void* getLinkData(unsigned int) const;  // (_ZNK 口径)  // 0x0120a6e0 (原库返回 link 数据基址 + index*0xa0)
   void resizeJointData(unsigned int);  // 0x01223dd0
   void resizeLinkData(unsigned int);  // 0x0122373c
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x1a0];
+  // ---- fields (按 getLinkData @ 0x0120a6e0 的唯一访问点还原) ----
+  unsigned int mUnk0000[0x154 / 4];   // +0x000..+0x153 本轮未触及
+  unsigned int mLinkData;            // +0x154 link 数据基址 4 字节指针槽
+  unsigned char mUnk0158[0x1a0 - 0x158];  // +0x158..+0x19f 本轮未触及
 };
+
+// 32 位目标布局: 本类非多态, 逻辑偏移即物理偏移; sizeof 与逐槽偏移在 .cpp 里断言.
+#pragma pack(push, 1)
+struct physx_Dy_ArticulationData_layout32
+{
+  unsigned int mUnk0000[0x154 / 4];
+  unsigned int mLinkData;
+  unsigned char mUnk0158[0x1a0 - 0x158];
+};
+#pragma pack(pop)
 }
 
 }

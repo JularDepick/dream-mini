@@ -49,23 +49,23 @@ public:
   static unsigned int ms_mapGifFiles;
 
   // ---- 字段(原库 32 位偏移, 具名) ----
-  Ogre::CGif::CGifAnimate* mpAnimate;  // 0x5c 当前动画
-  unsigned int mPixelFormat;           // 0x60 像素格式描述字
-  int mTickMode;                       // 0x64 0=Update 驱动, 1=Auto
-  unsigned int mTickBegin;             // 0x68 计时起点(毫秒)
-  unsigned int mTickLast;              // 0x6c 上次计时点(毫秒)
+  Ogre::CGif::CGifAnimate* mpAnimate;  // +0x5c 当前动画
+  unsigned int mPixelFormat;           // +0x60 像素格式描述字
+  int mTickMode;                       // +0x64 0=Update 驱动, 1=Auto
+  unsigned int mTickBegin;             // +0x68 计时起点(毫秒)
+  unsigned int mTickLast;              // +0x6c 上次计时点(毫秒)
 };
 
 // 32 位目标布局: 基类 0x5c 字节之后是本类字段.
 #pragma pack(push, 1)
 struct Ogre_TextureDataGif_layout32
 {
-  unsigned char mBase[92];     // 0x00..0x5b Ogre::TextureData
-  unsigned int mpAnimate;      // 0x5c
-  unsigned int mPixelFormat;   // 0x60
-  int mTickMode;               // 0x64
-  unsigned int mTickBegin;     // 0x68
-  unsigned int mTickLast;      // 0x6c
+  unsigned char mBase[92];     // +0x00..0x5b Ogre::TextureData
+  unsigned int mpAnimate;      // +0x5c
+  unsigned int mPixelFormat;   // +0x60
+  int mTickMode;               // +0x64
+  unsigned int mTickBegin;     // +0x68
+  unsigned int mTickLast;      // +0x6c
 };
 #pragma pack(pop)
 }

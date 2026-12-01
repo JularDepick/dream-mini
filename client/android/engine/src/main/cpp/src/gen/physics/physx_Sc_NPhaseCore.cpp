@@ -2,6 +2,8 @@
 // class: physx::Sc::NPhaseCore
 #include "gen/physics/physx_Sc_NPhaseCore.h"
 
+#include <stddef.h>
+
 physx::Sc::NPhaseCore::NPhaseCore()
 {
 }
@@ -77,9 +79,10 @@ void physx::Sc::NPhaseCore::fireCustomFilteringCallbacks(physx::PxsContactManage
 {
 }
 
-undefined4 physx::Sc::NPhaseCore::getDefaultContactReportStreamBufferSize()
+// ---- getDefaultContactReportStreamBufferSize @ 0x0129368c
+undefined4 physx::Sc::NPhaseCore::getDefaultContactReportStreamBufferSize() const
 {
-  return (undefined4)0;
+  return mContactReportStreamBufferSize;
 }
 
 void physx::Sc::NPhaseCore::lostTouchReports(physx::Sc::ShapeInteraction*, unsigned int, unsigned int, physx::PxsContactManagerOutputIterator&, bool)
@@ -172,3 +175,8 @@ void physx::Sc::NPhaseCore::updateDirtyInteractions(physx::PxsContactManagerOutp
 void physx::Sc::NPhaseCore::visualize(physx::Cm::RenderOutput&, physx::PxsContactManagerOutputIterator&)
 {
 }
+
+static_assert(sizeof(physx::Sc::physx_Sc_NPhaseCore_layout32) == 0x940, "sizeof mismatch");
+static_assert(offsetof(physx::Sc::physx_Sc_NPhaseCore_layout32, mContactReportStreamBufferSize) == 0x38, "mContactReportStreamBufferSize");
+
+static_assert(sizeof(physx::Sc::NPhaseCore) == 0x940, "NPhaseCore sizeof mismatch");

@@ -19,10 +19,10 @@ public:
   void createHardLimitTGS(physx::Dy::FsData const&, physx::Dy::ArticulationLink const*, unsigned int, physx::Dy::SolverConstraint1DExtStep&, physx::PxVec3 const&, float, float);  // 0x0127f498
   void createTangentialSpring(physx::Dy::FsData const&, physx::Dy::ArticulationLink const*, unsigned int, physx::Dy::SolverConstraint1DExt&, physx::PxVec3 const&, float, float, float);  // 0x01205e6c
   void createTangentialSpringTGS(physx::Dy::FsData const&, physx::Dy::ArticulationLink const*, unsigned int, physx::Dy::SolverConstraint1DExtStep&, physx::PxVec3 const&, float, float, float);  // 0x0127f72c
-  int getFsDataSize(unsigned int);  // 0x01205bc8
+  static int getFsDataSize(unsigned int);  // 0x01205bc8 (静态成员: mangled 名不带 this)
   void getImpulseResponse(physx::Dy::FsData const&, unsigned int, physx::Cm::SpatialVectorV const&, physx::Cm::SpatialVectorV&);  // 0x01203590
   void getImpulseSelfResponse(physx::Dy::FsData const&, unsigned int, physx::Cm::SpatialVectorV const&, physx::Cm::SpatialVectorV&, unsigned int, physx::Cm::SpatialVectorV const&, physx::Cm::SpatialVectorV&);  // 0x01204404
-  int getLtbDataSize(unsigned int);  // 0x01205bd8
+  static int getLtbDataSize(unsigned int);  // 0x01205bd8 (静态成员: mangled 名不带 this)
   int setupSolverConstraints(physx::Dy::Articulation&, unsigned int, physx::PxConstraintAllocator&, physx::PxSolverConstraintDesc*, physx::Dy::ArticulationLink const*, physx::Dy::ArticulationJointTransforms const*, float, unsigned int&);  // 0x0120612c
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x50];

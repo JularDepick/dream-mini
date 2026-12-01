@@ -14,7 +14,6 @@ extern "C" int32_t uRam0155a440;
 // ---- 翻译依赖: 未解析的跨类符号退化为变参桩/零槽, 语义为空 ----
 static int stub_ConvexVsMeshOverlapCallback_func_0x0064237c(...) { return 0; }
 static int stub_ConvexVsMeshOverlapCallback_func_0x01557a80(...) { return 0; }
-static int stub_ConvexVsMeshOverlapCallback_func_0x01884ef8(...) { return 0; }
 
 ConvexVsMeshOverlapCallback::ConvexVsMeshOverlapCallback()
 {

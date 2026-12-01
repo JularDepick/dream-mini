@@ -1,3 +1,4 @@
+// class: FlatBufferBuilder
 // 逐函数对照 temp/trials/decompile-all/out/flatbuffers__FlatBufferBuilder.c 转写.
 // 每个实例的地址标在注释里; 模板成员在文件末尾按原库出现过的实参类型显式实例化.
 #include "gen/data/flatbuffers_FlatBufferBuilder.h"

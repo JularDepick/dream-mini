@@ -1,3 +1,4 @@
+// class: ScriptRPC
 // ScriptRPC: 逐函数对照 temp/trials/decompile-all/out/ScriptRPC.c
 // (原库 0x00f8ce4c..0x00f8d060, 4 个函数) 重写.
 // 原库状态是三个模块级全局: 处理器槽表 (16 槽, 0x1bb6a50 起)、已用槽数 (0x1bb6a4c)、

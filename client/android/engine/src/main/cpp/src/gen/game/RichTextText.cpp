@@ -53,7 +53,6 @@ static int32_t iRam00f57e0c = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_delete__(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 
 // ---- RichTextText @ -
 RichTextText::RichTextText()
@@ -72,7 +71,7 @@ RichTextText::~RichTextText()
   }
   iVar2 = (*(uint32_t *)((char *)this + 0x24)) + -0xc;
   if ((iVar2 != *(int *)(iRam00f57e0c + 0xf57de4)) &&
-     (iVar1 = stub_stub_func_0x018858cc((*(uint32_t *)((char *)this + 0x24)) + -4,0xffffffff), iVar1 < 1)) {
+     (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)this + 0x24)) + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_stub_func_0x01871148(iVar2,auStack_14);
   }
   return;

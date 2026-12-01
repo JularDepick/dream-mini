@@ -23,8 +23,8 @@ public:
   // ---- non-virtual member functions ----
   void reset();  // 0x00e7c27c
   // ---- fields (原库 32 位偏移, 具名) ----
-  unsigned int mShaderContextPoolSlot;  // 0x00 ShaderContextPool* 指针槽(侧表见 render_ptr_slot.h)
-  unsigned int mDynamicBufferPoolSlot;  // 0x04 DynamicBufferPool* 指针槽
+  unsigned int mShaderContextPoolSlot;  // +0x00 ShaderContextPool* 指针槽(侧表见 render_ptr_slot.h)
+  unsigned int mDynamicBufferPoolSlot;  // +0x04 DynamicBufferPool* 指针槽
 };
 
 // 32 位目标布局: sizeof 与每个字段偏移在 .cpp 里断言.

@@ -28,15 +28,15 @@ public:
   void reset(Ogre::ShaderParamType type);  // 0x00e73ed4
   void serialize(Ogre::Archive& archive);  // 0x00e73fc4
   // ---- fields (具名成员, offset 对齐 temp/trials/struct-extract) ----
-  int mType;                 // 0x00 ShaderParamType
-  Ogre::FixedString mName;   // 0x04
-  int mIndex;                // 0x08 在模板参数表里的下标
-  int mParamId;              // 0x0c 注册到 ShaderConfigMgr 的编号
-  int mRegisteredId;         // 0x10 注册到 ShaderConfigMgr 的参数编号(-1 表示未注册)
+  int mType;                 // +0x00 ShaderParamType
+  Ogre::FixedString mName;   // +0x04
+  int mIndex;                // +0x08 在模板参数表里的下标
+  int mParamId;              // +0x0c 注册到 ShaderConfigMgr 的编号
+  int mRegisteredId;         // +0x10 注册到 ShaderConfigMgr 的参数编号(-1 表示未注册)
   union {
-    unsigned char mBytes[0x40];  // 0x14 定长值缓冲
-    Ogre::Texture* mTexture;     // 0x14 类型 5(纹理)时复用同一块
-    int mTextureFlag;            // 0x18 类型 5 时的第二字
+    unsigned char mBytes[0x40];  // +0x14 定长值缓冲
+    Ogre::Texture* mTexture;     // +0x14 类型 5(纹理)时复用同一块
+    int mTextureFlag;            // +0x18 类型 5 时的第二字
   };
 };
 

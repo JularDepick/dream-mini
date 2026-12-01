@@ -1,3 +1,4 @@
+// class: protobuf
 // 逐函数对照 temp/trials/decompile-all/out/google__protobuf.c 转写.
 // namespace: google::protobuf
 // 本批只实现日志回调设置与空函数 DoNothing, 其余保持骨架.

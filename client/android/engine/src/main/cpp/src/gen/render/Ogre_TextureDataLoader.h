@@ -33,7 +33,7 @@ public:
 struct Ogre_TextureDataLoader_layout32
 {
   unsigned char _pad_0000[32];  // MultiLoader 主体 0x00..0x1f
-  unsigned int mpModel;         // 0x20
+  unsigned int mpModel;         // +0x20
 };
 #pragma pack(pop)
 }

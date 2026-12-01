@@ -206,7 +206,6 @@ static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871b44(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871e84(...) { return 0; }
 static inline intptr_t stub_stub_func_0x018722e4(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 
 // ---- MultiEditBox @ 00f2d878
 MultiEditBox::MultiEditBox()
@@ -296,18 +295,18 @@ MultiEditBox::~MultiEditBox()
   iVar2 = iRam00f2d860;
   iVar2 = *(int *)(iVar2 + 0xf2d7d2);
   iVar3 = (*(uint32_t *)((char *)this + 0x1e4)) + -0xc;
-  if ((iVar3 != iVar2) && (iVar1 = stub_stub_func_0x018858cc((*(uint32_t *)((char *)this + 0x1e4)) + -4,0xffffffff), iVar1 < 1)) {
+  if ((iVar3 != iVar2) && (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)this + 0x1e4)) + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_stub_func_0x01871148(iVar3,auStack_14);
   }
   if ((*(uint32_t *)((char *)this + 0x1a4)) != 0) {
     ::operator delete((void *)0);
   }
   iVar3 = (*(uint32_t *)((char *)this + 0x190)) + -0xc;
-  if ((iVar3 != iVar2) && (iVar1 = stub_stub_func_0x018858cc((*(uint32_t *)((char *)this + 0x190)) + -4,0xffffffff), iVar1 < 1)) {
+  if ((iVar3 != iVar2) && (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)this + 0x190)) + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_stub_func_0x01871148(iVar3,auStack_14);
   }
   iVar3 = (*(uint32_t *)((char *)this + 0x164)) + -0xc;
-  if ((iVar3 != iVar2) && (iVar2 = stub_stub_func_0x018858cc((*(uint32_t *)((char *)this + 0x164)) + -4,0xffffffff), iVar2 < 1)) {
+  if ((iVar3 != iVar2) && (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)this + 0x164)) + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
     stub_stub_func_0x01871148(iVar3,auStack_14);
   }
   ((void)0);
@@ -489,7 +488,7 @@ LAB_00f30a16:
       iVar3 = stub_GetNodePointerByName(iVar2,iRam00f30d14 + 0xf30a74,&uStack_28,&iStack_24);
       iVar10 = iStack_24 + -0xc;
       if ((iVar10 != *(int *)(iVar9 + iRam00f30d18)) &&
-         (iVar7 = stub_stub_func_0x018858cc(iStack_24 + -4,0xffffffff), iVar7 < 1)) {
+         (iVar7 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_24 + -4)),-1,__ATOMIC_SEQ_CST), iVar7 < 1)) {
         stub_stub_func_0x01871148(iVar10,auStack_2c);
       }
       if (iVar3 == 0) {
@@ -533,7 +532,7 @@ LAB_00f30a16:
       iVar3 = stub_GetNodePointerByName(iVar2,iRam00f30d38 + 0xf30b6a,&uStack_28,&iStack_24);
       iVar10 = iStack_24 + -0xc;
       if ((iVar10 != *(int *)(iVar9 + iRam00f30d18)) &&
-         (iVar7 = stub_stub_func_0x018858cc(iStack_24 + -4,0xffffffff), iVar7 < 1)) {
+         (iVar7 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_24 + -4)),-1,__ATOMIC_SEQ_CST), iVar7 < 1)) {
         stub_stub_func_0x01871148(iVar10,auStack_2c);
       }
       if (iVar3 != 0) {
@@ -583,7 +582,7 @@ LAB_00f30ba6:
       iVar3 = stub_GetNodePointerByName(iVar2,iRam00f30d40 + 0xf30bc4,&uStack_28,&iStack_24);
       iVar10 = iStack_24 + -0xc;
       if ((iVar10 != *(int *)(iVar9 + iRam00f30d18)) &&
-         (iVar7 = stub_stub_func_0x018858cc(iStack_24 + -4,0xffffffff), iVar7 < 1)) {
+         (iVar7 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_24 + -4)),-1,__ATOMIC_SEQ_CST), iVar7 < 1)) {
         stub_stub_func_0x01871148(iVar10,auStack_2c);
       }
       if (iVar3 != 0) {

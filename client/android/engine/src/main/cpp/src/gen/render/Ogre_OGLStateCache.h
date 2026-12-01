@@ -16,7 +16,7 @@ public:
   // ---- non-virtual member functions ----
   void Reset();  // 0x00f8638c
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned int f0000_u32;  // 0x00 真字段 (Reset 访问 *param_1)
+  unsigned int f0000_u32;  // +0x00 真字段 (Reset 访问 *param_1)
   unsigned int f0004_u32;  // guess
   unsigned char f0008_u8;  // guess
   unsigned char f0009_u8;  // guess

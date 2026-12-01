@@ -1,3 +1,4 @@
+// class: TransferRecord
 // 逐字段对照 VerifyBufferFromStart<FBSave::TransferData> @ 0x00a743b8 的向量元素内联体转写.
 // 元素内联体位于该函数的表向量循环体内 (0x00a7471c 起): 每轮先做 VerifyTableStart,
 // 再依次判定 voffset 4/6/8/10/12/14/16/18/20/22, 最后 depth -= 1.

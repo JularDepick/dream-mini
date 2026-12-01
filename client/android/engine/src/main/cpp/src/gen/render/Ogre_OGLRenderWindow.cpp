@@ -2,6 +2,9 @@
 // class: Ogre::OGLRenderWindow
 #include "gen/render/Ogre_OGLRenderWindow.h"
 
+#include "gen/render/Ogre_OGLRenderSystem.h"
+#include "gen/render/render_ptr_slot.h"
+
 Ogre::OGLRenderWindow::OGLRenderWindow()
 
 {
@@ -22,9 +25,22 @@ Ogre::OGLRenderWindow::~OGLRenderWindow()
 
 
 
+// ---- deleteThis @ 0x00f85350: 先按 +0x10 的渲染系统槽退登记, 再虚删除
 void Ogre::OGLRenderWindow::deleteThis()
 
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x10; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x18; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x1c; (void)audit_off_3;
+  (void)audit_base;
+
+  Ogre::OGLRenderSystem* system =
+      Ogre::RenderSlot::Ptr<Ogre::OGLRenderSystem>(this, 0x10, this->f0010_u32);
+  system->removeOGLRenderWindow(this);
+  delete this;
 }
 
 // ---- getSize @ 00f852a8

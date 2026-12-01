@@ -68,7 +68,6 @@ static inline intptr_t stub_stub_XMLNode_iterateChild(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_iterateChild_2(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00642508(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 
 // ---- XMLDrawLineFrameParser @ 00f7f29c
 XMLDrawLineFrameParser::XMLDrawLineFrameParser()
@@ -125,7 +124,7 @@ undefined4 XMLDrawLineFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode
     *(uint32_t *)((*(int32_t *)((char *)this + 0x8)) + 0xb0) = uStack_30;
     *(uint32_t *)((*(int32_t *)((char *)this + 0x8)) + 0xb4) = uStack_2c;
     iVar2 = iStack_3c + -0xc;
-    if ((iVar2 != iVar6) && (iVar6 = stub_stub_func_0x018858cc(iStack_3c + -4,0xffffffff), iVar6 < 1)) {
+    if ((iVar2 != iVar6) && (iVar6 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_3c + -4)),-1,__ATOMIC_SEQ_CST), iVar6 < 1)) {
       stub_stub_func_0x01871148(iVar2,auStack_44);
     }
   }

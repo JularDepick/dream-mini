@@ -1,3 +1,4 @@
+// class: LuaWebSocket
 // LuaWebSocket: 逐函数对照 temp/trials/decompile-all/out/LuaWebSocket.c.
 // 虚调用一律 this->method(), 字段具名; 两个回调名在原库是 4 字节 SGI COW string,
 // 重建用 std::string, 析构时自动引用计数回收, 行为等价.

@@ -1,3 +1,4 @@
+// class: LocklessUint32_t
 // 还原: RakNet::LocklessUint32_t (0x01031d04..0x01031d3c).
 // 0x0..0x7 是 SimpleMutex 基类子对象, 0x8 是计数值; 两个方法都在基类互斥量
 // 保护下做 +1 / -1, 返回加锁后的新值.

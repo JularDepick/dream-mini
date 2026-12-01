@@ -28,9 +28,12 @@ void ozcollide::AABBTreePoly::scale(float)
 {
 }
 
+// ---- getMemoryConsumption @ 0x01187f30
+// 原库: +0x28 点数 * 0xc + +0x0c 节点数 * 0x2c + +0x04 叶数 * 0x20 + 0x100 固定头.
 int ozcollide::AABBTreePoly::getMemoryConsumption() const
 {
-  return (int)0;
+  return (int)f0028_u32 * (int)0x0c + (int)f000c_u32 * (int)0x2c +
+         (int)f0004_u32 * (int)0x20 + 0x100;
 }
 
 void ozcollide::AABBTreePoly::collideWithBox(ozcollide::AABBTreeNode const&)
@@ -97,19 +100,22 @@ void ozcollide::AABBTreePoly::final()
 {
 }
 
-undefined4 ozcollide::AABBTreePoly::getNbCollidedPrimitives()
+// ---- getNbCollidedPrimitives @ 0x01188bfc
+undefined4 ozcollide::AABBTreePoly::getNbCollidedPrimitives() const
 {
-  return (undefined4)0;
+  return f00ec_u32;
 }
 
-undefined4 ozcollide::AABBTreePoly::getNbPoints()
+// ---- getNbPoints @ 0x01188bf4
+undefined4 ozcollide::AABBTreePoly::getNbPoints() const
 {
-  return (undefined4)0;
+  return f0028_u32;
 }
 
-undefined4 ozcollide::AABBTreePoly::getPointsList()
+// ---- getPointsList @ 0x01188bf8
+undefined4 ozcollide::AABBTreePoly::getPointsList() const
 {
-  return (undefined4)0;
+  return f002c_u32;
 }
 
 int ozcollide::AABBTreePoly::isCollideWithBox(ozcollide::AABBTreeNode const&)
@@ -192,6 +198,9 @@ void ozcollide::AABBTreePoly::readPNTSchunk(ozcollide::DataIn&, int)
 {
 }
 
+// 类布局守卫: 32 位 = 0x100; 64 位 vptr 8 字节且 8 字节对齐 -> 0x108.
+static_assert(sizeof(ozcollide::AABBTreePoly) == (sizeof(void*) == 4 ? 0x100u : 0x108u),
+              "AABBTreePoly sizeof mismatch (基类字段被重复声明会使布局翻倍)");
 static_assert(sizeof(ozcollide::ozcollide_AABBTreePoly_layout32) == 256, "sizeof mismatch for ozcollide::AABBTreePoly");
 static_assert(offsetof(ozcollide::ozcollide_AABBTreePoly_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(ozcollide::ozcollide_AABBTreePoly_layout32, f0008_u32) == 8, "offset mismatch");

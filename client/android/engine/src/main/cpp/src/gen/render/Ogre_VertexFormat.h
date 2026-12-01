@@ -22,7 +22,7 @@ public:
   undefined4 hasElement(Ogre::VertexElementSemantic);  // 0x00e8266c
   void reserveElements(unsigned int);  // 0x00e82444
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned int f0000_u32;  // 0x00 真字段 (~VertexFormat 访问 *param_1)
+  unsigned int f0000_u32;  // +0x00 真字段 (~VertexFormat 访问 *param_1)
   unsigned int f0004_u32;  // certain
   unsigned int f0008_u32;  // certain
   unsigned char _pad_000c[36];  // tail to sizeof

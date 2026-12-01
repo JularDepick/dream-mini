@@ -213,7 +213,6 @@ static inline intptr_t stub_stub_func_0x0185ebb0(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0185ec2c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871e84(...) { return 0; }
-static inline intptr_t stub_stub_func_0x0188508c(...) { return 0; }
 
 // ---- FontString @ 00f0c928
 FontString::FontString()
@@ -921,7 +920,7 @@ void FontString::GetBlendAlpha()
 {
   uint32_t uVar1;
 
-  uVar1 = stub_stub_func_0x0188508c((*(uint32_t *)((char *)this + 0xaf)));
+  uVar1 = ui01_fb((float)(uint32_t)((*(uint32_t *)((char *)this + 0xaf))));
   stub___fb(ui01_asf(uVar1) / ui01_asf(uRam00f0d5b4));
   return;
 }

@@ -1,3 +1,4 @@
+// class: ContainerCustomModel
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__ContainerCustomModel.c 转写.
 #include "gen/data/FBSave_ContainerCustomModel.h"
 #include "gen/data/FBSave_ContainerCommon.h"

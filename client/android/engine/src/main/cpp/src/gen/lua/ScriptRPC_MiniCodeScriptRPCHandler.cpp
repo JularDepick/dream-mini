@@ -1,3 +1,4 @@
+// class: MiniCodeScriptRPCHandler
 // ScriptRPC::MiniCodeScriptRPCHandler: 逐函数对照
 // temp/trials/decompile-all/out/ScriptRPC__MiniCodeScriptRPCHandler.c
 // (原库 0x00f8cc58..0x00f8cc80, 4 个函数).

@@ -52,7 +52,6 @@ static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub___fb(...) { return 0; }
 static inline intptr_t stub___fldd(...) { return 0; }
-static inline intptr_t stub_stub_func_0x0188508c(...) { return 0; }
 
 // ---- LayoutDim @ 00f217a4
 LayoutDim::LayoutDim()
@@ -84,9 +83,9 @@ LayoutDim::LayoutDim(unsigned int, unsigned int)
 
   (*(uint32_t *)((char *)this + 0x4)) = 0;
   (*(uint32_t *)((char *)this + 0x8)) = 0;
-  uVar1 = stub_stub_func_0x0188508c(v1);
+  uVar1 = ui01_fb((float)(uint32_t)(v1));
   (*(uint32_t *)((char *)this + 0x4)) = uVar1;
-  uVar1 = stub_stub_func_0x0188508c(v2);
+  uVar1 = ui01_fb((float)(uint32_t)(v2));
   (*(uint32_t *)((char *)this + 0x8)) = uVar1;
   return;
 }

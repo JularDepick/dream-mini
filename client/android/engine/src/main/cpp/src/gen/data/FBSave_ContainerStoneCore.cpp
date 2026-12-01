@@ -1,3 +1,4 @@
+// class: ContainerStoneCore
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__ContainerStoneCore.c 转写.
 #include "gen/data/FBSave_ContainerStoneCore.h"
 #include "gen/data/FBSave_ContainerCommon.h"

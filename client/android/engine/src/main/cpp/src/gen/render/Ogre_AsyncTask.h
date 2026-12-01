@@ -20,8 +20,8 @@ public:
   void onComplete();  // 0x00e9c764
   void waitFor(int);  // 0x00e9c810
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned int _pad_0000;   // 0x00 4 字节, 字段证据缺失(只保留占位, 不参与任何逻辑)
-  Ogre::OSEvent m_event;    // 0x04 waitFor 把该子对象交给 OSEvent::wait
+  unsigned int _pad_0000;   // +0x00 4 字节, 字段证据缺失(只保留占位, 不参与任何逻辑)
+  Ogre::OSEvent m_event;    // +0x04 waitFor 把该子对象交给 OSEvent::wait
 };
 }
 

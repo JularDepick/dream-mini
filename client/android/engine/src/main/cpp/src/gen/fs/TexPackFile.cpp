@@ -1,3 +1,4 @@
+// class: TexPackFile
 // TexPackFile: 逐函数对照 temp/trials/decompile-all/out/TexPackFile.c.
 #include "gen/fs/TexPackFile.h"
 

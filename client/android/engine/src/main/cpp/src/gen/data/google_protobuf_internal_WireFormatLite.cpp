@@ -1,3 +1,4 @@
+// class: WireFormatLite
 // 逐函数对照 temp/trials/decompile-all/out/google__protobuf__internal__WireFormatLite.c 与
 // temp/trials/ghidra/symbols.tsv 转写. 66 个函数 = 反编译器给出的 55 + 它漏收的 11
 // (ReadPrimitive 5 个实例 / ReadPackedPrimitive 1 / ReadRepeatedPrimitive 1 /

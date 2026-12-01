@@ -1,3 +1,4 @@
+// class: CustomGameRule
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__CustomGameRule.c 转写.
 #include "gen/data/FBSave_CustomGameRule.h"
 #include "gen/data/FBSave_OrphanTables.h"

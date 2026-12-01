@@ -28,9 +28,11 @@ void ozcollide::AABBTreeSphere::scale(float)
 {
 }
 
+// ---- getMemoryConsumption @ 0x01189fe0
+// 原库: +0x04 叶数 * 0x20 + +0x0c 节点数 * 0x2c + 0xdc 固定头.
 int ozcollide::AABBTreeSphere::getMemoryConsumption() const
 {
-  return (int)0;
+  return (int)f0004_u32 * (int)0x20 + (int)f000c_u32 * (int)0x2c + 0xdc;
 }
 
 void ozcollide::AABBTreeSphere::collideWithBox(ozcollide::AABBTreeNode const&)
@@ -76,6 +78,8 @@ void ozcollide::AABBTreeSphere::readNODSchunk(ozcollide::DataIn&, int, int)
 {
 }
 
+static_assert(sizeof(ozcollide::AABBTreeSphere) == (sizeof(void*) == 4 ? 0xdcu : 0xe0u),
+              "AABBTreeSphere sizeof mismatch (基类字段被重复声明会使布局翻倍)");
 static_assert(sizeof(ozcollide::ozcollide_AABBTreeSphere_layout32) == 220, "sizeof mismatch for ozcollide::AABBTreeSphere");
 static_assert(offsetof(ozcollide::ozcollide_AABBTreeSphere_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(ozcollide::ozcollide_AABBTreeSphere_layout32, f0008_u32) == 8, "offset mismatch");

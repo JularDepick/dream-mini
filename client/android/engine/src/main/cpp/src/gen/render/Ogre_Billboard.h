@@ -54,29 +54,29 @@ public:
 struct Ogre_Billboard_layout32
 {
   unsigned char _pad_0000[0xe0];      // MovableObject 主体
-  unsigned int mDebugVptr;            // 0xe0
+  unsigned int mDebugVptr;            // +0xe0
   unsigned char _pad_00e4[20];
   unsigned char mUnkF8;
   unsigned char mUnkF9;
   unsigned char _pad_00fa[2];
-  unsigned int mUnkFC;                // 0xfc
-  unsigned int mUnk100;               // 0x100
-  unsigned int mAnimType;             // 0x104
-  unsigned int mUnk108;               // 0x108
-  unsigned int mBlendMode;            // 0x10c
-  unsigned char mUnk110;              // 0x110
-  unsigned char mUnk111;              // 0x111
+  unsigned int mUnkFC;                // +0xfc
+  unsigned int mUnk100;               // +0x100
+  unsigned int mAnimType;             // +0x104
+  unsigned int mUnk108;               // +0x108
+  unsigned int mBlendMode;            // +0x10c
+  unsigned char mUnk110;              // +0x110
+  unsigned char mUnk111;              // +0x111
   unsigned char _pad_0112[2];
-  unsigned int mpBillboardData;       // 0x114
-  unsigned int mFrame;                // 0x118
-  unsigned int mDurationMs;           // 0x11c
+  unsigned int mpBillboardData;       // +0x114
+  unsigned int mFrame;                // +0x118
+  unsigned int mDurationMs;           // +0x11c
   unsigned char _pad_0120[8];
-  unsigned int mCorners[4];           // 0x128
+  unsigned int mCorners[4];           // +0x128
   unsigned char _pad_0138[8];
-  unsigned int mpMaterial;            // 0x140
-  unsigned int mMatrix[16];           // 0x144
-  unsigned int mUV[8];                // 0x184
-  unsigned int mUV2[8];               // 0x1a4
+  unsigned int mpMaterial;            // +0x140
+  unsigned int mMatrix[16];           // +0x144
+  unsigned int mUV[8];                // +0x184
+  unsigned int mUV2[8];               // +0x1a4
 };
 #pragma pack(pop)
 }

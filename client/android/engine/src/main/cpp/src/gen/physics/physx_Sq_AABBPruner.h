@@ -41,9 +41,26 @@ public:
   void refitUpdatedAndRemoved();  // 0x01367468
   void release();  // 0x01368b60
   void updateBucketPruner();  // 0x01367414
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x170];
+  // ---- fields (按 setRebuildRateHint @ 0x013664bc 的访问点还原) ----
+  unsigned char mUnk0004[0x10c];       // +0x004..+0x10f 本轮未触及
+  unsigned int mRebuildRateHint;       // +0x110 重建速率提示 (原库存参数 - 3)
+  unsigned char mUnk0114[4];           // +0x114..+0x117
+  unsigned int mRebuildPending;        // +0x118 setRebuildRateHint 清零
+  unsigned char mUnk011c[0x174 - 0x11c]; // +0x11c..+0x173 本轮未触及
 };
+
+// 32 位目标布局 (含 4 字节 vptr): sizeof 与逐槽偏移在 .cpp 里断言.
+#pragma pack(push, 1)
+struct physx_Sq_AABBPruner_layout32
+{
+  unsigned char _pad_0000[4];
+  unsigned char mUnk0004[0x10c];
+  unsigned int mRebuildRateHint;
+  unsigned char mUnk0114[4];
+  unsigned int mRebuildPending;
+  unsigned char mUnk011c[0x174 - 0x11c];
+};
+#pragma pack(pop)
 }
 
 }

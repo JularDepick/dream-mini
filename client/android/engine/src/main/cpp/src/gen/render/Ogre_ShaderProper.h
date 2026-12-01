@@ -20,10 +20,10 @@ public:
   void packToBinary(CBuffer&);  // 0x00eb3288
   void unPackFromBinary(CBuffer&);  // 0x00eb32b4
   // ---- fields (offset / type / confidence), from 0x00eb3288 的读写次序 ----
-  unsigned long long m_qword0;  // 0x00 certain: WriteUint64(r2:r3) / ReadUint64
-  unsigned long long m_qword1;  // 0x08 certain
-  unsigned int m_dword0;        // 0x10 certain
-  unsigned int m_dword1;        // 0x14 certain
+  unsigned long long m_qword0;  // +0x00 certain: WriteUint64(r2:r3) / ReadUint64
+  unsigned long long m_qword1;  // +0x08 certain
+  unsigned int m_dword0;        // +0x10 certain
+  unsigned int m_dword1;        // +0x14 certain
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

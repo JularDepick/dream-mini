@@ -16,7 +16,7 @@ public:
   WriteStructContext(cv::FileStorage&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);
   ~WriteStructContext();
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned int f0000_u32;  // 0x00 真字段 (~WriteStructContext 访问 *param_1)
+  unsigned int f0000_u32;  // +0x00 真字段 (~WriteStructContext 访问 *param_1)
   // f0004_unknown: width unknown (guess)
 };
 

@@ -1,3 +1,4 @@
+// class: ChunkIOMgr
 // ChunkIOMgr: 逐函数对照 temp/trials/decompile-all/out/ChunkIOMgr.c.
 #include "gen/fs/ChunkIOMgr.h"
 

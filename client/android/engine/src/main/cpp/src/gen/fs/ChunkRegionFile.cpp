@@ -1,3 +1,4 @@
+// class: ChunkRegionFile
 /* 区块区域文件: 原库 ChunkRegionFile 的 21 个函数.
  * 依据 temp/trials/decompile-all/out/ChunkRegionFile.c 逐函数对照;
  * 布局取自反编译里的 param_1 偏移, 大小 4136 (0x1028) 与 struct-extract 一致.

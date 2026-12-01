@@ -54,13 +54,13 @@ public:
 struct Ogre_TextureDataToLoad_layout32
 {
   unsigned char _pad_0000[0x5c];   // TextureData 主体 0x00..0x5b
-  unsigned int mpLoaded;           // 0x5c
-  unsigned int mLoadRecord;        // 0x60
-  int mGenMipmapArg0;              // 0x64
-  int mGenMipmapArg2;              // 0x68
-  int mGenMipmapLevel;             // 0x6c
-  int mConvertBit16Bpp;            // 0x70
-  unsigned int mResName;           // 0x74
+  unsigned int mpLoaded;           // +0x5c
+  unsigned int mLoadRecord;        // +0x60
+  int mGenMipmapArg0;              // +0x64
+  int mGenMipmapArg2;              // +0x68
+  int mGenMipmapLevel;             // +0x6c
+  int mConvertBit16Bpp;            // +0x70
+  unsigned int mResName;           // +0x74
 };
 #pragma pack(pop)
 }

@@ -38,9 +38,10 @@ uint physx::Sq::PruningStructure::getRigidActors(physx::PxRigidActor**, unsigned
   return (uint)0;
 }
 
-undefined4 physx::Sq::PruningStructure::getNbRigidActors()
+// ---- getNbRigidActors @ 0x01282198
+undefined4 physx::Sq::PruningStructure::getNbRigidActors() const
 {
-  return (undefined4)0;
+  return mNbRigidActors;
 }
 
 void physx::Sq::PruningStructure::resolveReferences(physx::PxDeserializationContext&)
@@ -72,3 +73,9 @@ void physx::Sq::PruningStructure::importExtraData(physx::PxDeserializationContex
 void physx::Sq::PruningStructure::invalidate(physx::PxActor*)
 {
 }
+
+static_assert(sizeof(physx::Sq::physx_Sq_PruningStructure_layout32) == 0x44, "sizeof mismatch");
+static_assert(offsetof(physx::Sq::physx_Sq_PruningStructure_layout32, mNbRigidActors) == 0x28, "mNbRigidActors");
+
+static_assert(sizeof(physx::Sq::PruningStructure) == (sizeof(void*) == 4 ? 0x44u : 0x48u),
+              "PruningStructure sizeof mismatch (vptr 4 -> 8)");

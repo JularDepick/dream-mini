@@ -1,3 +1,4 @@
+// class: ScriptWrap_subvt2
 // ScriptWrap: lua 包装基类 (原库 0x00f8be78..0x00f8be90). 析构体为空.
 #include "gen/lua/ScriptWrap.h"
 #include "gen/fullrt.h"

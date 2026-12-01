@@ -1,3 +1,4 @@
+// class: FileAutoClose
 /* 原库 FileAutoClose: 用一个 int 保存 POSIX fd, 析构时自动 close.
  * 依据 temp/trials/decompile-all/out/FileAutoClose.c 逐函数对照.
  * 原库把 open/read/write/lseek/close 走 PLT (0x6425e0/0x642610/0x642604/0x6425f8/0x6425d4),

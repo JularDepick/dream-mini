@@ -1,3 +1,4 @@
+// class: MemmapWrapper
 /* MemmapWrapper: 原库 0x00e5e370..0x00e5ee08, 10 个函数.
  * 依据 temp/trials/decompile-all/out/MemmapWrapper.c 逐函数对照重写.
  * mMemMap 与 mPath 是 4 字节指针槽: 32 位重建存全地址, 64 位重建时对象体

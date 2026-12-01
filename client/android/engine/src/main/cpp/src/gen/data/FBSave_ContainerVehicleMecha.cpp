@@ -1,3 +1,4 @@
+// class: ContainerVehicleMecha
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__ContainerVehicleMecha.c 转写.
 #include "gen/data/FBSave_ContainerVehicleMecha.h"
 #include "gen/data/FBSave_ContainerCommon.h"

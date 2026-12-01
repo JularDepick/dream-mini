@@ -1,3 +1,4 @@
+// class: BTLuaDataGroup
 // BTLuaDataGroup: 名字到 BTLuaData 的表 (原库 0x00fba578..0x00fbabcc).
 // 只改已有键: SetData 命中才写, Insert 未命中才建, 与原库一致.
 #include "gen/lua/BTLuaDataGroup.h"

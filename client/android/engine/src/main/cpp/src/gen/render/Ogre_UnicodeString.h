@@ -17,7 +17,7 @@ public:
   UnicodeString(wchar_t const*);
   ~UnicodeString();
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned int f0000_u32;  // 0x00 真字段 (~UnicodeString 访问 *param_1)
+  unsigned int f0000_u32;  // +0x00 真字段 (~UnicodeString 访问 *param_1)
   unsigned int f0004_u32;  // certain
 };
 

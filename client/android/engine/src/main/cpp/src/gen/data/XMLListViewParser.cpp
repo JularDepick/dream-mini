@@ -67,7 +67,6 @@ static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871e84(...) { return 0; }
 static inline intptr_t stub_stub_func_0x018722e4(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 
 // ---- XMLListViewParser @ 00f80cb8
 XMLListViewParser::XMLListViewParser()
@@ -116,7 +115,7 @@ undefined4 XMLListViewParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, 
     stub_stub_func_0x01871e84(iVar1 + 0x270,&iStack_24);
     iVar1 = *(int *)(iVar6 + iRam00f80e78);
     iVar6 = iStack_24 + -0xc;
-    if ((iVar6 != iVar1) && (iVar2 = stub_stub_func_0x018858cc(iStack_24 + -4,0xffffffff), iVar2 < 1)) {
+    if ((iVar6 != iVar1) && (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_24 + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
       stub_stub_func_0x01871148(iVar6,&iStack_28);
     }
   }
@@ -134,7 +133,7 @@ undefined4 XMLListViewParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, 
         }
         iStack_28 = stub_stub_XMLNode_iterateChild_2(&uStack_34, iStack_28);
         iVar2 = iStack_24 + -0xc;
-        if ((iVar2 == iVar1) || (iVar5 = stub_stub_func_0x018858cc(iStack_24 + -4,0xffffffff), 0 < iVar5))
+        if ((iVar2 == iVar1) || (iVar5 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_24 + -4)),-1,__ATOMIC_SEQ_CST), 0 < iVar5))
         break;
         stub_stub_func_0x01871148(iVar2,auStack_30);
         if (iStack_28 == 0) goto LAB_00f80db0;
@@ -142,7 +141,7 @@ undefined4 XMLListViewParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, 
     } while (iStack_28 != 0);
   }
 LAB_00f80db0:
-  if ((iStack_2c + -0xc != iVar1) && (iVar1 = stub_stub_func_0x018858cc(iStack_2c + -4,0xffffffff), iVar1 < 1)
+  if ((iStack_2c + -0xc != iVar1) && (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_2c + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)
      ) {
     stub_stub_func_0x01871148(iStack_2c + -0xc,&iStack_24);
   }

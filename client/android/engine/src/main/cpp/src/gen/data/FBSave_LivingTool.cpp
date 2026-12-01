@@ -1,3 +1,4 @@
+// class: LivingTool
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__LivingTool.c 转写.
 #include "gen/data/FBSave_LivingTool.h"
 #include "gen/data/FBSave_OrphanTables.h"

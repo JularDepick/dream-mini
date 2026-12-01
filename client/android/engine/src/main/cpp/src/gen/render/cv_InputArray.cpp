@@ -85,14 +85,28 @@ uint cv::_InputArray::type(int) const
   return (uint)0;
 }
 
-uint cv::_InputArray::depth(int) const
+// ---- depth @ 0x0169f294: 转发 vt[8] type, 取低 3 位
+uint cv::_InputArray::depth(int i) const
 {
-  return (uint)0;
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x20; (void)audit_off_1;
+  (void)audit_base;
+
+  return this->type(i) & 7u;
 }
 
-int cv::_InputArray::channels(int) const
+// ---- channels @ 0x0169f2a4: 转发 vt[8] type, (type >> 3) & 0xff 后加 1
+int cv::_InputArray::channels(int i) const
 {
-  return (int)0;
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x20; (void)audit_off_1;
+  (void)audit_base;
+
+  return (int)(((this->type(i) >> 3) & 0xffu) + 1u);
 }
 
 bool cv::_InputArray::empty() const

@@ -61,24 +61,24 @@ public:
   void endStats();  // 0x00e7c0e8
   void getWinSize(unsigned int&, unsigned int&);  // 0x00e7c110
   // ---- fields (原库 32 位偏移, 具名) ----
-  unsigned char _pad_0004[8];      // 0x04..0x0b 构造期 memset 清零, 无单独访问
-  unsigned int mLastStat[5];       // 0x0c 上一帧统计(0x0c/0x10/0x14/0x18/0x1c)
-  unsigned int mFrameStat[5];      // 0x20 本帧统计(0x20/0x24/0x28/0x2c/0x30)
-  unsigned char mUnk34;            // 0x34 构造置 0
-  unsigned char _pad_0035[3];      // 0x35..0x37
-  unsigned int mCurRenderTargetSlot;  // 0x38 RenderTarget* 指针槽
-  unsigned int mUnk3c;             // 0x3c 构造置 0
-  unsigned int mUnk40;             // 0x40 构造期清零
-  unsigned char mUnk44;            // 0x44 构造置 1
-  unsigned char mUnk45;            // 0x45 构造置 0
-  unsigned char mUnk46;            // 0x46 构造置 0
-  unsigned char _pad_0047;         // 0x47
-  unsigned int mUnk48;             // 0x48 构造置 0
-  unsigned char mUnk4c;            // 0x4c 构造置 0
-  unsigned char _pad_004d[7];      // 0x4d..0x53
-  unsigned int mUnk54;             // 0x54 构造置 2
-  unsigned char mUnk58;            // 0x58 构造置 1
-  unsigned char mStretchScreen;    // 0x59 SetStretchScreenState 目标
+  unsigned char _pad_0004[8];      // +0x04..0x0b 构造期 memset 清零, 无单独访问
+  unsigned int mLastStat[5];       // +0x0c 上一帧统计(0x0c/0x10/0x14/0x18/0x1c)
+  unsigned int mFrameStat[5];      // +0x20 本帧统计(0x20/0x24/0x28/0x2c/0x30)
+  unsigned char mUnk34;            // +0x34 构造置 0
+  unsigned char _pad_0035[3];      // +0x35..0x37
+  unsigned int mCurRenderTargetSlot;  // +0x38 RenderTarget* 指针槽
+  unsigned int mUnk3c;             // +0x3c 构造置 0
+  unsigned int mUnk40;             // +0x40 构造期清零
+  unsigned char mUnk44;            // +0x44 构造置 1
+  unsigned char mUnk45;            // +0x45 构造置 0
+  unsigned char mUnk46;            // +0x46 构造置 0
+  unsigned char _pad_0047;         // +0x47
+  unsigned int mUnk48;             // +0x48 构造置 0
+  unsigned char mUnk4c;            // +0x4c 构造置 0
+  unsigned char _pad_004d[7];      // +0x4d..0x53
+  unsigned int mUnk54;             // +0x54 构造置 2
+  unsigned char mUnk58;            // +0x58 构造置 1
+  unsigned char mStretchScreen;    // +0x59 SetStretchScreenState 目标
 };
 
 // 32 位目标布局: sizeof 与每个字段偏移在 .cpp 里断言.

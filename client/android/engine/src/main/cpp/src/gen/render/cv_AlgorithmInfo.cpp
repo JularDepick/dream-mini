@@ -186,7 +186,7 @@ void cv::AlgorithmInfo::read(cv::Algorithm*, cv::FileNode const&)
 
 // 受控桩: 0x01819270 原库 5,708 字节, 依赖 30 余个未解析的 0x0188xxxx 内部函数,
 // 本批不落地(不算完成), 待 AlgorithmInfo::set 反编译完成后再补。
-void cv::AlgorithmInfo::set(cv::Algorithm*, char const*, int, void const*, bool)
+void cv::AlgorithmInfo::set(cv::Algorithm*, char const*, int, void const*, bool) const
 {
 }
 

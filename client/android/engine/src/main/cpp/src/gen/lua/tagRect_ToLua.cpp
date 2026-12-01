@@ -1,3 +1,4 @@
+// class: tagRect_ToLua
 // tagRect_ToLua: 四坐标矩形 (原库 0x00f2233c..0x00f22358).
 #include "gen/lua/tagRect_ToLua.h"
 #include "gen/fullrt.h"

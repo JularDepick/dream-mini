@@ -9,6 +9,10 @@
 
 namespace cv {
 
+// info() 的返回类型: 0x017e1f18 的体是 movs r0,#0; bx lr, 而 28 个 set* 拿到 r0 后立刻当
+// AlgorithmInfo* 解引用 (0x01819270 的首条就是 ldr r3,[r0]). 生成器按 undefined4 占位, 这里按指针归位.
+class AlgorithmInfo;
+
 class Algorithm
 {
 public:
@@ -17,7 +21,7 @@ public:
   virtual ~Algorithm();  // vt[0..1]
   virtual void write(cv::FileStorage&) const;  // vt[2]
   virtual void read(cv::FileNode const&);  // vt[3]
-  virtual undefined4 info() const;  // vt[4]
+  virtual cv::AlgorithmInfo* info() const;  // vt[4], 0x017e1f18 体为 return 0
   // 原库 typedef: addParam 系族传递的成员函数指针口径, 32 位 ARM 下各占两个字.
   typedef int (Algorithm::*Getter)() const;
   typedef void (Algorithm::*Setter)(int);
@@ -38,20 +42,20 @@ public:
   void paramType(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181e1a8
   void set(char const*, bool);  // 0x0181aad4
   void set(char const*, cv::Mat const&);  // 0x0181ab48
-  void set(char const*, _cg_tmpl_cv_Ptr_cv_Algorithm_const);  // 0x0181abb8
+  void set(char const*, _cg_tmpl_cv_Ptr_cv_Algorithm_const const&);  // 0x0181abb8
   void set(char const*, double);  // 0x0181aa98
   void set(char const*, int);  // 0x0181aa60
   void set(char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181ab10
-  void set(char const*, _cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat_const);  // 0x0181ab80
+  void set(char const*, _cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat_const const&);  // 0x0181ab80
   void set(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, bool);  // 0x0181a934
   void set(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, cv::Mat const&);  // 0x0181a9ac
-  void set(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_cv_Ptr_cv_Algorithm_const);  // 0x0181aa24
+  void set(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_cv_Ptr_cv_Algorithm_const const&);  // 0x0181aa24
   void set(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, double);  // 0x0181a8f8
   void set(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int);  // 0x0181a8c0
   void set(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181a970
-  void set(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat_const);  // 0x0181a9e8
-  void setAlgorithm(char const*, _cg_tmpl_cv_Ptr_cv_Algorithm_const);  // 0x0181aee8
-  void setAlgorithm(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_cv_Ptr_cv_Algorithm_const);  // 0x0181ad54
+  void set(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat_const const&);  // 0x0181a9e8
+  void setAlgorithm(char const*, _cg_tmpl_cv_Ptr_cv_Algorithm_const const&);  // 0x0181aee8
+  void setAlgorithm(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_cv_Ptr_cv_Algorithm_const const&);  // 0x0181ad54
   void setBool(char const*, bool);  // 0x0181ae04
   void setBool(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, bool);  // 0x0181ac64
   void setDouble(char const*, double);  // 0x0181adc8
@@ -60,8 +64,8 @@ public:
   void setInt(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int);  // 0x0181abf0
   void setMat(char const*, cv::Mat const&);  // 0x0181ae78
   void setMat(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, cv::Mat const&);  // 0x0181acdc
-  void setMatVector(char const*, _cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat_const);  // 0x0181aeb0
-  void setMatVector(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat_const);  // 0x0181ad18
+  void setMatVector(char const*, _cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat_const const&);  // 0x0181aeb0
+  void setMatVector(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat_const const&);  // 0x0181ad18
   void setString(char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181ae40
   void setString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181aca0
   // ---- fields (offset / type / confidence), from struct-extract ----

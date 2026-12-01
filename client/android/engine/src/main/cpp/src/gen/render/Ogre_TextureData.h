@@ -99,30 +99,30 @@ public:
 struct Ogre_TextureData_layout32
 {
   unsigned char _pad_0000[4];    // vptr
-  unsigned int refCount;         // 0x04
-  unsigned int name;             // 0x08
-  unsigned char flag0c;          // 0x0c
+  unsigned int refCount;         // +0x04
+  unsigned int name;             // +0x08
+  unsigned char flag0c;          // +0x0c
   unsigned char _pad_000d[3];
-  unsigned int mUnk10;           // 0x10
-  unsigned int mDebugVptr;       // 0x14
-  unsigned int mType;            // 0x18
-  unsigned int mWidth;           // 0x1c
-  unsigned int mHeight;          // 0x20
-  unsigned int mDepth;           // 0x24
-  unsigned int mMipmapCount;     // 0x28
-  unsigned int mFormat;          // 0x2c
-  unsigned int mUnk30;           // 0x30
-  unsigned int mSurfaces[3];     // 0x34
-  unsigned int mHardwareBuffer;  // 0x40
+  unsigned int mUnk10;           // +0x10
+  unsigned int mDebugVptr;       // +0x14
+  unsigned int mType;            // +0x18
+  unsigned int mWidth;           // +0x1c
+  unsigned int mHeight;          // +0x20
+  unsigned int mDepth;           // +0x24
+  unsigned int mMipmapCount;     // +0x28
+  unsigned int mFormat;          // +0x2c
+  unsigned int mUnk30;           // +0x30
+  unsigned int mSurfaces[3];     // +0x34
+  unsigned int mHardwareBuffer;  // +0x40
   unsigned char mUnk44;
   unsigned char _pad_0045[3];
-  unsigned int mMipmapGranularity;  // 0x48
+  unsigned int mMipmapGranularity;  // +0x48
   unsigned char mUnk4C;
   unsigned char _pad_004d[3];
-  unsigned int mLockState;       // 0x50
+  unsigned int mLockState;       // +0x50
   unsigned char mUnk54;
   unsigned char _pad_0055[3];
-  unsigned int mpAlphaTexture;   // 0x58
+  unsigned int mpAlphaTexture;   // +0x58
 };
 #pragma pack(pop)
 }

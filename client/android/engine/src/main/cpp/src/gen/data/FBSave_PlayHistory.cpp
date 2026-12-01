@@ -1,3 +1,4 @@
+// class: PlayHistory
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__PlayHistory.c 转写.
 #include "gen/data/FBSave_PlayHistory.h"
 #include "gen/data/FBSave_PlayOWGrade.h"

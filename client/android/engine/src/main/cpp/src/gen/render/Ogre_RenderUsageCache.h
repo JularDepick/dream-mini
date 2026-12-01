@@ -20,9 +20,9 @@ public:
   // 原库符号 _ZN4Ogre16RenderUsageCacheaSERS0_: 形参是非 const 引用.
   RenderUsageCache& operator=(RenderUsageCache&);  // 0x00e84620
   // ---- fields (offset / type / confidence) ----
-  bool m_flag;                 // 0x00 certain: ldrb/strb 单字节
-  Ogre::FixedString m_key;     // 0x04 certain: 交给 FixedString::operator=
-  unsigned int m_usage[4];     // 0x08 certain: memcpy 0x10 字节, 语义未解析
+  bool m_flag;                 // +0x00 certain: ldrb/strb 单字节
+  Ogre::FixedString m_key;     // +0x04 certain: 交给 FixedString::operator=
+  unsigned int m_usage[4];     // +0x08 certain: memcpy 0x10 字节, 语义未解析
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

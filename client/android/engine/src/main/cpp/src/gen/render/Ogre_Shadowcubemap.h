@@ -44,7 +44,7 @@ public:
   unsigned int f0030_u32;  // guess
   unsigned int f0034_u32;  // guess
   unsigned int f0038_u32;  // guess
-  unsigned char _pad_003c[28];  // 0x003c..0x0057
+  unsigned char _pad_003c[28];  // +0x003c..0x0057
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -69,7 +69,7 @@ struct Ogre_Shadowcubemap_layout32
   unsigned int f0030_u32;
   unsigned int f0034_u32;
   unsigned int f0038_u32;
-  unsigned char _pad_003c[28];  // 0x003c..0x0057
+  unsigned char _pad_003c[28];  // +0x003c..0x0057
 };
 #pragma pack(pop)
 }

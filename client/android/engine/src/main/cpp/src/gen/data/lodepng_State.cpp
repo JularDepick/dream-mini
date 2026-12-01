@@ -1,3 +1,4 @@
+// class: State
 // 逐函数对照 temp/trials/decompile-all/out/lodepng__State.c 转写.
 // 三个函数就是 lodepng C 接口的三步: state_init / state_copy / state_cleanup.
 #include "gen/data/lodepng_State.h"

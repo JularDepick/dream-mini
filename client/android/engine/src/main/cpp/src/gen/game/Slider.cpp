@@ -169,7 +169,6 @@ static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871b44(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871e10(...) { return 0; }
 static inline intptr_t stub_stub_func_0x018722e4(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 
 // ---- Slider @ 00f38dbc
 Slider::Slider()
@@ -848,7 +847,7 @@ void Slider::ExchangeBkgWithPro()
   stub_stub_func_0x01870a48(&iStack_1a4,&iStack_19c);
   iVar3 = *(int *)(iVar4 + iRam00f3a7f8);
   iVar5 = iStack_19c + -0xc;
-  if ((iVar5 != iVar3) && (iVar2 = stub_stub_func_0x018858cc(iStack_19c + -4,0xffffffff), iVar2 < 1)) {
+  if ((iVar5 != iVar3) && (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_19c + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
     stub_stub_func_0x01871148(iVar5,aiStack_198);
   }
   uVar1 = reinterpret_cast<UIObject *>(this)->GetName();
@@ -857,7 +856,7 @@ void Slider::ExchangeBkgWithPro()
   stub_stub_func_0x01871b44(aiStack_198,iRam00f3a800 + 0xf3a61e,3);
   stub_stub_func_0x01870a48(&iStack_1a0,aiStack_198);
   if ((aiStack_198[0] + -0xc != iVar3) &&
-     (iVar5 = stub_stub_func_0x018858cc(aiStack_198[0] + -4,0xffffffff), iVar5 < 1)) {
+     (iVar5 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_198[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar5 < 1)) {
     stub_stub_func_0x01871148(aiStack_198[0] + -0xc,&iStack_19c);
   }
   iVar5 = reinterpret_cast<Frame *>(this)->findDrawRegion((char const *)(uintptr_t)(iStack_1a4));
@@ -896,11 +895,11 @@ void Slider::ExchangeBkgWithPro()
     }
   }
   if ((iStack_1a0 + -0xc != iVar3) &&
-     (iVar4 = stub_stub_func_0x018858cc(iStack_1a0 + -4,0xffffffff), iVar4 < 1)) {
+     (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_1a0 + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
     stub_stub_func_0x01871148(iStack_1a0 + -0xc,aiStack_198);
   }
   if ((iStack_1a4 + -0xc != iVar3) &&
-     (iVar3 = stub_stub_func_0x018858cc(iStack_1a4 + -4,0xffffffff), iVar3 < 1)) {
+     (iVar3 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_1a4 + -4)),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
     stub_stub_func_0x01871148(iStack_1a4 + -0xc,aiStack_198);
   }
   return;

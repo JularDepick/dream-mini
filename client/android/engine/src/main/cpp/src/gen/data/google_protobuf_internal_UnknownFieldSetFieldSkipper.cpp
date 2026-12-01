@@ -1,3 +1,4 @@
+// class: UnknownFieldSetFieldSkipper
 // 逐函数对照 temp/trials/decompile-all/out/google__protobuf__internal__UnknownFieldSetFieldSkipper.c 转写.
 #include "gen/data/google_protobuf_internal_UnknownFieldSetFieldSkipper.h"
 #include "gen/data/google_protobuf_internal_WireFormat.h"

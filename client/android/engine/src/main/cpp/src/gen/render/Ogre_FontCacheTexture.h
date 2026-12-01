@@ -24,7 +24,7 @@ public:
   void unlock();  // 0x01035558
   void updateTexture(int, unsigned char*, int, int);  // 0x010356e0
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned int f0000_u32;  // 0x00 真字段 (FontCacheTexture 访问 *param_1)
+  unsigned int f0000_u32;  // +0x00 真字段 (FontCacheTexture 访问 *param_1)
   unsigned int f0004_ptr;  // guess
   unsigned int f0008_u32;  // guess
   unsigned int f000c_ptr;  // high

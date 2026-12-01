@@ -67,15 +67,15 @@ public:
   Ogre::ShaderContext* contextAt(unsigned int index);
   void pushContext(Ogre::ShaderContext* ctx);  // 对应原库 func_0x00e808d0
   // ---- fields (原库 32 位偏移, 具名) ----
-  unsigned char mUnk0000[2052];      // 0x000..0x803 上下文状态块, 本批不动
-  unsigned int mContextBegin;        // 0x804 上下文向量 begin 镜像
-  unsigned int mContextEnd;          // 0x808 上下文向量 end 镜像
-  unsigned int mContextCap;          // 0x80c 上下文向量 capacity 镜像
-  unsigned int mContextCount;        // 0x810 上下文计数
-  unsigned char mUnk0814[12];        // 0x814..0x81f 队列向量三字
-  unsigned int mUnk0820Slot;         // 0x820 指针槽(present 读取)
-  unsigned int mUnk0824;             // 0x824
-  unsigned char mUnk0828[12];        // 0x828..0x833
+  unsigned char mUnk0000[2052];      // +0x000..0x803 上下文状态块, 本批不动
+  unsigned int mContextBegin;        // +0x804 上下文向量 begin 镜像
+  unsigned int mContextEnd;          // +0x808 上下文向量 end 镜像
+  unsigned int mContextCap;          // +0x80c 上下文向量 capacity 镜像
+  unsigned int mContextCount;        // +0x810 上下文计数
+  unsigned char mUnk0814[12];        // +0x814..0x81f 队列向量三字
+  unsigned int mUnk0820Slot;         // +0x820 指针槽(present 读取)
+  unsigned int mUnk0824;             // +0x824
+  unsigned char mUnk0828[12];        // +0x828..0x833
   unsigned int f0834_u32;  // certain
   unsigned int f0838_u32;  // certain
   unsigned int f083c_u32;  // certain

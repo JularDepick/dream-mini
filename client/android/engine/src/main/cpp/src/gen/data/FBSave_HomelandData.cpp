@@ -1,3 +1,4 @@
+// class: HomelandData
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__HomelandData.c 转写.
 #include "gen/data/FBSave_HomelandData.h"
 #include "gen/data/FBSave_OrphanTables.h"

@@ -1,3 +1,4 @@
+// class: Account
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__Account.c 转写.
 #include "gen/data/FBSave_Account.h"
 #include "gen/data/FBSave_RoleInfo.h"

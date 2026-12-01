@@ -1,3 +1,4 @@
+// class: MemMap
 /* MemMap: 原库 0x00eb0d94..0x00eb158c, 9 个函数.
  * 依据 temp/trials/decompile-all/out/MemMap.c 逐函数对照重写, 保留 vaddr 标注.
  * libc 原语对应关系(原库 PLT): 0x006425e0 open / 0x006425d4 close /

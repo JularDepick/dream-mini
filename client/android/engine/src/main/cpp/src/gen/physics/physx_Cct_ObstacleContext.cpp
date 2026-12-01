@@ -2,6 +2,10 @@
 // class: physx::Cct::ObstacleContext
 #include "gen/physics/physx_Cct_ObstacleContext.h"
 
+#include "gen/physics/physx_ptr_slot.h"
+
+#include <stddef.h>
+
 physx::Cct::ObstacleContext::ObstacleContext()
 {
 }
@@ -18,9 +22,10 @@ void physx::Cct::ObstacleContext::release()
 {
 }
 
-undefined4 physx::Cct::ObstacleContext::getControllerManager()
+// ---- getControllerManager @ 0x013fedc8
+physx::Cct::CharacterControllerManager* physx::Cct::ObstacleContext::getControllerManager() const
 {
-  return (undefined4)0;
+  return static_cast<physx::Cct::CharacterControllerManager*>(physx_rt::ptrSlotGet(mControllerManager));
 }
 
 undefined4 physx::Cct::ObstacleContext::addObstacle(physx::PxObstacle const&)
@@ -37,9 +42,11 @@ void physx::Cct::ObstacleContext::updateObstacle(unsigned int, physx::PxObstacle
 {
 }
 
-int physx::Cct::ObstacleContext::getNbObstacles()
+// ---- getNbObstacles @ 0x013fedd0
+// 原库: +0x14 与 +0x08 两个缓冲计数之和.
+int physx::Cct::ObstacleContext::getNbObstacles() const
 {
-  return (int)0;
+  return mNbObstacles1 + mNbObstacles0;
 }
 
 int physx::Cct::ObstacleContext::getObstacle(unsigned int)
@@ -65,3 +72,11 @@ int physx::Cct::ObstacleContext::raycastSingle(physx::PxRaycastHit&, unsigned in
 {
   return (int)0;
 }
+
+static_assert(sizeof(physx::Cct::physx_Cct_ObstacleContext_layout32) == 0x44, "sizeof mismatch");
+static_assert(offsetof(physx::Cct::physx_Cct_ObstacleContext_layout32, mNbObstacles0) == 0x08, "mNbObstacles0");
+static_assert(offsetof(physx::Cct::physx_Cct_ObstacleContext_layout32, mNbObstacles1) == 0x14, "mNbObstacles1");
+static_assert(offsetof(physx::Cct::physx_Cct_ObstacleContext_layout32, mControllerManager) == 0x38, "mControllerManager");
+
+static_assert(sizeof(physx::Cct::ObstacleContext) == (sizeof(void*) == 4 ? 0x44u : 0x48u),
+              "ObstacleContext sizeof mismatch (vptr 4 -> 8)");

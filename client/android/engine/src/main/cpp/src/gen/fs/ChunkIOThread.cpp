@@ -1,3 +1,4 @@
+// class: ChunkIOThread
 // ChunkIOThread: 逐函数对照 temp/trials/decompile-all/out/ChunkIOThread.c.
 #include "gen/fs/ChunkIOThread.h"
 #include "gen/fs/ChunkIOCmdAccess.h"

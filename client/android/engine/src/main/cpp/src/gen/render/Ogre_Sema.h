@@ -19,7 +19,7 @@ public:
   Sema();
   ~Sema();
   // ---- fields ----
-  sem_t m_sem;  // 0x00 原库 sem_destroy(this) 直接作用在对象首地址
+  sem_t m_sem;  // +0x00 原库 sem_destroy(this) 直接作用在对象首地址
 };
 }
 

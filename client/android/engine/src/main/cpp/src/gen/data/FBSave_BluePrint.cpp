@@ -1,3 +1,4 @@
+// class: BluePrint
 // 逐函数对照原库 Thumb 反汇编 (0x0099e0d0) 转写.
 #include "gen/data/FBSave_BluePrint.h"
 #include "gen/data/FBSave_OrphanTables.h"

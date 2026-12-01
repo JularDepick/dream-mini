@@ -1,3 +1,4 @@
+// class: ArrayOutputStream
 // 逐函数对照 temp/trials/decompile-all/out/google__protobuf__io__ArrayOutputStream.c 转写.
 // 缺口: ByteCount 原库回 int64 (ldr r0,[r0,#0x10]; asrs r1,r0,#0x1f), 骨架声明 void,
 //       与 ArrayInputStream 同源同缺口, 留给专门批次统一改基类签名.

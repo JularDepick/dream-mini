@@ -81,7 +81,6 @@ static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871b44(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871e10(...) { return 0; }
 static inline intptr_t stub_stub_func_0x018722e4(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 static inline intptr_t stub_stub_operator_FixedString_assign(...) { return 0; }
 
 // ---- XMLScrollFrameParser @ 00f81b30
@@ -131,7 +130,7 @@ undefined4 XMLScrollFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v
     *(uint32_t *)(iVar5 + 0x168) = uVar7;
     iVar4 = *(int *)(iVar4 + iRam00f81ec8);
     iVar5 = aiStack_2c[0] + -0xc;
-    if ((iVar5 != iVar4) && (iVar6 = stub_stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), iVar6 < 1)) {
+    if ((iVar5 != iVar4) && (iVar6 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar6 < 1)) {
       stub_stub_func_0x01871148(iVar5,&iStack_30);
     }
     stub_stub_operator_FixedString_assign(*(int *)((*(int32_t *)((char *)this + 0xc)) + 0x168) + 0x68,iStack_38);
@@ -148,7 +147,7 @@ undefined4 XMLScrollFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v
     reinterpret_cast<UIObject *>(iVar6)->SetName((char const *)(uintptr_t)(iStack_34));
     iVar4 = *(int *)(iVar4 + iRam00f81ec8);
     if ((iStack_34 + -0xc != iVar4) &&
-       (iVar5 = stub_stub_func_0x018858cc(iStack_34 + -4,0xffffffff), iVar5 < 1)) {
+       (iVar5 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_34 + -4)),-1,__ATOMIC_SEQ_CST), iVar5 < 1)) {
       stub_stub_func_0x01871148(iStack_34 + -0xc,aiStack_2c);
     }
     stub_stub_operator_FixedString_assign(*(int *)((*(int32_t *)((char *)this + 0xc)) + 0x168) + 0x68,iRam00f81ed0 + 0xf81bfc);
@@ -193,7 +192,7 @@ LAB_00f81c72:
         }
 LAB_00f81d5c:
         iVar5 = aiStack_2c[0] + -0xc;
-        if ((iVar5 != iVar4) && (iVar6 = stub_stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), iVar6 < 1))
+        if ((iVar5 != iVar4) && (iVar6 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar6 < 1))
         {
           stub_stub_func_0x01871148(iVar5,&iStack_34);
         }
@@ -208,7 +207,7 @@ LAB_00f81cf0:
       goto LAB_00f81d5c;
       iStack_30 = stub_stub_XMLNode_iterateChild_2(auStack_44, iStack_30);
       iVar6 = aiStack_2c[0] + -0xc;
-      if ((iVar6 != iVar4) && (iVar3 = stub_stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), iVar3 < 1)) {
+      if ((iVar6 != iVar4) && (iVar3 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
         stub_stub_func_0x01871148(iVar6,&iStack_34);
         if (iStack_30 == 0) break;
         goto LAB_00f81c72;
@@ -217,7 +216,7 @@ LAB_00f81cf0:
   }
   uVar7 = 1;
 joined_r0x00f81d70:
-  if ((iStack_38 + -0xc != iVar4) && (iVar4 = stub_stub_func_0x018858cc(iStack_38 + -4,0xffffffff), iVar4 < 1)
+  if ((iStack_38 + -0xc != iVar4) && (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_38 + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)
      ) {
     stub_stub_func_0x01871148(iStack_38 + -0xc,aiStack_2c);
   }

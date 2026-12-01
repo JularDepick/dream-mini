@@ -1,3 +1,4 @@
+// class: ChunkIOCmdAccess
 // ChunkIOCmd 具名字段访问, 偏移取自 temp/trials/decompile-all/out/ChunkIOMgr.c
 // 与 ChunkIOThread.c 中 param_2 的读取点. 使用 memcpy 避免在 arm64 上假设 32 位步长.
 #include "gen/fs/ChunkIOCmdAccess.h"

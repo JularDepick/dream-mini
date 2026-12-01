@@ -24,7 +24,7 @@ public:
   int getPoint(int, int*);  // 0x01764d44
   void getPoints(cv::_InputArray const&, cv::_OutputArray const&, cv::_OutputArray const&);  // 0x017632d4
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned int f0000_u32;  // 0x00 真字段 (KDTree 访问 *param_1)
+  unsigned int f0000_u32;  // +0x00 真字段 (KDTree 访问 *param_1)
   unsigned int f0004_u32;  // certain
   unsigned int f0008_u32;  // certain
   unsigned int f000c_u32;  // certain

@@ -44,11 +44,11 @@ public:
   // ---- fields (具名成员, 原库偏移见文件头) ----
   // 原库 fd -> 消息缓冲(map1, 0x20..0x34)与 fd -> lws 连接(map2, 0x38..0x4c)
   // 是两棵 4 字节槽红黑树, 值含 COW std::string/向量; 重建用原生容器承接.
-  LockSection mSection;                                   // 0x1c
-  std::map<unsigned int, std::vector<std::string> > mOutboxes;  // 0x20
-  std::map<unsigned int, lws*> mConns;                    // 0x38
-  Delegate* mDelegate;                                    // 0x50
-  unsigned short mPort;                                   // 0x54
+  LockSection mSection;                                   // +0x1c
+  std::map<unsigned int, std::vector<std::string> > mOutboxes;  // +0x20
+  std::map<unsigned int, lws*> mConns;                    // +0x38
+  Delegate* mDelegate;                                    // +0x50
+  unsigned short mPort;                                   // +0x54
 
   // lws_context_creation_info 已用槽位(原库 0x58..0xd7), 偏移以镜像实测为准.
   struct LwsCreateInfo
@@ -68,9 +68,9 @@ public:
     unsigned char _pad060[0x1c];
     unsigned char _tail[4];
   };
-  LwsCreateInfo mLwsInfo;        // 0x58
-  lws* mLwsContext;              // 0xd8
-  unsigned char mInitOk;         // 0xdc (OSThread 运行标志, shutdown 置 0)
+  LwsCreateInfo mLwsInfo;        // +0x58
+  lws* mLwsContext;              // +0xd8
+  unsigned char mInitOk;         // +0xdc (OSThread 运行标志, shutdown 置 0)
 };
 
 }

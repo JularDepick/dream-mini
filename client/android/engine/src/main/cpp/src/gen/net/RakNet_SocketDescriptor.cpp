@@ -1,3 +1,4 @@
+// class: SocketDescriptor
 // 还原: RakNet::SocketDescriptor 两个构造 (0x01016408 / 0x01016420).
 // 反编译里 param_1 是 undefined2*, 每个 N 都要按 2 字节步长换算成字节偏移:
 // N=0 -> 0x00, N=1 -> 0x02, 0x11 -> 0x22, 0x12 -> 0x24, 0x16 -> 0x2c, 0x18 -> 0x30.

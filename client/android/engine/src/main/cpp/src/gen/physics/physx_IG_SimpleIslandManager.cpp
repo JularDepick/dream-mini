@@ -2,6 +2,10 @@
 // class: physx::IG::SimpleIslandManager
 #include "gen/physics/physx_IG_SimpleIslandManager.h"
 
+#include "gen/physics/physx_ptr_slot.h"
+
+#include <stddef.h>
+
 physx::IG::SimpleIslandManager::SimpleIslandManager()
 {
 }
@@ -47,8 +51,10 @@ undefined4 physx::IG::SimpleIslandManager::checkInternalConsistency()
   return (undefined4)0;
 }
 
+// ---- clearDestroyedEdges @ 0x01303cf0
 void physx::IG::SimpleIslandManager::clearDestroyedEdges()
 {
+  mNbDestroyedEdges = 0u;
 }
 
 void physx::IG::SimpleIslandManager::clearEdgeRigidCM(unsigned int)
@@ -67,9 +73,13 @@ void physx::IG::SimpleIslandManager::firstPassIslandGen()
 {
 }
 
-bool physx::IG::SimpleIslandManager::getIsEdgeConnected(unsigned int)
+// ---- getIsEdgeConnected @ 0x01303df4
+// 原库: 位图 + (index>>5)*4 处取字, 测 index&31 位.
+bool physx::IG::SimpleIslandManager::getIsEdgeConnected(unsigned int index)
 {
-  return (bool)0;
+  const unsigned int* bits =
+      static_cast<const unsigned int*>(physx_rt::ptrSlotGet(mEdgeConnectivity));
+  return (bits[index >> 5] & (1u << (index & 0x1fu))) != 0u;
 }
 
 void physx::IG::SimpleIslandManager::putNodeToSleep(physx::IG::NodeIndex)
@@ -116,3 +126,9 @@ byte physx::IG::SimpleIslandManager::validateDeactivations()
 {
   return (byte)0;
 }
+
+static_assert(sizeof(physx::IG::physx_IG_SimpleIslandManager_layout32) == 0x4d0, "sizeof mismatch");
+static_assert(offsetof(physx::IG::physx_IG_SimpleIslandManager_layout32, mNbDestroyedEdges) == 0x60, "mNbDestroyedEdges");
+static_assert(offsetof(physx::IG::physx_IG_SimpleIslandManager_layout32, mEdgeConnectivity) == 0x98, "mEdgeConnectivity");
+
+static_assert(sizeof(physx::IG::SimpleIslandManager) == 0x4d0, "SimpleIslandManager sizeof mismatch");

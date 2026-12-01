@@ -47,17 +47,17 @@ public:
   // Matrix4 重建后是 16 个 float 从偏移 0 起, sizeof 64 / 对齐 4, 与 0x40 字节数组完全同形,
   // sizeof(Shadowmap) 与 mShadowTextureSlot 之后各字段偏移均不变(实测 arm64 0x78 / armv7 0x70).
   Ogre::Matrix4 mMatrix;
-  unsigned int mShadowTextureSlot;    // 0x44 RenderTexture* 指针槽
-  float mDirectionX;                  // 0x48 光源方向 X
-  float mDirectionY;                  // 0x4c 光源方向 Y
-  float mDirectionZ;                  // 0x50 光源方向 Z
-  float mUnk54;                       // 0x54 构造置 1.0f
-  int mUnk58;                         // 0x58 构造置 -1
-  float mUnk5c;                       // 0x5c 构造置 1.0f
-  unsigned int mUnk60;                // 0x60
-  int mUnk64;                         // 0x64 构造置 -1
-  unsigned int mCameraSlot;           // 0x68 Camera* 指针槽
-  unsigned int mRenderTargetSlot;     // 0x6c RenderTarget* 指针槽
+  unsigned int mShadowTextureSlot;    // +0x44 RenderTexture* 指针槽
+  float mDirectionX;                  // +0x48 光源方向 X
+  float mDirectionY;                  // +0x4c 光源方向 Y
+  float mDirectionZ;                  // +0x50 光源方向 Z
+  float mUnk54;                       // +0x54 构造置 1.0f
+  int mUnk58;                         // +0x58 构造置 -1
+  float mUnk5c;                       // +0x5c 构造置 1.0f
+  unsigned int mUnk60;                // +0x60
+  int mUnk64;                         // +0x64 构造置 -1
+  unsigned int mCameraSlot;           // +0x68 Camera* 指针槽
+  unsigned int mRenderTargetSlot;     // +0x6c RenderTarget* 指针槽
 };
 
 // 32 位目标布局: sizeof 与每个字段偏移在 .cpp 里断言.

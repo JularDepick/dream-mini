@@ -14,9 +14,9 @@ public:
   // ---- fields ----
   // 0x00e53954 先把 center 变换写到 [r0+0x00..0x08], 再把半长清成 0 写
   // [r0+0x0c..0x14], 末尾把 radius*maxScale 写 [r0+0x18]; 偏移 0 即 center[0].
-  float center[3];      // 0x00 / 0x04 / 0x08
-  float halfExtent[3];  // 0x0c / 0x10 / 0x14
-  float radius;         // 0x18
+  float center[3];      // +0x00 / 0x04 / 0x08
+  float halfExtent[3];  // +0x0c / 0x10 / 0x14
+  float radius;         // +0x18
   // ---- non-virtual member functions ----
   // r0=返回缓冲, r1=this(源), r2=矩阵, 与 BoxBound 的两个变换同形, 故按值返回.
   Ogre::BoxSphereBound transformBy(Ogre::Matrix4 const&) const;  // 0x00e53954

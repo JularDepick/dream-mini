@@ -1,3 +1,4 @@
+// class: LuaInterface
 // LuaInterface: 逐函数对照 temp/trials/decompile-all/out/LuaInterface.c
 // (原库 0x00a39ebc..0x00a3b99c, 60 个函数) 重写. 布局见 LuaInterface.h 的
 // LuaInterface_layout32: f000c_u32 是构造时传入的 Ogre::ScriptVM*, f0010_ptr 是

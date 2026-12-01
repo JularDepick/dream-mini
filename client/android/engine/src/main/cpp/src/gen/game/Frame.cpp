@@ -312,7 +312,6 @@ static inline intptr_t stub_stub_func_0x00f14140(...) { return 0; }
 static inline intptr_t stub_stub_func_0x018700cc(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0187020c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x018722e4(...) { return 0; }
-static inline intptr_t stub_stub_func_0x01884ef8(...) { return 0; }
 static inline intptr_t stub_stub_operator_FixedString_assign(...) { return 0; }
 
 // ---- Frame @ 00f0fa10
@@ -2149,7 +2148,7 @@ undefined4 Frame::OnInputMessage(Ogre::InputEvent const& p1)
       uVar8 = stub___fb((float)(int32_t)ui01_w32(*(int *)(iVar13 + 0x2c) - iStack_38));
       uVar5 = stub___fb(ui01_asf(uVar5) + ui01_asf(uVar8));
       uVar5 = stub___fb(ui01_asf(uVar5) + ui01_asf(uVar7));
-      stub_stub_func_0x01884ef8(uVar5,uVar6);
+      ui01_fb(ui01_asf(uVar5) - ui01_asf(uVar6));
       uVar5 = stub_stub___aeabi_f2iz();
       uVar6 = reinterpret_cast<LayoutDim *>(iVar13 + 0x6c)->GetY();
       uVar7 = stub___fb(ui01_asf(*(uint32_t *)*puVar15) * ui01_asf(((uint32_t *)*puVar15)[5]));
@@ -2162,7 +2161,7 @@ undefined4 Frame::OnInputMessage(Ogre::InputEvent const& p1)
       uVar9 = stub___fb((float)(int32_t)ui01_w32(*(int *)(iVar13 + 0x30) - iStack_34));
       uVar6 = stub___fb(ui01_asf(uVar6) + ui01_asf(uVar9));
       uVar6 = stub___fb(ui01_asf(uVar6) + ui01_asf(uVar8));
-      stub_stub_func_0x01884ef8(uVar6,uVar7);
+      ui01_fb(ui01_asf(uVar6) - ui01_asf(uVar7));
       uVar6 = stub_stub___aeabi_f2iz();
       reinterpret_cast<LayoutFrame *>(iVar13)->SetPoint((*(FRAMEPOINT_T *)(uintptr_t)(uVar3)), (char const *)(uintptr_t)(uVar12), (*(FRAMEPOINT_T *)(uintptr_t)(uVar4)), uVar5, uVar6);
       reinterpret_cast<FrameManager *>(*puVar15)->UpdateChangedFrames();

@@ -1,3 +1,4 @@
+// class: ScriptSupportLoad
 // ScriptSupportLoad: 逐函数对照 temp/trials/decompile-all/out/ScriptSupportLoad.c
 // (0x00f8e630..0x00f90166) 重写. 布局见 ScriptSupportLoad.h 文件头.
 //

@@ -1,3 +1,4 @@
+// class: vector_downward
 // 逐函数对照 temp/trials/decompile-all/out/flatbuffers__vector_downward.c 转写.
 #include "gen/data/flatbuffers_vector_downward.h"
 

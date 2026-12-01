@@ -175,8 +175,6 @@ static inline intptr_t stub_stub_func_0x00f3ca48(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871e84(...) { return 0; }
-static inline intptr_t stub_stub_func_0x01884ef8(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 
 // ---- SlidingFrame @ 00f3a94c
 SlidingFrame::SlidingFrame()
@@ -305,11 +303,11 @@ SlidingFrame::~SlidingFrame()
   iVar2 = iRam00f3a934;
   iVar2 = *(int *)(iVar2 + 0xf3a8da);
   iVar3 = (*(uint32_t *)((char *)this + 0x1e0)) + -0xc;
-  if ((iVar3 != iVar2) && (iVar1 = stub_stub_func_0x018858cc((*(uint32_t *)((char *)this + 0x1e0)) + -4,0xffffffff), iVar1 < 1)) {
+  if ((iVar3 != iVar2) && (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)this + 0x1e0)) + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_stub_func_0x01871148(iVar3,auStack_14);
   }
   iVar3 = (*(uint32_t *)((char *)this + 0x1dc)) + -0xc;
-  if ((iVar3 != iVar2) && (iVar2 = stub_stub_func_0x018858cc((*(uint32_t *)((char *)this + 0x1dc)) + -4,0xffffffff), iVar2 < 1)) {
+  if ((iVar3 != iVar2) && (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)this + 0x1dc)) + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
     stub_stub_func_0x01871148(iVar3,auStack_14);
   }
   ((void)0);
@@ -937,9 +935,9 @@ void SlidingFrame::doTick()
       uVar4 = (*(uint32_t *)((char *)this + 0x18c));
       reinterpret_cast<LayoutFrame *>((*(uint32_t *)((char *)this + 0x17c)))->toScreenX(0);
       uVar5 = stub_stub___aeabi_i2f();
-      uVar5 = stub_stub_func_0x01884ef8(uVar4,uVar5);
+      uVar5 = ui01_fb(ui01_asf(uVar4) - ui01_asf(uVar5));
       uVar5 = stub___fb(ui01_asf(uVar5) * ui01_asf(uRam00f3b3d0));
-      uVar5 = stub_stub_func_0x01884ef8((*(uint32_t *)((char *)this + 0x1a4)),uVar5);
+      uVar5 = ui01_fb(ui01_asf((*(uint32_t *)((char *)this + 0x1a4))) - ui01_asf(uVar5));
       (*(uint32_t *)((char *)this + 0x1a4)) = uVar5;
     }
     uVar4 = (*(uint32_t *)((char *)this + 0x190));
@@ -950,9 +948,9 @@ void SlidingFrame::doTick()
       uVar4 = (*(uint32_t *)((char *)this + 0x190));
       reinterpret_cast<LayoutFrame *>((*(uint32_t *)((char *)this + 0x180)))->toScreenY(0);
       uVar5 = stub_stub___aeabi_i2f();
-      uVar5 = stub_stub_func_0x01884ef8(uVar4,uVar5);
+      uVar5 = ui01_fb(ui01_asf(uVar4) - ui01_asf(uVar5));
       uVar5 = stub___fb(ui01_asf(uVar5) * ui01_asf(uRam00f3b3d0));
-      uVar5 = stub_stub_func_0x01884ef8((*(uint32_t *)((char *)this + 0x1a8)),uVar5);
+      uVar5 = ui01_fb(ui01_asf((*(uint32_t *)((char *)this + 0x1a8))) - ui01_asf(uVar5));
       (*(uint32_t *)((char *)this + 0x1a8)) = uVar5;
     }
     uVar7 = (*(uint32_t *)((char *)this + 0x18c));
@@ -961,7 +959,7 @@ void SlidingFrame::doTick()
     uVar4 = stub___fb((float)(int32_t)ui01_w32((*(int32_t *)((char *)this + 0x34)) - (*(int32_t *)((char *)this + 0x2c))));
     iVar1 = (stub___asf(uVar5) < stub___asf(uVar4));
     if (iVar1 != 0) {
-      uVar5 = stub_stub_func_0x01884ef8(uVar4,uVar5);
+      uVar5 = ui01_fb(ui01_asf(uVar4) - ui01_asf(uVar5));
       uVar5 = stub___fb(ui01_asf(uVar5) * ui01_asf(uRam00f3b3d0));
       uVar5 = stub___fb(ui01_asf((*(uint32_t *)((char *)this + 0x1a4))) + ui01_asf(uVar5));
       (*(uint32_t *)((char *)this + 0x1a4)) = uVar5;
@@ -972,7 +970,7 @@ void SlidingFrame::doTick()
     uVar4 = stub___fb((float)(int32_t)ui01_w32((*(int32_t *)((char *)this + 0x38)) - (*(int32_t *)((char *)this + 0x30))));
     iVar1 = (stub___asf(uVar5) < stub___asf(uVar4));
     if (iVar1 != 0) {
-      uVar5 = stub_stub_func_0x01884ef8(uVar4,uVar5);
+      uVar5 = ui01_fb(ui01_asf(uVar4) - ui01_asf(uVar5));
       uVar5 = stub___fb(ui01_asf(uVar5) * ui01_asf(uRam00f3b3d0));
       uVar5 = stub___fb(ui01_asf((*(uint32_t *)((char *)this + 0x1a8))) + ui01_asf(uVar5));
       (*(uint32_t *)((char *)this + 0x1a8)) = uVar5;

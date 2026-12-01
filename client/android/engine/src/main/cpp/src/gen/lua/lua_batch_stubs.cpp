@@ -48,5 +48,4 @@ extern "C" intptr_t lua_stub_func_0x0187157c(...) { return 0; }
 extern "C" intptr_t lua_stub_func_0x01871e10(...) { return 0; }
 extern "C" intptr_t lua_stub_func_0x01871e84(...) { return 0; }
 extern "C" intptr_t lua_stub_func_0x018722e4(...) { return 0; }
-extern "C" intptr_t lua_stub_func_0x018858cc(...) { return 0; }
 extern "C" intptr_t lua_stub_jsonxx_assertion(...) { return 0; }

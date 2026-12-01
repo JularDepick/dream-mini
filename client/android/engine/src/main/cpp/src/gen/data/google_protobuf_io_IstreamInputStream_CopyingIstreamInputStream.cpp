@@ -1,3 +1,4 @@
+// class: CopyingIstreamInputStream
 // 逐函数对照 temp/trials/decompile-all/out/google__protobuf__io__IstreamInputStream__CopyingIstreamInputStream.c 转写.
 #include "gen/data/google_protobuf_io_IstreamInputStream_CopyingIstreamInputStream.h"
 

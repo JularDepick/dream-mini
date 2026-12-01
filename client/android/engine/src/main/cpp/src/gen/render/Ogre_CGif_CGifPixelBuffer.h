@@ -31,8 +31,8 @@ public:
   unsigned char* pixelData();
 
   // ---- 字段(原库 32 位偏移, 具名) ----
-  unsigned int mDataSlot;   // 0x04 像素缓冲指针槽(4 字节, 侧表见文件头)
-  unsigned int mByteSize;   // 0x08 缓冲字节数
+  unsigned int mDataSlot;   // +0x04 像素缓冲指针槽(4 字节, 侧表见文件头)
+  unsigned int mByteSize;   // +0x08 缓冲字节数
 };
 
 // 32 位目标布局: sizeof 与每个字段偏移在 .cpp 里断言.
@@ -40,8 +40,8 @@ public:
 struct Ogre_CGif_CGifPixelBuffer_layout32
 {
   unsigned char _pad_0000[4];  // vptr
-  unsigned int mDataSlot;      // 0x04
-  unsigned int mByteSize;      // 0x08
+  unsigned int mDataSlot;      // +0x04
+  unsigned int mByteSize;      // +0x08
 };
 #pragma pack(pop)
 }

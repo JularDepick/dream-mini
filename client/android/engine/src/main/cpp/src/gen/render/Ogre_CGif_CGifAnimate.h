@@ -37,16 +37,16 @@ public:
   Ogre::CGif::CGifDevice* gifDevice();
 
   // ---- 字段(原库 32 位偏移, 具名) ----
-  unsigned int mDeviceSlot;       // 0x04 所属设备指针槽(4 字节, 侧表见文件头)
-  unsigned int mWidth;            // 0x08
-  unsigned int mHeight;           // 0x0c
-  unsigned int mFrameCount;       // 0x10
-  unsigned int mTotalDuration;    // 0x14 毫秒
-  unsigned int mDurationBegin;    // 0x18 每帧时长向量 begin 镜像
-  unsigned int mDurationEnd;      // 0x1c
-  unsigned int mDurationCap;      // 0x20
-  CGifFrame mFrameA;              // 0x24 上一帧备份
-  CGifFrame mFrameB;              // 0x3c 当前帧
+  unsigned int mDeviceSlot;       // +0x04 所属设备指针槽(4 字节, 侧表见文件头)
+  unsigned int mWidth;            // +0x08
+  unsigned int mHeight;           // +0x0c
+  unsigned int mFrameCount;       // +0x10
+  unsigned int mTotalDuration;    // +0x14 毫秒
+  unsigned int mDurationBegin;    // +0x18 每帧时长向量 begin 镜像
+  unsigned int mDurationEnd;      // +0x1c
+  unsigned int mDurationCap;      // +0x20
+  CGifFrame mFrameA;              // +0x24 上一帧备份
+  CGifFrame mFrameB;              // +0x3c 当前帧
 };
 
 // 32 位目标布局: sizeof 与每个字段偏移在 .cpp 里断言.
@@ -54,16 +54,16 @@ public:
 struct Ogre_CGif_CGifAnimate_layout32
 {
   unsigned char _pad_0000[4];   // vptr
-  unsigned int mDeviceSlot;     // 0x04
-  unsigned int mWidth;          // 0x08
-  unsigned int mHeight;         // 0x0c
-  unsigned int mFrameCount;     // 0x10
-  unsigned int mTotalDuration;  // 0x14
-  unsigned int mDurationBegin;  // 0x18
-  unsigned int mDurationEnd;    // 0x1c
-  unsigned int mDurationCap;    // 0x20
-  unsigned char mFrameA[24];    // 0x24
-  unsigned char mFrameB[24];    // 0x3c
+  unsigned int mDeviceSlot;     // +0x04
+  unsigned int mWidth;          // +0x08
+  unsigned int mHeight;         // +0x0c
+  unsigned int mFrameCount;     // +0x10
+  unsigned int mTotalDuration;  // +0x14
+  unsigned int mDurationBegin;  // +0x18
+  unsigned int mDurationEnd;    // +0x1c
+  unsigned int mDurationCap;    // +0x20
+  unsigned char mFrameA[24];    // +0x24
+  unsigned char mFrameB[24];    // +0x3c
 };
 #pragma pack(pop)
 }

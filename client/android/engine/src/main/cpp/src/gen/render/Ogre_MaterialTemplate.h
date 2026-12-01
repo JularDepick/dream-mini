@@ -27,22 +27,22 @@ class MaterialTemplateObj;  // 兼容外壳, 定义在文件尾
 // 模板里的着色器参数描述(原库 new(0x4c) 那块, sizeof 0x4c).
 struct MaterialTemplateParamDesc
 {
-  Ogre::FixedString mName;      // 0x00
-  int mType;                    // 0x04 ShaderParamType
-  int mParamId;                 // 0x08 注册到 ShaderConfigMgr 的编号
-  unsigned char mDefault[0x40]; // 0x0c 默认值(类型 0 走 %f, 类型 8 走 %d)
+  Ogre::FixedString mName;      // +0x00
+  int mType;                    // +0x04 ShaderParamType
+  int mParamId;                 // +0x08 注册到 ShaderConfigMgr 的编号
+  unsigned char mDefault[0x40]; // +0x0c 默认值(类型 0 走 %f, 类型 8 走 %d)
 };
 
 // 采样器描述(原库 push 到 +0x44 表里的 0x58 字节块).
 struct MaterialTemplateSamplerDesc
 {
-  Ogre::FixedString mName;    // 0x00
-  int mTextureParamId;        // 0x04
-  unsigned int mAddressU[4];  // 0x08 0=wrap 1=clamp, 四个纹理阶段
-  unsigned int mAddressV[4];  // 0x18
-  unsigned int mMinFilter[4]; // 0x28
-  unsigned int mMagFilter[4]; // 0x38
-  unsigned int mMipFilter[4]; // 0x48
+  Ogre::FixedString mName;    // +0x00
+  int mTextureParamId;        // +0x04
+  unsigned int mAddressU[4];  // +0x08 0=wrap 1=clamp, 四个纹理阶段
+  unsigned int mAddressV[4];  // +0x18
+  unsigned int mMinFilter[4]; // +0x28
+  unsigned int mMagFilter[4]; // +0x38
+  unsigned int mMipFilter[4]; // +0x48
 };
 
 class MaterialTemplate
@@ -90,14 +90,14 @@ public:
   static void onLostDevice(MaterialTemplateObj* self);
 
   // ---- fields (具名成员, 原库偏移见文件头) ----
-  Ogre::FixedString mName;                       // 0x04
-  std::vector<Ogre::MaterialTemplateParamDesc*> mParams;        // 0x08
-  std::vector<int> mMacroEnums;                  // 0x14
-  std::vector<TechCache*> mTechCaches;           // 0x20
-  std::map<unsigned int, TechCache*> mTechByName;  // 0x2c 原库键为驻留串指针值
-  std::vector<Ogre::MaterialTemplateSamplerDesc> mSamplers;  // 0x44
-  TechCache* mDefaultTech;                       // 0x50
-  unsigned int mUsageMask;                       // 0x54
+  Ogre::FixedString mName;                       // +0x04
+  std::vector<Ogre::MaterialTemplateParamDesc*> mParams;        // +0x08
+  std::vector<int> mMacroEnums;                  // +0x14
+  std::vector<TechCache*> mTechCaches;           // +0x20
+  std::map<unsigned int, TechCache*> mTechByName;  // +0x2c 原库键为驻留串指针值
+  std::vector<Ogre::MaterialTemplateSamplerDesc> mSamplers;  // +0x44
+  TechCache* mDefaultTech;                       // +0x50
+  unsigned int mUsageMask;                       // +0x54
 };
 
 // 兼容外壳: 空派生, 不增布局; Ogre_Material.h 里的 'class MaterialTemplateObj;'

@@ -59,19 +59,19 @@ public:
   void LoadAvatarEffect(int id, bool sync);                      // 0x00ec8204
 
   // ---- fields (具名成员, 原库偏移见文件头) ----
-  bool mPlaying;                                 // 0x0c
-  bool mPaused;                                  // 0x0d
-  float mTime;                                   // 0x14
-  std::vector<Ogre::ObjectMotion*> mMotions;     // 0x18..0x20
-  float mDuration;                               // 0x24 源时长
-  Ogre::FixedString mName;                       // 0x28
-  int mLoopMode;                                 // 0x2c 0=停 1=循环
-  int mLodLevel;                                 // 0x30
-  Ogre::EntityMotionData* mSource;               // 0x34
-  unsigned int mLoadToken;                       // 0x38 加载令牌; 原库该槽就是
+  bool mPlaying;                                 // +0x0c
+  bool mPaused;                                  // +0x0d
+  float mTime;                                   // +0x14
+  std::vector<Ogre::ObjectMotion*> mMotions;     // +0x18..0x20
+  float mDuration;                               // +0x24 源时长
+  Ogre::FixedString mName;                       // +0x28
+  int mLoopMode;                                 // +0x2c 0=停 1=循环
+  int mLodLevel;                                 // +0x30
+  Ogre::EntityMotionData* mSource;               // +0x34
+  unsigned int mLoadToken;                       // +0x38 加载令牌; 原库该槽就是
                                                  // LoadWrap 令牌本身(次基类 +0x30),
                                                  // LoadWrap 令牌具名化前先在本类承接
-  ModelMotion::Player* mPlayer;                  // 0x3c
+  ModelMotion::Player* mPlayer;                  // +0x3c
 };
 
 }

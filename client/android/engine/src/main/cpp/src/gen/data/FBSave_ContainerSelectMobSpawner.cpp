@@ -1,3 +1,4 @@
+// class: ContainerSelectMobSpawner
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__ContainerSelectMobSpawner.c 转写.
 #include "gen/data/FBSave_ContainerSelectMobSpawner.h"
 #include "gen/data/FBSave_ContainerCommon.h"

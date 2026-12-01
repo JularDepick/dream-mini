@@ -39,8 +39,8 @@ public:
 #pragma pack(push, 1)
 struct Ogre_BaseObject_layout32
 {
-  unsigned int mVfptr;         // 0x00 vptr
-  int mRefCount;               // 0x04
+  unsigned int mVfptr;         // +0x00 vptr
+  int mRefCount;               // +0x04
 };
 #pragma pack(pop)
 }

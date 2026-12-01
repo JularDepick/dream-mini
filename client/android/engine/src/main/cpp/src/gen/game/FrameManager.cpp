@@ -262,8 +262,6 @@ static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x018716c0(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871e10(...) { return 0; }
 static inline intptr_t stub_stub_func_0x018722e4(...) { return 0; }
-static inline intptr_t stub_stub_func_0x0188508c(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 static inline intptr_t stub_stub_operator_Ogre_eq(...) { return 0; }
 
 // ---- FrameManager @ 00f1a95c
@@ -340,11 +338,11 @@ FrameManager::~FrameManager()
     }
     iVar4 = piVar1[1] + -0xc;
     iVar6 = *(int *)(iVar3 + iRam00f18704);
-    if ((iVar4 != iVar6) && (iVar9 = stub_stub_func_0x018858cc(piVar1[1] + -4,0xffffffff), iVar9 < 1)) {
+    if ((iVar4 != iVar6) && (iVar9 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(piVar1[1] + -4)),-1,__ATOMIC_SEQ_CST), iVar9 < 1)) {
       stub_stub_func_0x01871148(iVar4,auStack_24);
     }
     iVar4 = *piVar1 + -0xc;
-    if ((iVar4 != iVar6) && (iVar9 = stub_stub_func_0x018858cc(*piVar1 + -4,0xffffffff), iVar9 < 1)) {
+    if ((iVar4 != iVar6) && (iVar9 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(*piVar1 + -4)),-1,__ATOMIC_SEQ_CST), iVar9 < 1)) {
       stub_stub_func_0x01871148(iVar4,auStack_24);
     }
     ::operator delete((void *)piVar1);
@@ -387,17 +385,17 @@ FrameManager::~FrameManager()
   }
   iVar3 = (*(int32_t *)((char *)this + 0x178)) + -0xc;
   if ((iVar3 != iVar6) &&
-     (iVar4 = stub_stub_func_0x018858cc((*(int32_t *)((char *)this + 0x178)) + -4,0xffffffff), iVar4 < 1)) {
+     (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(int32_t *)((char *)this + 0x178)) + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
     stub_stub_func_0x01871148(iVar3,auStack_24);
   }
   iVar3 = (*(int32_t *)((char *)this + 0x13c)) + -0xc;
   if ((iVar3 != iVar6) &&
-     (iVar4 = stub_stub_func_0x018858cc((*(int32_t *)((char *)this + 0x13c)) + -4,0xffffffff), iVar4 < 1)) {
+     (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(int32_t *)((char *)this + 0x13c)) + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
     stub_stub_func_0x01871148(iVar3,auStack_24);
   }
   iVar3 = (*(int32_t *)((char *)this + 0x138)) + -0xc;
   if ((iVar3 != iVar6) &&
-     (iVar4 = stub_stub_func_0x018858cc((*(int32_t *)((char *)this + 0x138)) + -4,0xffffffff), iVar4 < 1)) {
+     (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(int32_t *)((char *)this + 0x138)) + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
     stub_stub_func_0x01871148(iVar3,auStack_24);
   }
   iVar3 = (*(int32_t *)((char *)this + 0x120));
@@ -407,14 +405,14 @@ FrameManager::~FrameManager()
       iVar3 = *(int *)(iVar4 + 8);
       iVar9 = *(int *)(iVar4 + 0x2c) + -0xc;
       if ((iVar9 == iVar6) ||
-         (iVar2 = stub_stub_func_0x018858cc(*(int *)(iVar4 + 0x2c) + -4,0xffffffff), 0 < iVar2)) {
+         (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(*(int *)(iVar4 + 0x2c) + -4)),-1,__ATOMIC_SEQ_CST), 0 < iVar2)) {
         iVar9 = *(int *)(iVar4 + 0x10);
       }
       else {
         stub_stub_func_0x01871148(iVar9,auStack_24);
         iVar9 = *(int *)(iVar4 + 0x10);
       }
-      if ((iVar9 + -0xc != iVar6) && (iVar2 = stub_stub_func_0x018858cc(iVar9 + -4,0xffffffff), iVar2 < 1))
+      if ((iVar9 + -0xc != iVar6) && (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iVar9 + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1))
       break;
       ::operator delete((void *)iVar4);
       iVar4 = iVar3;
@@ -432,7 +430,7 @@ LAB_00f186be:
   }
   iVar3 = (*(int32_t *)((char *)this + 0xf8)) + -0xc;
   if ((iVar3 != iVar6) &&
-     (iVar4 = stub_stub_func_0x018858cc((*(int32_t *)((char *)this + 0xf8)) + -4,0xffffffff), iVar4 < 1)) {
+     (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(int32_t *)((char *)this + 0xf8)) + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
     stub_stub_func_0x01871148(iVar3,auStack_24);
   }
   piVar8 = ui01_ptr<int *>((*(uint32_t *)((char *)this + 0xec)));
@@ -441,7 +439,7 @@ LAB_00f186be:
     do {
       while( true ) {
         iVar3 = *piVar8 + -0xc;
-        if ((iVar3 == iVar6) || (iVar4 = stub_stub_func_0x018858cc(*piVar8 + -4,0xffffffff), 0 < iVar4))
+        if ((iVar3 == iVar6) || (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(*piVar8 + -4)),-1,__ATOMIC_SEQ_CST), 0 < iVar4))
         break;
         piVar8 = piVar8 + 1;
         stub_stub_func_0x01871148(iVar3,auStack_24);
@@ -464,14 +462,14 @@ LAB_00f18738:
     do {
       while( true ) {
         iVar3 = piVar1[1] + -0xc;
-        if ((iVar3 == iVar6) || (iVar4 = stub_stub_func_0x018858cc(piVar1[1] + -4,0xffffffff), 0 < iVar4)) {
+        if ((iVar3 == iVar6) || (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(piVar1[1] + -4)),-1,__ATOMIC_SEQ_CST), 0 < iVar4)) {
           iVar3 = *piVar1;
         }
         else {
           stub_stub_func_0x01871148(iVar3,auStack_24);
           iVar3 = *piVar1;
         }
-        if ((iVar3 + -0xc != iVar6) && (iVar4 = stub_stub_func_0x018858cc(iVar3 + -4,0xffffffff), iVar4 < 1))
+        if ((iVar3 + -0xc != iVar6) && (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iVar3 + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1))
         break;
         piVar1 = piVar1 + 9;
         if (piVar8 == piVar1) goto LAB_00f187cc;
@@ -1279,10 +1277,10 @@ void FrameManager::InitFaceTexture(int n1, int n2)
   (*(uint32_t *)((char *)this + 0x140)) = uVar1;
   (*(uint32_t *)((char *)this + 0x14c)) = n1;
   (*(uint32_t *)((char *)this + 0x150)) = n2;
-  uVar1 = stub_stub_func_0x0188508c(n1);
+  uVar1 = ui01_fb((float)(uint32_t)(n1));
   uVar2 = stub___fb(ui01_asf(0x3f800000) / ui01_asf(uVar1));
   (*(uint32_t *)((char *)this + 0x164)) = uVar2;
-  uVar2 = stub_stub_func_0x0188508c(n2);
+  uVar2 = ui01_fb((float)(uint32_t)(n2));
   uVar3 = stub___fb(ui01_asf(0x3f800000) / ui01_asf(uVar2));
   (*(uint32_t *)((char *)this + 0x168)) = uVar3;
   uVar4 = (*(uint32_t *)((char *)this + 0x144));
@@ -1686,7 +1684,7 @@ int * FrameManager::InternalCreateUIObj(char const* p1, char const* p2)
             }
           }
           if ((aiStack_24[0] + -0xc != *(int *)(iVar3 + iRam00f17fbc)) &&
-             (iVar3 = stub_stub_func_0x018858cc(aiStack_24[0] + -4,0xffffffff), iVar3 < 1)) {
+             (iVar3 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_24[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
             stub_stub_func_0x01871148(aiStack_24[0] + -0xc,auStack_28);
           }
         }
@@ -1947,7 +1945,7 @@ LAB_00f17318:
   iVar8 = iVar3 + 4;
 LAB_00f1733e:
   if ((puVar4 != *(uint **)(iRam00f173bc + 0xf17344)) &&
-     (iVar2 = stub_stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), iVar2 < 1)) {
+     (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
     stub_stub_func_0x01871148(puVar4,auStack_30);
   }
   if ((iVar8 != iVar3 + 4) &&
@@ -2087,7 +2085,7 @@ void FrameManager::Update(float f1)
         *piVar1 = iVar12 + 0xc;
         iVar14 = aiStack_2c[0] + -0xc;
         if ((iVar14 != iVar12) &&
-           (iVar4 = stub_stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), iVar4 < 1)) {
+           (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
           stub_stub_func_0x01871148(iVar14,auStack_30);
         }
         stub_stub_func_0x018722e4(aiStack_2c,iRam00f19b24 + 0xf199a2,auStack_34);
@@ -2096,7 +2094,7 @@ void FrameManager::Update(float f1)
         iVar14 = *piVar1;
         *piVar1 = iVar12 + 0xc;
         iVar4 = aiStack_2c[0] + -0xc;
-        if ((iVar4 != iVar12) && (iVar3 = stub_stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), iVar3 < 1)
+        if ((iVar4 != iVar12) && (iVar3 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar3 < 1)
            ) {
           stub_stub_func_0x01871148(iVar4,auStack_30);
         }
@@ -2109,13 +2107,13 @@ void FrameManager::Update(float f1)
           ((ui01_Fn)(*(void **)(*piVar1 + 0x3c)))(piVar1);
         }
         if (iVar14 + -0xc != iVar12) {
-          iVar4 = stub_stub_func_0x018858cc(iVar14 + -4,0xffffffff);
+          iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iVar14 + -4)),-1,__ATOMIC_SEQ_CST);
           if (iVar4 < 1) {
             stub_stub_func_0x01871148(iVar14 + -0xc,aiStack_2c);
           }
         }
         if ((iVar9 + -0xc == iVar12) ||
-           (iVar12 = stub_stub_func_0x018858cc(iVar9 + -4,0xffffffff), 0 < iVar12)) break;
+           (iVar12 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iVar9 + -4)),-1,__ATOMIC_SEQ_CST), 0 < iVar12)) break;
         stub_stub_func_0x01871148(iVar9 + -0xc,aiStack_2c);
         iVar5 = stub_stub_func_0x0185ead8(iVar5);
         if (iVar5 == iVar13) {
@@ -2221,7 +2219,7 @@ void FrameManager::UpdateGameFont()
           if (*(int *)(iVar2 + 0x14) != 0) {
             ((ui01_Fn)(*(void **)(*(int *)*puVar8 + 0x20)))();
           }
-          uVar3 = stub_stub_func_0x0188508c(*(uint32_t *)(iVar2 + 0x10));
+          uVar3 = ui01_fb((float)(uint32_t)(*(uint32_t *)(iVar2 + 0x10)));
           uVar3 = stub___fb(ui01_asf(uVar3) * ui01_asf(uVar1));
           stub___fb(ui01_asf(uVar3) + ui01_asf(0x3f000000));
           iVar4 = stub_stub___aeabi_f2iz();
@@ -2246,7 +2244,7 @@ void FrameManager::UpdateGameFont()
           *(uint32_t *)(iVar2 + 0x14) = uVar3;
           piVar5 = (int *)*puVar8;
           uVar3 = ((ui01_Fn)(*(void **)(*piVar5 + 0x24)))(piVar5,uVar3);
-          uVar6 = stub_stub_func_0x0188508c(*(uint32_t *)(iVar2 + 0xc));
+          uVar6 = ui01_fb((float)(uint32_t)(*(uint32_t *)(iVar2 + 0xc)));
           uVar3 = stub___fb((float)(int32_t)ui01_w32(uVar3));
           uVar3 = stub___fb(ui01_asf(uVar6) / ui01_asf(uVar3));
           *(uint32_t *)(iVar2 + 0x18) = uVar3;
@@ -2557,7 +2555,7 @@ void FrameManager::delPopWindow(char const* p1)
   iVar1 = stub_stub_func_0x00f1896c(((uintptr_t)this) + 0x118,aiStack_2c);
   iVar5 = *(int *)(iRam00f18cd4 + 0xf18a80);
   iVar6 = aiStack_2c[0] + -0xc;
-  if ((iVar6 != iVar5) && (iVar4 = stub_stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), iVar4 < 1)) {
+  if ((iVar6 != iVar5) && (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
     stub_stub_func_0x01871148(iVar6,&iStack_30);
   }
   if (((uintptr_t)this) + 0x11c != iVar1) {
@@ -2565,22 +2563,22 @@ void FrameManager::delPopWindow(char const* p1)
     stub_stub_func_0x018722e4(aiStack_2c,iRam00f18cd8 + 0xf18ab4,auStack_3c);
     stub_stub_func_0x0077c0c0(&iStack_38,&iStack_30,aiStack_2c);
     iVar6 = aiStack_2c[0] + -0xc;
-    if ((iVar6 != iVar5) && (iVar4 = stub_stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), iVar4 < 1)) {
+    if ((iVar6 != iVar5) && (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
       stub_stub_func_0x01871148(iVar6,&iStack_34);
     }
     iVar6 = iStack_30 + -0xc;
-    if ((iVar6 != iVar5) && (iVar4 = stub_stub_func_0x018858cc(iStack_30 + -4,0xffffffff), iVar4 < 1)) {
+    if ((iVar6 != iVar5) && (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_30 + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
       stub_stub_func_0x01871148(iVar6,aiStack_2c);
     }
     stub_stub_func_0x018722e4(&iStack_30,__b_p1,auStack_44);
     stub_stub_func_0x018722e4(aiStack_2c,iRam00f18cdc + 0xf18af4,auStack_40);
     stub_stub_func_0x0077c0c0(&iStack_34,&iStack_30,aiStack_2c);
     if ((aiStack_2c[0] + -0xc != iVar5) &&
-       (iVar6 = stub_stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), iVar6 < 1)) {
+       (iVar6 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar6 < 1)) {
       stub_stub_func_0x01871148(aiStack_2c[0] + -0xc,auStack_3c);
     }
     if ((iStack_30 + -0xc != iVar5) &&
-       (iVar6 = stub_stub_func_0x018858cc(iStack_30 + -4,0xffffffff), iVar6 < 1)) {
+       (iVar6 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_30 + -4)),-1,__ATOMIC_SEQ_CST), iVar6 < 1)) {
       stub_stub_func_0x01871148(iStack_30 + -0xc,aiStack_2c);
     }
     piVar2 = (int *)this->FindLayoutFrame((*(Ogre::FixedString *)(uintptr_t)(iStack_38)));
@@ -2592,22 +2590,22 @@ void FrameManager::delPopWindow(char const* p1)
     iVar1 = stub_stub_func_0x0185eda4(iVar1,((uintptr_t)this) + 0x11c);
     iVar6 = *(int *)(iVar1 + 0x2c) + -0xc;
     if ((iVar6 != iVar5) &&
-       (iVar4 = stub_stub_func_0x018858cc(*(int *)(iVar1 + 0x2c) + -4,0xffffffff), iVar4 < 1)) {
+       (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(*(int *)(iVar1 + 0x2c) + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
       stub_stub_func_0x01871148(iVar6,aiStack_2c);
     }
     iVar6 = *(int *)(iVar1 + 0x10) + -0xc;
     if ((iVar6 != iVar5) &&
-       (iVar4 = stub_stub_func_0x018858cc(*(int *)(iVar1 + 0x10) + -4,0xffffffff), iVar4 < 1)) {
+       (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(*(int *)(iVar1 + 0x10) + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
       stub_stub_func_0x01871148(iVar6,aiStack_2c);
     }
     ::operator delete((void *)iVar1);
     (*(int32_t *)((char *)this + 0x12c)) = (*(int32_t *)((char *)this + 0x12c)) + -1;
     if ((iStack_34 + -0xc != iVar5) &&
-       (iVar1 = stub_stub_func_0x018858cc(iStack_34 + -4,0xffffffff), iVar1 < 1)) {
+       (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_34 + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
       stub_stub_func_0x01871148(iStack_34 + -0xc,aiStack_2c);
     }
     if ((iStack_38 + -0xc != iVar5) &&
-       (iVar1 = stub_stub_func_0x018858cc(iStack_38 + -4,0xffffffff), iVar1 < 1)) {
+       (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_38 + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
       stub_stub_func_0x01871148(iStack_38 + -0xc,aiStack_2c);
     }
   }
@@ -2948,21 +2946,21 @@ void FrameManager::hidePopWin(char const* p1)
   stub_stub_func_0x0077c0c0(&iStack_38,&iStack_30,aiStack_2c);
   iVar4 = *(int *)(iVar4 + iRam00f19658);
   iVar5 = aiStack_2c[0] + -0xc;
-  if ((iVar5 != iVar4) && (iVar3 = stub_stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), iVar3 < 1)) {
+  if ((iVar5 != iVar4) && (iVar3 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
     stub_stub_func_0x01871148(iVar5,&iStack_34);
   }
   iVar5 = iStack_30 + -0xc;
-  if ((iVar5 != iVar4) && (iVar3 = stub_stub_func_0x018858cc(iStack_30 + -4,0xffffffff), iVar3 < 1)) {
+  if ((iVar5 != iVar4) && (iVar3 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_30 + -4)),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
     stub_stub_func_0x01871148(iVar5,aiStack_2c);
   }
   stub_stub_func_0x018722e4(&iStack_30,__b_p1,auStack_44);
   stub_stub_func_0x018722e4(aiStack_2c,iRam00f1965c + 0xf194be,auStack_40);
   stub_stub_func_0x0077c0c0(&iStack_34,&iStack_30,aiStack_2c);
   if ((aiStack_2c[0] + -0xc != iVar4) &&
-     (iVar5 = stub_stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), iVar5 < 1)) {
+     (iVar5 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar5 < 1)) {
     stub_stub_func_0x01871148(aiStack_2c[0] + -0xc,auStack_3c);
   }
-  if ((iStack_30 + -0xc != iVar4) && (iVar5 = stub_stub_func_0x018858cc(iStack_30 + -4,0xffffffff), iVar5 < 1)
+  if ((iStack_30 + -0xc != iVar4) && (iVar5 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_30 + -4)),-1,__ATOMIC_SEQ_CST), iVar5 < 1)
      ) {
     stub_stub_func_0x01871148(iStack_30 + -0xc,aiStack_2c);
   }
@@ -2974,11 +2972,11 @@ void FrameManager::hidePopWin(char const* p1)
     ((ui01_Fn)(*(void **)(*piVar1 + 0x3c)))(piVar1);
     ((ui01_Fn)(*(void **)(*piVar2 + 0x3c)))(piVar2);
   }
-  if ((iStack_34 + -0xc != iVar4) && (iVar5 = stub_stub_func_0x018858cc(iStack_34 + -4,0xffffffff), iVar5 < 1)
+  if ((iStack_34 + -0xc != iVar4) && (iVar5 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_34 + -4)),-1,__ATOMIC_SEQ_CST), iVar5 < 1)
      ) {
     stub_stub_func_0x01871148(iStack_34 + -0xc,aiStack_2c);
   }
-  if ((iStack_38 + -0xc != iVar4) && (iVar4 = stub_stub_func_0x018858cc(iStack_38 + -4,0xffffffff), iVar4 < 1)
+  if ((iStack_38 + -0xc != iVar4) && (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_38 + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)
      ) {
     stub_stub_func_0x01871148(iStack_38 + -0xc,aiStack_2c);
   }
@@ -3305,21 +3303,21 @@ void FrameManager::showPopWin(char const* p1)
   stub_stub_func_0x0077c0c0(&iStack_38,&iStack_30,aiStack_2c);
   iVar4 = *(int *)(iVar4 + iRam00f19870);
   iVar5 = aiStack_2c[0] + -0xc;
-  if ((iVar5 != iVar4) && (iVar3 = stub_stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), iVar3 < 1)) {
+  if ((iVar5 != iVar4) && (iVar3 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
     stub_stub_func_0x01871148(iVar5,&iStack_34);
   }
   iVar5 = iStack_30 + -0xc;
-  if ((iVar5 != iVar4) && (iVar3 = stub_stub_func_0x018858cc(iStack_30 + -4,0xffffffff), iVar3 < 1)) {
+  if ((iVar5 != iVar4) && (iVar3 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_30 + -4)),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
     stub_stub_func_0x01871148(iVar5,aiStack_2c);
   }
   stub_stub_func_0x018722e4(&iStack_30,__b_p1,auStack_44);
   stub_stub_func_0x018722e4(aiStack_2c,iRam00f19874 + 0xf196d6,auStack_40);
   stub_stub_func_0x0077c0c0(&iStack_34,&iStack_30,aiStack_2c);
   if ((aiStack_2c[0] + -0xc != iVar4) &&
-     (iVar5 = stub_stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), iVar5 < 1)) {
+     (iVar5 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar5 < 1)) {
     stub_stub_func_0x01871148(aiStack_2c[0] + -0xc,auStack_3c);
   }
-  if ((iStack_30 + -0xc != iVar4) && (iVar5 = stub_stub_func_0x018858cc(iStack_30 + -4,0xffffffff), iVar5 < 1)
+  if ((iStack_30 + -0xc != iVar4) && (iVar5 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_30 + -4)),-1,__ATOMIC_SEQ_CST), iVar5 < 1)
      ) {
     stub_stub_func_0x01871148(iStack_30 + -0xc,aiStack_2c);
   }
@@ -3331,11 +3329,11 @@ void FrameManager::showPopWin(char const* p1)
     ((ui01_Fn)(*(void **)(*piVar1 + 0x38)))(piVar1);
     ((ui01_Fn)(*(void **)(*piVar2 + 0x38)))(piVar2);
   }
-  if ((iStack_34 + -0xc != iVar4) && (iVar5 = stub_stub_func_0x018858cc(iStack_34 + -4,0xffffffff), iVar5 < 1)
+  if ((iStack_34 + -0xc != iVar4) && (iVar5 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_34 + -4)),-1,__ATOMIC_SEQ_CST), iVar5 < 1)
      ) {
     stub_stub_func_0x01871148(iStack_34 + -0xc,aiStack_2c);
   }
-  if ((iStack_38 + -0xc != iVar4) && (iVar4 = stub_stub_func_0x018858cc(iStack_38 + -4,0xffffffff), iVar4 < 1)
+  if ((iStack_38 + -0xc != iVar4) && (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_38 + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)
      ) {
     stub_stub_func_0x01871148(iStack_38 + -0xc,aiStack_2c);
   }

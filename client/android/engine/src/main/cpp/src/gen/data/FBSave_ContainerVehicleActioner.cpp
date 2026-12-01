@@ -1,3 +1,4 @@
+// class: ContainerVehicleActioner
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__ContainerVehicleActioner.c 转写.
 // 字段规格与 ContainerActioner 同构 (两者 Verify 体逐条相同), 成员表类型 ActionerPart 共用.
 #include "gen/data/FBSave_ContainerVehicleActioner.h"

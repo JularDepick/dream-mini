@@ -1,3 +1,4 @@
+// class: MiniCodeKeyEvent
 /* MiniCodeKeyEvent: 原库 0x0100e74c..0x0100f2d0, 6 个函数.
  * 依据 temp/trials/decompile-all/out/MiniCodeKeyEvent.c 逐函数对照重写.
  * keyEventFormat(std::string*, ...) / getTouchEventKey(std::string*, char const*)

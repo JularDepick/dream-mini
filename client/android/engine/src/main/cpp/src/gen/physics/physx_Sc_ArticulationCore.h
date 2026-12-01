@@ -37,7 +37,7 @@ public:
   undefined2 getCacheLinkCount(physx::Dy::FsData const&);  // 0x0128586c
   int getCoefficientMatrixSize();  // 0x01285a78
   void getDofs();  // 0x012858cc
-  undefined4 getIslandNodeIndex();  // 0x01285b20
+  undefined4 getIslandNodeIndex() const;  // (_ZNK 口径)  // 0x01285b20
   undefined4 * getLinkAcceleration(unsigned int);  // 0x01285ad4
   undefined4 * getLinkVelocity(unsigned int);  // 0x01285a88
   int getPxArticulationBase();  // 0x012857f4
@@ -78,6 +78,27 @@ public:
   unsigned char mSleeping;         // +0x30 isSleeping 的结果落这里
   unsigned char _unknown_0031[0x70 - 0x31];  // +0x31..+0x6f 本轮未展开
 };
+
+// 32 位目标布局: 本类非多态, 逻辑偏移即物理偏移; sizeof 与逐槽偏移在 .cpp 里断言.
+#pragma pack(push, 1)
+struct physx_Sc_ArticulationCore_layout32
+{
+  unsigned int mArticulation;
+  unsigned int mStreamedValue0;
+  unsigned int mStreamedValue1;
+  unsigned int mStreamedValue2;
+  unsigned short mStreamedValue5;
+  unsigned char _pad_0012[2];
+  unsigned int mStreamedValue3;
+  unsigned int mStreamedValue4;
+  unsigned int mStreamedValue6;
+  float mWakeCounter;
+  unsigned char _pad_0024[8];
+  float mStagedWakeCounter;
+  unsigned char mSleeping;
+  unsigned char _pad_0031[0x70 - 0x31];
+};
+#pragma pack(pop)
 }
 
 }

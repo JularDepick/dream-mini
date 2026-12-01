@@ -16,7 +16,7 @@ public:
   SThrusterParam(Ogre::SThrusterParam const&);
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x20];
-  unsigned char _pad_0020[48];  // 0x0020..0x004f
+  unsigned char _pad_0020[48];  // +0x0020..0x004f
 };
 }
 

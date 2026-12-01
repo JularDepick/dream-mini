@@ -1,3 +1,4 @@
+// class: FileChunk
 // FileChunk: 逐函数对照 temp/trials/decompile-all/out/FileChunk.c.
 #include "gen/fs/FileChunk.h"
 #include "ogre/utils/OgreDataStream.h"

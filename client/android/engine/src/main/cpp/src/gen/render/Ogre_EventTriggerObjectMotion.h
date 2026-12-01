@@ -37,9 +37,9 @@ public:
   void Clear();  // 0x00ecc58c 释放全部事件并清空表(槽 end = begin)
   void LoadFromEventList(Ogre::MotionEventElementData*);  // 0x00ecc7b4 克隆事件表
   // ---- fields (原库 32 位偏移, 具名) ----
-  unsigned int mEventsBegin;  // 0x3c 事件表起(4 字节槽, 镜像)
-  unsigned int mEventsEnd;    // 0x40 事件表止(4 字节槽, 镜像)
-  unsigned int mEventsCap;    // 0x44 事件表容量(4 字节槽, 镜像)
+  unsigned int mEventsBegin;  // +0x3c 事件表起(4 字节槽, 镜像)
+  unsigned int mEventsEnd;    // +0x40 事件表止(4 字节槽, 镜像)
+  unsigned int mEventsCap;    // +0x44 事件表容量(4 字节槽, 镜像)
 };
 
 // 32 位目标布局: 基类子对象 60 字节 + 三槽.

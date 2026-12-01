@@ -1,3 +1,4 @@
+// class: BTNodeTaskLua
 // BTNodeTaskLua: 逐函数对照 temp/trials/decompile-all/out/BTNodeTaskLua.c
 // (原库 0x00fbf7e8..0x00fbfa54, 11 个函数) 重写.
 // 布局(见 BTNodeTaskLua.h 的 BTNodeTaskLua_layout32):

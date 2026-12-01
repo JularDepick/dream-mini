@@ -1,3 +1,4 @@
+// class: Timer
 // 逐函数对照 temp/trials/decompile-all/out/profiny__Timer.c 转写.
 // 常数: getTime 的秒换算系数取自字面池 0x00eaed00, 位模式 0x3E112E0BE826D695 = 1e-9.
 #include "gen/data/profiny_Timer.h"

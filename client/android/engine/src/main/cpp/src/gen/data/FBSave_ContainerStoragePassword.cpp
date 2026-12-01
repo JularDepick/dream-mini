@@ -1,3 +1,4 @@
+// class: ContainerStoragePassword
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__ContainerStoragePassword.c 转写.
 #include "gen/data/FBSave_ContainerStoragePassword.h"
 #include "gen/data/FBSave_ContainerCommon.h"

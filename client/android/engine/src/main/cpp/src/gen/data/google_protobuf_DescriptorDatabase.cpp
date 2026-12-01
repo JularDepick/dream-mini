@@ -1,3 +1,4 @@
+// class: DescriptorDatabase
 // 逐函数对照 temp/trials/decompile-all/out/google__protobuf__DescriptorDatabase.c 转写.
 // 原库是 protobuf 2.6 的抽象基类: 前三个查询是纯虚, 只有 FindAllExtensionNumbers 带默认体.
 #include "gen/data/google_protobuf_DescriptorDatabase.h"

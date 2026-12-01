@@ -1,3 +1,4 @@
+// class: ChunkOnlyReadReginonFile
 // ChunkOnlyReadReginonFile: 依据 temp/trials/decompile-all/out/ChunkOnlyReadReginonFile.c.
 #include "gen/fs/ChunkOnlyReadReginonFile.h"
 

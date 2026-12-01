@@ -1,3 +1,4 @@
+// class: ByteQueue
 // NET-01 还原: RakNet 的定长字节队列 (DataStructures::ByteQueue).
 // 目标库里该类没有独立反编译块 (整类被内联进调用方), 这里按 RakNet 4.x 的
 // 字节队列语义重建: 数据缓冲 + 读偏移 + 容量 + 已写字节数, 四字段与

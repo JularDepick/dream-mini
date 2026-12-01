@@ -26,8 +26,8 @@ public:
   unsigned int f0024_u32;  // high
   unsigned int f0028_u32;  // high
   unsigned int f002c_u32;  // high
-  unsigned char _pad_0030[8];  // 0x0030..0x0037
-  unsigned long long f0038_u64;  // 0x0038 宽 8
+  unsigned char _pad_0030[8];  // +0x0030..0x0037
+  unsigned long long f0038_u64;  // +0x0038 宽 8
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -44,8 +44,8 @@ struct Ogre_ShaderCache_layout32
   unsigned int f0024_u32;
   unsigned int f0028_u32;
   unsigned int f002c_u32;
-  unsigned char _pad_0030[8];  // 0x0030..0x0037
-  unsigned long long f0038_u64;  // 0x0038 宽 8
+  unsigned char _pad_0030[8];  // +0x0030..0x0037
+  unsigned long long f0038_u64;  // +0x0038 宽 8
 };
 #pragma pack(pop)
 }

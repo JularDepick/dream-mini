@@ -1,3 +1,4 @@
+// class: ErrorCollector
 // 逐函数对照 temp/trials/decompile-all/out/google__protobuf__DescriptorPool__ErrorCollector.c 转写.
 // DescriptorPool::ErrorCollector 是纯接口: 全部虚函数默认空实现.
 #include "gen/data/google_protobuf_DescriptorPool_ErrorCollector.h"

@@ -86,29 +86,29 @@ public:
 struct Ogre_MovableObject_layout32
 {
   unsigned char _pad_0000[4];   // vptr
-  unsigned int refCount;        // 0x04
-  unsigned int mSize[3];        // 0x08
-  unsigned int mQuat[4];        // 0x14
-  unsigned int mPosition[3];    // 0x24
-  unsigned int mScale[3];       // 0x30
-  unsigned int mMatrix[16];     // 0x3c
-  unsigned char _pad_007c[24];  // 0x7c..0x93
+  unsigned int refCount;        // +0x04
+  unsigned int mSize[3];        // +0x08
+  unsigned int mQuat[4];        // +0x14
+  unsigned int mPosition[3];    // +0x24
+  unsigned int mScale[3];       // +0x30
+  unsigned int mMatrix[16];     // +0x3c
+  unsigned char _pad_007c[24];  // +0x7c..0x93
   unsigned char mUnk94;
   unsigned char _pad_0095[3];
-  unsigned int mCachedPos[3];   // 0x98
-  unsigned int mCachedExtra[4]; // 0xa4
-  unsigned int mpSRTFather;     // 0xb4
-  int mFatherMode;              // 0xb8
-  unsigned int mpTransparentFather;  // 0xbc
-  unsigned char mWorldDirty;    // 0xc0
-  unsigned char mUpdateDirty;   // 0xc1
-  unsigned char mInScene;       // 0xc2
-  unsigned char mUnkC3;         // 0xc3
-  unsigned char mUpdateFlag;    // 0xc4
+  unsigned int mCachedPos[3];   // +0x98
+  unsigned int mCachedExtra[4]; // +0xa4
+  unsigned int mpSRTFather;     // +0xb4
+  int mFatherMode;              // +0xb8
+  unsigned int mpTransparentFather;  // +0xbc
+  unsigned char mWorldDirty;    // +0xc0
+  unsigned char mUpdateDirty;   // +0xc1
+  unsigned char mInScene;       // +0xc2
+  unsigned char mUnkC3;         // +0xc3
+  unsigned char mUpdateFlag;    // +0xc4
   unsigned char _pad_00c5[3];
-  unsigned int mTransparent;    // 0xc8
-  unsigned int mpAnchor;        // 0xcc
-  unsigned int mUnkD0[3];       // 0xd0
+  unsigned int mTransparent;    // +0xc8
+  unsigned int mpAnchor;        // +0xcc
+  unsigned int mUnkD0[3];       // +0xd0
   unsigned char mUnkDC;
   unsigned char mUnkDD;
   unsigned char _pad_00de[2];

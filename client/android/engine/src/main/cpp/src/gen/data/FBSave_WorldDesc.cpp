@@ -1,3 +1,4 @@
+// class: WorldDesc
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__WorldDesc.c 转写.
 #include "gen/data/FBSave_WorldDesc.h"
 

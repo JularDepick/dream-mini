@@ -48,12 +48,12 @@ public:
 struct Ogre_Texture_layout32
 {
   unsigned char _pad_0000[4];   // vptr
-  unsigned int refCount;        // 0x04
-  unsigned int name;            // 0x08 FixedString
-  unsigned char flag0c;         // 0x0c
+  unsigned int refCount;        // +0x04
+  unsigned int name;            // +0x08 FixedString
+  unsigned char flag0c;         // +0x0c
   unsigned char _pad_000d[3];
   unsigned int mUnk10;
-  unsigned int mDebugVptr;      // 0x14
+  unsigned int mDebugVptr;      // +0x14
 };
 #pragma pack(pop)
 }

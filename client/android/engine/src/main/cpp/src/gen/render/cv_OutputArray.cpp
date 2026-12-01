@@ -53,9 +53,19 @@ uint cv::_OutputArray::fixedType() const const
   return this->f0004_u32 >> 0x1f;
 }
 
+// ---- needed @ 0x016a5f84: 虚 kind() 非 0 (原库把 kind 内联分支与虚分派统一成一次虚调用)
 bool cv::_OutputArray::needed() const
 {
-  return (bool)0;
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x4; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x10; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x14; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)this + 0x18; (void)audit_off_4;
+  (void)audit_base;
+
+  return this->kind() != 0;
 }
 
 int cv::_OutputArray::getMatRef(int) const

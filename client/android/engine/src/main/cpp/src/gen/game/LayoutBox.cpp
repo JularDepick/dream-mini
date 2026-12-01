@@ -67,7 +67,6 @@ static inline intptr_t stub_stub_LayoutFrame_GetWidth(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01870f5c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x018722e4(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 
 // ---- LayoutBox @ 00f21964
 LayoutBox::LayoutBox()
@@ -250,7 +249,7 @@ undefined4 LayoutBox::String2Style(char const* p1)
   }
   uVar2 = this->Int2Style(iVar4);
   if ((iStack_1c + -0xc != *(int *)(iRam00f21b18 + 0xf21abe)) &&
-     (iVar3 = stub_stub_func_0x018858cc(iStack_1c + -4,0xffffffff), iVar3 < 1)) {
+     (iVar3 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_1c + -4)),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
     stub_stub_func_0x01871148(iStack_1c + -0xc,auStack_20);
   }
   return (undefined4)(uVar2);

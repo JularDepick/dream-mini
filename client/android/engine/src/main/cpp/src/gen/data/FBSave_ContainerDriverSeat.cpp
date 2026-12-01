@@ -1,3 +1,4 @@
+// class: ContainerDriverSeat
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__ContainerDriverSeat.c 转写.
 #include "gen/data/FBSave_ContainerDriverSeat.h"
 #include "gen/data/FBSave_ContainerCommon.h"

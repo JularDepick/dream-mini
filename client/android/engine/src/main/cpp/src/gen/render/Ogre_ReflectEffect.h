@@ -46,18 +46,18 @@ public:
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (原库 32 位偏移, 具名; 基类之后的尾部) ----
-  unsigned int mUnk27c;               // 0x27c 基类末字之后的 4 字节未识别区
+  unsigned int mUnk27c;               // +0x27c 基类末字之后的 4 字节未识别区
   // 0x280 反射相机矩阵(原库 64 字节). 按值内嵌 Ogre::Matrix4:
   // Matrix4 重建后是 16 个 float 从偏移 0 起, sizeof 64 / 对齐 4, 与 0x40 字节数组完全同形,
   // sizeof(ReflectEffect) 与 mReflectTextureSlot 之后各字段偏移均不变(实测 arm64 0x2e0 / armv7 0x2dc).
   Ogre::Matrix4 mMatrix;
-  unsigned int mReflectTextureSlot;   // 0x2c0 RenderTexture* 指针槽
-  unsigned int mBackupTextureSlot;    // 0x2c4 RenderTexture* 指针槽
-  float mUnk2c8;                      // 0x2c8 浮点参数
-  int mUnk2cc;                        // 0x2cc 构造置 -1
-  unsigned int mCameraSlot;           // 0x2d0 Camera* 指针槽
-  unsigned int mRenderTargetSlot;     // 0x2d4 RenderTarget* 指针槽
-  unsigned int mExtraTextureSlot;     // 0x2d8 RenderTexture* 指针槽
+  unsigned int mReflectTextureSlot;   // +0x2c0 RenderTexture* 指针槽
+  unsigned int mBackupTextureSlot;    // +0x2c4 RenderTexture* 指针槽
+  float mUnk2c8;                      // +0x2c8 浮点参数
+  int mUnk2cc;                        // +0x2cc 构造置 -1
+  unsigned int mCameraSlot;           // +0x2d0 Camera* 指针槽
+  unsigned int mRenderTargetSlot;     // +0x2d4 RenderTarget* 指针槽
+  unsigned int mExtraTextureSlot;     // +0x2d8 RenderTexture* 指针槽
 };
 
 // 32 位目标布局: sizeof 与每个字段偏移在 .cpp 里断言.

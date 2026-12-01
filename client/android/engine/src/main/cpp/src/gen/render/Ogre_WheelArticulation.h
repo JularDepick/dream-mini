@@ -25,9 +25,9 @@ public:
   static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
 
   unsigned int f0004_ptr;  // high
-  unsigned char _pad_0008[8];  // 0x0008..0x000f
-  unsigned char f0010_u8;  // 0x0010 宽 1
-  unsigned char _pad_0011[3];  // 0x0011..0x0013
+  unsigned char _pad_0008[8];  // +0x0008..0x000f
+  unsigned char f0010_u8;  // +0x0010 宽 1
+  unsigned char _pad_0011[3];  // +0x0011..0x0013
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -38,9 +38,9 @@ struct Ogre_WheelArticulation_layout32
 {
   unsigned char _pad_0000[4];
   unsigned int f0004_ptr;
-  unsigned char _pad_0008[8];  // 0x0008..0x000f
-  unsigned char f0010_u8;  // 0x0010 宽 1
-  unsigned char _pad_0011[3];  // 0x0011..0x0013
+  unsigned char _pad_0008[8];  // +0x0008..0x000f
+  unsigned char f0010_u8;  // +0x0010 宽 1
+  unsigned char _pad_0011[3];  // +0x0011..0x0013
 };
 #pragma pack(pop)
 }

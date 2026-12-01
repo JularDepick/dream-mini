@@ -1,3 +1,4 @@
+// class: NatPunchthroughDebugInterface_Printf
 // 还原: RakNet::NatPunchthroughDebugInterface_Printf (0x010124ac..0x010124b0).
 // OnClientMessage 直接把消息打到标准输出; 析构是空体 (编译器补虚表与基类析构).
 // 用 "%s" 收口避免网络来的格式串被当成格式化指令.

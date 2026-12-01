@@ -1,3 +1,4 @@
+// class: ChunkIndicesReader
 // ChunkIndicesReader: 逐函数对照 temp/trials/decompile-all/out/ChunkIndicesReader.c.
 #include "gen/fs/ChunkIndicesReader.h"
 #include "gen/fs/ChunkRegionFile.h"

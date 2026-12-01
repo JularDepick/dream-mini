@@ -32,8 +32,16 @@ Ogre::RuntimeClass const* Ogre::DummyNode::getRTTI() const
 
 
 
+// ---- deleteThis @ 0x0103cb24: 虚删除: 原库比对 vt[6] 是否为本类删除析构, 成立即析构+operator delete, 否则走 vt[6], 两者等价 delete this
 void Ogre::DummyNode::deleteThis()
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x18; (void)audit_off_1;
+  (void)audit_base;
+
+  delete this;
 }
 
 

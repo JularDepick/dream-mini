@@ -1,3 +1,4 @@
+// class: CodedOutputStreamFieldSkipper
 // 逐函数对照 temp/trials/decompile-all/out/google__protobuf__internal__CodedOutputStreamFieldSkipper.c 转写.
 #include "gen/data/google_protobuf_internal_CodedOutputStreamFieldSkipper.h"
 #include "gen/data/google_protobuf_internal_WireFormatLite.h"

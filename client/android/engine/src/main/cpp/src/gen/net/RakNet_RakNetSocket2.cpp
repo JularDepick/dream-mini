@@ -1,3 +1,4 @@
+// class: RakNetSocket2
 // 还原: RakNet::RakNetSocket2 (0x01015ed8..0x01015f4c).
 // 偏移来自反编译: 0x4 事件处理器槽, 0x8 套接字类型, 0xc 起 SystemAddress 子对象,
 // 0x20 用户连接套接字下标. 6 个访问器都是纯字段读写, 逐字节可比.

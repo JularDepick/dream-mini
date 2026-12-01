@@ -15,8 +15,8 @@ public:
   TableItem();                     // 0x00e9d0a8 (构造为空)
   TableItem(const char* value);    // 0x00e9d0ac (仅写 0x00 槽)
 
-  unsigned int mValueSlot;         // 0x00 单元格文本指针槽(4 字节)
-  unsigned char _pad_0004[48];     // 0x04..0x33 原库未使用
+  unsigned int mValueSlot;         // +0x00 单元格文本指针槽(4 字节)
+  unsigned char _pad_0004[48];     // +0x04..0x33 原库未使用
 };
 
 // 32 位目标布局: sizeof 与字段偏移在 .cpp 内断言.

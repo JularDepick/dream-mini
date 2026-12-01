@@ -1,3 +1,4 @@
+// class: FullyCustomBoneData
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__FullyCustomBoneData.c 转写;
 // 字段规格同时与 VerifyVectorOfTables<FullyCustomBoneData> @0x00750434 内联体互证.
 #include "gen/data/FBSave_FullyCustomBoneData.h"

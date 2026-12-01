@@ -1,3 +1,4 @@
+// class: ContainerFunnel
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__ContainerFunnel.c 转写.
 #include "gen/data/FBSave_ContainerFunnel.h"
 #include "gen/data/FBSave_ContainerCommon.h"

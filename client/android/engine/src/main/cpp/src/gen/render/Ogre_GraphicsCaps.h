@@ -15,7 +15,7 @@ public:
   GraphicsCaps();
   ~GraphicsCaps();
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned int f0000_u32;  // 0x00 COW std::string 槽 (dtor 回收, 见 netrt_string_cow.h)
+  unsigned int f0000_u32;  // +0x00 COW std::string 槽 (dtor 回收, 见 netrt_string_cow.h)
   unsigned int f0004_u32;  // certain
   unsigned int f0008_u32;  // certain
   unsigned int f000c_u32;  // certain

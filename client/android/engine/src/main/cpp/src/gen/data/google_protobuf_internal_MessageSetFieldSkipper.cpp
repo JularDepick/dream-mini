@@ -1,3 +1,4 @@
+// class: MessageSetFieldSkipper
 // 逐函数对照 temp/trials/decompile-all/out/google__protobuf__internal__MessageSetFieldSkipper.c 转写.
 // MessageSet 的 field 5 是 (类型号, 长度, 正文) 的特殊三段式, 单独一个虚槽处理.
 #include "gen/data/google_protobuf_internal_MessageSetFieldSkipper.h"

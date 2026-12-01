@@ -1,3 +1,4 @@
+// class: DirVisitorDeleteExcept
 /* DirVisitorDeleteExcept: 原库 0x0100cfc0/0x0100d188, 2 个函数.
  * 依据 temp/trials/decompile-all/out/DirVisitorDeleteExcept.c 逐函数对照重写.
  * 原库 handleDir 的子串匹配是 dirStr.find(s.c_str(), 0, strlen(s)), 找不到返回

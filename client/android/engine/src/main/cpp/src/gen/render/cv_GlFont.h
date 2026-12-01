@@ -18,7 +18,7 @@ public:
   void draw(char const*, int);  // 0x016cb644
   undefined4 * get(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, _cg_ns_cv_GlFont_Weight, _cg_ns_cv_GlFont_Style);  // 0x016cb76c
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned int f0000_u32;  // 0x00 真字段 (get 访问 *param_1)
+  unsigned int f0000_u32;  // +0x00 真字段 (get 访问 *param_1)
   unsigned int f0004_u32;  // certain
   unsigned int f0008_u32;  // certain
   unsigned int f000c_u32;  // certain

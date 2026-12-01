@@ -26,16 +26,16 @@ public:
   void setModeType(Ogre::BlendModeType);  // 0x00e83d80
   void setModeType(int);  // 0x00e83d78
   // ---- fields (具名成员, offset 对齐 temp/trials/struct-extract) ----
-  unsigned char mColorMask;    // 0x00 RGBA 位掩码, Material 默认 0x0f
-  unsigned char mSrcFactor;    // 0x01
-  unsigned char mDstFactor;    // 0x02
-  unsigned char mAlphaBlend;   // 0x03
-  unsigned char mAlphaSrc;     // 0x04
-  unsigned char mAlphaDst;     // 0x05
-  unsigned char _pad_0006[4];  // 0x06..0x09
-  unsigned char mModeType;     // 0x0a
-  unsigned char _pad_000b;     // 0x0b
-  unsigned int mBlendOp;       // 0x0c 默认 7
+  unsigned char mColorMask;    // +0x00 RGBA 位掩码, Material 默认 0x0f
+  unsigned char mSrcFactor;    // +0x01
+  unsigned char mDstFactor;    // +0x02
+  unsigned char mAlphaBlend;   // +0x03
+  unsigned char mAlphaSrc;     // +0x04
+  unsigned char mAlphaDst;     // +0x05
+  unsigned char _pad_0006[4];  // +0x06..0x09
+  unsigned char mModeType;     // +0x0a
+  unsigned char _pad_000b;     // +0x0b
+  unsigned int mBlendOp;       // +0x0c 默认 7
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

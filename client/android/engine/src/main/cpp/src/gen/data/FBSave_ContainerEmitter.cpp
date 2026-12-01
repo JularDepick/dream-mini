@@ -1,3 +1,4 @@
+// class: ContainerEmitter
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__ContainerEmitter.c 转写.
 #include "gen/data/FBSave_ContainerEmitter.h"
 #include "gen/data/FBSave_ContainerCommon.h"

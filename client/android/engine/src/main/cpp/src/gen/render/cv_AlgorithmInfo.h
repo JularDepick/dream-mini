@@ -49,7 +49,7 @@ public:
   undefined4 paramHelp(char const*);  // 0x0181e1f8
   void paramType(char const*);  // 0x0181dff0
   void read(cv::Algorithm*, cv::FileNode const&);  // 0x0181af20
-  void set(cv::Algorithm*, char const*, int, void const*, bool);  // 0x01819270
+  void set(cv::Algorithm*, char const*, int, void const*, bool) const;  // 0x01819270, mangled _ZNK 带 const
   void write(cv::Algorithm const*, cv::FileStorage&);  // 0x0181d7f0
   // ---- fields ----
   // f0000: params -- 证据: addParam_ @0x0181e7bc 读 [this+0x0] 后当 this 传给 add

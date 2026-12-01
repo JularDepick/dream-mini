@@ -1,3 +1,4 @@
+// class: CustomMotion
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__CustomMotion.c 转写.
 #include "gen/data/FBSave_CustomMotion.h"
 #include "gen/data/FBSave_OrphanTables.h"

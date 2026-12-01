@@ -74,7 +74,6 @@ static inline intptr_t stub_stub_XMLAttribute_SetAttribute(...) { return 0; }
 static inline intptr_t stub_stub_XMLElement_Attribute(...) { return 0; }
 static inline intptr_t stub_stub_XMLElement_FindOrCreateAttribute(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f08558(...) { return 0; }
-static inline intptr_t stub_stub_func_0x01884ef8(...) { return 0; }
 
 // ---- LineFrame @ 00f2655c
 LineFrame::LineFrame()
@@ -287,7 +286,7 @@ void LineFrame::DrawLine()
         uVar4 = stub___fb((float)(int32_t)ui01_w32(iVar19 * iVar12));
         uVar4 = stub___fb(ui01_asf(uVar4) + ui01_asf(uVar3));
         uVar5 = stub___fb((float)(int32_t)ui01_w32(iVar12 / 2));
-        uVar4 = stub_stub_func_0x01884ef8(uVar4,uVar5);
+        uVar4 = ui01_fb(ui01_asf(uVar4) - ui01_asf(uVar5));
         uVar4 = stub___fb(ui01_asf(uVar4) * ui01_asf(uVar17));
         iVar19 = *piVar11;
         uVar5 = stub___fb((float)(int32_t)ui01_w32(iVar12 * iVar8));
@@ -305,7 +304,7 @@ void LineFrame::DrawLine()
         uVar5 = stub___fb((float)(int32_t)ui01_w32(iVar18 / 2));
         uVar6 = stub___fb((float)(int32_t)ui01_w32(iVar18 * iVar12));
         uVar6 = stub___fb(ui01_asf(uVar6) + ui01_asf(uVar3));
-        uVar6 = stub_stub_func_0x01884ef8(uVar6,uVar5);
+        uVar6 = ui01_fb(ui01_asf(uVar6) - ui01_asf(uVar5));
         uVar6 = stub___fb(ui01_asf(uVar6) * ui01_asf(uVar17));
         uVar5 = stub___fb(ui01_asf(uVar4) + ui01_asf(uVar5));
         uVar5 = stub___fb(ui01_asf(uVar5) * ui01_asf(uVar1));
@@ -317,7 +316,7 @@ void LineFrame::DrawLine()
         uVar4 = stub___fb((float)(int32_t)ui01_w32(iVar19 * iVar8));
         uVar4 = stub___fb(ui01_asf(uVar4) + ui01_asf(uVar3));
         uVar7 = stub___fb((float)(int32_t)ui01_w32(iVar8 / 2));
-        uVar4 = stub_stub_func_0x01884ef8(uVar4,uVar7);
+        uVar4 = ui01_fb(ui01_asf(uVar4) - ui01_asf(uVar7));
         uVar4 = stub___fb(ui01_asf(uVar4) * ui01_asf(uVar17));
         ((ui01_Fn)(*(void **)(*piVar11 + 0x84)))(piVar11,uVar5,uVar6,uVar5,uVar4,iVar14);
         piVar11 = (int *)*piVar10;

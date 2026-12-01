@@ -1,3 +1,4 @@
+// class: PathEntity
 /* PathEntity: 原库 0x00e1a798/0x00e1a844/0x00e1a858, 3 个函数.
  * 依据 temp/trials/decompile-all/out/PathEntity.c 逐函数对照重写.
  * 反编译里 vector<PathPoint> 的元素步长为 16 字节(每点 4 个 int), 拷贝逐点进行;

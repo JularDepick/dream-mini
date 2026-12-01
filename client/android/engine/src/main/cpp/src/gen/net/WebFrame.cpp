@@ -65,7 +65,6 @@ static inline intptr_t stub_stub_func_0x00642430(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871e84(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 
 // ---- WebFrame @ 00f4a8fc
 WebFrame::WebFrame()
@@ -84,7 +83,7 @@ WebFrame::~WebFrame()
 
   iVar2 = (*(uint32_t *)((char *)this + 0x164)) + -0xc;
   if ((iVar2 != *(int *)(iRam00f4a8e4 + 0xf4a8b6)) &&
-     (iVar1 = stub_stub_func_0x018858cc((*(uint32_t *)((char *)this + 0x164)) + -4,0xffffffff), iVar1 < 1)) {
+     (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)this + 0x164)) + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_stub_func_0x01871148(iVar2,auStack_14);
   }
   ((void)0);

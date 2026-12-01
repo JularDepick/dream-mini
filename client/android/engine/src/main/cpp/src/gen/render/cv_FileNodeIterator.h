@@ -18,7 +18,7 @@ public:
   // ---- non-virtual member functions ----
   int * readRaw(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, unsigned char*, unsigned int);  // 0x017afe7c
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned int f0000_u32;  // 0x00 真字段 (FileNodeIterator 访问 *param_1)
+  unsigned int f0000_u32;  // +0x00 真字段 (FileNodeIterator 访问 *param_1)
   unsigned int f0004_ptr;  // certain
   unsigned int f0008_u32;  // certain
   unsigned int f000c_u32;  // certain

@@ -1,3 +1,4 @@
+// class: UpServerRecords
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__UpServerRecords.c 转写.
 #include "gen/data/FBSave_UpServerRecords.h"
 #include "gen/data/FBSave_OrphanTables.h"

@@ -70,7 +70,6 @@ static inline intptr_t stub_stub_PB_ItemGridUserData_PB_ItemGridUserData(...) { 
 static inline intptr_t stub_stub_func_0x006fac94(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 
 // ---- WorldBookEditorTableContainer @ 00dd0030
 WorldBookEditorTableContainer::WorldBookEditorTableContainer()
@@ -180,14 +179,14 @@ WorldBookEditorTableContainer::~WorldBookEditorTableContainer()
       while( true ) {
         iVar5 = *(int *)(iVar2 + 0x38) + -0xc;
         if ((iVar5 == iVar3) ||
-           (iVar1 = stub_stub_func_0x018858cc(*(int *)(iVar2 + 0x38) + -4,0xffffffff), 0 < iVar1)) {
+           (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(*(int *)(iVar2 + 0x38) + -4)),-1,__ATOMIC_SEQ_CST), 0 < iVar1)) {
           iVar5 = *(int *)(iVar2 + 0x34);
         }
         else {
           stub_stub_func_0x01871148(iVar5,auStack_24);
           iVar5 = *(int *)(iVar2 + 0x34);
         }
-        if ((iVar5 + -0xc != iVar3) && (iVar1 = stub_stub_func_0x018858cc(iVar5 + -4,0xffffffff), iVar1 < 1))
+        if ((iVar5 + -0xc != iVar3) && (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iVar5 + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1))
         break;
         iVar2 = iVar2 + 0x3c;
         if (iVar4 == iVar2) goto LAB_00dcfbe4;
@@ -397,11 +396,11 @@ void WorldBookEditorTableContainer::syncItemUserdata(ClientPlayer* p1)
         stub_stub_PB_ItemGridUserData_PB_ItemGridUserData(auStack_84);
       }
       iVar3 = iStack_2c + -0xc;
-      if ((iVar3 != iVar6) && (iVar2 = stub_stub_func_0x018858cc(iStack_2c + -4,0xffffffff), iVar2 < 1)) {
+      if ((iVar3 != iVar6) && (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_2c + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
         stub_stub_func_0x01871148(iVar3,auStack_84);
       }
       iVar3 = iStack_30 + -0xc;
-      if ((iVar3 != iVar6) && (iVar2 = stub_stub_func_0x018858cc(iStack_30 + -4,0xffffffff), iVar2 < 1)) {
+      if ((iVar3 != iVar6) && (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_30 + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
         stub_stub_func_0x01871148(iVar3,auStack_84);
       }
       iVar3 = (*(int32_t *)((char *)this + 0x50));

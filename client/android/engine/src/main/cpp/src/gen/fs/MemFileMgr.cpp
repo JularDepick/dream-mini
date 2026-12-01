@@ -1,3 +1,4 @@
+// class: MemFileMgr
 /* MemFileMgr: 原库 0x00afef10..0x00b00ee8, 5 个函数.
  * 依据 temp/trials/decompile-all/out/MemFileMgr.c 逐函数对照重写.
  * map 的节点值为 MemmapWrapper*(键为文件名); ReadMemFile/WriteMemFile

@@ -1,3 +1,4 @@
+// class: internal
 // 逐函数对照 temp/trials/decompile-all/out/google__protobuf__internal.c 转写.
 // namespace: google::protobuf::internal
 // 本批实现日志链: DefaultLogHandler / NullLogHandler / InitLogSilencerCount /

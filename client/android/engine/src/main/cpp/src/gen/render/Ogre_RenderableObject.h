@@ -60,12 +60,12 @@ public:
 struct Ogre_RenderableObject_layout32
 {
   unsigned char _pad_0000[0xe0]; // MovableObject 主体 0x00..0xdf
-  unsigned int mDebugVptr;       // 0xe0
+  unsigned int mDebugVptr;       // +0xe0
   unsigned char _pad_00e4[32];
-  unsigned int mLayer;           // 0x104
+  unsigned int mLayer;           // +0x104
   unsigned char _pad_0108[4];
-  unsigned int mRenderUsageBits; // 0x10c
-  unsigned char mCanSel;         // 0x110
+  unsigned int mRenderUsageBits; // +0x10c
+  unsigned char mCanSel;         // +0x110
   unsigned char _pad_0111[3];    // 尾部对齐到原库 sizeof 0x114
 };
 #pragma pack(pop)

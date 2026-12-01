@@ -1,3 +1,4 @@
+// class: LuaScriptWrap
 // LuaScriptWrap: 逐函数对照 temp/trials/decompile-all/out/LuaScriptWrap.c.
 // 成员函数 17 个全部有反编译; 构造器向全局 "scriptsupport" 表注册的 13 个静态
 // lua 闭包(原库 0xf8be7c..0xf8c499)不在反编译产物里, 按反汇编逐条重建.

@@ -1,3 +1,4 @@
+// class: RakThread
 // 还原: RakNet::RakThread::Create (0x01024530).
 // 反编译序列: pthread_attr_init -> setschedparam(优先级) -> setstacksize(2MB)
 // -> setdetachstate(JOINABLE) -> pthread_create(入口, 参数). 线程句柄是局部量,

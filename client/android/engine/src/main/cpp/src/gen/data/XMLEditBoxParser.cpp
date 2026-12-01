@@ -98,7 +98,6 @@ static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871b44(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871e10(...) { return 0; }
 static inline intptr_t stub_stub_func_0x018722e4(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 static inline intptr_t stub_stub_operator_FixedString_assign(...) { return 0; }
 
 // ---- XMLEditBoxParser @ 00f7f4b0
@@ -202,7 +201,7 @@ undefined4 XMLEditBoxParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, b
     *(uint32_t *)(iVar2 + 0x164) = uVar3;
     iVar2 = aiStack_2c[0] + -0xc;
     iVar4 = *(int *)(iVar9 + iRam00f7f9dc);
-    if ((iVar2 != iVar4) && (iVar5 = stub_stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), iVar5 < 1)) {
+    if ((iVar2 != iVar4) && (iVar5 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar5 < 1)) {
       stub_stub_func_0x01871148(iVar2,&iStack_30);
     }
     stub_stub_operator_FixedString_assign(*(int *)((*(int32_t *)((char *)this + 0xc)) + 0x164) + 0x68,iStack_38);
@@ -220,7 +219,7 @@ undefined4 XMLEditBoxParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, b
     reinterpret_cast<UIObject *>(iVar4)->SetName((char const *)(uintptr_t)(iStack_34));
     iVar4 = *(int *)(iVar9 + iRam00f7f86c);
     if ((iStack_34 + -0xc != iVar4) &&
-       (iVar2 = stub_stub_func_0x018858cc(iStack_34 + -4,0xffffffff), iVar2 < 1)) {
+       (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_34 + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
       stub_stub_func_0x01871148(iStack_34 + -0xc,aiStack_2c);
     }
     stub_stub_operator_FixedString_assign(*(int *)((*(int32_t *)((char *)this + 0xc)) + 0x164) + 0x68,iRam00f7f874 + 0xf7f668);
@@ -267,7 +266,7 @@ undefined4 XMLEditBoxParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, b
             iVar2 = aiStack_2c[0] + -0xc;
             uStack_4c = 0;
             if ((iVar2 != iVar4) &&
-               (iVar9 = stub_stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), iVar9 < 1)) {
+               (iVar9 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar9 < 1)) {
               stub_stub_func_0x01871148(iVar2,&iStack_34);
             }
             goto LAB_00f7f7da;
@@ -282,7 +281,7 @@ undefined4 XMLEditBoxParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, b
         iStack_30 = stub_stub_XMLNode_iterateChild_2(auStack_44, iStack_30);
         iVar5 = aiStack_2c[0] + -0xc;
         if ((iVar5 != iVar4) &&
-           (iVar10 = stub_stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), iVar10 < 1)) break;
+           (iVar10 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar10 < 1)) break;
         if (iStack_30 == 0) goto LAB_00f7f7d6;
       }
       stub_stub_func_0x01871148(iVar5,&iStack_34);
@@ -291,7 +290,7 @@ undefined4 XMLEditBoxParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, b
 LAB_00f7f7d6:
   uStack_4c = 1;
 LAB_00f7f7da:
-  if ((iStack_38 + -0xc != iVar4) && (iVar4 = stub_stub_func_0x018858cc(iStack_38 + -4,0xffffffff), iVar4 < 1)
+  if ((iStack_38 + -0xc != iVar4) && (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_38 + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)
      ) {
     stub_stub_func_0x01871148(iStack_38 + -0xc,aiStack_2c);
   }

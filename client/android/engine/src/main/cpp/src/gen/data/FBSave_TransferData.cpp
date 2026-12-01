@@ -1,3 +1,4 @@
+// class: TransferData
 // 逐字段对照 VerifyBufferFromStart<FBSave::TransferData> @ 0x00a743b8 的内联体转写.
 // 该实例就是根表 TransferData 的校验体: 先按 start 处 uoffset 定位根表 (VerifyTableStart),
 // 再判定 voffset 4/6, 最后 EndTable (depth -= 1).

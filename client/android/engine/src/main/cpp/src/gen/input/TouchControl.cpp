@@ -1088,7 +1088,6 @@ static int stub_TouchControl_func_0x0185ebb0(...) { return 0; }
 static int stub_TouchControl_func_0x0185ec2c(...) { return 0; }
 static int stub_TouchControl_func_0x0185eda4(...) { return 0; }
 static int stub_TouchControl_func_0x018722e4(...) { return 0; }
-static int stub_TouchControl_func_0x01884ef8(...) { return 0; }
 
 TouchControl::TouchControl()
 {

@@ -1,3 +1,4 @@
+// class: FieldSkipper
 // 逐函数对照 temp/trials/decompile-all/out/google__protobuf__internal__FieldSkipper.c 转写.
 // 默认跳过器: 把跳过动作转给 WireFormatLite 的静态跳读实现(无 UnknownFieldSet 收集端).
 #include "gen/data/google_protobuf_internal_FieldSkipper.h"

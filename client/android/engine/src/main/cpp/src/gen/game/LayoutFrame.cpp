@@ -230,7 +230,6 @@ static inline intptr_t stub_stub_func_0x018716c0(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871e10(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871f40(...) { return 0; }
 static inline intptr_t stub_stub_func_0x018722e4(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 static inline intptr_t stub_stub_operator_FixedString_assign(...) { return 0; }
 static inline intptr_t stub_stub_operator_Ogre_eq(...) { return 0; }
 
@@ -675,7 +674,7 @@ int LayoutFrame::Save(tinyxml2::XMLElement* p1, bool b2)
     uVar1 = stub_stub_XMLElement_FindOrCreateAttribute(uStack_1ec, iRam00f23fd4 + 0xf23f66);
     stub_stub_XMLAttribute_SetAttribute_2(uVar1, iVar6);
     iVar6 = aiStack_1bc[0] + -0xc;
-    if ((iVar6 != iVar2) && (iVar11 = stub_stub_func_0x018858cc(aiStack_1bc[0] + -4,0xffffffff), iVar11 < 1))
+    if ((iVar6 != iVar2) && (iVar11 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_1bc[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar11 < 1))
     {
       stub_stub_func_0x01871148(iVar6,&iStack_1c0);
     }

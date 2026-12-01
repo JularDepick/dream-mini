@@ -93,7 +93,6 @@ static inline intptr_t stub_stub_func_0x00642430(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00642508(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 static inline intptr_t stub_stub_operator_FixedString_assign(...) { return 0; }
 
 // ---- XMLSliderParser @ 00f81ef8
@@ -260,7 +259,7 @@ LAB_00f81fb6:
             if (iVar7 == iVar2) {
               return 0;
             }
-            iVar2 = stub_stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff);
+            iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST);
             if (iVar2 < 1) {
               stub_stub_func_0x01871148(iVar7,auStack_34);
               return 0;
@@ -273,7 +272,7 @@ LAB_00f81fb6:
         }
         iStack_30 = stub_stub_XMLNode_iterateChild_2(auStack_3c, iStack_30);
         iVar4 = aiStack_2c[0] + -0xc;
-        if ((iVar4 == iVar2) || (iVar6 = stub_stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), 0 < iVar6))
+        if ((iVar4 == iVar2) || (iVar6 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), 0 < iVar6))
         break;
         stub_stub_func_0x01871148(iVar4,auStack_34);
         if (iStack_30 == 0) {

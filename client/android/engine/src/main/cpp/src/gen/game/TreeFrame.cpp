@@ -85,7 +85,6 @@ static inline intptr_t stub_stub_func_0x01870a48(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01870b58(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871f40(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 
 // ---- TreeFrame @ 00f4a128
 TreeFrame::TreeFrame()
@@ -291,7 +290,7 @@ int TreeFrame::DelNode(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_a
     stub_stub_func_0x01871f40(&iStack_30,__b_p1,uVar8,uVar2 - uVar8);
     stub_stub_func_0x01870a48(&iStack_34,&iStack_30);
     iVar3 = iStack_30 + -0xc;
-    if ((iVar3 != iVar5) && (iVar4 = stub_stub_func_0x018858cc(iStack_30 + -4,0xffffffff), iVar4 < 1)) {
+    if ((iVar3 != iVar5) && (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_30 + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
       stub_stub_func_0x01871148(iVar3,aiStack_2c);
     }
     uVar8 = uVar2 + 1;
@@ -314,7 +313,7 @@ LAB_00f49bb6:
     }
 joined_r0x00f49b06:
     iVar3 = iStack_34 + -0xc;
-    if ((iVar3 != iVar5) && (iVar4 = stub_stub_func_0x018858cc(iStack_34 + -4,0xffffffff), iVar4 < 1)) {
+    if ((iVar3 != iVar5) && (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_34 + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
       stub_stub_func_0x01871148(iVar3,aiStack_2c);
     }
     if (uVar8 == 0xffffffff) goto LAB_00f49ba4;
@@ -346,7 +345,7 @@ LAB_00f49d70:
   stub_stub_func_0x01871f40(aiStack_2c,__b_p1,uVar8,0xffffffff);
   stub_stub_func_0x01870a48(&iStack_34,aiStack_2c);
   iVar3 = aiStack_2c[0] + -0xc;
-  if ((iVar3 != iVar5) && (iVar4 = stub_stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), iVar4 < 1)) {
+  if ((iVar3 != iVar5) && (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
     stub_stub_func_0x01871148(iVar3,&iStack_30);
   }
   iVar3 = stub_stub_func_0x0064243c(iStack_34);
@@ -427,7 +426,7 @@ LAB_00f49c08:
       }
 LAB_00f49bb8:
       iVar4 = iStack_34 + -0xc;
-      if ((iVar4 != iVar5) && (iVar5 = stub_stub_func_0x018858cc(iStack_34 + -4,0xffffffff), iVar5 < 1)) {
+      if ((iVar4 != iVar5) && (iVar5 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_34 + -4)),-1,__ATOMIC_SEQ_CST), iVar5 < 1)) {
         stub_stub_func_0x01871148(iVar4,aiStack_2c);
       }
       if (iVar3 == 0) {
@@ -486,7 +485,7 @@ int * TreeFrame::GetInfoByKey(_cg_tmpl_std_basic_string_char_std_char_traits_cha
         stub_stub_func_0x01871f40(aiStack_2c,__b_p1,uVar7,0xffffffff);
         stub_stub_func_0x01870a48(&iStack_34,aiStack_2c);
         iVar2 = aiStack_2c[0] + -0xc;
-        if ((iVar2 != iVar6) && (iVar4 = stub_stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), iVar4 < 1))
+        if ((iVar2 != iVar6) && (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1))
         {
           stub_stub_func_0x01871148(iVar2,&iStack_30);
         }
@@ -501,7 +500,7 @@ int * TreeFrame::GetInfoByKey(_cg_tmpl_std_basic_string_char_std_char_traits_cha
         stub_stub_func_0x01871f40(&iStack_30,__b_p1,uVar7,iVar2 - uVar7);
         stub_stub_func_0x01870a48(&iStack_34,&iStack_30);
         iVar4 = iStack_30 + -0xc;
-        if ((iVar4 != iVar6) && (iVar3 = stub_stub_func_0x018858cc(iStack_30 + -4,0xffffffff), iVar3 < 1)) {
+        if ((iVar4 != iVar6) && (iVar3 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_30 + -4)),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
           stub_stub_func_0x01871148(iVar4,aiStack_2c);
         }
         uVar7 = iVar2 + 1;
@@ -517,7 +516,7 @@ int * TreeFrame::GetInfoByKey(_cg_tmpl_std_basic_string_char_std_char_traits_cha
         else {
           if ((b2 != 0) && ((int)(uintptr_t)piVar8[8] != '\0')) {
             iVar2 = iStack_34 + -0xc;
-            if ((iVar2 == iVar6) || (iVar6 = stub_stub_func_0x018858cc(iStack_34 + -4,0xffffffff), 0 < iVar6))
+            if ((iVar2 == iVar6) || (iVar6 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_34 + -4)),-1,__ATOMIC_SEQ_CST), 0 < iVar6))
             {
               return 0;
             }
@@ -547,7 +546,7 @@ LAB_00f499d4:
       }
       if (iStack_34 + -0xc == iVar6) break;
       iVar6 = iStack_34 + -0xc;
-      iVar2 = stub_stub_func_0x018858cc(iStack_34 + -4,0xffffffff);
+      iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_34 + -4)),-1,__ATOMIC_SEQ_CST);
       if (0 < iVar2) break;
       stub_stub_func_0x01871148(iVar6,aiStack_2c);
       if (*(uint *)(stub___fldd((uintptr_t)__b_p1, 0) + -0xc) <= uVar7) {

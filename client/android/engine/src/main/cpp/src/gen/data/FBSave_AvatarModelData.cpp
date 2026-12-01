@@ -1,3 +1,4 @@
+// class: AvatarModelData
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__AvatarModelData.c 转写.
 #include "gen/data/FBSave_AvatarModelData.h"
 

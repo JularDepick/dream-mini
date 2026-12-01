@@ -67,7 +67,6 @@ static inline intptr_t stub_stub_func_0x00642508(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871e84(...) { return 0; }
 static inline intptr_t stub_stub_func_0x018722e4(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 
 // ---- XMLProgressBarParser @ 00f81344
 XMLProgressBarParser::XMLProgressBarParser()
@@ -132,7 +131,7 @@ undefined4 XMLProgressBarParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v
     uVar2 = reinterpret_cast<Frame *>(iVar1)->findDrawRegion((char const *)(uintptr_t)(aiStack_1c[0]));
     *(uint32_t *)(iVar1 + 0x164) = uVar2;
     if ((aiStack_1c[0] + -0xc != *(int *)(iRam00f814b0 + 0xf81452)) &&
-       (iVar1 = stub_stub_func_0x018858cc(aiStack_1c[0] + -4,0xffffffff), iVar1 < 1)) {
+       (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_1c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
       stub_stub_func_0x01871148(aiStack_1c[0] + -0xc,auStack_20);
     }
   }

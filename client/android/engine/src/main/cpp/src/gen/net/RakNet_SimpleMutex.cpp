@@ -1,3 +1,4 @@
+// class: SimpleMutex
 // 还原: RakNet::SimpleMutex (0x0102b598..0x0102b5c8).
 // 原库字段: 0x0 是 pthread_mutex_t 的 4 字节槽, 0x4 是 isInitialized 标志.
 // 互斥量本体按槽位地址放在 netrt_sync.h 的侧表里, 对象体仍只占 4 字节,

@@ -1,3 +1,4 @@
+// class: LeastSquaresFit
 // 逐函数对照 temp/trials/decompile-all/out/czy__LeastSquaresFit.c 转写.
 // 字段语义由反汇编锁定: 0x00/0x0c/0x18/0x30 是四个 std::vector<float>(begin/end/cap),
 // 0x24/0x28/0x2c 是三个 float; 依据是 ~LeastSquaresFit 的 4 次 delete、

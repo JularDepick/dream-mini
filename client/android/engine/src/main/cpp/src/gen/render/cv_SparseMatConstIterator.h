@@ -15,7 +15,7 @@ public:
   SparseMatConstIterator();
   SparseMatConstIterator(_cg_ns_cv_SparseMat*);
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned int f0000_u32;  // 0x00 真字段 (SparseMatConstIterator 访问 *param_1)
+  unsigned int f0000_u32;  // +0x00 真字段 (SparseMatConstIterator 访问 *param_1)
   unsigned int f0004_u32;  // certain
   unsigned int f0008_u32;  // certain
 };

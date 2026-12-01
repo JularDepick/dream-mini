@@ -1,3 +1,4 @@
+// class: PlayerAttr
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__PlayerAttr.c 转写.
 #include "gen/data/FBSave_PlayerAttr.h"
 

@@ -22,7 +22,7 @@ public:
   virtual ~PruningStructure();  // vt[3..4]
   virtual bool isKindOf(char const*);  // vt[5]
   virtual uint getRigidActors(physx::PxRigidActor**, unsigned int, unsigned int);  // vt[6]
-  virtual undefined4 getNbRigidActors();  // vt[7]
+  virtual undefined4 getNbRigidActors() const;  // (_ZNK 口径)  // vt[7]
   virtual void resolveReferences(physx::PxDeserializationContext&);  // vt[8]
   virtual void requiresObjects(physx::PxProcessPxBaseCallback&);  // vt[9]
   // ---- non-virtual member functions ----
@@ -31,9 +31,22 @@ public:
   void exportExtraData(physx::PxSerializationContext&);  // 0x01282f8c
   void importExtraData(physx::PxDeserializationContext&);  // 0x012830b0
   void invalidate(physx::PxActor*);  // 0x012832a8
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x40];
+  // ---- fields (按 getNbRigidActors @ 0x01282198 的唯一访问点还原) ----
+  unsigned char mUnk0004[0x24];        // +0x04..+0x27 本轮未触及
+  unsigned int mNbRigidActors;         // +0x28
+  unsigned char mUnk002c[0x44 - 0x2c]; // +0x2c..+0x43 本轮未触及
 };
+
+// 32 位目标布局 (含 4 字节 vptr): sizeof 与逐槽偏移在 .cpp 里断言.
+#pragma pack(push, 1)
+struct physx_Sq_PruningStructure_layout32
+{
+  unsigned char _pad_0000[4];
+  unsigned char mUnk0004[0x24];
+  unsigned int mNbRigidActors;
+  unsigned char mUnk002c[0x44 - 0x2c];
+};
+#pragma pack(pop)
 }
 
 }

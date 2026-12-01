@@ -39,7 +39,7 @@ public:
   unsigned int f0014_u32;  // certain
   unsigned int f0018_u32;  // certain
   unsigned char _pad_001c[4];
-  unsigned char m_vertexBufferPool;  // 0x20 certain: OGLBufferPool::newBuffer 读该字节选索引/顶点缓冲
+  unsigned char m_vertexBufferPool;  // +0x20 certain: OGLBufferPool::newBuffer 读该字节选索引/顶点缓冲
   unsigned char _pad_0021[7];  // tail to sizeof
 };
 

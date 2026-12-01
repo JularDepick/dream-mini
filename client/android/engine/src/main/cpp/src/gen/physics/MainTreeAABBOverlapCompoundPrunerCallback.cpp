@@ -5,7 +5,6 @@
 
 // ---- 翻译依赖: 未解析的跨类符号退化为变参桩/零槽, 语义为空 ----
 static int stub_MainTreeAABBOverlapCompoundPrunerCallback_func_0x01373c58(...) { return 0; }
-static int stub_MainTreeAABBOverlapCompoundPrunerCallback_func_0x01884ef8(...) { return 0; }
 static int stub_MainTreeAABBOverlapCompoundPrunerCallback_physx__Gu__OBBAABBTests_OBBAABBTests(...) { return 0; }
 
 MainTreeAABBOverlapCompoundPrunerCallback::MainTreeAABBOverlapCompoundPrunerCallback()

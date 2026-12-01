@@ -52,7 +52,6 @@ intptr_t lua_stub_func_0x0187157c(...);
 intptr_t lua_stub_func_0x01871e10(...);
 intptr_t lua_stub_func_0x01871e84(...);
 intptr_t lua_stub_func_0x018722e4(...);
-intptr_t lua_stub_func_0x018858cc(...);
 intptr_t lua_stub_jsonxx_assertion(...);
 }
 

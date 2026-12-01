@@ -1,3 +1,4 @@
+// class: MemStat
 /* MemStat: 渲染内存统计(计数器栈 + 按名条目表 + 调试对象追踪表).
  * 原库 0x00eaeeac..0x00eaf0c8, 11 个函数.
  * 依据 temp/trials/decompile-all/out/CSHA1.c 之外的 MemStat.c 逐函数对照重写.

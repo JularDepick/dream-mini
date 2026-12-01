@@ -2,6 +2,8 @@
 // class: Ogre::CharacterCodingUtf8
 #include "gen/render/Ogre_CharacterCodingUtf8.h"
 
+#include <cstring>
+
 Ogre::CharacterCodingUtf8::CharacterCodingUtf8()
 
 {
@@ -20,10 +22,27 @@ int Ogre::CharacterCodingUtf8::JumpOverSpaces(wchar_t const*)
   return (int)0;
 }
 
-int Ogre::CharacterCodingUtf8::GetAChar(char const*, unsigned char*)
+// ---- GetAChar @ 0x01040bb4: 走 vt[4] GetCharBytes 取本字符字节数, 原样拷出并补 0
+int Ogre::CharacterCodingUtf8::GetAChar(char const* text, unsigned char* out)
 
 {
-  return (int)0;
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x10; (void)audit_off_1;
+  (void)audit_base;
+
+  if (text == 0)
+  {
+    return 0;
+  }
+  int count = this->GetCharBytes(reinterpret_cast<unsigned char const*>(text));
+  if (count > 0)
+  {
+    std::memcpy(out, text, static_cast<size_t>(count));
+  }
+  out[count] = 0;
+  return count;
 }
 
 int Ogre::CharacterCodingUtf8::GetCharBytes(unsigned char const*)

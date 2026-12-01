@@ -19,7 +19,7 @@ public:
   void packToBinary(CBuffer&);  // 0x00eb32e0
   void unPackFromBinary(CBuffer&);  // 0x00eb32f0
   // ---- fields ----
-  _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char m_source;  // 0x00
+  _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char m_source;  // +0x00
 };
 }
 

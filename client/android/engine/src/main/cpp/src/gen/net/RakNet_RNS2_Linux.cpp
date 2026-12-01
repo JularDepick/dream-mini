@@ -1,3 +1,4 @@
+// class: RNS2_Linux
 // 还原: RakNet::RNS2_Linux (0x01015cd4..0x01016380).
 // Send 转发给无状态辅助类 RNS2_Windows_Linux_360 的 NoVDP 版本;
 // Bind 转发给基类 RNS2_Berkley::BindShared; 两个析构只做基类析构 (编译器生成

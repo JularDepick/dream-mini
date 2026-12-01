@@ -19,10 +19,10 @@ namespace Ogre {
 // 已编译着色器链节点(原库 new(0x10)).
 struct ShaderTechNode
 {
-  int mHash;             // 0x00
-  int mLod;              // 0x04
-  void* mTechImpl;       // 0x08 ShaderTechImpl*
-  ShaderTechNode* mNext; // 0x0c
+  int mHash;             // +0x00
+  int mLod;              // +0x04
+  void* mTechImpl;       // +0x08 ShaderTechImpl*
+  ShaderTechNode* mNext; // +0x0c
 };
 
 class MaterialTemplate::TechCache
@@ -33,29 +33,29 @@ public:
   // 清空已编译着色器链(原库在 onLostDevice 与析构里做同一件事).
   void clearShaderTable();
   // ---- fields (具名成员, offset 对齐 temp/trials/struct-extract) ----
-  int mLod;                       // 0x00
-  unsigned int mUsage;            // 0x04 usage 位掩码
-  Ogre::FixedString mName;        // 0x08
-  Ogre::FixedString mShaderName;  // 0x0c
-  Ogre::FixedString mFallback;    // 0x10
-  int mParamId;                   // 0x14
-  ShaderTechNode** mBuckets;      // 0x18
-  int mBucketCount;               // 0x1c 默认 0x14
-  int mShaderCount;               // 0x20
-  Ogre::BlendMode mBlendMode;     // 0x24
-  unsigned int mCullMode;         // 0x34
-  int mDepthBias;                 // 0x38
-  int mUnk3c;                     // 0x3c
-  unsigned char mZWrite;          // 0x40
-  unsigned char mZFunc;           // 0x41
-  unsigned char mZTest;           // 0x42
-  unsigned char _pad_0043;        // 0x43
-  unsigned char mState170[12];    // 0x44
-  unsigned char mTransparentFlag; // 0x50
-  unsigned char mUnk51;           // 0x51
-  unsigned char mUnk52;           // 0x52
-  unsigned char mUnk53;           // 0x53
-  std::vector<int> mMacroEnums;   // 0x54
+  int mLod;                       // +0x00
+  unsigned int mUsage;            // +0x04 usage 位掩码
+  Ogre::FixedString mName;        // +0x08
+  Ogre::FixedString mShaderName;  // +0x0c
+  Ogre::FixedString mFallback;    // +0x10
+  int mParamId;                   // +0x14
+  ShaderTechNode** mBuckets;      // +0x18
+  int mBucketCount;               // +0x1c 默认 0x14
+  int mShaderCount;               // +0x20
+  Ogre::BlendMode mBlendMode;     // +0x24
+  unsigned int mCullMode;         // +0x34
+  int mDepthBias;                 // +0x38
+  int mUnk3c;                     // +0x3c
+  unsigned char mZWrite;          // +0x40
+  unsigned char mZFunc;           // +0x41
+  unsigned char mZTest;           // +0x42
+  unsigned char _pad_0043;        // +0x43
+  unsigned char mState170[12];    // +0x44
+  unsigned char mTransparentFlag; // +0x50
+  unsigned char mUnk51;           // +0x51
+  unsigned char mUnk52;           // +0x52
+  unsigned char mUnk53;           // +0x53
+  std::vector<int> mMacroEnums;   // +0x54
 };
 
 // 32 位目标布局: sizeof 与字段偏移在 .cpp 内断言.

@@ -62,43 +62,43 @@ public:
   // 登记/取回真实向量对象; create 为假时只查不建.
   void* textureGenVector(bool create);
   // ---- fields (原库 32 位偏移, 具名) ----
-  unsigned int mRenderPoolSlot;        // 0x00 当前帧渲染池
-  unsigned int mRenderPoolBackSlot;    // 0x04 下一帧渲染池(doFrame 与 0x00 互换)
-  unsigned int mShadowmapSlot;         // 0x08 Shadowmap*
-  unsigned int mReflectEffectSlot;     // 0x0c ReflectEffect*
-  unsigned char _pad_0010[8];          // 0x10..0x17 构造期不写, 无单独访问
-  unsigned int mUnk18RendererSlot;     // 0x18 与 0x1c 同组的效果渲染器(vt[2]=onLostDevice)
-  unsigned int mShadowcubemapSlot;     // 0x1c Shadowcubemap*
-  unsigned int mPostEffectMgrSlot;     // 0x20 PostEffectMgr*
-  unsigned int mUnk24;                 // 0x24 构造时被某个全局量填入(与 0x64 同值)
-  unsigned char _pad_0028[0x14];       // 0x28..0x3b
-  unsigned char mUnk3c;                // 0x3c
-  unsigned char _pad_003d[2];          // 0x3d..0x3e
-  unsigned char mUnk3f;                // 0x3f
-  unsigned char _pad_0040[0x3c];       // 0x40..0x7b
-  unsigned char mEffectValid;          // 0x7c 效果是否有效(onLostEffect 清 0)
-  unsigned char mSperateRender;        // 0x7d 分离渲染标志
-  unsigned char _pad_007e[2];          // 0x7e..0x7f
-  unsigned int mSceneDebuggerSlot;     // 0x80 SceneDebugger*
-  unsigned int mUnk84;                 // 0x84 构造置 0
-  unsigned int mUnk88;                 // 0x88 构造置 0
-  unsigned int mRenderCount;           // 0x8c doRender 每帧自增
-  unsigned int mDrawCount;             // 0x90 doDrawUI/doDraw 每帧自增
-  unsigned char mUnk94;                // 0x94 设备丢失分支置 1
-  unsigned char _pad_0095[0xf];        // 0x95..0xa3
-  unsigned int mSceneRendererSlots[16];// 0xa4..0xe3 场景渲染器表(4 字节指针槽, 下标 0..15)
-  unsigned int mTextureGenBegin;       // 0xe4 纹理生成器向量 begin 镜像
-  unsigned int mTextureGenEnd;         // 0xe8 纹理生成器向量 end 镜像
-  unsigned int mTextureGenCap;         // 0xec 纹理生成器向量 capacity 镜像
-  unsigned char mUnkF0;                // 0xf0 设备丢失分支置 1
-  unsigned char mDisplayModePending;   // 0xf1 setDisplayMode 的完成握手标志
-  unsigned char _pad_00f2[2];          // 0xf2..0xf3
-  unsigned int mDisplayModeWidth;      // 0xf4 setDisplayMode 第一实参
-  unsigned int mDisplayModeHeight;     // 0xf8 setDisplayMode 第二实参
-  unsigned char mRenderEnable;         // 0xfc 渲染总开关
-  unsigned char mUnkFD;                // 0xfd 构造置 0
-  unsigned char _pad_00fe[2];          // 0xfe..0xff
-  unsigned int mUnk100;                // 0x100 doDraw 里与 1 比较
+  unsigned int mRenderPoolSlot;        // +0x00 当前帧渲染池
+  unsigned int mRenderPoolBackSlot;    // +0x04 下一帧渲染池(doFrame 与 0x00 互换)
+  unsigned int mShadowmapSlot;         // +0x08 Shadowmap*
+  unsigned int mReflectEffectSlot;     // +0x0c ReflectEffect*
+  unsigned char _pad_0010[8];          // +0x10..0x17 构造期不写, 无单独访问
+  unsigned int mUnk18RendererSlot;     // +0x18 与 0x1c 同组的效果渲染器(vt[2]=onLostDevice)
+  unsigned int mShadowcubemapSlot;     // +0x1c Shadowcubemap*
+  unsigned int mPostEffectMgrSlot;     // +0x20 PostEffectMgr*
+  unsigned int mUnk24;                 // +0x24 构造时被某个全局量填入(与 0x64 同值)
+  unsigned char _pad_0028[0x14];       // +0x28..0x3b
+  unsigned char mUnk3c;                // +0x3c
+  unsigned char _pad_003d[2];          // +0x3d..0x3e
+  unsigned char mUnk3f;                // +0x3f
+  unsigned char _pad_0040[0x3c];       // +0x40..0x7b
+  unsigned char mEffectValid;          // +0x7c 效果是否有效(onLostEffect 清 0)
+  unsigned char mSperateRender;        // +0x7d 分离渲染标志
+  unsigned char _pad_007e[2];          // +0x7e..0x7f
+  unsigned int mSceneDebuggerSlot;     // +0x80 SceneDebugger*
+  unsigned int mUnk84;                 // +0x84 构造置 0
+  unsigned int mUnk88;                 // +0x88 构造置 0
+  unsigned int mRenderCount;           // +0x8c doRender 每帧自增
+  unsigned int mDrawCount;             // +0x90 doDrawUI/doDraw 每帧自增
+  unsigned char mUnk94;                // +0x94 设备丢失分支置 1
+  unsigned char _pad_0095[0xf];        // +0x95..0xa3
+  unsigned int mSceneRendererSlots[16];// +0xa4..0xe3 场景渲染器表(4 字节指针槽, 下标 0..15)
+  unsigned int mTextureGenBegin;       // +0xe4 纹理生成器向量 begin 镜像
+  unsigned int mTextureGenEnd;         // +0xe8 纹理生成器向量 end 镜像
+  unsigned int mTextureGenCap;         // +0xec 纹理生成器向量 capacity 镜像
+  unsigned char mUnkF0;                // +0xf0 设备丢失分支置 1
+  unsigned char mDisplayModePending;   // +0xf1 setDisplayMode 的完成握手标志
+  unsigned char _pad_00f2[2];          // +0xf2..0xf3
+  unsigned int mDisplayModeWidth;      // +0xf4 setDisplayMode 第一实参
+  unsigned int mDisplayModeHeight;     // +0xf8 setDisplayMode 第二实参
+  unsigned char mRenderEnable;         // +0xfc 渲染总开关
+  unsigned char mUnkFD;                // +0xfd 构造置 0
+  unsigned char _pad_00fe[2];          // +0xfe..0xff
+  unsigned int mUnk100;                // +0x100 doDraw 里与 1 比较
 };
 
 // 32 位目标布局: sizeof 与每个字段偏移在 .cpp 里断言.

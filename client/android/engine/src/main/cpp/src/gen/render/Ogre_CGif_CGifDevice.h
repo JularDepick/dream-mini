@@ -50,10 +50,10 @@ public:
   GifFileType* gifFile();
 
   // ---- 字段(原库 32 位偏移, 具名) ----
-  unsigned int mGifSlot;      // 0x04 GifFileType* 指针槽(4 字节, 侧表见文件头)
-  unsigned int mAnimateBegin; // 0x08 注册表 begin 镜像
-  unsigned int mAnimateEnd;   // 0x0c 注册表 end 镜像
-  unsigned int mAnimateCap;   // 0x10 注册表 cap 镜像
+  unsigned int mGifSlot;      // +0x04 GifFileType* 指针槽(4 字节, 侧表见文件头)
+  unsigned int mAnimateBegin; // +0x08 注册表 begin 镜像
+  unsigned int mAnimateEnd;   // +0x0c 注册表 end 镜像
+  unsigned int mAnimateCap;   // +0x10 注册表 cap 镜像
 };
 
 // 32 位目标布局: sizeof 与每个字段偏移在 .cpp 里断言.
@@ -61,10 +61,10 @@ public:
 struct Ogre_CGif_CGifDevice_layout32
 {
   unsigned char _pad_0000[4];  // vptr
-  unsigned int mGifSlot;       // 0x04
-  unsigned int mAnimateBegin;  // 0x08
-  unsigned int mAnimateEnd;    // 0x0c
-  unsigned int mAnimateCap;    // 0x10
+  unsigned int mGifSlot;       // +0x04
+  unsigned int mAnimateBegin;  // +0x08
+  unsigned int mAnimateEnd;    // +0x0c
+  unsigned int mAnimateCap;    // +0x10
 };
 #pragma pack(pop)
 }

@@ -1,3 +1,4 @@
+// class: ArchiveTempMgr
 // ArchiveTempMgr: 逐函数对照 temp/trials/decompile-all/out/ArchiveTempMgr.c.
 #include "gen/fs/ArchiveTempMgr.h"
 

@@ -17,7 +17,7 @@ public:
   void getConsecutiveSize();  // 0x00e77adc
   int * getSubVolume(_cg_tmpl_Ogre_TBox_int_const);  // 0x00e77afc
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned int f0000_u32;  // 0x00 真字段 (getConsecutiveSize 访问 *param_1)
+  unsigned int f0000_u32;  // +0x00 真字段 (getConsecutiveSize 访问 *param_1)
   unsigned int f0004_u32;  // high
   unsigned int f0008_u32;  // high
   unsigned int f000c_u32;  // high

@@ -1,3 +1,4 @@
+// class: ErrorCollector
 // 逐函数对照 temp/trials/decompile-all/out/google__protobuf__io__ErrorCollector.c 转写.
 #include "gen/data/google_protobuf_io_ErrorCollector.h"
 

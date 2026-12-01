@@ -40,7 +40,7 @@ struct Ogre_TextureDataIcon_layout32
   unsigned char _pad_0000[20];
   unsigned int f0014_u32;   // 继承自 Texture 的 DebugObject 二级基类锚点
   unsigned char _pad_0018[68];
-  unsigned int mpTextureRelated;  // 0x5c
+  unsigned int mpTextureRelated;  // +0x5c
 };
 #pragma pack(pop)
 }

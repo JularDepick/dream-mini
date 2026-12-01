@@ -1,3 +1,4 @@
+// class: CSHA1
 /* CSHA1: 原库 0x0102f938..0x01031358, 12 个函数.
  * 依据 temp/trials/decompile-all/out/CSHA1.c 逐函数对照重写, 保留 vaddr 标注.
  * Update/Final/Transform 为标准 SHA-1 流程(初值与轮常数已从镜像核验),

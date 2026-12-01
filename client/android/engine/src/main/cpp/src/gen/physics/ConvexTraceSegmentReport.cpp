@@ -16,7 +16,6 @@ extern "C" int32_t uRam0152f210;
 static int stub_ConvexTraceSegmentReport_free_HintPreloadData(...) { return 0; }
 static int stub_ConvexTraceSegmentReport_func_0x00642544(...) { return 0; }
 static int stub_ConvexTraceSegmentReport_func_0x0152e18c(...) { return 0; }
-static int stub_ConvexTraceSegmentReport_func_0x01884ef8(...) { return 0; }
 
 ConvexTraceSegmentReport::ConvexTraceSegmentReport()
 {

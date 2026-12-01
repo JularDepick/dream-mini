@@ -52,7 +52,6 @@ static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (
 static int32_t iRam00f57d70 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 
 // ---- RichTextPicture @ -
 RichTextPicture::RichTextPicture()
@@ -68,7 +67,7 @@ RichTextPicture::~RichTextPicture()
 
   iVar2 = (*(uint32_t *)((char *)this + 0x2c)) + -0xc;
   if ((iVar2 != *(int *)(iRam00f57d70 + 0xf57d48)) &&
-     (iVar1 = stub_stub_func_0x018858cc((*(uint32_t *)((char *)this + 0x2c)) + -4,0xffffffff), iVar1 < 1)) {
+     (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)this + 0x2c)) + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_stub_func_0x01871148(iVar2,auStack_14);
   }
   return;

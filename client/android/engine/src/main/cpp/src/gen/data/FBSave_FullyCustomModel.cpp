@@ -1,3 +1,4 @@
+// class: FullyCustomModel
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__FullyCustomModel.c 转写.
 #include "gen/data/FBSave_FullyCustomModel.h"
 #include "gen/data/FBSave_FullyCustomBoneData.h"

@@ -1,3 +1,4 @@
+// class: ContainerBlockLogo
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__ContainerBlockLogo.c 转写.
 #include "gen/data/FBSave_ContainerBlockLogo.h"
 #include "gen/data/FBSave_ContainerCommon.h"

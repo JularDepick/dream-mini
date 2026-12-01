@@ -1,3 +1,4 @@
+// class: WorldGlobal
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__WorldGlobal.c 转写.
 // 字段顺序另与 CreateWorldGlobal @0x009b0940 签名逐参核对.
 #include "gen/data/FBSave_WorldGlobal.h"

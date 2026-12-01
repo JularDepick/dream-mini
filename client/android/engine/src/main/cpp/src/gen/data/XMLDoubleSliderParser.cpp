@@ -86,7 +86,6 @@ static inline intptr_t stub_stub_func_0x00642430(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00642508(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 static inline intptr_t stub_stub_operator_FixedString_assign(...) { return 0; }
 
 // ---- XMLDoubleSliderParser @ 00f7ef64
@@ -200,7 +199,7 @@ undefined4 XMLDoubleSliderParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode 
       if (iVar6 == 0) {
 LAB_00f7f1aa:
         iVar5 = aiStack_2c[0] + -0xc;
-        if ((iVar5 == iVar1) || (iVar1 = stub_stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), 0 < iVar1))
+        if ((iVar5 == iVar1) || (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), 0 < iVar1))
         {
           return 0;
         }
@@ -213,7 +212,7 @@ LAB_00f7f1aa:
     }
     iStack_30 = stub_stub_XMLNode_iterateChild_2(auStack_3c, iStack_30);
     iVar6 = aiStack_2c[0] + -0xc;
-    if ((iVar6 == iVar1) || (iVar4 = stub_stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), 0 < iVar4)) {
+    if ((iVar6 == iVar1) || (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), 0 < iVar4)) {
       if (iStack_30 == 0) {
         return (undefined4)(1);
       }

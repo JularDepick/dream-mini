@@ -61,15 +61,15 @@ public:
 struct Ogre_SurfaceData_layout32
 {
   unsigned char _pad_0000[4];
-  unsigned int refCount;      // 0x04
-  unsigned int mFormat;       // 0x08
-  unsigned int mWidth;        // 0x0c
-  unsigned int mHeight;       // 0x10
-  unsigned int mDepth;        // 0x14
-  unsigned int mElemBytes;    // 0x18
-  unsigned int mRowPitch;     // 0x1c
-  unsigned int mLayerPitch;   // 0x20
-  unsigned int mData;         // 0x24
+  unsigned int refCount;      // +0x04
+  unsigned int mFormat;       // +0x08
+  unsigned int mWidth;        // +0x0c
+  unsigned int mHeight;       // +0x10
+  unsigned int mDepth;        // +0x14
+  unsigned int mElemBytes;    // +0x18
+  unsigned int mRowPitch;     // +0x1c
+  unsigned int mLayerPitch;   // +0x20
+  unsigned int mData;         // +0x24
 };
 #pragma pack(pop)
 }

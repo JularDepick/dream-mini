@@ -1,3 +1,4 @@
+// class: ResourceCenter
 // ResourceCenter: 逐函数对照 temp/trials/decompile-all/out/ResourceCenter.c.
 // 容器成员走 32 位地址空间仿真 (与 src/game/DefManager.cpp 的 dmRb* 同源): 槽位宽度、
 // 结点布局、指针算术全部按原库 32 位口径写, 不引入宿主 STL 的 64 位布局差异.

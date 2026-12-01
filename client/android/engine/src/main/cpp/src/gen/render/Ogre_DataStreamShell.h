@@ -23,7 +23,7 @@ public:
   // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
   static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
 
-  Ogre::DataStream* m_stream;  // 0x04 certain: 构造写入, getValue 原样读回
+  Ogre::DataStream* m_stream;  // +0x04 certain: 构造写入, getValue 原样读回
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

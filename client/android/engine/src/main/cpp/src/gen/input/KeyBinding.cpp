@@ -1,3 +1,4 @@
+// class: KeyBinding
 /* 按键绑定: 原库 KeyBinding 的 10 个函数.
  * 依据 temp/trials/decompile-all/out/KeyBinding.c 逐函数对照.
  *

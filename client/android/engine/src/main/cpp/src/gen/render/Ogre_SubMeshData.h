@@ -49,18 +49,18 @@ public:
 struct Ogre_SubMeshData_layout32
 {
   unsigned char _pad_0000[4];   // vptr
-  unsigned int refCount;        // 0x04
-  unsigned int name;            // 0x08
-  unsigned char flag0c;         // 0x0c
+  unsigned int refCount;        // +0x04
+  unsigned int name;            // +0x08
+  unsigned char flag0c;         // +0x0c
   unsigned char _pad_000d[3];
-  unsigned int mUnk10;          // 0x10
-  unsigned int mPrimitiveType;  // 0x14
-  unsigned int mPrimitiveCount; // 0x18
-  unsigned int mUnk1c;          // 0x1c
-  unsigned int mpIndexData;     // 0x20
-  unsigned int mpVertexData;    // 0x24
-  unsigned int mpMaterial;      // 0x28
-  unsigned int mSkinPatches[3]; // 0x2c
+  unsigned int mUnk10;          // +0x10
+  unsigned int mPrimitiveType;  // +0x14
+  unsigned int mPrimitiveCount; // +0x18
+  unsigned int mUnk1c;          // +0x1c
+  unsigned int mpIndexData;     // +0x20
+  unsigned int mpVertexData;    // +0x24
+  unsigned int mpMaterial;      // +0x28
+  unsigned int mSkinPatches[3]; // +0x2c
 };
 #pragma pack(pop)
 }

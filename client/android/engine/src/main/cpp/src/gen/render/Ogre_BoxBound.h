@@ -15,8 +15,8 @@ public:
   // 原库非多态, 偏移 0 处即 min[0] 本身, 没有 vptr 也没有首字段前的空洞.
   // 证据一: 0x00e5378c 首个写点就是 [this]=v[0], 之后 [this+0x4..0x14].
   // 证据二: 0x00e53630 的 strb r3,[r5,#0x18] 把 valid 置 0, 说明 bool 落在 +0x18.
-  float min[3];  // 0x00 / 0x04 / 0x08
-  float max[3];  // 0x0c / 0x10 / 0x14
+  float min[3];  // +0x00 / 0x04 / 0x08
+  float max[3];  // +0x0c / 0x10 / 0x14
   // 类内初始化式: 原库 0x00e5388c 构造局部对象时只有一条 strb 0,[box+0x18],
   // 没有任何构造调用, 也没有逐字节清零, 故 valid 由类内初始化式置 false, 构造器是隐式生成.
   bool valid = false;  // 0x18

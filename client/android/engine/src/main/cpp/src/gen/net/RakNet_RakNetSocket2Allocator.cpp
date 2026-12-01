@@ -1,3 +1,4 @@
+// class: RakNetSocket2Allocator
 // 还原: RakNet::RakNetSocket2Allocator (0x01015ec8 / 0x01016030).
 // 原库 AllocRNS2 先 new 0x68 字节再跑 RNS2_Berkley 构造, 最后写虚表指针并
 // SetSocketType(8) (RNS2_LINUX). 重建侧直接 new 最派生类型, 虚表由编译器写.

@@ -1,3 +1,4 @@
+// class: CustomCameraData
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__CustomCameraData.c 转写.
 #include "gen/data/FBSave_CustomCameraData.h"
 

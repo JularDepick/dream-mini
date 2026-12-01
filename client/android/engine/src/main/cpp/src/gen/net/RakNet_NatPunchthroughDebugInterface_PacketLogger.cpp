@@ -1,3 +1,4 @@
+// class: NatPunchthroughDebugInterface_PacketLogger
 // 还原: RakNet::NatPunchthroughDebugInterface_PacketLogger (0x0101248c..0x01012490).
 // OnClientMessage 在 0x4 槽有转发目标时把消息交给它; 该槽在原库是 4 字节指针槽,
 // arm64 上装不下真指针, 因此只保留槽位判定, 不解引用.

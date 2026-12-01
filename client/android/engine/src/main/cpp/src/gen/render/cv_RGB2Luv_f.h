@@ -16,7 +16,7 @@ public:
   RGB2Luv_f(int, int, float const*, float const*, bool);
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x20];
-  unsigned char _pad_0020[20];  // 0x0020..0x0033
+  unsigned char _pad_0020[20];  // +0x0020..0x0033
 };
 }
 

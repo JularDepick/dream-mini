@@ -24,8 +24,8 @@ public:
   // f0004_unknown: width unknown (guess)
   unsigned char _pad_0004[4];
   unsigned int f0008_u32;  // high
-  unsigned char _pad_000c[8];  // 0x000c..0x0013
-  unsigned int f0014_u32;  // 0x0014 宽 4
+  unsigned char _pad_000c[8];  // +0x000c..0x0013
+  unsigned int f0014_u32;  // +0x0014 宽 4
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -37,8 +37,8 @@ struct Ogre_SequenceMap_layout32
   unsigned char _pad_0000[4];
   unsigned char _pad_0004[4];
   unsigned int f0008_u32;
-  unsigned char _pad_000c[8];  // 0x000c..0x0013
-  unsigned int f0014_u32;  // 0x0014 宽 4
+  unsigned char _pad_000c[8];  // +0x000c..0x0013
+  unsigned int f0014_u32;  // +0x0014 宽 4
 };
 #pragma pack(pop)
 }

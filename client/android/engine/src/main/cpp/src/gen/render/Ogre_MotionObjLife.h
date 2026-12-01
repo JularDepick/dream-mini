@@ -32,13 +32,13 @@ public:
   virtual void OnRestart(Ogre::Entity*, float);  // vt[6] 0x00ecad84
   virtual void Update(Ogre::Entity*, float);  // vt[7] 0x00ecabf0
   // ---- fields (原库 32 位偏移, 具名) ----
-  unsigned int mOwnerSlot;   // 0x04 ObjectMotion* 指针槽
-  float mBeginTime;          // 0x08 起始时间(OnRestart 与 1/60 比较, Update 作时间偏移)
-  unsigned char mManual;     // 0x0c 非零时 OnPlay 直接返回, Update 用起始时间否则折 0
-  unsigned char _pad000d[3];  // 0x0d..0x0f
-  float mEndTime;            // 0x10 结束时间(Update 与 elapsed 比较)
-  unsigned char mAutoEnd;    // 0x14 超时自动结束标志
-  unsigned char _pad0015[3];  // 0x15..0x17
+  unsigned int mOwnerSlot;   // +0x04 ObjectMotion* 指针槽
+  float mBeginTime;          // +0x08 起始时间(OnRestart 与 1/60 比较, Update 作时间偏移)
+  unsigned char mManual;     // +0x0c 非零时 OnPlay 直接返回, Update 用起始时间否则折 0
+  unsigned char _pad000d[3];  // +0x0d..0x0f
+  float mEndTime;            // +0x10 结束时间(Update 与 elapsed 比较)
+  unsigned char mAutoEnd;    // +0x14 超时自动结束标志
+  unsigned char _pad0015[3];  // +0x15..0x17
 };
 
 // 32 位目标布局: sizeof 与每个字段偏移在 .cpp 里断言.

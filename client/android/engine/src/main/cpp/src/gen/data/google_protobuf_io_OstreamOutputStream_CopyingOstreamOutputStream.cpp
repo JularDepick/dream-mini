@@ -1,3 +1,4 @@
+// class: CopyingOstreamOutputStream
 // 逐函数对照 temp/trials/decompile-all/out/google__protobuf__io__OstreamOutputStream__CopyingOstreamOutputStream.c 转写.
 #include "gen/data/google_protobuf_io_OstreamOutputStream_CopyingOstreamOutputStream.h"
 

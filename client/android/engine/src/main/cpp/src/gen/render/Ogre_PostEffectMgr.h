@@ -43,16 +43,16 @@ public:
   // 非原库方法: 后处理效果向量(侧表口径), create 为假时只查不建.
   void* postEffectVector(bool create);
   // ---- fields (原库 32 位偏移, 具名) ----
-  unsigned int mUnk04;                // 0x04
-  unsigned int mUnk08;                // 0x08
-  unsigned int mUnk0cSlot;            // 0x0c 指针槽
-  unsigned int mUnk10Slot;            // 0x10 指针槽
-  unsigned int mEffectBegin;          // 0x14 效果向量 begin 镜像
-  unsigned int mEffectEnd;            // 0x18 效果向量 end 镜像
-  unsigned int mEffectCap;            // 0x1c 效果向量 capacity 镜像
-  unsigned int mInputTextureSlot;     // 0x20 RenderTexture* 指针槽
-  unsigned int mUnk24;                // 0x24
-  unsigned int mScaleDPIEffectSlot;   // 0x28 缩放 DPI 用的 PostEffect* 指针槽
+  unsigned int mUnk04;                // +0x04
+  unsigned int mUnk08;                // +0x08
+  unsigned int mUnk0cSlot;            // +0x0c 指针槽
+  unsigned int mUnk10Slot;            // +0x10 指针槽
+  unsigned int mEffectBegin;          // +0x14 效果向量 begin 镜像
+  unsigned int mEffectEnd;            // +0x18 效果向量 end 镜像
+  unsigned int mEffectCap;            // +0x1c 效果向量 capacity 镜像
+  unsigned int mInputTextureSlot;     // +0x20 RenderTexture* 指针槽
+  unsigned int mUnk24;                // +0x24
+  unsigned int mScaleDPIEffectSlot;   // +0x28 缩放 DPI 用的 PostEffect* 指针槽
 };
 
 // 32 位目标布局: sizeof 与每个字段偏移在 .cpp 里断言.

@@ -1,3 +1,4 @@
+// class: ActorCommon
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__ActorCommon.c 转写.
 #include "gen/data/FBSave_ActorCommon.h"
 #include "gen/data/FBSave_ActorAttInfo.h"

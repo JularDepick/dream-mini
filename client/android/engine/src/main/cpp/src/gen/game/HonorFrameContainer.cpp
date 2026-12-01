@@ -107,7 +107,6 @@ static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871670(...) { return 0; }
 static inline intptr_t stub_stub_func_0x018722e4(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 
 // ---- HonorFrameContainer @ 00dd8740
 HonorFrameContainer::HonorFrameContainer()
@@ -375,7 +374,7 @@ void HonorFrameContainer::refresh()
       stub_stub_func_0x0187157c(iVar6 + 0x120,iVar4,uVar2);
     }
     if ((iStack_1c + -0xc != *(int *)(iVar5 + iRam00dd8b30)) &&
-       (iVar5 = stub_stub_func_0x018858cc(iStack_1c + -4,0xffffffff), iVar5 < 1)) {
+       (iVar5 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_1c + -4)),-1,__ATOMIC_SEQ_CST), iVar5 < 1)) {
       stub_stub_func_0x01871148(iStack_1c + -0xc,auStack_20);
     }
   }

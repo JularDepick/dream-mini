@@ -32,7 +32,7 @@ public:
   void findActorPair(physx::Sc::ShapeSim*, physx::Sc::ShapeSim*, int);  // 0x0129b420
   undefined4 findInteraction(_cg_ns_physx_Sc_ElementSim*, _cg_ns_physx_Sc_ElementSim*);  // 0x01293694
   void fireCustomFilteringCallbacks(physx::PxsContactManagerOutputIterator&, bool);  // 0x0129bb1c
-  undefined4 getDefaultContactReportStreamBufferSize();  // 0x0129368c
+  undefined4 getDefaultContactReportStreamBufferSize() const;  // (_ZNK 口径)  // 0x0129368c
   void lostTouchReports(physx::Sc::ShapeInteraction*, unsigned int, unsigned int, physx::PxsContactManagerOutputIterator&, bool);  // 0x012957e4
   void managerNewTouch(physx::Sc::ShapeInteraction&);  // 0x0129b6cc
   void mergeProcessedTriggerInteractions(physx::PxBaseTask*);  // 0x012938d4
@@ -55,9 +55,21 @@ public:
   void unregisterInteraction(physx::Sc::ElementSimInteraction*);  // 0x01293750
   void updateDirtyInteractions(physx::PxsContactManagerOutputIterator&, bool);  // 0x0129bbfc
   void visualize(physx::Cm::RenderOutput&, physx::PxsContactManagerOutputIterator&);  // 0x01293950
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x940];
+  // ---- fields (按 getDefaultContactReportStreamBufferSize @ 0x0129368c 的唯一访问点还原) ----
+  unsigned int mUnk0000[14];                        // +0x000..+0x037 本轮未触及
+  unsigned int mContactReportStreamBufferSize;      // +0x038 默认接触报告流缓冲大小
+  unsigned char mUnk003c[0x940 - 0x3c];             // +0x03c..+0x93f 本轮未触及
 };
+
+// 32 位目标布局: 本类非多态, 逻辑偏移即物理偏移; sizeof 与逐槽偏移在 .cpp 里断言.
+#pragma pack(push, 1)
+struct physx_Sc_NPhaseCore_layout32
+{
+  unsigned int mUnk0000[14];
+  unsigned int mContactReportStreamBufferSize;
+  unsigned char mUnk003c[0x940 - 0x3c];
+};
+#pragma pack(pop)
 }
 
 }

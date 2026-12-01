@@ -102,7 +102,6 @@ static inline intptr_t stub_stub_XMLNode_iterateChild_2(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00642508(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x018722e4(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 
 // ---- XMLFrameParser @ 00f4aae8
 XMLFrameParser::XMLFrameParser()
@@ -204,7 +203,7 @@ undefined4 XMLFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, boo
     reinterpret_cast<Frame *>((*thAt<0x8, uint32_t>(this)))->setModalFrame((char const *)(uintptr_t)(aiStack_2c[0]));
     iVar2 = *(int *)(iVar7 + iRam00f4b78c);
     if ((aiStack_2c[0] + -0xc != iVar2) &&
-       (iVar2 = stub_stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff,iVar2,aiStack_2c[0],iVar2), iVar2 < 1)
+       (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)
        ) {
       stub_stub_func_0x01871148(aiStack_2c[0] + -0xc,auStack_30);
     }

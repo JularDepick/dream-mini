@@ -77,7 +77,6 @@ static inline intptr_t stub_stub___aeabi_i2f(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00642520(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f38720(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f387cc(...) { return 0; }
-static inline intptr_t stub_stub_func_0x01884ef8(...) { return 0; }
 
 // ---- ScrollFrame @ 00f3807c
 ScrollFrame::ScrollFrame()
@@ -393,12 +392,12 @@ void ScrollFrame::CalHorizonalScrollRange()
       uVar4 = uVar4 + 4;
       iVar3 = (*(int32_t *)((char *)this + 0xec));
     }
-    uVar4 = stub_stub_func_0x01884ef8(uVar8,uStack_2c);
+    uVar4 = ui01_fb(ui01_asf(uVar8) - ui01_asf(uStack_2c));
     uVar4 = uVar4 & 0x7fffffff;
   }
   reinterpret_cast<LayoutFrame *>(this)->GetWidth();
   uVar8 = stub_stub___aeabi_i2f();
-  uVar8 = stub_stub_func_0x01884ef8(uVar4,uVar8);
+  uVar8 = ui01_fb(ui01_asf(uVar4) - ui01_asf(uVar8));
   iVar3 = (stub___asf(uVar8) < stub___asf(0));
   if (iVar3 == 0) {
     iVar6 = (*(int32_t *)((char *)this + 0x164));
@@ -462,12 +461,12 @@ void ScrollFrame::CalVerticalScrollRange()
       uVar4 = uVar4 + 4;
       iVar3 = (*(int32_t *)((char *)this + 0xec));
     }
-    uVar4 = stub_stub_func_0x01884ef8(uVar8,uStack_2c);
+    uVar4 = ui01_fb(ui01_asf(uVar8) - ui01_asf(uStack_2c));
     uVar4 = uVar4 & 0x7fffffff;
   }
   reinterpret_cast<LayoutFrame *>(this)->GetHeight();
   uVar8 = stub_stub___aeabi_i2f();
-  uVar8 = stub_stub_func_0x01884ef8(uVar4,uVar8);
+  uVar8 = ui01_fb(ui01_asf(uVar4) - ui01_asf(uVar8));
   iVar3 = (stub___asf(uVar8) < stub___asf(0));
   if (iVar3 == 0) {
     iVar6 = (*(int32_t *)((char *)this + 0x164));

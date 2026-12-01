@@ -1,3 +1,4 @@
+// class: ContainerBookEditorTable
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__ContainerBookEditorTable.c 转写.
 #include "gen/data/FBSave_ContainerBookEditorTable.h"
 #include "gen/data/FBSave_ContainerCommon.h"

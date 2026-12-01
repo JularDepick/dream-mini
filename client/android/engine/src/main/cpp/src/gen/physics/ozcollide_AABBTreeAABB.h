@@ -36,14 +36,7 @@ public:
   // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
   static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
 
-  unsigned int f0004_u32;  // high
-  unsigned int f0008_u32;  // high
-  unsigned int f000c_u32;  // high
-  unsigned char _pad_0010[8];
-  unsigned char f0018_u8;  // guess
-  unsigned char _pad_0019[3];
-  unsigned int f001c_u32;  // guess
-  unsigned int f0020_u32;  // guess
+  // 基类 AABBTree 已声明 +0x04..+0x20 的字段, 这里不再重复 (重复会使布局翻倍).
   unsigned int f0024_u32;  // high
   unsigned int f0028_ptr;  // high
   unsigned int f002c_u32;  // guess

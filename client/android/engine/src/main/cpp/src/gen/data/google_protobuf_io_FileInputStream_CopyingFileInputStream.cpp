@@ -1,3 +1,4 @@
+// class: CopyingFileInputStream
 // 逐函数对照 temp/trials/decompile-all/out/google__protobuf__io__FileInputStream__CopyingFileInputStream.c 转写.
 #include "gen/data/google_protobuf_io_FileInputStream_CopyingFileInputStream.h"
 #include "gen/data/google_protobuf_internal_LogMessage.h"

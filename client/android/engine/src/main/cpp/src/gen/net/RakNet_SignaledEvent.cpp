@@ -1,3 +1,4 @@
+// class: SignaledEvent
 // 还原: RakNet::SignaledEvent (0x0102b420..0x0102b498).
 // 字段: 0x0..0x7 SimpleMutex 子对象, 0x8 isSignaled, 0xc 信号量槽,
 // 0x10 互斥量槽, 0x14 属性块. 三个槽在原库都是 4 字节, 本体放到 netrt_sync.h 侧表.

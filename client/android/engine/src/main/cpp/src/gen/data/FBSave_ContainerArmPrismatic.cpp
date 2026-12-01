@@ -1,3 +1,4 @@
+// class: ContainerArmPrismatic
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__ContainerArmPrismatic.c 转写.
 #include "gen/data/FBSave_ContainerArmPrismatic.h"
 #include "gen/data/FBSave_ContainerCommon.h"

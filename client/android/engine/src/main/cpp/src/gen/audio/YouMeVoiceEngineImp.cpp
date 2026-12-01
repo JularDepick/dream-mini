@@ -1,3 +1,4 @@
+// class: YouMeVoiceEngineImp
 // YouMeVoiceEngineImp: YouMe 语音 SDK 在本引擎侧的封装 (原库 0x00ab15e8..0x00ab4030).
 // 外部依赖 libyoume_voice_engine.so 的 IYouMeVoiceEngine, 接口在 youme_api.h 里按原库
 // PLT 重定位表恢复; 本仓没有链接该 .so 时由同名骨架/桩提供实现.

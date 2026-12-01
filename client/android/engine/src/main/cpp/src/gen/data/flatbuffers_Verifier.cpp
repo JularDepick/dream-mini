@@ -1,3 +1,4 @@
+// class: Verifier
 // 原库: flatbuffers::Verifier
 // 逐函数对照 temp/trials/decompile-all/out/flatbuffers__Verifier.c 转写.
 #include "gen/data/flatbuffers_Verifier.h"

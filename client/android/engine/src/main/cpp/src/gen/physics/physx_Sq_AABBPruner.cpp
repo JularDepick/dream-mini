@@ -2,6 +2,8 @@
 // class: physx::Sq::AABBPruner
 #include "gen/physics/physx_Sq_AABBPruner.h"
 
+#include <stddef.h>
+
 physx::Sq::AABBPruner::AABBPruner()
 {
 }
@@ -78,8 +80,12 @@ void physx::Sq::AABBPruner::purge()
 {
 }
 
-void physx::Sq::AABBPruner::setRebuildRateHint(unsigned int)
+// ---- setRebuildRateHint @ 0x013664bc
+// 原库: +0x110 存 (参数 - 3), 同时把 +0x118 清零.
+void physx::Sq::AABBPruner::setRebuildRateHint(unsigned int hint)
 {
+  mRebuildRateHint = hint - 3u;
+  mRebuildPending = 0u;
 }
 
 char physx::Sq::AABBPruner::buildStep(bool)
@@ -112,3 +118,8 @@ void physx::Sq::AABBPruner::release()
 void physx::Sq::AABBPruner::updateBucketPruner()
 {
 }
+
+static_assert(sizeof(physx::Sq::physx_Sq_AABBPruner_layout32) == 0x174, "sizeof mismatch");
+static_assert(offsetof(physx::Sq::physx_Sq_AABBPruner_layout32, mRebuildRateHint) == 0x110, "mRebuildRateHint");
+static_assert(offsetof(physx::Sq::physx_Sq_AABBPruner_layout32, mRebuildPending) == 0x118, "mRebuildPending");
+static_assert(sizeof(physx::Sq::AABBPruner) == (sizeof(void*) == 4 ? 0x174u : 0x178u), "AABBPruner sizeof mismatch");

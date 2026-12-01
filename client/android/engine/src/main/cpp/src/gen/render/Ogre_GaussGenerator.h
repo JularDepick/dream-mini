@@ -48,32 +48,32 @@ public:
   int strtogmd(char const* sz, char** pEnd, float& mean, float& stdDev,
                float& min, float& max) const;  // 0x00e5c9a8
   // ---- fields ----
-  unsigned int mSeed;       // 0x00
-  float mMean;              // 0x04
-  float mStdDev;            // 0x08
-  float mMin;               // 0x0c
-  float mMax;               // 0x10
-  float mCurrent;           // 0x14
-  float mCachedA;           // 0x18
-  float mCachedB;           // 0x1c
-  unsigned char mHasCache;  // 0x20
-  unsigned char _pad_0021[3];  // 0x21..0x23 对齐填充, 原库不写不读
+  unsigned int mSeed;       // +0x00
+  float mMean;              // +0x04
+  float mStdDev;            // +0x08
+  float mMin;               // +0x0c
+  float mMax;               // +0x10
+  float mCurrent;           // +0x14
+  float mCachedA;           // +0x18
+  float mCachedB;           // +0x1c
+  unsigned char mHasCache;  // +0x20
+  unsigned char _pad_0021[3];  // +0x21..0x23 对齐填充, 原库不写不读
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
 #pragma pack(push, 1)
 struct Ogre_GaussGenerator_layout32
 {
-  unsigned int mSeed;              // 0x00
-  unsigned int mMean;              // 0x04
-  unsigned int mStdDev;            // 0x08
-  unsigned int mMin;               // 0x0c
-  unsigned int mMax;               // 0x10
-  unsigned int mCurrent;           // 0x14
-  unsigned int mCachedA;           // 0x18
-  unsigned int mCachedB;           // 0x1c
-  unsigned char mHasCache;         // 0x20
-  unsigned char _pad_0021[3];      // 0x21
+  unsigned int mSeed;              // +0x00
+  unsigned int mMean;              // +0x04
+  unsigned int mStdDev;            // +0x08
+  unsigned int mMin;               // +0x0c
+  unsigned int mMax;               // +0x10
+  unsigned int mCurrent;           // +0x14
+  unsigned int mCachedA;           // +0x18
+  unsigned int mCachedB;           // +0x1c
+  unsigned char mHasCache;         // +0x20
+  unsigned char _pad_0021[3];      // +0x21
 };
 #pragma pack(pop)
 }

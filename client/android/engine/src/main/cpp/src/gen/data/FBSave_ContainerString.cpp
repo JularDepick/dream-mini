@@ -1,3 +1,4 @@
+// class: ContainerString
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__ContainerString.c 转写.
 #include "gen/data/FBSave_ContainerString.h"
 #include "gen/data/FBSave_ContainerCommon.h"

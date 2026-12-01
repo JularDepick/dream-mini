@@ -66,23 +66,23 @@ public:
 struct Ogre_Light_layout32
 {
   unsigned char _pad_0000[4];     // vptr
-  unsigned int refCount;          // 0x04 (BaseObject)
-  unsigned char _pad_0008[0xd5];  // 0x08..0xdc (MovableObject 主体)
-  unsigned char mUnkDD;           // 0xdd
+  unsigned int refCount;          // +0x04 (BaseObject)
+  unsigned char _pad_0008[0xd5];  // +0x08..0xdc (MovableObject 主体)
+  unsigned char mUnkDD;           // +0xdd
   unsigned char _pad_00de[2];
-  unsigned int mLightType;        // 0xe0
-  unsigned char mShadow;          // 0xe4
-  unsigned char mSpotFlag;        // 0xe5
-  unsigned char mUnkE6;           // 0xe6
-  unsigned char mEnabled;         // 0xe7
-  unsigned char mUnkE8;           // 0xe8
+  unsigned int mLightType;        // +0xe0
+  unsigned char mShadow;          // +0xe4
+  unsigned char mSpotFlag;        // +0xe5
+  unsigned char mUnkE6;           // +0xe6
+  unsigned char mEnabled;         // +0xe7
+  unsigned char mUnkE8;           // +0xe8
   unsigned char _pad_00e9[3];
-  unsigned int mColorA[4];        // 0xec
-  unsigned int mColorB[4];        // 0xfc
-  unsigned int mSpotParams[4];    // 0x10c
-  unsigned int mSpotParamCached;  // 0x11c
-  unsigned int mAttenuation;      // 0x120
-  unsigned int mRange;            // 0x124
+  unsigned int mColorA[4];        // +0xec
+  unsigned int mColorB[4];        // +0xfc
+  unsigned int mSpotParams[4];    // +0x10c
+  unsigned int mSpotParamCached;  // +0x11c
+  unsigned int mAttenuation;      // +0x120
+  unsigned int mRange;            // +0x124
 };
 #pragma pack(pop)
 }

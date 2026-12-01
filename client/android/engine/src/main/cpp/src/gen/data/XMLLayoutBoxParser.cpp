@@ -64,7 +64,6 @@ static inline intptr_t stub_stub_XMLNode_attribToString(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_hasAttrib(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x018722e4(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 
 // ---- XMLLayoutBoxParser @ 00f808cc
 XMLLayoutBoxParser::XMLLayoutBoxParser()
@@ -102,7 +101,7 @@ undefined4 XMLLayoutBoxParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2,
     stub_stub_func_0x018722e4(&iStack_1c,uVar2,auStack_20);
     reinterpret_cast<LayoutBox *>((*(uint32_t *)((char *)this + 0xc)))->setStyle((char const *)(uintptr_t)(iStack_1c));
     if ((iStack_1c + -0xc != *(int *)(iRam00f80a14 + 0xf80956)) &&
-       (iVar1 = stub_stub_func_0x018858cc(iStack_1c + -4,0xffffffff), iVar1 < 1)) {
+       (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_1c + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
       stub_stub_func_0x01871148(iStack_1c + -0xc,auStack_20);
     }
   }

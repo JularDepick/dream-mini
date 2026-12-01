@@ -1,3 +1,4 @@
+// class: CustomGameData
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__CustomGameData.c 转写.
 #include "gen/data/FBSave_CustomGameData.h"
 #include "gen/data/FBSave_OrphanTables.h"

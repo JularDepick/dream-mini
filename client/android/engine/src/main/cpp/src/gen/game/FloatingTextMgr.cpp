@@ -63,7 +63,6 @@ static inline intptr_t stub_stub_func_0x00e47148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x018702cc(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x018722e4(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 
 // ---- FloatingTextMgr @ 00e46e68
 FloatingTextMgr::FloatingTextMgr()
@@ -270,7 +269,7 @@ void FloatingTextMgr::updateById(int n1, char const* p2)
           stub_stub_cxa();
           iStack_24 = extraout_r2;
 LAB_00e46f74:
-          iVar6 = stub_stub_func_0x018858cc(iStack_24 + -4,0xffffffff);
+          iVar6 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_24 + -4)),-1,__ATOMIC_SEQ_CST);
           if (iVar6 < 1) {
             stub_stub_func_0x01871148(iVar4,auStack_28);
           }
@@ -293,7 +292,7 @@ LAB_00e46f74:
         if (iStack_24 + -0xc == *(int *)(iRam00e46f8c + 0xe46f2c)) {
           return;
         }
-        iVar4 = stub_stub_func_0x018858cc(iStack_24 + -4,0xffffffff);
+        iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_24 + -4)),-1,__ATOMIC_SEQ_CST);
         if (iVar4 < 1) {
           stub_stub_func_0x01871148(iStack_24 + -0xc,auStack_28);
           return;

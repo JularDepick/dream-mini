@@ -1,3 +1,4 @@
+// class: Table
 // 原库: flatbuffers::Table
 // 逐函数对照 temp/trials/decompile-all/out/flatbuffers__Table.c 转写.
 #include "gen/data/flatbuffers_Table.h"

@@ -101,7 +101,6 @@ static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871b44(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871e10(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 
 // ---- XMLRichTextParser @ 00f814b8
 XMLRichTextParser::XMLRichTextParser()
@@ -272,7 +271,7 @@ undefined4 XMLRichTextParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, 
       stub_stub_func_0x01870a48(&iStack_70,&iStack_74);
       iVar4 = *(int *)(iVar7 + iRam00f81844);
       if ((iStack_74 + -0xc != iVar4) &&
-         (iVar3 = stub_stub_func_0x018858cc(iStack_74 + -4,0xffffffff), iVar3 < 1)) {
+         (iVar3 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_74 + -4)),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
         stub_stub_func_0x01871148(iStack_74 + -0xc,&iStack_4c);
       }
       iVar3 = (*(int32_t *)((char *)this + 0xc));
@@ -294,20 +293,20 @@ undefined4 XMLRichTextParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, 
         uVar5 = reinterpret_cast<FrameManager *>(uVar5)->AddGameFont((*(UIFont *)(uintptr_t)(&iStack_4c)));
         *(uint32_t *)(iVar3 + 0x16c) = uVar5;
         if ((iStack_48 + -0xc != iVar4) &&
-           (iVar3 = stub_stub_func_0x018858cc(iStack_48 + -4,0xffffffff), iVar3 < 1)) {
+           (iVar3 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_48 + -4)),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
           stub_stub_func_0x01871148(iStack_48 + -0xc,&iStack_74);
         }
         if ((iStack_4c + -0xc != iVar4) &&
-           (iVar3 = stub_stub_func_0x018858cc(iStack_4c + -4,0xffffffff), iVar3 < 1)) {
+           (iVar3 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_4c + -4)),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
           stub_stub_func_0x01871148(iStack_4c + -0xc,&iStack_74);
         }
       }
       if ((iStack_6c + -0xc != iVar4) &&
-         (iVar3 = stub_stub_func_0x018858cc(iStack_6c + -4,0xffffffff), iVar3 < 1)) {
+         (iVar3 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_6c + -4)),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
         stub_stub_func_0x01871148(iStack_6c + -0xc,&iStack_4c);
       }
       if ((iStack_70 + -0xc != iVar4) &&
-         (iVar4 = stub_stub_func_0x018858cc(iStack_70 + -4,0xffffffff), iVar4 < 1)) {
+         (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_70 + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
         stub_stub_func_0x01871148(iStack_70 + -0xc,&iStack_4c);
       }
     }

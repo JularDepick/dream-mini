@@ -1,3 +1,4 @@
+// class: TriggerPositionPoint
 // 逐字段对照 VerifyBufferFromStart<FBSave::TriggerPosition> @ 0x00b19724 的内联体转写.
 #include "gen/data/FBSave_TriggerPositionPoint.h"
 

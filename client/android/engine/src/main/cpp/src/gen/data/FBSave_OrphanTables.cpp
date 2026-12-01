@@ -1,3 +1,4 @@
+// class: BoneModelData
 // FBSave 孤儿表类集合实现 (与 FBSave_OrphanTables.h 配对).
 // 每个 Verify 都没有独立符号: 函数体由宿主类 Verify 的内联元素
 // 校验循环体或 flatbuffers::Verifier 模板实例化体内联体逐条反推,

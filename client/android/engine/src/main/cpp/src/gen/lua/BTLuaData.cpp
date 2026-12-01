@@ -1,3 +1,4 @@
+// class: BTLuaData
 // BTLuaData: 行为树的 lua 数据容器 (原库 0x00fba3d0..0x00fba554).
 // 布局: 0x00 类型标记, 0x04 未用, 0x08 起 0x170 字节负载 (各类型互相压盖).
 #include "gen/lua/BTLuaData.h"

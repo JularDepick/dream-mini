@@ -19,7 +19,7 @@ public:
   void mirrorVector(Ogre::Vector3&, Ogre::Vector3 const&);  // 0x00e985c4
   void relativePlane(Ogre::Plane&, Ogre::WorldPos const&);  // 0x00e98430
   // ---- fields (offset / type / confidence), from struct-extract ----
-  float f0000_f32;  // 0x00 float 字段 (relativePlane)
+  float f0000_f32;  // +0x00 float 字段 (relativePlane)
   float f0004_f32;  // high
   float f0008_f32;  // high
   unsigned int f000c_u32;  // high

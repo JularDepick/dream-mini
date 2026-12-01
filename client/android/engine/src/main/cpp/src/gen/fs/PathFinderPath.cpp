@@ -1,3 +1,4 @@
+// class: PathFinderPath
 /* PathFinderPath: 原库 0x00e184ac, 1 个函数.
  * 依据 temp/trials/decompile-all/out/PathFinderPath.c 逐函数对照重写.
  * sortForward 是二叉最小堆的下沉: 键取节点 +0x1c, 孩子为 2*i+1 / 2*i+2;

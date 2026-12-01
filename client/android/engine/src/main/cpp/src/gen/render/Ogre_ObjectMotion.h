@@ -46,16 +46,16 @@ public:
   virtual Ogre::MotionObjLife* GetLifeCtrl();  // vt[18] 0x00ec799c 读 +0x08 槽
   virtual undefined4 GetState();  // vt[19] 0x00eca4ac 读 +0x04 状态
   // ---- fields (原库 32 位偏移, 具名) ----
-  int mState;                         // 0x04 构造 -1, Init 0, Start 1, End 2
-  unsigned int mLifeCtrlSlot;         // 0x08 MotionObjLife* 指针槽
-  unsigned int mElementDataSlot;      // 0x0c MotionElementData* 指针槽
-  unsigned int mAnimDataSlot;         // 0x10 MotionAnimElementData* 指针槽(其 +0x30 是动作名)
-  unsigned char mFlag14;              // 0x14 构造清零, 用途未定位
-  unsigned char _pad0015[15];         // 0x15..0x23
-  unsigned char mFlag24;              // 0x24 构造清零, 用途未定位
-  unsigned char _pad0025[15];         // 0x25..0x33
-  float mRate34;                      // 0x34 构造置 1.0f
-  int mLodLevel;                      // 0x38 SetLodLevel 写入
+  int mState;                         // +0x04 构造 -1, Init 0, Start 1, End 2
+  unsigned int mLifeCtrlSlot;         // +0x08 MotionObjLife* 指针槽
+  unsigned int mElementDataSlot;      // +0x0c MotionElementData* 指针槽
+  unsigned int mAnimDataSlot;         // +0x10 MotionAnimElementData* 指针槽(其 +0x30 是动作名)
+  unsigned char mFlag14;              // +0x14 构造清零, 用途未定位
+  unsigned char _pad0015[15];         // +0x15..0x23
+  unsigned char mFlag24;              // +0x24 构造清零, 用途未定位
+  unsigned char _pad0025[15];         // +0x25..0x33
+  float mRate34;                      // +0x34 构造置 1.0f
+  int mLodLevel;                      // +0x38 SetLodLevel 写入
 };
 
 // 32 位目标布局: sizeof 与每个字段偏移在 .cpp 里断言.

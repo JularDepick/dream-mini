@@ -1,3 +1,4 @@
+// class: FBSave
 // 逐函数对照 temp/trials/decompile-all/out/FBSave.c 重写的写侧构造.
 // 每个 Create* 都是 flatbuffers 的机械序列: GetSize() -> 按字段序 AddOffset/AddStruct/AddElement
 // -> EndTable(start, numfields); 行尾/上方注释给出原库 vaddr 与字段槽结论.

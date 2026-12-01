@@ -1,3 +1,4 @@
+// class: AES
 /* AES: 原库 0x00f031dc..0x00f05778, 11 个函数.
  * 依据 temp/trials/decompile-all/out/AES.c 逐函数对照重写, 保留 vaddr 标注.
  * T 表与 rcon 从 temp/trials/ghidra/native_image_full.bin 逐字导出:

@@ -24,7 +24,7 @@ public:
   void setSocket(Ogre::WebSocketSvr* socket);          // 0x010320d0
 
   // ---- fields (具名成员) ----
-  Ogre::WebSocketSvr* mSocket;  // 0x04
+  Ogre::WebSocketSvr* mSocket;  // +0x04
 };
 
 // 32 位目标布局: sizeof 与字段偏移在 .cpp 内断言.

@@ -1,3 +1,4 @@
+// class: WorldLangContent
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__WorldLangContent.c 转写.
 #include "gen/data/FBSave_WorldLangContent.h"
 #include "gen/data/FBSave_OrphanTables.h"

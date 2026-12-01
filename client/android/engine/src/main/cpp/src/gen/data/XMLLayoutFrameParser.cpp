@@ -96,7 +96,6 @@ static inline intptr_t stub_stub_func_0x00f4ba5c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871e10(...) { return 0; }
 static inline intptr_t stub_stub_func_0x018722e4(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 
 // ---- XMLLayoutFrameParser @ 00f4b7c4
 XMLLayoutFrameParser::XMLLayoutFrameParser()
@@ -181,7 +180,7 @@ LAB_00f4bb96:
           reinterpret_cast<LayoutAnchor *>(&sStack_3c)->SetRelFrame((*(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char *)(uintptr_t)(&iStack_4c)));
           iVar2 = iStack_4c + -0xc;
           if ((iVar2 != *(int *)(iVar6 + iRam00f4be54)) &&
-             (iVar4 = stub_stub_func_0x018858cc(iStack_4c + -4,0xffffffff), iVar4 < 1)) {
+             (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_4c + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
             stub_stub_func_0x01871148(iVar2,aiStack_48);
           }
         }
@@ -192,7 +191,7 @@ LAB_00f4bb96:
           reinterpret_cast<LayoutAnchor *>(&sStack_3c)->SetRelFrame((*(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char *)(uintptr_t)(&iStack_50)));
           iVar4 = iStack_50 + -0xc;
           iVar2 = *(int *)(iVar6 + iRam00f4be54);
-          if ((iVar4 != iVar2) && (iVar5 = stub_stub_func_0x018858cc(iStack_50 + -4,0xffffffff), iVar5 < 1)) {
+          if ((iVar4 != iVar2) && (iVar5 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_50 + -4)),-1,__ATOMIC_SEQ_CST), iVar5 < 1)) {
             stub_stub_func_0x01871148(iVar4,&iStack_4c);
           }
           uVar1 = stub_stub_XMLNode_attribToString(&iStack_54, iRam00f4be58 + 0xf4bbfa);
@@ -224,7 +223,7 @@ LAB_00f4bb96:
 LAB_00f4bc60:
           iVar4 = aiStack_48[0] + -0xc;
           if ((iVar4 != iVar2) &&
-             (iVar2 = stub_stub_func_0x018858cc(aiStack_48[0] + -4,0xffffffff), iVar2 < 1)) {
+             (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_48[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
             stub_stub_func_0x01871148(iVar4,&iStack_4c);
           }
         }

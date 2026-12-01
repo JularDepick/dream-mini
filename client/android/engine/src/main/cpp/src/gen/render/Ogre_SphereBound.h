@@ -14,8 +14,8 @@ public:
   // ---- fields ----
   // 原库 0x00e5387c 把内部临时 BoxBound 的 min/max 折成中心与半径, 写点即
   // [this+0x00..0x08]=中心, [this+0x0c]=半径; 没有 vptr, 偏移 0 即 center[0].
-  float center[3];  // 0x00 / 0x04 / 0x08
-  float radius;     // 0x0c
+  float center[3];  // +0x00 / 0x04 / 0x08
+  float radius;     // +0x0c
   // ---- non-virtual member functions ----
   // 0x00e53892 处 bl 0x00e5378c 之前没有搬 r1/r2/r3, 说明三个实参原样下传.
   void setVertexBuffer(float const*, unsigned int, unsigned int);  // 0x00e5387c

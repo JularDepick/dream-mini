@@ -83,7 +83,6 @@ static inline intptr_t stub_stub_JavaMethodInvokerFactory_release(...) { return 
 static inline intptr_t stub_stub_ScriptVM_callFunction(...) { return 0; }
 static inline intptr_t stub_stub_ScriptVM_setUserTypePointer(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
-static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
 
 // ---- GameUI @ 00f1da90
 GameUI::GameUI()
@@ -130,14 +129,14 @@ GameUI::~GameUI()
     do {
       while( true ) {
         iVar5 = piVar4[1] + -0xc;
-        if ((iVar5 == iVar3) || (iVar1 = stub_stub_func_0x018858cc(piVar4[1] + -4,0xffffffff), 0 < iVar1)) {
+        if ((iVar5 == iVar3) || (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(piVar4[1] + -4)),-1,__ATOMIC_SEQ_CST), 0 < iVar1)) {
           iVar5 = *piVar4;
         }
         else {
           stub_stub_func_0x01871148(iVar5,auStack_24);
           iVar5 = *piVar4;
         }
-        if ((iVar5 + -0xc != iVar3) && (iVar1 = stub_stub_func_0x018858cc(iVar5 + -4,0xffffffff), iVar1 < 1))
+        if ((iVar5 + -0xc != iVar3) && (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iVar5 + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1))
         break;
         piVar4 = piVar4 + 2;
         if (piVar6 == piVar4) goto LAB_00f1d122;
@@ -158,7 +157,7 @@ LAB_00f1d122:
     do {
       while( true ) {
         iVar5 = *piVar4 + -0xc;
-        if ((iVar5 == iVar3) || (iVar1 = stub_stub_func_0x018858cc(*piVar4 + -4,0xffffffff), 0 < iVar1))
+        if ((iVar5 == iVar3) || (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(*piVar4 + -4)),-1,__ATOMIC_SEQ_CST), 0 < iVar1))
         break;
         piVar4 = piVar4 + 1;
         stub_stub_func_0x01871148(iVar5,auStack_24);
@@ -400,7 +399,7 @@ void GameUI::readTOCList(char const* p1)
     do {
       while( true ) {
         iVar4 = *piVar3 + -0xc;
-        if ((iVar4 == iVar5) || (iVar1 = stub_stub_func_0x018858cc(*piVar3 + -4,0xffffffff), 0 < iVar1))
+        if ((iVar4 == iVar5) || (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(*piVar3 + -4)),-1,__ATOMIC_SEQ_CST), 0 < iVar1))
         break;
         piVar3 = piVar3 + 1;
         stub_stub_func_0x01871148(iVar4,auStack_2c);

@@ -41,14 +41,14 @@ public:
 struct Ogre_EntityData_layout32
 {
   unsigned char _pad_0000[4];   // vptr
-  unsigned int refCount;        // 0x04
-  unsigned int name;            // 0x08
-  unsigned char flag0c;         // 0x0c
+  unsigned int refCount;        // +0x04
+  unsigned int name;            // +0x08
+  unsigned char flag0c;         // +0x0c
   unsigned char _pad_000d[3];
-  unsigned int mCollectionArg;  // 0x10 继承自 Resource, 非本类新增字段
-  unsigned int mpMainRes;       // 0x14
-  unsigned int mMotionDatas[3]; // 0x18
-  unsigned int mExtraReses[3];  // 0x24
+  unsigned int mCollectionArg;  // +0x10 继承自 Resource, 非本类新增字段
+  unsigned int mpMainRes;       // +0x14
+  unsigned int mMotionDatas[3]; // +0x18
+  unsigned int mExtraReses[3];  // +0x24
 };
 #pragma pack(pop)
 }

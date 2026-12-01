@@ -80,36 +80,36 @@ public:
   void flush(bool);  // 0x012ab828
   int getActiveActors(unsigned int&);  // 0x012a1370
   undefined4 getArticulations();  // 0x012a1524
-  int getBounceThresholdVelocity();  // 0x0129e2c0
+  int getBounceThresholdVelocity() const;  // 0x0129e2c0 (_ZNK 口径)
   undefined4 getBroadPhaseCaps(physx::PxBroadPhaseCaps&);  // 0x0129dfb8
   void getBroadPhaseRegions(physx::PxBroadPhaseRegionInfo*, unsigned int, unsigned int);  // 0x0129e028
   void getBroadPhaseType();  // 0x0129dfa4
-  undefined4 getCCDContactModifyCallback();  // 0x0129e3a4
-  undefined4 getCCDMaxPasses();  // 0x0129e3bc
+  undefined4 getCCDContactModifyCallback() const;  // 0x0129e3a4 (_ZNK 口径)
+  undefined4 getCCDMaxPasses() const;  // 0x0129e3bc (_ZNK 口径)
   undefined4 getConstraints();  // 0x012a1534
-  undefined4 getContactModifyCallback();  // 0x0129e38c
+  undefined4 getContactModifyCallback() const;  // 0x0129e38c (_ZNK 口径)
   undefined4 getDefaultContactReportStreamBufferSize();  // 0x012a1368
-  uint getDominanceGroupPair(unsigned char, unsigned char);  // 0x012a100c
+  uint getDominanceGroupPair(unsigned char, unsigned char) const;  // 0x012a100c (_ZNK 口径)
   undefined4 getFlushPool();  // 0x0129f248
-  undefined4 getFrictionOffsetThreshold();  // 0x012a135c
-  undefined4 getFrictionType();  // 0x0129e2dc
+  undefined4 getFrictionOffsetThreshold() const;  // 0x012a135c (_ZNK 口径)
+  undefined4 getFrictionType() const;  // 0x0129e2dc (_ZNK 口径)
   int getFrozenActors(unsigned int&);  // 0x012a1388
-  undefined4 getMaxNbConstraintDataBlocksUsed();  // 0x012a0c90
-  undefined4 getMaxNbContactDataBlocksUsed();  // 0x012a0c84
-  undefined4 getNbArticulations();  // 0x012a151c
+  undefined4 getMaxNbConstraintDataBlocksUsed() const;  // 0x012a0c90 (_ZNK 口径)
+  undefined4 getMaxNbContactDataBlocksUsed() const;  // 0x012a0c84 (_ZNK 口径)
+  undefined4 getNbArticulations() const;  // 0x012a151c (_ZNK 口径)
   undefined4 getNbBroadPhaseRegions();  // 0x0129dff8
-  undefined4 getNbConstraints();  // 0x012a152c
-  undefined4 getNbContactDataBlocksUsed();  // 0x012a0c78
+  undefined4 getNbConstraints() const;  // 0x012a152c (_ZNK 口径)
+  undefined4 getNbContactDataBlocksUsed() const;  // 0x012a0c78 (_ZNK 口径)
   undefined4 getNbOutOfBoundsAggregates();  // 0x0129e0f8
   undefined4 getOutOfBoundsAggregates();  // 0x0129e0ec
   int getQueuedContactPairHeaders();  // 0x012ad20c
   int getRenderBuffer();  // 0x0129e2a4
-  undefined4 getSimulationEventCallback();  // 0x0129e36c
-  undefined4 getSolverArticBatchSize();  // 0x012a1070
-  undefined4 getSolverBatchSize();  // 0x012a1058
+  undefined4 getSimulationEventCallback() const;  // 0x0129e36c (_ZNK 口径)
+  undefined4 getSolverArticBatchSize() const;  // 0x012a1070 (_ZNK 口径)
+  undefined4 getSolverBatchSize() const;  // 0x012a1058 (_ZNK 口径)
   void getStats(physx::PxSimulationStatistics&);  // 0x012a0cd4
-  int getVisualizationCullingBox();  // 0x012a134c
-  undefined4 getVisualizationParameter(physx::PxVisualizationParameter::Enum);  // 0x012a10a8
+  int getVisualizationCullingBox() const;  // 0x012a134c (_ZNK 口径)
+  undefined4 getVisualizationParameter(physx::PxVisualizationParameter::Enum) const;  // 0x012a10a8 (_ZNK 口径)
   void initContactsIterator(physx::Sc::ContactIterator&, physx::PxsContactManagerOutputIterator&);  // 0x012a0e64
   void initDominanceMatrix();  // 0x012a14ac
   void integrateKinematicPose();  // 0x012a33c4

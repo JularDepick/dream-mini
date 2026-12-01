@@ -20,9 +20,9 @@ public:
   virtual ~CGifFrame();      // 0x010368e0 / 0x010368fc
 
   // ---- 字段(原库 32 位偏移, 具名) ----
-  CGifPixelBuffer mBuffer;   // 0x04 内嵌像素缓冲(构造/析构由本类转调)
-  int mFrameIndex;           // 0x10 当前帧号, -1 表示无有效帧
-  unsigned int mUnk14;       // 0x14 原库构造置 0, 全仓未读
+  CGifPixelBuffer mBuffer;   // +0x04 内嵌像素缓冲(构造/析构由本类转调)
+  int mFrameIndex;           // +0x10 当前帧号, -1 表示无有效帧
+  unsigned int mUnk14;       // +0x14 原库构造置 0, 全仓未读
 };
 
 // 32 位目标布局: sizeof 与每个字段偏移在 .cpp 里断言.
@@ -30,9 +30,9 @@ public:
 struct Ogre_CGif_CGifFrame_layout32
 {
   unsigned char _pad_0000[4];      // vptr
-  unsigned char mBuffer[12];       // 0x04 内嵌 CGifPixelBuffer
-  int mFrameIndex;                 // 0x10
-  unsigned int mUnk14;             // 0x14
+  unsigned char mBuffer[12];       // +0x04 内嵌 CGifPixelBuffer
+  int mFrameIndex;                 // +0x10
+  unsigned int mUnk14;             // +0x14
 };
 #pragma pack(pop)
 }

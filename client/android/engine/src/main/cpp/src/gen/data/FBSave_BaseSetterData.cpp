@@ -1,3 +1,4 @@
+// class: BaseSetterData
 // 逐函数对照 temp/trials/decompile-all/out/FBSave__BaseSetterData.c 转写.
 #include "gen/data/FBSave_BaseSetterData.h"
 #include "gen/data/FBSave_PlayerSetterData.h"

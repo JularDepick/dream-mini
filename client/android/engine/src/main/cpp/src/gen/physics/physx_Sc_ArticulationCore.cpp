@@ -2,6 +2,10 @@
 // class: physx::Sc::ArticulationCore
 #include "gen/physics/physx_Sc_ArticulationCore.h"
 
+#include "gen/physics/physx_ptr_slot.h"
+
+#include <stddef.h>
+
 physx::Sc::ArticulationCore::ArticulationCore()
 {
 }
@@ -97,9 +101,16 @@ void physx::Sc::ArticulationCore::getDofs()
 {
 }
 
-undefined4 physx::Sc::ArticulationCore::getIslandNodeIndex()
+// ---- getIslandNodeIndex @ 0x01285b20
+// 原库: articulation 为空时返回 0xffffff80 (INVALID_NODE_INDEX), 否则读其 +0x30.
+undefined4 physx::Sc::ArticulationCore::getIslandNodeIndex() const
 {
-  return (undefined4)0;
+  if (mArticulation == 0u)
+  {
+    return (undefined4)0xffffff80u;
+  }
+  const unsigned char* art = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mArticulation));
+  return *reinterpret_cast<const undefined4*>(art + 0x30);
 }
 
 undefined4 * physx::Sc::ArticulationCore::getLinkAcceleration(unsigned int)
@@ -126,8 +137,11 @@ void physx::Sc::ArticulationCore::packJointData(float const*, float*)
 {
 }
 
+// ---- putToSleep @ 0x012857e8
+// 原库: *(this + 0x20) = 0; 唤醒计数清零.
 void physx::Sc::ArticulationCore::putToSleep()
 {
+  mWakeCounter = 0.0f;
 }
 
 void physx::Sc::ArticulationCore::releaseCache(physx::PxArticulationCache&)
@@ -150,8 +164,11 @@ void physx::Sc::ArticulationCore::setGlobalPose()
 {
 }
 
-void physx::Sc::ArticulationCore::setWakeCounter(float)
+// ---- setWakeCounter @ 0x0128579c
+// 原库: *(this + 0x20) = value.
+void physx::Sc::ArticulationCore::setWakeCounter(float wakeCounter)
 {
+  mWakeCounter = wakeCounter;
 }
 
 void physx::Sc::ArticulationCore::unpackJointData(float const*, float*)
@@ -162,10 +179,21 @@ void physx::Sc::ArticulationCore::updateDriveCache(physx::Dy::FsData&, float, un
 {
 }
 
-void physx::Sc::ArticulationCore::wakeUp(float)
+// ---- wakeUp @ 0x012857e0
+// 原库与 setWakeCounter 同一槽位 (+0x20), 直接写入.
+void physx::Sc::ArticulationCore::wakeUp(float wakeCounter)
 {
+  mWakeCounter = wakeCounter;
 }
 
 void physx::Sc::ArticulationCore::zeroCache(physx::PxArticulationCache&)
 {
 }
+
+static_assert(sizeof(physx::Sc::physx_Sc_ArticulationCore_layout32) == 0x70, "sizeof mismatch");
+static_assert(offsetof(physx::Sc::physx_Sc_ArticulationCore_layout32, mArticulation) == 0x00, "mArticulation");
+static_assert(offsetof(physx::Sc::physx_Sc_ArticulationCore_layout32, mWakeCounter) == 0x20, "mWakeCounter");
+static_assert(offsetof(physx::Sc::physx_Sc_ArticulationCore_layout32, mStagedWakeCounter) == 0x2c, "mStagedWakeCounter");
+static_assert(offsetof(physx::Sc::physx_Sc_ArticulationCore_layout32, mSleeping) == 0x30, "mSleeping");
+
+static_assert(sizeof(physx::Sc::ArticulationCore) == 0x70, "ArticulationCore sizeof mismatch");
