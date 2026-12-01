@@ -27,10 +27,6 @@ undefined4 * physx::PxVehicleDrivableSurfaceToTireFrictionPairs::allocate(unsign
 float physx::PxVehicleDrivableSurfaceToTireFrictionPairs::getTypePairFriction(unsigned int surface,
                                                                                unsigned int tire) const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x14; (void)audit_off_1;
-
   const float* pairs = static_cast<const float*>(physx_rt::ptrSlotGet(mFrictionPairs));
   return pairs[mNbTireTypes * surface + tire];
 }
@@ -45,9 +41,6 @@ void physx::PxVehicleDrivableSurfaceToTireFrictionPairs::setTypePairFriction(uns
                                                                             unsigned int tire,
                                                                             float friction)
 {
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x14; (void)audit_off_1;
-
   float* pairs = static_cast<float*>(physx_rt::ptrSlotGet(mFrictionPairs));
   pairs[mNbTireTypes * surface + tire] = friction;
 }

@@ -14,7 +14,6 @@
 #include "gen/physics/physx_PxVehicleWheels4SimData.h"
 
 namespace {
-
 // PxFilterData 是 4 个字; 形参按原库是 const&, 这里按字节拷, 不依赖类型的成员声明.
 inline void copyWords(float* dst, void const* src, unsigned int count)
 {
@@ -66,9 +65,6 @@ void physx::PxVehicleWheels4SimData::setSuspensionData(unsigned int id, physx::P
 // ---- setWheelData @ 0x013f9ab4
 void physx::PxVehicleWheels4SimData::setWheelData(unsigned int id, physx::PxVehicleWheelData const& data)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x2; (void)audit_off_0;
-
   copyWords(mWheelData[id], &data, 12);
 
   // +0xe4 = 1/mass (或 [0]), +0xe8 = 1/[3]; 原库直接 fdiv, 不做 0 判定

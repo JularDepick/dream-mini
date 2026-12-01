@@ -95,9 +95,6 @@ void physx::PxVehicleDriveCustom::getBinaryMetaData(physx::PxOutputStream&)
 // ---- getDefaultSteerAngle @ 0x013a6b6c
 undefined4 physx::PxVehicleDriveCustom::getDefaultSteerAngle(unsigned int index) const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x330; (void)audit_off_0;
-
   const float* angles = static_cast<const float*>(physx_rt::ptrSlotGet(mDefaultSteerAngles));
   return f32Bits(angles[index]);
 }
@@ -113,8 +110,6 @@ undefined4 physx::PxVehicleDriveCustom::isValid()
 // ---- setDefaultSteerAngle @ 0x013a6b60
 void physx::PxVehicleDriveCustom::setDefaultSteerAngle(unsigned int index, float angle)
 {
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x330; (void)audit_off_0;
-
   float* angles = static_cast<float*>(physx_rt::ptrSlotGet(mDefaultSteerAngles));
   angles[index] = angle;
 }

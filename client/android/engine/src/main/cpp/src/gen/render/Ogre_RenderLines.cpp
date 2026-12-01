@@ -96,8 +96,16 @@ Ogre::BaseObject* Ogre::RenderLines::newObject()
   return new Ogre::RenderLines(false);
 }
 
+// ---- reset @ 00e96ea4
 void Ogre::RenderLines::reset()
 {
+  if ((((int)this->f0118_u32 - (int)this->f0114_u32) >> 3) * -0x55555555 != 0) {
+    this->f0118_u32 = this->f0114_u32;
+  }
+  if ((((int)this->f0124_u32 - (int)this->f0120_u32) >> 3) * -0x55555555 != 0) {
+    this->f0124_u32 = this->f0120_u32;
+  }
+  this->f0144_u8 = 0;
 }
 
 Ogre::RuntimeClass Ogre::RenderLines::m_RTTI("RenderLines", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::RenderLines::newObject);

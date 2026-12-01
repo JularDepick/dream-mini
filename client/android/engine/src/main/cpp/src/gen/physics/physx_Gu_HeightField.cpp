@@ -2,6 +2,7 @@
 // class: physx::Gu::HeightField
 #include "gen/physics/physx_Gu_HeightField.h"
 #include "gen/physics/physx_ptr_slot.h"
+#include "gen/physics/physx_shdfnd.h"
 
 physx::Gu::HeightField::HeightField()
 {
@@ -99,14 +100,14 @@ void physx::Gu::HeightField::getHeight(float, float)
 // ---- getReferenceCount @ 0x01519760
 undefined4 physx::Gu::HeightField::getReferenceCount() const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x34; (void)audit_off_0;
-
   return mRefCount;
 }
 
+// ---- acquireReference @ 0x01519768
+// 原库: __sync_add_and_fetch(+0xc, 1) —— 引用计数加一 (返回值丢弃).
 void physx::Gu::HeightField::acquireReference()
 {
+  physx::shdfnd::atomicIncrement(reinterpret_cast<int*>(&mRefCount));
 }
 
 // ---- getTriangleMaterialIndex @ 0x011da2d8
@@ -221,7 +222,6 @@ void physx::Gu::HeightField::_vt26()
 void physx::Gu::HeightField::_vt27()
 {
 }
-
 
 static_assert(sizeof(physx::Gu::physx_Gu_HeightField_layout32) == 0x70, "sizeof mismatch");
 static_assert(offsetof(physx::Gu::physx_Gu_HeightField_layout32, mRefCountBaseSlot) == 0x08, "offset mismatch");

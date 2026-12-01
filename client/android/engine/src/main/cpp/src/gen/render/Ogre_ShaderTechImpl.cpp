@@ -25,9 +25,13 @@ undefined4 Ogre::ShaderTechImpl::getRequiredParams(Ogre::ShaderParamUsage**)
   return (undefined4)0;
 }
 
-bool Ogre::ShaderTechImpl::isEqual(Ogre::ShaderTechImpl&)
+// ---- isEqual @ 00e819ec
+bool Ogre::ShaderTechImpl::isEqual(Ogre::ShaderTechImpl& other)
 {
-  return (bool)0;
+  if ((int)this->f0098_u32 != (int)other.f0098_u32) {
+    return false;
+  }
+  return (int)this->f009c_u32 == (int)other.f009c_u32;
 }
 
 static_assert(sizeof(Ogre::Ogre_ShaderTechImpl_layout32) == 164, "sizeof mismatch for Ogre::ShaderTechImpl");

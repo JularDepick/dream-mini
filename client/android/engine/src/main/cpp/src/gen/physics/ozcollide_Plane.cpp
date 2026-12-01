@@ -9,12 +9,6 @@ ozcollide::Plane::Plane()
 // 原库按 4 个 dword 槽位赋值(normal.xyz + d).
 ozcollide::Plane::Plane(float nx, float ny, float nz, float d)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x4; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x8; (void)audit_off_2;
-  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0xc; (void)audit_off_3;
-
   mNormal[0] = nx;
   mNormal[1] = ny;
   mNormal[2] = nz;

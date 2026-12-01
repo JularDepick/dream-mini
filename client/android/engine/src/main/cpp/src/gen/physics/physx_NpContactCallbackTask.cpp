@@ -56,11 +56,6 @@ void physx::NpContactCallbackTask::setData(_cg_ns_physx_NpScene* scene,
                                           physx::PxContactPairHeader const* contactPairs,
                                           unsigned int nbContactPairs)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x1c; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x20; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x24; (void)audit_off_2;
-
   physx_rt::ptrSlotSet(mScene, scene);
   physx_rt::ptrSlotSet(mContactPairs, const_cast<physx::PxContactPairHeader*>(contactPairs));
   mNbContactPairs = nbContactPairs;

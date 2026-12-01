@@ -24,8 +24,12 @@ Ogre::RuntimeClass const* Ogre::Shadowcubemap::getRTTI() const
   return &Ogre::Shadowcubemap::m_RTTI;
 }
 
-void Ogre::Shadowcubemap::prepare(Ogre::SceneRenderer*, unsigned int)
+// ---- prepare @ 00e9a698
+void Ogre::Shadowcubemap::prepare(Ogre::SceneRenderer* renderer, unsigned int level)
 {
+  if ((int)this->f0020_u32 != (int)level) {
+    this->f0020_u32 = level;
+  }
 }
 
 // ---- queryShaderEnv @ 0x00e9a6a4

@@ -8,10 +8,6 @@ JointLocoMotion::JointLocoMotion()
 // ---- JointLocoMotion @ 0x00e44af8
 JointLocoMotion::JointLocoMotion(VehicleJoint* param_1)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0xc; (void)audit_off_1;
-
   mJoint = param_1;
 }
 

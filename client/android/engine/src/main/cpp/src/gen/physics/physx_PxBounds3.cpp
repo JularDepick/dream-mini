@@ -140,9 +140,6 @@ void physx::PxBounds3::basisExtent(physx::PxVec3 const& center, physx::PxMat33 c
 // 原库: 由四元数三列 |dot| 展开 extent, 平移量为 pose.p.
 void physx::PxBounds3::poseExtent(physx::PxTransform const& pose, physx::PxVec3 const& extent)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3c0; (void)audit_off_0;
-
   const float* t = reinterpret_cast<const float*>(&pose);
   const float* e = reinterpret_cast<const float*>(&extent);
   const float qx = t[0];

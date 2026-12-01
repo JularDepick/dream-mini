@@ -8,9 +8,6 @@ RayMeshColliderCallback::RayMeshColliderCallback()
 // ---- ~RayMeshColliderCallback @ 0x01547168
 RayMeshColliderCallback::~RayMeshColliderCallback()
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3c0; (void)audit_off_0;
-
   return;
 }
 

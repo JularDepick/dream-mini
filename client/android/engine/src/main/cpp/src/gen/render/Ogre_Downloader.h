@@ -42,7 +42,7 @@ public:
   void clearCurl();  // 0x00ec0418
   void curlGetHttpsRequest(char const*, char const*, char const*);  // 0x00ec06e4
   void curlPostHttpsRequest(char const*, char const*, char const*, char const*);  // 0x00ec05cc
-  void setGzipFlag(int);  // 0x00ec0310
+  static void setGzipFlag(int);  // 0x00ec0310
   void setIsHttps(bool);  // 0x00ec0ec4
   // ---- static data members ----
   static unsigned int m_need_gzip;

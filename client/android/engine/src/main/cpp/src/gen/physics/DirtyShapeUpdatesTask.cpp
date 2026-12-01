@@ -21,9 +21,6 @@ const char* DirtyShapeUpdatesTask::getName() const
 // 逐个把脏 shape 的缓存位姿与包围盒刷到 transform cache / bounds array.
 void DirtyShapeUpdatesTask::runInternal()
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x1a; (void)audit_off_0;
-
   const unsigned int nbShapes = mNbShapes;
   if (nbShapes == 0)
   {

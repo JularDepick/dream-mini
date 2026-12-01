@@ -59,12 +59,24 @@ undefined4 Ogre::PhysXManager::Init()
   return (undefined4)0;
 }
 
+// ---- SwitchChannelEngine @ 00b1cd2c
 void Ogre::PhysXManager::SwitchChannelEngine()
 {
+  int channel = (int)this->f0038_u32 + 1;
+  if (channel == 9) {
+    channel = 0;
+  }
+  this->f0038_u32 = (unsigned int)channel;
 }
 
+// ---- SwitchChannelWheel @ 00b1cd3c
 void Ogre::PhysXManager::SwitchChannelWheel()
 {
+  int channel = (int)this->f003c_u32 + 1;
+  if (channel == 0xb) {
+    channel = 0;
+  }
+  this->f003c_u32 = (unsigned int)channel;
 }
 
 void Ogre::PhysXManager::UpdateVehicleManager(float)

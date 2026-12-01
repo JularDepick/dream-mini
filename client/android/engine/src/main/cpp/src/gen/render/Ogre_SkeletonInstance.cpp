@@ -2,6 +2,8 @@
 // class: Ogre::SkeletonInstance
 #include "gen/render/Ogre_SkeletonInstance.h"
 
+#include <cstring>
+
 Ogre::SkeletonInstance::SkeletonInstance()
 {
 }
@@ -33,8 +35,14 @@ undefined4 * Ogre::SkeletonInstance::getBoneRotation(int)
   return 0;
 }
 
-void Ogre::SkeletonInstance::setBoneRotate(int, Ogre::Quaternion const*, float)
+// ---- setBoneRotate @ 00ee7028
+void Ogre::SkeletonInstance::setBoneRotate(int boneIndex, Ogre::Quaternion const* rotate, float angle)
 {
+  this->f0010_u32 = (unsigned int)boneIndex;
+  if (rotate != 0) {
+    std::memcpy(&this->f0014_u32, rotate, 16);
+  }
+  std::memcpy(&this->f0024_u32, &angle, 4);
 }
 
 static_assert(sizeof(Ogre::Ogre_SkeletonInstance_layout32) == 40, "sizeof mismatch for Ogre::SkeletonInstance");

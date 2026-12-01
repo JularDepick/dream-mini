@@ -21,7 +21,6 @@
 #include <string.h>
 
 namespace {
-
 // PxVehicleWheels4SimData 的块步长: 8 个访问器一律 (id>>2)*0x3b0.
 const unsigned int kStride4 = 0x3b0;
 // PxVehicleAntiRollBarData 的步长: getAntiRollBarData 的 id*0x10 (该类 12 字节 + 4 填充).
@@ -156,9 +155,6 @@ physx::PxVehicleWheelsSimData* physx::PxVehicleWheelsSimData::allocate(unsigned 
 physx::PxVehicleWheelsSimData& physx::PxVehicleWheelsSimData::operator=(
     physx::PxVehicleWheelsSimData const& other)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3c0; (void)audit_off_0;
-
   unsigned char* const dstBase = blockBase(mWheels4SimData);
   unsigned char* const srcBase = static_cast<unsigned char*>(physx_rt::ptrSlotGet(other.mWheels4SimData));
   const unsigned int nb4 = other.mNbWheels4;
@@ -243,42 +239,24 @@ bool physx::PxVehicleWheelsSimData::isValid() const
 // ---- disableWheel @ 0x013f0530: 位图 (id>>5) 取字, 清 (1<<(id&31)) 位
 void physx::PxVehicleWheelsSimData::disableWheel(unsigned int id)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x16; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0xbd; (void)audit_off_2;
-
   mWheelEnabledState[id >> 5] &= ~(1u << (id & 0x1fu));
 }
 
 // ---- enableWheel @ 0x013f0550: 同上, 置位
 void physx::PxVehicleWheelsSimData::enableWheel(unsigned int id)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x14; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0xbd; (void)audit_off_2;
-
   mWheelEnabledState[id >> 5] |= 1u << (id & 0x1fu);
 }
 
 // ---- getIsWheelDisabled @ 0x013f0570 (const): 位为 0 即禁用
 bool physx::PxVehicleWheelsSimData::getIsWheelDisabled(unsigned int id) const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x12; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0xbd; (void)audit_off_2;
-
   return (mWheelEnabledState[id >> 5] & (1u << (id & 0x1fu))) == 0;
 }
 
 // ---- getSuspensionData @ 0x013f0594 (const)
 physx::PxVehicleSuspensionData* physx::PxVehicleWheelsSimData::getSuspensionData(unsigned int id) const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xbd; (void)audit_off_0;
-
   return reinterpret_cast<physx::PxVehicleSuspensionData*>(blockBase(mWheels4SimData) +
                                                           (id >> 2) * kStride4 + (id & 3u) * 0x30u);
 }
@@ -286,9 +264,6 @@ physx::PxVehicleSuspensionData* physx::PxVehicleWheelsSimData::getSuspensionData
 // ---- getWheelData @ 0x013f05b4 (const)
 physx::PxVehicleWheelData* physx::PxVehicleWheelsSimData::getWheelData(unsigned int id) const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xbd; (void)audit_off_0;
-
   return reinterpret_cast<physx::PxVehicleWheelData*>(blockBase(mWheels4SimData) +
                                                       (id >> 2) * kStride4 + (id & 3u) * 0x30u + 0xc0u);
 }
@@ -296,9 +271,6 @@ physx::PxVehicleWheelData* physx::PxVehicleWheelsSimData::getWheelData(unsigned 
 // ---- getTireData @ 0x013f05d8 (const): ((id&3)+6)*0x40 = +0x180 + (id&3)*0x40
 physx::PxVehicleTireData* physx::PxVehicleWheelsSimData::getTireData(unsigned int id) const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xbd; (void)audit_off_0;
-
   return reinterpret_cast<physx::PxVehicleTireData*>(blockBase(mWheels4SimData) +
                                                      (id >> 2) * kStride4 + ((id & 3u) + 6u) * 0x40u);
 }
@@ -306,9 +278,6 @@ physx::PxVehicleTireData* physx::PxVehicleWheelsSimData::getTireData(unsigned in
 // ---- getSuspTravelDirection @ 0x013f05f8 (const)
 physx::PxVec3* physx::PxVehicleWheelsSimData::getSuspTravelDirection(unsigned int id) const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xbd; (void)audit_off_0;
-
   return reinterpret_cast<physx::PxVec3*>(blockBase(mWheels4SimData) + (id & 3u) * 0xcu +
                                           (id >> 2) * kStride4 + 0x280u);
 }
@@ -316,9 +285,6 @@ physx::PxVec3* physx::PxVehicleWheelsSimData::getSuspTravelDirection(unsigned in
 // ---- getSuspForceAppPointOffset @ 0x013f061c (const)
 physx::PxVec3* physx::PxVehicleWheelsSimData::getSuspForceAppPointOffset(unsigned int id) const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xbd; (void)audit_off_0;
-
   return reinterpret_cast<physx::PxVec3*>(blockBase(mWheels4SimData) + (id & 3u) * 0xcu +
                                           (id >> 2) * kStride4 + 0x2b0u);
 }
@@ -326,9 +292,6 @@ physx::PxVec3* physx::PxVehicleWheelsSimData::getSuspForceAppPointOffset(unsigne
 // ---- getTireForceAppPointOffset @ 0x013f0640 (const)
 physx::PxVec3* physx::PxVehicleWheelsSimData::getTireForceAppPointOffset(unsigned int id) const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xbd; (void)audit_off_0;
-
   return reinterpret_cast<physx::PxVec3*>(blockBase(mWheels4SimData) + (id & 3u) * 0xcu +
                                           (id >> 2) * kStride4 + 0x2e0u);
 }
@@ -336,9 +299,6 @@ physx::PxVec3* physx::PxVehicleWheelsSimData::getTireForceAppPointOffset(unsigne
 // ---- getWheelCentreOffset @ 0x013f0664 (const)
 physx::PxVec3* physx::PxVehicleWheelsSimData::getWheelCentreOffset(unsigned int id) const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xbd; (void)audit_off_0;
-
   return reinterpret_cast<physx::PxVec3*>(blockBase(mWheels4SimData) + (id & 3u) * 0xcu +
                                           (id >> 2) * kStride4 + 0x310u);
 }
@@ -346,9 +306,6 @@ physx::PxVec3* physx::PxVehicleWheelsSimData::getWheelCentreOffset(unsigned int 
 // ---- getWheelShapeMapping @ 0x013f0688 (const): 存 0xff 表示 -1
 int physx::PxVehicleWheelsSimData::getWheelShapeMapping(unsigned int id) const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xbd; (void)audit_off_0;
-
   unsigned int shapeMapping =
       *(blockBase(mWheels4SimData) + (id >> 2) * kStride4 + (id & 3u) + 0x3a0u);
   if (shapeMapping == 0xffu)
@@ -361,9 +318,6 @@ int physx::PxVehicleWheelsSimData::getWheelShapeMapping(unsigned int id) const
 // ---- getSceneQueryFilterData @ 0x013f06b0 (const): ((id&3)+0x36)*0x10 = +0x360 + (id&3)*0x10
 physx::PxFilterData* physx::PxVehicleWheelsSimData::getSceneQueryFilterData(unsigned int id) const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xbc; (void)audit_off_0;
-
   return reinterpret_cast<physx::PxFilterData*>(blockBase(mWheels4SimData) + (id >> 2) * kStride4 +
                                                 ((id & 3u) + 0x36u) * 0x10u);
 }
@@ -371,9 +325,6 @@ physx::PxFilterData* physx::PxVehicleWheelsSimData::getSceneQueryFilterData(unsi
 // ---- getAntiRollBarData @ 0x013f06d0 (const)
 physx::PxVehicleAntiRollBarData* physx::PxVehicleWheelsSimData::getAntiRollBarData(unsigned int id) const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xbc; (void)audit_off_0;
-
   return reinterpret_cast<physx::PxVehicleAntiRollBarData*>(blockBase(mActiveAntiRollBars) +
                                                             id * kAntiRollBarStride);
 }
@@ -384,9 +335,6 @@ physx::PxVehicleAntiRollBarData* physx::PxVehicleWheelsSimData::getAntiRollBarDa
 void physx::PxVehicleWheelsSimData::setSuspensionData(unsigned int id,
                                                       physx::PxVehicleSuspensionData const& data)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xbc; (void)audit_off_0;
-
   unsigned char* const base4 = blockBase(mWheels4SimData) + (id >> 2) * kStride4;
   float* const susp = suspAt(base4, id & 3u);
   copyWords(susp, &data, 0x30);
@@ -581,9 +529,6 @@ physx::PxVehicleWheelsSimData::PxVehicleWheelsSimData(unsigned int numWheels)
 void physx::PxVehicleWheelsSimData::copy(physx::PxVehicleWheelsSimData const& src,
                                          unsigned int srcWheel, unsigned int dstWheel)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-
   setSuspensionData(dstWheel, *src.getSuspensionData(srcWheel));
   setWheelData(dstWheel, *src.getWheelData(srcWheel));
   setTireData(dstWheel, *src.getTireData(srcWheel));

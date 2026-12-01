@@ -15,9 +15,6 @@ physx::PxVehicleDifferentialCustomData::PxVehicleDifferentialCustomData()
 // ---- getDrivenWheelStatus @ 0x013a63f8
 undefined4 physx::PxVehicleDifferentialCustomData::getDrivenWheelStatus() const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-
   return mDrivenWheelStatus[0];
 }
 
@@ -25,8 +22,6 @@ undefined4 physx::PxVehicleDifferentialCustomData::getDrivenWheelStatus() const
 // ---- getIsDrivenWheel @ 0x013a63d8
 bool physx::PxVehicleDifferentialCustomData::getIsDrivenWheel(unsigned int wheel) const
 {
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-
   return (mDrivenWheelStatus[wheel >> 5] & (1u << (wheel & 0x1f))) != 0;
 }
 

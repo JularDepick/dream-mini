@@ -33,9 +33,35 @@ public:
   void start(unsigned int, physx::shdfnd::Runnable*);  // 0x016338ec
   void waitForQuit();  // 0x016335b8
   void yield();  // 0x016336dc
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x30];
+  // ---- fields (按本类构造/waitForQuit/quitIsSignalled 的访问点还原, 32 位镜像偏移) ----
+  unsigned int f0000_u32;             // +0x00 构造置 0
+  unsigned int f0004_u32;             // +0x04 本批无访问点
+  unsigned int mQuitSignal;           // +0x08 signalQuit 原子加一, quitIsSignalled 读
+  unsigned int f000c_u32;             // +0x0c 构造置 0
+  unsigned int mWaitHandle;           // +0x10 waitForQuit 判非 0 才等
+  unsigned int f0014_u32;             // +0x14 waitForQuit 的等待对象
+  unsigned int f0018_u32;             // +0x18 构造置 0
+  unsigned int f001c_u32;             // +0x1c 构造置 0
+  unsigned int f0020_u32;             // +0x20 构造写入的常量地址
+  unsigned char _unknown_0024[0x0c];  // +0x24..+0x2f 生成侧的 0x30 上界余量
 };
+
+// 32 位目标布局: 本类非多态, 逻辑偏移即物理偏移; sizeof 与逐槽偏移在 .cpp 里断言.
+#pragma pack(push, 1)
+struct physx_shdfnd_ThreadImpl_layout32
+{
+  unsigned int f0000_u32;
+  unsigned int f0004_u32;
+  unsigned int mQuitSignal;
+  unsigned int f000c_u32;
+  unsigned int mWaitHandle;
+  unsigned int f0014_u32;
+  unsigned int f0018_u32;
+  unsigned int f001c_u32;
+  unsigned int f0020_u32;
+  unsigned char _pad_0024[0x0c];
+};
+#pragma pack(pop)
 }
 
 }

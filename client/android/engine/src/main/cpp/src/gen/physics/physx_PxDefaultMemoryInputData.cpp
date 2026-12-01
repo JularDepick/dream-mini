@@ -18,30 +18,18 @@ physx::PxDefaultMemoryInputData::PxDefaultMemoryInputData(unsigned char* param_1
 // ---- ~PxDefaultMemoryInputData @ 0x01422e58
 physx::PxDefaultMemoryInputData::~PxDefaultMemoryInputData()
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x6; (void)audit_off_1;
-
   return;
 }
 
 // ---- getLength @ 0x01422e1c
 undefined4 physx::PxDefaultMemoryInputData::getLength()
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x6; (void)audit_off_1;
-
   return mLength;
 }
 
 // ---- seek @ 0x01422e24
 void physx::PxDefaultMemoryInputData::seek(unsigned int param_1)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x6; (void)audit_off_1;
-
   if (mLength <= param_1)
   {
     param_1 = mLength;
@@ -52,10 +40,6 @@ void physx::PxDefaultMemoryInputData::seek(unsigned int param_1)
 // ---- tell @ 0x01422e38
 undefined4 physx::PxDefaultMemoryInputData::tell()
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x6; (void)audit_off_1;
-
   return mOffset;
 }
 

@@ -13,9 +13,6 @@ physx::shdfnd::SyncImpl::~SyncImpl()
 // ---- getSize @ 0x01633310 ----
 undefined4 physx::shdfnd::SyncImpl::getSize()
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-
   return (undefined4)0;
 }
 

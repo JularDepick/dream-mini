@@ -30,8 +30,12 @@ undefined4 Ogre::OGLCompiledShader::onCreate()
   return 1;
 }
 
+// ---- onLostDevice @ 00f88874
 void Ogre::OGLCompiledShader::onLostDevice()
 {
+  if ((int)this->f0018_u32 != 0) {
+    this->f0018_u32 = 0;
+  }
 }
 
 bool Ogre::OGLCompiledShader::onResetDevice()

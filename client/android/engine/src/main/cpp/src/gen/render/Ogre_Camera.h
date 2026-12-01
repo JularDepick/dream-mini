@@ -24,7 +24,7 @@ public:
   void canSeePointInWorld(Ogre::WorldPos const&);  // 0x00ebc214
   void copyMembers(Ogre::Camera*);  // 0x00ebb140
   void getCullFrustum(Ogre::CullFrustum&);  // 0x00ebc25c
-  undefined1 getCustomizeCamera();  // 0x00ebaf50
+  undefined1 getCustomizeCamera() const;  // 0x00ebaf50
   Ogre::Matrix4* getProjectMatrix();  // 0x00ebb714
   void getProjectMatrix(float, float);  // 0x00ebb71c
   void getViewDir();  // 0x00ebc1e0

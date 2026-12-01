@@ -52,10 +52,6 @@ undefined4 physx::Bp::BroadPhaseSap::getOutOfBoundsObjects()
 // ---- getType @ 0x0131a8d4
 undefined4 physx::Bp::BroadPhaseSap::getType() const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x398; (void)audit_off_1;
-
   return 0;
 }
 
@@ -75,36 +71,24 @@ void physx::Bp::BroadPhaseSap::fetchBroadPhaseResults(physx::PxBaseTask*)
 // ---- getNbCreatedPairs @ 0x0131a8e0
 undefined4 physx::Bp::BroadPhaseSap::getNbCreatedPairs() const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x398; (void)audit_off_0;
-
   return mNbCreatedPairs;
 }
 
 // ---- getCreatedPairs @ 0x0131a8e8
 undefined4 physx::Bp::BroadPhaseSap::getCreatedPairs()
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x398; (void)audit_off_0;
-
   return mCreatedPairs;
 }
 
 // ---- getNbDeletedPairs @ 0x0131a8f0
 undefined4 physx::Bp::BroadPhaseSap::getNbDeletedPairs() const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x398; (void)audit_off_0;
-
   return mNbDeletedPairs;
 }
 
 // ---- getDeletedPairs @ 0x0131a8f8
 undefined4 physx::Bp::BroadPhaseSap::getDeletedPairs()
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x398; (void)audit_off_0;
-
   return mDeletedPairs;
 }
 
@@ -119,9 +103,6 @@ void physx::Bp::BroadPhaseSap::shiftOrigin(physx::PxVec3 const&, physx::PxBounds
 // ---- getBroadPhasePairs @ 0x0131a900
 undefined4 physx::Bp::BroadPhaseSap::getBroadPhasePairs() const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x398; (void)audit_off_0;
-
   return mBroadPhasePairs;
 }
 

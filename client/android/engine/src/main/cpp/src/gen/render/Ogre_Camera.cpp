@@ -64,7 +64,7 @@ void Ogre::Camera::getCullFrustum(Ogre::CullFrustum&)
 
 // ---- getCustomizeCamera @ 0x00ebaf50
 // 原库 8 字节体: 池字 0x00000241 + ldrb r0,[r0,#0x241] —— 只读本对象 +0x241 的一个字节.
-undefined1 Ogre::Camera::getCustomizeCamera()
+undefined1 Ogre::Camera::getCustomizeCamera() const
 {
   return mCustomizeCamera;
 }

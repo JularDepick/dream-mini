@@ -65,9 +65,6 @@ void physx::PxcNpMemBlockPool::flushUnused()
 // ---- getMaxUsedBlockCount @ 0x012ef844
 undefined4 physx::PxcNpMemBlockPool::getMaxUsedBlockCount() const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x9c; (void)audit_off_0;
-
   return mMaxUsedBlockCount;
 }
 
@@ -75,8 +72,6 @@ undefined4 physx::PxcNpMemBlockPool::getMaxUsedBlockCount() const
 // ---- getPeakConstraintBlockCount @ 0x012ef84c
 undefined4 physx::PxcNpMemBlockPool::getPeakConstraintBlockCount() const
 {
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xac; (void)audit_off_0;
-
   return mPeakConstraintBlockCount;
 }
 
@@ -84,8 +79,6 @@ undefined4 physx::PxcNpMemBlockPool::getPeakConstraintBlockCount() const
 // ---- getUsedBlockCount @ 0x012ef83c
 undefined4 physx::PxcNpMemBlockPool::getUsedBlockCount() const
 {
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x98; (void)audit_off_0;
-
   return mUsedBlockCount;
 }
 

@@ -27,10 +27,6 @@ int physx::PxcNpCacheStreamPair::reserve(unsigned int)
 // ---- reset @ 0x012ee2d0
 void physx::PxcNpCacheStreamPair::reset()
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x8; (void)audit_off_1;
-
   mStreamUsed0 = 0;
   mStreamUsed1 = 0;
 }

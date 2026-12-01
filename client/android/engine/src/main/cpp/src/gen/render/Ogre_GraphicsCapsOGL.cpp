@@ -154,9 +154,21 @@ undefined4 Ogre::GraphicsCapsOGL::getExtension()
   return 0;
 }
 
+// ---- getGLLevel @ 00f853f0
 undefined4 Ogre::GraphicsCapsOGL::getGLLevel()
 {
-  return (undefined4)0;
+  unsigned int level = 0;
+  if ((int)this->f0280_u32 == 3) {
+    level = 2;
+    if ((int)this->f0284_u32 != 1) {
+      if ((int)this->f0284_u32 == 0) {
+        level = 1;
+      } else {
+        level = 4;
+      }
+    }
+  }
+  return level;
 }
 
 void Ogre::GraphicsCapsOGL::getRenderer()

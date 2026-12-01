@@ -16,10 +16,16 @@ Ogre::CharacterCodingUtf8::~CharacterCodingUtf8()
   // 原库空实现.
 }
 
-int Ogre::CharacterCodingUtf8::JumpOverSpaces(wchar_t const*)
+// ---- JumpOverSpaces @ 0104099c
+int Ogre::CharacterCodingUtf8::JumpOverSpaces(wchar_t const* str)
 
 {
-  return (int)0;
+  int count = 0;
+  while (*str == 0x20) {
+    ++str;
+    ++count;
+  }
+  return count;
 }
 
 // ---- GetAChar @ 0x01040bb4: 走 vt[4] GetCharBytes 取本字符字节数, 原样拷出并补 0

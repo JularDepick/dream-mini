@@ -30,9 +30,6 @@ physx::Sc::Physics::Physics(physx::PxTolerancesScale const& scale, physx::PxvOff
 // ---- ~Physics @ 0x0129c1a4
 physx::Sc::Physics::~Physics()
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-
   physx::PxvTerm();
   mInstance = 0;
 }

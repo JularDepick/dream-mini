@@ -35,9 +35,10 @@ void Ogre::BaseAnimationData::addTrigger(Ogre::TriggerDesc const&)
 {
 }
 
-int Ogre::BaseAnimationData::getSequence(unsigned int)
+// ---- getSequence @ 00eb93c8
+int Ogre::BaseAnimationData::getSequence(unsigned int index)
 {
-  return (int)0;
+  return (int)this->f0020_ptr + (int)(index * 0x10u);
 }
 
 int Ogre::BaseAnimationData::getSequenceIndex(int)

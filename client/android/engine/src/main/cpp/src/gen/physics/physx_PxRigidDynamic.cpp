@@ -16,9 +16,6 @@ physx::PxRigidDynamic::~PxRigidDynamic()
 // 反编译: 只返回字面量 "PxRigidDynamic" (镜像 0x00000000), 不读任何成员.
 char const* physx::PxRigidDynamic::getConcreteTypeName() const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x14; (void)audit_off_0;
-
   return "PxRigidDynamic";
 }
 

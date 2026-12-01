@@ -36,11 +36,6 @@ bool physx::NpRigidStatic::isKindOf(char const*)
 // ---- getType @ 0x012eae8c ----
 undefined4 physx::NpRigidStatic::getType()
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x2; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x34; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x4c; (void)audit_off_2;
-
   return (undefined4)0;
 }
 

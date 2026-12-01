@@ -111,10 +111,6 @@ undefined4 * physx::Gu::TriangleMesh::getLocalBounds()
 // ---- getReferenceCount @ 0x015672b0 ----
 undefined4 physx::Gu::TriangleMesh::getReferenceCount() const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x20; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x190; (void)audit_off_1;
-
   return (undefined4)mReferenceCount;
 }
 
@@ -122,9 +118,6 @@ undefined4 physx::Gu::TriangleMesh::getReferenceCount() const
 // 原库调外部原子加 helper (func_0x01885cb0 = __atomic_fetch_add_4, 实参 &refcount, 1).
 void physx::Gu::TriangleMesh::acquireReference()
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x20; (void)audit_off_0;
-
   __atomic_fetch_add(&mReferenceCount, 1, __ATOMIC_SEQ_CST);
 }
 

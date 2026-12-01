@@ -54,9 +54,9 @@ public:
   unsigned int f000c_u32;  // certain
   unsigned int mRefCount;  // certain
   unsigned char _pad_0014[12];
-  unsigned int mDynamicFriction;  // certain
-  unsigned int mStaticFriction;  // certain
-  unsigned int mRestitution;  // certain
+  float mDynamicFriction;  // +0x20 原库按 float 位模式存取 (getter 直接返回 dword)
+  float mStaticFriction;   // +0x24
+  float mRestitution;      // +0x28
   unsigned short mFlags;  // high
   unsigned char mCombineModes;  // certain
   unsigned char f002f_u8;  // certain
@@ -79,9 +79,9 @@ struct physx_NpMaterial_layout32
   unsigned int f000c_u32;
   unsigned int mRefCount;
   unsigned char _pad_0014[12];
-  unsigned int mDynamicFriction;
-  unsigned int mStaticFriction;
-  unsigned int mRestitution;
+  float mDynamicFriction;
+  float mStaticFriction;
+  float mRestitution;
   unsigned short mFlags;
   unsigned char mCombineModes;
   unsigned char f002f_u8;

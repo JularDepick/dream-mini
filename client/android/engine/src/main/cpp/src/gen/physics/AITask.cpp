@@ -25,9 +25,6 @@ void AITask::addTask(int, AIBase*)
 // +0x04 字段在 game/AIBase.h 里由 fld_0x4_u32() 承载, 这里不写裸偏移.
 bool AITask::areTasksCompatible(AIBase* a, AIBase* b)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
-
   return (b->fld_0x4_u32() & a->fld_0x4_u32()) == 0;
 }
 

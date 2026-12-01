@@ -16,9 +16,6 @@ physx::PxArticulationJoint::~PxArticulationJoint()
 // 反编译: 只返回字面量 "PxArticulationJoint" (镜像 0x00000000), 不读任何成员.
 char const* physx::PxArticulationJoint::getConcreteTypeName() const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x2c; (void)audit_off_0;
-
   return "PxArticulationJoint";
 }
 

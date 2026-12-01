@@ -26,9 +26,39 @@ public:
   undefined4 load(physx::PxInputStream&, bool);  // 0x015684fc
   void release();  // 0x01568210
   void reset();  // 0x01568294
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x30];
+  // ---- fields (按本类构造/reset/init 的写点还原, 32 位镜像偏移) ----
+  unsigned int mMeshSlot;             // +0x00 Gu::SourceMesh 4 字节槽 (init 写入)
+  unsigned int f0004_u32;             // +0x04 构造置 0, 语义未定
+  unsigned int f0008_u32;             // +0x08 构造置 0, 语义未定
+  unsigned int f000c_u32;             // +0x0c 构造置 0, 语义未定
+  unsigned int f0010_u32;             // +0x10 构造置 0, 语义未定
+  unsigned int mNbNodes;              // +0x14 reset 清 0
+  unsigned int mNbPrimitives;         // +0x18 reset 清 0
+  unsigned int mNodesSlot;            // +0x1c 节点数组 4 字节槽 (release 释放)
+  unsigned int mPackedNodesSlot;      // +0x20 打包节点数组 4 字节槽
+  unsigned int mIndicesSlot;          // +0x24 索引数组 4 字节槽
+  unsigned char mUpdate;              // +0x28 PxEMPTY 构造置 1; release 首字节判据
+  unsigned char _unknown_0029[7];     // +0x29..+0x2f 生成侧的 0x30 上界余量
 };
+
+// 32 位目标布局: 本类非多态, 逻辑偏移即物理偏移; sizeof 与逐槽偏移在 .cpp 里断言.
+#pragma pack(push, 1)
+struct physx_Gu_BV32Tree_layout32
+{
+  unsigned int mMeshSlot;
+  unsigned int f0004_u32;
+  unsigned int f0008_u32;
+  unsigned int f000c_u32;
+  unsigned int f0010_u32;
+  unsigned int mNbNodes;
+  unsigned int mNbPrimitives;
+  unsigned int mNodesSlot;
+  unsigned int mPackedNodesSlot;
+  unsigned int mIndicesSlot;
+  unsigned char mUpdate;
+  unsigned char _pad_0029[7];
+};
+#pragma pack(pop)
 }
 
 }

@@ -40,7 +40,6 @@
 #include <new>
 
 namespace {
-
 const unsigned int kPoolBlockBytes = 0x1000;
 
 inline physx::shdfnd::MutexImpl* mutexAt(uint32_t slot)
@@ -318,7 +317,6 @@ void* physx::NpTrackingSet::entry(unsigned int i) const
 physx::NpFactory* physx::NpFactory::mInstance = 0;
 
 namespace {
-
 // 测试注册的函数指针 (原库 ::createArticulation / ::createArticulationLink 静态指针).
 physx::PxArticulationBase* (*sCreateArticulationFn)() = 0;
 physx::PxArticulationBase* (*sCreateArticulationRCFn)() = 0;
@@ -393,9 +391,6 @@ void physx::NpFactory::registerArticulationRCs()
 // GuMeshFactory::release() 删除工厂本身. 重建侧只对已声明 release 槽的类型调用.
 void physx::NpFactory::release()
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x7; (void)audit_off_0;
-
   for (unsigned int i = 0; i < mAggregateTracking.size(); ++i)
   {
     static_cast<physx::PxAggregate*>(mAggregateTracking.entry(i))->release();
@@ -528,9 +523,6 @@ void physx::NpFactory::addShape(physx::PxShape* p, bool lock)
 // ---- onActorRelease @ 0x012d5194
 void physx::NpFactory::onActorRelease(physx::PxActor* p)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x14; (void)audit_off_0;
-
   physx::shdfnd::MutexImpl* m = ensureMutex(mTrackingMutex);
   if (m != 0)
   {
@@ -546,9 +538,6 @@ void physx::NpFactory::onActorRelease(physx::PxActor* p)
 // ---- onAggregateRelease @ 0x012d5890
 void physx::NpFactory::onAggregateRelease(physx::PxAggregate* p)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xd; (void)audit_off_0;
-
   physx::shdfnd::MutexImpl* m = ensureMutex(mTrackingMutex);
   if (m != 0)
   {
@@ -564,9 +553,6 @@ void physx::NpFactory::onAggregateRelease(physx::PxAggregate* p)
 // ---- onArticulationRelease @ 0x012d54d8
 void physx::NpFactory::onArticulationRelease(physx::PxArticulationBase* p)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x10; (void)audit_off_0;
-
   physx::shdfnd::MutexImpl* m = ensureMutex(mTrackingMutex);
   if (m != 0)
   {
@@ -582,9 +568,6 @@ void physx::NpFactory::onArticulationRelease(physx::PxArticulationBase* p)
 // ---- onConstraintRelease @ 0x012d5764
 void physx::NpFactory::onConstraintRelease(physx::PxConstraint* p)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xe; (void)audit_off_0;
-
   physx::shdfnd::MutexImpl* m = ensureMutex(mTrackingMutex);
   if (m != 0)
   {
@@ -600,9 +583,6 @@ void physx::NpFactory::onConstraintRelease(physx::PxConstraint* p)
 // ---- onShapeRelease @ 0x012d5270
 void physx::NpFactory::onShapeRelease(physx::PxShape* p)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x13; (void)audit_off_0;
-
   physx::shdfnd::MutexImpl* m = ensureMutex(mTrackingMutex);
   if (m != 0)
   {
@@ -637,9 +617,6 @@ physx::PxRigidStatic* physx::NpFactory::createRigidStatic(physx::PxTransform con
 // ---- createAggregate @ 0x012e2170 ----
 physx::PxAggregate* physx::NpFactory::createAggregate(unsigned int maxActors, bool selfCollisions)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x84; (void)audit_off_0;
-
   physx::NpAggregate* obj = poolConstruct<physx::NpAggregate>(mAggregatePool, 0x2c, maxActors, selfCollisions);
   physx::PxAggregate* p = reinterpret_cast<physx::PxAggregate*>(obj);
   addAggregate(p, true);
@@ -651,10 +628,6 @@ physx::PxConstraint* physx::NpFactory::createConstraint(
     physx::PxRigidActor* actor0, physx::PxRigidActor* actor1, physx::PxConstraintConnector& connector,
     physx::PxConstraintShaderTable const& shaders, unsigned int dataSize)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x8; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x3c0; (void)audit_off_1;
-
   physx::NpConstraint* obj = poolConstruct<physx::NpConstraint>(
       mConstraintPool, 0x7c, actor0, actor1, connector, shaders, dataSize);
   physx::PxConstraint* p = reinterpret_cast<physx::PxConstraint*>(obj);
@@ -665,18 +638,12 @@ physx::PxConstraint* physx::NpFactory::createConstraint(
 // ---- createNpArticulation @ 0x012e064c ----
 physx::NpArticulation* physx::NpFactory::createNpArticulation()
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3e8; (void)audit_off_0;
-
   return poolConstruct<physx::NpArticulation>(mArticulationPool, 0x78);
 }
 
 // ---- createNpArticulationRC @ 0x012e0a10 ----
 physx::NpArticulationReducedCoordinate* physx::NpFactory::createNpArticulationRC()
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x6; (void)audit_off_0;
-
   return poolConstruct<physx::NpArticulationReducedCoordinate>(mArticulationRCPool, 0x84);
 }
 

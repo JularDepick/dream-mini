@@ -53,9 +53,40 @@ public:
   void updateKinematicPose();  // 0x0128bedc
   void updateWakeCounter(float, float, physx::Cm::SpatialVector const&);  // 0x0128b4a8
   void wakeUp();  // 0x0128d0ac
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0xb0];
+  // ---- fields (按本类函数体的访问点还原, 32 位镜像偏移) ----
+  unsigned char _unknown_0000[0x2c];  // +0x00..+0x2b vptr + Sc::ActorSim 基类区 (本批不展开)
+  unsigned int mSceneSlot;            // +0x2c Sc::Scene 4 字节槽 (侧表见 physx_ptr_slot.h)
+  unsigned char _unknown_0030[0x40];  // +0x30..+0x6f
+  float mSleepLinVelSq[3];            // +0x70..+0x7b 睡眠滤波线速度平方 (resetSleepFilter 清 0)
+  unsigned char _unknown_007c[4];     // +0x7c..+0x7f 本批无访问点
+  float mSleepAngVelSq[3];            // +0x80..+0x8b 睡眠滤波角速度平方 (resetSleepFilter 清 0)
+  unsigned char _unknown_008c[4];     // +0x8c..+0x8f 本批无访问点
+  unsigned int f0090_u32;             // +0x90 语义未定
+  unsigned short mBodyFlags;          // +0x94 postSetKinematicTarget 置 4 / 清 0x800
+  unsigned char mFlagChangePending;   // +0x96 postActorFlagChange 首字节置 1
+  unsigned char _unknown_0097[1];     // +0x97
+  unsigned char _unknown_0098[0x18];  // +0x98..+0xaf 生成侧的 0xb0 上界余量
 };
+
+// 32 位目标布局: 本类多态 (vtable 3 槽), 物理偏移比 32 位镜像多 sizeof(void*);
+// 字段偏移的 32 位真值在 layout32 上断言, 与 .cpp 里的访问点同源.
+#pragma pack(push, 1)
+struct physx_Sc_BodySim_layout32
+{
+  unsigned char _pad_0000[0x2c];
+  unsigned int mSceneSlot;
+  unsigned char _pad_0030[0x40];
+  float mSleepLinVelSq[3];
+  unsigned char _pad_007c[4];
+  float mSleepAngVelSq[3];
+  unsigned char _pad_008c[4];
+  unsigned int f0090_u32;
+  unsigned short mBodyFlags;
+  unsigned char mFlagChangePending;
+  unsigned char _pad_0097[1];
+  unsigned char _pad_0098[0x18];
+};
+#pragma pack(pop)
 }
 
 }

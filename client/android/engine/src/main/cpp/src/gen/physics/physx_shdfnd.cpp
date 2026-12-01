@@ -32,8 +32,12 @@ bool physx::shdfnd::TlsSetValue(unsigned int, unsigned int)
   return (bool)0;
 }
 
-void physx::shdfnd::atomicAdd(int volatile*, int)
+// ---- atomicAdd @ 0x016324d8
+// 原库: 尾调 __sync_add_and_fetch_4(p, v) 后直接返回 (push {r3,lr} / blx / pop {r3,pc}),
+//   即 "把 v 加到 *p 并返回新值".
+void physx::shdfnd::atomicAdd(int volatile* p, int v)
 {
+  __sync_add_and_fetch(const_cast<int*>(p), v);
 }
 
 void physx::shdfnd::atomicCompareExchange(int volatile*, int, int)
@@ -44,16 +48,23 @@ void physx::shdfnd::atomicCompareExchangePointer(void volatile**, void*, void*)
 {
 }
 
-void physx::shdfnd::atomicDecrement(int volatile*)
+// ---- atomicDecrement @ 0x016324c8
+// 原库: mov r1,#1; blx __sync_sub_and_fetch_4 —— 把 *p 减一并返回新值.
+void physx::shdfnd::atomicDecrement(int volatile* p)
 {
+  __sync_sub_and_fetch(const_cast<int*>(p), 1);
 }
 
 void physx::shdfnd::atomicExchange(int volatile*, int)
 {
 }
 
-void physx::shdfnd::atomicIncrement(int volatile*)
+// ---- atomicIncrement @ 0x016324b8
+// 原库: mov r1,#1; blx __sync_add_and_fetch_4 —— 把 *p 加一并返回新值.
+// 本函数是全库引用计数与唤醒计数的落点 (NpShape / NpMaterial / HeightField / ThreadImpl).
+void physx::shdfnd::atomicIncrement(int volatile* p)
 {
+  __sync_add_and_fetch(const_cast<int*>(p), 1);
 }
 
 int physx::shdfnd::atomicMax(int volatile*, int)

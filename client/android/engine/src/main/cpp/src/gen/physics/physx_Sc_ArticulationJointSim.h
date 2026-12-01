@@ -17,14 +17,36 @@ public:
   ArticulationJointSim(physx::Sc::ArticulationJointCore&, physx::Sc::ActorSim&, physx::Sc::ActorSim&);
   ~ArticulationJointSim();
   // ---- non-virtual member functions ----
-  undefined4 getChild();  // 0x012861b0
-  undefined4 getParent();  // 0x012861a8
+  undefined4 getChild() const;  // 0x012861b0 _ZNK
+  undefined4 getParent() const;  // 0x012861a8 _ZNK
   undefined4 onActivate_(void*);  // 0x01286200
   undefined4 onDeactivate_();  // 0x01286248
   void setDirty();  // 0x01286260
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x20];
+  // ---- fields (按本类构造/析构/onActivate_/onDeactivate_ 的访问点还原, 32 位镜像偏移) ----
+  unsigned int mParentSimSlot;        // +0x00 父 Sc::ActorSim 4 字节槽 (侧表见 physx_ptr_slot.h)
+  unsigned int mChildSimSlot;         // +0x04 子 Sc::ActorSim 4 字节槽
+  unsigned char _unknown_0008[0x0c];  // +0x08..+0x13 Sc::Interaction 基类区 (本批不展开)
+  unsigned char _unknown_0014[1];     // +0x14
+  unsigned char mStateFlags;          // +0x15 onActivate_ 置 0x20 / onDeactivate_ 清 0x20
+  unsigned char _unknown_0016[2];     // +0x16..+0x17
+  unsigned int mCoreSlot;             // +0x18 Sc::ArticulationJointCore 4 字节槽
+  unsigned char _unknown_001c[4];     // +0x1c..+0x1f 生成侧的 0x20 上界余量
 };
+
+// 32 位目标布局: 本类非多态, 逻辑偏移即物理偏移; sizeof 与逐槽偏移在 .cpp 里断言.
+#pragma pack(push, 1)
+struct physx_Sc_ArticulationJointSim_layout32
+{
+  unsigned int mParentSimSlot;
+  unsigned int mChildSimSlot;
+  unsigned char _pad_0008[0x0c];
+  unsigned char _pad_0014[1];
+  unsigned char mStateFlags;
+  unsigned char _pad_0016[2];
+  unsigned int mCoreSlot;
+  unsigned char _pad_001c[4];
+};
+#pragma pack(pop)
 }
 
 }

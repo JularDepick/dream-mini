@@ -141,9 +141,6 @@ void physx::Cct::BoxController::setUpDirection(physx::PxVec3 const&)
 // ---- getSlopeLimit @ 0x01400804 ----
 float physx::Cct::BoxController::getSlopeLimit()
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3e0; (void)audit_off_0;
-
   return mSlopeLimit;
 }
 
@@ -151,9 +148,6 @@ float physx::Cct::BoxController::getSlopeLimit()
 // 原库 __aeabi_fcmpgt(v, 0.0f): 只有 v > 0 才写.
 void physx::Cct::BoxController::setSlopeLimit(float slopeLimit)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3e0; (void)audit_off_0;
-
   if (slopeLimit > 0.0f)
   {
     mSlopeLimit = slopeLimit;
@@ -168,27 +162,18 @@ void physx::Cct::BoxController::invalidateCache()
 // 原库返回 +0x1e8 的 4 字节指针槽值 (不解引用).
 physx::PxScene* physx::Cct::BoxController::getScene()
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3e0; (void)audit_off_0;
-
   return static_cast<physx::PxScene*>(physx_rt::ptrSlotGet(mScene));
 }
 
 // ---- getUserData @ 0x01400838 ----
 void* physx::Cct::BoxController::getUserData()
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3e0; (void)audit_off_0;
-
   return physx_rt::ptrSlotGet(mUserData);
 }
 
 // ---- setUserData @ 0x01400840 ----
 void physx::Cct::BoxController::setUserData(void* userData)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3e0; (void)audit_off_0;
-
   physx_rt::ptrSlotSet(mUserData, userData);
 }
 

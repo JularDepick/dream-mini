@@ -8,9 +8,6 @@ MainTreeCapsuleOverlapCompoundPrunerCallback::MainTreeCapsuleOverlapCompoundPrun
 // ---- ~MainTreeCapsuleOverlapCompoundPrunerCallback @ 0x0137f194
 MainTreeCapsuleOverlapCompoundPrunerCallback::~MainTreeCapsuleOverlapCompoundPrunerCallback()
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-
   return;
 }
 

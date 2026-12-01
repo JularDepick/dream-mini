@@ -47,7 +47,9 @@ public:
   void update();  // 0x01317800
   void updateObjects(physx::Bp::BroadPhaseUpdateData const&);  // 0x01318a54
   // ---- fields (按本类函数体的立即数还原, 32 位镜像偏移) ----
-  unsigned char _unknown_0004[0x60];  // +0x04..+0x63 本批无访问点 (+0x58 是 MBP_Manager 槽, 未展开)
+  unsigned char _unknown_0004[0x54];  // +0x04..+0x57 本批无访问点
+  unsigned int mMbpSlot;              // +0x58 MBP::MBP 管理器 4 字节槽 (侧表见 physx_ptr_slot.h)
+  unsigned char _unknown_005c[8];     // +0x5c..+0x63
   unsigned int mCreatedPairs;         // +0x64 新建对数组槽
   unsigned int mNbCreatedPairs;       // +0x68
   unsigned char _unknown_006c[4];     // +0x6c
@@ -61,7 +63,9 @@ public:
 struct physx_Bp_BroadPhaseMBP_layout32
 {
   unsigned char _pad_0000[4];
-  unsigned char _pad_0004[0x60];
+  unsigned char _pad_0004[0x54];
+  unsigned int mMbpSlot;
+  unsigned char _pad_005c[8];
   unsigned int mCreatedPairs;
   unsigned int mNbCreatedPairs;
   unsigned char _pad_006c[4];

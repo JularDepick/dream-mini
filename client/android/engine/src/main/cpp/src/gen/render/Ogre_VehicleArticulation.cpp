@@ -40,9 +40,14 @@ void Ogre::VehicleArticulation::getVelocity()
 {
 }
 
-int Ogre::VehicleArticulation::getWheel(int)
+// ---- getWheel @ 00e32524
+int Ogre::VehicleArticulation::getWheel(int index)
 {
-  return (int)0;
+  unsigned int count = (((int)this->f001c_ptr - (int)this->f0018_ptr) >> 2) * -0x33333333;
+  if (index < 0 || (unsigned int)index >= count) {
+    return 0;
+  }
+  return (int)this->f0018_ptr + index * 0x14;
 }
 
 void Ogre::VehicleArticulation::init(physx::PxPhysics*)

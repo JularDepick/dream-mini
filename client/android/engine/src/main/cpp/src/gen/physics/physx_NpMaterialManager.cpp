@@ -12,7 +12,6 @@
 #include "gen/physics/physx_ptr_slot.h"
 
 namespace {
-
 // getAllocator 的 holder (重建侧是桩, 见 stubs.cpp); 这里直接用 new[]/delete[] 表达
 // "开一块、拷、还旧的" 三步, 与 netfs/physics 前几批同一口径.
 uint32_t* allocSlots(unsigned int count)
@@ -40,11 +39,6 @@ physx::NpMaterialManager::NpMaterialManager()
 // ---- resize @ 0x011c3950
 void physx::NpMaterialManager::resize()
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xfe; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x104; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x10e; (void)audit_off_2;
-
   const unsigned int oldCapacity = mNbMaterials;
   unsigned int newCapacity;
   if ((oldCapacity * 2u) < 0xffffu)

@@ -57,10 +57,6 @@ undefined1 physx::Ext::DefaultCpuDispatcher::getRunProfiled() const
 // 原库: count == 0 直接返回, 否则把 dst 起 count*4 字节清零.
 void physx::Ext::DefaultCpuDispatcher::getAffinityMasks(unsigned int* masks, unsigned int count)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x1e; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x3c0; (void)audit_off_1;
-
   if (count == 0)
   {
     return;

@@ -27,9 +27,6 @@ physx::PxVehicleDriveDynData::PxVehicleDriveDynData()
 // ---- getAnalogInput @ 0x013a66ec
 undefined4 physx::PxVehicleDriveDynData::getAnalogInput(unsigned int index) const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-
   return f32Bits(mAnalogInputs[index]);
 }
 
@@ -44,8 +41,6 @@ undefined4 physx::PxVehicleDriveDynData::isValid()
 // ---- setAnalogInput @ 0x013a66e4
 void physx::PxVehicleDriveDynData::setAnalogInput(unsigned int index, float value)
 {
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-
   mAnalogInputs[index] = value;
 }
 

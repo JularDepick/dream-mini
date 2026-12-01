@@ -34,9 +34,13 @@ undefined4 Ogre::OGLIndexBuffer::onResetDevice()
   return (undefined4)0;
 }
 
+// ---- isVaild @ 00f868bc
 bool Ogre::OGLIndexBuffer::isVaild()
 {
-  return (bool)0;
+  if ((int)this->f0020_u32 == 0) {
+    return (int)this->f0028_u32 != 0;
+  }
+  return true;
 }
 
 static_assert(sizeof(Ogre::Ogre_OGLIndexBuffer_layout32) == 44, "sizeof mismatch for Ogre::OGLIndexBuffer");

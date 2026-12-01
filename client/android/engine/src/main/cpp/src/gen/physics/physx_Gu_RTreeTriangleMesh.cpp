@@ -106,10 +106,6 @@ void physx::Gu::RTreeTriangleMesh::onRefCountZero()
 // ---- getMidphaseID @ 0x01567538 ----
 undefined4 physx::Gu::RTreeTriangleMesh::getMidphaseID()
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x7c; (void)audit_off_1;
-
   return (undefined4)0;
 }
 

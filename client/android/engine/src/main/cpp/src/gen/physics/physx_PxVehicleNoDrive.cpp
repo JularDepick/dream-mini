@@ -73,27 +73,18 @@ void physx::PxVehicleNoDrive::getBinaryMetaData(physx::PxOutputStream&)
 // ---- getBrakeTorque @ 0x013f95d8 ----
 undefined4 physx::PxVehicleNoDrive::getBrakeTorque(unsigned int id)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3c0; (void)audit_off_0;
-
   return *reinterpret_cast<const unsigned int*>(static_cast<const float*>(physx_rt::ptrSlotGet(mBrakeTorques)) + id);
 }
 
 // ---- getDriveTorque @ 0x013f95e4 ----
 undefined4 physx::PxVehicleNoDrive::getDriveTorque(unsigned int id)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3c0; (void)audit_off_0;
-
   return *reinterpret_cast<const unsigned int*>(static_cast<const float*>(physx_rt::ptrSlotGet(mDriveTorques)) + id);
 }
 
 // ---- getSteerAngle @ 0x013f95f0 ----
 undefined4 physx::PxVehicleNoDrive::getSteerAngle(unsigned int id)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3c0; (void)audit_off_0;
-
   return *reinterpret_cast<const unsigned int*>(static_cast<const float*>(physx_rt::ptrSlotGet(mSteerAngles)) + id);
 }
 
@@ -111,27 +102,18 @@ undefined4 physx::PxVehicleNoDrive::isValid()
 // ---- setBrakeTorque @ 0x013f95b4 ----
 void physx::PxVehicleNoDrive::setBrakeTorque(unsigned int id, float torque)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3c0; (void)audit_off_0;
-
   static_cast<float*>(physx_rt::ptrSlotGet(mBrakeTorques))[id] = torque;
 }
 
 // ---- setDriveTorque @ 0x013f95c0 ----
 void physx::PxVehicleNoDrive::setDriveTorque(unsigned int id, float torque)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3c0; (void)audit_off_0;
-
   static_cast<float*>(physx_rt::ptrSlotGet(mDriveTorques))[id] = torque;
 }
 
 // ---- setSteerAngle @ 0x013f95cc ----
 void physx::PxVehicleNoDrive::setSteerAngle(unsigned int id, float angle)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3c0; (void)audit_off_0;
-
   static_cast<float*>(physx_rt::ptrSlotGet(mSteerAngles))[id] = angle;
 }
 

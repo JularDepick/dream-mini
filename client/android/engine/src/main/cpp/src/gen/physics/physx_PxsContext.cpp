@@ -79,9 +79,6 @@ void physx::PxsContext::getManagerTouchEventCount(int*, int*, int*)
 // ---- getVisualizationParameter @ 0x012fd5d0
 undefined4 physx::PxsContext::getVisualizationParameter(physx::PxVisualizationParameter::Enum param) const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x408; (void)audit_off_0;
-
   return f32Bits(mVisualizationParams[param]);
 }
 
@@ -102,8 +99,6 @@ void physx::PxsContext::secondPassUpdateContactManager(float, physx::PxBaseTask*
 void physx::PxsContext::setContactDistance(
     _cg_tmpl_physx_shdfnd_Array_float_physx_shdfnd_VirtualAllocator* contactDistance)
 {
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x71c; (void)audit_off_0;
-
   physx_rt::ptrSlotSet(mContactDistanceArray, contactDistance);
 }
 
@@ -119,8 +114,6 @@ void physx::PxsContext::setScratchBlock(void*, unsigned int)
 // ---- setVisualizationParameter @ 0x012fd5dc
 void physx::PxsContext::setVisualizationParameter(physx::PxVisualizationParameter::Enum param, float value)
 {
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x408; (void)audit_off_0;
-
   mVisualizationParams[param] = value;
 }
 

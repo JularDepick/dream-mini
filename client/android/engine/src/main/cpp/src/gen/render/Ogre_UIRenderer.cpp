@@ -123,10 +123,14 @@ int Ogre::UIRenderer::AddTextureRes(char const*, Ogre::Texture*, int*, int*, Ogr
   return (int)0;
 }
 
-undefined4 Ogre::UIRenderer::getTextureByHandle(void*)
+// ---- getTextureByHandle @ 00ef84a0
+undefined4 Ogre::UIRenderer::getTextureByHandle(void* handle)
 
 {
-  return (undefined4)0;
+  if (handle == 0) {
+    return 0;
+  }
+  return *reinterpret_cast<unsigned int*>((char*)handle + 8);
 }
 
 void Ogre::UIRenderer::rebindTexture(void*, Ogre::Texture*)
@@ -386,10 +390,14 @@ void Ogre::UIRenderer::forceLoadTexture(void*, bool)
 {
 }
 
-undefined4 Ogre::UIRenderer::getUIResTexture(void*)
+// ---- getUIResTexture @ 00efac54
+undefined4 Ogre::UIRenderer::getUIResTexture(void* handle)
 
 {
-  return (undefined4)0;
+  if (handle == 0) {
+    return 0;
+  }
+  return *reinterpret_cast<unsigned int*>((char*)handle + 8);
 }
 
 int Ogre::UIRenderer::getUITargetEffect(char const*)

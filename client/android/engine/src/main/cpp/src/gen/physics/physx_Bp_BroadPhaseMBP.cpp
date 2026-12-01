@@ -1,6 +1,7 @@
 // class: physx::Bp::BroadPhaseMBP
 // 依据: temp/trials/decompile-all/out/physx__Bp__BroadPhaseMBP.c (0x01314b98..0x0131781c).
 #include "gen/physics/physx_Bp_BroadPhaseMBP.h"
+#include "gen/physics/physx_ptr_slot.h"
 
 namespace {
 // PxBroadPhaseCaps 在 gen/types.h 只有前置声明; 按原库写点取视图.
@@ -34,9 +35,12 @@ void physx::Bp::BroadPhaseMBP::getCaps(physx::PxBroadPhaseCaps& caps) const
   view.needBroadphaseBounds = 1;
 }
 
+// ---- getNbRegions @ 0x01314cc8
+// 原库: **(dword**)(this+0x58) —— 先取 +0x58 槽里的 MBP 管理器, 再取它的首 dword (区域数).
 undefined4 physx::Bp::BroadPhaseMBP::getNbRegions() const
 {
-  return (undefined4)0;
+  const unsigned int* mbp = static_cast<const unsigned int*>(physx_rt::ptrSlotGet(mMbpSlot));
+  return *mbp;
 }
 
 void physx::Bp::BroadPhaseMBP::getRegions(physx::PxBroadPhaseRegionInfo*, unsigned int, unsigned int) const
@@ -53,14 +57,20 @@ undefined4 physx::Bp::BroadPhaseMBP::removeRegion(unsigned int)
   return (undefined4)0;
 }
 
+// ---- getNbOutOfBoundsObjects @ 0x01314e38
+// 原库: 取 MBP 管理器 +0x1070 的 dword (越界对象数).
 undefined4 physx::Bp::BroadPhaseMBP::getNbOutOfBoundsObjects() const
 {
-  return (undefined4)0;
+  const unsigned char* mbp = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mMbpSlot));
+  return *reinterpret_cast<const unsigned int*>(mbp + 0x1070);
 }
 
+// ---- getOutOfBoundsObjects @ 0x01314e48
+// 原库: 取 MBP 管理器 +0x106c 的 dword (越界对象数组槽).
 undefined4 physx::Bp::BroadPhaseMBP::getOutOfBoundsObjects() const
 {
-  return (undefined4)0;
+  const unsigned char* mbp = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mMbpSlot));
+  return *reinterpret_cast<const unsigned int*>(mbp + 0x106c);
 }
 
 // ---- getType @ 0x01314b98
@@ -139,9 +149,12 @@ void physx::Bp::BroadPhaseMBP::allocateMappingArray(unsigned int)
 {
 }
 
+// ---- getCurrentNbPairs @ 0x0131781c
+// 原库: 取 MBP 管理器 +0x2c 的 dword (当前对数).
 undefined4 physx::Bp::BroadPhaseMBP::getCurrentNbPairs() const
 {
-  return (undefined4)0;
+  const unsigned char* mbp = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mMbpSlot));
+  return *reinterpret_cast<const unsigned int*>(mbp + 0x2c);
 }
 
 int physx::Bp::BroadPhaseMBP::postUpdate()
@@ -166,6 +179,7 @@ void physx::Bp::BroadPhaseMBP::updateObjects(physx::Bp::BroadPhaseUpdateData con
 }
 
 static_assert(sizeof(physx::Bp::physx_Bp_BroadPhaseMBP_layout32) == 0x90, "sizeof mismatch for physx::Bp::BroadPhaseMBP");
+static_assert(offsetof(physx::Bp::physx_Bp_BroadPhaseMBP_layout32, mMbpSlot) == 0x58, "offset mismatch");
 static_assert(offsetof(physx::Bp::physx_Bp_BroadPhaseMBP_layout32, mCreatedPairs) == 0x64, "offset mismatch");
 static_assert(offsetof(physx::Bp::physx_Bp_BroadPhaseMBP_layout32, mNbCreatedPairs) == 0x68, "offset mismatch");
 static_assert(offsetof(physx::Bp::physx_Bp_BroadPhaseMBP_layout32, mDeletedPairs) == 0x70, "offset mismatch");

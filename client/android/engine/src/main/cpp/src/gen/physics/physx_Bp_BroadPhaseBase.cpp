@@ -62,19 +62,11 @@ undefined4 physx::Bp::BroadPhaseBase::removeRegion(unsigned int)
 // ---- getNbOutOfBoundsObjects @ 0x01306efc
 undefined4 physx::Bp::BroadPhaseBase::getNbOutOfBoundsObjects() const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x54; (void)audit_off_1;
-
   return 0;
 }
 
 // ---- getOutOfBoundsObjects @ 0x01306f04
 undefined4 physx::Bp::BroadPhaseBase::getOutOfBoundsObjects() const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x54; (void)audit_off_1;
-
   return 0;
 }

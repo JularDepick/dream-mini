@@ -19,7 +19,6 @@
 #include "gen/physics/physx_shdfnd.h"
 
 namespace {
-
 inline unsigned int alignUp(unsigned int address, unsigned int alignment)
 {
   return (address + alignment - 1u) & (0u - alignment);
@@ -80,10 +79,6 @@ physx::Cm::FlushPool::~FlushPool()
 // 新偏移 = size + offset + pad; 尺寸本身不参与对齐, 只有下一次分配的起点会被抬到对齐边界.
 void* physx::Cm::FlushPool::allocateNotThreadSafe(unsigned int size, unsigned int alignment)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x16; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x1e; (void)audit_off_1;
-
   const unsigned int* blocks = static_cast<const unsigned int*>(physx_rt::ptrSlotGet(mBlocks.mData));
   unsigned int blockAddress = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(physx_rt::ptrSlotGet(blocks[mCurrentBlock])));
   unsigned int offset = mCurrentByteOffset;

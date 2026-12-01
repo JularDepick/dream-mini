@@ -17,7 +17,6 @@
 #include "gen/physics/physx_ptr_slot.h"
 
 namespace {
-
 // 车轮块元素步长 (原库立即数 0x1c0 = sizeof(PxVehicleWheels4DynData))
 const unsigned int kWheels4Stride = 0x1c0;
 
@@ -63,9 +62,6 @@ void physx::PxVehicleWheelsDynData::getBinaryMetaData(physx::PxOutputStream&)
 // 原库固定返回 1 (mov r0,#1; bx lr).
 undefined4 physx::PxVehicleWheelsDynData::isValid() const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3e0; (void)audit_off_0;
-
   return 1;
 }
 
@@ -73,9 +69,6 @@ undefined4 physx::PxVehicleWheelsDynData::isValid() const
 // 原库: *(int*)(*(this+4) + 4) = fn. +0x04 是 shader 数据块的 4 字节指针槽.
 void physx::PxVehicleWheelsDynData::setTireForceShaderFunction(physx::PxVehicleTireForceShaderFunction fn)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xc; (void)audit_off_0;
-
   unsigned int* block = static_cast<unsigned int*>(physx_rt::ptrSlotGet(mTireForceShaderData));
   if (block == 0)
   {
@@ -90,9 +83,6 @@ void physx::PxVehicleWheelsDynData::setTireForceShaderFunction(physx::PxVehicleT
 // (块内 +0x00 = 数据数组指针槽, +0x04 = 着色函数指针, 见 setTireForceShaderFunction)
 void physx::PxVehicleWheelsDynData::setTireForceShaderData(unsigned int index, void const* data)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x8; (void)audit_off_0;
-
   unsigned int* block = static_cast<unsigned int*>(physx_rt::ptrSlotGet(mTireForceShaderData));
   if (block == 0)
   {
@@ -179,9 +169,6 @@ float physx::PxVehicleWheelsDynData::getWheelRotationAngle(unsigned int wheel) c
 // 原库: *(int*)(*(int*)(this+8) + index*4) = p.
 void physx::PxVehicleWheelsDynData::setUserData(unsigned int index, void* p)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3c0; (void)audit_off_0;
-
   unsigned int* slots = static_cast<unsigned int*>(physx_rt::ptrSlotGet(mUserData));
   if (slots == 0)
   {
@@ -193,9 +180,6 @@ void physx::PxVehicleWheelsDynData::setUserData(unsigned int index, void* p)
 // ---- getUserData @ 0x013f22b0
 undefined4 physx::PxVehicleWheelsDynData::getUserData(unsigned int index) const
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3c0; (void)audit_off_0;
-
   const unsigned int* slots = static_cast<const unsigned int*>(physx_rt::ptrSlotGet(mUserData));
   if (slots == 0)
   {

@@ -28,11 +28,6 @@ physx::PxsContactManager::~PxsContactManager()
 // ---- resetCachedState @ 0x012fcce4
 void physx::PxsContactManager::resetCachedState()
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x20; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x24; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x2a; (void)audit_off_2;
-
   mCachedStateWord1 = 0;
   mCachedStateFlag = 0;
   mCachedStateWord0 = 0;
@@ -42,10 +37,6 @@ void physx::PxsContactManager::resetCachedState()
 // ---- resetFrictionCachedState @ 0x012fccf8
 void physx::PxsContactManager::resetFrictionCachedState()
 {
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x20; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x24; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x2a; (void)audit_off_2;
-
   mCachedStateWord1 = 0;
   mCachedStateFlag = 0;
   mCachedStateWord0 = 0;
@@ -55,8 +46,6 @@ void physx::PxsContactManager::resetFrictionCachedState()
 // ---- setCCD @ 0x012fccc8
 void physx::PxsContactManager::setCCD(bool enable)
 {
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x8; (void)audit_off_0;
-
   if (!enable)
   {
     mFlags = mFlags & 0xfffffff9u;
