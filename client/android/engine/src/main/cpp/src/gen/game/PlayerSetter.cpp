@@ -63,6 +63,7 @@ uint PlayerSetter::setBaseModelDataById(_cg_tmpl_std_basic_string_char_std_char_
   return (uint)0;
 }
 
+// ---- setCustomFuncState @ 0079e3d0
 void PlayerSetter::setCustomFuncState(int arg1, bool arg2)
 {
   if ((arg2 == 0))
@@ -77,6 +78,7 @@ void PlayerSetter::setCustomFuncState(int arg1, bool arg2)
   return;
 }
 
+// ---- setPermitState @ 0079e3b0
 void PlayerSetter::setPermitState(int arg1, bool arg2)
 {
   if ((arg2 == 0))

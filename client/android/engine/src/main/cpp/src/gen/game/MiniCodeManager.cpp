@@ -43,6 +43,7 @@ undefined4 MiniCodeManager::getRTInputMode()
   return (undefined4)0;
 }
 
+// ---- allowFlying @ 00fc6e48
 void MiniCodeManager::allowFlying(bool arg1)
 {
   f0026_u8 = arg1;
@@ -307,24 +308,28 @@ void MiniCodeManager::setAutoSaveFlagLong(bool)
 {
 }
 
+// ---- setChannel @ 00fc4bbc
 void MiniCodeManager::setChannel(int arg1)
 {
   f0040_u32 = arg1;
   return;
 }
 
+// ---- setJimuRunning @ 00fc55cc
 void MiniCodeManager::setJimuRunning(bool arg1)
 {
   f000c_u8 = arg1;
   return;
 }
 
+// ---- setMapLoadingState @ 00fc55d0
 void MiniCodeManager::setMapLoadingState(int arg1)
 {
   f0054_u32 = arg1;
   return;
 }
 
+// ---- setMouseFilter @ 00fc55d4
 void MiniCodeManager::setMouseFilter(bool arg1, int arg2)
 {
   if ((arg2 == 0))
@@ -345,6 +350,7 @@ void MiniCodeManager::setMouseFilter(bool arg1, int arg2)
   return;
 }
 
+// ---- setPlayerBackpackPriority @ 00fc572c
 void MiniCodeManager::setPlayerBackpackPriority(int arg1)
 {
   f0128_u32 = arg1;
@@ -373,6 +379,7 @@ void MiniCodeManager::setRTInputMode(int, bool)
 {
 }
 
+// ---- setRenderTexBuff @ 00fc683c
 void MiniCodeManager::setRenderTexBuff(char* arg1, int arg2)
 {
   f0108_u32 = (uint32_t)(uintptr_t)arg1;
@@ -388,6 +395,7 @@ void MiniCodeManager::setTime(float)
 {
 }
 
+// ---- setTimerId @ 00fc5680
 void MiniCodeManager::setTimerId(int arg1)
 {
   f00c8_u32 = arg1;
@@ -402,6 +410,7 @@ void MiniCodeManager::setWeather(int)
 {
 }
 
+// ---- setWindowState @ 00fc643c
 void MiniCodeManager::setWindowState(int arg1)
 {
   uint32_t uVar1 = 0;

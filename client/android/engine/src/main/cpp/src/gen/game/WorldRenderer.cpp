@@ -23,6 +23,7 @@ void WorldRenderer::addShadow(WCoord const&, int, float)
 {
 }
 
+// ---- clearWireBlock @ 009efdcc
 void WorldRenderer::clearWireBlock()
 {
   if ((((int32_t)f0008_ptr) != 0))

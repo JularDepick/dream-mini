@@ -37,6 +37,7 @@ void LineShape::CopyMembers(LineShape*)
 {
 }
 
+// ---- SetCircle @ 00f26d8c
 void LineShape::SetCircle(int arg1, int arg2, int arg3)
 {
   f00a0_u32 = 2;
@@ -51,6 +52,7 @@ void LineShape::SetColor(int, int, int, int)
 {
 }
 
+// ---- SetLine @ 00f26d6c
 void LineShape::SetLine(int arg1, int arg2, int arg3, int arg4)
 {
   f00a0_u32 = 1;

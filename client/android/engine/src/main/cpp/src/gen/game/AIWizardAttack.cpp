@@ -23,6 +23,7 @@ void AIWizardAttack::continueRun()
 {
 }
 
+// ---- start @ 006beb44
 void AIWizardAttack::start()
 {
   f001c_u32 = 0;

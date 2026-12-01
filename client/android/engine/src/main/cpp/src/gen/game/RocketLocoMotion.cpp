@@ -26,6 +26,7 @@ void RocketLocoMotion::update(float)
 {
 }
 
+// ---- getRotation @ 00d11b94
 void RocketLocoMotion::getRotation(Ogre::Quaternion& arg1)
 {
   (((uint32_t *)&arg1)[0]) = f0128_u32;

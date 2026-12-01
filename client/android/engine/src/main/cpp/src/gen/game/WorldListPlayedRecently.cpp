@@ -24,6 +24,7 @@ int WorldListPlayedRecently::GetWorldListRecentlyNum()
   return (int)0;
 }
 
+// ---- ResetDirtyFlag @ 00a53ef8
 void WorldListPlayedRecently::ResetDirtyFlag()
 {
   f000c_u8 = 1;

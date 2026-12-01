@@ -56,6 +56,7 @@ void BlockBed::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, floa
 {
 }
 
+// ---- ignoreCheckUpBlockWhenNotify @ 006bfa08
 void BlockBed::ignoreCheckUpBlockWhenNotify(bool arg1)
 {
   f00a8_u8 = arg1;

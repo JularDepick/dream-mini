@@ -35,6 +35,7 @@ void BlockMesh::checkMaterial()
 {
 }
 
+// ---- setCenter @ 00784e9c
 void BlockMesh::setCenter(Ogre::Vector3 const& arg1)
 {
   f0140_u32 = (*(uint32_t *)&arg1);
@@ -47,6 +48,7 @@ void BlockMesh::setLightDir(Ogre::Vector3 const&)
 {
 }
 
+// ---- setReplaceTex @ 00784eb0
 void BlockMesh::setReplaceTex(Ogre::Texture* arg1)
 {
   f015c_u32 = (uint32_t)(uintptr_t)arg1;

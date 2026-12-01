@@ -27,6 +27,7 @@ void MobSpawnerBase::onEnterWorld(World*)
 {
 }
 
+// ---- onLeaveWorld @ 0072a708
 void MobSpawnerBase::onLeaveWorld()
 {
   if ((((int32_t)f002c_u32) != 0))

@@ -44,6 +44,7 @@ void MechaLocoMotion::sendMechaMotionToClient(int)
 {
 }
 
+// ---- setEnd @ 00d07bd0
 void MechaLocoMotion::setEnd(bool arg1)
 {
   f0144_u8 = arg1;

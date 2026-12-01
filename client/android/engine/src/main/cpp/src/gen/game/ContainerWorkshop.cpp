@@ -115,6 +115,7 @@ undefined4 ContainerWorkshop::getVehicleBuildInfo()
   return (undefined4)0;
 }
 
+// ---- VehicleCentroidDisplay @ 0070f004
 void ContainerWorkshop::VehicleCentroidDisplay(bool arg1)
 {
   f0224_u8 = arg1;

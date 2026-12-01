@@ -98,6 +98,7 @@ void BlockScene::onCullForMinimap(Ogre::Camera*, WCoord const&, int)
 {
 }
 
+// ---- setAmbientColor @ 00de5794
 void BlockScene::setAmbientColor(Ogre::ColourValue const& arg1)
 {
   uint32_t uVar1 = 0;
@@ -117,6 +118,7 @@ void BlockScene::setBackground(Ogre::RenderableObject*)
 {
 }
 
+// ---- setFogColor @ 00de558c
 void BlockScene::setFogColor(Ogre::ColourValue const& arg1)
 {
   uint32_t uVar1 = 0;
@@ -136,6 +138,7 @@ void BlockScene::setFogRange(float, float)
 {
 }
 
+// ---- setSkyLightColor @ 00de573c
 void BlockScene::setSkyLightColor(Ogre::ColourValue const& arg1)
 {
   uint32_t uVar1 = 0;
@@ -153,6 +156,7 @@ void BlockScene::setSkyLightDir(Ogre::Vector3 const&)
 {
 }
 
+// ---- setTorchLightColor @ 00de5784
 void BlockScene::setTorchLightColor(Ogre::ColourValue const& arg1)
 {
   uint32_t uVar1 = 0;

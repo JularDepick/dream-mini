@@ -65,6 +65,7 @@ undefined4 CTriggerAreaToolManager::GetWorldID()
   return (undefined4)0;
 }
 
+// ---- Init @ 00e2edf8
 void CTriggerAreaToolManager::Init(int arg1, int arg2)
 {
   f000c_u32 = arg1;
@@ -106,6 +107,7 @@ void CTriggerAreaToolManager::SetColorId(int, int)
 {
 }
 
+// ---- SetDirtyState @ 00e2efbc
 void CTriggerAreaToolManager::SetDirtyState(bool arg1)
 {
   f0060_u8 = arg1;
@@ -124,6 +126,7 @@ void CTriggerAreaToolManager::UpdateRect(World*, unsigned int)
 {
 }
 
+// ---- gotoToolMode @ 00e2efc4
 void CTriggerAreaToolManager::gotoToolMode()
 {
   f0050_u32 = 0;

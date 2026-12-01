@@ -23,6 +23,7 @@ void AIRandomFly::continueRun()
 {
 }
 
+// ---- start @ 006b8f7c
 void AIRandomFly::start()
 {
   int32_t iVar1 = 0;
@@ -36,6 +37,7 @@ void AIRandomFly::start()
   return;
 }
 
+// ---- reset @ 006b8fb0
 void AIRandomFly::reset()
 {
   uint32_t uVar1 = 0;

@@ -85,6 +85,7 @@ void WorldSignsContainer::init()
 {
 }
 
+// ---- setFontColor @ 0070be78
 void WorldSignsContainer::setFontColor(int arg1, int arg2, int arg3)
 {
   f005d_u8 = arg2;

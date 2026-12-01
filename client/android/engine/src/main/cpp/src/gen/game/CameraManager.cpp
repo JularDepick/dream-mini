@@ -63,6 +63,7 @@ void CameraManager::setCameraTransform(int, int, int, float, float, float)
 {
 }
 
+// ---- setSensitivity @ 0072a924
 void CameraManager::setSensitivity(int arg1)
 {
   f001c_u32 = arg1;

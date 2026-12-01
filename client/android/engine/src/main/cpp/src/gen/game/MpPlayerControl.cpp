@@ -295,6 +295,7 @@ void MpPlayerControl::tryCarryActor(ClientActor*, WCoord)
 {
 }
 
+// ---- setRefreshType @ 00aae108
 void MpPlayerControl::setRefreshType(int arg1)
 {
   if ((((int32_t)f0800_u32) < arg1))

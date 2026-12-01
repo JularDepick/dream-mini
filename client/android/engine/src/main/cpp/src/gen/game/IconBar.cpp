@@ -54,6 +54,7 @@ void IconBar::CopyMembers(IconBar*)
 {
 }
 
+// ---- SetBackgroundIcon @ 00f1f3bc
 void IconBar::SetBackgroundIcon(int arg1)
 {
   f01a4_u32 = arg1;
@@ -64,6 +65,7 @@ void IconBar::SetCurValue(float, bool, float, int)
 {
 }
 
+// ---- ShowSpecialIcon @ 00f1f580
 void IconBar::ShowSpecialIcon(bool arg1)
 {
   if ((f01cc_u8 != arg1))

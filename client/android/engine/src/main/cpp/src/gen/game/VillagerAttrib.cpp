@@ -39,6 +39,7 @@ void VillagerAttrib::addExtremisVal(short)
 {
 }
 
+// ---- addHugger @ 00cc2a60
 void VillagerAttrib::addHugger(short arg1)
 {
   f00be_u16 = (arg1 + ((int16_t)f00be_u16));
@@ -57,6 +58,7 @@ void VillagerAttrib::setExtremisVal(short)
 {
 }
 
+// ---- setHugger @ 00cc2a6c
 void VillagerAttrib::setHugger(short arg1)
 {
   f00be_u16 = arg1;

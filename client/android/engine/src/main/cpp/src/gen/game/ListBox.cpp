@@ -65,12 +65,14 @@ void ListBox::SetFilterFunc(char const*)
 {
 }
 
+// ---- SetGroupHeaderHeight @ 00f279ec
 void ListBox::SetGroupHeaderHeight(int arg1)
 {
   f017c_u32 = arg1;
   return;
 }
 
+// ---- SetItemHeight @ 00f27a10
 void ListBox::SetItemHeight(int arg1)
 {
   f0168_u32 = arg1;

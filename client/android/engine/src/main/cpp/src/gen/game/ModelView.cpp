@@ -63,6 +63,7 @@ void ModelView::addBackgroundEffect(char const*, float, float, float)
 {
 }
 
+// ---- bindActorToAnchor @ 00f2b6b4
 void ModelView::bindActorToAnchor(int arg1, int arg2)
 {
   if ((arg2 < 6))
@@ -126,6 +127,7 @@ undefined4 ModelView::getCameraPitch()
   return (undefined4)0;
 }
 
+// ---- getCameraPosition @ 00f2b834
 void ModelView::getCameraPosition(int& arg1, int& arg2, int& arg3)
 {
   int32_t iVar1 = 0;
@@ -228,6 +230,7 @@ void ModelView::resetScale()
 {
 }
 
+// ---- setActorCollide @ 00f2b630
 void ModelView::setActorCollide(bool arg1, int arg2)
 {
   if ((arg2 < 6))
@@ -269,6 +272,7 @@ void ModelView::setCameraAngle(float, float, float)
 {
 }
 
+// ---- setCameraFov @ 00f2ba88
 void ModelView::setCameraFov(float arg1)
 {
   (*(uint32_t *)((char *)(uintptr_t)f016c_ptr + 0xfc)) = rb_fb(arg1);
@@ -299,6 +303,7 @@ void ModelView::setCustomActorPosition(float, float, float, int)
 {
 }
 
+// ---- setIsNeedRealFullScreen @ 00f2c91c
 void ModelView::setIsNeedRealFullScreen(bool arg1)
 {
   f02f4_u8 = arg1;
@@ -317,6 +322,7 @@ void ModelView::setRootNode(Ogre::MovableObject*, int)
 {
 }
 
+// ---- setRotateAngle @ 00f2b024
 void ModelView::setRotateAngle(float arg1, int arg2)
 {
   if ((arg2 < 6))
@@ -326,6 +332,7 @@ void ModelView::setRotateAngle(float arg1, int arg2)
   return;
 }
 
+// ---- setRotateSpeed @ 00f2b010
 void ModelView::setRotateSpeed(float arg1, int arg2)
 {
   if ((arg2 < 6))

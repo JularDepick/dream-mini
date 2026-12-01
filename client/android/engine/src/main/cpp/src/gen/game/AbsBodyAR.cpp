@@ -194,6 +194,7 @@ undefined4 AbsBodyAR::newSkinActorBody(int)
   return (undefined4)0;
 }
 
+// ---- onCompleteInsertingRecordedKeyFrames @ 00fa8db8
 void AbsBodyAR::onCompleteInsertingRecordedKeyFrames()
 {
   f01d9_u8 = 1;
@@ -256,6 +257,7 @@ void AbsBodyAR::setAnimName(_cg_tmpl_std_basic_string_char_std_char_traits_char_
 {
 }
 
+// ---- setAnimTypeId @ 00fa7b08
 void AbsBodyAR::setAnimTypeId(int const& arg1)
 {
   f01c4_u32 = (*(uint32_t *)&arg1);
@@ -266,6 +268,7 @@ void AbsBodyAR::setCurLoopPlayingRow(int)
 {
 }
 
+// ---- setDataInput @ 00fa7f6c
 void AbsBodyAR::setDataInput(bool arg1)
 {
   f01dc_u8 = arg1;
@@ -288,6 +291,7 @@ void AbsBodyAR::setModelData(ActorBody*)
 {
 }
 
+// ---- setSDKPointsFittingCount @ 00fa81b4
 void AbsBodyAR::setSDKPointsFittingCount(int arg1)
 {
   if ((((int32_t)f0080_u32) != 0))
@@ -297,6 +301,7 @@ void AbsBodyAR::setSDKPointsFittingCount(int arg1)
   return;
 }
 
+// ---- setSDKPointsFittingMaxRMSE @ 00fa81d8
 void AbsBodyAR::setSDKPointsFittingMaxRMSE(float arg1)
 {
   if ((((int32_t)f0080_u32) != 0))
@@ -306,12 +311,14 @@ void AbsBodyAR::setSDKPointsFittingMaxRMSE(float arg1)
   return;
 }
 
+// ---- setShowSDKData @ 00fa7f10
 void AbsBodyAR::setShowSDKData(bool arg1)
 {
   f01db_u8 = arg1;
   return;
 }
 
+// ---- setSimplifyRecordingTick @ 00fa7f08
 void AbsBodyAR::setSimplifyRecordingTick(bool arg1)
 {
   f01da_u8 = arg1;

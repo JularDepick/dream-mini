@@ -27,6 +27,7 @@ void AIFishBeg::start()
 {
 }
 
+// ---- reset @ 006ad774
 void AIFishBeg::reset()
 {
   uint32_t uVar1 = 0;

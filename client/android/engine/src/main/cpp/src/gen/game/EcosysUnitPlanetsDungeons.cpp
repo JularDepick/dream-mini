@@ -29,6 +29,7 @@ bool EcosysUnitPlanetsDungeons::isAirBlock(WorldProxy*, int, int, int)
   return (bool)0;
 }
 
+// ---- setIsIntialJew @ 00e0fdfc
 void EcosysUnitPlanetsDungeons::setIsIntialJew(bool arg1)
 {
   f0010_u8 = arg1;

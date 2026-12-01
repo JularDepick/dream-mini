@@ -104,6 +104,7 @@ void CTriggerObjLibManager::SetPreviewPos(WCoord&, int)
 {
 }
 
+// ---- UnlockAreaUUIDs @ 00b17620
 void CTriggerObjLibManager::UnlockAreaUUIDs()
 {
   f0020_ptr = f001c_ptr;

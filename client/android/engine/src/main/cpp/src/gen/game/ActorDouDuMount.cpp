@@ -80,6 +80,7 @@ undefined4 ActorDouDuMount::getSkillCD(int)
   return (undefined4)0;
 }
 
+// ---- initRotateYaw @ 00ce7d34
 void ActorDouDuMount::initRotateYaw(float arg1)
 {
   int32_t iVar1 = 0;

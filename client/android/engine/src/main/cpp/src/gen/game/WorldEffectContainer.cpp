@@ -55,6 +55,7 @@ undefined4 WorldEffectContainer::dir2Yaw(int)
   return (undefined4)0;
 }
 
+// ---- refresh @ 006fe480
 void WorldEffectContainer::refresh()
 {
   if ((((int32_t)f0058_u32) != 0))

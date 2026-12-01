@@ -56,6 +56,7 @@ void HorseLocomotion::isFloatageing()
 {
 }
 
+// ---- setSpecialGravity @ 00cfe250
 void HorseLocomotion::setSpecialGravity(float arg1, float arg2)
 {
   f0124_u8 = 1;

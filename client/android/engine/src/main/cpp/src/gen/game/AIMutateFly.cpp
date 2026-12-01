@@ -31,6 +31,7 @@ void AIMutateFly::reset()
 {
 }
 
+// ---- update @ 006b4894
 void AIMutateFly::update()
 {
   if ((((int32_t)f0028_ptr) != 0))

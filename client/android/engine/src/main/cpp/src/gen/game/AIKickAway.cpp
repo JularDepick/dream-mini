@@ -23,12 +23,14 @@ void AIKickAway::continueRun()
 {
 }
 
+// ---- start @ 006b109c
 void AIKickAway::start()
 {
   f0024_u32 = 200;
   return;
 }
 
+// ---- reset @ 006b10a4
 void AIKickAway::reset()
 {
   f0018_u32 = 0;

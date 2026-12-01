@@ -101,6 +101,7 @@ void Environment::removeWeaterForecastBlock(WCoord const&)
 {
 }
 
+// ---- resetRainThunder @ 009d828c
 void Environment::resetRainThunder()
 {
   f004c_u8 = 0;
@@ -118,6 +119,7 @@ void Environment::setDark(bool)
 {
 }
 
+// ---- toggleRain @ 009d829c
 void Environment::toggleRain()
 {
   f0050_u32 = 1;
@@ -125,6 +127,7 @@ void Environment::toggleRain()
   return;
 }
 
+// ---- toggleThunder @ 009d82a4
 void Environment::toggleThunder()
 {
   f0054_u32 = 1;

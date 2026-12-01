@@ -27,6 +27,7 @@ void AIFlyBeg::start()
 {
 }
 
+// ---- reset @ 006ae320
 void AIFlyBeg::reset()
 {
   uint32_t uVar1 = 0;

@@ -51,12 +51,14 @@ void CoordInteract::BindToModelByAnchorId(_cg_ns_Ogre_Entity*, int)
 {
 }
 
+// ---- SetCamera @ 00f7c370
 void CoordInteract::SetCamera(Ogre::Camera* arg1)
 {
   f0038_u32 = (uint32_t)(uintptr_t)arg1;
   return;
 }
 
+// ---- SetScene @ 00f7c36c
 void CoordInteract::SetScene(Ogre::SimpleGameScene* arg1)
 {
   f003c_u32 = (uint32_t)(uintptr_t)arg1;
@@ -104,6 +106,7 @@ void CoordInteract::setRotation(Ogre::Quaternion)
 {
 }
 
+// ---- setScale @ 00f7c338
 void CoordInteract::setScale(Ogre::Vector3 arg1)
 {
   f0024_u32 = (*(uint32_t *)&arg1);

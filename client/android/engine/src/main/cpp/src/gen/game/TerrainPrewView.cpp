@@ -60,6 +60,7 @@ void TerrainPrewView::setCenter(int, int, int)
 {
 }
 
+// ---- setExternalWorld @ 009f4784
 void TerrainPrewView::setExternalWorld(WorldManager* arg1, World* arg2)
 {
   f00b0_ptr = (uint32_t)(uintptr_t)arg1;

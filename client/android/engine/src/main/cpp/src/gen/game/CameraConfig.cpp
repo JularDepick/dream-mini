@@ -59,6 +59,7 @@ undefined4 CameraConfig::save(flatbuffers::FlatBufferBuilder&)
   return (undefined4)0;
 }
 
+// ---- setCameraLookDir @ 0079e188
 void CameraConfig::setCameraLookDir(Ogre::Vector3 const& arg1)
 {
   f0028_u32 = (*(uint32_t *)&arg1);
@@ -67,6 +68,7 @@ void CameraConfig::setCameraLookDir(Ogre::Vector3 const& arg1)
   return;
 }
 
+// ---- setCameraPosition @ 0079e168
 void CameraConfig::setCameraPosition(WCoord const& arg1)
 {
   f001c_u32 = (*(uint32_t *)&arg1);
@@ -75,12 +77,14 @@ void CameraConfig::setCameraPosition(WCoord const& arg1)
   return;
 }
 
+// ---- setFov @ 0079e154
 void CameraConfig::setFov(float arg1)
 {
   f0034_u32 = rb_fb(arg1);
   return;
 }
 
+// ---- setOption @ 0079e148
 void CameraConfig::setOption(unsigned char arg1, unsigned char arg2)
 {
   (*(uint8_t *)(((char *)this + arg1) + 10)) = arg2;

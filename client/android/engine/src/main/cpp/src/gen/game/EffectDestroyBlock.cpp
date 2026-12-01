@@ -14,6 +14,7 @@ EffectDestroyBlock::~EffectDestroyBlock()
 {
 }
 
+// ---- tick @ 00e1ab28
 void EffectDestroyBlock::tick()
 {
   int32_t iVar1 = 0;

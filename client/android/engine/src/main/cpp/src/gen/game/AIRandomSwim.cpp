@@ -23,6 +23,7 @@ void AIRandomSwim::continueRun()
 {
 }
 
+// ---- start @ 006b91d8
 void AIRandomSwim::start()
 {
   int32_t iVar1 = 0;
@@ -39,6 +40,7 @@ void AIRandomSwim::start()
   return;
 }
 
+// ---- reset @ 006b9210
 void AIRandomSwim::reset()
 {
   int32_t iVar1 = 0;

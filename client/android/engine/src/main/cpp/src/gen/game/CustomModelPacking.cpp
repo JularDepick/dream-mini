@@ -12,6 +12,7 @@ CustomModelPacking::~CustomModelPacking()
 {
 }
 
+// ---- converRelativePosByPlaceDir @ 00748284
 void CustomModelPacking::converRelativePosByPlaceDir(WCoord& arg1, int arg2)
 {
   int32_t iVar1 = 0;
@@ -71,6 +72,7 @@ undefined4 CustomModelPacking::getEditActorBody()
   return (undefined4)0;
 }
 
+// ---- getOffsetRange @ 00747930
 void CustomModelPacking::getOffsetRange(int& arg1, int& arg2, int& arg3, int& arg4, int& arg5, int& arg6)
 {
   (((uint32_t *)&arg1)[0]) = f0040_u32;

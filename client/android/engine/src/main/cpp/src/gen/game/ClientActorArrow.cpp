@@ -59,6 +59,7 @@ void ClientActorArrow::init(ARROW_TYPE)
 {
 }
 
+// ---- setShootingActor @ 00d59fe8
 void ClientActorArrow::setShootingActor(ClientActor* arg1)
 {
   uint32_t uVar1 = 0;

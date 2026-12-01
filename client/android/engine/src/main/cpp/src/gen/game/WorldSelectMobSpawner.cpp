@@ -14,12 +14,14 @@ WorldSelectMobSpawner::~WorldSelectMobSpawner()
 {
 }
 
+// ---- onAttachUI @ 0071caf0
 void WorldSelectMobSpawner::onAttachUI()
 {
   f0008_u8 = 1;
   return;
 }
 
+// ---- onDetachUI @ 0071caf8
 void WorldSelectMobSpawner::onDetachUI()
 {
   f0008_u8 = 0;
@@ -71,6 +73,7 @@ undefined4 WorldSelectMobSpawner::remoteMarkBlockForUpdate()
   return (undefined4)0;
 }
 
+// ---- setGenerationSwitch @ 006df844
 void WorldSelectMobSpawner::setGenerationSwitch(bool arg1)
 {
   f0085_u8 = arg1;
@@ -82,6 +85,7 @@ undefined1 WorldSelectMobSpawner::getGenerationSwitch()
   return (undefined1)0;
 }
 
+// ---- setIsFirstSpawn @ 006df84c
 void WorldSelectMobSpawner::setIsFirstSpawn(bool arg1)
 {
   f0090_u8 = arg1;
@@ -93,6 +97,7 @@ undefined1 WorldSelectMobSpawner::getIsFirstSpawn()
   return (undefined1)0;
 }
 
+// ---- getSpawnWorld @ 0071cb2c
 undefined4 WorldSelectMobSpawner::getSpawnWorld()
 {
   return f0020_ptr;
@@ -102,6 +107,7 @@ void WorldSelectMobSpawner::getSpawnCenter()
 {
 }
 
+// ---- checkDataValid @ 0071cb68
 undefined4 WorldSelectMobSpawner::checkDataValid()
 {
   return 1;

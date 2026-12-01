@@ -32,6 +32,7 @@ void AquaticLocomotion::GetSpeedInWater()
 {
 }
 
+// ---- SetBehaviorTypeWeight @ 00d4dbec
 void AquaticLocomotion::SetBehaviorTypeWeight(BehaviorType arg1, float arg2)
 {
   if ((arg1 == 0x100))
@@ -59,6 +60,7 @@ void AquaticLocomotion::SetBehaviorTypeWeight(BehaviorType arg1, float arg2)
   return;
 }
 
+// ---- SetSmoothRotation @ 00d4dc2c
 void AquaticLocomotion::SetSmoothRotation(bool arg1)
 {
   f0164_u8 = arg1;

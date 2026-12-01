@@ -27,6 +27,7 @@ void AIFollowDirection::start()
 {
 }
 
+// ---- reset @ 006aeb58
 void AIFollowDirection::reset()
 {
   f0048_u32 = 0;

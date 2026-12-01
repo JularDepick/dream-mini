@@ -28,6 +28,7 @@ void WorldEmitterContainer::onAttachUI()
 {
 }
 
+// ---- onDetachUI @ 00dd4b0c
 void WorldEmitterContainer::onDetachUI()
 {
   f0008_u8 = 0;

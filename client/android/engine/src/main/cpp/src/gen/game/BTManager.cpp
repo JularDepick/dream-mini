@@ -10,6 +10,7 @@ BTManager::~BTManager()
 {
 }
 
+// ---- BTreeBindBlackboard @ 00fb73dc
 void BTManager::BTreeBindBlackboard(BTreeIns* arg1, BTBlackboard* arg2)
 {
   (*(uint32_t *)((char *)arg1 + 0x30)) = (uint32_t)(uintptr_t)arg2;

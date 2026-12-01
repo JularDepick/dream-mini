@@ -18,6 +18,7 @@ void AITarget::continueRun()
 {
 }
 
+// ---- start @ 00d90180
 void AITarget::start()
 {
   f0010_u32 = 0;

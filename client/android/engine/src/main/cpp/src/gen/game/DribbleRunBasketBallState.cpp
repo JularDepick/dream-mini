@@ -14,6 +14,7 @@ DribbleRunBasketBallState::~DribbleRunBasketBallState()
 {
 }
 
+// ---- doBeforeEntering @ 00dfc73c
 void DribbleRunBasketBallState::doBeforeEntering()
 {
   f002c_u32 = 0x3e800000;

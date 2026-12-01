@@ -27,6 +27,7 @@ void ContainerFullyCustomModel::onAttachUI()
 {
 }
 
+// ---- onDetachUI @ 006febe4
 void ContainerFullyCustomModel::onDetachUI()
 {
   f0008_u8 = 0;

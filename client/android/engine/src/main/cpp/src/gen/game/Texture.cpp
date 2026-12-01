@@ -42,6 +42,7 @@ void Texture::AddDrawRect(float, float, float, float, unsigned int, TextureUV, u
 {
 }
 
+// ---- ChangeTexUVWidth @ 00f3efc8
 void Texture::ChangeTexUVWidth(int arg1)
 {
   f00c8_u32 = arg1;
@@ -100,6 +101,7 @@ void Texture::FixedNineSquareUVOffset(int, int)
 {
 }
 
+// ---- FixedUVOffset @ 00f430c8
 void Texture::FixedUVOffset(TextureUV& arg1, int arg2, int arg3)
 {
   (((uint32_t *)&arg1)[1]) = ((((uint32_t *)&arg1)[1]) + arg3);
@@ -126,12 +128,14 @@ uint Texture::IsGray()
   return (uint)0;
 }
 
+// ---- MirrorHorizontally @ 00f3ed0c
 void Texture::MirrorHorizontally()
 {
   f0156_u16 = (((uint16_t)(((int16_t)f0156_u16) != 4)) * 4);
   return;
 }
 
+// ---- MirrorVertically @ 00f3ed20
 void Texture::MirrorVertically()
 {
   uint16_t uVar1 = 0;
@@ -151,6 +155,7 @@ void Texture::ReleaseTexture(char const*)
 {
 }
 
+// ---- Rotate180 @ 00f3ecd4
 void Texture::Rotate180()
 {
   uint16_t uVar1 = 0;
@@ -163,6 +168,7 @@ void Texture::Rotate180()
   return;
 }
 
+// ---- Rotate270 @ 00f3ecf0
 void Texture::Rotate270()
 {
   uint16_t uVar1 = 0;
@@ -175,6 +181,7 @@ void Texture::Rotate270()
   return;
 }
 
+// ---- Rotate90 @ 00f3ecb8
 void Texture::Rotate90()
 {
   uint16_t uVar1 = 0;
@@ -187,6 +194,7 @@ void Texture::Rotate90()
   return;
 }
 
+// ---- SetAngle @ 00f3efb4
 void Texture::SetAngle(float arg1, int arg2)
 {
   f00d0_u32 = rb_fb(arg1);
@@ -198,6 +206,7 @@ void Texture::SetBlendAlpha(float)
 {
 }
 
+// ---- SetBlendMode @ 00f3e9e8
 void Texture::SetBlendMode(Ogre::BlendModeType arg1)
 {
   f00a8_u32 = arg1;
@@ -212,12 +221,14 @@ void Texture::SetColor(int, int, int, int)
 {
 }
 
+// ---- SetDrawType @ 00f4307c
 void Texture::SetDrawType(int arg1)
 {
   f0154_u16 = arg1;
   return;
 }
 
+// ---- SetGray @ 00f3ec4c
 void Texture::SetGray(bool arg1)
 {
   uint32_t uVar1 = 0;
@@ -233,12 +244,14 @@ void Texture::SetGray(bool arg1)
   return;
 }
 
+// ---- SetMaskColor @ 00f3f3f0
 void Texture::SetMaskColor(unsigned int arg1)
 {
   f00ac_u32 = arg1;
   return;
 }
 
+// ---- SetModAlpha @ 00f3eca0
 void Texture::SetModAlpha(bool arg1)
 {
   uint32_t uVar1 = 0;
@@ -254,6 +267,7 @@ void Texture::SetModAlpha(bool arg1)
   return;
 }
 
+// ---- SetOverlay @ 00f3ec88
 void Texture::SetOverlay(bool arg1)
 {
   uint32_t uVar1 = 0;
@@ -269,12 +283,14 @@ void Texture::SetOverlay(bool arg1)
   return;
 }
 
+// ---- SetProgressValue @ 00f41684
 void Texture::SetProgressValue(float arg1)
 {
   f0168_u32 = rb_fb(arg1);
   return;
 }
 
+// ---- SetStretchFullscreen @ 00f3ec70
 void Texture::SetStretchFullscreen(bool arg1)
 {
   uint32_t uVar1 = 0;
@@ -338,6 +354,7 @@ void Texture::SetTextureTemplate(_cg_tmpl_std_basic_string_char_std_char_traits_
 {
 }
 
+// ---- SetUVAnimation @ 00f3e9f0
 void Texture::SetUVAnimation(int arg1, bool arg2)
 {
   f00dc_u8 = 1;
@@ -352,6 +369,7 @@ void Texture::StartAlphaAmin(float)
 {
 }
 
+// ---- StopAlphaAmin @ 00f430c0
 void Texture::StopAlphaAmin()
 {
   f00df_u8 = 0;
@@ -380,6 +398,7 @@ void Texture::setMask(char const*)
 {
 }
 
+// ---- setUvType @ 00f43084
 void Texture::setUvType(int arg1)
 {
   f0156_u16 = arg1;

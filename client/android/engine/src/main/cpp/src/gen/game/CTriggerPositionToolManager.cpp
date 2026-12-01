@@ -50,6 +50,7 @@ int * CTriggerPositionToolManager::GetDataByUUID(unsigned int)
   return 0;
 }
 
+// ---- Init @ 00b18994
 void CTriggerPositionToolManager::Init(int arg1)
 {
   if ((arg1 < 0))
@@ -85,6 +86,7 @@ void CTriggerPositionToolManager::ShowEffect(bool)
 {
 }
 
+// ---- UpdatePreviewPos @ 00b18bcc
 void CTriggerPositionToolManager::UpdatePreviewPos(WCoord& arg1)
 {
   if ((((int32_t)f0030_u32) < 6))
@@ -116,6 +118,7 @@ int CTriggerPositionToolManager::getPositionByIndex(int, int)
   return (int)0;
 }
 
+// ---- gotoToolMode @ 00b189a8
 void CTriggerPositionToolManager::gotoToolMode()
 {
   f0030_u32 = 0;

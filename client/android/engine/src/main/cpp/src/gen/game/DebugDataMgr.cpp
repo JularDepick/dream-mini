@@ -75,6 +75,7 @@ void DebugDataMgr::renderInfoSwitchFPS()
 {
 }
 
+// ---- renderInfoSwitchPhysx @ 00a34cd8
 void DebugDataMgr::renderInfoSwitchPhysx()
 {
   f001a_u8 = (f001a_u8 ^ 1);
@@ -93,6 +94,7 @@ void DebugDataMgr::screenshot(int)
 {
 }
 
+// ---- setDebugRenderer @ 00a34878
 void DebugDataMgr::setDebugRenderer(Ogre::DebugRenderer* arg1)
 {
   f0010_u32 = (uint32_t)(uintptr_t)arg1;
@@ -103,18 +105,21 @@ void DebugDataMgr::setEnablePHY(bool)
 {
 }
 
+// ---- setRenderInfoFPS @ 00a34cd4
 void DebugDataMgr::setRenderInfoFPS(bool arg1)
 {
   f0019_u8 = arg1;
   return;
 }
 
+// ---- setRenderInfoPhysx @ 00a34ce4
 void DebugDataMgr::setRenderInfoPhysx(bool arg1)
 {
   f001a_u8 = arg1;
   return;
 }
 
+// ---- showTerrBisect @ 00a34874
 void DebugDataMgr::showTerrBisect(bool arg1)
 {
   f0004_u8 = arg1;

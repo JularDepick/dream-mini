@@ -72,6 +72,7 @@ void VehicleAssembleLocoMotion::calculateCarPos()
 {
 }
 
+// ---- forceGearChange @ 00d7efb0
 void VehicleAssembleLocoMotion::forceGearChange(unsigned int arg1)
 {
   int32_t iVar1 = 0;

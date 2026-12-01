@@ -27,6 +27,7 @@ void AISpecialAct::start()
 {
 }
 
+// ---- reset @ 006babe8
 void AISpecialAct::reset()
 {
   f000c_u32 = 0;

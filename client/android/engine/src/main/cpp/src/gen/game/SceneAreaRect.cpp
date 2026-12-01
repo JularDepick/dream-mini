@@ -19,6 +19,7 @@ uint SceneAreaRect::CheckPositionInArea(int, int, int) const
   return (uint)0;
 }
 
+// ---- SetPositionOffset @ 00e47af8
 void SceneAreaRect::SetPositionOffset(int arg1, int arg2, int arg3)
 {
   f0070_u32 = (((int32_t)f0070_u32) + arg1);
@@ -30,6 +31,7 @@ void SceneAreaRect::SetPositionOffset(int arg1, int arg2, int arg3)
   return;
 }
 
+// ---- ExpandRange @ 00e47b2c
 void SceneAreaRect::ExpandRange(int arg1, int arg2, int arg3)
 {
   f0070_u32 = (((int32_t)f0070_u32) - ((int32_t)arg1 / (int32_t)2));

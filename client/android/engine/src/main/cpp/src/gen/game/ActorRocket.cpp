@@ -58,6 +58,7 @@ undefined4 ActorRocket::canBePushed()
   return (undefined4)0;
 }
 
+// ---- moveToPosition @ 00d11bb4
 void ActorRocket::moveToPosition(WCoord const& arg1, Ogre::Quaternion& arg2, int arg3)
 {
   int32_t iVar1 = 0;

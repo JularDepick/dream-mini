@@ -19,6 +19,7 @@ void FireworkLocoMotion::tick()
 {
 }
 
+// ---- setMovement @ 00cf2654
 void FireworkLocoMotion::setMovement(Ogre::Vector3 const& arg1, Ogre::Vector3 const& arg2)
 {
   f007c_f32 = rb_asf((uint32_t)((*(uint32_t *)&arg1)));

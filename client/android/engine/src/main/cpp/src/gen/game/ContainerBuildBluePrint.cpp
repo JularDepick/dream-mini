@@ -32,6 +32,7 @@ void ContainerBuildBluePrint::onAttachUI()
 {
 }
 
+// ---- onDetachUI @ 00dd038c
 void ContainerBuildBluePrint::onDetachUI()
 {
   f0008_u8 = 0;

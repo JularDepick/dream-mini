@@ -27,6 +27,7 @@ void ShadowFaceRender::addShadowQuad(WCoord, WCoord const&, float, int)
 {
 }
 
+// ---- updateOrigin @ 00f02c2c
 void ShadowFaceRender::updateOrigin(WCoord const& arg1)
 {
   f0134_u32 = (*(uint32_t *)&arg1);

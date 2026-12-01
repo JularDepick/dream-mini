@@ -129,6 +129,7 @@ void ActorBody::clearEquipSlot(EQUIP_SLOT_TYPE)
 {
 }
 
+// ---- clearMove @ 00cd6814
 void ActorBody::clearMove()
 {
   f0143_u8 = 0;
@@ -341,6 +342,7 @@ bool ActorBody::isNormalEquip(int)
   return (bool)0;
 }
 
+// ---- lerpRotateTo @ 00cd6798
 void ActorBody::lerpRotateTo(float arg1)
 {
   int32_t iVar1 = 0;
@@ -371,6 +373,7 @@ void ActorBody::onDie()
 {
 }
 
+// ---- onEnterWorld @ 00cd7180
 void ActorBody::onEnterWorld(World* arg1)
 {
   f0044_ptr = (uint32_t)(uintptr_t)arg1;
@@ -460,6 +463,7 @@ int ActorBody::resetAcotorTexture(bool)
   return (int)0;
 }
 
+// ---- resetPos @ 00cd5784
 void ActorBody::resetPos()
 {
   uint32_t uVar1 = 0;
@@ -470,6 +474,7 @@ void ActorBody::resetPos()
   return;
 }
 
+// ---- resetSeqAnimDesc @ 00cd3fd8
 void ActorBody::resetSeqAnimDesc()
 {
   f0294_u32 = 0xffffffffU;
@@ -497,6 +502,7 @@ void ActorBody::setAchieveIconName(char const*, char const*)
 {
 }
 
+// ---- setAchieveVisible @ 00cd5388
 void ActorBody::setAchieveVisible(bool arg1)
 {
   if ((((int32_t)f0120_ptr) != 0))
@@ -583,6 +589,7 @@ void ActorBody::setHighlight(bool)
 {
 }
 
+// ---- setIsInUI @ 00cd718c
 void ActorBody::setIsInUI(bool arg1)
 {
   f0147_u8 = arg1;
@@ -601,6 +608,7 @@ void ActorBody::setMotionScale(char const*, float)
 {
 }
 
+// ---- setNeedUpdateAnim @ 00cd3fd0
 void ActorBody::setNeedUpdateAnim(bool arg1)
 {
   f0144_u8 = arg1;
@@ -631,6 +639,7 @@ void ActorBody::setVisibleDispayName(bool)
 {
 }
 
+// ---- setkeeplook @ 00cdabe0
 void ActorBody::setkeeplook(bool arg1)
 {
   f02cc_u8 = arg1;
@@ -685,6 +694,7 @@ void ActorBody::stopEffectParticle(bool)
 {
 }
 
+// ---- stopLookAt @ 00cd5c0c
 void ActorBody::stopLookAt()
 {
   f0143_u8 = 0;

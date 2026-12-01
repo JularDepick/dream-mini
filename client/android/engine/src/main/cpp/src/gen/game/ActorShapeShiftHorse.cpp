@@ -36,6 +36,7 @@ undefined4 ActorShapeShiftHorse::isForceTrack()
   return (undefined4)0;
 }
 
+// ---- moveToPosition @ 00d14f40
 void ActorShapeShiftHorse::moveToPosition(WCoord const& arg1, float arg2, float arg3, int arg4)
 {
   int32_t iVar1 = 0;
@@ -97,6 +98,7 @@ undefined4 ActorShapeShiftHorse::getSkillCD(int)
   return (undefined4)0;
 }
 
+// ---- initRotatePitch @ 00d15294
 void ActorShapeShiftHorse::initRotatePitch(float arg1)
 {
   int32_t iVar1 = 0;
@@ -109,6 +111,7 @@ void ActorShapeShiftHorse::initRotatePitch(float arg1)
   return;
 }
 
+// ---- initRotateYaw @ 00d15284
 void ActorShapeShiftHorse::initRotateYaw(float arg1)
 {
   int32_t iVar1 = 0;
@@ -133,6 +136,7 @@ void ActorShapeShiftHorse::roarSlowBuff()
 {
 }
 
+// ---- setSkillCD @ 00d15140
 void ActorShapeShiftHorse::setSkillCD(int arg1, float arg2)
 {
   if ((arg1 < 3))

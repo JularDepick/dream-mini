@@ -73,6 +73,7 @@ void CameraModel::playWeaponMotion(char const*, bool, int, float)
 {
 }
 
+// ---- resetShakeTime @ 00ddf600
 void CameraModel::resetShakeTime()
 {
   f0050_f32 = rb_asf((uint32_t)(0));
@@ -87,6 +88,7 @@ void CameraModel::setCurTool(int, char const*, int, int const*, char const*)
 {
 }
 
+// ---- setMoveTarget @ 00ddff90
 void CameraModel::setMoveTarget(WCoord const& arg1, int arg2)
 {
   uint32_t uVar1 = 0;
@@ -102,6 +104,7 @@ void CameraModel::show(bool)
 {
 }
 
+// ---- showMoveDir @ 00ddff84
 void CameraModel::showMoveDir(bool arg1)
 {
   if ((((int32_t)f0028_ptr) != 0))

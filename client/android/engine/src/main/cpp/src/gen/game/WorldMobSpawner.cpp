@@ -42,6 +42,7 @@ void WorldMobSpawner::updateTick()
 {
 }
 
+// ---- getSpawnWorld @ 007034b4
 undefined4 WorldMobSpawner::getSpawnWorld()
 {
   return f0020_ptr;

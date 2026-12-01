@@ -49,6 +49,7 @@ undefined4 ActorFlySnakeGod::getBlockPathWeight(WCoord const&)
   return (undefined4)0;
 }
 
+// ---- addAtkNum @ 00cf3c1c
 void ActorFlySnakeGod::addAtkNum(int arg1)
 {
   f0258_u32 = (arg1 + ((int32_t)f0258_u32));
@@ -127,6 +128,7 @@ void ActorFlySnakeGod::setSpawnPoint(WCoord const&)
 {
 }
 
+// ---- setStatus @ 00cf3e10
 void ActorFlySnakeGod::setStatus(FlySnakeGodStatus arg1)
 {
   if ((((int32_t)f0254_u32) != arg1))

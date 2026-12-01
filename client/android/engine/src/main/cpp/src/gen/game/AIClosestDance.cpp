@@ -23,6 +23,7 @@ void AIClosestDance::continueRun()
 {
 }
 
+// ---- start @ 006a7594
 void AIClosestDance::start()
 {
   if (((*(int32_t *)((char *)(uintptr_t)f0008_ptr + 0x25c)) == 0))

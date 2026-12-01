@@ -62,6 +62,7 @@ void CCoord::SetCurrType(COORD_TYPE)
 {
 }
 
+// ---- SetEnable @ 00f7c170
 void CCoord::SetEnable(bool arg1)
 {
   f00ac_u8 = arg1;
@@ -76,6 +77,7 @@ void CCoord::SetRotation(Ogre::Quaternion)
 {
 }
 
+// ---- SetScale @ 00f79724
 void CCoord::SetScale(Ogre::Vector3 arg1)
 {
   f00b0_u32 = (*(uint32_t *)&arg1);

@@ -34,6 +34,7 @@ undefined4 WorldValueSensorContainer::load(void const*)
   return (undefined4)0;
 }
 
+// ---- setSensorValue @ 00709e80
 void WorldValueSensorContainer::setSensorValue(int arg1)
 {
   f0050_u32 = arg1;
@@ -50,6 +51,7 @@ undefined4 WorldValueSensorContainer::getIsSensorRever()
   return (undefined4)0;
 }
 
+// ---- setIsSensorRever @ 00709e84
 void WorldValueSensorContainer::setIsSensorRever(bool arg1)
 {
   f0054_u8 = arg1;

@@ -32,6 +32,7 @@ void AIClimbTree::start()
 {
 }
 
+// ---- reset @ 006a6424
 void AIClimbTree::reset()
 {
   f002c_u32 = 0;

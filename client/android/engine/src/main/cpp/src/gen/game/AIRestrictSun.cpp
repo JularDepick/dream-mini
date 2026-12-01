@@ -19,12 +19,14 @@ undefined4 AIRestrictSun::willRun()
   return (undefined4)0;
 }
 
+// ---- start @ 006b93a0
 void AIRestrictSun::start()
 {
   (*(uint8_t *)((char *)(uintptr_t)f0008_u32 + 0xc0)) = 1;
   return;
 }
 
+// ---- reset @ 006b93ac
 void AIRestrictSun::reset()
 {
   (*(uint8_t *)((char *)(uintptr_t)f0008_u32 + 0xc0)) = 0;

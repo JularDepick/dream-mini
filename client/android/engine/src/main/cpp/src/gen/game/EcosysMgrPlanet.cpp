@@ -14,6 +14,7 @@ EcosysMgrPlanet::~EcosysMgrPlanet()
 {
 }
 
+// ---- setDebugBiome @ 00e0aec0
 void EcosysMgrPlanet::setDebugBiome(int arg1)
 {
   f001c_u32 = arg1;

@@ -53,6 +53,7 @@ void Fanshape::SetFanShape(int, int, int)
 {
 }
 
+// ---- SetRadius @ 00f7e320
 void Fanshape::SetRadius(int arg1)
 {
   f0164_u32 = (arg1 & (((int32_t)(~(arg1))) >> 0x1f));

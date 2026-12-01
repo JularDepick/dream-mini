@@ -25,6 +25,7 @@ undefined4 MapEditCmdMove::Recover()
   return (undefined4)0;
 }
 
+// ---- ClearBlocks @ 00df5784
 void MapEditCmdMove::ClearBlocks()
 {
   if (((((((int32_t)f0008_u32) - ((int32_t)f0004_u32)) >> 2) * 0x38e38e39) != 0))

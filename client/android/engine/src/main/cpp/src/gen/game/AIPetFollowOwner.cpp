@@ -23,6 +23,7 @@ void AIPetFollowOwner::continueRun()
 {
 }
 
+// ---- start @ 006b6850
 void AIPetFollowOwner::start()
 {
   f001c_u32 = 0;

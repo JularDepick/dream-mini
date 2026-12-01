@@ -90,6 +90,7 @@ undefined4 BTNodeLogic::GetThirdChild()
   return (undefined4)0;
 }
 
+// ---- LastChild @ 00fbec5c
 void BTNodeLogic::LastChild()
 {
   uint32_t uVar1 = 0;

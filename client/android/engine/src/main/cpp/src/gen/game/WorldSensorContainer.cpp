@@ -28,6 +28,7 @@ void WorldSensorContainer::onAttachUI()
 {
 }
 
+// ---- onDetachUI @ 00709ea0
 void WorldSensorContainer::onDetachUI()
 {
   f0008_u8 = 0;

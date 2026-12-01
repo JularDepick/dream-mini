@@ -32,6 +32,7 @@ void WorldFurnace::onAttachUI()
 {
 }
 
+// ---- onDetachUI @ 0071c93c
 void WorldFurnace::onDetachUI()
 {
   f0008_u8 = 0;

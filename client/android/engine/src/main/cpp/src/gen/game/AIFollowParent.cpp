@@ -23,6 +23,7 @@ void AIFollowParent::continueRun()
 {
 }
 
+// ---- start @ 006af66c
 void AIFollowParent::start()
 {
   f0010_u32 = 0;

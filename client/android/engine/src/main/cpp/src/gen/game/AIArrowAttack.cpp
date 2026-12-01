@@ -23,12 +23,14 @@ void AIArrowAttack::continueRun()
 {
 }
 
+// ---- start @ 006a23fc
 void AIArrowAttack::start()
 {
   f0018_u32 = 0;
   return;
 }
 
+// ---- reset @ 006a2404
 void AIArrowAttack::reset()
 {
   f0010_u32 = 0;

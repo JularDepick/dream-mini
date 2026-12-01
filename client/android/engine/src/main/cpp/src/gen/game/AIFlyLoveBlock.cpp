@@ -23,6 +23,7 @@ void AIFlyLoveBlock::continueRun()
 {
 }
 
+// ---- start @ 006ae90c
 void AIFlyLoveBlock::start()
 {
   int32_t iVar1 = 0;
@@ -35,6 +36,7 @@ void AIFlyLoveBlock::start()
   return;
 }
 
+// ---- reset @ 006ae93c
 void AIFlyLoveBlock::reset()
 {
   f002c_u32 = f0028_u32;

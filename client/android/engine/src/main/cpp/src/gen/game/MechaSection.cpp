@@ -83,6 +83,7 @@ undefined4 MechaSection::getVehicleWorld()
   return (undefined4)0;
 }
 
+// ---- setVehicleWorld @ 00d0974c
 void MechaSection::setVehicleWorld(VehicleWorld* arg1)
 {
   f0028_ptr = (uint32_t)(uintptr_t)arg1;

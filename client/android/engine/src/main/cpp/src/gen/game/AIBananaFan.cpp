@@ -28,6 +28,7 @@ undefined4 AIBananaFan::isInterruptible()
   return (undefined4)0;
 }
 
+// ---- start @ 006a4414
 void AIBananaFan::start()
 {
   f0010_u32 = 0;
@@ -36,6 +37,7 @@ void AIBananaFan::start()
   return;
 }
 
+// ---- reset @ 006a4424
 void AIBananaFan::reset()
 {
   f0018_u32 = 0;

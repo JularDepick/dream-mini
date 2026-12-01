@@ -95,6 +95,7 @@ void ContainerRailKnot::removedFromNet()
 {
 }
 
+// ---- resetVal @ 007074b8
 void ContainerRailKnot::resetVal()
 {
   f0050_u32 = 0;

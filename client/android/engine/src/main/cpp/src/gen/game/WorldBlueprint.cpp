@@ -33,6 +33,7 @@ void WorldBlueprint::onAttachUI()
 {
 }
 
+// ---- onDetachUI @ 0071c958
 void WorldBlueprint::onDetachUI()
 {
   f0008_u8 = 0;

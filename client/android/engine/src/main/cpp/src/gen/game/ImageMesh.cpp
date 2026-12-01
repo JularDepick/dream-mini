@@ -14,6 +14,7 @@ ImageMesh::~ImageMesh()
 {
 }
 
+// ---- update @ 00b03470
 void ImageMesh::update(unsigned int arg1)
 {
   if (((-(1)) < ((int32_t)f0140_u32)))

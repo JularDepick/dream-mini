@@ -27,6 +27,7 @@ void AIFlyAttack::start()
 {
 }
 
+// ---- reset @ 006adf9c
 void AIFlyAttack::reset()
 {
   uint32_t uVar1 = 0;

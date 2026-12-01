@@ -63,6 +63,7 @@ void ActorRiverLantern::create(int, World*, int, int, int)
 {
 }
 
+// ---- init @ 00d114b0
 void ActorRiverLantern::init(int arg1)
 {
   f01bc_u32 = arg1;

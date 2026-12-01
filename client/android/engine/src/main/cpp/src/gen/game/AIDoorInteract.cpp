@@ -23,6 +23,7 @@ void AIDoorInteract::continueRun()
 {
 }
 
+// ---- start @ 006aa9fc
 void AIDoorInteract::start()
 {
   int32_t iVar1 = 0;
@@ -35,6 +36,7 @@ void AIDoorInteract::start()
   return;
 }
 
+// ---- update @ 006aaa20
 void AIDoorInteract::update()
 {
   int32_t iVar1 = 0;

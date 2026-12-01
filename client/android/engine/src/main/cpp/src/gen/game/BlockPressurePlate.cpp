@@ -134,6 +134,7 @@ undefined4 BlockPressurePlate::getPlateState(World*, WCoord const&)
   return (undefined4)0;
 }
 
+// ---- getSensitiveAABB @ 006d4388
 void BlockPressurePlate::getSensitiveAABB(CollideAABB& arg1, WCoord const& arg2, int arg3)
 {
   int32_t iVar1 = 0;

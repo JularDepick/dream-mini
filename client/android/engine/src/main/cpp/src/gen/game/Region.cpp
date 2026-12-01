@@ -23,6 +23,7 @@ void Region::optimizeMemory()
 {
 }
 
+// ---- prepareBIPPruning @ 013168fc
 void Region::prepareBIPPruning(MBPOS_TmpBuffers const& arg1)
 {
   uint32_t uVar1 = 0;

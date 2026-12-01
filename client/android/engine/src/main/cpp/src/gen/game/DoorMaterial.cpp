@@ -80,6 +80,7 @@ undefined4 DoorMaterial::getPhisicMeshBitWithWorld(World*, WCoord const&, int&, 
   return (undefined4)0;
 }
 
+// ---- ignoreCheckUpBlockWhenNotify @ 00da1954
 void DoorMaterial::ignoreCheckUpBlockWhenNotify(bool arg1)
 {
   f00ac_u8 = arg1;

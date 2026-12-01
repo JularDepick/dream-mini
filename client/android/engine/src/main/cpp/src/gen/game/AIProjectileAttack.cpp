@@ -27,6 +27,7 @@ void AIProjectileAttack::start()
 {
 }
 
+// ---- reset @ 006b8710
 void AIProjectileAttack::reset()
 {
   f0010_u32 = 0;

@@ -35,6 +35,7 @@ void HWBodyAR::setSkeletonData(IBodyARSDKData*)
 {
 }
 
+// ---- clearWorldHipPosition @ 00fac584
 void HWBodyAR::clearWorldHipPosition()
 {
   f0208_u8 = 0;

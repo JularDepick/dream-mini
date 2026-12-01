@@ -181,6 +181,7 @@ void BaseSettingManager::setMapIntroMd5(int, unsigned int)
 {
 }
 
+// ---- setPlayerAttrState @ 0079f9d0
 void BaseSettingManager::setPlayerAttrState(int arg1, bool arg2)
 {
   if ((arg2 == 0))
@@ -215,6 +216,7 @@ void BaseSettingManager::setPlayerPermit(int, bool, int)
 {
 }
 
+// ---- setTeamAssignMode @ 0079edd8
 void BaseSettingManager::setTeamAssignMode(int arg1)
 {
   f0440_u32 = arg1;

@@ -27,6 +27,7 @@ void AIFishAttack::start()
 {
 }
 
+// ---- reset @ 006ad454
 void AIFishAttack::reset()
 {
   uint32_t uVar1 = 0;

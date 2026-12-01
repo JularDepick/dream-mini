@@ -23,12 +23,14 @@ void AIFearPlayer::continueRun()
 {
 }
 
+// ---- start @ 006ad234
 void AIFearPlayer::start()
 {
   (*(uint32_t *)((char *)(uintptr_t)f000c_u32 + 0x13c)) = f0018_u32;
   return;
 }
 
+// ---- reset @ 006ad240
 void AIFearPlayer::reset()
 {
   int32_t iVar1 = 0;

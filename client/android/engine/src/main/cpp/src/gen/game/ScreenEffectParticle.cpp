@@ -34,6 +34,7 @@ void ScreenEffectParticle::setScale(float)
 {
 }
 
+// ---- show @ 0078c2f8
 void ScreenEffectParticle::show(bool arg1)
 {
   if ((((int32_t)f0008_ptr) != 0))

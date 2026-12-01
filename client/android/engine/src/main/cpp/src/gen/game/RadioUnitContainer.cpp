@@ -51,6 +51,7 @@ undefined4 RadioUnitContainer::remoteMarkBlockForUpdate()
   return (undefined4)0;
 }
 
+// ---- setValueInt @ 00ddcec8
 void RadioUnitContainer::setValueInt(int arg1, int arg2)
 {
   f0054_u32 = arg1;
@@ -62,6 +63,7 @@ undefined4 RadioUnitContainer::getValueInt(int)
   return (undefined4)0;
 }
 
+// ---- setStateValueInt @ 00da579c
 void RadioUnitContainer::setStateValueInt(int arg1)
 {
   f0058_u32 = arg1;

@@ -28,6 +28,7 @@ void WorldColliderContainer::onAttachUI()
 {
 }
 
+// ---- onDetachUI @ 00dd33e0
 void WorldColliderContainer::onDetachUI()
 {
   f0008_u8 = 0;

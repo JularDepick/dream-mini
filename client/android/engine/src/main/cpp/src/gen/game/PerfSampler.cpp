@@ -43,6 +43,7 @@ int PerfSampler::alloc()
   return (int)0;
 }
 
+// ---- close @ 00eae4f8
 void PerfSampler::close()
 {
   f0004_u32 = 0;
@@ -100,6 +101,7 @@ undefined4 PerfSampler::max_count()
   return (undefined4)0;
 }
 
+// ---- pause @ 00eae3e4
 void PerfSampler::pause()
 {
   f0004_u32 = 2;
@@ -110,12 +112,14 @@ void PerfSampler::resetContext(PerfContext_t*)
 {
 }
 
+// ---- resume @ 00eae3ec
 void PerfSampler::resume()
 {
   f0004_u32 = 1;
   return;
 }
 
+// ---- start @ 00eae3dc
 void PerfSampler::start()
 {
   f0004_u32 = 1;

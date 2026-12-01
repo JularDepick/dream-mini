@@ -23,6 +23,7 @@ void AIHoldMonster::continueRun()
 {
 }
 
+// ---- start @ 006b0328
 void AIHoldMonster::start()
 {
   if ((((int32_t)f0028_u32) == 1))

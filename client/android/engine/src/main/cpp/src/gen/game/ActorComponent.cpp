@@ -43,6 +43,7 @@ int ActorComponent::getObjType()
   return (undefined4)0;
 }
 
+// ---- init @ 00ce64dc
 void ActorComponent::init(int arg1)
 {
   f01bc_u32 = arg1;

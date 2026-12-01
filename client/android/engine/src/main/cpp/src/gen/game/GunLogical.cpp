@@ -82,6 +82,7 @@ void GunLogical::setIsReload(bool)
 {
 }
 
+// ---- setMagazine @ 0096cea4
 void GunLogical::setMagazine(int arg1)
 {
   f000c_u32 = arg1;

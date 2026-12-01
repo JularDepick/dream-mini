@@ -190,6 +190,7 @@ void PlayerAttrib::onCurToolUsed(int, bool)
 {
 }
 
+// ---- setBuffFoodSatLevel @ 00cc322c
 void PlayerAttrib::setBuffFoodSatLevel(float arg1)
 {
   f00ac_u32 = rb_fb(arg1);

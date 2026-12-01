@@ -28,6 +28,7 @@ undefined4 AIMate::isInterruptible()
   return (undefined4)0;
 }
 
+// ---- start @ 006b3d74
 void AIMate::start()
 {
   (*(uint32_t *)((char *)(uintptr_t)f0008_ptr + 0x98)) = ((*(uint32_t *)((char *)(uintptr_t)f0008_ptr + 0x98)) | 0x1000);

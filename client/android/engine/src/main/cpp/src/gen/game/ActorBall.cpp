@@ -61,6 +61,7 @@ void ActorBall::onClear()
 {
 }
 
+// ---- moveToPosition @ 00cc9c44
 void ActorBall::moveToPosition(WCoord const& arg1, Ogre::Quaternion& arg2, int arg3)
 {
   int32_t iVar1 = 0;

@@ -52,6 +52,7 @@ void PatchManager::setPatchList(_cg_tmpl_std_basic_string_char_std_char_traits_c
 {
 }
 
+// ---- setPatchStatus @ 00cbdc70
 void PatchManager::setPatchStatus(int arg1, int arg2, int arg3)
 {
   f001c_u32 = arg1;

@@ -23,6 +23,7 @@ void AIWizardFly::continueRun()
 {
 }
 
+// ---- start @ 006bf064
 void AIWizardFly::start()
 {
   int32_t iVar1 = 0;
@@ -36,6 +37,7 @@ void AIWizardFly::start()
   return;
 }
 
+// ---- reset @ 006bf098
 void AIWizardFly::reset()
 {
   uint32_t uVar1 = 0;

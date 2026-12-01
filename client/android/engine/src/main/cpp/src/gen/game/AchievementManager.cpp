@@ -82,6 +82,7 @@ void AchievementManager::setAchievementState(int, int)
 {
 }
 
+// ---- setCurTrackID @ 009fe04c
 void AchievementManager::setCurTrackID(int arg1)
 {
   f0018_u32 = arg1;

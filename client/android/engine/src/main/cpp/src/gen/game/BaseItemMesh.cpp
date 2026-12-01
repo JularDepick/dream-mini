@@ -48,6 +48,7 @@ void BaseItemMesh::updateTick()
 {
 }
 
+// ---- setMeshModel @ 00784434
 void BaseItemMesh::setMeshModel(bool arg1)
 {
   f0138_u8 = arg1;

@@ -48,6 +48,7 @@ undefined4 PlayerLocoMotion::findBottomBlock(int, WCoord&, long long&)
   return (undefined4)0;
 }
 
+// ---- backToLastStep @ 0097e748
 void PlayerLocoMotion::backToLastStep()
 {
   f003c_u32 = f0048_u32;
@@ -82,6 +83,7 @@ void PlayerLocoMotion::getAddMotion()
 {
 }
 
+// ---- setAddMotion @ 0097e734
 void PlayerLocoMotion::setAddMotion(WCoord& arg1)
 {
   f0120_u32 = (*(uint32_t *)&arg1);

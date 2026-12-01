@@ -54,6 +54,7 @@ undefined4 SpringFestivalActivityMgr::saveSpringFestivalActivityFBS()
   return (undefined4)0;
 }
 
+// ---- setActivityState @ 00fa4ae8
 void SpringFestivalActivityMgr::setActivityState(bool arg1)
 {
   f001c_u8 = arg1;

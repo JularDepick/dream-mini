@@ -26,6 +26,7 @@ void AccountData::OperationUnlockRole(char, int)
 {
 }
 
+// ---- OperationVipInfo @ 009f9d7c
 void AccountData::OperationVipInfo(int arg1, int arg2, int arg3)
 {
   f00b8_u32 = arg1;
@@ -277,6 +278,7 @@ void AccountData::loadVipData(tagQQLoginInfo*)
 {
 }
 
+// ---- notifyServerClearCharge @ 009f9bb8
 void AccountData::notifyServerClearCharge()
 {
   f007c_u32 = 0;

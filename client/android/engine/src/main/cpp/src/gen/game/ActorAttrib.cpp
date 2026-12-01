@@ -15,6 +15,7 @@ ActorAttrib::~ActorAttrib()
 {
 }
 
+// ---- revive @ 00cc0530
 void ActorAttrib::revive()
 {
   f0008_f32 = rb_asf((uint32_t)(f000c_u32));

@@ -156,6 +156,7 @@ void Section::setMeshInvalid(bool)
 {
 }
 
+// ---- setPhyInvalid @ 009db1c0
 void Section::setPhyInvalid()
 {
   f0032_u8 = 1;

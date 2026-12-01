@@ -81,6 +81,7 @@ void GameCamera::playAnim(int)
 {
 }
 
+// ---- resetZoom @ 0072b710
 void GameCamera::resetZoom()
 {
   f0061_u8 = 0;
@@ -109,6 +110,7 @@ void GameCamera::setBobbing(bool)
 {
 }
 
+// ---- setCameraMode @ 0072b85c
 void GameCamera::setCameraMode(CameraModel* arg1)
 {
   f005c_ptr = (uint32_t)(uintptr_t)arg1;
@@ -127,6 +129,7 @@ void GameCamera::setMode(CameraControlMode)
 {
 }
 
+// ---- setPosition @ 0072cb58
 void GameCamera::setPosition(Ogre::WorldPos const& arg1)
 {
   f0030_u32 = (*(uint32_t *)&arg1);

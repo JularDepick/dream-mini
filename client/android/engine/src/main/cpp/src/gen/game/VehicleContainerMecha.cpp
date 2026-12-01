@@ -19,6 +19,7 @@ void VehicleContainerMecha::startVehicle()
 {
 }
 
+// ---- leaveWorld @ 00d8c490
 void VehicleContainerMecha::leaveWorld()
 {
   if ((((int32_t)f0050_u32) != 0))
@@ -47,6 +48,7 @@ void VehicleContainerMecha::SetActionerPos(WCoord)
 {
 }
 
+// ---- SetActionerVal @ 00d8c91c
 void VehicleContainerMecha::SetActionerVal(int arg1)
 {
   f0070_u32 = arg1;
@@ -121,36 +123,42 @@ undefined4 VehicleContainerMecha::getSuspensionLevel()
   return (undefined4)0;
 }
 
+// ---- setAngle @ 00d8c624
 void VehicleContainerMecha::setAngle(int arg1)
 {
   f0058_u32 = arg1;
   return;
 }
 
+// ---- setAxisType @ 00d8c61c
 void VehicleContainerMecha::setAxisType(char arg1)
 {
   f0055_u8 = arg1;
   return;
 }
 
+// ---- setBindJoint @ 00d8c5dc
 void VehicleContainerMecha::setBindJoint(VehicleJoint* arg1)
 {
   f0050_u32 = (uint32_t)(uintptr_t)arg1;
   return;
 }
 
+// ---- setCurAngle @ 00d8c63c
 void VehicleContainerMecha::setCurAngle(int arg1)
 {
   f005c_u32 = arg1;
   return;
 }
 
+// ---- setFuel @ 00d8c90c
 void VehicleContainerMecha::setFuel(int arg1)
 {
   f0090_u32 = arg1;
   return;
 }
 
+// ---- setJointState @ 00d8c8ec
 void VehicleContainerMecha::setJointState(bool arg1)
 {
   f0088_u8 = arg1;
@@ -161,6 +169,7 @@ void VehicleContainerMecha::setLoopType(char)
 {
 }
 
+// ---- setSuspensionLevel @ 00d8c8fc
 void VehicleContainerMecha::setSuspensionLevel(int arg1)
 {
   f008c_u32 = arg1;

@@ -33,6 +33,7 @@ undefined4 CustomMotion::save(_cg_tmpl_std_basic_string_char_std_char_traits_cha
   return (undefined4)0;
 }
 
+// ---- setDuration @ 00774508
 void CustomMotion::setDuration(int arg1)
 {
   f0024_u32 = arg1;
@@ -43,6 +44,7 @@ void CustomMotion::setMotionData(Ogre::ModelData*, int, Ogre::AnimPlayMode)
 {
 }
 
+// ---- setMotionId @ 00774500
 void CustomMotion::setMotionId(int arg1)
 {
   f0028_u32 = arg1;

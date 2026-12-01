@@ -66,18 +66,21 @@ void NoticeManager::setGameContent(_cg_tmpl_std_basic_string_char_std_char_trait
 {
 }
 
+// ---- setInterval @ 00b01b48
 void NoticeManager::setInterval(int arg1)
 {
   f0014_u32 = arg1;
   return;
 }
 
+// ---- setShowCount @ 00b01b50
 void NoticeManager::setShowCount(int arg1)
 {
   f0010_u32 = arg1;
   return;
 }
 
+// ---- setType @ 00b0196c
 void NoticeManager::setType(int arg1)
 {
   f0008_u32 = arg1;

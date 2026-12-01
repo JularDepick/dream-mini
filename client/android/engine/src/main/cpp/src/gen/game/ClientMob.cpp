@@ -1010,6 +1010,7 @@ int ClientMob::selectNearMob(int, int, int)
   return (int)0;
 }
 
+// ---- setCollarColor @ 006834a0
 void ClientMob::setCollarColor(int arg1)
 {
   f0218_u32 = arg1;
@@ -1036,6 +1037,7 @@ void ClientMob::setHomeLandServerId(_cg_tmpl_std_basic_string_char_std_char_trai
 {
 }
 
+// ---- setImmuneToFire @ 00681768
 void ClientMob::setImmuneToFire(int arg1)
 {
   (*(uint32_t *)((char *)(uintptr_t)f00b0_ptr + 0x14)) = arg1;

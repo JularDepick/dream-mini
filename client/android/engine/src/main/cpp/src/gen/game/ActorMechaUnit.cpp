@@ -138,6 +138,7 @@ void ActorMechaUnit::pushOneActor(ClientActor*)
 {
 }
 
+// ---- setAngle @ 00d08fd8
 void ActorMechaUnit::setAngle(int arg1)
 {
   f0204_u32 = arg1;
@@ -157,6 +158,7 @@ undefined4 ActorMechaUnit::setMove(bool)
   return (undefined4)0;
 }
 
+// ---- setRotSpeed @ 00d09ab4
 void ActorMechaUnit::setRotSpeed(float arg1)
 {
   if ((((int32_t)f00a8_ptr) != 0))

@@ -95,6 +95,7 @@ undefined4 CBuffer::ResetBuffer(unsigned int, bool)
   return (undefined4)0;
 }
 
+// ---- ResetData @ 00eb43fc
 void CBuffer::ResetData()
 {
   f0008_u32 = 0;

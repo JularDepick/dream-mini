@@ -23,6 +23,7 @@ void AIFollowOwner::continueRun()
 {
 }
 
+// ---- start @ 006af1fc
 void AIFollowOwner::start()
 {
   f0020_u32 = 0;

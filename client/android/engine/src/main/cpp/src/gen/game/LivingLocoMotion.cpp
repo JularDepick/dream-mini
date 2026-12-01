@@ -90,12 +90,14 @@ void LivingLocoMotion::setJumpToTarget(WCoord const&)
 {
 }
 
+// ---- setMoveForward @ 0069f928
 void LivingLocoMotion::setMoveForward(float arg1)
 {
   f00f4_u32 = rb_fb(arg1);
   return;
 }
 
+// ---- setTarget @ 006a0bb8
 void LivingLocoMotion::setTarget(WCoord const& arg1, float arg2)
 {
   f0100_u32 = (*(uint32_t *)&arg1);

@@ -27,6 +27,7 @@ void ContainerImportModel::onAttachUI()
 {
 }
 
+// ---- onDetachUI @ 00dd9680
 void ContainerImportModel::onDetachUI()
 {
   f0008_u8 = 0;

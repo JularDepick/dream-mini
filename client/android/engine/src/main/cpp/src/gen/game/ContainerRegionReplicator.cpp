@@ -68,6 +68,7 @@ void ContainerRegionReplicator::setKnot(WCoord)
 {
 }
 
+// ---- setState @ 00709074
 void ContainerRegionReplicator::setState(int arg1)
 {
   f005c_u32 = arg1;

@@ -57,6 +57,7 @@ void EffectParticle::setScale(float)
 {
 }
 
+// ---- show @ 009a703c
 void EffectParticle::show(bool arg1)
 {
   if ((((int32_t)f0020_ptr) != 0))

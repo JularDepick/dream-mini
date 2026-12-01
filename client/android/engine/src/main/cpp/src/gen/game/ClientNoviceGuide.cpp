@@ -24,6 +24,7 @@ void ClientNoviceGuide::setCurGuideLevel(int)
 {
 }
 
+// ---- setCurGuideStep @ 00a3356c
 void ClientNoviceGuide::setCurGuideStep(int arg1)
 {
   f0004_u32 = arg1;

@@ -108,6 +108,7 @@ void SkyPlane::loadSkyColor(Ogre::TextureData*)
 {
 }
 
+// ---- setCloudDensity @ 00dee680
 void SkyPlane::setCloudDensity(int arg1)
 {
   if ((((int32_t)arg1) < 0x100))
@@ -122,6 +123,7 @@ void SkyPlane::setCloudDensity(int arg1)
   return;
 }
 
+// ---- setCloudGenFullSpeed @ 00dedbf0
 void SkyPlane::setCloudGenFullSpeed(bool arg1)
 {
   if ((((int32_t)f03a0_u32) != 0))
@@ -131,6 +133,7 @@ void SkyPlane::setCloudGenFullSpeed(bool arg1)
   return;
 }
 
+// ---- setMoonPhrase @ 00dedc14
 void SkyPlane::setMoonPhrase(int arg1)
 {
   f032c_u32 = ((int32_t)arg1 % (int32_t)8);

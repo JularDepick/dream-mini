@@ -118,12 +118,14 @@ void PCControl::renderUI(bool, void*)
 {
 }
 
+// ---- setAccumulatorState @ 00a3d7cc
 void PCControl::setAccumulatorState(float arg1)
 {
   f010c_u32 = rb_fb(arg1);
   return;
 }
 
+// ---- setBasketBallLockState @ 00a3da58
 void PCControl::setBasketBallLockState(bool arg1, float arg2, float arg3)
 {
   f0110_u8 = ((int8_t)arg1);
@@ -147,6 +149,7 @@ void PCControl::setSensitivity(int)
 {
 }
 
+// ---- setSensitivity2 @ 00a3d7f8
 void PCControl::setSensitivity2(float arg1)
 {
   f00d0_u32 = rb_fb(arg1);
@@ -161,6 +164,7 @@ void PCControl::setTriggerKeys(int, char)
 {
 }
 
+// ---- showOperateUI @ 00a3d8c0
 void PCControl::showOperateUI(bool arg1)
 {
   f00d8_u8 = arg1;

@@ -27,6 +27,7 @@ void AIRideHorse::start()
 {
 }
 
+// ---- reset @ 006b9430
 void AIRideHorse::reset()
 {
   f0018_u32 = 0;

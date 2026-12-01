@@ -34,6 +34,7 @@ void BallLocoMotion::doPickThrough(ClientActor*)
 {
 }
 
+// ---- getRotation @ 00cc9c24
 void BallLocoMotion::getRotation(Ogre::Quaternion& arg1)
 {
   (((uint32_t *)&arg1)[0]) = f0128_u32;

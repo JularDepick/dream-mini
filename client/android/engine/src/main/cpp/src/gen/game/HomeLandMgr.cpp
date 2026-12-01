@@ -72,6 +72,7 @@ void HomeLandMgr::ItemPickUpFailed(_cg_tmpl_std_basic_string_char_std_char_trait
 {
 }
 
+// ---- SetPrayHostUin @ 00b06e38
 void HomeLandMgr::SetPrayHostUin(int arg1)
 {
   f0028_u32 = arg1;
@@ -358,6 +359,7 @@ void HomeLandMgr::saveHomeLandFBS()
 {
 }
 
+// ---- setFarmChangeBlock @ 00b07d9c
 void HomeLandMgr::setFarmChangeBlock(bool arg1)
 {
   f0094_u8 = arg1;

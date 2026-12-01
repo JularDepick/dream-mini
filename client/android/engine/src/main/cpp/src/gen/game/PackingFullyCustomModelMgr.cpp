@@ -26,6 +26,7 @@ void PackingFullyCustomModelMgr::clearReviewMesh()
 {
 }
 
+// ---- converRelativePosByPlaceDir @ 00771180
 void PackingFullyCustomModelMgr::converRelativePosByPlaceDir(WCoord& arg1, int arg2)
 {
   int32_t iVar1 = 0;

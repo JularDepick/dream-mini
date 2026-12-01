@@ -15,12 +15,14 @@ ContainerActioner::~ContainerActioner()
 {
 }
 
+// ---- onAttachUI @ 00dc8f40
 void ContainerActioner::onAttachUI()
 {
   f0008_u8 = 1;
   return;
 }
 
+// ---- onDetachUI @ 00dc8f48
 void ContainerActioner::onDetachUI()
 {
   f0008_u8 = 0;

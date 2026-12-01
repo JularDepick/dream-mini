@@ -23,6 +23,7 @@ void AIMakeTrouble::continueRun()
 {
 }
 
+// ---- start @ 006b3990
 void AIMakeTrouble::start()
 {
   f0030_u32 = 0;

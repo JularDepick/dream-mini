@@ -102,6 +102,7 @@ undefined4 ActorLiving::playActForTrigger(int)
   return (undefined4)0;
 }
 
+// ---- setRidingActor @ 00d633cc
 void ActorLiving::setRidingActor(ClientActor* arg1)
 {
   uint32_t uVar1 = 0;
@@ -187,6 +188,7 @@ undefined4 ActorLiving::getOxygenUseRate()
   return (undefined4)0;
 }
 
+// ---- setTeam @ 0067fbe8
 void ActorLiving::setTeam(int arg1)
 {
   f01c4_u32 = arg1;
@@ -275,6 +277,7 @@ void ActorLiving::setAtkingTarget(ClientActor*)
 {
 }
 
+// ---- setHPProgressDirty @ 00d64fa0
 void ActorLiving::setHPProgressDirty()
 {
   f0208_u8 = 1;

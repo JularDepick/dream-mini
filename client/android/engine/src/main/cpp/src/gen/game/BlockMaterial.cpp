@@ -418,6 +418,7 @@ bool BlockMaterial::isSameType(int, int)
   return (bool)0;
 }
 
+// ---- setBlockSettingAttState @ 006c1b40
 void BlockMaterial::setBlockSettingAttState(int arg1, bool arg2)
 {
   uint32_t uVar1 = 0;

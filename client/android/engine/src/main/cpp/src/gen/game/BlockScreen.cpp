@@ -65,6 +65,7 @@ undefined4 BlockScreen::getDrawType()
   return (undefined4)0;
 }
 
+// ---- ignoreCheckUpBlockWhenNotify @ 006de6e4
 void BlockScreen::ignoreCheckUpBlockWhenNotify(bool arg1)
 {
   f00b4_u8 = arg1;

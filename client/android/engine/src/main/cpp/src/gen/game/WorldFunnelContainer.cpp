@@ -28,6 +28,7 @@ void WorldFunnelContainer::onAttachUI()
 {
 }
 
+// ---- onDetachUI @ 00dd5a94
 void WorldFunnelContainer::onDetachUI()
 {
   f0008_u8 = 0;

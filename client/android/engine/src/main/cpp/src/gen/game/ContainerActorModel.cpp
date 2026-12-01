@@ -27,6 +27,7 @@ void ContainerActorModel::onAttachUI()
 {
 }
 
+// ---- onDetachUI @ 00dcb5ac
 void ContainerActorModel::onDetachUI()
 {
   f0008_u8 = 0;

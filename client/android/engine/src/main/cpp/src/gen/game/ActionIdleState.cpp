@@ -14,6 +14,7 @@ ActionIdleState::~ActionIdleState()
 {
 }
 
+// ---- doBeforeEntering @ 00df78a8
 void ActionIdleState::doBeforeEntering()
 {
   f002c_u32 = 0xffffffffU;

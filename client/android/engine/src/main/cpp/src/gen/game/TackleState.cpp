@@ -14,6 +14,7 @@ TackleState::~TackleState()
 {
 }
 
+// ---- doBeforeEntering @ 00985530
 void TackleState::doBeforeEntering()
 {
   f002c_u32 = 0x3e800000;

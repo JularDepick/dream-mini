@@ -23,6 +23,7 @@ void MechaSectionMesh::onCreate()
 {
 }
 
+// ---- setLight @ 00d09aa4
 void MechaSectionMesh::setLight(float arg1, float arg2)
 {
   f014c_f32 = arg1;

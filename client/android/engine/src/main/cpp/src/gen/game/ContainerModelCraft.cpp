@@ -36,6 +36,7 @@ void ContainerModelCraft::onAttachUI()
 {
 }
 
+// ---- onDetachUI @ 00703e24
 void ContainerModelCraft::onDetachUI()
 {
   f0008_u8 = 0;

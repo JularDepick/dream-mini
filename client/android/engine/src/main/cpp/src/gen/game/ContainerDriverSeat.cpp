@@ -15,12 +15,14 @@ ContainerDriverSeat::~ContainerDriverSeat()
 {
 }
 
+// ---- onAttachUI @ 006fbae0
 void ContainerDriverSeat::onAttachUI()
 {
   f0008_u8 = 1;
   return;
 }
 
+// ---- onDetachUI @ 006fbae8
 void ContainerDriverSeat::onDetachUI()
 {
   f0008_u8 = 0;

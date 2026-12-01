@@ -14,6 +14,7 @@ SceneEffectLine::~SceneEffectLine()
 {
 }
 
+// ---- Clear @ 00e488e0
 void SceneEffectLine::Clear()
 {
   f0034_u32 = f0030_u32;

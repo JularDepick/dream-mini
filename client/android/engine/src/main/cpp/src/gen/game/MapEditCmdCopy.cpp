@@ -25,6 +25,7 @@ undefined4 MapEditCmdCopy::Recover()
   return (undefined4)0;
 }
 
+// ---- ClearBlocks @ 00df4d7c
 void MapEditCmdCopy::ClearBlocks()
 {
   if (((((((int32_t)f0008_u32) - ((int32_t)f0004_u32)) >> 2) * 0x38e38e39) != 0))

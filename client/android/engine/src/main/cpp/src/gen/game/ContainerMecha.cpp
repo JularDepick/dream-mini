@@ -83,18 +83,21 @@ undefined4 ContainerMecha::getSuspensionLevel()
   return (undefined4)0;
 }
 
+// ---- setAngle @ 00702e34
 void ContainerMecha::setAngle(int arg1)
 {
   f005c_u32 = arg1;
   return;
 }
 
+// ---- setAxisType @ 00702e24
 void ContainerMecha::setAxisType(char arg1)
 {
   f0078_u8 = arg1;
   return;
 }
 
+// ---- setBindUnit @ 00702dc0
 void ContainerMecha::setBindUnit(ActorMechaUnit* arg1)
 {
   uint32_t uVar1 = 0;
@@ -114,24 +117,28 @@ void ContainerMecha::setBindUnit(ActorMechaUnit* arg1)
   return;
 }
 
+// ---- setCurAngle @ 00702e44
 void ContainerMecha::setCurAngle(int arg1)
 {
   f0060_u32 = arg1;
   return;
 }
 
+// ---- setFuel @ 00702e94
 void ContainerMecha::setFuel(int arg1)
 {
   f007c_u32 = arg1;
   return;
 }
 
+// ---- setLoopType @ 00702e1c
 void ContainerMecha::setLoopType(char arg1)
 {
   f0058_u8 = arg1;
   return;
 }
 
+// ---- setSuspensionLevel @ 00702e8c
 void ContainerMecha::setSuspensionLevel(int arg1)
 {
   f0074_u32 = arg1;

@@ -141,6 +141,7 @@ void ClientItem::searchForOtherItemsNearby()
 {
 }
 
+// ---- setPickOnce @ 00d783f0
 void ClientItem::setPickOnce(bool arg1)
 {
   f0210_u8 = arg1;

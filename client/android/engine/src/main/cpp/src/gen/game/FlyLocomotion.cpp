@@ -36,6 +36,7 @@ void FlyLocomotion::SetBehaviorTypeWeight(_cg_ns_FlyLocomotion_BehaviorType, flo
 {
 }
 
+// ---- SetSmoothRotation @ 00d79ce0
 void FlyLocomotion::SetSmoothRotation(bool arg1)
 {
   f0164_u8 = arg1;

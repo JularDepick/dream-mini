@@ -136,12 +136,14 @@ bool SceneAreaManager::SyncLua()
   return (bool)0;
 }
 
+// ---- UnlockAllObj @ 00e1e608
 void SceneAreaManager::UnlockAllObj()
 {
   f0024_u32 = f0020_u32;
   return;
 }
 
+// ---- UnlockAllObjsInAreaRange @ 00e1ed88
 void SceneAreaManager::UnlockAllObjsInAreaRange()
 {
   f0024_u32 = f0020_u32;

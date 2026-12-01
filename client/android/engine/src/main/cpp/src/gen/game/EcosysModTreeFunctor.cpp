@@ -14,6 +14,7 @@ EcosysModTreeFunctor::~EcosysModTreeFunctor()
 {
 }
 
+// ---- doModTreeFunction @ 00e0beb8
 void EcosysModTreeFunctor::doModTreeFunction(WorldProxy* arg1, ChunkRandGen* arg2, int arg3, int arg4)
 {
   f000c_u32 = arg3;
