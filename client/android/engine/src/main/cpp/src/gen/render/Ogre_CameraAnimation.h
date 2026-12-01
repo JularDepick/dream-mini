@@ -59,11 +59,11 @@ public:
   unsigned int f0084_u32;  // certain
   unsigned int f0088_u32;  // certain
   unsigned int f008c_u32;  // certain
-  unsigned int f0090_ptr;  // certain
+  unsigned int mCameraSlot;  // +0x90 Camera* 指针槽, endPlay/beginCapture 等委派的目标
   unsigned int f0094_u32;  // high
   unsigned int f0098_u32;  // high
   unsigned int f009c_u32;  // certain
-  unsigned int f00a0_u32;  // certain
+  int mPlayIndex;  // +0xa0 播放帧号, endPlay 置 -1, isPlaying 判 >=0
   unsigned int f00a4_ptr;  // certain
   unsigned int f00a8_ptr;  // certain
   unsigned int f00ac_ptr;  // certain
@@ -120,11 +120,11 @@ struct Ogre_CameraAnimation_layout32
   unsigned int f0084_u32;
   unsigned int f0088_u32;
   unsigned int f008c_u32;
-  unsigned int f0090_ptr;
+  unsigned int mCameraSlot;
   unsigned int f0094_u32;
   unsigned int f0098_u32;
   unsigned int f009c_u32;
-  unsigned int f00a0_u32;
+  int mPlayIndex;
   unsigned int f00a4_ptr;
   unsigned int f00a8_ptr;
   unsigned int f00ac_ptr;

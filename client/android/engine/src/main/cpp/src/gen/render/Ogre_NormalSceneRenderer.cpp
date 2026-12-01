@@ -45,9 +45,11 @@ void Ogre::NormalSceneRenderer::clearClipPlane()
   f0280_u32 = 0;
 }
 
-void Ogre::NormalSceneRenderer::freeCameraShakeChannel(int)
-
+// ---- freeCameraShakeChannel @ 0x00e7166c
+// 原库 20 字节体: (5*i)<<2 = 20*i, 基址 0x2e8 + 8 = 0x2f0, 池字 0xbf800000(-1.0f) 写入该通道首字.
+void Ogre::NormalSceneRenderer::freeCameraShakeChannel(int index)
 {
+  mCameraShakeChannels[index].mShakeWeightBits = 0xbf800000u;
 }
 
 void Ogre::NormalSceneRenderer::setCameraShake(int, float, Ogre::Vector3 const&)
@@ -71,7 +73,8 @@ static_assert(offsetof(Ogre::Ogre_NormalSceneRenderer_layout32, f0248_ptr) == 58
 static_assert(offsetof(Ogre::Ogre_NormalSceneRenderer_layout32, f024c_ptr) == 588, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_NormalSceneRenderer_layout32, f0280_u32) == 640, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_NormalSceneRenderer_layout32, f02f0_u32) == 752, "offset mismatch");
-static_assert(offsetof(Ogre::Ogre_NormalSceneRenderer_layout32, f0304_u32) == 772, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_NormalSceneRenderer_layout32, f0408_u32) == 1032, "offset mismatch");
+static_assert(sizeof(Ogre::NormalSceneRenderer::CameraShakeChannel) == 20, "camera shake channel stride mismatch");
 static_assert(offsetof(Ogre::Ogre_NormalSceneRenderer_layout32, f0318_u32) == 792, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_NormalSceneRenderer_layout32, f032c_u32) == 812, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_NormalSceneRenderer_layout32, f0340_u32) == 832, "offset mismatch");

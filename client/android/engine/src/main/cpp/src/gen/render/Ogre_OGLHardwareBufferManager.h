@@ -24,7 +24,7 @@ public:
   virtual void onLostDevice();  // vt[6]
   virtual int onResetDevice();  // vt[7]
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[24];
+  /* 基类 HardwareBufferManager 已占 0x00..0x17, 本类具名字段从基类之后直接续排 */
   unsigned int f0018_u32;  // certain
   unsigned int f001c_u32;  // certain
   unsigned int f0020_u32;  // certain

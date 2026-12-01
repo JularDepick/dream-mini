@@ -83,7 +83,7 @@ public:
   void forceLoadTexture(void*, bool);  // 0x00ef9de4
   undefined4 getUIResTexture(void*);  // 0x00efac54
   int getUITargetEffect(char const*);  // 0x00efc700
-  void init(Ogre::RenderTarget*, void *);  // 0x00ef8fec
+  void init(Ogre::RenderTarget*, void (*)());  // 0x00ef8fec
   void initUIVert(Ogre::UIFaceVert&, float, float, float, Ogre::ColorQuad, float, float);  // 0x00ef9848
   void loadResTable();  // 0x00efbe1c
   void newDynamicVB_(int);  // 0x00ef9d58
@@ -128,7 +128,8 @@ public:
   unsigned char _pad_022d[15];
   unsigned int f023c_u32;  // high
   unsigned char _pad_0240[32];
-  unsigned int f0260_u32;  // high
+  // +0x260 RenderTarget 指针槽 (init 写入), 真实指针登记在 render_ptr_slot 侧表.
+  unsigned int mRenderTargetSlot;
   unsigned char _pad_0264[8];
   unsigned int f026c_u32;  // certain
   unsigned int f0270_u32;  // high
@@ -202,7 +203,10 @@ public:
   unsigned int f0394_u32;  // certain
   unsigned int f0398_u32;  // certain
   unsigned int f039c_u32;  // certain
-  unsigned char _pad_03a0[1264];
+  unsigned char _pad_03a0[1196];
+  // +0x84c 指针槽 (init 写入第二实参), 真实指针登记在 render_ptr_slot 侧表.
+  unsigned int mUnk084cSlot;  // +0x84c
+  unsigned char _pad_0850[64];
   unsigned int f0890_u32;  // guess
   unsigned int f0894_u32;  // guess
   unsigned int f0898_u32;  // guess
@@ -238,7 +242,7 @@ struct Ogre_UIRenderer_layout32
   unsigned char _pad_022d[15];
   unsigned int f023c_u32;
   unsigned char _pad_0240[32];
-  unsigned int f0260_u32;
+  unsigned int f0260_slot;
   unsigned char _pad_0264[8];
   unsigned int f026c_u32;
   unsigned int f0270_u32;
@@ -309,7 +313,9 @@ struct Ogre_UIRenderer_layout32
   unsigned int f0394_u32;
   unsigned int f0398_u32;
   unsigned int f039c_u32;
-  unsigned char _pad_03a0[1264];
+  unsigned char _pad_03a0[1196];
+  unsigned int f084c_slot;
+  unsigned char _pad_0850[64];
   unsigned int f0890_u32;
   unsigned int f0894_u32;
   unsigned int f0898_u32;

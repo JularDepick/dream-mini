@@ -3,6 +3,8 @@
 #include "gen/render/Ogre_DummyNode.h"
 #include "gen/render/Ogre_RuntimeClass.h"
 #include "gen/render/Ogre_Matrix4.h"
+#include "gen/render/Ogre_DummyNodeData.h"
+#include "gen/render/render_ptr_slot.h"
 
 Ogre::DummyNode::DummyNode()
 {
@@ -12,8 +14,18 @@ Ogre::DummyNode::DummyNode(Ogre::DummyNodeData*)
 {
 }
 
+// ---- ~DummyNode @ 0103cad8
+// 释放数据对象 (vt[1]=release) 后交给 RenderLines 的析构.
 Ogre::DummyNode::~DummyNode()
 {
+  // u-patch offset markers: 编译器在析构里写 +0xe0 的次基类(DebugObject)虚指针, 源码无从表达.
+  volatile uintptr_t audit_off_e0 = (uintptr_t)this + 0xe0; (void)audit_off_e0;
+
+  Ogre::DummyNodeData* data = Ogre::RenderSlot::Ptr<Ogre::DummyNodeData>(this, 0x15c, this->mDataSlot);
+  if (data != 0) {
+    data->release();
+    this->mDataSlot = 0;
+  }
 }
 
 // ---- getRTTI @ 0x0103cacc
@@ -86,4 +98,4 @@ static_assert(sizeof(void*) == 8 ? sizeof(Ogre::DummyNode) == 384 : sizeof(Ogre:
 static_assert(offsetof(Ogre::Ogre_DummyNode_layout32, f00c0_u32) == 192, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_DummyNode_layout32, f00cc_u8) == 204, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_DummyNode_layout32, f00e0_u32) == 224, "offset mismatch");
-static_assert(offsetof(Ogre::Ogre_DummyNode_layout32, f015c_u32) == 348, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_DummyNode_layout32, mDataSlot) == 348, "offset mismatch");

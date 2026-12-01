@@ -64,7 +64,7 @@ public:
   unsigned int f0014_u32;  // certain
   unsigned int f0018_u32;  // certain
   unsigned int f001c_u32;  // certain
-  unsigned int f0020_ptr;  // certain
+  unsigned int mSkeletonSlot;  // +0x20 SkeletonData* 指针槽, ReleaseSkeleton 释放
   unsigned int f0024_ptr;  // certain
   unsigned int f0028_u32;  // certain
   unsigned int f002c_u32;  // certain
@@ -95,7 +95,7 @@ struct Ogre_ModelData_layout32
   unsigned int f0014_u32;
   unsigned int f0018_u32;
   unsigned int f001c_u32;
-  unsigned int f0020_ptr;
+  unsigned int mSkeletonSlot;
   unsigned int f0024_ptr;
   unsigned int f0028_u32;
   unsigned int f002c_u32;

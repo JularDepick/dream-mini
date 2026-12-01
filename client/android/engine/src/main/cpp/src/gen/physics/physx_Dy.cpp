@@ -122,6 +122,9 @@ void physx::Dy::conclude1DStep4(physx::PxSolverConstraintDesc const*)
 {
 }
 
+// ---- concludeContact @ 0x0127f0cc
+// 原库该函数体就是一条 bx lr (符号尺寸 4 字节): 无参数检查、无读写、无调用,
+// 因此空实现即为等价实现.
 void physx::Dy::concludeContact(physx::PxSolverConstraintDesc const&)
 {
 }

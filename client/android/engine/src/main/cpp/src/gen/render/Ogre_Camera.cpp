@@ -62,10 +62,11 @@ void Ogre::Camera::getCullFrustum(Ogre::CullFrustum&)
 {
 }
 
+// ---- getCustomizeCamera @ 0x00ebaf50
+// 原库 8 字节体: 池字 0x00000241 + ldrb r0,[r0,#0x241] —— 只读本对象 +0x241 的一个字节.
 undefined1 Ogre::Camera::getCustomizeCamera()
-
 {
-  return (undefined1)0;
+  return mCustomizeCamera;
 }
 
 // ---- getProjectMatrix#0 @ 00ebb714
@@ -206,9 +207,11 @@ void Ogre::Camera::setCamera(int width, int height, int depth)
   this->invalidWorldCache();
 }
 
-void Ogre::Camera::setCustomizeCamera(bool)
-
+// ---- setCustomizeCamera @ 0x00ebaf44
+// 原库 8 字节体: 池字 0x00000241 + strb r1,[r0,#0x241] —— 只写本对象 +0x241 的一个字节.
+void Ogre::Camera::setCustomizeCamera(bool customize)
 {
+  mCustomizeCamera = customize ? 1 : 0;
 }
 
 void Ogre::Camera::setLookAt(Ogre::WorldPos const&, Ogre::WorldPos const&, Ogre::Vector3 const&)
@@ -318,3 +321,4 @@ static_assert(offsetof(Ogre::Ogre_Camera_layout32, f0108_u32) == 264, "offset mi
 static_assert(offsetof(Ogre::Ogre_Camera_layout32, f010c_u32) == 268, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Camera_layout32, f023c_u32) == 572, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Camera_layout32, f0240_u8) == 576, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Camera_layout32, f0241_u8) == 577, "offset mismatch");

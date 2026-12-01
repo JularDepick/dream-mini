@@ -84,7 +84,10 @@ public:
   // f0334_unknown: width unknown (guess)
   unsigned char _pad_0334[8];
   unsigned char f033c_u8;  // high
-  unsigned char _pad_033d[3];
+  // +0x33d / +0x33e 两个开关字节: setDownloadOrder / setDownloadStop 各自只写其一.
+  unsigned char mDownloadOrder;  // +0x33d
+  unsigned char mDownloadStop;  // +0x33e
+  unsigned char _pad_033f[1];
   unsigned int f0340_u32;  // certain
 };
 
@@ -120,7 +123,9 @@ struct Ogre_DownloadManager_layout32
   unsigned char _pad_0330[4];
   unsigned char _pad_0334[8];
   unsigned char f033c_u8;
-  unsigned char _pad_033d[3];
+  unsigned char f033d_u8;
+  unsigned char f033e_u8;
+  unsigned char _pad_033f[1];
   unsigned int f0340_u32;
 };
 #pragma pack(pop)

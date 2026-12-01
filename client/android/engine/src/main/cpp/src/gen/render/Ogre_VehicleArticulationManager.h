@@ -29,7 +29,7 @@ public:
   void shutdown();  // 0x00b211ac
   void update(float, physx::PxVec3 const&);  // 0x00b21148
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[244];
+  /* 基类 VehicleManager 已占 0x00..0xf3, 本类具名字段从基类之后直接续排 */
   unsigned int f00f4_u32;  // certain
   unsigned int f00f8_ptr;  // certain
   unsigned int f00fc_u32;  // certain

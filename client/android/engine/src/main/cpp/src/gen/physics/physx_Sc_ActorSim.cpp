@@ -14,6 +14,9 @@ physx::Sc::ActorSim::~ActorSim()
 {
 }
 
+// ---- postActorFlagChange @ 0x01285304
+// 原库该函数体就是一条 bx lr (符号尺寸 4 字节): 无参数检查、无读写、无调用,
+// 因此空实现即为等价实现.
 void physx::Sc::ActorSim::postActorFlagChange(unsigned int, unsigned int)
 {
 }

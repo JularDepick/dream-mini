@@ -3,6 +3,7 @@
 #include "gen/physics/physx_Sc_ArticulationCore.h"
 
 #include "gen/physics/physx_ptr_slot.h"
+#include "gen/physics/physx_Sc_ArticulationSim.h"
 
 #include <stddef.h>
 
@@ -22,48 +23,136 @@ void physx::Sc::ArticulationCore::applyCache(physx::PxArticulationCache&, _cg_tm
 {
 }
 
-void physx::Sc::ArticulationCore::applyImpulse(physx::Sc::BodyCore&, physx::Dy::FsData const&, physx::PxVec3 const&, physx::PxVec3 const&)
+// ---- applyImpulse @ 0x01285874
+// 原库: 先把 +0x00 的 articulation 槽取进 r0; 为空直接返回(不调不改任何东西),
+// 否则以该指针作 this 尾调 Sc::ArticulationSim::applyImpulse, 实参原样透传.
+void physx::Sc::ArticulationCore::applyImpulse(physx::Sc::BodyCore& a0, physx::Dy::FsData const& a1, physx::PxVec3 const& a2, physx::PxVec3 const& a3)
 {
+  if (mArticulation == 0u)
+  {
+    return;
+  }
+  static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->applyImpulse(a0, a1, a2, a3);
 }
 
-void physx::Sc::ArticulationCore::commonInit()
+// ---- commonInit @ 0x0128599c
+// 原库: 先把 +0x00 的 articulation 槽取进 r0; 为空直接返回(不调不改任何东西),
+// 否则以该指针作 this 尾调 Sc::ArticulationSim::commonInit, 实参原样透传.
+void physx::Sc::ArticulationCore::commonInit() const
 {
+  if (mArticulation == 0u)
+  {
+    return;
+  }
+  static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->commonInit();
 }
 
-void physx::Sc::ArticulationCore::computeCoefficientMatrix(physx::PxArticulationCache&)
+// ---- computeCoefficientMatrix @ 0x01285a0c
+// 原库: 先把 +0x00 的 articulation 槽取进 r0; 为空直接返回(不调不改任何东西),
+// 否则以该指针作 this 尾调 Sc::ArticulationSim::computeCoefficientMatrix, 实参原样透传.
+void physx::Sc::ArticulationCore::computeCoefficientMatrix(physx::PxArticulationCache& a0) const
 {
+  if (mArticulation == 0u)
+  {
+    return;
+  }
+  static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->computeCoefficientMatrix(a0);
 }
 
-void physx::Sc::ArticulationCore::computeCoriolisAndCentrifugalForce(physx::PxArticulationCache&)
+// ---- computeCoriolisAndCentrifugalForce @ 0x012859bc
+// 原库: 先把 +0x00 的 articulation 槽取进 r0; 为空直接返回(不调不改任何东西),
+// 否则以该指针作 this 尾调 Sc::ArticulationSim::computeCoriolisAndCentrifugalForce, 实参原样透传.
+void physx::Sc::ArticulationCore::computeCoriolisAndCentrifugalForce(physx::PxArticulationCache& a0) const
 {
+  if (mArticulation == 0u)
+  {
+    return;
+  }
+  static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->computeCoriolisAndCentrifugalForce(a0);
 }
 
-void physx::Sc::ArticulationCore::computeDenseJacobian(physx::PxArticulationCache&, unsigned int&, unsigned int&)
+// ---- computeDenseJacobian @ 0x012859fc
+// 原库: 先把 +0x00 的 articulation 槽取进 r0; 为空直接返回(不调不改任何东西),
+// 否则以该指针作 this 尾调 Sc::ArticulationSim::computeDenseJacobian, 实参原样透传.
+void physx::Sc::ArticulationCore::computeDenseJacobian(physx::PxArticulationCache& a0, unsigned int& a1, unsigned int& a2) const
 {
+  if (mArticulation == 0u)
+  {
+    return;
+  }
+  static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->computeDenseJacobian(a0, a1, a2);
 }
 
-void physx::Sc::ArticulationCore::computeGeneralizedExternalForce(physx::PxArticulationCache&)
+// ---- computeGeneralizedExternalForce @ 0x012859cc
+// 原库: 先把 +0x00 的 articulation 槽取进 r0; 为空直接返回(不调不改任何东西),
+// 否则以该指针作 this 尾调 Sc::ArticulationSim::computeGeneralizedExternalForce, 实参原样透传.
+void physx::Sc::ArticulationCore::computeGeneralizedExternalForce(physx::PxArticulationCache& a0) const
 {
+  if (mArticulation == 0u)
+  {
+    return;
+  }
+  static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->computeGeneralizedExternalForce(a0);
 }
 
-void physx::Sc::ArticulationCore::computeGeneralizedGravityForce(physx::PxArticulationCache&)
+// ---- computeGeneralizedGravityForce @ 0x012859ac
+// 原库: 先把 +0x00 的 articulation 槽取进 r0; 为空直接返回(不调不改任何东西),
+// 否则以该指针作 this 尾调 Sc::ArticulationSim::computeGeneralizedGravityForce, 实参原样透传.
+void physx::Sc::ArticulationCore::computeGeneralizedGravityForce(physx::PxArticulationCache& a0) const
 {
+  if (mArticulation == 0u)
+  {
+    return;
+  }
+  static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->computeGeneralizedGravityForce(a0);
 }
 
-void physx::Sc::ArticulationCore::computeGeneralizedMassMatrix(physx::PxArticulationCache&)
+// ---- computeGeneralizedMassMatrix @ 0x01285a68
+// 原库: 先把 +0x00 的 articulation 槽取进 r0; 为空直接返回(不调不改任何东西),
+// 否则以该指针作 this 尾调 Sc::ArticulationSim::computeGeneralizedMassMatrix, 实参原样透传.
+void physx::Sc::ArticulationCore::computeGeneralizedMassMatrix(physx::PxArticulationCache& a0) const
 {
+  if (mArticulation == 0u)
+  {
+    return;
+  }
+  static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->computeGeneralizedMassMatrix(a0);
 }
 
-void physx::Sc::ArticulationCore::computeImpulseResponse(physx::Sc::BodyCore&, physx::PxVec3&, physx::PxVec3&, physx::Dy::FsData const&, physx::PxVec3 const&, physx::PxVec3 const&)
+// ---- computeImpulseResponse @ 0x01285884
+// 原库: 先把 +0x00 的 articulation 槽取进 r0; 为空直接返回(不调不改任何东西),
+// 否则以该指针作 this 尾调 Sc::ArticulationSim::computeImpulseResponse, 实参原样透传.
+void physx::Sc::ArticulationCore::computeImpulseResponse(physx::Sc::BodyCore& a0, physx::PxVec3& a1, physx::PxVec3& a2, physx::Dy::FsData const& a3, physx::PxVec3 const& a4, physx::PxVec3 const& a5) const
 {
+  if (mArticulation == 0u)
+  {
+    return;
+  }
+  static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->computeImpulseResponse(a0, a1, a2, a3, a4, a5);
 }
 
-void physx::Sc::ArticulationCore::computeJointAcceleration(physx::PxArticulationCache&)
+// ---- computeJointAcceleration @ 0x012859dc
+// 原库: 先把 +0x00 的 articulation 槽取进 r0; 为空直接返回(不调不改任何东西),
+// 否则以该指针作 this 尾调 Sc::ArticulationSim::computeJointAcceleration, 实参原样透传.
+void physx::Sc::ArticulationCore::computeJointAcceleration(physx::PxArticulationCache& a0) const
 {
+  if (mArticulation == 0u)
+  {
+    return;
+  }
+  static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->computeJointAcceleration(a0);
 }
 
-void physx::Sc::ArticulationCore::computeJointForce(physx::PxArticulationCache&)
+// ---- computeJointForce @ 0x012859ec
+// 原库: 先把 +0x00 的 articulation 槽取进 r0; 为空直接返回(不调不改任何东西),
+// 否则以该指针作 this 尾调 Sc::ArticulationSim::computeJointForce, 实参原样透传.
+void physx::Sc::ArticulationCore::computeJointForce(physx::PxArticulationCache& a0) const
 {
+  if (mArticulation == 0u)
+  {
+    return;
+  }
+  static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->computeJointForce(a0);
 }
 
 void physx::Sc::ArticulationCore::computeLambda(physx::PxArticulationCache&, physx::PxArticulationCache&, float const*, physx::PxVec3, unsigned int)
@@ -74,17 +163,41 @@ void physx::Sc::ArticulationCore::copyInternalStateToCache(physx::PxArticulation
 {
 }
 
-void physx::Sc::ArticulationCore::createCache()
+// ---- createCache @ 0x012858dc
+// 原库: 先把 +0x00 的 articulation 槽取进 r0; 为空直接返回(不调不改任何东西),
+// 否则以该指针作 this 尾调 Sc::ArticulationSim::createCache, 实参原样透传.
+void physx::Sc::ArticulationCore::createCache() const
 {
+  if (mArticulation == 0u)
+  {
+    return;
+  }
+  static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->createCache();
 }
 
-void physx::Sc::ArticulationCore::createDriveCache(float, unsigned int)
+// ---- createDriveCache @ 0x0128583c
+// 原库: 先把 +0x00 的 articulation 槽取进 r0; 为空直接返回(不调不改任何东西),
+// 否则以该指针作 this 尾调 Sc::ArticulationSim::createDriveCache, 实参原样透传.
+void physx::Sc::ArticulationCore::createDriveCache(float a0, unsigned int a1) const
 {
+  if (mArticulation == 0u)
+  {
+    return;
+  }
+  static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->createDriveCache(a0, a1);
 }
 
-int physx::Sc::ArticulationCore::getCacheDataSize()
+// ---- getCacheDataSize @ 0x012858ec
+// 原库: 先把 +0x00 的 articulation 槽取进 r0; 为空直接返回(不调不改任何东西),
+// 否则以该指针作 this 尾调 Sc::ArticulationSim::getCacheDataSize, 并把它的返回值带回;
+// 原库空槽分支的 r0 已被槽值 0 覆盖, 所以空槽时返回 0.
+int physx::Sc::ArticulationCore::getCacheDataSize() const
 {
-  return (int)0;
+  if (mArticulation == 0u)
+  {
+    return 0;
+  }
+  return static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->getCacheDataSize();
 }
 
 undefined2 physx::Sc::ArticulationCore::getCacheLinkCount(physx::Dy::FsData const&)
@@ -92,13 +205,29 @@ undefined2 physx::Sc::ArticulationCore::getCacheLinkCount(physx::Dy::FsData cons
   return (undefined2)0;
 }
 
-int physx::Sc::ArticulationCore::getCoefficientMatrixSize()
+// ---- getCoefficientMatrixSize @ 0x01285a78
+// 原库: 先把 +0x00 的 articulation 槽取进 r0; 为空直接返回(不调不改任何东西),
+// 否则以该指针作 this 尾调 Sc::ArticulationSim::getCoefficientMatrixSize, 并把它的返回值带回;
+// 原库空槽分支的 r0 已被槽值 0 覆盖, 所以空槽时返回 0.
+int physx::Sc::ArticulationCore::getCoefficientMatrixSize() const
 {
-  return (int)0;
+  if (mArticulation == 0u)
+  {
+    return 0;
+  }
+  return static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->getCoefficientMatrixSize();
 }
 
-void physx::Sc::ArticulationCore::getDofs()
+// ---- getDofs @ 0x012858cc
+// 原库: 先把 +0x00 的 articulation 槽取进 r0; 为空直接返回(不调不改任何东西),
+// 否则以该指针作 this 尾调 Sc::ArticulationSim::getDofs, 实参原样透传.
+void physx::Sc::ArticulationCore::getDofs() const
 {
+  if (mArticulation == 0u)
+  {
+    return;
+  }
+  static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->getDofs();
 }
 
 // ---- getIslandNodeIndex @ 0x01285b20
@@ -133,8 +262,16 @@ bool physx::Sc::ArticulationCore::isSleeping()
   return (bool)0;
 }
 
-void physx::Sc::ArticulationCore::packJointData(float const*, float*)
+// ---- packJointData @ 0x0128597c
+// 原库: 先把 +0x00 的 articulation 槽取进 r0; 为空直接返回(不调不改任何东西),
+// 否则以该指针作 this 尾调 Sc::ArticulationSim::packJointData, 实参原样透传.
+void physx::Sc::ArticulationCore::packJointData(float const* a0, float* a1) const
 {
+  if (mArticulation == 0u)
+  {
+    return;
+  }
+  static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->packJointData(a0, a1);
 }
 
 // ---- putToSleep @ 0x012857e8
@@ -144,24 +281,56 @@ void physx::Sc::ArticulationCore::putToSleep()
   mWakeCounter = 0.0f;
 }
 
-void physx::Sc::ArticulationCore::releaseCache(physx::PxArticulationCache&)
+// ---- releaseCache @ 0x0128596c
+// 原库: 先把 +0x00 的 articulation 槽取进 r0; 为空直接返回(不调不改任何东西),
+// 否则以该指针作 this 尾调 Sc::ArticulationSim::releaseCache, 实参原样透传.
+void physx::Sc::ArticulationCore::releaseCache(physx::PxArticulationCache& a0) const
 {
+  if (mArticulation == 0u)
+  {
+    return;
+  }
+  static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->releaseCache(a0);
 }
 
-void physx::Sc::ArticulationCore::releaseDriveCache(physx::Dy::FsData&)
+// ---- releaseDriveCache @ 0x0128585c
+// 原库: 先把 +0x00 的 articulation 槽取进 r0; 为空直接返回(不调不改任何东西),
+// 否则以该指针作 this 尾调 Sc::ArticulationSim::releaseDriveCache, 实参原样透传.
+void physx::Sc::ArticulationCore::releaseDriveCache(physx::Dy::FsData& a0) const
 {
+  if (mArticulation == 0u)
+  {
+    return;
+  }
+  static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->releaseDriveCache(a0);
 }
 
 void physx::Sc::ArticulationCore::setArticulationFlags(_cg_tmpl_physx_PxFlags_physx_PxArticulationFlag_Enum_unsigned_char)
 {
 }
 
-void physx::Sc::ArticulationCore::setDirty(bool)
+// ---- setDirty @ 0x01285b44
+// 原库: 先把 +0x00 的 articulation 槽取进 r0; 为空直接返回(不调不改任何东西),
+// 否则以该指针作 this 尾调 Sc::ArticulationSim::setDirty, 实参原样透传.
+void physx::Sc::ArticulationCore::setDirty(bool a0)
 {
+  if (mArticulation == 0u)
+  {
+    return;
+  }
+  static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->setDirty(a0);
 }
 
+// ---- setGlobalPose @ 0x01285b34
+// 原库: 先把 +0x00 的 articulation 槽取进 r0; 为空直接返回(不调不改任何东西),
+// 否则以该指针作 this 尾调 Sc::ArticulationSim::setGlobalPose, 实参原样透传.
 void physx::Sc::ArticulationCore::setGlobalPose()
 {
+  if (mArticulation == 0u)
+  {
+    return;
+  }
+  static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->setGlobalPose();
 }
 
 // ---- setWakeCounter @ 0x0128579c
@@ -171,12 +340,28 @@ void physx::Sc::ArticulationCore::setWakeCounter(float wakeCounter)
   mWakeCounter = wakeCounter;
 }
 
-void physx::Sc::ArticulationCore::unpackJointData(float const*, float*)
+// ---- unpackJointData @ 0x0128598c
+// 原库: 先把 +0x00 的 articulation 槽取进 r0; 为空直接返回(不调不改任何东西),
+// 否则以该指针作 this 尾调 Sc::ArticulationSim::unpackJointData, 实参原样透传.
+void physx::Sc::ArticulationCore::unpackJointData(float const* a0, float* a1) const
 {
+  if (mArticulation == 0u)
+  {
+    return;
+  }
+  static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->unpackJointData(a0, a1);
 }
 
-void physx::Sc::ArticulationCore::updateDriveCache(physx::Dy::FsData&, float, unsigned int)
+// ---- updateDriveCache @ 0x0128584c
+// 原库: 先把 +0x00 的 articulation 槽取进 r0; 为空直接返回(不调不改任何东西),
+// 否则以该指针作 this 尾调 Sc::ArticulationSim::updateDriveCache, 实参原样透传.
+void physx::Sc::ArticulationCore::updateDriveCache(physx::Dy::FsData& a0, float a1, unsigned int a2) const
 {
+  if (mArticulation == 0u)
+  {
+    return;
+  }
+  static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->updateDriveCache(a0, a1, a2);
 }
 
 // ---- wakeUp @ 0x012857e0
@@ -186,8 +371,16 @@ void physx::Sc::ArticulationCore::wakeUp(float wakeCounter)
   mWakeCounter = wakeCounter;
 }
 
-void physx::Sc::ArticulationCore::zeroCache(physx::PxArticulationCache&)
+// ---- zeroCache @ 0x012858fc
+// 原库: 先把 +0x00 的 articulation 槽取进 r0; 为空直接返回(不调不改任何东西),
+// 否则以该指针作 this 尾调 Sc::ArticulationSim::zeroCache, 实参原样透传.
+void physx::Sc::ArticulationCore::zeroCache(physx::PxArticulationCache& a0) const
 {
+  if (mArticulation == 0u)
+  {
+    return;
+  }
+  static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->zeroCache(a0);
 }
 
 static_assert(sizeof(physx::Sc::physx_Sc_ArticulationCore_layout32) == 0x70, "sizeof mismatch");

@@ -1732,9 +1732,9 @@ void TouchControl::CheckColorCursor()
                           (*(intptr_t **)((uintptr_t)*piVar10 + 0x90),(void *)&this->f02ec_u32);
         uVar5 = ((FnPtr_t)(*(void **)((uintptr_t)**(intptr_t **)((uintptr_t)*piVar10 + 0x90) + 0x40)))
                           (*(intptr_t **)((uintptr_t)*piVar10 + 0x90),(void *)&this->f02ec_u32);
-        uVar6 = __obj<Ogre::ScriptVM *>((void *)0)->game();
+        uVar6 = (uintptr_t)(__obj<Ogre::ScriptVM *>((void *)0)->game());
         __obj<Ogre::ScriptVM *>((void *)(uintptr_t)(uVar6))->callFunction(__obj<char const*>((void *)(uintptr_t)(("IsColorBlock"))), __obj<char const*>((void *)(uintptr_t)(("mass_limit"))), (uintptr_t)(uVar4), (uintptr_t)(&cStack_e9));  /* 真公式数据槽: mass_limit -> T=0x019a2d90, 原文 (uVar6,iRam00a4b840 + 0xa4b7c2,iRam00a4b844 + 0xa4b7c4,uVar4,&cStack_e9); */
-        uVar6 = __obj<Ogre::ScriptVM *>((void *)0)->game();
+        uVar6 = (uintptr_t)(__obj<Ogre::ScriptVM *>((void *)0)->game());
         __obj<Ogre::ScriptVM *>((void *)(uintptr_t)(uVar6))->callFunction(__obj<char const*>((void *)(uintptr_t)(("GetColorFromBlockInfo"))), __obj<char const*>((void *)(uintptr_t)(("ii>i"))), (uintptr_t)(uVar4), (uintptr_t)(uVar5), (uintptr_t)(&iStack_e8));
         iVar1 = __m<uint32_t>(&this->f02ec_u32) * 100;
         iVar7 = __m<uint32_t>(&this->f02f0_u32) * 100;
@@ -1771,7 +1771,7 @@ void TouchControl::CheckColorCursor()
         if (iVar1 == 0) {
           __m<uint32_t>(&this->f02e4_u32) = iStack_e8;
           *(uint8_t *)((uintptr_t)(uint32_t)0 + iRam00a4b814) = 1;
-          uVar4 = __obj<Ogre::ScriptVM *>((void *)0)->game();
+          uVar4 = (uintptr_t)(__obj<Ogre::ScriptVM *>((void *)0)->game());
           __obj<Ogre::ScriptVM *>((void *)(uintptr_t)(uVar4))->callFunction(__obj<char const*>((void *)(uintptr_t)(("ShowColorTip"))), __obj<char const*>((void *)(uintptr_t)(("dismount_state"))), (uintptr_t)(iStack_e8));  /* 真公式数据槽: dismount_state -> T=0x019a4554, 原文 (uVar4,iRam00a4b838 + 0xa4b788,iRam00a4b83c + 0xa4b78a,iStack_e8); */
           return;
         }

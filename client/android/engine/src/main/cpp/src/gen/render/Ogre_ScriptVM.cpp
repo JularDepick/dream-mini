@@ -72,16 +72,20 @@ void Ogre::ScriptVM::destroy()
 {
 }
 
-undefined4 Ogre::ScriptVM::developer()
-
+// ---- developer @ 00ee6bf8
+// 原库: 池字 0x00cd31be + add pc -> 0x01bb9dbc 指针槽 -> 0x020dfee4, 再取该槽内容.
+// 槽由 preInitLuaState 0x00ee6b58 的第二次写入建立 (ScriptVM(0) 那一支).
+Ogre::ScriptVM* Ogre::ScriptVM::developer()
 {
-  return (undefined4)0;
+  return Ogre::ScriptVM::s_DeveloperScriptVM;
 }
 
-undefined4 Ogre::ScriptVM::game()
-
+// ---- game @ 00ee6be8
+// 原库: 池字 0x00cd31ca + add pc -> 0x01bb9db8 指针槽 -> 0x020dfedc, 再取该槽内容.
+// 槽由 preInitLuaState 0x00ee6b58 的第一次写入建立 (ScriptVM(getPthreadSelf()) 那一支).
+Ogre::ScriptVM* Ogre::ScriptVM::game()
 {
-  return (undefined4)0;
+  return Ogre::ScriptVM::s_ScriptVM;
 }
 
 void Ogre::ScriptVM::getLuaMemCount()
@@ -130,9 +134,9 @@ void Ogre::ScriptVM::setValue(char const* name, int value)
   // 原库空实现.
 }
 
-unsigned int Ogre::ScriptVM::s_DeveloperScriptVM = 0;
+Ogre::ScriptVM* Ogre::ScriptVM::s_DeveloperScriptVM = 0;
 
-unsigned int Ogre::ScriptVM::s_ScriptVM = 0;
+Ogre::ScriptVM* Ogre::ScriptVM::s_ScriptVM = 0;
 
 static_assert(sizeof(Ogre::Ogre_ScriptVM_layout32) == 12, "sizeof mismatch for Ogre::ScriptVM");
 static_assert(offsetof(Ogre::Ogre_ScriptVM_layout32, f0004_u32) == 4, "offset mismatch");

@@ -174,11 +174,11 @@ public:
   unsigned int f0178_ptr;  // certain
   unsigned int f017c_u32;  // certain
   unsigned int f0180_u32;  // guess
-  unsigned int f0184_ptr;  // certain
+  unsigned int mModelSlot;  // +0x184 Model* 指针槽, 本类六个虚调用委派函数的委派目标
   unsigned char f0188_u8;  // high
   unsigned char _pad_0189[3];  // 原库 +0x189..0x18b 无已知字段
   unsigned int f018c_u32;  // certain
-  unsigned char f0190_u8;  // guess
+  unsigned char mUVMask;  // +0x190 UV 遮罩开关, enableUVMask 写, isUVMaskEnabled 读
   unsigned char _pad_0191[3];  // 原库 +0x191..0x193 无已知字段
   unsigned int f0194_u32;  // certain
   unsigned int f0198_u32;  // certain
@@ -330,11 +330,11 @@ struct Ogre_Entity_layout32
   unsigned int f0178_ptr;
   unsigned int f017c_u32;
   unsigned int f0180_u32;
-  unsigned int f0184_ptr;
+  unsigned int mModelSlot;
   unsigned char f0188_u8;
   unsigned char _pad_0189[3];
   unsigned int f018c_u32;
-  unsigned char f0190_u8;
+  unsigned char mUVMask;
   unsigned char _pad_0191[3];
   unsigned int f0194_u32;
   unsigned int f0198_u32;

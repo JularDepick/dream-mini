@@ -19,9 +19,9 @@ public:
   // ---- non-virtual member functions ----
   void addBody(physx::Sc::BodySim&, physx::Sc::BodySim*, physx::Sc::ArticulationJointSim*);  // 0x012883ec
   void addLoopConstraint(physx::Sc::ConstraintSim*);  // 0x01287904
-  void applyCache(physx::PxArticulationCache&, _cg_tmpl_physx_PxFlags_physx_PxArticulationCache_Enum_unsigned_char);  // 0x012872d8
+  void applyCache(physx::PxArticulationCache&, _cg_tmpl_physx_PxFlags_physx_PxArticulationCache_Enum_unsigned_char) const;  // 0x012872d8
   void applyImpulse(physx::Sc::BodyCore&, physx::Dy::FsData const&, physx::PxVec3 const&, physx::PxVec3 const&);  // 0x01286f54
-  void checkResize();  // 0x01286960
+  void checkResize() const;  // 0x01286960
   void commonInit();  // 0x012874c8
   void computeCoefficientMatrix(physx::PxArticulationCache&);  // 0x01287560
   void computeCoriolisAndCentrifugalForce(physx::PxArticulationCache&);  // 0x012874fc
@@ -29,31 +29,31 @@ public:
   void computeGeneralizedExternalForce(physx::PxArticulationCache&);  // 0x0128750c
   void computeGeneralizedGravityForce(physx::PxArticulationCache&);  // 0x012874d8
   void computeGeneralizedMassMatrix(physx::PxArticulationCache&);  // 0x012875c8
-  void computeImpulseResponse(physx::Sc::BodyCore&, physx::PxVec3&, physx::PxVec3&, physx::Dy::FsData const&, physx::PxVec3 const&, physx::PxVec3 const&);  // 0x01287140
+  void computeImpulseResponse(physx::Sc::BodyCore&, physx::PxVec3&, physx::PxVec3&, physx::Dy::FsData const&, physx::PxVec3 const&, physx::PxVec3 const&) const;  // 0x01287140
   void computeJointAcceleration(physx::PxArticulationCache&);  // 0x0128751c
   void computeJointForce(physx::PxArticulationCache&);  // 0x01287540
   void computeLambda(physx::PxArticulationCache&, physx::PxArticulationCache&, float const*, physx::PxVec3, unsigned int);  // 0x01287580
-  void copyInternalStateToCache(physx::PxArticulationCache&, _cg_tmpl_physx_PxFlags_physx_PxArticulationCache_Enum_unsigned_char);  // 0x01287330
-  void createCache();  // 0x01287f00
-  void createDriveCache(float, unsigned int);  // 0x01286db8
-  void debugCheckSleepStateOfLinks(bool);  // 0x01287760
-  void debugCheckWakeCounterOfLinks(float);  // 0x0128775c
-  int findBodyIndex(physx::Sc::BodySim&);  // 0x012863cc
+  void copyInternalStateToCache(physx::PxArticulationCache&, _cg_tmpl_physx_PxFlags_physx_PxArticulationCache_Enum_unsigned_char) const;  // 0x01287330
+  void createCache() const;  // 0x01287f00
+  void createDriveCache(float, unsigned int) const;  // 0x01286db8
+  void debugCheckSleepStateOfLinks(bool) const;  // 0x01287760
+  void debugCheckWakeCounterOfLinks(float) const;  // 0x0128775c
+  int findBodyIndex(physx::Sc::BodySim&) const;  // 0x012863cc
   int getCCDLinks(physx::Sc::BodySim**);  // 0x012869ac
-  int getCacheDataSize();  // 0x0128723c
-  int getCoefficientMatrixSize();  // 0x012875d8
-  void getDof(unsigned int);  // 0x0128722c
-  void getDofs();  // 0x0128721c
-  void getLinkAcceleration(unsigned int);  // 0x01287678
-  uint getLinkHandle(physx::Sc::BodySim&);  // 0x01286684
-  undefined4 * getLinkVelocity(unsigned int);  // 0x01287600
-  int getScratchMemorySize();  // 0x01287288
+  int getCacheDataSize() const;  // 0x0128723c
+  int getCoefficientMatrixSize() const;  // 0x012875d8
+  void getDof(unsigned int) const;  // 0x0128722c
+  void getDofs() const;  // 0x0128721c
+  void getLinkAcceleration(unsigned int) const;  // 0x01287678
+  uint getLinkHandle(physx::Sc::BodySim&) const;  // 0x01286684
+  undefined4 * getLinkVelocity(unsigned int) const;  // 0x01287600
+  int getScratchMemorySize() const;  // 0x01287288
   void internalWakeUp(float);  // 0x01286bc8
-  bool isSleeping();  // 0x01286b98
+  bool isSleeping() const;  // 0x01286b98
   void markShapesUpdated(_cg_tmpl_physx_Cm_BitMapBase_physx_shdfnd_VirtualAllocator);  // 0x012864e4
-  void packJointData(float const*, float*);  // 0x012874a8
-  void releaseCache(physx::PxArticulationCache&);  // 0x01287360
-  void releaseDriveCache(physx::Dy::FsData&);  // 0x01286ec4
+  void packJointData(float const*, float*) const;  // 0x012874a8
+  void releaseCache(physx::PxArticulationCache&) const;  // 0x01287360
+  void releaseDriveCache(physx::Dy::FsData&) const;  // 0x01286ec4
   void removeBody(physx::Sc::BodySim&);  // 0x01286698
   void removeLoopConstraint(physx::Sc::ConstraintSim*);  // 0x0128641c
   void saveLastCCDTransform();  // 0x01286d34
@@ -63,12 +63,12 @@ public:
   void setJointDirty(physx::Dy::ArticulationJointCore&);  // 0x01287740
   void setKinematicLink(bool);  // 0x01287204
   void sleepCheck(float);  // 0x012869fc
-  void unpackJointData(float const*, float*);  // 0x012874b8
+  void unpackJointData(float const*, float*) const;  // 0x012874b8
   void updateCached(_cg_tmpl_physx_Cm_BitMapBase_physx_shdfnd_VirtualAllocator);  // 0x012864a4
   void updateContactDistance(float*, float, physx::Bp::BoundsArray&);  // 0x01286634
-  void updateDriveCache(physx::Dy::FsData&, float, unsigned int);  // 0x01286e74
+  void updateDriveCache(physx::Dy::FsData&, float, unsigned int) const;  // 0x01286e74
   void updateForces(float, bool);  // 0x01286c8c
-  void zeroCache(physx::PxArticulationCache&);  // 0x012872b8
+  void zeroCache(physx::PxArticulationCache&) const;  // 0x012872b8
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0xc0];
 };

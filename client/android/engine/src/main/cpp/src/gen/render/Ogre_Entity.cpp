@@ -4,6 +4,9 @@
 #include "gen/render/Ogre_RuntimeClass.h"
 #include "gen/render/Ogre_FixedString.h"
 #include "gen/render/Ogre_Vector3.h"
+#include "gen/render/Ogre_Model.h"
+#include "gen/render/Ogre_TextureData.h"
+#include "gen/render/render_ptr_slot.h"
 
 namespace {
 inline unsigned int bitsOf(float v) { unsigned int u; __builtin_memcpy(&u, &v, 4); return u; }
@@ -40,12 +43,24 @@ Ogre::RuntimeClass const* Ogre::Entity::getRTTI() const
 
 
 
-void Ogre::Entity::enableUVMask(bool, bool)
+// ---- enableUVMask @ 00ec0fb8
+// 先落本类掩码字节(+0x190), 再按原库次序委派到 Model 同槽 (vt[8]).
+void Ogre::Entity::enableUVMask(bool mask, bool buildFont)
 {
+  this->mUVMask = mask;
+  Ogre::Model* model = Ogre::RenderSlot::Ptr<Ogre::Model>(this, 0x184, this->mModelSlot);
+  if (model != 0) {
+    model->enableUVMask(mask, buildFont);
+  }
 }
 
-void Ogre::Entity::setLiuGuangTexture(Ogre::TextureData*)
+// ---- setLiuGuangTexture @ 00ec0fd4
+void Ogre::Entity::setLiuGuangTexture(Ogre::TextureData* texture)
 {
+  Ogre::Model* model = Ogre::RenderSlot::Ptr<Ogre::Model>(this, 0x184, this->mModelSlot);
+  if (model != 0) {
+    model->setLiuGuangTexture(texture);
+  }
 }
 
 void Ogre::Entity::setLiuGuangTexture(char const*)
@@ -68,8 +83,16 @@ void Ogre::Entity::detachFromScene()
 {
 }
 
-void Ogre::Entity::intersectRay(Ogre::IntersectType, Ogre::Ray const&, float*)
+// ---- intersectRay @ 00ec10d0
+// Model 缺失时退回 MovableObject 的非虚实现 (原库 0x00e979ac).
+void Ogre::Entity::intersectRay(Ogre::IntersectType type, Ogre::Ray const& ray, float* dist)
 {
+  Ogre::Model* model = Ogre::RenderSlot::Ptr<Ogre::Model>(this, 0x184, this->mModelSlot);
+  if (model == 0) {
+    Ogre::MovableObject::intersectRay(type, ray, dist);
+    return;
+  }
+  model->intersectRay(type, ray, dist);
 }
 
 undefined4 Ogre::Entity::getAnchorWorldMatrix(int)
@@ -90,18 +113,38 @@ void Ogre::Entity::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 
 
 
-void Ogre::Entity::setCanSel(bool)
+// ---- setCanSel @ 00ec1130
+// 原库先非虚调基类实现落 +0x110, 再委派到 Model 的 vt[22].
+void Ogre::Entity::setCanSel(bool canSel)
 {
+  Ogre::RenderableObject::setCanSel(canSel);
+  Ogre::Model* model = Ogre::RenderSlot::Ptr<Ogre::Model>(this, 0x184, this->mModelSlot);
+  if (model != 0) {
+    model->setCanSel(canSel);
+  }
 }
 
 
 
-void Ogre::Entity::addRenderUsageBits(Ogre::RenderUsage)
+// ---- addRenderUsageBits @ 00ec0fe8
+// 原库内联置位基类 +0x10c, 再委派 Model 的 vt[25].
+void Ogre::Entity::addRenderUsageBits(Ogre::RenderUsage usage)
 {
+  this->mRenderUsageBits = (1u << ((unsigned int)usage & 0xffu)) | this->mRenderUsageBits;
+  Ogre::Model* model = Ogre::RenderSlot::Ptr<Ogre::Model>(this, 0x184, this->mModelSlot);
+  if (model != 0) {
+    model->addRenderUsageBits(usage);
+  }
 }
 
-void Ogre::Entity::clearRenderUsageBits(Ogre::RenderUsage)
+// ---- clearRenderUsageBits @ 00ec100c
+void Ogre::Entity::clearRenderUsageBits(Ogre::RenderUsage usage)
 {
+  this->mRenderUsageBits = this->mRenderUsageBits & ~(1u << ((unsigned int)usage & 0xffu));
+  Ogre::Model* model = Ogre::RenderSlot::Ptr<Ogre::Model>(this, 0x184, this->mModelSlot);
+  if (model != 0) {
+    model->clearRenderUsageBits(usage);
+  }
 }
 
 void Ogre::Entity::getRenderPassRequired(Ogre::RenderPassDesc&)
@@ -355,7 +398,7 @@ int Ogre::Entity::isMotionPlaying(char const*, int)
 // ---- isUVMaskEnabled @ 0x00ec1d94
 undefined1 Ogre::Entity::isUVMaskEnabled()
 {
-  return this->f0190_u8;
+  return this->mUVMask;
 }
 
 void Ogre::Entity::load(Ogre::EntityData*)
@@ -642,10 +685,10 @@ static_assert(offsetof(Ogre::Ogre_Entity_layout32, f0174_u32) == 372, "offset mi
 static_assert(offsetof(Ogre::Ogre_Entity_layout32, f0178_ptr) == 376, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Entity_layout32, f017c_u32) == 380, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Entity_layout32, f0180_u32) == 384, "offset mismatch");
-static_assert(offsetof(Ogre::Ogre_Entity_layout32, f0184_ptr) == 388, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Entity_layout32, mModelSlot) == 388, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Entity_layout32, f0188_u8) == 392, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Entity_layout32, f018c_u32) == 396, "offset mismatch");
-static_assert(offsetof(Ogre::Ogre_Entity_layout32, f0190_u8) == 400, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_Entity_layout32, mUVMask) == 400, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Entity_layout32, f0194_u32) == 404, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Entity_layout32, f0198_u32) == 408, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Entity_layout32, f019c_u32) == 412, "offset mismatch");

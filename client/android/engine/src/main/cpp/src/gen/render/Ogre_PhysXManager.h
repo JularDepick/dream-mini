@@ -29,8 +29,11 @@ public:
   void SwitchChannelEngine();  // 0x00b1cd2c
   void SwitchChannelWheel();  // 0x00b1cd3c
   void UpdateVehicleManager(float);  // 0x00b1cd08
-  undefined4 getSingleton();  // 0x00b1cb18
-  undefined4 getSingletonPtr();  // 0x00b1cb08
+  Ogre::PhysXManager* getSingleton();  // 0x00b1cb18
+  Ogre::PhysXManager* getSingletonPtr();  // 0x00b1cb08
+  // ---- static data members ----
+  // 原库 Ogre::Singleton<PhysXManager>::ms_Singleton @0x020c3514 的宿主替身.
+  static Ogre::PhysXManager* ms_Singleton;
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[2];
   // f0002_unknown: width unknown (guess)

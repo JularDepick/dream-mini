@@ -19,41 +19,41 @@ public:
   // ---- non-virtual member functions ----
   void applyCache(physx::PxArticulationCache&, _cg_tmpl_physx_PxFlags_physx_PxArticulationCache_Enum_unsigned_char);  // 0x0128590c
   void applyImpulse(physx::Sc::BodyCore&, physx::Dy::FsData const&, physx::PxVec3 const&, physx::PxVec3 const&);  // 0x01285874
-  void commonInit();  // 0x0128599c
-  void computeCoefficientMatrix(physx::PxArticulationCache&);  // 0x01285a0c
-  void computeCoriolisAndCentrifugalForce(physx::PxArticulationCache&);  // 0x012859bc
-  void computeDenseJacobian(physx::PxArticulationCache&, unsigned int&, unsigned int&);  // 0x012859fc
-  void computeGeneralizedExternalForce(physx::PxArticulationCache&);  // 0x012859cc
-  void computeGeneralizedGravityForce(physx::PxArticulationCache&);  // 0x012859ac
-  void computeGeneralizedMassMatrix(physx::PxArticulationCache&);  // 0x01285a68
-  void computeImpulseResponse(physx::Sc::BodyCore&, physx::PxVec3&, physx::PxVec3&, physx::Dy::FsData const&, physx::PxVec3 const&, physx::PxVec3 const&);  // 0x01285884
-  void computeJointAcceleration(physx::PxArticulationCache&);  // 0x012859dc
-  void computeJointForce(physx::PxArticulationCache&);  // 0x012859ec
+  void commonInit() const;  // 0x0128599c
+  void computeCoefficientMatrix(physx::PxArticulationCache&) const;  // 0x01285a0c
+  void computeCoriolisAndCentrifugalForce(physx::PxArticulationCache&) const;  // 0x012859bc
+  void computeDenseJacobian(physx::PxArticulationCache&, unsigned int&, unsigned int&) const;  // 0x012859fc
+  void computeGeneralizedExternalForce(physx::PxArticulationCache&) const;  // 0x012859cc
+  void computeGeneralizedGravityForce(physx::PxArticulationCache&) const;  // 0x012859ac
+  void computeGeneralizedMassMatrix(physx::PxArticulationCache&) const;  // 0x01285a68
+  void computeImpulseResponse(physx::Sc::BodyCore&, physx::PxVec3&, physx::PxVec3&, physx::Dy::FsData const&, physx::PxVec3 const&, physx::PxVec3 const&) const;  // 0x01285884
+  void computeJointAcceleration(physx::PxArticulationCache&) const;  // 0x012859dc
+  void computeJointForce(physx::PxArticulationCache&) const;  // 0x012859ec
   void computeLambda(physx::PxArticulationCache&, physx::PxArticulationCache&, float const*, physx::PxVec3, unsigned int);  // 0x01285a1c
   void copyInternalStateToCache(physx::PxArticulationCache&, _cg_tmpl_physx_PxFlags_physx_PxArticulationCache_Enum_unsigned_char);  // 0x0128593c
-  void createCache();  // 0x012858dc
-  void createDriveCache(float, unsigned int);  // 0x0128583c
-  int getCacheDataSize();  // 0x012858ec
+  void createCache() const;  // 0x012858dc
+  void createDriveCache(float, unsigned int) const;  // 0x0128583c
+  int getCacheDataSize() const;  // 0x012858ec
   undefined2 getCacheLinkCount(physx::Dy::FsData const&);  // 0x0128586c
-  int getCoefficientMatrixSize();  // 0x01285a78
-  void getDofs();  // 0x012858cc
+  int getCoefficientMatrixSize() const;  // 0x01285a78
+  void getDofs() const;  // 0x012858cc
   undefined4 getIslandNodeIndex() const;  // (_ZNK 口径)  // 0x01285b20
   undefined4 * getLinkAcceleration(unsigned int);  // 0x01285ad4
   undefined4 * getLinkVelocity(unsigned int);  // 0x01285a88
   int getPxArticulationBase();  // 0x012857f4
   bool isSleeping();  // 0x012857a4
-  void packJointData(float const*, float*);  // 0x0128597c
+  void packJointData(float const*, float*) const;  // 0x0128597c
   void putToSleep();  // 0x012857e8
-  void releaseCache(physx::PxArticulationCache&);  // 0x0128596c
-  void releaseDriveCache(physx::Dy::FsData&);  // 0x0128585c
+  void releaseCache(physx::PxArticulationCache&) const;  // 0x0128596c
+  void releaseDriveCache(physx::Dy::FsData&) const;  // 0x0128585c
   void setArticulationFlags(_cg_tmpl_physx_PxFlags_physx_PxArticulationFlag_Enum_unsigned_char);  // 0x012858a8
   void setDirty(bool);  // 0x01285b44
   void setGlobalPose();  // 0x01285b34
   void setWakeCounter(float);  // 0x0128579c
-  void unpackJointData(float const*, float*);  // 0x0128598c
-  void updateDriveCache(physx::Dy::FsData&, float, unsigned int);  // 0x0128584c
+  void unpackJointData(float const*, float*) const;  // 0x0128598c
+  void updateDriveCache(physx::Dy::FsData&, float, unsigned int) const;  // 0x0128584c
   void wakeUp(float);  // 0x012857e0
-  void zeroCache(physx::PxArticulationCache&);  // 0x012858fc
+  void zeroCache(physx::PxArticulationCache&) const;  // 0x012858fc
   // ---- fields (按 Scb::Articulation::syncState @ 0x011e40f0 的访问点补齐) ----
   // 原库把本类内嵌在 Scb::Articulation 的 +0x0c, 同步时把流里的待写值先落到下面这些槽:
   //   mCtrlFlags & 0x01 -> mStreamedValue0   (流 +0x00)

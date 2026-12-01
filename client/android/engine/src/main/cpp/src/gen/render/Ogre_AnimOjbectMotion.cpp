@@ -39,11 +39,11 @@ unsigned int anim_name(Ogre::AnimOjbectMotion* self)
 // 顺序不可颠倒: 无模型时原库根本不碰 AnimData(mAnimDataSlot 可以为空).
 void play_object_anim(Ogre::Entity* entity, Ogre::AnimOjbectMotion* self)
 {
-  if (entity->f0184_ptr == 0)
+  if (entity->mModelSlot == 0)
   {
     return;
   }
-  Ogre::Model* model = RenderSlot::Ptr<Ogre::Model>(entity, 0x184, entity->f0184_ptr);
+  Ogre::Model* model = RenderSlot::Ptr<Ogre::Model>(entity, 0x184, entity->mModelSlot);
   model->playAnim((int)anim_name(self), 1.0f, 1.0f, -1);
 }
 

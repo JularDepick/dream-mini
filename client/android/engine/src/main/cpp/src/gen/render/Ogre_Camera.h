@@ -78,7 +78,9 @@ public:
   unsigned char _pad_01dc[96];  // 原库 +0x1dc..0x23b 无已知字段
   unsigned int f023c_u32;  // certain
   unsigned char f0240_u8;  // high
-  unsigned char _pad_0241[3];  // 原库 +0x241..0x243 无已知字段
+  // +0x241 定制相机开关: getCustomizeCamera 读该字节, setCustomizeCamera 写该字节.
+  unsigned char mCustomizeCamera;  // +0x241
+  unsigned char _pad_0242[2];  // 原库 +0x242..0x243 无已知字段
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -125,7 +127,8 @@ struct Ogre_Camera_layout32
   unsigned char _pad_01dc[96];
   unsigned int f023c_u32;
   unsigned char f0240_u8;
-  unsigned char _pad_0241[3];
+  unsigned char f0241_u8;
+  unsigned char _pad_0242[2];
 };
 #pragma pack(pop)
 }

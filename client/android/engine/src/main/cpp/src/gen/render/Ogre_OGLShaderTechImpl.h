@@ -48,7 +48,7 @@ public:
   unsigned int f00d8_u32;  // guess
   unsigned char _pad_00dc[4];
   unsigned int f00e0_u32;  // guess
-  unsigned int f00e4_u32;  // high
+  unsigned int mProgramSlot;  // +0xe4 OGLShaderProgram* 指针槽, 析构 release
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -75,7 +75,7 @@ struct Ogre_OGLShaderTechImpl_layout32
   unsigned int f00d8_u32;
   unsigned char _pad_00dc[4];
   unsigned int f00e0_u32;
-  unsigned int f00e4_u32;
+  unsigned int mProgramSlot;
 };
 #pragma pack(pop)
 }

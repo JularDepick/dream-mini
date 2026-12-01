@@ -10,14 +10,21 @@ Ogre::DynLibManager::~DynLibManager()
 {
 }
 
-undefined4 Ogre::DynLibManager::getSingleton()
+Ogre::DynLibManager* Ogre::DynLibManager::ms_Singleton = 0;
+
+// ---- getSingleton @ 0x00ea13bc
+// 原库 10 字节体: 池字 0x00d1875e + add pc -> GOT 槽 0x01bb9b20 -> 0x020ca038, 再取槽内容 —— 即
+// 返回单例指针本身; 槽由 Singleton 基类构造写入, 析构清 0.
+Ogre::DynLibManager* Ogre::DynLibManager::getSingleton()
 {
-  return (undefined4)0;
+  return Ogre::DynLibManager::ms_Singleton;
 }
 
-undefined4 Ogre::DynLibManager::getSingletonPtr()
+// ---- getSingletonPtr @ 0x00ea13ac
+// 同上: 池字 0x00d1876e + add pc 落到同一个 GOT 槽 0x01bb9b20, 两函数体逐字节等价.
+Ogre::DynLibManager* Ogre::DynLibManager::getSingletonPtr()
 {
-  return (undefined4)0;
+  return Ogre::DynLibManager::ms_Singleton;
 }
 
 undefined4 Ogre::DynLibManager::load(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)

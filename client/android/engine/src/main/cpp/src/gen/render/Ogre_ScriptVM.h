@@ -26,8 +26,8 @@ public:
   undefined4 checkCallValid(char const*);  // 0x00ee5c20
   void clearUserTypePointer(char const*);  // 0x00ee6b10
   void destroy();  // 0x00ee6ba4
-  undefined4 developer();  // 0x00ee6bf8
-  undefined4 game();  // 0x00ee6be8
+  Ogre::ScriptVM* developer();  // 0x00ee6bf8
+  Ogre::ScriptVM* game();  // 0x00ee6be8
   void getLuaMemCount();  // 0x00ee5c40
   undefined4 getLuaState();  // 0x00ee6b54
   undefined4 loadPackage(char const*);  // 0x00ee64ec
@@ -37,8 +37,10 @@ public:
   void setUserTypePointer(char const*, char const*, void*);  // 0x00ee6ac0
   void setValue(char const*, int);  // 0x00ee6b50
   // ---- static data members ----
-  static unsigned int s_DeveloperScriptVM;
-  static unsigned int s_ScriptVM;
+  // 原库两个 4 字节全局槽分别存 developer/game 两个 ScriptVM 实例 (0x020dfee4 / 0x020dfedc).
+  // 宿主指针 8 字节, 槽按真实指针类型给出.
+  static Ogre::ScriptVM* s_DeveloperScriptVM;
+  static Ogre::ScriptVM* s_ScriptVM;
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0000_u32;  // 原库 +0x00 lua_State* 槽 (getLuaState 读取)
   unsigned int f0004_u32;  // certain

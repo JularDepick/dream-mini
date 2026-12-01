@@ -27,7 +27,7 @@ public:
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned int f015c_u32;  // high
+  unsigned int mDataSlot;  // +0x15c DummyNodeData* 指针槽, 析构 release
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -46,7 +46,7 @@ struct Ogre_DummyNode_layout32
   unsigned char _pad_00cd[19];
   unsigned int f00e0_u32;
   unsigned char _pad_00e4[120];
-  unsigned int f015c_u32;
+  unsigned int mDataSlot;
 };
 #pragma pack(pop)
 }

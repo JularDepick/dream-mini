@@ -3,6 +3,8 @@
 #include "gen/render/Ogre_ModelData.h"
 #include "gen/render/Ogre_RuntimeClass.h"
 #include "gen/render/Ogre_FixedString.h"
+#include "gen/render/Ogre_SkeletonData.h"
+#include "gen/render/render_ptr_slot.h"
 
 Ogre::ModelData::ModelData()
 {
@@ -36,8 +38,15 @@ void Ogre::ModelData::CheckRemoveAnims(long long)
 {
 }
 
+// ---- ReleaseSkeleton @ 00edcca8
+// 骨架数据是引用计数对象: vt[1]=release 后清槽.
 void Ogre::ModelData::ReleaseSkeleton()
 {
+  Ogre::SkeletonData* skeleton = Ogre::RenderSlot::Ptr<Ogre::SkeletonData>(this, 0x20, this->mSkeletonSlot);
+  if (skeleton != 0) {
+    skeleton->release();
+    this->mSkeletonSlot = 0;
+  }
 }
 
 void Ogre::ModelData::addAnimation(Ogre::AnimationData*, bool)
@@ -208,7 +217,7 @@ static_assert(offsetof(Ogre::Ogre_ModelData_layout32, f0010_u32) == 16, "offset 
 static_assert(offsetof(Ogre::Ogre_ModelData_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_ModelData_layout32, f0018_u32) == 24, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_ModelData_layout32, f001c_u32) == 28, "offset mismatch");
-static_assert(offsetof(Ogre::Ogre_ModelData_layout32, f0020_ptr) == 32, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_ModelData_layout32, mSkeletonSlot) == 32, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_ModelData_layout32, f0024_ptr) == 36, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_ModelData_layout32, f0028_u32) == 40, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_ModelData_layout32, f002c_u32) == 44, "offset mismatch");

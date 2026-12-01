@@ -35,34 +35,16 @@ public:
   unsigned char _pad_0250[48];
   unsigned int f0280_u32;  // certain
   unsigned char _pad_0284[108];
-  unsigned int f02f0_u32;  // certain
-  unsigned char _pad_02f4[16];
-  unsigned int f0304_u32;  // certain
-  unsigned char _pad_0308[16];
-  unsigned int f0318_u32;  // certain
-  unsigned char _pad_031c[16];
-  unsigned int f032c_u32;  // certain
-  unsigned char _pad_0330[16];
-  unsigned int f0340_u32;  // certain
-  unsigned char _pad_0344[16];
-  unsigned int f0354_u32;  // certain
-  unsigned char _pad_0358[16];
-  unsigned int f0368_u32;  // certain
-  unsigned char _pad_036c[16];
-  unsigned int f037c_u32;  // certain
-  unsigned char _pad_0380[16];
-  unsigned int f0390_u32;  // certain
-  unsigned char _pad_0394[16];
-  unsigned int f03a4_u32;  // certain
-  unsigned char _pad_03a8[16];
-  unsigned int f03b8_u32;  // certain
-  unsigned char _pad_03bc[16];
-  unsigned int f03cc_u32;  // certain
-  unsigned char _pad_03d0[16];
-  unsigned int f03e0_u32;  // certain
-  unsigned char _pad_03e4[16];
-  unsigned int f03f4_u32;  // certain
-  unsigned char _pad_03f8[16];
+  // +0x2f0 起 14 个相机抖动通道, 原库步长 0x14, 每通道首字是通道权重(freeCameraShakeChannel 写 -1.0f).
+  struct CameraShakeChannel
+  {
+    unsigned int mShakeWeightBits;  // +0x00
+    unsigned int mSlot04;  // +0x04
+    unsigned int mSlot08;  // +0x08
+    unsigned int mSlot0c;  // +0x0c
+    unsigned int mSlot10;  // +0x10
+  };
+  CameraShakeChannel mCameraShakeChannels[14];  // +0x2f0
   unsigned int f0408_u32;  // certain
   unsigned char _pad_040c[36];
   // f0430_unknown: width unknown (guess)

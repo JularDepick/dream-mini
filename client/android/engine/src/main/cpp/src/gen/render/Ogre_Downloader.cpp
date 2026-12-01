@@ -132,8 +132,11 @@ void Ogre::Downloader::curlPostHttpsRequest(char const*, char const*, char const
 {
 }
 
-void Ogre::Downloader::setGzipFlag(int)
+// ---- setGzipFlag @ 0x00ec0310
+// 原库 10 字节体: 池字 0x00cf990a + add pc -> GOT 槽 -> 0x020fd0b0, 把首参原样存进该 4 字节全局.
+void Ogre::Downloader::setGzipFlag(int flag)
 {
+  Ogre::Downloader::m_need_gzip = (unsigned int)flag;
 }
 
 void Ogre::Downloader::setIsHttps(bool)

@@ -22,7 +22,7 @@ void physx::Sc::ArticulationSim::addLoopConstraint(physx::Sc::ConstraintSim*)
 {
 }
 
-void physx::Sc::ArticulationSim::applyCache(physx::PxArticulationCache&, _cg_tmpl_physx_PxFlags_physx_PxArticulationCache_Enum_unsigned_char)
+void physx::Sc::ArticulationSim::applyCache(physx::PxArticulationCache&, _cg_tmpl_physx_PxFlags_physx_PxArticulationCache_Enum_unsigned_char) const
 {
 }
 
@@ -30,7 +30,7 @@ void physx::Sc::ArticulationSim::applyImpulse(physx::Sc::BodyCore&, physx::Dy::F
 {
 }
 
-void physx::Sc::ArticulationSim::checkResize()
+void physx::Sc::ArticulationSim::checkResize() const
 {
 }
 
@@ -62,7 +62,7 @@ void physx::Sc::ArticulationSim::computeGeneralizedMassMatrix(physx::PxArticulat
 {
 }
 
-void physx::Sc::ArticulationSim::computeImpulseResponse(physx::Sc::BodyCore&, physx::PxVec3&, physx::PxVec3&, physx::Dy::FsData const&, physx::PxVec3 const&, physx::PxVec3 const&)
+void physx::Sc::ArticulationSim::computeImpulseResponse(physx::Sc::BodyCore&, physx::PxVec3&, physx::PxVec3&, physx::Dy::FsData const&, physx::PxVec3 const&, physx::PxVec3 const&) const
 {
 }
 
@@ -78,27 +78,33 @@ void physx::Sc::ArticulationSim::computeLambda(physx::PxArticulationCache&, phys
 {
 }
 
-void physx::Sc::ArticulationSim::copyInternalStateToCache(physx::PxArticulationCache&, _cg_tmpl_physx_PxFlags_physx_PxArticulationCache_Enum_unsigned_char)
+void physx::Sc::ArticulationSim::copyInternalStateToCache(physx::PxArticulationCache&, _cg_tmpl_physx_PxFlags_physx_PxArticulationCache_Enum_unsigned_char) const
 {
 }
 
-void physx::Sc::ArticulationSim::createCache()
+void physx::Sc::ArticulationSim::createCache() const
 {
 }
 
-void physx::Sc::ArticulationSim::createDriveCache(float, unsigned int)
+void physx::Sc::ArticulationSim::createDriveCache(float, unsigned int) const
 {
 }
 
-void physx::Sc::ArticulationSim::debugCheckSleepStateOfLinks(bool)
+// ---- debugCheckSleepStateOfLinks @ 0x01287760
+// 原库该函数体就是一条 bx lr (符号尺寸 4 字节): 无参数检查、无读写、无调用,
+// 因此空实现即为等价实现.
+void physx::Sc::ArticulationSim::debugCheckSleepStateOfLinks(bool) const
 {
 }
 
-void physx::Sc::ArticulationSim::debugCheckWakeCounterOfLinks(float)
+// ---- debugCheckWakeCounterOfLinks @ 0x0128775c
+// 原库该函数体就是一条 bx lr (符号尺寸 4 字节): 无参数检查、无读写、无调用,
+// 因此空实现即为等价实现.
+void physx::Sc::ArticulationSim::debugCheckWakeCounterOfLinks(float) const
 {
 }
 
-int physx::Sc::ArticulationSim::findBodyIndex(physx::Sc::BodySim&)
+int physx::Sc::ArticulationSim::findBodyIndex(physx::Sc::BodySim&) const
 {
   return (int)0;
 }
@@ -108,39 +114,39 @@ int physx::Sc::ArticulationSim::getCCDLinks(physx::Sc::BodySim**)
   return (int)0;
 }
 
-int physx::Sc::ArticulationSim::getCacheDataSize()
+int physx::Sc::ArticulationSim::getCacheDataSize() const
 {
   return (int)0;
 }
 
-int physx::Sc::ArticulationSim::getCoefficientMatrixSize()
+int physx::Sc::ArticulationSim::getCoefficientMatrixSize() const
 {
   return (int)0;
 }
 
-void physx::Sc::ArticulationSim::getDof(unsigned int)
+void physx::Sc::ArticulationSim::getDof(unsigned int) const
 {
 }
 
-void physx::Sc::ArticulationSim::getDofs()
+void physx::Sc::ArticulationSim::getDofs() const
 {
 }
 
-void physx::Sc::ArticulationSim::getLinkAcceleration(unsigned int)
+void physx::Sc::ArticulationSim::getLinkAcceleration(unsigned int) const
 {
 }
 
-uint physx::Sc::ArticulationSim::getLinkHandle(physx::Sc::BodySim&)
+uint physx::Sc::ArticulationSim::getLinkHandle(physx::Sc::BodySim&) const
 {
   return (uint)0;
 }
 
-undefined4 * physx::Sc::ArticulationSim::getLinkVelocity(unsigned int)
+undefined4 * physx::Sc::ArticulationSim::getLinkVelocity(unsigned int) const
 {
   return 0;
 }
 
-int physx::Sc::ArticulationSim::getScratchMemorySize()
+int physx::Sc::ArticulationSim::getScratchMemorySize() const
 {
   return (int)0;
 }
@@ -149,7 +155,7 @@ void physx::Sc::ArticulationSim::internalWakeUp(float)
 {
 }
 
-bool physx::Sc::ArticulationSim::isSleeping()
+bool physx::Sc::ArticulationSim::isSleeping() const
 {
   return (bool)0;
 }
@@ -158,15 +164,15 @@ void physx::Sc::ArticulationSim::markShapesUpdated(_cg_tmpl_physx_Cm_BitMapBase_
 {
 }
 
-void physx::Sc::ArticulationSim::packJointData(float const*, float*)
+void physx::Sc::ArticulationSim::packJointData(float const*, float*) const
 {
 }
 
-void physx::Sc::ArticulationSim::releaseCache(physx::PxArticulationCache&)
+void physx::Sc::ArticulationSim::releaseCache(physx::PxArticulationCache&) const
 {
 }
 
-void physx::Sc::ArticulationSim::releaseDriveCache(physx::Dy::FsData&)
+void physx::Sc::ArticulationSim::releaseDriveCache(physx::Dy::FsData&) const
 {
 }
 
@@ -206,7 +212,7 @@ void physx::Sc::ArticulationSim::sleepCheck(float)
 {
 }
 
-void physx::Sc::ArticulationSim::unpackJointData(float const*, float*)
+void physx::Sc::ArticulationSim::unpackJointData(float const*, float*) const
 {
 }
 
@@ -218,7 +224,7 @@ void physx::Sc::ArticulationSim::updateContactDistance(float*, float, physx::Bp:
 {
 }
 
-void physx::Sc::ArticulationSim::updateDriveCache(physx::Dy::FsData&, float, unsigned int)
+void physx::Sc::ArticulationSim::updateDriveCache(physx::Dy::FsData&, float, unsigned int) const
 {
 }
 
@@ -226,6 +232,6 @@ void physx::Sc::ArticulationSim::updateForces(float, bool)
 {
 }
 
-void physx::Sc::ArticulationSim::zeroCache(physx::PxArticulationCache&)
+void physx::Sc::ArticulationSim::zeroCache(physx::PxArticulationCache&) const
 {
 }

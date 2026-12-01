@@ -16,10 +16,13 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~DynLibManager();  // vt[0..1]
   // ---- non-virtual member functions ----
-  undefined4 getSingleton();  // 0x00ea13bc
-  undefined4 getSingletonPtr();  // 0x00ea13ac
+  Ogre::DynLibManager* getSingletonPtr();  // 0x00ea13ac
+  Ogre::DynLibManager* getSingleton();  // 0x00ea13bc
   undefined4 load(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00ea1954
   void unload(Ogre::DynLib*);  // 0x00ea15bc
+  // ---- static data members ----
+  // 原库 Ogre::Singleton<DynLibManager>::ms_Singleton @0x020ca038 的宿主替身.
+  static Ogre::DynLibManager* ms_Singleton;
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[1];
   // f0001_unknown: width unknown (guess)

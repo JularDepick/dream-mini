@@ -92,12 +92,18 @@ void Ogre::DownloadManager::pushLoadLast(_cg_ns_Ogre_DownloadManager_LoadRequest
 {
 }
 
-void Ogre::DownloadManager::setDownloadOrder(bool)
+// ---- setDownloadOrder @ 0x00ebf7d4
+// 原库 8 字节体: 池字 0x0000033d + strb r1,[r0,#0x33d].
+void Ogre::DownloadManager::setDownloadOrder(bool order)
 {
+  mDownloadOrder = order ? 1 : 0;
 }
 
-void Ogre::DownloadManager::setDownloadStop(bool)
+// ---- setDownloadStop @ 0x00ebf7e0
+// 原库 8 字节体: 池字 0x0000033e + strb r1,[r0,#0x33e].
+void Ogre::DownloadManager::setDownloadStop(bool stop)
 {
+  mDownloadStop = stop ? 1 : 0;
 }
 
 void Ogre::DownloadManager::setRequestFront(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
@@ -119,4 +125,6 @@ static_assert(offsetof(Ogre::Ogre_DownloadManager_layout32, f00cf_u8) == 207, "o
 static_assert(offsetof(Ogre::Ogre_DownloadManager_layout32, f0328_ptr) == 808, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_DownloadManager_layout32, f032c_u32) == 812, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_DownloadManager_layout32, f033c_u8) == 828, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_DownloadManager_layout32, f033d_u8) == 829, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_DownloadManager_layout32, f033e_u8) == 830, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_DownloadManager_layout32, f0340_u32) == 832, "offset mismatch");
