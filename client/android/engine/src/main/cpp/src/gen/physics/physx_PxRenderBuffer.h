@@ -15,16 +15,16 @@ public:
   PxRenderBuffer();
   // ---- virtual functions, in vtable slot order ----
   virtual ~PxRenderBuffer();  // vt[0..1]
-  virtual void run() = 0;  // vt[2] inferred own=__cxa_pure_virtual
-  virtual undefined4 isVehicleWorld() = 0;  // vt[3] inferred own=__cxa_pure_virtual
-  virtual void DelayStopObject(_cg_ns_Ogre_Entity*, float) = 0;  // vt[4] inferred own=__cxa_pure_virtual
-  virtual int getTypeName() = 0;  // vt[5] inferred own=__cxa_pure_virtual
-  virtual void InitializationErrorString() = 0;  // vt[6] inferred own=__cxa_pure_virtual
-  virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3) = 0;  // vt[7] inferred own=__cxa_pure_virtual
-  virtual void switchDataShowingPositionFlag() = 0;  // vt[8] inferred own=__cxa_pure_virtual
-  virtual void CheckIsAreaPlayer(long long) = 0;  // vt[9] inferred own=__cxa_pure_virtual
-  virtual undefined4 getMaxPlayerNum() = 0;  // vt[10] inferred own=__cxa_pure_virtual
-  virtual undefined4 isSuccessCreateRenderTarget() = 0;  // vt[11] inferred own=__cxa_pure_virtual
+  virtual undefined4 getNbPoints() const = 0;  // vt[2] 原库 physx::Cm::RenderBuffer::getNbPoints() -> 0x01baa548 (返回 undefined4)
+  virtual undefined4 getPoints() const = 0;  // vt[3] 原库 physx::Cm::RenderBuffer::getPoints() -> 0x01baa54c (返回 undefined4)
+  virtual undefined4 getNbLines() const = 0;  // vt[4] 原库 physx::Cm::RenderBuffer::getNbLines() -> 0x01baa550 (返回 undefined4)
+  virtual undefined4 getLines() const = 0;  // vt[5] 原库 physx::Cm::RenderBuffer::getLines() -> 0x01baa554 (返回 undefined4)
+  virtual undefined4 getNbTriangles() const = 0;  // vt[6] 原库 physx::Cm::RenderBuffer::getNbTriangles() -> 0x01baa558 (返回 undefined4)
+  virtual undefined4 getTriangles() const = 0;  // vt[7] 原库 physx::Cm::RenderBuffer::getTriangles() -> 0x01baa55c (返回 undefined4)
+  virtual undefined4 getNbTexts() const = 0;  // vt[8] 原库 physx::Cm::RenderBuffer::getNbTexts() -> 0x01baa560 (返回 undefined4)
+  virtual undefined4 getTexts() const = 0;  // vt[9] 原库 physx::Cm::RenderBuffer::getTexts() -> 0x01baa564 (返回 undefined4)
+  virtual void append(physx::PxRenderBuffer const&) = 0;  // vt[10] 原库 physx::Cm::RenderBuffer::append() -> 0x01baa568 (返回 void)
+  virtual void clear() = 0;  // vt[11] 原库 physx::Cm::RenderBuffer::clear() -> 0x01baa56c (返回 void)
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

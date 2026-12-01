@@ -15,37 +15,37 @@ public:
   PxsSimulationController();
   // ---- virtual functions, in vtable slot order ----
   virtual ~PxsSimulationController();  // vt[0..1]
-  virtual void run() = 0;  // vt[2] inferred own=__cxa_pure_virtual
-  virtual undefined4 isVehicleWorld() = 0;  // vt[3] inferred own=__cxa_pure_virtual
-  virtual void DelayStopObject(_cg_ns_Ogre_Entity*, float) = 0;  // vt[4] inferred own=__cxa_pure_virtual
-  virtual int getTypeName() = 0;  // vt[5] inferred own=__cxa_pure_virtual
-  virtual void InitializationErrorString() = 0;  // vt[6] inferred own=__cxa_pure_virtual
-  virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3) = 0;  // vt[7] inferred own=__cxa_pure_virtual
-  virtual void switchDataShowingPositionFlag() = 0;  // vt[8] inferred own=__cxa_pure_virtual
-  virtual void CheckIsAreaPlayer(long long) = 0;  // vt[9] inferred own=__cxa_pure_virtual
-  virtual undefined4 getMaxPlayerNum() = 0;  // vt[10] inferred own=__cxa_pure_virtual
-  virtual int SerializeWithCachedSizesToArray(unsigned char*) = 0;  // vt[11] inferred own=__cxa_pure_virtual
-  virtual undefined4 getAlphaTexture() = 0;  // vt[12] inferred own=__cxa_pure_virtual
-  virtual void getShaderEnvData(Ogre::ShaderEnvData&, Ogre::RenderUsage) = 0;  // vt[13] inferred own=__cxa_pure_virtual
-  virtual void printMemStat(_cg_ph_sFILE*) = 0;  // vt[14] inferred own=__cxa_pure_virtual
-  virtual void getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_std_allocator_Ogre_RenderableEffectInfo) = 0;  // vt[15] inferred own=__cxa_pure_virtual
-  virtual undefined4 getUnionType() = 0;  // vt[16] inferred own=__cxa_pure_virtual
-  virtual void dropEquipItemsToChest(int) = 0;  // vt[17] inferred own=__cxa_pure_virtual
-  virtual void updateWorldCache() = 0;  // vt[18] inferred own=__cxa_pure_virtual
-  virtual undefined4 canAddToChunk(Chunk*) = 0;  // vt[19] inferred own=__cxa_pure_virtual
-  virtual void getMemStat(MemStat&) = 0;  // vt[20] inferred own=__cxa_pure_virtual
-  virtual void singleThreadedUpdate(physx::PxcScratchAllocator*, physx::Bp::BroadPhaseUpdateData const&) = 0;  // vt[21] inferred own=__cxa_pure_virtual
-  virtual undefined4 MaxChildren() = 0;  // vt[22] inferred own=__cxa_pure_virtual
-  virtual undefined4 getReflecteffect() = 0;  // vt[23] inferred own=__cxa_pure_virtual
-  virtual void _vt24() = 0;  // vt[24] unresolved own=__cxa_pure_virtual
-  virtual void teleportRootLink() = 0;  // vt[25] inferred own=__cxa_pure_virtual
-  virtual void GetScreenColor(int, int) = 0;  // vt[26] inferred own=__cxa_pure_virtual
-  virtual void _vt27() = 0;  // vt[27] unresolved own=__cxa_pure_virtual
-  virtual void _vt28() = 0;  // vt[28] unresolved own=__cxa_pure_virtual
-  virtual void _vt29() = 0;  // vt[29] unresolved own=__cxa_pure_virtual
-  virtual void _vt30() = 0;  // vt[30] unresolved own=__cxa_pure_virtual
-  virtual void _vt31() = 0;  // vt[31] unresolved own=__cxa_pure_virtual
-  virtual void _vt32() = 0;  // vt[32] unresolved own=__cxa_pure_virtual
+  virtual void addJoint(unsigned int, physx::Dy::Constraint*, physx::IG::IslandSim&, void*, void*, unsigned int) = 0;  // vt[2] 原库 physx::Sc::SimulationController::addJoint() -> 0x01bac420 (返回 void)
+  virtual void removeJoint(unsigned int, physx::Dy::Constraint*, void*, physx::IG::IslandSim&) = 0;  // vt[3] 原库 physx::Sc::SimulationController::removeJoint() -> 0x01bac424 (返回 void)
+  virtual void addShape(physx::PxsShapeSim*, unsigned int) = 0;  // vt[4] 原库 physx::Sc::SimulationController::addShape() -> 0x01bac428 (返回 void)
+  virtual void removeShape(unsigned int) = 0;  // vt[5] 原库 physx::Sc::SimulationController::removeShape() -> 0x01bac42c (返回 void)
+  virtual void addDynamic(physx::PxsRigidBody*, physx::IG::NodeIndex const&) = 0;  // vt[6] 原库 physx::Sc::SimulationController::addDynamic() -> 0x01bac430 (返回 void)
+  virtual void addDynamics(physx::PxsRigidBody**, unsigned int const*, unsigned int) = 0;  // vt[7] 原库 physx::Sc::SimulationController::addDynamics() -> 0x01bac434 (返回 void)
+  virtual void addArticulation(physx::Dy::ArticulationV*, physx::IG::NodeIndex const&) = 0;  // vt[8] 原库 physx::Sc::SimulationController::addArticulation() -> 0x01bac438 (返回 void)
+  virtual void releaseArticulation(physx::Dy::ArticulationV*, physx::IG::NodeIndex const&) = 0;  // vt[9] 原库 physx::Sc::SimulationController::releaseArticulation() -> 0x01bac43c (返回 void)
+  virtual void releaseDeferredArticulationIds() = 0;  // vt[10] 原库 physx::Sc::SimulationController::releaseDeferredArticulationIds() -> 0x01bac440 (返回 void)
+  virtual void updateDynamic(bool, physx::IG::NodeIndex const&) = 0;  // vt[11] 原库 physx::Sc::SimulationController::updateDynamic() -> 0x01bac444 (返回 void)
+  virtual void updateJoint(unsigned int, physx::Dy::Constraint*) = 0;  // vt[12] 原库 physx::Sc::SimulationController::updateJoint() -> 0x01bac448 (返回 void)
+  virtual void updateBodies(physx::PxsRigidBody**, unsigned int*, unsigned int) = 0;  // vt[13] 原库 physx::Sc::SimulationController::updateBodies() -> 0x01bac44c (返回 void)
+  virtual void updateBodiesAndShapes(physx::PxBaseTask*) = 0;  // vt[14] 原库 physx::Sc::SimulationController::updateBodiesAndShapes() -> 0x01bac450 (返回 void)
+  virtual void update(unsigned int) = 0;  // vt[15] 原库 physx::Sc::SimulationController::update() -> 0x01bac454 (返回 void)
+  virtual void updateArticulation(physx::Dy::ArticulationV*, physx::IG::NodeIndex const&) = 0;  // vt[16] 原库 physx::Sc::SimulationController::updateArticulation() -> 0x01bac458 (返回 void)
+  virtual void updateArticulationJoint(physx::Dy::ArticulationV*, physx::IG::NodeIndex const&) = 0;  // vt[17] 原库 physx::Sc::SimulationController::updateArticulationJoint() -> 0x01bac45c (返回 void)
+  virtual void gpuDmabackData(physx::PxsTransformCache&, physx::Bp::BoundsArray&, void*) = 0;  // vt[18] 原库 physx::Sc::SimulationController::gpuDmabackData() -> 0x01bac460 (返回 void)
+  virtual void udpateScBodyAndShapeSim(physx::PxsTransformCache&, physx::Bp::BoundsArray&, physx::PxBaseTask*) = 0;  // vt[19] 原库 physx::Sc::SimulationController::udpateScBodyAndShapeSim() -> 0x01bac464 (返回 void)
+  virtual undefined4 getActiveBodies() = 0;  // vt[20] 原库 physx::Sc::SimulationController::getActiveBodies() -> 0x01bac468 (返回 undefined4)
+  virtual undefined4 getDeactiveBodies() = 0;  // vt[21] 原库 physx::Sc::SimulationController::getDeactiveBodies() -> 0x01bac46c (返回 undefined4)
+  virtual undefined4 getRigidBodies() = 0;  // vt[22] 原库 physx::Sc::SimulationController::getRigidBodies() -> 0x01bac470 (返回 undefined4)
+  virtual undefined4 getNbBodies() = 0;  // vt[23] 原库 physx::Sc::SimulationController::getNbBodies() -> 0x01bac474 (返回 undefined4)
+  virtual undefined4 getUnfrozenShapes() = 0;  // vt[24] 原库 physx::Sc::SimulationController::getUnfrozenShapes() -> 0x01bac478 (返回 undefined4)
+  virtual undefined4 getFrozenShapes() = 0;  // vt[25] 原库 physx::Sc::SimulationController::getFrozenShapes() -> 0x01bac47c (返回 undefined4)
+  virtual undefined4 getShapeSims() = 0;  // vt[26] 原库 physx::Sc::SimulationController::getShapeSims() -> 0x01bac480 (返回 undefined4)
+  virtual undefined4 getNbFrozenShapes() = 0;  // vt[27] 原库 physx::Sc::SimulationController::getNbFrozenShapes() -> 0x01bac484 (返回 undefined4)
+  virtual undefined4 getNbUnfrozenShapes() = 0;  // vt[28] 原库 physx::Sc::SimulationController::getNbUnfrozenShapes() -> 0x01bac488 (返回 undefined4)
+  virtual void clear() = 0;  // vt[29] 原库 physx::Sc::SimulationController::clear() -> 0x01bac48c (返回 void)
+  virtual void setBounds(physx::Bp::BoundsArray*) = 0;  // vt[30] 原库 physx::Sc::SimulationController::setBounds() -> 0x01bac490 (返回 void)
+  virtual void reserve(unsigned int) = 0;  // vt[31] 原库 physx::Sc::SimulationController::reserve() -> 0x01bac494 (返回 void)
+  virtual undefined4 getArticulationRemapIndex(unsigned int) = 0;  // vt[32] 原库 physx::Sc::SimulationController::getArticulationRemapIndex() -> 0x01bac498 (返回 undefined4)
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

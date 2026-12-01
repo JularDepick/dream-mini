@@ -15,9 +15,9 @@ public:
   PxsMemoryManager();
   // ---- virtual functions, in vtable slot order ----
   virtual ~PxsMemoryManager();  // vt[0..1]
-  virtual void run() = 0;  // vt[2] inferred own=__cxa_pure_virtual
-  virtual undefined4 isVehicleWorld() = 0;  // vt[3] inferred own=__cxa_pure_virtual
-  virtual void addReference() = 0;  // vt[4] inferred own=__cxa_pure_virtual
+  virtual int * createHostMemoryAllocator(unsigned int) = 0;  // vt[2] 原库 physx::PxsDefaultMemoryManager::createHostMemoryAllocator() -> 0x01badf40 (返回 int *)
+  virtual undefined4 createDeviceMemoryAllocator(unsigned int) = 0;  // vt[3] 原库 physx::PxsDefaultMemoryManager::createDeviceMemoryAllocator() -> 0x01badf44 (返回 undefined4)
+  virtual void destroyMemoryAllocator() = 0;  // vt[4] 原库 physx::PxsDefaultMemoryManager::destroyMemoryAllocator() -> 0x01badf48 (返回 void)
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

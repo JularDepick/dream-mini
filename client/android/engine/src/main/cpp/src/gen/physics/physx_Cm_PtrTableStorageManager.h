@@ -15,9 +15,9 @@ class PtrTableStorageManager
 public:
   PtrTableStorageManager();
   // ---- virtual functions, in vtable slot order ----
-  virtual void Clear() = 0;  // vt[0] inferred own=__cxa_pure_virtual
-  virtual void saveToNet(flatbuffers::FlatBufferBuilder&) = 0;  // vt[1] inferred own=__cxa_pure_virtual
-  virtual ushort isReleasable() = 0;  // vt[2] inferred own=__cxa_pure_virtual
+  virtual undefined4 * allocate(unsigned int) = 0;  // vt[0] 原库 physx::NpPtrTableStorageManager::allocate() -> 0x01bad410 (返回 undefined4 *)
+  virtual void deallocate(void**, unsigned int) = 0;  // vt[1] 原库 physx::NpPtrTableStorageManager::deallocate() -> 0x01bad414 (返回 void)
+  virtual undefined4 canReuse(unsigned int, unsigned int) = 0;  // vt[2] 原库 physx::NpPtrTableStorageManager::canReuse() -> 0x01bad418 (返回 undefined4)
   virtual ~PtrTableStorageManager();  // vt[3..4]
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];

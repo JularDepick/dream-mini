@@ -15,12 +15,12 @@ class PvdClient
 public:
   PvdClient();
   // ---- virtual functions, in vtable slot order ----
-  virtual void Clear() = 0;  // vt[0] inferred own=__cxa_pure_virtual
-  virtual void saveToNet(flatbuffers::FlatBufferBuilder&) = 0;  // vt[1] inferred own=__cxa_pure_virtual
-  virtual ushort isReleasable() = 0;  // vt[2] inferred own=__cxa_pure_virtual
-  virtual undefined4 isVehicleWorld() = 0;  // vt[3] inferred own=__cxa_pure_virtual
-  virtual void DelayStopObject(_cg_ns_Ogre_Entity*, float) = 0;  // vt[4] inferred own=__cxa_pure_virtual
-  virtual undefined4 FindAllExtensionNumbers(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_int_std_allocator_int) = 0;  // vt[5] inferred own=__cxa_pure_virtual
+  virtual undefined4 getDataStream() = 0;  // vt[0] 原库 physx::pvdsdk::PvdMemClient::getDataStream() -> 0x01bb1618 (返回 undefined4)
+  virtual undefined4 getUserRender() = 0;  // vt[1] 原库 physx::pvdsdk::PvdMemClient::getUserRender() -> 0x01bb161c (返回 undefined4)
+  virtual undefined1 isConnected() const = 0;  // vt[2] 原库 physx::pvdsdk::PvdMemClient::isConnected() -> 0x01bb1620 (返回 undefined1)
+  virtual void onPvdConnected() = 0;  // vt[3] 原库 physx::pvdsdk::PvdMemClient::onPvdConnected() -> 0x01bb1624 (返回 void)
+  virtual void onPvdDisconnected() = 0;  // vt[4] 原库 physx::pvdsdk::PvdMemClient::onPvdDisconnected() -> 0x01bb1628 (返回 void)
+  virtual void flush() = 0;  // vt[5] 原库 physx::pvdsdk::PvdMemClient::flush() -> 0x01bb162c (返回 void)
   virtual ~PvdClient();  // vt[6..7]
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];

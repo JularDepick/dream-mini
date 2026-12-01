@@ -15,11 +15,11 @@ class PxInputData : public physx::PxInputStream
 public:
   PxInputData();
   // ---- virtual functions, in vtable slot order ----
-  virtual bool onInputEvent(Ogre::InputEvent const&) = 0;  // vt[0] inferred own=__cxa_pure_virtual
+  virtual uint read(void*, unsigned int) = 0;  // vt[0] 原库 physx::PxDefaultFileInputData::read() -> 0x01bb0218 (返回 uint)
   virtual ~PxInputData();  // vt[1..2]
-  virtual undefined4 getLoadStep() = 0;  // vt[3] inferred own=__cxa_pure_virtual
-  virtual void DelayStopObject(_cg_ns_Ogre_Entity*, float) = 0;  // vt[4] inferred own=__cxa_pure_virtual
-  virtual undefined4 FindAllExtensionNumbers(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_int_std_allocator_int) = 0;  // vt[5] inferred own=__cxa_pure_virtual
+  virtual undefined4 getLength() const = 0;  // vt[3] 原库 physx::PxDefaultFileInputData::getLength() -> 0x01bb0224 (返回 undefined4)
+  virtual void seek(unsigned int) = 0;  // vt[4] 原库 physx::PxDefaultFileInputData::seek() -> 0x01bb0228 (返回 void)
+  virtual undefined4 tell() const = 0;  // vt[5] 原库 physx::PxDefaultFileInputData::tell() -> 0x01bb022c (返回 undefined4)
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

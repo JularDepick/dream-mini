@@ -14,23 +14,23 @@ class PxControllerManager
 public:
   PxControllerManager();
   // ---- virtual functions, in vtable slot order ----
-  virtual void Clear() = 0;  // vt[0] inferred own=__cxa_pure_virtual
-  virtual void saveToNet(flatbuffers::FlatBufferBuilder&) = 0;  // vt[1] inferred own=__cxa_pure_virtual
-  virtual ushort isReleasable() = 0;  // vt[2] inferred own=__cxa_pure_virtual
-  virtual undefined4 isVehicleWorld() = 0;  // vt[3] inferred own=__cxa_pure_virtual
-  virtual void DelayStopObject(_cg_ns_Ogre_Entity*, float) = 0;  // vt[4] inferred own=__cxa_pure_virtual
-  virtual int getTypeName() = 0;  // vt[5] inferred own=__cxa_pure_virtual
-  virtual void InitializationErrorString() = 0;  // vt[6] inferred own=__cxa_pure_virtual
-  virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3) = 0;  // vt[7] inferred own=__cxa_pure_virtual
-  virtual void switchDataShowingPositionFlag() = 0;  // vt[8] inferred own=__cxa_pure_virtual
-  virtual void CheckIsAreaPlayer(long long) = 0;  // vt[9] inferred own=__cxa_pure_virtual
-  virtual undefined4 getMaxPlayerNum() = 0;  // vt[10] inferred own=__cxa_pure_virtual
-  virtual int SerializeWithCachedSizesToArray(unsigned char*) = 0;  // vt[11] inferred own=__cxa_pure_virtual
-  virtual undefined4 getAlphaTexture() = 0;  // vt[12] inferred own=__cxa_pure_virtual
-  virtual void getShaderEnvData(Ogre::ShaderEnvData&, Ogre::RenderUsage) = 0;  // vt[13] inferred own=__cxa_pure_virtual
-  virtual void printMemStat(_cg_ph_sFILE*) = 0;  // vt[14] inferred own=__cxa_pure_virtual
-  virtual void getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_std_allocator_Ogre_RenderableEffectInfo) = 0;  // vt[15] inferred own=__cxa_pure_virtual
-  virtual void _vt16() = 0;  // vt[16] unresolved own=__cxa_pure_virtual
+  virtual void release() = 0;  // vt[0] 原库 physx::Cct::CharacterControllerManager::release() -> 0x01baf8e8 (返回 void)
+  virtual undefined4 getScene() const = 0;  // vt[1] 原库 physx::Cct::CharacterControllerManager::getScene() -> 0x01baf8ec (返回 undefined4)
+  virtual undefined4 getNbControllers() const = 0;  // vt[2] 原库 physx::Cct::CharacterControllerManager::getNbControllers() -> 0x01baf8f0 (返回 undefined4)
+  virtual physx::PxController* getController(unsigned int) = 0;  // vt[3] 原库 physx::Cct::CharacterControllerManager::getController() -> 0x01baf8f4 (返回 physx::PxController*, 实现类签名丢失, 按接口语义还原)
+  virtual int * createController(physx::PxControllerDesc const&) = 0;  // vt[4] 原库 physx::Cct::CharacterControllerManager::createController() -> 0x01baf8f8 (返回 int *)
+  virtual void purgeControllers() = 0;  // vt[5] 原库 physx::Cct::CharacterControllerManager::purgeControllers() -> 0x01baf8fc (返回 void)
+  virtual int * getRenderBuffer() = 0;  // vt[6] 原库 physx::Cct::CharacterControllerManager::getRenderBuffer() -> 0x01baf900 (返回 int *)
+  virtual void setDebugRenderingFlags(unsigned int) = 0;  // vt[7] 原库 physx::Cct::CharacterControllerManager::setDebugRenderingFlags() -> 0x01baf904 (返回 void)
+  virtual undefined4 getNbObstacleContexts() const = 0;  // vt[8] 原库 physx::Cct::CharacterControllerManager::getNbObstacleContexts() -> 0x01baf908 (返回 undefined4)
+  virtual undefined4 getObstacleContext(unsigned int) = 0;  // vt[9] 原库 physx::Cct::CharacterControllerManager::getObstacleContext() -> 0x01baf90c (返回 undefined4)
+  virtual undefined4 createObstacleContext() = 0;  // vt[10] 原库 physx::Cct::CharacterControllerManager::createObstacleContext() -> 0x01baf910 (返回 undefined4)
+  virtual void computeInteractions(float, physx::PxControllerFilterCallback*) = 0;  // vt[11] 原库 physx::Cct::CharacterControllerManager::computeInteractions() -> 0x01baf914 (返回 void)
+  virtual void setTessellation(bool, float) = 0;  // vt[12] 原库 physx::Cct::CharacterControllerManager::setTessellation() -> 0x01baf918 (返回 void)
+  virtual void setOverlapRecoveryModule(bool) = 0;  // vt[13] 原库 physx::Cct::CharacterControllerManager::setOverlapRecoveryModule() -> 0x01baf91c (返回 void)
+  virtual void setPreciseSweeps(bool) = 0;  // vt[14] 原库 physx::Cct::CharacterControllerManager::setPreciseSweeps() -> 0x01baf920 (返回 void)
+  virtual void setPreventVerticalSlidingAgainstCeiling(bool) = 0;  // vt[15] 原库 physx::Cct::CharacterControllerManager::setPreventVerticalSlidingAgainstCeiling() -> 0x01baf924 (返回 void)
+  virtual void shiftOrigin(physx::PxVec3 const&) = 0;  // vt[16] 原库 physx::Cct::CharacterControllerManager::shiftOrigin() -> 0x01baf928 (返回 void)
   virtual ~PxControllerManager();  // vt[17..18]
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];

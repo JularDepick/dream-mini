@@ -23,18 +23,18 @@ public:
   virtual undefined4 removeRegion(unsigned int);  // vt[6]
   virtual undefined4 getNbOutOfBoundsObjects();  // vt[7]
   virtual undefined4 getOutOfBoundsObjects();  // vt[8]
-  virtual undefined4 getType() = 0;  // vt[9] inferred own=__cxa_pure_virtual
-  virtual undefined4 getMaxPlayerNum() = 0;  // vt[10] inferred own=__cxa_pure_virtual
-  virtual int SerializeWithCachedSizesToArray(unsigned char*) = 0;  // vt[11] inferred own=__cxa_pure_virtual
-  virtual undefined4 getAlphaTexture() = 0;  // vt[12] inferred own=__cxa_pure_virtual
-  virtual void getShaderEnvData(Ogre::ShaderEnvData&, Ogre::RenderUsage) = 0;  // vt[13] inferred own=__cxa_pure_virtual
-  virtual void printMemStat(_cg_ph_sFILE*) = 0;  // vt[14] inferred own=__cxa_pure_virtual
-  virtual void getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_std_allocator_Ogre_RenderableEffectInfo) = 0;  // vt[15] inferred own=__cxa_pure_virtual
-  virtual undefined4 getUnionType() = 0;  // vt[16] inferred own=__cxa_pure_virtual
-  virtual void dropEquipItemsToChest(int) = 0;  // vt[17] inferred own=__cxa_pure_virtual
-  virtual void updateWorldCache() = 0;  // vt[18] inferred own=__cxa_pure_virtual
-  virtual undefined4 canAddToChunk(Chunk*) = 0;  // vt[19] inferred own=__cxa_pure_virtual
-  virtual void getMemStat(MemStat&) = 0;  // vt[20] inferred own=__cxa_pure_virtual
+  virtual undefined4 getType() const = 0;  // vt[9] 返回 BroadPhaseType 枚举, 按 undefined4 承接 (原库 0x01bae4ec)
+  virtual void destroy() = 0;  // vt[10] 原库 physx::Bp::BroadPhaseABP::destroy() -> 0x01bae4f0 (返回 void)
+  virtual void update(unsigned int, physx::PxcScratchAllocator*, physx::Bp::BroadPhaseUpdateData const&, physx::PxBaseTask*, physx::PxBaseTask*) = 0;  // vt[11] 原库 physx::Bp::BroadPhaseABP::update() -> 0x01bae4f4 (返回 void)
+  virtual void fetchBroadPhaseResults(physx::PxBaseTask*) = 0;  // vt[12] 原库 physx::Bp::BroadPhaseABP::fetchBroadPhaseResults() -> 0x01bae4f8 (返回 void)
+  virtual undefined4 getNbCreatedPairs() const = 0;  // vt[13] 原库 physx::Bp::BroadPhaseABP::getNbCreatedPairs() -> 0x01bae4fc (返回 undefined4)
+  virtual undefined4 getCreatedPairs() = 0;  // vt[14] 原库 physx::Bp::BroadPhaseABP::getCreatedPairs() -> 0x01bae500 (返回 undefined4)
+  virtual undefined4 getNbDeletedPairs() const = 0;  // vt[15] 原库 physx::Bp::BroadPhaseABP::getNbDeletedPairs() -> 0x01bae504 (返回 undefined4)
+  virtual undefined4 getDeletedPairs() = 0;  // vt[16] 原库 physx::Bp::BroadPhaseABP::getDeletedPairs() -> 0x01bae508 (返回 undefined4)
+  virtual void freeBuffers() = 0;  // vt[17] 原库 physx::Bp::BroadPhaseABP::freeBuffers() -> 0x01bae50c (返回 void)
+  virtual undefined4 shiftOrigin(physx::PxVec3 const&, physx::PxBounds3 const*, float const*) = 0;  // vt[18] 原库 physx::Bp::BroadPhaseABP::shiftOrigin() -> 0x01bae510 (返回 undefined4)
+  virtual undefined4 getBroadPhasePairs() const = 0;  // vt[19] 原库 physx::Bp::BroadPhaseABP::getBroadPhasePairs() -> 0x01bae514 (返回 undefined4)
+  virtual void deletePairs() = 0;  // vt[20] 原库 physx::Bp::BroadPhaseABP::deletePairs() -> 0x01bae518 (返回 void)
   virtual void singleThreadedUpdate(physx::PxcScratchAllocator*, physx::Bp::BroadPhaseUpdateData const&);  // vt[21]
   // ---- non-virtual member functions ----
   void create(physx::PxBroadPhaseType::Enum, unsigned int, unsigned int, unsigned int, unsigned int, unsigned long long);  // 0x0130fc60

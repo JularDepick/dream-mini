@@ -16,9 +16,9 @@ public:
   TriangleMeshBuilder(physx::Gu::TriangleMeshData&, physx::PxCookingParams const&);
   // ---- virtual functions, in vtable slot order ----
   virtual ~TriangleMeshBuilder();  // vt[0..1]
-  virtual void run() = 0;  // vt[2] inferred own=__cxa_pure_virtual
-  virtual undefined4 isVehicleWorld() = 0;  // vt[3] inferred own=__cxa_pure_virtual
-  virtual void addReference() = 0;  // vt[4] inferred own=__cxa_pure_virtual
+  virtual undefined4 getMidphaseID() const = 0;  // vt[2] 原库 physx::BV4TriangleMeshBuilder::getMidphaseID() -> 0x01baa070 (返回 undefined4)
+  virtual void createMidPhaseStructure() = 0;  // vt[3] 原库 physx::BV4TriangleMeshBuilder::createMidPhaseStructure() -> 0x01baa074 (返回 void)
+  virtual void saveMidPhaseStructure(physx::PxOutputStream&, bool) const = 0;  // vt[4] 原库 physx::BV4TriangleMeshBuilder::saveMidPhaseStructure() -> 0x01baa078 (返回 void)
   virtual void onMeshIndexFormatChange();  // vt[5]
   // ---- non-virtual member functions ----
   void checkMeshIndicesSize();  // 0x01197108

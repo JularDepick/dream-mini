@@ -15,25 +15,25 @@ class IncrementalPruner
 public:
   IncrementalPruner();
   // ---- virtual functions, in vtable slot order ----
-  virtual void Clear() = 0;  // vt[0] inferred own=__cxa_pure_virtual
-  virtual void saveToNet(flatbuffers::FlatBufferBuilder&) = 0;  // vt[1] inferred own=__cxa_pure_virtual
-  virtual ushort isReleasable() = 0;  // vt[2] inferred own=__cxa_pure_virtual
-  virtual undefined4 isVehicleWorld() = 0;  // vt[3] inferred own=__cxa_pure_virtual
-  virtual void DelayStopObject(_cg_ns_Ogre_Entity*, float) = 0;  // vt[4] inferred own=__cxa_pure_virtual
-  virtual int getTypeName() = 0;  // vt[5] inferred own=__cxa_pure_virtual
-  virtual void InitializationErrorString() = 0;  // vt[6] inferred own=__cxa_pure_virtual
-  virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3) = 0;  // vt[7] inferred own=__cxa_pure_virtual
-  virtual void switchDataShowingPositionFlag() = 0;  // vt[8] inferred own=__cxa_pure_virtual
-  virtual void CheckIsAreaPlayer(long long) = 0;  // vt[9] inferred own=__cxa_pure_virtual
-  virtual undefined4 getMaxPlayerNum() = 0;  // vt[10] inferred own=__cxa_pure_virtual
-  virtual int SerializeWithCachedSizesToArray(unsigned char*) = 0;  // vt[11] inferred own=__cxa_pure_virtual
-  virtual undefined4 getAlphaTexture() = 0;  // vt[12] inferred own=__cxa_pure_virtual
+  virtual bool addObjects(unsigned int*, physx::PxBounds3 const*, physx::Sq::PrunerPayload const*, unsigned int, bool) = 0;  // vt[0] 原库 physx::Sq::AABBPruner::addObjects() -> 0x01baec48 (返回 bool)
+  virtual void removeObjects(unsigned int const*, unsigned int) = 0;  // vt[1] 原库 physx::Sq::AABBPruner::removeObjects() -> 0x01baec4c (返回 void)
+  virtual void updateObjectsAfterManualBoundsUpdates(unsigned int const*, unsigned int) = 0;  // vt[2] 原库 physx::Sq::AABBPruner::updateObjectsAfterManualBoundsUpdates() -> 0x01baec50 (返回 void)
+  virtual void updateObjectsAndInflateBounds(unsigned int const*, unsigned int const*, physx::PxBounds3 const*, unsigned int) = 0;  // vt[3] 原库 physx::Sq::AABBPruner::updateObjectsAndInflateBounds() -> 0x01baec54 (返回 void)
+  virtual void commit() = 0;  // vt[4] 原库 physx::Sq::AABBPruner::commit() -> 0x01baec58 (返回 void)
+  virtual void merge(void const*) = 0;  // vt[5] 原库 physx::Sq::AABBPruner::merge() -> 0x01baec5c (返回 void)
+  virtual void raycast(physx::PxVec3 const&, physx::PxVec3 const&, float&, physx::Sq::PrunerCallback&) const = 0;  // vt[6] 原库 physx::Sq::AABBPruner::raycast() -> 0x01baec60 (返回 void)
+  virtual undefined4 overlap(physx::Gu::ShapeData const&, physx::Sq::PrunerCallback&) const = 0;  // vt[7] 原库 physx::Sq::AABBPruner::overlap() -> 0x01baec64 (返回 undefined4)
+  virtual void sweep(physx::Gu::ShapeData const&, physx::PxVec3 const&, float&, physx::Sq::PrunerCallback&) const = 0;  // vt[8] 原库 physx::Sq::AABBPruner::sweep() -> 0x01baec68 (返回 void)
+  virtual int getPayload(unsigned int) const = 0;  // vt[9] 原库 physx::Sq::AABBPruner::getPayload() -> 0x01baec6c (返回 int)
+  virtual void* getPayload(unsigned int, physx::PxBounds3*&) const = 0;  // vt[10] 原库 physx::Sq::AABBPruner::getPayload() -> 0x01baec70 (返回 void*, 实现类签名丢失, 按接口语义还原)
+  virtual int * preallocate(unsigned int) = 0;  // vt[11] 原库 physx::Sq::AABBPruner::preallocate() -> 0x01baec74 (返回 int *)
+  virtual void shiftOrigin(physx::PxVec3 const&) = 0;  // vt[12] 原库 physx::Sq::AABBPruner::shiftOrigin() -> 0x01baec78 (返回 void)
   virtual ~IncrementalPruner();  // vt[13..14]
   virtual void visualize(physx::Cm::RenderOutput&, unsigned int);  // vt[15]
-  virtual undefined4 getUnionType() = 0;  // vt[16] inferred own=__cxa_pure_virtual
-  virtual void dropEquipItemsToChest(int) = 0;  // vt[17] inferred own=__cxa_pure_virtual
-  virtual void updateWorldCache() = 0;  // vt[18] inferred own=__cxa_pure_virtual
-  virtual undefined4 canAddToChunk(Chunk*) = 0;  // vt[19] inferred own=__cxa_pure_virtual
+  virtual void purge() = 0;  // vt[16] 原库 physx::Sq::AABBPruner::purge() -> 0x01baec88 (返回 void)
+  virtual void setRebuildRateHint(unsigned int) = 0;  // vt[17] 原库 physx::Sq::AABBPruner::setRebuildRateHint() -> 0x01baec8c (返回 void)
+  virtual char buildStep(bool) = 0;  // vt[18] 原库 physx::Sq::AABBPruner::buildStep() -> 0x01baec90 (返回 char)
+  virtual char prepareBuild() = 0;  // vt[19] 原库 physx::Sq::AABBPruner::prepareBuild() -> 0x01baec94 (返回 char)
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

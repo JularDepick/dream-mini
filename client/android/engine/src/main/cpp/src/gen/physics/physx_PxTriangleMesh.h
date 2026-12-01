@@ -14,23 +14,23 @@ class PxTriangleMesh
 public:
   PxTriangleMesh();
   // ---- virtual functions, in vtable slot order ----
-  virtual void Clear() = 0;  // vt[0] inferred own=__cxa_pure_virtual
-  virtual int getConcreteTypeName() = 0;  // vt[1] inferred own=__cxa_pure_virtual
+  virtual void release() = 0;  // vt[0] 原库 physx::Gu::TriangleMesh::release() -> 0x01bb0f28 (返回 void)
+  virtual int getConcreteTypeName() const = 0;  // vt[1] 原库 physx::Gu::BV4TriangleMesh::getConcreteTypeName() -> 0x01bb0f2c (返回 int)
   virtual ushort isReleasable();  // vt[2]
   virtual ~PxTriangleMesh();  // vt[3..4]
   virtual bool isKindOf(char const*);  // vt[5]
-  virtual undefined4 getNbVertices() = 0;  // vt[6] inferred own=__cxa_pure_virtual
-  virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3) = 0;  // vt[7] inferred own=__cxa_pure_virtual
-  virtual void switchDataShowingPositionFlag() = 0;  // vt[8] inferred own=__cxa_pure_virtual
-  virtual void CheckIsAreaPlayer(long long) = 0;  // vt[9] inferred own=__cxa_pure_virtual
-  virtual undefined4 getMaxPlayerNum() = 0;  // vt[10] inferred own=__cxa_pure_virtual
-  virtual int SerializeWithCachedSizesToArray(unsigned char*) = 0;  // vt[11] inferred own=__cxa_pure_virtual
-  virtual undefined4 getAlphaTexture() = 0;  // vt[12] inferred own=__cxa_pure_virtual
-  virtual void getShaderEnvData(Ogre::ShaderEnvData&, Ogre::RenderUsage) = 0;  // vt[13] inferred own=__cxa_pure_virtual
-  virtual void printMemStat(_cg_ph_sFILE*) = 0;  // vt[14] inferred own=__cxa_pure_virtual
-  virtual void getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_std_allocator_Ogre_RenderableEffectInfo) = 0;  // vt[15] inferred own=__cxa_pure_virtual
-  virtual undefined4 getUnionType() = 0;  // vt[16] inferred own=__cxa_pure_virtual
-  virtual undefined4 checkGlyph(wchar_t) = 0;  // vt[17] inferred own=__cxa_pure_virtual
+  virtual undefined4 getNbVertices() const = 0;  // vt[6] 原库 physx::Gu::TriangleMesh::getNbVertices() -> 0x01bb0f40 (返回 undefined4)
+  virtual undefined4 getVertices() const = 0;  // vt[7] 原库 physx::Gu::TriangleMesh::getVertices() -> 0x01bb0f44 (返回 undefined4)
+  virtual void* getVerticesForModification() = 0;  // vt[8] 原库 physx::Gu::TriangleMesh::getVerticesForModification() -> 0x01bb0f48 (返回 void*, 实现类签名丢失, 按接口语义还原)
+  virtual undefined4 * refitBVH() = 0;  // vt[9] 原库 physx::Gu::TriangleMesh::refitBVH() -> 0x01bb0f4c (返回 undefined4 *)
+  virtual undefined4 getNbTriangles() const = 0;  // vt[10] 原库 physx::Gu::TriangleMesh::getNbTriangles() -> 0x01bb0f50 (返回 undefined4)
+  virtual undefined4 getTriangles() const = 0;  // vt[11] 原库 physx::Gu::TriangleMesh::getTriangles() -> 0x01bb0f54 (返回 undefined4)
+  virtual unsigned char getTriangleMeshFlags() const = 0;  // vt[12] 原库 physx::Gu::TriangleMesh::getTriangleMeshFlags() -> 0x01bb0f58 (返回 unsigned char, 实现类签名丢失, 按接口语义还原)
+  virtual undefined4 getTrianglesRemap() const = 0;  // vt[13] 原库 physx::Gu::TriangleMesh::getTrianglesRemap() -> 0x01bb0f5c (返回 undefined4)
+  virtual undefined2 getTriangleMaterialIndex(unsigned int) const = 0;  // vt[14] 原库 physx::Gu::TriangleMesh::getTriangleMaterialIndex() -> 0x01bb0f60 (返回 undefined2)
+  virtual undefined4 * getLocalBounds() const = 0;  // vt[15] 原库 physx::Gu::TriangleMesh::getLocalBounds() -> 0x01bb0f64 (返回 undefined4 *)
+  virtual undefined4 getReferenceCount() const = 0;  // vt[16] 原库 physx::Gu::TriangleMesh::getReferenceCount() -> 0x01bb0f68 (返回 undefined4)
+  virtual void acquireReference() = 0;  // vt[17] 原库 physx::Gu::TriangleMesh::acquireReference() -> 0x01bb0f6c (返回 void)
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

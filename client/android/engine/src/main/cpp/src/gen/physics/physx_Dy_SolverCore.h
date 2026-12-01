@@ -15,11 +15,11 @@ class SolverCore
 public:
   SolverCore();
   // ---- virtual functions, in vtable slot order ----
-  virtual bool onInputEvent(Ogre::InputEvent const&) = 0;  // vt[0] inferred own=__cxa_pure_virtual
+  virtual void destroyV() = 0;  // vt[0] 原库 physx::Dy::SolverCoreGeneral::destroyV() -> 0x01babd40 (返回 void)
   virtual ~SolverCore();  // vt[1..2]
-  virtual undefined4 getLoadStep() = 0;  // vt[3] inferred own=__cxa_pure_virtual
-  virtual void DelayStopObject(_cg_ns_Ogre_Entity*, float) = 0;  // vt[4] inferred own=__cxa_pure_virtual
-  virtual undefined4 FindAllExtensionNumbers(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_int_std_allocator_int) = 0;  // vt[5] inferred own=__cxa_pure_virtual
+  virtual int solveVParallelAndWriteBack(physx::Dy::SolverIslandParams&, physx::Cm::SpatialVectorF*, physx::Cm::SpatialVectorF*) const = 0;  // vt[3] 原库 physx::Dy::SolverCoreGeneral::solveVParallelAndWriteBack() -> 0x01babd4c (返回 int)
+  virtual void solveV_Blocks(physx::Dy::SolverIslandParams&) const = 0;  // vt[4] 原库 physx::Dy::SolverCoreGeneral::solveV_Blocks() -> 0x01babd50 (返回 void)
+  virtual void writeBackV(physx::PxSolverConstraintDesc const*, unsigned int, physx::PxConstraintBatchHeader*, unsigned int, physx::Dy::ThresholdStreamElement*, unsigned int, unsigned int&, physx::PxSolverBodyData*, void (**)(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)) const = 0;  // vt[5] 原库 physx::Dy::SolverCoreGeneral::writeBackV() -> 0x01babd54 (返回 void)
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

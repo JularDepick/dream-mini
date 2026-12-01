@@ -15,9 +15,9 @@ public:
   ConvexHullLib();
   // ---- virtual functions, in vtable slot order ----
   virtual ~ConvexHullLib();  // vt[0..1]
-  virtual void run() = 0;  // vt[2] inferred own=__cxa_pure_virtual
-  virtual undefined4 isVehicleWorld() = 0;  // vt[3] inferred own=__cxa_pure_virtual
-  virtual void addReference() = 0;  // vt[4] inferred own=__cxa_pure_virtual
+  virtual int createConvexHull() = 0;  // vt[2] 原库 physx::QuickHullConvexHullLib::createConvexHull() -> 0x01baa0d0 (返回 int)
+  virtual void fillConvexMeshDesc(physx::PxConvexMeshDesc&) = 0;  // vt[3] 原库 physx::QuickHullConvexHullLib::fillConvexMeshDesc() -> 0x01baa0d4 (返回 void)
+  virtual void createEdgeList(unsigned int, unsigned char const*, unsigned char**, unsigned short**, unsigned short**) = 0;  // vt[4] 原库 physx::QuickHullConvexHullLib::createEdgeList() -> 0x01baa0d8 (返回 void)
   // ---- non-virtual member functions ----
   int cleanupVertices(unsigned int, physx::PxVec3 const*, unsigned int, unsigned int&, physx::PxVec3*, physx::PxVec3&, physx::PxVec3&);  // 0x011bb7dc
   int shiftAndcleanupVertices(unsigned int, physx::PxVec3 const*, unsigned int, unsigned int&, physx::PxVec3*, physx::PxVec3&, physx::PxVec3&);  // 0x011bbe1c

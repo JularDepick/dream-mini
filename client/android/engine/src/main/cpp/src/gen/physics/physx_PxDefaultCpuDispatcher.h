@@ -14,12 +14,12 @@ class PxDefaultCpuDispatcher
 public:
   PxDefaultCpuDispatcher();
   // ---- virtual functions, in vtable slot order ----
-  virtual void Clear() = 0;  // vt[0] inferred own=__cxa_pure_virtual
-  virtual void profile() = 0;  // vt[1] inferred own=__cxa_pure_virtual
+  virtual void submitTask(physx::PxBaseTask&) = 0;  // vt[0] 原库 physx::Ext::DefaultCpuDispatcher::submitTask() -> 0x01bb0188 (返回 void)
+  virtual undefined4 getWorkerCount() const = 0;  // vt[1] 原库 physx::Ext::DefaultCpuDispatcher::getWorkerCount() -> 0x01bb018c (返回 undefined4)
   virtual ~PxDefaultCpuDispatcher();  // vt[2..3]
-  virtual undefined4 info() = 0;  // vt[4] inferred own=__cxa_pure_virtual
-  virtual int getTypeName() = 0;  // vt[5] inferred own=__cxa_pure_virtual
-  virtual void InitializationErrorString() = 0;  // vt[6] inferred own=__cxa_pure_virtual
+  virtual void release() = 0;  // vt[4] 原库 physx::Ext::DefaultCpuDispatcher::release() -> 0x01bb0198 (返回 void)
+  virtual void setRunProfiled(bool) = 0;  // vt[5] 原库 physx::Ext::DefaultCpuDispatcher::setRunProfiled() -> 0x01bb019c (返回 void)
+  virtual undefined1 getRunProfiled() const = 0;  // vt[6] 原库 physx::Ext::DefaultCpuDispatcher::getRunProfiled() -> 0x01bb01a0 (返回 undefined1)
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

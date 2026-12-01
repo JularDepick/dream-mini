@@ -14,16 +14,16 @@ class PxBVHStructure
 public:
   PxBVHStructure();
   // ---- virtual functions, in vtable slot order ----
-  virtual void release() = 0;  // vt[0] inferred own=__cxa_pure_virtual
+  virtual void release() = 0;  // vt[0] 原库 physx::Gu::BVHStructure::release() -> 0x01bb0a10 (返回 void)
   virtual int getConcreteTypeName();  // vt[1]
   virtual ushort isReleasable();  // vt[2]
   virtual ~PxBVHStructure();  // vt[3..4]
   virtual bool isKindOf(char const*);  // vt[5]
-  virtual void raycast(physx::PxVec3 const&, physx::PxVec3 const&, float, unsigned int, unsigned int*) = 0;  // vt[6] inferred own=__cxa_pure_virtual
-  virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3) = 0;  // vt[7] inferred own=__cxa_pure_virtual
-  virtual void switchDataShowingPositionFlag() = 0;  // vt[8] inferred own=__cxa_pure_virtual
-  virtual void CheckIsAreaPlayer(long long) = 0;  // vt[9] inferred own=__cxa_pure_virtual
-  virtual undefined4 getMaxPlayerNum() = 0;  // vt[10] inferred own=__cxa_pure_virtual
+  virtual void raycast(physx::PxVec3 const&, physx::PxVec3 const&, float, unsigned int, unsigned int*) const = 0;  // vt[6] 原库 physx::Gu::BVHStructure::raycast() -> 0x01bb0a28 (返回 void)
+  virtual void sweep(physx::PxBounds3 const&, physx::PxVec3 const&, float, unsigned int, unsigned int*) const = 0;  // vt[7] 原库 physx::Gu::BVHStructure::sweep() -> 0x01bb0a2c (返回 void)
+  virtual void overlap(physx::PxBounds3 const&, unsigned int, unsigned int*) const = 0;  // vt[8] 原库 physx::Gu::BVHStructure::overlap() -> 0x01bb0a30 (返回 void)
+  virtual undefined4 getBounds() const = 0;  // vt[9] 原库 physx::Gu::BVHStructure::getBounds() -> 0x01bb0a34 (返回 undefined4)
+  virtual undefined4 getNbBounds() const = 0;  // vt[10] 原库 physx::Gu::BVHStructure::getNbBounds() -> 0x01bb0a38 (返回 undefined4)
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

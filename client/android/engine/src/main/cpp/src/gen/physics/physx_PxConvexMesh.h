@@ -14,21 +14,21 @@ class PxConvexMesh
 public:
   PxConvexMesh();
   // ---- virtual functions, in vtable slot order ----
-  virtual void release() = 0;  // vt[0] inferred own=__cxa_pure_virtual
+  virtual void release() = 0;  // vt[0] 原库 physx::Gu::ConvexMesh::release() -> 0x01bb0b60 (返回 void)
   virtual int getConcreteTypeName();  // vt[1]
   virtual ushort isReleasable();  // vt[2]
   virtual ~PxConvexMesh();  // vt[3..4]
   virtual bool isKindOf(char const*);  // vt[5]
-  virtual undefined1 getNbVertices() = 0;  // vt[6] inferred own=__cxa_pure_virtual
-  virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3) = 0;  // vt[7] inferred own=__cxa_pure_virtual
-  virtual void switchDataShowingPositionFlag() = 0;  // vt[8] inferred own=__cxa_pure_virtual
-  virtual void CheckIsAreaPlayer(long long) = 0;  // vt[9] inferred own=__cxa_pure_virtual
-  virtual undefined4 getMaxPlayerNum() = 0;  // vt[10] inferred own=__cxa_pure_virtual
-  virtual int SerializeWithCachedSizesToArray(unsigned char*) = 0;  // vt[11] inferred own=__cxa_pure_virtual
-  virtual undefined4 getAlphaTexture() = 0;  // vt[12] inferred own=__cxa_pure_virtual
-  virtual void getShaderEnvData(Ogre::ShaderEnvData&, Ogre::RenderUsage) = 0;  // vt[13] inferred own=__cxa_pure_virtual
-  virtual void printMemStat(_cg_ph_sFILE*) = 0;  // vt[14] inferred own=__cxa_pure_virtual
-  virtual undefined4 isCustomImage() = 0;  // vt[15] inferred own=__cxa_pure_virtual
+  virtual undefined1 getNbVertices() const = 0;  // vt[6] 原库 physx::Gu::ConvexMesh::getNbVertices() -> 0x01bb0b78 (返回 undefined1)
+  virtual int getVertices() const = 0;  // vt[7] 原库 physx::Gu::ConvexMesh::getVertices() -> 0x01bb0b7c (返回 int)
+  virtual int getIndexBuffer() const = 0;  // vt[8] 原库 physx::Gu::ConvexMesh::getIndexBuffer() -> 0x01bb0b80 (返回 int)
+  virtual undefined1 getNbPolygons() const = 0;  // vt[9] 原库 physx::Gu::ConvexMesh::getNbPolygons() -> 0x01bb0b84 (返回 undefined1)
+  virtual undefined4 getPolygonData(unsigned int, physx::PxHullPolygon&) const = 0;  // vt[10] 原库 physx::Gu::ConvexMesh::getPolygonData() -> 0x01bb0b88 (返回 undefined4)
+  virtual undefined4 getReferenceCount() const = 0;  // vt[11] 原库 physx::Gu::ConvexMesh::getReferenceCount() -> 0x01bb0b8c (返回 undefined4)
+  virtual void acquireReference() = 0;  // vt[12] 原库 physx::Gu::ConvexMesh::acquireReference() -> 0x01bb0b90 (返回 void)
+  virtual void getMassInformation(float&, physx::PxMat33&, physx::PxVec3&) const = 0;  // vt[13] 原库 physx::Gu::ConvexMesh::getMassInformation() -> 0x01bb0b94 (返回 void)
+  virtual undefined4 * getLocalBounds() const = 0;  // vt[14] 原库 physx::Gu::ConvexMesh::getLocalBounds() -> 0x01bb0b98 (返回 undefined4 *)
+  virtual ushort isGpuCompatible() const = 0;  // vt[15] 原库 physx::Gu::ConvexMesh::isGpuCompatible() -> 0x01bb0b9c (返回 ushort)
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

@@ -15,32 +15,32 @@ public:
   PxvNphaseImplementationContext();
   // ---- virtual functions, in vtable slot order ----
   virtual ~PxvNphaseImplementationContext();  // vt[0..1]
-  virtual void run() = 0;  // vt[2] inferred own=__cxa_pure_virtual
-  virtual undefined4 isVehicleWorld() = 0;  // vt[3] inferred own=__cxa_pure_virtual
-  virtual void DelayStopObject(_cg_ns_Ogre_Entity*, float) = 0;  // vt[4] inferred own=__cxa_pure_virtual
-  virtual int getTypeName() = 0;  // vt[5] inferred own=__cxa_pure_virtual
-  virtual void InitializationErrorString() = 0;  // vt[6] inferred own=__cxa_pure_virtual
-  virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3) = 0;  // vt[7] inferred own=__cxa_pure_virtual
-  virtual void switchDataShowingPositionFlag() = 0;  // vt[8] inferred own=__cxa_pure_virtual
-  virtual void CheckIsAreaPlayer(long long) = 0;  // vt[9] inferred own=__cxa_pure_virtual
-  virtual undefined4 getMaxPlayerNum() = 0;  // vt[10] inferred own=__cxa_pure_virtual
-  virtual int SerializeWithCachedSizesToArray(unsigned char*) = 0;  // vt[11] inferred own=__cxa_pure_virtual
-  virtual undefined4 getAlphaTexture() = 0;  // vt[12] inferred own=__cxa_pure_virtual
-  virtual void getShaderEnvData(Ogre::ShaderEnvData&, Ogre::RenderUsage) = 0;  // vt[13] inferred own=__cxa_pure_virtual
-  virtual void printMemStat(_cg_ph_sFILE*) = 0;  // vt[14] inferred own=__cxa_pure_virtual
-  virtual void getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_std_allocator_Ogre_RenderableEffectInfo) = 0;  // vt[15] inferred own=__cxa_pure_virtual
-  virtual undefined4 getUnionType() = 0;  // vt[16] inferred own=__cxa_pure_virtual
-  virtual void dropEquipItemsToChest(int) = 0;  // vt[17] inferred own=__cxa_pure_virtual
-  virtual void updateWorldCache() = 0;  // vt[18] inferred own=__cxa_pure_virtual
-  virtual undefined4 canAddToChunk(Chunk*) = 0;  // vt[19] inferred own=__cxa_pure_virtual
-  virtual void getMemStat(MemStat&) = 0;  // vt[20] inferred own=__cxa_pure_virtual
-  virtual void singleThreadedUpdate(physx::PxcScratchAllocator*, physx::Bp::BroadPhaseUpdateData const&) = 0;  // vt[21] inferred own=__cxa_pure_virtual
-  virtual undefined4 MaxChildren() = 0;  // vt[22] inferred own=__cxa_pure_virtual
-  virtual undefined4 getReflecteffect() = 0;  // vt[23] inferred own=__cxa_pure_virtual
-  virtual void _vt24() = 0;  // vt[24] unresolved own=__cxa_pure_virtual
-  virtual void teleportRootLink() = 0;  // vt[25] inferred own=__cxa_pure_virtual
-  virtual void GetScreenColor(int, int) = 0;  // vt[26] inferred own=__cxa_pure_virtual
-  virtual void _vt27() = 0;  // vt[27] unresolved own=__cxa_pure_virtual
+  virtual void destroy() = 0;  // vt[2] 原库 physx::PxsNphaseImplementationContext::destroy() -> 0x01bae130 (返回 void)
+  virtual void updateContactManager(float, bool, bool, physx::PxBaseTask*, physx::PxBaseTask*) = 0;  // vt[3] 原库 physx::PxsNphaseImplementationContext::updateContactManager() -> 0x01bae134 (返回 void)
+  virtual void postBroadPhaseUpdateContactManager() = 0;  // vt[4] 原库 physx::PxsNphaseImplementationContext::postBroadPhaseUpdateContactManager() -> 0x01bae138 (返回 void)
+  virtual void secondPassUpdateContactManager(float, physx::PxBaseTask*) = 0;  // vt[5] 原库 physx::PxsNphaseImplementationContext::secondPassUpdateContactManager() -> 0x01bae13c (返回 void)
+  virtual void fetchUpdateContactManager() = 0;  // vt[6] 原库 physx::PxsNphaseImplementationContext::fetchUpdateContactManager() -> 0x01bae140 (返回 void)
+  virtual void registerContactManager(physx::PxsContactManager*, int, unsigned int) = 0;  // vt[7] 原库 physx::PxsNphaseImplementationContext::registerContactManager() -> 0x01bae144 (返回 void)
+  virtual void registerContactManagers(physx::PxsContactManager**, unsigned int, unsigned int) = 0;  // vt[8] 原库 physx::PxsNphaseImplementationContext::registerContactManagers() -> 0x01bae148 (返回 void)
+  virtual void unregisterContactManager(physx::PxsContactManager*) = 0;  // vt[9] 原库 physx::PxsNphaseImplementationContext::unregisterContactManager() -> 0x01bae14c (返回 void)
+  virtual void refreshContactManager(physx::PxsContactManager*) = 0;  // vt[10] 原库 physx::PxsNphaseImplementationContext::refreshContactManager() -> 0x01bae150 (返回 void)
+  virtual void registerShape(physx::PxsShapeCore const&) = 0;  // vt[11] 原库 physx::PxsNphaseImplementationContext::registerShape() -> 0x01bae154 (返回 void)
+  virtual void unregisterShape(physx::PxsShapeCore const&) = 0;  // vt[12] 原库 physx::PxsNphaseImplementationContext::unregisterShape() -> 0x01bae158 (返回 void)
+  virtual void registerMaterial(physx::PxsMaterialCore const&) = 0;  // vt[13] 原库 physx::PxsNphaseImplementationContext::registerMaterial() -> 0x01bae15c (返回 void)
+  virtual void updateMaterial(physx::PxsMaterialCore const&) = 0;  // vt[14] 原库 physx::PxsNphaseImplementationContext::updateMaterial() -> 0x01bae160 (返回 void)
+  virtual void unregisterMaterial(physx::PxsMaterialCore const&) = 0;  // vt[15] 原库 physx::PxsNphaseImplementationContext::unregisterMaterial() -> 0x01bae164 (返回 void)
+  virtual void updateShapeMaterial(physx::PxsShapeCore const&) = 0;  // vt[16] 原库 physx::PxsNphaseImplementationContext::updateShapeMaterial() -> 0x01bae168 (返回 void)
+  virtual undefined4 getGPUContactManagerOutputBase() = 0;  // vt[17] 原库 physx::PxsNphaseImplementationContext::getGPUContactManagerOutputBase() -> 0x01bae16c (返回 undefined4)
+  virtual void startNarrowPhaseTasks() = 0;  // vt[18] 原库 physx::PxsNphaseImplementationContext::startNarrowPhaseTasks() -> 0x01bae170 (返回 void)
+  virtual void appendContactManagers() = 0;  // vt[19] 原库 physx::PxsNphaseImplementationContext::appendContactManagers() -> 0x01bae174 (返回 void)
+  virtual int getNewContactManagerOutput(unsigned int) = 0;  // vt[20] 原库 physx::PxsNphaseImplementationContext::getNewContactManagerOutput() -> 0x01bae178 (返回 int)
+  virtual void* getContactManagerOutputs() = 0;  // vt[21] 原库 physx::PxsNphaseImplementationContext::getContactManagerOutputs() -> 0x01bae17c (返回 void*, 实现类签名丢失, 按接口语义还原)
+  virtual void setContactModifyCallback(physx::PxContactModifyCallback*) = 0;  // vt[22] 原库 physx::PxsNphaseImplementationContext::setContactModifyCallback() -> 0x01bae180 (返回 void)
+  virtual void acquireContext() = 0;  // vt[23] 原库 physx::PxsNphaseImplementationContext::acquireContext() -> 0x01bae184 (返回 void)
+  virtual void releaseContext() = 0;  // vt[24] 原库 physx::PxsNphaseImplementationContext::releaseContext() -> 0x01bae188 (返回 void)
+  virtual void preallocateNewBuffers(unsigned int, unsigned int) = 0;  // vt[25] 原库 physx::PxsNphaseImplementationContext::preallocateNewBuffers() -> 0x01bae18c (返回 void)
+  virtual void lock() = 0;  // vt[26] 原库 physx::PxsNphaseImplementationContext::lock() -> 0x01bae190 (返回 void)
+  virtual void unlock() = 0;  // vt[27] 原库 physx::PxsNphaseImplementationContext::unlock() -> 0x01bae194 (返回 void)
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

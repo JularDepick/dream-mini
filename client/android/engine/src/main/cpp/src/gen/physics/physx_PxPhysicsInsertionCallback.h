@@ -14,7 +14,7 @@ class PxPhysicsInsertionCallback
 public:
   PxPhysicsInsertionCallback();
   // ---- virtual functions, in vtable slot order ----
-  virtual bool onInputEvent(Ogre::InputEvent const&) = 0;  // vt[0] inferred own=__cxa_pure_virtual
+  virtual int buildObjectFromData(physx::PxConcreteType::Enum, void*) = 0;  // vt[0] 原库 physx::NpPhysicsInsertionCallback::buildObjectFromData() -> 0x01baa218 (返回 int)
   virtual ~PxPhysicsInsertionCallback();  // vt[1..2]
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];

@@ -14,32 +14,32 @@ class PxRigidStatic
 public:
   PxRigidStatic();
   // ---- virtual functions, in vtable slot order ----
-  virtual void release() = 0;  // vt[0] inferred own=__cxa_pure_virtual
+  virtual void release() = 0;  // vt[0] 原库 physx::NpRigidStatic::release() -> 0x01badd68 (返回 void)
   virtual int getConcreteTypeName();  // vt[1]
   virtual ushort isReleasable();  // vt[2]
   virtual ~PxRigidStatic();  // vt[3..4]
   virtual bool isKindOf(char const*);  // vt[5]
-  virtual undefined4 getType() = 0;  // vt[6] inferred own=__cxa_pure_virtual
-  virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3) = 0;  // vt[7] inferred own=__cxa_pure_virtual
-  virtual void switchDataShowingPositionFlag() = 0;  // vt[8] inferred own=__cxa_pure_virtual
-  virtual void CheckIsAreaPlayer(long long) = 0;  // vt[9] inferred own=__cxa_pure_virtual
-  virtual undefined4 getMaxPlayerNum() = 0;  // vt[10] inferred own=__cxa_pure_virtual
-  virtual int SerializeWithCachedSizesToArray(unsigned char*) = 0;  // vt[11] inferred own=__cxa_pure_virtual
-  virtual undefined4 getAlphaTexture() = 0;  // vt[12] inferred own=__cxa_pure_virtual
-  virtual void getShaderEnvData(Ogre::ShaderEnvData&, Ogre::RenderUsage) = 0;  // vt[13] inferred own=__cxa_pure_virtual
-  virtual void printMemStat(_cg_ph_sFILE*) = 0;  // vt[14] inferred own=__cxa_pure_virtual
-  virtual void getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_std_allocator_Ogre_RenderableEffectInfo) = 0;  // vt[15] inferred own=__cxa_pure_virtual
-  virtual undefined4 getUnionType() = 0;  // vt[16] inferred own=__cxa_pure_virtual
-  virtual void dropEquipItemsToChest(int) = 0;  // vt[17] inferred own=__cxa_pure_virtual
-  virtual void updateWorldCache() = 0;  // vt[18] inferred own=__cxa_pure_virtual
-  virtual undefined4 canAddToChunk(Chunk*) = 0;  // vt[19] inferred own=__cxa_pure_virtual
-  virtual void getMemStat(MemStat&) = 0;  // vt[20] inferred own=__cxa_pure_virtual
-  virtual void singleThreadedUpdate(physx::PxcScratchAllocator*, physx::Bp::BroadPhaseUpdateData const&) = 0;  // vt[21] inferred own=__cxa_pure_virtual
-  virtual undefined4 MaxChildren() = 0;  // vt[22] inferred own=__cxa_pure_virtual
-  virtual undefined4 getReflecteffect() = 0;  // vt[23] inferred own=__cxa_pure_virtual
-  virtual void _vt24() = 0;  // vt[24] unresolved own=__cxa_pure_virtual
-  virtual void teleportRootLink() = 0;  // vt[25] inferred own=__cxa_pure_virtual
-  virtual void GetScreenColor(int, int) = 0;  // vt[26] inferred own=__cxa_pure_virtual
+  virtual undefined4 getType() const = 0;  // vt[6] 原库 physx::NpRigidStatic::getType() -> 0x01badd80 (返回 undefined4)
+  virtual unsigned int getScene() const = 0;  // vt[7] 原库 physx::NpRigidStatic vt[7] -> 0x01badd84
+  virtual unsigned int setName(char const*) = 0;  // vt[8] 原库 physx::NpRigidStatic vt[8] -> 0x01badd88
+  virtual unsigned int getName() const = 0;  // vt[9] 原库 physx::NpRigidStatic vt[9] -> 0x01badd8c
+  virtual unsigned int getWorldBounds(float) const = 0;  // vt[10] 原库 physx::NpRigidStatic vt[10] -> 0x01badd90
+  virtual unsigned int setActorFlag(physx::PxActorFlag::Enum, bool) = 0;  // vt[11] 原库 physx::NpRigidStatic vt[11] -> 0x01badd94
+  virtual unsigned int setActorFlags(unsigned char) = 0;  // vt[12] 原库 physx::NpRigidStatic vt[12] -> 0x01badd98
+  virtual unsigned int getActorFlags() const = 0;  // vt[13] 原库 physx::NpRigidStatic vt[13] -> 0x01badd9c
+  virtual unsigned int setDominanceGroup(unsigned char) = 0;  // vt[14] 原库 physx::NpRigidStatic vt[14] -> 0x01badda0
+  virtual unsigned int getDominanceGroup() const = 0;  // vt[15] 原库 physx::NpRigidStatic vt[15] -> 0x01badda4
+  virtual unsigned int setOwnerClient(unsigned char) = 0;  // vt[16] 原库 physx::NpRigidStatic vt[16] -> 0x01badda8
+  virtual unsigned int getOwnerClient() const = 0;  // vt[17] 原库 physx::NpRigidStatic vt[17] -> 0x01baddac
+  virtual unsigned int getAggregate() const = 0;  // vt[18] 原库 physx::NpRigidStatic vt[18] -> 0x01baddb0
+  virtual physx::PxTransform getGlobalPose() const = 0;  // vt[19] 原库 physx::NpRigidStatic::getGlobalPose() -> 0x01baddb4 (返回 physx::PxTransform, 实现类签名丢失, 按接口语义还原)
+  virtual void setGlobalPose(physx::PxTransform const&, bool) = 0;  // vt[20] 原库 physx::NpRigidStatic::setGlobalPose() -> 0x01baddb8 (返回 void)
+  virtual unsigned int attachShape(physx::PxShape&) = 0;  // vt[21] 原库 physx::NpRigidStatic vt[21] -> 0x01baddbc
+  virtual unsigned int detachShape(physx::PxShape&, bool) = 0;  // vt[22] 原库 physx::NpRigidStatic vt[22] -> 0x01baddc0
+  virtual unsigned int getNbShapes() const = 0;  // vt[23] 原库 physx::NpRigidStatic vt[23] -> 0x01baddc4
+  virtual unsigned int getShapes(physx::PxShape**, unsigned int, unsigned int) const = 0;  // vt[24] 原库 physx::NpRigidStatic vt[24] -> 0x01baddc8
+  virtual unsigned int getNbConstraints() const = 0;  // vt[25] 原库 physx::NpRigidStatic vt[25] -> 0x01baddcc
+  virtual unsigned int getConstraints(physx::PxConstraint**, unsigned int, unsigned int) const = 0;  // vt[26] 原库 physx::NpRigidStatic vt[26] -> 0x01baddd0
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

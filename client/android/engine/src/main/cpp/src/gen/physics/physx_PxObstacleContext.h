@@ -15,14 +15,14 @@ public:
   PxObstacleContext();
   // ---- virtual functions, in vtable slot order ----
   virtual ~PxObstacleContext();  // vt[0..1]
-  virtual void run() = 0;  // vt[2] inferred own=__cxa_pure_virtual
-  virtual undefined4 isVehicleWorld() = 0;  // vt[3] inferred own=__cxa_pure_virtual
-  virtual void DelayStopObject(_cg_ns_Ogre_Entity*, float) = 0;  // vt[4] inferred own=__cxa_pure_virtual
-  virtual int getTypeName() = 0;  // vt[5] inferred own=__cxa_pure_virtual
-  virtual void InitializationErrorString() = 0;  // vt[6] inferred own=__cxa_pure_virtual
-  virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3) = 0;  // vt[7] inferred own=__cxa_pure_virtual
-  virtual void switchDataShowingPositionFlag() = 0;  // vt[8] inferred own=__cxa_pure_virtual
-  virtual void CheckIsAreaPlayer(long long) = 0;  // vt[9] inferred own=__cxa_pure_virtual
+  virtual void release() = 0;  // vt[2] 原库 physx::Cct::ObstacleContext::release() -> 0x01baf9b0 (返回 void)
+  virtual physx::Cct::CharacterControllerManager* getControllerManager() const = 0;  // vt[3] 原库 physx::Cct::ObstacleContext::getControllerManager() -> 0x01baf9b4 (返回 physx::Cct::CharacterControllerManager*)
+  virtual undefined4 addObstacle(physx::PxObstacle const&) = 0;  // vt[4] 原库 physx::Cct::ObstacleContext::addObstacle() -> 0x01baf9b8 (返回 undefined4)
+  virtual undefined4 removeObstacle(unsigned int) = 0;  // vt[5] 原库 physx::Cct::ObstacleContext::removeObstacle() -> 0x01baf9bc (返回 undefined4)
+  virtual void updateObstacle(unsigned int, physx::PxObstacle const&) = 0;  // vt[6] 原库 physx::Cct::ObstacleContext::updateObstacle() -> 0x01baf9c0 (返回 void)
+  virtual int getNbObstacles() const = 0;  // vt[7] 原库 physx::Cct::ObstacleContext::getNbObstacles() -> 0x01baf9c4 (返回 int)
+  virtual int getObstacle(unsigned int) const = 0;  // vt[8] 原库 physx::Cct::ObstacleContext::getObstacle() -> 0x01baf9c8 (返回 int)
+  virtual int getObstacleByHandle(unsigned int) const = 0;  // vt[9] 原库 physx::Cct::ObstacleContext::getObstacleByHandle() -> 0x01baf9cc (返回 int)
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

@@ -14,64 +14,64 @@ class PxArticulationReducedCoordinate
 public:
   PxArticulationReducedCoordinate();
   // ---- virtual functions, in vtable slot order ----
-  virtual void Clear() = 0;  // vt[0] inferred own=__cxa_pure_virtual
-  virtual int getConcreteTypeName() = 0;  // vt[1] inferred own=__cxa_pure_virtual
+  virtual unsigned int release() = 0;  // vt[0] 原库 physx::NpArticulationReducedCoordinate vt[0] -> 0x01baf0c8
+  virtual int getConcreteTypeName() const = 0;  // vt[1] 原库 physx::NpArticulationReducedCoordinate::getConcreteTypeName() -> 0x01baf0cc (返回 int)
   virtual ushort isReleasable();  // vt[2]
   virtual ~PxArticulationReducedCoordinate();  // vt[3..4]
   virtual bool isKindOf(char const*);  // vt[5]
-  virtual uint isPlayerIn(int) = 0;  // vt[6] inferred own=__cxa_pure_virtual
-  virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3) = 0;  // vt[7] inferred own=__cxa_pure_virtual
-  virtual void switchDataShowingPositionFlag() = 0;  // vt[8] inferred own=__cxa_pure_virtual
-  virtual void CheckIsAreaPlayer(long long) = 0;  // vt[9] inferred own=__cxa_pure_virtual
-  virtual undefined4 getMaxPlayerNum() = 0;  // vt[10] inferred own=__cxa_pure_virtual
-  virtual int SerializeWithCachedSizesToArray(unsigned char*) = 0;  // vt[11] inferred own=__cxa_pure_virtual
-  virtual undefined4 getAlphaTexture() = 0;  // vt[12] inferred own=__cxa_pure_virtual
-  virtual void getShaderEnvData(Ogre::ShaderEnvData&, Ogre::RenderUsage) = 0;  // vt[13] inferred own=__cxa_pure_virtual
-  virtual void printMemStat(_cg_ph_sFILE*) = 0;  // vt[14] inferred own=__cxa_pure_virtual
-  virtual void getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_std_allocator_Ogre_RenderableEffectInfo) = 0;  // vt[15] inferred own=__cxa_pure_virtual
-  virtual undefined4 getUnionType() = 0;  // vt[16] inferred own=__cxa_pure_virtual
-  virtual void dropEquipItemsToChest(int) = 0;  // vt[17] inferred own=__cxa_pure_virtual
-  virtual void updateWorldCache() = 0;  // vt[18] inferred own=__cxa_pure_virtual
-  virtual undefined4 canAddToChunk(Chunk*) = 0;  // vt[19] inferred own=__cxa_pure_virtual
-  virtual void getMemStat(MemStat&) = 0;  // vt[20] inferred own=__cxa_pure_virtual
-  virtual void singleThreadedUpdate(physx::PxcScratchAllocator*, physx::Bp::BroadPhaseUpdateData const&) = 0;  // vt[21] inferred own=__cxa_pure_virtual
-  virtual undefined4 MaxChildren() = 0;  // vt[22] inferred own=__cxa_pure_virtual
-  virtual undefined4 getReflecteffect() = 0;  // vt[23] inferred own=__cxa_pure_virtual
-  virtual void _vt24() = 0;  // vt[24] unresolved own=__cxa_pure_virtual
-  virtual void teleportRootLink() = 0;  // vt[25] inferred own=__cxa_pure_virtual
-  virtual void GetScreenColor(int, int) = 0;  // vt[26] inferred own=__cxa_pure_virtual
-  virtual void _vt27() = 0;  // vt[27] unresolved own=__cxa_pure_virtual
-  virtual void _vt28() = 0;  // vt[28] unresolved own=__cxa_pure_virtual
-  virtual void _vt29() = 0;  // vt[29] unresolved own=__cxa_pure_virtual
-  virtual void _vt30() = 0;  // vt[30] unresolved own=__cxa_pure_virtual
-  virtual void _vt31() = 0;  // vt[31] unresolved own=__cxa_pure_virtual
-  virtual void _vt32() = 0;  // vt[32] unresolved own=__cxa_pure_virtual
-  virtual void _vt33() = 0;  // vt[33] unresolved own=__cxa_pure_virtual
-  virtual void resetRender(int, int) = 0;  // vt[34] inferred own=__cxa_pure_virtual
-  virtual void _vt35() = 0;  // vt[35] unresolved own=__cxa_pure_virtual
-  virtual void prepareStaticConstraints(float, float, physx::PxsContactManagerOutputIterator&, _cg_ns_physx_Dy_ThreadContext&, float, float, float, float, float, physx::PxSolverBodyData*, physx::PxsConstraintBlockManager&, physx::Dy::ConstraintWriteback*) = 0;  // vt[36] inferred own=__cxa_pure_virtual
-  virtual void destroy() = 0;  // vt[37] inferred own=__cxa_pure_virtual
-  virtual void updateTick() = 0;  // vt[38] inferred own=__cxa_pure_virtual
-  virtual void _vt39() = 0;  // vt[39] unresolved own=__cxa_pure_virtual
-  virtual void setMeshModel(bool) = 0;  // vt[40] inferred own=__cxa_pure_virtual
-  virtual void _vt41() = 0;  // vt[41] unresolved own=__cxa_pure_virtual
-  virtual void _vt42() = 0;  // vt[42] unresolved own=__cxa_pure_virtual
-  virtual undefined4 storeStaticConstraint(physx::PxSolverConstraintDesc const&) = 0;  // vt[43] inferred own=__cxa_pure_virtual
-  virtual undefined4 willStoreStaticConstraint() = 0;  // vt[44] inferred own=__cxa_pure_virtual
-  virtual void _vt45() = 0;  // vt[45] unresolved own=__cxa_pure_virtual
-  virtual void _vt46() = 0;  // vt[46] unresolved own=__cxa_pure_virtual
-  virtual void _vt47() = 0;  // vt[47] unresolved own=__cxa_pure_virtual
-  virtual void _vt48() = 0;  // vt[48] unresolved own=__cxa_pure_virtual
-  virtual void _vt49() = 0;  // vt[49] unresolved own=__cxa_pure_virtual
-  virtual void _vt50() = 0;  // vt[50] unresolved own=__cxa_pure_virtual
-  virtual void _vt51() = 0;  // vt[51] unresolved own=__cxa_pure_virtual
-  virtual undefined4 login4399NewSDK() = 0;  // vt[52] inferred own=__cxa_pure_virtual
-  virtual void _vt53() = 0;  // vt[53] unresolved own=__cxa_pure_virtual
-  virtual void _vt54() = 0;  // vt[54] unresolved own=__cxa_pure_virtual
-  virtual undefined4 timeAntiaddictionStartup() = 0;  // vt[55] inferred own=__cxa_pure_virtual
-  virtual void _vt56() = 0;  // vt[56] unresolved own=__cxa_pure_virtual
-  virtual void _vt57() = 0;  // vt[57] unresolved own=__cxa_pure_virtual
-  virtual void _vt58() = 0;  // vt[58] unresolved own=__cxa_pure_virtual
+  virtual unsigned int getScene() const = 0;  // vt[6] 原库 physx::NpArticulationReducedCoordinate vt[6] -> 0x01baf0e0
+  virtual unsigned int setSolverIterationCounts(unsigned int, unsigned int) = 0;  // vt[7] 原库 physx::NpArticulationReducedCoordinate vt[7] -> 0x01baf0e4
+  virtual unsigned int getSolverIterationCounts(unsigned int&, unsigned int&) const = 0;  // vt[8] 原库 physx::NpArticulationReducedCoordinate vt[8] -> 0x01baf0e8
+  virtual unsigned int isSleeping() const = 0;  // vt[9] 原库 physx::NpArticulationReducedCoordinate vt[9] -> 0x01baf0ec
+  virtual unsigned int setSleepThreshold(float) = 0;  // vt[10] 原库 physx::NpArticulationReducedCoordinate vt[10] -> 0x01baf0f0
+  virtual unsigned int getSleepThreshold() const = 0;  // vt[11] 原库 physx::NpArticulationReducedCoordinate vt[11] -> 0x01baf0f4
+  virtual unsigned int setStabilizationThreshold(float) = 0;  // vt[12] 原库 physx::NpArticulationReducedCoordinate vt[12] -> 0x01baf0f8
+  virtual unsigned int getStabilizationThreshold() const = 0;  // vt[13] 原库 physx::NpArticulationReducedCoordinate vt[13] -> 0x01baf0fc
+  virtual unsigned int setWakeCounter(float) = 0;  // vt[14] 原库 physx::NpArticulationReducedCoordinate vt[14] -> 0x01baf100
+  virtual unsigned int getWakeCounter() const = 0;  // vt[15] 原库 physx::NpArticulationReducedCoordinate vt[15] -> 0x01baf104
+  virtual unsigned int wakeUp() = 0;  // vt[16] 原库 physx::NpArticulationReducedCoordinate vt[16] -> 0x01baf108
+  virtual unsigned int putToSleep() = 0;  // vt[17] 原库 physx::NpArticulationReducedCoordinate vt[17] -> 0x01baf10c
+  virtual unsigned int createLink(physx::PxArticulationLink*, physx::PxTransform const&) = 0;  // vt[18] 原库 physx::NpArticulationReducedCoordinate vt[18] -> 0x01baf110
+  virtual unsigned int getNbLinks() const = 0;  // vt[19] 原库 physx::NpArticulationReducedCoordinate vt[19] -> 0x01baf114
+  virtual unsigned int getLinks(physx::PxArticulationLink**, unsigned int, unsigned int) const = 0;  // vt[20] 原库 physx::NpArticulationReducedCoordinate vt[20] -> 0x01baf118
+  virtual unsigned int setName(char const*) = 0;  // vt[21] 原库 physx::NpArticulationReducedCoordinate vt[21] -> 0x01baf11c
+  virtual unsigned int getName() const = 0;  // vt[22] 原库 physx::NpArticulationReducedCoordinate vt[22] -> 0x01baf120
+  virtual unsigned int getWorldBounds(float) const = 0;  // vt[23] 原库 physx::NpArticulationReducedCoordinate vt[23] -> 0x01baf124
+  virtual unsigned int getAggregate() const = 0;  // vt[24] 原库 physx::NpArticulationReducedCoordinate vt[24] -> 0x01baf128
+  virtual unsigned int getImpl() = 0;  // vt[25] 原库 physx::NpArticulationReducedCoordinate vt[25] -> 0x01baf12c
+  virtual unsigned int getImpl() const = 0;  // vt[26] 原库 physx::NpArticulationReducedCoordinate vt[26] -> 0x01baf130
+  virtual void createArticulationJoint(physx::PxArticulationLink&, physx::PxTransform const&, physx::PxArticulationLink&, physx::PxTransform const&) = 0;  // vt[27] 原库 physx::NpArticulationReducedCoordinate::createArticulationJoint() -> 0x01baf134 (返回 void)
+  virtual void releaseArticulationJoint(physx::PxArticulationJointBase*) = 0;  // vt[28] 原库 physx::NpArticulationReducedCoordinate::releaseArticulationJoint() -> 0x01baf138 (返回 void)
+  virtual void setArticulationFlags(unsigned char) = 0;  // vt[29] 原库 physx::NpArticulationReducedCoordinate::setArticulationFlags() -> 0x01baf13c (返回 void)
+  virtual void setArticulationFlag(physx::PxArticulationFlag::Enum, bool) = 0;  // vt[30] 原库 physx::NpArticulationReducedCoordinate::setArticulationFlag() -> 0x01baf140 (返回 void)
+  virtual unsigned char getArticulationFlags() const = 0;  // vt[31] 原库 physx::NpArticulationReducedCoordinate::getArticulationFlags() -> 0x01baf144 (返回 unsigned char, 实现类签名丢失, 按接口语义还原)
+  virtual undefined4 getDofs() const = 0;  // vt[32] 原库 physx::NpArticulationReducedCoordinate::getDofs() -> 0x01baf148 (返回 undefined4, 实现类签名丢失, 按接口语义还原)
+  virtual void createCache() const = 0;  // vt[33] 原库 physx::NpArticulationReducedCoordinate::createCache() -> 0x01baf14c (返回 void)
+  virtual int getCacheDataSize() const = 0;  // vt[34] 原库 physx::NpArticulationReducedCoordinate::getCacheDataSize() -> 0x01baf150 (返回 int)
+  virtual void zeroCache(physx::PxArticulationCache&) = 0;  // vt[35] 原库 physx::NpArticulationReducedCoordinate::zeroCache() -> 0x01baf154 (返回 void)
+  virtual void applyCache(physx::PxArticulationCache&, unsigned char, bool) = 0;  // vt[36] 原库 physx::NpArticulationReducedCoordinate::applyCache() -> 0x01baf158 (返回 void)
+  virtual void copyInternalStateToCache(physx::PxArticulationCache&, unsigned char) const = 0;  // vt[37] 原库 physx::NpArticulationReducedCoordinate::copyInternalStateToCache() -> 0x01baf15c (返回 void)
+  virtual void releaseCache(physx::PxArticulationCache&) const = 0;  // vt[38] 原库 physx::NpArticulationReducedCoordinate::releaseCache() -> 0x01baf160 (返回 void)
+  virtual void packJointData(float const*, float*) const = 0;  // vt[39] 原库 physx::NpArticulationReducedCoordinate::packJointData() -> 0x01baf164 (返回 void)
+  virtual void unpackJointData(float const*, float*) const = 0;  // vt[40] 原库 physx::NpArticulationReducedCoordinate::unpackJointData() -> 0x01baf168 (返回 void)
+  virtual void commonInit() const = 0;  // vt[41] 原库 physx::NpArticulationReducedCoordinate::commonInit() -> 0x01baf16c (返回 void)
+  virtual void computeGeneralizedGravityForce(physx::PxArticulationCache&) const = 0;  // vt[42] 原库 physx::NpArticulationReducedCoordinate::computeGeneralizedGravityForce() -> 0x01baf170 (返回 void)
+  virtual void computeCoriolisAndCentrifugalForce(physx::PxArticulationCache&) const = 0;  // vt[43] 原库 physx::NpArticulationReducedCoordinate::computeCoriolisAndCentrifugalForce() -> 0x01baf174 (返回 void)
+  virtual void computeGeneralizedExternalForce(physx::PxArticulationCache&) const = 0;  // vt[44] 原库 physx::NpArticulationReducedCoordinate::computeGeneralizedExternalForce() -> 0x01baf178 (返回 void)
+  virtual void computeJointAcceleration(physx::PxArticulationCache&) const = 0;  // vt[45] 原库 physx::NpArticulationReducedCoordinate::computeJointAcceleration() -> 0x01baf17c (返回 void)
+  virtual void computeJointForce(physx::PxArticulationCache&) const = 0;  // vt[46] 原库 physx::NpArticulationReducedCoordinate::computeJointForce() -> 0x01baf180 (返回 void)
+  virtual void computeDenseJacobian(physx::PxArticulationCache&, unsigned int&, unsigned int&) const = 0;  // vt[47] 原库 physx::NpArticulationReducedCoordinate::computeDenseJacobian() -> 0x01baf184 (返回 void)
+  virtual void computeCoefficientMatrix(physx::PxArticulationCache&) const = 0;  // vt[48] 原库 physx::NpArticulationReducedCoordinate::computeCoefficientMatrix() -> 0x01baf188 (返回 void)
+  virtual void computeLambda(physx::PxArticulationCache&, physx::PxArticulationCache&, float const*, unsigned int) const = 0;  // vt[49] 原库 physx::NpArticulationReducedCoordinate::computeLambda() -> 0x01baf18c (返回 void)
+  virtual void computeGeneralizedMassMatrix(physx::PxArticulationCache&) const = 0;  // vt[50] 原库 physx::NpArticulationReducedCoordinate::computeGeneralizedMassMatrix() -> 0x01baf190 (返回 void)
+  virtual void addLoopJoint(physx::PxJoint*) = 0;  // vt[51] 原库 physx::NpArticulationReducedCoordinate::addLoopJoint() -> 0x01baf194 (返回 void)
+  virtual void removeLoopJoint(physx::PxJoint*) = 0;  // vt[52] 原库 physx::NpArticulationReducedCoordinate::removeLoopJoint() -> 0x01baf198 (返回 void)
+  virtual undefined4 getNbLoopJoints() const = 0;  // vt[53] 原库 physx::NpArticulationReducedCoordinate::getNbLoopJoints() -> 0x01baf19c (返回 undefined4)
+  virtual uint getLoopJoints(physx::PxJoint**, unsigned int, unsigned int) const = 0;  // vt[54] 原库 physx::NpArticulationReducedCoordinate::getLoopJoints() -> 0x01baf1a0 (返回 uint)
+  virtual int getCoefficientMatrixSize() const = 0;  // vt[55] 原库 physx::NpArticulationReducedCoordinate::getCoefficientMatrixSize() -> 0x01baf1a4 (返回 int)
+  virtual void teleportRootLink(physx::PxTransform const&, bool) = 0;  // vt[56] 原库 physx::NpArticulationReducedCoordinate::teleportRootLink() -> 0x01baf1a8 (返回 void)
+  virtual undefined4 getLinkVelocity(unsigned int) = 0;  // vt[57] 原库 physx::NpArticulationReducedCoordinate::getLinkVelocity() -> 0x01baf1ac (返回 undefined4)
+  virtual float getLinkAcceleration(unsigned int) = 0;  // vt[58] 原库 physx::NpArticulationReducedCoordinate::getLinkAcceleration() -> 0x01baf1b0 (返回 float, 实现类签名丢失, 按接口语义还原)
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

@@ -17,12 +17,12 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~BaseTask();  // vt[0..1]
   virtual void run();  // vt[2]
-  virtual undefined4 getName() = 0;  // vt[3] inferred own=__cxa_pure_virtual
-  virtual void DelayStopObject(_cg_ns_Ogre_Entity*, float) = 0;  // vt[4] inferred own=__cxa_pure_virtual
-  virtual int getTypeName() = 0;  // vt[5] inferred own=__cxa_pure_virtual
-  virtual void InitializationErrorString() = 0;  // vt[6] inferred own=__cxa_pure_virtual
-  virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3) = 0;  // vt[7] inferred own=__cxa_pure_virtual
-  virtual undefined4 HasOneof(google::protobuf::Message const&, google::protobuf::OneofDescriptor const*) = 0;  // vt[8] inferred own=__cxa_pure_virtual
+  virtual ConstraintProjectionTask getName() const = 0;  // vt[3] 原库 ConstraintProjectionTask vt[3] -> 0x01bac1d4
+  virtual void addReference() = 0;  // vt[4] 原库 physx::PxLightCpuTask::addReference() -> 0x01bac1d8 (返回 void)
+  virtual void removeReference() = 0;  // vt[5] 原库 physx::PxLightCpuTask::removeReference() -> 0x01bac1dc (返回 void)
+  virtual undefined4 getReference() const = 0;  // vt[6] 原库 physx::PxLightCpuTask::getReference() -> 0x01bac1e0 (返回 undefined4)
+  virtual void release() = 0;  // vt[7] 原库 physx::PxLightCpuTask::release() -> 0x01bac1e4 (返回 void)
+  virtual ConstraintProjectionTask runInternal() = 0;  // vt[8] 原库 ConstraintProjectionTask vt[8] -> 0x01bac1e8
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x30];
 };

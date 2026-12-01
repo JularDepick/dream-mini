@@ -17,7 +17,7 @@ class RTree::CallbackRefit
 public:
   CallbackRefit();
   // ---- virtual functions, in vtable slot order ----
-  virtual bool onInputEvent(Ogre::InputEvent const&) = 0;  // vt[0] inferred own=__cxa_pure_virtual
+  virtual unsigned int recomputeBounds(unsigned int, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&) = 0;  // vt[0] 原库 physx::RefitCallback<unsigned int> vt[0] -> 0x01bb0fd0
   virtual ~CallbackRefit();  // vt[1..2]
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];

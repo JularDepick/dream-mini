@@ -14,26 +14,26 @@ class PxHeightField
 public:
   PxHeightField();
   // ---- virtual functions, in vtable slot order ----
-  virtual void release() = 0;  // vt[0] inferred own=__cxa_pure_virtual
+  virtual void release() = 0;  // vt[0] 原库 physx::Gu::HeightField::release() -> 0x01bb0c28 (返回 void)
   virtual int getConcreteTypeName();  // vt[1]
   virtual ushort isReleasable();  // vt[2]
   virtual ~PxHeightField();  // vt[3..4]
   virtual bool isKindOf(char const*);  // vt[5]
-  virtual uint saveCells(void*, unsigned int) = 0;  // vt[6] inferred own=__cxa_pure_virtual
-  virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3) = 0;  // vt[7] inferred own=__cxa_pure_virtual
-  virtual void switchDataShowingPositionFlag() = 0;  // vt[8] inferred own=__cxa_pure_virtual
-  virtual void CheckIsAreaPlayer(long long) = 0;  // vt[9] inferred own=__cxa_pure_virtual
-  virtual undefined4 getMaxPlayerNum() = 0;  // vt[10] inferred own=__cxa_pure_virtual
-  virtual int SerializeWithCachedSizesToArray(unsigned char*) = 0;  // vt[11] inferred own=__cxa_pure_virtual
-  virtual undefined4 getAlphaTexture() = 0;  // vt[12] inferred own=__cxa_pure_virtual
-  virtual void getShaderEnvData(Ogre::ShaderEnvData&, Ogre::RenderUsage) = 0;  // vt[13] inferred own=__cxa_pure_virtual
-  virtual void printMemStat(_cg_ph_sFILE*) = 0;  // vt[14] inferred own=__cxa_pure_virtual
-  virtual void getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_std_allocator_Ogre_RenderableEffectInfo) = 0;  // vt[15] inferred own=__cxa_pure_virtual
-  virtual undefined4 getUnionType() = 0;  // vt[16] inferred own=__cxa_pure_virtual
-  virtual void dropEquipItemsToChest(int) = 0;  // vt[17] inferred own=__cxa_pure_virtual
-  virtual void updateWorldCache() = 0;  // vt[18] inferred own=__cxa_pure_virtual
-  virtual undefined4 canAddToChunk(Chunk*) = 0;  // vt[19] inferred own=__cxa_pure_virtual
-  virtual void getMemStat(MemStat&) = 0;  // vt[20] inferred own=__cxa_pure_virtual
+  virtual uint saveCells(void*, unsigned int) const = 0;  // vt[6] 原库 physx::Gu::HeightField::saveCells() -> 0x01bb0c40 (返回 uint)
+  virtual void modifySamples(int, int, physx::PxHeightFieldDesc const&, bool) = 0;  // vt[7] 原库 physx::Gu::HeightField::modifySamples() -> 0x01bb0c44 (返回 void)
+  virtual undefined4 getNbRows() const = 0;  // vt[8] 原库 physx::Gu::HeightField::getNbRows() -> 0x01bb0c48 (返回 undefined4)
+  virtual undefined4 getNbColumns() const = 0;  // vt[9] 原库 physx::Gu::HeightField::getNbColumns() -> 0x01bb0c4c (返回 undefined4)
+  virtual undefined4 getFormat() const = 0;  // vt[10] 原库 physx::Gu::HeightField::getFormat() -> 0x01bb0c50 (返回 undefined4)
+  virtual undefined4 getSampleStride() const = 0;  // vt[11] 原库 physx::Gu::HeightField::getSampleStride() -> 0x01bb0c54 (返回 undefined4)
+  virtual float getConvexEdgeThreshold() const = 0;  // vt[12] 原库 physx::Gu::HeightField::getConvexEdgeThreshold() -> 0x01bb0c58 (返回 float)
+  virtual unsigned short getFlags() const = 0;  // vt[13] 原库 physx::Gu::HeightField::getFlags() -> 0x01bb0c5c (返回 unsigned short)
+  virtual float getHeight(float, float) const = 0;  // vt[14] 原库 physx::Gu::HeightField::getHeight() -> 0x01bb0c60 (返回 float, 实现类签名丢失, 按接口语义还原)
+  virtual undefined4 getReferenceCount() const = 0;  // vt[15] 原库 physx::Gu::HeightField::getReferenceCount() -> 0x01bb0c64 (返回 undefined4)
+  virtual void acquireReference() = 0;  // vt[16] 原库 physx::Gu::HeightField::acquireReference() -> 0x01bb0c68 (返回 void)
+  virtual byte getTriangleMaterialIndex(unsigned int) const = 0;  // vt[17] 原库 physx::Gu::HeightField::getTriangleMaterialIndex() -> 0x01bb0c6c (返回 byte)
+  virtual int * getTriangleNormal(unsigned int) const = 0;  // vt[18] 原库 physx::Gu::HeightField::getTriangleNormal() -> 0x01bb0c70 (返回 int *)
+  virtual void* getSample(unsigned int, unsigned int) const = 0;  // vt[19] 原库 physx::Gu::HeightField::getSample() -> 0x01bb0c74 (返回 void*)
+  virtual undefined4 getTimestamp() const = 0;  // vt[20] 原库 physx::Gu::HeightField::getTimestamp() -> 0x01bb0c78 (返回 undefined4)
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

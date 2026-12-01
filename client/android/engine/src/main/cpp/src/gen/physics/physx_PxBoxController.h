@@ -14,38 +14,38 @@ class PxBoxController
 public:
   PxBoxController();
   // ---- virtual functions, in vtable slot order ----
-  virtual void Clear() = 0;  // vt[0] inferred own=__cxa_pure_virtual
-  virtual void saveToNet(flatbuffers::FlatBufferBuilder&) = 0;  // vt[1] inferred own=__cxa_pure_virtual
-  virtual ushort isReleasable() = 0;  // vt[2] inferred own=__cxa_pure_virtual
-  virtual undefined4 isVehicleWorld() = 0;  // vt[3] inferred own=__cxa_pure_virtual
-  virtual void DelayStopObject(_cg_ns_Ogre_Entity*, float) = 0;  // vt[4] inferred own=__cxa_pure_virtual
-  virtual int getTypeName() = 0;  // vt[5] inferred own=__cxa_pure_virtual
-  virtual void InitializationErrorString() = 0;  // vt[6] inferred own=__cxa_pure_virtual
-  virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3) = 0;  // vt[7] inferred own=__cxa_pure_virtual
-  virtual void switchDataShowingPositionFlag() = 0;  // vt[8] inferred own=__cxa_pure_virtual
-  virtual void CheckIsAreaPlayer(long long) = 0;  // vt[9] inferred own=__cxa_pure_virtual
-  virtual undefined4 getMaxPlayerNum() = 0;  // vt[10] inferred own=__cxa_pure_virtual
-  virtual int SerializeWithCachedSizesToArray(unsigned char*) = 0;  // vt[11] inferred own=__cxa_pure_virtual
-  virtual undefined4 getAlphaTexture() = 0;  // vt[12] inferred own=__cxa_pure_virtual
-  virtual void getShaderEnvData(Ogre::ShaderEnvData&, Ogre::RenderUsage) = 0;  // vt[13] inferred own=__cxa_pure_virtual
-  virtual void printMemStat(_cg_ph_sFILE*) = 0;  // vt[14] inferred own=__cxa_pure_virtual
-  virtual void getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_std_allocator_Ogre_RenderableEffectInfo) = 0;  // vt[15] inferred own=__cxa_pure_virtual
-  virtual undefined4 getUnionType() = 0;  // vt[16] inferred own=__cxa_pure_virtual
-  virtual void dropEquipItemsToChest(int) = 0;  // vt[17] inferred own=__cxa_pure_virtual
-  virtual void updateWorldCache() = 0;  // vt[18] inferred own=__cxa_pure_virtual
-  virtual undefined4 canAddToChunk(Chunk*) = 0;  // vt[19] inferred own=__cxa_pure_virtual
-  virtual void getMemStat(MemStat&) = 0;  // vt[20] inferred own=__cxa_pure_virtual
-  virtual void singleThreadedUpdate(physx::PxcScratchAllocator*, physx::Bp::BroadPhaseUpdateData const&) = 0;  // vt[21] inferred own=__cxa_pure_virtual
-  virtual undefined4 MaxChildren() = 0;  // vt[22] inferred own=__cxa_pure_virtual
-  virtual undefined4 getReflecteffect() = 0;  // vt[23] inferred own=__cxa_pure_virtual
-  virtual void _vt24() = 0;  // vt[24] unresolved own=__cxa_pure_virtual
+  virtual int getType() const = 0;  // vt[0] 原库 physx::Cct::BoxController::getType() -> 0x01bafae0 (返回 int)
+  virtual void release() = 0;  // vt[1] 原库 physx::Cct::BoxController::release() -> 0x01bafae4 (返回 void)
+  virtual void move(physx::PxVec3 const&, float, float, physx::PxControllerFilters const&, physx::PxObstacleContext const*) = 0;  // vt[2] 原库 physx::Cct::BoxController::move() -> 0x01bafae8 (返回 void)
+  virtual undefined4 setPosition(physx::PxExtendedVec3 const&) = 0;  // vt[3] 原库 physx::Cct::BoxController::setPosition() -> 0x01bafaec (返回 undefined4)
+  virtual physx::PxExtendedVec3 const& getPosition() const = 0;  // vt[4] 原库 physx::Cct::BoxController::getPosition() -> 0x01bafaf0 (返回 physx::PxExtendedVec3 const&)
+  virtual void setFootPosition(physx::PxExtendedVec3 const&) = 0;  // vt[5] 原库 physx::Cct::BoxController::setFootPosition() -> 0x01bafaf4 (返回 void)
+  virtual undefined8 * getFootPosition() const = 0;  // vt[6] 原库 physx::Cct::BoxController::getFootPosition() -> 0x01bafaf8 (返回 undefined8 *)
+  virtual physx::PxRigidDynamic* getActor() const = 0;  // vt[7] 原库 physx::Cct::BoxController::getActor() -> 0x01bafafc (返回 physx::PxRigidDynamic*)
+  virtual void setStepOffset(float) = 0;  // vt[8] 原库 physx::Cct::BoxController::setStepOffset() -> 0x01bafb00 (返回 void)
+  virtual float getStepOffset() const = 0;  // vt[9] 原库 physx::Cct::BoxController::getStepOffset() -> 0x01bafb04 (返回 float)
+  virtual void setNonWalkableMode(physx::PxControllerNonWalkableMode::Enum) = 0;  // vt[10] 原库 physx::Cct::BoxController::setNonWalkableMode() -> 0x01bafb08 (返回 void)
+  virtual physx::PxControllerNonWalkableMode::Enum getNonWalkableMode() const = 0;  // vt[11] 原库 physx::Cct::BoxController::getNonWalkableMode() -> 0x01bafb0c (返回 physx::PxControllerNonWalkableMode::Enum)
+  virtual float getContactOffset() const = 0;  // vt[12] 原库 physx::Cct::BoxController::getContactOffset() -> 0x01bafb10 (返回 float)
+  virtual void setContactOffset(float) = 0;  // vt[13] 原库 physx::Cct::BoxController::setContactOffset() -> 0x01bafb14 (返回 void)
+  virtual physx::PxExtendedVec3 const& getUpDirection() const = 0;  // vt[14] 原库 physx::Cct::BoxController::getUpDirection() -> 0x01bafb18 (返回 physx::PxExtendedVec3 const&, 实现类签名丢失, 按接口语义还原)
+  virtual void setUpDirection(physx::PxVec3 const&) = 0;  // vt[15] 原库 physx::Cct::BoxController::setUpDirection() -> 0x01bafb1c (返回 void)
+  virtual float getSlopeLimit() const = 0;  // vt[16] 原库 physx::Cct::BoxController::getSlopeLimit() -> 0x01bafb20 (返回 float)
+  virtual void setSlopeLimit(float) = 0;  // vt[17] 原库 physx::Cct::BoxController::setSlopeLimit() -> 0x01bafb24 (返回 void)
+  virtual void invalidateCache() = 0;  // vt[18] 原库 physx::Cct::BoxController::invalidateCache() -> 0x01bafb28 (返回 void)
+  virtual physx::PxScene* getScene() = 0;  // vt[19] 原库 physx::Cct::BoxController::getScene() -> 0x01bafb2c (返回 physx::PxScene*)
+  virtual void* getUserData() const = 0;  // vt[20] 原库 physx::Cct::BoxController::getUserData() -> 0x01bafb30 (返回 void*)
+  virtual void setUserData(void*) = 0;  // vt[21] 原库 physx::Cct::BoxController::setUserData() -> 0x01bafb34 (返回 void)
+  virtual void getState(physx::PxControllerState&) const = 0;  // vt[22] 原库 physx::Cct::BoxController::getState() -> 0x01bafb38 (返回 void)
+  virtual void getStats(physx::PxControllerStats&) const = 0;  // vt[23] 原库 physx::Cct::BoxController::getStats() -> 0x01bafb3c (返回 void)
+  virtual void resize(float) = 0;  // vt[24] 原库 physx::Cct::BoxController::resize() -> 0x01bafb40 (返回 void)
   virtual ~PxBoxController();  // vt[25..26]
-  virtual void _vt27() = 0;  // vt[27] unresolved own=__cxa_pure_virtual
-  virtual void _vt28() = 0;  // vt[28] unresolved own=__cxa_pure_virtual
-  virtual void _vt29() = 0;  // vt[29] unresolved own=__cxa_pure_virtual
-  virtual void _vt30() = 0;  // vt[30] unresolved own=__cxa_pure_virtual
-  virtual void _vt31() = 0;  // vt[31] unresolved own=__cxa_pure_virtual
-  virtual void _vt32() = 0;  // vt[32] unresolved own=__cxa_pure_virtual
+  virtual float getHalfHeight() const = 0;  // vt[27] 原库 physx::Cct::BoxController::getHalfHeight() -> 0x01bafb4c (返回 float)
+  virtual float getHalfSideExtent() const = 0;  // vt[28] 原库 physx::Cct::BoxController::getHalfSideExtent() -> 0x01bafb50 (返回 float)
+  virtual float getHalfForwardExtent() const = 0;  // vt[29] 原库 physx::Cct::BoxController::getHalfForwardExtent() -> 0x01bafb54 (返回 float)
+  virtual undefined4 setHalfHeight(float) = 0;  // vt[30] 原库 physx::Cct::BoxController::setHalfHeight() -> 0x01bafb58 (返回 undefined4)
+  virtual undefined4 setHalfSideExtent(float) = 0;  // vt[31] 原库 physx::Cct::BoxController::setHalfSideExtent() -> 0x01bafb5c (返回 undefined4)
+  virtual undefined4 setHalfForwardExtent(float) = 0;  // vt[32] 原库 physx::Cct::BoxController::setHalfForwardExtent() -> 0x01bafb60 (返回 undefined4)
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

@@ -15,7 +15,7 @@ class SqBoundsSync
 public:
   SqBoundsSync();
   // ---- virtual functions, in vtable slot order ----
-  virtual bool onInputEvent(Ogre::InputEvent const&) = 0;  // vt[0] inferred own=__cxa_pure_virtual
+  virtual void sync(unsigned int const*, unsigned int const*, physx::PxBounds3 const*, unsigned int, void*) = 0;  // vt[0] 原库 physx::Sq::DynamicBoundsSync::sync() -> 0x01babdf0 (返回 void)
   virtual ~SqBoundsSync();  // vt[1..2]
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];

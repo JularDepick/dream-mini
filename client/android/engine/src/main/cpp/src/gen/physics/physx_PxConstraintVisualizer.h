@@ -15,12 +15,12 @@ public:
   PxConstraintVisualizer();
   // ---- virtual functions, in vtable slot order ----
   virtual ~PxConstraintVisualizer();  // vt[0..1]
-  virtual void run() = 0;  // vt[2] inferred own=__cxa_pure_virtual
-  virtual undefined4 isVehicleWorld() = 0;  // vt[3] inferred own=__cxa_pure_virtual
-  virtual void DelayStopObject(_cg_ns_Ogre_Entity*, float) = 0;  // vt[4] inferred own=__cxa_pure_virtual
-  virtual int getTypeName() = 0;  // vt[5] inferred own=__cxa_pure_virtual
-  virtual void InitializationErrorString() = 0;  // vt[6] inferred own=__cxa_pure_virtual
-  virtual undefined4 getDofs() = 0;  // vt[7] inferred own=__cxa_pure_virtual
+  virtual void visualizeJointFrames(physx::PxTransform const&, physx::PxTransform const&) = 0;  // vt[2] 原库 physx::Cm::ConstraintImmediateVisualizer::visualizeJointFrames() -> 0x01babe68 (返回 void)
+  virtual void visualizeLinearLimit(physx::PxTransform const&, physx::PxTransform const&, float, bool) = 0;  // vt[3] 原库 physx::Cm::ConstraintImmediateVisualizer::visualizeLinearLimit() -> 0x01babe6c (返回 void)
+  virtual void visualizeAngularLimit(physx::PxTransform const&, float, float, bool) = 0;  // vt[4] 原库 physx::Cm::ConstraintImmediateVisualizer::visualizeAngularLimit() -> 0x01babe70 (返回 void)
+  virtual void visualizeLimitCone(physx::PxTransform const&, float, float, bool) = 0;  // vt[5] 原库 physx::Cm::ConstraintImmediateVisualizer::visualizeLimitCone() -> 0x01babe74 (返回 void)
+  virtual void visualizeDoubleCone(physx::PxTransform const&, float, bool) = 0;  // vt[6] 原库 physx::Cm::ConstraintImmediateVisualizer::visualizeDoubleCone() -> 0x01babe78 (返回 void)
+  virtual void visualizeLine(physx::PxVec3 const&, physx::PxVec3 const&, unsigned int) = 0;  // vt[7] 原库 physx::Cm::ConstraintImmediateVisualizer::visualizeLine() -> 0x01babe7c (返回 void)
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

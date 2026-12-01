@@ -15,18 +15,18 @@ class CompoundPruner
 public:
   CompoundPruner();
   // ---- virtual functions, in vtable slot order ----
-  virtual void Clear() = 0;  // vt[0] inferred own=__cxa_pure_virtual
-  virtual void saveToNet(flatbuffers::FlatBufferBuilder&) = 0;  // vt[1] inferred own=__cxa_pure_virtual
-  virtual ushort isReleasable() = 0;  // vt[2] inferred own=__cxa_pure_virtual
-  virtual undefined4 isVehicleWorld() = 0;  // vt[3] inferred own=__cxa_pure_virtual
-  virtual void DelayStopObject(_cg_ns_Ogre_Entity*, float) = 0;  // vt[4] inferred own=__cxa_pure_virtual
-  virtual int getTypeName() = 0;  // vt[5] inferred own=__cxa_pure_virtual
-  virtual void InitializationErrorString() = 0;  // vt[6] inferred own=__cxa_pure_virtual
-  virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3) = 0;  // vt[7] inferred own=__cxa_pure_virtual
-  virtual void switchDataShowingPositionFlag() = 0;  // vt[8] inferred own=__cxa_pure_virtual
-  virtual void CheckIsAreaPlayer(long long) = 0;  // vt[9] inferred own=__cxa_pure_virtual
-  virtual undefined4 getMaxPlayerNum() = 0;  // vt[10] inferred own=__cxa_pure_virtual
-  virtual undefined4 isSuccessCreateRenderTarget() = 0;  // vt[11] inferred own=__cxa_pure_virtual
+  virtual void addCompound(unsigned int*, physx::Gu::BVHStructure const&, unsigned int, physx::PxTransform const&, physx::Sq::CompoundFlag::Enum, physx::Sq::PrunerPayload const*) = 0;  // vt[0] 原库 physx::Sq::BVHCompoundPruner::addCompound() -> 0x01baed90 (返回 void)
+  virtual void removeCompound(unsigned int) = 0;  // vt[1] 原库 physx::Sq::BVHCompoundPruner::removeCompound() -> 0x01baed94 (返回 void)
+  virtual void updateCompound(unsigned int, physx::PxTransform const&) = 0;  // vt[2] 原库 physx::Sq::BVHCompoundPruner::updateCompound() -> 0x01baed98 (返回 void)
+  virtual void updateObjectAfterManualBoundsUpdates(unsigned int, unsigned int) = 0;  // vt[3] 原库 physx::Sq::BVHCompoundPruner::updateObjectAfterManualBoundsUpdates() -> 0x01baed9c (返回 void)
+  virtual void removeObject(unsigned int, unsigned int) = 0;  // vt[4] 原库 physx::Sq::BVHCompoundPruner::removeObject() -> 0x01baeda0 (返回 void)
+  virtual void addObject(unsigned int, unsigned int&, physx::PxBounds3 const&, physx::Sq::PrunerPayload) = 0;  // vt[5] 原库 physx::Sq::BVHCompoundPruner::addObject() -> 0x01baeda4 (返回 void)
+  virtual void raycast(physx::PxVec3 const&, physx::PxVec3 const&, float&, physx::Sq::PrunerCallback&, unsigned short) const = 0;  // vt[6] 原库 physx::Sq::BVHCompoundPruner::raycast() -> 0x01baeda8 (返回 void)
+  virtual void overlap(physx::Gu::ShapeData const&, physx::Sq::PrunerCallback&, unsigned short) const = 0;  // vt[7] 原库 physx::Sq::BVHCompoundPruner::overlap() -> 0x01baedac (返回 void)
+  virtual void sweep(physx::Gu::ShapeData const&, physx::PxVec3 const&, float&, physx::Sq::PrunerCallback&, unsigned short) const = 0;  // vt[8] 原库 physx::Sq::BVHCompoundPruner::sweep() -> 0x01baedb0 (返回 void)
+  virtual void* getPayload(unsigned int, unsigned int) const = 0;  // vt[9] 原库 physx::Sq::BVHCompoundPruner::getPayload() -> 0x01baedb4 (返回 void*, 实现类签名丢失, 按接口语义还原)
+  virtual void* getPayload(unsigned int, unsigned int, physx::PxBounds3*&) const = 0;  // vt[10] 原库 physx::Sq::BVHCompoundPruner::getPayload() -> 0x01baedb8 (返回 void*, 实现类签名丢失, 按接口语义还原)
+  virtual void shiftOrigin(physx::PxVec3 const&) = 0;  // vt[11] 原库 physx::Sq::BVHCompoundPruner::shiftOrigin() -> 0x01baedbc (返回 void)
   virtual ~CompoundPruner();  // vt[12..13]
   virtual void visualize(physx::Cm::RenderOutput&, unsigned int);  // vt[14]
   // ---- no field evidence: placeholder storage ----

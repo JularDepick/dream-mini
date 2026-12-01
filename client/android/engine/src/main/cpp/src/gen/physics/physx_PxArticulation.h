@@ -14,47 +14,47 @@ class PxArticulation
 public:
   PxArticulation();
   // ---- virtual functions, in vtable slot order ----
-  virtual void Clear() = 0;  // vt[0] inferred own=__cxa_pure_virtual
-  virtual int getConcreteTypeName() = 0;  // vt[1] inferred own=__cxa_pure_virtual
+  virtual unsigned int release() = 0;  // vt[0] 原库 physx::NpArticulation vt[0] -> 0x01bac740
+  virtual int getConcreteTypeName() const = 0;  // vt[1] 原库 physx::NpArticulation::getConcreteTypeName() -> 0x01bac744 (返回 int)
   virtual ushort isReleasable();  // vt[2]
   virtual ~PxArticulation();  // vt[3..4]
   virtual bool isKindOf(char const*);  // vt[5]
-  virtual uint isPlayerIn(int) = 0;  // vt[6] inferred own=__cxa_pure_virtual
-  virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3) = 0;  // vt[7] inferred own=__cxa_pure_virtual
-  virtual void switchDataShowingPositionFlag() = 0;  // vt[8] inferred own=__cxa_pure_virtual
-  virtual void CheckIsAreaPlayer(long long) = 0;  // vt[9] inferred own=__cxa_pure_virtual
-  virtual undefined4 getMaxPlayerNum() = 0;  // vt[10] inferred own=__cxa_pure_virtual
-  virtual int SerializeWithCachedSizesToArray(unsigned char*) = 0;  // vt[11] inferred own=__cxa_pure_virtual
-  virtual undefined4 getAlphaTexture() = 0;  // vt[12] inferred own=__cxa_pure_virtual
-  virtual void getShaderEnvData(Ogre::ShaderEnvData&, Ogre::RenderUsage) = 0;  // vt[13] inferred own=__cxa_pure_virtual
-  virtual void printMemStat(_cg_ph_sFILE*) = 0;  // vt[14] inferred own=__cxa_pure_virtual
-  virtual void getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_std_allocator_Ogre_RenderableEffectInfo) = 0;  // vt[15] inferred own=__cxa_pure_virtual
-  virtual undefined4 getUnionType() = 0;  // vt[16] inferred own=__cxa_pure_virtual
-  virtual void dropEquipItemsToChest(int) = 0;  // vt[17] inferred own=__cxa_pure_virtual
-  virtual void updateWorldCache() = 0;  // vt[18] inferred own=__cxa_pure_virtual
-  virtual undefined4 canAddToChunk(Chunk*) = 0;  // vt[19] inferred own=__cxa_pure_virtual
-  virtual void getMemStat(MemStat&) = 0;  // vt[20] inferred own=__cxa_pure_virtual
-  virtual void singleThreadedUpdate(physx::PxcScratchAllocator*, physx::Bp::BroadPhaseUpdateData const&) = 0;  // vt[21] inferred own=__cxa_pure_virtual
-  virtual undefined4 MaxChildren() = 0;  // vt[22] inferred own=__cxa_pure_virtual
-  virtual undefined4 getReflecteffect() = 0;  // vt[23] inferred own=__cxa_pure_virtual
-  virtual void _vt24() = 0;  // vt[24] unresolved own=__cxa_pure_virtual
-  virtual void teleportRootLink() = 0;  // vt[25] inferred own=__cxa_pure_virtual
-  virtual void GetScreenColor(int, int) = 0;  // vt[26] inferred own=__cxa_pure_virtual
-  virtual void _vt27() = 0;  // vt[27] unresolved own=__cxa_pure_virtual
-  virtual void _vt28() = 0;  // vt[28] unresolved own=__cxa_pure_virtual
-  virtual void _vt29() = 0;  // vt[29] unresolved own=__cxa_pure_virtual
-  virtual void _vt30() = 0;  // vt[30] unresolved own=__cxa_pure_virtual
-  virtual void _vt31() = 0;  // vt[31] unresolved own=__cxa_pure_virtual
-  virtual void _vt32() = 0;  // vt[32] unresolved own=__cxa_pure_virtual
-  virtual void _vt33() = 0;  // vt[33] unresolved own=__cxa_pure_virtual
-  virtual void resetRender(int, int) = 0;  // vt[34] inferred own=__cxa_pure_virtual
-  virtual void _vt35() = 0;  // vt[35] unresolved own=__cxa_pure_virtual
-  virtual void prepareStaticConstraints(float, float, physx::PxsContactManagerOutputIterator&, _cg_ns_physx_Dy_ThreadContext&, float, float, float, float, float, physx::PxSolverBodyData*, physx::PxsConstraintBlockManager&, physx::Dy::ConstraintWriteback*) = 0;  // vt[36] inferred own=__cxa_pure_virtual
-  virtual void destroy() = 0;  // vt[37] inferred own=__cxa_pure_virtual
-  virtual void updateTick() = 0;  // vt[38] inferred own=__cxa_pure_virtual
-  virtual void _vt39() = 0;  // vt[39] unresolved own=__cxa_pure_virtual
-  virtual void setMeshModel(bool) = 0;  // vt[40] inferred own=__cxa_pure_virtual
-  virtual void _vt41() = 0;  // vt[41] unresolved own=__cxa_pure_virtual
+  virtual unsigned int getScene() const = 0;  // vt[6] 原库 physx::NpArticulation vt[6] -> 0x01bac758
+  virtual unsigned int setSolverIterationCounts(unsigned int, unsigned int) = 0;  // vt[7] 原库 physx::NpArticulation vt[7] -> 0x01bac75c
+  virtual unsigned int getSolverIterationCounts(unsigned int&, unsigned int&) const = 0;  // vt[8] 原库 physx::NpArticulation vt[8] -> 0x01bac760
+  virtual unsigned int isSleeping() const = 0;  // vt[9] 原库 physx::NpArticulation vt[9] -> 0x01bac764
+  virtual unsigned int setSleepThreshold(float) = 0;  // vt[10] 原库 physx::NpArticulation vt[10] -> 0x01bac768
+  virtual unsigned int getSleepThreshold() const = 0;  // vt[11] 原库 physx::NpArticulation vt[11] -> 0x01bac76c
+  virtual unsigned int setStabilizationThreshold(float) = 0;  // vt[12] 原库 physx::NpArticulation vt[12] -> 0x01bac770
+  virtual unsigned int getStabilizationThreshold() const = 0;  // vt[13] 原库 physx::NpArticulation vt[13] -> 0x01bac774
+  virtual unsigned int setWakeCounter(float) = 0;  // vt[14] 原库 physx::NpArticulation vt[14] -> 0x01bac778
+  virtual unsigned int getWakeCounter() const = 0;  // vt[15] 原库 physx::NpArticulation vt[15] -> 0x01bac77c
+  virtual unsigned int wakeUp() = 0;  // vt[16] 原库 physx::NpArticulation vt[16] -> 0x01bac780
+  virtual unsigned int putToSleep() = 0;  // vt[17] 原库 physx::NpArticulation vt[17] -> 0x01bac784
+  virtual unsigned int createLink(physx::PxArticulationLink*, physx::PxTransform const&) = 0;  // vt[18] 原库 physx::NpArticulation vt[18] -> 0x01bac788
+  virtual unsigned int getNbLinks() const = 0;  // vt[19] 原库 physx::NpArticulation vt[19] -> 0x01bac78c
+  virtual unsigned int getLinks(physx::PxArticulationLink**, unsigned int, unsigned int) const = 0;  // vt[20] 原库 physx::NpArticulation vt[20] -> 0x01bac790
+  virtual unsigned int setName(char const*) = 0;  // vt[21] 原库 physx::NpArticulation vt[21] -> 0x01bac794
+  virtual unsigned int getName() const = 0;  // vt[22] 原库 physx::NpArticulation vt[22] -> 0x01bac798
+  virtual unsigned int getWorldBounds(float) const = 0;  // vt[23] 原库 physx::NpArticulation vt[23] -> 0x01bac79c
+  virtual unsigned int getAggregate() const = 0;  // vt[24] 原库 physx::NpArticulation vt[24] -> 0x01bac7a0
+  virtual unsigned int getImpl() = 0;  // vt[25] 原库 physx::NpArticulation vt[25] -> 0x01bac7a4
+  virtual unsigned int getImpl() const = 0;  // vt[26] 原库 physx::NpArticulation vt[26] -> 0x01bac7a8
+  virtual void createArticulationJoint(physx::PxArticulationLink&, physx::PxTransform const&, physx::PxArticulationLink&, physx::PxTransform const&) = 0;  // vt[27] 原库 physx::NpArticulation::createArticulationJoint() -> 0x01bac7ac (返回 void)
+  virtual void releaseArticulationJoint(physx::PxArticulationJointBase*) = 0;  // vt[28] 原库 physx::NpArticulation::releaseArticulationJoint() -> 0x01bac7b0 (返回 void)
+  virtual void setMaxProjectionIterations(unsigned int) = 0;  // vt[29] 原库 physx::NpArticulation::setMaxProjectionIterations() -> 0x01bac7b4 (返回 void)
+  virtual undefined4 getMaxProjectionIterations() const = 0;  // vt[30] 原库 physx::NpArticulation::getMaxProjectionIterations() -> 0x01bac7b8 (返回 undefined4)
+  virtual void setSeparationTolerance(float) = 0;  // vt[31] 原库 physx::NpArticulation::setSeparationTolerance() -> 0x01bac7bc (返回 void)
+  virtual undefined4 getSeparationTolerance() const = 0;  // vt[32] 原库 physx::NpArticulation::getSeparationTolerance() -> 0x01bac7c0 (返回 undefined4)
+  virtual void setInternalDriveIterations(unsigned int) = 0;  // vt[33] 原库 physx::NpArticulation::setInternalDriveIterations() -> 0x01bac7c4 (返回 void)
+  virtual undefined4 getInternalDriveIterations() const = 0;  // vt[34] 原库 physx::NpArticulation::getInternalDriveIterations() -> 0x01bac7c8 (返回 undefined4)
+  virtual void setExternalDriveIterations(unsigned int) = 0;  // vt[35] 原库 physx::NpArticulation::setExternalDriveIterations() -> 0x01bac7cc (返回 void)
+  virtual undefined4 getExternalDriveIterations() const = 0;  // vt[36] 原库 physx::NpArticulation::getExternalDriveIterations() -> 0x01bac7d0 (返回 undefined4)
+  virtual void createDriveCache(float, unsigned int) const = 0;  // vt[37] 原库 physx::NpArticulation::createDriveCache() -> 0x01bac7d4 (返回 void)
+  virtual void updateDriveCache(physx::PxArticulationDriveCache&, float, unsigned int) const = 0;  // vt[38] 原库 physx::NpArticulation::updateDriveCache() -> 0x01bac7d8 (返回 void)
+  virtual void releaseDriveCache(physx::PxArticulationDriveCache&) const = 0;  // vt[39] 原库 physx::NpArticulation::releaseDriveCache() -> 0x01bac7dc (返回 void)
+  virtual void applyImpulse(physx::PxArticulationLink*, physx::PxArticulationDriveCache const&, physx::PxVec3 const&, physx::PxVec3 const&) = 0;  // vt[40] 原库 physx::NpArticulation::applyImpulse() -> 0x01bac7e0 (返回 void)
+  virtual void computeImpulseResponse(physx::PxArticulationLink*, physx::PxVec3&, physx::PxVec3&, physx::PxArticulationDriveCache const&, physx::PxVec3 const&, physx::PxVec3 const&) const = 0;  // vt[41] 原库 physx::NpArticulation::computeImpulseResponse() -> 0x01bac7e4 (返回 void)
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

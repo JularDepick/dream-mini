@@ -14,26 +14,26 @@ class PxConstraint
 public:
   PxConstraint();
   // ---- virtual functions, in vtable slot order ----
-  virtual void release() = 0;  // vt[0] inferred own=__cxa_pure_virtual
+  virtual void release() = 0;  // vt[0] 原库 physx::NpConstraint::release() -> 0x01bad388 (返回 void)
   virtual int getConcreteTypeName();  // vt[1]
   virtual ushort isReleasable();  // vt[2]
   virtual ~PxConstraint();  // vt[3..4]
   virtual bool isKindOf(char const*);  // vt[5]
-  virtual int getScene() = 0;  // vt[6] inferred own=__cxa_pure_virtual
-  virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3) = 0;  // vt[7] inferred own=__cxa_pure_virtual
-  virtual void switchDataShowingPositionFlag() = 0;  // vt[8] inferred own=__cxa_pure_virtual
-  virtual void CheckIsAreaPlayer(long long) = 0;  // vt[9] inferred own=__cxa_pure_virtual
-  virtual undefined4 getMaxPlayerNum() = 0;  // vt[10] inferred own=__cxa_pure_virtual
-  virtual int SerializeWithCachedSizesToArray(unsigned char*) = 0;  // vt[11] inferred own=__cxa_pure_virtual
-  virtual undefined4 getAlphaTexture() = 0;  // vt[12] inferred own=__cxa_pure_virtual
-  virtual void getShaderEnvData(Ogre::ShaderEnvData&, Ogre::RenderUsage) = 0;  // vt[13] inferred own=__cxa_pure_virtual
-  virtual void printMemStat(_cg_ph_sFILE*) = 0;  // vt[14] inferred own=__cxa_pure_virtual
-  virtual void getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_std_allocator_Ogre_RenderableEffectInfo) = 0;  // vt[15] inferred own=__cxa_pure_virtual
-  virtual undefined4 getUnionType() = 0;  // vt[16] inferred own=__cxa_pure_virtual
-  virtual void dropEquipItemsToChest(int) = 0;  // vt[17] inferred own=__cxa_pure_virtual
-  virtual void updateWorldCache() = 0;  // vt[18] inferred own=__cxa_pure_virtual
-  virtual undefined4 canAddToChunk(Chunk*) = 0;  // vt[19] inferred own=__cxa_pure_virtual
-  virtual void getMemStat(MemStat&) = 0;  // vt[20] inferred own=__cxa_pure_virtual
+  virtual int getScene() const = 0;  // vt[6] 原库 physx::NpConstraint::getScene() -> 0x01bad3a0 (返回 int)
+  virtual void getActors(physx::PxRigidActor*&, physx::PxRigidActor*&) const = 0;  // vt[7] 原库 physx::NpConstraint::getActors() -> 0x01bad3a4 (返回 void)
+  virtual void setActors(physx::PxRigidActor*, physx::PxRigidActor*) = 0;  // vt[8] 原库 physx::NpConstraint::setActors() -> 0x01bad3a8 (返回 void)
+  virtual void markDirty() = 0;  // vt[9] 原库 physx::NpConstraint::markDirty() -> 0x01bad3ac (返回 void)
+  virtual void setFlags(unsigned short) = 0;  // vt[10] 原库 physx::NpConstraint::setFlags() -> 0x01bad3b0 (返回 void)
+  virtual unsigned short getFlags() const = 0;  // vt[11] 原库 physx::NpConstraint::getFlags() -> 0x01bad3b4 (返回 unsigned short, 实现类签名丢失, 按接口语义还原)
+  virtual void setFlag(physx::PxConstraintFlag::Enum, bool) = 0;  // vt[12] 原库 physx::NpConstraint::setFlag() -> 0x01bad3b8 (返回 void)
+  virtual void getForce(physx::PxVec3&, physx::PxVec3&) const = 0;  // vt[13] 原库 physx::NpConstraint::getForce() -> 0x01bad3bc (返回 void)
+  virtual uint isValid() const = 0;  // vt[14] 原库 physx::NpConstraint::isValid() -> 0x01bad3c0 (返回 uint)
+  virtual void setBreakForce(float, float) = 0;  // vt[15] 原库 physx::NpConstraint::setBreakForce() -> 0x01bad3c4 (返回 void)
+  virtual void getBreakForce(float&, float&) const = 0;  // vt[16] 原库 physx::NpConstraint::getBreakForce() -> 0x01bad3c8 (返回 void)
+  virtual void setMinResponseThreshold(float) = 0;  // vt[17] 原库 physx::NpConstraint::setMinResponseThreshold() -> 0x01bad3cc (返回 void)
+  virtual undefined4 getMinResponseThreshold() const = 0;  // vt[18] 原库 physx::NpConstraint::getMinResponseThreshold() -> 0x01bad3d0 (返回 undefined4)
+  virtual void** getExternalReference(unsigned int&) = 0;  // vt[19] 原库 physx::NpConstraint::getExternalReference() -> 0x01bad3d4 (返回 void**, 实现类签名丢失, 按接口语义还原)
+  virtual void setConstraintFunctions(physx::PxConstraintConnector&, physx::PxConstraintShaderTable const&) = 0;  // vt[20] 原库 physx::NpConstraint::setConstraintFunctions() -> 0x01bad3d8 (返回 void)
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

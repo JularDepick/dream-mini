@@ -14,48 +14,48 @@ class PxShape
 public:
   PxShape();
   // ---- virtual functions, in vtable slot order ----
-  virtual void release() = 0;  // vt[0] inferred own=__cxa_pure_virtual
+  virtual void release() = 0;  // vt[0] 原库 physx::NpShape::release() -> 0x01bab678 (返回 void)
   virtual int getConcreteTypeName();  // vt[1]
   virtual ushort isReleasable();  // vt[2]
   virtual ~PxShape();  // vt[3..4]
   virtual bool isKindOf(char const*);  // vt[5]
-  virtual undefined4 getReferenceCount() = 0;  // vt[6] inferred own=__cxa_pure_virtual
-  virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3) = 0;  // vt[7] inferred own=__cxa_pure_virtual
-  virtual void switchDataShowingPositionFlag() = 0;  // vt[8] inferred own=__cxa_pure_virtual
-  virtual void CheckIsAreaPlayer(long long) = 0;  // vt[9] inferred own=__cxa_pure_virtual
-  virtual undefined4 getMaxPlayerNum() = 0;  // vt[10] inferred own=__cxa_pure_virtual
-  virtual int SerializeWithCachedSizesToArray(unsigned char*) = 0;  // vt[11] inferred own=__cxa_pure_virtual
-  virtual undefined4 getAlphaTexture() = 0;  // vt[12] inferred own=__cxa_pure_virtual
-  virtual void getShaderEnvData(Ogre::ShaderEnvData&, Ogre::RenderUsage) = 0;  // vt[13] inferred own=__cxa_pure_virtual
-  virtual void printMemStat(_cg_ph_sFILE*) = 0;  // vt[14] inferred own=__cxa_pure_virtual
-  virtual void getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_std_allocator_Ogre_RenderableEffectInfo) = 0;  // vt[15] inferred own=__cxa_pure_virtual
-  virtual undefined4 getUnionType() = 0;  // vt[16] inferred own=__cxa_pure_virtual
-  virtual void dropEquipItemsToChest(int) = 0;  // vt[17] inferred own=__cxa_pure_virtual
-  virtual void updateWorldCache() = 0;  // vt[18] inferred own=__cxa_pure_virtual
-  virtual undefined4 canAddToChunk(Chunk*) = 0;  // vt[19] inferred own=__cxa_pure_virtual
-  virtual void getMemStat(MemStat&) = 0;  // vt[20] inferred own=__cxa_pure_virtual
-  virtual void singleThreadedUpdate(physx::PxcScratchAllocator*, physx::Bp::BroadPhaseUpdateData const&) = 0;  // vt[21] inferred own=__cxa_pure_virtual
-  virtual undefined4 MaxChildren() = 0;  // vt[22] inferred own=__cxa_pure_virtual
-  virtual undefined4 getReflecteffect() = 0;  // vt[23] inferred own=__cxa_pure_virtual
-  virtual void _vt24() = 0;  // vt[24] unresolved own=__cxa_pure_virtual
-  virtual void teleportRootLink() = 0;  // vt[25] inferred own=__cxa_pure_virtual
-  virtual void GetScreenColor(int, int) = 0;  // vt[26] inferred own=__cxa_pure_virtual
-  virtual void _vt27() = 0;  // vt[27] unresolved own=__cxa_pure_virtual
-  virtual void _vt28() = 0;  // vt[28] unresolved own=__cxa_pure_virtual
-  virtual void _vt29() = 0;  // vt[29] unresolved own=__cxa_pure_virtual
-  virtual void _vt30() = 0;  // vt[30] unresolved own=__cxa_pure_virtual
-  virtual void _vt31() = 0;  // vt[31] unresolved own=__cxa_pure_virtual
-  virtual void _vt32() = 0;  // vt[32] unresolved own=__cxa_pure_virtual
-  virtual void _vt33() = 0;  // vt[33] unresolved own=__cxa_pure_virtual
-  virtual void resetRender(int, int) = 0;  // vt[34] inferred own=__cxa_pure_virtual
-  virtual void _vt35() = 0;  // vt[35] unresolved own=__cxa_pure_virtual
-  virtual void prepareStaticConstraints(float, float, physx::PxsContactManagerOutputIterator&, _cg_ns_physx_Dy_ThreadContext&, float, float, float, float, float, physx::PxSolverBodyData*, physx::PxsConstraintBlockManager&, physx::Dy::ConstraintWriteback*) = 0;  // vt[36] inferred own=__cxa_pure_virtual
-  virtual void destroy() = 0;  // vt[37] inferred own=__cxa_pure_virtual
-  virtual void updateTick() = 0;  // vt[38] inferred own=__cxa_pure_virtual
-  virtual void _vt39() = 0;  // vt[39] unresolved own=__cxa_pure_virtual
-  virtual void setMeshModel(bool) = 0;  // vt[40] inferred own=__cxa_pure_virtual
-  virtual void _vt41() = 0;  // vt[41] unresolved own=__cxa_pure_virtual
-  virtual void _vt42() = 0;  // vt[42] unresolved own=__cxa_pure_virtual
+  virtual undefined4 getReferenceCount() const = 0;  // vt[6] 原库 physx::NpShape::getReferenceCount() -> 0x01bab690 (返回 undefined4)
+  virtual void acquireReference() = 0;  // vt[7] 原库 physx::NpShape::acquireReference() -> 0x01bab694 (返回 void)
+  virtual undefined4 getGeometryType() const = 0;  // vt[8] 原库 physx::NpShape::getGeometryType() -> 0x01bab698 (返回 undefined4)
+  virtual void setGeometry(physx::PxGeometry const&) = 0;  // vt[9] 原库 physx::NpShape::setGeometry() -> 0x01bab69c (返回 void)
+  virtual undefined4 * getGeometry() const = 0;  // vt[10] 原库 physx::NpShape::getGeometry() -> 0x01bab6a0 (返回 undefined4 *)
+  virtual undefined4 getBoxGeometry(physx::PxBoxGeometry&) const = 0;  // vt[11] 原库 physx::NpShape::getBoxGeometry() -> 0x01bab6a4 (返回 undefined4)
+  virtual undefined4 getSphereGeometry(physx::PxSphereGeometry&) const = 0;  // vt[12] 原库 physx::NpShape::getSphereGeometry() -> 0x01bab6a8 (返回 undefined4)
+  virtual undefined4 getCapsuleGeometry(physx::PxCapsuleGeometry&) const = 0;  // vt[13] 原库 physx::NpShape::getCapsuleGeometry() -> 0x01bab6ac (返回 undefined4)
+  virtual undefined4 getPlaneGeometry(physx::PxPlaneGeometry&) const = 0;  // vt[14] 原库 physx::NpShape::getPlaneGeometry() -> 0x01bab6b0 (返回 undefined4)
+  virtual undefined4 getConvexMeshGeometry(physx::PxConvexMeshGeometry&) const = 0;  // vt[15] 原库 physx::NpShape::getConvexMeshGeometry() -> 0x01bab6b4 (返回 undefined4)
+  virtual undefined4 getTriangleMeshGeometry(physx::PxTriangleMeshGeometry&) const = 0;  // vt[16] 原库 physx::NpShape::getTriangleMeshGeometry() -> 0x01bab6b8 (返回 undefined4)
+  virtual undefined4 getHeightFieldGeometry(physx::PxHeightFieldGeometry&) const = 0;  // vt[17] 原库 physx::NpShape::getHeightFieldGeometry() -> 0x01bab6bc (返回 undefined4)
+  virtual void* getActor() const = 0;  // vt[18] 原库 physx::NpShape::getActor() -> 0x01bab6c0 (返回 void*)
+  virtual void setLocalPose(physx::PxTransform const&) = 0;  // vt[19] 原库 physx::NpShape::setLocalPose() -> 0x01bab6c4 (返回 void)
+  virtual physx::PxTransform const& getLocalPose() const = 0;  // vt[20] 原库 physx::NpShape::getLocalPose() -> 0x01bab6c8 (返回 physx::PxTransform const&, 实现类签名丢失, 按接口语义还原)
+  virtual void setSimulationFilterData(physx::PxFilterData const&) = 0;  // vt[21] 原库 physx::NpShape::setSimulationFilterData() -> 0x01bab6cc (返回 void)
+  virtual physx::PxFilterData const& getSimulationFilterData() const = 0;  // vt[22] 原库 physx::NpShape::getSimulationFilterData() -> 0x01bab6d0 (返回 physx::PxFilterData const&, 实现类签名丢失, 按接口语义还原)
+  virtual void setQueryFilterData(physx::PxFilterData const&) = 0;  // vt[23] 原库 physx::NpShape::setQueryFilterData() -> 0x01bab6d4 (返回 void)
+  virtual physx::PxFilterData const& getQueryFilterData() const = 0;  // vt[24] 原库 physx::NpShape::getQueryFilterData() -> 0x01bab6d8 (返回 physx::PxFilterData const&, 实现类签名丢失, 按接口语义还原)
+  virtual void setMaterials(physx::PxMaterial* const*, unsigned short) = 0;  // vt[25] 原库 physx::NpShape::setMaterials() -> 0x01bab6dc (返回 void)
+  virtual undefined2 getNbMaterials() const = 0;  // vt[26] 原库 physx::NpShape::getNbMaterials() -> 0x01bab6e0 (返回 undefined2)
+  virtual undefined4 getMaterials(physx::PxMaterial**, unsigned int, unsigned int) const = 0;  // vt[27] 原库 physx::NpShape::getMaterials() -> 0x01bab6e4 (返回 undefined4, 实现类签名丢失, 按接口语义还原)
+  virtual undefined4 getMaterialFromInternalFaceIndex(unsigned int) const = 0;  // vt[28] 原库 physx::NpShape::getMaterialFromInternalFaceIndex() -> 0x01bab6e8 (返回 undefined4)
+  virtual void setContactOffset(float) = 0;  // vt[29] 原库 physx::NpShape::setContactOffset() -> 0x01bab6ec (返回 void)
+  virtual float getContactOffset() const = 0;  // vt[30] 原库 physx::NpShape::getContactOffset() -> 0x01bab6f0 (返回 float)
+  virtual void setRestOffset(float) = 0;  // vt[31] 原库 physx::NpShape::setRestOffset() -> 0x01bab6f4 (返回 void)
+  virtual float getRestOffset() const = 0;  // vt[32] 原库 physx::NpShape::getRestOffset() -> 0x01bab6f8 (返回 float)
+  virtual void setTorsionalPatchRadius(float) = 0;  // vt[33] 原库 physx::NpShape::setTorsionalPatchRadius() -> 0x01bab6fc (返回 void)
+  virtual float getTorsionalPatchRadius() const = 0;  // vt[34] 原库 physx::NpShape::getTorsionalPatchRadius() -> 0x01bab700 (返回 float)
+  virtual void setMinTorsionalPatchRadius(float) = 0;  // vt[35] 原库 physx::NpShape::setMinTorsionalPatchRadius() -> 0x01bab704 (返回 void)
+  virtual float getMinTorsionalPatchRadius() const = 0;  // vt[36] 原库 physx::NpShape::getMinTorsionalPatchRadius() -> 0x01bab708 (返回 float)
+  virtual void setFlag(physx::PxShapeFlag::Enum, bool) = 0;  // vt[37] 原库 physx::NpShape::setFlag() -> 0x01bab70c (返回 void)
+  virtual void setFlags(unsigned char) = 0;  // vt[38] 原库 physx::NpShape::setFlags() -> 0x01bab710 (返回 void)
+  virtual unsigned char getFlags() const = 0;  // vt[39] 原库 physx::NpShape::getFlags() -> 0x01bab714 (返回 unsigned char)
+  virtual uint isExclusive() const = 0;  // vt[40] 原库 physx::NpShape::isExclusive() -> 0x01bab718 (返回 uint)
+  virtual void setName(char const*) = 0;  // vt[41] 原库 physx::NpShape::setName() -> 0x01bab71c (返回 void)
+  virtual void* getName() const = 0;  // vt[42] 原库 physx::NpShape::getName() -> 0x01bab720 (返回 void*)
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

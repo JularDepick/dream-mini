@@ -16,7 +16,7 @@ public:
   SweepShapeMeshHitCallback();
   SweepShapeMeshHitCallback(physx::Gu::CallbackMode::Enum, _cg_tmpl_physx_PxFlags_physx_PxHitFlag_Enum_unsigned_short_const, bool, float);
   // ---- virtual functions, in vtable slot order ----
-  virtual bool onInputEvent(Ogre::InputEvent const&) = 0;  // vt[0] inferred own=__cxa_pure_virtual
+  virtual int processHit(physx::PxRaycastHit const&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&, float&, unsigned int const*) = 0;  // vt[0] 原库 physx::Gu::SweepBoxMeshHitCallback::processHit() -> 0x01bb0ea8 (返回 int)
   virtual ~SweepShapeMeshHitCallback();  // vt[1..2]
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x20];

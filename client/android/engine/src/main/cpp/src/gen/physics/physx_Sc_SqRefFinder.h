@@ -15,7 +15,7 @@ class SqRefFinder
 public:
   SqRefFinder();
   // ---- virtual functions, in vtable slot order ----
-  virtual bool onInputEvent(Ogre::InputEvent const&) = 0;  // vt[0] inferred own=__cxa_pure_virtual
+  virtual SqRefFinder find(physx::PxRigidBody const*, physx::PxShape const*) = 0;  // vt[0] 原库 SqRefFinder vt[0] -> 0x01bab0a8
   virtual ~SqRefFinder();  // vt[1..2]
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];

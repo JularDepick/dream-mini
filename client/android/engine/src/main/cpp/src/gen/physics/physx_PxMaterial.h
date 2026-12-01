@@ -14,26 +14,26 @@ class PxMaterial
 public:
   PxMaterial();
   // ---- virtual functions, in vtable slot order ----
-  virtual void release() = 0;  // vt[0] inferred own=__cxa_pure_virtual
+  virtual void release() = 0;  // vt[0] 原库 NpMaterial::release -> 0x01bad4a0 (void)
   virtual int getConcreteTypeName();  // vt[1]
   virtual ushort isReleasable();  // vt[2]
   virtual ~PxMaterial();  // vt[3..4]
   virtual bool isKindOf(char const*);  // vt[5]
-  virtual undefined4 getReferenceCount() = 0;  // vt[6] inferred own=__cxa_pure_virtual
-  virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3) = 0;  // vt[7] inferred own=__cxa_pure_virtual
-  virtual void switchDataShowingPositionFlag() = 0;  // vt[8] inferred own=__cxa_pure_virtual
-  virtual void CheckIsAreaPlayer(long long) = 0;  // vt[9] inferred own=__cxa_pure_virtual
-  virtual undefined4 getMaxPlayerNum() = 0;  // vt[10] inferred own=__cxa_pure_virtual
-  virtual int SerializeWithCachedSizesToArray(unsigned char*) = 0;  // vt[11] inferred own=__cxa_pure_virtual
-  virtual undefined4 getAlphaTexture() = 0;  // vt[12] inferred own=__cxa_pure_virtual
-  virtual void getShaderEnvData(Ogre::ShaderEnvData&, Ogre::RenderUsage) = 0;  // vt[13] inferred own=__cxa_pure_virtual
-  virtual void printMemStat(_cg_ph_sFILE*) = 0;  // vt[14] inferred own=__cxa_pure_virtual
-  virtual void getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_std_allocator_Ogre_RenderableEffectInfo) = 0;  // vt[15] inferred own=__cxa_pure_virtual
-  virtual undefined4 getUnionType() = 0;  // vt[16] inferred own=__cxa_pure_virtual
-  virtual void dropEquipItemsToChest(int) = 0;  // vt[17] inferred own=__cxa_pure_virtual
-  virtual void updateWorldCache() = 0;  // vt[18] inferred own=__cxa_pure_virtual
-  virtual undefined4 canAddToChunk(Chunk*) = 0;  // vt[19] inferred own=__cxa_pure_virtual
-  virtual void getMemStat(MemStat&) = 0;  // vt[20] inferred own=__cxa_pure_virtual
+  virtual undefined4 getReferenceCount() const = 0;  // vt[6] 原库 physx::NpMaterial::getReferenceCount() -> 0x01bad4b8 (返回 undefined4)
+  virtual void acquireReference() = 0;  // vt[7] 原库 physx::NpMaterial::acquireReference() -> 0x01bad4bc (返回 void)
+  virtual void setDynamicFriction(float) = 0;  // vt[8] 原库 physx::NpMaterial::setDynamicFriction() -> 0x01bad4c0 (返回 void)
+  virtual float getDynamicFriction() const = 0;  // vt[9] 原库 physx::NpMaterial::getDynamicFriction() -> 0x01bad4c4 (返回 float)
+  virtual void setStaticFriction(float) = 0;  // vt[10] 原库 physx::NpMaterial::setStaticFriction() -> 0x01bad4c8 (返回 void)
+  virtual float getStaticFriction() const = 0;  // vt[11] 原库 physx::NpMaterial::getStaticFriction() -> 0x01bad4cc (返回 float)
+  virtual void setRestitution(float) = 0;  // vt[12] 原库 physx::NpMaterial::setRestitution() -> 0x01bad4d0 (返回 void)
+  virtual float getRestitution() const = 0;  // vt[13] 原库 physx::NpMaterial::getRestitution() -> 0x01bad4d4 (返回 float)
+  virtual void setFlag(physx::PxMaterialFlag::Enum, bool) = 0;  // vt[14] 原库 physx::NpMaterial::setFlag() -> 0x01bad4d8 (返回 void)
+  virtual void setFlags(unsigned short) = 0;  // vt[15] 原库 physx::NpMaterial::setFlags() -> 0x01bad4dc (返回 void)
+  virtual unsigned short getFlags() const = 0;  // vt[16] 原库 physx::NpMaterial::getFlags() -> 0x01bad4e0 (返回 unsigned short)
+  virtual void setFrictionCombineMode(physx::PxCombineMode::Enum) = 0;  // vt[17] 原库 physx::NpMaterial::setFrictionCombineMode() -> 0x01bad4e4 (返回 void)
+  virtual byte getFrictionCombineMode() const = 0;  // vt[18] 原库 physx::NpMaterial::getFrictionCombineMode() -> 0x01bad4e8 (返回 byte)
+  virtual void setRestitutionCombineMode(physx::PxCombineMode::Enum) = 0;  // vt[19] 原库 physx::NpMaterial::setRestitutionCombineMode() -> 0x01bad4ec (返回 void)
+  virtual byte getRestitutionCombineMode() const = 0;  // vt[20] 原库 physx::NpMaterial::getRestitutionCombineMode() -> 0x01bad4f0 (返回 byte)
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

@@ -14,17 +14,17 @@ class PxBatchQuery
 public:
   PxBatchQuery();
   // ---- virtual functions, in vtable slot order ----
-  virtual void Clear() = 0;  // vt[0] inferred own=__cxa_pure_virtual
-  virtual void saveToNet(flatbuffers::FlatBufferBuilder&) = 0;  // vt[1] inferred own=__cxa_pure_virtual
-  virtual ushort isReleasable() = 0;  // vt[2] inferred own=__cxa_pure_virtual
-  virtual undefined4 isVehicleWorld() = 0;  // vt[3] inferred own=__cxa_pure_virtual
-  virtual void DelayStopObject(_cg_ns_Ogre_Entity*, float) = 0;  // vt[4] inferred own=__cxa_pure_virtual
-  virtual int getTypeName() = 0;  // vt[5] inferred own=__cxa_pure_virtual
-  virtual void InitializationErrorString() = 0;  // vt[6] inferred own=__cxa_pure_virtual
-  virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3) = 0;  // vt[7] inferred own=__cxa_pure_virtual
-  virtual void switchDataShowingPositionFlag() = 0;  // vt[8] inferred own=__cxa_pure_virtual
-  virtual void CheckIsAreaPlayer(long long) = 0;  // vt[9] inferred own=__cxa_pure_virtual
-  virtual undefined4 getMaxPlayerNum() = 0;  // vt[10] inferred own=__cxa_pure_virtual
+  virtual void execute() = 0;  // vt[0] 原库 physx::NpBatchQuery::execute() -> 0x01bad2e8 (返回 void)
+  virtual undefined4 getPreFilterShader() const = 0;  // vt[1] 原库 physx::NpBatchQuery::getPreFilterShader() -> 0x01bad2ec (返回 undefined4)
+  virtual undefined4 getPostFilterShader() const = 0;  // vt[2] 原库 physx::NpBatchQuery::getPostFilterShader() -> 0x01bad2f0 (返回 undefined4)
+  virtual undefined4 getFilterShaderData() const = 0;  // vt[3] 原库 physx::NpBatchQuery::getFilterShaderData() -> 0x01bad2f4 (返回 undefined4)
+  virtual undefined4 getFilterShaderDataSize() const = 0;  // vt[4] 原库 physx::NpBatchQuery::getFilterShaderDataSize() -> 0x01bad2f8 (返回 undefined4)
+  virtual void setUserMemory(physx::PxBatchQueryMemory const&) = 0;  // vt[5] 原库 physx::NpBatchQuery::setUserMemory() -> 0x01bad2fc (返回 void)
+  virtual physx::PxBatchQueryMemory* getUserMemory() = 0;  // vt[6] 原库 physx::NpBatchQuery::getUserMemory() -> 0x01bad300 (返回 physx::PxBatchQueryMemory*)
+  virtual void release() = 0;  // vt[7] 原库 physx::NpBatchQuery::release() -> 0x01bad304 (返回 void)
+  virtual void raycast(physx::PxVec3 const&, physx::PxVec3 const&, float, unsigned short, unsigned short, physx::PxQueryFilterData const&, void*, physx::PxQueryCache const*) = 0;  // vt[8] 原库 physx::NpBatchQuery::raycast() -> 0x01bad308 (返回 void)
+  virtual void overlap(physx::PxGeometry const&, physx::PxTransform const&, unsigned short, physx::PxQueryFilterData const&, void*, physx::PxQueryCache const*) = 0;  // vt[9] 原库 physx::NpBatchQuery::overlap() -> 0x01bad30c (返回 void)
+  virtual void sweep(physx::PxGeometry const&, physx::PxTransform const&, physx::PxVec3 const&, float, unsigned short, unsigned short, physx::PxQueryFilterData const&, void*, physx::PxQueryCache const*, float) = 0;  // vt[10] 原库 physx::NpBatchQuery::sweep() -> 0x01bad310 (返回 void)
   virtual ~PxBatchQuery();  // vt[11..12]
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];

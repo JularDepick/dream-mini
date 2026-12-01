@@ -19,7 +19,7 @@ public:
   virtual undefined4 support(physx::shdfnd::aos::Vec3V const&);  // vt[1]
   virtual undefined4 support(physx::shdfnd::aos::Vec3V const&, int&);  // vt[2]
   virtual undefined4 getSweepMargin();  // vt[3]
-  virtual void _serialize(Ogre::Archive&, int) = 0;  // vt[4] inferred own=__cxa_pure_virtual
+  virtual unsigned int getCenter() const = 0;  // vt[4] 原库 physx::Gu::LocalConvex<physx::Gu::BoxV> vt[4] -> 0x01bb0998
   virtual ~GjkConvex();  // vt[5..6]
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];

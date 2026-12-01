@@ -15,117 +15,117 @@ public:
   PxScene();
   // ---- virtual functions, in vtable slot order ----
   virtual ~PxScene();  // vt[0..1]
-  virtual void run() = 0;  // vt[2] inferred own=__cxa_pure_virtual
-  virtual undefined4 isVehicleWorld() = 0;  // vt[3] inferred own=__cxa_pure_virtual
-  virtual void DelayStopObject(_cg_ns_Ogre_Entity*, float) = 0;  // vt[4] inferred own=__cxa_pure_virtual
-  virtual int getTypeName() = 0;  // vt[5] inferred own=__cxa_pure_virtual
-  virtual void InitializationErrorString() = 0;  // vt[6] inferred own=__cxa_pure_virtual
-  virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3) = 0;  // vt[7] inferred own=__cxa_pure_virtual
-  virtual void switchDataShowingPositionFlag() = 0;  // vt[8] inferred own=__cxa_pure_virtual
-  virtual void CheckIsAreaPlayer(long long) = 0;  // vt[9] inferred own=__cxa_pure_virtual
-  virtual undefined4 getMaxPlayerNum() = 0;  // vt[10] inferred own=__cxa_pure_virtual
-  virtual int SerializeWithCachedSizesToArray(unsigned char*) = 0;  // vt[11] inferred own=__cxa_pure_virtual
-  virtual undefined4 getAlphaTexture() = 0;  // vt[12] inferred own=__cxa_pure_virtual
-  virtual void getShaderEnvData(Ogre::ShaderEnvData&, Ogre::RenderUsage) = 0;  // vt[13] inferred own=__cxa_pure_virtual
-  virtual void printMemStat(_cg_ph_sFILE*) = 0;  // vt[14] inferred own=__cxa_pure_virtual
-  virtual void getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_std_allocator_Ogre_RenderableEffectInfo) = 0;  // vt[15] inferred own=__cxa_pure_virtual
-  virtual undefined4 getUnionType() = 0;  // vt[16] inferred own=__cxa_pure_virtual
-  virtual void dropEquipItemsToChest(int) = 0;  // vt[17] inferred own=__cxa_pure_virtual
-  virtual void updateWorldCache() = 0;  // vt[18] inferred own=__cxa_pure_virtual
-  virtual undefined4 canAddToChunk(Chunk*) = 0;  // vt[19] inferred own=__cxa_pure_virtual
-  virtual void getMemStat(MemStat&) = 0;  // vt[20] inferred own=__cxa_pure_virtual
-  virtual void singleThreadedUpdate(physx::PxcScratchAllocator*, physx::Bp::BroadPhaseUpdateData const&) = 0;  // vt[21] inferred own=__cxa_pure_virtual
-  virtual undefined4 MaxChildren() = 0;  // vt[22] inferred own=__cxa_pure_virtual
-  virtual undefined4 getReflecteffect() = 0;  // vt[23] inferred own=__cxa_pure_virtual
-  virtual void _vt24() = 0;  // vt[24] unresolved own=__cxa_pure_virtual
-  virtual void teleportRootLink() = 0;  // vt[25] inferred own=__cxa_pure_virtual
-  virtual void GetScreenColor(int, int) = 0;  // vt[26] inferred own=__cxa_pure_virtual
-  virtual void _vt27() = 0;  // vt[27] unresolved own=__cxa_pure_virtual
-  virtual void _vt28() = 0;  // vt[28] unresolved own=__cxa_pure_virtual
-  virtual void _vt29() = 0;  // vt[29] unresolved own=__cxa_pure_virtual
-  virtual void _vt30() = 0;  // vt[30] unresolved own=__cxa_pure_virtual
-  virtual void _vt31() = 0;  // vt[31] unresolved own=__cxa_pure_virtual
-  virtual void _vt32() = 0;  // vt[32] unresolved own=__cxa_pure_virtual
-  virtual void _vt33() = 0;  // vt[33] unresolved own=__cxa_pure_virtual
-  virtual void resetRender(int, int) = 0;  // vt[34] inferred own=__cxa_pure_virtual
-  virtual void _vt35() = 0;  // vt[35] unresolved own=__cxa_pure_virtual
-  virtual void prepareStaticConstraints(float, float, physx::PxsContactManagerOutputIterator&, _cg_ns_physx_Dy_ThreadContext&, float, float, float, float, float, physx::PxSolverBodyData*, physx::PxsConstraintBlockManager&, physx::Dy::ConstraintWriteback*) = 0;  // vt[36] inferred own=__cxa_pure_virtual
-  virtual void destroy() = 0;  // vt[37] inferred own=__cxa_pure_virtual
-  virtual void updateTick() = 0;  // vt[38] inferred own=__cxa_pure_virtual
-  virtual void _vt39() = 0;  // vt[39] unresolved own=__cxa_pure_virtual
-  virtual void setMeshModel(bool) = 0;  // vt[40] inferred own=__cxa_pure_virtual
-  virtual void _vt41() = 0;  // vt[41] unresolved own=__cxa_pure_virtual
-  virtual void _vt42() = 0;  // vt[42] unresolved own=__cxa_pure_virtual
-  virtual undefined4 storeStaticConstraint(physx::PxSolverConstraintDesc const&) = 0;  // vt[43] inferred own=__cxa_pure_virtual
-  virtual undefined4 willStoreStaticConstraint() = 0;  // vt[44] inferred own=__cxa_pure_virtual
-  virtual void _vt45() = 0;  // vt[45] unresolved own=__cxa_pure_virtual
-  virtual void _vt46() = 0;  // vt[46] unresolved own=__cxa_pure_virtual
-  virtual void _vt47() = 0;  // vt[47] unresolved own=__cxa_pure_virtual
-  virtual void _vt48() = 0;  // vt[48] unresolved own=__cxa_pure_virtual
-  virtual void _vt49() = 0;  // vt[49] unresolved own=__cxa_pure_virtual
-  virtual void simulate(float, physx::PxBaseTask*, void*, unsigned int, bool) = 0;  // vt[50] own=physx::NpScene::simulate(float, physx::PxBaseTask*, void*, unsigned int, bool)
-  virtual void _vt51() = 0;  // vt[51] unresolved own=__cxa_pure_virtual
-  virtual undefined4 login4399NewSDK() = 0;  // vt[52] inferred own=__cxa_pure_virtual
-  virtual void _vt53() = 0;  // vt[53] unresolved own=__cxa_pure_virtual
-  virtual void _vt54() = 0;  // vt[54] unresolved own=__cxa_pure_virtual
-  virtual void fetchResults(bool, unsigned int*) = 0;  // vt[55] own=physx::NpScene::fetchResults(bool, unsigned int*)
-  virtual void _vt56() = 0;  // vt[56] unresolved own=__cxa_pure_virtual
-  virtual void _vt57() = 0;  // vt[57] unresolved own=__cxa_pure_virtual
-  virtual void _vt58() = 0;  // vt[58] unresolved own=__cxa_pure_virtual
-  virtual void _vt59() = 0;  // vt[59] unresolved own=__cxa_pure_virtual
-  virtual void setGravity(physx::PxVec3 const&) = 0;  // vt[60] own=physx::NpScene::setGravity(physx::PxVec3 const&)
-  virtual physx::PxVec3 getGravity() const = 0;  // vt[61] own=physx::NpScene::getGravity() const
-  virtual void setBounceThresholdVelocity(float) = 0;  // vt[62] own=physx::NpScene::setBounceThresholdVelocity(float)
-  virtual float getBounceThresholdVelocity() const = 0;  // vt[63] own=physx::NpScene::getBounceThresholdVelocity() const
-  virtual void _vt64() = 0;  // vt[64] unresolved own=__cxa_pure_virtual
-  virtual void _vt65() = 0;  // vt[65] unresolved own=__cxa_pure_virtual
-  virtual void _vt66() = 0;  // vt[66] unresolved own=__cxa_pure_virtual
-  virtual void _vt67() = 0;  // vt[67] unresolved own=__cxa_pure_virtual
-  virtual void _vt68() = 0;  // vt[68] unresolved own=__cxa_pure_virtual
-  virtual void _vt69() = 0;  // vt[69] unresolved own=__cxa_pure_virtual
-  virtual void _vt70() = 0;  // vt[70] unresolved own=__cxa_pure_virtual
-  virtual void _vt71() = 0;  // vt[71] unresolved own=__cxa_pure_virtual
-  virtual undefined4 sendHttpGet(char*, bool) = 0;  // vt[72] inferred own=__cxa_pure_virtual
-  virtual void onShowImagePicker(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, bool, int, int) = 0;  // vt[73] inferred own=__cxa_pure_virtual
-  virtual void _vt74() = 0;  // vt[74] unresolved own=__cxa_pure_virtual
-  virtual void onPostStatisticsGameEvent(char const*) = 0;  // vt[75] inferred own=__cxa_pure_virtual
-  virtual void _vt76() = 0;  // vt[76] unresolved own=__cxa_pure_virtual
-  virtual void _vt77() = 0;  // vt[77] unresolved own=__cxa_pure_virtual
-  virtual void getProtoBlockGeomID(int*, int*) = 0;  // vt[78] inferred own=__cxa_pure_virtual
-  virtual undefined4 getCustomScale() = 0;  // vt[79] inferred own=__cxa_pure_virtual
-  virtual undefined4 getBlockHeight(int) = 0;  // vt[80] inferred own=__cxa_pure_virtual
-  virtual undefined4 isBurning() = 0;  // vt[81] inferred own=__cxa_pure_virtual
-  virtual void _vt82() = 0;  // vt[82] unresolved own=__cxa_pure_virtual
-  virtual undefined4 getGeomMtl(BaseSection*, WCoord const&) = 0;  // vt[83] inferred own=__cxa_pure_virtual
-  virtual void _vt84() = 0;  // vt[84] unresolved own=__cxa_pure_virtual
-  virtual uint isGettingInput(World*, WCoord const&, int) = 0;  // vt[85] inferred own=__cxa_pure_virtual
-  virtual void _vt86() = 0;  // vt[86] unresolved own=__cxa_pure_virtual
-  virtual void raycast(physx::PxVec3 const&, physx::PxVec3 const&, float, _cg_tmpl_physx_PxHitCallback_physx_PxRaycastHit, _cg_tmpl_physx_PxFlags_physx_PxHitFlag_Enum_unsigned_short, physx::PxQueryFilterData const&, physx::PxQueryFilterCallback*, physx::PxQueryCache const*) = 0;  // vt[87] inferred own=__cxa_pure_virtual
-  virtual void _vt88() = 0;  // vt[88] unresolved own=__cxa_pure_virtual
-  virtual void overlap(physx::PxGeometry const&, physx::PxTransform const&, _cg_tmpl_physx_PxHitCallback_physx_PxOverlapHit, physx::PxQueryFilterData const&, physx::PxQueryFilterCallback*) = 0;  // vt[89] inferred own=__cxa_pure_virtual
-  virtual void updateOnNeighborChange(World*, WCoord const&, int) = 0;  // vt[90] inferred own=__cxa_pure_virtual
-  virtual void _vt91() = 0;  // vt[91] unresolved own=__cxa_pure_virtual
-  virtual void notifyOutputBlocks(World*, WCoord const&) = 0;  // vt[92] inferred own=__cxa_pure_virtual
-  virtual void canSideBlockProvidePower(int) = 0;  // vt[93] inferred own=__cxa_pure_virtual
-  virtual void _vt94() = 0;  // vt[94] unresolved own=__cxa_pure_virtual
-  virtual void _vt95() = 0;  // vt[95] unresolved own=__cxa_pure_virtual
-  virtual undefined4 getNumSwitch() = 0;  // vt[96] inferred own=__cxa_pure_virtual
-  virtual void _vt97() = 0;  // vt[97] unresolved own=__cxa_pure_virtual
-  virtual void _vt98() = 0;  // vt[98] unresolved own=__cxa_pure_virtual
-  virtual void _vt99() = 0;  // vt[99] unresolved own=__cxa_pure_virtual
-  virtual void _vt100() = 0;  // vt[100] unresolved own=__cxa_pure_virtual
-  virtual void _vt101() = 0;  // vt[101] unresolved own=__cxa_pure_virtual
-  virtual void _vt102() = 0;  // vt[102] unresolved own=__cxa_pure_virtual
-  virtual void _vt103() = 0;  // vt[103] unresolved own=__cxa_pure_virtual
-  virtual void _vt104() = 0;  // vt[104] unresolved own=__cxa_pure_virtual
-  virtual void _vt105() = 0;  // vt[105] unresolved own=__cxa_pure_virtual
-  virtual void _vt106() = 0;  // vt[106] unresolved own=__cxa_pure_virtual
-  virtual void _vt107() = 0;  // vt[107] unresolved own=__cxa_pure_virtual
-  virtual void _vt108() = 0;  // vt[108] unresolved own=__cxa_pure_virtual
-  virtual void _vt109() = 0;  // vt[109] unresolved own=__cxa_pure_virtual
-  virtual void _vt110() = 0;  // vt[110] unresolved own=__cxa_pure_virtual
-  virtual void _vt111() = 0;  // vt[111] unresolved own=__cxa_pure_virtual
-  virtual void _vt112() = 0;  // vt[112] unresolved own=__cxa_pure_virtual
+  virtual unsigned int release() = 0;  // vt[2] 原库 physx::NpScene vt[2] -> 0x01bab0c8
+  virtual unsigned int setFlag(physx::PxSceneFlag::Enum, bool) = 0;  // vt[3] 原库 physx::NpScene vt[3] -> 0x01bab0cc
+  virtual unsigned int getFlags() const = 0;  // vt[4] 原库 physx::NpScene vt[4] -> 0x01bab0d0
+  virtual unsigned int setLimits(physx::PxSceneLimits const&) = 0;  // vt[5] 原库 physx::NpScene vt[5] -> 0x01bab0d4
+  virtual unsigned int getLimits() const = 0;  // vt[6] 原库 physx::NpScene vt[6] -> 0x01bab0d8
+  virtual unsigned int getPhysics() = 0;  // vt[7] 原库 physx::NpScene vt[7] -> 0x01bab0dc
+  virtual unsigned int getTimestamp() const = 0;  // vt[8] 原库 physx::NpScene vt[8] -> 0x01bab0e0
+  virtual unsigned int addArticulation(physx::PxArticulationBase&) = 0;  // vt[9] 原库 physx::NpScene vt[9] -> 0x01bab0e4
+  virtual unsigned int removeArticulation(physx::PxArticulationBase&, bool) = 0;  // vt[10] 原库 physx::NpScene vt[10] -> 0x01bab0e8
+  virtual unsigned int addActor(physx::PxActor&, physx::PxBVHStructure const*) = 0;  // vt[11] 原库 physx::NpScene vt[11] -> 0x01bab0ec
+  virtual unsigned int addActors(physx::PxActor* const*, unsigned int) = 0;  // vt[12] 原库 physx::NpScene vt[12] -> 0x01bab0f0
+  virtual unsigned int addActors(physx::PxPruningStructure const&) = 0;  // vt[13] 原库 physx::NpScene vt[13] -> 0x01bab0f4
+  virtual unsigned int removeActor(physx::PxActor&, bool) = 0;  // vt[14] 原库 physx::NpScene vt[14] -> 0x01bab0f8
+  virtual unsigned int removeActors(physx::PxActor* const*, unsigned int, bool) = 0;  // vt[15] 原库 physx::NpScene vt[15] -> 0x01bab0fc
+  virtual unsigned int addAggregate(physx::PxAggregate&) = 0;  // vt[16] 原库 physx::NpScene vt[16] -> 0x01bab100
+  virtual unsigned int removeAggregate(physx::PxAggregate&, bool) = 0;  // vt[17] 原库 physx::NpScene vt[17] -> 0x01bab104
+  virtual unsigned int addCollection(physx::PxCollection const&) = 0;  // vt[18] 原库 physx::NpScene vt[18] -> 0x01bab108
+  virtual unsigned int getNbActors(unsigned short) const = 0;  // vt[19] 原库 physx::NpScene vt[19] -> 0x01bab10c
+  virtual unsigned int getActors(unsigned short, physx::PxActor**, unsigned int, unsigned int) const = 0;  // vt[20] 原库 physx::NpScene vt[20] -> 0x01bab110
+  virtual unsigned int getActiveActors(unsigned int&) = 0;  // vt[21] 原库 physx::NpScene vt[21] -> 0x01bab114
+  virtual unsigned int getNbArticulations() const = 0;  // vt[22] 原库 physx::NpScene vt[22] -> 0x01bab118
+  virtual unsigned int getArticulations(physx::PxArticulationBase**, unsigned int, unsigned int) const = 0;  // vt[23] 原库 physx::NpScene vt[23] -> 0x01bab11c
+  virtual unsigned int getNbConstraints() const = 0;  // vt[24] 原库 physx::NpScene vt[24] -> 0x01bab120
+  virtual unsigned int getConstraints(physx::PxConstraint**, unsigned int, unsigned int) const = 0;  // vt[25] 原库 physx::NpScene vt[25] -> 0x01bab124
+  virtual unsigned int getNbAggregates() const = 0;  // vt[26] 原库 physx::NpScene vt[26] -> 0x01bab128
+  virtual unsigned int getAggregates(physx::PxAggregate**, unsigned int, unsigned int) const = 0;  // vt[27] 原库 physx::NpScene vt[27] -> 0x01bab12c
+  virtual unsigned int setDominanceGroupPair(unsigned char, unsigned char, physx::PxDominanceGroupPair const&) = 0;  // vt[28] 原库 physx::NpScene vt[28] -> 0x01bab130
+  virtual unsigned int getDominanceGroupPair(unsigned char, unsigned char) const = 0;  // vt[29] 原库 physx::NpScene vt[29] -> 0x01bab134
+  virtual unsigned int getCpuDispatcher() const = 0;  // vt[30] 原库 physx::NpScene vt[30] -> 0x01bab138
+  virtual unsigned int getCudaContextManager() const = 0;  // vt[31] 原库 physx::NpScene vt[31] -> 0x01bab13c
+  virtual unsigned int createClient() = 0;  // vt[32] 原库 physx::NpScene vt[32] -> 0x01bab140
+  virtual unsigned int setSimulationEventCallback(physx::PxSimulationEventCallback*) = 0;  // vt[33] 原库 physx::NpScene vt[33] -> 0x01bab144
+  virtual unsigned int getSimulationEventCallback() const = 0;  // vt[34] 原库 physx::NpScene vt[34] -> 0x01bab148
+  virtual unsigned int setContactModifyCallback(physx::PxContactModifyCallback*) = 0;  // vt[35] 原库 physx::NpScene vt[35] -> 0x01bab14c
+  virtual unsigned int setCCDContactModifyCallback(physx::PxCCDContactModifyCallback*) = 0;  // vt[36] 原库 physx::NpScene vt[36] -> 0x01bab150
+  virtual unsigned int getContactModifyCallback() const = 0;  // vt[37] 原库 physx::NpScene vt[37] -> 0x01bab154
+  virtual unsigned int getCCDContactModifyCallback() const = 0;  // vt[38] 原库 physx::NpScene vt[38] -> 0x01bab158
+  virtual unsigned int setBroadPhaseCallback(physx::PxBroadPhaseCallback*) = 0;  // vt[39] 原库 physx::NpScene vt[39] -> 0x01bab15c
+  virtual unsigned int getBroadPhaseCallback() const = 0;  // vt[40] 原库 physx::NpScene vt[40] -> 0x01bab160
+  virtual unsigned int setFilterShaderData(void const*, unsigned int) = 0;  // vt[41] 原库 physx::NpScene vt[41] -> 0x01bab164
+  virtual unsigned int getFilterShaderData() const = 0;  // vt[42] 原库 physx::NpScene vt[42] -> 0x01bab168
+  virtual unsigned int getFilterShaderDataSize() const = 0;  // vt[43] 原库 physx::NpScene vt[43] -> 0x01bab16c
+  virtual unsigned int getFilterShader() const = 0;  // vt[44] 原库 physx::NpScene vt[44] -> 0x01bab170
+  virtual unsigned int getFilterCallback() const = 0;  // vt[45] 原库 physx::NpScene vt[45] -> 0x01bab174
+  virtual unsigned int resetFiltering(physx::PxActor&) = 0;  // vt[46] 原库 physx::NpScene vt[46] -> 0x01bab178
+  virtual unsigned int resetFiltering(physx::PxRigidActor&, physx::PxShape* const*, unsigned int) = 0;  // vt[47] 原库 physx::NpScene vt[47] -> 0x01bab17c
+  virtual unsigned int getKinematicKinematicFilteringMode() const = 0;  // vt[48] 原库 physx::NpScene vt[48] -> 0x01bab180
+  virtual unsigned int getStaticKinematicFilteringMode() const = 0;  // vt[49] 原库 physx::NpScene vt[49] -> 0x01bab184
+  virtual unsigned int simulate(float, physx::PxBaseTask*, void*, unsigned int, bool) = 0;  // vt[50] 原库 physx::NpScene vt[50] -> 0x01bab188
+  virtual unsigned int advance(physx::PxBaseTask*) = 0;  // vt[51] 原库 physx::NpScene vt[51] -> 0x01bab18c
+  virtual unsigned int collide(float, physx::PxBaseTask*, void*, unsigned int, bool) = 0;  // vt[52] 原库 physx::NpScene vt[52] -> 0x01bab190
+  virtual unsigned int checkResults(bool) = 0;  // vt[53] 原库 physx::NpScene vt[53] -> 0x01bab194
+  virtual unsigned int fetchCollision(bool) = 0;  // vt[54] 原库 physx::NpScene vt[54] -> 0x01bab198
+  virtual unsigned int fetchResults(bool, unsigned int*) = 0;  // vt[55] 原库 physx::NpScene vt[55] -> 0x01bab19c
+  virtual unsigned int fetchResultsStart(physx::PxContactPairHeader const*&, unsigned int&, bool) = 0;  // vt[56] 原库 physx::NpScene vt[56] -> 0x01bab1a0
+  virtual unsigned int processCallbacks(physx::PxBaseTask*) = 0;  // vt[57] 原库 physx::NpScene vt[57] -> 0x01bab1a4
+  virtual unsigned int fetchResultsFinish(unsigned int*) = 0;  // vt[58] 原库 physx::NpScene vt[58] -> 0x01bab1a8
+  virtual unsigned int flushSimulation(bool) = 0;  // vt[59] 原库 physx::NpScene vt[59] -> 0x01bab1ac
+  virtual unsigned int setGravity(physx::PxVec3 const&) = 0;  // vt[60] 原库 physx::NpScene vt[60] -> 0x01bab1b0
+  virtual unsigned int getGravity() const = 0;  // vt[61] 原库 physx::NpScene vt[61] -> 0x01bab1b4
+  virtual unsigned int setBounceThresholdVelocity(float) = 0;  // vt[62] 原库 physx::NpScene vt[62] -> 0x01bab1b8
+  virtual unsigned int getBounceThresholdVelocity() const = 0;  // vt[63] 原库 physx::NpScene vt[63] -> 0x01bab1bc
+  virtual unsigned int setCCDMaxPasses(unsigned int) = 0;  // vt[64] 原库 physx::NpScene vt[64] -> 0x01bab1c0
+  virtual unsigned int getCCDMaxPasses() const = 0;  // vt[65] 原库 physx::NpScene vt[65] -> 0x01bab1c4
+  virtual unsigned int getFrictionOffsetThreshold() const = 0;  // vt[66] 原库 physx::NpScene vt[66] -> 0x01bab1c8
+  virtual unsigned int setFrictionType(physx::PxFrictionType::Enum) = 0;  // vt[67] 原库 physx::NpScene vt[67] -> 0x01bab1cc
+  virtual unsigned int getFrictionType() const = 0;  // vt[68] 原库 physx::NpScene vt[68] -> 0x01bab1d0
+  virtual unsigned int setVisualizationParameter(physx::PxVisualizationParameter::Enum, float) = 0;  // vt[69] 原库 physx::NpScene vt[69] -> 0x01bab1d4
+  virtual unsigned int getVisualizationParameter(physx::PxVisualizationParameter::Enum) const = 0;  // vt[70] 原库 physx::NpScene vt[70] -> 0x01bab1d8
+  virtual unsigned int setVisualizationCullingBox(physx::PxBounds3 const&) = 0;  // vt[71] 原库 physx::NpScene vt[71] -> 0x01bab1dc
+  virtual unsigned int getVisualizationCullingBox() const = 0;  // vt[72] 原库 physx::NpScene vt[72] -> 0x01bab1e0
+  virtual unsigned int getRenderBuffer() = 0;  // vt[73] 原库 physx::NpScene vt[73] -> 0x01bab1e4
+  virtual unsigned int getSimulationStatistics(physx::PxSimulationStatistics&) const = 0;  // vt[74] 原库 physx::NpScene vt[74] -> 0x01bab1e8
+  virtual unsigned int getStaticStructure() const = 0;  // vt[75] 原库 physx::NpScene vt[75] -> 0x01bab1ec
+  virtual unsigned int getDynamicStructure() const = 0;  // vt[76] 原库 physx::NpScene vt[76] -> 0x01bab1f0
+  virtual unsigned int flushQueryUpdates() = 0;  // vt[77] 原库 physx::NpScene vt[77] -> 0x01bab1f4
+  virtual unsigned int createBatchQuery(physx::PxBatchQueryDesc const&) = 0;  // vt[78] 原库 physx::NpScene vt[78] -> 0x01bab1f8
+  virtual unsigned int setDynamicTreeRebuildRateHint(unsigned int) = 0;  // vt[79] 原库 physx::NpScene vt[79] -> 0x01bab1fc
+  virtual unsigned int getDynamicTreeRebuildRateHint() const = 0;  // vt[80] 原库 physx::NpScene vt[80] -> 0x01bab200
+  virtual unsigned int forceDynamicTreeRebuild(bool, bool) = 0;  // vt[81] 原库 physx::NpScene vt[81] -> 0x01bab204
+  virtual unsigned int setSceneQueryUpdateMode(physx::PxSceneQueryUpdateMode::Enum) = 0;  // vt[82] 原库 physx::NpScene vt[82] -> 0x01bab208
+  virtual unsigned int getSceneQueryUpdateMode() const = 0;  // vt[83] 原库 physx::NpScene vt[83] -> 0x01bab20c
+  virtual unsigned int sceneQueriesUpdate(physx::PxBaseTask*, bool) = 0;  // vt[84] 原库 physx::NpScene vt[84] -> 0x01bab210
+  virtual unsigned int checkQueries(bool) = 0;  // vt[85] 原库 physx::NpScene vt[85] -> 0x01bab214
+  virtual unsigned int fetchQueries(bool) = 0;  // vt[86] 原库 physx::NpScene vt[86] -> 0x01bab218
+  virtual void raycast(physx::PxVec3 const&, physx::PxVec3 const&, float, void*, unsigned short, physx::PxQueryFilterData const&, physx::PxQueryFilterCallback*, physx::PxQueryCache const*) const = 0;  // vt[87] 原库 physx::NpSceneQueries::raycast() -> 0x01bab21c (返回 void)
+  virtual void sweep(physx::PxGeometry const&, physx::PxTransform const&, physx::PxVec3 const&, float, void*, unsigned short, physx::PxQueryFilterData const&, physx::PxQueryFilterCallback*, physx::PxQueryCache const*, float) const = 0;  // vt[88] 原库 physx::NpSceneQueries::sweep() -> 0x01bab220 (返回 void)
+  virtual void overlap(physx::PxGeometry const&, physx::PxTransform const&, void*, physx::PxQueryFilterData const&, physx::PxQueryFilterCallback*) const = 0;  // vt[89] 原库 physx::NpSceneQueries::overlap() -> 0x01bab224 (返回 void)
+  virtual unsigned int getSceneQueryStaticTimestamp() const = 0;  // vt[90] 原库 physx::NpScene vt[90] -> 0x01bab228
+  virtual unsigned int getBroadPhaseType() const = 0;  // vt[91] 原库 physx::NpScene vt[91] -> 0x01bab22c
+  virtual unsigned int getBroadPhaseCaps(physx::PxBroadPhaseCaps&) const = 0;  // vt[92] 原库 physx::NpScene vt[92] -> 0x01bab230
+  virtual unsigned int getNbBroadPhaseRegions() const = 0;  // vt[93] 原库 physx::NpScene vt[93] -> 0x01bab234
+  virtual unsigned int getBroadPhaseRegions(physx::PxBroadPhaseRegionInfo*, unsigned int, unsigned int) const = 0;  // vt[94] 原库 physx::NpScene vt[94] -> 0x01bab238
+  virtual unsigned int addBroadPhaseRegion(physx::PxBroadPhaseRegion const&, bool) = 0;  // vt[95] 原库 physx::NpScene vt[95] -> 0x01bab23c
+  virtual unsigned int removeBroadPhaseRegion(unsigned int) = 0;  // vt[96] 原库 physx::NpScene vt[96] -> 0x01bab240
+  virtual unsigned int getTaskManager() const = 0;  // vt[97] 原库 physx::NpScene vt[97] -> 0x01bab244
+  virtual unsigned int lockRead(char const*, unsigned int) = 0;  // vt[98] 原库 physx::NpScene vt[98] -> 0x01bab248
+  virtual unsigned int unlockRead() = 0;  // vt[99] 原库 physx::NpScene vt[99] -> 0x01bab24c
+  virtual unsigned int lockWrite(char const*, unsigned int) = 0;  // vt[100] 原库 physx::NpScene vt[100] -> 0x01bab250
+  virtual unsigned int unlockWrite() = 0;  // vt[101] 原库 physx::NpScene vt[101] -> 0x01bab254
+  virtual unsigned int setNbContactDataBlocks(unsigned int) = 0;  // vt[102] 原库 physx::NpScene vt[102] -> 0x01bab258
+  virtual unsigned int getNbContactDataBlocksUsed() const = 0;  // vt[103] 原库 physx::NpScene vt[103] -> 0x01bab25c
+  virtual unsigned int getMaxNbContactDataBlocksUsed() const = 0;  // vt[104] 原库 physx::NpScene vt[104] -> 0x01bab260
+  virtual unsigned int getContactReportStreamBufferSize() const = 0;  // vt[105] 原库 physx::NpScene vt[105] -> 0x01bab264
+  virtual unsigned int setSolverBatchSize(unsigned int) = 0;  // vt[106] 原库 physx::NpScene vt[106] -> 0x01bab268
+  virtual unsigned int getSolverBatchSize() const = 0;  // vt[107] 原库 physx::NpScene vt[107] -> 0x01bab26c
+  virtual unsigned int setSolverArticulationBatchSize(unsigned int) = 0;  // vt[108] 原库 physx::NpScene vt[108] -> 0x01bab270
+  virtual unsigned int getSolverArticulationBatchSize() const = 0;  // vt[109] 原库 physx::NpScene vt[109] -> 0x01bab274
+  virtual unsigned int getWakeCounterResetValue() const = 0;  // vt[110] 原库 physx::NpScene vt[110] -> 0x01bab278
+  virtual unsigned int shiftOrigin(physx::PxVec3 const&) = 0;  // vt[111] 原库 physx::NpScene vt[111] -> 0x01bab27c
+  virtual unsigned int getScenePvdClient() = 0;  // vt[112] 原库 physx::NpScene vt[112] -> 0x01bab280
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

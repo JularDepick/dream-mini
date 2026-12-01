@@ -14,20 +14,20 @@ class PxAggregate
 public:
   PxAggregate();
   // ---- virtual functions, in vtable slot order ----
-  virtual void release() = 0;  // vt[0] inferred own=__cxa_pure_virtual
+  virtual void release() = 0;  // vt[0] 原库 physx::NpAggregate::release() -> 0x01bac508 (返回 void)
   virtual int getConcreteTypeName();  // vt[1]
   virtual ushort isReleasable();  // vt[2]
   virtual ~PxAggregate();  // vt[3..4]
   virtual bool isKindOf(char const*);  // vt[5]
-  virtual undefined4 addActor(physx::PxActor&, physx::PxBVHStructure const*) = 0;  // vt[6] inferred own=__cxa_pure_virtual
-  virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3) = 0;  // vt[7] inferred own=__cxa_pure_virtual
-  virtual void switchDataShowingPositionFlag() = 0;  // vt[8] inferred own=__cxa_pure_virtual
-  virtual void CheckIsAreaPlayer(long long) = 0;  // vt[9] inferred own=__cxa_pure_virtual
-  virtual undefined4 getMaxPlayerNum() = 0;  // vt[10] inferred own=__cxa_pure_virtual
-  virtual int SerializeWithCachedSizesToArray(unsigned char*) = 0;  // vt[11] inferred own=__cxa_pure_virtual
-  virtual undefined4 getAlphaTexture() = 0;  // vt[12] inferred own=__cxa_pure_virtual
-  virtual void getShaderEnvData(Ogre::ShaderEnvData&, Ogre::RenderUsage) = 0;  // vt[13] inferred own=__cxa_pure_virtual
-  virtual void printMemStat(_cg_ph_sFILE*) = 0;  // vt[14] inferred own=__cxa_pure_virtual
+  virtual undefined4 addActor(physx::PxActor&, physx::PxBVHStructure const*) = 0;  // vt[6] 原库 physx::NpAggregate::addActor() -> 0x01bac520 (返回 undefined4)
+  virtual undefined4 removeActor(physx::PxActor&) = 0;  // vt[7] 原库 physx::NpAggregate::removeActor() -> 0x01bac524 (返回 undefined4)
+  virtual undefined4 addArticulation(physx::PxArticulationBase&) = 0;  // vt[8] 原库 physx::NpAggregate::addArticulation() -> 0x01bac528 (返回 undefined4)
+  virtual int removeArticulation(physx::PxArticulationBase&) = 0;  // vt[9] 原库 physx::NpAggregate::removeArticulation() -> 0x01bac52c (返回 int)
+  virtual undefined4 getNbActors() const = 0;  // vt[10] 原库 physx::NpAggregate::getNbActors() -> 0x01bac530 (返回 undefined4)
+  virtual undefined4 getMaxNbActors() const = 0;  // vt[11] 原库 physx::NpAggregate::getMaxNbActors() -> 0x01bac534 (返回 undefined4)
+  virtual uint getActors(physx::PxActor**, unsigned int, unsigned int) const = 0;  // vt[12] 原库 physx::NpAggregate::getActors() -> 0x01bac538 (返回 uint)
+  virtual physx::PxScene* getScene() = 0;  // vt[13] 原库 physx::NpAggregate::getScene() -> 0x01bac53c (返回 physx::PxScene*)
+  virtual undefined1 getSelfCollision() const = 0;  // vt[14] 原库 physx::NpAggregate::getSelfCollision() -> 0x01bac540 (返回 undefined1)
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };
