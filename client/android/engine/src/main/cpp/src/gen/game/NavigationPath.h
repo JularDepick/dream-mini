@@ -40,7 +40,7 @@ public:
   void tryMoveTo(ClientActor*, float, int, int);  // 0x00994cf0
   int tryMoveTo(int, int, int, float, int, int, bool);  // 0x00996324
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_ptr;  // 0x00 4 字节指针槽 (NavigationPath 解引用 *param_1)
   unsigned int f0004_u32;  // high
   float f0008_f32;  // certain
   unsigned int f000c_ptr;  // certain
@@ -78,7 +78,7 @@ public:
 #pragma pack(push, 1)
 struct NavigationPath_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_ptr;
   unsigned int f0004_u32;
   float f0008_f32;
   unsigned int f000c_ptr;

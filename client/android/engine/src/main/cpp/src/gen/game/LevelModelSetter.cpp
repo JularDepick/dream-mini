@@ -16,6 +16,7 @@ undefined4 LevelModelSetter::save(flatbuffers::FlatBufferBuilder&)
 }
 
 static_assert(sizeof(LevelModelSetter_layout32) == 288, "sizeof mismatch for LevelModelSetter");
+static_assert(offsetof(LevelModelSetter_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(LevelModelSetter_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(LevelModelSetter_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(LevelModelSetter_layout32, f000c_u32) == 12, "offset mismatch");

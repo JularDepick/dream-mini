@@ -92,5 +92,6 @@ void WorldList::updateWorldShare(long long, int, int)
 }
 
 static_assert(sizeof(WorldList_layout32) == 12, "sizeof mismatch for WorldList");
+static_assert(offsetof(WorldList_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(WorldList_layout32, f0004_ptr) == 4, "offset mismatch");
 static_assert(offsetof(WorldList_layout32, f0008_ptr) == 8, "offset mismatch");

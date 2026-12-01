@@ -8,10 +8,7 @@ Mini::MiniBizInfo::MiniBizInfo()
 {
   // 无独立反编译块 (原库内联进调用方): 按 std::string 默认构造语义
   // 6 个字符串槽置共享空 rep, 其余字段清零.
-  this->_pad_0000[0] = 0;
-  this->_pad_0000[1] = 0;
-  this->_pad_0000[2] = 0;
-  this->_pad_0000[3] = 0;
+  this->f0000_u32 = 0;
   netrt::cow::init_empty_slot(&this->f0004_u32);
   netrt::cow::init_empty_slot(&this->f0008_u32);
   netrt::cow::init_empty_slot(&this->f000c_u32);
@@ -41,3 +38,4 @@ static_assert(offsetof(Mini::Mini_MiniBizInfo_layout32, f000c_u32) == 12, "offse
 static_assert(offsetof(Mini::Mini_MiniBizInfo_layout32, f0010_u32) == 16, "offset mismatch");
 static_assert(offsetof(Mini::Mini_MiniBizInfo_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(Mini::Mini_MiniBizInfo_layout32, f0018_u32) == 24, "offset mismatch");
+static_assert(offsetof(Mini::Mini_MiniBizInfo_layout32, f0000_u32) == 0, "offset mismatch");

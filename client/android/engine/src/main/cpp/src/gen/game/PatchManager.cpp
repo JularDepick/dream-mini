@@ -63,6 +63,7 @@ void PatchManager::tick()
 unsigned int PatchManager::g_PatchMgr = 0;
 
 static_assert(sizeof(PatchManager_layout32) == 44, "sizeof mismatch for PatchManager");
+static_assert(offsetof(PatchManager_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(PatchManager_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(PatchManager_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(PatchManager_layout32, f000c_u32) == 12, "offset mismatch");

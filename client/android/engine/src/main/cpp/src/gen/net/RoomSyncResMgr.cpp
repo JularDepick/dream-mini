@@ -1228,6 +1228,7 @@ void RoomSyncResMgr::uploadRoomResFinish(UploadResFileInfo& p1, int n2, _cg_tmpl
 }
 
 static_assert(sizeof(RoomSyncResMgr_layout32) == 40, "sizeof mismatch for RoomSyncResMgr");
+static_assert(offsetof(RoomSyncResMgr_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(RoomSyncResMgr_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(RoomSyncResMgr_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(RoomSyncResMgr_layout32, f000c_u32) == 12, "offset mismatch");

@@ -21,7 +21,7 @@ public:
   void load();  // 0x00ea124c
   void unload();  // 0x00ea130c
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;  // 0x00 COW std::string 槽 (dtor 回收, 见 netrt_string_cow.h)
   unsigned int f0004_u32;  // high
 };
 
@@ -31,7 +31,7 @@ public:
 #pragma pack(push, 1)
 struct Ogre_DynLib_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;  // COW std::string 槽
   unsigned int f0004_u32;
 };
 #pragma pack(pop)

@@ -20,7 +20,7 @@ public:
   void compute(cv::_InputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, int);  // 0x01770fc8
   void compute(cv::_InputArray const&, cv::_OutputArray const&, int);  // 0x01770fe8
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_ptr;  // 0x00 4 字节指针槽 (backSubst 解引用 *param_1)
   unsigned int f0004_u32;  // high
   unsigned char _pad_0008[8];
   unsigned int f0010_u32;  // guess
@@ -68,7 +68,7 @@ public:
 #pragma pack(push, 1)
 struct cv_SVD_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_ptr;
   unsigned int f0004_u32;
   unsigned char _pad_0008[8];
   unsigned int f0010_u32;

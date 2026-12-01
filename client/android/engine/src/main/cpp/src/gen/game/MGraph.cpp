@@ -42,6 +42,7 @@ undefined4 MGraph::SetValueUndirectedMatric(int, int, int)
 }
 
 static_assert(sizeof(MGraph_layout32) == 20, "sizeof mismatch for MGraph");
+static_assert(offsetof(MGraph_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(MGraph_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(MGraph_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(MGraph_layout32, f000c_u32) == 12, "offset mismatch");

@@ -83,5 +83,6 @@ void PlayerAnimation::refresh()
 }
 
 static_assert(sizeof(PlayerAnimation_layout32) == 112, "sizeof mismatch for PlayerAnimation");
+static_assert(offsetof(PlayerAnimation_layout32, f0000_ptr) == 0, "offset mismatch");
 static_assert(offsetof(PlayerAnimation_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(PlayerAnimation_layout32, f0008_u32) == 8, "offset mismatch");

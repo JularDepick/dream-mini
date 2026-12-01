@@ -95,6 +95,7 @@ void AchievementManager::statisticsOnAchieve(int)
 }
 
 static_assert(sizeof(AchievementManager_layout32) == 32, "sizeof mismatch for AchievementManager");
+static_assert(offsetof(AchievementManager_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(AchievementManager_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(AchievementManager_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(AchievementManager_layout32, f000c_ptr) == 12, "offset mismatch");

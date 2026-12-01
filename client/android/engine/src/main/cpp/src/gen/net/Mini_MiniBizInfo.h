@@ -15,7 +15,7 @@ public:
   MiniBizInfo();
   ~MiniBizInfo();
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;  // 0x00 真字段 (构造函数按字节清零, 见 .cpp)
   unsigned int f0004_u32;  // high
   unsigned int f0008_u32;  // high
   unsigned int f000c_u32;  // high
@@ -30,7 +30,7 @@ public:
 #pragma pack(push, 1)
 struct Mini_MiniBizInfo_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;
   unsigned int f0004_u32;
   unsigned int f0008_u32;
   unsigned int f000c_u32;

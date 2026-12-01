@@ -155,6 +155,7 @@ void ImportCustomModelMgr::syncImportModel(int, unsigned int)
 }
 
 static_assert(sizeof(ImportCustomModelMgr_layout32) == 216, "sizeof mismatch for ImportCustomModelMgr");
+static_assert(offsetof(ImportCustomModelMgr_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(ImportCustomModelMgr_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(ImportCustomModelMgr_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(ImportCustomModelMgr_layout32, f000c_u32) == 12, "offset mismatch");

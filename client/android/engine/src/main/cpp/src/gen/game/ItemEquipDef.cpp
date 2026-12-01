@@ -7,6 +7,7 @@ ItemEquipDef::ItemEquipDef()
 }
 
 static_assert(sizeof(ItemEquipDef_layout32) == 296, "sizeof mismatch for ItemEquipDef");
+static_assert(offsetof(ItemEquipDef_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(ItemEquipDef_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(ItemEquipDef_layout32, f00b0_u32) == 176, "offset mismatch");
 static_assert(offsetof(ItemEquipDef_layout32, f00b4_u32) == 180, "offset mismatch");

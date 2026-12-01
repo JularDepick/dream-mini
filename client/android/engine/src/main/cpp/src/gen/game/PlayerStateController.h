@@ -24,7 +24,7 @@ public:
   void performMoveTransition(PlayerStateTransition);  // 0x00981264
   void update(float);  // 0x00980d0c
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_ptr;  // 0x00 4 字节指针槽 (~PlayerStateController 解引用 *param_1)
   unsigned int f0004_u32;  // high
   unsigned int f0008_u32;  // certain
   unsigned int f000c_u32;  // high
@@ -62,7 +62,7 @@ public:
 #pragma pack(push, 1)
 struct PlayerStateController_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_ptr;
   unsigned int f0004_u32;
   unsigned int f0008_u32;
   unsigned int f000c_u32;

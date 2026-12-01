@@ -16,7 +16,7 @@ public:
   OGLBufferPool();
   // ---- virtual functions, in vtable slot order ----
   virtual ~OGLBufferPool();  // vt[0..1]
-  virtual undefined4 newBuffer(unsigned int);  // vt[2]
+  virtual Ogre::HardwareBuffer* newBuffer(unsigned int);  // vt[2]
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[32];
   unsigned char f0020_u8;  // guess

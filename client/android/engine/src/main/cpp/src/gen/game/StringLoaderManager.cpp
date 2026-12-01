@@ -76,6 +76,7 @@ void StringLoaderManager::updateLoadedList(int, long long)
 }
 
 static_assert(sizeof(StringLoaderManager_layout32) == 172, "sizeof mismatch for StringLoaderManager");
+static_assert(offsetof(StringLoaderManager_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(StringLoaderManager_layout32, f0004_ptr) == 4, "offset mismatch");
 static_assert(offsetof(StringLoaderManager_layout32, f0008_ptr) == 8, "offset mismatch");
 static_assert(offsetof(StringLoaderManager_layout32, f000c_ptr) == 12, "offset mismatch");

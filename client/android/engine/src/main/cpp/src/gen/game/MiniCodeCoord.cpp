@@ -19,5 +19,6 @@ void MiniCodeCoord::toWCoord()
 }
 
 static_assert(sizeof(MiniCodeCoord_layout32) == 12, "sizeof mismatch for MiniCodeCoord");
+static_assert(offsetof(MiniCodeCoord_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(MiniCodeCoord_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(MiniCodeCoord_layout32, f0008_u32) == 8, "offset mismatch");

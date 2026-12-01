@@ -40,6 +40,7 @@ void GameSettings::setOneKeyBindState(bool, int)
 }
 
 static_assert(sizeof(GameSettings_layout32) == 156, "sizeof mismatch for GameSettings");
+static_assert(offsetof(GameSettings_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(GameSettings_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(GameSettings_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(GameSettings_layout32, f000c_u32) == 12, "offset mismatch");

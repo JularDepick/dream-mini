@@ -53,6 +53,7 @@ void PlayerStateController::update(float)
 }
 
 static_assert(sizeof(PlayerStateController_layout32) == 124, "sizeof mismatch for PlayerStateController");
+static_assert(offsetof(PlayerStateController_layout32, f0000_ptr) == 0, "offset mismatch");
 static_assert(offsetof(PlayerStateController_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(PlayerStateController_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(PlayerStateController_layout32, f000c_u32) == 12, "offset mismatch");

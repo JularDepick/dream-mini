@@ -22,7 +22,7 @@ public:
   void takeMinMax(ozcollide::Polygon const&, int, float&, float&);  // 0x0118af4c
   void workOnItem(_cg_ns_ozcollide_AABBTreePolyBuilder_WorkingItem&, int);  // 0x0118b6f8
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;  // 0x00 真字段 (~AABBTreePolyBuilder 访问 *param_1)
   unsigned int f0004_u32;  // certain
   unsigned int f0008_u32;  // certain
   unsigned int f000c_ptr;  // high
@@ -34,7 +34,7 @@ public:
 #pragma pack(push, 1)
 struct ozcollide_AABBTreePolyBuilder_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;
   unsigned int f0004_u32;
   unsigned int f0008_u32;
   unsigned int f000c_ptr;

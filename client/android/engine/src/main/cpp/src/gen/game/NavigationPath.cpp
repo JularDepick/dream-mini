@@ -128,6 +128,7 @@ int NavigationPath::tryMoveTo(int, int, int, float, int, int, bool)
 }
 
 static_assert(sizeof(NavigationPath_layout32) == 324, "sizeof mismatch for NavigationPath");
+static_assert(offsetof(NavigationPath_layout32, f0000_ptr) == 0, "offset mismatch");
 static_assert(offsetof(NavigationPath_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(NavigationPath_layout32, f0008_f32) == 8, "offset mismatch");
 static_assert(offsetof(NavigationPath_layout32, f000c_ptr) == 12, "offset mismatch");

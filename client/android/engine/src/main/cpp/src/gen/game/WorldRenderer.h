@@ -36,7 +36,7 @@ public:
   // ---- static data members ----
   static unsigned int m_CurFogIndex;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_ptr;  // 0x00 4 字节指针槽 (WorldRenderer 解引用 *param_1)
   unsigned int f0004_ptr;  // certain
   unsigned int f0008_ptr;  // high
   unsigned int f000c_ptr;  // certain
@@ -71,7 +71,7 @@ public:
 #pragma pack(push, 1)
 struct WorldRenderer_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_ptr;
   unsigned int f0004_ptr;
   unsigned int f0008_ptr;
   unsigned int f000c_ptr;

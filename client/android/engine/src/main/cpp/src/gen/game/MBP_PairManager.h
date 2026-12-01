@@ -16,7 +16,7 @@ public:
   int addPair(unsigned int, unsigned int);  // 0x0131556c
   void computeCreatedDeletedPairs(MBP_Object const*, physx::Bp::BroadPhaseMBP*, BitArray const&, BitArray const&);  // 0x01317888
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;  // 0x00 真字段 (addPair 访问 *param_1)
   unsigned int f0004_u32;  // guess
   unsigned int f0008_u32;  // high
   unsigned int f000c_u32;  // high
@@ -35,7 +35,7 @@ public:
 #pragma pack(push, 1)
 struct MBP_PairManager_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;
   unsigned int f0004_u32;
   unsigned int f0008_u32;
   unsigned int f000c_u32;

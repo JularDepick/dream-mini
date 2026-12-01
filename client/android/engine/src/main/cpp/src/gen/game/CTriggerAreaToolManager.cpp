@@ -123,6 +123,7 @@ undefined4 CTriggerAreaToolManager::syncArea(TriggerAreaToolData const&, _cg_ns_
 }
 
 static_assert(sizeof(CTriggerAreaToolManager_layout32) == 100, "sizeof mismatch for CTriggerAreaToolManager");
+static_assert(offsetof(CTriggerAreaToolManager_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(CTriggerAreaToolManager_layout32, f0004_ptr) == 4, "offset mismatch");
 static_assert(offsetof(CTriggerAreaToolManager_layout32, f0008_ptr) == 8, "offset mismatch");
 static_assert(offsetof(CTriggerAreaToolManager_layout32, f000c_u32) == 12, "offset mismatch");

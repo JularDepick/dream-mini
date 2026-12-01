@@ -723,6 +723,7 @@ LAB_00f58166:
 }
 
 static_assert(sizeof(RRichTextBuilder_layout32) == 56, "sizeof mismatch for RRichTextBuilder");
+static_assert(offsetof(RRichTextBuilder_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(RRichTextBuilder_layout32, f0004_f32) == 4, "offset mismatch");
 static_assert(offsetof(RRichTextBuilder_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(RRichTextBuilder_layout32, f000c_f32) == 12, "offset mismatch");

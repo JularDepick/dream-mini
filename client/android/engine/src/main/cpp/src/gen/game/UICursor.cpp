@@ -390,6 +390,7 @@ unsigned long long UICursor::m_Pos = 0;
 unsigned char UICursor::m_bShow = 0;
 
 static_assert(sizeof(UICursor_layout32) == 64, "sizeof mismatch for UICursor");
+static_assert(offsetof(UICursor_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(UICursor_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(UICursor_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(UICursor_layout32, f000c_ptr) == 12, "offset mismatch");

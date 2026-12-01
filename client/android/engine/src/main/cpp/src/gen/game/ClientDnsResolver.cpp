@@ -40,6 +40,7 @@ void ClientDnsResolver::start()
 }
 
 static_assert(sizeof(ClientDnsResolver_layout32) == 52, "sizeof mismatch for ClientDnsResolver");
+static_assert(offsetof(ClientDnsResolver_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(ClientDnsResolver_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(ClientDnsResolver_layout32, f000c_u32) == 12, "offset mismatch");
 static_assert(offsetof(ClientDnsResolver_layout32, f0010_ptr) == 16, "offset mismatch");

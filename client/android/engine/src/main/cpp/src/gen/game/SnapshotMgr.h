@@ -31,7 +31,7 @@ public:
   void update();  // 0x009f84b4
   void updateSnapshotInfo(long long);  // 0x009f86dc
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;  // 0x00 真字段 (SnapshotMgr 访问 *param_1)
   unsigned int f0004_u32;  // certain
   unsigned int f0008_u32;  // certain
   unsigned char f000c_u8;  // certain
@@ -59,7 +59,7 @@ public:
 #pragma pack(push, 1)
 struct SnapshotMgr_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;
   unsigned int f0004_u32;
   unsigned int f0008_u32;
   unsigned char f000c_u8;

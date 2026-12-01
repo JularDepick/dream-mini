@@ -219,6 +219,7 @@ void CTriggerObjLibManager::setShowEffectState(bool)
 unsigned int CTriggerObjLibManager::m_nEffectCount = 0;
 
 static_assert(sizeof(CTriggerObjLibManager_layout32) == 72, "sizeof mismatch for CTriggerObjLibManager");
+static_assert(offsetof(CTriggerObjLibManager_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(CTriggerObjLibManager_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(CTriggerObjLibManager_layout32, f0008_ptr) == 8, "offset mismatch");
 static_assert(offsetof(CTriggerObjLibManager_layout32, f000c_u32) == 12, "offset mismatch");

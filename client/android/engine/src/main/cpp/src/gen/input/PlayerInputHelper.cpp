@@ -122,9 +122,9 @@ PlayerInputHelper::PlayerInputHelper()
 
     uVar1 = uRam0097c2b4;
     __ma<uint8_t>(&this->f0004_u32, 3) = uRam0097c2b4;
-    __ma<uint8_t>(&this->_pad_0000, 1) = uVar1;
-    __ma<uint8_t>(&this->_pad_0000, 2) = uVar1;
-    __ma<uint8_t>(&this->_pad_0000, 3) = uVar1;
+    __ma<uint8_t>(&this->f0000_ptr, 1) = uVar1;
+    __ma<uint8_t>(&this->f0000_ptr, 2) = uVar1;
+    __ma<uint8_t>(&this->f0000_ptr, 3) = uVar1;
     __ma<uint8_t>(&this->f0004_u32, 1) = uVar1;
     __ma<uint8_t>(&this->f0004_u32, 2) = uVar1;
     __ma<uint8_t>(&this->f0008_u32, 1) = 1;
@@ -138,9 +138,9 @@ PlayerInputHelper::PlayerInputHelper(PlayerControl* p1)
 
     uVar1 = uRam0097c2b4;
     __ma<uint8_t>(&this->f0004_u32, 3) = uRam0097c2b4;
-    __ma<uint8_t>(&this->_pad_0000, 1) = uVar1;
-    __ma<uint8_t>(&this->_pad_0000, 2) = uVar1;
-    __ma<uint8_t>(&this->_pad_0000, 3) = uVar1;
+    __ma<uint8_t>(&this->f0000_ptr, 1) = uVar1;
+    __ma<uint8_t>(&this->f0000_ptr, 2) = uVar1;
+    __ma<uint8_t>(&this->f0000_ptr, 3) = uVar1;
     __ma<uint8_t>(&this->f0004_u32, 1) = uVar1;
     __ma<uint8_t>(&this->f0004_u32, 2) = uVar1;
     __ma<uint8_t>(&this->f0008_u32, 1) = 1;
@@ -157,6 +157,7 @@ void PlayerInputHelper::onUpdate(float)
 }
 
 static_assert(sizeof(PlayerInputHelper_layout32) == 40, "sizeof mismatch for PlayerInputHelper");
+static_assert(offsetof(PlayerInputHelper_layout32, f0000_ptr) == 0, "offset mismatch");
 static_assert(offsetof(PlayerInputHelper_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(PlayerInputHelper_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(PlayerInputHelper_layout32, f000c_u32) == 12, "offset mismatch");

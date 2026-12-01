@@ -33,6 +33,7 @@ void Mission::startSearch()
 }
 
 static_assert(sizeof(Mission_layout32) == 120, "sizeof mismatch for Mission");
+static_assert(offsetof(Mission_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(Mission_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(Mission_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(Mission_layout32, f0030_u32) == 48, "offset mismatch");

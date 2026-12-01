@@ -11,6 +11,7 @@ NpcTaskDef::~NpcTaskDef()
 }
 
 static_assert(sizeof(NpcTaskDef_layout32) == 124, "sizeof mismatch for NpcTaskDef");
+static_assert(offsetof(NpcTaskDef_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(NpcTaskDef_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(NpcTaskDef_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(NpcTaskDef_layout32, f0018_u32) == 24, "offset mismatch");

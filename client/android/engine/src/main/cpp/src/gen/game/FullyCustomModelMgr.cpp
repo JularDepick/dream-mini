@@ -355,6 +355,7 @@ void FullyCustomModelMgr::update(float)
 }
 
 static_assert(sizeof(FullyCustomModelMgr_layout32) == 280, "sizeof mismatch for FullyCustomModelMgr");
+static_assert(offsetof(FullyCustomModelMgr_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(FullyCustomModelMgr_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(FullyCustomModelMgr_layout32, f0008_ptr) == 8, "offset mismatch");
 static_assert(offsetof(FullyCustomModelMgr_layout32, f000c_ptr) == 12, "offset mismatch");

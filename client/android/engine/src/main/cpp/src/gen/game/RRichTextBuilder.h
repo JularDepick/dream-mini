@@ -39,7 +39,7 @@ public:
   undefined4 createTextObjectOnCurPos();  // 0x00f58340
   bool parseOneWord(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00f5809c
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;  // 0x00 真字段 (BuildNewOneTextObject 访问 *param_1)
   float f0004_f32;  // high
   unsigned int f0008_u32;  // high
   float f000c_f32;  // high
@@ -65,7 +65,7 @@ public:
 #pragma pack(push, 1)
 struct RRichTextBuilder_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;
   float f0004_f32;
   unsigned int f0008_u32;
   float f000c_f32;

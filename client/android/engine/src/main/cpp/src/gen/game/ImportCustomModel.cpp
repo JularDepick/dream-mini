@@ -24,6 +24,7 @@ void ImportCustomModel::save(_cg_tmpl_std_basic_string_char_std_char_traits_char
 }
 
 static_assert(sizeof(ImportCustomModel_layout32) == 32, "sizeof mismatch for ImportCustomModel");
+static_assert(offsetof(ImportCustomModel_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(ImportCustomModel_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(ImportCustomModel_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(ImportCustomModel_layout32, f000c_u32) == 12, "offset mismatch");

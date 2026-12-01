@@ -15,7 +15,8 @@ public:
   HardwareBufferPool();
   // ---- virtual functions, in vtable slot order ----
   virtual ~HardwareBufferPool();  // vt[0..1]
-  virtual undefined4 newBuffer(unsigned int) = 0;  // vt[2] descendant own=__cxa_pure_virtual
+  // 原库返回裸指针(32 位 undefined4 就是指针宽度); 重建侧改成具名基类指针, 双 ABI 都能表达.
+  virtual Ogre::HardwareBuffer* newBuffer(unsigned int) = 0;  // vt[2] descendant own=__cxa_pure_virtual
   // ---- non-virtual member functions ----
   void allocBuffer(unsigned int);  // 0x01036fa8
   void freeBuffer(Ogre::HardwareBuffer*);  // 0x0103709c
@@ -37,8 +38,9 @@ public:
   unsigned int f0010_ptr;  // certain
   unsigned int f0014_u32;  // certain
   unsigned int f0018_u32;  // certain
-  // f001c_unknown: width unknown (guess)
-  unsigned char _pad_001c[12];  // tail to sizeof
+  unsigned char _pad_001c[4];
+  unsigned char m_vertexBufferPool;  // 0x20 certain: OGLBufferPool::newBuffer 读该字节选索引/顶点缓冲
+  unsigned char _pad_0021[7];  // tail to sizeof
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -55,7 +57,9 @@ struct Ogre_HardwareBufferPool_layout32
   unsigned int f0010_ptr;
   unsigned int f0014_u32;
   unsigned int f0018_u32;
-  unsigned char _pad_001c[12];
+  unsigned char _pad_001c[4];
+  unsigned char f0020_u8;
+  unsigned char _pad_0021[7];
 };
 #pragma pack(pop)
 }

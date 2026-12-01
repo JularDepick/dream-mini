@@ -16,7 +16,7 @@ public:
   // ---- non-virtual member functions ----
   void resize(unsigned int);  // 0x01310ed8
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;  // 0x00 真字段 (resize 访问 *param_1)
   unsigned int f0004_u32;  // high
 };
 
@@ -26,7 +26,7 @@ public:
 #pragma pack(push, 1)
 struct internalABP_ABP_SharedData_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;
   unsigned int f0004_u32;
 };
 #pragma pack(pop)

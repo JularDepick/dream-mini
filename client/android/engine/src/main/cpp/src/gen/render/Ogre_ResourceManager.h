@@ -52,7 +52,7 @@ public:
   static unsigned char m_bQuitLoading;
   static unsigned char m_bReseting;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_ptr;  // 0x00 4 字节指针槽 (~ResourceManager 解引用 *param_1)
   unsigned int f0004_u32;  // certain
   // f0008_unknown: width unknown (guess)
   unsigned char _pad_0008[4];
@@ -95,7 +95,7 @@ public:
 #pragma pack(push, 1)
 struct Ogre_ResourceManager_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_ptr;
   unsigned int f0004_u32;
   unsigned char _pad_0008[4];
   unsigned int f000c_ptr;

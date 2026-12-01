@@ -23,7 +23,7 @@ public:
   void reset();  // 0x00ee1a70
   void saveData(Ogre::FixedString const&);  // 0x00ee1af4
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_ptr;  // 0x00 4 字节指针槽 (~PhysicsScene2 解引用 *param_1)
   unsigned int f0004_u32;  // certain
   unsigned int f0008_u32;  // certain
   unsigned int f000c_u32;  // certain
@@ -38,7 +38,7 @@ public:
 #pragma pack(push, 1)
 struct Ogre_PhysicsScene2_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_ptr;
   unsigned int f0004_u32;
   unsigned int f0008_u32;
   unsigned int f000c_u32;

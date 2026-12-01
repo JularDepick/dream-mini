@@ -25,7 +25,7 @@ public:
   void transform(Ogre::Vector3&, Ogre::Vector3 const&);  // 0x00e56224
   void transform(Ogre::WorldPos&, Ogre::WorldPos const&);  // 0x00e56334
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  float f0000_f32;  // 0x00 float 字段 (det)
   float f0004_f32;  // high
   float f0008_f32;  // high
   float f000c_f32;  // high
@@ -42,7 +42,7 @@ public:
 #pragma pack(push, 1)
 struct Ogre_Matrix3_layout32
 {
-  unsigned char _pad_0000[4];
+  float f0000_f32;
   float f0004_f32;
   float f0008_f32;
   float f000c_f32;

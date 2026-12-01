@@ -30,7 +30,7 @@ public:
   void updateFailedList(long long, bool);  // 0x00e296f0
   void updateLoadedList(int, long long);  // 0x00e2a108
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;  // 0x00 COW std::string 槽 (dtor 回收, 见 netrt_string_cow.h)
   unsigned int f0004_ptr;  // certain
   unsigned int f0008_ptr;  // certain
   unsigned int f000c_ptr;  // certain
@@ -91,7 +91,7 @@ public:
 #pragma pack(push, 1)
 struct StringLoaderManager_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;  // COW std::string 槽
   unsigned int f0004_ptr;
   unsigned int f0008_ptr;
   unsigned int f000c_ptr;

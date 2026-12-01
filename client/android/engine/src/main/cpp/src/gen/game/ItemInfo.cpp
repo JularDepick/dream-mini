@@ -11,5 +11,6 @@ ItemInfo::~ItemInfo()
 }
 
 static_assert(sizeof(ItemInfo_layout32) == 20, "sizeof mismatch for ItemInfo");
+static_assert(offsetof(ItemInfo_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(ItemInfo_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(ItemInfo_layout32, f0010_u32) == 16, "offset mismatch");

@@ -36,6 +36,7 @@ int BlockTexElement::getTexture(int)
 }
 
 static_assert(sizeof(BlockTexElement_layout32) == 56, "sizeof mismatch for BlockTexElement");
+static_assert(offsetof(BlockTexElement_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(BlockTexElement_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(BlockTexElement_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(BlockTexElement_layout32, f000c_u32) == 12, "offset mismatch");

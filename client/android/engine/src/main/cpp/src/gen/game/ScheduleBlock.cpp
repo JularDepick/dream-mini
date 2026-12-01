@@ -23,6 +23,7 @@ bool ScheduleBlock::lessThan(ScheduleBlock const&)
 unsigned int ScheduleBlock::m_NextID = 0;
 
 static_assert(sizeof(ScheduleBlock_layout32) == 28, "sizeof mismatch for ScheduleBlock");
+static_assert(offsetof(ScheduleBlock_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(ScheduleBlock_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(ScheduleBlock_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(ScheduleBlock_layout32, f000c_u32) == 12, "offset mismatch");

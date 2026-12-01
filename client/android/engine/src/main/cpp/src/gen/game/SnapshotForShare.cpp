@@ -50,6 +50,7 @@ void SnapshotForShare::update()
 }
 
 static_assert(sizeof(SnapshotForShare_layout32) == 60, "sizeof mismatch for SnapshotForShare");
+static_assert(offsetof(SnapshotForShare_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(SnapshotForShare_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(SnapshotForShare_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(SnapshotForShare_layout32, f000c_u32) == 12, "offset mismatch");

@@ -24,7 +24,7 @@ public:
   void reset();  // 0x013110bc
   void updateObject(internalABP::ABP_Object&, unsigned int);  // 0x013113d8
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;  // 0x00 真字段 (BoxManager 访问 *param_1)
   unsigned int f0004_u32;  // certain
   unsigned int f0008_u32;  // certain
   // f000c_unknown: width unknown (guess)
@@ -51,7 +51,7 @@ public:
 #pragma pack(push, 1)
 struct internalABP_BoxManager_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;
   unsigned int f0004_u32;
   unsigned int f0008_u32;
   unsigned char _pad_000c[6];

@@ -43,6 +43,7 @@ void TreeInfo::SetNodeFrame(Frame*)
 }
 
 static_assert(sizeof(TreeInfo_layout32) == 40, "sizeof mismatch for TreeInfo");
+static_assert(offsetof(TreeInfo_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(TreeInfo_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(TreeInfo_layout32, f0020_u32) == 32, "offset mismatch");
 static_assert(offsetof(TreeInfo_layout32, f0024_ptr) == 36, "offset mismatch");

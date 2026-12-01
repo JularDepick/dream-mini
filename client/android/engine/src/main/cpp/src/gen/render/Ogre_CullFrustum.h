@@ -20,7 +20,7 @@ public:
   undefined4 cull(Ogre::BoxSphereBound const&);  // 0x00e5516c
   undefined4 cull(Ogre::Vector3 const&);  // 0x00e551bc
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  float f0000_f32;  // 0x00 float 字段 (createFromMatrix)
   float f0004_f32;  // high
   float f0008_f32;  // high
   float f000c_f32;  // high
@@ -61,7 +61,7 @@ public:
 #pragma pack(push, 1)
 struct Ogre_CullFrustum_layout32
 {
-  unsigned char _pad_0000[4];
+  float f0000_f32;
   float f0004_f32;
   float f0008_f32;
   float f000c_f32;

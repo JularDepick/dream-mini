@@ -8,10 +8,7 @@
 Mini::MiniUserInfo::MiniUserInfo()
 {
   // 无独立反编译块 (原库内联进调用方): 3 个字符串槽置共享空 rep, 其余字段清零.
-  this->_pad_0000[0] = 0;
-  this->_pad_0000[1] = 0;
-  this->_pad_0000[2] = 0;
-  this->_pad_0000[3] = 0;
+  this->f0000_u32 = 0;
   netrt::cow::init_empty_slot(&this->f0004_u32);
   netrt::cow::init_empty_slot(&this->f0008_u32);
   netrt::cow::init_empty_slot(&this->f000c_u32);
@@ -30,3 +27,4 @@ static_assert(sizeof(Mini::Mini_MiniUserInfo_layout32) == 16, "sizeof mismatch f
 static_assert(offsetof(Mini::Mini_MiniUserInfo_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(Mini::Mini_MiniUserInfo_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(Mini::Mini_MiniUserInfo_layout32, f000c_u32) == 12, "offset mismatch");
+static_assert(offsetof(Mini::Mini_MiniUserInfo_layout32, f0000_u32) == 0, "offset mismatch");

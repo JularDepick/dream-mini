@@ -24,6 +24,7 @@ void ShareMaterial::freeTexGrid(BlockTexElement*)
 }
 
 static_assert(sizeof(ShareMaterial_layout32) == 40, "sizeof mismatch for ShareMaterial");
+static_assert(offsetof(ShareMaterial_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(ShareMaterial_layout32, f0004_ptr) == 4, "offset mismatch");
 static_assert(offsetof(ShareMaterial_layout32, f0008_ptr) == 8, "offset mismatch");
 static_assert(offsetof(ShareMaterial_layout32, f000c_ptr) == 12, "offset mismatch");

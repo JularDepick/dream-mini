@@ -95,6 +95,7 @@ void GunLogical::update(float)
 }
 
 static_assert(sizeof(GunLogical_layout32) == 136, "sizeof mismatch for GunLogical");
+static_assert(offsetof(GunLogical_layout32, f0000_ptr) == 0, "offset mismatch");
 static_assert(offsetof(GunLogical_layout32, f0004_ptr) == 4, "offset mismatch");
 static_assert(offsetof(GunLogical_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(GunLogical_layout32, f000c_u32) == 12, "offset mismatch");

@@ -29,7 +29,7 @@ public:
   void onSwitchAccountSucceed(int);  // 0x007791f8
   void reEncryptCustomMotion(long long, int, int);  // 0x0077924c
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_ptr;  // 0x00 4 字节指针槽 (~CustomMotionMgr 解引用 *param_1)
   unsigned int f0004_ptr;  // certain
   unsigned int f0008_ptr;  // certain
   unsigned int f000c_u32;  // certain
@@ -57,7 +57,7 @@ public:
 #pragma pack(push, 1)
 struct CustomMotionMgr_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_ptr;
   unsigned int f0004_ptr;
   unsigned int f0008_ptr;
   unsigned int f000c_u32;

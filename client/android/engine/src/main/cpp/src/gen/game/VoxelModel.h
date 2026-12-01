@@ -23,7 +23,7 @@ public:
   void removeInWorld(WorldProxy*, WCoord const&, int);  // 0x0099999c
   bool saveVMOFile(char const*);  // 0x009997a4
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_ptr;  // 0x00 4 字节指针槽 (~VoxelModel 解引用 *param_1)
   unsigned int f0004_u32;  // certain
   unsigned int f0008_u32;  // certain
   unsigned int f000c_u32;  // certain
@@ -36,7 +36,7 @@ public:
 #pragma pack(push, 1)
 struct VoxelModel_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_ptr;
   unsigned int f0004_u32;
   unsigned int f0008_u32;
   unsigned int f000c_u32;

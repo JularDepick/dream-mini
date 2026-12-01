@@ -23,7 +23,7 @@ public:
   bool IsCostomTextFormat(unsigned char const*, int);  // 0x00e71ec4
   void SetModAuthorUin(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00e72214
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;  // 0x00 COW std::string 槽 (dtor 回收, 见 netrt_string_cow.h)
   unsigned int f0004_u32;  // high
 };
 
@@ -33,7 +33,7 @@ public:
 #pragma pack(push, 1)
 struct Ogre_CustomTextureHelper_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;  // COW std::string 槽
   unsigned int f0004_u32;
 };
 #pragma pack(pop)

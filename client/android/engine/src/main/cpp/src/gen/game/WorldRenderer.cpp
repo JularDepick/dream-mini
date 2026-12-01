@@ -97,6 +97,7 @@ void WorldRenderer::updateFogColor(int)
 unsigned int WorldRenderer::m_CurFogIndex = 0;
 
 static_assert(sizeof(WorldRenderer_layout32) == 172, "sizeof mismatch for WorldRenderer");
+static_assert(offsetof(WorldRenderer_layout32, f0000_ptr) == 0, "offset mismatch");
 static_assert(offsetof(WorldRenderer_layout32, f0004_ptr) == 4, "offset mismatch");
 static_assert(offsetof(WorldRenderer_layout32, f0008_ptr) == 8, "offset mismatch");
 static_assert(offsetof(WorldRenderer_layout32, f000c_ptr) == 12, "offset mismatch");

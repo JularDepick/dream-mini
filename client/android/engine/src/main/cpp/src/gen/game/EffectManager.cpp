@@ -160,6 +160,7 @@ void EffectManager::update(float)
 }
 
 static_assert(sizeof(EffectManager_layout32) == 1464, "sizeof mismatch for EffectManager");
+static_assert(offsetof(EffectManager_layout32, f0000_ptr) == 0, "offset mismatch");
 static_assert(offsetof(EffectManager_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(EffectManager_layout32, f0008_ptr) == 8, "offset mismatch");
 static_assert(offsetof(EffectManager_layout32, f000c_ptr) == 12, "offset mismatch");

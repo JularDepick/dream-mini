@@ -29,4 +29,5 @@ void ClientNoviceGuide::setCurGuideStep(int)
 }
 
 static_assert(sizeof(ClientNoviceGuide_layout32) == 8, "sizeof mismatch for ClientNoviceGuide");
+static_assert(offsetof(ClientNoviceGuide_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(ClientNoviceGuide_layout32, f0004_u32) == 4, "offset mismatch");

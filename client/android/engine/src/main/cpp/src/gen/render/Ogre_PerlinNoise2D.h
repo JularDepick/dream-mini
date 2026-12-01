@@ -25,7 +25,7 @@ public:
   void makeNoiseSharp(unsigned char*, int, int, int, float);  // 0x00e59358
   void makeNoiseSharpRow(unsigned char*, int, int, int, float);  // 0x00e593e8
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;  // 0x00 真字段 (PerlinNoise2D 访问 *param_1)
   unsigned int f0004_u32;  // certain
   unsigned int f0008_u32;  // certain
   unsigned int f000c_u32;  // certain
@@ -38,7 +38,7 @@ public:
 #pragma pack(push, 1)
 struct Ogre_PerlinNoise2D_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;
   unsigned int f0004_u32;
   unsigned int f0008_u32;
   unsigned int f000c_u32;

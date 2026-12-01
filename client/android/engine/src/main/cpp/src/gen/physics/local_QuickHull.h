@@ -39,7 +39,7 @@ public:
   void resolveUnclaimedPoints(_cg_tmpl_physx_shdfnd_Array_local_QuickHullFace_physx_shdfnd_ReflectionAllocator_local_QuickHullFace_const);  // 0x011a201c
   void setPrecomputedMinMax(local::QuickHullVertex const*, local::QuickHullVertex const*, float, float);  // 0x011a0d20
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;  // 0x00 真字段 (QuickHull 访问 *param_1)
   unsigned short f0004_u16;  // high
   unsigned char _pad_0006[2];
   unsigned int f0008_u32;  // guess
@@ -128,7 +128,7 @@ public:
 #pragma pack(push, 1)
 struct local_QuickHull_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;
   unsigned short f0004_u16;
   unsigned char _pad_0006[2];
   unsigned int f0008_u32;

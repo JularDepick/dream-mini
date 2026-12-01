@@ -40,7 +40,7 @@ public:
   void setZWrite(bool);  // 0x00f8656c
   void updateRevertCache();  // 0x00f8666c
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;  // 0x00 真字段 (OGLState 访问 *param_1)
   unsigned int f0004_u32;  // guess
   float f0008_f32;  // guess
   float f000c_f32;  // guess
@@ -77,7 +77,7 @@ public:
 #pragma pack(push, 1)
 struct Ogre_OGLState_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;
   unsigned int f0004_u32;
   float f0008_f32;
   float f000c_f32;

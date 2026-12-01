@@ -21,7 +21,7 @@ public:
   void getResolveDnsResultsInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a0bc2c
   void start();  // 0x00a0b8e0
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;  // 0x00 真字段 (ClientDnsResolver 访问 *param_1)
   // f0004_unknown: width unknown (guess)
   unsigned char _pad_0004[4];
   unsigned int f0008_u32;  // certain
@@ -45,7 +45,7 @@ public:
 #pragma pack(push, 1)
 struct ClientDnsResolver_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;
   unsigned char _pad_0004[4];
   unsigned int f0008_u32;
   unsigned int f000c_u32;

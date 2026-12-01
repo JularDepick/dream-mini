@@ -75,6 +75,7 @@ void CustomMotionMgr::reEncryptCustomMotion(long long, int, int)
 }
 
 static_assert(sizeof(CustomMotionMgr_layout32) == 72, "sizeof mismatch for CustomMotionMgr");
+static_assert(offsetof(CustomMotionMgr_layout32, f0000_ptr) == 0, "offset mismatch");
 static_assert(offsetof(CustomMotionMgr_layout32, f0004_ptr) == 4, "offset mismatch");
 static_assert(offsetof(CustomMotionMgr_layout32, f0008_ptr) == 8, "offset mismatch");
 static_assert(offsetof(CustomMotionMgr_layout32, f000c_u32) == 12, "offset mismatch");

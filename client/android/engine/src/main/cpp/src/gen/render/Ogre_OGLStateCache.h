@@ -16,7 +16,7 @@ public:
   // ---- non-virtual member functions ----
   void Reset();  // 0x00f8638c
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;  // 0x00 真字段 (Reset 访问 *param_1)
   unsigned int f0004_u32;  // guess
   unsigned char f0008_u8;  // guess
   unsigned char f0009_u8;  // guess
@@ -59,7 +59,7 @@ public:
 #pragma pack(push, 1)
 struct Ogre_OGLStateCache_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;
   unsigned int f0004_u32;
   unsigned char f0008_u8;
   unsigned char f0009_u8;

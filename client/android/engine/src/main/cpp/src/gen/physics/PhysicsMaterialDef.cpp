@@ -12,9 +12,9 @@ static int stub_PhysicsMaterialDef_func_0x01871e10(...) { return 0; }
 // PhysicsMaterialDef @ 00ac7130
 PhysicsMaterialDef::PhysicsMaterialDef()
 {
-    __ma<uint8_t>(&this->_pad_0000, 1) = (uint32_t)((uint32_t *)(uintptr_t)(0))[1];
-    __ma<uint8_t>(&this->_pad_0000, 2) = (uint32_t)((uint32_t *)(uintptr_t)(0))[2];
-    __ma<uint8_t>(&this->_pad_0000, 3) = (uint32_t)((uint32_t *)(uintptr_t)(0))[3];
+    __ma<uint8_t>(&this->f0000_u32, 1) = (uint32_t)((uint32_t *)(uintptr_t)(0))[1];
+    __ma<uint8_t>(&this->f0000_u32, 2) = (uint32_t)((uint32_t *)(uintptr_t)(0))[2];
+    __ma<uint8_t>(&this->f0000_u32, 3) = (uint32_t)((uint32_t *)(uintptr_t)(0))[3];
     __ma<uint8_t>(&this->f0004_u32, 1) = (uint32_t)((uint32_t *)(uintptr_t)(0))[5];
     __ma<uint8_t>(&this->f0004_u32, 2) = (uint32_t)((uint32_t *)(uintptr_t)(0))[6];
     __ma<uint8_t>(&this->f0004_u32, 3) = (uint32_t)((uint32_t *)(uintptr_t)(0))[7];
@@ -75,6 +75,7 @@ PhysicsMaterialDef::~PhysicsMaterialDef()
 }
 
 static_assert(sizeof(PhysicsMaterialDef_layout32) == 68, "sizeof mismatch for PhysicsMaterialDef");
+static_assert(offsetof(PhysicsMaterialDef_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(PhysicsMaterialDef_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(PhysicsMaterialDef_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(PhysicsMaterialDef_layout32, f000c_u32) == 12, "offset mismatch");

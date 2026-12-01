@@ -20,7 +20,7 @@ public:
   // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
   static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
 
-  unsigned int f0004_u32;  // certain
+  physx::PxArticulationLink* m_link;  // 0x04 certain: 构造写入, 无其他读写点
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

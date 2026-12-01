@@ -63,6 +63,7 @@ void ChunkViewerList::setChunk(Chunk*)
 unsigned int ChunkViewerList::m_DirtyWatchers = 0;
 
 static_assert(sizeof(ChunkViewerList_layout32) == 1536, "sizeof mismatch for ChunkViewerList");
+static_assert(offsetof(ChunkViewerList_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(ChunkViewerList_layout32, f0004_ptr) == 4, "offset mismatch");
 static_assert(offsetof(ChunkViewerList_layout32, f0008_ptr) == 8, "offset mismatch");
 static_assert(offsetof(ChunkViewerList_layout32, f000c_u32) == 12, "offset mismatch");

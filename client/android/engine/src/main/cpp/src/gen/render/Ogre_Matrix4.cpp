@@ -4,6 +4,8 @@
 
 #include "gen/render/Ogre_Vector3.h"
 
+#include <cstring>
+
 // ---- Matrix4 @ 00e56404 (默认构造: 反编译体即空实现, 不动任何元素)
 Ogre::Matrix4::Matrix4()
 {
@@ -55,16 +57,30 @@ Ogre::Matrix4::Matrix4(float const* src)
   f003c_f32 = src[15];
 }
 
-void Ogre::Matrix4::apply4x4(Ogre::Vector3&, Ogre::Vector3 const&)
+void Ogre::Matrix4::apply4x4(Ogre::Vector3&, Ogre::Vector3 const&) const
 {
 }
 
-void Ogre::Matrix4::debugOutput()
+void Ogre::Matrix4::debugOutput() const
 {
 }
 
-void Ogre::Matrix4::det()
+// ---- det @ 00e56ba4 (_ZNK4Ogre7Matrix43detEv, const, 返回 float)
+// 原库是 2x2 分块展开的 6 项行列式: 每项 = (行 0/1 取两列的 2x2 行列式) x
+// (行 2/3 取互补两列的 2x2 行列式), 符号 + - + + - +. 每项内部都是两次 fmul 后
+// 一次 fsub, 项间按左结合 fadd/fsub, 与反编译逐语句同序, 不得重排.
+// 反编译末句 `__aeabi_fadd(uVar1,uVar2); return;` 的返回值即 float 返回(Ghidra 记成 void).
+float Ogre::Matrix4::det() const
 {
+  const float* m = reinterpret_cast<float const*>(this);
+  float r;
+  r = (m[0] * m[5] - m[1] * m[4]) * (m[10] * m[15] - m[11] * m[14]);
+  r = r - (m[0] * m[6] - m[4] * m[2]) * (m[15] * m[9] - m[11] * m[13]);
+  r = r + (m[0] * m[7] - m[4] * m[3]) * (m[14] * m[9] - m[10] * m[13]);
+  r = r + (m[1] * m[6] - m[5] * m[2]) * (m[15] * m[8] - m[11] * m[12]);
+  r = r - (m[1] * m[7] - m[5] * m[3]) * (m[14] * m[8] - m[10] * m[12]);
+  r = r + (m[2] * m[7] - m[6] * m[3]) * (m[13] * m[8] - m[9] * m[12]);
+  return r;
 }
 
 void Ogre::Matrix4::getMatrix3(Ogre::Matrix3&) const
@@ -75,20 +91,59 @@ void Ogre::Matrix4::getScale(Ogre::Matrix4&) const
 {
 }
 
+// ---- identity @ 00e56dac (_ZN4Ogre7Matrix48identityEv) ----
+// 反汇编 20 字节: ldr/add/ldr 取 GOT 槽 0x1bb98d4 里的 &Iden, 再 bl 0x00e56490
+// (= operator=(Matrix4 const&), 内部 memcpy 0x40), 即整对象 64 字节覆盖写.
+// Iden 是 64 字节静态矩阵(见文件末尾), 不是常量表达式可直接内联的 16 次赋值.
 void Ogre::Matrix4::identity()
 {
+  *this = Iden;
 }
 
-undefined4 Ogre::Matrix4::inverse()
+// ---- inverse @ 00e56dc0 (_ZNK4Ogre7Matrix47inverseERS0_, const)
+// 原库首行 det(), det == 0 时直接返回(目标矩阵一个字节都不写); 否则 inv = 1.0f / det,
+// 16 个元素依次是「3x3 余子式 x inv」. 每个余子式写成三段
+// (两元素之积 - 另两元素之积) x 系数 的左结合和, 16 段乘加次序逐条照抄反编译,
+// 不得合并或重排(浮点结合律在这里影响末位).
+// 注意原库边算边读 *this: 若 dest 与 *this 重叠, 后面的元素会读到自己刚写的值;
+// 这里同样用 m[] 实时读取, 保持这一(怪异)行为. 非 const 重载先拷贝到临时对象,
+// 正是为了避开这种重叠.
+void Ogre::Matrix4::inverse(Ogre::Matrix4& dest) const
 {
-  return (undefined4)0;
+  const float d0 = det();
+  if (d0 == 0.0f)
+    return;
+  const float inv = 1.0f / d0;
+  const float* m = reinterpret_cast<float const*>(this);
+  float* d = reinterpret_cast<float*>(&dest);
+  d[0] = ((((((m[10] * m[15]) - (m[11] * m[14])) * m[5]) + (((m[11] * m[13]) - (m[15] * m[9])) * m[6])) + (((m[14] * m[9]) - (m[10] * m[13])) * m[7])) * inv);
+  d[1] = ((((((m[2] * m[15]) - (m[3] * m[14])) * m[9]) + (((m[3] * m[13]) - (m[15] * m[1])) * m[10])) + (((m[14] * m[1]) - (m[2] * m[13])) * m[11])) * inv);
+  d[2] = ((((((m[2] * m[7]) - (m[3] * m[6])) * m[13]) + (((m[3] * m[5]) - (m[7] * m[1])) * m[14])) + (((m[6] * m[1]) - (m[2] * m[5])) * m[15])) * inv);
+  d[3] = ((((((m[7] * m[10]) - (m[6] * m[11])) * m[1]) + (((m[11] * m[5]) - (m[7] * m[9])) * m[2])) + (((m[6] * m[9]) - (m[10] * m[5])) * m[3])) * inv);
+  d[4] = ((((((m[8] * m[15]) - (m[11] * m[12])) * m[6]) + (((m[12] * m[10]) - (m[8] * m[14])) * m[7])) + (((m[11] * m[14]) - (m[15] * m[10])) * m[4])) * inv);
+  d[5] = ((((((m[0] * m[15]) - (m[3] * m[12])) * m[10]) + (((m[12] * m[2]) - (m[0] * m[14])) * m[11])) + (((m[3] * m[14]) - (m[15] * m[2])) * m[8])) * inv);
+  d[6] = ((((((m[0] * m[7]) - (m[3] * m[4])) * m[14]) + (((m[4] * m[2]) - (m[0] * m[6])) * m[15])) + (((m[3] * m[6]) - (m[7] * m[2])) * m[12])) * inv);
+  d[7] = ((((((m[7] * m[8]) - (m[4] * m[11])) * m[2]) + (((m[4] * m[10]) - (m[8] * m[6])) * m[3])) + (((m[11] * m[6]) - (m[7] * m[10])) * m[0])) * inv);
+  d[8] = ((((((m[8] * m[13]) - (m[9] * m[12])) * m[7]) + (((m[9] * m[15]) - (m[13] * m[11])) * m[4])) + (((m[12] * m[11]) - (m[8] * m[15])) * m[5])) * inv);
+  d[9] = ((((((m[0] * m[13]) - (m[1] * m[12])) * m[11]) + (((m[1] * m[15]) - (m[13] * m[3])) * m[8])) + (((m[12] * m[3]) - (m[0] * m[15])) * m[9])) * inv);
+  d[10] = ((((((m[0] * m[5]) - (m[1] * m[4])) * m[15]) + (((m[1] * m[7]) - (m[5] * m[3])) * m[12])) + (((m[4] * m[3]) - (m[0] * m[7])) * m[13])) * inv);
+  d[11] = ((((((m[5] * m[8]) - (m[4] * m[9])) * m[3]) + (((m[9] * m[7]) - (m[5] * m[11])) * m[0])) + (((m[4] * m[11]) - (m[8] * m[7])) * m[1])) * inv);
+  d[12] = ((((((m[10] * m[13]) - (m[9] * m[14])) * m[4]) + (((m[14] * m[8]) - (m[10] * m[12])) * m[5])) + (((m[9] * m[12]) - (m[13] * m[8])) * m[6])) * inv);
+  d[13] = ((((((m[2] * m[13]) - (m[1] * m[14])) * m[8]) + (((m[14] * m[0]) - (m[2] * m[12])) * m[9])) + (((m[1] * m[12]) - (m[13] * m[0])) * m[10])) * inv);
+  d[14] = ((((((m[2] * m[5]) - (m[1] * m[6])) * m[12]) + (((m[6] * m[0]) - (m[2] * m[4])) * m[13])) + (((m[1] * m[4]) - (m[5] * m[0])) * m[14])) * inv);
+  d[15] = ((((((m[5] * m[10]) - (m[6] * m[9])) * m[0]) + (((m[6] * m[8]) - (m[10] * m[4])) * m[1])) + (((m[9] * m[4]) - (m[5] * m[8])) * m[2])) * inv);
 }
 
-void Ogre::Matrix4::inverse(Ogre::Matrix4&) const
+// ---- inverse @ 00e57a54 (_ZN4Ogre7Matrix47inverseEv, 非 const, 原地)
+// 反编译: 68 字节栈临时对象 <- 拷贝构造(*this); inverse_2(临时对象, *this); 返回 *this.
+Ogre::Matrix4& Ogre::Matrix4::inverse()
 {
+  Ogre::Matrix4 tmp(*this);
+  tmp.inverse(*this);
+  return *this;
 }
 
-bool Ogre::Matrix4::isOrthonormal()
+bool Ogre::Matrix4::isOrthonormal() const
 {
   return (bool)0;
 }
@@ -157,15 +212,59 @@ void Ogre::Matrix4::makeViewMatrix(Ogre::Vector3 const&, Ogre::Vector3 const&, O
 {
 }
 
+// ---- quickInverse(Matrix4&) @ 00e57720 (_ZNK4Ogre7Matrix412quickInverseERS0_, const) ----
+// 反编译: 首行 det(); det==0 时直接返回(目标矩阵一字节不写); 否则 inv = 1.0f/det.
+// 前 12 个元素用 2x2 余子式 (两积之差) x inv, 其中 d[3]/d[7]/d[11] 恒 0;
+// d[12..14] 是三段「(两积之差) x 系数」的左结合和再乘 inv; d[15] 恒 1.0f.
+// 原库边算边读 param_1, 且三处 0 写入夹在"算完某项"与"写回该项"之间:
+//   d[2] 先算 -> 写 d[3]=0 -> 写 d[2]; d[6]/d[10] 同形.
+// dest==this 时写 d[3]/d[7]/d[11] 会覆盖 m[3]/m[7]/m[11]; 后续公式不再读这三个元素,
+// 故次序对结果无影响(变异实测 41/41 不变), 仍按原库次序落, 不为等价性做简化.
+void Ogre::Matrix4::quickInverse(Ogre::Matrix4& dest) const
+{
+  const float d0 = det();
+  if (d0 == 0.0f)
+    return;
+  const float inv = 1.0f / d0;
+  const float* m = reinterpret_cast<float const*>(this);
+  float* d = reinterpret_cast<float*>(&dest);
+  d[0] = (m[5] * m[10] - m[6] * m[9]) * inv;
+  d[1] = (m[9] * m[2] - m[10] * m[1]) * inv;
+  const float v2 = (m[1] * m[6] - m[2] * m[5]) * inv;
+  d[3] = 0.0f;
+  d[2] = v2;
+  d[4] = (m[6] * m[8] - m[4] * m[10]) * inv;
+  d[5] = (m[10] * m[0] - m[8] * m[2]) * inv;
+  const float v6 = (m[2] * m[4] - m[0] * m[6]) * inv;
+  d[7] = 0.0f;
+  d[6] = v6;
+  d[8] = (m[4] * m[9] - m[5] * m[8]) * inv;
+  d[9] = (m[8] * m[1] - m[9] * m[0]) * inv;
+  const float v10 = (m[0] * m[5] - m[1] * m[4]) * inv;
+  d[11] = 0.0f;
+  d[10] = v10;
+  d[12] = ((((m[10] * m[13] - m[9] * m[14]) * m[4])
+          + ((m[14] * m[8] - m[10] * m[12]) * m[5]))
+          + ((m[9] * m[12] - m[13] * m[8]) * m[6])) * inv;
+  d[13] = ((((m[2] * m[13] - m[1] * m[14]) * m[8])
+          + ((m[14] * m[0] - m[2] * m[12]) * m[9]))
+          + ((m[1] * m[12] - m[13] * m[0]) * m[10])) * inv;
+  d[14] = ((((m[2] * m[5] - m[1] * m[6]) * m[12])
+          + ((m[6] * m[0] - m[2] * m[4]) * m[13]))
+          + ((m[1] * m[4] - m[5] * m[0]) * m[14])) * inv;
+  d[15] = 1.0f;
+}
+
+// ---- quickInverse() @ 00e57a70 (_ZN4Ogre7Matrix412quickInverseEv, 非 const, 原地) ----
+// 反编译: 栈上 68 字节临时对象 <- 拷贝构造(*this); quickInverse_2(临时对象, *this);
+// 函数返回 void(反汇编结尾没有把 *this 写回 r0, 与 inverse() 不同).
 void Ogre::Matrix4::quickInverse()
 {
+  Ogre::Matrix4 tmp(*this);
+  tmp.quickInverse(*this);
 }
 
-void Ogre::Matrix4::quickInverse(Ogre::Matrix4&)
-{
-}
-
-void Ogre::Matrix4::transformCoord(Ogre::Vector3&, Ogre::Vector3 const&)
+void Ogre::Matrix4::transformCoord(Ogre::Vector3&, Ogre::Vector3 const&) const
 {
 }
 
@@ -186,7 +285,7 @@ void Ogre::Matrix4::transformNormal(Ogre::Vector3& out, Ogre::Vector3 const& in)
   out.z = oz;
 }
 
-void Ogre::Matrix4::transformVec4(Ogre::Vector4&, Ogre::Vector4 const&)
+void Ogre::Matrix4::transformVec4(Ogre::Vector4&, Ogre::Vector4 const&) const
 {
 }
 
@@ -208,9 +307,30 @@ void Ogre::Matrix4::transpose()
 
 unsigned int Ogre::Matrix4::HandMode = 0;
 
-unsigned int Ogre::Matrix4::Iden = 0;
+// 原库 _ZN4Ogre7Matrix44IdenE(0x20c9a68) 与 _ZN4Ogre7Matrix44ZeroE(0x20c9a20) 各 64 字节
+// OBJECT(= Matrix4 本体), 都落在 .bss: PT_LOAD#2 vaddr 0x1b53848 + filesz 0xa4b60 = 0x1bf83a8
+// 是文件末端, 两地址都在其后, 所以镜像里那 64 个 0x00 是加载期清零值, 不是初值.
+// 全镜像对 Iden 只有两处引用: identity() 0xe56dac(读) 与 ShaderContext::setInstanceEnvData
+// 0xe80492(读, 实参为空指针时当默认变换), 没有任何写入者, 也无 addend/offset 指向它的重定位,
+// 故初值只能由语义定: identity() 的两个重建侧调用点(MovableObject 0x00e97b7c 构造、
+// Billboard 构造)都要"无变换", 取单位阵; Zero 取全 0, 与 .bss 的实际内容一致.
+static const float kIdenValues[16] = {
+  1.0f, 0.0f, 0.0f, 0.0f,
+  0.0f, 1.0f, 0.0f, 0.0f,
+  0.0f, 0.0f, 1.0f, 0.0f,
+  0.0f, 0.0f, 0.0f, 1.0f,
+};
+Ogre::Matrix4 Ogre::Matrix4::Iden(kIdenValues);
 
-unsigned int Ogre::Matrix4::Zero = 0;
+Ogre::Matrix4 Ogre::Matrix4::Zero;
+
+// ---- operator= @ 00e56490 (_ZN4Ogre7Matrix4aSERKS0_) ----
+// 反汇编: movs r2,#0x40; blx memcpy; 返回 *this(r0).
+Ogre::Matrix4& Ogre::Matrix4::operator=(Ogre::Matrix4 const& rhs)
+{
+  std::memcpy(&this->f0000_f32, &rhs.f0000_f32, 64);
+  return *this;
+}
 
 static_assert(sizeof(Ogre::Ogre_Matrix4_layout32) == 64, "sizeof mismatch for Ogre::Matrix4");
 // 类本身的 sizeof 也要等于 64: 反编译侧 operator= 的 memcpy 长度就是 0x40,

@@ -27,7 +27,7 @@ public:
   void setConditionProgress(int, int, int);  // 0x00fa6204
   void tick();  // 0x00fa5854
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;  // 0x00 真字段 (~SpringFestivalActivityMgr 访问 *param_1)
   unsigned int f0004_u32;  // high
   unsigned char _pad_0008[4];
   unsigned char f000c_u8;  // high
@@ -45,7 +45,7 @@ public:
 #pragma pack(push, 1)
 struct SpringFestivalActivityMgr_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;
   unsigned int f0004_u32;
   unsigned char _pad_0008[4];
   unsigned char f000c_u8;

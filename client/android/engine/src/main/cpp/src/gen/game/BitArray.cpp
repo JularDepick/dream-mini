@@ -28,4 +28,5 @@ void BitArray::resize(unsigned int)
 }
 
 static_assert(sizeof(BitArray_layout32) == 8, "sizeof mismatch for BitArray");
+static_assert(offsetof(BitArray_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(BitArray_layout32, f0004_u32) == 4, "offset mismatch");

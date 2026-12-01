@@ -19,7 +19,7 @@ public:
   void Reset();  // 0x00ecc564
   void TriggerMe(Ogre::Entity*);  // 0x00ecc460
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;  // 0x00 真字段 (TriggerMe 访问 *param_1)
   unsigned int f0004_u32;  // high
   unsigned char _pad_0008[8];
   unsigned char f0010_u8;  // guess
@@ -32,7 +32,7 @@ public:
 #pragma pack(push, 1)
 struct Ogre_MotionEvent_layout32
 {
-  unsigned char _pad_0000[4];
+  unsigned int f0000_u32;
   unsigned int f0004_u32;
   unsigned char _pad_0008[8];
   unsigned char f0010_u8;

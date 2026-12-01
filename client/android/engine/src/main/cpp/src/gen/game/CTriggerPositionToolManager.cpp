@@ -99,6 +99,7 @@ void CTriggerPositionToolManager::gotoToolMode()
 }
 
 static_assert(sizeof(CTriggerPositionToolManager_layout32) == 88, "sizeof mismatch for CTriggerPositionToolManager");
+static_assert(offsetof(CTriggerPositionToolManager_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(CTriggerPositionToolManager_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(CTriggerPositionToolManager_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(CTriggerPositionToolManager_layout32, f000c_u32) == 12, "offset mismatch");

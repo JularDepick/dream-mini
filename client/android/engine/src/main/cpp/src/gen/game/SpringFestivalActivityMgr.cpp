@@ -67,6 +67,7 @@ void SpringFestivalActivityMgr::tick()
 }
 
 static_assert(sizeof(SpringFestivalActivityMgr_layout32) == 32, "sizeof mismatch for SpringFestivalActivityMgr");
+static_assert(offsetof(SpringFestivalActivityMgr_layout32, f0000_u32) == 0, "offset mismatch");
 static_assert(offsetof(SpringFestivalActivityMgr_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(SpringFestivalActivityMgr_layout32, f000c_u8) == 12, "offset mismatch");
 static_assert(offsetof(SpringFestivalActivityMgr_layout32, f0010_u32) == 16, "offset mismatch");
