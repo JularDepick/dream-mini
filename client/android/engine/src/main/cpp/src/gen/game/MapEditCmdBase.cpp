@@ -25,18 +25,22 @@ undefined4 MapEditCmdBase::Excute(MAP_EDIT_PARAM*, MAP_EDIT_POS*, _cg_tmpl_std_v
   return (undefined4)0;
 }
 
+// ---- Revoke @ 00df4310
 undefined4 MapEditCmdBase::Revoke()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- Recover @ 00df4314
 undefined4 MapEditCmdBase::Recover()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- Tick @ 00df4318
 void MapEditCmdBase::Tick()
 {
+  return;
 }
 
 int * MapEditCmdBase::GetBlocks()
@@ -44,8 +48,10 @@ int * MapEditCmdBase::GetBlocks()
   return 0;
 }
 
+// ---- ClearBlocks @ 00df431c
 void MapEditCmdBase::ClearBlocks()
 {
+  return;
 }
 
 void MapEditCmdBase::SetCmdData(_cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData, MAP_EDIT_CMD_DATA*, bool, World*)

@@ -24,9 +24,10 @@ void BlockStar::createPickData(CollisionDetect*, World*, WCoord const&)
 {
 }
 
+// ---- hasContainer @ 006ea6f8
 undefined4 BlockStar::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockStar::createContainer(World*, WCoord const&)
@@ -34,9 +35,10 @@ undefined4 BlockStar::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
+// ---- hasActorCollidedWithBlockLogic @ 006ea6f4
 undefined4 BlockStar::hasActorCollidedWithBlockLogic()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockStar::onActorCollidedWithBlock(World*, WCoord const&, ClientActor*)

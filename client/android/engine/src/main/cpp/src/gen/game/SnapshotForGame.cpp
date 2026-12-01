@@ -50,17 +50,20 @@ void SnapshotForGame::isExistIntroImg(long long, int)
 {
 }
 
+// ---- isSnapshotFinished @ 009f5344
 undefined1 SnapshotForGame::isSnapshotFinished()
 {
-  return (undefined1)0;
+  return (*(unsigned char *)((char *)(const void *)this + 0x9));
 }
 
 void SnapshotForGame::onLostDevice()
 {
 }
 
+// ---- onRestoreDevice @ 009f538c
 void SnapshotForGame::onRestoreDevice()
 {
+  return;
 }
 
 undefined4 SnapshotForGame::removeSnapshotByIndex(int)

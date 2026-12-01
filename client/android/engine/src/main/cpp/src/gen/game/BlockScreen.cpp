@@ -19,9 +19,10 @@ int BlockScreen::getClassName() const
   return (int)0;
 }
 
+// ---- getGeomName @ 006de6ec
 int BlockScreen::getGeomName()
 {
-  return (int)0;
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0xb0));
 }
 
 void BlockScreen::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
@@ -60,9 +61,10 @@ void BlockScreen::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, f
 {
 }
 
+// ---- getDrawType @ 006de6dc
 undefined4 BlockScreen::getDrawType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
 // ---- ignoreCheckUpBlockWhenNotify @ 006de6e4
@@ -76,9 +78,10 @@ void BlockScreen::getBaseTexName(char*, BlockDef const*, int&)
 {
 }
 
+// ---- baseTexNeed4BitAlpha @ 006de6e0
 undefined4 BlockScreen::baseTexNeed4BitAlpha()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 uint BlockScreen::ParseDoorData(BaseSection*, WCoord const&, bool&, bool&, bool&)
@@ -95,9 +98,10 @@ uint BlockScreen::ParseDoorDataInVehicle(VehicleWorld*, WCoord const&, bool&, bo
   return (uint)0;
 }
 
-uint BlockScreen::isOpen(int)
+// ---- isOpen @ 006df0a8
+uint BlockScreen::isOpen(int arg1)
 {
-  return (uint)0;
+  return ((uint32_t)(((uint32_t)(uintptr_t)this & 0xf)) >> (uint32_t)(3));
 }
 
 undefined4 BlockScreen::newObject()

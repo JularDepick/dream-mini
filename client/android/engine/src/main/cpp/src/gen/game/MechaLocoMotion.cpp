@@ -36,8 +36,26 @@ void MechaLocoMotion::resetNewTarget(WCoord const&)
 {
 }
 
+// ---- reverseMoveDir @ 00d07ef8
 void MechaLocoMotion::reverseMoveDir()
 {
+  int32_t iVar1 = 0;
+  uint32_t uVar2 = 0;
+  uint32_t uVar3 = 0;
+  uint32_t uVar4 = 0;
+  uVar3 = (*(unsigned int *)((char *)(const void *)this + 0x110));
+  uVar2 = (*(unsigned int *)((char *)(const void *)this + 0x114));
+  uVar4 = (*(unsigned int *)((char *)(const void *)this + 0x10c));
+  (*(unsigned int *)((char *)(const void *)this + 0x10c)) = (*(unsigned int *)((char *)(const void *)this + 0x118));
+  (*(unsigned int *)((char *)(const void *)this + 0x110)) = (*(unsigned int *)((char *)(const void *)this + 0x11c));
+  (*(unsigned int *)((char *)(const void *)this + 0x114)) = (*(unsigned int *)((char *)(const void *)this + 0x120));
+  (*(unsigned int *)((char *)(const void *)this + 0x118)) = uVar4;
+  (*(unsigned int *)((char *)(const void *)this + 0x11c)) = uVar3;
+  (*(unsigned int *)((char *)(const void *)this + 0x120)) = uVar2;
+  iVar1 = (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xfc))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x100))));
+  (*(unsigned int *)((char *)(const void *)this + 0x100)) = iVar1;
+  (*(unsigned int *)((char *)(const void *)this + 0x104)) = iVar1;
+  return;
 }
 
 void MechaLocoMotion::sendMechaMotionToClient(int)

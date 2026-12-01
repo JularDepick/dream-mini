@@ -23,9 +23,10 @@ void ContainerBuildBluePrint::afterChangeGrid(int)
 {
 }
 
-undefined4 ContainerBuildBluePrint::canPutItem(int)
+// ---- canPutItem @ 00dd0394
+undefined4 ContainerBuildBluePrint::canPutItem(int arg1)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void ContainerBuildBluePrint::onAttachUI()
@@ -43,14 +44,16 @@ void ContainerBuildBluePrint::enterWorld(World*)
 {
 }
 
+// ---- getObjType @ 00dd0388
 undefined4 ContainerBuildBluePrint::getObjType()
 {
-  return (undefined4)0;
+  return 0x2d;
 }
 
+// ---- getUnionType @ 00dd0370
 undefined4 ContainerBuildBluePrint::getUnionType()
 {
-  return (undefined4)0;
+  return 0x18;
 }
 
 undefined4 ContainerBuildBluePrint::save(flatbuffers::FlatBufferBuilder&)
@@ -104,9 +107,10 @@ undefined4 ContainerBuildBluePrint::outsideWorkArea()
   return (undefined4)0;
 }
 
+// ---- getGridNum @ 00dd0380
 undefined4 ContainerBuildBluePrint::getGridNum()
 {
-  return (undefined4)0;
+  return 300;
 }
 
 void ContainerBuildBluePrint::attatchMeshByClient(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_PreBlockData_const)

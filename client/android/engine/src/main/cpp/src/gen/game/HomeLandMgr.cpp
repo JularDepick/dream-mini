@@ -35,9 +35,10 @@ void HomeLandMgr::CreatePrayTree()
 {
 }
 
+// ---- GetPrayStage @ 00b06f58
 undefined4 HomeLandMgr::GetPrayStage()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x24));
 }
 
 undefined4 HomeLandMgr::GetPrayTreeID()
@@ -109,8 +110,10 @@ void HomeLandMgr::SyncHomeLandRanchInfosToClient(int, _cg_tmpl_std_basic_string_
 {
 }
 
-void HomeLandMgr::SyncPrayErrorToClinet(int)
+// ---- SyncPrayErrorToClinet @ 00b06f6c
+void HomeLandMgr::SyncPrayErrorToClinet(int arg1)
 {
+  return;
 }
 
 void HomeLandMgr::SyncPrayStageToClient(int)
@@ -151,9 +154,10 @@ void HomeLandMgr::clearSummonPet()
 {
 }
 
-undefined4 HomeLandMgr::clickHomeActor(ClientActor*)
+// ---- clickHomeActor @ 00b079a4
+undefined4 HomeLandMgr::clickHomeActor(ClientActor* arg1)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 int HomeLandMgr::clickHomeBlock(WCoord)
@@ -293,9 +297,10 @@ undefined4 HomeLandMgr::isHomelandCrop(WCoord const&, int, bool)
   return (undefined4)0;
 }
 
+// ---- isLv1SelfBuildLoadFinish @ 00b08578
 bool HomeLandMgr::isLv1SelfBuildLoadFinish()
 {
-  return (bool)0;
+  return ((int32_t)(5) < (int32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x1e4)))));
 }
 
 undefined1 HomeLandMgr::isRightTool(int)

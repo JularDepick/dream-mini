@@ -10,8 +10,10 @@ WorldListPlayedRecently::~WorldListPlayedRecently()
 {
 }
 
+// ---- GetCacheHostUinRecently @ 00a53ef4
 void WorldListPlayedRecently::GetCacheHostUinRecently()
 {
+  return;
 }
 
 int WorldListPlayedRecently::GetWorldListRecentlyByIndex(int)
@@ -19,9 +21,10 @@ int WorldListPlayedRecently::GetWorldListRecentlyByIndex(int)
   return (int)0;
 }
 
+// ---- GetWorldListRecentlyNum @ 00a541d8
 int WorldListPlayedRecently::GetWorldListRecentlyNum()
 {
-  return (int)0;
+  return ((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x14))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x10))))) >> (int32_t)(2));
 }
 
 // ---- ResetDirtyFlag @ 00a53ef8

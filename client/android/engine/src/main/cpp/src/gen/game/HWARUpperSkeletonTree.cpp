@@ -25,9 +25,10 @@ undefined4 * HWARUpperSkeletonTree::getARUpperBodyVector()
   return 0;
 }
 
+// ---- getHeadIndex @ 00fb6280
 undefined4 HWARUpperSkeletonTree::getHeadIndex()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 int HWARUpperSkeletonTree::transformSDKData(IBodyARSDKData*)
@@ -40,9 +41,10 @@ undefined4 HWARUpperSkeletonTree::getBoneNamesInSDKOrder()
   return (undefined4)0;
 }
 
+// ---- getBoneNameCount @ 00fb6290
 undefined4 HWARUpperSkeletonTree::getBoneNameCount()
 {
-  return (undefined4)0;
+  return 9;
 }
 
 void HWARUpperSkeletonTree::createVRBoneSortMapping()

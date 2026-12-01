@@ -32,9 +32,10 @@ void BlockStoneCore::createCollideData(CollisionDetect*, World*, WCoord const&)
 {
 }
 
+// ---- hasContainer @ 006eaf84
 undefined4 BlockStoneCore::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockStoneCore::onBlockAdded(World*, WCoord const&)

@@ -23,12 +23,16 @@ void AbsBodyAR::onChooseKeyFrameFile(_cg_tmpl_std_basic_string_char_std_char_tra
 {
 }
 
+// ---- onSetReadTPose @ 00fa6e6c
 void AbsBodyAR::onSetReadTPose()
 {
+  return;
 }
 
+// ---- switchDataShowingPositionFlag @ 00fa6e70
 void AbsBodyAR::switchDataShowingPositionFlag()
 {
+  return;
 }
 
 void AbsBodyAR::addHighlightBone(char const*)
@@ -88,9 +92,10 @@ int AbsBodyAR::getMonsterActorBody(int)
   return (int)0;
 }
 
+// ---- getRecordedKeyframeCount @ 00fa8c94
 undefined4 AbsBodyAR::getRecordedKeyframeCount()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x78));
 }
 
 undefined4 AbsBodyAR::getRecordedTicks()
@@ -157,9 +162,10 @@ void AbsBodyAR::imitateSkinAppearance(int)
 {
 }
 
+// ---- isRecording @ 00fa8a18
 undefined1 AbsBodyAR::isRecording()
 {
-  return (undefined1)0;
+  return (*(unsigned char *)((char *)(const void *)this + 0x1d9));
 }
 
 void AbsBodyAR::loadCustomMotion(char const*, int)
@@ -357,8 +363,10 @@ void AbsBodyAR::showCurLoopPlayingRow()
 {
 }
 
-void AbsBodyAR::showGameTips(char const*)
+// ---- showGameTips @ 00fa7190
+void AbsBodyAR::showGameTips(char const* arg1)
 {
+  return;
 }
 
 void AbsBodyAR::startPlayingDemo(char const*)
@@ -389,8 +397,10 @@ void AbsBodyAR::switchUseWorldCenter()
 {
 }
 
+// ---- testModelData @ 00fa8d50
 void AbsBodyAR::testModelData()
 {
+  return;
 }
 
 void AbsBodyAR::toluaOpen()

@@ -15,14 +15,16 @@ int BlockBambooShoot::getClassName() const
   return (int)0;
 }
 
+// ---- isSolid @ 00d92540
 undefined4 BlockBambooShoot::isSolid()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getTickRandomly @ 00d9253c
 undefined4 BlockBambooShoot::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockBambooShoot::blockTick(World*, WCoord const&)

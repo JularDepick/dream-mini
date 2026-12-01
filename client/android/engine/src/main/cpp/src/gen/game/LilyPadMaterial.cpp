@@ -54,9 +54,10 @@ void LilyPadMaterial::getRenderColor()
 {
 }
 
+// ---- isDoubleSide @ 00dc72a4
 undefined4 LilyPadMaterial::isDoubleSide()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 // ---- blockdata2Item @ 00dc7464

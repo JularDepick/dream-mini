@@ -22,14 +22,16 @@ void WorldEffectContainer::leaveWorld()
 {
 }
 
+// ---- getObjType @ 006fdf20
 undefined4 WorldEffectContainer::getObjType()
 {
-  return (undefined4)0;
+  return 0x19;
 }
 
+// ---- getUnionType @ 006fdf1c
 undefined4 WorldEffectContainer::getUnionType()
 {
-  return (undefined4)0;
+  return 10;
 }
 
 undefined4 WorldEffectContainer::save(flatbuffers::FlatBufferBuilder&)

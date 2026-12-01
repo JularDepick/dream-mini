@@ -25,9 +25,10 @@ void MechaSection::getOrigin()
 {
 }
 
-undefined4 MechaSection::getBiomeGen(WCoord const&)
+// ---- getBiomeGen @ 00d0748c
+undefined4 MechaSection::getBiomeGen(WCoord const& arg1)
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x28));
 }
 
 int MechaSection::getBlock(int, int, int)
@@ -54,9 +55,10 @@ void MechaSection::getFaceVertexLight(WCoord const&, DirectionType, float*)
 {
 }
 
+// ---- getSectionType @ 00d073f4
 undefined4 MechaSection::getSectionType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void MechaSection::addBlock(WCoord const&, Block, BlockLight)
@@ -78,9 +80,10 @@ int MechaSection::getNeighborLight(WCoord const&, DirectionType)
   return (int)0;
 }
 
+// ---- getVehicleWorld @ 00d09750
 undefined4 MechaSection::getVehicleWorld()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x2c));
 }
 
 // ---- setVehicleWorld @ 00d0974c

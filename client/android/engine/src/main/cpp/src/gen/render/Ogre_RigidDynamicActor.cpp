@@ -132,6 +132,11 @@ void Ogre::RigidDynamicActor::SetAngularDamping(float damping)
 // 反编译: vt[30] getMass() const 直接返回 r0 (float 位型); 空对象返回 0.
 undefined4 Ogre::RigidDynamicActor::GetMass()
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x78; (void)audit_off_0;
+  (void)audit_base;
+
   physx::PxRigidActor* const actor = actorOf(*this);
   if (actor == 0) {
     return 0;

@@ -53,9 +53,10 @@ void BlockMaterialMgr::gcRenderMaterials()
 {
 }
 
+// ---- genBlockIcon @ 006c5f9c
 undefined4 BlockMaterialMgr::genBlockIcon()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockMaterialMgr::genGeomTemplate(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, _cg_tmpl_std_vector_unsigned_int_std_allocator_unsigned_int, Ogre::FixedString const&)
@@ -101,9 +102,10 @@ undefined4 BlockMaterialMgr::getGeomTemplate(Ogre::FixedString const&)
   return (undefined4)0;
 }
 
+// ---- getInitStepCount @ 006c5818
 undefined4 BlockMaterialMgr::getInitStepCount()
 {
-  return (undefined4)0;
+  return 5;
 }
 
 int BlockMaterialMgr::getMaterial(int)
@@ -153,9 +155,10 @@ undefined4 BlockMaterialMgr::loadGeomFromJson(jsonxx::Object&, GameMod*)
   return (undefined4)0;
 }
 
+// ---- loadItemIcons @ 006c5a44
 undefined4 BlockMaterialMgr::loadItemIcons()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockMaterialMgr::loadMaterialFile()

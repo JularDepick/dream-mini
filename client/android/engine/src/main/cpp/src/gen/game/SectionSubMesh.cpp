@@ -42,8 +42,10 @@ void SectionSubMesh::addTriangleListThread(BlockGeomVert const*, unsigned int, u
 {
 }
 
+// ---- gcMeshList @ 009a7cb0
 void SectionSubMesh::gcMeshList()
 {
+  return;
 }
 
 void SectionSubMesh::genMesh()

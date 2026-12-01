@@ -15,9 +15,10 @@ int EcosysUnitCrystal::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)
   return (int)0;
 }
 
-bool EcosysUnitCrystal::canStay(WorldProxy*, int)
+// ---- canStay @ 00e0db58
+bool EcosysUnitCrystal::canStay(WorldProxy* arg1, int arg2)
 {
-  return (bool)0;
+  return ((arg2 == 1) || ((arg2 == 0x68) || (arg2 == 0x7c)));
 }
 
 static_assert(sizeof(EcosysUnitCrystal_layout32) == 12, "sizeof mismatch for EcosysUnitCrystal");

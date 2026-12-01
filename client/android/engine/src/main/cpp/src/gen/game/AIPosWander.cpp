@@ -31,9 +31,10 @@ void AIPosWander::reset()
 {
 }
 
+// ---- getMotionType @ 006b84e4
 undefined4 AIPosWander::getMotionType()
 {
-  return (undefined4)0;
+  return 2;
 }
 
 static_assert(sizeof(AIPosWander_layout32) == 52, "sizeof mismatch for AIPosWander");

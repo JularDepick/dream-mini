@@ -35,14 +35,16 @@ void AIPlayerPanic::update()
 {
 }
 
+// ---- canInterruptedByInteract @ 006b82f0
 undefined4 AIPlayerPanic::canInterruptedByInteract()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getMotionType @ 006b82f4
 undefined4 AIPlayerPanic::getMotionType()
 {
-  return (undefined4)0;
+  return 10;
 }
 
 static_assert(sizeof(AIPlayerPanic_layout32) == 48, "sizeof mismatch for AIPlayerPanic");

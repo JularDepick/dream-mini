@@ -14,14 +14,16 @@ void PlayerLevelMode::AddExp(int)
 {
 }
 
+// ---- GetCurExp @ 00cc33a8
 undefined4 PlayerLevelMode::GetCurExp()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x4));
 }
 
+// ---- GetCurLevel @ 00cc33a4
 undefined4 PlayerLevelMode::GetCurLevel()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x8));
 }
 
 static_assert(sizeof(PlayerLevelMode_layout32) == 16, "sizeof mismatch for PlayerLevelMode");

@@ -19,9 +19,10 @@ void BlockLuker::blockTick(World*, WCoord const&)
 {
 }
 
+// ---- getTickInterval @ 00dc84dc
 undefined4 BlockLuker::getTickInterval()
 {
-  return (undefined4)0;
+  return 0x14;
 }
 
 void BlockLuker::onBlockAdded(World*, WCoord const&)
@@ -33,9 +34,10 @@ undefined4 BlockLuker::getPlaceBlockData(World*, WCoord const&, DirectionType, f
   return (undefined4)0;
 }
 
+// ---- hasActorCollidedWithBlockLogic @ 00dc84d8
 undefined4 BlockLuker::hasActorCollidedWithBlockLogic()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockLuker::onActorCollidedWithBlock(World*, WCoord const&, ClientActor*)
@@ -56,9 +58,10 @@ undefined4 BlockLuker::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-undefined4 BlockLuker::convertDirToData(int, int)
+// ---- convertDirToData @ 00dc8608
+undefined4 BlockLuker::convertDirToData(int arg1, int arg2)
 {
-  return (undefined4)0;
+  return ((arg1 & 8) + arg2);
 }
 
 void BlockLuker::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)

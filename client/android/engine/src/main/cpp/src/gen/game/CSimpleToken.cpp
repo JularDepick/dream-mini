@@ -19,9 +19,10 @@ undefined4 CSimpleToken::Filtrate(char*, int, int&)
   return (undefined4)0;
 }
 
+// ---- getWord @ 00df3fec
 undefined4 CSimpleToken::getWord()
 {
-  return (undefined4)0;
+  return (*(unsigned short *)((char *)(const void *)this + 0x8));
 }
 
 // ---- Creat @ 00df3fe4

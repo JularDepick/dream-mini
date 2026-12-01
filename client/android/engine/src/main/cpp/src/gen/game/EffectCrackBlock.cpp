@@ -18,8 +18,10 @@ void EffectCrackBlock::tick()
 {
 }
 
-void EffectCrackBlock::update(float)
+// ---- update @ 00e1ab7c
+void EffectCrackBlock::update(float arg1)
 {
+  return;
 }
 
 int EffectCrackBlock::getCrackProcess()

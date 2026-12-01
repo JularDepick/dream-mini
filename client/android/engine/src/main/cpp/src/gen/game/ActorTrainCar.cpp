@@ -26,8 +26,10 @@ void ActorTrainCar::update(float)
 {
 }
 
-void ActorTrainCar::onCollideWithPlayer(ClientPlayer*)
+// ---- onCollideWithPlayer @ 00d1b424
+void ActorTrainCar::onCollideWithPlayer(ClientPlayer* arg1)
 {
+  return;
 }
 
 void ActorTrainCar::applyActorCollision(ClientActor*)
@@ -39,28 +41,32 @@ undefined4 ActorTrainCar::needCheckVisible()
   return (undefined4)0;
 }
 
+// ---- needWalkEffects @ 00d1b234
 undefined4 ActorTrainCar::needWalkEffects()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- preventActorSpawning @ 00d1b238
 undefined4 ActorTrainCar::preventActorSpawning()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- canBeCollidedWith @ 00d1b23c
 undefined4 ActorTrainCar::canBeCollidedWith()
 {
-  return (undefined4)0;
+  return ((uint32_t)((*(unsigned int *)((char *)(const void *)this + 0x1c))) >> (uint32_t)(0x1f));
 }
 
 void ActorTrainCar::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
 }
 
+// ---- canBePushed @ 00d1b244
 undefined4 ActorTrainCar::canBePushed()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void ActorTrainCar::onDie()
@@ -81,9 +87,10 @@ undefined4 ActorTrainCar::canBeRided(ClientPlayer*)
   return (undefined4)0;
 }
 
+// ---- getObjType @ 00d1b420
 int ActorTrainCar::getObjType()
 {
-  return (undefined4)0;
+  return 6;
 }
 
 void ActorTrainCar::playBodyEffect(ACTORBODY_EFFECT)
@@ -104,19 +111,22 @@ undefined4 ActorTrainCar::getOnRailState(WCoord&, int&, float&, int&)
   return (undefined4)0;
 }
 
+// ---- getRiddenChangeFPSView @ 00d1b24c
 undefined4 ActorTrainCar::getRiddenChangeFPSView()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- getNetSyncPeriod @ 00d1b248
 undefined4 ActorTrainCar::getNetSyncPeriod()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- getMinecartType @ 00d1b230
 undefined4 ActorTrainCar::getMinecartType()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void ActorTrainCar::create(int, World*, int, int, int, float, float, float)

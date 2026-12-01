@@ -19,9 +19,10 @@ undefined4 CSameToneSingleToken::Filtrate(char*, int, int&)
   return (undefined4)0;
 }
 
+// ---- getWord @ 00df3fe0
 undefined4 CSameToneSingleToken::getWord()
 {
-  return (undefined4)0;
+  return (*(unsigned short *)((char *)(const void *)this + 0xc));
 }
 
 void CSameToneSingleToken::Creat(unsigned short, char*, char*)

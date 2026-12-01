@@ -32,9 +32,26 @@ uint RecoverState::isSame()
   return (uint)0;
 }
 
-bool RecoverState::isSameAnimal(ClientActor*)
+// ---- isSameAnimal @ 0098442c
+bool RecoverState::isSameAnimal(ClientActor* arg1)
 {
-  return (bool)0;
+  int32_t iVar1 = 0;
+  uint8_t bVar2 = 0;
+  iVar1 = ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4c)));
+  if ((iVar1 == 0))
+  {
+    bVar2 = 1;
+  }
+  else
+    if ((arg1 == 0))
+    {
+      bVar2 = 0;
+    }
+    else
+    {
+      bVar2 = (((*(int32_t *)((char *)(uintptr_t)iVar1 + 0xe4)) == (*(int32_t *)((char *)arg1 + 0xe4))) && ((*(int32_t *)((char *)(uintptr_t)iVar1 + 0xe0)) == (*(int32_t *)((char *)arg1 + 0xe0))));
+    }
+  return bVar2;
 }
 
 // ---- setRecoverAnimal @ 0098425c

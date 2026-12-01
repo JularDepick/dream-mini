@@ -15,9 +15,10 @@ int BlockSimpleDesk::getClassName() const
   return (int)0;
 }
 
+// ---- getGeomName @ 006e3928
 int BlockSimpleDesk::getGeomName()
 {
-  return (int)0;
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0xb4));
 }
 
 undefined4 BlockSimpleDesk::createBlockProtoMesh(int)
@@ -38,9 +39,10 @@ void BlockSimpleDesk::onNotify(World*, WCoord const&, int)
 {
 }
 
-undefined4 BlockSimpleDesk::convertDataByRotate(int, int)
+// ---- convertDataByRotate @ 006e3934
+undefined4 BlockSimpleDesk::convertDataByRotate(int arg1, int arg2)
 {
-  return (undefined4)0;
+  return (arg1 & 0xf);
 }
 
 void BlockSimpleDesk::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)

@@ -19,38 +19,44 @@ int BlockCollider::getClassName() const
   return (int)0;
 }
 
+// ---- isSolid @ 00d9d898
 undefined4 BlockCollider::isSolid()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- isLiquid @ 00d9d89c
 undefined4 BlockCollider::isLiquid()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- isOpaqueCube @ 00d9d8a0
 undefined4 BlockCollider::isOpaqueCube()
 {
-  return (undefined4)0;
+  return 0;
 }
 
-uint BlockCollider::canBlocksMovement(World*, WCoord const&)
+// ---- canBlocksMovement @ 00d9d8a4
+uint BlockCollider::canBlocksMovement(World* arg1, WCoord const& arg2)
 {
-  return (uint)0;
+  return 0;
 }
 
+// ---- getTickRandomly @ 00d9d8a8
 undefined4 BlockCollider::getTickRandomly()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void BlockCollider::blockTick(World*, WCoord const&)
 {
 }
 
+// ---- hasActorCollidedWithBlockLogic @ 00d9d894
 undefined4 BlockCollider::hasActorCollidedWithBlockLogic()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockCollider::onActorCollidedWithBlock(World*, WCoord const&, ClientActor*)
@@ -86,9 +92,10 @@ void BlockCollider::hasActorCollided(World*, WCoord const&, bool)
 {
 }
 
+// ---- getDrawType @ 00d9d8ac
 undefined4 BlockCollider::getDrawType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
 bool BlockCollider::calculatePower(World*, WCoord const&, int)

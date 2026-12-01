@@ -181,9 +181,10 @@ int ActorBody::getCurPlayAnimIds(_cg_tmpl_std_vector_int_std_allocator_int)
   return (int)0;
 }
 
+// ---- getEntity @ 00cd5d38
 undefined4 ActorBody::getEntity()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x64));
 }
 
 undefined4 ActorBody::getForward()
@@ -196,9 +197,10 @@ int ActorBody::getHPChangeTextMgr()
   return (int)0;
 }
 
+// ---- getHPVisible @ 00cd4d20
 undefined1 ActorBody::getHPVisible()
 {
-  return (undefined1)0;
+  return (*(unsigned char *)((char *)(const void *)this + 0x310));
 }
 
 // ---- getModelData @ 00cd5d3c
@@ -231,9 +233,10 @@ undefined4 ActorBody::getMotionScale(char const*)
   return (undefined4)0;
 }
 
+// ---- getPosition @ 00cd70f0
 int ActorBody::getPosition()
 {
-  return (int)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x64))) + 8);
 }
 
 undefined4 ActorBody::getRight()
@@ -241,9 +244,10 @@ undefined4 ActorBody::getRight()
   return (undefined4)0;
 }
 
+// ---- getRotation @ 00cd70f8
 int ActorBody::getRotation()
 {
-  return (int)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x64))) + 0x14);
 }
 
 void ActorBody::getSkinPart(char*, EQUIP_SLOT_TYPE, int)
@@ -342,9 +346,10 @@ bool ActorBody::isInPlayerAction()
   return (bool)0;
 }
 
+// ---- isLoaded @ 00cd4a24
 bool ActorBody::isLoaded()
 {
-  return (bool)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4c))) != 0);
 }
 
 bool ActorBody::isNormalEquip(int)
@@ -440,8 +445,10 @@ void ActorBody::playMotion(char const*, int, bool)
 {
 }
 
-void ActorBody::playRotate(Ogre::Vector3 const&)
+// ---- playRotate @ 00cd717c
+void ActorBody::playRotate(Ogre::Vector3 const& arg1)
 {
+  return;
 }
 
 void ActorBody::playWeaponAnim(int)

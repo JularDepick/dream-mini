@@ -33,9 +33,10 @@ undefined4 HomelandColorHerbMaterial::getDestroyTexture(Block*, BlockTexDesc&)
   return (undefined4)0;
 }
 
+// ---- hasContainer @ 00dbcba8
 undefined4 HomelandColorHerbMaterial::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 HomelandColorHerbMaterial::createContainer(World*, WCoord const&)

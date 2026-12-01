@@ -19,9 +19,10 @@ undefined4 CKeywordSameTone::Filtrate(char*, int, int&)
   return (undefined4)0;
 }
 
+// ---- getWord @ 00df3c34
 undefined4 CKeywordSameTone::getWord()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void CKeywordSameTone::SetKeyword(_cg_tmpl_std_vector_CKeyword_std_allocator_CKeyword, int, unsigned short, unsigned char)

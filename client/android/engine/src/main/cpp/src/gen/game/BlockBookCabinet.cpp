@@ -28,9 +28,10 @@ void BlockBookCabinet::createCollideData(CollisionDetect*, World*, WCoord const&
 {
 }
 
+// ---- hasContainer @ 00d966a4
 undefined4 BlockBookCabinet::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockBookCabinet::createContainer(World*, WCoord const&)

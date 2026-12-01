@@ -23,9 +23,10 @@ void VehicleSection::getOrigin()
 {
 }
 
-undefined4 VehicleSection::getBiomeGen(WCoord const&)
+// ---- getBiomeGen @ 00d8e9c0
+undefined4 VehicleSection::getBiomeGen(WCoord const& arg1)
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xb4));
 }
 
 int VehicleSection::getBlock(int, int, int)
@@ -57,9 +58,10 @@ int VehicleSection::getNeighborLight(WCoord const&, DirectionType)
   return (int)0;
 }
 
+// ---- getVehicleWorld @ 00d8faa8
 undefined4 VehicleSection::getVehicleWorld()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xac));
 }
 
 static_assert(sizeof(VehicleSection_layout32) == 180, "sizeof mismatch for VehicleSection");

@@ -15,8 +15,10 @@ int BlockBomb::getClassName() const
   return (int)0;
 }
 
-void BlockBomb::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+// ---- createBlockMesh @ 006ec5d8
+void BlockBomb::createBlockMesh(BaseSection* arg1, WCoord const& arg2, SectionMesh* arg3)
 {
+  return;
 }
 
 void BlockBomb::createCollideData(CollisionDetect*, World*, WCoord const&)

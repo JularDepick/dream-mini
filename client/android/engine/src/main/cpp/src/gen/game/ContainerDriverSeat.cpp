@@ -37,14 +37,16 @@ void ContainerDriverSeat::leaveWorld()
 {
 }
 
+// ---- getObjType @ 006fbadc
 undefined4 ContainerDriverSeat::getObjType()
 {
-  return (undefined4)0;
+  return 0x3a;
 }
 
+// ---- getUnionType @ 006fbad8
 undefined4 ContainerDriverSeat::getUnionType()
 {
-  return (undefined4)0;
+  return 0x29;
 }
 
 undefined4 ContainerDriverSeat::save(flatbuffers::FlatBufferBuilder&)

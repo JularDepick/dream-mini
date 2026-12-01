@@ -33,9 +33,10 @@ undefined4 VehicleContainerActioner::load(void const*)
   return (undefined4)0;
 }
 
-undefined4 VehicleContainerActioner::canAddToChunk(Chunk*)
+// ---- canAddToChunk @ 00d86dbc
+undefined4 VehicleContainerActioner::canAddToChunk(Chunk* arg1)
 {
-  return (undefined4)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x28))) == 0);
 }
 
 void VehicleContainerActioner::updateTick()

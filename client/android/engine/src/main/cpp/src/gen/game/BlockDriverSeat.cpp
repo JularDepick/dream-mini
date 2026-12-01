@@ -15,9 +15,10 @@ int BlockDriverSeat::getClassName() const
   return (int)0;
 }
 
+// ---- hasContainer @ 006d1d00
 undefined4 BlockDriverSeat::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockDriverSeat::createContainer(World*, WCoord const&)

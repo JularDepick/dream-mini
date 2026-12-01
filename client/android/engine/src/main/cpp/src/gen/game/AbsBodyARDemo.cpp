@@ -10,9 +10,10 @@ AbsBodyARDemo::~AbsBodyARDemo()
 {
 }
 
+// ---- getIndex @ 00fab0cc
 undefined4 AbsBodyARDemo::getIndex()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xc));
 }
 
 void AbsBodyARDemo::setIndex(int)

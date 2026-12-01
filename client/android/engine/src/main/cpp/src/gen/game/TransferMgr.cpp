@@ -40,9 +40,10 @@ undefined4 TransferMgr::getTransferDefIDByMap(int, WCoord const&, ActorVehicleAs
   return (undefined4)0;
 }
 
+// ---- getTransferDefNum @ 00a72454
 int TransferMgr::getTransferDefNum()
 {
-  return (int)0;
+  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x28))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x24))))) >> (int32_t)(3)) * 0x38e38e39);
 }
 
 int * TransferMgr::getTransferTargetPos(int, int, ClientPlayer*)
@@ -107,8 +108,10 @@ undefined4 TransferMgr::setTransferVehicle(int, WCoord const&, ActorVehicleAssem
   return (undefined4)0;
 }
 
-void TransferMgr::showBlockTransferCoreName(int, bool)
+// ---- showBlockTransferCoreName @ 00a72f08
+void TransferMgr::showBlockTransferCoreName(int arg1, bool arg2)
 {
+  return;
 }
 
 int TransferMgr::syncTransferData(ClientPlayer*, int)

@@ -19,18 +19,22 @@ void BlockGravel::update(unsigned int)
 {
 }
 
+// ---- getTickRandomly @ 00db7430
 undefined4 BlockGravel::getTickRandomly()
 {
-  return (undefined4)0;
+  return 0;
 }
 
-void BlockGravel::blockTick(World*, WCoord const&)
+// ---- blockTick @ 00db752c
+void BlockGravel::blockTick(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
+// ---- getTickInterval @ 00db7434
 undefined4 BlockGravel::getTickInterval()
 {
-  return (undefined4)0;
+  return 2;
 }
 
 void BlockGravel::onBlockAdded(World*, WCoord const&)
@@ -57,12 +61,16 @@ void BlockGravel::tickCS()
 {
 }
 
-void BlockGravel::onStartFalling(ActorFallingGravel*)
+// ---- onStartFalling @ 00db7438
+void BlockGravel::onStartFalling(ActorFallingGravel* arg1)
 {
+  return;
 }
 
-void BlockGravel::onFinishFalling(World*, WCoord const&, int)
+// ---- onFinishFalling @ 00db743c
+void BlockGravel::onFinishFalling(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
 }
 
 bool BlockGravel::canFallBelow(World*, WCoord const&)

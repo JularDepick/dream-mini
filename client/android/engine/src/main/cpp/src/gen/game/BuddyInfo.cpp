@@ -25,9 +25,10 @@ void BuddyInfo::getAchievementInfo()
 {
 }
 
+// ---- getAchievementScore @ 00a08f58
 undefined4 BuddyInfo::getAchievementScore()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x1c));
 }
 
 undefined4 BuddyInfo::getBuddyOWorld(long long)
@@ -40,24 +41,28 @@ undefined4 BuddyInfo::getChatInfo(int)
   return (undefined4)0;
 }
 
+// ---- getCredit @ 00a08f4c
 undefined4 BuddyInfo::getCredit()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x18));
 }
 
+// ---- getDiamond @ 00a08f44
 undefined4 BuddyInfo::getDiamond()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x10));
 }
 
+// ---- getFlower @ 00a08f48
 undefined4 BuddyInfo::getFlower()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x14));
 }
 
+// ---- getModel @ 00a08f20
 int BuddyInfo::getModel()
 {
-  return (int)0;
+  return ((int32_t)((int8_t)(*(unsigned char *)((char *)(const void *)this + 0x4))));
 }
 
 undefined4 BuddyInfo::getNickName()
@@ -65,14 +70,16 @@ undefined4 BuddyInfo::getNickName()
   return (undefined4)0;
 }
 
+// ---- getNumChatInfo @ 00a08be4
 int BuddyInfo::getNumChatInfo()
 {
-  return (int)0;
+  return ((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x54))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x50))))) >> (int32_t)(2));
 }
 
+// ---- getSkinMode @ 00a08f28
 int BuddyInfo::getSkinMode()
 {
-  return (int)0;
+  return ((int32_t)((int8_t)(*(unsigned char *)((char *)(const void *)this + 0x5))));
 }
 
 undefined4 BuddyInfo::getUin()
@@ -80,9 +87,10 @@ undefined4 BuddyInfo::getUin()
   return (undefined4)0;
 }
 
+// ---- getVipLevel @ 00a08f40
 undefined4 BuddyInfo::getVipLevel()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xc));
 }
 
 undefined4 BuddyInfo::getWorldDesc(int)
@@ -90,9 +98,10 @@ undefined4 BuddyInfo::getWorldDesc(int)
   return (undefined4)0;
 }
 
+// ---- getWorldNum @ 00a08fc4
 undefined4 BuddyInfo::getWorldNum()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x34));
 }
 
 void BuddyInfo::setBuddyInfo(tagAccountWatch*)

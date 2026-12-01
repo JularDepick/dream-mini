@@ -10,14 +10,16 @@ VehicleValueContainer::~VehicleValueContainer()
 {
 }
 
+// ---- getObjType @ 00da3fa8
 undefined4 VehicleValueContainer::getObjType()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getUnionType @ 00da3fac
 undefined4 VehicleValueContainer::getUnionType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 VehicleValueContainer::save(flatbuffers::FlatBufferBuilder&)

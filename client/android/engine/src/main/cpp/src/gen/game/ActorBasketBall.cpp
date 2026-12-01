@@ -42,18 +42,20 @@ void ActorBasketBall::collideWithActor(ClientActor*)
 {
 }
 
+// ---- canBeCollidedWith @ 00ccc9e8
 undefined4 ActorBasketBall::canBeCollidedWith()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void ActorBasketBall::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
 }
 
+// ---- canBePushed @ 00ccc9ec
 undefined4 ActorBasketBall::canBePushed()
 {
-  return (undefined4)0;
+  return ((*(unsigned char *)((char *)(const void *)this + 0x1dc)) ^ 1);
 }
 
 void ActorBasketBall::onClear()
@@ -94,9 +96,10 @@ void ActorBasketBall::stopBodyEffect(char const*, bool)
 {
 }
 
+// ---- getObjType @ 00ccca20
 int ActorBasketBall::getObjType()
 {
-  return (undefined4)0;
+  return 0x23;
 }
 
 undefined4 ActorBasketBall::GetItemId()

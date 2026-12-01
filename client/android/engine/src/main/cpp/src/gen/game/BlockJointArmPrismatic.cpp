@@ -32,9 +32,10 @@ void BlockJointArmPrismatic::createCollideData(CollisionDetect*, World*, WCoord 
 {
 }
 
+// ---- hasContainer @ 00dc26f0
 undefined4 BlockJointArmPrismatic::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockJointArmPrismatic::createContainer(World*, WCoord const&)
@@ -42,8 +43,10 @@ undefined4 BlockJointArmPrismatic::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
-void BlockJointArmPrismatic::onPlayRandEffect(World*, WCoord const&)
+// ---- onPlayRandEffect @ 00dc2708
+void BlockJointArmPrismatic::onPlayRandEffect(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
 void BlockJointArmPrismatic::onBlockAdded(World*, WCoord const&)
@@ -82,9 +85,10 @@ undefined4 BlockJointArmPrismatic::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-undefined4 BlockJointArmPrismatic::convertDirToData(int, int)
+// ---- convertDirToData @ 00dc270c
+undefined4 BlockJointArmPrismatic::convertDirToData(int arg1, int arg2)
 {
-  return (undefined4)0;
+  return arg1;
 }
 
 void BlockJointArmPrismatic::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
@@ -118,8 +122,10 @@ void BlockJointArmPrismatic::onNotifyVehicleWorld(VehicleWorld*, WCoord const&, 
 {
 }
 
-void BlockJointArmPrismatic::onNotifyWorld(World*, WCoord const&, int)
+// ---- onNotifyWorld @ 00dc2980
+void BlockJointArmPrismatic::onNotifyWorld(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
 }
 
 undefined4 BlockJointArmPrismatic::onTriggerVehicleWorld(VehicleWorld*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

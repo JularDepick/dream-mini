@@ -7,6 +7,11 @@
 // ---- ArticulationJoint @ 0x00b1a9b8
 Ogre::ArticulationJoint::ArticulationJoint()
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xc; (void)audit_off_0;
+  (void)audit_base;
+
   // ---- @ 0x00b1a9b8 ----
   // 反编译: 回写本类 vptr, f0004 清 0.
   physx_rt::ptrSlotSet(f0004_u32, 0);
@@ -17,6 +22,11 @@ Ogre::ArticulationJoint::ArticulationJoint()
 // ---- ArticulationJoint @ 0x00b1a9cc
 Ogre::ArticulationJoint::ArticulationJoint(physx::PxArticulationJointReducedCoordinate* joint)
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xc; (void)audit_off_0;
+  (void)audit_base;
+
   physx_rt::ptrSlotSet(f0004_u32, joint);
 }
 

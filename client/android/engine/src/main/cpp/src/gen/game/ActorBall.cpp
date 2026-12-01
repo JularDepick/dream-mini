@@ -43,18 +43,20 @@ void ActorBall::collideWithActor(ClientActor*)
 {
 }
 
+// ---- canBeCollidedWith @ 00cc9c08
 undefined4 ActorBall::canBeCollidedWith()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void ActorBall::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
 }
 
+// ---- canBePushed @ 00cc9c0c
 undefined4 ActorBall::canBePushed()
 {
-  return (undefined4)0;
+  return ((*(unsigned char *)((char *)(const void *)this + 0x1d8)) ^ 1);
 }
 
 void ActorBall::onClear()
@@ -95,9 +97,10 @@ void ActorBall::stopBodyEffect(char const*, bool)
 {
 }
 
+// ---- getObjType @ 00cc9c40
 int ActorBall::getObjType()
 {
-  return (undefined4)0;
+  return 0x23;
 }
 
 undefined4 ActorBall::GetItemId()

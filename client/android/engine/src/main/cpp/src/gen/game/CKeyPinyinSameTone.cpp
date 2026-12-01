@@ -19,9 +19,10 @@ undefined4 CKeyPinyinSameTone::Filtrate(char*, int, int&)
   return (undefined4)0;
 }
 
+// ---- getWord @ 00df3c38
 undefined4 CKeyPinyinSameTone::getWord()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined4 CKeyPinyinSameTone::SetPinyin(char*)

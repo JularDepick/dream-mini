@@ -32,9 +32,10 @@ void SolidBlockMaterial::createCollideData(CollisionDetect*, World*, WCoord cons
 {
 }
 
+// ---- isOpaqueCube @ 006c0a98
 undefined4 SolidBlockMaterial::isOpaqueCube()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 SolidBlockMaterial::getRenderType()
@@ -42,9 +43,10 @@ undefined4 SolidBlockMaterial::getRenderType()
   return (undefined4)0;
 }
 
-uint SolidBlockMaterial::canBlocksMovement(World*, WCoord const&)
+// ---- canBlocksMovement @ 006c0900
+uint SolidBlockMaterial::canBlocksMovement(World* arg1, WCoord const& arg2)
 {
-  return (uint)0;
+  return 1;
 }
 
 undefined4 SolidBlockMaterial::canAttachedToMecha(int, DirectionType, int, int)
@@ -65,14 +67,16 @@ void SolidBlockMaterial::getProtoBlockGeomID(int*, int*)
 {
 }
 
-undefined4 SolidBlockMaterial::getBlockHeight(int)
+// ---- getBlockHeight @ 006c0a9c
+undefined4 SolidBlockMaterial::getBlockHeight(int arg1)
 {
-  return (undefined4)0;
+  return 0x3f800000;
 }
 
+// ---- isFullHeight @ 006c0904
 undefined4 SolidBlockMaterial::isFullHeight()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 static_assert(sizeof(SolidBlockMaterial_layout32) == 320, "sizeof mismatch for SolidBlockMaterial");

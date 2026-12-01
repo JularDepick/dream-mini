@@ -15,9 +15,10 @@ undefined4 ClientNoviceGuide::getCurGuideLevel()
   return (undefined4)0;
 }
 
+// ---- getCurGuideStep @ 00a33568
 undefined4 ClientNoviceGuide::getCurGuideStep()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x4));
 }
 
 void ClientNoviceGuide::setCurGuideLevel(int)

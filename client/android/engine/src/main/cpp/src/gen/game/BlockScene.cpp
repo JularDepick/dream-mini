@@ -15,8 +15,10 @@ BlockScene::~BlockScene()
 {
 }
 
-void BlockScene::update(unsigned int)
+// ---- update @ 00de4f80
+void BlockScene::update(unsigned int arg1)
 {
+  return;
 }
 
 void BlockScene::onAttachObject(Ogre::MovableObject*)
@@ -27,30 +29,36 @@ void BlockScene::onDetachObject(Ogre::MovableObject*)
 {
 }
 
-void BlockScene::onObjectPosChange(Ogre::MovableObject*)
+// ---- onObjectPosChange @ 00de4f88
+void BlockScene::onObjectPosChange(Ogre::MovableObject* arg1)
 {
+  return;
 }
 
-void BlockScene::onRender(Ogre::SceneRenderer*)
+// ---- onRender @ 00de4f8c
+void BlockScene::onRender(Ogre::SceneRenderer* arg1)
 {
+  return;
 }
 
 void BlockScene::getShaderEnvData(Ogre::ShaderEnvData&, Ogre::RenderUsage)
 {
 }
 
+// ---- getTerrainTile @ 00de4f90
 undefined4 BlockScene::getTerrainTile()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void BlockScene::getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_std_allocator_Ogre_RenderableEffectInfo)
 {
 }
 
+// ---- getRenderObjCount @ 00de4f70
 int BlockScene::getRenderObjCount()
 {
-  return (int)0;
+  return ((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x88))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x84))))) >> (int32_t)(2));
 }
 
 void BlockScene::onCull(Ogre::Camera*, Ogre::RenderUsage)
@@ -76,14 +84,16 @@ void BlockScene::updateFocusArea(Ogre::WorldPos, float)
 {
 }
 
+// ---- getShadowLight @ 00de4f84
 int BlockScene::getShadowLight()
 {
-  return (int)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x58));
 }
 
+// ---- isInGame @ 00de4f6c
 undefined4 BlockScene::isInGame()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockScene::getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_std_allocator_Ogre_RenderableEffectInfo, Ogre::RenderableObject*)

@@ -35,9 +35,10 @@ void AIWander::update()
 {
 }
 
+// ---- getMotionType @ 006be130
 undefined4 AIWander::getMotionType()
 {
-  return (undefined4)0;
+  return 2;
 }
 
 static_assert(sizeof(AIWander_layout32) == 40, "sizeof mismatch for AIWander");

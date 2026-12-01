@@ -14,14 +14,16 @@ WorldFunnelContainer::~WorldFunnelContainer()
 {
 }
 
-undefined4 WorldFunnelContainer::index2Grid(int)
+// ---- index2Grid @ 00dd5a84
+undefined4 WorldFunnelContainer::index2Grid(int arg1)
 {
-  return (undefined4)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x58))) + ((arg1 - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8)))) * 0x3c));
 }
 
-undefined4 WorldFunnelContainer::canPutItem(int)
+// ---- canPutItem @ 00dd5a9c
+undefined4 WorldFunnelContainer::canPutItem(int arg1)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void WorldFunnelContainer::onAttachUI()
@@ -50,14 +52,16 @@ undefined4 WorldFunnelContainer::addItem(int, int, int, int, int const*, void*, 
   return (undefined4)0;
 }
 
+// ---- getObjType @ 00dd5a80
 undefined4 WorldFunnelContainer::getObjType()
 {
-  return (undefined4)0;
+  return 0x16;
 }
 
+// ---- getUnionType @ 00dd5a64
 undefined4 WorldFunnelContainer::getUnionType()
 {
-  return (undefined4)0;
+  return 8;
 }
 
 undefined4 WorldFunnelContainer::save(flatbuffers::FlatBufferBuilder&)
@@ -111,9 +115,10 @@ void WorldFunnelContainer::removeItemByCount(int, int)
 {
 }
 
+// ---- getGridNum @ 00dd5a68
 undefined4 WorldFunnelContainer::getGridNum()
 {
-  return (undefined4)0;
+  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x5c))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x58))))) >> (int32_t)(2)) * (-(0x11111111)));
 }
 
 undefined4 WorldFunnelContainer::checkEmptyGrid(int)

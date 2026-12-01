@@ -20,9 +20,10 @@ void ClientMob::load(void const*, int)
 {
 }
 
+// ---- isSleeping @ 0067fc30
 undefined4 ClientMob::isSleeping()
 {
-  return (undefined4)0;
+  return ((uint32_t)(((*(unsigned int *)((char *)(const void *)this + 0x9c)) & 0x1ff)) >> (uint32_t)(8));
 }
 
 undefined4 ClientMob::getJumpHighest()
@@ -56,9 +57,10 @@ undefined4 ClientMob::getMoveMode()
   return (undefined4)0;
 }
 
+// ---- getAttackTargetType @ 0067fcfc
 undefined4 ClientMob::getAttackTargetType()
 {
-  return (undefined4)0;
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x214)) + 0x70));
 }
 
 undefined4 ClientMob::attackedFrom(OneAttackData&, ClientActor*)
@@ -99,9 +101,10 @@ undefined4 ClientMob::canNavigation()
   return bVar1;
 }
 
+// ---- getViewDist @ 0067fc00
 undefined4 ClientMob::getViewDist()
 {
-  return (undefined4)0;
+  return ((*(int32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x214)) + 0x140)) * 100);
 }
 
 undefined4 ClientMob::getVerticalFaceSpeed()
@@ -138,9 +141,10 @@ void ClientMob::setScale(float)
 {
 }
 
+// ---- getObjType @ 0067fc9c
 int ClientMob::getObjType()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined4 ClientMob::getFullyCustomModelKey()
@@ -278,9 +282,10 @@ void ClientMob::playSaySound()
 {
 }
 
+// ---- canAttack @ 0067fc50
 undefined4 ClientMob::canAttack()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 // ---- canDespawn @ 0068053c
@@ -874,14 +879,16 @@ void ClientMob::getInteractData(_cg_tmpl_google_protobuf_RepeatedPtrField_game_c
 {
 }
 
-int ClientMob::getInteractDef(int)
+// ---- getInteractDef @ 00683d0c
+int ClientMob::getInteractDef(int arg1)
 {
-  return (int)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x28c))) + (arg1 * 0xc));
 }
 
+// ---- getInteractNum @ 00683ce4
 int ClientMob::getInteractNum()
 {
-  return (int)0;
+  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x290))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x28c))))) >> (int32_t)(2)) * (-(0x55555555)));
 }
 
 bool ClientMob::getIsHomeLandPet()
@@ -894,9 +901,10 @@ bool ClientMob::getIsPet()
   return (bool)0;
 }
 
+// ---- getMonsterDef @ 00683d1c
 undefined4 ClientMob::getMonsterDef()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x214));
 }
 
 int ClientMob::getNearbyItem(_cg_tmpl_std_vector_int_std_allocator_int_const, int)
@@ -952,9 +960,10 @@ bool ClientMob::isInHomeDist(int, int, int)
   return (bool)0;
 }
 
+// ---- isInteracting @ 00681754
 bool ClientMob::isInteracting()
 {
-  return (bool)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x280))) != ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x284))));
 }
 
 void ClientMob::mobAdult()

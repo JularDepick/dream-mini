@@ -15,9 +15,10 @@ int BlueprintBlockMaterial::getClassName() const
   return (int)0;
 }
 
+// ---- hasContainer @ 00d95300
 undefined4 BlueprintBlockMaterial::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlueprintBlockMaterial::createContainer(World*, WCoord const&)
@@ -25,8 +26,10 @@ undefined4 BlueprintBlockMaterial::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
-void BlueprintBlockMaterial::onPlayRandEffect(World*, WCoord const&)
+// ---- onPlayRandEffect @ 00d95308
+void BlueprintBlockMaterial::onPlayRandEffect(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
 void BlueprintBlockMaterial::onBlockRemoved(World*, WCoord const&, int, int)
@@ -46,9 +49,10 @@ void BlueprintBlockMaterial::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
 }
 
+// ---- canOutputQuantityEnergy @ 00d95304
 undefined4 BlueprintBlockMaterial::canOutputQuantityEnergy()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlueprintBlockMaterial::outputQuantityEnergy(World*, WCoord const&, DirectionType)

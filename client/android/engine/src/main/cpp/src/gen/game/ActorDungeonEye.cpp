@@ -30,9 +30,10 @@ void ActorDungeonEye::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
 }
 
+// ---- getObjType @ 00ced964
 int ActorDungeonEye::getObjType()
 {
-  return (undefined4)0;
+  return 0x11;
 }
 
 int ActorDungeonEye::create(World*, ClientActor*)

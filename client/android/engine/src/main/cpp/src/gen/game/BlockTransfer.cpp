@@ -27,14 +27,16 @@ void BlockTransfer::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
 }
 
+// ---- isLiquid @ 006ef9e0
 undefined4 BlockTransfer::isLiquid()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- hasContainer @ 006ef9dc
 undefined4 BlockTransfer::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockTransfer::createContainer(World*, WCoord const&)
@@ -54,9 +56,10 @@ void BlockTransfer::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
 {
 }
 
+// ---- hasActorCollidedWithBlockLogic @ 006ef9d8
 undefined4 BlockTransfer::hasActorCollidedWithBlockLogic()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockTransfer::onActorCollidedWithBlock(World*, WCoord const&, ClientActor*)

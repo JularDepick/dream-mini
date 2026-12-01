@@ -31,8 +31,10 @@ void AIPatrolOnBlock::reset()
 {
 }
 
+// ---- update @ 006b5c8c
 void AIPatrolOnBlock::update()
 {
+  return;
 }
 
 void AIPatrolOnBlock::getNextBlock()

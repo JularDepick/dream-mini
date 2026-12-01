@@ -18,8 +18,10 @@ void ClientBuddyMgr::addFriendChat(int, char*)
 {
 }
 
-void ClientBuddyMgr::answerAddBuddy(int, char const*, bool)
+// ---- answerAddBuddy @ 00a093ac
+void ClientBuddyMgr::answerAddBuddy(int arg1, char const* arg2, bool arg3)
 {
+  return;
 }
 
 void ClientBuddyMgr::clearCurChatBuddyNoReadNum(int)
@@ -30,9 +32,10 @@ void ClientBuddyMgr::clearNoReadMsgForUin(int)
 {
 }
 
-undefined4 ClientBuddyMgr::findBuddy(int)
+// ---- findBuddy @ 00a093a8
+undefined4 ClientBuddyMgr::findBuddy(int arg1)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 int ClientBuddyMgr::getBuddyDetail(int)
@@ -54,9 +57,10 @@ void ClientBuddyMgr::getBuddyFindInfo(int)
 {
 }
 
+// ---- getBuddyFindNum @ 00a0958c
 int ClientBuddyMgr::getBuddyFindNum()
 {
-  return (int)0;
+  return ((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x3c))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x38))))) >> (int32_t)(3));
 }
 
 int ClientBuddyMgr::getBuddyNum()
@@ -69,9 +73,10 @@ undefined4 * ClientBuddyMgr::getChatMsg(int)
   return 0;
 }
 
+// ---- getChatMsgNum @ 00a0944c
 int ClientBuddyMgr::getChatMsgNum()
 {
-  return (int)0;
+  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x14))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x10))))) >> (int32_t)(2)) * (-(0x55555555)));
 }
 
 int ClientBuddyMgr::getChatMsgNumForUin(int)
@@ -84,9 +89,10 @@ int ClientBuddyMgr::getChatNoReadMsgNumForUin(int)
   return (int)0;
 }
 
-undefined4 ClientBuddyMgr::getCloseBuddy(int)
+// ---- getCloseBuddy @ 00a093e4
+undefined4 ClientBuddyMgr::getCloseBuddy(int arg1)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined4 ClientBuddyMgr::getCreditNumToday()
@@ -103,24 +109,28 @@ void ClientBuddyMgr::getNewChatType()
 {
 }
 
-undefined4 ClientBuddyMgr::getNormalBuddy(int)
+// ---- getNormalBuddy @ 00a093ec
+undefined4 ClientBuddyMgr::getNormalBuddy(int arg1)
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getNumCloseBuddy @ 00a093e0
 undefined4 ClientBuddyMgr::getNumCloseBuddy()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x28));
 }
 
+// ---- getNumNormalBuddy @ 00a093e8
 undefined4 ClientBuddyMgr::getNumNormalBuddy()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getWatchBuddyInfo @ 00a09600
 undefined4 ClientBuddyMgr::getWatchBuddyInfo()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xc));
 }
 
 undefined4 ClientBuddyMgr::isBuddy(int)
@@ -144,8 +154,10 @@ void ClientBuddyMgr::removeOneBuddy(int)
 {
 }
 
-void ClientBuddyMgr::requestBuddyChg(int, int)
+// ---- requestBuddyChg @ 00a093dc
+void ClientBuddyMgr::requestBuddyChg(int arg1, int arg2)
 {
+  return;
 }
 
 void ClientBuddyMgr::sendPrivateChat(int, char const*)

@@ -15,23 +15,26 @@ int SnowBlockMaterial::getClassName() const
   return (int)0;
 }
 
+// ---- isOpaqueCube @ 006e7de8
 undefined4 SnowBlockMaterial::isOpaqueCube()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getRenderType @ 006e7dcc
 undefined4 SnowBlockMaterial::getRenderType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
 void SnowBlockMaterial::hasSolidTopSurface(int)
 {
 }
 
-uint SnowBlockMaterial::canBlocksMovement(World*, WCoord const&)
+// ---- canBlocksMovement @ 006e7dd0
+uint SnowBlockMaterial::canBlocksMovement(World* arg1, WCoord const& arg2)
 {
-  return (uint)0;
+  return 0;
 }
 
 void SnowBlockMaterial::onNotify(World*, WCoord const&, int)

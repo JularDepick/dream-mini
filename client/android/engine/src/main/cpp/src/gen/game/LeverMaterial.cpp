@@ -32,13 +32,16 @@ void LeverMaterial::createCollideData(CollisionDetect*, World*, WCoord const&)
 {
 }
 
+// ---- canProvidePower @ 00dc6324
 undefined4 LeverMaterial::canProvidePower()
 {
-  return (undefined4)0;
+  return 1;
 }
 
-void LeverMaterial::onBlockAdded(World*, WCoord const&)
+// ---- onBlockAdded @ 00dc62c0
+void LeverMaterial::onBlockAdded(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
 void LeverMaterial::onBlockRemoved(World*, WCoord const&, int, int)
@@ -97,9 +100,10 @@ undefined4 LeverMaterial::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-undefined4 LeverMaterial::convertDirToData(int, int)
+// ---- convertDirToData @ 00dc6344
+undefined4 LeverMaterial::convertDirToData(int arg1, int arg2)
 {
-  return (undefined4)0;
+  return ((arg1 & 8) + arg2);
 }
 
 void LeverMaterial::setFuncBlockTrigger(World*, WCoord const&, bool)

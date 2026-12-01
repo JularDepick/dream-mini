@@ -27,14 +27,16 @@ void BlockRegionReplicator::createCollideData(CollisionDetect*, World*, WCoord c
 {
 }
 
+// ---- getRenderType @ 006d8af8
 undefined4 BlockRegionReplicator::getRenderType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
+// ---- hasContainer @ 006d8af4
 undefined4 BlockRegionReplicator::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockRegionReplicator::onBlockAdded(World*, WCoord const&)
@@ -45,8 +47,10 @@ void BlockRegionReplicator::onBlockRemoved(World*, WCoord const&, int, int)
 {
 }
 
-void BlockRegionReplicator::onNotify(World*, WCoord const&, int)
+// ---- onNotify @ 006d8b00
+void BlockRegionReplicator::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
 }
 
 undefined4 BlockRegionReplicator::coverNeighbor(int, SolidBlockMaterial*, int, DirectionType)

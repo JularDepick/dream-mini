@@ -15,27 +15,32 @@ int BlockActorModel::getClassName() const
   return (int)0;
 }
 
-void BlockActorModel::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+// ---- createBlockMesh @ 00d90bc0
+void BlockActorModel::createBlockMesh(BaseSection* arg1, WCoord const& arg2, SectionMesh* arg3)
 {
+  return;
 }
 
 void BlockActorModel::createCollideData(CollisionDetect*, World*, WCoord const&)
 {
 }
 
+// ---- isOpaqueCube @ 00d90ba8
 undefined4 BlockActorModel::isOpaqueCube()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getRenderType @ 00d90bb4
 undefined4 BlockActorModel::getRenderType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
+// ---- hasContainer @ 00d90bb8
 undefined4 BlockActorModel::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockActorModel::onBlockRemoved(World*, WCoord const&, int, int)
@@ -61,9 +66,10 @@ undefined4 BlockActorModel::coverNeighbor(int, SolidBlockMaterial*, int, Directi
   return (undefined4)0;
 }
 
+// ---- getDrawType @ 00d90bac
 undefined4 BlockActorModel::getDrawType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
 int * BlockActorModel::newObject()

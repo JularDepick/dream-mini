@@ -15,9 +15,10 @@ int BlockPiecePlaque::getClassName() const
   return (int)0;
 }
 
+// ---- hasContainer @ 006d26c8
 undefined4 BlockPiecePlaque::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockPiecePlaque::createContainer(World*, WCoord const&)

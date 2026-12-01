@@ -127,8 +127,10 @@ void EffectManager::setParticleEffectScale(char const*, WCoord const&, float)
 {
 }
 
-void EffectManager::stopActorSound(ClientActor*, char const*, bool)
+// ---- stopActorSound @ 009a1930
+void EffectManager::stopActorSound(ClientActor* arg1, char const* arg2, bool arg3)
 {
+  return;
 }
 
 void EffectManager::stopAllSoundEffects()

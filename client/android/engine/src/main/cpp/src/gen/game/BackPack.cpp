@@ -141,9 +141,10 @@ undefined4 BackPack::getCurCraftId(int)
   return (undefined4)0;
 }
 
+// ---- getCurCraftIdsNum @ 009c2f40
 int BackPack::getCurCraftIdsNum()
 {
-  return (int)0;
+  return ((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xb4))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xb0))))) >> (int32_t)(2));
 }
 
 int BackPack::getEmptyBagIndex()
@@ -375,8 +376,10 @@ void BackPack::updateProductContainer(int)
 {
 }
 
+// ---- validateItems @ 009c1b68
 void BackPack::validateItems()
 {
+  return;
 }
 
 static_assert(sizeof(BackPack_layout32) == 768, "sizeof mismatch for BackPack");

@@ -39,19 +39,22 @@ undefined4 BlockLeafPile::canAttachedToMecha(int, DirectionType, int, int)
   return (undefined4)0;
 }
 
-uint BlockLeafPile::getPlacedFace(int)
+// ---- getPlacedFace @ 00dab730
+uint BlockLeafPile::getPlacedFace(int arg1)
 {
-  return (uint)0;
+  return 4;
 }
 
+// ---- isFarHide @ 00dab72c
 undefined4 BlockLeafPile::isFarHide()
 {
-  return (undefined4)0;
+  return 1;
 }
 
-undefined4 BlockLeafPile::getPieceDir(int)
+// ---- getPieceDir @ 00dab750
+undefined4 BlockLeafPile::getPieceDir(int arg1)
 {
-  return (undefined4)0;
+  return (arg1 & 3);
 }
 
 int * BlockLeafPile::newObject()

@@ -23,9 +23,10 @@ void WorldStorageBox::afterChangeGrid(int)
 {
 }
 
-undefined4 WorldStorageBox::canPutItem(int)
+// ---- canPutItem @ 0071c9d8
+undefined4 WorldStorageBox::canPutItem(int arg1)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void WorldStorageBox::onAttachUI()
@@ -64,14 +65,16 @@ void WorldStorageBox::leaveWorld()
 {
 }
 
+// ---- getObjType @ 0071c8b0
 undefined4 WorldStorageBox::getObjType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- getUnionType @ 0071c8b4
 undefined4 WorldStorageBox::getUnionType()
 {
-  return (undefined4)0;
+  return 4;
 }
 
 undefined4 WorldStorageBox::save(flatbuffers::FlatBufferBuilder&)
@@ -133,9 +136,10 @@ void WorldStorageBox::removeItemByCount(int, int)
 {
 }
 
+// ---- getGridNum @ 0071c8b8
 undefined4 WorldStorageBox::getGridNum()
 {
-  return (undefined4)0;
+  return 0x1e;
 }
 
 void WorldStorageBox::append(WorldStorageBox*)

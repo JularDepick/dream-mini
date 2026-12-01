@@ -23,19 +23,22 @@ void BlockTransferCore::createBlockMesh(BaseSection*, WCoord const&, SectionMesh
 {
 }
 
+// ---- getRenderType @ 006f05fc
 undefined4 BlockTransferCore::getRenderType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
-uint BlockTransferCore::canBlocksMovement(World*, WCoord const&)
+// ---- canBlocksMovement @ 006f0604
+uint BlockTransferCore::canBlocksMovement(World* arg1, WCoord const& arg2)
 {
-  return (uint)0;
+  return 0;
 }
 
+// ---- hasContainer @ 006f05f8
 undefined4 BlockTransferCore::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockTransferCore::createContainer(World*, WCoord const&)
@@ -68,9 +71,10 @@ void BlockTransferCore::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
 }
 
+// ---- getDrawType @ 006f0600
 undefined4 BlockTransferCore::getDrawType()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined4 BlockTransferCore::getGeomMtl(BaseSection*, WCoord const&)

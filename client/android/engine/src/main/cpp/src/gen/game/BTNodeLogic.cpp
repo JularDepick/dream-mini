@@ -47,9 +47,10 @@ undefined4 BTNodeLogic::RemoveChild(BTNodeBase*)
   return (undefined4)0;
 }
 
+// ---- MaxChildren @ 00fbe9d8
 undefined4 BTNodeLogic::MaxChildren()
 {
-  return (undefined4)0;
+  return 0x32;
 }
 
 undefined4 BTNodeLogic::CheckChild(BTNodeBase*)

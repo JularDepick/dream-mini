@@ -27,9 +27,10 @@ void VehicleAssembleLocoMotion::update(float)
 {
 }
 
+// ---- handleWaterMovement @ 00d7e654
 uint VehicleAssembleLocoMotion::handleWaterMovement()
 {
-  return (uint)0;
+  return 0;
 }
 
 void VehicleAssembleLocoMotion::doBlockCollision()

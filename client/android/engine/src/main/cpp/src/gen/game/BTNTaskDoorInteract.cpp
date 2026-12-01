@@ -28,9 +28,10 @@ bool BTNTaskDoorInteract::ActivateCondition(BTNodeRunData const&)
   return (bool)0;
 }
 
-bool BTNTaskDoorInteract::RunBefore(BTNodeRunData const&)
+// ---- RunBefore @ 00fc3694
+bool BTNTaskDoorInteract::RunBefore(BTNodeRunData const& arg1)
 {
-  return (bool)0;
+  return 1;
 }
 
 undefined4 BTNTaskDoorInteract::RunActive(BTNodeRunData const&)

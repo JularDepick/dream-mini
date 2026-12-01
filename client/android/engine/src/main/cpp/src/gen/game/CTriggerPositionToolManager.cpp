@@ -65,9 +65,10 @@ void CTriggerPositionToolManager::Init(int arg1)
   return;
 }
 
+// ---- IsNeedSave @ 00b1898c
 undefined1 CTriggerPositionToolManager::IsNeedSave()
 {
-  return (undefined1)0;
+  return (*(unsigned char *)((char *)(const void *)this + 0x40));
 }
 
 void CTriggerPositionToolManager::LoadFromFlatBuffer()
@@ -108,9 +109,10 @@ int CTriggerPositionToolManager::getCount()
   return (int)0;
 }
 
+// ---- getNameIndex @ 00b189ec
 undefined4 CTriggerPositionToolManager::getNameIndex()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xc));
 }
 
 int CTriggerPositionToolManager::getPositionByIndex(int, int)

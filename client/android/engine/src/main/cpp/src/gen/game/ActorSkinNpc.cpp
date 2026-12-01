@@ -18,24 +18,28 @@ void ActorSkinNpc::load(void const*, int)
 {
 }
 
+// ---- needSaveInChunk @ 00d18990
 undefined4 ActorSkinNpc::needSaveInChunk()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- preventActorSpawning @ 00d189a8
 undefined4 ActorSkinNpc::preventActorSpawning()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- canBeCollidedWith @ 00d18998
 undefined4 ActorSkinNpc::canBeCollidedWith()
 {
-  return (undefined4)0;
+  return ((uint32_t)((*(unsigned int *)((char *)(const void *)this + 0x1c))) >> (uint32_t)(0x1f));
 }
 
+// ---- canBePushed @ 00d189a0
 undefined4 ActorSkinNpc::canBePushed()
 {
-  return (undefined4)0;
+  return ((uint32_t)((*(unsigned int *)((char *)(const void *)this + 0x1c))) >> (uint32_t)(0x1f));
 }
 
 undefined4 ActorSkinNpc::interact(ClientPlayer*, bool, bool)
@@ -43,9 +47,10 @@ undefined4 ActorSkinNpc::interact(ClientPlayer*, bool, bool)
   return (undefined4)0;
 }
 
+// ---- getObjType @ 00d18994
 int ActorSkinNpc::getObjType()
 {
-  return (undefined4)0;
+  return 0x45;
 }
 
 undefined4 ActorSkinNpc::init(int)

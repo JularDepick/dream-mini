@@ -28,9 +28,10 @@ undefined4 BlockFlowerPot::onTrigger(World*, WCoord const&, DirectionType, Clien
   return (undefined4)0;
 }
 
-undefined4 BlockFlowerPot::convertDataByRotate(int, int)
+// ---- convertDataByRotate @ 00dac590
+undefined4 BlockFlowerPot::convertDataByRotate(int arg1, int arg2)
 {
-  return (undefined4)0;
+  return arg1;
 }
 
 void BlockFlowerPot::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)

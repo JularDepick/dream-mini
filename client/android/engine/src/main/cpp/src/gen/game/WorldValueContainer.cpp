@@ -10,14 +10,16 @@ WorldValueContainer::~WorldValueContainer()
 {
 }
 
+// ---- getObjType @ 0071c924
 undefined4 WorldValueContainer::getObjType()
 {
-  return (undefined4)0;
+  return 0xd;
 }
 
+// ---- getUnionType @ 0071c85c
 undefined4 WorldValueContainer::getUnionType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 WorldValueContainer::save(flatbuffers::FlatBufferBuilder&)

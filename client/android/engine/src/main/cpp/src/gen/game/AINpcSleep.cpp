@@ -35,9 +35,10 @@ void AINpcSleep::update()
 {
 }
 
+// ---- canInterruptedByInteract @ 006b5258
 undefined4 AINpcSleep::canInterruptedByInteract()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined4 AINpcSleep::canSleep(ClientActor*, WCoord&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

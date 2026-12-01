@@ -35,23 +35,28 @@ void ActorAttrib::onDie()
 {
 }
 
+// ---- resetByToggleGameMakerMode @ 00cc04f8
 void ActorAttrib::resetByToggleGameMakerMode()
 {
+  return;
 }
 
-undefined4 ActorAttrib::getMoveSpeed(int)
+// ---- getMoveSpeed @ 00cc054c
+undefined4 ActorAttrib::getMoveSpeed(int arg1)
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getSpeedInAir @ 00cc04fc
 undefined4 ActorAttrib::getSpeedInAir()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getFlySpeed @ 00cc0500
 undefined4 ActorAttrib::getFlySpeed()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void ActorAttrib::addHP(float)

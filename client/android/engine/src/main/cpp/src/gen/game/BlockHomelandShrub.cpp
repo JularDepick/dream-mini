@@ -19,18 +19,20 @@ int BlockHomelandShrub::getClassName() const
   return (int)0;
 }
 
+// ---- getGeomName @ 00dbf33c
 int BlockHomelandShrub::getGeomName()
 {
-  return (int)0;
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0xb0));
 }
 
 void BlockHomelandShrub::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
 }
 
+// ---- hasContainer @ 00dbf334
 undefined4 BlockHomelandShrub::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockHomelandShrub::createContainer(World*, WCoord const&)
@@ -42,9 +44,10 @@ void BlockHomelandShrub::onBlockRemoved(World*, WCoord const&, int, int)
 {
 }
 
+// ---- getDrawType @ 00dbf338
 undefined4 BlockHomelandShrub::getDrawType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockHomelandShrub::createMaterial(char const*)

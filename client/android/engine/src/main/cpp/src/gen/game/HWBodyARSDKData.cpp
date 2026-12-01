@@ -15,9 +15,10 @@ bool HWBodyARSDKData::isUseful()
   return (bool)0;
 }
 
+// ---- getBoneCount @ 00fae924
 undefined4 HWBodyARSDKData::getBoneCount()
 {
-  return (undefined4)0;
+  return 0xf;
 }
 
 void HWBodyARSDKData::copy(HWBodyARSDKData const*)

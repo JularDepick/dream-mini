@@ -19,9 +19,10 @@ int BlockWorksite::getClassName() const
   return (int)0;
 }
 
+// ---- hasContainer @ 006f5754
 undefined4 BlockWorksite::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockWorksite::onBlockRemoved(World*, WCoord const&, int, int)

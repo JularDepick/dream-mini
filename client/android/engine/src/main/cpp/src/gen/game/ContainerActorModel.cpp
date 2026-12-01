@@ -18,9 +18,10 @@ void ContainerActorModel::afterChangeGrid(int)
 {
 }
 
-undefined4 ContainerActorModel::canPutItem(int)
+// ---- canPutItem @ 00dcb5b4
+undefined4 ContainerActorModel::canPutItem(int arg1)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void ContainerActorModel::onAttachUI()
@@ -42,14 +43,16 @@ void ContainerActorModel::leaveWorld()
 {
 }
 
+// ---- getObjType @ 00dcb578
 undefined4 ContainerActorModel::getObjType()
 {
-  return (undefined4)0;
+  return 0x32;
 }
 
+// ---- getUnionType @ 00dcb568
 undefined4 ContainerActorModel::getUnionType()
 {
-  return (undefined4)0;
+  return 0x22;
 }
 
 undefined4 ContainerActorModel::save(flatbuffers::FlatBufferBuilder&)
@@ -62,9 +65,10 @@ undefined4 ContainerActorModel::load(void const*)
   return (undefined4)0;
 }
 
-undefined4 ContainerActorModel::canAddToChunk(Chunk*)
+// ---- canAddToChunk @ 00dcb57c
+undefined4 ContainerActorModel::canAddToChunk(Chunk* arg1)
 {
-  return (undefined4)0;
+  return (arg1 != 0);
 }
 
 undefined4 ContainerActorModel::getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData, _cg_tmpl_google_protobuf_RepeatedField_float)
@@ -88,9 +92,10 @@ void ContainerActorModel::updateDisplay(float)
 {
 }
 
-undefined4 ContainerActorModel::getAttrib(int)
+// ---- getAttrib @ 00dcb56c
+undefined4 ContainerActorModel::getAttrib(int arg1)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void ContainerActorModel::bindCustomAvatar(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, float, float, float, short, short, short)
@@ -102,9 +107,10 @@ undefined4 ContainerActorModel::canEditActorModel()
   return (undefined4)0;
 }
 
+// ---- getBaseIndex @ 00dcb570
 undefined4 ContainerActorModel::getBaseIndex()
 {
-  return (undefined4)0;
+  return 0xffffffffU;
 }
 
 void ContainerActorModel::updateEntity()

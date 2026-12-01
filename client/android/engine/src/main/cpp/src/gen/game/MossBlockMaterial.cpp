@@ -38,14 +38,16 @@ undefined4 MossBlockMaterial::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
+// ---- isDoubleSide @ 006cf35c
 undefined4 MossBlockMaterial::isDoubleSide()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- isFarHide @ 006cf360
 undefined4 MossBlockMaterial::isFarHide()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 MossBlockMaterial::canPlacedOn(int)

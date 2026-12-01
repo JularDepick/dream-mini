@@ -19,14 +19,16 @@ int UnloadBlockMaterial::getClassName() const
   return (int)0;
 }
 
+// ---- getRenderType @ 006c08e0
 undefined4 UnloadBlockMaterial::getRenderType()
 {
-  return (undefined4)0;
+  return 0;
 }
 
-uint UnloadBlockMaterial::canBlocksMovement(World*, WCoord const&)
+// ---- canBlocksMovement @ 006c08d8
+uint UnloadBlockMaterial::canBlocksMovement(World* arg1, WCoord const& arg2)
 {
-  return (uint)0;
+  return 1;
 }
 
 undefined4 UnloadBlockMaterial::coverNeighbor(int, SolidBlockMaterial*, int, DirectionType)

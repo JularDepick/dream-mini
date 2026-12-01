@@ -23,9 +23,10 @@ void AIClimbTree::continueRun()
 {
 }
 
+// ---- isInterruptible @ 006a6408
 undefined4 AIClimbTree::isInterruptible()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void AIClimbTree::start()

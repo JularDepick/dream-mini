@@ -23,9 +23,10 @@ void AIMate::continueRun()
 {
 }
 
+// ---- isInterruptible @ 006b3d64
 undefined4 AIMate::isInterruptible()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 // ---- start @ 006b3d74
@@ -43,19 +44,22 @@ void AIMate::update()
 {
 }
 
+// ---- canInterruptInteract @ 006b3d68
 undefined4 AIMate::canInterruptInteract()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- canInterruptedByInteract @ 006b3d6c
 undefined4 AIMate::canInterruptedByInteract()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getMotionType @ 006b3d70
 undefined4 AIMate::getMotionType()
 {
-  return (undefined4)0;
+  return 0x11;
 }
 
 void AIMate::spawnBaby(ClientActor*)

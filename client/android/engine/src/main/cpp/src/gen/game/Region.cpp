@@ -19,8 +19,10 @@ void Region::findOverlaps(MBP_PairManager&)
 {
 }
 
+// ---- optimizeMemory @ 013156d8
 void Region::optimizeMemory()
 {
+  return;
 }
 
 // ---- prepareBIPPruning @ 013168fc

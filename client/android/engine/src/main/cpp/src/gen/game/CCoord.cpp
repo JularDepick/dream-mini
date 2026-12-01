@@ -16,9 +16,10 @@ CCoord::~CCoord()
 {
 }
 
+// ---- NeedUpdate @ 00f78c50
 undefined4 CCoord::NeedUpdate()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void CCoord::BindToModel(_cg_ns_Ogre_Entity*, char*)

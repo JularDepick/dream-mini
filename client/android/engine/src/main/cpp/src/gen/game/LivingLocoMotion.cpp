@@ -32,9 +32,10 @@ undefined1 LivingLocoMotion::prepareJump(int&)
   return (undefined1)0;
 }
 
-undefined4 LivingLocoMotion::getGravityFactor(bool)
+// ---- getGravityFactor @ 0069f2f0
+undefined4 LivingLocoMotion::getGravityFactor(bool arg1)
 {
-  return (undefined4)0;
+  return 0x3f800000;
 }
 
 void LivingLocoMotion::moveEntityWithHeading(float, float)
@@ -45,19 +46,22 @@ void LivingLocoMotion::collideWithNearbyActors()
 {
 }
 
-undefined4 LivingLocoMotion::checkSeatInWaterSkill(int)
+// ---- checkSeatInWaterSkill @ 0069f2b8
+undefined4 LivingLocoMotion::checkSeatInWaterSkill(int arg1)
 {
-  return (undefined4)0;
+  return 0;
 }
 
-undefined4 LivingLocoMotion::checkCanUpAndDown(float)
+// ---- checkCanUpAndDown @ 0069f2bc
+undefined4 LivingLocoMotion::checkCanUpAndDown(float arg1)
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- isDoingRush @ 0069f2c0
 undefined4 LivingLocoMotion::isDoingRush()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void LivingLocoMotion::UpdateClimbTree()

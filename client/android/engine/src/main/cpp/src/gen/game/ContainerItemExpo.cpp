@@ -22,14 +22,16 @@ void ContainerItemExpo::leaveWorld()
 {
 }
 
+// ---- getObjType @ 00701140
 undefined4 ContainerItemExpo::getObjType()
 {
-  return (undefined4)0;
+  return 0x1a;
 }
 
+// ---- getUnionType @ 00701138
 undefined4 ContainerItemExpo::getUnionType()
 {
-  return (undefined4)0;
+  return 0xd;
 }
 
 undefined4 ContainerItemExpo::save(flatbuffers::FlatBufferBuilder&)

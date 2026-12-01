@@ -10,14 +10,16 @@ WorldStringContainer::~WorldStringContainer()
 {
 }
 
+// ---- getObjType @ 0071c928
 undefined4 WorldStringContainer::getObjType()
 {
-  return (undefined4)0;
+  return 0xe;
 }
 
+// ---- getUnionType @ 0071c860
 undefined4 WorldStringContainer::getUnionType()
 {
-  return (undefined4)0;
+  return 2;
 }
 
 undefined4 WorldStringContainer::save(flatbuffers::FlatBufferBuilder&)
@@ -30,9 +32,10 @@ undefined4 WorldStringContainer::load(void const*)
   return (undefined4)0;
 }
 
+// ---- getText @ 0071c864
 undefined4 WorldStringContainer::getText()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x58));
 }
 
 void WorldStringContainer::setText(char const*)

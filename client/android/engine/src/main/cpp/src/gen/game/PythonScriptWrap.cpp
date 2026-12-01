@@ -10,9 +10,10 @@ PythonScriptWrap::~PythonScriptWrap()
 {
 }
 
-bool PythonScriptWrap::send(char const*)
+// ---- send @ 00f8ccbc
+bool PythonScriptWrap::send(char const* arg1)
 {
-  return (bool)0;
+  return (arg1 != 0);
 }
 
 int PythonScriptWrap::call(char const*, char const*, char const*)
@@ -20,12 +21,16 @@ int PythonScriptWrap::call(char const*, char const*, char const*)
   return (int)0;
 }
 
-void PythonScriptWrap::on_msg(char const*)
+// ---- on_msg @ 00f8ccc4
+void PythonScriptWrap::on_msg(char const* arg1)
 {
+  return;
 }
 
-void PythonScriptWrap::trigger(char const*, char const*)
+// ---- trigger @ 00f8ccc8
+void PythonScriptWrap::trigger(char const* arg1, char const* arg2)
 {
+  return;
 }
 
 undefined4 PythonScriptWrap::CPy_CallScript(char const*)
@@ -33,9 +38,10 @@ undefined4 PythonScriptWrap::CPy_CallScript(char const*)
   return (undefined4)0;
 }
 
+// ---- CPy_Start @ 00f8cd74
 undefined4 PythonScriptWrap::CPy_Start()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void PythonScriptWrap::CPy_Stop()

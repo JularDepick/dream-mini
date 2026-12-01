@@ -22,14 +22,16 @@ void WorldVillagerFlag::leaveWorld()
 {
 }
 
+// ---- getObjType @ 0071c91c
 undefined4 WorldVillagerFlag::getObjType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- getUnionType @ 0071c920
 undefined4 WorldVillagerFlag::getUnionType()
 {
-  return (undefined4)0;
+  return 0x30;
 }
 
 undefined4 WorldVillagerFlag::save(flatbuffers::FlatBufferBuilder&)

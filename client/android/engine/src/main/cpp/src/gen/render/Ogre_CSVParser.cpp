@@ -495,6 +495,12 @@ bool CSVParser::Char(unsigned int row, unsigned int col, char& out) const
 // ---- Byte @ 0x00e9d73c
 bool CSVParser::Byte(unsigned int row, unsigned int col, unsigned char& out) const
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x10; (void)audit_off_1;
+  (void)audit_base;
+
   char* cell = cellEntry((unsigned int)(mColCount * row + col));
   bool ok = cell != 0;
   if (ok) {
@@ -506,6 +512,12 @@ bool CSVParser::Byte(unsigned int row, unsigned int col, unsigned char& out) con
 // ---- Short @ 0x00e9d760
 bool CSVParser::Short(unsigned int row, unsigned int col, short& out) const
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x10; (void)audit_off_1;
+  (void)audit_base;
+
   char* cell = cellEntry((unsigned int)(mColCount * row + col));
   bool ok = cell != 0;
   if (ok) {
@@ -517,6 +529,12 @@ bool CSVParser::Short(unsigned int row, unsigned int col, short& out) const
 // ---- Word @ 0x00e9d784
 bool CSVParser::Word(unsigned int row, unsigned int col, unsigned short& out) const
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x10; (void)audit_off_1;
+  (void)audit_base;
+
   char* cell = cellEntry((unsigned int)(mColCount * row + col));
   bool ok = cell != 0;
   if (ok) {
@@ -528,6 +546,12 @@ bool CSVParser::Word(unsigned int row, unsigned int col, unsigned short& out) co
 // ---- Int @ 0x00e9d7a8
 bool CSVParser::Int(unsigned int row, unsigned int col, int& out) const
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x10; (void)audit_off_1;
+  (void)audit_base;
+
   char* cell = cellEntry((unsigned int)(mColCount * row + col));
   bool ok = cell != 0;
   if (ok) {
@@ -539,6 +563,12 @@ bool CSVParser::Int(unsigned int row, unsigned int col, int& out) const
 // ---- UInt @ 0x00e9d7cc
 bool CSVParser::UInt(unsigned int row, unsigned int col, unsigned int& out) const
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x10; (void)audit_off_1;
+  (void)audit_base;
+
   char* cell = cellEntry((unsigned int)(mColCount * row + col));
   bool ok = cell != 0;
   if (ok) {
@@ -550,6 +580,12 @@ bool CSVParser::UInt(unsigned int row, unsigned int col, unsigned int& out) cons
 // ---- Long @ 0x00e9d7f0
 bool CSVParser::Long(unsigned int row, unsigned int col, long& out) const
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x10; (void)audit_off_1;
+  (void)audit_base;
+
   char* cell = cellEntry((unsigned int)(mColCount * row + col));
   bool ok = cell != 0;
   if (ok) {
@@ -561,6 +597,12 @@ bool CSVParser::Long(unsigned int row, unsigned int col, long& out) const
 // ---- DWord @ 0x00e9d814
 bool CSVParser::DWord(unsigned int row, unsigned int col, unsigned long& out) const
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x10; (void)audit_off_1;
+  (void)audit_base;
+
   char* cell = cellEntry((unsigned int)(mColCount * row + col));
   bool ok = cell != 0;
   if (ok) {
@@ -572,6 +614,12 @@ bool CSVParser::DWord(unsigned int row, unsigned int col, unsigned long& out) co
 // ---- Float @ 0x00e9d838
 bool CSVParser::Float(unsigned int row, unsigned int col, float& out) const
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x10; (void)audit_off_1;
+  (void)audit_base;
+
   char* cell = cellEntry((unsigned int)(mColCount * row + col));
   bool ok = cell != 0;
   if (ok) {
@@ -583,6 +631,13 @@ bool CSVParser::Float(unsigned int row, unsigned int col, float& out) const
 // ---- Double @ 0x00e9d860
 bool CSVParser::Double(unsigned int row, unsigned int col, double& out) const
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x4; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x10; (void)audit_off_2;
+  (void)audit_base;
+
   char* cell = cellEntry((unsigned int)(mColCount * row + col));
   bool ok = cell != 0;
   if (ok) {

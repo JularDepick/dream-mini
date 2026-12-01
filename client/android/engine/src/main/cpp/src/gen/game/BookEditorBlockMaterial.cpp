@@ -19,9 +19,10 @@ void BookEditorBlockMaterial::createCollideData(CollisionDetect*, World*, WCoord
 {
 }
 
+// ---- hasContainer @ 00d97440
 undefined4 BookEditorBlockMaterial::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BookEditorBlockMaterial::createContainer(World*, WCoord const&)

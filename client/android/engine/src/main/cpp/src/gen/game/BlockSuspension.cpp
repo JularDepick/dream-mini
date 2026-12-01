@@ -37,18 +37,20 @@ void BlockSuspension::createCollideData(CollisionDetect*, World*, WCoord const&)
 {
 }
 
+// ---- getRenderType @ 006eb878
 undefined4 BlockSuspension::getRenderType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
 void BlockSuspension::hasSolidTopSurface(int)
 {
 }
 
+// ---- hasContainer @ 006eb874
 undefined4 BlockSuspension::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockSuspension::createContainer(World*, WCoord const&)

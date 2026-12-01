@@ -18,14 +18,16 @@ void WorldGiantTotemContainer::leaveWorld()
 {
 }
 
+// ---- getObjType @ 00dd6d30
 undefined4 WorldGiantTotemContainer::getObjType()
 {
-  return (undefined4)0;
+  return 0x19;
 }
 
+// ---- getUnionType @ 00dd6d2c
 undefined4 WorldGiantTotemContainer::getUnionType()
 {
-  return (undefined4)0;
+  return 0x17;
 }
 
 undefined4 WorldGiantTotemContainer::save(flatbuffers::FlatBufferBuilder&)

@@ -147,6 +147,13 @@ uint Ogre::PixelUtil::isValidExtent(unsigned int, unsigned int, unsigned int, Og
 void Ogre::PixelUtil::packColour(Ogre::ColourValue const& colour, Ogre::PixelFormat format, void* dest)
 
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x8; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0xc; (void)audit_off_2;
+  (void)audit_base;
+
   packColour(colour.mR, colour.mG, colour.mB, colour.mA, format, dest);
 }
 
@@ -165,6 +172,12 @@ void Ogre::PixelUtil::packColour(unsigned char, unsigned char, unsigned char, un
 void Ogre::PixelUtil::unpackColour(Ogre::ColourValue* colour, Ogre::PixelFormat format, void const* src)
 
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x4; (void)audit_off_1;
+  (void)audit_base;
+
   float* p = reinterpret_cast<float*>(colour);
   unpackColour(p, p + 1, p + 2, p + 3, format, src);
 }

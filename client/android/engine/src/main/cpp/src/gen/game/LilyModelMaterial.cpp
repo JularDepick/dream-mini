@@ -33,9 +33,10 @@ undefined4 LilyModelMaterial::canAttachedToMecha(int, DirectionType, int, int)
   return (undefined4)0;
 }
 
+// ---- getDrawType @ 00dc70bc
 undefined4 LilyModelMaterial::getDrawType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void LilyModelMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)

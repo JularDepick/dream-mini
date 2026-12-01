@@ -44,9 +44,10 @@ void AIFishBeg::update()
 {
 }
 
+// ---- getMotionType @ 006ad770
 undefined4 AIFishBeg::getMotionType()
 {
-  return (undefined4)0;
+  return 0xb;
 }
 
 undefined4 AIFishBeg::canAttrackMe(ClientPlayer*)

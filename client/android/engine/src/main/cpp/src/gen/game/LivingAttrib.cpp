@@ -31,9 +31,10 @@ void LivingAttrib::onDie()
 {
 }
 
+// ---- getSpeedInAir @ 00cc0564
 undefined4 LivingAttrib::getSpeedInAir()
 {
-  return (undefined4)0;
+  return 0x40000000;
 }
 
 undefined4 LivingAttrib::getFlySpeed()
@@ -45,20 +46,28 @@ void LivingAttrib::clearrevive(int)
 {
 }
 
-void LivingAttrib::staminaUsed(float)
+// ---- staminaUsed @ 00cc0504
+void LivingAttrib::staminaUsed(float arg1)
 {
+  return;
 }
 
-void LivingAttrib::dropEquipItemsToChest(int)
+// ---- dropEquipItemsToChest @ 00cc0508
+void LivingAttrib::dropEquipItemsToChest(int arg1)
 {
+  return;
 }
 
-void LivingAttrib::ApplyWeaponEnchantEffect(ActorBody*)
+// ---- ApplyWeaponEnchantEffect @ 00cc050c
+void LivingAttrib::ApplyWeaponEnchantEffect(ActorBody* arg1)
 {
+  return;
 }
 
+// ---- SyncWeaponEnchantEffect @ 00cc0510
 void LivingAttrib::SyncWeaponEnchantEffect()
 {
+  return;
 }
 
 undefined4 LivingAttrib::getKnockback(ATTACK_TYPE, ATTACK_TARGET_TYPE)
@@ -241,9 +250,10 @@ undefined4 * LivingAttrib::getBuffInfo(int)
   return 0;
 }
 
+// ---- getBuffNum @ 00cc130c
 int LivingAttrib::getBuffNum()
 {
-  return (int)0;
+  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x74))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x70))))) >> (int32_t)(3)) * (-(0x55555555)));
 }
 
 int LivingAttrib::getBuffNumById(int)
@@ -336,9 +346,10 @@ char LivingAttrib::isActionDisabled()
   return (char)0;
 }
 
+// ---- isNewStatus @ 00cc1dc8
 undefined4 LivingAttrib::isNewStatus()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 int LivingAttrib::manageShieldLife(float)

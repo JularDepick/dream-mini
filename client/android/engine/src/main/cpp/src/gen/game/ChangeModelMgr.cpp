@@ -71,8 +71,10 @@ void ChangeModelMgr::changeSkinModelActor(ActorBody*, _cg_tmpl_std_basic_string_
 {
 }
 
+// ---- checkDownModel @ 00a69098
 void ChangeModelMgr::checkDownModel()
 {
+  return;
 }
 
 void ChangeModelMgr::load(long long)
@@ -87,8 +89,10 @@ void ChangeModelMgr::requestModel(_cg_tmpl_std_basic_string_char_std_char_traits
 {
 }
 
+// ---- save @ 00a6a110
 void ChangeModelMgr::save()
 {
+  return;
 }
 
 void ChangeModelMgr::saveAvatorDataInMap(long long, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

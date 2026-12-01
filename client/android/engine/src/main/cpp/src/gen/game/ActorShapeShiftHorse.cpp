@@ -31,9 +31,10 @@ void ActorShapeShiftHorse::update(float)
 {
 }
 
+// ---- isForceTrack @ 00d14f3c
 undefined4 ActorShapeShiftHorse::isForceTrack()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 // ---- moveToPosition @ 00d14f40
@@ -58,13 +59,16 @@ undefined4 ActorShapeShiftHorse::getRunWalkFactor()
   return (undefined4)0;
 }
 
+// ---- getObjType @ 00d14f38
 int ActorShapeShiftHorse::getObjType()
 {
-  return (undefined4)0;
+  return 0x38;
 }
 
+// ---- motionHasChange @ 00d14f80
 void ActorShapeShiftHorse::motionHasChange()
 {
+  return;
 }
 
 undefined4 ActorShapeShiftHorse::newLocoMotion()

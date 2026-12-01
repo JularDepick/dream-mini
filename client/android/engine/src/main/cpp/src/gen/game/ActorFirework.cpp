@@ -26,14 +26,16 @@ void ActorFirework::update(float)
 {
 }
 
+// ---- needWalkEffects @ 00cf242c
 undefined4 ActorFirework::needWalkEffects()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- canBeCollidedWith @ 00cf2430
 undefined4 ActorFirework::canBeCollidedWith()
 {
-  return (undefined4)0;
+  return ((uint32_t)((*(unsigned int *)((char *)(const void *)this + 0x1c))) >> (uint32_t)(0x1f));
 }
 
 void ActorFirework::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
@@ -44,9 +46,10 @@ void ActorFirework::onDie()
 {
 }
 
+// ---- getObjType @ 00cf2428
 int ActorFirework::getObjType()
 {
-  return (undefined4)0;
+  return 0x14;
 }
 
 int ActorFirework::create(World*, ClientActor*, int, int)

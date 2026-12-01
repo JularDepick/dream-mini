@@ -15,9 +15,10 @@ int BlockWeatherForecast::getClassName() const
   return (int)0;
 }
 
+// ---- getTickRandomly @ 006f2f54
 undefined4 BlockWeatherForecast::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockWeatherForecast::onBlockAdded(World*, WCoord const&)

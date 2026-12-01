@@ -51,9 +51,10 @@ undefined4 TrapDoorMaterial::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
+// ---- getDrawType @ 006f0c94
 undefined4 TrapDoorMaterial::getDrawType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 * TrapDoorMaterial::getPhisicMeshBit(BaseSection*, WCoord const&)

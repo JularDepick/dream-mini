@@ -37,28 +37,32 @@ undefined4 FlatPieceMaterial::canAttachedToMecha(int, DirectionType, int, int)
   return (undefined4)0;
 }
 
-uint FlatPieceMaterial::getPlacedFace(int)
+// ---- getPlacedFace @ 006cf338
+uint FlatPieceMaterial::getPlacedFace(int arg1)
 {
-  return (uint)0;
+  return (arg1 & 7);
 }
 
 void FlatPieceMaterial::getRenderColor()
 {
 }
 
+// ---- isDoubleSide @ 006d26b4
 undefined4 FlatPieceMaterial::isDoubleSide()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- isFarHide @ 006d26b8
 undefined4 FlatPieceMaterial::isFarHide()
 {
-  return (undefined4)0;
+  return 0;
 }
 
-undefined4 FlatPieceMaterial::getPieceDir(int)
+// ---- getPieceDir @ 006cf34c
+undefined4 FlatPieceMaterial::getPieceDir(int arg1)
 {
-  return (undefined4)0;
+  return 2;
 }
 
 static_assert(sizeof(FlatPieceMaterial_layout32) == 324, "sizeof mismatch for FlatPieceMaterial");

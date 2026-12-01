@@ -35,19 +35,22 @@ int NoticeManager::getInstance()
   return (int)0;
 }
 
+// ---- getInterval @ 00b01b44
 undefined4 NoticeManager::getInterval()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x14));
 }
 
+// ---- getShowCount @ 00b01b4c
 undefined4 NoticeManager::getShowCount()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x10));
 }
 
+// ---- getType @ 00b01968
 undefined4 NoticeManager::getType()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x8));
 }
 
 void NoticeManager::setCaptainCode(int)

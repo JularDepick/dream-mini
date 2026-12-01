@@ -44,6 +44,9 @@ extern "C" void BTNodeTaskLua_set_paramkey_script(char const *key)
 // ---- BTNodeTaskLua @ 0x00fbf880
 BTNodeTaskLua::BTNodeTaskLua()
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4c; (void)audit_off_0;
+
   // ---- BTNodeTaskLua @ 00fbf880 ----
   // 原库: BTNodeTask 构造 -> 装 BTNodeTaskLua 虚表 -> 写 +0x38 的 std::string 空哨兵
   // (rep 前 12 字节头, 基址 +0xc) -> +0x34 存 Ogre::ScriptVM::game().

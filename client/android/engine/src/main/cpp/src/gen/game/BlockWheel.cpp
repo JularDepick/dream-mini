@@ -19,14 +19,16 @@ int BlockWheel::getClassName() const
   return (int)0;
 }
 
+// ---- getRenderType @ 006f3da8
 undefined4 BlockWheel::getRenderType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
+// ---- hasContainer @ 006f3da4
 undefined4 BlockWheel::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockWheel::onBlockAdded(World*, WCoord const&)

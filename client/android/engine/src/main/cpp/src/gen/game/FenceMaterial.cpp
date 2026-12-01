@@ -23,18 +23,20 @@ void FenceMaterial::createPickData(CollisionDetect*, World*, WCoord const&)
 {
 }
 
-uint FenceMaterial::canBlocksMovement(World*, WCoord const&)
+// ---- canBlocksMovement @ 006c2d40
+uint FenceMaterial::canBlocksMovement(World* arg1, WCoord const& arg2)
 {
-  return (uint)0;
+  return 1;
 }
 
 void FenceMaterial::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
 {
 }
 
+// ---- hasActorCollidedWithBlockLogic @ 006c2d44
 undefined4 FenceMaterial::hasActorCollidedWithBlockLogic()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 FenceMaterial::onActorCollidedWithBlock(World*, WCoord const&, ClientActor*)
@@ -54,14 +56,16 @@ void FenceMaterial::getProtoBlockGeomID(int*, int*)
 {
 }
 
+// ---- getCollideAddHeight @ 006c2d48
 undefined4 FenceMaterial::getCollideAddHeight()
 {
-  return (undefined4)0;
+  return 0xa0;
 }
 
+// ---- singleNeedCross @ 00da9720
 undefined4 FenceMaterial::singleNeedCross()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void FenceMaterial::actorCollide(World*, WCoord const&)

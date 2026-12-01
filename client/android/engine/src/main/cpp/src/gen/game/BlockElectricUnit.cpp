@@ -18,9 +18,10 @@ void BlockElectricUnit::createCollideData(CollisionDetect*, World*, WCoord const
 {
 }
 
+// ---- canProvidePower @ 00da3424
 undefined4 BlockElectricUnit::canProvidePower()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockElectricUnit::blockTick(World*, WCoord const&)
@@ -63,9 +64,10 @@ int BlockElectricUnit::getInputStrength(World*, WCoord const&, int)
   return (int)0;
 }
 
-undefined4 BlockElectricUnit::isPowerStateLocked(World*, WCoord const&, int)
+// ---- isPowerStateLocked @ 00da343c
+undefined4 BlockElectricUnit::isPowerStateLocked(World* arg1, WCoord const& arg2, int arg3)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined1 BlockElectricUnit::canOutputPower(int)
@@ -73,9 +75,10 @@ undefined1 BlockElectricUnit::canOutputPower(int)
   return (undefined1)0;
 }
 
-undefined4 BlockElectricUnit::getOutputPowerStrength(World*, WCoord const&, int)
+// ---- getOutputPowerStrength @ 00da3448
+undefined4 BlockElectricUnit::getOutputPowerStrength(World* arg1, WCoord const& arg2, int arg3)
 {
-  return (undefined4)0;
+  return 0xf;
 }
 
 void BlockElectricUnit::updateOnNeighborChange(World*, WCoord const&, int)

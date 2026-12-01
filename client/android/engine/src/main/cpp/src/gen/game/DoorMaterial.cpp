@@ -65,9 +65,10 @@ void DoorMaterial::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, 
 {
 }
 
+// ---- getDrawType @ 00da1950
 undefined4 DoorMaterial::getDrawType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 * DoorMaterial::getPhisicMeshBit(BaseSection*, WCoord const&)
@@ -105,9 +106,10 @@ uint DoorMaterial::ParseDoorDataInVehicle(VehicleWorld*, WCoord const&, bool&, b
   return (uint)0;
 }
 
-uint DoorMaterial::isOpen(int)
+// ---- isOpen @ 00da2318
+uint DoorMaterial::isOpen(int arg1)
 {
-  return (uint)0;
+  return ((uint32_t)(((uint32_t)(uintptr_t)this & 0xf)) >> (uint32_t)(3));
 }
 
 undefined4 DoorMaterial::newObject()

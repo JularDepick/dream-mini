@@ -152,9 +152,10 @@ int CustomModelMgr::genActorTexture(_cg_tmpl_std_basic_string_char_std_char_trai
   return (int)0;
 }
 
+// ---- getActorBody @ 0073cdc8
 undefined4 CustomModelMgr::getActorBody()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x1d0));
 }
 
 int * CustomModelMgr::getActorEntity(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_std_vector_CustomAvatarModelData_std_allocator_CustomAvatarModelData_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_std_vector_CustomAvatarModelData_std_allocator_CustomAvatarModelData)
@@ -167,14 +168,16 @@ undefined4 CustomModelMgr::getAvatarModel(_cg_tmpl_std_basic_string_char_std_cha
   return (undefined4)0;
 }
 
+// ---- getCurEditActorModelType @ 0073cf88
 undefined4 CustomModelMgr::getCurEditActorModelType()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x1bc));
 }
 
+// ---- getCurEditActorSkinDisplay @ 0073cf90
 undefined1 CustomModelMgr::getCurEditActorSkinDisplay()
 {
-  return (undefined1)0;
+  return (*(unsigned char *)((char *)(const void *)this + 0x1c8));
 }
 
 // ---- getCurEditActorTemplateInfo @ 0073c944
@@ -235,9 +238,10 @@ undefined4 CustomModelMgr::getCustomItemID(_cg_tmpl_std_basic_string_char_std_ch
   return (undefined4)0;
 }
 
+// ---- getCustomItemNum @ 007457e4
 int CustomModelMgr::getCustomItemNum()
 {
-  return (int)0;
+  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xc))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8))))) >> (int32_t)(3)) * (-(0x55555555)));
 }
 
 undefined4 CustomModelMgr::getCustomModel(int, int)

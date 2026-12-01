@@ -28,9 +28,10 @@ void BlockBonfire::createCollideData(CollisionDetect*, World*, WCoord const&)
 {
 }
 
+// ---- hasContainer @ 00d95898
 undefined4 BlockBonfire::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockBonfire::createContainer(World*, WCoord const&)
@@ -38,9 +39,10 @@ undefined4 BlockBonfire::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
+// ---- getTickRandomly @ 00d9588c
 undefined4 BlockBonfire::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockBonfire::blockTick(World*, WCoord const&)
@@ -51,14 +53,16 @@ void BlockBonfire::onPlayRandEffect(World*, WCoord const&)
 {
 }
 
+// ---- getTickInterval @ 00d95890
 undefined4 BlockBonfire::getTickInterval()
 {
-  return (undefined4)0;
+  return 0x1e;
 }
 
+// ---- canTickImmediate @ 00d95894
 undefined4 BlockBonfire::canTickImmediate()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void BlockBonfire::onBlockAdded(World*, WCoord const&)
@@ -97,9 +101,10 @@ void BlockBonfire::getProtoBlockGeomID(int*, int*)
 {
 }
 
+// ---- getCollideAddHeight @ 00d958f0
 undefined4 BlockBonfire::getCollideAddHeight()
 {
-  return (undefined4)0;
+  return 0x32;
 }
 
 uint BlockBonfire::canBlockCatchFire(WorldProxy*, WCoord const&)
@@ -112,9 +117,10 @@ uint BlockBonfire::canBlockCatchFire(int)
   return (uint)0;
 }
 
-undefined4 BlockBonfire::canNeighborBurn(WorldProxy*, WCoord const&)
+// ---- canNeighborBurn @ 00d963d8
+undefined4 BlockBonfire::canNeighborBurn(WorldProxy* arg1, WCoord const& arg2)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined4 BlockBonfire::newObject()

@@ -14,17 +14,20 @@ AITransfiguration::~AITransfiguration()
 {
 }
 
+// ---- willRun @ 006be068
 undefined4 AITransfiguration::willRun()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void AITransfiguration::continueRun()
 {
 }
 
+// ---- reset @ 006be074
 void AITransfiguration::reset()
 {
+  return;
 }
 
 void AITransfiguration::update()

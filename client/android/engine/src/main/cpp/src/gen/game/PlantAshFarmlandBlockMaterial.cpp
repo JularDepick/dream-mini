@@ -24,9 +24,10 @@ undefined4 PlantAshFarmlandBlockMaterial::getDestroyTexture(Block*, BlockTexDesc
   return (undefined4)0;
 }
 
+// ---- getRenderType @ 006d2874
 undefined4 PlantAshFarmlandBlockMaterial::getRenderType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
 void PlantAshFarmlandBlockMaterial::onBlockAdded(World*, WCoord const&)

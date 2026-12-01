@@ -27,9 +27,10 @@ void BlockReflectMirror::createCollideData(CollisionDetect*, World*, WCoord cons
 {
 }
 
+// ---- hasContainer @ 006d8600
 undefined4 BlockReflectMirror::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockReflectMirror::onBlockAdded(World*, WCoord const&)

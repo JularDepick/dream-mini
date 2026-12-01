@@ -23,14 +23,16 @@ void HomlandPlantContainer::leaveWorld()
 {
 }
 
+// ---- getObjType @ 00dd7448
 undefined4 HomlandPlantContainer::getObjType()
 {
-  return (undefined4)0;
+  return 0x4a;
 }
 
+// ---- getUnionType @ 00dd744c
 undefined4 HomlandPlantContainer::getUnionType()
 {
-  return (undefined4)0;
+  return 0x34;
 }
 
 undefined4 HomlandPlantContainer::save(flatbuffers::FlatBufferBuilder&)

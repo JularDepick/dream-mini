@@ -28,9 +28,10 @@ void WallMaterial::getProtoBlockGeomID(int*, int*)
 {
 }
 
+// ---- getCollideAddHeight @ 006f2d6c
 undefined4 WallMaterial::getCollideAddHeight()
 {
-  return (undefined4)0;
+  return 0xa0;
 }
 
 int * WallMaterial::newObject()

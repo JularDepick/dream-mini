@@ -18,14 +18,16 @@ RadioUnitContainer::~RadioUnitContainer()
 {
 }
 
+// ---- getObjType @ 00ddced0
 undefined4 RadioUnitContainer::getObjType()
 {
-  return (undefined4)0;
+  return 0x25;
 }
 
+// ---- getUnionType @ 00ddcec4
 undefined4 RadioUnitContainer::getUnionType()
 {
-  return (undefined4)0;
+  return 0x13;
 }
 
 undefined4 RadioUnitContainer::save(flatbuffers::FlatBufferBuilder&)
@@ -46,9 +48,10 @@ void RadioUnitContainer::onDetachFromMech()
 {
 }
 
+// ---- remoteMarkBlockForUpdate @ 00dd9fec
 undefined4 RadioUnitContainer::remoteMarkBlockForUpdate()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 // ---- setValueInt @ 00ddcec8
@@ -58,9 +61,10 @@ void RadioUnitContainer::setValueInt(int arg1, int arg2)
   return;
 }
 
-undefined4 RadioUnitContainer::getValueInt(int)
+// ---- getValueInt @ 00ddcecc
+undefined4 RadioUnitContainer::getValueInt(int arg1)
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x58));
 }
 
 // ---- setStateValueInt @ 00da579c
@@ -70,9 +74,10 @@ void RadioUnitContainer::setStateValueInt(int arg1)
   return;
 }
 
+// ---- getStateValueInt @ 00da57a0
 undefined4 RadioUnitContainer::getStateValueInt()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x5c));
 }
 
 undefined4 RadioUnitContainer::connectTo(RadioUnitContainer*, int)

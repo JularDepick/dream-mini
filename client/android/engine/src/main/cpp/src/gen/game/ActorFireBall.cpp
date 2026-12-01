@@ -26,9 +26,10 @@ void ActorFireBall::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
 }
 
+// ---- getObjType @ 00cf080c
 int ActorFireBall::getObjType()
 {
-  return (undefined4)0;
+  return 0x20;
 }
 
 void ActorFireBall::initFlySound()

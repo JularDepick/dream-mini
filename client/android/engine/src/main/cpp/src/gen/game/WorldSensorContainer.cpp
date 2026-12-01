@@ -14,9 +14,10 @@ WorldSensorContainer::~WorldSensorContainer()
 {
 }
 
-undefined4 WorldSensorContainer::index2Grid(int)
+// ---- index2Grid @ 00709e90
+undefined4 WorldSensorContainer::index2Grid(int arg1)
 {
-  return (undefined4)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x64))) + ((arg1 - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8)))) * 0x3c));
 }
 
 undefined4 WorldSensorContainer::canPutItem(int)
@@ -50,14 +51,16 @@ undefined4 WorldSensorContainer::addItem(int, int, int, int, int const*, void*, 
   return (undefined4)0;
 }
 
+// ---- getObjType @ 00709e8c
 undefined4 WorldSensorContainer::getObjType()
 {
-  return (undefined4)0;
+  return 0x21;
 }
 
+// ---- getUnionType @ 00709e5c
 undefined4 WorldSensorContainer::getUnionType()
 {
-  return (undefined4)0;
+  return 0xf;
 }
 
 undefined4 WorldSensorContainer::save(flatbuffers::FlatBufferBuilder&)
@@ -97,14 +100,16 @@ void WorldSensorContainer::setSensorValue(int)
 {
 }
 
+// ---- getSensorValue @ 00709e78
 undefined4 WorldSensorContainer::getSensorValue()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x54));
 }
 
+// ---- getGridNum @ 00709e60
 undefined4 WorldSensorContainer::getGridNum()
 {
-  return (undefined4)0;
+  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x68))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x64))))) >> (int32_t)(2)) * (-(0x11111111)));
 }
 
 int WorldSensorContainer::getGridsItemNum()

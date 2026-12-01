@@ -15,9 +15,10 @@ undefined1 PlayerStateActive::getActive()
   return (undefined1)0;
 }
 
+// ---- getNeedSync @ 009815e8
 undefined1 PlayerStateActive::getNeedSync()
 {
-  return (undefined1)0;
+  return (*(unsigned char *)((char *)(const void *)this + 0x6));
 }
 
 void PlayerStateActive::init(PLAYERST_TYPE, bool, bool, bool)

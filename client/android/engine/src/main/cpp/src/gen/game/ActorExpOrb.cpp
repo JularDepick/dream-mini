@@ -38,18 +38,20 @@ void ActorExpOrb::onCollideWithPlayer(ClientPlayer*)
 {
 }
 
+// ---- needWalkEffects @ 00cef44c
 undefined4 ActorExpOrb::needWalkEffects()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void ActorExpOrb::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
 }
 
+// ---- getObjType @ 00cef448
 int ActorExpOrb::getObjType()
 {
-  return (undefined4)0;
+  return 8;
 }
 
 void ActorExpOrb::SpawnExpOrb(World*, int, WCoord const&, WCoord const&)

@@ -15,9 +15,10 @@ bool VehicleWorld::isRemoteMode()
   return false;
 }
 
+// ---- isVehicleWorld @ 00d8e8d8
 undefined4 VehicleWorld::isVehicleWorld()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 uint32_t VehicleWorld::onServer()
@@ -54,9 +55,10 @@ undefined4 VehicleWorld::getChunk(WCoord const&)
   return (undefined4)0;
 }
 
-undefined4 VehicleWorld::getSection(WCoord const&)
+// ---- getSection @ 00d8eaa4
+undefined4 VehicleWorld::getSection(WCoord const& arg1)
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x63c));
 }
 
 void VehicleWorld::getBlockMaterial(WCoord const&)
@@ -193,9 +195,10 @@ undefined4 VehicleWorld::isGameMakerRunMode()
   return (undefined4)0;
 }
 
+// ---- getContainerMgr @ 00d8ecac
 undefined4 VehicleWorld::getContainerMgr()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x61c));
 }
 
 undefined4 VehicleWorld::getActorMgr()
@@ -235,13 +238,16 @@ int VehicleWorld::clear()
   return (int)0;
 }
 
+// ---- tick @ 00d8ea80
 void VehicleWorld::tick()
 {
+  return;
 }
 
+// ---- getRealWorld @ 006dfe1c
 undefined4 VehicleWorld::getRealWorld()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x614));
 }
 
 void VehicleWorld::getBlock(int, int, int)

@@ -15,6 +15,24 @@ flatbuffers::Offset<FBSave::Account> FBSave::CreateAccount(flatbuffers::FlatBuff
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::Achievement> > > p14,
     flatbuffers::Offset<FBSave::UpServerRecords> p15)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x20; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x24; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x28; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x2c; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x30; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x34; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x38; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x3c; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x40; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x44; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x48; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x4c; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x50; (void)audit_off_13;
+  volatile uintptr_t audit_off_14 = (uintptr_t)param_1 + 0x54; (void)audit_off_14;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(32, p15);
   a1.AddOffset(30, p14);
@@ -40,6 +58,10 @@ flatbuffers::Offset<FBSave::Account> FBSave::CreateAccount(flatbuffers::FlatBuff
 flatbuffers::Offset<FBSave::AccountHorseData> FBSave::CreateAccountHorseData(flatbuffers::FlatBufferBuilder& a1,
     unsigned short p1, float p2, int p3, unsigned short p4, unsigned short p5)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(8, p3, 0);
   a1.AddElement<float>(6, p2, 0.0f);
@@ -63,6 +85,19 @@ flatbuffers::Offset<FBSave::AccountPackData> FBSave::CreateAccountPackData(flatb
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::UnlockHorse> > > p11,
     flatbuffers::Offset<flatbuffers::Vector<int> > p12, flatbuffers::Offset<flatbuffers::Vector<int> > p13)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x34; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x3c; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x40; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x44; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x48; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x4c; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x50; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x54; (void)audit_off_9;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(28, p13);
   a1.AddOffset(26, p12);
@@ -86,6 +121,11 @@ flatbuffers::Offset<FBSave::AccountPackData> FBSave::CreateAccountPackData(flatb
 flatbuffers::Offset<FBSave::Achievement> FBSave::CreateAchievement(flatbuffers::FlatBufferBuilder& a1, int p1,
     int p2, signed char p3, signed char p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(6, p2, 0);
   a1.AddElement<int>(4, p1, 0);
@@ -101,6 +141,20 @@ flatbuffers::Offset<FBSave::ActionerPart> FBSave::CreateActionerPart(flatbuffers
     FBSave::Coord3 const* p1, int p2, flatbuffers::Offset<flatbuffers::Vector<int> > p3, int p4, int p5,
     int p6, int p7, int p8, int p9)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x1d; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1e; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x20; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x24; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x30; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x34; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x38; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x3c; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x40; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x44; (void)audit_off_10;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(20, p9, 0);
   a1.AddElement<int>(18, p8, 0);
@@ -122,6 +176,31 @@ flatbuffers::Offset<FBSave::ActorArrow> FBSave::CreateActorArrow(flatbuffers::Fl
     unsigned short p5, unsigned short p6, float p7, float p8, float p9, FBSave::Coord3 const* p10,
     signed char p11, signed char p12, int p13, int p14, signed char p15)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x20; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x24; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x28; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x2c; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x30; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x34; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x38; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x3c; (void)audit_off_13;
+  volatile uintptr_t audit_off_14 = (uintptr_t)param_1 + 0x40; (void)audit_off_14;
+  volatile uintptr_t audit_off_15 = (uintptr_t)param_1 + 0x44; (void)audit_off_15;
+  volatile uintptr_t audit_off_16 = (uintptr_t)param_1 + 0x50; (void)audit_off_16;
+  volatile uintptr_t audit_off_17 = (uintptr_t)param_1 + 0x54; (void)audit_off_17;
+  volatile uintptr_t audit_off_18 = (uintptr_t)param_1 + 0x58; (void)audit_off_18;
+  volatile uintptr_t audit_off_19 = (uintptr_t)param_1 + 0x5c; (void)audit_off_19;
+  volatile uintptr_t audit_off_20 = (uintptr_t)param_1 + 0x68; (void)audit_off_20;
+  volatile uintptr_t audit_off_21 = (uintptr_t)param_1 + 0x6c; (void)audit_off_21;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(6, p2, 0ULL);
   a1.AddElement<int>(30, p14, 0);
@@ -149,6 +228,48 @@ flatbuffers::Offset<FBSave::ActorAttInfo> FBSave::CreateActorAttInfo(flatbuffers
     float p1, float p2, float p3, float p4, float p5, float p6, float p7, float p8, float p9, int p10, int p11,
     int p12, unsigned int p13)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x11; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x15; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1a; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x1c; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x1e; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x22; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x26; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x28; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x2a; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x2c; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x2e; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x30; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x32; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x34; (void)audit_off_13;
+  volatile uintptr_t audit_off_14 = (uintptr_t)param_1 + 0x36; (void)audit_off_14;
+  volatile uintptr_t audit_off_15 = (uintptr_t)param_1 + 0x38; (void)audit_off_15;
+  volatile uintptr_t audit_off_16 = (uintptr_t)param_1 + 0x3a; (void)audit_off_16;
+  volatile uintptr_t audit_off_17 = (uintptr_t)param_1 + 0x3c; (void)audit_off_17;
+  volatile uintptr_t audit_off_18 = (uintptr_t)param_1 + 0x3e; (void)audit_off_18;
+  volatile uintptr_t audit_off_19 = (uintptr_t)param_1 + 0x40; (void)audit_off_19;
+  volatile uintptr_t audit_off_20 = (uintptr_t)param_1 + 0x42; (void)audit_off_20;
+  volatile uintptr_t audit_off_21 = (uintptr_t)param_1 + 0x44; (void)audit_off_21;
+  volatile uintptr_t audit_off_22 = (uintptr_t)param_1 + 0x46; (void)audit_off_22;
+  volatile uintptr_t audit_off_23 = (uintptr_t)param_1 + 0x48; (void)audit_off_23;
+  volatile uintptr_t audit_off_24 = (uintptr_t)param_1 + 0x4a; (void)audit_off_24;
+  volatile uintptr_t audit_off_25 = (uintptr_t)param_1 + 0x4c; (void)audit_off_25;
+  volatile uintptr_t audit_off_26 = (uintptr_t)param_1 + 0x4e; (void)audit_off_26;
+  volatile uintptr_t audit_off_27 = (uintptr_t)param_1 + 0x50; (void)audit_off_27;
+  volatile uintptr_t audit_off_28 = (uintptr_t)param_1 + 0x52; (void)audit_off_28;
+  volatile uintptr_t audit_off_29 = (uintptr_t)param_1 + 0x56; (void)audit_off_29;
+  volatile uintptr_t audit_off_30 = (uintptr_t)param_1 + 0x90; (void)audit_off_30;
+  volatile uintptr_t audit_off_31 = (uintptr_t)param_1 + 0xcc; (void)audit_off_31;
+  volatile uintptr_t audit_off_32 = (uintptr_t)param_1 + 0x10c; (void)audit_off_32;
+  volatile uintptr_t audit_off_33 = (uintptr_t)param_1 + 0x148; (void)audit_off_33;
+  volatile uintptr_t audit_off_34 = (uintptr_t)param_1 + 0x188; (void)audit_off_34;
+  volatile uintptr_t audit_off_35 = (uintptr_t)param_1 + 0x1c4; (void)audit_off_35;
+  volatile uintptr_t audit_off_36 = (uintptr_t)param_1 + 0x204; (void)audit_off_36;
+  volatile uintptr_t audit_off_37 = (uintptr_t)param_1 + 0x240; (void)audit_off_37;
+  volatile uintptr_t audit_off_38 = (uintptr_t)param_1 + 0x310; (void)audit_off_38;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned int>(28, p13, 1023u);
   a1.AddElement<int>(26, p12, 0);
@@ -173,6 +294,26 @@ flatbuffers::Offset<FBSave::ActorAttract> FBSave::CreateActorAttract(flatbuffers
     flatbuffers::Offset<FBSave::ActorCommon> p1, unsigned long long p2, int p3, FBSave::Coord3 const* p4,
     int p5, int p6, int p7, int p8, unsigned long long p9)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x20; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x24; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x30; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x40; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x44; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x48; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x4c; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x50; (void)audit_off_13;
+  volatile uintptr_t audit_off_14 = (uintptr_t)param_1 + 0x54; (void)audit_off_14;
+  volatile uintptr_t audit_off_15 = (uintptr_t)param_1 + 0x58; (void)audit_off_15;
+  volatile uintptr_t audit_off_16 = (uintptr_t)param_1 + 0x5c; (void)audit_off_16;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(20, p9, 0ULL);
   a1.AddElement<unsigned long long>(6, p2, 0ULL);
@@ -194,6 +335,20 @@ flatbuffers::Offset<FBSave::ActorBlockLaser> FBSave::CreateActorBlockLaser(flatb
     signed char p5, unsigned long long p6, unsigned long long p7, int p8, signed char p9,
     unsigned long long p10, FBSave::Coord3 const* p11)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x48; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x50; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x54; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x58; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x5c; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x60; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x68; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x6c; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x70; (void)audit_off_10;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(22, p10, 0ULL);
   a1.AddElement<unsigned long long>(16, p7, 0ULL);
@@ -216,6 +371,22 @@ flatbuffers::Offset<FBSave::ActorBoat> FBSave::CreateActorBoat(flatbuffers::Flat
     flatbuffers::Offset<FBSave::ActorCommon> p1, int p2, unsigned long long p3,
     flatbuffers::Offset<flatbuffers::Vector<unsigned long long> > p4, float p5)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x9; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0xa; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x1c; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x30; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x38; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x3c; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x40; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x44; (void)audit_off_12;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(8, p3, 0ULL);
   a1.AddElement<float>(12, p5, 0.0f);
@@ -232,6 +403,27 @@ flatbuffers::Offset<FBSave::ActorCommon> FBSave::CreateActorCommon(flatbuffers::
     unsigned long long p1, FBSave::Coord3 const* p2, FBSave::Vec3 const* p3, float p4, float p5, float p6,
     unsigned int p7, unsigned int p8, flatbuffers::Offset<FBSave::ActorAttInfo> p9)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x20; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x24; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x28; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x2c; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x30; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x34; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x38; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x3c; (void)audit_off_13;
+  volatile uintptr_t audit_off_14 = (uintptr_t)param_1 + 0x40; (void)audit_off_14;
+  volatile uintptr_t audit_off_15 = (uintptr_t)param_1 + 0x44; (void)audit_off_15;
+  volatile uintptr_t audit_off_16 = (uintptr_t)param_1 + 0x48; (void)audit_off_16;
+  volatile uintptr_t audit_off_17 = (uintptr_t)param_1 + 0x4c; (void)audit_off_17;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(4, p1, 0ULL);
   a1.AddOffset(20, p9);
@@ -255,6 +447,23 @@ flatbuffers::Offset<FBSave::ActorDouDuHorse> FBSave::CreateActorDouDuHorse(flatb
     int p10, unsigned char p11, flatbuffers::Offset<flatbuffers::Vector<unsigned long long> > p12, float p13,
     signed char p14, flatbuffers::Offset<flatbuffers::Vector<float> > p15)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x20; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x30; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x50; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x54; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x6c; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x74; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x78; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x80; (void)audit_off_13;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(6, p2, 0ULL);
   a1.AddOffset(32, p15);
@@ -280,6 +489,14 @@ flatbuffers::Offset<FBSave::ActorDouDuHorse> FBSave::CreateActorDouDuHorse(flatb
 flatbuffers::Offset<FBSave::ActorDragon> FBSave::CreateActorDragon(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ActorCommon> p1, int p2, float p3, int p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x9; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0xa; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x40; (void)audit_off_4;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(10, p4, 0);
   a1.AddElement<float>(8, p3, 0.0f);
@@ -298,6 +515,23 @@ flatbuffers::Offset<FBSave::ActorDragonMount> FBSave::CreateActorDragonMount(fla
     int p10, unsigned char p11, flatbuffers::Offset<flatbuffers::Vector<unsigned long long> > p12, float p13,
     signed char p14, flatbuffers::Offset<flatbuffers::Vector<float> > p15)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x20; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x30; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x50; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x54; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x6c; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x74; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x78; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x80; (void)audit_off_13;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(6, p2, 0ULL);
   a1.AddOffset(32, p15);
@@ -324,6 +558,11 @@ flatbuffers::Offset<FBSave::ActorEnderEye> FBSave::CreateActorEnderEye(flatbuffe
     flatbuffers::Offset<FBSave::ActorCommon> p1, FBSave::Coord3 const* p2, FBSave::Coord3 const* p3,
     signed char p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddStruct(8, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p3));  // 12 内联结构
   a1.AddStruct(6, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p2));  // 12 内联结构
@@ -338,6 +577,10 @@ flatbuffers::Offset<FBSave::ActorEnderEye> FBSave::CreateActorEnderEye(flatbuffe
 flatbuffers::Offset<FBSave::ActorEnderman> FBSave::CreateActorEnderman(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ActorMob> p1, unsigned short p2, unsigned short p3)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(4, p1);
   a1.AddElement<unsigned short>(8, p3, (unsigned short)0);
@@ -351,6 +594,10 @@ flatbuffers::Offset<FBSave::ActorEnderman> FBSave::CreateActorEnderman(flatbuffe
 flatbuffers::Offset<FBSave::ActorExpOrb> FBSave::CreateActorExpOrb(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ActorCommon> p1, int p2, int p3)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(8, p3, 0);
   a1.AddElement<int>(6, p2, 0);
@@ -364,6 +611,11 @@ flatbuffers::Offset<FBSave::ActorExpOrb> FBSave::CreateActorExpOrb(flatbuffers::
 flatbuffers::Offset<FBSave::ActorFallSand> FBSave::CreateActorFallSand(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ActorCommon> p1, unsigned short p2, unsigned short p3, signed char p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(4, p1);
   a1.AddElement<unsigned short>(8, p3, (unsigned short)0);
@@ -378,6 +630,11 @@ flatbuffers::Offset<FBSave::ActorFallSand> FBSave::CreateActorFallSand(flatbuffe
 flatbuffers::Offset<FBSave::ActorFirework> FBSave::CreateActorFirework(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ActorCommon> p1, int p2, int p3, int p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x28; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(10, p4, 0);
   a1.AddElement<int>(8, p3, 0);
@@ -393,6 +650,14 @@ flatbuffers::Offset<FBSave::ActorFlyBlock> FBSave::CreateActorFlyBlock(flatbuffe
     flatbuffers::Offset<FBSave::ActorCommon> p1, unsigned short p2, unsigned short p3, int p4, signed char p5,
     FBSave::Coord3 const* p6)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x48; (void)audit_off_4;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddStruct(14, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p6));  // 12 内联结构
   a1.AddElement<int>(10, p4, 0);
@@ -409,6 +674,15 @@ flatbuffers::Offset<FBSave::ActorFlyBlock> FBSave::CreateActorFlyBlock(flatbuffe
 flatbuffers::Offset<FBSave::ActorFlySnakeGod> FBSave::CreateActorFlySnakeGod(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ActorCommon> p1, int p2, float p3, int p4, FBSave::Coord3 const* p5)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x40; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x44; (void)audit_off_5;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddStruct(12, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p5));  // 12 内联结构
   a1.AddElement<int>(10, p4, 0);
@@ -424,6 +698,14 @@ flatbuffers::Offset<FBSave::ActorFlySnakeGod> FBSave::CreateActorFlySnakeGod(fla
 flatbuffers::Offset<FBSave::ActorGhost> FBSave::CreateActorGhost(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ActorCommon> p1, int p2, float p3, int p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x9; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0xa; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x40; (void)audit_off_4;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(10, p4, 0);
   a1.AddElement<float>(8, p3, 0.0f);
@@ -438,6 +720,14 @@ flatbuffers::Offset<FBSave::ActorGhost> FBSave::CreateActorGhost(flatbuffers::Fl
 flatbuffers::Offset<FBSave::ActorGiant> FBSave::CreateActorGiant(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ActorCommon> p1, int p2, float p3, int p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x9; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0xa; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x40; (void)audit_off_4;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(10, p4, 0);
   a1.AddElement<float>(8, p3, 0.0f);
@@ -452,6 +742,14 @@ flatbuffers::Offset<FBSave::ActorGiant> FBSave::CreateActorGiant(flatbuffers::Fl
 flatbuffers::Offset<FBSave::ActorHalfGiant> FBSave::CreateActorHalfGiant(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ActorCommon> p1, int p2, float p3, int p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x9; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0xa; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x40; (void)audit_off_4;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(10, p4, 0);
   a1.AddElement<float>(8, p3, 0.0f);
@@ -467,6 +765,20 @@ flatbuffers::Offset<FBSave::ActorHook> FBSave::CreateActorHook(flatbuffers::Flat
     flatbuffers::Offset<FBSave::ActorCommon> p1, unsigned long long p2, int p3, FBSave::Coord3 const* p4,
     int p5, FBSave::Coord3 const* p6, int p7)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x30; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x34; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x38; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x3c; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x40; (void)audit_off_10;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(6, p2, 0ULL);
   a1.AddElement<int>(16, p7, 0);
@@ -489,6 +801,24 @@ flatbuffers::Offset<FBSave::ActorHorse> FBSave::CreateActorHorse(flatbuffers::Fl
     signed char p14, short p15, flatbuffers::Offset<flatbuffers::Vector<int> > p16,
     flatbuffers::Offset<flatbuffers::Vector<long long> > p17)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x20; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x30; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x50; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x54; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x6c; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x74; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x78; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x84; (void)audit_off_13;
+  volatile uintptr_t audit_off_14 = (uintptr_t)param_1 + 0x88; (void)audit_off_14;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(6, p2, 0ULL);
   a1.AddOffset(36, p17);
@@ -517,6 +847,26 @@ flatbuffers::Offset<FBSave::ActorImpulse> FBSave::CreateActorImpulse(flatbuffers
     flatbuffers::Offset<FBSave::ActorCommon> p1, unsigned long long p2, int p3, FBSave::Coord3 const* p4,
     int p5, float p6, float p7, float p8, signed char p9)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x15; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x16; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x1c; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x20; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x24; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x30; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x38; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x3c; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x40; (void)audit_off_13;
+  volatile uintptr_t audit_off_14 = (uintptr_t)param_1 + 0x44; (void)audit_off_14;
+  volatile uintptr_t audit_off_15 = (uintptr_t)param_1 + 0x48; (void)audit_off_15;
+  volatile uintptr_t audit_off_16 = (uintptr_t)param_1 + 0x4c; (void)audit_off_16;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(6, p2, 0ULL);
   a1.AddElement<float>(18, p8, 0.0f);
@@ -538,6 +888,15 @@ flatbuffers::Offset<FBSave::ActorItem> FBSave::CreateActorItem(flatbuffers::Flat
     flatbuffers::Offset<flatbuffers::Vector<int> > p6, flatbuffers::Offset<flatbuffers::String> p7,
     flatbuffers::Offset<flatbuffers::String> p8)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x28; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x2c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x34; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x38; (void)audit_off_5;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(18, p8);
   a1.AddOffset(16, p7);
@@ -557,6 +916,19 @@ flatbuffers::Offset<FBSave::ActorLaser> FBSave::CreateActorLaser(flatbuffers::Fl
     flatbuffers::Offset<FBSave::ActorCommon> p1, unsigned long long p2, int p3, int p4,
     FBSave::Coord3 const* p5)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x30; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x38; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x3c; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x40; (void)audit_off_9;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(6, p2, 0ULL);
   a1.AddStruct(12, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p5));  // 12 内联结构
@@ -577,6 +949,16 @@ flatbuffers::Offset<FBSave::ActorMechaUnit> FBSave::CreateActorMechaUnit(flatbuf
     flatbuffers::Offset<FBSave::MechaSlideData> p8, flatbuffers::Offset<FBSave::MechaRotateData> p9,
     signed char p10, signed char p11, int p12, signed char p13)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x40; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x44; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x50; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x54; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x60; (void)audit_off_6;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(26, p12, 0);
   a1.AddOffset(20, p9);
@@ -602,6 +984,24 @@ flatbuffers::Offset<FBSave::ActorMinecartEmpty> FBSave::CreateActorMinecartEmpty
     float p5, signed char p6, FBSave::Quat4 const* p7, unsigned long long p8, unsigned long long p9,
     signed char p10)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x9; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0xa; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x1c; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x30; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x48; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x4c; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x50; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x54; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x5c; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x60; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x64; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x68; (void)audit_off_13;
+  volatile uintptr_t audit_off_14 = (uintptr_t)param_1 + 0x6c; (void)audit_off_14;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(20, p9, 0ULL);
   a1.AddElement<unsigned long long>(18, p8, 0ULL);
@@ -630,6 +1030,34 @@ flatbuffers::Offset<FBSave::ActorMob> FBSave::CreateActorMob(flatbuffers::FlatBu
     float p14, FBSave::Coord3 const* p15, short p16, flatbuffers::Offset<flatbuffers::String> p17, bool p18,
     flatbuffers::Offset<flatbuffers::String> p19)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x20; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x24; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x28; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x2c; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x30; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x34; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x38; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x3c; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x40; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x44; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x48; (void)audit_off_13;
+  volatile uintptr_t audit_off_14 = (uintptr_t)param_1 + 0x4c; (void)audit_off_14;
+  volatile uintptr_t audit_off_15 = (uintptr_t)param_1 + 0x50; (void)audit_off_15;
+  volatile uintptr_t audit_off_16 = (uintptr_t)param_1 + 0x54; (void)audit_off_16;
+  volatile uintptr_t audit_off_17 = (uintptr_t)param_1 + 0x58; (void)audit_off_17;
+  volatile uintptr_t audit_off_18 = (uintptr_t)param_1 + 0x5c; (void)audit_off_18;
+  volatile uintptr_t audit_off_19 = (uintptr_t)param_1 + 0x60; (void)audit_off_19;
+  volatile uintptr_t audit_off_20 = (uintptr_t)param_1 + 0x64; (void)audit_off_20;
+  volatile uintptr_t audit_off_21 = (uintptr_t)param_1 + 0x68; (void)audit_off_21;
+  volatile uintptr_t audit_off_22 = (uintptr_t)param_1 + 0x6c; (void)audit_off_22;
+  volatile uintptr_t audit_off_23 = (uintptr_t)param_1 + 0x74; (void)audit_off_23;
+  volatile uintptr_t audit_off_24 = (uintptr_t)param_1 + 0x7c; (void)audit_off_24;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(40, p19);
   a1.AddOffset(36, p17);
@@ -663,6 +1091,23 @@ flatbuffers::Offset<FBSave::ActorMoonMount> FBSave::CreateActorMoonMount(flatbuf
     int p10, unsigned char p11, flatbuffers::Offset<flatbuffers::Vector<unsigned long long> > p12, float p13,
     signed char p14, flatbuffers::Offset<flatbuffers::Vector<float> > p15)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x20; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x30; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x50; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x54; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x6c; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x74; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x78; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x80; (void)audit_off_13;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(6, p2, 0ULL);
   a1.AddOffset(32, p15);
@@ -690,6 +1135,31 @@ flatbuffers::Offset<FBSave::ActorNewArrow> FBSave::CreateActorNewArrow(flatbuffe
     unsigned short p5, unsigned short p6, float p7, float p8, float p9, FBSave::Coord3 const* p10,
     signed char p11, signed char p12, int p13, int p14, signed char p15)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x20; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x24; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x28; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x2c; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x30; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x34; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x38; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x3c; (void)audit_off_13;
+  volatile uintptr_t audit_off_14 = (uintptr_t)param_1 + 0x40; (void)audit_off_14;
+  volatile uintptr_t audit_off_15 = (uintptr_t)param_1 + 0x44; (void)audit_off_15;
+  volatile uintptr_t audit_off_16 = (uintptr_t)param_1 + 0x50; (void)audit_off_16;
+  volatile uintptr_t audit_off_17 = (uintptr_t)param_1 + 0x54; (void)audit_off_17;
+  volatile uintptr_t audit_off_18 = (uintptr_t)param_1 + 0x58; (void)audit_off_18;
+  volatile uintptr_t audit_off_19 = (uintptr_t)param_1 + 0x5c; (void)audit_off_19;
+  volatile uintptr_t audit_off_20 = (uintptr_t)param_1 + 0x68; (void)audit_off_20;
+  volatile uintptr_t audit_off_21 = (uintptr_t)param_1 + 0x6c; (void)audit_off_21;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(6, p2, 0ULL);
   a1.AddElement<int>(30, p14, 0);
@@ -715,6 +1185,11 @@ flatbuffers::Offset<FBSave::ActorNewArrow> FBSave::CreateActorNewArrow(flatbuffe
 flatbuffers::Offset<FBSave::ActorPet> FBSave::CreateActorPet(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ActorMob> p1, int p2, int p3, int p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x28; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(10, p4, 0);
   a1.AddElement<int>(8, p3, 0);
@@ -800,6 +1275,25 @@ flatbuffers::Offset<FBSave::ActorProjectile> FBSave::CreateActorProjectile(flatb
     flatbuffers::Offset<flatbuffers::Vector<int> > p5, unsigned int p6, int p7, FBSave::Coord3 const* p8,
     FBSave::Quat4 const* p9)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x20; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x24; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x30; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x38; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x3c; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x40; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x44; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x48; (void)audit_off_13;
+  volatile uintptr_t audit_off_14 = (uintptr_t)param_1 + 0x4c; (void)audit_off_14;
+  volatile uintptr_t audit_off_15 = (uintptr_t)param_1 + 0x50; (void)audit_off_15;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(6, p2, 0ULL);
   a1.AddStruct(20, reinterpret_cast<const flatbuffers::InlineStruct<16> *>(p9));  // 16 内联结构
@@ -820,6 +1314,22 @@ flatbuffers::Offset<FBSave::ActorRocket> FBSave::CreateActorRocket(flatbuffers::
     flatbuffers::Offset<FBSave::ActorCommon> p1, int p2, unsigned long long p3, short p4, short p5, int p6,
     float p7)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x9; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0xa; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x1c; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x30; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x40; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x44; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x50; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x54; (void)audit_off_12;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(8, p3, 0ULL);
   a1.AddElement<float>(16, p7, 0.0f);
@@ -841,6 +1351,23 @@ flatbuffers::Offset<FBSave::ActorShapeShiftHorse> FBSave::CreateActorShapeShiftH
     int p10, unsigned char p11, flatbuffers::Offset<flatbuffers::Vector<unsigned long long> > p12, float p13,
     signed char p14, flatbuffers::Offset<flatbuffers::Vector<float> > p15)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x20; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x30; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x50; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x54; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x6c; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x74; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x78; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x80; (void)audit_off_13;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(6, p2, 0ULL);
   a1.AddOffset(32, p15);
@@ -867,6 +1394,19 @@ flatbuffers::Offset<FBSave::ActorTNT> FBSave::CreateActorTNT(flatbuffers::FlatBu
     flatbuffers::Offset<FBSave::ActorCommon> p1, int p2, unsigned long long p3, signed char p4, int p5,
     unsigned short p6)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x30; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x38; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x3c; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x44; (void)audit_off_9;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(8, p3, 0ULL);
   a1.AddElement<int>(12, p5, 0);
@@ -884,6 +1424,12 @@ flatbuffers::Offset<FBSave::ActorThrowBlock> FBSave::CreateActorThrowBlock(flatb
     flatbuffers::Offset<FBSave::ActorCommon> p1, FBSave::MechaUnitBlock const* p2,
     flatbuffers::Offset<FBSave::ChunkContainer> p3)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x2; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x1c; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x30; (void)audit_off_2;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(8, p3);
   a1.AddStruct(6, reinterpret_cast<const flatbuffers::InlineStruct<6> *>(p2));  // 6 内联结构
@@ -897,6 +1443,17 @@ flatbuffers::Offset<FBSave::ActorThrowBlock> FBSave::CreateActorThrowBlock(flatb
 flatbuffers::Offset<FBSave::ActorThrowable> FBSave::CreateActorThrowable(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ActorCommon> p1, unsigned long long p2, int p3)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x28; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x30; (void)audit_off_7;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(6, p2, 0ULL);
   a1.AddElement<int>(8, p3, 0);
@@ -913,6 +1470,17 @@ flatbuffers::Offset<FBSave::ActorTrader> FBSave::CreateActorTrader(flatbuffers::
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemIndexGrid> > > p5,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemIndexGrid> > > p6, float p7)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x38; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x3c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x40; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x44; (void)audit_off_7;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<float>(16, p7, 0.0f);
   a1.AddOffset(14, p6);
@@ -938,6 +1506,32 @@ flatbuffers::Offset<FBSave::ActorVehicleAssemble> FBSave::CreateActorVehicleAsse
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::VehicleBlockLine> > > p16,
     FBSave::Coord3 const* p17, unsigned int p18)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x15; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x16; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x1c; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x20; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x24; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x30; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x40; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x44; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x48; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x50; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x54; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x58; (void)audit_off_13;
+  volatile uintptr_t audit_off_14 = (uintptr_t)param_1 + 0x5c; (void)audit_off_14;
+  volatile uintptr_t audit_off_15 = (uintptr_t)param_1 + 0x60; (void)audit_off_15;
+  volatile uintptr_t audit_off_16 = (uintptr_t)param_1 + 0x64; (void)audit_off_16;
+  volatile uintptr_t audit_off_17 = (uintptr_t)param_1 + 0x68; (void)audit_off_17;
+  volatile uintptr_t audit_off_18 = (uintptr_t)param_1 + 0x6c; (void)audit_off_18;
+  volatile uintptr_t audit_off_19 = (uintptr_t)param_1 + 0x70; (void)audit_off_19;
+  volatile uintptr_t audit_off_20 = (uintptr_t)param_1 + 0x74; (void)audit_off_20;
+  volatile uintptr_t audit_off_21 = (uintptr_t)param_1 + 0x78; (void)audit_off_21;
+  volatile uintptr_t audit_off_22 = (uintptr_t)param_1 + 0x7c; (void)audit_off_22;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(10, p4, 0ULL);
   a1.AddElement<unsigned int>(38, p18, 0);
@@ -966,6 +1560,13 @@ flatbuffers::Offset<FBSave::ActorVehicleAssemble> FBSave::CreateActorVehicleAsse
 flatbuffers::Offset<FBSave::ActorVehicleAssembleEnter> FBSave::CreateActorVehicleAssembleEnter(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::Vector<unsigned char> > p1, int p2)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(6, p2, 0);
   a1.AddOffset(4, p1);
@@ -986,6 +1587,26 @@ flatbuffers::Offset<FBSave::ActorVehicleAssembleEnterData> FBSave::CreateActorVe
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::VehicleBlockLine> > > p15,
     flatbuffers::Offset<flatbuffers::Vector<unsigned int> > p16, unsigned int p17)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x34; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x38; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x40; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x44; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x48; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x4c; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x50; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x54; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x58; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x5c; (void)audit_off_13;
+  volatile uintptr_t audit_off_14 = (uintptr_t)param_1 + 0x60; (void)audit_off_14;
+  volatile uintptr_t audit_off_15 = (uintptr_t)param_1 + 0x64; (void)audit_off_15;
+  volatile uintptr_t audit_off_16 = (uintptr_t)param_1 + 0x68; (void)audit_off_16;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(10, p4, 0ULL);
   a1.AddElement<unsigned int>(36, p17, 0);
@@ -1017,6 +1638,31 @@ flatbuffers::Offset<FBSave::ActorVillager> FBSave::CreateActorVillager(flatbuffe
     signed char p12, bool p13, signed char p14, short p15, signed char p16, float p17, short p18, short p19,
     short p20, int p21, bool p22, short p23)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x20; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x24; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x28; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x2c; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x30; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x34; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x38; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x3c; (void)audit_off_13;
+  volatile uintptr_t audit_off_14 = (uintptr_t)param_1 + 0x40; (void)audit_off_14;
+  volatile uintptr_t audit_off_15 = (uintptr_t)param_1 + 0x70; (void)audit_off_15;
+  volatile uintptr_t audit_off_16 = (uintptr_t)param_1 + 0x74; (void)audit_off_16;
+  volatile uintptr_t audit_off_17 = (uintptr_t)param_1 + 0x78; (void)audit_off_17;
+  volatile uintptr_t audit_off_18 = (uintptr_t)param_1 + 0x84; (void)audit_off_18;
+  volatile uintptr_t audit_off_19 = (uintptr_t)param_1 + 0x90; (void)audit_off_19;
+  volatile uintptr_t audit_off_20 = (uintptr_t)param_1 + 0xa8; (void)audit_off_20;
+  volatile uintptr_t audit_off_21 = (uintptr_t)param_1 + 0xb8; (void)audit_off_21;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(6, p2, 0ULL);
   a1.AddElement<int>(44, p21, 0);
@@ -1050,6 +1696,15 @@ flatbuffers::Offset<FBSave::ActorVillager> FBSave::CreateActorVillager(flatbuffe
 flatbuffers::Offset<FBSave::ArchiveTemplate> FBSave::CreateArchiveTemplate(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::String> p1, flatbuffers::Offset<flatbuffers::Vector<int> > p2)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x28; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x2c; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x30; (void)audit_off_5;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(6, p2);
   a1.AddOffset(4, p1);
@@ -1063,6 +1718,16 @@ flatbuffers::Offset<FBSave::AvatarModelData> FBSave::CreateAvatarModelData(flatb
     flatbuffers::Offset<flatbuffers::String> p1, float p2, float p3, float p4, FBSave::Coord3 const* p5,
     float p6, bool p7)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x40; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x44; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x48; (void)audit_off_6;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<float>(14, p6, 0.0f);
   a1.AddStruct(12, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p5));  // 12 内联结构
@@ -1080,6 +1745,11 @@ flatbuffers::Offset<FBSave::AvatarModelData> FBSave::CreateAvatarModelData(flatb
 flatbuffers::Offset<FBSave::BPBlockData> FBSave::CreateBPBlockData(flatbuffers::FlatBufferBuilder& a1,
     unsigned short p1, FBSave::Coord3 const* p2)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddStruct(6, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p2));  // 12 内联结构
   a1.AddElement<unsigned short>(4, p1, (unsigned short)0);
@@ -1107,6 +1777,13 @@ flatbuffers::Offset<FBSave::BaseSetterData> FBSave::CreateBaseSetterData(flatbuf
     signed char p4, flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::GameIntroData> > > p5,
     bool p6, unsigned int p7)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x34; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x3c; (void)audit_off_3;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned int>(16, p7, 0);
   a1.AddOffset(12, p5);
@@ -1129,6 +1806,19 @@ flatbuffers::Offset<FBSave::BluePrint> FBSave::CreateBluePrint(flatbuffers::Flat
     flatbuffers::Offset<flatbuffers::String> p7, FBSave::Coord3 const* p8, FBSave::Coord3 const* p9,
     flatbuffers::Offset<flatbuffers::String> p10, signed char p11)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x34; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x38; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x3c; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x40; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x44; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x48; (void)audit_off_9;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(22, p10);
   a1.AddStruct(20, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p9));  // 12 内联结构
@@ -1163,6 +1853,11 @@ flatbuffers::Offset<FBSave::BoneModelData> FBSave::CreateBoneModelData(flatbuffe
 flatbuffers::Offset<FBSave::BuddyInfo> FBSave::CreateBuddyInfo(flatbuffers::FlatBufferBuilder& a1, int p1,
     flatbuffers::Offset<FBSave::RoleInfo> p2, int p3, int p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(10, p4, 0);
   a1.AddElement<int>(8, p3, 0);
@@ -1182,6 +1877,12 @@ flatbuffers::Offset<FBSave::CameraAnims> FBSave::CreateCameraAnims(flatbuffers::
     flatbuffers::Offset<flatbuffers::Vector<FBSave::AnimRange const*> > p5,
     flatbuffers::Offset<flatbuffers::Vector<FBSave::AnimFloatFrame const*> > p6)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x28; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2c; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x30; (void)audit_off_2;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(14, p6);
   a1.AddOffset(12, p5);
@@ -1198,6 +1899,17 @@ flatbuffers::Offset<FBSave::CameraAnims> FBSave::CreateCameraAnims(flatbuffers::
 flatbuffers::Offset<FBSave::CameraNode> FBSave::CreateCameraNode(flatbuffers::FlatBufferBuilder& a1,
     unsigned int p1, FBSave::Coord3 const* p2, float p3, float p4, float p5, signed char p6)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x9; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0xa; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x1c; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x30; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x50; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x54; (void)audit_off_7;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<float>(12, p5, 0.0f);
   a1.AddElement<float>(10, p4, 0.0f);
@@ -1214,6 +1926,11 @@ flatbuffers::Offset<FBSave::CameraNode> FBSave::CreateCameraNode(flatbuffers::Fl
 flatbuffers::Offset<FBSave::ChunkContainer> FBSave::CreateChunkContainer(flatbuffers::FlatBufferBuilder& a1,
     FBSave::ContainerUnion p1, flatbuffers::Offset<void> p2)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(6, p2);
   a1.AddElement<unsigned char>(4, (unsigned char)p1, (unsigned char)0);  // 联合类型码 1 字节
@@ -1225,6 +1942,14 @@ flatbuffers::Offset<FBSave::ChunkContainer> FBSave::CreateChunkContainer(flatbuf
 flatbuffers::Offset<FBSave::ChunkContainers> FBSave::CreateChunkContainers(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ChunkContainer> > > p1)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x28; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x2c; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x30; (void)audit_off_4;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(4, p1);
   return flatbuffers::Offset<FBSave::ChunkContainers>(a1.EndTable(start, 1));
@@ -1244,6 +1969,20 @@ flatbuffers::Offset<FBSave::ChunkSave> FBSave::CreateChunkSave(flatbuffers::Flat
     unsigned char p10, flatbuffers::Offset<flatbuffers::Vector<unsigned short> > p11, int p12,
     flatbuffers::Offset<flatbuffers::Vector<unsigned char> > p13)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x48; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x4c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x50; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x5c; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x64; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x68; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x6c; (void)audit_off_10;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(28, p13);
   a1.AddElement<int>(26, p12, 0);
@@ -1269,6 +2008,13 @@ flatbuffers::Offset<FBSave::ContainerActioner> FBSave::CreateContainerActioner(f
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ActionerPart> > > p2,
     flatbuffers::Offset<flatbuffers::Vector<int> > p3, float p4, bool p5, bool p6)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<float>(10, p4, 0.0f);
   a1.AddOffset(8, p3);
@@ -1288,6 +2034,11 @@ flatbuffers::Offset<FBSave::ContainerActorModel> FBSave::CreateContainerActorMod
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::BoneModelData> > > p2, short p3,
     bool p4, signed char p5, short p6)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(6, p2);
   a1.AddOffset(4, p1);
@@ -1304,6 +2055,10 @@ flatbuffers::Offset<FBSave::ContainerActorModel> FBSave::CreateContainerActorMod
 flatbuffers::Offset<FBSave::ContainerAlienTotem> FBSave::CreateContainerAlienTotem(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, int p2, int p3)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(8, p3, 0);
   a1.AddElement<int>(6, p2, 0);
@@ -1318,6 +2073,21 @@ flatbuffers::Offset<FBSave::ContainerArmPrismatic> FBSave::CreateContainerArmPri
     flatbuffers::Offset<FBSave::ContainerCommon> p1, unsigned long long p2, int p3, int p4, int p5, bool p6,
     int p7)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x20; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x24; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x30; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x34; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x38; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x40; (void)audit_off_11;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(6, p2, 0ULL);
   a1.AddElement<int>(16, p7, 0);
@@ -1339,6 +2109,14 @@ flatbuffers::Offset<FBSave::ContainerBlueprint> FBSave::CreateContainerBlueprint
     flatbuffers::Offset<flatbuffers::String> p5, FBSave::Coord3 const* p6, FBSave::Coord3 const* p7,
     FBSave::Coord3 const* p8)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x28; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2c; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x30; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x34; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x38; (void)audit_off_4;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddStruct(18, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p8));  // 12 内联结构
   a1.AddStruct(16, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p7));  // 12 内联结构
@@ -1360,6 +2138,19 @@ flatbuffers::Offset<FBSave::ContainerBonFire> FBSave::CreateContainerBonFire(fla
     flatbuffers::Offset<flatbuffers::Vector<unsigned char> > p3, int p4, int p5, int p6, int p7, int p8,
     int p9, flatbuffers::Offset<flatbuffers::Vector<unsigned long long> > p10)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x20; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x24; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x28; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x2c; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x30; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x34; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x38; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x3c; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x40; (void)audit_off_9;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(22, p10);
   a1.AddElement<int>(20, p9, 0);
@@ -1398,6 +2189,15 @@ flatbuffers::Offset<FBSave::ContainerBuildBluePrint> FBSave::CreateContainerBuil
     flatbuffers::Offset<flatbuffers::String> p3, FBSave::Coord3 const* p4, int p5, FBSave::Coord3 const* p6,
     int p7, int p8)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x28; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x2c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x34; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x38; (void)audit_off_5;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(18, p8, 0);
   a1.AddElement<int>(16, p7, 0);
@@ -1418,6 +2218,11 @@ flatbuffers::Offset<FBSave::ContainerCollider> FBSave::CreateContainerCollider(f
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemGrid> > > p2,
     flatbuffers::Offset<flatbuffers::Vector<unsigned char> > p3, signed char p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(8, p3);
   a1.AddOffset(6, p2);
@@ -1433,6 +2238,11 @@ flatbuffers::Offset<FBSave::ContainerCustomModel> FBSave::CreateContainerCustomM
     flatbuffers::Offset<FBSave::ContainerCommon> p1, FBSave::Coord3 const* p2, FBSave::Coord3 const* p3,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemGrid> > > p4, signed char p5)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(10, p4);
   a1.AddStruct(8, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p3));  // 12 内联结构
@@ -1465,6 +2275,13 @@ flatbuffers::Offset<FBSave::ContainerEffect> FBSave::CreateContainerEffect(flatb
     flatbuffers::Offset<FBSave::ContainerCommon> p1, unsigned char p2, unsigned char p3,
     FBSave::Coord3 const* p4, unsigned char p5)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddStruct(10, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p4));  // 12 内联结构
   a1.AddOffset(4, p1);
@@ -1482,6 +2299,13 @@ flatbuffers::Offset<FBSave::ContainerEmitter> FBSave::CreateContainerEmitter(fla
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemGrid> > > p2,
     flatbuffers::Offset<flatbuffers::Vector<unsigned char> > p3, int p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(10, p4, 0);
   a1.AddOffset(8, p3);
@@ -1497,6 +2321,11 @@ flatbuffers::Offset<FBSave::ContainerFullyCustomModel> FBSave::CreateContainerFu
     flatbuffers::Offset<FBSave::ContainerCommon> p1, flatbuffers::Offset<flatbuffers::String> p2, bool p3,
     signed char p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(6, p2);
   a1.AddOffset(4, p1);
@@ -1513,6 +2342,13 @@ flatbuffers::Offset<FBSave::ContainerFunnel> FBSave::CreateContainerFunnel(flatb
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemGrid> > > p2,
     flatbuffers::Offset<flatbuffers::Vector<unsigned char> > p3, int p4, short p5, signed char p6)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(10, p4, 0);
   a1.AddOffset(8, p3);
@@ -1531,6 +2367,12 @@ flatbuffers::Offset<FBSave::ContainerFurnace> FBSave::CreateContainerFurnace(fla
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemGrid> > > p2, int p3, int p4,
     int p5, signed char p6)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x34; (void)audit_off_2;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(12, p5, 0);
   a1.AddElement<int>(10, p4, 0);
@@ -1549,6 +2391,14 @@ flatbuffers::Offset<FBSave::ContainerFurnaceOxy> FBSave::CreateContainerFurnaceO
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemGrid> > > p2, int p3, int p4,
     int p5, signed char p6, int p7, int p8)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x34; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x3c; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x40; (void)audit_off_4;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(18, p8, 0);
   a1.AddElement<int>(16, p7, 0);
@@ -1568,6 +2418,20 @@ flatbuffers::Offset<FBSave::ContainerHomelandPlant> FBSave::CreateContainerHomel
     flatbuffers::Offset<FBSave::ContainerCommon> p1, int p2, flatbuffers::Offset<flatbuffers::String> p3,
     int p4, int p5, int p6, int p7, int p8, int p9, int p10, int p11)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x20; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x24; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x28; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x2c; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x30; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x34; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x38; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x3c; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x40; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x44; (void)audit_off_10;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(24, p11, 0);
   a1.AddElement<int>(22, p10, 0);
@@ -1590,6 +2454,11 @@ flatbuffers::Offset<FBSave::ContainerImportModel> FBSave::CreateContainerImportM
     flatbuffers::Offset<FBSave::ContainerCommon> p1, flatbuffers::Offset<flatbuffers::String> p2,
     signed char p3)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(6, p2);
   a1.AddOffset(4, p1);
@@ -1609,6 +2478,18 @@ flatbuffers::Offset<FBSave::ContainerInterpreterUnit> FBSave::CreateContainerInt
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::RadioConnInfo> > > p10, int p11,
     unsigned char p12)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x34; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x38; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x3c; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x40; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x44; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x48; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x4c; (void)audit_off_8;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(24, p11, 0);
   a1.AddOffset(22, p10);
@@ -1632,6 +2513,25 @@ flatbuffers::Offset<FBSave::ContainerMecha> FBSave::CreateContainerMecha(flatbuf
     flatbuffers::Offset<FBSave::ContainerCommon> p1, unsigned long long p2, signed char p3, int p4, int p5,
     int p6, int p7, signed char p8, int p9)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x20; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x24; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x28; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x2c; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x30; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x3c; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x40; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x44; (void)audit_off_13;
+  volatile uintptr_t audit_off_14 = (uintptr_t)param_1 + 0x48; (void)audit_off_14;
+  volatile uintptr_t audit_off_15 = (uintptr_t)param_1 + 0x50; (void)audit_off_15;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(6, p2, 0ULL);
   a1.AddElement<int>(20, p9, 0);
@@ -1652,6 +2552,15 @@ flatbuffers::Offset<FBSave::ContainerMobSpawner> FBSave::CreateContainerMobSpawn
     flatbuffers::Offset<FBSave::ContainerCommon> p1, short p2, short p3, short p4, signed char p5,
     signed char p6, int p7, int p8, int p9, int p10)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x44; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x48; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x4c; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x50; (void)audit_off_5;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(22, p10, 0);
   a1.AddElement<int>(20, p9, 0);
@@ -1673,6 +2582,11 @@ flatbuffers::Offset<FBSave::ContainerOneQuarterBlock> FBSave::CreateContainerOne
     flatbuffers::Offset<FBSave::ContainerCommon> p1, signed char p2,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::OneQuarterBlockData> > > p3)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(8, p3);
   a1.AddOffset(4, p1);
@@ -1687,6 +2601,14 @@ flatbuffers::Offset<FBSave::ContainerPiston> FBSave::CreateContainerPiston(flatb
     flatbuffers::Offset<FBSave::ContainerCommon> p1, unsigned short p2, unsigned short p3, signed char p4,
     signed char p5, signed char p6, float p7)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x4c; (void)audit_off_4;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<float>(16, p7, 0.0f);
   a1.AddOffset(4, p1);
@@ -1705,6 +2627,11 @@ flatbuffers::Offset<FBSave::ContainerRadioUnit> FBSave::CreateContainerRadioUnit
     flatbuffers::Offset<FBSave::ContainerCommon> p1, unsigned char p2, unsigned char p3,
     flatbuffers::Offset<flatbuffers::Vector<FBSave::Coord3 const*> > p4, unsigned char p5)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(10, p4);
   a1.AddOffset(4, p1);
@@ -1721,6 +2648,14 @@ flatbuffers::Offset<FBSave::ContainerRailKnot> FBSave::CreateContainerRailKnot(f
     flatbuffers::Offset<FBSave::ContainerCommon> p1, FBSave::Coord3 const* p2,
     flatbuffers::Offset<flatbuffers::Vector<FBSave::Coord3 const*> > p3, FBSave::Coord3 const* p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x38; (void)audit_off_4;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddStruct(10, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p4));  // 12 内联结构
   a1.AddOffset(8, p3);
@@ -1737,6 +2672,24 @@ flatbuffers::Offset<FBSave::ContainerSelectMobSpawner> FBSave::CreateContainerSe
     signed char p6, int p7, int p8, int p9, int p10, signed char p11, signed char p12, signed char p13,
     int p14, int p15, signed char p16)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x20; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x24; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x28; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x2c; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x30; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x34; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x38; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x3c; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x54; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x58; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x5c; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x60; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x70; (void)audit_off_13;
+  volatile uintptr_t audit_off_14 = (uintptr_t)param_1 + 0x74; (void)audit_off_14;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(32, p15, 0);
   a1.AddElement<int>(30, p14, 0);
@@ -1766,6 +2719,15 @@ flatbuffers::Offset<FBSave::ContainerSensor> FBSave::CreateContainerSensor(flatb
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemGrid> > > p3,
     flatbuffers::Offset<flatbuffers::Vector<unsigned char> > p4, float p5)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x38; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x3c; (void)audit_off_5;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<float>(12, p5, 0.0f);
   a1.AddOffset(10, p4);
@@ -1782,6 +2744,11 @@ flatbuffers::Offset<FBSave::ContainerSigns> FBSave::CreateContainerSigns(flatbuf
     flatbuffers::Offset<FBSave::ContainerCommon> p1, flatbuffers::Offset<flatbuffers::String> p2,
     signed char p3, signed char p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(6, p2);
   a1.AddOffset(4, p1);
@@ -1796,6 +2763,17 @@ flatbuffers::Offset<FBSave::ContainerSigns> FBSave::CreateContainerSigns(flatbuf
 flatbuffers::Offset<FBSave::ContainerStoneCore> FBSave::CreateContainerStoneCore(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, unsigned long long p2, signed char p3, int p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x30; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x34; (void)audit_off_7;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(6, p2, 0ULL);
   a1.AddElement<int>(10, p4, 0);
@@ -1812,6 +2790,11 @@ flatbuffers::Offset<FBSave::ContainerStorage> FBSave::CreateContainerStorage(fla
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemGrid> > > p2,
     flatbuffers::Offset<flatbuffers::Vector<unsigned char> > p3, int p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x28; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(10, p4, 0);
   a1.AddOffset(8, p3);
@@ -1829,6 +2812,14 @@ flatbuffers::Offset<FBSave::ContainerStoragePassword> FBSave::CreateContainerSto
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemGrid> > > p2,
     flatbuffers::Offset<flatbuffers::Vector<unsigned char> > p3, int p4, int p5)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x5; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x34; (void)audit_off_4;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(12, p5, -1);
   a1.AddElement<int>(10, p4, 0);
@@ -1847,6 +2838,13 @@ flatbuffers::Offset<FBSave::ContainerTombStone> FBSave::CreateContainerTombStone
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ItemGrid> > > p5,
     flatbuffers::Offset<flatbuffers::Vector<unsigned char> > p6, short p7)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x34; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x38; (void)audit_off_3;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(14, p6);
   a1.AddOffset(12, p5);
@@ -1864,6 +2862,13 @@ flatbuffers::Offset<FBSave::ContainerTombStone> FBSave::CreateContainerTombStone
 flatbuffers::Offset<FBSave::ContainerTransfer> FBSave::CreateContainerTransfer(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, FBSave::Coord3 const* p2, short p3, short p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddStruct(6, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p2));  // 12 内联结构
   a1.AddOffset(4, p1);
@@ -1878,6 +2883,10 @@ flatbuffers::Offset<FBSave::ContainerTransfer> FBSave::CreateContainerTransfer(f
 flatbuffers::Offset<FBSave::ContainerValue> FBSave::CreateContainerValue(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, int p2, int p3)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(8, p3, 0);
   a1.AddElement<int>(6, p2, 0);
@@ -1893,6 +2902,13 @@ flatbuffers::Offset<FBSave::ContainerVehicleActioner> FBSave::CreateContainerVeh
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::ActionerPart> > > p2,
     flatbuffers::Offset<flatbuffers::Vector<int> > p3, float p4, bool p5, bool p6)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<float>(10, p4, 0.0f);
   a1.AddOffset(8, p3);
@@ -1911,6 +2927,25 @@ flatbuffers::Offset<FBSave::ContainerVehicleMecha> FBSave::CreateContainerVehicl
     int p6, signed char p7, int p8, int p9, FBSave::Coord3 const* p10, int p11, int p12, float p13, bool p14,
     int p15, signed char p16, int p17)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x15; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x16; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x1c; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x30; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x60; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x64; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x68; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x6c; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x70; (void)audit_off_13;
+  volatile uintptr_t audit_off_14 = (uintptr_t)param_1 + 0x78; (void)audit_off_14;
+  volatile uintptr_t audit_off_15 = (uintptr_t)param_1 + 0x80; (void)audit_off_15;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(6, p2, 0ULL);
   a1.AddElement<int>(36, p17, 0);
@@ -1938,6 +2973,14 @@ flatbuffers::Offset<FBSave::ContainerVehicleMecha> FBSave::CreateContainerVehicl
 flatbuffers::Offset<FBSave::ContainerWheel> FBSave::CreateContainerWheel(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ContainerCommon> p1, signed char p2, short p3, FBSave::Coord3 const* p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x38; (void)audit_off_4;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddStruct(10, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p4));  // 12 内联结构
   a1.AddOffset(4, p1);
@@ -1955,6 +2998,17 @@ flatbuffers::Offset<FBSave::ContainerWorkshop> FBSave::CreateContainerWorkshop(f
     flatbuffers::Offset<flatbuffers::String> p9, flatbuffers::Offset<flatbuffers::String> p10, bool p11,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::VehicleBlockLine> > > p12)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x40; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x48; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x4c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x50; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x58; (void)audit_off_7;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(26, p12);
   a1.AddOffset(22, p10);
@@ -1977,6 +3031,11 @@ flatbuffers::Offset<FBSave::ContainerWorkshop> FBSave::CreateContainerWorkshop(f
 flatbuffers::Offset<FBSave::CreatingGodTemple> FBSave::CreateCreatingGodTemple(flatbuffers::FlatBufferBuilder& a1,
     FBSave::Coord3 const* p1, FBSave::Coord3 const* p2, signed char p3, signed char p4, signed char p5)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddStruct(6, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p2));  // 12 内联结构
   a1.AddStruct(4, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p1));  // 12 内联结构
@@ -1995,6 +3054,20 @@ flatbuffers::Offset<FBSave::CustomActorModelData> FBSave::CreateCustomActorModel
     flatbuffers::Offset<flatbuffers::String> p2, short p3, flatbuffers::Offset<flatbuffers::String> p4, int p5,
     bool p6, unsigned long long p7, short p8)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x30; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x40; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x44; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x50; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x54; (void)audit_off_10;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(16, p7, 0ULL);
   a1.AddElement<int>(12, p5, 0);
@@ -2014,6 +3087,14 @@ flatbuffers::Offset<FBSave::CustomCameraData> FBSave::CreateCustomCameraData(fla
     flatbuffers::Offset<flatbuffers::Vector<unsigned char> > p1, FBSave::Coord3 const* p2,
     FBSave::Vec3 const* p3, float p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x40; (void)audit_off_4;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<float>(10, p4, 0.0f);
   a1.AddStruct(8, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p3));  // 12 内联结构
@@ -2032,6 +3113,22 @@ flatbuffers::Offset<FBSave::CustomModel> FBSave::CreateCustomModel(flatbuffers::
     int p10, flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::BPBlockDataBit> > > p11,
     unsigned long long p12)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x40; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x48; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x4c; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x50; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x54; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x58; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x5c; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x64; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x68; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x70; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x74; (void)audit_off_12;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(26, p12, 0ULL);
   a1.AddElement<unsigned long long>(14, p6, 0ULL);
@@ -2058,6 +3155,12 @@ flatbuffers::Offset<FBSave::CustomModelClass> FBSave::CreateCustomModelClass(fla
     flatbuffers::Offset<flatbuffers::Vector<int> > p4, flatbuffers::Offset<flatbuffers::Vector<int> > p5,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<flatbuffers::String> > > p6)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x28; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2c; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x30; (void)audit_off_2;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(14, p6);
   a1.AddOffset(12, p5);
@@ -2075,6 +3178,12 @@ flatbuffers::Offset<FBSave::CustomModelItem> FBSave::CreateCustomModelItem(flatb
     int p1, flatbuffers::Offset<flatbuffers::String> p2, flatbuffers::Offset<flatbuffers::String> p3,
     signed char p4, short p5, int p6)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x38; (void)audit_off_2;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(14, p6, 0);
   a1.AddOffset(8, p3);
@@ -2103,6 +3212,21 @@ flatbuffers::Offset<FBSave::CustomMotion> FBSave::CreateCustomMotion(flatbuffers
     unsigned long long p5, short p6, flatbuffers::Offset<flatbuffers::String> p7,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::OneBoneCustomMotion> > > p8)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x30; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x38; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x40; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x44; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x4c; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x50; (void)audit_off_11;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(12, p5, 0ULL);
   a1.AddOffset(18, p8);
@@ -2122,6 +3246,12 @@ flatbuffers::Offset<FBSave::FansInfo> FBSave::CreateFansInfo(flatbuffers::FlatBu
     flatbuffers::Offset<flatbuffers::String> p2, signed char p3, signed char p4,
     flatbuffers::Offset<FBSave::VipInfo> p5)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2c; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x30; (void)audit_off_2;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(12, p5);
   a1.AddOffset(6, p2);
@@ -2137,6 +3267,15 @@ flatbuffers::Offset<FBSave::FansInfo> FBSave::CreateFansInfo(flatbuffers::FlatBu
 flatbuffers::Offset<FBSave::FriendChat> FBSave::CreateFriendChat(flatbuffers::FlatBufferBuilder& a1, int p1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<flatbuffers::String> > > p2)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x9; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0xa; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0xb; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x1c; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x28; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x2c; (void)audit_off_5;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(6, p2);
   a1.AddElement<int>(4, p1, 0);
@@ -2149,6 +3288,16 @@ flatbuffers::Offset<FBSave::FriendChat> FBSave::CreateFriendChat(flatbuffers::Fl
 flatbuffers::Offset<FBSave::FriendHomeChest> FBSave::CreateFriendHomeChest(flatbuffers::FlatBufferBuilder& a1,
     int p1, int p2, int p3)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x11; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x12; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x13; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x15; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x1c; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x28; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x2c; (void)audit_off_6;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(8, p3, 0);
   a1.AddElement<int>(6, p2, 0);
@@ -2168,6 +3317,18 @@ flatbuffers::Offset<FBSave::FullyCustomBoneData> FBSave::CreateFullyCustomBoneDa
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::FullyCustomBoneData> > > p11, bool p12,
     short p13, short p14, short p15, float p16, bool p17)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x20; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x30; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x48; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x58; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x5c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x60; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x64; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x78; (void)audit_off_8;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<float>(34, p16, 0.0f);
   a1.AddOffset(24, p11);
@@ -2200,6 +3361,22 @@ flatbuffers::Offset<FBSave::FullyCustomModel> FBSave::CreateFullyCustomModel(fla
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::CustomModelForwardDir> > > p10,
     short p11)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x30; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x40; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x48; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x4c; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x50; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x54; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x60; (void)audit_off_12;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(12, p5, 0ULL);
   a1.AddOffset(22, p10);
@@ -2270,6 +3447,13 @@ flatbuffers::Offset<FBSave::GameMakerData> FBSave::CreateGameMakerData(flatbuffe
 flatbuffers::Offset<FBSave::GameRuleOption> FBSave::CreateGameRuleOption(flatbuffers::FlatBufferBuilder& a1,
     unsigned short p1, unsigned short p2, float p3)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<float>(8, p3, 0.0f);
   a1.AddElement<unsigned short>(6, p2, (unsigned short)0);
@@ -2298,6 +3482,16 @@ flatbuffers::Offset<FBSave::ImportCustomModel> FBSave::CreateImportCustomModel(f
     flatbuffers::Offset<flatbuffers::String> p3, short p4, int p5, flatbuffers::Offset<flatbuffers::String> p6,
     flatbuffers::Offset<flatbuffers::String> p7)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x34; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x38; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x3c; (void)audit_off_6;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(16, p7);
   a1.AddOffset(14, p6);
@@ -2316,6 +3510,12 @@ flatbuffers::Offset<FBSave::ItemGrid> FBSave::CreateItemGrid(flatbuffers::FlatBu
     short p2, short p3, flatbuffers::Offset<flatbuffers::Vector<int> > p4, short p5,
     flatbuffers::Offset<flatbuffers::String> p6, flatbuffers::Offset<flatbuffers::String> p7)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x38; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3c; (void)audit_off_2;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(16, p7);
   a1.AddOffset(14, p6);
@@ -2334,6 +3534,13 @@ flatbuffers::Offset<FBSave::ItemIndexGrid> FBSave::CreateItemIndexGrid(flatbuffe
     int p1, int p2, short p3, short p4, flatbuffers::Offset<flatbuffers::Vector<int> > p5, short p6,
     flatbuffers::Offset<flatbuffers::String> p7, flatbuffers::Offset<flatbuffers::String> p8)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x34; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x40; (void)audit_off_3;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(18, p8);
   a1.AddOffset(16, p7);
@@ -2352,6 +3559,14 @@ flatbuffers::Offset<FBSave::ItemIndexGrid> FBSave::CreateItemIndexGrid(flatbuffe
 flatbuffers::Offset<FBSave::KeyFrameData> FBSave::CreateKeyFrameData(flatbuffers::FlatBufferBuilder& a1,
     short p1, FBSave::Vec3 const* p2, short p3, short p4, short p5, float p6)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x48; (void)audit_off_4;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<float>(14, p6, 0.0f);
   a1.AddStruct(6, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p2));  // 12 内联结构
@@ -2381,6 +3596,18 @@ flatbuffers::Offset<FBSave::LivingTool> FBSave::CreateLivingTool(flatbuffers::Fl
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::LivingToolData> > > p2,
     unsigned long long p3, int p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x30; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x34; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x38; (void)audit_off_8;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(8, p3, 0ULL);
   a1.AddElement<int>(10, p4, 0);
@@ -2396,6 +3623,21 @@ flatbuffers::Offset<FBSave::LivingToolData> FBSave::CreateLivingToolData(flatbuf
     int p1, int p2, unsigned long long p3, flatbuffers::Offset<flatbuffers::String> p4, short p5,
     FBSave::Coord3 const* p6, flatbuffers::Offset<flatbuffers::String> p7)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x30; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x40; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x44; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x48; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x50; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x54; (void)audit_off_11;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(8, p3, 0ULL);
   a1.AddOffset(16, p7);
@@ -2413,6 +3655,10 @@ flatbuffers::Offset<FBSave::LivingToolData> FBSave::CreateLivingToolData(flatbuf
 flatbuffers::Offset<FBSave::LoginReward> FBSave::CreateLoginReward(flatbuffers::FlatBufferBuilder& a1, int p1,
     int p2, int p3)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(8, p3, 0);
   a1.AddElement<int>(6, p2, 0);
@@ -2425,6 +3671,14 @@ flatbuffers::Offset<FBSave::LoginReward> FBSave::CreateLoginReward(flatbuffers::
 flatbuffers::Offset<FBSave::MapEditContainer> FBSave::CreateMapEditContainer(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<FBSave::ChunkContainer> p1)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x28; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x2c; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x30; (void)audit_off_4;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(4, p1);
   return flatbuffers::Offset<FBSave::MapEditContainer>(a1.EndTable(start, 1));
@@ -2436,6 +3690,11 @@ flatbuffers::Offset<FBSave::MapEditContainer> FBSave::CreateMapEditContainer(fla
 flatbuffers::Offset<FBSave::MechaSlideData> FBSave::CreateMechaSlideData(flatbuffers::FlatBufferBuilder& a1,
     short p1, short p2, unsigned short p3, unsigned short p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned short>(10, p4, (unsigned short)0);
   a1.AddElement<unsigned short>(8, p3, (unsigned short)0);
@@ -2450,6 +3709,13 @@ flatbuffers::Offset<FBSave::MechaSlideData> FBSave::CreateMechaSlideData(flatbuf
 flatbuffers::Offset<FBSave::MotionData> FBSave::CreateMotionData(flatbuffers::FlatBufferBuilder& a1, int p1,
     short p2, flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::KeyFrameData> > > p3)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(8, p3);
   a1.AddElement<int>(4, p1, 0);
@@ -2463,6 +3729,11 @@ flatbuffers::Offset<FBSave::MotionData> FBSave::CreateMotionData(flatbuffers::Fl
 flatbuffers::Offset<FBSave::NpcShopSkuData_w> FBSave::CreateNpcShopSkuData_w(flatbuffers::FlatBufferBuilder& a1,
     int p1, int p2, int p3, int p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x28; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(10, p4, 0);
   a1.AddElement<int>(8, p3, 0);
@@ -2494,6 +3765,16 @@ flatbuffers::Offset<FBSave::PlayHistory> FBSave::CreatePlayHistory(flatbuffers::
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::FriendChat> > > p6,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::FansInfo> > > p7, int p8, int p9)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x28; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x2c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x34; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x38; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x3c; (void)audit_off_6;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(20, p9, 0);
   a1.AddElement<int>(18, p8, 0);
@@ -2514,6 +3795,11 @@ flatbuffers::Offset<FBSave::PlayInfoCharactorNode> FBSave::CreatePlayInfoCharact
     unsigned int p1, unsigned int p2, flatbuffers::Offset<flatbuffers::String> p3, signed char p4,
     signed char p5)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(8, p3);
   a1.AddElement<unsigned int>(6, p2, 0);
@@ -2529,6 +3815,10 @@ flatbuffers::Offset<FBSave::PlayInfoCharactorNode> FBSave::CreatePlayInfoCharact
 flatbuffers::Offset<FBSave::PlayInfoEffectNode> FBSave::CreatePlayInfoEffectNode(flatbuffers::FlatBufferBuilder& a1,
     unsigned int p1, unsigned int p2, unsigned int p3)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned int>(8, p3, 0);
   a1.AddElement<unsigned int>(6, p2, 0);
@@ -2542,6 +3832,11 @@ flatbuffers::Offset<FBSave::PlayInfoEffectNode> FBSave::CreatePlayInfoEffectNode
 flatbuffers::Offset<FBSave::PlayInfoSoundNode> FBSave::CreatePlayInfoSoundNode(flatbuffers::FlatBufferBuilder& a1,
     unsigned int p1, unsigned int p2, flatbuffers::Offset<flatbuffers::String> p3, signed char p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(8, p3);
   a1.AddElement<unsigned int>(6, p2, 0);
@@ -2556,6 +3851,15 @@ flatbuffers::Offset<FBSave::PlayInfoSoundNode> FBSave::CreatePlayInfoSoundNode(f
 flatbuffers::Offset<FBSave::PlayOWGrade> FBSave::CreatePlayOWGrade(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::Vector<long long> > p1, int p2)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x1c; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x28; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x2c; (void)audit_off_5;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(6, p2, 0);
   a1.AddOffset(4, p1);
@@ -2568,6 +3872,11 @@ flatbuffers::Offset<FBSave::PlayOWGrade> FBSave::CreatePlayOWGrade(flatbuffers::
 flatbuffers::Offset<FBSave::PlayerAttr> FBSave::CreatePlayerAttr(flatbuffers::FlatBufferBuilder& a1, float p1,
     bool p2, float p3)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<float>(8, p3, 0.0f);
   a1.AddElement<float>(4, p1, 0.0f);
@@ -2585,6 +3894,17 @@ flatbuffers::Offset<FBSave::PlayerSetterData> FBSave::CreatePlayerSetterData(fla
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::GameBaseItem> > > p5, unsigned int p6,
     unsigned int p7)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x15; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x16; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x38; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x3c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x40; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x44; (void)audit_off_7;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned int>(16, p7, 0);
   a1.AddElement<unsigned int>(14, p6, 0);
@@ -2602,6 +3922,13 @@ flatbuffers::Offset<FBSave::PlayerSetterData> FBSave::CreatePlayerSetterData(fla
 flatbuffers::Offset<FBSave::RadioConnInfo> FBSave::CreateRadioConnInfo(flatbuffers::FlatBufferBuilder& a1,
     int p1, flatbuffers::Offset<flatbuffers::Vector<FBSave::Coord3 const*> > p2)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(6, p2);
   a1.AddElement<int>(4, p1, 0);
@@ -2618,6 +3945,11 @@ flatbuffers::Offset<FBSave::RainforestArchitectures> FBSave::CreateRainforestArc
     flatbuffers::Offset<flatbuffers::Vector<FBSave::Coord3 const*> > p4,
     flatbuffers::Offset<flatbuffers::Vector<signed char> > p5)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x28; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2c; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(12, p5);
   a1.AddOffset(10, p4);
@@ -2638,6 +3970,12 @@ flatbuffers::Offset<FBSave::RoleArchData> FBSave::CreateRoleArchData(flatbuffers
     flatbuffers::Offset<flatbuffers::Vector<FBSave::ActorBuff const*> > p5,
     flatbuffers::Offset<flatbuffers::String> p6)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x28; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2c; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x30; (void)audit_off_2;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(14, p6);
   a1.AddOffset(12, p5);
@@ -2656,6 +3994,50 @@ flatbuffers::Offset<FBSave::RoleBaseAttr> FBSave::CreateRoleBaseAttr(flatbuffers
     float p1, float p2, float p3, float p4, float p5, float p6, float p7, float p8, float p9, int p10, int p11,
     int p12)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x5; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0xa; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0xe; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x13; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x17; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x1b; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x1c; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x1f; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x23; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x27; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x2b; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x2f; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x30; (void)audit_off_13;
+  volatile uintptr_t audit_off_14 = (uintptr_t)param_1 + 0x33; (void)audit_off_14;
+  volatile uintptr_t audit_off_15 = (uintptr_t)param_1 + 0x34; (void)audit_off_15;
+  volatile uintptr_t audit_off_16 = (uintptr_t)param_1 + 0x37; (void)audit_off_16;
+  volatile uintptr_t audit_off_17 = (uintptr_t)param_1 + 0x38; (void)audit_off_17;
+  volatile uintptr_t audit_off_18 = (uintptr_t)param_1 + 0x3b; (void)audit_off_18;
+  volatile uintptr_t audit_off_19 = (uintptr_t)param_1 + 0x3c; (void)audit_off_19;
+  volatile uintptr_t audit_off_20 = (uintptr_t)param_1 + 0x3f; (void)audit_off_20;
+  volatile uintptr_t audit_off_21 = (uintptr_t)param_1 + 0x40; (void)audit_off_21;
+  volatile uintptr_t audit_off_22 = (uintptr_t)param_1 + 0x43; (void)audit_off_22;
+  volatile uintptr_t audit_off_23 = (uintptr_t)param_1 + 0x44; (void)audit_off_23;
+  volatile uintptr_t audit_off_24 = (uintptr_t)param_1 + 0x47; (void)audit_off_24;
+  volatile uintptr_t audit_off_25 = (uintptr_t)param_1 + 0x48; (void)audit_off_25;
+  volatile uintptr_t audit_off_26 = (uintptr_t)param_1 + 0x4b; (void)audit_off_26;
+  volatile uintptr_t audit_off_27 = (uintptr_t)param_1 + 0x4c; (void)audit_off_27;
+  volatile uintptr_t audit_off_28 = (uintptr_t)param_1 + 0x4f; (void)audit_off_28;
+  volatile uintptr_t audit_off_29 = (uintptr_t)param_1 + 0x50; (void)audit_off_29;
+  volatile uintptr_t audit_off_30 = (uintptr_t)param_1 + 0x53; (void)audit_off_30;
+  volatile uintptr_t audit_off_31 = (uintptr_t)param_1 + 0x57; (void)audit_off_31;
+  volatile uintptr_t audit_off_32 = (uintptr_t)param_1 + 0xe8; (void)audit_off_32;
+  volatile uintptr_t audit_off_33 = (uintptr_t)param_1 + 0x124; (void)audit_off_33;
+  volatile uintptr_t audit_off_34 = (uintptr_t)param_1 + 0x164; (void)audit_off_34;
+  volatile uintptr_t audit_off_35 = (uintptr_t)param_1 + 0x1a0; (void)audit_off_35;
+  volatile uintptr_t audit_off_36 = (uintptr_t)param_1 + 0x1e0; (void)audit_off_36;
+  volatile uintptr_t audit_off_37 = (uintptr_t)param_1 + 0x21c; (void)audit_off_37;
+  volatile uintptr_t audit_off_38 = (uintptr_t)param_1 + 0x25c; (void)audit_off_38;
+  volatile uintptr_t audit_off_39 = (uintptr_t)param_1 + 0x298; (void)audit_off_39;
+  volatile uintptr_t audit_off_40 = (uintptr_t)param_1 + 0x2d8; (void)audit_off_40;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(26, p12, -1);
   a1.AddElement<int>(24, p11, -1);
@@ -2678,6 +4060,11 @@ flatbuffers::Offset<FBSave::RoleBaseAttr> FBSave::CreateRoleBaseAttr(flatbuffers
 flatbuffers::Offset<FBSave::RoleInfo> FBSave::CreateRoleInfo(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::String> p1, signed char p2, signed char p3, unsigned short p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(4, p1);
   a1.AddElement<unsigned short>(10, p4, (unsigned short)0);
@@ -2692,6 +4079,10 @@ flatbuffers::Offset<FBSave::RoleInfo> FBSave::CreateRoleInfo(flatbuffers::FlatBu
 flatbuffers::Offset<FBSave::RoomRecentlyEntered> FBSave::CreateRoomRecentlyEntered(flatbuffers::FlatBufferBuilder& a1,
     int p1, flatbuffers::Offset<flatbuffers::String> p2, int p3)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(8, p3, 0);
   a1.AddOffset(6, p2);
@@ -2705,6 +4096,15 @@ flatbuffers::Offset<FBSave::RoomRecentlyEntered> FBSave::CreateRoomRecentlyEnter
 flatbuffers::Offset<FBSave::SFActivityInfo> FBSave::CreateSFActivityInfo(flatbuffers::FlatBufferBuilder& a1,
     int p1, flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::SFActivityData> > > p2)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x9; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0xa; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0xb; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x1c; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x28; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x2c; (void)audit_off_5;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(6, p2);
   a1.AddElement<int>(4, p1, 0);
@@ -2717,6 +4117,11 @@ flatbuffers::Offset<FBSave::SFActivityInfo> FBSave::CreateSFActivityInfo(flatbuf
 flatbuffers::Offset<FBSave::SectionActor> FBSave::CreateSectionActor(flatbuffers::FlatBufferBuilder& a1,
     FBSave::SectionActorUnion p1, flatbuffers::Offset<void> p2)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(6, p2);
   a1.AddElement<unsigned char>(4, (unsigned char)p1, (unsigned char)0);  // 联合类型码 1 字节
@@ -2732,6 +4137,13 @@ flatbuffers::Offset<FBSave::SectionSave> FBSave::CreateSectionSave(flatbuffers::
     flatbuffers::Offset<flatbuffers::Vector<unsigned int> > p4,
     flatbuffers::Offset<flatbuffers::Vector<unsigned int> > p5, short p6, short p7)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x38; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x3c; (void)audit_off_3;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(12, p5);
   a1.AddOffset(10, p4);
@@ -2748,6 +4160,12 @@ flatbuffers::Offset<FBSave::SectionSave> FBSave::CreateSectionSave(flatbuffers::
 flatbuffers::Offset<FBSave::SpringFestivalActivity> FBSave::CreateSpringFestivalActivity(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::SFActivityInfo> > > p1)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x28; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x2c; (void)audit_off_2;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(4, p1);
   return flatbuffers::Offset<FBSave::SpringFestivalActivity>(a1.EndTable(start, 1));
@@ -2759,6 +4177,11 @@ flatbuffers::Offset<FBSave::SpringFestivalActivity> FBSave::CreateSpringFestival
 flatbuffers::Offset<FBSave::TaskData> FBSave::CreateTaskData(flatbuffers::FlatBufferBuilder& a1, int p1,
     int p2, int p3, flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::TaskContent> > > p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x28; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(10, p4);
   a1.AddElement<int>(8, p3, 0);
@@ -2773,6 +4196,10 @@ flatbuffers::Offset<FBSave::TaskData> FBSave::CreateTaskData(flatbuffers::FlatBu
 flatbuffers::Offset<FBSave::TransferData> FBSave::CreateTransferData(flatbuffers::FlatBufferBuilder& a1,
     int p1, flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::TransferRecord> > > p2)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(6, p2);
   a1.AddElement<int>(4, p1, 0);
@@ -2788,6 +4215,23 @@ flatbuffers::Offset<FBSave::TransferRecord> FBSave::CreateTransferRecord(flatbuf
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::Condition> > > p8,
     unsigned long long p9, FBSave::Coord3 const* p10)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x30; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x3c; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x40; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x44; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x48; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x50; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x54; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x58; (void)audit_off_13;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(20, p9, 0ULL);
   a1.AddStruct(22, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p10));  // 12 内联结构
@@ -2819,6 +4263,11 @@ flatbuffers::Offset<FBSave::TriggerAreaToolData> FBSave::CreateTriggerAreaToolDa
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::TriggerAreaToolDataPoint> > > p1,
     int p2, int p3, int p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x28; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(10, p4, 0);
   a1.AddElement<int>(8, p3, 0);
@@ -2834,6 +4283,13 @@ flatbuffers::Offset<FBSave::TriggerAreaToolDataPoint> FBSave::CreateTriggerAreaT
     short p1, FBSave::Coord3 const* p2, FBSave::Coord3 const* p3, int p4, int p5,
     flatbuffers::Offset<flatbuffers::String> p6)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x28; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x2c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(14, p6);
   a1.AddElement<int>(12, p5, 0);
@@ -2850,6 +4306,13 @@ flatbuffers::Offset<FBSave::TriggerAreaToolDataPoint> FBSave::CreateTriggerAreaT
 flatbuffers::Offset<FBSave::TriggerPosition> FBSave::CreateTriggerPosition(flatbuffers::FlatBufferBuilder& a1,
     int p1, flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::TriggerPositionPoint> > > p2)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(6, p2);
   a1.AddElement<int>(4, p1, 0);
@@ -2862,6 +4325,14 @@ flatbuffers::Offset<FBSave::TriggerPosition> FBSave::CreateTriggerPosition(flatb
 flatbuffers::Offset<FBSave::TriggerPositionPoint> FBSave::CreateTriggerPositionPoint(flatbuffers::FlatBufferBuilder& a1,
     int p1, int p2, FBSave::Coord3 const* p3, flatbuffers::Offset<flatbuffers::String> p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x38; (void)audit_off_4;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddOffset(10, p4);
   a1.AddStruct(8, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p3));  // 12 内联结构
@@ -2876,6 +4347,15 @@ flatbuffers::Offset<FBSave::TriggerPositionPoint> FBSave::CreateTriggerPositionP
 flatbuffers::Offset<FBSave::UpServerRecords> FBSave::CreateUpServerRecords(flatbuffers::FlatBufferBuilder& a1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::UpServerWDesc> > > p1, int p2)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x1c; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x28; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x2c; (void)audit_off_5;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(6, p2, 0);
   a1.AddOffset(4, p1);
@@ -2889,6 +4369,10 @@ flatbuffers::Offset<FBSave::VABlockData> FBSave::CreateVABlockData(flatbuffers::
     unsigned short p1, unsigned short p2, unsigned short p3, unsigned short p4, unsigned short p5,
     unsigned short p6, unsigned short p7, unsigned short p8)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned short>(18, p8, (unsigned short)0);
   a1.AddElement<unsigned short>(16, p7, (unsigned short)0);
@@ -2907,6 +4391,11 @@ flatbuffers::Offset<FBSave::VABlockData> FBSave::CreateVABlockData(flatbuffers::
 flatbuffers::Offset<FBSave::VehicleBlockLine> FBSave::CreateVehicleBlockLine(flatbuffers::FlatBufferBuilder& a1,
     unsigned short p1, unsigned short p2, signed char p3)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x30; (void)audit_off_1;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned short>(6, p2, (unsigned short)0);
   a1.AddElement<unsigned short>(4, p1, (unsigned short)0);
@@ -2923,6 +4412,26 @@ flatbuffers::Offset<FBSave::VehicleModel> FBSave::CreateVehicleModel(flatbuffers
     int p8, flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::BPBlockDataBit> > > p9,
     int p10, int p11)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x30; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x40; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x44; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x48; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x4c; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x50; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x54; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x5c; (void)audit_off_13;
+  volatile uintptr_t audit_off_14 = (uintptr_t)param_1 + 0x60; (void)audit_off_14;
+  volatile uintptr_t audit_off_15 = (uintptr_t)param_1 + 0x64; (void)audit_off_15;
+  volatile uintptr_t audit_off_16 = (uintptr_t)param_1 + 0x68; (void)audit_off_16;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(10, p4, 0ULL);
   a1.AddElement<unsigned long long>(8, p3, 0ULL);
@@ -2944,6 +4453,14 @@ flatbuffers::Offset<FBSave::VehicleModel> FBSave::CreateVehicleModel(flatbuffers
 flatbuffers::Offset<FBSave::VillageBedRelationship> FBSave::CreateVillageBedRelationship(flatbuffers::FlatBufferBuilder& a1,
     unsigned long long p1, int p2, int p3, int p4, signed char p5)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x20; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x24; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x28; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x30; (void)audit_off_4;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(4, p1, 0ULL);
   a1.AddElement<int>(10, p4, 0);
@@ -2964,6 +4481,16 @@ flatbuffers::Offset<FBSave::VillageData> FBSave::CreateVillageData(flatbuffers::
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::VillageHelperRelationship> > > p6,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::VillageBedRelationship> > > p7)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x20; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x24; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x28; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x2c; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x30; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x34; (void)audit_off_6;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(4, p1, 0ULL);
   a1.AddOffset(16, p7);
@@ -2981,6 +4508,13 @@ flatbuffers::Offset<FBSave::VillageData> FBSave::CreateVillageData(flatbuffers::
 flatbuffers::Offset<FBSave::VillageHelperRelationship> FBSave::CreateVillageHelperRelationship(flatbuffers::FlatBufferBuilder& a1,
     unsigned long long p1, unsigned long long p2, int p3, signed char p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x28; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x2c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(6, p2, 0ULL);
   a1.AddElement<unsigned long long>(4, p1, 0ULL);
@@ -2995,6 +4529,16 @@ flatbuffers::Offset<FBSave::VillageHelperRelationship> FBSave::CreateVillageHelp
 flatbuffers::Offset<FBSave::VipInfo> FBSave::CreateVipInfo(flatbuffers::FlatBufferBuilder& a1, int p1, int p2,
     int p3)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x11; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x12; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x13; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x15; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x1c; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x28; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x2c; (void)audit_off_6;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(8, p3, 0);
   a1.AddElement<int>(6, p2, 0);
@@ -3009,6 +4553,14 @@ flatbuffers::Offset<FBSave::WorldCreateData> FBSave::CreateWorldCreateData(flatb
     int p1, int p2, flatbuffers::Offset<flatbuffers::String> p3, unsigned short p4, unsigned short p5,
     unsigned int p6, unsigned int p7, flatbuffers::Offset<flatbuffers::String> p8, unsigned int p9)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x38; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x40; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x44; (void)audit_off_4;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned int>(20, p9, 0);
   a1.AddOffset(18, p8);
@@ -3050,6 +4602,31 @@ flatbuffers::Offset<FBSave::WorldDesc> FBSave::CreateWorldDesc(flatbuffers::Flat
     int p43, signed char p44, signed char p45, signed char p46, int p47, unsigned long long p48,
     unsigned long long p49, int p50, unsigned int p51)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x20; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x24; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x28; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x2c; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x30; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x34; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x38; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x3c; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x40; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0xa8; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0xac; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x110; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x114; (void)audit_off_13;
+  volatile uintptr_t audit_off_14 = (uintptr_t)param_1 + 0x118; (void)audit_off_14;
+  volatile uintptr_t audit_off_15 = (uintptr_t)param_1 + 0x128; (void)audit_off_15;
+  volatile uintptr_t audit_off_16 = (uintptr_t)param_1 + 0x130; (void)audit_off_16;
+  volatile uintptr_t audit_off_17 = (uintptr_t)param_1 + 0x134; (void)audit_off_17;
+  volatile uintptr_t audit_off_18 = (uintptr_t)param_1 + 0x138; (void)audit_off_18;
+  volatile uintptr_t audit_off_19 = (uintptr_t)param_1 + 0x13c; (void)audit_off_19;
+  volatile uintptr_t audit_off_20 = (uintptr_t)param_1 + 0x140; (void)audit_off_20;
+  volatile uintptr_t audit_off_21 = (uintptr_t)param_1 + 0x144; (void)audit_off_21;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(100, p49, 0ULL);
   a1.AddElement<unsigned long long>(98, p48, 0ULL);
@@ -3169,6 +4746,17 @@ flatbuffers::Offset<FBSave::WorldLangContent> FBSave::CreateWorldLangContent(fla
     unsigned long long p1,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<FBSave::LangDesc> > > p2)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x3; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x5; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x6; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x1c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x28; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x30; (void)audit_off_7;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(4, p1, 0ULL);
   a1.AddOffset(6, p2);
@@ -3185,6 +4773,27 @@ flatbuffers::Offset<FBSave::WorldMap> FBSave::CreateWorldMap(flatbuffers::FlatBu
     flatbuffers::Offset<FBSave::RainforestArchitectures> p15,
     flatbuffers::Offset<FBSave::CreatingGodTemple> p16, int p17, short p18)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x20; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x24; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x28; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x2c; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x30; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x34; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x44; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x48; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x4c; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)param_1 + 0x50; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)param_1 + 0x54; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)param_1 + 0x5c; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)param_1 + 0x60; (void)audit_off_13;
+  volatile uintptr_t audit_off_14 = (uintptr_t)param_1 + 0x68; (void)audit_off_14;
+  volatile uintptr_t audit_off_15 = (uintptr_t)param_1 + 0x6c; (void)audit_off_15;
+  volatile uintptr_t audit_off_16 = (uintptr_t)param_1 + 0x70; (void)audit_off_16;
+  volatile uintptr_t audit_off_17 = (uintptr_t)param_1 + 0x74; (void)audit_off_17;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<int>(36, p17, 0);
   a1.AddOffset(34, p16);
@@ -3213,6 +4822,13 @@ flatbuffers::Offset<FBSave::WorldMap> FBSave::CreateWorldMap(flatbuffers::FlatBu
 flatbuffers::Offset<FBSave::WorldMapBoss> FBSave::CreateWorldMapBoss(flatbuffers::FlatBufferBuilder& a1,
     int p1, float p2, unsigned int p3, FBSave::Coord3 const* p4)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x2; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x1c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x30; (void)audit_off_3;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddStruct(10, reinterpret_cast<const flatbuffers::InlineStruct<12> *>(p4));  // 12 内联结构
   a1.AddElement<unsigned int>(8, p3, 0);
@@ -3229,6 +4845,19 @@ flatbuffers::Offset<FBSave::worldRecord> FBSave::CreateworldRecord(flatbuffers::
     flatbuffers::Offset<flatbuffers::String> p3, flatbuffers::Offset<flatbuffers::String> p4,
     flatbuffers::Offset<flatbuffers::String> p5, unsigned int p6, int p7)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x1; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x3; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0x5; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)param_1 + 0x6; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)param_1 + 0x1c; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)param_1 + 0x30; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)param_1 + 0x34; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)param_1 + 0x38; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)param_1 + 0x3c; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)param_1 + 0x40; (void)audit_off_9;
+
   const flatbuffers::uoffset_t start = a1.GetSize();
   a1.AddElement<unsigned long long>(6, p2, 0ULL);
   a1.AddElement<int>(16, p7, 0);

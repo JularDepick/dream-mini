@@ -22,17 +22,20 @@ void ClientActorThrowable::update(float)
 {
 }
 
-void ClientActorThrowable::onCollideWithPlayer(ClientPlayer*)
+// ---- onCollideWithPlayer @ 00d73e5c
+void ClientActorThrowable::onCollideWithPlayer(ClientPlayer* arg1)
 {
+  return;
 }
 
 void ClientActorThrowable::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
 }
 
+// ---- getObjType @ 00d73e58
 int ClientActorThrowable::getObjType()
 {
-  return (undefined4)0;
+  return 0x10;
 }
 
 undefined4 ClientActorThrowable::getShootingActor()

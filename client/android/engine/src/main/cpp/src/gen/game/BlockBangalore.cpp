@@ -32,9 +32,10 @@ undefined4 BlockBangalore::onTrigger(World*, WCoord const&, DirectionType, Clien
   return (undefined4)0;
 }
 
+// ---- hasActorCollidedWithBlockLogic @ 006ec5bc
 undefined4 BlockBangalore::hasActorCollidedWithBlockLogic()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockBangalore::onActorCollidedWithBlock(World*, WCoord const&, ClientActor*)

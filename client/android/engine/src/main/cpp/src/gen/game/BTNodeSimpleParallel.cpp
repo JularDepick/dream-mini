@@ -37,14 +37,16 @@ undefined4 BTNodeSimpleParallel::RunActive(BTNodeRunData const&)
   return (undefined4)0;
 }
 
+// ---- MaxChildren @ 00fbf364
 undefined4 BTNodeSimpleParallel::MaxChildren()
 {
-  return (undefined4)0;
+  return 2;
 }
 
-uint BTNodeSimpleParallel::RunActiveChild(BTNodeRunData const&)
+// ---- RunActiveChild @ 00fbf360
+uint BTNodeSimpleParallel::RunActiveChild(BTNodeRunData const& arg1)
 {
-  return (uint)0;
+  return 2;
 }
 
 unsigned int BTNodeSimpleParallel::ms_paramkey_loop = 0;

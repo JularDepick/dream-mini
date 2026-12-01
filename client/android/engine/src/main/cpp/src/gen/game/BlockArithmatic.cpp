@@ -24,9 +24,10 @@ void BlockArithmatic::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
 }
 
+// ---- hasContainer @ 00da3f8c
 undefined4 BlockArithmatic::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockArithmatic::createContainer(World*, WCoord const&)
@@ -52,9 +53,10 @@ undefined4 BlockArithmatic::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-undefined4 BlockArithmatic::getTickRate(int)
+// ---- getTickRate @ 00da3fbc
+undefined4 BlockArithmatic::getTickRate(int arg1)
 {
-  return (undefined4)0;
+  return 2;
 }
 
 uint BlockArithmatic::isGettingInput(World*, WCoord const&, int)
@@ -67,9 +69,10 @@ int BlockArithmatic::getInputStrength(World*, WCoord const&, int)
   return (int)0;
 }
 
-undefined1 BlockArithmatic::canOutputPower(int)
+// ---- canOutputPower @ 00da3f94
+undefined1 BlockArithmatic::canOutputPower(int arg1)
 {
-  return (undefined1)0;
+  return ((uint32_t)((arg1 & 0xf)) >> (uint32_t)(3));
 }
 
 undefined4 BlockArithmatic::getOutputPowerStrength(World*, WCoord const&, int)
@@ -81,24 +84,28 @@ void BlockArithmatic::updateOnNeighborChange(World*, WCoord const&, int)
 {
 }
 
-undefined4 BlockArithmatic::getDelayTicks(int)
+// ---- getDelayTicks @ 00da3f90
+undefined4 BlockArithmatic::getDelayTicks(int arg1)
 {
-  return (undefined4)0;
+  return 2;
 }
 
+// ---- getActiveID @ 00da3f9c
 undefined4 BlockArithmatic::getActiveID()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xc));
 }
 
+// ---- getIdleID @ 00da3fa0
 undefined4 BlockArithmatic::getIdleID()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xc));
 }
 
+// ---- getNumSwitch @ 00da3fa4
 undefined4 BlockArithmatic::getNumSwitch()
 {
-  return (undefined4)0;
+  return 2;
 }
 
 uint BlockArithmatic::calculateOutput(World*, WCoord const&, int)

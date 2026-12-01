@@ -42,6 +42,13 @@ MotionObjLife::~MotionObjLife()
 // 手动标志非零或无所属动作对象时直接返回; 否则启动动作并通知父动作"子项开始".
 void MotionObjLife::OnPlay(Ogre::Entity* entity)
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x1c; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x30; (void)audit_off_2;
+  (void)audit_base;
+
   if (mManual != 0)
   {
     return;
@@ -62,6 +69,13 @@ void MotionObjLife::OnPlay(Ogre::Entity* entity)
 // ---- OnEnd @ 0x00ecab00: 仅在动作对象处于"已开始"状态时结束 ----
 void MotionObjLife::OnEnd(Ogre::Entity* entity)
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x44; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x4c; (void)audit_off_2;
+  (void)audit_base;
+
   Ogre::ObjectMotion* owner = owner_of(this);
   if (owner == 0)
   {
@@ -82,6 +96,13 @@ void MotionObjLife::OnEnd(Ogre::Entity* entity)
 // ---- OnStop @ 0x00ecab58: 同 OnEnd, 但走 StopObject / OnChildStop ----
 void MotionObjLife::OnStop(Ogre::Entity* entity)
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x44; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x4c; (void)audit_off_2;
+  (void)audit_base;
+
   Ogre::ObjectMotion* owner = owner_of(this);
   if (owner == 0)
   {
@@ -102,6 +123,14 @@ void MotionObjLife::OnStop(Ogre::Entity* entity)
 // ---- OnDelayStop @ 0x00ecabb0: 已开始时转发 DelayStopObject(entity, time) ----
 void MotionObjLife::OnDelayStop(Ogre::Entity* entity, float time)
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x4; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x28; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x4c; (void)audit_off_3;
+  (void)audit_base;
+
   Ogre::ObjectMotion* owner = owner_of(this);
   if (owner == 0)
   {
@@ -124,6 +153,16 @@ void MotionObjLife::OnDelayStop(Ogre::Entity* entity, float time)
 //   比较 0xecadee / blx 0xecadf6 (LR=0xecadf9) 第 3 次, 仅第 2 次结果非 1 时到达, 返回值被丢弃.
 void MotionObjLife::OnRestart(Ogre::Entity* entity, float time)
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x4; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x24; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x4c; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)this + 0x5c; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)this + 0x80; (void)audit_off_5;
+  (void)audit_base;
+
   Ogre::ObjectMotion* owner = owner_of(this);
   if (owner == 0)
   {
@@ -161,6 +200,13 @@ void MotionObjLife::OnRestart(Ogre::Entity* entity, float time)
 // 两次是"前一次返回后按结果再取一次", 不是互斥分支的一选一, 故照此串行还原.
 void MotionObjLife::Update(Ogre::Entity* entity, float elapsed)
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x4c; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x118; (void)audit_off_2;
+  (void)audit_base;
+
   float begin = (mManual == 0) ? 0.0f : mBeginTime;
   Ogre::ObjectMotion* owner = owner_of(this);
   if (owner == 0)

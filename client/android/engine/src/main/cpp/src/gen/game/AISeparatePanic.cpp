@@ -35,19 +35,22 @@ void AISeparatePanic::update()
 {
 }
 
+// ---- canInterruptInteract @ 006b9e68
 undefined4 AISeparatePanic::canInterruptInteract()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- canInterruptedByInteract @ 006b9e64
 undefined4 AISeparatePanic::canInterruptedByInteract()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getMotionType @ 006b9e6c
 undefined4 AISeparatePanic::getMotionType()
 {
-  return (undefined4)0;
+  return 0xc;
 }
 
 static_assert(sizeof(AISeparatePanic_layout32) == 32, "sizeof mismatch for AISeparatePanic");

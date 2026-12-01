@@ -22,9 +22,10 @@ void ClientActorLaser::load(void const*, int)
 {
 }
 
+// ---- needSaveInChunk @ 00d61e54
 undefined4 ClientActorLaser::needSaveInChunk()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void ClientActorLaser::enterWorld(World*)
@@ -47,18 +48,20 @@ void ClientActorLaser::onCollideWithPlayer(ClientPlayer*)
 {
 }
 
+// ---- needCheckVisible @ 00d61e5c
 undefined4 ClientActorLaser::needCheckVisible()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void ClientActorLaser::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
 }
 
+// ---- getObjType @ 00d61e50
 int ClientActorLaser::getObjType()
 {
-  return (undefined4)0;
+  return 0x2e;
 }
 
 void ClientActorLaser::getViewBox(CollideAABB&)
@@ -77,8 +80,10 @@ void ClientActorLaser::doTrigger()
 {
 }
 
-void ClientActorLaser::setNeedClearEx(int)
+// ---- setNeedClearEx @ 00d61e58
+void ClientActorLaser::setNeedClearEx(int arg1)
 {
+  return;
 }
 
 void ClientActorLaser::getActorGiant()

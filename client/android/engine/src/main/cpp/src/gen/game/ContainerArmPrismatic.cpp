@@ -30,14 +30,16 @@ void ContainerArmPrismatic::leaveWorld()
   return;
 }
 
+// ---- getObjType @ 00dceba8
 undefined4 ContainerArmPrismatic::getObjType()
 {
-  return (undefined4)0;
+  return 0x3c;
 }
 
+// ---- getUnionType @ 00dceba0
 undefined4 ContainerArmPrismatic::getUnionType()
 {
-  return (undefined4)0;
+  return 0xe;
 }
 
 undefined4 ContainerArmPrismatic::save(flatbuffers::FlatBufferBuilder&)
@@ -54,13 +56,16 @@ void ContainerArmPrismatic::updateTick()
 {
 }
 
-void ContainerArmPrismatic::updateDisplay(float)
+// ---- updateDisplay @ 00dcebbc
+void ContainerArmPrismatic::updateDisplay(float arg1)
 {
+  return;
 }
 
+// ---- remoteMarkBlockForUpdate @ 00dceba4
 undefined4 ContainerArmPrismatic::remoteMarkBlockForUpdate()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 // ---- SetActionMode @ 00dcf178
@@ -102,9 +107,10 @@ int ContainerArmPrismatic::getActionerCount()
   return (int)0;
 }
 
+// ---- getBindJoint @ 00dcf1b0
 undefined4 ContainerArmPrismatic::getBindJoint()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x54));
 }
 
 undefined4 ContainerArmPrismatic::getBindUnit()

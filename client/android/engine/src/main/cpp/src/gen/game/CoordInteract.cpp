@@ -69,9 +69,10 @@ void CoordInteract::UnbindFromModel()
 {
 }
 
+// ---- getCurTran @ 00f7c584
 undefined4 CoordInteract::getCurTran()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x34));
 }
 
 void CoordInteract::getPosition()

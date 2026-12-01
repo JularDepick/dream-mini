@@ -14,14 +14,16 @@ WorldColliderContainer::~WorldColliderContainer()
 {
 }
 
-undefined4 WorldColliderContainer::index2Grid(int)
+// ---- index2Grid @ 00dd33d0
+undefined4 WorldColliderContainer::index2Grid(int arg1)
 {
-  return (undefined4)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x54))) + ((arg1 - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8)))) * 0x3c));
 }
 
-undefined4 WorldColliderContainer::canPutItem(int)
+// ---- canPutItem @ 00dd33e8
+undefined4 WorldColliderContainer::canPutItem(int arg1)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void WorldColliderContainer::onAttachUI()
@@ -50,14 +52,16 @@ undefined4 WorldColliderContainer::addItem(int, int, int, int, int const*, void*
   return (undefined4)0;
 }
 
+// ---- getObjType @ 00dd33cc
 undefined4 WorldColliderContainer::getObjType()
 {
-  return (undefined4)0;
+  return 0x30;
 }
 
+// ---- getUnionType @ 00dd33ac
 undefined4 WorldColliderContainer::getUnionType()
 {
-  return (undefined4)0;
+  return 0x1c;
 }
 
 undefined4 WorldColliderContainer::save(flatbuffers::FlatBufferBuilder&)
@@ -89,14 +93,16 @@ undefined4 WorldColliderContainer::getGridByItemID(int)
   return (undefined4)0;
 }
 
+// ---- getGridNum @ 00dd33b0
 undefined4 WorldColliderContainer::getGridNum()
 {
-  return (undefined4)0;
+  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x58))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x54))))) >> (int32_t)(2)) * (-(0x11111111)));
 }
 
+// ---- remoteMarkBlockForUpdate @ 00dd33c8
 undefined4 WorldColliderContainer::remoteMarkBlockForUpdate()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 WorldColliderContainer::isEmpty()

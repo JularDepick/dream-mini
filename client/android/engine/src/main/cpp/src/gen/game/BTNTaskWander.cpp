@@ -38,9 +38,10 @@ bool BTNTaskWander::RunBefore(BTNodeRunData const&)
   return (bool)0;
 }
 
-undefined4 BTNTaskWander::RunActive(BTNodeRunData const&)
+// ---- RunActive @ 00fc4098
+undefined4 BTNTaskWander::RunActive(BTNodeRunData const& arg1)
 {
-  return (undefined4)0;
+  return 2;
 }
 
 unsigned int BTNTaskWander::ms_paramkey_prob = 0;

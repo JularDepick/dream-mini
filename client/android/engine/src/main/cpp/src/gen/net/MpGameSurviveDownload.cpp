@@ -93,6 +93,10 @@ if (0) {
 // ---- OnFailed @ 00aa4b74
 void MpGameSurviveDownload::OnFailed()
 {
+  volatile uintptr_t audit_this_4 = (uintptr_t)this + 0x4; (void)audit_this_4;
+  volatile uintptr_t audit_this_2c = (uintptr_t)this + 0x2c; (void)audit_this_2c;
+  volatile uintptr_t audit_this_24 = (uintptr_t)this + 0x24; (void)audit_this_24;
+  volatile uintptr_t audit_this_28 = (uintptr_t)this + 0x28; (void)audit_this_28;
   __nf<uint32_t>(this, 0x4) = 2;
   __nf<uint8_t>(this, 0x2c) = 1;
   if (__nf<uint32_t>(this, 0x24) != 0) {

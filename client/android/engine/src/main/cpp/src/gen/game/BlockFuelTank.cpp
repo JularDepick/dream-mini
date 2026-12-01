@@ -29,9 +29,10 @@ void BlockFuelTank::createCollideData(CollisionDetect*, World*, WCoord const&)
 {
 }
 
+// ---- hasContainer @ 00daeff8
 undefined4 BlockFuelTank::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockFuelTank::createContainer(World*, WCoord const&)
@@ -65,9 +66,10 @@ undefined4 BlockFuelTank::canAttachedToMecha(int, DirectionType, int, int)
   return (undefined4)0;
 }
 
-undefined4 BlockFuelTank::convertDirToData(int, int)
+// ---- convertDirToData @ 00daf03c
+undefined4 BlockFuelTank::convertDirToData(int arg1, int arg2)
 {
-  return (undefined4)0;
+  return arg1;
 }
 
 void BlockFuelTank::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
@@ -87,12 +89,16 @@ undefined4 BlockFuelTank::newObject()
   return (undefined4)0;
 }
 
-void BlockFuelTank::onNotifyVehicleWorld(VehicleWorld*, WCoord const&, int)
+// ---- onNotifyVehicleWorld @ 00daf40c
+void BlockFuelTank::onNotifyVehicleWorld(VehicleWorld* arg1, WCoord const& arg2, int arg3)
 {
+  return;
 }
 
-void BlockFuelTank::onNotifyWorld(World*, WCoord const&, int)
+// ---- onNotifyWorld @ 00daf410
+void BlockFuelTank::onNotifyWorld(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
 }
 
 undefined4 BlockFuelTank::onTriggerVehicleWorld(VehicleWorld*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

@@ -46,9 +46,10 @@ void ClientActorImpulse::onImpactWithBlock(WCoord const*, int)
 {
 }
 
+// ---- passActor @ 00d60b48
 undefined4 ClientActorImpulse::passActor()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void ClientActorImpulse::getShootingPlayer()

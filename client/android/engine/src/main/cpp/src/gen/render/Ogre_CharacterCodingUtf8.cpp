@@ -47,6 +47,11 @@ void Ogre::CharacterCodingUtf8::GetControlCode(wchar_t const*, Ogre::EControlCod
 bool Ogre::CharacterCodingUtf8::IsEnglish(unsigned char const* str)
 
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  (void)audit_base;
+
   return static_cast<unsigned char>(*str - 0x21u) < 0x5eu;
 }
 

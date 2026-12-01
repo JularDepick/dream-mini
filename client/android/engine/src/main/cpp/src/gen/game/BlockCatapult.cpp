@@ -46,9 +46,10 @@ undefined4 BlockCatapult::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-undefined4 BlockCatapult::convertDirToData(int, int)
+// ---- convertDirToData @ 00d9a150
+undefined4 BlockCatapult::convertDirToData(int arg1, int arg2)
 {
-  return (undefined4)0;
+  return ((arg1 & 0xc) + (arg2 & 3));
 }
 
 void BlockCatapult::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)

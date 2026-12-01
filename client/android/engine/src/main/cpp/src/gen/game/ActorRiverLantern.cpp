@@ -26,37 +26,42 @@ void ActorRiverLantern::update(float)
 {
 }
 
+// ---- needWalkEffects @ 00d10c98
 undefined4 ActorRiverLantern::needWalkEffects()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- preventActorSpawning @ 00d10c9c
 undefined4 ActorRiverLantern::preventActorSpawning()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- canBeCollidedWith @ 00d10ca0
 undefined4 ActorRiverLantern::canBeCollidedWith()
 {
-  return (undefined4)0;
+  return ((uint32_t)((*(unsigned int *)((char *)(const void *)this + 0x1c))) >> (uint32_t)(0x1f));
 }
 
 void ActorRiverLantern::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
 }
 
+// ---- canBePushed @ 00d10ca8
 undefined4 ActorRiverLantern::canBePushed()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void ActorRiverLantern::moveToPosition(WCoord const&, float, float, int)
 {
 }
 
+// ---- getObjType @ 00d10cac
 int ActorRiverLantern::getObjType()
 {
-  return (undefined4)0;
+  return 0x15;
 }
 
 void ActorRiverLantern::create(int, World*, int, int, int)

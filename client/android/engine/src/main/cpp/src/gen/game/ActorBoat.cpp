@@ -26,28 +26,32 @@ void ActorBoat::update(float)
 {
 }
 
+// ---- needWalkEffects @ 00cd25e0
 undefined4 ActorBoat::needWalkEffects()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- preventActorSpawning @ 00cd25e4
 undefined4 ActorBoat::preventActorSpawning()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- canBeCollidedWith @ 00cd25e8
 undefined4 ActorBoat::canBeCollidedWith()
 {
-  return (undefined4)0;
+  return ((uint32_t)((*(unsigned int *)((char *)(const void *)this + 0x1c))) >> (uint32_t)(0x1f));
 }
 
 void ActorBoat::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
 }
 
+// ---- canBePushed @ 00cd25f0
 undefined4 ActorBoat::canBePushed()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void ActorBoat::moveToPosition(WCoord const&, float, float, int)
@@ -68,9 +72,10 @@ void ActorBoat::getRiderPosition(ClientActor*)
 {
 }
 
+// ---- getObjType @ 00cd2618
 int ActorBoat::getObjType()
 {
-  return (undefined4)0;
+  return 0x15;
 }
 
 uint64_t ActorBoat::getRiddenByActorID(int)
@@ -82,9 +87,10 @@ void ActorBoat::setRiddenByActor(ClientActor*, int)
 {
 }
 
+// ---- getNumRiddenPos @ 00cd25f4
 undefined4 ActorBoat::getNumRiddenPos()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x1c4));
 }
 
 undefined4 * ActorBoat::getRiddenBindPos(ClientActor*)
@@ -92,9 +98,10 @@ undefined4 * ActorBoat::getRiddenBindPos(ClientActor*)
   return 0;
 }
 
+// ---- getRiddenChangeFPSView @ 00cd25fc
 undefined4 ActorBoat::getRiddenChangeFPSView()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 int * ActorBoat::create(int, World*, int, int, int)

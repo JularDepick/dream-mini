@@ -31,9 +31,10 @@ void LightningMgr::getLightningImpactFactor(WCoord)
 {
 }
 
+// ---- getLightningNum @ 00deb36c
 int LightningMgr::getLightningNum()
 {
-  return (int)0;
+  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xc))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8))))) >> (int32_t)(2)) * (-(0x49249249)));
 }
 
 void LightningMgr::update(unsigned int)

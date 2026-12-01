@@ -23,22 +23,28 @@ void PackContainer::afterChangeGrid(int)
 {
 }
 
-undefined4 PackContainer::canPutItem(int)
+// ---- canPutItem @ 006f9c8c
+undefined4 PackContainer::canPutItem(int arg1)
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- onAttachUI @ 006f9c90
 void PackContainer::onAttachUI()
 {
+  return;
 }
 
+// ---- onDetachUI @ 006f9c94
 void PackContainer::onDetachUI()
 {
+  return;
 }
 
+// ---- getGridCount @ 006f9c34
 undefined4 PackContainer::getGridCount()
 {
-  return (undefined4)0;
+  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x14))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x10))))) >> (int32_t)(2)) * (-(0x11111111)));
 }
 
 undefined4 PackContainer::addItem(int, int, int, int, int const*, void*, char const*)

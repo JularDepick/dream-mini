@@ -81,9 +81,10 @@ undefined4 FullyCustomModel::getBoneDataByIndex(int)
   return (undefined4)0;
 }
 
+// ---- getBoneDataNum @ 0074e578
 int FullyCustomModel::getBoneDataNum()
 {
-  return (int)0;
+  return ((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x18))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x14))))) >> (int32_t)(2));
 }
 
 void FullyCustomModel::getClientMissSubCMNum(int&, FullyCustomBoneData*)
@@ -126,9 +127,10 @@ bool FullyCustomModel::isDownload()
   return (bool)0;
 }
 
+// ---- isPackingFCM @ 0074e728
 bool FullyCustomModel::isPackingFCM()
 {
-  return (bool)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x2c))) == 0x69);
 }
 
 bool FullyCustomModel::isPackingFCMRootBone(FullyCustomBoneData*)

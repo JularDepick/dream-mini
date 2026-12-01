@@ -24,9 +24,10 @@ void BlockModelHerb::createCollideData(CollisionDetect*, World*, WCoord const&)
 {
 }
 
+// ---- isSolid @ 006cea88
 undefined4 BlockModelHerb::isSolid()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void BlockModelHerb::onNotify(World*, WCoord const&, int)
@@ -52,18 +53,20 @@ void BlockModelHerb::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE
 {
 }
 
+// ---- getDrawType @ 006cea8c
 undefined4 BlockModelHerb::getDrawType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockModelHerb::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
+// ---- canOnlyOnDirt @ 006cea84
 undefined4 BlockModelHerb::canOnlyOnDirt()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockModelHerb::generateFlowerPotMesh(BaseSection*, WCoord const&, SectionMesh*, int, Ogre::Vector3)

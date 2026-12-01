@@ -15,22 +15,26 @@ int CoralMaterial::getClassName() const
   return (int)0;
 }
 
+// ---- getTickRandomly @ 00d9fac8
 undefined4 CoralMaterial::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
-void CoralMaterial::blockTick(World*, WCoord const&)
+// ---- blockTick @ 00d9facc
+void CoralMaterial::blockTick(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
 void CoralMaterial::onNotify(World*, WCoord const&, int)
 {
 }
 
-undefined4 CoralMaterial::onFertilized(World*, WCoord const&, int)
+// ---- onFertilized @ 00d9fad0
+undefined4 CoralMaterial::onFertilized(World* arg1, WCoord const& arg2, int arg3)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 uint CoralMaterial::canPutOntoPos(WorldProxy*, WCoord const&)
@@ -38,9 +42,10 @@ uint CoralMaterial::canPutOntoPos(WorldProxy*, WCoord const&)
   return (uint)0;
 }
 
-undefined4 CoralMaterial::hasDestroyScore(int)
+// ---- hasDestroyScore @ 00d9fad4
+undefined4 CoralMaterial::hasDestroyScore(int arg1)
 {
-  return (undefined4)0;
+  return (arg1 == 0xf);
 }
 
 undefined4 CoralMaterial::coverNeighbor(int, SolidBlockMaterial*, int, DirectionType)

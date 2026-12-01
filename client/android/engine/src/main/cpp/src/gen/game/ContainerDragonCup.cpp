@@ -14,12 +14,16 @@ ContainerDragonCup::~ContainerDragonCup()
 {
 }
 
+// ---- onAttachUI @ 00dd4508
 void ContainerDragonCup::onAttachUI()
 {
+  return;
 }
 
+// ---- onDetachUI @ 00dd450c
 void ContainerDragonCup::onDetachUI()
 {
+  return;
 }
 
 void ContainerDragonCup::enterWorld(World*)
@@ -30,14 +34,16 @@ void ContainerDragonCup::leaveWorld()
 {
 }
 
+// ---- getObjType @ 00dd4504
 undefined4 ContainerDragonCup::getObjType()
 {
-  return (undefined4)0;
+  return 0xd;
 }
 
+// ---- getUnionType @ 00dd4500
 undefined4 ContainerDragonCup::getUnionType()
 {
-  return (undefined4)0;
+  return 0xc;
 }
 
 undefined4 ContainerDragonCup::save(flatbuffers::FlatBufferBuilder&)

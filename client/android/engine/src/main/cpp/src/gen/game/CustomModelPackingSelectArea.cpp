@@ -45,18 +45,20 @@ int * CustomModelPackingSelectArea::getCurOperatePos()
   return 0;
 }
 
+// ---- getOperateMode @ 0074bea8
 undefined4 CustomModelPackingSelectArea::getOperateMode()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x44));
 }
 
 void CustomModelPackingSelectArea::init()
 {
 }
 
-uint CustomModelPackingSelectArea::isValidPos(WCoord&)
+// ---- isValidPos @ 0074bddc
+uint CustomModelPackingSelectArea::isValidPos(WCoord& arg1)
 {
-  return (uint)0;
+  return ((uint32_t)((~((*(uint32_t *)((char *)&arg1 + 4))))) >> (uint32_t)(0x1f));
 }
 
 // ---- setOperateDistance @ 0074be5c

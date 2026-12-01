@@ -32,14 +32,16 @@ void BlockActioner::createCollideData(CollisionDetect*, World*, WCoord const&)
 {
 }
 
+// ---- getRenderType @ 00d903ac
 undefined4 BlockActioner::getRenderType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
+// ---- hasContainer @ 00d903a8
 undefined4 BlockActioner::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockActioner::createContainer(World*, WCoord const&)

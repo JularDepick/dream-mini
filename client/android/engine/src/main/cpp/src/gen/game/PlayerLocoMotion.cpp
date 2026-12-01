@@ -108,9 +108,10 @@ void PlayerLocoMotion::detachPhysActor()
 {
 }
 
+// ---- getRoleController @ 0097f264
 undefined4 PlayerLocoMotion::getRoleController()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x158));
 }
 
 static_assert(sizeof(PlayerLocoMotion_layout32) == 344, "sizeof mismatch for PlayerLocoMotion");

@@ -45,9 +45,10 @@ undefined4 BlockThruster::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-undefined4 BlockThruster::convertDirToData(int, int)
+// ---- convertDirToData @ 006ed9b8
+undefined4 BlockThruster::convertDirToData(int arg1, int arg2)
 {
-  return (undefined4)0;
+  return ((arg1 & 8) + arg2);
 }
 
 void BlockThruster::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)

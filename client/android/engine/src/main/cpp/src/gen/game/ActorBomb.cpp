@@ -30,14 +30,16 @@ void ActorBomb::update(float)
 {
 }
 
+// ---- needWalkEffects @ 00ce4098
 undefined4 ActorBomb::needWalkEffects()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- canBeCollidedWith @ 00ce409c
 undefined4 ActorBomb::canBeCollidedWith()
 {
-  return (undefined4)0;
+  return ((uint32_t)((*(unsigned int *)((char *)(const void *)this + 0x1c))) >> (uint32_t)(0x1f));
 }
 
 undefined4 ActorBomb::attackedFrom(OneAttackData&, ClientActor*)
@@ -49,9 +51,10 @@ void ActorBomb::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
 }
 
+// ---- getObjType @ 00ce4094
 int ActorBomb::getObjType()
 {
-  return (undefined4)0;
+  return 10;
 }
 
 void ActorBomb::doExplode()

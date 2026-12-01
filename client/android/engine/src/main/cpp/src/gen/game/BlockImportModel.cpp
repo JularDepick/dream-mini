@@ -20,18 +20,22 @@ int BlockImportModel::getGeomName()
   return (int)0;
 }
 
-void BlockImportModel::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+// ---- createBlockMesh @ 00dc1d98
+void BlockImportModel::createBlockMesh(BaseSection* arg1, WCoord const& arg2, SectionMesh* arg3)
 {
+  return;
 }
 
+// ---- isOpaqueCube @ 00dc1d80
 undefined4 BlockImportModel::isOpaqueCube()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- hasContainer @ 00dc1d88
 undefined4 BlockImportModel::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockImportModel::onBlockAdded(World*, WCoord const&)
@@ -51,9 +55,10 @@ undefined4 BlockImportModel::canAttachedToMecha(int, DirectionType, int, int)
   return (undefined4)0;
 }
 
+// ---- getDrawType @ 00dc1d7c
 undefined4 BlockImportModel::getDrawType()
 {
-  return (undefined4)0;
+  return 9;
 }
 
 undefined4 BlockImportModel::newObject()

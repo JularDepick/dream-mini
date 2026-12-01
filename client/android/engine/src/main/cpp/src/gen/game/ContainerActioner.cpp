@@ -37,14 +37,16 @@ void ContainerActioner::leaveWorld()
 {
 }
 
+// ---- getObjType @ 00dc8f3c
 undefined4 ContainerActioner::getObjType()
 {
-  return (undefined4)0;
+  return 0x39;
 }
 
+// ---- getUnionType @ 00dc8f38
 undefined4 ContainerActioner::getUnionType()
 {
-  return (undefined4)0;
+  return 0x26;
 }
 
 undefined4 ContainerActioner::save(flatbuffers::FlatBufferBuilder&)
@@ -66,14 +68,16 @@ void ContainerActioner::getActionerDataStr(bool, WCoord)
 {
 }
 
+// ---- getActionerPartsCount @ 00dc8f50
 int ContainerActioner::getActionerPartsCount()
 {
-  return (int)0;
+  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x58))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x54))))) >> (int32_t)(3)) * (-(0x6eb3e453)));
 }
 
-int ContainerActioner::getActionPartDef(int)
+// ---- getActionPartDef @ 00dc8f70
+int ContainerActioner::getActionPartDef(int arg1)
 {
-  return (int)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x54))) + (arg1 * 0x128));
 }
 
 void ContainerActioner::AddNewPart(World*, WCoord, int)

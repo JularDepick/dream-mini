@@ -24,14 +24,16 @@ void BlockHomelandModelHerb::createCollideData(CollisionDetect*, World*, WCoord 
 {
 }
 
+// ---- isSolid @ 00dbd628
 undefined4 BlockHomelandModelHerb::isSolid()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- hasContainer @ 00dbd630
 undefined4 BlockHomelandModelHerb::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockHomelandModelHerb::createContainer(World*, WCoord const&)
@@ -53,18 +55,20 @@ undefined4 BlockHomelandModelHerb::canAttachedToMecha(int, DirectionType, int, i
   return (undefined4)0;
 }
 
+// ---- getDrawType @ 00dbd62c
 undefined4 BlockHomelandModelHerb::getDrawType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockHomelandModelHerb::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
+// ---- canOnlyOnDirt @ 00dbd624
 undefined4 BlockHomelandModelHerb::canOnlyOnDirt()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void BlockHomelandModelHerb::generateFlowerPotMesh(BaseSection*, WCoord const&, SectionMesh*, int, Ogre::Vector3)

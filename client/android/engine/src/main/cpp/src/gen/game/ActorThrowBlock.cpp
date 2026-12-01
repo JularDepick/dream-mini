@@ -38,9 +38,10 @@ void ActorThrowBlock::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
 }
 
+// ---- getObjType @ 00d074b0
 int ActorThrowBlock::getObjType()
 {
-  return (undefined4)0;
+  return 0x23;
 }
 
 void ActorThrowBlock::setMotionChange(Ogre::Vector3 const&, bool, bool)

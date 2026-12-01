@@ -19,27 +19,32 @@ int MeasureDistanceMaterial::getClassName() const
   return (int)0;
 }
 
-void MeasureDistanceMaterial::update(unsigned int)
+// ---- update @ 006ca3e8
+void MeasureDistanceMaterial::update(unsigned int arg1)
 {
+  return;
 }
 
 void MeasureDistanceMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
 }
 
+// ---- isOpaqueCube @ 006ca3dc
 undefined4 MeasureDistanceMaterial::isOpaqueCube()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getRenderType @ 006ca3e4
 undefined4 MeasureDistanceMaterial::getRenderType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
+// ---- hasContainer @ 006ca3e0
 undefined4 MeasureDistanceMaterial::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 MeasureDistanceMaterial::createContainer(World*, WCoord const&)
@@ -47,8 +52,10 @@ undefined4 MeasureDistanceMaterial::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
-void MeasureDistanceMaterial::blockTick(World*, WCoord const&)
+// ---- blockTick @ 006ca3f0
+void MeasureDistanceMaterial::blockTick(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
 void MeasureDistanceMaterial::onBlockAdded(World*, WCoord const&)
@@ -68,8 +75,10 @@ undefined4 MeasureDistanceMaterial::onTrigger(World*, WCoord const&, DirectionTy
   return (undefined4)0;
 }
 
-void MeasureDistanceMaterial::onNotify(World*, WCoord const&, int)
+// ---- onNotify @ 006ca3ec
+void MeasureDistanceMaterial::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
 }
 
 undefined4 MeasureDistanceMaterial::newObject()

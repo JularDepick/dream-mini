@@ -24,9 +24,10 @@ void BlockWire::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
 {
 }
 
+// ---- getDrawType @ 006f5448
 undefined4 BlockWire::getDrawType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockWire::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)

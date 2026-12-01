@@ -111,9 +111,10 @@ void MapEditManager::CopyEditParam()
 {
 }
 
+// ---- EditParamIsChanged @ 0078d2d0
 undefined4 MapEditManager::EditParamIsChanged()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void MapEditManager::ExcuteCmd(bool)
@@ -159,9 +160,10 @@ int MapEditManager::GetCurAreaBlockNum()
   return (int)0;
 }
 
+// ---- GetCurEditParam @ 0078d4b0
 undefined4 MapEditManager::GetCurEditParam()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x10));
 }
 
 void MapEditManager::GetEndPos()
@@ -178,9 +180,10 @@ bool MapEditManager::GetIsSelectArea()
   return (bool)0;
 }
 
+// ---- GetIsStartEdit @ 0078d4ac
 undefined1 MapEditManager::GetIsStartEdit()
 {
-  return (undefined1)0;
+  return (*(unsigned char *)((char *)(const void *)this + 0x8));
 }
 
 void MapEditManager::Init()

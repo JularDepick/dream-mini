@@ -24,14 +24,16 @@ int SlabMaterial::getGeomName()
   return (int)0;
 }
 
+// ---- isOpaqueCube @ 006e7568
 undefined4 SlabMaterial::isOpaqueCube()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getRenderType @ 006e7598
 undefined4 SlabMaterial::getRenderType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
 void SlabMaterial::hasSolidTopSurface(int)

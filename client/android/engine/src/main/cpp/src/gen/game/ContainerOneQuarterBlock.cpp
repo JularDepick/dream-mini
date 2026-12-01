@@ -18,14 +18,16 @@ void ContainerOneQuarterBlock::enterWorld(World*)
 {
 }
 
+// ---- getObjType @ 00706018
 undefined4 ContainerOneQuarterBlock::getObjType()
 {
-  return (undefined4)0;
+  return 0x43;
 }
 
+// ---- getUnionType @ 00706014
 undefined4 ContainerOneQuarterBlock::getUnionType()
 {
-  return (undefined4)0;
+  return 0x33;
 }
 
 undefined4 ContainerOneQuarterBlock::save(flatbuffers::FlatBufferBuilder&)

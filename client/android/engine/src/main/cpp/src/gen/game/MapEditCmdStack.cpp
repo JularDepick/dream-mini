@@ -15,14 +15,16 @@ undefined4 MapEditCmdStack::Excute(MAP_EDIT_PARAM*, MAP_EDIT_POS*, _cg_tmpl_std_
   return (undefined4)0;
 }
 
+// ---- Revoke @ 00df700c
 undefined4 MapEditCmdStack::Revoke()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- Recover @ 00df7010
 undefined4 MapEditCmdStack::Recover()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void MapEditCmdStack::Tick()

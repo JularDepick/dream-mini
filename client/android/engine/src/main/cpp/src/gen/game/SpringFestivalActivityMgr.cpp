@@ -32,9 +32,10 @@ int SpringFestivalActivityMgr::getSFActivityInfoListNum()
   return (int)0;
 }
 
+// ---- getSFActivityState @ 00fa4aec
 undefined1 SpringFestivalActivityMgr::getSFActivityState()
 {
-  return (undefined1)0;
+  return (*(unsigned char *)((char *)(const void *)this + 0x1c));
 }
 
 void SpringFestivalActivityMgr::leaveWorld()

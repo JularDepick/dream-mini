@@ -105,9 +105,10 @@ int FullyCustomModelMgr::getCurEditActorBody(bool)
   return (int)0;
 }
 
+// ---- getCurEditFullyCustomModel @ 00759cd0
 undefined4 FullyCustomModelMgr::getCurEditFullyCustomModel()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x4));
 }
 
 void FullyCustomModelMgr::getCustomKeyFrame(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, short&, short&, short&, float&, float&, float&, float&)
@@ -147,9 +148,10 @@ void FullyCustomModelMgr::getModelIcon(_cg_tmpl_std_basic_string_char_std_char_t
 {
 }
 
+// ---- getPackingFCMMgr @ 0075c428
 undefined4 FullyCustomModelMgr::getPackingFCMMgr()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xc0));
 }
 
 void FullyCustomModelMgr::getResPath(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool, char*)

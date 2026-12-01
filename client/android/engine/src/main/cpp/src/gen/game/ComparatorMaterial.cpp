@@ -24,9 +24,10 @@ void ComparatorMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMes
 {
 }
 
+// ---- hasContainer @ 00da4b7c
 undefined4 ComparatorMaterial::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 ComparatorMaterial::createContainer(World*, WCoord const&)
@@ -52,9 +53,10 @@ undefined4 ComparatorMaterial::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-undefined4 ComparatorMaterial::getTickRate(int)
+// ---- getTickRate @ 00da4b9c
+undefined4 ComparatorMaterial::getTickRate(int arg1)
 {
-  return (undefined4)0;
+  return 2;
 }
 
 uint ComparatorMaterial::isGettingInput(World*, WCoord const&, int)
@@ -67,9 +69,10 @@ int ComparatorMaterial::getInputStrength(World*, WCoord const&, int)
   return (int)0;
 }
 
-undefined1 ComparatorMaterial::canOutputPower(int)
+// ---- canOutputPower @ 00da4b84
+undefined1 ComparatorMaterial::canOutputPower(int arg1)
 {
-  return (undefined1)0;
+  return ((uint32_t)((arg1 & 0xf)) >> (uint32_t)(3));
 }
 
 undefined4 ComparatorMaterial::getOutputPowerStrength(World*, WCoord const&, int)
@@ -81,24 +84,28 @@ void ComparatorMaterial::updateOnNeighborChange(World*, WCoord const&, int)
 {
 }
 
-undefined4 ComparatorMaterial::getDelayTicks(int)
+// ---- getDelayTicks @ 00da4b80
+undefined4 ComparatorMaterial::getDelayTicks(int arg1)
 {
-  return (undefined4)0;
+  return 2;
 }
 
+// ---- getActiveID @ 00da4ba0
 undefined4 ComparatorMaterial::getActiveID()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xc));
 }
 
+// ---- getIdleID @ 00da4ba4
 undefined4 ComparatorMaterial::getIdleID()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xc));
 }
 
+// ---- getNumSwitch @ 00da4b8c
 undefined4 ComparatorMaterial::getNumSwitch()
 {
-  return (undefined4)0;
+  return 4;
 }
 
 bool ComparatorMaterial::checkInputOutputChange(World*, WCoord const&, int, int*)

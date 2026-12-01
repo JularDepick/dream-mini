@@ -42,9 +42,10 @@ void ClientActorHook::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
 }
 
+// ---- getObjType @ 00d5f878
 int ClientActorHook::getObjType()
 {
-  return (undefined4)0;
+  return 0x2f;
 }
 
 void ClientActorHook::getViewBox(CollideAABB&)

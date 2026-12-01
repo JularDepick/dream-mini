@@ -19,9 +19,10 @@ int ModelBlockMaterial::getClassName() const
   return (int)0;
 }
 
+// ---- getGeomName @ 006c0b60
 int ModelBlockMaterial::getGeomName()
 {
-  return (int)0;
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0xb4));
 }
 
 undefined4 ModelBlockMaterial::getDefaultGeomName()
@@ -51,9 +52,10 @@ void ModelBlockMaterial::createPickData(CollisionDetect*, World*, WCoord const&)
 {
 }
 
+// ---- isOpaqueCube @ 006c0b58
 undefined4 ModelBlockMaterial::isOpaqueCube()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void ModelBlockMaterial::hasSolidTopSurface(int)
@@ -79,14 +81,16 @@ void ModelBlockMaterial::getBaseTexName(char*, BlockDef const*, int&)
 {
 }
 
+// ---- baseTexNeed4BitAlpha @ 006bf9e8
 undefined4 ModelBlockMaterial::baseTexNeed4BitAlpha()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getMipmapMethod @ 006bf9ec
 undefined4 ModelBlockMaterial::getMipmapMethod()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void ModelBlockMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
@@ -97,14 +101,16 @@ void ModelBlockMaterial::getProtoBlockGeomID(int*, int*)
 {
 }
 
+// ---- getCollideAddHeight @ 006bf9f0
 undefined4 ModelBlockMaterial::getCollideAddHeight()
 {
-  return (undefined4)0;
+  return 0;
 }
 
-undefined4 ModelBlockMaterial::getGeomMtl(BaseSection*, WCoord const&)
+// ---- getGeomMtl @ 006bf9f4
+undefined4 ModelBlockMaterial::getGeomMtl(BaseSection* arg1, WCoord const& arg2)
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xa8));
 }
 
 undefined4 ModelBlockMaterial::newObject()

@@ -33,19 +33,22 @@ undefined4 BlockSensorValue::createBlockProtoMesh(int)
   return (undefined4)0;
 }
 
+// ---- getRenderType @ 006e1540
 undefined4 BlockSensorValue::getRenderType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
+// ---- canProvidePower @ 006e152c
 undefined4 BlockSensorValue::canProvidePower()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- hasContainer @ 006e1530
 undefined4 BlockSensorValue::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockSensorValue::createContainer(World*, WCoord const&)

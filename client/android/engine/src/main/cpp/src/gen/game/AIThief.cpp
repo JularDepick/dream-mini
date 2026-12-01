@@ -35,9 +35,10 @@ void AIThief::update()
 {
 }
 
+// ---- getMotionType @ 006bda5c
 undefined4 AIThief::getMotionType()
 {
-  return (undefined4)0;
+  return 0x12;
 }
 
 void AIThief::FollowTarget()

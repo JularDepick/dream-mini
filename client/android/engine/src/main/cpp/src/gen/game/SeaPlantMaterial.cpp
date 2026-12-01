@@ -19,9 +19,10 @@ void SeaPlantMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*
 {
 }
 
+// ---- getTickRandomly @ 006df1e0
 undefined4 SeaPlantMaterial::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void SeaPlantMaterial::blockTick(World*, WCoord const&)
@@ -37,9 +38,10 @@ void SeaPlantMaterial::onNotify(World*, WCoord const&, int)
 {
 }
 
-undefined4 SeaPlantMaterial::onFertilized(World*, WCoord const&, int)
+// ---- onFertilized @ 006df400
+undefined4 SeaPlantMaterial::onFertilized(World* arg1, WCoord const& arg2, int arg3)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 uint SeaPlantMaterial::canPutOntoPos(WorldProxy*, WCoord const&)
@@ -52,9 +54,10 @@ undefined4 SeaPlantMaterial::canAttachedToMecha(int, DirectionType, int, int)
   return (undefined4)0;
 }
 
-undefined4 SeaPlantMaterial::hasDestroyScore(int)
+// ---- hasDestroyScore @ 006df404
+undefined4 SeaPlantMaterial::hasDestroyScore(int arg1)
 {
-  return (undefined4)0;
+  return (arg1 == 0xf);
 }
 
 undefined4 SeaPlantMaterial::coverNeighbor(int, SolidBlockMaterial*, int, DirectionType)

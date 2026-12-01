@@ -49,9 +49,10 @@ int BluePrint::getMaterialInfo(int)
   return (int)0;
 }
 
+// ---- getMaterialsNum @ 00e1fb40
 int BluePrint::getMaterialsNum()
 {
-  return (int)0;
+  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x74))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x70))))) >> (int32_t)(2)) * 0x38e38e39);
 }
 
 void BluePrint::getPreBlocks(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, _cg_tmpl_std_vector_unsigned_int_std_allocator_unsigned_int)

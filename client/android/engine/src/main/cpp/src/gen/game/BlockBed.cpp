@@ -15,9 +15,10 @@ int BlockBed::getClassName() const
   return (int)0;
 }
 
+// ---- getGeomName @ 006bfa48
 int BlockBed::getGeomName()
 {
-  return (int)0;
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0xb4));
 }
 
 undefined4 BlockBed::createBlockProtoMesh(int)
@@ -29,9 +30,10 @@ void BlockBed::createCollideData(CollisionDetect*, World*, WCoord const&)
 {
 }
 
+// ---- hasContainer @ 006bfa50
 undefined4 BlockBed::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockBed::onBlockRemoved(World*, WCoord const&, int, int)
@@ -71,9 +73,10 @@ void BlockBed::doSleep(World*, ClientPlayer*, WCoord const&) const
 {
 }
 
-uint BlockBed::IsBedOccupied(int)
+// ---- IsBedOccupied @ 006bff60
+uint BlockBed::IsBedOccupied(int arg1)
 {
-  return (uint)0;
+  return ((uint32_t)(((uint32_t)(uintptr_t)this & 0xf)) >> (uint32_t)(3));
 }
 
 undefined8 BlockBed::getBindActor(World*, WCoord const&)

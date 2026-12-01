@@ -29,9 +29,10 @@ bool BlockEmitter::isBuddyBlockID(int)
   return (bool)0;
 }
 
+// ---- hasContainer @ 00da7540
 undefined4 BlockEmitter::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockEmitter::createContainer(World*, WCoord const&)
@@ -43,9 +44,10 @@ void BlockEmitter::blockTick(World*, WCoord const&)
 {
 }
 
+// ---- getTickInterval @ 00da7538
 undefined4 BlockEmitter::getTickInterval()
 {
-  return (undefined4)0;
+  return 4;
 }
 
 void BlockEmitter::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
@@ -61,9 +63,10 @@ void BlockEmitter::onNotify(World*, WCoord const&, int)
 {
 }
 
+// ---- canOutputQuantityEnergy @ 00da756c
 undefined4 BlockEmitter::canOutputQuantityEnergy()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockEmitter::outputQuantityEnergy(World*, WCoord const&, DirectionType)
@@ -76,9 +79,10 @@ undefined4 BlockEmitter::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-undefined4 BlockEmitter::convertDirToData(int, int)
+// ---- convertDirToData @ 00da75e0
+undefined4 BlockEmitter::convertDirToData(int arg1, int arg2)
 {
-  return (undefined4)0;
+  return ((arg1 & 8) + arg2);
 }
 
 void BlockEmitter::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)

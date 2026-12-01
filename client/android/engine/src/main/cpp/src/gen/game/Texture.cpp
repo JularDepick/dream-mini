@@ -109,23 +109,26 @@ void Texture::FixedUVOffset(TextureUV& arg1, int arg2, int arg3)
   return;
 }
 
+// ---- GetAngle @ 00f3efc0
 undefined4 Texture::GetAngle()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xd4));
 }
 
 void Texture::GetBlendAlpha()
 {
 }
 
+// ---- GetTextureHuires @ 00f3ec2c
 undefined4 Texture::GetTextureHuires()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xa4));
 }
 
+// ---- IsGray @ 00f3ec64
 uint Texture::IsGray()
 {
-  return (uint)0;
+  return ((*(unsigned int *)((char *)(const void *)this + 0xb8)) & 1);
 }
 
 // ---- MirrorHorizontally @ 00f3ed0c
@@ -386,14 +389,16 @@ void Texture::StopUVAnim()
 {
 }
 
+// ---- getRelHeight @ 00f3f0f0
 undefined4 Texture::getRelHeight()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xc0));
 }
 
+// ---- getRelWidth @ 00f3f0e8
 undefined4 Texture::getRelWidth()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xbc));
 }
 
 void Texture::setMask(Ogre::Resource*)

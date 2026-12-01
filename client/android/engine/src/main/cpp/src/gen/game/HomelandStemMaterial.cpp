@@ -33,9 +33,10 @@ undefined4 HomelandStemMaterial::getDestroyTexture(Block*, BlockTexDesc&)
   return (undefined4)0;
 }
 
+// ---- hasContainer @ 00dbfce4
 undefined4 HomelandStemMaterial::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 HomelandStemMaterial::createContainer(World*, WCoord const&)
@@ -43,9 +44,10 @@ undefined4 HomelandStemMaterial::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
+// ---- getTickRandomly @ 00dbfce8
 undefined4 HomelandStemMaterial::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void HomelandStemMaterial::onBlockRemoved(World*, WCoord const&, int, int)
@@ -57,9 +59,10 @@ undefined4 HomelandStemMaterial::getPlaceBlockData(World*, WCoord const&, Direct
   return (undefined4)0;
 }
 
-bool HomelandStemMaterial::canThisPlantGrowOnThisBlockID(int)
+// ---- canThisPlantGrowOnThisBlockID @ 00dbfcfc
+bool HomelandStemMaterial::canThisPlantGrowOnThisBlockID(int arg1)
 {
-  return (bool)0;
+  return (arg1 == 0x66);
 }
 
 undefined4 HomelandStemMaterial::newObject()

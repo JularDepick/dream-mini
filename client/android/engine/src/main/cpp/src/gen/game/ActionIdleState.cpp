@@ -26,8 +26,10 @@ undefined4 ActionIdleState::update(float)
   return (undefined4)0;
 }
 
+// ---- doBeforeLeaving @ 00df78b0
 void ActionIdleState::doBeforeLeaving()
 {
+  return;
 }
 
 undefined4 ActionIdleState::basketballerState(float)

@@ -19,14 +19,16 @@ void BlockColliderEx::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
 }
 
+// ---- getRenderType @ 00d9d8bc
 undefined4 BlockColliderEx::getRenderType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
+// ---- hasContainer @ 00d9d8c0
 undefined4 BlockColliderEx::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockColliderEx::createContainer(World*, WCoord const&)

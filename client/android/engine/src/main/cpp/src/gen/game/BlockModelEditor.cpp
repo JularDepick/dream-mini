@@ -27,19 +27,22 @@ void BlockModelEditor::createCollideData(CollisionDetect*, World*, WCoord const&
 {
 }
 
+// ---- isOpaqueCube @ 006ce4c4
 undefined4 BlockModelEditor::isOpaqueCube()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getRenderType @ 006ce4d0
 undefined4 BlockModelEditor::getRenderType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
+// ---- hasContainer @ 006ce4d4
 undefined4 BlockModelEditor::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockModelEditor::onBlockRemoved(World*, WCoord const&, int, int)
@@ -69,9 +72,10 @@ undefined4 BlockModelEditor::coverNeighbor(int, SolidBlockMaterial*, int, Direct
   return (undefined4)0;
 }
 
+// ---- getDrawType @ 006ce4c8
 undefined4 BlockModelEditor::getDrawType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockModelEditor::getGeomMtl(BaseSection*, WCoord const&)

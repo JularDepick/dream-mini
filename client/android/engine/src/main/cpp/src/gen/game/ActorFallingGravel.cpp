@@ -38,23 +38,26 @@ void ActorFallingGravel::update(float)
 {
 }
 
+// ---- needWalkEffects @ 00db7418
 undefined4 ActorFallingGravel::needWalkEffects()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- canBeCollidedWith @ 00db741c
 undefined4 ActorFallingGravel::canBeCollidedWith()
 {
-  return (undefined4)0;
+  return ((uint32_t)((*(unsigned int *)((char *)(const void *)this + 0x1c))) >> (uint32_t)(0x1f));
 }
 
 void ActorFallingGravel::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
 }
 
+// ---- getObjType @ 00db7414
 int ActorFallingGravel::getObjType()
 {
-  return (undefined4)0;
+  return 0xb;
 }
 
 void ActorFallingGravel::dropItems()

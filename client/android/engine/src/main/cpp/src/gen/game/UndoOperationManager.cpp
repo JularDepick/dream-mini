@@ -23,9 +23,30 @@ void UndoOperationManager::createSetBlockOper(WCoord, int, int, int, int)
 {
 }
 
-uint UndoOperationManager::curInxIsVaild(bool)
+// ---- curInxIsVaild @ 00fce928
+uint UndoOperationManager::curInxIsVaild(bool arg1)
 {
-  return (uint)0;
+  uint32_t uVar1 = 0;
+  int32_t iVar2 = 0;
+  uVar1 = 0;
+  iVar2 = ((((((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x2c))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x1c))))) >> (int32_t)(2)) + (-(1))) * 0x80) + ((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x20))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x24))))) >> (int32_t)(2))) + ((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x18))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x10))))) >> (int32_t)(2)));
+  if ((iVar2 != 0))
+  {
+    if ((arg1 == 0))
+    {
+      uVar1 = ((uint32_t)(((uint32_t)(((int32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4)))) >> (int32_t)(0x1f)) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4)))))) >> (uint32_t)(0x1f));
+    }
+    else
+      if (((int32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4)))) < (int32_t)(iVar2)))
+      {
+        uVar1 = 1;
+      }
+      else
+      {
+        uVar1 = 0;
+      }
+  }
+  return uVar1;
 }
 
 int UndoOperationManager::getInstance()

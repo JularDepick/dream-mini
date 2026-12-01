@@ -20,13 +20,16 @@ undefined4 VineMaterial::getDestroyTexture(Block*, BlockTexDesc&)
   return (undefined4)0;
 }
 
+// ---- getTickRandomly @ 006f2970
 undefined4 VineMaterial::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
-void VineMaterial::blockTick(World*, WCoord const&)
+// ---- blockTick @ 006f298c
+void VineMaterial::blockTick(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
 undefined4 VineMaterial::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
@@ -51,14 +54,16 @@ void VineMaterial::getRenderColor()
 {
 }
 
+// ---- isDoubleSide @ 006f2974
 undefined4 VineMaterial::isDoubleSide()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- isFarHide @ 006f2984
 undefined4 VineMaterial::isFarHide()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void VineMaterial::canPlacedOn(int)

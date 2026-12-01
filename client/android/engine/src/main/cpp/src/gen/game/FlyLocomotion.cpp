@@ -61,9 +61,10 @@ undefined4 * FlyLocomotion::flee(WCoord const&)
   return 0;
 }
 
-undefined4 FlyLocomotion::getGravityFactor(bool)
+// ---- getGravityFactor @ 00d79eec
+undefined4 FlyLocomotion::getGravityFactor(bool arg1)
 {
-  return (undefined4)0;
+  return 0x3f800000;
 }
 
 void FlyLocomotion::moveEntityWithDirection()
@@ -80,9 +81,10 @@ undefined4 * FlyLocomotion::seek(WCoord const&)
   return 0;
 }
 
+// ---- updateMoveTarget @ 00d79ee8
 undefined4 FlyLocomotion::updateMoveTarget()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 static_assert(sizeof(FlyLocomotion_layout32) == 384, "sizeof mismatch for FlyLocomotion");

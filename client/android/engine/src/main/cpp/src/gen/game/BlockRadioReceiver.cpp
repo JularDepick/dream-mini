@@ -30,9 +30,10 @@ undefined4 BlockRadioReceiver::outputWeakEnergy(World*, WCoord const&, Direction
   return (undefined4)0;
 }
 
-undefined1 BlockRadioReceiver::canOutputPower(int)
+// ---- canOutputPower @ 00da5790
+undefined1 BlockRadioReceiver::canOutputPower(int arg1)
 {
-  return (undefined1)0;
+  return ((uint32_t)((arg1 & 0xf)) >> (uint32_t)(3));
 }
 
 undefined4 BlockRadioReceiver::getOutputPowerStrength(World*, WCoord const&, int)
@@ -49,9 +50,10 @@ int BlockRadioReceiver::calInputPower(World*, WCoord const&)
   return (int)0;
 }
 
+// ---- isProducer @ 00da5798
 undefined4 BlockRadioReceiver::isProducer()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 int * BlockRadioReceiver::newObject()

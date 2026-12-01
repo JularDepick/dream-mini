@@ -10,8 +10,10 @@ CKeywordFilter::~CKeywordFilter()
 {
 }
 
+// ---- Release @ 00df102c
 void CKeywordFilter::Release()
 {
+  return;
 }
 
 void CKeywordFilter::Filter(char*, bool, bool)
@@ -23,9 +25,10 @@ int CKeywordFilter::Filtrate(char*, int&)
   return (int)0;
 }
 
+// ---- Creat @ 00df11dc
 undefined4 CKeywordFilter::Creat()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void CKeywordFilter::addOneFilterString(char const*, int, unsigned char, unsigned int, unsigned int, unsigned int)

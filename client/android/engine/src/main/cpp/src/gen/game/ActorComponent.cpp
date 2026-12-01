@@ -38,9 +38,10 @@ void ActorComponent::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
 }
 
+// ---- getObjType @ 00ce64e4
 int ActorComponent::getObjType()
 {
-  return (undefined4)0;
+  return 0x23;
 }
 
 // ---- init @ 00ce64dc

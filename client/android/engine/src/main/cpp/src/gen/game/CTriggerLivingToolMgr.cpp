@@ -18,8 +18,10 @@ void CTriggerLivingToolMgr::cancelSelect()
 {
 }
 
+// ---- clearAllLivesTool @ 00b139b8
 void CTriggerLivingToolMgr::clearAllLivesTool()
 {
+  return;
 }
 
 void CTriggerLivingToolMgr::createLivesInWorld()

@@ -24,9 +24,10 @@ undefined4 GrassBlockMaterial::getDestroyTexture(Block*, BlockTexDesc&)
   return (undefined4)0;
 }
 
+// ---- getTickRandomly @ 00db696c
 undefined4 GrassBlockMaterial::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void GrassBlockMaterial::blockTick(World*, WCoord const&)

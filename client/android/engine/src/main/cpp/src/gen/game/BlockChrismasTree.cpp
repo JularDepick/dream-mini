@@ -24,9 +24,10 @@ undefined4 BlockChrismasTree::canAttachedToMecha(int, DirectionType, int, int)
   return (undefined4)0;
 }
 
+// ---- canOnlyOnDirt @ 00d9cd44
 undefined4 BlockChrismasTree::canOnlyOnDirt()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 int * BlockChrismasTree::newObject()

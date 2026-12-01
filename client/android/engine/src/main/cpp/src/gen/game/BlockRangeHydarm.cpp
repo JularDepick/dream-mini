@@ -60,9 +60,10 @@ undefined4 BlockRangeHydarm::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-undefined4 BlockRangeHydarm::convertDirToData(int, int)
+// ---- convertDirToData @ 006d6e1c
+undefined4 BlockRangeHydarm::convertDirToData(int arg1, int arg2)
 {
-  return (undefined4)0;
+  return ((arg1 & 8) + arg2);
 }
 
 void BlockRangeHydarm::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)

@@ -10,8 +10,10 @@ CameraManager::~CameraManager()
 {
 }
 
+// ---- LerpBackToTPSBackCamera @ 0072ad60
 void CameraManager::LerpBackToTPSBackCamera()
 {
+  return;
 }
 
 void CameraManager::deleteGameCamera()

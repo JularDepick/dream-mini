@@ -19,14 +19,16 @@ int BlockModelCraft::getClassName() const
   return (int)0;
 }
 
+// ---- getRenderType @ 006ce214
 undefined4 BlockModelCraft::getRenderType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
+// ---- hasContainer @ 006ce210
 undefined4 BlockModelCraft::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockModelCraft::onBlockAdded(World*, WCoord const&)
@@ -46,8 +48,10 @@ undefined4 BlockModelCraft::onTrigger(World*, WCoord const&, DirectionType, Clie
   return (undefined4)0;
 }
 
-void BlockModelCraft::onNotify(World*, WCoord const&, int)
+// ---- onNotify @ 006ce21c
+void BlockModelCraft::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
 }
 
 undefined4 BlockModelCraft::coverNeighbor(int, SolidBlockMaterial*, int, DirectionType)

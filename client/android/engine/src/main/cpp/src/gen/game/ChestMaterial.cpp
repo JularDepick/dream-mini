@@ -32,9 +32,10 @@ void ChestMaterial::createPickData(CollisionDetect*, World*, WCoord const&)
 {
 }
 
+// ---- hasContainer @ 00d9ba90
 undefined4 ChestMaterial::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 ChestMaterial::createContainer(World*, WCoord const&)
@@ -52,9 +53,10 @@ uint ChestMaterial::canPutOntoPos(WorldProxy*, WCoord const&)
   return (uint)0;
 }
 
+// ---- canOutputQuantityEnergy @ 00d9ba8c
 undefined4 ChestMaterial::canOutputQuantityEnergy()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 ChestMaterial::outputQuantityEnergy(World*, WCoord const&, DirectionType)

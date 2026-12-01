@@ -33,9 +33,10 @@ undefined4 MelonStemMaterial::getDestroyTexture(Block*, BlockTexDesc&)
   return (undefined4)0;
 }
 
+// ---- getTickRandomly @ 006cd9bc
 undefined4 MelonStemMaterial::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void MelonStemMaterial::blockTick(World*, WCoord const&)
@@ -56,14 +57,16 @@ void MelonStemMaterial::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_T
 {
 }
 
-undefined4 MelonStemMaterial::hasDestroyScore(int)
+// ---- hasDestroyScore @ 006cda0c
+undefined4 MelonStemMaterial::hasDestroyScore(int arg1)
 {
-  return (undefined4)0;
+  return ((int32_t)(6) < (int32_t)(arg1));
 }
 
-bool MelonStemMaterial::canThisPlantGrowOnThisBlockID(int)
+// ---- canThisPlantGrowOnThisBlockID @ 006cd9f4
+bool MelonStemMaterial::canThisPlantGrowOnThisBlockID(int arg1)
 {
-  return (bool)0;
+  return ((arg1 == 399) || (arg1 == 0x66));
 }
 
 undefined4 MelonStemMaterial::newObject()

@@ -10,9 +10,10 @@ EcosysUnitBaldachine::~EcosysUnitBaldachine()
 {
 }
 
-int EcosysUnitBaldachine::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)
+// ---- addToWorld @ 00e0c584
+int EcosysUnitBaldachine::addToWorld(WorldProxy* arg1, ChunkRandGen& arg2, WCoord const& arg3)
 {
-  return (int)0;
+  return 0;
 }
 
 bool EcosysUnitBaldachine::addBaldachine(WorldProxy*, ChunkRandGen&, WCoord const&, bool&)

@@ -24,9 +24,10 @@ bool PermitsManager::canCSPermit(int, int, int)
   return (bool)0;
 }
 
-undefined4 PermitsManager::canInteractorActor(int)
+// ---- canInteractorActor @ 00a6e800
+undefined4 PermitsManager::canInteractorActor(int arg1)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void PermitsManager::canInteractorBlock(int, int, int, _cg_tmpl_std_vector_CSPermitBitType_std_allocator_CSPermitBitType)
@@ -51,19 +52,22 @@ void PermitsManager::clearMutePlayers()
 {
 }
 
+// ---- getAllMuteMode @ 00a6e7b0
 uint PermitsManager::getAllMuteMode()
 {
-  return (uint)0;
+  return ((uint32_t)(((*(unsigned int *)((char *)(const void *)this + 0x4)) & 0x1f)) >> (uint32_t)(4));
 }
 
+// ---- getBanAttackMode @ 00a6e784
 uint PermitsManager::getBanAttackMode()
 {
-  return (uint)0;
+  return ((uint32_t)(((*(unsigned int *)((char *)(const void *)this + 0x4)) & 7)) >> (uint32_t)(2));
 }
 
+// ---- getBanDangerMode @ 00a6e760
 uint PermitsManager::getBanDangerMode()
 {
-  return (uint)0;
+  return ((uint32_t)(((*(unsigned int *)((char *)(const void *)this + 0x4)) & 3)) >> (uint32_t)(1));
 }
 
 int * PermitsManager::getBanItems()
@@ -100,9 +104,10 @@ void PermitsManager::getCSPlayerPermits(int, int)
 {
 }
 
+// ---- getGuestMode @ 00a6e73c
 uint PermitsManager::getGuestMode()
 {
-  return (uint)0;
+  return ((*(unsigned int *)((char *)(const void *)this + 0x4)) & 1);
 }
 
 undefined4 PermitsManager::getPlayerPermits(int)
@@ -120,19 +125,22 @@ char PermitsManager::getPlayerRoomCommonPermitsType()
   return (char)0;
 }
 
+// ---- getRandSpawnMode @ 00a6e7a8
 uint PermitsManager::getRandSpawnMode()
 {
-  return (uint)0;
+  return ((uint32_t)(((*(unsigned int *)((char *)(const void *)this + 0x4)) & 0xf)) >> (uint32_t)(3));
 }
 
+// ---- getSpamPreventionMinutes @ 00a6e7c0
 undefined4 PermitsManager::getSpamPreventionMinutes()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x8));
 }
 
+// ---- getSpamPreventionMode @ 00a6e7b8
 bool PermitsManager::getSpamPreventionMode()
 {
-  return (bool)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8))) != 0);
 }
 
 uint PermitsManager::isGuest(int)

@@ -32,9 +32,10 @@ void BlockVillagerFlag::createCollideData(CollisionDetect*, World*, WCoord const
 {
 }
 
+// ---- hasContainer @ 006f21f8
 undefined4 BlockVillagerFlag::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockVillagerFlag::createContainer(World*, WCoord const&)
@@ -42,8 +43,10 @@ undefined4 BlockVillagerFlag::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
-void BlockVillagerFlag::onBlockAdded(World*, WCoord const&)
+// ---- onBlockAdded @ 006f2204
+void BlockVillagerFlag::onBlockAdded(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
 void BlockVillagerFlag::onBlockRemoved(World*, WCoord const&, int, int)
@@ -68,9 +71,10 @@ uint BlockVillagerFlag::canPutOntoPos(WorldProxy*, WCoord const&)
   return (uint)0;
 }
 
+// ---- getDrawType @ 006f21fc
 undefined4 BlockVillagerFlag::getDrawType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockVillagerFlag::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
@@ -81,9 +85,10 @@ void BlockVillagerFlag::OnRecordBlockOwner(ClientPlayer*, World*, WCoord const&,
 {
 }
 
-uint BlockVillagerFlag::getPartIndex(int)
+// ---- getPartIndex @ 006f26ac
+uint BlockVillagerFlag::getPartIndex(int arg1)
 {
-  return (uint)0;
+  return ((uint32_t)((arg1 & 7)) >> (uint32_t)(2));
 }
 
 undefined4 BlockVillagerFlag::newObject()

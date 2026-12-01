@@ -14,12 +14,16 @@ ContainerHorseEgg::~ContainerHorseEgg()
 {
 }
 
+// ---- onAttachUI @ 00dd9010
 void ContainerHorseEgg::onAttachUI()
 {
+  return;
 }
 
+// ---- onDetachUI @ 00dd9014
 void ContainerHorseEgg::onDetachUI()
 {
+  return;
 }
 
 void ContainerHorseEgg::enterWorld(World*)
@@ -30,14 +34,16 @@ void ContainerHorseEgg::leaveWorld()
 {
 }
 
+// ---- getObjType @ 00dd900c
 undefined4 ContainerHorseEgg::getObjType()
 {
-  return (undefined4)0;
+  return 0xd;
 }
 
+// ---- getUnionType @ 00dd9008
 undefined4 ContainerHorseEgg::getUnionType()
 {
-  return (undefined4)0;
+  return 0xb;
 }
 
 undefined4 ContainerHorseEgg::save(flatbuffers::FlatBufferBuilder&)

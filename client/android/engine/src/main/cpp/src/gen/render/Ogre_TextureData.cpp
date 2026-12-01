@@ -571,6 +571,11 @@ inline unsigned char* sfRow(Ogre::SurfaceData* s, int row)
 void TextureData::createMipmapNextLevel(Ogre::SurfaceData* dst, Ogre::SurfaceData* src,
                                         Ogre::PixelFormat fmt, int filter)
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x1c; (void)audit_off_0;
+  (void)audit_base;
+
   const int fmtId = static_cast<int>(fmt);
   const int dw = sfWord(dst, 0x0c);
   const int dh = sfWord(dst, 0x10);

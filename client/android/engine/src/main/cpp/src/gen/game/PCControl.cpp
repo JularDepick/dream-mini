@@ -57,8 +57,10 @@ void PCControl::GetDpadValueRaw(float&, float&)
 {
 }
 
-void PCControl::GetDpadValue(float&, float&)
+// ---- GetDpadValue @ 00a3d680
+void PCControl::GetDpadValue(float& arg1, float& arg2)
 {
+  return;
 }
 
 void PCControl::onInputEvent(Ogre::InputEvent const&)
@@ -75,19 +77,22 @@ undefined4 PCControl::GetAxis(int)
   return (undefined4)0;
 }
 
-undefined4 PCControl::GetMouseButton(int)
+// ---- GetMouseButton @ 00a3d8c8
+undefined4 PCControl::GetMouseButton(int arg1)
 {
-  return (undefined4)0;
+  return 0;
 }
 
-undefined4 PCControl::GetMouseButtonDown(int)
+// ---- GetMouseButtonDown @ 00a3d8d0
+undefined4 PCControl::GetMouseButtonDown(int arg1)
 {
-  return (undefined4)0;
+  return 0;
 }
 
-undefined4 PCControl::GetMouseButtonUp(int)
+// ---- GetMouseButtonUp @ 00a3d8cc
+undefined4 PCControl::GetMouseButtonUp(int arg1)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined1 PCControl::GetXInputKey(int)

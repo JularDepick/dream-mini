@@ -20,14 +20,16 @@ int BananaSapling::getGeomName()
   return (int)0;
 }
 
+// ---- isSolid @ 00d92abc
 undefined4 BananaSapling::isSolid()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getTickRandomly @ 00d92ab8
 undefined4 BananaSapling::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BananaSapling::blockTick(World*, WCoord const&)

@@ -23,19 +23,22 @@ void WorldBookCabinet::afterChangeGrid(int)
 {
 }
 
+// ---- getGridCount @ 0071cb80
 undefined4 WorldBookCabinet::getGridCount()
 {
-  return (undefined4)0;
+  return 6;
 }
 
+// ---- getObjType @ 0071c8f4
 undefined4 WorldBookCabinet::getObjType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- getUnionType @ 0071c8f8
 undefined4 WorldBookCabinet::getUnionType()
 {
-  return (undefined4)0;
+  return 0x21;
 }
 
 undefined4 WorldBookCabinet::save(flatbuffers::FlatBufferBuilder&)
@@ -56,9 +59,10 @@ void WorldBookCabinet::dropItems()
 {
 }
 
+// ---- getGridNum @ 0071c8fc
 undefined4 WorldBookCabinet::getGridNum()
 {
-  return (undefined4)0;
+  return 6;
 }
 
 int WorldBookCabinet::getBookNum()

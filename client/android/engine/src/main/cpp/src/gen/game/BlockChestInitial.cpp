@@ -15,9 +15,10 @@ int BlockChestInitial::getClassName() const
   return (int)0;
 }
 
+// ---- hasContainer @ 00d9c478
 undefined4 BlockChestInitial::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockChestInitial::createContainer(World*, WCoord const&)

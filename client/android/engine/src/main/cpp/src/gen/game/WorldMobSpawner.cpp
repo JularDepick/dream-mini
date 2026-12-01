@@ -18,14 +18,16 @@ void WorldMobSpawner::leaveWorld()
 {
 }
 
+// ---- getObjType @ 007034b0
 undefined4 WorldMobSpawner::getObjType()
 {
-  return (undefined4)0;
+  return 0x12;
 }
 
+// ---- getUnionType @ 007034ac
 undefined4 WorldMobSpawner::getUnionType()
 {
-  return (undefined4)0;
+  return 6;
 }
 
 undefined4 WorldMobSpawner::save(flatbuffers::FlatBufferBuilder&)

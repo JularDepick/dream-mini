@@ -22,14 +22,16 @@ void ContainerRailKnot::leaveWorld()
 {
 }
 
+// ---- getObjType @ 0070720c
 undefined4 ContainerRailKnot::getObjType()
 {
-  return (undefined4)0;
+  return 0x22;
 }
 
+// ---- getUnionType @ 00707208
 undefined4 ContainerRailKnot::getUnionType()
 {
-  return (undefined4)0;
+  return 0x10;
 }
 
 undefined4 ContainerRailKnot::save(flatbuffers::FlatBufferBuilder&)

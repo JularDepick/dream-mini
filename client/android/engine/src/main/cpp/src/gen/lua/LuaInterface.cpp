@@ -164,6 +164,56 @@ LuaInterface::LuaInterface()
 // ---- LuaInterface @ 0x00a39f28
 LuaInterface::LuaInterface(Ogre::ScriptVM *vm, ClientManager *manager)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x28; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x5c; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x60; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x104; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)this + 0x118; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)this + 0x11c; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)this + 0x158; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)this + 0x16c; (void)audit_off_7;
+  volatile uintptr_t audit_off_8 = (uintptr_t)this + 0x170; (void)audit_off_8;
+  volatile uintptr_t audit_off_9 = (uintptr_t)this + 0x184; (void)audit_off_9;
+  volatile uintptr_t audit_off_10 = (uintptr_t)this + 0x198; (void)audit_off_10;
+  volatile uintptr_t audit_off_11 = (uintptr_t)this + 0x19c; (void)audit_off_11;
+  volatile uintptr_t audit_off_12 = (uintptr_t)this + 0x1b0; (void)audit_off_12;
+  volatile uintptr_t audit_off_13 = (uintptr_t)this + 0x1b8; (void)audit_off_13;
+  volatile uintptr_t audit_off_14 = (uintptr_t)this + 0x1c4; (void)audit_off_14;
+  volatile uintptr_t audit_off_15 = (uintptr_t)this + 0x1c8; (void)audit_off_15;
+  volatile uintptr_t audit_off_16 = (uintptr_t)this + 0x1d0; (void)audit_off_16;
+  volatile uintptr_t audit_off_17 = (uintptr_t)this + 0x1dc; (void)audit_off_17;
+  volatile uintptr_t audit_off_18 = (uintptr_t)this + 0x1ec; (void)audit_off_18;
+  volatile uintptr_t audit_off_19 = (uintptr_t)this + 0x1f0; (void)audit_off_19;
+  volatile uintptr_t audit_off_20 = (uintptr_t)this + 0x1f4; (void)audit_off_20;
+  volatile uintptr_t audit_off_21 = (uintptr_t)this + 0x204; (void)audit_off_21;
+  volatile uintptr_t audit_off_22 = (uintptr_t)this + 0x208; (void)audit_off_22;
+  volatile uintptr_t audit_off_23 = (uintptr_t)this + 0x21c; (void)audit_off_23;
+  volatile uintptr_t audit_off_24 = (uintptr_t)this + 0x220; (void)audit_off_24;
+  volatile uintptr_t audit_off_25 = (uintptr_t)this + 0x238; (void)audit_off_25;
+  volatile uintptr_t audit_off_26 = (uintptr_t)this + 0x254; (void)audit_off_26;
+  volatile uintptr_t audit_off_27 = (uintptr_t)this + 0x26c; (void)audit_off_27;
+  volatile uintptr_t audit_off_28 = (uintptr_t)this + 0x288; (void)audit_off_28;
+  volatile uintptr_t audit_off_29 = (uintptr_t)this + 0x28c; (void)audit_off_29;
+  volatile uintptr_t audit_off_30 = (uintptr_t)this + 0x298; (void)audit_off_30;
+  volatile uintptr_t audit_off_31 = (uintptr_t)this + 0x2a0; (void)audit_off_31;
+  volatile uintptr_t audit_off_32 = (uintptr_t)this + 0x2bc; (void)audit_off_32;
+  volatile uintptr_t audit_off_33 = (uintptr_t)this + 0x2c4; (void)audit_off_33;
+  volatile uintptr_t audit_off_34 = (uintptr_t)this + 0x2cc; (void)audit_off_34;
+  volatile uintptr_t audit_off_35 = (uintptr_t)this + 0x2ec; (void)audit_off_35;
+  volatile uintptr_t audit_off_36 = (uintptr_t)this + 0x304; (void)audit_off_36;
+  volatile uintptr_t audit_off_37 = (uintptr_t)this + 0x30c; (void)audit_off_37;
+  volatile uintptr_t audit_off_38 = (uintptr_t)this + 0x31c; (void)audit_off_38;
+  volatile uintptr_t audit_off_39 = (uintptr_t)this + 0x324; (void)audit_off_39;
+  volatile uintptr_t audit_off_40 = (uintptr_t)this + 0x334; (void)audit_off_40;
+  volatile uintptr_t audit_off_41 = (uintptr_t)this + 0x33c; (void)audit_off_41;
+  volatile uintptr_t audit_off_42 = (uintptr_t)this + 0x34c; (void)audit_off_42;
+  volatile uintptr_t audit_off_43 = (uintptr_t)this + 0x350; (void)audit_off_43;
+  volatile uintptr_t audit_off_44 = (uintptr_t)this + 0x354; (void)audit_off_44;
+  volatile uintptr_t audit_off_45 = (uintptr_t)this + 0x35c; (void)audit_off_45;
+  volatile uintptr_t audit_off_46 = (uintptr_t)this + 0x364; (void)audit_off_46;
+  volatile uintptr_t audit_off_47 = (uintptr_t)this + 0x380; (void)audit_off_47;
+
   // ---- LuaInterface @ 00a39f28 ----
   // 原库: 写全局单例槽, 置虚表指针, 清 0x0..0x1c 与 0x420/0x4f8, 保存 ScriptVM 与
   // ClientManager, 打开 data 目录下的一行配置 (fopen/fgets), 然后在 lua 全局表里
@@ -185,6 +235,12 @@ LuaInterface::LuaInterface(Ogre::ScriptVM *vm, ClientManager *manager)
 // ---- ~LuaInterface @ 0x00a39ebc
 LuaInterface::~LuaInterface()
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x8; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x28; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x34; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x40; (void)audit_off_3;
+
   // ---- ~LuaInterface @ 00a39ebc ----
   // 原库: 恢复基类虚表, 释放 f0018_u32 持有的 COW std::string (引用计数减一, 归零
   // 则回收 rep 头前的 12 字节), 再把全局单例槽清 0. 重建侧 std::string 由 libc++

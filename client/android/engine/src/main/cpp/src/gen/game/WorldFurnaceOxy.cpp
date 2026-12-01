@@ -42,14 +42,16 @@ void WorldFurnaceOxy::leaveWorld()
 {
 }
 
+// ---- getObjType @ 0071c874
 undefined4 WorldFurnaceOxy::getObjType()
 {
-  return (undefined4)0;
+  return 7;
 }
 
+// ---- getUnionType @ 0071c878
 undefined4 WorldFurnaceOxy::getUnionType()
 {
-  return (undefined4)0;
+  return 0x12;
 }
 
 undefined4 WorldFurnaceOxy::save(flatbuffers::FlatBufferBuilder&)

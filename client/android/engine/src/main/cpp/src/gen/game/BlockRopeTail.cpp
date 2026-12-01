@@ -37,14 +37,16 @@ void BlockRopeTail::createCollideData(CollisionDetect*, World*, WCoord const&)
 {
 }
 
+// ---- getRenderType @ 006dc658
 undefined4 BlockRopeTail::getRenderType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
+// ---- hasContainer @ 006dc654
 undefined4 BlockRopeTail::hasContainer()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void BlockRopeTail::onBlockRemoved(World*, WCoord const&, int, int)
@@ -56,8 +58,10 @@ undefined4 BlockRopeTail::getPlaceBlockData(World*, WCoord const&, DirectionType
   return (undefined4)0;
 }
 
-void BlockRopeTail::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+// ---- onBlockPlacedBy @ 006dc668
+void BlockRopeTail::onBlockPlacedBy(World* arg1, WCoord const& arg2, ClientPlayer* arg3)
 {
+  return;
 }
 
 undefined4 BlockRopeTail::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
@@ -65,8 +69,10 @@ undefined4 BlockRopeTail::onTrigger(World*, WCoord const&, DirectionType, Client
   return (undefined4)0;
 }
 
-void BlockRopeTail::onNotify(World*, WCoord const&, int)
+// ---- onNotify @ 006dc660
+void BlockRopeTail::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
 }
 
 uint BlockRopeTail::canPutOntoPos(WorldProxy*, WCoord const&)
@@ -92,12 +98,16 @@ undefined4 BlockRopeTail::newObject()
   return (undefined4)0;
 }
 
-void BlockRopeTail::onNotifyVehicleWorld(VehicleWorld*, WCoord const&, int)
+// ---- onNotifyVehicleWorld @ 006dcc1c
+void BlockRopeTail::onNotifyVehicleWorld(VehicleWorld* arg1, WCoord const& arg2, int arg3)
 {
+  return;
 }
 
-void BlockRopeTail::onNotifyWorld(World*, WCoord const&, int)
+// ---- onNotifyWorld @ 006dcc20
+void BlockRopeTail::onNotifyWorld(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
 }
 
 undefined4 BlockRopeTail::onTriggerVehicleWorld(VehicleWorld*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

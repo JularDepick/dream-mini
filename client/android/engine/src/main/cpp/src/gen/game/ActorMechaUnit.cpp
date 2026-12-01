@@ -43,19 +43,22 @@ void ActorMechaUnit::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
 }
 
+// ---- needSyncAttribChanges @ 00d073f8
 undefined4 ActorMechaUnit::needSyncAttribChanges()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- canBePushed @ 00d07458
 undefined4 ActorMechaUnit::canBePushed()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getObjType @ 00d07454
 int ActorMechaUnit::getObjType()
 {
-  return (undefined4)0;
+  return 0x1d;
 }
 
 void ActorMechaUnit::addBlockRecursive(World*, WCoord const&, Block*, BlockLight const*, _cg_tmpl_std_set_WCoord_std_less_WCoord_std_allocator_WCoord)
@@ -106,9 +109,10 @@ int ActorMechaUnit::findSlideTargetBlock(int, WCoord const&)
   return (int)0;
 }
 
+// ---- getAngle @ 00d08fe8
 undefined4 ActorMechaUnit::getAngle()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x208));
 }
 
 undefined4 ActorMechaUnit::getCurAngle()
@@ -116,9 +120,10 @@ undefined4 ActorMechaUnit::getCurAngle()
   return (undefined4)0;
 }
 
+// ---- getLoopType @ 00d08fe0
 int ActorMechaUnit::getLoopType()
 {
-  return (int)0;
+  return ((int32_t)((int8_t)(*(unsigned char *)((char *)(const void *)this + 0x204))));
 }
 
 undefined4 ActorMechaUnit::intersectBox(CollideAABB const&)

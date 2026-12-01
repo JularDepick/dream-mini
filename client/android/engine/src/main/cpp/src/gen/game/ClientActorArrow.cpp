@@ -26,23 +26,26 @@ void ClientActorArrow::onCollideWithPlayer(ClientPlayer*)
 {
 }
 
+// ---- needWalkEffects @ 00d59654
 undefined4 ClientActorArrow::needWalkEffects()
 {
-  return (undefined4)0;
+  return 0;
 }
 
-undefined4 ClientActorArrow::attackedFrom(OneAttackData&, ClientActor*)
+// ---- attackedFrom @ 00d59658
+undefined4 ClientActorArrow::attackedFrom(OneAttackData& arg1, ClientActor* arg2)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void ClientActorArrow::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
 }
 
+// ---- getObjType @ 00d59650
 int ClientActorArrow::getObjType()
 {
-  return (undefined4)0;
+  return 9;
 }
 
 undefined4 ClientActorArrow::getShootingActor()

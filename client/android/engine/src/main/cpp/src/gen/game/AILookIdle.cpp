@@ -27,17 +27,20 @@ void AILookIdle::start()
 {
 }
 
+// ---- reset @ 006b3228
 void AILookIdle::reset()
 {
+  return;
 }
 
 void AILookIdle::update()
 {
 }
 
+// ---- getMotionType @ 006b321c
 undefined4 AILookIdle::getMotionType()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 static_assert(sizeof(AILookIdle_layout32) == 36, "sizeof mismatch for AILookIdle");

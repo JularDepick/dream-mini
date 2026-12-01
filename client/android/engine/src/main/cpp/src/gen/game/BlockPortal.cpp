@@ -23,34 +23,40 @@ void BlockPortal::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
 }
 
+// ---- isSolid @ 006d2f24
 undefined4 BlockPortal::isSolid()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- isLiquid @ 006d2f28
 undefined4 BlockPortal::isLiquid()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- isOpaqueCube @ 006d2f2c
 undefined4 BlockPortal::isOpaqueCube()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getRenderType @ 006d2f30
 undefined4 BlockPortal::getRenderType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
-uint BlockPortal::canBlocksMovement(World*, WCoord const&)
+// ---- canBlocksMovement @ 006d2f38
+uint BlockPortal::canBlocksMovement(World* arg1, WCoord const& arg2)
 {
-  return (uint)0;
+  return 0;
 }
 
+// ---- hasContainer @ 006d2f20
 undefined4 BlockPortal::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockPortal::onPlayRandEffect(World*, WCoord const&)
@@ -62,9 +68,10 @@ undefined4 BlockPortal::getPlaceBlockData(World*, WCoord const&, DirectionType, 
   return (undefined4)0;
 }
 
+// ---- hasActorCollidedWithBlockLogic @ 006d2f1c
 undefined4 BlockPortal::hasActorCollidedWithBlockLogic()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockPortal::onActorCollidedWithBlock(World*, WCoord const&, ClientActor*)
@@ -85,9 +92,10 @@ undefined4 BlockPortal::coverNeighbor(int, SolidBlockMaterial*, int, DirectionTy
   return (undefined4)0;
 }
 
+// ---- getDrawType @ 006d2f34
 undefined4 BlockPortal::getDrawType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
 int BlockPortal::checkPortalComplete(World*, WCoord const&, bool, bool&)

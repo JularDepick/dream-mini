@@ -14,14 +14,16 @@ WorldEmitterContainer::~WorldEmitterContainer()
 {
 }
 
-undefined4 WorldEmitterContainer::index2Grid(int)
+// ---- index2Grid @ 00dd4afc
+undefined4 WorldEmitterContainer::index2Grid(int arg1)
 {
-  return (undefined4)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x54))) + ((arg1 - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8)))) * 0x3c));
 }
 
-undefined4 WorldEmitterContainer::canPutItem(int)
+// ---- canPutItem @ 00dd4b14
+undefined4 WorldEmitterContainer::canPutItem(int arg1)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void WorldEmitterContainer::onAttachUI()
@@ -50,14 +52,16 @@ undefined4 WorldEmitterContainer::addItem(int, int, int, int, int const*, void*,
   return (undefined4)0;
 }
 
+// ---- getObjType @ 00dd4af8
 undefined4 WorldEmitterContainer::getObjType()
 {
-  return (undefined4)0;
+  return 0x17;
 }
 
+// ---- getUnionType @ 00dd4adc
 undefined4 WorldEmitterContainer::getUnionType()
 {
-  return (undefined4)0;
+  return 9;
 }
 
 undefined4 WorldEmitterContainer::save(flatbuffers::FlatBufferBuilder&)
@@ -107,9 +111,10 @@ void WorldEmitterContainer::removeItemByCount(int, int)
 {
 }
 
+// ---- getGridNum @ 00dd4ae0
 undefined4 WorldEmitterContainer::getGridNum()
 {
-  return (undefined4)0;
+  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x58))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x54))))) >> (int32_t)(2)) * (-(0x11111111)));
 }
 
 undefined4 WorldEmitterContainer::checkEmptyGrid(int)

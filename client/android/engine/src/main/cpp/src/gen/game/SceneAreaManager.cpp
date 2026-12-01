@@ -60,9 +60,10 @@ undefined4 SceneAreaManager::FindBlock(unsigned int, int)
   return (undefined4)0;
 }
 
-undefined4 SceneAreaManager::GetAllPlayerNum(unsigned int)
+// ---- GetAllPlayerNum @ 00e1e5e0
+undefined4 SceneAreaManager::GetAllPlayerNum(unsigned int arg1)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void SceneAreaManager::GetAreaByPosition(int, int, int)

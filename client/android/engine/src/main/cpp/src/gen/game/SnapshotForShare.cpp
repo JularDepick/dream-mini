@@ -15,17 +15,20 @@ undefined8 SnapshotForShare::getParam(int)
   return (undefined8)0;
 }
 
+// ---- isSnapshotFinished @ 009f6c14
 undefined1 SnapshotForShare::isSnapshotFinished()
 {
-  return (undefined1)0;
+  return (*(unsigned char *)((char *)(const void *)this + 0x2c));
 }
 
 void SnapshotForShare::onLostDevice()
 {
 }
 
+// ---- onRestoreDevice @ 009f6d4c
 void SnapshotForShare::onRestoreDevice()
 {
+  return;
 }
 
 void SnapshotForShare::requestSaveSnapshot()

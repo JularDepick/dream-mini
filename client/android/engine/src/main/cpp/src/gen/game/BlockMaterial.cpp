@@ -18,9 +18,10 @@ void BlockMaterial::changeGeom()
 {
 }
 
+// ---- hasGeom @ 006c0948
 bool BlockMaterial::hasGeom()
 {
-  return (bool)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x18))) != 0);
 }
 
 int BlockMaterial::getClassName() const
@@ -28,8 +29,10 @@ int BlockMaterial::getClassName() const
   return (int)0;
 }
 
-void BlockMaterial::update(unsigned int)
+// ---- update @ 006c0950
+void BlockMaterial::update(unsigned int arg1)
 {
+  return;
 }
 
 int BlockMaterial::getGeomName()
@@ -42,26 +45,32 @@ undefined4 BlockMaterial::getDefaultGeomName()
   return (undefined4)0;
 }
 
-void BlockMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+// ---- createBlockMesh @ 006c09a4
+void BlockMaterial::createBlockMesh(BaseSection* arg1, WCoord const& arg2, SectionMesh* arg3)
 {
+  return;
 }
 
-void BlockMaterial::createBlockMeshEx(BaseSection*, WCoord const&, SectionMesh*)
+// ---- createBlockMeshEx @ 006c09a8
+void BlockMaterial::createBlockMeshEx(BaseSection* arg1, WCoord const& arg2, SectionMesh* arg3)
 {
+  return;
 }
 
 void BlockMaterial::createBlockMeshWithContainer(BaseSection*, WCoord const&, SectionMesh*, WorldContainer*)
 {
 }
 
-undefined4 BlockMaterial::createBlockProtoMesh(int)
+// ---- createBlockProtoMesh @ 006c09ac
+undefined4 BlockMaterial::createBlockProtoMesh(int arg1)
 {
-  return (undefined4)0;
+  return 0;
 }
 
-undefined4 BlockMaterial::getDestroyTexture(Block*, BlockTexDesc&)
+// ---- getDestroyTexture @ 006c09b0
+undefined4 BlockMaterial::getDestroyTexture(Block* arg1, BlockTexDesc& arg2)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void BlockMaterial::createCollideData(CollisionDetect*, World*, WCoord const&)
@@ -76,19 +85,22 @@ void BlockMaterial::getCollisionBoundingBox(CollideAABB&, World*, WCoord const&)
 {
 }
 
+// ---- isSolid @ 006c09bc
 undefined4 BlockMaterial::isSolid()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- isLiquid @ 006c09c0
 undefined4 BlockMaterial::isLiquid()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- isAir @ 006c09c4
 undefined4 BlockMaterial::isAir()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 // ---- isReplaceable @ 006c09c8
@@ -99,37 +111,42 @@ uint BlockMaterial::isReplaceable()
   return ((uint32_t)(((uint32_t)(((int32_t)(iVar1) >> (int32_t)(0x1f)) - iVar1))) >> (uint32_t)(0x1f));
 }
 
-undefined4 BlockMaterial::canPlacedAgain(World*, int, Ogre::Vector3 const&, WCoord const&, bool, int)
+// ---- canPlacedAgain @ 006c09d4
+undefined4 BlockMaterial::canPlacedAgain(World* arg1, int arg2, Ogre::Vector3 const& arg3, WCoord const& arg4, bool arg5, int arg6)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void BlockMaterial::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*, Ogre::Vector3 const&, bool, int)
 {
 }
 
+// ---- isOpaqueCube @ 006c09b4
 undefined4 BlockMaterial::isOpaqueCube()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getRenderType @ 006c09b8
 undefined4 BlockMaterial::getRenderType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
+// ---- canProvidePower @ 006c09e0
 undefined4 BlockMaterial::canProvidePower()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void BlockMaterial::hasSolidTopSurface(int)
 {
 }
 
-bool BlockMaterial::isBuddyBlockID(int)
+// ---- isBuddyBlockID @ 006c09f0
+bool BlockMaterial::isBuddyBlockID(int arg1)
 {
-  return (bool)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xc))) == arg1);
 }
 
 // ---- canBlocksMovement @ 006c09fc
@@ -147,50 +164,64 @@ uint BlockMaterial::canBlocksMovement(World* arg1, WCoord const& arg2)
   return uVar1;
 }
 
+// ---- renderTexRotByDir @ 006c09dc
 undefined4 BlockMaterial::renderTexRotByDir()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- hasContainer @ 006c08b8
 undefined4 BlockMaterial::hasContainer()
 {
-  return (undefined4)0;
+  return 0;
 }
 
-undefined4 BlockMaterial::createContainer(World*, WCoord const&)
+// ---- createContainer @ 006bf9b0
+undefined4 BlockMaterial::createContainer(World* arg1, WCoord const& arg2)
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getTickRandomly @ 006bf9b4
 undefined4 BlockMaterial::getTickRandomly()
 {
-  return (undefined4)0;
+  return 0;
 }
 
-void BlockMaterial::blockTick(World*, WCoord const&)
+// ---- blockTick @ 006c0a10
+void BlockMaterial::blockTick(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
-void BlockMaterial::onPlayRandEffect(World*, WCoord const&)
+// ---- onPlayRandEffect @ 006c0a14
+void BlockMaterial::onPlayRandEffect(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
+// ---- getTickInterval @ 006c0a18
 undefined4 BlockMaterial::getTickInterval()
 {
-  return (undefined4)0;
+  return 10;
 }
 
+// ---- canTickImmediate @ 006c0a1c
 undefined4 BlockMaterial::canTickImmediate()
 {
-  return (undefined4)0;
+  return 1;
 }
 
-void BlockMaterial::onBlockAdded(World*, WCoord const&)
+// ---- onBlockAdded @ 006c0a20
+void BlockMaterial::onBlockAdded(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
-void BlockMaterial::onBlockRemoved(World*, WCoord const&, int, int)
+// ---- onBlockRemoved @ 006c0a24
+void BlockMaterial::onBlockRemoved(World* arg1, WCoord const& arg2, int arg3, int arg4)
 {
+  return;
 }
 
 undefined4 BlockMaterial::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
@@ -211,32 +242,40 @@ undefined4 BlockMaterial::onTrigger(World*, WCoord const&, DirectionType, Client
   return (undefined4)0;
 }
 
-undefined4 BlockMaterial::onEvent(World*, WCoord const&, int, int)
+// ---- onEvent @ 006c0a38
+undefined4 BlockMaterial::onEvent(World* arg1, WCoord const& arg2, int arg3, int arg4)
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- hasActorCollidedWithBlockLogic @ 006bf9b8
 undefined4 BlockMaterial::hasActorCollidedWithBlockLogic()
 {
-  return (undefined4)0;
+  return 0;
 }
 
-undefined4 BlockMaterial::onActorCollidedWithBlock(World*, WCoord const&, ClientActor*)
+// ---- onActorCollidedWithBlock @ 006c0a3c
+undefined4 BlockMaterial::onActorCollidedWithBlock(World* arg1, WCoord const& arg2, ClientActor* arg3)
 {
-  return (undefined4)0;
+  return 0;
 }
 
-void BlockMaterial::onActorWalking(World*, WCoord const&, ClientActor*)
+// ---- onActorWalking @ 006c0a40
+void BlockMaterial::onActorWalking(World* arg1, WCoord const& arg2, ClientActor* arg3)
 {
+  return;
 }
 
-void BlockMaterial::onNotify(World*, WCoord const&, int)
+// ---- onNotify @ 006c0a44
+void BlockMaterial::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
 }
 
-undefined4 BlockMaterial::onFertilized(World*, WCoord const&, int)
+// ---- onFertilized @ 006c0a48
+undefined4 BlockMaterial::onFertilized(World* arg1, WCoord const& arg2, int arg3)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 uint BlockMaterial::canPutOntoPos(WorldProxy*, WCoord const&)
@@ -268,9 +307,10 @@ undefined4 BlockMaterial::outputWeakEnergy(World*, WCoord const&, DirectionType)
   return (undefined4)0;
 }
 
+// ---- canOutputQuantityEnergy @ 006c0a64
 undefined4 BlockMaterial::canOutputQuantityEnergy()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined4 BlockMaterial::outputQuantityEnergy(World*, WCoord const&, DirectionType)
@@ -283,33 +323,38 @@ undefined4 BlockMaterial::canAttachedToMecha(int, DirectionType, int, int)
   return (undefined4)0;
 }
 
-undefined4 BlockMaterial::convertDataByRotate(int, int)
+// ---- convertDataByRotate @ 006c08c0
+undefined4 BlockMaterial::convertDataByRotate(int arg1, int arg2)
 {
-  return (undefined4)0;
+  return arg1;
 }
 
-undefined4 BlockMaterial::convertDirToData(int, int)
+// ---- convertDirToData @ 006bf9c0
+undefined4 BlockMaterial::convertDirToData(int arg1, int arg2)
 {
-  return (undefined4)0;
+  return arg1;
 }
 
 void BlockMaterial::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)
 {
 }
 
-undefined4 BlockMaterial::hasDestroyScore(int)
+// ---- hasDestroyScore @ 006bf9c4
+undefined4 BlockMaterial::hasDestroyScore(int arg1)
 {
-  return (undefined4)0;
+  return 1;
 }
 
-undefined4 BlockMaterial::getDestroyHardness(int, ClientPlayer*)
+// ---- getDestroyHardness @ 006c0a6c
+undefined4 BlockMaterial::getDestroyHardness(int arg1, ClientPlayer* arg2)
 {
-  return (undefined4)0;
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0x2c));
 }
 
-undefined4 BlockMaterial::canDestroy(World*, WCoord const&)
+// ---- canDestroy @ 006bf9c8
+undefined4 BlockMaterial::canDestroy(World* arg1, WCoord const& arg2)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockMaterial::isUseCustomModel()
@@ -326,26 +371,34 @@ void BlockMaterial::hasActorCollided(World*, WCoord const&, bool)
 {
 }
 
+// ---- getDrawType @ 006c08c4
 undefined4 BlockMaterial::getDrawType()
 {
-  return (undefined4)0;
+  return 0;
 }
 
-void BlockMaterial::setSpecialBlockActive(World*, WCoord const&, bool)
+// ---- setSpecialBlockActive @ 006bf9d0
+void BlockMaterial::setSpecialBlockActive(World* arg1, WCoord const& arg2, bool arg3)
 {
+  return;
 }
 
-void BlockMaterial::setFuncBlockTrigger(World*, WCoord const&, bool)
+// ---- setFuncBlockTrigger @ 006bf9d4
+void BlockMaterial::setFuncBlockTrigger(World* arg1, WCoord const& arg2, bool arg3)
 {
+  return;
 }
 
-undefined4 BlockMaterial::getFuncBlockTrigger(World*, WCoord const&)
+// ---- getFuncBlockTrigger @ 006bf9d8
+undefined4 BlockMaterial::getFuncBlockTrigger(World* arg1, WCoord const& arg2)
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- refreshCusotmBlock @ 006bf9dc
 void BlockMaterial::refreshCusotmBlock()
 {
+  return;
 }
 
 undefined4 * BlockMaterial::getPhisicMeshBit(BaseSection*, WCoord const&)
@@ -353,17 +406,22 @@ undefined4 * BlockMaterial::getPhisicMeshBit(BaseSection*, WCoord const&)
   return 0;
 }
 
-undefined4 BlockMaterial::getPhisicMeshBitWithWorld(World*, WCoord const&, int&, int&)
+// ---- getPhisicMeshBitWithWorld @ 006bf9e0
+undefined4 BlockMaterial::getPhisicMeshBitWithWorld(World* arg1, WCoord const& arg2, int& arg3, int& arg4)
 {
-  return (undefined4)0;
+  return 0;
 }
 
-void BlockMaterial::ignoreCheckUpBlockWhenNotify(bool)
+// ---- ignoreCheckUpBlockWhenNotify @ 006c08c8
+void BlockMaterial::ignoreCheckUpBlockWhenNotify(bool arg1)
 {
+  return;
 }
 
+// ---- tickCS @ 006c0b68
 void BlockMaterial::tickCS()
 {
+  return;
 }
 
 undefined1 BlockMaterial::getBlockLightSrc(int)

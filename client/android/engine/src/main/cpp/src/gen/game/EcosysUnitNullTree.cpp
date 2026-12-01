@@ -10,9 +10,10 @@ EcosysUnitNullTree::~EcosysUnitNullTree()
 {
 }
 
-int EcosysUnitNullTree::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)
+// ---- addToWorld @ 00e0fda8
+int EcosysUnitNullTree::addToWorld(WorldProxy* arg1, ChunkRandGen& arg2, WCoord const& arg3)
 {
-  return (int)0;
+  return 1;
 }
 
 static_assert(sizeof(EcosysUnitNullTree_layout32) == 4, "sizeof mismatch for EcosysUnitNullTree");

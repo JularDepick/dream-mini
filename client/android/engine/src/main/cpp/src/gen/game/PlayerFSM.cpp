@@ -18,22 +18,26 @@ void PlayerFSM::deleteState(PlayerStateID)
 {
 }
 
+// ---- getCurrentState @ 00dfe4e0
 undefined4 PlayerFSM::getCurrentState()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x8));
 }
 
+// ---- getLastState @ 00dfe4e4
 undefined4 PlayerFSM::getLastState()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xc));
 }
 
 void PlayerFSM::performTransition(PlayerStateTransition)
 {
 }
 
+// ---- resetToDefaultState @ 00dfe528
 void PlayerFSM::resetToDefaultState()
 {
+  return;
 }
 
 void PlayerFSM::setDefaultState(PlayerStateID)

@@ -28,9 +28,10 @@ void BlockMobSpawner::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
 }
 
+// ---- hasContainer @ 006cdfb0
 undefined4 BlockMobSpawner::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockMobSpawner::createContainer(World*, WCoord const&)

@@ -18,8 +18,10 @@ void PlayerAnimation::isPerformingFireGun()
 {
 }
 
+// ---- performActionIdle @ 0096d118
 void PlayerAnimation::performActionIdle()
 {
+  return;
 }
 
 void PlayerAnimation::performArrowAttackReady()
@@ -38,8 +40,10 @@ void PlayerAnimation::performChargeCancel(int)
 {
 }
 
+// ---- performChargeDigReady @ 0096d114
 void PlayerAnimation::performChargeDigReady()
 {
+  return;
 }
 
 void PlayerAnimation::performChargeDigShoot()

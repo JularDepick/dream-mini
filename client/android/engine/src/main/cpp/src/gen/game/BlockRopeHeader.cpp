@@ -38,14 +38,16 @@ void BlockRopeHeader::createCollideData(CollisionDetect*, World*, WCoord const&)
 {
 }
 
+// ---- getRenderType @ 006db480
 undefined4 BlockRopeHeader::getRenderType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
+// ---- hasContainer @ 006db47c
 undefined4 BlockRopeHeader::hasContainer()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void BlockRopeHeader::onBlockRemoved(World*, WCoord const&, int, int)
@@ -66,8 +68,10 @@ undefined4 BlockRopeHeader::onTrigger(World*, WCoord const&, DirectionType, Clie
   return (undefined4)0;
 }
 
-void BlockRopeHeader::onNotify(World*, WCoord const&, int)
+// ---- onNotify @ 006db488
+void BlockRopeHeader::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
 }
 
 uint BlockRopeHeader::canPutOntoPos(WorldProxy*, WCoord const&)
@@ -101,12 +105,16 @@ undefined4 BlockRopeHeader::newObject()
   return (undefined4)0;
 }
 
-void BlockRopeHeader::onNotifyVehicleWorld(VehicleWorld*, WCoord const&, int)
+// ---- onNotifyVehicleWorld @ 006dba44
+void BlockRopeHeader::onNotifyVehicleWorld(VehicleWorld* arg1, WCoord const& arg2, int arg3)
 {
+  return;
 }
 
-void BlockRopeHeader::onNotifyWorld(World*, WCoord const&, int)
+// ---- onNotifyWorld @ 006dba48
+void BlockRopeHeader::onNotifyWorld(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
 }
 
 undefined4 BlockRopeHeader::onTriggerVehicleWorld(VehicleWorld*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

@@ -15,9 +15,10 @@ int FurnaceOxygenBlockMaterial::getClassName() const
   return (int)0;
 }
 
+// ---- hasContainer @ 00db0228
 undefined4 FurnaceOxygenBlockMaterial::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 FurnaceOxygenBlockMaterial::createContainer(World*, WCoord const&)
@@ -33,9 +34,10 @@ void FurnaceOxygenBlockMaterial::onPlayRandEffect(World*, WCoord const&)
 {
 }
 
+// ---- getTickInterval @ 00db0230
 undefined4 FurnaceOxygenBlockMaterial::getTickInterval()
 {
-  return (undefined4)0;
+  return 300;
 }
 
 void FurnaceOxygenBlockMaterial::onBlockAdded(World*, WCoord const&)
@@ -51,9 +53,10 @@ undefined4 FurnaceOxygenBlockMaterial::onTrigger(World*, WCoord const&, Directio
   return (undefined4)0;
 }
 
+// ---- canOutputQuantityEnergy @ 00db022c
 undefined4 FurnaceOxygenBlockMaterial::canOutputQuantityEnergy()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 FurnaceOxygenBlockMaterial::outputQuantityEnergy(World*, WCoord const&, DirectionType)

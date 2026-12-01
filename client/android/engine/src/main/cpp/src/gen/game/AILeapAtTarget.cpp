@@ -27,14 +27,16 @@ void AILeapAtTarget::start()
 {
 }
 
+// ---- canInterruptInteract @ 006b1d00
 undefined4 AILeapAtTarget::canInterruptInteract()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- canInterruptedByInteract @ 006b1d04
 undefined4 AILeapAtTarget::canInterruptedByInteract()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 static_assert(sizeof(AILeapAtTarget_layout32) == 36, "sizeof mismatch for AILeapAtTarget");

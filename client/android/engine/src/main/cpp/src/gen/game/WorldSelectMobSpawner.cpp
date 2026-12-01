@@ -36,14 +36,16 @@ void WorldSelectMobSpawner::leaveWorld()
 {
 }
 
+// ---- getObjType @ 0071caec
 undefined4 WorldSelectMobSpawner::getObjType()
 {
-  return (undefined4)0;
+  return 0x12;
 }
 
+// ---- getUnionType @ 0071c8dc
 undefined4 WorldSelectMobSpawner::getUnionType()
 {
-  return (undefined4)0;
+  return 0x1e;
 }
 
 undefined4 WorldSelectMobSpawner::save(flatbuffers::FlatBufferBuilder&)
@@ -68,9 +70,10 @@ void WorldSelectMobSpawner::getBrushMonsterAttr()
 {
 }
 
+// ---- remoteMarkBlockForUpdate @ 0071c8f0
 undefined4 WorldSelectMobSpawner::remoteMarkBlockForUpdate()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 // ---- setGenerationSwitch @ 006df844
@@ -80,9 +83,10 @@ void WorldSelectMobSpawner::setGenerationSwitch(bool arg1)
   return;
 }
 
+// ---- getGenerationSwitch @ 0071c8e0
 undefined1 WorldSelectMobSpawner::getGenerationSwitch()
 {
-  return (undefined1)0;
+  return (*(unsigned char *)((char *)(const void *)this + 0x89));
 }
 
 // ---- setIsFirstSpawn @ 006df84c
@@ -92,9 +96,10 @@ void WorldSelectMobSpawner::setIsFirstSpawn(bool arg1)
   return;
 }
 
+// ---- getIsFirstSpawn @ 0071c8e8
 undefined1 WorldSelectMobSpawner::getIsFirstSpawn()
 {
-  return (undefined1)0;
+  return (*(unsigned char *)((char *)(const void *)this + 0x94));
 }
 
 // ---- getSpawnWorld @ 0071cb2c
@@ -137,8 +142,10 @@ void WorldSelectMobSpawner::init(int)
 {
 }
 
+// ---- refreshMonster @ 007223b4
 void WorldSelectMobSpawner::refreshMonster()
 {
+  return;
 }
 
 void WorldSelectMobSpawner_subvt1::getSpawnWorld()

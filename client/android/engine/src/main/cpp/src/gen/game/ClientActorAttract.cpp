@@ -42,9 +42,10 @@ void ClientActorAttract::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
 }
 
+// ---- getObjType @ 00d5b62c
 int ClientActorAttract::getObjType()
 {
-  return (undefined4)0;
+  return 0x2f;
 }
 
 void ClientActorAttract::getViewBox(CollideAABB&)
@@ -63,9 +64,10 @@ void ClientActorAttract::onImpactWithBlock(WCoord const*, int)
 {
 }
 
+// ---- passActor @ 00d5b628
 undefined4 ClientActorAttract::passActor()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void ClientActorAttract::broadAttribChanges()

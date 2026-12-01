@@ -48,9 +48,10 @@ undefined4 RepeaterMaterial::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-undefined4 RepeaterMaterial::getTickRate(int)
+// ---- getTickRate @ 00da63a0
+undefined4 RepeaterMaterial::getTickRate(int arg1)
 {
-  return (undefined4)0;
+  return ((((int32_t)(arg1) >> (int32_t)(2)) + 1) * 2);
 }
 
 undefined4 RepeaterMaterial::isPowerStateLocked(World*, WCoord const&, int)
@@ -62,9 +63,10 @@ void RepeaterMaterial::updateOnNeighborChange(World*, WCoord const&, int)
 {
 }
 
-undefined4 RepeaterMaterial::getDelayTicks(int)
+// ---- getDelayTicks @ 00da63a8
+undefined4 RepeaterMaterial::getDelayTicks(int arg1)
 {
-  return (undefined4)0;
+  return ((((int32_t)(arg1) >> (int32_t)(2)) + 1) * 2);
 }
 
 void RepeaterMaterial::canSideBlockProvidePower(int)
@@ -81,9 +83,10 @@ undefined4 RepeaterMaterial::getIdleID()
   return (undefined4)0;
 }
 
+// ---- getNumSwitch @ 00da6378
 undefined4 RepeaterMaterial::getNumSwitch()
 {
-  return (undefined4)0;
+  return 5;
 }
 
 int * RepeaterMaterial::newObject()

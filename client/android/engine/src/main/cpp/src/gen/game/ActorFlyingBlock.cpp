@@ -30,18 +30,20 @@ void ActorFlyingBlock::update(float)
 {
 }
 
+// ---- needWalkEffects @ 00cf63d4
 undefined4 ActorFlyingBlock::needWalkEffects()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void ActorFlyingBlock::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
 }
 
+// ---- getObjType @ 00cf63d0
 int ActorFlyingBlock::getObjType()
 {
-  return (undefined4)0;
+  return 0xc;
 }
 
 void ActorFlyingBlock::dropItems()

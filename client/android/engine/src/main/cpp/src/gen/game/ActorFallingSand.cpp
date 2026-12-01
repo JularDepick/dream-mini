@@ -38,23 +38,26 @@ void ActorFallingSand::update(float)
 {
 }
 
+// ---- needWalkEffects @ 00cefcd0
 undefined4 ActorFallingSand::needWalkEffects()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- canBeCollidedWith @ 00cefcd4
 undefined4 ActorFallingSand::canBeCollidedWith()
 {
-  return (undefined4)0;
+  return ((uint32_t)((*(unsigned int *)((char *)(const void *)this + 0x1c))) >> (uint32_t)(0x1f));
 }
 
 void ActorFallingSand::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
 }
 
+// ---- getObjType @ 00cefccc
 int ActorFallingSand::getObjType()
 {
-  return (undefined4)0;
+  return 0xb;
 }
 
 void ActorFallingSand::dropItems()

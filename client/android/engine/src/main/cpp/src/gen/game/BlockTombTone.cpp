@@ -19,13 +19,16 @@ int BlockTombTone::getClassName() const
   return (int)0;
 }
 
-void BlockTombTone::update(unsigned int)
+// ---- update @ 006edecc
+void BlockTombTone::update(unsigned int arg1)
 {
+  return;
 }
 
+// ---- hasContainer @ 006edeb8
 undefined4 BlockTombTone::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockTombTone::createContainer(World*, WCoord const&)
@@ -33,16 +36,22 @@ undefined4 BlockTombTone::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
-void BlockTombTone::blockTick(World*, WCoord const&)
+// ---- blockTick @ 006eded0
+void BlockTombTone::blockTick(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
-void BlockTombTone::onPlayRandEffect(World*, WCoord const&)
+// ---- onPlayRandEffect @ 006edee0
+void BlockTombTone::onPlayRandEffect(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
-void BlockTombTone::onBlockAdded(World*, WCoord const&)
+// ---- onBlockAdded @ 006ededc
+void BlockTombTone::onBlockAdded(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
 void BlockTombTone::onBlockRemoved(World*, WCoord const&, int, int)
@@ -63,8 +72,10 @@ undefined4 BlockTombTone::onTrigger(World*, WCoord const&, DirectionType, Client
   return (undefined4)0;
 }
 
-void BlockTombTone::onNotify(World*, WCoord const&, int)
+// ---- onNotify @ 006eded4
+void BlockTombTone::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
 }
 
 uint BlockTombTone::canPutOntoPos(WorldProxy*, WCoord const&)

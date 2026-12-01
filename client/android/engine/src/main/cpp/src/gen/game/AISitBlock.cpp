@@ -31,8 +31,10 @@ void AISitBlock::reset()
 {
 }
 
+// ---- update @ 006ba178
 void AISitBlock::update()
 {
+  return;
 }
 
 undefined4 AISitBlock::goTargetBlock()

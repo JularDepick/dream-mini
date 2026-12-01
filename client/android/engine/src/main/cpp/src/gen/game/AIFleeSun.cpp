@@ -27,8 +27,10 @@ void AIFleeSun::start()
 {
 }
 
+// ---- reset @ 006add6c
 void AIFleeSun::reset()
 {
+  return;
 }
 
 undefined4 AIFleeSun::findPossibleShelter()

@@ -26,14 +26,16 @@ void WorldTransferContainer::leaveWorld()
 {
 }
 
+// ---- getObjType @ 0070e074
 undefined4 WorldTransferContainer::getObjType()
 {
-  return (undefined4)0;
+  return 0x34;
 }
 
+// ---- getUnionType @ 0070e070
 undefined4 WorldTransferContainer::getUnionType()
 {
-  return (undefined4)0;
+  return 0x1f;
 }
 
 undefined4 WorldTransferContainer::save(flatbuffers::FlatBufferBuilder&)

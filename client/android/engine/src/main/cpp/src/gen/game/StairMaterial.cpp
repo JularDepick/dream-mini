@@ -15,9 +15,10 @@ int StairMaterial::getClassName() const
   return (int)0;
 }
 
+// ---- getGeomName @ 006e9d80
 int StairMaterial::getGeomName()
 {
-  return (int)0;
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0xb4));
 }
 
 void StairMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

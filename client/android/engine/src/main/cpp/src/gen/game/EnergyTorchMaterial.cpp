@@ -24,9 +24,10 @@ int EnergyTorchMaterial::getGeomName()
   return (int)0;
 }
 
+// ---- canProvidePower @ 00da8c08
 undefined4 EnergyTorchMaterial::canProvidePower()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 bool EnergyTorchMaterial::isBuddyBlockID(int)
@@ -34,9 +35,10 @@ bool EnergyTorchMaterial::isBuddyBlockID(int)
   return (bool)0;
 }
 
+// ---- getTickRandomly @ 00da8c00
 undefined4 EnergyTorchMaterial::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void EnergyTorchMaterial::blockTick(World*, WCoord const&)
@@ -47,9 +49,10 @@ void EnergyTorchMaterial::onPlayRandEffect(World*, WCoord const&)
 {
 }
 
+// ---- getTickInterval @ 00da8c04
 undefined4 EnergyTorchMaterial::getTickInterval()
 {
-  return (undefined4)0;
+  return 2;
 }
 
 void EnergyTorchMaterial::onBlockAdded(World*, WCoord const&)

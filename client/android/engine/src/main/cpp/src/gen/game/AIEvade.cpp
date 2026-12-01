@@ -31,8 +31,10 @@ void AIEvade::reset()
 {
 }
 
+// ---- update @ 006ac9d4
 void AIEvade::update()
 {
+  return;
 }
 
 bool AIEvade::atkDist(ClientActor*)

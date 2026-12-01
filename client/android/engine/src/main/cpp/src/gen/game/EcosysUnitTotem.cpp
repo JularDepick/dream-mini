@@ -10,9 +10,10 @@ EcosysUnitTotem::~EcosysUnitTotem()
 {
 }
 
-int EcosysUnitTotem::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)
+// ---- addToWorld @ 00e116ac
+int EcosysUnitTotem::addToWorld(WorldProxy* arg1, ChunkRandGen& arg2, WCoord const& arg3)
 {
-  return (int)0;
+  return 1;
 }
 
 static_assert(sizeof(EcosysUnitTotem_layout32) == 4, "sizeof mismatch for EcosysUnitTotem");

@@ -22,9 +22,10 @@ void ClientActorBlockLaser::load(void const*, int)
 {
 }
 
+// ---- needSaveInChunk @ 00d5d618
 undefined4 ClientActorBlockLaser::needSaveInChunk()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void ClientActorBlockLaser::enterWorld(World*)
@@ -43,34 +44,42 @@ void ClientActorBlockLaser::update(float)
 {
 }
 
-void ClientActorBlockLaser::onCollideWithPlayer(ClientPlayer*)
+// ---- onCollideWithPlayer @ 00d5d62c
+void ClientActorBlockLaser::onCollideWithPlayer(ClientPlayer* arg1)
 {
+  return;
 }
 
+// ---- needCheckVisible @ 00d5d630
 undefined4 ClientActorBlockLaser::needCheckVisible()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void ClientActorBlockLaser::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
 }
 
+// ---- getObjType @ 00d5d614
 int ClientActorBlockLaser::getObjType()
 {
-  return (undefined4)0;
+  return 0x27;
 }
 
 void ClientActorBlockLaser::getViewBox(CollideAABB&)
 {
 }
 
-void ClientActorBlockLaser::onImpactWithActor(ClientActor*)
+// ---- onImpactWithActor @ 00d5d624
+void ClientActorBlockLaser::onImpactWithActor(ClientActor* arg1)
 {
+  return;
 }
 
-void ClientActorBlockLaser::onImpactWithBlock(WCoord const*, int)
+// ---- onImpactWithBlock @ 00d5d628
+void ClientActorBlockLaser::onImpactWithBlock(WCoord const* arg1, int arg2)
 {
+  return;
 }
 
 void ClientActorBlockLaser::doTrigger()
@@ -81,9 +90,10 @@ void ClientActorBlockLaser::setNeedClearEx(int)
 {
 }
 
+// ---- passActor @ 00d5d61c
 undefined4 ClientActorBlockLaser::passActor()
 {
-  return (undefined4)0;
+  return (*(unsigned char *)((char *)(const void *)this + 0x27c));
 }
 
 undefined4 ClientActorBlockLaser::getBlockLaserNext()

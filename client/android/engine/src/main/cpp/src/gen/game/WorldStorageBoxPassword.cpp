@@ -14,9 +14,10 @@ WorldStorageBoxPassword::~WorldStorageBoxPassword()
 {
 }
 
+// ---- getUnionType @ 0071c8bc
 undefined4 WorldStorageBoxPassword::getUnionType()
 {
-  return (undefined4)0;
+  return 0x14;
 }
 
 undefined4 WorldStorageBoxPassword::save(flatbuffers::FlatBufferBuilder&)
@@ -29,9 +30,10 @@ undefined4 WorldStorageBoxPassword::load(void const*)
   return (undefined4)0;
 }
 
+// ---- needSetPassword @ 0071c8c0
 undefined4 WorldStorageBoxPassword::needSetPassword()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void WorldStorageBoxPassword::setPassword(int)

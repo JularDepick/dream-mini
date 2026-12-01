@@ -27,8 +27,10 @@ void SceneEffectManager::Draw()
 {
 }
 
-void SceneEffectManager::MoveSceneEffect(int, WCoord const&)
+// ---- MoveSceneEffect @ 00e1f868
+void SceneEffectManager::MoveSceneEffect(int arg1, WCoord const& arg2)
 {
+  return;
 }
 
 void SceneEffectManager::update(float)

@@ -24,13 +24,16 @@ undefined4 BlockHydarmMoving::onTrigger(World*, WCoord const&, DirectionType, Cl
   return (undefined4)0;
 }
 
-void BlockHydarmMoving::onNotify(World*, WCoord const&, int)
+// ---- onNotify @ 00dc1b50
+void BlockHydarmMoving::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
 }
 
-uint BlockHydarmMoving::canPutOntoPos(WorldProxy*, WCoord const&)
+// ---- canPutOntoPos @ 00dc1b44
+uint BlockHydarmMoving::canPutOntoPos(WorldProxy* arg1, WCoord const& arg2)
 {
-  return (uint)0;
+  return 0;
 }
 
 void BlockHydarmMoving::canPutOntoFace(WorldProxy*, WCoord const&, int)

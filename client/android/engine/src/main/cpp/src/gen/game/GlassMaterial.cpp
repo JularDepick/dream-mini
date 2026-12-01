@@ -15,9 +15,10 @@ int GlassMaterial::getClassName() const
   return (int)0;
 }
 
+// ---- isOpaqueCube @ 00db40b8
 undefined4 GlassMaterial::isOpaqueCube()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined4 GlassMaterial::coverNeighbor(int, SolidBlockMaterial*, int, DirectionType)
@@ -25,9 +26,10 @@ undefined4 GlassMaterial::coverNeighbor(int, SolidBlockMaterial*, int, Direction
   return (undefined4)0;
 }
 
+// ---- getDrawType @ 00db40b0
 undefined4 GlassMaterial::getDrawType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
 int * GlassMaterial::newObject()

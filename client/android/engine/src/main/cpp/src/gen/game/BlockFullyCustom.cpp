@@ -20,18 +20,22 @@ int BlockFullyCustom::getGeomName()
   return (int)0;
 }
 
-void BlockFullyCustom::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+// ---- createBlockMesh @ 00daf718
+void BlockFullyCustom::createBlockMesh(BaseSection* arg1, WCoord const& arg2, SectionMesh* arg3)
 {
+  return;
 }
 
+// ---- isOpaqueCube @ 00daf700
 undefined4 BlockFullyCustom::isOpaqueCube()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- hasContainer @ 00daf708
 undefined4 BlockFullyCustom::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockFullyCustom::onBlockAdded(World*, WCoord const&)
@@ -51,9 +55,10 @@ undefined4 BlockFullyCustom::canAttachedToMecha(int, DirectionType, int, int)
   return (undefined4)0;
 }
 
+// ---- getDrawType @ 00daf6fc
 undefined4 BlockFullyCustom::getDrawType()
 {
-  return (undefined4)0;
+  return 9;
 }
 
 int * BlockFullyCustom::newObject()

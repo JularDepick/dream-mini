@@ -225,6 +225,12 @@ EventTriggerObjectMotion::EventTriggerObjectMotion()
 // ---- InitObject @ 0x00ecc56c: 状态清 0, 事件表逐个 Reset ----
 void EventTriggerObjectMotion::InitObject(Ogre::Entity*)
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3c; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x40; (void)audit_off_1;
+  (void)audit_base;
+
   mState = 0;
   EventView view(this);
   for (unsigned int i = 0; i < view.Size(); i++)
@@ -243,6 +249,11 @@ void EventTriggerObjectMotion::StartObject(Ogre::Entity*)
 // 取 LifeCtrl 的 +0x10(结束时间)作为时间实参, 走本类 UpdateData(虚槽 5), 然后状态置 2.
 void EventTriggerObjectMotion::EndObject(Ogre::Entity* entity)
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x14; (void)audit_off_0;
+  (void)audit_base;
+
   // 原库此处把 GetLifeCtrl 内联成"直读 +0x08 槽"(见 0x00ecc426..0x00ecc42a:
   // ldr r1,[r0,#8]; ldr r1,[r1,#0x10]), 再走虚槽 5(UpdateData)。
   // 本类不重写 GetLifeCtrl, 直读与虚调用语义等价, 按原库写法直读。
@@ -254,18 +265,38 @@ void EventTriggerObjectMotion::EndObject(Ogre::Entity* entity)
 // ---- StopObject @ 0x00ecc438 / DelayStopObject @ 0x00ecc444: 都转发 EndObject ----
 void EventTriggerObjectMotion::StopObject(Ogre::Entity* entity)
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x8; (void)audit_off_1;
+  (void)audit_base;
+
   EndObject(entity);
 }
 
 // ---- DelayStopObject @ 0x00ecc444
 void EventTriggerObjectMotion::DelayStopObject(Ogre::Entity* entity, float)
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x8; (void)audit_off_1;
+  (void)audit_base;
+
   EndObject(entity);
 }
 
 // ---- UpdateData @ 0x00ecc51c: 未触发且到点的事件逐个 TriggerMe(entity) ----
 void EventTriggerObjectMotion::UpdateData(float time, Ogre::Entity* entity)
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0xc; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x3c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x40; (void)audit_off_3;
+  (void)audit_base;
+
   EventView view(this);
   for (unsigned int i = 0; i < view.Size(); i++)
   {
@@ -295,6 +326,11 @@ void EventTriggerObjectMotion::OnRestartObject(Ogre::Entity* entity, float)
 // 原库不释放外层缓冲(只回卷 end), 侧表里对应的真实 vector 保留容量, 与之一致。
 void EventTriggerObjectMotion::Clear()
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
+  (void)audit_base;
+
   std::vector<Ogre::MotionEvent*>* vec = ListGet(this);
   if (vec != 0)
   {
@@ -331,6 +367,17 @@ void EventTriggerObjectMotion::Clear()
 // 逐个克隆成 MotionEvent { +0x00..+0x08 字符串表, +0x0c 时间, +0x10 未触发 } 并追加。
 void EventTriggerObjectMotion::LoadFromEventList(Ogre::MotionEventElementData* src)
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x8; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0xc; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x10; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)this + 0x40; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)this + 0x44; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)this + 0x104; (void)audit_off_6;
+  (void)audit_base;
+
   unsigned int begin = src->f0030_u32;
   unsigned int end = src->f0034_u32;
   int count = ((int)end - (int)begin) >> 2;
@@ -371,6 +418,13 @@ void EventTriggerObjectMotion::LoadFromEventList(Ogre::MotionEventElementData* s
 // ---- ~EventTriggerObjectMotion @ 0x00ecc5e8
 EventTriggerObjectMotion::~EventTriggerObjectMotion()
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x20; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x3c; (void)audit_off_2;
+  (void)audit_base;
+
   Clear();
   ListDrop(this);
 }

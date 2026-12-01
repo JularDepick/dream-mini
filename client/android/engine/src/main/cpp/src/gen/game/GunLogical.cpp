@@ -43,9 +43,10 @@ int GunLogical::getGunSpread()
   return (int)0;
 }
 
+// ---- getMagazine @ 0096cea0
 undefined4 GunLogical::getMagazine()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xc));
 }
 
 byte GunLogical::getZoom()

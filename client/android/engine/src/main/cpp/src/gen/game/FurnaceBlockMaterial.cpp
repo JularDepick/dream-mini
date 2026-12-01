@@ -15,9 +15,10 @@ int FurnaceBlockMaterial::getClassName() const
   return (int)0;
 }
 
+// ---- hasContainer @ 00daffac
 undefined4 FurnaceBlockMaterial::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 FurnaceBlockMaterial::createContainer(World*, WCoord const&)
@@ -38,9 +39,10 @@ undefined4 FurnaceBlockMaterial::onTrigger(World*, WCoord const&, DirectionType,
   return (undefined4)0;
 }
 
+// ---- canOutputQuantityEnergy @ 00daffb0
 undefined4 FurnaceBlockMaterial::canOutputQuantityEnergy()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 FurnaceBlockMaterial::outputQuantityEnergy(World*, WCoord const&, DirectionType)

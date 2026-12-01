@@ -15,9 +15,10 @@ int BlockSimpleBathtub::getClassName() const
   return (int)0;
 }
 
+// ---- getGeomName @ 006e2708
 int BlockSimpleBathtub::getGeomName()
 {
-  return (int)0;
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0xb4));
 }
 
 undefined4 BlockSimpleBathtub::createBlockProtoMesh(int)

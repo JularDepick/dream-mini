@@ -23,9 +23,10 @@ void BlockSpringExten::onNotify(World*, WCoord const&, int)
 {
 }
 
-uint BlockSpringExten::canPutOntoPos(WorldProxy*, WCoord const&)
+// ---- canPutOntoPos @ 006e9b64
+uint BlockSpringExten::canPutOntoPos(WorldProxy* arg1, WCoord const& arg2)
 {
-  return (uint)0;
+  return 0;
 }
 
 void BlockSpringExten::canPutOntoFace(WorldProxy*, WCoord const&, int)

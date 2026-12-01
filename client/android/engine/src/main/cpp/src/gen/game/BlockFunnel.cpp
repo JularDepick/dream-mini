@@ -28,9 +28,10 @@ void BlockFunnel::hasSolidTopSurface(int)
 {
 }
 
+// ---- hasContainer @ 00daf9d0
 undefined4 BlockFunnel::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockFunnel::createContainer(World*, WCoord const&)
@@ -56,9 +57,10 @@ void BlockFunnel::onNotify(World*, WCoord const&, int)
 {
 }
 
+// ---- canOutputQuantityEnergy @ 00daf9e8
 undefined4 BlockFunnel::canOutputQuantityEnergy()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockFunnel::outputQuantityEnergy(World*, WCoord const&, DirectionType)
@@ -71,9 +73,10 @@ undefined4 BlockFunnel::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-undefined4 BlockFunnel::convertDirToData(int, int)
+// ---- convertDirToData @ 00dafa60
+undefined4 BlockFunnel::convertDirToData(int arg1, int arg2)
 {
-  return (undefined4)0;
+  return ((arg1 & 8) + arg2);
 }
 
 void BlockFunnel::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
@@ -89,9 +92,10 @@ void BlockFunnel::updateBlockData(World*, WCoord const&)
 {
 }
 
-bool BlockFunnel::upsideDown(int)
+// ---- upsideDown @ 00dafbb4
+bool BlockFunnel::upsideDown(int arg1)
 {
-  return (bool)0;
+  return (((*(int32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0x94)) == 1) || ((arg1 & 7) == 5));
 }
 
 static_assert(sizeof(BlockFunnel_layout32) == 320, "sizeof mismatch for BlockFunnel");

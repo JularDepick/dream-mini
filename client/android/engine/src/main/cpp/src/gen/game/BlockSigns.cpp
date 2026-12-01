@@ -24,9 +24,10 @@ int BlockSigns::getGeomName()
   return (int)0;
 }
 
+// ---- hasContainer @ 006e2078
 undefined4 BlockSigns::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockSigns::createContainer(World*, WCoord const&)

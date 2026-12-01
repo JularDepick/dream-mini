@@ -55,8 +55,10 @@ void SnapshotMgr::onLostDevice()
 {
 }
 
+// ---- onRestoreDevice @ 009f76d0
 void SnapshotMgr::onRestoreDevice()
 {
+  return;
 }
 
 void SnapshotMgr::requestSnapshot()

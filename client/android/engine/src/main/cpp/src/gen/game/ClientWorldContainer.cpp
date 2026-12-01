@@ -15,8 +15,10 @@ void ClientWorldContainer::onAttachUI()
 {
 }
 
+// ---- onDetachUI @ 006f9c98
 void ClientWorldContainer::onDetachUI()
 {
+  return;
 }
 
 void ClientWorldContainer::preVehicleBlock()
@@ -49,8 +51,10 @@ void ClientWorldContainer::setSensorValue(int)
 {
 }
 
-void ClientWorldContainer::setIsSensorRever(bool)
+// ---- setIsSensorRever @ 006f9c4c
+void ClientWorldContainer::setIsSensorRever(bool arg1)
 {
+  return;
 }
 
 undefined4 ClientWorldContainer::getIsSensorRever()
@@ -62,9 +66,10 @@ void ClientWorldContainer::setSensorValueAndIsRever(int, bool)
 {
 }
 
+// ---- getMobGiftNum @ 006f9d3c
 bool ClientWorldContainer::getMobGiftNum()
 {
-  return (bool)0;
+  return ((*(int32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0x24)) != 0);
 }
 
 void ClientWorldContainer::doLuckyDraw()

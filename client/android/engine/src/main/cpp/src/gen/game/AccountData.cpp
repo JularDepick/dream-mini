@@ -98,14 +98,16 @@ int AccountData::getAccountItemNum(int)
   return (int)0;
 }
 
+// ---- getActivityGift @ 009f9d20
 undefined4 AccountData::getActivityGift()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x10c));
 }
 
+// ---- getActivityGiftTime @ 009f9d18
 undefined4 AccountData::getActivityGiftTime()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x108));
 }
 
 int AccountData::getAlreadyBuyNum(int)
@@ -118,19 +120,22 @@ int AccountData::getBagSize()
   return (int)0;
 }
 
+// ---- getCollectUinNum @ 009f9b14
 int AccountData::getCollectUinNum()
 {
-  return (int)0;
+  return ((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x28))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x24))))) >> (int32_t)(2));
 }
 
+// ---- getFirstSeventDayGift @ 009f9c60
 undefined4 AccountData::getFirstSeventDayGift()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x80));
 }
 
+// ---- getFirstSeventDayTimeGift @ 009f9c68
 undefined4 AccountData::getFirstSeventDayTimeGift()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x84));
 }
 
 undefined4 AccountData::getGenuisLv(char)
@@ -138,9 +143,10 @@ undefined4 AccountData::getGenuisLv(char)
   return (undefined4)0;
 }
 
-int AccountData::getHorse(int)
+// ---- getHorse @ 009f9b0c
+int AccountData::getHorse(int arg1)
 {
-  return (int)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x18))) + (arg1 * 8));
 }
 
 int AccountData::getHorseLevel(int)
@@ -148,9 +154,10 @@ int AccountData::getHorseLevel(int)
   return (int)0;
 }
 
+// ---- getHorseNum @ 009f9b00
 int AccountData::getHorseNum()
 {
-  return (int)0;
+  return ((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x1c))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x18))))) >> (int32_t)(3));
 }
 
 uint AccountData::getMiniBean()
@@ -163,14 +170,16 @@ uint AccountData::getMiniCoin()
   return (uint)0;
 }
 
+// ---- getNickModify @ 009f9c18
 int AccountData::getNickModify()
 {
-  return (int)0;
+  return ((int32_t)((int8_t)(*(unsigned char *)((char *)(const void *)this + 0x74))));
 }
 
+// ---- getNickModifyCost @ 009f9c20
 undefined4 AccountData::getNickModifyCost()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x8c));
 }
 
 undefined4 AccountData::getOWHighestScore()
@@ -188,19 +197,22 @@ undefined4 AccountData::getPayExtendParams(int)
   return (undefined4)0;
 }
 
+// ---- getQQLoginInfo @ 009f9d64
 int AccountData::getQQLoginInfo()
 {
-  return (int)0;
+  return ((uint32_t)(uintptr_t)this + 0xc4);
 }
 
+// ---- getServerOrderId @ 009f9d28
 undefined4 AccountData::getServerOrderId()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x7c));
 }
 
+// ---- getSevenDayGiftFlag @ 009f9c70
 undefined4 AccountData::getSevenDayGiftFlag()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x88));
 }
 
 undefined4 AccountData::getSkinTime(int)
@@ -208,28 +220,32 @@ undefined4 AccountData::getSkinTime(int)
   return (undefined4)0;
 }
 
+// ---- getVipInfo @ 009f9d60
 int AccountData::getVipInfo()
 {
-  return (int)0;
+  return ((uint32_t)(uintptr_t)this + 0xb8);
 }
 
+// ---- getVipLevel @ 009f9d58
 undefined4 AccountData::getVipLevel()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xbc));
 }
 
+// ---- getVipType @ 009f9d50
 undefined4 AccountData::getVipType()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xb8));
 }
 
 void AccountData::init()
 {
 }
 
+// ---- isActivity @ 009f9d48
 undefined1 AccountData::isActivity()
 {
-  return (undefined1)0;
+  return (*(unsigned char *)((char *)(const void *)this + 0x104));
 }
 
 undefined4 AccountData::isCollectUin(int)
@@ -247,9 +263,10 @@ uint AccountData::isItemUnlock(int)
   return (uint)0;
 }
 
+// ---- isPaying @ 009f99ec
 bool AccountData::isPaying()
 {
-  return (bool)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x7c))) != 0);
 }
 
 int AccountData::loadAccountData(int)

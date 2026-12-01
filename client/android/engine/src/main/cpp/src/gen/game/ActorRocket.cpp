@@ -30,18 +30,20 @@ void ActorRocket::update(float)
 {
 }
 
+// ---- canBeCollidedWith @ 00d11b78
 undefined4 ActorRocket::canBeCollidedWith()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void ActorRocket::teleportMap(int)
 {
 }
 
+// ---- isForceTrack @ 00d11b80
 undefined4 ActorRocket::isForceTrack()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 ActorRocket::attackedFrom(OneAttackData&, ClientActor*)
@@ -53,9 +55,10 @@ void ActorRocket::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
 }
 
+// ---- canBePushed @ 00d11b7c
 undefined4 ActorRocket::canBePushed()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 // ---- moveToPosition @ 00d11bb4
@@ -77,9 +80,10 @@ void ActorRocket::moveToPosition(WCoord const& arg1, Ogre::Quaternion& arg2, int
   return;
 }
 
-undefined4 ActorRocket::canBeRided(ClientPlayer*)
+// ---- canBeRided @ 00d11bf4
+undefined4 ActorRocket::canBeRided(ClientPlayer* arg1)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void ActorRocket::playBodyEffect(char const*, bool)
@@ -90,9 +94,10 @@ void ActorRocket::stopBodyEffect(char const*, bool)
 {
 }
 
+// ---- getObjType @ 00d11bb0
 int ActorRocket::getObjType()
 {
-  return (undefined4)0;
+  return 0x24;
 }
 
 undefined4 ActorRocket::getMass()
@@ -115,9 +120,10 @@ undefined4 ActorRocket::getRiddenBindRot(ClientActor*, Ogre::Quaternion&)
   return (undefined4)0;
 }
 
+// ---- getRiddenChangeFPSView @ 00d11b8c
 undefined4 ActorRocket::getRiddenChangeFPSView()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void ActorRocket::broadAttribChanges(int, int)

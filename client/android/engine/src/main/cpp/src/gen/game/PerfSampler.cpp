@@ -86,14 +86,16 @@ undefined4 PerfSampler::instance()
   return (undefined4)0;
 }
 
+// ---- isOn @ 00eae400
 uint PerfSampler::isOn()
 {
-  return (uint)0;
+  return ((uint32_t)(((uint32_t)(((int32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4)))) >> (int32_t)(0x1f)) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4)))))) >> (uint32_t)(0x1f));
 }
 
+// ---- isPaused @ 00eae3f4
 bool PerfSampler::isPaused()
 {
-  return (bool)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4))) != 1);
 }
 
 undefined4 PerfSampler::max_count()
@@ -108,8 +110,10 @@ void PerfSampler::pause()
   return;
 }
 
-void PerfSampler::resetContext(PerfContext_t*)
+// ---- resetContext @ 00eae3d8
+void PerfSampler::resetContext(PerfContext_t* arg1)
 {
+  return;
 }
 
 // ---- resume @ 00eae3ec

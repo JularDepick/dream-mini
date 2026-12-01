@@ -18,9 +18,10 @@ void ContainerFullyCustomModel::afterChangeGrid(int)
 {
 }
 
-undefined4 ContainerFullyCustomModel::canPutItem(int)
+// ---- canPutItem @ 006febec
+undefined4 ContainerFullyCustomModel::canPutItem(int arg1)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void ContainerFullyCustomModel::onAttachUI()
@@ -42,14 +43,16 @@ void ContainerFullyCustomModel::leaveWorld()
 {
 }
 
+// ---- getObjType @ 006febb0
 undefined4 ContainerFullyCustomModel::getObjType()
 {
-  return (undefined4)0;
+  return 0x37;
 }
 
+// ---- getUnionType @ 006feba0
 undefined4 ContainerFullyCustomModel::getUnionType()
 {
-  return (undefined4)0;
+  return 0x25;
 }
 
 undefined4 ContainerFullyCustomModel::save(flatbuffers::FlatBufferBuilder&)
@@ -62,9 +65,10 @@ undefined4 ContainerFullyCustomModel::load(void const*)
   return (undefined4)0;
 }
 
-undefined4 ContainerFullyCustomModel::canAddToChunk(Chunk*)
+// ---- canAddToChunk @ 006febb4
+undefined4 ContainerFullyCustomModel::canAddToChunk(Chunk* arg1)
 {
-  return (undefined4)0;
+  return (arg1 != 0);
 }
 
 undefined4 ContainerFullyCustomModel::getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData, _cg_tmpl_google_protobuf_RepeatedField_float)
@@ -89,9 +93,10 @@ void ContainerFullyCustomModel::updateDisplay(float)
 {
 }
 
-undefined4 ContainerFullyCustomModel::getAttrib(int)
+// ---- getAttrib @ 006feba4
+undefined4 ContainerFullyCustomModel::getAttrib(int arg1)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined4 ContainerFullyCustomModel::canEditFullyCustomModel()
@@ -99,9 +104,10 @@ undefined4 ContainerFullyCustomModel::canEditFullyCustomModel()
   return (undefined4)0;
 }
 
+// ---- getBaseIndex @ 006feba8
 undefined4 ContainerFullyCustomModel::getBaseIndex()
 {
-  return (undefined4)0;
+  return 0xffffffffU;
 }
 
 void ContainerFullyCustomModel::resetEntityBySyncData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

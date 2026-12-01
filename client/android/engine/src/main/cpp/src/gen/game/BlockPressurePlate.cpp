@@ -32,23 +32,26 @@ void BlockPressurePlate::createCollideData(CollisionDetect*, World*, WCoord cons
 {
 }
 
+// ---- canProvidePower @ 006d3f7c
 undefined4 BlockPressurePlate::canProvidePower()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- getTickRandomly @ 006d3f70
 undefined4 BlockPressurePlate::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockPressurePlate::blockTick(World*, WCoord const&)
 {
 }
 
+// ---- getTickInterval @ 006d3f74
 undefined4 BlockPressurePlate::getTickInterval()
 {
-  return (undefined4)0;
+  return 0x14;
 }
 
 void BlockPressurePlate::onBlockRemoved(World*, WCoord const&, int, int)
@@ -60,9 +63,10 @@ undefined4 BlockPressurePlate::getPlaceBlockData(World*, WCoord const&, Directio
   return (undefined4)0;
 }
 
+// ---- hasActorCollidedWithBlockLogic @ 006d3f78
 undefined4 BlockPressurePlate::hasActorCollidedWithBlockLogic()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockPressurePlate::onActorCollidedWithBlock(World*, WCoord const&, ClientActor*)
@@ -99,9 +103,10 @@ undefined4 BlockPressurePlate::canAttachedToMecha(int, DirectionType, int, int)
   return (undefined4)0;
 }
 
-undefined4 BlockPressurePlate::convertDataByRotate(int, int)
+// ---- convertDataByRotate @ 006d3f88
+undefined4 BlockPressurePlate::convertDataByRotate(int arg1, int arg2)
 {
-  return (undefined4)0;
+  return arg1;
 }
 
 undefined4 BlockPressurePlate::convertDirToData(int, int)

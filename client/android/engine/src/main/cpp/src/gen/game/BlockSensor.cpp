@@ -24,14 +24,16 @@ undefined4 BlockSensor::getDestroyTexture(Block*, BlockTexDesc&)
   return (undefined4)0;
 }
 
+// ---- canProvidePower @ 006dfe14
 undefined4 BlockSensor::canProvidePower()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- hasContainer @ 006dfe18
 undefined4 BlockSensor::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockSensor::createContainer(World*, WCoord const&)
@@ -71,9 +73,10 @@ undefined4 BlockSensor::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-undefined4 BlockSensor::convertDirToData(int, int)
+// ---- convertDirToData @ 006dfed0
+undefined4 BlockSensor::convertDirToData(int arg1, int arg2)
 {
-  return (undefined4)0;
+  return (arg1 & 0xf);
 }
 
 void BlockSensor::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&)

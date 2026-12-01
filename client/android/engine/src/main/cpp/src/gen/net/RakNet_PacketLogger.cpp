@@ -472,10 +472,21 @@ void RakNet::PacketLogger::AddToLog(char const* p1)
 // ---- UserIDTOString @ 01014f64
 int RakNet::PacketLogger::UserIDTOString(unsigned char n1)
 {
-  int32_t iVar1 = 0;
-  iVar1 = __unres() + 0x1014f6e;
-  __unres(n1,iVar1,10);
-  return iVar1;
+  static char buffer[32];
+  uintptr_t param_1 = 0;
+  (void)param_1;
+  int value = (int)n1;
+  char tmp[16];
+  int len = 0;
+  do {
+    tmp[len++] = (char)('0' + value % 10);
+    value /= 10;
+  } while (value != 0);
+  for (int i = 0; i < len; i++) {
+    buffer[i] = tmp[len - 1 - i];
+  }
+  buffer[len] = '\0';
+  return (int)(uintptr_t)buffer;
 }
 
 // ---- BaseIDTOString @ 01015044

@@ -23,14 +23,16 @@ void ContainerRegionReplicator::leaveWorld()
 {
 }
 
+// ---- getObjType @ 00708e0c
 undefined4 ContainerRegionReplicator::getObjType()
 {
-  return (undefined4)0;
+  return 0x2c;
 }
 
+// ---- getUnionType @ 00708e08
 undefined4 ContainerRegionReplicator::getUnionType()
 {
-  return (undefined4)0;
+  return 0x18;
 }
 
 undefined4 ContainerRegionReplicator::save(flatbuffers::FlatBufferBuilder&)
@@ -55,9 +57,10 @@ void ContainerRegionReplicator::getKnot()
 {
 }
 
+// ---- getState @ 00708f74
 undefined4 ContainerRegionReplicator::getState()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x60));
 }
 
 void ContainerRegionReplicator::markRelativeBlocksForUpdate()

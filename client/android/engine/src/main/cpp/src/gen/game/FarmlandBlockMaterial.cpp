@@ -24,19 +24,22 @@ undefined4 FarmlandBlockMaterial::getDestroyTexture(Block*, BlockTexDesc&)
   return (undefined4)0;
 }
 
+// ---- isOpaqueCube @ 00d98634
 undefined4 FarmlandBlockMaterial::isOpaqueCube()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getRenderType @ 00d9863c
 undefined4 FarmlandBlockMaterial::getRenderType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
+// ---- getTickRandomly @ 00d98638
 undefined4 FarmlandBlockMaterial::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void FarmlandBlockMaterial::blockTick(World*, WCoord const&)

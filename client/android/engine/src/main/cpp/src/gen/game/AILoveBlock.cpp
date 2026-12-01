@@ -31,8 +31,10 @@ void AILoveBlock::reset()
 {
 }
 
+// ---- update @ 006b3380
 void AILoveBlock::update()
 {
+  return;
 }
 
 undefined4 AILoveBlock::goTargetBlock()

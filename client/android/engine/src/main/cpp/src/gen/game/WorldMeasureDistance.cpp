@@ -22,14 +22,16 @@ void WorldMeasureDistance::leaveWorld()
 {
 }
 
+// ---- getObjType @ 0071c8a8
 undefined4 WorldMeasureDistance::getObjType()
 {
-  return (undefined4)0;
+  return 7;
 }
 
+// ---- getUnionType @ 0071c8ac
 undefined4 WorldMeasureDistance::getUnionType()
 {
-  return (undefined4)0;
+  return 0x1b;
 }
 
 undefined4 WorldMeasureDistance::save(flatbuffers::FlatBufferBuilder&)

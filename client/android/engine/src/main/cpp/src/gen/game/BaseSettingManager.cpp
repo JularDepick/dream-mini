@@ -79,9 +79,10 @@ void BaseSettingManager::getPermitStatesValue(int)
 {
 }
 
-bool BaseSettingManager::getPlayerAttrState(int)
+// ---- getPlayerAttrState @ 0079f9c0
+bool BaseSettingManager::getPlayerAttrState(int arg1)
 {
-  return (bool)0;
+  return (((*(unsigned int *)((char *)(const void *)this + 0x448)) & arg1) != 0);
 }
 
 void BaseSettingManager::getPlayerBaseAttr(PRIME_ATTR_TYPE, int)
@@ -114,9 +115,10 @@ void BaseSettingManager::getRandomTeam()
 {
 }
 
+// ---- getTeamAssignMode @ 0079edd0
 undefined4 BaseSettingManager::getTeamAssignMode()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x440));
 }
 
 undefined1 BaseSettingManager::getTeamEnable(int)
@@ -134,9 +136,10 @@ undefined4 BaseSettingManager::getTeamPlayerNum(int)
   return (undefined4)0;
 }
 
+// ---- isOpenLevelModel @ 0079f9a4
 bool BaseSettingManager::isOpenLevelModel()
 {
-  return (bool)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x320))) == 1);
 }
 
 void BaseSettingManager::load(FBSave::BaseSetterData const*)

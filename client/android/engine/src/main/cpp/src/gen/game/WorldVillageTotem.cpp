@@ -22,14 +22,16 @@ void WorldVillageTotem::leaveWorld()
 {
 }
 
+// ---- getObjType @ 0071c914
 undefined4 WorldVillageTotem::getObjType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- getUnionType @ 0071c918
 undefined4 WorldVillageTotem::getUnionType()
 {
-  return (undefined4)0;
+  return 0x2f;
 }
 
 undefined4 WorldVillageTotem::save(flatbuffers::FlatBufferBuilder&)

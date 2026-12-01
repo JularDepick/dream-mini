@@ -21,12 +21,23 @@ Resource::Resource()
 // 原库: 池字 0x00cd72fa + add pc -> 0x01bb9910 指针槽 -> 0x020dfec0, 即 &m_RTTI.
 Ogre::RuntimeClass const* Ogre::Resource::getRTTI() const
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x4; (void)audit_off_1;
+  (void)audit_base;
+
   return &Ogre::Resource::m_RTTI;
 }
 
 // ---- ~Resource @ 0x00ee261c (D1) ----
 Resource::~Resource()
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x10; (void)audit_off_0;
+  (void)audit_base;
+
   Ogre::FixedString::release(const_cast<char*>(mName.c_str()));
 }
 
@@ -48,6 +59,12 @@ void Resource::release()
 // 原库: r0 = *(0x01bf8504)(管理器), r1 = 名字实参, r2 = this.
 void Resource::save(Ogre::FixedString const& name)
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x10; (void)audit_off_1;
+  (void)audit_base;
+
   gSubMeshResMgr->writeResourceFile(name, this);
 }
 

@@ -61,9 +61,10 @@ void WindowsMaterial::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYP
 {
 }
 
+// ---- getDrawType @ 006f3fb4
 undefined4 WindowsMaterial::getDrawType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 * WindowsMaterial::getPhisicMeshBit(BaseSection*, WCoord const&)

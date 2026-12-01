@@ -35,19 +35,22 @@ void AIAtk::update()
 {
 }
 
+// ---- canInterruptInteract @ 006a2c98
 undefined4 AIAtk::canInterruptInteract()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- canInterruptedByInteract @ 006a2c9c
 undefined4 AIAtk::canInterruptedByInteract()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getMotionType @ 006a2ca0
 undefined4 AIAtk::getMotionType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
 bool AIAtk::atkDist(ClientActor*)

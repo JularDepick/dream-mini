@@ -35,9 +35,10 @@ void AICeilingAtk::update()
 {
 }
 
+// ---- canInterruptedByInteract @ 006a5e30
 undefined4 AICeilingAtk::canInterruptedByInteract()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 bool AICeilingAtk::atkDist(ClientActor*)

@@ -15,9 +15,10 @@ ContainerWorkshop::~ContainerWorkshop()
 {
 }
 
-undefined4 ContainerWorkshop::index2Grid(int)
+// ---- index2Grid @ 0070eff8
+undefined4 ContainerWorkshop::index2Grid(int arg1)
 {
-  return (undefined4)0;
+  return ((uint32_t)(uintptr_t)this + 0x60);
 }
 
 undefined4 ContainerWorkshop::canPutItem(int)
@@ -41,14 +42,16 @@ void ContainerWorkshop::leaveWorld()
 {
 }
 
+// ---- getObjType @ 0070efe4
 undefined4 ContainerWorkshop::getObjType()
 {
-  return (undefined4)0;
+  return 0x33;
 }
 
+// ---- getUnionType @ 0070efc4
 undefined4 ContainerWorkshop::getUnionType()
 {
-  return (undefined4)0;
+  return 0x24;
 }
 
 undefined4 ContainerWorkshop::save(flatbuffers::FlatBufferBuilder&)
@@ -110,9 +113,10 @@ void ContainerWorkshop::buildVehicleBlock()
 {
 }
 
+// ---- getVehicleBuildInfo @ 0070f00c
 undefined4 ContainerWorkshop::getVehicleBuildInfo()
 {
-  return (undefined4)0;
+  return (*(unsigned char *)((char *)(const void *)this + 0xa0));
 }
 
 // ---- VehicleCentroidDisplay @ 0070f004

@@ -55,14 +55,16 @@ undefined2 * CTriggerAreaToolManager::GetBackPoint()
   return 0;
 }
 
+// ---- GetState @ 00e2f02c
 uint CTriggerAreaToolManager::GetState()
 {
-  return (uint)0;
+  return (((uint32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x58)))) << (uint32_t)(2)) | (*(unsigned int *)((char *)(const void *)this + 0xc)));
 }
 
+// ---- GetWorldID @ 00e2f160
 undefined4 CTriggerAreaToolManager::GetWorldID()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x10));
 }
 
 // ---- Init @ 00e2edf8
@@ -93,9 +95,10 @@ bool CTriggerAreaToolManager::IsAreaTooBig()
   return bVar1;
 }
 
+// ---- IsNeedSave @ 00e2efb4
 undefined1 CTriggerAreaToolManager::IsNeedSave()
 {
-  return (undefined1)0;
+  return (*(unsigned char *)((char *)(const void *)this + 0x60));
 }
 
 void CTriggerAreaToolManager::ModifyName(int, char*)

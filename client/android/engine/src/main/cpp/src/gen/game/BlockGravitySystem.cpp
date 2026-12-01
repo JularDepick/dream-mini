@@ -15,9 +15,10 @@ int BlockGravitySystem::getClassName() const
   return (int)0;
 }
 
+// ---- getGeomName @ 00db8578
 int BlockGravitySystem::getGeomName()
 {
-  return (int)0;
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0xb4));
 }
 
 void BlockGravitySystem::createCollideData(CollisionDetect*, World*, WCoord const&)
@@ -33,8 +34,10 @@ undefined4 BlockGravitySystem::onTrigger(World*, WCoord const&, DirectionType, C
   return (undefined4)0;
 }
 
-void BlockGravitySystem::onNotify(World*, WCoord const&, int)
+// ---- onNotify @ 00db8580
+void BlockGravitySystem::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
 }
 
 void BlockGravitySystem::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)

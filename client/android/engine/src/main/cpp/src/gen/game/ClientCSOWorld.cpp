@@ -85,9 +85,10 @@ undefined4 ClientCSOWorld::getDownloadMapThumbMd5()
   return (undefined4)0;
 }
 
+// ---- getDownloadServerNum @ 00a1f7a0
 int ClientCSOWorld::getDownloadServerNum()
 {
-  return (int)0;
+  return ((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x34))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x30))))) >> (int32_t)(2));
 }
 
 int ClientCSOWorld::getMapServer()
@@ -108,14 +109,16 @@ undefined4 ClientCSOWorld::getWorldBackupDir(long long)
   return (undefined4)0;
 }
 
-int ClientCSOWorld::getWorldBackupInfo(int)
+// ---- getWorldBackupInfo @ 00a23214
+int ClientCSOWorld::getWorldBackupInfo(int arg1)
 {
-  return (int)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x3c))) + (arg1 * 0x28));
 }
 
+// ---- getWorldBackupInfoNum @ 00a231bc
 int ClientCSOWorld::getWorldBackupInfoNum()
 {
-  return (int)0;
+  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x40))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x3c))))) >> (int32_t)(3)) * (-(0x33333333)));
 }
 
 void ClientCSOWorld::getWorldBackupThumbPath(WorldBackupInfo const&)
@@ -136,9 +139,10 @@ undefined4 ClientCSOWorld::isDownloading()
   return (undefined4)0;
 }
 
+// ---- isGmCommandsEnabled @ 00a213e4
 undefined4 ClientCSOWorld::isGmCommandsEnabled()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void ClientCSOWorld::isQQMap(long long)

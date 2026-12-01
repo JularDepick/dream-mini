@@ -19,9 +19,10 @@ int BlockSimpleWallBrick::getClassName() const
   return (int)0;
 }
 
+// ---- getRenderType @ 006e6d0c
 undefined4 BlockSimpleWallBrick::getRenderType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockSimpleWallBrick::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)

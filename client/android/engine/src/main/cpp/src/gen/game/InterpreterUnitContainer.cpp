@@ -14,18 +14,20 @@ InterpreterUnitContainer::~InterpreterUnitContainer()
 {
 }
 
-undefined4 InterpreterUnitContainer::index2Grid(int)
+// ---- index2Grid @ 00dda030
+undefined4 InterpreterUnitContainer::index2Grid(int arg1)
 {
-  return (undefined4)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x124))) + ((arg1 - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8)))) * 0x3c));
 }
 
 void InterpreterUnitContainer::afterChangeGrid(int)
 {
 }
 
-undefined4 InterpreterUnitContainer::canPutItem(int)
+// ---- canPutItem @ 00dda04c
+undefined4 InterpreterUnitContainer::canPutItem(int arg1)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void InterpreterUnitContainer::onAttachUI()
@@ -54,14 +56,16 @@ undefined4 InterpreterUnitContainer::addItem(int, int, int, int, int const*, voi
   return (undefined4)0;
 }
 
+// ---- getObjType @ 00dda02c
 undefined4 InterpreterUnitContainer::getObjType()
 {
-  return (undefined4)0;
+  return 0x26;
 }
 
+// ---- getUnionType @ 00dd9ff0
 undefined4 InterpreterUnitContainer::getUnionType()
 {
-  return (undefined4)0;
+  return 0x15;
 }
 
 undefined4 InterpreterUnitContainer::save(flatbuffers::FlatBufferBuilder&)
@@ -87,9 +91,10 @@ void InterpreterUnitContainer::onAttachToMech()
 {
 }
 
+// ---- getGridNum @ 00dda00c
 undefined4 InterpreterUnitContainer::getGridNum()
 {
-  return (undefined4)0;
+  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x128))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x124))))) >> (int32_t)(2)) * (-(0x11111111)));
 }
 
 // ---- setValueInt @ 00dd9ff4
@@ -135,9 +140,10 @@ undefined4 InterpreterUnitContainer::extractOne(World*, WCoord const&, int)
   return (undefined4)0;
 }
 
+// ---- getActiveInterID @ 00ddadb0
 undefined4 InterpreterUnitContainer::getActiveInterID()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x120));
 }
 
 // ---- getActiveInterSpeed @ 00ddadb8

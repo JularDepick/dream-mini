@@ -18,9 +18,10 @@ void ContainerImportModel::afterChangeGrid(int)
 {
 }
 
-undefined4 ContainerImportModel::canPutItem(int)
+// ---- canPutItem @ 00dd9688
+undefined4 ContainerImportModel::canPutItem(int arg1)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void ContainerImportModel::onAttachUI()
@@ -42,14 +43,16 @@ void ContainerImportModel::leaveWorld()
 {
 }
 
+// ---- getObjType @ 00dd964c
 undefined4 ContainerImportModel::getObjType()
 {
-  return (undefined4)0;
+  return 0x40;
 }
 
+// ---- getUnionType @ 00dd9644
 undefined4 ContainerImportModel::getUnionType()
 {
-  return (undefined4)0;
+  return 0x31;
 }
 
 undefined4 ContainerImportModel::save(flatbuffers::FlatBufferBuilder&)
@@ -62,9 +65,10 @@ undefined4 ContainerImportModel::load(void const*)
   return (undefined4)0;
 }
 
-undefined4 ContainerImportModel::canAddToChunk(Chunk*)
+// ---- canAddToChunk @ 00dd9650
+undefined4 ContainerImportModel::canAddToChunk(Chunk* arg1)
 {
-  return (undefined4)0;
+  return (arg1 != 0);
 }
 
 undefined4 ContainerImportModel::getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData, _cg_tmpl_google_protobuf_RepeatedField_float)
@@ -80,9 +84,10 @@ void ContainerImportModel::updateDisplay(float)
 {
 }
 
-undefined4 ContainerImportModel::getAttrib(int)
+// ---- getAttrib @ 00dd9648
+undefined4 ContainerImportModel::getAttrib(int arg1)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void ContainerImportModel::resetEntityBySyncData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

@@ -89,9 +89,10 @@ void MobAttrib::equip(EQUIP_SLOT_TYPE, BackPackGrid*)
 {
 }
 
+// ---- getBags @ 00cc2920
 undefined4 MobAttrib::getBags()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xb4));
 }
 
 undefined4 MobAttrib::getFoodReduce()

@@ -39,8 +39,10 @@ void CutScenesMgr::playCutScene(int)
 {
 }
 
+// ---- reset @ 00a6b4b8
 void CutScenesMgr::reset()
 {
+  return;
 }
 
 void CutScenesMgr::save(char const*)

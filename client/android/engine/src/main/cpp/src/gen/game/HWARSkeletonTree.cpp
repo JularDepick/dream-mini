@@ -29,9 +29,10 @@ undefined4 * HWARSkeletonTree::getARUpperBodyVector()
   return 0;
 }
 
+// ---- getHeadIndex @ 00fb4f9c
 undefined4 HWARSkeletonTree::getHeadIndex()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 int HWARSkeletonTree::transformSDKData(IBodyARSDKData*)

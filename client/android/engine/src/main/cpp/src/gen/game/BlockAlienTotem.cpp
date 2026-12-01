@@ -15,9 +15,10 @@ int BlockAlienTotem::getClassName() const
   return (int)0;
 }
 
+// ---- hasContainer @ 00d91194
 undefined4 BlockAlienTotem::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockAlienTotem::createContainer(World*, WCoord const&)
@@ -25,8 +26,10 @@ undefined4 BlockAlienTotem::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
-void BlockAlienTotem::onPlayRandEffect(World*, WCoord const&)
+// ---- onPlayRandEffect @ 00d9126c
+void BlockAlienTotem::onPlayRandEffect(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
 void BlockAlienTotem::onBlockAdded(World*, WCoord const&)

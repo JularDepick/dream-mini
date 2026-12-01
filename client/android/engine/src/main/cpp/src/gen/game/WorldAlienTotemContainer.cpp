@@ -18,14 +18,16 @@ void WorldAlienTotemContainer::leaveWorld()
 {
 }
 
+// ---- getObjType @ 00dcd6c4
 undefined4 WorldAlienTotemContainer::getObjType()
 {
-  return (undefined4)0;
+  return 0x19;
 }
 
+// ---- getUnionType @ 00dcd6c0
 undefined4 WorldAlienTotemContainer::getUnionType()
 {
-  return (undefined4)0;
+  return 0x11;
 }
 
 undefined4 WorldAlienTotemContainer::save(flatbuffers::FlatBufferBuilder&)

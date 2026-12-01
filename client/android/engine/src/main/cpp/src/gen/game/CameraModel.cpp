@@ -19,19 +19,22 @@ void CameraModel::applyBodyColor(unsigned int)
 {
 }
 
+// ---- getCurrentShakeCycle @ 00ddffb8
 undefined4 CameraModel::getCurrentShakeCycle()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x60));
 }
 
+// ---- getCurrentShakeTime @ 00ddffb4
 undefined4 CameraModel::getCurrentShakeTime()
 {
-  return (undefined4)0;
+  return rb_fb((*(float *)((char *)(const void *)this + 0x50)));
 }
 
+// ---- getMoveDirModeView @ 00ddffb0
 undefined4 CameraModel::getMoveDirModeView()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x2c));
 }
 
 undefined4 CameraModel::hasAnimPlaying(int)
@@ -79,8 +82,10 @@ void CameraModel::playItemMotion(char const*, bool, int, float)
 {
 }
 
-void CameraModel::playWeaponMotion(char const*, bool, int, float)
+// ---- playWeaponMotion @ 00ddeef0
+void CameraModel::playWeaponMotion(char const* arg1, bool arg2, int arg3, float arg4)
 {
+  return;
 }
 
 // ---- resetShakeTime @ 00ddf600
@@ -136,8 +141,10 @@ void CameraModel::stopItemMotion(int)
 {
 }
 
-void CameraModel::stopWeaponMotion(int)
+// ---- stopWeaponMotion @ 00ddeef4
+void CameraModel::stopWeaponMotion(int arg1)
 {
+  return;
 }
 
 void CameraModel::switchItemMode(int)

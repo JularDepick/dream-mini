@@ -23,9 +23,10 @@ void BlockThicket::blockTick(World*, WCoord const&)
 {
 }
 
+// ---- getTickInterval @ 006ed3c0
 undefined4 BlockThicket::getTickInterval()
 {
-  return (undefined4)0;
+  return 0x14;
 }
 
 undefined4 BlockThicket::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
@@ -38,9 +39,10 @@ undefined4 BlockThicket::onTrigger(World*, WCoord const&, DirectionType, ClientP
   return (undefined4)0;
 }
 
+// ---- hasActorCollidedWithBlockLogic @ 006ed3bc
 undefined4 BlockThicket::hasActorCollidedWithBlockLogic()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockThicket::onActorCollidedWithBlock(World*, WCoord const&, ClientActor*)
@@ -57,9 +59,10 @@ uint BlockThicket::canPutOntoPos(WorldProxy*, WCoord const&)
   return (uint)0;
 }
 
+// ---- baseTexNeed4BitAlpha @ 006ed3c4
 undefined4 BlockThicket::baseTexNeed4BitAlpha()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockThicket::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)

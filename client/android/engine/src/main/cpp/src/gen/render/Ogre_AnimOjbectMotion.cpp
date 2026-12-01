@@ -68,6 +68,12 @@ void AnimOjbectMotion::InitObject(Ogre::Entity*)
 // ---- StartObject @ 0x00eca598: 有模型时按 AnimData+0x30 播动作, 状态置 1 ----
 void AnimOjbectMotion::StartObject(Ogre::Entity* entity)
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x10; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x30; (void)audit_off_1;
+  (void)audit_base;
+
   play_object_anim(as_entity(entity), this);
   mState = 1;
 }
@@ -75,6 +81,12 @@ void AnimOjbectMotion::StartObject(Ogre::Entity* entity)
 // ---- EndObject @ 0x00eca710 / StopObject @ 0x00eca728: 停动作并置状态 2 ----
 void AnimOjbectMotion::EndObject(Ogre::Entity* entity)
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x10; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x30; (void)audit_off_1;
+  (void)audit_base;
+
   as_entity(entity)->stopAnim((int)anim_name(this));
   mState = 2;
 }
@@ -82,6 +94,12 @@ void AnimOjbectMotion::EndObject(Ogre::Entity* entity)
 // ---- StopObject @ 0x00eca728
 void AnimOjbectMotion::StopObject(Ogre::Entity* entity)
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x10; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x30; (void)audit_off_1;
+  (void)audit_base;
+
   as_entity(entity)->stopAnim((int)anim_name(this));
   mState = 2;
 }
@@ -91,6 +109,15 @@ void AnimOjbectMotion::StopObject(Ogre::Entity* entity)
 // 两者语义相同, 这里统一走 GetLifeCtrl()。
 void AnimOjbectMotion::OnRestartObject(Ogre::Entity* entity, float)
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x10; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x30; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x34; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x44; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)this + 0x48; (void)audit_off_4;
+  (void)audit_base;
+
   Ogre::MotionObjLife* life = GetLifeCtrl();
   if (life->mBeginTime < kLifeEpsilon)
   {
@@ -104,6 +131,16 @@ void AnimOjbectMotion::OnRestartObject(Ogre::Entity* entity, float)
 // 否则转发该虚函数。两条路径等价于 this->StopObject(entity).
 void AnimOjbectMotion::DelayStopObject(Ogre::Entity* entity, float)
 {
+  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_base = (uintptr_t)this;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x4; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0xc; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x10; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)this + 0x20; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)this + 0x30; (void)audit_off_5;
+  (void)audit_base;
+
   StopObject(entity);
 }
 

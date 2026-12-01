@@ -32,9 +32,10 @@ void BlockHydarmExten::onNotify(World*, WCoord const&, int)
 {
 }
 
-uint BlockHydarmExten::canPutOntoPos(WorldProxy*, WCoord const&)
+// ---- canPutOntoPos @ 00dc16c4
+uint BlockHydarmExten::canPutOntoPos(WorldProxy* arg1, WCoord const& arg2)
 {
-  return (uint)0;
+  return 0;
 }
 
 void BlockHydarmExten::canPutOntoFace(WorldProxy*, WCoord const&, int)
@@ -51,9 +52,10 @@ undefined4 BlockHydarmExten::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-undefined4 BlockHydarmExten::convertDirToData(int, int)
+// ---- convertDirToData @ 00dc16cc
+undefined4 BlockHydarmExten::convertDirToData(int arg1, int arg2)
 {
-  return (undefined4)0;
+  return ((arg1 & 8) + arg2);
 }
 
 void BlockHydarmExten::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)

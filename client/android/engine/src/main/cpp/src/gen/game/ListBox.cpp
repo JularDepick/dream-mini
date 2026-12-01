@@ -38,8 +38,10 @@ void ListBox::AddGroup(Frame*)
 {
 }
 
-void ListBox::CopyMembers(ListBox*)
+// ---- CopyMembers @ 00f279c0
+void ListBox::CopyMembers(ListBox* arg1)
 {
+  return;
 }
 
 undefined4 ListBox::GetItemFrame(int, int)
@@ -52,9 +54,10 @@ int ListBox::GetTotalHeight()
   return (int)0;
 }
 
-byte ListBox::IsGroupOpen(int)
+// ---- IsGroupOpen @ 00f27c18
+byte ListBox::IsGroupOpen(int arg1)
 {
-  return (byte)0;
+  return ((*(uint8_t *)(((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x174)) + (arg1 * 0x18)) + 8)) ^ 1);
 }
 
 void ListBox::Resize(int, int)

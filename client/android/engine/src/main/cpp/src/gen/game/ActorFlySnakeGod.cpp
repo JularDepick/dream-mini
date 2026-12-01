@@ -31,9 +31,10 @@ void ActorFlySnakeGod::onDie()
 {
 }
 
+// ---- getObjType @ 00cf34c8
 int ActorFlySnakeGod::getObjType()
 {
-  return (undefined4)0;
+  return 0x44;
 }
 
 void ActorFlySnakeGod::saveBossData(WorldBossData*)
@@ -44,9 +45,10 @@ void ActorFlySnakeGod::loadBossData(WorldBossData*)
 {
 }
 
-undefined4 ActorFlySnakeGod::getBlockPathWeight(WCoord const&)
+// ---- getBlockPathWeight @ 00cf3500
+undefined4 ActorFlySnakeGod::getBlockPathWeight(WCoord const& arg1)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 // ---- addAtkNum @ 00cf3c1c

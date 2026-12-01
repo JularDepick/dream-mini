@@ -20,9 +20,10 @@ int BlockGodStatueBase::getGeomName()
   return (int)0;
 }
 
+// ---- isOpaqueCube @ 00db4dc4
 undefined4 BlockGodStatueBase::isOpaqueCube()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockGodStatueBase::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
@@ -30,9 +31,10 @@ undefined4 BlockGodStatueBase::getPlaceBlockData(World*, WCoord const&, Directio
   return (undefined4)0;
 }
 
-undefined4 BlockGodStatueBase::convertDataByRotate(int, int)
+// ---- convertDataByRotate @ 00db4ea8
+undefined4 BlockGodStatueBase::convertDataByRotate(int arg1, int arg2)
 {
-  return (undefined4)0;
+  return arg1;
 }
 
 void BlockGodStatueBase::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)

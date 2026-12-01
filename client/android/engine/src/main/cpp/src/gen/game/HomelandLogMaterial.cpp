@@ -19,14 +19,16 @@ int HomelandLogMaterial::getClassName() const
   return (int)0;
 }
 
+// ---- renderTexRotByDir @ 00dbd328
 undefined4 HomelandLogMaterial::renderTexRotByDir()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- hasContainer @ 00dbd31c
 undefined4 HomelandLogMaterial::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 HomelandLogMaterial::createContainer(World*, WCoord const&)

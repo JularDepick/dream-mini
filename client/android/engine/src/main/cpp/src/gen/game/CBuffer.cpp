@@ -18,29 +18,34 @@ CBuffer::~CBuffer()
 {
 }
 
+// ---- GetData @ 00eb4414
 undefined4 CBuffer::GetData()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x4));
 }
 
+// ---- GetDataLen @ 00eb4418
 undefined4 CBuffer::GetDataLen()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x8));
 }
 
+// ---- GetReadPos @ 00eb441c
 undefined4 CBuffer::GetReadPos()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xc));
 }
 
+// ---- GetSpaceLen @ 00eb4420
 int CBuffer::GetSpaceLen()
 {
-  return (int)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x10))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8))));
 }
 
+// ---- ReadCurData @ 00eb4130
 int CBuffer::ReadCurData()
 {
-  return (int)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4))) + ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xc))));
 }
 
 void CBuffer::ReadShortString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
@@ -135,9 +140,10 @@ void CBuffer::WriteUint8(unsigned char)
 {
 }
 
+// ---- isEnd @ 00eb4404
 bool CBuffer::isEnd()
 {
-  return (bool)0;
+  return ((uint32_t)((*(unsigned int *)((char *)(const void *)this + 0x8))) <= (uint32_t)((*(unsigned int *)((char *)(const void *)this + 0xc))));
 }
 
 static_assert(sizeof(CBuffer_layout32) == 20, "sizeof mismatch for CBuffer");

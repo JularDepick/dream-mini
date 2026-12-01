@@ -33,8 +33,10 @@ void AIClosestDance::start()
   return;
 }
 
+// ---- reset @ 006a75a8
 void AIClosestDance::reset()
 {
+  return;
 }
 
 void AIClosestDance::update()

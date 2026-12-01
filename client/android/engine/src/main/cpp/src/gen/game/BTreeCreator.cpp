@@ -23,9 +23,10 @@ void BTreeCreator::DestroyNode(BTNodeBase*)
 {
 }
 
+// ---- Init @ 00fbb6b0
 undefined4 BTreeCreator::Init()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 int * BTreeCreator::LoadBTree(char const*)

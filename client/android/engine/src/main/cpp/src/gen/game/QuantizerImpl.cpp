@@ -15,14 +15,16 @@ int QuantizerImpl::kmeansQuantize3D(unsigned int, physx::PxVec3 const*, unsigned
   return (int)0;
 }
 
+// ---- getDenormalizeScale @ 011c2268
 int QuantizerImpl::getDenormalizeScale()
 {
-  return (int)0;
+  return ((uint32_t)(uintptr_t)this + 4);
 }
 
+// ---- getDenormalizeCenter @ 011c2270
 int QuantizerImpl::getDenormalizeCenter()
 {
-  return (int)0;
+  return ((uint32_t)(uintptr_t)this + 0x10);
 }
 
 void QuantizerImpl::release()

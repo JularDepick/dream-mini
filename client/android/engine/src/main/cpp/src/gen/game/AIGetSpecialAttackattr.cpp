@@ -27,12 +27,16 @@ void AIGetSpecialAttackattr::start()
 {
 }
 
+// ---- reset @ 006af7d8
 void AIGetSpecialAttackattr::reset()
 {
+  return;
 }
 
+// ---- update @ 006af7dc
 void AIGetSpecialAttackattr::update()
 {
+  return;
 }
 
 undefined4 AIGetSpecialAttackattr::kickTargetBlock()

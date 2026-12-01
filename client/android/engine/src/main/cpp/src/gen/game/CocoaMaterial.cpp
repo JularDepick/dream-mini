@@ -19,18 +19,20 @@ int CocoaMaterial::getClassName() const
   return (int)0;
 }
 
+// ---- getGeomName @ 00d9d258
 int CocoaMaterial::getGeomName()
 {
-  return (int)0;
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0xb4));
 }
 
 void CocoaMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
 }
 
-undefined4 CocoaMaterial::createBlockProtoMesh(int)
+// ---- createBlockProtoMesh @ 00d9d27c
+undefined4 CocoaMaterial::createBlockProtoMesh(int arg1)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined4 CocoaMaterial::getDestroyTexture(Block*, BlockTexDesc&)
@@ -38,9 +40,10 @@ undefined4 CocoaMaterial::getDestroyTexture(Block*, BlockTexDesc&)
   return (undefined4)0;
 }
 
+// ---- getTickRandomly @ 00d9d250
 undefined4 CocoaMaterial::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void CocoaMaterial::blockTick(World*, WCoord const&)
@@ -80,9 +83,10 @@ undefined4 CocoaMaterial::hasDestroyScore(int)
   return (undefined4)0;
 }
 
+// ---- getDrawType @ 00d9d254
 undefined4 CocoaMaterial::getDrawType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void CocoaMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)

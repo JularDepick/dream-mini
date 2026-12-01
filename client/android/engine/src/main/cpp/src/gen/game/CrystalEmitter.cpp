@@ -27,9 +27,10 @@ void CrystalEmitter::blockTick(World*, WCoord const&)
 {
 }
 
+// ---- getTickInterval @ 00da0070
 undefined4 CrystalEmitter::getTickInterval()
 {
-  return (undefined4)0;
+  return 4;
 }
 
 void CrystalEmitter::onBlockAdded(World*, WCoord const&)
@@ -45,9 +46,10 @@ undefined4 CrystalEmitter::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-undefined4 CrystalEmitter::convertDirToData(int, int)
+// ---- convertDirToData @ 00da0078
+undefined4 CrystalEmitter::convertDirToData(int arg1, int arg2)
 {
-  return (undefined4)0;
+  return (((arg1 & 8) + arg2) + 1);
 }
 
 void CrystalEmitter::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&)

@@ -42,9 +42,10 @@ int PlayerTaskManager::getTaskInfoByPlot(int, int&)
   return (int)0;
 }
 
+// ---- getTaskNum @ 00982574
 int PlayerTaskManager::getTaskNum()
 {
-  return (int)0;
+  return ((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x1c))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x18))))) >> (int32_t)(2));
 }
 
 void PlayerTaskManager::getTaskReward(int)

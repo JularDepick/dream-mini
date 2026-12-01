@@ -19,9 +19,10 @@ void BlockTeamSpawnPoint::createCollideData(CollisionDetect*, World*, WCoord con
 {
 }
 
+// ---- hasContainer @ 006ecdc8
 undefined4 BlockTeamSpawnPoint::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockTeamSpawnPoint::createContainer(World*, WCoord const&)

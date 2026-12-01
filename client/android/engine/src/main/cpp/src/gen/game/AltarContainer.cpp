@@ -14,32 +14,36 @@ AltarContainer::~AltarContainer()
 {
 }
 
-undefined4 AltarContainer::index2Grid(int)
+// ---- index2Grid @ 00dcddc8
+undefined4 AltarContainer::index2Grid(int arg1)
 {
-  return (undefined4)0;
+  return ((uint32_t)(uintptr_t)this + 0x50);
 }
 
 void AltarContainer::afterChangeGrid(int)
 {
 }
 
-undefined4 AltarContainer::canPutItem(int)
+// ---- canPutItem @ 00dcddcc
+undefined4 AltarContainer::canPutItem(int arg1)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void AltarContainer::onAttachUI()
 {
 }
 
+// ---- getObjType @ 00dcddb4
 undefined4 AltarContainer::getObjType()
 {
-  return (undefined4)0;
+  return 0x42;
 }
 
+// ---- getUnionType @ 00dcddb8
 undefined4 AltarContainer::getUnionType()
 {
-  return (undefined4)0;
+  return 0x32;
 }
 
 undefined4 AltarContainer::save(flatbuffers::FlatBufferBuilder&)
@@ -66,14 +70,16 @@ int AltarContainer::getContainerName() const
   return (int)0;
 }
 
+// ---- getOblationID @ 00dcddd0
 undefined4 AltarContainer::getOblationID()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x9c));
 }
 
+// ---- getOblationCount @ 00dcddd8
 undefined4 AltarContainer::getOblationCount()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xa0));
 }
 
 void AltarContainer::doLuckyDraw()

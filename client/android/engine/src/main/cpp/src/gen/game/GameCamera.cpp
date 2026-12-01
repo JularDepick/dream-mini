@@ -43,9 +43,10 @@ void GameCamera::endCaptureAnim()
 {
 }
 
+// ---- getBobbing @ 0072b6b0
 undefined1 GameCamera::getBobbing()
 {
-  return (undefined1)0;
+  return (*(unsigned char *)((char *)(const void *)this + 0x84));
 }
 
 void GameCamera::getEyePos()
@@ -61,8 +62,10 @@ undefined4 * GameCamera::getRotation()
   return 0;
 }
 
+// ---- loadCaptureAnim @ 0072d114
 void GameCamera::loadCaptureAnim()
 {
+  return;
 }
 
 void GameCamera::moveForward(float)
@@ -102,8 +105,10 @@ void GameCamera::rotateOnScreen(int, int)
 {
 }
 
+// ---- saveCaptureAnim @ 0072d110
 void GameCamera::saveCaptureAnim()
 {
+  return;
 }
 
 void GameCamera::setBobbing(bool)

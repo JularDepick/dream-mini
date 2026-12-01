@@ -15,14 +15,16 @@ ContainerWorksite::~ContainerWorksite()
 {
 }
 
+// ---- getObjType @ 0071b214
 undefined4 ContainerWorksite::getObjType()
 {
-  return (undefined4)0;
+  return 0x33;
 }
 
+// ---- getUnionType @ 0071b210
 undefined4 ContainerWorksite::getUnionType()
 {
-  return (undefined4)0;
+  return 0x24;
 }
 
 undefined4 ContainerWorksite::save(flatbuffers::FlatBufferBuilder&)
@@ -52,9 +54,10 @@ undefined4 ContainerWorksite::getMachineAttribute(int, bool)
   return (undefined4)0;
 }
 
+// ---- checkIfCanGenVehicle @ 0071b218
 undefined4 ContainerWorksite::checkIfCanGenVehicle()
 {
-  return (undefined4)0;
+  return 0xffffff9cU;
 }
 
 undefined4 ContainerWorksite::doOpenContainer()

@@ -32,9 +32,10 @@ void CTriggerObjLibManager::AreaSaveFlatBuffer()
 {
 }
 
-undefined4 CTriggerObjLibManager::CreateActor(WCoord&, int)
+// ---- CreateActor @ 00b17854
+undefined4 CTriggerObjLibManager::CreateActor(WCoord& arg1, int arg2)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined4 CTriggerObjLibManager::CreateAreaPoint(WCoord&)
@@ -47,9 +48,10 @@ int CTriggerObjLibManager::CreatePosition(WCoord&)
   return (int)0;
 }
 
-undefined4 CTriggerObjLibManager::DeleteActor(int)
+// ---- DeleteActor @ 00b17858
+undefined4 CTriggerObjLibManager::DeleteActor(int arg1)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void CTriggerObjLibManager::DeleteArea(int)
@@ -71,8 +73,10 @@ int CTriggerObjLibManager::LockAreaUUIDs(int)
   return (int)0;
 }
 
-void CTriggerObjLibManager::ModefyActorName(int, char*)
+// ---- ModefyActorName @ 00b1785c
+void CTriggerObjLibManager::ModefyActorName(int arg1, char* arg2)
 {
+  return;
 }
 
 void CTriggerObjLibManager::ModifyAreaNameByUUID(int, char*)
@@ -119,14 +123,16 @@ void CTriggerObjLibManager::UpdatePreviewEffect(WCoord&, int)
 {
 }
 
-undefined4 CTriggerObjLibManager::getActorByIndex(int)
+// ---- getActorByIndex @ 00b17864
+undefined4 CTriggerObjLibManager::getActorByIndex(int arg1)
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getActorCount @ 00b17860
 undefined4 CTriggerObjLibManager::getActorCount()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 int CTriggerObjLibManager::getAreaCount()
@@ -189,9 +195,10 @@ bool CTriggerObjLibManager::getRangeByUUID(int, int&, int&, int&, int&, int&, in
   return (bool)0;
 }
 
+// ---- getShowEffectState @ 00b172d8
 undefined1 CTriggerObjLibManager::getShowEffectState()
 {
-  return (undefined1)0;
+  return (*(unsigned char *)((char *)(const void *)this + 0x44));
 }
 
 bool CTriggerObjLibManager::getXYZByUUID(int, int&, int&, int&)

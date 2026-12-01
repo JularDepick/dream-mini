@@ -14,12 +14,16 @@ MiniCodeAIBase::~MiniCodeAIBase()
 {
 }
 
+// ---- preTick @ 00fcfeb8
 void MiniCodeAIBase::preTick()
 {
+  return;
 }
 
+// ---- onArrived @ 00fcfebc
 void MiniCodeAIBase::onArrived()
 {
+  return;
 }
 
 void MiniCodeAIBase_subvt1::_vt0()

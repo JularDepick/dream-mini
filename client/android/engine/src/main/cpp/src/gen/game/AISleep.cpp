@@ -35,9 +35,10 @@ void AISleep::update()
 {
 }
 
+// ---- canInterruptedByInteract @ 006ba8c4
 undefined4 AISleep::canInterruptedByInteract()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 static_assert(sizeof(AISleep_layout32) == 24, "sizeof mismatch for AISleep");

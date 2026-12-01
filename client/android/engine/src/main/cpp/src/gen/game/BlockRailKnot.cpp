@@ -28,14 +28,16 @@ void BlockRailKnot::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
 }
 
+// ---- hasContainer @ 006d4e94
 undefined4 BlockRailKnot::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
-undefined4 BlockRailKnot::createContainer(World*, WCoord const&)
+// ---- createContainer @ 006d4ed0
+undefined4 BlockRailKnot::createContainer(World* arg1, WCoord const& arg2)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void BlockRailKnot::onBlockAdded(World*, WCoord const&)

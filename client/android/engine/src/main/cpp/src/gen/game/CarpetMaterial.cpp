@@ -15,23 +15,26 @@ int CarpetMaterial::getClassName() const
   return (int)0;
 }
 
+// ---- isOpaqueCube @ 00d99fec
 undefined4 CarpetMaterial::isOpaqueCube()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getRenderType @ 00d99fd4
 undefined4 CarpetMaterial::getRenderType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
 void CarpetMaterial::hasSolidTopSurface(int)
 {
 }
 
-uint CarpetMaterial::canBlocksMovement(World*, WCoord const&)
+// ---- canBlocksMovement @ 00d99fd8
+uint CarpetMaterial::canBlocksMovement(World* arg1, WCoord const& arg2)
 {
-  return (uint)0;
+  return 0;
 }
 
 void CarpetMaterial::onNotify(World*, WCoord const&, int)
@@ -48,9 +51,10 @@ undefined4 CarpetMaterial::canAttachedToMecha(int, DirectionType, int, int)
   return (undefined4)0;
 }
 
-undefined4 CarpetMaterial::getBlockHeight(int)
+// ---- getBlockHeight @ 00d99fe4
+undefined4 CarpetMaterial::getBlockHeight(int arg1)
 {
-  return (undefined4)0;
+  return 0x3d800000;
 }
 
 int * CarpetMaterial::newObject()

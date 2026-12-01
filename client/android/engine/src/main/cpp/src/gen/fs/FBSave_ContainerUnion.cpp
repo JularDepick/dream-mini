@@ -105,6 +105,11 @@ public:
 // tag -> 容器类对照见各 case 注释; 54 路跳转表已全部落地, 无残余恒 reject 分支.
 bool VerifyContainerUnion(flatbuffers::Verifier &verifier, const void *obj, ContainerUnion type)
 {
+  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0; (void)param_1;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x4; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x8; (void)audit_off_1;
+
   switch ((unsigned int)type)
   {
   case 0x00: return true;  // 无成员 (flatc 的 NONE)

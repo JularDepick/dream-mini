@@ -18,24 +18,28 @@ void ChunkGenEarthCore::initEcosysData(int, int)
 {
 }
 
+// ---- hasSky @ 00e000a8
 undefined4 ChunkGenEarthCore::hasSky()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- canRespawnHere @ 00e000ac
 undefined4 ChunkGenEarthCore::canRespawnHere()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getSpawnMinY @ 00e000c4
 undefined4 ChunkGenEarthCore::getSpawnMinY()
 {
-  return (undefined4)0;
+  return 0x20;
 }
 
+// ---- getMinmapMaxY @ 00e000c8
 undefined4 ChunkGenEarthCore::getMinmapMaxY()
 {
-  return (undefined4)0;
+  return 0x2f;
 }
 
 bool ChunkGenEarthCore::canCoordBeSpawn(int, int)
@@ -48,9 +52,10 @@ undefined4 ChunkGenEarthCore::getBossInfo(WCoord&)
   return (undefined4)0;
 }
 
+// ---- getActualHeight @ 00e000c0
 undefined4 ChunkGenEarthCore::getActualHeight()
 {
-  return (undefined4)0;
+  return 0x80;
 }
 
 undefined4 ChunkGenEarthCore::createBoss(int)

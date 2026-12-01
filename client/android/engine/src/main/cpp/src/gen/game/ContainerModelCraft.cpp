@@ -18,18 +18,20 @@ ContainerModelCraft::~ContainerModelCraft()
 {
 }
 
-undefined4 ContainerModelCraft::index2Grid(int)
+// ---- index2Grid @ 00703e2c
+undefined4 ContainerModelCraft::index2Grid(int arg1)
 {
-  return (undefined4)0;
+  return (((uint32_t)(uintptr_t)this + ((arg1 - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8)))) * 0x3c)) + 0x50);
 }
 
 void ContainerModelCraft::afterChangeGrid(int)
 {
 }
 
-undefined4 ContainerModelCraft::canPutItem(int)
+// ---- canPutItem @ 00703e3c
+undefined4 ContainerModelCraft::canPutItem(int arg1)
 {
-  return (undefined4)0;
+  return ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8))) + 1) != arg1);
 }
 
 void ContainerModelCraft::onAttachUI()
@@ -51,14 +53,16 @@ void ContainerModelCraft::leaveWorld()
 {
 }
 
+// ---- getObjType @ 00703e20
 undefined4 ContainerModelCraft::getObjType()
 {
-  return (undefined4)0;
+  return 0x32;
 }
 
+// ---- getUnionType @ 00703e00
 undefined4 ContainerModelCraft::getUnionType()
 {
-  return (undefined4)0;
+  return 0x18;
 }
 
 undefined4 ContainerModelCraft::save(flatbuffers::FlatBufferBuilder&)

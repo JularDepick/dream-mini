@@ -28,9 +28,10 @@ void BlockMechaRotater::createBlockMesh(BaseSection*, WCoord const&, SectionMesh
 {
 }
 
+// ---- hasContainer @ 006cb4e0
 undefined4 BlockMechaRotater::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockMechaRotater::createContainer(World*, WCoord const&)
@@ -38,8 +39,10 @@ undefined4 BlockMechaRotater::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
-void BlockMechaRotater::onPlayRandEffect(World*, WCoord const&)
+// ---- onPlayRandEffect @ 006cb6d0
+void BlockMechaRotater::onPlayRandEffect(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
 void BlockMechaRotater::onBlockRemoved(World*, WCoord const&, int, int)
@@ -70,9 +73,10 @@ undefined4 BlockMechaRotater::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-undefined4 BlockMechaRotater::convertDirToData(int, int)
+// ---- convertDirToData @ 006cb6d4
+undefined4 BlockMechaRotater::convertDirToData(int arg1, int arg2)
 {
-  return (undefined4)0;
+  return ((arg1 & 8) + arg2);
 }
 
 void BlockMechaRotater::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)

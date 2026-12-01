@@ -19,13 +19,16 @@ int LogBlockMaterial::getClassName() const
   return (int)0;
 }
 
+// ---- renderTexRotByDir @ 00dc78b4
 undefined4 LogBlockMaterial::renderTexRotByDir()
 {
-  return (undefined4)0;
+  return 1;
 }
 
-void LogBlockMaterial::onBlockAdded(World*, WCoord const&)
+// ---- onBlockAdded @ 00dc78b8
+void LogBlockMaterial::onBlockAdded(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
 void LogBlockMaterial::onBlockRemoved(World*, WCoord const&, int, int)

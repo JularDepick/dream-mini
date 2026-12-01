@@ -31,9 +31,10 @@ void CameraConfig::getCameraPosition()
 {
 }
 
+// ---- getFov @ 0079e150
 undefined4 CameraConfig::getFov()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x34));
 }
 
 undefined1 CameraConfig::getOption(unsigned char)

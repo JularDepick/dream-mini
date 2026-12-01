@@ -68,9 +68,10 @@ void ModelItemMesh::updateTick()
 {
 }
 
+// ---- getModelType @ 0070113c
 undefined4 ModelItemMesh::getModelType()
 {
-  return (undefined4)0;
+  return 2;
 }
 
 void ModelItemMesh::stopMotion(int)

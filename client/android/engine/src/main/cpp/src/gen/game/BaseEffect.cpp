@@ -10,12 +10,16 @@ BaseEffect::~BaseEffect()
 {
 }
 
+// ---- tick @ 0078bef8
 void BaseEffect::tick()
 {
+  return;
 }
 
-void BaseEffect::update(float)
+// ---- update @ 0078befc
+void BaseEffect::update(float arg1)
 {
+  return;
 }
 
 static_assert(sizeof(BaseEffect_layout32) == 4, "sizeof mismatch for BaseEffect");

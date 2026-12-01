@@ -46,26 +46,30 @@ void ClientItem::onCollideWithPlayer(ClientPlayer*)
 {
 }
 
+// ---- canAttackWithItem @ 00d76c34
 undefined4 ClientItem::canAttackWithItem()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void ClientItem::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
 }
 
-void ClientItem::fall(float)
+// ---- fall @ 00d76c38
+void ClientItem::fall(float arg1)
 {
+  return;
 }
 
 void ClientItem::onDie()
 {
 }
 
+// ---- getObjType @ 00d76c3c
 int ClientItem::getObjType()
 {
-  return (undefined4)0;
+  return 2;
 }
 
 undefined4 ClientItem::GetItemId()

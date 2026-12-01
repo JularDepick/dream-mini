@@ -29,18 +29,20 @@ void BlockCustom::createCollideData(CollisionDetect*, World*, WCoord const&)
 {
 }
 
+// ---- isOpaqueCube @ 00da1018
 undefined4 BlockCustom::isOpaqueCube()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockCustom::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
 {
 }
 
+// ---- getDrawType @ 00da1014
 undefined4 BlockCustom::getDrawType()
 {
-  return (undefined4)0;
+  return 9;
 }
 
 void BlockCustom::refreshCusotmBlock()
