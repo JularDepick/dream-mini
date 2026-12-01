@@ -20,7 +20,9 @@ public:
   // ---- non-virtual member functions ----
   void doRepair(int);  // 0x00dde544
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[24];  // tail to sizeof
+  unsigned char _pad_0004[8];
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
+  unsigned char _pad_0010[12];  // tail to sizeof
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

@@ -31,7 +31,9 @@ public:
   unsigned char _pad_0004[4];
   unsigned int f0008_u32;  // high
   unsigned int f000c_u32;  // high
-  unsigned char _pad_0010[27];
+  unsigned char _pad_0010[4];
+  unsigned int f0014_u32;  // 真字段: 反编译体访问 0x14
+  unsigned char _pad_0018[19];
   // f002b_unknown: width unknown (guess)
   unsigned char _pad_002b[4];
   // f002f_unknown: width unknown (guess)

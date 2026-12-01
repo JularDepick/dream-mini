@@ -44,8 +44,10 @@ void BlockTickMgr::addBlockEvent(WCoord const&, int, int, int)
 {
 }
 
+// ---- flushFrameChangeBlocks @ 009c8b18
 void BlockTickMgr::flushFrameChangeBlocks()
 {
+  return;
 }
 
 void BlockTickMgr::getActiveChunks()
@@ -61,12 +63,16 @@ undefined4 BlockTickMgr::onBlockEventReceived(BlockEventData const&)
   return (undefined4)0;
 }
 
-void BlockTickMgr::onEraseChunk(Chunk*)
+// ---- onEraseChunk @ 009c7c94
+void BlockTickMgr::onEraseChunk(Chunk* arg1)
 {
+  return;
 }
 
-void BlockTickMgr::onInsertChunk(Chunk*)
+// ---- onInsertChunk @ 009c7c90
+void BlockTickMgr::onInsertChunk(Chunk* arg1)
 {
+  return;
 }
 
 void BlockTickMgr::sendApplyBlockEvents()

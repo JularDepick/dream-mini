@@ -20,6 +20,7 @@ Ogre::ParametricShape::~ParametricShape()
 {
 }
 
+// ---- getRTTI @ 0x0103d4d8
 Ogre::RuntimeClass const* Ogre::ParametricShape::getRTTI() const
 
 {

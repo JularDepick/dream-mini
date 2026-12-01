@@ -143,7 +143,7 @@ void BlockBasketFrame::blockTick(World* p1, WCoord const& p2)
 
   iVar1 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x40)))(__b_p1,__b_p2);
   if ((0 < iVar1) &&
-     (((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 0xbc)))(this,__b_p1,__b_p2,uRam00d9427c), iVar1 != 1)) {
+     (this->onNotify((World*)(__b_p1), *(WCoord const *)(uintptr_t)(__b_p2), (int)(uRam00d9427c)), iVar1 != 1)) {
     piVar2 = (int *)((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x1c)))(__b_p1);
     ((ui01_Fn)(*(void **)(*piVar2 + 0xc)))(piVar2,__b_p2,(*(uint32_t *)((char *)this + 0x8)),1,0xffffffff);
   }

@@ -6,6 +6,9 @@
 #include "World.h"
 #include "ClientActorMgr.h"
 #include "ca_globals.h"
+#include "ClientActor.h"
+#include "ActorBoss.h"
+#include "ClientPlayer.h"
 
 // ---- reTrackActor @ 00d65b30  (_ZN14ClientActorMgr12reTrackActorEv)
 void ClientActorMgr::reTrackActor() {
@@ -90,7 +93,7 @@ void ClientActorMgr::tickOneActor(uintptr_t p1, bool b2) {
   if (__b_p1 != 0) {
     stub_ClientActor_getPosition(__b_p1);
     __fldd((uintptr_t)__b_p1, (1) * 4) = __fldd((uintptr_t)__b_p1, (1) * 4) + 1;
-    ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x28)))(__b_p1);
+    ((ClientActor *)__b_p1)->tick();
     piVar1 = (int *)stub_ClientActor_getPosition(__b_p1);
     iVar7 = *piVar1;
     iVar2 = __idiv(iVar7, 0x640);
@@ -596,7 +599,7 @@ void ClientActorMgr::spawnBoss(uintptr_t p1) {
     uVar10 = stub_ClientActor_genNextObjId();
     *(uint64_t *)(__b_p1 + 0x38) = uVar10;
   }
-  ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x20)))(__b_p1,fld_0x0_u32());
+  ((ActorBoss *)__b_p1)->enterWorld((uintptr_t)(fld_0x0_u32()));
   piVar6 = (int *)fld_0x2c_u32();
   if (piVar6 != (int *)fld_0x30_u32()) {
     iVar1 = 0;
@@ -1834,7 +1837,7 @@ void ClientActorMgr::spawnPlayerAddRef(uintptr_t p1) {
 
   if (__b_p1 != 0) {
     piStack_c = (int *)(__b_p1);
-    ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x20)))(__b_p1,fld_0x0_u32());
+    ((ClientPlayer *)__b_p1)->enterWorld((uintptr_t)(fld_0x0_u32()));
     piVar1 = (int *)fld_0x20_u32();
     if (piVar1 == (int *)fld_0x24_u32()) {
       stub_func_0x00d67a8c(((uintptr_t)this + ((7) * 4)),&piStack_c);
@@ -2076,7 +2079,7 @@ void ClientActorMgr::spawnActor(uintptr_t p1) {
     uVar9 = stub_ClientActor_genNextObjId();
     *(uint64_t *)(__b_p1 + 0x38) = uVar9;
   }
-  ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x20)))(__b_p1,fld_0x0_u32());
+  ((ClientActor *)__b_p1)->enterWorld((uintptr_t)(fld_0x0_u32()));
   puVar4 = puVar6;
   puVar2 = (uint32_t *)fld_0xc_u32();
   if ((uint32_t *)fld_0xc_u32() != 0) {
@@ -2667,7 +2670,7 @@ uint32_t ClientActorMgr::addActorByChunk(uintptr_t p1) {
            stub_func_0x00d67f94(((uintptr_t)this + ((1) * 4)),puVar3,iRam00d68f68 + 0xd68f3a,&puStack_2c,auStack_30);
 LAB_00d68f40:
   puVar2[6] = __b_p1;
-  ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x20)))(__b_p1,fld_0x0_u32());
+  ((ClientActor *)__b_p1)->enterWorld((uintptr_t)(fld_0x0_u32()));
   ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x2c)))(__b_p1,0);
   return 1;
 }
@@ -2684,7 +2687,7 @@ void ClientActorMgr::despawnActor(uintptr_t p1) {
   uint32_t uStack_18;
   uint32_t uStack_14;
 
-  ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x24)))(__b_p1,0);
+  ((ClientActor *)__b_p1)->leaveWorld((bool)(0));
   iStack_20 = __fldd((uintptr_t)__b_p1, (0x38) * 4);
   iStack_1c = __fldd((uintptr_t)__b_p1, (0x39) * 4);
   if (iStack_1c < 1) {
@@ -2778,7 +2781,7 @@ void ClientActorMgr::removeActorByChunk(uintptr_t p1) {
   iStack_1c = __fldd((uintptr_t)__b_p1, (0x39) * 4);
   stub_func_0x00d67e78(&uStack_18,((uintptr_t)this + ((4) * 4)),&iStack_20);
   stub_func_0x00d68f6c(((uintptr_t)this + ((4) * 4)),uStack_18,uStack_14);
-  ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x24)))(__b_p1,1);
+  ((ClientActor *)__b_p1)->leaveWorld((bool)(1));
   stub_ClientActor_release(__b_p1);
   return;
 }
@@ -3642,7 +3645,7 @@ uint32_t ClientActorMgr::spawnMobPackInChunk(uintptr_t p1, uintptr_t v2, uintptr
   iStack_4c = __fldd((uintptr_t)__b_p3, 0);
   iStack_48 = __fldd((uintptr_t)__b_p3, (1) * 4);
   iStack_44 = __fldd((uintptr_t)__b_p3, (2) * 4);
-  ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x28)))(__b_p1,__b_p3);
+  ((World *)__b_p1)->getChunk((uintptr_t)(__b_p3));
   iVar7 = 0;
   iVar5 = *(int *)(iVar4 + iRam00d6a808);
   do {
@@ -3678,7 +3681,7 @@ LAB_00d6a654:
       }
       if (((int)uVar3 <= iVar1) || ((uint)(uVar3 <= uRam00d6a80c) == (int)uVar3 >> 0x1f))
       goto LAB_00d6a654;
-      iVar1 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0xac)))(__b_p1);
+      iVar1 = ((World *)__b_p1)->getCurMapID();
       if (iVar1 == 0) {
         iVar6 = **(int **)(iVar4 + iRam00d6a810);
         iVar1 = *(int *)(iVar6 + 0xfc);
@@ -3742,12 +3745,12 @@ void ClientActorMgr::trySpawnMobs(uintptr_t p1, uintptr_t v2) {
   int iStack_30;
   int iStack_2c;
 
-  iVar1 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0xac)))(__b_p1);
+  iVar1 = ((World *)__b_p1)->getCurMapID();
   if (iVar1 == 1) {
     iVar1 = iRam00d6a978 + 0xd6a964;
   }
   else {
-    iVar1 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0xac)))(__b_p1);
+    iVar1 = ((World *)__b_p1)->getCurMapID();
     if (iVar1 == 2) {
       iVar1 = iRam00d6a97c + 0xd6a972;
     }
@@ -3780,7 +3783,7 @@ LAB_00d6a89c:
         iStack_34 = *(int *)(iVar2 + 0x110) + iStack_34;
         iStack_30 = iStack_30 + *(int *)(iVar2 + 0x114);
         iStack_2c = *(int *)(iVar2 + 0x118) + iStack_2c;
-        iVar2 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1,&iStack_34);
+        iVar2 = ((World *)__b_p1)->getBlockID((uintptr_t)(&iStack_34));
         if (__b_v2 == 3) {
           if (iVar2 - 3U < 2) goto LAB_00d6a91a;
           goto LAB_00d6a89c;
@@ -4413,7 +4416,7 @@ void ClientActorMgr::spawnActor(uintptr_t p1, uintptr_t p2, float f3, float f4) 
   if (iVar1 != 0) {
     return;
   }
-  piVar2 = (int *)((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x250)))(__b_p1);
+  piVar2 = (int *)((ClientActor *)__b_p1)->getShootingActor();
   piVar3 = (int *)stub_ClientActor_getPosition(__b_p1);
   iVar9 = *piVar3;
   iVar1 = piVar3[1];
@@ -4426,7 +4429,7 @@ void ClientActorMgr::spawnActor(uintptr_t p1, uintptr_t p2, float f3, float f4) 
   iVar9 = iVar9 + (iVar9 * -100 + iVar1 >> 0x1f);
   iVar1 = __idiv(iVar8, 100);
   iVar1 = iVar1 + (iVar1 * -100 + iVar8 >> 0x1f);
-  uVar4 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x1b0)))(__b_p1);
+  uVar4 = ((ClientActor *)__b_p1)->GetItemId();
   if (piVar2 == (int *)0x0) {
 LAB_00d6b5fa:
     iStack_104 = 0;

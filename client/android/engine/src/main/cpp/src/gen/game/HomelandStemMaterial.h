@@ -28,7 +28,11 @@ public:
   // ---- non-virtual member functions ----
   undefined4 newObject();  // 0x006c442c
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[160];
+  unsigned char _pad_0004[8];
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
+  unsigned char _pad_0010[4];
+  unsigned int f0014_u32;  // 真字段: 反编译体访问 0x14
+  unsigned char _pad_0018[140];
   unsigned int f00a4_u32;  // certain
   unsigned int f00a8_u32;  // certain
   unsigned int f00ac_u32;  // certain

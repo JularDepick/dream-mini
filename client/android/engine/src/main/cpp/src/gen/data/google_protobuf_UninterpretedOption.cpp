@@ -51,9 +51,10 @@ int google::protobuf::UninterpretedOption::SerializeWithCachedSizesToArray(unsig
   return (int)0;
 }
 
+// ---- GetCachedSize @ 0x0164bbe0 (4 字节)
 undefined4 google::protobuf::UninterpretedOption::GetCachedSize() const
 {
-  return (undefined4)0;
+  return (undefined4)f000c_u32;
 }
 
 void google::protobuf::UninterpretedOption::CopyFrom(google::protobuf::Message const&)
@@ -66,11 +67,14 @@ void google::protobuf::UninterpretedOption::MergeFrom(google::protobuf::Message 
 
 
 
-void google::protobuf::UninterpretedOption::SetCachedSize(int) const
+// ---- SetCachedSize @ 0x0164c196 (6 字节)
+void google::protobuf::UninterpretedOption::SetCachedSize(int size) const
 {
+  *const_cast<unsigned int *>(&f000c_u32) = (unsigned int)size;
 }
 
 
+// ---- GetMetadata @ 0x0164c5a4
 google::protobuf::Metadata google::protobuf::UninterpretedOption::GetMetadata() const
 {
   return google::protobuf::Metadata();
@@ -80,8 +84,10 @@ void google::protobuf::UninterpretedOption::CopyFrom(google::protobuf::Uninterpr
 {
 }
 
+// ---- InitAsDefaultInstance @ 0x0164f49e (2 字节, 原库空体)
 void google::protobuf::UninterpretedOption::InitAsDefaultInstance()
 {
+  // 原库体: 空 (无指针类默认实例需要挂接).
 }
 
 void google::protobuf::UninterpretedOption::MergeFrom(google::protobuf::UninterpretedOption const&)
@@ -96,8 +102,24 @@ void google::protobuf::UninterpretedOption::SharedDtor()
 {
 }
 
-void google::protobuf::UninterpretedOption::Swap(google::protobuf::UninterpretedOption*)
+// ---- Swap @ 0x0164f600 (原库体: 同址直接返回, 否则逐字段交换)
+void google::protobuf::UninterpretedOption::Swap(google::protobuf::UninterpretedOption* other)
 {
+  if (other != this)
+  {
+    std::swap(f0004_u32, other->f0004_u32);
+    std::swap(f0008_u32, other->f0008_u32);
+    std::swap(f000c_u32, other->f000c_u32);
+    std::swap(f0020_ptr, other->f0020_ptr);
+    std::swap(f0028_u32, other->f0028_u32);
+    std::swap(f002c_u32, other->f002c_u32);
+    std::swap(f0030_u32, other->f0030_u32);
+    std::swap(f0034_u32, other->f0034_u32);
+    std::swap(f0038_u32, other->f0038_u32);
+    std::swap(f003c_u32, other->f003c_u32);
+    std::swap(f0040_ptr, other->f0040_ptr);
+    std::swap(f0044_ptr, other->f0044_ptr);
+  }
 }
 
 int google::protobuf::UninterpretedOption::default_instance()

@@ -1455,7 +1455,7 @@ LAB_00f1310c:
       stub_stub_func_0x00f13c20();
     }
     if ((*(uint32_t *)((char *)this + 0xf0)) - (*(uint32_t *)((char *)this + 0xec)) >> 2 != 0) {
-      uVar3 = ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 4)))(this);
+      uVar3 = this->GetTypeName();
       iVar2 = stub_stub_func_0x00642454(uVar3,("ScrollFrame"));
       if (iVar2 != 0) {
         if (((char *)(*(uint32_t *)((char *)this + 0x14)) != 0) && (*(char *)(*(uint32_t *)((char *)this + 0x14)) != '\0')) {
@@ -1713,7 +1713,7 @@ LAB_00f12d90:
                   ((ui01_Fn)(*(void **)(*piVar4 + 0x30)))(piVar4,uVar3,1);
                   goto LAB_00f12d66;
                 }
-                uVar14 = ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 4)))(this);
+                uVar14 = this->GetTypeName();
                 iVar6 = stub_stub_func_0x00642454(uVar14,iVar8);
                 if (iVar6 != 0) goto LAB_00f12d8a;
                 iVar6 = (*(uint32_t *)((char *)this + 0xa0));
@@ -1895,7 +1895,7 @@ LAB_00f12bec:
     if (*pcVar5 != '\0') goto LAB_00f12c18;
   }
   if ((*(uint32_t *)((char *)this + 0xf0)) - (*(uint32_t *)((char *)this + 0xec)) >> 2 != 0) {
-    uVar3 = ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 4)))(this);
+    uVar3 = this->GetTypeName();
     iVar2 = stub_stub_func_0x00642454(uVar3,("ScrollFrame"));
     if ((iVar2 != 0) && (((char *)(*(uint32_t *)((char *)this + 0x14)) == 0 || (*(char *)(*(uint32_t *)((char *)this + 0x14)) == '\0')))) {
       uVar12 = 0;
@@ -2362,7 +2362,7 @@ void Frame::CallFunction(int n1, char const* p2, ...)
     uVar1 = stub_stub_ScriptVM_getLuaState(*puVar6);
     stub_lua_getfield(uVar1,uRam00f11a74,iVar9);
     uVar7 = *puVar6;
-    uVar2 = ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 4)))(this);
+    uVar2 = this->GetTypeName();
     stub_stub_ScriptVM_setUserTypePointer(uVar7, iVar9, uVar2, this);
     cVar5 = stub___fldd((uintptr_t)__b_p2, 0);
     puStack_34 = &uStack_4;
@@ -2461,7 +2461,7 @@ void Frame::CallScript(char const* p1, char const* p2, ...)
   iVar6 = (intptr_t)(uintptr_t)("this");
   stub_lua_getfield(uVar1,uRam00f11198,iVar6);
   uVar4 = *puVar8;
-  uVar2 = ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 4)))(this);
+  uVar2 = this->GetTypeName();
   stub_stub_ScriptVM_setUserTypePointer(uVar4, iVar6, uVar2, this);
   cVar3 = stub___fldd((uintptr_t)__b_p2, 0);
   if (cVar3 != '\0') {

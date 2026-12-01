@@ -41,7 +41,7 @@ public:
   void SetPortNetworkOrder(unsigned short);  // 0x010164a0
   void SetToLoopback();  // 0x010168f8
   void SetToLoopback(unsigned char);  // 0x010168c4
-  void ToInteger(RakNet::SystemAddress const&);  // 0x01016510
+  static unsigned int ToInteger(RakNet::SystemAddress const&);  // 0x01016510
   // 原库符号是 char const* ToString(bool, char) const (0x01016600 尾部 add r0,r4 返回静态缓冲),
   // 8 组 0x1c 字节轮转缓冲; 旧骨架写成 int, 会把 %s 实参变成整数.
   char *ToString(bool, char);  // 0x01016600

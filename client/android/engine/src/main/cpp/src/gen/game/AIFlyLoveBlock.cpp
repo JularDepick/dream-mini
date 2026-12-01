@@ -43,9 +43,10 @@ void AIFlyLoveBlock::reset()
   return;
 }
 
+// ---- getMotionType @ 006ae908
 undefined4 AIFlyLoveBlock::getMotionType()
 {
-  return (undefined4)0;
+  return 0xf;
 }
 
 static_assert(sizeof(AIFlyLoveBlock_layout32) == 52, "sizeof mismatch for AIFlyLoveBlock");

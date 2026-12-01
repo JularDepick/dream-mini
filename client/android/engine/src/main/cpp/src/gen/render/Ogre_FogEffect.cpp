@@ -16,6 +16,7 @@ Ogre::FogEffect::~FogEffect()
 {
 }
 
+// ---- getRTTI @ 0x00e96188
 Ogre::RuntimeClass const* Ogre::FogEffect::getRTTI() const
 {
   return &Ogre::FogEffect::m_RTTI;

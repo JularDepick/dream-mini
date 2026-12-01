@@ -24,9 +24,10 @@ void SaplingMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
 }
 
+// ---- getTickRandomly @ 006dd60c
 undefined4 SaplingMaterial::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void SaplingMaterial::blockTick(World*, WCoord const&)
@@ -47,9 +48,24 @@ undefined4 SaplingMaterial::canStayOnPos(WorldProxy*, WCoord const&)
   return (undefined4)0;
 }
 
-bool SaplingMaterial::canThisPlantGrowOnThisBlockID(int)
+// ---- canThisPlantGrowOnThisBlockID @ 006dd614
+bool SaplingMaterial::canThisPlantGrowOnThisBlockID(int arg1)
 {
-  return (bool)0;
+  uint8_t bVar1 = 0;
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xc))) == 0x103))
+  {
+    bVar1 = (arg1 == 0x89);
+  }
+  else
+    if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xc))) == 0x107))
+    {
+      bVar1 = (arg1 == 0x74);
+    }
+    else
+    {
+      bVar1 = (arg1 == 0x67);
+    }
+  return bVar1;
 }
 
 void SaplingMaterial::growSpecialThicketTree(World*, WCoord const&)

@@ -15,9 +15,10 @@ int MushroomMaterial::getClassName() const
   return (int)0;
 }
 
+// ---- getTickRandomly @ 006cf6bc
 undefined4 MushroomMaterial::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void MushroomMaterial::blockTick(World*, WCoord const&)

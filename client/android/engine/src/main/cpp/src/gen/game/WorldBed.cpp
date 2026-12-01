@@ -22,14 +22,16 @@ void WorldBed::leaveWorld()
 {
 }
 
+// ---- getObjType @ 0071c90c
 undefined4 WorldBed::getObjType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- getUnionType @ 0071c910
 undefined4 WorldBed::getUnionType()
 {
-  return (undefined4)0;
+  return 0x2e;
 }
 
 undefined4 WorldBed::save(flatbuffers::FlatBufferBuilder&)

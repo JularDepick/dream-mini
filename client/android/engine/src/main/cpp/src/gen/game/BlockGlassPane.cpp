@@ -32,19 +32,22 @@ void BlockGlassPane::createCollideData(CollisionDetect*, World*, WCoord const&)
 {
 }
 
-undefined4 BlockGlassPane::convertDataByRotate(int, int)
+// ---- convertDataByRotate @ 00db43e4
+undefined4 BlockGlassPane::convertDataByRotate(int arg1, int arg2)
 {
-  return (undefined4)0;
+  return arg1;
 }
 
+// ---- getDrawType @ 00db43e0
 undefined4 BlockGlassPane::getDrawType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
+// ---- baseTexNeed4BitAlpha @ 00db43dc
 undefined4 BlockGlassPane::baseTexNeed4BitAlpha()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockGlassPane::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)

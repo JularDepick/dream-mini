@@ -35,19 +35,22 @@ void AIPanic::update()
 {
 }
 
+// ---- canInterruptInteract @ 006b580c
 undefined4 AIPanic::canInterruptInteract()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- canInterruptedByInteract @ 006b5810
 undefined4 AIPanic::canInterruptedByInteract()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getMotionType @ 006b5814
 undefined4 AIPanic::getMotionType()
 {
-  return (undefined4)0;
+  return 8;
 }
 
 static_assert(sizeof(AIPanic_layout32) == 40, "sizeof mismatch for AIPanic");

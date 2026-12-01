@@ -10,9 +10,10 @@ PatchManager::~PatchManager()
 {
 }
 
+// ---- checkIfNetWorkOK @ 00cbdf04
 undefined4 PatchManager::checkIfNetWorkOK()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void PatchManager::downloadPatchFiles()

@@ -6,6 +6,19 @@
 #include "gen/net/RoomClient.h"
 #include "gen/net/GameNetClientMsgHandler.h"
 #include "gen/net/GameNetHostMsgHandler.h"
+#include "gen/net/netrt_globals.h"
+#include "gen/game/GameEventQue.h"
+#include <stdio.h>
+
+namespace {
+
+// 0x00848e60 / 0x00848ac8: 镜像里对象释放是 vt[1] (删除析构) 直调, 这里用同形的多态基类还原.
+struct PolyDeleter
+{
+  virtual ~PolyDeleter();
+};
+
+}
 
 // ---- GameNetManager @ 008499ec
 GameNetManager::GameNetManager()
@@ -326,20 +339,22 @@ void GameNetManager::onRnRecvPacket(long long n1, char const *p2, unsigned int n
 }
 
 // ---- onRnRecvPong @ 00846b70
+// 原库: ldr/add pc 取 GOT 槽 0x01bb66e8 -> ldr 得 Ogre::Singleton<GameEventQue>::ms_Singleton
+// (0x01bf84b8) -> ldr 得实例. 两个形参原样留在 r1/r2 直接成为 postPingRoom 的实参.
 void GameNetManager::onRnRecvPong(int n1, int n2)
 {
-// 编译降级: __unres(*((uint32_t)__unres()));
-  return;
+  netrt::gameEventQue()->postPingRoom(n1, n2);
 }
 
 // ---- _terminateSelf @ 00848e60
 undefined4 GameNetManager::_terminateSelf()
 {
-  if ((uintptr_t)__nf<uint32_t>(this, 0x80) != 0) {
-  __unres();
-  __nf<uint32_t>(this, 0x80) = 0;
+  // 0x00848e60: 0x80 槽是带虚表的客户端对象, 经 vt[1] (删除析构) 释放后清槽; 再清 0x90 状态字.
+  if (this->f0080_ptr != 0) {
+    delete (PolyDeleter *)(uintptr_t)this->f0080_ptr;
+    this->f0080_ptr = 0;
   }
-  __nf<uint32_t>(this, 0x90) = 0;
+  this->f0090_u32 = 0;
   return 1;
 }
 
@@ -414,14 +429,13 @@ void GameNetManager::addPendingPkgOnHost(int n1, tagPackData const* p2, bool b3,
 }
 
 // ---- addRentHostAddress @ 00848f28
-void GameNetManager::addRentHostAddress(char const* p1, char const* p2, unsigned short n3)
+void GameNetManager::addRentHostAddress(char const *p1, char const *p2, unsigned short n3)
 {
-  int32_t iVar1 = 0;
-  iVar1 = __unres(((uintptr_t)this),0);
-  if (iVar1 != 0) {
-  __unres(iVar1,p1,p2,n3);
+  // 0x00848f28: getRoomClient 的第二实参恒为 0; 取到房间客户端才转发.
+  RoomClient *rc = (RoomClient *)(uintptr_t)this->getRoomClient(0);
+  if (rc != 0) {
+    rc->addRentHostAddrByUin(p1, p2, n3);
   }
-  return;
 }
 
 // ---- afterJoinRentRoom @ 00848fd8
@@ -747,12 +761,12 @@ int GameNetManager::getIpFromStr(char const* p1)
 }
 
 // ---- getIpToStr @ 00848850
+// 原库: 静态缓冲 0x1bff658 (300 字节) 上 snprintf 成点分十进制, 返回缓冲首地址.
 int GameNetManager::getIpToStr(int n1)
 {
-  int32_t iVar1 = 0;
-  iVar1 = __unres() + 0x848870;
-  __unres(iVar1,300,__unres() + 0x848878,n1 >> 0x18,(int)n1 >> 0x10 & 0xff, (int)n1 >> 8 & 0xff,n1 & 0xff);
-  return iVar1;
+  static char s_buf[300];
+  snprintf(s_buf, 300, "%d.%d.%d.%d", n1 >> 0x18, (n1 >> 0x10) & 0xff, (n1 >> 8) & 0xff, n1 & 0xff);
+  return (int)(intptr_t)s_buf;
 }
 
 // ---- getMaxPlayerNum @ 00848e94
@@ -983,13 +997,14 @@ undefined4 GameNetManager::loginRoomServer(bool b1, RoomClientHandler* p2, int n
 // ---- logoutRoomServer @ 00848ac8
 undefined4 GameNetManager::logoutRoomServer()
 {
-  if ((uintptr_t)__nf<uint32_t>(this, 0x70) != 0) {
-  __unres();
-  __nf<uint32_t>(this, 0x70) = 0;
+  // 0x00848ac8: 0x70 / 0x74 两个房间服务对象各自经 vt[1] 释放并清槽, 顺序与镜像一致.
+  if (this->f0070_ptr != 0) {
+    delete (PolyDeleter *)(uintptr_t)this->f0070_ptr;
+    this->f0070_ptr = 0;
   }
-  if ((uintptr_t)__nf<uint32_t>(this, 0x74) != 0) {
-  __unres();
-  __nf<uint32_t>(this, 0x74) = 0;
+  if (this->f0074_ptr != 0) {
+    delete (PolyDeleter *)(uintptr_t)this->f0074_ptr;
+    this->f0074_ptr = 0;
   }
   return 1;
 }
@@ -1010,27 +1025,16 @@ void GameNetManager::onGameEvent(GameEvent* p1)
 // ---- recvFromPartner @ 008498e0
 undefined4 GameNetManager::recvFromPartner(int n1, char const* p2, unsigned int n3)
 {
-  uint32_t uVar1 = 0;
-  if (n3 == 0 || p2 == 0) {
-  uVar1 = 0;
-  }
-  else {
-  uVar1 = 0;
+  if (n3 == 0 || p2 == 0) { return 0; }
   if (__nf<uint16_t>(p2, 0x2) <= n3) {
-  if (__nf<int32_t>(this, 0x90) << 0x1f < 0) {
-  __unres();
-  uVar1 = 1;
+    if ((__nf<int32_t>(this, 0x90) & (int32_t)0x80000000) != 0) {
+      this->addPendingPkgOnHost(n1, (tagPackData const *)p2, true, (int)n3);
+    } else if ((__nf<int32_t>(this, 0x90) & (int32_t)0x40000000) != 0) {
+      this->addPendingPkgOnClient(n1, (tagPackData const *)p2, true, (int)n3);
+    }
+    return 1;
   }
-  else if (__nf<int32_t>(this, 0x90) << 0x1e < 0) {
-  __unres();
-  uVar1 = 1;
-  }
-  else {
-  uVar1 = 1;
-  }
-  }
-  }
-  return uVar1;
+  return 0;
 }
 
 // ---- resetHandlerFPs @ 00846d44
@@ -1879,17 +1883,13 @@ void GameNetManager::sendToHost(game::common::ePBMsgCode n1, google::protobuf::M
 // ---- sendToPartner @ 00848edc
 void GameNetManager::sendToPartner(int n1, tagPackData* p2, int n3, bool b4, PacketReliability n5, PacketPriority n6, int n7)
 {
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  iVar1 = __nf<int32_t>(this, 0x80);
-  if (iVar1 == 0) {
-  uVar2 = 0;
-  }
-  else if (b4 == '\0') {
-  uVar2 = __unres(iVar1,n1,p2,__nf<uint16_t>(p2, 0x2),n5,n6, n7);
-  }
-  else {
-  uVar2 = __unres(iVar1,p2,__nf<uint16_t>(p2, 0x2),n5);
+  UDPConnection *u = (UDPConnection *)(uintptr_t)__nf<uint32_t>(this, 0x80);
+  if (u == 0) { return; }
+  uint32_t len = __nf<uint16_t>(p2, 0x2);
+  if (b4) {
+    u->sendBroadcast((char *)p2, len, n5);
+  } else {
+    u->send(n1, (char *)p2, len, n5, n6, n7);
   }
   return;
 }

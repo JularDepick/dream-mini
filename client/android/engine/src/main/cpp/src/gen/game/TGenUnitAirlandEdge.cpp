@@ -14,9 +14,10 @@ void TGenUnitAirlandEdge::genTerrainIDs(_cg_tmpl_std_vector_int_std_allocator_in
 {
 }
 
-bool TGenUnitAirlandEdge::isAirlandCenter(int)
+// ---- isAirlandCenter @ 00e14af0
+bool TGenUnitAirlandEdge::isAirlandCenter(int arg1)
 {
-  return (bool)0;
+  return ((uint32_t)((arg1 - 0x21)) < (uint32_t)(5));
 }
 
 static_assert(sizeof(TGenUnitAirlandEdge_layout32) == 4, "sizeof mismatch for TGenUnitAirlandEdge");

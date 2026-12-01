@@ -59,9 +59,10 @@ void VehicleContainerMecha::SetLastActionerPos(WCoord)
 {
 }
 
+// ---- calRealAngle @ 00d8c67c
 undefined4 VehicleContainerMecha::calRealAngle()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x5c));
 }
 
 int VehicleContainerMecha::getActionerCount()
@@ -69,19 +70,22 @@ int VehicleContainerMecha::getActionerCount()
   return (int)0;
 }
 
+// ---- getAngle @ 00d8c638
 undefined4 VehicleContainerMecha::getAngle()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x5c));
 }
 
+// ---- getAxisType @ 00d8c630
 int VehicleContainerMecha::getAxisType()
 {
-  return (int)0;
+  return ((int32_t)((int8_t)(*(unsigned char *)((char *)(const void *)this + 0x59))));
 }
 
+// ---- getBindJoint @ 00d8c5e0
 undefined4 VehicleContainerMecha::getBindJoint()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x54));
 }
 
 undefined4 VehicleContainerMecha::getCurSlidePos()
@@ -89,38 +93,44 @@ undefined4 VehicleContainerMecha::getCurSlidePos()
   return (undefined4)0;
 }
 
+// ---- getFuel @ 00d8c914
 undefined4 VehicleContainerMecha::getFuel()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x94));
 }
 
+// ---- getJointState @ 00d8c8f4
 undefined1 VehicleContainerMecha::getJointState()
 {
-  return (undefined1)0;
+  return (*(unsigned char *)((char *)(const void *)this + 0x8c));
 }
 
+// ---- getLoopType @ 00d8c628
 int VehicleContainerMecha::getLoopType()
 {
-  return (int)0;
+  return ((int32_t)((int8_t)(*(unsigned char *)((char *)(const void *)this + 0x58))));
 }
 
 void VehicleContainerMecha::getRealAngle(bool)
 {
 }
 
+// ---- getSavedRealAngle @ 00d8c678
 undefined4 VehicleContainerMecha::getSavedRealAngle()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x60));
 }
 
+// ---- getSavedSlidePos @ 00d8c86c
 undefined4 VehicleContainerMecha::getSavedSlidePos()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x68));
 }
 
+// ---- getSuspensionLevel @ 00d8c904
 undefined4 VehicleContainerMecha::getSuspensionLevel()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x90));
 }
 
 // ---- setAngle @ 00d8c624

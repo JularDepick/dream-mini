@@ -76,6 +76,7 @@ ShaderContextPool::ShaderContextPool()
   mContextCount = 0;
 }
 
+// ---- ShaderContextPool @ 0x00e80a48
 ShaderContextPool::ShaderContextPool(unsigned int)
 {
   mContextBegin = 0;

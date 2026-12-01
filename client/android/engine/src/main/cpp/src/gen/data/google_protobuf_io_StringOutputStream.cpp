@@ -71,8 +71,8 @@ bool google::protobuf::io::StringOutputStream::Next(void **data, int *size)
   return true;
 }
 
-// ---- BackUp @ 0x0166dc38 (104 字节)
 // 原库体: DCHECK(count >= 0) 与 DCHECK(串长 >= count) (release 档不进代码), 然后 resize(串长 - count).
+// ---- BackUp @ 0x0166dc38 (104 字节)
 void google::protobuf::io::StringOutputStream::BackUp(int count)
 {
   if (count < 0)

@@ -51,9 +51,10 @@ int google::protobuf::SourceCodeInfo_Location::SerializeWithCachedSizesToArray(u
   return (int)0;
 }
 
+// ---- GetCachedSize @ 0x0164bbe4 (4 字节)
 undefined4 google::protobuf::SourceCodeInfo_Location::GetCachedSize() const
 {
-  return (undefined4)0;
+  return (undefined4)f000c_u32;
 }
 
 void google::protobuf::SourceCodeInfo_Location::CopyFrom(google::protobuf::Message const&)
@@ -66,11 +67,14 @@ void google::protobuf::SourceCodeInfo_Location::MergeFrom(google::protobuf::Mess
 
 
 
-void google::protobuf::SourceCodeInfo_Location::SetCachedSize(int) const
+// ---- SetCachedSize @ 0x0164c1b6 (6 字节)
+void google::protobuf::SourceCodeInfo_Location::SetCachedSize(int size) const
 {
+  *const_cast<unsigned int *>(&f000c_u32) = (unsigned int)size;
 }
 
 
+// ---- GetMetadata @ 0x0164c5c8
 google::protobuf::Metadata google::protobuf::SourceCodeInfo_Location::GetMetadata() const
 {
   return google::protobuf::Metadata();
@@ -80,8 +84,10 @@ void google::protobuf::SourceCodeInfo_Location::CopyFrom(google::protobuf::Sourc
 {
 }
 
+// ---- InitAsDefaultInstance @ 0x0164f674 (原库空体)
 void google::protobuf::SourceCodeInfo_Location::InitAsDefaultInstance()
 {
+  // 原库体: 空.
 }
 
 void google::protobuf::SourceCodeInfo_Location::MergeFrom(google::protobuf::SourceCodeInfo_Location const&)
@@ -96,8 +102,17 @@ void google::protobuf::SourceCodeInfo_Location::SharedDtor()
 {
 }
 
-void google::protobuf::SourceCodeInfo_Location::Swap(google::protobuf::SourceCodeInfo_Location*)
+// ---- Swap @ 0x0165081c (原库体: 同址直接返回, 否则逐字段交换)
+void google::protobuf::SourceCodeInfo_Location::Swap(google::protobuf::SourceCodeInfo_Location* other)
 {
+  if (other != this)
+  {
+    std::swap(f000c_u32, other->f000c_u32);
+    std::swap(f0010_u32, other->f0010_u32);
+    std::swap(f0020_u32, other->f0020_u32);
+    std::swap(f0030_ptr, other->f0030_ptr);
+    std::swap(f0034_ptr, other->f0034_ptr);
+  }
 }
 
 int google::protobuf::SourceCodeInfo_Location::default_instance()

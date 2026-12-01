@@ -19,9 +19,10 @@ void BlockHiveEmpty::blockTick(World*, WCoord const&)
 {
 }
 
+// ---- getTickInterval @ 00dbb8ac
 undefined4 BlockHiveEmpty::getTickInterval()
 {
-  return (undefined4)0;
+  return 800;
 }
 
 void BlockHiveEmpty::onBlockAdded(World*, WCoord const&)

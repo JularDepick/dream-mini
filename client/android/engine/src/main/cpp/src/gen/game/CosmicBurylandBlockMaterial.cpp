@@ -15,12 +15,16 @@ int CosmicBurylandBlockMaterial::getClassName() const
   return (int)0;
 }
 
-void CosmicBurylandBlockMaterial::blockTick(World*, WCoord const&)
+// ---- blockTick @ 00d9fda4
+void CosmicBurylandBlockMaterial::blockTick(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
-void CosmicBurylandBlockMaterial::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+// ---- onBlockPlacedBy @ 00d9fda8
+void CosmicBurylandBlockMaterial::onBlockPlacedBy(World* arg1, WCoord const& arg2, ClientPlayer* arg3)
 {
+  return;
 }
 
 void CosmicBurylandBlockMaterial::onNotify(World*, WCoord const&, int)

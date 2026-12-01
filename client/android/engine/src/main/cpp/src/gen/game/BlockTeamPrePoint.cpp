@@ -19,9 +19,10 @@ void BlockTeamPrePoint::createCollideData(CollisionDetect*, World*, WCoord const
 {
 }
 
+// ---- hasContainer @ 006ecc74
 undefined4 BlockTeamPrePoint::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockTeamPrePoint::createContainer(World*, WCoord const&)

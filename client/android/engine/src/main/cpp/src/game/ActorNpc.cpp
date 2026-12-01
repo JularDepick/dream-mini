@@ -207,7 +207,7 @@ uint32_t ActorNpc::init(int n1) {
   if (iVar1 != 0) {
     iVar2 = stub_DefManager_getMonsterDef(**(uint32_t **)(uintptr_t)(uint32_t)(iRam00d10284 + 0xd101f6), n1, 0);
     fld_0x210_u32() = iVar2;
-    iVar2 = ((FnPtr_t)(*(void **)(uintptr_t)(uint32_t)(fld_0x0_u32() + 0x2a4)))(this);
+    iVar2 = this->newActorBody();
     fld_0x70_u32() = iVar2;
     iVar6 = *(int *)(uintptr_t)fld_0x210_u32();
     if (iVar6 == iRam00d10288) {

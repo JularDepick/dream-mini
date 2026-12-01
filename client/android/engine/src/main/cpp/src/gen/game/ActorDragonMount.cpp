@@ -26,9 +26,10 @@ void ActorDragonMount::update(float)
 {
 }
 
+// ---- getObjType @ 00cebafc
 int ActorDragonMount::getObjType()
 {
-  return (undefined4)0;
+  return 0x3b;
 }
 
 undefined4 ActorDragonMount::getFallHurtRate()

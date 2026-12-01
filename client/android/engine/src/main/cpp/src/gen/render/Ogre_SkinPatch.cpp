@@ -11,6 +11,7 @@ Ogre::SkinPatch::~SkinPatch()
 {
 }
 
+// ---- getRTTI @ 0x00ed1654
 Ogre::RuntimeClass const* Ogre::SkinPatch::getRTTI() const
 {
   return &Ogre::SkinPatch::m_RTTI;

@@ -3,6 +3,12 @@
 #include "gen/net/RoomClient.h"
 #include "gen/net/netrt.h"
 #include "gen/net/RakNet_SystemAddress.h"
+#include "gen/net/netrt_globals.h"
+#include "game/ClientManager.h"
+#include "game/ClientAccountMgr.h"
+#include "gen/net/GameNetManager.h"
+#include "ogre/utils/OgreLockSection.h"
+#include "gen/net/RakNet_RakPeerInterface.h"
 
 // ---- RoomClient @ 00851778
 RoomClient::RoomClient()
@@ -537,13 +543,12 @@ void RoomClient::deleteRoom(int n1)
 // ---- disconnect @ 00850bdc
 undefined4 RoomClient::disconnect()
 {
-  int32_t iVar1 = 0;
   if (__nf<int32_t>(this, 0x4) != 0) {
-  iVar1 = ((uintptr_t)this) + __unres();
-  __unres(iVar1);
-  __unres(__nf<uint32_t>(this, 0x4));
-  __nf<uint32_t>(this, 0x4) = 0;
-  __unres(iVar1);
+    uintptr_t lockAt = (uintptr_t)this + 0x10;
+    ((Ogre::LockSection *)lockAt)->Lock();
+    RakNet::RakPeerInterface::DestroyInstance((RakNet::RakPeerInterface *)(uintptr_t)__nf<uint32_t>(this, 0x4));
+    __nf<uint32_t>(this, 0x4) = 0;
+    ((Ogre::LockSection *)lockAt)->Unlock();
   }
   return 1;
 }
@@ -703,11 +708,9 @@ int RoomClient::getNetCfg()
 // ---- getRoomServer @ 00850d48
 undefined4 RoomClient::getRoomServer()
 {
-  uintptr_t x1 = 0;
-  uint32_t uVar1 = 0;
-  uVar1 = __unres(x1);
-  __unres(((uintptr_t)this),x1,uVar1);
-  return (undefined4)0;
+  undefined4 cfg = this->getRoomServerDefault();
+  this->getRoomServerUrl((GameNetCfg const *)(uintptr_t)cfg);
+  return (undefined4)(uintptr_t)this;
 }
 
 // ---- getRoomServerByUin @ 00850c8c
@@ -1148,11 +1151,13 @@ undefined1 RoomClient::isServerRoom(int n1)
 }
 
 // ---- joinRentRoom @ 00850c64
-void RoomClient::joinRentRoom(char const* p1, char const* p2)
+// 原库: 入口 r2 被 r1 覆盖 (第 2 形参未使用), r1 置 0 后转
+// ClientAccountMgr::onRespJoinRentRoomHttp(0, 第 1 形参); 尾部 movs r0,#1 即返回值 1.
+int RoomClient::joinRentRoom(char const *p1, char const *p2)
 {
-  uintptr_t x3 = 0;
-// 编译降级: __unres(*((uint32_t)__unres()),0,p1, ((uint32_t)__unres()),x3);
-  return;
+  (void)p2;
+  netrt::accountMgr()->onRespJoinRentRoomHttp(0, (uintptr_t)p1);
+  return 1;
 }
 
 // ---- joinRoom @ 00860350
@@ -1191,12 +1196,15 @@ uint RoomClient::joinRoom(int n1, int n2, char const* p3, int n4)
 }
 
 // ---- leaveRoom @ 00854058
+// 原库: ClientManager 单例槽 (0x01bf84d8) -> 实例 +0xb4 取 GameNetManager 指针 ->
+// GameNetManager::leaveRoom(第 1 形参). 再清 this+0x6a4, 最后转 reqLeaveRoom.
 void RoomClient::leaveRoom(int n1, int n2)
 {
-  __unres(((uint32_t)__unres()));
-  // 未还原: *(undefined4 *)(param_1 + iRam00854088) = 0;
-  __unres(((uintptr_t)this),n1,n2);
-  return;
+  ClientManager *clientMgr = netrt::clientManager();
+  GameNetManager *netMgr = (GameNetManager *)(uintptr_t)__nf<uint32_t>(clientMgr, 0xb4);
+  netMgr->leaveRoom(n1);
+  __nf<uint32_t>(this, 0x6a4) = 0;
+  this->reqLeaveRoom(n1, n2);
 }
 
 // ---- onGameEvent @ 0085dccc
@@ -6164,11 +6172,11 @@ void RoomClient::respReEnterRoom(int n1, jsonxx::Object* p2)
 }
 
 // ---- respReportRoomMembers @ 00851110
-void RoomClient::respReportRoomMembers(int n1, jsonxx::Object* p2)
+// 原库是纯日志: LogSetCurParam(RoomClient.cpp, 0x7f8, 2) + LogMessage("ReportRoomMembers %d", 第 1 形参).
+void RoomClient::respReportRoomMembers(int n1, jsonxx::Object *p2)
 {
-  __unres(__unres() + 0x85111e,0x7f8,2);
-  __unres(__unres() + 0x85112a,n1);
-  return;
+  (void)p2;
+  LogLocal("ReportRoomMembers %d", n1);
 }
 
 // ---- respRoomList @ 0085a230
@@ -8215,16 +8223,12 @@ uint RoomClient::updateRoomDecPlayer(int n1, int n2)
 // ---- updateRoomFlags @ 0085f5a4
 undefined4 RoomClient::updateRoomFlags(int n1, int n2)
 {
-  uint32_t uVar1 = 0;
-  uVar1 = 0;
   if (__nf<int32_t>(this, 0x10) != 0) {
-  if (__nf<int8_t>(this, 0xc) == '\0') {
-  __unres(((uintptr_t)this));
+    if (__nf<int8_t>(this, 0xc) == 0) { this->reqHostUpdateRoom(0, 0); }
+    this->updateNearbyLanRoom(*(tagRoomInfo const *)((char *)this + 0x10));
+    this->updateRoom(n1, *(tagRoomInfo const *)((char *)this + 0x10));
   }
-  __unres(((uintptr_t)this),((uintptr_t)((uintptr_t)this) + 0x10));
-  uVar1 = __unres(((uintptr_t)this),n1,((uintptr_t)((uintptr_t)this) + 0x10));
-  }
-  return uVar1;
+  return 0;
 }
 
 // ---- updateRoomIncPlayer @ 0085f5d8

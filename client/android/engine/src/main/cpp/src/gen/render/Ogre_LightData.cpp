@@ -11,6 +11,7 @@ Ogre::LightData::~LightData()
 {
 }
 
+// ---- getRTTI @ 0x0103d3bc
 Ogre::RuntimeClass const* Ogre::LightData::getRTTI() const
 {
   return &Ogre::LightData::m_RTTI;

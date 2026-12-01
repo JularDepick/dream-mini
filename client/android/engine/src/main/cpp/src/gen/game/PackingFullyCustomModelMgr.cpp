@@ -61,18 +61,74 @@ undefined4 PackingFullyCustomModelMgr::findPackingFcm(int, _cg_tmpl_std_basic_st
   return (undefined4)0;
 }
 
-uint PackingFullyCustomModelMgr::getRealPlaceDir(int, int)
+// ---- getRealPlaceDir @ 007711b4
+uint PackingFullyCustomModelMgr::getRealPlaceDir(int arg1, int arg2)
 {
-  return (uint)0;
+  if ((arg2 == 0))
+  {
+    if ((arg1 == 0))
+    {
+      return 2;
+    }
+    if ((arg1 == 1))
+    {
+      return 3;
+    }
+    if ((arg1 == 2))
+    {
+      return 1;
+    }
+    if ((arg1 != 3))
+    {
+      return arg1;
+    }
+  }
+  else
+  {
+    if ((arg2 == 3))
+    {
+      if (((int32_t)(((int32_t)((uint32_t)(arg1) << (uint32_t)(0x1f)))) < (int32_t)(0)))
+      {
+        return (arg1 - 1);
+      }
+      return (arg1 + 1);
+    }
+    if ((arg2 != 1))
+    {
+      return arg1;
+    }
+    if ((arg1 == 0))
+    {
+      return 3;
+    }
+    if ((arg1 == 1))
+    {
+      return 2;
+    }
+    if ((arg1 != 2))
+    {
+      if ((arg1 == 3))
+      {
+        return 1;
+      }
+      if (((arg1 & 1) == 0))
+      {
+        return (arg1 + 1);
+      }
+      return (arg1 - 1);
+    }
+  }
+  return 0;
 }
 
 void PackingFullyCustomModelMgr::handlePackingFcmItemUseResult(int)
 {
 }
 
+// ---- isLimit @ 0077153c
 undefined1 PackingFullyCustomModelMgr::isLimit()
 {
-  return (undefined1)0;
+  return (*(unsigned char *)((char *)(const void *)this + 0x34));
 }
 
 void PackingFullyCustomModelMgr::leaveWorld(long long, int)

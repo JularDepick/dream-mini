@@ -37,6 +37,7 @@ Ogre::Matrix4::Matrix4(Ogre::Matrix4 const& rhs)
 }
 
 // 16 元素源数组构造(原库同样按 16 个字搬入, 偏移 0 起算).
+// ---- Matrix4 @ 0x00e56408
 Ogre::Matrix4::Matrix4(float const* src)
 {
   f0000_f32 = src[0];

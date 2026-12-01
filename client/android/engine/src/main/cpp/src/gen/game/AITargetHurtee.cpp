@@ -23,14 +23,16 @@ void AITargetHurtee::start()
 {
 }
 
+// ---- canInterruptInteract @ 006bc670
 undefined4 AITargetHurtee::canInterruptInteract()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- canInterruptedByInteract @ 006bc674
 undefined4 AITargetHurtee::canInterruptedByInteract()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 static_assert(sizeof(AITargetHurtee_layout32) == 28, "sizeof mismatch for AITargetHurtee");

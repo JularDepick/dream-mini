@@ -72,9 +72,10 @@ void google::protobuf::FastUInt64ToBufferLeft(unsigned long long, char*)
 {
 }
 
-bool google::protobuf::FieldDescriptorProto_Label_IsValid(int)
+// ---- FieldDescriptorProto_Label_IsValid @ 0x0164e0f4 (6 字节)
+bool google::protobuf::FieldDescriptorProto_Label_IsValid(int value)
 {
-  return (bool)0;
+  return (unsigned int)(value - 1) < 3u;
 }
 
 undefined4 google::protobuf::FieldDescriptorProto_Label_descriptor()
@@ -82,9 +83,10 @@ undefined4 google::protobuf::FieldDescriptorProto_Label_descriptor()
   return (undefined4)0;
 }
 
-bool google::protobuf::FieldDescriptorProto_Type_IsValid(int)
+// ---- FieldDescriptorProto_Type_IsValid @ 0x0164e0d4 (6 字节)
+bool google::protobuf::FieldDescriptorProto_Type_IsValid(int value)
 {
-  return (bool)0;
+  return (unsigned int)(value - 1) < 0x12u;
 }
 
 undefined4 google::protobuf::FieldDescriptorProto_Type_descriptor()
@@ -92,9 +94,10 @@ undefined4 google::protobuf::FieldDescriptorProto_Type_descriptor()
   return (undefined4)0;
 }
 
-bool google::protobuf::FieldOptions_CType_IsValid(int)
+// ---- FieldOptions_CType_IsValid @ 0x0164ed40 (6 字节)
+bool google::protobuf::FieldOptions_CType_IsValid(int value)
 {
-  return (bool)0;
+  return (unsigned int)value < 3u;
 }
 
 undefined4 google::protobuf::FieldOptions_CType_descriptor()
@@ -102,9 +105,10 @@ undefined4 google::protobuf::FieldOptions_CType_descriptor()
   return (undefined4)0;
 }
 
-bool google::protobuf::FileOptions_OptimizeMode_IsValid(int)
+// ---- FileOptions_OptimizeMode_IsValid @ 0x0164ea68 (6 字节)
+bool google::protobuf::FileOptions_OptimizeMode_IsValid(int value)
 {
-  return (bool)0;
+  return (unsigned int)(value - 1) < 3u;
 }
 
 undefined4 google::protobuf::FileOptions_OptimizeMode_descriptor()
@@ -238,6 +242,7 @@ void google::protobuf::StringAppendV(_cg_tmpl_std_basic_string_char_std_char_tra
 
 // 原库按值回传 std::string (修饰名 _ZN6google8protobuf12StringPrintfEPKcz 不含返回类型;
 // 上游体是 StringAppendV 到空串). StringAppendV 在树内仍是空档, 故本函数先占位返回空串.
+// ---- StringPrintf @ 0x0166e2bc
 std::string google::protobuf::StringPrintf(char const*, ...)
 {
   return std::string();
@@ -291,18 +296,26 @@ void google::protobuf::basic_string(void *, _cg_tmpl_std_basic_string_char_std_c
 {
 }
 
-uint google::protobuf::ghtonl(unsigned int)
+// ---- ghtonl @ 0x0164035a (12 字节)
+uint google::protobuf::ghtonl(unsigned int value)
 {
-  return (uint)0;
+  return (value << 24) | ((value >> 8) & 0xffu) << 16 | ((value >> 16) & 0xffu) << 8 | (value >> 24);
 }
 
 void google::protobuf::hash_map(_cg_tmpl_google_protobuf_hash_map_google_protobuf_Descriptor_const_google_protobuf_Message_const_google_protobuf_hash_google_protobuf_Descriptor_const_int, _cg_tmpl_google_protobuf_hash_map_google_protobuf_Descriptor_const_google_protobuf_Message_const_google_protobuf_hash_google_protobuf_Descriptor_const_int_value_type_first_type_const)
 {
 }
 
-bool google::protobuf::isxdigit(char)
+// ---- isxdigit @ 0x0166e64a (实测: 0-9/a-f/A-F)
+bool google::protobuf::isxdigit(char ch)
 {
-  return (bool)0;
+  unsigned int const c = static_cast<unsigned int>(static_cast<unsigned char>(ch));
+  bool ok = true;
+  if (c - 0x30u > 9u && c - 0x61u > 5u)
+  {
+    ok = (c - 0x41u) < 6u;
+  }
+  return ok;
 }
 
 void google::protobuf::map(_cg_tmpl_std_map_std_pair_google_protobuf_Descriptor_const_int_google_protobuf_FieldDescriptor_const_std_less_std_pair_google_protobuf_Descriptor_const_int_std_allocator_std_pair_std_pair_google_protobuf_Descriptor_const_int_const_google_protobuf_FieldDescriptor_const, _cg_tmpl_std_map_std_pair_google_protobuf_Descriptor_const_int_google_protobuf_FieldDescriptor_const_std_less_std_pair_google_protobuf_Descriptor_const_int_std_allocator_std_pair_std_pair_google_protobuf_Descriptor_const_int_const_google_protobuf_FieldDescriptor_const_value_type_first_type_const)

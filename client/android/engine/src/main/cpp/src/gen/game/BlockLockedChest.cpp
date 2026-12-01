@@ -39,9 +39,10 @@ undefined4 BlockLockedChest::getDestroyHardness(int, ClientPlayer*)
   return (undefined4)0;
 }
 
+// ---- getDrawType @ 00d9c7fc
 undefined4 BlockLockedChest::getDrawType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 int * BlockLockedChest::newObject()

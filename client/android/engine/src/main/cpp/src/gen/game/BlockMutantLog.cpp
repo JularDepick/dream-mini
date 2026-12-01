@@ -15,9 +15,10 @@ int BlockMutantLog::getClassName() const
   return (int)0;
 }
 
+// ---- getTickRandomly @ 006d0bf0
 undefined4 BlockMutantLog::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockMutantLog::blockTick(World*, WCoord const&)

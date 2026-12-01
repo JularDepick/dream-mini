@@ -20,7 +20,11 @@ public:
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];
   unsigned int f0008_u32;  // guess
-  unsigned char _pad_000c[17];  // 0x000c..0x001c
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
+  unsigned int f0010_u32;  // 真字段: 反编译体访问 0x10
+  unsigned int f0014_u32;  // 真字段: 反编译体访问 0x14
+  unsigned int f0018_u32;  // 真字段: 反编译体访问 0x18
+  unsigned char _pad_001c[1];  // 0x000c..0x001c
   unsigned char f001d_u8;  // 0x001d 宽 1
   unsigned char _pad_001e[2];  // 0x001e..0x001f
 };

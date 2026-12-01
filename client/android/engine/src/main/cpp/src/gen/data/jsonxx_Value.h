@@ -23,7 +23,8 @@ public:
   undefined4 parse(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0163d87c
   void reset();  // 0x0163c934
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[8];
+  unsigned int f0000_u32;  // 0x00 类型标签 (empty 读 *param_1)
+  unsigned char _pad_0004[4];
   unsigned int f0008_u32;  // certain
   unsigned char _pad_000c[4];  // tail to sizeof
 };

@@ -22,9 +22,10 @@ void DecalBlock::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 {
 }
 
-int DecalBlock::getSubMesh(RenderBlockMaterial*, bool)
+// ---- getSubMesh @ 00dc8b3c
+int DecalBlock::getSubMesh(RenderBlockMaterial* arg1, bool arg2)
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x154));
 }
 
 void DecalBlock::setBlock(World*, WCoord const&, int)

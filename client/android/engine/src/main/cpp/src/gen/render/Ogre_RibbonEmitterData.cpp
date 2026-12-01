@@ -11,6 +11,7 @@ Ogre::RibbonEmitterData::~RibbonEmitterData()
 {
 }
 
+// ---- getRTTI @ 0x010371b0
 Ogre::RuntimeClass const* Ogre::RibbonEmitterData::getRTTI() const
 {
   return &Ogre::RibbonEmitterData::m_RTTI;

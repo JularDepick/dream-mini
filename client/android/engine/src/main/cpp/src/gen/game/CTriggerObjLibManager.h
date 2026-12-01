@@ -79,7 +79,8 @@ public:
   unsigned int f003c_u32;  // high
   unsigned int f0040_u32;  // high
   unsigned char f0044_u8;  // high
-  unsigned char _pad_0045[3];  // tail to sizeof
+  unsigned char f0045_u8;  // 真字段: 反编译体访问 0x45
+  unsigned char _pad_0046[2];  // tail to sizeof
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

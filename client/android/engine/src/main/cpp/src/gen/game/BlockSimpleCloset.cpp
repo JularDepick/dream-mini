@@ -15,9 +15,10 @@ int BlockSimpleCloset::getClassName() const
   return (int)0;
 }
 
+// ---- getGeomName @ 006e2e2c
 int BlockSimpleCloset::getGeomName()
 {
-  return (int)0;
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0xb4));
 }
 
 undefined4 BlockSimpleCloset::createBlockProtoMesh(int)
@@ -38,13 +39,16 @@ undefined4 BlockSimpleCloset::onTrigger(World*, WCoord const&, DirectionType, Cl
   return (undefined4)0;
 }
 
-void BlockSimpleCloset::onNotify(World*, WCoord const&, int)
+// ---- onNotify @ 006e2e34
+void BlockSimpleCloset::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
 }
 
-undefined4 BlockSimpleCloset::convertDataByRotate(int, int)
+// ---- convertDataByRotate @ 006e2e38
+undefined4 BlockSimpleCloset::convertDataByRotate(int arg1, int arg2)
 {
-  return (undefined4)0;
+  return (arg1 & 0xf);
 }
 
 void BlockSimpleCloset::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)

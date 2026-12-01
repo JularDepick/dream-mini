@@ -10,9 +10,10 @@ HomeChest::~HomeChest()
 {
 }
 
+// ---- getBuddyChestTreeLevel @ 00b06944
 undefined4 HomeChest::getBuddyChestTreeLevel()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x18));
 }
 
 int HomeChest::getChestGiftInfo()
@@ -20,24 +21,28 @@ int HomeChest::getChestGiftInfo()
   return (int)0;
 }
 
-int HomeChest::getChestGiftItem(int)
+// ---- getChestGiftItem @ 00b06a20
+int HomeChest::getChestGiftItem(int arg1)
 {
-  return (int)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x48))) + (arg1 * 8));
 }
 
+// ---- getChestGiftItemsNum @ 00b06a14
 int HomeChest::getChestGiftItemsNum()
 {
-  return (int)0;
+  return ((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4c))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x48))))) >> (int32_t)(3));
 }
 
-int HomeChest::getChestInfo(int)
+// ---- getChestInfo @ 00b069f4
+int HomeChest::getChestInfo(int arg1)
 {
-  return (int)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x30))) + (arg1 * 0xc));
 }
 
+// ---- getChestInfosNum @ 00b069d4
 int HomeChest::getChestInfosNum()
 {
-  return (int)0;
+  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x34))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x30))))) >> (int32_t)(2)) * (-(0x55555555)));
 }
 
 int HomeChest::getSelfChestTreeInfo()
@@ -45,14 +50,16 @@ int HomeChest::getSelfChestTreeInfo()
   return (int)0;
 }
 
-int HomeChest::getVisitInfo(int)
+// ---- getVisitInfo @ 00b06a0c
+int HomeChest::getVisitInfo(int arg1)
 {
-  return (int)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x3c))) + (arg1 * 0x10));
 }
 
+// ---- getVisitInfosNum @ 00b06a00
 int HomeChest::getVisitInfosNum()
 {
-  return (int)0;
+  return ((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x40))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x3c))))) >> (int32_t)(4));
 }
 
 undefined4 HomeChest::isFreeOpenGrowUp()
@@ -60,12 +67,16 @@ undefined4 HomeChest::isFreeOpenGrowUp()
   return (undefined4)0;
 }
 
+// ---- releasePlantBody @ 00b06930
 void HomeChest::releasePlantBody()
 {
+  return;
 }
 
-void HomeChest::update(float)
+// ---- update @ 00b06934
+void HomeChest::update(float arg1)
 {
+  return;
 }
 
 static_assert(sizeof(HomeChest_layout32) == 84, "sizeof mismatch for HomeChest");

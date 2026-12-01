@@ -40,9 +40,10 @@ void AIPetFollowOwner::update()
 {
 }
 
+// ---- getMotionType @ 006b684c
 undefined4 AIPetFollowOwner::getMotionType()
 {
-  return (undefined4)0;
+  return 5;
 }
 
 void AIPetFollowOwner::isInHomeLand(WCoord const&)

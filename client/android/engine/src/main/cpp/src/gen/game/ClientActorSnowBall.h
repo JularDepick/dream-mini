@@ -18,7 +18,9 @@ public:
   virtual ~ClientActorSnowBall();  // vt[154..155]
   virtual void onImpactWithActor(ClientActor*);  // vt[160]
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[500];
+  unsigned char _pad_0004[164];
+  unsigned int f00a8_u32;  // 真字段: 反编译体访问 0xa8
+  unsigned char _pad_00ac[332];
   unsigned int f01f8_u32;  // guess
   unsigned int f01fc_u32;  // guess
   unsigned char _pad_0200[8];

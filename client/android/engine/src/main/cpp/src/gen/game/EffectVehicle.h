@@ -17,7 +17,12 @@ public:
   virtual ~EffectVehicle();  // vt[0..1]
   virtual void update(float);  // vt[3]
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0024[24];  // 0x0024..0x003b
+  unsigned char _pad_0024[4];
+  unsigned int f0028_u32;  // 真字段: 反编译体访问 0x28
+  unsigned int f002c_u32;  // 真字段: 反编译体访问 0x2c
+  unsigned int f0030_u32;  // 真字段: 反编译体访问 0x30
+  unsigned int f0034_u32;  // 真字段: 反编译体访问 0x34
+  unsigned int f0038_u32;  // 真字段: 反编译体访问 0x38  // 0x0024..0x003b
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

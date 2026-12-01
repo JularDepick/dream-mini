@@ -75,7 +75,7 @@ public:
   unsigned int f0048_u32;  // certain
   unsigned int f004c_u32;  // certain
   unsigned int f0050_u32;  // certain
-  unsigned char _pad_0054[1];
+  unsigned char f0054_u8;  // 真字段: setFontColor 写 0x54 (RGBA 的首字节)
   unsigned char f0055_u8;  // certain
   unsigned char f0056_u8;  // certain
   unsigned char f0057_u8;  // certain

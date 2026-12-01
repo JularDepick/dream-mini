@@ -76,6 +76,7 @@ void google::protobuf::EnumOptions::SetCachedSize(int size) const
 }
 
 
+// ---- GetMetadata @ 0x0164c4f0
 google::protobuf::Metadata google::protobuf::EnumOptions::GetMetadata() const
 {
   return google::protobuf::Metadata();
@@ -110,8 +111,25 @@ void google::protobuf::EnumOptions::SharedDtor()
 
 }
 
-void google::protobuf::EnumOptions::Swap(google::protobuf::EnumOptions*)
+// ---- Swap @ 0x0164ef44 (原库体: 同址直接返回, 否则逐字段交换)
+void google::protobuf::EnumOptions::Swap(google::protobuf::EnumOptions *other)
 {
+  if (other != this)
+  {
+    std::swap(unknown_fields_, other->unknown_fields_);
+    std::swap(has_bits_, other->has_bits_);
+    std::swap(cached_size_, other->cached_size_);
+    std::swap(allow_alias_, other->allow_alias_);
+    std::swap(deprecated_, other->deprecated_);
+    for (unsigned int i = 0; i < 16; ++i)
+    {
+      std::swap(uninterpreted_option_[i], other->uninterpreted_option_[i]);
+    }
+    for (unsigned int i = 0; i < 24; ++i)
+    {
+      std::swap(extension_set_[i], other->extension_set_[i]);
+    }
+  }
 }
 
 int google::protobuf::EnumOptions::default_instance()

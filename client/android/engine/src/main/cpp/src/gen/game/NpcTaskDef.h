@@ -16,11 +16,15 @@ public:
   unsigned int f0000_u32;  // 0x00 真字段 (operator= 逐字复制 *param_1)
   unsigned int f0004_u32;  // high
   unsigned int f0008_u32;  // high
-  unsigned char _pad_000c[12];
+  unsigned char _pad_000c[4];
+  unsigned int f0010_u32;  // 真字段: 反编译体访问 0x10
+  unsigned char _pad_0014[4];
   unsigned int f0018_u32;  // guess
-  unsigned char _pad_001c[8];
+  unsigned int f001c_u32;  // 真字段: 反编译体访问 0x1c
+  unsigned int f0020_u32;  // 真字段: 反编译体访问 0x20
   unsigned int f0024_u32;  // guess
-  unsigned char _pad_0028[8];
+  unsigned int f0028_u32;  // 真字段: 反编译体访问 0x28
+  unsigned int f002c_u32;  // 真字段: 反编译体访问 0x2c
   unsigned int f0030_u32;  // high
   unsigned int f0034_u32;  // guess
   unsigned char _pad_0038[4];
@@ -29,9 +33,10 @@ public:
   unsigned char _pad_0044[4];
   unsigned int f0048_u32;  // high
   unsigned int f004c_u32;  // guess
-  unsigned char _pad_0050[8];
+  unsigned char _pad_0050[4];
+  unsigned int f0054_u32;  // 真字段: 反编译体访问 0x54
   unsigned int f0058_u32;  // high
-  unsigned char _pad_005c[4];
+  unsigned int f005c_u32;  // 真字段: 反编译体访问 0x5c
   unsigned int f0060_u32;  // high
   unsigned int f0064_u32;  // high
   unsigned int f0068_u32;  // high

@@ -31,8 +31,10 @@ void AIFearItem::reset()
 {
 }
 
+// ---- update @ 006ad020
 void AIFearItem::update()
 {
+  return;
 }
 
 static_assert(sizeof(AIFearItem_layout32) == 64, "sizeof mismatch for AIFearItem");

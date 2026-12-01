@@ -154,6 +154,7 @@ void ScriptSupportLoad::RunModPacket_VarLib()
   RunModPacket(SCRIPTSUPPORTLOAD_MODPACKET_VARLIB);
 }
 
+// ---- RunModPacket_Script @ 0x00f8e918
 void ScriptSupportLoad::RunModPacket_Script()
 {
   RunModPacket(SCRIPTSUPPORTLOAD_MODPACKET_SCRIPT);

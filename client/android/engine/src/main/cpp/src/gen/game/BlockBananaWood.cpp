@@ -20,9 +20,10 @@ int BlockBananaWood::getGeomName()
   return (int)0;
 }
 
+// ---- getTickRandomly @ 00d92acc
 undefined4 BlockBananaWood::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockBananaWood::blockTick(World*, WCoord const&)

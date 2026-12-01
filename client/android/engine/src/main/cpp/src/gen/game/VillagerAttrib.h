@@ -36,10 +36,15 @@ public:
   float f00a4_f32;  // high
   unsigned char _pad_00a8[14];
   unsigned short f00b6_u16;  // high
-  unsigned char _pad_00b8[4];
+  unsigned short f00b8_u16;  // 真字段: 反编译体访问 0xb8
+  unsigned char _pad_00ba[2];
   unsigned short f00bc_u16;  // high
   unsigned short f00be_u16;  // high
-  unsigned char _pad_00c0[20];
+  unsigned char _pad_00c0[4];
+  unsigned short f00c4_u16;  // 真字段: 反编译体访问 0xc4
+  unsigned char _pad_00c6[2];
+  unsigned int f00c8_u32;  // 真字段: 反编译体访问 0xc8
+  unsigned char _pad_00cc[8];
   unsigned short f00d4_u16;  // high
   unsigned char _pad_00d6[2];  // tail to sizeof
 };

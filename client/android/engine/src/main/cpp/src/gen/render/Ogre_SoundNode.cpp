@@ -25,6 +25,7 @@ Ogre::SoundNode::~SoundNode()
 {
 }
 
+// ---- getRTTI @ 0x0103ffe4
 Ogre::RuntimeClass const* Ogre::SoundNode::getRTTI() const
 
 {

@@ -44,9 +44,10 @@ void BasketBallLocoMotion::getRotation(Ogre::Quaternion& arg1)
   return;
 }
 
+// ---- needFullRotation @ 00ccca00
 undefined4 BasketBallLocoMotion::needFullRotation()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BasketBallLocoMotion::doBlockCollision()

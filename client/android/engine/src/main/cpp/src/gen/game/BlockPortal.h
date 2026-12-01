@@ -39,7 +39,7 @@ public:
   void placePortal(World*, WCoord const&, bool);  // 0x006d3284
   void tryCreatePortal(World*, WCoord&, int, int, int);  // 0x006d3358
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[4];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
   unsigned int f0008_u32;  // high
 };
 

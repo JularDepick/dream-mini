@@ -78,6 +78,7 @@ public:
   void getCustomKeyFrame(int, Ogre::FixedString, unsigned int, Ogre::Vector3&, Ogre::Quaternion&, Ogre::Vector3&, bool);  // 0x00ec3578
   int getEventHandler(Ogre::FixedString);  // 0x00ec5114
   undefined4 getIthMotion(unsigned int);  // 0x00ec1e80
+  // 原库 0x00ec1e64 读 +0x204, 与 setModePlayRadio(float) 同一槽 -> 返回 float.
   undefined4 getModelPlayRadio();  // 0x00ec1e64
   int getMotionCount();  // 0x00ec369c
   int getMotionNameByIndex(int, int);  // 0x00ec36b0

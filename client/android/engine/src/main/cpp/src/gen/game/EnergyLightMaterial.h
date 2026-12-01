@@ -28,7 +28,8 @@ public:
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];
   unsigned int f0008_u32;  // guess
-  unsigned char _pad_000c[212];
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
+  unsigned char _pad_0010[208];
   unsigned char f00e0_u8;  // high
   unsigned char _pad_00e1[3];  // tail to sizeof
 };

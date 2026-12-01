@@ -37,7 +37,8 @@ public:
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];
   unsigned int f0008_u32;  // high
-  unsigned char _pad_000c[30];
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
+  unsigned char _pad_0010[26];
   unsigned char f002a_u8;  // certain
   unsigned char _pad_002b[125];
   unsigned char f00a8_u8;  // high

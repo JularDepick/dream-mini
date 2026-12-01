@@ -950,7 +950,7 @@ void ClientActor::onCollideWithPlayer(uintptr_t p1, uintptr_t v2, uintptr_t v3) 
   int iVar1;
   uint uVar2;
 
-  if ((__b_p1 != 0) && (iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x10)))(), iVar1 == 0)) {
+  if ((__b_p1 != 0) && (iVar1 = this->isSleeping(), iVar1 == 0)) {
     if (*(FnPtr_t *)(__fldd((uintptr_t)__b_p1, 0) + 0x10) == *(FnPtr_t *)(iRam00d4f41c + 0xd4f3e4)) {
       uVar2 = (__fldd((uintptr_t)__b_p1, (0x26) * 4) & 0x1ffU) >> 8;
     }
@@ -982,11 +982,11 @@ void ClientActor::collideWithActor(uintptr_t p1) {
   if (__b_p1 == 0) {
     return;
   }
-  iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x10)))();
+  iVar1 = this->isSleeping();
   if (iVar1 != 0) {
     return;
   }
-  iVar1 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x10)))(__b_p1);
+  iVar1 = ((ClientActor *)__b_p1)->isSleeping();
   if (iVar1 != 0) {
     return;
   }
@@ -1008,7 +1008,7 @@ void ClientActor::collideWithActor(uintptr_t p1) {
     else if ((iVar1 == 0) ||
             (((*(int *)(iVar1 + 0x3b8) - 0x12U & 0xfffffffd) != 0 && (*(int *)(iVar1 + 0x3b8) != 8))
             )) goto LAB_00d4f478;
-    ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x3c)))(this,__b_p1);
+    this->applyActorElasticCollision((uintptr_t)(__b_p1));
   }
   else {
     iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x140)))(this);
@@ -1033,10 +1033,10 @@ LAB_00d4f50a:
       }
     }
 LAB_00d4f478:
-    ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x38)))(__b_p1,this);
+    ((ClientActor *)__b_p1)->applyActorCollision((uintptr_t)(this));
   }
 LAB_00d4f482:
-  ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x244)))(this,__b_p1);
+  this->checkCollideOnTrigger((uintptr_t)(__b_p1));
   return;
 }
 
@@ -1054,8 +1054,8 @@ void ClientActor::applyActorElasticCollision(uintptr_t p1) {
   uint32_t uVar9;
 
   if ((__b_p1 != 0) && (fld_0xa8_u32() != 0)) {
-    iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x1c4)))();
-    iVar2 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x1c4)))(__b_p1);
+    iVar1 = this->getMass();
+    iVar2 = ((ClientActor *)__b_p1)->getMass();
     if (iVar2 + iVar1 == 0) {
       uVar6 = 0;
       iVar1 = fld_0xa8_u32();
@@ -1172,8 +1172,8 @@ void ClientActor::applyActorCollision(uintptr_t p1) {
           iVar7 = __fb(__asf(iVar7) * __asf(uVar1));
           iVar9 = __fb(__asf(iVar9) * __asf(uVar1));
         }
-        uVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x1c4)))(this);
-        uVar5 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x1c4)))(__b_p1);
+        uVar1 = this->getMass();
+        uVar5 = ((ClientActor *)__b_p1)->getMass();
         uVar1 = __fb((float)(int32_t)__w32(uVar1));
         uVar1 = __fb(__asf(uVar1) * __asf(uRam00d4f8e8));
         uVar5 = __fb((float)(int32_t)__w32(uVar5));
@@ -1181,8 +1181,8 @@ void ClientActor::applyActorCollision(uintptr_t p1) {
         if (iVar2 != 0) {
           stub_ActorLocoMotion_addMotion(fld_0xa8_u32(), iVar7 + -0x80000000, 0, iVar9 + -0x80000000);
         }
-        uVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x1c4)))(this);
-        uVar5 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x1c4)))(__b_p1);
+        uVar1 = this->getMass();
+        uVar5 = ((ClientActor *)__b_p1)->getMass();
         uVar1 = __fb((float)(int32_t)__w32(uVar1));
         uVar5 = __fb((float)(int32_t)__w32(uVar5));
         uVar5 = __fb(__asf(uVar5) * __asf(uRam00d4f8e8));
@@ -1225,8 +1225,8 @@ void ClientActor::applyActorObstructCollision(uintptr_t p1, uintptr_t p2) {
     if (iVar1 == 0) goto LAB_00d4f95c;
   }
   else if (iVar1 == 0) {
-    iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x1c4)))(this);
-    iVar2 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x1c4)))(__b_p1);
+    iVar1 = this->getMass();
+    iVar2 = ((ClientActor *)__b_p1)->getMass();
     if (iVar1 + iVar2 == 0) {
       iVar1 = __fldd((uintptr_t)__b_p1, (0x2a) * 4);
       if (iVar1 == 0) {
@@ -1282,7 +1282,7 @@ void ClientActor::attackedFromType(uintptr_t v1, float f2, uintptr_t p3) {
     uStack_20 = __dynamic_cast(__b_p3,*(uint32_t *)(iRam00d4fa7c + 0xd4fa58),
                                *(uint32_t *)(iRam00d4fa80 + 0xd4fa5a),0);
   }
-  ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x70)))(this,&uStack_54,__b_p3);
+  this->attackedFrom((uintptr_t)(&uStack_54), (uintptr_t)(__b_p3));
   return;
 }
 
@@ -1308,7 +1308,7 @@ void ClientActor::attackedVehicleFromType(uintptr_t v1, float f2, uintptr_t p3, 
     uStack_20 = __dynamic_cast(__b_p4,*(uint32_t *)(iRam00d4fae0 + 0xd4faba),
                                *(uint32_t *)(iRam00d4fae4 + 0xd4fabc),0);
   }
-  ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x74)))(this,&uStack_54,__b_p4,__b_p3);
+  this->attackedVehicleFrom((uintptr_t)(&uStack_54), (uintptr_t)(__b_p4), (uintptr_t)(__b_p3));
   return;
 }
 
@@ -1448,7 +1448,7 @@ void ClientActor::updateSunHurt() {
         iVar3 <= iVar6 + (iVar6 * -100 + iVar5 >> 0x1f))) &&
        (iVar3 = fld_0xdc_u32(), fld_0xdc_u32() = iVar3 + -1, iVar3 + -1 < 0)) {
       if (fld_0x38_u32() != 0 || fld_0x3c_u32() != 0) {
-        ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x110)))(this,0,0,0xffffffff);
+        this->mountActor((ClientActor *)(0), (bool)(0), (int)(0xffffffff));
       }
       setNeedClear(0x28);
       iVar3 = fld_0x0_u32();
@@ -1845,13 +1845,13 @@ void ClientActor::faceActor(uintptr_t p1, float f2, float f3) {
     if (piVar1 == (int *)0x0) {
       if (*(int *)(__b_p1 + 0xa8) != 0) {
         iVar4 = *(int *)(*(int *)(__b_p1 + 0xa8) + 0x28);
-        iVar3 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x15c)))(this);
+        iVar3 = this->getEyeHeight();
         iVar10 = iVar10 + (iVar4 / 2 - iVar3);
       }
     }
     else {
       iVar3 = ((FnPtr_t)(*(void **)(*piVar1 + 0x15c)))();
-      iVar4 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x15c)))(this);
+      iVar4 = this->getEyeHeight();
       iVar10 = iVar10 + (iVar3 - iVar4);
     }
     uStack_34 = __fb((float)(int32_t)__w32(iVar8 - iVar6));
@@ -1935,7 +1935,7 @@ void ClientActor::setInPortal() {
     fld_0xa_u32() = 1;
   }
   else {
-    iVar3 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0xec)))();
+    iVar3 = this->getPortalCooldown();
     fld_0xd0_u32() = iVar3;
   }
   return;
@@ -1969,7 +1969,7 @@ uint32_t * ClientActor::getEyePosition() {
     __sret[2] = 0;
   }
   else {
-    iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x15c)))(this);
+    iVar1 = this->getEyeHeight();
     uVar2 = *(uint32_t *)(iVar3 + 0x44);
     __sret[1] = iVar1 + *(int *)(iVar3 + 0x40);
     __sret[2] = uVar2;
@@ -1992,7 +1992,7 @@ uint32_t * ClientActor::getChestPosition() {
     __sret[2] = 0;
   }
   else {
-    iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0xe8)))(this);
+    iVar1 = this->getChestHeight();
     uVar2 = *(uint32_t *)(iVar3 + 0x44);
     __sret[1] = iVar1 + *(int *)(iVar3 + 0x40);
     __sret[2] = uVar2;
@@ -2072,7 +2072,7 @@ void ClientActor::enterWorld(uintptr_t p1) {
     *(uint8_t *)((int)((uintptr_t)this + ((0xa6) * 4))) = 0;
     *(uint8_t *)((int)((uintptr_t)this + ((0xa7) * 4))) = 0;
     fld_0x90_u32() = (intptr_t)__b_p1;
-    uVar2 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0xac)))(__b_p1);
+    uVar2 = ((World *)__b_p1)->getCurMapID();
     fld_0x25_u32() = uVar2;
     uVar1 = isInWater();
     fld_0x3a_u32() = uVar1;
@@ -2096,7 +2096,7 @@ void ClientActor::enterWorld(uintptr_t p1) {
     }
     ((World *)(uintptr_t)(__b_p1))->trackActor((uintptr_t)(this));
     if ((char)fld_0x144_u32() == '\0') {
-      ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x278)))(this);
+      this->LoadActorEventListen();
     }
     uVar3 = stub_ChangeModelMgr_GetInstancePtr();
     stub_ChangeModelMgr_ActorEnterWorld(uVar3, this);
@@ -2199,16 +2199,16 @@ void ClientActor::updateFireBurning() {
       iVar3 = ((FnPtr_t)(*(void **)(*piVar2 + 0x144)))();
     }
     if (((iVar3 != 0) && (*(int *)(fld_0xb0_u32() + 0x14) == 0)) &&
-       (iVar3 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0xb4)))(this), iVar3 == 0)) {
+       (iVar3 = this->isDead(), iVar3 == 0)) {
       iVar3 = get_lua_const();
       uVar4 = __fb((float)(int32_t)__w32(*(uint32_t *)(iVar3 + 0x28)));
       attackedFromType(3, uVar4, 0);
       if (iVar1 == 0) {
         if (iStack_54 == 0x4b0) {
-          ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x160)))(this,100,1,0x3c);
+          this->setFire((int)(100), (int)(1), (int)(0x3c));
         }
         else {
-          ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x160)))(this,100,1,0xffffffff);
+          this->setFire((int)(100), (int)(1), (int)(0xffffffff));
         }
       }
       else {
@@ -2243,7 +2243,7 @@ void ClientActor::tick() {
   if (piVar6 != (int *)0x0) {
     iVar2 = ((FnPtr_t)(*(void **)(*piVar6 + 0x10)))(piVar6);
     if (iVar2 != 0) {
-      uVar4 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0xf0)))(this);
+      uVar4 = this->getPortalTransferTime();
       if ((char)fld_0x28_u32() == '\0') {
         iVar2 = fld_0xd4_u32();
         if (0 < iVar2) {
@@ -2260,7 +2260,7 @@ void ClientActor::tick() {
         if ((((((int)uVar5 >> 0x1f) - ((int)uVar4 >> 0x1f)) + (uint)(uVar4 <= uVar5) & 0xff) != 0)
            && (fld_0x38_u32() == 0 && fld_0x3c_u32() == 0)) {
           fld_0xd4_u32() = uVar4;
-          iVar2 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0xec)))(this);
+          iVar2 = this->getPortalCooldown();
           fld_0xd0_u32() = iVar2;
           pcVar8 = *(FnPtr_t *)(fld_0x0_u32() + 0x60);
           iVar2 = ((FnPtr_t)(*(void **)(*(int *)fld_0x90_u32() + 0xac)))();
@@ -2329,15 +2329,15 @@ void ClientActor::tick() {
       iVar2 = stub_NavigationPath_noPath();
       if (iVar2 != 0) {
         stub_NavigationPath_clearPathEntity(fld_0xbc_u32());
-        ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x24c)))(this,1);
+        this->setCanControl((bool)(1));
       }
       stub_ScopedPerfSampler_ScopedPerfSampler(auStack_20, iRam00d50ab4 + 0xd50a02, iRam00d50ab8 + 0xd50a04, iRam00d50abc + 0xd50a00, 0x1fb);
       stub_NavigationPath_tick(fld_0xbc_u32());
       stub_ScopedPerfSampler_ScopedPerfSampler(auStack_20);
     }
     if ((((char)fld_0xe8_u32() == '\0') && (iVar2 = isInWater(), iVar2 != 0)) &&
-       (iVar2 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0xb4)))(this), iVar2 == 0)) {
-      ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x114)))(this);
+       (iVar2 = this->isDead(), iVar2 == 0)) {
+      this->onEnterWater();
     }
     uVar1 = isInWater();
     fld_0x3a_u32() = uVar1;
@@ -2397,11 +2397,11 @@ void ClientActor::fall(float f1) {
   }
   iVar2 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x140)))(this);
   if ((iVar2 == 5) && (iVar2 = (__asf(uVar1) > __asf(uRam00d50db0)), iVar2 != 0)) {
-    uVar4 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x274)))(this);
+    uVar4 = this->getFallHurtRate();
     uVar1 = __fb(__asf(uVar1) * __asf(uVar4));
     iVar2 = get_lua_const();
     uVar1 = stub_func_0x01884ef8(uVar1,*(uint32_t *)(iVar2 + 0xa8));
-    uVar4 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x270)))(this);
+    uVar4 = this->getFallHurtSubtract();
     uVar1 = stub_func_0x01884ef8(uVar1,uVar4);
     iVar2 = get_lua_const();
     uVar4 = __fb((float)(int32_t)__w32(*(uint32_t *)(iVar2 + 0x24)));
@@ -2411,11 +2411,11 @@ void ClientActor::fall(float f1) {
     uVar1 = __fb(__asf(uVar1) * __asf(uVar5));
   }
   else {
-    uVar4 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x274)))(this);
+    uVar4 = this->getFallHurtRate();
     uVar1 = __fb(__asf(uVar1) * __asf(uVar4));
     iVar2 = get_lua_const();
     uVar1 = stub_func_0x01884ef8(uVar1,*(uint32_t *)(iVar2 + 0xa8));
-    uVar4 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x270)))(this);
+    uVar4 = this->getFallHurtSubtract();
     uVar1 = stub_func_0x01884ef8(uVar1,uVar4);
     iVar2 = get_lua_const();
     uVar4 = __fb((float)(int32_t)__w32(*(uint32_t *)(iVar2 + 0x24)));
@@ -2426,7 +2426,7 @@ void ClientActor::fall(float f1) {
   if (iVar2 == 0) {
     return;
   }
-  iVar2 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x4c)))(this);
+  iVar2 = this->needWalkEffects();
   if (iVar2 == 0) {
     return;
   }
@@ -3274,10 +3274,10 @@ int ClientActor::findRiddenIndex(uintptr_t p1) {
   int iVar2;
   uint64_t uVar3;
 
-  if ((__b_p1 != 0) && (iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x204)))(), 0 < iVar1)) {
+  if ((__b_p1 != 0) && (iVar1 = this->getNumRiddenPos(), 0 < iVar1)) {
     iVar2 = 0;
     do {
-      uVar3 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x1fc)))(this,iVar2);
+      uVar3 = this->getRiddenByActorID((int)(iVar2));
       if ((*(int *)(__b_p1 + 0xe0) == (int)uVar3) &&
          (*(int *)(__b_p1 + 0xe4) == (int)((uint64_t)uVar3 >> 0x20))) {
         return iVar2;
@@ -3312,7 +3312,7 @@ void ClientActor::clearRiddenActor(uintptr_t v1, uintptr_t v2, uintptr_t v3) {
   int iVar2;
   int iVar3;
 
-  iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x204)))();
+  iVar1 = this->getNumRiddenPos();
   iVar2 = 0;
   if (0 < iVar1) {
     do {
@@ -3346,7 +3346,7 @@ int ClientActor::findEmptyRiddenIndex(int n1) {
   int iVar1;
   int iVar2;
 
-  iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x204)))();
+  iVar1 = this->getNumRiddenPos();
   if (((iVar1 <= n1) || (n1 < 0)) ||
      (iVar2 = getRiddenByActor(n1), iVar2 != 0)) {
     n1 = 0;
@@ -3670,30 +3670,30 @@ int ClientActor::mountActor(ClientActor *p1, bool b2, int n3) {
   stub_Ogre_LogMessage(iRam00d5228c + 0xd5203e, n3);
   iVar1 = getRidingActor();
   if (((fld_0x38_i32() == __fldd((uintptr_t)__b_p1, (0x38) * 4)) && (fld_0x3c_i32() == __fldd((uintptr_t)__b_p1, (0x39) * 4)))
-     && (iVar4 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x240)))(__b_p1), iVar4 != iRam00d5229c)) {
+     && (iVar4 = ((ClientActor *)__b_p1)->getDefID(), iVar4 != iRam00d5229c)) {
     if (iVar7 != 0) {
       return 0;
     }
-    iVar8 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x204)))(__b_p1);
+    iVar8 = ((ClientActor *)__b_p1)->getNumRiddenPos();
     if (iVar8 < 2) {
       return 0;
     }
-    uVar9 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x1fc)))(__b_p1,1);
+    uVar9 = ((ClientActor *)__b_p1)->getRiddenByActorID((int)(1));
     if (fld_0xe0_i32() != (int)uVar9) {
       return 0;
     }
     if (fld_0xe4_i32() != (int)((uint64_t)uVar9 >> 0x20)) {
       return 0;
     }
-    lVar10 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x1fc)))(__b_p1,0);
+    lVar10 = ((ClientActor *)__b_p1)->getRiddenByActorID((int)(0));
     if (lVar10 == 0) {
-      ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x200)))(__b_p1,0,1);
-      ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x200)))(__b_p1,this,0);
+      ((ClientActor *)__b_p1)->setRiddenByActor((uintptr_t)(0), (int)(1));
+      ((ClientActor *)__b_p1)->setRiddenByActor((uintptr_t)(this), (int)(0));
       return 1;
     }
     return 0;
   }
-  if ((-1 < n3) || (iVar7 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x240)))(__b_p1), iVar7 != iRam00d5229c))
+  if ((-1 < n3) || (iVar7 = ((ClientActor *)__b_p1)->getDefID(), iVar7 != iRam00d5229c))
   goto LAB_00d5205e;
   iStack_38 = -1;
   iStack_34 = -1;
@@ -3723,7 +3723,7 @@ LAB_00d52224:
   stub_Ogre_LogSetCurParam(iRam00d522b0 + 0xd52236, uRam00d522b4, 2);
   stub_Ogre_LogMessage(iRam00d522b8 + 0xd52242, iStack_38, iStack_34, iStack_30, n3);
 LAB_00d5205e:
-  iVar8 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x1f0)))(__b_p1,n3);
+  iVar8 = ((ClientActor *)__b_p1)->findEmptyRiddenIndex((int)(n3));
   if (iVar8 < 0) {
     return 0;
   }
@@ -3735,7 +3735,7 @@ LAB_00d5205e:
   iVar7 = __fldd((uintptr_t)__b_p1, (0x39) * 4);
   fld_0x38_i32() = __fldd((uintptr_t)__b_p1, (0x38) * 4);
   fld_0x3c_i32() = iVar7;
-  ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x200)))(__b_p1,this,iVar8);
+  ((ClientActor *)__b_p1)->setRiddenByActor((uintptr_t)(this), (int)(iVar8));
   return 1;
 }
 
@@ -4741,7 +4741,7 @@ void ClientActor::onDie() {
     stub_ObserverEvent_SetData_EventObj(aiStack_1d0, iVar2, iVar6, iVar8);
     stub_ObserverEvent_SetData_ToObj(aiStack_1d0, extraout_r1, iVar4, iVar5);
     stub_ObserverEvent_SetData_Hurt(aiStack_1d0, 0);
-    uVar3 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x240)))(this);
+    uVar3 = this->getDefID();
     stub_ObserverEvent_SetData_Actor(aiStack_1d0, uVar3);
     puVar7 = *(uint32_t **)(iRam00d53514 + 0xd53420);
     stub_ObserverEventManager_OnTriggerEvent(*puVar7, iRam00d53518 + 0xd53424, aiStack_1d0);
@@ -4782,7 +4782,7 @@ void ClientActor::onDie() {
     ((FnPtr_t)(*(void **)(*(int *)fld_0xb0_u32() + 0x14)))();
   }
   if (fld_0x38_u32() != 0 || fld_0x3c_u32() != 0) {
-    ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x110)))(this,0,0,0xffffffff);
+    this->mountActor((ClientActor *)(0), (bool)(0), (int)(0xffffffff));
   }
   setNeedClear(0);
   return;
@@ -4809,7 +4809,7 @@ void ClientActor::ActorCreateOnTrigger(int n1, int n2) {
     stub_ObserverEvent_SetData_EventObj(aiStack_e8, extraout_r1, (int)uVar4, (int)((uint64_t)uVar4 >> 0x20));
     stub_ObserverEvent_SetData_ToObj(aiStack_e8, extraout_r1_00, 0xffffffff, 0xffffffff);
     stub_ObserverEvent_SetData_Hurt(aiStack_e8, 0);
-    uVar2 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x240)))(this);
+    uVar2 = this->getDefID();
     stub_ObserverEvent_SetData_Actor(aiStack_e8, uVar2);
     stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)(iRam00d535bc + 0xd53594), iRam00d535c0 + 0xd53598, aiStack_e8);
     aiStack_e8[0] = iVar1 + 8;
@@ -4867,12 +4867,12 @@ void ClientActor::ActorDamageOnTrigger(uintptr_t p1, int n2, int n3) {
       stub_ObserverEvent_SetData_EventObj(aiStack_1d8, extraout_r1_03, iVar2, iVar6);
       stub_ObserverEvent_SetData_ToObj(aiStack_1d8, extraout_r1_04, iVar1, iVar5);
       stub_ObserverEvent_SetData_Hurt(aiStack_1d8, 0);
-      uVar4 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x240)))(__b_p1);
+      uVar4 = ((ClientActor *)__b_p1)->getDefID();
       stub_ObserverEvent_SetData_Actor(aiStack_1d8, uVar4);
       ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x140)))(this);
       iVar1 = isTriggerCreatureType();
       if (iVar1 != 0) {
-        uVar4 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x240)))(this);
+        uVar4 = this->getDefID();
         stub_ObserverEvent_SetData_TargetActorID(aiStack_1d8, uVar4);
       }
       puVar9 = *(uint32_t **)(iVar8 + iRam00d53914);
@@ -4886,18 +4886,18 @@ void ClientActor::ActorDamageOnTrigger(uintptr_t p1, int n2, int n3) {
       stub_ObserverEvent_SetData_EventObj(aiStack_100, extraout_r1_05, iVar1, iVar5);
       stub_ObserverEvent_SetData_ToObj(aiStack_100, extraout_r1_06, iVar8, iVar2);
       stub_ObserverEvent_SetData_Hurt(aiStack_100, n2);
-      uVar4 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x240)))(__b_p1);
+      uVar4 = ((ClientActor *)__b_p1)->getDefID();
       stub_ObserverEvent_SetData_Actor(aiStack_100, uVar4);
       ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x140)))(this);
       iVar8 = isTriggerCreatureType();
       if (iVar8 != 0) {
-        uVar4 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x240)))(this);
+        uVar4 = this->getDefID();
         stub_ObserverEvent_SetData_TargetActorID(aiStack_100, uVar4);
       }
       stub_ObserverEventManager_OnTriggerEvent(*puVar9, iRam00d53924 + 0xd538c8, aiStack_100);
     }
     else {
-      piVar3 = (int *)((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x250)))(__b_p1);
+      piVar3 = (int *)((ClientActor *)__b_p1)->getShootingActor();
       if (piVar3 == (int *)0x0) {
         return;
       }
@@ -4917,7 +4917,7 @@ void ClientActor::ActorDamageOnTrigger(uintptr_t p1, int n2, int n3) {
       ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x140)))(this);
       iVar1 = isTriggerCreatureType();
       if (iVar1 != 0) {
-        uVar4 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x240)))(this);
+        uVar4 = this->getDefID();
         stub_ObserverEvent_SetData_TargetActorID(aiStack_1d8, uVar4);
       }
       puVar9 = *(uint32_t **)(iVar8 + iRam00d53914);
@@ -4936,7 +4936,7 @@ void ClientActor::ActorDamageOnTrigger(uintptr_t p1, int n2, int n3) {
       ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x140)))(this);
       iVar8 = isTriggerCreatureType();
       if (iVar8 != 0) {
-        uVar4 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x240)))(this);
+        uVar4 = this->getDefID();
         stub_ObserverEvent_SetData_TargetActorID(aiStack_100, uVar4);
       }
       stub_ObserverEventManager_OnTriggerEvent(*puVar9, iRam00d5391c + 0xd53790, aiStack_100);
@@ -5295,7 +5295,7 @@ void ClientActor::leaveWorld(bool b1) {
     ((World *)(uintptr_t)(fld_0x90_u32()))->untrackActor((uintptr_t)(this));
     setToAttackTarget(0);
     setBeHurtTarget(0);
-    ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x1ec)))(this,0);
+    this->setRidingActor((uintptr_t)(0));
     ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x1f8)))(this);
     if (fld_0x70_u32() != 0) {
       stub_ActorBody_onLeaveWorld();
@@ -7151,11 +7151,11 @@ void ClientActor::checkCollideOnTrigger(uintptr_t p1) {
   if (__b_p1 == 0) {
     return;
   }
-  iVar1 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0xb4)))(__b_p1);
+  iVar1 = ((ClientActor *)__b_p1)->isDead();
   if (iVar1 != 0) {
     return;
   }
-  iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0xb4)))(this);
+  iVar1 = this->isDead();
   if (iVar1 != 0) {
     return;
   }
@@ -7206,12 +7206,12 @@ void ClientActor::checkCollideOnTrigger(uintptr_t p1) {
     stub_ObserverEvent_SetData_EventObj(&uStack_100, extraout_r1_00, iVar1, iVar7);
     stub_ObserverEvent_SetData_ToObj(&uStack_100, extraout_r1_01, uVar8, iVar10);
     stub_ObserverEvent_SetData_Hurt(&uStack_100, 0);
-    uVar3 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x240)))(this);
+    uVar3 = this->getDefID();
     stub_ObserverEvent_SetData_Actor(&uStack_100, uVar3);
     ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x140)))(__b_p1);
     iVar1 = isTriggerCreatureType();
     if (iVar1 != 0) {
-      uVar3 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x240)))(__b_p1);
+      uVar3 = ((ClientActor *)__b_p1)->getDefID();
       stub_ObserverEvent_SetData_TargetActorID(&uStack_100, uVar3);
     }
     stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)(iVar11 + iRam00d5773c), iRam00d57748 + 0xd57698, &uStack_100);
@@ -7948,7 +7948,7 @@ void ClientActor::setBindInfo(int64_t v1, uintptr_t p2, bool b3, uintptr_t v4, u
   if ((int *)fld_0x90_u32() != 0) {
     uVar1 = ((FnPtr_t)(*(void **)(*(int *)fld_0x90_u32() + 8)))();
     if (uVar1 <= v5) {
-      ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x22c)))(this);
+      this->setUnbindPos();
       if (-(b3 >> 0x1f) == 0) {
         fld_0xf0_u32() = __b_p2;
         fld_0xf4_u32() = b3;
@@ -8095,7 +8095,7 @@ void ClientActor::beHurtOnTrigger(float f1) {
       stub_ObserverEvent_SetData_EventObj(aiStack_1d8, aiStack_1d8[0], iVar7, iVar9, uVar6, iVar1);
       stub_ObserverEvent_SetData_ToObj(aiStack_1d8, extraout_r1, iVar10, iVar11);
       stub_ObserverEvent_SetData_Hurt(aiStack_1d8, uVar3);
-      uVar3 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x240)))(this);
+      uVar3 = this->getDefID();
       stub_ObserverEvent_SetData_Actor(aiStack_1d8, uVar3);
       puVar8 = *(uint32_t **)(iVar12 + iRam00d58be0);
       stub_ObserverEventManager_OnTriggerEvent(*puVar8, iRam00d58be4 + 0xd58a84, aiStack_1d8);
@@ -8189,7 +8189,7 @@ void ClientActor::tryMoveTo(int n1, int n2, int n3, float f4, bool b5, bool b6, 
   }
   iVar1 = stub_NavigationPath_tryMoveTo(fld_0xbc_u32(), n1, n2, n3, __v_f4, 0xffffffff, 0xffffffff, uVar6);
   if (iVar1 != 0) {
-    ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x24c)))(this,b5);
+    this->setCanControl((bool)(b5));
   }
   if (b6 != '\0') {
     if ((**(int **)(iVar5 + iRam00d58d9c) != 0) && (iVar1 = stub_WorldManager_isRemote(), iVar1 == 0)) {

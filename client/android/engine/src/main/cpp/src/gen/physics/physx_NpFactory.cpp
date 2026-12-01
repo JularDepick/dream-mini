@@ -408,6 +408,7 @@ void physx::NpFactory::release()
 }
 
 // ---- add* / on*Release ----
+// ---- addAggregate @ 0x012de890
 void physx::NpFactory::addAggregate(physx::PxAggregate* p, bool lock)
 {
   if (p == 0)
@@ -426,6 +427,7 @@ void physx::NpFactory::addAggregate(physx::PxAggregate* p, bool lock)
   }
 }
 
+// ---- addArticulation @ 0x012dec88
 void physx::NpFactory::addArticulation(physx::PxArticulationBase* p, bool lock)
 {
   if (p == 0)
@@ -444,6 +446,7 @@ void physx::NpFactory::addArticulation(physx::PxArticulationBase* p, bool lock)
   }
 }
 
+// ---- addConstraint @ 0x012df188
 void physx::NpFactory::addConstraint(physx::PxConstraint* p, bool lock)
 {
   if (p == 0)
@@ -462,6 +465,7 @@ void physx::NpFactory::addConstraint(physx::PxConstraint* p, bool lock)
   }
 }
 
+// ---- addRigidDynamic @ 0x012df580
 void physx::NpFactory::addRigidDynamic(physx::PxRigidDynamic* p, bool lock)
 {
   if (p == 0)
@@ -480,6 +484,7 @@ void physx::NpFactory::addRigidDynamic(physx::PxRigidDynamic* p, bool lock)
   }
 }
 
+// ---- addRigidStatic @ 0x012df700
 void physx::NpFactory::addRigidStatic(physx::PxRigidStatic* p, bool lock)
 {
   if (p == 0)
@@ -498,6 +503,7 @@ void physx::NpFactory::addRigidStatic(physx::PxRigidStatic* p, bool lock)
   }
 }
 
+// ---- addShape @ 0x012e00e4
 void physx::NpFactory::addShape(physx::PxShape* p, bool lock)
 {
   if (p == 0)
@@ -516,6 +522,7 @@ void physx::NpFactory::addShape(physx::PxShape* p, bool lock)
   }
 }
 
+// ---- onActorRelease @ 0x012d5194
 void physx::NpFactory::onActorRelease(physx::PxActor* p)
 {
   physx::shdfnd::MutexImpl* m = ensureMutex(mTrackingMutex);
@@ -530,6 +537,7 @@ void physx::NpFactory::onActorRelease(physx::PxActor* p)
   }
 }
 
+// ---- onAggregateRelease @ 0x012d5890
 void physx::NpFactory::onAggregateRelease(physx::PxAggregate* p)
 {
   physx::shdfnd::MutexImpl* m = ensureMutex(mTrackingMutex);
@@ -544,6 +552,7 @@ void physx::NpFactory::onAggregateRelease(physx::PxAggregate* p)
   }
 }
 
+// ---- onArticulationRelease @ 0x012d54d8
 void physx::NpFactory::onArticulationRelease(physx::PxArticulationBase* p)
 {
   physx::shdfnd::MutexImpl* m = ensureMutex(mTrackingMutex);
@@ -558,6 +567,7 @@ void physx::NpFactory::onArticulationRelease(physx::PxArticulationBase* p)
   }
 }
 
+// ---- onConstraintRelease @ 0x012d5764
 void physx::NpFactory::onConstraintRelease(physx::PxConstraint* p)
 {
   physx::shdfnd::MutexImpl* m = ensureMutex(mTrackingMutex);
@@ -572,6 +582,7 @@ void physx::NpFactory::onConstraintRelease(physx::PxConstraint* p)
   }
 }
 
+// ---- onShapeRelease @ 0x012d5270
 void physx::NpFactory::onShapeRelease(physx::PxShape* p)
 {
   physx::shdfnd::MutexImpl* m = ensureMutex(mTrackingMutex);

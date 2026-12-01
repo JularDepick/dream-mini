@@ -23,8 +23,10 @@ void AICombine::continueRun()
 {
 }
 
+// ---- start @ 006a80e0
 void AICombine::start()
 {
+  return;
 }
 
 void AICombine::reset()
@@ -35,22 +37,26 @@ void AICombine::update()
 {
 }
 
+// ---- canInterruptInteract @ 006a80dc
 undefined4 AICombine::canInterruptInteract()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- canInterruptedByInteract @ 006a80d8
 undefined4 AICombine::canInterruptedByInteract()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void AICombine::SpawnMobOnPos(ClientMob*, ClientMob*, int)
 {
 }
 
-void AICombine::callback(ClientMob*)
+// ---- callback @ 006a80e4
+void AICombine::callback(ClientMob* arg1)
 {
+  return;
 }
 
 void AICombine::spawnMob(ClientMob*)

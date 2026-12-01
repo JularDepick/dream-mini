@@ -15,14 +15,16 @@ undefined4 MapEditCmdPaste::Excute(MAP_EDIT_PARAM*, MAP_EDIT_POS*, _cg_tmpl_std_
   return (undefined4)0;
 }
 
+// ---- Revoke @ 00df650c
 undefined4 MapEditCmdPaste::Revoke()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- Recover @ 00df6510
 undefined4 MapEditCmdPaste::Recover()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 static_assert(sizeof(MapEditCmdPaste_layout32) == 4, "sizeof mismatch for MapEditCmdPaste");

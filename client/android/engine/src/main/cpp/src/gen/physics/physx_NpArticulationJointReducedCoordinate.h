@@ -62,8 +62,9 @@ public:
   unsigned char mDriveVelocityData[0x18]; // +0xf8..+0x10f 每轴 1 个 float
   float mFrictionCoefficient;         // +0x110
   unsigned char mUnk0114[6];          // +0x114..+0x119
-  unsigned char mMotion[9];           // +0x11a..+0x122
-  unsigned char mUnk0123[3];          // +0x123..+0x125
+  unsigned char mMotion[6];           // +0x11a..+0x11f 每轴 1 字节
+  float mMaxJointVelocity;            // +0x120 (此前被 mMotion[9] 覆盖, getMaxJointVelocity 访问该偏移)
+  unsigned char _pad_0124[2];         // +0x124..+0x125
   unsigned char mJointType;           // +0x126
   unsigned char mUnk0127[0x79];       // +0x127..+0x19f
 };

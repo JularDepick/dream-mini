@@ -264,7 +264,7 @@ void ActorSavagePriest::tick() {
   }
   if (((char)fld_0x2e8_u32() != '\0') &&
      (iVar1 = fld_0x2ec_u32(), fld_0x2ec_u32() = iVar1 + -1, iVar1 + -1 < 1)) {
-    ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x98)))(this);
+    this->onDie();
   }
 }
 

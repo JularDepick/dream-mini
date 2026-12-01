@@ -2,6 +2,10 @@
 // class: physx::Cct::CharacterControllerManager
 #include "gen/physics/physx_Cct_CharacterControllerManager.h"
 
+#include "gen/physics/physx_ptr_slot.h"
+
+#include <stddef.h>
+
 physx::Cct::CharacterControllerManager::CharacterControllerManager()
 {
 }
@@ -18,14 +22,16 @@ void physx::Cct::CharacterControllerManager::release()
 {
 }
 
+// ---- getScene @ 0x013f9c88 ----
 undefined4 physx::Cct::CharacterControllerManager::getScene()
 {
-  return (undefined4)0;
+  return mScene;
 }
 
+// ---- getNbControllers @ 0x013f9c90 ----
 undefined4 physx::Cct::CharacterControllerManager::getNbControllers()
 {
-  return (undefined4)0;
+  return mNbControllers;
 }
 
 void physx::Cct::CharacterControllerManager::getController(unsigned int)
@@ -50,9 +56,10 @@ void physx::Cct::CharacterControllerManager::setDebugRenderingFlags(_cg_tmpl_phy
 {
 }
 
+// ---- getNbObstacleContexts @ 0x013f9c98 ----
 undefined4 physx::Cct::CharacterControllerManager::getNbObstacleContexts()
 {
-  return (undefined4)0;
+  return mNbObstacleContexts;
 }
 
 undefined4 physx::Cct::CharacterControllerManager::getObstacleContext(unsigned int)
@@ -69,20 +76,29 @@ void physx::Cct::CharacterControllerManager::computeInteractions(float, physx::P
 {
 }
 
-void physx::Cct::CharacterControllerManager::setTessellation(bool, float)
+// ---- setTessellation @ 0x013f9ca0 ----
+void physx::Cct::CharacterControllerManager::setTessellation(bool tessellation, float scale)
 {
+  mTessellation = tessellation;
+  mTessellationScale = scale;
 }
 
-void physx::Cct::CharacterControllerManager::setOverlapRecoveryModule(bool)
+// ---- setOverlapRecoveryModule @ 0x013f9cac ----
+void physx::Cct::CharacterControllerManager::setOverlapRecoveryModule(bool enabled)
 {
+  mOverlapRecovery = enabled;
 }
 
-void physx::Cct::CharacterControllerManager::setPreciseSweeps(bool)
+// ---- setPreciseSweeps @ 0x013f9cb4 ----
+void physx::Cct::CharacterControllerManager::setPreciseSweeps(bool enabled)
 {
+  mPreciseSweeps = enabled;
 }
 
-void physx::Cct::CharacterControllerManager::setPreventVerticalSlidingAgainstCeiling(bool)
+// ---- setPreventVerticalSlidingAgainstCeiling @ 0x013f9cbc ----
+void physx::Cct::CharacterControllerManager::setPreventVerticalSlidingAgainstCeiling(bool enabled)
 {
+  mPreventVerticalSliding = enabled;
 }
 
 void physx::Cct::CharacterControllerManager::shiftOrigin(physx::PxVec3 const&)
@@ -105,9 +121,10 @@ void physx::Cct::CharacterControllerManager::onRelease_vt22(physx::PxBase const*
 {
 }
 
+// ---- getControllers @ 0x013fbe60 ----
 undefined4 physx::Cct::CharacterControllerManager::getControllers()
 {
-  return (undefined4)0;
+  return mControllers;
 }
 
 void physx::Cct::CharacterControllerManager::onObstacleAdded(unsigned int, physx::PxObstacleContext const*)

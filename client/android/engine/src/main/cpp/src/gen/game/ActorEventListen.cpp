@@ -18,9 +18,10 @@ void ActorEventListen::OnEvent(char const*, ObserverEvent const*)
 {
 }
 
+// ---- Init @ 00d8ff60
 undefined4 ActorEventListen::Init()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void ActorEventListen::RegEvent(char const*)

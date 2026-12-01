@@ -19,7 +19,7 @@ public:
   // ---- non-virtual member functions ----
   void addTraceRouteIpToList(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00b03420
   void onGetOneTraceItem(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x00b032bc
-  void onGetTraceRoute(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x00b03290
+  void onGetTraceRoute(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, int);  // 0x00b03290
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[6];
   unsigned char f000a_u8;  // certain

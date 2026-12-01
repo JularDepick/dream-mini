@@ -24,9 +24,12 @@ public:
   unsigned int f0020_u32;  // guess
   unsigned char _pad_0024[4];
   unsigned int f0028_u32;  // guess
-  unsigned char _pad_002c[20];
+  unsigned char _pad_002c[8];
+  unsigned int f0034_u32;  // 真字段: 反编译体访问 0x34
+  unsigned char _pad_0038[4];
+  unsigned int f003c_u32;  // 真字段: 反编译体访问 0x3c
   unsigned int f0040_u32;  // high
-  unsigned char _pad_0044[4];
+  unsigned int f0044_u32;  // 真字段: 反编译体访问 0x44
   unsigned int f0048_u32;  // high
   unsigned int f004c_u32;  // high
   unsigned int f0050_u32;  // high

@@ -15,14 +15,16 @@ undefined4 MapEditCmdFill::Excute(MAP_EDIT_PARAM*, MAP_EDIT_POS*, _cg_tmpl_std_v
   return (undefined4)0;
 }
 
+// ---- Revoke @ 00df55d0
 undefined4 MapEditCmdFill::Revoke()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- Recover @ 00df55d4
 undefined4 MapEditCmdFill::Recover()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 static_assert(sizeof(MapEditCmdFill_layout32) == 4, "sizeof mismatch for MapEditCmdFill");

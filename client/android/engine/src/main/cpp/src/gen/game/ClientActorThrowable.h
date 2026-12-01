@@ -34,7 +34,10 @@ public:
   unsigned int f00a8_u32;  // certain
   unsigned char _pad_00ac[4];
   unsigned int f00b0_u32;  // certain
-  unsigned char _pad_00b4[260];
+  unsigned char _pad_00b4[100];
+  unsigned int f0118_u32;  // 真字段: 反编译体访问 0x118
+  unsigned int f011c_u32;  // 真字段: 反编译体访问 0x11c
+  unsigned char _pad_0120[152];
   unsigned int f01b8_u32;  // certain
   unsigned int f01bc_u32;  // certain
   unsigned int f01c0_u32;  // certain

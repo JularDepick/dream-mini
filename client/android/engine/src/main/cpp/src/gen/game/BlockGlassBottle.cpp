@@ -28,14 +28,16 @@ void BlockGlassBottle::onBlockDestroyedBy(World*, WCoord const&, int, BLOCK_DEST
 {
 }
 
+// ---- getDrawType @ 00db4108
 undefined4 BlockGlassBottle::getDrawType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
+// ---- baseTexNeed4BitAlpha @ 00db4104
 undefined4 BlockGlassBottle::baseTexNeed4BitAlpha()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockGlassBottle::getInitialDataOnPlaced(long long, WCoord const&)

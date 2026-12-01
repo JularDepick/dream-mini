@@ -51,9 +51,10 @@ int google::protobuf::MethodDescriptorProto::SerializeWithCachedSizesToArray(uns
   return (int)0;
 }
 
+// ---- GetCachedSize @ 0x0164bbbc (4 字节)
 undefined4 google::protobuf::MethodDescriptorProto::GetCachedSize() const
 {
-  return (undefined4)0;
+  return (undefined4)f000c_u32;
 }
 
 void google::protobuf::MethodDescriptorProto::CopyFrom(google::protobuf::Message const&)
@@ -66,11 +67,14 @@ void google::protobuf::MethodDescriptorProto::MergeFrom(google::protobuf::Messag
 
 
 
-void google::protobuf::MethodDescriptorProto::SetCachedSize(int) const
+// ---- SetCachedSize @ 0x0164c068 (6 字节)
+void google::protobuf::MethodDescriptorProto::SetCachedSize(int size) const
 {
+  *const_cast<unsigned int *>(&f000c_u32) = (unsigned int)size;
 }
 
 
+// ---- GetMetadata @ 0x0164c468
 google::protobuf::Metadata google::protobuf::MethodDescriptorProto::GetMetadata() const
 {
   return google::protobuf::Metadata();
@@ -96,8 +100,19 @@ void google::protobuf::MethodDescriptorProto::SharedDtor()
 {
 }
 
-void google::protobuf::MethodDescriptorProto::Swap(google::protobuf::MethodDescriptorProto*)
+// ---- Swap @ 0x0164ea14 (原库体: 同址直接返回, 否则逐字段交换)
+void google::protobuf::MethodDescriptorProto::Swap(google::protobuf::MethodDescriptorProto* other)
 {
+  if (other != this)
+  {
+    std::swap(f0004_u32, other->f0004_u32);
+    std::swap(f0008_u32, other->f0008_u32);
+    std::swap(f000c_u32, other->f000c_u32);
+    std::swap(f0010_ptr, other->f0010_ptr);
+    std::swap(f0014_ptr, other->f0014_ptr);
+    std::swap(f0018_ptr, other->f0018_ptr);
+    std::swap(f001c_ptr, other->f001c_ptr);
+  }
 }
 
 int google::protobuf::MethodDescriptorProto::default_instance()

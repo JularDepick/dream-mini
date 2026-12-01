@@ -52,6 +52,7 @@ bool physx::NpRigidDynamic::isKindOf(char const*)
   return (bool)0;
 }
 
+// ---- getType @ 0x012e3b5c
 undefined4 physx::NpRigidDynamic::getType() const
 {
   return 1;
@@ -184,6 +185,7 @@ void physx::NpRigidDynamic::setLinearDamping(float)
 {
 }
 
+// ---- getLinearDamping @ 0x012e43d4
 float physx::NpRigidDynamic::getLinearDamping() const
 {
   if ((mFlags & 4u) != 0)
@@ -202,6 +204,7 @@ void physx::NpRigidDynamic::setAngularDamping(float)
 {
 }
 
+// ---- getAngularDamping @ 0x012e43f4
 float physx::NpRigidDynamic::getAngularDamping() const
 {
   if ((mFlags & 8u) != 0)
@@ -320,6 +323,7 @@ undefined4 physx::NpRigidDynamic::getKinematicTarget(physx::PxTransform&)
   return (undefined4)0;
 }
 
+// ---- isSleeping @ 0x012e3b64
 bool physx::NpRigidDynamic::isSleeping() const
 {
   return mSleeping != 0;
@@ -329,6 +333,7 @@ void physx::NpRigidDynamic::setSleepThreshold(float)
 {
 }
 
+// ---- getSleepThreshold @ 0x012e3b74
 float physx::NpRigidDynamic::getSleepThreshold() const
 {
   if ((mFlags & 0x40u) == 0)
@@ -342,6 +347,7 @@ void physx::NpRigidDynamic::setStabilizationThreshold(float)
 {
 }
 
+// ---- getStabilizationThreshold @ 0x012e3b8c
 float physx::NpRigidDynamic::getStabilizationThreshold() const
 {
   if ((mFlags & 0x1000u) == 0)
@@ -367,6 +373,7 @@ void physx::NpRigidDynamic::setWakeCounter(float)
 {
 }
 
+// ---- getWakeCounter @ 0x012e3ba4
 float physx::NpRigidDynamic::getWakeCounter() const
 {
   return mWakeCounter;
@@ -384,6 +391,7 @@ void physx::NpRigidDynamic::setSolverIterationCounts(unsigned int, unsigned int)
 {
 }
 
+// ---- getSolverIterationCounts @ 0x012e3bac
 void physx::NpRigidDynamic::getSolverIterationCounts(unsigned int& minCount, unsigned int& maxCount) const
 {
   unsigned short counts;
@@ -399,6 +407,7 @@ void physx::NpRigidDynamic::getSolverIterationCounts(unsigned int& minCount, uns
   minCount = counts & 0xffu;
 }
 
+// ---- getContactReportThreshold @ 0x012e3bd4
 float physx::NpRigidDynamic::getContactReportThreshold() const
 {
   if ((mFlags & 0x100u) == 0)

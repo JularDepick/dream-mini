@@ -3,6 +3,7 @@
 #include "gen/game/BlockRepairTable.h"
 #include "gen/types.h"
 #include "gen/game/BaseSection.h"
+#include "gen/game/SectionMesh.h"
 #include "gen/game/BlockGeomTemplate.h"
 #include "gen/game/ClientActor.h"
 #include "gen/game/ModelBlockMaterial.h"
@@ -196,7 +197,7 @@ void BlockRepairTable::createBlockMesh(BaseSection* p1, WCoord const& p2, Sectio
   if (iVar6 != 3) {
     iVar6 = iVar6 * 4 + ((uintptr_t)this);
     uVar4 = *(uint32_t *)(iVar6 + 0xa8);
-    uVar2 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p3, 0) + 0x78)))(__b_p3,uVar4,0);
+    uVar2 = p3->getSubMesh((RenderBlockMaterial*)(uVar4), (bool)(0));
     reinterpret_cast<BaseSection *>(__b_p1)->getBlockVertexLight((*(WCoord *)(uintptr_t)(__b_p2)), (float *)(uintptr_t)(&uStack_e8));
     uStack_4c = 0;
     uStack_4b = 0;

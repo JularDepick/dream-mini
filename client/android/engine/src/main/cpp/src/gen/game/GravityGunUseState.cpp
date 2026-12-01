@@ -23,8 +23,10 @@ undefined4 GravityGunUseState::update(float)
   return (undefined4)0;
 }
 
+// ---- doBeforeLeaving @ 00dfcf98
 void GravityGunUseState::doBeforeLeaving()
 {
+  return;
 }
 
 static_assert(sizeof(GravityGunUseState_layout32) == 44, "sizeof mismatch for GravityGunUseState");

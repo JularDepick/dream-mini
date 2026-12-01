@@ -30,7 +30,10 @@ public:
   unsigned int f0004_u32;  // certain
   unsigned int f0008_u32;  // certain
   // f000c_unknown: width unknown (guess)
-  unsigned char _pad_000c[19];
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
+  unsigned int f0010_u32;  // 真字段: 反编译体访问 0x10
+  unsigned int f0014_u32;  // 真字段: 反编译体访问 0x14
+  unsigned char _pad_0018[7];
   // f001f_unknown: width unknown (guess)
   unsigned char _pad_001f[93];
   // f007c_unknown: width unknown (guess)

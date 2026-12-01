@@ -29,7 +29,8 @@ public:
   void getContainersVec(_cg_tmpl_std_vector_WorldContainer_std_allocator_WorldContainer);  // 0x00d8d9b8
   void removeContainer(WorldContainer*);  // 0x00d8d81c
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[16];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
+  unsigned char _pad_0008[12];
   // f0014_unknown: width unknown (guess)
   unsigned char _pad_0014[32];
   unsigned int f0034_ptr;  // high

@@ -14,6 +14,7 @@ Ogre::BackGameScene::~BackGameScene()
 {
 }
 
+// ---- getRTTI @ 0x00e8d100
 Ogre::RuntimeClass const* Ogre::BackGameScene::getRTTI() const
 
 {

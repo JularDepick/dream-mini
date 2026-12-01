@@ -3,7 +3,6 @@
 #include "g13_stubs.h"
 
 extern "C" intptr_t CopyMyWorldData(...) { return 0; }
-extern "C" intptr_t MyStringCpy(...) { return 0; }
 extern "C" intptr_t VectorTableLookup(...) { return 0; }
 extern "C" intptr_t WriteWorldCreateData(...) { return 0; }
 extern "C" intptr_t _param_5(...) { return 0; }

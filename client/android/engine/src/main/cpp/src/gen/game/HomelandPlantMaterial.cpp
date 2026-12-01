@@ -32,9 +32,10 @@ void HomelandPlantMaterial::createCollideData(CollisionDetect*, World*, WCoord c
 {
 }
 
+// ---- hasContainer @ 00dbdb88
 undefined4 HomelandPlantMaterial::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 HomelandPlantMaterial::createContainer(World*, WCoord const&)
@@ -42,23 +43,26 @@ undefined4 HomelandPlantMaterial::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
+// ---- getTickRandomly @ 00dbdb8c
 undefined4 HomelandPlantMaterial::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void HomelandPlantMaterial::onBlockRemoved(World*, WCoord const&, int, int)
 {
 }
 
-bool HomelandPlantMaterial::canThisPlantGrowOnThisBlockID(int)
+// ---- canThisPlantGrowOnThisBlockID @ 00dbdb94
+bool HomelandPlantMaterial::canThisPlantGrowOnThisBlockID(int arg1)
 {
-  return (bool)0;
+  return (arg1 == 0x66);
 }
 
+// ---- getMaxGrowStage @ 00dbdb90
 undefined4 HomelandPlantMaterial::getMaxGrowStage()
 {
-  return (undefined4)0;
+  return 4;
 }
 
 undefined4 HomelandPlantMaterial::newObject()

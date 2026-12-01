@@ -376,19 +376,31 @@ struct DefManager_fields {
   undefined4 f_080c;
   undefined4 f_0810;
   undefined4 f_0814;
-  unsigned char pad_0818[8];
+  unsigned char pad_0818[4];
+  undefined4 f_081c;
   undefined4 f_0820; // 4字节指针槽(原库 32 位指针)
   unsigned char pad_0824[12];
   undefined4 f_0830; // 4字节指针槽(原库 32 位指针)
-  unsigned char pad_0834[28];
+  unsigned char pad_0834[16];
+  undefined4 f_0844;
+  unsigned char pad_0848[8];
   undefined4 f_0850;
   undefined4 f_0854; // 4字节指针槽(原库 32 位指针)
   undefined4 f_0858; // 4字节指针槽(原库 32 位指针)
-  unsigned char pad_085c[4];
+  undefined4 f_085c;
   undefined4 f_0860; // 4字节指针槽(原库 32 位指针)
-  unsigned char pad_0864[44];
+  unsigned char pad_0864[4];
+  undefined4 f_0868;
+  undefined4 f_086c;
+  unsigned char pad_0870[32];
   undefined4 f_0890;
-  unsigned char pad_0894[44];
+  unsigned char pad_0894[20];
+  undefined4 f_08a8;
+  undefined4 f_08ac;
+  unsigned char pad_08b0[4];
+  undefined4 f_08b4;
+  undefined4 f_08b8;
+  unsigned char pad_08bc[4];
   undefined4 f_08c0;
   undefined4 f_08c4;
   undefined4 f_08c8;
@@ -399,11 +411,12 @@ struct DefManager_fields {
   undefined4 f_08e0;
   unsigned char pad_08e4[28];
   undefined4 f_0900; // 4字节指针槽(原库 32 位指针)
-  unsigned char pad_0904[28];
+  undefined4 f_0904;
+  unsigned char pad_0908[24];
   undefined4 f_0920; // 4字节指针槽(原库 32 位指针)
   undefined4 f_0924; // 4字节指针槽(原库 32 位指针)
   undefined4 f_0928; // 4字节指针槽(原库 32 位指针)
-  unsigned char pad_092c[4];
+  undefined4 f_092c;
   undefined4 f_0930;
   unsigned char pad_0934[28];
   undefined4 f_0950; // 4字节指针槽(原库 32 位指针)
@@ -413,29 +426,44 @@ struct DefManager_fields {
   undefined4 f_0960; // 4字节指针槽(原库 32 位指针)
   unsigned char pad_0964[12];
   undefined4 f_0970;
-  unsigned char pad_0974[16];
+  unsigned char pad_0974[8];
+  undefined4 f_097c;
+  unsigned char pad_0980[4];
   undefined4 f_0984;
   undefined4 f_0988;
   undefined4 f_098c;
   undefined4 f_0990;
   undefined4 f_0994;
-  unsigned char pad_0998[28];
+  unsigned char pad_0998[12];
+  undefined4 f_09a4;
+  undefined4 f_09a8;
+  unsigned char pad_09ac[8];
   undefined4 f_09b4;
   undefined4 f_09b8;
   undefined4 f_09bc;
   undefined4 f_09c0;
   undefined4 f_09c4;
-  unsigned char pad_09c8[28];
+  undefined4 f_09c8;
+  undefined4 f_09cc;
+  unsigned char pad_09d0[4];
+  undefined4 f_09d4;
+  undefined4 f_09d8;
+  unsigned char pad_09dc[8];
   undefined4 f_09e4;
   undefined4 f_09e8;
   undefined4 f_09ec;
   undefined4 f_09f0;
   undefined4 f_09f4;
-  unsigned char pad_09f8[24];
+  undefined4 f_09f8;
+  undefined4 f_09fc;
+  unsigned char pad_0a00[4];
+  undefined4 f_0a04;
+  undefined4 f_0a08;
+  unsigned char pad_0a0c[4];
   undefined4 f_0a10; // 4字节指针槽(原库 32 位指针)
   undefined4 f_0a14; // 4字节指针槽(原库 32 位指针)
   undefined4 f_0a18; // 4字节指针槽(原库 32 位指针)
-  unsigned char pad_0a1c[4];
+  undefined4 f_0a1c;
   undefined4 f_0a20; // 4字节指针槽(原库 32 位指针)
   unsigned char pad_0a24[28];
   undefined4 f_0a40;
@@ -445,9 +473,12 @@ struct DefManager_fields {
   undefined4 f_0a58;
   unsigned char pad_0a5c[4];
   undefined4 f_0a60;
-  unsigned char pad_0a64[28];
+  unsigned char pad_0a64[4];
+  undefined4 f_0a68;
+  unsigned char pad_0a6c[20];
   undefined4 f_0a80; // 4字节指针槽(原库 32 位指针)
-  unsigned char pad_0a84[28];
+  undefined4 f_0a84;
+  unsigned char pad_0a88[24];
   undefined4 f_0aa0;
   unsigned char pad_0aa4[12];
   undefined4 f_0ab0;
@@ -460,11 +491,16 @@ struct DefManager_fields {
   undefined4 f_0ad0;
   unsigned char pad_0ad4[28];
   undefined4 f_0af0;
-  unsigned char pad_0af4[28];
+  undefined4 f_0af4;
+  unsigned char pad_0af8[24];
   undefined4 f_0b10;
-  unsigned char pad_0b14[28];
+  unsigned char pad_0b14[4];
+  undefined4 f_0b18;
+  unsigned char pad_0b1c[20];
   undefined4 f_0b30;
-  unsigned char pad_0b34[12];
+  undefined4 f_0b34;
+  undefined4 f_0b38;
+  unsigned char pad_0b3c[4];
   undefined4 f_0b40;
   undefined4 f_0b44;
   undefined4 f_0b48;
@@ -474,7 +510,9 @@ struct DefManager_fields {
   undefined4 f_0b58;
   unsigned char pad_0b5c[4];
   undefined4 f_0b60;
-  unsigned char pad_0b64[28];
+  unsigned char pad_0b64[4];
+  undefined4 f_0b68;
+  unsigned char pad_0b6c[20];
   undefined4 f_0b80;
   unsigned char pad_0b84[28];
   undefined4 f_0ba0;
@@ -490,7 +528,9 @@ struct DefManager_fields {
   undefined4 f_0bf8;
   unsigned char pad_0bfc[4];
   undefined4 f_0c00;
-  unsigned char pad_0c04[28];
+  unsigned char pad_0c04[4];
+  undefined4 f_0c08;
+  unsigned char pad_0c0c[20];
   undefined4 f_0c20;
   unsigned char pad_0c24[16];
   undefined4 f_0c34;

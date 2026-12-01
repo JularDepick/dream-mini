@@ -317,7 +317,7 @@ void ActorGiant::tick() {
 
   ClientLiving::tick();
   iVar9 = iRam00cfab58 + 0xcfa7fe;
-  iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0xb4)))(this));
+  iVar1 = (uintptr_t)(this->isDead());
   if (iVar1 != 0) {
   }
   uVar2 = __fb((float)(int32_t)__w32(*(uint32_t *)(uintptr_t)(fld_0x328_u32() + 0x140)));
@@ -380,7 +380,7 @@ LAB_00cfa86e:
       ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x124)))(this,**(uint32_t **)(uintptr_t)(iVar9 + iRam00cfab74),1);
       ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x128)))(this,**(uint32_t **)(uintptr_t)(iVar9 + iRam00cfab78),1);
       stub_func_0x00642448(auStack_128, iRam00cfab80 + 0xcfaa08, **(uint32_t **)(uintptr_t)(iVar9 + iRam00cfab7c));
-      ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x158)))(this,auStack_128,iRam00cfab84 + 0xcfaa20,1);
+      this->changeBodyTex((uintptr_t)(auStack_128), (uintptr_t)(iRam00cfab84 + 0xcfaa20), (bool)(1));
       fld_0x324_u8() = 1;
       *(uint8_t *)(uintptr_t)((int)((uintptr_t)this) + iVar1) = 0;
       *(uint8_t *)(uintptr_t)((int)((uintptr_t)this) + iRam00cfab88) = 0;
@@ -580,7 +580,7 @@ uint32_t ActorGiant::attackedFrom(uintptr_t p1, uintptr_t p2) {
   uint32_t uVar2;
   uint32_t uVar3;
 
-  iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0xb4)))());
+  iVar1 = (uintptr_t)(this->isDead());
   if ((iVar1 == 0) && (__fldd((uintptr_t)__b_p1, 0) < 7)) {
     __fldd((uintptr_t)__b_p1, (5) * 4) = 0;
     __fldd((uintptr_t)__b_p1, (6) * 4) = 0;
@@ -750,7 +750,7 @@ uint32_t * ActorGiant::getEyePosition() {
   int iVar3;
 
   iVar3 = fld_0xa8_u32();
-  iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x15c)))(this));
+  iVar1 = (uintptr_t)(this->getEyeHeight());
   uVar2 = *(uint32_t *)(uintptr_t)(iVar3 + 0x44);
   __sret[1] = iVar1 + *(int *)(uintptr_t)(iVar3 + 0x40);
   __sret[2] = uVar2;
@@ -937,7 +937,7 @@ void ActorGiant::setTransformState(uintptr_t v1) {
       ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x128)))(this,**(uint32_t **)(uintptr_t)(iVar4 + iRam00cf83c0),1);
       stub_func_0x00642448(auStack_128, iRam00cf83c8 + 0xcf80bc, **(uint32_t **)(uintptr_t)(iVar4 + iRam00cf83c4));
     }
-    ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x158)))(this,auStack_128,iRam00cf83cc + 0xcf80d2,1);
+    this->changeBodyTex((uintptr_t)(auStack_128), (uintptr_t)(iRam00cf83cc + 0xcf80d2), (bool)(1));
     if ((char)fld_0x298_u32() == '\0') {
       if (fld_0x230_u32() == 0) {
         piVar7 = (decltype(piVar7))(uintptr_t)(((uintptr_t)this) + 0x92);
@@ -1247,7 +1247,7 @@ void ActorGiant::setAIState(uintptr_t v1) {
     uStack_14 = 0;
     uStack_10 = 0;
     uStack_c = 0;
-    ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x224)))(this,&uStack_14,0,0);
+    this->setMotionChange((uintptr_t)(&uStack_14), (bool)(0), (bool)(0));
   }
 }
 
@@ -1550,7 +1550,7 @@ void ActorGiant::tickAttackRevengeroar() {
   else if (iVar4 == 0xf) {
     if (*(char *)(uintptr_t)((int)((uintptr_t)this) + iRam00cf9384) == '\0') {
       stub_func_0x00642448(auStack_118, iRam00cf938c + 0xcf92f0, **(uint32_t **)(uintptr_t)(iRam00cf9388 + 0xcf92ec));
-      ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x158)))(this,auStack_118,iRam00cf9390 + 0xcf930a,1);
+      this->changeBodyTex((uintptr_t)(auStack_118), (uintptr_t)(iRam00cf9390 + 0xcf930a), (bool)(1));
       *(uint8_t *)(uintptr_t)((int)((uintptr_t)this) + iVar1) = 1;
     }
   }
@@ -1946,7 +1946,7 @@ uint8_t ActorGiant::isSuitableTarget(uintptr_t p1) {
   int iVar2;
 
   if (((__b_p1 == 0) || ((uintptr_t)this == __b_p1)) ||
-     (iVar2 = ((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0xb4)))(__b_p1), iVar2 != 0)) {
+     (iVar2 = ((ClientActor *)__b_p1)->isDead(), iVar2 != 0)) {
     bVar1 = 0;
   }
   else {

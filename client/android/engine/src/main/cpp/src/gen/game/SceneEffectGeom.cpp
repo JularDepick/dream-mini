@@ -6,13 +6,16 @@ SceneEffectGeom::SceneEffectGeom()
 {
 }
 
+// ---- Clear @ 00e488d8
 void SceneEffectGeom::Clear()
 {
+  return;
 }
 
-undefined4 SceneEffectGeom::IsActive(World*) const
+// ---- IsActive @ 00e488dc
+undefined4 SceneEffectGeom::IsActive(World* arg1) const
 {
-  return (undefined4)0;
+  return 1;
 }
 
 static_assert(sizeof(SceneEffectGeom_layout32) == 4, "sizeof mismatch for SceneEffectGeom");

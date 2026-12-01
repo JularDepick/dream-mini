@@ -100,7 +100,11 @@ public:
   // ---- static data members ----
   static unsigned int m_nInstanceCount;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[28];
+  unsigned char _pad_0004[1];
+  unsigned char f0005_u8;  // 真字段: 反编译体访问 0x5
+  unsigned char _pad_0006[14];
+  unsigned int f0014_u32;  // 真字段: 反编译体访问 0x14
+  unsigned char _pad_0018[8];
   // f0020_unknown: width unknown (guess)
   unsigned char _pad_0020[9];
   unsigned char f0029_u8;  // guess

@@ -21,10 +21,14 @@ public:
   void getAddToWorldPos(WorldProxy*, ChunkRandGen&, WCoord const&, WCoord&);  // 0x00e11c0c
   undefined4 removeToWorld(WorldProxy*, ChunkRandGen&, WCoord const&);  // 0x00e11dd8
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[20];
+  unsigned char _pad_0004[4];
+  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
+  unsigned int f0010_u32;  // 真字段: 反编译体访问 0x10
+  unsigned int f0014_u32;  // 真字段: 反编译体访问 0x14
   unsigned int f0018_u32;  // high
   unsigned int f001c_u32;  // high
-  unsigned char _pad_0020[4];  // tail to sizeof
+  unsigned int f0020_u32;  // 真字段: 反编译体访问 0x20  // tail to sizeof
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

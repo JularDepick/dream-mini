@@ -24,8 +24,10 @@ uint google::protobuf::DynamicMessageFactory::ConstructDefaultOneofInstance(_cg_
   return (uint)0;
 }
 
+// ---- DeleteDefaultOneofInstance @ 0x016596a4 (2 字节, 原库空体)
 void google::protobuf::DynamicMessageFactory::DeleteDefaultOneofInstance(_cg_ns_google_protobuf_Descriptor*, int const*, void*)
 {
+  // 原库体: 空.
 }
 
 int google::protobuf::DynamicMessageFactory::GetPrototypeNoLock(_cg_ns_google_protobuf_Descriptor*)

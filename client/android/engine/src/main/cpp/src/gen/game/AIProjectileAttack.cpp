@@ -41,19 +41,22 @@ void AIProjectileAttack::update()
 {
 }
 
+// ---- canInterruptInteract @ 006b8704
 undefined4 AIProjectileAttack::canInterruptInteract()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- canInterruptedByInteract @ 006b8708
 undefined4 AIProjectileAttack::canInterruptedByInteract()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getMotionType @ 006b870c
 undefined4 AIProjectileAttack::getMotionType()
 {
-  return (undefined4)0;
+  return 4;
 }
 
 static_assert(sizeof(AIProjectileAttack_layout32) == 80, "sizeof mismatch for AIProjectileAttack");

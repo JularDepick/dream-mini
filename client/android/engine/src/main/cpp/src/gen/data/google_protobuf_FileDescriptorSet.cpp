@@ -51,9 +51,10 @@ int google::protobuf::FileDescriptorSet::SerializeWithCachedSizesToArray(unsigne
   return (int)0;
 }
 
+// ---- GetCachedSize @ 0x0164bb98 (4 字节)
 undefined4 google::protobuf::FileDescriptorSet::GetCachedSize() const
 {
-  return (undefined4)0;
+  return (undefined4)f000c_u32;
 }
 
 void google::protobuf::FileDescriptorSet::CopyFrom(google::protobuf::Message const&)
@@ -66,11 +67,14 @@ void google::protobuf::FileDescriptorSet::MergeFrom(google::protobuf::Message co
 
 
 
-void google::protobuf::FileDescriptorSet::SetCachedSize(int) const
+// ---- SetCachedSize @ 0x0164bf40 (6 字节)
+void google::protobuf::FileDescriptorSet::SetCachedSize(int size) const
 {
+  f000c_u32 = (unsigned int)size;
 }
 
 
+// ---- GetMetadata @ 0x0164c36c
 google::protobuf::Metadata google::protobuf::FileDescriptorSet::GetMetadata() const
 {
   return google::protobuf::Metadata();
@@ -80,8 +84,10 @@ void google::protobuf::FileDescriptorSet::CopyFrom(google::protobuf::FileDescrip
 {
 }
 
+// ---- InitAsDefaultInstance @ 0x0164db48 (2 字节, 原库空体)
 void google::protobuf::FileDescriptorSet::InitAsDefaultInstance()
 {
+  // 原库体: 空 (无指针类默认实例需要挂接).
 }
 
 void google::protobuf::FileDescriptorSet::MergeFrom(google::protobuf::FileDescriptorSet const&)
@@ -92,12 +98,20 @@ void google::protobuf::FileDescriptorSet::SharedCtor()
 {
 }
 
+// ---- SharedDtor @ 0x0164db9a (2 字节, 原库空体)
 void google::protobuf::FileDescriptorSet::SharedDtor()
 {
+  // 原库体: 空 (没有私有堆内存).
 }
 
-void google::protobuf::FileDescriptorSet::Swap(google::protobuf::FileDescriptorSet*)
+// ---- Swap @ 0x0164dc10 (原库体: 同址直接返回, 否则逐字段交换)
+void google::protobuf::FileDescriptorSet::Swap(google::protobuf::FileDescriptorSet* other)
 {
+  if (other != this)
+  {
+    std::swap(f0004_u32, other->f0004_u32);
+    std::swap(f000c_u32, other->f000c_u32);
+  }
 }
 
 int google::protobuf::FileDescriptorSet::default_instance()

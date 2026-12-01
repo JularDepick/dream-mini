@@ -2,6 +2,7 @@
 // class: MiniCodeHttpFileTask
 #include "gen/net/MiniCodeHttpFileTask.h"
 #include "gen/net/netrt.h"
+#include <time.h>
 
 // ---- MiniCodeHttpFileTask @ 0101043c
 MiniCodeHttpFileTask::MiniCodeHttpFileTask()
@@ -157,16 +158,14 @@ void MiniCodeHttpFileTask::request_stop()
 // ---- task_begin @ 01010f68
 void MiniCodeHttpFileTask::task_begin()
 {
-  int32_t iVar1 = 0;
-  if (__nf<int8_t>(this, 0x28) == '\0') {
-  iVar1 = __unres(0);
-  __nf<uint32_t>(this, 0x28) = iVar1;
-  if ((__nf<int8_t>(this, 0x24) == '\0') && (__nf<uint32_t>(this, 0x0) == 0)) {
-  __unres(((uintptr_t)this));
+  // 0x01010f68: 0xa 为 0 才启动; 起始时间落 0x28, 非上传且未建连接时立即 upload, 最后置启动标志.
+  if (this->f000a_u8 == 0) {
+    this->f0028_u32 = (uint32_t)time(0);
+    if (this->f0009_u8 == 0 && __nf<uint32_t>(this, 0) == 0) {
+      this->upload();
+    }
+    __nf<uint8_t>(this, 8) = 1;
   }
-  __nf<uint8_t>(this, 0x8) = 1;
-  }
-  return;
 }
 
 // ---- upload @ 01010698

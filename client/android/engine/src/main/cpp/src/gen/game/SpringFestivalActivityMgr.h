@@ -29,7 +29,7 @@ public:
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0000_u32;  // 0x00 真字段 (~SpringFestivalActivityMgr 访问 *param_1)
   unsigned int f0004_u32;  // high
-  unsigned char _pad_0008[4];
+  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
   unsigned char f000c_u8;  // high
   unsigned char _pad_000d[3];
   unsigned int f0010_u32;  // high

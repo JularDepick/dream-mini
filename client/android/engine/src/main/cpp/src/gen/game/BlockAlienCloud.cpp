@@ -15,9 +15,10 @@ int BlockAlienCloud::getClassName() const
   return (int)0;
 }
 
+// ---- getTickRandomly @ 00d90eb8
 undefined4 BlockAlienCloud::getTickRandomly()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void BlockAlienCloud::blockTick(World*, WCoord const&)

@@ -15,18 +15,20 @@ int BlockSand::getClassName() const
   return (int)0;
 }
 
+// ---- getTickRandomly @ 006dd238
 undefined4 BlockSand::getTickRandomly()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void BlockSand::blockTick(World*, WCoord const&)
 {
 }
 
+// ---- getTickInterval @ 006dd23c
 undefined4 BlockSand::getTickInterval()
 {
-  return (undefined4)0;
+  return 2;
 }
 
 void BlockSand::onBlockAdded(World*, WCoord const&)
@@ -37,12 +39,16 @@ void BlockSand::onNotify(World*, WCoord const&, int)
 {
 }
 
-void BlockSand::onStartFalling(ActorFallingSand*)
+// ---- onStartFalling @ 006dd240
+void BlockSand::onStartFalling(ActorFallingSand* arg1)
 {
+  return;
 }
 
-void BlockSand::onFinishFalling(World*, WCoord const&, int)
+// ---- onFinishFalling @ 006dd244
+void BlockSand::onFinishFalling(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
 }
 
 bool BlockSand::canFallBelow(World*, WCoord const&)

@@ -33,9 +33,10 @@ undefined4 RainbowGrassMaterial::getDestroyTexture(Block*, BlockTexDesc&)
   return (undefined4)0;
 }
 
+// ---- getTickRandomly @ 006d626c
 undefined4 RainbowGrassMaterial::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void RainbowGrassMaterial::blockTick(World*, WCoord const&)
@@ -50,9 +51,10 @@ void RainbowGrassMaterial::onNotify(World*, WCoord const&, int)
 {
 }
 
-undefined4 RainbowGrassMaterial::onFertilized(World*, WCoord const&, int)
+// ---- onFertilized @ 006d62d4
+undefined4 RainbowGrassMaterial::onFertilized(World* arg1, WCoord const& arg2, int arg3)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 uint RainbowGrassMaterial::canPutOntoPos(WorldProxy*, WCoord const&)

@@ -212,7 +212,7 @@ void ActorDragon::tick() {
 
   iVar5 = iRam00ceb268 + 0xceaf24;
   ClientLiving::tick();
-  iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0xb4)))(this));
+  iVar1 = (uintptr_t)(this->isDead());
   if (iVar1 != 0) {
   }
   uVar2 = __fb((float)(int32_t)__w32(*(uint32_t *)(uintptr_t)(fld_0x268_u32() + 0x140)));
@@ -521,7 +521,7 @@ uint32_t ActorDragon::attackedFrom(uintptr_t p1, uintptr_t p2) {
   uint32_t uVar2;
   uint32_t uVar3;
 
-  iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0xb4)))());
+  iVar1 = (uintptr_t)(this->isDead());
   if ((iVar1 == 0) && (__fldd((uintptr_t)__b_p1, 0) < 7)) {
     __fldd((uintptr_t)__b_p1, (5) * 4) = 0;
     __fldd((uintptr_t)__b_p1, (6) * 4) = 0;
@@ -626,7 +626,7 @@ LAB_00ce9662:
     stub_GameEventQue_postBossState(*puVar11, *(uint32_t *)(uintptr_t)fld_0x268_u32(), 0xffffffff);
   }
   iVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)fld_0x90_u32() + 8)))());
-  if ((iVar2 == 0) && (iVar2 = ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x1a4)))(this,0x200), iVar2 != 0)) {
+  if ((iVar2 == 0) && (iVar2 = this->checkActionAttrState((int)(0x200)), iVar2 != 0)) {
     iVar8 = *(int *)(uintptr_t)fld_0x268_u32();
     iVar2 = fld_0x240_u32();
     iStack_2c = __idiv(iVar2, 100);

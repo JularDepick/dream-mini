@@ -2,42 +2,100 @@
 // class: HttpFileDownloadMgr
 #include "gen/net/HttpFileDownloadMgr.h"
 #include "gen/net/netrt.h"
+#include "gen/net/HttpFileTask.h"
 
 namespace {
 
 // 原库的单例槽是文件级全局 (镜像里 GetInstance 读写同一个 .bss 字), 这里同口径落一个文件静态.
 unsigned int s_httpFileDownloadMgrInstance = 0;
 
+// 0x0084a5ec: this+4 是 std::set<int, HttpFileTask*> 的 _Rb_tree 头结点 (32 位镜像口径).
+// 头结点: +0 颜色 / +4 父 / +8 左 / +0xc 右 / +0x10 计数; 节点: +8 左 / +0xc 右 / +0x10 键 / +0x14 值.
+// 0x0084a914 的 find 与 0x00a37a00 的 _Rb_tree_increment 都按这套偏移还原, 不走真 STL.
+
+inline uint32_t rbField32(uint32_t node, size_t off)
+{
+  return __nf<uint32_t>((void *)(uintptr_t)node, off);
+}
+
+inline uint32_t rbHeaderOf(void *self)
+{
+  return (uint32_t)(uintptr_t)((char *)self + 4);
+}
+
+// std::_Rb_tree::find: 命中返回节点地址, 未命中返回头结点地址.
+uint32_t rbFindIntKey(uint32_t header, int key)
+{
+  uint32_t x = rbField32(header, 4);
+  uint32_t y = header;
+  while (x != 0) {
+    if (!(key < (int32_t)rbField32(x, 0x10))) {
+      y = x;
+      x = rbField32(x, 0x8);
+    }
+    else {
+      x = rbField32(x, 0xc);
+    }
+  }
+  if (y == header || key < (int32_t)rbField32(y, 0x10)) {
+    return header;
+  }
+  return y;
+}
+
+// std::_Rb_tree_increment (0x00a37a00): 中序后继, 末尾返回头结点.
+uint32_t rbIncrement32(uint32_t node)
+{
+  if (rbField32(node, 0xc) != 0) {
+    uint32_t x = rbField32(node, 0xc);
+    while (rbField32(x, 0x8) != 0) {
+      x = rbField32(x, 0x8);
+    }
+    return x;
+  }
+  uint32_t x = node;
+  uint32_t y = rbField32(x, 4);
+  while (x == rbField32(y, 0xc)) {
+    x = y;
+    y = rbField32(y, 4);
+  }
+  if (rbField32(x, 0xc) != y) {
+    x = y;
+  }
+  return x;
+}
+
+// std::_Rb_tree::_M_erase (0x0084a80c): 先删右子树, 再删本节点并沿左链下降.
+void rbErase32(uint32_t node)
+{
+  while (node != 0) {
+    rbErase32(rbField32(node, 0xc));
+    uint32_t left = rbField32(node, 0x8);
+    ::operator delete((void *)(uintptr_t)node);
+    node = left;
+  }
+}
+
 }
 
 // ---- HttpFileDownloadMgr @ 0084a5ec
 HttpFileDownloadMgr::HttpFileDownloadMgr()
 {
-  uint32_t uVar1 = 0;
-  __nf<int32_t>(this, 0xc) = ((uintptr_t)((uintptr_t)this) + 4);
-  __nf<int32_t>(this, 0x10) = ((uintptr_t)((uintptr_t)this) + 4);
-  uVar1 = __unres();
+  // 0x0084a5ec: this+4 是 _Rb_tree 头, 空树左右自指; 0x18 的字面池值是 10000.
+  __nf<uint32_t>(this, 0xc) = (uint32_t)(uintptr_t)((char *)this + 4);
+  __nf<uint32_t>(this, 0x10) = (uint32_t)(uintptr_t)((char *)this + 4);
   __nf<uint32_t>(this, 0x4) = 0;
   __nf<uint32_t>(this, 0x8) = 0;
   __nf<uint32_t>(this, 0x14) = 0;
-  __nf<uint32_t>(this, 0x18) = uVar1;
+  __nf<uint32_t>(this, 0x18) = 0x2710;
   __nf<uint32_t>(this, 0x1c) = 0;
-  return;
 }
 
 // ---- ~HttpFileDownloadMgr @ 0084a82c
 HttpFileDownloadMgr::~HttpFileDownloadMgr()
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  iVar1 = __nf<int32_t>(this, 0x8);
-  while (iVar1 != 0) {
-  __unres(((uintptr_t)this),((uint32_t)__unres()));
-  iVar2 = ((uint32_t)__unres());
-  __unres(iVar1);
-  iVar1 = iVar2;
-  }
-  return;
+  // 0x0084a82c: 体内是 _M_erase(_M_begin()) 的展开, 对归属调用保留成调用.
+  rbErase32(__nf<uint32_t>(this, 0x8));
 }
 
 // ---- GetInstance @ 0084a608
@@ -262,88 +320,83 @@ int HttpFileDownloadMgr::downloadFile(_cg_tmpl_std_basic_string_char_std_char_tr
 }
 
 // ---- getCostTime @ 0084aa30
-undefined4 HttpFileDownloadMgr::getCostTime(int n1)
+undefined8 HttpFileDownloadMgr::getCostTime(int n1)
 {
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  uint32_t uStack_c = 0;
-  uStack_c = n1;
-  iVar1 = __unres(((uintptr_t)this),&uStack_c);
-  if ((iVar1 == ((uintptr_t)((uintptr_t)this) + 4)) || (((uint32_t)__unres()) == 0)) {
-  uVar2 = __unres();
+  // 0x0084aa30: 未命中返 0 (字面池两个零字 -> r0:r1 = 0).
+  uint32_t header = rbHeaderOf(this);
+  uint32_t node = rbFindIntKey(header, n1);
+  if (node == header) {
+    return 0;
   }
-  else {
-  uVar2 = __unres();
+  uint32_t task = rbField32(node, 0x14);
+  if (task == 0) {
+    return 0;
   }
-  return uVar2;
+  return ((HttpFileTask *)(uintptr_t)task)->getCostTime();
 }
 
 // ---- getNetSpeed @ 0084aa60
-undefined4 HttpFileDownloadMgr::getNetSpeed(int n1)
+undefined8 HttpFileDownloadMgr::getNetSpeed(int n1)
 {
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  uint32_t uStack_c = 0;
-  uStack_c = n1;
-  iVar1 = __unres(((uintptr_t)this),&uStack_c);
-  if ((iVar1 == ((uintptr_t)((uintptr_t)this) + 4)) || (((uint32_t)__unres()) == 0)) {
-  uVar2 = __unres();
+  // 0x0084aa60: 未命中返 0 (字面池两个零字 -> r0:r1 = 0).
+  uint32_t header = rbHeaderOf(this);
+  uint32_t node = rbFindIntKey(header, n1);
+  if (node == header) {
+    return 0;
   }
-  else {
-  uVar2 = __unres();
+  uint32_t task = rbField32(node, 0x14);
+  if (task == 0) {
+    return 0;
   }
-  return uVar2;
+  return ((HttpFileTask *)(uintptr_t)task)->getNetSpeed();
 }
 
 // ---- getRemoteIp @ 0084aa90
 undefined4 HttpFileDownloadMgr::getRemoteIp(int n1)
 {
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  uint32_t uStack_c = 0;
-  uStack_c = n1;
-  iVar1 = __unres(((uintptr_t)this),&uStack_c);
-  if ((iVar1 == ((uintptr_t)((uintptr_t)this) + 4)) || (((uint32_t)__unres()) == 0)) {
-  uVar2 = 0;
+  // 0x0084aa90: 未命中返 0.
+  uint32_t header = rbHeaderOf(this);
+  uint32_t node = rbFindIntKey(header, n1);
+  if (node == header) {
+    return 0;
   }
-  else {
-  uVar2 = __unres();
+  uint32_t task = rbField32(node, 0x14);
+  if (task == 0) {
+    return 0;
   }
-  return uVar2;
+  return ((HttpFileTask *)(uintptr_t)task)->getRemoteIp();
 }
 
 // ---- getTaskProgress @ 0084a948
 undefined4 HttpFileDownloadMgr::getTaskProgress(int n1)
 {
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  uint32_t uStack_c = 0;
-  uStack_c = n1;
-  iVar1 = __unres(((uintptr_t)this),&uStack_c);
-  if ((iVar1 == ((uintptr_t)((uintptr_t)this) + 4)) || (((uint32_t)__unres()) == 0)) {
-  uVar2 = 0xfffffffe;
+  // 0x0084a948: 键未命中或值为空返 -2, 否则读任务的 +0x20 (进度百分比).
+  uint32_t header = rbHeaderOf(this);
+  uint32_t node = rbFindIntKey(header, n1);
+  if (node == header) {
+    return (undefined4)-2;
   }
-  else {
-  uVar2 = ((uint32_t)__unres());
+  uint32_t task = rbField32(node, 0x14);
+  if (task == 0) {
+    return (undefined4)-2;
   }
-  return uVar2;
+  return __nf<undefined4>((void *)(uintptr_t)task, 0x20);
 }
 
 // ---- getTaskRespCode @ 0084a9b0
 undefined4 HttpFileDownloadMgr::getTaskRespCode(int n1)
 {
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  uint32_t uStack_c = 0;
-  uStack_c = n1;
-  iVar1 = __unres(((uintptr_t)this),&uStack_c);
-  if ((iVar1 == ((uintptr_t)((uintptr_t)this) + 4)) || (((uint32_t)__unres()) == 0)) {
-  uVar2 = 0xfffffffe;
+  // 0x0084a9b0: 键未命中或值为空返 -2, 否则转发 HttpFileTask::getHttpCode().
+  uint32_t header = rbHeaderOf(this);
+  uint32_t node = rbFindIntKey(header, n1);
+  if (node == header) {
+    return (undefined4)-2;
   }
-  else {
-  uVar2 = __unres();
+  uint32_t task = rbField32(node, 0x14);
+  if (task == 0) {
+    return (undefined4)-2;
   }
-  return uVar2;
+  return ((HttpFileTask *)(uintptr_t)task)->getHttpCode();
 }
 
 // ---- getTaskRespData @ 0084a970
@@ -500,11 +553,15 @@ void HttpFileDownloadMgr::release()
 // ---- stopAllTasks @ 0084a640
 undefined4 HttpFileDownloadMgr::stopAllTasks()
 {
-  int32_t iVar1 = 0;
-  for (iVar1 = __nf<int32_t>(this, 0xc); iVar1 != ((uintptr_t)((uintptr_t)this) + 4); iVar1 = __unres(iVar1)) {
-  if (((uint32_t)__unres()) != 0) {
-  __unres();
-  }
+  // 0x0084a640: 遍历 this+4 的集合, 对非空任务发 request_stop, 中序前进.
+  uint32_t header = rbHeaderOf(this);
+  uint32_t node = __nf<uint32_t>(this, 0xc);
+  while (node != header) {
+    uint32_t task = rbField32(node, 0x14);
+    if (task != 0) {
+      ((HttpFileTask *)(uintptr_t)task)->request_stop();
+    }
+    node = rbIncrement32(node);
   }
   return 0;
 }
@@ -512,22 +569,12 @@ undefined4 HttpFileDownloadMgr::stopAllTasks()
 // ---- stopTask @ 0084aab8
 undefined4 HttpFileDownloadMgr::stopTask(int n1)
 {
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  uint32_t uStack_c = 0;
-  uStack_c = n1;
-  iVar1 = __unres(((uintptr_t)this),&uStack_c);
-  if (iVar1 == ((uintptr_t)((uintptr_t)this) + 4)) {
-  uVar2 = 0xfffffffe;
-  }
-  else if (((uint32_t)__unres()) == 0) {
-  uVar2 = 0;
-  }
-  else {
-  __unres();
-  uVar2 = 0;
-  }
-  return uVar2;
+  uint32_t header = rbHeaderOf(this);
+  uint32_t node = rbFindIntKey(header, n1);
+  if (node == header) { return (undefined4)0xfffffffe; }
+  uint32_t task = rbField32(node, 0x14);
+  if (task != 0) { ((HttpFileTask *)(uintptr_t)task)->request_stop(); }
+  return 0;
 }
 
 static_assert(sizeof(HttpFileDownloadMgr_layout32) == 32, "sizeof mismatch for HttpFileDownloadMgr");

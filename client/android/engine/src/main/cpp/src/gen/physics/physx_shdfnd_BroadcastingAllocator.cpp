@@ -14,6 +14,7 @@ physx::shdfnd::BroadcastingAllocator::BroadcastingAllocator(
   physx_rt::ptrSlotSet(mError, &error);
 }
 
+// ---- ~BroadcastingAllocator @ 0x0162f2b8
 physx::shdfnd::BroadcastingAllocator::~BroadcastingAllocator()
 {
   // 原库析构 (0x0162f2b8) 只清空监听器数组, 堆上的旧数组交给 Allocator 释放.

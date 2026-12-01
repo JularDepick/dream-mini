@@ -444,6 +444,7 @@ unsigned char *google::protobuf::internal::WireFormatLite::WriteMessageNoVirtual
 // ---- MessageSizeNoVirtual<google::protobuf::FieldDescriptorProto> @ 0x01651744 (12 字节)
 // 原库体: bl UninterpretedOption::ByteSize() (vt[9]); bl LengthDelimitedSize(返回值)
 // 树内 ByteSize() 返回 void, 按「ByteSize 把结果写进 _cached_size_」的契约改用 GetCachedSize 取值.
+// ---- MessageSizeNoVirtual @ 0x016514b4
 int google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
     google::protobuf::UninterpretedOption const &value)
 {
@@ -451,6 +452,7 @@ int google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
   return LengthDelimitedSize((int)wire_mutable(value).GetCachedSize());
 }
 
+// ---- MessageSizeNoVirtual @ 0x01651744
 int google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
     google::protobuf::FieldDescriptorProto const &value)
 {
@@ -479,6 +481,7 @@ int google::protobuf::internal::WireFormatLite::MessageSize(
 //   所以这 10 个是逐指令等价还原.
 
 // ---- ReadMessageNoVirtual<game::common::PB_Vector3> @ 0x00897adc (110 字节)
+// ---- ReadMessageNoVirtual @ 0x00897adc
 bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
     google::protobuf::io::CodedInputStream *input, game::common::PB_Vector3 *value)
 {
@@ -494,6 +497,7 @@ bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
 }
 
 // ---- ReadMessageNoVirtual<game::common::PB_ItemData> @ 0x0089f6e4 (110 字节)
+// ---- ReadMessageNoVirtual @ 0x0089f6e4
 bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
     google::protobuf::io::CodedInputStream *input, game::common::PB_ItemData *value)
 {
@@ -509,6 +513,7 @@ bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
 }
 
 // ---- ReadMessageNoVirtual<game::common::PB_BodyDir> @ 0x008c4418 (110 字节)
+// ---- ReadMessageNoVirtual @ 0x008c4418
 bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
     google::protobuf::io::CodedInputStream *input, game::common::PB_BodyDir *value)
 {
@@ -524,6 +529,7 @@ bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
 }
 
 // ---- ReadMessageNoVirtual<game::common::PB_Pos> @ 0x008c4488 (110 字节)
+// ---- ReadMessageNoVirtual @ 0x008c4488
 bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
     google::protobuf::io::CodedInputStream *input, game::common::PB_Pos *value)
 {
@@ -539,6 +545,7 @@ bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
 }
 
 // ---- ReadMessageNoVirtual<game::common::PB_BuffAttr> @ 0x008c4b60 (110 字节)
+// ---- ReadMessageNoVirtual @ 0x008c4b60
 bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
     google::protobuf::io::CodedInputStream *input, game::common::PB_BuffAttr *value)
 {
@@ -554,6 +561,7 @@ bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
 }
 
 // ---- ReadMessageNoVirtual<game::hc::PB_TransferOneRecordHC> @ 0x0091ce8c (110 字节)
+// ---- ReadMessageNoVirtual @ 0x0091ce8c
 bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
     google::protobuf::io::CodedInputStream *input, game::hc::PB_TransferOneRecordHC *value)
 {
@@ -569,6 +577,7 @@ bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
 }
 
 // ---- ReadMessageNoVirtual<game::hc::PB_VehicleSTrustersPowerLevel> @ 0x00928680 (110 字节)
+// ---- ReadMessageNoVirtual @ 0x00928680
 bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
     google::protobuf::io::CodedInputStream *input, game::hc::PB_VehicleSTrustersPowerLevel *value)
 {
@@ -584,6 +593,7 @@ bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
 }
 
 // ---- ReadMessageNoVirtual<game::common::PB_Quaternion> @ 0x00930e8c (110 字节)
+// ---- ReadMessageNoVirtual @ 0x00930e8c
 bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
     google::protobuf::io::CodedInputStream *input, game::common::PB_Quaternion *value)
 {
@@ -599,6 +609,7 @@ bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
 }
 
 // ---- ReadMessageNoVirtual<game::hc::PB_VehiclePosDesc> @ 0x00931020 (110 字节)
+// ---- ReadMessageNoVirtual @ 0x00931020
 bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
     google::protobuf::io::CodedInputStream *input, game::hc::PB_VehiclePosDesc *value)
 {
@@ -614,6 +625,7 @@ bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
 }
 
 // ---- ReadMessageNoVirtual<game::common::PB_ActorOneBoneModelData> @ 0x009323c0 (110 字节)
+// ---- ReadMessageNoVirtual @ 0x009323c0
 bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
     google::protobuf::io::CodedInputStream *input, game::common::PB_ActorOneBoneModelData *value)
 {
@@ -637,6 +649,7 @@ bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
 // (原库 bool), 合并成败位取不到, 只保留 ConsumedEntireMessage() 判据.
 
 // ---- ReadMessageNoVirtual<google::protobuf::UninterpretedOption> @ 0x01652d48 (78 字节)
+// ---- ReadMessageNoVirtual @ 0x01652d48
 bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
     google::protobuf::io::CodedInputStream *input, google::protobuf::UninterpretedOption *value)
 {
@@ -652,6 +665,7 @@ bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
 }
 
 // ---- ReadMessageNoVirtual<google::protobuf::FieldDescriptorProto> @ 0x01653918 (78 字节)
+// ---- ReadMessageNoVirtual @ 0x01653918
 bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
     google::protobuf::io::CodedInputStream *input, google::protobuf::FieldDescriptorProto *value)
 {
@@ -667,6 +681,7 @@ bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
 }
 
 // ---- ReadMessageNoVirtual<google::protobuf::EnumDescriptorProto> @ 0x01653e98 (78 字节)
+// ---- ReadMessageNoVirtual @ 0x01653e98
 bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
     google::protobuf::io::CodedInputStream *input, google::protobuf::EnumDescriptorProto *value)
 {
@@ -682,6 +697,7 @@ bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
 }
 
 // ---- ReadMessageNoVirtual<google::protobuf::DescriptorProto> @ 0x016541e0 (78 字节)
+// ---- ReadMessageNoVirtual @ 0x016541e0
 bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
     google::protobuf::io::CodedInputStream *input, google::protobuf::DescriptorProto *value)
 {

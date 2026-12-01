@@ -2,6 +2,8 @@
 // class: WebSocketService
 #include "gen/net/WebSocketService.h"
 #include "gen/net/netrt.h"
+#include "gen/lua/ScriptRPC.h"
+#include "gen/render/Ogre_OSThread.h"
 
 // ---- WebSocketService @ 00f8bb8c
 WebSocketService::WebSocketService()
@@ -231,10 +233,10 @@ void WebSocketService::start()
 // ---- stop @ 00f8b67c
 void WebSocketService::stop()
 {
-  __unres();
-  __unres(__nf<uint32_t>(this, 0x50));
-  __nf<uint8_t>(this, 0x54) = 0;
-  return;
+  // 0x00f8b67c: 先撤 RPC 端点, 再停 0x50 的 WebSocketSvr (OSThread 子对象), 最后清标志.
+  ScriptRPC::rpcUninit();
+  reinterpret_cast<Ogre::OSThread *>((uintptr_t)this->f0050_u32)->shutdown();
+  this->f0054_u8 = 0;
 }
 
 // ---- update @ 00f8bc20

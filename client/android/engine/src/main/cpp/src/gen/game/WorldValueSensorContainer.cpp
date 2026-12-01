@@ -14,14 +14,16 @@ WorldValueSensorContainer::~WorldValueSensorContainer()
 {
 }
 
+// ---- getObjType @ 00709ea8
 undefined4 WorldValueSensorContainer::getObjType()
 {
-  return (undefined4)0;
+  return 0x21;
 }
 
+// ---- getUnionType @ 00709e7c
 undefined4 WorldValueSensorContainer::getUnionType()
 {
-  return (undefined4)0;
+  return 0x2a;
 }
 
 undefined4 WorldValueSensorContainer::save(flatbuffers::FlatBufferBuilder&)
@@ -41,14 +43,16 @@ void WorldValueSensorContainer::setSensorValue(int arg1)
   return;
 }
 
+// ---- getSensorValue @ 00709eac
 undefined4 WorldValueSensorContainer::getSensorValue()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x54));
 }
 
+// ---- getIsSensorRever @ 00709eb0
 undefined4 WorldValueSensorContainer::getIsSensorRever()
 {
-  return (undefined4)0;
+  return (*(unsigned char *)((char *)(const void *)this + 0x58));
 }
 
 // ---- setIsSensorRever @ 00709e84

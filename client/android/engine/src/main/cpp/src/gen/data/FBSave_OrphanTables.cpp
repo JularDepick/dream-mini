@@ -11,6 +11,7 @@
 #include "gen/data/FBSave_RoleInfo.h"
 
 // FBSave::ContainerActorModel::Verify @0x0099bb08 / FBSave::CustomActorModelData::Verify @0x0073c414 的表向量元素内联体反推 (参照 CreateBoneModelData @0x0073dfd4)
+// ---- Verify @ 0x0099bb08 (FBSave::BoneModelData::Verify)
 bool FBSave::BoneModelData::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -21,6 +22,7 @@ bool FBSave::BoneModelData::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // FBSave::HomelandData::Verify @0x00b06ab0 的表向量元素内联体反推
+// ---- Verify @ 0x00b06ab0 (FBSave::OnePetData::Verify)
 bool FBSave::OnePetData::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -35,6 +37,7 @@ bool FBSave::OnePetData::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // FBSave::UpServerRecords::Verify @0x00a0c46c 的表向量元素内联体反推
+// ---- Verify @ 0x00a0c46c (FBSave::UpServerWDesc::Verify)
 bool FBSave::UpServerWDesc::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -45,6 +48,7 @@ bool FBSave::UpServerWDesc::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // FBSave::LivingTool::Verify @0x00b12ffc 的表向量元素内联体反推 (参照 CreateLivingToolData @0x00b13e24)
+// ---- Verify @ 0x00b12ffc (FBSave::LivingToolData::Verify)
 bool FBSave::LivingToolData::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -60,6 +64,7 @@ bool FBSave::LivingToolData::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // FBSave::WorldLangContent::Verify @0x009f0964 的表向量元素内联体反推 (参照 CreateLangDesc @0x009f0f60)
+// ---- Verify @ 0x009f0964 (FBSave::LangDesc::Verify)
 bool FBSave::LangDesc::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -70,6 +75,7 @@ bool FBSave::LangDesc::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::KeyFrameData> @0x007500d0 内联体反推
+// ---- Verify @ 0x007500d0 (FBSave::KeyFrameData::Verify)
 bool FBSave::KeyFrameData::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -84,6 +90,7 @@ bool FBSave::KeyFrameData::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::MotionData> @0x00750298 内联体反推
+// ---- Verify @ 0x00750298 (FBSave::MotionData::Verify)
 bool FBSave::MotionData::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -95,6 +102,7 @@ bool FBSave::MotionData::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::CustomModelForwardDir> @0x007507c8 内联体反推
+// ---- Verify @ 0x007507c8 (FBSave::CustomModelForwardDir::Verify)
 bool FBSave::CustomModelForwardDir::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -105,6 +113,7 @@ bool FBSave::CustomModelForwardDir::Verify(flatbuffers::Verifier &verifier) cons
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::OneBoneCustomMotion> @0x00774530 内联体反推
+// ---- Verify @ 0x00774530 (FBSave::OneBoneCustomMotion::Verify)
 bool FBSave::OneBoneCustomMotion::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -115,6 +124,7 @@ bool FBSave::OneBoneCustomMotion::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::ItemIndexGrid> @0x00946dd0 内联体反推
+// ---- Verify @ 0x00946dd0 (FBSave::ItemIndexGrid::Verify)
 bool FBSave::ItemIndexGrid::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -131,6 +141,7 @@ bool FBSave::ItemIndexGrid::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::Achievement> @0x00946ff8 内联体反推 (参照 CreateAchievement @0x00a12000)
+// ---- Verify @ 0x00946ff8 (FBSave::Achievement::Verify)
 bool FBSave::Achievement::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -143,6 +154,7 @@ bool FBSave::Achievement::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::AccountHorseData> @0x00947164 内联体反推
+// ---- Verify @ 0x00947164 (FBSave::AccountHorseData::Verify)
 bool FBSave::AccountHorseData::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -156,6 +168,7 @@ bool FBSave::AccountHorseData::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::SkillCDData> @0x009472ec 内联体反推
+// ---- Verify @ 0x009472ec (FBSave::SkillCDData::Verify)
 bool FBSave::SkillCDData::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -166,6 +179,7 @@ bool FBSave::SkillCDData::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::ContainerPassword> @0x009473e0 内联体反推
+// ---- Verify @ 0x009473e0 (FBSave::ContainerPassword::Verify)
 bool FBSave::ContainerPassword::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -176,6 +190,7 @@ bool FBSave::ContainerPassword::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::TaskContent> @0x00946c64 内联体反推
+// ---- Verify @ 0x00946c64 (FBSave::TaskContent::Verify)
 bool FBSave::TaskContent::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -188,6 +203,7 @@ bool FBSave::TaskContent::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::TaskData> @0x00947500 内联体反推 (参照 CreateTaskData @0x009828b4)
+// ---- Verify @ 0x00947500 (FBSave::TaskData::Verify)
 bool FBSave::TaskData::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -200,6 +216,7 @@ bool FBSave::TaskData::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::NpcShopSkuData> @0x00947664 内联体反推
+// ---- Verify @ 0x00947664 (FBSave::NpcShopSkuData::Verify)
 bool FBSave::NpcShopSkuData::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -212,6 +229,7 @@ bool FBSave::NpcShopSkuData::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::NpcShopSkuData_w> @0x009af338 内联体反推 (字段与 NpcShopSkuData 完全一致, 为别名表)
+// ---- Verify @ 0x009af338 (FBSave::NpcShopSkuData_w::Verify)
 bool FBSave::NpcShopSkuData_w::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -224,6 +242,7 @@ bool FBSave::NpcShopSkuData_w::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::RadioConnInfo> @0x0099cad4 内联体反推 (参照 CreateRadioConnInfo @0x00ddaf38)
+// ---- Verify @ 0x0099cad4 (FBSave::RadioConnInfo::Verify)
 bool FBSave::RadioConnInfo::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -234,6 +253,7 @@ bool FBSave::RadioConnInfo::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::VehicleBlockLine> @0x0099ce38 内联体反推
+// ---- Verify @ 0x0099ce38 (FBSave::VehicleBlockLine::Verify)
 bool FBSave::VehicleBlockLine::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -245,6 +265,7 @@ bool FBSave::VehicleBlockLine::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::SeatKeyData> @0x0099d508 内联体反推
+// ---- Verify @ 0x0099d508 (FBSave::SeatKeyData::Verify)
 bool FBSave::SeatKeyData::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -256,6 +277,7 @@ bool FBSave::SeatKeyData::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::BPBlockData> @0x0099df28 内联体反推 (参照 CreateBPBlockData @0x00e1ffd0)
+// ---- Verify @ 0x0099df28 (FBSave::BPBlockData::Verify)
 bool FBSave::BPBlockData::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -266,6 +288,7 @@ bool FBSave::BPBlockData::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::BPBlockDataBit> @0x00de0568 内联体反推
+// ---- Verify @ 0x00de0568 (FBSave::BPBlockDataBit::Verify)
 bool FBSave::BPBlockDataBit::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -276,6 +299,7 @@ bool FBSave::BPBlockDataBit::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::WorldMapBoss> @0x009ad95c 内联体反推 (参照 CreateWorldMapBoss @0x009afaec)
+// ---- Verify @ 0x009ad95c (FBSave::WorldMapBoss::Verify)
 bool FBSave::WorldMapBoss::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -288,6 +312,7 @@ bool FBSave::WorldMapBoss::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::GameRuleMod> @0x009adaf0 内联体反推
+// ---- Verify @ 0x009adaf0 (FBSave::GameRuleMod::Verify)
 bool FBSave::GameRuleMod::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -298,6 +323,7 @@ bool FBSave::GameRuleMod::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::GameInitItem> @0x009adca4 内联体反推
+// ---- Verify @ 0x009adca4 (FBSave::GameInitItem::Verify)
 bool FBSave::GameInitItem::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -311,6 +337,7 @@ bool FBSave::GameInitItem::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::GameRuleOption> @0x009ade80 内联体反推 (参照 CreateGameRuleOption @0x0079f9ec)
+// ---- Verify @ 0x009ade80 (FBSave::GameRuleOption::Verify)
 bool FBSave::GameRuleOption::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -322,6 +349,7 @@ bool FBSave::GameRuleOption::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::GameTeam> @0x009adfc4 内联体反推
+// ---- Verify @ 0x009adfc4 (FBSave::GameTeam::Verify)
 bool FBSave::GameTeam::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -331,6 +359,7 @@ bool FBSave::GameTeam::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::GameBaseItem> @0x009ae224 内联体反推
+// ---- Verify @ 0x009ae224 (FBSave::GameBaseItem::Verify)
 bool FBSave::GameBaseItem::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -342,6 +371,7 @@ bool FBSave::GameBaseItem::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::GameIntroData> @0x009ae5c8 内联体反推
+// ---- Verify @ 0x009ae5c8 (FBSave::GameIntroData::Verify)
 bool FBSave::GameIntroData::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -355,6 +385,7 @@ bool FBSave::GameIntroData::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::VillagerFlagData> @0x009aebd4 内联体反推
+// ---- Verify @ 0x009aebd4 (FBSave::VillagerFlagData::Verify)
 bool FBSave::VillagerFlagData::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -365,6 +396,7 @@ bool FBSave::VillagerFlagData::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::VillageHelperRelationship> @0x009aed04 内联体反推 (参照 CreateVillageHelperRelationship @0x009b01f0)
+// ---- Verify @ 0x009aed04 (FBSave::VillageHelperRelationship::Verify)
 bool FBSave::VillageHelperRelationship::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -377,6 +409,7 @@ bool FBSave::VillageHelperRelationship::Verify(flatbuffers::Verifier &verifier) 
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::VillageBedRelationship> @0x009aee7c 内联体反推 (参照 CreateVillageBedRelationship @0x009b03a8)
+// ---- Verify @ 0x009aee7c (FBSave::VillageBedRelationship::Verify)
 bool FBSave::VillageBedRelationship::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -390,6 +423,7 @@ bool FBSave::VillageBedRelationship::Verify(flatbuffers::Verifier &verifier) con
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::BluePrintData> @0x009af024 内联体反推
+// ---- Verify @ 0x009af024 (FBSave::BluePrintData::Verify)
 bool FBSave::BluePrintData::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -401,6 +435,7 @@ bool FBSave::BluePrintData::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::CustomItemData> @0x009af178 内联体反推
+// ---- Verify @ 0x009af178 (FBSave::CustomItemData::Verify)
 bool FBSave::CustomItemData::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -414,6 +449,7 @@ bool FBSave::CustomItemData::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::VillageData> @0x009af454 内联体反推 (参照 CreateVillageData @0x009b059c)
+// ---- Verify @ 0x009af454 (FBSave::VillageData::Verify)
 bool FBSave::VillageData::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -429,6 +465,7 @@ bool FBSave::VillageData::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::SpcLightValue> @0x009af7b4 内联体反推
+// ---- Verify @ 0x009af7b4 (FBSave::SpcLightValue::Verify)
 bool FBSave::SpcLightValue::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -439,6 +476,7 @@ bool FBSave::SpcLightValue::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::PurchaseLimit> @0x009f9d8c 内联体反推
+// ---- Verify @ 0x009f9d8c (FBSave::PurchaseLimit::Verify)
 bool FBSave::PurchaseLimit::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -449,6 +487,7 @@ bool FBSave::PurchaseLimit::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::OwnedRoleSkin> @0x009f9e80 内联体反推
+// ---- Verify @ 0x009f9e80 (FBSave::OwnedRoleSkin::Verify)
 bool FBSave::OwnedRoleSkin::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -459,6 +498,7 @@ bool FBSave::OwnedRoleSkin::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::OWScore> @0x009f9fb4 内联体反推
+// ---- Verify @ 0x009f9fb4 (FBSave::OWScore::Verify)
 bool FBSave::OWScore::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -469,6 +509,7 @@ bool FBSave::OWScore::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::UnlockHorse> @0x009fa0d4 内联体反推 (字段与 PurchaseLimit 完全一致, 为别名表)
+// ---- Verify @ 0x009fa0d4 (FBSave::UnlockHorse::Verify)
 bool FBSave::UnlockHorse::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -479,6 +520,7 @@ bool FBSave::UnlockHorse::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::BuddyInfo> @0x00a0fe20 内联体反推 (参照 CreateBuddyInfo @0x00a113d4)
+// ---- Verify @ 0x00a0fe20 (FBSave::BuddyInfo::Verify)
 bool FBSave::BuddyInfo::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -491,6 +533,7 @@ bool FBSave::BuddyInfo::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::FriendHomeChest> @0x00a10334 内联体反推
+// ---- Verify @ 0x00a10334 (FBSave::FriendHomeChest::Verify)
 bool FBSave::FriendHomeChest::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -502,6 +545,7 @@ bool FBSave::FriendHomeChest::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::FriendChat> @0x00a10440 内联体反推 (参照 CreateFriendChat @0x00a126cc)
+// ---- Verify @ 0x00a10440 (FBSave::FriendChat::Verify)
 bool FBSave::FriendChat::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -512,6 +556,7 @@ bool FBSave::FriendChat::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::FansInfo> @0x00a10624 内联体反推 (参照 CreateFansInfo @0x00a11d3c)
+// ---- Verify @ 0x00a10624 (FBSave::FansInfo::Verify)
 bool FBSave::FansInfo::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -525,6 +570,7 @@ bool FBSave::FansInfo::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // FBSave::FansInfo::Verify 的 VerifyVectorOfTables<FBSave::FansInfo> @0x00a10624 内联嵌套子表体反推 (参照 CreateFansInfo 末参 VipInfo)
+// ---- Verify @ 0x00a10624 (FBSave::VipInfo::Verify)
 bool FBSave::VipInfo::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -536,6 +582,7 @@ bool FBSave::VipInfo::Verify(flatbuffers::Verifier &verifier) const
 }
 
 //  FBSave::ContainerDriverSeat::Verify @0x0099d614 的表向量元素内联体反推 (元素类名由 CreateContainerDriverSeat @0x006fbf0c 第 2 参确认为 SeatPartData)
+// ---- Verify @ 0x0099d614 (FBSave::SeatPartData::Verify)
 bool FBSave::SeatPartData::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -545,6 +592,7 @@ bool FBSave::SeatPartData::Verify(flatbuffers::Verifier &verifier) const
   return true;
 }
 // FBSave::BaseSetterData::Verify @0x009ae760 的表向量元素内联体反推 (元素类名由 CreateBaseSetterData @0x007a0a0c 第 1 参确认为 TeamSetterData)
+// ---- Verify @ 0x009ae760 (FBSave::TeamSetterData::Verify)
 bool FBSave::TeamSetterData::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -558,6 +606,7 @@ bool FBSave::TeamSetterData::Verify(flatbuffers::Verifier &verifier) const
   return true;
 }
 // FBSave::PlayHistory::Verify @0x00a10834 的内联子表体反推 (类名由 CreatePlayHistory @0x00a10edc 第 3 参确认为 PlaySetting)
+// ---- Verify @ 0x00a10834 (FBSave::PlaySetting::Verify)
 bool FBSave::PlaySetting::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -567,6 +616,7 @@ bool FBSave::PlaySetting::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // FBSave::AccountPackData::Verify @0x009fa1c8 的表向量元素内联体反推 (类名由 CreateAccountPackData @0x009fa9c8 第 1 参确认为 AccountItem)
+// ---- Verify @ 0x009fa1c8 (FBSave::AccountItem::Verify)
 bool FBSave::AccountItem::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -577,6 +627,7 @@ bool FBSave::AccountItem::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // FBSave::AccountPackData::Verify @0x009fa1c8 的表向量元素内联体反推 (类名由 CreateAccountPackData @0x009fa9c8 第 2 参确认为 UnlockRole)
+// ---- Verify @ 0x009fa1c8 (FBSave::UnlockRole::Verify)
 bool FBSave::UnlockRole::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -586,6 +637,7 @@ bool FBSave::UnlockRole::Verify(flatbuffers::Verifier &verifier) const
   return true;
 }
 // FBSave::WorldGlobal::Verify @0x009b2af8 的表向量元素内联体反推 (类名由 CreateWorldGlobal @0x009b0940 第 1 参确认为 WorldMap; 字段与 CreateWorldMap @0x009b18ec 签名逐参核对)
+// ---- Verify @ 0x009b2af8 (FBSave::WorldMap::Verify)
 bool FBSave::WorldMap::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -612,6 +664,7 @@ bool FBSave::WorldMap::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::ActionerPart> @0x0099d130 的内联元素循环体反推
+// ---- Verify @ 0x0099d130 (FBSave::ActionerPart::Verify)
 bool FBSave::ActionerPart::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -629,6 +682,7 @@ bool FBSave::ActionerPart::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // FBSave::ContainerOneQuarterBlock::Verify @0x0099a70c 的向量循环内联体反推 (元素体 0x0099a820-0x0099a858)
+// ---- Verify @ 0x0099a70c (FBSave::OneQuarterBlockData::Verify)
 bool FBSave::OneQuarterBlockData::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -638,6 +692,7 @@ bool FBSave::OneQuarterBlockData::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // flatbuffers::Verifier::VerifyVectorOfTables<FBSave::Condition> @0x00a72fb8 的内联元素循环体反推
+// ---- Verify @ 0x00a72fb8 (FBSave::Condition::Verify)
 bool FBSave::Condition::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -653,6 +708,7 @@ bool FBSave::Condition::Verify(flatbuffers::Verifier &verifier) const
 
 // CreatePlayInfoEffectNode @0x00786ce8 的三个可缺省偏移槽 (voffset 8/6/4); 元素循环体见
 // VerifyVectorOfTables<PlayInfoEffectNode> @0x00786ffc.
+// ---- Verify @ 0x00786ffc (FBSave::PlayInfoEffectNode::Verify)
 bool FBSave::PlayInfoEffectNode::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -664,6 +720,7 @@ bool FBSave::PlayInfoEffectNode::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // saveSpringFestivalActivityFBS @0x00fa52fc 内联 EndTable(...,2) 的两个 4 字节槽
+// ---- Verify @ 0x00fa52fc (FBSave::SFActivityData::Verify)
 bool FBSave::SFActivityData::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -675,6 +732,7 @@ bool FBSave::SFActivityData::Verify(flatbuffers::Verifier &verifier) const
 
 // CreateSFActivityInfo @0x00fa4f1c: voffset 4 = int, voffset 6 = 表向量 SFActivityData
 // (元素内联体在 VerifyVectorOfTables<SFActivityInfo> @0x16403184 的循环体里)
+// ---- Verify @ 0x16403184 (FBSave::SFActivityInfo::Verify)
 bool FBSave::SFActivityInfo::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;
@@ -685,6 +743,7 @@ bool FBSave::SFActivityInfo::Verify(flatbuffers::Verifier &verifier) const
 }
 
 // CreateSpringFestivalActivity @0x00fa4d2c: 单个偏移槽 voffset 4 (无 Verify 实例)
+// ---- Verify @ 0x00fa4d2c (FBSave::SpringFestivalActivity::Verify)
 bool FBSave::SpringFestivalActivity::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;

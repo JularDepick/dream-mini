@@ -23,14 +23,16 @@ void AITargetNearest::start()
 {
 }
 
+// ---- canInterruptInteract @ 006bc898
 undefined4 AITargetNearest::canInterruptInteract()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- canInterruptedByInteract @ 006bc89c
 undefined4 AITargetNearest::canInterruptedByInteract()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 static_assert(sizeof(AITargetNearest_layout32) == 44, "sizeof mismatch for AITargetNearest");

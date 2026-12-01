@@ -51,9 +51,10 @@ int google::protobuf::FieldOptions::SerializeWithCachedSizesToArray(unsigned cha
   return (int)0;
 }
 
+// ---- GetCachedSize @ 0x0164bbc8 (4 字节)
 undefined4 google::protobuf::FieldOptions::GetCachedSize() const
 {
-  return (undefined4)0;
+  return (undefined4)f0024_u32;
 }
 
 void google::protobuf::FieldOptions::CopyFrom(google::protobuf::Message const&)
@@ -66,11 +67,14 @@ void google::protobuf::FieldOptions::MergeFrom(google::protobuf::Message const&)
 
 
 
-void google::protobuf::FieldOptions::SetCachedSize(int) const
+// ---- SetCachedSize @ 0x0164c0c8 (6 字节)
+void google::protobuf::FieldOptions::SetCachedSize(int size) const
 {
+  *const_cast<unsigned int *>(&f0024_u32) = (unsigned int)size;
 }
 
 
+// ---- GetMetadata @ 0x0164c4cc
 google::protobuf::Metadata google::protobuf::FieldOptions::GetMetadata() const
 {
   return google::protobuf::Metadata();
@@ -80,8 +84,10 @@ void google::protobuf::FieldOptions::CopyFrom(google::protobuf::FieldOptions con
 {
 }
 
+// ---- InitAsDefaultInstance @ 0x0164ed4c (2 字节, 原库空体)
 void google::protobuf::FieldOptions::InitAsDefaultInstance()
 {
+  // 原库体: 空 (无指针类默认实例需要挂接).
 }
 
 void google::protobuf::FieldOptions::MergeFrom(google::protobuf::FieldOptions const&)

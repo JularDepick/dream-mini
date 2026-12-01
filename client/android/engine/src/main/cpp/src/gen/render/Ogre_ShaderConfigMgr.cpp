@@ -129,6 +129,7 @@ int ShaderConfigMgr::getMacroEnumByNameValue(Ogre::FixedString const& name)
   return -1;
 }
 
+// ---- getMacroEnumByName @ 0x00e84064
 void ShaderConfigMgr::getMacroEnumByName(Ogre::FixedString const& name)
 {
   (void)getMacroEnumByNameValue(name);

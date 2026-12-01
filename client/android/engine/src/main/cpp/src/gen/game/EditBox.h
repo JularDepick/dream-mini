@@ -77,7 +77,14 @@ public:
   unsigned int f0014_ptr;  // high
   unsigned char _pad_0018[17];
   unsigned char f0029_u8;  // guess
-  unsigned char _pad_002a[50];
+  unsigned char _pad_002a[2];
+  unsigned int f002c_u32;  // 真字段: 反编译体访问 0x2c
+  unsigned int f0030_u32;  // 真字段: 反编译体访问 0x30
+  unsigned int f0034_u32;  // 真字段: 反编译体访问 0x34
+  unsigned int f0038_u32;  // 真字段: 反编译体访问 0x38
+  unsigned char _pad_003c[24];
+  unsigned int f0054_u32;  // 真字段: 反编译体访问 0x54
+  unsigned char _pad_0058[4];
   unsigned char f005c_u8;  // certain
   unsigned char _pad_005d[2];
   // f005f_unknown: width unknown (guess)

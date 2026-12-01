@@ -15,14 +15,16 @@ undefined4 MapEditCmdCopy::Excute(MAP_EDIT_PARAM*, MAP_EDIT_POS*, _cg_tmpl_std_v
   return (undefined4)0;
 }
 
+// ---- Revoke @ 00df4d74
 undefined4 MapEditCmdCopy::Revoke()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- Recover @ 00df4d78
 undefined4 MapEditCmdCopy::Recover()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 // ---- ClearBlocks @ 00df4d7c

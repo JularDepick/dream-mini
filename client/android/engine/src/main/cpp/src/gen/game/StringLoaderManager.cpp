@@ -51,8 +51,10 @@ void StringLoaderManager::UpdateLoadSuccFile(long long, int)
 {
 }
 
+// ---- execFinalCommand @ 00e289a4
 void StringLoaderManager::execFinalCommand()
 {
+  return;
 }
 
 void StringLoaderManager::getDownloadServer(char const*, int)

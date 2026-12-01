@@ -24,7 +24,8 @@ public:
   void createLeavesOneLevelModelC(WorldProxy*, WCoord const&, int);  // 0x0098c74c
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char f0004_u8;  // guess
-  unsigned char _pad_0005[3];
+  unsigned char f0005_u8;  // 真字段: 反编译体访问 0x5
+  unsigned char _pad_0006[2];
   unsigned int f0008_u32;  // high
   unsigned int f000c_u32;  // guess
   unsigned int f0010_u32;  // guess

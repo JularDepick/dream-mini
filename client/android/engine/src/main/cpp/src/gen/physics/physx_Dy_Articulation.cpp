@@ -2,6 +2,10 @@
 // class: physx::Dy::Articulation
 #include "gen/physics/physx_Dy_Articulation.h"
 
+#include "gen/physics/physx_ptr_slot.h"
+
+#include <stddef.h>
+
 physx::Dy::Articulation::Articulation()
 {
 }
@@ -31,8 +35,13 @@ void physx::Dy::Articulation::removeBody()
 {
 }
 
-void physx::Dy::Articulation::getDataSizes(unsigned int, unsigned int&, unsigned int&, unsigned int&)
+// ---- getDataSizes @ 0x011e9c38 ----
+void physx::Dy::Articulation::getDataSizes(unsigned int nbLinks, unsigned int& size0, unsigned int& size1, unsigned int& size2)
 {
+  const unsigned int iVar1 = nbLinks * 0x130u + 0x110u + ((nbLinks + 0xfu) & 0xfffffff0u) * 4u;
+  size0 = iVar1;
+  size1 = nbLinks * 0x210u + iVar1;
+  size2 = nbLinks * 0x2a0u;
 }
 
 undefined4 physx::Dy::Articulation::getDofs()
@@ -136,9 +145,12 @@ void physx::Dy::Articulation::getLinkMotionVector(unsigned int)
 {
 }
 
-undefined4 physx::Dy::Articulation::getLinkMaxPenBias(unsigned int)
+// ---- getLinkMaxPenBias @ 0x011e9d84 ----
+undefined4 physx::Dy::Articulation::getLinkMaxPenBias(unsigned int linkIndex)
 {
-  return (undefined4)0;
+  const unsigned char* fsData = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mFsData));
+  const unsigned int nbLinks = *reinterpret_cast<const unsigned short*>(fsData + 4);
+  return *reinterpret_cast<const unsigned int*>(fsData + linkIndex * 4u + nbLinks * 0x70u + 0x80u);
 }
 
 void physx::Dy::Articulation::pxcFsApplyImpulse(unsigned int, physx::shdfnd::aos::Vec3V, physx::shdfnd::aos::Vec3V, physx::Cm::SpatialVectorF*, physx::Cm::SpatialVectorF*)
@@ -181,14 +193,16 @@ undefined4 physx::Dy::Articulation::pxcFsGetVelocityTGS(unsigned int)
   return (undefined4)0;
 }
 
-int physx::Dy::Articulation::getCurrentTransform(unsigned int)
+// ---- getCurrentTransform @ 0x011e9c1c ----
+int physx::Dy::Articulation::getCurrentTransform(unsigned int linkIndex)
 {
-  return (int)0;
+  return static_cast<int>(reinterpret_cast<intptr_t>(physx_rt::ptrSlotGet(mTransforms))) + static_cast<int>(linkIndex * 0x1cu);
 }
 
-int physx::Dy::Articulation::getDeltaQ(unsigned int)
+// ---- getDeltaQ @ 0x011e9c2c ----
+int physx::Dy::Articulation::getDeltaQ(unsigned int linkIndex)
 {
-  return (int)0;
+  return static_cast<int>(reinterpret_cast<intptr_t>(physx_rt::ptrSlotGet(mDeltaQ))) + static_cast<int>(linkIndex * 0x10u);
 }
 
 undefined4 physx::Dy::Articulation::storeStaticConstraint(physx::PxSolverConstraintDesc const&)
@@ -237,14 +251,16 @@ void physx::Dy::Articulation::deltaMotionToMotionVelocity(physx::Dy::Articulatio
 {
 }
 
-int physx::Dy::Articulation::getFsDataSize(unsigned int)
+// ---- getFsDataSize @ 0x011f08ec ----
+int physx::Dy::Articulation::getFsDataSize(unsigned int nbLinks)
 {
-  return (int)0;
+  return static_cast<int>(nbLinks * 0xa0u + 0x90u);
 }
 
-int physx::Dy::Articulation::getLtbDataSize(unsigned int)
+// ---- getLtbDataSize @ 0x011f08fc ----
+int physx::Dy::Articulation::getLtbDataSize(unsigned int nbLinks)
 {
-  return (int)0;
+  return static_cast<int>(nbLinks * 400u);
 }
 
 void physx::Dy::Articulation::getResistance(float)

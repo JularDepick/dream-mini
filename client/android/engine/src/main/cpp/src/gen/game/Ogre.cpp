@@ -951,3 +951,5 @@ int Ogre::versionFromStr(char const*)
 {
   return (int)0;
 }
+
+namespace Ogre { void GameApiId() {} }

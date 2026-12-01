@@ -492,6 +492,7 @@ bool CSVParser::Char(unsigned int row, unsigned int col, char& out) const
   return ok;
 }
 
+// ---- Byte @ 0x00e9d73c
 bool CSVParser::Byte(unsigned int row, unsigned int col, unsigned char& out) const
 {
   char* cell = cellEntry((unsigned int)(mColCount * row + col));
@@ -502,6 +503,7 @@ bool CSVParser::Byte(unsigned int row, unsigned int col, unsigned char& out) con
   return ok;
 }
 
+// ---- Short @ 0x00e9d760
 bool CSVParser::Short(unsigned int row, unsigned int col, short& out) const
 {
   char* cell = cellEntry((unsigned int)(mColCount * row + col));
@@ -512,6 +514,7 @@ bool CSVParser::Short(unsigned int row, unsigned int col, short& out) const
   return ok;
 }
 
+// ---- Word @ 0x00e9d784
 bool CSVParser::Word(unsigned int row, unsigned int col, unsigned short& out) const
 {
   char* cell = cellEntry((unsigned int)(mColCount * row + col));
@@ -522,6 +525,7 @@ bool CSVParser::Word(unsigned int row, unsigned int col, unsigned short& out) co
   return ok;
 }
 
+// ---- Int @ 0x00e9d7a8
 bool CSVParser::Int(unsigned int row, unsigned int col, int& out) const
 {
   char* cell = cellEntry((unsigned int)(mColCount * row + col));
@@ -532,6 +536,7 @@ bool CSVParser::Int(unsigned int row, unsigned int col, int& out) const
   return ok;
 }
 
+// ---- UInt @ 0x00e9d7cc
 bool CSVParser::UInt(unsigned int row, unsigned int col, unsigned int& out) const
 {
   char* cell = cellEntry((unsigned int)(mColCount * row + col));
@@ -542,6 +547,7 @@ bool CSVParser::UInt(unsigned int row, unsigned int col, unsigned int& out) cons
   return ok;
 }
 
+// ---- Long @ 0x00e9d7f0
 bool CSVParser::Long(unsigned int row, unsigned int col, long& out) const
 {
   char* cell = cellEntry((unsigned int)(mColCount * row + col));
@@ -552,6 +558,7 @@ bool CSVParser::Long(unsigned int row, unsigned int col, long& out) const
   return ok;
 }
 
+// ---- DWord @ 0x00e9d814
 bool CSVParser::DWord(unsigned int row, unsigned int col, unsigned long& out) const
 {
   char* cell = cellEntry((unsigned int)(mColCount * row + col));
@@ -562,6 +569,7 @@ bool CSVParser::DWord(unsigned int row, unsigned int col, unsigned long& out) co
   return ok;
 }
 
+// ---- Float @ 0x00e9d838
 bool CSVParser::Float(unsigned int row, unsigned int col, float& out) const
 {
   char* cell = cellEntry((unsigned int)(mColCount * row + col));
@@ -572,6 +580,7 @@ bool CSVParser::Float(unsigned int row, unsigned int col, float& out) const
   return ok;
 }
 
+// ---- Double @ 0x00e9d860
 bool CSVParser::Double(unsigned int row, unsigned int col, double& out) const
 {
   char* cell = cellEntry((unsigned int)(mColCount * row + col));

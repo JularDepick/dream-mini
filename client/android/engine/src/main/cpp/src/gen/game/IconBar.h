@@ -31,7 +31,9 @@ public:
   void drawIcon(int, int, float, OFFSET_DIRECTION);  // 0x00f1f170
   void setIconNumber(int);  // 0x00f2017c
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[40];
+  unsigned char _pad_0004[1];
+  unsigned char f0005_u8;  // 真字段: 反编译体访问 0x5
+  unsigned char _pad_0006[38];
   unsigned int f002c_u32;  // guess
   unsigned int f0030_u32;  // guess
   unsigned int f0034_u32;  // guess

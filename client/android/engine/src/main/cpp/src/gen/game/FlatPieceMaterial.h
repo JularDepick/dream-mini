@@ -26,7 +26,10 @@ public:
   virtual undefined4 isFarHide();  // vt[80]
   virtual undefined4 getPieceDir(int);  // vt[81]
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[16];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
+  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
+  unsigned char _pad_0010[4];
   unsigned int f0014_u32;  // guess
   unsigned char _pad_0018[140];
   unsigned int f00a4_u32;  // certain

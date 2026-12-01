@@ -23,10 +23,10 @@ public:
   // ---- non-virtual member functions ----
   void canDigBlock(ClientActor*, WCoord&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x006a98f8
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[4];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
   unsigned int f0008_ptr;  // high
   unsigned int f000c_u32;  // high
-  unsigned char _pad_0010[4];
+  unsigned int f0010_u32;  // 真字段: 反编译体访问 0x10
   unsigned int f0014_u32;  // high
   unsigned int f0018_u32;  // guess
   unsigned int f001c_u32;  // high
@@ -41,7 +41,8 @@ public:
   unsigned int f0040_u32;  // guess
   unsigned int f0044_u32;  // high
   unsigned int f0048_u32;  // high
-  unsigned char _pad_0050[112];  // 0x0050..0x00bf
+  unsigned char _pad_0050[108];
+  unsigned int f00bc_u32;  // 真字段: 反编译体访问 0xbc  // 0x0050..0x00bf
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

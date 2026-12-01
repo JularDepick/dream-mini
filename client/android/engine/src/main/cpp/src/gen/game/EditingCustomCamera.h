@@ -34,7 +34,8 @@ public:
   unsigned char _pad_0031[3];
   unsigned int f0034_u32;  // high
   unsigned int f0038_u32;  // high
-  unsigned char _pad_003c[12];
+  unsigned char _pad_003c[8];
+  unsigned int f0044_u32;  // 真字段: 反编译体访问 0x44
   unsigned int f0048_u32;  // high
 };
 

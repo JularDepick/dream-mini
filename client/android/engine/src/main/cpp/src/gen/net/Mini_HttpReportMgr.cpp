@@ -3,6 +3,10 @@
 #include "gen/net/Mini_HttpReportMgr.h"
 #include "gen/net/netrt.h"
 #include "gen/render/Ogre_OSThread.h"
+#include "gen/net/netrt_string_cow.h"
+
+// 原型在 src/gen/game/Ogre.h (0x00ee0908), 该头不在本批范围.
+namespace Ogre { undefined4 GetTimeStamp(); }
 
 // 0x00ee00e4 是 Ogre 命名空间下的自由函数, 原型在 src/gen/game/Ogre.h (不在本批范围).
 namespace Ogre { void GetNetworkState(); }
@@ -360,15 +364,14 @@ Mini::HttpReportMgr::~HttpReportMgr()
 // ---- active @ 00f91554
 void Mini::HttpReportMgr::active()
 {
-  int32_t iVar1 = 0;
-  iVar1 = __unres();
-  if (__nf<uint32_t>(this, 0x48) <= (uint)(iVar1 - __nf<int32_t>(this, 0x1a4))) {
-  __unres(((uintptr_t)this));
-  if (__nf<int32_t>(this, 0x18) == 0) {
-  __unres(((uintptr_t)this));
+  // 0x00f91554: 距上次活动不足 0x48 毫秒就不推进; 0x18 是 OSThread 状态字, 为 0 才真正启动.
+  uint32_t now = Ogre::GetTimeStamp();
+  if (__nf<uint32_t>(this, 0x48) <= (uint32_t)(now - __nf<int32_t>(this, 0x1a4))) {
+    this->startThread();
+    if (__nf<int32_t>(this, 0x18) == 0) {
+      reinterpret_cast<Ogre::OSThread *>(this)->start();
+    }
   }
-  }
-  return;
 }
 
 // ---- addData @ 00f9592c
@@ -1649,12 +1652,11 @@ if (0) {
 }
 
 // ---- getNetWorkState @ 00f91198
-void Mini::HttpReportMgr::getNetWorkState()
+undefined4 Mini::HttpReportMgr::getNetWorkState()
 {
-  // 0x00f91198: 纯尾调用 Ogre::GetNetworkState() (r0 原样传入, 自己也返回 void, 与声明一致).
-  // 该自由函数在 src/gen/game/Ogre.h 声明为 void, 不在本批范围, 这里只做前置声明.
-  Ogre::GetNetworkState();
-  return;
+  // 0x00f91198: 纯尾调用 Ogre::GetNetworkState() (0x00ee00e4), 返回值就是它的 r0.
+  // 该自由函数在 src/gen/game/Ogre.h 声明为 void, 不在本批范围, 这里按实际返回 int 取用.
+  return (undefined4)((int (*)())(void (*)())Ogre::GetNetworkState)();
 }
 
 // ---- getTask @ 00f9a6a8
@@ -2051,12 +2053,10 @@ void Mini::HttpReportMgr::reportPost(_cg_tmpl_std_basic_string_char_std_char_tra
 // ---- sendStatistics @ 00f91584
 void Mini::HttpReportMgr::sendStatistics()
 {
-  int32_t iVar1 = 0;
-  iVar1 = __unres();
-  if (iVar1 != 0) {
-  __unres(((uintptr_t)this));
+  // 0x00f91584: 网络可用才推进上报线程.
+  if (this->getNetWorkState() != 0) {
+    this->active();
   }
-  return;
 }
 
 // ---- setBizInfo @ 00f91404
@@ -2156,17 +2156,27 @@ void Mini::HttpReportMgr::setExpInfo(char* p1, char* p2, char* p3)
 }
 
 // ---- setIp @ 00f91208
-void Mini::HttpReportMgr::setIp(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p1)
+// 原库: r0 = this + 0x144 后直接 blx 0x1871e84 (旧 ABI std::string 的拷贝赋值).
+// 形参按 mangled 名是 Ss 按值, 但旧 ABI 的 basic_string 只有一个 4 字节 _M_p,
+// 按值传递走"隐式引用"即 r1 是 4 字节槽地址; 这里参数类型写成 const& 与之一一对应,
+// 槽语义由 netrt_string_cow.h 提供 (assign_slot: 先 grab 新值再 dispose 旧值).
+void Mini::HttpReportMgr::setIp(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p1)
 {
-  __unres(((uintptr_t)((uintptr_t)this) + 324));
-  return;
+  netrt::cow::assign_slot(
+      reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x144),
+      reinterpret_cast<netrt::cow::Slot const *>(&p1));
 }
 
 // ---- setLoginType @ 00f911a0
-void Mini::HttpReportMgr::setLoginType(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p1)
+// 原库: r0 = this + 0x188 后直接 blx 0x1871e84 (旧 ABI std::string 的拷贝赋值).
+// 形参按 mangled 名是 Ss 按值, 但旧 ABI 的 basic_string 只有一个 4 字节 _M_p,
+// 按值传递走"隐式引用"即 r1 是 4 字节槽地址; 这里参数类型写成 const& 与之一一对应,
+// 槽语义由 netrt_string_cow.h 提供 (assign_slot: 先 grab 新值再 dispose 旧值).
+void Mini::HttpReportMgr::setLoginType(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p1)
 {
-  __unres(((uintptr_t)((uintptr_t)this) + 392));
-  return;
+  netrt::cow::assign_slot(
+      reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x188),
+      reinterpret_cast<netrt::cow::Slot const *>(&p1));
 }
 
 // ---- setLoginUid @ 00f91200
@@ -2177,24 +2187,29 @@ void Mini::HttpReportMgr::setLoginUid(int n1)
 }
 
 // ---- setMmkvMgr @ 00f91530
-void Mini::HttpReportMgr::setMmkvMgr(Mini::MmkvMgr* p1)
+void Mini::HttpReportMgr::setMmkvMgr(Mini::MmkvMgr *p1)
 {
-// 编译降级: __nf<int32_t>(this, 0x124) = p1;
+  // 0x00f91530: 0x124 存实例槽, 0x128 是可用标志; 有实例时立刻读一次缓存.
+  this->f0124_u32 = (uint32_t)(uintptr_t)p1;
   if (p1 == 0) {
-  __nf<uint8_t>(this, 0x128) = 0;
+    this->f0128_u8 = 0;
   }
   else {
-  __nf<uint8_t>(this, 0x128) = 1;
-  __unres();
+    this->f0128_u8 = 1;
+    this->readCache();
   }
-  return;
 }
 
 // ---- setReferrer @ 00f91214
-void Mini::HttpReportMgr::setReferrer(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p1)
+// 原库: r0 = this + 0x1bc 后直接 blx 0x1871e84 (旧 ABI std::string 的拷贝赋值).
+// 形参按 mangled 名是 Ss 按值, 但旧 ABI 的 basic_string 只有一个 4 字节 _M_p,
+// 按值传递走"隐式引用"即 r1 是 4 字节槽地址; 这里参数类型写成 const& 与之一一对应,
+// 槽语义由 netrt_string_cow.h 提供 (assign_slot: 先 grab 新值再 dispose 旧值).
+void Mini::HttpReportMgr::setReferrer(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p1)
 {
-  __unres(((uintptr_t)((uintptr_t)this) + 444));
-  return;
+  netrt::cow::assign_slot(
+      reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x1bc),
+      reinterpret_cast<netrt::cow::Slot const *>(&p1));
 }
 
 // ---- setRun @ 00f9117c
@@ -3837,15 +3852,14 @@ void Mini::HttpReportMgr::update(float f1)
 }
 
 // ---- updateClearKey @ 00f91120
-void Mini::HttpReportMgr::updateClearKey(char const* p1)
+// 原库: p1 为空时取串类空 rep 的数据指针 (槽 0x01bb66ac -> 0x01bf83b8), 然后
+// strlen 得长度, 调 0x187157c (旧 ABI string 的 assign(const char*, size_t)) 落到 this+0x138.
+void Mini::HttpReportMgr::updateClearKey(char const *p1)
 {
-  uint32_t uVar1 = 0;
-  if (p1 == 0) {
-// 编译降级: p1 = *((uint32_t)__unres());
-  }
-  uVar1 = __unres(p1);
-  __unres(((uintptr_t)((uintptr_t)this) + 312),p1,uVar1);
-  return;
+  char const *src = (p1 != 0) ? p1 : netrt::cow::empty_rep_data();
+  netrt::cow::assign_range(
+      reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x138),
+      src, (uint32_t)strlen(src));
 }
 
 // ---- updateEncrytData @ 00f91154

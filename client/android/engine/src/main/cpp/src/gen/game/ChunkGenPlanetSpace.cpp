@@ -19,19 +19,22 @@ void ChunkGenPlanetSpace::initEcosysData(int, int)
 {
 }
 
+// ---- hasSky @ 00e04f0c
 undefined4 ChunkGenPlanetSpace::hasSky()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- canRespawnHere @ 00e04f10
 undefined4 ChunkGenPlanetSpace::canRespawnHere()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- getSpawnMinY @ 00e04f14
 undefined4 ChunkGenPlanetSpace::getSpawnMinY()
 {
-  return (undefined4)0;
+  return 0x1e;
 }
 
 bool ChunkGenPlanetSpace::canCoordBeSpawn(int, int)
@@ -44,9 +47,10 @@ undefined4 ChunkGenPlanetSpace::getBossInfo(WCoord&)
   return (undefined4)0;
 }
 
+// ---- getEmptyBlockID @ 00e04f18
 undefined4 ChunkGenPlanetSpace::getEmptyBlockID()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined4 ChunkGenPlanetSpace::createBoss(int)
@@ -59,9 +63,10 @@ int * ChunkGenPlanetSpace::createSpawnPoint(ChunkRandGen&)
   return 0;
 }
 
+// ---- getBiomeManager @ 00e04f1c
 undefined4 ChunkGenPlanetSpace::getBiomeManager()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x1c));
 }
 
 void ChunkGenPlanetSpace::createChunkData(unsigned short*&, unsigned char*&, unsigned char*&, int, int)
@@ -93,9 +98,10 @@ void ChunkGenPlanetSpace::initializeNoiseField(_cg_tmpl_std_vector_double_std_al
 {
 }
 
-bool ChunkGenPlanetSpace::isAirland(int)
+// ---- isAirland @ 00e056b4
+bool ChunkGenPlanetSpace::isAirland(int arg1)
 {
-  return (bool)0;
+  return ((uint32_t)((arg1 - 0x21)) < (uint32_t)(6));
 }
 
 void ChunkGenPlanetSpace::noise2AirlandChunkData(unsigned short*, int, int, int, _cg_tmpl_std_vector_double_std_allocator_double)

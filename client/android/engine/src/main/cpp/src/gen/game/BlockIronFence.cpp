@@ -15,9 +15,10 @@ int BlockIronFence::getClassName() const
   return (int)0;
 }
 
+// ---- singleNeedCross @ 006c2d58
 undefined4 BlockIronFence::singleNeedCross()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 int * BlockIronFence::newObject()

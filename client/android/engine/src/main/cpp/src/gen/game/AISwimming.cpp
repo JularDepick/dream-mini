@@ -23,9 +23,10 @@ void AISwimming::update()
 {
 }
 
+// ---- getMotionType @ 006bb4cc
 undefined4 AISwimming::getMotionType()
 {
-  return (undefined4)0;
+  return 7;
 }
 
 static_assert(sizeof(AISwimming_layout32) == 12, "sizeof mismatch for AISwimming");

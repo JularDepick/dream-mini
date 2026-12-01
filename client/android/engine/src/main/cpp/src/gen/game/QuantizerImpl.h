@@ -18,14 +18,18 @@ public:
   virtual void release();  // vt[3]
   virtual ~QuantizerImpl();  // vt[4..5]
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[16];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
+  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
+  unsigned int f0010_u32;  // 真字段: 反编译体访问 0x10
   // f0014_unknown: width unknown (guess)
-  unsigned char _pad_0014[8];
+  unsigned int f0014_u32;  // 真字段: 反编译体访问 0x14
+  unsigned int f0018_u32;  // 真字段: 反编译体访问 0x18
   unsigned int f001c_u32;  // guess
-  unsigned char _pad_0020[4];
+  unsigned int f0020_u32;  // 真字段: 反编译体访问 0x20
   unsigned int f0024_u32;  // high
   unsigned int f0028_u32;  // guess
-  unsigned char _pad_002c[4];
+  unsigned int f002c_u32;  // 真字段: 反编译体访问 0x2c
   unsigned int f0030_u32;  // high
 };
 

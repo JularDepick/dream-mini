@@ -95,7 +95,7 @@ public:
   unsigned int f0004_u32;  // high
   unsigned int f0008_u32;  // high
   unsigned int f000c_u32;  // high
-  unsigned char _pad_0010[4];
+  unsigned int f0010_u32;  // 真字段: 反编译体访问 0x10
   unsigned int f0014_ptr;  // high
   unsigned char _pad_0018[20];
   unsigned int f002c_u32;  // guess
@@ -158,7 +158,8 @@ public:
   unsigned int f01a0_u32;  // certain
   unsigned int f01a4_u32;  // certain
   unsigned int f01a8_u32;  // certain
-  unsigned char _pad_01ac[4];
+  unsigned char f01ac_u8;  // 真字段: 反编译体访问 0x1ac
+  unsigned char _pad_01ad[3];
   unsigned int f01b0_u32;  // certain
   unsigned int f01b4_u32;  // certain
   unsigned int f01b8_u32;  // certain

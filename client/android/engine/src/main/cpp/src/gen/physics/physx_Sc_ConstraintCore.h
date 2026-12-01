@@ -27,8 +27,21 @@ public:
   void setFlags(_cg_tmpl_physx_PxFlags_physx_PxConstraintFlag_Enum_unsigned_short);  // 0x0128d77c
   void setMinResponseThreshold(float);  // 0x0128d864
   undefined4 updateConstants(void*);  // 0x0128d818
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x50];
+// 字段按 out/physx__Sc__ConstraintCore.c 的访问点补齐; 本类非多态 (vtable: none), 布局从 +0x00 起、逻辑即物理偏移.
+// ---- fields (原库 32 位逻辑偏移; 64 位物理偏移 = 逻辑 + 4) ----
+  unsigned short mFlags;   // +0x0000 约束标志位 (breakApart 置 bit0)
+  unsigned short mUnk0002;   // +0x0002
+  unsigned int mUnk0004[6];
+  unsigned int mConnector;   // +0x001c PxConstraintConnector 指针槽 (ctor param_2)
+  unsigned int mShaderTable0;   // +0x0020 PxConstraintShaderTable 第 0 项指针槽
+  unsigned int mShaderTable1;   // +0x0024 PxConstraintShaderTable 第 1 项指针槽
+  unsigned int mShaderTable2;   // +0x0028 PxConstraintShaderTable 第 2 项指针槽
+  unsigned int mUnk002c;   // +0x002c ctor 第 3 参 (unsigned int)
+  float mBreakForceLinear;   // +0x0030 断力 (线性), ctor 置 0
+  float mBreakForceAngular;   // +0x0034 断力 (角), ctor 置 FLT_MAX
+  float mMinResponseThreshold;   // +0x0038 最小响应阈值, ctor 置 FLT_MAX
+  unsigned int mConstraintSim;   // +0x003c Sc::ConstraintSim 指针槽
+  unsigned int mUnk0040[4];
 };
 }
 

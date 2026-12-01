@@ -36,9 +36,10 @@ void RocketLocoMotion::getRotation(Ogre::Quaternion& arg1)
   return;
 }
 
+// ---- needFullRotation @ 00d11b90
 undefined4 RocketLocoMotion::needFullRotation()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void RocketLocoMotion::checkBlockCollision()

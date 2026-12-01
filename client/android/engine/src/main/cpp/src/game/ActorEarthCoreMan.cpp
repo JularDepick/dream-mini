@@ -17,6 +17,7 @@
 #include "g12_stubs.h"
 #include "g12_globals.h"
 #include "ActorEarthCoreMan.h"
+#include "ClientPlayer.h"
 
 static_assert(sizeof(ActorEarthCoreMan) >= 752, "ActorEarthCoreMan 对象体需覆盖原库 752 字节");
 
@@ -461,8 +462,8 @@ int ActorEarthCoreMan::shouldAttackPlayer(uintptr_t p1) {
   int iVar1;
   int iVar2;
 
-  iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x94)))(__b_p1,this));
-  if (((iVar1 == 0) && (iVar1 = ((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0xb4)))(__b_p1), iVar1 == 0)) &&
+  iVar1 = (uintptr_t)(((ClientPlayer *)__b_p1)->isInvulnerable((uintptr_t)(this)));
+  if (((iVar1 == 0) && (iVar1 = ((ClientPlayer *)__b_p1)->isDead(), iVar1 == 0)) &&
      (iVar1 = ((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)__fldd((uintptr_t)__b_p1, (0x2c) * 4) + 0x38)))((int *)(uintptr_t)__fldd((uintptr_t)__b_p1, (0x2c) * 4),0),
      iVar1 != iRam00cee618)) {
     iVar2 = stub_ActorLiving_isActorInLookDir(__b_p1, this, uRam00cee61c, 0);
@@ -684,7 +685,7 @@ void ActorEarthCoreMan::teleportToActor(uintptr_t p1) {
     iVar9 = *piVar1;
     iVar14 = *(int *)(uintptr_t)(fld_0xa8_i32() + 0x28);
     iVar15 = piVar1[1];
-    iVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x15c)))(__b_p1));
+    iVar2 = (uintptr_t)(((ClientActor *)__b_p1)->getEyeHeight());
     uVar3 = __fb((float)(int32_t)__w32(iVar11 - iVar9));
     uVar4 = __fb((float)(int32_t)__w32(((iVar14 / 2 + iVar12) - iVar15) + iVar2));
     uVar5 = __fb((float)(int32_t)__w32(iVar13 - iVar10));

@@ -14,6 +14,7 @@ Ogre::SimpleGameScene::~SimpleGameScene()
 {
 }
 
+// ---- getRTTI @ 0x00ecda40
 Ogre::RuntimeClass const* Ogre::SimpleGameScene::getRTTI() const
 
 {

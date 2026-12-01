@@ -25,7 +25,10 @@ public:
   uint findNearDungeon(WCoord&, WCoord const&);  // 0x00cedc54
   void onDestroy(bool);  // 0x00cedf0c
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[140];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
+  unsigned char _pad_0008[16];
+  unsigned int f0018_u32;  // 真字段: 反编译体访问 0x18
+  unsigned char _pad_001c[116];
   unsigned int f0090_u32;  // guess
   unsigned char _pad_0094[20];
   unsigned int f00a8_u32;  // certain

@@ -596,7 +596,7 @@ uint32_t MiniCodeRole::checkAndSetFlyingState() {
         fld_0x98_u32() = fld_0x98_u32() & 0xfffffff7;
         return 0;
       }
-      ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x170)))(this,0);
+      this->setFlying((bool)(0));
       return 0;
     }
   }
@@ -605,7 +605,7 @@ uint32_t MiniCodeRole::checkAndSetFlyingState() {
     fld_0x98_u32() = fld_0x98_u32() | 8;
   }
   else {
-    ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x170)))(this,1);
+    this->setFlying((bool)(1));
   }
   stopAllAI();
   return 1;
@@ -711,7 +711,7 @@ void MiniCodeRole::initMiniCodeRole() {
   stub_ActorBody_setDispayName(fld_0x70_u32(), fld_0x304_u32(), 5, 0);
   fld_0xa5_u8() = 1;
   fld_0x144_u8() = 1;
-  ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x20)))(this,fld_0x2fc_u32());
+  this->enterWorld((uintptr_t)(fld_0x2fc_u32()));
   iVar1 = fld_0x2f8_u32();
   if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(fld_0x0_u32() + 0x2b8)) == (uintptr_t)(*(FnPtr_t *)(uintptr_t)(iRam00fcab10 + 0xfca982))) {
     fld_0x1c4_u32() = *(int *)(uintptr_t)(iVar1 + 0x1c4);

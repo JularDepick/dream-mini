@@ -88,6 +88,7 @@ void physx::NpArticulationJointReducedCoordinate::setJointType(physx::PxArticula
 {
 }
 
+// ---- getJointType @ 0x0139ba34 ----
 uint physx::NpArticulationJointReducedCoordinate::getJointType() const
 {
   if ((mFlags & 0x80000u) == 0)
@@ -101,29 +102,33 @@ void physx::NpArticulationJointReducedCoordinate::setMotion(physx::PxArticulatio
 {
 }
 
+// ---- getMotion @ 0x0139bb6c ----
 uint physx::NpArticulationJointReducedCoordinate::getMotion(physx::PxArticulationAxis::Enum axis) const
 {
   if ((mFlags & 0x800000u) == 0)
   {
     return mMotion[axis];
   }
-  return *reinterpret_cast<const unsigned int*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + (unsigned int)axis * 4u + 0x15cu);
+  return *reinterpret_cast<const unsigned int*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore))
+      + static_cast<unsigned int>(axis) * 4u + 0x15cu);
 }
 
 void physx::NpArticulationJointReducedCoordinate::setLimit(physx::PxArticulationAxis::Enum, float, float)
 {
 }
 
+// ---- getLimit @ 0x0139b8fc ----
 void physx::NpArticulationJointReducedCoordinate::getLimit(physx::PxArticulationAxis::Enum axis, float& low, float& high) const
 {
   if ((mFlags & 0x100000u) == 0)
   {
-    const float* pair = reinterpret_cast<const float*>(mLimitData + (unsigned int)axis * 8u);
-    low = pair[0];
-    high = pair[1];
+    const unsigned char* d = mLimitData + static_cast<unsigned int>(axis) * 8u;
+    low = *reinterpret_cast<const float*>(d);
+    high = *reinterpret_cast<const float*>(d + 4);
     return;
   }
-  const unsigned char* core = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + (unsigned int)axis * 8u;
+  const unsigned char* core = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore))
+      + static_cast<unsigned int>(axis) * 8u;
   low = *reinterpret_cast<const float*>(core + 0x9c);
   high = *reinterpret_cast<const float*>(core + 0xa0);
 }
@@ -144,28 +149,33 @@ void physx::NpArticulationJointReducedCoordinate::setDriveVelocity(physx::PxArti
 {
 }
 
+// ---- getDriveTarget @ 0x0139b93c ----
 undefined4 physx::NpArticulationJointReducedCoordinate::getDriveTarget(physx::PxArticulationAxis::Enum axis) const
 {
   if ((mFlags & 0x400000u) == 0)
   {
-    return *reinterpret_cast<const unsigned int*>(mDriveTargetData + (unsigned int)axis * 4u);
+    return *reinterpret_cast<const unsigned int*>(mDriveTargetData + static_cast<unsigned int>(axis) * 4u);
   }
-  return *reinterpret_cast<const unsigned int*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + (unsigned int)axis * 4u + 0x12cu);
+  return *reinterpret_cast<const unsigned int*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore))
+      + static_cast<unsigned int>(axis) * 4u + 300u);
 }
 
+// ---- getDriveVelocity @ 0x0139b95c ----
 undefined4 physx::NpArticulationJointReducedCoordinate::getDriveVelocity(physx::PxArticulationAxis::Enum axis) const
 {
   if ((mFlags & 0x400000u) == 0)
   {
-    return *reinterpret_cast<const unsigned int*>(mDriveVelocityData + (unsigned int)axis * 4u);
+    return *reinterpret_cast<const unsigned int*>(mDriveVelocityData + static_cast<unsigned int>(axis) * 4u);
   }
-  return *reinterpret_cast<const unsigned int*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + (unsigned int)axis * 4u + 0x144u);
+  return *reinterpret_cast<const unsigned int*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore))
+      + static_cast<unsigned int>(axis) * 4u + 0x144u);
 }
 
 void physx::NpArticulationJointReducedCoordinate::setFrictionCoefficient(float)
 {
 }
 
+// ---- getFrictionCoefficient @ 0x0139bb90 ----
 undefined4 physx::NpArticulationJointReducedCoordinate::getFrictionCoefficient() const
 {
   if ((mFlags & 0x40u) == 0)
@@ -179,20 +189,27 @@ void physx::NpArticulationJointReducedCoordinate::setMaxJointVelocity(float)
 {
 }
 
+// ---- getMaxJointVelocity @ 0x0139bbb0 ----
 undefined4 physx::NpArticulationJointReducedCoordinate::getMaxJointVelocity()
 {
-  return (undefined4)0;
+  if ((mFlags & 0x80u) == 0)
+  {
+    return *reinterpret_cast<const unsigned int*>(&mMaxJointVelocity);
+  }
+  return *reinterpret_cast<const unsigned int*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + 0x60);
 }
 
 void physx::NpArticulationJointReducedCoordinate::resolveReferences(physx::PxDeserializationContext&)
 {
 }
 
+// ---- requiresObjects @ 0x0139b8f0 ----
+// 原库空体.
 void physx::NpArticulationJointReducedCoordinate::requiresObjects(physx::PxProcessPxBaseCallback&)
 {
-  return;  // 原库体为空
 }
 
+// ---- isSubordinate @ 0x0139b8f4 ----
 undefined4 physx::NpArticulationJointReducedCoordinate::isSubordinate() const
 {
   return 1;

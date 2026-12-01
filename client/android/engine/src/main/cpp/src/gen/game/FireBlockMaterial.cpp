@@ -32,9 +32,10 @@ void FireBlockMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh
 {
 }
 
+// ---- getTickRandomly @ 00daa684
 undefined4 FireBlockMaterial::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void FireBlockMaterial::blockTick(World*, WCoord const&)
@@ -45,14 +46,16 @@ void FireBlockMaterial::onPlayRandEffect(World*, WCoord const&)
 {
 }
 
+// ---- getTickInterval @ 00daa688
 undefined4 FireBlockMaterial::getTickInterval()
 {
-  return (undefined4)0;
+  return 0x1e;
 }
 
+// ---- canTickImmediate @ 00daa68c
 undefined4 FireBlockMaterial::canTickImmediate()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void FireBlockMaterial::onBlockAdded(World*, WCoord const&)

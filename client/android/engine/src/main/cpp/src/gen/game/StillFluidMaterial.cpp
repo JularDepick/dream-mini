@@ -28,9 +28,10 @@ void StillFluidMaterial::onNotify(World*, WCoord const&, int)
 {
 }
 
+// ---- isFlowMaterial @ 00daed04
 undefined4 StillFluidMaterial::isFlowMaterial()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 uint StillFluidMaterial::isFlammable(World*, WCoord const&)

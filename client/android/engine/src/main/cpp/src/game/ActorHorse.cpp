@@ -1681,7 +1681,7 @@ LAB_00cfe078:
     }
   }
 LAB_00cfe080:
-  ((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x38)))(__b_p1,this);
+  ((ClientActor *)__b_p1)->applyActorCollision((uintptr_t)(this));
   ((FnPtr_t)(*(void **)(uintptr_t)(ClientActor::fld_0x0_u32() + 0x244)))(this,__b_p1);
 }
 
@@ -2385,12 +2385,12 @@ void ActorHorse::doSkillAttackTarget(uintptr_t p1, float f2) {
   uint8_t uStack_43;
   uint32_t uStack_40;
 
-  ((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x58)))(__b_p1);
+  ((ClientActor *)__b_p1)->getAttackTargetType();
   stub_func_0x0064240c(auStack_54, 0, 0x3c);
   uStack_43 = 1;
   uStack_50 = uRam00cfd8b4;
   uStack_40 = __v_f2;
-  ((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x70)))(__b_p1,auStack_54,this);
+  ((ClientActor *)__b_p1)->attackedFrom((uintptr_t)(auStack_54), (uintptr_t)(this));
 }
 
 // ---- getItemAndAttrib @ 00cfda1c  (_ZN10ActorHorse16getItemAndAttribEPN6google8protobuf16RepeatedPtrFieldIN4game6common11PB_ItemDataEEEPNS1_13RepeatedFieldIfEE)
@@ -3074,7 +3074,7 @@ uint32_t ActorHorse::checkIsInvalidTarget(uintptr_t p1, uintptr_t p2) {
       iVar2 = stub_ClientPlayer_canHurtActor(__b_p2);
     }
     if (iVar2 != 0) {
-      uVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0xb4)))(__b_p1));
+      uVar1 = (uintptr_t)(((ClientActor *)__b_p1)->isDead());
       return uVar1;
     }
   }

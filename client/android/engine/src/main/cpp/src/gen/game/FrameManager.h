@@ -125,11 +125,11 @@ public:
   unsigned int f004c_u32;  // certain
   // f0050_unknown: width unknown (guess)
   unsigned char _pad_0050[4];
-  unsigned char _pad_0054[4];
+  unsigned int f0054_u32;  // 真字段: 反编译体访问 0x54
   unsigned int f0058_u32;  // certain
-  unsigned char _pad_005c[4];
+  unsigned int f005c_u32;  // 真字段: 反编译体访问 0x5c
   unsigned int f0060_u32;  // certain
-  unsigned char _pad_0064[4];
+  unsigned int f0064_u32;  // 真字段: 反编译体访问 0x64
   unsigned int f0068_ptr;  // certain
   unsigned int f006c_ptr;  // certain
   unsigned int f0070_ptr;  // certain

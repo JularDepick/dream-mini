@@ -28,6 +28,7 @@ ObjectMotion::ObjectMotion()
 // 原库对 +0x08 的 LifeCtrl 走虚表 slot1(删除析构), 若槽里就是 MotionObjLife 的删除析构
 // 则内联成 operator delete; 语义等价于 delete。清槽后再置 0。
 // +0x10 的 AnimData 同样走删除析构, 但原库**不**清该槽, 这里保持槽字节原样, 只撤侧表登记。
+// ---- ~ObjectMotion @ 0x00ecaf40
 ObjectMotion::~ObjectMotion()
 
 {

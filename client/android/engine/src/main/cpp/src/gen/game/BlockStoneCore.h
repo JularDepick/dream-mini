@@ -36,7 +36,13 @@ public:
   undefined4 newObject();  // 0x006c4ec8
   void updateState(World*, WCoord const&);  // 0x006eb5d0
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[160];
+  unsigned char _pad_0004[8];
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
+  unsigned char _pad_0010[4];
+  unsigned int f0014_u32;  // 真字段: 反编译体访问 0x14
+  unsigned char _pad_0018[64];
+  unsigned int f0058_u32;  // 真字段: 反编译体访问 0x58
+  unsigned char _pad_005c[72];
   unsigned int f00a4_u32;  // guess
   unsigned int f00a8_u32;  // certain
 };

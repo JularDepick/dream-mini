@@ -1150,7 +1150,7 @@ LAB_00f0d348:
           uVar5 = (uint)*(uint8_t *)(((uintptr_t)this) + 0x91);
         }
         else {
-          uVar5 = ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 0x34)))(this);
+          uVar5 = this->isAutoTextLangScale();
         }
         if (uVar5 != 0) {
 LAB_00f0d324:

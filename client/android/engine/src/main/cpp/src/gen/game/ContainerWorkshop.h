@@ -116,7 +116,7 @@ public:
   unsigned int f0050_u32;  // certain
   unsigned int f0054_u32;  // certain
   unsigned int f0058_u32;  // certain
-  unsigned char _pad_005c[4];
+  unsigned int f005c_u32;  // 真字段: 反编译体访问 0x5c
   unsigned int f0060_u32;  // certain
   unsigned int f0064_u32;  // certain
   unsigned int f0068_u32;  // certain

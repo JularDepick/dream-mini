@@ -40,9 +40,10 @@ void AIFollowOwner::update()
 {
 }
 
+// ---- getMotionType @ 006af1f8
 undefined4 AIFollowOwner::getMotionType()
 {
-  return (undefined4)0;
+  return 5;
 }
 
 void AIFollowOwner::tryGotoPos(WCoord const&)

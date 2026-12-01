@@ -15,9 +15,10 @@ int BlockHorseEgg::getClassName() const
   return (int)0;
 }
 
+// ---- hasContainer @ 00dc0838
 undefined4 BlockHorseEgg::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockHorseEgg::createContainer(World*, WCoord const&)

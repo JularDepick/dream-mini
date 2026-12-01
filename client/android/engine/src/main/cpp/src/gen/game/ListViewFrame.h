@@ -61,7 +61,12 @@ public:
   void tableCellWillRecycle(Frame*);  // 0x00f28f44
   void updateCellAtIndex(int);  // 0x00f2a004
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[120];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
+  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
+  unsigned char _pad_0010[25];
+  unsigned char f0029_u8;  // 真字段: 反编译体访问 0x29
+  unsigned char _pad_002a[82];
   // f007c_unknown: width unknown (guess)
   unsigned char _pad_007c[1];
   // f007d_unknown: width unknown (guess)
@@ -75,7 +80,11 @@ public:
   // f0091_unknown: width unknown (guess)
   unsigned char _pad_0091[11];
   // f009c_unknown: width unknown (guess)
-  unsigned char _pad_009c[244];
+  unsigned char _pad_009c[68];
+  unsigned int f00e0_u32;  // 真字段: 反编译体访问 0xe0
+  unsigned char _pad_00e4[133];
+  unsigned char f0169_u8;  // 真字段: 反编译体访问 0x169
+  unsigned char _pad_016a[38];
   unsigned int f0190_u32;  // high
   unsigned char _pad_0194[12];
   unsigned int f01a0_u32;  // high

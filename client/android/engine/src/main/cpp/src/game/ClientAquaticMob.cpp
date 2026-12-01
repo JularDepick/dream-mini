@@ -421,7 +421,7 @@ void ClientAquaticMob::applyActorCollision(uintptr_t p1) {
         *(int *)(uintptr_t)(uint32_t)(iVar7 + 0x108) = iVar10 + -0x80000000;
       }
       uVar1 = __fb((float)(int32_t)__w32(*(uint32_t *)(uintptr_t)(uint32_t)(fld_0x210_i32() + 0x1bc)));
-      ((FnPtr_t)(*(void **)(uintptr_t)(uint32_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1c4)))(__b_p1);
+      ((ClientActor *)__b_p1)->getMass();
       uVar3 = __aeabi_i2f();
       uVar3 = __fb(__asf(uVar3) * __asf(uRam00d74f9c));
       iVar7 = (__asf(uVar1) > __asf(uVar3));

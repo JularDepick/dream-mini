@@ -14,13 +14,22 @@ class PxBase
 public:
   PxBase();
   // ---- virtual functions, in vtable slot order ----
-  virtual void Clear() = 0;  // vt[0] inferred own=__cxa_pure_virtual
-  virtual int getConcreteTypeName() = 0;  // vt[1] inferred own=__cxa_pure_virtual
-  virtual ushort isReleasable();  // vt[2]
+  // 槽名依据: 原库 _ZTVN5physx6PxBaseE 逐槽目标 + 子类 _ZTV 的覆盖目标.
+  //   vt[0] __cxa_pure_virtual               -> release() (子类 Ext::Joint 同槽覆盖为 ...::release())
+  //   vt[1] __cxa_pure_virtual               -> getConcreteTypeName() (子类 PxD6Joint 同槽覆盖)
+  //   vt[2] physx::PxBase::isReleasable() const
+  //   vt[3..4] 0 (析构只声明未定义, 原库 vtable 里就是 0)
+  //   vt[5] physx::PxBase::isKindOf(char const*) const
+  virtual void release() = 0;  // vt[0] inferred own=__cxa_pure_virtual
+  virtual char const* getConcreteTypeName() const = 0;  // vt[1] inferred own=__cxa_pure_virtual
+  virtual bool isReleasable() const;  // vt[2] own=physx::PxBase::isReleasable() const
   virtual ~PxBase();  // vt[3..4]
-  virtual bool isKindOf(char const*);  // vt[5]
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
+  virtual bool isKindOf(char const*) const;  // vt[5] own=physx::PxBase::isKindOf(char const*) const
+  // ---- fields (offset / type / confidence), from struct-extract ----
+  // 32 位镜像: vptr 之后 +4 起; isReleasable 读对象 +6 的字 (mBaseFlags, eIS_RELEASABLE = bit1)
+  unsigned short f0004_u16;  // high: mType (PxType)
+  unsigned short f0006_u16;  // high: mBaseFlags (PxBaseFlags)
+  unsigned char _pad_0008[0xfc];
 };
 }
 

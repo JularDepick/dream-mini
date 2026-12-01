@@ -254,6 +254,59 @@ inline void dispose_slot(Slot *slot)
   }
 }
 
+// 按区间赋值 (旧 ABI basic_string::assign(char const*, size_type), 原库 0x187157c).
+// 分配一块全新的私有 rep 再替换旧值: 旧 rep 按 dispose_slot 的规则减计数/释放.
+// n == 0 时等价于"置共享空 rep", 原库 assign(s, 0) 同样不复制内容.
+inline Slot make_range(char const *s, uint32_t n)
+{
+#if defined(NETRT_COW_EQ)
+  void *mem = malloc((size_t)n + sizeof(Rep) + 1);
+#else
+  void *mem = 0;
+#if NETRT_COW_WIDE_PTR
+  if (g_arena_base == 0) {
+    arena_init_once();
+  }
+  if (g_arena_base != 0 && g_arena_bump + (size_t)n + sizeof(Rep) + 1 <= g_arena_end) {
+    mem = g_arena_bump;
+    g_arena_bump += (uint32_t)((size_t)n + sizeof(Rep) + 1 + 3u) & ~3u;
+  }
+#endif
+  if (mem == 0) {
+    mem = malloc((size_t)n + sizeof(Rep) + 1);
+  }
+#endif
+  if (mem == 0) {
+    return 0;
+  }
+  Rep *nr = (Rep *)mem;
+  nr->length = (int32_t)n;
+  nr->capacity = (int32_t)n;
+  nr->refcount = 0;
+  char *data = (char *)mem + sizeof(Rep);
+  if (n > 0) {
+    memcpy(data, s, (size_t)n);
+  }
+  data[n] = '\0';
+  return (Slot)(uintptr_t)data;
+}
+
+inline void assign_range(Slot *slot, char const *s, uint32_t n)
+{
+  if (n == 0 || s == 0) {
+    if (*slot != 0) {
+      dispose_slot(slot);
+    }
+    *slot = (Slot)(uintptr_t)empty_rep_data();
+    return;
+  }
+  Slot fresh = make_range(s, n);
+  if (*slot != 0) {
+    dispose_slot(slot);
+  }
+  *slot = fresh;
+}
+
 // 默认构造: 无独立反编译块 (原库内联进调用方), 按 std::string 默认构造语义
 // 字符串槽置共享空 rep 数据指针, 不加计数.
 inline void init_empty_slot(Slot *slot) { *slot = (Slot)(uintptr_t)empty_rep_data(); }

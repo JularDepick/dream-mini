@@ -11,6 +11,7 @@ Ogre::ParamShapeData::~ParamShapeData()
 {
 }
 
+// ---- getRTTI @ 0x0103eb34
 Ogre::RuntimeClass const* Ogre::ParamShapeData::getRTTI() const
 {
   return &Ogre::ParamShapeData::m_RTTI;

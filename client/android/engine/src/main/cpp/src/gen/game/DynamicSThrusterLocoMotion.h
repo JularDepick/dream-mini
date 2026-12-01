@@ -36,7 +36,7 @@ public:
   unsigned int f0038_ptr;  // high
   unsigned int f003c_u32;  // high
   unsigned int f0040_u32;  // high
-  unsigned char _pad_0044[4];
+  unsigned int f0044_u32;  // 真字段: 反编译体访问 0x44
   unsigned int f0048_u32;  // high
   float f004c_f32;  // high
   float f0050_f32;  // high

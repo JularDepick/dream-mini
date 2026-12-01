@@ -21,9 +21,10 @@ public:
   void setLeaves(WorldProxy*, WCoord const&);  // 0x0098b068
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char f0004_u8;  // guess
-  unsigned char _pad_0005[7];
+  unsigned char _pad_0005[3];
+  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
   unsigned int f000c_u32;  // guess
-  unsigned char _pad_0010[4];
+  unsigned int f0010_u32;  // 真字段: 反编译体访问 0x10
   unsigned char f0014_u8;  // guess
   unsigned char _pad_0015[3];  // tail to sizeof
 };

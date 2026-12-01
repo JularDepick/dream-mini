@@ -3,6 +3,7 @@
 #include "gen/game/BlockSimpleWindow.h"
 #include "gen/types.h"
 #include "gen/game/BaseSection.h"
+#include "gen/game/SectionMesh.h"
 #include "gen/game/BlockGeomTemplate.h"
 #include "gen/game/BlockMaterial.h"
 #include "gen/game/ModelBlockMaterial.h"
@@ -234,7 +235,7 @@ void BlockSimpleWindow::createBlockMesh(BaseSection* p1, WCoord const& p2, Secti
     uVar4 = 0;
   }
   stub_stub_BlockGeomTemplate_getFaceVerts_2((*(uint32_t *)((char *)this + 0x14)), &uStack_c8, 0, 0x3f800000, 0, (*puVar1 & 0x3fff) >> 0xc, uVar4, 0, 0, 0);
-  uVar4 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p3, 0) + 0x78)))(__b_p3,iVar2,0);
+  uVar4 = p3->getSubMesh((RenderBlockMaterial*)(iVar2), (bool)(0));
   reinterpret_cast<BaseSection *>(__b_p1)->getBlockVertexLight((*(WCoord *)(uintptr_t)(__b_p2)), (float *)(uintptr_t)(&uStack_e8));
   iVar3 = *(int *)(iVar2 + 0x24);
   if (iVar3 == 0) {

@@ -11,6 +11,7 @@ Ogre::MaterialParamTrack::~MaterialParamTrack()
 {
 }
 
+// ---- getRTTI @ 0x00eb8f18
 Ogre::RuntimeClass const* Ogre::MaterialParamTrack::getRTTI() const
 {
   return &Ogre::MaterialParamTrack::m_RTTI;

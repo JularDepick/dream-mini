@@ -41,6 +41,7 @@ extern "C" void BTNodeTaskLua_set_paramkey_script(char const *key)
   g_paramkeyScript = (key == 0) ? "" : key;
 }
 
+// ---- BTNodeTaskLua @ 0x00fbf880
 BTNodeTaskLua::BTNodeTaskLua()
 {
   // ---- BTNodeTaskLua @ 00fbf880 ----

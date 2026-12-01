@@ -53,7 +53,8 @@ public:
   unsigned int f0034_ptr;  // certain
   unsigned int f0038_u32;  // certain
   unsigned int f003c_u32;  // certain
-  unsigned char _pad_0040[4];
+  unsigned char f0040_u8;  // 真字段: 反编译体访问 0x40
+  unsigned char _pad_0041[3];
   unsigned int f0044_u32;  // certain
   unsigned int f0048_u32;  // certain
   unsigned int f004c_ptr;  // certain

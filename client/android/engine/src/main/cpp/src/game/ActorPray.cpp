@@ -344,7 +344,7 @@ uint32_t ActorPray::init(int n1) {
 
   iVar1 = stub_DefManager_getMonsterDef(**(uint32_t **)(uintptr_t)(iRam00d103b8 + 0xd102f0), n1, 0);
   fld_0x210_u32() = iVar1;
-  iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x2fc)))(this));
+  iVar1 = (uintptr_t)(this->newLocoMotion());
   fld_0xa8_u32() = iVar1;
   iVar5 = fld_0x210_u32();
   uVar6 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00d103bc);

@@ -15,6 +15,7 @@ Ogre::RenderLines::~RenderLines()
 {
 }
 
+// ---- getRTTI @ 0x00e96928
 Ogre::RuntimeClass const* Ogre::RenderLines::getRTTI() const
 {
   return &Ogre::RenderLines::m_RTTI;

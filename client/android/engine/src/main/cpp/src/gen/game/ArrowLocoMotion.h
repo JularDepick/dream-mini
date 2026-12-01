@@ -42,7 +42,7 @@ public:
   unsigned char f00f4_u8;  // high
   unsigned char _pad_00f5[3];
   unsigned int f00f8_u32;  // high
-  unsigned char _pad_00fc[4];
+  unsigned int f00fc_u32;  // 真字段: 反编译体访问 0xfc
   unsigned int f0100_u32;  // high
   unsigned int f0104_u32;  // guess
   unsigned int f0108_u32;  // high

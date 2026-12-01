@@ -51,9 +51,10 @@ int google::protobuf::FieldDescriptorProto::SerializeWithCachedSizesToArray(unsi
   return (int)0;
 }
 
+// ---- GetCachedSize @ 0x0164bba8 (4 字节)
 undefined4 google::protobuf::FieldDescriptorProto::GetCachedSize() const
 {
-  return (undefined4)0;
+  return (undefined4)f000c_u32;
 }
 
 void google::protobuf::FieldDescriptorProto::CopyFrom(google::protobuf::Message const&)
@@ -66,11 +67,14 @@ void google::protobuf::FieldDescriptorProto::MergeFrom(google::protobuf::Message
 
 
 
-void google::protobuf::FieldDescriptorProto::SetCachedSize(int) const
+// ---- SetCachedSize @ 0x0164bfc4 (6 字节)
+void google::protobuf::FieldDescriptorProto::SetCachedSize(int size) const
 {
+  *const_cast<unsigned int *>(&f000c_u32) = (unsigned int)size;
 }
 
 
+// ---- GetMetadata @ 0x0164c3dc
 google::protobuf::Metadata google::protobuf::FieldDescriptorProto::GetMetadata() const
 {
   return google::protobuf::Metadata();
@@ -96,8 +100,24 @@ void google::protobuf::FieldDescriptorProto::SharedDtor()
 {
 }
 
-void google::protobuf::FieldDescriptorProto::Swap(google::protobuf::FieldDescriptorProto*)
+// ---- Swap @ 0x0164e24c (原库体: 同址直接返回, 否则逐字段交换)
+void google::protobuf::FieldDescriptorProto::Swap(google::protobuf::FieldDescriptorProto* other)
 {
+  if (other != this)
+  {
+    std::swap(f0004_u32, other->f0004_u32);
+    std::swap(f0008_u32, other->f0008_u32);
+    std::swap(f000c_u32, other->f000c_u32);
+    std::swap(f0010_ptr, other->f0010_ptr);
+    std::swap(f0014_u32, other->f0014_u32);
+    std::swap(f0018_u32, other->f0018_u32);
+    std::swap(f001c_ptr, other->f001c_ptr);
+    std::swap(f0020_ptr, other->f0020_ptr);
+    std::swap(f0024_u32, other->f0024_u32);
+    std::swap(f0028_u32, other->f0028_u32);
+    std::swap(f002c_ptr, other->f002c_ptr);
+    std::swap(f0030_ptr, other->f0030_ptr);
+  }
 }
 
 int google::protobuf::FieldDescriptorProto::default_instance()

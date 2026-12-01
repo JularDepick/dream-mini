@@ -71,7 +71,7 @@ public:
   void syncPlayerOneVehicleItemid(int);  // 0x00a89ed8
   void syncPlayerOneVehicleItemidByHost(int);  // 0x00a8b7c8
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[4];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
   unsigned int f0008_u32;  // certain
   unsigned int f000c_u32;  // certain
   unsigned int f0010_u32;  // certain
@@ -104,7 +104,8 @@ public:
   unsigned int f0080_u32;  // certain
   unsigned int f0084_u32;  // certain
   unsigned int f0088_u32;  // certain
-  unsigned char _pad_008c[4];
+  unsigned char f008c_u8;  // 真字段: 反编译体访问 0x8c
+  unsigned char _pad_008d[3];
   unsigned int f0090_ptr;  // certain
   unsigned int f0094_ptr;  // certain
   unsigned int f0098_u32;  // certain

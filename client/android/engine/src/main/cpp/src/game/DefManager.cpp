@@ -16,6 +16,15 @@
 extern "C" undefined4 *g_DefManager_singleton;
 undefined4 *g_DefManager_singleton = 0;
 
+/* 原库 DefManager::getStringDef(int) 是成员函数; 事件队列等跨类调用点经单例槽转发.
+   返回 32 位串令牌 (原库口径). */
+extern "C" int def_getStringDef(int nId)
+{
+  return g_DefManager_singleton != 0
+             ? reinterpret_cast<DefManager *>(g_DefManager_singleton)->getStringDef(nId)
+             : 0;
+}
+
 // ModManager::tryGetBiomeDef (原库 _ZN10ModManager15tryGetBiomeDefEi): 桩声明, 定义待登记 common/stubs.cpp.
 extern "C" int stub_ModManager_tryGetBiomeDef(...);
 

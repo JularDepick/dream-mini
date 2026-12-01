@@ -10,34 +10,44 @@ SnapshotForPC::~SnapshotForPC()
 {
 }
 
+// ---- checkDirectory @ 009f6488
 void SnapshotForPC::checkDirectory()
 {
+  return;
 }
 
+// ---- isSnapshotFinished @ 009f6560
 undefined1 SnapshotForPC::isSnapshotFinished()
 {
-  return (undefined1)0;
+  return (*(unsigned char *)((char *)(const void *)this + 0x20));
 }
 
 void SnapshotForPC::onLostDevice()
 {
 }
 
+// ---- onRestoreDevice @ 009f65ac
 void SnapshotForPC::onRestoreDevice()
 {
+  return;
 }
 
+// ---- requestSaveSnapshot @ 009f655c
 void SnapshotForPC::requestSaveSnapshot()
 {
+  return;
 }
 
-undefined4 SnapshotForPC::saveSnapshot(char const*)
+// ---- saveSnapshot @ 009f6558
+undefined4 SnapshotForPC::saveSnapshot(char const* arg1)
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- update @ 009f6554
 void SnapshotForPC::update()
 {
+  return;
 }
 
 static_assert(sizeof(SnapshotForPC_layout32) == 48, "sizeof mismatch for SnapshotForPC");

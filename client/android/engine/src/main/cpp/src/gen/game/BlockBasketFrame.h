@@ -44,7 +44,8 @@ public:
   unsigned int f0008_u32;  // high
   unsigned char _pad_000c[30];
   unsigned char _pad_002a[1];
-  unsigned char _pad_002b[126];
+  unsigned char _pad_002b[125];
+  unsigned char f00a8_u8;  // 真字段: 反编译体访问 0xa8
   unsigned char f00a9_u8;  // high
   unsigned char _pad_00aa[18];
   // f00bc_unknown: width unknown (guess)

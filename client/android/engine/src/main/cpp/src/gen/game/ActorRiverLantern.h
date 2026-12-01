@@ -39,7 +39,9 @@ public:
   unsigned int f00a8_ptr;  // certain
   unsigned char _pad_00ac[4];
   float f00b0_f32;  // certain
-  unsigned char _pad_00b4[264];
+  unsigned char _pad_00b4[260];
+  unsigned char f01b8_u8;  // 真字段: 反编译体访问 0x1b8
+  unsigned char _pad_01b9[3];
   unsigned int f01bc_u32;  // certain
   unsigned int f01c0_ptr;  // certain
 };

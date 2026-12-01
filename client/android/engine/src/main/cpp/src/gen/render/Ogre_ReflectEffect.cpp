@@ -138,6 +138,7 @@ byte ReflectEffect::ValidateCreateResult()
 
 // ---- 以下为未落地函数的占位实现 ----
 // 原因见本文件头: 写全局单例槽或引用 iRam 绝对取址, 归 lead 正在统一改写的那一批.
+// ---- getRTTI @ 0x00e9a2d8
 Ogre::RuntimeClass const* Ogre::ReflectEffect::getRTTI() const
 {
   return &Ogre::ReflectEffect::m_RTTI;

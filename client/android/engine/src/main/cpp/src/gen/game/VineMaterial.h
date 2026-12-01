@@ -30,9 +30,10 @@ public:
   int canVineStay(World*, WCoord const&);  // 0x006f2c3c
   int * newObject();  // 0x006c463c
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[4];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
   unsigned int f0008_u32;  // guess
-  unsigned char _pad_000c[152];
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
+  unsigned char _pad_0010[148];
   unsigned int f00a4_u32;  // guess
 };
 

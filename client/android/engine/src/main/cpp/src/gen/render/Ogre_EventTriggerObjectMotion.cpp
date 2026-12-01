@@ -257,6 +257,7 @@ void EventTriggerObjectMotion::StopObject(Ogre::Entity* entity)
   EndObject(entity);
 }
 
+// ---- DelayStopObject @ 0x00ecc444
 void EventTriggerObjectMotion::DelayStopObject(Ogre::Entity* entity, float)
 {
   EndObject(entity);
@@ -367,6 +368,7 @@ void EventTriggerObjectMotion::LoadFromEventList(Ogre::MotionEventElementData* s
 }
 
 // ---- 析构 @ 0x00ecc5e8: Clear 后释放外层事件表缓冲(原库 delete(begin)) ----
+// ---- ~EventTriggerObjectMotion @ 0x00ecc5e8
 EventTriggerObjectMotion::~EventTriggerObjectMotion()
 {
   Clear();

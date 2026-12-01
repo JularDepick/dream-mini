@@ -6,6 +6,7 @@ Ogre::CSVParser::TableItem::TableItem()
 {
 }
 
+// ---- TableItem @ 0x00e9d0ac
 Ogre::CSVParser::TableItem::TableItem(const char* value)
 {
   mValueSlot = (unsigned int)(uintptr_t)value;

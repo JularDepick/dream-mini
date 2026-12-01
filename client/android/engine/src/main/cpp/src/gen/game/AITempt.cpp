@@ -35,9 +35,10 @@ void AITempt::update()
 {
 }
 
+// ---- getMotionType @ 006bd7a0
 undefined4 AITempt::getMotionType()
 {
-  return (undefined4)0;
+  return 0x10;
 }
 
 static_assert(sizeof(AITempt_layout32) == 56, "sizeof mismatch for AITempt");

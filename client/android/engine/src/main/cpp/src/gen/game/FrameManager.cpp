@@ -707,7 +707,7 @@ int FrameManager::CreateLuaTable(Frame* p1)
         uVar2 = uVar2 + 1;
       } while (uVar2 < (uint)(stub___fldd((uintptr_t)__b_p1, (0x3c) * 4) - iVar1 >> 2));
     }
-    ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x1c)))(__b_p1,0xffffffff);
+    p1->CalAbsRectSelf((unsigned int)(0xffffffff));
     iVar1 = reinterpret_cast<Frame *>(__b_p1)->hasScriptsEvent(0x1a);
     if (iVar1 == 0) {
       iVar1 = 1;
@@ -732,7 +732,7 @@ bool FrameManager::CreateObjLuaTable(UIObject* p1, char const* p2)
   bVar1 = __b_p2 != 0 && __b_p1 != 0;
   if (bVar1) {
     uVar3 = **(uint32_t **)(iRam00f17054 + 0xf17038);
-    uVar2 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 4)))(__b_p1);
+    uVar2 = p1->GetTypeName();
     stub_stub_ScriptVM_setUserTypePointer(uVar3, __b_p2, uVar2, __b_p1, v3);
   }
   return (bool)(bVar1);
@@ -2711,7 +2711,7 @@ void FrameManager::frameShow(Frame* p1)
   uint32_t uStack_28;
   uint32_t uStack_24;
 
-  ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x38)))(__b_p1);
+  p1->Show();
   iVar2 = (*(int32_t *)((char *)this + 0xa8));
   while (iVar2 != ((uintptr_t)this) + 0xa0) {
     iVar1 = stub_stub_InputManager_findTouchObjById(**(uint32_t **)(iRam00f17178 + 0xf170f4), *(uint32_t *)(iVar2 + 0x14));

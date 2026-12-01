@@ -51,9 +51,10 @@ int google::protobuf::EnumValueDescriptorProto::SerializeWithCachedSizesToArray(
   return (int)0;
 }
 
+// ---- GetCachedSize @ 0x0164bbb4 (4 字节)
 undefined4 google::protobuf::EnumValueDescriptorProto::GetCachedSize() const
 {
-  return (undefined4)0;
+  return (undefined4)f000c_u32;
 }
 
 void google::protobuf::EnumValueDescriptorProto::CopyFrom(google::protobuf::Message const&)
@@ -66,11 +67,14 @@ void google::protobuf::EnumValueDescriptorProto::MergeFrom(google::protobuf::Mes
 
 
 
-void google::protobuf::EnumValueDescriptorProto::SetCachedSize(int) const
+// ---- SetCachedSize @ 0x0164c028 (6 字节)
+void google::protobuf::EnumValueDescriptorProto::SetCachedSize(int size) const
 {
+  *const_cast<unsigned int *>(&f000c_u32) = (unsigned int)size;
 }
 
 
+// ---- GetMetadata @ 0x0164c430
 google::protobuf::Metadata google::protobuf::EnumValueDescriptorProto::GetMetadata() const
 {
   return google::protobuf::Metadata();
@@ -96,8 +100,18 @@ void google::protobuf::EnumValueDescriptorProto::SharedDtor()
 {
 }
 
-void google::protobuf::EnumValueDescriptorProto::Swap(google::protobuf::EnumValueDescriptorProto*)
+// ---- Swap @ 0x0164e758 (原库体: 同址直接返回, 否则逐字段交换)
+void google::protobuf::EnumValueDescriptorProto::Swap(google::protobuf::EnumValueDescriptorProto* other)
 {
+  if (other != this)
+  {
+    std::swap(f0004_u32, other->f0004_u32);
+    std::swap(f0008_u32, other->f0008_u32);
+    std::swap(f000c_u32, other->f000c_u32);
+    std::swap(f0010_ptr, other->f0010_ptr);
+    std::swap(f0014_ptr, other->f0014_ptr);
+    std::swap(f0018_u32, other->f0018_u32);
+  }
 }
 
 int google::protobuf::EnumValueDescriptorProto::default_instance()

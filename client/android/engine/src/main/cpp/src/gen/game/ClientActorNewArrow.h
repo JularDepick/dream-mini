@@ -43,7 +43,9 @@ public:
   unsigned int f01cc_u32;  // high
   unsigned int f01d0_u32;  // high
   unsigned int f01d4_u32;  // high
-  unsigned char _pad_01d8[12];
+  unsigned char _pad_01d8[4];
+  unsigned int f01dc_u32;  // 真字段: 反编译体访问 0x1dc
+  unsigned char _pad_01e0[4];
   unsigned int f01e4_u32;  // guess
   unsigned int f01e8_u32;  // guess
   unsigned char _pad_01ec[8];

@@ -3,6 +3,8 @@
 #include "gen/net/MiniCodeHttpFileUpDownMgr.h"
 #include "gen/net/netrt.h"
 #include "gen/render/Ogre_OSEvent.h"
+#include "ogre/utils/OgreLockSection.h"
+#include "gen/net/MiniCodeHttpFileTask.h"
 
 // ---- MiniCodeHttpFileUpDownMgr @ 0100f854
 MiniCodeHttpFileUpDownMgr::MiniCodeHttpFileUpDownMgr()
@@ -697,26 +699,22 @@ void MiniCodeHttpFileUpDownMgr::getTaskRespString(int n1)
 // ---- release @ 0100f308
 void MiniCodeHttpFileUpDownMgr::release()
 {
-  int32_t iVar1 = 0;
   __nf<uint32_t>(this, 0x14) = 1;
-  __unres(((uintptr_t)((uintptr_t)this) + 28));
-  for (iVar1 = __nf<int32_t>(this, 0x2c); iVar1 != ((uintptr_t)((uintptr_t)this) + 36); iVar1 = __unres(iVar1)) {
-  if (((uint32_t)__unres()) != 0) {
-  __unres();
+  ((Ogre::LockSection *)((char *)this + 0x1c))->Lock();
+  for (uint32_t node = __nf<uint32_t>(this, 0x2c); node != (uintptr_t)((char *)this + 0x24); node = *(uint32_t *)(uintptr_t)(node + 8)) {
+    if (*(int32_t *)(uintptr_t)(node + 0x14) != 0) {
+      ((MiniCodeHttpFileTask *)(uintptr_t)*(uint32_t *)(uintptr_t)(node + 0x14))->release();
+    }
   }
-  }
-  __unres(((uintptr_t)((uintptr_t)this) + 28));
+  ((Ogre::LockSection *)((char *)this + 0x1c))->Unlock();
   return;
 }
 
 // ---- setDownloadSpeed @ 0100f2e0
 void MiniCodeHttpFileUpDownMgr::setDownloadSpeed(int n1)
 {
-  uintptr_t x2 = 0;
-  uintptr_t x3 = 0;
-  __unres(__unres() + 0x100f2ee,0x6e,2,x3,x3);
-  __unres(__unres() + 0x100f2fa,n1);
-  __nf<uint32_t>(this, 0x3c) = n1;
+  LogLocal("setDownloadSpeed=[%d]", n1);
+  __nf<uint32_t>(this, 0x3c) = (uint32_t)n1;
   return;
 }
 

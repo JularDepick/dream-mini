@@ -22,9 +22,10 @@ void jsonxx::Array::basic_string(unsigned int)
 {
 }
 
+// ---- empty @ 0x0163a7a4 (8 字节)
 bool jsonxx::Array::empty()
 {
-  return (bool)0;
+  return ((f0004_ptr - f0000_u32) >> 2) == 0;
 }
 
 void jsonxx::Array::get(unsigned int)
@@ -61,9 +62,10 @@ void jsonxx::Array::reset()
 {
 }
 
+// ---- size @ 0x0163a798 (8 字节)
 int jsonxx::Array::size()
 {
-  return (int)0;
+  return (int)((f0004_ptr - f0000_u32) >> 2);
 }
 
 void jsonxx::Array::xml(unsigned int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)

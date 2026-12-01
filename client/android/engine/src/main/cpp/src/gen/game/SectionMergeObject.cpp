@@ -11,6 +11,7 @@ SectionMergeObject::~SectionMergeObject()
 {
 }
 
+// ---- getRTTI @ 0x00de7f28
 Ogre::RuntimeClass const* SectionMergeObject::getRTTI() const
 {
   return &SectionMergeObject::m_RTTI;

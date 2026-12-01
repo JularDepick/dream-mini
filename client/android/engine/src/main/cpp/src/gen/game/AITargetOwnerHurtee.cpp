@@ -23,9 +23,10 @@ void AITargetOwnerHurtee::start()
 {
 }
 
+// ---- canInterruptedByInteract @ 006bcbbc
 undefined4 AITargetOwnerHurtee::canInterruptedByInteract()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 static_assert(sizeof(AITargetOwnerHurtee_layout32) == 24, "sizeof mismatch for AITargetOwnerHurtee");

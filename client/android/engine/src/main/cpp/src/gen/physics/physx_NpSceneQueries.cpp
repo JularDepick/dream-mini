@@ -14,15 +14,15 @@ physx::NpSceneQueries::~NpSceneQueries()
 {
 }
 
-void physx::NpSceneQueries::raycast(physx::PxVec3 const&, physx::PxVec3 const&, float, _cg_tmpl_physx_PxHitCallback_physx_PxRaycastHit, _cg_tmpl_physx_PxFlags_physx_PxHitFlag_Enum_unsigned_short, physx::PxQueryFilterData const&, physx::PxQueryFilterCallback*, physx::PxQueryCache const*)
+void physx::NpSceneQueries::raycast(physx::PxVec3 const&, physx::PxVec3 const&, float, _cg_tmpl_physx_PxHitCallback_physx_PxRaycastHit, _cg_tmpl_physx_PxFlags_physx_PxHitFlag_Enum_unsigned_short, physx::PxQueryFilterData const&, physx::PxQueryFilterCallback*, physx::PxQueryCache const*) const
 {
 }
 
-void physx::NpSceneQueries::sweep(physx::PxGeometry const&, physx::PxTransform const&, physx::PxVec3 const&, float, _cg_tmpl_physx_PxHitCallback_physx_PxSweepHit, _cg_tmpl_physx_PxFlags_physx_PxHitFlag_Enum_unsigned_short, physx::PxQueryFilterData const&, physx::PxQueryFilterCallback*, physx::PxQueryCache const*, float)
+void physx::NpSceneQueries::sweep(physx::PxGeometry const&, physx::PxTransform const&, physx::PxVec3 const&, float, _cg_tmpl_physx_PxHitCallback_physx_PxSweepHit, _cg_tmpl_physx_PxFlags_physx_PxHitFlag_Enum_unsigned_short, physx::PxQueryFilterData const&, physx::PxQueryFilterCallback*, physx::PxQueryCache const*, float) const
 {
 }
 
-void physx::NpSceneQueries::overlap(physx::PxGeometry const&, physx::PxTransform const&, _cg_tmpl_physx_PxHitCallback_physx_PxOverlapHit, physx::PxQueryFilterData const&, physx::PxQueryFilterCallback*)
+void physx::NpSceneQueries::overlap(physx::PxGeometry const&, physx::PxTransform const&, _cg_tmpl_physx_PxHitCallback_physx_PxOverlapHit, physx::PxQueryFilterData const&, physx::PxQueryFilterCallback*) const
 {
 }
 

@@ -15,9 +15,10 @@ int AltarMaterial::getClassName() const
   return (int)0;
 }
 
+// ---- hasContainer @ 00d919a8
 undefined4 AltarMaterial::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 AltarMaterial::createContainer(World*, WCoord const&)

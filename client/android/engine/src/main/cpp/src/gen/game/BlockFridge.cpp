@@ -19,9 +19,10 @@ void BlockFridge::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
 }
 
+// ---- getDrawType @ 006e6fc4
 undefined4 BlockFridge::getDrawType()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void BlockFridge::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)

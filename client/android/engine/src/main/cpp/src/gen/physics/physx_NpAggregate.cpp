@@ -118,6 +118,7 @@ physx::PxScene* physx::NpAggregate::getAPIScene() const
   return 0;
 }
 
+// ---- getScene @ 0x012c30d0
 physx::PxScene* physx::NpAggregate::getScene()
 {
   if (((mState >> 30) - 1 < 2) && (mSceneRef != 0))
@@ -128,6 +129,7 @@ physx::PxScene* physx::NpAggregate::getScene()
   return 0;
 }
 
+// ---- getOwnerScene @ 0x012c3898
 physx::PxScene* physx::NpAggregate::getOwnerScene() const
 {
   if (((mState >> 30) - 1 < 2) && (mSceneRef != 0))

@@ -15,18 +15,20 @@ WorldBlueprint::~WorldBlueprint()
 {
 }
 
-undefined4 WorldBlueprint::index2Grid(int)
+// ---- index2Grid @ 0071c960
+undefined4 WorldBlueprint::index2Grid(int arg1)
 {
-  return (undefined4)0;
+  return (((uint32_t)(uintptr_t)this + ((arg1 - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8)))) * 0x3c)) + 0x50);
 }
 
 void WorldBlueprint::afterChangeGrid(int)
 {
 }
 
-undefined4 WorldBlueprint::canPutItem(int)
+// ---- canPutItem @ 0071c970
+undefined4 WorldBlueprint::canPutItem(int arg1)
 {
-  return (undefined4)0;
+  return ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8))) + 1) != arg1);
 }
 
 void WorldBlueprint::onAttachUI()
@@ -40,9 +42,10 @@ void WorldBlueprint::onDetachUI()
   return;
 }
 
-undefined4 WorldBlueprint::onInsertItem(BackPackGrid const&, int, int)
+// ---- onInsertItem @ 0071c97c
+undefined4 WorldBlueprint::onInsertItem(BackPackGrid const& arg1, int arg2, int arg3)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void WorldBlueprint::enterWorld(World*)
@@ -53,14 +56,16 @@ void WorldBlueprint::leaveWorld()
 {
 }
 
+// ---- getObjType @ 0071c87c
 undefined4 WorldBlueprint::getObjType()
 {
-  return (undefined4)0;
+  return 7;
 }
 
+// ---- getUnionType @ 0071c880
 undefined4 WorldBlueprint::getUnionType()
 {
-  return (undefined4)0;
+  return 0x19;
 }
 
 undefined4 WorldBlueprint::save(flatbuffers::FlatBufferBuilder&)
@@ -91,9 +96,10 @@ void WorldBlueprint::StartWorking(char const*, char const*)
 {
 }
 
+// ---- getGridNum @ 0071c8a4
 undefined4 WorldBlueprint::getGridNum()
 {
-  return (undefined4)0;
+  return 2;
 }
 
 void WorldBlueprint::ProductOne()

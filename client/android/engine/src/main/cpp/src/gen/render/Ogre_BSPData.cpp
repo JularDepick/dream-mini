@@ -15,6 +15,7 @@ Ogre::BSPData::~BSPData()
 {
 }
 
+// ---- getRTTI @ 0x00edc47c
 Ogre::RuntimeClass const* Ogre::BSPData::getRTTI() const
 {
   return &Ogre::BSPData::m_RTTI;

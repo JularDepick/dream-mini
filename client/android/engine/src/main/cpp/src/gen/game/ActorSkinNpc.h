@@ -28,7 +28,9 @@ public:
   unsigned int f0018_u32;  // high
   unsigned char _pad_001c[84];
   unsigned int f0070_u32;  // guess
-  unsigned char _pad_0074[52];
+  unsigned char _pad_0074[28];
+  unsigned int f0090_u32;  // 真字段: 反编译体访问 0x90
+  unsigned char _pad_0094[20];
   unsigned int f00a8_u32;  // guess
   unsigned char _pad_00ac[268];
   unsigned int f01b8_u32;  // certain

@@ -11,6 +11,7 @@ Ogre::BaseAnimationData::~BaseAnimationData()
 {
 }
 
+// ---- getRTTI @ 0x00eb8f00
 Ogre::RuntimeClass const* Ogre::BaseAnimationData::getRTTI() const
 {
   return &Ogre::BaseAnimationData::m_RTTI;

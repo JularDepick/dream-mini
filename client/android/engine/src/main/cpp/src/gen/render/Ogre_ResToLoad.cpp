@@ -11,6 +11,7 @@ Ogre::ResToLoad::~ResToLoad()
 {
 }
 
+// ---- getRTTI @ 0x00ec877c
 Ogre::RuntimeClass const* Ogre::ResToLoad::getRTTI() const
 {
   return &Ogre::ResToLoad::m_RTTI;

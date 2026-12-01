@@ -14,14 +14,16 @@ ContainerWheel::~ContainerWheel()
 {
 }
 
+// ---- getObjType @ 0070ea04
 undefined4 ContainerWheel::getObjType()
 {
-  return (undefined4)0;
+  return 0x36;
 }
 
+// ---- getUnionType @ 0070ea08
 undefined4 ContainerWheel::getUnionType()
 {
-  return (undefined4)0;
+  return 0x23;
 }
 
 undefined4 ContainerWheel::save(flatbuffers::FlatBufferBuilder&)
@@ -34,8 +36,10 @@ undefined4 ContainerWheel::load(void const*)
   return (undefined4)0;
 }
 
-void ContainerWheel::updateDisplay(float)
+// ---- updateDisplay @ 0070ea0c
+void ContainerWheel::updateDisplay(float arg1)
 {
+  return;
 }
 
 static_assert(sizeof(ContainerWheel_layout32) == 100, "sizeof mismatch for ContainerWheel");

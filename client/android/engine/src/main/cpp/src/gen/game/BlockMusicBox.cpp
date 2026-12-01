@@ -44,9 +44,10 @@ int BlockMusicBox::getClassName() const
 }
 
 // getGeomName @ 006d09bc
+// ---- getGeomName @ 006d09bc
 int BlockMusicBox::getGeomName()
 {
-    return (int)(*(uintptr_t *)((uintptr_t)__m<uint32_t>(&((BlockMaterial *)(uintptr_t)this)->f000c_u32) + 0xb4));
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0xb4));
 }
 
 void BlockMusicBox::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
@@ -67,9 +68,10 @@ undefined4 BlockMusicBox::onTrigger(World*, WCoord const&, DirectionType, Client
 }
 
 // onNotify @ 006d09c4
-void BlockMusicBox::onNotify(World* p1, WCoord const& p2, int n3)
+// ---- onNotify @ 006d09c4
+void BlockMusicBox::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
-    return;
+  return;
 }
 
 // newObject @ 006c3d9c

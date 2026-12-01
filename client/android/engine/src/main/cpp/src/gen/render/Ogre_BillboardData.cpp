@@ -11,6 +11,7 @@ Ogre::BillboardData::~BillboardData()
 {
 }
 
+// ---- getRTTI @ 0x00e94218
 Ogre::RuntimeClass const* Ogre::BillboardData::getRTTI() const
 {
   return &Ogre::BillboardData::m_RTTI;

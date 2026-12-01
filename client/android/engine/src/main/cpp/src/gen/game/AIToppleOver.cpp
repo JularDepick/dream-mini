@@ -27,8 +27,10 @@ void AIToppleOver::start()
 {
 }
 
+// ---- reset @ 006bdf6c
 void AIToppleOver::reset()
 {
+  return;
 }
 
 static_assert(sizeof(AIToppleOver_layout32) == 12, "sizeof mismatch for AIToppleOver");

@@ -82,7 +82,7 @@ public:
   // 函数体也从不解引用 [r0] 取 this. 声明成非静态会多传一个 this, ABI 与原库不一致.
   static void ReverseBytes(unsigned char*, unsigned char*, unsigned int);  // 0x01011d50
   static void ReverseBytesInPlace(unsigned char*, unsigned int);  // 0x01011f2c
-  void SerializeFloat16(bool, float&, float, float);  // 0x010122b8
+  undefined4 SerializeFloat16(bool, float&, float, float);  // 0x010122b8
   void SetData(unsigned char*);  // 0x01011304
   void SetNumberOfBitsAllocated(unsigned int);  // 0x01011240
   void SetWriteOffset(unsigned int);  // 0x01011ca4

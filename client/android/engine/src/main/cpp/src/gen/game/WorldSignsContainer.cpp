@@ -14,12 +14,16 @@ WorldSignsContainer::~WorldSignsContainer()
 {
 }
 
+// ---- onAttachUI @ 0070b488
 void WorldSignsContainer::onAttachUI()
 {
+  return;
 }
 
+// ---- onDetachUI @ 0070b48c
 void WorldSignsContainer::onDetachUI()
 {
+  return;
 }
 
 void WorldSignsContainer::enterWorld(World*)
@@ -30,14 +34,16 @@ void WorldSignsContainer::leaveWorld()
 {
 }
 
+// ---- getObjType @ 0070b484
 undefined4 WorldSignsContainer::getObjType()
 {
-  return (undefined4)0;
+  return 0x13;
 }
 
+// ---- getUnionType @ 0070b480
 undefined4 WorldSignsContainer::getUnionType()
 {
-  return (undefined4)0;
+  return 7;
 }
 
 undefined4 WorldSignsContainer::save(flatbuffers::FlatBufferBuilder&)
@@ -63,9 +69,10 @@ void WorldSignsContainer::updateDisplay(float)
 {
 }
 
+// ---- getText @ 0070b490
 undefined4 WorldSignsContainer::getText()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x64));
 }
 
 void WorldSignsContainer::setText(char const*)

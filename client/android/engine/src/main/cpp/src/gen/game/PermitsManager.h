@@ -106,7 +106,7 @@ public:
   unsigned int f004c_ptr;  // certain
   unsigned int f0050_u32;  // certain
   // f0054_unknown: width unknown (guess)
-  unsigned char _pad_0054[4];
+  unsigned int f0054_u32;  // 真字段: 反编译体访问 0x54
   unsigned int f0058_u32;  // certain
   unsigned int f005c_ptr;  // certain
   unsigned int f0060_ptr;  // certain
@@ -121,7 +121,7 @@ public:
   unsigned int f0080_ptr;  // certain
   unsigned int f0084_u32;  // certain
   // f0088_unknown: width unknown (guess)
-  unsigned char _pad_0088[4];
+  unsigned int f0088_u32;  // 真字段: 反编译体访问 0x88
   unsigned int f008c_u32;  // certain
   unsigned int f0090_u32;  // certain
   unsigned int f0094_ptr;  // certain

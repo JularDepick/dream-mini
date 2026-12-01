@@ -23,12 +23,16 @@ int GameSettings::getKeyBindKeyName(int)
   return (int)0;
 }
 
+// ---- loadSettings @ 00a354b8
 void GameSettings::loadSettings()
 {
+  return;
 }
 
+// ---- saveSettings @ 00a354bc
 void GameSettings::saveSettings()
 {
+  return;
 }
 
 void GameSettings::setOneKeyBindCode(char const*, int)

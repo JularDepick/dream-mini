@@ -2,6 +2,10 @@
 // class: physx::Sc::ConstraintCore
 #include "gen/physics/physx_Sc_ConstraintCore.h"
 
+#include "gen/physics/physx_ptr_slot.h"
+
+#include <stddef.h>
+
 physx::Sc::ConstraintCore::ConstraintCore()
 {
 }
@@ -10,16 +14,23 @@ physx::Sc::ConstraintCore::ConstraintCore(physx::PxConstraintConnector&, physx::
 {
 }
 
+// ---- ~ConstraintCore @ 0x0128d778 ----
+// 原库空体.
 physx::Sc::ConstraintCore::~ConstraintCore()
 {
 }
 
+// ---- breakApart @ 0x0128d8a8 ----
 void physx::Sc::ConstraintCore::breakApart()
 {
+  mFlags = (unsigned short)(mFlags | 1u);
 }
 
-void physx::Sc::ConstraintCore::getBreakForce(float&, float&)
+// ---- getBreakForce @ 0x0128d850 ----
+void physx::Sc::ConstraintCore::getBreakForce(float& linear, float& angular)
 {
+  linear = mBreakForceLinear;
+  angular = mBreakForceAngular;
 }
 
 void physx::Sc::ConstraintCore::getForce(physx::PxVec3&, physx::PxVec3&)
@@ -47,8 +58,14 @@ void physx::Sc::ConstraintCore::setFlags(_cg_tmpl_physx_PxFlags_physx_PxConstrai
 {
 }
 
-void physx::Sc::ConstraintCore::setMinResponseThreshold(float)
+// ---- setMinResponseThreshold @ 0x0128d864 ----
+void physx::Sc::ConstraintCore::setMinResponseThreshold(float threshold)
 {
+  mMinResponseThreshold = threshold;
+  if (mConstraintSim != 0)
+  {
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(physx_rt::ptrSlotGet(mConstraintSim)) + 0x2c) = threshold;
+  }
 }
 
 undefined4 physx::Sc::ConstraintCore::updateConstants(void*)

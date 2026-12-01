@@ -19,14 +19,16 @@ int BlockSelectMobSpawner::getClassName() const
   return (int)0;
 }
 
+// ---- canProvidePower @ 006df840
 undefined4 BlockSelectMobSpawner::canProvidePower()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- hasContainer @ 006df83c
 undefined4 BlockSelectMobSpawner::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockSelectMobSpawner::createContainer(World*, WCoord const&)
@@ -66,14 +68,16 @@ undefined4 BlockSelectMobSpawner::getGeomMtl(BaseSection*, WCoord const&)
   return (undefined4)0;
 }
 
-undefined4 BlockSelectMobSpawner::getTickRate(int)
+// ---- getTickRate @ 006df834
+undefined4 BlockSelectMobSpawner::getTickRate(int arg1)
 {
-  return (undefined4)0;
+  return 2;
 }
 
-undefined4 BlockSelectMobSpawner::getDelayTicks(int)
+// ---- getDelayTicks @ 006df838
+undefined4 BlockSelectMobSpawner::getDelayTicks(int arg1)
 {
-  return (undefined4)0;
+  return 2;
 }
 
 undefined4 BlockSelectMobSpawner::newObject()

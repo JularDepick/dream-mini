@@ -57,7 +57,9 @@ public:
   // f0083_unknown: width unknown (guess)
   unsigned char _pad_0083[13];
   unsigned int f0090_ptr;  // high
-  unsigned char _pad_0094[20];
+  unsigned char _pad_0094[4];
+  unsigned int f0098_u32;  // 真字段: 反编译体访问 0x98
+  unsigned char _pad_009c[12];
   unsigned int f00a8_ptr;  // certain
   unsigned char _pad_00ac[4];
   unsigned int f00b0_u32;  // certain

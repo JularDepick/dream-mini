@@ -23,9 +23,10 @@ public:
   // ---- non-virtual member functions ----
   undefined4 findObstacle(WCoord&);  // 0x006a2744
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[4];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
   unsigned int f0008_u32;  // high
-  unsigned char _pad_000c[4];
+  unsigned char _pad_000c[3];
+  unsigned char f000f_u8;  // 真字段: 反编译体访问 0xf
   unsigned int f0010_u32;  // high
   unsigned int f0014_u32;  // high
   unsigned int f0018_u32;  // high

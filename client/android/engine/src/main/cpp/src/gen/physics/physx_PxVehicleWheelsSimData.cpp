@@ -621,6 +621,7 @@ void physx::PxVehicleWheelsSimData::setFlags(
 
 // ---- getFlags @ 0x013f0dc4 (const): sret
 physx::PxFlags<physx::PxVehicleWheelsSimFlag::Enum, unsigned int>
+// ---- getFlags @ 0x013f0dc4
 physx::PxVehicleWheelsSimData::getFlags() const
 {
   return mFlags;

@@ -11,6 +11,7 @@ Ogre::EntityMotionData::~EntityMotionData()
 {
 }
 
+// ---- getRTTI @ 0x00ec8770
 Ogre::RuntimeClass const* Ogre::EntityMotionData::getRTTI() const
 {
   return &Ogre::EntityMotionData::m_RTTI;

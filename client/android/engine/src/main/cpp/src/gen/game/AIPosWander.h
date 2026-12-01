@@ -21,7 +21,7 @@ public:
   virtual void reset();  // vt[6]
   virtual undefined4 getMotionType();  // vt[10]
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[4];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
   unsigned int f0008_u32;  // high
   unsigned int f000c_u32;  // high
   unsigned int f0010_u32;  // guess
@@ -29,7 +29,7 @@ public:
   unsigned int f0018_u32;  // guess
   unsigned int f001c_u32;  // guess
   unsigned int f0020_u32;  // guess
-  unsigned char _pad_0024[4];
+  unsigned int f0024_u32;  // 真字段: 反编译体访问 0x24
   unsigned int f0028_u32;  // guess
   unsigned int f002c_u32;  // guess
   unsigned int f0030_u32;  // high

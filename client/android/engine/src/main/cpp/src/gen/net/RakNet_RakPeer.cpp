@@ -6,6 +6,8 @@
 #include "gen/net/RakNet_SystemAddress.h"
 #include "gen/net/RakNet_ReliabilityLayer.h"
 #include "gen/net/RakNet_RakNetSocket2.h"
+#include "gen/net/RakNet_BitStream.h"
+#include "gen/net/RakNet_RakString.h"
 
 namespace {
 
@@ -19,6 +21,7 @@ inline void *raw_at(const void *base, size_t off)
 #include "gen/net/RakNet_AddressOrGUID.h"
 #include "gen/net/RakNet_SystemAddress.h"
 #include "gen/net/RakNet_RakNetGUID.h"
+#include <string.h>
 
 // ---- RakPeer @ 0101df78
 RakNet::RakPeer::RakPeer()
@@ -629,26 +632,25 @@ void RakNet::RakPeer::RemoveFromSecurityExceptionList(char const* p1)
 }
 
 // ---- IsInSecurityExceptionList @ 010175b4
-int RakNet::RakPeer::IsInSecurityExceptionList(char const* p1)
+int RakNet::RakPeer::IsInSecurityExceptionList(char const *p1)
 {
-  int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  int32_t iVar3 = 0;
-  if (__nf<int32_t>(this, 0x3cc) != 0) {
-  iVar3 = ((uintptr_t)((uintptr_t)this) + 852);
-  __unres(iVar3);
-  uVar2 = 0;
-  if (__nf<int32_t>(this, 0x3cc) != 0) {
-  do {
-  iVar1 = __unres(__nf<int32_t>(this, 0x3c8) + uVar2 * 4,p1);
-  if (iVar1 != 0) {
-  __unres(iVar3);
-  return iVar1;
-  }
-  uVar2 = uVar2 + 1;
-  } while (uVar2 < __nf<uint32_t>(this, 0x3cc));
-  }
-  __unres(iVar3);
+  // 0x010175b4: 0x3cc 是名单长度, 0x3c8 是 4 字节元素数组, 0x354 是它自己的 SimpleMutex.
+  if (__nf<uint32_t>(this, 0x3cc) != 0) {
+    RakNet::SimpleMutex *lock = (RakNet::SimpleMutex *)((char *)this + 0x354);
+    lock->Lock();
+    uint32_t i = 0;
+    if (__nf<uint32_t>(this, 0x3cc) != 0) {
+      do {
+        uint32_t elem = __nf<uint32_t>(this, 0x3c8) + i * 4;
+        int hit = ((RakNet::RakString *)(uintptr_t)elem)->IPAddressMatch(p1);
+        if (hit != 0) {
+          lock->Unlock();
+          return hit;
+        }
+        i = i + 1;
+      } while (i < __nf<uint32_t>(this, 0x3cc));
+    }
+    lock->Unlock();
   }
   return 0;
 }
@@ -2209,15 +2211,17 @@ undefined4 RakNet::RakPeer::GetClockDifferential(RakNet::AddressOrGUID n1)
 }
 
 // ---- SetOfflinePingResponse @ 01017384
-void RakNet::RakPeer::SetOfflinePingResponse(char const* p1, unsigned int n2)
+void RakNet::RakPeer::SetOfflinePingResponse(char const *p1, unsigned int n2)
 {
-  __unres(((uintptr_t)((uintptr_t)this) + 600));
-  __unres(((uintptr_t)((uintptr_t)this) + 20));
-  if ((p1 != 0) && (n2 != 0)) {
-  __unres(((uintptr_t)((uintptr_t)this) + 20),p1,n2);
+  // 0x01017384: 0x258 是 offlinePingResponse 的 SimpleMutex, 0x14 是响应 BitStream.
+  RakNet::SimpleMutex *lock = (RakNet::SimpleMutex *)((char *)this + 600);
+  RakNet::BitStream *resp = (RakNet::BitStream *)((char *)this + 0x14);
+  lock->Lock();
+  resp->Reset();
+  if (p1 != 0 && n2 != 0) {
+    resp->Write(p1, n2);
   }
-  __unres(((uintptr_t)((uintptr_t)this) + 600));
-  return;
+  lock->Unlock();
 }
 
 // ---- GetOfflinePingResponse @ 01016d48
@@ -2396,11 +2400,14 @@ void RakNet::RakPeer::GetExternalID(RakNet::SystemAddress n1) const
 }
 
 // ---- GetMyGUID @ 01016c7c
-undefined4 RakNet::RakPeer::GetMyGUID() const
+// 16 字节 RakNetGUID 按值返回: AAPCS 下超过 4 字节的聚合体走"内存返回",
+// r0 是调用方给的隐藏返回指针, r1 才是 this (不是 r0/r1/r2/r3 四寄存器传值).
+// 体内 memcpy(sret, this+0x390, 0x10), 0x390 = 0xe4*4 即 32 位镜像的 64 位 GUID 成员偏移.
+RakNet::RakNetGUID RakNet::RakPeer::GetMyGUID() const
 {
-  uintptr_t x1 = 0;
-  __unres(((uintptr_t)this),x1 + 0x390,0x10);
-  return (undefined4)0;
+  RakNetGUID guid;
+  memcpy(&guid, reinterpret_cast<char const *>(this) + 0x390, 0x10);
+  return guid;
 }
 
 // ---- setMyGUID @ 01016c94
@@ -6511,13 +6518,12 @@ void RakNet::RakPeer::ReferenceRemoteSystem(RakNet::SystemAddress const& p1, uns
 }
 
 // ---- RemoteSystemLookupHashIndex @ 0101834c
-undefined4 RakNet::RakPeer::RemoteSystemLookupHashIndex(RakNet::SystemAddress const& p1)
+undefined4 RakNet::RakPeer::RemoteSystemLookupHashIndex(RakNet::SystemAddress const &p1)
 {
-  uint32_t uVar1 = 0;
-  uint32_t extraout_r1 = 0;
-  uVar1 = __unres(p1);
-  __unres(uVar1,__nf<int32_t>(this, 0xc) << 3);
-  return extraout_r1;
+  // 0x0101834c: 对 (remoteSystemListSize << 3) 取模; __aeabi_uidivmod 的余数在 r1, 即返回值.
+  uint32_t h = RakNet::SystemAddress::ToInteger(p1);
+  uint32_t mod = (uint32_t)(__nf<int32_t>(this, 0xc) << 3);
+  return (undefined4)(h % mod);
 }
 
 // ---- RemoveFromActiveSystemList @ 01019000

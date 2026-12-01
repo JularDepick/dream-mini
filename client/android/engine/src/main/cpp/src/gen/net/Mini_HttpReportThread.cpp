@@ -2,6 +2,9 @@
 // class: Mini::HttpReportThread
 #include "gen/net/Mini_HttpReportThread.h"
 #include "gen/net/netrt.h"
+#include "ogre/utils/OgreLockSection.h"
+#include "gen/net/Mini_HttpReportMgr.h"
+#include "gen/net/Mini_ReportTask.h"
 
 // ---- HttpReportThread @ 00f90af4
 Mini::HttpReportThread::HttpReportThread()
@@ -51,32 +54,21 @@ undefined4 Mini::HttpReportThread::getDefaultWaitTime()
 // ---- _run @ 00f9a710
 undefined4 Mini::HttpReportThread::_run()
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  int32_t iVar3 = 0;
-  uint32_t uVar4 = 0;
   if (__nf<int32_t>(this, 0x14) == 0) {
-  __unres(((uintptr_t)((uintptr_t)this) + 40));
-  iVar1 = __unres(__nf<uint32_t>(this, 0x2c));
-  if (iVar1 == 0) {
-  uVar4 = 0;
+    ((Ogre::LockSection *)((char *)this + 0x28))->Lock();
+    int32_t task = ((Mini::HttpReportMgr *)(uintptr_t)__nf<uint32_t>(this, 0x2c))->getTask();
+    if (task == 0) {
+      return 0;
+    }
+    int32_t rc = (int32_t)((Mini::ReportTask *)(uintptr_t)task)->report((char const *)task, 0, false);
+    int32_t cnt = 0;
+    if (rc == 0) { cnt = __nf<int32_t>(this, 0x24) + 1; }
+    __nf<int32_t>(this, 0x24) = cnt;
+    ((Mini::HttpReportMgr *)(uintptr_t)__nf<uint32_t>(this, 0x2c))->finishTask((Mini::ReportTask *)(uintptr_t)task, rc == 0);
+    ((Ogre::LockSection *)((char *)this + 0x28))->Unlock();
+    return 1;
   }
-  else {
-  iVar2 = __unres(iVar1,0,0,0);
-  iVar3 = 0;
-  if (iVar2 == 0) {
-  iVar3 = __nf<int32_t>(this, 0x24) + 1;
-  }
-  __nf<int32_t>(this, 0x24) = iVar3;
-  __unres(__nf<uint32_t>(this, 0x2c),iVar1,iVar2);
-  uVar4 = 1;
-  }
-  __unres(((uintptr_t)((uintptr_t)this) + 40));
-  }
-  else {
-  uVar4 = 0;
-  }
-  return uVar4;
+  return 0;
 }
 
 // ---- init @ 00f90b4c

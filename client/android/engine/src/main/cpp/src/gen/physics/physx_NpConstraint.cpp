@@ -2,6 +2,10 @@
 // class: physx::NpConstraint
 #include "gen/physics/physx_NpConstraint.h"
 
+#include "gen/physics/physx_ptr_slot.h"
+
+#include <stddef.h>
+
 physx::NpConstraint::NpConstraint()
 {
 }
@@ -33,21 +37,31 @@ bool physx::NpConstraint::isKindOf(char const*)
   return (bool)0;
 }
 
+// ---- getScene @ 0x012d3a84 ----
 int physx::NpConstraint::getScene()
 {
-  return (int)0;
+  if (((mFlags >> 30) - 1u < 2u) && (mScene != 0))
+  {
+    return static_cast<int>(reinterpret_cast<intptr_t>(physx_rt::ptrSlotGet(mScene)) - 0x10);
+  }
+  return 0;
 }
 
-void physx::NpConstraint::getActors(physx::PxRigidActor*&, physx::PxRigidActor*&)
+// ---- getActors @ 0x012d3280 ----
+void physx::NpConstraint::getActors(physx::PxRigidActor*& actor0, physx::PxRigidActor*& actor1)
 {
+  actor0 = static_cast<physx::PxRigidActor*>(physx_rt::ptrSlotGet(mActor0));
+  actor1 = static_cast<physx::PxRigidActor*>(physx_rt::ptrSlotGet(mActor1));
 }
 
 void physx::NpConstraint::setActors(physx::PxRigidActor*, physx::PxRigidActor*)
 {
 }
 
+// ---- markDirty @ 0x012d3294 ----
 void physx::NpConstraint::markDirty()
 {
+  mDirty = 1;
 }
 
 void physx::NpConstraint::setFlags(_cg_tmpl_physx_PxFlags_physx_PxConstraintFlag_Enum_unsigned_short)
@@ -66,9 +80,28 @@ void physx::NpConstraint::getForce(physx::PxVec3&, physx::PxVec3&)
 {
 }
 
+// ---- isValid @ 0x012d32f0 ----
 uint physx::NpConstraint::isValid()
 {
-  return (uint)0;
+  unsigned int v0 = 0;
+  if (mActor0 != 0)
+  {
+    const unsigned char* a = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mActor0));
+    if (*reinterpret_cast<const short*>(a + 4) != 6)
+    {
+      v0 = 1;
+    }
+  }
+  unsigned int v1 = 0;
+  if (mActor1 != 0)
+  {
+    const unsigned char* b = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mActor1));
+    if (*reinterpret_cast<const short*>(b + 4) != 6)
+    {
+      v1 = 1;
+    }
+  }
+  return v1 | v0;
 }
 
 void physx::NpConstraint::setBreakForce(float, float)
@@ -83,9 +116,14 @@ void physx::NpConstraint::setMinResponseThreshold(float)
 {
 }
 
+// ---- getMinResponseThreshold @ 0x012d32d8 ----
 undefined4 physx::NpConstraint::getMinResponseThreshold()
 {
-  return (undefined4)0;
+  if ((mFlags & 8u) == 0)
+  {
+    return *reinterpret_cast<const unsigned int*>(&mMinResponseThreshold);
+  }
+  return *reinterpret_cast<const unsigned int*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + 0x14);
 }
 
 void physx::NpConstraint::getExternalReference(unsigned int&)
@@ -96,17 +134,29 @@ void physx::NpConstraint::setConstraintFunctions(physx::PxConstraintConnector&, 
 {
 }
 
+// ---- requiresObjects @ 0x012d3274 ----
+// 原库空体: 约束无子对象需要上报.
 void physx::NpConstraint::requiresObjects(physx::PxProcessPxBaseCallback&)
 {
 }
 
+// ---- isSubordinate @ 0x012d3278 ----
 undefined4 physx::NpConstraint::isSubordinate()
 {
-  return (undefined4)0;
+  return 1;
 }
 
-void physx::NpConstraint::actorDeleted(physx::PxRigidActor*)
+// ---- actorDeleted @ 0x012d3a40 ----
+void physx::NpConstraint::actorDeleted(physx::PxRigidActor* actor)
 {
+  if (physx_rt::ptrSlotGet(mActor0) == actor)
+  {
+    mActor0 = 0;
+  }
+  else
+  {
+    mActor1 = 0;
+  }
 }
 
 void physx::NpConstraint::comShift(physx::PxRigidActor*)
@@ -118,14 +168,24 @@ int * physx::NpConstraint::createObject(unsigned char*&, physx::PxDeserializatio
   return 0;
 }
 
+// ---- getNpScene @ 0x012d3a58 ----
 int physx::NpConstraint::getNpScene()
 {
-  return (int)0;
+  if (((mFlags >> 30) - 1u < 2u) && (mScene != 0))
+  {
+    return static_cast<int>(reinterpret_cast<intptr_t>(physx_rt::ptrSlotGet(mScene)) - 0x10);
+  }
+  return 0;
 }
 
-int physx::NpConstraint::getScbRigidObject(physx::PxRigidActor*)
+// ---- getScbRigidObject @ 0x012d3a88 ----
+int physx::NpConstraint::getScbRigidObject(physx::PxRigidActor* actor)
 {
-  return (int)0;
+  if (actor == 0)
+  {
+    return 0;
+  }
+  return static_cast<int>(reinterpret_cast<intptr_t>(actor) + 0x30);
 }
 
 int physx::NpConstraint::getSceneFromActors()

@@ -15,6 +15,7 @@
 #include "g6_stubs.h"
 #include "g6_globals.h"
 #include "ActorVillager.h"
+#include "ClientPlayer.h"
 
 static_assert(sizeof(ActorVillager) >= 1188, "ActorVillager 对象体需覆盖原库 1188 字节");
 
@@ -431,7 +432,7 @@ void ActorVillager::tick() {
           iStack_1c = (iVar6 - iVar4) + iStack_1c;
           stub_ClientActor_setPosition_2(this, &iStack_24);
         }
-        iVar6 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0xb4)))(this));
+        iVar6 = (uintptr_t)(this->isDead());
         if ((((iVar6 != 0) || (-1 < fld_0x18_u32())) && (*(int *)(uintptr_t)(iVar1 + 0x60) == fld_0xe0_u32())) &&
            ((*(int *)(uintptr_t)(iVar1 + 100) == fld_0xe4_u32() &&
             (piVar3 = (int *)(uintptr_t)__dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)(iRam00d4af3c + 0xd4ae88), *(uint32_t *)(uintptr_t)(iRam00d4af40 + 0xd4ae8a), 0),
@@ -777,7 +778,7 @@ uint32_t ActorVillager::interact(uintptr_t p1, bool b2, bool b3) {
   iVar3 = useBandage(__b_p1);
   uVar7 = 8;
   if (iVar3 == 0) {
-    iVar3 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x174)))(this));
+    iVar3 = (uintptr_t)(this->isExtremis());
     if (iVar3 != 0) {
 LAB_00d4ceb4:
       iVar3 = carriedActor(__b_p1);
@@ -2698,7 +2699,7 @@ uint32_t ActorVillager::useBandage(uintptr_t p1) {
         uVar3 = stub_ClientPlayer_getUin();
         statisticEvent(uRam00d4b3a4, uVar3);
       }
-      bVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x300)))(__b_p1));
+      bVar1 = (uintptr_t)(((ClientPlayer *)__b_p1)->hasUIControl());
       stub_ClientPlayer_addSFActivity(__b_p1, 6, 1, 1, bVar1 ^ 1);
     }
     iVar5 = stub_DefManager_getFoodDef(**(uint32_t **)(uintptr_t)(iVar5 + iRam00d4b3a8), iRam00d4b39c);
@@ -2758,13 +2759,13 @@ uint32_t ActorVillager::awardedProfession(uintptr_t p1) {
     if (piVar3 != (int *)(uintptr_t)0x0) {
       if (piVar3[0x11] == 1) {
         fld_0x2f0_u16() = 1;
-        bVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x300)))(__b_p1));
+        bVar1 = (uintptr_t)(((ClientPlayer *)__b_p1)->hasUIControl());
         stub_ClientPlayer_addSFActivity(__b_p1, 5, 1, 1, bVar1 ^ 1);
       }
       else {
         if (piVar3[0x11] != 6) goto LAB_00d4b478;
         fld_0x2f0_u16() = 2;
-        bVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x300)))(__b_p1));
+        bVar1 = (uintptr_t)(((ClientPlayer *)__b_p1)->hasUIControl());
         stub_ClientPlayer_addSFActivity(__b_p1, 5, 2, 1, bVar1 ^ 1);
       }
 LAB_00d4b4f6:
@@ -2854,7 +2855,7 @@ LAB_00d4b4f6:
     if (piVar3 != (int *)(uintptr_t)0x0) {
       if (piVar3[0x11] == 4) {
         fld_0x2f0_u16() = 3;
-        bVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x300)))(__b_p1));
+        bVar1 = (uintptr_t)(((ClientPlayer *)__b_p1)->hasUIControl());
         stub_ClientPlayer_addSFActivity(__b_p1, 5, 3, 1, bVar1 ^ 1);
       }
       else {
@@ -2862,7 +2863,7 @@ LAB_00d4b4f6:
         if ((iVar2 + iRam00d4b714 != 0 && iVar2 + iRam00d4b710 != 0) && (iVar2 + iRam00d4b718 != 0))
         goto LAB_00d4b478;
         fld_0x2f0_u16() = 4;
-        bVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x300)))(__b_p1));
+        bVar1 = (uintptr_t)(((ClientPlayer *)__b_p1)->hasUIControl());
         stub_ClientPlayer_addSFActivity(__b_p1, 5, 4, 1, bVar1 ^ 1);
       }
       goto LAB_00d4b4f6;
@@ -2870,7 +2871,7 @@ LAB_00d4b4f6:
   }
   else if ((iVar2 == 0) && (iVar10 + iRam00d4b6f4 == 0)) {
     fld_0x2f0_u16() = 5;
-    bVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x300)))(__b_p1));
+    bVar1 = (uintptr_t)(((ClientPlayer *)__b_p1)->hasUIControl());
     stub_ClientPlayer_addSFActivity(__b_p1, 5, 5, 1, bVar1 ^ 1);
     goto LAB_00d4b4f6;
   }
@@ -2946,7 +2947,7 @@ uint32_t ActorVillager::beTamed(uintptr_t p1) {
       uVar3 = stub_ClientPlayer_getUin();
       statisticEvent(uRam00d4cdc8, uVar3);
     }
-    bVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x300)))(__b_p1));
+    bVar2 = (uintptr_t)(((ClientPlayer *)__b_p1)->hasUIControl());
     stub_ClientPlayer_addSFActivity(__b_p1, 2, uRam00d4cdcc, 1, bVar2 ^ 1);
     uVar3 = 1;
   }

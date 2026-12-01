@@ -14,21 +14,26 @@ AISeparate::~AISeparate()
 {
 }
 
+// ---- willRun @ 006b9bb0
 undefined4 AISeparate::willRun()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- start @ 006b9bb4
 void AISeparate::start()
 {
+  return;
 }
 
 void AISeparate::reset()
 {
 }
 
+// ---- update @ 006b9bc4
 void AISeparate::update()
 {
+  return;
 }
 
 void AISeparate::callback(ClientMob*)

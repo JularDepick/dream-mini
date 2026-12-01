@@ -266,7 +266,7 @@ void ActorTrader::load(uintptr_t p1, int n2) {
      (uVar7 = (uint)((uint16_t *)(uintptr_t)((intptr_t)__b_p1 - __fldd((uintptr_t)__b_p1, 0)))[3], uVar7 != 0)) {
     uVar3 = *(uint32_t *)(uintptr_t)((intptr_t)__b_p1 + uVar7);
   }
-  iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x2d4)))(this,uVar3));
+  iVar1 = (uintptr_t)(this->init((int)(uVar3)));
   if (iVar1 != 0) {
     iVar4 = 0;
     if ((4 < *(uint16_t *)(uintptr_t)((intptr_t)__b_p1 - __fldd((uintptr_t)__b_p1, 0))) &&
@@ -1067,7 +1067,7 @@ LAB_00d19e3c:
     iVar10 = iVar10 + 1;
   } while (iVar10 != iVar14);
 LAB_00d19eaa:
-  ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x31c)))(this,&puStack_84,iStack_8c);
+  this->randomSelect((uintptr_t)(&puStack_84), (int)(iStack_8c));
   iStack_50 = 1;
   iStack_3c = *(int *)(uintptr_t)(iVar11 + 0x98);
   iStack_4c = iStack_3c + 1;

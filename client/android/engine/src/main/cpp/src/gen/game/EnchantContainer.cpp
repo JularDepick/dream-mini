@@ -18,14 +18,16 @@ void EnchantContainer::afterChangeGrid(int)
 {
 }
 
-undefined4 EnchantContainer::canPutItem(int)
+// ---- canPutItem @ 00dd59fc
+undefined4 EnchantContainer::canPutItem(int arg1)
 {
-  return (undefined4)0;
+  return 1;
 }
 
-undefined4 EnchantContainer::enchant(int, int, int)
+// ---- enchant @ 00dd5a58
+undefined4 EnchantContainer::enchant(int arg1, int arg2, int arg3)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 static_assert(sizeof(EnchantContainer_layout32) == 4, "sizeof mismatch for EnchantContainer");

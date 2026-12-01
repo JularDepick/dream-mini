@@ -14,9 +14,10 @@ CreatePackingFcmThread::~CreatePackingFcmThread()
 {
 }
 
+// ---- getDefaultWaitTime @ 00747238
 undefined4 CreatePackingFcmThread::getDefaultWaitTime()
 {
-  return (undefined4)0;
+  return 0x14;
 }
 
 undefined4 CreatePackingFcmThread::_run()

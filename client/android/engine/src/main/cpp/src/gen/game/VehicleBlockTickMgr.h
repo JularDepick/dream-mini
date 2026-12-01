@@ -25,7 +25,9 @@ public:
   virtual undefined4 onBlockEventReceived(BlockEventData const&);  // vt[9]
   virtual void updateScheduleBlocks();  // vt[10]
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[28];
+  unsigned char _pad_0004[4];
+  unsigned char f0008_u8;  // 真字段: 反编译体访问 0x8
+  unsigned char _pad_0009[23];
   // f0020_unknown: width unknown (guess)
   unsigned char _pad_0020[4];
   // f0024_unknown: width unknown (guess)
@@ -43,10 +45,10 @@ public:
   unsigned int f00b4_u32;  // high
   unsigned char _pad_00b8[4];
   // f00bc_unknown: width unknown (guess)
-  unsigned char _pad_00bc[4];
+  unsigned int f00bc_u32;  // 真字段: 反编译体访问 0xbc
   unsigned int f00c0_u32;  // guess
   unsigned int f00c4_u32;  // high
-  unsigned char _pad_00c8[4];
+  unsigned int f00c8_u32;  // 真字段: 反编译体访问 0xc8
   unsigned int f00cc_u32;  // high
   unsigned int f00d0_ptr;  // high
   unsigned int f00d4_ptr;  // high
@@ -54,7 +56,7 @@ public:
   unsigned char _pad_00dc[4];
   unsigned int f00e0_u32;  // high
   unsigned int f00e4_u32;  // high
-  unsigned char _pad_00e8[4];
+  unsigned int f00e8_u32;  // 真字段: 反编译体访问 0xe8
   unsigned int f00ec_u32;  // high
   unsigned int f00f0_u32;  // high
   unsigned int f00f4_u32;  // high

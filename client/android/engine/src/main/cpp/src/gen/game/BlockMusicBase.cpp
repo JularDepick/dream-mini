@@ -45,15 +45,17 @@ undefined4 BlockMusicBase::onTrigger(World*, WCoord const&, DirectionType, Clien
 }
 
 // getSegmentMask @ 006cfa5c
+// ---- getSegmentMask @ 006cfa5c
 undefined4 BlockMusicBase::getSegmentMask()
 {
-    return (undefined4)(7);
+  return 7;
 }
 
 // getActivateSound @ 006cfa60
+// ---- getActivateSound @ 006cfa60
 undefined4 BlockMusicBase::getActivateSound()
 {
-    return (undefined4)(*(uintptr_t *)((uintptr_t)__m<uint32_t>(&((BlockMaterial *)(uintptr_t)this)->f000c_u32) + 0xb4));
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0xb4));
 }
 
 static_assert(sizeof(BlockMusicBase_layout32) == 16, "sizeof mismatch for BlockMusicBase");

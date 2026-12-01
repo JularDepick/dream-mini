@@ -18,7 +18,11 @@ public:
   // ---- non-virtual member functions ----
   void genOneBamboo(WorldProxy*, ChunkRandGen&, WCoord const&);  // 0x00988a50
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[16];  // 0x0004..0x0013
+  unsigned char f0004_u8;  // 真字段: 反编译体访问 0x4
+  unsigned char _pad_0005[3];
+  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
+  unsigned int f0010_u32;  // 真字段: 反编译体访问 0x10  // 0x0004..0x0013
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

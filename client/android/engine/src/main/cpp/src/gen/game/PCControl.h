@@ -148,7 +148,22 @@ public:
   unsigned int f0134_u32;  // certain
   unsigned int f0138_u32;  // certain
   unsigned int f013c_u32;  // certain
-  unsigned char _pad_0140[64];
+  unsigned int f0140_u32;  // 真字段: 反编译体访问 0x140
+  unsigned int f0144_u32;  // 真字段: 反编译体访问 0x144
+  unsigned int f0148_u32;  // 真字段: 反编译体访问 0x148
+  unsigned int f014c_u32;  // 真字段: 反编译体访问 0x14c
+  unsigned int f0150_u32;  // 真字段: 反编译体访问 0x150
+  unsigned int f0154_u32;  // 真字段: 反编译体访问 0x154
+  unsigned int f0158_u32;  // 真字段: 反编译体访问 0x158
+  unsigned int f015c_u32;  // 真字段: 反编译体访问 0x15c
+  unsigned int f0160_u32;  // 真字段: 反编译体访问 0x160
+  unsigned int f0164_u32;  // 真字段: 反编译体访问 0x164
+  unsigned int f0168_u32;  // 真字段: 反编译体访问 0x168
+  unsigned int f016c_u32;  // 真字段: 反编译体访问 0x16c
+  unsigned int f0170_u32;  // 真字段: 反编译体访问 0x170
+  unsigned int f0174_u32;  // 真字段: 反编译体访问 0x174
+  unsigned int f0178_u32;  // 真字段: 反编译体访问 0x178
+  unsigned int f017c_u32;  // 真字段: 反编译体访问 0x17c
   unsigned char f0180_u8;  // high
   unsigned char f0181_u8;  // certain
   unsigned char _pad_0182[2];
@@ -195,7 +210,8 @@ public:
   unsigned int f021c_u32;  // certain
   unsigned int f0220_u32;  // certain
   unsigned int f0224_u32;  // certain
-  unsigned char _pad_0228[4];
+  unsigned char f0228_u8;  // 真字段: 反编译体访问 0x228
+  unsigned char _pad_0229[3];
   unsigned int f022c_u32;  // certain
 };
 

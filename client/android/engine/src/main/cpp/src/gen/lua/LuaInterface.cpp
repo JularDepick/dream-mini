@@ -161,6 +161,7 @@ LuaInterface::LuaInterface()
   f0420_u8 = 0;
 }
 
+// ---- LuaInterface @ 0x00a39f28
 LuaInterface::LuaInterface(Ogre::ScriptVM *vm, ClientManager *manager)
 {
   // ---- LuaInterface @ 00a39f28 ----
@@ -181,6 +182,7 @@ LuaInterface::LuaInterface(Ogre::ScriptVM *vm, ClientManager *manager)
   f04f8_u32 = 0;
 }
 
+// ---- ~LuaInterface @ 0x00a39ebc
 LuaInterface::~LuaInterface()
 {
   // ---- ~LuaInterface @ 00a39ebc ----

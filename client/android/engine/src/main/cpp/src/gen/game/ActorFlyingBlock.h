@@ -25,7 +25,9 @@ public:
   // ---- non-virtual member functions ----
   void dropItems();  // 0x00cf689c
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[164];
+  unsigned char _pad_0004[113];
+  unsigned char f0075_u8;  // 真字段: 反编译体访问 0x75
+  unsigned char _pad_0076[50];
   unsigned int f00a8_ptr;  // certain
   unsigned char _pad_00ac[268];
   unsigned int f01b8_ptr;  // certain

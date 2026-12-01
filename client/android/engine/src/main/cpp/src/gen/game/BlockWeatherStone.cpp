@@ -15,9 +15,10 @@ int BlockWeatherStone::getClassName() const
   return (int)0;
 }
 
+// ---- getGeomName @ 006f3210
 int BlockWeatherStone::getGeomName()
 {
-  return (int)0;
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0xb4));
 }
 
 void BlockWeatherStone::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
@@ -33,8 +34,10 @@ undefined4 BlockWeatherStone::onTrigger(World*, WCoord const&, DirectionType, Cl
   return (undefined4)0;
 }
 
-void BlockWeatherStone::onNotify(World*, WCoord const&, int)
+// ---- onNotify @ 006f3218
+void BlockWeatherStone::onNotify(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
 }
 
 int * BlockWeatherStone::newObject()

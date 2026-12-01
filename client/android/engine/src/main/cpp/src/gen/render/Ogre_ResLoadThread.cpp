@@ -14,9 +14,11 @@ Ogre::ResLoadThread::~ResLoadThread()
 {
 }
 
+// ---- getDefaultWaitTime @ 00ee2a78 ----
+// 反汇编: movs r0,#0x14; bx lr.
 undefined4 Ogre::ResLoadThread::getDefaultWaitTime()
 {
-  return (undefined4)0;
+  return 0x14;
 }
 
 undefined4 Ogre::ResLoadThread::_run()
@@ -26,10 +28,16 @@ undefined4 Ogre::ResLoadThread::_run()
 
 
 
+// ---- getClassName @ 00ee2a7c ----
+// 反汇编: ldr r0,[pc,#4] 池字 0x00b8c116 / add r0,pc -> 镜像 0x01a6eb98 处的 "ResLoadThread".
+// 基类槽位声明为 int(与 net 系子类一致), 32 位镜像上指针与 int 等宽.
 int Ogre::ResLoadThread::getClassName()
 {
-  return (int)0;
+  return (int)(intptr_t) "ResLoadThread";
 }
+
+// ---- ~ResLoadThread_2 @ 00ee2ad8 (_ZN4Ogre13ResLoadThreadD0Ev) ----
+// 原库删除型析构: 先调 D1 再 operator delete; 重建侧由 delete 表达式生成的 D0 承担.
 
 void Ogre::ResLoadThread::addRecord(_cg_tmpl_Ogre_HashTable_Ogre_FixedString_Ogre_ResLoadRecord_Ogre_FixedStringHashCoder_Element)
 {

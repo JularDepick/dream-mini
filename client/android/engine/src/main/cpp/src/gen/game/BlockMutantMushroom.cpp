@@ -15,9 +15,10 @@ int BlockMutantMushroom::getClassName() const
   return (int)0;
 }
 
+// ---- getTickRandomly @ 006d0d3c
 undefined4 BlockMutantMushroom::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockMutantMushroom::blockTick(World*, WCoord const&)

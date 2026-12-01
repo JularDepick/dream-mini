@@ -79,7 +79,9 @@ public:
   void setSelBegin(int);  // 0x00f2f564
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // high
-  unsigned char _pad_0008[36];
+  unsigned char _pad_0008[12];
+  unsigned int f0014_u32;  // 真字段: 反编译体访问 0x14
+  unsigned char _pad_0018[20];
   unsigned int f002c_u32;  // high
   unsigned int f0030_u32;  // high
   unsigned int f0034_u32;  // high

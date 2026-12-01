@@ -23,7 +23,7 @@ public:
   // ---- non-virtual member functions ----
   bool canPickupItem(ClientActor*, ClientActor*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x006b7660
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[4];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
   unsigned int f0008_ptr;  // high
   unsigned char _pad_000c[4];
   unsigned int f0010_u32;  // high

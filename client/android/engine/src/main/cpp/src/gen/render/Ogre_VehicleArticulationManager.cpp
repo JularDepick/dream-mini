@@ -49,6 +49,7 @@ int Ogre::VehicleArticulationManager::getVehicleArticulationId(Ogre::VehicleArti
 }
 
 // ---- resetVehicleArticulation#0 @ 00b21150
+// ---- resetVehicleArticulation @ 0x00b21150
 void Ogre::VehicleArticulationManager::resetVehicleArticulation(physx::PxTransform const& pose, Ogre::VehicleArticulation* articulation)
 
 {
@@ -56,6 +57,7 @@ void Ogre::VehicleArticulationManager::resetVehicleArticulation(physx::PxTransfo
 }
 
 // ---- resetVehicleArticulation#1 @ 00b2118c
+// ---- resetVehicleArticulation @ 0x00b2118c
 void Ogre::VehicleArticulationManager::resetVehicleArticulation(physx::PxTransform const& pose, unsigned int index)
 
 {

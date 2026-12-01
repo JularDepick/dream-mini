@@ -32,9 +32,10 @@ void BlockVillageTotem::createCollideData(CollisionDetect*, World*, WCoord const
 {
 }
 
+// ---- hasContainer @ 006f16f8
 undefined4 BlockVillageTotem::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockVillageTotem::createContainer(World*, WCoord const&)
@@ -42,8 +43,10 @@ undefined4 BlockVillageTotem::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
-void BlockVillageTotem::onBlockAdded(World*, WCoord const&)
+// ---- onBlockAdded @ 006f16fc
+void BlockVillageTotem::onBlockAdded(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
 void BlockVillageTotem::onBlockRemoved(World*, WCoord const&, int, int)
@@ -76,9 +79,16 @@ void BlockVillageTotem::OnRecordBlockOwner(ClientPlayer*, World*, WCoord const&)
 {
 }
 
-uint BlockVillageTotem::getPartIndex(int)
+// ---- getPartIndex @ 006f1880
+uint BlockVillageTotem::getPartIndex(int arg1)
 {
-  return (uint)0;
+  uint32_t uVar1 = 0;
+  uVar1 = 2;
+  if (((int32_t)((-(1))) < (int32_t)(((int32_t)((uint32_t)(arg1) << (uint32_t)(0x1c))))))
+  {
+    uVar1 = ((uint32_t)((arg1 & 7)) >> (uint32_t)(2));
+  }
+  return uVar1;
 }
 
 undefined4 BlockVillageTotem::newObject()

@@ -63,20 +63,20 @@ public:
   virtual void _vt47() = 0;  // vt[47] unresolved own=__cxa_pure_virtual
   virtual void _vt48() = 0;  // vt[48] unresolved own=__cxa_pure_virtual
   virtual void _vt49() = 0;  // vt[49] unresolved own=__cxa_pure_virtual
-  virtual void _vt50() = 0;  // vt[50] unresolved own=__cxa_pure_virtual
+  virtual void simulate(float, physx::PxBaseTask*, void*, unsigned int, bool) = 0;  // vt[50] own=physx::NpScene::simulate(float, physx::PxBaseTask*, void*, unsigned int, bool)
   virtual void _vt51() = 0;  // vt[51] unresolved own=__cxa_pure_virtual
   virtual undefined4 login4399NewSDK() = 0;  // vt[52] inferred own=__cxa_pure_virtual
   virtual void _vt53() = 0;  // vt[53] unresolved own=__cxa_pure_virtual
   virtual void _vt54() = 0;  // vt[54] unresolved own=__cxa_pure_virtual
-  virtual undefined4 timeAntiaddictionStartup() = 0;  // vt[55] inferred own=__cxa_pure_virtual
+  virtual void fetchResults(bool, unsigned int*) = 0;  // vt[55] own=physx::NpScene::fetchResults(bool, unsigned int*)
   virtual void _vt56() = 0;  // vt[56] unresolved own=__cxa_pure_virtual
   virtual void _vt57() = 0;  // vt[57] unresolved own=__cxa_pure_virtual
   virtual void _vt58() = 0;  // vt[58] unresolved own=__cxa_pure_virtual
   virtual void _vt59() = 0;  // vt[59] unresolved own=__cxa_pure_virtual
-  virtual void _vt60() = 0;  // vt[60] unresolved own=__cxa_pure_virtual
-  virtual void _vt61() = 0;  // vt[61] unresolved own=__cxa_pure_virtual
-  virtual void _vt62() = 0;  // vt[62] unresolved own=__cxa_pure_virtual
-  virtual void _vt63() = 0;  // vt[63] unresolved own=__cxa_pure_virtual
+  virtual void setGravity(physx::PxVec3 const&) = 0;  // vt[60] own=physx::NpScene::setGravity(physx::PxVec3 const&)
+  virtual physx::PxVec3 getGravity() const = 0;  // vt[61] own=physx::NpScene::getGravity() const
+  virtual void setBounceThresholdVelocity(float) = 0;  // vt[62] own=physx::NpScene::setBounceThresholdVelocity(float)
+  virtual float getBounceThresholdVelocity() const = 0;  // vt[63] own=physx::NpScene::getBounceThresholdVelocity() const
   virtual void _vt64() = 0;  // vt[64] unresolved own=__cxa_pure_virtual
   virtual void _vt65() = 0;  // vt[65] unresolved own=__cxa_pure_virtual
   virtual void _vt66() = 0;  // vt[66] unresolved own=__cxa_pure_virtual

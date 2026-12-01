@@ -37,9 +37,10 @@ void FlowerGrowMaterial::createCollideData(CollisionDetect*, World*, WCoord cons
 {
 }
 
+// ---- getTickRandomly @ 00dabc20
 undefined4 FlowerGrowMaterial::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void FlowerGrowMaterial::blockTick(World*, WCoord const&)
@@ -55,19 +56,22 @@ void FlowerGrowMaterial::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_
 {
 }
 
-undefined4 FlowerGrowMaterial::hasDestroyScore(int)
+// ---- hasDestroyScore @ 00dabc40
+undefined4 FlowerGrowMaterial::hasDestroyScore(int arg1)
 {
-  return (undefined4)0;
+  return ((int32_t)(6) < (int32_t)(arg1));
 }
 
-bool FlowerGrowMaterial::canThisPlantGrowOnThisBlockID(int)
+// ---- canThisPlantGrowOnThisBlockID @ 00dabc34
+bool FlowerGrowMaterial::canThisPlantGrowOnThisBlockID(int arg1)
 {
-  return (bool)0;
+  return (arg1 == 0x67);
 }
 
+// ---- getMaxGrowStage @ 00dabc24
 undefined4 FlowerGrowMaterial::getMaxGrowStage()
 {
-  return (undefined4)0;
+  return 7;
 }
 
 uint FlowerGrowMaterial::getStage(int)

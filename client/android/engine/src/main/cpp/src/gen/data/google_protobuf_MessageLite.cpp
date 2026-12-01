@@ -241,6 +241,7 @@ undefined1 google::protobuf::MessageLite::ParsePartialFromString(
   return (undefined1)0;
 }
 
+// ---- SerializePartialToCodedStream @ 0x01664cf2
 undefined8 google::protobuf::MessageLite::SerializePartialToCodedStream(
     google::protobuf::io::CodedOutputStream *output)
 {
@@ -249,6 +250,7 @@ undefined8 google::protobuf::MessageLite::SerializePartialToCodedStream(
   return (undefined8)0;
 }
 
+// ---- AppendPartialToString @ 0x01664db0
 undefined4 google::protobuf::MessageLite::AppendPartialToString(
     _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char output)
 {
@@ -257,6 +259,7 @@ undefined4 google::protobuf::MessageLite::AppendPartialToString(
   return (undefined4)0;
 }
 
+// ---- SerializeToString @ 0x01664e0c
 void google::protobuf::MessageLite::SerializeToString(
     _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char output)
 {
@@ -264,6 +267,7 @@ void google::protobuf::MessageLite::SerializeToString(
   (void)output;
 }
 
+// ---- SerializePartialToString @ 0x01664e22
 void google::protobuf::MessageLite::SerializePartialToString(
     _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char output)
 {

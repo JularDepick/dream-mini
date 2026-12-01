@@ -26,7 +26,7 @@ public:
   void resetState();  // 0x006a3ce0
   void unbindBonfire();  // 0x006a3bfc
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[4];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
   unsigned char f0008_u8;  // high
   unsigned char _pad_0009[3];
   unsigned int f000c_ptr;  // high

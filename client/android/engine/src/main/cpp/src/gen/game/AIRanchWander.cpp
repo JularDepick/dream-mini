@@ -31,9 +31,10 @@ void AIRanchWander::reset()
 {
 }
 
+// ---- getMotionType @ 006b8b18
 undefined4 AIRanchWander::getMotionType()
 {
-  return (undefined4)0;
+  return 2;
 }
 
 static_assert(sizeof(AIRanchWander_layout32) == 36, "sizeof mismatch for AIRanchWander");

@@ -18,9 +18,10 @@ void FlyState::doBeforeEntering()
 {
 }
 
-undefined4 FlyState::update(float)
+// ---- update @ 00dfcb60
+undefined4 FlyState::update(float arg1)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void FlyState::doBeforeLeaving()

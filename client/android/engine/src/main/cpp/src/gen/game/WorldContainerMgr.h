@@ -52,7 +52,7 @@ public:
   unsigned int f0014_u32;  // high
   unsigned int f0018_ptr;  // high
   unsigned int f001c_ptr;  // high
-  unsigned char _pad_0020[4];
+  unsigned int f0020_u32;  // 真字段: 反编译体访问 0x20
   unsigned int f0024_ptr;  // high
   unsigned int f0028_ptr;  // high
   unsigned int f002c_ptr;  // high

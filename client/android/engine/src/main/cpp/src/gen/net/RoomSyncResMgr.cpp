@@ -2,12 +2,14 @@
 // class: RoomSyncResMgr
 #include "gen/net/RoomSyncResMgr.h"
 #include "gen/net/netrt.h"
+#include "gen/net/netrt_globals.h"
+#include "gen/net/HttpFileUpDownMgr.h"
 
 // ---- RoomSyncResMgr @ 00860404
 RoomSyncResMgr::RoomSyncResMgr()
 {
-// 编译降级: *((uint32_t)__unres()) = ((uintptr_t)this);
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(1);
+  netrt::gslotSet(netrt::kSlotRoomSyncResMgr, this);
+  __nf<uint32_t>(this, 0x0) = 1;
   __nf<uint32_t>(this, 0x4) = 0;
   __nf<uint32_t>(this, 0x8) = 0;
   __nf<uint32_t>(this, 0xc) = 0;
@@ -515,14 +517,18 @@ void RoomSyncResMgr::reqPreUploadRoomRes(UploadResFileInfo& p1)
 }
 
 // ---- reqUploadRoomRes @ 0086090c
-void RoomSyncResMgr::reqUploadRoomRes(UploadResFileInfo& p1)
+// 原库: 先 LogLocal 打 UploadResFileInfo 首字段, 再取 g_httpFileUpDownMgr (0x01bff7cc) 转
+// HttpFileUpDownMgr::uploadFile(+0x10 的串, +0xc 的串), 结果落 +0x4.
+void RoomSyncResMgr::reqUploadRoomRes(UploadResFileInfo &p1)
 {
-  uint32_t uVar1 = 0;
-  __unres(__unres() + 0x860918,0xd8,2);
-  __unres(__unres() + 0x860924,((uint32_t)__unres()));
-// 编译降级: uVar1 = __unres(*((uint32_t)__unres()),((uintptr_t)((uintptr_t)&p1 + 16)),((uintptr_t)((uintptr_t)&p1 + 12)));
-  __nf<uint32_t>(&p1, 0x4) = uVar1;
-  return;
+  LogLocal("@reqUploadTempFile [%d]", __nf<uint32_t>(&p1, 0x0));
+  HttpFileUpDownMgr *mgr = netrt::httpFileUpDownMgr();
+  int32_t &argA = *reinterpret_cast<int32_t *>(reinterpret_cast<char *>(&p1) + 16);
+  int32_t &argB = *reinterpret_cast<int32_t *>(reinterpret_cast<char *>(&p1) + 12);
+  uint32_t id = mgr->uploadFile(
+      *reinterpret_cast<_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char *>(&argA),
+      *reinterpret_cast<_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char *>(&argB));
+  __nf<uint32_t>(&p1, 0x4) = id;
 }
 
 // ---- respDownloadFile @ 00862518

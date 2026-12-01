@@ -23,7 +23,7 @@ public:
   // ---- non-virtual member functions ----
   int checkCanCraft(ClientMob*, int);  // 0x006a9148
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[4];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
   unsigned int f0008_ptr;  // high
   unsigned char _pad_000c[4];
   unsigned int f0010_u32;  // guess

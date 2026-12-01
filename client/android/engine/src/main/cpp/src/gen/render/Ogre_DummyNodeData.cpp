@@ -11,6 +11,7 @@ Ogre::DummyNodeData::~DummyNodeData()
 {
 }
 
+// ---- getRTTI @ 0x0103d2f4
 Ogre::RuntimeClass const* Ogre::DummyNodeData::getRTTI() const
 {
   return &Ogre::DummyNodeData::m_RTTI;

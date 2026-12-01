@@ -45,14 +45,16 @@ void AIFishAttack::update()
 {
 }
 
+// ---- canInterruptInteract @ 006ad44c
 undefined4 AIFishAttack::canInterruptInteract()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- canInterruptedByInteract @ 006ad450
 undefined4 AIFishAttack::canInterruptedByInteract()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 bool AIFishAttack::atkDist(ClientActor*)

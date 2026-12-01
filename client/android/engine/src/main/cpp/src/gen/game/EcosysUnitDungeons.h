@@ -18,7 +18,9 @@ public:
   // ---- non-virtual member functions ----
   bool isAirBlock(WorldProxy*, int, int, int);  // 0x00e0e00c
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[12];  // 0x0004..0x000f
+  unsigned char _pad_0004[4];
+  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc  // 0x0004..0x000f
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

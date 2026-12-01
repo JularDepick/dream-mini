@@ -232,7 +232,8 @@ undefined4 RakNet::PluginInterface2::GetMyGUIDUnified()
   // 原库: sret 0x10 字节 RakNetGUID; peer 非空走 vt[51] GetMyGUID, 否则 UNASSIGNED.
   // 重建签名 undefined4, 按窄返回收口: 只回传 GUID 低 32 位.
   if (peer_of(this) != 0) {
-    return static_cast<undefined4>(peer_of(this)->GetMyGUID());
+    RakNet::RakNetGUID got = peer_of(this)->GetMyGUID();
+    return __nf<uint32_t>(&got, 0x0);
   }
   RakNet::RakNetGUID guid;
   return static_cast<undefined4>(__nf<uint32_t>(&guid, 0x0));

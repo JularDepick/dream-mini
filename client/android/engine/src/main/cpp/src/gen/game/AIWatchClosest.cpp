@@ -27,8 +27,10 @@ void AIWatchClosest::start()
 {
 }
 
+// ---- reset @ 006be960
 void AIWatchClosest::reset()
 {
+  return;
 }
 
 void AIWatchClosest::update()

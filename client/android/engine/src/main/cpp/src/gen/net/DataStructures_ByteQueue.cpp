@@ -63,6 +63,7 @@ void release_slot(unsigned int idx)
 
 }  // namespace
 
+// ---- ByteQueue @ 0x0103135c
 DataStructures::ByteQueue::ByteQueue()
 {
   __setslot(this, 0x0, 0);
@@ -72,6 +73,7 @@ DataStructures::ByteQueue::ByteQueue()
   slot_of(this, true);
 }
 
+// ---- ~ByteQueue @ 0x010313a8
 DataStructures::ByteQueue::~ByteQueue()
 {
   release_slot(slot_of(this, false));

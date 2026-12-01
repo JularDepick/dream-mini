@@ -8,6 +8,7 @@ physx::shdfnd::BroadcastingErrorCallback::BroadcastingErrorCallback()
   mListeners.init();
 }
 
+// ---- ~BroadcastingErrorCallback @ 0x0162f38c
 physx::shdfnd::BroadcastingErrorCallback::~BroadcastingErrorCallback()
 {
   mListeners.mSize = 0;

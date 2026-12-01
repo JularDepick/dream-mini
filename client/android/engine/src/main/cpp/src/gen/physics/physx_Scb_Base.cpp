@@ -16,6 +16,7 @@ physx::Scb::Base::Base()
 {
 }
 
+// ---- destroy @ 0x012ec7c0
 void physx::Scb::Base::destroy()
 {
   const unsigned int state = mCtrlFlags >> 30;

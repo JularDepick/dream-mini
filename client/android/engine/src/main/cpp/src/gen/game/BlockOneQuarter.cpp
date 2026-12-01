@@ -32,9 +32,10 @@ void BlockOneQuarter::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*, Ogre
 {
 }
 
+// ---- hasContainer @ 006d0f38
 undefined4 BlockOneQuarter::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockOneQuarter::onBlockAdded(World*, WCoord const&)
@@ -45,9 +46,10 @@ void BlockOneQuarter::onBlockRemoved(World*, WCoord const&, int, int)
 {
 }
 
-uint BlockOneQuarter::canPutOntoPos(WorldProxy*, WCoord const&)
+// ---- canPutOntoPos @ 006d0f34
+uint BlockOneQuarter::canPutOntoPos(WorldProxy* arg1, WCoord const& arg2)
 {
-  return (uint)0;
+  return 1;
 }
 
 void BlockOneQuarter::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)

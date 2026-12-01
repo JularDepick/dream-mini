@@ -3,6 +3,10 @@
 // 指针槽口径: 4 字节槽值原样返回 (不在本层解侧表), 与 Cm::RenderBuffer 同口径.
 #include "gen/physics/physx_Bp_BroadPhaseABP.h"
 
+#include "gen/physics/physx_ptr_slot.h"
+
+#include <stddef.h>
+
 physx::Bp::BroadPhaseABP::BroadPhaseABP()
 {
 }
@@ -125,9 +129,10 @@ void physx::Bp::BroadPhaseABP::addObjects(physx::Bp::BroadPhaseUpdateData const&
 {
 }
 
+// ---- getCurrentNbPairs @ 0x013124d4 ----
 undefined4 physx::Bp::BroadPhaseABP::getCurrentNbPairs()
 {
-  return (undefined4)0;
+  return *reinterpret_cast<const unsigned int*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mABP)) + 0x15c);
 }
 
 undefined4 physx::Bp::BroadPhaseABP::postUpdate()
@@ -139,8 +144,10 @@ void physx::Bp::BroadPhaseABP::removeObjects(physx::Bp::BroadPhaseUpdateData con
 {
 }
 
-void physx::Bp::BroadPhaseABP::setScratchAllocator(physx::PxcScratchAllocator*)
+// ---- setScratchAllocator @ 0x013124e0 ----
+void physx::Bp::BroadPhaseABP::setScratchAllocator(physx::PxcScratchAllocator* allocator)
 {
+  *reinterpret_cast<unsigned int*>(physx_rt::ptrSlotGet(mABP)) = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(allocator));
 }
 
 void physx::Bp::BroadPhaseABP::setUpdateData(physx::Bp::BroadPhaseUpdateData const&)

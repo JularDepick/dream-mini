@@ -115,7 +115,8 @@ public:
   unsigned char _pad_0244[132];
   float f02c8_f32;  // certain
   unsigned int f02cc_u32;  // certain
-  unsigned char _pad_02d0[8];
+  unsigned int f02d0_u32;  // 真字段: 反编译体访问 0x2d0
+  unsigned int f02d4_u32;  // 真字段: 反编译体访问 0x2d4
   float f02d8_f32;  // guess
   float f02dc_f32;  // guess
 };

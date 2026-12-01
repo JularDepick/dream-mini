@@ -27,8 +27,10 @@ void AIBegEx::start()
 {
 }
 
+// ---- reset @ 006a4a78
 void AIBegEx::reset()
 {
+  return;
 }
 
 void AIBegEx::update()

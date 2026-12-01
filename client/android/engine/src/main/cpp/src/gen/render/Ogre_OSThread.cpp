@@ -33,10 +33,12 @@ void Ogre::OSThread::_onThreadEnd()
   // 原库空实现.
 }
 
+// ---- getClassName @ 00e9c60c ----
+// 反汇编: ldr r0,[pc,#4] 池字 0x00bd11e6 / add r0,pc -> 指向镜像 0x01a6d7f8 处的 "OSThread".
 int Ogre::OSThread::getClassName()
 
 {
-  return (int)0;
+  return (int)(intptr_t) "OSThread";
 }
 
 void Ogre::OSThread::shutdown()

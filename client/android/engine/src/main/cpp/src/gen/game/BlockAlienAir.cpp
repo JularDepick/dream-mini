@@ -15,14 +15,16 @@ int BlockAlienAir::getClassName() const
   return (int)0;
 }
 
+// ---- isSolid @ 006c2d68
 undefined4 BlockAlienAir::isSolid()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- isAir @ 006c2d6c
 undefined4 BlockAlienAir::isAir()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 int * BlockAlienAir::newObject()

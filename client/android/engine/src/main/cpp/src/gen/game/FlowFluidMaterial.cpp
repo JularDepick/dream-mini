@@ -23,9 +23,10 @@ void FlowFluidMaterial::onBlockAdded(World*, WCoord const&)
 {
 }
 
+// ---- isFlowMaterial @ 00dae444
 undefined4 FlowFluidMaterial::isFlowMaterial()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 uint FlowFluidMaterial::blockBlocksFlow(World*, WCoord const&)

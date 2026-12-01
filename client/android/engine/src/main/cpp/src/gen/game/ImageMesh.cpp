@@ -32,13 +32,16 @@ void ImageMesh::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 {
 }
 
-void ImageMesh::setOverlay(int)
+// ---- setOverlay @ 00b0346c
+void ImageMesh::setOverlay(int arg1)
 {
+  return;
 }
 
+// ---- getModelType @ 00b03468
 undefined4 ImageMesh::getModelType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void ImageMesh_subvt1::printMemStat(_cg_ph_sFILE*)

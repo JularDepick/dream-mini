@@ -22,14 +22,14 @@ public:
   // ---- non-virtual member functions ----
   undefined4 kickTargetBlock();  // 0x006b3b40
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[4];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
   unsigned int f0008_ptr;  // high
   unsigned int f000c_u32;  // high
   unsigned int f0010_u32;  // high
   unsigned int f0014_u32;  // high
   unsigned int f0018_u32;  // high
   unsigned int f001c_u32;  // high
-  unsigned char _pad_0020[4];
+  unsigned int f0020_u32;  // 真字段: 反编译体访问 0x20
   unsigned int f0024_u32;  // high
   unsigned char _pad_0028[1];
   unsigned char f0029_u8;  // guess

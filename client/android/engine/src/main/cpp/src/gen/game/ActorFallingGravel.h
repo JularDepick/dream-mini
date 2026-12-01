@@ -30,7 +30,9 @@ public:
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[20];
   unsigned int f0018_u32;  // guess
-  unsigned char _pad_001c[140];
+  unsigned char _pad_001c[85];
+  unsigned char f0071_u8;  // 真字段: 反编译体访问 0x71
+  unsigned char _pad_0072[54];
   unsigned int f00a8_ptr;  // certain
   unsigned char _pad_00ac[268];
   unsigned int f01b8_ptr;  // certain

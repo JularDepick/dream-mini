@@ -1268,7 +1268,7 @@ void ClientLiving::doActualItemSkillAttack(uintptr_t p1, uintptr_t v2, int n3) {
   uint8_t uStack_4b;
   uint32_t uStack_28;
 
-  if ((__b_p1 != 0) && (iVar1 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0xb4)))(__b_p1), iVar1 == 0)) {
+  if ((__b_p1 != 0) && (iVar1 = ((ClientActor *)__b_p1)->isDead(), iVar1 == 0)) {
     iVar1 = __fldd((uintptr_t)__b_p1, 0);
     if (*(FnPtr_t *)(iVar1 + 0x44) != *(FnPtr_t *)(iRam00d63678 + 0xd635b0)) {
       iVar1 = ((FnPtr_t)(*(void **)(iVar1 + 0x44)))(__b_p1);
@@ -1295,7 +1295,7 @@ void ClientLiving::doActualItemSkillAttack(uintptr_t p1, uintptr_t v2, int n3) {
     }
     uStack_28 = __dynamic_cast(this,*(uint32_t *)(iRam00d6367c + 0xd6360c),
                                *(uint32_t *)(iRam00d63680 + 0xd63610),0);
-    ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x70)))(__b_p1,&uStack_5c,this);
+    ((ClientActor *)__b_p1)->attackedFrom((uintptr_t)(&uStack_5c), (uintptr_t)(this));
   }
   return;
 }

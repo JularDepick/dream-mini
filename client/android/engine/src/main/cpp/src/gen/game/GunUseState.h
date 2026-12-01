@@ -39,7 +39,8 @@ public:
   unsigned char f0040_u8;  // guess
   unsigned char _pad_0041[3];
   unsigned int f0044_u32;  // certain
-  unsigned char _pad_0048[4];  // tail to sizeof
+  unsigned char f0048_u8;  // 真字段: 反编译体访问 0x48
+  unsigned char _pad_0049[3];  // tail to sizeof
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

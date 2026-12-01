@@ -29,11 +29,16 @@ public:
   void onAttackActor(ClientActor*);  // 0x00d61c54
   int * shootImpulseAuto(int, World*, WCoord const&, Ogre::Vector3 const&, float, float, long long);  // 0x00d61404
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[140];
+  unsigned char _pad_0004[107];
+  unsigned char f006f_u8;  // 真字段: 反编译体访问 0x6f
+  unsigned char _pad_0070[32];
   unsigned int f0090_ptr;  // high
   unsigned char _pad_0094[20];
   unsigned int f00a8_u32;  // high
-  unsigned char _pad_00ac[272];
+  unsigned char _pad_00ac[108];
+  unsigned int f0118_u32;  // 真字段: 反编译体访问 0x118
+  unsigned int f011c_u32;  // 真字段: 反编译体访问 0x11c
+  unsigned char _pad_0120[156];
   unsigned char f01bc_u8;  // guess
   unsigned char _pad_01bd[3];
   unsigned int f01c0_u32;  // guess
@@ -42,9 +47,11 @@ public:
   unsigned int f01cc_u32;  // guess
   unsigned int f01d0_u32;  // guess
   unsigned int f01d4_u32;  // guess
-  unsigned char _pad_01d8[4];
+  unsigned int f01d8_u32;  // 真字段: 反编译体访问 0x1d8
   unsigned char f01dc_u8;  // high
-  unsigned char _pad_01dd[23];
+  unsigned char _pad_01dd[7];
+  unsigned int f01e4_u32;  // 真字段: 反编译体访问 0x1e4
+  unsigned char _pad_01e8[12];
   unsigned int f01f4_ptr;  // high
   unsigned int f01f8_u32;  // high
   unsigned int f01fc_u32;  // high

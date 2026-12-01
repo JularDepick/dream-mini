@@ -72,9 +72,10 @@ void google::protobuf::internal::GetEmptyString()
 {
 }
 
+// ---- Infinity @ 0x01663c60 (反证实字: 0x7ff0000000000000)
 undefined8 google::protobuf::internal::Infinity()
 {
-  return (undefined8)0;
+  return 0x7ff0000000000000ULL;
 }
 
 void google::protobuf::internal::InitEmptyString()
@@ -121,9 +122,10 @@ void google::protobuf::internal::MemoryBarrier()
 {
 }
 
+// ---- NaN @ 0x01663c70 (反证实字: 0x7ff8000000000000)
 undefined8 google::protobuf::internal::NaN()
 {
-  return (undefined8)0;
+  return 0x7ff8000000000000ULL;
 }
 
 undefined4 google::protobuf::internal::NameOfEnum(google::protobuf::EnumDescriptor const*, int)

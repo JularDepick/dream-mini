@@ -14,9 +14,10 @@ void BlockRadioBase::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
 }
 
+// ---- hasContainer @ 00da5758
 undefined4 BlockRadioBase::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockRadioBase::createContainer(World*, WCoord const&)
@@ -45,38 +46,44 @@ undefined4 BlockRadioBase::onTrigger(World*, WCoord const&, DirectionType, Clien
   return (undefined4)0;
 }
 
-undefined4 BlockRadioBase::convertDataByRotate(int, int)
+// ---- convertDataByRotate @ 00da5770
+undefined4 BlockRadioBase::convertDataByRotate(int arg1, int arg2)
 {
-  return (undefined4)0;
+  return arg1;
 }
 
-undefined4 BlockRadioBase::getTickRate(int)
+// ---- getTickRate @ 00da575c
+undefined4 BlockRadioBase::getTickRate(int arg1)
 {
-  return (undefined4)0;
+  return 2;
 }
 
 void BlockRadioBase::updateOnNeighborChange(World*, WCoord const&, int)
 {
 }
 
-undefined4 BlockRadioBase::getDelayTicks(int)
+// ---- getDelayTicks @ 00da5760
+undefined4 BlockRadioBase::getDelayTicks(int arg1)
 {
-  return (undefined4)0;
+  return 2;
 }
 
+// ---- getActiveID @ 00da5764
 undefined4 BlockRadioBase::getActiveID()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xc));
 }
 
+// ---- getIdleID @ 00da5768
 undefined4 BlockRadioBase::getIdleID()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xc));
 }
 
+// ---- getNumSwitch @ 00da576c
 undefined4 BlockRadioBase::getNumSwitch()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined4 BlockRadioBase::readOldPower(World*, WCoord const&)

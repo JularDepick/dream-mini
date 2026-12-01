@@ -135,7 +135,7 @@ void ActorGhost::load(uintptr_t p1, int n2) {
      (uVar3 = (uint)((uint16_t *)(uintptr_t)((intptr_t)__b_p1 - __fldd((uintptr_t)__b_p1, 0)))[3], uVar3 != 0)) {
     uVar1 = *(uint32_t *)(uintptr_t)((intptr_t)__b_p1 + uVar3);
   }
-  ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x2d4)))(this,uVar1);
+  this->init((int)(uVar1));
   iVar2 = 0;
   if (4 < *(uint16_t *)(uintptr_t)((intptr_t)__b_p1 - __fldd((uintptr_t)__b_p1, 0))) {
     uVar3 = (uint)((uint16_t *)(uintptr_t)((intptr_t)__b_p1 - __fldd((uintptr_t)__b_p1, 0)))[2];

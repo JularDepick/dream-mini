@@ -6,6 +6,7 @@
 #include "gen/net/netrt_compress_bridge.h"
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
 
 // ---- BitStream @ 0101115c
 RakNet::BitStream::BitStream()
@@ -348,7 +349,7 @@ void RakNet::BitStream::PadWithZeroToByteLength(unsigned int n1)
 }
 
 // ---- PrintBits @ 01011a50
-void RakNet::BitStream::PrintBits()
+void RakNet::BitStream::PrintBits(char* p1)
 {
   uintptr_t x1 = 0;
   uint32_t uVar1 = 0;
@@ -462,18 +463,16 @@ void RakNet::BitStream::PrintBits()
 }
 
 // ---- PrintBits @ 01011bc8
-void RakNet::BitStream::PrintBits(char* p1)
+// 原库: 栈上 0x800 字节缓冲, 调 this->PrintBits(char*) 填缓冲, 再 printf("%s", buf).
+void RakNet::BitStream::PrintBits()
 {
-  int32_t iVar1 = 0;
-  uint8_t auStack_88[32];
-  iVar1 = __unres() + 0x80;
-  __unres(((uintptr_t)this),((uintptr_t)auStack_88) + __unres() + 0x80);
-  __unres(__unres() + 0x1011bdc,((uintptr_t)auStack_88) + iVar1);
-  return;
+  char buf[0x800];
+  this->PrintBits(buf);
+  printf("%s", buf);
 }
 
 // ---- PrintHex @ 01011bf0
-void RakNet::BitStream::PrintHex()
+void RakNet::BitStream::PrintHex(char* p1)
 {
   uintptr_t x1 = 0;
   uintptr_t x2 = 0;
@@ -493,37 +492,28 @@ void RakNet::BitStream::PrintHex()
 }
 
 // ---- PrintHex @ 01011c28
-void RakNet::BitStream::PrintHex(char* p1)
+// 同 PrintBits: 0x800 字节栈缓冲 + this->PrintHex(char*) + printf("%s", buf).
+void RakNet::BitStream::PrintHex()
 {
-  int32_t iVar1 = 0;
-  uint8_t auStack_88[32];
-  iVar1 = __unres() + 0x80;
-  __unres(((uintptr_t)this),((uintptr_t)auStack_88) + __unres() + 0x80);
-  __unres(__unres() + 0x1011c3c,((uintptr_t)auStack_88) + iVar1);
-  return;
+  char buf[0x800];
+  this->PrintHex(buf);
+  printf("%s", buf);
 }
 
 // ---- Read @ 010113c8
 // 头文件按地址声明为 Read(char*, unsigned int); 旧体形参串位成 Read(BitStream&), 这里更正.
 undefined4 RakNet::BitStream::Read(char *p1, unsigned int n2)
 {
-  uintptr_t x2 = 0;
-  uintptr_t x3 = 0;
-  uint32_t uVar1 = 0;
-  uint32_t uVar2 = 0;
-  uVar2 = this->f0008_u32;
-  if ((uVar2 & 7) == 0) {
-  uVar1 = 0;
-  if (x2 * 8 + uVar2 <= this->f0000_u32) {
-  __unres(p1,(uVar2 >> 3) + (uint32_t)this->dataPtr());
-  uVar1 = 1;
-  this->f0008_u32 = x2 * 8 + this->f0008_u32;
+  uint32_t bit = this->f0008_u32;
+  if ((bit & 7) == 0) {
+    if (((uint32_t)n2 << 3) + bit <= this->f0000_u32) {
+      ::memcpy(p1, (void *)(uintptr_t)((bit >> 3) + this->dataPtr()), n2);
+      this->f0008_u32 = ((uint32_t)n2 << 3) + bit;
+      return 1;
+    }
+    return 0;
   }
-  }
-  else {
-  uVar1 = __unres(((uintptr_t)this),p1,x2 << 3,1,x3);
-  }
-  return uVar1;
+  return this->ReadBits((unsigned char *)p1, (uint32_t)n2 << 3, true);
 }
 
 // ---- Read @ 01011698
@@ -854,17 +844,14 @@ void RakNet::BitStream::ReverseBytesInPlace(unsigned char* p1, unsigned int n2)
 }
 
 // ---- SerializeFloat16 @ 010122b8
-void RakNet::BitStream::SerializeFloat16(bool b1, float& p2, float f3, float f4)
+undefined4 RakNet::BitStream::SerializeFloat16(bool b1, float &p2, float f3, float f4)
 {
-  uint32_t uVar1 = 0;
-  if (b1 == 0) {
-  uVar1 = __unres(((uintptr_t)this),p2,f3,f4);
+  // 0x010122b8: b1 假走读回 p2; 真则把 p2 按 [f3,f4] 量化写入, 恒返回 1.
+  if (!b1) {
+    return (undefined4)this->ReadFloat16(p2, f3, f4);
   }
-  else {
-// 编译降级: __unres(((uintptr_t)this),*p2,f3,f4,f3);
-  uVar1 = 1;
-  }
-  return;
+  this->WriteFloat16(p2, f3, f4);
+  return 1;
 }
 
 // ---- SetData @ 01011304

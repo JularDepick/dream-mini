@@ -54,9 +54,16 @@ public:
   void unsetFocus();  // 0x00d7f084
   void updateVehiclePhysic(_cg_tmpl_std_vector_Ogre_VehicleCreateMesh_std_allocator_Ogre_VehicleCreateMesh_const, _cg_tmpl_std_vector_Ogre_VehicleCreateParam_std_allocator_Ogre_VehicleCreateParam, _cg_tmpl_std_vector_Ogre_JointCreateParam_std_allocator_Ogre_JointCreateParam, _cg_tmpl_std_vector_Ogre_DynamicCreateParam_std_allocator_Ogre_DynamicCreateParam, _cg_tmpl_std_vector_VehicleRopeNode_std_allocator_VehicleRopeNode);  // 0x00d857d0
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[28];
+  unsigned char _pad_0004[8];
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
+  unsigned int f0010_u32;  // 真字段: 反编译体访问 0x10
+  unsigned char _pad_0014[12];
   // f0020_unknown: width unknown (guess)
-  unsigned char _pad_0020[80];
+  unsigned char _pad_0020[28];
+  unsigned int f003c_u32;  // 真字段: 反编译体访问 0x3c
+  unsigned int f0040_u32;  // 真字段: 反编译体访问 0x40
+  unsigned int f0044_u32;  // 真字段: 反编译体访问 0x44
+  unsigned char _pad_0048[40];
   // f0070_unknown: width unknown (guess)
   unsigned char _pad_0070[6];
   // f0076_unknown: width unknown (guess)
@@ -76,7 +83,8 @@ public:
   unsigned char _pad_0098[8];
   unsigned int f00a0_ptr;  // high
   unsigned int f00a4_ptr;  // high
-  unsigned char _pad_00a8[44];
+  unsigned char f00a8_u8;  // 真字段: 反编译体访问 0xa8
+  unsigned char _pad_00a9[43];
   unsigned int f00d4_u32;  // guess
   unsigned int f00d8_u32;  // guess
   unsigned int f00dc_u32;  // guess
@@ -89,14 +97,14 @@ public:
   unsigned int f01a4_u32;  // high
   unsigned int f01a8_u32;  // high
   unsigned int f01ac_u32;  // high
-  unsigned char _pad_01b0[4];
+  unsigned int f01b0_u32;  // 真字段: 反编译体访问 0x1b0
   unsigned int f01b4_u32;  // high
   unsigned int f01b8_u32;  // high
-  unsigned char _pad_01bc[4];
+  unsigned int f01bc_u32;  // 真字段: 反编译体访问 0x1bc
   // f01c0_unknown: width unknown (guess)
   unsigned char _pad_01c0[4];
   // f01c4_unknown: width unknown (guess)
-  unsigned char _pad_01c4[4];
+  unsigned int f01c4_u32;  // 真字段: 反编译体访问 0x1c4
   unsigned int f01c8_u32;  // high
   unsigned int f01cc_u32;  // guess
   unsigned int f01d0_u32;  // guess
@@ -104,29 +112,31 @@ public:
   // f01d8_unknown: width unknown (guess)
   unsigned char _pad_01d8[4];
   // f01dc_unknown: width unknown (guess)
-  unsigned char _pad_01dc[4];
+  unsigned int f01dc_u32;  // 真字段: 反编译体访问 0x1dc
   unsigned int f01e0_u32;  // high
   unsigned int f01e4_u32;  // guess
   unsigned int f01e8_u32;  // guess
   unsigned int f01ec_u32;  // guess
   unsigned int f01f0_u32;  // guess
-  unsigned char _pad_01f4[8];
+  unsigned int f01f4_u32;  // 真字段: 反编译体访问 0x1f4
+  unsigned int f01f8_u32;  // 真字段: 反编译体访问 0x1f8
   unsigned int f01fc_u32;  // high
   unsigned int f0200_u32;  // guess
-  unsigned char _pad_0204[4];
+  unsigned int f0204_u32;  // 真字段: 反编译体访问 0x204
   unsigned int f0208_u32;  // high
   unsigned int f020c_u32;  // high
-  unsigned char _pad_0210[4];
+  unsigned int f0210_u32;  // 真字段: 反编译体访问 0x210
   unsigned int f0214_u32;  // high
   unsigned int f0218_u32;  // high
-  unsigned char _pad_021c[8];
+  unsigned int f021c_u32;  // 真字段: 反编译体访问 0x21c
+  unsigned int f0220_u32;  // 真字段: 反编译体访问 0x220
   unsigned int f0224_u32;  // high
   unsigned int f0228_u32;  // high
   unsigned int f022c_u32;  // high
-  unsigned char _pad_0230[4];
+  unsigned int f0230_u32;  // 真字段: 反编译体访问 0x230
   unsigned int f0234_u32;  // high
   unsigned int f0238_u32;  // high
-  unsigned char _pad_023c[4];
+  unsigned int f023c_u32;  // 真字段: 反编译体访问 0x23c
   // f0240_unknown: width unknown (guess)
   unsigned char _pad_0240[5];
   unsigned char f0245_u8;  // high

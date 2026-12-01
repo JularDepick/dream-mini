@@ -40,9 +40,11 @@ public:
   unsigned int f0148_u32;  // guess
   unsigned int f014c_u32;  // high
   // f0150_unknown: width unknown (guess)
-  unsigned char _pad_0150[8];
+  unsigned char _pad_0150[4];
+  unsigned int f0154_u32;  // 真字段: 反编译体访问 0x154
   unsigned int f0158_u32;  // high
-  unsigned char _pad_015c[8];
+  unsigned int f015c_u32;  // 真字段: 反编译体访问 0x15c
+  unsigned int f0160_u32;  // 真字段: 反编译体访问 0x160
   unsigned int f0164_u32;  // guess
   unsigned short f0168_u16;  // high
   unsigned char _pad_016a[1];

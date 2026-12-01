@@ -774,11 +774,8 @@ void HttpFileUpDownMgr::release()
 // ---- setDownloadSpeed @ 0084caac
 void HttpFileUpDownMgr::setDownloadSpeed(int n1)
 {
-  uintptr_t x2 = 0;
-  uintptr_t x3 = 0;
-  __unres(__unres() + 0x84caba,99,2,x3,x3);
-  __unres(__unres() + 0x84cac6,n1);
-  __nf<uint32_t>(this, 0x3c) = n1;
+  LogLocal("setDownloadSpeed=[%d]", n1);
+  __nf<uint32_t>(this, 0x3c) = (uint32_t)n1;
   return;
 }
 

@@ -23,9 +23,17 @@ public:
   void undoredo(bool);  // 0x00fce00c
   // ---- fields (offset / type / confidence), from struct-extract ----
   // f0004_unknown: width unknown (guess)
-  unsigned char _pad_0004[20];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
+  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
+  unsigned int f0010_u32;  // 真字段: 反编译体访问 0x10
+  unsigned int f0014_u32;  // 真字段: 反编译体访问 0x14
   // f0018_unknown: width unknown (guess)
-  unsigned char _pad_0018[20];  // tail to sizeof
+  unsigned int f0018_u32;  // 真字段: 反编译体访问 0x18
+  unsigned int f001c_u32;  // 真字段: 反编译体访问 0x1c
+  unsigned int f0020_u32;  // 真字段: 反编译体访问 0x20
+  unsigned int f0024_u32;  // 真字段: 反编译体访问 0x24
+  unsigned int f0028_u32;  // 真字段: 反编译体访问 0x28  // tail to sizeof
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

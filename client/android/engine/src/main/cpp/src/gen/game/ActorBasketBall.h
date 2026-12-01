@@ -57,7 +57,10 @@ public:
   undefined4 tryBlockShotBall(ClientPlayer*);  // 0x00cd0774
   undefined1 tryCatchBall(ClientPlayer*);  // 0x00ccdbe8
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[52];
+  unsigned char _pad_0004[4];
+  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
+  unsigned char _pad_0010[40];
   // f0038_unknown: width unknown (guess)
   unsigned char _pad_0038[62];
   unsigned char f0076_u8;  // certain
@@ -92,7 +95,7 @@ public:
   unsigned int f01e4_u32;  // certain
   unsigned int f01e8_u32;  // certain
   unsigned int f01ec_u32;  // certain
-  unsigned char _pad_01f0[4];
+  unsigned int f01f0_u32;  // 真字段: 反编译体访问 0x1f0
   unsigned int f01f4_u32;  // guess
   unsigned int f01f8_u32;  // certain
   unsigned int f01fc_u32;  // certain

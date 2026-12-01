@@ -11,6 +11,7 @@ Ogre::ParticleEmitterData::~ParticleEmitterData()
 {
 }
 
+// ---- getRTTI @ 0x00e666f0
 Ogre::RuntimeClass const* Ogre::ParticleEmitterData::getRTTI() const
 {
   return &Ogre::ParticleEmitterData::m_RTTI;

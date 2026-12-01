@@ -23,9 +23,10 @@ void AIBananaFanTamed::continueRun()
 {
 }
 
+// ---- isInterruptible @ 006a440c
 undefined4 AIBananaFanTamed::isInterruptible()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void AIBananaFanTamed::start()
@@ -40,9 +41,10 @@ void AIBananaFanTamed::update()
 {
 }
 
+// ---- getMotionType @ 006a4410
 undefined4 AIBananaFanTamed::getMotionType()
 {
-  return (undefined4)0;
+  return 0x13;
 }
 
 static_assert(sizeof(AIBananaFanTamed_layout32) == 48, "sizeof mismatch for AIBananaFanTamed");

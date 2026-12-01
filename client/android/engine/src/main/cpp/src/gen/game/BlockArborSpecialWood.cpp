@@ -15,9 +15,10 @@ int BlockArborSpecialWood::getClassName() const
   return (int)0;
 }
 
+// ---- getTickRandomly @ 00d91be0
 undefined4 BlockArborSpecialWood::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockArborSpecialWood::blockTick(World*, WCoord const&)

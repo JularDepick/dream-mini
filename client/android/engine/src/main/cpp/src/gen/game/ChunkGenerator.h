@@ -42,7 +42,8 @@ public:
   unsigned int f0008_u32;  // high
   unsigned int f000c_u32;  // high
   // f0010_unknown: width unknown (guess)
-  unsigned char _pad_0010[8];
+  unsigned int f0010_u32;  // 真字段: 反编译体访问 0x10
+  unsigned int f0014_u32;  // 真字段: 反编译体访问 0x14
   unsigned int f0018_u32;  // high
   unsigned int f001c_u32;  // high
   unsigned int f0020_u32;  // high

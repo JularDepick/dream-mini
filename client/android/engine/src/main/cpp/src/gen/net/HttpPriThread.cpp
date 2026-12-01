@@ -2,6 +2,7 @@
 // class: HttpPriThread
 #include "gen/net/HttpPriThread.h"
 #include "gen/net/netrt.h"
+#include "gen/net/netrt_string_cow.h"
 
 // ---- HttpPriThread @ 0084e908
 HttpPriThread::HttpPriThread()
@@ -279,12 +280,13 @@ void HttpPriThread::addTask(HttpDownloadTask* p1)
 }
 
 // ---- setThreadName @ 0084e134
-void HttpPriThread::setThreadName(char const* p1)
+// 原库: strlen(形参) 后调 0x00a37b14 (旧 ABI string 的 assign(const char*, size_t)),
+// 目标槽 this+0x48.
+void HttpPriThread::setThreadName(char const *p1)
 {
-  uint32_t uVar1 = 0;
-  uVar1 = __unres(p1);
-  __unres(((uintptr_t)((uintptr_t)this) + 72),p1,uVar1);
-  return;
+  netrt::cow::assign_range(
+      reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x48),
+      p1, (uint32_t)strlen(p1));
 }
 
 // ---- start_next @ 0084e150

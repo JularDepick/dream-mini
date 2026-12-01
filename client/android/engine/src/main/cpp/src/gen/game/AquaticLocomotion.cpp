@@ -85,9 +85,10 @@ undefined4 * AquaticLocomotion::flee(WCoord const&)
   return 0;
 }
 
-undefined4 AquaticLocomotion::getGravityFactor(bool)
+// ---- getGravityFactor @ 00d4de38
+undefined4 AquaticLocomotion::getGravityFactor(bool arg1)
 {
-  return (undefined4)0;
+  return 0x3f800000;
 }
 
 void AquaticLocomotion::moveEntityWithDirection()
@@ -113,9 +114,10 @@ undefined4 * AquaticLocomotion::surfaceAvoidance()
   return 0;
 }
 
+// ---- updateMoveTarget @ 00d4de34
 undefined4 AquaticLocomotion::updateMoveTarget()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 static_assert(sizeof(AquaticLocomotion_layout32) == 384, "sizeof mismatch for AquaticLocomotion");

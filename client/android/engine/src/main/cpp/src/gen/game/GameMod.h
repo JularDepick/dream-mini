@@ -384,13 +384,21 @@ public:
   unsigned int f04f8_u32;  // guess
   unsigned char _pad_04fc[12];
   // f0508_unknown: width unknown (guess)
-  unsigned char _pad_0508[24];
+  unsigned char _pad_0508[8];
+  unsigned int f0510_u32;  // 真字段: 反编译体访问 0x510
+  unsigned char _pad_0514[12];
   // f0520_unknown: width unknown (guess)
-  unsigned char _pad_0520[24];
+  unsigned char _pad_0520[8];
+  unsigned int f0528_u32;  // 真字段: 反编译体访问 0x528
+  unsigned char _pad_052c[12];
   // f0538_unknown: width unknown (guess)
-  unsigned char _pad_0538[24];
+  unsigned char _pad_0538[8];
+  unsigned int f0540_u32;  // 真字段: 反编译体访问 0x540
+  unsigned char _pad_0544[12];
   // f0550_unknown: width unknown (guess)
-  unsigned char _pad_0550[24];
+  unsigned char _pad_0550[8];
+  unsigned int f0558_u32;  // 真字段: 反编译体访问 0x558
+  unsigned char _pad_055c[12];
   // f0568_unknown: width unknown (guess)
   unsigned char _pad_0568[8];
   unsigned int f0570_u32;  // high

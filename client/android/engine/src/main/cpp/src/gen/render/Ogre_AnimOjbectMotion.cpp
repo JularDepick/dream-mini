@@ -79,6 +79,7 @@ void AnimOjbectMotion::EndObject(Ogre::Entity* entity)
   mState = 2;
 }
 
+// ---- StopObject @ 0x00eca728
 void AnimOjbectMotion::StopObject(Ogre::Entity* entity)
 {
   as_entity(entity)->stopAnim((int)anim_name(this));

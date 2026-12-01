@@ -41,7 +41,7 @@ public:
   bool isConnected();  // 0x00850c08
   undefined4 isProxyOnly(int);  // 0x00850878
   undefined1 isServerRoom(int);  // 0x008507c0
-  void joinRentRoom(char const*, char const*);  // 0x00850c64
+  int joinRentRoom(char const*, char const*);  // 0x00850c64
   uint joinRoom(int, int, char const*, int);  // 0x00860350
   void leaveRoom(int, int);  // 0x00854058
   void onGameEvent(GameEvent*);  // 0x0085dccc

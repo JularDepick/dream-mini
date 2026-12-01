@@ -36,7 +36,8 @@ public:
   void updateSectionDirtyLights(int, Section*, unsigned int, bool&);  // 0x009c828c
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_ptr;  // certain
-  unsigned char _pad_0008[4];
+  unsigned char f0008_u8;  // 真字段: 反编译体访问 0x8
+  unsigned char _pad_0009[3];
   unsigned int f000c_u32;  // certain
   unsigned int f0010_u32;  // certain
   unsigned int f0014_ptr;  // certain

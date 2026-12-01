@@ -46,14 +46,16 @@ public:
   void SetTextColor(int, int, int);  // 0x00f0d7e4
   void SetTextColor(unsigned int);  // 0x00f0d9bc
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[36];
+  unsigned char _pad_0004[1];
+  unsigned char f0005_u8;  // 真字段: 反编译体访问 0x5
+  unsigned char _pad_0006[34];
   // f0028_unknown: width unknown (guess)
   unsigned char _pad_0028[1];
   unsigned char f0029_u8;  // guess
   unsigned char _pad_002a[1];
   // f002b_unknown: width unknown (guess)
   unsigned char _pad_002b[1];
-  unsigned char _pad_002c[4];
+  unsigned int f002c_u32;  // 真字段: 反编译体访问 0x2c
   unsigned int f0030_u32;  // high
   unsigned char _pad_0034[4];
   unsigned int f0038_u32;  // high
@@ -84,9 +86,9 @@ public:
   unsigned int f00b0_u32;  // guess
   unsigned int f00b4_u32;  // high
   // f00b8_unknown: width unknown (guess)
-  unsigned char _pad_00b8[4];
+  unsigned int f00b8_u32;  // 真字段: 反编译体访问 0xb8
   // f00bc_unknown: width unknown (guess)
-  unsigned char _pad_00bc[4];
+  unsigned int f00bc_u32;  // 真字段: 反编译体访问 0xbc
   unsigned int f00c0_u32;  // guess
   unsigned int f00c4_u32;  // high
   unsigned int f00c8_u32;  // high

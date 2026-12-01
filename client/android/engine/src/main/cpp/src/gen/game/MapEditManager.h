@@ -103,7 +103,13 @@ public:
   unsigned int f0080_u32;  // certain
   unsigned int f0084_u32;  // certain
   unsigned int f0088_u32;  // certain
-  unsigned char _pad_008c[48];  // 0x008c..0x00bb
+  unsigned char _pad_008c[4];
+  unsigned int f0090_u32;  // 真字段: 反编译体访问 0x90
+  unsigned int f0094_u32;  // 真字段: 反编译体访问 0x94
+  unsigned int f0098_u32;  // 真字段: 反编译体访问 0x98
+  unsigned char _pad_009c[17];
+  unsigned char f00ad_u8;  // 真字段: 反编译体访问 0xad
+  unsigned char _pad_00ae[14];  // 0x008c..0x00bb
   int f00bc_i32;  // 0x00bc 宽 4
 };
 

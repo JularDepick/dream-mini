@@ -1,6 +1,10 @@
 // class: physx::PxVehicleNoDrive
 #include "gen/physics/physx_PxVehicleNoDrive.h"
 
+#include "gen/physics/physx_ptr_slot.h"
+
+#include <stddef.h>
+
 physx::PxVehicleNoDrive::PxVehicleNoDrive()
 {
 }
@@ -66,19 +70,22 @@ void physx::PxVehicleNoDrive::getBinaryMetaData(physx::PxOutputStream&)
 {
 }
 
-undefined4 physx::PxVehicleNoDrive::getBrakeTorque(unsigned int)
+// ---- getBrakeTorque @ 0x013f95d8 ----
+undefined4 physx::PxVehicleNoDrive::getBrakeTorque(unsigned int id)
 {
-  return (undefined4)0;
+  return *reinterpret_cast<const unsigned int*>(static_cast<const float*>(physx_rt::ptrSlotGet(mBrakeTorques)) + id);
 }
 
-undefined4 physx::PxVehicleNoDrive::getDriveTorque(unsigned int)
+// ---- getDriveTorque @ 0x013f95e4 ----
+undefined4 physx::PxVehicleNoDrive::getDriveTorque(unsigned int id)
 {
-  return (undefined4)0;
+  return *reinterpret_cast<const unsigned int*>(static_cast<const float*>(physx_rt::ptrSlotGet(mDriveTorques)) + id);
 }
 
-undefined4 physx::PxVehicleNoDrive::getSteerAngle(unsigned int)
+// ---- getSteerAngle @ 0x013f95f0 ----
+undefined4 physx::PxVehicleNoDrive::getSteerAngle(unsigned int id)
 {
-  return (undefined4)0;
+  return *reinterpret_cast<const unsigned int*>(static_cast<const float*>(physx_rt::ptrSlotGet(mSteerAngles)) + id);
 }
 
 void physx::PxVehicleNoDrive::importExtraData(physx::PxDeserializationContext&)
@@ -92,16 +99,22 @@ undefined4 physx::PxVehicleNoDrive::isValid()
   return 1;
 }
 
-void physx::PxVehicleNoDrive::setBrakeTorque(unsigned int, float)
+// ---- setBrakeTorque @ 0x013f95b4 ----
+void physx::PxVehicleNoDrive::setBrakeTorque(unsigned int id, float torque)
 {
+  static_cast<float*>(physx_rt::ptrSlotGet(mBrakeTorques))[id] = torque;
 }
 
-void physx::PxVehicleNoDrive::setDriveTorque(unsigned int, float)
+// ---- setDriveTorque @ 0x013f95c0 ----
+void physx::PxVehicleNoDrive::setDriveTorque(unsigned int id, float torque)
 {
+  static_cast<float*>(physx_rt::ptrSlotGet(mDriveTorques))[id] = torque;
 }
 
-void physx::PxVehicleNoDrive::setSteerAngle(unsigned int, float)
+// ---- setSteerAngle @ 0x013f95cc ----
+void physx::PxVehicleNoDrive::setSteerAngle(unsigned int id, float angle)
 {
+  static_cast<float*>(physx_rt::ptrSlotGet(mSteerAngles))[id] = angle;
 }
 
 void physx::PxVehicleNoDrive::setToRestState()

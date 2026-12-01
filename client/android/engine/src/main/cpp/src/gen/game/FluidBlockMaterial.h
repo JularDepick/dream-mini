@@ -50,7 +50,7 @@ public:
   void triggerLavaMixEffects(World*, WCoord const&);  // 0x00dad1e8
   void velocityToAddToEntity(World*, WCoord const&, Ogre::Vector3&);  // 0x00dadc54
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[4];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
   unsigned int f0008_u32;  // high
   unsigned int f000c_u32;  // high
   unsigned char _pad_0010[4];

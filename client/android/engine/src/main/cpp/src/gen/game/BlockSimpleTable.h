@@ -29,7 +29,8 @@ public:
   int * newObject();  // 0x006c3f54
   void rebuildTableBlocks(World*, WCoord const&, bool);  // 0x006e5664
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[8];
+  unsigned char _pad_0004[4];
+  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
   unsigned int f000c_u32;  // guess
 };
 

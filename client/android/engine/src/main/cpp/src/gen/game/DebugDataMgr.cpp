@@ -14,9 +14,10 @@ DebugDataMgr::~DebugDataMgr()
 {
 }
 
+// ---- IsDevBuild @ 00a34d48
 undefined4 DebugDataMgr::IsDevBuild()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void DebugDataMgr::closePanel()
@@ -90,8 +91,10 @@ void DebugDataMgr::renderUI()
 {
 }
 
-void DebugDataMgr::screenshot(int)
+// ---- screenshot @ 00a34c98
+void DebugDataMgr::screenshot(int arg1)
 {
+  return;
 }
 
 // ---- setDebugRenderer @ 00a34878

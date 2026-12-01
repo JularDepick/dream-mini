@@ -143,6 +143,7 @@ uint Ogre::PixelUtil::isValidExtent(unsigned int, unsigned int, unsigned int, Og
 }
 
 // ---- packColour#0 @ 00e78864
+// ---- packColour @ 0x00e78864
 void Ogre::PixelUtil::packColour(Ogre::ColourValue const& colour, Ogre::PixelFormat format, void* dest)
 
 {
@@ -160,6 +161,7 @@ void Ogre::PixelUtil::packColour(unsigned char, unsigned char, unsigned char, un
 }
 
 // ---- unpackColour#0 @ 00e79190
+// ---- unpackColour @ 0x00e79190
 void Ogre::PixelUtil::unpackColour(Ogre::ColourValue* colour, Ogre::PixelFormat format, void const* src)
 
 {

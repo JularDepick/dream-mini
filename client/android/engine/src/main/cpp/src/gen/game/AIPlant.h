@@ -38,7 +38,8 @@ public:
   unsigned int f0034_u32;  // certain
   unsigned int f0038_u32;  // high
   unsigned int f003c_u32;  // high
-  unsigned char _pad_0044[124];  // 0x0044..0x00bf
+  unsigned char _pad_0044[120];
+  unsigned int f00bc_u32;  // 真字段: 反编译体访问 0xbc  // 0x0044..0x00bf
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

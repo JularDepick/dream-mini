@@ -20,9 +20,13 @@ public:
   undefined4 UnSubscibe(IEventExcute*, unsigned short, unsigned char, unsigned long);  // 0x00e2616c
   // ---- fields (offset / type / confidence), from struct-extract ----
   // f0004_unknown: width unknown (guess)
-  unsigned char _pad_0004[4];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
   unsigned int f0008_u32;  // guess
-  unsigned char _pad_000c[20];  // 0x000c..0x001f
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
+  unsigned int f0010_u32;  // 真字段: 反编译体访问 0x10
+  unsigned int f0014_u32;  // 真字段: 反编译体访问 0x14
+  unsigned int f0018_u32;  // 真字段: 反编译体访问 0x18
+  unsigned int f001c_u32;  // 真字段: 反编译体访问 0x1c  // 0x000c..0x001f
   int f0020_i32;  // 0x0020 宽 4
 };
 

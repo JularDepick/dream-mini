@@ -18,6 +18,7 @@ Ogre::OnlyText3D::~OnlyText3D()
 {
 }
 
+// ---- getRTTI @ 0x00e46bdc
 Ogre::RuntimeClass const* Ogre::OnlyText3D::getRTTI() const
 
 {

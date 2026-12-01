@@ -57,7 +57,9 @@ public:
   unsigned char _pad_00b4[44];
   unsigned int f00e0_u32;  // high
   unsigned int f00e4_u32;  // high
-  unsigned char _pad_00e8[212];
+  unsigned char _pad_00e8[208];
+  unsigned char f01b8_u8;  // 真字段: 反编译体访问 0x1b8
+  unsigned char _pad_01b9[3];
   unsigned int f01bc_u32;  // certain
   unsigned int f01c0_u32;  // high
   unsigned char _pad_01c4[4];

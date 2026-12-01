@@ -23,8 +23,10 @@ void AIRideHorse::continueRun()
 {
 }
 
+// ---- start @ 006b942c
 void AIRideHorse::start()
 {
+  return;
 }
 
 // ---- reset @ 006b9430

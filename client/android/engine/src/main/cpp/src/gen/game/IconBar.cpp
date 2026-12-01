@@ -24,9 +24,10 @@ int IconBar::GetTypeName()
   return (int)0;
 }
 
+// ---- isFrame @ 00f1ef5c
 undefined4 IconBar::isFrame()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void IconBar::UpdateSelf(float)

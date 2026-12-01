@@ -11,6 +11,7 @@ Ogre::BoneData::~BoneData()
 {
 }
 
+// ---- getRTTI @ 0x00ee79b0
 Ogre::RuntimeClass const* Ogre::BoneData::getRTTI() const
 {
   return &Ogre::BoneData::m_RTTI;

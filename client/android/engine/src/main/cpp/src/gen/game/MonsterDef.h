@@ -21,9 +21,21 @@ public:
   unsigned int f0060_u32;  // high
   unsigned char _pad_0064[956];
   unsigned int f0420_u32;  // high
-  unsigned char _pad_0424[44];
+  unsigned char _pad_0424[4];
+  unsigned int f0428_u32;  // 真字段: 反编译体访问 0x428
+  unsigned char _pad_042c[4];
+  unsigned int f0430_u32;  // 真字段: 反编译体访问 0x430
+  unsigned char _pad_0434[12];
+  unsigned int f0440_u32;  // 真字段: 反编译体访问 0x440
+  unsigned char _pad_0444[4];
+  unsigned int f0448_u32;  // 真字段: 反编译体访问 0x448
+  unsigned char _pad_044c[4];
   unsigned int f0450_u32;  // high
-  unsigned char _pad_0454[20];
+  unsigned char _pad_0454[4];
+  unsigned int f0458_u32;  // 真字段: 反编译体访问 0x458
+  unsigned char _pad_045c[4];
+  unsigned int f0460_u32;  // 真字段: 反编译体访问 0x460
+  unsigned char _pad_0464[4];
   unsigned int f0468_u32;  // high
   unsigned char _pad_046c[4];
   unsigned int f0470_u32;  // high

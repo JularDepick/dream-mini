@@ -51,9 +51,10 @@ int google::protobuf::FileDescriptorProto::SerializeWithCachedSizesToArray(unsig
   return (int)0;
 }
 
+// ---- GetCachedSize @ 0x0164bb9c (4 字节)
 undefined4 google::protobuf::FileDescriptorProto::GetCachedSize() const
 {
-  return (undefined4)0;
+  return (undefined4)f000c_u32;
 }
 
 void google::protobuf::FileDescriptorProto::CopyFrom(google::protobuf::Message const&)
@@ -66,11 +67,14 @@ void google::protobuf::FileDescriptorProto::MergeFrom(google::protobuf::Message 
 
 
 
-void google::protobuf::FileDescriptorProto::SetCachedSize(int) const
+// ---- SetCachedSize @ 0x0164bf60 (6 字节)
+void google::protobuf::FileDescriptorProto::SetCachedSize(int size) const
 {
+  *const_cast<unsigned int *>(&f000c_u32) = (unsigned int)size;
 }
 
 
+// ---- GetMetadata @ 0x0164c388
 google::protobuf::Metadata google::protobuf::FileDescriptorProto::GetMetadata() const
 {
   return google::protobuf::Metadata();
@@ -96,8 +100,21 @@ void google::protobuf::FileDescriptorProto::SharedDtor()
 {
 }
 
-void google::protobuf::FileDescriptorProto::Swap(google::protobuf::FileDescriptorProto*)
+// ---- Swap @ 0x01650864 (原库体: 同址直接返回, 否则逐字段交换)
+void google::protobuf::FileDescriptorProto::Swap(google::protobuf::FileDescriptorProto* other)
 {
+  if (other != this)
+  {
+    std::swap(f0004_u32, other->f0004_u32);
+    std::swap(f0008_u32, other->f0008_u32);
+    std::swap(f000c_u32, other->f000c_u32);
+    std::swap(f0010_ptr, other->f0010_ptr);
+    std::swap(f0014_ptr, other->f0014_ptr);
+    std::swap(f0028_u32, other->f0028_u32);
+    std::swap(f0034_u32, other->f0034_u32);
+    std::swap(f0080_ptr, other->f0080_ptr);
+    std::swap(f0084_ptr, other->f0084_ptr);
+  }
 }
 
 int google::protobuf::FileDescriptorProto::default_instance()

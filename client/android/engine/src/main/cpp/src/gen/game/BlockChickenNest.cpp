@@ -15,9 +15,10 @@ int BlockChickenNest::getClassName() const
   return (int)0;
 }
 
+// ---- getDrawType @ 00d9ccac
 undefined4 BlockChickenNest::getDrawType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockChickenNest::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)

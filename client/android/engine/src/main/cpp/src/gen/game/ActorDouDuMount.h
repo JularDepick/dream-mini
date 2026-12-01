@@ -41,7 +41,9 @@ public:
   unsigned char _pad_0004[60];
   unsigned int f0040_u32;  // guess
   unsigned int f0044_u32;  // guess
-  unsigned char _pad_0048[96];
+  unsigned char _pad_0048[72];
+  unsigned int f0090_u32;  // 真字段: 反编译体访问 0x90
+  unsigned char _pad_0094[20];
   unsigned int f00a8_u32;  // guess
   unsigned char _pad_00ac[4];
   unsigned int f00b0_u32;  // guess
@@ -73,7 +75,9 @@ public:
   unsigned int f030c_u32;  // guess
   unsigned int f0310_u32;  // guess
   unsigned int f0314_u32;  // guess
-  unsigned char _pad_0318[132];
+  unsigned int f0318_u32;  // 真字段: 反编译体访问 0x318
+  unsigned int f031c_u32;  // 真字段: 反编译体访问 0x31c
+  unsigned char _pad_0320[124];
   unsigned int f039c_u32;  // guess
   unsigned int f03a0_u32;  // guess
   unsigned int f03a4_u32;  // guess

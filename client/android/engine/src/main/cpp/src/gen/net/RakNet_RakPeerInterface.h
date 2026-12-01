@@ -64,7 +64,8 @@ public:
   virtual void GetInternalID(RakNet::SystemAddress, int) const = 0;  // vt[48] descendant own=__cxa_pure_virtual
   virtual void SetInternalID(RakNet::SystemAddress, int) = 0;  // vt[49] descendant own=__cxa_pure_virtual
   virtual void GetExternalID(RakNet::SystemAddress) const = 0;  // vt[50] descendant own=__cxa_pure_virtual
-  virtual undefined4 GetMyGUID() const = 0;  // vt[51] descendant own=__cxa_pure_virtual
+  virtual RakNet::RakNetGUID GetMyGUID() const = 0;  // vt[51] 16 字节按值返回走内存返回 (sret)
+  // descendant own=__cxa_pure_virtual
   virtual void setMyGUID(RakNet::RakNetGUID) = 0;  // vt[52] descendant own=__cxa_pure_virtual
   virtual undefined4 * GetMyBoundAddress(int) = 0;  // vt[53] descendant own=__cxa_pure_virtual
   virtual void GetGuidFromSystemAddress(RakNet::SystemAddress) const = 0;  // vt[54] descendant own=__cxa_pure_virtual

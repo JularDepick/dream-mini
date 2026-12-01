@@ -16,6 +16,7 @@ Ogre::BeamEmitter::~BeamEmitter()
 {
 }
 
+// ---- getRTTI @ 0x00e8d654
 Ogre::RuntimeClass const* Ogre::BeamEmitter::getRTTI() const
 {
   return &Ogre::BeamEmitter::m_RTTI;

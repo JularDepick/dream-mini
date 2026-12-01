@@ -15,6 +15,7 @@ Ogre::Camera::~Camera()
 {
 }
 
+// ---- getRTTI @ 0x00ebaef0
 Ogre::RuntimeClass const* Ogre::Camera::getRTTI() const
 
 {
@@ -48,6 +49,7 @@ undefined1 Ogre::Camera::getCustomizeCamera()
 }
 
 // ---- getProjectMatrix#0 @ 00ebb714
+// ---- getProjectMatrix @ 0x00ebb714
 Ogre::Matrix4* Ogre::Camera::getProjectMatrix()
 
 {
@@ -195,6 +197,7 @@ void Ogre::Camera::setUserClipPlane(unsigned int, Ogre::Plane const*, bool)
 }
 
 // ---- setViewTransform#0 @ 00ebaf5c
+// ---- setViewTransform @ 0x00ebaf5c
 void Ogre::Camera::setViewTransform(Ogre::Matrix4 const& matrix)
 
 {

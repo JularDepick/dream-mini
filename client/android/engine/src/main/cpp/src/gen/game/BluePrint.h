@@ -52,11 +52,19 @@ public:
   unsigned int f0034_u32;  // high
   unsigned int f0038_u32;  // guess
   unsigned int f003c_u32;  // guess
-  unsigned char _pad_0040[17];
+  unsigned char _pad_0040[4];
+  unsigned int f0044_u32;  // 真字段: 反编译体访问 0x44
+  unsigned int f0048_u32;  // 真字段: 反编译体访问 0x48
+  unsigned char _pad_004c[4];
+  unsigned char f0050_u8;  // 真字段: 反编译体访问 0x50
   unsigned char f0051_u8;  // guess
-  unsigned char _pad_0052[14];
+  unsigned char _pad_0052[2];
+  unsigned int f0054_u32;  // 真字段: 反编译体访问 0x54
+  unsigned int f0058_u32;  // 真字段: 反编译体访问 0x58
+  unsigned char _pad_005c[4];
   unsigned int f0060_u32;  // guess
-  unsigned char _pad_0064[8];
+  unsigned char _pad_0064[4];
+  unsigned int f0068_u32;  // 真字段: 反编译体访问 0x68
   unsigned int f006c_ptr;  // certain
   unsigned int f0070_ptr;  // certain
   unsigned int f0074_ptr;  // certain

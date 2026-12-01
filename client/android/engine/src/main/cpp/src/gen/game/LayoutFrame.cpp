@@ -829,7 +829,7 @@ void LayoutFrame::Show()
   if ((*(uint32_t *)((char *)this + 0x1c)) == 6) {
     reinterpret_cast<Frame *>(this)->AddLevelRecursive(1);
   }
-  ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 0x2c)))(this);
+  this->onShowOrHide();
   return;
 }
 
@@ -1474,7 +1474,7 @@ void LayoutFrame::SetAnchorOffset(float f1, float f2)
   uVar2 = ((int32_t)stub___asf(__v_f2));
   reinterpret_cast<LayoutDim *>(auStack_24)->SetAbsDim(uVar1, uVar2);
   reinterpret_cast<LayoutAnchor *>(((uintptr_t)this) + 0x64)->SetPoint((*(FRAMEPOINT_T *)(uintptr_t)((int)(short)(*(uint32_t *)((char *)this + 0x64)))), (*(FRAMEPOINT_T *)(uintptr_t)((int)*(short *)(((uintptr_t)this) + 0x66))), (*(LayoutDim *)(uintptr_t)(auStack_24)));
-  ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 0x4c)))(this);
+  this->onAnchorChanged();
   (::new ((void *)(auStack_24)) LayoutDim());
   return;
 }
@@ -1572,7 +1572,7 @@ void LayoutFrame::SetPoint(FRAMEPOINT_T v1, char const* p2, FRAMEPOINT_T v3, int
   (::new ((void *)(auStack_2c)) LayoutDim());
   reinterpret_cast<LayoutDim *>(auStack_2c)->SetAbsDim(n4, n5);
   reinterpret_cast<LayoutAnchor *>(((uintptr_t)this) + 0x64)->SetPoint((*(FRAMEPOINT_T *)(uintptr_t)(__b_v1)), (*(FRAMEPOINT_T *)(uintptr_t)(__b_v3)), (*(LayoutDim *)(uintptr_t)(auStack_2c)));
-  ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 0x4c)))(this);
+  this->onAnchorChanged();
   (::new ((void *)(auStack_2c)) LayoutDim());
   return;
 }

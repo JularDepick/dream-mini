@@ -19,9 +19,10 @@ int BlockHomeFruiter::getClassName() const
   return (int)0;
 }
 
+// ---- getGeomName @ 00dbbe60
 int BlockHomeFruiter::getGeomName()
 {
-  return (int)0;
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0xb4));
 }
 
 void BlockHomeFruiter::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
@@ -32,9 +33,10 @@ void BlockHomeFruiter::createCollideData(CollisionDetect*, World*, WCoord const&
 {
 }
 
+// ---- hasContainer @ 00dbbe58
 undefined4 BlockHomeFruiter::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockHomeFruiter::createContainer(World*, WCoord const&)
@@ -42,17 +44,20 @@ undefined4 BlockHomeFruiter::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
-void BlockHomeFruiter::onBlockAdded(World*, WCoord const&)
+// ---- onBlockAdded @ 00dbbe68
+void BlockHomeFruiter::onBlockAdded(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
 void BlockHomeFruiter::onBlockRemoved(World*, WCoord const&, int, int)
 {
 }
 
+// ---- getDrawType @ 00dbbe5c
 undefined4 BlockHomeFruiter::getDrawType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockHomeFruiter::createMaterial(char const*)

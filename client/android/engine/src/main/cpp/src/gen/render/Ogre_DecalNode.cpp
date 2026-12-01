@@ -18,6 +18,7 @@ Ogre::DecalNode::~DecalNode()
 {
 }
 
+// ---- getRTTI @ 0x01039b68
 Ogre::RuntimeClass const* Ogre::DecalNode::getRTTI() const
 
 {

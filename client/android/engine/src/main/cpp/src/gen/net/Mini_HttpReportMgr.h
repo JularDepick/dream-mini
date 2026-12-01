@@ -32,7 +32,7 @@ public:
   void decrypt(char const*, unsigned int, unsigned int*);  // 0x00f92050
   int encrypt(char const*, unsigned int*);  // 0x00f91b68
   void finishTask(Mini::ReportTask*, bool);  // 0x00f93c18
-  void getNetWorkState();  // 0x00f91198
+  undefined4 getNetWorkState();  // 0x00f91198
   int getTask();  // 0x00f9a6a8
   int getTaskFromCache();  // 0x00f94c38
   void getTaskFromMmkv();  // 0x00f95ab4
@@ -50,11 +50,11 @@ public:
   void setDeviceInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00f92a80
   void setEnv(int);  // 0x00f91220
   void setExpInfo(char*, char*, char*);  // 0x00f911ac
-  void setIp(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00f91208
-  void setLoginType(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00f911a0
+  void setIp(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00f91208
+  void setLoginType(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00f911a0
   void setLoginUid(int);  // 0x00f91200
   void setMmkvMgr(Mini::MmkvMgr*);  // 0x00f91530
-  void setReferrer(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00f91214
+  void setReferrer(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00f91214
   void setRun(bool);  // 0x00f9117c
   void standData2Task(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00f95ef8
   void standReport(Mini::MiniStandInData*);  // 0x00f965f8

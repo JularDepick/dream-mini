@@ -18,7 +18,14 @@ public:
   // ---- non-virtual member functions ----
   void growVines(WorldProxy*, int, int, int, int);  // 0x0098d240
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[24];  // 0x0004..0x001b
+  unsigned char f0004_u8;  // 真字段: 反编译体访问 0x4
+  unsigned char _pad_0005[3];
+  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
+  unsigned char f0010_u8;  // 真字段: 反编译体访问 0x10
+  unsigned char _pad_0011[3];
+  unsigned int f0014_u32;  // 真字段: 反编译体访问 0x14
+  unsigned int f0018_u32;  // 真字段: 反编译体访问 0x18  // 0x0004..0x001b
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

@@ -15,14 +15,16 @@ undefined4 MapEditCmdSmooth::Excute(MAP_EDIT_PARAM*, MAP_EDIT_POS*, _cg_tmpl_std
   return (undefined4)0;
 }
 
+// ---- Revoke @ 00df6780
 undefined4 MapEditCmdSmooth::Revoke()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- Recover @ 00df6784
 undefined4 MapEditCmdSmooth::Recover()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 static_assert(sizeof(MapEditCmdSmooth_layout32) == 44, "sizeof mismatch for MapEditCmdSmooth");

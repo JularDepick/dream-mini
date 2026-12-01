@@ -46,8 +46,19 @@ public:
   int getSceneFromActors();  // 0x012d3b08
   void resolveReferences(physx::PxDeserializationContext&);  // 0x012d38e8
   void updateConstants();  // 0x012d39a4
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x80];
+// 字段按 out/physx__NpConstraint.c 的访问点补齐; 本类多态, 64 位物理偏移 = 逻辑 + 4.
+// ---- fields (原库 32 位逻辑偏移; 64 位物理偏移 = 逻辑 + 4) ----
+  unsigned int mUnk0004[1];
+  unsigned int mActor0;   // +0x0008 第 1 个 actor 指针槽 (getActors/actorDeleted)
+  unsigned int mActor1;   // +0x000c 第 2 个 actor 指针槽
+  unsigned int mScene;   // +0x0010 Scb::Scene 指针槽 (getNpScene 取 -0x10 得 PxScene)
+  unsigned int mFlags;   // +0x0014 标志位 (bit3 = 最小响应阈值已脏, bit4 = 标志位已脏, bit30-31 = 场景状态)
+  unsigned int mCore;   // +0x0018 Sc::ConstraintCore 指针槽
+  unsigned int mUnk001c[14];
+  float mMinResponseThreshold;   // +0x0054 脏位为 0 时读的缓存值
+  unsigned int mUnk0058[8];
+  unsigned char mDirty;   // +0x0078 markDirty 置 1
+  unsigned char _pad_0079[7];
 };
 }
 

@@ -24,7 +24,9 @@ public:
   void updateById(int, char const*);  // 0x00e46e84
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // high
-  unsigned char _pad_0008[12];  // tail to sizeof
+  unsigned char _pad_0008[4];
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
+  unsigned char _pad_0010[4];  // tail to sizeof
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

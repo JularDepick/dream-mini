@@ -239,15 +239,19 @@ void Material::ResetAllKeyWord() { mMacroKey.ResetAllKeyWord(); }
 
 // ---- DisableKeyword @ 00e745e0 / 00e745ec
 void Material::DisableKeyword(Ogre::ShaderMacroEnum keyword) { mMacroKey.DisableKeyword(keyword); }
+// ---- DisableKeyword @ 0x00e745ec
 void Material::DisableKeyword(Ogre::FixedString const& keyword) { mMacroKey.DisableKeyword(keyword); }
 
 // ---- EnableKeyWord @ 00e74628 / 00e74634
 void Material::EnableKeyWord(Ogre::FixedString const& keyword) { mMacroKey.EnableKeyWord(keyword); }
+// ---- EnableKeyWord @ 0x00e74634
 void Material::EnableKeyWord(Ogre::ShaderMacroEnum keyword) { mMacroKey.EnableKeyWord(keyword); }
 
 // ---- EnableFeature @ 00e745f8 / DisableFeature @ 00e74604 / 00e74610
 void Material::EnableFeature(Ogre::ShaderMacroEnum feature) { mMacroKey.EnableFeature(feature); }
+// ---- DisableFeature @ 0x00e74604
 void Material::DisableFeature(Ogre::ShaderMacroEnum feature) { mMacroKey.DisableFeature(feature); }
+// ---- DisableFeature @ 0x00e74610
 void Material::DisableFeature(Ogre::ShaderFeatureEnum feature) { mMacroKey.DisableFeature(feature); }
 
 // ---- GetKeyWord @ 00e7461c
@@ -373,7 +377,9 @@ void Material::setParam(Ogre::MaterialParam const& param)
 
 // ---- setBlendModeType @ 00e74758 / 00e74764 / getBlendModeType @ 00e74780
 void Material::setBlendModeType(Ogre::BlendModeType type) { mBlendMode.setModeType(type); }
+// ---- setBlendModeType @ 0x00e74764
 void Material::setBlendModeType(int type) { mBlendMode.setModeType(type); }
+// ---- getBlendModeType @ 0x00e74780
 int Material::getBlendModeType() { return mBlendMode.getModeType(); }
 
 // ---- setBlendMode @ 00e74770
@@ -439,6 +445,7 @@ static bool paramLess(Ogre::MaterialParam* a, Ogre::MaterialParam* b)
   return a->mParamId < b->mParamId;
 }
 
+// ---- sortParams @ 0x00e74adc
 void Material::sortParams()
 {
   std::sort(mParams.begin(), mParams.end(), paramLess);

@@ -110,6 +110,7 @@ void physx::NpArticulationJoint::setDriveType(physx::PxArticulationJointDriveTyp
 {
 }
 
+// ---- getDriveType @ 0x012c5e04 ----
 uint physx::NpArticulationJoint::getDriveType() const
 {
   if ((mFlags & 0x10000u) == 0)
@@ -123,6 +124,7 @@ void physx::NpArticulationJoint::setStiffness(float)
 {
 }
 
+// ---- getStiffness @ 0x012c5894 ----
 undefined4 physx::NpArticulationJoint::getStiffness() const
 {
   if ((mFlags & 0x10u) == 0)
@@ -136,6 +138,7 @@ void physx::NpArticulationJoint::setDamping(float)
 {
 }
 
+// ---- getDamping @ 0x012c58ac ----
 undefined4 physx::NpArticulationJoint::getDamping() const
 {
   if ((mFlags & 0x20u) == 0)
@@ -149,6 +152,7 @@ void physx::NpArticulationJoint::setInternalCompliance(float)
 {
 }
 
+// ---- getInternalCompliance @ 0x012c58f4 ----
 undefined4 physx::NpArticulationJoint::getInternalCompliance() const
 {
   if ((mFlags & 0x100u) == 0)
@@ -162,6 +166,7 @@ void physx::NpArticulationJoint::setExternalCompliance(float)
 {
 }
 
+// ---- getExternalCompliance @ 0x012c590c ----
 undefined4 physx::NpArticulationJoint::getExternalCompliance() const
 {
   if ((mFlags & 0x200u) == 0)
@@ -175,6 +180,7 @@ void physx::NpArticulationJoint::setSwingLimit(float, float)
 {
 }
 
+// ---- getSwingLimit @ 0x012c5924 ----
 void physx::NpArticulationJoint::getSwingLimit(float& low, float& high) const
 {
   if ((mFlags & 0x20000u) == 0)
@@ -192,6 +198,7 @@ void physx::NpArticulationJoint::setTangentialStiffness(float)
 {
 }
 
+// ---- getTangentialStiffness @ 0x012c595c ----
 undefined4 physx::NpArticulationJoint::getTangentialStiffness() const
 {
   if ((mFlags & 0x1000u) == 0)
@@ -205,6 +212,7 @@ void physx::NpArticulationJoint::setTangentialDamping(float)
 {
 }
 
+// ---- getTangentialDamping @ 0x012c5974 ----
 undefined4 physx::NpArticulationJoint::getTangentialDamping() const
 {
   if ((mFlags & 0x2000u) == 0)
@@ -218,6 +226,7 @@ void physx::NpArticulationJoint::setSwingLimitContactDistance(float)
 {
 }
 
+// ---- getSwingLimitContactDistance @ 0x012c58c4 ----
 undefined4 physx::NpArticulationJoint::getSwingLimitContactDistance() const
 {
   if ((mFlags & 0x400u) == 0)
@@ -231,19 +240,21 @@ void physx::NpArticulationJoint::setSwingLimitEnabled(bool)
 {
 }
 
+// ---- getSwingLimitEnabled @ 0x012c598c ----
 undefined1 physx::NpArticulationJoint::getSwingLimitEnabled() const
 {
   if ((mFlags & 0x800u) == 0)
   {
     return mSwingLimitEnabled;
   }
-  return jointCore(mCore)[0x70];
+  return *reinterpret_cast<const unsigned char*>(jointCore(mCore) + 0x70);
 }
 
 void physx::NpArticulationJoint::setTwistLimit(float, float)
 {
 }
 
+// ---- getTwistLimit @ 0x012c59a4 ----
 void physx::NpArticulationJoint::getTwistLimit(float& low, float& high) const
 {
   if ((mFlags & 0x40000u) == 0)
@@ -261,19 +272,21 @@ void physx::NpArticulationJoint::setTwistLimitEnabled(bool)
 {
 }
 
+// ---- getTwistLimitEnabled @ 0x012c59dc ----
 undefined1 physx::NpArticulationJoint::getTwistLimitEnabled() const
 {
   if ((mFlags & 0x8000u) == 0)
   {
     return mTwistLimitEnabled;
   }
-  return jointCore(mCore)[0x80];
+  return *reinterpret_cast<const unsigned char*>(jointCore(mCore) + 0x80);
 }
 
 void physx::NpArticulationJoint::setTwistLimitContactDistance(float)
 {
 }
 
+// ---- getTwistLimitContactDistance @ 0x012c58dc ----
 undefined4 physx::NpArticulationJoint::getTwistLimitContactDistance() const
 {
   if ((mFlags & 0x4000u) == 0)
@@ -287,20 +300,23 @@ void physx::NpArticulationJoint::resolveReferences(physx::PxDeserializationConte
 {
 }
 
+// ---- requiresObjects @ 0x012c581c ----
+// 原库空体: 关节无子对象需要上报.
 void physx::NpArticulationJoint::requiresObjects(physx::PxProcessPxBaseCallback&)
 {
-  return;  // 原库体为空
 }
 
+// ---- isSubordinate @ 0x012c5820 ----
 undefined4 physx::NpArticulationJoint::isSubordinate() const
 {
-  return 1;
+  return (undefined4)1;
 }
 
 void physx::NpArticulationJoint::setJointType(physx::PxArticulationJointType::Enum)
 {
 }
 
+// ---- getJointType @ 0x012c5af8 ----
 uint physx::NpArticulationJoint::getJointType() const
 {
   if ((mFlags & 0x80000u) == 0)
@@ -314,6 +330,7 @@ void physx::NpArticulationJoint::setMotion(physx::PxArticulationAxis::Enum, phys
 {
 }
 
+// ---- getMotion @ 0x012c5c30 ----
 uint physx::NpArticulationJoint::getMotion(physx::PxArticulationAxis::Enum axis) const
 {
   if ((mFlags & 0x800000u) == 0)
@@ -327,6 +344,7 @@ void physx::NpArticulationJoint::setFrictionCoefficient(float)
 {
 }
 
+// ---- getFrictionCoefficient @ 0x012c5c54 ----
 undefined4 physx::NpArticulationJoint::getFrictionCoefficient() const
 {
   if ((mFlags & 0x40u) == 0)

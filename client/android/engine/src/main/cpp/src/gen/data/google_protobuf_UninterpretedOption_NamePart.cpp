@@ -51,9 +51,10 @@ int google::protobuf::UninterpretedOption_NamePart::SerializeWithCachedSizesToAr
   return (int)0;
 }
 
+// ---- GetCachedSize @ 0x0164bbdc (4 字节)
 undefined4 google::protobuf::UninterpretedOption_NamePart::GetCachedSize() const
 {
-  return (undefined4)0;
+  return (undefined4)f000c_u32;
 }
 
 void google::protobuf::UninterpretedOption_NamePart::CopyFrom(google::protobuf::Message const&)
@@ -66,11 +67,14 @@ void google::protobuf::UninterpretedOption_NamePart::MergeFrom(google::protobuf:
 
 
 
-void google::protobuf::UninterpretedOption_NamePart::SetCachedSize(int) const
+// ---- SetCachedSize @ 0x0164c168 (6 字节)
+void google::protobuf::UninterpretedOption_NamePart::SetCachedSize(int size) const
 {
+  *const_cast<unsigned int *>(&f000c_u32) = (unsigned int)size;
 }
 
 
+// ---- GetMetadata @ 0x0164c580
 google::protobuf::Metadata google::protobuf::UninterpretedOption_NamePart::GetMetadata() const
 {
   return google::protobuf::Metadata();
@@ -80,8 +84,10 @@ void google::protobuf::UninterpretedOption_NamePart::CopyFrom(google::protobuf::
 {
 }
 
+// ---- InitAsDefaultInstance @ 0x0164f234 (原库空体)
 void google::protobuf::UninterpretedOption_NamePart::InitAsDefaultInstance()
 {
+  // 原库体: 空.
 }
 
 void google::protobuf::UninterpretedOption_NamePart::MergeFrom(google::protobuf::UninterpretedOption_NamePart const&)
@@ -96,8 +102,15 @@ void google::protobuf::UninterpretedOption_NamePart::SharedDtor()
 {
 }
 
-void google::protobuf::UninterpretedOption_NamePart::Swap(google::protobuf::UninterpretedOption_NamePart*)
+// ---- Swap @ 0x0164f46e (原库体: 同址直接返回, 否则逐字段交换)
+void google::protobuf::UninterpretedOption_NamePart::Swap(google::protobuf::UninterpretedOption_NamePart* other)
 {
+  if (other != this)
+  {
+    std::swap(f000c_u32, other->f000c_u32);
+    std::swap(f0010_ptr, other->f0010_ptr);
+    std::swap(f0014_u8, other->f0014_u8);
+  }
 }
 
 int google::protobuf::UninterpretedOption_NamePart::default_instance()

@@ -52,8 +52,10 @@ void TerrainPrewView::projectPointToScreen(int&, int&, WCoord const&, World*)
 {
 }
 
+// ---- refreshWorld @ 009f4c74
 void TerrainPrewView::refreshWorld()
 {
+  return;
 }
 
 void TerrainPrewView::setCenter(int, int, int)

@@ -24,9 +24,10 @@ void HomelandSaplingMaterial::createBlockMesh(BaseSection*, WCoord const&, Secti
 {
 }
 
+// ---- hasContainer @ 00dbe624
 undefined4 HomelandSaplingMaterial::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 HomelandSaplingMaterial::createContainer(World*, WCoord const&)
@@ -34,18 +35,20 @@ undefined4 HomelandSaplingMaterial::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
+// ---- getTickRandomly @ 00dbe628
 undefined4 HomelandSaplingMaterial::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void HomelandSaplingMaterial::onBlockRemoved(World*, WCoord const&, int, int)
 {
 }
 
-undefined4 HomelandSaplingMaterial::canStayOnPos(WorldProxy*, WCoord const&)
+// ---- canStayOnPos @ 00dbe62c
+undefined4 HomelandSaplingMaterial::canStayOnPos(WorldProxy* arg1, WCoord const& arg2)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 int * HomelandSaplingMaterial::newObject()

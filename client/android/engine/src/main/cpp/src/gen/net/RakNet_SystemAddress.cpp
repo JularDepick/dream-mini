@@ -370,14 +370,12 @@ void RakNet::SystemAddress::SetToLoopback()
 }
 
 // ---- ToInteger @ 01016510
-// 原库返回 32 位哈希 (SuperFastHashIncremental 两段累进); 本类原型是 void,
-// 计算值无调用方可见, 但保留同一套计算与入参顺序.
-void RakNet::SystemAddress::ToInteger(RakNet::SystemAddress const& p1)
+// 原库返回 32 位哈希 (SuperFastHashIncremental 两段累进); 调用点只设 r0 (被比较的结构地址),
+// 判定为 static 成员. 返回值即第二段 __hash_inc 的 r0.
+unsigned int RakNet::SystemAddress::ToInteger(RakNet::SystemAddress const& p1)
 {
-  (void)p1;
-  unsigned int h = __hash_inc((const char *)this + 2, 2, 2);
-  __hash_inc((const char *)this + 4, 4, h);
-  return;
+  unsigned int h = __hash_inc((const char *)(&p1) + 2, 2, 2);
+  return __hash_inc((const char *)(&p1) + 4, 4, h);
 }
 
 // ---- ToString @ 01016600

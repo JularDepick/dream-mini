@@ -15,6 +15,7 @@ Ogre::Footprints::~Footprints()
 {
 }
 
+// ---- getRTTI @ 0x00ecc8dc
 Ogre::RuntimeClass const* Ogre::Footprints::getRTTI() const
 {
   return &Ogre::Footprints::m_RTTI;

@@ -121,6 +121,7 @@ RakNet::RakString::RakString(char n1) { char s[2] = {n1, 0}; set_text(this, s, 1
 RakNet::RakString::RakString(unsigned char n1) { char s[2] = {(char)n1, 0}; set_text(this, s, 1); return; }
 // ---- RakString @ 01023b90 / 01023bb0 (格式化构造)
 RakNet::RakString::RakString(char const *p1, ...) { va_list ap; va_start(ap, p1); char buf[512]; vsnprintf(buf, sizeof(buf), p1 ? p1 : "", ap); va_end(ap); set_text(this, buf, (unsigned int)strlen(buf)); return; }
+// ---- RakString @ 0x01023b90
 RakNet::RakString::RakString(unsigned char const *p1, ...) { va_list ap; va_start(ap, p1); char buf[512]; vsnprintf(buf, sizeof(buf), (char const *)(p1 ? p1 : (unsigned char const *)""), ap); va_end(ap); set_text(this, buf, (unsigned int)strlen(buf)); return; }
 // ---- ~RakString @ 01023154
 RakNet::RakString::~RakString() { release_data(this); return; }
@@ -130,6 +131,7 @@ bool RakNet::RakString::IsEmpty() { return len_of(this) == 0; }
 
 // ---- GetLength @ 010229e0 / GetLengthUTF8 @ 01022a48 (原库返回进 r0, 头文件是 void)
 void RakNet::RakString::GetLength() { (void)len_of(this); return; }
+// ---- GetLengthUTF8 @ 0x01022a48
 void RakNet::RakString::GetLengthUTF8() { (void)len_of(this); return; }
 
 // ---- ToInteger @ 01022f8c: 原库哈希 h = h*0x1003f + c (逐字节, char 符号扩展)
@@ -152,6 +154,7 @@ undefined4 RakNet::RakString::ReadIntFromSubstring(char const *p1, unsigned int 
 
 // ---- ToLower/ToUpper @ 01022fec/01023004 (纯字节变换)
 uint RakNet::RakString::ToLower(unsigned char n1) { if ((unsigned)(n1 - 0x41) < 0x1a) return (uint)((n1 + 0x20) & 0xff); return (uint)n1; }
+// ---- ToUpper @ 0x01023004
 uint RakNet::RakString::ToUpper(unsigned char n1) { if ((unsigned)(n1 - 0x61) < 0x1a) return (uint)((n1 - 0x20) & 0xff); return (uint)n1; }
 
 // ---- ToLower/ToUpper @ 01024000/01024034 (整串变换)
@@ -162,6 +165,7 @@ int RakNet::RakString::ToLower() {
   for (char *p = d->text; *p != 0; p++) { unsigned char c = (unsigned char)*p; unsigned char l = (unsigned char)ToLower(c); if (l != c) changed++; *p = (char)l; }
   return changed;
 }
+// ---- ToUpper @ 0x01024034
 int RakNet::RakString::ToUpper() {
   SharedData *d = data_for(this);
   if (d->text == 0) return 0;
@@ -194,11 +198,14 @@ int RakNet::RakString::GetCharacterCount(char n1) {
 
 // ---- Clear @ 010231a0 / Free @ 010230c8
 void RakNet::RakString::Clear() { set_text(this, "", 0); return; }
+// ---- Free @ 0x010230c8
 void RakNet::RakString::Free() { release_data(this); return; }
 
 // ---- Assign @ 01023990 / operator= 等
 void RakNet::RakString::Assign(char const *p1) { set_text(this, p1 ? p1 : "", p1 ? (unsigned int)strlen(p1) : 0); return; }
+// ---- Assign @ 0x01023a70
 void RakNet::RakString::Assign(char const *p1, _cg_ns_std_va_list n2) { (void)n2; Assign(p1); return; }
+// ---- Assign @ 0x01024440
 void RakNet::RakString::Assign(char const *p1, unsigned int n2, unsigned int n3) {
   if (p1 == 0) { Clear(); return; }
   unsigned int len = (unsigned int)strlen(p1);
@@ -209,8 +216,11 @@ void RakNet::RakString::Assign(char const *p1, unsigned int n2, unsigned int n3)
 }
 
 // ---- Allocate / Realloc (共享池侧表操作)
+// ---- Allocate @ 0x01023368
 void RakNet::RakString::Allocate(unsigned int n1) { SharedData *d = data_for(this); if (d->text != 0) free(d->text); d->capacity = n1 < 0x71 ? 0x70 : n1 * 2; d->text = (char *)malloc(d->capacity); if (d->text) d->text[0] = 0; d->refCount = 1; return; }
+// ---- Realloc @ 0x01022890
 void RakNet::RakString::Realloc(_cg_ns_RakNet_RakString_SharedString *p1, unsigned int n2) { (void)p1; Allocate(n2); return; }
+// ---- Clone @ 0x01023f50
 void RakNet::RakString::Clone() { SharedData *d = data_for(this); if (d->refCount > 1) d->refCount--; else d->refCount = 1; return; }
 
 // ---- AppendBytes @ 010244c0
@@ -271,6 +281,7 @@ void RakNet::RakString::SetChar(unsigned int n1, unsigned char n2) { SharedData 
 void RakNet::RakString::SetChar(unsigned int n1, _cg_ns_RakNet_RakString n2) { SharedData *d = data_for(this); const char *s = text_of(&n2); if (d->text && s && *s && n1 < strlen(d->text)) d->text[n1] = s[0]; return; }
 
 // ---- RemoveCharacter / Terminate* / StartAfter*
+// ---- RemoveCharacter @ 0x010241e4
 void RakNet::RakString::RemoveCharacter(char n1) {
   SharedData *d = data_for(this);
   if (d->text == 0) return;
@@ -279,9 +290,13 @@ void RakNet::RakString::RemoveCharacter(char n1) {
   *dst = 0;
   return;
 }
+// ---- TerminateAtFirstCharacter @ 0x0102419c
 void RakNet::RakString::TerminateAtFirstCharacter(char n1) { char *s = (char *)text_of(this); char *p = strchr(s, n1); if (p) *p = 0; return; }
+// ---- TerminateAtLastCharacter @ 0x01024164
 void RakNet::RakString::TerminateAtLastCharacter(char n1) { char *s = (char *)text_of(this); char *p = strrchr(s, n1); if (p) *p = 0; return; }
+// ---- StartAfterFirstCharacter @ 0x01023560
 void RakNet::RakString::StartAfterFirstCharacter(char n1) { SharedData *d = data_for(this); if (!d->text) return; char *p = strchr(d->text, n1); set_text(this, p ? p + 1 : "", p ? strlen(p + 1) : 0); return; }
+// ---- StartAfterLastCharacter @ 0x01023500
 void RakNet::RakString::StartAfterLastCharacter(char n1) { SharedData *d = data_for(this); if (!d->text) return; char *p = strrchr(d->text, n1); set_text(this, p ? p + 1 : "", p ? strlen(p + 1) : 0); return; }
 
 // ---- SubStr @ 01023474
@@ -297,23 +312,30 @@ undefined4 RakNet::RakString::SubStr(unsigned int n1, unsigned int n2) {
 }
 
 // ---- 比较族 (原库返回 strcmp/stricmp/strncmp 结果, 头文件是 void)
+// ---- StrCmp @ 0x01022b40
 void RakNet::RakString::StrCmp(_cg_ns_RakNet_RakString &p1) { (void)strcmp(text_of(this), text_of(&p1)); return; }
+// ---- StrNCmp @ 0x01022b58
 void RakNet::RakString::StrNCmp(_cg_ns_RakNet_RakString &p1, unsigned int n2) { (void)strncmp(text_of(this), text_of(&p1), n2); return; }
+// ---- StrICmp @ 0x01022b68
 void RakNet::RakString::StrICmp(_cg_ns_RakNet_RakString &p1) { (void)strcasecmp(text_of(this), text_of(&p1)); return; }
+// ---- RakStringComp @ 0x01022b50
 void RakNet::RakString::RakStringComp(_cg_ns_RakNet_RakString &p1, _cg_ns_RakNet_RakString &p2) { (void)strcmp(text_of(&p1), text_of(&p2)); return; }
 
 // ---- 判定族
+// ---- IPAddressMatch @ 0x01022b98
 bool RakNet::RakString::IPAddressMatch(char const *p1) {
   const char *s = text_of(this);
   if (p1 == 0 || strcmp(s, p1) == 0) return true;
   return strcmp(s, "255.255.255.255") == 0 || strcmp(s, "0.0.0.0") == 0;
 }
+// ---- IsEmailAddress @ 0x01022c40
 bool RakNet::RakString::IsEmailAddress() {
   const char *s = text_of(this);
   const char *at = strchr(s, '@');
   if (at == 0 || at == s || at[1] == 0) return false;
   return strchr(at + 1, '@') == 0 && strchr(at + 1, '.') != 0;
 }
+// ---- ContainsNonprintableExceptSpaces @ 0x01022c04
 undefined4 RakNet::RakString::ContainsNonprintableExceptSpaces() {
   const char *s = text_of(this);
   for (const unsigned char *p = (const unsigned char *)s; *p != 0; p++) {
@@ -323,6 +345,7 @@ undefined4 RakNet::RakString::ContainsNonprintableExceptSpaces() {
 }
 
 // ---- 序列化 (对应 BitStream 的 16 位长度 + 字节)
+// ---- Serialize @ 0x01022dc0
 void RakNet::RakString::Serialize(RakNet::BitStream *p1) {
   unsigned int len = len_of(this);
   unsigned short l = (unsigned short)len;
@@ -330,9 +353,13 @@ void RakNet::RakString::Serialize(RakNet::BitStream *p1) {
   if (len) p1->Write((char const *)text_of(this), (unsigned int)len);
   return;
 }
+// ---- Serialize @ 0x01022d70
 void RakNet::RakString::Serialize(char const *p1, RakNet::BitStream *p2) { (void)p1; Serialize(p2); return; }
+// ---- SerializeCompressed @ 0x01022e04
 void RakNet::RakString::SerializeCompressed(RakNet::BitStream *p1, unsigned char n2, bool b3) { (void)n2; (void)b3; Serialize(p1); return; }
+// ---- SerializeCompressed @ 0x01022dcc
 void RakNet::RakString::SerializeCompressed(char const *p1, RakNet::BitStream *p2, unsigned char n3, bool b4) { (void)p1; SerializeCompressed(p2, n3, b4); return; }
+// ---- Deserialize @ 0x010238f4
 int RakNet::RakString::Deserialize(RakNet::BitStream *p1) {
   unsigned short len = 0;
   if (!p1->ReadBits((unsigned char *)&len, 16, true)) return 0;
@@ -343,6 +370,7 @@ int RakNet::RakString::Deserialize(RakNet::BitStream *p1) {
   free(buf);
   return 1;
 }
+// ---- Deserialize @ 0x01022e10
 int RakNet::RakString::Deserialize(char *p1, RakNet::BitStream *p2)
 {
   // 0x01022e10 逐条对照: 网络序时长度直接读到栈上, 非网络序时读到 raw 再 2 字节反序;
@@ -371,22 +399,34 @@ int RakNet::RakString::Deserialize(char *p1, RakNet::BitStream *p2)
   p1[len] = 0;
   return 1;
 }
+// ---- DeserializeCompressed @ 0x01022e84
 void RakNet::RakString::DeserializeCompressed(RakNet::BitStream *p1, bool b2) { (void)b2; Deserialize(p1); return; }
+// ---- DeserializeCompressed @ 0x01022ec0
 void RakNet::RakString::DeserializeCompressed(char *p1, RakNet::BitStream *p2, bool b3) { (void)p1; DeserializeCompressed(p2, b3); return; }
 
 // ---- 格式化族 (vsnprintf 到 512 字节栈缓冲)
+// ---- Set @ 0x01023bd0
 void RakNet::RakString::Set(char const *p1, ...) { va_list ap; va_start(ap, p1); char buf[512]; vsnprintf(buf, sizeof(buf), p1 ? p1 : "", ap); va_end(ap); Assign(buf); return; }
+// ---- NonVariadic @ 0x01023a50
 undefined4 RakNet::RakString::NonVariadic(char const *p1) { Assign(p1); return 0; }
 void RakNet::RakString::Printf() { return; }
+// ---- FPrintf @ 0x01022b8c
 void RakNet::RakString::FPrintf(_cg_ph_sFILE *p1) { (void)p1; return; }
+// ---- FormatForPOST @ 0x01023d18
 void RakNet::RakString::FormatForPOST(char const *p1, char const *p2, char const *p3, char const *p4) { char buf[512]; snprintf(buf, sizeof(buf), "POST %s HTTP/1.1\r\nHost: %s\r\nContent-Type: %s\r\nContent-Length: %s\r\n\r\n", p1 ? p1 : "", p2 ? p2 : "", p3 ? p3 : "", p4 ? p4 : ""); Assign(buf); return; }
+// ---- FormatForPUT @ 0x01023d40
 void RakNet::RakString::FormatForPUT(char const *p1, char const *p2, char const *p3, char const *p4) { char buf[512]; snprintf(buf, sizeof(buf), "PUT %s HTTP/1.1\r\nHost: %s\r\nContent-Type: %s\r\nContent-Length: %s\r\n\r\n", p1 ? p1 : "", p2 ? p2 : "", p3 ? p3 : "", p4 ? p4 : ""); Assign(buf); return; }
+// ---- FormatForPUTOrPost @ 0x01023bf8
 void RakNet::RakString::FormatForPUTOrPost(char const *p1, char const *p2, char const *p3, char const *p4, char const *p5) { char buf[512]; snprintf(buf, sizeof(buf), "%s %s HTTP/1.1\r\nHost: %s\r\nContent-Type: %s\r\nContent-Length: %s\r\n\r\n", p1 ? p1 : "", p2 ? p2 : "", p3 ? p3 : "", p4 ? p4 : "", p5 ? p5 : ""); Assign(buf); return; }
+// ---- FormatForGET @ 0x01023d68
 undefined4 RakNet::RakString::FormatForGET(char const *p1, char const *p2) { char buf[512]; snprintf(buf, sizeof(buf), "GET %s HTTP/1.1\r\nHost: %s\r\n\r\n", p1 ? p1 : "", p2 ? p2 : ""); Assign(buf); return 0; }
+// ---- FormatForDELETE @ 0x01023e5c
 undefined4 RakNet::RakString::FormatForDELETE(char const *p1, char const *p2) { char buf[512]; snprintf(buf, sizeof(buf), "DELETE %s HTTP/1.1\r\nHost: %s\r\n\r\n", p1 ? p1 : "", p2 ? p2 : ""); Assign(buf); return 0; }
+// ---- MakeFilePath @ 0x010243a4
 undefined4 RakNet::RakString::MakeFilePath() { for (char *p = (char *)text_of(this); *p != 0; p++) if (*p == '/') *p = '\\'; return 0; }
 
 // ---- URLEncode / URLDecode
+// ---- URLEncode @ 0x010235c8
 int * RakNet::RakString::URLEncode() {
   const char *src = text_of(this);
   char buf[1536];
@@ -404,6 +444,7 @@ int * RakNet::RakString::URLEncode() {
   Assign(buf);
   return (int *)this;
 }
+// ---- URLDecode @ 0x010236b0
 int * RakNet::RakString::URLDecode() {
   const char *src = text_of(this);
   char *buf = (char *)malloc(strlen(src) + 1);
@@ -422,6 +463,7 @@ int * RakNet::RakString::URLDecode() {
 }
 
 // ---- SplitURI
+// ---- SplitURI @ 0x01023788
 void RakNet::RakString::SplitURI(_cg_ns_RakNet_RakString &p1, _cg_ns_RakNet_RakString &p2, _cg_ns_RakNet_RakString &p3) {
   const char *s = text_of(this);
   const char *scheme = strstr(s, "://");
@@ -459,12 +501,15 @@ int RakNet::RakString::ToString(unsigned long long n1) {
 }
 
 // ---- 同步与全局池
+// ---- LockMutex @ 0x0102301c
 void RakNet::RakString::LockMutex() { rak_enter(); return; }
+// ---- UnlockMutex @ 0x01023028
 void RakNet::RakString::UnlockMutex() { rak_leave(); return; }
 void RakNet::RakString::FreeMemory() { return; }
 void RakNet::RakString::FreeMemoryNoMutex() { return; }
 
 // ---- SQL 转义
+// ---- SQLEscape @ 0x01024244
 int * RakNet::RakString::SQLEscape() {
   const char *src = text_of(this);
   char *buf = (char *)malloc(strlen(src) * 2 + 1);

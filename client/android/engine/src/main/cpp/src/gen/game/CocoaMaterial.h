@@ -42,7 +42,8 @@ public:
   // f002a_unknown: width unknown (guess)
   unsigned char _pad_002a[3];
   // f002d_unknown: width unknown (guess)
-  unsigned char _pad_002d[123];
+  unsigned char _pad_002d[119];
+  unsigned int f00a4_u32;  // 真字段: 反编译体访问 0xa4
   unsigned int f00a8_u32;  // certain
   unsigned int f00ac_u32;  // certain
   unsigned int f00b0_u32;  // certain

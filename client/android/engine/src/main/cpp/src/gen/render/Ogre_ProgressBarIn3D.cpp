@@ -18,6 +18,7 @@ Ogre::ProgressBarIn3D::~ProgressBarIn3D()
 {
 }
 
+// ---- getRTTI @ 0x00e46bd0
 Ogre::RuntimeClass const* Ogre::ProgressBarIn3D::getRTTI() const
 
 {

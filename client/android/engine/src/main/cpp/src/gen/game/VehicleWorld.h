@@ -72,7 +72,9 @@ public:
   void init(World*, ActorVehicleAssemble*);  // 0x00d8fb88
   undefined4 notifyBlockLineIncludeBlock(WCoord const&, int);  // 0x00d8fc50
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[48];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
+  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
+  unsigned char _pad_000c[40];
   // f0034_unknown: width unknown (guess)
   unsigned char _pad_0034[8];
   // f003c_unknown: width unknown (guess)

@@ -64,7 +64,7 @@ public:
   unsigned int f004c_u32;  // certain
   unsigned int f0050_u32;  // certain
   unsigned int f0054_u32;  // guess
-  unsigned char _pad_0058[4];
+  unsigned int f0058_u32;  // 真字段: 反编译体访问 0x58
   unsigned int f005c_u32;  // guess
   unsigned int f0060_u32;  // guess
   unsigned int f0064_u32;  // guess

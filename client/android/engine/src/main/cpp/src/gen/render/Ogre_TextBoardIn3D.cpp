@@ -13,6 +13,7 @@ Ogre::TextBoardIn3D::~TextBoardIn3D()
 {
 }
 
+// ---- getRTTI @ 0x00e46be8
 Ogre::RuntimeClass const* Ogre::TextBoardIn3D::getRTTI() const
 
 {

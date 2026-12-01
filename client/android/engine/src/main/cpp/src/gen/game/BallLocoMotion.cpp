@@ -44,9 +44,10 @@ void BallLocoMotion::getRotation(Ogre::Quaternion& arg1)
   return;
 }
 
+// ---- needFullRotation @ 00cc9c20
 undefined4 BallLocoMotion::needFullRotation()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BallLocoMotion::updateBindActor()

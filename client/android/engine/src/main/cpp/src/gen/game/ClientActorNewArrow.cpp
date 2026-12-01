@@ -18,9 +18,10 @@ void ClientActorNewArrow::load(void const*, int)
 {
 }
 
+// ---- getObjType @ 00d6b6d8
 int ClientActorNewArrow::getObjType()
 {
-  return (undefined4)0;
+  return 9;
 }
 
 void ClientActorNewArrow::onImpactWithActor(ClientActor*)

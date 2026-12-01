@@ -66,7 +66,7 @@ public:
   virtual void GetInternalID(RakNet::SystemAddress, int) const override;  // vt[48]
   virtual void SetInternalID(RakNet::SystemAddress, int) override;  // vt[49]
   virtual void GetExternalID(RakNet::SystemAddress) const override;  // vt[50]
-  virtual undefined4 GetMyGUID() const override;  // vt[51]
+  virtual RakNet::RakNetGUID GetMyGUID() const override;  // vt[51]
   virtual void setMyGUID(RakNet::RakNetGUID) override;  // vt[52]
   virtual undefined4 * GetMyBoundAddress(int) override;  // vt[53]
   virtual void GetGuidFromSystemAddress(RakNet::SystemAddress) const override;  // vt[54]

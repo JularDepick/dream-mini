@@ -38,8 +38,7 @@ void Mini::MmkvMgr::actualSize(char const* p1, int n2)
 // ---- allKeys @ 00f9a7fc
 void Mini::MmkvMgr::allKeys(char const* p1, int n2)
 {
-  uintptr_t x3 = 0;
-  __unres(((uintptr_t)this),n2,x3);
+  Mini::mmkvAllKeys(p1, n2);
   return;
 }
 

@@ -43,7 +43,7 @@ public:
   // f00a8_unknown: width unknown (guess)
   unsigned char _pad_00a8[4];
   // f00ac_unknown: width unknown (guess)
-  unsigned char _pad_00ac[4];
+  unsigned int f00ac_u32;  // 真字段: 反编译体访问 0xac
   unsigned int f00b0_u32;  // high
   unsigned int f00b4_u32;  // high
   unsigned int f00b8_u32;  // high

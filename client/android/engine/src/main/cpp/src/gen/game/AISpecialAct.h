@@ -21,7 +21,7 @@ public:
   virtual void reset();  // vt[6]
   virtual void update();  // vt[7]
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[4];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
   unsigned int f0008_u32;  // high
   unsigned int f000c_u32;  // high
   unsigned int f0010_u32;  // guess

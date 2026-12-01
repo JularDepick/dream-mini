@@ -98,6 +98,7 @@ void BlockPhysicsParts::createCollideData(CollisionDetect*, World*, WCoord const
 }
 
 // hasContainer @ 006d1cf0
+// ---- hasContainer @ 0x006d1cf0
 undefined4 BlockPhysicsParts::hasContainer()
 {
     return (undefined4)(1);
@@ -147,6 +148,7 @@ void BlockPhysicsParts::canPutOntoFace(WorldProxy*, WCoord const&, int)
 }
 
 // convertDataByRotate @ 006d22d4
+// ---- convertDataByRotate @ 0x006d22d4
 undefined4 BlockPhysicsParts::convertDataByRotate(int n1, int n2)
 {
     uintptr_t uVar1;

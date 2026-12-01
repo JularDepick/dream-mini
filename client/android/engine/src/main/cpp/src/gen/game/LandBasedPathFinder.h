@@ -30,7 +30,15 @@ public:
   uint * openPoint(WCoord const&, bool);  // 0x00e18594
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // high
-  unsigned char _pad_0008[152];
+  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
+  unsigned char _pad_0010[128];
+  unsigned char f0090_u8;  // 真字段: 反编译体访问 0x90
+  unsigned char f0091_u8;  // 真字段: 反编译体访问 0x91
+  unsigned char f0092_u8;  // 真字段: 反编译体访问 0x92
+  unsigned char f0093_u8;  // 真字段: 反编译体访问 0x93
+  unsigned char f0094_u8;  // 真字段: 反编译体访问 0x94
+  unsigned char _pad_0095[11];
   unsigned int f00a0_u32;  // high
   unsigned int f00a4_u32;  // high
   unsigned int f00a8_u32;  // high

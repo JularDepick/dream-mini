@@ -26,7 +26,9 @@ public:
   undefined4 item2Blockdata(int, bool);  // 0x00dac610
   int * newObject();  // 0x006c35e0
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[164];
+  unsigned char _pad_0004[4];
+  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
+  unsigned char _pad_000c[156];
   unsigned char f00a8_u8;  // high
   unsigned char _pad_00a9[3];  // tail to sizeof
 };

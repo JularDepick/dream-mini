@@ -1255,7 +1255,7 @@ void RichText::AddText(char const* p1, int n2, int n3, int n4)
       }
       (*(uint32_t *)((char *)this + 0x1cc)) = iVar5 + 8;
     }
-    ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 0x20)))(this,0);
+    this->UpdateSelf(0.0f);
     this->AddRenderText((char const *)(uintptr_t)(__b_p1), (*(Ogre::ColorQuad *)(uintptr_t)(((uintptr_t)this) + 0x1f8)));
     iVar4 = iStack_30 + -0xc;
     if ((iVar4 != iVar3) && (iVar3 = stub_stub_func_0x018858cc(iStack_30 + -4,0xffffffff), iVar3 < 1)) {
@@ -2280,7 +2280,7 @@ void RichText::SetRenderText(char const* p1, Ogre::ColorQuad const& p2)
   if (__b_p1 != 0) {
     this->Clear();
     this->clearHistory();
-    ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 0x20)))(this,0);
+    this->UpdateSelf(0.0f);
     this->AddRenderText((char const *)(uintptr_t)(__b_p1), (*(Ogre::ColorQuad *)(uintptr_t)(__b_p2)));
     piVar1 = (int *)(*(uint32_t *)((char *)this + 0x1bc));
     if ((uint)((((*(uint32_t *)((char *)this + 0x1d8)) - (*(uint32_t *)((char *)this + 0x1c8)) >> 2) + -1) * 0x40 +

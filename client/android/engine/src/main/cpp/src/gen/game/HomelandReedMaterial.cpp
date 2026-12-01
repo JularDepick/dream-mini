@@ -19,9 +19,10 @@ void HomelandReedMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionM
 {
 }
 
+// ---- hasContainer @ 00dbe3c4
 undefined4 HomelandReedMaterial::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 HomelandReedMaterial::createContainer(World*, WCoord const&)
@@ -29,18 +30,20 @@ undefined4 HomelandReedMaterial::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
+// ---- getTickRandomly @ 00dbe3c8
 undefined4 HomelandReedMaterial::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void HomelandReedMaterial::onBlockRemoved(World*, WCoord const&, int, int)
 {
 }
 
-undefined4 HomelandReedMaterial::canStayOnPos(WorldProxy*, WCoord const&)
+// ---- canStayOnPos @ 00dbe3c0
+undefined4 HomelandReedMaterial::canStayOnPos(WorldProxy* arg1, WCoord const& arg2)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 int * HomelandReedMaterial::newObject()

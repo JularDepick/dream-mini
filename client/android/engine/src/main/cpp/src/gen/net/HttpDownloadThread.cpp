@@ -2,6 +2,9 @@
 // class: HttpDownloadThread
 #include "gen/net/HttpDownloadThread.h"
 #include "gen/net/netrt.h"
+#include "gen/render/Ogre_OSEvent.h"
+#include <unistd.h>
+#include "gen/net/netrt_string_cow.h"
 
 // ---- HttpDownloadThread @ 0084ab98
 HttpDownloadThread::HttpDownloadThread()
@@ -401,30 +404,25 @@ void HttpDownloadThread::addTask(HttpFileTask* p1)
 }
 
 // ---- setThreadName @ 0084a664
-void HttpDownloadThread::setThreadName(char const* p1)
+// 原库: strlen(形参) 后调 0x00a37b14 (旧 ABI string 的 assign(const char*, size_t)),
+// 目标槽 this+0x48.
+void HttpDownloadThread::setThreadName(char const *p1)
 {
-  uint32_t uVar1 = 0;
-  uVar1 = __unres(p1);
-  __unres(((uintptr_t)((uintptr_t)this) + 72),p1,uVar1);
-  return;
+  netrt::cow::assign_range(
+      reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x48),
+      p1, (uint32_t)strlen(p1));
 }
 
 // ---- start_next @ 0084a680
 void HttpDownloadThread::start_next()
 {
-  uintptr_t x1 = 0;
-  uintptr_t x2 = 0;
-  uintptr_t x3 = 0;
-  uint32_t uVar1 = 0;
-  uint32_t uVar2 = 0;
-  if (__nf<int32_t>(this, 0x14) == 0) {
-  __unres(__unres() + 0x84a696,0x183,2,0,x3);
-  uVar2 = __nf<uint32_t>(this, 0x48);
-  uVar1 = __unres();
-  __unres(__unres() + 0x84a6a8,uVar2,uVar1);
-  __unres(((uintptr_t)((uintptr_t)this) + 8));
+  // 0x0084a680: 0x14 为 0 才触发; 日志打线程名 (0x48 的 c_str) 与 pid; OSEvent 子对象在 this+8.
+  if (__nf<uint32_t>(this, 0x14) == 0) {
+    char *name = (char *)(uintptr_t)__nf<uint32_t>(this, 0x48);
+    long long pid = (long long)getpid();
+    LogLocal("http_thread [%s] start_next, pid=[%lld]", name, pid);
+    ((Ogre::OSEvent *)((char *)this + 8))->trigger();
   }
-  return;
 }
 
 static_assert(sizeof(HttpDownloadThread_layout32) == 76, "sizeof mismatch for HttpDownloadThread");

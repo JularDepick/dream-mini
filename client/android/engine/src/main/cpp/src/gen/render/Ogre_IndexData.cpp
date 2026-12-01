@@ -23,6 +23,7 @@ Ogre::IndexData::~IndexData()
 {
 }
 
+// ---- getRTTI @ 0x00e81d44
 Ogre::RuntimeClass const* Ogre::IndexData::getRTTI() const
 {
   return &Ogre::IndexData::m_RTTI;

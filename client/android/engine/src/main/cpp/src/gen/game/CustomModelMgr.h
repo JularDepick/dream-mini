@@ -233,7 +233,8 @@ public:
   unsigned int f018c_u32;  // certain
   unsigned int f0190_u32;  // certain
   unsigned int f0194_u32;  // certain
-  unsigned char _pad_0198[4];
+  unsigned char f0198_u8;  // 真字段: 反编译体访问 0x198
+  unsigned char _pad_0199[3];
   // f019c_unknown: width unknown (guess)
   unsigned char _pad_019c[4];
   // f01a0_unknown: width unknown (guess)

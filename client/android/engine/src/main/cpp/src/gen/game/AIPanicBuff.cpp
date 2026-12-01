@@ -31,9 +31,10 @@ void AIPanicBuff::reset()
 {
 }
 
+// ---- getMotionType @ 006b5b60
 undefined4 AIPanicBuff::getMotionType()
 {
-  return (undefined4)0;
+  return 9;
 }
 
 static_assert(sizeof(AIPanicBuff_layout32) == 44, "sizeof mismatch for AIPanicBuff");

@@ -31,19 +31,22 @@ void AIBoom::update()
 {
 }
 
+// ---- canInterruptInteract @ 006a4f14
 undefined4 AIBoom::canInterruptInteract()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- canInterruptedByInteract @ 006a4f18
 undefined4 AIBoom::canInterruptedByInteract()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getMotionType @ 006a4f1c
 undefined4 AIBoom::getMotionType()
 {
-  return (undefined4)0;
+  return 0xd;
 }
 
 static_assert(sizeof(AIBoom_layout32) == 28, "sizeof mismatch for AIBoom");

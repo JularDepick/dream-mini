@@ -27,9 +27,10 @@ void BlockHomelandTimberTree::createCollideData(CollisionDetect*, World*, WCoord
 {
 }
 
+// ---- hasContainer @ 00dc0254
 undefined4 BlockHomelandTimberTree::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockHomelandTimberTree::createContainer(World*, WCoord const&)
@@ -45,9 +46,10 @@ void BlockHomelandTimberTree::onBlockRemoved(World*, WCoord const&, int, int)
 {
 }
 
+// ---- getDrawType @ 00dc0250
 undefined4 BlockHomelandTimberTree::getDrawType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockHomelandTimberTree::getGeomMtl(BaseSection*, WCoord const&)

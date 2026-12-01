@@ -19,17 +19,22 @@ undefined4 TombStoneContainer::index2Grid(int)
   return (undefined4)0;
 }
 
+// ---- onAttachUI @ 0070c934
 void TombStoneContainer::onAttachUI()
 {
+  return;
 }
 
+// ---- onDetachUI @ 0070c938
 void TombStoneContainer::onDetachUI()
 {
+  return;
 }
 
+// ---- getGridCount @ 0070c93c
 undefined4 TombStoneContainer::getGridCount()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void TombStoneContainer::enterWorld(World*)
@@ -40,14 +45,16 @@ void TombStoneContainer::leaveWorld()
 {
 }
 
+// ---- getObjType @ 0070c92c
 undefined4 TombStoneContainer::getObjType()
 {
-  return (undefined4)0;
+  return 0x13;
 }
 
+// ---- getUnionType @ 0070c920
 undefined4 TombStoneContainer::getUnionType()
 {
-  return (undefined4)0;
+  return 0x2d;
 }
 
 undefined4 TombStoneContainer::save(flatbuffers::FlatBufferBuilder&)
@@ -65,8 +72,10 @@ undefined4 TombStoneContainer::getItemAndAttrib(_cg_tmpl_google_protobuf_Repeate
   return (undefined4)0;
 }
 
+// ---- updateTick @ 0070c930
 void TombStoneContainer::updateTick()
 {
+  return;
 }
 
 void TombStoneContainer::updateDisplay(float)
@@ -77,9 +86,10 @@ void TombStoneContainer::dropItems()
 {
 }
 
+// ---- getText @ 0070c958
 undefined4 TombStoneContainer::getText()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x5c));
 }
 
 void TombStoneContainer::setText(char const*)
@@ -95,14 +105,16 @@ void TombStoneContainer::removeItemByCount(int, int)
 {
 }
 
+// ---- getEditFlag @ 0070c924
 undefined4 TombStoneContainer::getEditFlag()
 {
-  return (undefined4)0;
+  return (*(unsigned char *)((char *)(const void *)this + 0x65));
 }
 
+// ---- getLootResultInfoSize @ 0070c940
 undefined4 TombStoneContainer::getLootResultInfoSize()
 {
-  return (undefined4)0;
+  return ((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x70))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x6c))))) >> (int32_t)(2));
 }
 
 undefined4 TombStoneContainer::getLootResultInfoByType(int)
@@ -128,9 +140,10 @@ undefined4 TombStoneContainer::getTombStoneContent()
   return (undefined4)0;
 }
 
+// ---- getMobGiftNum @ 0070c94c
 undefined4 TombStoneContainer::getMobGiftNum()
 {
-  return (undefined4)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x9c))) != 0);
 }
 
 void TombStoneContainer::addItemByCount(int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
@@ -168,8 +181,14 @@ void TombStoneContainer::init()
 {
 }
 
-void TombStoneContainer::setFontColor(int, int, int)
+// ---- setFontColor @ 0070d430
+void TombStoneContainer::setFontColor(int arg1, int arg2, int arg3)
 {
+  (*(unsigned char *)((char *)(const void *)this + 0x5a)) = (unsigned char)arg1;
+  (*(unsigned char *)((char *)(const void *)this + 0x59)) = (unsigned char)arg2;
+  (*(unsigned char *)((char *)(const void *)this + 0x58)) = (unsigned char)arg3;
+  (*(unsigned char *)((char *)(const void *)this + 0x5b)) = 0xff;
+  return;
 }
 
 void TombStoneContainer::setGridItemId(int)

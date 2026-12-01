@@ -10,14 +10,16 @@ BlockStoneCoreContainer::~BlockStoneCoreContainer()
 {
 }
 
+// ---- getObjType @ 0070c204
 undefined4 BlockStoneCoreContainer::getObjType()
 {
-  return (undefined4)0;
+  return 0x27;
 }
 
+// ---- getUnionType @ 0070c200
 undefined4 BlockStoneCoreContainer::getUnionType()
 {
-  return (undefined4)0;
+  return 0x16;
 }
 
 undefined4 BlockStoneCoreContainer::save(flatbuffers::FlatBufferBuilder&)

@@ -40,7 +40,10 @@ public:
   unsigned int f0018_u32;  // certain
   unsigned int f001c_u32;  // certain
   unsigned int f0020_u32;  // high
-  unsigned char _pad_0024[16];  // tail to sizeof
+  unsigned int f0024_u32;  // 真字段: 反编译体访问 0x24
+  unsigned int f0028_u32;  // 真字段: 反编译体访问 0x28
+  unsigned int f002c_u32;  // 真字段: 反编译体访问 0x2c
+  unsigned int f0030_u32;  // 真字段: 反编译体访问 0x30  // tail to sizeof
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

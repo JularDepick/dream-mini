@@ -82,7 +82,9 @@ public:
   unsigned int f0068_u32;  // certain
   unsigned int f006c_u32;  // certain
   unsigned int f0070_u32;  // certain
-  unsigned char _pad_0074[12];
+  unsigned int f0074_u32;  // 真字段: 反编译体访问 0x74
+  unsigned int f0078_u32;  // 真字段: 反编译体访问 0x78
+  unsigned int f007c_u32;  // 真字段: 反编译体访问 0x7c
   unsigned int f0080_u32;  // certain
   unsigned char f0084_u8;  // high
   unsigned char f0085_u8;  // certain

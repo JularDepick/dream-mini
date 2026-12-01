@@ -2,6 +2,7 @@
 // class: HttpFileTask
 #include "gen/net/HttpFileTask.h"
 #include "gen/net/netrt.h"
+#include <ctime>
 
 // ---- HttpFileTask @ 0084b7d8
 HttpFileTask::HttpFileTask()
@@ -301,19 +302,14 @@ void HttpFileTask::setDownloadProgress(int n1, int n2)
 // ---- task_begin @ 0084c9f8
 void HttpFileTask::task_begin()
 {
-  int32_t iVar1 = 0;
-  if (__nf<int8_t>(this, 0x28) == '\0') {
-  iVar1 = __unres(0);
-  __nf<uint32_t>(this, 0x24) = iVar1;
-  if (__nf<int8_t>(this, 0x24) == '\0') {
-  if (__nf<uint32_t>(this, 0x0) == 0) {
-  __unres();
-  }
-  else {
-  __unres(((uintptr_t)this));
-  }
-  }
-  __nf<uint8_t>(this, 0x8) = 1;
+  if (__nf<int8_t>(this, 0xa) == 0) {
+    int32_t t = (int32_t)::time(0);
+    __nf<uint32_t>(this, 0x24) = (uint32_t)t;
+    if (__nf<int8_t>(this, 0x9) == 0) {
+      if (__nf<uint32_t>(this, 0x0) == 0) { this->uploadByStep(); }
+      else { this->downloadByStep(); }
+    }
+    __nf<uint8_t>(this, 0x2) = 1;
   }
   return;
 }

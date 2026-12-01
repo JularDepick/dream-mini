@@ -14,14 +14,16 @@ WorldContainerHydarm::~WorldContainerHydarm()
 {
 }
 
+// ---- getObjType @ 00700624
 undefined4 WorldContainerHydarm::getObjType()
 {
-  return (undefined4)0;
+  return 0xf;
 }
 
+// ---- getUnionType @ 00700620
 undefined4 WorldContainerHydarm::getUnionType()
 {
-  return (undefined4)0;
+  return 5;
 }
 
 undefined4 WorldContainerHydarm::save(flatbuffers::FlatBufferBuilder&)

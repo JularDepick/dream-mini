@@ -6,12 +6,14 @@
 #include "gen/net/netrt.h"
 #include "gen/net/netrt_sync.h"
 
+// ---- SimpleMutex @ 0x0102b5c8
 RakNet::SimpleMutex::SimpleMutex()
 {
   f0004_u8 = 0;
   Init();
 }
 
+// ---- ~SimpleMutex @ 0x0102b598
 RakNet::SimpleMutex::~SimpleMutex()
 {
   netrt::mutex_release(&__nf<uint32_t>(this, 0x0));

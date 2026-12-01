@@ -14,9 +14,18 @@ jsonxx::Value::Value(jsonxx::Value const&)
 {
 }
 
+// ---- empty @ 0x0163a7b4 (类型标签分派)
 bool jsonxx::Value::empty()
 {
-  return (bool)0;
+  if (f0000_u32 == 6u)
+  {
+    return true;
+  }
+  if (f0000_u32 == 1u || f0000_u32 == 4u || f0000_u32 == 5u)
+  {
+    return f0008_u32 == 0;
+  }
+  return false;
 }
 
 void jsonxx::Value::import(jsonxx::Array const&)

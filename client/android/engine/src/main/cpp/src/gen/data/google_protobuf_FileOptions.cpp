@@ -51,9 +51,10 @@ int google::protobuf::FileOptions::SerializeWithCachedSizesToArray(unsigned char
   return (int)0;
 }
 
+// ---- GetCachedSize @ 0x0164bbc0 (4 字节)
 undefined4 google::protobuf::FileOptions::GetCachedSize() const
 {
-  return (undefined4)0;
+  return (undefined4)f0024_u32;
 }
 
 void google::protobuf::FileOptions::CopyFrom(google::protobuf::Message const&)
@@ -66,11 +67,14 @@ void google::protobuf::FileOptions::MergeFrom(google::protobuf::Message const&)
 
 
 
-void google::protobuf::FileOptions::SetCachedSize(int) const
+// ---- SetCachedSize @ 0x0164c088 (6 字节)
+void google::protobuf::FileOptions::SetCachedSize(int size) const
 {
+  *const_cast<unsigned int *>(&f0024_u32) = (unsigned int)size;
 }
 
 
+// ---- GetMetadata @ 0x0164c484
 google::protobuf::Metadata google::protobuf::FileOptions::GetMetadata() const
 {
   return google::protobuf::Metadata();
@@ -80,8 +84,10 @@ void google::protobuf::FileOptions::CopyFrom(google::protobuf::FileOptions const
 {
 }
 
+// ---- InitAsDefaultInstance @ 0x0164ea74 (2 字节, 原库空体)
 void google::protobuf::FileOptions::InitAsDefaultInstance()
 {
+  // 原库体: 空 (无指针类默认实例需要挂接).
 }
 
 void google::protobuf::FileOptions::MergeFrom(google::protobuf::FileOptions const&)

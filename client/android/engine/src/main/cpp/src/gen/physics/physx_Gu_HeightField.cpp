@@ -174,8 +174,13 @@ void physx::Gu::HeightField::getHeightInternal2(unsigned int, float, float)
 {
 }
 
-void physx::Gu::HeightField::importExtraData(physx::PxDeserializationContext&)
+// ---- importExtraData @ 0x0151997c ----
+void physx::Gu::HeightField::importExtraData(physx::PxDeserializationContext& context)
 {
+  unsigned char* ctx = reinterpret_cast<unsigned char*>(&context);
+  const unsigned int base = (*reinterpret_cast<const unsigned int*>(ctx + 4) + 0xfu) & 0xfffffff0u;
+  *reinterpret_cast<unsigned int*>(ctx + 4) = base + mNbRows * mNbColumns * 4u;
+  mSamplesSlot = base;
 }
 
 uint physx::Gu::HeightField::isCollisionVertexPreca(unsigned int, unsigned int, unsigned int, unsigned short)

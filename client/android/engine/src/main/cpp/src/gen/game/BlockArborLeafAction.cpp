@@ -14,12 +14,16 @@ void BlockArborLeafAction::blockTick(World*, WCoord const&)
 {
 }
 
-void BlockArborLeafAction::onBlockAdded(World*, WCoord const&)
+// ---- onBlockAdded @ 00d91b9c
+void BlockArborLeafAction::onBlockAdded(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
-void BlockArborLeafAction::onBlockRemoved(World*, WCoord const&, int, int)
+// ---- onBlockRemoved @ 00d91ba0
+void BlockArborLeafAction::onBlockRemoved(World* arg1, WCoord const& arg2, int arg3, int arg4)
 {
+  return;
 }
 
 void BlockArborLeafAction::RandomTransformNormal2Special(World*, WCoord const&, int, int, int, int)

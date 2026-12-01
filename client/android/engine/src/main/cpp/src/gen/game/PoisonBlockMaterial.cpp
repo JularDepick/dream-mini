@@ -15,23 +15,26 @@ int PoisonBlockMaterial::getClassName() const
   return (int)0;
 }
 
+// ---- getTickRandomly @ 006d2b64
 undefined4 PoisonBlockMaterial::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void PoisonBlockMaterial::blockTick(World*, WCoord const&)
 {
 }
 
+// ---- getTickInterval @ 006d2b68
 undefined4 PoisonBlockMaterial::getTickInterval()
 {
-  return (undefined4)0;
+  return 100;
 }
 
+// ---- canTickImmediate @ 006d2b6c
 undefined4 PoisonBlockMaterial::canTickImmediate()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void PoisonBlockMaterial::onBlockAdded(World*, WCoord const&)

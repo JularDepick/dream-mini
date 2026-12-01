@@ -15,6 +15,7 @@ Ogre::SurfaceData::~SurfaceData()
 {
 }
 
+// ---- getRTTI @ 0x00eee7f4
 Ogre::RuntimeClass const* Ogre::SurfaceData::getRTTI() const
 {
   return &Ogre::SurfaceData::m_RTTI;

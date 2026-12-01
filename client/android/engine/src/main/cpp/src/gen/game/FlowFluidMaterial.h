@@ -36,7 +36,8 @@ public:
   // f006c_unknown: width unknown (guess)
   unsigned char _pad_006c[32];
   // f008c_unknown: width unknown (guess)
-  unsigned char _pad_008c[48];
+  unsigned char _pad_008c[44];
+  unsigned int f00b8_u32;  // 真字段: 反编译体访问 0xb8
   unsigned int f00bc_u32;  // guess
   unsigned int f00c0_u32;  // high
   unsigned int f00c4_u32;  // high

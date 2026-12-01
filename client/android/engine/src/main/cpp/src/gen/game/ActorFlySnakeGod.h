@@ -82,7 +82,8 @@ public:
   unsigned int f0258_u32;  // certain
   unsigned int f025c_ptr;  // high
   float f0260_f32;  // certain
-  unsigned char _pad_0264[8];
+  unsigned int f0264_u32;  // 真字段: 反编译体访问 0x264
+  unsigned int f0268_u32;  // 真字段: 反编译体访问 0x268
   unsigned int f026c_u32;  // certain
   unsigned int f0270_u32;  // certain
   unsigned int f0274_u32;  // certain

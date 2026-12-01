@@ -24,9 +24,10 @@ int BlockRadioProducer::calInputPower(World*, WCoord const&)
   return (int)0;
 }
 
+// ---- isProducer @ 00da5780
 undefined4 BlockRadioProducer::isProducer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 int * BlockRadioProducer::newObject()

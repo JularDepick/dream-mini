@@ -19,13 +19,16 @@ int ChunkGenFlat::createChunk(int, int)
   return (int)0;
 }
 
-void ChunkGenFlat::initEcosysData(int, int)
+// ---- initEcosysData @ 00dffd24
+void ChunkGenFlat::initEcosysData(int arg1, int arg2)
 {
+  return;
 }
 
+// ---- getSpawnMinY @ 00dffd20
 undefined4 ChunkGenFlat::getSpawnMinY()
 {
-  return (undefined4)0;
+  return 6;
 }
 
 void ChunkGenFlat::createChunkData(unsigned short*&, unsigned char*&, unsigned char*&, int, int)

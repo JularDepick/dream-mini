@@ -15,7 +15,7 @@ public:
   ~RichTextLine();
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0000_u32;  // 0x00 真字段 (RichTextLine 访问 *param_1)
-  unsigned char _pad_0004[4];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
   unsigned int f0008_u32;  // certain
   unsigned int f000c_u32;  // certain
   unsigned int f0010_ptr;  // certain

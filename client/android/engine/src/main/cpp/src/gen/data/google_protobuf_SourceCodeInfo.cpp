@@ -51,9 +51,10 @@ int google::protobuf::SourceCodeInfo::SerializeWithCachedSizesToArray(unsigned c
   return (int)0;
 }
 
+// ---- GetCachedSize @ 0x0164bbe8 (4 字节)
 undefined4 google::protobuf::SourceCodeInfo::GetCachedSize() const
 {
-  return (undefined4)0;
+  return (undefined4)f000c_u32;
 }
 
 void google::protobuf::SourceCodeInfo::CopyFrom(google::protobuf::Message const&)
@@ -66,11 +67,14 @@ void google::protobuf::SourceCodeInfo::MergeFrom(google::protobuf::Message const
 
 
 
-void google::protobuf::SourceCodeInfo::SetCachedSize(int) const
+// ---- SetCachedSize @ 0x0164c1da (6 字节)
+void google::protobuf::SourceCodeInfo::SetCachedSize(int size) const
 {
+  f000c_u32 = (unsigned int)size;
 }
 
 
+// ---- GetMetadata @ 0x0164c5ec
 google::protobuf::Metadata google::protobuf::SourceCodeInfo::GetMetadata() const
 {
   return google::protobuf::Metadata();
@@ -80,8 +84,10 @@ void google::protobuf::SourceCodeInfo::CopyFrom(google::protobuf::SourceCodeInfo
 {
 }
 
+// ---- InitAsDefaultInstance @ 0x0164f73c (2 字节, 原库空体)
 void google::protobuf::SourceCodeInfo::InitAsDefaultInstance()
 {
+  // 原库体: 空 (无指针类默认实例需要挂接).
 }
 
 void google::protobuf::SourceCodeInfo::MergeFrom(google::protobuf::SourceCodeInfo const&)
@@ -92,12 +98,20 @@ void google::protobuf::SourceCodeInfo::SharedCtor()
 {
 }
 
+// ---- SharedDtor @ 0x0164f7b6 (2 字节, 原库空体)
 void google::protobuf::SourceCodeInfo::SharedDtor()
 {
+  // 原库体: 空 (没有私有堆内存).
 }
 
-void google::protobuf::SourceCodeInfo::Swap(google::protobuf::SourceCodeInfo*)
+// ---- Swap @ 0x01650650 (原库体: 同址直接返回, 否则逐字段交换)
+void google::protobuf::SourceCodeInfo::Swap(google::protobuf::SourceCodeInfo* other)
 {
+  if (other != this)
+  {
+    std::swap(f0004_u32, other->f0004_u32);
+    std::swap(f000c_u32, other->f000c_u32);
+  }
 }
 
 int google::protobuf::SourceCodeInfo::default_instance()

@@ -51,9 +51,10 @@ int google::protobuf::OneofDescriptorProto::SerializeWithCachedSizesToArray(unsi
   return (int)0;
 }
 
+// ---- GetCachedSize @ 0x0164bbac (4 字节)
 undefined4 google::protobuf::OneofDescriptorProto::GetCachedSize() const
 {
-  return (undefined4)0;
+  return (undefined4)f000c_u32;
 }
 
 void google::protobuf::OneofDescriptorProto::CopyFrom(google::protobuf::Message const&)
@@ -66,11 +67,14 @@ void google::protobuf::OneofDescriptorProto::MergeFrom(google::protobuf::Message
 
 
 
-void google::protobuf::OneofDescriptorProto::SetCachedSize(int) const
+// ---- SetCachedSize @ 0x0164bfe4 (6 字节)
+void google::protobuf::OneofDescriptorProto::SetCachedSize(int size) const
 {
+  *const_cast<unsigned int *>(&f000c_u32) = (unsigned int)size;
 }
 
 
+// ---- GetMetadata @ 0x0164c3f8
 google::protobuf::Metadata google::protobuf::OneofDescriptorProto::GetMetadata() const
 {
   return google::protobuf::Metadata();
@@ -80,8 +84,10 @@ void google::protobuf::OneofDescriptorProto::CopyFrom(google::protobuf::OneofDes
 {
 }
 
+// ---- InitAsDefaultInstance @ 0x0164e2b4 (2 字节, 原库空体)
 void google::protobuf::OneofDescriptorProto::InitAsDefaultInstance()
 {
+  // 原库体: 空 (无指针类默认实例需要挂接).
 }
 
 void google::protobuf::OneofDescriptorProto::MergeFrom(google::protobuf::OneofDescriptorProto const&)
@@ -96,8 +102,16 @@ void google::protobuf::OneofDescriptorProto::SharedDtor()
 {
 }
 
-void google::protobuf::OneofDescriptorProto::Swap(google::protobuf::OneofDescriptorProto*)
+// ---- Swap @ 0x0164e4de (原库体: 同址直接返回, 否则逐字段交换)
+void google::protobuf::OneofDescriptorProto::Swap(google::protobuf::OneofDescriptorProto* other)
 {
+  if (other != this)
+  {
+    std::swap(f0004_u32, other->f0004_u32);
+    std::swap(f0008_u32, other->f0008_u32);
+    std::swap(f000c_u32, other->f000c_u32);
+    std::swap(f0010_ptr, other->f0010_ptr);
+  }
 }
 
 int google::protobuf::OneofDescriptorProto::default_instance()

@@ -15,9 +15,10 @@ int BlockGiantTotem::getClassName() const
   return (int)0;
 }
 
+// ---- hasContainer @ 00db3c84
 undefined4 BlockGiantTotem::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockGiantTotem::createContainer(World*, WCoord const&)

@@ -51,21 +51,28 @@ public:
   unsigned int f005c_u32;  // high
   unsigned int f0060_u32;  // high
   unsigned int f0064_u32;  // guess
-  unsigned char _pad_0068[8];
+  unsigned int f0068_u32;  // 真字段: 反编译体访问 0x68
+  unsigned int f006c_u32;  // 真字段: 反编译体访问 0x6c
   unsigned int f0070_u32;  // guess
-  unsigned char _pad_0074[8];
+  unsigned int f0074_u32;  // 真字段: 反编译体访问 0x74
+  unsigned int f0078_u32;  // 真字段: 反编译体访问 0x78
   unsigned int f007c_u32;  // guess
-  unsigned char _pad_0080[8];
+  unsigned int f0080_u32;  // 真字段: 反编译体访问 0x80
+  unsigned int f0084_u32;  // 真字段: 反编译体访问 0x84
   unsigned int f0088_u32;  // guess
-  unsigned char _pad_008c[8];
+  unsigned int f008c_u32;  // 真字段: 反编译体访问 0x8c
+  unsigned int f0090_u32;  // 真字段: 反编译体访问 0x90
   unsigned int f0094_u32;  // guess
-  unsigned char _pad_0098[8];
+  unsigned int f0098_u32;  // 真字段: 反编译体访问 0x98
+  unsigned int f009c_u32;  // 真字段: 反编译体访问 0x9c
   unsigned int f00a0_u32;  // high
   unsigned char _pad_00a4[8];
   unsigned int f00ac_u32;  // high
-  unsigned char _pad_00b0[8];
+  unsigned int f00b0_u32;  // 真字段: 反编译体访问 0xb0
+  unsigned int f00b4_u32;  // 真字段: 反编译体访问 0xb4
   unsigned int f00b8_u32;  // high
-  unsigned char _pad_00bc[8];
+  unsigned int f00bc_u32;  // 真字段: 反编译体访问 0xbc
+  unsigned int f00c0_u32;  // 真字段: 反编译体访问 0xc0
   unsigned int f00c4_u32;  // high
   unsigned int f00c8_ptr;  // high
   unsigned int f00cc_ptr;  // high

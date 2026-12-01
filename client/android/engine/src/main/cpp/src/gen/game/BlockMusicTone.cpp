@@ -44,9 +44,10 @@ undefined4 BlockMusicTone::onTrigger(World*, WCoord const&, DirectionType, Clien
 }
 
 // getSegmentMask @ 006cfa9c
+// ---- getSegmentMask @ 006cfa9c
 undefined4 BlockMusicTone::getSegmentMask()
 {
-    return (undefined4)(0xf);
+  return 0xf;
 }
 
 // newObject @ 006c4aa8

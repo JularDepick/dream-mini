@@ -26,7 +26,9 @@ public:
   // ---- static data members ----
   static unsigned int ms_paramkey_speed;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[24];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
+  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
+  unsigned char _pad_000c[16];
   unsigned char f001c_u8;  // certain
   unsigned char _pad_001d[23];
   unsigned int f0034_u32;  // certain
@@ -44,7 +46,8 @@ public:
   unsigned int f0064_u32;  // certain
   unsigned int f0068_u32;  // certain
   unsigned int f006c_u32;  // certain
-  unsigned char _pad_0070[4];
+  unsigned char f0070_u8;  // 真字段: 反编译体访问 0x70
+  unsigned char _pad_0071[3];
   unsigned int f0074_u32;  // certain
 };
 

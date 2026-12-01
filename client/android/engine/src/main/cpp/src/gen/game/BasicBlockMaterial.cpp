@@ -37,9 +37,10 @@ void BasicBlockMaterial::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVe
 {
 }
 
+// ---- getTextureType @ 00d9390c
 undefined4 BasicBlockMaterial::getTextureType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BasicBlockMaterial::newObject()

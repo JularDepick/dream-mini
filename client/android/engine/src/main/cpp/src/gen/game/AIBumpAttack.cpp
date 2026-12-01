@@ -35,14 +35,16 @@ void AIBumpAttack::update()
 {
 }
 
+// ---- canInterruptInteract @ 006a55d8
 undefined4 AIBumpAttack::canInterruptInteract()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- canInterruptedByInteract @ 006a55d4
 undefined4 AIBumpAttack::canInterruptedByInteract()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 static_assert(sizeof(AIBumpAttack_layout32) == 96, "sizeof mismatch for AIBumpAttack");

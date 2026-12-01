@@ -317,6 +317,7 @@ undefined4* physx::Scb::Scene::getStream(physx::ScbType::Enum type)
 // ---- 宽相位查询 @ 0x011e3574 / 0x011e357c / 0x011e3584 / 0x011e358c (各 8 字节尾跳) ----
 // 四个都是 8 字节的尾跳桩, 实体在共享出线段: AABBManager+0x110 的 Bp::BroadPhase 上
 // 槽位 9 / 2 / 3 / 4 的虚函数 (与 physx_Bp_BroadPhase.h 的 slot 顺序一致).
+// ---- getBroadPhaseType @ 0x011e3574
 undefined4 physx::Scb::Scene::getBroadPhaseType() const
 {
   physx::Bp::BroadPhase* bp = broadPhaseOf(const_cast<physx::Scb::Scene&>(*this));
@@ -327,6 +328,7 @@ undefined4 physx::Scb::Scene::getBroadPhaseType() const
   return bp->getType();
 }
 
+// ---- getBroadPhaseCaps @ 0x011e357c
 undefined4 physx::Scb::Scene::getBroadPhaseCaps(physx::PxBroadPhaseCaps& caps) const
 {
   physx::Bp::BroadPhase* bp = broadPhaseOf(const_cast<physx::Scb::Scene&>(*this));
@@ -337,6 +339,7 @@ undefined4 physx::Scb::Scene::getBroadPhaseCaps(physx::PxBroadPhaseCaps& caps) c
   return bp->getCaps(caps);
 }
 
+// ---- getNbBroadPhaseRegions @ 0x011e3584
 undefined4 physx::Scb::Scene::getNbBroadPhaseRegions() const
 {
   physx::Bp::BroadPhase* bp = broadPhaseOf(const_cast<physx::Scb::Scene&>(*this));
@@ -347,6 +350,7 @@ undefined4 physx::Scb::Scene::getNbBroadPhaseRegions() const
   return bp->getNbRegions();
 }
 
+// ---- getBroadPhaseRegions @ 0x011e358c
 undefined4 physx::Scb::Scene::getBroadPhaseRegions(physx::PxBroadPhaseRegionInfo* regions,
                                                   unsigned int nb, unsigned int offset) const
 {
@@ -411,6 +415,7 @@ void physx::Scb::Scene::shiftOrigin(physx::PxVec3 const& origin)
 
 // ---- 材质事件入队 @ 0x011e5014 / 0x011e50a8 / 0x011e513c ----
 // 三者只差事件类型 (0/1/2); removeMaterial 另按索引 0xffff 提前返回.
+// ---- addMaterial @ 0x011e5014
 void physx::Scb::Scene::addMaterial(physx::Sc::MaterialCore const& core)
 {
   lockSlot(mMatEventsLock);
@@ -418,6 +423,7 @@ void physx::Scb::Scene::addMaterial(physx::Sc::MaterialCore const& core)
   unlockSlot(mMatEventsLock);
 }
 
+// ---- updateMaterial @ 0x011e50a8
 void physx::Scb::Scene::updateMaterial(physx::Sc::MaterialCore const& core)
 {
   lockSlot(mMatEventsLock);
@@ -425,6 +431,7 @@ void physx::Scb::Scene::updateMaterial(physx::Sc::MaterialCore const& core)
   unlockSlot(mMatEventsLock);
 }
 
+// ---- removeMaterial @ 0x011e513c
 void physx::Scb::Scene::removeMaterial(physx::Sc::MaterialCore const& core)
 {
   if (core.materialIndex == 0xffffu)
@@ -979,6 +986,7 @@ void physx::Scb::Scene::switchRigidFromNoSim(physx::Scb::RigidObject& object, bo
 // ---- addRigidNoSim<false, RigidStatic> @ 0x011e7bc4 (352 字节) ----
 // mScene 先落地; 同步中走 scheduleForInsert, 否则把控制状态置 0x80000000 后逐个形状
 // (类型 1) 挂回场景; 两条路径最后都把形状的场景槽指向 actor 的 mScene.
+// ---- addRigidNoSim @ 0x011e7bc4
 void physx::Scb::Scene::addRigidNoSim(physx::Scb::RigidStatic& actor,
                                       physx::Scb::ObjectTracker& tracker,
                                       physx::Gu::BVHStructure const*)
@@ -1017,6 +1025,7 @@ void physx::Scb::Scene::addRigidNoSim(physx::Scb::RigidStatic& actor,
 
 // ---- addRigidNoSim<true, Body> @ 0x011e7d24 (360 字节) ----
 // 与静态版逐条同构, 只把取形状换成 NpRigidDynamicGetShapes (第三个实参传 0).
+// ---- addRigidNoSim @ 0x011e7d24
 void physx::Scb::Scene::addRigidNoSim(physx::Scb::Body& actor, physx::Scb::ObjectTracker& tracker,
                                       physx::Gu::BVHStructure const*)
 {
@@ -1056,6 +1065,7 @@ void physx::Scb::Scene::addRigidNoSim(physx::Scb::Body& actor, physx::Scb::Objec
 // 同步中: scheduleForRemove 之后按 "控制状态 << 30" 重挂形状的场景槽;
 // 否则逐形状 "排队的先 syncState 并摘出形状跟踪器", 类型 1 的清状态位与场景槽,
 // 收尾把 mScene 清 0 并清掉控制类型位.
+// ---- removeRigidNoSim @ 0x011e8760
 void physx::Scb::Scene::removeRigidNoSim(physx::Scb::RigidStatic& actor,
                                          physx::Scb::ObjectTracker& tracker)
 {
@@ -1107,6 +1117,7 @@ void physx::Scb::Scene::removeRigidNoSim(physx::Scb::RigidStatic& actor,
 
 // ---- removeRigidNoSim<true, Body> @ 0x011e8c30 (432 字节) ----
 // 与静态版逐条同构, 取形状换成 NpRigidDynamicGetShapes.
+// ---- removeRigidNoSim @ 0x011e8c30
 void physx::Scb::Scene::removeRigidNoSim(physx::Scb::Body& actor,
                                          physx::Scb::ObjectTracker& tracker)
 {

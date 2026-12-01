@@ -42,14 +42,16 @@ void AIWizardAttack::update()
 {
 }
 
+// ---- canInterruptInteract @ 006beb40
 undefined4 AIWizardAttack::canInterruptInteract()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- canInterruptedByInteract @ 006beb3c
 undefined4 AIWizardAttack::canInterruptedByInteract()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 byte AIWizardAttack::isSuitableTarget(ClientActor*)

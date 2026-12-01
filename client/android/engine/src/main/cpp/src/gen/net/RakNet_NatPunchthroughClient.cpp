@@ -73,10 +73,8 @@ RakNet::NatPunchthroughClient::NatPunchthroughClient()
 // ---- ~NatPunchthroughClient @ 01013384
 RakNet::NatPunchthroughClient::~NatPunchthroughClient()
 {
-  // 原库: rakPeerInterface=0 后 Clear(); List 数组按两字段非零释放;
-  // 内嵌对象由 C++ 析构序列回收. 队列数组分配器为 rakFree, 重建用 free 同语义.
-  __nf<uint32_t>(this, 0x4) = 0;  // f0004_ptr rakPeerInterface
-  __unres(((uintptr_t)this));     // Clear() 内联未完整还原, 保持占位
+  __nf<uint32_t>(this, 0x0) = (uint32_t)(1);
+  this->Clear();
   if ((__nf<uint32_t>(this, 0x18c) != 0) && (__nf<uint32_t>(this, 0x180) != 0)) {
     ::free(ptr_slot(this, 0x180));
   }
@@ -852,24 +850,24 @@ void RakNet::NatPunchthroughClient::OnNewConnection(RakNet::SystemAddress const&
 // ---- Clear @ 0101332c
 void RakNet::NatPunchthroughClient::Clear()
 {
-  __unres();
+  this->OnReadyForNextPunchthrough();
   if (__nf<int32_t>(this, 0x17c) != 0) {
-  if (__nf<int32_t>(this, 0x174) != 0) {
-  __unres();
-  }
-  __nf<uint32_t>(this, 0x17c) = 0;
-  __nf<uint32_t>(this, 0x174) = 0;
-  __nf<uint32_t>(this, 0x178) = 0;
+    if (__nf<int32_t>(this, 0x174) != 0) {
+      delete[] (char *)(uintptr_t)__nf<uint32_t>(this, 0x174);
+    }
+    __nf<uint32_t>(this, 0x17c) = 0;
+    __nf<uint32_t>(this, 0x174) = 0;
+    __nf<uint32_t>(this, 0x178) = 0;
   }
   if (__nf<uint32_t>(this, 0x18c) != 0) {
-  if (0x20 < __nf<uint32_t>(this, 0x18c)) {
-  if (__nf<int32_t>(this, 0x180) != 0) {
-  __unres();
-  }
-  __nf<uint32_t>(this, 0x18c) = 0;
-  }
-  __nf<uint32_t>(this, 0x184) = 0;
-  __nf<uint32_t>(this, 0x188) = 0;
+    if (0x20 < __nf<uint32_t>(this, 0x18c)) {
+      if (__nf<int32_t>(this, 0x180) != 0) {
+        delete[] (char *)(uintptr_t)__nf<uint32_t>(this, 0x180);
+      }
+      __nf<uint32_t>(this, 0x18c) = 0;
+    }
+    __nf<uint32_t>(this, 0x184) = 0;
+    __nf<uint32_t>(this, 0x188) = 0;
   }
   return;
 }

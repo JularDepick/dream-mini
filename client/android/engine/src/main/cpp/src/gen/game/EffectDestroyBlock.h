@@ -19,7 +19,11 @@ public:
   virtual void update(float);  // vt[3]
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char f0004_u8;  // guess
-  unsigned char _pad_0005[19];
+  unsigned char _pad_0005[3];
+  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
+  unsigned int f0010_u32;  // 真字段: 反编译体访问 0x10
+  unsigned int f0014_u32;  // 真字段: 反编译体访问 0x14
   unsigned int f0018_u32;  // high
   unsigned int f001c_u32;  // guess
   unsigned int f0020_u32;  // high

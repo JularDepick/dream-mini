@@ -25,7 +25,18 @@ public:
   virtual undefined4 getActualHeight();  // vt[10]
   virtual void createChunkData(unsigned short*&, unsigned char*&, unsigned char*&, int, int);  // vt[16]
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[76];  // tail to sizeof
+  unsigned char _pad_0004[4];
+  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
+  unsigned char _pad_0010[8];
+  unsigned int f0018_u32;  // 真字段: 反编译体访问 0x18
+  unsigned char _pad_001c[28];
+  unsigned int f0038_u32;  // 真字段: 反编译体访问 0x38
+  unsigned int f003c_u32;  // 真字段: 反编译体访问 0x3c
+  unsigned int f0040_u32;  // 真字段: 反编译体访问 0x40
+  unsigned int f0044_u32;  // 真字段: 反编译体访问 0x44
+  unsigned int f0048_u32;  // 真字段: 反编译体访问 0x48
+  unsigned char _pad_004c[4];  // tail to sizeof
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

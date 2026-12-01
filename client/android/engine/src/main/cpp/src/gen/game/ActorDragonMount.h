@@ -93,7 +93,9 @@ public:
   unsigned int f030c_u32;  // guess
   unsigned int f0310_u32;  // high
   unsigned int f0314_u32;  // guess
-  unsigned char _pad_0318[20];
+  unsigned int f0318_u32;  // 真字段: 反编译体访问 0x318
+  unsigned int f031c_u32;  // 真字段: 反编译体访问 0x31c
+  unsigned char _pad_0320[12];
   // f032c_unknown: width unknown (guess)
   unsigned char _pad_032c[112];
   unsigned int f039c_u32;  // guess

@@ -2,6 +2,8 @@
 // class: Ogre::Quaternion
 #include "gen/render/Ogre_Quaternion.h"
 
+#include "gen/render/Ogre_Vector3.h"
+
 Ogre::Quaternion::Quaternion()
 {
 }
@@ -14,9 +16,12 @@ void Ogre::Quaternion::Angle(Ogre::Quaternion const&, Ogre::Quaternion const&)
 {
 }
 
-undefined4 Ogre::Quaternion::Euler(Ogre::Vector3 const&)
+// ---- Euler(Vector3 const&) @ 00e59ec0 ----
+// 反编译: Euler(this, v[0], v[1], v[2]); return this;
+Ogre::Quaternion& Ogre::Quaternion::Euler(Ogre::Vector3 const& euler)
 {
-  return (undefined4)0;
+  Euler(euler.x, euler.y, euler.z);
+  return *this;
 }
 
 void Ogre::Quaternion::Euler(float, float, float)
@@ -102,8 +107,15 @@ void Ogre::Quaternion::setAxisAngle(Ogre::Vector3 const&, float)
 {
 }
 
-void Ogre::Quaternion::setAxisAngleX(float)
+// ---- setAxisAngleX @ 00e59b0c ----
+// 反编译: 栈上轴向量 = {1.0f, 0, 0}, 再 setAxisAngle(axis, angle).
+void Ogre::Quaternion::setAxisAngleX(float angle)
 {
+  Ogre::Vector3 axis;
+  axis.x = 1.0f;
+  axis.y = 0.0f;
+  axis.z = 0.0f;
+  setAxisAngle(axis, angle);
 }
 
 void Ogre::Quaternion::setAxisAngleY(float)

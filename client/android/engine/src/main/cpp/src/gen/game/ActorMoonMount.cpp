@@ -26,9 +26,10 @@ void ActorMoonMount::update(float)
 {
 }
 
+// ---- getObjType @ 00d0e348
 int ActorMoonMount::getObjType()
 {
-  return (undefined4)0;
+  return 0x41;
 }
 
 undefined4 ActorMoonMount::getFallHurtRate()

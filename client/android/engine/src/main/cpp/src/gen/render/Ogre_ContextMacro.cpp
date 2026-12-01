@@ -46,6 +46,7 @@ unsigned int ContextMacro::getHashValue() const
   return hash;
 }
 
+// ---- getHash @ 0x00e7ec54
 void ContextMacro::getHash()
 {
   mHash = static_cast<int>(getHashValue());

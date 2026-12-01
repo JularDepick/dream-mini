@@ -36,9 +36,12 @@ public:
   void setBedOccupied(World*, WCoord const&, bool);  // 0x006c0114
   void setBindActor(World*, WCoord const&, long long);  // 0x006c06f0
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[8];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
+  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
   unsigned int f000c_u32;  // guess
-  unsigned char _pad_0010[26];
+  unsigned char _pad_0010[4];
+  unsigned int f0014_u32;  // 真字段: 反编译体访问 0x14
+  unsigned char _pad_0018[18];
   unsigned char f002a_u8;  // certain
   unsigned char _pad_002b[121];
   // f00a4_unknown: width unknown (guess)

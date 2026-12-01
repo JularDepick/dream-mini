@@ -31,8 +31,10 @@ void AIMilking::reset()
 {
 }
 
+// ---- update @ 006b4690
 void AIMilking::update()
 {
+  return;
 }
 
 static_assert(sizeof(AIMilking_layout32) == 16, "sizeof mismatch for AIMilking");

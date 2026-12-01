@@ -23,8 +23,10 @@ undefined4 IdleState::update(float)
   return (undefined4)0;
 }
 
+// ---- doBeforeLeaving @ 00dfd8c4
 void IdleState::doBeforeLeaving()
 {
+  return;
 }
 
 static_assert(sizeof(IdleState_layout32) == 44, "sizeof mismatch for IdleState");

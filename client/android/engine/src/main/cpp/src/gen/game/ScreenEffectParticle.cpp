@@ -14,8 +14,10 @@ ScreenEffectParticle::~ScreenEffectParticle()
 {
 }
 
+// ---- tick @ 0078bf00
 void ScreenEffectParticle::tick()
 {
+  return;
 }
 
 void ScreenEffectParticle::update(float)

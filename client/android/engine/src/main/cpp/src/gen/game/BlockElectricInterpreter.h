@@ -25,7 +25,9 @@ public:
   int * newObject();  // 0x006c4fc0
   // ---- fields (offset / type / confidence), from struct-extract ----
   // f0004_unknown: width unknown (guess)
-  unsigned char _pad_0004[16];
+  unsigned char _pad_0004[4];
+  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
+  unsigned char _pad_000c[8];
   unsigned int f0014_u32;  // high
   unsigned char _pad_0018[172];
   unsigned int f00c4_u32;  // guess

@@ -23,10 +23,11 @@ public:
   virtual void findEcosystemOn(WCoord&, int, int, int, int, int);  // vt[7]
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // guess
-  unsigned char _pad_0008[8];
+  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
   unsigned int f0010_u32;  // high
   unsigned int f0014_u32;  // high
-  unsigned char _pad_0018[4];
+  unsigned int f0018_u32;  // 真字段: 反编译体访问 0x18
   unsigned int f001c_u32;  // guess
   unsigned int f0020_u32;  // high
 };

@@ -39,14 +39,18 @@ public:
   unsigned int f0008_u32;  // guess
   unsigned int f000c_u32;  // high
   unsigned char f0010_u8;  // high
-  unsigned char _pad_0011[7];
+  unsigned char _pad_0011[3];
+  unsigned int f0014_u32;  // 真字段: 反编译体访问 0x14
   unsigned int f0018_u32;  // guess
   unsigned int f001c_u32;  // guess
   unsigned int f0020_u32;  // guess
   unsigned int f0024_u32;  // high
-  unsigned char _pad_0028[8];
+  unsigned int f0028_u32;  // 真字段: 反编译体访问 0x28
+  unsigned int f002c_u32;  // 真字段: 反编译体访问 0x2c
   unsigned int f0030_u32;  // high
-  unsigned char _pad_0034[12];
+  unsigned int f0034_u32;  // 真字段: 反编译体访问 0x34
+  unsigned int f0038_u32;  // 真字段: 反编译体访问 0x38
+  unsigned int f003c_u32;  // 真字段: 反编译体访问 0x3c
   unsigned char f0040_u8;  // high
   unsigned char _pad_0041[7];
   unsigned int f0048_u32;  // high

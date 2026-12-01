@@ -7,6 +7,7 @@
 #include "wm_stubs.h"
 #include "World.h"
 #include "wm_globals.h"
+#include "gen/game/BlockMaterial.h"
 
 // ---- getEffectMgr @ 006a521c  (_ZN5World12getEffectMgrEv)
 uint32_t World::getEffectMgr() {
@@ -173,7 +174,7 @@ int World::getStrongestIndirectPower(uintptr_t p1) {
     if ((uVar3 & 1) != 0) {
       iVar1 = uVar3 - 1;
     }
-    iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x8c)))(this,&iStack_34,iVar1);
+    iVar1 = this->getIndirectPowerLevelTo((uintptr_t)(&iStack_34), (uintptr_t)(iVar1));
     if (iVar4 < iVar1) {
       if (0xe < iVar1) {
         return 0xf;
@@ -206,7 +207,7 @@ uint32_t World::isBlockIndirectlyGettingPowered(uintptr_t p1) {
     if ((uVar3 & 1) != 0) {
       iVar1 = uVar3 - 1;
     }
-    iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x8c)))(this,&iStack_34,iVar1);
+    iVar1 = this->getIndirectPowerLevelTo((uintptr_t)(&iStack_34), (uintptr_t)(iVar1));
     if (0 < iVar1) break;
     uVar3 = uVar3 + 1;
     piVar2 = piVar2 + 3;
@@ -271,7 +272,7 @@ void World::notifyBlockSides(uintptr_t p1, int n2) {
     iStack_30 = __fldd((uintptr_t)__b_p1, (1) * 4) + *piVar1;
     iStack_2c = __fldd((uintptr_t)__b_p1, (2) * 4) + *piVar2;
     iStack_34 = __fldd((uintptr_t)__b_p1, 0) + iStack_34;
-    ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x5c)))(this,&iStack_34,n2,0);
+    this->notifyBlock((uintptr_t)(&iStack_34), (int)(n2), (bool)(0));
   } while (piVar3 != piVar4);
   return;
 }
@@ -293,7 +294,7 @@ void World::notifyBlockSidesExceptDir(uintptr_t p1, int n2, uintptr_t v3) {
       iStack_30 = __fldd((uintptr_t)__b_p1, (1) * 4) + piVar1[1];
       iStack_2c = __fldd((uintptr_t)__b_p1, (2) * 4) + piVar1[2];
       iStack_34 = __fldd((uintptr_t)__b_p1, 0) + *piVar1;
-      ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x5c)))(this,&iStack_34,n2,0);
+      this->notifyBlock((uintptr_t)(&iStack_34), (int)(n2), (bool)(0));
     }
     iVar2 = iVar2 + 1;
     piVar1 = piVar1 + 3;
@@ -379,7 +380,7 @@ void World::update(float f1) {
   if (piVar3 != (int *)0x0) {
     ((FnPtr_t)(*(void **)(*piVar3 + 4)))(piVar3,__v_f1);
   }
-  iVar2 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x70)))(this);
+  iVar2 = this->isGameMakerMode();
   if (iVar2 != 0) {
     iVar2 = **(int **)(iRam009ddb90 + 0x9ddb5a);
     if (iVar2 != 0) {
@@ -452,9 +453,9 @@ uint World::getIndirectPowerLevelTo(uintptr_t p1, uintptr_t v2) {
   int *piVar4;
 
   uVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x3c)))();
-  uVar2 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0xc0)))(this,__b_p1);
+  uVar2 = this->getSpecialBlockPower((uintptr_t)(__b_p1));
   if ((uVar2 == 0) || ((int)uVar2 >> 4 != __b_v2)) {
-    iVar3 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x74)))(this,__b_p1);
+    iVar3 = this->isBlockNormalCube((uintptr_t)(__b_p1));
     if (iVar3 == 0) {
       piVar4 = (int *)stub_BlockMaterialMgr_getMaterial(**(uint32_t **)(iRam009ddca4 + 0x9ddc6c), uVar1);
       if (piVar4 == (int *)0x0) {
@@ -465,7 +466,7 @@ uint World::getIndirectPowerLevelTo(uintptr_t p1, uintptr_t v2) {
       }
     }
     else {
-      uVar2 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x80)))(this,__b_p1);
+      uVar2 = this->getBlockPowerInput((uintptr_t)(__b_p1));
     }
   }
   else {
@@ -521,7 +522,7 @@ uint8_t * World::getBlockLight(uintptr_t p1) {
     *(uint8_t *)(iRam009dddcc + 0x9ddd92) = 0;
     ((void)0);
   }
-  iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x28)))(this,__b_p1);
+  iVar1 = this->getChunk((uintptr_t)(__b_p1));
   if ((iVar1 == 0) || (iVar4 = __fldd((uintptr_t)__b_p1, (1) * 4), 0xff < iVar4)) {
     puVar2 = (uint8_t *)(iRam009dddc8 + 0x9ddd7e);
     *puVar2 = 0xf;
@@ -583,8 +584,8 @@ uint32_t World::replaceBlock(int n1, int n2, int n3, int n4, int n5) {
   uStack_2c = n4;
   uStack_34 = n2;
   iStack_30 = n3;
-  ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x4c)))(this,&uStack_34,0,0);
-  ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x44)))(this,&uStack_40,n1,uVar2,3,0);
+  this->destroyBlock((uintptr_t)(&uStack_34), (uintptr_t)(0), (int)(0));
+  this->setBlockAll((uintptr_t)(&uStack_40), (int)(n1), (int)(uVar2), (int)(3), (bool)(0));
   if (1 < *(int *)(iVar3 + 0x50)) {
     iVar4 = 1;
     do {
@@ -592,7 +593,7 @@ uint32_t World::replaceBlock(int n1, int n2, int n3, int n4, int n5) {
       iStack_30 = iVar4 + iStack_3c;
       iVar4 = iVar4 + 1;
       uStack_2c = uStack_38;
-      ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x44)))(this,&uStack_34,n1,uVar2 | 8,3,0);
+      this->setBlockAll((uintptr_t)(&uStack_34), (int)(n1), (int)(uVar2 | 8), (int)(3), (bool)(0));
     } while (iVar4 < *(int *)(iVar3 + 0x50));
   }
   return 1;
@@ -1015,7 +1016,7 @@ uint32_t World::trackActor(uintptr_t p1, uintptr_t v2, uintptr_t v3) {
   uint uVar1;
   uint32_t uVar2;
 
-  uVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 8)))();
+  uVar1 = this->isRemoteMode();
   if ((uVar1 < (__b_p1 - (__b_p1 + -1)) - (uint)(__b_p1 == 0)) && (fld_0x5b8_u32() != 0)) {
     uVar2 = stub_MpActorManager_trackActor(fld_0x5b8_u32(), __b_p1, __b_p1 + -1, 0x5b8, v3);
   }
@@ -1030,7 +1031,7 @@ void World::untrackActor(uintptr_t p1, uintptr_t v2, uintptr_t v3) {
   uintptr_t __b_p1 = (uintptr_t)p1;
   uint uVar1;
 
-  uVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 8)))();
+  uVar1 = this->isRemoteMode();
   if ((uVar1 < (__b_p1 - (__b_p1 + -1)) - (uint)(__b_p1 == 0)) && (fld_0x5b8_u32() != 0)) {
     stub_MpActorManager_untrackActor(fld_0x5b8_u32(), __b_p1, __b_p1 + -1, 0x5b8, v3);
   }
@@ -1327,7 +1328,7 @@ void World::removeBlock(uintptr_t p1, uintptr_t p2, uintptr_t v3) {
             do {
               while (iStack_34 = iVar5, iStack_30 = iVar2, iStack_2c = iVar4,
                     iVar3 = ((FnPtr_t)__fldd((uintptr_t)__b_v3, 0))(this,&iStack_34), iVar3 != 0) {
-                ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x48)))(this,&iStack_34,3);
+                this->setBlockAir((uintptr_t)(&iStack_34), (int)(3));
                 iVar3 = __fldd((uintptr_t)__b_p2, (2) * 4);
                 iVar4 = iVar4 + 1;
                 if (iVar3 < iVar4) goto LAB_009de9ac;
@@ -1474,7 +1475,7 @@ void World::markBlockForUpdate(uintptr_t p1, uintptr_t p2, bool b3) {
   if (0xf < iVar7) {
     iVar7 = 0xf;
   }
-  iVar3 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 8)))();
+  iVar3 = this->isRemoteMode();
   if (iStack_54 <= iVar6) {
     iVar1 = iVar5;
     do {
@@ -1572,7 +1573,7 @@ void World::markBlockForUpdate(uintptr_t p1, bool b2) {
   iStack_20 = __fldd((uintptr_t)__b_p1, (1) * 4) + 1;
   iStack_1c = __fldd((uintptr_t)__b_p1, (2) * 4) + 1;
   markBlockForUpdate((uintptr_t)(&iStack_30), (bool)(&iStack_24));
-  uVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 8)))(this);
+  uVar1 = this->isRemoteMode();
   if (uVar1 < b2) {
     iVar3 = __fldd((uintptr_t)__b_p1, 0);
     iStack_24 = (int)(((uint)(iVar3 >> 0x1f) >> 0x1c) + iVar3) >> 4;
@@ -1719,7 +1720,7 @@ void World::genBlocksForLargeRange(uintptr_t p1, int n2) {
               stub_Chunk_markLightDirty(iVar4, 0, uVar3 & 0xff, uVar12 & 0xff, uVar8 & 0xff);
             }
             stub_Chunk_markLightDirty(iVar4, 1, uVar3 & 0xff, uVar12 & 0xff, uVar8 & 0xff);
-            ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x68)))(this,&iStack_34,1);
+            this->markBlockForUpdate((uintptr_t)(&iStack_34), (bool)(1));
           }
         }
         if (iVar10 + 1 == iStack_48) break;
@@ -1755,7 +1756,7 @@ void World::comparatorInputChange(uintptr_t p1, int n2) {
     iStack_30 = __fldd((uintptr_t)__b_p1, (1) * 4) + piVar5[1];
     iStack_2c = __fldd((uintptr_t)__b_p1, (2) * 4) + piVar5[2];
     iStack_34 = __fldd((uintptr_t)__b_p1, 0) + *piVar5;
-    iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x3c)))(this,&iStack_34);
+    iVar1 = this->getBlockID((uintptr_t)(&iStack_34));
     if (0 < iVar1) {
       puVar4 = *(uint32_t **)(iRam009df234 + 0x9df1b0);
       piVar2 = (int *)stub_BlockMaterialMgr_getMaterial(*puVar4, iVar1);
@@ -1769,7 +1770,7 @@ LAB_009df220:
           iStack_30 = iStack_30 + piVar5[1];
           iStack_2c = iStack_2c + piVar5[2];
           iStack_34 = *piVar5 + iStack_34;
-          iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x3c)))(this,&iStack_34);
+          iVar1 = this->getBlockID((uintptr_t)(&iStack_34));
           piVar2 = (int *)stub_BlockMaterialMgr_getMaterial(*puVar4, iVar1);
           if (iVar1 == 0x2c0) goto LAB_009df220;
         }
@@ -1794,7 +1795,7 @@ void World::setBlockData(uintptr_t p1, int n2, int n3) {
   int iVar7;
   uint16_t uVar8;
 
-  iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x28)))(this,__b_p1);
+  iVar1 = this->getChunk((uintptr_t)(__b_p1));
   if ((iVar1 != 0) && ((uint)__fldd((uintptr_t)__b_p1, (1) * 4) < 0x100)) {
     iVar6 = __fldd((uintptr_t)__b_p1, 0) - *(int *)(iVar1 + 0x110);
     iVar5 = __fldd((uintptr_t)__b_p1, (1) * 4) - *(int *)(iVar1 + 0x114);
@@ -1804,14 +1805,14 @@ void World::setBlockData(uintptr_t p1, int n2, int n3) {
       puVar3 = (uint16_t *)stub_Chunk_getBlock(iVar1, iVar6, iVar5, iVar7);
       uVar8 = *puVar3 & 0xfff;
       if (n3 << 0x1e < 0) {
-        ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x68)))(this,__b_p1,1);
+        this->markBlockForUpdate((uintptr_t)(__b_p1), (bool)(1));
         iVar1 = stub_DefManager_getBlockDef(**(uint32_t **)(iRam009df344 + 0x9df302), uVar8, 1);
         if ((iVar1 != 0) && (*(int *)(iVar1 + 0x14) == 3)) {
           markBlockForPhyUpdate(0, 0);
         }
       }
       if (n3 << 0x1f < 0) {
-        ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x54)))(this,__b_p1,uVar8);
+        this->notifyBlockSides((uintptr_t)(__b_p1), (int)(uVar8));
         piVar4 = (int *)stub_BlockMaterialMgr_getMaterial(**(uint32_t **)(iRam009df340 + 0x9df2d0), uVar8);
         iVar1 = ((FnPtr_t)(*(void **)(*piVar4 + 0xdc)))();
         if (iVar1 != 0) {
@@ -1834,10 +1835,10 @@ uint32_t World::mobDestroyBlock(uintptr_t p1) {
   uVar3 = 0;
   if (iVar1 != 0) {
     piVar2 = (int *)stub_BlockMaterialMgr_getMaterial(**(uint32_t **)(iRam009df3b4 + 0x9df362));
-    uVar3 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x40)))(this,__b_p1);
+    uVar3 = this->getBlockData((uintptr_t)(__b_p1));
     ((FnPtr_t)(*(void **)(*piVar2 + 0xf0)))(piVar2,this,__b_p1,uVar3,1,0x3f800000);
     **(uint32_t **)(iRam009df3b8 + 0x9df39a) = 0;
-    uVar3 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x44)))(this,__b_p1,0,0,3,0);
+    uVar3 = this->setBlockAll((uintptr_t)(__b_p1), (int)(0), (int)(0), (int)(3), (bool)(0));
   }
   return uVar3;
 }
@@ -2328,7 +2329,7 @@ int World::getBlockLightValue(uintptr_t p1, bool b2) {
       return iVar2;
     }
   }
-  pbVar3 = (uint8_t *)((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x38)))(this,__b_p1);
+  pbVar3 = (uint8_t *)this->getBlockLight((uintptr_t)(__b_p1));
   iVar4 = (int)(uint)*pbVar3 >> 4;
   iVar2 = (*pbVar3 & 0xf) - *(int *)(fld_0x10_u32() + 0x48);
   if (iVar2 < iVar4) {
@@ -2364,7 +2365,7 @@ int World::getBlockLightValue(uintptr_t p1, int n2, bool b3) {
   if (((b3 == 0) ||
       (iVar1 = stub_DefManager_getBlockDef(**(uint32_t **)(iRam009dfe5c + 0x9dfdaa), n2, 1),
       iVar1 == 0)) || (*(int *)(iVar1 + 0x4c) == 0)) {
-    pbVar2 = (uint8_t *)((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x38)))(this,__b_p1);
+    pbVar2 = (uint8_t *)this->getBlockLight((uintptr_t)(__b_p1));
     iVar3 = (int)(uint)*pbVar2 >> 4;
     iVar1 = (*pbVar2 & 0xf) - *(int *)(fld_0x10_u32() + 0x48);
     if (iVar1 < iVar3) {
@@ -2424,7 +2425,7 @@ uint World::getBlockLightValue2(uintptr_t p1, bool b2) {
         iStack_30 = __fldd((uintptr_t)__b_p1, (1) * 4) + piVar8[1];
         iStack_2c = __fldd((uintptr_t)__b_p1, (2) * 4) + piVar8[2];
         iStack_34 = __fldd((uintptr_t)__b_p1, 0) + *piVar8;
-        pbVar3 = (uint8_t *)((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x38)))(this,&iStack_34);
+        pbVar3 = (uint8_t *)this->getBlockLight((uintptr_t)(&iStack_34));
         uVar4 = *pbVar3 & 0xf;
         uVar6 = (int)(uint)*pbVar3 >> 4;
         if (uVar7 < uVar4) {
@@ -2438,7 +2439,7 @@ uint World::getBlockLightValue2(uintptr_t p1, bool b2) {
       return uVar5 << 0x14 | uVar7 << 4;
     }
   }
-  pbVar3 = (uint8_t *)((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x38)))(this,__b_p1);
+  pbVar3 = (uint8_t *)this->getBlockLight((uintptr_t)(__b_p1));
   return ((int)(uint)*pbVar3 >> 4) << 0x14 | (*pbVar3 & 0xf) << 4;
 }
 
@@ -2549,7 +2550,7 @@ uint32_t World::getBlockSnowing(uintptr_t p1) {
   iVar1 = (__asf(*(uint32_t *)(*(int *)(iVar1 + 4) + 0x4c)) > __asf(uRam009e0104));
   if ((iVar1 == 0) && (__fldd((uintptr_t)__b_p1, (1) * 4) - 1 < 0xff)) {
     iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x3c)))(this);
-    iVar2 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x3c)))(this,__b_p1);
+    iVar2 = this->getBlockID((uintptr_t)(__b_p1));
     if ((iVar1 != 0) && (iVar2 == 0)) {
       uVar3 = stub_BlockMaterialMgr_getMaterial(**(uint32_t **)(iRam009e010c + 0x9e00f2), 0x73);
       uVar3 = stub_BlockMaterial_canPutOntoPos_2(uVar3, this, __b_p1);
@@ -2573,7 +2574,7 @@ uint World::getBlockLightByType(int n1, uintptr_t p2) {
   uintptr_t __b_p2 = (uintptr_t)p2;
   uint8_t *pbVar1;
 
-  pbVar1 = (uint8_t *)((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x38)))(this,__b_p2);
+  pbVar1 = (uint8_t *)this->getBlockLight((uintptr_t)(__b_p2));
   return (int)(uint)*pbVar1 >> ((n1 & 0x3f) << 2) & 0xf;
 }
 
@@ -2583,9 +2584,9 @@ void World::setBlockLightByType(int n1, uintptr_t p2, int n3) {
   int iVar1;
 
   if (((uint)__fldd((uintptr_t)__b_p2, (1) * 4) < 0x100) &&
-     (iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x28)))(this,__b_p2), iVar1 != 0)) {
+     (iVar1 = this->getChunk((uintptr_t)(__b_p2)), iVar1 != 0)) {
     stub_Chunk_setBlockLight(iVar1, n1, __fldd((uintptr_t)__b_p2, 0) - *(int *)(iVar1 + 0x110), __fldd((uintptr_t)__b_p2, (1) * 4) - *(int *)(iVar1 + 0x114), __fldd((uintptr_t)__b_p2, (2) * 4) - *(int *)(iVar1 + 0x118), n3);
-    ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x68)))(this,__b_p2,0);
+    this->markBlockForUpdate((uintptr_t)(__b_p2), (bool)(0));
   }
   return;
 }
@@ -2634,7 +2635,7 @@ uint32_t World::getBlockInRange(uintptr_t p1, int n2, uintptr_t p3, int n4, int 
             iStack_34 = iVar7;
             iStack_30 = iVar1;
             iStack_2c = iVar6;
-            iVar2 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x3c)))(this,&iStack_34);
+            iVar2 = this->getBlockID((uintptr_t)(&iStack_34));
             if (n2 == iVar2) {
               __fldd((uintptr_t)__b_p1, 0) = iVar7;
               __fldd((uintptr_t)__b_p1, (1) * 4) = iVar1;
@@ -2659,7 +2660,7 @@ uint32_t World::getBlockInRange(uintptr_t p1, int n2, uintptr_t p3, int n4, int 
             iStack_34 = iVar7;
             iStack_30 = iVar1;
             iStack_2c = iVar6;
-            iVar2 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x3c)))(this,&iStack_34);
+            iVar2 = this->getBlockID((uintptr_t)(&iStack_34));
             if ((n2 <= iVar2) && (iVar2 < n7 + n2)) {
               __fldd((uintptr_t)__b_p1, 0) = iVar7;
               __fldd((uintptr_t)__b_p1, (1) * 4) = iVar1;
@@ -2705,7 +2706,7 @@ uint32_t World::hasBlockInRange(int n1, uintptr_t p2, int n3, int n4, int n5, in
             iStack_34 = iVar1;
             iStack_30 = iVar4;
             iStack_2c = iVar6;
-            iVar2 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x3c)))(this,&iStack_34);
+            iVar2 = this->getBlockID((uintptr_t)(&iStack_34));
             if ((iVar2 == n1) && (n6 = n6 + -1, n6 < 1)) {
               return 1;
             }
@@ -2951,14 +2952,14 @@ bool World::isAnyBurning(uintptr_t p1, uintptr_t p2, uintptr_t p3) {
                 iStack_34 = iVar4;
                 iStack_30 = iVar5;
                 iStack_2c = iVar7;
-                piVar3 = (int *)((FnPtr_t)(*(void **)(fld_0x0_u32() + 0xa4)))(this);
+                piVar3 = (int *)this->getContainerMgr();
                 iVar2 = ((FnPtr_t)(*(void **)(*piVar3 + 0x14)))(piVar3,&iStack_34);
                 if ((iVar2 != 0) &&
                    ((iVar2 = __dynamic_cast(iVar2,*(uint32_t *)(iRam009e09dc + 0x9e0980),
                                             *(uint32_t *)(iRam009e09e0 + 0x9e0982),0), iVar2 != 0
                     && (iVar2 = stub_WorldBonFire_getMeatNum(), iVar2 == 0)))) {
                   __fldd((uintptr_t)__b_p3, 0) = 0x4b0;
-                  iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x40)))(this,&iStack_34);
+                  iVar1 = this->getBlockData((uintptr_t)(&iStack_34));
                   return 1 < iVar1;
                 }
               }
@@ -3432,7 +3433,7 @@ uint32_t World::checkNoActorCollision(uintptr_t p1, uintptr_t p2) {
   iStack_c8 = 0;
   uStack_c4 = 0;
   iStack_cc = 0;
-  ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x7c)))(this,&iStack_cc,__b_p1,0xffffffff,0);
+  this->getActorsInBox((uintptr_t)(&iStack_cc), (uintptr_t)(__b_p1), (int)(0xffffffff), (bool)(0));
   iStack_c0 = 0;
   stub_func_0x009de264(&iStack_c0,__b_p2);
   if (iStack_c8 - iStack_cc >> 2 != 0) {
@@ -3860,7 +3861,7 @@ uint32_t World::checkNoGroundCollision(uintptr_t p1) {
           iStack_34 = iVar2;
           iStack_30 = iVar1;
           iStack_2c = iVar16;
-          iVar5 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x3c)))(this,&iStack_34);
+          iVar5 = this->getBlockID((uintptr_t)(&iStack_34));
           if (0 < iVar5) {
             puVar15 = *(uint32_t **)(iRam009e1adc + 0x9e1a8c);
             iVar6 = stub_DefManager_getBlockDef(*puVar15, iVar5, 1);
@@ -3929,7 +3930,7 @@ uint32_t World::canPlaceActorOnSide(int n1, uintptr_t p2, bool b3, int n4, uintp
   uint uStack_30;
   uint uStack_2c;
 
-  uVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x3c)))(this,__b_p2);
+  uVar1 = this->getBlockID((uintptr_t)(__b_p2));
   iStack_6c = 0;
   iStack_68 = 0;
   iStack_64 = 0;
@@ -4150,8 +4151,8 @@ uint32_t World::getBlockIcing(uintptr_t p1, bool b2) {
   iVar1 = (__asf(*(uint32_t *)(*(int *)(iVar1 + 4) + 0x4c)) > __asf(uRam009e210c));
   if ((((iVar1 == 0) && ((uint)__fldd((uintptr_t)__b_p1, (1) * 4) < 0x100)) &&
       (iVar1 = getBlockSunIllum(__b_p1), iVar1 < 10)) &&
-     ((iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x3c)))(this,__b_p1), iVar1 - 3U < 2 &&
-      (iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x40)))(this,__b_p1), iVar1 == 0)))) {
+     ((iVar1 = this->getBlockID((uintptr_t)(__b_p1)), iVar1 - 3U < 2 &&
+      (iVar1 = this->getBlockData((uintptr_t)(__b_p1)), iVar1 == 0)))) {
     if (b2 == 0) {
       return 1;
     }
@@ -4162,7 +4163,7 @@ uint32_t World::getBlockIcing(uintptr_t p1, bool b2) {
       iStack_28 = __fldd((uintptr_t)__b_p1, (1) * 4) + piVar3[1];
       iStack_24 = __fldd((uintptr_t)__b_p1, (2) * 4) + piVar3[2];
       iStack_2c = *piVar3 + __fldd((uintptr_t)__b_p1, 0);
-      iVar2 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x3c)))(this,&iStack_2c);
+      iVar2 = this->getBlockID((uintptr_t)(&iStack_2c));
       if (1 < iVar2 - 3U) {
         return 1;
       }
@@ -4770,7 +4771,7 @@ int World::isBoxInMaterial(uintptr_t p1, uintptr_t p2) {
               iStack_2c = iVar9;
               puVar4 = (uint16_t *)((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x34)))(this,&iStack_34);
               if (((puVar4 != (uint16_t *)0x0) && (__b_p2 != 0)) &&
-                 (iVar5 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p2, 0) + 0x6c)))(__b_p2,*puVar4 & 0xfff), iVar5 != 0)) {
+                 (iVar5 = ((BlockMaterial *)__b_p2)->isBuddyBlockID((int)(*puVar4 & 0xfff)), iVar5 != 0)) {
                 if ((uint)((int)(uint)*puVar4 >> 0xc) < 8) {
                   if (__fldd((uintptr_t)__b_p1, (1) * 4) <= iStack_54 - (((int)(uint)*puVar4 >> 0xc) * 100 >> 3)) {
                     return iVar5;
@@ -4896,7 +4897,7 @@ LAB_009e2dd0:
             iStack_64 = iVar6;
             uStack_60 = uVar1;
             iStack_5c = iVar3;
-            iVar7 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x28)))(this,&iStack_64);
+            iVar7 = this->getChunk((uintptr_t)(&iStack_64));
             if (iVar7 == 0) {
               iStack_58 = iStack_64 * 100;
               iStack_54 = uStack_60 * 100;
@@ -4907,7 +4908,7 @@ LAB_009e2dd0:
               stub_CollisionDetect_addObstacle(iVar11, &iStack_58, &iStack_40);
             }
             else if ((((uVar1 < 0x100) &&
-                      (iVar7 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x3c)))(this,&iStack_64), 0 < iVar7)) &&
+                      (iVar7 = this->getBlockID((uintptr_t)(&iStack_64)), 0 < iVar7)) &&
                      (piVar12 = (int *)stub_BlockMaterialMgr_getMaterial(**(uint32_t **)(iRam009e2fac + 0x9e2e00)),
                      piVar12 != (int *)0x0)) &&
                     ((piVar12[3] != 0 && (*(int *)(piVar12[3] + 0x10) << 0x1f < 0)))) {
@@ -5861,7 +5862,7 @@ void World::despawnItem(int n1, int n2, int n3, int n4, int n5, int n6) {
   puStack_40 = (uint32_t *)0x0;
   uStack_3c = 0;
   puStack_44 = (uint32_t *)0x0;
-  iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x7c)))(this,&puStack_44,&iStack_38,0xffffffff,0);
+  iVar1 = this->getActorsInBox((uintptr_t)(&puStack_44), (uintptr_t)(&iStack_38), (int)(0xffffffff), (bool)(0));
   puVar4 = puStack_40;
   if (iVar1 != 0) {
     puVar2 = puStack_44;
@@ -6240,7 +6241,7 @@ void World::setFuncBlockTrigger(int n1, int n2, int n3, bool b4) {
   uStack_24 = n1;
   uStack_20 = n2;
   uStack_1c = n3;
-  uVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x3c)))(this,&uStack_24);
+  uVar1 = this->getBlockID((uintptr_t)(&uStack_24));
   piVar2 = (int *)stub_BlockMaterialMgr_getMaterial(**(uint32_t **)(iRam009e4920 + 0x9e48f4), uVar1);
   if ((piVar2 != (int *)0x0) && (*(FnPtr_t *)(*piVar2 + 0x114) != *(FnPtr_t *)(iRam009e4924 + 0x9e490c))
      ) {
@@ -6260,7 +6261,7 @@ uint32_t World::getFuncBlockTrigger(int n1, int n2, int n3) {
   uStack_1c = n1;
   uStack_18 = n2;
   uStack_14 = n3;
-  uVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x3c)))(this,&uStack_1c);
+  uVar1 = this->getBlockID((uintptr_t)(&uStack_1c));
   piVar2 = (int *)stub_BlockMaterialMgr_getMaterial(**(uint32_t **)(iRam009e4978 + 0x9e4946), uVar1);
   if (piVar2 == (int *)0x0) {
     uVar1 = 0;
@@ -6457,9 +6458,9 @@ uint World::setBlockEx(int n1, int n2, int n3, int n4, int n5) {
     uVar4 = 0;
   }
   else {
-    uVar4 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0xe0)))(this,n1,n5);
-    ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x44)))(this,&uStack_4c,n1,uVar4,3,0);
-    iVar11 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x3c)))(this,&uStack_4c);
+    uVar4 = this->getBlockDataByDir((int)(n1), (int)(n5));
+    this->setBlockAll((uintptr_t)(&uStack_4c), (int)(n1), (int)(uVar4), (int)(3), (bool)(0));
+    iVar11 = this->getBlockID((uintptr_t)(&uStack_4c));
     if (n1 == iVar11) {
       ((FnPtr_t)(*(void **)(*piVar5 + 0xa0)))
                 (piVar5,this,&uStack_4c,*(uint32_t *)(iRam009e4e18 + 0x9e4d2c));
@@ -6470,7 +6471,7 @@ uint World::setBlockEx(int n1, int n2, int n3, int n4, int n5) {
         uStack_34 = uStack_4c;
         iStack_30 = iVar11 + iStack_48;
         iStack_2c = iStack_44;
-        ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x44)))(this,&uStack_34,n1,uVar4 | 8,3,0);
+        this->setBlockAll((uintptr_t)(&uStack_34), (int)(n1), (int)(uVar4 | 8), (int)(3), (bool)(0));
         iVar11 = iVar11 + 1;
       } while (iVar11 < *(int *)(iVar8 + 0x50));
     }
@@ -6492,7 +6493,7 @@ void World::playParticleEffect(int n1, int n2, int n3, uintptr_t p4, float f5, i
     iStack_1c = n1 * 100 + 0x32;
     iStack_14 = n3 * 100 + 0x32;
     iStack_18 = n2 * 100 + 0x32;
-    uVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x20)))();
+    uVar1 = this->getEffectMgr();
     stub_EffectManager_playParticleEffectForTrigger(uVar1, __b_p4, &iStack_1c, __v_f5, n6);
   }
   return;
@@ -6512,12 +6513,12 @@ void World::playParticleEffectForCostomVisibleBlock(int n1, int n2, int n3, uint
     iStack_1c = n1 * 100 + 0x32;
     iStack_14 = n3 * 100 + 0x32;
     iStack_18 = n2 * 100 + 0x32;
-    uVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x20)))();
+    uVar1 = this->getEffectMgr();
     stub_EffectManager_playParticleEffect(uVar1, __b_p4, &iStack_1c, 0, 0, 0, 0, n5, 0, 0xffffffff, 0);
     iVar2 = (__asf(__v_f6) > __asf(0));
     if (((iVar2 != 0) && (iVar2 = __aeabi_fcmpun(__v_f6,0x3f800000), iVar2 == 0)) &&
        (iVar2 = (__asf(__v_f6) == __asf(0x3f800000)), iVar2 == 0)) {
-      uVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x20)))(this);
+      uVar1 = this->getEffectMgr();
       stub_EffectManager_setParticleEffectScale(uVar1, __b_p4, &iStack_1c, __v_f6);
     }
   }
@@ -6535,7 +6536,7 @@ void World::stopParticleEffectOnPos(int n1, int n2, int n3, uintptr_t p4) {
   iStack_1c = n1 * 100 + 0x32;
   iStack_14 = n3 * 100 + 0x32;
   iStack_18 = n2 * 100 + 0x32;
-  uVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x20)))();
+  uVar1 = this->getEffectMgr();
   stub_EffectManager_stopParticleEffect(uVar1, __b_p4, &iStack_1c);
   return;
 }
@@ -6552,7 +6553,7 @@ void World::setParticleEffectScale(int n1, int n2, int n3, uintptr_t p4, float f
   iStack_1c = n1 * 100 + 0x32;
   iStack_14 = n3 * 100 + 0x32;
   iStack_18 = n2 * 100 + 0x32;
-  uVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x20)))();
+  uVar1 = this->getEffectMgr();
   stub_EffectManager_setParticleEffectScale(uVar1, __b_p4, &iStack_1c, __v_f5);
   return;
 }
@@ -6690,7 +6691,7 @@ uint32_t World::destroyBlock(uintptr_t p1, uintptr_t v2, int n3) {
   iVar15 = iRam009e52e8 + 0x9e50fc;
   puVar11 = *(uint32_t **)(iVar15 + iRam009e52ec);
   iVar3 = stub_ClientManager_IsCurrentUserOuterChecker(*puVar11);
-  iVar4 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x3c)))(this,__b_p1);
+  iVar4 = this->getBlockID((uintptr_t)(__b_p1));
   if ((((iVar4 == 0) ||
        ((iVar7 = stub_ClientManager_isEducationLiteGame(*puVar11), iVar7 != 0 && (iVar4 == 1)))) &&
       (iVar3 == 0)) ||
@@ -6705,7 +6706,7 @@ uint32_t World::destroyBlock(uintptr_t p1, uintptr_t v2, int n3) {
       *(uint8_t *)(**(int **)(iVar15 + iRam009e52f8) + 0x2d0) = 0;
     }
     if (__b_v2 != 0) {
-      uVar5 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x40)))(this,__b_p1);
+      uVar5 = this->getBlockData((uintptr_t)(__b_p1));
       if ((iVar4 == 0x6b || iVar4 + iRam009e5300 == 0) || (iVar4 - 0x192U < 6)) {
         puVar10 = *(uint32_t **)(iVar15 + iRam009e5304);
         *puVar10 = n3;
@@ -6741,7 +6742,7 @@ uint32_t World::destroyBlock(uintptr_t p1, uintptr_t v2, int n3) {
         }
       }
     }
-    uVar5 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x44)))(this,__b_p1,fld_0x8_u32() & 0xfff,0,3,0);
+    uVar5 = this->setBlockAll((uintptr_t)(__b_p1), (int)(fld_0x8_u32() & 0xfff), (int)(0), (int)(3), (bool)(0));
     *(uint8_t *)(**(int **)(iVar15 + iRam009e52f8) + 0x2d0) = 1;
   }
   return uVar5;
@@ -6818,7 +6819,7 @@ uint64_t World::createProjectileWithShooter(int n1, int n2, int n3, int n4, floa
     if (__b_p9 != 0) {
       stub_ClientActorProjectile_setShootingActor(iVar2, __b_p9);
     }
-    uVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0xa8)))(this);
+    uVar1 = this->getActorMgr();
     uStack_24 = n4;
     uStack_2c = n2;
     uStack_28 = n3;
@@ -6919,8 +6920,8 @@ int World::calBlockLightValue(int n1, uintptr_t p2) {
      (iVar10 = __fldd((uintptr_t)__b_p2, (1) * 4), iVar7 = getTopHeight(__fldd((uintptr_t)__b_p2, 0), __fldd((uintptr_t)__b_p2, (2) * 4)), iVar7 <= iVar10)) {
     return 0xf;
   }
-  iVar7 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x3c)))(this,__b_p2);
-  uVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0xac)))(this);
+  iVar7 = this->getBlockID((uintptr_t)(__b_p2));
+  uVar1 = this->getCurMapID();
   if (uVar1 < 2) {
     iVar10 = 1;
   }
@@ -6933,7 +6934,7 @@ int World::calBlockLightValue(int n1, uintptr_t p2) {
   if (iVar2 != 0) {
     piVar3 = (int *)stub_BlockMaterialMgr_getMaterial(*puVar8, iVar7);
     pcVar9 = *(FnPtr_t *)(*piVar3 + 0x130);
-    uVar4 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x40)))(this,__b_p2);
+    uVar4 = this->getBlockData((uintptr_t)(__b_p2));
     iVar2 = (*pcVar9)(piVar3,uVar4);
     iVar5 = getBlockLightEx(__fldd((uintptr_t)__b_p2, 0), __fldd((uintptr_t)__b_p2, (1) * 4), __fldd((uintptr_t)__b_p2, (2) * 4));
     if (iVar2 < iVar5) {
@@ -6960,7 +6961,7 @@ int World::calBlockLightValue(int n1, uintptr_t p2) {
         iStack_30 = __fldd((uintptr_t)__b_p2, (1) * 4) + piVar3[1];
         iStack_2c = __fldd((uintptr_t)__b_p2, (2) * 4) + piVar3[2];
         iStack_34 = __fldd((uintptr_t)__b_p2, 0) + *piVar3;
-        pbVar6 = (uint8_t *)((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x38)))(this,&iStack_34);
+        pbVar6 = (uint8_t *)this->getBlockLight((uintptr_t)(&iStack_34));
         iVar10 = ((int)(uint)*pbVar6 >> ((n1 & 0x3f) << 2) & 0xfU) - iVar7;
         if (iVar5 < iVar10) {
           if (0xd < iVar10) {
@@ -7003,7 +7004,7 @@ void World::blockLightingChange(int n1, uintptr_t p2, uintptr_t v3, uintptr_t v4
   iVar7 = iRam009e5a90 + 0x200;
   iVar11 = iRam009e5a8c + 0x9e5728;
   *(int *)((intptr_t)auStack_224 + iRam009e5a90 + 0x220) = iVar11;
-  uVar5 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0xac)))();
+  uVar5 = this->getCurMapID();
   *(uint32_t *)((intptr_t)auStack_224 + iVar4 + 0x21c) = 1;
   if (1 < uVar5) {
     iVar11 = stub_LuaInterface_get_lua_const(**(uint32_t **)(iVar11 + iRam009e5a94));
@@ -7023,7 +7024,7 @@ void World::blockLightingChange(int n1, uintptr_t p2, uintptr_t v3, uintptr_t v4
   *(int *)(&v15 + iVar4) = iVar12 + 0x10;
   iVar11 = (*pcVar16)(this,piVar1,&v13 + iVar4);
   if (iVar11 == 0) {
-    iVar11 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x28)))(this,__b_p2);
+    iVar11 = this->getChunk((uintptr_t)(__b_p2));
     if (iVar11 != 0) {
       puVar6 = (uint16_t *)
                stub_Chunk_getBlock(iVar11, __fldd((uintptr_t)__b_p2, 0) - *(int *)(iVar11 + 0x110), __fldd((uintptr_t)__b_p2, (1) * 4) - *(int *)(iVar11 + 0x114), __fldd((uintptr_t)__b_p2, (2) * 4) - *(int *)(iVar11 + 0x118));
@@ -7302,7 +7303,7 @@ int World::setBlockAll(uintptr_t p1, int n2, int n3, int n4, bool b5) {
       if ((n4 & 1) <= (uint)*(uint8_t *)((int)((uintptr_t)this) + iRam009e5dac)) {
         return iVar6;
       }
-      ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x54)))(this,__b_p1,uVar1 & 0xfff);
+      this->notifyBlockSides((uintptr_t)(__b_p1), (int)(uVar1 & 0xfff));
       piVar3 = (int *)stub_BlockMaterialMgr_getMaterial(**(uint32_t **)(iRam009e5db0 + 0x9e5d5a), n2);
       iVar2 = ((FnPtr_t)(*(void **)(*piVar3 + 0xdc)))();
       if (iVar2 == 0) {
@@ -7889,7 +7890,7 @@ void World::getActorsInBoxExclude(uintptr_t p1, uintptr_t p2, uintptr_t p3) {
   int iVar6;
   int iVar7;
 
-  ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x7c)))(this,__b_p1,__b_p2,0xffffffff,0);
+  this->getActorsInBox((uintptr_t)(__b_p1), (uintptr_t)(__b_p2), (int)(0xffffffff), (bool)(0));
   uVar5 = 0;
   iVar6 = __fldd((uintptr_t)__b_p1, 0);
   iVar4 = __fldd((uintptr_t)__b_p1, (1) * 4);
@@ -7937,7 +7938,7 @@ void World::getActorsOfTypeInBox(uintptr_t p1, uintptr_t p2, int n3, int n4) {
   int *piVar7;
 
   iVar4 = iRam009e6d0c + 0x9e6c10;
-  ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x7c)))(this,__b_p1,__b_p2,0xffffffff,0);
+  this->getActorsInBox((uintptr_t)(__b_p1), (uintptr_t)(__b_p2), (int)(0xffffffff), (bool)(0));
   uVar6 = 0;
   iVar5 = __fldd((uintptr_t)__b_p1, 0);
   iVar1 = __fldd((uintptr_t)__b_p1, (1) * 4) - iVar5;
@@ -8909,7 +8910,7 @@ uint32_t World::getRayBlock(int n1, int n2, int n3, int n4, float f5) {
       uVar3 = 0xffffffff;
     }
     else {
-      uVar3 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x3c)))(this,&uStack_13c);
+      uVar3 = this->getBlockID((uintptr_t)(&uStack_13c));
     }
     uStack_12c = 0;
     uStack_128 = 0;
@@ -9177,7 +9178,7 @@ int World::requireArrayOfActors(int n1, int n2, int n3, int n4, int n5, int n6, 
   puStack_40 = (uint32_t *)0x0;
   uStack_3c = 0;
   puStack_44 = (uint32_t *)0x0;
-  iVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x7c)))(this,&puStack_44,&iStack_38,0xffffffff,0);
+  iVar1 = this->getActorsInBox((uintptr_t)(&puStack_44), (uintptr_t)(&iStack_38), (int)(0xffffffff), (bool)(0));
   puVar5 = puStack_40;
   if (iVar1 != 0) {
     if (puStack_44 == puStack_40) goto LAB_009e83de;
@@ -9285,7 +9286,7 @@ void World::setSpecialBlockPower(int n1, int n2, int n3, bool b4) {
   uStack_2c = n1;
   uStack_28 = n2;
   uStack_24 = n3;
-  uVar1 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x3c)))(this,&uStack_2c);
+  uVar1 = this->getBlockID((uintptr_t)(&uStack_2c));
   iVar2 = stub_DefManager_getItemDef(**(uint32_t **)(iRam009e85d4 + 0x9e8526), uVar1, 0);
   if (iVar2 != 0) {
     piVar3 = *(int **)(iVar2 + 0x1ec);
@@ -9301,7 +9302,7 @@ void World::setSpecialBlockPower(int n1, int n2, int n3, bool b4) {
           }
         } while (*piVar3 != (uintptr_t)(0x16));
       }
-      iVar2 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0xc0)))(this,&uStack_2c);
+      iVar2 = this->getSpecialBlockPower((uintptr_t)(&uStack_2c));
       if (((iVar2 < 1) || (b4 == 0)) && ((iVar2 == 0) <= b4)) {
         if (b4 == 0) {
           setSpecialBlockPower((uintptr_t)(&uStack_2c), 0);
@@ -9381,7 +9382,7 @@ void World::updataSpecialRefershBlockWithId(int n1, int n2, int n3) {
         piVar1 = (int *)stub_func_0x009b5fc0(piVar4 + 7,auStack_2c);
         if ((piVar1 != piVar4 + 8) && (iVar5 = piVar1[5], (uintptr_t)(iVar5) != piVar1[6])) {
           do {
-            iVar2 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x40)))(this,iVar5);
+            iVar2 = this->getBlockData((uintptr_t)(iVar5));
             if ((int)n3 < 0) {
               uVar3 = (iVar2 >> (n3 + 4 & 0xff) & 0xfU) << (n3 + 4 & 0xff);
             }
@@ -9389,7 +9390,7 @@ void World::updataSpecialRefershBlockWithId(int n1, int n2, int n3) {
               uVar3 = (int)(iVar2 << (4 - n3 & 0xff) & 0xfU) >> (4 - n3 & 0xff);
             }
             n2 = n2 | uVar3;
-            ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x50)))(this,iVar5,n2,2);
+            this->setBlockData((uintptr_t)(iVar5), (int)(n2), (int)(2));
             iVar5 = iVar5 + 0xc;
           } while ((uintptr_t)(iVar5) != piVar1[6]);
         }
@@ -9873,7 +9874,7 @@ void World::getActorsOfTypeInBox_2(uintptr_t p1, uintptr_t p2, int n3, uintptr_t
 
   uVar10 = 0;
   iVar5 = iRam009e9668 + 0x9e9460;
-  ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x7c)))(this,__b_p1,__b_p2,0xffffffff,0);
+  this->getActorsInBox((uintptr_t)(__b_p1), (uintptr_t)(__b_p2), (int)(0xffffffff), (bool)(0));
   iVar4 = __fldd((uintptr_t)__b_p1, 0);
   iVar1 = __fldd((uintptr_t)__b_p1, (1) * 4) - iVar4;
 joined_r0x009e947e:
@@ -10232,7 +10233,7 @@ LAB_009e9d66:
     if (*(int *)(iVar7 + 0x18) == iVar4) {
       return;
     }
-    iVar5 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x40)))(this,iVar4);
+    iVar5 = this->getBlockData((uintptr_t)(iVar4));
     if ((int)uVar1 < 0) {
       uVar10 = (iVar5 >> (uVar1 + 4 & 0xff) & 0xfU) << (uVar1 + 4 & 0xff);
     }
@@ -10240,7 +10241,7 @@ LAB_009e9d66:
       uVar10 = (int)(iVar5 << (4 - uVar1 & 0xff) & 0xfU) >> (4 - uVar1 & 0xff);
     }
     v5 = v5 | uVar10;
-    ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x50)))(this,iVar4,v5,2);
+    this->setBlockData((uintptr_t)(iVar4), (int)(v5), (int)(2));
     iVar4 = iVar4 + 0xc;
   } while( true );
 }
@@ -10660,7 +10661,7 @@ int World::clear() {
         ::operator delete((void *)iVar5);
         fld_0x5a8_u32() = 0;
       }
-      ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0xcc)))(this,0);
+      this->clearChunk((bool)(0));
       iVar5 = fld_0x5c0_u32();
       if (iVar5 != 0) {
         stub_WorldRenderer_WorldRenderer(iVar5);
@@ -11198,7 +11199,7 @@ void World::saveChunk(uintptr_t p1, bool b2) {
       iStack_150 = (int)(((uint)(iVar1 >> 0x1f) >> 0x1c) + iVar1) >> 4;
       iStack_150 = iStack_150 + (iVar1 + iStack_150 * -0x10 >> 0x1f);
       iStack_14c = iVar2;
-      uStack_158 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0xac)))(this);
+      uStack_158 = this->getCurMapID();
       if (b2 == 0) {
         auStack_160[0] = 1;
         if (fld_0x9c_u32() == 1) {
@@ -11655,7 +11656,7 @@ int World::doOnePopulate(int n1, int n2) {
         }
         *(uint8_t *)(iVar5 + 0x10c) = 1;
         *(uint8_t *)(iVar5 + iRam009ec234) = 1;
-        iVar5 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 8)))(this);
+        iVar5 = this->isRemoteMode();
         if (iVar5 != 0) {
           return iVar2;
         }
@@ -13266,7 +13267,7 @@ LAB_009ee93a:
                           if (iVar13 == 0) goto LAB_009ee9b0;
                           iVar13 = 1;
                         }
-                        iVar11 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x3c)))(this,&iStack_34);
+                        iVar11 = this->getBlockID((uintptr_t)(&iStack_34));
                         if (iVar11 != 0) goto LAB_009ee9b0;
                         if (iVar13 == 4) break;
                         iVar13 = iVar13 + 1;
@@ -13359,7 +13360,7 @@ LAB_009eebfc:
                           if (iVar11 == 0) goto LAB_009eec4a;
                           iVar11 = 1;
                         }
-                        iVar5 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x3c)))(this,&iStack_34);
+                        iVar5 = this->getBlockID((uintptr_t)(&iStack_34));
                         if (iVar5 != 0) goto LAB_009eec4a;
                         if (iVar11 == 4) break;
                         iVar11 = iVar11 + 1;
@@ -13534,7 +13535,7 @@ joined_r0x00a3967a:
       iStack_34 = iVar1 + iVar4;
       iStack_30 = uVar2 + iVar8;
       iStack_2c = iVar9 + iVar3;
-      iVar10 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x3c)))(this,&iStack_34);
+      iVar10 = this->getBlockID((uintptr_t)(&iStack_34));
       if (0 < iVar10) {
         piVar11 = (int *)stub_BlockMaterialMgr_getMaterial(**(uint32_t **)(iRam00a39860 + 0xa396e8));
         if (__b_v5 == 0) {
@@ -13554,7 +13555,7 @@ LAB_00a3970e:
           }
           iVar10 = ((FnPtr_t)(*(void **)(*piVar11 + 0x48)))();
           if ((iVar10 != 0) &&
-             (iVar10 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x40)))(this,&iStack_34), iVar10 == 0)) {
+             (iVar10 = this->getBlockData((uintptr_t)(&iStack_34)), iVar10 == 0)) {
             *(int *)(__b_p4 + 4) = iStack_34;
             *(int *)(__b_p4 + 8) = iStack_30;
             *(int *)(__b_p4 + 0xc) = iStack_2c;

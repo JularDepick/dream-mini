@@ -24,7 +24,9 @@ public:
   unsigned char _pad_0000[2];
   unsigned short f0002_u16;  // certain
   unsigned short f0004_u16;  // certain
-  unsigned char _pad_0006[14];  // tail to sizeof
+  unsigned char _pad_0006[2];
+  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
+  unsigned char _pad_000c[8];  // tail to sizeof
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

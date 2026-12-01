@@ -106,7 +106,9 @@ public:
   void setUpdateTime(float);  // 0x00f10f90
   // ---- fields (offset / type / confidence), from struct-extract ----
   // f0004_unknown: width unknown (guess)
-  unsigned char _pad_0004[24];
+  unsigned char _pad_0004[16];
+  unsigned int f0014_u32;  // 真字段: 反编译体访问 0x14
+  unsigned char _pad_0018[4];
   unsigned int f001c_u32;  // high
   unsigned int f0020_u32;  // high
   unsigned int f0024_u32;  // high
@@ -129,7 +131,10 @@ public:
   unsigned int f0050_u32;  // high
   float f0054_f32;  // high
   unsigned char f0058_u8;  // certain
-  unsigned char _pad_0059[19];
+  unsigned char _pad_0059[11];
+  unsigned short f0064_u16;  // 真字段: 反编译体访问 0x64
+  unsigned short f0066_u16;  // 真字段: 反编译体访问 0x66
+  unsigned int f0068_u32;  // 真字段: 反编译体访问 0x68
   // f006c_unknown: width unknown (guess)
   unsigned char _pad_006c[52];
   unsigned int f00a0_ptr;  // certain

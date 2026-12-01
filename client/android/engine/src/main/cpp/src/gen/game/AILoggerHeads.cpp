@@ -23,9 +23,10 @@ void AILoggerHeads::continueRun()
 {
 }
 
+// ---- isInterruptible @ 006b2ff4
 undefined4 AILoggerHeads::isInterruptible()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void AILoggerHeads::start()

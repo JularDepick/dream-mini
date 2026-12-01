@@ -32,7 +32,11 @@ public:
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];
   unsigned int f0008_u32;  // high
-  unsigned char _pad_000c[324];
+  unsigned char _pad_000c[8];
+  unsigned int f0014_u32;  // 真字段: 反编译体访问 0x14
+  unsigned char _pad_0018[140];
+  unsigned int f00a4_u32;  // 真字段: 反编译体访问 0xa4
+  unsigned char _pad_00a8[168];
   // f0150_unknown: width unknown (guess)
 };
 

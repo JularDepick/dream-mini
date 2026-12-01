@@ -23,14 +23,15 @@ public:
   // ---- non-virtual member functions ----
   void canStoreItem(ClientActor*, WCoord&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x006baec4
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[4];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
   unsigned int f0008_ptr;  // high
   unsigned int f000c_u32;  // high
-  unsigned char _pad_0010[4];
+  unsigned int f0010_u32;  // 真字段: 反编译体访问 0x10
   unsigned int f0014_u32;  // guess
-  unsigned char _pad_0018[4];
+  unsigned int f0018_u32;  // 真字段: 反编译体访问 0x18
   unsigned int f001c_u32;  // guess
-  unsigned char _pad_0020[8];
+  unsigned int f0020_u32;  // 真字段: 反编译体访问 0x20
+  unsigned int f0024_u32;  // 真字段: 反编译体访问 0x24
   unsigned int f0028_u32;  // high
   unsigned int f002c_u32;  // guess
   unsigned int f0030_u32;  // guess
@@ -39,7 +40,8 @@ public:
   unsigned int f003c_u32;  // high
   unsigned int f0040_u32;  // high
   unsigned int f0044_u32;  // high
-  unsigned char _pad_004c[116];  // 0x004c..0x00bf
+  unsigned char _pad_004c[112];
+  unsigned int f00bc_u32;  // 真字段: 反编译体访问 0xbc  // 0x004c..0x00bf
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

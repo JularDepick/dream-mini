@@ -14,18 +14,20 @@ WorldFurnace::~WorldFurnace()
 {
 }
 
-undefined4 WorldFurnace::index2Grid(int)
+// ---- index2Grid @ 0071c92c
+undefined4 WorldFurnace::index2Grid(int arg1)
 {
-  return (undefined4)0;
+  return (((uint32_t)(uintptr_t)this + ((arg1 - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8)))) * 0x3c)) + 0x50);
 }
 
 void WorldFurnace::afterChangeGrid(int)
 {
 }
 
-undefined4 WorldFurnace::canPutItem(int)
+// ---- canPutItem @ 0071c944
+undefined4 WorldFurnace::canPutItem(int arg1)
 {
-  return (undefined4)0;
+  return ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8))) + 2) != arg1);
 }
 
 void WorldFurnace::onAttachUI()
@@ -49,14 +51,16 @@ undefined4 WorldFurnace::onExtractItem(int)
   return (undefined4)0;
 }
 
+// ---- getObjType @ 0071c868
 undefined4 WorldFurnace::getObjType()
 {
-  return (undefined4)0;
+  return 7;
 }
 
+// ---- getUnionType @ 0071c86c
 undefined4 WorldFurnace::getUnionType()
 {
-  return (undefined4)0;
+  return 3;
 }
 
 undefined4 WorldFurnace::save(flatbuffers::FlatBufferBuilder&)
@@ -105,9 +109,10 @@ void WorldFurnace::removeItemByCount(int, int)
 {
 }
 
+// ---- getGridNum @ 0071c870
 undefined4 WorldFurnace::getGridNum()
 {
-  return (undefined4)0;
+  return 3;
 }
 
 void WorldFurnace::addHeatOnce()

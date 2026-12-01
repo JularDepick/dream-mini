@@ -14,9 +14,10 @@ void BaseSection::getFaceVertexLight(WCoord const&, DirectionType, float*)
 {
 }
 
+// ---- getSectionType @ 009c754c
 undefined4 BaseSection::getSectionType()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void BaseSection::getBlockVertexLight(WCoord const&, float*)

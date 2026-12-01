@@ -36,13 +36,17 @@ public:
   // ---- non-virtual member functions ----
   undefined4 newObject();  // 0x006c52f8
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[16];
+  unsigned char _pad_0004[4];
+  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
+  unsigned char _pad_0010[4];
   unsigned int f0014_u32;  // high
   unsigned char _pad_0018[18];
   // f002a_unknown: width unknown (guess)
   unsigned char _pad_002a[12];
   // f0036_unknown: width unknown (guess)
-  unsigned char _pad_0036[114];
+  unsigned char _pad_0036[110];
+  unsigned int f00a4_u32;  // 真字段: 反编译体访问 0xa4
   unsigned int f00a8_u32;  // certain
   unsigned int f00ac_u32;  // certain
   unsigned int f00b0_u32;  // certain
@@ -56,7 +60,8 @@ public:
   unsigned int f00d0_u32;  // certain
   unsigned int f00d4_u32;  // certain
   unsigned int f00d8_u32;  // guess
-  unsigned char _pad_00dc[116];
+  unsigned int f00dc_u32;  // 真字段: 反编译体访问 0xdc
+  unsigned char _pad_00e0[112];
   // f0150_unknown: width unknown (guess)
   unsigned char _pad_0150[4];
   // f0154_unknown: width unknown (guess)

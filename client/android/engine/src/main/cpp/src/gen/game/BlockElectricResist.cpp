@@ -15,9 +15,10 @@ int BlockElectricResist::getClassName() const
   return (int)0;
 }
 
+// ---- canProvidePower @ 00da2ed4
 undefined4 BlockElectricResist::canProvidePower()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockElectricResist::onBlockAdded(World*, WCoord const&)
@@ -51,9 +52,21 @@ undefined4 BlockElectricResist::outputWeakEnergy(World*, WCoord const&, Directio
   return (undefined4)0;
 }
 
-undefined4 BlockElectricResist::convertDataByRotate(int, int)
+// ---- convertDataByRotate @ 00da2f34
+undefined4 BlockElectricResist::convertDataByRotate(int arg1, int arg2)
 {
-  return (undefined4)0;
+  uint32_t uVar1 = 0;
+  uVar1 = (arg1 & 8);
+  if (((arg2 == 6) || (arg2 == 1)))
+  {
+    uVar1 = (uVar1 ^ 8);
+  }
+  else
+    if (((arg2 & 0xfffffffbU) == 3))
+    {
+      uVar1 = (uVar1 ^ 8);
+    }
+  return (uVar1 | (arg1 & 7));
 }
 
 void BlockElectricResist::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)

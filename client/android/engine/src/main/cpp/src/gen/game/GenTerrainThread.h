@@ -23,7 +23,9 @@ public:
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];
   // f0008_unknown: width unknown (guess)
-  unsigned char _pad_0008[20];
+  unsigned char _pad_0008[12];
+  unsigned int f0014_u32;  // 真字段: 反编译体访问 0x14
+  unsigned char _pad_0018[4];
   unsigned int f001c_u32;  // certain
   unsigned char _pad_0020[4];
   unsigned int f0024_u32;  // certain

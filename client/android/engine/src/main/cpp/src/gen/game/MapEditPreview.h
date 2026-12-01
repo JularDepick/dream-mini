@@ -56,7 +56,8 @@ public:
   unsigned int f0018_u32;  // certain
   unsigned int f001c_u32;  // certain
   unsigned int f0020_u32;  // certain
-  unsigned char _pad_0024[4];
+  unsigned char f0024_u8;  // 真字段: 反编译体访问 0x24
+  unsigned char _pad_0025[3];
   unsigned int f0028_u32;  // certain
   unsigned char f002c_u8;  // high
   unsigned char _pad_002d[1];

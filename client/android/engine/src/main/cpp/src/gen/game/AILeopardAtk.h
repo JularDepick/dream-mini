@@ -27,15 +27,17 @@ public:
   uint hasObstacle();  // 0x006b28a4
   void jumpAttack(ClientActor*, _cg_ns_AILeopardAtk_AtkStatus);  // 0x006b226c
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[4];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
   unsigned int f0008_ptr;  // high
-  unsigned char _pad_000c[4];
+  unsigned char _pad_000c[2];
+  unsigned char f000e_u8;  // 真字段: 反编译体访问 0xe
+  unsigned char _pad_000f[1];
   unsigned int f0010_u32;  // high
   unsigned int f0014_u32;  // high
   // f0018_unknown: width unknown (guess)
-  unsigned char _pad_0018[4];
+  unsigned int f0018_u32;  // 真字段: 反编译体访问 0x18
   unsigned int f001c_u32;  // guess
-  unsigned char _pad_0020[4];
+  unsigned int f0020_u32;  // 真字段: 反编译体访问 0x20
   unsigned int f0024_u32;  // high
   unsigned int f0028_u32;  // guess
   unsigned int f002c_u32;  // guess

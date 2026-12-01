@@ -26,7 +26,8 @@ public:
   virtual int isPosInSignedTrunks(WCoord const&) const;  // vt[14]
   virtual void signTrunk(CollideAABB const&);  // vt[15]
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[32];
+  unsigned char _pad_0004[28];
+  unsigned int f0020_u32;  // 真字段: 反编译体访问 0x20
   unsigned int f0024_u32;  // certain
   unsigned int f0028_u32;  // certain
   unsigned int f002c_u32;  // certain

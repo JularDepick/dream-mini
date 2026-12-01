@@ -14,6 +14,7 @@ Ogre::DummyTexture::~DummyTexture()
 {
 }
 
+// ---- getRTTI @ 0x00eee800
 Ogre::RuntimeClass const* Ogre::DummyTexture::getRTTI() const
 
 {

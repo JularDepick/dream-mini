@@ -17,6 +17,7 @@ Ogre::BorderGameScene::~BorderGameScene()
 {
 }
 
+// ---- getRTTI @ 0x00e94f28
 Ogre::RuntimeClass const* Ogre::BorderGameScene::getRTTI() const
 
 {

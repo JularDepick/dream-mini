@@ -26,7 +26,7 @@ public:
   int canStickerStay(World*, WCoord const&);  // 0x006eae48
   undefined4 newObject();  // 0x006c5468
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[4];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
   unsigned int f0008_u32;  // guess
 };
 

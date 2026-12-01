@@ -11,6 +11,7 @@ int const kArrayMax = 30;
 
 }  // namespace
 
+// ---- BTLuaData @ 0x00fba3d0
 BTLuaData::BTLuaData()
 {
   // 无对应反编译块 (原库内联): 只把类型标记清 0.

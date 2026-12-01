@@ -18,9 +18,10 @@ void RepairContainer::afterChangeGrid(int)
 {
 }
 
-undefined4 RepairContainer::canPutItem(int)
+// ---- canPutItem @ 00dde4e0
+undefined4 RepairContainer::canPutItem(int arg1)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void RepairContainer::doRepair(int)

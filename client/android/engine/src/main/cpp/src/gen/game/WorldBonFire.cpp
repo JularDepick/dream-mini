@@ -23,23 +23,26 @@ void WorldBonFire::afterChangeGrid(int)
 {
 }
 
+// ---- getGridCount @ 0071cb84
 undefined4 WorldBonFire::getGridCount()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void WorldBonFire::leaveWorld()
 {
 }
 
+// ---- getObjType @ 0071c900
 undefined4 WorldBonFire::getObjType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- getUnionType @ 0071c904
 undefined4 WorldBonFire::getUnionType()
 {
-  return (undefined4)0;
+  return 0x2c;
 }
 
 undefined4 WorldBonFire::save(flatbuffers::FlatBufferBuilder&)
@@ -73,9 +76,10 @@ void WorldBonFire::removeItemByCount(int, int)
 {
 }
 
+// ---- getGridNum @ 0071c908
 undefined4 WorldBonFire::getGridNum()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void WorldBonFire::addHeat(int)
@@ -113,9 +117,10 @@ undefined4 WorldBonFire::getAttractCountDown(int)
   return (undefined4)0;
 }
 
+// ---- getAttractStatus @ 00722a54
 undefined4 WorldBonFire::getAttractStatus()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0xa4));
 }
 
 int WorldBonFire::getFireStatus()
@@ -133,9 +138,10 @@ undefined4 WorldBonFire::getHeatWeakRate(int)
   return (undefined4)0;
 }
 
+// ---- getMeatNum @ 00722710
 bool WorldBonFire::getMeatNum()
 {
-  return (bool)0;
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x78))) != 0);
 }
 
 int WorldBonFire::getNextStateItemId()
@@ -148,9 +154,10 @@ undefined4 WorldBonFire::getRoastCountDown(int)
   return (undefined4)0;
 }
 
+// ---- getRoastState @ 00722a4c
 undefined4 WorldBonFire::getRoastState()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x9c));
 }
 
 undefined4 WorldBonFire::hasArriveActor()
@@ -168,14 +175,28 @@ undefined4 WorldBonFire::hasEatingActor()
   return (undefined4)0;
 }
 
+// ---- isBurnt @ 00722864
 uint WorldBonFire::isBurnt()
 {
-  return (uint)0;
+  uint32_t uVar1 = 0;
+  uVar1 = 0;
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x9c))) == 2))
+  {
+    uVar1 = ((uint32_t)(((*(unsigned int *)((char *)(const void *)this + 0x98)) | ((*(unsigned int *)((char *)(const void *)this + 0x98)) - 1))) >> (uint32_t)(0x1f));
+  }
+  return uVar1;
 }
 
+// ---- isCooked @ 00722848
 uint WorldBonFire::isCooked()
 {
-  return (uint)0;
+  uint32_t uVar1 = 0;
+  uVar1 = 0;
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x9c))) == 1))
+  {
+    uVar1 = ((uint32_t)(((*(unsigned int *)((char *)(const void *)this + 0x98)) | ((*(unsigned int *)((char *)(const void *)this + 0x98)) - 1))) >> (uint32_t)(0x1f));
+  }
+  return uVar1;
 }
 
 void WorldBonFire::modArrive()

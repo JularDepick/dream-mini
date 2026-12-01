@@ -256,7 +256,7 @@ void ActorHalfGiant::tick() {
 
   ClientLiving::tick();
   iVar8 = iRam00cfc670 + 0xcfc346;
-  iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0xb4)))(this));
+  iVar1 = (uintptr_t)(this->isDead());
   if (iVar1 != 0) {
   }
   uVar2 = __fb((float)(int32_t)__w32(*(uint32_t *)(uintptr_t)(fld_0x2ac_u32() + 0x140)));
@@ -771,7 +771,7 @@ LAB_00cfbcbc:
   ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x128)))(this,**(uint32_t **)(uintptr_t)(iVar5 + iRam00cfbdc4),1);
   stub_func_0x00642448(auStack_128, iRam00cfbdcc + 0xcfbc50, **(uint32_t **)(uintptr_t)(iVar5 + iRam00cfbdc8));
 LAB_00cfbc52:
-  ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x158)))(this,auStack_128,iRam00cfbdd0 + 0xcfbc64,1);
+  this->changeBodyTex((uintptr_t)(auStack_128), (uintptr_t)(iRam00cfbdd0 + 0xcfbc64), (bool)(1));
 }
 
 // ---- getGhostsDeadNum @ 00cfbde0  (_ZN14ActorHalfGiant16getGhostsDeadNumEv)
@@ -973,7 +973,7 @@ uint8_t ActorHalfGiant::isSuitableTarget(uintptr_t p1) {
   int iVar2;
 
   if (((__b_p1 == 0) || ((uintptr_t)this == __b_p1)) ||
-     (iVar2 = ((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0xb4)))(__b_p1), iVar2 != 0)) {
+     (iVar2 = ((ClientActor *)__b_p1)->isDead(), iVar2 != 0)) {
     bVar1 = 0;
   }
   else {

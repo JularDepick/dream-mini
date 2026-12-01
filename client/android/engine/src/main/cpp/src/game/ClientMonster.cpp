@@ -11,6 +11,8 @@
 #include "cl_stubs.h"
 #include "cl_globals.h"
 #include "ClientMonster.h"
+#include "gen/game/ClientItem.h"
+#include "World.h"
 
 // ---- ClientMob @ 00680fd4  (_ZN9ClientMobC2Ev)
 ClientMonster::ClientMonster() {
@@ -753,7 +755,7 @@ void ClientMonster::enterWorld(uintptr_t p1) {
   FnPtr_t pcVar5;
 
   if ((__b_p1 != 0) && (stub_ClientActor_enterWorld(), fld_0x210_u32() != 0)) {
-    uVar1 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0xa8)))(__b_p1);
+    uVar1 = ((World *)__b_p1)->getActorMgr();
     stub_ClientActorMgr_addMobSpawnNum(uVar1, *(uint32_t *)(fld_0x210_u32() + 100), 1);
     if (fld_0x2c0_u32() != 0) {
       stub_BTreeIns_SetActive(fld_0x2c0_u32(), 1);
@@ -2024,7 +2026,7 @@ void ClientMonster::doActualAttack(uintptr_t p1) {
         ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x140)))(__b_p1);
         iVar2 = stub_ClientActor_isTriggerCreatureType();
         if (iVar2 != 0) {
-          uVar5 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x240)))(__b_p1);
+          uVar5 = ((ClientActor *)__b_p1)->getDefID();
           stub_ObserverEvent_SetData_TargetActorID(&iStack_200, uVar5);
         }
         stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)(iVar4 + iRam00687874), ("Actor.Attack"), &iStack_200);
@@ -2056,12 +2058,12 @@ void ClientMonster::doActualAttack(uintptr_t p1) {
       }
       iStack_200 = (int)(short)piVar7[0x45];
       uVar10 = 1;
-      uVar5 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x58)))(__b_p1);
+      uVar5 = ((ClientActor *)__b_p1)->getAttackTargetType();
       uStack_1fc = stub_LivingAttrib_getAttackPoint(piVar9, iStack_200);
       uStack_1f8 = stub_LivingAttrib_getEnchantAttackPoint(piVar9, iStack_200, uVar5);
       uStack_1f4 = stub_LivingAttrib_getModAttrib(piVar9, iStack_200 + 3);
       uStack_1ec = ((FnPtr_t)(*(void **)(*piVar9 + 0x54)))(piVar9,iStack_200,uVar5);
-      iVar2 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x70)))(__b_p1,&iStack_200,this);
+      iVar2 = ((ClientActor *)__b_p1)->attackedFrom((uintptr_t)(&iStack_200), (uintptr_t)(this));
       if (iVar2 != 0) {
         iVar2 = stub_func_0x00a37d54(uStack_1ec,0);
         if (iVar2 != 0) {
@@ -2075,7 +2077,7 @@ void ClientMonster::doActualAttack(uintptr_t p1) {
         }
         iVar2 = stub_LivingAttrib_getFireAspect(fld_0xb0_u32(), &uStack_204);
         if (0 < iVar2) {
-          ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x160)))(__b_p1,iVar2,uStack_204,0xffffffff);
+          ((ClientActor *)__b_p1)->setFire((int)(iVar2), (int)(uStack_204), (int)(0xffffffff));
         }
         uVar10 = 0;
       }
@@ -2089,7 +2091,7 @@ void ClientMonster::doActualAttack(uintptr_t p1) {
         uStack_1ee = 1;
         iVar3 = stub_func_0x00a37d54(uStack_1fc,0);
         if (iVar3 != 0) {
-          ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x70)))(__b_p1,&iStack_200,this);
+          ((ClientActor *)__b_p1)->attackedFrom((uintptr_t)(&iStack_200), (uintptr_t)(this));
         }
         iVar2 = iVar2 + 1;
       } while (iVar2 != 6);
@@ -2159,7 +2161,7 @@ void ClientMonster::doActualRangeAttack(uintptr_t p1) {
         ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x140)))(__b_p1);
         iVar1 = stub_ClientActor_isTriggerCreatureType();
         if (iVar1 != 0) {
-          uVar2 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x240)))(__b_p1);
+          uVar2 = ((ClientActor *)__b_p1)->getDefID();
           stub_ObserverEvent_SetData_TargetActorID(aiStack_f0, uVar2);
         }
         stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)(iVar9 + iRam00687b3c), ("Actor.Attack"), aiStack_f0);
@@ -2682,7 +2684,7 @@ int ClientMonster::canSpawnHere(uintptr_t p1, uintptr_t p2) {
     iStack_3c = iVar2 + *(int *)(iVar5 + 0x34);
     iStack_38 = iStack_5c + *(int *)(iVar5 + 0x38);
     iStack_40 = *(int *)(iVar5 + 0x30) + iVar1;
-    iVar1 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1,&iStack_40);
+    iVar1 = ((World *)__b_p1)->getBlockID((uintptr_t)(&iStack_40));
     if (iVar1 != 100) {
       return 0;
     }
@@ -2810,7 +2812,7 @@ void ClientMonster::doProjectileAttack(uintptr_t p1, int n2, float f3, int n4, i
       ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x140)))(__b_p1);
       iVar1 = stub_ClientActor_isTriggerCreatureType();
       if (iVar1 != 0) {
-        uVar2 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x240)))(__b_p1);
+        uVar2 = ((ClientActor *)__b_p1)->getDefID();
         stub_ObserverEvent_SetData_TargetActorID(aiStack_f8, uVar2);
       }
       stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)(iRam006874c0 + 0x6873a8), ("Actor.Attack"), aiStack_f8);
@@ -3656,7 +3658,7 @@ void ClientMonster::pickItem(uintptr_t p1, int n2) {
       uVar6 = stub_BackPackGrid_getItemID(__b_p1 + 0x6e);
     }
     else {
-      uVar6 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x240)))();
+      uVar6 = ((ClientItem *)__b_p1)->getDefID();
     }
     iVar1 = stub_DefManager_getItemDef(**(uint32_t **)(iVar10 + iRam00681a98), uVar6, 0);
     if (iVar1 != 0) {
@@ -3666,7 +3668,7 @@ void ClientMonster::pickItem(uintptr_t p1, int n2) {
         uVar7 = stub_BackPackGrid_getItemID(__b_p1 + 0x6e);
       }
       else {
-        uVar7 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x240)))();
+        uVar7 = ((ClientItem *)__b_p1)->getDefID();
       }
       iVar14 = __fldd((uintptr_t)__b_p1, (0x39) * 4);
       iVar12 = __fldd((uintptr_t)__b_p1, (0x38) * 4);
@@ -4553,7 +4555,7 @@ uint32_t ClientMonster::getBlockPathWeight(uintptr_t p1, uintptr_t p2) {
     return uVar2;
   }
   if (iVar3 == 3) {
-    iVar3 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1,__b_p2);
+    iVar3 = ((World *)__b_p1)->getBlockID((uintptr_t)(__b_p2));
     if (iVar3 - 3U < 2) {
       if (*__ptr<int *>(fld_0x210_u32()) != iRam00682f38) {
         return uRam00682f3c;
@@ -4580,7 +4582,7 @@ uint32_t ClientMonster::getBlockPathWeight(uintptr_t p1, uintptr_t p2) {
     if (iVar3 != 8) {
       return 0;
     }
-    iVar3 = ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1,__b_p2);
+    iVar3 = ((World *)__b_p1)->getBlockID((uintptr_t)(__b_p2));
     if (iVar3 == 0) {
       return uRam00682f3c;
     }

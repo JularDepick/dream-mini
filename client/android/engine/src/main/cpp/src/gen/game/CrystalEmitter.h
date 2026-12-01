@@ -31,9 +31,10 @@ public:
   undefined4 newObject();  // 0x006c52a4
   void playEffect(World*, DirectionType, WCoord const&, int);  // 0x00da09f4
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[4];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
   unsigned int f0008_u32;  // high
-  unsigned char _pad_000c[180];
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
+  unsigned char _pad_0010[176];
   unsigned int f00c0_u32;  // certain
 };
 

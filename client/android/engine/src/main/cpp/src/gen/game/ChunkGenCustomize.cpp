@@ -19,28 +19,34 @@ int ChunkGenCustomize::createChunk(int, int)
   return (int)0;
 }
 
-void ChunkGenCustomize::initEcosysData(int, int)
+// ---- initEcosysData @ 00dffaa4
+void ChunkGenCustomize::initEcosysData(int arg1, int arg2)
 {
+  return;
 }
 
+// ---- hasSky @ 00dffa90
 undefined4 ChunkGenCustomize::hasSky()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- canRespawnHere @ 00dffa94
 undefined4 ChunkGenCustomize::canRespawnHere()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- getSpawnMinY @ 00dffa9c
 undefined4 ChunkGenCustomize::getSpawnMinY()
 {
-  return (undefined4)0;
+  return 0x20;
 }
 
+// ---- getMinmapMaxY @ 00dffaa0
 undefined4 ChunkGenCustomize::getMinmapMaxY()
 {
-  return (undefined4)0;
+  return 0x2f;
 }
 
 bool ChunkGenCustomize::canCoordBeSpawn(int, int)
@@ -48,9 +54,10 @@ bool ChunkGenCustomize::canCoordBeSpawn(int, int)
   return (bool)0;
 }
 
+// ---- getActualHeight @ 00dffa98
 undefined4 ChunkGenCustomize::getActualHeight()
 {
-  return (undefined4)0;
+  return 0x80;
 }
 
 void ChunkGenCustomize::createChunkData(unsigned short*&, unsigned char*&, unsigned char*&, int, int)

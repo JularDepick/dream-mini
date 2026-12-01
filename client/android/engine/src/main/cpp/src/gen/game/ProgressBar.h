@@ -31,7 +31,9 @@ public:
   unsigned char f0005_u8;  // high
   unsigned char _pad_0006[14];
   unsigned int f0014_ptr;  // high
-  unsigned char _pad_0018[52];
+  unsigned char _pad_0018[17];
+  unsigned char f0029_u8;  // 真字段: 反编译体访问 0x29
+  unsigned char _pad_002a[34];
   unsigned int f004c_u32;  // guess
   unsigned char _pad_0050[12];
   // f005c_unknown: width unknown (guess)

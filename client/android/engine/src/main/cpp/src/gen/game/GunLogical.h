@@ -40,7 +40,9 @@ public:
   float f0010_f32;  // certain
   unsigned int f0014_u32;  // certain
   unsigned int f0018_u32;  // certain
-  unsigned char _pad_001c[12];
+  unsigned int f001c_u32;  // 真字段: 反编译体访问 0x1c
+  unsigned int f0020_u32;  // 真字段: 反编译体访问 0x20
+  unsigned int f0024_u32;  // 真字段: 反编译体访问 0x24
   unsigned char f0028_u8;  // high
   unsigned char f0029_u8;  // certain
   unsigned char _pad_002a[2];

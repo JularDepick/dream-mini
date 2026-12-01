@@ -53,9 +53,10 @@ void BlockMusicLoop::onNotify(World*, WCoord const&, int)
 }
 
 // getSegmentMask @ 006cfa74
+// ---- getSegmentMask @ 006cfa74
 undefined4 BlockMusicLoop::getSegmentMask()
 {
-    return (undefined4)(3);
+  return 3;
 }
 
 // getActivateSound @ 006cfbe8

@@ -30,17 +30,20 @@ void AIFollowParent::start()
   return;
 }
 
+// ---- reset @ 006af674
 void AIFollowParent::reset()
 {
+  return;
 }
 
 void AIFollowParent::update()
 {
 }
 
+// ---- getMotionType @ 006af668
 undefined4 AIFollowParent::getMotionType()
 {
-  return (undefined4)0;
+  return 6;
 }
 
 static_assert(sizeof(AIFollowParent_layout32) == 32, "sizeof mismatch for AIFollowParent");

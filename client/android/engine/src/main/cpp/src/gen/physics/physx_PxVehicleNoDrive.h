@@ -39,8 +39,13 @@ public:
   void setSteerAngle(unsigned int, float);  // 0x013f95cc
   void setToRestState();  // 0x013f9580
   void setup(physx::PxPhysics*, physx::PxRigidDynamic*, physx::PxVehicleWheelsSimData const&);  // 0x013f9528
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0xb0];
+// 字段按 out/physx__PxVehicleNoDrive.c 的访问点补齐; 三组每轮 float 数组均为指针槽.
+// ---- fields (原库 32 位逻辑偏移; 64 位物理偏移 = 逻辑 + 4) ----
+  unsigned int mUnk0004[39];
+  unsigned int mSteerAngles;   // +0x00a0 每轮转向角 float 数组指针槽
+  unsigned int mDriveTorques;   // +0x00a4 每轮驱动力矩 float 数组指针槽
+  unsigned int mBrakeTorques;   // +0x00a8 每轮制动力矩 float 数组指针槽
+  unsigned int mUnk00ac[1];
 };
 }
 

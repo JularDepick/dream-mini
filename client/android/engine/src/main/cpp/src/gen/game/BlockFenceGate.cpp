@@ -37,9 +37,10 @@ undefined4 BlockFenceGate::onTrigger(World*, WCoord const&, DirectionType, Clien
   return (undefined4)0;
 }
 
+// ---- hasActorCollidedWithBlockLogic @ 00da9e78
 undefined4 BlockFenceGate::hasActorCollidedWithBlockLogic()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockFenceGate::onActorCollidedWithBlock(World*, WCoord const&, ClientActor*)

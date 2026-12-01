@@ -29,7 +29,9 @@ public:
   unsigned int f0024_u32;  // certain
   unsigned int f0028_u32;  // certain
   unsigned int f002c_u32;  // certain
-  unsigned char _pad_0030[12];
+  unsigned int f0030_u32;  // 真字段: 反编译体访问 0x30
+  unsigned int f0034_u32;  // 真字段: 反编译体访问 0x34
+  unsigned int f0038_u32;  // 真字段: 反编译体访问 0x38
   unsigned int f003c_u32;  // certain
   unsigned int f0040_u32;  // certain
   unsigned int f0044_u32;  // certain

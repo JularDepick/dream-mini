@@ -90,6 +90,7 @@ typename TypeHandler::Type * google::protobuf::internal::RepeatedPtrFieldBase::A
 //         elements_[cur] 再落槽, alloc 不加; alloc > cur 时把 elements_[cur] 挪到 alloc 位后 ++alloc;
 //         其余 (alloc == cur) 只 ++alloc. 最后统一 elements_[cur++] = value.
 template <typename TypeHandler>
+// ---- AddAllocated @ 0x0165c11e
 void google::protobuf::internal::RepeatedPtrFieldBase::AddAllocated(typename TypeHandler::Type *value)
 {
   if (current_size_ == total_size_)

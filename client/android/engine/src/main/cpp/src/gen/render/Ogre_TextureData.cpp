@@ -567,6 +567,7 @@ inline unsigned char* sfRow(Ogre::SurfaceData* s, int row)
 }
 }
 
+// ---- createMipmapNextLevel @ 0x00eefd4c
 void TextureData::createMipmapNextLevel(Ogre::SurfaceData* dst, Ogre::SurfaceData* src,
                                         Ogre::PixelFormat fmt, int filter)
 {

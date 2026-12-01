@@ -22,7 +22,7 @@ public:
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // high
   unsigned int f0008_u32;  // high
-  unsigned char _pad_000c[4];
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
   unsigned int f0010_u32;  // high
   unsigned int f0014_u32;  // high
   unsigned int f0018_u32;  // high
@@ -30,11 +30,13 @@ public:
   unsigned int f0020_u32;  // high
   unsigned int f0024_u32;  // high
   unsigned int f0028_u32;  // high
-  unsigned char _pad_002c[12];
+  unsigned int f002c_u32;  // 真字段: 反编译体访问 0x2c
+  unsigned int f0030_u32;  // 真字段: 反编译体访问 0x30
+  unsigned int f0034_u32;  // 真字段: 反编译体访问 0x34
   unsigned int f0038_ptr;  // high
   unsigned int f003c_u32;  // high
   unsigned int f0040_u32;  // high
-  unsigned char _pad_0044[4];
+  unsigned int f0044_u32;  // 真字段: 反编译体访问 0x44
   unsigned int f0048_u32;  // guess
   float f004c_f32;  // high
   float f0050_f32;  // high

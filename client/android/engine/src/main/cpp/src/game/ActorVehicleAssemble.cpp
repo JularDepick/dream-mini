@@ -18,6 +18,8 @@
 #include "g12_stubs.h"
 #include "g12_globals.h"
 #include "ActorVehicleAssemble.h"
+#include "gen/game/SectionMesh.h"
+#include "World.h"
 
 static_assert(sizeof(ActorVehicleAssemble) >= 554024, "ActorVehicleAssemble 对象体需覆盖原库 554024 字节");
 
@@ -1098,7 +1100,7 @@ LAB_00d31082:
     ;
   }
   else {
-    iVar3 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x204)))(this));
+    iVar3 = (uintptr_t)(this->getNumRiddenPos());
   }
   iVar7 = iRam00d312c8;
   if (1 < iVar3) {
@@ -1113,7 +1115,7 @@ LAB_00d31082:
         iVar6 = (((*(int *)(uintptr_t)((int)((uintptr_t)this) + iVar7) - *(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d312cc) )>> 3)) + 1;
       }
       else {
-        iVar6 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x204)))(this));
+        iVar6 = (uintptr_t)(this->getNumRiddenPos());
       }
       if (iVar6 <= iVar3) break;
       puVar23 = (uint32_t *)(uintptr_t)(*(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d312cc) + iVar27);
@@ -1431,7 +1433,7 @@ LAB_00d31690:
     iVar20 = (((*(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d31810) - *(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d31814) )>> 3)) + 1;
   }
   else {
-    iVar20 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x204)))(this));
+    iVar20 = (uintptr_t)(this->getNumRiddenPos());
   }
   iVar33 = iRam00d31810;
   if (1 < iVar20) {
@@ -1446,7 +1448,7 @@ LAB_00d31690:
         iVar8 = (((*(int *)(uintptr_t)((int)((uintptr_t)this) + iVar33) - *(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d31814) )>> 3)) + 1;
       }
       else {
-        iVar8 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x204)))(this));
+        iVar8 = (uintptr_t)(this->getNumRiddenPos());
       }
       if (iVar8 <= iVar20) break;
       puVar28 = (uint32_t *)(uintptr_t)(*(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d31814) + iVar21);
@@ -4604,12 +4606,12 @@ LAB_00d44920:
     ;
   }
   else {
-    iVar6 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x204)))(this));
+    iVar6 = (uintptr_t)(this->getNumRiddenPos());
   }
   iVar13 = 0;
   if (0 < iVar6) {
     do {
-      lVar15 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x1fc)))(this,iVar13));
+      lVar15 = (uintptr_t)(this->getRiddenByActorID((int)(iVar13)));
       if (0 < lVar15) {
         stub_ClientPlayer_notifyGameInfo2Self(__b_p1, 1, uRam00d44b1c, 0, 0);
         return 0;
@@ -4955,7 +4957,7 @@ void ActorVehicleAssemble::getRiderPosition(uintptr_t p1) {
     ;
   }
   else {
-    iVar4 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x204)))(this));
+    iVar4 = (uintptr_t)(this->getNumRiddenPos());
   }
   if ((iVar4 < 2) || (iVar4 = ClientActor::findRiddenIndex(__b_p1), iVar4 < 1)) {
     iVar4 = iRam00d20a28;
@@ -5420,7 +5422,7 @@ uint32_t * ActorVehicleAssemble::getRiddenBindPos(uintptr_t p1) {
     ;
   }
   else {
-    iVar8 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x204)))(this));
+    iVar8 = (uintptr_t)(this->getNumRiddenPos());
   }
   if ((iVar8 < 2) || (iVar8 = ClientActor::findRiddenIndex(__b_p1), iVar8 < 1)) {
     iVar8 = iRam00d25bc0;
@@ -7287,7 +7289,7 @@ int * ActorVehicleAssemble::getRiddenBindSeatPos(uintptr_t p1) {
     ;
   }
   else {
-    iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x204)))(this));
+    iVar1 = (uintptr_t)(this->getNumRiddenPos());
   }
   if ((iVar1 < 2) || (iVar1 = ClientActor::findRiddenIndex(__b_p1), iVar1 < 1)) {
     *__sret = *(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00d22264);
@@ -7330,7 +7332,7 @@ uint32_t ActorVehicleAssemble::getRiddenBindSeatDir(uintptr_t p1) {
     iVar2 = iRam00d22370;
   }
   else {
-    iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x204)))());
+    iVar1 = (uintptr_t)(this->getNumRiddenPos());
     iVar2 = extraout_r2;
     iVar4 = extraout_r3;
   }
@@ -7400,7 +7402,7 @@ int ActorVehicleAssemble::findEmptyRiddenIndexInOrder() {
     ;
   }
   else {
-    iVar3 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x204)))());
+    iVar3 = (uintptr_t)(this->getNumRiddenPos());
   }
   iVar2 = 0;
   if (0 < iVar3) {
@@ -10599,7 +10601,7 @@ void ActorVehicleAssemble::TransferActionerDataToVehicle(uintptr_t p1, uintptr_t
         iStack_38 = piVar9[2];
         iStack_3c = piVar9[1];
         iStack_40 = *piVar9;
-        piVar1 = (int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0xa4)))(__b_p1);
+        piVar1 = (int *)(uintptr_t)((World *)__b_p1)->getContainerMgr();
         iVar7 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar1 + 0x14)))(piVar1,&iStack_40));
         if (iVar7 != 0) break;
 LAB_00d26bba:
@@ -11605,13 +11607,13 @@ LAB_00d29b60:
   *(uint32_t **)(uintptr_t)(iVar12 + 4) = (uint32_t *)(uintptr_t)(puVar11);
   *(int *)(uintptr_t)(iVar12 + 8) = (int)(uintptr_t)puVar5 + iVar3;
 LAB_00d29988:
-  ((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x7c)))(__b_p1);
+  ((SectionMesh *)__b_p1)->onCreate();
   piVar1 = (int *)(uintptr_t)::operator new(0x260);
   apiStack_34[0] = (int *)(uintptr_t)piVar1;
   stub_Quaternion_setEulerAngle(__b_p1 + 5, n6, 0, 0);
-  ((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x44)))(__b_p1);
+  ((SectionMesh *)__b_p1)->invalidWorldCache();
   stub_Entity_bindObject(apiStack_34[0], 0, __b_p1, 0, 0);
-  ((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 4)))(__b_p1);
+  ((SectionMesh *)__b_p1)->release();
   pv = ((uintptr_t)this) + iRam00d29b3c;
   puVar13 = __ptr<uint32_t *>(fld_0x4_u32());
   if (puVar13 == __ptr<uint32_t *>(fld_0x8_u32())) {
@@ -11674,18 +11676,18 @@ void ActorVehicleAssemble::createChassisEntity(uintptr_t p1, uintptr_t p2) {
 
   piVar2 = (int *)(uintptr_t)::operator new(0x260);
   piStack_98 = piVar2;
-  ((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x7c)))(__b_p1);
+  ((SectionMesh *)__b_p1)->onCreate();
   iVar7 = __fldd((uintptr_t)__b_p2, (1) * 4);
   iVar3 = stub_func_0x01884ef8(uRam00d29fa4, __fldd((uintptr_t)__b_p2, (2) * 4));
   iVar4 = stub_func_0x01884ef8(uRam00d29fa4, __fldd((uintptr_t)__b_p2, 0));
   __fldd((uintptr_t)__b_p1, (0xe) * 4) = iVar3;
   __fldd((uintptr_t)__b_p1, (0xc) * 4) = iVar4;
   __fldd((uintptr_t)__b_p1, (0xd) * 4) = iVar7 + -0x80000000;
-  ((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x44)))(__b_p1);
+  ((SectionMesh *)__b_p1)->invalidWorldCache();
   stub_Entity_bindObject(piStack_98, 0, __b_p1, 0, 0);
-  ((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 4)))(__b_p1);
+  ((SectionMesh *)__b_p1)->release();
   ((FnPtr_t)(*(void **)(uintptr_t)(*piStack_98 + 100)))(piStack_98,3);
-  ((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 100)))(__b_p1,3);
+  ((SectionMesh *)__b_p1)->addRenderUsageBits((Ogre::RenderUsage)(3));
   iVar3 = ((uintptr_t)this) + iRam00d29fa8;
   puVar8 = (decltype(puVar8))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar3 + 4));
   if (puVar8 == *(uint32_t **)(uintptr_t)(iVar3 + 8)) {
@@ -14346,7 +14348,7 @@ uintptr_t ActorVehicleAssemble::UpdateActionerInfo(uintptr_t p1, uintptr_t p2) {
             iStack_3c = piVar9[1] + iStack_48;
             iStack_38 = piVar9[2] + iStack_44;
             iStack_40 = *piVar9 + iStack_4c;
-            piVar4 = (int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p2, 0) + 0xa4)))();
+            piVar4 = (int *)(uintptr_t)((World *)__b_p2)->getContainerMgr();
             iVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar4 + 0x14)))(piVar4,&iStack_40));
             if ((iVar2 != 0) &&
                (piVar4 = (int *)(uintptr_t)__dynamic_cast(iVar2, uVar7, uVar8, 0), piVar4 != (int *)(uintptr_t)0x0)) {
@@ -16920,7 +16922,7 @@ uintptr_t ActorVehicleAssemble::initBlocks(uintptr_t p1, uintptr_t v2, uintptr_t
             iStack_3c = iVar19 + iStack_90;
             iStack_38 = iStack_68 + iStack_4c;
             iStack_34 = (int)(uintptr_t)piStack_84 + iStack_74;
-            piVar4 = (int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0xa4)))(__b_p1);
+            piVar4 = (int *)(uintptr_t)((World *)__b_p1)->getContainerMgr();
             iVar5 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar4 + 0x14)))(piVar4,&iStack_3c));
             if ((((iVar5 != 0) &&
                  (iVar5 = __dynamic_cast(iVar5, *(uint32_t *)(uintptr_t)(iRam00d33ee8 + 0xd33bce), *(uint32_t *)(uintptr_t)(iRam00d33eec + 0xd33bd0), 0), iVar5 != 0))
@@ -16997,7 +16999,7 @@ LAB_00d33c08:
           iStack_3c = (int)(uintptr_t)piStack_88 + iStack_90;
           iStack_38 = iStack_5c + iStack_4c;
           iStack_34 = iStack_74 + iStack_54;
-          iVar19 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x28)))(__b_p1,&iStack_3c));
+          iVar19 = (uintptr_t)(((World *)__b_p1)->getChunk((uintptr_t)(&iStack_3c)));
           if (iVar19 == 0) {
             stub_World_syncLoadChunk(__b_p1, &iStack_3c, 1);
           }
@@ -18056,7 +18058,7 @@ LAB_00d35844:
 LAB_00d35874:
         iVar6 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piStack_198 + 0x8c)))());
         if (iVar6 != 0) {
-          ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x34)))(this,piStack_198);
+          this->collideWithActor((uintptr_t)(piStack_198));
         }
       }
     }
@@ -22306,7 +22308,7 @@ LAB_00d42ba4:
 LAB_00d42a32:
     uVar7 = 0x40000000;
   }
-  iVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x6c)))(this));
+  iVar2 = (uintptr_t)(this->isForceTrack());
   if (iVar2 == 0) {
     __b_p1 = (uintptr_t) __b_p1 + n4 / 2;
   }

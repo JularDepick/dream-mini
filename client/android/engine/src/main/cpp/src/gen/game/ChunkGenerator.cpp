@@ -19,24 +19,28 @@ int ChunkGenerator::createChunk(int, int)
   return (int)0;
 }
 
+// ---- hasSky @ 009dd7a4
 undefined4 ChunkGenerator::hasSky()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- canRespawnHere @ 006bfa1c
 undefined4 ChunkGenerator::canRespawnHere()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- getSpawnMinY @ 009aa61c
 undefined4 ChunkGenerator::getSpawnMinY()
 {
-  return (undefined4)0;
+  return 0x3f;
 }
 
+// ---- getMinmapMaxY @ 009da630
 undefined4 ChunkGenerator::getMinmapMaxY()
 {
-  return (undefined4)0;
+  return 0xff;
 }
 
 bool ChunkGenerator::canCoordBeSpawn(int, int)
@@ -44,29 +48,34 @@ bool ChunkGenerator::canCoordBeSpawn(int, int)
   return (bool)0;
 }
 
-undefined4 ChunkGenerator::getBossInfo(WCoord&)
+// ---- getBossInfo @ 00a2d578
+undefined4 ChunkGenerator::getBossInfo(WCoord& arg1)
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- getActualHeight @ 009c1424
 undefined4 ChunkGenerator::getActualHeight()
 {
-  return (undefined4)0;
+  return 0x100;
 }
 
+// ---- getEmptyBlockID @ 00dfe73c
 undefined4 ChunkGenerator::getEmptyBlockID()
 {
-  return (undefined4)0;
+  return 0;
 }
 
-undefined4 ChunkGenerator::createBoss(int)
+// ---- createBoss @ 009aa620
+undefined4 ChunkGenerator::createBoss(int arg1)
 {
-  return (undefined4)0;
+  return 0;
 }
 
-undefined4 ChunkGenerator::canMobSpawnHere(MonsterDef const*, World*, WCoord const&)
+// ---- canMobSpawnHere @ 00d658c8
+undefined4 ChunkGenerator::canMobSpawnHere(MonsterDef const* arg1, World* arg2, WCoord const& arg3)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 int * ChunkGenerator::createSpawnPoint(ChunkRandGen&)
@@ -74,9 +83,10 @@ int * ChunkGenerator::createSpawnPoint(ChunkRandGen&)
   return 0;
 }
 
+// ---- getBiomeManager @ 009c142c
 undefined4 ChunkGenerator::getBiomeManager()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x1c));
 }
 
 void ChunkGenerator::CalOffsetRange(int*, int&, int, int)

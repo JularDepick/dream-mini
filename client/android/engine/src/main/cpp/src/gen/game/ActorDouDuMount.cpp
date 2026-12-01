@@ -40,9 +40,10 @@ undefined4 ActorDouDuMount::getRunWalkFactor()
   return (undefined4)0;
 }
 
+// ---- getObjType @ 00ce6e30
 int ActorDouDuMount::getObjType()
 {
-  return (undefined4)0;
+  return 0x46;
 }
 
 undefined4 ActorDouDuMount::newLocoMotion()

@@ -59,9 +59,9 @@ void google::protobuf::DescriptorProto_ExtensionRange::IsInitialized() const
   // 原库回 true.
 }
 
-// ---- ByteSize @ 0x0164d706 (112 字节)
 // 原库体: 两个 int32 各按 VarintSize32SignExtended 计 + 1 字节 tag, 再叠加未知字段,
 //         结果写回 +0x0c 并回传.
+// ---- ByteSize @ 0x0164d706 (112 字节)
 int google::protobuf::DescriptorProto_ExtensionRange::ByteSize() const
 {
   int total_size = 0;
@@ -233,6 +233,7 @@ undefined4 google::protobuf::DescriptorProto_ExtensionRange::New() const
   return (undefined4)0;
 }
 
+// ---- MergePartialFromCodedStream @ 0x0164d776
 bool google::protobuf::DescriptorProto_ExtensionRange::MergePartialFromCodedStream(
     google::protobuf::io::CodedInputStream *input)
 {
@@ -241,6 +242,7 @@ bool google::protobuf::DescriptorProto_ExtensionRange::MergePartialFromCodedStre
   return false;
 }
 
+// ---- SerializeWithCachedSizesToArray @ 0x0164d5ae
 int google::protobuf::DescriptorProto_ExtensionRange::SerializeWithCachedSizesToArray(
     unsigned char *target) const
 {
@@ -248,6 +250,7 @@ int google::protobuf::DescriptorProto_ExtensionRange::SerializeWithCachedSizesTo
   return (int)(std::size_t)target;
 }
 
+// ---- GetMetadata @ 0x0164c3a4
 google::protobuf::Metadata google::protobuf::DescriptorProto_ExtensionRange::GetMetadata() const
 {
   // 原库体: 取全局 descriptor/reflection 静态区, 依赖原库 descriptor.proto 的注册代码, 缺口.

@@ -17,6 +17,7 @@
 #include "g13_stubs.h"
 #include "g13_globals.h"
 #include "AIFunctionMgr.h"
+#include "ClientActor.h"
 
 static_assert(sizeof(AIFunctionMgr) >= 96, "AIFunctionMgr 对象体需覆盖原库 96 字节");
 
@@ -160,7 +161,7 @@ int AIFunctionMgr::GetItemOwnedCount(uintptr_t p1, int n2, bool b3) {
   iVar9 = iRam00a55f38 + 0xa55c98;
   if (b3 == 0) {
     if ((0 < n2) && (__b_p1 != 0)) {
-      iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1d0)))(__b_p1));
+      iVar1 = (uintptr_t)(((ClientActor *)__b_p1)->getBags());
       if ((iVar1 == 0) || (iVar1 = stub_PackContainer_getGridByItemID(iVar1, n2), iVar1 == 0)) {
         iVar1 = 0;
       }
@@ -196,7 +197,7 @@ int AIFunctionMgr::GetItemOwnedCount(uintptr_t p1, int n2, bool b3) {
     }
   }
   else if (n2 == 2) {
-    if ((__b_p1 != 0) && (iVar9 = ((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1d0)))(__b_p1), iVar9 != 0)) {
+    if ((__b_p1 != 0) && (iVar9 = ((ClientActor *)__b_p1)->getBags(), iVar9 != 0)) {
       piVar2 = (decltype(piVar2))(uintptr_t)(aiStack_80);
       stub_func_0x0064237c(piVar2, iRam00a55f48 + 0xa55dc6, 0x60);
       iVar1 = 0;
@@ -212,7 +213,7 @@ int AIFunctionMgr::GetItemOwnedCount(uintptr_t p1, int n2, bool b3) {
     }
   }
   else if (((99 < n2) && (__b_p1 != 0)) &&
-          (iVar1 = ((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1d0)))(__b_p1), iVar1 != 0)) {
+          (iVar1 = ((ClientActor *)__b_p1)->getBags(), iVar1 != 0)) {
     if (n2 == 100) {
       aiStack_80[0] = *(int *)(uintptr_t)(iRam00a55f58 + 0xa55ee0);
       aiStack_80[1] = *(uint32_t *)(uintptr_t)(iRam00a55f58 + 0xa55ee4);
@@ -381,7 +382,7 @@ int AIFunctionMgr::GetEmptyGridCount(uintptr_t p1) {
   int iVar6;
 
   if ((__b_p1 == 0) ||
-     (piVar1 = (int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1d0)))(__b_p1), piVar1 == (int *)(uintptr_t)0x0)) {
+     (piVar1 = (int *)(uintptr_t)((ClientActor *)__b_p1)->getBags(), piVar1 == (int *)(uintptr_t)0x0)) {
     iVar6 = 0;
   }
   else {
@@ -427,7 +428,7 @@ int AIFunctionMgr::GetOwnedFoodCount(uintptr_t p1) {
   if (__b_p1 == 0) {
     return 0;
   }
-  iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1d0)))(__b_p1));
+  iVar1 = (uintptr_t)(((ClientActor *)__b_p1)->getBags());
   if ((iVar1 == 0) ||
      (iVar5 = *(int *)(uintptr_t)(iVar1 + 0xc), (((*(int *)(uintptr_t)(iVar1 + 0x10) - iVar5 )>> 2)) * 0x11111111 == 0)) {
     iVar9 = 0;
@@ -855,7 +856,7 @@ int AIFunctionMgr::TakeItem(uintptr_t p1, int n2, int n3, int n4, int n5, int n6
 
   if ((((__b_p1 != 0) && (piVar9 = (int *)(uintptr_t)__fldd((uintptr_t)__b_p1, (0x24) * 4), piVar9 != (int *)(uintptr_t)0x0)) &&
       (0 < in_stack_00000004)) && (0 < in_stack_00000008)) {
-    piVar1 = (decltype(piVar1))(uintptr_t)((int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1d0)))(__b_p1));
+    piVar1 = (decltype(piVar1))(uintptr_t)((int *)(uintptr_t)((ClientActor *)__b_p1)->getBags());
     piVar9 = (decltype(piVar9))(uintptr_t)((int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(*piVar9 + 0xa4)))(piVar9));
     piVar9 = (decltype(piVar9))(uintptr_t)((int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(*piVar9 + 0x14)))());
     if (((piVar9 != (int *)(uintptr_t)0x0) && (piVar1 != (int *)(uintptr_t)0x0)) &&
@@ -916,7 +917,7 @@ uint32_t AIFunctionMgr::StoreItem(uintptr_t p1, int n2, int n3, int n4, int n5, 
     uStack_1c = n4;
     uStack_24 = n2;
     uStack_20 = n3;
-    iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1d0)))(__b_p1));
+    iVar1 = (uintptr_t)(((ClientActor *)__b_p1)->getBags());
     piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)__fldd((uintptr_t)__b_p1, (0x24) * 4) + 0xa4)))());
     piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 0x14)))(piVar2,&uStack_24));
     if (iVar1 == 0 || piVar2 == (int *)(uintptr_t)0x0) {
@@ -964,7 +965,7 @@ uint32_t AIFunctionMgr::StoreAllItem(uintptr_t p1, int n2, int n3, int n4) {
     uStack_24 = n4;
     uStack_2c = n2;
     uStack_28 = n3;
-    piVar1 = (decltype(piVar1))(uintptr_t)((int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1d0)))(__b_p1));
+    piVar1 = (decltype(piVar1))(uintptr_t)((int *)(uintptr_t)((ClientActor *)__b_p1)->getBags());
     piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)__fldd((uintptr_t)__b_p1, (0x24) * 4) + 0xa4)))());
     piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 0x14)))(piVar2,&uStack_2c));
     if ((piVar2 != (int *)(uintptr_t)0x0) && (piVar1 != (int *)(uintptr_t)0x0)) {
@@ -2804,7 +2805,7 @@ bool AIFunctionMgr::playAnimToTarget(uintptr_t p1, uintptr_t p2, int n3, bool b4
   bVar1 = __b_p2 != 0 && __b_p1 != 0;
   if (bVar1) {
     stub_ClientActor_rotateBodyToActor(__b_p1, __b_p2);
-    ((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x164)))(__b_p1,n3,b4);
+    ((ClientActor *)__b_p1)->playAnim((int)(n3), (bool)(b4));
   }
   return bVar1;
 }
@@ -2960,7 +2961,7 @@ int AIFunctionMgr::giveItem(int n1, int n2, uintptr_t p3, uintptr_t p4, bool b5)
       iVar1 = __dynamic_cast(__b_p4, uVar10, *(uint32_t *)(uintptr_t)(iVar12 + iRam00a58d7c), 0);
       if ((iVar1 != 0) && (iVar1 = stub_ClientPlayer_getBackPack(), iVar1 != 0)) {
         if (b5 == '\0') {
-          iVar3 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p3, 0) + 0x1d0)))(__b_p3));
+          iVar3 = (uintptr_t)(((ClientActor *)__b_p3)->getBags());
           if (iVar3 == 0) {
             return 0;
           }
@@ -3020,10 +3021,10 @@ joined_r0x00a58bc8:
       }
     }
     else {
-      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p4, 0) + 0x1d0)))(__b_p4));
+      piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)((ClientActor *)__b_p4)->getBags());
       if (piVar4 != (int *)(uintptr_t)0x0) {
         if (b5 == '\0') {
-          iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p3, 0) + 0x1d0)))(__b_p3));
+          iVar1 = (uintptr_t)(((ClientActor *)__b_p3)->getBags());
           if (iVar1 == 0) {
             return 0;
           }
@@ -3099,7 +3100,7 @@ uintptr_t AIFunctionMgr::giveAllItem(uintptr_t p1, uintptr_t p2) {
     if (iVar1 == 5) {
       iVar1 = __dynamic_cast(__b_p2, *(uint32_t *)(uintptr_t)(iVar13 + iRam00a59048), *(uint32_t *)(uintptr_t)(iVar13 + iRam00a5904c), 0);
       if (((iVar1 != 0) && (iVar1 = stub_ClientPlayer_getBackPack(), iVar1 != 0)) &&
-         ((iVar3 = ((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1d0)))(__b_p1), iVar3 != 0 &&
+         ((iVar3 = ((ClientActor *)__b_p1)->getBags(), iVar3 != 0 &&
           (iVar11 = *(int *)(uintptr_t)(iVar3 + 0xc), (((*(int *)(uintptr_t)(iVar3 + 0x10) - iVar11 )>> 2)) * 0x11111111 != 0)
           ))) {
         uVar15 = 0;
@@ -3133,8 +3134,8 @@ uintptr_t AIFunctionMgr::giveAllItem(uintptr_t p1, uintptr_t p2) {
       }
     }
     else {
-      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p2, 0) + 0x1d0)))(__b_p2));
-      if (((piVar2 != (int *)(uintptr_t)0x0) && (iVar1 = ((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1d0)))(__b_p1), iVar1 != 0))
+      piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)((ClientActor *)__b_p2)->getBags());
+      if (((piVar2 != (int *)(uintptr_t)0x0) && (iVar1 = ((ClientActor *)__b_p1)->getBags(), iVar1 != 0))
          && (iVar3 = *(int *)(uintptr_t)(iVar1 + 0xc), (((*(int *)(uintptr_t)(iVar1 + 0x10) - iVar3 )>> 2)) * 0x11111111 != 0)) {
         uVar15 = 0;
         do {
@@ -3176,7 +3177,7 @@ int AIFunctionMgr::checkPutItem(uintptr_t p1, int n2, int n3) {
   uintptr_t __b_p1 = (uintptr_t)p1;
   int iVar1;
 
-  if (((__b_p1 == 0) || (iVar1 = ((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1d0)))(__b_p1), iVar1 == 0)) ||
+  if (((__b_p1 == 0) || (iVar1 = ((ClientActor *)__b_p1)->getBags(), iVar1 == 0)) ||
      (iVar1 = stub_PackContainer_checkPutItem(iVar1, n2, n3), iVar1 == 0)) {
     iVar1 = 0;
   }
@@ -3226,7 +3227,7 @@ void AIFunctionMgr::discardItem(uintptr_t p1, int n2, int n3) {
   int iStack_2c;
 
   iVar10 = iRam00a59368 + 0xa590ea;
-  if ((__b_p1 != 0) && (iVar1 = ((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1d0)))(__b_p1), iVar1 != 0)) {
+  if ((__b_p1 != 0) && (iVar1 = ((ClientActor *)__b_p1)->getBags(), iVar1 != 0)) {
     iStack_88 = n3;
     while (iVar2 = stub_PackContainer_getGridByItemID(iVar1, n2), iVar2 != 0) {
       iVar3 = stub_BackPackGrid_getNum();
@@ -3338,7 +3339,7 @@ void AIFunctionMgr::removeItem(uintptr_t p1, int n2, int n3, bool b4) {
 
   if (__b_p1 != 0) {
     if (b4 == '\0') {
-      iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1d0)))(__b_p1));
+      iVar1 = (uintptr_t)(((ClientActor *)__b_p1)->getBags());
       if (iVar1 != 0) {
         while (iVar3 = stub_PackContainer_getGridByItemID(iVar1, n2), iVar3 != 0) {
           iVar2 = stub_BackPackGrid_getNum();
@@ -3397,7 +3398,7 @@ void AIFunctionMgr::equipWeapon(uintptr_t p1, int n2, int n3) {
   int iStack_2c;
 
   if (((((0 < n3) && (__b_p1 != 0)) &&
-       (iVar1 = ((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1d0)))(__b_p1), iVar1 != 0)) &&
+       (iVar1 = ((ClientActor *)__b_p1)->getBags(), iVar1 != 0)) &&
       ((iVar2 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a595ec + 0xa5949c), *(uint32_t *)(uintptr_t)(iRam00a595f0 + 0xa5949e), 0), iVar2 != 0 &&
        (piVar6 = *(int **)(uintptr_t)(iVar2 + 0xb0), piVar6 != (int *)(uintptr_t)0x0)))) &&
      ((iVar2 = ((FnPtr_t)(*(void **)(uintptr_t)(*piVar6 + 0x48)))(piVar6,5), iVar2 != 0 &&
@@ -3467,7 +3468,7 @@ void AIFunctionMgr::putHandItemInBags(uintptr_t p1) {
   int *piVar11;
 
   if ((((__b_p1 != 0) &&
-       (piVar1 = (int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1d0)))(__b_p1), piVar1 != (int *)(uintptr_t)0x0)) &&
+       (piVar1 = (int *)(uintptr_t)((ClientActor *)__b_p1)->getBags(), piVar1 != (int *)(uintptr_t)0x0)) &&
       (iVar2 = __dynamic_cast(__b_p1, *(uint32_t *)(uintptr_t)(iRam00a596cc + 0xa59626), *(uint32_t *)(uintptr_t)(iRam00a596d0 + 0xa59628), 0), iVar2 != 0)) &&
      ((piVar11 = *(int **)(uintptr_t)(iVar2 + 0xb0), piVar11 != (int *)(uintptr_t)0x0 &&
       (iVar2 = ((FnPtr_t)(*(void **)(uintptr_t)(*piVar11 + 0x48)))(piVar11,5), iVar2 != 0)))) {
@@ -3695,7 +3696,7 @@ uintptr_t AIFunctionMgr::findFoodByBags(uintptr_t p1) {
   int iVar11;
 
   iVar10 = iRam00a59c04 + 0xa59ac4;
-  if ((__b_p1 == 0) || (iVar1 = ((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1d0)))(__b_p1), iVar1 == 0)) {
+  if ((__b_p1 == 0) || (iVar1 = ((ClientActor *)__b_p1)->getBags(), iVar1 == 0)) {
     uVar6 = 0;
   }
   else {
@@ -3792,7 +3793,7 @@ uint AIFunctionMgr::PutCrops(uintptr_t p1, int n2, int n3, int n4, int n5, int n
 
   uVar1 =(( (uint)((n6 >> 0x1f) - n6) )>> 0x1f) & (uint)(__b_p1 != 0);
   if (uVar1 != 0) {
-    iVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1d0)))(__b_p1));
+    iVar2 = (uintptr_t)(((ClientActor *)__b_p1)->getBags());
     iVar6 = __fldd((uintptr_t)__b_p1, (0x24) * 4);
     auStack_2c[0] = (uint)(iVar2 == 0 || iVar6 == 0);
     if ((auStack_2c[0] == 0) && (iVar2 = stub_PackContainer_getGridByItemID(iVar2, n2), iVar2 != 0))
@@ -3811,7 +3812,7 @@ uint AIFunctionMgr::PutCrops(uintptr_t p1, int n2, int n3, int n4, int n5, int n
               for (; iVar8 <= (int)(uintptr_t)uVar7; iVar8 = iVar8 + 1) {
                 lVar9 = stub_World_spawnItem(iVar6, n3, n4, n5, n2, n6);
                 if (lVar9 != 0) {
-                  ((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x164)))(__b_p1,2,0);
+                  ((ClientActor *)__b_p1)->playAnim((int)(2), (bool)(0));
                   stub_ClientActor_playSound(__b_p1, iVar5, 0x3f800000, 0x3f800000, 3);
                   iVar4 = stub_BackPackGrid_getNum(iVar2);
                   stub_BackPackGrid_setNum(iVar2, iVar4 - n6);
@@ -3864,7 +3865,7 @@ uint32_t AIFunctionMgr::TurnSwitch(uintptr_t p1, int n2, int n3, int n4, bool b5
       if (iVar2 != 0) {
         uVar3 = stub_ClientMob_getEquipItem(iVar2, 5);
         iVar2 = CanActivateBlock(piVar1[2], uVar3);
-        if ((iVar2 != 0) && (iVar2 = ((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1a4)))(__b_p1,4), iVar2 != 0)) {
+        if ((iVar2 != 0) && (iVar2 = ((ClientActor *)__b_p1)->checkActionAttrState((int)(4)), iVar2 != 0)) {
           pcVar4 = (decltype(pcVar4))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar1 + 0xa8));
           iVar2 = __fldd((uintptr_t)__b_p1, (0x24) * 4);
           uStack_38 = n4;
@@ -4250,7 +4251,7 @@ void AIFunctionMgr::addItemToBags(uintptr_t p1, int n2, int n3) {
   int *piVar1;
 
   if ((__b_p1 != 0) &&
-     (piVar1 = (int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1d0)))(__b_p1), piVar1 != (int *)(uintptr_t)0x0)) {
+     (piVar1 = (int *)(uintptr_t)((ClientActor *)__b_p1)->getBags(), piVar1 != (int *)(uintptr_t)0x0)) {
     ((FnPtr_t)(*(void **)(uintptr_t)(*piVar1 + 0x2c)))(piVar1,n2,n3,0xffffffff,0,0,0,iRam00a5a4b4 + 0xa5a4a0);
   }
   return;
@@ -4712,7 +4713,7 @@ void AIFunctionMgr::keepLookAt(uintptr_t p1, int64_t v2) {
       if (__fldd((uintptr_t)__b_p1, (0x1c) * 4) != 0) {
         stub_ActorBody_setkeeplook(__fldd((uintptr_t)__b_p1, (0x1c) * 4), 1);
       }
-      uVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0xe4)))(__b_p1));
+      uVar2 = (uintptr_t)(((ClientActor *)__b_p1)->getVerticalFaceSpeed());
       stub_ClientActor_setLookAt(__b_p1, iVar1, uRam00a5ab5c, uVar2);
     }
   }
@@ -4738,8 +4739,8 @@ void AIFunctionMgr::keepLookAt(uintptr_t p1, float f2, float f3) {
     if (__fldd((uintptr_t)__b_p1, (0x1c) * 4) != 0) {
       stub_ActorBody_setkeeplook(__fldd((uintptr_t)__b_p1, (0x1c) * 4), 1);
     }
-    iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x15c)))(__b_p1));
-    uVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0xe4)))(__b_p1));
+    iVar1 = (uintptr_t)(((ClientActor *)__b_p1)->getEyeHeight());
+    uVar2 = (uintptr_t)(((ClientActor *)__b_p1)->getVerticalFaceSpeed());
     uVar3 = __fb((float)(int32_t)__w32(uVar3));
     __fb(__asf(uVar3) + __asf(__v_f2));
     uVar3 = __aeabi_f2iz();
@@ -4834,7 +4835,7 @@ uint32_t AIFunctionMgr::getActorDefId(uintptr_t p1) {
     uVar1 = 0;
   }
   else {
-    uVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x240)))(__b_p1));
+    uVar1 = (uintptr_t)(((ClientActor *)__b_p1)->getDefID());
   }
   return uVar1;
 }
@@ -4923,7 +4924,7 @@ int AIFunctionMgr::getBagItemCount(uintptr_t p1, int n2) {
   if (__b_p1 != 0) {
     puVar7 = (decltype(puVar7))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00a5af74 + 0xa5ae86));
     iVar1 = stub_DefManager_getItemDef(*puVar7, n2, 0);
-    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1d0)))(__b_p1));
+    piVar2 = (decltype(piVar2))(uintptr_t)((int *)(uintptr_t)((ClientActor *)__b_p1)->getBags());
     if (piVar2 != (int *)(uintptr_t)0x0) {
       iStack_30 = 0;
       pcVar11 = (uintptr_t)(*(FnPtr_t *)(uintptr_t)(iRam00a5af78 + 0xa5aeb4));
@@ -6255,7 +6256,7 @@ LAB_00a5c050:
       }
     }
     if ((((uint)(uintptr_t)n2 & 0xfffffffd) == 4) &&
-       (n2 = (int)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1d0)))(__b_p1), n2 != 0)) {
+       (n2 = (int)(uintptr_t)((ClientActor *)__b_p1)->getBags(), n2 != 0)) {
       iVar6 = 0;
       unaff_r9 = (uintptr_t)(*(FnPtr_t *)(uintptr_t)(iRam00a5c054 + 0xa5bfa2));
       pcVar5 = (decltype(pcVar5))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*(int *)(uintptr_t)n2 + 0x28));
@@ -6615,7 +6616,7 @@ uintptr_t AIFunctionMgr::CalcCraftingItemRecursion(uintptr_t p1, int n2, int n3,
   if (puVar3 != (uint *)(uintptr_t)0x0) {
     return 1;
   }
-  piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1d0)))(__b_p1));
+  piVar4 = (decltype(piVar4))(uintptr_t)((int *)(uintptr_t)((ClientActor *)__b_p1)->getBags());
   if (piVar4 == (int *)(uintptr_t)0x0) {
     return 0;
   }
@@ -7365,7 +7366,7 @@ uintptr_t AIFunctionMgr::GetItemsDataWithTypeInBag(uintptr_t p1, int n2, uintptr
   uint32_t uStack_2c;
 
   if (__b_p1 != 0) {
-    piVar1 = (decltype(piVar1))(uintptr_t)((int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1d0)))(__b_p1));
+    piVar1 = (decltype(piVar1))(uintptr_t)((int *)(uintptr_t)((ClientActor *)__b_p1)->getBags());
     if (piVar1 == (int *)(uintptr_t)0x0) {
       __fldd((uintptr_t)__b_p3, 0) = 0;
     }
@@ -7628,7 +7629,7 @@ int AIFunctionMgr::NewCraftingItem(uintptr_t p1, int n2, int n3, uintptr_t p4, u
     puVar9 = (decltype(puVar9))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00a5e0f4 + 0xa5de7e));
     iVar1 = stub_DefManager_findCrafting(*puVar9, n2);
     if ((iVar1 != 0) &&
-       (piVar2 = (int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1d0)))(__b_p1), piVar2 != (int *)(uintptr_t)0x0)) {
+       (piVar2 = (int *)(uintptr_t)((ClientActor *)__b_p1)->getBags(), piVar2 != (int *)(uintptr_t)0x0)) {
       if (*(int *)(uintptr_t)(iVar1 + 0xd4) == 1) {
         __fldd((uintptr_t)__b_p4, 0) = n2;
         __fldd((uintptr_t)__b_p5, 0) = n3;
@@ -8095,7 +8096,7 @@ int AIFunctionMgr::CraftingItem(uintptr_t p1, int n2, uintptr_t p3, uintptr_t p4
     puVar10 = (decltype(puVar10))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00a5e8f0 + 0xa5e630));
     iVar1 = stub_DefManager_findCrafting(*puVar10, n2);
     if ((iVar1 == 0) ||
-       (piVar2 = (int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(__fldd((uintptr_t)__b_p1, 0) + 0x1d0)))(__b_p1), piVar2 == (int *)(uintptr_t)0x0)) {
+       (piVar2 = (int *)(uintptr_t)((ClientActor *)__b_p1)->getBags(), piVar2 == (int *)(uintptr_t)0x0)) {
       iVar14 = -1;
     }
     else if (*(int *)(uintptr_t)(iVar1 + 0xd4) == 1) {

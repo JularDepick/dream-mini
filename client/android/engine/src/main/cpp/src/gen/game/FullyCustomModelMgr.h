@@ -122,7 +122,9 @@ public:
   unsigned int f005c_ptr;  // certain
   unsigned int f0060_u32;  // certain
   unsigned int f0064_u32;  // certain
-  unsigned char _pad_0068[20];
+  unsigned char _pad_0068[8];
+  unsigned short f0070_u16;  // 真字段: 反编译体访问 0x70
+  unsigned char _pad_0072[10];
   unsigned int f007c_u32;  // certain
   // f0080_unknown: width unknown (guess)
   unsigned char _pad_0080[4];

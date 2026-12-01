@@ -18,7 +18,10 @@ public:
   virtual void addEcoUnits(WorldProxy*, ChunkRandGen*, int, int);  // vt[3]
   virtual void getRandomTreeGen(ChunkRandGen*);  // vt[4] aligned-to-base:Ecosystem
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[172];
+  unsigned char _pad_0004[152];
+  unsigned int f009c_u32;  // 真字段: 反编译体访问 0x9c
+  unsigned char _pad_00a0[12];
+  unsigned int f00ac_u32;  // 真字段: 反编译体访问 0xac
   unsigned int f00b0_u32;  // high
   unsigned int f00b4_u32;  // high
 };

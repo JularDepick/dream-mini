@@ -11,6 +11,7 @@ Ogre::SoundData::~SoundData()
 {
 }
 
+// ---- getRTTI @ 0x0103fbc4
 Ogre::RuntimeClass const* Ogre::SoundData::getRTTI() const
 {
   return &Ogre::SoundData::m_RTTI;

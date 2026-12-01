@@ -23,9 +23,10 @@ void BTNodeBranch::OnEnd()
 {
 }
 
+// ---- MaxChildren @ 00fbe850
 undefined4 BTNodeBranch::MaxChildren()
 {
-  return (undefined4)0;
+  return 3;
 }
 
 uint BTNodeBranch::RunActiveChild(BTNodeRunData const&)

@@ -2,6 +2,9 @@
 // class: TraceRoute
 #include "gen/net/TraceRoute.h"
 #include "gen/net/netrt.h"
+#include "gen/net/netrt_globals.h"
+#include "gen/game/GameEventQue.h"
+#include "gen/net/netrt_string_cow.h"
 
 // ---- TraceRoute @ 00b03268
 TraceRoute::TraceRoute()
@@ -53,8 +56,7 @@ TraceRoute::~TraceRoute()
 // ---- _run @ 00b031a8
 undefined4 TraceRoute::_run()
 {
-  __unres(__unres() + 0xb031b4,0x1a,2);
-  __unres(__unres() + 0xb031c6,__nf<int32_t>(this, 0x20) - __nf<int32_t>(this, 0x1c) >> 2) ;
+  LogLocal("call OSThread::run begin:%d", (__nf<int32_t>(this, 0x20) - __nf<int32_t>(this, 0x1c)) >> 2);
   return 0;
 }
 
@@ -98,22 +100,25 @@ void TraceRoute::addTraceRouteIpToList(_cg_tmpl_std_basic_string_char_std_char_t
 // ---- onGetOneTraceItem @ 00b032bc
 void TraceRoute::onGetOneTraceItem(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p2, int n3)
 {
-  int32_t iVar1 = 0;
-  __unres(((uintptr_t)this),p2,n3);
-  iVar1 = __nf<int32_t>(this, 0x2c) + 1;
+  this->onGetTraceRoute(p2, n3);
+  int32_t iVar1 = __nf<int32_t>(this, 0x2c) + 1;
   __nf<int32_t>(this, 0x2c) = iVar1;
-  if (iVar1 == __nf<int32_t>(this, 0x20) - __nf<int32_t>(this, 0x1c) >> 2) {
-  __nf<uint8_t>(this, 0x28) = 0;
+  if (iVar1 == (__nf<int32_t>(this, 0x20) - __nf<int32_t>(this, 0x1c)) >> 2) {
+    __nf<uint8_t>(this, 0x28) = 0;
   }
   return;
 }
 
 // ---- onGetTraceRoute @ 00b03290
-void TraceRoute::onGetTraceRoute(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p1, int n2)
+// 原库: GameEventQue 单例 (槽 0x01bb66e8 -> 0x01bf84b8) 收 + 串数据指针; 随后把该串清空
+// (取 rep 头 p-0xc 的长度, 走 0x18711d4 即旧 ABI string 的 _M_replace_aux, 实为 clear).
+void TraceRoute::onGetTraceRoute(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char &p1, int n2)
 {
-// 编译降级: __unres(*((uint32_t)__unres()),n2,((uint32_t)__unres()));
-  __unres(p1,0,((uint32_t)__unres()),0);
-  return;
+  char const *data = (char const *)(uintptr_t)__nf<uint32_t>(&p1, 0x0);
+  netrt::gameEventQue()->postTraceRouteResult(n2, data);
+  netrt::cow::assign_range(
+      reinterpret_cast<netrt::cow::Slot *>(const_cast<_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char *>(&p1)),
+      "", 0);
 }
 
 static_assert(sizeof(TraceRoute_layout32) == 48, "sizeof mismatch for TraceRoute");

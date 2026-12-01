@@ -10,8 +10,10 @@ EcosysUnit::~EcosysUnit()
 {
 }
 
-void EcosysUnit::setScale(float, float, float)
+// ---- setScale @ 006dd610
+void EcosysUnit::setScale(float arg1, float arg2, float arg3)
 {
+  return;
 }
 
 void EcosysUnit::checkAndPlaceBlock(WorldProxy*, WCoord const&, int, int)

@@ -37,6 +37,7 @@ physx::NpMaterialManager::NpMaterialManager()
   mNbMaterials = 0;
 }
 
+// ---- resize @ 0x011c3950
 void physx::NpMaterialManager::resize()
 {
   const unsigned int oldCapacity = mNbMaterials;

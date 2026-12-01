@@ -66,7 +66,9 @@ public:
   void SwapCooldownMembers(Button*);  // 0x00f74eb0
   void setTipFrame();  // 0x00f77c78
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[37];
+  unsigned char _pad_0004[1];
+  unsigned char f0005_u8;  // 真字段: 反编译体访问 0x5
+  unsigned char _pad_0006[35];
   unsigned char f0029_u8;  // guess
   unsigned char _pad_002a[2];
   unsigned int f002c_u32;  // certain

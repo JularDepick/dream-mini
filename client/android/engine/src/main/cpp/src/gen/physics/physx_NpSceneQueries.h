@@ -15,124 +15,125 @@ public:
   NpSceneQueries();
   NpSceneQueries(physx::PxSceneDesc const&);
   // ---- virtual functions, in vtable slot order ----
+  // 槽结构与 NpSceneAccessor 逐槽相同(119 槽), 名称取自实现类 NpScene 的同槽覆盖目标
   virtual ~NpSceneQueries();  // vt[0..1]
-  virtual void run() = 0;  // vt[2] inferred own=__cxa_pure_virtual
-  virtual undefined4 isVehicleWorld() = 0;  // vt[3] inferred own=__cxa_pure_virtual
-  virtual void DelayStopObject(_cg_ns_Ogre_Entity*, float) = 0;  // vt[4] inferred own=__cxa_pure_virtual
-  virtual int getTypeName() = 0;  // vt[5] inferred own=__cxa_pure_virtual
-  virtual void InitializationErrorString() = 0;  // vt[6] inferred own=__cxa_pure_virtual
-  virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3) = 0;  // vt[7] inferred own=__cxa_pure_virtual
-  virtual void switchDataShowingPositionFlag() = 0;  // vt[8] inferred own=__cxa_pure_virtual
-  virtual void CheckIsAreaPlayer(long long) = 0;  // vt[9] inferred own=__cxa_pure_virtual
-  virtual undefined4 getMaxPlayerNum() = 0;  // vt[10] inferred own=__cxa_pure_virtual
-  virtual int SerializeWithCachedSizesToArray(unsigned char*) = 0;  // vt[11] inferred own=__cxa_pure_virtual
-  virtual undefined4 getAlphaTexture() = 0;  // vt[12] inferred own=__cxa_pure_virtual
-  virtual void getShaderEnvData(Ogre::ShaderEnvData&, Ogre::RenderUsage) = 0;  // vt[13] inferred own=__cxa_pure_virtual
-  virtual void printMemStat(_cg_ph_sFILE*) = 0;  // vt[14] inferred own=__cxa_pure_virtual
-  virtual void getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_std_allocator_Ogre_RenderableEffectInfo) = 0;  // vt[15] inferred own=__cxa_pure_virtual
-  virtual undefined4 getUnionType() = 0;  // vt[16] inferred own=__cxa_pure_virtual
-  virtual void dropEquipItemsToChest(int) = 0;  // vt[17] inferred own=__cxa_pure_virtual
-  virtual void updateWorldCache() = 0;  // vt[18] inferred own=__cxa_pure_virtual
-  virtual undefined4 canAddToChunk(Chunk*) = 0;  // vt[19] inferred own=__cxa_pure_virtual
-  virtual void getMemStat(MemStat&) = 0;  // vt[20] inferred own=__cxa_pure_virtual
-  virtual void singleThreadedUpdate(physx::PxcScratchAllocator*, physx::Bp::BroadPhaseUpdateData const&) = 0;  // vt[21] inferred own=__cxa_pure_virtual
-  virtual undefined4 MaxChildren() = 0;  // vt[22] inferred own=__cxa_pure_virtual
-  virtual undefined4 getReflecteffect() = 0;  // vt[23] inferred own=__cxa_pure_virtual
-  virtual void _vt24() = 0;  // vt[24] unresolved own=__cxa_pure_virtual
-  virtual void teleportRootLink() = 0;  // vt[25] inferred own=__cxa_pure_virtual
-  virtual void GetScreenColor(int, int) = 0;  // vt[26] inferred own=__cxa_pure_virtual
-  virtual void _vt27() = 0;  // vt[27] unresolved own=__cxa_pure_virtual
-  virtual void _vt28() = 0;  // vt[28] unresolved own=__cxa_pure_virtual
-  virtual void _vt29() = 0;  // vt[29] unresolved own=__cxa_pure_virtual
-  virtual void _vt30() = 0;  // vt[30] unresolved own=__cxa_pure_virtual
-  virtual void _vt31() = 0;  // vt[31] unresolved own=__cxa_pure_virtual
-  virtual void _vt32() = 0;  // vt[32] unresolved own=__cxa_pure_virtual
-  virtual void _vt33() = 0;  // vt[33] unresolved own=__cxa_pure_virtual
-  virtual void resetRender(int, int) = 0;  // vt[34] inferred own=__cxa_pure_virtual
-  virtual void _vt35() = 0;  // vt[35] unresolved own=__cxa_pure_virtual
-  virtual void prepareStaticConstraints(float, float, physx::PxsContactManagerOutputIterator&, _cg_ns_physx_Dy_ThreadContext&, float, float, float, float, float, physx::PxSolverBodyData*, physx::PxsConstraintBlockManager&, physx::Dy::ConstraintWriteback*) = 0;  // vt[36] inferred own=__cxa_pure_virtual
-  virtual void destroy() = 0;  // vt[37] inferred own=__cxa_pure_virtual
-  virtual void updateTick() = 0;  // vt[38] inferred own=__cxa_pure_virtual
-  virtual void _vt39() = 0;  // vt[39] unresolved own=__cxa_pure_virtual
-  virtual void setMeshModel(bool) = 0;  // vt[40] inferred own=__cxa_pure_virtual
-  virtual void _vt41() = 0;  // vt[41] unresolved own=__cxa_pure_virtual
-  virtual void _vt42() = 0;  // vt[42] unresolved own=__cxa_pure_virtual
-  virtual undefined4 storeStaticConstraint(physx::PxSolverConstraintDesc const&) = 0;  // vt[43] inferred own=__cxa_pure_virtual
-  virtual undefined4 willStoreStaticConstraint() = 0;  // vt[44] inferred own=__cxa_pure_virtual
-  virtual void _vt45() = 0;  // vt[45] unresolved own=__cxa_pure_virtual
-  virtual void _vt46() = 0;  // vt[46] unresolved own=__cxa_pure_virtual
-  virtual void _vt47() = 0;  // vt[47] unresolved own=__cxa_pure_virtual
-  virtual void _vt48() = 0;  // vt[48] unresolved own=__cxa_pure_virtual
-  virtual void _vt49() = 0;  // vt[49] unresolved own=__cxa_pure_virtual
-  virtual void _vt50() = 0;  // vt[50] unresolved own=__cxa_pure_virtual
-  virtual void _vt51() = 0;  // vt[51] unresolved own=__cxa_pure_virtual
-  virtual undefined4 login4399NewSDK() = 0;  // vt[52] inferred own=__cxa_pure_virtual
-  virtual void _vt53() = 0;  // vt[53] unresolved own=__cxa_pure_virtual
-  virtual void _vt54() = 0;  // vt[54] unresolved own=__cxa_pure_virtual
-  virtual undefined4 timeAntiaddictionStartup() = 0;  // vt[55] inferred own=__cxa_pure_virtual
-  virtual void _vt56() = 0;  // vt[56] unresolved own=__cxa_pure_virtual
-  virtual void _vt57() = 0;  // vt[57] unresolved own=__cxa_pure_virtual
-  virtual void _vt58() = 0;  // vt[58] unresolved own=__cxa_pure_virtual
-  virtual void _vt59() = 0;  // vt[59] unresolved own=__cxa_pure_virtual
-  virtual void _vt60() = 0;  // vt[60] unresolved own=__cxa_pure_virtual
-  virtual void _vt61() = 0;  // vt[61] unresolved own=__cxa_pure_virtual
-  virtual void _vt62() = 0;  // vt[62] unresolved own=__cxa_pure_virtual
-  virtual void _vt63() = 0;  // vt[63] unresolved own=__cxa_pure_virtual
-  virtual void _vt64() = 0;  // vt[64] unresolved own=__cxa_pure_virtual
-  virtual void _vt65() = 0;  // vt[65] unresolved own=__cxa_pure_virtual
-  virtual void _vt66() = 0;  // vt[66] unresolved own=__cxa_pure_virtual
-  virtual void _vt67() = 0;  // vt[67] unresolved own=__cxa_pure_virtual
-  virtual void _vt68() = 0;  // vt[68] unresolved own=__cxa_pure_virtual
-  virtual void _vt69() = 0;  // vt[69] unresolved own=__cxa_pure_virtual
-  virtual void _vt70() = 0;  // vt[70] unresolved own=__cxa_pure_virtual
-  virtual void _vt71() = 0;  // vt[71] unresolved own=__cxa_pure_virtual
-  virtual undefined4 sendHttpGet(char*, bool) = 0;  // vt[72] inferred own=__cxa_pure_virtual
-  virtual void onShowImagePicker(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, bool, int, int) = 0;  // vt[73] inferred own=__cxa_pure_virtual
-  virtual void _vt74() = 0;  // vt[74] unresolved own=__cxa_pure_virtual
-  virtual void onPostStatisticsGameEvent(char const*) = 0;  // vt[75] inferred own=__cxa_pure_virtual
-  virtual void _vt76() = 0;  // vt[76] unresolved own=__cxa_pure_virtual
-  virtual void _vt77() = 0;  // vt[77] unresolved own=__cxa_pure_virtual
-  virtual void getProtoBlockGeomID(int*, int*) = 0;  // vt[78] inferred own=__cxa_pure_virtual
-  virtual undefined4 getCustomScale() = 0;  // vt[79] inferred own=__cxa_pure_virtual
-  virtual undefined4 getBlockHeight(int) = 0;  // vt[80] inferred own=__cxa_pure_virtual
-  virtual undefined4 isBurning() = 0;  // vt[81] inferred own=__cxa_pure_virtual
-  virtual void _vt82() = 0;  // vt[82] unresolved own=__cxa_pure_virtual
-  virtual undefined4 getGeomMtl(BaseSection*, WCoord const&) = 0;  // vt[83] inferred own=__cxa_pure_virtual
-  virtual void _vt84() = 0;  // vt[84] unresolved own=__cxa_pure_virtual
-  virtual uint isGettingInput(World*, WCoord const&, int) = 0;  // vt[85] inferred own=__cxa_pure_virtual
-  virtual int fetchQueries(bool) = 0;  // vt[86] inferred own=__cxa_pure_virtual
-  virtual void raycast(physx::PxVec3 const&, physx::PxVec3 const&, float, _cg_tmpl_physx_PxHitCallback_physx_PxRaycastHit, _cg_tmpl_physx_PxFlags_physx_PxHitFlag_Enum_unsigned_short, physx::PxQueryFilterData const&, physx::PxQueryFilterCallback*, physx::PxQueryCache const*);  // vt[87]
-  virtual void sweep(physx::PxGeometry const&, physx::PxTransform const&, physx::PxVec3 const&, float, _cg_tmpl_physx_PxHitCallback_physx_PxSweepHit, _cg_tmpl_physx_PxFlags_physx_PxHitFlag_Enum_unsigned_short, physx::PxQueryFilterData const&, physx::PxQueryFilterCallback*, physx::PxQueryCache const*, float);  // vt[88]
-  virtual void overlap(physx::PxGeometry const&, physx::PxTransform const&, _cg_tmpl_physx_PxHitCallback_physx_PxOverlapHit, physx::PxQueryFilterData const&, physx::PxQueryFilterCallback*);  // vt[89]
-  virtual undefined4 getSceneQueryStaticTimestamp() = 0;  // vt[90] inferred own=__cxa_pure_virtual
-  virtual void _vt91() = 0;  // vt[91] unresolved own=__cxa_pure_virtual
-  virtual void notifyOutputBlocks(World*, WCoord const&) = 0;  // vt[92] inferred own=__cxa_pure_virtual
-  virtual void canSideBlockProvidePower(int) = 0;  // vt[93] inferred own=__cxa_pure_virtual
-  virtual void _vt94() = 0;  // vt[94] unresolved own=__cxa_pure_virtual
-  virtual void _vt95() = 0;  // vt[95] unresolved own=__cxa_pure_virtual
-  virtual undefined4 getNumSwitch() = 0;  // vt[96] inferred own=__cxa_pure_virtual
-  virtual void _vt97() = 0;  // vt[97] unresolved own=__cxa_pure_virtual
-  virtual void _vt98() = 0;  // vt[98] unresolved own=__cxa_pure_virtual
-  virtual void _vt99() = 0;  // vt[99] unresolved own=__cxa_pure_virtual
-  virtual void _vt100() = 0;  // vt[100] unresolved own=__cxa_pure_virtual
-  virtual void _vt101() = 0;  // vt[101] unresolved own=__cxa_pure_virtual
-  virtual void _vt102() = 0;  // vt[102] unresolved own=__cxa_pure_virtual
-  virtual void _vt103() = 0;  // vt[103] unresolved own=__cxa_pure_virtual
-  virtual void _vt104() = 0;  // vt[104] unresolved own=__cxa_pure_virtual
-  virtual void _vt105() = 0;  // vt[105] unresolved own=__cxa_pure_virtual
-  virtual void _vt106() = 0;  // vt[106] unresolved own=__cxa_pure_virtual
-  virtual void _vt107() = 0;  // vt[107] unresolved own=__cxa_pure_virtual
-  virtual void _vt108() = 0;  // vt[108] unresolved own=__cxa_pure_virtual
-  virtual void _vt109() = 0;  // vt[109] unresolved own=__cxa_pure_virtual
-  virtual void _vt110() = 0;  // vt[110] unresolved own=__cxa_pure_virtual
-  virtual void _vt111() = 0;  // vt[111] unresolved own=__cxa_pure_virtual
-  virtual void _vt112() = 0;  // vt[112] unresolved own=__cxa_pure_virtual
-  virtual void _vt113() = 0;  // vt[113] unresolved own=__cxa_pure_virtual
-  virtual void _vt114() = 0;  // vt[114] unresolved own=__cxa_pure_virtual
-  virtual void _vt115() = 0;  // vt[115] unresolved own=__cxa_pure_virtual
-  virtual void _vt116() = 0;  // vt[116] unresolved own=__cxa_pure_virtual
-  virtual void _vt117() = 0;  // vt[117] unresolved own=__cxa_pure_virtual
-  virtual void _vt118() = 0;  // vt[118] unresolved own=__cxa_pure_virtual
+  virtual void release() = 0;  // vt[2] own=NpScene
+  virtual void setFlag(physx::PxSceneFlag::Enum, bool) = 0;  // vt[3] own=NpScene
+  virtual unsigned short getFlags() const = 0;  // vt[4] own=NpScene
+  virtual void setLimits(physx::PxSceneLimits const&) = 0;  // vt[5] own=NpScene
+  virtual physx::PxSceneLimits getLimits() const = 0;  // vt[6] own=NpScene
+  virtual physx::PxPhysics* getPhysics() = 0;  // vt[7] own=NpScene
+  virtual unsigned int getTimestamp() const = 0;  // vt[8] own=NpScene
+  virtual void addArticulation(physx::PxArticulationBase&) = 0;  // vt[9] own=NpScene
+  virtual void removeArticulation(physx::PxArticulationBase&, bool) = 0;  // vt[10] own=NpScene
+  virtual void addActor(physx::PxActor&, physx::PxBVHStructure const*) = 0;  // vt[11] own=NpScene
+  virtual void addActors(physx::PxActor* const*, unsigned int) = 0;  // vt[12] own=NpScene
+  virtual void addActors(physx::PxPruningStructure const&) = 0;  // vt[13] own=NpScene
+  virtual void removeActor(physx::PxActor&, bool) = 0;  // vt[14] own=NpScene
+  virtual void removeActors(physx::PxActor* const*, unsigned int, bool) = 0;  // vt[15] own=NpScene
+  virtual void addAggregate(physx::PxAggregate&) = 0;  // vt[16] own=NpScene
+  virtual void removeAggregate(physx::PxAggregate&, bool) = 0;  // vt[17] own=NpScene
+  virtual void addCollection(physx::PxCollection const&) = 0;  // vt[18] own=NpScene
+  virtual unsigned int getNbActors(_cg_tmpl_physx_PxFlags_physx_PxActorTypeFlag_Enum_unsigned_short) const = 0;  // vt[19] own=NpScene
+  virtual unsigned int getActors(_cg_tmpl_physx_PxFlags_physx_PxActorTypeFlag_Enum_unsigned_short, physx::PxActor**, unsigned int, unsigned int) const = 0;  // vt[20] own=NpScene
+  virtual unsigned int getActiveActors(unsigned int&) = 0;  // vt[21] own=NpScene
+  virtual unsigned int getNbArticulations() const = 0;  // vt[22] own=NpScene
+  virtual unsigned int getArticulations(physx::PxArticulationBase**, unsigned int, unsigned int) const = 0;  // vt[23] own=NpScene
+  virtual unsigned int getNbConstraints() const = 0;  // vt[24] own=NpScene
+  virtual unsigned int getConstraints(physx::PxConstraint**, unsigned int, unsigned int) const = 0;  // vt[25] own=NpScene
+  virtual unsigned int getNbAggregates() const = 0;  // vt[26] own=NpScene
+  virtual unsigned int getAggregates(physx::PxAggregate**, unsigned int, unsigned int) const = 0;  // vt[27] own=NpScene
+  virtual void setDominanceGroupPair(unsigned char, unsigned char, physx::PxDominanceGroupPair const&) = 0;  // vt[28] own=NpScene
+  virtual physx::PxDominanceGroupPair getDominanceGroupPair(unsigned char, unsigned char) const = 0;  // vt[29] own=NpScene
+  virtual physx::PxCpuDispatcher* getCpuDispatcher() const = 0;  // vt[30] own=NpScene
+  virtual physx::PxCudaContextManager* getCudaContextManager() const = 0;  // vt[31] own=NpScene
+  virtual unsigned char createClient() = 0;  // vt[32] own=NpScene
+  virtual void setSimulationEventCallback(physx::PxSimulationEventCallback*) = 0;  // vt[33] own=NpScene
+  virtual physx::PxSimulationEventCallback* getSimulationEventCallback() const = 0;  // vt[34] own=NpScene
+  virtual void setContactModifyCallback(physx::PxContactModifyCallback*) = 0;  // vt[35] own=NpScene
+  virtual void setCCDContactModifyCallback(physx::PxCCDContactModifyCallback*) = 0;  // vt[36] own=NpScene
+  virtual physx::PxContactModifyCallback* getContactModifyCallback() const = 0;  // vt[37] own=NpScene
+  virtual physx::PxCCDContactModifyCallback* getCCDContactModifyCallback() const = 0;  // vt[38] own=NpScene
+  virtual void setBroadPhaseCallback(physx::PxBroadPhaseCallback*) = 0;  // vt[39] own=NpScene
+  virtual physx::PxBroadPhaseCallback* getBroadPhaseCallback() const = 0;  // vt[40] own=NpScene
+  virtual void setFilterShaderData(void const*, unsigned int) = 0;  // vt[41] own=NpScene
+  virtual void const* getFilterShaderData() const = 0;  // vt[42] own=NpScene
+  virtual unsigned int getFilterShaderDataSize() const = 0;  // vt[43] own=NpScene
+  virtual void* getFilterShader() const = 0;  // vt[44] own=NpScene
+  virtual physx::PxSimulationFilterCallback* getFilterCallback() const = 0;  // vt[45] own=NpScene
+  virtual void resetFiltering(physx::PxActor&) = 0;  // vt[46] own=NpScene
+  virtual void resetFiltering(physx::PxRigidActor&, physx::PxShape* const*, unsigned int) = 0;  // vt[47] own=NpScene
+  virtual physx::PxPairFilteringMode::Enum getKinematicKinematicFilteringMode() const = 0;  // vt[48] own=NpScene
+  virtual physx::PxPairFilteringMode::Enum getStaticKinematicFilteringMode() const = 0;  // vt[49] own=NpScene
+  virtual void simulate(float, physx::PxBaseTask*, void*, unsigned int, bool) = 0;  // vt[50] own=NpScene
+  virtual void advance(physx::PxBaseTask*) = 0;  // vt[51] own=NpScene
+  virtual void collide(float, physx::PxBaseTask*, void*, unsigned int, bool) = 0;  // vt[52] own=NpScene
+  virtual bool checkResults(bool) = 0;  // vt[53] own=NpScene
+  virtual bool fetchCollision(bool) = 0;  // vt[54] own=NpScene
+  virtual bool fetchResults(bool, unsigned int*) = 0;  // vt[55] own=NpScene
+  virtual void fetchResultsStart(physx::PxContactPairHeader const*&, unsigned int&, bool) = 0;  // vt[56] own=NpScene
+  virtual void processCallbacks(physx::PxBaseTask*) = 0;  // vt[57] own=NpScene
+  virtual void fetchResultsFinish(unsigned int*) = 0;  // vt[58] own=NpScene
+  virtual void flushSimulation(bool) = 0;  // vt[59] own=NpScene
+  virtual void setGravity(physx::PxVec3 const&) = 0;  // vt[60] own=NpScene
+  virtual void getGravity() const = 0;  // vt[61] own=NpScene
+  virtual void setBounceThresholdVelocity(float) = 0;  // vt[62] own=NpScene
+  virtual void getBounceThresholdVelocity() const = 0;  // vt[63] own=NpScene
+  virtual void setCCDMaxPasses(unsigned int) = 0;  // vt[64] own=NpScene
+  virtual void getCCDMaxPasses() const = 0;  // vt[65] own=NpScene
+  virtual void getFrictionOffsetThreshold() const = 0;  // vt[66] own=NpScene
+  virtual void setFrictionType(physx::PxFrictionType::Enum) = 0;  // vt[67] own=NpScene
+  virtual void getFrictionType() const = 0;  // vt[68] own=NpScene
+  virtual void setVisualizationParameter(physx::PxVisualizationParameter::Enum, float) = 0;  // vt[69] own=NpScene
+  virtual void getVisualizationParameter(physx::PxVisualizationParameter::Enum) const = 0;  // vt[70] own=NpScene
+  virtual void setVisualizationCullingBox(physx::PxBounds3 const&) = 0;  // vt[71] own=NpScene
+  virtual void getVisualizationCullingBox() const = 0;  // vt[72] own=NpScene
+  virtual void getRenderBuffer() = 0;  // vt[73] own=NpScene
+  virtual void getSimulationStatistics(physx::PxSimulationStatistics&) const = 0;  // vt[74] own=NpScene
+  virtual void getStaticStructure() const = 0;  // vt[75] own=NpScene
+  virtual void getDynamicStructure() const = 0;  // vt[76] own=NpScene
+  virtual void flushQueryUpdates() = 0;  // vt[77] own=NpScene
+  virtual void createBatchQuery(physx::PxBatchQueryDesc const&) = 0;  // vt[78] own=NpScene
+  virtual void setDynamicTreeRebuildRateHint(unsigned int) = 0;  // vt[79] own=NpScene
+  virtual unsigned int getDynamicTreeRebuildRateHint() const = 0;  // vt[80] own=NpScene
+  virtual void forceDynamicTreeRebuild(bool, bool) = 0;  // vt[81] own=NpScene
+  virtual void setSceneQueryUpdateMode(physx::PxSceneQueryUpdateMode::Enum) = 0;  // vt[82] own=NpScene
+  virtual physx::PxSceneQueryUpdateMode::Enum getSceneQueryUpdateMode() const = 0;  // vt[83] own=NpScene
+  virtual void sceneQueriesUpdate(physx::PxBaseTask*, bool) = 0;  // vt[84] own=NpScene
+  virtual bool checkQueries(bool) = 0;  // vt[85] own=NpScene
+  virtual bool fetchQueries(bool) = 0;  // vt[86] own=NpScene
+  virtual void raycast(physx::PxVec3 const&, physx::PxVec3 const&, float, _cg_tmpl_physx_PxHitCallback_physx_PxRaycastHit, _cg_tmpl_physx_PxFlags_physx_PxHitFlag_Enum_unsigned_short, physx::PxQueryFilterData const&, physx::PxQueryFilterCallback*, physx::PxQueryCache const*) const;  // vt[87] own=NpSceneQueries
+  virtual void sweep(physx::PxGeometry const&, physx::PxTransform const&, physx::PxVec3 const&, float, _cg_tmpl_physx_PxHitCallback_physx_PxSweepHit, _cg_tmpl_physx_PxFlags_physx_PxHitFlag_Enum_unsigned_short, physx::PxQueryFilterData const&, physx::PxQueryFilterCallback*, physx::PxQueryCache const*, float) const;  // vt[88] own=NpSceneQueries
+  virtual void overlap(physx::PxGeometry const&, physx::PxTransform const&, _cg_tmpl_physx_PxHitCallback_physx_PxOverlapHit, physx::PxQueryFilterData const&, physx::PxQueryFilterCallback*) const;  // vt[89] own=NpSceneQueries
+  virtual unsigned int getSceneQueryStaticTimestamp() const = 0;  // vt[90] own=NpScene
+  virtual physx::PxBroadPhaseType::Enum getBroadPhaseType() const = 0;  // vt[91] own=NpScene
+  virtual void getBroadPhaseCaps(physx::PxBroadPhaseCaps&) const = 0;  // vt[92] own=NpScene
+  virtual unsigned int getNbBroadPhaseRegions() const = 0;  // vt[93] own=NpScene
+  virtual unsigned int getBroadPhaseRegions(physx::PxBroadPhaseRegionInfo*, unsigned int, unsigned int) const = 0;  // vt[94] own=NpScene
+  virtual void addBroadPhaseRegion(physx::PxBroadPhaseRegion const&, bool) = 0;  // vt[95] own=NpScene
+  virtual void removeBroadPhaseRegion(unsigned int) = 0;  // vt[96] own=NpScene
+  virtual physx::PxTaskManager* getTaskManager() const = 0;  // vt[97] own=NpScene
+  virtual void lockRead(char const*, unsigned int) = 0;  // vt[98] own=NpScene
+  virtual void unlockRead() = 0;  // vt[99] own=NpScene
+  virtual void lockWrite(char const*, unsigned int) = 0;  // vt[100] own=NpScene
+  virtual void unlockWrite() = 0;  // vt[101] own=NpScene
+  virtual void setNbContactDataBlocks(unsigned int) = 0;  // vt[102] own=NpScene
+  virtual unsigned int getNbContactDataBlocksUsed() const = 0;  // vt[103] own=NpScene
+  virtual unsigned int getMaxNbContactDataBlocksUsed() const = 0;  // vt[104] own=NpScene
+  virtual unsigned int getContactReportStreamBufferSize() const = 0;  // vt[105] own=NpScene
+  virtual void setSolverBatchSize(unsigned int) = 0;  // vt[106] own=NpScene
+  virtual unsigned int getSolverBatchSize() const = 0;  // vt[107] own=NpScene
+  virtual void setSolverArticulationBatchSize(unsigned int) = 0;  // vt[108] own=NpScene
+  virtual unsigned int getSolverArticulationBatchSize() const = 0;  // vt[109] own=NpScene
+  virtual float getWakeCounterResetValue() const = 0;  // vt[110] own=NpScene
+  virtual void shiftOrigin(physx::PxVec3 const&) = 0;  // vt[111] own=NpScene
+  virtual void* getScenePvdClient() = 0;  // vt[112] own=NpScene
+  virtual physx::PxsSimulationController* getSimulationController() = 0;  // vt[113] own=NpScene
+  virtual void setActiveActors(physx::PxActor**, unsigned int) = 0;  // vt[114] own=NpScene
+  virtual unsigned int getFrozenActors(unsigned int&) = 0;  // vt[115] own=NpScene
+  virtual void setFrozenActorFlag(bool) = 0;  // vt[116] own=NpScene
+  virtual void forceSceneQueryRebuild() = 0;  // vt[117] own=NpScene
+  virtual void frameEnd() = 0;  // vt[118] own=NpScene
   // ---- non-virtual member functions ----
   char multiQuery(physx::MultiQueryInput const&, _cg_tmpl_physx_PxHitCallback_physx_PxOverlapHit, _cg_tmpl_physx_PxFlags_physx_PxHitFlag_Enum_unsigned_short, physx::PxQueryCache const*, physx::PxQueryFilterData const&, physx::PxQueryFilterCallback*, physx::BatchQueryFilterData*);  // 0x011d7ae4
   char multiQuery(physx::MultiQueryInput const&, _cg_tmpl_physx_PxHitCallback_physx_PxRaycastHit, _cg_tmpl_physx_PxFlags_physx_PxHitFlag_Enum_unsigned_short, physx::PxQueryCache const*, physx::PxQueryFilterData const&, physx::PxQueryFilterCallback*, physx::BatchQueryFilterData*);  // 0x011d7fdc

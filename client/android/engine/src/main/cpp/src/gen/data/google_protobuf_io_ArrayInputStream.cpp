@@ -34,9 +34,9 @@ google::protobuf::io::ArrayInputStream::~ArrayInputStream()
 {
 }
 
-// ---- Next @ 0x0166d80a (56 字节)
 // 原库体: pos_ < size_ 时 n = min(size_ - pos_, block_size_), last_returned_size_ = n,
 //         *data = data_ + pos_, *size = n, pos_ += n, 回 true; 否则 last_returned_size_ = 0, 回 false.
+// ---- Next @ 0x0166d80a (56 字节)
 bool google::protobuf::io::ArrayInputStream::Next(void const **data, int *size)
 {
   if (pos_ < size_)

@@ -17,7 +17,9 @@ public:
   virtual ~VehicleDynamicSThruster();  // vt[0..1]
   virtual void tick();  // vt[2]
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[40];  // tail to sizeof
+  unsigned char _pad_0004[4];
+  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
+  unsigned char _pad_000c[32];  // tail to sizeof
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

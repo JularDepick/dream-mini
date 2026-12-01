@@ -81,7 +81,9 @@ public:
   unsigned char f00ab_u8;  // high
   unsigned char _pad_00ac[3];
   unsigned char f00af_u8;  // high
-  unsigned char _pad_00b0[68];
+  unsigned int f00b0_u32;  // 真字段: 反编译体访问 0xb0
+  unsigned int f00b4_u32;  // 真字段: 反编译体访问 0xb4
+  unsigned char _pad_00b8[60];
   unsigned int f00f4_u32;  // high
   unsigned int f00f8_u32;  // high
   unsigned char _pad_00fc[4];

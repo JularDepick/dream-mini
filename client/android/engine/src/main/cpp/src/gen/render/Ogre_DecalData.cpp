@@ -11,6 +11,7 @@ Ogre::DecalData::~DecalData()
 {
 }
 
+// ---- getRTTI @ 0x0103bfb4
 Ogre::RuntimeClass const* Ogre::DecalData::getRTTI() const
 {
   return &Ogre::DecalData::m_RTTI;

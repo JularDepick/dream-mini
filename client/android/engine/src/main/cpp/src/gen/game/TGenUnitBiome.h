@@ -19,9 +19,18 @@ public:
   // ---- non-virtual member functions ----
   int genRandomBiome();  // 0x00e14948
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[44];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
+  unsigned char _pad_0008[16];
+  unsigned int f0018_u32;  // 真字段: 反编译体访问 0x18
+  unsigned int f001c_u32;  // 真字段: 反编译体访问 0x1c
+  unsigned char _pad_0020[8];
+  unsigned int f0028_u32;  // 真字段: 反编译体访问 0x28
+  unsigned char _pad_002c[4];
   unsigned int f0030_u32;  // guess
-  unsigned char _pad_0034[16];
+  unsigned int f0034_u32;  // 真字段: 反编译体访问 0x34
+  unsigned int f0038_u32;  // 真字段: 反编译体访问 0x38
+  unsigned int f003c_u32;  // 真字段: 反编译体访问 0x3c
+  unsigned int f0040_u32;  // 真字段: 反编译体访问 0x40
   unsigned int f0044_u32;  // high
 };
 

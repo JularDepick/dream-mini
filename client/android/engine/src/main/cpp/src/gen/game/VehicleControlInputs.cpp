@@ -16,6 +16,7 @@ VehicleControlInputs::~VehicleControlInputs()
 }
 
 // reset @ 00d8dd24
+// ---- reset @ 0x00d8dd24
 void VehicleControlInputs::reset()
 {
     __m<uint8_t>(&this->_pad_0000) = 0;

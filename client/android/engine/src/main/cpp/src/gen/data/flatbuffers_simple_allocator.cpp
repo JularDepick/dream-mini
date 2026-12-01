@@ -11,8 +11,10 @@ simple_allocator::simple_allocator()
 }
 
 // ---- ~simple_allocator @ 0x0072df70
+// ---- ~simple_allocator @ 0x0072df70 (原库空体)
 simple_allocator::~simple_allocator()
 {
+  // 原库体: 空.
 }
 
 // ---- allocate @ 0x0068021c

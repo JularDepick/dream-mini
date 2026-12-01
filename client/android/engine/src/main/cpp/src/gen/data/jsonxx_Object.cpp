@@ -26,9 +26,10 @@ void jsonxx::Object::basic_string(_cg_tmpl_std_basic_string_char_std_char_traits
 {
 }
 
+// ---- empty @ 0x01639e74 (6 字节)
 bool jsonxx::Object::empty()
 {
-  return (bool)0;
+  return f0014_u32 == 0;
 }
 
 void jsonxx::Object::get(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
@@ -57,8 +58,10 @@ undefined4 jsonxx::Object::json()
   return (undefined4)0;
 }
 
+// ---- kv_map @ 0x01639e7c (原库空体)
 void jsonxx::Object::kv_map()
 {
+  // 原库体: 空.
 }
 
 void jsonxx::Object::parse(_cg_tmpl_std_basic_istream_char_std_char_traits_char)
@@ -79,9 +82,10 @@ void jsonxx::Object::reset()
 {
 }
 
+// ---- size @ 0x01639e70 (6 字节)
 undefined4 jsonxx::Object::size()
 {
-  return (undefined4)0;
+  return (undefined4)f0014_u32;
 }
 
 undefined4 jsonxx::Object::write(unsigned int)

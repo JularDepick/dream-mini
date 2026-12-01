@@ -19,9 +19,10 @@ void ReedMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
 }
 
+// ---- getTickRandomly @ 006d8214
 undefined4 ReedMaterial::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void ReedMaterial::blockTick(World*, WCoord const&)
@@ -32,9 +33,10 @@ void ReedMaterial::onNotify(World*, WCoord const&, int)
 {
 }
 
-undefined4 ReedMaterial::onFertilized(World*, WCoord const&, int)
+// ---- onFertilized @ 006d82c8
+undefined4 ReedMaterial::onFertilized(World* arg1, WCoord const& arg2, int arg3)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 uint ReedMaterial::canPutOntoPos(WorldProxy*, WCoord const&)
@@ -42,9 +44,10 @@ uint ReedMaterial::canPutOntoPos(WorldProxy*, WCoord const&)
   return (uint)0;
 }
 
-undefined4 ReedMaterial::hasDestroyScore(int)
+// ---- hasDestroyScore @ 006d82cc
+undefined4 ReedMaterial::hasDestroyScore(int arg1)
 {
-  return (undefined4)0;
+  return (arg1 == 0xf);
 }
 
 int * ReedMaterial::newObject()

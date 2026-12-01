@@ -54,7 +54,10 @@ public:
   unsigned int f0090_ptr;  // high
   unsigned char _pad_0094[20];
   unsigned int f00a8_ptr;  // certain
-  unsigned char _pad_00ac[120];
+  unsigned char _pad_00ac[52];
+  unsigned int f00e0_u32;  // 真字段: 反编译体访问 0xe0
+  unsigned int f00e4_u32;  // 真字段: 反编译体访问 0xe4
+  unsigned char _pad_00e8[60];
   // f0124_unknown: width unknown (guess)
   unsigned char _pad_0124[148];
   unsigned int f01b8_ptr;  // certain

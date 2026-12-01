@@ -44,9 +44,10 @@ void AIFearPlayer::update()
 {
 }
 
+// ---- canInterruptedByInteract @ 006ad230
 undefined4 AIFearPlayer::canInterruptedByInteract()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 static_assert(sizeof(AIFearPlayer_layout32) == 28, "sizeof mismatch for AIFearPlayer");

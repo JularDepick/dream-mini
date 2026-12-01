@@ -4,6 +4,7 @@
 #include "gen/types.h"
 #include "gen/game/ActorVehicleAssemble.h"
 #include "gen/game/BaseSection.h"
+#include "gen/game/SectionMesh.h"
 #include "gen/game/BlockGeomTemplate.h"
 #include "gen/game/BlockMaterial.h"
 #include "gen/game/BlockMaterialMgr.h"
@@ -228,7 +229,7 @@ void BlockButton::createBlockMesh(BaseSection* p1, WCoord const& p2, SectionMesh
   else {
     iVar3 = (*(int32_t *)((char *)this + 0xac));
   }
-  uVar2 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p3, 0) + 0x78)))(__b_p3,iVar3,0);
+  uVar2 = p3->getSubMesh((RenderBlockMaterial*)(iVar3), (bool)(0));
   uStack_4c = 0;
   uStack_4b = 0;
   uStack_4a = 0;
@@ -338,7 +339,7 @@ void BlockButton::blockTick(World* p1, WCoord const& p2)
         }
       }
       else {
-        uVar2 = ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 0x8c)))(this);
+        uVar2 = this->getTickInterval();
       }
       (*pcVar5)(piVar3,__b_p2,iVar4,uVar2,0);
     }
@@ -472,7 +473,7 @@ void BlockButton::onNotify(World* p1, WCoord const& p2, int n3)
   ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x40)))(__b_p1,__b_p2);
   iVar1 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x74)))(__b_p1);
   if (iVar1 == 0) {
-    ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 0xf0)))(this,__b_p1,__b_p2,0,1,0x3f800000);
+    this->dropBlockAsItem((World*)(__b_p1), *(WCoord const *)(uintptr_t)(__b_p2), (int)(0), (BLOCK_MINE_TYPE)(1), ui01_asf(0x3f800000));
     ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x48)))(__b_p1,__b_p2,3);
   }
   return;
@@ -713,7 +714,7 @@ undefined4 BlockButton::actorCollide(World* p1, WCoord const& p2)
         }
       }
       else {
-        uVar3 = ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 0x8c)))(this);
+        uVar3 = this->getTickInterval();
       }
       (*pcVar7)(piVar4,__b_p2,iVar5,uVar3,0);
       uVar3 = 1;

@@ -23,10 +23,10 @@ public:
   virtual undefined4 canInterruptInteract();  // vt[8]
   virtual undefined4 canInterruptedByInteract();  // vt[9]
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[4];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
   unsigned int f0008_ptr;  // high
   unsigned int f000c_u32;  // guess
-  unsigned char _pad_0010[4];
+  unsigned int f0010_u32;  // 真字段: 反编译体访问 0x10
   unsigned int f0014_u32;  // high
   unsigned int f0018_u32;  // guess
   unsigned int f001c_u32;  // high

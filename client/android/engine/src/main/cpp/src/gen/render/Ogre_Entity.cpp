@@ -17,6 +17,7 @@ Ogre::Entity::~Entity()
 {
 }
 
+// ---- getRTTI @ 0x00ec0f84
 Ogre::RuntimeClass const* Ogre::Entity::getRTTI() const
 {
   return &Ogre::Entity::m_RTTI;

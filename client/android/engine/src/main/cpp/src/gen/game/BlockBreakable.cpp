@@ -15,18 +15,20 @@ int BlockBreakable::getClassName() const
   return (int)0;
 }
 
+// ---- getTickRandomly @ 00d97c84
 undefined4 BlockBreakable::getTickRandomly()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void BlockBreakable::blockTick(World*, WCoord const&)
 {
 }
 
+// ---- getTickInterval @ 00d97c88
 undefined4 BlockBreakable::getTickInterval()
 {
-  return (undefined4)0;
+  return 4;
 }
 
 void BlockBreakable::onActorWalking(World*, WCoord const&, ClientActor*)

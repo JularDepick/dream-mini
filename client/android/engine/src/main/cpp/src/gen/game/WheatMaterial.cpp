@@ -37,21 +37,26 @@ void WheatMaterial::createCollideData(CollisionDetect*, World*, WCoord const&)
 {
 }
 
+// ---- getTickRandomly @ 006f33d4
 undefined4 WheatMaterial::getTickRandomly()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void WheatMaterial::blockTick(World*, WCoord const&)
 {
 }
 
-void WheatMaterial::onBlockAdded(World*, WCoord const&)
+// ---- onBlockAdded @ 006f3428
+void WheatMaterial::onBlockAdded(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
-void WheatMaterial::onBlockRemoved(World*, WCoord const&, int, int)
+// ---- onBlockRemoved @ 006f342c
+void WheatMaterial::onBlockRemoved(World* arg1, WCoord const& arg2, int arg3, int arg4)
 {
+  return;
 }
 
 undefined4 WheatMaterial::onFertilized(World*, WCoord const&, int)
@@ -63,19 +68,22 @@ void WheatMaterial::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE,
 {
 }
 
-undefined4 WheatMaterial::hasDestroyScore(int)
+// ---- hasDestroyScore @ 006f3418
+undefined4 WheatMaterial::hasDestroyScore(int arg1)
 {
-  return (undefined4)0;
+  return ((int32_t)(6) < (int32_t)(arg1));
 }
 
-bool WheatMaterial::canThisPlantGrowOnThisBlockID(int)
+// ---- canThisPlantGrowOnThisBlockID @ 006f3400
+bool WheatMaterial::canThisPlantGrowOnThisBlockID(int arg1)
 {
-  return (bool)0;
+  return ((arg1 == 399) || (arg1 == 0x66));
 }
 
+// ---- getMaxGrowStage @ 006f33d8
 undefined4 WheatMaterial::getMaxGrowStage()
 {
-  return (undefined4)0;
+  return 7;
 }
 
 uint WheatMaterial::getStage(int)

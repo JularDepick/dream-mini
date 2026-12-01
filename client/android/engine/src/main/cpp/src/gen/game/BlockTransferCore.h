@@ -33,7 +33,9 @@ public:
   void findNeighborBlock(World*, int, WCoord const&);  // 0x006f0774
   undefined4 newObject();  // 0x006c4dcc
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[160];
+  unsigned char _pad_0004[8];
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
+  unsigned char _pad_0010[148];
   unsigned int f00a4_u32;  // guess
   unsigned int f00a8_u32;  // certain
 };

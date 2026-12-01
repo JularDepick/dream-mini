@@ -50,7 +50,8 @@ public:
   unsigned int f0010_u32;  // high
   unsigned int f0014_u32;  // high
   unsigned int f0018_u32;  // high
-  unsigned char _pad_001c[8];
+  unsigned int f001c_u32;  // 真字段: 反编译体访问 0x1c
+  unsigned int f0020_u32;  // 真字段: 反编译体访问 0x20
   unsigned int f0024_ptr;  // high
   unsigned int f0028_ptr;  // high
   unsigned int f002c_u32;  // high
@@ -66,18 +67,19 @@ public:
   float f0050_f32;  // high
   float f0054_f32;  // guess
   float f0058_f32;  // guess
-  unsigned char _pad_005c[4];
+  unsigned int f005c_u32;  // 真字段: 反编译体访问 0x5c
   unsigned int f0060_u32;  // high
   float f0064_f32;  // high
   float f0068_f32;  // high
   float f006c_f32;  // high
   unsigned int f0070_u32;  // high
-  unsigned char _pad_0074[4];
+  unsigned int f0074_u32;  // 真字段: 反编译体访问 0x74
   unsigned int f0078_ptr;  // high
   unsigned int f007c_u32;  // guess
-  unsigned char _pad_0080[4];
+  unsigned int f0080_u32;  // 真字段: 反编译体访问 0x80
   unsigned int f0084_u32;  // high
-  unsigned char _pad_0088[4];  // tail to sizeof
+  unsigned char f0088_u8;  // 真字段: 反编译体访问 0x88
+  unsigned char _pad_0089[3];  // tail to sizeof
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

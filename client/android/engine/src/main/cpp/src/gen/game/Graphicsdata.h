@@ -22,10 +22,10 @@ public:
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // high
   unsigned int f0008_u32;  // high
-  unsigned char _pad_000c[4];
+  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
   unsigned int f0010_u32;  // high
   unsigned int f0014_u32;  // high
-  unsigned char _pad_0018[4];  // tail to sizeof
+  unsigned int f0018_u32;  // 真字段: 反编译体访问 0x18  // tail to sizeof
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

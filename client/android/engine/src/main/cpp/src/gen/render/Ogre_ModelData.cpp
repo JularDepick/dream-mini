@@ -12,6 +12,7 @@ Ogre::ModelData::~ModelData()
 {
 }
 
+// ---- getRTTI @ 0x00edc488
 Ogre::RuntimeClass const* Ogre::ModelData::getRTTI() const
 {
   return &Ogre::ModelData::m_RTTI;

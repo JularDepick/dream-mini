@@ -31,7 +31,9 @@ public:
   uint isFreestand(int);  // 0x006e22fc
   int * newObject();  // 0x006c3270
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[164];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
+  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
+  unsigned char _pad_000c[156];
   unsigned char f00a8_u8;  // high
   unsigned char _pad_00a9[3];  // tail to sizeof
 };

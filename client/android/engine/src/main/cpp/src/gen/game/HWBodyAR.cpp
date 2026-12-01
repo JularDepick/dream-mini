@@ -10,8 +10,10 @@ HWBodyAR::~HWBodyAR()
 {
 }
 
+// ---- onSetReadTPose @ 00fac3a0
 void HWBodyAR::onSetReadTPose()
 {
+  return;
 }
 
 void HWBodyAR::setUpperBodyAR()

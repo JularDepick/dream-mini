@@ -83,8 +83,15 @@ public:
   void setJointTransforms(physx::Dy::ArticulationJointTransforms&, physx::PxTransform const&, physx::PxTransform const&, physx::Dy::ArticulationJointCore const&);  // 0x011f1048
   int setupSolverConstraintsTGS(physx::Dy::ArticulationSolverDesc const&, physx::PxcConstraintBlockStream&, physx::PxSolverConstraintDesc*, float, float, float, unsigned int&, physx::PxsConstraintBlockManager&, physx::Cm::SpatialVectorF*);  // 0x0127f9f8
   void updateBodies(physx::Dy::ArticulationSolverDesc const&, float);  // 0x011f4168
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0xd0];
+// 字段按 out/physx__Dy__Articulation.c 的访问点补齐; 本类多态, 64 位物理偏移 = 逻辑 + 4.
+// ---- fields (原库 32 位逻辑偏移; 64 位物理偏移 = 逻辑 + 4) ----
+  unsigned int mUnk0004[24];
+  unsigned int mFsData;   // +0x0064 Dy::FsData 指针槽 (getLinkMaxPenBias 按 +4 链接数索引)
+  unsigned int mUnk0068[11];
+  unsigned int mTransforms;   // +0x0094 ArticulationJointTransforms 数组指针槽 (步长 0x1c)
+  unsigned int mUnk0098[2];
+  unsigned int mDeltaQ;   // +0x00a0 deltaQ 数组指针槽 (步长 0x10)
+  unsigned int mUnk00a4[11];
 };
 }
 

@@ -21,7 +21,11 @@ public:
   // f000f_unknown: width unknown (guess)
   unsigned char _pad_000f[16];
   // f001f_unknown: width unknown (guess)
-  unsigned char _pad_001f[29];
+  unsigned char _pad_001f[5];
+  unsigned int f0024_u32;  // 真字段: 反编译体访问 0x24
+  unsigned int f0028_u32;  // 真字段: 反编译体访问 0x28
+  unsigned int f002c_u32;  // 真字段: 反编译体访问 0x2c
+  unsigned char _pad_0030[12];
   unsigned int f003c_u32;  // high
   unsigned int f0040_u32;  // high
   unsigned int f0044_u32;  // high

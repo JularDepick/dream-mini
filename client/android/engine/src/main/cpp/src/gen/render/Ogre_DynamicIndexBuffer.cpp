@@ -11,6 +11,7 @@ Ogre::DynamicIndexBuffer::~DynamicIndexBuffer()
 {
 }
 
+// ---- getRTTI @ 0x00e81d60
 Ogre::RuntimeClass const* Ogre::DynamicIndexBuffer::getRTTI() const
 {
   return &Ogre::DynamicIndexBuffer::m_RTTI;

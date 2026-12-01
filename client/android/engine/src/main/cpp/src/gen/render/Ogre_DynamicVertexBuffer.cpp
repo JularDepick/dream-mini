@@ -11,6 +11,7 @@ Ogre::DynamicVertexBuffer::~DynamicVertexBuffer()
 {
 }
 
+// ---- getRTTI @ 0x00e81d50
 Ogre::RuntimeClass const* Ogre::DynamicVertexBuffer::getRTTI() const
 {
   return &Ogre::DynamicVertexBuffer::m_RTTI;

@@ -26,9 +26,10 @@ void BlockMesh::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 {
 }
 
+// ---- getModelType @ 0078443c
 undefined4 BlockMesh::getModelType()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void BlockMesh::checkMaterial()

@@ -37,8 +37,10 @@ void AIHoldMonster::reset()
 {
 }
 
+// ---- update @ 006b0334
 void AIHoldMonster::update()
 {
+  return;
 }
 
 undefined4 AIHoldMonster::holdTarget()

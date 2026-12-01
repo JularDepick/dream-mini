@@ -50,8 +50,22 @@ public:
   void releaseObstacleContext(physx::Cct::ObstacleContext&);  // 0x013fc1b0
   void resetObstaclesBuffers();  // 0x013fcf78
   void unregisterObservedObject(physx::PxBase const*);  // 0x013fdb78
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0xc0];
+// 字段按 out/physx__Cct__CharacterControllerManager.c 的访问点补齐; 本类多态, 64 位物理偏移 = 逻辑 + 4.
+// ---- fields (原库 32 位逻辑偏移; 64 位物理偏移 = 逻辑 + 4) ----
+  unsigned int mUnk0004[1];
+  unsigned int mScene;   // +0x0008 Sc::Scene 指针槽
+  unsigned int mUnk000c[14];
+  unsigned int mControllers;   // +0x0044 控制器数组指针槽
+  unsigned int mNbControllers;   // +0x0048 控制器数量
+  unsigned int mUnk004c[12];
+  unsigned int mNbObstacleContexts;   // +0x007c 障碍上下文数量
+  unsigned int mUnk0080[1];
+  float mTessellationScale;   // +0x0084 细分尺度 (setTessellation 写)
+  unsigned char mTessellation;   // +0x0088 细分开关
+  unsigned char mOverlapRecovery;   // +0x0089 重叠恢复开关
+  unsigned char mPreciseSweeps;   // +0x008a 精确扫掠开关
+  unsigned char mPreventVerticalSliding;   // +0x008b 防垂直滑移开关
+  unsigned int mUnk008c[13];
 };
 }
 

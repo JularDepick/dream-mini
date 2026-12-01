@@ -30,7 +30,7 @@ public:
   unsigned int f0004_u32;  // high
   unsigned int f0008_u32;  // high
   unsigned int f000c_u32;  // high
-  unsigned char _pad_0010[4];
+  unsigned int f0010_u32;  // 真字段: 反编译体访问 0x10
   unsigned int f0014_u32;  // guess
 };
 

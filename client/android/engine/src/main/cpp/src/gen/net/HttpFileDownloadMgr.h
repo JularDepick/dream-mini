@@ -16,8 +16,8 @@ public:
   int GetInstance();  // 0x0084a608
   void clearOldTask();  // 0x0084b1b0
   int downloadFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0084b454
-  undefined4 getCostTime(int);  // 0x0084aa30
-  undefined4 getNetSpeed(int);  // 0x0084aa60
+  undefined8 getCostTime(int);  // 0x0084aa30
+  undefined8 getNetSpeed(int);  // 0x0084aa60
   undefined4 getRemoteIp(int);  // 0x0084aa90
   undefined4 getTaskProgress(int);  // 0x0084a948
   undefined4 getTaskRespCode(int);  // 0x0084a9b0

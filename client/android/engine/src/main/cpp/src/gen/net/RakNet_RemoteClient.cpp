@@ -3,6 +3,9 @@
 #include "gen/net/RakNet_RemoteClient.h"
 #include "gen/net/netrt.h"
 #include <sys/socket.h>
+#include "gen/net/RakNet_SimpleMutex.h"
+#include "gen/net/DataStructures_ByteQueue.h"
+#include <unistd.h>
 
 RakNet::RemoteClient::RemoteClient()
 {
@@ -54,15 +57,15 @@ void RakNet::RemoteClient::SendOrBuffer(char const** p1, unsigned int const* p2,
 // ---- SetActive @ 0102ccac
 void RakNet::RemoteClient::SetActive(bool b1)
 {
-  if (__nf<uint8_t>(this, 0x28) != b1) {
-  __nf<int8_t>(this, 0x28) = (char)b1;
-  __unres(((uintptr_t)((uintptr_t)this) + 44));
-  __unres(((uintptr_t)((uintptr_t)this) + 24),__unres() + 0x102ccd0,0xfb);
-  __unres(((uintptr_t)((uintptr_t)this) + 44));
-  if (((char)__nf<uint32_t>(this, 0x28) == '\0') && (__nf<uint32_t>(this, 0x0) != 0)) {
-  __unres();
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(0);
-  }
+  if (__nf<uint8_t>(this, 0xa) != (uint8_t)b1) {
+    __nf<uint8_t>(this, 0xa) = (uint8_t)b1;
+    ((RakNet::SimpleMutex *)((char *)this + 0x2c))->Lock();
+    ((DataStructures::ByteQueue *)((char *)this + 0x18))->Clear("F:/trunk/env2/client/miniModule/RakNet/Source/TCPInterface.h", 0xfb);
+    ((RakNet::SimpleMutex *)((char *)this + 0x2c))->Unlock();
+    if ((__nf<uint8_t>(this, 0xa) == 0) && (__nf<uint32_t>(this, 0x0) != 0)) {
+      ::close((int)__nf<uint32_t>(this, 0x0));
+      __nf<uint32_t>(this, 0x0) = 0;
+    }
   }
   return;
 }

@@ -24,6 +24,7 @@ Ogre::RenderTexture::~RenderTexture()
 {
 }
 
+// ---- getRTTI @ 0x00eee868
 Ogre::RuntimeClass const* Ogre::RenderTexture::getRTTI() const
 
 {

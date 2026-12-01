@@ -19,9 +19,10 @@ int BlockSimpleGoundTile::getClassName() const
   return (int)0;
 }
 
+// ---- getRenderType @ 006e3c2c
 undefined4 BlockSimpleGoundTile::getRenderType()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 int * BlockSimpleGoundTile::newObject()

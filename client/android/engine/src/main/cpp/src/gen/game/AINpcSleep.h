@@ -24,7 +24,7 @@ public:
   // ---- non-virtual member functions ----
   undefined4 canSleep(ClientActor*, WCoord&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x006b53a0
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[4];
+  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
   unsigned int f0008_ptr;  // high
   unsigned int f000c_u32;  // high
   unsigned int f0010_u32;  // guess
@@ -40,7 +40,8 @@ public:
   unsigned char _pad_0035[3];
   unsigned int f0038_u32;  // high
   unsigned int f003c_u32;  // high
-  unsigned char _pad_0044[124];  // 0x0044..0x00bf
+  unsigned char _pad_0044[120];
+  unsigned int f00bc_u32;  // 真字段: 反编译体访问 0xbc  // 0x0044..0x00bf
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

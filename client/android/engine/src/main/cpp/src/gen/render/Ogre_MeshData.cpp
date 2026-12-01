@@ -11,6 +11,7 @@ Ogre::MeshData::~MeshData()
 {
 }
 
+// ---- getRTTI @ 0x00ed166c
 Ogre::RuntimeClass const* Ogre::MeshData::getRTTI() const
 {
   return &Ogre::MeshData::m_RTTI;

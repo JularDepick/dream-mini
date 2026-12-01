@@ -12,6 +12,7 @@ Ogre::Shadowcubemap::~Shadowcubemap()
 {
 }
 
+// ---- getRTTI @ 0x00e9a68c
 Ogre::RuntimeClass const* Ogre::Shadowcubemap::getRTTI() const
 {
   return &Ogre::Shadowcubemap::m_RTTI;

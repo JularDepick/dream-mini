@@ -21,9 +21,15 @@ public:
   // f0004_unknown: width unknown (guess)
   unsigned char _pad_0004[17];
   // f0015_unknown: width unknown (guess)
-  unsigned char _pad_0015[63];
+  unsigned char _pad_0015[3];
+  unsigned int f0018_u32;  // 真字段: 反编译体访问 0x18
+  unsigned int f001c_u32;  // 真字段: 反编译体访问 0x1c
+  unsigned int f0020_u32;  // 真字段: 反编译体访问 0x20
+  unsigned char _pad_0024[48];
   // f0054_unknown: width unknown (guess)
-  unsigned char _pad_0054[28];  // 0x0054..0x006f
+  unsigned char _pad_0054[20];
+  unsigned int f0068_u32;  // 真字段: 反编译体访问 0x68
+  unsigned int f006c_u32;  // 真字段: 反编译体访问 0x6c  // 0x0054..0x006f
   unsigned int f0070_u32;  // 0x0070 宽 4
 };
 

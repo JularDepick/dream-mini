@@ -20,9 +20,10 @@ int BlockGodStatue::getGeomName()
   return (int)0;
 }
 
+// ---- isOpaqueCube @ 00db4e00
 undefined4 BlockGodStatue::isOpaqueCube()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockGodStatue::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
@@ -49,14 +50,16 @@ int BlockGodStatue::startCreateGodTemple(World*, WCoord const&, int)
   return (int)0;
 }
 
-uint BlockGodStatue::isCompleteStatue(int) const
+// ---- isCompleteStatue @ 00db4eac
+uint BlockGodStatue::isCompleteStatue(int arg1) const
 {
-  return (uint)0;
+  return ((uint32_t)((arg1 & 7)) >> (uint32_t)(2));
 }
 
-uint BlockGodStatue::isSystemCreateStatue(int) const
+// ---- isSystemCreateStatue @ 00db4eb4
+uint BlockGodStatue::isSystemCreateStatue(int arg1) const
 {
-  return (uint)0;
+  return ((uint32_t)((arg1 & 0xf)) >> (uint32_t)(3));
 }
 
 int * BlockGodStatue::newObject()

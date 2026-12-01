@@ -15,19 +15,22 @@ int AirBlockMaterial::getClassName() const
   return (int)0;
 }
 
+// ---- isSolid @ 006c2d34
 undefined4 AirBlockMaterial::isSolid()
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- isAir @ 006c2d38
 undefined4 AirBlockMaterial::isAir()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+// ---- getRenderType @ 006c2d3c
 undefined4 AirBlockMaterial::getRenderType()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 int * AirBlockMaterial::newObject()

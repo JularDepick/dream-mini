@@ -868,7 +868,7 @@ void ClientPlayer::setSpectatorMode(int param_2)
   if (param_2 < 1) {
     stub_PlayerLocoMotion_attachPhysActor(BASE->f_00a8);
     if (param_1 == (int *)(uintptr_t)**(undefined4 **)(uintptr_t)(iRam00939860 + 0x93984a)) {
-      (**(code **)(intptr_t)(*param_1 + 0x170))(param_1,0);
+      this->setFlying((bool)(0));
     }
   }
   else {
@@ -884,7 +884,7 @@ void ClientPlayer::setGVoiceInfo(int param_2)
   int *param_1 = (int *)this;
   int iVar1;
   
-  iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))();
+  iVar1 = this->hasUIControl();
   if (iVar1 == 0) {
     stub_ActorBody_addNameTexId(BASE->f_0070,(param_2 == 1) * -0x80);
   }
@@ -1047,7 +1047,7 @@ void ClientPlayer::resetRound(void)
   int iVar1;
   code *pcVar2;
   
-  iVar1 = (**(code **)(intptr_t)(*param_1 + 0xb4))();
+  iVar1 = this->isDead();
   if (iVar1 == 0) {
     if (BASE->f_0038 != 0 || BASE->f_003c != 0) {
       (**(code **)(intptr_t)(*param_1 + 0x110))(param_1,0,0,0xffffffff);
@@ -1066,14 +1066,14 @@ void ClientPlayer::resetRound(void)
     }
   }
   else {
-    (**(code **)(intptr_t)(*param_1 + 0x3bc))(param_1,3,0,0xffffffff,0);
+    this->revive((int)(3), (int)(0), (int)(0xffffffff), (int)(0));
   }
   pcVar2 = *(code **)(uintptr_t)(iRam0093a080 + 0x939fd8);
   if (*(code **)(intptr_t)(*param_1 + 0x440) == pcVar2) {
     iVar1 = SELF->f_0080;
   }
   else {
-    iVar1 = (**(code **)(intptr_t)(*param_1 + 0x440))(param_1);
+    iVar1 = this->getOPWay();
   }
   if (iVar1 == 1) {
     stub_LivingAttrib_addBuff(BASE->f_00b0,0x46,1,0xffffffff,0);
@@ -1083,7 +1083,7 @@ void ClientPlayer::resetRound(void)
       iVar1 = SELF->f_0080;
     }
     else {
-      iVar1 = (**(code **)(intptr_t)(*param_1 + 0x440))(param_1);
+      iVar1 = this->getOPWay();
     }
     if (iVar1 == 3) {
       stub_LivingAttrib_addBuff(BASE->f_00b0,0x48,1,0xffffffff,0);
@@ -1338,7 +1338,7 @@ void ClientPlayer::teleportMap(int param_2)
   int iStack_30 = 0;  // 待复核: 参考实现残留寄存器/栈残值, 原库该路径无确定值
   int iStack_2c;
   
-  iVar1 = (**(code **)(intptr_t)(*param_1 + 0x330))();
+  iVar1 = this->getCatchBall();
   if ((iVar1 == 0) ||
      (piVar2 = (int *)__dynamic_cast(iVar1,*(undefined4 *)(uintptr_t)(iRam0093a6dc + 0x93a5e6),
                                      *(undefined4 *)(uintptr_t)(iRam0093a6e0 + 0x93a5e8),0),
@@ -1616,7 +1616,7 @@ undefined4 ClientPlayer::getCurViewRange(void)
   int iVar1;
   undefined4 uVar2;
   
-  iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))();
+  iVar1 = this->hasUIControl();
   uVar2 = 4;
   if (iVar1 != 0) {
     uVar2 = **(undefined4 **)(uintptr_t)(iRam0093b35c + 0x93b358);
@@ -2610,7 +2610,7 @@ void ClientPlayer::applyDisplayName(int *param_1, undefined4 param_2, undefined4
   undefined4 *puVar6;
   int *piVar7;
   
-  iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))();
+  iVar1 = this->hasUIControl();
   iVar5 = iRam0093c5b4 + 0x93c4d4;
   piVar7 = *(int **)(iVar5 + iRam0093c5b8);
   if (((*piVar7 != 0) && (iVar2 = stub_WorldManager_isGameMakerRunMode(), iVar2 != 0)) &&
@@ -4118,7 +4118,7 @@ void ClientPlayer::setUserDataStr(undefined4 param_2, undefined4 param_3)
   iVar2 = stub_BackPack_index2Grid(uVar1,param_2);
   if (iVar2 != 0) {
     func_0x01871e84(iVar2 + 0x34,param_3);
-    iVar2 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+    iVar2 = this->hasUIControl();
     if (iVar2 != 0) {
       stub_GameEventQue_postBackpackChange(**(undefined4 **)(uintptr_t)(iRam0093e508 + 0x93e500),param_2);
     }
@@ -4390,7 +4390,7 @@ LAB_0093e818:
   }
   stub_BackPackGrid_addDuration(iVar3,0xffffffff,0);
   (**(code **)(intptr_t)(*piVar2 + 0x304))(piVar2,iVar13);
-  (**(code **)(intptr_t)(*param_1 + 0x2ec))(param_1,1,0x24,*(undefined4 *)(intptr_t)piVar2[0x84],1);
+  this->addAchievement((int)(1), (ACHIEVEMENT_TYPE)(0x24), (int)(*(undefined4 *)(intptr_t)piVar2[0x84]), (int)(1));
   iVar10 = stub_DefManager_getExtremityScoreDef(*puVar11,0x24,*(undefined4 *)(intptr_t)piVar2[0x84]);
   if (iVar10 != 0) {
     (**(code **)(intptr_t)(*param_1 + 0x2f0))(param_1,*(undefined4 *)(iVar10 + 0x50));
@@ -4434,7 +4434,7 @@ int ClientPlayer::repair(int param_2, int param_3, int param_4)
       iVar6 = stub_BackPackGrid_getDuration();
       iVar5 = stub_BackPackGrid_getMaxDuration(iVar5);
       if ((iVar6 < iVar5) &&
-         (iVar5 = (**(code **)(intptr_t)(*param_1 + 0x418))(param_1,param_2,param_3,param_4), iVar5 != 0)) {
+         (iVar5 = this->canRepair((int)(param_2), (int)(param_3), (int)(param_4)), iVar5 != 0)) {
         iVar5 = (**(code **)(uintptr_t)(*param_1 + iRam0093ed2c))(param_1,param_2,param_3,param_4);
         if ((BASE->f_00b0 != 0) &&
            (iVar6 = __dynamic_cast(BASE->f_00b0,*(undefined4 *)(uintptr_t)(iRam0093ed30 + 0x93eaec),
@@ -4670,7 +4670,7 @@ void ClientPlayer::shortcutItemUsed(bool param_2)
     if (iVar1 < 1) {
       return;
     }
-    (**(code **)(intptr_t)(*param_1 + 0x2ec))(param_1,3,4,iVar1,1);
+    this->addAchievement((int)(3), (ACHIEVEMENT_TYPE)(4), (int)(iVar1), (int)(1));
     iVar3 = stub_DefManager_getItemDef(**(undefined4 **)(iVar3 + iRam0093efb4),iVar1,0);
   }
   else {
@@ -4683,7 +4683,7 @@ void ClientPlayer::shortcutItemUsed(bool param_2)
     if ((iVar1 + iRam0093efb8 != 0) <= uVar2) {
       return;
     }
-    (**(code **)(intptr_t)(*param_1 + 0x2ec))(param_1,3,4,iVar1,1);
+    this->addAchievement((int)(3), (ACHIEVEMENT_TYPE)(4), (int)(iVar1), (int)(1));
     iVar3 = stub_DefManager_getItemDef(*puVar4,iVar1,0);
   }
   if (iVar3 == 0) {
@@ -4826,7 +4826,7 @@ void ClientPlayer::closePlotDialogue(void)
     }
     (**(code **)(intptr_t)(*param_1 + 0x128))(param_1,iRam0093f234 + 0x93f214,1);
   }
-  iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+  iVar1 = this->hasUIControl();
   if ((iVar1 != 0) && ((0 < SELF->f_007c || ((SELF->f_007c == 0 && (*piVar3 != 0)))))) {
     uVar2 = stub_Ogre_ScriptVM_game();
     stub_Ogre_ScriptVM_setUserTypePointer(uVar2,iRam0093f224 + 0x93f1bc,iRam0093f228 + 0x93f1be,0);
@@ -5005,7 +5005,7 @@ LAB_0093fab0:
         func_0x01871148(piVar6,&iStack_e4);
       }
     }
-    iVar2 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+    iVar2 = this->hasUIControl();
     if (iVar2 != 0) {
       stub_GameEventQue_postBackpackChange(**(undefined4 **)(iVar8 + iRam0093fcb8),param_2);
     }
@@ -5737,7 +5737,7 @@ void ClientPlayer::applyEquips(int param_2)
     stub_LivingAttrib_stub_m_applyEquips(BASE->f_00b0,iVar1,param_2);
   }
   if (param_2 - 5U < 2) {
-    (**(code **)(intptr_t)(*param_1 + 0x448))(param_1);
+    this->changeOPWay();
   }
   uVar3 = (**(code **)(intptr_t)(*(int *)(uintptr_t)BASE->f_00b0 + 0x38))((int *)(uintptr_t)BASE->f_00b0,param_2);
   if ((param_1 == (int *)(uintptr_t)**(undefined4 **)(uintptr_t)(iRam00941350 + 0x94130e)) && (param_2 == 5)) {
@@ -5878,7 +5878,7 @@ LAB_00941470:
         *(undefined4 *)((uintptr_t)aiStack_7ffffffc + iVar21) = 0;
         stub_ActorBody_initPlayer(param_1[0x1c],*(undefined4 *)((uintptr_t)aiStack_7ffffffc + iVar9 + 0x7fffffe4),param_3
                    ,param_4);
-        (**(code **)(intptr_t)(*param_1 + 0x2dc))(param_1);
+        this->initCusMotion();
         if ((*(uint *)(intptr_t)(param_1[0x1c] + 0x110) & 0xffff) >> 8 == 0) {
           if ((*(uint *)(intptr_t)(param_1[0x1c] + 0x110) & 0xf) != 0) {
             func_0x0185a8a0(&param_15 + iVar9,iRam00942080 + 0x941ee8,5);
@@ -5996,7 +5996,7 @@ LAB_00941f1e:
         stub_ActorBody_showSaddle(param_1[0x1c],1);
         goto LAB_00941f1e;
       }
-      (**(code **)(intptr_t)(*param_1 + 0x2dc))(param_1);
+      this->initCusMotion();
       func_0x0185a8a0(&param_15 + iVar9,iRam00941ea0 + 0x941bca,4);
       func_0x0185af7c(&param_15 + iVar9,param_3);
     }
@@ -6029,12 +6029,12 @@ LAB_00941a08:
       iVar20 = param_1[0xbe];
     }
     else {
-      iVar20 = (**(code **)(intptr_t)(*param_1 + 0x440))(param_1);
+      iVar20 = this->getOPWay();
     }
     if (iVar20 == 3) goto LAB_00941a08;
   }
   iVar20 = param_1[0x1c];
-  uVar15 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+  uVar15 = this->hasUIControl();
   stub_ActorBody_setNeedUpdateAnim(iVar20,uVar15);
   if (-1 < *(int *)((uintptr_t)aiStack_7ffffffc + iVar9 + 0x7fffffec)) {
     stub_ActorBody_playAnimCheck(param_1[0x1c],*(undefined4 *)((uintptr_t)aiStack_7ffffffc + iVar9 + 0x7fffffec),0xffffffff)
@@ -6209,7 +6209,7 @@ LAB_0094191a:
   if (((int *)(intptr_t)param_1[0x24] != (int *)0x0) &&
      (iVar20 = (**(code **)(intptr_t)(*(int *)(intptr_t)param_1[0x24] + 8))(), iVar20 == 0)) {
     ((ClientActor *)(uintptr_t)(param_1))->getRidingActor();
-    iVar20 = (**(code **)(intptr_t)(*param_1 + 0x460))(param_1);
+    iVar20 = this->isShapeShift();
     if ((iVar20 != 0) &&
        ((param_1[0x1c] != 0 &&
         ((*(int *)(&param_7 + iVar9) >> 8 & 0xffU) != (*(int *)(intptr_t)(param_1[0x1c] + 0x110) >> 8 & 0xffU)
@@ -6217,7 +6217,7 @@ LAB_0094191a:
       (**(code **)(intptr_t)(*param_1 + 0x110))(param_1,0,0,0xffffffff);
     }
   }
-  iVar20 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+  iVar20 = this->hasUIControl();
   if (iVar20 != 0) {
     uVar15 = stub_Ogre_ScriptVM_game();
     stub_Ogre_ScriptVM_callFunction(uVar15,iRam009416dc + 0x941602,iRam009416e0 + 0x941604);
@@ -6534,7 +6534,7 @@ void ClientPlayer::throwGravityActor(undefined4 param_2, undefined4 param_3, int
     piVar6 = *(int **)(iVar9 + iRam00942870);
   }
   else {
-    (**(code **)(intptr_t)(*param_1 + 0x370))(param_1,param_4);
+    this->doPutGravityActor((int *)(param_4));
     __aeabi_fmul(*(undefined4 *)(uintptr_t)(BASE->f_00a8 + 0xc),uRam00942860);
     uVar10 = __aeabi_f2d();
     uVar11 = func_0x0064255c();
@@ -6796,7 +6796,7 @@ undefined4 ClientPlayer::isHost(void)
   int iVar2;
   
   iVar2 = *(int *)(intptr_t)(**(int **)(uintptr_t)(iRam00942cc4 + 0x942ca0) + 0xd4);
-  if ((iVar2 == 0) || ((iVar2 == 3 && (iVar2 = (**(code **)(intptr_t)(*param_1 + 0x300))(), iVar2 != 0)))) {
+  if ((iVar2 == 0) || ((iVar2 == 3 && (iVar2 = this->hasUIControl(), iVar2 != 0)))) {
     uVar1 = 1;
   }
   else {
@@ -6994,7 +6994,7 @@ void ClientPlayer::endCurOperate(void)
     (*pcVar3)(param_1,uVar1,1,0);
   }
   else if (iVar2 == 3) {
-    (**(code **)(intptr_t)(*param_1 + 0x30c))(param_1,param_1 + 0x97,0,2,0);
+    this->digBlock((void *)(param_1 + 0x97), (int)(0), (int)(2), (int)(0));
   }
   else if (iVar2 == 2) {
     pcVar3 = *(code **)(intptr_t)(*param_1 + 0x3c0);
@@ -7402,7 +7402,7 @@ void ClientPlayer::doPick(undefined4 *param_2, undefined4 *param_3)
     iVar1 = SELF->f_0080;
   }
   else {
-    iVar1 = (**(code **)(intptr_t)(*param_1 + 0x440))(param_1);
+    iVar1 = this->getOPWay();
   }
   if (iVar1 == 1) {
     uVar4 = *(undefined4 *)(intptr_t)(*(int *)(intptr_t)(**(int **)(uintptr_t)(iRam00943950 + 0x94391e) + 0x48) + 0xf8);
@@ -7792,7 +7792,7 @@ void ClientPlayer::setColor(int *param_1, undefined4 param_2, undefined4 param_3
   iVar1 = param_1[0x1c];
   if (iVar1 != 0) {
     stub_ActorBody_setBodyColor(iVar1,param_2,0,iVar1,param_4);
-    iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+    iVar1 = this->hasUIControl();
     if (iVar1 != 0) {
       iVar1 = *(int *)(uintptr_t)(**(int **)(uintptr_t)(iRam00944364 + 0x944352) + iRam00944368);
       if (iVar1 != 0) {
@@ -8512,7 +8512,7 @@ undefined4 ClientPlayer::attackRangedFree(int param_2)
       iVar3 = iRam009452f8;
     }
     else {
-      iVar3 = (**(code **)(intptr_t)(*param_1 + 700))(param_1,1);
+      iVar3 = this->getAttackAnimTicks((uintptr_t)(1));
     }
     BASE->f_01c8 = iVar3;
     uVar1 = this->getCurToolID();
@@ -8546,12 +8546,12 @@ undefined4 ClientPlayer::attackRangedFree(int param_2)
           }
         }
       }
-      (**(code **)(intptr_t)(*param_1 + 0x2c8))(param_1,0);
+      this->doActualRangeAttack((uintptr_t)(0));
       BASE->f_01c8 = -1;
       BASE->f_01cc = -1;
     }
     stub_m_notifyOperate2Tracking(param_1,SELF->f_0140,param_2,BASE->f_026c);
-    (**(code **)(intptr_t)(*param_1 + 0x3a8))(param_1);
+    this->onOperateEnded();
   }
   return 1;
 }
@@ -8586,7 +8586,7 @@ undefined4 ClientPlayer::eatFood(int param_2, int param_3)
       if (((int *)(uintptr_t)BASE->f_0090 != (int *)0x0) &&
          (iVar1 = (**(code **)(intptr_t)(*(int *)(uintptr_t)BASE->f_0090 + 8))(), iVar1 == 0)) {
         stub_PlayerAttrib_stub_m_eatFood(BASE->f_00b0,param_2,1);
-        (**(code **)(intptr_t)(*param_1 + 0x2ec))(param_1,3,4,param_2,1);
+        this->addAchievement((int)(3), (ACHIEVEMENT_TYPE)(4), (int)(param_2), (int)(1));
         if (param_2 == iRam00945464) {
           (**(code **)(intptr_t)(*param_1 + 0x2f4))(param_1,0x13,iRam0094547c + 0x945450);
         }
@@ -8605,7 +8605,7 @@ undefined4 ClientPlayer::eatFood(int param_2, int param_3)
       ((ClientActor *)(uintptr_t)(param_1))->playSound(iRam00945474 + 0x9453f0, 0x3f800000, 0x3f800000, 3);
     }
     stub_m_notifyOperate2Tracking(param_1,SELF->f_0140,param_3,BASE->f_026c);
-    (**(code **)(intptr_t)(*param_1 + 0x3a8))(param_1);
+    this->onOperateEnded();
     uVar2 = 1;
   }
   return uVar2;
@@ -10043,7 +10043,7 @@ undefined4 ClientPlayer::trySplitDisguise(short param_2)
   int iStack_28;
   int iStack_24;
   
-  iStack_30 = (**(code **)(intptr_t)(*param_1 + 0xb4))();
+  iStack_30 = this->isDead();
   if ((iStack_30 == 0) &&
      (iVar1 = stub_DefManager_getRoleSkinDef(**(undefined4 **)(uintptr_t)(iRam0094c320 + 0x94c1d6),param_2),
      iVar1 != 0)) {
@@ -10189,7 +10189,7 @@ int * ClientPlayer::summonShapeShiftHorse(int param_2)
   undefined4 uStack_2c;
   
   if (param_2 == iRam0094c888) {
-    (**(code **)(intptr_t)(*param_1 + 0x324))();
+    this->hideSpecailTryShapeAnim();
   }
   piVar4 = param_1 + 0x106;
   if (*piVar4 == 0 && SELF->f_01a4 == 0) {
@@ -11211,7 +11211,7 @@ void ClientPlayer::enterWorld(uintptr_t p1)
   SELF->f_0104 = -1;
   SELF->f_0108 = 0;
   stub_m_applyDisplayName(param_1);
-  (**(code **)(intptr_t)(*param_1 + 0x448))(param_1);
+  this->changeOPWay();
   piVar5 = (int *)((ClientActor *)(uintptr_t)(param_1))->getRidingActor();
   iVar3 = (**(code **)(intptr_t)(*(int *)(uintptr_t)BASE->f_0090 + 8))();
   if (iVar3 == 0) {
@@ -11219,7 +11219,7 @@ void ClientPlayer::enterWorld(uintptr_t p1)
       if (BASE->f_0038 != 0 || BASE->f_003c != 0) {
         (**(code **)(intptr_t)(*param_1 + 0x1ec))(param_1,0);
       }
-      iVar3 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+      iVar3 = this->hasUIControl();
       if (iVar3 != 0) goto LAB_00953008;
 LAB_00952fe4:
       if (SELF->f_0074 != 0) {
@@ -11232,7 +11232,7 @@ LAB_00952fe4:
        (iVar3 = (**(code **)(intptr_t)(*piVar5 + 0x140))(piVar5), iVar3 == 0x38)) {
       (**(code **)(intptr_t)(*param_1 + 0x110))(param_1,0,1,0xffffffff);
     }
-    iVar3 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+    iVar3 = this->hasUIControl();
     if (iVar3 == 0) goto LAB_00952fe4;
   }
   else {
@@ -11241,7 +11241,7 @@ LAB_00952ff2:
   }
   iVar3 = (**(code **)(intptr_t)(*piVar5 + 0x140))(piVar5);
   if (((iVar3 == 0x38) && (BASE->f_0070 != 0)) &&
-     (iVar3 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1), iVar3 == 0)) {
+     (iVar3 = this->hasUIControl(), iVar3 == 0)) {
     stub_ActorBody_shareShift(BASE->f_0070,1);
   }
 LAB_00953008:
@@ -11487,7 +11487,7 @@ void ClientPlayer::notifyGameInfo2Self(int param_2, int param_3, undefined4 para
   undefined4 uStack_24;
   
   iVar5 = iRam00953760 + 0x9535e4;
-  iVar2 = (**(code **)(intptr_t)(*param_1 + 0x300))();
+  iVar2 = this->hasUIControl();
   if (iVar2 == 0) {
     stub_game_hc_PB_GameTipsHC_PB_GameTipsHC(auStack_40);
     iStack_30 = param_2;
@@ -11677,7 +11677,7 @@ void ClientPlayer::openEditActorModelUI(int *param_2)
       pcVar3 = *(code **)(intptr_t)(*param_2 + 0x80);
       uVar2 = this->getUin();
       (*pcVar3)(param_2,uVar2);
-      iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+      iVar1 = this->hasUIControl();
       if (iVar1 != 0) {
         stub_GameEventQue_postOpenEditActorModel(**(undefined4 **)(uintptr_t)(iRam00953be4 + 0x953bca));
       }
@@ -11714,7 +11714,7 @@ void ClientPlayer::openFullyCustomModelUI(int *param_2)
       uVar2 = this->getUin();
       (*pcVar4)(param_2,uVar2);
       iVar1 = (**(code **)(intptr_t)(*param_2 + 0x5c))(param_2,param_1);
-      if ((iVar1 != 0) && (iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1), iVar1 != 0)) {
+      if ((iVar1 != 0) && (iVar1 = this->hasUIControl(), iVar1 != 0)) {
         iVar1 = **(int **)(iVar3 + iRam00953ce4);
         if (iVar1 == 0) {
           uVar2 = 0;
@@ -11748,7 +11748,7 @@ void ClientPlayer::notifyAccountHorse2Self(int param_2)
   undefined4 uStack_18;
   undefined4 uStack_14;
   
-  iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))();
+  iVar1 = this->hasUIControl();
   if (iVar1 == 0) {
     stub_game_hc_PB_AccountHorseHC_PB_AccountHorseHC(auStack_2c);
     uStack_24 = uStack_24 | 3;
@@ -11985,7 +11985,7 @@ void ClientPlayer::notifyOpenWindow2Self(int param_2)
   uint uStack_1c = 0;  // 待复核: 参考实现残留寄存器/栈残值, 原库该路径无确定值
   undefined4 uStack_14;
   
-  iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))();
+  iVar1 = this->hasUIControl();
   if (iVar1 == 0) {
     stub_game_hc_PB_OpenWindowHC_PB_OpenWindowHC(auStack_24);
     uStack_1c = uStack_1c | 1;
@@ -12042,7 +12042,7 @@ void ClientPlayer::teleportHome(void)
   uStack_2c = 0xffffffff;
   uStack_28 = 0;
   (**(code **)(intptr_t)(*param_1 + 0x2e0))(param_1,0);
-  iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+  iVar1 = this->hasUIControl();
   if (iVar1 == 0) {
     stub_game_hc_PB_ActorTeleportHC_PB_ActorTeleportHC(&uStack_30);
     iStack_20 = BASE->f_00e0;
@@ -12091,7 +12091,7 @@ void ClientPlayer::gotoPosEx(undefined4 param_2, int param_3, undefined4 param_4
   intptr_t iStack_28 = 0;  // 待复核: 参考实现残留寄存器/栈残值, 原库该路径无确定值
   uint uStack_24;
   
-  iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))();
+  iVar1 = this->hasUIControl();
   if (iVar1 == 0) {
     iVar1 = __aeabi_idiv(param_3,0x640);
     iVar2 = __aeabi_idiv(param_5,0x640);
@@ -12191,7 +12191,7 @@ void ClientPlayer::carryActor(ClientActor *in_actor, WCoord in_coord)
       uVar4 = *(undefined4 *)(iVar1 + 0xcc);
       iVar1 = stub_LuaInterface_get_lua_const(*puVar3);
       stub_m_updateBound(param_1,uVar4,*(undefined4 *)(iVar1 + 0xd0));
-      iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+      iVar1 = this->hasUIControl();
       if (iVar1 != 0) {
         stub_GameEventQue_postShapeShiftInfo(**(undefined4 **)(iVar6 + iRam00955424),1);
         stub_PlayerControl_setViewMode(**(undefined4 **)(iVar6 + iRam00955428),1,0);
@@ -12212,12 +12212,12 @@ void ClientPlayer::carryActor(ClientActor *in_actor, WCoord in_coord)
       ((ClientActor *)(uintptr_t)(iVar1))->setPosition( (uintptr_t)(&uStack_8));
     }
     stub_m_updateBound(param_1,0xb4,0x3c);
-    iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+    iVar1 = this->hasUIControl();
     if (iVar1 != 0) {
       stub_GameEventQue_postShapeShiftInfo(**(undefined4 **)(iVar6 + iRam00955424),0);
       piVar5 = *(int **)(iVar6 + iRam00955428);
       if ((*(int *)(intptr_t)(*piVar5 + 0x610) < 4) &&
-         (iVar1 = (**(code **)(intptr_t)(*param_1 + 0x460))(param_1), iVar1 == 0)) {
+         (iVar1 = this->isShapeShift(), iVar1 == 0)) {
         if (*(int *)(uintptr_t)(*piVar5 + iRam0095542c) != 0) {
           *(undefined4 *)(intptr_t)(*(int *)(uintptr_t)(*piVar5 + iRam0095542c) + 0x70) = 0x3f800000;
         }
@@ -12284,7 +12284,7 @@ void ClientPlayer::setCanControl(bool param_2)
   undefined1 uStack_14;
   
   if (**(int **)(uintptr_t)(iRam00955508 + 0x955488) != 0) {
-    iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))();
+    iVar1 = this->hasUIControl();
     if (iVar1 != 0) {
       *(undefined1 *)((uintptr_t)param_1 + iRam00955510) = param_2;
     }
@@ -12360,7 +12360,7 @@ int ClientPlayer::placeBlock(int param_2, int param_3, int param_4, int param_5,
   iStack_110 = param_5;
   iStack_118 = param_3;
   iStack_114 = param_4;
-  iVar4 = (**(code **)(intptr_t)(*param_1 + 0x300))();
+  iVar4 = this->hasUIControl();
   piVar1 = aiStack_10c + 3;
   aiStack_10c[3] = param_7;
   iStack_fc = param_8;
@@ -13501,7 +13501,7 @@ void ClientPlayer::usePackingFCMItem(int *param_1, undefined4 param_2)
              (iVar6 = func_0x018858cc(aiStack_3c[0] + -4,0xffffffff), iVar6 < 1)) {
             func_0x01871148(aiStack_3c[0] + -0xc,auStack_40);
           }
-          iVar6 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+          iVar6 = this->hasUIControl();
           if (iVar6 != 0) {
             stub_PackingFullyCustomModelMgr_handlePackingFcmItemUseResult(*piVar3,uVar1);
             uVar2 = extraout_r1_00;
@@ -13547,7 +13547,7 @@ void ClientPlayer::starConvert(int param_2)
   iVar1 = (**(code **)(intptr_t)(*(int *)(uintptr_t)BASE->f_0090 + 8))();
   if (iVar1 == 0) {
     stub_PlayerAttrib_addExp(BASE->f_00b0,param_2 * 100);
-    iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+    iVar1 = this->hasUIControl();
     if (iVar1 == 0) {
       stub_game_hc_PB_SpecialItemUseHC_PB_SpecialItemUseHC(auStack_28);
       iStack_18 = -param_2;
@@ -13642,7 +13642,7 @@ undefined4 ClientPlayer::openContainer(int *param_2)
   undefined4 uStack_2c;
   
   iVar10 = iRam009592ec + 0x958f9c;
-  iVar2 = (**(code **)(intptr_t)(*param_1 + 0x300))();
+  iVar2 = this->hasUIControl();
   if (iVar2 == 0) {
     if ((param_2 != (int *)0x0) &&
        (iVar2 = __dynamic_cast(param_2,*(undefined4 *)(iVar10 + iRam009592f0),
@@ -13673,7 +13673,7 @@ undefined4 ClientPlayer::openContainer(int *param_2)
           uStack_58 = 2;
         }
         uStack_70 = uStack_70 | 2;
-        (**(code **)(intptr_t)(*param_1 + 0x498))(param_1,param_2 + 10,0xffffffff);
+        this->setContainersPassword((int *)(param_2 + 10), (int)(0xffffffff));
         if ((param_2[9] != 0) && (iVar2 = *(int *)(uintptr_t)(param_2[9] + iRam009592fc), iVar2 != 0)) {
           uStack_60 = *(undefined4 *)(iVar2 + 0xe0);
           uStack_5c = *(undefined4 *)(iVar2 + 0xe4);
@@ -13765,7 +13765,7 @@ undefined4 ClientPlayer::openContainer(int *param_2)
     (**(code **)(intptr_t)(*param_2 + 0x54))(param_2,param_1);
     stub_game_hc_PB_OpenContainerHC_dtorPB_OpenContainerHC(auStack_78);
   }
-  (**(code **)(intptr_t)(*param_1 + 0x388))(param_1);
+  this->closeContainer();
   uVar4 = this->getBackPack();
   stub_BackPack_attachContainer(uVar4,param_2);
   BASE->f_0228 = param_2[10];
@@ -13810,7 +13810,7 @@ undefined4 ClientPlayer::openPlotDialogue(intptr_t param_2,int param_3)
   iVar1 = (**(code **)(intptr_t)(*(int *)(uintptr_t)BASE->f_0090 + 8))();
   if (iVar1 == 0) {
     if (param_2 == 0) {
-      iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+      iVar1 = this->hasUIControl();
       if (iVar1 != 0) goto LAB_00959690;
       stub_game_hc_PB_OpenDialogueHC_PB_OpenDialogueHC(auStack_48);
       uStack_40 = uStack_40 | 1;
@@ -13821,7 +13821,7 @@ undefined4 ClientPlayer::openPlotDialogue(intptr_t param_2,int param_3)
       uVar2 = this->getUin();
       stub_ClientMob_addOpenDialogueUIN(param_2,uVar2);
       (**(code **)(intptr_t)(*param_1 + 0x124))(param_1,iRam00959724 + 0x959618,1);
-      iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+      iVar1 = this->hasUIControl();
       if (iVar1 != 0) goto LAB_00959690;
       stub_game_hc_PB_OpenDialogueHC_PB_OpenDialogueHC(auStack_48);
       iStack_38 = *(int *)(param_2 + 0xe0);
@@ -13841,7 +13841,7 @@ undefined4 ClientPlayer::openPlotDialogue(intptr_t param_2,int param_3)
     stub_game_hc_PB_OpenDialogueHC_dtorPB_OpenDialogueHC(auStack_48);
   }
 LAB_00959690:
-  iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+  iVar1 = this->hasUIControl();
   if (iVar1 != 0) {
     if (param_2 != 0) {
       uVar2 = stub_Ogre_ScriptVM_game();
@@ -13904,7 +13904,7 @@ undefined4 ClientPlayer::sleepInVehicleBed(int *param_2,intptr_t param_3)
       if (uVar9 != 0) {
         return 1;
       }
-      iVar1 = (**(code **)(intptr_t)(*param_1 + 0xb4))(param_1);
+      iVar1 = this->isDead();
       if (iVar1 != 0) {
         return 1;
       }
@@ -13967,7 +13967,7 @@ undefined4 ClientPlayer::sleepInVehicleBed(int *param_2,intptr_t param_3)
     BASE->f_01a8 = *param_2;
     BASE->f_01ac = param_2[1];
     BASE->f_01b0 = param_2[2];
-    iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+    iVar1 = this->hasUIControl();
     if (iVar1 != 0) {
       stub_GameEventQue_postRidingChange(**(undefined4 **)(uintptr_t)(iRam00959b2c + 0x959a94),1);
     }
@@ -14064,7 +14064,7 @@ undefined4 ClientPlayer::sitInChair(int *param_2)
       uVar4 = (**(code **)(intptr_t)(*param_1 + 0x10))(param_1);
     }
     if (((uVar4 != 0) || (BASE->f_0098 << 0x16 < 0)) ||
-       (iVar1 = (**(code **)(intptr_t)(*param_1 + 0xb4))(param_1), iVar1 != 0)) {
+       (iVar1 = this->isDead(), iVar1 != 0)) {
       return 0xfd;
     }
     piVar5 = (int *)((ClientActor *)(uintptr_t)(param_1))->getPosition();
@@ -14114,9 +14114,9 @@ undefined4 ClientPlayer::sitInChair(int *param_2)
   *(undefined4 *)(iVar1 + 0x80) = 0;
   *(undefined4 *)(iVar1 + 0x84) = 0;
   stub_ActorBody_resetPos(BASE->f_0070);
-  (**(code **)(intptr_t)(*param_1 + 0x3c8))(param_1,0);
+  this->setJumping((bool)(0));
   *(undefined1 *)(uintptr_t)(BASE->f_00a8 + 0xa8) = 1;
-  iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+  iVar1 = this->hasUIControl();
   if (iVar1 != 0) {
     stub_GameEventQue_postRidingChange(**(undefined4 **)(uintptr_t)(iRam0095a170 + 0x95a06a),1);
   }
@@ -14238,7 +14238,7 @@ void ClientPlayer::wakeUp(bool p1, bool p2, bool p3)
   }
   param_1[0x68] = 0;
   param_1[0x69] = 0;
-  iVar2 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+  iVar2 = this->hasUIControl();
   if (iVar2 != 0) {
     stub_GameEventQue_postRidingChange(**(undefined4 **)(uintptr_t)(iRam0095a4d8 + 0x95a3b6),0);
   }
@@ -14340,7 +14340,7 @@ void ClientPlayer::standUpFromChair(void)
     (**(code **)(intptr_t)(*piVar1 + 0x14))(piVar1,&iStack_30,piVar1[3],piVar1[4]);
   }
   BASE->f_0098 = uRam0095a6d8 & BASE->f_0098;
-  iVar2 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+  iVar2 = this->hasUIControl();
   if (iVar2 != 0) {
     stub_GameEventQue_postRidingChange(**(undefined4 **)(uintptr_t)(iRam0095a6e0 + 0x95a632),0);
   }
@@ -14386,7 +14386,7 @@ void ClientPlayer::setLastTriggerBlock(int *param_2)
   SELF->f_0014 = *param_2;
   SELF->f_0018 = param_2[1];
   SELF->f_001c = param_2[2];
-  iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))();
+  iVar1 = this->hasUIControl();
   if (iVar1 == 0) {
     stub_game_hc_PB_SyncTriggerBlock_PB_SyncTriggerBlock(auStack_30);
     uStack_1c = this->getUin();
@@ -14506,7 +14506,7 @@ undefined4 ClientPlayer::openDevGoodsBuyDialog(undefined4 param_2, int param_3)
   if (param_3 == 0) {
     param_3 = iRam0095aa64 + 0x95aa34;
   }
-  iVar2 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+  iVar2 = this->hasUIControl();
   if (iVar2 == 0) {
     stub_game_hc_PB_OpenDevGoodsBuyDialogHC_PB_OpenDevGoodsBuyDialogHC(auStack_30);
     uStack_28 = uStack_28 | 3;
@@ -14551,7 +14551,7 @@ void ClientPlayer::InteractMobPack(int *param_1, undefined4 *param_2, undefined4
   param_1[0x17a] = param_5;
   param_1[0x17b] = param_6;
   iVar6 = iRam0095abbc + 0x95aa98;
-  iVar2 = (**(code **)(intptr_t)(*param_1 + 0x300))();
+  iVar2 = this->hasUIControl();
   if (((iVar2 == 0) || (*(int *)(intptr_t)(**(int **)(iVar6 + iRam0095abd4) + 0xe0) != param_1[0x38])) ||
      (*(int *)(intptr_t)(**(int **)(iVar6 + iRam0095abd4) + 0xe4) != param_1[0x39])) {
     stub_Ogre_LogSetCurParam(iRam0095abc0 + 0x95aaaa,uRam0095abc4,2);
@@ -14962,7 +14962,7 @@ void ClientPlayer::addTask(int param_2, int param_3)
   }
   if (SELF->f_0074 != 0) {
     stub_PlayerTaskManager_stub_m_addTask(SELF->f_0074,param_2,param_3);
-    iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+    iVar1 = this->hasUIControl();
     if (iVar1 != 0) {
       ((ClientActor *)(uintptr_t)(param_1))->playSound(iRam0095b99c + 0x95b956, 0x3f800000, 0x3f800000, 1);
     }
@@ -14993,7 +14993,7 @@ void ClientPlayer::updateTask(int param_2, undefined4 param_3, undefined4 param_
   }
   if (((((int *)(uintptr_t)BASE->f_0090 != (int *)0x0) &&
        (iVar2 = (**(code **)(intptr_t)(*(int *)(uintptr_t)BASE->f_0090 + 8))(), iVar2 == 0)) &&
-      (iVar2 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1), iVar2 == 0)) &&
+      (iVar2 = this->hasUIControl(), iVar2 == 0)) &&
      ((iVar1 != 0 && (0 < param_2)))) {
     stub_game_hc_PB_UpdateTaskHC_PB_UpdateTaskHC(auStack_34);
     uStack_2c = uStack_2c | 7;
@@ -15023,7 +15023,7 @@ void ClientPlayer::completeTask(int param_2)
   
   if ((((int *)(uintptr_t)BASE->f_0090 != (int *)0x0) &&
       (iVar1 = (**(code **)(intptr_t)(*(int *)(uintptr_t)BASE->f_0090 + 8))(), iVar1 == 0)) &&
-     (iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1), iVar1 == 0)) {
+     (iVar1 = this->hasUIControl(), iVar1 == 0)) {
     stub_game_hc_PB_CompleteTaskHC_PB_CompleteTaskHC(auStack_98);
     uStack_90 = uStack_90 | 1;
     uStack_88 = param_2;
@@ -15033,7 +15033,7 @@ void ClientPlayer::completeTask(int param_2)
     stub_game_hc_PB_CompleteTaskHC_dtorPB_CompleteTaskHC(auStack_98);
   }
   if (SELF->f_0074 != 0) {
-    iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+    iVar1 = this->hasUIControl();
     if (iVar1 != 0) {
       puVar4 = (undefined4 *)(uintptr_t)(iRam0095bb68 + 0x95bb08);
       ((ClientActor *)(uintptr_t)(param_1))->playSound(iRam0095bb64 + 0x95bb04, 0x3f800000, 0x3f800000, 1);
@@ -15223,7 +15223,7 @@ void ClientPlayer::playMusicByTrigger(int param_2, undefined4 param_3, undefined
   undefined1 uStack_28;
   undefined4 uStack_24;
   
-  iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))();
+  iVar1 = this->hasUIControl();
   if (iVar1 == 0) {
     if (((int *)(uintptr_t)BASE->f_0090 != (int *)0x0) &&
        (iVar1 = (**(code **)(intptr_t)(*(int *)(uintptr_t)BASE->f_0090 + 8))(), iVar1 == 0)) {
@@ -15284,7 +15284,7 @@ void ClientPlayer::stopMusicByTrigger(int param_2)
   int iStack_2c;
   undefined4 uStack_1c;
   
-  iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))();
+  iVar1 = this->hasUIControl();
   if ((iVar1 == 0) && (param_2 != 0)) {
     if (((int *)(uintptr_t)BASE->f_0090 != (int *)0x0) &&
        (iVar1 = (**(code **)(intptr_t)(*(int *)(uintptr_t)BASE->f_0090 + 8))(), iVar1 == 0)) {
@@ -15332,7 +15332,7 @@ void ClientPlayer::openDevStoreByTrigger(void)
   int iStack_18;
   int iStack_14;
   
-  iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))();
+  iVar1 = this->hasUIControl();
   if (iVar1 == 0) {
     if (((int *)(uintptr_t)BASE->f_0090 != (int *)0x0) &&
        (iVar1 = (**(code **)(intptr_t)(*(int *)(uintptr_t)BASE->f_0090 + 8))(), iVar1 == 0)) {
@@ -15393,7 +15393,7 @@ void ClientPlayer::setActionAttrState(int param_2, bool param_3)
   if ((**(int **)(uintptr_t)(iRam0095c25c + 0x95c1d8) != 0) &&
      (*(int *)(intptr_t)(**(int **)(uintptr_t)(iRam0095c25c + 0x95c1d8) + 0x18) != 0)) {
     stub_ClientActor_stub_m_setActionAttrState();
-    iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+    iVar1 = this->hasUIControl();
     if ((iVar1 == 0) && ((param_2 + iRam0095c260 == 0 || (param_2 == 1)))) {
       stub_game_hc_PB_PlayerCanMoveHC_PB_PlayerCanMoveHC(auStack_24);
       uStack_1c = uStack_1c | 1;
@@ -15728,7 +15728,7 @@ undefined4 ClientPlayer::attackCharge(int param_2)
       BASE->f_01cc = -1;
     }
     stub_m_notifyOperate2Tracking(param_1,SELF->f_0140,param_2,BASE->f_026c);
-    (**(code **)(intptr_t)(*param_1 + 0x3a8))(param_1);
+    this->onOperateEnded();
     uVar1 = 1;
   }
   return uVar1;
@@ -15976,7 +15976,7 @@ void ClientPlayer::rotateCamera(float param_2, float param_3)
   undefined4 uStack_20;
   undefined4 uStack_1c;
   
-  iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))();
+  iVar1 = this->hasUIControl();
   if (iVar1 == 0) {
     iVar1 = (**(code **)(intptr_t)(*(int *)(uintptr_t)BASE->f_0090 + 8))();
     if (iVar1 == 0) {
@@ -16014,7 +16014,7 @@ void ClientPlayer::changeViewMode(int param_2, bool param_3, bool param_4)
   piVar4 = *(int **)(uintptr_t)(iRam0096044c + 0x9603a4);
   iVar1 = *piVar4;
   if ((iVar1 != 0) && (*(int *)(iVar1 + 0x18) != 0)) {
-    iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+    iVar1 = this->hasUIControl();
     if (iVar1 == 0) {
       iVar1 = (**(code **)(intptr_t)(*(int *)(uintptr_t)BASE->f_0090 + 8))();
       if (iVar1 == 0) {
@@ -16057,7 +16057,7 @@ void ClientPlayer::resetDeformation(int param_2)
   *(undefined2 *)((uintptr_t)param_1 + iRam0096058c) = param_2;
   iVar7 = iRam00960590 + 0x960480;
   if ((SELF->f_009c - SELF->f_0098 >> 3 == 0) && (SELF->f_00a8 - SELF->f_00a4 >> 3 == 0)) {
-    (**(code **)(intptr_t)(*param_1 + 0x4b8))();
+    this->restoreSkin();
   }
   else {
     (**(code **)(intptr_t)(*param_1 + 0x2ac))(param_1,0x53,1,0x7f);
@@ -16147,7 +16147,7 @@ void ClientPlayer::setFreezing(int param_2)
   *(undefined4 *)((uintptr_t)param_1 + iRam00960680) = param_2;
   piVar4 = (int *)(uintptr_t)BASE->f_0090;
   if (((piVar4 != (int *)0x0) && (iVar1 = (**(code **)(intptr_t)(*piVar4 + 8))(piVar4), iVar1 == 0)) &&
-     (iVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1), iVar1 == 0)) {
+     (iVar1 = this->hasUIControl(), iVar1 == 0)) {
     stub_game_hc_PB_PlayerFreezingHC_PB_PlayerFreezingHC(auStack_24);
     uStack_1c = uStack_1c | 1;
     uStack_14 = param_2;
@@ -16331,7 +16331,7 @@ void ClientPlayer::OpenClosetUI(void)
   iVar11 = iRam00961e40 + 0x961cde;
   iVar4 = (**(code **)(intptr_t)(*(int *)(uintptr_t)BASE->f_0090 + 8))();
   if (iVar4 == 0) {
-    iVar4 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+    iVar4 = this->hasUIControl();
     if (iVar4 == 0) {
       puVar10 = &uStack00000004 + iVar3;
       stub_game_hc_PB_Open_HomeCloset_HC_PB_Open_HomeCloset_HC(puVar10);
@@ -16476,10 +16476,10 @@ void ClientPlayer::update(float param_2)
   iVar2 = stub_m_getSurviveDay(param_1,0xffffffff);
   if (*(int *)((uintptr_t)param_1 + iRam00963880) < iVar2) {
     if (*(int *)((uintptr_t)param_1 + iRam00963880) != -1) {
-      (**(code **)(intptr_t)(*param_1 + 0x2ec))(param_1,3,0x25,0xffffffff,1);
+      this->addAchievement((int)(3), (ACHIEVEMENT_TYPE)(0x25), (int)(0xffffffff), (int)(1));
       if (((int *)(uintptr_t)BASE->f_0090 != (int *)0x0) &&
          (iVar2 = (**(code **)(intptr_t)(*(int *)(uintptr_t)BASE->f_0090 + 8))(), iVar2 == 0)) {
-        bVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+        bVar1 = this->hasUIControl();
         this->addSFActivity(10, 1, 1, bVar1 ^ 1);
       }
       iVar2 = stub_DefManager_getExtremityScoreDef(**(undefined4 **)(uintptr_t)(iRam00963884 + 0x96369c),0x25,0);
@@ -16507,7 +16507,7 @@ LAB_0096381a:
     if ((int *)(uintptr_t)BASE->f_0090 != (int *)0x0) {
       iVar2 = (**(code **)(intptr_t)(*(int *)(uintptr_t)BASE->f_0090 + 8))();
       if (iVar2 != 0) goto LAB_0096381a;
-      bVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+      bVar1 = this->hasUIControl();
       this->addSFActivity(10, 1, 1, bVar1 ^ 1);
       piVar9 = (int *)(uintptr_t)BASE->f_0090;
     }
@@ -16558,7 +16558,7 @@ LAB_0096373e:
   iVar2 = iRam0096388c;
   if (((0 < *(short *)((uintptr_t)param_1 + iRam0096388c)) && (BASE->f_0070 != 0)) &&
      (iVar5 = stub_ActorBody_hasAnimPlaying(BASE->f_0070,0x53), iVar5 == 0)) {
-    (**(code **)(intptr_t)(*param_1 + 0x4b8))(param_1);
+    this->restoreSkin();
     *(undefined2 *)((int)(long)param_1 + iVar2) = 0;
   }
   return;
@@ -16603,11 +16603,11 @@ int ClientPlayer::enchant(int param_2, int param_3, int *param_4)
         iVar3 = stub_BackPack_getGridEnchantNum(iVar2,param_2);
         if (iVar3 < 1) {
 LAB_00965c4a:
-          iVar3 = (**(code **)(intptr_t)(*param_1 + 0x3f8))(param_1,param_2,param_3,param_4);
+          iVar3 = this->canEnchant((int)(param_2), (int)(param_3), (int *)(param_4));
           if (iVar3 == 0) {
             return -1;
           }
-          iVar3 = (**(code **)(intptr_t)(*param_1 + 0x3fc))(param_1,param_2,param_4);
+          iVar3 = this->calcEnchantCost((int)(param_2), (int *)(param_4));
           if (BASE->f_00b0 == 0) {
             return -1;
           }
@@ -16638,7 +16638,7 @@ LAB_00965c4a:
             } while (piVar8 != param_4);
             if (((int *)(uintptr_t)BASE->f_0090 != (int *)0x0) &&
                (iVar2 = (**(code **)(intptr_t)(*(int *)(uintptr_t)BASE->f_0090 + 8))(), iVar2 == 0)) {
-              bVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+              bVar1 = this->hasUIControl();
               this->addSFActivity(8, 1, 1, bVar1 ^ 1);
             }
             return param_2;
@@ -16687,7 +16687,7 @@ LAB_00965c4a:
              (iVar2 = (**(code **)(intptr_t)(*(int *)(uintptr_t)BASE->f_0090 + 8))(), iVar2 != 0)) {
             return iVar7;
           }
-          bVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1);
+          bVar1 = this->hasUIControl();
           this->addSFActivity(8, 1, 1, bVar1 ^ 1);
           return iVar7;
         }

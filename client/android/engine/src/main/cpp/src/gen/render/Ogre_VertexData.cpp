@@ -19,6 +19,7 @@ Ogre::VertexData::~VertexData()
 {
 }
 
+// ---- getRTTI @ 0x00e81d38
 Ogre::RuntimeClass const* Ogre::VertexData::getRTTI() const
 {
   return &Ogre::VertexData::m_RTTI;
@@ -37,14 +38,21 @@ int * Ogre::VertexData::getHBuf()
   return 0;
 }
 
+// ---- getNumVertex @ 00a6c714 ----
 undefined4 Ogre::VertexData::getNumVertex()
 {
-  return (undefined4)0;
+  return f0038_u32;
 }
 
+// ---- getMemSize @ 00e82be8 ----
+// 反编译: (*(int *)(this+0x48) - *(int *)(this+0x40)) + 0x54 + (顶点缓冲指针 ? [buf+0x14] : 0)
 int Ogre::VertexData::getMemSize()
 {
-  return (int)0;
+  int extra = 0;
+  if (f004c_ptr != 0) {
+    extra = *reinterpret_cast<int*>(static_cast<uintptr_t>(f004c_ptr + 0x14));
+  }
+  return (int)(f0048_u32 - f0040_u32) + 0x54 + extra;
 }
 
 // 返回值签名修正: 原库 0x00e82c00 返回一个声明字(非 void), 由 SubMeshInstance::prepareContext
@@ -58,9 +66,15 @@ void Ogre::VertexData::init(Ogre::VertexFormat const&, unsigned int)
 {
 }
 
+// ---- lock @ 00e82c28 ----
+// 反编译: p = *(this+0x40); return (p == *(this+0x44)) ? 0 : p;
 int Ogre::VertexData::lock()
 {
-  return (int)0;
+  unsigned int pointer = f0040_u32;
+  if (pointer == f0044_u32) {
+    pointer = 0;
+  }
+  return (int)pointer;
 }
 
 // ---- newObject @ 00e82a24
@@ -69,8 +83,13 @@ Ogre::BaseObject* Ogre::VertexData::newObject()
   return new Ogre::VertexData();
 }
 
+// ---- unlock @ 00e82c38 ----
+// 反编译: 顶点缓冲槽非空时把 [buf+0xc] 置 1(脏标记).
 void Ogre::VertexData::unlock()
 {
+  if (f004c_ptr != 0) {
+    *reinterpret_cast<unsigned char*>(static_cast<uintptr_t>(f004c_ptr + 0xc)) = 1;
+  }
 }
 
 Ogre::RuntimeClass Ogre::VertexData::m_RTTI("VertexData", &Ogre::VertexBuffer::m_RTTI, 100, &Ogre::VertexData::newObject);

@@ -31,7 +31,9 @@ public:
   void actorCollide(World*, WCoord const&);  // 0x00daa5e8
   int * newObject();  // 0x006c30e4
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[52];
+  unsigned char _pad_0004[16];
+  unsigned int f0014_u32;  // 真字段: 反编译体访问 0x14
+  unsigned char _pad_0018[32];
   // f0038_unknown: width unknown (guess)
   unsigned char _pad_0038[208];
   // f0108_unknown: width unknown (guess)

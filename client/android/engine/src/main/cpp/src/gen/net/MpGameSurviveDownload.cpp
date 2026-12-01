@@ -93,13 +93,10 @@ if (0) {
 // ---- OnFailed @ 00aa4b74
 void MpGameSurviveDownload::OnFailed()
 {
-  uintptr_t x1 = 0;
-  uintptr_t x2 = 0;
-  uintptr_t x3 = 0;
   __nf<uint32_t>(this, 0x4) = 2;
   __nf<uint8_t>(this, 0x2c) = 1;
-  if (__nf<int32_t>(this, 0x24) != 0) {
-  __unres();
+  if (__nf<uint32_t>(this, 0x24) != 0) {
+    ((void (*)(void *, int))(uintptr_t)__nf<uint32_t>(this, 0x28))((char *)this + 0x1c, 0);
   }
   return;
 }
@@ -107,19 +104,11 @@ void MpGameSurviveDownload::OnFailed()
 // ---- OnSuccessed @ 00aa4cec
 void MpGameSurviveDownload::OnSuccessed()
 {
-  uintptr_t x1 = 0;
-  uintptr_t x2 = 0;
-  uintptr_t x3 = 0;
-  int32_t iVar1 = 0;
-  uint32_t extraout_r2 = 0;
   __nf<uint32_t>(this, 0x4) = 2;
   __nf<uint8_t>(this, 0x2c) = 0;
-  iVar1 = __unres();
-  if (iVar1 == 0) {
-  __nf<uint8_t>(this, 0x2c) = 1;
-  }
-  if (__nf<int32_t>(this, 0x24) != 0) {
-  __unres();
+  if (this->UncompressData() == 0) { __nf<uint8_t>(this, 0x2c) = 1; }
+  if (__nf<uint32_t>(this, 0x24) != 0) {
+    ((void (*)(void *, int))(uintptr_t)__nf<uint32_t>(this, 0x28))((char *)this + 0x1c, 1);
   }
   return;
 }

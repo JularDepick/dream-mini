@@ -11,6 +11,9 @@
 #include <cstdio>
 #include <ctime>
 #include "gen/net/RakNet_RakNetGUID.h"
+#include "gen/net/netrt_globals.h"
+#include "game/ClientManager.h"
+#include "gen/net/netrt_string_cow.h"
 
 namespace {
 
@@ -546,13 +549,13 @@ void UDPConnection::doTimeout()
   }
 }
 // ---- getMaxMemberNum @ 00862fbc
+// 原库: this+0x20 的上限, 减去 ClientManager::getCurGame() 结果的 +0x88 字节非零则 1.
+// (rsbs/adcs 这一段就是 (byte != 0) ? 1 : 0.)
 int UDPConnection::getMaxMemberNum()
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  iVar2 = __nf<int32_t>(this, 0x20);
-// 编译降级: iVar1 = __unres(*((uint32_t)__unres()));
-  return iVar2 - (uint)(((uint32_t)__unres()) == '\0');
+  uint32_t game = netrt::clientManager()->getCurGame();
+  uint32_t used = (__nf<uint8_t>((void const *)(uintptr_t)game, 0x88) != 0) ? 1u : 0u;
+  return __nf<int32_t>(this, 0x20) - (int)used;
 }
 
 // ---- isHostReady @ 00862fb8
@@ -1486,19 +1489,24 @@ void UDPConnection::setPingResponse(char const *p1, int n2)
 }
 
 // ---- setProxyIPPort @ 00862d94
-void UDPConnection::setProxyIPPort(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p1, unsigned short n2)
+// 原库: this+0x18 走 0x00a37a18 (旧 ABI string 拷贝赋值), 端口落 this+0x1c (strh).
+// 形参按值传 std::string: 旧 ABI 下是隐式引用, 故这里写 const& 对齐 r1.
+void UDPConnection::setProxyIPPort(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p1, unsigned short n2)
 {
-  __unres(((uintptr_t)((uintptr_t)this) + 0x18));
-  __nf<uint16_t>(this, 0x1c) = (uint32_t)(uintptr_t)n2;
-  return;
+  netrt::cow::assign_slot(
+      reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x18),
+      reinterpret_cast<netrt::cow::Slot const *>(&p1));
+  __nf<uint16_t>(this, 0x1c) = n2;
 }
 
 // ---- setPunchIPPort @ 00862d84
-void UDPConnection::setPunchIPPort(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p1, unsigned short n2)
+// 同 setProxyIPPort, 槽换成 this+0x10 / 端口 this+0x14.
+void UDPConnection::setPunchIPPort(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p1, unsigned short n2)
 {
-  __unres(((uintptr_t)((uintptr_t)this) + 0x10));
-  __nf<uint16_t>(this, 0x14) = (uint32_t)(uintptr_t)n2;
-  return;
+  netrt::cow::assign_slot(
+      reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x10),
+      reinterpret_cast<netrt::cow::Slot const *>(&p1));
+  __nf<uint16_t>(this, 0x14) = n2;
 }
 
 // ---- setRentPassword @ 008638c0

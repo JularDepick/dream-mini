@@ -28,10 +28,11 @@ public:
   static unsigned int m_RainZCoord;
   // ---- fields (具名成员, 原库 32 位偏移以注释为准; 只列基类尾之后的派生层) ----
   // 基类范围内另有未知宽度的取址访问: 0x48 (反编译证据, 本类不再声明)
-  unsigned char _pad_0114[4];  // 原库 +0x114..0x117 基类之外的空洞
+  unsigned int f0114_u32;  // 真字段: 反编译体访问 0x114  // 原库 +0x114..0x117 基类之外的空洞
   unsigned int f0118_u32;  // high
   unsigned int f011c_u32;  // high
-  unsigned char _pad_0120[36];
+  unsigned int f0120_u32;  // 真字段: 反编译体访问 0x120
+  unsigned char _pad_0124[32];
   unsigned int f0144_u32;  // high
   unsigned int f0148_u32;  // guess
 };

@@ -16,7 +16,8 @@ public:
   Quaternion(Ogre::Vector3 const&, Ogre::Vector3 const&);
   // ---- non-virtual member functions ----
   void Angle(Ogre::Quaternion const&, Ogre::Quaternion const&);  // 0x00e5c4b8
-  undefined4 Euler(Ogre::Vector3 const&);  // 0x00e59ec0
+  // 原库 0x00e59ec0 末尾 return param_1 -> 返回 *this.
+  Ogre::Quaternion& Euler(Ogre::Vector3 const&);  // 0x00e59ec0
   void Euler(float, float, float);  // 0x00e59d00
   undefined4 * EulerAngle();  // 0x00e59b68
   undefined4 * QuaternionToEuler(Ogre::Quaternion const&);  // 0x00e5ace4

@@ -10,14 +10,16 @@ CustomMotion::~CustomMotion()
 {
 }
 
+// ---- getDuration @ 00774504
 undefined4 CustomMotion::getDuration()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x24));
 }
 
+// ---- getMotionId @ 007744fc
 undefined4 CustomMotion::getMotionId()
 {
-  return (undefined4)0;
+  return (*(unsigned int *)((char *)(const void *)this + 0x28));
 }
 
 void CustomMotion::insertCustomKeyFrame(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, unsigned int, Ogre::Vector3&, Ogre::Quaternion&, float)

@@ -43,6 +43,7 @@ void Ogre::CharacterCodingUtf8::GetControlCode(wchar_t const*, Ogre::EControlCod
 }
 
 // ---- IsEnglish#0 @ 01040acc
+// ---- IsEnglish @ 0x01040acc
 bool Ogre::CharacterCodingUtf8::IsEnglish(unsigned char const* str)
 
 {
@@ -50,6 +51,7 @@ bool Ogre::CharacterCodingUtf8::IsEnglish(unsigned char const* str)
 }
 
 // ---- IsPunctuation#0 @ 01040ae4
+// ---- IsPunctuation @ 0x01040ae4
 bool Ogre::CharacterCodingUtf8::IsPunctuation(unsigned char const* str)
 
 {
@@ -59,6 +61,7 @@ bool Ogre::CharacterCodingUtf8::IsPunctuation(unsigned char const* str)
 }
 
 // ---- IsEnglish#1 @ 01040b24
+// ---- IsEnglish @ 0x01040b24
 bool Ogre::CharacterCodingUtf8::IsEnglish(wchar_t ch)
 
 {
