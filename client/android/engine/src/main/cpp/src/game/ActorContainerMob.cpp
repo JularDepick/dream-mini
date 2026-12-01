@@ -17,6 +17,7 @@
 #include "g12_stubs.h"
 #include "g12_globals.h"
 #include "ActorContainerMob.h"
+#include "game/GameEventQue.h"
 
 static_assert(sizeof(ActorContainerMob) >= 740, "ActorContainerMob 对象体需覆盖原库 740 字节");
 
@@ -117,7 +118,7 @@ void ActorContainerMob::leaveWorld(bool b1) {
             stub_GameNetManager_sendToClient(uVar2, *puVar11, uRam00ce6e14, auStack_3c, 0, 1, 3, 1, 0);
           }
           else {
-            stub_GameEventQue_postCloseContainer(**(uint32_t **)(uintptr_t)(iRam00ce6e1c + 0xce6dc6), fld_0x2d0_u32());
+            ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iRam00ce6e1c + 0xce6dc6)))->postCloseContainer((int)(fld_0x2d0_u32()));
           }
         }
       }
@@ -201,7 +202,7 @@ LAB_00ce6a80:
           iVar1 = *piVar2;
           goto LAB_00ce6a80;
         }
-        stub_GameEventQue_postBackpackChange(**(uint32_t **)(uintptr_t)(iRam00ce6acc + 0xce6aa8), n1);
+        ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iRam00ce6acc + 0xce6aa8)))->postBackpackChange((int)(n1));
       }
       puVar4 = __ptr<uint32_t *>(fld_0x2dc_u32());
     }

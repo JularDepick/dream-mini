@@ -15,6 +15,12 @@
 #include "g6_stubs.h"
 #include "g6_globals.h"
 #include "ActorGiant.h"
+#include "game/ActorLocoMotion.h"
+#include "game/ClientActorMgr.h"
+#include "game/GameEventQue.h"
+#include "game/World.h"
+#include "game/WorldManager.h"
+#include "gen/game/ActorBody.h"
 
 static_assert(sizeof(ActorGiant) >= 812, "ActorGiant 对象体需覆盖原库 812 字节");
 
@@ -285,7 +291,7 @@ void ActorGiant::enterWorld(uintptr_t p1) {
   iStack_2c = iVar6 + (((iVar7 + iVar6 * -100 )>> 0x1f));
   iStack_28 = iVar2 + (((iVar2 * -100 + iVar4 )>> 0x1f));
   uVar3 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0xac)))());
-  stub_WorldManager_addBossPoint(uVar8, &iStack_2c, uVar3);
+  ((WorldManager*)(uintptr_t)(uVar8))->addBossPoint((uintptr_t)(&iStack_2c),(int)(uVar3));
   iVar6 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 8)))());
   if (iVar6 == 0) {
     placeTotem();
@@ -331,7 +337,7 @@ void ActorGiant::tick() {
   bVar11 = iVar3 != 0;
   if (*(char *)(uintptr_t)((int)((uintptr_t)this) + iRam00cfab64) == '\0') {
     if (bVar11) {
-      stub_GameEventQue_postBossState(**(uint32_t **)(uintptr_t)(iVar9 + iRam00cfaf1c), *(uint32_t *)(uintptr_t)fld_0x328_u32(), 0xfffffffe);
+      ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar9 + iRam00cfaf1c)))->postBossState((int)(*(uint32_t *)(uintptr_t)fld_0x328_u32()),(int)(0xfffffffe));
       iVar3 = iRam00cfaf30;
       fld_0x2d4_u32() = iRam00cfaf30;
       *(uint8_t *)(uintptr_t)((int)((uintptr_t)this) + iVar1) = 1;
@@ -342,7 +348,7 @@ LAB_00cfa960:
   }
   else {
     if (!bVar11) {
-      stub_GameEventQue_postBossState(**(uint32_t **)(uintptr_t)(iVar9 + iRam00cfaf1c), *(uint32_t *)(uintptr_t)fld_0x328_u32(), 0xffffffff);
+      ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar9 + iRam00cfaf1c)))->postBossState((int)(*(uint32_t *)(uintptr_t)fld_0x328_u32()),(int)(0xffffffff));
       goto LAB_00cfa960;
     }
     iVar3 = fld_0x2d4_u32();
@@ -355,7 +361,7 @@ LAB_00cfa86e:
       uVar4 = **(uint32_t **)(uintptr_t)(iVar9 + iRam00cfab68);
       uVar7 = *(uint32_t *)(uintptr_t)fld_0x328_u32();
       uVar2 = ((int32_t)__asf(*(uint32_t *)(uintptr_t)(iVar5 + 8)));
-      stub_GameEventQue_postBossState(uVar4, uVar7, uVar2);
+      ((GameEventQue*)(uintptr_t)(uVar4))->postBossState((int)(uVar7),(int)(uVar2));
     }
   }
   iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)fld_0x90_u32() + 8)))());
@@ -416,11 +422,11 @@ LAB_00cfa86e:
     }
     iVar1 = *(int *)(uintptr_t)(fld_0x328_u32() + 0x140);
     uVar4 = ClientActor::getPosition();
-    iVar1 = stub_ClientActorMgr_selectNearPlayer(uVar2, uVar4, iVar1 * 100, 0, 0);
+    iVar1 = ((ClientActorMgr*)(uintptr_t)(uVar2))->selectNearPlayer((uintptr_t)(uVar4),(int)(iVar1 * 100),(uintptr_t)(0),(uintptr_t)(0));
     if (iVar1 == 0) {
     }
     setAIState(0xe);
-    stub_GameEventQue_postGameDialogue(**(uint32_t **)(uintptr_t)(iVar9 + iRam00cfab68), uRam00cfab70);
+    ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar9 + iRam00cfab68)))->postGameDialogue((int)(uRam00cfab70));
   }
   if (iVar1 == 1) {
     iVar1 = fld_0x2ac_u32();
@@ -725,8 +731,8 @@ joined_r0x00cf7756:
   }
   uVar10 = **(uint32_t **)(uintptr_t)(iVar7 + iRam00cf796c);
   uVar4 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)fld_0x90_u32() + 0xac)))());
-  stub_WorldManager_removeBossPoint(uVar10, uVar4);
-  stub_ActorLocoMotion_onDie(fld_0xa8_u32());
+  ((WorldManager*)(uintptr_t)(uVar10))->removeBossPoint((int)(uVar4));
+  ((ActorLocoMotion*)(uintptr_t)(fld_0xa8_u32()))->onDie();
   if ((int *)(uintptr_t)fld_0xb0_u32() != (int *)(uintptr_t)0x0) {
     ((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)fld_0xb0_u32() + 0x14)))();
   }
@@ -737,8 +743,8 @@ joined_r0x00cf7756:
   stub_EffectManager_playSound_2(uVar4, uVar10, **(uint32_t **)(uintptr_t)(iVar7 + iRam00cf7970), 0x3f800000, 0x3f800000, 6, 0xffffffff);
   if (*(char *)(uintptr_t)((int)((uintptr_t)this) + iRam00cf7974) != '\0') {
     puVar8 = (decltype(puVar8))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar7 + iRam00cf7978));
-    stub_GameEventQue_postGameDialogue(*puVar8, uRam00cf797c);
-    stub_GameEventQue_postBossState(*puVar8, *(uint32_t *)(uintptr_t)fld_0x328_u32(), 0xffffffff);
+    ((GameEventQue*)(uintptr_t)(*puVar8))->postGameDialogue((int)(uRam00cf797c));
+    ((GameEventQue*)(uintptr_t)(*puVar8))->postBossState((int)(*(uint32_t *)(uintptr_t)fld_0x328_u32()),(int)(0xffffffff));
   }
 }
 
@@ -867,7 +873,7 @@ void ActorGiant::init(int n1) {
   iVar1 = (uintptr_t)::operator new(0x31c);
   fld_0x70_u32() = iVar1;
   stub_ClientMob_initMobBody(iVar1, fld_0x328_u32(), 0);
-  stub_ActorBody_setNeedUpdateAnim(fld_0x70_u32(), 0);
+  ((ActorBody*)(uintptr_t)(fld_0x70_u32()))->setNeedUpdateAnim((bool)(0));
   *(uint8_t *)(uintptr_t)(fld_0x70_u32() + 0x234) = 1;
   stub_ActorBody_playMotion(fld_0x70_u32(), **(uint32_t **)(uintptr_t)(iRam00cf7f54 + 0xcf7eee), 0, 0);
   stub_func_0x00642460(auStack_128, 0x100, iRam00cf7f58 + 0xcf7f04, *(uint32_t *)(uintptr_t)fld_0x328_u32());
@@ -1449,7 +1455,7 @@ void ActorGiant::tickAttackGround() {
       if (iVar4 != 0) {
         stub_func_0x0064240c(auStack_5c, 0, 0x3c);
         uStack_58 = __fb((float)(int32_t)__w32((int)*(short *)(uintptr_t)(fld_0x328_u32() + 0x116)));
-        iVar4 = stub_World_isExtremityMode(fld_0x90_u32());
+        iVar4 = ((World*)(uintptr_t)(fld_0x90_u32()))->isExtremityMode();
         if (iVar4 != 0) {
           iVar5 = fld_0x328_u32();
           uVar2 = *(uint32_t *)(uintptr_t)(iVar5 + 0x120);
@@ -1501,7 +1507,7 @@ void ActorGiant::tickAttackAir() {
       if (iVar3 != 0) {
         stub_func_0x0064240c(auStack_5c, 0, 0x3c);
         uStack_58 = __fb((float)(int32_t)__w32((int)*(short *)(uintptr_t)(fld_0x328_u32() + 0x116)));
-        iVar3 = stub_World_isExtremityMode(fld_0x90_u32());
+        iVar3 = ((World*)(uintptr_t)(fld_0x90_u32()))->isExtremityMode();
         if (iVar3 != 0) {
           iVar4 = fld_0x328_u32();
           uVar5 = *(uint32_t *)(uintptr_t)(iVar4 + 0x120);
@@ -1675,7 +1681,7 @@ LAB_00cf9568:
     *piStack_5c = __b_p1;
     piVar10 = (decltype(piVar10))(uintptr_t)(piStack_5c + 1);
   }
-  iVar1 = stub_World_isExtremityMode(fld_0x90_u32());
+  iVar1 = ((World*)(uintptr_t)(fld_0x90_u32()))->isExtremityMode();
   if (iVar1 != 0) {
     iStack_68 = *(uint32_t *)(uintptr_t)(fld_0x328_i32() + 0x120);
     iVar1 = (__asf(iStack_68) > __asf(0));
@@ -1822,7 +1828,7 @@ void ActorGiant::tickAttackRockwave(int n1, bool b2) {
     setTransformState(iVar5 + 1);
     ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x2ac)))(this,0x42,0,0x7f);
     ((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x124)))(this,**(uint32_t **)(uintptr_t)(iVar3 + iRam00cf9a14),1);
-    stub_GameEventQue_postGameDialogue(**(uint32_t **)(uintptr_t)(iVar3 + iRam00cf9a18), 0x3f8);
+    ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar3 + iRam00cf9a18)))->postGameDialogue((int)(0x3f8));
     goto LAB_00cf98e6;
   }
   iVar4 = fld_0x310_u32();
@@ -1974,7 +1980,7 @@ int ActorGiant::findPlayerToAttack() {
   uVar2 = ClientActor::getPosition();
   __fb(__asf(*(uint32_t *)(uintptr_t)(fld_0x328_i32() + 0x144)) * __asf(uRam00cf9d3c));
   uVar3 = __aeabi_f2iz();
-  iVar4 = stub_ClientActorMgr_selectNearPlayer(uVar1, uVar2, uVar3, 0, 0);
+  iVar4 = ((ClientActorMgr*)(uintptr_t)(uVar1))->selectNearPlayer((uintptr_t)(uVar2),(int)(uVar3),(uintptr_t)(0),(uintptr_t)(0));
   if ((iVar4 == 0) || (iVar5 = isSuitableTarget(iVar4), iVar5 == 0)) {
     iVar4 = 0;
   }
@@ -2357,13 +2363,13 @@ void ActorGiant::tickWalk(bool b1) {
     fld_0x2d0_u32() = 3;
     iStack_84 = iStack_88;
     iStack_80 = iStack_88;
-    stub_World_getActorsInBoxExclude(fld_0x90_u32(), &iStack_88, &uStack_7c, this);
+    ((World*)(uintptr_t)(fld_0x90_u32()))->getActorsInBoxExclude((uintptr_t)(&iStack_88),(uintptr_t)(&uStack_7c),(uintptr_t)(this));
     if (((iStack_84 - iStack_88 )>> 2) != 0) {
       uVar14 = 0;
       do {
         stub_func_0x0064240c(&uStack_64, 0, 0x3c);
         uStack_60 = __fb((float)(int32_t)__w32((int)*(short *)(uintptr_t)(fld_0x328_i32() + 0x116)));
-        iVar2 = stub_World_isExtremityMode(fld_0x90_u32());
+        iVar2 = ((World*)(uintptr_t)(fld_0x90_u32()))->isExtremityMode();
         if (iVar2 != 0) {
           iVar10 = fld_0x328_i32();
           uVar8 = *(uint32_t *)(uintptr_t)(iVar10 + 0x120);

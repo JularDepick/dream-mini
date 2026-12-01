@@ -1117,7 +1117,7 @@ void FontString::SetText(char const* p1)
     iVar2 = reinterpret_cast<LayoutFrame *>(this)->GetParent();
     if ((iVar2 != 0) && (piVar3 = (int *)reinterpret_cast<LayoutFrame *>(this)->GetParentFrame(), piVar3 != 0)
        ) {
-      piVar4 = (int *)stub_stub_LayoutFrame_getRootFrame();
+      piVar4 = (int *)reinterpret_cast<LayoutFrame *>((uintptr_t)piVar3)->getRootFrame();
       do {
         iVar2 = reinterpret_cast<LayoutFrame *>(piVar3)->GetParent();
         if (iVar2 == 0) {

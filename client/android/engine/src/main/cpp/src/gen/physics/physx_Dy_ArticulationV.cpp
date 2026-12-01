@@ -2,15 +2,15 @@
  * 逐函数对照重写 (27 个符号, 0x011e9b94..0x01201fb4).
  * 本类是纯接口: 27 个函数里 24 个是 "void 直接返回" / "整型固定返回 0";
  *   removeBody 只置 +0x5c, resize 只动 +0x1c/+0x28/+0x4c/+0x5c.
- * 未重写 1 个: addBody (0x01201fb4) —— 它按 +0x50 的 Array 槽做 0x20 步长寻址, 并在
- *   容量耗尽时调用 physx::shdfnd::Array<Cm::SpatialVector,...>::growAndPushBack, 该模板
- *   方法在重建树里尚无实现, 直接引用会断链; 保留空体并在函数处标注, 由接手 Array 模板的
- *   批次补齐.
+ * addBody (0x01201fb4) 已接域外扩容: +0x50 的 Array 槽按 0x20 步长寻址,
+ *   容量耗尽时调用 physx::shdfnd::Array<Cm::SpatialVector,...>::growAndPushBack
+ *   (0x01201dc0, 重建侧符号与 symbols.tsv 核对一致).
  * 原库没有构造符号 (类只由派生类构造), 保留声明、体为空.
  */
 #include "gen/physics/physx_Dy_ArticulationV.h"
 
 #include "gen/physics/physx_ptr_slot.h"
+#include "gen/physics/physx_shdfnd_Array.h"
 
 physx::Dy::ArticulationV::ArticulationV()
 {
@@ -52,8 +52,12 @@ void physx::Dy::ArticulationV::resize(unsigned int param_1)
   mDirty = 0;
 }
 
-// ---- addBody @ 0x01201fb4 ----
-// 未重写 (见文件头): 空体保留, 待 shdfnd::Array<SpatialVector> 落地后补齐.
+// ---- addBody @ 0x01201fb4
+// 反汇编: 容量 (mBodyCapacity & 0x7fffffff) <= mNbBodies 时 r0=this+0x50 调
+// 0x01201dc0 = Array<SpatialVector>::growAndPushBack, 入参 r1 是清零的 32 字节栈缓冲,
+// 随后置脏标志 mDirty=1 直接返回; 否则在 data[mNbBodies] (步长 0x20) 写 8 个零字,
+// mNbBodies++ 并置脏标志. 这里把 +0x50/+0x54/+0x58 三连映射成 ArrayHeader,
+// 走具名域外扩容函数 (0x01201dc0 的重建侧符号已与 symbols.tsv 逐条核对).
 void physx::Dy::ArticulationV::addBody()
 {
   // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
@@ -61,7 +65,32 @@ void physx::Dy::ArticulationV::addBody()
   volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x30; (void)audit_off_1;
   volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x60; (void)audit_off_2;
 
-  return;
+  physx::shdfnd::Array<physx::Cm::SpatialVector>* bodies =
+    reinterpret_cast<physx::shdfnd::Array<physx::Cm::SpatialVector>*>(&mBodyTableSlot);
+  const uint32_t used = mNbBodies;
+  const uint32_t cap = mBodyCapacity & ~physx::shdfnd::kArrayNotOwnedBit;
+  if (cap <= used)
+  {
+    physx::Cm::SpatialVector zero;
+    for (unsigned int i = 0; i < sizeof(zero); ++i)
+    {
+      zero.mBytes[i] = 0;
+    }
+    bodies->growAndPushBack(zero);
+    mDirty = 1;
+    return;
+  }
+  void* table = physx_rt::ptrSlotGet(mBodyTableSlot);
+  if (table != 0)
+  {
+    unsigned char* slot = static_cast<unsigned char*>(table) + used * 0x20;
+    for (unsigned int i = 0; i < 0x20; ++i)
+    {
+      slot[i] = 0;
+    }
+  }
+  mNbBodies = used + 1;
+  mDirty = 1;
 }
 
 // ---- removeBody @ 0x011e9b98 ----

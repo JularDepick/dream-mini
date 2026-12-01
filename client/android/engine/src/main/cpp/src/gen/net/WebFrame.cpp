@@ -155,7 +155,7 @@ void WebFrame::Show()
 // ---- Hide @ 00f4aad0
 void WebFrame::Hide()
 {
-  stub_stub_Frame_Hide();
+  Frame::Hide();
   this->ShowBrowserPanel(0);
   stub_stub_Ogre_CloseMobileWebView();
   return;

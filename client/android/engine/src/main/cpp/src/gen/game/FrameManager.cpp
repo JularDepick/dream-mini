@@ -29,6 +29,7 @@
 #include "gen/game/UICursor.h"
 #include "gen/game/UIObject.h"
 #include "gen/net/WebFrame.h"
+#include "gen/render/Ogre_UIObjectFactory.h"
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -756,7 +757,7 @@ void FrameManager::DeleteFrameByName(char const* p1)
   if (((__b_p1 != 0) && (iVar1 = this->FindLayoutFrame((*(Ogre::FixedString *)(void *)ui01_zero)), iVar1 != 0)) &&
      (iVar1 = stub___dynamic_cast(iVar1,*(uint32_t *)(iRam00f1a0cc + 0xf1a0ae),
                              *(uint32_t *)(iRam00f1a0d0 + 0xf1a0b0),0,v3), iVar1 != 0)) {
-    uVar2 = stub_stub_LayoutFrame_GetParentFrame();
+    uVar2 = reinterpret_cast<LayoutFrame *>((uintptr_t)iVar1)->GetParentFrame();
     this->disRegisterFromFrameMgr((Frame *)(uintptr_t)(iVar1), (Frame *)(uintptr_t)(uVar2));
   }
   return;
@@ -1516,21 +1517,21 @@ int * FrameManager::InternalCreateUIObj(char const* p1, char const* p2)
           iVar1 = stub_stub_func_0x00642508(__b_p1,iVar5);
           if (iVar1 == 0) {
             stub_stub_func_0x018722e4(aiStack_24,iVar5,auStack_2c);
-            piVar2 = (int *)stub_stub_UIObjectFactory_createObject(aiStack_24);
+            piVar2 = (int *)Ogre::UIObjectFactory::createObject(std::string((char const *)(uintptr_t)aiStack_24));
           }
           else {
             iVar5 = iRam00f17f5c + 0xf17c78;
             iVar1 = stub_stub_func_0x00642508(__b_p1,iVar5);
             if (iVar1 == 0) {
               stub_stub_func_0x018722e4(aiStack_24,iVar5,auStack_2c);
-              piVar2 = (int *)stub_stub_UIObjectFactory_createObject(aiStack_24);
+              piVar2 = (int *)Ogre::UIObjectFactory::createObject(std::string((char const *)(uintptr_t)aiStack_24));
             }
             else {
               iVar5 = iRam00f17f60 + 0xf17c8a;
               iVar1 = stub_stub_func_0x00642508(__b_p1,iVar5);
               if (iVar1 == 0) {
                 stub_stub_func_0x018722e4(aiStack_24,iVar5,auStack_2c);
-                piVar2 = (int *)stub_stub_UIObjectFactory_createObject(aiStack_24);
+                piVar2 = (int *)Ogre::UIObjectFactory::createObject(std::string((char const *)(uintptr_t)aiStack_24));
               }
               else {
                 iVar1 = stub_stub_func_0x00642508(__b_p1,iRam00f17f64 + 0xf17c9c);
@@ -1680,7 +1681,7 @@ int * FrameManager::InternalCreateUIObj(char const* p1, char const* p2)
                   goto LAB_00f17e04;
                 }
                 stub_stub_func_0x018722e4(aiStack_24,iRam00f181a8 + 0xf17ff2,auStack_2c);
-                piVar2 = (int *)stub_stub_UIObjectFactory_createObject(aiStack_24);
+                piVar2 = (int *)Ogre::UIObjectFactory::createObject(std::string((char const *)(uintptr_t)aiStack_24));
               }
             }
           }
@@ -2102,7 +2103,7 @@ void FrameManager::Update(float f1)
         piVar1 = (int *)this->FindLayoutFrame((*(Ogre::FixedString *)(uintptr_t)(iVar9)));
         piVar2 = (int *)this->FindLayoutFrame((*(Ogre::FixedString *)(uintptr_t)(iVar14)));
         if ((((piVar2 != 0) && (piVar1 != 0)) &&
-            (iVar4 = stub_stub_LayoutFrame_IsShown(), iVar4 != 0)) &&
+            (iVar4 = reinterpret_cast<LayoutFrame *>((uintptr_t)piVar2)->IsShown(), iVar4 != 0)) &&
            (iVar4 = reinterpret_cast<LayoutFrame *>(piVar1)->IsShown(), iVar4 != 0)) {
           ((ui01_Fn)(*(void **)(*piVar2 + 0x3c)))(piVar2);
           ((ui01_Fn)(*(void **)(*piVar1 + 0x3c)))(piVar1);
@@ -2913,7 +2914,7 @@ void FrameManager::hideFrame(char const* p1)
   int iVar2;
 
   piVar1 = (int *)this->FindLayoutFrame((*(Ogre::FixedString *)(void *)ui01_zero));
-  if ((piVar1 != 0) && (iVar2 = stub_stub_LayoutFrame_IsShown(), iVar2 != 0)) {
+  if ((piVar1 != 0) && (iVar2 = reinterpret_cast<LayoutFrame *>((uintptr_t)piVar1)->IsShown(), iVar2 != 0)) {
     iVar2 = stub___dynamic_cast(piVar1,*(uint32_t *)(iRam00f19be0 + 0xf19bc0),
                            *(uint32_t *)(iRam00f19be4 + 0xf19bc2),0,v3);
     if (iVar2 != 0) {
@@ -2968,7 +2969,7 @@ void FrameManager::hidePopWin(char const* p1)
   piVar1 = (int *)this->FindLayoutFrame((*(Ogre::FixedString *)(uintptr_t)(iStack_34)));
   piVar2 = (int *)this->FindLayoutFrame((*(Ogre::FixedString *)(uintptr_t)(iStack_38)));
   if ((((piVar2 != 0) && (piVar1 != 0)) &&
-      (iVar5 = stub_stub_LayoutFrame_IsShown(), iVar5 != 0)) &&
+      (iVar5 = reinterpret_cast<LayoutFrame *>((uintptr_t)piVar2)->IsShown(), iVar5 != 0)) &&
      (iVar5 = reinterpret_cast<LayoutFrame *>(piVar1)->IsShown(), iVar5 != 0)) {
     ((ui01_Fn)(*(void **)(*piVar1 + 0x3c)))(piVar1);
     ((ui01_Fn)(*(void **)(*piVar2 + 0x3c)))(piVar2);
@@ -3325,7 +3326,7 @@ void FrameManager::showPopWin(char const* p1)
   piVar1 = (int *)this->FindLayoutFrame((*(Ogre::FixedString *)(uintptr_t)(iStack_34)));
   piVar2 = (int *)this->FindLayoutFrame((*(Ogre::FixedString *)(uintptr_t)(iStack_38)));
   if (((piVar2 != 0) && (piVar1 != 0)) &&
-     ((iVar5 = stub_stub_LayoutFrame_IsShown(), iVar5 == 0 ||
+     ((iVar5 = reinterpret_cast<LayoutFrame *>((uintptr_t)piVar2)->IsShown(), iVar5 == 0 ||
       (iVar5 = reinterpret_cast<LayoutFrame *>(piVar1)->IsShown(), iVar5 != 0)))) {
     ((ui01_Fn)(*(void **)(*piVar1 + 0x38)))(piVar1);
     ((ui01_Fn)(*(void **)(*piVar2 + 0x38)))(piVar2);

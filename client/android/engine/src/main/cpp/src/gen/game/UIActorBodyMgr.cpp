@@ -7,6 +7,10 @@
 #include "gen/game/DefManager.h"
 #include "gen/game/GameEventQue.h"
 #include "gen/game/ModEditorManager.h"
+#include "gen/render/Ogre_TextureData.h"
+#include "gen/render/Ogre_ColourValue.h"
+#include "gen/render/Ogre_CWebp.h"
+#include "gen/render/Ogre_RenderSystem.h"
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -953,7 +957,7 @@ int UIActorBodyMgr::genBodyHeadTexture(ActorBody* p1, int n2, int n3, float f4)
     if ((iVar4 != 0) &&
        (iVar4 = stub_stub_BaseObject_isKindOf(iVar1, *(uint32_t *)(iRam00a786a8 + 0xa7867c)),
        iVar4 != 0)) {
-      stub_stub_TextureData_convertToBit16Depend(iVar1, 1);
+      reinterpret_cast<Ogre::TextureData *>((uintptr_t)iVar1)->convertToBit16Depend(true);
       *(uint8_t *)(iVar1 + 0xc) = 0;
     }
     *(uint8_t *)(*piVar5 + 0x34) = 0;
@@ -996,7 +1000,7 @@ int UIActorBodyMgr::genBodyTexture(ActorBody* p1)
     if ((iVar4 != 0) &&
        (iVar4 = stub_stub_BaseObject_isKindOf(iVar1, *(uint32_t *)(iRam00a785ac + 0xa7858a)),
        iVar4 != 0)) {
-      stub_stub_TextureData_convertToBit16Depend(iVar1, 1);
+      reinterpret_cast<Ogre::TextureData *>((uintptr_t)iVar1)->convertToBit16Depend(true);
       *(uint8_t *)(iVar1 + 0xc) = 0;
     }
     *(uint8_t *)(*piVar5 + 0x34) = 0;
@@ -1018,7 +1022,10 @@ int * UIActorBodyMgr::getARCarmeaTexture(char const* p1)
   piVar1 = (int *)(uintptr_t)::operator new(0x5c);
   ((void)0);
   stub_stub_func_0x018722e4(&iStack_14,__b_p1,auStack_1c);
-  iVar2 = stub_stub_TextureData_loadFromImageFile(piVar1, &iStack_14, 1, 0);
+  {
+    _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char imageName(reinterpret_cast<char const *>(reinterpret_cast<uintptr_t>(&iStack_14) + 0x0c));
+    iVar2 = reinterpret_cast<Ogre::TextureData *>((uintptr_t)piVar1)->loadFromImageFile(imageName, 1, 0);
+  }
   if ((iStack_14 + -0xc != *(int *)(iRam00a7874c + 0xa786f6)) &&
      (iVar3 = stub_stub_func_0x018858cc(iStack_14 + -4,0xffffffff), iVar3 < 1)) {
     stub_stub_func_0x01871148(iStack_14 + -0xc,auStack_18);
@@ -1955,7 +1962,14 @@ undefined4 * UIActorBodyMgr::getScreenColor(int n1, int n2)
     uStack_20 = uStack_40;
     uStack_1c = uStack_3c;
   }
-  stub_stub_ColourValue_getHSB(&uStack_28, &uStack_34, &uStack_30, &uStack_2c);
+  {
+    Ogre::ColourValue hsb;
+    hsb.mR = *reinterpret_cast<float *>(&uStack_28);
+    hsb.mG = *reinterpret_cast<float *>(&uStack_24);
+    hsb.mB = *reinterpret_cast<float *>(&uStack_20);
+    hsb.mA = 1.0f;
+    hsb.getHSB(*reinterpret_cast<float *>(&uStack_28), *reinterpret_cast<float *>(&uStack_34), *reinterpret_cast<float *>(&uStack_30));
+  }
   uVar1 = stub___fb(ui01_asf(uStack_2c) * ui01_asf(0x3f000000));
   (*(uint32_t *)((char *)this + 0x8)) = uVar1;
   (*(uint32_t *)((char *)this + 0x0)) = uStack_34;
@@ -3889,7 +3903,7 @@ undefined4 UIActorBodyMgr::resetAvatarTexture(int n1, char const* p2)
     }
     iVar2 = stub_stub_CWebp_ARPictureHasAlpha(__b_p2, iStack_20);
     if (iVar2 != 0) {
-      stub_stub_CWebp_cropArPng2Wepb(iRam00a7a340 + 0xa7a2c6, __b_p2, 100);
+      Ogre::CWebp::cropArPng2Wepb((char const *)(uintptr_t)(iRam00a7a340 + 0xa7a2c6), (char const *)(uintptr_t)__b_p2, 100);
     }
     uVar3 = stub_stub_func_0x00642430(__b_p2);
     stub_stub_func_0x0187157c(*(int *)(iVar1 + 0x14) + 0x19c,__b_p2,uVar3);
@@ -3910,7 +3924,7 @@ void UIActorBodyMgr::setCurARCarmeraTexture(Ogre::Texture*)
 // ---- setStretchScreenState @ 00a786ac
 void UIActorBodyMgr::setStretchScreenState(bool b1)
 {
-  stub_stub_RenderSystem_SetStretchScreenState(**(uint32_t **)(iRam00a786bc + 0xa786b4));
+  reinterpret_cast<Ogre::RenderSystem *>((uintptr_t)(**(uint32_t **)(iRam00a786bc + 0xa786b4)))->SetStretchScreenState(b1);
   return;
 }
 

@@ -770,7 +770,7 @@ void SlidingFrame::Tick()
   uint32_t v1 = 0;
   uint32_t v2 = 0;
   uint32_t v3 = 0;
-  stub_stub_Frame_Tick();
+  Frame::Tick();
   if ((char)(*(uint32_t *)((char *)this + 0x1e4)) != '\0') {
     (*(uint8_t *)((char *)this + 0x1e4)) = 0;
     if (*(ui01_Fn *)((*(uint32_t *)((char *)this + 0x0)) + 0x74) != *(ui01_Fn *)(iRam00f3dcec + 0xf3dcde)) {

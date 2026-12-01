@@ -13,6 +13,7 @@
 #include "g5_stubs.h"
 #include "g5_globals.h"
 #include "ClientFlyMob.h"
+#include "gen/game/ActorBody.h"
 
 // ---- ~ClientFlyMob @ 00d75564  (_ZN12ClientFlyMobD2Ev)
 ClientFlyMob::~ClientFlyMob() {
@@ -359,7 +360,7 @@ uint32_t ClientFlyMob::init(int n1) {
 
   iVar1 = ClientMonster::init(n1);
   if (iVar1 != 0) {
-    stub_ActorBody_setNeedUpdateAnim(fld_0x70_u32(), 0);
+    ((ActorBody*)(uintptr_t)(fld_0x70_u32()))->setNeedUpdateAnim((bool)(0));
     *(uint8_t *)(uintptr_t)(uint32_t)(fld_0x70_i32() + 0x145) = 0;
     *(uint8_t *)(uintptr_t)(uint32_t)(fld_0x70_i32() + 0x1e9) = 0;
     *(uint8_t *)(uintptr_t)(uint32_t)(fld_0x70_i32() + 0x1e8) = 0;

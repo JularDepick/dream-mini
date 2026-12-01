@@ -139,7 +139,7 @@ void UICursor::BeginDrag(char const* p1, int n2, int n3, int n4)
 
   if ((*(int32_t *)((char *)this + 0x30)) <= n4) {
     if ((*(int32_t *)((char *)this + 0xc)) != 0) {
-      uVar1 = stub_stub_UIObject_GetName();
+      uVar1 = reinterpret_cast<UIObject *>((uintptr_t)(*(uint32_t *)((char *)this + 0xc)))->GetName();
       iVar2 = stub_stub_func_0x00642454(__b_p1,uVar1);
       if (iVar2 == 0) {
         return;

@@ -798,7 +798,7 @@ void Slider::CopyMembers(Slider* p1)
   if (__b_p1 != 0) {
     stub_stub_Frame_CopyMembers();
     if ((*(int32_t *)((char *)this + 0x164)) != 0) {
-      uVar1 = stub_stub_UIObject_GetName();
+      uVar1 = this->GetName();
       iVar2 = this->FindRegionsIndex((char const *)(uintptr_t)(__b_p1));
       if (iVar2 < 1) {
         iVar2 = (**(ui01_Fn *)*ui01_ptr<uint32_t *>((*(uint32_t *)((char *)this + 0x164))))();
@@ -840,7 +840,7 @@ void Slider::ExchangeBkgWithPro()
   int iStack_19c;
   int aiStack_198 [94];
 
-  uVar1 = stub_stub_UIObject_GetName();
+  uVar1 = UIObject::GetName();
   stub_stub_func_0x018722e4(&iStack_1a4,uVar1,aiStack_198);
   iVar4 = iRam00f3a7f4 + 0xf3a5cc;
   stub_stub_func_0x01871e10(&iStack_19c,&iStack_1a4);

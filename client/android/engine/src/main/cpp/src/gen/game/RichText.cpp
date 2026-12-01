@@ -404,7 +404,7 @@ void RichText::UpdateSelf(float f1)
     }
   }
   else {
-    stub_stub_Frame_UpdateSelf();
+    Frame::UpdateSelf(f1);
     uVar2 = stub___fb((float)(int32_t)ui01_w32((*(uint32_t *)((char *)this + 0x30))));
     uVar3 = stub___fb((float)(int32_t)ui01_w32((*(uint32_t *)((char *)this + 0x34))));
     uVar4 = stub___fb((float)(int32_t)ui01_w32((*(uint32_t *)((char *)this + 0x38))));

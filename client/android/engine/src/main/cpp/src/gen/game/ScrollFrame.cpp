@@ -269,7 +269,7 @@ void ScrollFrame::FindFrameOnPoint(int n1, int n2, _cg_tmpl_std_vector_Frame_std
   uint32_t uVar2;
 
   uVar2 = __b_p3;
-  iVar1 = stub_stub_LayoutFrame_PointInLayoutFrame();
+  iVar1 = LayoutFrame::PointInLayoutFrame(n1, n2);
   if (iVar1 != 0) {
     reinterpret_cast<Frame *>(this)->FindFrameOnPoint(n1, n2, (*(_cg_tmpl_std_vector_Frame_std_allocator_Frame *)(uintptr_t)(__b_p3)));
   }

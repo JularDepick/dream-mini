@@ -148,7 +148,7 @@ undefined4 BlockPhotoFrame::onTrigger(World* p1, WCoord const& p2, DirectionType
       stub_stub_ClientPlayer_getBackPack(__b_p4);
       iVar6 = stub_stub_BackPack_getShortcutStartIndex();
       uVar4 = reinterpret_cast<BackPack *>(uVar4)->index2Grid(iVar5 + iVar6);
-      iVar5 = stub_stub_BackPackGrid_isEmpty();
+      iVar5 = reinterpret_cast<BackPackGrid *>((uintptr_t)uVar4)->isEmpty();
       if (iVar5 == 0) {
         piVar2 = *(int **)(iRam006d1cd8 + 0x6d1c9c);
         iVar5 = *piVar2;

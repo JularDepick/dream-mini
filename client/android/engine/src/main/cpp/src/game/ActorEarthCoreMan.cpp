@@ -18,6 +18,9 @@
 #include "g12_globals.h"
 #include "ActorEarthCoreMan.h"
 #include "ClientPlayer.h"
+#include "game/ClientActor.h"
+#include "game/ClientActorMgr.h"
+#include "game/World.h"
 
 static_assert(sizeof(ActorEarthCoreMan) >= 752, "ActorEarthCoreMan 对象体需覆盖原库 752 字节");
 
@@ -300,7 +303,7 @@ void ActorEarthCoreMan::tick() {
   else {
     iVar1 = __dynamic_cast(piVar2, *(uint32_t *)(uintptr_t)(iVar9 + iRam00cef314), *(uint32_t *)(uintptr_t)(iVar9 + iRam00cef318), 0);
     if ((iVar1 == 0) || (iVar9 = shouldAttackPlayer(iVar1), iVar9 == 0)) {
-      uVar10 = stub_ClientActor_getSquareDistToActor(piVar2, this);
+      uVar10 = ((ClientActor*)(uintptr_t)(piVar2))->getSquareDistToActor((uintptr_t)(this));
       iVar1 = __aeabi_dcmpgt((int)(uintptr_t)uVar10, (int)((uint64_t)uVar10 >> 0x20),uRam00cef308,uRam00cef30c)
       ;
       if ((iVar1 == 0) ||
@@ -308,7 +311,7 @@ void ActorEarthCoreMan::tick() {
           (iVar1 = (teleportToActor((uintptr_t)(piVar2)), 0), iVar1 == 0)))) goto LAB_00cef1c6;
     }
     else {
-      uVar10 = stub_ClientActor_getSquareDistToActor(iVar1, this);
+      uVar10 = ((ClientActor*)(uintptr_t)(iVar1))->getSquareDistToActor((uintptr_t)(this));
       iVar1 = __aeabi_dcmplt((int)(uintptr_t)uVar10, (int)((uint64_t)uVar10 >> 0x20),uRam00cef308,uRam00cef30c)
       ;
       if ((iVar1 != 0) && (iVar1 = GenRandomInt(3), iVar1 == 0)) {
@@ -493,7 +496,7 @@ int ActorEarthCoreMan::findPlayerToAttack() {
     iVar4 = (*pcVar3)();
   }
   uVar1 = ClientActor::getPosition();
-  iVar4 = stub_ClientActorMgr_selectNearPlayer(iVar4, uVar1, 0x1900, 0, 0);
+  iVar4 = ((ClientActorMgr*)(uintptr_t)(iVar4))->selectNearPlayer((uintptr_t)(uVar1),(int)(0x1900),(uintptr_t)(0),(uintptr_t)(0));
   if (iVar4 != 0) {
     iVar2 = shouldAttackPlayer(iVar4);
     if (iVar2 != 0) {
@@ -566,7 +569,7 @@ int ActorEarthCoreMan::teleportTo(uintptr_t p1) {
   iStack_5c = iStack_5c + (((iVar7 + iStack_5c * -100 )>> 0x1f));
   iStack_64 = iVar1 + (((iVar6 + iVar1 * -100 )>> 0x1f));
   iStack_60 = iVar2 + (((iVar2 * -100 + iVar4 )>> 0x1f));
-  iVar1 = stub_World_blockExists(fld_0x90_u32(), &iStack_64);
+  iVar1 = ((World*)(uintptr_t)(fld_0x90_u32()))->blockExists((uintptr_t)(&iStack_64));
   if (iVar1 != 0) {
     for (; 0 < iStack_60; iStack_60 = iStack_60 + -1) {
       iVar1 = *(int *)(uintptr_t)(iRam00cee908 + 0xcee7b4);

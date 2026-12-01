@@ -101,7 +101,7 @@ void SafeEditBox::onLostFocus()
 // ---- GetPassWord @ 00f06310
 void SafeEditBox::GetPassWord()
 {
-  stub_stub_EditBox_GetPassWord();
+  EditBox::GetPassWord();
   return;
 }
 

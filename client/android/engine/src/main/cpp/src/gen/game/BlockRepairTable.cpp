@@ -264,7 +264,7 @@ void BlockRepairTable::onBlockPlacedBy(World* p1, WCoord const& p2, ClientPlayer
   uintptr_t __b_p3 = (uintptr_t)p3;
   uint32_t uVar1;
 
-  uVar1 = stub_stub_ClientActor_getCurPlaceDir(__b_p3);
+  uVar1 = reinterpret_cast<ClientActor *>((uintptr_t)__b_p3)->getCurPlaceDir();
   ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x50)))(__b_p1,__b_p2,uVar1,3);
   return;
 }

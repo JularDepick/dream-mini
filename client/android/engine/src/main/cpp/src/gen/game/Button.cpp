@@ -255,7 +255,7 @@ void Button::UpdateSelf(float f1)
   uint32_t uVar5;
 
   if ((*(int8_t *)((char *)this + 0x29)) != '\0') {
-    stub_stub_Frame_UpdateSelf();
+    Frame::UpdateSelf(f1);
     if ((*(int32_t *)((char *)this + 0xe0)) << 0x1e < 0) {
       uVar5 = (*(uint32_t *)((char *)this + 0x1b8));
       uVar1 = stub___fb(ui01_asf(__v_f1) + ui01_asf(uVar5));
@@ -461,7 +461,7 @@ LAB_00f74c58:
     stub_stub_func_0x01871e84(__b_p1 + 0x1cc,((uintptr_t)this) + 0x1cc);
     *(uint8_t *)(__b_p1 + 0x19f) = (*(uint32_t *)((char *)this + 0x19f));
     if ((*(int32_t *)((char *)this + 0x1c8)) != 0) {
-      uVar2 = stub_stub_UIObject_GetName();
+      uVar2 = reinterpret_cast<UIObject *>((uintptr_t)(*(uint32_t *)((char *)this + 0x188)))->GetName();
       uVar2 = reinterpret_cast<Frame *>(__b_p1)->GetChildFrame((char const *)(uintptr_t)(uVar2));
       *(uint32_t *)(__b_p1 + 0x1c8) = uVar2;
     }
@@ -949,7 +949,7 @@ int Button::GetText()
     iVar1 = iRam00f74dc4 + 0xf74dc4;
   }
   else {
-    iVar1 = stub_stub_FontString_GetText();
+    iVar1 = reinterpret_cast<FontString *>((uintptr_t)(*(uint32_t *)((char *)this + 0x188)))->GetText();
   }
   return (int)(iVar1);
 }
@@ -1025,7 +1025,7 @@ void Button::OnMouseUp(int n1, int n2, int n3, int n4, int n5)
   uVar3 = (*(uint32_t *)((char *)this + 0xe0));
   if (((uVar3 & 8) == 0) && ((uVar3 & 2) != 0)) {
     (*(uint32_t *)((char *)this + 0xe0)) = uVar3 & 0xfffffffd;
-    iVar1 = stub_stub_LayoutFrame_IsShown();
+    iVar1 = LayoutFrame::IsShown();
     if (iVar1 == 0) {
       this->DisHighlight();
     }
@@ -1088,7 +1088,7 @@ void Button::ReplaceStateRegion(int n1, Texture* p2)
     reinterpret_cast<Frame *>(this)->AddTexture((*(DRAWLAYER_T *)(uintptr_t)(2)), (Texture *)(uintptr_t)(__b_p2));
   }
   else {
-    iVar1 = stub_stub_Frame_findDrawRegionIndex();
+    iVar1 = this->findDrawRegionIndex((LayoutFrame *)(uintptr_t)(*(uint32_t *)((char *)this + 0x188)));
     piVar2 = *(int **)(iVar4 + 0x164);
     iVar3 = piVar2[6];
     piVar2[6] = iVar3 + -1;
@@ -1331,7 +1331,7 @@ LAB_00f77b1e:
 void Button::SetTextColor(int n1, int n2, int n3)
 {
   if ((*(int32_t *)((char *)this + 0x188)) != 0) {
-    stub_stub_FontString_SetTextColor();
+    reinterpret_cast<FontString *>((uintptr_t)(*(uint32_t *)((char *)this + 0x188)))->SetTextColor(n1, n2, n3);
   }
   return;
 }

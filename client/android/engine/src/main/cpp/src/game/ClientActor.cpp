@@ -6,6 +6,13 @@
 #include "World.h"
 #include "ClientActor.h"
 #include "ca_globals.h"
+#include "game/ActorLocoMotion.h"
+#include "game/ClientActorMgr.h"
+#include "game/ClientManager.h"
+#include "game/ObserverEvent.h"
+#include "game/WorldManager.h"
+#include "gen/game/ActorBody.h"
+#include "gen/game/BackPackGrid.h"
 
 // ---- save @ 虚表槽 0  (_ZN11ClientActor4saveEm)
 // 头里标为纯虚(原库 vt[0] 是 __cxa_pure_virtual), 但 ClientActorProjectile::save 用
@@ -2080,7 +2087,7 @@ void ClientActor::enterWorld(uintptr_t p1) {
     fld_0x1c_u32() = iVar4;
     fld_0x20_u32() = iVar4 + -1;
     if (fld_0xa8_u32() != 0) {
-      stub_ActorLocoMotion_onEnterWorld(fld_0xa8_u32(), __b_p1);
+      ((ActorLocoMotion*)(uintptr_t)(fld_0xa8_u32()))->onEnterWorld((uintptr_t)(__b_p1));
     }
     if (fld_0x70_u32() != 0) {
       stub_ActorBody_onEnterWorld(fld_0x70_u32(), __b_p1);
@@ -2774,7 +2781,7 @@ void ClientActor::playAvatarParticles(int n1, int n2, uintptr_t p3, bool b4, uin
     stub_func_0x00642448(puVar2,iRam00d513c4 + 0xd5133c,n1,n1);
     puVar3 = &uStack0000010c + iVar7;
     stub_func_0x0064240c(puVar3,0,0x200);
-    uVar8 = stub_ClientManager_getDataDir(**(uint32_t **)(iRam00d513c8 + 0xd51358));
+    uVar8 = ((ClientManager*)(uintptr_t)(**(uint32_t **)(iRam00d513c8 + 0xd51358)))->getDataDir();
     *(uint32_t *)(abStack_7ffffffe + iVar6) = n1;
     stub_func_0x00642460(puVar3,0x200,iRam00d513cc + 0xd5136a,uVar8);
     uVar8 = ((FnPtr_t)(*(void **)(*__ptr<int *>(fld_0x90_u32()) + 0x20)))();
@@ -3032,7 +3039,7 @@ void ClientActor::dropSpecialLetterItem(int n1, int n2, uint64_t o3) {
     iStack_2c = (iVar3 - iVar1) + iStack_2c;
     uVar2 = ((FnPtr_t)(*(void **)(*__ptr<int *>(fld_0x90_u32()) + 0xa8)))();
     stub_func_0x01871e10(&iStack_38,__b_o3);
-    stub_ClientActorMgr_spawnSpecialLetterItem(uVar2, &iStack_34, n1, n2, 0, &iStack_38);
+    ((ClientActorMgr*)(uintptr_t)(uVar2))->spawnSpecialLetterItem((uintptr_t)(&iStack_34),(int)(n1),(int)(n2),(int)(0),(uint64_t)(&iStack_38));
     if ((iStack_38 + -0xc != *(int *)(iRam00d517d4 + 0xd51790)) &&
        (iVar3 = stub_func_0x018858cc(iStack_38 + -4,0xffffffff), iVar3 < 1)) {
       stub_func_0x01871148(iStack_38 + -0xc,auStack_3c);
@@ -3051,7 +3058,7 @@ void ClientActor::dropItem(uintptr_t p1) {
   int iStack_28;
   int iStack_24;
 
-  if ((((__b_p1 != 0) && (iVar1 = stub_BackPackGrid_isEmpty(__b_p1), iVar1 == 0)) &&
+  if ((((__b_p1 != 0) && (iVar1 = ((BackPackGrid*)(uintptr_t)(__b_p1))->isEmpty(), iVar1 == 0)) &&
       (iVar1 = fld_0xa8_i32(), iVar1 != 0)) && (fld_0x90_i32() != 0)) {
     iStack_2c = *(int *)(iVar1 + 0x3c);
     iStack_24 = *(int *)(iVar1 + 0x44);
@@ -3080,7 +3087,7 @@ void ClientActor::dropItemToward(uintptr_t p1, uintptr_t p2) {
   int iStack_20;
   int iStack_1c;
 
-  if ((((__b_p1 != 0) && (iVar1 = stub_BackPackGrid_isEmpty(__b_p1), iVar1 == 0)) &&
+  if ((((__b_p1 != 0) && (iVar1 = ((BackPackGrid*)(uintptr_t)(__b_p1))->isEmpty(), iVar1 == 0)) &&
       (iVar1 = fld_0xa8_i32(), iVar1 != 0)) && (fld_0x90_i32() != 0)) {
     iStack_24 = *(int *)(iVar1 + 0x3c);
     iStack_1c = *(int *)(iVar1 + 0x44);
@@ -3403,7 +3410,7 @@ uint32_t * ClientActor::getRiddenBindPos(uintptr_t p1) {
   uint64_t uVar11;
 
   if (((*(int *)(__b_p1 + 0x70) == 0) || (iVar1 = stub_ActorBody_getEntity(), iVar1 == 0)) ||
-     (iVar1 = stub_ActorBody_getEntity(*(uint32_t *)(__b_p1 + 0x70)), *(int *)(iVar1 + 0x184) == 0))
+     (iVar1 = ((ActorBody*)(uintptr_t)(*(uint32_t *)(__b_p1 + 0x70)))->getEntity(), *(int *)(iVar1 + 0x184) == 0))
   {
     iVar1 = *(int *)(__b_p1 + 0xa8);
     if (iVar1 == 0) {
@@ -3703,7 +3710,7 @@ int ClientActor::mountActor(ClientActor *p1, bool b2, int n3) {
     return 0;
   }
   if ((**(int **)(iVar8 + iRam00d522a8) != 0) &&
-     (iVar4 = stub_WorldManager_getPlayerPermit(**(int **)(iVar8 + iRam00d522a8), 4, 0xffffffff),
+     (iVar4 = ((WorldManager*)(uintptr_t)(**(int **)(iVar8 + iRam00d522a8)))->getPlayerPermit((int)(4),(int)(0xffffffff)),
      iVar4 == 0)) {
     return 0;
   }
@@ -4665,7 +4672,7 @@ void ClientActor::PlayMotionOnTrigger(uintptr_t v1, uintptr_t p2, int64_t v3, ui
       iVar3 = *(int *)(iVar2 + iRam00d53278);
       aiStack_1f0[0] = iVar3 + 8;
       stub_ObserverEvent_SetData_EventObj(aiStack_1f0, extraout_r1_00, v4, v5);
-      stub_ObserverEvent_SetData_Effect(aiStack_1f0, uVar4);
+      ((ObserverEvent*)(uintptr_t)(aiStack_1f0))->SetData_Effect((int)(uVar4));
       stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)(iVar2 + iRam00d5327c), iRam00d53284 + 0xd53212, aiStack_1f0);
     }
     else if (__b_v1 == 6) {
@@ -4674,7 +4681,7 @@ void ClientActor::PlayMotionOnTrigger(uintptr_t v1, uintptr_t p2, int64_t v3, ui
       iVar3 = *(int *)(iVar2 + iRam00d53278);
       aiStack_1f0[0] = iVar3 + 8;
       stub_ObserverEvent_SetData_EventObj(aiStack_1f0, extraout_r1_01, v4, v5);
-      stub_ObserverEvent_SetData_Effect(aiStack_1f0, uVar4);
+      ((ObserverEvent*)(uintptr_t)(aiStack_1f0))->SetData_Effect((int)(uVar4));
       stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)(iVar2 + iRam00d5327c), iRam00d53288 + 0xd5324a, aiStack_1f0);
     }
     else {
@@ -4686,7 +4693,7 @@ void ClientActor::PlayMotionOnTrigger(uintptr_t v1, uintptr_t p2, int64_t v3, ui
       iVar3 = *(int *)(iVar2 + iRam00d53278);
       aiStack_1f0[0] = iVar3 + 8;
       stub_ObserverEvent_SetData_EventObj(aiStack_1f0, extraout_r1, v4, v5);
-      stub_ObserverEvent_SetData_Effect(aiStack_1f0, uVar4);
+      ((ObserverEvent*)(uintptr_t)(aiStack_1f0))->SetData_Effect((int)(uVar4));
       stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)(iVar2 + iRam00d5327c), iRam00d53280 + 0xd531d0, aiStack_1f0);
     }
     aiStack_1f0[0] = iVar3 + 8;
@@ -4740,9 +4747,9 @@ void ClientActor::onDie() {
     aiStack_1d0[0] = iVar2 + 8;
     stub_ObserverEvent_SetData_EventObj(aiStack_1d0, iVar2, iVar6, iVar8);
     stub_ObserverEvent_SetData_ToObj(aiStack_1d0, extraout_r1, iVar4, iVar5);
-    stub_ObserverEvent_SetData_Hurt(aiStack_1d0, 0);
+    ((ObserverEvent*)(uintptr_t)(aiStack_1d0))->SetData_Hurt((int)(0));
     uVar3 = this->getDefID();
-    stub_ObserverEvent_SetData_Actor(aiStack_1d0, uVar3);
+    ((ObserverEvent*)(uintptr_t)(aiStack_1d0))->SetData_Actor((int)(uVar3));
     puVar7 = *(uint32_t **)(iRam00d53514 + 0xd53420);
     stub_ObserverEventManager_OnTriggerEvent(*puVar7, iRam00d53518 + 0xd53424, aiStack_1d0);
     piVar1 = (int *)getBeHurtTarget();
@@ -4755,14 +4762,14 @@ void ClientActor::onDie() {
       aiStack_f8[0] = iVar2 + 8;
       stub_ObserverEvent_SetData_EventObj(aiStack_f8, extraout_r1_00, iVar5, iVar8);
       stub_ObserverEvent_SetData_ToObj(aiStack_f8, extraout_r1_01, iVar4, iVar6);
-      stub_ObserverEvent_SetData_Hurt(aiStack_f8, 0);
+      ((ObserverEvent*)(uintptr_t)(aiStack_f8))->SetData_Hurt((int)(0));
       uVar3 = ((FnPtr_t)(*(void **)(*piVar1 + 0x240)))(piVar1);
-      stub_ObserverEvent_SetData_Actor(aiStack_f8, uVar3);
+      ((ObserverEvent*)(uintptr_t)(aiStack_f8))->SetData_Actor((int)(uVar3));
       ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x140)))(this);
       iVar4 = isTriggerCreatureType();
       if (iVar4 != 0) {
         uVar3 = ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x140)))(this);
-        stub_ObserverEvent_SetData_TargetActorID(aiStack_f8, uVar3);
+        ((ObserverEvent*)(uintptr_t)(aiStack_f8))->SetData_TargetActorID((int)(uVar3));
       }
       stub_ObserverEventManager_OnTriggerEvent(*puVar7, iRam00d5351c + 0xd534a6, aiStack_f8);
       aiStack_f8[0] = iVar2 + 8;
@@ -4808,9 +4815,9 @@ void ClientActor::ActorCreateOnTrigger(int n1, int n2) {
     aiStack_e8[0] = iVar1 + 8;
     stub_ObserverEvent_SetData_EventObj(aiStack_e8, extraout_r1, (int)uVar4, (int)((uint64_t)uVar4 >> 0x20));
     stub_ObserverEvent_SetData_ToObj(aiStack_e8, extraout_r1_00, 0xffffffff, 0xffffffff);
-    stub_ObserverEvent_SetData_Hurt(aiStack_e8, 0);
+    ((ObserverEvent*)(uintptr_t)(aiStack_e8))->SetData_Hurt((int)(0));
     uVar2 = this->getDefID();
-    stub_ObserverEvent_SetData_Actor(aiStack_e8, uVar2);
+    ((ObserverEvent*)(uintptr_t)(aiStack_e8))->SetData_Actor((int)(uVar2));
     stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)(iRam00d535bc + 0xd53594), iRam00d535c0 + 0xd53598, aiStack_e8);
     aiStack_e8[0] = iVar1 + 8;
     stub_ObserverEvent_ObserverEvent(aiStack_e8);
@@ -4866,14 +4873,14 @@ void ClientActor::ActorDamageOnTrigger(uintptr_t p1, int n2, int n3) {
       aiStack_1d8[0] = iVar7 + 8;
       stub_ObserverEvent_SetData_EventObj(aiStack_1d8, extraout_r1_03, iVar2, iVar6);
       stub_ObserverEvent_SetData_ToObj(aiStack_1d8, extraout_r1_04, iVar1, iVar5);
-      stub_ObserverEvent_SetData_Hurt(aiStack_1d8, 0);
+      ((ObserverEvent*)(uintptr_t)(aiStack_1d8))->SetData_Hurt((int)(0));
       uVar4 = ((ClientActor *)__b_p1)->getDefID();
-      stub_ObserverEvent_SetData_Actor(aiStack_1d8, uVar4);
+      ((ObserverEvent*)(uintptr_t)(aiStack_1d8))->SetData_Actor((int)(uVar4));
       ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x140)))(this);
       iVar1 = isTriggerCreatureType();
       if (iVar1 != 0) {
         uVar4 = this->getDefID();
-        stub_ObserverEvent_SetData_TargetActorID(aiStack_1d8, uVar4);
+        ((ObserverEvent*)(uintptr_t)(aiStack_1d8))->SetData_TargetActorID((int)(uVar4));
       }
       puVar9 = *(uint32_t **)(iVar8 + iRam00d53914);
       stub_ObserverEventManager_OnTriggerEvent(*puVar9, iRam00d53920 + 0xd5383e, aiStack_1d8);
@@ -4885,14 +4892,14 @@ void ClientActor::ActorDamageOnTrigger(uintptr_t p1, int n2, int n3) {
       aiStack_100[0] = iVar7 + 8;
       stub_ObserverEvent_SetData_EventObj(aiStack_100, extraout_r1_05, iVar1, iVar5);
       stub_ObserverEvent_SetData_ToObj(aiStack_100, extraout_r1_06, iVar8, iVar2);
-      stub_ObserverEvent_SetData_Hurt(aiStack_100, n2);
+      ((ObserverEvent*)(uintptr_t)(aiStack_100))->SetData_Hurt((int)(n2));
       uVar4 = ((ClientActor *)__b_p1)->getDefID();
-      stub_ObserverEvent_SetData_Actor(aiStack_100, uVar4);
+      ((ObserverEvent*)(uintptr_t)(aiStack_100))->SetData_Actor((int)(uVar4));
       ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x140)))(this);
       iVar8 = isTriggerCreatureType();
       if (iVar8 != 0) {
         uVar4 = this->getDefID();
-        stub_ObserverEvent_SetData_TargetActorID(aiStack_100, uVar4);
+        ((ObserverEvent*)(uintptr_t)(aiStack_100))->SetData_TargetActorID((int)(uVar4));
       }
       stub_ObserverEventManager_OnTriggerEvent(*puVar9, iRam00d53924 + 0xd538c8, aiStack_100);
     }
@@ -4911,14 +4918,14 @@ void ClientActor::ActorDamageOnTrigger(uintptr_t p1, int n2, int n3) {
       aiStack_1d8[0] = iVar7 + 8;
       stub_ObserverEvent_SetData_EventObj(aiStack_1d8, extraout_r1, iVar2, iVar6);
       stub_ObserverEvent_SetData_ToObj(aiStack_1d8, extraout_r1_00, iVar1, iVar5);
-      stub_ObserverEvent_SetData_Hurt(aiStack_1d8, 0);
+      ((ObserverEvent*)(uintptr_t)(aiStack_1d8))->SetData_Hurt((int)(0));
       uVar4 = ((FnPtr_t)(*(void **)(*piVar3 + 0x240)))(piVar3);
-      stub_ObserverEvent_SetData_Actor(aiStack_1d8, uVar4);
+      ((ObserverEvent*)(uintptr_t)(aiStack_1d8))->SetData_Actor((int)(uVar4));
       ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x140)))(this);
       iVar1 = isTriggerCreatureType();
       if (iVar1 != 0) {
         uVar4 = this->getDefID();
-        stub_ObserverEvent_SetData_TargetActorID(aiStack_1d8, uVar4);
+        ((ObserverEvent*)(uintptr_t)(aiStack_1d8))->SetData_TargetActorID((int)(uVar4));
       }
       puVar9 = *(uint32_t **)(iVar8 + iRam00d53914);
       stub_ObserverEventManager_OnTriggerEvent(*puVar9, iRam00d53918 + 0xd53706, aiStack_1d8);
@@ -4930,14 +4937,14 @@ void ClientActor::ActorDamageOnTrigger(uintptr_t p1, int n2, int n3) {
       aiStack_100[0] = iVar7 + 8;
       stub_ObserverEvent_SetData_EventObj(aiStack_100, extraout_r1_01, iVar1, iVar5);
       stub_ObserverEvent_SetData_ToObj(aiStack_100, extraout_r1_02, iVar8, iVar2);
-      stub_ObserverEvent_SetData_Hurt(aiStack_100, n2);
+      ((ObserverEvent*)(uintptr_t)(aiStack_100))->SetData_Hurt((int)(n2));
       uVar4 = ((FnPtr_t)(*(void **)(*piVar3 + 0x240)))(piVar3);
-      stub_ObserverEvent_SetData_Actor(aiStack_100, uVar4);
+      ((ObserverEvent*)(uintptr_t)(aiStack_100))->SetData_Actor((int)(uVar4));
       ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x140)))(this);
       iVar8 = isTriggerCreatureType();
       if (iVar8 != 0) {
         uVar4 = this->getDefID();
-        stub_ObserverEvent_SetData_TargetActorID(aiStack_100, uVar4);
+        ((ObserverEvent*)(uintptr_t)(aiStack_100))->SetData_TargetActorID((int)(uVar4));
       }
       stub_ObserverEventManager_OnTriggerEvent(*puVar9, iRam00d5391c + 0xd53790, aiStack_100);
     }
@@ -7205,14 +7212,14 @@ void ClientActor::checkCollideOnTrigger(uintptr_t p1) {
     uStack_100 = iVar2 + 8;
     stub_ObserverEvent_SetData_EventObj(&uStack_100, extraout_r1_00, iVar1, iVar7);
     stub_ObserverEvent_SetData_ToObj(&uStack_100, extraout_r1_01, uVar8, iVar10);
-    stub_ObserverEvent_SetData_Hurt(&uStack_100, 0);
+    ((ObserverEvent*)(uintptr_t)(&uStack_100))->SetData_Hurt((int)(0));
     uVar3 = this->getDefID();
-    stub_ObserverEvent_SetData_Actor(&uStack_100, uVar3);
+    ((ObserverEvent*)(uintptr_t)(&uStack_100))->SetData_Actor((int)(uVar3));
     ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0x140)))(__b_p1);
     iVar1 = isTriggerCreatureType();
     if (iVar1 != 0) {
       uVar3 = ((ClientActor *)__b_p1)->getDefID();
-      stub_ObserverEvent_SetData_TargetActorID(&uStack_100, uVar3);
+      ((ObserverEvent*)(uintptr_t)(&uStack_100))->SetData_TargetActorID((int)(uVar3));
     }
     stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)(iVar11 + iRam00d5773c), iRam00d57748 + 0xd57698, &uStack_100);
     uStack_100 = iVar2 + 8;
@@ -7227,7 +7234,7 @@ void ClientActor::checkCollideOnTrigger(uintptr_t p1) {
     uStack_100 = iVar10 + 8;
     stub_ObserverEvent_SetData_EventObj(&uStack_100, uStack_100, iVar1, iVar1 >> 0x1f);
     stub_ObserverEvent_SetData_ToObj(&uStack_100, extraout_r1, uVar8, iVar7);
-    stub_ObserverEvent_SetData_Hurt(&uStack_100, 0);
+    ((ObserverEvent*)(uintptr_t)(&uStack_100))->SetData_Hurt((int)(0));
     stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)(iVar11 + iRam00d5773c), iRam00d57740 + 0xd575dc, &uStack_100);
     uStack_100 = iVar10 + 8;
     stub_ObserverEvent_ObserverEvent(&uStack_100);
@@ -7907,7 +7914,7 @@ void ClientActor::setHeadDisplayIcon(int n1, int n2) {
       *(uint32_t *)(iVar2 + 0x15c) = 1;
     }
     else {
-      uVar1 = stub_ClientManager_getItemIcon(**(uint32_t **)(iRam00d58764 + 0xd586a2), n1, auStack_58, auStack_54, auStack_50, auStack_4c, auStack_48, auStack_44, auStack_40);
+      uVar1 = ((ClientManager*)(uintptr_t)(**(uint32_t **)(iRam00d58764 + 0xd586a2)))->getItemIcon((int)(n1),(uintptr_t)(auStack_58),(uintptr_t)(auStack_54),(uintptr_t)(auStack_50),(uintptr_t)(auStack_4c),(uintptr_t)(auStack_48),(uintptr_t)(auStack_44),(uintptr_t)(auStack_40));
       iVar2 = *(int *)(fld_0x70_i32() + 0x120);
       *(uint32_t *)(iVar2 + 0x150) = uVar1;
       *(uint32_t *)(iVar2 + 0x15c) = n2;
@@ -8094,9 +8101,9 @@ void ClientActor::beHurtOnTrigger(float f1) {
       aiStack_1d8[0] = iVar1 + 8;
       stub_ObserverEvent_SetData_EventObj(aiStack_1d8, aiStack_1d8[0], iVar7, iVar9, uVar6, iVar1);
       stub_ObserverEvent_SetData_ToObj(aiStack_1d8, extraout_r1, iVar10, iVar11);
-      stub_ObserverEvent_SetData_Hurt(aiStack_1d8, uVar3);
+      ((ObserverEvent*)(uintptr_t)(aiStack_1d8))->SetData_Hurt((int)(uVar3));
       uVar3 = this->getDefID();
-      stub_ObserverEvent_SetData_Actor(aiStack_1d8, uVar3);
+      ((ObserverEvent*)(uintptr_t)(aiStack_1d8))->SetData_Actor((int)(uVar3));
       puVar8 = *(uint32_t **)(iVar12 + iRam00d58be0);
       stub_ObserverEventManager_OnTriggerEvent(*puVar8, iRam00d58be4 + 0xd58a84, aiStack_1d8);
       iVar12 = __dynamic_cast(this,uVar6,*(uint32_t *)(iVar12 + iRam00d58be8),0,uVar6,iVar1,
@@ -8111,7 +8118,7 @@ void ClientActor::beHurtOnTrigger(float f1) {
           aiStack_100[0] = iVar1 + 8;
           stub_ObserverEvent_SetData_EventObj(aiStack_100, extraout_r1_02, iVar12, iVar7);
           stub_ObserverEvent_SetData_ToObj(aiStack_100, extraout_r1_03, 0xffffffff, 0xffffffff);
-          stub_ObserverEvent_SetData_Hurt(aiStack_100, 0);
+          ((ObserverEvent*)(uintptr_t)(aiStack_100))->SetData_Hurt((int)(0));
           stub_ObserverEventManager_OnTriggerEvent(*puVar8, iRam00d58bf0 + 0xd58b90, aiStack_100);
           aiStack_100[0] = iVar1 + 8;
           stub_ObserverEvent_ObserverEvent(aiStack_100);

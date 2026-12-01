@@ -1207,7 +1207,7 @@ void Frame::onShowOrHide()
   int iVar2;
   uint uVar3;
 
-  stub_stub_LayoutFrame_onShowOrHide();
+  LayoutFrame::onShowOrHide();
   iVar2 = (*(int32_t *)((char *)this + 0xa0));
   uVar3 = 0;
   if ((*(int32_t *)((char *)this + 0xa4)) - iVar2 >> 3 != 0) {
@@ -2247,7 +2247,7 @@ void Frame::FindFrameOnPoint(int n1, int n2, _cg_tmpl_std_vector_Frame_std_alloc
 
   if ((*(int8_t *)((char *)this + 0x29)) != '\0') {
     if (((*(int8_t *)((char *)this + 0x2a)) == '\0') &&
-       (iVar2 = stub_stub_LayoutFrame_PointInLayoutFrame(), iVar2 != 0)) {
+       (iVar2 = LayoutFrame::PointInLayoutFrame(n1, n2), iVar2 != 0)) {
       piVar3 = *(int **)(__b_p3 + 4);
       aiStack_24[0] = (int)(uintptr_t)this;
       if (piVar3 == *(int **)(__b_p3 + 8)) {
@@ -3075,7 +3075,7 @@ void Frame::MoveFrameRecursive(int n1, int n2)
   int iVar1;
   uint uVar2;
 
-  stub_stub_LayoutFrame_MoveFrameAbsrect();
+  LayoutFrame::MoveFrameAbsrect(n1, n2);
   iVar1 = (*(int32_t *)((char *)this + 0xa0));
   uVar2 = 0;
   if ((*(int32_t *)((char *)this + 0xa4)) - iVar1 >> 3 != 0) {
@@ -3345,7 +3345,7 @@ void Frame::SetFrameLevel(int n1)
 // ---- SetFrameStrataInt @ 00f0fd80
 void Frame::SetFrameStrataInt(int n1)
 {
-  stub_stub_LayoutFrame_SetFrameStrata();
+  LayoutFrame::SetFrameStrata((FRAMESTRATA_T)n1);
   return;
 }
 

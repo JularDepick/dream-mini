@@ -220,7 +220,7 @@ void ProgressBar::Draw()
     (*(int32_t *)((char *)this + 0x178)) = iVar9 + iVar6;
     (*(int32_t *)((char *)this + 0x17c)) = iVar11 + iVar1;
   }
-  iVar1 = stub_stub_LayoutFrame_GetLeft();
+  iVar1 = this->GetLeft();
   iVar6 = reinterpret_cast<LayoutFrame *>((*(uint32_t *)((char *)this + 0x164)))->GetTop();
   iVar9 = reinterpret_cast<LayoutFrame *>((*(uint32_t *)((char *)this + 0x164)))->GetRight();
   iVar11 = reinterpret_cast<LayoutFrame *>((*(uint32_t *)((char *)this + 0x164)))->GetBottom();

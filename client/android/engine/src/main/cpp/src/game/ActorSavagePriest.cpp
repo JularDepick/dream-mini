@@ -15,6 +15,9 @@
 #include "g6_stubs.h"
 #include "g6_globals.h"
 #include "ActorSavagePriest.h"
+#include "game/ActorLocoMotion.h"
+#include "game/ObserverEvent.h"
+#include "game/World.h"
 
 static_assert(sizeof(ActorSavagePriest) >= 756, "ActorSavagePriest 对象体需覆盖原库 756 字节");
 
@@ -310,7 +313,7 @@ void ActorSavagePriest::onDie() {
       aiStack_f8[0] = iVar5 + 8;
       stub_ObserverEvent_SetData_EventObj(aiStack_f8, aiStack_f8[0], iVar7, iVar9);
       stub_ObserverEvent_SetData_ToObj(aiStack_f8, extraout_r1, iVar10, iVar11);
-      stub_ObserverEvent_SetData_Hurt(aiStack_f8, 0);
+      ((ObserverEvent*)(uintptr_t)(aiStack_f8))->SetData_Hurt((int)(0));
       if ((uintptr_t)(*(FnPtr_t *)(uintptr_t)(fld_0x0_u32() + 0x240)) == (uintptr_t)(*(FnPtr_t *)(uintptr_t)(iVar13 + iRam00d14f24))) {
         if ((uint32_t *)(uintptr_t)fld_0x210_u32() == (uint32_t *)(uintptr_t)0x0) {
           uVar1 = 0;
@@ -322,7 +325,7 @@ void ActorSavagePriest::onDie() {
       else {
         uVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x240)))(this));
       }
-      stub_ObserverEvent_SetData_Actor(aiStack_f8, uVar1);
+      ((ObserverEvent*)(uintptr_t)(aiStack_f8))->SetData_Actor((int)(uVar1));
       piVar2 = (int *)(uintptr_t)ClientActor::getPosition();
       iVar12 = *piVar2;
       iVar7 = __idiv(iVar12, 100);
@@ -337,7 +340,7 @@ void ActorSavagePriest::onDie() {
       stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)(uintptr_t)(iVar13 + iRam00d14f28), iRam00d14f2c + 0xd14e6e, aiStack_f8);
       aiStack_f8[0] = iVar5 + 8;
     }
-    stub_ActorLocoMotion_onDie(fld_0xa8_u32());
+    ((ActorLocoMotion*)(uintptr_t)(fld_0xa8_u32()))->onDie();
     stub_ActorAttrib_onDie(fld_0xb0_u32());
     if ((fld_0xb0_u32() != 0) &&
        (iVar13 = __dynamic_cast(fld_0xb0_u32(), *(uint32_t *)(uintptr_t)(iVar13 + iRam00d14f30), *(uint32_t *)(uintptr_t)(iVar13 + iRam00d14f34), 0), iVar13 != 0)) {
@@ -577,7 +580,7 @@ LAB_00d14990:
           fld_0x2e0_i32() = iStack_2c * 100;
           return 1;
         }
-        iVar5 = stub_World_getTopSolidOrLiquidBlock(fld_0x90_u32(), iStack_34, iStack_2c)
+        iVar5 = ((World*)(uintptr_t)(fld_0x90_u32()))->getTopSolidOrLiquidBlock((int)(iStack_34),(int)(iStack_2c))
         ;
         if (iVar5 != -1) goto LAB_00d14990;
       }

@@ -15,6 +15,8 @@
 #include "g6_stubs.h"
 #include "g6_globals.h"
 #include "ClientHomelandLives.h"
+#include "game/ClientManager.h"
+#include "game/WorldManager.h"
 
 static_assert(sizeof(ClientHomelandLives) >= 740, "ClientHomelandLives 对象体需覆盖原库 740 字节");
 
@@ -285,9 +287,9 @@ uint32_t ClientHomelandLives::interact(uintptr_t p1, bool b2, bool b3) {
 
   iVar7 = iRam00d75ed4 + 0xd75d4c;
   piVar8 = (decltype(piVar8))(uintptr_t)(*(int **)(uintptr_t)(iVar7 + iRam00d75ed8));
-  iVar1 = stub_ClientManager_getCurGame(*piVar8);
+  iVar1 = ((ClientManager*)(uintptr_t)(*piVar8))->getCurGame();
   if (iVar1 != 0) {
-    piVar2 = (int *)(uintptr_t)stub_ClientManager_getCurGame(*piVar8);
+    piVar2 = (int *)(uintptr_t)((ClientManager*)(uintptr_t)(*piVar8))->getCurGame();
     iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 0x18)))());
     if ((iVar1 != 0) && (0 < *(int *)(uintptr_t)(**(int **)(uintptr_t)(iVar7 + iRam00d75edc) + 0xd4))) {
       iVar9 = 0;
@@ -377,7 +379,7 @@ void ClientHomelandLives::updateHomeLandLivesDropData(int n1, int64_t v2) {
     }
     if (n1 == 2) {
       if (**(int **)(uintptr_t)(iRam00d760fc + 0xd75fe2) != 0) {
-        iVar4 = stub_WorldManager_findActorByWID(**(int **)(uintptr_t)(iRam00d760fc + 0xd75fe2), piVar3, v2, v3);
+        iVar4 = ((WorldManager*)(uintptr_t)(**(int **)(uintptr_t)(iRam00d760fc + 0xd75fe2)))->findActorByWID((int64_t)(piVar3),(uintptr_t)(v2),(uintptr_t)(v3));
         if (iVar4 != 0) {
           stub_ClientActor_setNeedClear(iVar4, 0);
         }

@@ -131,7 +131,7 @@ EffectText3D::EffectText3D()
   }
   piVar1 = (int *)(*(uint32_t *)((char *)this + 0x8));
   pcVar8 = *(ui01_Fn *)(*piVar1 + 0x34);
-  uVar2 = stub_stub_World_getScene(__b_p1);
+  uVar2 = reinterpret_cast<World *>((uintptr_t)__b_p1)->getScene();
   (*pcVar8)(piVar1,uVar2,0);
   (*(uint32_t *)((char *)this + 0xc)) = n4;
   (*(uint32_t *)((char *)this + 0x10)) = 0;
@@ -194,7 +194,7 @@ EffectText3D::EffectText3D(World* p1, char const* p2, WCoord const& p3, int n4, 
   }
   piVar1 = (int *)(*(uint32_t *)((char *)this + 0x8));
   pcVar8 = *(ui01_Fn *)(*piVar1 + 0x34);
-  uVar2 = stub_stub_World_getScene(__b_p1);
+  uVar2 = reinterpret_cast<World *>((uintptr_t)__b_p1)->getScene();
   (*pcVar8)(piVar1,uVar2,0);
   (*(uint32_t *)((char *)this + 0xc)) = n4;
   (*(uint32_t *)((char *)this + 0x10)) = 0;

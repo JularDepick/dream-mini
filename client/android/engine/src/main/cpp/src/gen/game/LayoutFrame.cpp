@@ -520,7 +520,7 @@ int LayoutFrame::Save(tinyxml2::XMLElement* p1, bool b2)
   int aiStack_1bc [102];
 
   iVar12 = iRam00f23f68;
-  uVar1 = stub_stub_UIObject_GetName();
+  uVar1 = UIObject::GetName();
   iVar12 = iVar12 + 0xf23bf4;
   puVar13 = *(uint32_t **)(iVar12 + iRam00f23f6c);
   iVar2 = stub_stub_func_0x00642454(uVar1,*puVar13);
@@ -642,7 +642,7 @@ int LayoutFrame::Save(tinyxml2::XMLElement* p1, bool b2)
     stub_stub_XMLAttribute_SetAttribute_2(uVar1, pcVar10);
   }
   if ((*(int32_t *)((char *)this + 0x50)) != 0) {
-    uVar1 = stub_stub_UIObject_GetName();
+    uVar1 = UIObject::GetName();
     iVar6 = stub_stub_func_0x00642454(uVar1,*puVar13);
     if (iVar6 == 0) {
       stub_stub_func_0x00f24dc0();
@@ -1179,7 +1179,7 @@ undefined4 LayoutFrame::GetParent()
     uVar1 = 0;
   }
   else {
-    uVar1 = stub_stub_UIObject_GetName();
+    uVar1 = UIObject::GetName();
   }
   return (undefined4)(uVar1);
 }

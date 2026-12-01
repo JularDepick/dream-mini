@@ -34,6 +34,13 @@ struct PxDebugLine { unsigned char mBytes[32]; };
 struct PxDebugTriangle { unsigned char mBytes[48]; };
 struct PxDebugText { unsigned char mBytes[24]; };
 
+namespace Cm {
+/* 32 字节视图: 原库 0x01201dc0 的 0x20 步长与 addBody 的 8 字写点钉死 sizeof=32. */
+class SpatialVector { public: unsigned char mBytes[32]; };
+class SpatialVectorF { public: unsigned char mBytes[32]; };
+class SpatialVectorV { public: unsigned char mBytes[32]; };
+}
+
 namespace shdfnd {
 
 const uint32_t kArrayNotOwnedBit = 0x80000000u;

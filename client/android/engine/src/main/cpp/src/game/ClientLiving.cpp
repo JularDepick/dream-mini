@@ -11,6 +11,12 @@
 #include "cl_stubs.h"
 #include "cl_globals.h"
 #include "ClientLiving.h"
+#include "game/ActorLocoMotion.h"
+#include "game/ClientActor.h"
+#include "game/ClientManager.h"
+#include "game/DefManager.h"
+#include "game/World.h"
+#include "gen/game/LivingAttrib.h"
 
 // ---- ActorLiving @ 00d638bc  (_ZN11ActorLivingC2Ev)
 ClientLiving::ClientLiving() {
@@ -157,7 +163,7 @@ LAB_00d65168:
     uVar4 = 0;
   }
   else {
-    iVar3 = stub_ActorLocoMotion_isInsideNoOxygenBlock(fld_0xa8_u32());
+    iVar3 = ((ActorLocoMotion*)(uintptr_t)(fld_0xa8_u32()))->isInsideNoOxygenBlock();
     if (iVar3 == 0) {
       iVar7 = fld_0x4_u32();
       goto LAB_00d65168;
@@ -187,7 +193,7 @@ LAB_00d65168:
                   ((int *)(uintptr_t)fld_0xa8_u32(),uStack_34,uStack_30,uStack_2c);
       }
     }
-    iVar3 = stub_ActorLocoMotion_isInsideNoOxygenBlock(fld_0xa8_u32());
+    iVar3 = ((ActorLocoMotion*)(uintptr_t)(fld_0xa8_u32()))->isInsideNoOxygenBlock();
     if ((iVar3 != 0) && (iVar3 = isApplyOxyPack(), iVar3 == 0)) {
       if ((uVar4 < 1 - (iVar9 == 0)) &&
          (iVar3 = (__asf(*(uint32_t *)(fld_0xb0_u32() + 0x3c)) == __asf(0)), iVar3 != 0)) {
@@ -261,7 +267,7 @@ LAB_00d654b2:
       }
     }
 LAB_00d65190:
-    uVar4 = stub_ActorLocoMotion_isInsideNoOxygenBlock(fld_0xa8_u32());
+    uVar4 = ((ActorLocoMotion*)(uintptr_t)(fld_0xa8_u32()))->isInsideNoOxygenBlock();
     iVar6 = (__asf(iVar12) == __asf(0x40000000));
     if ((uVar4 <= (iVar6 != 0)) && (__idivmod(fld_0x4_u32(), 0x3c), extraout_r1_01 == 0)) {
       stub_LivingAttrib_addOxygen(fld_0xb0_u32(), 0x3f800000);
@@ -292,7 +298,7 @@ LAB_00d65190:
     }
     goto LAB_00d65234;
   }
-  iVar6 = stub_ActorLocoMotion_isInsideNoOxygenBlock(fld_0xa8_u32());
+  iVar6 = ((ActorLocoMotion*)(uintptr_t)(fld_0xa8_u32()))->isInsideNoOxygenBlock();
   if (iVar6 == 0) {
     if ((uVar4 == 0) && (iVar6 = hasActivatedFurnaceOxy(), iVar6 == 0)) {
       iVar6 = 0;
@@ -542,8 +548,8 @@ void ClientLiving::moveToPosition(uintptr_t p1, float f2, float f3, int n4) {
   uint32_t *puVar2;
 
   puVar2 = *(uint32_t **)(iRam00d6346c + 0xd633f8);
-  iVar1 = stub_ClientManager_getCurGame(*puVar2);
-  if (((iVar1 != 0) && (iVar1 = stub_ClientManager_getCurGame(*puVar2), iVar1 != 0)) &&
+  iVar1 = ((ClientManager*)(uintptr_t)(*puVar2))->getCurGame();
+  if (((iVar1 != 0) && (iVar1 = ((ClientManager*)(uintptr_t)(*puVar2))->getCurGame(), iVar1 != 0)) &&
      (iVar1 = __dynamic_cast(iVar1,*(uint32_t *)(iRam00d63470 + 0xd6341e),
                              *(uint32_t *)(iRam00d63474 + 0xd63420),0), iVar1 != 0)) {
     n4 = n4 + *(int *)(iVar1 + 0xf8);
@@ -778,11 +784,11 @@ void ClientLiving::addHPEffect(float f1) {
     return;
   }
   puVar10 = *(uint32_t **)(iVar9 + iRam00d64c20);
-  iVar2 = stub_ClientManager_getCurGame(*puVar10);
+  iVar2 = ((ClientManager*)(uintptr_t)(*puVar10))->getCurGame();
   if (iVar2 == 0) {
     return;
   }
-  piVar3 = (int *)stub_ClientManager_getCurGame(*puVar10);
+  piVar3 = (int *)((ClientManager*)(uintptr_t)(*puVar10))->getCurGame();
   iVar2 = ((FnPtr_t)(*(void **)(*piVar3 + 0x18)))();
   if (iVar2 == 0) {
     return;
@@ -802,8 +808,8 @@ void ClientLiving::addHPEffect(float f1) {
   if (iVar2 == 0) {
     return;
   }
-  stub_World_getRuleOptionID(iVar2, 0x31, &uStack_98, &uStack_94);
-  piVar4 = (int *)stub_ClientManager_getCurGame(*puVar10);
+  ((World*)(uintptr_t)(iVar2))->getRuleOptionID((int)(0x31),(uintptr_t)(&uStack_98),(uintptr_t)(&uStack_94));
+  piVar4 = (int *)((ClientManager*)(uintptr_t)(*puVar10))->getCurGame();
   piVar4 = (int *)((FnPtr_t)(*(void **)(*piVar4 + 0x38)))();
   if ((int *)(uintptr_t)this == (int *)0x0) {
     piVar11 = (int *)0x0;
@@ -830,11 +836,11 @@ LAB_00d64aea:
     bVar12 = false;
     goto LAB_00d64aee;
   }
-  iVar5 = stub_ClientManager_getCurGame(*puVar10);
+  iVar5 = ((ClientManager*)(uintptr_t)(*puVar10))->getCurGame();
   if (iVar5 == 0) {
     return;
   }
-  piVar3 = (int *)stub_ClientManager_getCurGame(*puVar10);
+  piVar3 = (int *)((ClientManager*)(uintptr_t)(*puVar10))->getCurGame();
   iVar5 = ((FnPtr_t)(*(void **)(*piVar3 + 0x18)))();
   if (iVar5 == 0) {
     return;
@@ -870,7 +876,7 @@ LAB_00d64ef6:
       bVar12 = false;
     }
     else {
-      iVar5 = stub_ClientActor_getBeHurtTarget(iVar2);
+      iVar5 = ((ClientActor*)(uintptr_t)(iVar2))->getBeHurtTarget();
       if (iVar5 == 0) {
         iStack_a4 = 0;
       }
@@ -878,7 +884,7 @@ LAB_00d64ef6:
         iStack_a4 = __dynamic_cast(iVar5,*(uint32_t *)(iVar9 + iRam00d64f78),
                                    *(uint32_t *)(iVar9 + iRam00d64f88),0);
       }
-      iVar5 = stub_ClientActor_getBeHurtTarget(iVar2);
+      iVar5 = ((ClientActor*)(uintptr_t)(iVar2))->getBeHurtTarget();
       if (iVar5 == 0) {
         piVar3 = (int *)0x0;
       }
@@ -901,7 +907,7 @@ LAB_00d64ef6:
   }
   else {
     if ((piVar11 == piVar4) ||
-       (piVar3 = (int *)stub_ClientActor_getBeHurtTarget(piVar11), piVar4 == piVar3)) {
+       (piVar3 = (int *)((ClientActor*)(uintptr_t)(piVar11))->getBeHurtTarget(), piVar4 == piVar3)) {
       bVar1 = true;
     }
     else {
@@ -933,7 +939,7 @@ LAB_00d64f6c:
     iVar8 = ((FnPtr_t)(*(void **)(*piVar4 + 0x298)))(piVar4,iVar5);
     if (iVar8 != 0) goto LAB_00d64aee;
   }
-  iVar8 = stub_ClientManager_getCurGame(*puVar10);
+  iVar8 = ((ClientManager*)(uintptr_t)(*puVar10))->getCurGame();
   if (iVar8 == 0) {
     return;
   }
@@ -1333,7 +1339,7 @@ void ClientLiving::livingHPtick() {
     }
   }
   else {
-    stub_World_getRuleOptionID(*(int *)(iVar3 + 0x90), 0x32, &uStack_20, &uStack_1c);
+    ((World*)(uintptr_t)(*(int *)(iVar3 + 0x90)))->getRuleOptionID((int)(0x32),(uintptr_t)(&uStack_20),(uintptr_t)(&uStack_1c));
     cVar5 = (char)fld_0x1fc_u32();
     if (iVar1 == 1) {
       iVar1 = (__asf(uStack_1c) == __asf(0x3f800000));
@@ -1475,7 +1481,7 @@ uint8_t ClientLiving::canActorBeSeen(uintptr_t p1) {
 
   ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0xd4)))(auStack_30,this);
   ((FnPtr_t)(*(void **)(__fldd((uintptr_t)__b_p1, 0) + 0xd4)))(auStack_24,__b_p1);
-  bVar1 = stub_World_clip(fld_0x90_u32(), auStack_30, auStack_24);
+  bVar1 = ((World*)(uintptr_t)(fld_0x90_u32()))->clip((uintptr_t)(auStack_30),(uintptr_t)(auStack_24));
   return bVar1 ^ 1;
 }
 
@@ -1631,14 +1637,14 @@ uintptr_t ClientLiving::isInsideTotem() {
   uint32_t uStack_30;
   uint32_t uStack_2c;
 
-  iVar1 = stub_LivingAttrib_isNewStatus(fld_0xb0_u32());
+  iVar1 = ((LivingAttrib*)(uintptr_t)(fld_0xb0_u32()))->isNewStatus();
   iVar9 = iRam00d6422c + 0xd63f58;
   puVar6 = *(uint32_t **)(iVar9 + iRam00d64230);
   if (iVar1 == 0) {
     iVar1 = stub_DefManager_getBuffDef(*puVar6, 0x43, 1);
   }
   else {
-    uVar5 = stub_DefManager_getRealStatusId(*puVar6, 0x43, 1);
+    uVar5 = ((DefManager*)(uintptr_t)(*puVar6))->getRealStatusId((int)(0x43),(int)(1));
     iVar1 = stub_DefManager_getStatusDef(*puVar6, uVar5);
   }
   if (iVar1 == 0) {
@@ -1668,9 +1674,9 @@ uintptr_t ClientLiving::isInsideTotem() {
   iStack_54 = iVar9;
   iStack_48 = iVar9;
   iStack_3c = iVar9;
-  iVar1 = stub_World_findAllBlock(fld_0x90_u32(), &iStack_64, &iStack_58, &iStack_4c, &iStack_40, uRam00d64238, iVar7, 0);
+  iVar1 = ((World*)(uintptr_t)(fld_0x90_u32()))->findAllBlock((uintptr_t)(&iStack_64),(uintptr_t)(&iStack_58),(uintptr_t)(&iStack_4c),(uintptr_t)(&iStack_40),(int)(uRam00d64238),(int)(iVar7),(bool)(0));
   if (((iVar1 != 0) ||
-      (iVar1 = stub_World_findAllBlock(fld_0x90_u32(), &iStack_64, &iStack_58, &iStack_4c, &iStack_40, iRam00d6423c, iVar7, 0), iVar1 != 0)) &&
+      (iVar1 = ((World*)(uintptr_t)(fld_0x90_u32()))->findAllBlock((uintptr_t)(&iStack_64),(uintptr_t)(&iStack_58),(uintptr_t)(&iStack_4c),(uintptr_t)(&iStack_40),(int)(iRam00d6423c),(int)(iVar7),(bool)(0)), iVar1 != 0)) &&
      (iVar1 = iStack_60 - iStack_64, 0 < (iVar1 >> 2) * -0x55555555)) {
     iVar9 = 0;
     uStack_6c = 1;
@@ -1688,12 +1694,12 @@ uintptr_t ClientLiving::isInsideTotem() {
         piVar4 = __ptr<int *>(fld_0x90_u32());
         if ((piVar4 != (int *)0x0) &&
            (iVar7 = ((FnPtr_t)(*(void **)(*piVar4 + 0x3c)))(piVar4,&uStack_34), iVar7 == iRam00d6423c)) {
-          iVar7 = stub_LivingAttrib_isNewStatus(fld_0xb0_u32());
+          iVar7 = ((LivingAttrib*)(uintptr_t)(fld_0xb0_u32()))->isNewStatus();
           if (iVar7 == 0) {
             iVar7 = stub_DefManager_getBuffDef(*puVar6, 0x43, 1);
           }
           else {
-            uVar5 = stub_DefManager_getRealStatusId(*puVar6, 0x43, 2);
+            uVar5 = ((DefManager*)(uintptr_t)(*puVar6))->getRealStatusId((int)(0x43),(int)(2));
             iVar7 = stub_DefManager_getStatusDef(*puVar6, uVar5);
           }
           iStack_74 = *(int *)(iVar7 + 0x28c);
@@ -1782,7 +1788,7 @@ int ClientLiving::hasActivatedFurnaceOxy() {
   iStack_54 = iVar6;
   iStack_48 = iVar6;
   iStack_3c = iVar6;
-  iStack_6c = stub_World_findAllBlock(fld_0x90_u32(), &iStack_64, &iStack_58, &iStack_4c, &iStack_40, uRam00d643b8, iVar7, 0);
+  iStack_6c = ((World*)(uintptr_t)(fld_0x90_u32()))->findAllBlock((uintptr_t)(&iStack_64),(uintptr_t)(&iStack_58),(uintptr_t)(&iStack_4c),(uintptr_t)(&iStack_40),(int)(uRam00d643b8),(int)(iVar7),(bool)(0));
   if (iStack_6c != 0) {
     iVar1 = iStack_60 - iStack_64;
     if ((iVar1 >> 2) * -0x55555555 < 1) {

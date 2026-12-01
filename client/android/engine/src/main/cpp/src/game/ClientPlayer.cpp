@@ -2,6 +2,19 @@
 #include "ClientActor.h"
 #include "ClientActorMgr.h"
 #include "gen/game/WCoord.h"   // carryActor 的按值形参 WCoord (12 字节, 寄存器 r2/r3 + 栈) 需要完整类型
+#include "game/ActorContainerMob.h"
+#include "game/ActorLocoMotion.h"
+#include "game/ClientManager.h"
+#include "game/DefManager.h"
+#include "game/GameEventQue.h"
+#include "game/ObserverEvent.h"
+#include "game/PlayerControl.h"
+#include "game/World.h"
+#include "game/WorldManager.h"
+#include "gen/game/ActorBody.h"
+#include "gen/game/BackPackGrid.h"
+#include "gen/game/LivingAttrib.h"
+#include "gen/game/PermitsManager.h"
 
 #define BASE ((ClientPlayer_base_fields *)(void *)this)
 #define SELF ((ClientPlayer_own_fields *)(void *)(&_own))
@@ -715,7 +728,7 @@ undefined4 ClientPlayer::getOxygenUseRate(void)
   uint uVar2;
   int extraout_r1 = 0;  // 待复核: 参考实现残留寄存器/栈残值, 原库该路径无确定值
   
-  iVar1 = stub_LivingAttrib_isNewStatus(BASE->f_00b0);
+  iVar1 = ((LivingAttrib*)(uintptr_t)(BASE->f_00b0))->isNewStatus();
   if (iVar1 == 0) {
     stub_LivingAttrib_getModAttrib(BASE->f_00b0,0x20);
     iVar1 = __aeabi_f2iz();
@@ -928,7 +941,7 @@ uint8_t ClientPlayer::isInvulnerable(uintptr_t p1)
   
   iVar1 = (**(code **)(intptr_t)(**(int **)((char *)param_1 + 0x90) + 0x6c))();
   if (((iVar1 == 0) && (SELF->f_01e8 == 0)) &&
-     (iVar1 = stub_ClientManager_IsCurrentUserOuterChecker(**(undefined4 **)(uintptr_t)(iRam0093991c + 0x9398de)),
+     (iVar1 = ((ClientManager*)(uintptr_t)(**(undefined4 **)(uintptr_t)(iRam0093991c + 0x9398de)))->IsCurrentUserOuterChecker(),
      iVar1 == 0)) {
     if (((param_2 == 0) ||
         (piVar2 = (int *)__dynamic_cast(param_2,*(undefined4 *)(uintptr_t)(iRam00939920 + 0x9398f6),
@@ -969,17 +982,17 @@ void ClientPlayer::updateHPProgress(void)
     }
   }
   puVar5 = *(undefined4 **)(uintptr_t)(iRam00939a78 + 0x93994c);
-  iVar1 = stub_ClientManager_getCurGame(*puVar5);
+  iVar1 = ((ClientManager*)(uintptr_t)(*puVar5))->getCurGame();
   if (iVar1 == 0) {
     return;
   }
-  piVar2 = (int *)stub_ClientManager_getCurGame(*puVar5);
+  piVar2 = (int *)((ClientManager*)(uintptr_t)(*puVar5))->getCurGame();
   iVar1 = (**(code **)(intptr_t)(*piVar2 + 0x18))();
   if (iVar1 == 0) {
     return;
   }
   iVar1 = *(int *)(intptr_t)(**(int **)(uintptr_t)(iRam00939a7c + 0x93996e) + 0x48);
-  piVar2 = (int *)stub_ClientManager_getCurGame(*puVar5);
+  piVar2 = (int *)((ClientManager*)(uintptr_t)(*puVar5))->getCurGame();
   piVar2 = (int *)(intptr_t)(**(code **)(intptr_t)(*piVar2 + 0x38))();
   if ((((char)(long)BASE->f_01fc == '\0') || (piVar2[0xe] != 0 || piVar2[0xf] != 0)) ||
      (param_1 == piVar2)) {
@@ -1343,7 +1356,7 @@ void ClientPlayer::teleportMap(int param_2)
      (piVar2 = (int *)__dynamic_cast(iVar1,*(undefined4 *)(uintptr_t)(iRam0093a6dc + 0x93a5e6),
                                      *(undefined4 *)(uintptr_t)(iRam0093a6e0 + 0x93a5e8),0),
      piVar2 == (int *)0x0)) {
-    stub_World_getPortalPoint(&iStack_34,BASE->f_0090);
+    ((World*)(uintptr_t)(&iStack_34))->getPortalPoint((uintptr_t)(BASE->f_0090));
   }
   else {
     iStack_34 = 0;
@@ -1352,7 +1365,7 @@ void ClientPlayer::teleportMap(int param_2)
     (**(code **)(intptr_t)(*piVar2 + 0x228))
               (piVar2,*(code **)(intptr_t)(*piVar2 + 0x228),-BASE->f_00e0,
                -(uint)(BASE->f_00e0 != 0) - BASE->f_00e4,&iStack_34,0);
-    stub_World_getPortalPoint(&iStack_34,BASE->f_0090);
+    ((World*)(uintptr_t)(&iStack_34))->getPortalPoint((uintptr_t)(BASE->f_0090));
   }
   if (iStack_30 < 0) {
     piVar4 = (int *)(uintptr_t)BASE->f_0090;
@@ -1369,7 +1382,7 @@ void ClientPlayer::teleportMap(int param_2)
     iStack_30 = iVar3 + (iVar8 + iVar3 * -100 >> 0x1f);
     (*pcVar5)(piVar4,&iStack_34);
   }
-  stub_WorldManager_teleportPlayer(**(undefined4 **)(uintptr_t)(iRam0093a6e4 + 0x93a634),param_1,param_2);
+  ((WorldManager*)(uintptr_t)(**(undefined4 **)(uintptr_t)(iRam0093a6e4 + 0x93a634)))->teleportPlayer((uintptr_t)(param_1),(int)(param_2));
   return;
 }
 //@END
@@ -1814,7 +1827,7 @@ void ClientPlayer::calUnmountPos(int *param_2)
           uStack_34 = uStack_4c;
           uStack_30 = uStack_48;
           uStack_2c = uStack_44;
-          iVar5 = stub_World_checkNoGroundCollision(BASE->f_0090,&iStack_40);
+          iVar5 = ((World*)(uintptr_t)(BASE->f_0090))->checkNoGroundCollision((uintptr_t)(&iStack_40));
           if (iVar5 != 0) {
             iVar5 = iStack_ac + iVar8;
             iStack_9c = iVar3;
@@ -2125,7 +2138,7 @@ void ClientPlayer::checkDungeonPos(void)
             (iVar10 < *(int *)(iVar4 + iRam0093bd34))) || (*(int *)(iVar4 + 0x570) < iVar10)) {
           iStack_34 = iVar1;
           iStack_30 = iVar10;
-          piVar5 = (int *)stub_World_getWatchers(iVar4,iVar1,iVar10);
+          piVar5 = (int *)((World*)(uintptr_t)(iVar4))->getWatchers((uintptr_t)(iVar1),(uintptr_t)(iVar10));
         }
         else {
           piVar5 = *(int **)(((iVar10 - *(int *)(iVar4 + iRam0093bd34)) * 0x11 +
@@ -2243,7 +2256,7 @@ uint ClientPlayer::getLeftLifeNum(void)
     return 0;
   }
   piVar4 = *(int **)(uintptr_t)(iRam0093bed4 + 0x93be64);
-  if (((*piVar4 == 0) || (iVar1 = stub_WorldManager_isGameMakerRunMode(*piVar4), iVar1 == 0)) ||
+  if (((*piVar4 == 0) || (iVar1 = ((WorldManager*)(uintptr_t)(*piVar4))->isGameMakerRunMode(), iVar1 == 0)) ||
      (*(int *)(intptr_t)(*piVar4 + 0x18) == 0)) {
     return 0xffffffff;
   }
@@ -2629,8 +2642,8 @@ void ClientPlayer::applyDisplayName(int *param_1, undefined4 param_2, undefined4
   }
   if (iVar1 == 0) {
     puVar6 = *(undefined4 **)(iVar5 + iRam0093c5c0);
-    iVar1 = stub_ClientManager_getApiId(*puVar6);
-    if (((iVar1 == 0x2f) || (iVar1 = stub_ClientManager_getApiId(*puVar6), iVar1 == 0x65)) &&
+    iVar1 = ((ClientManager*)(uintptr_t)(*puVar6))->getApiId();
+    if (((iVar1 == 0x2f) || (iVar1 = ((ClientManager*)(uintptr_t)(*puVar6))->getApiId(), iVar1 == 0x65)) &&
        (uVar3 = param_1[0xda], uVar3 != 0)) {
       if ((uVar3 & 0xfffffffd) == 1) {
         uVar4 = param_1[0xdb] + 2;
@@ -2703,7 +2716,7 @@ int ClientPlayer::getFacedHorse(void)
   aiStack_30[5] = aiStack_30[5] + 800;
   uVar6 = BASE->f_0090;
   uVar1 = ((ClientActor *)(uintptr_t)(param_1))->getRidingActor();
-  stub_World_getActorsInBoxExclude(uVar6,&iStack_3c,aiStack_30,uVar1);
+  ((World*)(uintptr_t)(uVar6))->getActorsInBoxExclude((uintptr_t)(&iStack_3c),(uintptr_t)(aiStack_30),(uintptr_t)(uVar1));
   iVar4 = iStack_3c;
   if (iStack_38 - iStack_3c >> 2 != 0) {
     uVar5 = 0;
@@ -2989,7 +3002,7 @@ void ClientPlayer::gotoBlockPos(int *param_2, int *param_3, int param_4)
     stub_World_syncLoadChunk(param_2,iVar3,iVar4 + (iStack_44 + iVar4 * -0x10 >> 0x1f));
   }
   else {
-    iVar3 = stub_PermitsManager_getRandSpawnMode(**(undefined4 **)(uintptr_t)(iRam0093d030 + 0x93cf64));
+    iVar3 = ((PermitsManager*)(uintptr_t)(**(undefined4 **)(uintptr_t)(iRam0093d030 + 0x93cf64)))->getRandSpawnMode();
     if (iVar3 == 0) {
       iVar3 = -5;
       uVar1 = 0xb;
@@ -3014,7 +3027,7 @@ void ClientPlayer::gotoBlockPos(int *param_2, int *param_3, int param_4)
       iStack_48 = param_3[1];
       iStack_44 = param_3[2];
     }
-    iStack_48 = stub_World_getTopSolidOrLiquidBlock(param_2,iStack_4c,iStack_44);
+    iStack_48 = ((World*)(uintptr_t)(param_2))->getTopSolidOrLiquidBlock((int)(iStack_4c),(int)(iStack_44));
   }
   SELF->f_0288 = 0;
   SELF->f_0280 = 0;
@@ -3327,7 +3340,7 @@ void ClientPlayer::replacePlayer(intptr_t param_1,undefined4 param_2,int param_3
   iStack_50 = 0;
   iVar2 = (**(code **)(intptr_t)(*piVar3 + 0xac))(piVar3);
   if (iVar2 == 0) {
-    iVar2 = stub_WorldManager_isGameMakerRunMode(*puVar6);
+    iVar2 = ((WorldManager*)(uintptr_t)(*puVar6))->isGameMakerRunMode();
     if (iVar2 == 0) {
       iStack_54 = *(int *)(param_1 + 0x38c);
       iStack_50 = *(int *)(param_1 + 0x390);
@@ -4120,7 +4133,7 @@ void ClientPlayer::setUserDataStr(undefined4 param_2, undefined4 param_3)
     func_0x01871e84(iVar2 + 0x34,param_3);
     iVar2 = this->hasUIControl();
     if (iVar2 != 0) {
-      stub_GameEventQue_postBackpackChange(**(undefined4 **)(uintptr_t)(iRam0093e508 + 0x93e500),param_2);
+      ((GameEventQue*)(uintptr_t)(**(undefined4 **)(uintptr_t)(iRam0093e508 + 0x93e500)))->postBackpackChange((int)(param_2));
     }
   }
   return;
@@ -4217,14 +4230,14 @@ void ClientPlayer::removeBackpackItem(int param_2, int param_3)
       do {
         iVar8 = iVar7 + uVar9 * 0x3c;
         if ((*(int **)(iVar8 + 0x24) != (int *)0x0) && (**(int **)(iVar8 + 0x24) == param_2)) {
-          iVar6 = stub_BackPackGrid_getNum(iVar8);
+          iVar6 = ((BackPackGrid*)(uintptr_t)(iVar8))->getNum();
           if (0 < (iVar6 - param_3) + iVar10) goto LAB_0093e67c;
-          iVar6 = stub_BackPackGrid_getNum(iVar8);
+          iVar6 = ((BackPackGrid*)(uintptr_t)(iVar8))->getNum();
           iVar10 = iVar10 + iVar6;
-          uVar3 = stub_BackPackGrid_getIndex(iVar8);
-          uVar5 = stub_BackPackGrid_getNum(iVar8);
+          uVar3 = ((BackPackGrid*)(uintptr_t)(iVar8))->getIndex();
+          uVar5 = ((BackPackGrid*)(uintptr_t)(iVar8))->getNum();
           stub_BackPack_removeItem(iVar1,uVar3,uVar5);
-          uVar3 = stub_BackPackGrid_getIndex(iVar8);
+          uVar3 = ((BackPackGrid*)(uintptr_t)(iVar8))->getIndex();
           stub_BackPack_afterChangeGrid(iVar1,uVar3);
           iVar7 = *(int *)(iVar2 + 0xc);
           iVar6 = *(int *)(iVar2 + 0x10);
@@ -4240,20 +4253,20 @@ void ClientPlayer::removeBackpackItem(int param_2, int param_3)
         do {
           iVar8 = iVar6 + uVar9 * 0x3c;
           if ((*(int **)(iVar8 + 0x24) != (int *)0x0) && (**(int **)(iVar8 + 0x24) == param_2)) {
-            iVar2 = stub_BackPackGrid_getNum(iVar8);
+            iVar2 = ((BackPackGrid*)(uintptr_t)(iVar8))->getNum();
             if (0 < (iVar2 - param_3) + iVar10) {
 LAB_0093e67c:
               stub_BackPackGrid_setNum(iVar8);
-              uVar3 = stub_BackPackGrid_getIndex(iVar8);
+              uVar3 = ((BackPackGrid*)(uintptr_t)(iVar8))->getIndex();
               stub_BackPack_afterChangeGrid(iVar1,uVar3);
               return;
             }
             iVar2 = stub_BackPackGrid_getNum();
             iVar10 = iVar10 + iVar2;
-            uVar3 = stub_BackPackGrid_getIndex(iVar8);
-            uVar5 = stub_BackPackGrid_getNum(iVar8);
+            uVar3 = ((BackPackGrid*)(uintptr_t)(iVar8))->getIndex();
+            uVar5 = ((BackPackGrid*)(uintptr_t)(iVar8))->getNum();
             stub_BackPack_removeItem(iVar1,uVar3,uVar5);
-            uVar3 = stub_BackPackGrid_getIndex(iVar8);
+            uVar3 = ((BackPackGrid*)(uintptr_t)(iVar8))->getIndex();
             stub_BackPack_afterChangeGrid(iVar1,uVar3);
             iVar6 = *(int *)(iVar4 + 0xc);
             iVar2 = *(int *)(iVar4 + 0x10);
@@ -4339,39 +4352,39 @@ void ClientPlayer::npcTrade(int param_2, int param_3, bool param_4, int param_5)
   if (iVar4 == iRam0093ea30) {
     if (param_4 == 0) {
       iVar9 = *(int *)(iVar1 + 0x28);
-      iVar4 = stub_BackPackGrid_getNum(iVar1);
+      iVar4 = ((BackPackGrid*)(uintptr_t)(iVar1))->getNum();
       stub_PlayerAttrib_addExp(BASE->f_00b0,(iVar4 * 0x3fffffe7 + iVar9 * -0x1900) * 4);
 LAB_0093e9c8:
-      param_5 = stub_BackPackGrid_getNum(iVar3);
+      param_5 = ((BackPackGrid*)(uintptr_t)(iVar3))->getNum();
       goto LAB_0093e818;
     }
   }
   else if (param_4 == 0) {
-    uVar5 = stub_BackPackGrid_getNum(iVar1);
+    uVar5 = ((BackPackGrid*)(uintptr_t)(iVar1))->getNum();
     this->removeBackpackItem(iVar4, uVar5);
     goto LAB_0093e9c8;
   }
-  stub_BackPackGrid_getNum(iVar3);
+  ((BackPackGrid*)(uintptr_t)(iVar3))->getNum();
 LAB_0093e818:
   if (**(int **)(iVar3 + 0x24) == iRam0093ea30) {
     stub_PlayerAttrib_addExp(BASE->f_00b0,param_5 * 100);
     puVar11 = *(undefined4 **)(iVar10 + iRam0093ea34);
   }
   else {
-    uVar5 = stub_BackPackGrid_getDuration(iVar3);
+    uVar5 = ((BackPackGrid*)(uintptr_t)(iVar3))->getDuration();
     puVar11 = *(undefined4 **)(iVar10 + iRam0093ea34);
     iVar10 = stub_DefManager_getToolDef(*puVar11,**(undefined4 **)(iVar3 + 0x24));
     if (iVar10 == 0) {
-      stub_BackPackGrid_setDuration(iVar3,0xffffffff);
+      ((BackPackGrid*)(uintptr_t)(iVar3))->setDuration((int)(0xffffffff));
     }
     else {
-      stub_BackPackGrid_setDuration(iVar3,*(undefined4 *)(iVar10 + 100));
-      iVar10 = stub_BackPackGrid_getNumEnchant(iVar3);
+      ((BackPackGrid*)(uintptr_t)(iVar3))->setDuration((int)(*(undefined4 *)(iVar10 + 100)));
+      iVar10 = ((BackPackGrid*)(uintptr_t)(iVar3))->getNumEnchant();
       iVar4 = 0;
       if (0 < iVar10) {
-        for (; iVar10 = stub_BackPackGrid_getNumEnchant(iVar3), iVar4 < iVar10; iVar4 = iVar4 + 1) {
+        for (; iVar10 = ((BackPackGrid*)(uintptr_t)(iVar3))->getNumEnchant(), iVar4 < iVar10; iVar4 = iVar4 + 1) {
           uVar7 = *puVar11;
-          uVar6 = stub_BackPackGrid_getIthEnchant(iVar3,iVar4);
+          uVar6 = ((BackPackGrid*)(uintptr_t)(iVar3))->getIthEnchant((int)(iVar4));
           iVar10 = stub_DefManager_getEnchantDef(uVar7,uVar6);
           if ((iVar10 != 0) && (*(int *)(iVar10 + 0x44) == 8)) {
             stub_BackPackGrid_onEnchantChange(iVar3,0);
@@ -4381,14 +4394,14 @@ LAB_0093e818:
       }
     }
     pcVar8 = *(code **)(intptr_t)(*param_1 + 0x3d0);
-    uVar6 = stub_BackPackGrid_getIndex(iVar3);
+    uVar6 = ((BackPackGrid*)(uintptr_t)(iVar3))->getIndex();
     (*pcVar8)(param_1,uVar6,param_5,1,0);
-    stub_BackPackGrid_setDuration(iVar3,uVar5);
+    ((BackPackGrid*)(uintptr_t)(iVar3))->setDuration((int)(uVar5));
     if (**(int **)(iVar3 + 0x24) == 0x2b40) {
       (**(code **)(intptr_t)(*piVar2 + 0x128))(piVar2,iRam0093ea3c + 0x93ea20,1);
     }
   }
-  stub_BackPackGrid_addDuration(iVar3,0xffffffff,0);
+  ((BackPackGrid*)(uintptr_t)(iVar3))->addDuration((int)(0xffffffff),(bool)(0));
   (**(code **)(intptr_t)(*piVar2 + 0x304))(piVar2,iVar13);
   this->addAchievement((int)(1), (ACHIEVEMENT_TYPE)(0x24), (int)(*(undefined4 *)(intptr_t)piVar2[0x84]), (int)(1));
   iVar10 = stub_DefManager_getExtremityScoreDef(*puVar11,0x24,*(undefined4 *)(intptr_t)piVar2[0x84]);
@@ -4491,15 +4504,15 @@ int ClientPlayer::repair(int param_2, int param_3, int param_4)
                     uVar13 = 0;
                     while( true ) {
                       iVar7 = iVar7 + uVar13 * 0x3c;
-                      iVar11 = stub_BackPackGrid_getIndex(iVar7);
+                      iVar11 = ((BackPackGrid*)(uintptr_t)(iVar7))->getIndex();
                       if (((param_2 != iVar11) && (*(int **)(iVar7 + 0x24) != (int *)0x0)) &&
                          (**(int **)(iVar7 + 0x24) == param_3)) {
-                        iVar11 = stub_BackPackGrid_getNum(iVar7);
+                        iVar11 = ((BackPackGrid*)(uintptr_t)(iVar7))->getNum();
                         if ((int)(long)uVar12 <= iVar11) goto LAB_0093ec6e;
-                        iVar11 = stub_BackPackGrid_getNum(iVar7);
+                        iVar11 = ((BackPackGrid*)(uintptr_t)(iVar7))->getNum();
                         uVar12 = uVar12 - iVar11;
-                        uVar3 = stub_BackPackGrid_getIndex(iVar7);
-                        uVar9 = stub_BackPackGrid_getNum(iVar7);
+                        uVar3 = ((BackPackGrid*)(uintptr_t)(iVar7))->getIndex();
+                        uVar9 = ((BackPackGrid*)(uintptr_t)(iVar7))->getNum();
                         stub_BackPack_removeItem(iVar1,uVar3,uVar9);
                         uVar10 = uVar12 - 1;
                       }
@@ -4517,15 +4530,15 @@ int ClientPlayer::repair(int param_2, int param_3, int param_4)
                     uVar13 = 0;
                     while( true ) {
                       iVar7 = iVar7 + uVar13 * 0x3c;
-                      iVar6 = stub_BackPackGrid_getIndex(iVar7);
+                      iVar6 = ((BackPackGrid*)(uintptr_t)(iVar7))->getIndex();
                       if (((param_2 != iVar6) && (*(int **)(iVar7 + 0x24) != (int *)0x0)) &&
                          (**(int **)(iVar7 + 0x24) == param_3)) {
-                        iVar6 = stub_BackPackGrid_getNum(iVar7);
+                        iVar6 = ((BackPackGrid*)(uintptr_t)(iVar7))->getNum();
                         if ((int)(long)uVar12 <= iVar6) goto LAB_0093ec6e;
-                        iVar6 = stub_BackPackGrid_getNum(iVar7);
+                        iVar6 = ((BackPackGrid*)(uintptr_t)(iVar7))->getNum();
                         uVar12 = uVar12 - iVar6;
-                        uVar3 = stub_BackPackGrid_getIndex(iVar7);
-                        uVar9 = stub_BackPackGrid_getNum(iVar7);
+                        uVar3 = ((BackPackGrid*)(uintptr_t)(iVar7))->getIndex();
+                        uVar9 = ((BackPackGrid*)(uintptr_t)(iVar7))->getNum();
                         stub_BackPack_removeItem(iVar1,uVar3,uVar9);
                         uVar10 = uVar12 - 1;
                       }
@@ -4547,7 +4560,7 @@ int ClientPlayer::repair(int param_2, int param_3, int param_4)
   }
   return -1;
 LAB_0093ec6e:
-  uVar3 = stub_BackPackGrid_getIndex(iVar7);
+  uVar3 = ((BackPackGrid*)(uintptr_t)(iVar7))->getIndex();
   stub_BackPack_removeItem(iVar1,uVar3,uVar12);
 LAB_0093ec7e:
   stub_BackPack_mendItem(iVar1,param_2,iVar5);
@@ -4785,7 +4798,7 @@ void ClientPlayer::closeContainer(void)
                                *(undefined4 *)(iVar6 + iRam0093f170),
                                *(undefined4 *)(iVar6 + iRam0093f174)), iVar6 != 0)) {
       uVar2 = this->getUin();
-      stub_ActorContainerMob_removeOpenUIN(iVar6,uVar2);
+      ((ActorContainerMob*)(uintptr_t)(iVar6))->removeOpenUIN((int)(uVar2));
       iVar1 = this->getBackPack();
       if (iVar1 != 0) {
         uVar2 = this->getBackPack();
@@ -4884,7 +4897,7 @@ void ClientPlayer::beHurtOnTrigger(float param_2)
     stub_ObserverEvent_SetData_EventObj(aiStack_f0,extraout_r1,iVar1,iVar1 >> 0x1f);
     stub_ObserverEvent_SetData_ToObj(aiStack_f0,extraout_r1_00,0,0);
     uVar2 = __aeabi_f2iz(param_2);
-    stub_ObserverEvent_SetData_Hurt(aiStack_f0,uVar2);
+    ((ObserverEvent*)(uintptr_t)(aiStack_f0))->SetData_Hurt((int)(uVar2));
     stub_ObserverEventManager_OnTriggerEvent(**(undefined4 **)(uintptr_t)(iRam0093f35c + 0x93f32e),iRam0093f360 + 0x93f332,aiStack_f0);
     aiStack_f0[0] = iVar4 + 8;
     stub_ObserverEvent_dtorObserverEvent(aiStack_f0);
@@ -4912,7 +4925,7 @@ void ClientPlayer::moveOneBlockSizeOnTrigger(void)
     aiStack_e8[0] = iVar3 + 8;
     stub_ObserverEvent_SetData_EventObj(aiStack_e8,extraout_r1,iVar1,iVar1 >> 0x1f);
     stub_ObserverEvent_SetData_ToObj(aiStack_e8,extraout_r1_00,0xffffffff,0xffffffff);
-    stub_ObserverEvent_SetData_Hurt(aiStack_e8,0);
+    ((ObserverEvent*)(uintptr_t)(aiStack_e8))->SetData_Hurt((int)(0));
     stub_ObserverEventManager_OnTriggerEvent(**(undefined4 **)(uintptr_t)(iRam0093f3ec + 0x93f3bc),iRam0093f3f0 + 0x93f3c0,aiStack_e8);
     aiStack_e8[0] = iVar3 + 8;
     stub_ObserverEvent_dtorObserverEvent(aiStack_e8);
@@ -5007,7 +5020,7 @@ LAB_0093fab0:
     }
     iVar2 = this->hasUIControl();
     if (iVar2 != 0) {
-      stub_GameEventQue_postBackpackChange(**(undefined4 **)(iVar8 + iRam0093fcb8),param_2);
+      ((GameEventQue*)(uintptr_t)(**(undefined4 **)(iVar8 + iRam0093fcb8)))->postBackpackChange((int)(param_2));
     }
     uVar1 = 1;
     piVar6 = *(int **)(iVar8 + iRam0093fc94);
@@ -5249,7 +5262,7 @@ undefined4 * ClientPlayer::getRealLandingPoint(undefined4 *param_1,intptr_t para
       param_1[1] = uStack_2c;
       param_1[2] = uStack_28;
     }
-    stub_WorldManager_addLandingPoint(iVar5,param_3,param_1);
+    ((WorldManager*)(uintptr_t)(iVar5))->addLandingPoint((int)(param_3),(uintptr_t)(param_1));
   }
   iVar5 = param_3 * 0xc + param_2;
   if (0 < *(int *)(iVar5 + 0x2cc)) {
@@ -5322,7 +5335,7 @@ undefined4 ClientPlayer::getGeniusValue(int param_2, undefined4 *param_3)
   uint uVar2;
   
   if ((**(int **)(uintptr_t)(iRam00940a30 + 0x940990) == 0) ||
-     (iVar1 = stub_WorldManager_getPlayerPermit(**(int **)(uintptr_t)(iRam00940a30 + 0x940990),0x8000,0xffffffff),
+     (iVar1 = ((WorldManager*)(uintptr_t)(**(int **)(uintptr_t)(iRam00940a30 + 0x940990)))->getPlayerPermit((int)(0x8000),(int)(0xffffffff)),
      iVar1 != 0)) {
     uVar2 = *(uint *)(uintptr_t)(BASE->f_0070 + 0x110);
     iVar1 = stub_DefManager_getRoleDef(**(undefined4 **)(uintptr_t)(iRam00940a34 + 0x9409c8),uVar2 & 0xf,(int)(long)uVar2 >> 4 & 0xf)
@@ -6035,7 +6048,7 @@ LAB_00941a08:
   }
   iVar20 = param_1[0x1c];
   uVar15 = this->hasUIControl();
-  stub_ActorBody_setNeedUpdateAnim(iVar20,uVar15);
+  ((ActorBody*)(uintptr_t)(iVar20))->setNeedUpdateAnim((bool)(uVar15));
   if (-1 < *(int *)((uintptr_t)aiStack_7ffffffc + iVar9 + 0x7fffffec)) {
     stub_ActorBody_playAnimCheck(param_1[0x1c],*(undefined4 *)((uintptr_t)aiStack_7ffffffc + iVar9 + 0x7fffffec),0xffffffff)
     ;
@@ -6337,7 +6350,7 @@ undefined4 ClientPlayer::openBoxByPos(int param_2, int param_3, int param_4)
       uStack_10c = __aeabi_i2f(param_2);
       uStack_108 = __aeabi_i2f(param_3);
       uStack_104 = __aeabi_i2f(param_4);
-      iVar2 = stub_World_CheckBlockSettingEnable(BASE->f_0090,piVar1,2);
+      iVar2 = ((World*)(uintptr_t)(BASE->f_0090))->CheckBlockSettingEnable((uintptr_t)(piVar1),(int)(2));
       if ((0 < iVar2) &&
          (((iVar2 = (**(code **)(intptr_t)(*piVar1 + 0xa8))
                               (piVar1,BASE->f_0090,&uStack_118,3,param_1,
@@ -6353,7 +6366,7 @@ undefined4 ClientPlayer::openBoxByPos(int param_2, int param_3, int param_4)
         iVar6 = *piVar1;
         aiStack_100[0] = iVar6 + 8;
         stub_ObserverEvent_SetData_EventObj(aiStack_100,extraout_r1,iVar2,iVar2 >> 0x1f);
-        stub_ObserverEvent_SetData_Block(aiStack_100,iVar7);
+        ((ObserverEvent*)(uintptr_t)(aiStack_100))->SetData_Block((int)(iVar7));
         uVar3 = __aeabi_i2f(uVar3);
         uVar4 = __aeabi_i2f(uVar4);
         uVar5 = __aeabi_i2f(uVar5);
@@ -6438,7 +6451,7 @@ void ClientPlayer::UpgradeForTrigger(void)
   aiStack_e8[0] = iVar3 + 8;
   stub_ObserverEvent_SetData_EventObj(aiStack_e8,extraout_r1,iVar1,iVar1 >> 0x1f);
   stub_ObserverEvent_SetData_ToObj(aiStack_e8,extraout_r1_00,0xffffffff,0xffffffff);
-  stub_ObserverEvent_SetData_Hurt(aiStack_e8,0);
+  ((ObserverEvent*)(uintptr_t)(aiStack_e8))->SetData_Hurt((int)(0));
   stub_ObserverEventManager_OnTriggerEvent(**(undefined4 **)(uintptr_t)(iRam009424a8 + 0x94247e),iRam009424ac + 0x942482,aiStack_e8);
   aiStack_e8[0] = iVar3 + 8;
   stub_ObserverEvent_dtorObserverEvent(aiStack_e8);
@@ -6628,7 +6641,7 @@ void ClientPlayer::throwItem(intptr_t param_2)
   int iStack_fc;
   int iStack_f8;
   
-  iVar1 = stub_BackPackGrid_getItemID(param_2);
+  iVar1 = ((BackPackGrid*)(uintptr_t)(param_2))->getItemID();
   if (iVar1 != 0) {
     uVar2 = (**(code **)(intptr_t)(*param_1 + 0x15c))(param_1);
     uVar3 = ((ClientActor *)(uintptr_t)(param_1))->getActorMgr();
@@ -6685,8 +6698,8 @@ void ClientPlayer::throwItem(intptr_t param_2)
       uVar2 = __aeabi_fadd(*(undefined4 *)(iVar6 + 0x80),uVar2);
       *(undefined4 *)(iVar6 + 0x80) = uVar2;
       iVar5 = this->getUin();
-      uVar2 = stub_BackPackGrid_getItemID(param_2);
-      uVar3 = stub_BackPackGrid_getNum(param_2);
+      uVar2 = ((BackPackGrid*)(uintptr_t)(param_2))->getItemID();
+      uVar3 = ((BackPackGrid*)(uintptr_t)(param_2))->getNum();
       uVar7 = *(undefined4 *)(iVar1 + 0xe0);
       uVar8 = *(undefined4 *)(iVar1 + 0xe4);
       piVar4 = (int *)(uintptr_t)(iRam00942ae4 + 0x942a62);
@@ -6695,7 +6708,7 @@ void ClientPlayer::throwItem(intptr_t param_2)
       iStack_100 = iVar1 + 8;
       stub_ObserverEvent_SetData_EventObj(&iStack_100,extraout_r1,iVar5,iVar5 >> 0x1f);
       stub_ObserverEvent_SetData_ToObj(&iStack_100,extraout_r1_00,uVar7,uVar8);
-      stub_ObserverEvent_SetData_Item(&iStack_100,uVar2,uVar3,0xffffffff);
+      ((ObserverEvent*)(uintptr_t)(&iStack_100))->SetData_Item((int)(uVar2),(int)(uVar3),(int)(0xffffffff));
       stub_ObserverEventManager_OnTriggerEvent(**(undefined4 **)(uintptr_t)(iRam00942ae8 + 0x942a9a),iRam00942aec + 0x942a9e,&iStack_100);
       iStack_100 = iVar1 + 8;
       stub_ObserverEvent_dtorObserverEvent(&iStack_100);
@@ -7327,7 +7340,7 @@ void ClientPlayer::setMainPlayerAttrib(intptr_t param_1,undefined4 param_2,undef
       stub_Ogre_ScriptVM_setUserTypePointer(uVar2,iRam00943790 + 0x94375e,iRam00943794 + 0x943760,*(undefined4 *)(iVar1 + 0xb0)
                  ,param_4);
     }
-    stub_GameEventQue_postPlayerAttrChange(**(undefined4 **)(uintptr_t)(iRam00943798 + 0x943768));
+    ((GameEventQue*)(uintptr_t)(**(undefined4 **)(uintptr_t)(iRam00943798 + 0x943768)))->postPlayerAttrChange();
   }
   return;
 }
@@ -7415,7 +7428,7 @@ void ClientPlayer::doPick(undefined4 *param_2, undefined4 *param_3)
   auStack_c8[0] = 0;
   uStack_cc = uVar4;
   stub_ActorExcludes_addActorWithRiding(auStack_c8,param_1);
-  stub_World_pickAll(BASE->f_0090,&iStack_e4,param_1 + 0x120,auStack_c8,0,0);
+  ((World*)(uintptr_t)(BASE->f_0090))->pickAll((uintptr_t)(&iStack_e4),(uintptr_t)(param_1 + 0x120),(uintptr_t)(auStack_c8),(uintptr_t)(0),(int)(0));
   return;
 }
 //@END
@@ -7707,7 +7720,7 @@ undefined4 ClientPlayer::updatePackGiftItemChange(undefined4 param_2,int param_3
     iStack_100 = iVar7 + 8;
     stub_ObserverEvent_SetData_EventObj(&iStack_100,extraout_r1,iVar3,iVar3 >> 0x1f);
     stub_ObserverEvent_SetData_ToObj(&iStack_100,extraout_r1_00,0xffffffff,0xffffffff);
-    stub_ObserverEvent_SetData_Item(&iStack_100,iVar2,1,0xffffffff);
+    ((ObserverEvent*)(uintptr_t)(&iStack_100))->SetData_Item((int)(iVar2),(int)(1),(int)(0xffffffff));
     stub_ObserverEventManager_OnTriggerEvent(**(undefined4 **)(uintptr_t)(iRam0094430c + 0x94413e),iRam00944310 + 0x944142,&iStack_100);
     iStack_100 = iVar7 + 8;
     stub_ObserverEvent_dtorObserverEvent(&iStack_100);
@@ -7953,7 +7966,7 @@ undefined4 ClientPlayer::useMagicWand(void)
         iVar11 = *piVar9;
         iStack_100 = iVar11 + 8;
         stub_ObserverEvent_SetData_EventObj(&iStack_100,extraout_r1,iVar8,iVar10);
-        stub_ObserverEvent_SetData_Block(&iStack_100,iVar7);
+        ((ObserverEvent*)(uintptr_t)(&iStack_100))->SetData_Block((int)(iVar7));
         uVar2 = __aeabi_i2f(iVar4);
         uVar3 = __aeabi_i2f(iVar5);
         uVar1 = __aeabi_i2f(iVar6);
@@ -8033,11 +8046,11 @@ undefined4 ClientPlayer::useTriggerAreaTool(void)
     iStack_24 = iVar8 + (iVar8 * -100 + iStack_24 + iVar5 >> 0x1f);
     iStack_2c = iVar6 + (iVar3 + iStack_2c + iVar6 * -100 >> 0x1f);
     iStack_28 = iVar7 + (iVar7 * -100 + iStack_28 + iVar4 >> 0x1f);
-    iVar3 = stub_WorldManager_isAreaToolMode(*piVar10);
+    iVar3 = ((WorldManager*)(uintptr_t)(*piVar10))->isAreaToolMode();
     if (iVar3 == 0) {
-      iVar3 = stub_WorldManager_isPositionToolMode(*piVar10);
+      iVar3 = ((WorldManager*)(uintptr_t)(*piVar10))->isPositionToolMode();
       if (iVar3 == 0) {
-        stub_WorldManager_isActorToolMode(*piVar10);
+        ((WorldManager*)(uintptr_t)(*piVar10))->isActorToolMode();
       }
       else {
         stub_CTriggerObjLibManager_CreatePosition(*piVar11,&iStack_2c);
@@ -8155,10 +8168,10 @@ void ClientPlayer::ReportSurviveDay(void)
   if ((((piVar3 != (int *)0x0) && (piVar4 = *(int **)(uintptr_t)(iRam00944b44 + 0x944af0), *piVar4 != 0)) &&
       (iVar1 = (**(code **)(intptr_t)(*piVar3 + 8))(piVar3), iVar1 == 0)) &&
      ((iVar1 = (**(code **)(intptr_t)(**(int **)((char *)param_1 + 0x90) + 0xac))(), iVar1 == 0 &&
-      (iVar1 = stub_World_isExtremityMode(BASE->f_0090), iVar1 != 0)))) {
+      (iVar1 = ((World*)(uintptr_t)(BASE->f_0090))->isExtremityMode(), iVar1 != 0)))) {
     if (*(int *)(intptr_t)(*piVar4 + 0xd4) == 0) {
       uVar2 = stub_m_getSurviveDay(param_1,0xffffffff);
-      stub_GameEventQue_postArchievement_SurviveDay(**(undefined4 **)(uintptr_t)(iRam00944b48 + 0x944b3a),uVar2);
+      ((GameEventQue*)(uintptr_t)(**(undefined4 **)(uintptr_t)(iRam00944b48 + 0x944b3a)))->postArchievement_SurviveDay((int)(uVar2));
     }
   }
   return;
@@ -8178,9 +8191,9 @@ void ClientPlayer::ReportKillBoss(undefined4 param_1,intptr_t param_2,undefined4
   __aeabi_ldivmod(*(undefined4 *)(param_2 + 8),*(undefined4 *)(param_2 + 0xc),uRam00944bb8,
                   uRam00944bbc);
   uVar3 = **(undefined4 **)(uintptr_t)(iRam00944bc4 + 0x944b8a);
-  uVar1 = stub_World_isSurviveMode(param_2);
-  uVar2 = stub_World_isExtremityMode(param_2);
-  stub_GameEventQue_postArchievement_KillDungeon(uVar3,uVar1,uVar2,extraout_r1 + param_4 + extraout_r2,param_3);
+  uVar1 = ((World*)(uintptr_t)(param_2))->isSurviveMode();
+  uVar2 = ((World*)(uintptr_t)(param_2))->isExtremityMode();
+  ((GameEventQue*)(uintptr_t)(uVar3))->postArchievement_KillDungeon((bool)(uVar1),(bool)(uVar2),(int)(extraout_r1 + param_4 + extraout_r2),(long)(param_3));
   return;
 }
 //@END
@@ -8325,9 +8338,9 @@ void ClientPlayer::defeatActorOnTrigger(undefined4 param_1, undefined4 param_2, 
     aiStack_f0[0] = iVar3 + 8;
     stub_ObserverEvent_SetData_EventObj(aiStack_f0,extraout_r1,iVar1,iVar1 >> 0x1f);
     stub_ObserverEvent_SetData_ToObj(aiStack_f0,extraout_r1_00,param_3,param_4);
-    stub_ObserverEvent_SetData_Hurt(aiStack_f0,0);
+    ((ObserverEvent*)(uintptr_t)(aiStack_f0))->SetData_Hurt((int)(0));
     if (0 < param_5) {
-      stub_ObserverEvent_SetData_TargetActorID(aiStack_f0,param_5);
+      ((ObserverEvent*)(uintptr_t)(aiStack_f0))->SetData_TargetActorID((int)(param_5));
     }
     stub_ObserverEventManager_OnTriggerEvent(**(undefined4 **)(uintptr_t)(iRam00944e44 + 0x944e12),iRam00944e48 + 0x944e16,aiStack_f0);
     aiStack_f0[0] = iVar3 + 8;
@@ -8356,7 +8369,7 @@ void ClientPlayer::attackOnTrigger(void)
     aiStack_e8[0] = iVar3 + 8;
     stub_ObserverEvent_SetData_EventObj(aiStack_e8,extraout_r1,iVar1,iVar1 >> 0x1f);
     stub_ObserverEvent_SetData_ToObj(aiStack_e8,extraout_r1_00,0xffffffff,0xffffffff);
-    stub_ObserverEvent_SetData_Hurt(aiStack_e8,0);
+    ((ObserverEvent*)(uintptr_t)(aiStack_e8))->SetData_Hurt((int)(0));
     stub_ObserverEventManager_OnTriggerEvent(**(undefined4 **)(uintptr_t)(iRam00944ed4 + 0x944ea4),iRam00944ed8 + 0x944ea8,aiStack_e8);
     aiStack_e8[0] = iVar3 + 8;
     stub_ObserverEvent_dtorObserverEvent(aiStack_e8);
@@ -8384,9 +8397,9 @@ void ClientPlayer::attackHitOnTrigger(undefined4 param_1, undefined4 param_2, un
     aiStack_f0[0] = iVar3 + 8;
     stub_ObserverEvent_SetData_EventObj(aiStack_f0,extraout_r1,iVar1,iVar1 >> 0x1f);
     stub_ObserverEvent_SetData_ToObj(aiStack_f0,extraout_r1_00,param_3,param_4);
-    stub_ObserverEvent_SetData_Hurt(aiStack_f0,0);
+    ((ObserverEvent*)(uintptr_t)(aiStack_f0))->SetData_Hurt((int)(0));
     if (0 < param_5) {
-      stub_ObserverEvent_SetData_TargetActorID(aiStack_f0,param_5);
+      ((ObserverEvent*)(uintptr_t)(aiStack_f0))->SetData_TargetActorID((int)(param_5));
     }
     stub_ObserverEventManager_OnTriggerEvent(**(undefined4 **)(uintptr_t)(iRam00944f7c + 0x944f4a),iRam00944f80 + 0x944f4e,aiStack_f0);
     aiStack_f0[0] = iVar3 + 8;
@@ -8418,9 +8431,9 @@ void ClientPlayer::damageActorToTrigger(undefined4 param_1, undefined4 param_2, 
     stub_ObserverEvent_SetData_EventObj(aiStack_f8,extraout_r1,iVar1,iVar1 >> 0x1f);
     stub_ObserverEvent_SetData_ToObj(aiStack_f8,extraout_r1_00,param_3,param_4);
     uVar2 = __aeabi_f2iz(uVar2);
-    stub_ObserverEvent_SetData_Hurt(aiStack_f8,uVar2);
+    ((ObserverEvent*)(uintptr_t)(aiStack_f8))->SetData_Hurt((int)(uVar2));
     if (0 < param_5) {
-      stub_ObserverEvent_SetData_TargetActorID(aiStack_f8,param_5);
+      ((ObserverEvent*)(uintptr_t)(aiStack_f8))->SetData_TargetActorID((int)(param_5));
     }
     stub_ObserverEventManager_OnTriggerEvent(**(undefined4 **)(uintptr_t)(iRam00945038 + 0x945002),iRam0094503c + 0x945006,aiStack_f8);
     aiStack_f8[0] = iVar4 + 8;
@@ -8450,7 +8463,7 @@ void ClientPlayer::useItemOnTrigger(int param_2)
     aiStack_f0[0] = iVar3 + 8;
     stub_ObserverEvent_SetData_EventObj(aiStack_f0,extraout_r1,iVar1,iVar1 >> 0x1f);
     stub_ObserverEvent_SetData_ToObj(aiStack_f0,extraout_r1_00,0xffffffff,0xffffffff);
-    stub_ObserverEvent_SetData_Item(aiStack_f0,param_2,1,0xffffffff);
+    ((ObserverEvent*)(uintptr_t)(aiStack_f0))->SetData_Item((int)(param_2),(int)(1),(int)(0xffffffff));
     stub_ObserverEventManager_OnTriggerEvent(**(undefined4 **)(uintptr_t)(iRam009450d0 + 0x9450a6),iRam009450d4 + 0x9450aa,aiStack_f0);
     aiStack_f0[0] = iVar3 + 8;
     stub_ObserverEvent_dtorObserverEvent(aiStack_f0);
@@ -8597,7 +8610,7 @@ undefined4 ClientPlayer::eatFood(int param_2, int param_3)
         aiStack_f8[0] = iVar4 + 8;
         stub_ObserverEvent_SetData_EventObj(aiStack_f8,extraout_r1,iVar1,iVar1 >> 0x1f);
         stub_ObserverEvent_SetData_ToObj(aiStack_f8,extraout_r1_00,0xffffffff,0xffffffff);
-        stub_ObserverEvent_SetData_Item(aiStack_f8,param_2,1,0xffffffff);
+        ((ObserverEvent*)(uintptr_t)(aiStack_f8))->SetData_Item((int)(param_2),(int)(1),(int)(0xffffffff));
         stub_ObserverEventManager_OnTriggerEvent(**(undefined4 **)(uintptr_t)(iRam0094546c + 0x9453ce),iRam00945470 + 0x9453d2,aiStack_f8);
         aiStack_f8[0] = iVar4 + 8;
         stub_ObserverEvent_dtorObserverEvent(aiStack_f8);
@@ -8633,9 +8646,9 @@ void ClientPlayer::mountActorOnTrigger(intptr_t param_1,undefined4 param_2,undef
     aiStack_f0[0] = iVar3 + 8;
     stub_ObserverEvent_SetData_EventObj(aiStack_f0,extraout_r1,iVar1,iVar1 >> 0x1f);
     stub_ObserverEvent_SetData_ToObj(aiStack_f0,extraout_r1_00,param_3,param_4);
-    stub_ObserverEvent_SetData_Hurt(aiStack_f0,0);
+    ((ObserverEvent*)(uintptr_t)(aiStack_f0))->SetData_Hurt((int)(0));
     if (0 < param_5) {
-      stub_ObserverEvent_SetData_TargetActorID(aiStack_f0,param_5);
+      ((ObserverEvent*)(uintptr_t)(aiStack_f0))->SetData_TargetActorID((int)(param_5));
     }
     stub_ObserverEventManager_OnTriggerEvent(**(undefined4 **)(uintptr_t)(iRam00945538 + 0x945506),iRam0094553c + 0x94550a,aiStack_f0);
     aiStack_f0[0] = iVar3 + 8;
@@ -8666,9 +8679,9 @@ void ClientPlayer::dismountActorOnTrigger(intptr_t param_1,undefined4 param_2,un
     aiStack_f0[0] = iVar3 + 8;
     stub_ObserverEvent_SetData_EventObj(aiStack_f0,extraout_r1,iVar1,iVar1 >> 0x1f);
     stub_ObserverEvent_SetData_ToObj(aiStack_f0,extraout_r1_00,param_3,param_4);
-    stub_ObserverEvent_SetData_Hurt(aiStack_f0,0);
+    ((ObserverEvent*)(uintptr_t)(aiStack_f0))->SetData_Hurt((int)(0));
     if (0 < param_5) {
-      stub_ObserverEvent_SetData_TargetActorID(aiStack_f0,param_5);
+      ((ObserverEvent*)(uintptr_t)(aiStack_f0))->SetData_TargetActorID((int)(param_5));
     }
     stub_ObserverEventManager_OnTriggerEvent(**(undefined4 **)(uintptr_t)(iRam009455f8 + 0x9455c6),iRam009455fc + 0x9455ca,aiStack_f0);
     aiStack_f0[0] = iVar3 + 8;
@@ -8699,7 +8712,7 @@ void ClientPlayer::pickUpItemOnTrigger(intptr_t param_1,undefined4 param_2,undef
     aiStack_f0[0] = iVar3 + 8;
     stub_ObserverEvent_SetData_EventObj(aiStack_f0,extraout_r1,iVar1,iVar1 >> 0x1f);
     stub_ObserverEvent_SetData_ToObj(aiStack_f0,extraout_r1_00,param_3,param_4);
-    stub_ObserverEvent_SetData_Item(aiStack_f0,param_5,param_6,0xffffffff);
+    ((ObserverEvent*)(uintptr_t)(aiStack_f0))->SetData_Item((int)(param_5),(int)(param_6),(int)(0xffffffff));
     stub_ObserverEventManager_OnTriggerEvent(**(undefined4 **)(uintptr_t)(iRam009456b0 + 0x94567e),iRam009456b4 + 0x945682,aiStack_f0);
     aiStack_f0[0] = iVar3 + 8;
     stub_ObserverEvent_dtorObserverEvent(aiStack_f0);
@@ -8730,7 +8743,7 @@ void ClientPlayer::consumeItemOnTrigger(int param_2, int param_3)
     aiStack_f0[0] = iVar3 + 8;
     stub_ObserverEvent_SetData_EventObj(aiStack_f0,extraout_r1,iVar1,iVar1 >> 0x1f);
     stub_ObserverEvent_SetData_ToObj(aiStack_f0,extraout_r1_00,0xffffffff,0xffffffff);
-    stub_ObserverEvent_SetData_Item(aiStack_f0,param_2,param_3,0xffffffff);
+    ((ObserverEvent*)(uintptr_t)(aiStack_f0))->SetData_Item((int)(param_2),(int)(param_3),(int)(0xffffffff));
     stub_ObserverEventManager_OnTriggerEvent(**(undefined4 **)(uintptr_t)(iRam0094576c + 0x945738),iRam00945770 + 0x94573c,aiStack_f0);
     aiStack_f0[0] = iVar3 + 8;
     stub_ObserverEvent_dtorObserverEvent(aiStack_f0);
@@ -8762,7 +8775,7 @@ void ClientPlayer::gridChangeOnTrigger(int param_2, int param_3, int param_4)
     aiStack_f8[0] = iVar2 + 8;
     stub_ObserverEvent_SetData_EventObj(aiStack_f8,extraout_r1,iVar1,iVar1 >> 0x1f);
     stub_ObserverEvent_SetData_ToObj(aiStack_f8,extraout_r1_00,0xffffffff,0xffffffff);
-    stub_ObserverEvent_SetData_Item(aiStack_f8,param_3,param_4,param_2);
+    ((ObserverEvent*)(uintptr_t)(aiStack_f8))->SetData_Item((int)(param_3),(int)(param_4),(int)(param_2));
     if (param_2 + iRam00945884 < 5) {
       stub_ObserverEventManager_OnTriggerEvent(**(undefined4 **)(iVar3 + iRam0094588c),iRam00945894 + 0x94583c,aiStack_f8);
     }
@@ -8801,7 +8814,7 @@ void ClientPlayer::onDisApplyEquips(int param_2, int param_3, int param_4, int p
   aiStack_f8[0] = iVar3 + 8;
   stub_ObserverEvent_SetData_EventObj(aiStack_f8,extraout_r1,iVar1,iVar1 >> 0x1f);
   stub_ObserverEvent_SetData_ToObj(aiStack_f8,extraout_r1_00,0xffffffff,0xffffffff);
-  stub_ObserverEvent_SetData_Item(aiStack_f8,param_4,1,param_2);
+  ((ObserverEvent*)(uintptr_t)(aiStack_f8))->SetData_Item((int)(param_4),(int)(1),(int)(param_2));
   stub_ObserverEventManager_OnTriggerEvent(**(undefined4 **)(uintptr_t)(iRam00945934 + 0x9458fc),iRam00945938 + 0x945900,aiStack_f8);
   this->onDisApplyEquips(param_4);
   aiStack_f8[0] = iVar3 + 8;
@@ -9018,7 +9031,7 @@ undefined4 ClientPlayer::getAimPos(undefined4 *param_2, undefined4 *param_3, und
     uStack_128 = 0;
     goto LAB_00945b8e;
   }
-  iVar5 = stub_World_pickAll(BASE->f_0090,&iStack_15c,&uStack_140,&uStack_d0,0,0);
+  iVar5 = ((World*)(uintptr_t)(BASE->f_0090))->pickAll((uintptr_t)(&iStack_15c),(uintptr_t)(&uStack_140),(uintptr_t)(&uStack_d0),(uintptr_t)(0),(int)(0));
   if (iVar5 == 2) {
     *param_2 = uStack_e4;
     *param_3 = uStack_e0;
@@ -9227,7 +9240,7 @@ void ClientPlayer::applyEquipsOnTrigger(undefined4 param_2, int param_3)
   aiStack_f0[0] = iVar3 + 8;
   stub_ObserverEvent_SetData_EventObj(aiStack_f0,extraout_r1,iVar1,iVar1 >> 0x1f);
   stub_ObserverEvent_SetData_ToObj(aiStack_f0,extraout_r1_00,0xffffffff,0xffffffff);
-  stub_ObserverEvent_SetData_Item(aiStack_f0,param_2,1,param_3 + 8000);
+  ((ObserverEvent*)(uintptr_t)(aiStack_f0))->SetData_Item((int)(param_2),(int)(1),(int)(param_3 + 8000));
   stub_ObserverEventManager_OnTriggerEvent(**(undefined4 **)(uintptr_t)(iRam00946124 + 0x9460f6),iRam00946128 + 0x9460fa,aiStack_f0);
   aiStack_f0[0] = iVar3 + 8;
   stub_ObserverEvent_dtorObserverEvent(aiStack_f0);
@@ -9374,7 +9387,7 @@ void ClientPlayer::onBuffAppend(int param_2, int param_3)
     iVar3 = *piVar2;
     aiStack_f0[0] = iVar3 + 8;
     stub_ObserverEvent_SetData_EventObj(aiStack_f0,extraout_r1,iVar1,iVar1 >> 0x1f);
-    stub_ObserverEvent_SetData_Buff(aiStack_f0,param_2,param_3);
+    ((ObserverEvent*)(uintptr_t)(aiStack_f0))->SetData_Buff((int)(param_2),(int)(param_3));
     stub_ObserverEventManager_OnTriggerEvent(**(undefined4 **)(uintptr_t)(iRam009462f4 + 0x9462b8),iRam009462f8 + 0x9462bc,aiStack_f0);
     aiStack_f0[0] = iVar3 + 8;
     stub_ObserverEvent_dtorObserverEvent(aiStack_f0);
@@ -9401,7 +9414,7 @@ void ClientPlayer::onBuffRemove(int param_2, int param_3)
     iVar3 = *piVar2;
     aiStack_f0[0] = iVar3 + 8;
     stub_ObserverEvent_SetData_EventObj(aiStack_f0,extraout_r1,iVar1,iVar1 >> 0x1f);
-    stub_ObserverEvent_SetData_Buff(aiStack_f0,param_2,param_3);
+    ((ObserverEvent*)(uintptr_t)(aiStack_f0))->SetData_Buff((int)(param_2),(int)(param_3));
     stub_ObserverEventManager_OnTriggerEvent(**(undefined4 **)(uintptr_t)(iRam009463ac + 0x946370),iRam009463b0 + 0x946374,aiStack_f0);
     aiStack_f0[0] = iVar3 + 8;
     stub_ObserverEvent_dtorObserverEvent(aiStack_f0);
@@ -10045,7 +10058,7 @@ undefined4 ClientPlayer::trySplitDisguise(short param_2)
   
   iStack_30 = this->isDead();
   if ((iStack_30 == 0) &&
-     (iVar1 = stub_DefManager_getRoleSkinDef(**(undefined4 **)(uintptr_t)(iRam0094c320 + 0x94c1d6),param_2),
+     (iVar1 = ((DefManager*)(uintptr_t)(**(undefined4 **)(uintptr_t)(iRam0094c320 + 0x94c1d6)))->getRoleSkinDef((int)(param_2)),
      iVar1 != 0)) {
     piVar2 = (int *)((ClientActor *)(uintptr_t)(param_1))->getPosition();
     iVar10 = *piVar2;
@@ -10067,7 +10080,7 @@ undefined4 ClientPlayer::trySplitDisguise(short param_2)
         iVar1 = iRam0094c324;
       }
       else {
-        iVar3 = stub_ActorLocoMotion_isInSpaceAirBlock(BASE->f_00a8);
+        iVar3 = ((ActorLocoMotion*)(uintptr_t)(BASE->f_00a8))->isInSpaceAirBlock();
         if ((iVar3 == 0) && (iVar3 = ((ClientActor *)(uintptr_t)(param_1))->isInWater(), iVar3 == 0)) {
           uVar8 = -(((int)*(short *)(iVar1 + iRam0094c330) >> 0x1f) -
                     (int)*(short *)(iVar1 + iRam0094c330) >> 0x1f);
@@ -11201,7 +11214,7 @@ void ClientPlayer::enterWorld(uintptr_t p1)
     if (iVar4 == 0) {
       uVar1 = (**(code **)(intptr_t)(*param_1 + 0x300))(param_1,0);
     }
-    stub_ActorBody_setNeedUpdateAnim(iVar3,uVar1);
+    ((ActorBody*)(uintptr_t)(iVar3))->setNeedUpdateAnim((bool)(uVar1));
   }
   iVar3 = (**(code **)(intptr_t)(*param_2 + 8))(param_2);
   if (iVar3 == 0) {
@@ -11592,7 +11605,7 @@ undefined4 ClientPlayer::killedByActor(int *param_2)
         uVar5 = stub_DefManager_getStringDef(uVar5,iVar2 + 0xe5);
         func_0x0093f8e4(auStack_120,uVar5,piVar3,param_1);
         puVar7 = *(undefined4 **)(iVar9 + iRam00953a28);
-        piVar4 = (int *)stub_ClientManager_getCurGame(*puVar7);
+        piVar4 = (int *)((ClientManager*)(uintptr_t)(*puVar7))->getCurGame();
         (**(code **)(intptr_t)(*piVar4 + 0x94))(piVar4,auStack_120,1,0,1);
         uVar5 = (**(code **)(intptr_t)(*(int *)(uintptr_t)BASE->f_0090 + 0x20))();
         uVar8 = ((ClientActor *)(uintptr_t)(param_1))->getPosition();
@@ -11607,7 +11620,7 @@ undefined4 ClientPlayer::killedByActor(int *param_2)
           }
           uVar5 = stub_DefManager_getStringDef(*puVar6,iVar2 + 0xe6);
           func_0x0093f8e4(auStack_120,uVar5,piVar3,param_1);
-          piVar4 = (int *)stub_ClientManager_getCurGame(*puVar7);
+          piVar4 = (int *)((ClientManager*)(uintptr_t)(*puVar7))->getCurGame();
           (**(code **)(intptr_t)(*piVar4 + 0x94))(piVar4,auStack_120,1,0,1);
           if (6 < iVar2) {
             iVar2 = 6;
@@ -11624,7 +11637,7 @@ undefined4 ClientPlayer::killedByActor(int *param_2)
           }
           uVar5 = stub_DefManager_getStringDef(*puVar6,iVar2 + 0xf0);
           func_0x0093f8e4(auStack_120,uVar5,piVar3,param_1);
-          piVar3 = (int *)stub_ClientManager_getCurGame(*puVar7);
+          piVar3 = (int *)((ClientManager*)(uintptr_t)(*puVar7))->getCurGame();
           (**(code **)(intptr_t)(*piVar3 + 0x94))(piVar3,auStack_120,1,0,1);
         }
       }
@@ -11679,7 +11692,7 @@ void ClientPlayer::openEditActorModelUI(int *param_2)
       (*pcVar3)(param_2,uVar2);
       iVar1 = this->hasUIControl();
       if (iVar1 != 0) {
-        stub_GameEventQue_postOpenEditActorModel(**(undefined4 **)(uintptr_t)(iRam00953be4 + 0x953bca));
+        ((GameEventQue*)(uintptr_t)(**(undefined4 **)(uintptr_t)(iRam00953be4 + 0x953bca)))->postOpenEditActorModel();
       }
     }
   }
@@ -11727,7 +11740,7 @@ void ClientPlayer::openFullyCustomModelUI(int *param_2)
             func_0x01871148(aiStack_1c[0] + -0xc,auStack_20);
           }
         }
-        stub_GameEventQue_postOpenEditFullyCustomModel(**(undefined4 **)(iVar3 + iRam00953cf0),uVar2);
+        ((GameEventQue*)(uintptr_t)(**(undefined4 **)(iVar3 + iRam00953cf0)))->postOpenEditFullyCustomModel((bool)(uVar2));
       }
     }
   }
@@ -12193,7 +12206,7 @@ void ClientPlayer::carryActor(ClientActor *in_actor, WCoord in_coord)
       stub_m_updateBound(param_1,uVar4,*(undefined4 *)(iVar1 + 0xd0));
       iVar1 = this->hasUIControl();
       if (iVar1 != 0) {
-        stub_GameEventQue_postShapeShiftInfo(**(undefined4 **)(iVar6 + iRam00955424),1);
+        ((GameEventQue*)(uintptr_t)(**(undefined4 **)(iVar6 + iRam00955424)))->postShapeShiftInfo((bool)(1));
         stub_PlayerControl_setViewMode(**(undefined4 **)(iVar6 + iRam00955428),1,0);
       }
     }
@@ -12214,7 +12227,7 @@ void ClientPlayer::carryActor(ClientActor *in_actor, WCoord in_coord)
     stub_m_updateBound(param_1,0xb4,0x3c);
     iVar1 = this->hasUIControl();
     if (iVar1 != 0) {
-      stub_GameEventQue_postShapeShiftInfo(**(undefined4 **)(iVar6 + iRam00955424),0);
+      ((GameEventQue*)(uintptr_t)(**(undefined4 **)(iVar6 + iRam00955424)))->postShapeShiftInfo((bool)(0));
       piVar5 = *(int **)(iVar6 + iRam00955428);
       if ((*(int *)(intptr_t)(*piVar5 + 0x610) < 4) &&
          (iVar1 = this->isShapeShift(), iVar1 == 0)) {
@@ -12366,16 +12379,16 @@ int ClientPlayer::placeBlock(int param_2, int param_3, int param_4, int param_5,
   iStack_fc = param_8;
   iStack_f8 = param_9;
   if (iVar4 == 0) {
-    uVar20 = stub_World_canPlaceActorOnSide(piVar18,param_2,&iStack_118,0,param_6,0,piVar1,param_10);
+    uVar20 = ((World*)(uintptr_t)(piVar18))->canPlaceActorOnSide((int)(param_2),(uintptr_t)(&iStack_118),(bool)(0),(int)(param_6),(uintptr_t)(0),(uintptr_t)(piVar1),(bool)(param_10));
   }
   else {
-    iVar4 = stub_World_canPlaceActorOnSide(piVar18,param_2,&iStack_118,0,param_6,0,piVar1,param_10);
+    iVar4 = ((World*)(uintptr_t)(piVar18))->canPlaceActorOnSide((int)(param_2),(uintptr_t)(&iStack_118),(bool)(0),(int)(param_6),(uintptr_t)(0),(uintptr_t)(piVar1),(bool)(param_10));
     uVar20 = 1;
     if (iVar4 == 0) {
       aiStack_10c[3] = param_7;
       iStack_fc = param_8;
       iStack_f8 = param_9;
-      iVar8 = stub_World_canPlaceActorOnSide(piVar18,param_2,&iStack_118,0,param_6,param_1,piVar1,param_10);
+      iVar8 = ((World*)(uintptr_t)(piVar18))->canPlaceActorOnSide((int)(param_2),(uintptr_t)(&iStack_118),(bool)(0),(int)(param_6),(uintptr_t)(param_1),(uintptr_t)(piVar1),(bool)(param_10));
       if ((iVar8 != 0) && (piVar14 = (int *)(uintptr_t)BASE->f_00a8, (char)(long)piVar14[0x2a] != '\0')) {
         aiStack_10c[3] = iVar4;
         iStack_fc = iVar4;
@@ -12468,7 +12481,7 @@ LAB_0095559a:
       iVar17 = *(int *)(iVar19 + iRam00955aec);
       aiStack_10c[3] = iVar17 + 8;
       stub_ObserverEvent_SetData_EventObj(piVar1,extraout_r1,iVar13,iVar15);
-      stub_ObserverEvent_SetData_Block(piVar1,iVar16);
+      ((ObserverEvent*)(uintptr_t)(piVar1))->SetData_Block((int)(iVar16));
       uVar10 = __aeabi_i2f(iVar4);
       uVar11 = __aeabi_i2f(iVar8);
       uVar12 = __aeabi_i2f(iVar3);
@@ -13140,7 +13153,7 @@ void ClientPlayer::interactHorse(intptr_t param_2,undefined4 param_3)
   int *param_1 = (int *)this;
   stub_ActorBody_playAttack(BASE->f_0070);
   if (*(char *)(param_2 + 0x260) != '\0') {
-    stub_ActorContainerMob_interact(param_2,param_1,param_3,0);
+    ((ActorContainerMob*)(uintptr_t)(param_2))->interact((uintptr_t)(param_1),(bool)(param_3),(bool)(0));
   }
   return;
 }
@@ -13288,9 +13301,9 @@ void ClientPlayer::rangeAttackWithPower(int param_2, float param_3)
             iVar12 = __aeabi_fcmpgt(uVar6,0);
             uVar6 = stub_ProjectileFactory_throwItemByActor(iVar8,param_1,uStack_6c,iVar3,iVar12 != 0,uStack_70);
             if (iVar3 != param_2) break;
-            uVar9 = stub_BackPackGrid_getDuration(uVar1);
-            uVar10 = stub_BackPackGrid_getNumEnchant(uVar1);
-            uVar1 = stub_BackPackGrid_getEnchants(uVar1);
+            uVar9 = ((BackPackGrid*)(uintptr_t)(uVar1))->getDuration();
+            uVar10 = ((BackPackGrid*)(uintptr_t)(uVar1))->getNumEnchant();
+            uVar1 = ((BackPackGrid*)(uintptr_t)(uVar1))->getEnchants();
             stub_ClientActorProjectile_setProperty(uVar6,uVar9,uVar10,uVar1);
             iVar7 = iVar7 + 1;
             if (piVar2[0x2c] <= iVar7) goto LAB_00958734;
@@ -13381,7 +13394,7 @@ void ClientPlayer::doActualRangeAttack(uintptr_t param_1)
 LAB_00958b1c:
     uVar9 = stub_m_getUin(*piVar7);
     iVar2 = *piVar7;
-    uVar3 = stub_PlayerControl_getCurWorldType(iVar2);
+    uVar3 = ((PlayerControl*)(uintptr_t)(iVar2))->getCurWorldType();
     iVar8 = iRam00958c80 + 0x958b3e;
     stub_PlayerControl_statisticToWorld(iVar2,uVar9,uRam00958c84,iVar8,uVar3,auStack_4c,iVar8,iVar8,iVar8,iVar8,iVar8,iVar8);
   }
@@ -13847,7 +13860,7 @@ LAB_00959690:
       uVar2 = stub_Ogre_ScriptVM_game();
       stub_Ogre_ScriptVM_setUserTypePointer(uVar2,iRam0095972c + 0x9596b2,iRam00959730 + 0x9596b4,param_2);
     }
-    stub_GameEventQue_postOpenPlotDialogue(**(undefined4 **)(uintptr_t)(iRam00959734 + 0x9596be),param_3);
+    ((GameEventQue*)(uintptr_t)(**(undefined4 **)(uintptr_t)(iRam00959734 + 0x9596be)))->postOpenPlotDialogue((int)(param_3));
   }
   if (param_2 != 0) {
     iVar1 = *(int *)(param_2 + 0xe4);
@@ -13908,13 +13921,13 @@ undefined4 ClientPlayer::sleepInVehicleBed(int *param_2,intptr_t param_3)
       if (iVar1 != 0) {
         return 1;
       }
-      iVar1 = stub_World_hasSky(BASE->f_0090);
+      iVar1 = ((World*)(uintptr_t)(BASE->f_0090))->hasSky();
       if (iVar1 == 0) {
         return 2;
       }
       if (((**(int **)(uintptr_t)(iRam00959b28 + 0x95993c) == 0) ||
           (iVar1 = stub_HomeLandMgr_IsHomeLandWorld(), iVar1 == 0)) &&
-         (uVar9 = stub_World_getTimeInDay(BASE->f_0090), uVar9 <= uRam00959b30)) {
+         (uVar9 = ((World*)(uintptr_t)(BASE->f_0090))->getTimeInDay(), uVar9 <= uRam00959b30)) {
         return 3;
       }
       uVar2 = __aeabi_i2f(param_2[1]);
@@ -13969,7 +13982,7 @@ undefined4 ClientPlayer::sleepInVehicleBed(int *param_2,intptr_t param_3)
     BASE->f_01b0 = param_2[2];
     iVar1 = this->hasUIControl();
     if (iVar1 != 0) {
-      stub_GameEventQue_postRidingChange(**(undefined4 **)(uintptr_t)(iRam00959b2c + 0x959a94),1);
+      ((GameEventQue*)(uintptr_t)(**(undefined4 **)(uintptr_t)(iRam00959b2c + 0x959a94)))->postRidingChange((int)(1));
     }
     iVar1 = (**(code **)(intptr_t)(*(int *)(uintptr_t)BASE->f_0090 + 8))();
     if (iVar1 == 0) {
@@ -14091,7 +14104,7 @@ undefined4 ClientPlayer::sitInChair(int *param_2)
   }
   this->updateBound(0x78, 0x14);
   *(undefined4 *)(uintptr_t)(BASE->f_00a8 + 0x2c) = 0;
-  iVar1 = stub_World_blockExists(BASE->f_0090,param_2);
+  iVar1 = ((World*)(uintptr_t)(BASE->f_0090))->blockExists((uintptr_t)(param_2));
   if (iVar1 == 0) {
     (**(code **)(intptr_t)(*(int *)(uintptr_t)BASE->f_00a8 + 0x20))
               ((int *)(uintptr_t)BASE->f_00a8,*param_2 * 100 + 0x32,param_2[1] * 100 + 0x32,
@@ -14113,12 +14126,12 @@ undefined4 ClientPlayer::sitInChair(int *param_2)
   *(undefined4 *)(iVar1 + 0x7c) = 0;
   *(undefined4 *)(iVar1 + 0x80) = 0;
   *(undefined4 *)(iVar1 + 0x84) = 0;
-  stub_ActorBody_resetPos(BASE->f_0070);
+  ((ActorBody*)(uintptr_t)(BASE->f_0070))->resetPos();
   this->setJumping((bool)(0));
   *(undefined1 *)(uintptr_t)(BASE->f_00a8 + 0xa8) = 1;
   iVar1 = this->hasUIControl();
   if (iVar1 != 0) {
-    stub_GameEventQue_postRidingChange(**(undefined4 **)(uintptr_t)(iRam0095a170 + 0x95a06a),1);
+    ((GameEventQue*)(uintptr_t)(**(undefined4 **)(uintptr_t)(iRam0095a170 + 0x95a06a)))->postRidingChange((int)(1));
   }
   iVar1 = (**(code **)(intptr_t)(*(int *)(uintptr_t)BASE->f_0090 + 8))();
   if (iVar1 == 0) {
@@ -14240,7 +14253,7 @@ void ClientPlayer::wakeUp(bool p1, bool p2, bool p3)
   param_1[0x69] = 0;
   iVar2 = this->hasUIControl();
   if (iVar2 != 0) {
-    stub_GameEventQue_postRidingChange(**(undefined4 **)(uintptr_t)(iRam0095a4d8 + 0x95a3b6),0);
+    ((GameEventQue*)(uintptr_t)(**(undefined4 **)(uintptr_t)(iRam0095a4d8 + 0x95a3b6)))->postRidingChange((int)(0));
   }
   if (p1 == 0) {
     param_1[0xe1] = 100;
@@ -14342,7 +14355,7 @@ void ClientPlayer::standUpFromChair(void)
   BASE->f_0098 = uRam0095a6d8 & BASE->f_0098;
   iVar2 = this->hasUIControl();
   if (iVar2 != 0) {
-    stub_GameEventQue_postRidingChange(**(undefined4 **)(uintptr_t)(iRam0095a6e0 + 0x95a632),0);
+    ((GameEventQue*)(uintptr_t)(**(undefined4 **)(uintptr_t)(iRam0095a6e0 + 0x95a632)))->postRidingChange((int)(0));
   }
   iVar2 = (**(code **)(intptr_t)(*(int *)(uintptr_t)BASE->f_0090 + 8))();
   if (iVar2 == 0) {
@@ -14458,7 +14471,7 @@ void ClientPlayer::onInputContent(intptr_t param_1,undefined4 param_2)
   iVar4 = iRam0095a978 + 0x95a880;
   iVar2 = **(int **)(iVar4 + iRam0095a97c);
   if ((((iVar2 != 0) && (*(int *)(iVar2 + 0x18) != 0)) && (*(int *)(param_1 + 0x90) != 0)) &&
-     (iVar2 = stub_WorldManager_isGameMakerRunMode(iVar2), iVar2 != 0)) {
+     (iVar2 = ((WorldManager*)(uintptr_t)(iVar2))->isGameMakerRunMode(), iVar2 != 0)) {
     iVar2 = (**(code **)(intptr_t)(**(int **)(param_1 + 0x90) + 8))();
     if (iVar2 == 0) {
       iVar2 = stub_m_getUin(param_1);
@@ -14644,9 +14657,9 @@ int ClientPlayer::gainItemsByIndex(int param_2, int param_3, int param_4, bool p
          (iRam0095b23c + param_2 == 0)) {
         stub_ObserverEvent_ObserverEvent(auStack_f8);
         stub_ObserverEvent_SetData_EventObj(auStack_f8,extraout_r1,BASE->f_00e0,BASE->f_00e4);
-        stub_ObserverEvent_SetData_Item(auStack_f8,iVar2,iVar7,0xffffffff);
+        ((ObserverEvent*)(uintptr_t)(auStack_f8))->SetData_Item((int)(iVar2),(int)(iVar7),(int)(0xffffffff));
         if (*(int *)(intptr_t)(*(int *)(iVar1 + 0x24) + 0x3c) == 1) {
-          stub_ObserverEvent_SetData_Block(auStack_f8,iVar2);
+          ((ObserverEvent*)(uintptr_t)(auStack_f8))->SetData_Block((int)(iVar2));
         }
         stub_ObserverEventManager_OnTriggerEvent(**(undefined4 **)(iVar8 + iRam0095b258),iRam0095b25c + 0x95b164,auStack_f8);
         stub_ObserverEvent_dtorObserverEvent(auStack_f8);

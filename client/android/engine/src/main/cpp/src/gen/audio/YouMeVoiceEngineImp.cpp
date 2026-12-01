@@ -11,6 +11,8 @@
 #include "gen/audio/youme_api.h"
 #include "gen/game/Ogre.h"
 #include "gen/game/ClientGame.h"
+#include "game/ClientManager.h"
+#include "game/ClientAccountMgr.h"
 #include "gen/render/Ogre_ScriptVM.h"
 #include "gen/fullrt.h"
 #include "replacable_constants.h"
@@ -19,6 +21,10 @@
 #include <stdlib.h>
 
 namespace {
+
+extern "C" void *g_ClientManager_singleton;
+extern "C" void *g_ResourceCenter_ClientAccountMgr;
+inline ClientManager *wire1_client_manager() { return static_cast<ClientManager *>(g_ClientManager_singleton); }
 
 // 原库日志里的 __FILE__ 常量 (常量基线 0x19bf814).
 char const *const kSrcFile =
@@ -34,10 +40,10 @@ YouMeVoiceEngineImp *s_instance = 0;
 // ---- 目标类不在 gen 骨架 / 手写树里, 按本仓约定退化为变参桩 ----
 intptr_t stub_ClientPlayer_getUin(...) { return 0; }
 intptr_t stub_ClientPlayer_isHost(...) { return 0; }
-intptr_t stub_ClientManager_getCurGame(...) { return 0; }
-intptr_t stub_ClientManager_getGameData(...) { return 0; }
+
+
 intptr_t stub_GameNetManager_getInstance(...) { return 0; }
-intptr_t stub_ClientAccountMgr_getUin(...) { return 0; }
+
 intptr_t stub_Ogre_Root_setSoundSystem(...) { return 0; }
 intptr_t gFunc_getmd5(...) { return 0; }
 intptr_t stub_PB_YMChangeRoleHC_sendToClient(...) { return 0; }
@@ -234,7 +240,7 @@ undefined4 YouMeVoiceEngineImp::init(YOUME_RTC_SERVER_REGION region, char const 
 // ---- isNationalVoice @ 00ab1bf0
 undefined4 YouMeVoiceEngineImp::isNationalVoice()
 {
-  void *curGame = (void *)(uintptr_t)stub_ClientManager_getCurGame();
+  void *curGame = (void *)(uintptr_t)(wire1_client_manager() ? wire1_client_manager()->getCurGame() : 0);
   if (curGame == 0) {
     return 0;
   }
@@ -267,7 +273,7 @@ int YouMeVoiceEngineImp::joinTeamRoom()
   ::memset(userName, 0, sizeof(userName));
   ::memset(password, 0, sizeof(password));
   userName[0] = 0;
-  void *curGame = (void *)(uintptr_t)stub_ClientManager_getCurGame();
+  void *curGame = (void *)(uintptr_t)wire1_client_manager()->getCurGame();
   uint32_t extra = 0;
   if (curGame != 0) {
     if (__m<uint32_t>((char *)curGame + 0x460) != 0 && __m<uint32_t>((char *)curGame + 0x1c4) == 0) {
@@ -400,7 +406,7 @@ undefined4 YouMeVoiceEngineImp::joinVoiceRoom()
     quitRoom();
     return 0xfffffffbu;
   }
-  void *curGame = (void *)(uintptr_t)stub_ClientManager_getCurGame();
+  void *curGame = (void *)(uintptr_t)wire1_client_manager()->getCurGame();
   bool spectator = false;
   if (curGame != 0) {
     uint32_t worldFlag = __m<uint32_t>((char *)curGame + 0x460);
@@ -411,7 +417,8 @@ undefined4 YouMeVoiceEngineImp::joinVoiceRoom()
   if (stub_ClientPlayer_getUin() != 0) {
     void *net = (void *)(uintptr_t)stub_GameNetManager_getInstance();
     uint32_t hostUin = net ? __m<uint32_t>((char *)net + 0x8c) : 0;
-    if ((uint32_t)stub_ClientAccountMgr_getUin() == hostUin) {
+    ClientAccountMgr *accountMgr = reinterpret_cast<ClientAccountMgr *>(g_ResourceCenter_ClientAccountMgr);
+    if ((uint32_t)(accountMgr ? accountMgr->getUin() : 0) == hostUin) {
       role = 5;
     }
   }
@@ -972,7 +979,7 @@ void YouMeVoiceEngineImp::youMeGrabMicEventCallBack(YouMeGrabMicCallBackEvent co
 // ---- enableOpenYouMe @ 00ab2b58
 undefined1 YouMeVoiceEngineImp::enableOpenYouMe()
 {
-  int32_t gameEnv = (int32_t)stub_ClientManager_getGameData(0, "game_env");
+  int32_t gameEnv = (int32_t)(wire1_client_manager() ? wire1_client_manager()->getGameData((uintptr_t)("game_env")) : 0);
   unsigned char enabled = 1;
   if (gameEnv < 10) {
     enabled = 0;
@@ -1296,7 +1303,7 @@ int YouMeVoiceEngineImp::changeNationalRole(int role)
     if (enableOpenYouMe() != 0) {
       voiceFlag = (role == 3) ? 0 : 1;
     }
-    int gameEnv = (int)stub_ClientManager_getGameData(0, "speakerswitch");
+    int gameEnv = (int)(wire1_client_manager() ? wire1_client_manager()->getGameData((uintptr_t)("speakerswitch")) : 0);
     sendToHostVoice(gameEnv, voiceFlag, role);
   }
   sendToHostChangeRoleResult(ret);

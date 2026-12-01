@@ -15,6 +15,11 @@
 #include "g6_stubs.h"
 #include "g6_globals.h"
 #include "ActorHalfGiant.h"
+#include "game/ActorLocoMotion.h"
+#include "game/ClientActorMgr.h"
+#include "game/GameEventQue.h"
+#include "game/WorldManager.h"
+#include "gen/game/ActorBody.h"
 
 static_assert(sizeof(ActorHalfGiant) >= 696, "ActorHalfGiant 对象体需覆盖原库 696 字节");
 
@@ -222,7 +227,7 @@ void ActorHalfGiant::enterWorld(uintptr_t p1) {
   iStack_2c = iVar2 + (((iVar7 + iVar2 * -100 )>> 0x1f));
   iStack_28 = iVar3 + (((iVar3 * -100 + iVar5 )>> 0x1f));
   uVar4 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0xac)))());
-  stub_WorldManager_addBossPoint(uVar8, &iStack_2c, uVar4);
+  ((WorldManager*)(uintptr_t)(uVar8))->addBossPoint((uintptr_t)(&iStack_2c),(int)(uVar4));
   iVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 8)))());
   if (iVar2 == 0) {
     summonGhosts();
@@ -270,7 +275,7 @@ void ActorHalfGiant::tick() {
   bVar13 = iVar3 != 0;
   if (*(char *)(uintptr_t)((int)((uintptr_t)this) + iRam00cfc67c) == '\0') {
     if (!bVar13) goto LAB_00cfc4b0;
-    stub_GameEventQue_postBossState(**(uint32_t **)(uintptr_t)(iVar8 + iRam00cfc680), *(uint32_t *)(uintptr_t)fld_0x2ac_u32(), 0xfffffffe);
+    ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar8 + iRam00cfc680)))->postBossState((int)(*(uint32_t *)(uintptr_t)fld_0x2ac_u32()),(int)(0xfffffffe));
     iVar3 = iRam00cfc688;
     fld_0x288_u32() = iRam00cfc688;
     *(uint8_t *)(uintptr_t)((int)((uintptr_t)this) + iVar1) = 1;
@@ -283,7 +288,7 @@ LAB_00cfc3b8:
       uVar5 = **(uint32_t **)(uintptr_t)(iVar8 + iRam00cfc680);
       uVar12 = *(uint32_t *)(uintptr_t)fld_0x2ac_u32();
       uVar4 = ((int32_t)__asf(*(uint32_t *)(uintptr_t)(iVar10 + 8)));
-      stub_GameEventQue_postBossState(uVar5, uVar12, uVar4);
+      ((GameEventQue*)(uintptr_t)(uVar5))->postBossState((int)(uVar12),(int)(uVar4));
     }
   }
   else {
@@ -291,7 +296,7 @@ LAB_00cfc3b8:
       iVar3 = fld_0x288_u32();
       goto LAB_00cfc3b8;
     }
-    stub_GameEventQue_postBossState(**(uint32_t **)(uintptr_t)(iVar8 + iRam00cfc680), *(uint32_t *)(uintptr_t)fld_0x2ac_u32(), 0xffffffff);
+    ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar8 + iRam00cfc680)))->postBossState((int)(*(uint32_t *)(uintptr_t)fld_0x2ac_u32()),(int)(0xffffffff));
 LAB_00cfc4b0:
     *(bool *)(uintptr_t)((int)((uintptr_t)this) + iRam00cfc67c) = bVar13;
   }
@@ -301,7 +306,7 @@ LAB_00cfc4b0:
   uVar4 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)fld_0x90_u32() + 0xa8)))());
   uVar5 = ClientActor::getPosition();
   uVar2 = ((int32_t)__asf(uVar2));
-  iVar1 = stub_ClientActorMgr_selectNearPlayer(uVar4, uVar5, uVar2, 0, 0);
+  iVar1 = ((ClientActorMgr*)(uintptr_t)(uVar4))->selectNearPlayer((uintptr_t)(uVar5),(int)(uVar2),(uintptr_t)(0),(uintptr_t)(0));
   fld_0x280_i8() = '\x01' - (iVar1 == 0);
   fld_0x264_u32() = fld_0x264_u32() + 1;
   iVar1 = getGhostsDeadNum();
@@ -331,11 +336,11 @@ LAB_00cfc4b0:
     }
     iVar1 = *(int *)(uintptr_t)(fld_0x2ac_u32() + 0x140);
     uVar2 = ClientActor::getPosition();
-    iVar1 = stub_ClientActorMgr_selectNearPlayer(uVar4, uVar2, iVar1 * 100, 0, 0);
+    iVar1 = ((ClientActorMgr*)(uintptr_t)(uVar4))->selectNearPlayer((uintptr_t)(uVar2),(int)(iVar1 * 100),(uintptr_t)(0),(uintptr_t)(0));
     if (iVar1 == 0) {
     }
     setAIState(2);
-    stub_GameEventQue_postGameDialogue(**(uint32_t **)(uintptr_t)(iVar8 + iRam00cfc680), uRam00cfc684);
+    ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar8 + iRam00cfc680)))->postGameDialogue((int)(uRam00cfc684));
   }
   if (iVar1 == 1) {
     iVar1 = fld_0x264_u32();
@@ -546,7 +551,7 @@ joined_r0x00cfb5e0:
     *piVar3 = iVar2;
   }
   stub_StatisticRainforest_reportKillBossByOldInterface(iVar2, *(uint32_t *)(uintptr_t)fld_0x2ac_u32());
-  stub_ActorLocoMotion_onDie(fld_0xa8_u32());
+  ((ActorLocoMotion*)(uintptr_t)(fld_0xa8_u32()))->onDie();
   if ((int *)(uintptr_t)fld_0xb0_u32() != (int *)(uintptr_t)0x0) {
     ((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)fld_0xb0_u32() + 0x14)))();
   }
@@ -568,7 +573,7 @@ joined_r0x00cfb5e0:
     piVar3 = (decltype(piVar3))(uintptr_t)(piVar3 + 2);
   } while ((uintptr_t)(piVar3) != ((uintptr_t)this) + 0x98);
   if (*(char *)(uintptr_t)((int)((uintptr_t)this) + iRam00cfb7a0) != '\0') {
-    stub_GameEventQue_postBossState(**(uint32_t **)(uintptr_t)(iVar7 + iRam00cfb7a4), *(uint32_t *)(uintptr_t)fld_0x2ac_u32(), 0xffffffff);
+    ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar7 + iRam00cfb7a4)))->postBossState((int)(*(uint32_t *)(uintptr_t)fld_0x2ac_u32()),(int)(0xffffffff));
   }
 }
 
@@ -667,7 +672,7 @@ void ActorHalfGiant::init(int n1) {
   iVar1 = (uintptr_t)::operator new(0x31c);
   fld_0x70_u32() = iVar1;
   stub_ClientMob_initMobBody(iVar1, fld_0x2ac_u32(), 0);
-  stub_ActorBody_setNeedUpdateAnim(fld_0x70_u32(), 0);
+  ((ActorBody*)(uintptr_t)(fld_0x70_u32()))->setNeedUpdateAnim((bool)(0));
   *(uint8_t *)(uintptr_t)(fld_0x70_u32() + 0x234) = 1;
   stub_ActorBody_playMotion(fld_0x70_u32(), **(uint32_t **)(uintptr_t)(iRam00cfbaa4 + 0xcfba48), 0, 0);
   stub_func_0x00642460(auStack_128, 0x100, iRam00cfbaa8 + 0xcfba5e, *(uint32_t *)(uintptr_t)fld_0x2ac_u32());
@@ -857,7 +862,7 @@ void ActorHalfGiant::beatGround(uintptr_t p1, uintptr_t v2) {
   uVar2 = ClientActor::getPosition();
   __fb(__asf(*(uint32_t *)(uintptr_t)(fld_0x2ac_u32() + 0x144)) * __asf(uRam00cfc24c));
   uVar3 = __aeabi_f2iz();
-  stub_ClientActorMgr_selectNearAllPlayers(uVar1, &iStack_38, uVar2, uVar3, iRam00cfc250 + 0xcfbf7a, 0);
+  ((ClientActorMgr*)(uintptr_t)(uVar1))->selectNearAllPlayers((uintptr_t)(&iStack_38),(uintptr_t)(uVar2),(int)(uVar3),(uintptr_t)(iRam00cfc250 + 0xcfbf7a),(uintptr_t)(0));
   piStack_28 = (int *)(uintptr_t)0x0;
   uStack_24 = 0;
   piStack_2c = (int *)(uintptr_t)0x0;
@@ -865,7 +870,7 @@ void ActorHalfGiant::beatGround(uintptr_t p1, uintptr_t v2) {
   uVar2 = ClientActor::getPosition();
   __fb(__asf(*(uint32_t *)(uintptr_t)(fld_0x2ac_u32() + 0x144)) * __asf(uRam00cfc24c));
   uVar3 = __aeabi_f2iz();
-  stub_ClientActorMgr_selectNearAllMobs(uVar1, &piStack_2c, uVar2, uVar3, iRam00cfc254 + 0xcfbfc2, 0);
+  ((ClientActorMgr*)(uintptr_t)(uVar1))->selectNearAllMobs((uintptr_t)(&piStack_2c),(uintptr_t)(uVar2),(int)(uVar3),(uintptr_t)(iRam00cfc254 + 0xcfbfc2),(uintptr_t)(0));
   if (__b_v2 == 0) {
     if (((iStack_34 - iStack_38 )>> 2) != 0) {
       uVar8 = 0;
@@ -1001,7 +1006,7 @@ int ActorHalfGiant::findPlayerToAttack() {
   uVar2 = ClientActor::getPosition();
   __fb(__asf(*(uint32_t *)(uintptr_t)(fld_0x2ac_i32() + 0x144)) * __asf(uRam00cfc320));
   uVar3 = __aeabi_f2iz();
-  iVar4 = stub_ClientActorMgr_selectNearPlayer(uVar1, uVar2, uVar3, 0, 0);
+  iVar4 = ((ClientActorMgr*)(uintptr_t)(uVar1))->selectNearPlayer((uintptr_t)(uVar2),(int)(uVar3),(uintptr_t)(0),(uintptr_t)(0));
   if ((iVar4 == 0) || (iVar5 = isSuitableTarget(iVar4), iVar5 == 0)) {
     iVar4 = 0;
   }

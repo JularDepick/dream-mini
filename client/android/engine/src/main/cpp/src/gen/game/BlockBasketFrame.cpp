@@ -157,7 +157,7 @@ void BlockBasketFrame::onBlockAdded(World* p1, WCoord const& p2)
   uintptr_t __b_p2 = (uintptr_t)&p2;
   int iVar1;
 
-  stub_stub_BlockMaterial_onBlockAdded();
+  BlockMaterial::onBlockAdded(p1, p2);
   iVar1 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x28)))(__b_p1,__b_p2);
   if (iVar1 != 0) {
     reinterpret_cast<Chunk *>(iVar1)->addSearchBlock(stub___fldd((uintptr_t)__b_p2, 0) - *(int *)(iVar1 + 0x110), stub___fldd((uintptr_t)__b_p2, (1) * 4) - *(int *)(iVar1 + 0x114), stub___fldd((uintptr_t)__b_p2, (2) * 4) - *(int *)(iVar1 + 0x118), (*(uint32_t *)((char *)this + 0x8)));

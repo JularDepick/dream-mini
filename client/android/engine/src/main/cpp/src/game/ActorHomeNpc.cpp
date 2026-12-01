@@ -15,6 +15,8 @@
 #include "g6_stubs.h"
 #include "g6_globals.h"
 #include "ActorHomeNpc.h"
+#include "game/DefManager.h"
+#include "game/GameEventQue.h"
 
 static_assert(sizeof(ActorHomeNpc) >= 724, "ActorHomeNpc 对象体需覆盖原库 724 字节");
 
@@ -294,7 +296,7 @@ uint32_t ActorHomeNpc::interact(uintptr_t p1, bool b2, bool b3) {
       stub_GameNetManager_sendToClient(uVar2, uVar3, uRam00cfd6b8, auStack_28, 0, 1, 3, 1, 0);
       return 1;
     }
-    stub_GameEventQue_postOpenHomeNpc(**(uint32_t **)(uintptr_t)(iRam00cfd6bc + 0xcfd68a), fld_0x2cc_u32());
+    ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iRam00cfd6bc + 0xcfd68a)))->postOpenHomeNpc((int)(fld_0x2cc_u32()));
     uVar2 = 1;
   }
   return uVar2;
@@ -353,7 +355,7 @@ uint32_t ActorHomeNpc::init(int n1) {
   if (iVar3 == 0) {
     return 0;
   }
-  piVar4 = (int *)(uintptr_t)stub_DefManager_getMonsters(**(uint32_t **)(uintptr_t)(iRam00cfd59c + 0xcfd48e));
+  piVar4 = (int *)(uintptr_t)((DefManager*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iRam00cfd59c + 0xcfd48e)))->getMonsters();
   if (piVar4[3] != 0) {
     iVar7 = piVar4[1];
     __uidivmod(n1, iVar7);

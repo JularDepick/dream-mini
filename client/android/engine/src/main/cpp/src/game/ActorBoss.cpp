@@ -13,6 +13,7 @@
 #include "g5_stubs.h"
 #include "g5_globals.h"
 #include "ActorBoss.h"
+#include "game/WorldManager.h"
 
 // ---- ~ActorBoss: 原库无独立析构实现, 显式默认定义 (虚表锚点)
 ActorBoss::~ActorBoss() = default;
@@ -89,7 +90,7 @@ void ActorBoss::updateChunkView() {
 // ---- addMissionFlags @ 00ce4e68  (_ZN9ActorBoss15addMissionFlagsEi)
 void ActorBoss::addMissionFlags(int n1) {
   fld_0x22c_u32() = n1 | fld_0x22c_u32();
-  stub_WorldManager_saveGlobalAndPlayers(**(uint32_t **)(uintptr_t)(uint32_t)(iRam00ce4e84 + 0xce4e7a));
+  ((WorldManager*)(uintptr_t)(**(uint32_t **)(uintptr_t)(uint32_t)(iRam00ce4e84 + 0xce4e7a)))->saveGlobalAndPlayers();
   return;
 }
 

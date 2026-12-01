@@ -15,6 +15,7 @@
 #include "g6_stubs.h"
 #include "g6_globals.h"
 #include "ActorPray.h"
+#include "gen/game/HomeLandMgr.h"
 
 static_assert(sizeof(ActorPray) >= 764, "ActorPray 对象体需覆盖原库 764 字节");
 
@@ -53,7 +54,7 @@ void ActorPray::save(uintptr_t p1) {
   int iStack_30;
   int iStack_2c;
 
-  iVar1 = stub_HomeLandMgr_GetPrayStage(**(uint32_t **)(uintptr_t)(iRam00d10920 + 0xd106c6));
+  iVar1 = ((HomeLandMgr*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iRam00d10920 + 0xd106c6)))->GetPrayStage();
   iVar2 = (ClientMonster::saveMob(__b_p1), 0);
   *(uint8_t *)(uintptr_t)(__b_p1 + 0x20) = 1;
   iVar6 = *(int *)(uintptr_t)(__b_p1 + 8);

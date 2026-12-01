@@ -9,6 +9,11 @@
 #include "ClientActor.h"
 #include "ActorBoss.h"
 #include "ClientPlayer.h"
+#include "game/ActorBoss.h"
+#include "game/ActorNpc.h"
+#include "game/ClientManager.h"
+#include "game/ObserverEvent.h"
+#include "game/WorldManager.h"
 
 // ---- reTrackActor @ 00d65b30  (_ZN14ClientActorMgr12reTrackActorEv)
 void ClientActorMgr::reTrackActor() {
@@ -973,7 +978,7 @@ void ClientActorMgr::setMobGen(bool b1, bool b2) {
   piVar2 = (int *)fld_0x0_u32();
   if (((piVar2[2] != iRam00d66b88) || (piVar2[3] != 0)) &&
      ((iVar1 = ((FnPtr_t)(*(void **)(*piVar2 + 8)))(piVar2), iVar1 == 0 ||
-      (iVar1 = stub_ClientManager_getRoomHostType(**(uint32_t **)(iRam00d66b8c + 0xd66b7a)),
+      (iVar1 = ((ClientManager*)(uintptr_t)(**(uint32_t **)(iRam00d66b8c + 0xd66b7a)))->getRoomHostType(),
       iVar1 == 2)))) {
     if (b1 != 0) {
       fld_0x16_u32() = 1;
@@ -2040,7 +2045,7 @@ void ClientActorMgr::showDialogPlotNpc(int n1, bool b2) {
       uVar2 = __dynamic_cast(iVar1,*(uint32_t *)(iRam00d67e70 + 0xd67e5a),
                              *(uint32_t *)(iRam00d67e74 + 0xd67e5c),0);
     }
-    stub_ActorNpc_showDialog(uVar2, b2);
+    ((ActorNpc*)(uintptr_t)(uVar2))->showDialog((bool)(b2));
   }
   return;
 }
@@ -2839,7 +2844,7 @@ int ClientActorMgr::spawnMob(uintptr_t p1, int n2, bool b3, bool b4, float f5, i
     spawnActor(iVar1);
     return iVar1;
   }
-  uVar4 = stub_ClientManager_getGameVar(*puVar9, iRam00d695c8 + 0xd69328);
+  uVar4 = ((ClientManager*)(uintptr_t)(*puVar9))->getGameVar((uintptr_t)(iRam00d695c8 + 0xd69328));
   stub_Array_Array_2(auStack_40);
   stub_func_0x018722e4(&iStack_4c,uVar4,&iStack_48);
   stub_Array_parse(auStack_40, &iStack_4c);
@@ -3996,7 +4001,7 @@ void ClientActorMgr::checkMobGen() {
   } while (iVar2 != 9);
 LAB_00d6ae4e:
   if (*(char *)((int)((uintptr_t)this + ((0x61) * 4))) != '\0') {
-    iVar2 = stub_ClientManager_getGameVar(**(uint32_t **)(iVar7 + iRam00d6af5c), iRam00d6af60 + 0xd6ae6e);
+    iVar2 = ((ClientManager*)(uintptr_t)(**(uint32_t **)(iVar7 + iRam00d6af5c)))->getGameVar((uintptr_t)(iRam00d6af60 + 0xd6ae6e));
     stub_Array_Array_2(auStack_2c);
     stub_func_0x018722e4(&iStack_30,iVar2,auStack_38);
     stub_Array_parse(auStack_2c, &iStack_30);
@@ -4157,7 +4162,7 @@ LAB_00d6afe4:
                   do {
                     lVar19 = ((FnPtr_t)(*(void **)(*piVar15 + 0x1fc)))(piVar15,iVar2);
                     if ((0 < lVar19) &&
-                       (piVar3 = (int *)stub_WorldManager_getPlayerByUin(*piVar1, (int)lVar19),
+                       (piVar3 = (int *)((WorldManager*)(uintptr_t)(*piVar1))->getPlayerByUin((int)((int)lVar19)),
                        piVar3 != (int *)0x0)) {
                       ((FnPtr_t)(*(void **)(*piVar3 + 0x110)))(piVar3,0,0,0xffffffff);
                     }
@@ -4242,7 +4247,7 @@ LAB_00d6b1a8:
       piVar9 = *(int **)(iVar8 + iVar2);
     } while (piVar9 == (int *)0x0);
     tickOneActor((uintptr_t)(piVar9), 0);
-    stub_ActorBoss_updateChunkView(piVar9);
+    ((ActorBoss*)(uintptr_t)(piVar9))->updateChunkView();
     iVar8 = piVar9[6];
     if (0 < iVar8) {
       iVar8 = iVar8 + -1;
@@ -4442,7 +4447,7 @@ LAB_00d6b5fa:
       stub_ObserverEvent_ObserverEvent(auStack_100);
       stub_ObserverEvent_SetData_EventObj(auStack_100, extraout_r1, *(uint32_t *)(iVar8 + 0xe0), *(uint32_t *)(iVar8 + 0xe4));
       stub_ObserverEvent_SetData_ToObj(auStack_100, extraout_r1_00, __fldd((uintptr_t)__b_p1, (0x38) * 4), __fldd((uintptr_t)__b_p1, (0x39) * 4));
-      stub_ObserverEvent_SetData_Item(auStack_100, uVar4, 1, 0xffffffff);
+      ((ObserverEvent*)(uintptr_t)(auStack_100))->SetData_Item((int)(uVar4),(int)(1),(int)(0xffffffff));
       uVar4 = __fb((float)(int32_t)__w32(iStack_10c));
       uVar5 = __fb((float)(int32_t)__w32(iVar9));
       uVar6 = __fb((float)(int32_t)__w32(iVar1));
@@ -4459,14 +4464,14 @@ LAB_00d6b5fa:
   stub_ObserverEvent_ObserverEvent(auStack_100);
   stub_ObserverEvent_SetData_EventObj(auStack_100, extraout_r1_01, iStack_104, iStack_108);
   stub_ObserverEvent_SetData_ToObj(auStack_100, extraout_r1_02, __fldd((uintptr_t)__b_p1, (0x38) * 4), __fldd((uintptr_t)__b_p1, (0x39) * 4));
-  stub_ObserverEvent_SetData_Item(auStack_100, uVar4, 1, 0xffffffff);
+  ((ObserverEvent*)(uintptr_t)(auStack_100))->SetData_Item((int)(uVar4),(int)(1),(int)(0xffffffff));
   uVar4 = __fb((float)(int32_t)__w32(iStack_10c));
   uVar5 = __fb((float)(int32_t)__w32(iVar9));
   uVar6 = __fb((float)(int32_t)__w32(iVar1));
   stub_ObserverEvent_SetData_Position(auStack_100, uVar4, uVar5, uVar6);
   if ((0 < iStack_108) || ((iStack_108 == 0 && (iStack_104 != 0)))) {
     uVar4 = ((FnPtr_t)(*(void **)(*piVar2 + 0x240)))(piVar2);
-    stub_ObserverEvent_SetData_Actor(auStack_100, uVar4);
+    ((ObserverEvent*)(uintptr_t)(auStack_100))->SetData_Actor((int)(uVar4));
   }
   stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)(iVar7 + iRam00d6b6b0), iRam00d6b6b8 + 0xd6b676, auStack_100);
 LAB_00d6b5ca:

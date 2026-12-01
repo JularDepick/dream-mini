@@ -17,6 +17,16 @@
 #include "g12_stubs.h"
 #include "g12_globals.h"
 #include "ActorHorse.h"
+#include "game/ActorContainerMob.h"
+#include "game/ActorLocoMotion.h"
+#include "game/ClientActor.h"
+#include "game/DefManager.h"
+#include "game/GameEventQue.h"
+#include "game/World.h"
+#include "game/WorldManager.h"
+#include "gen/game/ActorBody.h"
+#include "gen/game/BackPackGrid.h"
+#include "gen/game/LivingAttrib.h"
 
 static_assert(sizeof(ActorHorse) >= 1052, "ActorHorse 对象体需覆盖原库 1052 字节");
 
@@ -124,8 +134,8 @@ ActorHorse::ActorHorse() : ActorContainerMob((int)uRam00d011a0) {
   fld_0x3f0_u32() = 0;
   fld_0x3f4_u32() = 0;
   fld_0x3fc_u32() = 0;
-  stub_BackPackGrid_reset(((uintptr_t)this) + 0xc9, uRam00d011a0);
-  stub_BackPackGrid_reset(((uintptr_t)this) + 0xd8, uRam00d011bc);
+  ((BackPackGrid*)(uintptr_t)(((uintptr_t)this) + 0xc9))->reset((int)(uRam00d011a0));
+  ((BackPackGrid*)(uintptr_t)(((uintptr_t)this) + 0xd8))->reset((int)(uRam00d011bc));
   fld_0x410_u32() = 0;
   *(uint32_t *)(uintptr_t)((int)((uintptr_t)this) + iRam00d011c0) = 0;
   fld_0x418_u32() = 0;
@@ -205,10 +215,10 @@ void ActorHorse::save(uintptr_t p1) {
   uVar6 = (ClientMonster::saveMob((uintptr_t)this), 0);
   aiStack_bc[0] = 0;
   aiStack_bc[1] = 0;
-  iVar7 = stub_BackPackGrid_isEmpty(((uintptr_t)this) + 0xc9);
+  iVar7 = ((BackPackGrid*)(uintptr_t)(((uintptr_t)this) + 0xc9))->isEmpty();
   if (iVar7 == 0) {
     aiStack_bc[0] = stub_BackPackGrid_saveWithIndex(((uintptr_t)this) + 0xc9, __b_p1);
-    iVar7 = stub_BackPackGrid_isEmpty(((uintptr_t)this) + 0xd8);
+    iVar7 = ((BackPackGrid*)(uintptr_t)(((uintptr_t)this) + 0xd8))->isEmpty();
     iVar20 = 1;
     iStack_118 = 1;
     if (iVar7 == 0) goto LAB_00d00c74;
@@ -251,7 +261,7 @@ LAB_00d00cbc:
     uStack_f8 = stub_func_0x0068842c(__b_p1, iStack_118);
   }
   else {
-    iVar7 = stub_BackPackGrid_isEmpty(((uintptr_t)this) + 0xd8);
+    iVar7 = ((BackPackGrid*)(uintptr_t)(((uintptr_t)this) + 0xd8))->isEmpty();
     iVar20 = 0;
     uStack_f8 = 0;
     if (iVar7 == 0) {
@@ -944,13 +954,13 @@ LAB_00d012ae:
   }
   piVar12 = (int *)(uintptr_t)fld_0xb0_u32();
   pcVar14 = (decltype(pcVar14))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar12 + 0x34));
-  uVar1 = stub_BackPackGrid_getItemID(((uintptr_t)this) + 0xc9);
-  uVar2 = stub_BackPackGrid_getDuration(((uintptr_t)this) + 0xc9);
+  uVar1 = ((BackPackGrid*)(uintptr_t)(((uintptr_t)this) + 0xc9))->getItemID();
+  uVar2 = ((BackPackGrid*)(uintptr_t)(((uintptr_t)this) + 0xc9))->getDuration();
   (*pcVar14)(piVar12,0,uVar1,uVar2);
   if ((char)fld_0x2f8_u32() != '\0') {
     pcVar14 = (decltype(pcVar14))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar12 + 0x34));
-    uVar1 = stub_BackPackGrid_getItemID(((uintptr_t)this) + 0xd8);
-    uVar2 = stub_BackPackGrid_getDuration(((uintptr_t)this) + 0xd8);
+    uVar1 = ((BackPackGrid*)(uintptr_t)(((uintptr_t)this) + 0xd8))->getItemID();
+    uVar2 = ((BackPackGrid*)(uintptr_t)(((uintptr_t)this) + 0xd8))->getDuration();
     (*pcVar14)(piVar12,1,uVar1,uVar2);
   }
   if ((*(uint16_t *)(uintptr_t)((intptr_t)__b_p1 - __fldd((uintptr_t)__b_p1, 0)) < 0x1d) ||
@@ -1076,7 +1086,7 @@ LAB_00d0286e:
       iVar1 = fld_0x70_u32();
       if (iVar1 != 0) {
 LAB_00d0287c:
-        stub_ActorBody_setNeedUpdateAnim(iVar1, 1);
+        ((ActorBody*)(uintptr_t)(iVar1))->setNeedUpdateAnim((bool)(1));
       }
     }
     if (!bVar15) {
@@ -1101,9 +1111,9 @@ SUB_00d021ec:
         fld_0x3c4_u32() = -1;
         fld_0x3d4_u8() = 0;
         if (fld_0x70_u32() != 0) {
-          stub_ActorBody_setNeedUpdateAnim(fld_0x70_u32(), 1);
+          ((ActorBody*)(uintptr_t)(fld_0x70_u32()))->setNeedUpdateAnim((bool)(1));
         }
-        stub_GameEventQue_postEventResult(**(uint32_t **)(uintptr_t)(iVar7 + iRam00d02450), 0x70, 0);
+        ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar7 + iRam00d02450)))->postEventResult((int)(0x70),(int)(0));
       }
       goto LAB_00d021d8;
     }
@@ -1120,7 +1130,7 @@ SUB_00d021ec:
       if (iVar2 == **(int **)(uintptr_t)(iVar7 + iRam00d02820)) {
         *(uint8_t *)(uintptr_t)((int)((uintptr_t)this) + iRam00d02814) = 0;
         fld_0x3d4_u8() = 1;
-        stub_GameEventQue_postEventResult(**(uint32_t **)(uintptr_t)(iVar7 + iRam00d02824), 0x70, 1);
+        ((GameEventQue*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar7 + iRam00d02824)))->postEventResult((int)(0x70),(int)(1));
       }
     }
     if (((*(char *)(uintptr_t)((int)((uintptr_t)this) + iRam00d02828) != '\0') || (*(int *)(uintptr_t)(fld_0xa8_u32() + 0xa4) == 0))
@@ -1149,7 +1159,7 @@ LAB_00d02ac8:
       iVar10 = __dynamic_cast(iVar10, *(uint32_t *)(uintptr_t)(iVar7 + iRam00d02c08), *(uint32_t *)(uintptr_t)(iVar7 + iRam00d02c0c), 0, *(uint32_t *)(uintptr_t)(iVar7 + iRam00d02c08), *(uint32_t *)(uintptr_t)(iVar7 + iRam00d02c0c));
       if (iVar10 != 0) {
         bVar15 = true;
-        iVar2 = stub_ActorLocoMotion_isInsideNoOxygenBlock(*(uint32_t *)(uintptr_t)(iVar2 + 0xa8));
+        iVar2 = ((ActorLocoMotion*)(uintptr_t)(*(uint32_t *)(uintptr_t)(iVar2 + 0xa8)))->isInsideNoOxygenBlock();
         if (iVar2 != 0) goto LAB_00d0268a;
       }
 LAB_00d02b94:
@@ -1160,7 +1170,7 @@ LAB_00d02b94:
           iVar1 = stub_func_0x00d021dc();
         }
         if (*(int *)(uintptr_t)(iVar1 + 0x148) == 0x4b) {
-          stub_ActorBody_setNeedUpdateAnim(iVar1, 1);
+          ((ActorBody*)(uintptr_t)(iVar1))->setNeedUpdateAnim((bool)(1));
         }
       }
       goto SUB_00d021dc;
@@ -1169,7 +1179,7 @@ LAB_00d02b94:
     bVar15 = iVar5 != 0;
     iVar10 = __dynamic_cast(iVar10, *(uint32_t *)(uintptr_t)(iVar7 + iRam00d02834), *(uint32_t *)(uintptr_t)(iVar7 + iRam00d02838), 0, *(uint32_t *)(uintptr_t)(iVar7 + iRam00d02834), *(uint32_t *)(uintptr_t)(iVar7 + iRam00d02838));
     if ((iVar10 == 0) ||
-       (iVar2 = stub_ActorLocoMotion_isInsideNoOxygenBlock(*(uint32_t *)(uintptr_t)(iVar2 + 0xa8)), iVar2 == 0))
+       (iVar2 = ((ActorLocoMotion*)(uintptr_t)(*(uint32_t *)(uintptr_t)(iVar2 + 0xa8)))->isInsideNoOxygenBlock(), iVar2 == 0))
     {
       if (bVar15) goto LAB_00d02b94;
       if (iVar1 < 0) {
@@ -1204,7 +1214,7 @@ LAB_00d02dc4:
 LAB_00d02c84:
       pcVar11 = (decltype(pcVar11))(uintptr_t)((FnPtr_t)0x1);
       if (*(int *)(uintptr_t)(iVar1 + 0x148) == 0x4b) goto LAB_00d02dc4;
-      stub_ActorBody_setNeedUpdateAnim(iVar1, 0);
+      ((ActorBody*)(uintptr_t)(iVar1))->setNeedUpdateAnim((bool)(0));
       stub_ActorBody_setCurAnim(fld_0x70_u32(), 0x4b, 0);
       if (*(char *)(uintptr_t)((int)((uintptr_t)this) + iRam00d02e30) != '\0') {
         bVar15 = false;
@@ -1219,7 +1229,7 @@ LAB_00d02c84:
     if (!bVar15) goto LAB_00d02856;
     iVar1 = fld_0x70_u32();
     if ((iVar1 != 0) && (*(int *)(uintptr_t)(iVar1 + 0x148) != 0x49)) {
-      stub_ActorBody_setNeedUpdateAnim(iVar1, 0);
+      ((ActorBody*)(uintptr_t)(iVar1))->setNeedUpdateAnim((bool)(0));
       stub_ActorBody_setCurAnim(fld_0x70_u32(), 0x49, 0);
       *(uint8_t *)(uintptr_t)((int)((uintptr_t)this) + iRam00d0283c) = 1;
     }
@@ -1433,7 +1443,7 @@ LAB_00d0238a:
               iStack_5c = iVar1;
               iStack_58 = iVar1;
               iStack_54 = iVar1;
-              stub_World_getActorsInBoxExclude(fld_0x90_u32(), &iStack_5c, &iStack_44, this);
+              ((World*)(uintptr_t)(fld_0x90_u32()))->getActorsInBoxExclude((uintptr_t)(&iStack_5c),(uintptr_t)(&iStack_44),(uintptr_t)(this));
               iVar1 = iStack_5c;
               if (((iStack_58 - iStack_5c )>> 2) != 0) {
                 uVar8 = 0;
@@ -1503,15 +1513,15 @@ LAB_00d023de:
               getHorseSkill(0x17, (uintptr_t)(&iStack_44));
               iVar1 = iRam00d02bdc;
             }
-            iVar2 = stub_LivingAttrib_getBuffNum(fld_0xb0_u32());
+            iVar2 = ((LivingAttrib*)(uintptr_t)(fld_0xb0_u32()))->getBuffNum();
             if (iVar2 < 1) {
-              iVar2 = stub_LivingAttrib_isNewStatus(fld_0xb0_u32());
+              iVar2 = ((LivingAttrib*)(uintptr_t)(fld_0xb0_u32()))->isNewStatus();
               if (iVar2 == 0) {
                 iVar2 = stub_DefManager_getBuffDef(**(uint32_t **)(uintptr_t)(iVar7 + iRam00d02e40), iVar1, 1);
               }
               else {
                 puVar12 = (decltype(puVar12))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar7 + iRam00d02e40));
-                uVar3 = stub_DefManager_getRealStatusId(*puVar12, iVar1, 1);
+                uVar3 = ((DefManager*)(uintptr_t)(*puVar12))->getRealStatusId((int)(iVar1),(int)(1));
                 iVar2 = stub_DefManager_getStatusDef(*puVar12, uVar3);
               }
               uVar3 = __fb(__asf(iStack_40) * __asf(uRam00d02e44));
@@ -1567,7 +1577,7 @@ LAB_00d023de:
         }
         if (((((char)fld_0x320_u32() != '\0') && (fld_0x70_u32() != 0)) &&
             (iVar1 = stub_ActorBody_getEntity(), iVar1 != 0)) &&
-           (iVar1 = stub_ActorBody_getEntity(fld_0x70_u32()), *(int *)(uintptr_t)(iVar1 + 0x218) != 0)) {
+           (iVar1 = ((ActorBody*)(uintptr_t)(fld_0x70_u32()))->getEntity(), *(int *)(uintptr_t)(iVar1 + 0x218) != 0)) {
           fld_0x320_u8() = 0;
           iVar1 = getHorseSkill(0x27, 0);
           if (iVar1 != 0) {
@@ -1612,7 +1622,7 @@ void ActorHorse::update(float f1) {
   ClientLiving::update((uintptr_t)this);
   if ((((*(char *)(uintptr_t)(((uintptr_t)this) + iRam00cfde7c) != '\0') && (fld_0x70_i32() != 0)) &&
       (iVar1 = stub_ActorBody_getEntity(), iVar1 != 0)) && (fld_0xa8_i32() != 0)) {
-    piVar2 = (int *)(uintptr_t)stub_ActorBody_getEntity(fld_0x70_u32());
+    piVar2 = (int *)(uintptr_t)((ActorBody*)(uintptr_t)(fld_0x70_u32()))->getEntity();
     iVar6 = fld_0xa8_i32();
     iVar7 = *(int *)(uintptr_t)(iVar6 + 0x6c);
     iVar8 = *(int *)(uintptr_t)(iVar6 + 0x70);
@@ -1896,13 +1906,13 @@ uint32_t ActorHorse::interact(uintptr_t p1, bool b2, bool b3) {
         uVar2 = stub_BackPack_index2Grid(uVar2, iVar1 + iVar3);
         equipSaddle_2(uVar2);
         uVar4 = stub_ClientPlayer_getBackPack(__b_p1);
-        uVar2 = stub_BackPackGrid_getIndex(uVar2);
+        uVar2 = ((BackPackGrid*)(uintptr_t)(uVar2))->getIndex();
         stub_BackPack_afterChangeGrid(uVar4, uVar2);
         return 1;
       }
-      iVar1 = stub_BackPackGrid_isEmpty(((uintptr_t)this) + 0x324);
+      iVar1 = ((BackPackGrid*)(uintptr_t)(((uintptr_t)this) + 0x324))->isEmpty();
       if (iVar1 == 0) {
-        uVar2 = stub_ActorContainerMob_interact(this, __b_p1, 0, 0);
+        uVar2 = ((ActorContainerMob*)(uintptr_t)(this))->interact((uintptr_t)(__b_p1),(bool)(0),(bool)(0));
         return uVar2;
       }
     }
@@ -2136,7 +2146,7 @@ uint32_t * ActorHorse::getRiddenBindPos(uintptr_t p1) {
   if ((((1 < *(int *)(uintptr_t)(__b_p1 + 0x3f8)) &&
        (iVar1 = stub_ClientActor_findRiddenIndex(__b_p1, v2, v2, *(int *)(uintptr_t)(__b_p1 + 0x3f8), v3),
        *(int *)(uintptr_t)(__b_p1 + 0x70) != 0)) && (iVar2 = stub_ActorBody_getEntity(), iVar2 != 0)) &&
-     (iVar2 = stub_ActorBody_getEntity(*(uint32_t *)(uintptr_t)(__b_p1 + 0x70)), *(int *)(uintptr_t)(iVar2 + 0x184) != 0))
+     (iVar2 = ((ActorBody*)(uintptr_t)(*(uint32_t *)(uintptr_t)(__b_p1 + 0x70)))->getEntity(), *(int *)(uintptr_t)(iVar2 + 0x184) != 0))
   {
     stub_ActorBody_getBindPointPos(this, *(uint32_t *)(uintptr_t)(__b_p1 + 0x70), iVar1 + 200, 0);
     return (uint32_t *)(uintptr_t)this;
@@ -2405,7 +2415,7 @@ uint32_t ActorHorse::getItemAndAttrib(uintptr_t p1, uintptr_t p2) {
 
   iVar4 = ((uintptr_t)this) + 0x324;
   do {
-    iVar1 = stub_BackPackGrid_isEmpty(iVar4);
+    iVar1 = ((BackPackGrid*)(uintptr_t)(iVar4))->isEmpty();
     if (iVar1 == 0) {
       iVar3 = __fldd((uintptr_t)__b_p1, (1) * 4);
       iVar1 = __fldd((uintptr_t)__b_p1, (2) * 4);
@@ -2444,14 +2454,14 @@ void ActorHorse::afterChangeGrid(int n1) {
   piVar5 = __ptr<int *>(fld_0xb0_u32());
   if (n1 == iRam00cfdb58) {
     pcVar4 = (decltype(pcVar4))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar5 + 0x34));
-    uVar1 = stub_BackPackGrid_getItemID(((uintptr_t)this) + 0x324);
-    uVar2 = stub_BackPackGrid_getDuration(((uintptr_t)this) + 0x324);
+    uVar1 = ((BackPackGrid*)(uintptr_t)(((uintptr_t)this) + 0x324))->getItemID();
+    uVar2 = ((BackPackGrid*)(uintptr_t)(((uintptr_t)this) + 0x324))->getDuration();
     (*pcVar4)(piVar5,0,uVar1,uVar2);
   }
   else {
     pcVar4 = (decltype(pcVar4))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar5 + 0x34));
-    uVar1 = stub_BackPackGrid_getItemID(((uintptr_t)this) + 0x360);
-    uVar2 = stub_BackPackGrid_getDuration(((uintptr_t)this) + 0x360);
+    uVar1 = ((BackPackGrid*)(uintptr_t)(((uintptr_t)this) + 0x360))->getItemID();
+    uVar2 = ((BackPackGrid*)(uintptr_t)(((uintptr_t)this) + 0x360))->getDuration();
     (*pcVar4)(piVar5,1,uVar1,uVar2);
   }
   if ((__ptr<int *>(fld_0x90_u32()) != (int *)(uintptr_t)0x0) && (0 < fld_0x2f4_i32())) {
@@ -2460,7 +2470,7 @@ void ActorHorse::afterChangeGrid(int n1) {
     if (iVar3 != 0) {
       uVar2 = *__ptr<uint32_t *>(fld_0x3c0_u32());
       n1 = n1 + iRam00cfdb5c;
-      uVar1 = stub_BackPackGrid_getItemID(((uintptr_t)this) + n1 * 0x3c + 0x324);
+      uVar1 = ((BackPackGrid*)(uintptr_t)(((uintptr_t)this) + n1 * 0x3c + 0x324))->getItemID();
       stub_ClientPlayer_setAccountHorseEquip(iVar3, uVar2, n1, uVar1);
     }
   }
@@ -2511,14 +2521,14 @@ void ActorHorse::equipSaddle(uintptr_t p1) {
 
   iVar5 = iRam00cfe534 + 0xcfe450;
   uVar3 = **(uint32_t **)(uintptr_t)(iVar5 + iRam00cfe538);
-  uVar1 = stub_BackPackGrid_getItemID(__b_p1);
+  uVar1 = ((BackPackGrid*)(uintptr_t)(__b_p1))->getItemID();
   iVar2 = stub_DefManager_getToolDef(uVar3, uVar1);
   if (iVar2 != 0) {
     piVar4 = (decltype(piVar4))(uintptr_t)(((uintptr_t)this) + (uint)(*(int *)(uintptr_t)(iVar2 + 0x44) != 0x13) * 0xf + 0xc9);
     stub_BackPackGrid_setItem(__b_p1, piVar4, 0xffffffff);
     stub_BackPackGrid_setItem(piVar4, auStack_54, 0xffffffff);
     pcVar6 = (decltype(pcVar6))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(ClientActor::fld_0x0_u32() + 0x304));
-    uVar1 = stub_BackPackGrid_getIndex(piVar4);
+    uVar1 = ((BackPackGrid*)(uintptr_t)(piVar4))->getIndex();
     (*pcVar6)(this,uVar1);
     iVar2 = *(int *)(uintptr_t)(iVar5 + iRam00cfe53c);
     if ((iStack_1c + -0xc != iVar2) &&
@@ -2643,7 +2653,7 @@ void ActorHorse::checkBindPlayer(bool b1) {
       uVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0xa8)))());
       iVar1 = stub_ClientActorMgr_findPlayerByUin(uVar2, fld_0x2f4_u32());
       if (iVar1 != 0) {
-        uVar6 = stub_ClientActor_getSquareDistToActor(iVar1, this);
+        uVar6 = ((ClientActor*)(uintptr_t)(iVar1))->getSquareDistToActor((uintptr_t)(this));
         iVar3 = __aeabi_dcmpgt((int)(uintptr_t)uVar6, (int)((uint64_t)uVar6 >> 0x20),uRam00cfe920,uRam00cfe924)
         ;
         if (iVar3 == 0) {
@@ -3001,7 +3011,7 @@ void ActorHorse::getSkillEffectedActors(uintptr_t p1, float f2) {
   uStack_54 = __aeabi_f2iz();
   __fb(__asf(uVar3) * __asf(iVar2 + -0x80000000));
   uStack_50 = __aeabi_f2iz();
-  uVar4 = stub_World_moveBox(fld_0x90_u32(), &uStack_40, &uStack_58, auStack_4c);
+  uVar4 = ((World*)(uintptr_t)(fld_0x90_u32()))->moveBox((uintptr_t)(&uStack_40),(uintptr_t)(&uStack_58),(uintptr_t)(auStack_4c));
   __fldd((uintptr_t)__b_p1, (1) * 4) = __fldd((uintptr_t)__b_p1, 0);
   uVar6 = __db((double)(int32_t)__w32(uStack_58));
   uVar3 = (uint32_t)((uint64_t)uVar6 >> 0x20);
@@ -3180,7 +3190,7 @@ void ActorHorse::checkDoCatSkill(int n1, uintptr_t p2, uintptr_t p3, uintptr_t p
               if (iVar9 != 0) {
                 if (((int *)(uintptr_t)piVar1[0x24] == (int *)(uintptr_t)0x0) ||
                    (iVar9 = ((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)piVar1[0x24] + 8)))(), iVar9 == 0)) {
-                  iVar9 = stub_ClientActor_getRiddenByActor(piVar1, 0);
+                  iVar9 = ((ClientActor*)(uintptr_t)(piVar1))->getRiddenByActor((int)(0));
                   if (((iVar9 != 0) &&
                       (iVar9 = __dynamic_cast(iVar9, *(uint32_t *)(uintptr_t)(iRam00cff718 + 0xcff4d8), *(uint32_t *)(uintptr_t)(iRam00cff71c + 0xcff4da), 0),
                       iVar9 != 0)) && (iVar9 = *(int *)(uintptr_t)(iVar9 + 0xa8), iVar9 != 0)) {
@@ -3702,7 +3712,7 @@ void ActorHorse::doCatSkill() {
         uVar7 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)((uintptr_t)this) + 0x1fc)))(this,0));
         iVar1 = (int)((uint64_t)uVar7 >> 0x20);
       }
-      iVar1 = stub_WorldManager_findActorByWID(uVar6, (int)((uint64_t)uVar7 >> 0x20), (int)(uintptr_t)uVar7, iVar1);
+      iVar1 = ((WorldManager*)(uintptr_t)(uVar6))->findActorByWID((int64_t)((int)((uint64_t)uVar7 >> 0x20)),(uintptr_t)((int)(uintptr_t)uVar7),(uintptr_t)(iVar1));
       if (iVar1 != 0) {
         uVar6 = *(uint32_t *)(uintptr_t)(iVar5 + iRam00cffd60);
         iVar1 = __dynamic_cast(iVar1, *(uint32_t *)(uintptr_t)(iVar5 + iRam00cffd5c), uVar6, 0);

@@ -857,7 +857,7 @@ undefined4 EditBox::OnInputMessage(Ogre::InputEvent const&)
 // ---- onGainFocus @ 00f0c758
 void EditBox::onGainFocus()
 {
-  stub_stub_Frame_onGainFocus();
+  Frame::onGainFocus();
   this->enableIME(1, (*(uint32_t *)((char *)this + 0x184)));
   return;
 }

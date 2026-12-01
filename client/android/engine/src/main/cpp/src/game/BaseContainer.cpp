@@ -5,6 +5,7 @@
 #include "ca_stubs.h"
 #include "gp8_rt.h"
 #include "BaseContainer.h"
+#include "gen/game/BackPackGrid.h"
 
 BaseContainer::BaseContainer()
 {
@@ -33,14 +34,14 @@ void BaseContainer::onSubtractItem(uintptr_t p1, int n2, int n3)
   undefined4 uVar2;
   code *pcVar3;
 
-  if ((n2 != 0) && (iVar1 = stub_BackPackGrid_getNum(n2), n3 <= iVar1)) {
-    stub_BackPackGrid_addNum(n2, -n3);
-    iVar1 = stub_BackPackGrid_getNum(n2);
+  if ((n2 != 0) && (iVar1 = ((BackPackGrid*)(uintptr_t)(n2))->getNum(), n3 <= iVar1)) {
+    ((BackPackGrid*)(uintptr_t)(n2))->addNum((int)(-n3));
+    iVar1 = ((BackPackGrid*)(uintptr_t)(n2))->getNum();
     if (iVar1 == 0) {
-      stub_BackPackGrid_clear(n2);
+      ((BackPackGrid*)(uintptr_t)(n2))->clear();
     }
     pcVar3 = (code *)(uintptr_t)(*reinterpret_cast<uint32_t *>((char *)p1 + 0xc));
-    uVar2 = stub_BackPackGrid_getIndex(n2);
+    uVar2 = ((BackPackGrid*)(uintptr_t)(n2))->getIndex();
     pcVar3(p1, uVar2);
   }
 }

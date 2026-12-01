@@ -827,7 +827,7 @@ LAB_00f305de:
 // ---- onAnchorChanged @ 00f316b4
 void MultiEditBox::onAnchorChanged()
 {
-  stub_stub_LayoutFrame_onAnchorChanged();
+  LayoutFrame::onAnchorChanged();
   return;
 }
 
@@ -840,7 +840,7 @@ undefined4 MultiEditBox::OnInputMessage(Ogre::InputEvent const&)
 // ---- onGainFocus @ 00f31698
 void MultiEditBox::onGainFocus()
 {
-  stub_stub_Frame_onGainFocus();
+  Frame::onGainFocus();
   return;
 }
 

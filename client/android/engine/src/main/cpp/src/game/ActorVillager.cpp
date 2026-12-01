@@ -16,6 +16,12 @@
 #include "g6_globals.h"
 #include "ActorVillager.h"
 #include "ClientPlayer.h"
+#include "game/ObserverEvent.h"
+#include "game/World.h"
+#include "game/WorldManager.h"
+#include "gen/game/BackPackGrid.h"
+#include "gen/game/MobAttrib.h"
+#include "gen/game/VillagerAttrib.h"
 
 static_assert(sizeof(ActorVillager) >= 1188, "ActorVillager 对象体需覆盖原库 1188 字节");
 
@@ -138,7 +144,7 @@ LAB_00d4c848:
          (uVar13 = (uint)((uint16_t *)(uintptr_t)((intptr_t)__b_p1 - __fldd((uintptr_t)__b_p1, 0)))[10], uVar13 != 0)) {
         sVar8 = *(short *)(uintptr_t)((intptr_t)__b_p1 + uVar13);
       }
-      stub_VillagerAttrib_setHugger(iVar7, (int)(uintptr_t)sVar8);
+      ((VillagerAttrib*)(uintptr_t)(iVar7))->setHugger((short)((int)(uintptr_t)sVar8));
       if (*(uint16_t *)(uintptr_t)((intptr_t)__b_p1 - __fldd((uintptr_t)__b_p1, 0)) < 0x17) {
         *(uint16_t *)(uintptr_t)(iVar7 + 0xc0) = 0;
       }
@@ -505,9 +511,9 @@ void ActorVillager::onDie() {
       uStack_2c = fld_0x2d8_u32();
       uStack_28 = fld_0x2dc_u32();
       uStack_24 = fld_0x2e0_u32();
-      stub_WorldManager_changeVillageBedRelationship(*piVar3, fld_0x240_u32(), fld_0xe0_u32(), fld_0xe4_u32(), uStack_2c, uStack_28, uStack_24, 2);
-      stub_WorldManager_removeVillager(*piVar3, fld_0x240_u32(), fld_0xe0_u32(), fld_0xe4_u32());
-      stub_WorldManager_redistributeVillagersByProfession(*piVar3, fld_0x240_u32(), (int)fld_0x2f0_i16());
+      ((WorldManager*)(uintptr_t)(*piVar3))->changeVillageBedRelationship((int)(fld_0x240_u32()),(int64_t)(fld_0xe0_u32()),(uintptr_t)(fld_0xe4_u32()),(char)(uStack_2c),(uintptr_t)(uStack_28),(uintptr_t)(uStack_24),(uintptr_t)(2));
+      ((WorldManager*)(uintptr_t)(*piVar3))->removeVillager((int)(fld_0x240_u32()),(int64_t)(fld_0xe0_u32()),(uintptr_t)(fld_0xe4_u32()));
+      ((WorldManager*)(uintptr_t)(*piVar3))->redistributeVillagersByProfession((int)(fld_0x240_u32()),(int)((int)fld_0x2f0_i16()));
     }
     ClientMonster::onDie();
   }
@@ -585,7 +591,7 @@ void ActorVillager::beHurtOnTrigger(float f1) {
     uStack_134 = puVar3[2];
     uStack_13c = *puVar3;
     uStack_138 = puVar3[1];
-    stub_World_findNearActors(fld_0x90_u32(), &iStack_148, uStack_13c, uStack_138, uStack_134, 1, 0x3e);
+    ((World*)(uintptr_t)(fld_0x90_u32()))->findNearActors((uintptr_t)(&iStack_148),(uintptr_t)(uStack_13c),(int)(uStack_138),(int)(uStack_134),(uintptr_t)(1),(uintptr_t)(0x3e));
     uStack_12c = 0;
     puStack_128 = (uint32_t *)(uintptr_t)0x0;
     uStack_11c = 0;
@@ -795,7 +801,7 @@ LAB_00d4ceb4:
       aiStack_f8[0] = iVar2 + 8;
       stub_ObserverEvent_SetData_EventObj(aiStack_f8, iVar2, iVar3, iVar6);
       stub_ObserverEvent_SetData_ToObj(aiStack_f8, extraout_r1_01, 0xffffffff, 0xffffffff);
-      stub_ObserverEvent_SetData_Item(aiStack_f8, 1, uVar7, 0xffffffff);
+      ((ObserverEvent*)(uintptr_t)(aiStack_f8))->SetData_Item((int)(1),(int)(uVar7),(int)(0xffffffff));
       stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)(uintptr_t)(iVar5 + iRam00d4d004), iRam00d4d00c + 0xd4cf1a, aiStack_f8);
       aiStack_f8[0] = iVar2 + 8;
       return 0;
@@ -847,7 +853,7 @@ LAB_00d4ceb4:
   aiStack_f8[0] = iVar2 + 8;
   stub_ObserverEvent_SetData_EventObj(aiStack_f8, extraout_r1, iVar3, iVar6);
   stub_ObserverEvent_SetData_ToObj(aiStack_f8, extraout_r1_00, 0xffffffff, 0xffffffff);
-  stub_ObserverEvent_SetData_Item(aiStack_f8, uVar7, uVar4, 0xffffffff);
+  ((ObserverEvent*)(uintptr_t)(aiStack_f8))->SetData_Item((int)(uVar7),(int)(uVar4),(int)(0xffffffff));
   stub_ObserverEventManager_OnTriggerEvent(**(uint32_t **)(uintptr_t)(iVar5 + iRam00d4d004), iRam00d4d008 + 0xd4ce80, aiStack_f8);
   aiStack_f8[0] = iVar2 + 8;
   return 1;
@@ -1027,7 +1033,7 @@ void ActorVillager::throwItem(uintptr_t p1) {
       uVar1 = __fb(__asf(uVar1) * __asf(uRam00d48b48));
       uVar1 = __fb(__asf(*(uint32_t *)(uintptr_t)(iVar6 + 0x80)) + __asf(uVar1));
       *(uint32_t *)(uintptr_t)(iVar6 + 0x80) = uVar1;
-      stub_BackPackGrid_clear(__b_p1);
+      ((BackPackGrid*)(uintptr_t)(__b_p1))->clear();
     }
   }
   iVar3 = *(int *)(uintptr_t)(iVar5 + iRam00d48b54);
@@ -1062,18 +1068,18 @@ uint8_t ActorVillager::giveFood(uintptr_t p1) {
       iVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar10 + 0x48)))(piVar10,5));
       piVar3 = (int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x1d0)))(this);
       if ((piVar3 != (int *)(uintptr_t)0x0 && iVar2 != 0) &&
-         (iVar4 = stub_BackPackGrid_getItemID(iVar2), 0 < iVar4)) {
+         (iVar4 = ((BackPackGrid*)(uintptr_t)(iVar2))->getItemID(), 0 < iVar4)) {
         pcVar8 = (decltype(pcVar8))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar3 + 0x2c));
-        uVar1 = stub_BackPackGrid_getItemID(iVar2);
-        uVar9 = stub_BackPackGrid_getDuration(iVar2);
-        uVar5 = stub_BackPackGrid_getNumEnchant(iVar2);
-        uVar6 = stub_BackPackGrid_getEnchants(iVar2);
+        uVar1 = ((BackPackGrid*)(uintptr_t)(iVar2))->getItemID();
+        uVar9 = ((BackPackGrid*)(uintptr_t)(iVar2))->getDuration();
+        uVar5 = ((BackPackGrid*)(uintptr_t)(iVar2))->getNumEnchant();
+        uVar6 = ((BackPackGrid*)(uintptr_t)(iVar2))->getEnchants();
         iVar4 = (*pcVar8)(piVar3,uVar1,1,uVar9,uVar5,uVar6,*(uint32_t *)(uintptr_t)(iVar2 + 0x28),
                           *(uint32_t *)(uintptr_t)(iVar2 + 0x34));
         if (0 < iVar4) {
-          iVar7 = stub_BackPackGrid_getNum(iVar2);
+          iVar7 = ((BackPackGrid*)(uintptr_t)(iVar2))->getNum();
           if (iVar7 - iVar4 < 1) {
-            stub_BackPackGrid_clear(iVar2);
+            ((BackPackGrid*)(uintptr_t)(iVar2))->clear();
           }
           else {
             stub_BackPackGrid_setNum();
@@ -1130,13 +1136,13 @@ LAB_00d48caa:
     if (piVar2 != (int *)(uintptr_t)0x0) {
       iVar3 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar2 + 0x48)))(piVar2,5));
       piVar2 = (int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x1d0)))(this);
-      if ((piVar2 != (int *)(uintptr_t)0x0 && iVar3 != 0) && (iVar1 = stub_BackPackGrid_getNum(iVar3), 0 < iVar1))
+      if ((piVar2 != (int *)(uintptr_t)0x0 && iVar3 != 0) && (iVar1 = ((BackPackGrid*)(uintptr_t)(iVar3))->getNum(), 0 < iVar1))
       {
         pcVar10 = (decltype(pcVar10))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar2 + 0x2c));
-        uVar4 = stub_BackPackGrid_getItemID(iVar3);
-        uVar5 = stub_BackPackGrid_getDuration(iVar3);
-        uVar6 = stub_BackPackGrid_getNumEnchant(iVar3);
-        uVar7 = stub_BackPackGrid_getEnchants(iVar3);
+        uVar4 = ((BackPackGrid*)(uintptr_t)(iVar3))->getItemID();
+        uVar5 = ((BackPackGrid*)(uintptr_t)(iVar3))->getDuration();
+        uVar6 = ((BackPackGrid*)(uintptr_t)(iVar3))->getNumEnchant();
+        uVar7 = ((BackPackGrid*)(uintptr_t)(iVar3))->getEnchants();
         iVar1 = (*pcVar10)(piVar2,uVar4,1,uVar5,uVar6,uVar7,*(uint32_t *)(uintptr_t)(iVar3 + 0x28),
                            *(uint32_t *)(uintptr_t)(iVar3 + 0x34));
         if (0 < iVar1) {
@@ -1149,9 +1155,9 @@ LAB_00d48caa:
             stub_BackPack_afterChangeGrid(uVar4, iVar8 + iVar1);
           }
           stub_ClientPlayer_shortcutItemUsed(__b_p1, 0);
-          iVar1 = stub_BackPackGrid_getNum(iVar3);
+          iVar1 = ((BackPackGrid*)(uintptr_t)(iVar3))->getNum();
           if (iVar1 < 1) {
-            stub_BackPackGrid_clear(iVar3);
+            ((BackPackGrid*)(uintptr_t)(iVar3))->clear();
             return (uint8_t)(1);
           }
         }
@@ -1183,13 +1189,13 @@ uint32_t ActorVillager::findTool(int n1, int n2) {
       uVar7 = 0;
       do {
         iVar3 = iVar3 + uVar7 * 0x3c;
-        iVar4 = stub_BackPackGrid_isEmpty(iVar3);
+        iVar4 = ((BackPackGrid*)(uintptr_t)(iVar3))->isEmpty();
         if (iVar4 == 0) {
-          iVar4 = stub_BackPackGrid_getItemID(iVar3);
+          iVar4 = ((BackPackGrid*)(uintptr_t)(iVar3))->getItemID();
           iVar6 = stub_DefManager_getToolDef(**(uint32_t **)(uintptr_t)(iRam00d48ebc + 0xd48e86), iVar4);
           if (((iVar6 != 0) && (*(int *)(uintptr_t)(iVar6 + 0x44) == n1)) ||
              ((n2 == iVar4 && ((n2 >> 0x1f) - n2 < 0)))) {
-            uVar5 = stub_BackPackGrid_getIndex(iVar3);
+            uVar5 = ((BackPackGrid*)(uintptr_t)(iVar3))->getIndex();
             return uVar5;
           }
         }
@@ -1200,7 +1206,7 @@ uint32_t ActorVillager::findTool(int n1, int n2) {
     uVar5 = 0xffffffff;
   }
   else {
-    uVar5 = stub_BackPackGrid_getIndex(iVar2);
+    uVar5 = ((BackPackGrid*)(uintptr_t)(iVar2))->getIndex();
   }
   return uVar5;
 }
@@ -1281,18 +1287,18 @@ LAB_00d48f30:
     iVar4 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar14 + 0x48)))(piVar14,5));
     piVar3 = (int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x1d0)))(this);
     if (iVar4 != 0) {
-      if ((piVar3 != (int *)(uintptr_t)0x0) && (iVar10 = stub_BackPackGrid_getItemID(iVar4), 0 < iVar10)) {
-        iVar10 = stub_BackPackGrid_getNum(iVar4);
+      if ((piVar3 != (int *)(uintptr_t)0x0) && (iVar10 = ((BackPackGrid*)(uintptr_t)(iVar4))->getItemID(), 0 < iVar10)) {
+        iVar10 = ((BackPackGrid*)(uintptr_t)(iVar4))->getNum();
         pcVar13 = (decltype(pcVar13))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar3 + 0x2c));
-        uVar2 = stub_BackPackGrid_getItemID(iVar4);
-        uVar5 = stub_BackPackGrid_getNum(iVar4);
-        uVar6 = stub_BackPackGrid_getDuration(iVar4);
-        uVar7 = stub_BackPackGrid_getNumEnchant(iVar4);
-        uVar8 = stub_BackPackGrid_getEnchants(iVar4);
+        uVar2 = ((BackPackGrid*)(uintptr_t)(iVar4))->getItemID();
+        uVar5 = ((BackPackGrid*)(uintptr_t)(iVar4))->getNum();
+        uVar6 = ((BackPackGrid*)(uintptr_t)(iVar4))->getDuration();
+        uVar7 = ((BackPackGrid*)(uintptr_t)(iVar4))->getNumEnchant();
+        uVar8 = ((BackPackGrid*)(uintptr_t)(iVar4))->getEnchants();
         iVar9 = (*pcVar13)(piVar3,uVar2,uVar5,uVar6,uVar7,uVar8,*(uint32_t *)(uintptr_t)(iVar4 + 0x28),
                            *(uint32_t *)(uintptr_t)(iVar4 + 0x34));
         if (iVar9 < iVar10) {
-          stub_BackPackGrid_setNum(iVar4, iVar10 - iVar9);
+          ((BackPackGrid*)(uintptr_t)(iVar4))->setNum((int)(iVar10 - iVar9));
           throwItem(iVar4);
         }
       }
@@ -1309,7 +1315,7 @@ LAB_00d48f30:
         stub_BackPack_afterChangeGrid(uVar2, iVar4 + iVar10);
       }
       if (iVar11 != 0) {
-        stub_BackPackGrid_clear(iVar11);
+        ((BackPackGrid*)(uintptr_t)(iVar11))->clear();
       }
     }
     stub_ClientPlayer_shortcutItemUsed(__b_p1, 0);
@@ -1768,7 +1774,7 @@ uint32_t ActorVillager::relieveProfession(uintptr_t p1) {
     iVar3 = **(int **)(uintptr_t)(iVar3 + iRam00d49db8);
     if (iVar3 != 0) {
       uVar2 = stub_ClientPlayer_getUin(__b_p1);
-      stub_WorldManager_redistributeVillagersByProfession(iVar3, uVar2, (int)fld_0x2f0_i16());
+      ((WorldManager*)(uintptr_t)(iVar3))->redistributeVillagersByProfession((int)(uVar2),(int)((int)fld_0x2f0_i16()));
     }
     if (iStack_3c + -0xc != iVar1) {
       stub_func_0x00d48834(iStack_3c + -0xc, aiStack_2c);
@@ -1836,7 +1842,7 @@ LAB_00d49e1c:
         iVar2 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0x90_u32()) + 0x6c)))());
         if (iVar2 == 0) {
           if (iVar4 != 0) {
-            stub_BackPackGrid_clear(iVar4);
+            ((BackPackGrid*)(uintptr_t)(iVar4))->clear();
           }
           iVar2 = stub_ClientPlayer_getBackPack(__b_p1);
           if (iVar2 != 0) {
@@ -2043,9 +2049,9 @@ void ActorVillager::generateKeepsakePackage(bool b1) {
       piVar7 = (int *)(uintptr_t)fld_0xb0_u32();
       iVar13 = piVar5[0x2c];
       *(int *)(uintptr_t)(&v5 + iVar2) = iVar13;
-      if (((iVar13 != 0) && (iVar13 = stub_MobAttrib_getBags(iVar13), iVar13 != 0)) &&
+      if (((iVar13 != 0) && (iVar13 = ((MobAttrib*)(uintptr_t)(iVar13))->getBags(), iVar13 != 0)) &&
          (piVar7 != (int *)(uintptr_t)0x0)) {
-        iVar13 = stub_MobAttrib_getBags(piVar7);
+        iVar13 = ((MobAttrib*)(uintptr_t)(piVar7))->getBags();
         iVar16 = 0;
         if (iVar13 != 0) {
           while(true) {
@@ -2063,15 +2069,15 @@ void ActorVillager::generateKeepsakePackage(bool b1) {
             piVar5 = (int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x1d0)))(this);
             iVar13 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar5 + 8)))(piVar5,iVar16));
             if ((iVar13 != 0) && (iVar3 = stub_BackPackGrid_getItemID(), 0 < iVar3)) {
-              uVar11 = stub_BackPackGrid_getNum(iVar13);
+              uVar11 = ((BackPackGrid*)(uintptr_t)(iVar13))->getNum();
               *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar2 + 0x218) = uVar11;
-              piVar5 = (int *)(uintptr_t)stub_MobAttrib_getBags(*(uint32_t *)(uintptr_t)(&v5 + iVar2));
+              piVar5 = (int *)(uintptr_t)((MobAttrib*)(uintptr_t)(*(uint32_t *)(uintptr_t)(&v5 + iVar2)))->getBags();
               *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar2 + 0x21c) = *(uint32_t *)(uintptr_t)(*piVar5 + 0x2c);
-              uVar11 = stub_BackPackGrid_getDuration(iVar13);
+              uVar11 = ((BackPackGrid*)(uintptr_t)(iVar13))->getDuration();
               *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar2 + 0x220) = uVar11;
-              uVar11 = stub_BackPackGrid_getNumEnchant(iVar13);
+              uVar11 = ((BackPackGrid*)(uintptr_t)(iVar13))->getNumEnchant();
               *(uint32_t *)(uintptr_t)(&v4 + iVar2) = uVar11;
-              uVar11 = stub_BackPackGrid_getEnchants(iVar13);
+              uVar11 = ((BackPackGrid*)(uintptr_t)(iVar13))->getEnchants();
               uVar6 = *(uint32_t *)(uintptr_t)(&v4 + iVar2);
               *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar2 + 0x204) = uVar11;
               uVar11 = *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar2 + 0x218);
@@ -2089,14 +2095,14 @@ void ActorVillager::generateKeepsakePackage(bool b1) {
           iVar16 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar7 + 0x48)))(piVar7,iVar13));
           if (((iVar16 != 0) && (iVar8 = stub_BackPackGrid_getItemID(), 0 < iVar8)) &&
              (iVar8 + iRam00d4a44c != 0)) {
-            uVar11 = stub_BackPackGrid_getNum(iVar16);
-            piVar5 = (int *)(uintptr_t)stub_MobAttrib_getBags(*(uint32_t *)(uintptr_t)(&v5 + iVar2));
+            uVar11 = ((BackPackGrid*)(uintptr_t)(iVar16))->getNum();
+            piVar5 = (int *)(uintptr_t)((MobAttrib*)(uintptr_t)(*(uint32_t *)(uintptr_t)(&v5 + iVar2)))->getBags();
             pcVar15 = (decltype(pcVar15))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar5 + 0x2c));
-            uVar6 = stub_BackPackGrid_getDuration(iVar16);
+            uVar6 = ((BackPackGrid*)(uintptr_t)(iVar16))->getDuration();
             *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar2 + 0x218) = uVar6;
-            uVar6 = stub_BackPackGrid_getNumEnchant(iVar16);
+            uVar6 = ((BackPackGrid*)(uintptr_t)(iVar16))->getNumEnchant();
             *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar2 + 0x21c) = uVar6;
-            uVar6 = stub_BackPackGrid_getEnchants(iVar16);
+            uVar6 = ((BackPackGrid*)(uintptr_t)(iVar16))->getEnchants();
             *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar2 + 0x204) = uVar6;
             *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar1) =
                  *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar2 + 0x21c);
@@ -2148,7 +2154,7 @@ void ActorVillager::sitInChair(uintptr_t v1) {
     iStack_30 = v2;
     iStack_2c = v3;
     if ((fld_0x90_i32() == 0) ||
-       (iVar1 = stub_World_blockExists(fld_0x90_i32(), &iStack_34), iVar1 == 0)) {
+       (iVar1 = ((World*)(uintptr_t)(fld_0x90_i32()))->blockExists((uintptr_t)(&iStack_34)), iVar1 == 0)) {
       ((FnPtr_t)(*(void **)(uintptr_t)(*__ptr<int *>(fld_0xa8_u32()) + 0x20)))
                 (__ptr<int *>(fld_0xa8_u32()),iStack_34 * 100 + 0x32,iStack_30 * 100 + 0x32,
                  iStack_2c * 100 + 0x32);
@@ -2337,19 +2343,19 @@ uint32_t ActorVillager::giveGift(uintptr_t p1) {
     iVar4 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*piVar3 + 0x48)))(piVar3,5));
     piVar3 = (int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x1d0)))(this);
     if ((((iVar4 == 0) != 1) && (piVar3 != (int *)(uintptr_t)0x0)) &&
-       (iVar2 = stub_BackPackGrid_getItemID(iVar4), 0 < iVar2)) {
+       (iVar2 = ((BackPackGrid*)(uintptr_t)(iVar4))->getItemID(), 0 < iVar2)) {
       pcVar10 = (decltype(pcVar10))(uintptr_t)(*(FnPtr_t *)(uintptr_t)(*piVar3 + 0x2c));
-      uVar1 = stub_BackPackGrid_getItemID(iVar4);
-      uVar5 = stub_BackPackGrid_getNum(iVar4);
-      uVar6 = stub_BackPackGrid_getDuration(iVar4);
-      uVar7 = stub_BackPackGrid_getNumEnchant(iVar4);
-      uVar8 = stub_BackPackGrid_getEnchants(iVar4);
+      uVar1 = ((BackPackGrid*)(uintptr_t)(iVar4))->getItemID();
+      uVar5 = ((BackPackGrid*)(uintptr_t)(iVar4))->getNum();
+      uVar6 = ((BackPackGrid*)(uintptr_t)(iVar4))->getDuration();
+      uVar7 = ((BackPackGrid*)(uintptr_t)(iVar4))->getNumEnchant();
+      uVar8 = ((BackPackGrid*)(uintptr_t)(iVar4))->getEnchants();
       (*pcVar10)(piVar3,uVar1,uVar5,uVar6,uVar7,uVar8,*(uint32_t *)(uintptr_t)(iVar4 + 0x28),
                  *(uint32_t *)(uintptr_t)(iVar4 + 0x34));
     }
     uVar9 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)fld_0x90_u32() + 0x6c)))());
     if (uVar9 < 1 - (iVar4 == 0)) {
-      stub_BackPackGrid_clear(iVar4);
+      ((BackPackGrid*)(uintptr_t)(iVar4))->clear();
     }
     stub_ClientPlayer_shortcutItemUsed(__b_p1, 0);
     fld_0x2fc_u16() = 0;
@@ -2441,13 +2447,13 @@ void ActorVillager::checkExtremisForBed(bool b1) {
   }
   if (b1 != 0) {
 LAB_00d4aaaa:
-    stub_WorldManager_changeVillageBedRelationship(**(uint32_t **)(uintptr_t)(iVar5 + iRam00d4aafc), fld_0x240_u32(), iVar2, iVar4, fld_0x2d8_u32(), fld_0x2dc_u32(), fld_0x2e0_u32(), 1);
+    ((WorldManager*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar5 + iRam00d4aafc)))->changeVillageBedRelationship((int)(fld_0x240_u32()),(int64_t)(iVar2),(uintptr_t)(iVar4),(char)(fld_0x2d8_u32()),(uintptr_t)(fld_0x2dc_u32()),(uintptr_t)(fld_0x2e0_u32()),(uintptr_t)(1));
   }
 LAB_00d4aa5e:
   uStack_2c = fld_0x2d8_u32();
   uStack_28 = fld_0x2dc_u32();
   uStack_24 = fld_0x2e0_u32();
-  stub_WorldManager_changeVillageBedRelationship(**(uint32_t **)(uintptr_t)(iVar5 + iRam00d4aafc), fld_0x240_u32(), iVar2, iVar4, uStack_2c, uStack_28, uStack_24, 4);
+  ((WorldManager*)(uintptr_t)(**(uint32_t **)(uintptr_t)(iVar5 + iRam00d4aafc)))->changeVillageBedRelationship((int)(fld_0x240_u32()),(int64_t)(iVar2),(uintptr_t)(iVar4),(char)(uStack_2c),(uintptr_t)(uStack_28),(uintptr_t)(uStack_24),(uintptr_t)(4));
 }
 
 // ---- addHuggerByType @ 00d4ab00  (_ZN13ActorVillager15addHuggerByTypeEPKci)
@@ -2462,7 +2468,7 @@ void ActorVillager::addHuggerByType(uintptr_t p1, int n2) {
   if (iVar2 != 0) {
     uVar1 = stub_ScriptVM_game();
     stub_ScriptVM_callFunction(uVar1, iRam00d4ab40 + 0xd4ab24, iRam00d4ab44 + 0xd4ab28, __b_p1, &iStack_14);
-    stub_VillagerAttrib_addHugger(iVar2, n2 * iStack_14 * 0x10000 >> 0x10);
+    ((VillagerAttrib*)(uintptr_t)(iVar2))->addHugger((short)(n2 * iStack_14 * 0x10000 >> 0x10));
   }
 }
 
@@ -2478,7 +2484,7 @@ void ActorVillager::checkIsReachWakeUpTime() {
   if (((*(char *)(uintptr_t)((int)((uintptr_t)this) + iRam00d4ac24) != '\0') && (iVar6 = fld_0xb0_u32(), iVar6 != 0)) &&
      (fld_0x90_u32() != 0)) {
     sVar5 = *(short *)(uintptr_t)(iVar6 + 0xcc);
-    stub_World_getTimeInDay(fld_0x90_u32());
+    ((World*)(uintptr_t)(fld_0x90_u32()))->getTimeInDay();
     uVar1 = __aeabi_i2f();
     uVar1 = __fb(__asf(uVar1) * __asf(uRam00d4ac28));
     uVar1 = __fb(__asf(uVar1) / __asf(uRam00d4ac2c));
@@ -2661,9 +2667,9 @@ void ActorVillager::setIsTraitor(bool b1) {
       uStack_28 = fld_0x2dc_u32();
       uStack_2c = fld_0x2d8_u32();
       uStack_24 = fld_0x2e0_u32();
-      stub_WorldManager_changeVillageBedRelationship(*piVar1, fld_0x240_u32(), fld_0xe0_u32(), fld_0xe4_u32(), uStack_2c, uStack_28, uStack_24, 3);
-      stub_WorldManager_removeVillager(*piVar1, fld_0x240_u32(), fld_0xe0_u32(), fld_0xe4_u32());
-      stub_WorldManager_redistributeVillagersByProfession(*piVar1, fld_0x240_u32(), (int)fld_0x2f0_i16());
+      ((WorldManager*)(uintptr_t)(*piVar1))->changeVillageBedRelationship((int)(fld_0x240_u32()),(int64_t)(fld_0xe0_u32()),(uintptr_t)(fld_0xe4_u32()),(char)(uStack_2c),(uintptr_t)(uStack_28),(uintptr_t)(uStack_24),(uintptr_t)(3));
+      ((WorldManager*)(uintptr_t)(*piVar1))->removeVillager((int)(fld_0x240_u32()),(int64_t)(fld_0xe0_u32()),(uintptr_t)(fld_0xe4_u32()));
+      ((WorldManager*)(uintptr_t)(*piVar1))->redistributeVillagersByProfession((int)(fld_0x240_u32()),(int)((int)fld_0x2f0_i16()));
     }
     if (**(int **)(uintptr_t)(iRam00d4b2b0 + 0xd4b270) != 0) {
       uVar3 = stub_ClientPlayer_getUin();
@@ -2789,7 +2795,7 @@ LAB_00d4b4f6:
             stub_BackPack_afterChangeGrid(uVar8, iVar4 + iVar6);
           }
           if (iVar2 != -1) {
-            stub_BackPackGrid_clear(iVar10);
+            ((BackPackGrid*)(uintptr_t)(iVar10))->clear();
           }
         }
       }
@@ -2835,7 +2841,7 @@ LAB_00d4b4f6:
       iVar10 = **(int **)(uintptr_t)(iVar9 + iRam00d4b6fc);
       if (iVar10 != 0) {
         uVar8 = stub_ClientPlayer_getUin(__b_p1);
-        stub_WorldManager_redistributeVillagersByProfession(iVar10, uVar8, (int)fld_0x2f0_i16());
+        ((WorldManager*)(uintptr_t)(iVar10))->redistributeVillagersByProfession((int)(uVar8),(int)((int)fld_0x2f0_i16()));
       }
       if (((fld_0x2f0_i16() - 2U & 0xfffd) == 0) &&
          (iVar10 = fld_0xb0_i32(), iVar10 != 0)) {
@@ -2923,7 +2929,7 @@ uint32_t ActorVillager::beTamed(uintptr_t p1) {
     iVar4 = *piVar8;
     if (iVar4 != 0) {
       uVar3 = stub_ClientPlayer_getUin(__b_p1);
-      stub_WorldManager_addNewVillager(iVar4, uVar3, fld_0xe0_u32(), fld_0xe4_u32());
+      ((WorldManager*)(uintptr_t)(iVar4))->addNewVillager((int)(uVar3),(int64_t)(fld_0xe0_u32()),(uintptr_t)(fld_0xe4_u32()));
       fld_0x2f8_u32() = *(uint32_t *)(uintptr_t)(*piVar8 + 0x134);
     }
     uStack_30 = fld_0xe0_u32();

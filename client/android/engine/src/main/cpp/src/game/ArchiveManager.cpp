@@ -1,4 +1,7 @@
 #include "ArchiveManager.h"
+#include "game/ClientAccountMgr.h"
+#include "game/WorldManager.h"
+#include "gen/game/BaseSettingManager.h"
 
 #define SELF ((ArchiveManager_fields *)(void *)this)
 
@@ -25,7 +28,7 @@ byte ArchiveManager::getNeedSyncArchive(void)
   }
   stub_GameMakerManager_getRuleOptionVal(iVar1,0x30);
   iVar1 = __aeabi_f2iz();
-  iVar2 = stub_WorldManager_isRemote(*piVar5);
+  iVar2 = ((WorldManager*)(uintptr_t)(*piVar5))->isRemote();
   if (iVar2 == 0) {
     if (**(int **)(uintptr_t)(iRam00a5f0d8 + 0xa5f074) == 0) {
       return 0;
@@ -76,7 +79,7 @@ undefined4 ArchiveManager::getNeedSyncPlayerAttr(int param_2)
       uVar2 = 0;
     }
     else {
-      uVar2 = stub_BaseSettingManager_getPlayerAttrState(iVar1,param_2);
+      uVar2 = ((BaseSettingManager*)(uintptr_t)(iVar1))->getPlayerAttrState((int)(param_2));
     }
   }
   return uVar2;
@@ -498,7 +501,7 @@ int ArchiveManager::loadRoleArchData(int param_1,intptr_t param_2,int param_3,in
     }
   }
   iVar2 = stub_ClientPlayer_getUin(param_2);
-  iVar3 = stub_ClientAccountMgr_getUin(**(undefined4 **)(iVar13 + iRam00a63010));
+  iVar3 = ((ClientAccountMgr*)(uintptr_t)(**(undefined4 **)(iVar13 + iRam00a63010)))->getUin();
   if (iVar2 != iVar3) {
     return 0;
   }
