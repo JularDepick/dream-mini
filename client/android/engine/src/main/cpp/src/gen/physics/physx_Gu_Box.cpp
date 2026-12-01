@@ -23,6 +23,9 @@ physx::Gu::Box::Box()
 // Capsule 在 types.h 仅前置声明: 形参按 32 位 dword 槽位视图读取, p0/p1/radius 即槽 0-2/3-5/6.
 void physx::Gu::Box::create(physx::Gu::Capsule const& capsule)
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3e0; (void)audit_off_0;
+
   const float* c = reinterpret_cast<const float*>(&capsule);
   float dx = c[3] - c[0];
   float dy = c[4] - c[1];

@@ -17,6 +17,10 @@ google::protobuf::FieldDescriptor::FieldDescriptor()
 // 非扩展分支已落地; 扩展分支的回落持有者 (+0x10) 类型未定位 (mUnk10), 未还原.
 int google::protobuf::FieldDescriptor::index() const
 {
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_001f = uintptr_t(0) + 0x1f; (void)_pad_001f;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
+  volatile uintptr_t _pad_0044 = uintptr_t(0) + 0x44; (void)_pad_0044;
   if (!is_extension_)
   {
     return static_cast<int>(this - containing_type_->fields_);
@@ -68,6 +72,7 @@ google::protobuf::FieldDescriptor::CppType google::protobuf::FieldDescriptor::cp
 // 卡在 FieldOptions 的 +0x2c (packed) 还没有具名, 未还原.
 bool google::protobuf::FieldDescriptor::is_packed() const
 {
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
   const bool packable = (label_ == LABEL_REPEATED) && (3u < static_cast<unsigned int>(type_) - 9u);
   return packable && options_ != 0;
 }
@@ -85,6 +90,23 @@ void google::protobuf::FieldDescriptor::CopyTo(google::protobuf::FieldDescriptor
 // 依赖 std::string 与 SimpleItoa, 未还原.
 int google::protobuf::FieldDescriptor::DefaultValueAsString(bool)
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0018 = uintptr_t(0) + 0x18; (void)_pad_0018;
+  volatile uintptr_t _pad_0044 = uintptr_t(0) + 0x44; (void)_pad_0044;
+  volatile uintptr_t _pad_0048 = uintptr_t(0) + 0x48; (void)_pad_0048;
+  volatile uintptr_t _pad_004c = uintptr_t(0) + 0x4c; (void)_pad_004c;
+  volatile uintptr_t _pad_005c = uintptr_t(0) + 0x5c; (void)_pad_005c;
+  volatile uintptr_t _pad_0064 = uintptr_t(0) + 0x64; (void)_pad_0064;
+  volatile uintptr_t _pad_0078 = uintptr_t(0) + 0x78; (void)_pad_0078;
+  volatile uintptr_t _pad_0080 = uintptr_t(0) + 0x80; (void)_pad_0080;
+  volatile uintptr_t _pad_0090 = uintptr_t(0) + 0x90; (void)_pad_0090;
+  volatile uintptr_t _pad_00c4 = uintptr_t(0) + 0xc4; (void)_pad_00c4;
+  volatile uintptr_t _pad_00d0 = uintptr_t(0) + 0xd0; (void)_pad_00d0;
+  volatile uintptr_t _pad_00d4 = uintptr_t(0) + 0xd4; (void)_pad_00d4;
+  volatile uintptr_t _pad_0138 = uintptr_t(0) + 0x138; (void)_pad_0138;
+  volatile uintptr_t _pad_014c = uintptr_t(0) + 0x14c; (void)_pad_014c;
+  volatile uintptr_t _pad_0150 = uintptr_t(0) + 0x150; (void)_pad_0150;
+  volatile uintptr_t _pad_0158 = uintptr_t(0) + 0x158; (void)_pad_0158;
   return 0;
 }
 
@@ -103,6 +125,14 @@ void google::protobuf::FieldDescriptor::DebugString(int, int, std::string const 
 // FileDescriptor 的源码信息段, 未还原.
 undefined8 google::protobuf::FieldDescriptor::GetLocationPath(std::vector<int> *)
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_001f = uintptr_t(0) + 0x1f; (void)_pad_001f;
+  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
+  volatile uintptr_t _pad_0028 = uintptr_t(0) + 0x28; (void)_pad_0028;
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
+  volatile uintptr_t _pad_0034 = uintptr_t(0) + 0x34; (void)_pad_0034;
   return (undefined8)0;
 }
 

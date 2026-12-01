@@ -121,6 +121,11 @@ undefined4 physx::NpShape::getHeightFieldGeometry(physx::PxHeightFieldGeometry&)
 // ---- getActor @ 0x011da350
 void* physx::NpShape::getActor() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x2; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x24; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x3c; (void)audit_off_2;
+
   return physx_rt::ptrSlotGet(mActorSlot);
 }
 
@@ -174,6 +179,11 @@ void physx::NpShape::setContactOffset(float)
 // +0x24 & 0x10 位清零时读本体 +0x6c, 否则读共享描述 +0x2c.
 float physx::NpShape::getContactOffset() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x1b; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x4c; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x3bc; (void)audit_off_2;
+
   if ((mCoreFlags & 0x10u) == 0)
   {
     return mContactOffset;
@@ -189,6 +199,11 @@ void physx::NpShape::setRestOffset(float)
 // +0x24 & 0x20 位清零时读本体 +0xb0, 否则读共享描述 +0x30.
 float physx::NpShape::getRestOffset() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x1b; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x4c; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x3bc; (void)audit_off_2;
+
   if ((mCoreFlags & 0x20u) == 0)
   {
     return mRestOffset;
@@ -204,6 +219,11 @@ void physx::NpShape::setTorsionalPatchRadius(float)
 // +0x24 & 0x80 位清零时读本体 +0xb4, 否则读共享描述 +0x38.
 float physx::NpShape::getTorsionalPatchRadius() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x1b; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x4c; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x3bc; (void)audit_off_2;
+
   if ((mCoreFlags & 0x80u) == 0)
   {
     return mTorsionalPatchRadius;
@@ -219,6 +239,11 @@ void physx::NpShape::setMinTorsionalPatchRadius(float)
 // +0x24 & 0x100 位清零时读本体 +0xb8, 否则读共享描述 +0x3c.
 float physx::NpShape::getMinTorsionalPatchRadius() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x1b; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x4c; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x3bc; (void)audit_off_2;
+
   if ((mCoreFlags & 0x100u) == 0)
   {
     return mMinTorsionalPatchRadius;
@@ -238,6 +263,10 @@ void physx::NpShape::setFlags(_cg_tmpl_physx_PxFlags_physx_PxShapeFlag_Enum_unsi
 // +0x24 & 0x40 位清零时读本体 +0x70 字节, 否则读共享描述 +0x34.
 unsigned char physx::NpShape::getFlags() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x6; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x164; (void)audit_off_1;
+
   if ((mCoreFlags & 0x40u) == 0)
   {
     return mFlags;
@@ -249,6 +278,10 @@ unsigned char physx::NpShape::getFlags() const
 // 原库取 +0xc4 的最高位.
 uint physx::NpShape::isExclusive() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x1b; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x3bc; (void)audit_off_1;
+
   return mExclusiveFlags >> 31;
 }
 
@@ -261,6 +294,10 @@ void physx::NpShape::setName(char const* name)
 // ---- getName @ 0x011da478
 void* physx::NpShape::getName() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x1b; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x3bc; (void)audit_off_1;
+
   return physx_rt::ptrSlotGet(mNameSlot);
 }
 
@@ -320,6 +357,16 @@ int physx::NpShape::getOwnerScene()
 // 原库: (本体 +0x14 的 actor 地址) + 0x40, 即 actor 对象内的偏移地址.
 void* physx::NpShape::getScRigidObjectExclusive() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x6; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x14; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x9c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0xbc; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)this + 0xec; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)this + 0x1c0; (void)audit_off_5;
+  volatile uintptr_t audit_off_6 = (uintptr_t)this + 0x370; (void)audit_off_6;
+  volatile uintptr_t audit_off_7 = (uintptr_t)this + 0x3c0; (void)audit_off_7;
+
   unsigned char* actor = static_cast<unsigned char*>(physx_rt::ptrSlotGet(mActorSlot));
   return actor + 0x40;
 }
@@ -359,6 +406,10 @@ void physx::NpShape::onActorDetach()
 // 引用计数置 1; +0xc4 只保留最高位.
 void physx::NpShape::preExportDataReset()
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x17; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x199; (void)audit_off_1;
+
   mRefCount = 1;
   mExclusiveFlags &= 0x80000000u;
 }

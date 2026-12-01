@@ -196,9 +196,16 @@ void MiniCodeManager::getRoleSpawnBlockPos(int, WCoord&)
 {
 }
 
-undefined1 MiniCodeManager::getRule(int)
+// ---- getRule @ 00fc6e5c
+undefined1 MiniCodeManager::getRule(int arg1)
 {
-  return (undefined1)0;
+  uint8_t uVar1 = 0;
+  uVar1 = 0;
+  if ((arg1 == (-(5))))
+  {
+    uVar1 = (*(unsigned char *)((char *)(const void *)this + 0x29));
+  }
+  return uVar1;
 }
 
 void MiniCodeManager::getSimilarity(char const*, char const*, char const*, bool)

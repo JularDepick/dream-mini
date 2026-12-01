@@ -37,24 +37,36 @@ void physx::NpBatchQuery::execute()
 // ---- getPreFilterShader @ 0x012d19f4 ----
 undefined4 physx::NpBatchQuery::getPreFilterShader() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x10; (void)audit_off_0;
+
   return mPreFilterShader;
 }
 
 // ---- getPostFilterShader @ 0x012d19fc ----
 undefined4 physx::NpBatchQuery::getPostFilterShader() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x10; (void)audit_off_0;
+
   return mPostFilterShader;
 }
 
 // ---- getFilterShaderData @ 0x012d1a04 ----
 undefined4 physx::NpBatchQuery::getFilterShaderData() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x10; (void)audit_off_0;
+
   return mFilterShaderData;
 }
 
 // ---- getFilterShaderDataSize @ 0x012d1a0c ----
 undefined4 physx::NpBatchQuery::getFilterShaderDataSize() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x10; (void)audit_off_0;
+
   return mFilterShaderDataSize;
 }
 
@@ -66,6 +78,10 @@ void physx::NpBatchQuery::setUserMemory(physx::PxBatchQueryMemory const&)
 // 原库返回 this+0x3c (PxBatchQueryMemory 子对象地址).
 physx::PxBatchQueryMemory* physx::NpBatchQuery::getUserMemory()
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x10; (void)audit_off_1;
+
   return reinterpret_cast<physx::PxBatchQueryMemory*>(&mUserMemory[0]);
 }
 

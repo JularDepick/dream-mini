@@ -39,9 +39,10 @@ undefined4 Ogre::GraphicsCapsOGL::HasBufferCopy()
   return (undefined4)0;
 }
 
+// ---- HasCircularBuffer @ 0x00f857a0
 undefined4 Ogre::GraphicsCapsOGL::HasCircularBuffer()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void Ogre::GraphicsCapsOGL::HasClipDistance()
@@ -118,23 +119,26 @@ uint Ogre::GraphicsCapsOGL::IsGfxLevelES(gl::GfxDeviceLevelGL)
   return (uint)0;
 }
 
+// ---- IsGfxLevelES2 @ 0x00f85448
 bool Ogre::GraphicsCapsOGL::IsGfxLevelES2()
 {
-  return (bool)0;
+  return f01dc_u32 == 0;
 }
 
+// ---- IsGfxLevelES3 @ 0x00f85454
 uint Ogre::GraphicsCapsOGL::IsGfxLevelES3()
 {
-  return (uint)0;
+  return ((uint)((int)f01dc_u32 >> 0x1f) - f01dc_u32) >> 0x1f;
 }
 
 void Ogre::GraphicsCapsOGL::IsOpenGLES2OnlyGPU(gl::GfxDeviceLevelGL, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
 }
 
+// ---- getExtension @ 0x00f85444
 undefined4 Ogre::GraphicsCapsOGL::getExtension()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined4 Ogre::GraphicsCapsOGL::getGLLevel()

@@ -14,17 +14,20 @@ void Ogre::CullResult::addRenderable(Ogre::GameScene*, Ogre::RenderableObject*, 
 {
 }
 
-int Ogre::CullResult::getRecord(int)
+// ---- getRecord @ 0x00ecefbc
+int Ogre::CullResult::getRecord(int index)
 {
-  return (int)0;
+  return f023c_u32 + (unsigned int)index * 0x10;
 }
 
 void Ogre::CullResult::getRenderPassRequired(Ogre::RenderPassDesc&)
 {
 }
 
+// ---- reset @ 0x00ece80c
 void Ogre::CullResult::reset()
 {
+  f0234_u32 = 0;
 }
 
 void Ogre::CullResult::startCull(Ogre::Camera*)

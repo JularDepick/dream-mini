@@ -42,8 +42,10 @@ void cv::ogl::Texture2D::create(int, int, _cg_ns_cv_ogl_Texture2D_Format, bool)
 {
 }
 
+// ---- release @ 0x016c8288
 void cv::ogl::Texture2D::release()
 {
+
 }
 
 void cv::ogl::Texture2D::setAutoRelease(bool)

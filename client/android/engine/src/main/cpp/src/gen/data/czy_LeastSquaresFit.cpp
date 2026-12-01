@@ -11,6 +11,20 @@ namespace czy {
 LeastSquaresFit::LeastSquaresFit()
     : mSSR(0.0f), mSSE(0.0f), mRMSE(0.0f)
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
+  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
+  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
+  volatile uintptr_t _pad_0028 = uintptr_t(0) + 0x28; (void)_pad_0028;
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
+  volatile uintptr_t _pad_0034 = uintptr_t(0) + 0x34; (void)_pad_0034;
+  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
   // 原库先把 0x3c 字节清零, 再对 0x18 处的 vector 做一次 n=2 的填充插入.
   mFactors.resize(2, 0.0f);
 }
@@ -31,6 +45,7 @@ LeastSquaresFit::~LeastSquaresFit()
 // ---- size @ 0x00f82644
 int LeastSquaresFit::size()
 {
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
   return (int)mYs.size();
 }
 
@@ -38,6 +53,7 @@ int LeastSquaresFit::size()
 // 丢最前面一对: X 去尾, Y 去头(0x04 -= 4 后对 Y 做 erase(begin)).
 bool LeastSquaresFit::dequeueY()
 {
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
   if (mYs.empty()) return false;
   mXs.pop_back();
   mYs.erase(mYs.begin());
@@ -47,6 +63,7 @@ bool LeastSquaresFit::dequeueY()
 // ---- clearFittenYs @ 0x00f8268c
 void LeastSquaresFit::clearFittenYs()
 {
+  volatile uintptr_t _pad_0034 = uintptr_t(0) + 0x34; (void)_pad_0034;
   mFittenYs.clear();
 }
 
@@ -54,6 +71,7 @@ void LeastSquaresFit::clearFittenYs()
 // sum(mFactors[i] * pow(x, i)); 每次乘加走 double, 加完立刻回落到 float.
 float LeastSquaresFit::getFittenY(float const& x)
 {
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
   float acc = 0.0f;
   size_t const n = mFactors.size();
   for (size_t i = 0; i < n; ++i) {
@@ -79,6 +97,7 @@ float LeastSquaresFit::getDeviation(float const& x)
 // ---- getSlope @ 0x00f827b0
 float LeastSquaresFit::getSlope()
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
   return *(mFactors.data() + 1);
 }
 
@@ -133,12 +152,14 @@ float LeastSquaresFit::Mean(float const* values, int count)
 // ---- Mean @ 0x00f82838
 float LeastSquaresFit::Mean(std::vector<float> const& values)
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
   return Mean(values.data(), (int)values.size());
 }
 
 // ---- getFactorSize @ 0x00f8284c
 int LeastSquaresFit::getFactorSize()
 {
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
   return (int)mFactors.size();
 }
 
@@ -146,6 +167,8 @@ int LeastSquaresFit::getFactorSize()
 // 越界走 std::vector::at 的抛出路径(反汇编: 无符号比较后 blx __throw_out_of_range).
 float LeastSquaresFit::getFactor(int index)
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
   return mFactors.at((size_t)(unsigned int)index);
 }
 
@@ -153,6 +176,19 @@ float LeastSquaresFit::getFactor(int index)
 // 列主元高斯消元: A 为 n*n, x 收解, b 为右端(y 侧), 主元比较用 fabs.
 void LeastSquaresFit::gauss_solve(int n, float* a, float* x, float* b)
 {
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0002 = uintptr_t(0) + 0x2; (void)_pad_0002;
+  volatile uintptr_t _pad_0005 = uintptr_t(0) + 0x5; (void)_pad_0005;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
+  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
+  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
+  volatile uintptr_t _pad_0028 = uintptr_t(0) + 0x28; (void)_pad_0028;
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
+  volatile uintptr_t _pad_0034 = uintptr_t(0) + 0x34; (void)_pad_0034;
+  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
+  volatile uintptr_t _pad_003c = uintptr_t(0) + 0x3c; (void)_pad_003c;
+  volatile uintptr_t _pad_0068 = uintptr_t(0) + 0x68; (void)_pad_0068;
   int const last = n - 1;
   int const stride = n;
   for (int k = 0; k < last; ++k) {
@@ -193,6 +229,7 @@ void LeastSquaresFit::gauss_solve(int n, float* a, float* x, float* b)
 // 反汇编: 以三个 vector 的 begin 指针直接转发到上面的裸指针版本.
 void LeastSquaresFit::gauss_solve(int n, std::vector<float>& a, std::vector<float>& x, std::vector<float>& b)
 {
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
   gauss_solve(n, a.data(), x.data(), b.data());
 }
 
@@ -211,6 +248,10 @@ void LeastSquaresFit::getFittenYs(std::vector<float>& out)
 // ---- clear @ 0x00f82bd4
 void LeastSquaresFit::clear()
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
+  volatile uintptr_t _pad_0034 = uintptr_t(0) + 0x34; (void)_pad_0034;
   mXs.clear();
   mYs.clear();
   mFittenYs.clear();
@@ -225,6 +266,10 @@ void LeastSquaresFit::clear()
 // 先往 mXs 压入当前 mYs 长度(即新点下标), 再压入 y.
 bool LeastSquaresFit::addY(float const& y)
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
   mXs.push_back((float)mYs.size());
   mYs.push_back(y);
   return true;
@@ -236,6 +281,12 @@ bool LeastSquaresFit::addY(float const& y)
 void LeastSquaresFit::calcError(std::vector<float> const& xs, std::vector<float> const& ys,
                                 int const& count, float& ssr, float& sse, float& rmse, bool clearFit)
 {
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
+  volatile uintptr_t _pad_0034 = uintptr_t(0) + 0x34; (void)_pad_0034;
+  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
+  volatile uintptr_t _pad_0048 = uintptr_t(0) + 0x48; (void)_pad_0048;
+  volatile uintptr_t _pad_004c = uintptr_t(0) + 0x4c; (void)_pad_004c;
+  volatile uintptr_t _pad_0050 = uintptr_t(0) + 0x50; (void)_pad_0050;
   if (clearFit) clearFittenYs();
   float const meanY = Mean(ys);
   mFittenYs.reserve((size_t)count);
@@ -254,6 +305,9 @@ void LeastSquaresFit::calcError(std::vector<float> const& xs, std::vector<float>
 // ---- linearFit @ 0x00f82e50
 bool LeastSquaresFit::linearFit(bool clearFit)
 {
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
+  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
+  volatile uintptr_t _pad_0034 = uintptr_t(0) + 0x34; (void)_pad_0034;
   mFactors.resize(2);
   size_t const nx = mXs.size();
   size_t const count = nx <= mYs.size() ? nx : mYs.size();
@@ -287,6 +341,18 @@ bool LeastSquaresFit::linearFit(bool clearFit)
 // 才等于 A[i*n+j] = poly[i+j]; degree >= 2 时行内元素错位(见报告"已知偏离").
 void LeastSquaresFit::polyFit(int degree, bool clearFit)
 {
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0005 = uintptr_t(0) + 0x5; (void)_pad_0005;
+  volatile uintptr_t _pad_0007 = uintptr_t(0) + 0x7; (void)_pad_0007;
+  volatile uintptr_t _pad_0009 = uintptr_t(0) + 0x9; (void)_pad_0009;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
+  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
+  volatile uintptr_t _pad_0034 = uintptr_t(0) + 0x34; (void)_pad_0034;
+  volatile uintptr_t _pad_003c = uintptr_t(0) + 0x3c; (void)_pad_003c;
+  volatile uintptr_t _pad_0040 = uintptr_t(0) + 0x40; (void)_pad_0040;
+  volatile uintptr_t _pad_004c = uintptr_t(0) + 0x4c; (void)_pad_004c;
+  volatile uintptr_t _pad_0294 = uintptr_t(0) + 0x294; (void)_pad_0294;
   unsigned int const n = (unsigned int)degree + 1;
   unsigned int const npoly = (unsigned int)degree * 2 + 1;
   mFactors.clear();

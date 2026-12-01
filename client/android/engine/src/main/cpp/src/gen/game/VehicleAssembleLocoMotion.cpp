@@ -98,14 +98,34 @@ void VehicleAssembleLocoMotion::getBrakeAnalog()
 {
 }
 
+// ---- getCurrentGear @ 00d7efc4
 undefined4 VehicleAssembleLocoMotion::getCurrentGear()
 {
-  return (undefined4)0;
+  uint32_t uVar1 = 0;
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x1a8))) == 0))
+  {
+    uVar1 = 1;
+  }
+  else
+  {
+    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x1a8)) + 0xe4));
+  }
+  return uVar1;
 }
 
+// ---- getEngineRotationSpeed @ 00d7f310
 undefined4 VehicleAssembleLocoMotion::getEngineRotationSpeed()
 {
-  return (undefined4)0;
+  uint32_t uVar1 = 0;
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x1a8))) == 0))
+  {
+    uVar1 = 0;
+  }
+  else
+  {
+    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x1a8)) + 0xec));
+  }
+  return uVar1;
 }
 
 undefined4 VehicleAssembleLocoMotion::getGroupIdWithPhysIndex(int)

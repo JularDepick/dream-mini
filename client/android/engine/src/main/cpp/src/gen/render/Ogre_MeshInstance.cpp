@@ -54,8 +54,10 @@ void Ogre::MeshInstance::mergeSubMeshVertex(Ogre::SubMeshInstance*, _cg_tmpl_std
 {
 }
 
+// ---- prepareContext @ 0x00ed3d4c
 void Ogre::MeshInstance::prepareContext(Ogre::ShaderContext*, Ogre::Material*, _cg_ns_Ogre_Model*, bool)
 {
+
 }
 
 void Ogre::MeshInstance::setColorType(int)

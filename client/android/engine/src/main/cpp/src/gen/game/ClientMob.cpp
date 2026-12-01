@@ -84,9 +84,19 @@ bool ClientMob::isDead()
   return (bool)0;
 }
 
+// ---- canNavigation @ 0067fd1c
 undefined4 ClientMob::canNavigation()
 {
-  return (undefined4)0;
+  uint8_t bVar1 = 0;
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xac))) == 0))
+  {
+    bVar1 = 1;
+  }
+  else
+  {
+    bVar1 = ((*(uint8_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0xac)) + 5)) ^ 1);
+  }
+  return bVar1;
 }
 
 undefined4 ClientMob::getViewDist()
@@ -146,9 +156,19 @@ void ClientMob::updateBodyByImportModel()
 {
 }
 
+// ---- getMass @ 0067fc70
 undefined4 ClientMob::getMass()
 {
-  return (undefined4)0;
+  uint32_t uVar1 = 0;
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x214))) == 0))
+  {
+    uVar1 = 0;
+  }
+  else
+  {
+    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x214)) + 0x1bc));
+  }
+  return uVar1;
 }
 
 undefined4 ClientMob::getBags()
@@ -263,9 +283,16 @@ undefined4 ClientMob::canAttack()
   return (undefined4)0;
 }
 
+// ---- canDespawn @ 0068053c
 bool ClientMob::canDespawn()
 {
-  return (bool)0;
+  uint8_t bVar1 = 0;
+  bVar1 = 0;
+  if (((int32_t)((-(1))) < (int32_t)(((uint32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x9c)))) << (uint32_t)(0x1e)))))
+  {
+    bVar1 = ((uint32_t)(1) < (uint32_t)(((*(int32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x214)) + 100)) - 1)));
+  }
+  return bVar1;
 }
 
 void ClientMob::pickUpLoot()
@@ -277,18 +304,35 @@ undefined4 ClientMob::newLocoMotion()
   return (undefined4)0;
 }
 
+// ---- needUpdateAI @ 0067fc88
 undefined1 ClientMob::needUpdateAI()
 {
-  return (undefined1)0;
+  uint8_t uVar1 = 0;
+  uVar1 = 0;
+  if (((int32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x1c)))) < (int32_t)(0)))
+  {
+    uVar1 = (*(unsigned char *)((char *)(const void *)this + 0x254));
+  }
+  return uVar1;
 }
 
 void ClientMob::AddLevelExp2Killer(ClientPlayer*)
 {
 }
 
+// ---- GetBlackboardID @ 006880f0
 undefined4 ClientMob::GetBlackboardID()
 {
-  return (undefined4)0;
+  uint32_t uVar1 = 0;
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x2c8))) == 0))
+  {
+    uVar1 = 0;
+  }
+  else
+  {
+    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x2c8)) + 4));
+  }
+  return uVar1;
 }
 
 void ClientMob::MobTick()
@@ -1029,8 +1073,16 @@ void ClientMob::setDisplayName(_cg_tmpl_std_basic_string_char_std_char_traits_ch
 {
 }
 
-void ClientMob::setHome(int, int, int, int)
+// ---- setHome @ 006834a8
+void ClientMob::setHome(int arg1, int arg2, int arg3, int arg4)
 {
+  int32_t iVar1 = 0;
+  (*(unsigned int *)((char *)(const void *)this + 0x238)) = arg1;
+  iVar1 = ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xac)));
+  (*(uint32_t *)((char *)(uintptr_t)iVar1 + 100)) = arg3;
+  (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0x60)) = arg2;
+  (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0x68)) = arg4;
+  return;
 }
 
 void ClientMob::setHomeLandServerId(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

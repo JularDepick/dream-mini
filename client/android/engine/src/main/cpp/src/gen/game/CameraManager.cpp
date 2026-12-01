@@ -18,9 +18,19 @@ void CameraManager::deleteGameCamera()
 {
 }
 
+// ---- getCameraFov @ 0072ac84
 undefined4 CameraManager::getCameraFov()
 {
-  return (undefined4)0;
+  uint32_t uVar1 = 0;
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x14))) == 0))
+  {
+    uVar1 = 0;
+  }
+  else
+  {
+    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x14)) + 0x50));
+  }
+  return uVar1;
 }
 
 undefined4 * CameraManager::getCameraPos()

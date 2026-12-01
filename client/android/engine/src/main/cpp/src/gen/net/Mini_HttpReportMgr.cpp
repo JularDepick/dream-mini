@@ -2062,12 +2062,24 @@ void Mini::HttpReportMgr::sendStatistics()
 // ---- setBizInfo @ 00f91404
 void Mini::HttpReportMgr::setBizInfo(int n1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p2, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p3, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p4, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p5)
 {
+  // 0x00f91404: 0x160 直接写 n1; 四个 4 字节串槽走 0x1871e84 (旧 ABI string 拷贝赋值);
+  // 0x16c 走 0x187157c assign("v1.0", 4), 源串在 0x1a80292.
   __nf<uint32_t>(this, 0x160) = n1;
-  __unres(((uintptr_t)((uintptr_t)this) + 356),p2,p2,0x160,p3);
-  __unres(((uintptr_t)((uintptr_t)this) + 360),p3);
-  __unres(((uintptr_t)((uintptr_t)this) + 368),p4);
-  __unres(((uintptr_t)((uintptr_t)this) + 376),p5);
-  __unres(((uintptr_t)((uintptr_t)this) + 364),__unres() + 0xf9144a,4);
+  netrt::cow::assign_slot(
+      reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x164),
+      reinterpret_cast<netrt::cow::Slot const *>(&p2));
+  netrt::cow::assign_slot(
+      reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x168),
+      reinterpret_cast<netrt::cow::Slot const *>(&p3));
+  netrt::cow::assign_slot(
+      reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x170),
+      reinterpret_cast<netrt::cow::Slot const *>(&p4));
+  netrt::cow::assign_slot(
+      reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x178),
+      reinterpret_cast<netrt::cow::Slot const *>(&p5));
+  netrt::cow::assign_range(
+      reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x16c),
+      "v1.0", 4);
   return;
 }
 
@@ -2139,18 +2151,21 @@ void Mini::HttpReportMgr::setEnv(int n1)
 // ---- setExpInfo @ 00f911ac
 void Mini::HttpReportMgr::setExpInfo(char* p1, char* p2, char* p3)
 {
-  uint32_t uVar1 = 0;
+  // 0x00f911ac: 三个 char* 各自 strlen 后走 0x187157c 落到 this+0x1b0/0x1b4/0x1b8.
   if (p1 != 0) {
-  uVar1 = __unres(p1);
-  __unres(((uintptr_t)((uintptr_t)this) + 432),p1,uVar1);
+    netrt::cow::assign_range(
+        reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x1b0),
+        p1, (uint32_t)strlen(p1));
   }
   if (p2 != 0) {
-  uVar1 = __unres(p2);
-  __unres(((uintptr_t)((uintptr_t)this) + 436),p2,uVar1);
+    netrt::cow::assign_range(
+        reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x1b4),
+        p2, (uint32_t)strlen(p2));
   }
   if (p3 != 0) {
-  uVar1 = __unres(p3);
-  __unres(((uintptr_t)((uintptr_t)this) + 440),p3,uVar1);
+    netrt::cow::assign_range(
+        reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x1b8),
+        p3, (uint32_t)strlen(p3));
   }
   return;
 }

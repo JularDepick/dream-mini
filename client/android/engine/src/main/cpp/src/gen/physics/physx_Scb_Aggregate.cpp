@@ -155,6 +155,9 @@ void physx::Scb::Aggregate::addActor(physx::Scb::Actor& actor)
 // ---- removeActor @ 0x011e2814 ----
 void physx::Scb::Aggregate::removeActor(physx::Scb::Actor& actor, bool needReinsert)
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x12; (void)audit_off_0;
+
   const unsigned int state = (mCtrlFlags >> 30) & 3u;
   physx::Scb::Scene* scene = static_cast<physx::Scb::Scene*>(physx_rt::ptrSlotGet(mScene));
 

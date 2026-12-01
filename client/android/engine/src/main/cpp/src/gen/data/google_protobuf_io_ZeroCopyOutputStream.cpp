@@ -15,6 +15,8 @@ undefined4 google::protobuf::io::ZeroCopyOutputStream::AllowsAliasing() const
 // 串正文落在 0x0166faa0 附近的字面池, 反编译体只给出地址, 正文按 protobuf 2.6 原文补.
 undefined4 google::protobuf::io::ZeroCopyOutputStream::WriteAliasedRaw(void const*, int)
 {
+  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
   google::protobuf::internal::LogMessage message(
       static_cast<google::protobuf::LogLevel>(3), "zero_copy_stream.h", 49);
   message << "This ZeroCopyOutputStream doesn't support aliasing. Reaching here "

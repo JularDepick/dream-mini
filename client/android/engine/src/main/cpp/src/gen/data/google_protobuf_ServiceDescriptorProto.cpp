@@ -77,6 +77,11 @@ void google::protobuf::ServiceDescriptorProto::SetCachedSize(int size) const
 // ---- GetMetadata @ 0x0164c44c
 google::protobuf::Metadata google::protobuf::ServiceDescriptorProto::GetMetadata() const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
+  volatile uintptr_t _pad_0078 = uintptr_t(0) + 0x78; (void)_pad_0078;
   return google::protobuf::Metadata();
 }
 

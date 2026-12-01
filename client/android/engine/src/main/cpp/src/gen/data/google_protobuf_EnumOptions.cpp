@@ -13,6 +13,8 @@ google::protobuf::EnumOptions::EnumOptions(google::protobuf::EnumOptions const&)
 // ---- ~EnumOptions @ 0x01655088
 google::protobuf::EnumOptions::~EnumOptions()
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
   SharedDtor();
 }
 
@@ -79,6 +81,11 @@ void google::protobuf::EnumOptions::SetCachedSize(int size) const
 // ---- GetMetadata @ 0x0164c4f0
 google::protobuf::Metadata google::protobuf::EnumOptions::GetMetadata() const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0034 = uintptr_t(0) + 0x34; (void)_pad_0034;
   return google::protobuf::Metadata();
 }
 

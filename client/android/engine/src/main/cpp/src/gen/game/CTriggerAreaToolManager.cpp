@@ -79,9 +79,18 @@ void CTriggerAreaToolManager::Init(int arg1, int arg2)
   return;
 }
 
+// ---- IsAreaTooBig @ 00e2efdc
 bool CTriggerAreaToolManager::IsAreaTooBig()
 {
-  return (bool)0;
+  uint8_t bVar1 = 0;
+  int32_t iVar2 = 0;
+  bVar1 = 0;
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xc))) == 1))
+  {
+    iVar2 = ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4)));
+    bVar1 = (((uint32_t)(0x80) < (uint32_t)(((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x28))) - (*(int32_t *)((char *)(uintptr_t)iVar2 + (-(0x28))))) + 0x41))) || (((uint32_t)(0x200) < (uint32_t)(((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x2c))) - (*(int32_t *)((char *)(uintptr_t)iVar2 + (-(0x24))))) + 0x101))) || ((uint32_t)(0x80) < (uint32_t)(((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x30))) - (*(int32_t *)((char *)(uintptr_t)iVar2 + (-(0x20))))) + 0x41)))));
+  }
+  return bVar1;
 }
 
 undefined1 CTriggerAreaToolManager::IsNeedSave()
@@ -93,9 +102,13 @@ void CTriggerAreaToolManager::ModifyName(int, char*)
 {
 }
 
-undefined4 CTriggerAreaToolManager::RePlace(int)
+// ---- RePlace @ 00e2efcc
+undefined4 CTriggerAreaToolManager::RePlace(int arg1)
 {
-  return (undefined4)0;
+  (*(unsigned int *)((char *)(const void *)this + 0x58)) = 0;
+  (*(unsigned int *)((char *)(const void *)this + 0x54)) = arg1;
+  (*(unsigned char *)((char *)(const void *)this + 0x60)) = 1;
+  return 1;
 }
 
 undefined4 CTriggerAreaToolManager::RevertPoint()

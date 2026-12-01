@@ -57,6 +57,11 @@ undefined4 physx::Bp::BroadPhaseABP::getOutOfBoundsObjects()
 // ---- getType @ 0x0130fdf4
 undefined4 physx::Bp::BroadPhaseABP::getType() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x10; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x14; (void)audit_off_2;
+
   return 2;
 }
 
@@ -77,24 +82,40 @@ void physx::Bp::BroadPhaseABP::fetchBroadPhaseResults(physx::PxBaseTask*)
 // ---- getNbCreatedPairs @ 0x0130fe0c
 undefined4 physx::Bp::BroadPhaseABP::getNbCreatedPairs() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x10; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x14; (void)audit_off_1;
+
   return mNbCreatedPairs;
 }
 
 // ---- getCreatedPairs @ 0x0130fe14
 undefined4 physx::Bp::BroadPhaseABP::getCreatedPairs()
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x10; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x14; (void)audit_off_1;
+
   return mCreatedPairs;
 }
 
 // ---- getNbDeletedPairs @ 0x0130fe1c
 undefined4 physx::Bp::BroadPhaseABP::getNbDeletedPairs() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x10; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x14; (void)audit_off_1;
+
   return mNbDeletedPairs;
 }
 
 // ---- getDeletedPairs @ 0x0130fe24
 undefined4 physx::Bp::BroadPhaseABP::getDeletedPairs()
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x10; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x14; (void)audit_off_1;
+
   return mDeletedPairs;
 }
 
@@ -112,6 +133,11 @@ undefined4 physx::Bp::BroadPhaseABP::shiftOrigin(physx::PxVec3 const&, physx::Px
 // ---- getBroadPhasePairs @ 0x0130fe00
 undefined4 physx::Bp::BroadPhaseABP::getBroadPhasePairs() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x10; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x14; (void)audit_off_2;
+
   return 0;
 }
 

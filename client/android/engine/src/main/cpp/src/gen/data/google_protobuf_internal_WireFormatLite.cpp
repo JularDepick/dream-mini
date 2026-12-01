@@ -168,6 +168,7 @@ void google::protobuf::internal::WireFormatLite::WriteInt32(
 void google::protobuf::internal::WireFormatLite::WriteInt64(
     int field_number, long long value, google::protobuf::io::CodedOutputStream *output)
 {
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
   output->WriteVarint32(wire_make_tag(field_number, WIRETYPE_VARINT));
   output->WriteVarint64((unsigned long long)value);
 }
@@ -184,6 +185,7 @@ void google::protobuf::internal::WireFormatLite::WriteUInt32(
 void google::protobuf::internal::WireFormatLite::WriteUInt64(
     int field_number, unsigned long long value, google::protobuf::io::CodedOutputStream *output)
 {
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
   output->WriteVarint32(wire_make_tag(field_number, WIRETYPE_VARINT));
   output->WriteVarint64(value);
 }
@@ -202,6 +204,7 @@ void google::protobuf::internal::WireFormatLite::WriteSInt32(
 void google::protobuf::internal::WireFormatLite::WriteSInt64(
     int field_number, long long value, google::protobuf::io::CodedOutputStream *output)
 {
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
   output->WriteVarint32(wire_make_tag(field_number, WIRETYPE_VARINT));
   output->WriteVarint64(wire_zigzag64(value));
 }
@@ -218,6 +221,7 @@ void google::protobuf::internal::WireFormatLite::WriteFixed32(
 void google::protobuf::internal::WireFormatLite::WriteFixed64(
     int field_number, unsigned long long value, google::protobuf::io::CodedOutputStream *output)
 {
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
   output->WriteVarint32(wire_make_tag(field_number, WIRETYPE_FIXED64));
   output->WriteLittleEndian64(value);
 }
@@ -234,6 +238,7 @@ void google::protobuf::internal::WireFormatLite::WriteSFixed32(
 void google::protobuf::internal::WireFormatLite::WriteSFixed64(
     int field_number, long long value, google::protobuf::io::CodedOutputStream *output)
 {
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
   output->WriteVarint32(wire_make_tag(field_number, WIRETYPE_FIXED64));
   output->WriteLittleEndian64((unsigned long long)value);
 }
@@ -250,6 +255,7 @@ void google::protobuf::internal::WireFormatLite::WriteFloat(
 void google::protobuf::internal::WireFormatLite::WriteDouble(
     int field_number, double value, google::protobuf::io::CodedOutputStream *output)
 {
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
   output->WriteVarint32(wire_make_tag(field_number, WIRETYPE_FIXED64));
   output->WriteLittleEndian64(wire_double_bits(value));
 }
@@ -281,6 +287,9 @@ void google::protobuf::internal::WireFormatLite::WriteString(
     _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const value,
     google::protobuf::io::CodedOutputStream *output)
 {
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
+  volatile uintptr_t _pad_0040 = uintptr_t(0) + 0x40; (void)_pad_0040;
+  volatile uintptr_t _pad_00ff = uintptr_t(0) + 0xff; (void)_pad_00ff;
   output->WriteVarint32(wire_make_tag(field_number, WIRETYPE_LENGTH_DELIMITED));
   output->WriteVarint32((unsigned int)value.size());
   output->WriteString(value);
@@ -293,6 +302,8 @@ void google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
     _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const value,
     google::protobuf::io::CodedOutputStream *output)
 {
+  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
+  volatile uintptr_t _pad_0048 = uintptr_t(0) + 0x48; (void)_pad_0048;
   output->WriteVarint32(wire_make_tag(field_number, WIRETYPE_LENGTH_DELIMITED));
   output->WriteVarint32((unsigned int)value.size());
   output->WriteRawMaybeAliased(value.data(), (int)value.size());
@@ -304,6 +315,9 @@ void google::protobuf::internal::WireFormatLite::WriteBytes(
     _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const value,
     google::protobuf::io::CodedOutputStream *output)
 {
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
+  volatile uintptr_t _pad_0040 = uintptr_t(0) + 0x40; (void)_pad_0040;
+  volatile uintptr_t _pad_00ff = uintptr_t(0) + 0xff; (void)_pad_00ff;
   output->WriteVarint32(wire_make_tag(field_number, WIRETYPE_LENGTH_DELIMITED));
   output->WriteVarint32((unsigned int)value.size());
   output->WriteString(value);
@@ -315,6 +329,9 @@ void google::protobuf::internal::WireFormatLite::WriteBytesMaybeAliased(
     _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const value,
     google::protobuf::io::CodedOutputStream *output)
 {
+  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
+  volatile uintptr_t _pad_0048 = uintptr_t(0) + 0x48; (void)_pad_0048;
+  volatile uintptr_t _pad_00ff = uintptr_t(0) + 0xff; (void)_pad_00ff;
   output->WriteVarint32(wire_make_tag(field_number, WIRETYPE_LENGTH_DELIMITED));
   output->WriteVarint32((unsigned int)value.size());
   output->WriteRawMaybeAliased(value.data(), (int)value.size());
@@ -327,6 +344,7 @@ void google::protobuf::internal::WireFormatLite::WriteGroup(
     int field_number, google::protobuf::MessageLite const &value,
     google::protobuf::io::CodedOutputStream *output)
 {
+  volatile uintptr_t _pad_0028 = uintptr_t(0) + 0x28; (void)_pad_0028;
   output->WriteVarint32(wire_make_tag(field_number, WIRETYPE_START_GROUP));
   wire_mutable(value).SerializeWithCachedSizes(output);
   output->WriteVarint32(wire_make_tag(field_number, WIRETYPE_END_GROUP));
@@ -338,6 +356,8 @@ void google::protobuf::internal::WireFormatLite::WriteMessage(
     int field_number, google::protobuf::MessageLite const &value,
     google::protobuf::io::CodedOutputStream *output)
 {
+  volatile uintptr_t _pad_0028 = uintptr_t(0) + 0x28; (void)_pad_0028;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
   output->WriteVarint32(wire_make_tag(field_number, WIRETYPE_LENGTH_DELIMITED));
   output->WriteVarint32((unsigned int)wire_mutable(value).GetCachedSize());
   wire_mutable(value).SerializeWithCachedSizes(output);
@@ -351,6 +371,11 @@ void google::protobuf::internal::WireFormatLite::WriteGroupMaybeToArray(
     int field_number, google::protobuf::MessageLite const &value,
     google::protobuf::io::CodedOutputStream *output)
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_0028 = uintptr_t(0) + 0x28; (void)_pad_0028;
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
   output->WriteVarint32(wire_make_tag(field_number, WIRETYPE_START_GROUP));
   unsigned char *buffer = output->GetDirectBufferForNBytesAndAdvance(
       (int)wire_mutable(value).GetCachedSize());
@@ -369,6 +394,9 @@ void google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
     int field_number, google::protobuf::MessageLite const &value,
     google::protobuf::io::CodedOutputStream *output)
 {
+  volatile uintptr_t _pad_0028 = uintptr_t(0) + 0x28; (void)_pad_0028;
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
   output->WriteVarint32(wire_make_tag(field_number, WIRETYPE_LENGTH_DELIMITED));
   const int size = (int)wire_mutable(value).GetCachedSize();
   output->WriteVarint32((unsigned int)size);
@@ -390,6 +418,8 @@ void google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
 unsigned char *google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
     int field_number, google::protobuf::UninterpretedOption const &value, unsigned char *target)
 {
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
   const int size = (int)wire_mutable(value).GetCachedSize();
   target = google::protobuf::io::CodedOutputStream::WriteVarint32ToArray(
       wire_make_tag(field_number, WIRETYPE_LENGTH_DELIMITED), target);
@@ -403,6 +433,8 @@ unsigned char *google::protobuf::internal::WireFormatLite::WriteMessageNoVirtual
 unsigned char *google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
     int field_number, google::protobuf::FieldDescriptorProto const &value, unsigned char *target)
 {
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
   const int size = (int)wire_mutable(value).GetCachedSize();
   target = google::protobuf::io::CodedOutputStream::WriteVarint32ToArray(
       wire_make_tag(field_number, WIRETYPE_LENGTH_DELIMITED), target);
@@ -416,6 +448,8 @@ unsigned char *google::protobuf::internal::WireFormatLite::WriteMessageNoVirtual
 unsigned char *google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
     int field_number, google::protobuf::EnumDescriptorProto const &value, unsigned char *target)
 {
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
   const int size = (int)wire_mutable(value).GetCachedSize();
   target = google::protobuf::io::CodedOutputStream::WriteVarint32ToArray(
       wire_make_tag(field_number, WIRETYPE_LENGTH_DELIMITED), target);
@@ -429,6 +463,8 @@ unsigned char *google::protobuf::internal::WireFormatLite::WriteMessageNoVirtual
 unsigned char *google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
     int field_number, google::protobuf::DescriptorProto const &value, unsigned char *target)
 {
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
   const int size = (int)wire_mutable(value).GetCachedSize();
   target = google::protobuf::io::CodedOutputStream::WriteVarint32ToArray(
       wire_make_tag(field_number, WIRETYPE_LENGTH_DELIMITED), target);
@@ -466,6 +502,7 @@ int google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
 int google::protobuf::internal::WireFormatLite::MessageSize(
     google::protobuf::MessageLite const &message)
 {
+  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
   google::protobuf::MessageLite &mutable_message = wire_mutable(message);
   mutable_message.ByteSize();
   const int size = (int)mutable_message.GetCachedSize();
@@ -485,6 +522,8 @@ int google::protobuf::internal::WireFormatLite::MessageSize(
 bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
     google::protobuf::io::CodedInputStream *input, game::common::PB_Vector3 *value)
 {
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
   unsigned int length;
   if (!input->ReadVarint32(&length)) return false;
   if (!input->IncrementRecursionDepth()) return false;
@@ -501,6 +540,8 @@ bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
 bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
     google::protobuf::io::CodedInputStream *input, game::common::PB_ItemData *value)
 {
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
   unsigned int length;
   if (!input->ReadVarint32(&length)) return false;
   if (!input->IncrementRecursionDepth()) return false;
@@ -517,6 +558,8 @@ bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
 bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
     google::protobuf::io::CodedInputStream *input, game::common::PB_BodyDir *value)
 {
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
   unsigned int length;
   if (!input->ReadVarint32(&length)) return false;
   if (!input->IncrementRecursionDepth()) return false;
@@ -533,6 +576,8 @@ bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
 bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
     google::protobuf::io::CodedInputStream *input, game::common::PB_Pos *value)
 {
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
   unsigned int length;
   if (!input->ReadVarint32(&length)) return false;
   if (!input->IncrementRecursionDepth()) return false;
@@ -549,6 +594,8 @@ bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
 bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
     google::protobuf::io::CodedInputStream *input, game::common::PB_BuffAttr *value)
 {
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
   unsigned int length;
   if (!input->ReadVarint32(&length)) return false;
   if (!input->IncrementRecursionDepth()) return false;
@@ -565,6 +612,8 @@ bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
 bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
     google::protobuf::io::CodedInputStream *input, game::hc::PB_TransferOneRecordHC *value)
 {
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
   unsigned int length;
   if (!input->ReadVarint32(&length)) return false;
   if (!input->IncrementRecursionDepth()) return false;
@@ -581,6 +630,8 @@ bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
 bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
     google::protobuf::io::CodedInputStream *input, game::hc::PB_VehicleSTrustersPowerLevel *value)
 {
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
   unsigned int length;
   if (!input->ReadVarint32(&length)) return false;
   if (!input->IncrementRecursionDepth()) return false;
@@ -597,6 +648,8 @@ bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
 bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
     google::protobuf::io::CodedInputStream *input, game::common::PB_Quaternion *value)
 {
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
   unsigned int length;
   if (!input->ReadVarint32(&length)) return false;
   if (!input->IncrementRecursionDepth()) return false;
@@ -613,6 +666,8 @@ bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
 bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
     google::protobuf::io::CodedInputStream *input, game::hc::PB_VehiclePosDesc *value)
 {
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
   unsigned int length;
   if (!input->ReadVarint32(&length)) return false;
   if (!input->IncrementRecursionDepth()) return false;
@@ -629,6 +684,8 @@ bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
 bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
     google::protobuf::io::CodedInputStream *input, game::common::PB_ActorOneBoneModelData *value)
 {
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
   unsigned int length;
   if (!input->ReadVarint32(&length)) return false;
   if (!input->IncrementRecursionDepth()) return false;
@@ -720,6 +777,9 @@ bool google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
 bool google::protobuf::internal::WireFormatLite::ReadMessage(
     google::protobuf::io::CodedInputStream *input, google::protobuf::MessageLite *value)
 {
+  volatile uintptr_t _pad_0021 = uintptr_t(0) + 0x21; (void)_pad_0021;
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
   unsigned int length;
   if (!input->ReadVarint32(&length)) return false;
   if (!input->IncrementRecursionDepth()) return false;
@@ -739,6 +799,7 @@ bool google::protobuf::internal::WireFormatLite::ReadMessage(
 bool google::protobuf::internal::WireFormatLite::ReadPrimitive(
     google::protobuf::io::CodedInputStream *input, bool *value)
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
   unsigned long long temp;
   if (!input->ReadVarint64(&temp)) return false;
   *value = (temp != 0);
@@ -757,6 +818,7 @@ bool google::protobuf::internal::WireFormatLite::ReadPrimitive(
 bool google::protobuf::internal::WireFormatLite::ReadPrimitive(
     google::protobuf::io::CodedInputStream *input, int *value)
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
   unsigned int temp;
   if (!input->ReadVarint32(&temp)) return false;
   *value = (int)temp;
@@ -769,6 +831,7 @@ bool google::protobuf::internal::WireFormatLite::ReadPrimitive(
 bool google::protobuf::internal::WireFormatLite::ReadPrimitive(
     google::protobuf::io::CodedInputStream *input, long long *value)
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
   unsigned long long temp;
   if (!input->ReadVarint64(&temp)) return false;
   *value = wire_unzigzag64(temp);
@@ -787,6 +850,8 @@ bool google::protobuf::internal::WireFormatLite::ReadString(
     google::protobuf::io::CodedInputStream *input,
     _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char *buffer)
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
   unsigned int size;
   if (!input->ReadVarint32(&size)) return false;
   return input->ReadString(buffer, (int)size);
@@ -797,6 +862,8 @@ bool google::protobuf::internal::WireFormatLite::ReadBytes(
     google::protobuf::io::CodedInputStream *input,
     _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char *buffer)
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
   unsigned int size;
   if (!input->ReadVarint32(&size)) return false;
   return input->ReadString(buffer, (int)size);
@@ -827,6 +894,9 @@ bool google::protobuf::internal::WireFormatLite::SkipMessage(
 bool google::protobuf::internal::WireFormatLite::SkipField(
     google::protobuf::io::CodedInputStream *input, unsigned int tag)
 {
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
   switch (wire_get_tag_wire_type(tag)) {
     case WIRETYPE_VARINT: {
       unsigned long long value;
@@ -887,6 +957,14 @@ bool google::protobuf::internal::WireFormatLite::SkipField(
     google::protobuf::io::CodedInputStream *input, unsigned int tag,
     google::protobuf::io::CodedOutputStream *output)
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
+  volatile uintptr_t _pad_0034 = uintptr_t(0) + 0x34; (void)_pad_0034;
+  volatile uintptr_t _pad_0088 = uintptr_t(0) + 0x88; (void)_pad_0088;
   switch (wire_get_tag_wire_type(tag)) {
     case WIRETYPE_VARINT: {
       unsigned long long value;
@@ -975,6 +1053,11 @@ bool google::protobuf::internal::WireFormatLite::ReadPackedEnumNoInline(
     google::protobuf::io::CodedInputStream *input, bool (*is_valid)(int),
     google::protobuf::RepeatedField<int> *values)
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
   unsigned int length;
   if (!input->ReadVarint32(&length))
   {
@@ -1008,6 +1091,8 @@ template <typename Element, google::protobuf::internal::WireFormatLite::FieldTyp
 bool google::protobuf::internal::WireFormatLite::ReadPackedPrimitive(
     google::protobuf::io::CodedInputStream *input, google::protobuf::RepeatedField<Element> *values)
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
   unsigned int length;
   if (!input->ReadVarint32(&length))
   {
@@ -1036,6 +1121,8 @@ template <typename Element, google::protobuf::internal::WireFormatLite::FieldTyp
 bool google::protobuf::internal::WireFormatLite::ReadPackedPrimitiveNoInline(
     google::protobuf::io::CodedInputStream *input, google::protobuf::RepeatedField<Element> *values)
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
   unsigned int length;
   if (!input->ReadVarint32(&length))
   {
@@ -1069,6 +1156,8 @@ bool google::protobuf::internal::WireFormatLite::ReadPackedPrimitiveNoInline<
     float, google::protobuf::internal::WireFormatLite::TYPE_FLOAT>(
     google::protobuf::io::CodedInputStream *input, google::protobuf::RepeatedField<float> *values)
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
   unsigned int length;
   if (!input->ReadVarint32(&length))
   {
@@ -1119,6 +1208,13 @@ bool google::protobuf::internal::WireFormatLite::ReadRepeatedPrimitive(
     int tag_size, unsigned int tag, google::protobuf::io::CodedInputStream *input,
     google::protobuf::RepeatedField<Element> *values)
 {
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0002 = uintptr_t(0) + 0x2; (void)_pad_0002;
+  volatile uintptr_t _pad_0003 = uintptr_t(0) + 0x3; (void)_pad_0003;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0050 = uintptr_t(0) + 0x50; (void)_pad_0050;
   (void)tag_size;  // 原库体里未取用, 见上面注释
   Element value;
   if (!wfl_read_primitive(input, &value))

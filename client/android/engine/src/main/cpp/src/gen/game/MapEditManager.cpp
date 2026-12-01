@@ -20,14 +20,37 @@ void MapEditManager::AddCmdByClient(int, MAP_EDIT_CMD_DATA, bool)
 {
 }
 
+// ---- CanRecoverCmd @ 0078d67c
 bool MapEditManager::CanRecoverCmd()
 {
-  return (bool)0;
+  uint8_t bVar1 = 0;
+  if (((int32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x28)))) < (int32_t)(0)))
+  {
+    bVar1 = 0;
+  }
+  else
+  {
+    bVar1 = ((int32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x28)))) < (int32_t)((((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x20))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x1c))))) >> (int32_t)(3)) * (-(0x49249249)))));
+  }
+  return bVar1;
 }
 
+// ---- CanRevokeCmd @ 0078d644
 uint MapEditManager::CanRevokeCmd()
 {
-  return (uint)0;
+  uint32_t uVar1 = 0;
+  uint32_t uVar2 = 0;
+  uVar2 = (*(unsigned int *)((char *)(const void *)this + 0x28));
+  if (((int32_t)(((int32_t)uVar2)) < (int32_t)(1)))
+  {
+    uVar2 = 0;
+  }
+  else
+  {
+    uVar1 = (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x20))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x1c))))) >> (int32_t)(3)) * (-(0x49249249)));
+    uVar2 = (((((int32_t)(((int32_t)uVar1)) >> (int32_t)(0x1f)) - ((int32_t)(((int32_t)uVar2)) >> (int32_t)(0x1f))) + ((uint32_t)((uint32_t)(uVar2) <= (uint32_t)(uVar1)))) & 0xff);
+  }
+  return uVar2;
 }
 
 undefined4 MapEditManager::CancelSelectArea()

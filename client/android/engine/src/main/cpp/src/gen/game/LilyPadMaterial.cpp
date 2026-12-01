@@ -59,9 +59,16 @@ undefined4 LilyPadMaterial::isDoubleSide()
   return (undefined4)0;
 }
 
-undefined4 LilyPadMaterial::blockdata2Item(int)
+// ---- blockdata2Item @ 00dc7464
+undefined4 LilyPadMaterial::blockdata2Item(int arg1)
 {
-  return (undefined4)0;
+  uint32_t uVar1 = 0;
+  uVar1 = 0;
+  if ((((int32_t)(7) < (int32_t)(arg1)) && (((int32_t)(arg1) >> (int32_t)(3)) == 1)))
+  {
+    uVar1 = 0xfa;
+  }
+  return uVar1;
 }
 
 void LilyPadMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
@@ -72,9 +79,16 @@ void LilyPadMaterial::getProtoBlockGeomID(int*, int*)
 {
 }
 
-uint LilyPadMaterial::item2Blockdata(int, int)
+// ---- item2Blockdata @ 00dc7478
+uint LilyPadMaterial::item2Blockdata(int arg1, int arg2)
 {
-  return (uint)0;
+  uint32_t uVar1 = 0;
+  uVar1 = 0;
+  if ((arg1 == 0xfa))
+  {
+    uVar1 = ((arg2 & 7) | 8);
+  }
+  return uVar1;
 }
 
 int * LilyPadMaterial::newObject()

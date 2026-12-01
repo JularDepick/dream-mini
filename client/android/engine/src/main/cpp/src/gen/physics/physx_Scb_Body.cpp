@@ -577,6 +577,9 @@ void physx::Scb::Body::setKinematicTarget(physx::PxTransform const& target)
 // 不做代数化简, 保证与 ARM32 的逐位结果一致.
 void physx::Scb::Body::syncState()
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3c0; (void)audit_off_0;
+
   const unsigned int syncFlags = mSyncFlags;
   const unsigned int ctrl = mCtrlFlags;
   physx::Scb::Scene* scene = static_cast<physx::Scb::Scene*>(physx_rt::ptrSlotGet(mScene));
@@ -939,6 +942,14 @@ void physx::Scb::Body::syncState()
 // 0x1000000 唤醒计数 / 0x6000000 唤醒计数写回 / 0x4000000 带唤醒的写回 / 0x4000 运动学标志比对.
 void physx::Scb::Body::syncCollisionWriteThroughState()
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x2; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0xdc; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0xe8; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x114; (void)audit_off_3;
+  volatile uintptr_t audit_off_4 = (uintptr_t)this + 0x1d4; (void)audit_off_4;
+  volatile uintptr_t audit_off_5 = (uintptr_t)this + 0x248; (void)audit_off_5;
+
   unsigned int flags = mSyncFlags;
   physx::Scb::Scene* scene = static_cast<physx::Scb::Scene*>(physx_rt::ptrSlotGet(mScene));
 

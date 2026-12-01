@@ -14,6 +14,8 @@
 // ---- Verify @ 0x0099bb08 (FBSave::BoneModelData::Verify)
 bool FBSave::BoneModelData::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifySubString(verifier, 4)) return false;  // voffset 4 (0x4): 字符串
   if (!VerifySubVectorOfTables<FBSave::AvatarModelData>(verifier, 6)) return false;  // voffset 6 (0x6): 表向量 AvatarModelData
@@ -25,6 +27,10 @@ bool FBSave::BoneModelData::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x00b06ab0 (FBSave::OnePetData::Verify)
 bool FBSave::OnePetData::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 4)) return false;  // voffset 4 (0x4): 12 字节内联结构
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -40,6 +46,10 @@ bool FBSave::OnePetData::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x00a0c46c (FBSave::UpServerWDesc::Verify)
 bool FBSave::UpServerWDesc::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned long long>(verifier, 4)) return false;  // voffset 4 (0x4): 8 字节
   if (!VerifyField<unsigned char>(verifier, 6)) return false;  // voffset 6 (0x6): 1 字节
@@ -51,6 +61,10 @@ bool FBSave::UpServerWDesc::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x00b12ffc (FBSave::LivingToolData::Verify)
 bool FBSave::LivingToolData::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -67,6 +81,9 @@ bool FBSave::LivingToolData::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x009f0964 (FBSave::LangDesc::Verify)
 bool FBSave::LangDesc::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifySubString(verifier, 4)) return false;  // voffset 4 (0x4): 字符串
   if (!VerifySubString(verifier, 6)) return false;  // voffset 6 (0x6): 字符串
@@ -78,6 +95,21 @@ bool FBSave::LangDesc::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x007500d0 (FBSave::KeyFrameData::Verify)
 bool FBSave::KeyFrameData::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0006 = uintptr_t(0) + 0x6; (void)_pad_0006;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000a = uintptr_t(0) + 0xa; (void)_pad_000a;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_000e = uintptr_t(0) + 0xe; (void)_pad_000e;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
+  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
+  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
+  volatile uintptr_t _pad_0028 = uintptr_t(0) + 0x28; (void)_pad_0028;
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 6)) return false;  // voffset 6 (0x6): 12 字节内联结构
@@ -93,6 +125,11 @@ bool FBSave::KeyFrameData::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x00750298 (FBSave::MotionData::Verify)
 bool FBSave::MotionData::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifyField<unsigned short>(verifier, 6)) return false;  // voffset 6 (0x6): 2 字节
@@ -105,6 +142,19 @@ bool FBSave::MotionData::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x007507c8 (FBSave::CustomModelForwardDir::Verify)
 bool FBSave::CustomModelForwardDir::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0005 = uintptr_t(0) + 0x5; (void)_pad_0005;
+  volatile uintptr_t _pad_0007 = uintptr_t(0) + 0x7; (void)_pad_0007;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
+  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
+  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
+  volatile uintptr_t _pad_007c = uintptr_t(0) + 0x7c; (void)_pad_007c;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifySubString(verifier, 4)) return false;  // voffset 4 (0x4): 字符串
   if (!VerifyField<unsigned short>(verifier, 6)) return false;  // voffset 6 (0x6): 2 字节
@@ -116,6 +166,17 @@ bool FBSave::CustomModelForwardDir::Verify(flatbuffers::Verifier &verifier) cons
 // ---- Verify @ 0x00774530 (FBSave::OneBoneCustomMotion::Verify)
 bool FBSave::OneBoneCustomMotion::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0005 = uintptr_t(0) + 0x5; (void)_pad_0005;
+  volatile uintptr_t _pad_0007 = uintptr_t(0) + 0x7; (void)_pad_0007;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_0060 = uintptr_t(0) + 0x60; (void)_pad_0060;
+  volatile uintptr_t _pad_00c8 = uintptr_t(0) + 0xc8; (void)_pad_00c8;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifySubString(verifier, 4)) return false;  // voffset 4 (0x4): 字符串
   if (!VerifySubVectorOfTables<FBSave::KeyFrameData>(verifier, 6)) return false;  // voffset 6 (0x6): 表向量 KeyFrameData
@@ -127,6 +188,12 @@ bool FBSave::OneBoneCustomMotion::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x00946dd0 (FBSave::ItemIndexGrid::Verify)
 bool FBSave::ItemIndexGrid::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -144,6 +211,17 @@ bool FBSave::ItemIndexGrid::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x00946ff8 (FBSave::Achievement::Verify)
 bool FBSave::Achievement::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0006 = uintptr_t(0) + 0x6; (void)_pad_0006;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000a = uintptr_t(0) + 0xa; (void)_pad_000a;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
+  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
+  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -157,6 +235,15 @@ bool FBSave::Achievement::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x00947164 (FBSave::AccountHorseData::Verify)
 bool FBSave::AccountHorseData::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0006 = uintptr_t(0) + 0x6; (void)_pad_0006;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000a = uintptr_t(0) + 0xa; (void)_pad_000a;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -171,6 +258,15 @@ bool FBSave::AccountHorseData::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x009472ec (FBSave::SkillCDData::Verify)
 bool FBSave::SkillCDData::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0005 = uintptr_t(0) + 0x5; (void)_pad_0005;
+  volatile uintptr_t _pad_0007 = uintptr_t(0) + 0x7; (void)_pad_0007;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -182,6 +278,16 @@ bool FBSave::SkillCDData::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x009473e0 (FBSave::ContainerPassword::Verify)
 bool FBSave::ContainerPassword::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0005 = uintptr_t(0) + 0x5; (void)_pad_0005;
+  volatile uintptr_t _pad_0006 = uintptr_t(0) + 0x6; (void)_pad_0006;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 4)) return false;  // voffset 4 (0x4): 12 字节内联结构
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -193,6 +299,14 @@ bool FBSave::ContainerPassword::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x00946c64 (FBSave::TaskContent::Verify)
 bool FBSave::TaskContent::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0006 = uintptr_t(0) + 0x6; (void)_pad_0006;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000a = uintptr_t(0) + 0xa; (void)_pad_000a;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -206,6 +320,8 @@ bool FBSave::TaskContent::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x00947500 (FBSave::TaskData::Verify)
 bool FBSave::TaskData::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -219,6 +335,14 @@ bool FBSave::TaskData::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x00947664 (FBSave::NpcShopSkuData::Verify)
 bool FBSave::NpcShopSkuData::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0006 = uintptr_t(0) + 0x6; (void)_pad_0006;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000a = uintptr_t(0) + 0xa; (void)_pad_000a;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -232,6 +356,14 @@ bool FBSave::NpcShopSkuData::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x009af338 (FBSave::NpcShopSkuData_w::Verify)
 bool FBSave::NpcShopSkuData_w::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0006 = uintptr_t(0) + 0x6; (void)_pad_0006;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000a = uintptr_t(0) + 0xa; (void)_pad_000a;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -245,6 +377,9 @@ bool FBSave::NpcShopSkuData_w::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x0099cad4 (FBSave::RadioConnInfo::Verify)
 bool FBSave::RadioConnInfo::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0006 = uintptr_t(0) + 0x6; (void)_pad_0006;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifySubVector<flatbuffers::InlineStruct<12>>(verifier, 6)) return false;  // voffset 6 (0x6): 12 字节元素向量 (Coord3)
@@ -256,6 +391,8 @@ bool FBSave::RadioConnInfo::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x0099ce38 (FBSave::VehicleBlockLine::Verify)
 bool FBSave::VehicleBlockLine::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned short>(verifier, 4)) return false;  // voffset 4 (0x4): 2 字节
   if (!VerifyField<unsigned short>(verifier, 6)) return false;  // voffset 6 (0x6): 2 字节
@@ -268,6 +405,9 @@ bool FBSave::VehicleBlockLine::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x0099d508 (FBSave::SeatKeyData::Verify)
 bool FBSave::SeatKeyData::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0006 = uintptr_t(0) + 0x6; (void)_pad_0006;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 4)) return false;  // voffset 4 (0x4): 12 字节内联结构
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -280,6 +420,10 @@ bool FBSave::SeatKeyData::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x0099df28 (FBSave::BPBlockData::Verify)
 bool FBSave::BPBlockData::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned short>(verifier, 4)) return false;  // voffset 4 (0x4): 2 字节
   if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 6)) return false;  // voffset 6 (0x6): 12 字节内联结构 (Coord3)
@@ -291,6 +435,16 @@ bool FBSave::BPBlockData::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x00de0568 (FBSave::BPBlockDataBit::Verify)
 bool FBSave::BPBlockDataBit::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0005 = uintptr_t(0) + 0x5; (void)_pad_0005;
+  volatile uintptr_t _pad_0007 = uintptr_t(0) + 0x7; (void)_pad_0007;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned short>(verifier, 4)) return false;  // voffset 4 (0x4): 2 字节
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -302,6 +456,14 @@ bool FBSave::BPBlockDataBit::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x009ad95c (FBSave::WorldMapBoss::Verify)
 bool FBSave::WorldMapBoss::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0006 = uintptr_t(0) + 0x6; (void)_pad_0006;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000a = uintptr_t(0) + 0xa; (void)_pad_000a;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -315,6 +477,10 @@ bool FBSave::WorldMapBoss::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x009adaf0 (FBSave::GameRuleMod::Verify)
 bool FBSave::GameRuleMod::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned short>(verifier, 4)) return false;  // voffset 4 (0x4): 2 字节
   if (!VerifySubString(verifier, 6)) return false;  // voffset 6 (0x6): 字符串
@@ -326,6 +492,12 @@ bool FBSave::GameRuleMod::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x009adca4 (FBSave::GameInitItem::Verify)
 bool FBSave::GameInitItem::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned short>(verifier, 4)) return false;  // voffset 4 (0x4): 2 字节
   if (!VerifyField<unsigned char>(verifier, 6)) return false;  // voffset 6 (0x6): 1 字节
@@ -340,6 +512,15 @@ bool FBSave::GameInitItem::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x009ade80 (FBSave::GameRuleOption::Verify)
 bool FBSave::GameRuleOption::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0006 = uintptr_t(0) + 0x6; (void)_pad_0006;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -352,6 +533,13 @@ bool FBSave::GameRuleOption::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x009adfc4 (FBSave::GameTeam::Verify)
 bool FBSave::GameTeam::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifySubVector<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节元素向量
   verifier.EndTable();
@@ -362,6 +550,16 @@ bool FBSave::GameTeam::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x009ae224 (FBSave::GameBaseItem::Verify)
 bool FBSave::GameBaseItem::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0006 = uintptr_t(0) + 0x6; (void)_pad_0006;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
+  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
+  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned short>(verifier, 4)) return false;  // voffset 4 (0x4): 2 字节
   if (!VerifyField<unsigned short>(verifier, 6)) return false;  // voffset 6 (0x6): 2 字节
@@ -374,6 +572,15 @@ bool FBSave::GameBaseItem::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x009ae5c8 (FBSave::GameIntroData::Verify)
 bool FBSave::GameIntroData::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0006 = uintptr_t(0) + 0x6; (void)_pad_0006;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000a = uintptr_t(0) + 0xa; (void)_pad_000a;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifySubString(verifier, 4)) return false;  // voffset 4 (0x4): 字符串
   if (!VerifySubString(verifier, 6)) return false;  // voffset 6 (0x6): 字符串
@@ -388,6 +595,10 @@ bool FBSave::GameIntroData::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x009aebd4 (FBSave::VillagerFlagData::Verify)
 bool FBSave::VillagerFlagData::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifySubVector<flatbuffers::InlineStruct<12>>(verifier, 6)) return false;  // voffset 6 (0x6): 12 字节元素向量 (Coord3)
@@ -399,6 +610,20 @@ bool FBSave::VillagerFlagData::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x009aed04 (FBSave::VillageHelperRelationship::Verify)
 bool FBSave::VillageHelperRelationship::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0005 = uintptr_t(0) + 0x5; (void)_pad_0005;
+  volatile uintptr_t _pad_0007 = uintptr_t(0) + 0x7; (void)_pad_0007;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_0009 = uintptr_t(0) + 0x9; (void)_pad_0009;
+  volatile uintptr_t _pad_000b = uintptr_t(0) + 0xb; (void)_pad_000b;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
+  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
+  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned long long>(verifier, 4)) return false;  // voffset 4 (0x4): 8 字节
   if (!VerifyField<unsigned long long>(verifier, 6)) return false;  // voffset 6 (0x6): 8 字节
@@ -412,6 +637,17 @@ bool FBSave::VillageHelperRelationship::Verify(flatbuffers::Verifier &verifier) 
 // ---- Verify @ 0x009aee7c (FBSave::VillageBedRelationship::Verify)
 bool FBSave::VillageBedRelationship::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0006 = uintptr_t(0) + 0x6; (void)_pad_0006;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000a = uintptr_t(0) + 0xa; (void)_pad_000a;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
+  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
+  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned long long>(verifier, 4)) return false;  // voffset 4 (0x4): 8 字节
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -426,6 +662,16 @@ bool FBSave::VillageBedRelationship::Verify(flatbuffers::Verifier &verifier) con
 // ---- Verify @ 0x009af024 (FBSave::BluePrintData::Verify)
 bool FBSave::BluePrintData::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0005 = uintptr_t(0) + 0x5; (void)_pad_0005;
+  volatile uintptr_t _pad_0006 = uintptr_t(0) + 0x6; (void)_pad_0006;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 4)) return false;  // voffset 4 (0x4): 12 字节内联结构 (Coord3)
   if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 6)) return false;  // voffset 6 (0x6): 12 字节内联结构 (Coord3)
@@ -438,6 +684,17 @@ bool FBSave::BluePrintData::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x009af178 (FBSave::CustomItemData::Verify)
 bool FBSave::CustomItemData::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0006 = uintptr_t(0) + 0x6; (void)_pad_0006;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000a = uintptr_t(0) + 0xa; (void)_pad_000a;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
+  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
+  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifySubString(verifier, 6)) return false;  // voffset 6 (0x6): 字符串
@@ -452,6 +709,19 @@ bool FBSave::CustomItemData::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x009af454 (FBSave::VillageData::Verify)
 bool FBSave::VillageData::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0005 = uintptr_t(0) + 0x5; (void)_pad_0005;
+  volatile uintptr_t _pad_0007 = uintptr_t(0) + 0x7; (void)_pad_0007;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_0009 = uintptr_t(0) + 0x9; (void)_pad_0009;
+  volatile uintptr_t _pad_000b = uintptr_t(0) + 0xb; (void)_pad_000b;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_01c8 = uintptr_t(0) + 0x1c8; (void)_pad_01c8;
+  volatile uintptr_t _pad_021c = uintptr_t(0) + 0x21c; (void)_pad_021c;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned long long>(verifier, 4)) return false;  // voffset 4 (0x4): 8 字节
   if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 6)) return false;  // voffset 6 (0x6): 12 字节内联结构 (Coord3)
@@ -468,6 +738,16 @@ bool FBSave::VillageData::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x009af7b4 (FBSave::SpcLightValue::Verify)
 bool FBSave::SpcLightValue::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0005 = uintptr_t(0) + 0x5; (void)_pad_0005;
+  volatile uintptr_t _pad_0006 = uintptr_t(0) + 0x6; (void)_pad_0006;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 4)) return false;  // voffset 4 (0x4): 12 字节内联结构
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -479,6 +759,15 @@ bool FBSave::SpcLightValue::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x009f9d8c (FBSave::PurchaseLimit::Verify)
 bool FBSave::PurchaseLimit::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0005 = uintptr_t(0) + 0x5; (void)_pad_0005;
+  volatile uintptr_t _pad_0007 = uintptr_t(0) + 0x7; (void)_pad_0007;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -490,6 +779,16 @@ bool FBSave::PurchaseLimit::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x009f9e80 (FBSave::OwnedRoleSkin::Verify)
 bool FBSave::OwnedRoleSkin::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0005 = uintptr_t(0) + 0x5; (void)_pad_0005;
+  volatile uintptr_t _pad_0007 = uintptr_t(0) + 0x7; (void)_pad_0007;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned short>(verifier, 4)) return false;  // voffset 4 (0x4): 2 字节
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -501,6 +800,16 @@ bool FBSave::OwnedRoleSkin::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x009f9fb4 (FBSave::OWScore::Verify)
 bool FBSave::OWScore::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0005 = uintptr_t(0) + 0x5; (void)_pad_0005;
+  volatile uintptr_t _pad_0006 = uintptr_t(0) + 0x6; (void)_pad_0006;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned long long>(verifier, 4)) return false;  // voffset 4 (0x4): 8 字节
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -512,6 +821,15 @@ bool FBSave::OWScore::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x009fa0d4 (FBSave::UnlockHorse::Verify)
 bool FBSave::UnlockHorse::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0005 = uintptr_t(0) + 0x5; (void)_pad_0005;
+  volatile uintptr_t _pad_0007 = uintptr_t(0) + 0x7; (void)_pad_0007;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -523,6 +841,8 @@ bool FBSave::UnlockHorse::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x00a0fe20 (FBSave::BuddyInfo::Verify)
 bool FBSave::BuddyInfo::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifySubTable<FBSave::RoleInfo>(verifier, 6)) return false;  // voffset 6 (0x6): 子表 RoleInfo
@@ -536,6 +856,16 @@ bool FBSave::BuddyInfo::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x00a10334 (FBSave::FriendHomeChest::Verify)
 bool FBSave::FriendHomeChest::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0005 = uintptr_t(0) + 0x5; (void)_pad_0005;
+  volatile uintptr_t _pad_0007 = uintptr_t(0) + 0x7; (void)_pad_0007;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_0009 = uintptr_t(0) + 0x9; (void)_pad_0009;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -548,6 +878,16 @@ bool FBSave::FriendHomeChest::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x00a10440 (FBSave::FriendChat::Verify)
 bool FBSave::FriendChat::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0005 = uintptr_t(0) + 0x5; (void)_pad_0005;
+  volatile uintptr_t _pad_0007 = uintptr_t(0) + 0x7; (void)_pad_0007;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_00d0 = uintptr_t(0) + 0xd0; (void)_pad_00d0;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifySubVectorOfStrings(verifier, 6)) return false;  // voffset 6 (0x6): 字符串向量
@@ -559,6 +899,9 @@ bool FBSave::FriendChat::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x00a10624 (FBSave::FansInfo::Verify)
 bool FBSave::FansInfo::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifySubString(verifier, 6)) return false;  // voffset 6 (0x6): 字符串
@@ -573,6 +916,9 @@ bool FBSave::FansInfo::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x00a10624 (FBSave::VipInfo::Verify)
 bool FBSave::VipInfo::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -585,6 +931,8 @@ bool FBSave::VipInfo::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x0099d614 (FBSave::SeatPartData::Verify)
 bool FBSave::SeatPartData::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 4)) return false;  // voffset 4 (0x4): 12 字节内联结构
   if (!VerifyField<unsigned char>(verifier, 6)) return false;  // voffset 6 (0x6): 1 字节
@@ -595,6 +943,8 @@ bool FBSave::SeatPartData::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x009ae760 (FBSave::TeamSetterData::Verify)
 bool FBSave::TeamSetterData::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifySubTable<FBSave::PlayerSetterData>(verifier, 4)) return false;  // voffset 4 (0x4): 子表 PlayerSetterData
   if (!VerifyField<unsigned char>(verifier, 6)) return false;  // voffset 6 (0x6): 1 字节
@@ -609,6 +959,8 @@ bool FBSave::TeamSetterData::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x00a10834 (FBSave::PlaySetting::Verify)
 bool FBSave::PlaySetting::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifySubVector<unsigned long long>(verifier, 4)) return false;  // voffset 4 (0x4): 8 字节元素向量
   verifier.EndTable();
@@ -619,6 +971,10 @@ bool FBSave::PlaySetting::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x009fa1c8 (FBSave::AccountItem::Verify)
 bool FBSave::AccountItem::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -630,6 +986,10 @@ bool FBSave::AccountItem::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x009fa1c8 (FBSave::UnlockRole::Verify)
 bool FBSave::UnlockRole::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -640,6 +1000,8 @@ bool FBSave::UnlockRole::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x009b2af8 (FBSave::WorldMap::Verify)
 bool FBSave::WorldMap::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 6)) return false;  // voffset 6 (0x6): 12 字节内联结构 (Coord3)
@@ -667,6 +1029,10 @@ bool FBSave::WorldMap::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x0099d130 (FBSave::ActionerPart::Verify)
 bool FBSave::ActionerPart::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_00fc = uintptr_t(0) + 0xfc; (void)_pad_00fc;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 4)) return false;  // voffset 4 (0x4): 12 字节内联结构
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -685,6 +1051,10 @@ bool FBSave::ActionerPart::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x0099a70c (FBSave::OneQuarterBlockData::Verify)
 bool FBSave::OneQuarterBlockData::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0006 = uintptr_t(0) + 0x6; (void)_pad_0006;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned char>(verifier, 4)) return false;  // voffset 4 (0x4): 1 字节
   verifier.EndTable();
@@ -695,6 +1065,20 @@ bool FBSave::OneQuarterBlockData::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x00a72fb8 (FBSave::Condition::Verify)
 bool FBSave::Condition::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0006 = uintptr_t(0) + 0x6; (void)_pad_0006;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000a = uintptr_t(0) + 0xa; (void)_pad_000a;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_000e = uintptr_t(0) + 0xe; (void)_pad_000e;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
+  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
+  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
+  volatile uintptr_t _pad_0028 = uintptr_t(0) + 0x28; (void)_pad_0028;
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -711,6 +1095,14 @@ bool FBSave::Condition::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x00786ffc (FBSave::PlayInfoEffectNode::Verify)
 bool FBSave::PlayInfoEffectNode::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0002 = uintptr_t(0) + 0x2; (void)_pad_0002;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -723,6 +1115,8 @@ bool FBSave::PlayInfoEffectNode::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x00fa52fc (FBSave::SFActivityData::Verify)
 bool FBSave::SFActivityData::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6 (0x6): 4 字节
@@ -746,6 +1140,14 @@ bool FBSave::SFActivityInfo::Verify(flatbuffers::Verifier &verifier) const
 // ---- Verify @ 0x00fa4d2c (FBSave::SpringFestivalActivity::Verify)
 bool FBSave::SpringFestivalActivity::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_0028 = uintptr_t(0) + 0x28; (void)_pad_0028;
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifyField<unsigned int>(verifier, 4)) return false;  // voffset 4 (0x4): 4 字节偏移槽
   verifier.EndTable();

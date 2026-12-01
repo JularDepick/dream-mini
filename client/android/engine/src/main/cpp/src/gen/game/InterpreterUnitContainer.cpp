@@ -140,9 +140,20 @@ undefined4 InterpreterUnitContainer::getActiveInterID()
   return (undefined4)0;
 }
 
+// ---- getActiveInterSpeed @ 00ddadb8
 int InterpreterUnitContainer::getActiveInterSpeed()
 {
-  return (int)0;
+  int32_t iVar1 = 0;
+  if (((uint32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x7c))) - 2)) < (uint32_t)(5)))
+  {
+    iVar1 = ((uint32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x7c)))) << (uint32_t)(1));
+  }
+  else
+  {
+    (*(unsigned int *)((char *)(const void *)this + 0x7c)) = 2;
+    iVar1 = 4;
+  }
+  return iVar1;
 }
 
 void InterpreterUnitContainer::getInputFromGridByLinePos(int, int)

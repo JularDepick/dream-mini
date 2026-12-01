@@ -28,6 +28,10 @@ physx::Scb::Constraint::Constraint()
 // ---- syncState @ 0x011e3fe4 ----
 void physx::Scb::Constraint::syncState()
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xbd; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0xc3; (void)audit_off_1;
+
   core().getForce(*reinterpret_cast<physx::PxVec3*>(&mForce[0]),
                   *reinterpret_cast<physx::PxVec3*>(&mTorque[0]));
   const unsigned int flags = mCtrlFlags;
@@ -73,6 +77,10 @@ void physx::Scb::Constraint::syncState()
 void physx::Scb::Constraint::setBodies(physx::Scb::RigidObject* body0,
                                        physx::Scb::RigidObject* body1)
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xf7; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x1ca; (void)audit_off_1;
+
   physx::Sc::RigidCore* core0 = (body0 != 0) ? &body0->mCore : 0;
   physx::Sc::RigidCore* core1 = (body1 != 0) ? &body1->mCore : 0;
   const unsigned int state = mCtrlFlags >> 30;

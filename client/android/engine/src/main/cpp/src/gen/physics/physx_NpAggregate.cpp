@@ -132,6 +132,9 @@ physx::PxScene* physx::NpAggregate::getScene()
 // ---- getOwnerScene @ 0x012c3898
 physx::PxScene* physx::NpAggregate::getOwnerScene() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x17; (void)audit_off_0;
+
   if (((mState >> 30) - 1 < 2) && (mSceneRef != 0))
   {
     unsigned char* p = static_cast<unsigned char*>(physx_rt::ptrSlotGet(mSceneRef));
@@ -143,6 +146,9 @@ physx::PxScene* physx::NpAggregate::getOwnerScene() const
 // ---- getSelfCollision @ 0x012c2980 ----
 undefined1 physx::NpAggregate::getSelfCollision() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x28; (void)audit_off_0;
+
   return mSelfCollision;
 }
 

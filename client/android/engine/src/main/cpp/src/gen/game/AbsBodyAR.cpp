@@ -108,14 +108,34 @@ int AbsBodyAR::getRoleActorBody(int)
   return (int)0;
 }
 
+// ---- getSDKPointsFittingCount @ 00fa81a0
 undefined4 AbsBodyAR::getSDKPointsFittingCount()
 {
-  return (undefined4)0;
+  uint32_t uVar1 = 0;
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x84))) == 0))
+  {
+    uVar1 = 0;
+  }
+  else
+  {
+    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x84)) + 0x10c));
+  }
+  return uVar1;
 }
 
+// ---- getSDKPointsFittingMaxRMSE @ 00fa81c4
 undefined4 AbsBodyAR::getSDKPointsFittingMaxRMSE()
 {
-  return (undefined4)0;
+  uint32_t uVar1 = 0;
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x84))) == 0))
+  {
+    uVar1 = 0;
+  }
+  else
+  {
+    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x84)) + 0x110));
+  }
+  return uVar1;
 }
 
 undefined4 AbsBodyAR::getSequenceIdByIndex(int)

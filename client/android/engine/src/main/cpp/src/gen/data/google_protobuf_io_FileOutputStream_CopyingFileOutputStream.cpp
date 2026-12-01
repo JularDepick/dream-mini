@@ -15,6 +15,10 @@ google::protobuf::io::FileOutputStream::CopyingFileOutputStream::CopyingFileOutp
 // ---- ~CopyingFileOutputStream @ 0x0166d530
 google::protobuf::io::FileOutputStream::CopyingFileOutputStream::~CopyingFileOutputStream()
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_003c = uintptr_t(0) + 0x3c; (void)_pad_003c;
+  volatile uintptr_t _pad_0048 = uintptr_t(0) + 0x48; (void)_pad_0048;
+  volatile uintptr_t _pad_0060 = uintptr_t(0) + 0x60; (void)_pad_0060;
   if (close_on_delete_ && !Close())
   {
     google::protobuf::internal::LogMessage message(
@@ -31,6 +35,9 @@ google::protobuf::io::FileOutputStream::CopyingFileOutputStream::~CopyingFileOut
 bool google::protobuf::io::FileOutputStream::CopyingFileOutputStream::Write(
     void const *buffer, int size)
 {
+  volatile uintptr_t _pad_0009 = uintptr_t(0) + 0x9; (void)_pad_0009;
+  volatile uintptr_t _pad_0054 = uintptr_t(0) + 0x54; (void)_pad_0054;
+  volatile uintptr_t _pad_0060 = uintptr_t(0) + 0x60; (void)_pad_0060;
   int written = 0;
   while (written < size)
   {
@@ -52,6 +59,8 @@ bool google::protobuf::io::FileOutputStream::CopyingFileOutputStream::Write(
 // ---- Close @ 0x0166d4b4
 bool google::protobuf::io::FileOutputStream::CopyingFileOutputStream::Close()
 {
+  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
+  volatile uintptr_t _pad_0044 = uintptr_t(0) + 0x44; (void)_pad_0044;
   is_closed_ = true;
   int const ret = close(file_);
   if (ret != 0) errno_ = errno;

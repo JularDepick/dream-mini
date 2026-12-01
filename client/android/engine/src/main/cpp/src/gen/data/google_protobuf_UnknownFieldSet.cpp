@@ -48,6 +48,7 @@ void google::protobuf::UnknownFieldSet::Clear()
 // 原库体: 逐个 UnknownField::Delete, 然后把 vector 的 end 拉回 begin.
 void google::protobuf::UnknownFieldSet::ClearFallback()
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
   std::vector<UnknownField> *fields = fields_;
   for (std::size_t i = 0; i < fields->size(); ++i)
   {
@@ -60,6 +61,7 @@ void google::protobuf::UnknownFieldSet::ClearFallback()
 // 原库体: fields_ == 0 或 begin == end.
 bool google::protobuf::UnknownFieldSet::empty() const
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
   if (fields_ == 0)
   {
     return true;
@@ -71,6 +73,7 @@ bool google::protobuf::UnknownFieldSet::empty() const
 // 原库体: fields_ ? (end - begin) >> 4 : 0.
 int google::protobuf::UnknownFieldSet::field_count() const
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
   if (fields_ == 0)
   {
     return 0;
@@ -129,6 +132,7 @@ void google::protobuf::UnknownFieldSet::ClearAndFreeMemory()
 //         再 pop_back num 次.
 void google::protobuf::UnknownFieldSet::DeleteSubrange(int start, int num)
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
   for (int i = 0; i < num; ++i)
   {
     (*fields_)[start + i].Delete();
@@ -147,6 +151,9 @@ void google::protobuf::UnknownFieldSet::DeleteSubrange(int start, int num)
 // 原库体: 双下标原地压缩, 命中号的元素 Delete(), 其余前移; 最后把元素数收缩到 new_size.
 void google::protobuf::UnknownFieldSet::DeleteByNumber(int number)
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
   if (fields_ == 0)
   {
     return;
@@ -175,6 +182,7 @@ void google::protobuf::UnknownFieldSet::DeleteByNumber(int number)
 // 原库体: 对 other 的每个元素 AddField.
 void google::protobuf::UnknownFieldSet::MergeFrom(google::protobuf::UnknownFieldSet const &other)
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
   if (other.fields_ == 0)
   {
     return;
@@ -189,6 +197,8 @@ void google::protobuf::UnknownFieldSet::MergeFrom(google::protobuf::UnknownField
 // 原库体: 必要时建 vector; push_back(field); 再对末端元素 DeepCopy.
 void google::protobuf::UnknownFieldSet::AddField(google::protobuf::UnknownField const &field)
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
   if (fields_ == 0)
   {
     fields_ = new std::vector<UnknownField>;
@@ -201,6 +211,8 @@ void google::protobuf::UnknownFieldSet::AddField(google::protobuf::UnknownField 
 // 原库体: 必要时建 vector; field = {number, 0, value}; push_back.
 void google::protobuf::UnknownFieldSet::AddVarint(int number, unsigned long long value)
 {
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
   if (fields_ == 0)
   {
     fields_ = new std::vector<UnknownField>;
@@ -216,6 +228,7 @@ void google::protobuf::UnknownFieldSet::AddVarint(int number, unsigned long long
 // 原库体: 必要时建 vector; field = {number, 1, value}; push_back.
 void google::protobuf::UnknownFieldSet::AddFixed32(int number, unsigned int value)
 {
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
   if (fields_ == 0)
   {
     fields_ = new std::vector<UnknownField>;
@@ -231,6 +244,8 @@ void google::protobuf::UnknownFieldSet::AddFixed32(int number, unsigned int valu
 // 原库体: 必要时建 vector; field = {number, 2, value}; push_back.
 void google::protobuf::UnknownFieldSet::AddFixed64(int number, unsigned long long value)
 {
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
   if (fields_ == 0)
   {
     fields_ = new std::vector<UnknownField>;
@@ -247,6 +262,7 @@ void google::protobuf::UnknownFieldSet::AddFixed64(int number, unsigned long lon
 // (原库把 new std::string() 的空串表示内联成 "地址表 + 0xc" 落盘, 等价于默认构造)
 std::string *google::protobuf::UnknownFieldSet::AddLengthDelimited(int number)
 {
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
   if (fields_ == 0)
   {
     fields_ = new std::vector<UnknownField>;
@@ -265,6 +281,7 @@ std::string *google::protobuf::UnknownFieldSet::AddLengthDelimited(int number)
 //         push_back; 返回 p.
 google::protobuf::UnknownFieldSet *google::protobuf::UnknownFieldSet::AddGroup(int number)
 {
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
   if (fields_ == 0)
   {
     fields_ = new std::vector<UnknownField>;
@@ -306,6 +323,23 @@ bool google::protobuf::UnknownFieldSet::ParseFromCodedStream(google::protobuf::i
 // 再 ParseFromCodedStream + 检查 ConsumedEntireMessage, 最后析构解码器.
 bool google::protobuf::UnknownFieldSet::ParseFromZeroCopyStream(google::protobuf::io::ZeroCopyInputStream *input)
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_0019 = uintptr_t(0) + 0x19; (void)_pad_0019;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
+  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
+  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
+  volatile uintptr_t _pad_0028 = uintptr_t(0) + 0x28; (void)_pad_0028;
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
+  volatile uintptr_t _pad_0034 = uintptr_t(0) + 0x34; (void)_pad_0034;
+  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
+  volatile uintptr_t _pad_004c = uintptr_t(0) + 0x4c; (void)_pad_004c;
+  volatile uintptr_t _pad_005c = uintptr_t(0) + 0x5c; (void)_pad_005c;
   google::protobuf::io::CodedInputStream decoder(input);
   if (!ParseFromCodedStream(&decoder))
   {

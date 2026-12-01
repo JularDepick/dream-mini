@@ -54,9 +54,23 @@ void ContainerRailKnot::disconnectOut(WCoord const*)
 {
 }
 
+// ---- findEmptyOutKnot @ 00707648
 undefined4 ContainerRailKnot::findEmptyOutKnot()
 {
-  return (undefined4)0;
+  uint32_t uVar1 = 0;
+  if (((int32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x58)))) < (int32_t)(0)))
+  {
+    uVar1 = 0;
+  }
+  else
+  {
+    uVar1 = 1;
+    if (((int32_t)((-(1))) < (int32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x64))))))
+    {
+      uVar1 = 0xffffffffU;
+    }
+  }
+  return uVar1;
 }
 
 undefined4 ContainerRailKnot::findOutKnot(WCoord const&)

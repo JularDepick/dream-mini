@@ -57,9 +57,24 @@ undefined4 * SlabMaterial::getPhisicMeshBit(BaseSection*, WCoord const&)
   return 0;
 }
 
-undefined4 SlabMaterial::getBlockHeight(int)
+// ---- getBlockHeight @ 006e75cc
+undefined4 SlabMaterial::getBlockHeight(int arg1)
 {
-  return (undefined4)0;
+  uint32_t uVar1 = 0;
+  if ((arg1 == 0))
+  {
+    uVar1 = 0x3f000000;
+  }
+  else
+    if ((arg1 == 1))
+    {
+      uVar1 = 0xbf000000U;
+    }
+    else
+    {
+      uVar1 = 0x3f800000;
+    }
+  return uVar1;
 }
 
 int * SlabMaterial::newObject()

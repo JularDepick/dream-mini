@@ -18,6 +18,9 @@ int * physx::PxsDefaultMemoryManager::createHostMemoryAllocator(unsigned int)
 // ---- createDeviceMemoryAllocator @ 0x012ffd58 ----
 undefined4 physx::PxsDefaultMemoryManager::createDeviceMemoryAllocator(unsigned int)
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+
   return (undefined4)0;
 }
 

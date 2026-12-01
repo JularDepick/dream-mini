@@ -8,6 +8,10 @@ namespace FBSave {
 // ---- Verify @ 0x00a5f20c
 bool RoleArchData::Verify(flatbuffers::Verifier &verifier) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifySubVectorOfTables<FBSave::ItemIndexGrid>(verifier, 4)) return false;  // voffset 4: 表向量 ItemIndexGrid (元素校验体与 ItemIndexGrid 实例化体一致)
   if (!VerifySubVectorOfTables<FBSave::ItemIndexGrid>(verifier, 6)) return false;  // voffset 6: 表向量 ItemIndexGrid

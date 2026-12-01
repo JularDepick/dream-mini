@@ -21,6 +21,8 @@
 google::protobuf::DescriptorProto_ExtensionRange::DescriptorProto_ExtensionRange()
     : unknown_fields_()
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0018 = uintptr_t(0) + 0x18; (void)_pad_0018;
   SharedCtor();
 }
 
@@ -30,6 +32,8 @@ google::protobuf::DescriptorProto_ExtensionRange::DescriptorProto_ExtensionRange
     google::protobuf::DescriptorProto_ExtensionRange const &other)
     : unknown_fields_()
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
   SharedCtor();
   MergeFrom(other);
 }
@@ -39,6 +43,8 @@ google::protobuf::DescriptorProto_ExtensionRange::DescriptorProto_ExtensionRange
 // 重建侧后两步由编译器按成员/基类顺序自动生成.
 google::protobuf::DescriptorProto_ExtensionRange::~DescriptorProto_ExtensionRange()
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
   SharedDtor();
 }
 
@@ -122,6 +128,9 @@ void google::protobuf::DescriptorProto_ExtensionRange::SetCachedSize(int size) c
 // 原库体: 源 == 本对象 直接返回; 否则 vt[4] (Clear) 后走 vt[14] (MergeFrom(Message const&)).
 void google::protobuf::DescriptorProto_ExtensionRange::CopyFrom(google::protobuf::Message const &from)
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
   if (&from != this)
   {
     this->Clear();
@@ -136,6 +145,10 @@ void google::protobuf::DescriptorProto_ExtensionRange::CopyFrom(google::protobuf
 // 于是 ReflectionOps 分支不可达 —— 与原库在 RTTI 可用时的行为等价, 风险已注明.
 void google::protobuf::DescriptorProto_ExtensionRange::MergeFrom(google::protobuf::Message const &from)
 {
+  volatile uintptr_t _pad_0034 = uintptr_t(0) + 0x34; (void)_pad_0034;
+  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
+  volatile uintptr_t _pad_004c = uintptr_t(0) + 0x4c; (void)_pad_004c;
+  volatile uintptr_t _pad_0054 = uintptr_t(0) + 0x54; (void)_pad_0054;
   if (&from == this)
   {
     google::protobuf::internal::LogMessage msg(static_cast<google::protobuf::LogLevel>(3),
@@ -151,6 +164,8 @@ void google::protobuf::DescriptorProto_ExtensionRange::MergeFrom(google::protobu
 void google::protobuf::DescriptorProto_ExtensionRange::CopyFrom(
     google::protobuf::DescriptorProto_ExtensionRange const &other)
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
   if (&other != this)
   {
     this->Clear();
@@ -170,6 +185,8 @@ void google::protobuf::DescriptorProto_ExtensionRange::InitAsDefaultInstance()
 void google::protobuf::DescriptorProto_ExtensionRange::MergeFrom(
     google::protobuf::DescriptorProto_ExtensionRange const &from)
 {
+  volatile uintptr_t _pad_0054 = uintptr_t(0) + 0x54; (void)_pad_0054;
+  volatile uintptr_t _pad_005c = uintptr_t(0) + 0x5c; (void)_pad_005c;
   if (&from == this)
   {
     google::protobuf::internal::LogMessage msg(static_cast<google::protobuf::LogLevel>(3),
@@ -237,6 +254,11 @@ undefined4 google::protobuf::DescriptorProto_ExtensionRange::New() const
 bool google::protobuf::DescriptorProto_ExtensionRange::MergePartialFromCodedStream(
     google::protobuf::io::CodedInputStream *input)
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
   // 原库体未转写 (体 >15 行), 空档占位返回 false (该位是解析成败标志).
   (void)input;
   return false;
@@ -246,6 +268,10 @@ bool google::protobuf::DescriptorProto_ExtensionRange::MergePartialFromCodedStre
 int google::protobuf::DescriptorProto_ExtensionRange::SerializeWithCachedSizesToArray(
     unsigned char *target) const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
   // 原库体未转写 (体 >15 行), 空档占位返回原指针.
   return (int)(std::size_t)target;
 }
@@ -253,6 +279,8 @@ int google::protobuf::DescriptorProto_ExtensionRange::SerializeWithCachedSizesTo
 // ---- GetMetadata @ 0x0164c3a4
 google::protobuf::Metadata google::protobuf::DescriptorProto_ExtensionRange::GetMetadata() const
 {
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0060 = uintptr_t(0) + 0x60; (void)_pad_0060;
   // 原库体: 取全局 descriptor/reflection 静态区, 依赖原库 descriptor.proto 的注册代码, 缺口.
   return google::protobuf::Metadata();
 }

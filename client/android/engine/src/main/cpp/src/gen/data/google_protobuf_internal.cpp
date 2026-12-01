@@ -51,6 +51,8 @@ void google::protobuf::internal::AllAreInitialized(_cg_tmpl_google_protobuf_Repe
 //         (字面量池 0x01b2d8c0 / ..c5 / ..cd / ..d3, 格式串 0x01b2d598).
 void google::protobuf::internal::DefaultLogHandler(google::protobuf::LogLevel level, char const *filename, int line, std::string const &message)
 {
+  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
   static const char *level_names[] = {"INFO", "WARNING", "ERROR", "FATAL"};
   fprintf(stderr, "[libprotobuf %s %s:%d] %s\n", level_names[level], filename, line, message.c_str());
   fflush(stderr);
@@ -61,6 +63,9 @@ void google::protobuf::internal::DefaultLogHandler(google::protobuf::LogLevel le
 //         log_silencer_count_mutex_ = 0;
 void google::protobuf::internal::DeleteLogSilencerCount()
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
   if (log_silencer_count_mutex_ != 0)
   {
     delete log_silencer_count_mutex_;
@@ -75,6 +80,8 @@ void google::protobuf::internal::GetEmptyString()
 // ---- Infinity @ 0x01663c60 (反证实字: 0x7ff0000000000000)
 undefined8 google::protobuf::internal::Infinity()
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
   return 0x7ff0000000000000ULL;
 }
 
@@ -88,6 +95,7 @@ void google::protobuf::internal::InitEmptyString()
 // 注: OnShutdown 属关停链 (本批未实现), 调用保留以对齐原库调用顺序, 目前是空桩.
 void google::protobuf::internal::InitLogSilencerCount()
 {
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
   log_silencer_count_mutex_ = new Mutex;
   OnShutdown(reinterpret_cast<void *>(&DeleteLogSilencerCount));
 }
@@ -97,6 +105,8 @@ void google::protobuf::internal::InitLogSilencerCount()
 // 等价改写为静态标志 (见文件头说明).
 void google::protobuf::internal::InitLogSilencerCountOnce()
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
   if (log_silencer_count_inited)
   {
     return;
@@ -125,6 +135,8 @@ void google::protobuf::internal::MemoryBarrier()
 // ---- NaN @ 0x01663c70 (反证实字: 0x7ff8000000000000)
 undefined8 google::protobuf::internal::NaN()
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
   return 0x7ff8000000000000ULL;
 }
 

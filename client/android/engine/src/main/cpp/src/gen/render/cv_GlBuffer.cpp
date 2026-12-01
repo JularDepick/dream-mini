@@ -44,8 +44,10 @@ undefined4 * cv::GlBuffer::mapHost()
   return 0;
 }
 
+// ---- release @ 0x016c9370
 void cv::GlBuffer::release()
 {
+
 }
 
 void cv::GlBuffer::unbind()

@@ -77,6 +77,12 @@ void google::protobuf::SourceCodeInfo_Location::SetCachedSize(int size) const
 // ---- GetMetadata @ 0x0164c5c8
 google::protobuf::Metadata google::protobuf::SourceCodeInfo_Location::GetMetadata() const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
+  volatile uintptr_t _pad_0050 = uintptr_t(0) + 0x50; (void)_pad_0050;
   return google::protobuf::Metadata();
 }
 
@@ -105,6 +111,8 @@ void google::protobuf::SourceCodeInfo_Location::SharedDtor()
 // ---- Swap @ 0x0165081c (原库体: 同址直接返回, 否则逐字段交换)
 void google::protobuf::SourceCodeInfo_Location::Swap(google::protobuf::SourceCodeInfo_Location* other)
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
   if (other != this)
   {
     std::swap(f000c_u32, other->f000c_u32);

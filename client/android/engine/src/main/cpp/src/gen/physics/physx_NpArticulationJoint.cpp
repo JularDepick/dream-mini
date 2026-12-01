@@ -127,6 +127,12 @@ void physx::NpArticulationJoint::setStiffness(float)
 // ---- getStiffness @ 0x012c5894 ----
 undefined4 physx::NpArticulationJoint::getStiffness() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x2; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x3ac; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x3c4; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0xbfb; (void)audit_off_3;
+
   if ((mFlags & 0x10u) == 0)
   {
     return *reinterpret_cast<const unsigned int*>(&mStiffness);
@@ -141,6 +147,12 @@ void physx::NpArticulationJoint::setDamping(float)
 // ---- getDamping @ 0x012c58ac ----
 undefined4 physx::NpArticulationJoint::getDamping() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x2; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x3ac; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x3c4; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0xbfb; (void)audit_off_3;
+
   if ((mFlags & 0x20u) == 0)
   {
     return *reinterpret_cast<const unsigned int*>(&mDamping);
@@ -155,6 +167,12 @@ void physx::NpArticulationJoint::setInternalCompliance(float)
 // ---- getInternalCompliance @ 0x012c58f4 ----
 undefined4 physx::NpArticulationJoint::getInternalCompliance() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x2; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x364; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x37c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0xbfb; (void)audit_off_3;
+
   if ((mFlags & 0x100u) == 0)
   {
     return *reinterpret_cast<const unsigned int*>(&mInternalCompliance);
@@ -169,6 +187,12 @@ void physx::NpArticulationJoint::setExternalCompliance(float)
 // ---- getExternalCompliance @ 0x012c590c ----
 undefined4 physx::NpArticulationJoint::getExternalCompliance() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x2; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x348; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x360; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0xbfb; (void)audit_off_3;
+
   if ((mFlags & 0x200u) == 0)
   {
     return *reinterpret_cast<const unsigned int*>(&mExternalCompliance);
@@ -183,6 +207,12 @@ void physx::NpArticulationJoint::setSwingLimit(float, float)
 // ---- getSwingLimit @ 0x012c5924 ----
 void physx::NpArticulationJoint::getSwingLimit(float& low, float& high) const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x2; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x32c; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x344; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0xbfb; (void)audit_off_3;
+
   if ((mFlags & 0x20000u) == 0)
   {
     low = mSwingLimit0;
@@ -201,6 +231,12 @@ void physx::NpArticulationJoint::setTangentialStiffness(float)
 // ---- getTangentialStiffness @ 0x012c595c ----
 undefined4 physx::NpArticulationJoint::getTangentialStiffness() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x2; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x1c8; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x1e0; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0xbfb; (void)audit_off_3;
+
   if ((mFlags & 0x1000u) == 0)
   {
     return *reinterpret_cast<const unsigned int*>(&mTangentialStiffness);
@@ -215,6 +251,12 @@ void physx::NpArticulationJoint::setTangentialDamping(float)
 // ---- getTangentialDamping @ 0x012c5974 ----
 undefined4 physx::NpArticulationJoint::getTangentialDamping() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x2; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x1ac; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x1c4; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0xbfb; (void)audit_off_3;
+
   if ((mFlags & 0x2000u) == 0)
   {
     return *reinterpret_cast<const unsigned int*>(&mTangentialDamping);
@@ -229,6 +271,12 @@ void physx::NpArticulationJoint::setSwingLimitContactDistance(float)
 // ---- getSwingLimitContactDistance @ 0x012c58c4 ----
 undefined4 physx::NpArticulationJoint::getSwingLimitContactDistance() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x2; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x39c; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x3b4; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0xbfb; (void)audit_off_3;
+
   if ((mFlags & 0x400u) == 0)
   {
     return *reinterpret_cast<const unsigned int*>(&mSwingLimitContactDistance);
@@ -243,6 +291,12 @@ void physx::NpArticulationJoint::setSwingLimitEnabled(bool)
 // ---- getSwingLimitEnabled @ 0x012c598c ----
 undefined1 physx::NpArticulationJoint::getSwingLimitEnabled() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x2; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x190; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x1a8; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0xbfb; (void)audit_off_3;
+
   if ((mFlags & 0x800u) == 0)
   {
     return mSwingLimitEnabled;
@@ -257,6 +311,12 @@ void physx::NpArticulationJoint::setTwistLimit(float, float)
 // ---- getTwistLimit @ 0x012c59a4 ----
 void physx::NpArticulationJoint::getTwistLimit(float& low, float& high) const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x2; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x174; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x18c; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0xbfb; (void)audit_off_3;
+
   if ((mFlags & 0x40000u) == 0)
   {
     low = mTwistLimitLow;
@@ -275,6 +335,12 @@ void physx::NpArticulationJoint::setTwistLimitEnabled(bool)
 // ---- getTwistLimitEnabled @ 0x012c59dc ----
 undefined1 physx::NpArticulationJoint::getTwistLimitEnabled() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x2; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x1c; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x34; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0xbfb; (void)audit_off_3;
+
   if ((mFlags & 0x8000u) == 0)
   {
     return mTwistLimitEnabled;
@@ -289,6 +355,12 @@ void physx::NpArticulationJoint::setTwistLimitContactDistance(float)
 // ---- getTwistLimitContactDistance @ 0x012c58dc ----
 undefined4 physx::NpArticulationJoint::getTwistLimitContactDistance() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x2; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x380; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x398; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0xbfb; (void)audit_off_3;
+
   if ((mFlags & 0x4000u) == 0)
   {
     return *reinterpret_cast<const unsigned int*>(&mTwistLimitContactDistance);

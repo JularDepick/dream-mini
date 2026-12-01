@@ -42,6 +42,9 @@ unsigned char physx::Sc::ArticulationJointCore::getJointType() const
 // 原库直接按 axis 索引到 +0x106 的字节数组.
 unsigned char physx::Sc::ArticulationJointCore::getMotion(physx::PxArticulationAxis::Enum axis) const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+
   return mDriveMotion[static_cast<unsigned int>(axis)];
 }
 

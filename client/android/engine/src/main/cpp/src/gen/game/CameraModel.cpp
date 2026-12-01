@@ -44,9 +44,19 @@ undefined4 CameraModel::hasToolAnimPlaying(int)
   return (undefined4)0;
 }
 
+// ---- isShowMoveDir @ 00ddffa0
 undefined1 CameraModel::isShowMoveDir()
 {
-  return (undefined1)0;
+  uint8_t uVar1 = 0;
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x28))) == 0))
+  {
+    uVar1 = 0;
+  }
+  else
+  {
+    uVar1 = (*(uint8_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x28)) + 0xc3));
+  }
+  return uVar1;
 }
 
 void CameraModel::onEnterWorld(World*)

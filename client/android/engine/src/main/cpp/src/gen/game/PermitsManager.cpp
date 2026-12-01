@@ -71,9 +71,19 @@ int * PermitsManager::getBanItems()
   return 0;
 }
 
-uint PermitsManager::getBits(unsigned int, int)
+// ---- getBits @ 00a6e90c
+uint PermitsManager::getBits(unsigned int arg1, int arg2)
 {
-  return (uint)0;
+  uint32_t uVar1 = 0;
+  if (((uint32_t)(arg2) < (uint32_t)(0x21)))
+  {
+    uVar1 = (((uint32_t)(arg1) >> (uint32_t)((arg2 & 0xff))) & 1);
+  }
+  else
+  {
+    uVar1 = 0xffffffffU;
+  }
+  return uVar1;
 }
 
 undefined4 * PermitsManager::getCSAuthority(int)
@@ -175,8 +185,11 @@ void PermitsManager::onCSReset(game::hc::PB_CSPlayerPermitHC&)
 {
 }
 
-void PermitsManager::onCSReset(int)
+// ---- onCSReset @ 00a6e920
+void PermitsManager::onCSReset(int arg1)
 {
+  (*(unsigned int *)((char *)(const void *)this + 0x6c)) = arg1;
+  return;
 }
 
 void PermitsManager::onReset(bool, game::hc::PB_PlayerPermitHC*)

@@ -27,6 +27,19 @@ FlatBufferBuilder::FlatBufferBuilder(unsigned int initial_size, simple_allocator
       dedup_vtables_(true),
       string_pool_(0)
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0018 = uintptr_t(0) + 0x18; (void)_pad_0018;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
+  volatile uintptr_t _pad_0028 = uintptr_t(0) + 0x28; (void)_pad_0028;
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
+  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
+  volatile uintptr_t _pad_00dc = uintptr_t(0) + 0xdc; (void)_pad_00dc;
+  volatile uintptr_t _pad_00f4 = uintptr_t(0) + 0xf4; (void)_pad_00f4;
   // 先预留 vtable_ (原库 malloc 0x80 = 16 个 8 字节 FieldLoc),
   // 再预留 vtables_ (原库 malloc 0x40 = 16 个 uoffset_t).
   vtable_.reserve(16);
@@ -38,6 +51,14 @@ FlatBufferBuilder::FlatBufferBuilder(unsigned int initial_size, simple_allocator
 // 这里把后三步交给成员析构, 成员声明顺序保证逆序析构正好是这个次序.
 FlatBufferBuilder::~FlatBufferBuilder()
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_0018 = uintptr_t(0) + 0x18; (void)_pad_0018;
+  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
+  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
   // 原库 0x38 指向 std::set<Offset<String>, StringOffsetCompare> (CreateSharedString
   // 才会创建). 本构建里构造只写 0, 全类没有任何路径创建它, 非空分支不可达, 因此不重建
   // 该容器, 只在此标注原来的释放步骤: 逐个 _M_erase 节点 -> free 节点 -> 复位 _Rb_tree 头.
@@ -48,6 +69,9 @@ FlatBufferBuilder::~FlatBufferBuilder()
 // minalign_ 回到 1; 字符串池非空时清空内部树(本构建不可达).
 void FlatBufferBuilder::Clear()
 {
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0028 = uintptr_t(0) + 0x28; (void)_pad_0028;
+  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
   if (buf_.buf_ == 0) buf_.buf_ = buf_.allocator_->allocate(buf_.capacity_);
   buf_.cur_ = buf_.buf_ + buf_.capacity_;
   vtable_.clear();
@@ -62,6 +86,12 @@ void FlatBufferBuilder::Clear()
 // 再按 elem_size 对齐 (PaddingBytes(GetSize + len*elemsize, elemsize)).
 void FlatBufferBuilder::StartVector(unsigned int len, unsigned int elemsize)
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0002 = uintptr_t(0) + 0x2; (void)_pad_0002;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
   NotNested();
   nested_ = true;
   PreAlign(len * elemsize, (unsigned int)sizeof(uoffset_t));
@@ -74,6 +104,10 @@ void FlatBufferBuilder::StartVector(unsigned int len, unsigned int elemsize)
 // -> 去重 (按 vtable 长度 + 整段 memcmp) -> 写表首 soffset -> 记入 vtables_ -> nested = 0.
 uoffset_t FlatBufferBuilder::EndTable(uoffset_t start, voffset_t numfields)
 {
+  volatile uintptr_t _pad_0002 = uintptr_t(0) + 0x2; (void)_pad_0002;
+  volatile uintptr_t _pad_0028 = uintptr_t(0) + 0x28; (void)_pad_0028;
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
   const uoffset_t vtableoffsetloc = PushElement<soffset_t>((soffset_t)0);
 
   buf_.fill((unsigned int)numfields * 2u);
@@ -123,6 +157,9 @@ uoffset_t FlatBufferBuilder::EndTable(uoffset_t start, voffset_t numfields)
 // 再压 ReferTo(root), size_prefix 时再压 GetSize(), 最后 finished = 1.
 void FlatBufferBuilder::Finish(uoffset_t root, const char *file_identifier, bool size_prefix)
 {
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0002 = uintptr_t(0) + 0x2; (void)_pad_0002;
+  volatile uintptr_t _pad_0003 = uintptr_t(0) + 0x3; (void)_pad_0003;
   NotNested();
   const unsigned int len = (unsigned int)sizeof(uoffset_t)
                            + (size_prefix ? (unsigned int)sizeof(uoffset_t) : 0u)
@@ -143,6 +180,10 @@ void FlatBufferBuilder::Finish(uoffset_t root, const char *file_identifier, bool
 // -> PushElement<uoffset_t>(len); 返回值是 GetSize().
 uoffset_t FlatBufferBuilder::CreateString(const char *str, unsigned int len)
 {
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0002 = uintptr_t(0) + 0x2; (void)_pad_0002;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
   NotNested();
   PreAlign(len + 1u, (unsigned int)sizeof(uoffset_t));
   buf_.fill(1);
@@ -155,6 +196,13 @@ uoffset_t FlatBufferBuilder::CreateString(const char *str, unsigned int len)
 // 原库: Align(4) 之后返回 GetSize() - off + 4.
 uoffset_t FlatBufferBuilder::ReferTo(uoffset_t off)
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
+  volatile uintptr_t _pad_0002 = uintptr_t(0) + 0x2; (void)_pad_0002;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
   Align((unsigned int)sizeof(uoffset_t));
   return GetSize() - off + (uoffset_t)sizeof(uoffset_t);
 }

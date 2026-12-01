@@ -90,8 +90,14 @@ void BlockScene::getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_
 {
 }
 
+// ---- beginOneFrame @ 00de57a4
 void BlockScene::beginOneFrame()
 {
+  (*(unsigned int *)((char *)(const void *)this + 0x40)) = 0;
+  (*(unsigned int *)((char *)(const void *)this + 0x44)) = 0;
+  (*(unsigned int *)((char *)(const void *)this + 0x48)) = 0;
+  (*(unsigned int *)((char *)(const void *)this + 0x4c)) = 0;
+  return;
 }
 
 void BlockScene::onCullForMinimap(Ogre::Camera*, WCoord const&, int)

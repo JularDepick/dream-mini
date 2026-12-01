@@ -47,9 +47,10 @@ int Ogre::IndexData::getMemSize()
   return (int)0;
 }
 
+// ---- lock @ 0x00e82f20
 undefined4 Ogre::IndexData::lock()
 {
-  return (undefined4)0;
+  return (undefined4)f001c_u32;
 }
 
 // ---- newObject @ 00e82c68

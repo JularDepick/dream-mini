@@ -45,9 +45,19 @@ int AchievementManager::getTotalGameStatistics(int, int)
   return (int)0;
 }
 
-int AchievementManager::initAchievementState(AchievementDef const*)
+// ---- initAchievementState @ 009fdae4
+int AchievementManager::initAchievementState(AchievementDef const* arg1)
 {
-  return (int)0;
+  int32_t iVar1 = 0;
+  if (((((arg1 == 0) || ((int32_t)(0) < (int32_t)((*(int32_t *)((char const *)arg1 + 4))))) || ((int32_t)(0) < (int32_t)((*(int32_t *)((char const *)arg1 + 8))))) || ((int32_t)(0) < (int32_t)((*(int32_t *)((char const *)arg1 + 0xc))))))
+  {
+    iVar1 = 0;
+  }
+  else
+  {
+    iVar1 = ((uint32_t)(((uint32_t)(((*(uint32_t *)((char const *)arg1 + 0x10)) | ((*(uint32_t *)((char const *)arg1 + 0x10)) - 1))) >> (uint32_t)(0x1f))) << (uint32_t)(1));
+  }
+  return iVar1;
 }
 
 void AchievementManager::loadAchievementList(tagAchievement const*, int)

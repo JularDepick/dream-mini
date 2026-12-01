@@ -14,8 +14,10 @@ void Ogre::HardwarePixelBufferManager::createPixelBuffer(Ogre::HardwareBufferUsa
 {
 }
 
+// ---- garbageCollect @ 0x00eb1d48
 void Ogre::HardwarePixelBufferManager::garbageCollect()
 {
+
 }
 
 static_assert(sizeof(Ogre::Ogre_HardwarePixelBufferManager_layout32) == 36, "sizeof mismatch for Ogre::HardwarePixelBufferManager");

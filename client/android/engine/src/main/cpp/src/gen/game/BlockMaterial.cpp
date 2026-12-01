@@ -91,9 +91,12 @@ undefined4 BlockMaterial::isAir()
   return (undefined4)0;
 }
 
+// ---- isReplaceable @ 006c09c8
 uint BlockMaterial::isReplaceable()
 {
-  return (uint)0;
+  int32_t iVar1 = 0;
+  iVar1 = (*(int32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0x24));
+  return ((uint32_t)(((uint32_t)(((int32_t)(iVar1) >> (int32_t)(0x1f)) - iVar1))) >> (uint32_t)(0x1f));
 }
 
 undefined4 BlockMaterial::canPlacedAgain(World*, int, Ogre::Vector3 const&, WCoord const&, bool, int)
@@ -129,9 +132,19 @@ bool BlockMaterial::isBuddyBlockID(int)
   return (bool)0;
 }
 
-uint BlockMaterial::canBlocksMovement(World*, WCoord const&)
+// ---- canBlocksMovement @ 006c09fc
+uint BlockMaterial::canBlocksMovement(World* arg1, WCoord const& arg2)
 {
-  return (uint)0;
+  uint32_t uVar1 = 0;
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x10))) == 0))
+  {
+    uVar1 = 0;
+  }
+  else
+  {
+    uVar1 = ((*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0x10)) & 1);
+  }
+  return uVar1;
 }
 
 undefined4 BlockMaterial::renderTexRotByDir()
@@ -393,9 +406,23 @@ int BlockMaterial::getBlockProtoMesh(int)
   return (int)0;
 }
 
-undefined4 BlockMaterial::getBlockSettingAttState(int)
+// ---- getBlockSettingAttState @ 006c1b5c
+undefined4 BlockMaterial::getBlockSettingAttState(int arg1)
 {
-  return (undefined4)0;
+  uint32_t uVar1 = 0;
+  if (((int32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xa4)))) < (int32_t)(0)))
+  {
+    uVar1 = 1;
+  }
+  else
+  {
+    uVar1 = 0;
+    if ((((*(unsigned int *)((char *)(const void *)this + 0xa4)) & arg1) != 0))
+    {
+      uVar1 = 2;
+    }
+  }
+  return uVar1;
 }
 
 undefined4 BlockMaterial::getBlockSnowing(WorldProxy*, WCoord const&)

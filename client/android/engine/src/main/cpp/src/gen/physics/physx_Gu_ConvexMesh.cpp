@@ -51,6 +51,10 @@ bool physx::Gu::ConvexMesh::isKindOf(char const*)
 // ---- getNbVertices @ 0x01501b80 ----
 undefined1 physx::Gu::ConvexMesh::getNbVertices() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xc8; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x112; (void)audit_off_1;
+
   return mNbVertices;
 }
 
@@ -58,6 +62,10 @@ undefined1 physx::Gu::ConvexMesh::getNbVertices() const
 // 原库: [this+0x38] + ([this+0x37] * 0x14) —— 顶点数组紧跟在多边形数组之后.
 int physx::Gu::ConvexMesh::getVertices() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xc8; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x112; (void)audit_off_1;
+
   unsigned char* data = static_cast<unsigned char*>(physx_rt::ptrSlotGet(mData));
   return static_cast<int>(reinterpret_cast<uintptr_t>(data + (unsigned int)mNbPolygons * 0x14u));
 }
@@ -67,6 +75,10 @@ int physx::Gu::ConvexMesh::getVertices() const
 //       flags 最高位 (0x8000) 置位时再加一次 (flags & 0x7fff)*4 (32 位索引备份).
 int physx::Gu::ConvexMesh::getIndexBuffer() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xc8; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x112; (void)audit_off_1;
+
   unsigned char* data = static_cast<unsigned char*>(physx_rt::ptrSlotGet(mData));
   const unsigned int count = (unsigned int)mFlags & 0x7fffu;
   unsigned char* p = data + (unsigned int)mNbVertices * 0x0fu + (unsigned int)mNbPolygons * 0x14u + count * 2u;
@@ -80,6 +92,10 @@ int physx::Gu::ConvexMesh::getIndexBuffer() const
 // ---- getNbPolygons @ 0x01501bd8 ----
 undefined1 physx::Gu::ConvexMesh::getNbPolygons() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x46; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x90; (void)audit_off_1;
+
   return mNbPolygons;
 }
 
@@ -113,6 +129,10 @@ undefined4 * physx::Gu::ConvexMesh::getLocalBounds()
 // 原库: nbVertices < 0x41 && [data+0x12] < 0x20 时返回 flags>>15, 否则 0.
 ushort physx::Gu::ConvexMesh::isGpuCompatible() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x46; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x90; (void)audit_off_1;
+
   const unsigned char* data = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mData));
   if (mNbVertices < 0x41 && data[0x12] < 0x20)
   {

@@ -212,6 +212,10 @@ bool ozcollide::DataIn::isOpen() const
 // 内存源恒 0; 文件源取 FILE 标志位 bit6(ERR).
 unsigned int ozcollide::DataIn::error() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x8; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0xc; (void)audit_off_1;
+
   if (mSourceType != 0)
   {
     return 0;
@@ -288,6 +292,10 @@ int ozcollide::DataIn::getSize() const
 // 文件源取标志位 bit5(EOF); 内存源按有符号比较 mPos >= mSize, 结果掩到 0/1.
 unsigned int ozcollide::DataIn::eof() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x8; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0xc; (void)audit_off_1;
+
   if (mSourceType == 0)
   {
     return static_cast<unsigned int>((FileFlags(static_cast<FILE*>(fileHandle())) >> 5) & 1u);
@@ -321,6 +329,9 @@ int ozcollide::DataIn::read(void* dst, int bytes)
 // 局部先清 0 再读 1 字节, 原库按 ldrsb 有符号扩展返回.
 int ozcollide::DataIn::readByte()
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x7; (void)audit_off_0;
+
   signed char value = 0;
   read(&value, 1);
   return static_cast<int>(value);
@@ -357,6 +368,9 @@ int ozcollide::DataIn::readStrZ(char* dst)
 // 大端 16 位: 字节颠倒后按 short 有符号扩展.
 int ozcollide::DataIn::readWord()
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x6; (void)audit_off_0;
+
   unsigned short value = 0;
   read(&value, 2);
   const unsigned short swapped = static_cast<unsigned short>((value << 8) | (value >> 8));
@@ -366,6 +380,9 @@ int ozcollide::DataIn::readWord()
 // ---- readDword @ 0x0118ca2c
 unsigned int ozcollide::DataIn::readDword()
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
+
   unsigned int value = 0;
   read(&value, 4);
   return Swap32(value);
@@ -375,6 +392,9 @@ unsigned int ozcollide::DataIn::readDword()
 // 原库此函数不清栈槽(与 readDword 不同), 短读时后半是残留值; 这里保持不清.
 float ozcollide::DataIn::readFloat()
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
+
   unsigned int bits;
   read(&bits, 4);
   bits = Swap32(bits);

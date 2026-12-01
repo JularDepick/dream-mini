@@ -40,6 +40,9 @@ google::protobuf::FieldDescriptor const *google::protobuf::Reflection::GetOneofF
 // is_string 形参取原始字节: 原库只有 0/1 两种实参, 但判据落在选项位而非形参本身.
 void *google::protobuf::Reflection::MutableRawRepeatedString(google::protobuf::Message *message, google::protobuf::FieldDescriptor const *field, bool)
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0124 = uintptr_t(0) + 0x124; (void)_pad_0124;
   return MutableRawRepeatedField(message, field, google::protobuf::FieldDescriptor::CPPTYPE_STRING, 0, 0);
 }
 

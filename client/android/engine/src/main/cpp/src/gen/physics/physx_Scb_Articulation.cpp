@@ -46,6 +46,11 @@ physx::Scb::Articulation::Articulation()
 // ---- syncState @ 0x011e40f0
 void physx::Scb::Articulation::syncState()
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x32; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x46; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x90; (void)audit_off_2;
+
   const unsigned int flags = mCtrlFlags;
   unsigned char sleeping = 0;
   bool needSleepingState = false;

@@ -42,9 +42,10 @@ int cv::FilterEngine::remainingInputRows()
   return (int)0;
 }
 
+// ---- remainingOutputRows @ 0x017d24ac
 int cv::FilterEngine::remainingOutputRows()
 {
-  return (int)0;
+  return (int)(f0038_u32 - f00a0_u32);
 }
 
 static_assert(sizeof(cv::cv_FilterEngine_layout32) == 200, "sizeof mismatch for cv::FilterEngine");

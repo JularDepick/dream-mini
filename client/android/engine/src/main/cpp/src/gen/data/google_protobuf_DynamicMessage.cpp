@@ -48,6 +48,10 @@ void google::protobuf::DynamicMessage::SetCachedSize(int size) const
 // ---- GetMetadata @ 0x016591c2
 google::protobuf::Metadata google::protobuf::DynamicMessage::GetMetadata() const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
+  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
   return google::protobuf::Metadata();
 }
 

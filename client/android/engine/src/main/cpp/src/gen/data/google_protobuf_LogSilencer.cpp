@@ -11,6 +11,9 @@
 //         Mutex::Unlock(log_silencer_count_mutex_); return this.
 google::protobuf::LogSilencer::LogSilencer()
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
   google::protobuf::internal::InitLogSilencerCountOnce();
   google::protobuf::internal::log_silencer_count_mutex_->Lock();
   ++google::protobuf::internal::log_silencer_count_;
@@ -23,6 +26,9 @@ google::protobuf::LogSilencer::LogSilencer()
 //         Mutex::Unlock(log_silencer_count_mutex_); return this.
 google::protobuf::LogSilencer::~LogSilencer()
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
   google::protobuf::internal::InitLogSilencerCountOnce();
   google::protobuf::internal::log_silencer_count_mutex_->Lock();
   --google::protobuf::internal::log_silencer_count_;

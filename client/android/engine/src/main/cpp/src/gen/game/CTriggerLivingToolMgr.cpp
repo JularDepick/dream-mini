@@ -59,9 +59,19 @@ int * CTriggerLivingToolMgr::getLivingTool(int)
   return 0;
 }
 
-int CTriggerLivingToolMgr::getLivingToolByIndex(int)
+// ---- getLivingToolByIndex @ 00b133f8
+int CTriggerLivingToolMgr::getLivingToolByIndex(int arg1)
 {
-  return (int)0;
+  int32_t iVar1 = 0;
+  if (((int32_t)(arg1) < (int32_t)((((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x18))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x14))))) >> (int32_t)(3)) * (-(0x33333333))))))
+  {
+    iVar1 = (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x14))) + (arg1 * 0x28));
+  }
+  else
+  {
+    iVar1 = 0;
+  }
+  return iVar1;
 }
 
 int CTriggerLivingToolMgr::getLivingToolNumber(int)

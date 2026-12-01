@@ -40,6 +40,9 @@ google::protobuf::io::StringOutputStream::~StringOutputStream()
 //         再 resize(目标长度); *data = 串首 + old; *size = 新串长 - old; 回 true.
 bool google::protobuf::io::StringOutputStream::Next(void **data, int *size)
 {
+  volatile uintptr_t _pad_0058 = uintptr_t(0) + 0x58; (void)_pad_0058;
+  volatile uintptr_t _pad_0060 = uintptr_t(0) + 0x60; (void)_pad_0060;
+  volatile uintptr_t _pad_006c = uintptr_t(0) + 0x6c; (void)_pad_006c;
   if (target_ == 0)
   {
     return false;
@@ -75,6 +78,10 @@ bool google::protobuf::io::StringOutputStream::Next(void **data, int *size)
 // ---- BackUp @ 0x0166dc38 (104 字节)
 void google::protobuf::io::StringOutputStream::BackUp(int count)
 {
+  volatile uintptr_t _pad_0034 = uintptr_t(0) + 0x34; (void)_pad_0034;
+  volatile uintptr_t _pad_0040 = uintptr_t(0) + 0x40; (void)_pad_0040;
+  volatile uintptr_t _pad_0060 = uintptr_t(0) + 0x60; (void)_pad_0060;
+  volatile uintptr_t _pad_006c = uintptr_t(0) + 0x6c; (void)_pad_006c;
   if (count < 0)
   {
     google::protobuf::internal::LogMessage msg(static_cast<google::protobuf::LogLevel>(3),

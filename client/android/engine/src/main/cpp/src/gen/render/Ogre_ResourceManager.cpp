@@ -134,17 +134,20 @@ void Ogre::ResourceManager::resourceNeedCollected(void*)
 {
 }
 
+// ---- saveMemory @ 0x00ee39cc
 undefined1 Ogre::ResourceManager::saveMemory()
 {
-  return (undefined1)0;
+  return f0030_u8;
 }
 
 void Ogre::ResourceManager::setCurSkinPath(char const*, char const*)
 {
 }
 
-void Ogre::ResourceManager::setSaveMemory(bool)
+// ---- setSaveMemory @ 0x00ee39d4
+void Ogre::ResourceManager::setSaveMemory(bool enabled)
 {
+  f0030_u8 = (unsigned char)enabled;
 }
 
 undefined4 Ogre::ResourceManager::tryToLoadRecord(Ogre::DataStreamHandle*, _cg_tmpl_Ogre_HashTable_Ogre_FixedString_Ogre_ResLoadRecord_Ogre_FixedStringHashCoder_Element)

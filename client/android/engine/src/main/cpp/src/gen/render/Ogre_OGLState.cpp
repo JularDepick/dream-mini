@@ -14,8 +14,10 @@ Ogre::OGLState::~OGLState()
 {
 }
 
+// ---- ApplyBackfaceMode @ 0x00f86848
 void Ogre::OGLState::ApplyBackfaceMode()
 {
+  f003c_u8 = (unsigned char)f0000_u32;
 }
 
 undefined4 Ogre::OGLState::GetGraphicsCaps()
@@ -52,8 +54,10 @@ void Ogre::OGLState::SetStencilState(Ogre::GfxStencilState const&, int)
 {
 }
 
+// ---- UpdateSRGBWrite @ 0x00f86424
 void Ogre::OGLState::UpdateSRGBWrite()
 {
+
 }
 
 undefined4 Ogre::OGLState::getBlendFactor(Ogre::BlendModeFactor)
@@ -81,8 +85,11 @@ undefined4 Ogre::OGLState::getStencliOp(Ogre::StencilOp)
   return (undefined4)0;
 }
 
-void Ogre::OGLState::setBackFaceMode(bool)
+// ---- setBackFaceMode @ 0x00f86850
+void Ogre::OGLState::setBackFaceMode(bool enabled)
 {
+  *reinterpret_cast<unsigned char*>(this) = (unsigned char)enabled;
+  ApplyBackfaceMode();
 }
 
 void Ogre::OGLState::setBlendEnable(bool)

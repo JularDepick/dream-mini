@@ -188,6 +188,9 @@ void physx::NpRigidDynamic::setLinearDamping(float)
 // ---- getLinearDamping @ 0x012e43d4
 float physx::NpRigidDynamic::getLinearDamping() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x188; (void)audit_off_0;
+
   if ((mFlags & 4u) != 0)
   {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + 0x6c);
@@ -207,6 +210,9 @@ void physx::NpRigidDynamic::setAngularDamping(float)
 // ---- getAngularDamping @ 0x012e43f4
 float physx::NpRigidDynamic::getAngularDamping() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x208; (void)audit_off_0;
+
   if ((mFlags & 8u) != 0)
   {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + 0x70);

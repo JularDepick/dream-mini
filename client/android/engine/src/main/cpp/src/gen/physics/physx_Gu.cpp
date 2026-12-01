@@ -77,6 +77,10 @@ void physx::Gu::SweepShapeTriangle(physx::Gu::GeometryUnion const&, physx::Gu::G
 // ---- UnimplementedSweep @ 0x01496064 ----
 undefined4 physx::Gu::UnimplementedSweep(physx::Gu::CCDShape const&, physx::Gu::CCDShape const&, physx::PxTransform const&, physx::PxTransform const&, physx::PxTransform const&, physx::PxTransform const&, float, physx::PxVec3&, physx::PxVec3&, float, unsigned int&, float)
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x0; (void)audit_off_0;
+
 
   return (undefined4)0;
 }

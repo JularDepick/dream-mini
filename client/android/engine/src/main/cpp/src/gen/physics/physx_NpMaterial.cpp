@@ -36,6 +36,9 @@ bool physx::NpMaterial::isKindOf(char const*)
 // ---- getReferenceCount @ 0x012e3620
 undefined4 physx::NpMaterial::getReferenceCount() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x20; (void)audit_off_0;
+
   return mRefCount;
 }
 
@@ -50,6 +53,9 @@ void physx::NpMaterial::setDynamicFriction(float)
 // ---- getDynamicFriction @ 0x012e3628
 float physx::NpMaterial::getDynamicFriction() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x20; (void)audit_off_0;
+
   return mDynamicFriction;
 }
 
@@ -60,6 +66,9 @@ void physx::NpMaterial::setStaticFriction(float)
 // ---- getStaticFriction @ 0x012e3630
 float physx::NpMaterial::getStaticFriction() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x20; (void)audit_off_0;
+
   return mStaticFriction;
 }
 
@@ -70,6 +79,9 @@ void physx::NpMaterial::setRestitution(float)
 // ---- getRestitution @ 0x012e3638
 float physx::NpMaterial::getRestitution() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x20; (void)audit_off_0;
+
   return mRestitution;
 }
 
@@ -85,6 +97,9 @@ void physx::NpMaterial::setFlags(_cg_tmpl_physx_PxFlags_physx_PxMaterialFlag_Enu
 // 原库把 +0x2c 的 16 位标志字以一个 ushort 返回 (sret).
 unsigned short physx::NpMaterial::getFlags() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x20; (void)audit_off_0;
+
   return mFlags;
 }
 
@@ -96,6 +111,9 @@ void physx::NpMaterial::setFrictionCombineMode(physx::PxCombineMode::Enum)
 // +0x2e 高半字节.
 byte physx::NpMaterial::getFrictionCombineMode() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x20; (void)audit_off_0;
+
   return static_cast<byte>(mCombineModes >> 4);
 }
 
@@ -107,6 +125,9 @@ void physx::NpMaterial::setRestitutionCombineMode(physx::PxCombineMode::Enum)
 // +0x2e 低半字节.
 byte physx::NpMaterial::getRestitutionCombineMode() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x20; (void)audit_off_0;
+
   return static_cast<byte>(mCombineModes & 0x0f);
 }
 

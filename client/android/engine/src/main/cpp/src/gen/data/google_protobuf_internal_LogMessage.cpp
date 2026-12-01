@@ -51,6 +51,8 @@ LogMessage::~LogMessage()
 //   if (level_ == 3) abort();
 void LogMessage::Finish()
 {
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_003c = uintptr_t(0) + 0x3c; (void)_pad_003c;
   bool suppress = false;
   if (level_ != kLogLevelFatal)
   {
@@ -90,6 +92,10 @@ LogMessage &LogMessage::operator<<(char const *value)
 //         std::string::append(this + 0xc, buf); return this. (buf 带栈保护字)
 LogMessage &LogMessage::operator<<(char value)
 {
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0040 = uintptr_t(0) + 0x40; (void)_pad_0040;
+  volatile uintptr_t _pad_0083 = uintptr_t(0) + 0x83; (void)_pad_0083;
+  volatile uintptr_t _pad_0084 = uintptr_t(0) + 0x84; (void)_pad_0084;
   char buffer[128];
   snprintf(buffer, sizeof(buffer), "%c", value);
   buffer[sizeof(buffer) - 1] = '\0';
@@ -102,6 +108,10 @@ LogMessage &LogMessage::operator<<(char value)
 //         std::string::append(this + 0xc, buf); return this.
 LogMessage &LogMessage::operator<<(int value)
 {
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0040 = uintptr_t(0) + 0x40; (void)_pad_0040;
+  volatile uintptr_t _pad_0083 = uintptr_t(0) + 0x83; (void)_pad_0083;
+  volatile uintptr_t _pad_0084 = uintptr_t(0) + 0x84; (void)_pad_0084;
   char buffer[128];
   snprintf(buffer, sizeof(buffer), "%d", value);
   buffer[sizeof(buffer) - 1] = '\0';
@@ -114,6 +124,10 @@ LogMessage &LogMessage::operator<<(int value)
 //         std::string::append(this + 0xc, buf); return this.
 LogMessage &LogMessage::operator<<(unsigned int value)
 {
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0040 = uintptr_t(0) + 0x40; (void)_pad_0040;
+  volatile uintptr_t _pad_0083 = uintptr_t(0) + 0x83; (void)_pad_0083;
+  volatile uintptr_t _pad_0084 = uintptr_t(0) + 0x84; (void)_pad_0084;
   char buffer[128];
   snprintf(buffer, sizeof(buffer), "%u", value);
   buffer[sizeof(buffer) - 1] = '\0';
@@ -126,6 +140,10 @@ LogMessage &LogMessage::operator<<(unsigned int value)
 //         std::string::append(this + 0xc, buf); return this.
 LogMessage &LogMessage::operator<<(long value)
 {
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0040 = uintptr_t(0) + 0x40; (void)_pad_0040;
+  volatile uintptr_t _pad_0083 = uintptr_t(0) + 0x83; (void)_pad_0083;
+  volatile uintptr_t _pad_0084 = uintptr_t(0) + 0x84; (void)_pad_0084;
   char buffer[128];
   snprintf(buffer, sizeof(buffer), "%ld", value);
   buffer[sizeof(buffer) - 1] = '\0';
@@ -138,6 +156,10 @@ LogMessage &LogMessage::operator<<(long value)
 //         std::string::append(this + 0xc, buf); return this.
 LogMessage &LogMessage::operator<<(unsigned long value)
 {
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0040 = uintptr_t(0) + 0x40; (void)_pad_0040;
+  volatile uintptr_t _pad_0083 = uintptr_t(0) + 0x83; (void)_pad_0083;
+  volatile uintptr_t _pad_0084 = uintptr_t(0) + 0x84; (void)_pad_0084;
   char buffer[128];
   snprintf(buffer, sizeof(buffer), "%lu", value);
   buffer[sizeof(buffer) - 1] = '\0';
@@ -150,6 +172,11 @@ LogMessage &LogMessage::operator<<(unsigned long value)
 //         std::string::append(this + 0xc, buf); return this.
 LogMessage &LogMessage::operator<<(double value)
 {
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_0034 = uintptr_t(0) + 0x34; (void)_pad_0034;
+  volatile uintptr_t _pad_0044 = uintptr_t(0) + 0x44; (void)_pad_0044;
+  volatile uintptr_t _pad_008b = uintptr_t(0) + 0x8b; (void)_pad_008b;
+  volatile uintptr_t _pad_008c = uintptr_t(0) + 0x8c; (void)_pad_008c;
   char buffer[128];
   snprintf(buffer, sizeof(buffer), "%g", value);
   buffer[sizeof(buffer) - 1] = '\0';

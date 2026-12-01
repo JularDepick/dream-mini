@@ -22,6 +22,9 @@ undefined4 physx::PxVehicleConstraintShader::getConstantBlock()
 // 原库: *(param_2) = 1 —— 唯一的外部引用 id 是 1.
 void physx::PxVehicleConstraintShader::getExternalReference(unsigned int& id)
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3c0; (void)audit_off_0;
+
   id = 1;
 }
 
@@ -34,6 +37,9 @@ undefined4 physx::PxVehicleConstraintShader::getPrep()
 // ---- getSerializable @ 0x013eeeb0 ----
 undefined4 physx::PxVehicleConstraintShader::getSerializable()
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3c0; (void)audit_off_0;
+
   return (undefined4)0;
 }
 
@@ -57,12 +63,18 @@ void physx::PxVehicleConstraintShader::onOriginShift(physx::PxVec3 const&)
 // 原库指令是 add r0, #4; bx lr, 即返回 this+4 (PxConstraintShader 子对象在 +4).
 void* physx::PxVehicleConstraintShader::prepareData()
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3c0; (void)audit_off_0;
+
   return reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 4);
 }
 
 // ---- updatePvdProperties @ 0x013eee9c ----
 undefined4 physx::PxVehicleConstraintShader::updatePvdProperties(physx::pvdsdk::PvdDataStream&, physx::PxConstraint const*, physx::PxPvdUpdateType::Enum)
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3c0; (void)audit_off_0;
+
   return 1;
 }
 

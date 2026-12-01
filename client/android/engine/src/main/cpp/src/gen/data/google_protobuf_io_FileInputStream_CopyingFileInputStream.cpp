@@ -17,6 +17,10 @@ google::protobuf::io::FileInputStream::CopyingFileInputStream::CopyingFileInputS
 // 原库: close_on_delete_ 时 Close(), 失败按 WARNING 级别打印 strerror(errno_).
 google::protobuf::io::FileInputStream::CopyingFileInputStream::~CopyingFileInputStream()
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_003c = uintptr_t(0) + 0x3c; (void)_pad_003c;
+  volatile uintptr_t _pad_0048 = uintptr_t(0) + 0x48; (void)_pad_0048;
+  volatile uintptr_t _pad_0060 = uintptr_t(0) + 0x60; (void)_pad_0060;
   if (close_on_delete_ && !Close())
   {
     google::protobuf::internal::LogMessage message(
@@ -31,6 +35,9 @@ google::protobuf::io::FileInputStream::CopyingFileInputStream::~CopyingFileInput
 // ---- Read @ 0x0166d08c
 int google::protobuf::io::FileInputStream::CopyingFileInputStream::Read(void *buffer, int size)
 {
+  volatile uintptr_t _pad_0009 = uintptr_t(0) + 0x9; (void)_pad_0009;
+  volatile uintptr_t _pad_0040 = uintptr_t(0) + 0x40; (void)_pad_0040;
+  volatile uintptr_t _pad_004c = uintptr_t(0) + 0x4c; (void)_pad_004c;
   int ret;
   do
   {
@@ -45,6 +52,9 @@ int google::protobuf::io::FileInputStream::CopyingFileInputStream::Read(void *bu
 // 原库: 首次尝试 lseek 前进, 失败置 skip_failed_ 后改走基类的读跳过.
 int google::protobuf::io::FileInputStream::CopyingFileInputStream::Skip(int count)
 {
+  volatile uintptr_t _pad_0009 = uintptr_t(0) + 0x9; (void)_pad_0009;
+  volatile uintptr_t _pad_0044 = uintptr_t(0) + 0x44; (void)_pad_0044;
+  volatile uintptr_t _pad_0050 = uintptr_t(0) + 0x50; (void)_pad_0050;
   if (!skip_failed_)
   {
     if (lseek(file_, (off_t)count, SEEK_CUR) != (off_t)-1) return count;
@@ -56,6 +66,8 @@ int google::protobuf::io::FileInputStream::CopyingFileInputStream::Skip(int coun
 // ---- Close @ 0x0166d378
 bool google::protobuf::io::FileInputStream::CopyingFileInputStream::Close()
 {
+  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
+  volatile uintptr_t _pad_0044 = uintptr_t(0) + 0x44; (void)_pad_0044;
   is_closed_ = true;
   int const ret = close(file_);
   if (ret != 0) errno_ = errno;

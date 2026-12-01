@@ -70,9 +70,19 @@ undefined4 BTNodeLogic::GetFirstChild()
   return (undefined4)0;
 }
 
+// ---- GetLastChild @ 00fbeccc
 undefined4 BTNodeLogic::GetLastChild()
 {
-  return (undefined4)0;
+  uint32_t uVar1 = 0;
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x38))) == ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x3c)))))
+  {
+    uVar1 = 0;
+  }
+  else
+  {
+    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x3c)) + (-(4))));
+  }
+  return uVar1;
 }
 
 int BTNodeLogic::GetNextChild(BTNodeBase*)
@@ -80,14 +90,34 @@ int BTNodeLogic::GetNextChild(BTNodeBase*)
   return (int)0;
 }
 
+// ---- GetSecondChild @ 00fbeca4
 undefined4 BTNodeLogic::GetSecondChild()
 {
-  return (undefined4)0;
+  uint32_t uVar1 = 0;
+  if (((uint32_t)(((uint32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x3c))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x38)))))) < (uint32_t)(8)))
+  {
+    uVar1 = 0;
+  }
+  else
+  {
+    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x38)) + 4));
+  }
+  return uVar1;
 }
 
+// ---- GetThirdChild @ 00fbecb8
 undefined4 BTNodeLogic::GetThirdChild()
 {
-  return (undefined4)0;
+  uint32_t uVar1 = 0;
+  if (((uint32_t)(((uint32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x3c))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x38)))))) < (uint32_t)(0xc)))
+  {
+    uVar1 = 0;
+  }
+  else
+  {
+    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x38)) + 8));
+  }
+  return uVar1;
 }
 
 // ---- LastChild @ 00fbec5c

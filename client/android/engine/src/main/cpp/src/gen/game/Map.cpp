@@ -21,9 +21,16 @@ bool Map::CellIsTraversable(int, int, int)
   return (bool)0;
 }
 
-uint Map::CellOnGrid(int, int, int)
+// ---- CellOnGrid @ 0098fcf8
+uint Map::CellOnGrid(int arg1, int arg2, int arg3)
 {
-  return (uint)0;
+  uint32_t uVar1 = 0;
+  uVar1 = 0;
+  if (((int32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x10)))) <= (int32_t)(((int32_t)arg3))))
+  {
+    uVar1 = (((((int32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x14)))) >> (int32_t)(0x1f)) - ((int32_t)(((int32_t)arg3)) >> (int32_t)(0x1f))) + ((uint32_t)((uint32_t)(arg3) <= (uint32_t)((*(unsigned int *)((char *)(const void *)this + 0x14)))))) & 0xff);
+  }
+  return uVar1;
 }
 
 void Map::getMap(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, WCoord, WCoord)

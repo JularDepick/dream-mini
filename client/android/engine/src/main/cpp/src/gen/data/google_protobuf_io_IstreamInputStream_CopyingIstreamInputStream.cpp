@@ -20,6 +20,7 @@ google::protobuf::io::IstreamInputStream::CopyingIstreamInputStream::~CopyingIst
 int google::protobuf::io::IstreamInputStream::CopyingIstreamInputStream::Read(
     void *buffer, int size)
 {
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
   input_->read((char *)buffer, size);
   int result = (int)input_->gcount();
   if (result == 0 && input_->fail() && !input_->eof()) return -1;

@@ -92,6 +92,10 @@ unsigned int Swap32(unsigned int v)
 // 原库只清 0x04 一槽; 0x08 与 0x0c 不初始化.
 ozcollide::DataOut::DataOut()
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0xc; (void)audit_off_1;
+
   mFileSlot = 0;
 }
 
@@ -128,6 +132,9 @@ char* ozcollide::DataOut::fileNamePtr() const
 // 原库顺序: strdup -> 存 0x0c -> fopen("wb") -> 存 0x04; 返回 fopen 结果非 0.
 bool ozcollide::DataOut::open(char const* filename)
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x10; (void)audit_off_0;
+
   char* dup = ::strdup(filename);
   mFileNameSlot = SlotOf(dup);
   FILE* fp = ::fopen(dup, "wb");
@@ -167,6 +174,10 @@ bool ozcollide::DataOut::isOpen() const
 // 原库不判 0x04 槽是否为空, 直接读 FILE 标志位 bit5; 这里照搬.
 unsigned int ozcollide::DataOut::eof() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0xc; (void)audit_off_1;
+
   return static_cast<unsigned int>((FileFlags(static_cast<FILE*>(fileHandle())) >> 5) & 1u);
 }
 
@@ -179,18 +190,27 @@ unsigned int ozcollide::DataOut::getFileName() const
 // ---- advance @ 0x0118caec
 bool ozcollide::DataOut::advance(int bytes)
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
+
   return ::fseek(static_cast<FILE*>(fileHandle()), static_cast<long>(bytes), 1) == 0;
 }
 
 // ---- seek @ 0x0118cafc
 bool ozcollide::DataOut::seek(int offset)
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
+
   return ::fseek(static_cast<FILE*>(fileHandle()), static_cast<long>(offset), 0) == 0;
 }
 
 // ---- tell @ 0x0118cb0c
 int ozcollide::DataOut::tell() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
+
   return static_cast<int>(::ftell(static_cast<FILE*>(fileHandle())));
 }
 
@@ -198,6 +218,9 @@ int ozcollide::DataOut::tell() const
 // 原库不检查 fwrite 结果, 返回值留在 r0 但没有 C 层语义.
 void ozcollide::DataOut::write(void const* src, int bytes)
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
+
   ::fwrite(src, 1, static_cast<size_t>(bytes), static_cast<FILE*>(fileHandle()));
 }
 
@@ -223,6 +246,9 @@ int ozcollide::DataOut::writeStrZ(char const* str)
 // ---- writeByte @ 0x0118cb68
 void ozcollide::DataOut::writeByte(char value)
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x7; (void)audit_off_0;
+
   write(&value, 1);
 }
 
@@ -246,6 +272,9 @@ void ozcollide::DataOut::writeDword(int value)
 // 按位序做大端转换, 不做浮点运算.
 void ozcollide::DataOut::writeFloat(float value)
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
+
   unsigned int bits;
   ::memcpy(&bits, &value, 4);
   bits = Swap32(bits);

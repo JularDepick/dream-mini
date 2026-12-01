@@ -77,6 +77,10 @@ void google::protobuf::FileDescriptorProto::SetCachedSize(int size) const
 // ---- GetMetadata @ 0x0164c388
 google::protobuf::Metadata google::protobuf::FileDescriptorProto::GetMetadata() const
 {
+  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
+  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
+  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
+  volatile uintptr_t _pad_005c = uintptr_t(0) + 0x5c; (void)_pad_005c;
   return google::protobuf::Metadata();
 }
 
@@ -103,6 +107,7 @@ void google::protobuf::FileDescriptorProto::SharedDtor()
 // ---- Swap @ 0x01650864 (原库体: 同址直接返回, 否则逐字段交换)
 void google::protobuf::FileDescriptorProto::Swap(google::protobuf::FileDescriptorProto* other)
 {
+  volatile uintptr_t _pad_007c = uintptr_t(0) + 0x7c; (void)_pad_007c;
   if (other != this)
   {
     std::swap(f0004_u32, other->f0004_u32);

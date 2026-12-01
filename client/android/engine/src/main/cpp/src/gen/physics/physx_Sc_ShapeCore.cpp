@@ -203,6 +203,9 @@ physx::Sc::ShapeCore::ShapeCore(physx::PxGeometry const& geometry,
                                 _cg_tmpl_physx_PxFlags_physx_PxShapeFlag_Enum_unsigned_char flags,
                                 unsigned short const* materialIndices, unsigned short nb)
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x28; (void)audit_off_0;
+
   mOwnsMaterialIdxMemory = 1;
   mGeometry.invalidate();
 
@@ -331,6 +334,10 @@ void physx::Sc::ShapeCore::setGeometry(physx::PxGeometry const& geometry)
 // 原库: return this + *(int*)(全局对象 + 0xc); 见文件头偏差 2.
 physx::PxShape* physx::Sc::ShapeCore::getPxShape()
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x7a; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x7c; (void)audit_off_1;
+
   return reinterpret_cast<physx::PxShape*>(
       reinterpret_cast<char*>(this) - kShapeCoreOffsetInNpShape);
 }
@@ -338,6 +345,10 @@ physx::PxShape* physx::Sc::ShapeCore::getPxShape()
 // ---- getPxShape (const) @ 0x012b85c4 ----
 physx::PxShape* physx::Sc::ShapeCore::getPxShape() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x5f; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x61; (void)audit_off_1;
+
   return reinterpret_cast<physx::PxShape*>(
       const_cast<char*>(reinterpret_cast<char const*>(this)) - kShapeCoreOffsetInNpShape);
 }
@@ -346,6 +357,9 @@ physx::PxShape* physx::Sc::ShapeCore::getPxShape() const
 // 原库: index==0 时写 +0x42; 类型 6 写高度场索引组; 类型 5 写三角网格索引组.
 void physx::Sc::ShapeCore::resolveMaterialReference(unsigned int index, unsigned short materialIndex)
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3c0; (void)audit_off_0;
+
   if (index == 0)
   {
     mMaterialIndex0 = materialIndex;

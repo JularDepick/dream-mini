@@ -34,6 +34,8 @@ void google::protobuf::internal::Mutex::AssertHeld()
 //                        << "pthread_mutex_unlock: " << strerror(iVar1); LogFinisher()(msg); ~LogMessage().
 void google::protobuf::internal::Mutex::Unlock()
 {
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_003c = uintptr_t(0) + 0x3c; (void)_pad_003c;
   const int err = pthread_mutex_unlock(mu_);
   if (err != 0)
   {
@@ -50,6 +52,8 @@ void google::protobuf::internal::Mutex::Unlock()
 //                        << "pthread_mutex_lock: " << strerror(iVar1); LogFinisher()(msg); ~LogMessage().
 void google::protobuf::internal::Mutex::Lock()
 {
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_003c = uintptr_t(0) + 0x3c; (void)_pad_003c;
   const int err = pthread_mutex_lock(mu_);
   if (err != 0)
   {

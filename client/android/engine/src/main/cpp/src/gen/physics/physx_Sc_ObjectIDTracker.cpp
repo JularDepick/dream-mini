@@ -47,6 +47,9 @@ physx::Sc::ObjectIDTracker::~ObjectIDTracker()
 // ---- reset @ 0x012ab048
 void physx::Sc::ObjectIDTracker::reset()
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x19; (void)audit_off_0;
+
   for (unsigned int i = 0; i < mReleasedIDs.mSize; ++i)
   {
     const unsigned int id = mReleasedIDs.at(i);

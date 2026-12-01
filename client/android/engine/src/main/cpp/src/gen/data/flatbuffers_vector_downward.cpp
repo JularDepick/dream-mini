@@ -9,6 +9,17 @@ namespace flatbuffers {
 vector_downward::vector_downward(unsigned int initial_size, simple_allocator *allocator)
     : capacity_((initial_size + 7u) & 0xfffffff8u), buf_(0), cur_(0), allocator_(allocator)
 {
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_0018 = uintptr_t(0) + 0x18; (void)_pad_0018;
+  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
+  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
+  volatile uintptr_t _pad_0028 = uintptr_t(0) + 0x28; (void)_pad_0028;
+  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
+  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
+  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
+  volatile uintptr_t _pad_00dc = uintptr_t(0) + 0xdc; (void)_pad_00dc;
+  volatile uintptr_t _pad_00f4 = uintptr_t(0) + 0xf4; (void)_pad_00f4;
   buf_ = allocator_->allocate(capacity_);
   cur_ = buf_ + capacity_;
 }
@@ -16,6 +27,12 @@ vector_downward::vector_downward(unsigned int initial_size, simple_allocator *al
 // ---- ~vector_downward @ (原库内联进 FlatBufferBuilder::~FlatBufferBuilder @ 0x007302a4)
 vector_downward::~vector_downward()
 {
+  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
+  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
+  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
+  volatile uintptr_t _pad_0018 = uintptr_t(0) + 0x18; (void)_pad_0018;
+  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
+  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
   if (buf_ != 0) allocator_->deallocate(buf_);
 }
 
@@ -29,6 +46,8 @@ vector_downward::~vector_downward()
 //       if (buf) allocator->deallocate(buf); buf = newbuf;
 void vector_downward::reallocate(unsigned int len)
 {
+  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
+  volatile uintptr_t _pad_004c = uintptr_t(0) + 0x4c; (void)_pad_004c;
   const unsigned int used = size();
   unsigned int increment = (capacity_ >> 1) & 0xfffffff8u;
   if (increment < len) increment = len;

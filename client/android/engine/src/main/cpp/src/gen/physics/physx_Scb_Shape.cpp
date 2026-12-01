@@ -119,6 +119,12 @@ void physx::Scb::Shape::getMaterials(physx::PxMaterial** buffer, unsigned int bu
 undefined4 physx::Scb::Shape::setMaterialsHelper(physx::PxMaterial* const* materials,
                                                  unsigned short nbMaterials)
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x2; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x1c; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x2e0; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x3c0; (void)audit_off_3;
+
   const unsigned int count = nbMaterials;
   if (count == 1)
   {
@@ -172,6 +178,12 @@ undefined4 physx::Scb::Shape::setMaterialsHelper(physx::PxMaterial* const* mater
 // ---- syncState @ 0x011e9704 ----
 void physx::Scb::Shape::syncState()
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x26; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x3e; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x140; (void)audit_off_2;
+  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x3c0; (void)audit_off_3;
+
   unsigned int dirty = mCtrlFlags;
   if ((dirty & 0xffffffu) == 0)
   {

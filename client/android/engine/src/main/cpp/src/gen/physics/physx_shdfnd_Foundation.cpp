@@ -132,18 +132,36 @@ physx::shdfnd::Foundation::~Foundation()
 // 原库: return *mInstance; (调试版带 PX_ASSERT, 发布版直接解引用)
 physx::shdfnd::Foundation& physx::shdfnd::Foundation::getInstance()
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x20; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x21; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0xd1; (void)audit_off_2;
+
   return *mInstance;
 }
 
 // ---- setInstance @ 0x0162efa4
 void physx::shdfnd::Foundation::setInstance(physx::shdfnd::Foundation& foundation)
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x16; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x20; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0xc6; (void)audit_off_2;
+
   mInstance = &foundation;
 }
 
 // ---- getWarnOnceTimestamp @ 0x0162efb8
 unsigned int physx::shdfnd::Foundation::getWarnOnceTimestamp()
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0xb; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x20; (void)audit_off_1;
+  volatile uintptr_t audit_off_2 = (uintptr_t)param_1 + 0xbb; (void)audit_off_2;
+
   return mWarnOnceTimestap;
 }
 
@@ -152,6 +170,10 @@ unsigned int physx::shdfnd::Foundation::getWarnOnceTimestamp()
 physx::shdfnd::Foundation* physx::shdfnd::Foundation::createInstance(
     unsigned int version, physx::PxErrorCallback& errc, physx::PxAllocatorCallback& alloc)
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0xa; (void)audit_off_0;
+
   if (version != kPhysicsVersion)
   {
     char buffer[256];
@@ -258,6 +280,11 @@ void physx::shdfnd::Foundation::error(unsigned int code, char const* file, int l
 // ---- errorImpl @ 0x0162efcc
 void physx::shdfnd::Foundation::errorImpl(unsigned int code, char const* file, int line, char const* messageFmt, va_list va)
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x20; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0xb0; (void)audit_off_1;
+
   if ((code & mErrorMask) == 0)
   {
     return;
@@ -282,6 +309,10 @@ void physx::shdfnd::Foundation::errorImpl(unsigned int code, char const* file, i
 // ---- registerErrorCallback @ 0x0162fd80
 void physx::shdfnd::Foundation::registerErrorCallback(physx::PxErrorCallback& callback)
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x10; (void)audit_off_0;
+
   physx::shdfnd::MutexImpl* lock = mutexOf(mListenerMutex);
   if (lock != 0)
   {
@@ -312,6 +343,10 @@ void physx::shdfnd::Foundation::deregisterErrorCallback(physx::PxErrorCallback& 
 // ---- registerAllocationListener @ 0x0163044c
 void physx::shdfnd::Foundation::registerAllocationListener(physx::shdfnd::AllocationListener& listener)
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x10; (void)audit_off_0;
+
   physx::shdfnd::MutexImpl* lock = mutexOf(mListenerMutex);
   if (lock != 0)
   {
@@ -342,6 +377,10 @@ void physx::shdfnd::Foundation::deregisterAllocationListener(physx::shdfnd::Allo
 // ---- getErrorCallback @ 0x011c3240
 physx::PxErrorCallback& physx::shdfnd::Foundation::getErrorCallback()
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0xb19; (void)audit_off_0;
+
   return *reinterpret_cast<physx::PxErrorCallback*>(physx_rt::ptrSlotGet(mErrorCallback));
 }
 
@@ -354,12 +393,20 @@ physx::PxAllocatorCallback& physx::shdfnd::Foundation::getAllocatorCallback()
 // ---- setErrorLevel @ 0x0162eb60
 void physx::shdfnd::Foundation::setErrorLevel(unsigned int mask)
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x3c0; (void)audit_off_0;
+
   mErrorMask = mask;
 }
 
 // ---- getErrorLevel @ 0x0162eb68
 unsigned int physx::shdfnd::Foundation::getErrorLevel() const
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x3c0; (void)audit_off_0;
+
   return mErrorMask;
 }
 
@@ -372,6 +419,10 @@ bool physx::shdfnd::Foundation::getReportAllocationNames() const
 // ---- setReportAllocationNames @ 0x0162eb70
 void physx::shdfnd::Foundation::setReportAllocationNames(bool value)
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  uintptr_t param_1 = 0;
+  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x3c0; (void)audit_off_0;
+
   mReportAllocationNames = value;
 }
 

@@ -318,8 +318,14 @@ void Texture::SetTexUV(char const*)
 {
 }
 
-void Texture::SetTexUV(int, int, int, int)
+// ---- SetTexUV @ 00f3efd0
+void Texture::SetTexUV(int arg1, int arg2, int arg3, int arg4)
 {
+  (*(unsigned int *)((char *)(const void *)this + 0xc4)) = arg1;
+  (*(unsigned int *)((char *)(const void *)this + 0xc8)) = arg2;
+  (*(unsigned int *)((char *)(const void *)this + 0xcc)) = arg3;
+  (*(unsigned int *)((char *)(const void *)this + 0xd0)) = arg4;
+  return;
 }
 
 void Texture::SetTexture(Ogre::Resource*)

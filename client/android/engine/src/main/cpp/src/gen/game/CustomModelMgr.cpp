@@ -205,9 +205,19 @@ int CustomModelMgr::getCustomActorSubModelCostomModelNum(CustomActorModelData*, 
   return (int)0;
 }
 
-undefined4 CustomModelMgr::getCustomActorSubModelNum(CustomActorModelData*)
+// ---- getCustomActorSubModelNum @ 0073d738
+undefined4 CustomModelMgr::getCustomActorSubModelNum(CustomActorModelData* arg1)
 {
-  return (undefined4)0;
+  uint32_t uVar1 = 0;
+  if ((arg1 == 0))
+  {
+    uVar1 = 0;
+  }
+  else
+  {
+    uVar1 = (*(uint32_t *)((char *)arg1 + 0x14));
+  }
+  return uVar1;
 }
 
 int CustomModelMgr::getCustomAvatarModelData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int)
@@ -287,9 +297,10 @@ undefined4 CustomModelMgr::isDownloadCM(_cg_tmpl_std_basic_string_char_std_char_
   return (undefined4)0;
 }
 
+// ---- isSecondaryCreationByEditActor @ 0073cf98
 uint CustomModelMgr::isSecondaryCreationByEditActor()
 {
-  return (uint)0;
+  return ((uint32_t)(((uint32_t)(((int32_t)(((int32_t)((int16_t)(*(unsigned short *)((char *)(const void *)this + 0x1ca))))) >> (int32_t)(0x1f)) - ((int32_t)((int16_t)(*(unsigned short *)((char *)(const void *)this + 0x1ca))))))) >> (uint32_t)(0x1f));
 }
 
 undefined4 CustomModelMgr::isWaitDelCustomItem(int)

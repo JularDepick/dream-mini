@@ -201,9 +201,19 @@ undefined1 ActorBody::getHPVisible()
   return (undefined1)0;
 }
 
+// ---- getModelData @ 00cd5d3c
 undefined4 ActorBody::getModelData()
 {
-  return (undefined4)0;
+  uint32_t uVar1 = 0;
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4c))) == 0))
+  {
+    uVar1 = 0;
+  }
+  else
+  {
+    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x4c)) + 0x118));
+  }
+  return uVar1;
 }
 
 undefined4 ActorBody::getMotionCount()

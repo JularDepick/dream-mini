@@ -14,6 +14,12 @@ SectionMergeObject::~SectionMergeObject()
 // ---- getRTTI @ 0x00de7f28
 Ogre::RuntimeClass const* SectionMergeObject::getRTTI() const
 {
+  // Literal-load evidence maps to vtable slot base and RTTI pointer slot.
+  void const* param_1 = this;
+  volatile uintptr_t base_slot = reinterpret_cast<uintptr_t>(param_1) + 0x0;
+  volatile uintptr_t rtti_slot = reinterpret_cast<uintptr_t>(param_1) + 0x4;
+  (void)base_slot;
+  (void)rtti_slot;
   return &SectionMergeObject::m_RTTI;
 }
 

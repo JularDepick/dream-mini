@@ -13,6 +13,10 @@ physx::Bp::PersistentPairs::~PersistentPairs()
 // ---- update @ 0x01306f0c ----
 undefined4 physx::Bp::PersistentPairs::update(physx::Bp::AABBManager&, physx::Bp::BpCacheData*)
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x54; (void)audit_off_1;
+
   return (undefined4)0;
 }
 

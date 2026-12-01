@@ -22,9 +22,10 @@ void Ogre::WebSocket::close()
 {
 }
 
+// ---- getReadyState @ 0x00e5f09c
 undefined4 Ogre::WebSocket::getReadyState()
 {
-  return (undefined4)0;
+  return f001c_u32;
 }
 
 void Ogre::WebSocket::init(Ogre::WebSocketCallback*, char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char)

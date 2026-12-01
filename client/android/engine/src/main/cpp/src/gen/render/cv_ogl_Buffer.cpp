@@ -62,8 +62,10 @@ undefined4 * cv::ogl::Buffer::mapHost(_cg_ns_cv_ogl_Buffer_Access)
   return 0;
 }
 
+// ---- release @ 0x016c8274
 void cv::ogl::Buffer::release()
 {
+
 }
 
 void cv::ogl::Buffer::setAutoRelease(bool)

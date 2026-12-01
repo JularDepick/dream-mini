@@ -2,6 +2,7 @@
 // class: Mini::HttpReportThread
 #include "gen/net/Mini_HttpReportThread.h"
 #include "gen/net/netrt.h"
+#include "gen/net/netrt_string_cow.h"
 #include "ogre/utils/OgreLockSection.h"
 #include "gen/net/Mini_HttpReportMgr.h"
 #include "gen/net/Mini_ReportTask.h"
@@ -23,16 +24,12 @@ Mini::HttpReportThread::HttpReportThread()
 // ---- ~HttpReportThread @ 00f90338
 Mini::HttpReportThread::~HttpReportThread()
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  uint8_t auStack_14[8];
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);
-  __unres(((uintptr_t)((uintptr_t)this) + 40));
-  iVar2 = __nf<uint32_t>(this, 0x1c) + -0xc;
-  if ((iVar2 != ((uint32_t)__unres())) && (iVar1 = __unres(__nf<uint32_t>(this, 0x1c) + -4,0xffffffff), iVar1 < 1)) {
-  __unres(iVar2,auStack_14);
-  }
-  __unres(((uintptr_t)this));
+  // 0x00f90338: 先析构 this+0x28 的 LockSection, 再按 COW 语义回收
+  // this+0x1c 的串槽 (空 rep 跳过, 原子减一 <= 0 才释放); 基类 OSThread 析构
+  // 由 C++ 析构链自动完成 (原库 bl OSThread::~OSThread(this)).
+  ((Ogre::LockSection *)((char *)this + 0x28))->~LockSection();
+  netrt::cow::dispose_slot(
+      reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x1c));
   return;
 }
 
@@ -74,9 +71,11 @@ undefined4 Mini::HttpReportThread::_run()
 // ---- init @ 00f90b4c
 void Mini::HttpReportThread::init(char const* p1, Mini::HttpReportMgr* p2)
 {
-  uint32_t uVar1 = 0;
-  uVar1 = __unres(p1);
-  __unres(((uintptr_t)((uintptr_t)this) + 28),p1,uVar1);
+  // 0x00f90b4c: strlen(p1) 后调 0x187157c (旧 ABI string::assign(const char*, size_t))
+  // 落到 this+0x1c; 原库 this+0x2c 存管理器指针 (4 字节槽).
+  netrt::cow::assign_range(
+      reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x1c),
+      p1, (uint32_t)strlen(p1));
   __nf<uint32_t>(this, 0x2c) = (uint32_t)(uintptr_t)p2;
   return;
 }

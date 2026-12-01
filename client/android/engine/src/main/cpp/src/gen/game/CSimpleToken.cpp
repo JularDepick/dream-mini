@@ -24,9 +24,12 @@ undefined4 CSimpleToken::getWord()
   return (undefined4)0;
 }
 
-undefined4 CSimpleToken::Creat(unsigned short, int)
+// ---- Creat @ 00df3fe4
+undefined4 CSimpleToken::Creat(unsigned short arg1, int arg2)
 {
-  return (undefined4)0;
+  (*(unsigned short *)((char *)(const void *)this + 0x8)) = arg1;
+  (*(unsigned char *)((char *)(const void *)this + 0xa)) = arg2;
+  return 1;
 }
 
 static_assert(sizeof(CSimpleToken_layout32) == 8, "sizeof mismatch for CSimpleToken");

@@ -18,8 +18,10 @@ void Ogre::HardwareBufferPool::freeBuffer(Ogre::HardwareBuffer*)
 {
 }
 
+// ---- garbageCollect @ 0x010371ac
 void Ogre::HardwareBufferPool::garbageCollect()
 {
+
 }
 
 void Ogre::HardwareBufferPool::onLostDevice()

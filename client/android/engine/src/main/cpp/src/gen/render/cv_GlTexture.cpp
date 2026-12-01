@@ -30,8 +30,10 @@ void cv::GlTexture::create(int, int, int)
 {
 }
 
+// ---- release @ 0x016c9384
 void cv::GlTexture::release()
 {
+
 }
 
 void cv::GlTexture::unbind()
