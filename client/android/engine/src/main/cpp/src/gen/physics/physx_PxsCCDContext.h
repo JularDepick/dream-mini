@@ -27,8 +27,11 @@ public:
   void updateCCDBegin();  // 0x012f3eb8
   void updateCCDEnd();  // 0x012f7900
   void verifyCCDBegin();  // 0x012f3ec8
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x150];
+  // ---- 字段 (原库 32 位逻辑偏移; 本类无 vtable, 64 位下偏移不变) ----
+  unsigned char mUnk0000[0x80];   // +0x000..+0x07f 本批未触及
+  unsigned int mCCDContactCount;  // +0x080 updateCCDBegin 清零
+  unsigned int mCCDTriggerCount;  // +0x084 updateCCDBegin 清零
+  unsigned char mUnk0088[0xc8];   // +0x088..+0x14f 本批未触及
 };
 }
 

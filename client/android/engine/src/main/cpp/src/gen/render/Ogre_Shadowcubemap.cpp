@@ -28,13 +28,17 @@ void Ogre::Shadowcubemap::prepare(Ogre::SceneRenderer*, unsigned int)
 {
 }
 
-void Ogre::Shadowcubemap::queryShaderEnv(Ogre::ShaderEnvData&, Ogre::Matrix4 const&)
+// ---- queryShaderEnv @ 0x00e9a6a4
+void Ogre::Shadowcubemap::queryShaderEnv(Ogre::ShaderEnvData& a1, Ogre::Matrix4 const& a2)
 {
+  // 原库函数体无副作用。
+  return;
 }
 
-undefined4 Ogre::Shadowcubemap::getEffectWeight(Ogre::Vector3 const&, float)
+// ---- getEffectWeight @ 0x00e9a6a8
+undefined4 Ogre::Shadowcubemap::getEffectWeight(Ogre::Vector3 const& a1, float a2)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void Ogre::Shadowcubemap::SetLightPosRange(Ogre::WorldPos const&, float)

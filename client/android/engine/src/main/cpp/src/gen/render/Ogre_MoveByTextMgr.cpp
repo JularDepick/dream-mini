@@ -23,9 +23,10 @@ void Ogre::MoveByTextMgr::createMoveByText(char const*, int, Ogre::ColorQuad con
 {
 }
 
+// ---- getVisible @ 0x00eedd58
 undefined1 Ogre::MoveByTextMgr::getVisible()
 {
-  return (undefined1)0;
+  return this->f0008_u8;
 }
 
 undefined4 Ogre::MoveByTextMgr::remove(Ogre::MoveByText*)
@@ -33,8 +34,10 @@ undefined4 Ogre::MoveByTextMgr::remove(Ogre::MoveByText*)
   return (undefined4)0;
 }
 
-void Ogre::MoveByTextMgr::setAlphaChange(bool)
+// ---- setAlphaChange @ 0x00eedd5c
+void Ogre::MoveByTextMgr::setAlphaChange(bool a1)
 {
+  this->f0010_u8 = a1;
 }
 
 uint Ogre::MoveByTextMgr::setVisible(bool)

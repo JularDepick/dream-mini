@@ -17,8 +17,11 @@ public:
   // ---- non-virtual member functions ----
   int reserve(unsigned int);  // 0x012ee2f4
   void reset();  // 0x012ee2d0
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
+  // ---- 字段 (原库 32 位逻辑偏移; 本类无 vtable, 64 位下偏移不变) ----
+  unsigned int mPoolRef;          // +0x00 所属 PxcNpMemBlockPool 的引用槽
+  unsigned int mStreamUsed0;      // +0x04 第 0 条流的已用计数, reset 清零
+  unsigned int mStreamUsed1;      // +0x08 第 1 条流的已用计数, reset 清零
+  unsigned char mUnk000c[0xf4];   // +0x0c..+0xff 本批未触及
 };
 }
 

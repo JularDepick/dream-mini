@@ -10,8 +10,11 @@ cv::BaseFilter::~BaseFilter()
 {
 }
 
+// ---- reset @ 0x017c44fc
 void cv::BaseFilter::reset()
 {
+  // 原库函数体无副作用。
+  return;
 }
 
 static_assert(sizeof(cv::cv_BaseFilter_layout32) == 20, "sizeof mismatch for cv::BaseFilter");

@@ -47,8 +47,11 @@ void Ogre::FogEffect::_serialize(Ogre::Archive&, int)
 
 
 
-void Ogre::FogEffect::prepare(Ogre::SceneRenderer*, unsigned int)
+// ---- prepare @ 0x00e96194
+void Ogre::FogEffect::prepare(Ogre::SceneRenderer* a1, unsigned int a2)
 {
+  // 原库函数体无副作用。
+  return;
 }
 
 void Ogre::FogEffect::queryShaderEnv(Ogre::ShaderEnvData&, Ogre::Matrix4 const&)
@@ -59,9 +62,10 @@ void Ogre::FogEffect::queryShaderEnv(Ogre::ShaderEnvData&)
 {
 }
 
-undefined4 Ogre::FogEffect::getEffectWeight(Ogre::Vector3 const&, float)
+// ---- getEffectWeight @ 0x00e96198
+undefined4 Ogre::FogEffect::getEffectWeight(Ogre::Vector3 const& a1, float a2)
 {
-  return (undefined4)0;
+  return 0x3f800000;
 }
 
 Ogre::RuntimeClass Ogre::FogEffect::m_RTTI("FogEffect", &Ogre::EffectObject::m_RTTI, 100, 0);

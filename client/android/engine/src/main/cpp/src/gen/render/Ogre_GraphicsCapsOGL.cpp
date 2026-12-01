@@ -109,26 +109,38 @@ undefined4 Ogre::GraphicsCapsOGL::HasVertexArrayObject()
   return (undefined4)0;
 }
 
-uint Ogre::GraphicsCapsOGL::IsGfxLevelCore(gl::GfxDeviceLevelGL)
+// ---- IsGfxLevelCore @ 0x00f853cc
+uint Ogre::GraphicsCapsOGL::IsGfxLevelCore(gl::GfxDeviceLevelGL level)
 {
-  return (uint)0;
+  // 0x00f853cc: r4=0xc, adcs/asrs 组合 = (level <= v) && (v <= 0xc) 的有符号实现, 末位按字节零扩展.
+  uint v = this->f01dc_u32;
+  uint lo = (uint)(v <= 0xcu) + (uint)(v >> 31);
+  uint hi = (uint)(-((int)v >> 31)) + (uint)((int)(uint)level >> 31) + (uint)((uint)level <= v);
+  return (uint)(unsigned char)(lo & hi);
 }
 
-uint Ogre::GraphicsCapsOGL::IsGfxLevelES(gl::GfxDeviceLevelGL)
+// ---- IsGfxLevelES @ 0x00f853a8
+uint Ogre::GraphicsCapsOGL::IsGfxLevelES(gl::GfxDeviceLevelGL level)
 {
-  return (uint)0;
+  // 0x00f853a8: 与 IsGfxLevelCore 同构, 上界 4(r4=4).
+  uint v = this->f01dc_u32;
+  uint lo = (uint)(v <= 4u) + (uint)(v >> 31);
+  uint hi = (uint)(-((int)v >> 31)) + (uint)((int)(uint)level >> 31) + (uint)((uint)level <= v);
+  return (uint)(unsigned char)(lo & hi);
 }
 
 // ---- IsGfxLevelES2 @ 0x00f85448
 bool Ogre::GraphicsCapsOGL::IsGfxLevelES2()
 {
-  return f01dc_u32 == 0;
+  // 0x00f85448: rsbs/adcs => 返回 level 是否非 0.
+  return this->f01dc_u32 != 0;
 }
 
 // ---- IsGfxLevelES3 @ 0x00f85454
 uint Ogre::GraphicsCapsOGL::IsGfxLevelES3()
 {
-  return ((uint)((int)f01dc_u32 >> 0x1f) - f01dc_u32) >> 0x1f;
+  // 0x00f85454: asrs r3,r0,#31 / subs r0,r3,r0 / lsrs r0,#31 => (int)level > 0.
+  return (uint)((int)this->f01dc_u32 > 0);
 }
 
 void Ogre::GraphicsCapsOGL::IsOpenGLES2OnlyGPU(gl::GfxDeviceLevelGL, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
@@ -138,6 +150,7 @@ void Ogre::GraphicsCapsOGL::IsOpenGLES2OnlyGPU(gl::GfxDeviceLevelGL, _cg_tmpl_st
 // ---- getExtension @ 0x00f85444
 undefined4 Ogre::GraphicsCapsOGL::getExtension()
 {
+  // 0x00f85444: movs r0,#0 / bx lr.
   return 0;
 }
 

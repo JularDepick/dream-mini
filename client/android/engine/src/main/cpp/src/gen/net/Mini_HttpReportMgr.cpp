@@ -2143,7 +2143,8 @@ void Mini::HttpReportMgr::setEnv(int n1)
 {
   __nf<int32_t>(this, 0x50) = n1;
   if (n1 == 1) {
-// 编译降级: *((uint32_t)__unres()) = __unres() + 0xf91232;
+    extern uint32_t iRam01bba12c;
+    iRam01bba12c = 0x01a80264u;
   }
   return;
 }

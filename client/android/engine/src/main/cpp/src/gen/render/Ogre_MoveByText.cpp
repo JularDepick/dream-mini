@@ -48,8 +48,10 @@ void Ogre::MoveByText::runAction()
 {
 }
 
-void Ogre::MoveByText::setAlphaEnd(int)
+// ---- setAlphaEnd @ 0x00eede6c
+void Ogre::MoveByText::setAlphaEnd(int a1)
 {
+  this->f0150_u32 = a1;
 }
 
 void Ogre::MoveByText::setMoveParam(Ogre::Vector3 const&, float)

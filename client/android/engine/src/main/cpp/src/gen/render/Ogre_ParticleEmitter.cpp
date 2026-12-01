@@ -78,17 +78,23 @@ void Ogre::ParticleEmitter::fillParticleVert(Ogre::ParticleVertex*, unsigned sho
 {
 }
 
-void Ogre::ParticleEmitter::forceStopEmit(bool)
+// ---- forceStopEmit @ 0x00e60f70
+void Ogre::ParticleEmitter::forceStopEmit(bool a1)
 {
+  this->f02cc_u8 = a1;
 }
 
-void Ogre::ParticleEmitter::getCollisionFaceTrans(Ogre::PECollisionFace&, Ogre::Matrix4&)
+// ---- getCollisionFaceTrans @ 0x00e616cc
+void Ogre::ParticleEmitter::getCollisionFaceTrans(Ogre::PECollisionFace& a1, Ogre::Matrix4& a2)
 {
+  // 原库函数体无副作用。
+  return;
 }
 
+// ---- isForceStopEmit @ 0x00e60f78
 undefined1 Ogre::ParticleEmitter::isForceStopEmit()
 {
-  return (undefined1)0;
+  return this->f02cc_u8;
 }
 
 // ---- newObject @ 00e60844

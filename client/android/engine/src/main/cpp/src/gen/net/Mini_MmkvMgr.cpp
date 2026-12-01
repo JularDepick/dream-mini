@@ -7,24 +7,33 @@
 // ---- MmkvMgr @ 00f9a7ac
 Mini::MmkvMgr::MmkvMgr()
 {
-  int32_t iVar1 = 0;
-  iVar1 = ((uint32_t)__unres());
-// 编译降级: *((uint32_t)__unres()) = ((uintptr_t)this);
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(iVar1 + 8);
-  __unres();
+  extern uint32_t iRam01bba160;
+  extern uint32_t iRam01bba164;
+  uint32_t vtable = iRam01bba160;
+  iRam01bba164 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this));
+  __nf<uint32_t>(this, 0x0) = vtable + 8;
+  this->init(0);
   return;
 }
 
 Mini::MmkvMgr::MmkvMgr(char const* p1)
 {
-  // 无对应反编译块 (原库内联或已剥离), 保持空实现
+  extern uint32_t iRam01bba160;
+  extern uint32_t iRam01bba164;
+  uint32_t vtable = iRam01bba160;
+  iRam01bba164 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this));
+  __nf<uint32_t>(this, 0x0) = vtable + 8;
+  this->init(p1);
+  return;
 }
 
 // ---- ~MmkvMgr @ 00f9a76c
 Mini::MmkvMgr::~MmkvMgr()
 {
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);
-// 编译降级: *((uint32_t)__unres()) = 0;
+  extern uint32_t iRam01bba160;
+  extern uint32_t iRam01bba164;
+  __nf<uint32_t>(this, 0x0) = iRam01bba160 + 8;
+  iRam01bba164 = 0;
   return;
 }
 

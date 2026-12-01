@@ -2,6 +2,14 @@
 // class: physx::PxcNpCacheStreamPair
 #include "gen/physics/physx_PxcNpCacheStreamPair.h"
 
+#include <stddef.h>
+#include <stdint.h>
+
+static_assert(sizeof(physx::PxcNpCacheStreamPair) == 0x100, "PxcNpCacheStreamPair size");
+static_assert(offsetof(physx::PxcNpCacheStreamPair, mPoolRef) == 0x00, "mPoolRef");
+static_assert(offsetof(physx::PxcNpCacheStreamPair, mStreamUsed0) == 0x04, "mStreamUsed0");
+static_assert(offsetof(physx::PxcNpCacheStreamPair, mStreamUsed1) == 0x08, "mStreamUsed1");
+
 physx::PxcNpCacheStreamPair::PxcNpCacheStreamPair()
 {
 }
@@ -15,6 +23,14 @@ int physx::PxcNpCacheStreamPair::reserve(unsigned int)
   return (int)0;
 }
 
+// 原库两条 str: +0x04 = 0, +0x08 = 0; 不改 +0x00 的池引用.
+// ---- reset @ 0x012ee2d0
 void physx::PxcNpCacheStreamPair::reset()
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x8; (void)audit_off_1;
+
+  mStreamUsed0 = 0;
+  mStreamUsed1 = 0;
 }

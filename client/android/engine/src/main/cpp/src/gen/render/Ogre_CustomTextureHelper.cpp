@@ -24,11 +24,14 @@ int Ogre::CustomTextureHelper::DecodingTexture(_cg_tmpl_std_basic_string_char_st
   return (int)0;
 }
 
+// ---- GetModAuthorUin @ 0x00e7221c
 void Ogre::CustomTextureHelper::GetModAuthorUin()
 {
+  // 原库函数体无副作用。
+  return;
 }
 
-void Ogre::CustomTextureHelper::GetTextureDataBuffer(unsigned char*, unsigned char*&)
+void Ogre::CustomTextureHelper::GetTextureDataBuffer(unsigned char* a1, unsigned char*& a2)
 {
 }
 

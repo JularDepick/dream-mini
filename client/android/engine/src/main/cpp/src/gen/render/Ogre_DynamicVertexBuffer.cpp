@@ -33,9 +33,10 @@ int * Ogre::DynamicVertexBuffer::getHBuf()
   return 0;
 }
 
+// ---- getNumVertex @ 0x00e81d5c
 undefined4 Ogre::DynamicVertexBuffer::getNumVertex()
 {
-  return (undefined4)0;
+  return this->f0020_u32;
 }
 
 int Ogre::DynamicVertexBuffer::lock()

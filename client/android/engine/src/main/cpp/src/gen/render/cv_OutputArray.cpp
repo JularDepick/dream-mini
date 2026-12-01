@@ -47,9 +47,10 @@ uint cv::_OutputArray::fixedSize() const
   return (uint)0;
 }
 
-uint cv::_OutputArray::fixedType() const
+// ---- fixedType @ 0x0169f2bc
+uint cv::_OutputArray::fixedType() const const
 {
-  return (uint)0;
+  return this->f0004_u32 >> 0x1f;
 }
 
 bool cv::_OutputArray::needed() const

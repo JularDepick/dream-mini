@@ -29,13 +29,16 @@ public:
   int * createObject(unsigned char*&, physx::PxDeserializationContext&);  // 0x013a87d0
   void free();  // 0x013a6a3c
   void getBinaryMetaData(physx::PxOutputStream&);  // 0x013a83f8
-  undefined4 getDefaultSteerAngle(unsigned int);  // 0x013a6b6c
+  undefined4 getDefaultSteerAngle(unsigned int) const;  // 0x013a6b6c (_ZNK 口径)
   undefined4 isValid();  // 0x013a696c
   void setDefaultSteerAngle(unsigned int, float);  // 0x013a6b60
   void setToRestState();  // 0x013a6b5c
   void setup(physx::PxPhysics*, physx::PxRigidBody*, physx::PxVehicleWheelsSimData const&, physx::PxVehicleDriveSimDataCustom const&, unsigned int);  // 0x013a6a40
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x340];
+  // ---- 字段 (原库 32 位逻辑偏移; 逻辑偏移含 +0x00 的 4 字节 vptr, 这里从 +0x04 起声明) ----
+  // 64 位下物理偏移 = 逻辑 - 4 + sizeof(void*).
+  unsigned char mUnk0004[0x32c];     // +0x04..+0x32f 本批未触及
+  unsigned int mDefaultSteerAngles;  // +0x330 指针槽 (逐轮默认转向角 float 数组)
+  unsigned char mUnk0334[0x0c];      // +0x334..+0x33f 本批未触及
 };
 }
 

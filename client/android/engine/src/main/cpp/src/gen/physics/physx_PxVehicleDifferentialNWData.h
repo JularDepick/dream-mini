@@ -14,13 +14,15 @@ class PxVehicleDifferentialNWData
 public:
   PxVehicleDifferentialNWData();
   // ---- non-virtual member functions ----
-  undefined4 getDrivenWheelStatus();  // 0x013a6320
-  bool getIsDrivenWheel(unsigned int);  // 0x013a6300
+  undefined4 getDrivenWheelStatus() const;  // 0x013a6320 (_ZNK 口径)
+  bool getIsDrivenWheel(unsigned int) const;  // 0x013a6300 (_ZNK 口径)
   undefined4 isValid();  // 0x013a6328
   void setDrivenWheel(unsigned int, bool);  // 0x013a6258
   void setDrivenWheelStatus(unsigned int);  // 0x013a6440
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x20];
+  // ---- 字段 (原库 32 位逻辑偏移; 64 位下物理偏移 = 逻辑 + 4) ----
+  // 驱动轮位掩码, 8 个 32 位字 (共 0x20 字节, 覆盖 256 个轮):
+  // getIsDrivenWheel 按 (轮号 >> 5) 选字, (轮号 & 31) 选位; getDrivenWheelStatus 直读首字.
+  unsigned int mDrivenWheelStatus[8];
 };
 }
 

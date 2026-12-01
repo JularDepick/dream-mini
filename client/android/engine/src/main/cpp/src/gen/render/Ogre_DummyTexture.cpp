@@ -61,9 +61,8 @@ void Ogre::DummyTexture::unlock(unsigned int, unsigned int)
 }
 
 
-void Ogre::DummyTexture::getMemStat(MemStat&)
+void Ogre::DummyTexture::getMemStat(MemStat& a1)
 {
-  // 反编译体为 "return 0", 与基类 void getMemStat(MemStat&) 签名冲突, 语义待复核.
 }
 
 

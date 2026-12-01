@@ -28,9 +28,10 @@ int Ogre::AnimationPlayer::getActiveTraceSeqId(int)
   return (int)0;
 }
 
+// ---- getActiveTracesSeqCount @ 0x00eba454
 undefined4 Ogre::AnimationPlayer::getActiveTracesSeqCount()
 {
-  return (undefined4)0;
+  return this->f001c_u32;
 }
 
 void Ogre::AnimationPlayer::pause(Ogre::AnimPlayTrack*)
@@ -62,8 +63,11 @@ void Ogre::AnimationPlayer::resume(Ogre::AnimPlayTrack*)
 {
 }
 
-void Ogre::AnimationPlayer::setAnimDelayInOut(float, float)
+// ---- setAnimDelayInOut @ 0x00eba110
+void Ogre::AnimationPlayer::setAnimDelayInOut(float a1, float a2)
 {
+  this->f000c_f32 = a1;
+  this->f0010_f32 = a2;
 }
 
 void Ogre::AnimationPlayer::stop(Ogre::AnimPlayTrack*)

@@ -23,8 +23,13 @@ public:
   virtual void release();  // vt[7]
   // ---- non-virtual member functions ----
   void setData(_cg_ns_physx_NpScene*, physx::PxContactPairHeader const*, unsigned int);  // 0x011ccaf0
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x30];
+  // ---- 字段 (原库 32 位逻辑偏移; 逻辑偏移含 +0x00 的 4 字节 vptr, 这里从 +0x04 起声明) ----
+  // 64 位下物理偏移 = 逻辑 - 4 + sizeof(void*).
+  unsigned char mUnk0004[0x18];   // +0x04..+0x1b 本批未触及
+  unsigned int mScene;            // +0x1c 指针槽 (NpScene*)
+  unsigned int mContactPairs;     // +0x20 指针槽 (PxContactPairHeader const*)
+  unsigned int mNbContactPairs;   // +0x24
+  unsigned char mUnk0028[0x0c];   // +0x28..+0x33 本批未触及
 };
 }
 

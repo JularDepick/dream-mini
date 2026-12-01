@@ -460,11 +460,14 @@ void RakNet::PacketLogger::SetSuffix(char const* p1)
 // ---- AddToLog @ 01014fb0
 void RakNet::PacketLogger::AddToLog(char const* p1)
 {
-  if (((uint32_t)__unres()) == (uintptr_t)(__unres() + 0x1014fbc)) {
-  __unres(p1);
+  void (*sink)(char const*) = reinterpret_cast<void (*)(char const*)>(0x006426acu);
+  void (*slot)(RakNet::PacketLogger*, char const*) =
+      reinterpret_cast<void (*)(RakNet::PacketLogger*, char const*)>(__nf<uint32_t>(this, 0x54));
+  if (reinterpret_cast<uintptr_t>(slot) == 0x1014fbcu) {
+    sink(p1);
   }
   else {
-  __unres();
+    slot(this, p1);
   }
   return;
 }

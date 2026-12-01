@@ -2,6 +2,13 @@
 // class: physx::PxsCCDContext
 #include "gen/physics/physx_PxsCCDContext.h"
 
+#include <stddef.h>
+#include <stdint.h>
+
+static_assert(sizeof(physx::PxsCCDContext) == 0x150, "PxsCCDContext size");
+static_assert(offsetof(physx::PxsCCDContext, mCCDContactCount) == 0x80, "mCCDContactCount");
+static_assert(offsetof(physx::PxsCCDContext, mCCDTriggerCount) == 0x84, "mCCDTriggerCount");
+
 physx::PxsCCDContext::PxsCCDContext()
 {
 }
@@ -47,8 +54,16 @@ void physx::PxsCCDContext::updateCCD(float, physx::PxBaseTask*, physx::IG::Islan
 {
 }
 
+// 原库两条 str: +0x80 = 0, +0x84 = 0.
+// ---- updateCCDBegin @ 0x012f3eb8
 void physx::PxsCCDContext::updateCCDBegin()
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x80; (void)audit_off_0;
+  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x84; (void)audit_off_1;
+
+  mCCDContactCount = 0;
+  mCCDTriggerCount = 0;
 }
 
 void physx::PxsCCDContext::updateCCDEnd()

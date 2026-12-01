@@ -26,19 +26,24 @@ public:
   void fillManagerPatchChangedEvents(physx::PxsContactManager**, unsigned int&, physx::PxsContactManager**, unsigned int&);  // 0x012fd440
   void fillManagerTouchEvents(physx::PxvContactManagerTouchEvent*, int&, physx::PxvContactManagerTouchEvent*, int&, physx::PxvContactManagerTouchEvent*, int&);  // 0x012fd2b4
   void getManagerTouchEventCount(int*, int*, int*);  // 0x012fd288
-  undefined4 getVisualizationParameter(physx::PxVisualizationParameter::Enum);  // 0x012fd5d0
+  undefined4 getVisualizationParameter(physx::PxVisualizationParameter::Enum) const;  // 0x012fd5d0 (_ZNK 口径)
   void mergeCMDiscreteUpdateResults(physx::PxBaseTask*);  // 0x012fda74
   void resetThreadContexts();  // 0x012fd22c
   void secondPassUpdateContactManager(float, physx::PxBaseTask*);  // 0x012fd21c
-  void setContactDistance(_cg_tmpl_physx_shdfnd_Array_float_physx_shdfnd_VirtualAllocator);  // 0x012fd004
+  // mangled 名 _ZN5physx10PxsContext18setContactDistanceEPNS_6shdfnd5ArrayIfNS1_16VirtualAllocatorEEE
+  // 形参是"指向 Array<float> 的指针" (E P ... EEE), 生成器漏了指针层; 原库体就是把这个指针存进 +0x71c.
+  void setContactDistance(_cg_tmpl_physx_shdfnd_Array_float_physx_shdfnd_VirtualAllocator*);  // 0x012fd004
   void setCreateContactStream(bool);  // 0x012fd1a8
   void setScratchBlock(void*, unsigned int);  // 0x012fd830
   void setVisualizationParameter(physx::PxVisualizationParameter::Enum, float);  // 0x012fd5dc
   void shiftOrigin(physx::PxVec3 const&);  // 0x012fd00c
   void swapStreams();  // 0x012fd1a0
   void updateContactManager(float, bool, bool, physx::PxBaseTask*, physx::PxBaseTask*);  // 0x012fd204
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x730];
+  // ---- 字段 (原库 32 位逻辑偏移; 本类无 vtable, 64 位下偏移不变) ----
+  unsigned char mUnk0000[0x408];             // +0x000..+0x407 本批未触及
+  float mVisualizationParams[197];           // +0x408..+0x71b 逐 ePVD_* 可视化参数 (float 位模式)
+  unsigned int mContactDistanceArray;        // +0x71c 指针槽 (shdfnd::Array<float>* 的槽)
+  unsigned char mUnk0720[0x10];              // +0x720..+0x72f 本批未触及
 };
 }
 

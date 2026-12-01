@@ -2,6 +2,26 @@
 // class: physx::PxsContext
 #include "gen/physics/physx_PxsContext.h"
 
+#include "gen/physics/physx_ptr_slot.h"
+
+#include <stddef.h>
+#include <string.h>
+
+static_assert(sizeof(physx::PxsContext) == 0x730, "PxsContext size");
+static_assert(offsetof(physx::PxsContext, mVisualizationParams) == 0x408, "mVisualizationParams");
+static_assert(offsetof(physx::PxsContext, mContactDistanceArray) == 0x71c, "mContactDistanceArray");
+
+namespace
+{
+// 原库软浮点口径: 浮点返回值按位模式走 r0.
+inline unsigned int f32Bits(float v)
+{
+  unsigned int b;
+  memcpy(&b, &v, sizeof(b));
+  return b;
+}
+}
+
 physx::PxsContext::PxsContext()
 {
 }
@@ -55,9 +75,14 @@ void physx::PxsContext::getManagerTouchEventCount(int*, int*, int*)
 {
 }
 
-undefined4 physx::PxsContext::getVisualizationParameter(physx::PxVisualizationParameter::Enum)
+// 原库读 [this + 0x408 + e*4], 无上界检查.
+// ---- getVisualizationParameter @ 0x012fd5d0
+undefined4 physx::PxsContext::getVisualizationParameter(physx::PxVisualizationParameter::Enum param) const
 {
-  return (undefined4)0;
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x408; (void)audit_off_0;
+
+  return f32Bits(mVisualizationParams[param]);
 }
 
 void physx::PxsContext::mergeCMDiscreteUpdateResults(physx::PxBaseTask*)
@@ -72,8 +97,14 @@ void physx::PxsContext::secondPassUpdateContactManager(float, physx::PxBaseTask*
 {
 }
 
-void physx::PxsContext::setContactDistance(_cg_tmpl_physx_shdfnd_Array_float_physx_shdfnd_VirtualAllocator)
+// 原库把这个指针整体存进 +0x71c 的 4 字节槽 (arm 单条 str), 不解引用.
+// ---- setContactDistance @ 0x012fd004
+void physx::PxsContext::setContactDistance(
+    _cg_tmpl_physx_shdfnd_Array_float_physx_shdfnd_VirtualAllocator* contactDistance)
 {
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x71c; (void)audit_off_0;
+
+  physx_rt::ptrSlotSet(mContactDistanceArray, contactDistance);
 }
 
 void physx::PxsContext::setCreateContactStream(bool)
@@ -84,8 +115,13 @@ void physx::PxsContext::setScratchBlock(void*, unsigned int)
 {
 }
 
-void physx::PxsContext::setVisualizationParameter(physx::PxVisualizationParameter::Enum, float)
+// 与 getVisualizationParameter 同一个槽位, 写入入参位模式.
+// ---- setVisualizationParameter @ 0x012fd5dc
+void physx::PxsContext::setVisualizationParameter(physx::PxVisualizationParameter::Enum param, float value)
 {
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x408; (void)audit_off_0;
+
+  mVisualizationParams[param] = value;
 }
 
 void physx::PxsContext::shiftOrigin(physx::PxVec3 const&)

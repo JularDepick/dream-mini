@@ -10,18 +10,22 @@ Ogre::Downloader::~Downloader()
 {
 }
 
-undefined4 Ogre::Downloader::OnWriteCallBack(unsigned int)
+// ---- OnWriteCallBack @ 0x0084da24
+undefined4 Ogre::Downloader::OnWriteCallBack(unsigned int a1)
 {
-  return (undefined4)0;
+  return 0;
 }
 
-undefined4 Ogre::Downloader::OnProgressCallBack(double, double)
+// ---- OnProgressCallBack @ 0x00ec001c
+undefined4 Ogre::Downloader::OnProgressCallBack(double a1, double a2)
 {
-  return (undefined4)0;
+  return 0;
 }
 
+// ---- AbortDownload @ 0x00ec0f38
 void Ogre::Downloader::AbortDownload()
 {
+  this->f0160_u8 = 1;
 }
 
 void Ogre::Downloader::BlockDownload(char const*, char const*)
@@ -49,9 +53,10 @@ void Ogre::Downloader::ContinueDownload()
 {
 }
 
+// ---- GetCurrentSize @ 0x00ec0eb4
 undefined4 Ogre::Downloader::GetCurrentSize()
 {
-  return (undefined4)0;
+  return this->f014c_u32;
 }
 
 int Ogre::Downloader::GetDownloadMemory()
@@ -59,9 +64,10 @@ int Ogre::Downloader::GetDownloadMemory()
   return (int)0;
 }
 
+// ---- GetDownloadSize @ 0x00ec0e68
 undefined4 Ogre::Downloader::GetDownloadSize()
 {
-  return (undefined4)0;
+  return this->f014c_u32;
 }
 
 undefined8 Ogre::Downloader::GetDownloadSpeed()
@@ -69,9 +75,10 @@ undefined8 Ogre::Downloader::GetDownloadSpeed()
   return (undefined8)0;
 }
 
+// ---- GetTotalSize @ 0x00ec0ebc
 undefined4 Ogre::Downloader::GetTotalSize()
 {
-  return (undefined4)0;
+  return this->f0148_u32;
 }
 
 void Ogre::Downloader::InitCurl()

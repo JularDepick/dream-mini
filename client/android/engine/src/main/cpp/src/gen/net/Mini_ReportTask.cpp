@@ -133,8 +133,11 @@ void Mini::ReportTask::InitCurl()
 // ---- OnProgress @ 00f9b658
 undefined4 Mini::ReportTask::OnProgress(double f1, double f2, double f3, double f4)
 {
-  if (((uint32_t)__unres()) != ((uint32_t)__unres())) {
-  __unres();
+  extern uint32_t iRam01bba174;
+  typedef undefined4 (*ProgressFn)(double, double, double, double, double, double);
+  uint32_t handler = __nf<uint32_t>(this, 0x4);
+  if (handler != iRam01bba174) {
+    reinterpret_cast<ProgressFn>(static_cast<uintptr_t>(handler))(0, f1, f2, f3, f4, 0);
   }
   return 0;
 }

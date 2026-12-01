@@ -47,7 +47,8 @@ public:
   unsigned int mSceneRef;        // +0x08 指针槽; getScene/getAPIScene 取槽值再减 0x10
   unsigned int mState;           // +0x0c 高 2 位是场景挂接状态 (1/2 表示已挂)
   unsigned int mUnk0010;         // +0x10
-  unsigned int mUnk0014[2];      // +0x14..+0x1b
+  unsigned int mUnk0014;         // +0x14
+  unsigned int mTimestamp;       // +0x18 preExportDataReset 唯一写入点, 序列化前复位为 0xffffffff
   unsigned int mMaxNbActors;     // +0x1c
   unsigned char mSelfCollision;  // +0x20
   unsigned char mUnk0021[3];     // +0x21..+0x23

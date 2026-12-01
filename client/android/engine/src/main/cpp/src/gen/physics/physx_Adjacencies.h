@@ -20,8 +20,10 @@ public:
   void GetBoundaryVertices(unsigned int, bool*, _cg_tmpl_physx_Gu_TriangleT_unsigned_int_const);  // 0x011adbac
   int Load(physx::PxInputStream&);  // 0x011aded8
   bool MakeLastRef(physx::AdjTriangle&, unsigned int, _cg_tmpl_physx_Gu_TriangleT_unsigned_int);  // 0x011adda4
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
+  // ---- 字段 (原库 32 位逻辑偏移; 本类无 vtable, 64 位下偏移不变) ----
+  unsigned char mUnk0000[0x04];   // +0x00..+0x03 本批未触及
+  unsigned int mEdges;            // +0x04 指针槽 (每顶点 3 条边, 每边 4 字节位域字)
+  unsigned char mUnk0008[0xf8];   // +0x08..+0xff 本批未触及
 };
 }
 

@@ -6,8 +6,19 @@
 #define CODEGEN_CV_ALGORITHMINFO_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include "gen/render/cv_Algorithm.h"
 
 namespace cv {
+
+// AlgorithmInfo+0x00 是 4 字节指针槽, 指向堆上的参数容器(原库
+// cv::sorted_vector<std::string, cv::Param>. ctor @0x018187e8 用 operator new(0x10) 分配后
+// 把指针写回 +0x00, dtor @0x01817620 再按这个指针回收.
+// addParam_ @0x0181e7bc 只读这个槽, 再把它原样当作 sorted_vector::add 的 this
+// 传下去; sorted_vector::add(0x0181e3f0, 972 字节)不在本批范围内, 这里不重写它的体.
+struct AlgorithmInfoParamsSlot
+{
+  unsigned int slot;  // +0x00 容器指针(32 位口径, 只占 4 字节)
+};
 
 class AlgorithmInfo
 {
@@ -16,19 +27,22 @@ public:
   AlgorithmInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, void *);
   ~AlgorithmInfo();
   // ---- non-virtual member functions ----
-  void addParam(cv::Algorithm&, char const*, bool&, bool, void *, void *, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181ea28
-  void addParam(cv::Algorithm&, char const*, cv::Mat&, bool, void *, void *, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181eaac
-  void addParam(cv::Algorithm&, char const*, _cg_tmpl_cv_Ptr_cv_Algorithm, bool, _cg_tmpl_cv_Ptr_cv_Algorithm_cv_Algorithm, _cg_tmpl_void_cv_Algorithm_cv_Ptr_cv_Algorithm_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181eb04
-  void addParam(cv::Algorithm&, char const*, double&, bool, void *, void *, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181ea54
-  void addParam(cv::Algorithm&, char const*, float&, bool, void *, void *, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181eb30
-  void addParam(cv::Algorithm&, char const*, int&, bool, void *, void *, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181e9d0
-  void addParam(cv::Algorithm&, char const*, short&, bool, void *, void *, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181e9fc
-  void addParam(cv::Algorithm&, char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_cv_Algorithm, _cg_tmpl_void_cv_Algorithm_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181ea80
-  void addParam(cv::Algorithm&, char const*, _cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat, bool, _cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat_cv_Algorithm, _cg_tmpl_void_cv_Algorithm_std_vector_cv_Mat_std_allocator_cv_Mat_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181ead8
-  void addParam(cv::Algorithm&, char const*, unsigned char&, bool, void *, void *, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181ebb4
-  void addParam(cv::Algorithm&, char const*, unsigned int&, bool, void *, void *, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181eb5c
-  void addParam(cv::Algorithm&, char const*, unsigned long long&, bool, void *, void *, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181eb88
-  void addParam_(cv::Algorithm&, char const*, int, void*, bool, void *, void *, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181e7bc
+  // 12 个类型化 addParam 都是 44 字节尾跳 addParam_ 的转发体, 只用 tag 区分类型。
+  // 成员函数指针按 32 位 ARM 口径各占两个字, 与 mangled 名逐一对应。
+  void addParam(cv::Algorithm&, char const*, bool&, bool, int (cv::Algorithm::*)(), void (cv::Algorithm::*)(int), _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181ea28 tag 1
+  void addParam(cv::Algorithm&, char const*, cv::Mat&, bool, cv::Mat (cv::Algorithm::*)(), void (cv::Algorithm::*)(cv::Mat const&), _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181eaac tag 4
+  void addParam(cv::Algorithm&, char const*, _cg_tmpl_cv_Ptr_cv_Algorithm, bool, _cg_tmpl_cv_Ptr_cv_Algorithm (cv::Algorithm::*)(), void (cv::Algorithm::*)(_cg_tmpl_cv_Ptr_cv_Algorithm_const), _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181eb04 tag 6
+  void addParam(cv::Algorithm&, char const*, double&, bool, double (cv::Algorithm::*)(), void (cv::Algorithm::*)(double), _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181ea54 tag 2
+  void addParam(cv::Algorithm&, char const*, float&, bool, float (cv::Algorithm::*)(), void (cv::Algorithm::*)(float), _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181eb30 tag 7
+  void addParam(cv::Algorithm&, char const*, int&, bool, int (cv::Algorithm::*)(), void (cv::Algorithm::*)(int), _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181e9d0 tag 0
+  // short 走 int 口径的读写函数指针(mangled 名是 Fiv/Fvi), 与原库一致
+  void addParam(cv::Algorithm&, char const*, short&, bool, int (cv::Algorithm::*)(), void (cv::Algorithm::*)(int), _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181e9fc tag 10
+  void addParam(cv::Algorithm&, char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, bool, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char (cv::Algorithm::*)(), void (cv::Algorithm::*)(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const), _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181ea80 tag 3
+  void addParam(cv::Algorithm&, char const*, _cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat&, bool, _cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat (cv::Algorithm::*)(), void (cv::Algorithm::*)(_cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat const&), _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181ead8 tag 5
+  void addParam(cv::Algorithm&, char const*, unsigned char&, bool, unsigned char (cv::Algorithm::*)(), void (cv::Algorithm::*)(unsigned char), _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181ebb4 tag 11
+  void addParam(cv::Algorithm&, char const*, unsigned int&, bool, unsigned int (cv::Algorithm::*)(), void (cv::Algorithm::*)(unsigned int), _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181eb5c tag 8
+  void addParam(cv::Algorithm&, char const*, unsigned long long&, bool, unsigned long long (cv::Algorithm::*)(), void (cv::Algorithm::*)(unsigned long long), _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181eb88 tag 9
+  void addParam_(cv::Algorithm&, char const*, int, void*, bool, cv::Algorithm::Getter, cv::Algorithm::Setter, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181e7bc
   void get(cv::Algorithm const*, char const*, int, void*);  // 0x0181b7c4
   void getParams(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x01817a0c
   undefined4 name();  // 0x018176ec
@@ -37,8 +51,11 @@ public:
   void read(cv::Algorithm*, cv::FileNode const&);  // 0x0181af20
   void set(cv::Algorithm*, char const*, int, void const*, bool);  // 0x01819270
   void write(cv::Algorithm const*, cv::FileStorage&);  // 0x0181d7f0
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
+  // ---- fields ----
+  // f0000: params -- 证据: addParam_ @0x0181e7bc 读 [this+0x0] 后当 this 传给 add
+  AlgorithmInfoParamsSlot params;
+  // sizeof 未在镜像里取证(原头文件按 0x100 占位), 尾部保持尾随不透明区
+  unsigned char _pad_0004[0xfc];
 };
 }
 

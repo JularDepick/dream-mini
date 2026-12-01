@@ -2,6 +2,7 @@
 // class: RakNet::RakPeer
 #include "gen/net/RakNet_RakPeer.h"
 #include "gen/net/netrt.h"
+#include "gen/net/RakNet_SignaledEvent.h"
 #include "gen/net/RakNet_SimpleMutex.h"
 #include "gen/net/RakNet_SystemAddress.h"
 #include "gen/net/RakNet_ReliabilityLayer.h"
@@ -4720,10 +4721,15 @@ int RakNet::RakPeer::AllocRNS2RecvStruct(char const* p1, unsigned int n2)
 // ---- OnRNS2Recv @ 0101ddc8
 void RakNet::RakPeer::OnRNS2Recv(RakNet::RNS2RecvStruct* p1)
 {
-  int32_t iVar1 = 0;
-  if (((uintptr_t)__nf<uint32_t>(this, 0x3c4) == 0) || (iVar1 = __unres(), iVar1 != 0)) {
-  __unres(((uintptr_t)this),p1);
-  __unres(((uintptr_t)((uintptr_t)this) + 1192));
+  bool (*handler)(RakNet::RNS2RecvStruct*) = reinterpret_cast<bool (*)(RakNet::RNS2RecvStruct*)>(
+      static_cast<uintptr_t>(__nf<uint32_t>(this, 0x3c4)));
+  if (handler == 0 || handler(p1)) {
+    this->PushBufferedPacket(p1);
+    RakNet::SignaledEvent *event =
+        reinterpret_cast<RakNet::SignaledEvent*>(reinterpret_cast<char*>(this) + 0x4a8);
+    uint32_t *mutex = reinterpret_cast<uint32_t*>(event);
+    (void)mutex;
+    __nf<uint8_t>(event, 0x8) = 1;
   }
   return;
 }

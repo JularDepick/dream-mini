@@ -18,6 +18,9 @@ public:
   virtual void write(cv::FileStorage&) const;  // vt[2]
   virtual void read(cv::FileNode const&);  // vt[3]
   virtual undefined4 info() const;  // vt[4]
+  // 原库 typedef: addParam 系族传递的成员函数指针口径, 32 位 ARM 下各占两个字.
+  typedef int (Algorithm::*Getter)() const;
+  typedef void (Algorithm::*Setter)(int);
   // ---- non-virtual member functions ----
   int * _create(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x018177d4
   undefined4 * getAlgorithm(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0181d684

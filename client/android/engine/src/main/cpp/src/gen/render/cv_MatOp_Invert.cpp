@@ -10,9 +10,10 @@ cv::MatOp_Invert::~MatOp_Invert()
 {
 }
 
-undefined4 cv::MatOp_Invert::elementWise(cv::MatExpr const&) const
+// ---- elementWise @ 0x01694ef8
+undefined4 cv::MatOp_Invert::elementWise(cv::MatExpr const& a1) const
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void cv::MatOp_Invert::assign(cv::MatExpr const&, cv::Mat&, int) const

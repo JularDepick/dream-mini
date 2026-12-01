@@ -10,9 +10,10 @@ cv::MatOp_GEMM::~MatOp_GEMM()
 {
 }
 
-undefined4 cv::MatOp_GEMM::elementWise(cv::MatExpr const&) const
+// ---- elementWise @ 0x01694ef0
+undefined4 cv::MatOp_GEMM::elementWise(cv::MatExpr const& a1) const
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void cv::MatOp_GEMM::assign(cv::MatExpr const&, cv::Mat&, int) const

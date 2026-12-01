@@ -14,9 +14,10 @@ cv::Exception::~Exception()
 {
 }
 
-undefined4 cv::Exception::what() const
+// ---- what @ 0x016e20d8
+undefined4 cv::Exception::what() const const
 {
-  return (undefined4)0;
+  return this->f0004_u32;
 }
 
 void cv::Exception::formatMessage()

@@ -22,8 +22,11 @@ void Ogre::TextureRenderGen::onRestoreDevice()
 {
 }
 
+// ---- doRender @ 0x00ef4204
 void Ogre::TextureRenderGen::doRender()
 {
+  // 原库函数体无副作用。
+  return;
 }
 
 

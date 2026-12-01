@@ -14,12 +14,15 @@ class PxVehicleDriveDynData
 public:
   PxVehicleDriveDynData();
   // ---- non-virtual member functions ----
-  undefined4 getAnalogInput(unsigned int);  // 0x013a66ec
+  undefined4 getAnalogInput(unsigned int) const;  // 0x013a66ec (_ZNK 口径)
   undefined4 isValid();  // 0x013a66dc
   void setAnalogInput(unsigned int, float);  // 0x013a66e4
   void setToRestState();  // 0x013a669c
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x60];
+  // ---- 字段 (原库 32 位逻辑偏移; 64 位下物理偏移 = 逻辑 + 4) ----
+  // 16 个模拟输入槽 (0x40 字节); getAnalogInput/setAnalogInput 以 index*4 线性定位.
+  float mAnalogInputs[16];        // +0x00..+0x3f
+  unsigned char mUnk0040[0x20];   // +0x40..+0x5f 本批未触及
+  static_assert(sizeof(float) == 4, "float must be 32-bit");
 };
 }
 

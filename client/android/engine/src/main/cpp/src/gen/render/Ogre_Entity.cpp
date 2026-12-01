@@ -5,6 +5,12 @@
 #include "gen/render/Ogre_FixedString.h"
 #include "gen/render/Ogre_Vector3.h"
 
+namespace {
+inline unsigned int bitsOf(float v) { unsigned int u; __builtin_memcpy(&u, &v, 4); return u; }
+inline float bitsToF(unsigned int v) { float f; __builtin_memcpy(&f, &v, 4); return f; }
+}  // namespace
+
+
 Ogre::Entity::Entity()
 {
 }
@@ -258,14 +264,16 @@ void Ogre::Entity::getBoneData(Ogre::FixedString, Ogre::Vector3&, Ogre::Quaterni
 {
 }
 
+// ---- getBoreder @ 0x00ec1cb8
 undefined4 Ogre::Entity::getBoreder()
 {
-  return (undefined4)0;
+  return this->f01f4_u32;
 }
 
+// ---- getCurAnimID @ 0x00ec2270
 undefined4 Ogre::Entity::getCurAnimID()
 {
-  return (undefined4)0;
+  return this->f01d4_u32;
 }
 
 void Ogre::Entity::getCustomKeyFrame(int, Ogre::FixedString, unsigned int, Ogre::Vector3&, Ogre::Quaternion&, Ogre::Vector3&, bool)
@@ -282,9 +290,10 @@ undefined4 Ogre::Entity::getIthMotion(unsigned int)
   return (undefined4)0;
 }
 
+// ---- getModelPlayRadio @ 0x00ec1e64
 undefined4 Ogre::Entity::getModelPlayRadio()
 {
-  return (undefined4)0;
+  return bitsOf(this->f0204_f32);
 }
 
 int Ogre::Entity::getMotionCount()
@@ -307,9 +316,10 @@ int Ogre::Entity::getNumMotion()
   return (int)0;
 }
 
+// ---- getPostSceneRenderer @ 0x00ec2e8c
 undefined4 Ogre::Entity::getPostSceneRenderer()
 {
-  return (undefined4)0;
+  return this->f01e4_u32;
 }
 
 void Ogre::Entity::getUVMaskSpeed()
@@ -325,14 +335,16 @@ void Ogre::Entity::insertCustomKeyFrame(int, Ogre::FixedString, unsigned int, Og
 {
 }
 
+// ---- isDeadEffectEnabled @ 0x00ec1d2c
 undefined1 Ogre::Entity::isDeadEffectEnabled()
 {
-  return (undefined1)0;
+  return this->f0188_u8;
 }
 
+// ---- isLoading @ 0x00ec32e8
 bool Ogre::Entity::isLoading()
 {
-  return (bool)0;
+  return this->f017c_u32 != 0;
 }
 
 int Ogre::Entity::isMotionPlaying(char const*, int)
@@ -340,9 +352,10 @@ int Ogre::Entity::isMotionPlaying(char const*, int)
   return (int)0;
 }
 
+// ---- isUVMaskEnabled @ 0x00ec1d94
 undefined1 Ogre::Entity::isUVMaskEnabled()
 {
-  return (undefined1)0;
+  return this->f0190_u8;
 }
 
 void Ogre::Entity::load(Ogre::EntityData*)
@@ -456,8 +469,10 @@ void Ogre::Entity::setInstanceData(Ogre::Vector4 const&)
 {
 }
 
-void Ogre::Entity::setModePlayRadio(float)
+// ---- setModePlayRadio @ 0x00ec1e5c
+void Ogre::Entity::setModePlayRadio(float a1)
 {
+  this->f0204_f32 = a1;
 }
 
 void Ogre::Entity::setMotionScale(char const*, Ogre::Vector3 const&)

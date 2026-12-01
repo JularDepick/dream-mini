@@ -92,3 +92,17 @@ extern "C" uint32_t uRam00a538c0 = 0x40a00000u;  // 镜像@0x00a538c0 = 0x40a000
 extern "C" uint32_t uRam00a538c4 = 0x42d00000u;  // 镜像@0x00a538c4 = 0x42d00000
 extern "C" uint32_t uRam00a538dc = 0x41500000u;  // 镜像@0x00a538dc = 0x41500000
 extern "C" uint32_t uRam00a53ad0 = 0x43090000u;  // 镜像@0x00a53ad0 = 0x43090000
+
+// ---- Mini 命名空间内的 .bss 全局槽 (初值不可从镜像读, 按语义置 0 并注明) ----
+// 依据: 真公式 T = u32(镜像@槽) + imm 反解确认目标地址; 三者均落在 PT_LOAD filesz(0x117E43C) 之外,
+// 即 .bss 段, 镜像读到的是加载期清零值. 真实初值由原库静态初始化写入, 待静态初始化批次还原.
+namespace Mini {
+// 0x01bba160: MmkvMgr 的 vtable 槽 (u32(0x00f9a784)+0xf9a774 反解得出)
+uint32_t iRam01bba160 = 0;
+// 0x01bba164: MmkvMgr 单例指针槽 (u32(0x00f9a788)+0xf9a77e 反解得出)
+uint32_t iRam01bba164 = 0;
+// 0x01bba12c: HttpReportMgr 单例指针槽 (u32(0x00f91234)+0xf9122e 反解得出)
+uint32_t iRam01bba12c = 0;
+// 0x01bba174: ReportTask 全局默认进度回调槽 (OnProgress 比较用, .bss 初值 0)
+uint32_t iRam01bba174 = 0;
+}

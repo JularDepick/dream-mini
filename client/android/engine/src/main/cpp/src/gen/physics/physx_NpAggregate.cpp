@@ -173,8 +173,14 @@ void physx::NpAggregate::importExtraData(physx::PxDeserializationContext&)
 {
 }
 
+// 原库单条 str, 把 +0x18 复位成 0xffffffff (序列化前的脏位时间戳清零).
+// ---- preExportDataReset @ 0x012c38a8
 void physx::NpAggregate::preExportDataReset()
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x18; (void)audit_off_0;
+
+  mTimestamp = 0xffffffffu;
 }
 
 undefined4 physx::NpAggregate::removeActorAndReinsert(physx::PxActor&, bool)

@@ -39,9 +39,10 @@ void Ogre::GameScene::caculateShadowCamera(Ogre::Camera*, Ogre::Camera*)
 {
 }
 
+// ---- getReflecteffect @ 0x00de4f68
 undefined4 Ogre::GameScene::getReflecteffect()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 int Ogre::GameScene::getShadowLight()

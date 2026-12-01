@@ -15,12 +15,16 @@ public:
   PxVehicleDrivableSurfaceToTireFrictionPairs();
   // ---- non-virtual member functions ----
   undefined4 * allocate(unsigned int, unsigned int);  // 0x013ce0ec
-  void getTypePairFriction(unsigned int, unsigned int);  // 0x013ce338
+  // 原库以 r0 返回浮点位模式 (软浮点口径); 生成器把返回值判成 void, 这里按反编译体补回 float.
+  float getTypePairFriction(unsigned int, unsigned int) const;  // 0x013ce338 (_ZNK 口径)
   void release();  // 0x013ce294
   void setTypePairFriction(unsigned int, unsigned int, float);  // 0x013ce324
   void setup(unsigned int, unsigned int, physx::PxMaterial const**, physx::PxVehicleDrivableSurfaceType const*);  // 0x013ce19c
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
+  // ---- 字段 (原库 32 位逻辑偏移; 64 位下物理偏移 = 逻辑 + 4) ----
+  unsigned int mFrictionPairs;    // +0x00 指针槽 (float 摩擦系数表, 按 surface*mNbTireTypes+tire 线性化)
+  unsigned char mUnk0004[0x10];   // +0x04..+0x13 本批未触及
+  unsigned int mNbTireTypes;      // +0x14 行跨度: 每个 surface 下的 tire 类型数
+  unsigned char mUnk0018[0xe8];   // +0x18..+0xff 本批未触及
 };
 }
 

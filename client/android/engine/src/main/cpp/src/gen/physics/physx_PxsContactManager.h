@@ -19,8 +19,15 @@ public:
   void resetCachedState();  // 0x012fcce4
   void resetFrictionCachedState();  // 0x012fccf8
   void setCCD(bool);  // 0x012fccc8
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x40];
+  // ---- 字段 (原库 32 位逻辑偏移; 本类无 vtable, 64 位下偏移不变) ----
+  unsigned char mUnk0000[0x08];   // +0x00..+0x07 本批未触及
+  unsigned int mFlags;            // +0x08 位图 (bit1 = CCD 启用, bit2 = CCD 中间态)
+  unsigned char mUnk000c[0x14];   // +0x0c..+0x1f 本批未触及
+  unsigned int mCachedStateWord0; // +0x20 resetCachedState / resetFrictionCachedState 清零
+  unsigned int mCachedStateWord1; // +0x24 同上
+  unsigned char mUnk0028[0x02];   // +0x28..+0x29 本批未触及
+  unsigned char mCachedStateFlag; // +0x2a 同上清零
+  unsigned char mUnk002b[0x15];   // +0x2b..+0x3f 本批未触及
 };
 }
 

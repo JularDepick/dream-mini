@@ -39,8 +39,11 @@ void Ogre::Footprints::update(unsigned int)
 {
 }
 
-void Ogre::Footprints::resetUpdate(bool, unsigned int)
+// ---- resetUpdate @ 0x00ecc9a8
+void Ogre::Footprints::resetUpdate(bool a1, unsigned int a2)
 {
+  // 原库函数体无副作用。
+  return;
 }
 
 

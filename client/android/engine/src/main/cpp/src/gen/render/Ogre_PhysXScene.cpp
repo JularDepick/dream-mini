@@ -172,9 +172,10 @@ undefined4 Ogre::PhysXScene::GetGravity()
   return (undefined4)0;
 }
 
+// ---- GetNeedUpdateState @ 0x00b1c0e8
 undefined1 Ogre::PhysXScene::GetNeedUpdateState()
 {
-  return (undefined1)0;
+  return this->f0004_u8;
 }
 
 int Ogre::PhysXScene::GetVehicleManager()
@@ -182,9 +183,10 @@ int Ogre::PhysXScene::GetVehicleManager()
   return (int)0;
 }
 
+// ---- IsCCDEnabled @ 0x00b1c0ec
 undefined1 Ogre::PhysXScene::IsCCDEnabled()
 {
-  return (undefined1)0;
+  return this->f0074_u8;
 }
 
 void Ogre::PhysXScene::ResetRigidDynamicVehicle(Ogre::Vector3 const&, Ogre::Quaternion const&, physx::PxVehicleWheels*)
@@ -203,8 +205,10 @@ void Ogre::PhysXScene::SetGravity(float)
 {
 }
 
-void Ogre::PhysXScene::SetNeedUpdateState(bool)
+// ---- SetNeedUpdateState @ 0x00b1c0e4
+void Ogre::PhysXScene::SetNeedUpdateState(bool a1)
 {
+  this->f0004_u8 = a1;
 }
 
 void Ogre::PhysXScene::UpdateArticulationJoint(float)

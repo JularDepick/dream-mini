@@ -2,6 +2,14 @@
 // class: physx::Adjacencies
 #include "gen/physics/physx_Adjacencies.h"
 
+#include "gen/physics/physx_ptr_slot.h"
+
+#include <stddef.h>
+#include <stdint.h>
+
+static_assert(sizeof(physx::Adjacencies) == 0x100, "Adjacencies size");
+static_assert(offsetof(physx::Adjacencies, mEdges) == 0x04, "mEdges");
+
 physx::Adjacencies::Adjacencies()
 {
 }
@@ -10,8 +18,23 @@ physx::Adjacencies::~Adjacencies()
 {
 }
 
-void physx::Adjacencies::AssignNewEdgeCode(unsigned int, unsigned char)
+// 边引用 = (索引 29 位 | 顶点槽 2 位): 低 29 位选边 (乘 12 = 3 个字), 高 2 位选该边的 3 个顶点槽之一;
+// 只改该字的高 2 位 (边的对外码), 低 30 位原样保留. 索引全 1 是哨兵, 直接返回.
+// ---- AssignNewEdgeCode @ 0x011add70
+void physx::Adjacencies::AssignNewEdgeCode(unsigned int edgeRef, unsigned char code)
 {
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
+
+  const unsigned int index = edgeRef & 0x1fffffffu;
+  if (index == 0x1fffffffu)
+  {
+    return;
+  }
+
+  unsigned int* words = static_cast<unsigned int*>(physx_rt::ptrSlotGet(mEdges));
+  unsigned int* word = words + index * 3 + (edgeRef >> 30);
+  *word = (*word & 0x1fffffffu) | (static_cast<unsigned int>(code) << 30);
 }
 
 int physx::Adjacencies::ComputeNbBoundaryEdges()

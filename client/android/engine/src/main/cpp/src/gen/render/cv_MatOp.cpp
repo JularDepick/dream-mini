@@ -10,9 +10,10 @@ cv::MatOp::~MatOp()
 {
 }
 
-undefined4 cv::MatOp::elementWise(cv::MatExpr const&) const
+// ---- elementWise @ 0x01694f14
+undefined4 cv::MatOp::elementWise(cv::MatExpr const& a1) const
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void cv::MatOp::roi(cv::MatExpr const&, cv::Range const&, cv::Range const&, cv::MatExpr&) const

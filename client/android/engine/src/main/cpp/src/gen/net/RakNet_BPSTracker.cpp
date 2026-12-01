@@ -60,19 +60,19 @@ undefined8 RakNet::BPSTracker::GetTotal1(void* self)
 }
 
 // ---- Reset @ 01024bb8
-void RakNet::BPSTracker::Reset(void* self, char const* p1, unsigned int n2)
+void RakNet::BPSTracker::Reset(void* self, char const*, unsigned int)
 {
-// 编译降级: __nf<uint32_t>(this, 0x8) = 0;
-// 编译降级: __nf<uint32_t>(this, 0xc) = 0;
-// 编译降级: __nf<uint32_t>(this, 0x0) = (uint32_t)(0);
-// 编译降级: __nf<uint32_t>(this, 0x4) = 0;
-if (0) {
-if (0) {
-// 编译降级: __unres(__nf<uint32_t>(this, 0x10));
-// 编译降级: __nf<uint32_t>(this, 0x1c) = 0;
-  }
-// 编译降级: __nf<uint32_t>(this, 0x14) = 0;
-// 编译降级: __nf<uint32_t>(this, 0x18) = 0;
+  __nf<uint32_t>(self, 0x8) = 0;
+  __nf<uint32_t>(self, 0xc) = 0;
+  __nf<uint64_t>(self, 0x0) = 0;
+  uint32_t count = __nf<uint32_t>(self, 0x1c);
+  if (count != 0) {
+    if (count > 0x20) {
+      ClearExpired1(self, __nf<uint32_t>(self, 0x10));
+      __nf<uint32_t>(self, 0x1c) = 0;
+    }
+    __nf<uint32_t>(self, 0x14) = 0;
+    __nf<uint32_t>(self, 0x18) = 0;
   }
   return;
 }

@@ -16,8 +16,10 @@ public:
   // ---- non-virtual member functions ----
   int * allocate(unsigned int);  // 0x013ac9f0
   undefined4 getAllocator();  // 0x013aabb8
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x50];
+  // ---- 字段 (原库 32 位逻辑偏移; 本类无 vtable, 64 位下偏移不变) ----
+  unsigned char mUnk0000[0x04];   // +0x00..+0x03 本批未触及
+  unsigned int mAllocator;        // +0x04 指针槽 (shdfnd::Allocator 回调)
+  unsigned char mUnk0008[0x48];   // +0x08..+0x4f 本批未触及
 };
 }
 

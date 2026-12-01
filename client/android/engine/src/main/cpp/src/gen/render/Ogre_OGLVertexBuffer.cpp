@@ -22,8 +22,11 @@ void Ogre::OGLVertexBuffer::updateData(void const*, unsigned int, unsigned int)
 {
 }
 
+// ---- onLostDevice @ 0x00f868e8
 void Ogre::OGLVertexBuffer::onLostDevice()
 {
+  // 原库函数体无副作用。
+  return;
 }
 
 undefined4 Ogre::OGLVertexBuffer::onResetDevice()

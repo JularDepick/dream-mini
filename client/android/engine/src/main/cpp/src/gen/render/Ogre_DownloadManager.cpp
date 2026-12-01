@@ -15,8 +15,11 @@ byte Ogre::DownloadManager::run(int)
   return (byte)0;
 }
 
+// ---- release @ 0x00ebe3f0
 void Ogre::DownloadManager::release()
 {
+  // 原库函数体无副作用。
+  return;
 }
 
 void Ogre::DownloadManager::BreakAllLoad()

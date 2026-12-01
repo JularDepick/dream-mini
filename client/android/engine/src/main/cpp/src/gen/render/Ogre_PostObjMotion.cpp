@@ -13,8 +13,10 @@ Ogre::PostObjMotion::~PostObjMotion()
 {
 }
 
-void Ogre::PostObjMotion::InitObject(Ogre::Entity*)
+// ---- InitObject @ 0x00eca508
+void Ogre::PostObjMotion::InitObject(Ogre::Entity* a1)
 {
+  this->f0004_u32 = 0;
 }
 
 void Ogre::PostObjMotion::StartObject(Ogre::Entity*)

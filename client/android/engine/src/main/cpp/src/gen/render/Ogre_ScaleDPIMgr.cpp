@@ -28,22 +28,26 @@ int Ogre::ScaleDPIMgr::getNOScaleFullScreenOrthoMatrix()
   return (int)0;
 }
 
+// ---- isDPIChanged @ 0x00e5222c
 undefined1 Ogre::ScaleDPIMgr::isDPIChanged()
 {
-  return (undefined1)0;
+  return this->f0004_u8;
 }
 
+// ---- isScaleDPIEnable @ 0x00e52230
 undefined1 Ogre::ScaleDPIMgr::isScaleDPIEnable()
 {
-  return (undefined1)0;
+  return this->f0006_u8;
 }
 
 void Ogre::ScaleDPIMgr::setDPIScale(float)
 {
 }
 
-void Ogre::ScaleDPIMgr::setViewPointSacleEnable(bool)
+// ---- setViewPointSacleEnable @ 0x00e52270
+void Ogre::ScaleDPIMgr::setViewPointSacleEnable(bool a1)
 {
+  this->f0006_u8 = a1;
 }
 
 void Ogre::ScaleDPIMgr::updateDPIState(Ogre::PostEffectMgr*)

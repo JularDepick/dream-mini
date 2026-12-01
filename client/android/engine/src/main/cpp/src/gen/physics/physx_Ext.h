@@ -12,15 +12,17 @@ void computeBoxInertiaTensor(physx::PxVec3&, float, float, float, float);  // 0x
 void computeBoxMass(physx::PxVec3 const&, float);  // 0x0142ddf0
 void computeCapsuleDensity(float, float, float);  // 0x0142e154
 void computeCapsuleMass(float, float, float);  // 0x0142e0c8
-void computeConeDensity(float, float, float);  // 0x0142e22c
-void computeConeMass(float, float, float);  // 0x0142e1e0
-void computeCylinderDensity(float, float, float);  // 0x0142e074
-void computeCylinderMass(float, float, float);  // 0x0142e020
+/* 密度/质量计算族的返回值: 原库以 r0 承载浮点位模式 (软浮点口径), 生成器判成 void.
+ * 本批已按反编译体补回 float 的三个入参族: cone/cylinder/sphere 的 density 与 mass. */
+float computeConeDensity(float, float, float);  // 0x0142e22c
+float computeConeMass(float, float, float);  // 0x0142e1e0
+float computeCylinderDensity(float, float, float);  // 0x0142e074
+float computeCylinderMass(float, float, float);  // 0x0142e020
 void computeEllipsoidDensity(physx::PxVec3 const&, float);  // 0x0142df8c
 void computeEllipsoidMass(physx::PxVec3 const&, float);  // 0x0142def8
-void computeSphereDensity(float, float);  // 0x0142ddb0
+float computeSphereDensity(float, float);  // 0x0142ddb0
 void computeSphereInertiaTensor(physx::PxVec3&, float, float, bool);  // 0x0142e318
-void computeSphereMass(float, float);  // 0x0142dd70
+float computeSphereMass(float, float);  // 0x0142dd70
 }
 }
 

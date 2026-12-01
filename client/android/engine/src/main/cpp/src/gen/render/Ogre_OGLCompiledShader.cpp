@@ -24,9 +24,10 @@ void Ogre::OGLCompiledShader::compileCode(_cg_ns_Ogre_MaterialTemplate*, Ogre::C
 {
 }
 
+// ---- onCreate @ 0x00f88870
 undefined4 Ogre::OGLCompiledShader::onCreate()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void Ogre::OGLCompiledShader::onLostDevice()

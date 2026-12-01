@@ -2,6 +2,15 @@
 // class: physx::PxcNpMemBlockPool
 #include "gen/physics/physx_PxcNpMemBlockPool.h"
 
+#include <stddef.h>
+#include <stdint.h>
+
+static_assert(sizeof(physx::PxcNpMemBlockPool) == 0xc0, "PxcNpMemBlockPool size");
+static_assert(offsetof(physx::PxcNpMemBlockPool, mUsedBlockCount) == 0x98, "mUsedBlockCount");
+static_assert(offsetof(physx::PxcNpMemBlockPool, mMaxUsedBlockCount) == 0x9c, "mMaxUsedBlockCount");
+static_assert(offsetof(physx::PxcNpMemBlockPool, mPeakConstraintBlockCount) == 0xac,
+              "mPeakConstraintBlockCount");
+
 physx::PxcNpMemBlockPool::PxcNpMemBlockPool()
 {
 }
@@ -52,19 +61,32 @@ void physx::PxcNpMemBlockPool::flushUnused()
 {
 }
 
-undefined4 physx::PxcNpMemBlockPool::getMaxUsedBlockCount()
+// 原库单条 ldr, 直读 +0x9c, 不取锁.
+// ---- getMaxUsedBlockCount @ 0x012ef844
+undefined4 physx::PxcNpMemBlockPool::getMaxUsedBlockCount() const
 {
-  return (undefined4)0;
+  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x9c; (void)audit_off_0;
+
+  return mMaxUsedBlockCount;
 }
 
-undefined4 physx::PxcNpMemBlockPool::getPeakConstraintBlockCount()
+// 原库单条 ldr, 直读 +0xac.
+// ---- getPeakConstraintBlockCount @ 0x012ef84c
+undefined4 physx::PxcNpMemBlockPool::getPeakConstraintBlockCount() const
 {
-  return (undefined4)0;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xac; (void)audit_off_0;
+
+  return mPeakConstraintBlockCount;
 }
 
-undefined4 physx::PxcNpMemBlockPool::getUsedBlockCount()
+// 原库单条 ldr, 直读 +0x98.
+// ---- getUsedBlockCount @ 0x012ef83c
+undefined4 physx::PxcNpMemBlockPool::getUsedBlockCount() const
 {
-  return (undefined4)0;
+  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x98; (void)audit_off_0;
+
+  return mUsedBlockCount;
 }
 
 void physx::PxcNpMemBlockPool::init(unsigned int, unsigned int)

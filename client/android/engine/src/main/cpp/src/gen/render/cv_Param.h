@@ -13,7 +13,8 @@ class Param
 {
 public:
   Param();
-  Param(int, bool, int, void *, void *, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);
+  // 与 0x018175c0 的 mangled 名一致: Param(int, bool, int, int (Algorithm::*)() const, void (Algorithm::*)(int), String const&)
+  Param(int, bool, int, int (cv::Algorithm::*)() const, void (cv::Algorithm::*)(int), _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[2];
   unsigned char f0002_u8;  // certain

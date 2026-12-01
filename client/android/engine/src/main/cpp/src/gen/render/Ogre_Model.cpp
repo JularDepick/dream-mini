@@ -348,8 +348,10 @@ void Ogre::Model::setAvatarTexture(Ogre::FixedString const&, Ogre::Texture*, int
 {
 }
 
-void Ogre::Model::setCanUseStaticLight(bool)
+// ---- setCanUseStaticLight @ 0x00ed22d8
+void Ogre::Model::setCanUseStaticLight(bool a1)
 {
+  this->f023c_u8 = a1;
 }
 
 void Ogre::Model::setCustomBone(Ogre::FixedString, Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const&)

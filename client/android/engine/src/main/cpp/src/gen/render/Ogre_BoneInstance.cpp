@@ -2,6 +2,12 @@
 // class: Ogre::BoneInstance
 #include "gen/render/Ogre_BoneInstance.h"
 
+namespace {
+inline unsigned int bitsOf(float v) { unsigned int u; __builtin_memcpy(&u, &v, 4); return u; }
+inline float bitsToF(unsigned int v) { float f; __builtin_memcpy(&f, &v, 4); return f; }
+}  // namespace
+
+
 Ogre::BoneInstance::BoneInstance()
 {
 }
@@ -19,8 +25,12 @@ undefined4 Ogre::BoneInstance::getParentID()
   return (undefined4)0;
 }
 
+// ---- resetCache @ 0x00ee6c30
 void Ogre::BoneInstance::resetCache()
 {
+  this->f0030_f32 = bitsToF(0);
+  this->f0034_u32 = 0xffffffff;
+  this->f0078_u8 = 0;
 }
 
 static_assert(sizeof(Ogre::Ogre_BoneInstance_layout32) == 124, "sizeof mismatch for Ogre::BoneInstance");

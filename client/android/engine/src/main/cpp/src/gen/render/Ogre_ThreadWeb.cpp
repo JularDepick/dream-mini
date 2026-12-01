@@ -10,9 +10,10 @@ Ogre::ThreadWeb::~ThreadWeb()
 {
 }
 
+// ---- getDefaultWaitTime @ 0x0104088c
 undefined4 Ogre::ThreadWeb::getDefaultWaitTime()
 {
-  return (undefined4)0;
+  return 0x14;
 }
 
 undefined4 Ogre::ThreadWeb::_run()

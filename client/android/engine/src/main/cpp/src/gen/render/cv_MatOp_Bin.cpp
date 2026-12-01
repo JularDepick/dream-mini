@@ -10,9 +10,10 @@ cv::MatOp_Bin::~MatOp_Bin()
 {
 }
 
-undefined4 cv::MatOp_Bin::elementWise(cv::MatExpr const&) const
+// ---- elementWise @ 0x01694ee0
+undefined4 cv::MatOp_Bin::elementWise(cv::MatExpr const& a1) const
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void cv::MatOp_Bin::assign(cv::MatExpr const&, cv::Mat&, int) const

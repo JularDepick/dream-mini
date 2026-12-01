@@ -4,6 +4,12 @@
 #include "gen/render/Ogre_RuntimeClass.h"
 #include "gen/render/Ogre_Vector3.h"
 
+namespace {
+inline unsigned int bitsOf(float v) { unsigned int u; __builtin_memcpy(&u, &v, 4); return u; }
+inline float bitsToF(unsigned int v) { float f; __builtin_memcpy(&f, &v, 4); return f; }
+}  // namespace
+
+
 Ogre::Text3D::Text3D()
 {
 }
@@ -60,8 +66,10 @@ void Ogre::Text3D::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 
 
 
-void Ogre::Text3D::addNameTexId(int)
+// ---- addNameTexId @ 0x00ee9244
+void Ogre::Text3D::addNameTexId(int a1)
 {
+  this->f016c_u32 = a1 + this->f016c_u32;
 }
 
 // ---- newObject @ 00ee8ef8
@@ -82,52 +90,74 @@ void Ogre::Text3D::renderProgress()
 {
 }
 
-void Ogre::Text3D::setDescVisible(bool)
+// ---- setDescVisible @ 0x00ee9234
+void Ogre::Text3D::setDescVisible(bool a1)
 {
+  this->f0169_u8 = a1;
 }
 
-void Ogre::Text3D::setDialogShow(bool)
+// ---- setDialogShow @ 0x00ee9224
+void Ogre::Text3D::setDialogShow(bool a1)
 {
+  this->f016a_u8 = a1;
 }
 
-void Ogre::Text3D::setNameTexId(int)
+// ---- setNameTexId @ 0x00ee923c
+void Ogre::Text3D::setNameTexId(int a1)
 {
+  this->f016c_u32 = a1;
 }
 
-void Ogre::Text3D::setProgressBarOffset(float, float)
+// ---- setProgressBarOffset @ 0x00ee9280
+void Ogre::Text3D::setProgressBarOffset(float a1, float a2)
 {
+  this->f0194_f32 = a1;
+  this->f0198_f32 = a2;
 }
 
-void Ogre::Text3D::setProgressBarScale(float, float)
+// ---- setProgressBarScale @ 0x00ee92a0
+void Ogre::Text3D::setProgressBarScale(float a1, float a2)
 {
+  this->f01a4_f32 = a1;
+  this->f01a8_f32 = a2;
 }
 
 void Ogre::Text3D::setProgressIcon(void*, int, int)
 {
 }
 
-void Ogre::Text3D::setProgressOffset(float, float)
+// ---- setProgressOffset @ 0x00ee9270
+void Ogre::Text3D::setProgressOffset(float a1, float a2)
 {
+  this->f018c_f32 = a1;
+  this->f0190_f32 = a2;
 }
 
-void Ogre::Text3D::setProgressScale(float, float)
+// ---- setProgressScale @ 0x00ee9290
+void Ogre::Text3D::setProgressScale(float a1, float a2)
 {
+  this->f019c_u32 = bitsOf(a1);
+  this->f01a0_u32 = bitsOf(a2);
 }
 
 void Ogre::Text3D::setProgressValue(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
 {
 }
 
-void Ogre::Text3D::setProgressVisible(bool)
+// ---- setProgressVisible @ 0x00ee9254
+void Ogre::Text3D::setProgressVisible(bool a1)
 {
+  this->f0178_u8 = a1;
 }
 
 void Ogre::Text3D::setTextColor(int, int, int)
 {
 }
 
-void Ogre::Text3D::setVisible(bool)
+// ---- setVisible @ 0x00ee922c
+void Ogre::Text3D::setVisible(bool a1)
 {
+  this->f0168_u8 = a1;
 }
 
 Ogre::RuntimeClass Ogre::Text3D::m_RTTI("Text3D", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::Text3D::newObject);

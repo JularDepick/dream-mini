@@ -31,9 +31,10 @@ void Ogre::PhysXManager::FrameMove(float)
 {
 }
 
+// ---- GetDispatcher @ 0x00b1d174
 undefined4 Ogre::PhysXManager::GetDispatcher()
 {
-  return (undefined4)0;
+  return this->f0018_u32;
 }
 
 undefined4 Ogre::PhysXManager::GetPhysXScene(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
@@ -41,14 +42,16 @@ undefined4 Ogre::PhysXManager::GetPhysXScene(_cg_tmpl_std_basic_string_char_std_
   return (undefined4)0;
 }
 
+// ---- GetPxCooking @ 0x00b1cc1c
 undefined4 Ogre::PhysXManager::GetPxCooking()
 {
-  return (undefined4)0;
+  return this->f0034_u32;
 }
 
+// ---- GetPxPhysics @ 0x00b1cd4c
 undefined4 Ogre::PhysXManager::GetPxPhysics()
 {
-  return (undefined4)0;
+  return this->f0014_u32;
 }
 
 undefined4 Ogre::PhysXManager::Init()

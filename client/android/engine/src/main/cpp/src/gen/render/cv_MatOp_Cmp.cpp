@@ -10,9 +10,10 @@ cv::MatOp_Cmp::~MatOp_Cmp()
 {
 }
 
-undefined4 cv::MatOp_Cmp::elementWise(cv::MatExpr const&) const
+// ---- elementWise @ 0x01694ee8
+undefined4 cv::MatOp_Cmp::elementWise(cv::MatExpr const& a1) const
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void cv::MatOp_Cmp::assign(cv::MatExpr const&, cv::Mat&, int) const

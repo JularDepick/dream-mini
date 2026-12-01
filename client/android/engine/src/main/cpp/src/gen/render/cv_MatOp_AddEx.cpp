@@ -10,9 +10,10 @@ cv::MatOp_AddEx::~MatOp_AddEx()
 {
 }
 
-undefined4 cv::MatOp_AddEx::elementWise(cv::MatExpr const&) const
+// ---- elementWise @ 0x01694ed8
+undefined4 cv::MatOp_AddEx::elementWise(cv::MatExpr const& a1) const
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void cv::MatOp_AddEx::assign(cv::MatExpr const&, cv::Mat&, int) const

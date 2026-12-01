@@ -25,9 +25,9 @@ public:
   void acquireFrictionBlock();  // 0x012f01b0
   void acquireNpCacheBlock();  // 0x012f01e4
   void flushUnused();  // 0x012ef930
-  undefined4 getMaxUsedBlockCount();  // 0x012ef844
-  undefined4 getPeakConstraintBlockCount();  // 0x012ef84c
-  undefined4 getUsedBlockCount();  // 0x012ef83c
+  undefined4 getMaxUsedBlockCount() const;  // 0x012ef844 (_ZNK 口径)
+  undefined4 getPeakConstraintBlockCount() const;  // 0x012ef84c (_ZNK 口径)
+  undefined4 getUsedBlockCount() const;  // 0x012ef83c (_ZNK 口径)
   void init(unsigned int, unsigned int);  // 0x012f082c
   void release(_cg_tmpl_physx_shdfnd_Array_physx_PxcNpMemBlock_physx_shdfnd_ReflectionAllocator_physx_PxcNpMemBlock, unsigned int*);  // 0x012f0218
   void releaseConstraintBlocks(_cg_tmpl_physx_shdfnd_Array_physx_PxcNpMemBlock_physx_shdfnd_ReflectionAllocator_physx_PxcNpMemBlock);  // 0x012f057c
@@ -37,8 +37,13 @@ public:
   void setBlockCount(unsigned int);  // 0x012efc78
   void swapFrictionStreams();  // 0x012f0320
   void swapNpCacheStreams();  // 0x012f0354
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0xc0];
+  // ---- 字段 (原库 32 位逻辑偏移; 本类无 vtable, 64 位下偏移不变) ----
+  unsigned char mUnk0000[0x98];          // +0x00..+0x97 本批未触及
+  unsigned int mUsedBlockCount;          // +0x98 getUsedBlockCount 唯一读取点
+  unsigned int mMaxUsedBlockCount;       // +0x9c getMaxUsedBlockCount 唯一读取点
+  unsigned char mUnk00a0[0x0c];          // +0xa0..+0xab 本批未触及
+  unsigned int mPeakConstraintBlockCount;  // +0xac getPeakConstraintBlockCount 唯一读取点
+  unsigned char mUnk00b0[0x10];          // +0xb0..+0xbf 本批未触及
 };
 }
 
