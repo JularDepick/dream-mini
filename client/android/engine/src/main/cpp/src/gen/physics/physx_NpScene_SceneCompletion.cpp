@@ -42,6 +42,6 @@ void physx::NpScene::SceneCompletion::runInternal()
 {
 }
 
-static_assert(sizeof(physx::NpScene::physx_NpScene_SceneCompletion_layout32) == 32, "sizeof mismatch for physx::NpScene::SceneCompletion");
-static_assert(offsetof(physx::NpScene::physx_NpScene_SceneCompletion_layout32, f0014_ptr) == 20, "offset mismatch");
-static_assert(offsetof(physx::NpScene::physx_NpScene_SceneCompletion_layout32, f001c_ptr) == 28, "offset mismatch");
+static_assert(sizeof(physx::physx_NpScene_SceneCompletion_layout32) == 32, "sizeof mismatch for physx::NpScene::SceneCompletion");
+static_assert(offsetof(physx::physx_NpScene_SceneCompletion_layout32, f0014_ptr) == 20, "offset mismatch");
+static_assert(offsetof(physx::physx_NpScene_SceneCompletion_layout32, f001c_ptr) == 28, "offset mismatch");

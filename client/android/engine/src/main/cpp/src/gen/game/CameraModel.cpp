@@ -124,7 +124,7 @@ void CameraModel::showMoveDir(bool arg1)
 {
   if ((((int32_t)f0028_ptr) != 0))
   {
-    (*(uint8_t *)((char *)(uintptr_t)f0028_ptr + 0xc3)) = arg1;
+    (*(uint8_t *)((char *)rbGetPtrSlot(f0028_ptr) + 0xc3)) = arg1;
   }
   return;
 }

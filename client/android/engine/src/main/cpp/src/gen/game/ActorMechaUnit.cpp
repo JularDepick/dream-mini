@@ -168,7 +168,7 @@ void ActorMechaUnit::setRotSpeed(float arg1)
 {
   if ((((int32_t)f00a8_ptr) != 0))
   {
-    (*(uint32_t *)((char *)(uintptr_t)f00a8_ptr + 0x140)) = rb_fb(arg1);
+    (*(uint32_t *)((char *)rbGetPtrSlot(f00a8_ptr) + 0x140)) = rb_fb(arg1);
   }
   return;
 }

@@ -362,7 +362,7 @@ void ActorBody::lerpRotateTo(float arg1)
 {
   int32_t iVar1 = 0;
   f01dc_u32 = rb_fb(arg1);
-  iVar1 = (*(int32_t *)((char *)(uintptr_t)f003c_ptr + 0xa8));
+  iVar1 = (*(int32_t *)((char *)rbGetPtrSlot(f003c_ptr) + 0xa8));
   if ((iVar1 != 0))
   {
     f01e4_u32 = 0;
@@ -391,7 +391,7 @@ void ActorBody::onDie()
 // ---- onEnterWorld @ 00cd7180
 void ActorBody::onEnterWorld(World* arg1)
 {
-  f0044_ptr = (uint32_t)(uintptr_t)arg1;
+  rbSetPtrSlot(f0044_ptr, (uintptr_t)arg1);
   f013c_u32 = 0;
   return;
 }
@@ -485,7 +485,7 @@ void ActorBody::resetPos()
 {
   uint32_t uVar1 = 0;
   f0143_u8 = 0;
-  uVar1 = (*(uint32_t *)(((char *)(uintptr_t)f003c_ptr + 0xa8) + 0xc));
+  uVar1 = (*(uint32_t *)(((char *)rbGetPtrSlot(f003c_ptr) + 0xa8) + 0xc));
   f0030_f32 = rb_asf((uint32_t)(uVar1));
   f002c_u32 = uVar1;
   return;

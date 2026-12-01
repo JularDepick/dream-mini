@@ -322,7 +322,7 @@ void AbsBodyAR::setSDKPointsFittingCount(int arg1)
 {
   if ((((int32_t)f0080_u32) != 0))
   {
-    (*(uint32_t *)((char *)(uintptr_t)f0080_u32 + 0x10c)) = arg1;
+    (*(uint32_t *)((char *)rbGetPtrSlot(f0080_u32) + 0x10c)) = arg1;
   }
   return;
 }
@@ -332,7 +332,7 @@ void AbsBodyAR::setSDKPointsFittingMaxRMSE(float arg1)
 {
   if ((((int32_t)f0080_u32) != 0))
   {
-    (*(uint32_t *)((char *)(uintptr_t)f0080_u32 + 0x110)) = rb_fb(arg1);
+    (*(uint32_t *)((char *)rbGetPtrSlot(f0080_u32) + 0x110)) = rb_fb(arg1);
   }
   return;
 }

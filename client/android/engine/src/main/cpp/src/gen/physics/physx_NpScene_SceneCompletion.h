@@ -6,11 +6,11 @@
 #define CODEGEN_PHYSX_NPSCENE_SCENECOMPLETION_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include "gen/physics/physx_NpScene.h"
 
 namespace physx {
-namespace NpScene {
 
-class SceneCompletion
+class NpScene::SceneCompletion
 {
 public:
   SceneCompletion();
@@ -42,7 +42,6 @@ struct physx_NpScene_SceneCompletion_layout32
   unsigned int f001c_ptr;
 };
 #pragma pack(pop)
-}
 
 }
 

@@ -3295,9 +3295,6 @@ namespace physx::IG {
   class SimpleIslandManager;
   class ThirdPassTask;
 }
-namespace physx::NpScene {
-  class SceneCompletion;
-}
 namespace physx::PxConvexMeshCookingResult {
   class Enum;
 }
