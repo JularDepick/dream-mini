@@ -1104,15 +1104,15 @@ WCoord ActorLocoMotion::getIntegerMotion(Ogre::Vector3 const& p1) {
   int iVar3 = (int)__fb((float)(int)__asf(param_3[1]));
   int iVar4 = (int)__fb((float)(int)__asf(param_3[2]));
   uint32_t uVar5 = __fb((float)iVar2);
-  uVar5 = func_0x01884ef8(uVar11, uVar5);
+  uVar5 = __fb(__asf(uVar11) - __asf(uVar5));
   uVar5 = __fb(__asf(uVar5) + __asf(fld_0x88_u32()));
   fld_0x88_u32() = uVar5;
   uVar11 = __fb((float)iVar3);
-  uVar11 = func_0x01884ef8(param_3[1], uVar11);
+  uVar11 = __fb(__asf(param_3[1]) - __asf(uVar11));
   uVar11 = __fb(__asf(uVar11) + __asf(fld_0x8c_u32()));
   fld_0x8c_u32() = uVar11;
   uint32_t uVar6 = __fb((float)iVar4);
-  uVar6 = func_0x01884ef8(param_3[2], uVar6);
+  uVar6 = __fb(__asf(param_3[2]) - __asf(uVar6));
   uVar6 = __fb(__asf(uVar6) + __asf(fld_0x90_u32()));
   int iVar7 = (int)__fb((float)(int)__asf(uVar5));
   int iVar8 = (int)__fb((float)(int)__asf(uVar11));
@@ -1120,11 +1120,11 @@ WCoord ActorLocoMotion::getIntegerMotion(Ogre::Vector3 const& p1) {
   param_1i[1] = iVar3 + iVar8;
   param_1i[0] = iVar2 + iVar7;
   param_1i[2] = iVar4 + iVar9;
-  uVar5 = func_0x01884ef8(uVar5, __fb((float)iVar7));
+  uVar5 = __fb(__asf(uVar5) - __asf(__fb((float)iVar7)));
   fld_0x88_u32() = uVar5;
-  uVar5 = func_0x01884ef8(uVar11, __fb((float)iVar8));
+  uVar5 = __fb(__asf(uVar11) - __asf(__fb((float)iVar8)));
   fld_0x8c_u32() = uVar5;
-  uVar5 = func_0x01884ef8(uVar6, __fb((float)iVar9));
+  uVar5 = __fb(__asf(uVar6) - __asf(__fb((float)iVar9)));
   fld_0x90_u32() = uVar5;
   if ((uint32_t)(iVar2 + iVar7 + 10000) < 20000u) {  // iRam00d04acc = 10000, uRam00d04ad0 = 20000
     param_1i[0] = 0;
@@ -1621,17 +1621,17 @@ void ActorLocoMotion::isInsideOpaqueBlock(WCoord const& p1) {
     float uVar1 = __asf(fld_0x24_u32());
     int iVar2 = (int)a->getEyeHeight();  // 原库虚槽 vt[87]
     float uVar3 = __asf(__fb((float)(int)(uVar12 & 1)));
-    uVar3 = func_0x01884ef8(__fb(uVar3), 0x3f000000u);
+    uVar3 = __fb(__asf(__fb(uVar3)) - __asf(0x3f000000u));
     uVar3 = __fb(__asf(uVar3) * uVar1);
     int iVar4 = (int)__fb((float)(int)(__asf(uVar3) * 0.8f));  // uRam00d06480
     int iVar7 = param_2[0];
     float uVar3b = __asf(__fb((float)(int)((int)uVar12 >> 1 & 1)));
-    uVar3b = func_0x01884ef8(__fb(uVar3b), 0x3f000000u);
+    uVar3b = __fb(__asf(__fb(uVar3b)) - __asf(0x3f000000u));
     uVar3b = __fb(__asf(uVar3b) * 10.0f);  // uRam00d06484
     int iVar5 = (int)__fb((float)(int)__asf(uVar3b));
     int iVar11 = iVar5 + iVar2 + param_2[1];
     float uVar1b = __asf(__fb((float)(int)((int)uVar12 >> 2)));
-    uVar1b = func_0x01884ef8(__fb(uVar1b), 0x3f000000u);
+    uVar1b = __fb(__asf(__fb(uVar1b)) - __asf(0x3f000000u));
     uVar1b = __fb(__asf(uVar1b) * uVar1);
     int iVar2b = (int)__fb((float)(int)(__asf(uVar1b) * 0.8f));
     int iVar8 = param_2[2];
@@ -1674,18 +1674,18 @@ void ActorLocoMotion::isInsideOpaqueBlock() {
     float uVar1 = __asf(fld_0x24_u32());
     int iVar2b = (int)piVar8->getEyeHeight();  // 原库虚槽 vt[87]
     float uVar3 = __asf(__fb((float)(int)(uVar10 & 1)));
-    uVar3 = func_0x01884ef8(__fb(uVar3), 0x3f000000u);
+    uVar3 = __fb(__asf(__fb(uVar3)) - __asf(0x3f000000u));
     uVar3 = __fb(__asf(uVar3) * uVar1);
     int iVar4 = (int)__fb((float)(int)(__asf(uVar3) * 0.8f));  // uRam00d06600
     iVar4 = iVar4 + fld_0x3c_i32();
     float uVar3b = __asf(__fb((float)(int)((int)uVar10 >> 1 & 1)));
-    uVar3b = func_0x01884ef8(__fb(uVar3b), 0x3f000000u);
+    uVar3b = __fb(__asf(__fb(uVar3b)) - __asf(0x3f000000u));
     uVar3b = __fb(__asf(uVar3b) * 10.0f);  // uRam00d06604
     uVar3b = __fb(__asf(uVar3b) * uStack_3c);
     int iVar5 = (int)__fb((float)(int)__asf(uVar3b));
     int iVar9 = iVar5 + iVar2b + fld_0x40_i32();
     float uVar1b = __asf(__fb((float)(int)((int)uVar10 >> 2)));
-    uVar1b = func_0x01884ef8(__fb(uVar1b), 0x3f000000u);
+    uVar1b = __fb(__asf(__fb(uVar1b)) - __asf(0x3f000000u));
     uVar1b = __fb(__asf(uVar1b) * uVar1);
     int iVar2c = (int)__fb((float)(int)(__asf(uVar1b) * 0.8f));
     iVar2c = fld_0x44_i32() + iVar2c;
@@ -1822,7 +1822,7 @@ bool ActorLocoMotion::isInsideNoOxygenBlock() {
       if (iVar2c < 8) {
         uint32_t uVar5 = __fb((float)(iVar2c + 1));
         uVar5 = __fb(__asf(uVar5) / 12.5f);  // uRam00d06adc
-        uVar5 = func_0x01884ef8(uVar5, 0x3de38e39u);  // uRam00d06ae0 = 1/9
+        uVar5 = __fb(__asf(uVar5) - __asf(0x3de38e39u));  // uRam00d06ae0 = 1/9
         uVar5 = __fb(__asf(uVar5) * 100.0f);  // uRam00d06ae4
         iVar2c = (int)__fb((float)(int)__asf(uVar5));
       }

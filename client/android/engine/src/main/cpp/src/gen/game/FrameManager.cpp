@@ -75,6 +75,15 @@ static inline uint64_t ui01_uldivmod(uint64_t a, uint64_t b) { return b ? a / b 
 static inline uint64_t ui01_lmul(uint64_t a, uint64_t b) { return a * b; }
 static inline uint64_t ui01_llsl(uint64_t a, uint32_t b) { return a << (b & 63); }
 static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (a > b ? 1 : 0); }
+// ---- ARM EABI 软浮点转换/比较/运算的真实现: 实参按 ARM 寄存器字宽传递 (float 为 32 位位型, double 为 低字/高字 两个 32 位字) ----
+static inline int32_t ui01_aeabi_f2iz(uint32_t fb) {
+  float f = ui01_asf(fb);
+  if (f != f) return 0;
+  if (!(f >= -2147483648.0f)) return (int32_t)0x80000000;
+  if (!(f < 2147483648.0f)) return (int32_t)0x7fffffff;
+  return (int32_t)f;
+}
+static inline uint32_t ui01_aeabi_i2f(int32_t v) { return ui01_fb((float)v); }
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 static int32_t iRam00f15e44 = 0;
@@ -182,13 +191,8 @@ static inline intptr_t stub_FindUIObjectOnPoint_2(...) { return 0; }
 static inline intptr_t stub_GetCurrentCursorLevel(...) { return 0; }
 static inline intptr_t stub_UIEndDrag(...) { return 0; }
 static inline intptr_t stub_UIIsInDragState(...) { return 0; }
-static inline intptr_t stub___asf(...) { return 0; }
 static inline intptr_t stub___builtin_trap(...) { return 0; }
-static inline intptr_t stub___db(...) { return 0; }
 static inline intptr_t stub___dynamic_cast(...) { return 0; }
-static inline intptr_t stub___fb(...) { return 0; }
-static inline intptr_t stub___fldd(...) { return 0; }
-static inline intptr_t stub___uidiv(...) { return 0; }
 static inline intptr_t stub_delete_2(...) { return 0; }
 static inline intptr_t stub_mod_equal(...) { return 0; }
 static inline intptr_t stub_new_2(...) { return 0; }
@@ -219,8 +223,6 @@ static inline intptr_t stub_stub_SlidingFrame_SlidingFrame_2(...) { return 0; }
 static inline intptr_t stub_stub_Texture_Texture_2(...) { return 0; }
 static inline intptr_t stub_stub_Timer_getSystemTick(...) { return 0; }
 static inline intptr_t stub_stub_UIObjectFactory_createObject(...) { return 0; }
-static inline intptr_t stub_stub___aeabi_f2iz(...) { return 0; }
-static inline intptr_t stub_stub___aeabi_i2f(...) { return 0; }
 static inline intptr_t stub_stub___gnu_thumb1_case_shi(...) { return 0; }
 static inline intptr_t stub_stub___gnu_thumb1_case_uqi(...) { return 0; }
 static inline intptr_t stub_stub_func_0x006423b8(...) { return 0; }
@@ -697,14 +699,14 @@ int FrameManager::CreateLuaTable(Frame* p1)
     iVar1 = 0;
   }
   else {
-    iVar1 = stub___fldd((uintptr_t)__b_p1, (0x3b) * 4);
+    iVar1 = ui01_fldd((uintptr_t)__b_p1, (0x3b) * 4);
     uVar2 = 0;
-    if (stub___fldd((uintptr_t)__b_p1, (0x3c) * 4) - iVar1 >> 2 != 0) {
+    if (ui01_fldd((uintptr_t)__b_p1, (0x3c) * 4) - iVar1 >> 2 != 0) {
       do {
         this->CreateLuaTable((Frame *)(uintptr_t)(*(uint32_t *)(uVar2 * 4 + iVar1)));
-        iVar1 = stub___fldd((uintptr_t)__b_p1, (0x3b) * 4);
+        iVar1 = ui01_fldd((uintptr_t)__b_p1, (0x3b) * 4);
         uVar2 = uVar2 + 1;
-      } while (uVar2 < (uint)(stub___fldd((uintptr_t)__b_p1, (0x3c) * 4) - iVar1 >> 2));
+      } while (uVar2 < (uint)(ui01_fldd((uintptr_t)__b_p1, (0x3c) * 4) - iVar1 >> 2));
     }
     p1->CalAbsRectSelf((unsigned int)(0xffffffff));
     iVar1 = reinterpret_cast<Frame *>(__b_p1)->hasScriptsEvent(0x1a);
@@ -1070,14 +1072,14 @@ void FrameManager::FindUIObjectOnPoint(_cg_tmpl_std_vector_Frame_std_allocator_F
     } while (uVar5 < (uint)((*(int32_t *)((char *)this + 0x6c)) - iVar3 >> 2));
   }
 LAB_00f15ea8:
-  uVar5 = stub___fldd((uintptr_t)__b_p1, (1) * 4) - stub___fldd((uintptr_t)__b_p1, 0) >> 2;
+  uVar5 = ui01_fldd((uintptr_t)__b_p1, (1) * 4) - ui01_fldd((uintptr_t)__b_p1, 0) >> 2;
   if (uVar5 != 1) {
     if (1 < uVar5) {
       stub_stub_func_0x00f15d30(ui01_fldd((uintptr_t)__b_p1, 0),ui01_fldd((uintptr_t)__b_p1, (1) * 4),iRam00f15f00 + 0xf15ebc);
     }
     if (b4 != '\0') {
-      piVar2 = (int *)stub___fldd((uintptr_t)__b_p1, 0);
-      iVar3 = stub___fldd((uintptr_t)__b_p1, (1) * 4) - (int)(uintptr_t)piVar2 >> 2;
+      piVar2 = (int *)ui01_fldd((uintptr_t)__b_p1, 0);
+      iVar3 = ui01_fldd((uintptr_t)__b_p1, (1) * 4) - (int)(uintptr_t)piVar2 >> 2;
       if (iVar3 != 0) {
         iVar1 = *piVar2;
         if (*(int *)(iVar1 + 0xe4) == -1) {
@@ -1278,22 +1280,22 @@ void FrameManager::InitFaceTexture(int n1, int n2)
   (*(uint32_t *)((char *)this + 0x14c)) = n1;
   (*(uint32_t *)((char *)this + 0x150)) = n2;
   uVar1 = ui01_fb((float)(uint32_t)(n1));
-  uVar2 = stub___fb(ui01_asf(0x3f800000) / ui01_asf(uVar1));
+  uVar2 = ui01_fb(ui01_asf(0x3f800000) / ui01_asf(uVar1));
   (*(uint32_t *)((char *)this + 0x164)) = uVar2;
   uVar2 = ui01_fb((float)(uint32_t)(n2));
-  uVar3 = stub___fb(ui01_asf(0x3f800000) / ui01_asf(uVar2));
+  uVar3 = ui01_fb(ui01_asf(0x3f800000) / ui01_asf(uVar2));
   (*(uint32_t *)((char *)this + 0x168)) = uVar3;
   uVar4 = (*(uint32_t *)((char *)this + 0x144));
-  uVar3 = stub___uidiv(n1, uVar4);
+  uVar3 = ui01_uidiv(n1, uVar4);
   (*(uint32_t *)((char *)this + 0x15c)) = uVar3;
   uVar5 = (*(uint32_t *)((char *)this + 0x148));
-  uVar3 = stub___uidiv(n2, uVar5);
+  uVar3 = ui01_uidiv(n2, uVar5);
   (*(uint32_t *)((char *)this + 0x160)) = uVar3;
-  uVar3 = stub___fb((float)(int32_t)ui01_w32(uVar4));
-  uVar1 = stub___fb(ui01_asf(uVar3) / ui01_asf(uVar1));
+  uVar3 = ui01_fb((float)(int32_t)ui01_w32(uVar4));
+  uVar1 = ui01_fb(ui01_asf(uVar3) / ui01_asf(uVar1));
   (*(uint32_t *)((char *)this + 0x154)) = uVar1;
-  uVar1 = stub___fb((float)(int32_t)ui01_w32(uVar5));
-  uVar1 = stub___fb(ui01_asf(uVar1) / ui01_asf(uVar2));
+  uVar1 = ui01_fb((float)(int32_t)ui01_w32(uVar5));
+  uVar1 = ui01_fb(ui01_asf(uVar1) / ui01_asf(uVar2));
   (*(uint32_t *)((char *)this + 0x158)) = uVar1;
   return;
 }
@@ -1707,7 +1709,7 @@ undefined4 FrameManager::OnAccelerator(Ogre::InputEvent const& p1)
 void FrameManager::OnInputMessage(Ogre::InputEvent const& p1)
 {
   uintptr_t __b_p1 = (uintptr_t)&p1;
-  if (stub___fldd((uintptr_t)__b_p1, 0) < 0x1b) {
+  if (ui01_fldd((uintptr_t)__b_p1, 0) < 0x1b) {
     stub_stub___gnu_thumb1_case_shi(ui01_fldd((uintptr_t)__b_p1, 0));
                     /* WARNING: Bad instruction - Truncating control flow here */
     stub___builtin_trap();
@@ -1730,7 +1732,7 @@ undefined4 FrameManager::ProcessAccelerator(AccelItem const& p1, bool b2)
   if (iVar2 != 0) {
     iVar4 = 0;
     do {
-      if ((*piVar3 == stub___fldd((uintptr_t)__b_p1, 0)) && (stub___fldd((uintptr_t)__b_p1, (1) * 4) * 0x100 == piVar3[1] * 0x100)) {
+      if ((*piVar3 == ui01_fldd((uintptr_t)__b_p1, 0)) && (ui01_fldd((uintptr_t)__b_p1, (1) * 4) * 0x100 == piVar3[1] * 0x100)) {
         if (b2 == 0) {
           cVar1 = *(char *)((int)(uintptr_t)piVar3 + 0x87);
           iVar2 = (int)(uintptr_t)piVar3 + 0x87;
@@ -2055,7 +2057,7 @@ void FrameManager::Update(float f1)
     (*(uint32_t *)((char *)this + 0xfc)) = 0;
   }
   uVar10 = **(uint32_t **)(iVar6 + iRam00f19b10);
-  uVar15 = stub___db((double)ui01_asf(__v_f1));
+  uVar15 = ui01_db((double)ui01_asf(__v_f1));
   stub_stub_ScriptVM_callFunction(uVar10, iRam00f19b18 + 0xf198f0, iRam00f19b14 + 0xf198ee);
   iVar5 = (*(int32_t *)((char *)this + 0x68));
   uVar11 = 0;
@@ -2204,8 +2206,8 @@ void FrameManager::UpdateGameFont()
   int iVar10;
 
   iVar7 = iRam00f16cf4 + 0xf16bb8;
-  uVar1 = stub___fb(ui01_asf((*(uint32_t *)((char *)this + 0x0))) * ui01_asf((*(uint32_t *)((char *)this + 0x14))));
-  iVar2 = (stub___asf((*(uint32_t *)((char *)this + 0xdc))) == stub___asf(uVar1));
+  uVar1 = ui01_fb(ui01_asf((*(uint32_t *)((char *)this + 0x0))) * ui01_asf((*(uint32_t *)((char *)this + 0x14))));
+  iVar2 = (ui01_asf((*(uint32_t *)((char *)this + 0xdc))) == ui01_asf(uVar1));
   if (iVar2 == 0) {
     (*(uint32_t *)((char *)this + 0xdc)) = uVar1;
     iVar2 = (*(uint32_t *)((char *)this + 0xd0));
@@ -2220,9 +2222,8 @@ void FrameManager::UpdateGameFont()
             ((ui01_Fn)(*(void **)(*(int *)*puVar8 + 0x20)))();
           }
           uVar3 = ui01_fb((float)(uint32_t)(*(uint32_t *)(iVar2 + 0x10)));
-          uVar3 = stub___fb(ui01_asf(uVar3) * ui01_asf(uVar1));
-          stub___fb(ui01_asf(uVar3) + ui01_asf(0x3f000000));
-          iVar4 = stub_stub___aeabi_f2iz();
+          uVar3 = ui01_fb(ui01_asf(uVar3) * ui01_asf(uVar1));
+          iVar4 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(uVar3) + ui01_asf(0x3f000000)));
           iVar4 = (iVar4 / 2) * 2;
           if (iVar4 < 8) {
             iVar4 = 8;
@@ -2245,8 +2246,8 @@ void FrameManager::UpdateGameFont()
           piVar5 = (int *)*puVar8;
           uVar3 = ((ui01_Fn)(*(void **)(*piVar5 + 0x24)))(piVar5,uVar3);
           uVar6 = ui01_fb((float)(uint32_t)(*(uint32_t *)(iVar2 + 0xc)));
-          uVar3 = stub___fb((float)(int32_t)ui01_w32(uVar3));
-          uVar3 = stub___fb(ui01_asf(uVar6) / ui01_asf(uVar3));
+          uVar3 = ui01_fb((float)(int32_t)ui01_w32(uVar3));
+          uVar3 = ui01_fb(ui01_asf(uVar6) / ui01_asf(uVar3));
           *(uint32_t *)(iVar2 + 0x18) = uVar3;
         }
         iVar2 = (*(uint32_t *)((char *)this + 0xd0));
@@ -3244,20 +3245,20 @@ void FrameManager::setScreenParam(int n1, int n2, int n3)
 
   (*(uint32_t *)((char *)this + 0xc)) = n2;
   (*(int32_t *)((char *)this + 0x8)) = n1 + n3 * -2;
-  uVar1 = stub_stub___aeabi_i2f();
-  uVar2 = stub___fb((float)(int32_t)ui01_w32(**(uint32_t **)(iRam00f17800 + 0xf177aa)));
-  uVar2 = stub___fb(ui01_asf(uVar1) / ui01_asf(uVar2));
-  uVar1 = stub___fb((float)(int32_t)ui01_w32(n2));
-  uVar3 = stub___fb((float)(int32_t)ui01_w32(**(uint32_t **)(iRam00f17804 + 0xf177c8)));
-  uVar3 = stub___fb(ui01_asf(uVar1) / ui01_asf(uVar3));
-  iVar4 = (stub___asf(uVar2) > stub___asf(uVar3));
+  uVar1 = ui01_aeabi_i2f((int32_t)ui01_w32(**(uint32_t **)(iRam00f17800 + 0xf177aa)));
+  uVar2 = ui01_fb((float)(int32_t)ui01_w32(**(uint32_t **)(iRam00f17800 + 0xf177aa)));
+  uVar2 = ui01_fb(ui01_asf(uVar1) / ui01_asf(uVar2));
+  uVar1 = ui01_fb((float)(int32_t)ui01_w32(n2));
+  uVar3 = ui01_fb((float)(int32_t)ui01_w32(**(uint32_t **)(iRam00f17804 + 0xf177c8)));
+  uVar3 = ui01_fb(ui01_asf(uVar1) / ui01_asf(uVar3));
+  iVar4 = (ui01_asf(uVar2) > ui01_asf(uVar3));
   uVar1 = uVar3;
   if (iVar4 == 0) {
     uVar1 = uVar2;
   }
   (*(uint32_t *)((char *)this + 0x10)) = uVar1;
   (*(uint32_t *)((char *)this + 0x14)) = uVar1;
-  iVar4 = (stub___asf(uVar2) < stub___asf(uVar3));
+  iVar4 = (ui01_asf(uVar2) < ui01_asf(uVar3));
   if (iVar4 == 0) {
     (*(uint32_t *)((char *)this + 0x18)) = uVar2;
   }
@@ -3380,19 +3381,17 @@ void FrameManager::updateHeadBindingFrame(char const* p1, int n2, int n3, int n4
 
   piVar1 = (int *)this->FindLayoutFrame((*(Ogre::FixedString *)(void *)ui01_zero));
   if (piVar1 != 0) {
-    uVar2 = stub___fb(ui01_asf((*(uint32_t *)((char *)this + 0x0))) * ui01_asf((*(uint32_t *)((char *)this + 0x14))));
+    uVar2 = ui01_fb(ui01_asf((*(uint32_t *)((char *)this + 0x0))) * ui01_asf((*(uint32_t *)((char *)this + 0x14))));
     iVar7 = *piVar1;
-    uVar3 = stub___fb((float)(int32_t)ui01_w32(n2));
-    uVar4 = stub___fb((float)(int32_t)ui01_w32(n3));
-    uVar5 = stub___fb((float)(int32_t)ui01_w32(n4 + n2));
-    uVar6 = stub___fb((float)(int32_t)ui01_w32(n3 + n5));
+    uVar3 = ui01_fb((float)(int32_t)ui01_w32(n2));
+    uVar4 = ui01_fb((float)(int32_t)ui01_w32(n3));
+    uVar5 = ui01_fb((float)(int32_t)ui01_w32(n4 + n2));
+    uVar6 = ui01_fb((float)(int32_t)ui01_w32(n3 + n5));
     ((ui01_Fn)(*(void **)(iVar7 + 0x40)))(piVar1,uVar3,uVar4,uVar5,uVar6);
-    uVar3 = stub___fb((float)(int32_t)ui01_w32(piVar1[0xd] - piVar1[0xb]));
-    stub___fb(ui01_asf(uVar3) / ui01_asf(uVar2));
-    uVar3 = stub_stub___aeabi_f2iz();
-    uVar4 = stub___fb((float)(int32_t)ui01_w32(piVar1[0xe] - piVar1[0xc]));
-    stub___fb(ui01_asf(uVar4) / ui01_asf(uVar2));
-    uVar2 = stub_stub___aeabi_f2iz();
+    uVar3 = ui01_fb((float)(int32_t)ui01_w32(piVar1[0xd] - piVar1[0xb]));
+    uVar3 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(uVar3) / ui01_asf(uVar2)));
+    uVar4 = ui01_fb((float)(int32_t)ui01_w32(piVar1[0xe] - piVar1[0xc]));
+    uVar2 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(uVar4) / ui01_asf(uVar2)));
     reinterpret_cast<LayoutFrame *>(piVar1)->SetSizeNoRecal(uVar3, uVar2);
     iVar7 = reinterpret_cast<LayoutFrame *>(piVar1)->GetRight();
     if ((((iVar7 < 1) || (iVar7 = reinterpret_cast<LayoutFrame *>(piVar1)->GetLeft(), (int)(*(uint32_t *)((char *)this + 0x8)) <= iVar7)) ||

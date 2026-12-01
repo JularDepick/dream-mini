@@ -48,14 +48,13 @@ static inline uint64_t ui01_uldivmod(uint64_t a, uint64_t b) { return b ? a / b 
 static inline uint64_t ui01_lmul(uint64_t a, uint64_t b) { return a * b; }
 static inline uint64_t ui01_llsl(uint64_t a, uint32_t b) { return a << (b & 63); }
 static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (a > b ? 1 : 0); }
+// ---- ARM EABI 软浮点转换/比较/运算的真实现: 实参按 ARM 寄存器字宽传递 (float 为 32 位位型, double 为 低字/高字 两个 32 位字) ----
+static inline int32_t ui01_aeabi_fcmpeq(uint32_t a, uint32_t b) { return (ui01_asf(a) == ui01_asf(b)) ? 1 : 0; }
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 static int32_t iRam00f218a4 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub___asf(...) { return 0; }
-static inline intptr_t stub___fldd(...) { return 0; }
 static inline intptr_t stub_stub_FixedString_release(...) { return 0; }
-static inline intptr_t stub_stub___aeabi_fcmpeq(...) { return 0; }
 static inline intptr_t stub_stub_operator_FixedString_assign(...) { return 0; }
 
 // ---- LayoutAnchor @ 00f21860
@@ -89,10 +88,9 @@ undefined4 LayoutAnchor::SetPoint(FRAMEPOINT_T v1, FRAMEPOINT_T v2, LayoutDim co
   uint32_t uVar1;
   int iVar2;
 
-  if (((((*(uint32_t *)((char *)this + 0x10)) == stub___fldd((uintptr_t)__b_p3, 0)) &&
-       (iVar2 = stub_stub___aeabi_fcmpeq((*(uint32_t *)((char *)this + 0x6)),*(uint32_t *)(__b_p3 + 2),__b_v2,
-                               ui01_fldd((uintptr_t)__b_p3, 0),__b_p3), iVar2 != 0)) &&
-      (iVar2 = (stub___asf((*(uint32_t *)((char *)this + 0x8))) == stub___asf(*(uint32_t *)(__b_p3 + 4))), iVar2 != 0
+  if (((((*(uint32_t *)((char *)this + 0x10)) == ui01_fldd((uintptr_t)__b_p3, 0)) &&
+       (iVar2 = ui01_aeabi_fcmpeq((*(uint32_t *)((char *)this + 0x6)), *(uint32_t *)(__b_p3 + 2)), iVar2 != 0)) &&
+      (iVar2 = (ui01_asf((*(uint32_t *)((char *)this + 0x8))) == ui01_asf(*(uint32_t *)(__b_p3 + 4))), iVar2 != 0
       )) && (((*(uint32_t *)((char *)this + 0x0)) == __b_v1 && ((*(uint32_t *)((char *)this + 0x4)) == __b_v2)))) {
     uVar1 = 0;
   }
@@ -100,9 +98,9 @@ undefined4 LayoutAnchor::SetPoint(FRAMEPOINT_T v1, FRAMEPOINT_T v2, LayoutDim co
     uVar1 = 1;
     (*(uint32_t *)((char *)this + 0x0)) = (short)__b_v1;
     (*(uint32_t *)((char *)this + 0x4)) = (short)__b_v2;
-    (*(int8_t *)((char *)this + 0x4)) = (char)stub___fldd((uintptr_t)__b_p3, 0);
+    (*(int8_t *)((char *)this + 0x4)) = (char)ui01_fldd((uintptr_t)__b_p3, 0);
     *(uint8_t *)(((uintptr_t)this) + 9) = *(uint8_t *)((intptr_t)__b_p3 + 1);
-    (*(int8_t *)((char *)this + 0x5)) = (char)stub___fldd((uintptr_t)__b_p3, (1) * 4);
+    (*(int8_t *)((char *)this + 0x5)) = (char)ui01_fldd((uintptr_t)__b_p3, (1) * 4);
     (*(uint32_t *)((char *)this + 0x6)) = *(uint32_t *)(__b_p3 + 2);
     (*(uint32_t *)((char *)this + 0x8)) = *(uint32_t *)(__b_p3 + 4);
   }

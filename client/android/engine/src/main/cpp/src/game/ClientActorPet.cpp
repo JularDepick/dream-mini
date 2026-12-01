@@ -28,11 +28,11 @@ ClientActorPet::~ClientActorPet() {
   iVar2 = iRam00d6c8e0;
   iVar2 = *(int *)(uintptr_t)(iVar2 + 0xd6c886);
   iVar3 = fld_0x2e4_u32() + -0xc;
-  if ((iVar3 != iVar2) && (iVar1 = stub_func_0x018858cc(fld_0x2e4_u32() + -4, 0xffffffff), iVar1 < 1)) {
+  if ((iVar3 != iVar2) && (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(fld_0x2e4_u32() + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_func_0x01871148(iVar3, auStack_14);
   }
   iVar3 = fld_0x2e0_u32() + -0xc;
-  if ((iVar3 != iVar2) && (iVar2 = stub_func_0x018858cc(fld_0x2e0_u32() + -4, 0xffffffff), iVar2 < 1)) {
+  if ((iVar3 != iVar2) && (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(fld_0x2e0_u32() + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
     stub_func_0x01871148(iVar3, auStack_14);
   }
 }
@@ -225,7 +225,7 @@ void ClientActorPet::tick() {
     uStack_14 = puVar1[2];
     stub_HomeLandMgr_updatePetPostion(**(uint32_t **)(uintptr_t)(iVar3 + iRam00d6cf20), &iStack_20, &uStack_1c, 0);
     if ((iStack_20 + -0xc != *(int *)(uintptr_t)(iVar3 + iRam00d6cf24)) &&
-       (iVar2 = stub_func_0x018858cc(iStack_20 + -4, 0xffffffff), iVar2 < 1)) {
+       (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_20 + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
       stub_func_0x01871148(iStack_20 + -0xc, auStack_24);
     }
     iVar2 = fld_0x2cc_i32();
@@ -297,7 +297,7 @@ void ClientActorPet::setPetData(uint32_t v1, uint32_t v2, uint32_t v3) {
       stub_func_0x01871b44(&iStack_1c, iRam00d6cb0c + 0xd6ca62, 4);
       stub_func_0x01870a48(((uintptr_t)this) + 0xb9, &iStack_1c);
       if ((iStack_1c + -0xc != *(int *)(uintptr_t)(iVar2 + iRam00d6cb10)) &&
-         (iVar2 = stub_func_0x018858cc(iStack_1c + -4, 0xffffffff), iVar2 < 1)) {
+         (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_1c + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
         stub_func_0x01871148(iStack_1c + -0xc, auStack_20);
       }
     }

@@ -49,7 +49,7 @@ public:
   undefined4 GetBottom();  // 0x00f22df8
   undefined4 * GetFramePoint(FRAMEPOINT_T, int&, int&);  // 0x00f23174
   undefined4 GetFrameStrata();  // 0x00f22a88
-  void GetHeight();  // 0x00f22cb0
+  undefined4 GetHeight();  // 0x00f22cb0
   undefined4 GetLeft();  // 0x00f22dec
   undefined4 GetParent();  // 0x00f22efc
   undefined4 GetParentFrame();  // 0x00f22ef8
@@ -68,7 +68,7 @@ public:
   void GetTextExtentHeight(char const*);  // 0x00f22bb8
   void GetTextExtentWidth(char const*);  // 0x00f22b78
   undefined4 GetTop();  // 0x00f22df4
-  void GetWidth();  // 0x00f22c4c
+  undefined4 GetWidth();  // 0x00f22c4c
   undefined1 IsShown();  // 0x00f22fb0
   undefined1 IsShownSelf();  // 0x00f22fec
   void MoveFrameAbsrect(int, int);  // 0x00f237a8
@@ -96,8 +96,8 @@ public:
   undefined4 getRootFrameName();  // 0x00f22f10
   void removeRelFrames(LayoutFrame*);  // 0x00f23910
   void setInputTransparent(bool);  // 0x00f23798
-  void toScreenX(int);  // 0x00f232b8
-  void toScreenY(int);  // 0x00f232d0
+  undefined4 toScreenX(int);  // 0x00f232b8
+  undefined4 toScreenY(int);  // 0x00f232d0
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char f0004_u8;  // high
   unsigned char f0005_u8;  // certain

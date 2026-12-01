@@ -57,7 +57,6 @@ static int32_t iRam00dc01d0 = 0;
 static int32_t iRam00dc01d8 = 0;
 static int32_t iRam00dc0240 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub___fldd(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00a37a0c(...) { return 0; }
 
 // ---- BlockHomelandTeaTable @ -
@@ -86,16 +85,16 @@ void BlockHomelandTeaTable::createBlockMesh(BaseSection* p1, WCoord const& p2, S
   uintptr_t __b_p3 = (uintptr_t)p3;
   uint16_t *puVar1;
 
-  if (*(ui01_Fn *)(stub___fldd((uintptr_t)__b_p1, 0) + 0x14) == *(ui01_Fn *)(iRam00dc0240 + 0xdc01f8)) {
-    if (stub___fldd((uintptr_t)__b_p1, (6) * 4) == 0) {
+  if (*(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x14) == *(ui01_Fn *)(iRam00dc0240 + 0xdc01f8)) {
+    if (ui01_fldd((uintptr_t)__b_p1, (6) * 4) == 0) {
       puVar1 = (uint16_t *)(__b_p1 + 0x25);
     }
     else {
-      puVar1 = (uint16_t *)(stub___fldd((uintptr_t)__b_p1, (6) * 4) + (stub___fldd((uintptr_t)__b_p2, (1) * 4) << 8 | stub___fldd((uintptr_t)__b_p2, (2) * 4) << 4 | stub___fldd((uintptr_t)__b_p2, 0)) * 2);
+      puVar1 = (uint16_t *)(ui01_fldd((uintptr_t)__b_p1, (6) * 4) + (ui01_fldd((uintptr_t)__b_p2, (1) * 4) << 8 | ui01_fldd((uintptr_t)__b_p2, (2) * 4) << 4 | ui01_fldd((uintptr_t)__b_p2, 0)) * 2);
     }
   }
   else {
-    puVar1 = (uint16_t *)((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x14)))(__b_p1,stub___fldd((uintptr_t)__b_p2, 0),stub___fldd((uintptr_t)__b_p2, (1) * 4),stub___fldd((uintptr_t)__b_p2, (2) * 4));
+    puVar1 = (uint16_t *)((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x14)))(__b_p1,ui01_fldd((uintptr_t)__b_p2, 0),ui01_fldd((uintptr_t)__b_p2, (1) * 4),ui01_fldd((uintptr_t)__b_p2, (2) * 4));
   }
   if (((int)(uint)*puVar1 >> 0xc & 0xcU) == 0) {
     reinterpret_cast<ModelBlockMaterial *>(this)->createBlockMesh((BaseSection *)(uintptr_t)(__b_p1), (*(WCoord *)(uintptr_t)(__b_p2)), (SectionMesh *)(uintptr_t)(__b_p3));
@@ -116,9 +115,9 @@ void BlockHomelandTeaTable::createCollideData(CollisionDetect* p1, World* p2, WC
   int iStack_18;
   int iStack_14;
 
-  iStack_28 = stub___fldd((uintptr_t)__b_p3, 0) * 100;
-  iStack_24 = stub___fldd((uintptr_t)__b_p3, (1) * 4) * 100;
-  iStack_20 = stub___fldd((uintptr_t)__b_p3, (2) * 4) * 100;
+  iStack_28 = ui01_fldd((uintptr_t)__b_p3, 0) * 100;
+  iStack_24 = ui01_fldd((uintptr_t)__b_p3, (1) * 4) * 100;
+  iStack_20 = ui01_fldd((uintptr_t)__b_p3, (2) * 4) * 100;
   iStack_14 = iStack_20 + 100;
   iStack_1c = iStack_28 + 100;
   iStack_18 = iStack_24 + 100;
@@ -137,26 +136,26 @@ void BlockHomelandTeaTable::onNotify(World* p1, WCoord const& p2, int n3)
   uint uVar4;
   int iVar5;
 
-  uVar1 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x40)))(__b_p1,__b_p2);
+  uVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x40)))(__b_p1,__b_p2);
   uVar4 = uVar1 & 3;
   iVar5 = iRam00dc01d0 + 0xdc0128;
   if ((uVar4 == 0) || ((uVar4 != 1 && (uVar4 != 2)))) {
     if ((uVar1 & 4) != 0) {
-      pcVar3 = *(ui01_Fn *)(stub___fldd((uintptr_t)__b_p1, 0) + 0x3c);
+      pcVar3 = *(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x3c);
       goto LAB_00dc0140;
     }
   }
   else if ((uVar1 & 4) != 0) {
-    pcVar3 = *(ui01_Fn *)(stub___fldd((uintptr_t)__b_p1, 0) + 0x3c);
+    pcVar3 = *(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x3c);
     goto LAB_00dc0140;
   }
-  pcVar3 = *(ui01_Fn *)(stub___fldd((uintptr_t)__b_p1, 0) + 0x3c);
+  pcVar3 = *(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x3c);
 LAB_00dc0140:
   iVar2 = (*pcVar3)(__b_p1);
   if (iVar2 != (*(int32_t *)((char *)this + 0x8))) {
-    pcVar3 = *(ui01_Fn *)(stub___fldd((uintptr_t)__b_p1, 0) + 0x48);
+    pcVar3 = *(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x48);
     if (pcVar3 == *(ui01_Fn *)(iVar5 + iRam00dc01d8)) {
-      ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x44)))(__b_p1,__b_p2,0,0,3,0);
+      ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x44)))(__b_p1,__b_p2,0,0,3,0);
     }
     else {
       (*pcVar3)(__b_p1,__b_p2,3);

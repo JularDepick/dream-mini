@@ -3054,7 +3054,7 @@ uint32_t World::getFluidFlowMotion(uintptr_t p1, uintptr_t p2, uintptr_t p3) {
                       uVar13 = __fb((float)(int32_t)__w32(iVar6 + 1));
                       uVar13 = __fb(__asf(uVar13) / __asf(uRam009e0cc4));
                     }
-                    uVar4 = stub_func_0x01884ef8(uVar4,uVar13);
+                    uVar4 = __fb(__asf(uVar4) - __asf(uVar13));
                     uVar13 = __fb((float)(int32_t)__w32(iVar15));
                     iVar6 = (__asf(uVar4) <= __asf(uVar13));
                     if (iVar6 != 0) {
@@ -3607,9 +3607,9 @@ LAB_009e1446:
         iVar4 = (__asf(uVar1) > __asf(uVar3));
         if (iVar4 == 0) goto LAB_009e16e6;
         uVar3 = __fb((float)(int32_t)__w32(iVar12));
-        uVar1 = stub_func_0x01884ef8(uVar1,uVar3);
+        uVar1 = __fb(__asf(uVar1) - __asf(uVar3));
         uVar3 = __fb((float)(int32_t)__w32(iVar8));
-        uStack_88 = stub_func_0x01884ef8(uVar1,uVar3);
+        uStack_88 = __fb(__asf(uVar1) - __asf(uVar3));
 LAB_009e153a:
         if (-1 < __fldd((uintptr_t)v8, (2) * 4)) goto LAB_009e1544;
 LAB_009e16f4:
@@ -3618,16 +3618,16 @@ LAB_009e16f4:
         iVar8 = (__asf(uVar2) > __asf(uVar1));
         if (iVar8 == 0) goto LAB_009e16e0;
         uVar1 = __fb((float)(int32_t)__w32(iVar15));
-        uVar1 = stub_func_0x01884ef8(uVar2,uVar1);
+        uVar1 = __fb(__asf(uVar2) - __asf(uVar1));
         uVar2 = __fb((float)(int32_t)__w32(iVar9));
-        uStack_8c = stub_func_0x01884ef8(uVar1,uVar2);
+        uStack_8c = __fb(__asf(uVar1) - __asf(uVar2));
       }
       else {
         if (iVar12 < iVar8) {
           uVar3 = __fb((float)(int32_t)__w32(iVar8 - iVar12));
           iVar8 = (__asf(uVar1) > __asf(uVar3));
           if (iVar8 != 0) {
-            uStack_88 = stub_func_0x01884ef8(uVar3,uVar1);
+            uStack_88 = __fb(__asf(uVar3) - __asf(uVar1));
             goto LAB_009e153a;
           }
         }
@@ -3639,7 +3639,7 @@ LAB_009e1544:
           uVar1 = __fb((float)(int32_t)__w32(iVar9 - iVar15));
           iVar8 = (__asf(uVar2) > __asf(uVar1));
           if (iVar8 == 0) goto LAB_009e16e0;
-          uStack_8c = stub_func_0x01884ef8(uVar1,uVar2);
+          uStack_8c = __fb(__asf(uVar1) - __asf(uVar2));
           goto LAB_009e1572;
         }
 LAB_009e16e0:
@@ -4433,13 +4433,13 @@ uint32_t World::clip(uintptr_t p1, uintptr_t p2) {
   uStack_a0 = uVar3;
   uVar4 = __fb((float)(int32_t)__w32(__fldd((uintptr_t)__b_p2, 0)));
   uVar4 = __fb(__asf(uVar4) * __asf(uRam009e2698));
-  uVar1 = stub_func_0x01884ef8(uVar4,uVar1);
+  uVar1 = __fb(__asf(uVar4) - __asf(uVar1));
   uVar4 = __fb((float)(int32_t)__w32(__fldd((uintptr_t)__b_p2, (1) * 4)));
   uVar4 = __fb(__asf(uVar4) * __asf(uRam009e2698));
-  uVar2 = stub_func_0x01884ef8(uVar4,uVar2);
+  uVar2 = __fb(__asf(uVar4) - __asf(uVar2));
   uVar4 = __fb((float)(int32_t)__w32(__fldd((uintptr_t)__b_p2, (2) * 4)));
   uVar4 = __fb(__asf(uVar4) * __asf(uRam009e2698));
-  uVar3 = stub_func_0x01884ef8(uVar4,uVar3);
+  uVar3 = __fb(__asf(uVar4) - __asf(uVar3));
   uStack_9c = uVar1;
   uStack_98 = uVar2;
   uStack_94 = uVar3;
@@ -5017,7 +5017,7 @@ void World::moveBox_2(uintptr_t p1, uintptr_t p2, uintptr_t v3) {
     __fb(__asf(uVar1) * __asf(uVar5));
     iVar2 = ((int32_t)__asf(0));
     iStack_38 = iVar2 + iStack_38;
-    uVar1 = stub_func_0x01884ef8(0x3f800000,uVar1);
+    uVar1 = __fb(__asf(0x3f800000) - __asf(uVar1));
     __fb(__asf(uVar1) * __asf(uVar3));
     iVar7 = ((int32_t)__asf(0));
     __fb(__asf(uVar1) * __asf(uVar4));
@@ -5137,7 +5137,7 @@ uint32_t * World::moveBoxWalk(uintptr_t p1, uintptr_t p2, uintptr_t n3, uintptr_
       iStack_40 = iVar1;
       iVar10 = (__asf(uVar2) < __asf(0x3f800000));
       if (iVar10 != 0) {
-        uVar4 = stub_func_0x01884ef8(0x3f800000,uVar2);
+        uVar4 = __fb(__asf(0x3f800000) - __asf(uVar2));
         uVar5 = __fb((float)(int32_t)__w32(uVar5));
         __fb(__asf(uVar4) * __asf(uVar5));
         uStack_4c = ((int32_t)__asf(0));
@@ -6330,7 +6330,7 @@ void World::setHours(int n1) {
 
   iVar3 = **(int **)(iRam009e4a80 + 0x9e49fe);
   uVar1 = __fb((float)(int32_t)__w32(n1));
-  uVar1 = stub_func_0x01884ef8(uVar1,uRam009e4a84);
+  uVar1 = __fb(__asf(uVar1) - __asf(uRam009e4a84));
   iVar2 = (__asf(uVar1) < __asf(0));
   if (iVar2 != 0) {
     uVar1 = __fb(__asf(uVar1) + __asf(uRam009e4a88));
@@ -6346,7 +6346,7 @@ void World::setHours(int n1) {
   uVar1 = __fb(__asf(uVar1) + __asf(uRam009e4a84));
   iVar2 = (__asf(uVar1) >= __asf(uRam009e4a88));
   if (iVar2 != 0) {
-    uVar1 = stub_func_0x01884ef8(uVar1,uRam009e4a88);
+    uVar1 = __fb(__asf(uVar1) - __asf(uRam009e4a88));
   }
   stub_func_0x0064267c(uVar1);
   uVar1 = ((int32_t)__asf(0));
@@ -6428,7 +6428,7 @@ uint World::setBlockEx(int n1, int n2, int n3, int n4, int n5) {
       stub_func_0x01870a48(&iStack_50,&uStack_34);
       iStack_6c = *(int *)(iVar11 + iRam009e4e08);
       iVar8 = uStack_34 - 0xc;
-      if ((iVar8 != iStack_6c) && (iVar6 = stub_func_0x018858cc(uStack_34 - 4,0xffffffff), iVar6 < 1)) {
+      if ((iVar8 != iStack_6c) && (iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(uStack_34 - 4),-1,__ATOMIC_SEQ_CST), iVar6 < 1)) {
         stub_func_0x01871148(iVar8,auStack_5c);
       }
       stub_func_0x01871b44(&iStack_50,iRam009e4e10 + 0x9e4c92,8);
@@ -6440,7 +6440,7 @@ uint World::setBlockEx(int n1, int n2, int n3, int n4, int n5) {
         if (iStack_50 + -0xc == iStack_6c) {
           return uVar4;
         }
-        iVar8 = stub_func_0x018858cc(iStack_50 + -4,0xffffffff);
+        iVar8 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_50 + -4),-1,__ATOMIC_SEQ_CST);
         if (iVar8 < 1) {
           stub_func_0x01871148(iStack_50 + -0xc,&uStack_34);
           return uVar4;
@@ -6449,7 +6449,7 @@ uint World::setBlockEx(int n1, int n2, int n3, int n4, int n5) {
       }
     }
     if ((iStack_50 + -0xc != iStack_6c) &&
-       (iVar8 = stub_func_0x018858cc(iStack_50 + -4,0xffffffff), iVar8 < 1)) {
+       (iVar8 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_50 + -4),-1,__ATOMIC_SEQ_CST), iVar8 < 1)) {
       stub_func_0x01871148(iStack_50 + -0xc,&uStack_34);
     }
   }
@@ -7596,7 +7596,7 @@ World::~World() {
         }
         iVar7 = *(int *)(iVar2 + 0x10) + -0xc;
         if ((iVar7 == iVar6) ||
-           (iVar1 = stub_func_0x018858cc(*(int *)(iVar2 + 0x10) + -4,0xffffffff), 0 < iVar1)) break;
+           (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(iVar2 + 0x10) + -4),-1,__ATOMIC_SEQ_CST), 0 < iVar1)) break;
         stub_func_0x01871148(iVar7,auStack_24);
         ::operator delete((void *)iVar2);
         iVar2 = iVar4;
@@ -9440,7 +9440,7 @@ void World::setGameRule(int n1, int n2, float f3) {
         if (n1 == 1) {
           iVar2 = *piVar7;
           uVar1 = stub_GameMakerManager_getRuleOptionVal(*(uint32_t *)(iVar2 + 0x18), 1);
-          uVar1 = stub_func_0x01884ef8(uVar1,uRam009e8a0c);
+          uVar1 = __fb(__asf(uVar1) - __asf(uRam009e8a0c));
           iVar5 = (__asf(uVar1) < __asf(0));
           if (iVar5 != 0) {
             uVar1 = __fb(__asf(uVar1) + __asf(uRam009e8a14));
@@ -9456,7 +9456,7 @@ void World::setGameRule(int n1, int n2, float f3) {
           uVar1 = __fb(__asf(uVar1) + __asf(uRam009e8a0c));
           iVar5 = (__asf(uVar1) >= __asf(uRam009e8a14));
           if (iVar5 != 0) {
-            uVar1 = stub_func_0x01884ef8(uVar1,uRam009e8a14);
+            uVar1 = __fb(__asf(uVar1) - __asf(uRam009e8a14));
           }
           stub_func_0x0064267c(uVar1);
           uVar1 = ((int32_t)__asf(0));
@@ -10673,7 +10673,7 @@ int World::clear() {
       stub_func_0x018722e4(&iStack_5c,&uStack_58,&uStack_64);
       iVar5 = stub_PhysXManager_DeletePhysXScene(uVar1, &iStack_5c);
       if ((iStack_5c + -0xc != *(int *)(iVar9 + iRam009eaf50)) &&
-         (iVar5 = stub_func_0x018858cc(iStack_5c + -4,0xffffffff), iVar5 < 1)) {
+         (iVar5 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_5c + -4),-1,__ATOMIC_SEQ_CST), iVar5 < 1)) {
         iVar5 = stub_func_0x01871148(iStack_5c + -0xc,auStack_60);
       }
       fld_0x5c_u32() = 0;
@@ -10692,11 +10692,11 @@ int World::clear() {
   iVar7 = extraout_r3 * 0x10;
   uVar1 = __fb(__asf(extraout_r2 + iVar4 * -0x1000000) * __asf(0));
   uVar2 = __fb(__asf(uStack_64) * __asf(iVar9));
-  uVar1 = stub_func_0x01884ef8(uVar1,uVar2);
+  uVar1 = __fb(__asf(uVar1) - __asf(uVar2));
   uVar2 = __fb(__asf(iVar5) * __asf(iVar8));
-  uVar1 = stub_func_0x01884ef8(uVar1,uVar2);
+  uVar1 = __fb(__asf(uVar1) - __asf(uVar2));
   uVar2 = __fb(__asf(uStack_68) * __asf(0));
-  uVar1 = stub_func_0x01884ef8(uVar1,uVar2);
+  uVar1 = __fb(__asf(uVar1) - __asf(uVar2));
   *(uint32_t *)(iVar7 + 0xc) = uVar1;
   *(uint32_t *)(iVar7 + 0x10) = uStack_58;
   *(uint32_t *)(iVar7 + 0x14) = uStack_54;
@@ -11015,7 +11015,7 @@ void World::create(uintptr_t p1, uint16_t v2, int n3, int n4) {
   iVar2 = stub_PhysXManager_CreatePhysXScene(uVar6, aiStack_88);
   iVar8 = *(int *)(iVar10 + iRam009eb60c);
   iVar11 = aiStack_88[0] + -0xc;
-  if ((iVar11 != iVar8) && (iVar5 = stub_func_0x018858cc(aiStack_88[0] + -4,0xffffffff), iVar5 < 1)) {
+  if ((iVar11 != iVar8) && (iVar5 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_88[0] + -4),-1,__ATOMIC_SEQ_CST), iVar5 < 1)) {
     stub_func_0x01871148(iVar11,&iStack_9c);
   }
   if (iVar2 == 0) {
@@ -11024,7 +11024,7 @@ void World::create(uintptr_t p1, uint16_t v2, int n3, int n4) {
     uVar6 = stub_PhysXManager_GetPhysXScene(uVar6, aiStack_88);
     fld_0x5c_u32() = uVar6;
     if ((aiStack_88[0] + -0xc != iVar8) &&
-       (iVar10 = stub_func_0x018858cc(aiStack_88[0] + -4,0xffffffff), iVar10 < 1)) {
+       (iVar10 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_88[0] + -4),-1,__ATOMIC_SEQ_CST), iVar10 < 1)) {
       stub_func_0x01871148(aiStack_88[0] + -0xc,&iStack_9c);
     }
   }
@@ -11044,7 +11044,7 @@ void World::create(uintptr_t p1, uint16_t v2, int n3, int n4) {
     uVar6 = stub_PhysXManager_GetPhysXScene(uVar6, &iStack_9c);
     fld_0x5c_u32() = uVar6;
     if (iStack_9c + -0xc != iVar8) {
-      iVar2 = stub_func_0x018858cc(iStack_9c + -4,0xffffffff);
+      iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_9c + -4),-1,__ATOMIC_SEQ_CST);
       if (iVar2 < 1) {
         stub_func_0x01871148(iStack_9c + -0xc,auStack_a0);
         uVar6 = fld_0x5c_u32();
@@ -13705,7 +13705,7 @@ joined_r0x00b0cfc4:
     (*pcVar10)(&piStack_38,&piStack_38,3);
   }
   if ((iStack_44 + -0xc != *(int *)(iRam00b0d010 + 0xb0cf82)) &&
-     (iVar3 = stub_func_0x018858cc(iStack_44 + -4,0xffffffff), iVar3 < 1)) {
+     (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_44 + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
     stub_func_0x01871148(iStack_44 + -0xc,&piStack_38);
   }
   return;

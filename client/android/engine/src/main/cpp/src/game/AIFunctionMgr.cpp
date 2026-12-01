@@ -662,7 +662,7 @@ uint32_t AIFunctionMgr::GetTime() {
     uVar1 = __fb(__asf(uVar1) + __asf(uRam00a564ec));
     iVar2 = (__asf(uVar1) >= __asf(uRam00a564e4));
     if (iVar2 != 0) {
-      uVar1 = stub_func_0x01884ef8(uVar1, uRam00a564e4);
+      uVar1 = __fb(__asf(uVar1) - __asf(uRam00a564e4));
     }
   }
   return uVar1;
@@ -723,7 +723,7 @@ uint32_t AIFunctionMgr::GetPlantWorkRange(uintptr_t v1) {
   stub_ScriptVM_callFunction(uVar1, iRam00a56610 + 0xa565a8, iRam00a56614 + 0xa565aa, iStack_18, &uStack_14);
   uVar1 = uStack_14;
   iVar3 = iStack_18 + -0xc;
-  if ((iVar3 != iVar2) && (iVar2 = stub_func_0x018858cc(iStack_18 + -4, 0xffffffff), iVar2 < 1)) {
+  if ((iVar3 != iVar2) && (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_18 + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
     stub_func_0x01871148(iVar3, auStack_1c);
   }
   return uVar1;
@@ -2899,7 +2899,7 @@ uint64_t AIFunctionMgr::findNearestActor(uintptr_t p1, int n2, int n3, int n4) {
     stub_func_0x018722e4(&iStack_24, iRam00a58a48 + 0xa589d8, auStack_2c);
     ((ClientActor*)(uintptr_t)(__b_p1))->findNearestActor((uintptr_t)(&uStack_20),(int)(n3),(int)(n4),(int)(n2),(int)(uRam00a58a4c),(uint64_t)(0),(uint64_t)(&iStack_24),(bool)(0));
     if ((iStack_24 + -0xc != *(int *)(uintptr_t)(iRam00a58a50 + 0xa58a04)) &&
-       (iVar1 = stub_func_0x018858cc(iStack_24 + -4, 0xffffffff), iVar1 < 1)) {
+       (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_24 + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
       stub_func_0x01871148(iStack_24 + -0xc, auStack_28);
     }
   }
@@ -3000,7 +3000,7 @@ int AIFunctionMgr::giveItem(int n1, int n2, uintptr_t p3, uintptr_t p4, bool b5)
           iVar3 = stub_BackPack_tryAddItem(iVar1, n1, n2, uVar6, uVar7, uVar8, uVar11, aiStack_2c[0])
           ;
           if ((aiStack_2c[0] + -0xc != *(int *)(uintptr_t)(iVar12 + iRam00a58d80)) &&
-             (iVar1 = stub_func_0x018858cc(aiStack_2c[0] + -4, 0xffffffff), iVar1 < 1)) {
+             (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_2c[0] + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
             stub_func_0x01871148(aiStack_2c[0] + -0xc, auStack_30);
           }
           iVar1 = ((BackPackGrid*)(uintptr_t)(iVar5))->getNum();
@@ -3127,7 +3127,7 @@ uintptr_t AIFunctionMgr::giveAllItem(uintptr_t p1, uintptr_t p2) {
             iVar4 = stub_BackPack_tryAddItem(iVar1, uVar5, uVar6, uVar7, uVar8, uVar9, uVar12, aiStack_2c[0]);
             iVar16 = aiStack_2c[0] + -0xc;
             if ((iVar16 != *(int *)(uintptr_t)(iVar13 + iRam00a59044)) &&
-               (iVar10 = stub_func_0x018858cc(aiStack_2c[0] + -4, 0xffffffff), iVar10 < 1)) {
+               (iVar10 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_2c[0] + -4),-1,__ATOMIC_SEQ_CST), iVar10 < 1)) {
               stub_func_0x01871148(iVar16, auStack_30);
             }
             iVar16 = ((BackPackGrid*)(uintptr_t)(iVar11))->getNum();
@@ -3162,7 +3162,7 @@ uintptr_t AIFunctionMgr::giveAllItem(uintptr_t p1, uintptr_t p2) {
             iVar11 = (*pcVar14)(piVar2,uVar5,uVar6,uVar7,uVar8,uVar9,uVar12,aiStack_2c[0]);
             iVar4 = aiStack_2c[0] + -0xc;
             if ((iVar4 != *(int *)(uintptr_t)(iVar13 + iRam00a59044)) &&
-               (iVar16 = stub_func_0x018858cc(aiStack_2c[0] + -4, 0xffffffff), iVar16 < 1)) {
+               (iVar16 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_2c[0] + -4),-1,__ATOMIC_SEQ_CST), iVar16 < 1)) {
               stub_func_0x01871148(iVar4, auStack_30);
             }
             iVar4 = ((BackPackGrid*)(uintptr_t)(iVar3))->getNum();
@@ -3254,13 +3254,13 @@ void AIFunctionMgr::discardItem(uintptr_t p1, int n2, int n3) {
 LAB_00a592ae:
         iVar10 = *(int *)(uintptr_t)(iVar10 + iRam00a5936c);
         if ((iStack_2c + -0xc != iVar10) &&
-           (iVar1 = stub_func_0x018858cc(iStack_2c + -4, 0xffffffff), iVar1 < 1)) {
+           (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_2c + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
           stub_func_0x01871148(iStack_2c + -0xc, &uStack_70);
         }
         if (iStack_30 + -0xc == iVar10) {
           return;
         }
-        iVar10 = stub_func_0x018858cc(iStack_30 + -4, 0xffffffff);
+        iVar10 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_30 + -4),-1,__ATOMIC_SEQ_CST);
         if (iVar10 < 1) {
           stub_func_0x01871148(iStack_30 + -0xc, &uStack_70);
           return;
@@ -3303,7 +3303,7 @@ LAB_00a592ae:
       *(uint32_t *)(uintptr_t)(iVar7 + 0x84) = uVar4;
       uVar4 = GenRandomFloat();
       uVar9 = GenRandomFloat();
-      uVar4 = stub_func_0x01884ef8(uVar4, uVar9);
+      uVar4 = __fb(__asf(uVar4) - __asf(uVar9));
       uVar4 = __fb(__asf(uVar4) * __asf(uRam00a59374));
       uVar4 = __fb(__asf(*(uint32_t *)(uintptr_t)(iVar7 + 0x80)) + __asf(uVar4));
       *(uint32_t *)(uintptr_t)(iVar7 + 0x80) = uVar4;
@@ -3317,11 +3317,11 @@ LAB_00a592ae:
       if (iStack_88 < 1) goto LAB_00a592ae;
       iVar2 = *(int *)(uintptr_t)(iVar10 + iRam00a5936c);
       iVar3 = iStack_2c + -0xc;
-      if ((iVar3 != iVar2) && (iVar6 = stub_func_0x018858cc(iStack_2c + -4, 0xffffffff), iVar6 < 1)) {
+      if ((iVar3 != iVar2) && (iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_2c + -4),-1,__ATOMIC_SEQ_CST), iVar6 < 1)) {
         stub_func_0x01871148(iVar3, &uStack_70);
       }
       iVar3 = iStack_30 + -0xc;
-      if ((iVar3 != iVar2) && (iVar2 = stub_func_0x018858cc(iStack_30 + -4, 0xffffffff), iVar2 < 1)) {
+      if ((iVar3 != iVar2) && (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_30 + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
         stub_func_0x01871148(iVar3, &uStack_70);
       }
     }
@@ -3444,11 +3444,11 @@ void AIFunctionMgr::equipWeapon(uintptr_t p1, int n2, int n3) {
         stub_BackPackGrid_setItem(iVar3, iVar2, 0xffffffff);
         stub_BackPackGrid_setItem(iVar2, &uStack_64, 0xffffffff);
         iVar3 = iStack_2c + -0xc;
-        if ((iVar3 != iVar4) && (iVar5 = stub_func_0x018858cc(iStack_2c + -4, 0xffffffff), iVar5 < 1)) {
+        if ((iVar3 != iVar4) && (iVar5 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_2c + -4),-1,__ATOMIC_SEQ_CST), iVar5 < 1)) {
           stub_func_0x01871148(iVar3, auStack_68);
         }
         iVar3 = iStack_30 + -0xc;
-        if ((iVar3 != iVar4) && (iVar4 = stub_func_0x018858cc(iStack_30 + -4, 0xffffffff), iVar4 < 1)) {
+        if ((iVar3 != iVar4) && (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_30 + -4),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
           stub_func_0x01871148(iVar3, auStack_68);
         }
       }
@@ -4798,7 +4798,7 @@ uint32_t AIFunctionMgr::GetNearestActorPos(uintptr_t p1, int n2, uintptr_t p3, i
     stub_func_0x018722e4(aiStack_24, iRam00a5ad0c + 0xa5ac3a, auStack_2c);
     iVar1 = ((ClientActor*)(uintptr_t)(__b_p1))->findNearestActor((uintptr_t)(__b_p3),(int)(((((int)(((uint)(n5 >> 0x1f) >> 0x1c) + n5) )>> 4)) + 1),(int)(n4),(int)(n2),(int)(iRam00a5ad10 * n5 * n5),(uint64_t)(0),(uint64_t)(aiStack_24),(bool)(0));
     if ((aiStack_24[0] + -0xc != *(int *)(uintptr_t)(iRam00a5ad14 + 0xa5ac7c)) &&
-       (iVar4 = stub_func_0x018858cc(aiStack_24[0] + -4, 0xffffffff), iVar4 < 1)) {
+       (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_24[0] + -4),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
       stub_func_0x01871148(aiStack_24[0] + -0xc, auStack_28);
     }
     if ((iVar1 != 0) && (iVar1 = getActorByObjId((uintptr_t)(this), __b_p1), iVar1 != 0))
@@ -5296,7 +5296,7 @@ uintptr_t AIFunctionMgr::GetOneOfBlockPosInRange(uintptr_t p1, int n2, int n3, i
   stub_Array_parse(&iStack_40, &iStack_34);
   iVar8 = iStack_34 + -0xc;
   if ((iVar8 == *(int *)(uintptr_t)(iRam00a5b628 + 0xa5b3cc)) ||
-     (iVar4 = stub_func_0x018858cc(iStack_34 + -4, 0xffffffff), 0 < iVar4)) {
+     (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_34 + -4),-1,__ATOMIC_SEQ_CST), 0 < iVar4)) {
     piVar5 = (decltype(piVar5))(uintptr_t)(*(int **)(uintptr_t)(__b_p1 + 0x90));
   }
   else {
@@ -8274,7 +8274,7 @@ void AIFunctionMgr::modifyName(int64_t v1, uintptr_t o2) {
           stub_func_0x01871e10(aiStack_38, v4);
           stub_ClientMob_setDisplayName(iVar1, aiStack_38);
           if ((aiStack_38[0] + -0xc != *(int *)(uintptr_t)(iVar3 + iRam00a5ea5c)) &&
-             (iVar3 = stub_func_0x018858cc(aiStack_38[0] + -4, 0xffffffff), iVar3 < 1)) {
+             (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_38[0] + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
             stub_func_0x01871148(aiStack_38[0] + -0xc, auStack_3c);
           }
         }

@@ -81,7 +81,6 @@ static uint32_t uRam00d99880 = 0;
 static uint32_t uRam00d999ec = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub___dynamic_cast(...) { return 0; }
-static inline intptr_t stub___fldd(...) { return 0; }
 static inline intptr_t stub_stub_ActorVehicleAssemble_convertWcoord_2(...) { return 0; }
 static inline intptr_t stub_stub_BlockGeomTemplate_getFaceVerts_2(...) { return 0; }
 static inline intptr_t stub_stub_ClientPlayer_getCurToolID(...) { return 0; }
@@ -221,7 +220,7 @@ void BlockButton::createBlockMesh(BaseSection* p1, WCoord const& p2, SectionMesh
   uStack_d0 = 0;
   uStack_cc = 0;
   reinterpret_cast<BaseSection *>(__b_p1)->getBlockVertexLight((*(WCoord *)(uintptr_t)(__b_p2)), (float *)(uintptr_t)(&uStack_e8));
-  puVar1 = (uint16_t *)((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x14)))(__b_p1,stub___fldd((uintptr_t)__b_p2, 0),stub___fldd((uintptr_t)__b_p2, (1) * 4),stub___fldd((uintptr_t)__b_p2, (2) * 4));
+  puVar1 = (uint16_t *)((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x14)))(__b_p1,ui01_fldd((uintptr_t)__b_p2, 0),ui01_fldd((uintptr_t)__b_p2, (1) * 4),ui01_fldd((uintptr_t)__b_p2, (2) * 4));
   uVar5 = (int)(uint)*puVar1 >> 0xc;
   if ((uVar5 & 8) == 0) {
     iVar3 = (*(int32_t *)((char *)this + 0xa4));
@@ -305,7 +304,7 @@ void BlockButton::blockTick(World* p1, WCoord const& p2)
   int iStack_28;
   int iStack_24;
 
-  uVar1 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x40)))(__b_p1,__b_p2);
+  uVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x40)))(__b_p1,__b_p2);
   if ((uVar1 & 4) == 0) {
     if ((int)(uVar1 << 0x1c) < 0) {
       this->setActive((World *)(uintptr_t)(__b_p1), (*(WCoord *)(uintptr_t)(__b_p2)), uVar1);
@@ -313,14 +312,14 @@ void BlockButton::blockTick(World* p1, WCoord const& p2)
   }
   else {
     if ((char)(*(uint32_t *)((char *)this + 0xa8)) == '\0') {
-      ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x50)))(__b_p1,__b_p2,uVar1 & 0xfffffffb,3);
+      ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x50)))(__b_p1,__b_p2,uVar1 & 0xfffffffb,3);
       this->onChangeState((World *)(uintptr_t)(__b_p1), (*(WCoord *)(uintptr_t)(__b_p2)), uVar1 & 3);
-      uVar2 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x20)))(__b_p1);
-      iStack_28 = stub___fldd((uintptr_t)__b_p2, (1) * 4) * 100 + 0x32;
-      iStack_2c = stub___fldd((uintptr_t)__b_p2, 0) * 100 + 0x32;
-      iStack_24 = stub___fldd((uintptr_t)__b_p2, (2) * 4) * 100 + 0x32;
+      uVar2 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x20)))(__b_p1);
+      iStack_28 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) * 100 + 0x32;
+      iStack_2c = ui01_fldd((uintptr_t)__b_p2, 0) * 100 + 0x32;
+      iStack_24 = ui01_fldd((uintptr_t)__b_p2, (2) * 4) * 100 + 0x32;
       stub_stub_EffectManager_playSound_2(uVar2, &iStack_2c, iRam00d999e8 + 0xd99964, uRam00d999ec, 0x3f000000, 3, 0xffffffff);
-      ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x68)))(__b_p1,__b_p2,1);
+      ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x68)))(__b_p1,__b_p2,1);
     }
     else {
       iVar4 = this->actorCollide((World *)(uintptr_t)(__b_p1), (*(WCoord *)(uintptr_t)(__b_p2)));
@@ -329,7 +328,7 @@ void BlockButton::blockTick(World* p1, WCoord const& p2)
       }
     }
     if ((int)(uVar1 << 0x1c) < 0) {
-      piVar3 = (int *)((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x1c)))(__b_p1);
+      piVar3 = (int *)((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x1c)))(__b_p1);
       pcVar5 = *(ui01_Fn *)(*piVar3 + 0xc);
       iVar4 = (*(uint32_t *)((char *)this + 0x8));
       if (*(ui01_Fn *)((*(uint32_t *)((char *)this + 0x0)) + 0x8c) == *(ui01_Fn *)(iRam00d999f0 + 0xd99996)) {
@@ -408,9 +407,9 @@ undefined4 BlockButton::onTrigger(World* p1, WCoord const& p2, DirectionType v3,
   int iStack_28;
   int iStack_24;
 
-  iVar1 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 8)))(__b_p1);
+  iVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 8)))(__b_p1);
   if (iVar1 == 0) {
-    uVar2 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x40)))(__b_p1,__b_p2);
+    uVar2 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x40)))(__b_p1,__b_p2);
     if ((__b_p4 == 0) || (iVar1 = stub_stub_ClientPlayer_getCurToolID(__b_p4), iVar1 != iRam00d99668)) {
       if (-1 < (int)(uVar2 << 0x1d)) {
         this->setActive((World *)(uintptr_t)(__b_p1), (*(WCoord *)(uintptr_t)(__b_p2)), uVar2);
@@ -423,16 +422,16 @@ undefined4 BlockButton::onTrigger(World* p1, WCoord const& p2, DirectionType v3,
       else {
         uVar2 = uVar2 & 0xfffffff7;
       }
-      ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x50)))(__b_p1,__b_p2,uVar2,3);
-      uVar3 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x20)))(__b_p1);
-      iStack_24 = stub___fldd((uintptr_t)__b_p2, (2) * 4) * 100 + 0x32;
-      iStack_28 = stub___fldd((uintptr_t)__b_p2, (1) * 4) * 100 + 0x32;
-      iStack_2c = stub___fldd((uintptr_t)__b_p2, 0) * 100 + 0x32;
+      ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x50)))(__b_p1,__b_p2,uVar2,3);
+      uVar3 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x20)))(__b_p1);
+      iStack_24 = ui01_fldd((uintptr_t)__b_p2, (2) * 4) * 100 + 0x32;
+      iStack_28 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) * 100 + 0x32;
+      iStack_2c = ui01_fldd((uintptr_t)__b_p2, 0) * 100 + 0x32;
       reinterpret_cast<EffectManager *>(uVar3)->playParticleEffect((char const *)(uintptr_t)(iRam00d9966c + 0xd9961c), (*(WCoord *)(uintptr_t)(&iStack_2c)), 0x14, 0, 0, 1, 0x10, 0, (*(Ogre::ColorQuad *)(uintptr_t)(0xffffffff)), 0);
-      uVar3 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x20)))(__b_p1);
-      iStack_28 = stub___fldd((uintptr_t)__b_p2, (1) * 4) * 100 + 0x32;
-      iStack_24 = stub___fldd((uintptr_t)__b_p2, (2) * 4) * 100 + 0x32;
-      iStack_2c = stub___fldd((uintptr_t)__b_p2, 0) * 100 + 0x32;
+      uVar3 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x20)))(__b_p1);
+      iStack_28 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) * 100 + 0x32;
+      iStack_24 = ui01_fldd((uintptr_t)__b_p2, (2) * 4) * 100 + 0x32;
+      iStack_2c = ui01_fldd((uintptr_t)__b_p2, 0) * 100 + 0x32;
       stub_stub_EffectManager_playSound_2(uVar3, &iStack_2c, iRam00d99670 + 0xd9965e, 0x3f800000, 0x3f800000, 3, 0xffffffff);
     }
   }
@@ -454,8 +453,8 @@ undefined4 BlockButton::onActorCollidedWithBlock(World* p1, WCoord const& p2, Cl
   int iVar1;
 
   if ((*(int8_t *)((char *)this + 0xa8)) != '\0') {
-    iVar1 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x40)))
-                      (__b_p1,__b_p2,__b_p2,*(ui01_Fn *)(stub___fldd((uintptr_t)__b_p1, 0) + 0x40),__b_p3);
+    iVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x40)))
+                      (__b_p1,__b_p2,__b_p2,*(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x40),__b_p3);
     if ((-1 < iVar1 << 0x1d) && (this->actorCollide((World *)(uintptr_t)(__b_p1), (*(WCoord *)(uintptr_t)(__b_p2))), __b_p3 != 0)) {
       (*(uint32_t *)((char *)this + 0xb0)) = *(uint32_t *)(__b_p3 + 0xe0);
     }
@@ -470,11 +469,11 @@ void BlockButton::onNotify(World* p1, WCoord const& p2, int n3)
   uintptr_t __b_p2 = (uintptr_t)&p2;
   int iVar1;
 
-  ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x40)))(__b_p1,__b_p2);
-  iVar1 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x74)))(__b_p1);
+  ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x40)))(__b_p1,__b_p2);
+  iVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x74)))(__b_p1);
   if (iVar1 == 0) {
     this->dropBlockAsItem((World*)(__b_p1), *(WCoord const *)(uintptr_t)(__b_p2), (int)(0), (BLOCK_MINE_TYPE)(1), ui01_asf(0x3f800000));
-    ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x48)))(__b_p1,__b_p2,3);
+    ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x48)))(__b_p1,__b_p2,3);
   }
   return;
 }
@@ -497,7 +496,7 @@ void BlockButton::canPutOntoFace(WorldProxy* p1, WCoord const& p2, int n3)
     uVar2 = 0;
   }
   else {
-    puVar1 = (uint16_t *)((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x14)))();
+    puVar1 = (uint16_t *)((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x14)))();
     uVar2 = reinterpret_cast<BlockMaterial *>(*puVar1 & 0xfff)->isNormalCube(0);
   }
   return;
@@ -512,7 +511,7 @@ undefined4 BlockButton::outputStrongEnergy(World* p1, WCoord const& p2, Directio
   uint8_t bVar1;
   uint uVar2;
 
-  uVar2 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x40)))(__b_p1,__b_p2,__b_p2,stub___fldd((uintptr_t)__b_p1, 0),__b_v3);
+  uVar2 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x40)))(__b_p1,__b_p2,__b_p2,ui01_fldd((uintptr_t)__b_p1, 0),__b_v3);
   bVar1 = 0;
   if ((uVar2 & 4) != 0) {
     bVar1 = -((uVar2 & 3) == __b_v3) & 0xf;
@@ -529,8 +528,8 @@ undefined4 BlockButton::outputStrongEnergy(World* p1, WCoord const& p2, WCoord c
   uint uVar1;
   uint32_t uVar2;
 
-  uVar1 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x40)))
-                    (__b_p1,__b_p2,__b_p2,*(ui01_Fn *)(stub___fldd((uintptr_t)__b_p1, 0) + 0x40),__b_p3);
+  uVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x40)))
+                    (__b_p1,__b_p2,__b_p2,*(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x40),__b_p3);
   uVar2 = 0;
   if ((uVar1 & 4) != 0) {
     uVar2 = 0xf;
@@ -547,8 +546,8 @@ undefined4 BlockButton::outputWeakEnergy(World* p1, WCoord const& p2, DirectionT
   uint uVar1;
   uint32_t uVar2;
 
-  uVar1 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x40)))
-                    (__b_p1,__b_p2,__b_p2,*(ui01_Fn *)(stub___fldd((uintptr_t)__b_p1, 0) + 0x40),__b_v3);
+  uVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x40)))
+                    (__b_p1,__b_p2,__b_p2,*(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x40),__b_v3);
   uVar2 = 0;
   if ((uVar1 & 4) != 0) {
     uVar2 = 0xf;
@@ -668,43 +667,43 @@ undefined4 BlockButton::actorCollide(World* p1, WCoord const& p2)
   int iStack_30;
   int iStack_2c;
 
-  uVar1 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x40)))(__b_p1,__b_p2);
+  uVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x40)))(__b_p1,__b_p2);
   uVar2 = ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 0x108)))(this,__b_p1,__b_p2,1);
   uVar6 = (uVar1 & 7) >> 2;
   if (uVar6 < uVar2) {
-    ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x50)))(__b_p1,__b_p2,uVar1 | 4,3);
+    ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x50)))(__b_p1,__b_p2,uVar1 | 4,3);
     this->onChangeState((World *)(uintptr_t)(__b_p1), (*(WCoord *)(uintptr_t)(__b_p2)), uVar1 & 3);
-    ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x68)))(__b_p1,__b_p2,1);
+    ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x68)))(__b_p1,__b_p2,1);
     iVar5 = stub___dynamic_cast(__b_p1,*(uint32_t *)(iRam00d99874 + 0xd997c4),
                            *(uint32_t *)(iRam00d99878 + 0xd997c6),0);
     if (iVar5 == 0) {
-      uVar3 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x20)))(__b_p1);
-      iStack_2c = stub___fldd((uintptr_t)__b_p2, (2) * 4) * 100 + 0x32;
-      iStack_30 = stub___fldd((uintptr_t)__b_p2, (1) * 4) * 100 + 0x32;
-      iStack_34 = stub___fldd((uintptr_t)__b_p2, 0) * 100 + 0x32;
+      uVar3 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x20)))(__b_p1);
+      iStack_2c = ui01_fldd((uintptr_t)__b_p2, (2) * 4) * 100 + 0x32;
+      iStack_30 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) * 100 + 0x32;
+      iStack_34 = ui01_fldd((uintptr_t)__b_p2, 0) * 100 + 0x32;
       stub_stub_EffectManager_playSound_2(uVar3, &iStack_34, iRam00d99888 + 0xd99862, uRam00d99870, uRam00d99880, 3, 0xffffffff);
     }
     else {
       stub_stub_ActorVehicleAssemble_convertWcoord_2(&iStack_34, *(uint32_t *)(iVar5 + iRam00d9987c), ui01_fldd((uintptr_t)__b_p2, 0), ui01_fldd((uintptr_t)__b_p2, (1) * 4), ui01_fldd((uintptr_t)__b_p2, (2) * 4), 0);
-      uVar3 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x20)))(__b_p1);
+      uVar3 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x20)))(__b_p1);
       stub_stub_EffectManager_playSound_2(uVar3, &iStack_34, iRam00d99884 + 0xd99800, uRam00d99870, uRam00d99880, 3, 0xffffffff);
     }
   }
   if (uVar2 < uVar6) {
-    ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x50)))(__b_p1,__b_p2,uVar1 & 0xfffffffb,3);
+    ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x50)))(__b_p1,__b_p2,uVar1 & 0xfffffffb,3);
     this->onChangeState((World *)(uintptr_t)(__b_p1), (*(WCoord *)(uintptr_t)(__b_p2)), uVar1 & 3);
-    ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x68)))(__b_p1,__b_p2,1);
-    uVar3 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x20)))(__b_p1);
-    iStack_34 = stub___fldd((uintptr_t)__b_p2, 0) * 100 + 0x32;
-    iStack_2c = stub___fldd((uintptr_t)__b_p2, (2) * 4) * 100 + 0x32;
-    iStack_30 = stub___fldd((uintptr_t)__b_p2, (1) * 4) * 100 + 0x32;
+    ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x68)))(__b_p1,__b_p2,1);
+    uVar3 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x20)))(__b_p1);
+    iStack_34 = ui01_fldd((uintptr_t)__b_p2, 0) * 100 + 0x32;
+    iStack_2c = ui01_fldd((uintptr_t)__b_p2, (2) * 4) * 100 + 0x32;
+    iStack_30 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) * 100 + 0x32;
     stub_stub_EffectManager_playSound_2(uVar3, &iStack_34, iRam00d9986c + 0xd99786, uRam00d99870, 0x3f000000, 3, 0xffffffff);
     uVar3 = 0;
   }
   else {
     uVar3 = 0;
     if (uVar2 != 0) {
-      piVar4 = (int *)((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x1c)))(__b_p1);
+      piVar4 = (int *)((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x1c)))(__b_p1);
       pcVar7 = *(ui01_Fn *)(*piVar4 + 0xc);
       iVar5 = (*(uint32_t *)((char *)this + 0x8));
       if (*(ui01_Fn *)((*(uint32_t *)((char *)this + 0x0)) + 0x8c) == *(ui01_Fn *)(iRam00d99868 + 0xd996e8)) {

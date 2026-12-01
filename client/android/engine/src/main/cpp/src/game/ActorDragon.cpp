@@ -1233,7 +1233,7 @@ void ActorDragon::tickFly(bool b1) {
     uVar8 = __aeabi_d2f();
     uVar8 = __fb(__asf(uVar8) / __asf(uRam00cea9a0));
     uVar8 = __fb(__asf(uVar8) / __asf(uRam00cea9a4));
-    uVar8 = stub_func_0x01884ef8(uVar8, uRam00cea9a8);
+    uVar8 = __fb(__asf(uVar8) - __asf(uRam00cea9a8));
     iVar2 = (__asf(uVar8) > __asf(uRam00cea9ac));
     if (iVar2 == 0) {
       __fb(__asf(uVar8) * __asf(uRam00cea9a0));
@@ -1336,7 +1336,7 @@ void ActorDragon::tickFly(bool b1) {
   uVar8 = WrapAngleTo180(*(uint32_t *)(uintptr_t)(iVar10 + 0xc));
   *(uint32_t *)(uintptr_t)(iVar10 + 0xc) = uVar8;
   Direction2PitchYaw(&uStack_7c, 0, &uStack_64);
-  stub_func_0x01884ef8(uStack_7c, *(uint32_t *)(uintptr_t)(iVar10 + 0xc));
+  __fb(__asf(uStack_7c) - __asf(*(uint32_t *)(uintptr_t)(iVar10 + 0xc)));
   uVar8 = WrapAngleTo180();
   iVar2 = (__asf(uVar8) < __asf(uRam00cea9c0));
   if (iVar2 == 0) {
@@ -1396,7 +1396,7 @@ void ActorDragon::tickFly(bool b1) {
   piVar7 = __ptr<int *>(fld_0xa8_u32());
   iVar2 = *piVar7;
   uVar9 = __fb(__asf(uVar8) * __asf(uStack_90));
-  uVar8 = stub_func_0x01884ef8(0x3f800000, uVar8);
+  uVar8 = __fb(__asf(0x3f800000) - __asf(uVar8));
   uVar8 = __fb(__asf(uVar9) + __asf(uVar8));
   uVar8 = __fb(__asf(uVar8) * __asf(uRam00cea9d8));
   ((FnPtr_t)(*(void **)(uintptr_t)(iVar2 + 0x38)))(piVar7,0,0x3f800000,uVar8);

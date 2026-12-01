@@ -551,7 +551,7 @@ void ActorPray::createPrayIcon() {
     }
   }
   if ((iStack_28 + -0xc != *(int *)(uintptr_t)(iVar3 + iRam00d10b14)) &&
-     (iVar3 = stub_func_0x018858cc(iStack_28 + -4, 0xffffffff), iVar3 < 1)) {
+     (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_28 + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
     stub_func_0x01871148(iStack_28 + -0xc, aiStack_24);
   }
 }

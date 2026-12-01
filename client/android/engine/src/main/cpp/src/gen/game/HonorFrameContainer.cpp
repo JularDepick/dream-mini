@@ -101,7 +101,6 @@ static uint32_t uRam00dd8b20 = 0;
 static uint32_t uRam00dd8b24 = 0;
 static uint32_t uRam00dd8b28 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub___fldd(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00642430(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }
@@ -153,9 +152,9 @@ HonorFrameContainer::HonorFrameContainer(int n1, int n2, WCoord const& p3)
   (*(uint32_t *)((char *)this + 0x14)) = 0;
   (*(uint32_t *)((char *)this + 0x20)) = 0;
   (*(uint32_t *)((char *)this + 0x24)) = 0;
-  (*(uint32_t *)((char *)this + 0x28)) = stub___fldd((uintptr_t)__b_p3, 0);
-  (*(uint32_t *)((char *)this + 0x2c)) = stub___fldd((uintptr_t)__b_p3, (1) * 4);
-  (*(uint32_t *)((char *)this + 0x30)) = stub___fldd((uintptr_t)__b_p3, (2) * 4);
+  (*(uint32_t *)((char *)this + 0x28)) = ui01_fldd((uintptr_t)__b_p3, 0);
+  (*(uint32_t *)((char *)this + 0x2c)) = ui01_fldd((uintptr_t)__b_p3, (1) * 4);
+  (*(uint32_t *)((char *)this + 0x30)) = ui01_fldd((uintptr_t)__b_p3, (2) * 4);
   (*(uint32_t *)((char *)this + 0x10)) = 0;
   *(uint8_t *)(((uintptr_t)this) + 0x41) = 0;
   (*(uint32_t *)((char *)this + 0x1c)) = -1;
@@ -228,7 +227,7 @@ undefined4 HonorFrameContainer::load(void const* p1)
   uint uVar5;
   uint *puVar6;
 
-  puVar6 = (uint *)((intptr_t)__b_p1 - stub___fldd((uintptr_t)__b_p1, 0));
+  puVar6 = (uint *)((intptr_t)__b_p1 - ui01_fldd((uintptr_t)__b_p1, 0));
   uVar5 = (uint)(uint16_t)*puVar6;
   iVar2 = 0;
   if (4 < uVar5) {
@@ -242,16 +241,16 @@ undefined4 HonorFrameContainer::load(void const* p1)
   }
   reinterpret_cast<WorldContainer *>(this)->loadContainerCommon((FBSave::ContainerCommon const *)(uintptr_t)(iVar2));
   uVar4 = 0;
-  if (6 < *(uint16_t *)((intptr_t)__b_p1 - stub___fldd((uintptr_t)__b_p1, 0))) {
-    uVar4 = ((uint16_t *)((intptr_t)__b_p1 - stub___fldd((uintptr_t)__b_p1, 0)))[3];
+  if (6 < *(uint16_t *)((intptr_t)__b_p1 - ui01_fldd((uintptr_t)__b_p1, 0))) {
+    uVar4 = ((uint16_t *)((intptr_t)__b_p1 - ui01_fldd((uintptr_t)__b_p1, 0)))[3];
     if (uVar4 != 0) {
       uVar4 = *(uint16_t *)((intptr_t)__b_p1 + (uint)uVar4);
     }
   }
   (*(uint32_t *)((char *)this + 0x50)) = uVar4;
   uVar3 = 0;
-  if ((8 < *(uint16_t *)((intptr_t)__b_p1 - stub___fldd((uintptr_t)__b_p1, 0))) &&
-     (uVar5 = (uint)((uint16_t *)((intptr_t)__b_p1 - stub___fldd((uintptr_t)__b_p1, 0)))[4], uVar5 != 0)) {
+  if ((8 < *(uint16_t *)((intptr_t)__b_p1 - ui01_fldd((uintptr_t)__b_p1, 0))) &&
+     (uVar5 = (uint)((uint16_t *)((intptr_t)__b_p1 - ui01_fldd((uintptr_t)__b_p1, 0)))[4], uVar5 != 0)) {
     uVar3 = *(uint8_t *)((intptr_t)__b_p1 + uVar5);
   }
   (*(uint32_t *)((char *)this + 0x52)) = uVar3;

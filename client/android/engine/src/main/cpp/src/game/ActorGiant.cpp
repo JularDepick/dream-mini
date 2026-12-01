@@ -2252,7 +2252,7 @@ void ActorGiant::tickWalk(bool b1) {
   uVar8 = WrapAngleTo180(*(uint32_t *)(uintptr_t)(iVar10 + 0xc));
   *(uint32_t *)(uintptr_t)(iVar10 + 0xc) = uVar8;
   Direction2PitchYaw(&uStack_7c, 0, &uStack_64);
-  stub_func_0x01884ef8(uStack_7c, *(uint32_t *)(uintptr_t)(iVar10 + 0xc));
+  __fb(__asf(uStack_7c) - __asf(*(uint32_t *)(uintptr_t)(iVar10 + 0xc)));
   uVar8 = WrapAngleTo180();
   iVar2 = (__asf(uVar8) < __asf(uRam00cfa538));
   if (iVar2 == 0) {

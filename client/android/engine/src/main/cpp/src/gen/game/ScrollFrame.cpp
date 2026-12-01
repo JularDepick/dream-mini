@@ -52,6 +52,15 @@ static inline uint64_t ui01_uldivmod(uint64_t a, uint64_t b) { return b ? a / b 
 static inline uint64_t ui01_lmul(uint64_t a, uint64_t b) { return a * b; }
 static inline uint64_t ui01_llsl(uint64_t a, uint32_t b) { return a << (b & 63); }
 static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (a > b ? 1 : 0); }
+// ---- ARM EABI 软浮点转换/比较/运算的真实现: 实参按 ARM 寄存器字宽传递 (float 为 32 位位型, double 为 低字/高字 两个 32 位字) ----
+static inline int32_t ui01_aeabi_f2iz(uint32_t fb) {
+  float f = ui01_asf(fb);
+  if (f != f) return 0;
+  if (!(f >= -2147483648.0f)) return (int32_t)0x80000000;
+  if (!(f < 2147483648.0f)) return (int32_t)0x7fffffff;
+  return (int32_t)f;
+}
+static inline uint32_t ui01_aeabi_i2f(int32_t v) { return ui01_fb((float)v); }
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 static int32_t iRam00f38024 = 0;
@@ -61,9 +70,6 @@ static int32_t iRam00f38994 = 0;
 static int32_t iRam00f38b94 = 0;
 static int32_t iRam00f38c34 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub___asf(...) { return 0; }
-static inline intptr_t stub___fb(...) { return 0; }
-static inline intptr_t stub___fldd(...) { return 0; }
 static inline intptr_t stub_stub_Frame_CalAbsRectSelf(...) { return 0; }
 static inline intptr_t stub_stub_Frame_CopyMembers(...) { return 0; }
 static inline intptr_t stub_stub_Frame_Frame_2(...) { return 0; }
@@ -72,8 +78,6 @@ static inline intptr_t stub_stub_Frame_Save(...) { return 0; }
 static inline intptr_t stub_stub_LayoutFrame_PointInLayoutFrame(...) { return 0; }
 static inline intptr_t stub_stub_XMLDocument_NewElement(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_InsertEndChild(...) { return 0; }
-static inline intptr_t stub_stub___aeabi_f2iz(...) { return 0; }
-static inline intptr_t stub_stub___aeabi_i2f(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00642520(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f38720(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f387cc(...) { return 0; }
@@ -230,7 +234,7 @@ undefined4 ScrollFrame::OnInputMessage(Ogre::InputEvent const& p1)
   uint32_t uVar1;
   int iVar2;
 
-  iVar2 = stub___fldd((uintptr_t)__b_p1, 0);
+  iVar2 = ui01_fldd((uintptr_t)__b_p1, 0);
   if (iVar2 == 4) {
     if (((*(uint32_t *)((char *)this + 0xe0)) & 2) != 0) {
       (*(uint32_t *)((char *)this + 0xe0)) = (*(uint32_t *)((char *)this + 0xe0)) & 0xfffffffd;
@@ -310,13 +314,11 @@ void ScrollFrame::AdjustChildren()
       iVar10 = *(int *)(iVar14 + 0x30);
       iStack_30 = iVar14;
       uVar1 = reinterpret_cast<UIObject *>(this)->GetName();
-      uVar2 = stub___fb(ui01_asf(*(uint32_t *)*puVar7) * ui01_asf(((uint32_t *)*puVar7)[5]));
-      uVar3 = stub___fb((float)(int32_t)ui01_w32(iVar12 - iVar9));
-      stub___fb(ui01_asf(uVar3) / ui01_asf(uVar2));
-      uVar3 = stub_stub___aeabi_f2iz();
-      uVar4 = stub___fb((float)(int32_t)ui01_w32(iVar10 - iVar11));
-      stub___fb(ui01_asf(uVar4) / ui01_asf(uVar2));
-      uVar2 = stub_stub___aeabi_f2iz();
+      uVar2 = ui01_fb(ui01_asf(*(uint32_t *)*puVar7) * ui01_asf(((uint32_t *)*puVar7)[5]));
+      uVar3 = ui01_fb((float)(int32_t)ui01_w32(iVar12 - iVar9));
+      uVar3 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(uVar3) / ui01_asf(uVar2)));
+      uVar4 = ui01_fb((float)(int32_t)ui01_w32(iVar10 - iVar11));
+      uVar2 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(uVar4) / ui01_asf(uVar2)));
       reinterpret_cast<LayoutFrame *>(iVar14)->SetPoint((*(FRAMEPOINT_T *)(uintptr_t)(iVar8)), (char const *)(uintptr_t)(uVar1), (*(FRAMEPOINT_T *)(uintptr_t)(iVar8)), uVar3, uVar2);
       piVar5 = (int *)stub_stub_func_0x00f38720((*(uint32_t *)((char *)this + 0x94)),
                                       (*(uint32_t *)((char *)this + 0x98)),&iStack_30,0);
@@ -372,20 +374,18 @@ void ScrollFrame::CalHorizonalScrollRange()
       if (iVar3 != 0) {
         iVar7 = iVar5 + 0x6c;
         uVar1 = reinterpret_cast<LayoutDim *>(iVar7)->GetX();
-        iVar3 = (stub___asf(uVar1) < stub___asf(uStack_2c));
+        iVar3 = (ui01_asf(uVar1) < ui01_asf(uStack_2c));
         if (iVar3 != 0) {
           uStack_2c = reinterpret_cast<LayoutDim *>(iVar7)->GetX();
         }
         uVar1 = reinterpret_cast<LayoutDim *>(iVar7)->GetX();
-        reinterpret_cast<LayoutFrame *>(iVar5)->GetWidth();
-        uVar2 = stub_stub___aeabi_i2f();
-        uVar1 = stub___fb(ui01_asf(uVar1) + ui01_asf(uVar2));
-        iVar3 = (stub___asf(uVar1) > stub___asf(uVar8));
+        uVar2 = ui01_aeabi_i2f((reinterpret_cast<LayoutFrame *>(iVar5)->GetWidth()));
+        uVar1 = ui01_fb(ui01_asf(uVar1) + ui01_asf(uVar2));
+        iVar3 = (ui01_asf(uVar1) > ui01_asf(uVar8));
         if (iVar3 != 0) {
           uVar8 = reinterpret_cast<LayoutDim *>(iVar7)->GetX();
-          reinterpret_cast<LayoutFrame *>(iVar5)->GetWidth();
-          uVar1 = stub_stub___aeabi_i2f();
-          uVar8 = stub___fb(ui01_asf(uVar8) + ui01_asf(uVar1));
+          uVar1 = ui01_aeabi_i2f((reinterpret_cast<LayoutFrame *>(iVar5)->GetWidth()));
+          uVar8 = ui01_fb(ui01_asf(uVar8) + ui01_asf(uVar1));
         }
       }
       if (uVar4 + 4 == iVar6) break;
@@ -395,16 +395,15 @@ void ScrollFrame::CalHorizonalScrollRange()
     uVar4 = ui01_fb(ui01_asf(uVar8) - ui01_asf(uStack_2c));
     uVar4 = uVar4 & 0x7fffffff;
   }
-  reinterpret_cast<LayoutFrame *>(this)->GetWidth();
-  uVar8 = stub_stub___aeabi_i2f();
+  uVar8 = ui01_aeabi_i2f((reinterpret_cast<LayoutFrame *>(this)->GetWidth()));
   uVar8 = ui01_fb(ui01_asf(uVar4) - ui01_asf(uVar8));
-  iVar3 = (stub___asf(uVar8) < stub___asf(0));
+  iVar3 = (ui01_asf(uVar8) < ui01_asf(0));
   if (iVar3 == 0) {
     iVar6 = (*(int32_t *)((char *)this + 0x164));
-    uVar1 = stub___fb((float)(int32_t)ui01_w32(iVar6));
-    stub___fb(ui01_asf(uVar8) / ui01_asf(uVar1));
+    uVar1 = ui01_fb((float)(int32_t)ui01_w32(iVar6));
+    ui01_fb(ui01_asf(uVar8) / ui01_asf(uVar1));
     stub_stub_func_0x00642520();
-    iVar3 = stub_stub___aeabi_f2iz();
+    iVar3 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(uVar8) / ui01_asf(uVar1)));
     iVar6 = iVar3 * iVar6;
   }
   else {
@@ -441,20 +440,18 @@ void ScrollFrame::CalVerticalScrollRange()
       if (iVar3 != 0) {
         iVar7 = iVar5 + 0x6c;
         uVar1 = reinterpret_cast<LayoutDim *>(iVar7)->GetY();
-        iVar3 = (stub___asf(uVar1) < stub___asf(uStack_2c));
+        iVar3 = (ui01_asf(uVar1) < ui01_asf(uStack_2c));
         if (iVar3 != 0) {
           uStack_2c = reinterpret_cast<LayoutDim *>(iVar7)->GetY();
         }
         uVar1 = reinterpret_cast<LayoutDim *>(iVar7)->GetY();
-        reinterpret_cast<LayoutFrame *>(iVar5)->GetHeight();
-        uVar2 = stub_stub___aeabi_i2f();
-        uVar1 = stub___fb(ui01_asf(uVar1) + ui01_asf(uVar2));
-        iVar3 = (stub___asf(uVar1) > stub___asf(uVar8));
+        uVar2 = ui01_aeabi_i2f((reinterpret_cast<LayoutFrame *>(iVar5)->GetHeight()));
+        uVar1 = ui01_fb(ui01_asf(uVar1) + ui01_asf(uVar2));
+        iVar3 = (ui01_asf(uVar1) > ui01_asf(uVar8));
         if (iVar3 != 0) {
           uVar8 = reinterpret_cast<LayoutDim *>(iVar7)->GetY();
-          reinterpret_cast<LayoutFrame *>(iVar5)->GetHeight();
-          uVar1 = stub_stub___aeabi_i2f();
-          uVar8 = stub___fb(ui01_asf(uVar8) + ui01_asf(uVar1));
+          uVar1 = ui01_aeabi_i2f((reinterpret_cast<LayoutFrame *>(iVar5)->GetHeight()));
+          uVar8 = ui01_fb(ui01_asf(uVar8) + ui01_asf(uVar1));
         }
       }
       if (uVar4 + 4 == iVar6) break;
@@ -464,16 +461,15 @@ void ScrollFrame::CalVerticalScrollRange()
     uVar4 = ui01_fb(ui01_asf(uVar8) - ui01_asf(uStack_2c));
     uVar4 = uVar4 & 0x7fffffff;
   }
-  reinterpret_cast<LayoutFrame *>(this)->GetHeight();
-  uVar8 = stub_stub___aeabi_i2f();
+  uVar8 = ui01_aeabi_i2f((reinterpret_cast<LayoutFrame *>(this)->GetHeight()));
   uVar8 = ui01_fb(ui01_asf(uVar4) - ui01_asf(uVar8));
-  iVar3 = (stub___asf(uVar8) < stub___asf(0));
+  iVar3 = (ui01_asf(uVar8) < ui01_asf(0));
   if (iVar3 == 0) {
     iVar6 = (*(int32_t *)((char *)this + 0x164));
-    uVar1 = stub___fb((float)(int32_t)ui01_w32(iVar6));
-    stub___fb(ui01_asf(uVar8) / ui01_asf(uVar1));
+    uVar1 = ui01_fb((float)(int32_t)ui01_w32(iVar6));
+    ui01_fb(ui01_asf(uVar8) / ui01_asf(uVar1));
     stub_stub_func_0x00642520();
-    iVar3 = stub_stub___aeabi_f2iz();
+    iVar3 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(uVar8) / ui01_asf(uVar1)));
     iVar6 = iVar3 * iVar6;
   }
   else {
@@ -496,17 +492,17 @@ bool ScrollFrame::CanDraw(_cg_tmpl_Ogre_TRect_int_const p1)
 
   bVar4 = false;
   puVar1 = (uint32_t *)((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f38278 + 0xf3821c) + 0xa8)))();
-  uVar2 = stub___fb((float)(int32_t)ui01_w32(ui01_fldd((uintptr_t)__b_p1, (3) * 4)));
-  iVar3 = (stub___asf(uVar2) <= stub___asf(puVar1[1]));
+  uVar2 = ui01_fb((float)(int32_t)ui01_w32(ui01_fldd((uintptr_t)__b_p1, (3) * 4)));
+  iVar3 = (ui01_asf(uVar2) <= ui01_asf(puVar1[1]));
   if (iVar3 == 0) {
-    uVar2 = stub___fb((float)(int32_t)ui01_w32(ui01_fldd((uintptr_t)__b_p1, (1) * 4)));
-    iVar3 = (stub___asf(uVar2) >= stub___asf(puVar1[3]));
+    uVar2 = ui01_fb((float)(int32_t)ui01_w32(ui01_fldd((uintptr_t)__b_p1, (1) * 4)));
+    iVar3 = (ui01_asf(uVar2) >= ui01_asf(puVar1[3]));
     if (iVar3 == 0) {
-      uVar2 = stub___fb((float)(int32_t)ui01_w32(ui01_fldd((uintptr_t)__b_p1, 0)));
-      iVar3 = (stub___asf(uVar2) >= stub___asf(puVar1[2]));
+      uVar2 = ui01_fb((float)(int32_t)ui01_w32(ui01_fldd((uintptr_t)__b_p1, 0)));
+      iVar3 = (ui01_asf(uVar2) >= ui01_asf(puVar1[2]));
       if (iVar3 == 0) {
-        uVar2 = stub___fb((float)(int32_t)ui01_w32(ui01_fldd((uintptr_t)__b_p1, (2) * 4)));
-        iVar3 = (stub___asf(uVar2) <= stub___asf(*puVar1));
+        uVar2 = ui01_fb((float)(int32_t)ui01_w32(ui01_fldd((uintptr_t)__b_p1, (2) * 4)));
+        iVar3 = (ui01_asf(uVar2) <= ui01_asf(*puVar1));
         bVar4 = iVar3 == 0;
       }
     }

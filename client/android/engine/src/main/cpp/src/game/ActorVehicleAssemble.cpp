@@ -480,7 +480,7 @@ ActorVehicleAssemble::~ActorVehicleAssemble() {
       iVar7 = *(int *)(uintptr_t)(iVar9 + 8);
       iVar5 = *(int *)(uintptr_t)(iVar9 + 0x10) + -0xc;
       if ((iVar5 == iVar6) ||
-         (iVar8 = stub_func_0x018858cc(*(int *)(uintptr_t)(iVar9 + 0x10) + -4, 0xffffffff), 0 < iVar8)) break;
+         (iVar8 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(iVar9 + 0x10) + -4),-1,__ATOMIC_SEQ_CST), 0 < iVar8)) break;
       stub_func_0x01871148(iVar5, auStack_2c);
       ::operator delete((void *)(uintptr_t)iVar9);
       iVar9 = iVar7;
@@ -1992,7 +1992,7 @@ LAB_00d2eaca:
       piVar21 = (decltype(piVar21))(uintptr_t)(piStack_34 + -3);
       piVar13 = (decltype(piVar13))(uintptr_t)(*(int **)(uintptr_t)(iVar12 + iRam00d2e97c));
       if ((piVar21 != piVar13) &&
-         (iVar5 = stub_func_0x018858cc(piStack_34 + -1, 0xffffffff, piVar13, piStack_34, piVar13), iVar5 < 1)) {
+         (iVar5 = __atomic_fetch_add((int32_t *)(uintptr_t)(piStack_34 + -1),-1,__ATOMIC_SEQ_CST), iVar5 < 1)) {
         stub_func_0x01871148(piVar21, auStack_38);
       }
       iVar5 = __fldd((uintptr_t)__b_p1, 0);
@@ -2008,7 +2008,7 @@ LAB_00d2eaca:
       piVar21 = (decltype(piVar21))(uintptr_t)(piStack_34 + -3);
       piVar13 = (decltype(piVar13))(uintptr_t)(*(int **)(uintptr_t)(iVar12 + iRam00d2e97c));
       if ((piVar21 != piVar13) &&
-         (iVar5 = stub_func_0x018858cc(piStack_34 + -1, 0xffffffff, piVar13, piStack_34, piVar13), iVar5 < 1)) {
+         (iVar5 = __atomic_fetch_add((int32_t *)(uintptr_t)(piStack_34 + -1),-1,__ATOMIC_SEQ_CST), iVar5 < 1)) {
         stub_func_0x01871148(piVar21, auStack_38);
       }
       iVar5 = __fldd((uintptr_t)__b_p1, 0);
@@ -3199,7 +3199,7 @@ LAB_00d461fc:
       iVar24 = *(int *)(uintptr_t)(iVar18 + 8);
       iVar22 = *(int *)(uintptr_t)(iVar18 + 0x10) + -0xc;
       if ((iVar22 != iVar16) &&
-         (iVar7 = stub_func_0x018858cc(*(int *)(uintptr_t)(iVar18 + 0x10) + -4, 0xffffffff), iVar7 < 1)) {
+         (iVar7 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(iVar18 + 0x10) + -4),-1,__ATOMIC_SEQ_CST), iVar7 < 1)) {
         stub_func_0x01871148(iVar22, &iStack_d0);
       }
       ::operator delete((void *)(uintptr_t)iVar18);
@@ -3714,28 +3714,28 @@ void ActorVehicleAssemble::update(float f1) {
         uVar9 = __fb(__asf((uint32_t)(uintptr_t)uVar2) * __asf((uint32_t)(uintptr_t)uVar11));
         uVar8 = __fb(__asf((uint32_t)(uintptr_t)uVar8) + __asf((uint32_t)(uintptr_t)uVar9));
         uVar9 = __fb(__asf((uint32_t)(uintptr_t)uVar3) * __asf((uint32_t)(uintptr_t)uVar7));
-        uStack_b8 = stub_func_0x01884ef8(uVar8, uVar9);
+        uStack_b8 = __fb(__asf(uVar8) - __asf(uVar9));
         uVar8 = __fb(__asf((uint32_t)(uintptr_t)uVar10) * __asf((uint32_t)(uintptr_t)uVar2));
         uVar9 = __fb(__asf((uint32_t)(uintptr_t)uVar4) * __asf((uint32_t)(uintptr_t)uVar7));
         uVar8 = __fb(__asf((uint32_t)(uintptr_t)uVar8) + __asf((uint32_t)(uintptr_t)uVar9));
         uVar9 = __fb(__asf((uint32_t)(uintptr_t)uVar6) * __asf((uint32_t)(uintptr_t)uVar3));
         uVar8 = __fb(__asf((uint32_t)(uintptr_t)uVar8) + __asf((uint32_t)(uintptr_t)uVar9));
         uVar9 = __fb(__asf((uint32_t)(uintptr_t)uVar1) * __asf((uint32_t)(uintptr_t)uVar11));
-        uStack_b4 = stub_func_0x01884ef8(uVar8, uVar9);
+        uStack_b4 = __fb(__asf(uVar8) - __asf(uVar9));
         uVar8 = __fb(__asf((uint32_t)(uintptr_t)uVar10) * __asf((uint32_t)(uintptr_t)uVar3));
         uVar9 = __fb(__asf((uint32_t)(uintptr_t)uVar4) * __asf((uint32_t)(uintptr_t)uVar11));
         uVar8 = __fb(__asf((uint32_t)(uintptr_t)uVar8) + __asf((uint32_t)(uintptr_t)uVar9));
         uVar9 = __fb(__asf((uint32_t)(uintptr_t)uVar1) * __asf((uint32_t)(uintptr_t)uVar7));
         uVar8 = __fb(__asf((uint32_t)(uintptr_t)uVar8) + __asf((uint32_t)(uintptr_t)uVar9));
         uVar9 = __fb(__asf((uint32_t)(uintptr_t)uVar6) * __asf((uint32_t)(uintptr_t)uVar2));
-        uStack_b0 = stub_func_0x01884ef8(uVar8, uVar9);
+        uStack_b0 = __fb(__asf(uVar8) - __asf(uVar9));
         uVar10 = __fb(__asf((uint32_t)(uintptr_t)uVar10) * __asf((uint32_t)(uintptr_t)uVar4));
         uVar6 = __fb(__asf((uint32_t)(uintptr_t)uVar1) * __asf((uint32_t)(uintptr_t)uVar6));
-        uVar6 = stub_func_0x01884ef8(uVar10, uVar6);
+        uVar6 = __fb(__asf(uVar10) - __asf(uVar6));
         uVar7 = __fb(__asf((uint32_t)(uintptr_t)uVar2) * __asf((uint32_t)(uintptr_t)uVar7));
-        uVar6 = stub_func_0x01884ef8(uVar6, uVar7);
+        uVar6 = __fb(__asf(uVar6) - __asf(uVar7));
         uVar7 = __fb(__asf((uint32_t)(uintptr_t)uVar11) * __asf((uint32_t)(uintptr_t)uVar3));
-        uStack_ac = stub_func_0x01884ef8(uVar6, uVar7);
+        uStack_ac = __fb(__asf(uVar6) - __asf(uVar7));
         iVar13 = *(int *)(uintptr_t)(*(int *)(uintptr_t)(((uintptr_t)this) + iRam00d43d8c) + iVar17);
         if (iVar13 == 0) {
           stub_func_0x0064240c(&uStack_a8, 0, 0x80);
@@ -3905,7 +3905,7 @@ uint32_t ActorVehicleAssemble::attackedVehicleFrom(uintptr_t p1, uintptr_t p2, u
             aiStack_e4[2] = __fldd((uintptr_t)__b_p1, (0xb) * 4);
             aiStack_e4[0] = __fldd((uintptr_t)__b_p1, (9) * 4);
             uVar5 = GetBlockDensity(fld_0x90_u32(), aiStack_e4, &iStack_fc);
-            uVar6 = stub_func_0x01884ef8(0x3f800000, uVar6);
+            uVar6 = __fb(__asf(0x3f800000) - __asf(uVar6));
             uVar5 = __fb(__asf((uint32_t)(uintptr_t)uVar5) * __asf((uint32_t)(uintptr_t)uVar6));
             uVar6 = __fb(__asf((uint32_t)(uintptr_t)uVar5) * __asf((uint32_t)(uintptr_t)uVar5));
             uVar5 = __fb(__asf((uint32_t)(uintptr_t)uVar6) + __asf((uint32_t)(uintptr_t)uVar5));
@@ -5500,11 +5500,11 @@ LAB_00d259b2:
     }
     else {
       puVar13 = (decltype(puVar13))(uintptr_t)(*(uint32_t **)(uintptr_t)(iRam00d25be0 + 0xd25b70));
-      uVar2 = stub_func_0x01884ef8(*(uint32_t *)(uintptr_t)(iVar4 + 0x38), *puVar13);
+      uVar2 = __fb(__asf(*(uint32_t *)(uintptr_t)(iVar4 + 0x38)) - __asf(*puVar13));
       uVar2 = __fb(__asf((uint32_t)(uintptr_t)uVar2) / __asf((uint32_t)(uintptr_t)uRam00d25be4));
-      uVar3 = stub_func_0x01884ef8(*(uint32_t *)(uintptr_t)(iVar4 + 0x3c), puVar13[1]);
+      uVar3 = __fb(__asf(*(uint32_t *)(uintptr_t)(iVar4 + 0x3c)) - __asf(puVar13[1]));
       uVar3 = __fb(__asf((uint32_t)(uintptr_t)uVar3) / __asf((uint32_t)(uintptr_t)uRam00d25be4));
-      uVar7 = stub_func_0x01884ef8(*(uint32_t *)(uintptr_t)(iVar4 + 0x40), puVar13[2]);
+      uVar7 = __fb(__asf(*(uint32_t *)(uintptr_t)(iVar4 + 0x40)) - __asf(puVar13[2]));
       uVar7 = __fb(__asf((uint32_t)(uintptr_t)uVar7) / __asf((uint32_t)(uintptr_t)uRam00d25be4));
       uStack_38 = *(uint32_t *)(uintptr_t)(iVar4 + 0x44);
       uStack_34 = *(uint32_t *)(uintptr_t)(iVar4 + 0x48);
@@ -6801,21 +6801,21 @@ uint32_t * ActorVehicleAssemble::computeChassisAABBDimensions(int n1) {
         do {
           uVar7 = *puVar13;
           uVar8 = *puVar15;
-          uVar1 = stub_func_0x01884ef8(uVar7, uVar8);
+          uVar1 = __fb(__asf(uVar7) - __asf(uVar8));
           iVar2 = (__asf((uint32_t)(uintptr_t)uVar1) > __asf((uint32_t)(uintptr_t)uVar9));
           if (iVar2 == 0) {
             uVar9 = uVar1;
           }
           uVar10 = puVar13[1];
           uVar11 = puVar15[1];
-          uVar1 = stub_func_0x01884ef8(uVar10, uVar11);
+          uVar1 = __fb(__asf(uVar10) - __asf(uVar11));
           iVar2 = (__asf((uint32_t)(uintptr_t)uVar1) > __asf((uint32_t)(uintptr_t)uStack_50));
           if (iVar2 == 0) {
             uStack_50 = uVar1;
           }
           uVar14 = puVar15[2];
           uVar12 = puVar13[2];
-          uVar1 = stub_func_0x01884ef8(uVar12, uVar14);
+          uVar1 = __fb(__asf(uVar12) - __asf(uVar14));
           iVar2 = (__asf((uint32_t)(uintptr_t)uVar1) > __asf((uint32_t)(uintptr_t)uStack_54));
           if (iVar2 == 0) {
             uStack_54 = uVar1;
@@ -6842,11 +6842,11 @@ uint32_t * ActorVehicleAssemble::computeChassisAABBDimensions(int n1) {
       puStack_34 = (decltype(puStack_34))(uintptr_t)(puStack_34 + 9);
     } while (puVar5 != puStack_34);
   }
-  uVar3 = stub_func_0x01884ef8(uVar3, uVar9);
+  uVar3 = __fb(__asf(uVar3) - __asf(uVar9));
   *__sret = uVar3;
-  uVar3 = stub_func_0x01884ef8(uStack_4c, uStack_50);
+  uVar3 = __fb(__asf(uStack_4c) - __asf(uStack_50));
   __sret[1] = uVar3;
-  uVar3 = stub_func_0x01884ef8(uStack_48, uStack_54);
+  uVar3 = __fb(__asf(uStack_48) - __asf(uStack_54));
   __sret[2] = uVar3;
   return (uint32_t *)(uintptr_t)__sret;
 }
@@ -6904,21 +6904,21 @@ uint32_t * ActorVehicleAssemble::computeChassisAABBDimensions() {
             do {
               uVar7 = *puVar11;
               uVar8 = *puVar13;
-              uVar2 = stub_func_0x01884ef8(uVar7, uVar8);
+              uVar2 = __fb(__asf(uVar7) - __asf(uVar8));
               iVar1 = (__asf((uint32_t)(uintptr_t)uVar2) > __asf((uint32_t)(uintptr_t)uStack_58));
               if (iVar1 == 0) {
                 uStack_58 = uVar2;
               }
               uVar14 = puVar13[1];
               uVar9 = puVar11[1];
-              uVar2 = stub_func_0x01884ef8(uVar9, uVar14);
+              uVar2 = __fb(__asf(uVar9) - __asf(uVar14));
               iVar1 = (__asf((uint32_t)(uintptr_t)uVar2) > __asf((uint32_t)(uintptr_t)uStack_5c));
               if (iVar1 == 0) {
                 uStack_5c = uVar2;
               }
               uVar12 = puVar13[2];
               uVar10 = puVar11[2];
-              uVar2 = stub_func_0x01884ef8(uVar10, uVar12);
+              uVar2 = __fb(__asf(uVar10) - __asf(uVar12));
               iVar1 = (__asf((uint32_t)(uintptr_t)uVar2) > __asf((uint32_t)(uintptr_t)uVar3));
               if (iVar1 == 0) {
                 uVar3 = uVar2;
@@ -6948,11 +6948,11 @@ uint32_t * ActorVehicleAssemble::computeChassisAABBDimensions() {
       piStack_34 = (decltype(piStack_34))(uintptr_t)(piStack_34 + 0xc);
     } while (piVar4 != piStack_34);
   }
-  uVar2 = stub_func_0x01884ef8(uStack_50, uStack_58);
+  uVar2 = __fb(__asf(uStack_50) - __asf(uStack_58));
   *__sret = uVar2;
-  uVar2 = stub_func_0x01884ef8(uStack_54, uStack_5c);
+  uVar2 = __fb(__asf(uStack_54) - __asf(uStack_5c));
   __sret[1] = uVar2;
-  uVar3 = stub_func_0x01884ef8(uStack_4c, uVar3);
+  uVar3 = __fb(__asf(uStack_4c) - __asf(uVar3));
   __sret[2] = uVar3;
   return (uint32_t *)(uintptr_t)__sret;
 }
@@ -7022,13 +7022,13 @@ void ActorVehicleAssemble::computeWheelWidthAndRadius(uintptr_t p1, int n2, uint
     } while (puVar8 != puVar4);
   }
   if (n2 < 2) {
-    uVar2 = stub_func_0x01884ef8(uVar9, uVar2);
+    uVar2 = __fb(__asf(uVar9) - __asf(uVar2));
   }
   else {
-    uVar2 = stub_func_0x01884ef8(uStack_38, uStack_3c);
+    uVar2 = __fb(__asf(uStack_38) - __asf(uStack_3c));
   }
   __fldd((uintptr_t)__b_p3, 0) = uVar2;
-  uVar3 = stub_func_0x01884ef8(uVar3, uVar10);
+  uVar3 = __fb(__asf(uVar3) - __asf(uVar10));
   uVar3 = __fb(__asf((uint32_t)(uintptr_t)uVar3) * __asf(0x3f000000));
   __fldd((uintptr_t)__b_p4, 0) = uVar3;
 }
@@ -7839,7 +7839,7 @@ void ActorVehicleAssemble::setVehicleDirection(int n1) {
     iVar6 = __fb(__asf((uint32_t)(uintptr_t)uVar1) / __asf((uint32_t)(uintptr_t)uRam00d22f8c));
     uVar1 = __fb(__asf((uint32_t)(uintptr_t)uStack_50) * __asf((uint32_t)(uintptr_t)uStack_3c));
     uVar4 = __fb(__asf((uint32_t)(uintptr_t)uStack_48) * __asf((uint32_t)(uintptr_t)uStack_44));
-    uVar1 = stub_func_0x01884ef8(uVar1, uVar4);
+    uVar1 = __fb(__asf(uVar1) - __asf(uVar4));
     iVar7 = (__asf((uint32_t)(uintptr_t)uVar1) > __asf(0));
     if (iVar7 != 0) {
       iVar6 = iVar6 + -0x80000000;
@@ -7906,10 +7906,10 @@ void ActorVehicleAssemble::getRealWorldPosWithPos(uintptr_t v1, bool b2, int n3)
         if (iVar5 == 0) {
           uVar2 = __fb((float)(int32_t)__w32(b2));
           uVar2 = __fb(__asf((uint32_t)(uintptr_t)uVar2) * __asf((uint32_t)(uintptr_t)uRam00d23344));
-          uStack_48 = stub_func_0x01884ef8(uVar2, uRam00d2334c);
+          uStack_48 = __fb(__asf(uVar2) - __asf(uRam00d2334c));
           uVar2 = __fb((float)(int32_t)__w32(v4));
           uVar2 = __fb(__asf((uint32_t)(uintptr_t)uVar2) * __asf((uint32_t)(uintptr_t)uRam00d23344));
-          uStack_40 = stub_func_0x01884ef8(uVar2, uRam00d2334c);
+          uStack_40 = __fb(__asf(uVar2) - __asf(uRam00d2334c));
           uVar2 = __fb((float)(int32_t)__w32(n3));
           uVar2 = __fb(__asf((uint32_t)(uintptr_t)uVar2) * __asf((uint32_t)(uintptr_t)uRam00d23344));
           uVar3 = __fb(__asf((uint32_t)(uintptr_t)puStack_60) * __asf((uint32_t)(uintptr_t)uRam00d23344));
@@ -7944,15 +7944,15 @@ void ActorVehicleAssemble::getRealWorldPosWithPos(uintptr_t v1, bool b2, int n3)
           uVar2 = __fb((float)(int32_t)__w32(b2));
           uVar2 = __fb(__asf((uint32_t)(uintptr_t)uVar2) * __asf((uint32_t)(uintptr_t)uRam00d23344));
           uVar3 = __fb(__asf(piVar6[0x14]) * __asf((uint32_t)(uintptr_t)uRam00d23344));
-          uStack_48 = stub_func_0x01884ef8(uVar2, uVar3);
+          uStack_48 = __fb(__asf(uVar2) - __asf(uVar3));
           uVar2 = __fb((float)(int32_t)__w32(v4));
           uVar2 = __fb(__asf((uint32_t)(uintptr_t)uVar2) * __asf((uint32_t)(uintptr_t)uRam00d23344));
           uVar3 = __fb(__asf(piVar6[0x16]) * __asf((uint32_t)(uintptr_t)uRam00d23344));
-          uStack_40 = stub_func_0x01884ef8(uVar2, uVar3);
+          uStack_40 = __fb(__asf(uVar2) - __asf(uVar3));
           uVar2 = __fb((float)(int32_t)__w32(n3));
           uVar2 = __fb(__asf((uint32_t)(uintptr_t)uVar2) * __asf((uint32_t)(uintptr_t)uRam00d23344));
           uVar3 = __fb(__asf(piVar6[0x15]) * __asf((uint32_t)(uintptr_t)uRam00d23344));
-          uVar2 = stub_func_0x01884ef8(uVar2, uVar3);
+          uVar2 = __fb(__asf(uVar2) - __asf(uVar3));
           uStack_44 = __fb(__asf((uint32_t)(uintptr_t)uVar2) + __asf((uint32_t)(uintptr_t)uStack_58));
           stub_Matrix4_transformCoord(*(int *)(uintptr_t)(iVar11 + iRam00d23348) + iVar5 * 0x40, puStack_60, &uStack_48);
           stub_VehicleBlock_setRealWorldPos(iVar8, puStack_60);
@@ -7970,9 +7970,9 @@ void ActorVehicleAssemble::getRealWorldPosWithPos(uintptr_t v1, bool b2, int n3)
     if (iRam00d23338 * (((*(int *)(uintptr_t)(iVar11 + iRam00d23330) - *(int *)(uintptr_t)(iVar11 + iRam00d23334) )>> 2)) != 0) {
       if (iVar5 == 0) {
         uVar2 = __fb((float)(int32_t)__w32(b2));
-        uStack_3c = stub_func_0x01884ef8(uVar2, uRam00d2334c);
+        uStack_3c = __fb(__asf(uVar2) - __asf(uRam00d2334c));
         uVar2 = __fb((float)(int32_t)__w32(v4));
-        uStack_34 = stub_func_0x01884ef8(uVar2, uRam00d2334c);
+        uStack_34 = __fb(__asf(uVar2) - __asf(uRam00d2334c));
         uStack_38 = __fb((float)(int32_t)__w32(n3));
         stub_Matrix4_transformCoord(*(uint32_t *)(uintptr_t)(iVar11 + iRam00d23348), &uStack_48, &uStack_3c);
         iVar5 = extraout_r1_00;
@@ -7981,13 +7981,13 @@ void ActorVehicleAssemble::getRealWorldPosWithPos(uintptr_t v1, bool b2, int n3)
         iVar8 = *(int *)(uintptr_t)(__b_v1 + iRam00d23340) + v6 * 0x84;
         uVar2 = __fb((float)(int32_t)__w32(b2));
         uVar3 = __fb(__asf(*(uint32_t *)(uintptr_t)(iVar8 + 0x50)) * __asf((uint32_t)(uintptr_t)uRam00d23344));
-        uStack_3c = stub_func_0x01884ef8(uVar2, uVar3);
+        uStack_3c = __fb(__asf(uVar2) - __asf(uVar3));
         uVar2 = __fb((float)(int32_t)__w32(v4));
         uVar3 = __fb(__asf(*(uint32_t *)(uintptr_t)(iVar8 + 0x58)) * __asf((uint32_t)(uintptr_t)uRam00d23344));
-        uStack_34 = stub_func_0x01884ef8(uVar2, uVar3);
+        uStack_34 = __fb(__asf(uVar2) - __asf(uVar3));
         uVar2 = __fb((float)(int32_t)__w32(n3));
         uVar3 = __fb(__asf(*(uint32_t *)(uintptr_t)(iVar8 + 0x54)) * __asf((uint32_t)(uintptr_t)uRam00d23344));
-        uStack_38 = stub_func_0x01884ef8(uVar2, uVar3);
+        uStack_38 = __fb(__asf(uVar2) - __asf(uVar3));
         stub_Matrix4_transformCoord(*(int *)(uintptr_t)(iVar11 + iRam00d23348) + iVar5 * 0x40, &uStack_48, &uStack_3c);
         iVar5 = extraout_r1;
       }
@@ -8221,7 +8221,7 @@ LAB_00d23540:
   uVar2 = __fb(__asf((uint32_t)(uintptr_t)uStack_f4) * __asf((uint32_t)(uintptr_t)uVar15));
   uVar1 = __fb(__asf((uint32_t)(uintptr_t)uVar1) + __asf((uint32_t)(uintptr_t)uVar2));
   uVar2 = __fb(__asf((uint32_t)(uintptr_t)uVar14) * __asf((uint32_t)(uintptr_t)uVar16));
-  uVar1 = stub_func_0x01884ef8(uVar1, uVar2);
+  uVar1 = __fb(__asf(uVar1) - __asf(uVar2));
   __fldd((uintptr_t)__b_p5, 0) = uVar1;
   uVar1 = __fb(__asf((uint32_t)(uintptr_t)uStack_f4) * __asf((uint32_t)(uintptr_t)uVar7));
   uVar2 = __fb(__asf((uint32_t)(uintptr_t)uStack_f0) * __asf((uint32_t)(uintptr_t)uVar16));
@@ -8229,7 +8229,7 @@ LAB_00d23540:
   uVar2 = __fb(__asf((uint32_t)(uintptr_t)uVar14) * __asf((uint32_t)(uintptr_t)uVar8));
   uVar1 = __fb(__asf((uint32_t)(uintptr_t)uVar1) + __asf((uint32_t)(uintptr_t)uVar2));
   uVar2 = __fb(__asf((uint32_t)(uintptr_t)uStack_f8) * __asf((uint32_t)(uintptr_t)uVar15));
-  uVar1 = stub_func_0x01884ef8(uVar1, uVar2);
+  uVar1 = __fb(__asf(uVar1) - __asf(uVar2));
   __fldd((uintptr_t)__b_p5, (1) * 4) = uVar1;
   uVar1 = __fb(__asf((uint32_t)(uintptr_t)uVar14) * __asf((uint32_t)(uintptr_t)uVar7));
   uVar2 = __fb(__asf((uint32_t)(uintptr_t)uStack_f0) * __asf((uint32_t)(uintptr_t)uVar15));
@@ -8237,15 +8237,15 @@ LAB_00d23540:
   uVar2 = __fb(__asf((uint32_t)(uintptr_t)uStack_f8) * __asf((uint32_t)(uintptr_t)uVar16));
   uVar1 = __fb(__asf((uint32_t)(uintptr_t)uVar1) + __asf((uint32_t)(uintptr_t)uVar2));
   uVar2 = __fb(__asf((uint32_t)(uintptr_t)uStack_f4) * __asf((uint32_t)(uintptr_t)uVar8));
-  uVar1 = stub_func_0x01884ef8(uVar1, uVar2);
+  uVar1 = __fb(__asf(uVar1) - __asf(uVar2));
   __fldd((uintptr_t)__b_p5, (2) * 4) = uVar1;
   uVar1 = __fb(__asf((uint32_t)(uintptr_t)uStack_f0) * __asf((uint32_t)(uintptr_t)uVar7));
   uVar2 = __fb(__asf((uint32_t)(uintptr_t)uStack_f8) * __asf((uint32_t)(uintptr_t)uVar8));
-  uVar1 = stub_func_0x01884ef8(uVar1, uVar2);
+  uVar1 = __fb(__asf(uVar1) - __asf(uVar2));
   uVar2 = __fb(__asf((uint32_t)(uintptr_t)uStack_f4) * __asf((uint32_t)(uintptr_t)uVar16));
-  uVar1 = stub_func_0x01884ef8(uVar1, uVar2);
+  uVar1 = __fb(__asf(uVar1) - __asf(uVar2));
   uVar14 = __fb(__asf((uint32_t)(uintptr_t)uVar14) * __asf((uint32_t)(uintptr_t)uVar15));
-  uVar14 = stub_func_0x01884ef8(uVar1, uVar14);
+  uVar14 = __fb(__asf(uVar1) - __asf(uVar14));
   __fldd((uintptr_t)__b_p5, (3) * 4) = uVar14;
   uStack_b8 = 0x3f800000;
   uStack_b4 = 0x3f800000;
@@ -8552,17 +8552,17 @@ LAB_00d24150:
       uVar21 = __db((double)(int32_t)__w32(__fldd((uintptr_t)__b_p1, 0) - *piVar16));
       __aeabi_ddiv((int)(uintptr_t)uVar21, (int)((uint64_t)uVar21 >> 0x20),uRam00d24268,uRam00d2426c);
       uVar7 = __aeabi_d2f();
-      uVar6 = stub_func_0x01884ef8(uVar6, uVar7);
+      uVar6 = __fb(__asf(uVar6) - __asf(uVar7));
       uVar7 = __fb((float)(int32_t)__w32(uStack_108));
       uVar21 = __db((double)(int32_t)__w32(__fldd((uintptr_t)__b_p1, (1) * 4) - piVar16[1]));
       __aeabi_ddiv((int)(uintptr_t)uVar21, (int)((uint64_t)uVar21 >> 0x20),uRam00d24268,uRam00d2426c);
       uVar5 = __aeabi_d2f();
-      uVar7 = stub_func_0x01884ef8(uVar7, uVar5);
+      uVar7 = __fb(__asf(uVar7) - __asf(uVar5));
       uVar5 = __fb((float)(int32_t)__w32(uStack_104));
       uVar21 = __db((double)(int32_t)__w32(__fldd((uintptr_t)__b_p1, (2) * 4) - piVar16[2]));
       __aeabi_ddiv((int)(uintptr_t)uVar21, (int)((uint64_t)uVar21 >> 0x20),uRam00d24268,uRam00d2426c);
       uVar8 = __aeabi_d2f();
-      uVar5 = stub_func_0x01884ef8(uVar5, uVar8);
+      uVar5 = __fb(__asf(uVar5) - __asf(uVar8));
       uVar6 = __fb(__asf((uint32_t)(uintptr_t)uVar6) * __asf((uint32_t)(uintptr_t)uVar6));
       uVar7 = __fb(__asf((uint32_t)(uintptr_t)uVar7) * __asf((uint32_t)(uintptr_t)uVar7));
       uVar6 = __fb(__asf((uint32_t)(uintptr_t)uVar6) + __asf((uint32_t)(uintptr_t)uVar7));
@@ -9999,9 +9999,9 @@ LAB_00d26098:
         uVar5 = *(uint32_t *)(uintptr_t)(iVar1 + 0x28);
         uVar16 = *(uint32_t *)(uintptr_t)(iVar1 + 0x24);
         uVar13 = *(uint32_t *)(uintptr_t)(iVar1 + 0x2c);
-        uStack_70 = stub_func_0x01884ef8(0, uVar3);
-        uStack_6c = stub_func_0x01884ef8(0, uVar12);
-        uStack_68 = stub_func_0x01884ef8(0, uVar4);
+        uStack_70 = __fb(__asf(0) - __asf(uVar3));
+        uStack_6c = __fb(__asf(0) - __asf(uVar12));
+        uStack_68 = __fb(__asf(0) - __asf(uVar4));
         uStack_64 = 0;
         uStack_60 = 0;
         uStack_5c = 0;
@@ -10642,7 +10642,7 @@ LAB_00d26bba:
       }
       iVar7 = iStack_50 + -0xc;
       if ((iVar7 == *(int *)(uintptr_t)(iVar2 + iRam00d26ce8)) ||
-         (iVar3 = stub_func_0x018858cc(iStack_50 + -4, 0xffffffff), 0 < iVar3)) goto LAB_00d26bba;
+         (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_50 + -4),-1,__ATOMIC_SEQ_CST), 0 < iVar3)) goto LAB_00d26bba;
       stub_func_0x01871148(iVar7, &iStack_34);
       piVar9 = (decltype(piVar9))(uintptr_t)(piVar9 + 3);
     } while (*(int **)(uintptr_t)(__b_p2 + 0xa8) != piVar9);
@@ -11036,7 +11036,7 @@ uint32_t ActorVehicleAssemble::GetUserdataStr(uintptr_t p1) {
   stub_func_0x01871e84(piVar7, ((intptr_t)&v6 + (intptr_t)iVar4));
   iVar13 = *(int *)(uintptr_t)(((intptr_t)&v6 + (intptr_t)iVar4)) + -0xc;
   if ((iVar13 != iVar11) &&
-     (iVar9 = stub_func_0x018858cc(*(int *)(uintptr_t)(((intptr_t)&v6 + (intptr_t)iVar4)) + -4, 0xffffffff), iVar9 < 1)) {
+     (iVar9 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(((intptr_t)&v6 + (intptr_t)iVar4)) + -4),-1,__ATOMIC_SEQ_CST), iVar9 < 1)) {
     stub_func_0x01871148(iVar13, ((intptr_t)&uStack00000100 + (intptr_t)iVar4));
   }
   stub_jsonxx_Object_operatorShiftLeft(puVar1,puVar2);
@@ -11060,7 +11060,7 @@ uint32_t ActorVehicleAssemble::GetUserdataStr(uintptr_t p1) {
   stub_func_0x01871e84(piVar7, ((intptr_t)&v7 + (intptr_t)iVar4));
   iVar13 = *(int *)(uintptr_t)(((intptr_t)&v7 + (intptr_t)iVar4)) + -0xc;
   if ((iVar13 != iVar11) &&
-     (iVar9 = stub_func_0x018858cc(*(int *)(uintptr_t)(((intptr_t)&v7 + (intptr_t)iVar4)) + -4, 0xffffffff), iVar9 < 1)) {
+     (iVar9 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(((intptr_t)&v7 + (intptr_t)iVar4)) + -4),-1,__ATOMIC_SEQ_CST), iVar9 < 1)) {
     stub_func_0x01871148(iVar13, ((intptr_t)&uStack00000100 + (intptr_t)iVar4));
   }
   stub_jsonxx_Object_operatorShiftLeft(puVar1,puVar2);
@@ -11084,7 +11084,7 @@ uint32_t ActorVehicleAssemble::GetUserdataStr(uintptr_t p1) {
   stub_func_0x01871e84(piVar7, ((intptr_t)&v8 + (intptr_t)iVar4));
   iVar13 = *(int *)(uintptr_t)(((intptr_t)&v8 + (intptr_t)iVar4)) + -0xc;
   if ((iVar13 != iVar11) &&
-     (iVar9 = stub_func_0x018858cc(*(int *)(uintptr_t)(((intptr_t)&v8 + (intptr_t)iVar4)) + -4, 0xffffffff), iVar9 < 1)) {
+     (iVar9 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(((intptr_t)&v8 + (intptr_t)iVar4)) + -4),-1,__ATOMIC_SEQ_CST), iVar9 < 1)) {
     stub_func_0x01871148(iVar13, ((intptr_t)&uStack00000100 + (intptr_t)iVar4));
   }
   stub_jsonxx_Object_operatorShiftLeft(puVar1,puVar2);
@@ -11100,7 +11100,7 @@ uint32_t ActorVehicleAssemble::GetUserdataStr(uintptr_t p1) {
   stub_func_0x01871e84(piVar7, ((intptr_t)&v9 + (intptr_t)iVar4));
   iVar13 = *(int *)(uintptr_t)(((intptr_t)&v9 + (intptr_t)iVar4)) + -0xc;
   if ((iVar13 != iVar11) &&
-     (iVar9 = stub_func_0x018858cc(*(int *)(uintptr_t)(((intptr_t)&v9 + (intptr_t)iVar4)) + -4, 0xffffffff), iVar9 < 1)) {
+     (iVar9 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(((intptr_t)&v9 + (intptr_t)iVar4)) + -4),-1,__ATOMIC_SEQ_CST), iVar9 < 1)) {
     stub_func_0x01871148(iVar13, ((intptr_t)&uStack00000100 + (intptr_t)iVar4));
   }
   stub_jsonxx_Object_operatorShiftLeft(puVar1,puVar2);
@@ -11116,7 +11116,7 @@ uint32_t ActorVehicleAssemble::GetUserdataStr(uintptr_t p1) {
   stub_func_0x01871e84(piVar7, ((intptr_t)&v10 + (intptr_t)iVar4));
   iVar13 = *(int *)(uintptr_t)(((intptr_t)&v10 + (intptr_t)iVar4)) + -0xc;
   if ((iVar13 != iVar11) &&
-     (iVar9 = stub_func_0x018858cc(*(int *)(uintptr_t)(((intptr_t)&v10 + (intptr_t)iVar4)) + -4, 0xffffffff), iVar9 < 1)) {
+     (iVar9 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(((intptr_t)&v10 + (intptr_t)iVar4)) + -4),-1,__ATOMIC_SEQ_CST), iVar9 < 1)) {
     stub_func_0x01871148(iVar13, ((intptr_t)&uStack00000100 + (intptr_t)iVar4));
   }
   stub_jsonxx_Object_operatorShiftLeft(puVar1,puVar2);
@@ -11143,7 +11143,7 @@ uint32_t ActorVehicleAssemble::GetUserdataStr(uintptr_t p1) {
   stub_func_0x01871e84(piVar7, ((intptr_t)&v11 + (intptr_t)iVar4));
   iVar13 = *(int *)(uintptr_t)(((intptr_t)&v11 + (intptr_t)iVar4)) + -0xc;
   if ((iVar13 != iVar11) &&
-     (iVar9 = stub_func_0x018858cc(*(int *)(uintptr_t)(((intptr_t)&v11 + (intptr_t)iVar4)) + -4, 0xffffffff), iVar9 < 1)) {
+     (iVar9 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(((intptr_t)&v11 + (intptr_t)iVar4)) + -4),-1,__ATOMIC_SEQ_CST), iVar9 < 1)) {
     stub_func_0x01871148(iVar13, ((intptr_t)&uStack00000100 + (intptr_t)iVar4));
   }
   stub_jsonxx_Object_operatorShiftLeft(puVar1,puVar2);
@@ -11228,7 +11228,7 @@ LAB_00d27b7c:
     iVar13 = *(int *)(uintptr_t)(((intptr_t)&v12 + (intptr_t)iVar4));
     iVar9 = iVar13 + -0xc;
     *(int *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar4 + 0x20c) = iVar9;
-    if ((iVar9 != iVar11) && (iVar13 = stub_func_0x018858cc(iVar13 + -4, 0xffffffff), iVar13 < 1)) {
+    if ((iVar9 != iVar11) && (iVar13 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar13 + -4),-1,__ATOMIC_SEQ_CST), iVar13 < 1)) {
       stub_func_0x01871148(*(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar4 + 0x20c), puVar12);
     }
     stub_jsonxx_Object_operatorShiftLeft(puVar1,puVar10);
@@ -11245,7 +11245,7 @@ LAB_00d27b7c:
     stub_func_0x006424a8(*(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar4 + 0x208));
     iVar13 = *(int *)(uintptr_t)(((intptr_t)&v53 + (intptr_t)iVar4)) + -0xc;
     if ((iVar13 != iVar11) &&
-       (iVar11 = stub_func_0x018858cc(*(int *)(uintptr_t)(((intptr_t)&v53 + (intptr_t)iVar4)) + -4, 0xffffffff), iVar11 < 1)) {
+       (iVar11 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(((intptr_t)&v53 + (intptr_t)iVar4)) + -4),-1,__ATOMIC_SEQ_CST), iVar11 < 1)) {
       stub_func_0x01871148(iVar13, puVar12);
     }
   }
@@ -11689,8 +11689,8 @@ void ActorVehicleAssemble::createChassisEntity(uintptr_t p1, uintptr_t p2) {
   piStack_98 = piVar2;
   ((SectionMesh *)__b_p1)->onCreate();
   iVar7 = __fldd((uintptr_t)__b_p2, (1) * 4);
-  iVar3 = stub_func_0x01884ef8(uRam00d29fa4, __fldd((uintptr_t)__b_p2, (2) * 4));
-  iVar4 = stub_func_0x01884ef8(uRam00d29fa4, __fldd((uintptr_t)__b_p2, 0));
+  iVar3 = __fb(__asf(uRam00d29fa4) - __asf(__fldd((uintptr_t)__b_p2, (2) * 4)));
+  iVar4 = __fb(__asf(uRam00d29fa4) - __asf(__fldd((uintptr_t)__b_p2, 0)));
   __fldd((uintptr_t)__b_p1, (0xe) * 4) = iVar3;
   __fldd((uintptr_t)__b_p1, (0xc) * 4) = iVar4;
   __fldd((uintptr_t)__b_p1, (0xd) * 4) = iVar7 + -0x80000000;
@@ -11992,14 +11992,14 @@ LAB_00d2a66c:
               iVar7 = __idiv(100, iStack_54);
               iVar8 = __idiv(iStack_7c, iVar19);
               uVar9 = __fb((float)(int32_t)__w32(iVar8 + (iVar7 * iVar21) / 2 + __b_p5 * 100));
-              uVar9 = stub_func_0x01884ef8(uVar9, ((uint32_t *)(uintptr_t)v7)[1]);
+              uVar9 = __fb(__asf(uVar9) - __asf(((uint32_t *)(uintptr_t)v7)[1]));
               iVar8 = __idiv(iStack_a8 * 0x19, iVar19);
               uVar10 = __fb((float)(int32_t)__w32(iVar8 + (iVar18 * iVar7) / 2 + v6 * 100 + iRam00d2a990));
-              uVar10 = stub_func_0x01884ef8(uVar10, ((uint32_t *)(uintptr_t)v7)[2]);
+              uVar10 = __fb(__asf(uVar10) - __asf(((uint32_t *)(uintptr_t)v7)[2]));
               iVar15 = __b_v4 * 100;
               iVar8 = __idiv(iStack_b0 * 100, iVar19);
               uVar11 = __fb((float)(int32_t)__w32(iVar8 + (iVar7 * iVar5) / 2 + iVar15 + iRam00d2a990));
-              uStack_4c = stub_func_0x01884ef8(uVar11, *(uint32_t *)(uintptr_t)v7);
+              uStack_4c = __fb(__asf(uVar11) - __asf(*(uint32_t *)(uintptr_t)v7));
               uStack_48 = uVar9;
               uStack_44 = uVar10;
               uVar9 = __fb((float)(int32_t)__w32(iVar19));
@@ -12208,11 +12208,11 @@ void ActorVehicleAssemble::createRopeBoxMesh(int n1, uintptr_t v2, int n3, uintp
   stub_Ogre_LogSetCurParam(iRam00d2abe4 + 0xd2aa94, uRam00d2abe8, 2);
   stub_Ogre_LogMessage(iRam00d2abec + 0xd2aaaa, __b_v2, n3, __b_p4);
   uVar1 = __fb((float)(int32_t)__w32(n3 * 100 + 0x32));
-  stub_func_0x01884ef8(uVar1, ((uint32_t *)(uintptr_t)v6)[1]);
+  __fb(__asf(uVar1) - __asf(((uint32_t *)(uintptr_t)v6)[1]));
   uVar1 = __fb((float)(int32_t)__w32(__b_p4 * 100));
-  stub_func_0x01884ef8(uVar1, ((uint32_t *)(uintptr_t)v6)[2]);
+  __fb(__asf(uVar1) - __asf(((uint32_t *)(uintptr_t)v6)[2]));
   uVar1 = __fb((float)(int32_t)__w32(__b_v2 * 100));
-  stub_func_0x01884ef8(uVar1, *(uint32_t *)(uintptr_t)v6);
+  __fb(__asf(uVar1) - __asf(*(uint32_t *)(uintptr_t)v6));
   uStack_64 = uRam00d2abf0;
   uStack_6c = uRam00d2abf0;
   uStack_68 = uRam00d2abf4;
@@ -12365,11 +12365,11 @@ LAB_00d2ad92:
   }
 LAB_00d2ac7e:
   uVar1 = __fb((float)(int32_t)__w32(iVar5));
-  stub_func_0x01884ef8(uVar1, ((uint32_t *)(uintptr_t)v7)[1]);
+  __fb(__asf(uVar1) - __asf(((uint32_t *)(uintptr_t)v7)[1]));
   uVar1 = __fb((float)(int32_t)__w32(iVar4));
-  stub_func_0x01884ef8(uVar1, ((uint32_t *)(uintptr_t)v7)[2]);
+  __fb(__asf(uVar1) - __asf(((uint32_t *)(uintptr_t)v7)[2]));
   uVar1 = __fb((float)(int32_t)__w32(iVar3));
-  stub_func_0x01884ef8(uVar1, *(uint32_t *)(uintptr_t)v7);
+  __fb(__asf(uVar1) - __asf(*(uint32_t *)(uintptr_t)v7));
   uStack_6c = uStack_80;
   uStack_68 = uStack_7c;
   aiStack_54[1] = 0;
@@ -12724,9 +12724,9 @@ SUB_00d2af32:
       iVar24 = 0;
       do {
         iVar9 = iVar9 + iVar28;
-        uVar6 = stub_func_0x01884ef8(*(uint32_t *)(uintptr_t)(iVar9 + 0x1c), __fldd((uintptr_t)__b_p2, 0));
-        uVar4 = stub_func_0x01884ef8(*(uint32_t *)(uintptr_t)(iVar9 + 0x20), __fldd((uintptr_t)__b_p2, (1) * 4));
-        uVar5 = stub_func_0x01884ef8(*(uint32_t *)(uintptr_t)(iVar9 + 0x24), __fldd((uintptr_t)__b_p2, (2) * 4));
+        uVar6 = __fb(__asf(*(uint32_t *)(uintptr_t)(iVar9 + 0x1c)) - __asf(__fldd((uintptr_t)__b_p2, 0)));
+        uVar4 = __fb(__asf(*(uint32_t *)(uintptr_t)(iVar9 + 0x20)) - __asf(__fldd((uintptr_t)__b_p2, (1) * 4)));
+        uVar5 = __fb(__asf(*(uint32_t *)(uintptr_t)(iVar9 + 0x24)) - __asf(__fldd((uintptr_t)__b_p2, (2) * 4)));
         *(uint32_t *)(uintptr_t)(iVar9 + 0xc) = 0;
         *(uint32_t *)(uintptr_t)(iVar9 + 0x10) = 0;
         *(uint32_t *)(uintptr_t)(iVar9 + 0x14) = 0;
@@ -12751,9 +12751,9 @@ SUB_00d2af32:
           iVar29 = 0;
           do {
             puVar18 = (uint32_t *)(uintptr_t)(iVar28 + iVar27);
-            uVar6 = stub_func_0x01884ef8(puVar18[1], __fldd((uintptr_t)__b_p2, (1) * 4));
-            uVar4 = stub_func_0x01884ef8(puVar18[2], __fldd((uintptr_t)__b_p2, (2) * 4));
-            uVar5 = stub_func_0x01884ef8(*puVar18, __fldd((uintptr_t)__b_p2, 0));
+            uVar6 = __fb(__asf(puVar18[1]) - __asf(__fldd((uintptr_t)__b_p2, (1) * 4)));
+            uVar4 = __fb(__asf(puVar18[2]) - __asf(__fldd((uintptr_t)__b_p2, (2) * 4)));
+            uVar5 = __fb(__asf(*puVar18) - __asf(__fldd((uintptr_t)__b_p2, 0)));
             iVar3 = iRam00d2b1f0;
             puVar18[2] = uVar4;
             puVar18[1] = uVar6;
@@ -12780,9 +12780,9 @@ SUB_00d2af32:
           iVar29 = 0;
           do {
             puVar18 = (uint32_t *)(uintptr_t)(iVar28 + iVar27);
-            uVar6 = stub_func_0x01884ef8(puVar18[1], __fldd((uintptr_t)__b_p2, (1) * 4));
-            uVar4 = stub_func_0x01884ef8(puVar18[2], __fldd((uintptr_t)__b_p2, (2) * 4));
-            uVar5 = stub_func_0x01884ef8(*puVar18, __fldd((uintptr_t)__b_p2, 0));
+            uVar6 = __fb(__asf(puVar18[1]) - __asf(__fldd((uintptr_t)__b_p2, (1) * 4)));
+            uVar4 = __fb(__asf(puVar18[2]) - __asf(__fldd((uintptr_t)__b_p2, (2) * 4)));
+            uVar5 = __fb(__asf(*puVar18) - __asf(__fldd((uintptr_t)__b_p2, 0)));
             iVar3 = iRam00d2b1f0;
             puVar18[2] = uVar4;
             puVar18[1] = uVar6;
@@ -12919,11 +12919,11 @@ LAB_00d2b9c0:
         piStack_cc = (int *)(uintptr_t)__fb(__asf((uint32_t)(uintptr_t)uVar6) * __asf(0x3f000000));
       }
       uVar6 = __fb((float)(int32_t)__w32((uintptr_t)(char *)(uintptr_t)((int)(uintptr_t)piStack_c4 + iRam00d2bc50 + (int)(uintptr_t)pcStack_ec)));
-      iVar9 = stub_func_0x01884ef8(uVar6, *puVar18);
+      iVar9 = __fb(__asf(uVar6) - __asf(*puVar18));
       uVar6 = __fb((float)(int32_t)__w32(iStack_e0 + iVar30));
-      piVar10 = (int *)(uintptr_t)stub_func_0x01884ef8(uVar6, puVar18[1]);
+      piVar10 = (int *)(uintptr_t)__fb(__asf(uVar6) - __asf(puVar18[1]));
       uVar6 = __fb((float)(int32_t)__w32((int)(uintptr_t)puStack_d4 + iStack_bc + iRam00d2bc50));
-      piStack_5c = (int *)(uintptr_t)stub_func_0x01884ef8(uVar6, puVar18[2]);
+      piStack_5c = (int *)(uintptr_t)__fb(__asf(uVar6) - __asf(puVar18[2]));
       piStack_58 = piStack_e4;
       piStack_54 = piStack_cc;
       piStack_50 = piStack_d0;
@@ -13102,11 +13102,11 @@ LAB_00d2bd4c:
                         piStack_fc = (int *)(uintptr_t)__fb(__asf((uint32_t)(uintptr_t)uVar6) * __asf(0x3f000000));
                       }
                       uVar6 = __fb((float)(int32_t)__w32(iStack_e0 + iStack_b0 + iRam00d2c004));
-                      iVar9 = stub_func_0x01884ef8(uVar6, __fldd((uintptr_t)__b_p2, 0));
+                      iVar9 = __fb(__asf(uVar6) - __asf(__fldd((uintptr_t)__b_p2, 0)));
                       uVar6 = __fb((float)(int32_t)__w32(iStack_a8 + iVar30));
-                      piVar10 = (int *)(uintptr_t)stub_func_0x01884ef8(uVar6, __fldd((uintptr_t)__b_p2, (1) * 4));
+                      piVar10 = (int *)(uintptr_t)__fb(__asf(uVar6) - __asf(__fldd((uintptr_t)__b_p2, (1) * 4)));
                       uVar6 = __fb((float)(int32_t)__w32(iStack_8c + iStack_9c + iRam00d2c004));
-                      piStack_5c = (int *)(uintptr_t)stub_func_0x01884ef8(uVar6, __fldd((uintptr_t)__b_p2, (2) * 4));
+                      piStack_5c = (int *)(uintptr_t)__fb(__asf(uVar6) - __asf(__fldd((uintptr_t)__b_p2, (2) * 4)));
                       piStack_58 = piStack_dc;
                       piStack_54 = piStack_fc;
                       piStack_50 = piStack_88;
@@ -13286,7 +13286,7 @@ void ActorVehicleAssemble::changeStraightFlexibleShape(uintptr_t p1, int n2, flo
     iVar1 = (__asf((uint32_t)(uintptr_t)uVar3) == __asf((uint32_t)(uintptr_t)uVar4));
     if (iVar1 != 0) {
     }
-    uVar5 = stub_func_0x01884ef8(uVar3, uVar4);
+    uVar5 = __fb(__asf(uVar3) - __asf(uVar4));
     uVar5 = __fb(__asf((uint32_t)(uintptr_t)uVar5) * __asf((uint32_t)(uintptr_t)uRam00d2c42c));
     uStack_34 = __fb(__asf((uint32_t)(uintptr_t)uStack_34) + __asf((uint32_t)(uintptr_t)uVar5));
   }
@@ -13297,7 +13297,7 @@ void ActorVehicleAssemble::changeStraightFlexibleShape(uintptr_t p1, int n2, flo
         iVar1 = (__asf((uint32_t)(uintptr_t)uVar3) == __asf((uint32_t)(uintptr_t)uVar4));
         if (iVar1 != 0) {
         }
-        uVar6 = stub_func_0x01884ef8(uVar3, uVar4);
+        uVar6 = __fb(__asf(uVar3) - __asf(uVar4));
         uVar6 = __fb(__asf((uint32_t)(uintptr_t)uVar6) * __asf((uint32_t)(uintptr_t)uRam00d2c42c));
         uStack_2c = __fb(__asf((uint32_t)(uintptr_t)uStack_2c) + __asf((uint32_t)(uintptr_t)uVar6));
       }
@@ -13308,7 +13308,7 @@ void ActorVehicleAssemble::changeStraightFlexibleShape(uintptr_t p1, int n2, flo
             iVar1 = (__asf((uint32_t)(uintptr_t)uVar3) == __asf((uint32_t)(uintptr_t)uVar6));
             if (iVar1 != 0) {
             }
-            uVar6 = stub_func_0x01884ef8(uVar3, uVar6);
+            uVar6 = __fb(__asf(uVar3) - __asf(uVar6));
             uVar6 = __fb(__asf((uint32_t)(uintptr_t)uVar6) * __asf((uint32_t)(uintptr_t)uRam00d2c42c));
             uStack_30 = __fb(__asf((uint32_t)(uintptr_t)uStack_30) + __asf((uint32_t)(uintptr_t)uVar6));
           }
@@ -13318,9 +13318,9 @@ void ActorVehicleAssemble::changeStraightFlexibleShape(uintptr_t p1, int n2, flo
             iVar1 = (__asf((uint32_t)(uintptr_t)uVar3) == __asf((uint32_t)(uintptr_t)uVar6));
             if (iVar1 != 0) {
             }
-            uVar6 = stub_func_0x01884ef8(uVar3, uVar6);
+            uVar6 = __fb(__asf(uVar3) - __asf(uVar6));
             uVar6 = __fb(__asf((uint32_t)(uintptr_t)uVar6) * __asf((uint32_t)(uintptr_t)uRam00d2c42c));
-            uStack_30 = stub_func_0x01884ef8(uStack_30, uVar6);
+            uStack_30 = __fb(__asf(uStack_30) - __asf(uVar6));
           }
           uStack_5c = __fb(__asf((uint32_t)(uintptr_t)uVar3) * __asf((uint32_t)(uintptr_t)uRam00d2c42c));
           goto LAB_00d2c2f0;
@@ -13328,9 +13328,9 @@ void ActorVehicleAssemble::changeStraightFlexibleShape(uintptr_t p1, int n2, flo
         iVar1 = (__asf((uint32_t)(uintptr_t)uVar3) == __asf((uint32_t)(uintptr_t)uVar4));
         if (iVar1 != 0) {
         }
-        uVar6 = stub_func_0x01884ef8(uVar3, uVar4);
+        uVar6 = __fb(__asf(uVar3) - __asf(uVar4));
         uVar6 = __fb(__asf((uint32_t)(uintptr_t)uVar6) * __asf((uint32_t)(uintptr_t)uRam00d2c42c));
-        uStack_2c = stub_func_0x01884ef8(uStack_2c, uVar6);
+        uStack_2c = __fb(__asf(uStack_2c) - __asf(uVar6));
       }
       uVar7 = __fb(__asf((uint32_t)(uintptr_t)uVar3) * __asf((uint32_t)(uintptr_t)uRam00d2c42c));
       goto LAB_00d2c2f0;
@@ -13338,9 +13338,9 @@ void ActorVehicleAssemble::changeStraightFlexibleShape(uintptr_t p1, int n2, flo
     iVar1 = (__asf((uint32_t)(uintptr_t)uVar3) == __asf((uint32_t)(uintptr_t)uVar4));
     if (iVar1 != 0) {
     }
-    uVar5 = stub_func_0x01884ef8(uVar3, uVar4);
+    uVar5 = __fb(__asf(uVar3) - __asf(uVar4));
     uVar5 = __fb(__asf((uint32_t)(uintptr_t)uVar5) * __asf((uint32_t)(uintptr_t)uRam00d2c42c));
-    uStack_34 = stub_func_0x01884ef8(uStack_34, uVar5);
+    uStack_34 = __fb(__asf(uStack_34) - __asf(uVar5));
   }
   uVar5 = __fb(__asf((uint32_t)(uintptr_t)uVar3) * __asf((uint32_t)(uintptr_t)uRam00d2c42c));
 LAB_00d2c2f0:
@@ -14370,7 +14370,7 @@ uintptr_t ActorVehicleAssemble::UpdateActionerInfo(uintptr_t p1, uintptr_t p2) {
               ((FnPtr_t)(*(void **)(uintptr_t)(*piVar1 + 0xf8)))(piVar1,iStack_5c,0,0,0,0xffffffff);
               iVar2 = iStack_5c + -0xc;
               if ((iVar2 != *(int *)(uintptr_t)(iVar6 + iRam00d2e210)) &&
-                 (iVar5 = stub_func_0x018858cc(iStack_5c + -4, 0xffffffff), iVar5 < 1)) {
+                 (iVar5 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_5c + -4),-1,__ATOMIC_SEQ_CST), iVar5 < 1)) {
                 stub_func_0x01871148(iVar2, &uStack_34);
               }
             }
@@ -15226,7 +15226,7 @@ uint32_t ActorVehicleAssemble::getActionerLineNode(uintptr_t p1) {
       stub_func_0x01871e84(piStack_f0, &iStack_124);
       iVar4 = iStack_124 + -0xc;
       if (iVar4 != iStack_154) {
-        iVar2 = stub_func_0x018858cc(iStack_124 + -4, 0xffffffff);
+        iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_124 + -4),-1,__ATOMIC_SEQ_CST);
         if (iVar2 < 1) {
           stub_func_0x01871148(iVar4, auStack_78);
         }
@@ -15250,7 +15250,7 @@ uint32_t ActorVehicleAssemble::getActionerLineNode(uintptr_t p1) {
       stub_func_0x01871e84(piStack_e0, &iStack_120);
       iVar4 = iStack_120 + -0xc;
       if (iVar4 != iStack_154) {
-        iVar2 = stub_func_0x018858cc(iStack_120 + -4, 0xffffffff);
+        iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_120 + -4),-1,__ATOMIC_SEQ_CST);
         if (iVar2 < 1) {
           stub_func_0x01871148(iVar4, auStack_78);
         }
@@ -15274,7 +15274,7 @@ uint32_t ActorVehicleAssemble::getActionerLineNode(uintptr_t p1) {
       stub_func_0x01871e84(piStack_d0, &iStack_11c);
       iVar4 = iStack_11c + -0xc;
       if (iVar4 != iStack_154) {
-        iVar2 = stub_func_0x018858cc(iStack_11c + -4, 0xffffffff);
+        iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_11c + -4),-1,__ATOMIC_SEQ_CST);
         if (iVar2 < 1) {
           stub_func_0x01871148(iVar4, auStack_78);
         }
@@ -15298,7 +15298,7 @@ uint32_t ActorVehicleAssemble::getActionerLineNode(uintptr_t p1) {
       stub_func_0x01871e84(piStack_c0, &iStack_118);
       iVar4 = iStack_118 + -0xc;
       if (iVar4 != iStack_154) {
-        iVar2 = stub_func_0x018858cc(iStack_118 + -4, 0xffffffff);
+        iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_118 + -4),-1,__ATOMIC_SEQ_CST);
         if (iVar2 < 1) {
           stub_func_0x01871148(iVar4, auStack_78);
         }
@@ -15340,7 +15340,7 @@ LAB_00d2fc4e:
   stub_Object_json(&iStack_128, auStack_64);
   stub_func_0x01870a48(__sret, &iStack_128);
   if (iStack_128 + -0xc != iStack_154) {
-    iVar3 = stub_func_0x018858cc(iStack_128 + -4, 0xffffffff);
+    iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_128 + -4),-1,__ATOMIC_SEQ_CST);
     if (iVar3 < 1) {
       stub_func_0x01871148(iStack_128 + -0xc, auStack_48);
     }
@@ -15442,7 +15442,7 @@ int * ActorVehicleAssemble::getDriverSeatKeyData(int n1) {
               stub_func_0x01871e84(piStack_90, &iStack_144);
               iVar2 = iStack_144 + -0xc;
               if (iVar2 != iStack_19c) {
-                iVar6 = stub_func_0x018858cc(iStack_144 + -4, 0xffffffff);
+                iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_144 + -4),-1,__ATOMIC_SEQ_CST);
                 if (iVar6 < 1) {
                   stub_func_0x01871148(iVar2, auStack_78);
                 }
@@ -15466,7 +15466,7 @@ int * ActorVehicleAssemble::getDriverSeatKeyData(int n1) {
               stub_Value_reset(auStack_128);
               iVar2 = iStack_168 + -0xc;
               if (iVar2 != iStack_19c) {
-                iVar6 = stub_func_0x018858cc(iStack_168 + -4, 0xffffffff);
+                iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_168 + -4),-1,__ATOMIC_SEQ_CST);
                 if (iVar6 < 1) {
                   stub_func_0x01871148(iVar2, auStack_78);
                 }
@@ -15481,7 +15481,7 @@ int * ActorVehicleAssemble::getDriverSeatKeyData(int n1) {
               stub_Value_reset(auStack_118);
               iVar2 = iStack_164 + -0xc;
               if (iVar2 != iStack_19c) {
-                iVar6 = stub_func_0x018858cc(iStack_164 + -4, 0xffffffff);
+                iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_164 + -4),-1,__ATOMIC_SEQ_CST);
                 if (iVar6 < 1) {
                   stub_func_0x01871148(iVar2, auStack_78);
                 }
@@ -15496,7 +15496,7 @@ int * ActorVehicleAssemble::getDriverSeatKeyData(int n1) {
               stub_Value_reset(auStack_108);
               iVar2 = iStack_160 + -0xc;
               if (iVar2 != iStack_19c) {
-                iVar6 = stub_func_0x018858cc(iStack_160 + -4, 0xffffffff);
+                iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_160 + -4),-1,__ATOMIC_SEQ_CST);
                 if (iVar6 < 1) {
                   stub_func_0x01871148(iVar2, auStack_78);
                 }
@@ -15512,7 +15512,7 @@ int * ActorVehicleAssemble::getDriverSeatKeyData(int n1) {
               stub_Value_reset(auStack_f8);
               iVar2 = iStack_15c + -0xc;
               if (iVar2 != iStack_19c) {
-                iVar6 = stub_func_0x018858cc(iStack_15c + -4, 0xffffffff);
+                iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_15c + -4),-1,__ATOMIC_SEQ_CST);
                 if (iVar6 < 1) {
                   stub_func_0x01871148(iVar2, auStack_78);
                 }
@@ -15527,7 +15527,7 @@ int * ActorVehicleAssemble::getDriverSeatKeyData(int n1) {
               stub_Value_reset(auStack_e8);
               iVar2 = iStack_158 + -0xc;
               if (iVar2 != iStack_19c) {
-                iVar6 = stub_func_0x018858cc(iStack_158 + -4, 0xffffffff);
+                iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_158 + -4),-1,__ATOMIC_SEQ_CST);
                 if (iVar6 < 1) {
                   stub_func_0x01871148(iVar2, auStack_78);
                 }
@@ -15543,7 +15543,7 @@ int * ActorVehicleAssemble::getDriverSeatKeyData(int n1) {
               stub_Value_reset(auStack_d8);
               iVar2 = iStack_154 + -0xc;
               if (iVar2 != iStack_19c) {
-                iVar6 = stub_func_0x018858cc(iStack_154 + -4, 0xffffffff);
+                iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_154 + -4),-1,__ATOMIC_SEQ_CST);
                 if (iVar6 < 1) {
                   stub_func_0x01871148(iVar2, auStack_78);
                 }
@@ -15558,7 +15558,7 @@ int * ActorVehicleAssemble::getDriverSeatKeyData(int n1) {
               stub_Value_reset(auStack_c8);
               iVar2 = iStack_150 + -0xc;
               if (iVar2 != iStack_19c) {
-                iVar6 = stub_func_0x018858cc(iStack_150 + -4, 0xffffffff);
+                iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_150 + -4),-1,__ATOMIC_SEQ_CST);
                 if (iVar6 < 1) {
                   stub_func_0x01871148(iVar2, auStack_78);
                 }
@@ -15574,7 +15574,7 @@ int * ActorVehicleAssemble::getDriverSeatKeyData(int n1) {
               stub_Value_reset(auStack_b8);
               iVar2 = iStack_14c + -0xc;
               if (iVar2 != iStack_19c) {
-                iVar6 = stub_func_0x018858cc(iStack_14c + -4, 0xffffffff);
+                iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_14c + -4),-1,__ATOMIC_SEQ_CST);
                 if (iVar6 < 1) {
                   stub_func_0x01871148(iVar2, auStack_78);
                 }
@@ -15774,11 +15774,11 @@ LAB_00d31e7c:
             uStack_f8 = __fb(__asf((uint32_t)(uintptr_t)uVar2) * __asf(*(uint32_t *)(uintptr_t)(iVar20 + 0x28)));
             uStack_f4 = __fb(__asf((uint32_t)(uintptr_t)uVar2) * __asf(*(uint32_t *)(uintptr_t)(iVar20 + 0x2c)));
             uVar2 = __fb(__asf((uint32_t)(uintptr_t)uStack_f8) * __asf(0));
-            uVar16 = stub_func_0x01884ef8(uStack_f4, uVar2);
+            uVar16 = __fb(__asf(uStack_f4) - __asf(uVar2));
             uStack_110 = __fb(__asf((uint32_t)(uintptr_t)uStack_fc) * __asf(0));
             uStack_108 = __fb(__asf((uint32_t)(uintptr_t)uStack_f4) * __asf(0));
-            uVar22 = stub_func_0x01884ef8(uStack_110, uStack_108);
-            uStack_100 = stub_func_0x01884ef8(uVar2, uStack_fc);
+            uVar22 = __fb(__asf(uStack_110) - __asf(uStack_108));
+            uStack_100 = __fb(__asf(uVar2) - __asf(uStack_fc));
             uVar7 = __fb(__asf((uint32_t)(uintptr_t)uStack_100) * __asf((uint32_t)(uintptr_t)uStack_100));
             uVar8 = __fb(__asf((uint32_t)(uintptr_t)uVar16) * __asf((uint32_t)(uintptr_t)uVar16));
             uVar9 = __fb(__asf((uint32_t)(uintptr_t)uVar22) * __asf((uint32_t)(uintptr_t)uVar22));
@@ -15807,16 +15807,16 @@ LAB_00d31e7c:
             uVar2 = __fb(__asf((uint32_t)(uintptr_t)uVar7) * __asf((uint32_t)(uintptr_t)uStack_f8));
           }
           uVar8 = __fb((float)(int32_t)__w32(uStack_104));
-          uVar16 = stub_func_0x01884ef8(uVar16, uStack_108);
+          uVar16 = __fb(__asf(uVar16) - __asf(uStack_108));
           uVar16 = __fb(__asf((uint32_t)(uintptr_t)uVar8) * __asf((uint32_t)(uintptr_t)uVar16));
-          uVar9 = stub_func_0x01884ef8(uStack_100, uStack_110);
+          uVar9 = __fb(__asf(uStack_100) - __asf(uStack_110));
           uVar9 = __fb(__asf((uint32_t)(uintptr_t)uVar8) * __asf((uint32_t)(uintptr_t)uVar9));
-          uVar2 = stub_func_0x01884ef8(uStack_fc, uVar2);
+          uVar2 = __fb(__asf(uStack_fc) - __asf(uVar2));
           uVar2 = __fb(__asf((uint32_t)(uintptr_t)uVar8) * __asf((uint32_t)(uintptr_t)uVar2));
           uVar7 = __fb(__asf((uint32_t)(uintptr_t)uVar8) * __asf((uint32_t)(uintptr_t)uVar7));
           uVar22 = __fb(__asf((uint32_t)(uintptr_t)uVar8) * __asf((uint32_t)(uintptr_t)uVar22));
-          uVar8 = stub_func_0x01884ef8(uVar16, uVar7);
-          uVar4 = stub_func_0x01884ef8(uVar2, uVar22);
+          uVar8 = __fb(__asf(uVar16) - __asf(uVar7));
+          uVar4 = __fb(__asf(uVar2) - __asf(uVar22));
           uVar7 = __fb(__asf((uint32_t)(uintptr_t)uVar7) + __asf((uint32_t)(uintptr_t)uVar16));
           uVar5 = __fb(__asf((uint32_t)(uintptr_t)uVar9) + __asf(0));
           uVar22 = __fb(__asf((uint32_t)(uintptr_t)uVar22) + __asf((uint32_t)(uintptr_t)uVar2));
@@ -15844,24 +15844,24 @@ LAB_00d31e7c:
           uStack_60 = CONCAT22((short)(uintptr_t)uRam00d321dc, uVar1);
           iStack_58 = -1;
           iStack_48 = 0x1000000;
-          stub_func_0x01884ef8(uVar8, uVar16);
+          __fb(__asf(uVar8) - __asf(uVar16));
           uVar1 = __aeabi_f2iz();
           uStack_50 = CONCAT22(((uint16_t)((uint64_t)uStack_50 >> 16)),uVar1);
-          stub_func_0x01884ef8(uVar9, uVar6);
+          __fb(__asf(uVar9) - __asf(uVar6));
           uVar1 = __aeabi_f2iz();
           uStack_50 = CONCAT22(uVar1, (uint16_t)uStack_50);
-          stub_func_0x01884ef8(uVar4, uVar2);
+          __fb(__asf(uVar4) - __asf(uVar2));
           uVar1 = __aeabi_f2iz();
           uStack_4c = CONCAT22((short)(uintptr_t)uRam00d321dc, uVar1);
           iStack_44 = -1;
           uStack_34 = 0x1000000;
-          stub_func_0x01884ef8(uVar7, uVar16);
+          __fb(__asf(uVar7) - __asf(uVar16));
           uVar1 = __aeabi_f2iz();
           uStack_3c = CONCAT22(((uint16_t)((uint64_t)uStack_3c >> 16)),uVar1);
-          stub_func_0x01884ef8(uVar5, uVar6);
+          __fb(__asf(uVar5) - __asf(uVar6));
           uVar1 = __aeabi_f2iz();
           uStack_3c = CONCAT22(uVar1, (uint16_t)uStack_3c);
-          stub_func_0x01884ef8(uVar22, uVar2);
+          __fb(__asf(uVar22) - __asf(uVar2));
           uVar1 = __aeabi_f2iz();
           uStack_38 = CONCAT22((short)(uintptr_t)uRam00d321dc, uVar1);
           iStack_30 = -1;
@@ -16200,11 +16200,11 @@ uintptr_t ActorVehicleAssemble::renderVehicleActionerBlockNumber(uintptr_t v1) {
               uVar8 = __fb(__asf((uint32_t)(uintptr_t)uVar5) * __asf(*(uint32_t *)(uintptr_t)(iVar19 + 0x28)));
               uVar9 = __fb(__asf((uint32_t)(uintptr_t)uVar5) * __asf(*(uint32_t *)(uintptr_t)(iVar19 + 0x2c)));
               uVar16 = __fb(__asf((uint32_t)(uintptr_t)uVar8) * __asf(0));
-              uVar5 = stub_func_0x01884ef8(uVar9, uVar16);
+              uVar5 = __fb(__asf(uVar9) - __asf(uVar16));
               uStack_118 = __fb(__asf((uint32_t)(uintptr_t)uVar7) * __asf(0));
               uVar20 = __fb(__asf((uint32_t)(uintptr_t)uVar9) * __asf(0));
-              uVar10 = stub_func_0x01884ef8(uStack_118, uVar20);
-              uVar11 = stub_func_0x01884ef8(uVar16, uVar7);
+              uVar10 = __fb(__asf(uStack_118) - __asf(uVar20));
+              uVar11 = __fb(__asf(uVar16) - __asf(uVar7));
               uVar12 = __fb(__asf((uint32_t)(uintptr_t)uVar11) * __asf((uint32_t)(uintptr_t)uVar11));
               uVar13 = __fb(__asf((uint32_t)(uintptr_t)uVar5) * __asf((uint32_t)(uintptr_t)uVar5));
               uVar14 = __fb(__asf((uint32_t)(uintptr_t)uVar10) * __asf((uint32_t)(uintptr_t)uVar10));
@@ -16234,14 +16234,14 @@ uintptr_t ActorVehicleAssemble::renderVehicleActionerBlockNumber(uintptr_t v1) {
                 uVar16 = __fb(__asf((uint32_t)(uintptr_t)uVar8) * __asf((uint32_t)(uintptr_t)uVar12));
               }
             }
-            uVar5 = stub_func_0x01884ef8(uVar5, uVar20);
+            uVar5 = __fb(__asf(uVar5) - __asf(uVar20));
             uVar5 = __fb(__asf((uint32_t)(uintptr_t)uVar5) * __asf((uint32_t)(uintptr_t)uRam00d32b78));
-            uVar20 = stub_func_0x01884ef8(uStack_114, uStack_118);
+            uVar20 = __fb(__asf(uStack_114) - __asf(uStack_118));
             uVar20 = __fb(__asf((uint32_t)(uintptr_t)uVar20) * __asf((uint32_t)(uintptr_t)uRam00d32b78));
-            uVar16 = stub_func_0x01884ef8(uStack_110, uVar16);
+            uVar16 = __fb(__asf(uStack_110) - __asf(uVar16));
             uVar16 = __fb(__asf((uint32_t)(uintptr_t)uVar16) * __asf((uint32_t)(uintptr_t)uRam00d32b78));
-            uVar7 = stub_func_0x01884ef8(uVar5, uVar10);
-            uVar8 = stub_func_0x01884ef8(uVar16, uVar11);
+            uVar7 = __fb(__asf(uVar5) - __asf(uVar10));
+            uVar8 = __fb(__asf(uVar16) - __asf(uVar11));
             uVar10 = __fb(__asf((uint32_t)(uintptr_t)uVar10) + __asf((uint32_t)(uintptr_t)uVar5));
             uVar9 = __fb(__asf((uint32_t)(uintptr_t)uVar20) + __asf(0));
             uVar11 = __fb(__asf((uint32_t)(uintptr_t)uVar11) + __asf((uint32_t)(uintptr_t)uVar16));
@@ -16269,24 +16269,24 @@ uintptr_t ActorVehicleAssemble::renderVehicleActionerBlockNumber(uintptr_t v1) {
             uStack_60 = CONCAT22((short)(uintptr_t)uRam00d32b7c, uVar2);
             uStack_58 = 0xffffffff;
             uStack_48 = 0x1000000;
-            stub_func_0x01884ef8(uVar7, uVar5);
+            __fb(__asf(uVar7) - __asf(uVar5));
             uVar2 = __aeabi_f2iz();
             uStack_50 = CONCAT22(((uint16_t)((uint64_t)uStack_50 >> 16)),uVar2);
-            stub_func_0x01884ef8(uVar20, uVar12);
+            __fb(__asf(uVar20) - __asf(uVar12));
             uVar2 = __aeabi_f2iz();
             uStack_50 = CONCAT22(uVar2, (uint16_t)uStack_50);
-            stub_func_0x01884ef8(uVar8, uVar16);
+            __fb(__asf(uVar8) - __asf(uVar16));
             uVar2 = __aeabi_f2iz();
             uStack_4c = CONCAT22((short)(uintptr_t)uRam00d32b7c, uVar2);
             uStack_44 = 0xffffffff;
             uStack_34 = 0x1000000;
-            stub_func_0x01884ef8(uVar10, uVar5);
+            __fb(__asf(uVar10) - __asf(uVar5));
             uVar2 = __aeabi_f2iz();
             uStack_3c = CONCAT22(((uint16_t)((uint64_t)uStack_3c >> 16)),uVar2);
-            stub_func_0x01884ef8(uVar9, uVar12);
+            __fb(__asf(uVar9) - __asf(uVar12));
             uVar2 = __aeabi_f2iz();
             uStack_3c = CONCAT22(uVar2, (uint16_t)uStack_3c);
-            stub_func_0x01884ef8(uVar11, uVar16);
+            __fb(__asf(uVar11) - __asf(uVar16));
             uVar2 = __aeabi_f2iz();
             uStack_38 = CONCAT22((short)(uintptr_t)uRam00d32b7c, uVar2);
             uStack_30 = 0xffffffff;
@@ -17573,7 +17573,7 @@ LAB_00d34f00:
           *puVar8 = (char)(uintptr_t)iVar5;
           puVar8[0xc] = (char)(uintptr_t)n1;
           iVar17 = iStack_e8 + -0xc;
-          if ((iVar17 != iVar15) && (iVar9 = stub_func_0x018858cc(iStack_e8 + -4, 0xffffffff), iVar9 < 1))
+          if ((iVar17 != iVar15) && (iVar9 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_e8 + -4),-1,__ATOMIC_SEQ_CST), iVar9 < 1))
           {
             stub_func_0x01871148(iVar17, auStack_ec);
           }
@@ -17584,7 +17584,7 @@ LAB_00d34f00:
           aiStack_e4[3] = *(int *)(uintptr_t)(iVar10 + iRam00d3512c) + 8;
           iVar17 = iStack_b4 + -0xc;
           if ((iVar17 != iVar15) &&
-             (iVar15 = stub_func_0x018858cc(iStack_b4 + -4, 0xffffffff), iVar15 < 1)) {
+             (iVar15 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_b4 + -4),-1,__ATOMIC_SEQ_CST), iVar15 < 1)) {
             stub_func_0x01871148(iVar17, &iStack_e8);
           }
           iVar6 = iVar6 + 1;
@@ -17813,7 +17813,7 @@ LAB_00d3523e:
                 puVar13[8] = (char)(uintptr_t)iVar17;
                 iVar20 = *piVar2 + -0xc;
                 if ((iVar20 != *(int *)(uintptr_t)((int)(uintptr_t)auStack_224 + iVar5)) &&
-                   (iVar14 = stub_func_0x018858cc(*piVar2 + -4, 0xffffffff), iVar14 < 1)) {
+                   (iVar14 = __atomic_fetch_add((int32_t *)(uintptr_t)(*piVar2 + -4),-1,__ATOMIC_SEQ_CST), iVar14 < 1)) {
                   stub_func_0x01871148(iVar20, ((intptr_t)&uStack00000008 + (intptr_t)iVar10));
                 }
                 iVar20 = *(int *)(uintptr_t)(((intptr_t)&uStack00000048 + (intptr_t)iVar10));
@@ -17826,7 +17826,7 @@ LAB_00d3523e:
                 *(int *)(uintptr_t)((int)(uintptr_t)auStack_224 + iVar10 + 0x208) = iVar14;
                 *(int *)(uintptr_t)(((intptr_t)&uStack00000024 + (intptr_t)iVar10)) = iVar14 + 8;
                 if ((iVar24 != *(int *)(uintptr_t)((int)(uintptr_t)auStack_224 + iVar6)) &&
-                   (iVar20 = stub_func_0x018858cc(iVar20 + -4, 0xffffffff), iVar20 < 1)) {
+                   (iVar20 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar20 + -4),-1,__ATOMIC_SEQ_CST), iVar20 < 1)) {
                   stub_func_0x01871148(iVar24, piVar2);
                 }
                 iVar20 = *(int *)(uintptr_t)(iVar25 + iRam00d355d4);
@@ -18678,11 +18678,11 @@ LAB_00d3848e:
         }
         piVar4 = (int *)(uintptr_t)::operator new(0x260);
         ((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)piVar19[5] + 0x7c)))();
-        iVar21 = stub_func_0x01884ef8(uRam00d38730, uVar15);
+        iVar21 = __fb(__asf(uRam00d38730) - __asf(uVar15));
         piVar20 = (int *)(uintptr_t)piVar19[5];
         piVar20[0xc] = iVar21;
         piVar20[0xd] = iVar10 + -0x80000000;
-        iVar10 = stub_func_0x01884ef8(uRam00d38730, uVar14);
+        iVar10 = __fb(__asf(uRam00d38730) - __asf(uVar14));
         piVar20[0xe] = iVar10;
         ((FnPtr_t)(*(void **)(uintptr_t)(*piVar20 + 0x44)))(piVar20);
         stub_Entity_bindObject(piVar4, 0, piVar19[5], 0, 0);
@@ -20704,11 +20704,11 @@ LAB_00d3b2ea:
         *(int *)(uintptr_t)(((intptr_t)&v7 + (intptr_t)iVar12)) = iVar35;
         iVar35 = *(int *)(uintptr_t)(((uintptr_t)this) + iRam00d3b5bc) + iVar35;
         puVar44 = (uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(((uintptr_t)this) + iRam00d3b5b4) + *(int *)(uintptr_t)(((intptr_t)&v16 + (intptr_t)iVar12)));
-        uVar22 = stub_func_0x01884ef8(puVar44[1], *(uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(((intptr_t)&v5 + (intptr_t)iVar12)) + 4));
+        uVar22 = __fb(__asf(puVar44[1]) - __asf(*(uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(((intptr_t)&v5 + (intptr_t)iVar12)) + 4)));
         *(uint32_t *)(uintptr_t)(((intptr_t)&v16 + (intptr_t)iVar12)) = uVar22;
-        uVar22 = stub_func_0x01884ef8(puVar44[2], *(uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(((intptr_t)&v5 + (intptr_t)iVar12)) + 8));
+        uVar22 = __fb(__asf(puVar44[2]) - __asf(*(uint32_t *)(uintptr_t)(*(int *)(uintptr_t)(((intptr_t)&v5 + (intptr_t)iVar12)) + 8)));
         *(uint32_t *)(uintptr_t)(((intptr_t)&v17 + (intptr_t)iVar12)) = uVar22;
-        uVar22 = stub_func_0x01884ef8(*puVar44, **(uint32_t **)(uintptr_t)(((intptr_t)&v5 + (intptr_t)iVar12)));
+        uVar22 = __fb(__asf(*puVar44) - __asf(**(uint32_t **)(uintptr_t)(((intptr_t)&v5 + (intptr_t)iVar12))));
         *(uint32_t *)(uintptr_t)(iVar35 + 0x30) = uVar22;
         *(uint32_t *)(uintptr_t)(iVar35 + 0x38) = *(uint32_t *)(uintptr_t)(((intptr_t)&v17 + (intptr_t)iVar12));
         puVar44 = (decltype(puVar44))(uintptr_t)(*(uint32_t **)(uintptr_t)(((intptr_t)&v15 + (intptr_t)iVar12)));
@@ -20790,11 +20790,11 @@ LAB_00d3b2ea:
         }
         piVar46 = (int *)(uintptr_t)::operator new(0x260);
         ((FnPtr_t)(*(void **)(uintptr_t)(**(int **)(uintptr_t)(iVar17 + 0x14) + 0x7c)))();
-        iVar28 = stub_func_0x01884ef8(uRam00d3bed0, uVar22);
+        iVar28 = __fb(__asf(uRam00d3bed0) - __asf(uVar22));
         piVar29 = (decltype(piVar29))(uintptr_t)(*(int **)(uintptr_t)(iVar17 + 0x14));
         piVar29[0xc] = iVar28;
         piVar29[0xd] = iVar26 + -0x80000000;
-        iVar28 = stub_func_0x01884ef8(uRam00d3bed0, *(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar12 + 0x7ffffff8));
+        iVar28 = __fb(__asf(uRam00d3bed0) - __asf(*(uint32_t *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar12 + 0x7ffffff8)));
         piVar29[0xe] = iVar28;
         ((FnPtr_t)(*(void **)(uintptr_t)(*piVar29 + 0x44)))(piVar29);
         uVar22 = *(uint32_t *)(uintptr_t)(iVar17 + 0x14);
@@ -21986,7 +21986,7 @@ uint32_t ActorVehicleAssemble::initWithItem(uintptr_t p1, int n2, int n3) {
       iVar2 = stub_VehicleMgr_parseUserdatastr(uVar1, &iStack_74, &iStack_70, &iStack_64, &iStack_58, &iStack_4c, iRam00d40ee4 + ((uintptr_t)this), auStack_40, this, 0);
       puVar3 = puStack_34;
       if (iStack_74 + -0xc != *(int *)(uintptr_t)(iVar7 + iRam00d40ee8)) {
-        iVar7 = stub_func_0x018858cc(iStack_74 + -4, 0xffffffff);
+        iVar7 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_74 + -4),-1,__ATOMIC_SEQ_CST);
         puVar3 = puStack_34;
         if (iVar7 < 1) {
           stub_func_0x01871148(iStack_74 + -0xc, auStack_78);
@@ -22164,7 +22164,7 @@ uint32_t ActorVehicleAssemble::initWithUserdata(uintptr_t p1, uintptr_t p2) {
       piStack_90 = (decltype(piStack_90))(uintptr_t)(*(int **)(uintptr_t)(iVar6 + iRam00d412c0));
       puVar2 = puStack_34;
       if (((int *)(uintptr_t)(iStack_74 + -0xc) != piStack_90) &&
-         (iVar6 = stub_func_0x018858cc(iStack_74 + -4, 0xffffffff), puVar2 = puStack_34, iVar6 < 1)) {
+         (iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_74 + -4),-1,__ATOMIC_SEQ_CST), puVar2 = puStack_34, iVar6 < 1)) {
         stub_func_0x01871148((int *)(uintptr_t)(iStack_74 + -0xc), auStack_7c);
         puVar2 = puStack_34;
       }
@@ -22261,7 +22261,7 @@ uint32_t ActorVehicleAssemble::initWithUserdata(uintptr_t p1, uintptr_t p2) {
       }
       piVar4 = (int *)(uintptr_t)(iStack_78 + -0xc);
     }
-    if ((piVar4 != piStack_90) && (iVar6 = stub_func_0x018858cc(iStack_78 + -4, 0xffffffff), iVar6 < 1)) {
+    if ((piVar4 != piStack_90) && (iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_78 + -4),-1,__ATOMIC_SEQ_CST), iVar6 < 1)) {
       stub_func_0x01871148(piVar4, auStack_40);
     }
   }

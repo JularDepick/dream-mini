@@ -48,6 +48,22 @@ static inline uint64_t ui01_uldivmod(uint64_t a, uint64_t b) { return b ? a / b 
 static inline uint64_t ui01_lmul(uint64_t a, uint64_t b) { return a * b; }
 static inline uint64_t ui01_llsl(uint64_t a, uint32_t b) { return a << (b & 63); }
 static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (a > b ? 1 : 0); }
+// ---- ARM EABI 软浮点转换/比较/运算的真实现: 实参按 ARM 寄存器字宽传递 (float 为 32 位位型, double 为 低字/高字 两个 32 位字) ----
+static inline uint32_t ui01_aeabi_f2uiz(uint32_t fb) {
+  float f = ui01_asf(fb);
+  if (f != f) return 0u;
+  if (!(f > -1.0f)) return 0u;
+  if (!(f < 4294967296.0f)) return 0xffffffffu;
+  return (uint32_t)f;
+}
+static inline uint32_t ui01_aeabi_fmul(uint32_t a, uint32_t b) { return ui01_fb(ui01_asf(a) * ui01_asf(b)); }
+static inline int32_t ui01_aeabi_f2iz(uint32_t fb) {
+  float f = ui01_asf(fb);
+  if (f != f) return 0;
+  if (!(f >= -2147483648.0f)) return (int32_t)0x80000000;
+  if (!(f < 2147483648.0f)) return (int32_t)0x7fffffff;
+  return (int32_t)f;
+}
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 static int32_t iRam009a6108 = 0;
@@ -59,14 +75,9 @@ static uint32_t uRam009a6114 = 0;
 static uint32_t uRam009a6118 = 0;
 static uint32_t uRam009a611c = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub___fb(...) { return 0; }
-static inline intptr_t stub___fldd(...) { return 0; }
 static inline intptr_t stub_stub_Text3D_Text3D(...) { return 0; }
 static inline intptr_t stub_stub_Text3D_setTextColor(...) { return 0; }
 static inline intptr_t stub_stub_World_getScene(...) { return 0; }
-static inline intptr_t stub_stub___aeabi_f2iz(...) { return 0; }
-static inline intptr_t stub_stub___aeabi_f2uiz(...) { return 0; }
-static inline intptr_t stub_stub___aeabi_fmul(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00642430(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }
 
@@ -103,9 +114,9 @@ EffectText3D::EffectText3D()
   piVar1 = (int *)(uintptr_t)::operator new(0x1bc);
   stub_stub_Text3D_Text3D(piVar1, 0x10, uRam009a6114, uRam009a6118, uRam009a610c, uRam009a6110, 1, 0, 0, 0, &uStack_34);
   (*(uint32_t *)((char *)this + 0x8)) = (int)(uintptr_t)piVar1;
-  iVar7 = stub___fldd((uintptr_t)__b_p3, (1) * 4);
-  iVar5 = stub___fldd((uintptr_t)__b_p3, 0);
-  piVar1[4] = stub___fldd((uintptr_t)__b_p3, (2) * 4) * 10;
+  iVar7 = ui01_fldd((uintptr_t)__b_p3, (1) * 4);
+  iVar5 = ui01_fldd((uintptr_t)__b_p3, 0);
+  piVar1[4] = ui01_fldd((uintptr_t)__b_p3, (2) * 4) * 10;
   piVar1[2] = iVar5 * 10;
   piVar1[3] = iVar7 * 10;
   ((ui01_Fn)(*(void **)(*piVar1 + 0x44)))(piVar1);
@@ -121,12 +132,9 @@ EffectText3D::EffectText3D()
     stub_stub_Text3D_setTextColor((*(uint32_t *)((char *)this + 0x8)), 0xf6, 0xde, 0x99);
   }
   else {
-    stub___fb(ui01_asf(ui01_fldd((uintptr_t)__b_p5, 0)) * ui01_asf(uRam009a611c));
-    uVar2 = stub_stub___aeabi_f2iz();
-    stub___fb(ui01_asf(ui01_fldd((uintptr_t)__b_p5, (1) * 4)) * ui01_asf(uRam009a611c));
-    uVar3 = stub_stub___aeabi_f2iz();
-    stub___fb(ui01_asf(ui01_fldd((uintptr_t)__b_p5, (2) * 4)) * ui01_asf(uRam009a611c));
-    uVar4 = stub_stub___aeabi_f2iz();
+    uVar2 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(ui01_fldd((uintptr_t)__b_p5, 0)) * ui01_asf(uRam009a611c)));
+    uVar3 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(ui01_fldd((uintptr_t)__b_p5, (1) * 4)) * ui01_asf(uRam009a611c)));
+    uVar4 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(ui01_fldd((uintptr_t)__b_p5, (2) * 4)) * ui01_asf(uRam009a611c)));
     stub_stub_Text3D_setTextColor((*(uint32_t *)((char *)this + 0x8)), uVar2, uVar3, uVar4);
   }
   piVar1 = (int *)(*(uint32_t *)((char *)this + 0x8));
@@ -166,9 +174,9 @@ EffectText3D::EffectText3D(World* p1, char const* p2, WCoord const& p3, int n4, 
   piVar1 = (int *)(uintptr_t)::operator new(0x1bc);
   stub_stub_Text3D_Text3D(piVar1, 0x10, uRam009a6114, uRam009a6118, uRam009a610c, uRam009a6110, 1, 0, 0, 0, &uStack_34);
   (*(uint32_t *)((char *)this + 0x8)) = (int)(uintptr_t)piVar1;
-  iVar7 = stub___fldd((uintptr_t)__b_p3, (1) * 4);
-  iVar5 = stub___fldd((uintptr_t)__b_p3, 0);
-  piVar1[4] = stub___fldd((uintptr_t)__b_p3, (2) * 4) * 10;
+  iVar7 = ui01_fldd((uintptr_t)__b_p3, (1) * 4);
+  iVar5 = ui01_fldd((uintptr_t)__b_p3, 0);
+  piVar1[4] = ui01_fldd((uintptr_t)__b_p3, (2) * 4) * 10;
   piVar1[2] = iVar5 * 10;
   piVar1[3] = iVar7 * 10;
   ((ui01_Fn)(*(void **)(*piVar1 + 0x44)))(piVar1);
@@ -184,12 +192,9 @@ EffectText3D::EffectText3D(World* p1, char const* p2, WCoord const& p3, int n4, 
     stub_stub_Text3D_setTextColor((*(uint32_t *)((char *)this + 0x8)), 0xf6, 0xde, 0x99);
   }
   else {
-    stub___fb(ui01_asf(ui01_fldd((uintptr_t)__b_p5, 0)) * ui01_asf(uRam009a611c));
-    uVar2 = stub_stub___aeabi_f2iz();
-    stub___fb(ui01_asf(ui01_fldd((uintptr_t)__b_p5, (1) * 4)) * ui01_asf(uRam009a611c));
-    uVar3 = stub_stub___aeabi_f2iz();
-    stub___fb(ui01_asf(ui01_fldd((uintptr_t)__b_p5, (2) * 4)) * ui01_asf(uRam009a611c));
-    uVar4 = stub_stub___aeabi_f2iz();
+    uVar2 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(ui01_fldd((uintptr_t)__b_p5, 0)) * ui01_asf(uRam009a611c)));
+    uVar3 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(ui01_fldd((uintptr_t)__b_p5, (1) * 4)) * ui01_asf(uRam009a611c)));
+    uVar4 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(ui01_fldd((uintptr_t)__b_p5, (2) * 4)) * ui01_asf(uRam009a611c)));
     stub_stub_Text3D_setTextColor((*(uint32_t *)((char *)this + 0x8)), uVar2, uVar3, uVar4);
   }
   piVar1 = (int *)(*(uint32_t *)((char *)this + 0x8));
@@ -235,8 +240,7 @@ void EffectText3D::update(float f1)
 
   piVar2 = ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x8)));
   if (piVar2 != 0) {
-    stub_stub___aeabi_fmul(__v_f1,uRam009a5d68,v2,v3,v3);
-    uVar1 = stub_stub___aeabi_f2uiz();
+    uVar1 = ui01_aeabi_f2uiz(ui01_aeabi_fmul(__v_f1, uRam009a5d68));
     ((ui01_Fn)(*(void **)(*piVar2 + 0x2c)))(piVar2,uVar1);
   }
   return;

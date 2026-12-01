@@ -64,9 +64,6 @@ static int32_t iRam00f7cb14 = 0;
 static int32_t iRam00f7cb18 = 0;
 static uint32_t uRam00f7c77c = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub___asf(...) { return 0; }
-static inline intptr_t stub___idiv(...) { return 0; }
-static inline intptr_t stub___idivmod(...) { return 0; }
 static inline intptr_t stub_stub_FixedString_operator_assign(...) { return 0; }
 static inline intptr_t stub_stub_LayoutFrame_SetPoint_2(...) { return 0; }
 static inline intptr_t stub_stub_UIObject_GetName(...) { return 0; }
@@ -197,8 +194,8 @@ void UICursor::EndDrag(char const* p1)
     sVar2 = (*(int16_t *)((char *)this + 0x12));
     uVar3 = reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x18)->GetX();
     uVar5 = reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x18)->GetY();
-    uVar3 = ((int32_t)stub___asf(uVar3));
-    uVar5 = ((int32_t)stub___asf(uVar5));
+    uVar3 = ((int32_t)ui01_asf(uVar3));
+    uVar5 = ((int32_t)ui01_asf(uVar5));
     stub_stub_LayoutFrame_SetPoint_2(uVar6, (int)sVar1, uVar7, (int)sVar2, uVar3, uVar5);
     (*(uint32_t *)((char *)this + 0xc)) = 0;
     (*(uint32_t *)((char *)this + 0x30)) = 0;
@@ -369,17 +366,17 @@ void UICursor::updateCursor()
   if ((uint)(*(uint32_t *)((char *)this + 0x34)) < (uint)(((*(uint32_t *)((char *)this + 0x4)) - (*(uint32_t *)((char *)this + 0x0)) >> 5) * -0x55555555)) {
     iVar7 = (*(uint32_t *)((char *)this + 0x0)) + (*(uint32_t *)((char *)this + 0x34)) * 0x60;
     uVar9 = *(uint32_t *)(iVar7 + 0x54);
-    iVar1 = stub___idiv(*(uint32_t *)(iVar7 + 0x48), uVar9);
-    iVar2 = stub___idiv(*(uint32_t *)(iVar7 + 0x4c), *(uint32_t *)(iVar7 + 0x50));
+    iVar1 = ui01_idiv(*(uint32_t *)(iVar7 + 0x48), uVar9);
+    iVar2 = ui01_idiv(*(uint32_t *)(iVar7 + 0x4c), *(uint32_t *)(iVar7 + 0x50));
     piVar10 = (int *)**(uint32_t **)(iRam00f7c868 + 0xf7c80e);
     iVar3 = (*(uint32_t *)((char *)this + 0x3c));
     iVar4 = *piVar10;
     uVar5 = *(uint32_t *)(iVar7 + 0x40);
     uVar6 = *(uint32_t *)(iVar7 + 0x58);
     uVar8 = *(uint32_t *)(iVar7 + 0x5c);
-    stub___idivmod(iVar3, uVar9);
+    ui01_idivmod(iVar3, uVar9);
     iVar7 = extraout_r1 * iVar1;
-    iVar3 = stub___idiv(iVar3, uVar9);
+    iVar3 = ui01_idiv(iVar3, uVar9);
     ((ui01_Fn)(*(void **)(iVar4 + 0xb0)))(piVar10,uVar5,uVar6,uVar8,iVar7,iVar2 * iVar3,iVar1,iVar2);
   }
   return;

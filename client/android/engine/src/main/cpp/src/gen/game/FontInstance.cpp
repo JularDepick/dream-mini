@@ -55,7 +55,6 @@ static int32_t iRam00f0c7f0 = 0;
 static int32_t iRam00f0c898 = 0;
 static int32_t iRam00f0c914 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub___fldd(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871e84(...) { return 0; }
 
@@ -105,11 +104,11 @@ FontInstance::FontInstance(FontInstance const& p1)
   stub_stub_func_0x01871e84(((uintptr_t)this) + 0x18,__b_p1 + 0x18);
   stub_stub_func_0x01871e84(((uintptr_t)this) + 0x1c,__b_p1 + 0x1c);
   (*(uint32_t *)((char *)this + 0x20)) = *(uint32_t *)(__b_p1 + 0x20);
-  (*(uint32_t *)((char *)this + 0x4)) = stub___fldd((uintptr_t)__b_p1, (1) * 4);
+  (*(uint32_t *)((char *)this + 0x4)) = ui01_fldd((uintptr_t)__b_p1, (1) * 4);
   (*(uint32_t *)((char *)this + 0x24)) = *(uint32_t *)(__b_p1 + 0x24);
   (*(uint32_t *)((char *)this + 0x28)) = *(uint32_t *)(__b_p1 + 0x28);
   (*(uint32_t *)((char *)this + 0x2c)) = *(uint16_t *)(__b_p1 + 0x2c);
-  (*(uint32_t *)((char *)this + 0x8)) = stub___fldd((uintptr_t)__b_p1, (2) * 4);
+  (*(uint32_t *)((char *)this + 0x8)) = ui01_fldd((uintptr_t)__b_p1, (2) * 4);
   (*(uint32_t *)((char *)this + 0x38)) = *(uint32_t *)(__b_p1 + 0x38);
   (*(uint32_t *)((char *)this + 0x30)) = *(uint32_t *)(__b_p1 + 0x30);
   (*(uint32_t *)((char *)this + 0x34)) = *(uint32_t *)(__b_p1 + 0x34);

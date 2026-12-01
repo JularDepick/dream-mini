@@ -61,7 +61,6 @@ static int32_t iRam006e71f4 = 0;
 static int32_t iRam006e74d4 = 0;
 static int32_t iRam006e74d8 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub___fldd(...) { return 0; }
 static inline intptr_t stub_stub_BlockGeomTemplate_getFaceVerts_2(...) { return 0; }
 static inline intptr_t stub_stub_ModelBlockMaterial_init(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00a37a0c(...) { return 0; }
@@ -163,16 +162,16 @@ void BlockSimpleWindow::createBlockMesh(BaseSection* p1, WCoord const& p2, Secti
   uint32_t uStack_30;
   uint32_t uStack_2c;
 
-  if (*(ui01_Fn *)(stub___fldd((uintptr_t)__b_p1, 0) + 0x14) == *(ui01_Fn *)(iRam006e71f4 + 0x6e70b6)) {
-    if (stub___fldd((uintptr_t)__b_p1, (6) * 4) == 0) {
+  if (*(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x14) == *(ui01_Fn *)(iRam006e71f4 + 0x6e70b6)) {
+    if (ui01_fldd((uintptr_t)__b_p1, (6) * 4) == 0) {
       puVar1 = (uint16_t *)(__b_p1 + 0x94);
     }
     else {
-      puVar1 = (uint16_t *)(stub___fldd((uintptr_t)__b_p1, (6) * 4) + (stub___fldd((uintptr_t)__b_p2, 0) | stub___fldd((uintptr_t)__b_p2, (2) * 4) << 4 | stub___fldd((uintptr_t)__b_p2, (1) * 4) << 8) * 2);
+      puVar1 = (uint16_t *)(ui01_fldd((uintptr_t)__b_p1, (6) * 4) + (ui01_fldd((uintptr_t)__b_p2, 0) | ui01_fldd((uintptr_t)__b_p2, (2) * 4) << 4 | ui01_fldd((uintptr_t)__b_p2, (1) * 4) << 8) * 2);
     }
   }
   else {
-    puVar1 = (uint16_t *)((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x14)))();
+    puVar1 = (uint16_t *)((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x14)))();
   }
   iVar2 = (*(int32_t *)((char *)this + 0xa4));
   uStack_4c = 0;
@@ -270,39 +269,39 @@ void BlockSimpleWindow::onNotify(World* p1, WCoord const& p2, int n3)
   uint32_t uStack_24;
 
   iVar4 = iRam006e74d4 + 0x6e7364;
-  uVar1 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x40)))(__b_p1,__b_p2);
+  uVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x40)))(__b_p1,__b_p2);
   if ((uVar1 & 4) == 0) {
-    uStack_38 = stub___fldd((uintptr_t)__b_p2, 0);
-    iStack_34 = stub___fldd((uintptr_t)__b_p2, (1) * 4) + 1;
-    uStack_30 = stub___fldd((uintptr_t)__b_p2, (2) * 4);
-    iVar2 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1,&uStack_38);
+    uStack_38 = ui01_fldd((uintptr_t)__b_p2, 0);
+    iStack_34 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) + 1;
+    uStack_30 = ui01_fldd((uintptr_t)__b_p2, (2) * 4);
+    iVar2 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1,&uStack_38);
     if (iVar2 != (*(uint32_t *)((char *)this + 0x8))) {
-      pcVar3 = *(ui01_Fn *)(stub___fldd((uintptr_t)__b_p1, 0) + 0x48);
+      pcVar3 = *(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x48);
       if (pcVar3 == *(ui01_Fn *)(iVar4 + iRam006e74d8)) {
-        ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x44)))(__b_p1,__b_p2,0,0,3,0);
+        ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x44)))(__b_p1,__b_p2,0,0,3,0);
       }
       else {
         (*pcVar3)(__b_p1,__b_p2,3);
       }
     }
-    uStack_2c = stub___fldd((uintptr_t)__b_p2, 0);
-    iStack_28 = stub___fldd((uintptr_t)__b_p2, (1) * 4) + -1;
-    uStack_24 = stub___fldd((uintptr_t)__b_p2, (2) * 4);
-    iVar2 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x78)))(__b_p1);
+    uStack_2c = ui01_fldd((uintptr_t)__b_p2, 0);
+    iStack_28 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) + -1;
+    uStack_24 = ui01_fldd((uintptr_t)__b_p2, (2) * 4);
+    iVar2 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x78)))(__b_p1);
     if (iVar2 == 0) {
-      pcVar5 = *(ui01_Fn *)(stub___fldd((uintptr_t)__b_p1, 0) + 0x48);
+      pcVar5 = *(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x48);
       pcVar3 = *(ui01_Fn *)(iVar4 + iRam006e74d8);
       if (pcVar5 == pcVar3) {
-        ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x44)))(__b_p1,__b_p2,0,0,3,0);
+        ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x44)))(__b_p1,__b_p2,0,0,3,0);
       }
       else {
         (*pcVar5)(__b_p1,__b_p2,3);
       }
-      iVar4 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1,&uStack_38);
+      iVar4 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1,&uStack_38);
       if (iVar4 == (*(uint32_t *)((char *)this + 0x8))) {
-        pcVar5 = *(ui01_Fn *)(stub___fldd((uintptr_t)__b_p1, 0) + 0x48);
+        pcVar5 = *(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x48);
         if (pcVar5 == pcVar3) {
-          ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x44)))(__b_p1,&uStack_38,0,0,3,0);
+          ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x44)))(__b_p1,&uStack_38,0,0,3,0);
         }
         else {
           (*pcVar5)(__b_p1,&uStack_38,3);
@@ -311,23 +310,23 @@ void BlockSimpleWindow::onNotify(World* p1, WCoord const& p2, int n3)
     }
   }
   else {
-    uStack_2c = stub___fldd((uintptr_t)__b_p2, 0);
-    iStack_28 = stub___fldd((uintptr_t)__b_p2, (1) * 4) + -1;
-    uStack_24 = stub___fldd((uintptr_t)__b_p2, (2) * 4);
-    iVar2 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1,&uStack_2c);
+    uStack_2c = ui01_fldd((uintptr_t)__b_p2, 0);
+    iStack_28 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) + -1;
+    uStack_24 = ui01_fldd((uintptr_t)__b_p2, (2) * 4);
+    iVar2 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1,&uStack_2c);
     if (iVar2 != (*(uint32_t *)((char *)this + 0x8))) {
-      pcVar3 = *(ui01_Fn *)(stub___fldd((uintptr_t)__b_p1, 0) + 0x48);
+      pcVar3 = *(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x48);
       if (pcVar3 == *(ui01_Fn *)(iVar4 + iRam006e74d8)) {
-        ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x44)))(__b_p1,__b_p2,0,0,3,0);
+        ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x44)))(__b_p1,__b_p2,0,0,3,0);
       }
       else {
         (*pcVar3)(__b_p1,__b_p2,3);
       }
     }
     if ((0 < n3) && ((*(uint32_t *)((char *)this + 0x8)) != n3)) {
-      uStack_24 = stub___fldd((uintptr_t)__b_p2, (2) * 4);
-      uStack_2c = stub___fldd((uintptr_t)__b_p2, 0);
-      iStack_28 = stub___fldd((uintptr_t)__b_p2, (1) * 4) + -1;
+      uStack_24 = ui01_fldd((uintptr_t)__b_p2, (2) * 4);
+      uStack_2c = ui01_fldd((uintptr_t)__b_p2, 0);
+      iStack_28 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) + -1;
       ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 0xbc)))(this,__b_p1,&uStack_2c,n3);
     }
   }

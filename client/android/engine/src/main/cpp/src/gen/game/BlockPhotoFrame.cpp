@@ -64,7 +64,6 @@ static int32_t iRam006d1cd8 = 0;
 static int32_t iRam006d1cdc = 0;
 static uint32_t uRam006d1ce0 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub___fldd(...) { return 0; }
 static inline intptr_t stub_stub_BackPackGrid_isEmpty(...) { return 0; }
 static inline intptr_t stub_stub_BackPack_getShortcutStartIndex(...) { return 0; }
 static inline intptr_t stub_stub_ClientPlayer_getBackPack(...) { return 0; }
@@ -131,13 +130,13 @@ undefined4 BlockPhotoFrame::onTrigger(World* p1, WCoord const& p2, DirectionType
   int iVar6;
   uint32_t uVar7;
 
-  iVar1 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 8)))(__b_p1);
+  iVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 8)))(__b_p1);
   if (iVar1 == 0) {
-    iVar1 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0xa4)))(__b_p1);
+    iVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0xa4)))(__b_p1);
     if (iVar1 == 0) {
       return 0;
     }
-    piVar2 = (int *)((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0xa4)))(__b_p1);
+    piVar2 = (int *)((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0xa4)))(__b_p1);
     iVar1 = ((ui01_Fn)(*(void **)(*piVar2 + 0x14)))(piVar2,__b_p2);
     if (((iVar1 != 0) &&
         (iVar1 = stub_stub_func_0x00a37b90(iVar1,*(uint32_t *)(iRam006d1cd0 + 0x6d1c54),
@@ -178,10 +177,10 @@ void BlockPhotoFrame::canPutOntoFace(WorldProxy* p1, WCoord const& p2, int n3)
   int iStack_14;
 
   iVar1 = *(int *)(iRam006d1ba8 + 0x6d1b68) + n3 * 0xc;
-  iStack_18 = stub___fldd((uintptr_t)__b_p2, (1) * 4) + *(int *)(iVar1 + 4);
-  iStack_1c = stub___fldd((uintptr_t)__b_p2, 0) + *(int *)(n3 * 0xc + *(int *)(iRam006d1ba8 + 0x6d1b68));
-  iStack_14 = *(int *)(iVar1 + 8) + stub___fldd((uintptr_t)__b_p2, (2) * 4);
-  puVar2 = (uint16_t *)((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x14)))(__b_p1,&iStack_1c);
+  iStack_18 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) + *(int *)(iVar1 + 4);
+  iStack_1c = ui01_fldd((uintptr_t)__b_p2, 0) + *(int *)(n3 * 0xc + *(int *)(iRam006d1ba8 + 0x6d1b68));
+  iStack_14 = *(int *)(iVar1 + 8) + ui01_fldd((uintptr_t)__b_p2, (2) * 4);
+  puVar2 = (uint16_t *)((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x14)))(__b_p1,&iStack_1c);
   reinterpret_cast<BlockMaterial *>(*puVar2 & 0xfff)->isNormalCube(0);
   return;
 }

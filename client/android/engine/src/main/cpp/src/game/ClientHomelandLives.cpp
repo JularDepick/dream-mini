@@ -557,13 +557,13 @@ void ClientHomelandLives::setHomeLivesProgress() {
       puVar4 = (uint32_t *)(uintptr_t)stub_ClientActor_getPosition(iVar16);
       uVar5 = __fb((float)(int32_t)__w32(*puVar4));
       uVar8 = __fb((float)(int32_t)__w32(uVar8));
-      uVar5 = stub_func_0x01884ef8(uVar5, uVar8);
+      uVar5 = __fb(__asf(uVar5) - __asf(uVar8));
       uVar8 = __fb((float)(int32_t)__w32(puVar4[1]));
       uVar9 = __fb((float)(int32_t)__w32(uVar9));
-      uVar8 = stub_func_0x01884ef8(uVar8, uVar9);
+      uVar8 = __fb(__asf(uVar8) - __asf(uVar9));
       uVar9 = __fb((float)(int32_t)__w32(puVar4[2]));
       uVar10 = __fb((float)(int32_t)__w32(uVar10));
-      uVar9 = stub_func_0x01884ef8(uVar9, uVar10);
+      uVar9 = __fb(__asf(uVar9) - __asf(uVar10));
       uVar5 = __fb(__asf(uVar5) * __asf(uVar5));
       uVar8 = __fb(__asf(uVar8) * __asf(uVar8));
       uVar5 = __fb(__asf(uVar5) + __asf(uVar8));
@@ -577,7 +577,7 @@ void ClientHomelandLives::setHomeLivesProgress() {
           fld_0x2e0_u8() = 1;
           iVar7 = *(int *)(uintptr_t)(&uStack0000001c + iVar3) + -0xc;
           if ((iVar7 != *(int *)(uintptr_t)(iVar15 + iRam00d76710)) &&
-             (iVar16 = stub_func_0x018858cc(*(int *)(uintptr_t)(&uStack0000001c + iVar3) + -4, 0xffffffff),
+             (iVar16 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(&uStack0000001c + iVar3) + -4),-1,__ATOMIC_SEQ_CST),
              iVar16 < 1)) {
             stub_func_0x01871148(iVar7, &uStack00000018 + iVar3);
           }
@@ -695,7 +695,7 @@ void ClientHomelandLives::setHomeLivesProgress() {
             stub_func_0x01871e84(piVar18, &uStack00000018 + iVar3);
             iVar13 = *(int *)(uintptr_t)(&uStack00000018 + iVar3) + -0xc;
             if ((iVar13 != iVar12) &&
-               (iVar12 = stub_func_0x018858cc(*(int *)(uintptr_t)(&uStack00000018 + iVar3) + -4, 0xffffffff),
+               (iVar12 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(&uStack00000018 + iVar3) + -4),-1,__ATOMIC_SEQ_CST),
                iVar12 < 1)) {
               stub_func_0x01871148(iVar13, &uStack00000014 + iVar3);
             }
@@ -751,7 +751,7 @@ void ClientHomelandLives::setHomeLivesProgress() {
         uVar6 = *(int *)(uintptr_t)(fld_0xa8_i32() + 0x28) - 0x5a;
         uVar8 = *(uint32_t *)(uintptr_t)(fld_0x70_i32() + 0x120);
         uVar5 = __fb((float)(int32_t)__w32(uVar6 & (int)~uVar6 >> 0x1f));
-        uVar5 = stub_func_0x01884ef8(uRam00d76a6c, uVar5);
+        uVar5 = __fb(__asf(uRam00d76a6c) - __asf(uVar5));
         stub_Text3D_setProgressOffset(uVar8, uRam00d76a70, uVar5);
         stub_Text3D_setProgressBarOffset(*(uint32_t *)(uintptr_t)(fld_0x70_i32() + 0x120), uRam00d76a74, 0x3f800000);
         fld_0x2d8_u32() = 1;
@@ -774,7 +774,7 @@ void ClientHomelandLives::setHomeLivesProgress() {
         *(int *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar3 + 0x21c) = iVar12;
         if (iVar14 == iVar12) {
         }
-        iVar12 = stub_func_0x018858cc(iVar13 + -4, 0xffffffff);
+        iVar12 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar13 + -4),-1,__ATOMIC_SEQ_CST);
         if (iVar12 < 1) {
           stub_func_0x01871148(iVar14, &uStack00000014 + iVar3);
         }
@@ -797,7 +797,7 @@ void ClientHomelandLives::setHomeLivesProgress() {
       iVar12 = *(int *)(uintptr_t)(iVar15 + iRam00d76710);
       iVar14 = iVar13 + -0xc;
       *(int *)(uintptr_t)((int)(uintptr_t)aiStack_224 + iVar3 + 0x21c) = iVar12;
-      if ((iVar14 != iVar12) && (iVar12 = stub_func_0x018858cc(iVar13 + -4, 0xffffffff), iVar12 < 1)) {
+      if ((iVar14 != iVar12) && (iVar12 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar13 + -4),-1,__ATOMIC_SEQ_CST), iVar12 < 1)) {
         stub_func_0x01871148(iVar14, &uStack00000018 + iVar3);
       }
     }

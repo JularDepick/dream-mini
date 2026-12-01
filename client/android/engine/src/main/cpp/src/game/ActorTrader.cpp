@@ -42,7 +42,7 @@ LAB_00d196ba:
     do {
       iVar5 = *(int *)(uintptr_t)(iVar2 + 0x74) + -0xc;
       if ((iVar5 == iVar3) ||
-         (iVar1 = stub_func_0x018858cc(*(int *)(uintptr_t)(iVar2 + 0x74) + -4, 0xffffffff), 0 < iVar1)) {
+         (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(iVar2 + 0x74) + -4),-1,__ATOMIC_SEQ_CST), 0 < iVar1)) {
         iVar5 = *(int *)(uintptr_t)(iVar2 + 0x70);
         iVar1 = iVar5 + -0xc;
         if (iVar1 != iVar3) goto LAB_00d196ec;
@@ -51,7 +51,7 @@ LAB_00d19698:
         iVar1 = iVar5 + -0xc;
         if (iVar1 == iVar3) goto LAB_00d196a6;
 LAB_00d19710:
-        iVar5 = stub_func_0x018858cc(iVar5 + -4, 0xffffffff);
+        iVar5 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar5 + -4),-1,__ATOMIC_SEQ_CST);
         if (0 < iVar5) goto LAB_00d196a6;
         stub_func_0x01871148(iVar1, auStack_24);
         iVar5 = *(int *)(uintptr_t)(iVar2 + 0x34);
@@ -62,7 +62,7 @@ LAB_00d19710:
         iVar1 = iVar5 + -0xc;
         if (iVar1 == iVar3) goto LAB_00d19698;
 LAB_00d196ec:
-        iVar5 = stub_func_0x018858cc(iVar5 + -4, 0xffffffff);
+        iVar5 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar5 + -4),-1,__ATOMIC_SEQ_CST);
         if (0 < iVar5) goto LAB_00d19698;
         stub_func_0x01871148(iVar1, auStack_24);
         iVar5 = *(int *)(uintptr_t)(iVar2 + 0x38);
@@ -71,7 +71,7 @@ LAB_00d196ec:
 LAB_00d196a6:
         iVar5 = *(int *)(uintptr_t)(iVar2 + 0x34);
       }
-      if ((iVar5 + -0xc == iVar3) || (iVar1 = stub_func_0x018858cc(iVar5 + -4, 0xffffffff), 0 < iVar1)) {
+      if ((iVar5 + -0xc == iVar3) || (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar5 + -4),-1,__ATOMIC_SEQ_CST), 0 < iVar1)) {
         iVar2 = iVar2 + 0x78;
         if (iVar4 == iVar2) break;
         goto LAB_00d196ba;
@@ -345,13 +345,13 @@ void ActorTrader::load(uintptr_t p1, int n2) {
             } while (uVar7 < *puVar14);
           }
           iVar13 = iStack_2c + -0xc;
-          if ((iVar13 != iVar12) && (iVar2 = stub_func_0x018858cc(iStack_2c + -4, 0xffffffff), iVar2 < 1))
+          if ((iVar13 != iVar12) && (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_2c + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1))
           {
             stub_func_0x01871148(iVar13, auStack_68);
           }
           iVar13 = iStack_30 + -0xc;
           if ((iVar13 != iVar12) &&
-             (iVar12 = stub_func_0x018858cc(iStack_30 + -4, 0xffffffff), iVar12 < 1)) {
+             (iVar12 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_30 + -4),-1,__ATOMIC_SEQ_CST), iVar12 < 1)) {
             stub_func_0x01871148(iVar13, auStack_68);
           }
           puVar11 = (uint16_t *)(uintptr_t)((intptr_t)__b_p1 - __fldd((uintptr_t)__b_p1, 0));
@@ -385,11 +385,11 @@ void ActorTrader::load(uintptr_t p1, int n2) {
             }
             iVar12 = iStack_2c + -0xc;
             if ((iVar12 != iVar6) &&
-               (iVar13 = stub_func_0x018858cc(iStack_2c + -4, 0xffffffff), iVar13 < 1)) {
+               (iVar13 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_2c + -4),-1,__ATOMIC_SEQ_CST), iVar13 < 1)) {
               stub_func_0x01871148(iVar12, auStack_68);
             }
             iVar12 = iStack_30 + -0xc;
-            if ((iVar12 != iVar6) && (iVar6 = stub_func_0x018858cc(iStack_30 + -4, 0xffffffff), iVar6 < 1)) {
+            if ((iVar12 != iVar6) && (iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_30 + -4),-1,__ATOMIC_SEQ_CST), iVar6 < 1)) {
               stub_func_0x01871148(iVar12, auStack_68);
             }
             puVar11 = (uint16_t *)(uintptr_t)((intptr_t)__b_p1 - __fldd((uintptr_t)__b_p1, 0));
@@ -493,22 +493,22 @@ LAB_00d1b152:
       do {
         iVar8 = *(int *)(uintptr_t)(iVar3 + 0x74) + -0xc;
         if ((iVar8 != iVar6) &&
-           (iVar2 = stub_func_0x018858cc(*(int *)(uintptr_t)(iVar3 + 0x74) + -4, 0xffffffff), iVar2 < 1)) {
+           (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(iVar3 + 0x74) + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
           stub_func_0x01871148(iVar8, auStack_2c);
         }
         iVar8 = *(int *)(uintptr_t)(iVar3 + 0x70) + -0xc;
         if ((iVar8 != iVar6) &&
-           (iVar2 = stub_func_0x018858cc(*(int *)(uintptr_t)(iVar3 + 0x70) + -4, 0xffffffff), iVar2 < 1)) {
+           (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(iVar3 + 0x70) + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
           stub_func_0x01871148(iVar8, auStack_2c);
         }
         iVar8 = *(int *)(uintptr_t)(iVar3 + 0x38) + -0xc;
         if ((iVar8 != iVar6) &&
-           (iVar2 = stub_func_0x018858cc(*(int *)(uintptr_t)(iVar3 + 0x38) + -4, 0xffffffff), iVar2 < 1)) {
+           (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(iVar3 + 0x38) + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
           stub_func_0x01871148(iVar8, auStack_2c);
         }
         iVar8 = *(int *)(uintptr_t)(iVar3 + 0x34) + -0xc;
         if ((iVar8 != iVar6) &&
-           (iVar2 = stub_func_0x018858cc(*(int *)(uintptr_t)(iVar3 + 0x34) + -4, 0xffffffff), iVar2 < 1)) {
+           (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(iVar3 + 0x34) + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
           stub_func_0x01871148(iVar8, auStack_2c);
         }
         iVar3 = iVar3 + 0x78;
@@ -1507,7 +1507,7 @@ uint32_t ActorTrader::getItemAndAttrib(uintptr_t p1, uintptr_t p2) {
           *(uint32_t *)(uintptr_t)(iVar1 * 4 + __fldd((uintptr_t)__b_p1, 0)) = uVar2;
         }
         storeGridData(uVar2, fld_0x2ec_i32() + iVar3, 0xffffffff);
-        uVar2 = stub_func_0x0188508c(*(uint32_t *)(uintptr_t)(fld_0x2ec_i32() + iVar3 + 0x28));
+        uVar2 = __fb((float)(*(uint32_t *)(uintptr_t)(fld_0x2ec_i32() + iVar3 + 0x28)));
         iVar1 = __fldd((uintptr_t)__b_p2, (1) * 4);
         if (iVar1 == __fldd((uintptr_t)__b_p2, (2) * 4)) {
           stub_RepeatedField_float_Reserve(__b_p2, iVar1 + 1);
@@ -1532,7 +1532,7 @@ uint32_t ActorTrader::getItemAndAttrib(uintptr_t p1, uintptr_t p2) {
           *(uint32_t *)(uintptr_t)(iVar1 * 4 + __fldd((uintptr_t)__b_p1, 0)) = uVar2;
         }
         storeGridData(uVar2, fld_0x2ec_i32() + iVar3 + 0x3c, 0xffffffff);
-        uVar2 = stub_func_0x0188508c(*(uint32_t *)(uintptr_t)(fld_0x2ec_i32() + iVar3 + 100));
+        uVar2 = __fb((float)(*(uint32_t *)(uintptr_t)(fld_0x2ec_i32() + iVar3 + 100)));
         iVar1 = __fldd((uintptr_t)__b_p2, (1) * 4);
         if (iVar1 == __fldd((uintptr_t)__b_p2, (2) * 4)) {
           stub_RepeatedField_float_Reserve(__b_p2, iVar1 + 1);

@@ -466,7 +466,7 @@ uint32_t uVar1;
   uVar1 = __fb(__asf(uVar1) + __asf(uRam00a2e054));
   iVar2 = (__asf(uVar1) >= __asf(uRam00a2e04c));
   if (iVar2 != 0) {
-    uVar1 = stub_func_0x01884ef8(uVar1,uRam00a2e04c);
+    uVar1 = __fb(__asf(uVar1) - __asf(uRam00a2e04c));
   }
   uVar3 = ((int32_t)__asf(uVar1));
   iVar2 = ((FnPtr_t)(*(void **)(*piVar11 + 0x28)))(piVar11,(uintptr_t)&iStack_40);
@@ -490,7 +490,7 @@ uint32_t uVar1;
   iVar2 = stub_func_0x00642460(__b_p1,n2,iRam00a2e060 + 0xa2de80,iVar2,iVar5,iVar6,uVar14,uVar15,
                           iVar7,iVar8,iVar9);
   uVar13 = __fb((float)(int32_t)__w32(uVar3));
-  uVar13 = stub_func_0x01884ef8(uVar1,uVar13);
+  uVar13 = __fb(__asf(uVar1) - __asf(uVar13));
   __fb(__asf(uVar13) * __asf(uRam00a2e064));
   uVar13 = __aeabi_f2iz();
   iVar5 = stub_func_0x00642460(__b_p1 + iVar2,n2 - iVar2,iRam00a2e068 + 0xa2deca,uVar3,uVar13,
@@ -1163,7 +1163,7 @@ uint32_t uVar1;
           stub_func_0x018722e4(&uStack_24,__b_p1,auStack_2c);
           stub_ClientPlayer_onSendChat(iVar4, &uStack_24);
           if ((uStack_24 - 0xc != *(int *)(iVar3 + iRam00a2f064)) &&
-             (iVar4 = stub_func_0x018858cc(uStack_24 - 4,0xffffffff), iVar4 < 1)) {
+             (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(uStack_24 - 4),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
             stub_func_0x01871148(uStack_24 - 0xc,acStack_28);
           }
           uVar1 = 0;
@@ -2088,7 +2088,7 @@ uint32_t uVar1;
     uVar1 = ((int32_t)__asf(uVar1));
   }
   else {
-    stub_func_0x01884ef8(uVar1,uRam00a303c0);
+    __fb(__asf(uVar1) - __asf(uRam00a303c0));
     uVar1 = __aeabi_f2iz();
   }
   return uVar1;
@@ -2123,11 +2123,11 @@ uint32_t uVar1;
   uVar1 = __fb(__asf(uVar1) + __asf(uRam00a30460));
   iVar2 = (__asf(uVar1) >= __asf(uRam00a30458));
   if (iVar2 != 0) {
-    uVar1 = stub_func_0x01884ef8(uVar1,uRam00a30458);
+    uVar1 = __fb(__asf(uVar1) - __asf(uRam00a30458));
   }
   ((int32_t)__asf(uVar1));
   uVar3 = __aeabi_i2f();
-  uVar1 = stub_func_0x01884ef8(uVar1,uVar3);
+  uVar1 = __fb(__asf(uVar1) - __asf(uVar3));
   __fb(__asf(uVar1) * __asf(uRam00a30464));
   uVar1 = __aeabi_f2iz();
   return uVar1;
@@ -2747,11 +2747,11 @@ LAB_00a30f3e:
     } while (iVar5 != 0);
     iVar1 = *(int *)(iVar3 + iRam00a3101c);
     if ((aiStack_2c[0] + -0xc != iVar1) &&
-       (iVar3 = stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), iVar3 < 1)) {
+       (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_2c[0] + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
       stub_func_0x01871148(aiStack_2c[0] + -0xc,auStack_34);
     }
     if ((iStack_30 + -0xc != iVar1) &&
-       (iVar1 = stub_func_0x018858cc(iStack_30 + -4,0xffffffff), iVar1 < 1)) {
+       (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_30 + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
       stub_func_0x01871148(iStack_30 + -0xc,aiStack_2c);
     }
   }
@@ -2800,7 +2800,7 @@ int iVar1;
           uVar2 = stub_GameMod_getIsCCModType(iVar1, 4);
           stub_CustomModelMgr_loadOneModCustomRes(iVar3, (uintptr_t)&iStack_40, uVar6, (uintptr_t)&iStack_3c, uVar2);
           iVar1 = iStack_3c + -0xc;
-          if ((iVar1 != iVar4) && (iVar3 = stub_func_0x018858cc(iStack_3c + -4,0xffffffff), iVar3 < 1)) {
+          if ((iVar1 != iVar4) && (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_3c + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
             stub_func_0x01871148(iVar1,aiStack_2c);
           }
           piVar7 = &iStack_40;
@@ -2817,7 +2817,7 @@ int iVar1;
           uVar2 = stub_GameMod_getIsCCModType(iVar1, 4);
           stub_FullyCustomModelMgr_loadOneModFullyCustomRes(iVar3, piVar7, uVar6, (uintptr_t)&iStack_34, uVar2);
           iVar1 = iStack_34 + -0xc;
-          if ((iVar1 != iVar4) && (iVar3 = stub_func_0x018858cc(iStack_34 + -4,0xffffffff), iVar3 < 1)) {
+          if ((iVar1 != iVar4) && (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_34 + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
             stub_func_0x01871148(iVar1,aiStack_2c);
           }
           goto LAB_00a31126;
@@ -2831,13 +2831,13 @@ int iVar1;
         uVar2 = stub_GameMod_getIsCCModType(iVar1, 4);
         stub_ImportCustomModelMgr_loadOneModImportCustomRes(iVar3, piVar7, uVar6, aiStack_2c, uVar2);
         iVar1 = aiStack_2c[0] + -0xc;
-        if ((iVar1 != iVar4) && (iVar3 = stub_func_0x018858cc(aiStack_2c[0] + -4,0xffffffff), iVar3 < 1))
+        if ((iVar1 != iVar4) && (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_2c[0] + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1))
         {
           stub_func_0x01871148(iVar1,(uintptr_t)&iStack_34);
         }
 LAB_00a31126:
         iVar1 = *piVar7 + -0xc;
-        if ((iVar1 == iVar4) || (iVar3 = stub_func_0x018858cc(*piVar7 + -4,0xffffffff), 0 < iVar3)) {
+        if ((iVar1 == iVar4) || (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(*piVar7 + -4),-1,__ATOMIC_SEQ_CST), 0 < iVar3)) {
           iVar5 = fld_0x44_i32();
         }
         else {
@@ -2849,7 +2849,7 @@ LAB_00a31126:
     }
     iVar8 = iVar8 + -1;
   } while (iVar8 != 0);
-  if ((iStack_44 + -0xc != iVar4) && (iVar9 = stub_func_0x018858cc(iStack_44 + -4,0xffffffff), iVar9 < 1)
+  if ((iStack_44 + -0xc != iVar4) && (iVar9 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_44 + -4),-1,__ATOMIC_SEQ_CST), iVar9 < 1)
      ) {
     stub_func_0x01871148(iStack_44 + -0xc,aiStack_2c);
   }
@@ -3015,7 +3015,7 @@ int *piVar1;
       while( true ) {
         iVar8 = *(int *)(iVar6 + 4) + -0xc;
         if ((iVar8 == iVar7) ||
-           (iVar2 = stub_func_0x018858cc(*(int *)(iVar6 + 4) + -4,0xffffffff), 0 < iVar2)) break;
+           (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(iVar6 + 4) + -4),-1,__ATOMIC_SEQ_CST), 0 < iVar2)) break;
         iVar6 = iVar6 + 8;
         stub_func_0x01871148(iVar8,auStack_2c);
         if (iVar5 == iVar6) goto LAB_00a31688;
@@ -3036,7 +3036,7 @@ LAB_00a31688:
       while( true ) {
         iVar7 = *(int *)(iVar3 + 8) + -0xc;
         if ((iVar7 == iVar6) ||
-           (iVar8 = stub_func_0x018858cc(*(int *)(iVar3 + 8) + -4,0xffffffff), 0 < iVar8)) break;
+           (iVar8 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(iVar3 + 8) + -4),-1,__ATOMIC_SEQ_CST), 0 < iVar8)) break;
         iVar3 = iVar3 + 0xc;
         stub_func_0x01871148(iVar7,auStack_2c);
         if (iVar5 == iVar3) goto LAB_00a316d8;
@@ -3072,7 +3072,7 @@ int iVar1;
       while( true ) {
         iVar6 = *(int *)(iVar4 + 8) + -0xc;
         if ((iVar6 == iVar5) ||
-           (iVar1 = stub_func_0x018858cc(*(int *)(iVar4 + 8) + -4,0xffffffff), 0 < iVar1)) break;
+           (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(iVar4 + 8) + -4),-1,__ATOMIC_SEQ_CST), 0 < iVar1)) break;
         iVar4 = iVar4 + 0xc;
         stub_func_0x01871148(iVar6,auStack_24);
         if (iVar3 == iVar4) goto LAB_00a317ce;
@@ -3093,7 +3093,7 @@ LAB_00a317ce:
       while( true ) {
         iVar5 = *(int *)(iVar4 + 4) + -0xc;
         if ((iVar5 == iVar2) ||
-           (iVar6 = stub_func_0x018858cc(*(int *)(iVar4 + 4) + -4,0xffffffff), 0 < iVar6)) break;
+           (iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(iVar4 + 4) + -4),-1,__ATOMIC_SEQ_CST), 0 < iVar6)) break;
         iVar4 = iVar4 + 8;
         stub_func_0x01871148(iVar5,auStack_24);
         if (iVar3 == iVar4) goto LAB_00a31820;
@@ -3362,7 +3362,7 @@ uint8_t *puVar1;
     while( true ) {
       iVar14 = *(int *)(iVar17 + 4) + -0xc;
       if ((iVar14 == *(int *)((int)(intptr_t)aiStack_224 + iVar2 + 0x218)) ||
-         (iVar3 = stub_func_0x018858cc(*(int *)(iVar17 + 4) + -4,0xffffffff), 0 < iVar3)) break;
+         (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(iVar17 + 4) + -4),-1,__ATOMIC_SEQ_CST), 0 < iVar3)) break;
       iVar17 = iVar17 + 8;
       stub_func_0x01871148(iVar14,puVar16);
       if (iVar9 == iVar17) goto LAB_00a320ec;
@@ -3407,7 +3407,7 @@ LAB_00a320ec:
       stub_func_0x01870a48(&uStack00000168 + iVar2,&v23 + iVar2);
       iVar7 = *(int *)(&v23 + iVar2) + -0xc;
       if ((iVar7 != *(int *)((int)(intptr_t)aiStack_224 + iVar2 + 0x218)) &&
-         (iVar9 = stub_func_0x018858cc(*(int *)(&v23 + iVar2) + -4,0xffffffff), iVar9 < 1)) {
+         (iVar9 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(&v23 + iVar2) + -4),-1,__ATOMIC_SEQ_CST), iVar9 < 1)) {
         stub_func_0x01871148(iVar7,&v21 + iVar2);
       }
     }
@@ -3621,7 +3621,7 @@ LAB_00a32940:
             *(uint32_t *)((int)(intptr_t)aiStack_224 + iVar2 + 0x214) = *(uint32_t *)(iVar9 + 8);
             iVar20 = iVar7 + -0xc;
             if ((iVar20 == *(int *)((int)(intptr_t)aiStack_224 + iVar2 + 0x218)) ||
-               (iVar7 = stub_func_0x018858cc(iVar7 + -4,0xffffffff), 0 < iVar7)) break;
+               (iVar7 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar7 + -4),-1,__ATOMIC_SEQ_CST), 0 < iVar7)) break;
             stub_func_0x01871148(iVar20,&v21 + iVar2);
             ::operator delete((void *)iVar9);
             iVar9 = *(int *)((int)(intptr_t)aiStack_224 + iVar2 + 0x214);
@@ -3689,7 +3689,7 @@ LAB_00a329d8:
     while( true ) {
       iVar6 = *(int *)(iVar7 + 8) + -0xc;
       if ((iVar6 == *(int *)((int)(intptr_t)aiStack_224 + iVar2 + 0x218)) ||
-         (iVar9 = stub_func_0x018858cc(*(int *)(iVar7 + 8) + -4,0xffffffff), 0 < iVar9)) break;
+         (iVar9 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(iVar7 + 8) + -4),-1,__ATOMIC_SEQ_CST), 0 < iVar9)) break;
       iVar7 = iVar7 + 0xc;
       stub_func_0x01871148(iVar6,puVar16);
       if (iVar11 == iVar7) goto LAB_00a3222a;
@@ -3729,7 +3729,7 @@ LAB_00a322c8:
             stub_ModManager_loadMapUseDownloadResByPath(iVar7, piVar24);
             iVar7 = *piVar24 + -0xc;
             if (iVar7 == *(int *)((int)(intptr_t)aiStack_224 + iVar2 + 0x218)) goto LAB_00a322c8;
-            iVar22 = stub_func_0x018858cc(*piVar24 + -4,0xffffffff);
+            iVar22 = __atomic_fetch_add((int32_t *)(uintptr_t)(*piVar24 + -4),-1,__ATOMIC_SEQ_CST);
             puVar18 = (uint32_t *)(&v23 + iVar2);
             if (iVar22 < 1) {
               stub_func_0x01871148(iVar7,puVar18);
@@ -3812,7 +3812,7 @@ LAB_00a322c8:
           }
           iVar7 = puVar18[2] + -0xc;
           if ((iVar7 != *(int *)((int)(intptr_t)aiStack_224 + iVar2 + 0x218)) &&
-             (iVar22 = stub_func_0x018858cc(puVar18[2] + -4,0xffffffff), iVar22 < 1)) {
+             (iVar22 = __atomic_fetch_add((int32_t *)(uintptr_t)(puVar18[2] + -4),-1,__ATOMIC_SEQ_CST), iVar22 < 1)) {
             stub_func_0x01871148(iVar7,&v21 + iVar2);
           }
         }
@@ -3861,7 +3861,7 @@ LAB_00a32510:
             iVar22 = puVar16[2];
           }
           if ((iVar22 + -0xc != *(int *)((int)(intptr_t)aiStack_224 + iVar2 + 0x218)) &&
-             (iVar7 = stub_func_0x018858cc(iVar22 + -4,0xffffffff), iVar7 < 1)) {
+             (iVar7 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar22 + -4),-1,__ATOMIC_SEQ_CST), iVar7 < 1)) {
             stub_func_0x01871148(iVar22 + -0xc,&v23 + iVar2);
           }
         }
@@ -3910,7 +3910,7 @@ LAB_00a325d2:
             iVar22 = puVar16[2];
           }
           if ((iVar22 + -0xc != *(int *)((int)(intptr_t)aiStack_224 + iVar2 + 0x218)) &&
-             (iVar7 = stub_func_0x018858cc(iVar22 + -4,0xffffffff), iVar7 < 1)) {
+             (iVar7 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar22 + -4),-1,__ATOMIC_SEQ_CST), iVar7 < 1)) {
             stub_func_0x01871148(iVar22 + -0xc,&v23 + iVar2);
           }
         }

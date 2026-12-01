@@ -56,6 +56,14 @@ static inline uint64_t ui01_uldivmod(uint64_t a, uint64_t b) { return b ? a / b 
 static inline uint64_t ui01_lmul(uint64_t a, uint64_t b) { return a * b; }
 static inline uint64_t ui01_llsl(uint64_t a, uint32_t b) { return a << (b & 63); }
 static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (a > b ? 1 : 0); }
+// ---- ARM EABI 软浮点转换/比较/运算的真实现: 实参按 ARM 寄存器字宽传递 (float 为 32 位位型, double 为 低字/高字 两个 32 位字) ----
+static inline int32_t ui01_aeabi_f2iz(uint32_t fb) {
+  float f = ui01_asf(fb);
+  if (f != f) return 0;
+  if (!(f >= -2147483648.0f)) return (int32_t)0x80000000;
+  if (!(f < 2147483648.0f)) return (int32_t)0x7fffffff;
+  return (int32_t)f;
+}
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 static int32_t iRam00a784c8 = 0;
@@ -165,9 +173,6 @@ static uint32_t uRam00a78c58 = 0;
 static uint32_t uRam00a78d44 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_CONCAT44(...) { return 0; }
-static inline intptr_t stub___asf(...) { return 0; }
-static inline intptr_t stub___db(...) { return 0; }
-static inline intptr_t stub___fb(...) { return 0; }
 static inline intptr_t stub_func_0x00642448(...) { return 0; }
 static inline intptr_t stub_gFunc_getImageFileFormat(...) { return 0; }
 static inline intptr_t stub_stub_BaseObject_isKindOf(...) { return 0; }
@@ -188,7 +193,6 @@ static inline intptr_t stub_stub_TextureData_convertToBit16Depend(...) { return 
 static inline intptr_t stub_stub_TextureData_loadFromImageFile(...) { return 0; }
 static inline intptr_t stub_stub_TextureRenderGen_genOne(...) { return 0; }
 static inline intptr_t stub_stub_Value_reset(...) { return 0; }
-static inline intptr_t stub_stub___aeabi_f2iz(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00642430(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00642448(...) { return 0; }
 static inline intptr_t stub_stub_func_0x006424e4(...) { return 0; }
@@ -752,12 +756,12 @@ void UIActorBodyMgr::changeHSBToRGB(float f1, float f2, float f3)
   uint32_t uStack_44;
   uint8_t auStack_3c [32];
 
-  iVar2 = (stub___asf(__v_f2) < stub___asf(0));
-  if ((((iVar2 == 0) && (iVar2 = (stub___asf(__v_f2) > stub___asf(0x3f800000)), iVar2 == 0)) &&
-      (iVar2 = (stub___asf(__v_f3) < stub___asf(0)), iVar2 == 0)) &&
-     (((iVar2 = (stub___asf(__v_f3) > stub___asf(0x3f800000)), iVar2 == 0 &&
-       (iVar2 = (stub___asf(v4) < stub___asf(0)), iVar2 == 0)) &&
-      (iVar2 = (stub___asf(v4) > stub___asf(0x3f800000)), iVar2 == 0)))) {
+  iVar2 = (ui01_asf(__v_f2) < ui01_asf(0));
+  if ((((iVar2 == 0) && (iVar2 = (ui01_asf(__v_f2) > ui01_asf(0x3f800000)), iVar2 == 0)) &&
+      (iVar2 = (ui01_asf(__v_f3) < ui01_asf(0)), iVar2 == 0)) &&
+     (((iVar2 = (ui01_asf(__v_f3) > ui01_asf(0x3f800000)), iVar2 == 0 &&
+       (iVar2 = (ui01_asf(v4) < ui01_asf(0)), iVar2 == 0)) &&
+      (iVar2 = (ui01_asf(v4) > ui01_asf(0x3f800000)), iVar2 == 0)))) {
     uStack_50 = 0x3f800000;
     uStack_54 = v4;
     uStack_5c = __v_f2;
@@ -769,7 +773,7 @@ void UIActorBodyMgr::changeHSBToRGB(float f1, float f2, float f3)
     aiStack_94[1] = 6;
     stub_stub_Value_reset(piVar1);
     aiStack_94[1] = 0;
-    uStack_88 = stub___db((double)ui01_asf(uStack_4c));
+    uStack_88 = ui01_db((double)ui01_asf(uStack_4c));
     stub_stub_Object_import(auStack_3c, &iStack_9c, piVar1);
     iVar2 = iRam00a789e8;
     stub_stub_Value_reset(piVar1);
@@ -781,7 +785,7 @@ void UIActorBodyMgr::changeHSBToRGB(float f1, float f2, float f3)
     auStack_80[0] = 6;
     stub_stub_Value_reset(auStack_80);
     auStack_80[0] = 0;
-    uStack_78 = stub___db((double)ui01_asf(uStack_48));
+    uStack_78 = ui01_db((double)ui01_asf(uStack_48));
     stub_stub_Object_import(auStack_3c, &iStack_98, auStack_80);
     stub_stub_Value_reset(auStack_80);
     if (iStack_98 + -0xc != iVar2) {
@@ -791,7 +795,7 @@ void UIActorBodyMgr::changeHSBToRGB(float f1, float f2, float f3)
     auStack_70[0] = 6;
     stub_stub_Value_reset(auStack_70);
     auStack_70[0] = 0;
-    uStack_68 = stub___db((double)ui01_asf(uStack_44));
+    uStack_68 = ui01_db((double)ui01_asf(uStack_44));
     stub_stub_Object_import(auStack_3c, aiStack_94, auStack_70);
     stub_stub_Value_reset(auStack_70);
     if (aiStack_94[0] + -0xc != iVar2) {
@@ -933,7 +937,7 @@ int UIActorBodyMgr::genBodyHeadTexture(ActorBody* p1, int n2, int n3, float f4)
     piVar5 = *(int **)(iRam00a78694 + 0xa785d8);
     *(uint8_t *)(*piVar5 + 0x34) = 1;
     piVar2 = (int *)reinterpret_cast<ActorBody *>(__b_p1)->getEntity();
-    iVar1 = stub___fb(ui01_asf(__v_f4) * ui01_asf(uRam00a78698));
+    iVar1 = ui01_fb(ui01_asf(__v_f4) * ui01_asf(uRam00a78698));
     piVar2[9] = iVar1;
     piVar2[10] = iVar1;
     piVar2[0xb] = iVar1;
@@ -941,8 +945,7 @@ int UIActorBodyMgr::genBodyHeadTexture(ActorBody* p1, int n2, int n3, float f4)
     piVar2 = (int *)reinterpret_cast<ActorBody *>(__b_p1)->getEntity();
     uVar3 = uRam00a7869c;
     piVar2[2] = 0;
-    stub___fb(ui01_asf(__v_f4) * ui01_asf(uVar3));
-    iVar1 = stub_stub___aeabi_f2iz();
+    iVar1 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(__v_f4) * ui01_asf(uVar3)));
     piVar2[3] = iVar1;
     piVar2[4] = 0;
     ((ui01_Fn)(*(void **)(*piVar2 + 0x44)))(piVar2);
@@ -1969,7 +1972,7 @@ undefined4 * UIActorBodyMgr::getScreenColor(int n1, int n2)
     hsb.mA = 1.0f;
     hsb.getHSB(*reinterpret_cast<float *>(&uStack_28), *reinterpret_cast<float *>(&uStack_34), *reinterpret_cast<float *>(&uStack_30));
   }
-  uVar1 = stub___fb(ui01_asf(uStack_2c) * ui01_asf(0x3f000000));
+  uVar1 = ui01_fb(ui01_asf(uStack_2c) * ui01_asf(0x3f000000));
   (*(uint32_t *)((char *)this + 0x8)) = uVar1;
   (*(uint32_t *)((char *)this + 0x0)) = uStack_34;
   (*(uint32_t *)((char *)this + 0xc)) = 0x3f800000;

@@ -53,7 +53,7 @@ LAB_00fcaf64:
   }
   iVar1 = fld_0x304_u32() + -0xc;
   if ((iVar1 != *(int *)(uintptr_t)(iRam00fcafdc + 0xfcaf94)) &&
-     (iVar3 = stub_func_0x018858cc(fld_0x304_u32() + -4, 0xffffffff), iVar3 < 1)) {
+     (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(fld_0x304_u32() + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
     stub_func_0x01871148(iVar1, auStack_14);
   }
 }
@@ -220,7 +220,7 @@ void MiniCodeRole::onMotionCtrlOver(uintptr_t p1) {
       stub_Array_import(auStack_fc, auStack_40);
       stub_Value_reset(auStack_40);
       if (iStack_104 + -0xc != iVar1) {
-        iVar1 = stub_func_0x018858cc(iStack_104 + -4, 0xffffffff);
+        iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_104 + -4),-1,__ATOMIC_SEQ_CST);
         if (iVar1 < 1) {
           stub_func_0x01871148(iStack_104 + -0xc, auStack_30);
         }
@@ -245,7 +245,7 @@ void MiniCodeRole::onMotionCtrlOver(uintptr_t p1) {
       stub_Array_import(auStack_fc, auStack_60);
       stub_Value_reset(auStack_60);
       if ((iStack_108 + -0xc != iVar1) &&
-         (iVar1 = stub_func_0x018858cc(iStack_108 + -4, 0xffffffff), iVar1 < 1)) {
+         (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_108 + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
         stub_func_0x01871148(iStack_108 + -0xc, auStack_30);
       }
       uVar5 = __db((double)(int32_t)__w32(__fldd((uintptr_t)__b_p1, (10) * 4)));
@@ -263,7 +263,7 @@ void MiniCodeRole::onMotionCtrlOver(uintptr_t p1) {
   stub_Array_json(&iStack_100, auStack_fc);
   (*pcVar4)(piVar2,iVar1,iStack_100,__fldd((uintptr_t)__b_p1, (0x10) * 4));
   if (iStack_100 + -0xc != *(int *)(uintptr_t)(iVar3 + iRam00fc9f18)) {
-    iVar3 = stub_func_0x018858cc(iStack_100 + -4, 0xffffffff);
+    iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_100 + -4),-1,__ATOMIC_SEQ_CST);
     if (iVar3 < 1) {
       stub_func_0x01871148(iStack_100 + -0xc, auStack_30);
     }
@@ -483,7 +483,7 @@ void MiniCodeRole::onStartMove(uintptr_t p1, uintptr_t o2) {
     uVar2 = __fb((float)(int32_t)__w32(((iStack_34 - iStack_4c) + uVar7 ^ uVar7) +
                         ((iStack_30 - iStack_48) + uVar5 ^ uVar5) +
                         ((iStack_2c - iStack_44) + uVar6 ^ uVar6)));
-    uVar2 = stub_func_0x01884ef8(uRam00fca5ac, uVar2);
+    uVar2 = __fb(__asf(uRam00fca5ac) - __asf(uVar2));
     iVar1 = (__asf(uVar2) > __asf(0));
     if (iVar1 != 0) {
       uVar2 = __fb(__asf(uVar2) / __asf(uRam00fca5ac));
@@ -906,7 +906,7 @@ void MiniCodeRole::walkUp(int n1, int n2, int n3, uintptr_t o4) {
   stub_func_0x01871e10(&iStack_1c, __b_o4);
   stub_MotionControl_pushback_walkUp(((uintptr_t)this) + 0x30c, n1, n2, n3, &iStack_1c);
   if ((iStack_1c + -0xc != *(int *)(uintptr_t)(iRam00fcacfc + 0xfcacbe)) &&
-     (iVar1 = stub_func_0x018858cc(iStack_1c + -4, 0xffffffff), iVar1 < 1)) {
+     (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_1c + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_func_0x01871148(iStack_1c + -0xc, auStack_20);
   }
 }
@@ -921,7 +921,7 @@ void MiniCodeRole::walkRight(int n1, int n2, int n3, uintptr_t o4) {
   stub_func_0x01871e10(&iStack_1c, __b_o4);
   stub_MotionControl_pushback_walkRight(((uintptr_t)this) + 0x30c, n1, n2, n3, &iStack_1c);
   if ((iStack_1c + -0xc != *(int *)(uintptr_t)(iRam00fcad78 + 0xfcad3a)) &&
-     (iVar1 = stub_func_0x018858cc(iStack_1c + -4, 0xffffffff), iVar1 < 1)) {
+     (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_1c + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_func_0x01871148(iStack_1c + -0xc, auStack_20);
   }
 }
@@ -936,7 +936,7 @@ void MiniCodeRole::walkAlongY(int n1, int n2, int n3, uintptr_t o4) {
   stub_func_0x01871e10(&iStack_1c, __b_o4);
   stub_MotionControl_pushback_walkAlongY(((uintptr_t)this) + 0x30c, n1, n2, n3, &iStack_1c);
   if ((iStack_1c + -0xc != *(int *)(uintptr_t)(iRam00fcadf4 + 0xfcadb6)) &&
-     (iVar1 = stub_func_0x018858cc(iStack_1c + -4, 0xffffffff), iVar1 < 1)) {
+     (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_1c + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_func_0x01871148(iStack_1c + -0xc, auStack_20);
   }
 }

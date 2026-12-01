@@ -70,8 +70,6 @@ static int32_t iRam00f4a240 = 0;
 static int32_t iRam00f4a884 = 0;
 static int32_t iRam00f4a888 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub___fb(...) { return 0; }
-static inline intptr_t stub___fldd(...) { return 0; }
 static inline intptr_t stub_coprocessor_loadlong(...) { return 0; }
 static inline intptr_t stub_stub_Frame_CopyMembers(...) { return 0; }
 static inline intptr_t stub_stub_Frame_Draw(...) { return 0; }
@@ -211,9 +209,9 @@ undefined4 TreeFrame::OnInputMessage(Ogre::InputEvent const& p1)
   uint32_t in_cr15;
   uint64_t uVar3;
 
-  uVar2 = stub___fb((float)(int32_t)ui01_w32((int)(short)ui01_fldd((uintptr_t)__b_p1, (1) * 4)));
-  uVar3 = stub___fb((float)(int32_t)ui01_w32((int)*(short *)((intptr_t)__b_p1 + 6)));
-  if (stub___fldd((uintptr_t)__b_p1, 0) - 3U < 0x18) {
+  uVar2 = ui01_fb((float)(int32_t)ui01_w32((int)(short)ui01_fldd((uintptr_t)__b_p1, (1) * 4)));
+  uVar3 = ui01_fb((float)(int32_t)ui01_w32((int)*(short *)((intptr_t)__b_p1 + 6)));
+  if (ui01_fldd((uintptr_t)__b_p1, 0) - 3U < 0x18) {
     stub_stub___gnu_thumb1_case_sqi(ui01_fldd((uintptr_t)__b_p1, 0) - 3U,(int)((uint64_t)uVar3 >> 0x20),(int)uVar3);
     stub_coprocessor_loadlong(0xc,in_cr15,extraout_r12);
     stub_coprocessor_loadlong(0xc,in_cr15,extraout_r12 + 0x3f0);
@@ -282,7 +280,7 @@ int TreeFrame::DelNode(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_a
   uVar8 = 0;
   while (iStack_34 = iVar5 + 0xc, uVar2 = stub_stub_func_0x01870b58(__b_p1,0x2e,uVar8), uVar2 != 0xffffffff)
   {
-    if (*(uint *)(stub___fldd((uintptr_t)__b_p1, 0) + -0xc) < uVar8) {
+    if (*(uint *)(ui01_fldd((uintptr_t)__b_p1, 0) + -0xc) < uVar8) {
       stub_stub_func_0x018702cc(iRam00f49d8c + 0xf49d58,iRam00f49d90 + 0xf49d5a,uVar8,
                       *(uint *)(ui01_fldd((uintptr_t)__b_p1, 0) + -0xc));
       goto LAB_00f49d5e;
@@ -319,7 +317,7 @@ joined_r0x00f49b06:
     if (uVar8 == 0xffffffff) goto LAB_00f49ba4;
   }
   piVar6 = piVar7;
-  if (*(uint *)(stub___fldd((uintptr_t)__b_p1, 0) + -0xc) < uVar8) {
+  if (*(uint *)(ui01_fldd((uintptr_t)__b_p1, 0) + -0xc) < uVar8) {
     do {
       iVar3 = stub_stub_func_0x018702cc(iRam00f49d98 + 0xf49d84,iRam00f49d9c + 0xf49d86,uVar8);
       iVar4 = *piVar6;
@@ -473,7 +471,7 @@ int * TreeFrame::GetInfoByKey(_cg_tmpl_std_basic_string_char_std_char_traits_cha
   piVar8 = 0;
   uVar7 = 0;
   do {
-    if (*(uint *)(stub___fldd((uintptr_t)__b_p1, 0) + -0xc) <= uVar7) {
+    if (*(uint *)(ui01_fldd((uintptr_t)__b_p1, 0) + -0xc) <= uVar7) {
       return (int *)(uintptr_t)(piVar8);
     }
     while( true ) {
@@ -481,7 +479,7 @@ int * TreeFrame::GetInfoByKey(_cg_tmpl_std_basic_string_char_std_char_traits_cha
       iStack_34 = iVar6 + 0xc;
       iVar2 = stub_stub_func_0x01870b58(__b_p1,0x2e,uVar7);
       if (iVar2 == -1) {
-        if (*(uint *)(stub___fldd((uintptr_t)__b_p1, 0) + -0xc) < uVar7) goto LAB_00f499d4;
+        if (*(uint *)(ui01_fldd((uintptr_t)__b_p1, 0) + -0xc) < uVar7) goto LAB_00f499d4;
         stub_stub_func_0x01871f40(aiStack_2c,__b_p1,uVar7,0xffffffff);
         stub_stub_func_0x01870a48(&iStack_34,aiStack_2c);
         iVar2 = aiStack_2c[0] + -0xc;
@@ -489,10 +487,10 @@ int * TreeFrame::GetInfoByKey(_cg_tmpl_std_basic_string_char_std_char_traits_cha
         {
           stub_stub_func_0x01871148(iVar2,&iStack_30);
         }
-        uVar7 = *(uint *)(stub___fldd((uintptr_t)__b_p1, 0) + -0xc);
+        uVar7 = *(uint *)(ui01_fldd((uintptr_t)__b_p1, 0) + -0xc);
       }
       else {
-        if (*(uint *)(stub___fldd((uintptr_t)__b_p1, 0) + -0xc) < uVar7) {
+        if (*(uint *)(ui01_fldd((uintptr_t)__b_p1, 0) + -0xc) < uVar7) {
           stub_stub_func_0x018702cc(iRam00f49a10 + 0xf499bc,iRam00f49a14 + 0xf499be,uVar7,
                           *(uint *)(ui01_fldd((uintptr_t)__b_p1, 0) + -0xc));
           goto LAB_00f499c2;
@@ -549,7 +547,7 @@ LAB_00f499d4:
       iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_34 + -4)),-1,__ATOMIC_SEQ_CST);
       if (0 < iVar2) break;
       stub_stub_func_0x01871148(iVar6,aiStack_2c);
-      if (*(uint *)(stub___fldd((uintptr_t)__b_p1, 0) + -0xc) <= uVar7) {
+      if (*(uint *)(ui01_fldd((uintptr_t)__b_p1, 0) + -0xc) <= uVar7) {
         return (int *)(uintptr_t)(piVar8);
       }
     }
@@ -610,9 +608,9 @@ void TreeFrame::SetOffsetTree(int n1, int n2)
 {
   uint32_t uVar1;
 
-  uVar1 = stub___fb((float)(int32_t)ui01_w32(n1));
+  uVar1 = ui01_fb((float)(int32_t)ui01_w32(n1));
   (*thAt<0x19c, uint32_t>(this)) = uVar1;
-  uVar1 = stub___fb((float)(int32_t)ui01_w32(n2));
+  uVar1 = ui01_fb((float)(int32_t)ui01_w32(n2));
   (*thAt<0x1a0, uint32_t>(this)) = uVar1;
   return;
 }

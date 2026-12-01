@@ -244,12 +244,12 @@ ArchiveManager::~ArchiveManager(void)
         iVar3 = *(int *)(uintptr_t)(iRam00a609a8 + 0xa60902);
         iVar2 = *(int *)(intptr_t)(iVar4 + 0x18) + -0xc;
         if ((iVar2 != iVar3) &&
-           (iVar1 = func_0x018858cc(*(int *)(intptr_t)(iVar4 + 0x18) + -4,0xffffffff), iVar1 < 1)) {
+           (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(intptr_t)(iVar4 + 0x18) + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
           func_0x01871148(iVar2,auStack_2c);
         }
         iVar2 = *(int *)(intptr_t)(iVar4 + 8) + -0xc;
         if ((iVar2 != iVar3) &&
-           (iVar3 = func_0x018858cc(*(int *)(intptr_t)(iVar4 + 8) + -4,0xffffffff), iVar3 < 1)) {
+           (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(intptr_t)(iVar4 + 8) + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
           func_0x01871148(iVar2,auStack_2c);
         }
         stub_operator_delete(iVar4);
@@ -404,11 +404,11 @@ bool ArchiveManager::checkArchiveMd5(intptr_t param_1,undefined4 param_2,uint pa
   gFunc_getSmallFileMd5(&iStack_34,&iStack_30,apuStack_2c,1);
   puVar7 = *(uint **)(iVar6 + iRam00a62db4);
   puVar4 = apuStack_2c[0] + -3;
-  if ((puVar4 != puVar7) && (iVar2 = func_0x018858cc(apuStack_2c[0] + -1,0xffffffff), iVar2 < 1)) {
+  if ((puVar4 != puVar7) && (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(apuStack_2c[0] + -1),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
     func_0x01871148(puVar4,auStack_38);
   }
   if (((uint *)(intptr_t)(iStack_30 + -0xc) != puVar7) &&
-     (iVar2 = func_0x018858cc(iStack_30 + -4,0xffffffff), iVar2 < 1)) {
+     (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_30 + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
     func_0x01871148((uint *)(intptr_t)(iStack_30 + -0xc),apuStack_2c);
   }
   if (*(int *)(param_1 + 0x18) != 0) {
@@ -444,7 +444,7 @@ LAB_00a62ce4:
     iVar5 = func_0x006423b8(iVar5,iStack_34);
     bVar8 = iVar5 == 0;
   }
-  if ((puVar4 != puVar7) && (iVar5 = func_0x018858cc(iStack_34 + -4,0xffffffff), iVar5 < 1)) {
+  if ((puVar4 != puVar7) && (iVar5 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_34 + -4),-1,__ATOMIC_SEQ_CST), iVar5 < 1)) {
     func_0x01871148(puVar4,apuStack_2c);
   }
   return bVar8;
@@ -794,7 +794,7 @@ int ArchiveManager::addArchDataByJson(intptr_t param_1,undefined4 param_2,uint p
   func_0x018722e4(&iStack_44,param_5,auStack_48);
   iVar2 = stub_jsonxx_Object_parse(auStack_3c,&iStack_44);
   if ((iStack_44 + -0xc != *(int *)(uintptr_t)(iRam00a63518 + 0xa633ee)) &&
-     (iVar6 = func_0x018858cc(iStack_44 + -4,0xffffffff), iVar6 < 1)) {
+     (iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_44 + -4),-1,__ATOMIC_SEQ_CST), iVar6 < 1)) {
     func_0x01871148(iStack_44 + -0xc,&puStack_40);
   }
   if (iVar2 == 0) goto LAB_00a63462;

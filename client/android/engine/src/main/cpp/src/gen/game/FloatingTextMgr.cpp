@@ -55,7 +55,6 @@ static int32_t iRam00e46f8c = 0;
 static int32_t iRam00e46f90 = 0;
 static int32_t iRam00e46f94 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub___fldd(...) { return 0; }
 static inline intptr_t stub_stub_OnlyText3D_setString(...) { return 0; }
 static inline intptr_t stub_stub_cxa(...) { return 0; }
 static inline intptr_t stub_stub_func_0x006a76cc(...) { return 0; }
@@ -196,8 +195,8 @@ void FloatingTextMgr::removeByPos(WCoord const& p1, int n2, _cg_tmpl_std_vector_
   piVar2 = *(int **)(iVar3 + 0x14);
   while (puVar4 != puVar7) {
     piVar6 = (int *)*puVar7;
-    if ((((piVar6 == 0) || (n2 != piVar6[0x58])) || (piVar6[0x5d] != stub___fldd((uintptr_t)__b_p1, 0))) ||
-       ((piVar6[0x5e] != stub___fldd((uintptr_t)__b_p1, (1) * 4) || (piVar6[0x5f] != stub___fldd((uintptr_t)__b_p1, (2) * 4))))) {
+    if ((((piVar6 == 0) || (n2 != piVar6[0x58])) || (piVar6[0x5d] != ui01_fldd((uintptr_t)__b_p1, 0))) ||
+       ((piVar6[0x5e] != ui01_fldd((uintptr_t)__b_p1, (1) * 4) || (piVar6[0x5f] != ui01_fldd((uintptr_t)__b_p1, (2) * 4))))) {
       puVar7 = puVar7 + 1;
       if (puVar7 == puVar1) {
         puVar1 = (uint32_t *)piVar2[1] + 0x80;

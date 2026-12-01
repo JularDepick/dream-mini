@@ -54,7 +54,6 @@ static int32_t iRam007e64f8 = 0;
 static int32_t iRam007e6500 = 0;
 static uint32_t uRam007e64fc = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub___fldd(...) { return 0; }
 static inline intptr_t stub_stub_func_0x007a809c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x007e6164(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00a3795c(...) { return 0; }
@@ -78,10 +77,10 @@ DialogueDef::DialogueDef()
 
   iVar1 = iRam007e64f8;
   stub_stub_func_0x00a37990(((uintptr_t)this) + 0x4,__b_p1 + 0x4);
-  (*(uint32_t *)((char *)this + 0x8)) = stub___fldd((uintptr_t)__b_p1, (2) * 4);
+  (*(uint32_t *)((char *)this + 0x8)) = ui01_fldd((uintptr_t)__b_p1, (2) * 4);
   stub_stub_func_0x00a37990(((uintptr_t)this) + 0xc,__b_p1 + 0xc);
   stub_stub_func_0x00a37990(((uintptr_t)this) + 0x10,__b_p1 + 0x10);
-  iVar4 = stub___fldd((uintptr_t)__b_p1, (6) * 4) - stub___fldd((uintptr_t)__b_p1, (5) * 4);
+  iVar4 = ui01_fldd((uintptr_t)__b_p1, (6) * 4) - ui01_fldd((uintptr_t)__b_p1, (5) * 4);
   (*(uint32_t *)((char *)this + 0x14)) = 0;
   (*(uint32_t *)((char *)this + 0x18)) = 0;
   (*(uint32_t *)((char *)this + 0x1c)) = 0;
@@ -127,10 +126,10 @@ DialogueDef::DialogueDef(DialogueDef const& p1)
 
   iVar1 = iRam007e64f8;
   stub_stub_func_0x00a37990(((uintptr_t)this) + 0x4,__b_p1 + 0x4);
-  (*(uint32_t *)((char *)this + 0x8)) = stub___fldd((uintptr_t)__b_p1, (2) * 4);
+  (*(uint32_t *)((char *)this + 0x8)) = ui01_fldd((uintptr_t)__b_p1, (2) * 4);
   stub_stub_func_0x00a37990(((uintptr_t)this) + 0xc,__b_p1 + 0xc);
   stub_stub_func_0x00a37990(((uintptr_t)this) + 0x10,__b_p1 + 0x10);
-  iVar4 = stub___fldd((uintptr_t)__b_p1, (6) * 4) - stub___fldd((uintptr_t)__b_p1, (5) * 4);
+  iVar4 = ui01_fldd((uintptr_t)__b_p1, (6) * 4) - ui01_fldd((uintptr_t)__b_p1, (5) * 4);
   (*(uint32_t *)((char *)this + 0x14)) = 0;
   (*(uint32_t *)((char *)this + 0x18)) = 0;
   (*(uint32_t *)((char *)this + 0x1c)) = 0;

@@ -82,12 +82,12 @@ ClientAccountMgr::~ClientAccountMgr() {
   iVar4 = *(int *)(uintptr_t)(iRam00a0364c + 0xa03428);
   iVar3 = *(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00a03648) + -0xc;
   if ((iVar3 != iVar4) &&
-     (iVar2 = stub_func_0x018858cc(*(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00a03648) + -4, 0xffffffff), iVar2 < 1)) {
+     (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00a03648) + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
     stub_func_0x01871148(iVar3, auStack_24);
   }
   iVar3 = *(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00a03650) + -0xc;
   if ((iVar3 != iVar4) &&
-     (iVar2 = stub_func_0x018858cc(*(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00a03650) + -4, 0xffffffff), iVar2 < 1)) {
+     (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00a03650) + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
     stub_func_0x01871148(iVar3, auStack_24);
   }
   iVar3 = *(int *)(uintptr_t)((int)((uintptr_t)this) + iRam00a03654);
@@ -104,14 +104,14 @@ ClientAccountMgr::~ClientAccountMgr() {
       while(true) {
         iVar5 = *(int *)(uintptr_t)(iVar3 + 0x10) + -0xc;
         if ((iVar5 == iVar4) ||
-           (iVar1 = stub_func_0x018858cc(*(int *)(uintptr_t)(iVar3 + 0x10) + -4, 0xffffffff), 0 < iVar1)) {
+           (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(iVar3 + 0x10) + -4),-1,__ATOMIC_SEQ_CST), 0 < iVar1)) {
           iVar5 = *(int *)(uintptr_t)(iVar3 + 0xc);
         }
         else {
           stub_func_0x01871148(iVar5, auStack_24);
           iVar5 = *(int *)(uintptr_t)(iVar3 + 0xc);
         }
-        if ((iVar5 + -0xc != iVar4) && (iVar1 = stub_func_0x018858cc(iVar5 + -4, 0xffffffff), iVar1 < 1))
+        if ((iVar5 + -0xc != iVar4) && (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar5 + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1))
         break;
         iVar3 = iVar3 + 0x20;
         if (iVar2 == iVar3) goto LAB_00a034da;
@@ -126,11 +126,11 @@ LAB_00a034da:
     ::operator delete((void *)(uintptr_t)iVar2);
   }
   iVar3 = fld_0x11c_u32() + -0xc;
-  if ((iVar3 != iVar4) && (iVar2 = stub_func_0x018858cc(fld_0x11c_u32() + -4, 0xffffffff), iVar2 < 1)) {
+  if ((iVar3 != iVar4) && (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(fld_0x11c_u32() + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
     stub_func_0x01871148(iVar3, auStack_24);
   }
   iVar3 = fld_0x118_u32() + -0xc;
-  if ((iVar3 != iVar4) && (iVar2 = stub_func_0x018858cc(fld_0x118_u32() + -4, 0xffffffff), iVar2 < 1)) {
+  if ((iVar3 != iVar4) && (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(fld_0x118_u32() + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
     stub_func_0x01871148(iVar3, auStack_24);
   }
   if (fld_0x10c_u32() != 0) {
@@ -170,7 +170,7 @@ LAB_00a034da:
     ::operator delete((void *)(uintptr_t)0);
   }
   iVar3 = fld_0x28_u32() + -0xc;
-  if ((iVar3 != iVar4) && (iVar4 = stub_func_0x018858cc(fld_0x28_u32() + -4, 0xffffffff), iVar4 < 1)) {
+  if ((iVar3 != iVar4) && (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(fld_0x28_u32() + -4),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
     stub_func_0x01871148(iVar3, auStack_24);
   }
   if (fld_0x4_u32() != 0) {
@@ -663,15 +663,15 @@ int ClientAccountMgr::requestEnterGame2New() {
     stub_HttpReportMgr_setLoginUid(**(uint32_t **)(uintptr_t)(iRam009ff5d8 + 0x9ff4ca), *(uint32_t *)(uintptr_t)(*piVar6 + iRam009ff5dc));
     fld_0x2c_u32() = 0;
     iVar4 = iStack_28 + -0xc;
-    if ((iVar4 != iVar7) && (iVar3 = stub_func_0x018858cc(iStack_28 + -4, 0xffffffff), iVar3 < 1)) {
+    if ((iVar4 != iVar7) && (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_28 + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
       stub_func_0x01871148(iVar4, auStack_3c);
     }
     iVar4 = iStack_30 + -0xc;
-    if ((iVar4 != iVar7) && (iVar3 = stub_func_0x018858cc(iStack_30 + -4, 0xffffffff), iVar3 < 1)) {
+    if ((iVar4 != iVar7) && (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_30 + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
       stub_func_0x01871148(iVar4, auStack_3c);
     }
     iVar4 = iStack_38 + -0xc;
-    if ((iVar4 != iVar7) && (iVar7 = stub_func_0x018858cc(iStack_38 + -4, 0xffffffff), iVar7 < 1)) {
+    if ((iVar4 != iVar7) && (iVar7 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_38 + -4),-1,__ATOMIC_SEQ_CST), iVar7 < 1)) {
       stub_func_0x01871148(iVar4, auStack_3c);
     }
   }
@@ -779,7 +779,7 @@ void ClientAccountMgr::requestCreateWorldByTempAsync(int64_t v1, uintptr_t p2) {
     stub_func_0x018722e4(&iStack_1c, v4, auStack_20);
     stub_func_0x01870a48(piVar2 + 6, &iStack_1c);
     if ((iStack_1c + -0xc != iVar3) &&
-       (iVar3 = stub_func_0x018858cc(iStack_1c + -4, 0xffffffff), iVar3 < 1)) {
+       (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_1c + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
       stub_func_0x01871148(iStack_1c + -0xc, auStack_24);
     }
     stub_BGThreadTask_addTask(piVar2);
@@ -2366,11 +2366,11 @@ void ClientAccountMgr::delOwComment(int n1) {
   __pfldw<uint32_t >(fld_0x954_u32()) = (uint32_t)(uintptr_t)(puVar8 + -8);
   iVar4 = *(int *)(uintptr_t)(iRam00a01258 + 0xa01202);
   iVar7 = puVar8[-4] + -0xc;
-  if ((iVar7 != iVar4) && (iVar1 = stub_func_0x018858cc(puVar8[-4] + -4, 0xffffffff), iVar1 < 1)) {
+  if ((iVar7 != iVar4) && (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(puVar8[-4] + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_func_0x01871148(iVar7, auStack_1c);
   }
   iVar7 = puVar8[-5] + -0xc;
-  if ((iVar7 != iVar4) && (iVar4 = stub_func_0x018858cc(puVar8[-5] + -4, 0xffffffff), iVar4 < 1)) {
+  if ((iVar7 != iVar4) && (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(puVar8[-5] + -4),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
     stub_func_0x01871148(iVar7, auStack_1c);
   }
   return;
@@ -2533,7 +2533,7 @@ LAB_00a012e8:
     stub_func_0x018722e4(&iStack_ac, auStack_a8, auStack_b4);
     iVar6 = stub_GameNetManager_startHost(uVar2, uVar10, iStack_bc, uVar5, &iStack_ac);
     if ((iStack_ac + -0xc != *(int *)(uintptr_t)(iVar8 + iRam00a01548)) &&
-       (iVar7 = stub_func_0x018858cc(iStack_ac + -4, 0xffffffff), iVar7 < 1)) {
+       (iVar7 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_ac + -4),-1,__ATOMIC_SEQ_CST), iVar7 < 1)) {
       stub_func_0x01871148(iStack_ac + -0xc, auStack_b0);
     }
     if (iVar6 == 0) {
@@ -2891,7 +2891,7 @@ LAB_00a01c88:
           iVar9 = iVar9 + 4;
           if (piVar7[1] == iVar9) goto LAB_00a01cdc;
         }
-        uVar21 = stub_func_0x018858cc(*(int *)(uintptr_t)(&v8 + iVar5) + -4, 0xffffffff);
+        uVar21 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(&v8 + iVar5) + -4),-1,__ATOMIC_SEQ_CST);
         uVar8 = (uint32_t)((uint64_t)uVar21 >> 0x20);
         if (0 < (int)(uintptr_t)uVar21) goto LAB_00a01c88;
         stub_func_0x01871148(iVar17, *(uint32_t *)(uintptr_t)(&n5 + iVar5));
@@ -3251,7 +3251,7 @@ int * ClientAccountMgr::getOneMapPath(int64_t v1, int n2) {
   stub_FileManager_gamePath2StdioPath(**(uint32_t **)(uintptr_t)(iVar3 + iRam00a022dc), this, auStack_120)
   ;
   if ((iStack_124 + -0xc != iVar1) &&
-     (iVar3 = stub_func_0x018858cc(iStack_124 + -4, 0xffffffff), iVar3 < 1)) {
+     (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_124 + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
     stub_func_0x01871148(iStack_124 + -0xc, auStack_128);
   }
   return (int *)(uintptr_t)this;
@@ -3279,7 +3279,7 @@ int * ClientAccountMgr::getMapPath(int64_t v1, int n2) {
   fld_0x0_u32() = iVar2 + 0xc;
   stub_FileManager_gamePath2StdioPath(**(uint32_t **)(uintptr_t)(iVar1 + 0xa02310 + iRam00a023ac), this, auStack_120);
   if ((iStack_124 + -0xc != iVar2) &&
-     (iVar1 = stub_func_0x018858cc(iStack_124 + -4, 0xffffffff), iVar1 < 1)) {
+     (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_124 + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_func_0x01871148(iStack_124 + -0xc, auStack_128);
   }
   return (int *)(uintptr_t)this;
@@ -3340,7 +3340,7 @@ uint64_t ClientAccountMgr::saveWorldForNewMap() {
     iVar10 = iVar7 + -0xc;
     iVar4 = *(int *)(uintptr_t)(iVar6 + iRam00a024d4);
     *(int *)(uintptr_t)((int)(uintptr_t)aiStack_220 + iVar3 + 0x20c) = iVar4;
-    if ((iVar10 != iVar4) && (iVar4 = stub_func_0x018858cc(iVar7 + -4, 0xffffffff), iVar4 < 1)) {
+    if ((iVar10 != iVar4) && (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar7 + -4),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
       stub_func_0x01871148(iVar10, (int)(uintptr_t)aiStack_220 + iVar3 + 0x210);
     }
   }
@@ -3695,7 +3695,7 @@ uintptr_t ClientAccountMgr::requestCreateWorldByTemp(int64_t v1, int64_t v2, uin
       gFunc_getmd5(&iStack_f0, &iStack_ec);
       iVar11 = *(int *)(uintptr_t)(iVar10 + iRam00a02e5c);
       if ((iStack_ec + -0xc != iVar11) &&
-         (iVar4 = stub_func_0x018858cc(iStack_ec + -4, 0xffffffff), iVar4 < 1)) {
+         (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_ec + -4),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
         stub_func_0x01871148(iStack_ec + -0xc, &iStack_e0);
       }
       iVar4 = stub_func_0x01870f5c(&iStack_f0, v8);
@@ -3710,7 +3710,7 @@ uintptr_t ClientAccountMgr::requestCreateWorldByTemp(int64_t v1, int64_t v2, uin
           iVar4 = *piVar2;
           *piVar2 = iVar11 + 0xc;
           if (iStack_e8 + -0xc != iVar11) {
-            iVar6 = stub_func_0x018858cc(iStack_e8 + -4, 0xffffffff);
+            iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_e8 + -4),-1,__ATOMIC_SEQ_CST);
             if (iVar6 < 1) {
               stub_func_0x01871148(iStack_e8 + -0xc, &iStack_e0);
             }
@@ -3720,7 +3720,7 @@ uintptr_t ClientAccountMgr::requestCreateWorldByTemp(int64_t v1, int64_t v2, uin
           iVar6 = *piVar2;
           *piVar2 = iVar11 + 0xc;
           if (iStack_e4 + -0xc != iVar11) {
-            iVar7 = stub_func_0x018858cc(iStack_e4 + -4, 0xffffffff);
+            iVar7 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_e4 + -4),-1,__ATOMIC_SEQ_CST);
             if (iVar7 < 1) {
               stub_func_0x01871148(iStack_e4 + -0xc, &iStack_e0);
             }
@@ -3766,13 +3766,13 @@ uintptr_t ClientAccountMgr::requestCreateWorldByTemp(int64_t v1, int64_t v2, uin
             }
           }
           if (iVar6 + -0xc != iVar11) {
-            iVar3 = stub_func_0x018858cc(iVar6 + -4, 0xffffffff);
+            iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar6 + -4),-1,__ATOMIC_SEQ_CST);
             if (iVar3 < 1) {
               stub_func_0x01871148(iVar6 + -0xc, &iStack_e0);
             }
           }
           if (iVar4 + -0xc != iVar11) {
-            iVar3 = stub_func_0x018858cc(iVar4 + -4, 0xffffffff);
+            iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar4 + -4),-1,__ATOMIC_SEQ_CST);
             if (iVar3 < 1) {
               stub_func_0x01871148(iVar4 + -0xc, &iStack_e0);
             }
@@ -3783,13 +3783,13 @@ uintptr_t ClientAccountMgr::requestCreateWorldByTemp(int64_t v1, int64_t v2, uin
         uVar13 = 0xfffffffe;
       }
       if (iStack_f0 + -0xc != iVar11) {
-        iVar3 = stub_func_0x018858cc(iStack_f0 + -4, 0xffffffff);
+        iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_f0 + -4),-1,__ATOMIC_SEQ_CST);
         if (iVar3 < 1) {
           stub_func_0x01871148(iStack_f0 + -0xc, &iStack_e0);
         }
       }
       if (iStack_f4 + -0xc != iVar11) {
-        iVar3 = stub_func_0x018858cc(iStack_f4 + -4, 0xffffffff);
+        iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_f4 + -4),-1,__ATOMIC_SEQ_CST);
         if (iVar3 < 1) {
           stub_func_0x01871148(iStack_f4 + -0xc, &iStack_e0);
         }
@@ -3798,7 +3798,7 @@ uintptr_t ClientAccountMgr::requestCreateWorldByTemp(int64_t v1, int64_t v2, uin
       aiStack_dc[0] = *(int *)(uintptr_t)(iVar10 + iRam00a02e60) + 0xc;
       aiStack_dc[1] = *(int *)(uintptr_t)(iVar10 + iRam00a02e64) + 8;
       if (iStack_b4 + -0xc != iVar11) {
-        iVar3 = stub_func_0x018858cc(iStack_b4 + -4, 0xffffffff);
+        iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_b4 + -4),-1,__ATOMIC_SEQ_CST);
         if (iVar3 < 1) {
           stub_func_0x01871148(iStack_b4 + -0xc, &iStack_e0);
         }
@@ -3847,7 +3847,7 @@ uint32_t ClientAccountMgr::SaveWorldToolsInfoFile(int64_t v1) {
   iVar5 = *(int *)(uintptr_t)(iVar4 + iRam00a032e4);
   *piVar2 = iVar5 + 0xc;
   if ((aiStack_3c[0] + -0xc != iVar5) &&
-     (iVar3 = stub_func_0x018858cc(aiStack_3c[0] + -4, 0xffffffff), iVar3 < 1)) {
+     (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_3c[0] + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
     stub_func_0x01871148(aiStack_3c[0] + -0xc, aiStack_50);
   }
   stub_func_0x01871e10(&iStack_70, &iStack_74);
@@ -3861,7 +3861,7 @@ uint32_t ClientAccountMgr::SaveWorldToolsInfoFile(int64_t v1) {
   *piStack_58 = iVar5 + 0xc;
   stub_func_0x01871e84(piStack_58, aiStack_64);
   if ((aiStack_64[0] + -0xc != iVar5) &&
-     (iVar3 = stub_func_0x018858cc(aiStack_64[0] + -4, 0xffffffff), iVar3 < 1)) {
+     (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_64[0] + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
     stub_func_0x01871148(aiStack_64[0] + -0xc, aiStack_50);
   }
   stub_jsonxx_Object_operator__(aiStack_3c, piVar2);
@@ -3879,13 +3879,13 @@ uint32_t ClientAccountMgr::SaveWorldToolsInfoFile(int64_t v1) {
     stub_Object_json(&iStack_68, aiStack_3c);
     b64_encode_my(aiStack_50, iVar3, *(uint32_t *)(uintptr_t)(iStack_68 + -0xc));
     if (iStack_68 + -0xc != iVar5) {
-      iVar3 = stub_func_0x018858cc(iStack_68 + -4, 0xffffffff);
+      iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_68 + -4),-1,__ATOMIC_SEQ_CST);
       if (iVar3 < 1) {
         stub_func_0x01871148(iStack_68 + -0xc, piVar2);
       }
     }
     if (iStack_6c + -0xc != iVar5) {
-      iVar3 = stub_func_0x018858cc(iStack_6c + -4, 0xffffffff);
+      iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_6c + -4),-1,__ATOMIC_SEQ_CST);
       if (iVar3 < 1) {
         stub_func_0x01871148(iStack_6c + -0xc, piVar2);
       }
@@ -3897,21 +3897,21 @@ uint32_t ClientAccountMgr::SaveWorldToolsInfoFile(int64_t v1) {
     stub_func_0x00642484(iVar4);
     iVar4 = aiStack_50[0] + -0xc;
     if (iVar4 != iVar5) {
-      iVar3 = stub_func_0x018858cc(aiStack_50[0] + -4, 0xffffffff);
+      iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_50[0] + -4),-1,__ATOMIC_SEQ_CST);
       if (iVar3 < 1) {
         stub_func_0x01871148(iVar4, piVar2);
       }
     }
   }
   if (iStack_70 + -0xc != iVar5) {
-    iVar4 = stub_func_0x018858cc(iStack_70 + -4, 0xffffffff);
+    iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_70 + -4),-1,__ATOMIC_SEQ_CST);
     if (iVar4 < 1) {
       stub_func_0x01871148(iStack_70 + -0xc, aiStack_50);
     }
   }
   iVar4 = iStack_74 + -0xc;
   if (iVar4 != iVar5) {
-    iVar5 = stub_func_0x018858cc(iStack_74 + -4, 0xffffffff);
+    iVar5 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_74 + -4),-1,__ATOMIC_SEQ_CST);
     if (iVar5 < 1) {
       stub_func_0x01871148(iVar4, aiStack_50);
     }
@@ -4214,7 +4214,7 @@ LAB_00a03b12:
     }
     iVar5 = *(int *)(uintptr_t)(iVar5 + iRam00a03cac);
     if ((iStack_54 + -0xc != iVar5) &&
-       (iVar2 = stub_func_0x018858cc(iStack_54 + -4, 0xffffffff), iVar2 < 1)) {
+       (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_54 + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
       stub_func_0x01871148(iStack_54 + -0xc, &iStack_48);
     }
     if (bVar10) {
@@ -4222,7 +4222,7 @@ LAB_00a03b12:
       puVar6 = (decltype(puVar6))(uintptr_t)((uint32_t *)(uintptr_t)stub_func_0x00676a20(auStack_44, &iStack_50));
       uVar8 = __aeabi_d2iz(*puVar6, puVar6[1]);
       if ((iStack_50 + -0xc != iVar5) &&
-         (iVar2 = stub_func_0x018858cc(iStack_50 + -4, 0xffffffff), iVar2 < 1)) {
+         (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_50 + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
         stub_func_0x01871148(iStack_50 + -0xc, &iStack_48);
       }
     }
@@ -4238,7 +4238,7 @@ LAB_00a03b12:
       bVar10 = **(int **)(uintptr_t)(puVar3 + 0x14) == 0;
     }
     if ((iStack_4c + -0xc != iVar5) &&
-       (iVar2 = stub_func_0x018858cc(iStack_4c + -4, 0xffffffff), iVar2 < 1)) {
+       (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_4c + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
       stub_func_0x01871148(iStack_4c + -0xc, &iStack_48);
     }
     uVar9 = 0;
@@ -4247,7 +4247,7 @@ LAB_00a03b12:
       puVar6 = (decltype(puVar6))(uintptr_t)((uint32_t *)(uintptr_t)stub_func_0x00676a20(auStack_44, &iStack_48));
       uVar9 = __aeabi_d2iz(*puVar6, puVar6[1]);
       if ((iStack_48 + -0xc != iVar5) &&
-         (iVar2 = stub_func_0x018858cc(iStack_48 + -4, 0xffffffff), iVar2 < 1)) {
+         (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_48 + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
         stub_func_0x01871148(iStack_48 + -0xc, &iStack_4c);
       }
     }
@@ -4268,7 +4268,7 @@ LAB_00a03b12:
     return uVar7;
   }
 LAB_00a03b7c:
-  iVar5 = stub_func_0x018858cc(iStack_58 + -4, 0xffffffff);
+  iVar5 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_58 + -4),-1,__ATOMIC_SEQ_CST);
   if (iVar5 < 1) {
     stub_func_0x01871148(iVar2, &iStack_48);
     return uVar7;
@@ -4318,7 +4318,7 @@ uint32_t ClientAccountMgr::GetUinFromWorldToolsInfoFile(int64_t v1) {
   *piVar4 = iVar8 + 0xc;
   iVar11 = *(int *)(uintptr_t)(&uStack00000030 + iVar7) + -0xc;
   if ((iVar11 != iVar8) &&
-     (iVar6 = stub_func_0x018858cc(*(int *)(uintptr_t)(&uStack00000030 + iVar7) + -4, 0xffffffff), iVar6 < 1)) {
+     (iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(&uStack00000030 + iVar7) + -4),-1,__ATOMIC_SEQ_CST), iVar6 < 1)) {
     stub_func_0x01871148(iVar11, &v9 + iVar7);
   }
   iVar11 = (int)(uintptr_t)aiStack_220 + iVar7 + 0x21c;
@@ -4341,7 +4341,7 @@ uint32_t ClientAccountMgr::GetUinFromWorldToolsInfoFile(int64_t v1) {
       stub_func_0x01870a48(&v4 + iVar7, &v5 + iVar7);
       iVar9 = *(int *)(uintptr_t)(&v5 + iVar7) + -0xc;
       if ((iVar9 != iVar8) &&
-         (iVar11 = stub_func_0x018858cc(*(int *)(uintptr_t)(&v5 + iVar7) + -4, 0xffffffff), iVar11 < 1)) {
+         (iVar11 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(&v5 + iVar7) + -4),-1,__ATOMIC_SEQ_CST), iVar11 < 1)) {
         stub_func_0x01871148(iVar9, puVar1);
       }
       puVar2 = (decltype(puVar2))(uintptr_t)(&v6+ iVar7);
@@ -4350,7 +4350,7 @@ uint32_t ClientAccountMgr::GetUinFromWorldToolsInfoFile(int64_t v1) {
       stub_Object_parse(puVar1, puVar2);
       iVar9 = *(int *)(uintptr_t)(&v6 + iVar7) + -0xc;
       if ((iVar9 != iVar8) &&
-         (iVar11 = stub_func_0x018858cc(*(int *)(uintptr_t)(&v6 + iVar7) + -4, 0xffffffff), iVar11 < 1)) {
+         (iVar11 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(&v6 + iVar7) + -4),-1,__ATOMIC_SEQ_CST), iVar11 < 1)) {
         stub_func_0x01871148(iVar9, &v8 + iVar7);
       }
       stub_func_0x018722e4(puVar3, iRam00a04010 + 0xa03e0c, puVar2);
@@ -4363,7 +4363,7 @@ uint32_t ClientAccountMgr::GetUinFromWorldToolsInfoFile(int64_t v1) {
       }
       iVar9 = *(int *)(uintptr_t)(&v7 + iVar7) + -0xc;
       if ((iVar9 != iVar8) &&
-         (iVar11 = stub_func_0x018858cc(*(int *)(uintptr_t)(&v7 + iVar7) + -4, 0xffffffff), iVar11 < 1)) {
+         (iVar11 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(&v7 + iVar7) + -4),-1,__ATOMIC_SEQ_CST), iVar11 < 1)) {
         stub_func_0x01871148(iVar9, &v8 + iVar7);
       }
       if (bVar14) {
@@ -4372,7 +4372,7 @@ uint32_t ClientAccountMgr::GetUinFromWorldToolsInfoFile(int64_t v1) {
         uVar10 = __aeabi_d2iz(*puVar12, puVar12[1]);
         iVar9 = *(int *)(uintptr_t)(&v8 + iVar7) + -0xc;
         if ((iVar9 != iVar8) &&
-           (iVar11 = stub_func_0x018858cc(*(int *)(uintptr_t)(&v8 + iVar7) + -4, 0xffffffff), iVar11 < 1)) {
+           (iVar11 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(&v8 + iVar7) + -4),-1,__ATOMIC_SEQ_CST), iVar11 < 1)) {
           stub_func_0x01871148(iVar9, puVar3);
         }
       }
@@ -4381,19 +4381,19 @@ uint32_t ClientAccountMgr::GetUinFromWorldToolsInfoFile(int64_t v1) {
       }
       iVar9 = *(int *)(uintptr_t)(&v4 + iVar7) + -0xc;
       if ((iVar9 != iVar8) &&
-         (iVar11 = stub_func_0x018858cc(*(int *)(uintptr_t)(&v4 + iVar7) + -4, 0xffffffff), iVar11 < 1)) {
+         (iVar11 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(&v4 + iVar7) + -4),-1,__ATOMIC_SEQ_CST), iVar11 < 1)) {
         stub_func_0x01871148(iVar9, &v8 + iVar7);
       }
     }
   }
   iVar9 = *(int *)(uintptr_t)((int)(uintptr_t)aiStack_220 + iVar7 + 0x21c);
   iVar11 = iVar9 + -0xc;
-  if ((iVar11 != iVar8) && (iVar9 = stub_func_0x018858cc(iVar9 + -4, 0xffffffff), iVar9 < 1)) {
+  if ((iVar11 != iVar8) && (iVar9 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar9 + -4),-1,__ATOMIC_SEQ_CST), iVar9 < 1)) {
     stub_func_0x01871148(iVar11, puVar13);
   }
   iVar7 = *(int *)(uintptr_t)((int)(uintptr_t)aiStack_220 + iVar7 + 0x218);
   iVar9 = iVar7 + -0xc;
-  if ((iVar9 != iVar8) && (iVar7 = stub_func_0x018858cc(iVar7 + -4, 0xffffffff), iVar7 < 1)) {
+  if ((iVar9 != iVar8) && (iVar7 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar7 + -4),-1,__ATOMIC_SEQ_CST), iVar7 < 1)) {
     stub_func_0x01871148(iVar9, puVar13);
   }
   return uVar10;
@@ -4501,7 +4501,7 @@ void ClientAccountMgr::updateOwCommentList(uintptr_t v1) {
       }
       iVar5 = iStack_40 + -0xc;
       if (iVar5 != iVar3) {
-        uVar8 = stub_func_0x018858cc(iStack_40 + -4, 0xffffffff);
+        uVar8 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_40 + -4),-1,__ATOMIC_SEQ_CST);
         puVar2 = (decltype(puVar2))(uintptr_t)((uint32_t *)(uintptr_t)((uint64_t)uVar8 >> 0x20));
         if ((int)(uintptr_t)uVar8 < 1) {
           stub_func_0x01871148(iVar5, auStack_54);
@@ -4510,7 +4510,7 @@ void ClientAccountMgr::updateOwCommentList(uintptr_t v1) {
       }
       uVar8 = CONCAT44((uintptr_t)puVar2, iStack_44);
       iVar5 = iStack_44 + -0xc;
-      if ((iVar5 != iVar3) && (uVar8 = stub_func_0x018858cc(iStack_44 + -4, 0xffffffff), (int)(uintptr_t)uVar8 < 1))
+      if ((iVar5 != iVar3) && (uVar8 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_44 + -4),-1,__ATOMIC_SEQ_CST), (int)(uintptr_t)uVar8 < 1))
       {
         uVar8 = stub_func_0x01871148(iVar5, auStack_54);
       }
@@ -4759,11 +4759,11 @@ int ClientAccountMgr::requestRoomList(int n1, int n2, uintptr_t o3, int n4, uint
     }
     iVar5 = *(int *)(uintptr_t)(iVar5 + 0xa04fc6 + iRam00a050fc);
     if ((aiStack_2c[0] + -0xc != iVar5) &&
-       (iVar4 = stub_func_0x018858cc(aiStack_2c[0] + -4, 0xffffffff), iVar4 < 1)) {
+       (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_2c[0] + -4),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
       stub_func_0x01871148(aiStack_2c[0] + -0xc, auStack_34);
     }
     if ((iStack_30 + -0xc != iVar5) &&
-       (iVar5 = stub_func_0x018858cc(iStack_30 + -4, 0xffffffff), iVar5 < 1)) {
+       (iVar5 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_30 + -4),-1,__ATOMIC_SEQ_CST), iVar5 < 1)) {
       stub_func_0x01871148(iStack_30 + -0xc, aiStack_2c);
     }
   }
@@ -4889,7 +4889,7 @@ uintptr_t ClientAccountMgr::requestRoomListByCollect() {
     stub_func_0x018722e4(aiStack_24, iRam00a052b0 + 0xa05226, auStack_2c);
     stub_RoomClient_getRoomsByUins(uVar2, uVar8, puVar10, uVar3, 0, aiStack_24);
     if ((aiStack_24[0] + -0xc != *(int *)(uintptr_t)(iRam00a052b4 + 0xa0524a)) &&
-       (iVar7 = stub_func_0x018858cc(aiStack_24[0] + -4, 0xffffffff), iVar7 < 1)) {
+       (iVar7 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_24[0] + -4),-1,__ATOMIC_SEQ_CST), iVar7 < 1)) {
       stub_func_0x01871148(aiStack_24[0] + -0xc, auStack_28);
     }
     if (puVar10 != (uint32_t *)(uintptr_t)0x0) {
@@ -5007,19 +5007,19 @@ void ClientAccountMgr::clearHotRoomList() {
       if (piVar4 != (int *)(uintptr_t)0x0) {
         iVar2 = *(int *)(uintptr_t)(iRam00a054bc + 0xa053f4);
         iVar6 = piVar4[5] + -0xc;
-        if ((iVar6 != iVar2) && (iVar1 = stub_func_0x018858cc(piVar4[5] + -4, 0xffffffff), iVar1 < 1)) {
+        if ((iVar6 != iVar2) && (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(piVar4[5] + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
           stub_func_0x01871148(iVar6, auStack_2c);
         }
         iVar6 = piVar4[4] + -0xc;
-        if ((iVar6 != iVar2) && (iVar1 = stub_func_0x018858cc(piVar4[4] + -4, 0xffffffff), iVar1 < 1)) {
+        if ((iVar6 != iVar2) && (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(piVar4[4] + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
           stub_func_0x01871148(iVar6, auStack_2c);
         }
         iVar6 = piVar4[1] + -0xc;
-        if ((iVar6 != iVar2) && (iVar1 = stub_func_0x018858cc(piVar4[1] + -4, 0xffffffff), iVar1 < 1)) {
+        if ((iVar6 != iVar2) && (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(piVar4[1] + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
           stub_func_0x01871148(iVar6, auStack_2c);
         }
         iVar6 = *piVar4 + -0xc;
-        if ((iVar6 != iVar2) && (iVar2 = stub_func_0x018858cc(*piVar4 + -4, 0xffffffff), iVar2 < 1)) {
+        if ((iVar6 != iVar2) && (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(*piVar4 + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
           stub_func_0x01871148(iVar6, auStack_2c);
         }
         ::operator delete((void *)(uintptr_t)piVar4);
@@ -5089,7 +5089,7 @@ int ClientAccountMgr::requestRoomListByUin(int n1, uintptr_t o2) {
     stub_func_0x01871e10(&iStack_1c, __b_o2);
     stub_RoomClient_getRoomsByUins(uVar3, uVar4, &uStack_24, 1, 0, &iStack_1c);
     if ((iStack_1c + -0xc != *(int *)(uintptr_t)(iRam00a055e4 + 0xa0559c)) &&
-       (iVar2 = stub_func_0x018858cc(iStack_1c + -4, 0xffffffff), iVar2 < 1)) {
+       (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_1c + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
       stub_func_0x01871148(iStack_1c + -0xc, auStack_20);
     }
   }
@@ -5223,7 +5223,7 @@ void ClientAccountMgr::uploadRoomIntros(int64_t v1, int n2) {
     iVar3 = *(int *)(uintptr_t)(iVar6 + iRam00a05c54);
     iVar10 = iVar9 + -0xc;
     *(int *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar2 + 0x7fffffec) = iVar3;
-    if ((iVar10 != iVar3) && (iVar3 = stub_func_0x018858cc(iVar9 + -4, 0xffffffff), iVar3 < 1)) {
+    if ((iVar10 != iVar3) && (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar9 + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
       stub_func_0x01871148(iVar10, &v13 + iVar2);
     }
   }
@@ -5268,12 +5268,12 @@ void ClientAccountMgr::uploadRoomIntros(int64_t v1, int n2) {
         }
         iVar3 = *(int *)(uintptr_t)(&v5 + iVar2) + -0xc;
         if ((iVar3 != iVar9) &&
-           (iVar10 = stub_func_0x018858cc(*(int *)(uintptr_t)(&v5 + iVar2) + -4, 0xffffffff), iVar10 < 1)) {
+           (iVar10 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(&v5 + iVar2) + -4),-1,__ATOMIC_SEQ_CST), iVar10 < 1)) {
           stub_func_0x01871148(iVar3, puVar1);
         }
         iVar3 = *(int *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar2 + 0x7ffffff8);
         iVar10 = iVar3 + -0xc;
-        if ((iVar10 != iVar9) && (iVar3 = stub_func_0x018858cc(iVar3 + -4, 0xffffffff), iVar3 < 1)) {
+        if ((iVar10 != iVar9) && (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar3 + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
           stub_func_0x01871148(iVar10, puVar1);
         }
         piVar7 = (decltype(piVar7))(uintptr_t)(*(int **)(uintptr_t)(&v7 + iVar2));
@@ -5281,7 +5281,7 @@ void ClientAccountMgr::uploadRoomIntros(int64_t v1, int n2) {
         if (piVar11 != piVar7) {
           do {
             iVar3 = *piVar11 + -0xc;
-            if ((iVar3 != iVar9) && (iVar10 = stub_func_0x018858cc(*piVar11 + -4, 0xffffffff), iVar10 < 1)) {
+            if ((iVar3 != iVar9) && (iVar10 = __atomic_fetch_add((int32_t *)(uintptr_t)(*piVar11 + -4),-1,__ATOMIC_SEQ_CST), iVar10 < 1)) {
               stub_func_0x01871148(iVar3, puVar1);
             }
             piVar11 = (decltype(piVar11))(uintptr_t)(piVar11 + 1);
@@ -5296,7 +5296,7 @@ void ClientAccountMgr::uploadRoomIntros(int64_t v1, int n2) {
         if (iVar10 == iVar9) {
           return;
         }
-        iVar3 = stub_func_0x018858cc(iVar3 + -4, 0xffffffff);
+        iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar3 + -4),-1,__ATOMIC_SEQ_CST);
         if (iVar3 < 1) {
           stub_func_0x01871148(iVar10, puVar1);
           return;
@@ -5307,12 +5307,12 @@ void ClientAccountMgr::uploadRoomIntros(int64_t v1, int n2) {
       onRoomIntrosUploaded(0xffffffef, (uintptr_t)(&v4 + iVar2));
       iVar3 = *(int *)(uintptr_t)(&v4 + iVar2) + -0xc;
       if ((iVar3 != iVar9) &&
-         (iVar10 = stub_func_0x018858cc(*(int *)(uintptr_t)(&v4 + iVar2) + -4, 0xffffffff), iVar10 < 1)) {
+         (iVar10 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(&v4 + iVar2) + -4),-1,__ATOMIC_SEQ_CST), iVar10 < 1)) {
         stub_func_0x01871148(iVar3, &v9 + iVar2);
       }
       iVar3 = *(int *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar2 + 0x7ffffff8);
       iVar10 = iVar3 + -0xc;
-      if ((iVar10 != iVar9) && (iVar3 = stub_func_0x018858cc(iVar3 + -4, 0xffffffff), iVar3 < 1)) {
+      if ((iVar10 != iVar9) && (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar3 + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
         stub_func_0x01871148(iVar10, &v9 + iVar2);
       }
     }
@@ -5323,7 +5323,7 @@ void ClientAccountMgr::uploadRoomIntros(int64_t v1, int n2) {
       iVar3 = *(int *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar2 + 0x7ffffff8);
       iVar9 = *(int *)(uintptr_t)(iVar6 + iRam00a05c54);
       iVar10 = iVar3 + -0xc;
-      if ((iVar10 != iVar9) && (iVar3 = stub_func_0x018858cc(iVar3 + -4, 0xffffffff), iVar3 < 1)) {
+      if ((iVar10 != iVar9) && (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar3 + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
         stub_func_0x01871148(iVar10, &v9 + iVar2);
       }
     }
@@ -5332,7 +5332,7 @@ void ClientAccountMgr::uploadRoomIntros(int64_t v1, int n2) {
     if (piVar7 != piVar11) {
       do {
         iVar3 = *piVar7 + -0xc;
-        if ((iVar3 != iVar9) && (iVar10 = stub_func_0x018858cc(*piVar7 + -4, 0xffffffff), iVar10 < 1)) {
+        if ((iVar3 != iVar9) && (iVar10 = __atomic_fetch_add((int32_t *)(uintptr_t)(*piVar7 + -4),-1,__ATOMIC_SEQ_CST), iVar10 < 1)) {
           stub_func_0x01871148(iVar3, &v9 + iVar2);
         }
         piVar7 = (decltype(piVar7))(uintptr_t)(piVar7 + 1);
@@ -5344,7 +5344,7 @@ void ClientAccountMgr::uploadRoomIntros(int64_t v1, int n2) {
     }
     iVar3 = *(int *)(uintptr_t)((int)(uintptr_t)auStack_7ffffffc + iVar2 + 0x7ffffff4);
     iVar10 = iVar3 + -0xc;
-    if ((iVar10 != iVar9) && (iVar3 = stub_func_0x018858cc(iVar3 + -4, 0xffffffff), iVar3 < 1)) {
+    if ((iVar10 != iVar9) && (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar3 + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
       stub_func_0x01871148(iVar10, &v9 + iVar2);
     }
   }
@@ -5590,7 +5590,7 @@ void ClientAccountMgr::onRespJoinRoomHttp(int n1) {
   iVar2 = iRam00a061c8 + 0xa06072;
   stub_Ogre_OnStatisticsGameEvent(iRam00a061cc + 0xa0607a, iRam00a061d0 + 0xa0607c, iStack_11c, iVar2, iVar2, iVar2, iVar2);
   if ((iStack_11c + -0xc != *(int *)(uintptr_t)(iVar3 + iRam00a061d4)) &&
-     (iVar3 = stub_func_0x018858cc(iStack_11c + -4, 0xffffffff), iVar3 < 1)) {
+     (iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_11c + -4),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
     stub_func_0x01871148(iStack_11c + -0xc, auStack_118);
   }
   return;
@@ -5798,7 +5798,7 @@ void ClientAccountMgr::onRespJoinRentRoomHttp(int n1, uintptr_t p2) {
     stub_GameEventQue_postRSRentConnect(**(uint32_t **)(uintptr_t)(iVar2 + iRam00a065c8), 0xd, auStack_38);
   }
   if ((iStack_3c + -0xc != *(int *)(uintptr_t)(iVar2 + iRam00a065d0)) &&
-     (iVar2 = stub_func_0x018858cc(iStack_3c + -4, 0xffffffff), iVar2 < 1)) {
+     (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_3c + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
     stub_func_0x01871148(iStack_3c + -0xc, auStack_38);
   }
   return;
@@ -6049,7 +6049,7 @@ void ClientAccountMgr::uploadRoomMods(int64_t v1, int n2) {
     if (iVar10 == iVar7) {
       return;
     }
-    iVar7 = stub_func_0x018858cc(iVar9 + -4, 0xffffffff);
+    iVar7 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar9 + -4),-1,__ATOMIC_SEQ_CST);
     if (iVar7 < 1) {
       stub_func_0x01871148(iVar10, (int)(uintptr_t)register0x00000054 + iVar5 + 0x22c);
       return;
@@ -6145,17 +6145,17 @@ void ClientAccountMgr::uploadRoomMods(int64_t v1, int n2) {
         }
         iVar7 = *(int *)(uintptr_t)(&v7 + iVar5) + -0xc;
         if ((iVar7 != iVar16) &&
-           (iVar9 = stub_func_0x018858cc(*(int *)(uintptr_t)(&v7 + iVar5) + -4, 0xffffffff), iVar9 < 1)) {
+           (iVar9 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(&v7 + iVar5) + -4),-1,__ATOMIC_SEQ_CST), iVar9 < 1)) {
           stub_func_0x01871148(iVar7, puVar1);
         }
         iVar7 = *(int *)(uintptr_t)(&v5 + iVar5) + -0xc;
         if ((iVar7 != iVar16) &&
-           (iVar9 = stub_func_0x018858cc(*(int *)(uintptr_t)(&v5 + iVar5) + -4, 0xffffffff), iVar9 < 1)) {
+           (iVar9 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(&v5 + iVar5) + -4),-1,__ATOMIC_SEQ_CST), iVar9 < 1)) {
           stub_func_0x01871148(iVar7, puVar1);
         }
         iVar7 = *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7ffffff8);
         iVar9 = iVar7 + -0xc;
-        if ((iVar9 != iVar16) && (iVar7 = stub_func_0x018858cc(iVar7 + -4, 0xffffffff), iVar7 < 1)) {
+        if ((iVar9 != iVar16) && (iVar7 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar7 + -4),-1,__ATOMIC_SEQ_CST), iVar7 < 1)) {
           stub_func_0x01871148(iVar9, puVar1);
         }
         piVar12 = (decltype(piVar12))(uintptr_t)(*(int **)(uintptr_t)(&v9 + iVar5));
@@ -6163,7 +6163,7 @@ void ClientAccountMgr::uploadRoomMods(int64_t v1, int n2) {
         if (piVar14 != piVar12) {
           do {
             iVar7 = *piVar14 + -0xc;
-            if ((iVar7 != iVar16) && (iVar9 = stub_func_0x018858cc(*piVar14 + -4, 0xffffffff), iVar9 < 1))
+            if ((iVar7 != iVar16) && (iVar9 = __atomic_fetch_add((int32_t *)(uintptr_t)(*piVar14 + -4),-1,__ATOMIC_SEQ_CST), iVar9 < 1))
             {
               stub_func_0x01871148(iVar7, puVar1);
             }
@@ -6181,12 +6181,12 @@ void ClientAccountMgr::uploadRoomMods(int64_t v1, int n2) {
       onRoomModsUploaded(0xffffffef, (uintptr_t)(&v6 + iVar5));
       iVar7 = *(int *)(uintptr_t)(&v6 + iVar5) + -0xc;
       if ((iVar7 != iVar16) &&
-         (iVar9 = stub_func_0x018858cc(*(int *)(uintptr_t)(&v6 + iVar5) + -4, 0xffffffff), iVar9 < 1)) {
+         (iVar9 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(&v6 + iVar5) + -4),-1,__ATOMIC_SEQ_CST), iVar9 < 1)) {
         stub_func_0x01871148(iVar7, &v11 + iVar5);
       }
       iVar7 = *(int *)(uintptr_t)(&v5 + iVar5) + -0xc;
       if ((iVar7 != iVar16) &&
-         (iVar9 = stub_func_0x018858cc(*(int *)(uintptr_t)(&v5 + iVar5) + -4, 0xffffffff), iVar9 < 1)) {
+         (iVar9 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(uintptr_t)(&v5 + iVar5) + -4),-1,__ATOMIC_SEQ_CST), iVar9 < 1)) {
         stub_func_0x01871148(iVar7, &v11 + iVar5);
       }
       goto LAB_00a06b20;
@@ -6201,13 +6201,13 @@ void ClientAccountMgr::uploadRoomMods(int64_t v1, int n2) {
     iVar7 = *(int *)(uintptr_t)(&v4 + iVar5);
   }
   iVar16 = *(int *)(uintptr_t)(*(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7fffffe4) + iRam00a06cb0);
-  if ((iVar7 + -0xc != iVar16) && (iVar9 = stub_func_0x018858cc(iVar7 + -4, 0xffffffff), iVar9 < 1)) {
+  if ((iVar7 + -0xc != iVar16) && (iVar9 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar7 + -4),-1,__ATOMIC_SEQ_CST), iVar9 < 1)) {
     stub_func_0x01871148(iVar7 + -0xc, &v11 + iVar5);
   }
 LAB_00a06b20:
   iVar7 = *(int *)(uintptr_t)((int)(uintptr_t)aiStack_7ffffffc + iVar5 + 0x7ffffff8);
   iVar9 = iVar7 + -0xc;
-  if ((iVar9 != iVar16) && (iVar7 = stub_func_0x018858cc(iVar7 + -4, 0xffffffff), iVar7 < 1)) {
+  if ((iVar9 != iVar16) && (iVar7 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar7 + -4),-1,__ATOMIC_SEQ_CST), iVar7 < 1)) {
     stub_func_0x01871148(iVar9, &v11 + iVar5);
   }
   piVar12 = (decltype(piVar12))(uintptr_t)(*(int **)(uintptr_t)(&v8 + iVar5));
@@ -6215,7 +6215,7 @@ LAB_00a06b20:
   if (piVar12 != piVar14) {
     do {
       iVar7 = *piVar12 + -0xc;
-      if ((iVar7 != iVar16) && (iVar9 = stub_func_0x018858cc(*piVar12 + -4, 0xffffffff), iVar9 < 1)) {
+      if ((iVar7 != iVar16) && (iVar9 = __atomic_fetch_add((int32_t *)(uintptr_t)(*piVar12 + -4),-1,__ATOMIC_SEQ_CST), iVar9 < 1)) {
         stub_func_0x01871148(iVar7, &v11 + iVar5);
       }
       piVar12 = (decltype(piVar12))(uintptr_t)(piVar12 + 1);

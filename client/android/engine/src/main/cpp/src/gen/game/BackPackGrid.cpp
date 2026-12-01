@@ -60,7 +60,6 @@ static int32_t iRam006f8b70 = 0;
 static uint32_t uRam006f7f80 = 0;
 static uint32_t uRam006f805c = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub___fldd(...) { return 0; }
 static inline intptr_t stub_setItem_2(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0064240c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00642430(...) { return 0; }
@@ -560,11 +559,11 @@ void BackPackGrid::setEnchants(int n1, int const* p2)
   }
   (*(int32_t *)((char *)this + 0xc)) = n1;
   stub_stub_func_0x0064240c(((uintptr_t)this) + 0x10,0,0x14);
-  if ((((0 < n1) && ((*(uint32_t *)((char *)this + 0x10)) = stub___fldd((uintptr_t)__b_p2, 0), n1 != 1)) &&
-      ((*(uint32_t *)((char *)this + 0x14)) = stub___fldd((uintptr_t)__b_p2, (1) * 4), n1 != 2)) &&
-     (((*(uint32_t *)((char *)this + 0x18)) = stub___fldd((uintptr_t)__b_p2, (2) * 4), n1 != 3 &&
-      ((*(uint32_t *)((char *)this + 0x1c)) = stub___fldd((uintptr_t)__b_p2, (3) * 4), n1 == 5)))) {
-    (*(uint32_t *)((char *)this + 0x20)) = stub___fldd((uintptr_t)__b_p2, (4) * 4);
+  if ((((0 < n1) && ((*(uint32_t *)((char *)this + 0x10)) = ui01_fldd((uintptr_t)__b_p2, 0), n1 != 1)) &&
+      ((*(uint32_t *)((char *)this + 0x14)) = ui01_fldd((uintptr_t)__b_p2, (1) * 4), n1 != 2)) &&
+     (((*(uint32_t *)((char *)this + 0x18)) = ui01_fldd((uintptr_t)__b_p2, (2) * 4), n1 != 3 &&
+      ((*(uint32_t *)((char *)this + 0x1c)) = ui01_fldd((uintptr_t)__b_p2, (3) * 4), n1 == 5)))) {
+    (*(uint32_t *)((char *)this + 0x20)) = ui01_fldd((uintptr_t)__b_p2, (4) * 4);
   }
   return;
 }

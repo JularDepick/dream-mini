@@ -51,7 +51,6 @@ static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 static int32_t iRam00abdf58 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub___fldd(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871e10(...) { return 0; }
 
@@ -60,19 +59,19 @@ HomeTabDef::HomeTabDef()
 {
   uint32_t p1 = 0;
   uintptr_t __b_p1 = (uintptr_t)p1;
-  (*(uint32_t *)((char *)this + 0x4)) = stub___fldd((uintptr_t)__b_p1, (1) * 4);
-  (*(uint32_t *)((char *)this + 0x8)) = stub___fldd((uintptr_t)__b_p1, (2) * 4);
-  (*(uint32_t *)((char *)this + 0xc)) = stub___fldd((uintptr_t)__b_p1, (3) * 4);
-  (*(uint32_t *)((char *)this + 0x10)) = stub___fldd((uintptr_t)__b_p1, (4) * 4);
-  (*(uint32_t *)((char *)this + 0x14)) = stub___fldd((uintptr_t)__b_p1, (5) * 4);
-  (*(uint32_t *)((char *)this + 0x18)) = stub___fldd((uintptr_t)__b_p1, (6) * 4);
-  (*(uint32_t *)((char *)this + 0x1c)) = stub___fldd((uintptr_t)__b_p1, (7) * 4);
-  (*(uint32_t *)((char *)this + 0x20)) = stub___fldd((uintptr_t)__b_p1, (8) * 4);
-  (*(uint32_t *)((char *)this + 0x24)) = stub___fldd((uintptr_t)__b_p1, (9) * 4);
-  (*(uint32_t *)((char *)this + 0x28)) = stub___fldd((uintptr_t)__b_p1, (10) * 4);
-  (*(uint32_t *)((char *)this + 0x2c)) = stub___fldd((uintptr_t)__b_p1, (0xb) * 4);
-  (*(uint32_t *)((char *)this + 0x30)) = stub___fldd((uintptr_t)__b_p1, (0xc) * 4);
-  (*(uint32_t *)((char *)this + 0x34)) = stub___fldd((uintptr_t)__b_p1, (0xd) * 4);
+  (*(uint32_t *)((char *)this + 0x4)) = ui01_fldd((uintptr_t)__b_p1, (1) * 4);
+  (*(uint32_t *)((char *)this + 0x8)) = ui01_fldd((uintptr_t)__b_p1, (2) * 4);
+  (*(uint32_t *)((char *)this + 0xc)) = ui01_fldd((uintptr_t)__b_p1, (3) * 4);
+  (*(uint32_t *)((char *)this + 0x10)) = ui01_fldd((uintptr_t)__b_p1, (4) * 4);
+  (*(uint32_t *)((char *)this + 0x14)) = ui01_fldd((uintptr_t)__b_p1, (5) * 4);
+  (*(uint32_t *)((char *)this + 0x18)) = ui01_fldd((uintptr_t)__b_p1, (6) * 4);
+  (*(uint32_t *)((char *)this + 0x1c)) = ui01_fldd((uintptr_t)__b_p1, (7) * 4);
+  (*(uint32_t *)((char *)this + 0x20)) = ui01_fldd((uintptr_t)__b_p1, (8) * 4);
+  (*(uint32_t *)((char *)this + 0x24)) = ui01_fldd((uintptr_t)__b_p1, (9) * 4);
+  (*(uint32_t *)((char *)this + 0x28)) = ui01_fldd((uintptr_t)__b_p1, (10) * 4);
+  (*(uint32_t *)((char *)this + 0x2c)) = ui01_fldd((uintptr_t)__b_p1, (0xb) * 4);
+  (*(uint32_t *)((char *)this + 0x30)) = ui01_fldd((uintptr_t)__b_p1, (0xc) * 4);
+  (*(uint32_t *)((char *)this + 0x34)) = ui01_fldd((uintptr_t)__b_p1, (0xd) * 4);
   stub_stub_func_0x01871e10(((uintptr_t)this) + 0x38,__b_p1 + 0x38);
   stub_stub_func_0x01871e10(((uintptr_t)this) + 0x3c,__b_p1 + 0x3c);
   stub_stub_func_0x01871e10(((uintptr_t)this) + 0x40,__b_p1 + 0x40);
@@ -86,19 +85,19 @@ HomeTabDef::HomeTabDef()
 HomeTabDef::HomeTabDef(HomeTabDef const& p1)
 {
   uintptr_t __b_p1 = (uintptr_t)&p1;
-  (*(uint32_t *)((char *)this + 0x4)) = stub___fldd((uintptr_t)__b_p1, (1) * 4);
-  (*(uint32_t *)((char *)this + 0x8)) = stub___fldd((uintptr_t)__b_p1, (2) * 4);
-  (*(uint32_t *)((char *)this + 0xc)) = stub___fldd((uintptr_t)__b_p1, (3) * 4);
-  (*(uint32_t *)((char *)this + 0x10)) = stub___fldd((uintptr_t)__b_p1, (4) * 4);
-  (*(uint32_t *)((char *)this + 0x14)) = stub___fldd((uintptr_t)__b_p1, (5) * 4);
-  (*(uint32_t *)((char *)this + 0x18)) = stub___fldd((uintptr_t)__b_p1, (6) * 4);
-  (*(uint32_t *)((char *)this + 0x1c)) = stub___fldd((uintptr_t)__b_p1, (7) * 4);
-  (*(uint32_t *)((char *)this + 0x20)) = stub___fldd((uintptr_t)__b_p1, (8) * 4);
-  (*(uint32_t *)((char *)this + 0x24)) = stub___fldd((uintptr_t)__b_p1, (9) * 4);
-  (*(uint32_t *)((char *)this + 0x28)) = stub___fldd((uintptr_t)__b_p1, (10) * 4);
-  (*(uint32_t *)((char *)this + 0x2c)) = stub___fldd((uintptr_t)__b_p1, (0xb) * 4);
-  (*(uint32_t *)((char *)this + 0x30)) = stub___fldd((uintptr_t)__b_p1, (0xc) * 4);
-  (*(uint32_t *)((char *)this + 0x34)) = stub___fldd((uintptr_t)__b_p1, (0xd) * 4);
+  (*(uint32_t *)((char *)this + 0x4)) = ui01_fldd((uintptr_t)__b_p1, (1) * 4);
+  (*(uint32_t *)((char *)this + 0x8)) = ui01_fldd((uintptr_t)__b_p1, (2) * 4);
+  (*(uint32_t *)((char *)this + 0xc)) = ui01_fldd((uintptr_t)__b_p1, (3) * 4);
+  (*(uint32_t *)((char *)this + 0x10)) = ui01_fldd((uintptr_t)__b_p1, (4) * 4);
+  (*(uint32_t *)((char *)this + 0x14)) = ui01_fldd((uintptr_t)__b_p1, (5) * 4);
+  (*(uint32_t *)((char *)this + 0x18)) = ui01_fldd((uintptr_t)__b_p1, (6) * 4);
+  (*(uint32_t *)((char *)this + 0x1c)) = ui01_fldd((uintptr_t)__b_p1, (7) * 4);
+  (*(uint32_t *)((char *)this + 0x20)) = ui01_fldd((uintptr_t)__b_p1, (8) * 4);
+  (*(uint32_t *)((char *)this + 0x24)) = ui01_fldd((uintptr_t)__b_p1, (9) * 4);
+  (*(uint32_t *)((char *)this + 0x28)) = ui01_fldd((uintptr_t)__b_p1, (10) * 4);
+  (*(uint32_t *)((char *)this + 0x2c)) = ui01_fldd((uintptr_t)__b_p1, (0xb) * 4);
+  (*(uint32_t *)((char *)this + 0x30)) = ui01_fldd((uintptr_t)__b_p1, (0xc) * 4);
+  (*(uint32_t *)((char *)this + 0x34)) = ui01_fldd((uintptr_t)__b_p1, (0xd) * 4);
   stub_stub_func_0x01871e10(((uintptr_t)this) + 0x38,__b_p1 + 0x38);
   stub_stub_func_0x01871e10(((uintptr_t)this) + 0x3c,__b_p1 + 0x3c);
   stub_stub_func_0x01871e10(((uintptr_t)this) + 0x40,__b_p1 + 0x40);

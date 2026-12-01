@@ -56,7 +56,6 @@ static int32_t iRam00da8904 = 0;
 static int32_t iRam00da89c0 = 0;
 static int32_t iRam00da89c4 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub___fldd(...) { return 0; }
 static inline intptr_t stub_stub_ClientPlayer_notifyOpenWindow2Self(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00a37a0c(...) { return 0; }
 
@@ -96,15 +95,15 @@ void BlockEnchantTable::onPlayRandEffect(World* p1, WCoord const& p2)
   int iStack_18;
   int iStack_14;
 
-  if (*(ui01_Fn *)(stub___fldd((uintptr_t)__b_p1, 0) + 0x20) == *(ui01_Fn *)(iRam00da89c0 + 0xda8964)) {
-    iVar1 = stub___fldd((uintptr_t)__b_p1, (0x16a) * 4);
+  if (*(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x20) == *(ui01_Fn *)(iRam00da89c0 + 0xda8964)) {
+    iVar1 = ui01_fldd((uintptr_t)__b_p1, (0x16a) * 4);
   }
   else {
-    iVar1 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x20)))(__b_p1);
+    iVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x20)))(__b_p1);
   }
-  iStack_18 = stub___fldd((uintptr_t)__b_p2, (1) * 4) * 100;
-  iStack_14 = stub___fldd((uintptr_t)__b_p2, (2) * 4) * 100 + 0x32;
-  iStack_1c = stub___fldd((uintptr_t)__b_p2, 0) * 100 + 0x32;
+  iStack_18 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) * 100;
+  iStack_14 = ui01_fldd((uintptr_t)__b_p2, (2) * 4) * 100 + 0x32;
+  iStack_1c = ui01_fldd((uintptr_t)__b_p2, 0) * 100 + 0x32;
   reinterpret_cast<EffectManager *>(iVar1)->playParticleEffect((char const *)(uintptr_t)(iRam00da89c4 + 0xda89b0), (*(WCoord *)(uintptr_t)(&iStack_1c)), 0x14, 0, 0, 0, 0x10, 0, (*(Ogre::ColorQuad *)(uintptr_t)(0xffffffff)), 0);
   return;
 }
@@ -119,7 +118,7 @@ undefined4 BlockEnchantTable::onTrigger(World* p1, WCoord const& p2, DirectionTy
   uintptr_t __b_p5 = (uintptr_t)&p5;
   int iVar1;
 
-  iVar1 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 8)))(__b_p1);
+  iVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 8)))(__b_p1);
   if (iVar1 == 0) {
     stub_stub_ClientPlayer_notifyOpenWindow2Self(__b_p4, (*(uint32_t *)((char *)this + 0x8)));
   }

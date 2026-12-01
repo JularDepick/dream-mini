@@ -58,14 +58,14 @@ ActorHorse::~ActorHorse() {
   do {
     piVar4 = (decltype(piVar4))(uintptr_t)(piVar1 + -0xf);
     iVar3 = piVar1[-1] + -0xc;
-    if ((iVar3 == iVar5) || (iVar2 = stub_func_0x018858cc(piVar1[-1] + -4, 0xffffffff), 0 < iVar2)) {
+    if ((iVar3 == iVar5) || (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(piVar1[-1] + -4),-1,__ATOMIC_SEQ_CST), 0 < iVar2)) {
       iVar3 = piVar1[-2];
     }
     else {
       stub_func_0x01871148(iVar3, auStack_24);
       iVar3 = piVar1[-2];
     }
-    if ((iVar3 + -0xc != iVar5) && (iVar2 = stub_func_0x018858cc(iVar3 + -4, 0xffffffff), iVar2 < 1)) {
+    if ((iVar3 + -0xc != iVar5) && (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar3 + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
       stub_func_0x01871148(iVar3 + -0xc, auStack_24);
     }
     piVar1 = piVar4;
@@ -1054,20 +1054,20 @@ void ActorHorse::tick() {
 
   iVar7 = iRam00d02440 + 0xd0211e;
   ClientMonster::tick();
-  iVar1 = stub_func_0x01884ef8(fld_0x410_u32(), uRam00d02444);
+  iVar1 = __fb(__asf(fld_0x410_u32()) - __asf(uRam00d02444));
   iVar2 = (__asf(iVar1) < __asf(0));
   if (iVar2 != 0) {
     stub_func_0x00d029b6();
   }
   fld_0x410_u32() = iVar1;
   iVar1 = iRam00d02448;
-  uVar3 = stub_func_0x01884ef8(*(uint32_t *)(uintptr_t)((int)((uintptr_t)this) + iRam00d02448), uRam00d02444);
+  uVar3 = __fb(__asf(*(uint32_t *)(uintptr_t)((int)((uintptr_t)this) + iRam00d02448)) - __asf(uRam00d02444));
   iVar2 = (__asf(uVar3) < __asf(0));
   if (iVar2 != 0) {
     stub_func_0x00d029c2();
   }
   *(uint32_t *)(uintptr_t)((int)((uintptr_t)this) + iVar1) = uVar3;
-  iVar1 = stub_func_0x01884ef8(fld_0x418_u32(), uRam00d02444);
+  iVar1 = __fb(__asf(fld_0x418_u32()) - __asf(uRam00d02444));
   iVar2 = (__asf(iVar1) < __asf(0));
   if (iVar2 != 0) {
     stub_func_0x00d029bc();
@@ -1321,7 +1321,7 @@ LAB_00d0223c:
           stub_func_0x00d02af0();
         }
         uVar3 = __fb((float)(int32_t)__w32(fld_0x3cc_u32()));
-        iVar1 = stub_func_0x01884ef8(iVar2, uVar3);
+        iVar1 = __fb(__asf(iVar2) - __asf(uVar3));
         fld_0x310_u32() = iVar1;
         iVar1 = (__asf(iVar1) < __asf(0));
         if (iVar1 != 0) {
@@ -1526,7 +1526,7 @@ LAB_00d023de:
               }
               uVar3 = __fb(__asf(iStack_40) * __asf(uRam00d02e44));
               uVar6 = __fb((float)(int32_t)__w32(fld_0x400_u32()));
-              stub_func_0x01884ef8(uVar3, uVar6);
+              __fb(__asf(uVar3) - __asf(uVar6));
               iVar7 = __aeabi_f2iz();
               if (iVar2 != 0) {
                 iVar10 = *(int *)(uintptr_t)(iVar2 + 0x28c);
@@ -1644,11 +1644,11 @@ void ActorHorse::update(float f1) {
     iVar1 = fld_0xa8_i32();
     uVar3 = __fb(__asf(*(uint32_t *)(uintptr_t)(iVar1 + 0x78)) / __asf(uRam00cfde80));
     uVar10 = *(uint32_t *)(uintptr_t)(iVar1 + 0x14);
-    uVar4 = stub_func_0x01884ef8(*(uint32_t *)(uintptr_t)(iVar1 + 0xc), uVar10);
+    uVar4 = __fb(__asf(*(uint32_t *)(uintptr_t)(iVar1 + 0xc)) - __asf(uVar10));
     uVar4 = __fb(__asf(uVar3) * __asf(uVar4));
     uVar4 = __fb(__asf(uVar10) + __asf(uVar4));
     uVar11 = *(uint32_t *)(uintptr_t)(iVar1 + 0x18);
-    uVar10 = stub_func_0x01884ef8(*(uint32_t *)(uintptr_t)(iVar1 + 0x10), uVar11);
+    uVar10 = __fb(__asf(*(uint32_t *)(uintptr_t)(iVar1 + 0x10)) - __asf(uVar11));
     uVar3 = __fb(__asf(uVar3) * __asf(uVar10));
     iVar1 = __fb(__asf(uVar11) + __asf(uVar3));
     stub_Quaternion_setEulerAngle(piVar2 + 5, uVar4, iVar1 + -0x80000000, 0);
@@ -1765,7 +1765,7 @@ uint32_t ActorHorse::attackedFrom(uintptr_t p1, uintptr_t p2) {
         fld_0x3fc_u32() = iVar6 - iVar1;
         return 0;
       }
-      iVar1 = stub_func_0x01884ef8(__fldd((uintptr_t)__b_p1, (1) * 4), uVar3);
+      iVar1 = __fb(__asf(__fldd((uintptr_t)__b_p1, (1) * 4)) - __asf(uVar3));
       __fldd((uintptr_t)__b_p1, (1) * 4) = iVar1;
       fld_0x3fc_u32() = 0;
       stub_LivingAttrib_removeBuff(fld_0xb0_u32(), uVar7, 1, 0);
@@ -2532,11 +2532,11 @@ void ActorHorse::equipSaddle(uintptr_t p1) {
     (*pcVar6)(this,uVar1);
     iVar2 = *(int *)(uintptr_t)(iVar5 + iRam00cfe53c);
     if ((iStack_1c + -0xc != iVar2) &&
-       (iVar5 = stub_func_0x018858cc(iStack_1c + -4, 0xffffffff), iVar5 < 1)) {
+       (iVar5 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_1c + -4),-1,__ATOMIC_SEQ_CST), iVar5 < 1)) {
       stub_func_0x01871148(iStack_1c + -0xc, auStack_58);
     }
     if ((iStack_20 + -0xc != iVar2) &&
-       (iVar2 = stub_func_0x018858cc(iStack_20 + -4, 0xffffffff), iVar2 < 1)) {
+       (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_20 + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
       stub_func_0x01871148(iStack_20 + -0xc, auStack_58);
     }
   }
@@ -2573,11 +2573,11 @@ void ActorHorse::equipSaddle(int n1) {
   stub_BackPackGrid_setItem_2(&uStack_4c, n1, 1, 0xffffffff, 0, 1, 0, iRam00cfe5f8 + 0xcfe572, iRam00cfe5f8 + 0xcfe572);
   equipSaddle_2(&uStack_4c);
   iVar3 = iStack_14 + -0xc;
-  if ((iVar3 != iVar2) && (iVar1 = stub_func_0x018858cc(iStack_14 + -4, 0xffffffff), iVar1 < 1)) {
+  if ((iVar3 != iVar2) && (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_14 + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_func_0x01871148(iVar3, auStack_50);
   }
   iVar3 = iStack_18 + -0xc;
-  if ((iVar3 != iVar2) && (iVar2 = stub_func_0x018858cc(iStack_18 + -4, 0xffffffff), iVar2 < 1)) {
+  if ((iVar3 != iVar2) && (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_18 + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
     stub_func_0x01871148(iVar3, auStack_50);
   }
 }
@@ -2789,14 +2789,14 @@ void ActorHorse::useSkill() {
       uVar2 = ((int32_t)__asf(uStack_40));
       iVar4 = __idiv(uVar2, 1000);
       uVar2 = __fb((float)(int32_t)__w32(iVar3 * 1000));
-      stub_func_0x01884ef8(uStack_44, uVar2);
+      __fb(__asf(uStack_44) - __asf(uVar2));
       uVar2 = __aeabi_f2iz();
       __fb(__asf(uStack_38) * __asf(uRam00cfee70));
       uVar5 = __aeabi_f2iz();
       stub_LivingAttrib_addBuff(iVar7, iVar3, uVar2, uVar5, 0);
       uVar8 = *(uint32_t *)(uintptr_t)(iVar1 + 0xb0);
       uVar2 = __fb((float)(int32_t)__w32(iVar4 * 1000));
-      stub_func_0x01884ef8(uStack_40, uVar2);
+      __fb(__asf(uStack_40) - __asf(uVar2));
       uVar2 = __aeabi_f2iz();
       __fb(__asf(uStack_38) * __asf(uRam00cfee70));
       uVar5 = __aeabi_f2iz();
@@ -3210,7 +3210,7 @@ void ActorHorse::checkDoCatSkill(int n1, uintptr_t p2, uintptr_t p3, uintptr_t p
                     iVar3 = __aeabi_d2f();
                     uVar8 = uStack_50;
                     uVar4 = __fb(__asf(uStack_50) * __asf(uStack_4c));
-                    uVar5 = stub_func_0x01884ef8(uVar8, uVar4);
+                    uVar5 = __fb(__asf(uVar8) - __asf(uVar4));
                     iVar6 = (__asf(uVar5) <= __asf(0));
                     if (iVar6 != 0) {
                       uVar5 = uVar8;
@@ -3220,7 +3220,7 @@ void ActorHorse::checkDoCatSkill(int n1, uintptr_t p2, uintptr_t p3, uintptr_t p
                     if (iVar6 == 0) {
                       iVar6 = (__asf(uVar8) < __asf(0));
                       if (iVar6 != 0) {
-                        uVar5 = stub_func_0x01884ef8(uVar5, uStack_54);
+                        uVar5 = __fb(__asf(uVar5) - __asf(uStack_54));
                       }
                     }
                     else {
@@ -3254,7 +3254,7 @@ void ActorHorse::checkDoCatSkill(int n1, uintptr_t p2, uintptr_t p3, uintptr_t p
                   iStack_68 = *(int *)(uintptr_t)(piVar1[0x2a] + 0x84);
                   iStack_6c = 0;
                   Direction2PitchYaw(&uStack_74, 0);
-                  stub_func_0x01884ef8(uStack_74, *(uint32_t *)(uintptr_t)(piVar1[0x2a] + 0xc));
+                  __fb(__asf(uStack_74) - __asf(*(uint32_t *)(uintptr_t)(piVar1[0x2a] + 0xc)));
                   uVar8 = WrapAngleTo180();
                   iVar9 = (__asf(uVar8) < __asf(uRam00cff724));
                   if (iVar9 == 0) {
@@ -3300,7 +3300,7 @@ void ActorHorse::checkDoCatSkill(int n1, uintptr_t p2, uintptr_t p3, uintptr_t p
                     *(int *)(uintptr_t)(iVar13 + 0x3c) = iVar9 + iVar10;
                     iVar9 = piVar1[0x2a];
                     uVar4 = *(uint32_t *)(uintptr_t)(iVar9 + 0xc);
-                    stub_func_0x01884ef8(piVar1[0xfb], uVar4);
+                    __fb(__asf(piVar1[0xfb]) - __asf(uVar4));
                     uVar8 = WrapAngleTo180();
                     uVar5 = __fb((float)(int32_t)__w32(piVar1[0xf7]));
                     uVar8 = __fb(__asf(uVar8) / __asf(uVar5));
@@ -3308,7 +3308,7 @@ void ActorHorse::checkDoCatSkill(int n1, uintptr_t p2, uintptr_t p3, uintptr_t p
                     *(uint32_t *)(uintptr_t)(iVar9 + 0xc) = uVar8;
                     iVar9 = piVar1[0x2a];
                     uVar4 = *(uint32_t *)(uintptr_t)(iVar9 + 0x10);
-                    uVar8 = stub_func_0x01884ef8(piVar1[0xfc], uVar4);
+                    uVar8 = __fb(__asf(piVar1[0xfc]) - __asf(uVar4));
                     uVar5 = __fb((float)(int32_t)__w32(piVar1[0xf7]));
                     uVar8 = __fb(__asf(uVar8) / __asf(uVar5));
                     uVar8 = __fb(__asf(uVar4) + __asf(uVar8));
@@ -3317,7 +3317,7 @@ void ActorHorse::checkDoCatSkill(int n1, uintptr_t p2, uintptr_t p3, uintptr_t p
                   }
                 }
               }
-              iVar9 = stub_func_0x01884ef8(piVar1[0xc4], 0x3f800000);
+              iVar9 = __fb(__asf(piVar1[0xc4]) - __asf(0x3f800000));
               piVar1[0xc4] = iVar9;
             }
           }
@@ -3390,7 +3390,7 @@ void ActorHorse::doFloatageSkill() {
           iVar3 = __aeabi_d2f();
           uVar8 = uStack_30;
           uVar4 = __fb(__asf(uStack_30) * __asf(uStack_2c));
-          uVar5 = stub_func_0x01884ef8(uVar8, uVar4);
+          uVar5 = __fb(__asf(uVar8) - __asf(uVar4));
           iVar6 = (__asf(uVar5) <= __asf(0));
           if (iVar6 != 0) {
             uVar5 = uVar8;
@@ -3400,7 +3400,7 @@ void ActorHorse::doFloatageSkill() {
           if (iVar6 == 0) {
             iVar6 = (__asf(uVar8) < __asf(0));
             if (iVar6 != 0) {
-              uVar5 = stub_func_0x01884ef8(uVar5, uStack_34);
+              uVar5 = __fb(__asf(uVar5) - __asf(uStack_34));
             }
           }
           else {
@@ -3434,7 +3434,7 @@ void ActorHorse::doFloatageSkill() {
         iStack_48 = *(int *)(uintptr_t)(fld_0xa8_u32() + 0x84);
         iStack_4c = 0;
         Direction2PitchYaw(&uStack_54, 0);
-        stub_func_0x01884ef8(uStack_54, *(uint32_t *)(uintptr_t)(fld_0xa8_u32() + 0xc));
+        __fb(__asf(uStack_54) - __asf(*(uint32_t *)(uintptr_t)(fld_0xa8_u32() + 0xc)));
         uVar8 = WrapAngleTo180();
         iVar1 = (__asf(uVar8) < __asf(uRam00cff724));
         if (iVar1 == 0) {
@@ -3480,7 +3480,7 @@ void ActorHorse::doFloatageSkill() {
           *(int *)(uintptr_t)(iVar11 + 0x3c) = iVar1 + iVar9;
           iVar1 = fld_0xa8_u32();
           uVar4 = *(uint32_t *)(uintptr_t)(iVar1 + 0xc);
-          stub_func_0x01884ef8(fld_0x3ec_u32(), uVar4);
+          __fb(__asf(fld_0x3ec_u32()) - __asf(uVar4));
           uVar8 = WrapAngleTo180();
           uVar5 = __fb((float)(int32_t)__w32(fld_0x3dc_u32()));
           uVar8 = __fb(__asf(uVar8) / __asf(uVar5));
@@ -3488,7 +3488,7 @@ void ActorHorse::doFloatageSkill() {
           *(uint32_t *)(uintptr_t)(iVar1 + 0xc) = uVar8;
           iVar1 = fld_0xa8_u32();
           uVar4 = *(uint32_t *)(uintptr_t)(iVar1 + 0x10);
-          uVar8 = stub_func_0x01884ef8(fld_0x3f0_u32(), uVar4);
+          uVar8 = __fb(__asf(fld_0x3f0_u32()) - __asf(uVar4));
           uVar5 = __fb((float)(int32_t)__w32(fld_0x3dc_u32()));
           uVar8 = __fb(__asf(uVar8) / __asf(uVar5));
           uVar8 = __fb(__asf(uVar4) + __asf(uVar8));
@@ -3497,7 +3497,7 @@ void ActorHorse::doFloatageSkill() {
         }
       }
     }
-    iVar1 = stub_func_0x01884ef8(fld_0x310_u32(), 0x3f800000);
+    iVar1 = __fb(__asf(fld_0x310_u32()) - __asf(0x3f800000));
     fld_0x310_u32() = iVar1;
   }
 }
@@ -3602,7 +3602,7 @@ void ActorHorse::endCharge() {
       iVar5 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(ClientActor::fld_0x0_u32() + 0x32c)))(this,&iStack_3c));
       if (iVar5 == 0) {
         uVar2 = __fb((float)(int32_t)__w32(fld_0x2f0_u32()));
-        uVar2 = stub_func_0x01884ef8(uVar2, uRam00cffb6c);
+        uVar2 = __fb(__asf(uVar2) - __asf(uRam00cffb6c));
         uVar2 = __fb(__asf(uVar3) * __asf(uVar2));
         uVar1 = __fb(__asf(uVar2) + __asf(uRam00cffb6c));
         uVar2 = uRam00cffb70;
@@ -3907,7 +3907,7 @@ void ActorHorse::startCharge() {
             ((FnPtr_t)(*(void **)(uintptr_t)(ClientActor::fld_0x0_u32() + 0x170)))(this,1);
           }
           *(uint32_t *)(uintptr_t)(fld_0xa8_u32() + 0x80) = uStack_38;
-          iVar1 = stub_func_0x01884ef8(fld_0x310_u32(), uStack_34);
+          iVar1 = __fb(__asf(fld_0x310_u32()) - __asf(uStack_34));
           fld_0x310_u32() = iVar1;
           iVar1 = (__asf(iVar1) < __asf(0));
           if (iVar1 != 0) {

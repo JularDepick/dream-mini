@@ -50,8 +50,6 @@ static inline uint64_t ui01_llsl(uint64_t a, uint32_t b) { return a << (b & 63);
 static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (a > b ? 1 : 0); }
 
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub___fb(...) { return 0; }
-static inline intptr_t stub___fldd(...) { return 0; }
 
 // ---- LayoutDim @ 00f217a4
 LayoutDim::LayoutDim()
@@ -67,8 +65,8 @@ LayoutDim::LayoutDim()
 LayoutDim::LayoutDim(LayoutDim const& p1)
 {
   uintptr_t __b_p1 = (uintptr_t)&p1;
-  (*(uint32_t *)((char *)this + 0x4)) = stub___fldd((uintptr_t)__b_p1, (1) * 4);
-  (*(uint32_t *)((char *)this + 0x8)) = stub___fldd((uintptr_t)__b_p1, (2) * 4);
+  (*(uint32_t *)((char *)this + 0x4)) = ui01_fldd((uintptr_t)__b_p1, (1) * 4);
+  (*(uint32_t *)((char *)this + 0x8)) = ui01_fldd((uintptr_t)__b_p1, (2) * 4);
   (*(uint32_t *)((char *)this + 0x4)) = *(uint32_t *)(__b_p1 + 4);
   (*(uint32_t *)((char *)this + 0x8)) = *(uint32_t *)(__b_p1 + 8);
   return;
@@ -115,9 +113,9 @@ void LayoutDim::SetAbsDim(int n1, int n2)
 
   (*(uint32_t *)((char *)this + 0x0)) = 0;
   (*(uint32_t *)((char *)this + 0x4)) = 0;
-  uVar1 = stub___fb((float)(int32_t)ui01_w32(n1));
+  uVar1 = ui01_fb((float)(int32_t)ui01_w32(n1));
   (*(uint32_t *)((char *)this + 0x4)) = uVar1;
-  uVar1 = stub___fb((float)(int32_t)ui01_w32(n2));
+  uVar1 = ui01_fb((float)(int32_t)ui01_w32(n2));
   (*(uint32_t *)((char *)this + 0x8)) = uVar1;
   return;
 }
@@ -128,7 +126,7 @@ void LayoutDim::SetAbsX(int n1)
   uint32_t uVar1;
 
   (*(uint32_t *)((char *)this + 0x0)) = 0;
-  uVar1 = stub___fb((float)(int32_t)ui01_w32(n1));
+  uVar1 = ui01_fb((float)(int32_t)ui01_w32(n1));
   (*(uint32_t *)((char *)this + 0x4)) = uVar1;
   return;
 }
@@ -139,7 +137,7 @@ void LayoutDim::SetAbsY(int n1)
   uint32_t uVar1;
 
   (*(uint32_t *)((char *)this + 0x1)) = 0;
-  uVar1 = stub___fb((float)(int32_t)ui01_w32(n1));
+  uVar1 = ui01_fb((float)(int32_t)ui01_w32(n1));
   (*(uint32_t *)((char *)this + 0x8)) = uVar1;
   return;
 }

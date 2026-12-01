@@ -59,7 +59,6 @@ static int32_t iRam00f7e250 = 0;
 static uint32_t uRam00f7e068 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_FloatToInt(...) { return 0; }
-static inline intptr_t stub___fb(...) { return 0; }
 static inline intptr_t stub_stub_LayoutFrame_CopyMembers(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f73690(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f743cc(...) { return 0; }
@@ -196,20 +195,20 @@ void DrawLineFrame::Draw()
       puVar12 = *(uint32_t **)(iRam00f7e064 + 0xf7df7c);
       pcVar11 = *(ui01_Fn *)(*piVar10 + 0x80);
       puVar14 = (uint32_t *)*puVar12;
-      uVar1 = stub___fb((float)(int32_t)ui01_w32(*puVar13));
-      uVar2 = stub___fb(ui01_asf(*puVar14) * ui01_asf(puVar14[5]));
-      stub___fb(ui01_asf(uVar1) * ui01_asf(uVar2));
+      uVar1 = ui01_fb((float)(int32_t)ui01_w32(*puVar13));
+      uVar2 = ui01_fb(ui01_asf(*puVar14) * ui01_asf(puVar14[5]));
+      ui01_fb(ui01_asf(uVar1) * ui01_asf(uVar2));
       iVar3 = stub_FloatToInt();
       puVar14 = (uint32_t *)*puVar12;
-      uVar1 = stub___fb((float)(int32_t)ui01_w32(puVar13[1]));
-      uVar2 = stub___fb(ui01_asf(*puVar14) * ui01_asf(puVar14[5]));
-      stub___fb(ui01_asf(uVar1) * ui01_asf(uVar2));
+      uVar1 = ui01_fb((float)(int32_t)ui01_w32(puVar13[1]));
+      uVar2 = ui01_fb(ui01_asf(*puVar14) * ui01_asf(puVar14[5]));
+      ui01_fb(ui01_asf(uVar1) * ui01_asf(uVar2));
       iVar4 = stub_FloatToInt();
-      uVar1 = stub___fb(ui01_asf(*(uint32_t *)*puVar12) * ui01_asf(((uint32_t *)*puVar12)[5]));
-      uVar1 = stub___fb(ui01_asf(uVar1) * ui01_asf(uRam00f7e068));
+      uVar1 = ui01_fb(ui01_asf(*(uint32_t *)*puVar12) * ui01_asf(((uint32_t *)*puVar12)[5]));
+      uVar1 = ui01_fb(ui01_asf(uVar1) * ui01_asf(uRam00f7e068));
       puVar13 = puVar13 + 2;
-      uVar2 = stub___fb((float)(int32_t)ui01_w32(iVar6 + iVar3 + -6));
-      uVar5 = stub___fb((float)(int32_t)ui01_w32(iVar7 + iVar4 + -6));
+      uVar2 = ui01_fb((float)(int32_t)ui01_w32(iVar6 + iVar3 + -6));
+      uVar5 = ui01_fb((float)(int32_t)ui01_w32(iVar7 + iVar4 + -6));
       (*pcVar11)(piVar10,uVar2,uVar5,uVar1,uVar1,(*(uint32_t *)((char *)this + 0xa0)),
                  (*(uint32_t *)((char *)this + 0xa8)),(*(uint32_t *)((char *)this + 0xac)),
                  (*(uint32_t *)((char *)this + 0xb0)),(*(uint32_t *)((char *)this + 0xb4)),0,0);

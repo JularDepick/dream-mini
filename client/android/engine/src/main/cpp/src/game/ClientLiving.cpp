@@ -94,14 +94,14 @@ void ClientLiving::tick() {
 
   iVar6 = iRam00d652c0 + 0xd64fdc;
   if (0 < fld_0x1ec_u32()) {
-    stub_func_0x01884ef8(fld_0x1e4_u32(),*(uint32_t *)(fld_0xa8_u32() + 0xc));
+    __fb(__asf(fld_0x1e4_u32()) - __asf(*(uint32_t *)(fld_0xa8_u32() + 0xc)));
     uVar1 = WrapAngleTo180();
     uVar2 = __fb((float)(int32_t)__w32(fld_0x1ec_u32()));
     uVar1 = __fb(__asf(uVar1) / __asf(uVar2));
     iVar12 = fld_0xa8_u32();
     uVar1 = __fb(__asf(*(uint32_t *)(iVar12 + 0xc)) + __asf(uVar1));
     *(uint32_t *)(iVar12 + 0xc) = uVar1;
-    stub_func_0x01884ef8(fld_0x1e8_u32(),*(uint32_t *)(fld_0xa8_u32() + 0x10));
+    __fb(__asf(fld_0x1e8_u32()) - __asf(*(uint32_t *)(fld_0xa8_u32() + 0x10)));
     uVar1 = WrapAngleTo180();
     uVar2 = __fb((float)(int32_t)__w32(fld_0x1ec_u32()));
     uVar1 = __fb(__asf(uVar1) / __asf(uVar2));
@@ -501,10 +501,10 @@ LAB_00d6471e:
       uVar9 = __fb(__asf(*(uint32_t *)(iVar2 + 0x7c)) * __asf(0x3f000000));
       uVar12 = __fb(__asf(uVar12) / __asf(uVar13));
       uVar12 = __fb(__asf(uVar6) * __asf(uVar12));
-      uStack_34 = stub_func_0x01884ef8(uVar9,uVar12);
+      uStack_34 = __fb(__asf(uVar9) - __asf(uVar12));
       uVar13 = __fb(__asf(uStack_3c) / __asf(uVar13));
       uVar13 = __fb(__asf(uVar6) * __asf(uVar13));
-      uStack_2c = stub_func_0x01884ef8(uVar8,uVar13);
+      uStack_2c = __fb(__asf(uVar8) - __asf(uVar13));
       uVar13 = __fb(__asf(__fldd((uintptr_t)__b_p1, (6) * 4)) * __asf(uRam00d649a8));
       uVar13 = __fb(__asf(uVar13) + __asf(uRam00d649a8));
       uStack_30 = __fb(__asf(uVar7) + __asf(uVar13));
@@ -985,7 +985,7 @@ LAB_00d64aee:
     iVar9 = (__asf(__v_f1) > __asf(0));
     if (iVar9 == 0) {
       uVar13 = __db((double)__asf(__v_f1));
-      stub_func_0x0188441c((int)uVar13,(int)((uint64_t)uVar13 >> 0x20),uRam00d64c10,uRam00d64c14);
+      __db(__asd((uint64_t)CONCAT44((int)((uint64_t)uVar13 >> 0x20), (int)uVar13)) - __asd((uint64_t)CONCAT44(uRam00d64c14, uRam00d64c10)));
       uVar6 = __aeabi_d2iz();
       stub_func_0x00642448(auStack_8c,iRam00d64c64 + 0xd64bd6,uVar6);
       if (*(char *)((int)((uintptr_t)this) + iRam00d64c68) == '\0') {
@@ -1135,7 +1135,7 @@ void ClientLiving::getSoundPitch() {
 
   uVar1 = GenRandomFloat();
   uVar2 = GenRandomFloat();
-  uVar1 = stub_func_0x01884ef8(uVar1,uVar2);
+  uVar1 = __fb(__asf(uVar1) - __asf(uVar2));
   uVar1 = __fb(__asf(uVar1) * __asf(uRam00d63510));
   __fb(__asf(uVar1) + __asf(0x3f800000));
   return;
@@ -1561,7 +1561,7 @@ bool ClientLiving::isActorInLookDir(uintptr_t p1, float f2, bool b3) {
   uVar2 = __fb(__asf(uVar2) * __asf(uStack_2c));
   uVar10 = __fb(__asf(uVar10) + __asf(uVar2));
   uVar2 = __fb(__asf(__v_f2) / __asf(uVar6));
-  uVar2 = stub_func_0x01884ef8(0x3f800000,uVar2);
+  uVar2 = __fb(__asf(0x3f800000) - __asf(uVar2));
   iVar3 = (__asf(uVar2) < __asf(0));
   if (iVar3 != 0) {
     uVar2 = 0;
@@ -1908,7 +1908,7 @@ uint32_t ClientLiving::getMineBlockTicks(int n1, int n2, int n3, uintptr_t p4) {
         uVar6 = __fb(__asf(uVar7) * __asf(uVar6));
         uVar3 = __fb(__asf(uVar3) / __asf(uVar6));
         uVar6 = stub_LivingAttrib_getActorAttValueWithStatus(*(uint32_t *)(iVar1 + 0xb0), uRam00d6460c, 0x3f800000);
-        uVar6 = stub_func_0x01884ef8(0x3f800000,uVar6);
+        uVar6 = __fb(__asf(0x3f800000) - __asf(uVar6));
         uVar3 = __fb(__asf(uVar6) * __asf(uVar3));
         iVar1 = (__asf(uVar3) < __asf(0x3f800000));
         if (iVar1 != 0) {

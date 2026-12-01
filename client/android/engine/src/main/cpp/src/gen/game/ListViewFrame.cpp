@@ -109,8 +109,6 @@ static uint32_t uRam00f29528 = 0;
 static uint32_t uRam00f2952c = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_GetCursorPosY(...) { return 0; }
-static inline intptr_t stub___asf(...) { return 0; }
-static inline intptr_t stub___fb(...) { return 0; }
 static inline intptr_t stub_stub_FrameManager_FindUIObjectOnPoint_2(...) { return 0; }
 static inline intptr_t stub_stub_Frame_PostInit(...) { return 0; }
 static inline intptr_t stub_stub_LayoutDim_LayoutDim_3(...) { return 0; }
@@ -402,11 +400,11 @@ uint ListViewFrame::__indexFromOffset(LayoutDim v1)
           uVar7 = *(uint32_t *)(uVar4 * 4 + iVar5);
           uVar6 = *(uint32_t *)((uVar4 + 1) * 4 + iVar5);
         }
-        iVar5 = (stub___asf(uVar7) <= stub___asf(uVar3));
-        if ((iVar5 != 0) && (iVar5 = (stub___asf(uVar6) >= stub___asf(uVar3)), iVar5 != 0)) {
+        iVar5 = (ui01_asf(uVar7) <= ui01_asf(uVar3));
+        if ((iVar5 != 0) && (iVar5 = (ui01_asf(uVar6) >= ui01_asf(uVar3)), iVar5 != 0)) {
           return (uint)((int)~uVar4 >> 0x1f & uVar4);
         }
-        iVar5 = (stub___asf(uVar7) > stub___asf(uVar3));
+        iVar5 = (ui01_asf(uVar7) > ui01_asf(uVar3));
         if (iVar5 == 0) break;
         iVar1 = uVar4 - 1;
         if (iVar1 < iVar2) goto LAB_00f2911c;
@@ -930,17 +928,17 @@ void ListViewFrame::scrollTo(int n1)
     if (iVar3 < n1) {
       iVar3 = n1;
     }
-    uVar1 = stub___fb((float)(int32_t)ui01_w32(iVar3));
+    uVar1 = ui01_fb((float)(int32_t)ui01_w32(iVar3));
   }
   else {
     uVar1 = 0;
     iVar3 = 0;
   }
   uVar1 = ui01_fb(ui01_asf(uVar1) - ui01_asf((*(uint32_t *)((char *)this + 0x190))));
-  uVar1 = stub___fb(ui01_asf(uVar1) * ui01_asf(0x3f000000));
-  iVar2 = (stub___asf(uVar1) < stub___asf(uRam00f29528));
+  uVar1 = ui01_fb(ui01_asf(uVar1) * ui01_asf(0x3f000000));
+  iVar2 = (ui01_asf(uVar1) < ui01_asf(uRam00f29528));
   if (iVar2 == 0) {
-    iVar2 = (stub___asf(uVar1) > stub___asf(uRam00f2952c));
+    iVar2 = (ui01_asf(uVar1) > ui01_asf(uRam00f2952c));
     if (iVar2 != 0) {
       uVar1 = uRam00f2952c;
     }
@@ -965,12 +963,12 @@ void ListViewFrame::scrollToBottom()
   uVar3 = iVar1 - (*(int32_t *)((char *)this + 0x1a0));
   uVar4 = uVar3 + 1;
   uVar4 = uVar4 & (int)(uVar3 | uVar4) >> 0x1f;
-  uVar2 = stub___fb((float)(int32_t)ui01_w32(uVar4));
+  uVar2 = ui01_fb((float)(int32_t)ui01_w32(uVar4));
   uVar2 = ui01_fb(ui01_asf(uVar2) - ui01_asf((*(uint32_t *)((char *)this + 0x190))));
-  uVar2 = stub___fb(ui01_asf(uVar2) * ui01_asf(0x3f000000));
-  iVar1 = (stub___asf(uVar2) < stub___asf(uRam00f294b4));
+  uVar2 = ui01_fb(ui01_asf(uVar2) * ui01_asf(0x3f000000));
+  iVar1 = (ui01_asf(uVar2) < ui01_asf(uRam00f294b4));
   if (iVar1 == 0) {
-    iVar1 = (stub___asf(uVar2) > stub___asf(uRam00f294b8));
+    iVar1 = (ui01_asf(uVar2) > ui01_asf(uRam00f294b8));
     if (iVar1 != 0) {
       uVar2 = uRam00f294b8;
     }
@@ -996,10 +994,10 @@ void ListViewFrame::scrollToTop()
   iVar1 = stub_GetCursorPosY();
   if (iVar1 != 0) {
     uVar2 = ui01_fb(ui01_asf(0x3f800000) - ui01_asf((*(uint32_t *)((char *)this + 0x190))));
-    uVar2 = stub___fb(ui01_asf(uVar2) * ui01_asf(0x3f000000));
-    iVar1 = (stub___asf(uVar2) < stub___asf(uRam00f29448));
+    uVar2 = ui01_fb(ui01_asf(uVar2) * ui01_asf(0x3f000000));
+    iVar1 = (ui01_asf(uVar2) < ui01_asf(uRam00f29448));
     if (iVar1 == 0) {
-      iVar1 = (stub___asf(uVar2) > stub___asf(uRam00f2944c));
+      iVar1 = (ui01_asf(uVar2) > ui01_asf(uRam00f2944c));
       if (iVar1 != 0) {
         uVar2 = uRam00f2944c;
       }

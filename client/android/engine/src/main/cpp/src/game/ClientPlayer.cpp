@@ -790,7 +790,7 @@ void ClientPlayer::onPickupItem(undefined4 param_2)
   stub_EffectManager_playPickItemEffect(uVar1,param_1,param_2,0);
   uVar1 = GenRandomFloat();
   uVar2 = GenRandomFloat();
-  uVar1 = func_0x01884ef8(uVar1,uVar2);
+  uVar1 = __fb(__asf(uVar1) - __asf(uVar2));
   uVar1 = __aeabi_fmul(uVar1,uRam009396d0);
   uVar1 = __aeabi_fadd(uVar1,0x3f800000);
   uVar1 = __aeabi_fadd(uVar1,uVar1);
@@ -1403,7 +1403,7 @@ void ClientPlayer::closeEditActorModel(undefined4 param_2, undefined4 param_3)
     stub_CustomModelMgr_closeEditActorModel(iVar2,param_1,param_2,aiStack_24,BASE->f_0228,
                BASE->f_022c,BASE->f_0230);
     if ((aiStack_24[0] + -0xc != *(int *)(iVar1 + iRam0093a79c)) &&
-       (iVar1 = func_0x018858cc(aiStack_24[0] + -4,0xffffffff), iVar1 < 1)) {
+       (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_24[0] + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
       func_0x01871148(aiStack_24[0] + -0xc,auStack_28);
     }
     iVar1 = (**(code **)(intptr_t)(**(int **)((char *)param_1 + 0x90) + 8))();
@@ -1435,11 +1435,11 @@ void ClientPlayer::closeFullyCustomModelUI(undefined4 param_2, undefined4 param_
                &iStack_24);
     iVar1 = *(int *)(iVar2 + iRam0093a8a0);
     if ((iStack_24 + -0xc != iVar1) &&
-       (iVar2 = func_0x018858cc(iStack_24 + -4,0xffffffff), iVar2 < 1)) {
+       (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_24 + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
       func_0x01871148(iStack_24 + -0xc,auStack_2c);
     }
     if ((iStack_28 + -0xc != iVar1) &&
-       (iVar1 = func_0x018858cc(iStack_28 + -4,0xffffffff), iVar1 < 1)) {
+       (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_28 + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
       func_0x01871148(iStack_28 + -0xc,&iStack_24);
     }
     iVar1 = (**(code **)(intptr_t)(**(int **)((char *)param_1 + 0x90) + 8))();
@@ -1462,7 +1462,7 @@ void ClientPlayer::walkUp(undefined4 param_2, undefined4 param_3, undefined4 par
   func_0x01871e10(&iStack_1c,param_5);
   stub_MotionControl_pushback_walkUp((char *)param_1 + iRam0093a918,param_2,param_3,param_4,&iStack_1c);
   if ((iStack_1c + -0xc != *(int *)(uintptr_t)(iRam0093a91c + 0x93a8d8)) &&
-     (iVar1 = func_0x018858cc(iStack_1c + -4,0xffffffff), iVar1 < 1)) {
+     (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_1c + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     func_0x01871148(iStack_1c + -0xc,auStack_20);
   }
   return;
@@ -1480,7 +1480,7 @@ void ClientPlayer::walkAlongY(undefined4 param_2, undefined4 param_3, undefined4
   func_0x01871e10(&iStack_1c,param_5);
   stub_MotionControl_pushback_walkAlongY((char *)param_1 + iRam0093a998,param_2,param_3,param_4,&iStack_1c);
   if ((iStack_1c + -0xc != *(int *)(uintptr_t)(iRam0093a99c + 0x93a958)) &&
-     (iVar1 = func_0x018858cc(iStack_1c + -4,0xffffffff), iVar1 < 1)) {
+     (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_1c + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     func_0x01871148(iStack_1c + -0xc,auStack_20);
   }
   return;
@@ -1498,7 +1498,7 @@ void ClientPlayer::walkRight(undefined4 param_2, undefined4 param_3, undefined4 
   func_0x01871e10(&iStack_1c,param_5);
   stub_MotionControl_pushback_walkRight((char *)param_1 + iRam0093aa18,param_2,param_3,param_4,&iStack_1c);
   if ((iStack_1c + -0xc != *(int *)(uintptr_t)(iRam0093aa1c + 0x93a9d8)) &&
-     (iVar1 = func_0x018858cc(iStack_1c + -4,0xffffffff), iVar1 < 1)) {
+     (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_1c + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     func_0x01871148(iStack_1c + -0xc,auStack_20);
   }
   return;
@@ -1554,7 +1554,7 @@ void ClientPlayer::onMotionCtrlOver(uintptr_t p1)
       stub_jsonxx_Array_import(iVar5,auStack_40);
       stub_jsonxx_Value_reset(auStack_40);
       if (iStack_64 + -0xc != iVar6) {
-        iVar3 = func_0x018858cc(iStack_64 + -4,0xffffffff);
+        iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_64 + -4),-1,__ATOMIC_SEQ_CST);
         if (iVar3 < 1) {
           func_0x01871148(iStack_64 + -0xc,auStack_30);
         }
@@ -1592,7 +1592,7 @@ void ClientPlayer::onMotionCtrlOver(uintptr_t p1)
       stub_jsonxx_Array_import(iVar5,auStack_40);
       stub_jsonxx_Value_reset(auStack_40);
       if (iStack_64 + -0xc != iVar6) {
-        iVar3 = func_0x018858cc(iStack_64 + -4,0xffffffff);
+        iVar3 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_64 + -4),-1,__ATOMIC_SEQ_CST);
         if (iVar3 < 1) {
           func_0x01871148(iStack_64 + -0xc,auStack_30);
         }
@@ -1611,7 +1611,7 @@ void ClientPlayer::onMotionCtrlOver(uintptr_t p1)
       (*pcVar7)(piVar2,uVar4,aiStack_60[0],*(undefined4 *)(iVar1 + 0x40));
     }
     if (aiStack_60[0] + -0xc != iVar6) {
-      iVar6 = func_0x018858cc(aiStack_60[0] + -4,0xffffffff);
+      iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_60[0] + -4),-1,__ATOMIC_SEQ_CST);
       if (iVar6 < 1) {
         func_0x01871148(aiStack_60[0] + -0xc,auStack_30);
       }
@@ -2068,7 +2068,7 @@ void ClientPlayer::obstructActorsCollision(ClientPlayer *param_2)
     uVar2 = __aeabi_i2f(iVar5);
     __aeabi_i2f(iVar6 * iVar6 + iVar5 * iVar5);
     uVar3 = func_0x00642544();
-    uVar4 = func_0x01884ef8(uRam0093bb70,uVar3);
+    uVar4 = __fb(__asf(uRam0093bb70) - __asf(uVar3));
     iVar5 = __aeabi_fcmpgt(uVar3,uRam0093bb74);
     if (iVar5 != 0) {
       uVar1 = __aeabi_fdiv(uVar1,uVar3);
@@ -3601,7 +3601,7 @@ int ClientPlayer::gainItems(int param_2, int param_3, int param_4)
       *(undefined4 *)(iVar5 + 0x84) = uVar1;
       uVar1 = GenRandomFloat();
       uVar3 = GenRandomFloat();
-      uVar1 = func_0x01884ef8(uVar1,uVar3);
+      uVar1 = __fb(__asf(uVar1) - __asf(uVar3));
       uVar1 = __aeabi_fmul(uVar1,uRam0093dd38);
       uVar1 = __aeabi_fadd(*(undefined4 *)(iVar5 + 0x80),uVar1);
       *(undefined4 *)(iVar5 + 0x80) = uVar1;
@@ -5014,7 +5014,7 @@ LAB_0093fab0:
       func_0x01870a48(iVar3,&piStack_e0);
       piVar6 = piStack_e0 + -3;
       if ((piVar6 != *(int **)(iVar8 + iRam0093fc94)) &&
-         (iVar2 = func_0x018858cc(piStack_e0 + -1,0xffffffff), iVar2 < 1)) {
+         (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(piStack_e0 + -1),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
         func_0x01871148(piVar6,&iStack_e4);
       }
     }
@@ -5033,7 +5033,7 @@ LAB_0093fab0:
     func_0x01871f40(piVar10,iVar3,0,uVar1);
     func_0x01870a48(&piStack_e0,piVar10);
     if (((int *)(intptr_t)(iStack_e8 + -0xc) != piVar6) &&
-       (iVar4 = func_0x018858cc(iStack_e8 + -4,0xffffffff), iVar4 < 1)) {
+       (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_e8 + -4),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
       func_0x01871148((int *)(intptr_t)(iStack_e8 + -0xc),&iStack_e4);
     }
     iVar4 = this->getUin();
@@ -5046,7 +5046,7 @@ LAB_0093fab0:
         iVar2 = func_0x006423b8(iStack_e4);
         bVar9 = iVar2 == 0;
       }
-      if ((piVar7 != piVar6) && (iVar2 = func_0x018858cc(iStack_e4 + -4,0xffffffff), iVar2 < 1)) {
+      if ((piVar7 != piVar6) && (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_e4 + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
         func_0x01871148(piVar7,piVar10);
       }
       if (!bVar9) {
@@ -5057,7 +5057,7 @@ LAB_0093fab0:
       }
     }
     piVar10 = piStack_e0 + -3;
-    if ((piVar10 == piVar6) || (iVar2 = func_0x018858cc(piStack_e0 + -1,0xffffffff), 0 < iVar2)) {
+    if ((piVar10 == piVar6) || (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(piStack_e0 + -1),-1,__ATOMIC_SEQ_CST), 0 < iVar2)) {
       uVar1 = 0;
     }
     else {
@@ -5070,8 +5070,7 @@ LAB_0093f9e6:
   aiStack_dc[0] = *(int *)(iVar8 + iRam0093fc98) + 0xc;
   aiStack_dc[1] = *(int *)(iVar8 + iRam0093fc9c) + 8;
   if (((int *)(iStack_b4 + -0xc) != piVar6) &&
-     (iVar2 = func_0x018858cc(iStack_b4 + -4,0xffffffff,aiStack_dc[0],iStack_b4,
-                              *(int *)(iVar8 + iRam0093fc9c)), iVar2 < 1)) {
+     (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_b4 + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
     func_0x01871148((int *)(iStack_b4 + -0xc),&piStack_e0);
   }
   aiStack_dc[1] = *(int *)(iVar8 + iRam0093fca0) + 8;
@@ -5152,7 +5151,7 @@ void ClientPlayer::parsePlayerBaseModelID(int *param_2, undefined4 param_3, unde
     func_0x01870a48(param_3,aiStack_24);
     iVar3 = *(int *)(uintptr_t)(iRam0094029c + 0x940204);
     iVar4 = aiStack_24[0] + -0xc;
-    if ((iVar4 != iVar3) && (iVar2 = func_0x018858cc(aiStack_24[0] + -4,0xffffffff), iVar2 < 1)) {
+    if ((iVar4 != iVar3) && (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_24[0] + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
       func_0x01871148(iVar4,auStack_28);
     }
     if (*(uint *)(intptr_t)(*param_2 + -0xc) < iVar1 + 1U) {
@@ -5171,7 +5170,7 @@ LAB_00940294:
     func_0x01871f40(aiStack_24,param_2,iVar1 + 1U,0xffffffff);
     func_0x01870a48(param_4,aiStack_24);
     if ((aiStack_24[0] + -0xc != iVar3) &&
-       (iVar1 = func_0x018858cc(aiStack_24[0] + -4,0xffffffff), iVar1 < 1)) {
+       (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_24[0] + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
       func_0x01871148(aiStack_24[0] + -0xc,auStack_28);
     }
   }
@@ -6020,7 +6019,7 @@ LAB_00941f1e:
   iVar16 = *(int *)(iVar18 + iRam00941ab4);
   iVar21 = iVar20 + -0xc;
   *(int *)((uintptr_t)aiStack_7ffffffc + iVar9 + 0x7ffffff8) = iVar16;
-  if ((iVar21 != iVar16) && (iVar20 = func_0x018858cc(iVar20 + -4,0xffffffff), iVar20 < 1)) {
+  if ((iVar21 != iVar16) && (iVar20 = __atomic_fetch_add((int32_t *)(uintptr_t)(iVar20 + -4),-1,__ATOMIC_SEQ_CST), iVar20 < 1)) {
     func_0x01871148(iVar21,&uStack000000dc + iVar9);
   }
   stub_m_ChangeNameObjHeight(param_1);
@@ -6114,7 +6113,7 @@ LAB_009418e0:
       stub_ActorBody_initCustomActor(iVar20,0,&param_12 + iVar9,0x3f800000);
       iVar20 = *(int *)(&param_12 + iVar9) + -0xc;
       if ((iVar20 != *(int *)((uintptr_t)aiStack_7ffffffc + iVar9 + 0x7ffffff8)) &&
-         (iVar16 = func_0x018858cc(*(int *)(&param_12 + iVar9) + -4,0xffffffff), iVar16 < 1)) {
+         (iVar16 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(&param_12 + iVar9) + -4),-1,__ATOMIC_SEQ_CST), iVar16 < 1)) {
         func_0x01871148(iVar20,&uStack000000dc + iVar9);
       }
     }
@@ -6126,7 +6125,7 @@ LAB_009418e0:
       stub_ActorBody_initFullyCustomActor(iVar20,0,0,&uStack000000dc + iVar9);
       iVar20 = *(int *)(&uStack000000dc + iVar9) + -0xc;
       if ((iVar20 != *(int *)((uintptr_t)aiStack_7ffffffc + iVar9 + 0x7ffffff8)) &&
-         (iVar16 = func_0x018858cc(*(int *)(&uStack000000dc + iVar9) + -4,0xffffffff), iVar16 < 1))
+         (iVar16 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(&uStack000000dc + iVar9) + -4),-1,__ATOMIC_SEQ_CST), iVar16 < 1))
       {
         func_0x01871148(iVar20,&param_12 + iVar9);
       }
@@ -6245,7 +6244,7 @@ LAB_0094191a:
   *(int *)(&param_16 + iVar9) = iVar16 + 8;
   iVar16 = *(int *)(&uStack00000050 + iVar9) + -0xc;
   if ((iVar16 != iVar20) &&
-     (iVar20 = func_0x018858cc(*(int *)(&uStack00000050 + iVar9) + -4,0xffffffff), iVar20 < 1)) {
+     (iVar20 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)(&uStack00000050 + iVar9) + -4),-1,__ATOMIC_SEQ_CST), iVar20 < 1)) {
     func_0x01871148(iVar16,&uStack000000dc + iVar9);
   }
   iVar20 = *(int *)(iVar18 + iRam009416ec);
@@ -6408,11 +6407,11 @@ byte ClientPlayer::isHaveRoleFile(undefined4 param_1, undefined4 param_2, undefi
   bVar1 = stub_FileAutoClose_isNull(auStack_11c);
   stub_FileAutoClose_dtorFileAutoClose(auStack_11c);
   iVar4 = iStack_120 + -0xc;
-  if ((iVar4 != iVar3) && (iVar2 = func_0x018858cc(iStack_120 + -4,0xffffffff), iVar2 < 1)) {
+  if ((iVar4 != iVar3) && (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_120 + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
     func_0x01871148(iVar4,auStack_128);
   }
   if ((iStack_124 + -0xc != iVar3) &&
-     (iVar4 = func_0x018858cc(iStack_124 + -4,0xffffffff), iVar4 < 1)) {
+     (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_124 + -4),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
     func_0x01871148(iStack_124 + -0xc,&iStack_120);
   }
   return bVar1 ^ 1;
@@ -6693,7 +6692,7 @@ void ClientPlayer::throwItem(intptr_t param_2)
       *(undefined4 *)(iVar6 + 0x84) = uVar2;
       uVar2 = GenRandomFloat();
       uVar3 = GenRandomFloat();
-      uVar2 = func_0x01884ef8(uVar2,uVar3);
+      uVar2 = __fb(__asf(uVar2) - __asf(uVar3));
       uVar2 = __aeabi_fmul(uVar2,uRam00942ad8);
       uVar2 = __aeabi_fadd(*(undefined4 *)(iVar6 + 0x80),uVar2);
       *(undefined4 *)(iVar6 + 0x80) = uVar2;
@@ -7783,7 +7782,7 @@ undefined4 ClientPlayer::updatePackGiftItemChange(undefined4 param_2,int param_3
       *(undefined4 *)(iVar3 + 0x84) = uVar1;
       uVar1 = GenRandomFloat();
       uVar8 = GenRandomFloat();
-      uVar1 = func_0x01884ef8(uVar1,uVar8);
+      uVar1 = __fb(__asf(uVar1) - __asf(uVar8));
       uVar1 = __aeabi_fmul(uVar1,uRam0094431c);
       uVar1 = __aeabi_fadd(*(undefined4 *)(iVar3 + 0x80),uVar1);
       *(undefined4 *)(iVar3 + 0x80) = uVar1;
@@ -9078,7 +9077,7 @@ undefined4 ClientPlayer::getAimPos(undefined4 *param_2, undefined4 *param_3, und
       }
       iVar5 = __aeabi_fcmpeq(uVar3,0);
       if (iVar5 == 0) {
-        uVar14 = func_0x01884ef8(uVar18,uVar4);
+        uVar14 = __fb(__asf(uVar18) - __asf(uVar4));
         uVar14 = __aeabi_fdiv(uVar14,uVar3);
         iVar5 = __aeabi_fcmpge(uVar14,0);
         if (iVar5 == 0) goto LAB_00945df6;
@@ -9096,7 +9095,7 @@ undefined4 ClientPlayer::getAimPos(undefined4 *param_2, undefined4 *param_3, und
 LAB_00945df6:
         iVar5 = __aeabi_fcmpeq(uVar7,0);
         if (iVar5 == 0) {
-          uVar18 = func_0x01884ef8(uStack_170,uVar2);
+          uVar18 = __fb(__asf(uStack_170) - __asf(uVar2));
           uVar14 = __aeabi_fdiv(uVar18,uVar7);
           iVar5 = __aeabi_fcmpge(uVar14,0);
           if (iVar5 != 0) {
@@ -9114,7 +9113,7 @@ LAB_00945df6:
         }
         iVar5 = __aeabi_fcmpeq(uVar1,0);
         if (iVar5 == 0) {
-          uVar6 = func_0x01884ef8(uStack_16c,uVar6);
+          uVar6 = __fb(__asf(uStack_16c) - __asf(uVar6));
           uVar6 = __aeabi_fdiv(uVar6,uVar1);
           iVar5 = __aeabi_fcmpge(uVar6,0);
           if (iVar5 != 0) {
@@ -9762,7 +9761,7 @@ LAB_0094870c:
   iVar3 = 0;
 LAB_009482d0:
   if ((iStack_148 + -0xc != *(int *)(iVar11 + iRam009483f8)) &&
-     (iVar11 = func_0x018858cc(iStack_148 + -4,0xffffffff), iVar11 < 1)) {
+     (iVar11 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_148 + -4),-1,__ATOMIC_SEQ_CST), iVar11 < 1)) {
     func_0x01871148(iStack_148 + -0xc,auStack_14c);
   }
   return iVar3;
@@ -10253,7 +10252,7 @@ LAB_0094c82a:
     iVar3 = __aeabi_fcmpgt(iVar6,0);
     if (iVar3 != 0) {
       iVar3 = *piVar2;
-      uVar8 = func_0x01884ef8(iVar6,piVar2[2]);
+      uVar8 = __fb(__asf(iVar6) - __asf(piVar2[2]));
       (**(code **)(iVar3 + 0x28))(piVar2,uVar8);
     }
     if (0 < piVar5[4]) {
@@ -10470,13 +10469,13 @@ LAB_0094ce4e:
       if (iVar8 == 0) goto LAB_0094ce4e;
       uVar6 = __aeabi_fmul(uVar4,uVar9);
       uVar7 = __aeabi_fmul(uVar5,uVar13);
-      uVar6 = func_0x01884ef8(uVar6,uVar7);
+      uVar6 = __fb(__asf(uVar6) - __asf(uVar7));
       uVar5 = __aeabi_fmul(uVar5,uVar15);
       uVar7 = __aeabi_fmul(uVar3,uVar9);
-      uVar5 = func_0x01884ef8(uVar5,uVar7);
+      uVar5 = __fb(__asf(uVar5) - __asf(uVar7));
       uVar3 = __aeabi_fmul(uVar3,uVar13);
       uVar4 = __aeabi_fmul(uVar4,uVar15);
-      uVar3 = func_0x01884ef8(uVar3,uVar4);
+      uVar3 = __fb(__asf(uVar3) - __asf(uVar4));
       uVar4 = __aeabi_i2f(param_5 * param_5);
       uVar6 = __aeabi_fmul(uVar6,uVar6);
       uVar5 = __aeabi_fmul(uVar5,uVar5);
@@ -10900,13 +10899,13 @@ LAB_0094f5e8:
           if (iVar1 != 0) {
             uVar13 = __aeabi_fmul(iVar18,uVar11);
             uVar14 = __aeabi_fmul(iVar17,uVar12);
-            uVar13 = func_0x01884ef8(uVar13,uVar14);
+            uVar13 = __fb(__asf(uVar13) - __asf(uVar14));
             uVar12 = __aeabi_fmul(iVar3,uVar12);
             uVar14 = __aeabi_fmul(iVar18,uVar10);
-            uVar12 = func_0x01884ef8(uVar12,uVar14);
+            uVar12 = __fb(__asf(uVar12) - __asf(uVar14));
             uVar10 = __aeabi_fmul(iVar17,uVar10);
             uVar11 = __aeabi_fmul(iVar3,uVar11);
-            uVar10 = func_0x01884ef8(uVar10,uVar11);
+            uVar10 = __fb(__asf(uVar10) - __asf(uVar11));
             uVar11 = __aeabi_fmul(uVar5);
             uVar13 = __aeabi_fmul(uVar13,uVar13);
             uVar12 = __aeabi_fmul(uVar12,uVar12);
@@ -11059,13 +11058,13 @@ ClientPlayer::~ClientPlayer(void)
   }
   iVar7 = *(int *)(uintptr_t)(iRam00952c4c + 0x9529f8);
   iVar1 = SELF->f_0378 + -0xc;
-  if ((iVar1 != iVar7) && (iVar4 = func_0x018858cc(SELF->f_0378 + -4,0xffffffff), iVar4 < 1)) {
+  if ((iVar1 != iVar7) && (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(SELF->f_0378 + -4),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
     func_0x01871148(iVar1,auStack_24);
   }
   stub_PlayerStateManager_dtorPlayerStateManager(param_1 + 0x16e);
   stub_MotionControl_dtorMotionControl((int)(long)param_1 + iRam00952c50);
   iVar1 = SELF->f_02f8 + -0xc;
-  if ((iVar1 != iVar7) && (iVar4 = func_0x018858cc(SELF->f_02f8 + -4,0xffffffff), iVar4 < 1)) {
+  if ((iVar1 != iVar7) && (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(SELF->f_02f8 + -4),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
     func_0x01871148(iVar1,auStack_24);
   }
   iVar1 = iRam00952c54;
@@ -11091,11 +11090,11 @@ ClientPlayer::~ClientPlayer(void)
   }
   iVar1 = *(int *)((uintptr_t)param_1 + iRam00952c58) + -0xc;
   if ((iVar1 != iVar7) &&
-     (iVar4 = func_0x018858cc(*(int *)((uintptr_t)param_1 + iRam00952c58) + -4,0xffffffff), iVar4 < 1)) {
+     (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(*(int *)((uintptr_t)param_1 + iRam00952c58) + -4),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
     func_0x01871148(iVar1,auStack_24);
   }
   iVar1 = SELF->f_02a0 + -0xc;
-  if ((iVar1 != iVar7) && (iVar4 = func_0x018858cc(SELF->f_02a0 + -4,0xffffffff), iVar4 < 1)) {
+  if ((iVar1 != iVar7) && (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(SELF->f_02a0 + -4),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
     func_0x01871148(iVar1,auStack_24);
   }
   SELF->f_021c = 0;
@@ -11117,30 +11116,30 @@ ClientPlayer::~ClientPlayer(void)
     stub_operator_delete();
   }
   iVar1 = SELF->f_00ec + -0xc;
-  if ((iVar1 != iVar7) && (iVar4 = func_0x018858cc(SELF->f_00ec + -4,0xffffffff), iVar4 < 1)) {
+  if ((iVar1 != iVar7) && (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(SELF->f_00ec + -4),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
     func_0x01871148(iVar1,auStack_24);
   }
   iVar1 = SELF->f_00e0 + -0xc;
-  if ((iVar1 != iVar7) && (iVar4 = func_0x018858cc(SELF->f_00e0 + -4,0xffffffff), iVar4 < 1)) {
+  if ((iVar1 != iVar7) && (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(SELF->f_00e0 + -4),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
     func_0x01871148(iVar1,auStack_24);
   }
   if (SELF->f_00d4 != 0) {
     stub_operator_delete();
   }
   iVar1 = SELF->f_00d0 + -0xc;
-  if ((iVar1 != iVar7) && (iVar4 = func_0x018858cc(SELF->f_00d0 + -4,0xffffffff), iVar4 < 1)) {
+  if ((iVar1 != iVar7) && (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(SELF->f_00d0 + -4),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
     func_0x01871148(iVar1,auStack_24);
   }
   iVar1 = SELF->f_00cc + -0xc;
-  if ((iVar1 != iVar7) && (iVar4 = func_0x018858cc(SELF->f_00cc + -4,0xffffffff), iVar4 < 1)) {
+  if ((iVar1 != iVar7) && (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(SELF->f_00cc + -4),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
     func_0x01871148(iVar1,auStack_24);
   }
   iVar1 = SELF->f_00c8 + -0xc;
-  if ((iVar1 != iVar7) && (iVar4 = func_0x018858cc(SELF->f_00c8 + -4,0xffffffff), iVar4 < 1)) {
+  if ((iVar1 != iVar7) && (iVar4 = __atomic_fetch_add((int32_t *)(uintptr_t)(SELF->f_00c8 + -4),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
     func_0x01871148(iVar1,auStack_24);
   }
   iVar1 = SELF->f_00c4 + -0xc;
-  if ((iVar1 != iVar7) && (iVar7 = func_0x018858cc(SELF->f_00c4 + -4,0xffffffff), iVar7 < 1)) {
+  if ((iVar1 != iVar7) && (iVar7 = __atomic_fetch_add((int32_t *)(uintptr_t)(SELF->f_00c4 + -4),-1,__ATOMIC_SEQ_CST), iVar7 < 1)) {
     func_0x01871148(iVar1,auStack_24);
   }
   if (SELF->f_00b0 != 0) {
@@ -11736,7 +11735,7 @@ void ClientPlayer::openFullyCustomModelUI(int *param_2)
           func_0x018722e4(aiStack_1c,iRam00953ce8 + 0x953c70,auStack_24);
           uVar2 = stub_FullyCustomModelMgr_isEdited(iVar1,aiStack_1c);
           if ((aiStack_1c[0] + -0xc != *(int *)(iVar3 + iRam00953cec)) &&
-             (iVar1 = func_0x018858cc(aiStack_1c[0] + -4,0xffffffff), iVar1 < 1)) {
+             (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_1c[0] + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
             func_0x01871148(aiStack_1c[0] + -0xc,auStack_20);
           }
         }
@@ -13273,7 +13272,7 @@ void ClientPlayer::rangeAttackWithPower(int param_2, float param_3)
     if (param_2 == iRam00958878) {
       iVar12 = BASE->f_00a8;
       iVar7 = BASE->f_0090;
-      uVar1 = func_0x01884ef8(*(undefined4 *)(iVar12 + 0xc),uRam00958980);
+      uVar1 = __fb(__asf(*(undefined4 *)(iVar12 + 0xc)) - __asf(uRam00958980));
       uVar6 = *(undefined4 *)(iVar12 + 0x10);
       (**(code **)(intptr_t)(*param_1 + 0xd4))(&uStack_58,param_1);
       stub_ProjectileFactory_throwItemByActorSpecifyTransform(iVar7,param_1,uVar1,uVar6,uStack_58,uStack_54,uStack_50,uStack_6c,iVar3,bVar13,
@@ -13511,7 +13510,7 @@ void ClientPlayer::usePackingFCMItem(int *param_1, undefined4 param_2)
           func_0x01871e10(aiStack_3c,(int)(long)uVar7 + 0xec);
           uVar1 = stub_PackingFullyCustomModelMgr_packingFcmItem_OnUse(iVar5,param_1,iVar4,aiStack_3c);
           if ((aiStack_3c[0] + -0xc != *(int *)(iVar6 + iRam00958df0)) &&
-             (iVar6 = func_0x018858cc(aiStack_3c[0] + -4,0xffffffff), iVar6 < 1)) {
+             (iVar6 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_3c[0] + -4),-1,__ATOMIC_SEQ_CST), iVar6 < 1)) {
             func_0x01871148(aiStack_3c[0] + -0xc,auStack_40);
           }
           iVar6 = this->hasUIControl();
@@ -13764,7 +13763,7 @@ undefined4 ClientPlayer::openContainer(int *param_2)
       }
       func_0x01871e84(piStack_54,&iStack_7c);
       if ((iStack_7c + -0xc != iVar2) &&
-         (iVar2 = func_0x018858cc(iStack_7c + -4,0xffffffff), iVar2 < 1)) {
+         (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_7c + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
         func_0x01871148(iStack_7c + -0xc,auStack_80);
       }
     }
@@ -14447,7 +14446,7 @@ void ClientPlayer::setNickName(uintptr_t p1, uintptr_t p2, uintptr_t p3)
   func_0x018722e4(&iStack_14,param_2,auStack_1c);
   func_0x01870a48((char *)param_1 + 0x364,&iStack_14);
   if ((iStack_14 + -0xc != *(int *)(uintptr_t)(iRam0095a86c + 0x95a832)) &&
-     (iVar1 = func_0x018858cc(iStack_14 + -4,0xffffffff), iVar1 < 1)) {
+     (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_14 + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     func_0x01871148(iStack_14 + -0xc,auStack_18);
   }
   return;
@@ -14681,11 +14680,11 @@ int ClientPlayer::gainItemsByIndex(int param_2, int param_3, int param_4, bool p
       if (iVar1 == 0) {
         iVar8 = *(int *)(iVar8 + iRam0095b254);
         if ((iStack_c0 + -0xc != iVar8) &&
-           (iVar1 = func_0x018858cc(iStack_c0 + -4,0xffffffff), iVar1 < 1)) {
+           (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_c0 + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
           func_0x01871148(iStack_c0 + -0xc,&uStack_104);
         }
         if ((iStack_c4 + -0xc != iVar8) &&
-           (iVar8 = func_0x018858cc(iStack_c4 + -4,0xffffffff), iVar8 < 1)) {
+           (iVar8 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_c4 + -4),-1,__ATOMIC_SEQ_CST), iVar8 < 1)) {
           func_0x01871148(iStack_c4 + -0xc,&uStack_104);
           return iVar7;
         }
@@ -14719,17 +14718,17 @@ int ClientPlayer::gainItemsByIndex(int param_2, int param_3, int param_4, bool p
         *(undefined4 *)(iVar1 + 0x84) = uVar6;
         uVar6 = GenRandomFloat();
         uVar4 = GenRandomFloat();
-        uVar6 = func_0x01884ef8(uVar6,uVar4);
+        uVar6 = __fb(__asf(uVar6) - __asf(uVar4));
         uVar6 = __aeabi_fmul(uVar6,uRam0095b248);
         uVar6 = __aeabi_fadd(*(undefined4 *)(iVar1 + 0x80),uVar6);
         *(undefined4 *)(iVar1 + 0x80) = uVar6;
         iVar8 = *(int *)(iVar8 + iRam0095b254);
         if ((iStack_c0 + -0xc != iVar8) &&
-           (iVar1 = func_0x018858cc(iStack_c0 + -4,0xffffffff), iVar1 < 1)) {
+           (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_c0 + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
           func_0x01871148(iStack_c0 + -0xc,auStack_108);
         }
         if ((iStack_c4 + -0xc != iVar8) &&
-           (iVar8 = func_0x018858cc(iStack_c4 + -4,0xffffffff), iVar8 < 1)) {
+           (iVar8 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_c4 + -4),-1,__ATOMIC_SEQ_CST), iVar8 < 1)) {
           func_0x01871148(iStack_c4 + -0xc,auStack_108);
           return iVar7;
         }
@@ -16536,7 +16535,7 @@ LAB_009636ec:
   piVar10 = param_1 + 0xa7;
   while (piVar4 = piVar9, piVar9 != piVar10) {
     while( true ) {
-      iVar2 = func_0x01884ef8(piVar4[5],param_2);
+      iVar2 = __fb(__asf(piVar4[5]) - __asf(param_2));
       piVar4[5] = iVar2;
       iVar2 = __aeabi_fcmplt(iVar2,0);
       if (iVar2 != 0) break;
@@ -16736,7 +16735,7 @@ void ClientPlayer::exportSTLForMiniCode(undefined4 param_2, undefined4 param_3, 
   func_0x01871e10(aiStack_1c,param_4);
   exportSTL(param_1,param_2,param_3,aiStack_1c);
   if ((aiStack_1c[0] + -0xc != *(int *)(uintptr_t)(iRam00968308 + 0x9682ce)) &&
-     (iVar1 = func_0x018858cc(aiStack_1c[0] + -4,0xffffffff), iVar1 < 1)) {
+     (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(aiStack_1c[0] + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     func_0x01871148(aiStack_1c[0] + -0xc,auStack_20);
   }
   return;

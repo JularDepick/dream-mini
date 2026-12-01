@@ -62,7 +62,6 @@ static int32_t iRam00dc0824 = 0;
 static int32_t iRam00dc0828 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub___dynamic_cast(...) { return 0; }
-static inline intptr_t stub___fldd(...) { return 0; }
 static inline intptr_t stub_stub_ClientPlayer_getUin(...) { return 0; }
 static inline intptr_t stub_stub_HonorFrameContainer_HonorFrameContainer_2(...) { return 0; }
 static inline intptr_t stub_stub_ScriptVM_callFunction(...) { return 0; }
@@ -106,9 +105,9 @@ void BlockHonorFrame::createCollideData(CollisionDetect* p1, World* p2, WCoord c
   int iStack_18;
   int iStack_14;
 
-  iStack_28 = stub___fldd((uintptr_t)__b_p3, 0) * 100;
-  iStack_24 = stub___fldd((uintptr_t)__b_p3, (1) * 4) * 100;
-  iStack_20 = stub___fldd((uintptr_t)__b_p3, (2) * 4) * 100;
+  iStack_28 = ui01_fldd((uintptr_t)__b_p3, 0) * 100;
+  iStack_24 = ui01_fldd((uintptr_t)__b_p3, (1) * 4) * 100;
+  iStack_20 = ui01_fldd((uintptr_t)__b_p3, (2) * 4) * 100;
   iStack_14 = iStack_20 + 100;
   iStack_1c = iStack_28 + 100;
   iStack_18 = iStack_24 + 100;
@@ -147,7 +146,7 @@ undefined4 BlockHonorFrame::onTrigger(World* p1, WCoord const& p2, DirectionType
   int iVar2;
   uint32_t uVar3;
 
-  iVar1 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 8)))(__b_p1);
+  iVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 8)))(__b_p1);
   if (iVar1 == 0) {
     iVar1 = stub_stub_ClientPlayer_getUin(__b_p4);
     iVar2 = reinterpret_cast<ClientAccountMgr *>(**(uint32_t **)(iRam00dc0820 + 0xdc07fa))->getUin();
@@ -168,11 +167,11 @@ void BlockHonorFrame::onNotify(World* p1, WCoord const& p2, int n3)
   int *piVar2;
   uint32_t uVar3;
 
-  iVar1 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 8)))(__b_p1);
+  iVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 8)))(__b_p1);
   if (iVar1 == 0) {
-    ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x68)))(__b_p1,__b_p2,1,*(ui01_Fn *)(stub___fldd((uintptr_t)__b_p1, 0) + 0x68),n3);
+    ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x68)))(__b_p1,__b_p2,1,*(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x68),n3);
   }
-  piVar2 = (int *)((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0xa4)))(__b_p1);
+  piVar2 = (int *)((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0xa4)))(__b_p1);
   iVar1 = ((ui01_Fn)(*(void **)(*piVar2 + 0x14)))(piVar2,__b_p2);
   if (iVar1 == 0) {
     uVar3 = 0;

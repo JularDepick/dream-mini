@@ -54,7 +54,6 @@ static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (
 static int32_t iRam006c3f7c = 0;
 static int32_t iRam006e4370 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub___fldd(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00a37a0c(...) { return 0; }
 
 // ---- BlockSimpleTable @ -
@@ -100,9 +99,9 @@ void BlockSimpleTable::createCollideData(CollisionDetect* p1, World* p2, WCoord 
   int iStack_18;
   int iStack_14;
 
-  iStack_28 = stub___fldd((uintptr_t)__b_p3, 0) * 100;
-  iStack_24 = stub___fldd((uintptr_t)__b_p3, (1) * 4) * 100;
-  iStack_20 = stub___fldd((uintptr_t)__b_p3, (2) * 4) * 100;
+  iStack_28 = ui01_fldd((uintptr_t)__b_p3, 0) * 100;
+  iStack_24 = ui01_fldd((uintptr_t)__b_p3, (1) * 4) * 100;
+  iStack_20 = ui01_fldd((uintptr_t)__b_p3, (2) * 4) * 100;
   iStack_14 = iStack_20 + 100;
   iStack_1c = iStack_28 + 100;
   iStack_18 = iStack_24 + 100;
@@ -167,12 +166,12 @@ int BlockSimpleTable::mergeTable(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord
   int iVar7;
   int iVar8;
 
-  piVar3 = (int *)stub___fldd((uintptr_t)__b_p2, 0);
+  piVar3 = (int *)ui01_fldd((uintptr_t)__b_p2, 0);
   iVar4 = piVar3[2];
   iVar6 = *piVar3;
   iVar7 = iVar4;
   iVar8 = iVar6;
-  if (((int)stub___fldd((uintptr_t)__b_p2, (1) * 4) - (int)(uintptr_t)piVar3 >> 2) * -0x55555555 != 0) {
+  if (((int)ui01_fldd((uintptr_t)__b_p2, (1) * 4) - (int)(uintptr_t)piVar3 >> 2) * -0x55555555 != 0) {
     do {
       iVar1 = piVar3[2];
       if (iVar4 < iVar1) {
@@ -189,10 +188,10 @@ int BlockSimpleTable::mergeTable(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord
         iVar8 = iVar2;
       }
       piVar3 = piVar3 + 3;
-    } while ((int *)stub___fldd((uintptr_t)__b_p2, (1) * 4) != piVar3);
+    } while ((int *)ui01_fldd((uintptr_t)__b_p2, (1) * 4) != piVar3);
   }
-  piVar3 = (int *)stub___fldd((uintptr_t)__b_p1, 0);
-  if (((int)stub___fldd((uintptr_t)__b_p1, (1) * 4) - (int)(uintptr_t)piVar3 >> 2) * -0x55555555 != 0) {
+  piVar3 = (int *)ui01_fldd((uintptr_t)__b_p1, 0);
+  if (((int)ui01_fldd((uintptr_t)__b_p1, (1) * 4) - (int)(uintptr_t)piVar3 >> 2) * -0x55555555 != 0) {
     do {
       iVar1 = piVar3[2];
       if (iVar4 < iVar1) {
@@ -209,7 +208,7 @@ int BlockSimpleTable::mergeTable(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord
         iVar8 = iVar2;
       }
       piVar3 = piVar3 + 3;
-    } while ((int *)stub___fldd((uintptr_t)__b_p1, (1) * 4) != piVar3);
+    } while ((int *)ui01_fldd((uintptr_t)__b_p1, (1) * 4) != piVar3);
   }
   iVar1 = 0;
   if ((iVar4 - iVar7 < 3) && (iVar6 - iVar8 < 3)) {

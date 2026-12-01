@@ -86,7 +86,6 @@ static int32_t iRam00f81b00 = 0;
 static int32_t iRam00f81b04 = 0;
 static int32_t iRam00f81b08 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub___asf(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_attribToBool(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_attribToFloat(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_attribToInt(...) { return 0; }
@@ -226,9 +225,9 @@ undefined4 XMLRichTextParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, 
   if (iVar4 != 0) {
     iVar8 = (*(int32_t *)((char *)this + 0xc));
     uVar5 = stub_stub_XMLNode_attribToFloat(auStack_7c, iVar3);
-    iVar4 = (stub___asf(uVar5) < stub___asf(0));
+    iVar4 = (ui01_asf(uVar5) < ui01_asf(0));
     if (iVar4 == 0) {
-      iVar4 = (stub___asf(uVar5) > stub___asf(0x3f800000));
+      iVar4 = (ui01_asf(uVar5) > ui01_asf(0x3f800000));
       if (iVar4 == 0) {
         *(uint32_t *)(iVar8 + 0x19c) = uVar5;
       }

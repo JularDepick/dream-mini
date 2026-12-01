@@ -62,7 +62,6 @@ static int32_t iRam00dd0364 = 0;
 static int32_t iRam00dd0368 = 0;
 static uint32_t uRam00dd036c = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub___fldd(...) { return 0; }
 static inline intptr_t stub_stub_BackPackGrid_load_2(...) { return 0; }
 static inline intptr_t stub_stub_ClientPlayer_getUin(...) { return 0; }
 static inline intptr_t stub_stub_GameNetManager_getInstance(...) { return 0; }
@@ -131,9 +130,9 @@ WorldBookEditorTableContainer::WorldBookEditorTableContainer(WCoord const& p1)
   (*(uint32_t *)((char *)this + 0x14)) = 0;
   (*(uint32_t *)((char *)this + 0x20)) = 0;
   (*(uint32_t *)((char *)this + 0x24)) = 0;
-  (*(uint32_t *)((char *)this + 0x28)) = stub___fldd((uintptr_t)__b_p1, 0);
-  (*(uint32_t *)((char *)this + 0x2c)) = stub___fldd((uintptr_t)__b_p1, (1) * 4);
-  (*(uint32_t *)((char *)this + 0x30)) = stub___fldd((uintptr_t)__b_p1, (2) * 4);
+  (*(uint32_t *)((char *)this + 0x28)) = ui01_fldd((uintptr_t)__b_p1, 0);
+  (*(uint32_t *)((char *)this + 0x2c)) = ui01_fldd((uintptr_t)__b_p1, (1) * 4);
+  (*(uint32_t *)((char *)this + 0x30)) = ui01_fldd((uintptr_t)__b_p1, (2) * 4);
   (*(uint32_t *)((char *)this + 0x10)) = 0;
   *(uint8_t *)(((uintptr_t)this) + 0x41) = 0;
   (*(uint32_t *)((char *)this + 0x1c)) = -1;
@@ -309,15 +308,15 @@ undefined4 WorldBookEditorTableContainer::load(void const* p1)
   uint *puVar7;
 
   iVar2 = 0;
-  if (4 < *(uint16_t *)((intptr_t)__b_p1 - stub___fldd((uintptr_t)__b_p1, 0))) {
-    uVar3 = (uint)((uint16_t *)((intptr_t)__b_p1 - stub___fldd((uintptr_t)__b_p1, 0)))[2];
+  if (4 < *(uint16_t *)((intptr_t)__b_p1 - ui01_fldd((uintptr_t)__b_p1, 0))) {
+    uVar3 = (uint)((uint16_t *)((intptr_t)__b_p1 - ui01_fldd((uintptr_t)__b_p1, 0)))[2];
     piVar4 = (int *)((intptr_t)__b_p1 + uVar3);
     if (uVar3 != 0) {
       iVar2 = (int)(uintptr_t)piVar4 + *piVar4;
     }
   }
   reinterpret_cast<WorldContainer *>(this)->loadContainerCommon((FBSave::ContainerCommon const *)(uintptr_t)(iVar2));
-  puVar5 = (uint16_t *)((intptr_t)__b_p1 - stub___fldd((uintptr_t)__b_p1, 0));
+  puVar5 = (uint16_t *)((intptr_t)__b_p1 - ui01_fldd((uintptr_t)__b_p1, 0));
   if (*puVar5 < 7) {
     puVar7 = 0;
     iVar2 = 0;
@@ -330,7 +329,7 @@ undefined4 WorldBookEditorTableContainer::load(void const* p1)
     }
     iVar2 = 0;
     if ((8 < *puVar5) && (__b_p1 = (uintptr_t) (int *)((intptr_t)__b_p1 + (int)(uintptr_t)puVar5[4]), puVar5[4] != 0)) {
-      iVar2 = (intptr_t)__b_p1 + stub___fldd((uintptr_t)__b_p1, 0);
+      iVar2 = (intptr_t)__b_p1 + ui01_fldd((uintptr_t)__b_p1, 0);
     }
   }
   if (*puVar7 != 0) {

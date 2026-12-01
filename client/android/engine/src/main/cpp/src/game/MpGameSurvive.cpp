@@ -911,10 +911,10 @@ int iVar1;
   ;
   iVar1 = objId2ActorOnClient(extraout_r1, uStack_30, uStack_2c);
   if ((iVar1 != 0) && (piVar4 = *(int **)(iVar1 + 0xb0), piVar4 != 0)) {
-    uVar2 = stub_func_0x01884ef8(uStack_20,piVar4[2]);
+    uVar2 = __fb(__asf(uStack_20) - __asf(piVar4[2]));
     iVar3 = (__asf(uStack_20) == __asf(0));
     if (iVar3 != 0) {
-      uVar2 = stub_func_0x01884ef8(uVar2,uRam00a9ad9c);
+      uVar2 = __fb(__asf(uVar2) - __asf(uRam00a9ad9c));
     }
     *(uint32_t *)(iVar1 + 0x50) = uStack_28;
     *(uint32_t *)(iVar1 + 0x54) = uStack_24;
@@ -947,7 +947,7 @@ uint32_t uVar1;
      (piVar3 = *(int **)(fld_0x6c_i32() + 0xb0), piVar3 != 0)) {
     stub_PlayerAttrib_setExp(piVar3, uStack_18);
     piVar3[0xf] = iStack_1c;
-    uVar1 = stub_func_0x01884ef8(uStack_20,piVar3[2]);
+    uVar1 = __fb(__asf(uStack_20) - __asf(piVar3[2]));
     ((FnPtr_t)(*(void **)(*piVar3 + 0x28)))(piVar3,uVar1);
     iVar2 = __fb((float)(int32_t)__w32(uStack_14));
     piVar3[0x29] = iVar2;
@@ -1780,7 +1780,7 @@ int *piVar1;
     stub_func_0x01871e10((uintptr_t)&iStack_3c,uStack_20);
     (*pcVar3)(piVar1,uStack_24,(uintptr_t)&iStack_3c);
     if ((iStack_3c + -0xc != *(int *)(iRam00a9d68c + 0xa9d640)) &&
-       (iVar2 = stub_func_0x018858cc(iStack_3c + -4,0xffffffff), iVar2 < 1)) {
+       (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_3c + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
       stub_func_0x01871148(iStack_3c + -0xc,auStack_40);
     }
   }
@@ -3541,7 +3541,7 @@ int iVar1;
       stub_ClientPlayer_saveArchDataByTicks(iVar1, uStack_24, uStack_1c);
     }
     if ((iStack_3c + -0xc != *(int *)(iRam00aa3d9c + 0xaa3d48)) &&
-       (iVar1 = stub_func_0x018858cc(iStack_3c + -4,0xffffffff), iVar1 < 1)) {
+       (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_3c + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
       stub_func_0x01871148(iStack_3c + -0xc,auStack_40);
     }
   }
@@ -3823,11 +3823,11 @@ int iVar1;
         stub_func_0x01871e10((uintptr_t)&iStack_54,*(uint32_t *)(iStack_30 + iVar3 * 4));
         iVar2 = *(int *)(iRam00aa49d4 + 0xaa4958);
         iVar4 = iStack_54 + -0xc;
-        if ((iVar4 != iVar2) && (iVar1 = stub_func_0x018858cc(iStack_54 + -4,0xffffffff), iVar1 < 1)) {
+        if ((iVar4 != iVar2) && (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_54 + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
           stub_func_0x01871148(iVar4,auStack_5c);
         }
         iVar4 = iStack_58 + -0xc;
-        if ((iVar4 != iVar2) && (iVar2 = stub_func_0x018858cc(iStack_58 + -4,0xffffffff), iVar2 < 1))
+        if ((iVar4 != iVar2) && (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_58 + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1))
         break;
         iVar3 = iVar3 + 1;
         if (iStack_3c <= iVar3) goto LAB_00aa49a0;
@@ -6053,7 +6053,7 @@ int iVar1;
     stub_func_0x01871e10((uintptr_t)&iStack_3c,uStack_20);
     stub_ClientPlayer_onInputContent(iVar1, (uintptr_t)&iStack_3c, 0);
     if ((iStack_3c + -0xc != *(int *)(iRam00aad468 + 0xaad414)) &&
-       (iVar1 = stub_func_0x018858cc(iStack_3c + -4,0xffffffff), iVar1 < 1)) {
+       (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_3c + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
       stub_func_0x01871148(iStack_3c + -0xc,auStack_40);
     }
     stub_PB_InputContentCH_PB_InputContentCH(auStack_38);
@@ -6081,7 +6081,7 @@ int iVar1;
     stub_func_0x01871e10((uintptr_t)&iStack_3c,uStack_20);
     stub_ClientPlayer_triggerInputEvent(iVar1, uStack_1c, iStack_3c);
     if ((iStack_3c + -0xc != *(int *)(iRam00aad520 + 0xaad4cc)) &&
-       (iVar1 = stub_func_0x018858cc(iStack_3c + -4,0xffffffff), iVar1 < 1)) {
+       (iVar1 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_3c + -4),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
       stub_func_0x01871148(iStack_3c + -0xc,auStack_40);
     }
     stub_PB_InputKeyCH_PB_InputKeyCH(auStack_38);
@@ -6226,7 +6226,7 @@ int *piVar1;
     stub_func_0x01871e10((uintptr_t)&iStack_40,uStack_2c);
     (*pcVar3)(piVar1,uStack_28,(uintptr_t)&iStack_40,uStack_24,uStack_20,uStack_1c);
     if ((iStack_40 + -0xc != *(int *)(iRam00aadf9c + 0xaadf4e)) &&
-       (iVar2 = stub_func_0x018858cc(iStack_40 + -4,0xffffffff), iVar2 < 1)) {
+       (iVar2 = __atomic_fetch_add((int32_t *)(uintptr_t)(iStack_40 + -4),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
       stub_func_0x01871148(iStack_40 + -0xc,auStack_44);
     }
     stub_PB_SUMMONPETCH_PB_SUMMONPETCH(auStack_3c);

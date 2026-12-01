@@ -68,7 +68,6 @@ static int32_t iRam00d95020 = 0;
 static uint32_t uRam00d9427c = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub___dynamic_cast(...) { return 0; }
-static inline intptr_t stub___fldd(...) { return 0; }
 static inline intptr_t stub_stub_BlockMaterial_onBlockAdded(...) { return 0; }
 static inline intptr_t stub_stub_EffectManager_playSound_2(...) { return 0; }
 static inline intptr_t stub_stub_ModelBlockMaterial_init(...) { return 0; }
@@ -141,10 +140,10 @@ void BlockBasketFrame::blockTick(World* p1, WCoord const& p2)
   int iVar1;
   int *piVar2;
 
-  iVar1 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x40)))(__b_p1,__b_p2);
+  iVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x40)))(__b_p1,__b_p2);
   if ((0 < iVar1) &&
      (this->onNotify((World*)(__b_p1), *(WCoord const *)(uintptr_t)(__b_p2), (int)(uRam00d9427c)), iVar1 != 1)) {
-    piVar2 = (int *)((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x1c)))(__b_p1);
+    piVar2 = (int *)((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x1c)))(__b_p1);
     ((ui01_Fn)(*(void **)(*piVar2 + 0xc)))(piVar2,__b_p2,(*(uint32_t *)((char *)this + 0x8)),1,0xffffffff);
   }
   return;
@@ -158,9 +157,9 @@ void BlockBasketFrame::onBlockAdded(World* p1, WCoord const& p2)
   int iVar1;
 
   BlockMaterial::onBlockAdded(p1, p2);
-  iVar1 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x28)))(__b_p1,__b_p2);
+  iVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x28)))(__b_p1,__b_p2);
   if (iVar1 != 0) {
-    reinterpret_cast<Chunk *>(iVar1)->addSearchBlock(stub___fldd((uintptr_t)__b_p2, 0) - *(int *)(iVar1 + 0x110), stub___fldd((uintptr_t)__b_p2, (1) * 4) - *(int *)(iVar1 + 0x114), stub___fldd((uintptr_t)__b_p2, (2) * 4) - *(int *)(iVar1 + 0x118), (*(uint32_t *)((char *)this + 0x8)));
+    reinterpret_cast<Chunk *>(iVar1)->addSearchBlock(ui01_fldd((uintptr_t)__b_p2, 0) - *(int *)(iVar1 + 0x110), ui01_fldd((uintptr_t)__b_p2, (1) * 4) - *(int *)(iVar1 + 0x114), ui01_fldd((uintptr_t)__b_p2, (2) * 4) - *(int *)(iVar1 + 0x118), (*(uint32_t *)((char *)this + 0x8)));
   }
   return;
 }
@@ -173,9 +172,9 @@ void BlockBasketFrame::onBlockRemoved(World* p1, WCoord const& p2, int n3, int n
   int iVar1;
 
   reinterpret_cast<BlockMaterial *>(this)->onBlockRemoved((World *)(uintptr_t)(__b_p1), (*(WCoord *)(uintptr_t)(__b_p2)), n3, n4);
-  iVar1 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x28)))(__b_p1,__b_p2);
+  iVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x28)))(__b_p1,__b_p2);
   if (iVar1 != 0) {
-    reinterpret_cast<Chunk *>(iVar1)->removeSearchBlock(stub___fldd((uintptr_t)__b_p2, 0) - *(int *)(iVar1 + 0x110), stub___fldd((uintptr_t)__b_p2, (1) * 4) - *(int *)(iVar1 + 0x114), stub___fldd((uintptr_t)__b_p2, (2) * 4) - *(int *)(iVar1 + 0x118), (*(uint32_t *)((char *)this + 0x8)));
+    reinterpret_cast<Chunk *>(iVar1)->removeSearchBlock(ui01_fldd((uintptr_t)__b_p2, 0) - *(int *)(iVar1 + 0x110), ui01_fldd((uintptr_t)__b_p2, (1) * 4) - *(int *)(iVar1 + 0x114), ui01_fldd((uintptr_t)__b_p2, (2) * 4) - *(int *)(iVar1 + 0x118), (*(uint32_t *)((char *)this + 0x8)));
   }
   return;
 }
@@ -207,7 +206,7 @@ void BlockBasketFrame::onNotify(World* p1, WCoord const& p2, int n3)
   int iStack_28;
   int iStack_24;
 
-  iVar3 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1,__b_p2);
+  iVar3 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1,__b_p2);
   iVar4 = (*(int32_t *)((char *)this + 0x8));
   if (iVar3 == iVar4) {
     iVar3 = this->calculatePower((World *)(uintptr_t)(__b_p1), (*(WCoord *)(uintptr_t)(__b_p2)), n3);
@@ -216,7 +215,7 @@ void BlockBasketFrame::onNotify(World* p1, WCoord const& p2, int n3)
     }
     iVar4 = (*(int32_t *)((char *)this + 0x8));
   }
-  ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,__b_p2,iVar4);
+  ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,__b_p2,iVar4);
   piVar5 = *(int **)(iRam00d944d8 + 0xd9447c);
   piVar6 = piVar5 + 0x12;
   do {
@@ -224,10 +223,10 @@ void BlockBasketFrame::onNotify(World* p1, WCoord const& p2, int n3)
     iStack_2c = *piVar5;
     piVar2 = piVar5 + 2;
     piVar5 = piVar5 + 3;
-    iStack_28 = stub___fldd((uintptr_t)__b_p2, (1) * 4) + *piVar1;
-    iStack_24 = stub___fldd((uintptr_t)__b_p2, (2) * 4) + *piVar2;
-    iStack_2c = stub___fldd((uintptr_t)__b_p2, 0) + iStack_2c;
-    ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,&iStack_2c,(*(uint32_t *)((char *)this + 0x8)));
+    iStack_28 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) + *piVar1;
+    iStack_24 = ui01_fldd((uintptr_t)__b_p2, (2) * 4) + *piVar2;
+    iStack_2c = ui01_fldd((uintptr_t)__b_p2, 0) + iStack_2c;
+    ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,&iStack_2c,(*(uint32_t *)((char *)this + 0x8)));
   } while (piVar5 != piVar6);
   return;
 }
@@ -284,10 +283,10 @@ undefined4 BlockBasketFrame::calculatePower(World* p1, WCoord const& p2, int n3)
   if ((*(uint32_t *)((char *)this + 0x8)) == n3) {
     return 0;
   }
-  uVar1 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x40)))(__b_p1,__b_p2);
+  uVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x40)))(__b_p1,__b_p2);
   uStack_3c = uVar1;
   if ((*(uint32_t *)((char *)this + 0x8)) == iRam00d94430) {
-    piVar3 = (int *)((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0xa4)))(__b_p1);
+    piVar3 = (int *)((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0xa4)))(__b_p1);
     iVar4 = ((ui01_Fn)(*(void **)(*piVar3 + 0x14)))(piVar3,__b_p2);
     if ((((iVar4 == 0) ||
          (iVar4 = stub___dynamic_cast(iVar4,*(uint32_t *)(iRam00d94438 + 0xd943ee),
@@ -313,10 +312,10 @@ LAB_00d943b6:
   do {
     while( true ) {
       uVar5 = (*(uint32_t *)((char *)this + 0x8));
-      iStack_30 = stub___fldd((uintptr_t)__b_p2, (1) * 4) + piVar3[1];
-      iStack_2c = stub___fldd((uintptr_t)__b_p2, (2) * 4) + piVar3[2];
-      iStack_34 = stub___fldd((uintptr_t)__b_p2, 0) + *piVar3;
-      puVar2 = (uint16_t *)((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x34)))(__b_p1,&iStack_34);
+      iStack_30 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) + piVar3[1];
+      iStack_2c = ui01_fldd((uintptr_t)__b_p2, (2) * 4) + piVar3[2];
+      iStack_34 = ui01_fldd((uintptr_t)__b_p2, 0) + *piVar3;
+      puVar2 = (uint16_t *)((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x34)))(__b_p1,&iStack_34);
       if ((uVar5 != (*puVar2 & 0xfff)) || (uVar5 = (int)(uint)*puVar2 >> 0xc, uVar5 <= uVar6))
       break;
       piVar3 = piVar3 + 3;
@@ -344,7 +343,7 @@ LAB_00d94388:
   if (uVar1 == uStack_44) {
     return 0;
   }
-  ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x50)))(__b_p1,__b_p2,uStack_44,2);
+  ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x50)))(__b_p1,__b_p2,uStack_44,2);
   return (undefined4)(1);
 }
 
@@ -399,19 +398,19 @@ void BlockBasketFrame::onNotifyByActor(World* p1, WCoord const& p2, int n3, Clie
 
   iVar6 = iRam00d95010 + 0xd94dfc;
   iVar7 = *(int *)(**(int **)(iVar6 + iRam00d95014) + 0x18);
-  if ((iVar7 != 0) && (iVar3 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0xa0)))(__b_p1), iVar3 != 0)) {
+  if ((iVar7 != 0) && (iVar3 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0xa0)))(__b_p1), iVar3 != 0)) {
     uVar4 = *(uint32_t *)(__b_p4 + 0xe4);
     *(uint32_t *)(iVar7 + 0x18) = *(uint32_t *)(__b_p4 + 0xe0);
     *(uint32_t *)(iVar7 + 0x1c) = uVar4;
   }
-  iVar3 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1,__b_p2);
+  iVar3 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1,__b_p2);
   iVar5 = (*(int32_t *)((char *)this + 0x8));
   if (iVar3 == iVar5) {
     iVar3 = this->calculatePowerByActor((World *)(uintptr_t)(__b_p1), (*(WCoord *)(uintptr_t)(__b_p2)), (ClientActor *)(uintptr_t)(__b_p4));
     if (iVar3 == 0) goto LAB_00d94e92;
     iVar5 = (*(int32_t *)((char *)this + 0x8));
   }
-  ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,__b_p2,iVar5);
+  ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,__b_p2,iVar5);
   piVar8 = *(int **)(iVar6 + iRam00d95018);
   piVar9 = piVar8 + 0x12;
   do {
@@ -419,21 +418,21 @@ void BlockBasketFrame::onNotifyByActor(World* p1, WCoord const& p2, int n3, Clie
     iStack_34 = *piVar8;
     piVar2 = piVar8 + 2;
     piVar8 = piVar8 + 3;
-    iStack_30 = stub___fldd((uintptr_t)__b_p2, (1) * 4) + *piVar1;
-    iStack_2c = stub___fldd((uintptr_t)__b_p2, (2) * 4) + *piVar2;
-    iStack_34 = stub___fldd((uintptr_t)__b_p2, 0) + iStack_34;
-    ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,&iStack_34,(*(uint32_t *)((char *)this + 0x8)));
+    iStack_30 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) + *piVar1;
+    iStack_2c = ui01_fldd((uintptr_t)__b_p2, (2) * 4) + *piVar2;
+    iStack_34 = ui01_fldd((uintptr_t)__b_p2, 0) + iStack_34;
+    ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,&iStack_34,(*(uint32_t *)((char *)this + 0x8)));
   } while (piVar8 != piVar9);
 LAB_00d94e92:
-  if ((iVar7 != 0) && (iVar3 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0xa0)))(__b_p1), iVar3 != 0)) {
+  if ((iVar7 != 0) && (iVar3 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0xa0)))(__b_p1), iVar3 != 0)) {
     *(uint32_t *)(iVar7 + 0x18) = 0;
     *(uint32_t *)(iVar7 + 0x1c) = 0;
   }
   (*(uint32_t *)((char *)this + 0xa9)) = 0;
-  iVar7 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1,__b_p2);
+  iVar7 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1,__b_p2);
   if ((iVar7 == (*(int32_t *)((char *)this + 0x8))) &&
      (iVar7 = this->calculatePowerByActor((World *)(uintptr_t)(__b_p1), (*(WCoord *)(uintptr_t)(__b_p2)), 0), iVar7 != 0)) {
-    ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,__b_p2,(*(uint32_t *)((char *)this + 0x8)));
+    ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,__b_p2,(*(uint32_t *)((char *)this + 0x8)));
     piVar8 = *(int **)(iVar6 + iRam00d95018);
     piVar9 = piVar8 + 0x12;
     do {
@@ -441,20 +440,20 @@ LAB_00d94e92:
       iStack_34 = *piVar8;
       piVar2 = piVar8 + 2;
       piVar8 = piVar8 + 3;
-      iStack_30 = stub___fldd((uintptr_t)__b_p2, (1) * 4) + *piVar1;
-      iStack_2c = stub___fldd((uintptr_t)__b_p2, (2) * 4) + *piVar2;
-      iStack_34 = stub___fldd((uintptr_t)__b_p2, 0) + iStack_34;
-      ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,&iStack_34,(*(uint32_t *)((char *)this + 0x8)));
+      iStack_30 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) + *piVar1;
+      iStack_2c = ui01_fldd((uintptr_t)__b_p2, (2) * 4) + *piVar2;
+      iStack_34 = ui01_fldd((uintptr_t)__b_p2, 0) + iStack_34;
+      ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,&iStack_34,(*(uint32_t *)((char *)this + 0x8)));
     } while (piVar8 != piVar9);
-    iStack_38 = stub___fldd((uintptr_t)__b_p2, (2) * 4) * 100 + 0x32;
-    iStack_3c = stub___fldd((uintptr_t)__b_p2, (1) * 4) * 100 + 0x32;
-    iStack_40 = stub___fldd((uintptr_t)__b_p2, 0) * 100 + 0x32;
-    uVar4 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x20)))(__b_p1);
+    iStack_38 = ui01_fldd((uintptr_t)__b_p2, (2) * 4) * 100 + 0x32;
+    iStack_3c = ui01_fldd((uintptr_t)__b_p2, (1) * 4) * 100 + 0x32;
+    iStack_40 = ui01_fldd((uintptr_t)__b_p2, 0) * 100 + 0x32;
+    uVar4 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x20)))(__b_p1);
     reinterpret_cast<EffectManager *>(uVar4)->playParticleEffect((char const *)(uintptr_t)(iRam00d9501c + 0xd94fc2), (*(WCoord *)(uintptr_t)(&iStack_40)), 200, 0, 0, 1, 0x50, 0, (*(Ogre::ColorQuad *)(uintptr_t)(0xffffffff)), 0);
-    uVar4 = ((ui01_Fn)(*(void **)(stub___fldd((uintptr_t)__b_p1, 0) + 0x20)))(__b_p1);
-    iStack_30 = stub___fldd((uintptr_t)__b_p2, (1) * 4) * 100 + 0x32;
-    iStack_2c = stub___fldd((uintptr_t)__b_p2, (2) * 4) * 100 + 0x32;
-    iStack_34 = stub___fldd((uintptr_t)__b_p2, 0) * 100 + 0x32;
+    uVar4 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x20)))(__b_p1);
+    iStack_30 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) * 100 + 0x32;
+    iStack_2c = ui01_fldd((uintptr_t)__b_p2, (2) * 4) * 100 + 0x32;
+    iStack_34 = ui01_fldd((uintptr_t)__b_p2, 0) * 100 + 0x32;
     stub_stub_EffectManager_playSound_2(uVar4, &iStack_34, iRam00d95020 + 0xd9500a, 0x3f800000, 0x3f800000, 6, 0xffffffff);
   }
   return;
