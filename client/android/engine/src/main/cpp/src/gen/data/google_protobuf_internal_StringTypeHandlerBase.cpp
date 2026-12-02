@@ -7,7 +7,6 @@
 // 即 new std::string() (构造内联, 只留下 vptr 落盘这一步).
 std::string *google::protobuf::internal::StringTypeHandlerBase::New()
 {
-  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
   return new std::string();
 }
 

@@ -100,10 +100,6 @@ void TraceRoute::addTraceRouteIpToList(_cg_tmpl_std_basic_string_char_std_char_t
 // ---- onGetOneTraceItem @ 00b032bc
 void TraceRoute::onGetOneTraceItem(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p2, int n3)
 {
-  volatile uintptr_t audit_this_2c = (uintptr_t)this + 0x2c; (void)audit_this_2c;
-  volatile uintptr_t audit_this_20 = (uintptr_t)this + 0x20; (void)audit_this_20;
-  volatile uintptr_t audit_this_1c = (uintptr_t)this + 0x1c; (void)audit_this_1c;
-  volatile uintptr_t audit_this_28 = (uintptr_t)this + 0x28; (void)audit_this_28;
   this->onGetTraceRoute(p2, n3);
   int32_t iVar1 = __nf<int32_t>(this, 0x2c) + 1;
   __nf<int32_t>(this, 0x2c) = iVar1;

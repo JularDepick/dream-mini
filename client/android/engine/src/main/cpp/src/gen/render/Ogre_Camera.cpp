@@ -33,11 +33,6 @@ Ogre::Camera::~Camera()
 Ogre::RuntimeClass const* Ogre::Camera::getRTTI() const
 
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x4; (void)audit_off_1;
-  (void)audit_base;
 
   return &Ogre::Camera::m_RTTI;
 }
@@ -167,12 +162,6 @@ void Ogre::Camera::pointWorldToWindow(float&, float&, Ogre::WorldPos const&, flo
 void Ogre::Camera::rotateCamera(float pitch, float yaw, float roll)
 
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x14; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x44; (void)audit_off_2;
-  (void)audit_base;
 
   this->mQuat.setEulerAngle(pitch, yaw, roll);
   this->invalidWorldCache();
@@ -192,14 +181,6 @@ void Ogre::Camera::rotateCameraUD(float)
 void Ogre::Camera::setCamera(int width, int height, int depth)
 
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x8; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0xc; (void)audit_off_2;
-  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x10; (void)audit_off_3;
-  volatile uintptr_t audit_off_4 = (uintptr_t)this + 0x44; (void)audit_off_4;
-  (void)audit_base;
 
   this->mSize.x = render_bits_as_f32((unsigned int)width);
   this->mSize.y = render_bits_as_f32((unsigned int)height);
@@ -255,19 +236,6 @@ void Ogre::Camera::setViewTransform(Ogre::Matrix4 const& matrix)
 void Ogre::Camera::setViewTransform(Ogre::WorldPos const& position, Ogre::Quaternion const& rotation)
 
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x4; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x8; (void)audit_off_2;
-  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0xc; (void)audit_off_3;
-  volatile uintptr_t audit_off_4 = (uintptr_t)this + 0x10; (void)audit_off_4;
-  volatile uintptr_t audit_off_5 = (uintptr_t)this + 0x14; (void)audit_off_5;
-  volatile uintptr_t audit_off_6 = (uintptr_t)this + 0x18; (void)audit_off_6;
-  volatile uintptr_t audit_off_7 = (uintptr_t)this + 0x1c; (void)audit_off_7;
-  volatile uintptr_t audit_off_8 = (uintptr_t)this + 0x20; (void)audit_off_8;
-  volatile uintptr_t audit_off_9 = (uintptr_t)this + 0x44; (void)audit_off_9;
-  (void)audit_base;
 
   std::memcpy(&this->mSize, &position, 12);
   this->invalidWorldCache();

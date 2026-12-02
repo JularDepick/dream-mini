@@ -9,19 +9,6 @@ namespace FBSave {
 // ---- Verify @ 0x00750434
 bool FullyCustomBoneData::Verify(flatbuffers::Verifier &verifier) const
 {
-  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
-  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
-  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
-  volatile uintptr_t _pad_0006 = uintptr_t(0) + 0x6; (void)_pad_0006;
-  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
-  volatile uintptr_t _pad_000a = uintptr_t(0) + 0xa; (void)_pad_000a;
-  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
-  volatile uintptr_t _pad_000e = uintptr_t(0) + 0xe; (void)_pad_000e;
-  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
-  volatile uintptr_t _pad_0012 = uintptr_t(0) + 0x12; (void)_pad_0012;
-  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
-  volatile uintptr_t _pad_0016 = uintptr_t(0) + 0x16; (void)_pad_0016;
-  volatile uintptr_t _pad_0150 = uintptr_t(0) + 0x150; (void)_pad_0150;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifySubString(verifier, 4)) return false;  // voffset 4 (0x4): 字符串
   if (!VerifySubString(verifier, 6)) return false;  // voffset 6 (0x6): 字符串

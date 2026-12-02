@@ -10,15 +10,6 @@ namespace FBSave {
 // ---- Verify @ 0x0099cf38
 bool ContainerWorkshop::Verify(flatbuffers::Verifier &verifier) const
 {
-  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
-  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
-  volatile uintptr_t _pad_0006 = uintptr_t(0) + 0x6; (void)_pad_0006;
-  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
-  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
-  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
-  volatile uintptr_t _pad_0016 = uintptr_t(0) + 0x16; (void)_pad_0016;
-  volatile uintptr_t _pad_001a = uintptr_t(0) + 0x1a; (void)_pad_001a;
-  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifySubTable<FBSave::ContainerCommon>(verifier, 4)) return false;  // voffset 4: 子表 ContainerCommon
   if (!VerifyField<flatbuffers::InlineStruct<12>>(verifier, 6)) return false;  // voffset 6: 12 字节内联结构 (Coord3)

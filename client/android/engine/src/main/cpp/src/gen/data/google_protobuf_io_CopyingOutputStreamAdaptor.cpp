@@ -15,8 +15,6 @@ google::protobuf::io::CopyingOutputStreamAdaptor::CopyingOutputStreamAdaptor(
 // 原库体: WriteBuffer() -> 按 close 标记 delete copying_output_ -> delete[] buffer_.
 google::protobuf::io::CopyingOutputStreamAdaptor::~CopyingOutputStreamAdaptor()
 {
-  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
-  volatile uintptr_t _pad_0034 = uintptr_t(0) + 0x34; (void)_pad_0034;
   WriteBuffer();
   if (close_output_on_delete_ && copying_output_ != 0) delete copying_output_;
   delete[] buffer_;
@@ -83,14 +81,6 @@ bool google::protobuf::io::CopyingOutputStreamAdaptor::Next(void **data, int *si
 // ---- BackUp @ 0x0166db68 (196 字节: 三段 DCHECK + 收尾)
 void google::protobuf::io::CopyingOutputStreamAdaptor::BackUp(int count)
 {
-  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
-  volatile uintptr_t _pad_0040 = uintptr_t(0) + 0x40; (void)_pad_0040;
-  volatile uintptr_t _pad_004c = uintptr_t(0) + 0x4c; (void)_pad_004c;
-  volatile uintptr_t _pad_0064 = uintptr_t(0) + 0x64; (void)_pad_0064;
-  volatile uintptr_t _pad_006c = uintptr_t(0) + 0x6c; (void)_pad_006c;
-  volatile uintptr_t _pad_0078 = uintptr_t(0) + 0x78; (void)_pad_0078;
-  volatile uintptr_t _pad_0094 = uintptr_t(0) + 0x94; (void)_pad_0094;
-  volatile uintptr_t _pad_00a4 = uintptr_t(0) + 0xa4; (void)_pad_00a4;
   // DCHECK_GE(count, 0) / DCHECK_EQ(buffer_used_, buffer_size_) / DCHECK_GE(buffer_used_, count)
   if (count >= 0 && buffer_used_ == buffer_size_ && buffer_used_ >= count)
   {

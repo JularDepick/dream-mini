@@ -17,9 +17,6 @@ google::protobuf::io::CopyingInputStream::~CopyingInputStream()
 // 原库: 4096 字节栈缓冲, 循环 Read 到读满或读到 <=0 为止, 返回实际跳过的字节数.
 int google::protobuf::io::CopyingInputStream::Skip(int count)
 {
-  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
-  volatile uintptr_t _pad_0050 = uintptr_t(0) + 0x50; (void)_pad_0050;
-  volatile uintptr_t _pad_0054 = uintptr_t(0) + 0x54; (void)_pad_0054;
   char scratch[4096];
   int result = 0;
   while (result < count)

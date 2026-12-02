@@ -198,8 +198,6 @@ bool google::protobuf::internal::WireFormat::SkipField(google::protobuf::io::Cod
                                                        unsigned int tag,
                                                        google::protobuf::UnknownFieldSet *unknown_fields)
 {
-  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
-  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
   int const wire_type = WireGetTagWireType(tag);
   int const field_number = WireGetTagFieldNumber(tag);
   switch (wire_type)
@@ -288,7 +286,6 @@ void google::protobuf::internal::WireFormat::SerializeUnknownFields(
     google::protobuf::UnknownFieldSet const &unknown_fields,
     google::protobuf::io::CodedOutputStream *output)
 {
-  volatile uintptr_t _pad_0011 = uintptr_t(0) + 0x11; (void)_pad_0011;
   int const count = unknown_fields.field_count();
   for (int i = 0; i < count; ++i)
   {
@@ -333,19 +330,6 @@ unsigned char *google::protobuf::internal::WireFormat::SerializeUnknownFieldsToA
     google::protobuf::UnknownFieldSet const &unknown_fields,
     unsigned char *target)
 {
-  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
-  volatile uintptr_t _pad_0002 = uintptr_t(0) + 0x2; (void)_pad_0002;
-  volatile uintptr_t _pad_0003 = uintptr_t(0) + 0x3; (void)_pad_0003;
-  volatile uintptr_t _pad_0005 = uintptr_t(0) + 0x5; (void)_pad_0005;
-  volatile uintptr_t _pad_0006 = uintptr_t(0) + 0x6; (void)_pad_0006;
-  volatile uintptr_t _pad_0007 = uintptr_t(0) + 0x7; (void)_pad_0007;
-  volatile uintptr_t _pad_0009 = uintptr_t(0) + 0x9; (void)_pad_0009;
-  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
-  volatile uintptr_t _pad_005c = uintptr_t(0) + 0x5c; (void)_pad_005c;
-  volatile uintptr_t _pad_0094 = uintptr_t(0) + 0x94; (void)_pad_0094;
-  volatile uintptr_t _pad_00e4 = uintptr_t(0) + 0xe4; (void)_pad_00e4;
-  volatile uintptr_t _pad_0124 = uintptr_t(0) + 0x124; (void)_pad_0124;
-  volatile uintptr_t _pad_0160 = uintptr_t(0) + 0x160; (void)_pad_0160;
   int const count = unknown_fields.field_count();
   for (int i = 0; i < count; ++i)
   {
@@ -422,8 +406,6 @@ unsigned char *google::protobuf::internal::WireFormat::SerializeUnknownMessageSe
     google::protobuf::UnknownFieldSet const &unknown_fields,
     unsigned char *target)
 {
-  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
-  volatile uintptr_t _pad_0002 = uintptr_t(0) + 0x2; (void)_pad_0002;
   int const count = unknown_fields.field_count();
   for (int i = 0; i < count; ++i)
   {
@@ -509,7 +491,6 @@ int google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
 int google::protobuf::internal::WireFormat::ComputeUnknownMessageSetItemsSize(
     google::protobuf::UnknownFieldSet const &unknown_fields)
 {
-  volatile uintptr_t _pad_0028 = uintptr_t(0) + 0x28; (void)_pad_0028;
   int size = 0;
   int const count = unknown_fields.field_count();
   for (int i = 0; i < count; ++i)
@@ -535,7 +516,6 @@ bool google::protobuf::internal::WireFormat::SkipMessageSetField(
     unsigned int field_number,
     google::protobuf::UnknownFieldSet *unknown_fields)
 {
-  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
   unsigned int length = 0;
   if (!input->ReadVarint32(&length))
   {
@@ -555,10 +535,6 @@ bool google::protobuf::internal::WireFormat::ParseAndMergeMessageSetField(
     google::protobuf::Message *message,
     google::protobuf::io::CodedInputStream *input)
 {
-  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
-  volatile uintptr_t _pad_0044 = uintptr_t(0) + 0x44; (void)_pad_0044;
-  volatile uintptr_t _pad_0048 = uintptr_t(0) + 0x48; (void)_pad_0048;
-  volatile uintptr_t _pad_0094 = uintptr_t(0) + 0x94; (void)_pad_0094;
   google::protobuf::Reflection const *reflection = message->GetReflection();
   if (field == 0)
   {
@@ -592,32 +568,6 @@ bool google::protobuf::internal::WireFormat::ParseAndMergeField(
     google::protobuf::Message *message,
     google::protobuf::io::CodedInputStream *input)
 {
-  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
-  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
-  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
-  volatile uintptr_t _pad_0048 = uintptr_t(0) + 0x48; (void)_pad_0048;
-  volatile uintptr_t _pad_0054 = uintptr_t(0) + 0x54; (void)_pad_0054;
-  volatile uintptr_t _pad_006c = uintptr_t(0) + 0x6c; (void)_pad_006c;
-  volatile uintptr_t _pad_0070 = uintptr_t(0) + 0x70; (void)_pad_0070;
-  volatile uintptr_t _pad_0074 = uintptr_t(0) + 0x74; (void)_pad_0074;
-  volatile uintptr_t _pad_007c = uintptr_t(0) + 0x7c; (void)_pad_007c;
-  volatile uintptr_t _pad_00f8 = uintptr_t(0) + 0xf8; (void)_pad_00f8;
-  volatile uintptr_t _pad_0100 = uintptr_t(0) + 0x100; (void)_pad_0100;
-  volatile uintptr_t _pad_0108 = uintptr_t(0) + 0x108; (void)_pad_0108;
-  volatile uintptr_t _pad_010c = uintptr_t(0) + 0x10c; (void)_pad_010c;
-  volatile uintptr_t _pad_0114 = uintptr_t(0) + 0x114; (void)_pad_0114;
-  volatile uintptr_t _pad_0118 = uintptr_t(0) + 0x118; (void)_pad_0118;
-  volatile uintptr_t _pad_0128 = uintptr_t(0) + 0x128; (void)_pad_0128;
-  volatile uintptr_t _pad_0174 = uintptr_t(0) + 0x174; (void)_pad_0174;
-  volatile uintptr_t _pad_0180 = uintptr_t(0) + 0x180; (void)_pad_0180;
-  volatile uintptr_t _pad_0184 = uintptr_t(0) + 0x184; (void)_pad_0184;
-  volatile uintptr_t _pad_018c = uintptr_t(0) + 0x18c; (void)_pad_018c;
-  volatile uintptr_t _pad_0198 = uintptr_t(0) + 0x198; (void)_pad_0198;
-  volatile uintptr_t _pad_01a0 = uintptr_t(0) + 0x1a0; (void)_pad_01a0;
-  volatile uintptr_t _pad_01f8 = uintptr_t(0) + 0x1f8; (void)_pad_01f8;
-  volatile uintptr_t _pad_0270 = uintptr_t(0) + 0x270; (void)_pad_0270;
-  volatile uintptr_t _pad_02d8 = uintptr_t(0) + 0x2d8; (void)_pad_02d8;
-  volatile uintptr_t _pad_02f4 = uintptr_t(0) + 0x2f4; (void)_pad_02f4;
   google::protobuf::Reflection const *reflection = message->GetReflection();
   int const field_number = WireGetTagFieldNumber(tag);
   int const wire_type = WireGetTagWireType(tag);
@@ -1073,10 +1023,6 @@ void google::protobuf::internal::WireFormat::SerializeMessageSetItemWithCachedSi
     google::protobuf::Message const &message,
     google::protobuf::io::CodedOutputStream *output)
 {
-  volatile uintptr_t _pad_0028 = uintptr_t(0) + 0x28; (void)_pad_0028;
-  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
-  volatile uintptr_t _pad_0048 = uintptr_t(0) + 0x48; (void)_pad_0048;
-  volatile uintptr_t _pad_0068 = uintptr_t(0) + 0x68; (void)_pad_0068;
   google::protobuf::Reflection const *reflection = message.GetReflection();
   output->WriteVarint32(google::protobuf::internal::WireFormatLite::kMessageSetItemStartTag);
   output->WriteVarint32(google::protobuf::internal::WireFormatLite::kMessageSetTypeIdTag);
@@ -1099,28 +1045,6 @@ int google::protobuf::internal::WireFormat::FieldDataOnlyByteSize(
     google::protobuf::FieldDescriptor const *field,
     google::protobuf::Message const &message)
 {
-  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
-  volatile uintptr_t _pad_002a = uintptr_t(0) + 0x2a; (void)_pad_002a;
-  volatile uintptr_t _pad_0044 = uintptr_t(0) + 0x44; (void)_pad_0044;
-  volatile uintptr_t _pad_0046 = uintptr_t(0) + 0x46; (void)_pad_0046;
-  volatile uintptr_t _pad_0048 = uintptr_t(0) + 0x48; (void)_pad_0048;
-  volatile uintptr_t _pad_0049 = uintptr_t(0) + 0x49; (void)_pad_0049;
-  volatile uintptr_t _pad_0050 = uintptr_t(0) + 0x50; (void)_pad_0050;
-  volatile uintptr_t _pad_0055 = uintptr_t(0) + 0x55; (void)_pad_0055;
-  volatile uintptr_t _pad_0064 = uintptr_t(0) + 0x64; (void)_pad_0064;
-  volatile uintptr_t _pad_006c = uintptr_t(0) + 0x6c; (void)_pad_006c;
-  volatile uintptr_t _pad_006e = uintptr_t(0) + 0x6e; (void)_pad_006e;
-  volatile uintptr_t _pad_006f = uintptr_t(0) + 0x6f; (void)_pad_006f;
-  volatile uintptr_t _pad_00a0 = uintptr_t(0) + 0xa0; (void)_pad_00a0;
-  volatile uintptr_t _pad_00a1 = uintptr_t(0) + 0xa1; (void)_pad_00a1;
-  volatile uintptr_t _pad_00a4 = uintptr_t(0) + 0xa4; (void)_pad_00a4;
-  volatile uintptr_t _pad_00a6 = uintptr_t(0) + 0xa6; (void)_pad_00a6;
-  volatile uintptr_t _pad_00a8 = uintptr_t(0) + 0xa8; (void)_pad_00a8;
-  volatile uintptr_t _pad_00b0 = uintptr_t(0) + 0xb0; (void)_pad_00b0;
-  volatile uintptr_t _pad_00c7 = uintptr_t(0) + 0xc7; (void)_pad_00c7;
-  volatile uintptr_t _pad_00c9 = uintptr_t(0) + 0xc9; (void)_pad_00c9;
-  volatile uintptr_t _pad_00ca = uintptr_t(0) + 0xca; (void)_pad_00ca;
-  volatile uintptr_t _pad_00d4 = uintptr_t(0) + 0xd4; (void)_pad_00d4;
   google::protobuf::Reflection const *reflection = message.GetReflection();
   bool const repeated = field->is_repeated();
   int const field_size = repeated ? reflection->FieldSize(message, field)
@@ -1246,29 +1170,6 @@ void google::protobuf::internal::WireFormat::SerializeFieldWithCachedSizes(
     google::protobuf::Message const &message,
     google::protobuf::io::CodedOutputStream *output)
 {
-  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
-  volatile uintptr_t _pad_001f = uintptr_t(0) + 0x1f; (void)_pad_001f;
-  volatile uintptr_t _pad_0028 = uintptr_t(0) + 0x28; (void)_pad_0028;
-  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
-  volatile uintptr_t _pad_0040 = uintptr_t(0) + 0x40; (void)_pad_0040;
-  volatile uintptr_t _pad_0048 = uintptr_t(0) + 0x48; (void)_pad_0048;
-  volatile uintptr_t _pad_004c = uintptr_t(0) + 0x4c; (void)_pad_004c;
-  volatile uintptr_t _pad_0050 = uintptr_t(0) + 0x50; (void)_pad_0050;
-  volatile uintptr_t _pad_0064 = uintptr_t(0) + 0x64; (void)_pad_0064;
-  volatile uintptr_t _pad_00a0 = uintptr_t(0) + 0xa0; (void)_pad_00a0;
-  volatile uintptr_t _pad_00a8 = uintptr_t(0) + 0xa8; (void)_pad_00a8;
-  volatile uintptr_t _pad_00e4 = uintptr_t(0) + 0xe4; (void)_pad_00e4;
-  volatile uintptr_t _pad_00f4 = uintptr_t(0) + 0xf4; (void)_pad_00f4;
-  volatile uintptr_t _pad_0104 = uintptr_t(0) + 0x104; (void)_pad_0104;
-  volatile uintptr_t _pad_0144 = uintptr_t(0) + 0x144; (void)_pad_0144;
-  volatile uintptr_t _pad_0148 = uintptr_t(0) + 0x148; (void)_pad_0148;
-  volatile uintptr_t _pad_0154 = uintptr_t(0) + 0x154; (void)_pad_0154;
-  volatile uintptr_t _pad_018c = uintptr_t(0) + 0x18c; (void)_pad_018c;
-  volatile uintptr_t _pad_01a4 = uintptr_t(0) + 0x1a4; (void)_pad_01a4;
-  volatile uintptr_t _pad_01a8 = uintptr_t(0) + 0x1a8; (void)_pad_01a8;
-  volatile uintptr_t _pad_01f0 = uintptr_t(0) + 0x1f0; (void)_pad_01f0;
-  volatile uintptr_t _pad_02f0 = uintptr_t(0) + 0x2f0; (void)_pad_02f0;
-  volatile uintptr_t _pad_0318 = uintptr_t(0) + 0x318; (void)_pad_0318;
   google::protobuf::Reflection const *reflection = message.GetReflection();
 
   if (field->is_extension() && WireMessageSetWireFormat(field->containing_type()) &&
@@ -1472,12 +1373,6 @@ void google::protobuf::internal::WireFormat::SerializeWithCachedSizes(
     int size,
     google::protobuf::io::CodedOutputStream *output)
 {
-  volatile uintptr_t _pad_0011 = uintptr_t(0) + 0x11; (void)_pad_0011;
-  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
-  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
-  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
-  volatile uintptr_t _pad_0040 = uintptr_t(0) + 0x40; (void)_pad_0040;
-  volatile uintptr_t _pad_0048 = uintptr_t(0) + 0x48; (void)_pad_0048;
   google::protobuf::Descriptor const *descriptor = message.GetDescriptor();
   google::protobuf::Reflection const *reflection = message.GetReflection();
   int const expected_endpoint = output->ByteCount() + size;
@@ -1516,10 +1411,6 @@ int google::protobuf::internal::WireFormat::MessageSetItemByteSize(
     google::protobuf::FieldDescriptor const *field,
     google::protobuf::Message const &message)
 {
-  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
-  volatile uintptr_t _pad_0034 = uintptr_t(0) + 0x34; (void)_pad_0034;
-  volatile uintptr_t _pad_0048 = uintptr_t(0) + 0x48; (void)_pad_0048;
-  volatile uintptr_t _pad_0068 = uintptr_t(0) + 0x68; (void)_pad_0068;
   google::protobuf::Reflection const *reflection = message.GetReflection();
   int size = google::protobuf::internal::WireFormatLite::kMessageSetItemTagsSize;
   size += google::protobuf::io::CodedOutputStream::VarintSize32(field->number_);
@@ -1540,16 +1431,6 @@ int google::protobuf::internal::WireFormat::FieldByteSize(
     google::protobuf::FieldDescriptor const *field,
     google::protobuf::Message const &message)
 {
-  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
-  volatile uintptr_t _pad_001f = uintptr_t(0) + 0x1f; (void)_pad_001f;
-  volatile uintptr_t _pad_0028 = uintptr_t(0) + 0x28; (void)_pad_0028;
-  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
-  volatile uintptr_t _pad_0040 = uintptr_t(0) + 0x40; (void)_pad_0040;
-  volatile uintptr_t _pad_0048 = uintptr_t(0) + 0x48; (void)_pad_0048;
-  volatile uintptr_t _pad_004c = uintptr_t(0) + 0x4c; (void)_pad_004c;
-  volatile uintptr_t _pad_0050 = uintptr_t(0) + 0x50; (void)_pad_0050;
-  volatile uintptr_t _pad_0064 = uintptr_t(0) + 0x64; (void)_pad_0064;
-  volatile uintptr_t _pad_0074 = uintptr_t(0) + 0x74; (void)_pad_0074;
   google::protobuf::Reflection const *reflection = message.GetReflection();
 
   if (field->is_extension() && WireMessageSetWireFormat(field->containing_type()) &&
@@ -1591,9 +1472,6 @@ int google::protobuf::internal::WireFormat::FieldByteSize(
 // 原库体: ListFields 后逐字段 FieldByteSize 求和, 再按 message_set 与否加未知字段尺寸.
 int google::protobuf::internal::WireFormat::ByteSize(google::protobuf::Message const &message)
 {
-  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
-  volatile uintptr_t _pad_0040 = uintptr_t(0) + 0x40; (void)_pad_0040;
-  volatile uintptr_t _pad_0048 = uintptr_t(0) + 0x48; (void)_pad_0048;
   google::protobuf::Descriptor const *descriptor = message.GetDescriptor();
   google::protobuf::Reflection const *reflection = message.GetReflection();
 
@@ -1628,16 +1506,6 @@ void google::protobuf::internal::WireFormat::VerifyUTF8StringFallback(
     google::protobuf::internal::WireFormat::Operation op,
     char const *field_name)
 {
-  volatile uintptr_t _pad_004c = uintptr_t(0) + 0x4c; (void)_pad_004c;
-  volatile uintptr_t _pad_0050 = uintptr_t(0) + 0x50; (void)_pad_0050;
-  volatile uintptr_t _pad_0054 = uintptr_t(0) + 0x54; (void)_pad_0054;
-  volatile uintptr_t _pad_005c = uintptr_t(0) + 0x5c; (void)_pad_005c;
-  volatile uintptr_t _pad_0060 = uintptr_t(0) + 0x60; (void)_pad_0060;
-  volatile uintptr_t _pad_006c = uintptr_t(0) + 0x6c; (void)_pad_006c;
-  volatile uintptr_t _pad_0074 = uintptr_t(0) + 0x74; (void)_pad_0074;
-  volatile uintptr_t _pad_0088 = uintptr_t(0) + 0x88; (void)_pad_0088;
-  volatile uintptr_t _pad_0098 = uintptr_t(0) + 0x98; (void)_pad_0098;
-  volatile uintptr_t _pad_009c = uintptr_t(0) + 0x9c; (void)_pad_009c;
   if (google::protobuf::internal::IsStructurallyValidUTF8(data, size) != 0)
   {
     return;
@@ -1681,21 +1549,6 @@ bool google::protobuf::internal::WireFormat::ParseAndMergeMessageSetItem(
     google::protobuf::io::CodedInputStream *input,
     google::protobuf::Message *message)
 {
-  volatile uintptr_t _pad_0019 = uintptr_t(0) + 0x19; (void)_pad_0019;
-  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
-  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
-  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
-  volatile uintptr_t _pad_0028 = uintptr_t(0) + 0x28; (void)_pad_0028;
-  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
-  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
-  volatile uintptr_t _pad_0034 = uintptr_t(0) + 0x34; (void)_pad_0034;
-  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
-  volatile uintptr_t _pad_003c = uintptr_t(0) + 0x3c; (void)_pad_003c;
-  volatile uintptr_t _pad_0048 = uintptr_t(0) + 0x48; (void)_pad_0048;
-  volatile uintptr_t _pad_00f4 = uintptr_t(0) + 0xf4; (void)_pad_00f4;
-  volatile uintptr_t _pad_0104 = uintptr_t(0) + 0x104; (void)_pad_0104;
-  volatile uintptr_t _pad_012c = uintptr_t(0) + 0x12c; (void)_pad_012c;
-  volatile uintptr_t _pad_0190 = uintptr_t(0) + 0x190; (void)_pad_0190;
   google::protobuf::Reflection const *reflection = message->GetReflection();
   std::string buffer;
   int type_id = 0;
@@ -1781,9 +1634,6 @@ bool google::protobuf::internal::WireFormat::ParseAndMergePartial(
     google::protobuf::io::CodedInputStream *input,
     google::protobuf::Message *message)
 {
-  volatile uintptr_t _pad_0048 = uintptr_t(0) + 0x48; (void)_pad_0048;
-  volatile uintptr_t _pad_0120 = uintptr_t(0) + 0x120; (void)_pad_0120;
-  volatile uintptr_t _pad_0134 = uintptr_t(0) + 0x134; (void)_pad_0134;
   google::protobuf::Descriptor const *descriptor = message->GetDescriptor();
   google::protobuf::Reflection const *reflection = message->GetReflection();
 

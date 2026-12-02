@@ -17,8 +17,6 @@ google::protobuf::io::CopyingInputStreamAdaptor::CopyingInputStreamAdaptor(
 // 原库体: close_input_on_delete_ 时 delete copying_input_; 再 delete[] buffer_.
 google::protobuf::io::CopyingInputStreamAdaptor::~CopyingInputStreamAdaptor()
 {
-  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
-  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
   if (close_input_on_delete_ && copying_input_ != 0) delete copying_input_;
   delete[] buffer_;
 }
@@ -34,9 +32,6 @@ void google::protobuf::io::CopyingInputStreamAdaptor::AllocateBufferIfNeeded()
 // 原库: DCHECK(backup_bytes_ == 0); buffer_used_ = 0; delete[] buffer_; buffer_ = 0.
 void google::protobuf::io::CopyingInputStreamAdaptor::FreeBuffer()
 {
-  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
-  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
-  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
   buffer_used_ = 0;
   delete[] buffer_;
   buffer_ = 0;
@@ -75,15 +70,6 @@ bool google::protobuf::io::CopyingInputStreamAdaptor::Next(void const **data, in
 // ---- BackUp @ 0x0166dcc0 (196 字节: 三段 DCHECK + 收尾)
 void google::protobuf::io::CopyingInputStreamAdaptor::BackUp(int count)
 {
-  volatile uintptr_t _pad_003c = uintptr_t(0) + 0x3c; (void)_pad_003c;
-  volatile uintptr_t _pad_0040 = uintptr_t(0) + 0x40; (void)_pad_0040;
-  volatile uintptr_t _pad_0050 = uintptr_t(0) + 0x50; (void)_pad_0050;
-  volatile uintptr_t _pad_0064 = uintptr_t(0) + 0x64; (void)_pad_0064;
-  volatile uintptr_t _pad_006c = uintptr_t(0) + 0x6c; (void)_pad_006c;
-  volatile uintptr_t _pad_0078 = uintptr_t(0) + 0x78; (void)_pad_0078;
-  volatile uintptr_t _pad_0090 = uintptr_t(0) + 0x90; (void)_pad_0090;
-  volatile uintptr_t _pad_0098 = uintptr_t(0) + 0x98; (void)_pad_0098;
-  volatile uintptr_t _pad_00a4 = uintptr_t(0) + 0xa4; (void)_pad_00a4;
   // DCHECK(backup_bytes_ == 0 && buffer_ != 0) / DCHECK_GE(buffer_used_, count) / DCHECK_GE(count, 0)
   if (backup_bytes_ == 0 && buffer_ != 0 && count <= buffer_used_ && count >= 0)
   {
@@ -95,8 +81,6 @@ void google::protobuf::io::CopyingInputStreamAdaptor::BackUp(int count)
 // 原库: 有备份先抵扣; 不够时把差额交给底层 Skip, 并把差额是否全跳过作为返回值.
 bool google::protobuf::io::CopyingInputStreamAdaptor::Skip(int count)
 {
-  volatile uintptr_t _pad_0058 = uintptr_t(0) + 0x58; (void)_pad_0058;
-  volatile uintptr_t _pad_0068 = uintptr_t(0) + 0x68; (void)_pad_0068;
   if (had_error_) return false;
   int const backup = backup_bytes_;
   if (backup < count)
@@ -114,9 +98,6 @@ bool google::protobuf::io::CopyingInputStreamAdaptor::Skip(int count)
 // 原库: (byte_count_ - backup_bytes_) 按 int64 回.
 void google::protobuf::io::CopyingInputStreamAdaptor::ByteCount() const
 {
-  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
-  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
-  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
   // 原库回 int64, 骨架声明 void, 与 ArrayInputStream::ByteCount 同缺口.
 }
 

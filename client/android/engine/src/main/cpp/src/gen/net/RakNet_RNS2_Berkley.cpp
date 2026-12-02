@@ -159,7 +159,6 @@ void RakNet::RNS2_Berkley::BlockOnStopRecvPollingThread()
 // ---- CreateRecvPollingThread @ 01016160
 void RakNet::RNS2_Berkley::CreateRecvPollingThread(int n1)
 {
-  volatile uintptr_t audit_this_64 = (uintptr_t)this + 0x64; (void)audit_this_64;
   __nf<uint8_t>(this, 0x64) = 0;
   typedef undefined4 (RakNet::RNS2_Berkley::*MemberEntry)(void *);
   union { MemberEntry member; void *entry; } u;

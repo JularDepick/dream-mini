@@ -93,7 +93,6 @@ template <typename TypeHandler>
 // ---- AddAllocated @ 0x0165c11e
 void google::protobuf::internal::RepeatedPtrFieldBase::AddAllocated(typename TypeHandler::Type *value)
 {
-  volatile uintptr_t _pad_0001 = uintptr_t(0) + 0x1; (void)_pad_0001;
   if (current_size_ == total_size_)
   {
     Reserve(total_size_ + 1);

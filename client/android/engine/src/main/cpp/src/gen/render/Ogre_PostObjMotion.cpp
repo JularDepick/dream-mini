@@ -30,11 +30,6 @@ void Ogre::PostObjMotion::EndObject(Ogre::Entity*)
 // ---- StopObject @ 0x00eca510: 转发本类 vt[2] EndObject, 实参原样透传
 void Ogre::PostObjMotion::StopObject(Ogre::Entity* entity)
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x8; (void)audit_off_1;
-  (void)audit_base;
 
   this->EndObject(entity);
 }
@@ -42,11 +37,6 @@ void Ogre::PostObjMotion::StopObject(Ogre::Entity* entity)
 // ---- DelayStopObject @ 0x00eca51c: 延迟停止仍立即转发 vt[2] EndObject, float 参数原库未使用
 void Ogre::PostObjMotion::DelayStopObject(Ogre::Entity* entity, float)
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x8; (void)audit_off_1;
-  (void)audit_base;
 
   this->EndObject(entity);
 }

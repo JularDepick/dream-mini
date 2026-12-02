@@ -77,12 +77,6 @@ void google::protobuf::UninterpretedOption::SetCachedSize(int size) const
 // ---- GetMetadata @ 0x0164c5a4
 google::protobuf::Metadata google::protobuf::UninterpretedOption::GetMetadata() const
 {
-  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
-  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
-  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
-  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
-  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
-  volatile uintptr_t _pad_0044 = uintptr_t(0) + 0x44; (void)_pad_0044;
   return google::protobuf::Metadata();
 }
 

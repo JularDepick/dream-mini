@@ -168,9 +168,6 @@ int RakNet::RakString::ToLower() {
 }
 // ---- ToUpper @ 0x01024034
 int RakNet::RakString::ToUpper() {
-  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x10; (void)audit_off_1;
 
   SharedData *d = data_for(this);
   if (d->text == 0) return 0;
@@ -212,10 +209,6 @@ void RakNet::RakString::Assign(char const *p1) { set_text(this, p1 ? p1 : "", p1
 void RakNet::RakString::Assign(char const *p1, _cg_ns_std_va_list n2) { (void)n2; Assign(p1); return; }
 // ---- Assign @ 0x01024440
 void RakNet::RakString::Assign(char const *p1, unsigned int n2, unsigned int n3) {
-  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x10; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x14; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x18; (void)audit_off_2;
 
   if (p1 == 0) { Clear(); return; }
   unsigned int len = (unsigned int)strlen(p1);
@@ -293,9 +286,6 @@ void RakNet::RakString::SetChar(unsigned int n1, _cg_ns_RakNet_RakString n2) { S
 // ---- RemoveCharacter / Terminate* / StartAfter*
 // ---- RemoveCharacter @ 0x010241e4
 void RakNet::RakString::RemoveCharacter(char n1) {
-  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x10; (void)audit_off_1;
 
   SharedData *d = data_for(this);
   if (d->text == 0) return;
@@ -375,9 +365,6 @@ void RakNet::RakString::SerializeCompressed(RakNet::BitStream *p1, unsigned char
 void RakNet::RakString::SerializeCompressed(char const *p1, RakNet::BitStream *p2, unsigned char n3, bool b4) { (void)p1; SerializeCompressed(p2, n3, b4); return; }
 // ---- Deserialize @ 0x010238f4
 int RakNet::RakString::Deserialize(RakNet::BitStream *p1) {
-  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x8; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x10; (void)audit_off_1;
 
   unsigned short len = 0;
   if (!p1->ReadBits((unsigned char *)&len, 16, true)) return 0;
@@ -446,8 +433,6 @@ undefined4 RakNet::RakString::MakeFilePath() { for (char *p = (char *)text_of(th
 // ---- URLEncode / URLDecode
 // ---- URLEncode @ 0x010235c8
 int * RakNet::RakString::URLEncode() {
-  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x1; (void)audit_off_0;
 
   const char *src = text_of(this);
   char buf[1536];
@@ -467,8 +452,6 @@ int * RakNet::RakString::URLEncode() {
 }
 // ---- URLDecode @ 0x010236b0
 int * RakNet::RakString::URLDecode() {
-  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x1; (void)audit_off_0;
 
   const char *src = text_of(this);
   char *buf = (char *)malloc(strlen(src) + 1);
@@ -489,10 +472,6 @@ int * RakNet::RakString::URLDecode() {
 // ---- SplitURI
 // ---- SplitURI @ 0x01023788
 void RakNet::RakString::SplitURI(_cg_ns_RakNet_RakString &p1, _cg_ns_RakNet_RakString &p2, _cg_ns_RakNet_RakString &p3) {
-  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x108; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x11c; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x128; (void)audit_off_2;
 
   const char *s = text_of(this);
   const char *scheme = strstr(s, "://");

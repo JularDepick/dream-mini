@@ -25,11 +25,6 @@ Ogre::Model::~Model()
 // ---- getRTTI @ 0x00ed22cc
 Ogre::RuntimeClass const* Ogre::Model::getRTTI() const
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x4; (void)audit_off_1;
-  (void)audit_base;
 
   return &Ogre::Model::m_RTTI;
 }

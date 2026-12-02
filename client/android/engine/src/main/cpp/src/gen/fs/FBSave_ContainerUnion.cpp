@@ -107,8 +107,6 @@ bool VerifyContainerUnion(flatbuffers::Verifier &verifier, const void *obj, Cont
 {
   // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
   uintptr_t param_1 = 0; (void)param_1;
-  volatile uintptr_t audit_off_0 = (uintptr_t)param_1 + 0x4; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)param_1 + 0x8; (void)audit_off_1;
 
   switch ((unsigned int)type)
   {

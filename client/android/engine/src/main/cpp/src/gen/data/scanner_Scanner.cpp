@@ -21,8 +21,6 @@ void scanner::Scanner::choosePoint(_cg_tmpl_cv_Point_int, _cg_tmpl_std_vector_cv
 // ---- pointSideLine @ 0x0171f2a4 (原库空体)
 void scanner::Scanner::pointSideLine(_cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point_int)
 {
-  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
-  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
   // 原库体: 空.
 }
 

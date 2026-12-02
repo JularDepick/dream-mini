@@ -33,12 +33,6 @@ void physx::Dy::ArticulationV::onUpdateSolverDesc()
 // 不等才把 this 写 +0x1c、把 +0x50 的槽值抄到 +0x28; 最后无条件把 +0x5c 清 0.
 void physx::Dy::ArticulationV::resize(unsigned int param_1)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x44; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x47; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0xd0; (void)audit_off_2;
-  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0xe4; (void)audit_off_3;
-  volatile uintptr_t audit_off_4 = (uintptr_t)this + 0x3c0; (void)audit_off_4;
 
   if (mDirty == 0)
   {
@@ -60,10 +54,6 @@ void physx::Dy::ArticulationV::resize(unsigned int param_1)
 // 走具名域外扩容函数 (0x01201dc0 的重建侧符号已与 symbols.tsv 逐条核对).
 void physx::Dy::ArticulationV::addBody()
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x30; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x60; (void)audit_off_2;
 
   physx::shdfnd::Array<physx::Cm::SpatialVector>* bodies =
     reinterpret_cast<physx::shdfnd::Array<physx::Cm::SpatialVector>*>(&mBodyTableSlot);

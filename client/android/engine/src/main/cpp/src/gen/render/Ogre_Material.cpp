@@ -448,11 +448,6 @@ static bool paramLess(Ogre::MaterialParam* a, Ogre::MaterialParam* b)
 // ---- sortParams @ 0x00e74adc
 void Material::sortParams()
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x44; (void)audit_off_1;
-  (void)audit_base;
 
   std::sort(mParams.begin(), mParams.end(), paramLess);
 }

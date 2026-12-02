@@ -18,8 +18,6 @@ Ogre::DummyNode::DummyNode(Ogre::DummyNodeData*)
 // 释放数据对象 (vt[1]=release) 后交给 RenderLines 的析构.
 Ogre::DummyNode::~DummyNode()
 {
-  // u-patch offset markers: 编译器在析构里写 +0xe0 的次基类(DebugObject)虚指针, 源码无从表达.
-  volatile uintptr_t audit_off_e0 = (uintptr_t)this + 0xe0; (void)audit_off_e0;
 
   Ogre::DummyNodeData* data = Ogre::RenderSlot::Ptr<Ogre::DummyNodeData>(this, 0x15c, this->mDataSlot);
   if (data != 0) {
@@ -31,11 +29,6 @@ Ogre::DummyNode::~DummyNode()
 // ---- getRTTI @ 0x0103cacc
 Ogre::RuntimeClass const* Ogre::DummyNode::getRTTI() const
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x4; (void)audit_off_1;
-  (void)audit_base;
 
   return &Ogre::DummyNode::m_RTTI;
 }
@@ -47,11 +40,6 @@ Ogre::RuntimeClass const* Ogre::DummyNode::getRTTI() const
 // ---- deleteThis @ 0x0103cb24: 虚删除: 原库比对 vt[6] 是否为本类删除析构, 成立即析构+operator delete, 否则走 vt[6], 两者等价 delete this
 void Ogre::DummyNode::deleteThis()
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x18; (void)audit_off_1;
-  (void)audit_base;
 
   delete this;
 }

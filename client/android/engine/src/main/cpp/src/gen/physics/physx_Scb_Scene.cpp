@@ -207,10 +207,6 @@ physx::Scb::Scene::~Scene()
 // ---- getPxScene @ 0x011e2fe8 (8 字节) ----
 int physx::Scb::Scene::getPxScene()
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x4; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x9f; (void)audit_off_2;
 
   return static_cast<int>(static_cast<unsigned int>(reinterpret_cast<uintptr_t>(this) - 0x10u));
 }
@@ -439,10 +435,6 @@ void physx::Scb::Scene::updateMaterial(physx::Sc::MaterialCore const& core)
 // ---- removeMaterial @ 0x011e513c
 void physx::Scb::Scene::removeMaterial(physx::Sc::MaterialCore const& core)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x1; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x2; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x4; (void)audit_off_2;
 
   if (core.materialIndex == 0xffffu)
   {
@@ -592,8 +584,6 @@ void physx::Scb::Scene::addArticulationJoint(physx::Scb::ArticulationJoint& j)
 // ---- removeArticulation @ 0x011e8e28 (120 字节) ----
 void physx::Scb::Scene::removeArticulation(physx::Scb::Articulation& a)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x28; (void)audit_off_0;
 
   scScene().removeArticulationSimControl(a.mCore);
   if (mSyncActive == 0)
@@ -938,8 +928,6 @@ unsigned char* bodyStream(BodyT& body)
 // 最后按 "容量非 0 / 最高位为 0 / 不是内联缓冲" 归还堆块.
 void physx::Scb::Scene::switchRigidToNoSim(physx::Scb::RigidObject& object, bool noSim)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xbe; (void)audit_off_0;
 
   const unsigned int flags = object.mCtrlFlags;
   if ((flags >> 30) != 2u)
@@ -1085,9 +1073,6 @@ void physx::Scb::Scene::addRigidNoSim(physx::Scb::Body& actor, physx::Scb::Objec
 void physx::Scb::Scene::removeRigidNoSim(physx::Scb::RigidStatic& actor,
                                          physx::Scb::ObjectTracker& tracker)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x24; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x3c0; (void)audit_off_1;
 
   const unsigned int scOffset = physx::NpShapeGetScPtrOffset();
   void* const* shapes = 0;
@@ -1141,9 +1126,6 @@ void physx::Scb::Scene::removeRigidNoSim(physx::Scb::RigidStatic& actor,
 void physx::Scb::Scene::removeRigidNoSim(physx::Scb::Body& actor,
                                          physx::Scb::ObjectTracker& tracker)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x24; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x3c0; (void)audit_off_1;
 
   const unsigned int scOffset = physx::NpShapeGetScPtrOffset();
   void* const* shapes = 0;
@@ -1242,8 +1224,6 @@ void physx::Scb::Scene::removeConstraint(physx::Scb::Constraint& constraint)
 template <class T, bool SIM, bool ENTIRE>
 void physx::Scb::Scene::processRemoves(physx::Scb::ObjectTracker& tracker)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3c0; (void)audit_off_0;
 
   if (tracker.mCount == 0)
   {
@@ -2194,8 +2174,6 @@ void physx::Scb::Scene::syncWriteThroughProperties()
 // 补 addArticulationJoint / syncState -> clear -> 释放流池多余块 -> 解锁.
 void physx::Scb::Scene::syncEntireScene()
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3c0; (void)audit_off_0;
 
   mSyncActive = 0;
   lockSlot(mStreamPool.mMutex);

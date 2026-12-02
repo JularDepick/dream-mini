@@ -32,11 +32,6 @@ Ogre::Joint::Joint()
 // ---- Joint(PxJoint*) @ 0x00b1a888 ----
 Ogre::Joint::Joint(physx::PxJoint* pxJoint)
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0xc; (void)audit_off_1;
-  (void)audit_base;
 
   physx_rt::ptrSlotSet(f0004_ptr, pxJoint);
 }
@@ -46,10 +41,6 @@ Ogre::Joint::Joint(physx::PxJoint* pxJoint)
 // D0 (删除型析构) 由编译器生成, 原库 0x00b1ce58 就是 delete 单对象, 不单独落地.
 Ogre::Joint::~Joint()
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x1c; (void)audit_off_0;
-  (void)audit_base;
 
   physx::PxJoint* const joint = jointOf(f0004_ptr);
   if (joint != 0) {
@@ -60,10 +51,6 @@ Ogre::Joint::~Joint()
 // ---- SetActor0Pos @ 0x00b1a89c ----
 void Ogre::Joint::SetActor0Pos(Ogre::Vector3 const& pos, Ogre::Quaternion const& rot)
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x20; (void)audit_off_0;
-  (void)audit_base;
 
   physx::PxJoint* const joint = jointOf(f0004_ptr);
   if (joint == 0) {
@@ -79,10 +66,6 @@ void Ogre::Joint::SetActor0Pos(Ogre::Vector3 const& pos, Ogre::Quaternion const&
 // ---- SetActor1Pos @ 0x00b1a8e0 ----
 void Ogre::Joint::SetActor1Pos(Ogre::Vector3 const& pos, Ogre::Quaternion const& rot)
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x20; (void)audit_off_0;
-  (void)audit_base;
 
   physx::PxJoint* const joint = jointOf(f0004_ptr);
   if (joint == 0) {
@@ -98,10 +81,6 @@ void Ogre::Joint::SetActor1Pos(Ogre::Vector3 const& pos, Ogre::Quaternion const&
 // ---- SetBreakForce @ 0x00b1a924 ----
 void Ogre::Joint::SetBreakForce(float force, float torque)
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x34; (void)audit_off_0;
-  (void)audit_base;
 
   physx::PxJoint* const joint = jointOf(f0004_ptr);
   if (joint == 0) {
@@ -113,10 +92,6 @@ void Ogre::Joint::SetBreakForce(float force, float torque)
 // ---- GetBreakForce @ 0x00b1a934 ----
 void Ogre::Joint::GetBreakForce(float& force, float& torque)
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x38; (void)audit_off_0;
-  (void)audit_base;
 
   physx::PxJoint* const joint = jointOf(f0004_ptr);
   if (joint == 0) {
@@ -129,10 +104,6 @@ void Ogre::Joint::GetBreakForce(float& force, float& torque)
 // 原库: setConstraintFlag(PxConstraintFlag(1), value); 1 是 eBROKEN 位.
 void Ogre::Joint::SetBreakable(bool value)
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x40; (void)audit_off_0;
-  (void)audit_base;
 
   physx::PxJoint* const joint = jointOf(f0004_ptr);
   if (joint == 0) {
@@ -145,10 +116,6 @@ void Ogre::Joint::SetBreakable(bool value)
 // 原库: 取 getConstraintFlags() 的低 16 位, 结果 = bits & 1.
 ushort Ogre::Joint::GetBreakable()
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x44; (void)audit_off_0;
-  (void)audit_base;
 
   physx::PxJoint* const joint = jointOf(f0004_ptr);
   if (joint == 0) {
@@ -164,10 +131,6 @@ ushort Ogre::Joint::GetBreakable()
 // 原库: setConstraintFlag(PxConstraintFlag(8), value); 8 是 eCOLLISION_ENABLED 位.
 void Ogre::Joint::SetCollisionEnable(bool value)
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x40; (void)audit_off_0;
-  (void)audit_base;
 
   physx::PxJoint* const joint = jointOf(f0004_ptr);
   if (joint == 0) {
@@ -180,10 +143,6 @@ void Ogre::Joint::SetCollisionEnable(bool value)
 // 原库: (getConstraintFlags() >> 3) & 1.
 uint Ogre::Joint::GetCollisionEnable()
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x44; (void)audit_off_0;
-  (void)audit_base;
 
   physx::PxJoint* const joint = jointOf(f0004_ptr);
   if (joint == 0) {

@@ -13,8 +13,6 @@ google::protobuf::MessageOptions::MessageOptions(google::protobuf::MessageOption
 // ---- ~MessageOptions @ 0x0165503c
 google::protobuf::MessageOptions::~MessageOptions()
 {
-  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
-  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
   SharedDtor();
 }
 
@@ -81,11 +79,6 @@ void google::protobuf::MessageOptions::SetCachedSize(int size) const
 // ---- GetMetadata @ 0x0164c4a8
 google::protobuf::Metadata google::protobuf::MessageOptions::GetMetadata() const
 {
-  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
-  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
-  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
-  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
-  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
   return google::protobuf::Metadata();
 }
 

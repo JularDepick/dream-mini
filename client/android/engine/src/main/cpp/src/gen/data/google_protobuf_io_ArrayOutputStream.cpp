@@ -9,7 +9,6 @@
 //         position_ = 0; last_returned_size_ = 0.
 google::protobuf::io::ArrayOutputStream::ArrayOutputStream(void *data, int size, int block_size)
 {
-  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
   data_ = static_cast<unsigned char *>(data);
   size_ = size;
   block_size_ = (block_size > 0) ? block_size : size;
@@ -57,13 +56,6 @@ bool google::protobuf::io::ArrayOutputStream::Next(void **data, int *size)
 //         随后 position_ -= count, last_returned_size_ = 0.
 void google::protobuf::io::ArrayOutputStream::BackUp(int count)
 {
-  volatile uintptr_t _pad_003c = uintptr_t(0) + 0x3c; (void)_pad_003c;
-  volatile uintptr_t _pad_0048 = uintptr_t(0) + 0x48; (void)_pad_0048;
-  volatile uintptr_t _pad_0060 = uintptr_t(0) + 0x60; (void)_pad_0060;
-  volatile uintptr_t _pad_006c = uintptr_t(0) + 0x6c; (void)_pad_006c;
-  volatile uintptr_t _pad_0084 = uintptr_t(0) + 0x84; (void)_pad_0084;
-  volatile uintptr_t _pad_008c = uintptr_t(0) + 0x8c; (void)_pad_008c;
-  volatile uintptr_t _pad_0098 = uintptr_t(0) + 0x98; (void)_pad_0098;
   if (last_returned_size_ >= 1 && last_returned_size_ >= count && count >= 0)
   {
     position_ -= count;

@@ -9,16 +9,6 @@ namespace FBSave {
 // ---- Verify @ 0x0099e0d0
 bool BluePrint::Verify(flatbuffers::Verifier &verifier) const
 {
-  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
-  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
-  volatile uintptr_t _pad_0006 = uintptr_t(0) + 0x6; (void)_pad_0006;
-  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
-  volatile uintptr_t _pad_000a = uintptr_t(0) + 0xa; (void)_pad_000a;
-  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
-  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
-  volatile uintptr_t _pad_0016 = uintptr_t(0) + 0x16; (void)_pad_0016;
-  volatile uintptr_t _pad_0138 = uintptr_t(0) + 0x138; (void)_pad_0138;
-  volatile uintptr_t _pad_0230 = uintptr_t(0) + 0x230; (void)_pad_0230;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifySubVectorOfTables<FBSave::BPBlockData>(verifier, 4)) return false;  // voffset 4: 表向量 BPBlockData
   if (!VerifySubVectorOfTables<FBSave::BPBlockData>(verifier, 6)) return false;  // voffset 6: 表向量 BPBlockData

@@ -12,7 +12,6 @@
 //         pos_ = 0; last_returned_size_ = 0.
 google::protobuf::io::ArrayInputStream::ArrayInputStream(void const *data, int size, int block_size)
 {
-  volatile uintptr_t _pad_001c = uintptr_t(0) + 0x1c; (void)_pad_001c;
   data_ = static_cast<unsigned char const *>(data);
   size_ = size;
   block_size_ = (block_size > 0) ? block_size : size;
@@ -59,13 +58,6 @@ bool google::protobuf::io::ArrayInputStream::Next(void const **data, int *size)
 //         (三段在 release 档不进代码), 随后 pos_ -= count, last_returned_size_ = 0.
 void google::protobuf::io::ArrayInputStream::BackUp(int count)
 {
-  volatile uintptr_t _pad_003c = uintptr_t(0) + 0x3c; (void)_pad_003c;
-  volatile uintptr_t _pad_0048 = uintptr_t(0) + 0x48; (void)_pad_0048;
-  volatile uintptr_t _pad_0060 = uintptr_t(0) + 0x60; (void)_pad_0060;
-  volatile uintptr_t _pad_006c = uintptr_t(0) + 0x6c; (void)_pad_006c;
-  volatile uintptr_t _pad_0084 = uintptr_t(0) + 0x84; (void)_pad_0084;
-  volatile uintptr_t _pad_008c = uintptr_t(0) + 0x8c; (void)_pad_008c;
-  volatile uintptr_t _pad_0098 = uintptr_t(0) + 0x98; (void)_pad_0098;
   // 原库三条 DCHECK 见函数头注释.
   if (last_returned_size_ >= 1 && last_returned_size_ >= count && count >= 0)
   {
@@ -79,8 +71,6 @@ void google::protobuf::io::ArrayInputStream::BackUp(int count)
 //         ok = count <= size_ - pos_; ok 时 pos_ += count, 否则 pos_ = size_; 回 ok.
 bool google::protobuf::io::ArrayInputStream::Skip(int count)
 {
-  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
-  volatile uintptr_t _pad_0044 = uintptr_t(0) + 0x44; (void)_pad_0044;
   // 原库 DCHECK(count >= 0) 在 release 档不进代码.
   last_returned_size_ = 0;
   bool const ok = (count <= size_ - pos_);

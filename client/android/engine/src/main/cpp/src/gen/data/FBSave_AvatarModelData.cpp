@@ -8,8 +8,6 @@ namespace FBSave {
 // ---- Verify @ 0x0099b634
 bool AvatarModelData::Verify(flatbuffers::Verifier &verifier) const
 {
-  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
-  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
   if (!VerifyTableStart(verifier)) return false;
   if (!VerifySubString(verifier, 4)) return false;  // voffset 4: 字符串
   if (!VerifyField<unsigned int>(verifier, 6)) return false;  // voffset 6: 4 字节

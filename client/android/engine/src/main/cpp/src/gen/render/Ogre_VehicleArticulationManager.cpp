@@ -36,11 +36,6 @@ void Ogre::VehicleArticulationManager::deleteVehicleArticulation(Ogre::VehicleAr
 void Ogre::VehicleArticulationManager::free(Ogre::VehicleArticulation* articulation)
 
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x4; (void)audit_off_1;
-  (void)audit_base;
 
   if (articulation != 0)
   {
@@ -79,10 +74,6 @@ void Ogre::VehicleArticulationManager::resetVehicleArticulation(physx::PxTransfo
 void Ogre::VehicleArticulationManager::resetVehicleArticulation(physx::PxTransform const& pose, unsigned int index)
 
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  (void)audit_base;
 
   Ogre::VehicleArticulation** table = reinterpret_cast<Ogre::VehicleArticulation**>(static_cast<uintptr_t>(f00f4_u32));
   resetVehicleArticulation(pose, table[index]);

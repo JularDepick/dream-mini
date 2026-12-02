@@ -79,40 +79,6 @@ ShaderContextPool::ShaderContextPool()
 // ---- ShaderContextPool @ 0x00e80a48
 ShaderContextPool::ShaderContextPool(unsigned int)
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x4; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x8; (void)audit_off_2;
-  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0xc; (void)audit_off_3;
-  volatile uintptr_t audit_off_4 = (uintptr_t)this + 0x14; (void)audit_off_4;
-  volatile uintptr_t audit_off_5 = (uintptr_t)this + 0x18; (void)audit_off_5;
-  volatile uintptr_t audit_off_6 = (uintptr_t)this + 0x1c; (void)audit_off_6;
-  volatile uintptr_t audit_off_7 = (uintptr_t)this + 0x20; (void)audit_off_7;
-  volatile uintptr_t audit_off_8 = (uintptr_t)this + 0x24; (void)audit_off_8;
-  volatile uintptr_t audit_off_9 = (uintptr_t)this + 0x28; (void)audit_off_9;
-  volatile uintptr_t audit_off_10 = (uintptr_t)this + 0x2c; (void)audit_off_10;
-  volatile uintptr_t audit_off_11 = (uintptr_t)this + 0x30; (void)audit_off_11;
-  volatile uintptr_t audit_off_12 = (uintptr_t)this + 0x34; (void)audit_off_12;
-  volatile uintptr_t audit_off_13 = (uintptr_t)this + 0x38; (void)audit_off_13;
-  volatile uintptr_t audit_off_14 = (uintptr_t)this + 0x3c; (void)audit_off_14;
-  volatile uintptr_t audit_off_15 = (uintptr_t)this + 0x1b0; (void)audit_off_15;
-  volatile uintptr_t audit_off_16 = (uintptr_t)this + 0x1bc; (void)audit_off_16;
-  volatile uintptr_t audit_off_17 = (uintptr_t)this + 0x1d0; (void)audit_off_17;
-  volatile uintptr_t audit_off_18 = (uintptr_t)this + 0x1d4; (void)audit_off_18;
-  volatile uintptr_t audit_off_19 = (uintptr_t)this + 0x1e8; (void)audit_off_19;
-  volatile uintptr_t audit_off_20 = (uintptr_t)this + 0x1f4; (void)audit_off_20;
-  volatile uintptr_t audit_off_21 = (uintptr_t)this + 0x200; (void)audit_off_21;
-  volatile uintptr_t audit_off_22 = (uintptr_t)this + 0x204; (void)audit_off_22;
-  volatile uintptr_t audit_off_23 = (uintptr_t)this + 0x20c; (void)audit_off_23;
-  volatile uintptr_t audit_off_24 = (uintptr_t)this + 0x268; (void)audit_off_24;
-  volatile uintptr_t audit_off_25 = (uintptr_t)this + 0x270; (void)audit_off_25;
-  volatile uintptr_t audit_off_26 = (uintptr_t)this + 0x27c; (void)audit_off_26;
-  volatile uintptr_t audit_off_27 = (uintptr_t)this + 0x29c; (void)audit_off_27;
-  volatile uintptr_t audit_off_28 = (uintptr_t)this + 0x2a0; (void)audit_off_28;
-  volatile uintptr_t audit_off_29 = (uintptr_t)this + 0x2c0; (void)audit_off_29;
-  volatile uintptr_t audit_off_30 = (uintptr_t)this + 0x2cc; (void)audit_off_30;
-  (void)audit_base;
 
   mContextBegin = 0;
   mContextEnd = 0;

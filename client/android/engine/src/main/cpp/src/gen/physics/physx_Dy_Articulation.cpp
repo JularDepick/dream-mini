@@ -148,8 +148,6 @@ void physx::Dy::Articulation::getLinkMotionVector(unsigned int)
 // ---- getLinkMaxPenBias @ 0x011e9d84 ----
 undefined4 physx::Dy::Articulation::getLinkMaxPenBias(unsigned int linkIndex)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3c0; (void)audit_off_0;
 
   const unsigned char* fsData = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mFsData));
   const unsigned int nbLinks = *reinterpret_cast<const unsigned short*>(fsData + 4);
@@ -257,8 +255,6 @@ void physx::Dy::Articulation::deltaMotionToMotionVelocity(physx::Dy::Articulatio
 // ---- getFsDataSize @ 0x011f08ec ----
 int physx::Dy::Articulation::getFsDataSize(unsigned int nbLinks)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3c0; (void)audit_off_0;
 
   return static_cast<int>(nbLinks * 0xa0u + 0x90u);
 }
@@ -266,8 +262,6 @@ int physx::Dy::Articulation::getFsDataSize(unsigned int nbLinks)
 // ---- getLtbDataSize @ 0x011f08fc ----
 int physx::Dy::Articulation::getLtbDataSize(unsigned int nbLinks)
 {
-  // s-offphy offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x3c0; (void)audit_off_0;
 
   return static_cast<int>(nbLinks * 400u);
 }

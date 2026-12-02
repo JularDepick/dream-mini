@@ -12,16 +12,12 @@ void lodepng_state_cleanup(LodePNGState *state);
 // ---- State @ 0x00e8cca4
 lodepng::State::State()
 {
-  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
-  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
   lodepng_state_init(this);
 }
 
 // ---- State @ 0x00e8ccc0 (拷贝构造)
 lodepng::State::State(lodepng::State const& other)
 {
-  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
-  volatile uintptr_t _pad_0018 = uintptr_t(0) + 0x18; (void)_pad_0018;
   lodepng_state_init(this);
   lodepng_state_copy(this, &other);
 }
@@ -29,8 +25,6 @@ lodepng::State::State(lodepng::State const& other)
 // ---- ~State @ 0x00e8b8c0
 lodepng::State::~State()
 {
-  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
-  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
   lodepng_state_cleanup(this);
 }
 

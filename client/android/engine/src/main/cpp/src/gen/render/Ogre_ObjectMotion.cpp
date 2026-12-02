@@ -32,12 +32,6 @@ ObjectMotion::ObjectMotion()
 ObjectMotion::~ObjectMotion()
 
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xc; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x28; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x3c; (void)audit_off_2;
-  (void)audit_base;
 
   if (mLifeCtrlSlot != 0)
   {

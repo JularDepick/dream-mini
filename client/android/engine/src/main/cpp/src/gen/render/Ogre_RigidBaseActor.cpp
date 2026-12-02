@@ -43,11 +43,6 @@ Ogre::RigidBaseActor::RigidBaseActor()
 Ogre::RigidBaseActor::RigidBaseActor(physx::PxRigidActor* actor, physx::PxMaterial* material)
 
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x20; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x24; (void)audit_off_1;
-  (void)audit_base;
 
   physx_rt::ptrSlotSet(f0004_ptr, actor);
   f0008_u32 = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(material));
@@ -59,10 +54,6 @@ Ogre::RigidBaseActor::RigidBaseActor(physx::PxRigidActor* actor, physx::PxMateri
 Ogre::RigidBaseActor::~RigidBaseActor()
 
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x2c; (void)audit_off_0;
-  (void)audit_base;
 
   physx::PxRigidActor* const actor = actorOf(*this);
   if (actor != 0) {
@@ -138,10 +129,6 @@ undefined4 Ogre::RigidBaseActor::GetMass()
 uint Ogre::RigidBaseActor::GetDisableGravity()
 
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x34; (void)audit_off_0;
-  (void)audit_base;
 
   physx::PxRigidActor* const actor = actorOf(*this);
   if (actor == 0) {
@@ -155,10 +142,6 @@ uint Ogre::RigidBaseActor::GetDisableGravity()
 uint Ogre::RigidBaseActor::GetDisableSimulation()
 
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x34; (void)audit_off_0;
-  (void)audit_base;
 
   physx::PxRigidActor* const actor = actorOf(*this);
   if (actor == 0) {

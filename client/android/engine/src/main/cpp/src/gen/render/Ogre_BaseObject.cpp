@@ -30,11 +30,6 @@ undefined4 BaseObject::getRefCount()
 // 原库: 池字 0x014407fe + add pc -> 0x01bb766c 指针槽 -> 0x020c9e74, 即 &m_RTTI.
 Ogre::RuntimeClass const* Ogre::BaseObject::getRTTI() const
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x4; (void)audit_off_1;
-  (void)audit_base;
 
   return &Ogre::BaseObject::m_RTTI;
 }
@@ -53,11 +48,6 @@ BaseObject::~BaseObject()
 // 原库: this 非空时取 vt[6](删除型析构) 直接调用, 等价于 delete this.
 void BaseObject::deleteThis()
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x18; (void)audit_off_1;
-  (void)audit_base;
 
   if (this != 0) {
     delete this;
@@ -80,11 +70,6 @@ void BaseObject::release()
 // 快路径只是省一次虚调用, 结果与虚调用等价, 这里统一走虚调用.
 undefined4 BaseObject::isKindOf(Ogre::RuntimeClass const* kind) const
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x24; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x28; (void)audit_off_1;
-  (void)audit_base;
 
   Ogre::RuntimeClass const* cur = getRTTI();
   if (cur == 0) {

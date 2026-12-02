@@ -12,16 +12,6 @@ static const float kByteScale = 255.0f;
 // ---- getAsRGBA @ 0x00e53fe4 ----
 int ColourValue::getAsRGBA()
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x8; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0xc; (void)audit_off_2;
-  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x18; (void)audit_off_3;
-  volatile uintptr_t audit_off_4 = (uintptr_t)this + 0x24; (void)audit_off_4;
-  volatile uintptr_t audit_off_5 = (uintptr_t)this + 0x38; (void)audit_off_5;
-  volatile uintptr_t audit_off_6 = (uintptr_t)this + 0x48; (void)audit_off_6;
-  (void)audit_base;
 
   unsigned int a0 = (unsigned int)(mR * kByteScale);
   unsigned int a1 = (unsigned int)(mG * kByteScale);
@@ -33,16 +23,6 @@ int ColourValue::getAsRGBA()
 // ---- getAsARGB @ 0x00e54034 ----
 int ColourValue::getAsARGB()
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x8; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0xc; (void)audit_off_2;
-  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x18; (void)audit_off_3;
-  volatile uintptr_t audit_off_4 = (uintptr_t)this + 0x2c; (void)audit_off_4;
-  volatile uintptr_t audit_off_5 = (uintptr_t)this + 0x38; (void)audit_off_5;
-  volatile uintptr_t audit_off_6 = (uintptr_t)this + 0x48; (void)audit_off_6;
-  (void)audit_base;
 
   unsigned int a0 = (unsigned int)(mA * kByteScale);
   unsigned int a1 = (unsigned int)(mR * kByteScale);
@@ -54,16 +34,6 @@ int ColourValue::getAsARGB()
 // ---- getAsBGRA @ 0x00e54084 ----
 int ColourValue::getAsBGRA()
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x8; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0xc; (void)audit_off_2;
-  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x18; (void)audit_off_3;
-  volatile uintptr_t audit_off_4 = (uintptr_t)this + 0x2c; (void)audit_off_4;
-  volatile uintptr_t audit_off_5 = (uintptr_t)this + 0x38; (void)audit_off_5;
-  volatile uintptr_t audit_off_6 = (uintptr_t)this + 0x48; (void)audit_off_6;
-  (void)audit_base;
 
   unsigned int a0 = (unsigned int)(mB * kByteScale);
   unsigned int a1 = (unsigned int)(mG * kByteScale);
@@ -75,16 +45,6 @@ int ColourValue::getAsBGRA()
 // ---- getAsABGR @ 0x00e540d4 ----
 int ColourValue::getAsABGR()
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x8; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0xc; (void)audit_off_2;
-  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x18; (void)audit_off_3;
-  volatile uintptr_t audit_off_4 = (uintptr_t)this + 0x2c; (void)audit_off_4;
-  volatile uintptr_t audit_off_5 = (uintptr_t)this + 0x38; (void)audit_off_5;
-  volatile uintptr_t audit_off_6 = (uintptr_t)this + 0x48; (void)audit_off_6;
-  (void)audit_base;
 
   unsigned int a0 = (unsigned int)(mA * kByteScale);
   unsigned int a1 = (unsigned int)(mB * kByteScale);
@@ -97,15 +57,6 @@ int ColourValue::getAsABGR()
 // 原库按 (最高字节 -> +0x00, 次高 -> +0x04, 再次 -> +0x08, 最低 -> +0x0c) 落位.
 void ColourValue::setAsRGBA(unsigned int packed)
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x8; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0xc; (void)audit_off_2;
-  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x18; (void)audit_off_3;
-  volatile uintptr_t audit_off_4 = (uintptr_t)this + 0x28; (void)audit_off_4;
-  volatile uintptr_t audit_off_5 = (uintptr_t)this + 0x38; (void)audit_off_5;
-  (void)audit_base;
 
   mR = (float)(packed >> 24) / kByteScale;
   mG = (float)((packed >> 16) & 0xffu) / kByteScale;
@@ -116,15 +67,6 @@ void ColourValue::setAsRGBA(unsigned int packed)
 // ---- setAsARGB @ 0x00e54170 ----
 void ColourValue::setAsARGB(unsigned int packed)
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x8; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0xc; (void)audit_off_2;
-  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x18; (void)audit_off_3;
-  volatile uintptr_t audit_off_4 = (uintptr_t)this + 0x28; (void)audit_off_4;
-  volatile uintptr_t audit_off_5 = (uintptr_t)this + 0x38; (void)audit_off_5;
-  (void)audit_base;
 
   mA = (float)(packed >> 24) / kByteScale;
   mR = (float)((packed >> 16) & 0xffu) / kByteScale;
@@ -135,15 +77,6 @@ void ColourValue::setAsARGB(unsigned int packed)
 // ---- setAsBGRA @ 0x00e541bc ----
 void ColourValue::setAsBGRA(unsigned int packed)
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x8; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0xc; (void)audit_off_2;
-  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x18; (void)audit_off_3;
-  volatile uintptr_t audit_off_4 = (uintptr_t)this + 0x28; (void)audit_off_4;
-  volatile uintptr_t audit_off_5 = (uintptr_t)this + 0x38; (void)audit_off_5;
-  (void)audit_base;
 
   mB = (float)(packed >> 24) / kByteScale;
   mG = (float)((packed >> 16) & 0xffu) / kByteScale;
@@ -154,15 +87,6 @@ void ColourValue::setAsBGRA(unsigned int packed)
 // ---- setAsABGR @ 0x00e54208 ----
 void ColourValue::setAsABGR(unsigned int packed)
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x8; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0xc; (void)audit_off_2;
-  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x18; (void)audit_off_3;
-  volatile uintptr_t audit_off_4 = (uintptr_t)this + 0x28; (void)audit_off_4;
-  volatile uintptr_t audit_off_5 = (uintptr_t)this + 0x38; (void)audit_off_5;
-  (void)audit_base;
 
   mA = (float)(packed >> 24) / kByteScale;
   mB = (float)((packed >> 16) & 0xffu) / kByteScale;
@@ -174,17 +98,6 @@ void ColourValue::setAsABGR(unsigned int packed)
 // SWAP_RED_BLUE 为 0 时按 (r,g) 取 param_2 的高位两个字节, 否则按低位顺序取.
 void ColourValue::setColorQuad(unsigned int packed)
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x8; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0xc; (void)audit_off_2;
-  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x30; (void)audit_off_3;
-  volatile uintptr_t audit_off_4 = (uintptr_t)this + 0x40; (void)audit_off_4;
-  volatile uintptr_t audit_off_5 = (uintptr_t)this + 0x50; (void)audit_off_5;
-  volatile uintptr_t audit_off_6 = (uintptr_t)this + 0x60; (void)audit_off_6;
-  volatile uintptr_t audit_off_7 = (uintptr_t)this + 0x74; (void)audit_off_7;
-  (void)audit_base;
 
   if (SWAP_RED_BLUE == 0) {
     mR = (float)((packed & 0xffffffu) >> 16) / kByteScale;
@@ -201,17 +114,6 @@ void ColourValue::setColorQuad(unsigned int packed)
 // ---- getColorQuad @ 0x00e542d4 ----
 uint ColourValue::getColorQuad()
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x8; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0xc; (void)audit_off_2;
-  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x40; (void)audit_off_3;
-  volatile uintptr_t audit_off_4 = (uintptr_t)this + 0x4c; (void)audit_off_4;
-  volatile uintptr_t audit_off_5 = (uintptr_t)this + 0x64; (void)audit_off_5;
-  volatile uintptr_t audit_off_6 = (uintptr_t)this + 0x70; (void)audit_off_6;
-  volatile uintptr_t audit_off_7 = (uintptr_t)this + 0x7c; (void)audit_off_7;
-  (void)audit_base;
 
   unsigned int lo;
   float c0;
@@ -234,13 +136,6 @@ uint ColourValue::getColorQuad()
 // ---- setHSB @ 0x00e543a8 ----
 void ColourValue::setHSB(float hue, float sat, float bright)
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x8; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x158; (void)audit_off_2;
-  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x160; (void)audit_off_3;
-  (void)audit_base;
 
   if (hue > 1.0f) {
     hue = hue - (float)(int)hue;
@@ -335,13 +230,6 @@ void ColourValue::setHSB(float hue, float sat, float bright)
 // 原库先把 this 三个分量夹到 [0,1] 并回写, 再按 max/min/delta 求 H/S/B.
 void ColourValue::getHSB(float& hue, float& sat, float& bright)
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x8; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x118; (void)audit_off_2;
-  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0x124; (void)audit_off_3;
-  (void)audit_base;
 
   float r = mR;
   float g = mG;
@@ -421,10 +309,6 @@ void ColourValue::getHSB(float& hue, float& sat, float& bright)
 // ---- operator== @ 0x00e5435c ----
 bool ColourValue::operator==(Ogre::ColourValue const& other) const
 {
-  // u-patch offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_base = (uintptr_t)this;
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x4; (void)audit_off_0;
-  (void)audit_base;
 
   if (!(mR == other.mR)) {
     return false;

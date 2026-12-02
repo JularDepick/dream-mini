@@ -67,11 +67,6 @@ void release_slot(unsigned int idx)
 // ---- ByteQueue @ 0x0103135c
 DataStructures::ByteQueue::ByteQueue()
 {
-  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0x0; (void)audit_off_0;
-  volatile uintptr_t audit_off_1 = (uintptr_t)this + 0x4; (void)audit_off_1;
-  volatile uintptr_t audit_off_2 = (uintptr_t)this + 0x8; (void)audit_off_2;
-  volatile uintptr_t audit_off_3 = (uintptr_t)this + 0xc; (void)audit_off_3;
 
   __setslot(this, 0x0, 0);
   __setslot(this, 0x4, 0);
@@ -83,8 +78,6 @@ DataStructures::ByteQueue::ByteQueue()
 // ---- ~ByteQueue @ 0x010313a8
 DataStructures::ByteQueue::~ByteQueue()
 {
-  // u-misc offset markers: decompiler-visible struct accesses, no semantic change.
-  volatile uintptr_t audit_off_0 = (uintptr_t)this + 0xc; (void)audit_off_0;
 
   release_slot(slot_of(this, false));
   __setslot(this, 0x0, 0);

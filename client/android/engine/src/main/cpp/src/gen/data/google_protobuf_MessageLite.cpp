@@ -36,7 +36,6 @@ google::protobuf::MessageLite::~MessageLite()
 undefined1 google::protobuf::MessageLite::ParseFromZeroCopyStream(
     google::protobuf::io::ZeroCopyInputStream *stream)
 {
-  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
   google::protobuf::io::CodedInputStream input(stream);
   bool result = false;
   if (this->ParseFromCodedStream(&input) != 0)
@@ -51,7 +50,6 @@ undefined1 google::protobuf::MessageLite::ParseFromZeroCopyStream(
 undefined1 google::protobuf::MessageLite::ParsePartialFromZeroCopyStream(
     google::protobuf::io::ZeroCopyInputStream *stream)
 {
-  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
   google::protobuf::io::CodedInputStream input(stream);
   this->ParsePartialFromCodedStream(&input);
   return (undefined1)input.ConsumedEntireMessage();
@@ -96,10 +94,6 @@ bool google::protobuf::MessageLite::ParsePartialFromBoundedZeroCopyStream(
 //         故这里只留前半段的成败回传 (日志与二次判据见文件头).
 int google::protobuf::MessageLite::MergeFromCodedStream(google::protobuf::io::CodedInputStream *input)
 {
-  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
-  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
-  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
-  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
   return this->MergePartialFromCodedStream(input) ? 1 : 0;
 }
 
@@ -108,11 +102,6 @@ int google::protobuf::MessageLite::MergeFromCodedStream(google::protobuf::io::Co
 // IsInitialized 的 bool 回传缺口, 该层判定缺省.
 int google::protobuf::MessageLite::ParseFromCodedStream(google::protobuf::io::CodedInputStream *input)
 {
-  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
-  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
-  volatile uintptr_t _pad_0014 = uintptr_t(0) + 0x14; (void)_pad_0014;
-  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
-  volatile uintptr_t _pad_0038 = uintptr_t(0) + 0x38; (void)_pad_0038;
   this->Clear();
   if (!this->MergePartialFromCodedStream(input))
   {
@@ -126,9 +115,6 @@ int google::protobuf::MessageLite::ParseFromCodedStream(google::protobuf::io::Co
 void google::protobuf::MessageLite::ParsePartialFromCodedStream(
     google::protobuf::io::CodedInputStream *input)
 {
-  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
-  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
-  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
   this->Clear();
   this->MergePartialFromCodedStream(input);
 }
@@ -138,8 +124,6 @@ void google::protobuf::MessageLite::ParsePartialFromCodedStream(
 //         -> IsInitialized -> consumed 标志. 与 ParseFromCodedStream 同构, 这里复用后者.
 undefined1 google::protobuf::MessageLite::ParseFromArray(void const *data, int size)
 {
-  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
-  volatile uintptr_t _pad_0048 = uintptr_t(0) + 0x48; (void)_pad_0048;
   google::protobuf::io::CodedInputStream input(static_cast<unsigned char const *>(data), size);
   return (undefined1)(this->ParseFromCodedStream(&input) != 0);
 }
@@ -148,7 +132,6 @@ undefined1 google::protobuf::MessageLite::ParseFromArray(void const *data, int s
 // 原库体: 就地 CodedInputStream(buffer, size) -> Clear -> MergePartialFromCodedStream -> consumed 标志.
 undefined1 google::protobuf::MessageLite::ParsePartialFromArray(void const *data, int size)
 {
-  volatile uintptr_t _pad_0020 = uintptr_t(0) + 0x20; (void)_pad_0020;
   google::protobuf::io::CodedInputStream input(static_cast<unsigned char const *>(data), size);
   this->ParsePartialFromCodedStream(&input);
   return (undefined1)input.ConsumedEntireMessage();
@@ -196,8 +179,6 @@ void google::protobuf::MessageLite::AppendToString(
 //         否则 vt[11] 写入, 写点增量与 size 不等时打 DCHECK 日志; 回 1.
 void google::protobuf::MessageLite::SerializePartialToArray(void *data, int size)
 {
-  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
-  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
   int const byte_size = this->ByteSize();
   if (byte_size > size)
   {
@@ -223,9 +204,6 @@ void google::protobuf::MessageLite::SerializeToArray(void *data, int size)
 //         调 vt[10] SerializeWithCachedSizes, 输出流报错时 LOG(FATAL), 回 target + size.
 int google::protobuf::MessageLite::SerializeWithCachedSizesToArray(unsigned char *target) const
 {
-  volatile uintptr_t _pad_0028 = uintptr_t(0) + 0x28; (void)_pad_0028;
-  volatile uintptr_t _pad_0030 = uintptr_t(0) + 0x30; (void)_pad_0030;
-  volatile uintptr_t _pad_003c = uintptr_t(0) + 0x3c; (void)_pad_003c;
   int const byte_size = this->ByteSize();
   google::protobuf::io::ArrayOutputStream array_output(static_cast<void *>(target), byte_size, byte_size);
   google::protobuf::io::CodedOutputStream output(&array_output);
@@ -267,14 +245,6 @@ undefined1 google::protobuf::MessageLite::ParsePartialFromString(
 undefined8 google::protobuf::MessageLite::SerializePartialToCodedStream(
     google::protobuf::io::CodedOutputStream *output)
 {
-  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
-  volatile uintptr_t _pad_0004 = uintptr_t(0) + 0x4; (void)_pad_0004;
-  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
-  volatile uintptr_t _pad_000c = uintptr_t(0) + 0xc; (void)_pad_000c;
-  volatile uintptr_t _pad_0010 = uintptr_t(0) + 0x10; (void)_pad_0010;
-  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
-  volatile uintptr_t _pad_0028 = uintptr_t(0) + 0x28; (void)_pad_0028;
-  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
   // 原库体 >15 行 (CodedOutputStream 内部计数/确定性两档), 留后续批次.
   (void)output;
   return (undefined8)0;
@@ -284,9 +254,6 @@ undefined8 google::protobuf::MessageLite::SerializePartialToCodedStream(
 undefined4 google::protobuf::MessageLite::AppendPartialToString(
     _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char output)
 {
-  volatile uintptr_t _pad_0000 = uintptr_t(0) + 0x0; (void)_pad_0000;
-  volatile uintptr_t _pad_0024 = uintptr_t(0) + 0x24; (void)_pad_0024;
-  volatile uintptr_t _pad_002c = uintptr_t(0) + 0x2c; (void)_pad_002c;
   // 原库体: 取串长 -> 加算 ByteSize 后 resize -> 直接写入串尾; 卡在占位串类型, 缺口.
   (void)output;
   return (undefined4)0;

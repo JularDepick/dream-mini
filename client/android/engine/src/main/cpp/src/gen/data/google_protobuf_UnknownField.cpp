@@ -15,7 +15,6 @@ google::protobuf::UnknownField::UnknownField()
 // (两种 delete 前的判空是 delete 表达式自带的空指针保护)
 void google::protobuf::UnknownField::Delete()
 {
-  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
   if (type_ == TYPE_LENGTH_DELIMITED)
   {
     delete value_.string_;
@@ -32,7 +31,6 @@ void google::protobuf::UnknownField::Delete()
 //         然后 value_ 指向 p (深拷贝).
 void google::protobuf::UnknownField::DeepCopy()
 {
-  volatile uintptr_t _pad_0008 = uintptr_t(0) + 0x8; (void)_pad_0008;
   if (type_ == TYPE_LENGTH_DELIMITED)
   {
     value_.string_ = new std::string(*value_.string_);
