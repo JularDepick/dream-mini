@@ -22,7 +22,7 @@ public:
   virtual ~StringOutputStream();  // vt[0..1]
   virtual bool Next(void**, int*);  // vt[2] aligned-to-base:google::protobuf::io::ZeroCopyOutputStream
   virtual void BackUp(int);  // vt[3]
-  virtual void ByteCount() const;  // vt[4] aligned-to-base:google::protobuf::io::ZeroCopyOutputStream
+  virtual long long ByteCount() const;  // vt[4] aligned-to-base:google::protobuf::io::ZeroCopyOutputStream
   // ---- fields (offset / type / confidence), from struct-extract ----
   // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
   static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");

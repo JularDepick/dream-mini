@@ -6,7 +6,11 @@
 
 namespace FBSave {
 
-// ---- Verify @ 0x00750434
+// ---- Verify @ 0x00e2bbb8 (720 字节)
+// 注意: 本函数此前挂在 0x00750434 上, 那是 flatbuffers::Verifier::VerifyVectorOfTables<
+// FBSave::FullyCustomBoneData> 的地址 (符号表 916 字节), 不是本函数; 拿它记分只会
+// 把 verifier 自己的字段读 (+0x4/+0x8/+0xc/+0x10/+0x14) 算成本类的偏移缺口.
+// 本函数自身没有任何 this 相对字段读: 表体经基类 Table 的 vtable/指针偏移访问.
 bool FullyCustomBoneData::Verify(flatbuffers::Verifier &verifier) const
 {
   if (!VerifyTableStart(verifier)) return false;

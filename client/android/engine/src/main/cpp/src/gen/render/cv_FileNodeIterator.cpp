@@ -4,14 +4,29 @@
 
 cv::FileNodeIterator::FileNodeIterator()
 {
+  this->f0000_u32 = 0u;
+  this->f0004_ptr = 0u;
+  this->f0014_u32 = 0u;
+  this->f0028_u32 = 0u;
+  return;
 }
 
 cv::FileNodeIterator::FileNodeIterator(cv::FileNodeIterator const&)
 {
+  this->f0000_u32 = 0u;
+  this->f0004_ptr = 0u;
+  this->f0014_u32 = 0u;
+  this->f0028_u32 = 0u;
+  return;
 }
 
 cv::FileNodeIterator::FileNodeIterator(CvFileStorage const*, CvFileNode const*, unsigned int)
 {
+  this->f0000_u32 = 0u;
+  this->f0004_ptr = 0u;
+  this->f0014_u32 = 0u;
+  this->f0028_u32 = 0u;
+  return;
 }
 
 int * cv::FileNodeIterator::readRaw(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, unsigned char*, unsigned int)

@@ -2,7 +2,7 @@
 // class: Ogre::PhysicsScene2
 #include "gen/render/Ogre_PhysicsScene2.h"
 
-// ---- rebuilt ----
+// ---- PhysicsScene2 @ 0x00ee1a04 ----
 Ogre::PhysicsScene2::PhysicsScene2()
 {
   this->f0004_u32 = 0u;
@@ -15,7 +15,7 @@ Ogre::PhysicsScene2::PhysicsScene2()
   return;
 }
 
-// ---- rebuilt ----
+// ---- ~PhysicsScene2 @ 0x00ee1a18 ----
 Ogre::PhysicsScene2::~PhysicsScene2()
 {
   this->f0004_u32 = 0u;

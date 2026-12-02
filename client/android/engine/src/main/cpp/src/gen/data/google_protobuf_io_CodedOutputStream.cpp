@@ -49,7 +49,9 @@ bool CodedOutputStream::Skip(int count) {
     count -= buffer_size_;
     if (!Refresh()) return false;
   }
-  Advance(count);
+  // Advance 在反汇编里被内联成本体最后两条写: buffer_ += count, buffer_size_ -= count.
+  buffer_ += count;
+  buffer_size_ -= count;
   return true;
 }
 

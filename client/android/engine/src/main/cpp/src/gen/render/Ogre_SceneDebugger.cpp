@@ -16,7 +16,7 @@ void Ogre::SceneDebugger::doRender(Ogre::Camera*, float, float)
 
 }
 
-// ---- rebuilt ----
+// ---- flipBuffer @ 0x00eb2760 ----
 void Ogre::SceneDebugger::flipBuffer()
 {
   uint32_t uVar1;

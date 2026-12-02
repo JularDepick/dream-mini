@@ -68,6 +68,8 @@ RakNet::NatPunchthroughClient::NatPunchthroughClient()
 RakNet::NatPunchthroughClient::~NatPunchthroughClient()
 {
   __nf<uint32_t>(this, 0x0) = (uint32_t)(1);
+  // 0x01013394: str r3,[r0,#4], r3 = 0 —— 析构把基类的 rakPeer 指针槽清 0.
+  __nf<uint32_t>(this, 0x4) = 0;
   this->Clear();
   if ((__nf<uint32_t>(this, 0x18c) != 0) && (__nf<uint32_t>(this, 0x180) != 0)) {
     ::free((void *)(uintptr_t)__nf<uint32_t>(this, 0x180));
@@ -814,7 +816,9 @@ void RakNet::NatPunchthroughClient::OnNewConnection(RakNet::SystemAddress const&
   uintptr_t UNRECOVERED_JUMPTABLE = 0;
   int32_t iStack_38 = 0;
   uint8_t auStack_34[24];
-  __unres() ;
+  // 0x010124da: ldr r6,[r0,#4] 取 rakPeer; 0x010124e2: ldr r0,[r6] 取 vptr;
+  // 0x010124f8: ldr r7,[r0,#0xc8] 取 vt[50]; 0x010124fe: blx r7 —— 用 rakPeer 的虚槽填栈上的 GUID.
+  __unres((uintptr_t)__nf<uint32_t>(this, 0x4), (uintptr_t)auStack_34) ;
   iVar1 = __unres(((uintptr_t)auStack_34),__unres() + 0x1012508);
   if ((iVar1 != 0) && (__nf<int16_t>(this, 0x130) == 0)) {
   uVar2 = __unres(auStack_34);
@@ -956,7 +960,9 @@ void RakNet::NatPunchthroughClient::GetUPNPPortMappings(char* p1, char* p2, RakN
   iStack_38 = 0;
   puStack_40 = 0;
   uStack_3c = 0;
-  __unres();
+  // 0x01012dda: ldr r0,[r5,#4] 取 rakPeer; 0x01012dde: ldr r2,[r0] 取 vptr;
+  // 0x01012de4: ldr r3,[r2,#0x12c] 取 vt[75]; 0x01012de8: blx r3 —— 实参是栈上的 puStack_40.
+  __unres((uintptr_t)__nf<uint32_t>(this, 0x4), (uintptr_t)(&puStack_40));
   __unres(((uintptr_t)auStack_34),((uint32_t)__unres()));
   uVar1 = __unres(auStack_34);
   __unres(uVar1,p2,10);

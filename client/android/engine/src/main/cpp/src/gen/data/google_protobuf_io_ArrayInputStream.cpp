@@ -1,8 +1,7 @@
 // 逐函数对照 temp/trials/decompile-all/out/google__protobuf__io__ArrayInputStream.c 转写.
 // class: google::protobuf::io::ArrayInputStream
 // 布局: 0x00 vptr / 0x04 data_ / 0x08 size_ / 0x0c block_size_ / 0x10 pos_ / 0x14 last_returned_size_.
-// 缺口: ByteCount (原库回 int64: ldr r0,[r0,#0x10]; asrs r1,r0,#0x1f; bx lr, 骨架声明是 void,
-//         改回 long long 要动基类与 12 个派生类的同名 override, 属专门批次).
+// ByteCount 按原库回 int64 (基类 ZeroCopyInputStream 的同名虚函数已改为 long long).
 #include "gen/data/google_protobuf_io_ArrayInputStream.h"
 
 #include <string.h>
@@ -85,9 +84,10 @@ bool google::protobuf::io::ArrayInputStream::Skip(int count)
   return ok;
 }
 
-void google::protobuf::io::ArrayInputStream::ByteCount() const
+// 反汇编: ldr r0,[r0,#0x10] 后 asrs r1,r0,#0x1f 补高位, 即 (int64)pos_.
+long long google::protobuf::io::ArrayInputStream::ByteCount() const
 {
-  // 原库体: 回 pos_ (int64, 见文件头); 骨架声明 void, 缺口.
+  return static_cast<long long>(pos_);
 }
 
 static_assert(sizeof(google::protobuf::io::ArrayInputStream) == 24 || sizeof(void *) == 8,

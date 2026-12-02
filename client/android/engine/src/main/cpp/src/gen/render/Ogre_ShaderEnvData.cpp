@@ -10,7 +10,7 @@ Ogre::ShaderEnvData::ShaderEnvData(Ogre::ShaderEnvData const&)
 {
 }
 
-// ---- rebuilt ----
+// ---- clearFlags @ 0x00e7ebbc ----
 void Ogre::ShaderEnvData::clearFlags()
 {
   (*reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x0)) = 0u;

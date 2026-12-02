@@ -133,13 +133,18 @@ RakNet::StringTable::StringTable()
 // ---- ~StringTable @ 0102bd38
 RakNet::StringTable::~StringTable()
 {
-  StringTableData *d = data_for(this);
-  for (uint32_t i = 0; i < d->size; i++) {
-    if (d->items[i].flag == 0 && d->items[i].text != 0) {
-      free(d->items[i].text);
+  // 0x0102bd3a: ldr r1,[r0,#4] 取表长; 0x0102bd50: ldr r2,[r5] 取表项数组基址;
+  // 0x0102bd76: ldr r3,[r5,#8] 与 0x0102bd7c: ldr r0,[r5] 决定是否释放数组 (原库在此内联, 未调 release).
+  StringTableEntry *items = (StringTableEntry *)(uintptr_t)__nf<uint32_t>(this, 0x0);
+  uint32_t size = __nf<uint32_t>(this, 0x4);
+  for (uint32_t i = 0; i < size; i++) {
+    if (items[i].flag == 0 && items[i].text != 0) {
+      free(items[i].text);
     }
   }
-  release(this);
+  if (__nf<uint32_t>(this, 0x8) != 0 && items != 0) {
+    free(items);
+  }
   return;
 }
 

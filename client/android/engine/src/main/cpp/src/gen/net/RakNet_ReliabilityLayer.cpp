@@ -3488,7 +3488,8 @@ void RakNet::ReliabilityLayer::SplitPacket(RakNet::InternalPacket* p1)
   puStack_4c = (uintptr_t)((uintptr_t)puStack_4c + iStack_54);
   if ((uintptr_t)__nf<uint32_t>(p1, 0x14) <= uVar3) {
   // 未还原: *(short *)((int)param_1 + iVar2) = *(short *)((int)param_1 + iVar2) + 1;
-  __nf<uint8_t>(this, 0x2200) = 0;
+  // 0x01028876: movs r3,#0x88; lsls r3,r3,#4 (= 0x880); 0x0102887c: strb r2(=0),[r5,r3] —— 清 0x880 处标志.
+  __nf<uint8_t>(this, 0x880) = 0;
   iVar1 = 0;
   iVar2 = __unres() + (uintptr_t)((uintptr_t)this);
   if (0 < (uintptr_t)__nf<uint32_t>(p1, 0x14)) {

@@ -10,6 +10,8 @@ Ogre::CullFrustum::CullFrustum()
 
 Ogre::CullFrustum::~CullFrustum()
 {
+  this->f0200_u32 = 0u;
+  return;
 }
 
 void Ogre::CullFrustum::addCullPlane(Ogre::Plane const& plane)

@@ -24,7 +24,11 @@ RakNet::RakPeer::RakPeer()
   uintptr_t piVar4 = 0;
   uintptr_t piVar5 = 0;
   int32_t iVar6 = 0;
-  // +0x0 主虚表 / +0x4 次虚表指针由两个多态基类的构造函数写入, 不再手写.
+  // +0x0 主虚表 / +0x4 次虚表指针由两个多态基类的构造序写入, 不再手写.
+  // 0x0101df90: adds r3,#0x81 / 0x0101df92: adds r3,#0xff (= +0x180) 后 0x0101df94: str r3,[r0,#4],
+  // 写的是 _ZTVN6RakNet7RakPeerE + 0x180 (RNS2EventHandler 次表), 同一处 0x0101dfa0: str r2,[r0]
+  // 写主表 +8. 两处都是 C++ 基类构造序生成的多态指针初始化, 源码侧无法也不应重复写,
+  // 因此 +0x4 这个槽在源码里没有对应的显式访存语句 (审计会把它记成缺口).
   __unres(((uintptr_t)((uintptr_t)this) + 20));
   __nf<uint32_t>(this, 0x244) = 0;
   __nf<uint32_t>(this, 0x248) = 0;
@@ -118,8 +122,10 @@ RakNet::RakPeer::RakPeer()
   __nf<uint32_t>(this, 0x238) = 0;
   __nf<uint32_t>(this, 0x268) = 0;
   __nf<uint32_t>(this, 0x264) = 0;
+  // 0x0101e2d0: strb #1 -> [r4,#8]; 0x0101e2d6: strb #0 -> [r4,#9]; 0x0101e2de: strb #0 -> [r4,#0xa].
   __nf<uint8_t>(this, 0x8) = 1;
-  __nf<uint8_t>(this, 0x24) = 0;
+  __nf<uint8_t>(this, 0x9) = 0;
+  __nf<uint8_t>(this, 0xa) = 0;
   iVar1 = __unres();
   __nf<uint32_t>(this, 0x3c4) = 0;
   iVar2 = __unres();
@@ -163,6 +169,8 @@ RakNet::RakPeer::~RakPeer()
   int32_t iVar1 = 0;
   uintptr_t piVar2 = 0;
   // +0x0 / +0x4 虚表指针的改写由编译器在析构序中生成, 不再手写.
+  // 0x010209f0/0x010209f4: r3 = _ZTVN6RakNet7RakPeerE + 0x180, 0x010209fa: str r3,[r0,#4] 写次表,
+  // 0x010209f8: str r2,[r0] 写主表 +8. 同构造函数: 该槽由析构序生成, 源码侧无显式访存语句.
   __unres(((uintptr_t)this),0,0,3);
   __unres(((uintptr_t)this));
   __unres();
@@ -830,14 +838,22 @@ if (0) {
   __nf<uint32_t>(this, 0x234) = 0;
   __unres(((uintptr_t)((uintptr_t)this) + 1192));
   __nf<uint8_t>(this, 0x8) = 1;
+  // 0x0102078e: r3 = this[0x364] (远端系统槽数组), r7 = 槽号 * 4 —— 逐个关掉仍在线的远端系统
+  // (0x01020796 判在线, 0x010207a6 执行关闭).
+  for (uint32_t iSlot = 0; iSlot < __nf<uint32_t>(this, 0x234); iSlot = iSlot + 1) {
+    uint32_t slot = *(uint32_t *)((char *)(uintptr_t)__nf<uint32_t>(this, 0x364) + iSlot * 4);
+    if (__unres(slot) != 0) {
+      __unres(slot);
+    }
+  }
   uVar9 = 0;
   if (__nf<uint32_t>(this, 0x368) == 0) {
-  if (__nf<int8_t>(this, 0x24) == '\0') goto LAB_01020810;
+  if (__nf<int8_t>(this, 0x9) == '\0') goto LAB_01020810;
   LAB_010207ba:
   do {
   __nf<uint8_t>(this, 0x8) = 1;
   __unres(0xf);
-  } while (__nf<int8_t>(this, 0x24) != '\0');
+  } while (__nf<int8_t>(this, 0x9) != '\0');
   uVar5 = __nf<uint32_t>(this, 0x368);
   }
   else {
@@ -2688,9 +2704,10 @@ void RakNet::RakPeer::GetTimeoutTime(RakNet::SystemAddress n1)
   __unres(iVar1 + 0xf8);
   }
   }
-  // 未还原: /* WARNING: Could not recover jumptable at 0x010189bc. Too many branches */
-  // 未还原: /* WARNING: Treating indirect jump as call */
-  // 未还原: (*UNRECOVERED_JUMPTABLE)(*(undefined4 *)(param_1 + 0x38c));
+  // 0x010189ae: movs r3,#0xe3; lsls r3,r3,#2 (= 0x38c); ldr r0,[r5,r3] —— 两条分支都从这里出口,
+  // 0x010189bc 的尾调用 (跳表) 的唯一实参就是 0x38c 处的超时时间.
+  UNRECOVERED_JUMPTABLE = (uintptr_t)__nf<uint32_t>(this, 0x38c);
+  __unres(UNRECOVERED_JUMPTABLE);
   return;
 }
 
@@ -2890,7 +2907,9 @@ void RakNet::RakPeer::SendTTL(char const* p1, unsigned short n2, int n3, unsigne
   uStack_5f = 1;
   iVar1 = __unres(((uintptr_t)this),n4);
   iVar1 = iVar1 * 4;
-  iVar2 = __unres(((uint32_t)__unres())) ;
+  // 0x01019f2a: movs r7,#0xd9; lsls r7,r7,#2 (= 0x364); ldr r2,[r4,r7] —— 0x364 是远端系统槽数组,
+  // 再用上一步返回的槽号 (已左移 2) 作字节下标取出槽指针.
+  iVar2 = __unres(*(uint32_t *)((char *)(uintptr_t)__nf<uint32_t>(this, 0x364) + iVar1)) ;
   if (iVar2 != 0) {
   __unres(&uStack_40);
   uStack_2c = 0;
@@ -3073,7 +3092,8 @@ void RakNet::RakPeer::PushBackPacket(RakNet::Packet* p1, bool b2)
   iVar7 = 0;
   pcVar2 = ((uint32_t)__unres());
   do {
-  piVar4 = ((uint32_t)__unres());
+  // 0x0101aebe: r1 = this[0x28c] (插件表基址), r2 = iVar7 * 4 取出表项; 0x0101aec8 取表项 vt[0x44].
+  piVar4 = *(uint32_t *)((char *)(uintptr_t)__nf<uint32_t>(this, 0x28c) + iVar7 * 4);
   pcVar5 = ((uint32_t)__unres());
   if (pcVar5 == pcVar2) {
   if (__nf<uint32_t>(this, 0x290) <= iVar7 + 1U) break;
@@ -3090,7 +3110,8 @@ void RakNet::RakPeer::PushBackPacket(RakNet::Packet* p1, bool b2)
   pcVar2 = ((uint32_t)__unres());
   do {
   while( true ) {
-  piVar4 = ((uint32_t)__unres());
+  // 0x0101af2a: r2 = this[0x298] (插件表基址), r3 = uVar8 * 4 取出表项; 0x0101af34 取表项 vt[0x44].
+  piVar4 = *(uint32_t *)((char *)(uintptr_t)__nf<uint32_t>(this, 0x298) + uVar8 * 4);
   pcVar5 = ((uint32_t)__unres());
   if (pcVar5 == pcVar2) break;
   uVar8 = uVar8 + 1;
@@ -4632,7 +4653,10 @@ void RakNet::RakPeer::SendOutOfBand(char const* p1, unsigned short n2, char cons
   uStack_15c = uStack_130;
   uStack_158 = aiStack_13c[0] + 7U >> 3;
   iVar1 = iVar1 * 4;
-  __unres(((uintptr_t)auStack_170),((uint32_t)__unres()));
+  // 0x0101a0c4: movs r3,#0xd9; lsls r3,r3,#2 (= 0x364); ldr r3,[r5,r3] —— 0x364 是远端系统槽数组,
+  // 再用 iVar1 (已左移 2) 作字节下标取出槽指针, 作为 0x0101a0d0 的 SystemAddress 构造实参.
+  uint32_t uSlot = *(uint32_t *)((char *)(uintptr_t)__nf<uint32_t>(this, 0x364) + iVar1);
+  __unres(((uintptr_t)auStack_170), uSlot);
   uVar2 = __unres(auStack_170);
   __unres(&uStack_154,p1,n2,uVar2);
   __unres(((uintptr_t)auStack_170),((uint32_t)__unres()));
@@ -4642,7 +4666,8 @@ void RakNet::RakPeer::SendOutOfBand(char const* p1, unsigned short n2, char cons
   pcVar4 = ((uint32_t)__unres());
   do {
   while( true ) {
-  piVar5 = ((uint32_t)__unres());
+  // 0x0101a12e: r2 = this[0x298] (插件表基址), r3 = uVar3 * 4 -> 表项; 0x0101a13a 取表项 vt[0x30].
+  piVar5 = *(uint32_t *)((char *)(uintptr_t)__nf<uint32_t>(this, 0x298) + uVar3 * 4);
   pcVar6 = ((uint32_t)__unres());
   if (pcVar6 == pcVar4) break;
   // 未还原: (*pcVar6)(piVar5,uStack_15c,uStack_158 << 3,uStack_154,uStack_150,uStack_14c,uStack_148, uStack_144);
@@ -4733,10 +4758,12 @@ void RakNet::RakPeer::OnRNS2Recv(RakNet::RNS2RecvStruct* p1)
 // ---- AddToActiveSystemList @ 01018fd4
 void RakNet::RakPeer::AddToActiveSystemList(unsigned int n1)
 {
-  int32_t iVar1 = 0;
-  iVar1 = __nf<int32_t>(this, 0x234);
-  __nf<int32_t>(this, 0x234) = iVar1 + 1;
-  // 未还原: *(int *)(iVar1 * 4 + *(int *)(param_1 + 0x230)) = *(int *)(param_1 + 0x22c) + param_2 * 0x1210;
+  // 0x01018fde: r4 = this[0x230] (activeSystemList), r3 = this[0x234] (表长) 先自增;
+  // 0x01018ff4: r3 = this[0x22c] (remoteSystemList), 元素步长 0x1210 = n1 * 0x121 << 4.
+  uint32_t index = __nf<uint32_t>(this, 0x234);
+  __nf<uint32_t>(this, 0x234) = index + 1;
+  uint32_t slot = __nf<uint32_t>(this, 0x22c) + n1 * 0x1210u;
+  *reinterpret_cast<uint32_t *>((char *)(uintptr_t)__nf<uint32_t>(this, 0x230) + index * 4) = slot;
   return;
 }
 
@@ -5158,11 +5185,13 @@ void RakNet::RakPeer::ClearBufferedPackets()
   if (iVar2 == __nf<int32_t>(this, 0x2fc)) {
   __nf<uint32_t>(this, 0x2f4) = 0;
   LAB_010191aa:
-  uVar1 = ((uint32_t)__unres());
+  // 0x010191ae: r3 = this[0x2f0] (环形缓冲基址), 下标是表尾 -> 取出该槽的包指针.
+  uVar1 = *(uint32_t *)((char *)(uintptr_t)__nf<uint32_t>(this, 0x2f0) + iVar2 * 4);
   }
   else {
   if (iVar2 == 0) goto LAB_010191aa;
-  uVar1 = ((uint32_t)__unres());
+  // 0x01019182: r2 = this[0x2f0] (环形缓冲基址), 下标是新的表头.
+  uVar1 = *(uint32_t *)((char *)(uintptr_t)__nf<uint32_t>(this, 0x2f0) + iVar2 * 4);
   }
   __unres(uVar1);
   }
@@ -5183,11 +5212,13 @@ void RakNet::RakPeer::ClearBufferedPackets()
   if (iVar2 == __nf<int32_t>(this, 0x314)) {
   __nf<uint32_t>(this, 0x30c) = 0;
   LAB_01019204:
-  uVar1 = ((uint32_t)__unres());
+  // 0x010191e0: r2 = this[0x308] (第二个环形缓冲基址), 下标是表尾.
+  uVar1 = *(uint32_t *)((char *)(uintptr_t)__nf<uint32_t>(this, 0x308) + iVar2 * 4);
   }
   else {
   if (iVar2 == 0) goto LAB_01019204;
-  uVar1 = ((uint32_t)__unres());
+  // 0x010191de: r2 = this[0x308] (第二个环形缓冲基址), 下标是新的表头.
+  uVar1 = *(uint32_t *)((char *)(uintptr_t)__nf<uint32_t>(this, 0x308) + iVar2 * 4);
   }
   __unres(uVar1);
   } while ( true );
@@ -5254,11 +5285,13 @@ void RakNet::RakPeer::ClearRequestedConnectionList()
   if (iVar1 == __nf<int32_t>(this, 0x2b0)) {
   __nf<uint32_t>(this, 0x2a8) = 0;
   LAB_0101b55e:
-  uStack_34 = ((uint32_t)__unres());
+  // 0x0101b562: r3 = this[0x2a4] (请求连接队列基址), 下标是回卷后的表尾.
+  uStack_34 = *(uint32_t *)((char *)(uintptr_t)__nf<uint32_t>(this, 0x2a4) + iVar1 * 4);
   }
   else {
   if (iVar1 == 0) goto LAB_0101b55e;
-  uStack_34 = ((uint32_t)__unres());
+  // 0x0101b528: r2 = this[0x2a4] (请求连接队列基址), r3 = iVar1 * 4 -> 取出被弹出的表项.
+  uStack_34 = *(uint32_t *)((char *)(uintptr_t)__nf<uint32_t>(this, 0x2a4) + iVar1 * 4);
   }
 // 编译降级: __unres()<__unres()*>::__unres(&iStack_30,&uStack_34,__unres() + 0x101b53a,__unres());
   } while ( true );
@@ -6446,10 +6479,12 @@ undefined4 RakNet::RakPeer::PopBufferedPacket()
   __nf<uint32_t>(this, 0x30c) = 0;
   }
   else if (iVar1 != 0) {
-  uVar4 = ((uint32_t)__unres());
+  // 0x0101925c: r2 = this[0x308] (环形缓冲基址), 下标是新的表头.
+  uVar4 = *(uint32_t *)((char *)(uintptr_t)__nf<uint32_t>(this, 0x308) + iVar1 * 4);
   goto LAB_01019268;
   }
-  uVar4 = ((uint32_t)__unres());
+  // 0x01019264: 表头回卷到表尾时同样从 this[0x308] 取.
+  uVar4 = *(uint32_t *)((char *)(uintptr_t)__nf<uint32_t>(this, 0x308) + iVar1 * 4);
   LAB_01019268:
   __unres(iVar5);
   return uVar4;
@@ -6531,9 +6566,14 @@ void RakNet::RakPeer::RemoveFromActiveSystemList(RakNet::SystemAddress const& p1
   uVar2 = 0;
   if (__nf<int32_t>(this, 0x234) != 0) {
   do {
-  iVar1 = __unres(((uint32_t)__unres()) + 4,p1);
+  // 0x01019028: r3 = this[0x230] (activeSystemList), r0 = r3[uVar2] 再 +4 (SystemAddress 在槽内 +4) 交给比较.
+  uint32_t entry = *reinterpret_cast<uint32_t *>(
+      (char *)(uintptr_t)__nf<uint32_t>(this, 0x230) + uVar2 * 4);
+  iVar1 = __unres(entry + 4,p1);
   if (iVar1 != 0) {
-  // 未还原: *(undefined4 *)(*(int *)(param_1 + 0x230) + uVar2 * 4) = *(undefined4 *) ((*(int *)(param_1 + 0x234) + iRam01019064) * 4 + *(int *)(param_1 + 0x230));
+  // 0x01019048: 把表尾元素搬到被删位置, 再把表长减一.
+  uint32_t *activeList = reinterpret_cast<uint32_t *>((uintptr_t)__nf<uint32_t>(this, 0x230));
+  activeList[uVar2] = activeList[__nf<int32_t>(this, 0x234) - 1];
   __nf<int32_t>(this, 0x234) = __nf<int32_t>(this, 0x234) + -1;
   return;
   }
@@ -6706,7 +6746,10 @@ void RakNet::RakPeer::SendConnectionRequest(char const* p1, unsigned short n2, c
   uint32_t uStack_38 = 0;
   int32_t aiStack_34[5];
   __unres(&uStack_48);
-  __unres(((uintptr_t)aiStack_34),((uint32_t)__unres()));
+  // 0x0101b170: movs r3,#0xd9; lsls r3,r3,#2 (= 0x364); ldr r3,[r6,r3] —— 0x364 是远端系统槽数组,
+  // 实参 n6 左移 2 后作字节下标, 取出的槽指针交给 0x0101b180 的 SystemAddress 构造.
+  __unres(((uintptr_t)aiStack_34),
+          *(uint32_t *)((char *)(uintptr_t)__nf<uint32_t>(this, 0x364) + n6 * 4));
   uVar1 = __unres(aiStack_34);
   iVar2 = __unres(&uStack_48,p1,n2,uVar1);
   uVar1 = 2;

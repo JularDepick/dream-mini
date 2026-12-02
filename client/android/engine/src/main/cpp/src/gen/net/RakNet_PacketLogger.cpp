@@ -184,6 +184,7 @@ void RakNet::PacketLogger::OnInternalPacket(RakNet::InternalPacket* p1, unsigned
   uint32_t unaff_r8 = 0;
   uintptr_t UNRECOVERED_JUMPTABLE = 0;
   uint64_t uVar5 = 0;
+  uintptr_t piVar6 = 0;
   uint8_t auStack_15c[20];
   uint32_t auStack_148[4];
   uint32_t uStack_138 = 0;
@@ -201,8 +202,11 @@ void RakNet::PacketLogger::OnInternalPacket(RakNet::InternalPacket* p1, unsigned
   uStack_134 = ((uint32_t)__unres());
   uStack_130 = ((uint32_t)__unres());
   uStack_12c = ((uint32_t)__unres());
+  // 0x01014bec: ldr r3,[r7,#4] 取 rakPeer; 0x01014bf2: ldr r3,[r3] 取 vptr;
+  // 0x01014c04: ldr r1,[r1,#0xc8] 取 vt[50]; 0x01014c0e: blx ip —— 该虚槽的第一个实参就是 rakPeer.
+  piVar6 = (uintptr_t)__nf<uint32_t>(this, 0x4);
   uVar4 = auStack_148[x9];
-  __unres();
+  __unres(piVar6);
   if ((__nf<uint32_t>(p1, 0x1c) == 5) || ((uintptr_t)__nf<uint32_t>(p1, 0x1c) < 2)) {
   pcVar3 = (uintptr_t)__nf<uint32_t>(p1, 0x44);
   uVar2 = 0xffffffff;
@@ -449,7 +453,7 @@ void RakNet::PacketLogger::SetPrefix(char const* p1)
   // 0x01014f7c: r0=this+0x0f, r1=src, r2=0xff -> PLT 0x642424 (GOT 0x1bbc8b0) = strncpy;
   // 再 strb #0 到 this+0x10e (= &f000f_u8x256[255]).
   ::strncpy((char *)this->f000f_u8x256, p1, 0xff);
-  this->f000f_u8x256[255] = 0;  // 0x10e = 0x0f + 0xff
+  __nf<uint8_t>(this, 0x10e) = 0;  // strb #0 -> [r4,r3], r3 = 0xff, 基址 this+0x0f
   return;
 }
 

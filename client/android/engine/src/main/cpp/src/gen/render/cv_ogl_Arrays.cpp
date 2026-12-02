@@ -12,6 +12,11 @@ void cv::ogl::Arrays::bind()
 
 void cv::ogl::Arrays::release()
 {
+  this->resetVertexArray();
+  this->resetColorArray();
+  this->resetNormalArray();
+  this->resetTexCoordArray();
+  return;
 }
 
 void cv::ogl::Arrays::resetColorArray()

@@ -2,26 +2,42 @@
 // class: google::protobuf::FieldDescriptor
 #include "gen/data/google_protobuf_FieldDescriptor.h"
 #include "gen/data/google_protobuf_Descriptor.h"
+#include "gen/data/google_protobuf_FileDescriptor.h"
 #include "gen/data/google_protobuf_OneofDescriptor.h"
 
+// 兄弟类里尚未具名的槽按 this 相对偏移直接取 (与 czy_LeastSquaresFit 同一写法).
+// 只用于反汇编已锁定、但对方类还没收口的槽, 取值仍是真实内存读.
+template <typename T>
+static inline T fd_nf(void const *base, uintptr_t off)
+{
+  return *reinterpret_cast<T const *>(static_cast<char const *>(base) + off);
+}
+
 google::protobuf::FieldDescriptor::FieldDescriptor()
-    : name_(0), full_name_(0), mUnk08(0), mUnk11(0), number_(0), type_(0), label_(0),
+    : name_(0), full_name_(0), mUnk08(0), file_(0), number_(0), type_(0), label_(0),
       is_extension_(0), containing_type_(0), containing_oneof_(0), extension_scope_(0),
       mUnk34(0), enum_type_(0), options_(0), has_default_value_(0)
 {
 }
 
-// ---- index @ 0x01640c34 (24 字节)
-// 原库体: if (!is_extension_) this - containing_type_->fields_;
-//          else (extension_scope_ ? extension_scope_ : +0x10 处的持有者) 的 +0x44 数组.
-// 非扩展分支已落地; 扩展分支的回落持有者 (+0x10) 类型未定位 (mUnk10), 未还原.
+// ---- index @ 0x01640c34 (40 字节)
+// 反汇编: 判 +0x20 的布尔; 非扩展走 (this+0x28)->+0x1c (containing_type_->fields_);
+//         扩展先取 +0x30 (extension_scope_), 为 0 时改取 +0x10 (file_) 再读其 +0x44
+//         (FileDescriptor 的扩展数组), 最后 (this - base) / 0x50 归一.
 int google::protobuf::FieldDescriptor::index() const
 {
   if (!is_extension_)
   {
     return static_cast<int>(this - containing_type_->fields_);
   }
-  return 0;
+  if (extension_scope_ != 0)
+  {
+    return static_cast<int>(this - extension_scope_->extensions_);
+  }
+  // 文件级扩展: 数组基址在 FileDescriptor 的 +0x44 槽 (该类的具名字段还未收口).
+  FieldDescriptor const *base =
+      reinterpret_cast<FieldDescriptor const *>(fd_nf<uintptr_t>(file_, 0x44));
+  return static_cast<int>(this - base);
 }
 
 // ---- cpp_type: 原库以 kTypeToCppTypeMap 常量表查 type_, 这里用等价的 switch.
@@ -98,12 +114,31 @@ void google::protobuf::FieldDescriptor::DebugString(int, int, std::string const 
 {
 }
 
-// ---- GetLocationPath @ 0x01646fd0 / GetSourceLocation @ 0x01647028
-// 原库体: 拼索引路径后转调 FileDescriptor::GetSourceLocation; 依赖 vector<int> 与
-// FileDescriptor 的源码信息段, 未还原.
-undefined8 google::protobuf::FieldDescriptor::GetLocationPath(std::vector<int> *)
+// ---- GetLocationPath @ 0x01646fd0 (88 字节)
+// 反汇编: 非扩展先递归 containing_type_ 再压 DescriptorProto::field (2);
+//         扩展有 scope 时递归 extension_scope_ 再压 DescriptorProto::extension (6),
+//         无 scope (文件级) 只压 FileDescriptorProto::extension (7); 末尾统一压 index().
+// 常量取自字面池: 0x01bbc010 -> 2 / 0x01bbc00c -> 6 / 0x01bbc008 -> 7.
+void google::protobuf::FieldDescriptor::GetLocationPath(std::vector<int> *output)
 {
-  return (undefined8)0;
+  if (is_extension_)
+  {
+    if (extension_scope_ != 0)
+    {
+      extension_scope_->GetLocationPath(output);
+      output->push_back(6);
+    }
+    else
+    {
+      output->push_back(7);
+    }
+  }
+  else
+  {
+    containing_type_->GetLocationPath(output);
+    output->push_back(2);
+  }
+  output->push_back(index());
 }
 
 void google::protobuf::FieldDescriptor::GetSourceLocation(google::protobuf::SourceLocation *)

@@ -31,6 +31,13 @@ void Ogre::BoneTrack::_serialize(Ogre::Archive&, int)
 
 void Ogre::BoneTrack::clearKeyframes()
 {
+  this->f0038_u32 = this->f0034_u32;
+  this->f0028_u32 = this->f0024_ptr;
+  this->f0068_u32 = this->f0064_u32;
+  this->f0058_u32 = this->f0054_ptr;
+  this->f0098_u32 = this->f0094_u32;
+  this->f0088_u32 = this->f0084_ptr;
+  return;
 }
 
 void Ogre::BoneTrack::delKeyFrame(unsigned int)

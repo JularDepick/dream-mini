@@ -96,9 +96,10 @@ bool google::protobuf::io::CopyingInputStreamAdaptor::Skip(int count)
 
 // ---- ByteCount @ 0x0166d904
 // 原库: (byte_count_ - backup_bytes_) 按 int64 回.
-void google::protobuf::io::CopyingInputStreamAdaptor::ByteCount() const
+// 反汇编: 读 +0x24 (backup_bytes_) 与 +0x10/+0x14 组成的 int64 byte_count_, 相减后回.
+long long google::protobuf::io::CopyingInputStreamAdaptor::ByteCount() const
 {
-  // 原库回 int64, 骨架声明 void, 与 ArrayInputStream::ByteCount 同缺口.
+  return byte_count_ - static_cast<long long>(backup_bytes_);
 }
 
 static_assert(sizeof(google::protobuf::io::google_protobuf_io_CopyingInputStreamAdaptor_layout32) == 40, "sizeof mismatch for google::protobuf::io::CopyingInputStreamAdaptor");

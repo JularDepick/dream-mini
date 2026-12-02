@@ -3,7 +3,7 @@
 // 布局: 0x00 vptr / 0x04 target_ (std::string*).
 // 原库体读写的是 gnustl COW 串的头部字 (-0xc 容量 / -8 长度); 重建侧换用等价的 std::string 公开接口:
 //   size() <-> 串长, capacity() 与 size() 比较决定是否扩容, resize(n) 既扩容又把可写窗口推到 n.
-// 缺口: ByteCount (原库回 int64 target_->size(), 骨架声明 void; 与 ArrayInputStream 同一批次修).
+// ByteCount 按原库回 int64 (基类 ZeroCopyOutputStream 的同名虚函数已改为 long long).
 #include "gen/data/google_protobuf_io_StringOutputStream.h"
 
 #include "gen/data/google_protobuf_internal_LogFinisher.h"
@@ -92,9 +92,10 @@ void google::protobuf::io::StringOutputStream::BackUp(int count)
   target_->resize(target_->size() - (std::size_t)count);
 }
 
-void google::protobuf::io::StringOutputStream::ByteCount() const
+long long google::protobuf::io::StringOutputStream::ByteCount() const
 {
-  // 原库体: 回 target_->size() (int64); 骨架声明 void, 缺口.
+  // 原库体: 回 target_->size() (int64).
+  return static_cast<long long>(target_->size());
 }
 
 // [32 位布局自证] (原库 sizeof = 0x8), 64 位下指针 8 字节, 布局自然不同, 故只在 32 位档断言 ----

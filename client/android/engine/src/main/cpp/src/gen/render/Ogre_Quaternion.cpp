@@ -61,7 +61,7 @@ uint Ogre::Quaternion::compressToInt()
   return (uint)0;
 }
 
-// ---- rebuilt ----
+// ---- decompressFromInt @ 0x00e5c5f0 ----
 void Ogre::Quaternion::decompressFromInt(unsigned int p2)
 {
   uint32_t uVar1;
@@ -112,7 +112,7 @@ undefined4 Ogre::Quaternion::magnitude()
   return (undefined4)0;
 }
 
-// ---- rebuilt ----
+// ---- normalize @ 0x00e598f8 ----
 void Ogre::Quaternion::normalize()
 {
   uint32_t uVar1;

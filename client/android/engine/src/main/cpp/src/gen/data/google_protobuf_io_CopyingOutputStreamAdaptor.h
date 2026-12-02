@@ -27,7 +27,7 @@ public:
   virtual ~CopyingOutputStreamAdaptor();  // vt[0..1]
   virtual bool Next(void**, int*);  // vt[2]
   virtual void BackUp(int);  // vt[3]
-  virtual void ByteCount() const;  // vt[4] aligned-to-base:google::protobuf::io::ZeroCopyOutputStream
+  virtual long long ByteCount() const;  // vt[4] aligned-to-base:google::protobuf::io::ZeroCopyOutputStream
   // ---- non-virtual member functions ----
   void AllocateBufferIfNeeded();  // 0x0166e1ca
   bool Flush();  // 0x0166e1c2 (体就是 return WriteBuffer())

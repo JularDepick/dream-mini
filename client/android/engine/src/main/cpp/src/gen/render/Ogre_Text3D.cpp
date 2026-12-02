@@ -150,7 +150,7 @@ void Ogre::Text3D::setProgressVisible(bool a1)
   this->f0178_u8 = a1;
 }
 
-// ---- rebuilt ----
+// ---- setTextColor @ 0x00ee91d4 ----
 void Ogre::Text3D::setTextColor(int p2, int p3, int p4)
 {
   uint8_t bVar1;

@@ -57,7 +57,7 @@ ReflectEffect::~ReflectEffect()
 
 // ---- prepare @ 00e9a2e4
 // 反汇编即 bx lr(空实现).
-// ---- rebuilt ----
+// ---- prepare @ 0x00e9a2e4 ----
 void ReflectEffect::prepare(Ogre::SceneRenderer*, unsigned int)
 {
   return;
@@ -106,7 +106,7 @@ void ReflectEffect::onLostDevice()
 
 // ---- doRender @ 00e9a344
 // 反汇编即 bx lr(空实现).
-// ---- rebuilt ----
+// ---- doRender @ 0x00e9a344 ----
 void ReflectEffect::doRender()
 {
   return;

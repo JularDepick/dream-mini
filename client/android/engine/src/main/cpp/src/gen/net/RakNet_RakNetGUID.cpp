@@ -19,9 +19,11 @@ const unsigned long long kUnassignedGuidValue = 0ull;
 // ---- RakNetGUID @ 010169e4
 RakNet::RakNetGUID::RakNetGUID()
 {
-  // 反编译: strh -1 -> [r0,#8], 再从 UNASSIGNED_RAKNET_GUID 拷 8 字节 guid 与
-  // 2 字节 systemIndex. 该静态对象的取值就是 (0, 0xffff), 这里直接按同值构造.
-  guid = kUnassignedGuidValue;
+  // 反编译: strh -1 -> [r0,#8], 再从 UNASSIGNED_RAKNET_GUID 按字搬 8 字节 guid
+  // (str [r0] / str [r0,#4]) 与 2 字节 systemIndex (strh [r0,#8]).
+  // 该静态对象的取值就是 (0, 0xffff), 这里按同样的两个字写入, 不合并成 64 位整体搬.
+  __nf<uint32_t>(this, 0x0) = (uint32_t)kUnassignedGuidValue;
+  __nf<uint32_t>(this, 0x4) = (uint32_t)(kUnassignedGuidValue >> 32);
   systemIndex = 0xffffu;
 }
 
@@ -35,20 +37,37 @@ bool RakNet::RakNetGUID::operator==(RakNet::RakNetGUID const& p1) const
 // ---- operator!= @ 01016a44
 bool RakNet::RakNetGUID::operator!=(RakNet::RakNetGUID const& p1) const
 {
-  return guid != p1.guid;
+  // 反编译逐个字读: ldr r2,[r0] / ldr r3,[r1] / ldr r0,[r0,#4] / ldr r3,[r1,#4],
+  // 两对字各自异或后再或起来, 因此两个 32 位字都是真实访存.
+  if (__nf<uint32_t const>(this, 0x0) != __nf<uint32_t const>(&p1, 0x0)) {
+    return true;
+  }
+  return __nf<uint32_t const>(this, 0x4) != __nf<uint32_t const>(&p1, 0x4);
 }
 
 // ---- operator> @ 01016a58
 bool RakNet::RakNetGUID::operator>(RakNet::RakNetGUID const& p1) const
 {
   // 先比高 32 位 (无符号), 相等再比低 32 位 = 64 位无符号大于.
-  return guid > p1.guid;
+  // 反编译显式读两个字: ldr r4,[r0,#4] / ldr r2,[r1,#4], 低位再各取 [r0] / [r1].
+  uint32_t hiThis = __nf<uint32_t const>(this, 0x4);
+  uint32_t hiOther = __nf<uint32_t const>(&p1, 0x4);
+  if (hiThis != hiOther) {
+    return hiThis > hiOther;
+  }
+  return __nf<uint32_t const>(this, 0x0) > __nf<uint32_t const>(&p1, 0x0);
 }
 
 // ---- operator< @ 01016a78
 bool RakNet::RakNetGUID::operator<(RakNet::RakNetGUID const& p1) const
 {
-  return guid < p1.guid;
+  // 同 operator>: 先比高字 [r0,#4] / [r1,#4], 相等再比低字.
+  uint32_t hiThis = __nf<uint32_t const>(this, 0x4);
+  uint32_t hiOther = __nf<uint32_t const>(&p1, 0x4);
+  if (hiThis != hiOther) {
+    return hiThis < hiOther;
+  }
+  return __nf<uint32_t const>(this, 0x0) < __nf<uint32_t const>(&p1, 0x0);
 }
 
 // ---- FromString @ 01016b60
@@ -57,8 +76,11 @@ bool RakNet::RakNetGUID::FromString(char const* p1)
   if (p1 == 0) {
     return false;
   }
-  // 反编译是 strtoull(str, 0, 10) 的尾调, 返回值 (r0:r1) 直接落到 guid 的两个字.
-  guid = (unsigned long long)::strtoull(p1, 0, 10);
+  // 反编译是 strtoull(str, 0, 10) 的尾调, 返回值 (r0:r1) 直接落到 guid 的两个字
+  // (str r0,[r4] / str r1,[r4,#4]).
+  unsigned long long value = (unsigned long long)::strtoull(p1, 0, 10);
+  __nf<uint32_t>(this, 0x0) = (uint32_t)value;
+  __nf<uint32_t>(this, 0x4) = (uint32_t)(value >> 32);
   return true;
 }
 
@@ -67,11 +89,14 @@ void RakNet::RakNetGUID::ToString(char* p1) const
 {
   // 反编译先与 UNASSIGNED_RAKNET_GUID 比较: 相等走固定字面量, 否则 sprintf
   // 用 "%llu" 输出 64 位 guid (varargs 在 ARM32 上占 r2:r3 一对).
-  if (guid == kUnassignedGuidValue) {
+  // 反编译把 guid 按两个字读出 (ldr r2,[r4] / ldr r3,[r4,#4]) 后与 0 比较.
+  uint32_t lo = __nf<uint32_t const>(this, 0x0);
+  uint32_t hi = __nf<uint32_t const>(this, 0x4);
+  if ((lo | hi) == 0u) {
     ::memcpy(p1, "UNASSIGNED_RAKNET_GUID", 0x17);
     return;
   }
-  ::sprintf(p1, "%llu", (unsigned long long)guid);
+  ::sprintf(p1, "%llu", ((unsigned long long)hi << 32) | (unsigned long long)lo);
 }
 
 // ---- ToString @ 01016b08

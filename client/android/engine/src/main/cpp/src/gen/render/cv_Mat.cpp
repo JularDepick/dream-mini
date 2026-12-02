@@ -140,6 +140,25 @@ void cv::Mat::push_back_(void const*)
 
 void cv::Mat::release()
 {
+  int32_t iVar1;
+  int32_t iVar2;
+  if (((this->f0014_u32 != 0u)) && ((iVar1 = ((uint32_t)__sync_fetch_and_add(&this->f0014_u32, (uint32_t)(0xffffffffu))), (iVar1 == 1u)))) {
+    this->deallocate();
+  }
+  iVar1 = 0u;
+  this->f0020_u32 = 0u;
+  this->f001c_u32 = 0u;
+  this->f0018_u32 = 0u;
+  this->f0010_u32 = 0u;
+  if (0u < this->f0004_u32) {
+    do {
+      iVar2 = (iVar1 * 4u);
+      iVar1 = (iVar1 + 1u);
+      (*reinterpret_cast<uint32_t*>((uintptr_t)((iVar2 + this->f0028_ptr)))) = 0u;
+    } while (iVar1 < this->f0004_u32);
+  }
+  this->f0014_u32 = 0u;
+  return;
 }
 
 void cv::Mat::reserve(unsigned int)

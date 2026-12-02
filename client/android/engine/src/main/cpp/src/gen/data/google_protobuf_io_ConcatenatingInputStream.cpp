@@ -28,8 +28,10 @@ bool google::protobuf::io::ConcatenatingInputStream::Skip(int)
   return false;
 }
 
-void google::protobuf::io::ConcatenatingInputStream::ByteCount() const
+// 体仍未转写: 原库回两个流 ByteCount 之和, 依赖本类 0x04/0x08 两个流指针的具名.
+long long google::protobuf::io::ConcatenatingInputStream::ByteCount() const
 {
+  return 0;
 }
 
 static_assert(sizeof(google::protobuf::io::google_protobuf_io_ConcatenatingInputStream_layout32) == 24, "sizeof mismatch for google::protobuf::io::ConcatenatingInputStream");

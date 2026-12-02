@@ -53,8 +53,32 @@ void Ogre::FogEffect::queryShaderEnv(Ogre::ShaderEnvData&, Ogre::Matrix4 const&)
 {
 }
 
-void Ogre::FogEffect::queryShaderEnv(Ogre::ShaderEnvData&)
+void Ogre::FogEffect::queryShaderEnv(Ogre::ShaderEnvData& p2)
 {
+  uint32_t uVar1;
+  uint32_t uVar2;
+  if (this->f00e0_u32 == 0u) {
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x0)) = ((*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x0)) | 8u);
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x120)) = this->f00f8_u32;
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x130)) = this->f00fc_u32;
+    uVar1 = this->f00e8_u32;
+    uVar2 = this->f00ec_u32;
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x160)) = this->f00e4_u32;
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x170)) = uVar1;
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x180)) = uVar2;
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x190)) = this->f00f0_u32;
+  } else {
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x0)) = ((*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x0)) | 0x10u);
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x140)) = this->f00f8_u32;
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x150)) = this->f00fc_u32;
+    uVar1 = this->f00e8_u32;
+    uVar2 = this->f00ec_u32;
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x1a0)) = this->f00e4_u32;
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x1b0)) = uVar1;
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x1c0)) = uVar2;
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x1d0)) = this->f00f0_u32;
+  }
+  return;
 }
 
 // ---- getEffectWeight @ 0x00e96198

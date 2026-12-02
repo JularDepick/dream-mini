@@ -2,6 +2,13 @@
 // 对照 temp/trials/decompile-all/out/Ogre__Matrix3.c 逐函数落地.
 // 矩阵按行主序排布: 行 r 列 c 落在 +0x04*(3r+c).
 #include "gen/render/Ogre_Matrix3.h"
+#include <cstring>
+
+namespace {
+// 浮点按 4 字节位型传递: 与 __aeabi_f*/__subsf3 的位级语义一致.
+inline float rb_b2f(unsigned int u) { float f; __builtin_memcpy(&f, &u, 4); return f; }
+inline unsigned int rb_f2b(float f) { unsigned int u; __builtin_memcpy(&u, &f, 4); return u; }
+}  // namespace
 
 #include <cmath>
 
@@ -22,6 +29,35 @@ Ogre::Matrix3::Matrix3()
 // 算式保留给 inverse 复用, 本函数按声明只能算不返回, 故保持空体并在此记录.
 void Ogre::Matrix3::det()
 {
+  uint32_t uVar1;
+  uint32_t uVar2;
+  uint32_t uVar3;
+  uint32_t uVar4;
+  uint32_t uVar5;
+  uint32_t uVar6;
+  uint32_t uVar7;
+  uint32_t uVar8;
+  uVar3 = rb_f2b(this->f0000_f32);
+  uVar7 = rb_f2b(this->f0010_f32);
+  uVar4 = rb_f2b(this->f0004_f32);
+  uVar8 = rb_f2b(this->f0014_f32);
+  uVar6 = rb_f2b(this->f0008_f32);
+  uVar5 = rb_f2b(this->f000c_f32);
+  uVar1 = rb_f2b(rb_b2f(uVar3) * rb_b2f(uVar7));
+  uVar2 = rb_f2b(rb_b2f(uVar4) * rb_b2f(uVar5));
+  uVar1 = rb_f2b(rb_b2f(uVar1) - rb_b2f(uVar2));
+  uVar1 = rb_f2b(rb_b2f(uVar1) * rb_b2f(rb_f2b(this->f0020_f32)));
+  uVar2 = rb_f2b(rb_b2f(uVar3) * rb_b2f(uVar8));
+  uVar3 = rb_f2b(rb_b2f(uVar5) * rb_b2f(uVar6));
+  uVar2 = rb_f2b(rb_b2f(uVar2) - rb_b2f(uVar3));
+  uVar2 = rb_f2b(rb_b2f(uVar2) * rb_b2f(rb_f2b(this->f001c_f32)));
+  uVar1 = rb_f2b(rb_b2f(uVar1) - rb_b2f(uVar2));
+  uVar2 = rb_f2b(rb_b2f(uVar4) * rb_b2f(uVar8));
+  uVar3 = rb_f2b(rb_b2f(uVar7) * rb_b2f(uVar6));
+  uVar2 = rb_f2b(rb_b2f(uVar2) - rb_b2f(uVar3));
+  uVar2 = rb_f2b(rb_b2f(uVar2) * rb_b2f(rb_f2b(this->f0018_f32)));
+  rb_f2b(rb_b2f(uVar1) + rb_b2f(uVar2));
+  return;
 }
 
 // ---- inverse @ 0x00e55ffc: 伴随矩阵乘 1/det; det 为 0 时原库整段跳过 ----

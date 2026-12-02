@@ -1,7 +1,6 @@
 // class: ArrayOutputStream
 // 逐函数对照 temp/trials/decompile-all/out/google__protobuf__io__ArrayOutputStream.c 转写.
-// 缺口: ByteCount 原库回 int64 (ldr r0,[r0,#0x10]; asrs r1,r0,#0x1f), 骨架声明 void,
-//       与 ArrayInputStream 同源同缺口, 留给专门批次统一改基类签名.
+// ByteCount 按原库回 int64 (基类 ZeroCopyOutputStream 的同名虚函数已改为 long long).
 #include "gen/data/google_protobuf_io_ArrayOutputStream.h"
 
 // ---- ArrayOutputStream @ 0x0166df84 (36 字节)
@@ -63,10 +62,11 @@ void google::protobuf::io::ArrayOutputStream::BackUp(int count)
   last_returned_size_ = 0;
 }
 
-// ---- ByteCount @ 0x0166d878
-void google::protobuf::io::ArrayOutputStream::ByteCount() const
+// ---- ByteCount @ 0x0166d878 (6 字节)
+// 反汇编: ldr r0,[r0,#0x10] 后 asrs r1,r0,#0x1f 补高位, 即 (int64)position_.
+long long google::protobuf::io::ArrayOutputStream::ByteCount() const
 {
-  // 原库体: 回 position_ (int64); 骨架声明 void, 见文件头缺口说明.
+  return static_cast<long long>(position_);
 }
 
 static_assert(sizeof(google::protobuf::io::google_protobuf_io_ArrayOutputStream_layout32) == 24, "sizeof mismatch for google::protobuf::io::ArrayOutputStream");

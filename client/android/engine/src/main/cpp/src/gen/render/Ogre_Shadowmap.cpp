@@ -56,7 +56,7 @@ Shadowmap::~Shadowmap()
 
 // ---- queryShaderEnv @ 00e98c28
 // 反汇编即 bx lr(空实现).
-// ---- rebuilt ----
+// ---- queryShaderEnv @ 0x00e98c28 ----
 void Shadowmap::queryShaderEnv(Ogre::ShaderEnvData&, Ogre::Matrix4 const&)
 {
   return;

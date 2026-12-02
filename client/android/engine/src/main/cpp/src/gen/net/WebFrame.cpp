@@ -3,7 +3,6 @@
 #include "gen/net/WebFrame.h"
 #include "gen/net/netrt.h"
 
-// ---- WebFrame @ 00f4a8fc
 #include "gen/types.h"
 #include "gen/game/Frame.h"
 #include "gen/game/Ogre.h"

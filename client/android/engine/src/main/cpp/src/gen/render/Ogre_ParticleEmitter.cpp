@@ -34,7 +34,7 @@ void Ogre::ParticleEmitter::update(unsigned int)
 {
 }
 
-// ---- rebuilt ----
+// ---- resetUpdate @ 0x00e6074c ----
 void Ogre::ParticleEmitter::resetUpdate(bool p2, unsigned int p3)
 {
   this->mUpdateFlag = (uint8_t)(p2);

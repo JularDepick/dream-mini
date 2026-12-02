@@ -4,7 +4,7 @@
 // vtable: none (not polymorphic)
 //
 // 32 位布局 (sizeof = 0x50, 由 Descriptor::fields_ 的元素步长 0x50 反推):
-//   +0x00 name_ / +0x04 full_name_ / +0x08 mUnk08 / +0x11 mUnk11 / +0x14 number_
+//   +0x00 name_ / +0x04 full_name_ / +0x08 mUnk08 / +0x10 file_ / +0x14 number_
 //   +0x18 type_ / +0x1c label_ / +0x20 is_extension_ / +0x28 containing_type_
 //   +0x2c containing_oneof_ / +0x30 extension_scope_ / +0x34 mUnk34 / +0x38 enum_type_
 //   +0x3c mUnk3c / +0x40 options_ / +0x44 has_default_value_
@@ -29,14 +29,18 @@
 #include "gen/prelude.h"
 #include "gen/types.h"
 #include <string>
+#include <vector>
 
 namespace google {
 namespace protobuf {
 
 class Descriptor;
 class EnumDescriptor;
+class FieldDescriptorProto;
 class FieldOptions;
+class FileDescriptor;
 class OneofDescriptor;
+class SourceLocation;
 
 class FieldDescriptor
 {
@@ -120,16 +124,15 @@ public:
   void DebugString();  // 0x016449fc
   void DebugString(int, int, std::string const &);  // 0x01644780 (第三参原库是 PrintLabelFlag 枚举)
   int DefaultValueAsString(bool);  // 0x01642304
-  undefined8 GetLocationPath(std::vector<int> *);  // 0x01646fd0
+  void GetLocationPath(std::vector<int> *);  // 0x01646fd0
   void GetSourceLocation(google::protobuf::SourceLocation *);  // 0x01647028
 
   // ---- 字段 (原库 32 位偏移, 具名; 未定位的字节段按 mUnkNN 具名占位, 使 armv7 上偏移逐一吻合) ----
   std::string const *name_;              // +0x00
   std::string const *full_name_;         // +0x04
   unsigned char mUnk08;                  // +0x08 未定位
-  unsigned char mUnk09[8];               // +0x09 未定位
-  unsigned char mUnk11;                  // +0x11 未定位
-  unsigned char mUnk12[2];               // +0x12 未定位
+  unsigned char mUnk09[7];               // +0x09..+0x0f 未定位
+  FileDescriptor const *file_;           // +0x10 文件级扩展的宿主 (index 的回落持有者)
   int number_;                          // +0x14
   int type_;                            // +0x18 见 Type
   int label_;                           // +0x1c 见 Label
@@ -163,9 +166,8 @@ struct google_protobuf_FieldDescriptor_layout32
   uint32_t f0000_name;
   uint32_t f0004_full_name;
   uint8_t f0008_unk;
-  uint8_t f0009_unk[8];
-  uint8_t f0011_unk;
-  uint8_t f0012_unk[2];
+  uint8_t f0009_unk[7];
+  uint32_t f0010_file;
   uint32_t f0014_number;
   uint32_t f0018_type;
   uint32_t f001c_label;

@@ -257,13 +257,21 @@ void GameNetManager::onRnClientAuthenFailed()
 // ---- onRnClientConnectionLost @ 00846c74
 void GameNetManager::onRnClientConnectionLost(int n1)
 {
-  int32_t iVar1 = 0;
-  uintptr_t pcVar2 = 0;
-if (0) {
-  pcVar2 = ((uint32_t)__unres());
-  if (pcVar2 != ((uint32_t)__unres())) {
-  // 未还原: (*pcVar2)();
+  // 0x00846c78: ldr r3,[r0,#0x90]; lsls r3,r3,#0x1e; bpl —— 0x90 的 bit1 表示客户端侧,
+  // 该位为 0 时整个函数直接返回.
+  if ((__nf<uint32_t>(this, 0x90) & 2) == 0) {
+    return;
   }
+  // 0x00846c80: ldr r3,[r0,#0x8c] 与传入的连接标识比较; 不等时先取全局槽里的对象
+  // (0x00846c88 的 pc 相对字面量 + 两次解引用) 调 0x00671c3c, 只有返回 2 才继续派发.
+  if (__nf<uint32_t>(this, 0x8c) != (uint32_t)n1) {
+    if (__unres((uintptr_t)__nf<uint32_t>(this, 0x8c), n1) != 2) {
+      return;
+    }
+  }
+  // 0x00846c9a: 0x7c 是 GameNetClientMsgHandler*, 目标槽 vt[6] onClientConnectionLost().
+  if (this->f007c_ptr != 0) {
+    ((GameNetClientMsgHandler *)(uintptr_t)this->f007c_ptr)->onClientConnectionLost();
   }
   return;
 }

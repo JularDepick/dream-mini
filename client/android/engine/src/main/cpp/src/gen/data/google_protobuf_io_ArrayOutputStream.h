@@ -24,7 +24,7 @@ public:
   virtual ~ArrayOutputStream();  // vt[0..1]
   virtual bool Next(void**, int*);  // vt[2]
   virtual void BackUp(int);  // vt[3]
-  virtual void ByteCount() const;  // vt[4]
+  virtual long long ByteCount() const;  // vt[4]
   // ---- fields (offset / type), 反编译体逐个锁定 ----
   unsigned char *data_;            // +0x04
   int size_;                       // +0x08

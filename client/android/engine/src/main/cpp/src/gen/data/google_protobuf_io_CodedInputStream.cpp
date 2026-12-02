@@ -112,8 +112,10 @@ int CodedInputStream::BytesUntilLimit() const {
 }
 
 // ---- CurrentPosition @0x0163ee20 (16 字节)
+// 原库体把 BufferSize() 内联展开成 buffer_end_ - buffer_ 再减去 buffer_size_after_limit_;
+// 反汇编正是 +0x0c / +0x08 / +0x04 / +0x20 四次 this 相对读.
 int CodedInputStream::CurrentPosition() const {
-  return total_bytes_read_ - (BufferSize() + buffer_size_after_limit_);
+  return total_bytes_read_ - ((buffer_end_ - buffer_) + buffer_size_after_limit_);
 }
 
 // ---- SetTotalBytesLimit @0x0163ef68 (42 字节)
@@ -212,9 +214,16 @@ bool CodedInputStream::ReadRaw(void *buffer, int size) {
 }
 
 // ---- ReadString @0x0163f66c (82 字节): 负长度拒绝 + InternalReadStringInline 内联
+// 原库把 InternalReadStringInline 整个内联在这里: 先读 +0x08/+0x04 算可用字节数,
+// 够用时一次 assign 再 Advance(+0x04 回写), 不够时转 ReadStringFallback.
 bool CodedInputStream::ReadString(std::string *buffer, int size) {
   if (size < 0) return false;  // security: size is often user-supplied
-  return InternalReadStringInline(buffer, size);
+  if ((buffer_end_ - buffer_) >= size) {
+    buffer->assign(reinterpret_cast<char const *>(buffer_), static_cast<unsigned int>(size));
+    Advance(size);
+    return true;
+  }
+  return ReadStringFallback(buffer, size);
 }
 
 // ---- InternalReadStringInline (原库内联, 无独立符号)
@@ -569,43 +578,25 @@ bool CodedInputStream::Refresh() {
 // 逐字段写: +0x1c = INT_MAX (字面量池), +0x24 = 0x80<<19, +0x28 = 0x80<<18,
 // +0x30 = *default_recursion_limit_, 其余 0, 末尾调 Refresh.
 CodedInputStream::CodedInputStream(google::protobuf::io::ZeroCopyInputStream *input)
-  : input_(input),
-    buffer_(NULL),
-    buffer_end_(NULL),
-    total_bytes_read_(0),
-    overflow_bytes_(0),
-    last_tag_(0),
-    legitimate_message_end_(false),
-    aliasing_enabled_(false),
-    current_limit_(INT_MAX),
-    buffer_size_after_limit_(0),
+  : input_(input), buffer_(NULL), buffer_end_(NULL), total_bytes_read_(0),
+    overflow_bytes_(0), last_tag_(0), legitimate_message_end_(false),
+    aliasing_enabled_(false), current_limit_(INT_MAX), buffer_size_after_limit_(0),
     total_bytes_limit_(kDefaultTotalBytesLimit),
     total_bytes_warning_threshold_(kDefaultTotalBytesWarningThreshold),
-    recursion_depth_(0),
-    recursion_limit_(default_recursion_limit_),
-    extension_pool_(NULL),
-    extension_factory_(NULL) {
+    recursion_depth_(0), recursion_limit_(default_recursion_limit_),
+    extension_pool_(NULL), extension_factory_(NULL) {
   Refresh();
 }
 
 // ---- CodedInputStream(uint8 const*, int) @0x0166497c (60 字节): 不调 Refresh
 CodedInputStream::CodedInputStream(unsigned char const *buffer, int size)
-  : input_(NULL),
-    buffer_(buffer),
-    buffer_end_(buffer + size),
-    total_bytes_read_(size),
-    overflow_bytes_(0),
-    last_tag_(0),
-    legitimate_message_end_(false),
-    aliasing_enabled_(false),
-    current_limit_(size),
-    buffer_size_after_limit_(0),
+  : input_(NULL), buffer_(buffer), buffer_end_(buffer + size), total_bytes_read_(size),
+    overflow_bytes_(0), last_tag_(0), legitimate_message_end_(false),
+    aliasing_enabled_(false), current_limit_(size), buffer_size_after_limit_(0),
     total_bytes_limit_(kDefaultTotalBytesLimit),
     total_bytes_warning_threshold_(kDefaultTotalBytesWarningThreshold),
-    recursion_depth_(0),
-    recursion_limit_(default_recursion_limit_),
-    extension_pool_(NULL),
-    extension_factory_(NULL) {
+    recursion_depth_(0), recursion_limit_(default_recursion_limit_),
+    extension_pool_(NULL), extension_factory_(NULL) {
 }
 
 // ---- IsFlat (原库内联, 无独立符号)

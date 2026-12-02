@@ -269,7 +269,9 @@ int RakNet::TCPInterface::Receive()
   uVar6 = 0;
   pcVar7 = ((uint32_t)__unres());
   do {
-  while (pcVar4 = ((uint32_t)__unres()), pcVar4 != pcVar7) {
+  // 0x0102dada: r1 = this[0x4] (连接表基址), r2 = uVar6 * 4 -> 连接对象; 0x0102dae2 取该对象的 vt[0x10].
+  while (pcVar4 = *(uint32_t *)((char *)(uintptr_t)__nf<uint32_t>(this, 0x4) + uVar6 * 4),
+         pcVar4 != pcVar7) {
   // 未还原: (*pcVar4)();
   uVar5 = __nf<uint32_t>(this, 0x8);
   uVar6 = uVar6 + 1;
@@ -1461,7 +1463,9 @@ void RakNet::TCPInterface::Start(unsigned short n1, unsigned short n2, unsigned 
   uVar7 = 0;
   pcVar8 = ((uint32_t)__unres());
   do {
-  while (pcVar6 = ((uint32_t)__unres()), pcVar6 == pcVar8) {
+  // 0x0102d1xx: r1 = this[0x4] (连接表基址), r2 = uVar7 * 4 -> 连接对象, 再取该对象的虚槽.
+  while (pcVar6 = *(uint32_t *)((char *)(uintptr_t)__nf<uint32_t>(this, 0x4) + uVar7 * 4),
+         pcVar6 == pcVar8) {
   uVar7 = uVar7 + 1;
   if (uVar5 <= uVar7) {
   return;
@@ -1492,7 +1496,9 @@ void RakNet::TCPInterface::Stop()
   uVar7 = 0;
   pcVar8 = ((uint32_t)__unres());
   do {
-  while (pcVar3 = ((uint32_t)__unres()), pcVar3 != pcVar8) {
+  // 0x0102dcd8: r1 = this[0x4] (连接表基址), r2 = uVar7 * 4 -> 连接对象, 再取该对象的虚槽.
+  while (pcVar3 = *(uint32_t *)((char *)(uintptr_t)__nf<uint32_t>(this, 0x4) + uVar7 * 4),
+         pcVar3 != pcVar8) {
   // 未还原: (*pcVar3)();
   uVar2 = __nf<uint32_t>(this, 0x8);
   uVar7 = uVar7 + 1;

@@ -676,11 +676,13 @@ undefined4 RoomClient::getLanRooms()
   uint8_t auStack_34[8];
   uint32_t uStack_2c = 0;
   uint32_t uStack_14 = 0;
-  __unres();
+  // 0x0085e66a: r0 = this[4] (网络对象), ldr r4,[r2,#0xa0] 后 blx r4 (vt[40]);
+  // 0x0085e68c: r0 = this[8], ldr r3,[r3,#0xc] 后 blx r3 (vt[3]).
+  __unres((uintptr_t)__nf<uint32_t>(this, 0x4));
   __unres(auStack_34);
   uStack_14 = 1;
   uStack_2c = uStack_2c | 1;
-  __unres();
+  __unres((uintptr_t)__nf<uint32_t>(this, 0x8));
   __unres(auStack_34);
   return 1;
 }
@@ -1188,7 +1190,8 @@ uint RoomClient::joinRoom(int n1, int n2, char const* p3, int n4)
   __unres(auStack_98);
   uStack_90 = uStack_90 | 1;
   uStack_88 = 0;
-  __unres();
+  // 0x00860388: r0 = this[8] (网络对象), ldr r3,[r0] 取 vptr, ldr r3,[r3,#0xc] 取 vt[3], blx r3.
+  __unres((uintptr_t)__nf<uint32_t>(this, 0x8));
   __unres(auStack_98);
   }
   }
@@ -2795,7 +2798,8 @@ void RoomClient::reqHeartbeat(int n1)
   __unres(iVar9 + -0xc,((uintptr_t)&uStack000000b0 + iVar1));
   }
   }
-  // 未还原: *(int *)((int)aiStack_7ffffffc + iVar1 + 0x7fffffe8) = (int)*(short *)(param_1 + 0x14);
+  // 0x00854456: movs r2,#0x14; ldrsh r3,[r8,r2] —— 0x14 处的 16 位计数符号扩展后落栈.
+  iVar5 = (int32_t)__nf<int16_t>(this, 0x14);
   puVar13 = ((uint32_t)__unres());
   iVar9 = __unres(((uint32_t)__unres()));
   if (iVar9 != 0) {
@@ -3436,7 +3440,8 @@ void RoomClient::reqJoinRoom(int n1, int n2, char const* p3, int n4)
   // 未还原: *piVar4 = iVar7;
   // 未还原: piVar4[2] = iVar7;
   // 未还原: piVar4[4] = iVar7;
-// 编译降级: (uintptr_t)__nf<uint32_t>(this, 0x680) = (uint32_t)(uintptr_t)piVar4;
+  // 0x008536b8: movs r3,#0xd0; lsls r3,r3,#3 (= 0x680); str r0,[r2,r3] —— 把新分配的 0x18 字节节点挂到 0x680.
+  __nf<uint32_t>(this, 0x680) = (uint32_t)(uintptr_t)piVar4;
   __unres(piVar4,iVar8);
   // 未还原: piVar4[1] = *(int *)(iVar8 + 4);
   __unres(piVar4 + 2,iVar8 + 8);
@@ -4836,7 +4841,9 @@ void RoomClient::respGetManorUinRoom(int n1, jsonxx::Object* p2)
   __unres(auStack_210);
   if (n1 == 0) {
   iVar1 = __unres();
-  // 未还原: *(int *)(param_1 + iRam0085b608) = iVar1 - *(int *)(param_1 + 0x690);
+  // 0x0085b496: ldr r3,[r7,r3], r3 = 0xd2<<3 = 0x690 (上次时间); 0x0085b49c: str r0,[r7,r3],
+  // r3 取自 0x0085b608 的字面量 0x694 —— 存两次时间之差.
+  __nf<int32_t>(this, 0x694) = iVar1 - __nf<int32_t>(this, 0x690);
   if (p2 == 0) {
   n1 = __unres();
   }
@@ -5019,9 +5026,12 @@ void RoomClient::respHeartbeat(int n1, jsonxx::Object* p2)
   __unres(__unres() + 0x8510d4,__unres(),2,x3,x3);
   __unres(__unres() + 0x8510de,n1);
   if (n1 == 0) {
-  // 未还原: *(undefined4 *)(param_1 + iRam00851108) = 0;
+  // 0x008510e6: str r4(=0),[r5,r3], r3 取自 0x00851108 的字面量 0x5e4 —— 超时标记清零.
+  __nf<uint32_t>(this, 0x5e4) = 0;
+  // 0x008510e8: bl 0x00eadb0c 取当前时间; 0x008510f0: ldr r3,[r5,r3], r3 = 0xd2<<3 = 0x690 (上次时间);
+  // 0x008510f6: str r0,[r5,r3], r3 取自 0x0085110c 的字面量 0x694 —— 存两次时间之差.
   iVar1 = __unres();
-  // 未还原: *(int *)(param_1 + iRam0085110c) = iVar1 - *(int *)(param_1 + 0x690);
+  __nf<int32_t>(this, 0x694) = iVar1 - __nf<int32_t>(this, 0x690);
   }
   return;
 }
@@ -5047,9 +5057,12 @@ void RoomClient::respHostUpdateRoom(int n1, jsonxx::Object* p2)
   }
   }
   if (n1 == 0) {
-  // 未还原: *(undefined4 *)(param_1 + iRam008511e4) = 0;
+  // 0x00851182: str r4(=0),[r6,r3], r3 取自 0x008511e4 的字面量 0x5e4 —— 超时标记清零.
+  __nf<uint32_t>(this, 0x5e4) = 0;
+  // 0x00851184: bl 0x00eadb0c 取当前时间; 0x0085118c: ldr r3,[r6,r3], r3 = 0xd2<<3 = 0x690 (上次时间);
+  // 0x00851192: str r0,[r6,r3], r3 取自 0x008511e8 的字面量 0x694 —— 存两次时间之差.
   iVar1 = __unres();
-  // 未还原: *(int *)(param_1 + iRam008511e8) = iVar1 - *(int *)(param_1 + 0x690);
+  __nf<int32_t>(this, 0x694) = iVar1 - __nf<int32_t>(this, 0x690);
   }
   return;
 }
@@ -7970,7 +7983,8 @@ void RoomClient::updateNearbyRoomlistLan()
   uint8_t auStack_134[4];
   uint8_t auStack_130[4];
   uint8_t auStack_12c[32];
-  iVar1 = __unres();
+  // 0x0085eb24: r0 = this[4] (网络对象), ldr r3,[r3,#0x60] 后 blx r3 (vt[24]) 取迭代器.
+  iVar1 = __unres((uintptr_t)__nf<uint32_t>(this, 0x4));
   if (iVar1 != 0) {
   do {
   pcVar3 = ((uint32_t)__unres());
@@ -8307,7 +8321,8 @@ void RoomClient::updateRoomlistLan()
   uint8_t auStack_134[4];
   uint8_t auStack_130[4];
   uint8_t auStack_12c[32];
-  iVar1 = __unres();
+  // 0x0085eb24: r0 = this[4] (网络对象), ldr r3,[r3,#0x60] 后 blx r3 (vt[24]) 取迭代器.
+  iVar1 = __unres((uintptr_t)__nf<uint32_t>(this, 0x4));
   if (iVar1 != 0) {
   do {
   pcVar3 = ((uint32_t)__unres());

@@ -396,6 +396,14 @@ void UDPConnection::connectToHost(char const* p1, unsigned short n2, int n3)
   if (0 < n3) {
   __unres(((uintptr_t)this),3,n3);
   }
+  // 0x00863406: r2 = this[0xc], r2 -= 0xc 后取值 (子对象回指外层); 0x00863408: r0 = this[0x90] (RakPeer);
+  // 0x00863426: r4 = vptr[r0] + 0x34 (vt[13] Connect), 实参 (p1, n2, this[0xc], 外层, 0, 0, 0xc, 0x3e8, 0).
+  {
+  uint32_t uSelf = __nf<uint32_t>(this, 0xc);
+  uint32_t uOuter = *(uint32_t *)((char *)(uintptr_t)uSelf - 0xc);
+  __unres((uintptr_t)__nf<uint32_t>(this, 0x90), (uintptr_t)p1, (uintptr_t)n2, (uintptr_t)uSelf,
+          (uintptr_t)uOuter, 0, 0, 0xc, 0x3e8, 0);
+  }
   __unres(__unres() + 0x86344a,p1,n2,uVar1);
   return;
 }
@@ -491,7 +499,8 @@ void UDPConnection::connectionFailed(int n1)
   if (__nf<int32_t>(this, 0x8) == 6) {
     return;
   }
-  UDPConnectionHandler *h = handler_of(this);
+  // 0x00863ec0: ldr r0,[r4,r3], r3 = 0x9c 取处理器槽.
+  UDPConnectionHandler *h = (UDPConnectionHandler *)(uintptr_t)__nf<uint32_t>(this, 0x9c);
   if (h != 0) {
     if ((__nf<uint8_t>(this, 0x5) != 0)) {
       h->onRnHostConnectFailed();
@@ -526,7 +535,8 @@ void UDPConnection::connectionSuccess(RakNet::RakNetGUID n1)
   __nf<uint32_t>(this, 0xc0) = 0;
   __nf<uint32_t>(this, 0xc4) = 0;
   __nf<uint32_t>(this, 0xc8) = 0;
-  UDPConnectionHandler *h = handler_of(this);
+  // 0x0086347e: ldr r0,[r4,r3], r3 = 0x9c 取处理器槽.
+  UDPConnectionHandler *h = (UDPConnectionHandler *)(uintptr_t)__nf<uint32_t>(this, 0x9c);
   if (h != 0) {
     h->onRnClientConnectSuccess();
   }
@@ -1081,7 +1091,8 @@ void UDPConnection::onNewIncoming(RakNet::Packet* p1)
 // m_handler 的 vt[10] onRnRecvPacket((long long)guid, data+9, len-9) 派发.
 void UDPConnection::onProcessMsg(RakNet::Packet *p1)
 {
-  UDPConnectionHandler *h = handler_of(this);
+  // 0x00863cd8: ldr r3,[r0,r3], r3 = 0x9c 取处理器槽.
+  UDPConnectionHandler *h = (UDPConnectionHandler *)(uintptr_t)__nf<uint32_t>(this, 0x9c);
   if (h == 0) {
     return;
   }
@@ -1482,7 +1493,9 @@ void UDPConnection::setPhraseWithTimeout(ConnPhase n1, int n2)
 // m_peer 非空时按 vt[46] (SetOfflinePingResponse) 转发 (r0=peer, r1=p1, r2=n2 不变).
 void UDPConnection::setPingResponse(char const *p1, int n2)
 {
-  RakNet::RakPeerInterface *peer = peer_of(this);
+  // 0x00862da8: ldr r0,[r0,r3], r3 = 0x90 取 RakPeer 槽; 0x00862db2: 目标槽是 vptr + 0xb8 (vt[46]).
+  RakNet::RakPeerInterface *peer =
+      (RakNet::RakPeerInterface *)(uintptr_t)__nf<uint32_t>(this, 0x90);
   if (peer != 0) {
     peer->SetOfflinePingResponse(p1, static_cast<unsigned int>(n2));
   }
@@ -1571,8 +1584,16 @@ undefined4 UDPConnection::udpInit(int n1)
   __unres();
   __unres();
   pcVar3 = ((uint32_t)__unres());
-  // 未还原: (*pcVar3)(*(int **)(param_1 + 0x90),pcVar3,*(undefined4 *)(param_1 + 0x28), *(undefined4 *)(param_1 + 0x2c),*(undefined4 *)(param_1 + 0x30), *(undefined4 *)(param_1 + 0x34));
-  __unres();
+  // 0x00863296..0x008632a6: 实参依次是 this[0x90] (RakPeer), this[0x28], this[0x2c], this[0x30], this[0x34];
+  // 目标槽取自 this[0x90] 的 vptr + 0xd0.
+  __unres((uintptr_t)__nf<uint32_t>(this, 0x90), pcVar3,
+          (uintptr_t)__nf<uint32_t>(this, 0x28), (uintptr_t)__nf<uint32_t>(this, 0x2c),
+          (uintptr_t)__nf<uint32_t>(this, 0x30), (uintptr_t)__nf<uint32_t>(this, 0x34));
+  // 0x008632aa: r2 = r1 = this[0xc]; 0x008632b0: r2 -= 0xc 后取值 (子对象回指外层对象);
+  // 0x008632ae: r0 = this[0x90], 目标槽是 r0 的 vptr + 0x2c.
+  __unres((uintptr_t)__nf<uint32_t>(this, 0x90),
+          (uintptr_t)__nf<uint32_t>(this, 0xc),
+          (uintptr_t)*(uint32_t *)((char *)(uintptr_t)__nf<uint32_t>(this, 0xc) - 0xc));
   if (__nf<int8_t>(this, 0x6) == '\0') {
   uVar1 = __unres(0x1a0);
   __unres();

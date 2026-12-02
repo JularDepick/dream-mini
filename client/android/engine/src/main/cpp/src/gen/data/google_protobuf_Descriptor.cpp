@@ -2,8 +2,16 @@
 // class: google::protobuf::Descriptor
 #include "gen/data/google_protobuf_Descriptor.h"
 #include "gen/data/google_protobuf_FieldDescriptor.h"
+#include "gen/data/google_protobuf_FileDescriptor.h"
 #include "gen/data/google_protobuf_OneofDescriptor.h"
 #include "gen/data/google_protobuf_EnumDescriptor.h"
+
+// 兄弟类里尚未具名的槽按 this 相对偏移直接取 (与 czy_LeastSquaresFit 同一写法).
+template <typename T>
+static inline T desc_nf(void const *base, uintptr_t off)
+{
+  return *reinterpret_cast<T const *>(static_cast<char const *>(base) + off);
+}
 
 google::protobuf::Descriptor::Descriptor()
     : name_(0), full_name_(0), file_(0), containing_type_(0), options_(0), mUnk14(0),
@@ -21,13 +29,18 @@ int google::protobuf::Descriptor::index() const
 {
   if (containing_type_ == 0)
   {
-    return 0;
+    // 顶层消息: 数组基址在 FileDescriptor 的 +0x28 槽 (该类的具名字段还未收口),
+    // 反汇编为 ldr [this+8] -> ldr [+0x28] -> 相减后按 sizeof(Descriptor) = 0x48 归一.
+    Descriptor const *base =
+        reinterpret_cast<Descriptor const *>(desc_nf<uintptr_t>(file_, 0x28));
+    return static_cast<int>(this - base);
   }
   return static_cast<int>(this - containing_type_->nested_types_);
 }
 
-// ---- field @ 0x01641150 的兄弟取用: 原库是 headers 内联的 &fields_[index],
-// 本树里 FieldDescriptor 只有前置声明, 放到这里定义.
+// ---- field @ (原库是 headers 内联的 &fields_[index], 无独立符号; 落到 .cpp 只为定义)
+// 注意: 不能挂 0x01641150 —— 那是 FindFieldByNumber 的地址, 挂上去等于拿别人的反汇编
+// 给本函数记分, 只会造出永远补不上的缺口.
 google::protobuf::FieldDescriptor const *google::protobuf::Descriptor::field(int index) const
 {
   return &fields_[index];
@@ -154,9 +167,21 @@ void google::protobuf::Descriptor::DebugString(int, std::string const &)
 // ---- GetLocationPath @ 0x01646f60 / GetSourceLocation @ 0x01646fa0
 // 原库体: 递归父级拼索引路径后转调 FileDescriptor::GetSourceLocation;
 // 依赖 vector<int> 与 FileDescriptor 的源码信息段, 未还原.
-undefined8 google::protobuf::Descriptor::GetLocationPath(std::vector<int> *)
+// 反汇编: containing_type_ 非空时先递归父级, 之后压 DescriptorProto::nested_type (3);
+//         顶层 (containing_type_ == 0) 压 FileDescriptorProto::message_type (4);
+//         末尾统一压 index(). 常量取自字面池 0x01bbc000 -> 3 / 0x01bbc004 -> 4.
+void google::protobuf::Descriptor::GetLocationPath(std::vector<int> *output) const
 {
-  return (undefined8)0;
+  if (containing_type_ != 0)
+  {
+    containing_type_->GetLocationPath(output);
+    output->push_back(3);
+  }
+  else
+  {
+    output->push_back(4);
+  }
+  output->push_back(index());
 }
 
 void google::protobuf::Descriptor::GetSourceLocation(google::protobuf::SourceLocation *)

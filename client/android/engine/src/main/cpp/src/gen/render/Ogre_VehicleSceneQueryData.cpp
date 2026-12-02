@@ -14,7 +14,7 @@ Ogre::VehicleSceneQueryData::~VehicleSceneQueryData()
 {
 }
 
-// ---- rebuilt ----
+// ---- init @ 0x00b22d68 ----
 void Ogre::VehicleSceneQueryData::init()
 {
   this->f0018_u32 = (0xffffff2bu + 0xb22d6eu);

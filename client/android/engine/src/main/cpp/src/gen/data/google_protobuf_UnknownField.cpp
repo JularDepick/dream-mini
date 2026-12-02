@@ -4,6 +4,7 @@
 //           0x01871e10 = std::string 拷贝构造.
 #include "gen/data/google_protobuf_UnknownField.h"
 #include "gen/data/google_protobuf_UnknownFieldSet.h"
+#include "gen/data/google_protobuf_io_CodedOutputStream.h"
 
 google::protobuf::UnknownField::UnknownField()
     : number_(0), type_(0), value_()
@@ -44,15 +45,26 @@ void google::protobuf::UnknownField::DeepCopy()
 }
 
 // ---- SerializeLengthDelimitedNoTag @ 0x016691a6 (46 字节)
-// 依赖 io::CodedOutputStream (树内只有前置声明): 未还原; 见报告"仍缺"一节.
-void google::protobuf::UnknownField::SerializeLengthDelimitedNoTag(google::protobuf::io::CodedOutputStream *)
+// 反汇编: 取 +0x08 的 string_, 先 WriteVarint32(长度) 再按 output 的 +0x11 别名字节
+// 选 WriteRawMaybeAliased 的两条内联分支.
+void google::protobuf::UnknownField::SerializeLengthDelimitedNoTag(
+    google::protobuf::io::CodedOutputStream *output)
 {
+  std::string const &data = *value_.string_;
+  output->WriteVarint32(static_cast<unsigned int>(data.size()));
+  output->WriteRawMaybeAliased(data.data(), static_cast<int>(data.size()));
 }
 
 // ---- SerializeLengthDelimitedNoTagToArray @ 0x016691d4 (52 字节)
-// 依赖 io::CodedOutputStream::WriteVarint32FallbackToArray / WriteRawToArray: 未还原.
-void google::protobuf::UnknownField::SerializeLengthDelimitedNoTagToArray(unsigned char *)
+// 反汇编: 同一个 string_ 取长度; 长度 <= 0x7f 时内联成单字节写, 否则走
+// WriteVarint32FallbackToArray; 最后 WriteRawToArray 写正文.
+void google::protobuf::UnknownField::SerializeLengthDelimitedNoTagToArray(unsigned char *target)
 {
+  std::string const &data = *value_.string_;
+  unsigned char *p = google::protobuf::io::CodedOutputStream::WriteVarint32ToArray(
+      static_cast<unsigned int>(data.size()), target);
+  google::protobuf::io::CodedOutputStream::WriteRawToArray(data.data(),
+                                                          static_cast<int>(data.size()), p);
 }
 
 static_assert(sizeof(google::protobuf::google_protobuf_UnknownField_layout32) == 16, "sizeof mismatch for google::protobuf::UnknownField");

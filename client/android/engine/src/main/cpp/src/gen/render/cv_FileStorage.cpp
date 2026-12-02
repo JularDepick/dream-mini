@@ -4,18 +4,70 @@
 
 cv::FileStorage::FileStorage()
 {
+  int32_t iVar1;
+  iVar1 = 0x4183f0u;
+  this->f0004_u32 = 0u;
+  this->f0008_u32 = 0u;
+  iVar1 = (*reinterpret_cast<uint32_t*>((uintptr_t)((iVar1 + 0x17a405cu))));
+  this->f0010_u32 = 0u;
+  this->f0014_u32 = 0u;
+  (*reinterpret_cast<uint32_t*>(this)) = (iVar1 + 8u);
+  iVar1 = 0x41263au;
+  this->f0018_u32 = 0u;
+  this->f001c_u32 = 0u;
+  this->f000c_u32 = ((*reinterpret_cast<uint32_t*>((uintptr_t)((iVar1 + 0x17a406eu)))) + 0xcu);
+  return;
 }
 
 cv::FileStorage::FileStorage(CvFileStorage*)
 {
+  int32_t iVar1;
+  iVar1 = 0x4183f0u;
+  this->f0004_u32 = 0u;
+  this->f0008_u32 = 0u;
+  iVar1 = (*reinterpret_cast<uint32_t*>((uintptr_t)((iVar1 + 0x17a405cu))));
+  this->f0010_u32 = 0u;
+  this->f0014_u32 = 0u;
+  (*reinterpret_cast<uint32_t*>(this)) = (iVar1 + 8u);
+  iVar1 = 0x41263au;
+  this->f0018_u32 = 0u;
+  this->f001c_u32 = 0u;
+  this->f000c_u32 = ((*reinterpret_cast<uint32_t*>((uintptr_t)((iVar1 + 0x17a406eu)))) + 0xcu);
+  return;
 }
 
 cv::FileStorage::FileStorage(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
+  int32_t iVar1;
+  iVar1 = 0x4183f0u;
+  this->f0004_u32 = 0u;
+  this->f0008_u32 = 0u;
+  iVar1 = (*reinterpret_cast<uint32_t*>((uintptr_t)((iVar1 + 0x17a405cu))));
+  this->f0010_u32 = 0u;
+  this->f0014_u32 = 0u;
+  (*reinterpret_cast<uint32_t*>(this)) = (iVar1 + 8u);
+  iVar1 = 0x41263au;
+  this->f0018_u32 = 0u;
+  this->f001c_u32 = 0u;
+  this->f000c_u32 = ((*reinterpret_cast<uint32_t*>((uintptr_t)((iVar1 + 0x17a406eu)))) + 0xcu);
+  return;
 }
 
 cv::FileStorage::~FileStorage()
 {
+  int32_t iVar1;
+  iVar1 = 0x4183f0u;
+  this->f0004_u32 = 0u;
+  this->f0008_u32 = 0u;
+  iVar1 = (*reinterpret_cast<uint32_t*>((uintptr_t)((iVar1 + 0x17a405cu))));
+  this->f0010_u32 = 0u;
+  this->f0014_u32 = 0u;
+  (*reinterpret_cast<uint32_t*>(this)) = (iVar1 + 8u);
+  iVar1 = 0x41263au;
+  this->f0018_u32 = 0u;
+  this->f001c_u32 = 0u;
+  this->f000c_u32 = ((*reinterpret_cast<uint32_t*>((uintptr_t)((iVar1 + 0x17a406eu)))) + 0xcu);
+  return;
 }
 
 void cv::FileStorage::open(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)

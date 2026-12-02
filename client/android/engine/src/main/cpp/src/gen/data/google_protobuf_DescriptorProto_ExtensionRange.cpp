@@ -233,21 +233,81 @@ undefined4 google::protobuf::DescriptorProto_ExtensionRange::New() const
   return (undefined4)0;
 }
 
-// ---- MergePartialFromCodedStream @ 0x0164d776
+// ---- MergePartialFromCodedStream @ 0x0164d776 (172 字节)
+// 反汇编: 循环 ReadTag -> 按 tag>>3 分派. tag 8 走 ReadPrimitive<int,5> 写 +0x10 并置
+// +0x08 位 0; tag 0x10 写 +0x14 并置位 1, 之后 ExpectAtEnd 命中即回 true;
+// 其余 tag (0 或 wire type 4) 结束, 否则交 WireFormat::SkipField 记进 +0x04 的未知字段集.
 bool google::protobuf::DescriptorProto_ExtensionRange::MergePartialFromCodedStream(
     google::protobuf::io::CodedInputStream *input)
 {
-  // 原库体未转写 (体 >15 行), 空档占位返回 false (该位是解析成败标志).
-  (void)input;
-  return false;
+  while (true)
+  {
+    unsigned int const tag = input->ReadTag();
+    switch (tag >> 3)
+    {
+      case 1:
+        if (tag != 8)
+        {
+          goto unexpected_tag;
+        }
+        if (!google::protobuf::internal::WireFormatLite::ReadPrimitive(input, &start_))
+        {
+          return false;
+        }
+        has_bits_ |= 1u;
+        break;
+      case 2:
+        if (tag != 0x10u)
+        {
+          goto unexpected_tag;
+        }
+        if (!google::protobuf::internal::WireFormatLite::ReadPrimitive(input, &end_))
+        {
+          return false;
+        }
+        has_bits_ |= 2u;
+        if (input->ExpectAtEnd())
+        {
+          return true;
+        }
+        break;
+      default:
+      unexpected_tag:
+        if (tag == 0 || (tag & 7u) == 4u)
+        {
+          return true;
+        }
+        if (!google::protobuf::internal::WireFormat::SkipField(input, tag, &unknown_fields_))
+        {
+          return false;
+        }
+        break;
+    }
+  }
 }
 
-// ---- SerializeWithCachedSizesToArray @ 0x0164d5ae
+// ---- SerializeWithCachedSizesToArray @ 0x0164d5ae (72 字节)
+// 反汇编: 位 0 置位时先写单字节标签 8 再用 WriteVarint32SignExtendedToArray 写 +0x10;
+//         位 1 置位时同理写标签 0x10 与 +0x14; 末尾未知字段集非空则接着序列化.
 int google::protobuf::DescriptorProto_ExtensionRange::SerializeWithCachedSizesToArray(
     unsigned char *target) const
 {
-  // 原库体未转写 (体 >15 行), 空档占位返回原指针.
-  return (int)(std::size_t)target;
+  unsigned char *p = target;
+  if ((has_bits_ & 1u) != 0)
+  {
+    *p++ = 8;  // 字段号 1, wire type 0 的标签单字节形式
+    p = google::protobuf::io::CodedOutputStream::WriteVarint32SignExtendedToArray(start_, p);
+  }
+  if ((has_bits_ & 2u) != 0)
+  {
+    *p++ = 0x10;  // 字段号 2, wire type 0
+    p = google::protobuf::io::CodedOutputStream::WriteVarint32SignExtendedToArray(end_, p);
+  }
+  if (!unknown_fields_.empty())
+  {
+    p = google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(unknown_fields_, p);
+  }
+  return static_cast<int>(p - target);
 }
 
 // ---- GetMetadata @ 0x0164c3a4

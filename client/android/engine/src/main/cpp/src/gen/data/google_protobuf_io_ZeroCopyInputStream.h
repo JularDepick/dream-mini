@@ -20,7 +20,7 @@ public:
   virtual bool Next(void const**, int*) = 0;  // vt[2] descendant own=__cxa_pure_virtual
   virtual void BackUp(int) = 0;  // vt[3] descendant own=__cxa_pure_virtual
   virtual bool Skip(int) = 0;  // vt[4] descendant own=__cxa_pure_virtual
-  virtual void ByteCount() const = 0;  // vt[5] descendant own=__cxa_pure_virtual
+  virtual long long ByteCount() const = 0;  // vt[5] descendant own=__cxa_pure_virtual
   // ---- 字段: 无 ----
   // 原骨架在这里放了 0x100 字节占位, 使 sizeof 从 4 膨胀到 0x104, 并把所有派生类的字段推后 0x100.
   // 依据: 派生类构造函数的首条成员写是 str/ldr r0,#4 (ArrayInputStream/StringOutputStream 逐条可见),

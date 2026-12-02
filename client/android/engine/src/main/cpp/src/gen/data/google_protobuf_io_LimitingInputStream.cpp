@@ -28,8 +28,10 @@ bool google::protobuf::io::LimitingInputStream::Skip(int)
   return false;
 }
 
-void google::protobuf::io::LimitingInputStream::ByteCount() const
+// 体仍未转写: 原库回 limit_ 与内层流 ByteCount 的组合, 依赖本类尚未具名的槽.
+long long google::protobuf::io::LimitingInputStream::ByteCount() const
 {
+  return 0;
 }
 
 static_assert(sizeof(google::protobuf::io::google_protobuf_io_LimitingInputStream_layout32) == 16, "sizeof mismatch for google::protobuf::io::LimitingInputStream");

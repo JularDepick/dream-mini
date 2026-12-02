@@ -4,7 +4,7 @@
 #include "gen/render/Ogre_CSVParser_TableLine.h"
 
 // ---- TableLine @ 0x00e9d0b0 ----
-// ---- rebuilt ----
+// ---- TableLine @ 0x00e9d0b0 ----
 Ogre::CSVParser::TableLine::TableLine()
 {
   return;

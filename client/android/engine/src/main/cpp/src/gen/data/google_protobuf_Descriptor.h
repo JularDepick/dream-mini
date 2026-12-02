@@ -98,7 +98,7 @@ public:
   FieldDescriptor const *FindFieldByNumber(int number) const;  // 0x01641150
   void FindNestedTypeByName(std::string const &);  // 0x016412a0
   void FindOneofByName(std::string const &);  // 0x01641200
-  undefined8 GetLocationPath(std::vector<int> *);  // 0x01646f60
+  void GetLocationPath(std::vector<int> *) const;  // 0x01646f60
   void GetSourceLocation(google::protobuf::SourceLocation *);  // 0x01646fa0
 
   // ---- 字段 (原库 32 位偏移, 具名) ----

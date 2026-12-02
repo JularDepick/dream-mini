@@ -28,7 +28,7 @@ public:
   virtual bool Next(void const**, int*);  // vt[2]
   virtual void BackUp(int);  // vt[3]
   virtual bool Skip(int);  // vt[4] aligned-to-base:google::protobuf::io::ZeroCopyInputStream
-  virtual void ByteCount() const;  // vt[5] aligned-to-base:google::protobuf::io::ZeroCopyInputStream
+  virtual long long ByteCount() const;  // vt[5] aligned-to-base:google::protobuf::io::ZeroCopyInputStream
   // ---- non-virtual member functions ----
   void AllocateBufferIfNeeded();  // 0x0166e038
   void FreeBuffer();  // 0x0166e054

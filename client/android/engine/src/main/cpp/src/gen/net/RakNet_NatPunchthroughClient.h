@@ -48,6 +48,9 @@ public:
   void SendTTL(RakNet::SystemAddress const&);  // 0x01012aa0
   void SetDebugInterface(RakNet::NatPunchthroughDebugInterface*);  // 0x010127c0
   // ---- fields (offset / type / confidence), from struct-extract ----
+  // 布局地面真值 (尺寸): 最后一个字段 f019c 占 0x19c..0x19f; 原库 CreateInstance 是
+  // new(0x1a0) + NatPunchthroughClient() (见 .cpp 内注释), 两路一致, 故 sizeof = 0x1a0.
+  // 全部已还原函数里最大的 this 偏移是 0x19c, 没有更靠后的成员.
   // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
   static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
 

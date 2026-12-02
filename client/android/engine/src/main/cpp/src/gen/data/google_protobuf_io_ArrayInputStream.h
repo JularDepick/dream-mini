@@ -22,7 +22,7 @@ public:
   virtual bool Next(void const**, int*);  // vt[2]
   virtual void BackUp(int);  // vt[3]
   virtual bool Skip(int);  // vt[4] aligned-to-base:google::protobuf::io::ZeroCopyInputStream
-  virtual void ByteCount() const;  // vt[5]
+  virtual long long ByteCount() const;  // vt[5]
   // ---- fields (offset / type / confidence), from struct-extract ----
   // ---- 字段 (原库 32 位偏移, 具名) ----
   // 0x00..0x03 是基类 vptr (编译器插入), 原骨架的 _pad_0000[8] 把 vptr 又算了一遍.

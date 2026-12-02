@@ -8,7 +8,7 @@ Ogre::ReachabilityObserver::ReachabilityObserver()
 
 // ---- OnReachabilityChanged @ 00b02e20 ----
 // 原库函数体只有一句 return(空回调), 派生方覆盖该函数才有动作.
-// ---- rebuilt ----
+// ---- OnReachabilityChanged @ 0x00b02e20 ----
 void Ogre::ReachabilityObserver::OnReachabilityChanged(int)
 {
   return;

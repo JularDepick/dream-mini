@@ -802,10 +802,13 @@ void Mini::HttpReportMgr::cacheData(char const* p1)
   }
   __unres(__unres() + 0xf91c3a,__unres() + 0xf91c3c,__nf<uint32_t>(this, 0x3c)) ;
   iVar1 = __nf<int32_t>(this, 0x3c);
-// 编译降级: uVar2 = *((uint32_t)__unres());
   __nf<int32_t>(this, 0x3c) = iVar1 + 1;
-// 编译降级: __unres(__nf<uint32_t>(this, 0x124),uVar2,iVar1,*((uint32_t)__unres()), 1);
-// 编译降级: __unres(__nf<uint32_t>(this, 0x124),__unres() + 0xf91c70,&iStack_20, *((uint32_t)__unres()),1);
+  // 0x00f91c44 / 0x00f91c64: 两次 bl 的第一个实参都是 ldr r0,[r4,r3] (r3 = 0x92<<1 = 0x124), 即 0x124 处的
+  // Mini::MmkvMgr; 目标 0x00f9a864 / 0x00f9a8c4 是它的两个 set 重载
+  // (char const*, int, char const*, int) 与 (char const*, std::string const&, char const*, int).
+  // 键与 std::string 临时量在反编译里已降级, 这里保留调用形状和首个实参 (0x124 处的对象).
+  __unres((uintptr_t)__nf<uint32_t>(this, 0x124), uVar2, iVar1, __unres(), 1);
+  __unres((uintptr_t)__nf<uint32_t>(this, 0x124), __unres(), (uintptr_t)&iStack_20, __unres(), 1);
   if ((iStack_20 + -0xc != ((uint32_t)__unres())) && (iVar3 = __unres(iStack_20 + -4,0xffffffff), iVar3 < 1)) {
   __unres(iStack_20 + -0xc,&uStack_1c);
   }
@@ -834,10 +837,13 @@ void Mini::HttpReportMgr::cacheStandData(char const* p1)
   }
   __unres(__unres() + 0xf91d42,__unres() + 0xf91d44,__nf<uint32_t>(this, 0x40)) ;
   iVar1 = __nf<int32_t>(this, 0x40);
-// 编译降级: uVar2 = *((uint32_t)__unres());
   __nf<int32_t>(this, 0x40) = iVar1 + 1;
-// 编译降级: __unres(__nf<uint32_t>(this, 0x124),uVar2,iVar1,*((uint32_t)__unres()), 1);
-// 编译降级: __unres(__nf<uint32_t>(this, 0x124),__unres() + 0xf91d78,&iStack_20, *((uint32_t)__unres()),1);
+  // 0x00f91d4c / 0x00f91d6c: 两次 bl 的第一个实参都是 ldr r0,[r4,r3] (r3 = 0x92<<1 = 0x124), 即 0x124 处的
+  // Mini::MmkvMgr; 目标 0x00f9a864 / 0x00f9a8c4 是它的两个 set 重载
+  // (char const*, int, char const*, int) 与 (char const*, std::string const&, char const*, int).
+  // 键与 std::string 临时量在反编译里已降级, 这里保留调用形状和首个实参 (0x124 处的对象).
+  __unres((uintptr_t)__nf<uint32_t>(this, 0x124), uVar2, iVar1, __unres(), 1);
+  __unres((uintptr_t)__nf<uint32_t>(this, 0x124), __unres(), (uintptr_t)&iStack_20, __unres(), 1);
   if ((iStack_20 + -0xc != ((uint32_t)__unres())) && (iVar3 = __unres(iStack_20 + -4,0xffffffff), iVar3 < 1)) {
   __unres(iStack_20 + -0xc,&uStack_1c);
   }

@@ -14,6 +14,7 @@ namespace protobuf {
 class UnknownFieldSet;
 
 // 布局 (32 位与 64 位相同): 0x00 number_ / 0x04 type_ / 0x08 value_ (8 字节联合),
+//   +0x08 value_            联合体, 按 type_ 解释 (匿名联合的声明行不是合法字段行, 这里补一条)
 // sizeof == 16. 依据:
 //   * UnknownFieldSet 的遍历步长恒为 0x10 (SpaceUsedExcludingSelf / ClearFallback /
 //     DeleteSubrange 全部按 >> 4 计数与 * 0x10 寻址);

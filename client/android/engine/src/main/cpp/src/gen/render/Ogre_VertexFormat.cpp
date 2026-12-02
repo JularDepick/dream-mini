@@ -2,7 +2,7 @@
 // class: Ogre::VertexFormat
 #include "gen/render/Ogre_VertexFormat.h"
 
-// ---- rebuilt ----
+// ---- VertexFormat @ 0x00e82184 ----
 Ogre::VertexFormat::VertexFormat()
 {
   this->f0000_u32 = 0u;
@@ -11,7 +11,7 @@ Ogre::VertexFormat::VertexFormat()
   return;
 }
 
-// ---- rebuilt ----
+// ---- VertexFormat @ 0x00e82184 ----
 Ogre::VertexFormat::VertexFormat(Ogre::VertexFormat const&)
 {
   this->f0000_u32 = 0u;
@@ -20,7 +20,7 @@ Ogre::VertexFormat::VertexFormat(Ogre::VertexFormat const&)
   return;
 }
 
-// ---- rebuilt ----
+// ---- ~VertexFormat @ 0x00e82230 ----
 Ogre::VertexFormat::~VertexFormat()
 {
   this->f0000_u32 = 0u;

@@ -88,10 +88,11 @@ void google::protobuf::io::CopyingOutputStreamAdaptor::BackUp(int count)
   }
 }
 
-// ---- ByteCount @ 0x0166d924
-// 原库回 int64 (byte_count_ + buffer_used_); 骨架声明 void, 与输出侧同缺口.
-void google::protobuf::io::CopyingOutputStreamAdaptor::ByteCount() const
+// ---- ByteCount @ 0x0166d924 (16 字节)
+// 反汇编: 读 +0x20 (buffer_used_) 与 +0x10/+0x14 组成的 int64 byte_count_, 相减后回.
+long long google::protobuf::io::CopyingOutputStreamAdaptor::ByteCount() const
 {
+  return byte_count_ - static_cast<long long>(buffer_used_);
 }
 
 static_assert(sizeof(google::protobuf::io::google_protobuf_io_CopyingOutputStreamAdaptor_layout32) == 36, "sizeof mismatch for google::protobuf::io::CopyingOutputStreamAdaptor");
