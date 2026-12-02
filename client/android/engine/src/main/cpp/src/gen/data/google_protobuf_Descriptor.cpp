@@ -76,7 +76,7 @@ google::protobuf::Descriptor::ExtensionRange const *google::protobuf::Descriptor
 // ---- FindFieldByNumber @ 0x01641150 (46 字节)
 // 原库体: 经 FileDescriptor 的 tables_ (+0x4c) 里的 number 表二分/查表, 命中后按
 //         元素 +0x20 的布尔区分 字段 与 扩展 再回传. 依赖 FileDescriptorTables 未转写, 未还原.
-google::protobuf::FieldDescriptor const *google::protobuf::Descriptor::FindFieldByNumber(int)
+google::protobuf::FieldDescriptor const *google::protobuf::Descriptor::FindFieldByNumber(int) const
 {
   return 0;
 }

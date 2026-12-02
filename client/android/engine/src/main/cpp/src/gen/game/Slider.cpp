@@ -60,6 +60,7 @@ static inline int32_t ui01_aeabi_dcmpge(uint32_t alo, uint32_t ahi, uint32_t blo
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 static int32_t iRam00f38d64 = 0;
+static int32_t iRam00f3a884 = 0;
 static int32_t iRam00f38e2c = 0;
 static int32_t iRam00f391c0 = 0;
 static int32_t iRam00f391c4 = 0;
@@ -263,8 +264,27 @@ void Slider::ReplaceSpecialName()
 }
 
 // ---- UpdateSelf @ 00f3a80c
-void Slider::UpdateSelf(float)
+void Slider::UpdateSelf(float f)
 {
+  if ((*(uint8_t *)((char *)this + 0x29)) == 0) {
+    return;
+  }
+  reinterpret_cast<Frame *>(this)->UpdateSelf(f);
+  (void)(int32_t)(ui01_asf((*(uint32_t *)((char *)this + 0x170))) /
+                  ui01_asf((*(uint32_t *)((char *)this + 0x174))));
+  if (ui01_asf((*(uint32_t *)((char *)this + 0x184))) ==
+      ui01_asf((*(uint32_t *)((char *)this + 0x170)))) {
+    (*(uint8_t *)((char *)this + 0x18c)) = 0;
+    return;
+  }
+  if (reinterpret_cast<Frame *>(this)->hasScriptsEvent(0x2e)) {
+    reinterpret_cast<Frame *>(this)->CallScript(0x2e, (char const *)(uintptr_t)(iRam00f3a884 + 0xf3a87c),
+                                                (double)this->GetLastValue(),
+                                                (int32_t)(*(uint8_t *)((char *)this + 0x18c)));
+  }
+  (*(uint32_t *)((char *)this + 0x184)) = (*(uint32_t *)((char *)this + 0x170));
+  (*(uint8_t *)((char *)this + 0x18c)) = 0;
+  return;
 }
 
 // ---- Draw @ 00f39234
@@ -928,17 +948,13 @@ uint Slider::FindRegionsIndex(char const* p1)
 }
 
 // ---- GetLastValue @ 00f39090
-void Slider::GetLastValue()
+float Slider::GetLastValue()
 {
-  uint32_t v1 = 0;
-  uint32_t v2 = 0;
-  uint32_t v3 = 0;
   uint32_t uVar1;
 
   ui01_aeabi_fdiv((*(uint32_t *)((char *)this + 0x184)), (*(uint32_t *)((char *)this + 0x174)));
   uVar1 = ui01_aeabi_i2f((int32_t)stub_FloatToIntEx());
-  ui01_fb(ui01_asf(uVar1) * ui01_asf((*(uint32_t *)((char *)this + 0x174))));
-  return;
+  return ui01_asf(ui01_fb(ui01_asf(uVar1) * ui01_asf((*(uint32_t *)((char *)this + 0x174)))));
 }
 
 // ---- GetMaxValue @ 00f3910c
@@ -1012,8 +1028,20 @@ void Slider::SetThumbTexture(_cg_tmpl_std_basic_string_char_std_char_traits_char
 }
 
 // ---- SetValue @ 00f39020
-void Slider::SetValue(float)
+void Slider::SetValue(float f)
 {
+  float fVar1 = f / ui01_asf((*(uint32_t *)((char *)this + 0x174)));
+
+  fVar1 = (float)((int32_t)fVar1) * ui01_asf((*(uint32_t *)((char *)this + 0x174)));
+  (*(uint32_t *)((char *)this + 0x170)) = ui01_fb(fVar1);
+  if (fVar1 > ui01_asf((*(uint32_t *)((char *)this + 0x16c)))) {
+    (*(uint32_t *)((char *)this + 0x170)) = (*(uint32_t *)((char *)this + 0x16c));
+    return;
+  }
+  if (fVar1 < ui01_asf((*(uint32_t *)((char *)this + 0x168)))) {
+    (*(uint32_t *)((char *)this + 0x170)) = (*(uint32_t *)((char *)this + 0x168));
+  }
+  return;
 }
 
 // ---- SetValueStep @ 00f39114

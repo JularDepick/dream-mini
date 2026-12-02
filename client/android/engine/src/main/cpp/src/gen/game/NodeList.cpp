@@ -32,7 +32,9 @@ bool NodeList::find(int a, int b)
     {
       break;
     }
-    pCur = (int32_t *)rbGetPtrSlot((uint32_t)(uintptr_t)pCur[1]);
+    pCur = (pCur == (int32_t *)this)
+               ? (int32_t *)rbGetPtrSlot(f0004_u32)
+               : (int32_t *)rbGetPtrSlot((uint32_t)(uintptr_t)pCur[1]);
   }
   return true;
 }

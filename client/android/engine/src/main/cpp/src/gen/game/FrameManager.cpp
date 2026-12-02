@@ -196,6 +196,7 @@ static inline intptr_t stub___dynamic_cast(...) { return 0; }
 static inline intptr_t stub_delete_2(...) { return 0; }
 static inline intptr_t stub_mod_equal(...) { return 0; }
 static inline intptr_t stub_new_2(...) { return 0; }
+static inline intptr_t stub_stub_vector_Frame_emplace_back_aux(...) { return 0; }
 static inline intptr_t stub_stub_Button_Button_2(...) { return 0; }
 static inline intptr_t stub_stub_DoubleSlider_DoubleSlider_2(...) { return 0; }
 static inline intptr_t stub_stub_FixedString_addRef(...) { return 0; }
@@ -537,8 +538,20 @@ LAB_00f187cc:
 }
 
 // ---- AddDrawItems @ 00f16dd4
-void FrameManager::AddDrawItems(Frame*)
+void FrameManager::AddDrawItems(Frame* p1)
 {
+  uint32_t *puVar1 = (uint32_t *)(uintptr_t)(*(uint32_t *)((char *)this + 0x84));
+  uint32_t *puVar2 = (uint32_t *)(uintptr_t)(*(uint32_t *)((char *)this + 0x88));
+
+  if (puVar1 != puVar2) {
+    if (puVar1 != 0) {
+      *puVar1 = (uint32_t)(uintptr_t)p1;
+    }
+    (*(uint32_t *)((char *)this + 0x84)) = (uint32_t)(uintptr_t)(puVar1 + 1);
+    return;
+  }
+  stub_stub_vector_Frame_emplace_back_aux((void *)((char *)this + 0x80), (void *)&p1);
+  return;
 }
 
 // ---- AddGameAccels @ 00f1bba8
@@ -584,8 +597,23 @@ void FrameManager::AddReCalFrame(LayoutFrame*)
 }
 
 // ---- AddRootFrame @ 00f1a1ac
-void FrameManager::AddRootFrame(Frame*)
+void FrameManager::AddRootFrame(Frame* p1)
 {
+  uint32_t *puVar1;
+
+  (*(uint32_t *)((char *)p1 + 0x50)) = 0;
+  (*(uint32_t *)((char *)p1 + 0x18)) = (*(uint32_t *)((char *)p1 + 0x18)) + 1;
+  puVar1 = (uint32_t *)(uintptr_t)(*(uint32_t *)((char *)this + 0x6c));
+  if (puVar1 == (uint32_t *)(uintptr_t)(*(uint32_t *)((char *)this + 0x70))) {
+    stub_stub_vector_Frame_emplace_back_aux((void *)((char *)this + 0x68), (void *)&p1);
+  }
+  else {
+    if (puVar1 != 0) {
+      *puVar1 = (uint32_t)(uintptr_t)p1;
+    }
+    (*(uint32_t *)((char *)this + 0x6c)) = (uint32_t)(uintptr_t)(puVar1 + 1);
+  }
+  return;
 }
 
 // ---- BringFrameAboveFrame @ 00f151d0
@@ -3233,8 +3261,21 @@ void FrameManager::setBindFrameCapture(Frame* p1, int n2, bool b3)
 }
 
 // ---- setCurEditBox @ 00f17058
-void FrameManager::setCurEditBox(Frame*)
+void FrameManager::setCurEditBox(Frame* p1)
 {
+  uint32_t uVar1 = (*(uint32_t *)((char *)this + 0x90));
+
+  if (uVar1 == (uint32_t)(uintptr_t)p1) {
+    return;
+  }
+  if (uVar1 != 0) {
+    ((ui01_Fn)(*(void **)(*(uint32_t *)(uintptr_t)uVar1 + 0x64)))((void *)(uintptr_t)uVar1);
+  }
+  if (p1 != 0) {
+    ((ui01_Fn)(*(void **)(*(uint32_t *)(uintptr_t)p1 + 0x60)))((void *)p1);
+  }
+  (*(uint32_t *)((char *)this + 0x90)) = (uint32_t)(uintptr_t)p1;
+  return;
 }
 
 // ---- setCursor @ 00f174c0

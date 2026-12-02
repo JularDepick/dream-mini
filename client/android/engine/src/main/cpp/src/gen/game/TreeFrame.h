@@ -27,7 +27,7 @@ public:
   void DrawNode(TreeInfo const&, _cg_tmpl_Ogre_TRect_float_const, bool, float, float);  // 0x00f494b4
   void DrawTree();  // 0x00f49770
   int * GetInfoByKey(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, bool);  // 0x00f497f0
-  void GetInfoByPos(float, float);  // 0x00f49a24
+  int * GetInfoByPos(float, float);  // 0x00f49a24
   undefined4 IsNeedShow(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00f49e14
   void Normalize();  // 0x00f49dd8
   bool OnLBtnDown(float, float);  // 0x00f49eec

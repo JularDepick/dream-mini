@@ -588,8 +588,13 @@ void ScrollFrame::SetHorizonalScrollRange(int n1)
 }
 
 // ---- SetScrollChildRect @ 00f386b4
-void ScrollFrame::SetScrollChildRect(float, float)
+void ScrollFrame::SetScrollChildRect(float f1, float f2)
 {
+  float fVar1 = f1 - (float)((int32_t)(*(uint32_t *)((char *)this + 0x188)));
+  float fVar2 = f2 - (float)((int32_t)(*(uint32_t *)((char *)this + 0x180)));
+
+  this->IncreaseScrollChildRect(fVar1, fVar2);
+  return;
 }
 
 // ---- SetValueStep @ 00f3849c

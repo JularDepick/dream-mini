@@ -107,6 +107,8 @@ void google::protobuf::UninterpretedOption_NamePart::Swap(google::protobuf::Unin
 {
   if (other != this)
   {
+    std::swap(f0004_u32, other->f0004_u32);
+    std::swap(f0008_u32, other->f0008_u32);
     std::swap(f000c_u32, other->f000c_u32);
     std::swap(f0010_ptr, other->f0010_ptr);
     std::swap(f0014_u8, other->f0014_u8);

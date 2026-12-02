@@ -32,6 +32,8 @@ google::protobuf::io::FileOutputStream::CopyingFileOutputStream::~CopyingFileOut
 bool google::protobuf::io::FileOutputStream::CopyingFileOutputStream::Write(
     void const *buffer, int size)
 {
+  // 原库首行判 is_closed_ 后 GOOGLE_LOG(FATAL); 本树以 false 表达同一前置条件.
+  if (is_closed_) return false;
   int written = 0;
   while (written < size)
   {

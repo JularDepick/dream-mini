@@ -46,13 +46,13 @@ public:
   void polyFit(int, bool);  // 0x00f82fd8
   int size();  // 0x00f82644
   // ---- fields (offset / type), from struct-extract + 反汇编确认 ----
-  std::vector<float> mXs;  // 0x0000 X 序列(与 mYs 同长, 逐点配对)
-  std::vector<float> mYs;  // 0x000c Y 序列
-  std::vector<float> mFactors;  // 0x0018 拟合系数, [0] 截距 [1] 斜率 [k] x^k
-  float mSSR;  // 0x0024
-  float mSSE;  // 0x0028
-  float mRMSE;  // 0x002c
-  std::vector<float> mFittenYs;  // 0x0030 逐点拟合值
+  std::vector<float> mXs;  // +0x0000 X 序列(与 mYs 同长, 逐点配对)
+  std::vector<float> mYs;  // +0x000c Y 序列
+  std::vector<float> mFactors;  // +0x0018 拟合系数, [0] 截距 [1] 斜率 [k] x^k
+  float mSSR;  // +0x0024
+  float mSSE;  // +0x0028
+  float mRMSE;  // +0x002c
+  std::vector<float> mFittenYs;  // +0x0030 逐点拟合值
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -61,21 +61,21 @@ public:
 #pragma pack(push, 1)
 struct czy_LeastSquaresFit_layout32
 {
-  unsigned char mXs_b[4];  // 0x00
-  unsigned char mXs_e[4];  // 0x04
-  unsigned char mXs_c[4];  // 0x08
-  unsigned char mYs_b[4];  // 0x0c
-  unsigned char mYs_e[4];  // 0x10
-  unsigned char mYs_c[4];  // 0x14
-  unsigned char mFactors_b[4];  // 0x18
-  unsigned char mFactors_e[4];  // 0x1c
-  unsigned char mFactors_c[4];  // 0x20
-  float mSSR;  // 0x24
-  float mSSE;  // 0x28
-  float mRMSE;  // 0x2c
-  unsigned char mFittenYs_b[4];  // 0x30
-  unsigned char mFittenYs_e[4];  // 0x34
-  unsigned char mFittenYs_c[4];  // 0x38
+  unsigned char mXs_b[4];  // +0x00
+  unsigned char mXs_e[4];  // +0x04
+  unsigned char mXs_c[4];  // +0x08
+  unsigned char mYs_b[4];  // +0x0c
+  unsigned char mYs_e[4];  // +0x10
+  unsigned char mYs_c[4];  // +0x14
+  unsigned char mFactors_b[4];  // +0x18
+  unsigned char mFactors_e[4];  // +0x1c
+  unsigned char mFactors_c[4];  // +0x20
+  float mSSR;  // +0x24
+  float mSSE;  // +0x28
+  float mRMSE;  // +0x2c
+  unsigned char mFittenYs_b[4];  // +0x30
+  unsigned char mFittenYs_e[4];  // +0x34
+  unsigned char mFittenYs_c[4];  // +0x38
 };
 #pragma pack(pop)
 }

@@ -58,6 +58,7 @@ static inline int32_t ui01_aeabi_dcmpge(uint32_t alo, uint32_t ahi, uint32_t blo
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 static int32_t iRam00f7cb2c = 0;
+static int32_t iRam00f7de70 = 0;
 static int32_t iRam00f7cc10 = 0;
 static int32_t iRam00f7cc14 = 0;
 static int32_t iRam00f7cc18 = 0;
@@ -204,8 +205,26 @@ void DoubleSlider::ReplaceSpecialName()
 }
 
 // ---- UpdateSelf @ 00f7ddfc
-void DoubleSlider::UpdateSelf(float)
+void DoubleSlider::UpdateSelf(float f)
 {
+  if ((*(uint8_t *)((char *)this + 0x29)) == 0) {
+    return;
+  }
+  reinterpret_cast<Frame *>(this)->UpdateSelf(f);
+  if ((ui01_asf((*(uint32_t *)((char *)this + 0x180))) ==
+       ui01_asf((*(uint32_t *)((char *)this + 0x174)))) &&
+      (ui01_asf((*(uint32_t *)((char *)this + 0x184))) ==
+       ui01_asf((*(uint32_t *)((char *)this + 0x178))))) {
+    return;
+  }
+  if (!reinterpret_cast<Frame *>(this)->hasScriptsEvent(0x2e)) {
+    return;
+  }
+  reinterpret_cast<Frame *>(this)->CallScript(0x2e, (char const *)(uintptr_t)(iRam00f7de70 + 0xf7de50),
+                                              (int32_t)ui01_asf((*(uint32_t *)((char *)this + 0x180))));
+  (*(uint32_t *)((char *)this + 0x180)) = (*(uint32_t *)((char *)this + 0x174));
+  (*(uint32_t *)((char *)this + 0x184)) = (*(uint32_t *)((char *)this + 0x178));
+  return;
 }
 
 // ---- Draw @ 00f7cffc
@@ -759,13 +778,37 @@ void DoubleSlider::SetThumbTexture(_cg_tmpl_std_basic_string_char_std_char_trait
 }
 
 // ---- SetValue1 @ 00f7ce74
-void DoubleSlider::SetValue1(float)
+void DoubleSlider::SetValue1(float f)
 {
+  float fVar1 = ui01_asf((*(uint32_t *)((char *)this + 0x16c)));
+  float fVar2;
+
+  if (f >= fVar1) {
+    f = fVar1;
+  }
+  fVar2 = ui01_asf((*(uint32_t *)((char *)this + 0x170)));
+  if (f >= fVar2) {
+    f = fVar2 - ui01_asf((*(uint32_t *)((char *)this + 0x178)));
+  }
+  (*(uint32_t *)((char *)this + 0x174)) = ui01_fb(f);
+  return;
 }
 
 // ---- SetValue2 @ 00f7ceb4
-void DoubleSlider::SetValue2(float)
+void DoubleSlider::SetValue2(float f)
 {
+  float fVar1 = ui01_asf((*(uint32_t *)((char *)this + 0x16c)));
+  float fVar2;
+
+  if (f >= fVar1) {
+    f = fVar1;
+  }
+  fVar2 = ui01_asf((*(uint32_t *)((char *)this + 0x170)));
+  if (f >= fVar2) {
+    f = fVar2 - fVar1;
+  }
+  (*(uint32_t *)((char *)this + 0x178)) = ui01_fb(f);
+  return;
 }
 
 static_assert(sizeof(DoubleSlider_layout32) == 400, "sizeof mismatch for DoubleSlider");

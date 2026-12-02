@@ -26,7 +26,7 @@ public:
   void CopyMembers(Slider*);  // 0x00f38f34
   void ExchangeBkgWithPro();  // 0x00f3a59c
   uint FindRegionsIndex(char const*);  // 0x00f38ee0
-  void GetLastValue();  // 0x00f39090
+  float GetLastValue();  // 0x00f39090
   undefined4 GetMaxValue();  // 0x00f3910c
   undefined4 GetMinValue();  // 0x00f390dc
   void GetValue();  // 0x00f3906c

@@ -126,9 +126,25 @@ BackPackGrid::BackPackGrid(BackPackGrid const& p1)
 }
 
 // ---- addDuration @ 006f8150
-int BackPackGrid::addDuration(int, bool)
+int BackPackGrid::addDuration(int n1, bool b2)
 {
-  return (int)0;
+  int iVar1 = (*(int32_t *)((char *)this + 0x8)) + n1;
+
+  if (iVar1 < 0) {
+    iVar1 = 0;
+  }
+  (*(uint32_t *)((char *)this + 0x8)) = (uint32_t)iVar1;
+  if (n1 <= 0) {
+    return (*(int32_t *)((char *)this + 0x8));
+  }
+  if (!b2) {
+    return (*(int32_t *)((char *)this + 0x8));
+  }
+  iVar1 = this->getMaxDuration();
+  if (iVar1 < (*(int32_t *)((char *)this + 0x8))) {
+    (*(uint32_t *)((char *)this + 0x8)) = (uint32_t)iVar1;
+  }
+  return (*(int32_t *)((char *)this + 0x8));
 }
 
 // ---- addEnchant @ 006f8248
@@ -352,7 +368,7 @@ undefined4 BackPackGrid::getIthEnchant(int n1)
 }
 
 // ---- getMaxDuration @ 006f8118
-void BackPackGrid::getMaxDuration()
+int BackPackGrid::getMaxDuration()
 {
   uint32_t v1 = 0;
   uint32_t v2 = 0;
@@ -372,7 +388,7 @@ void BackPackGrid::getMaxDuration()
     iVar1 = this->getDurationEnchant();
     uVar2 = stub_stub_func_0x00a37b20(iVar4 * (iVar1 + 100),100);
   }
-  return;
+  return (int)uVar2;
 }
 
 // ---- getMaxStack @ 006f8038

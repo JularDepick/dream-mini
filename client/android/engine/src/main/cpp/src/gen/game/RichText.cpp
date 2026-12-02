@@ -1477,7 +1477,7 @@ undefined4 RichText::GetDispPosX()
 }
 
 // ---- GetEndDispPos @ 00f33378
-void RichText::GetEndDispPos()
+float RichText::GetEndDispPos()
 {
   uint32_t v1 = 0;
   uint32_t v2 = 0;
@@ -1499,7 +1499,7 @@ void RichText::GetEndDispPos()
       uVar1 = uVar2;
     }
   }
-  return;
+  return ui01_asf(uVar1);
 }
 
 // ---- GetLineHeight @ 00f33610
@@ -1565,7 +1565,7 @@ LAB_00f335fe:
 }
 
 // ---- GetStartDispPos @ 00f33340
-void RichText::GetStartDispPos()
+float RichText::GetStartDispPos()
 {
   uint32_t v1 = 0;
   uint32_t v2 = 0;
@@ -1585,7 +1585,7 @@ void RichText::GetStartDispPos()
       uVar2 = uVar3;
     }
   }
-  return;
+  return ui01_asf(uVar2);
 }
 
 // ---- GetTextExtentHeight @ 00f33828
@@ -2077,11 +2077,23 @@ void RichText::ScrollDown()
 // ---- ScrollEnd @ 00f334e8
 void RichText::ScrollEnd()
 {
+  float fVar1 = ui01_asf((*(uint32_t *)((char *)this + 0x198)));
+
+  if (fVar1 != this->GetEndDispPos()) {
+    (*(uint32_t *)((char *)this + 0x198)) = ui01_fb(this->GetEndDispPos());
+  }
+  return;
 }
 
 // ---- ScrollFirst @ 00f334c4
 void RichText::ScrollFirst()
 {
+  float fVar1 = ui01_asf((*(uint32_t *)((char *)this + 0x198)));
+
+  if (fVar1 != this->GetStartDispPos()) {
+    (*(uint32_t *)((char *)this + 0x198)) = ui01_fb(this->GetStartDispPos());
+  }
+  return;
 }
 
 // ---- ScrollUp @ 00f333c8

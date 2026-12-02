@@ -58,6 +58,7 @@ static inline uint64_t ui01_aeabi_dmul(uint32_t alo, uint32_t ahi, uint32_t blo,
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 static int32_t iRam00f2d7b4 = 0;
+static int32_t iRam00f2e020 = 0;
 static int32_t iRam00f2d860 = 0;
 static int32_t iRam00f2da98 = 0;
 static int32_t iRam00f2da9c = 0;
@@ -1399,7 +1400,14 @@ void MultiEditBox::InsertRichChar(int, stRichChar)
 // ---- IsCursorVisible @ 00f2dfec
 bool MultiEditBox::IsCursorVisible()
 {
-  return (bool)0;
+  if ((*(uint32_t *)((char *)this + 0x1b8)) != (*(uint32_t *)((char *)this + 0x1bc))) {
+    return false;
+  }
+  if ((uint32_t)reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f2e020 + 0xf2e00a))
+          ->getCurEditBox() != (uint32_t)(uintptr_t)this) {
+    return false;
+  }
+  return (*(int32_t *)((char *)this + 0x1d0)) > 0;
 }
 
 // ---- IsHalfDBCSPre @ 00f2e748

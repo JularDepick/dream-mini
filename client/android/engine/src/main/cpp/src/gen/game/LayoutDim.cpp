@@ -54,8 +54,9 @@ static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (
 // ---- LayoutDim @ 00f217a4
 LayoutDim::LayoutDim()
 {
-  (*(uint32_t *)((char *)this + 0x4)) = 0;
-  (*(uint32_t *)((char *)this + 0x8)) = 0;
+  (*(uint8_t *)((char *)this + 0x0)) = 0;
+  (*(uint8_t *)((char *)this + 0x1)) = 0;
+  (*(uint8_t *)((char *)this + 0x2)) = 0;
   (*(uint32_t *)((char *)this + 0x8)) = 0;
   (*(uint32_t *)((char *)this + 0x4)) = 0;
   return;
@@ -75,18 +76,13 @@ LayoutDim::LayoutDim(LayoutDim const& p1)
 }
 
 // ---- LayoutDim @ 00f217b4
-LayoutDim::LayoutDim(unsigned int, unsigned int)
+LayoutDim::LayoutDim(unsigned int n1, unsigned int n2)
 {
-  uint32_t v1 = 0;
-  uint32_t v2 = 0;
-  uint32_t uVar1;
-
-  (*(uint32_t *)((char *)this + 0x4)) = 0;
-  (*(uint32_t *)((char *)this + 0x8)) = 0;
-  uVar1 = ui01_fb((float)(uint32_t)(v1));
-  (*(uint32_t *)((char *)this + 0x4)) = uVar1;
-  uVar1 = ui01_fb((float)(uint32_t)(v2));
-  (*(uint32_t *)((char *)this + 0x8)) = uVar1;
+  (*(uint8_t *)((char *)this + 0x0)) = 0;
+  (*(uint8_t *)((char *)this + 0x1)) = 0;
+  (*(uint8_t *)((char *)this + 0x2)) = 0;
+  (*(uint32_t *)((char *)this + 0x4)) = ui01_fb((float)n1);
+  (*(uint32_t *)((char *)this + 0x8)) = ui01_fb((float)n2);
   return;
 }
 

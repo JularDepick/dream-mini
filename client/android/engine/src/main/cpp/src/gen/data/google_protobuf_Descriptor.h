@@ -95,7 +95,7 @@ public:
   void FindFieldByCamelcaseName(std::string const &);  // 0x016411aa
   void FindFieldByLowercaseName(std::string const &);  // 0x01641182
   FieldDescriptor const *FindFieldByName(std::string const &);  // 0x016411d2
-  FieldDescriptor const *FindFieldByNumber(int number);  // 0x01641150
+  FieldDescriptor const *FindFieldByNumber(int number) const;  // 0x01641150
   void FindNestedTypeByName(std::string const &);  // 0x016412a0
   void FindOneofByName(std::string const &);  // 0x01641200
   undefined8 GetLocationPath(std::vector<int> *);  // 0x01646f60

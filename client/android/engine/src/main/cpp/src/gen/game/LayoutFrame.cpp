@@ -72,6 +72,7 @@ static inline uint32_t ui01_aeabi_f2uiz(uint32_t fb) {
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 static int32_t iRam0000001f = 0;
+static inline intptr_t stub_stub_func_0x00ea7180(...) { return 0; }
 static int32_t iRam00f21fd8 = 0;
 static int32_t iRam00f2217c = 0;
 static int32_t iRam00f22180 = 0;
@@ -343,6 +344,20 @@ LayoutFrame::LayoutFrame(LayoutFrame const&)
 // ---- ~LayoutFrame @ 00f2200c
 LayoutFrame::~LayoutFrame()
 {
+  uint32_t uVar1 = (*(uint32_t *)((char *)this + 0x94));
+
+  if (uVar1 != 0) {
+    ::operator delete((void *)(uintptr_t)uVar1);
+  }
+  for (uint32_t *puVar2 = (uint32_t *)((char *)this + 0x78);
+       puVar2 != (uint32_t *)((char *)this + 0x64);
+       puVar2 = (uint32_t *)((char *)puVar2 - 0x14)) {
+    reinterpret_cast<LayoutAnchor *>(puVar2)->~LayoutAnchor();
+  }
+  reinterpret_cast<LayoutDim *>((char *)this + 0x58)->~LayoutDim();
+  stub_stub_func_0x00ea7180((void *)(uintptr_t)(*(uint32_t *)((char *)this + 0x14)));
+  stub_stub_func_0x00ea7180((void *)(uintptr_t)(*(uint32_t *)((char *)this + 0x10)));
+  return;
 }
 
 // ---- CreateClone @ 00f2297c
@@ -1080,8 +1095,28 @@ void LayoutFrame::CopyMembers(LayoutFrame* p1)
 }
 
 // ---- DeleteRelFrame @ 00f23954
-void LayoutFrame::DeleteRelFrame(LayoutFrame*)
+void LayoutFrame::DeleteRelFrame(LayoutFrame* p1)
 {
+  uint32_t *puVar1 = (uint32_t *)(uintptr_t)(*(uint32_t *)((char *)this + 0x94));
+  uint32_t *puVar2 = (uint32_t *)(uintptr_t)(*(uint32_t *)((char *)this + 0x98));
+  uint32_t *puVar3 = puVar1;
+
+  while ((puVar3 != puVar2) && (*puVar3 != (uint32_t)(uintptr_t)p1)) {
+    puVar3 = puVar3 + 1;
+  }
+  if (puVar3 == puVar2) {
+    return;
+  }
+  for (uint32_t *puVar4 = puVar3 + 1; puVar4 != puVar2; puVar4 = puVar4 + 1) {
+    puVar3[(puVar4 - (puVar3 + 1))] = *puVar4;
+  }
+  (*(uint32_t *)((char *)this + 0x98)) = (uint32_t)(uintptr_t)(puVar2 - 1);
+  uint32_t uVar5 = (*(uint32_t *)((char *)p1 + 0x18)) - 1;
+  (*(uint32_t *)((char *)p1 + 0x18)) = uVar5;
+  if (uVar5 == 0) {
+    ((ui01_Fn)(*(void **)(*(uint32_t *)(uintptr_t)p1 + 0x10)))(p1);
+  }
+  return;
 }
 
 // ---- DrawShow @ 00f22fa8

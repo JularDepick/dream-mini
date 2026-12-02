@@ -27,7 +27,7 @@ void google::protobuf::OneofDescriptor::GetSourceLocation(google::protobuf::Sour
 {
 }
 
-int google::protobuf::OneofDescriptor::index()
+int google::protobuf::OneofDescriptor::index() const
 {
   return (int)0;
 }

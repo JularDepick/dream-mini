@@ -258,8 +258,15 @@ undefined4 HonorFrameContainer::load(void const* p1)
 }
 
 // ---- updateDisplay @ 00dd85ac
-void HonorFrameContainer::updateDisplay(float)
+void HonorFrameContainer::updateDisplay(float f)
 {
+  uint32_t uVar1 = (*(uint32_t *)((char *)this + 0x54));
+
+  if (uVar1 != 0) {
+    ((ui01_Fn)(*(void **)(*(uint32_t *)(uintptr_t)uVar1 + 0x2c)))((void *)(uintptr_t)uVar1,
+                                                                   (uint32_t)f);
+  }
+  return;
 }
 
 // ---- remoteMarkBlockForUpdate @ 00dd85a0

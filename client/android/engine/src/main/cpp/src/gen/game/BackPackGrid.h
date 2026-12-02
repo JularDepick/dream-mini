@@ -25,7 +25,7 @@ public:
   undefined4 getItemID();  // 0x006f7fa8
   undefined4 getItemMeshType();  // 0x006f92a4
   undefined4 getIthEnchant(int);  // 0x006f8030
-  void getMaxDuration();  // 0x006f8118
+  int getMaxDuration();  // 0x006f8118
   undefined4 getMaxStack();  // 0x006f8038
   uint getNum();  // 0x006f7f74
   undefined4 getNumEnchant();  // 0x006f8024

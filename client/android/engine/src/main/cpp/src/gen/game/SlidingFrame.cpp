@@ -1050,7 +1050,9 @@ int SlidingFrame::getCanMoveBottomDistance()
 // ---- getCanMoveLeftDistance @ 00f3ad2c
 int SlidingFrame::getCanMoveLeftDistance()
 {
-  return (int)0;
+  int iVar1 = (int)reinterpret_cast<LayoutFrame *>(this)->toScreenX((*(uint32_t *)((char *)this + 0x17c)));
+
+  return iVar1 - (int)((int32_t)ui01_asf((*(uint32_t *)((char *)this + 0x18c))));
 }
 
 // ---- getCanMoveRightDistance @ 00f3ad6c
@@ -1065,7 +1067,9 @@ int SlidingFrame::getCanMoveRightDistance()
 // ---- getCanMoveTopDistance @ 00f3ad0c
 int SlidingFrame::getCanMoveTopDistance()
 {
-  return (int)0;
+  int iVar1 = (int)reinterpret_cast<LayoutFrame *>(this)->toScreenY((*(uint32_t *)((char *)this + 0x180)));
+
+  return iVar1 - (int)((int32_t)ui01_asf((*(uint32_t *)((char *)this + 0x190))));
 }
 
 // ---- getCurOffsetX @ 00f3addc

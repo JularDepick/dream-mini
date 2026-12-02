@@ -83,6 +83,7 @@ static inline int32_t ui01_aeabi_fcmpeq(uint32_t a, uint32_t b) { return (ui01_a
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 static int32_t iRam00f0f2e0 = 0;
+static int32_t iRam00f10e5c = 0;
 static int32_t iRam00f0f594 = 0;
 static int32_t iRam00f0f598 = 0;
 static int32_t iRam00f0f790 = 0;
@@ -2352,6 +2353,12 @@ void Frame::AddHitRect(LayoutRect const& p1)
 // ---- AddLevelRecursive @ 00f10e48
 void Frame::AddLevelRecursive(int)
 {
+  int32_t *piVar1 = *(int32_t **)(uintptr_t)(iRam00f10e5c + 0xf10e4e);
+  int32_t iVar2 = piVar1[7] + 1;
+
+  piVar1[7] = iVar2;
+  (*(uint32_t *)((char *)this + 0xe4)) = (uint32_t)iVar2;
+  return;
 }
 
 // ---- AddLineFrame @ 00f1282c
@@ -3160,7 +3167,33 @@ undefined8 Frame::GetClientUserDataLL(int n1)
 // ---- GetFrameBottom @ 00f109e0
 int Frame::GetFrameBottom()
 {
-  return (int)0;
+  uint32_t uVar1 = (*(uint32_t *)((char *)this + 0xa0));
+  uint32_t uVar2 = (*(uint32_t *)((char *)this + 0xa4));
+  int32_t iVar3 = (*(int32_t *)((char *)this + 0x38));
+  int32_t iVar4 = (int32_t)((uVar2 - uVar1) >> 3);
+
+  for (int32_t i = 0; i < iVar4; i = i + 1) {
+    uint32_t uVar5 = *(uint32_t *)(uintptr_t)(uVar1 + i * 8);
+    if (*(uint8_t *)((char *)uVar5 + 0x29) != 0) {
+      int32_t iVar6 = (*(int32_t *)((char *)uVar5 + 0x38));
+      if (iVar3 < iVar6) {
+        iVar3 = iVar6;
+      }
+    }
+  }
+  iVar4 = (int32_t)(((*(uint32_t *)((char *)this + 0xf0)) - (*(uint32_t *)((char *)this + 0xec))) >> 2);
+  for (int32_t i = 0; i < iVar4; i = i + 1) {
+    Frame *pVar7 = reinterpret_cast<Frame *>((uintptr_t)(*(uint32_t *)(uintptr_t)(
+        (*(uint32_t *)((char *)this + 0xec)) + i * 4)));
+    if (*(uint8_t *)((char *)pVar7 + 0x29) != 0) {
+      int32_t iVar6 = pVar7->GetFrameBottom();
+      if (iVar3 < iVar6) {
+        iVar3 = iVar6;
+      }
+    }
+    iVar4 = (int32_t)(((*(uint32_t *)((char *)this + 0xf0)) - (*(uint32_t *)((char *)this + 0xec))) >> 2);
+  }
+  return iVar3;
 }
 
 // ---- GetFrameLevel @ 00f0fd78
@@ -3172,7 +3205,33 @@ undefined4 Frame::GetFrameLevel()
 // ---- GetFrameTop @ 00f10a70
 int Frame::GetFrameTop()
 {
-  return (int)0;
+  uint32_t uVar1 = (*(uint32_t *)((char *)this + 0xa0));
+  uint32_t uVar2 = (*(uint32_t *)((char *)this + 0xa4));
+  int32_t iVar3 = (*(int32_t *)((char *)this + 0x30));
+  int32_t iVar4 = (int32_t)((uVar2 - uVar1) >> 3);
+
+  for (int32_t i = 0; i < iVar4; i = i + 1) {
+    uint32_t uVar5 = *(uint32_t *)(uintptr_t)(uVar1 + i * 8);
+    if (*(uint8_t *)((char *)uVar5 + 0x29) != 0) {
+      int32_t iVar6 = (*(int32_t *)((char *)uVar5 + 0x30));
+      if (iVar3 > iVar6) {
+        iVar3 = iVar6;
+      }
+    }
+  }
+  iVar4 = (int32_t)(((*(uint32_t *)((char *)this + 0xf0)) - (*(uint32_t *)((char *)this + 0xec))) >> 2);
+  for (int32_t i = 0; i < iVar4; i = i + 1) {
+    Frame *pVar7 = reinterpret_cast<Frame *>((uintptr_t)(*(uint32_t *)(uintptr_t)(
+        (*(uint32_t *)((char *)this + 0xec)) + i * 4)));
+    if (*(uint8_t *)((char *)pVar7 + 0x29) != 0) {
+      int32_t iVar6 = pVar7->GetFrameBottom();
+      if (iVar3 > iVar6) {
+        iVar3 = iVar6;
+      }
+    }
+    iVar4 = (int32_t)(((*(uint32_t *)((char *)this + 0xf0)) - (*(uint32_t *)((char *)this + 0xec))) >> 2);
+  }
+  return iVar3;
 }
 
 // ---- GetNumRegions @ 00f109d0
@@ -3205,6 +3264,26 @@ void Frame::HideUIPanel()
 // ---- InitFrameStrata @ 00f0fdf8
 void Frame::InitFrameStrata()
 {
+  uint32_t uVar1;
+  int32_t iVar2;
+
+  if ((*(uint32_t *)((char *)this + 0x1c)) == 0) {
+    uVar1 = (*(uint32_t *)((char *)this + 0x50));
+    if (uVar1 == 0) {
+      (*(uint32_t *)((char *)this + 0x1c)) = 1;
+    }
+    else {
+      (*(uint32_t *)((char *)this + 0x1c)) = (*(uint32_t *)((char *)uVar1 + 0x1c));
+    }
+  }
+  iVar2 = (int)(((*(uint32_t *)((char *)this + 0xf0)) - (*(uint32_t *)((char *)this + 0xec))) >> 2);
+  for (int32_t i = 0; i < iVar2; i = i + 1) {
+    uint32_t uVar3 = *(uint32_t *)(uintptr_t)((*(uint32_t *)((char *)this + 0xec)) + i * 4);
+    (*(uint32_t *)((char *)uVar3 + 0x50)) = (uint32_t)(uintptr_t)this;
+    reinterpret_cast<Frame *>((uintptr_t)uVar3)->InitFrameStrata();
+    iVar2 = (int)(((*(uint32_t *)((char *)this + 0xf0)) - (*(uint32_t *)((char *)this + 0xec))) >> 2);
+  }
+  return;
 }
 
 // ---- MoveFrame @ 00f105ac

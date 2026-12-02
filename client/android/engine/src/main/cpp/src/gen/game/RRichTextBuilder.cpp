@@ -288,9 +288,43 @@ int * RRichTextBuilder::NewPictureObject(int&)
 }
 
 // ---- OnFirstCharNotZero @ 00f58d1c
-bool RRichTextBuilder::OnFirstCharNotZero(RichTextLine*, char const*&)
+bool RRichTextBuilder::OnFirstCharNotZero(RichTextLine* p1, char const*& p2)
 {
-  return (bool)0;
+  char const *pcVar1 = p2;
+  int32_t iVar2 = (int32_t)*(signed char *)pcVar1;
+  int32_t iVar3;
+
+  if ((iVar2 == 0xd) || (iVar2 == 0xa)) {
+    iVar3 = (int32_t)this->OnParseNewLineChar(pcVar1);
+  }
+  else if (iVar2 == 0x23) {
+    if (pcVar1[1] == 'r') {
+      iVar3 = (int32_t)this->OnParseNewLineChar(pcVar1);
+    }
+    else if (pcVar1[1] == '#') {
+      iVar3 = (int32_t)this->OnParseNormalText(p1);
+    }
+    else {
+      this->OnParseSelfDefineFormatText(p1, pcVar1);
+      iVar3 = 1;
+    }
+  }
+  else if (iVar2 == 0x40) {
+    if (pcVar1[1] == 0x40) {
+      iVar3 = (int32_t)this->OnParseLinkChar();
+    }
+    else {
+      iVar3 = (int32_t)this->OnParseNormalText(p1);
+    }
+  }
+  else {
+    iVar3 = (int32_t)this->OnParseNormalText(p1);
+  }
+  if (iVar3 == 0) {
+    return false;
+  }
+  p2 = (char const *)(uintptr_t)(*(uint32_t *)((char *)this + 0x14));
+  return (int32_t)*(signed char *)p2 > 0;
 }
 
 // ---- OnParseFaceChar @ 00f586f4

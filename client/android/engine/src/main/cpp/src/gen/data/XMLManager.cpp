@@ -47,8 +47,10 @@ void XMLManager::LoadUIFont(Ogre::XMLNode)
 {
 }
 
-void XMLManager::LoadUIFromXml(char const*, bool)
+undefined4 XMLManager::LoadUIFromXml(char const*, bool)
 {
+  // 原库返 r0 (决定是否调 FrameManager::InitRootFramesReload); 体待重建.
+  return 0;
 }
 
 undefined4 XMLManager::LoadUIFromXmlWithOutLuaFile(char const*, bool)

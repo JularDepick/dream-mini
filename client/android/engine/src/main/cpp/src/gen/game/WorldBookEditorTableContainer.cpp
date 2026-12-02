@@ -62,6 +62,8 @@ static int32_t iRam00dd0364 = 0;
 static int32_t iRam00dd0368 = 0;
 static uint32_t uRam00dd036c = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
+static inline intptr_t stub_InsertItemToGridsByIndex(...) { return 0; }
+static inline intptr_t stub_InsertItemIntoArray(...) { return 0; }
 static inline intptr_t stub_stub_BackPackGrid_load_2(...) { return 0; }
 static inline intptr_t stub_stub_ClientPlayer_getUin(...) { return 0; }
 static inline intptr_t stub_stub_GameNetManager_getInstance(...) { return 0; }
@@ -242,9 +244,14 @@ void WorldBookEditorTableContainer::onDetachUI()
 }
 
 // ---- onInsertItem @ 00dcf8a8
-undefined4 WorldBookEditorTableContainer::onInsertItem(BackPackGrid const&, int, int)
+undefined4 WorldBookEditorTableContainer::onInsertItem(BackPackGrid const &p1, int n2, int n3)
 {
-  return (undefined4)0;
+  uint32_t uVar1 = (*(uint32_t *)((char *)this + 0x54)) - (*(uint32_t *)((char *)this + 0x50));
+  int32_t iVar2 = -(int32_t)(((uint32_t)((int32_t)uVar1 >> 2)) * 0x11111111u);
+
+  return (undefined4)stub_InsertItemIntoArray((void *)this,
+                                             (void *)(uintptr_t)(*(uint32_t *)((char *)this + 0x50)),
+                                             iVar2, (void *)&p1, n2);
 }
 
 // ---- onExtractItem @ 00dcf8d0
@@ -272,9 +279,13 @@ undefined4 WorldBookEditorTableContainer::onExtractItem(int n1)
 }
 
 // ---- addItem @ 00dcf924
-undefined4 WorldBookEditorTableContainer::addItem(int, int, int, int, int const*, void*, char const*)
+undefined4 WorldBookEditorTableContainer::addItem(int n1, int n2, int n3, int n4, int const *p5,
+                                                  void *p6, char const *p7)
 {
-  return (undefined4)0;
+  uint32_t uVar1 = (*(uint32_t *)((char *)this + 0x50));
+
+  return (undefined4)stub_InsertItemToGridsByIndex((void *)this, 0, (void *)(uintptr_t)uVar1, 0x1a,
+                                                   n2, n1, 1, n3, n4, p5, p6, p7);
 }
 
 // ---- getObjType @ 00dcf888

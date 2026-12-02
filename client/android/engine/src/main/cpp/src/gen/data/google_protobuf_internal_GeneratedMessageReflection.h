@@ -96,40 +96,37 @@ public:
   virtual google::protobuf::FieldDescriptor const * FindKnownExtensionByNumber(int) const;  // vt[72]
   virtual void * MutableRawRepeatedField(google::protobuf::Message*, google::protobuf::FieldDescriptor const *, google::protobuf::FieldDescriptor::CppType, int, google::protobuf::Descriptor const *) const;  // vt[73]
   // ---- non-virtual member functions ----
-  void ClearBit(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x0165f658
-  void DefaultRaw(_cg_ns_google_protobuf_FieldDescriptor*);  // 0x01662354
-  void GetRaw(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x01660004
-  bool HasBit(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x0165f5dc
-  bool HasOneofField(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x0165f698
-  int MutableRaw(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x01660f40
-  void RepeatedField(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x0165f736
-  void RepeatedField(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x01660226
-  void RepeatedPtrField(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x0165fe84
-  void RepeatedPtrField(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x01662088
-  void SetBit(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x0165f618
-  void SetField(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, bool const&);  // 0x01661f9c
-  void SetField(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, double const&);  // 0x01661eac
-  void SetField(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, float const&);  // 0x01661dc8
-  void SetField(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, int const&);  // 0x0166196c
-  void SetField(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, long long const&);  // 0x01661b04
-  void SetField(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, unsigned int const&);  // 0x01661bf4
-  void SetField(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*, unsigned long long const&);  // 0x01661cd8
-  void SetOneofCase(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x0165f720
-  void SwapField(google::protobuf::Message*, google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x01661654
-  void SwapOneofField(google::protobuf::Message*, google::protobuf::Message*, google::protobuf::OneofDescriptor const*);  // 0x01662f90
-  void basic_string(_cg_ns_google_protobuf_FieldDescriptor*);  // 0x01660200
-  void basic_string(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x01662508
-  void basic_string(google::protobuf::Message*, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x0166162c
+  // 原库 headers 内联的取值/写值助手, 本树按反编译地址逐个落地.
+  // 字段偏移一律来自 offsets_[field->index()], 与 GetRaw/MutableRaw 的原库语义一致.
+  template <typename T>
+  T const &RawAt(google::protobuf::Message const &message, google::protobuf::FieldDescriptor const *field) const;
+  template <typename T>
+  T &MutableRawAt(google::protobuf::Message *message, google::protobuf::FieldDescriptor const *field) const;
+  bool HasBit(google::protobuf::Message const &message, google::protobuf::FieldDescriptor const *field) const;         // 0x0165f5dc
+  void SetBit(google::protobuf::Message *message, google::protobuf::FieldDescriptor const *field) const;               // 0x0165f618
+  void ClearBit(google::protobuf::Message *message, google::protobuf::FieldDescriptor const *field) const;             // 0x0165f658
+  bool HasOneofField(google::protobuf::Message const &message, google::protobuf::FieldDescriptor const *field) const;  // 0x0165f698
+  void SetOneofCase(google::protobuf::Message *message, google::protobuf::FieldDescriptor const *field) const;         // 0x0165f720
+  void SwapOneofField(google::protobuf::Message *first, google::protobuf::Message *second, google::protobuf::OneofDescriptor const *oneof) const;  // 0x01662f90
+  int GetOneofCase(google::protobuf::Message const &message, google::protobuf::OneofDescriptor const *oneof) const;
+  int GetOneofCase(google::protobuf::Message const &message, google::protobuf::FieldDescriptor const *field) const;
   // ---- fields (offset / type / confidence), from struct-extract ----
   // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
+  // 构造 @0x0165f55c 写入 param_1[1..0xb], 与下列 +0x04..+0x2c 逐槽对应;
+  // +0x0c 只由 12 参构造 @0x0165f598 (param_1[3] = param_8) 写入, 本类函数不读.
   static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
 
-  unsigned int f0004_u32;  // high
-  unsigned int f0008_u32;  // high
-  unsigned char _pad_000c[20];
-  unsigned int f0020_u32;  // high
-  unsigned int f0024_u32;  // guess
-  unsigned char _pad_0028[8];  // tail to sizeof
+  google::protobuf::Descriptor const *descriptor_;          // +0x04 描述符
+  google::protobuf::Message const *default_instance_;       // +0x08 默认实例
+  unsigned int mUnk0c;                                      // +0x0c 12 参构造的附加槽
+  int const *offsets_;                                      // +0x10 字段偏移表
+  int has_bits_offset_;                                     // +0x14 has-bit 区偏移
+  int oneof_case_offset_;                                   // +0x18 oneof case 区偏移
+  int unknown_fields_offset_;                               // +0x1c 未知字段区偏移
+  int extensions_offset_;                                   // +0x20 扩展区偏移 (-1 表示无扩展)
+  int object_size_;                                         // +0x24 对象基础大小
+  void const *descriptor_pool_;                             // +0x28 DescriptorPool*
+  google::protobuf::MessageFactory *message_factory_;       // +0x2c 消息工厂
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -139,12 +136,17 @@ public:
 struct google_protobuf_internal_GeneratedMessageReflection_layout32
 {
   unsigned char _pad_0000[4];
-  unsigned int f0004_u32;
-  unsigned int f0008_u32;
-  unsigned char _pad_000c[20];
-  unsigned int f0020_u32;
-  unsigned int f0024_u32;
-  unsigned char _pad_0028[8];
+  unsigned int f0004_descriptor;
+  unsigned int f0008_default_instance;
+  unsigned int f000c_unk;
+  unsigned int f0010_offsets;
+  unsigned int f0014_has_bits_offset;
+  unsigned int f0018_oneof_case_offset;
+  unsigned int f001c_unknown_fields_offset;
+  unsigned int f0020_extensions_offset;
+  unsigned int f0024_object_size;
+  unsigned int f0028_descriptor_pool;
+  unsigned int f002c_message_factory;
 };
 #pragma pack(pop)
 }

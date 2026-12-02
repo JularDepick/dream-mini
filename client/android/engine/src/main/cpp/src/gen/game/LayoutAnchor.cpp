@@ -82,29 +82,23 @@ LayoutAnchor::~LayoutAnchor()
 // ---- SetPoint @ 00f218bc
 undefined4 LayoutAnchor::SetPoint(FRAMEPOINT_T v1, FRAMEPOINT_T v2, LayoutDim const& p3)
 {
-  uintptr_t __b_v1 = (uintptr_t)&v1;
-  uintptr_t __b_v2 = (uintptr_t)&v2;
   uintptr_t __b_p3 = (uintptr_t)&p3;
-  uint32_t uVar1;
-  int iVar2;
 
-  if (((((*(uint32_t *)((char *)this + 0x10)) == ui01_fldd((uintptr_t)__b_p3, 0)) &&
-       (iVar2 = ui01_aeabi_fcmpeq((*(uint32_t *)((char *)this + 0x6)), *(uint32_t *)(__b_p3 + 2)), iVar2 != 0)) &&
-      (iVar2 = (ui01_asf((*(uint32_t *)((char *)this + 0x8))) == ui01_asf(*(uint32_t *)(__b_p3 + 4))), iVar2 != 0
-      )) && (((*(uint32_t *)((char *)this + 0x0)) == __b_v1 && ((*(uint32_t *)((char *)this + 0x4)) == __b_v2)))) {
-    uVar1 = 0;
+  if (((*(uint16_t *)((char *)this + 0x8)) == (*(uint16_t *)__b_p3)) &&
+      (ui01_asf((*(uint32_t *)((char *)this + 0xc))) == ui01_asf(*(uint32_t *)(__b_p3 + 4))) &&
+      (ui01_asf((*(uint32_t *)((char *)this + 0x10))) == ui01_asf(*(uint32_t *)(__b_p3 + 8))) &&
+      ((int16_t)(*(uint16_t *)((char *)this + 0x0)) == (int16_t)v1) &&
+      ((int16_t)(*(uint16_t *)((char *)this + 0x2)) == (int16_t)v2)) {
+    return 0;
   }
-  else {
-    uVar1 = 1;
-    (*(uint32_t *)((char *)this + 0x0)) = (short)__b_v1;
-    (*(uint32_t *)((char *)this + 0x4)) = (short)__b_v2;
-    (*(int8_t *)((char *)this + 0x4)) = (char)ui01_fldd((uintptr_t)__b_p3, 0);
-    *(uint8_t *)(((uintptr_t)this) + 9) = *(uint8_t *)((intptr_t)__b_p3 + 1);
-    (*(int8_t *)((char *)this + 0x5)) = (char)ui01_fldd((uintptr_t)__b_p3, (1) * 4);
-    (*(uint32_t *)((char *)this + 0x6)) = *(uint32_t *)(__b_p3 + 2);
-    (*(uint32_t *)((char *)this + 0x8)) = *(uint32_t *)(__b_p3 + 4);
-  }
-  return (undefined4)(uVar1);
+  (*(uint16_t *)((char *)this + 0x0)) = (uint16_t)v1;
+  (*(uint16_t *)((char *)this + 0x2)) = (uint16_t)v2;
+  (*(uint8_t *)((char *)this + 0x8)) = *(uint8_t *)(__b_p3);
+  (*(uint8_t *)((char *)this + 0x9)) = *(uint8_t *)(__b_p3 + 1);
+  (*(uint8_t *)((char *)this + 0xa)) = *(uint8_t *)(__b_p3 + 2);
+  (*(uint32_t *)((char *)this + 0xc)) = *(uint32_t *)(__b_p3 + 4);
+  (*(uint32_t *)((char *)this + 0x10)) = *(uint32_t *)(__b_p3 + 8);
+  return 1;
 }
 
 // ---- SetRelFrame @ 00f21918

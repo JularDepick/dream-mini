@@ -64,6 +64,7 @@ static inline int32_t ui01_aeabi_dcmpge(uint32_t alo, uint32_t ahi, uint32_t blo
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 static int32_t iRam00f316c4 = 0;
+static int32_t iRam00f318dc = 0;
 static int32_t iRam00f31734 = 0;
 static int32_t iRam00f317a4 = 0;
 static int32_t iRam00f31858 = 0;
@@ -189,8 +190,12 @@ int ProgressBar::GetTypeName()
 }
 
 // ---- UpdateSelf @ 00f32048
-void ProgressBar::UpdateSelf(float)
+void ProgressBar::UpdateSelf(float f)
 {
+  if ((*(uint8_t *)((char *)this + 0x29)) != 0) {
+    reinterpret_cast<Frame *>(this)->UpdateSelf(f);
+  }
+  return;
 }
 
 // ---- Draw @ 00f31914
@@ -548,8 +553,20 @@ void ProgressBar::SetTexture(char const* p1)
 }
 
 // ---- SetValue @ 00f3189c
-void ProgressBar::SetValue(float)
+void ProgressBar::SetValue(float f)
 {
+  float fVar1 = ui01_asf((*(uint32_t *)((char *)this + 0x168)));
+
+  (*(uint32_t *)((char *)this + 0x168)) = ui01_fb(f);
+  if (fVar1 == f) {
+    return;
+  }
+  if (!reinterpret_cast<Frame *>(this)->hasScriptsEvent(0x2e)) {
+    return;
+  }
+  reinterpret_cast<Frame *>(this)->CallScript(0x2e, (char const *)(uintptr_t)(iRam00f318dc + 0xf318d2),
+                                              (double)f);
+  return;
 }
 
 static_assert(sizeof(ProgressBar_layout32) == 388, "sizeof mismatch for ProgressBar");

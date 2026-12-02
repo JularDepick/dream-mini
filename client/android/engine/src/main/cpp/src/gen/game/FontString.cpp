@@ -59,6 +59,7 @@ static inline int32_t ui01_aeabi_dcmpge(uint32_t alo, uint32_t ahi, uint32_t blo
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 static int32_t iRam00f0c78c = 0;
+static inline intptr_t stub_stub_func_0x00f0d394(...) { return 0; }
 static int32_t iRam00f0cbfc = 0;
 static int32_t iRam00f0cc00 = 0;
 static int32_t iRam00f0cc48 = 0;
@@ -312,8 +313,20 @@ int FontString::GetTypeName()
 }
 
 // ---- UpdateSelf @ 00f0d564
-void FontString::UpdateSelf(float)
+void FontString::UpdateSelf(float f)
 {
+  if ((*(uint8_t *)((char *)this + 0x29)) == 0) {
+    return;
+  }
+  if ((*(uint8_t *)((char *)this + 0xdd)) != 0) {
+    (*(uint32_t *)((char *)this + 0xf0)) =
+        ui01_fb(ui01_asf((*(uint32_t *)((char *)this + 0xf0))) + f);
+  }
+  if ((*(uint8_t *)((char *)this + 0xde)) == 0) {
+    return;
+  }
+  stub_stub_func_0x00f0d394(this, f);
+  return;
 }
 
 // ---- Draw @ 00f0ccd0
@@ -1008,8 +1021,10 @@ void FontString::SetAngle(float arg1)
 }
 
 // ---- SetBlendAlpha @ 00f0d264
-void FontString::SetBlendAlpha(float)
+void FontString::SetBlendAlpha(float f)
 {
+  (*(uint8_t *)((char *)this + 0xaf)) = (uint8_t)(int32_t)(f * 255.0f);
+  return;
 }
 
 // ---- SetBufferTimer @ 00f0d250
@@ -1089,8 +1104,10 @@ void FontString::SetScrollNumberWithUint(unsigned int n1, unsigned int n2, float
 }
 
 // ---- SetShadowBlendAlpha @ 00f0d280
-void FontString::SetShadowBlendAlpha(float)
+void FontString::SetShadowBlendAlpha(float f)
 {
+  (*(uint8_t *)((char *)this + 0xb3)) = (uint8_t)(int32_t)(f * 255.0f);
+  return;
 }
 
 // ---- SetShadowColor @ 00f0d238

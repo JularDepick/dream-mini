@@ -20,7 +20,7 @@ public:
   void DebugString(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x01644ae4
   void GetLocationPath(_cg_tmpl_std_vector_int_std_allocator_int);  // 0x01647058
   void GetSourceLocation(google::protobuf::SourceLocation*);  // 0x01647090
-  int index();  // 0x0165f478
+  int index() const;  // 0x0165f478
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

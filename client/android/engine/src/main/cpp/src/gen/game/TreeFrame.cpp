@@ -555,8 +555,12 @@ LAB_00f499d4:
 }
 
 // ---- GetInfoByPos @ 00f49a24
-void TreeFrame::GetInfoByPos(float, float)
+int * TreeFrame::GetInfoByPos(float f1, float f2)
 {
+  float fVar1 = f1 - ui01_asf((*(uint32_t *)((char *)this + 0x19c)));
+  float fVar2 = f2 - ui01_asf((*(uint32_t *)((char *)this + 0x1a0)));
+
+  return reinterpret_cast<TreeInfo *>(((uintptr_t)this) + 0x164)->GetNodeByPos(fVar1, fVar2);
 }
 
 // ---- IsNeedShow @ 00f49e14
@@ -576,9 +580,15 @@ void TreeFrame::Normalize()
 }
 
 // ---- OnLBtnDown @ 00f49eec
-bool TreeFrame::OnLBtnDown(float, float)
+bool TreeFrame::OnLBtnDown(float f1, float f2)
 {
-  return (bool)0;
+  if ((*(uint8_t *)((char *)this + 0x1b0)) != 0) {
+    return false;
+  }
+  (*(uint8_t *)((char *)this + 0x1b0)) = 1;
+  (*(uint32_t *)((char *)this + 0x1b4)) = ui01_fb(f1);
+  (*(uint32_t *)((char *)this + 0x1b8)) = ui01_fb(f2);
+  return true;
 }
 
 // ---- OnLBtnUp @ 00f49f10
@@ -593,15 +603,36 @@ void TreeFrame::OnLBtnUp(float f1, float f2)
 }
 
 // ---- OnMouseMove @ 00f49f30
-char TreeFrame::OnMouseMove(float, float)
+char TreeFrame::OnMouseMove(float f1, float f2)
 {
-  return (char)0;
+  uint8_t bVar1 = (*(uint8_t *)((char *)this + 0x1b0));
+
+  if (bVar1 != 0) {
+    float fVar2 = f1 - ui01_asf((*(uint32_t *)((char *)this + 0x1b4)));
+    (*(uint32_t *)((char *)this + 0x19c)) =
+        ui01_fb(ui01_asf((*(uint32_t *)((char *)this + 0x19c))) + fVar2);
+    fVar2 = f2 - ui01_asf((*(uint32_t *)((char *)this + 0x1b8)));
+    (*(uint32_t *)((char *)this + 0x1a0)) =
+        ui01_fb(ui01_asf((*(uint32_t *)((char *)this + 0x1a0))) + fVar2);
+    (*(uint32_t *)((char *)this + 0x1b4)) = ui01_fb(f1);
+    (*(uint32_t *)((char *)this + 0x1b8)) = ui01_fb(f2);
+  }
+  return (char)bVar1;
 }
 
 // ---- OnRBtnDown @ 00f49fa4
-bool TreeFrame::OnRBtnDown(float, float)
+bool TreeFrame::OnRBtnDown(float f1, float f2)
 {
-  return (bool)0;
+  float fVar1 = f1 - (float)((int32_t)(*(uint32_t *)((char *)this + 0x2c)));
+  float fVar2 = f2 - (float)((int32_t)(*(uint32_t *)((char *)this + 0x30)));
+  int *piVar3 = this->GetInfoByPos(fVar1, fVar2);
+
+  if (piVar3 == 0) {
+    return false;
+  }
+  *(uint8_t *)((char *)piVar3 + 0x20) = *(uint8_t *)((char *)piVar3 + 0x20) ^ 1;
+  (*(uint8_t *)((char *)this + 0x18c)) = 0;
+  return true;
 }
 
 // ---- SetNode @ 00f49eb8

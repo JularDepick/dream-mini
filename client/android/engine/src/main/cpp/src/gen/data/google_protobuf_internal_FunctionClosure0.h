@@ -26,9 +26,10 @@ public:
   virtual ~FunctionClosure0();  // vt[0..1]
   virtual void Run();  // vt[2]
 
-  void (*function_)();  // 0x04 回调函数指针
+  // +0x04 function_ (函数指针声明含括号, 单列一行布局注释供偏移表取用)
+  void (*function_)();
   // 0x08 自我删除标志: 原库按字节存取 (Run 里先取字节再判非 0), 故不用 bool 存储
-  unsigned char self_deleting_;
+  unsigned char self_deleting_;  // +0x08 自我删除标志
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

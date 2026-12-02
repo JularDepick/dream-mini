@@ -57,6 +57,9 @@ static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 static int32_t iRam006da230 = 0;
+static int32_t iRam006da5cc = 0;
+static int32_t iRam006da5d0 = 0;
+static inline intptr_t stub_BlockMaterialMgr_createRenderMaterialStages(...) { return 0; }
 static int32_t iRam006da23c = 0;
 static int32_t iRam006da540 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
@@ -87,11 +90,45 @@ BlockRepairTable::BlockRepairTable()
 // ---- ~BlockRepairTable @ 006da284
 BlockRepairTable::~BlockRepairTable()
 {
+  uint32_t *puVar1 = (uint32_t *)((char *)this + 0xa8);
+
+  for (int iVar2 = 0; iVar2 < 3; iVar2 = iVar2 + 1) {
+    uint32_t uVar3 = puVar1[iVar2];
+    if (uVar3 != 0) {
+      uint32_t *piVar4 = (uint32_t *)(uintptr_t)uVar3;
+      uint32_t uVar5 = piVar4[1] - 1;
+      piVar4[1] = uVar5;
+      if (uVar5 == 0) {
+        ((ui01_Fn)(*(void **)(*piVar4 + 4)))(piVar4);
+      }
+      puVar1[iVar2] = 0;
+    }
+  }
+  return;
 }
 
 // ---- init @ 006da57c
-void BlockRepairTable::init(int)
+void BlockRepairTable::init(int n1)
 {
+  uint32_t uVar1;
+  uint32_t uVar2;
+  uint32_t uVar3;
+
+  reinterpret_cast<ModelBlockMaterial *>(this)->init(n1);
+  uVar1 = *(uint32_t *)(uintptr_t)(iRam006da5cc + 0x6da58c);
+  if (*(uint8_t *)(uintptr_t)uVar1 != 0) {
+    return;
+  }
+  uVar2 = (*(uint32_t *)((char *)this + 0xc));
+  uVar3 = *(uint32_t *)(uintptr_t)(iRam006da5d0 + 0x6da598);
+  stub_BlockMaterialMgr_createRenderMaterialStages(
+      (void *)(uintptr_t)(*(uint32_t *)(uintptr_t)uVar3), (void *)((char *)this + 0xa8), 3,
+      (void *)(uintptr_t)(*(uint32_t *)((char *)uVar2 + 0x1c4)),
+      (void *)(uintptr_t)(*(uint32_t *)((char *)uVar2 + 0xb0)), 1);
+  (*(uint32_t *)((char *)this + 0xa4)) = (*(uint32_t *)((char *)this + 0xa8));
+  uVar1 = (*(uint32_t *)((char *)this + 0xa8));
+  (*(uint32_t *)((char *)uVar1 + 0x4)) = (*(uint32_t *)((char *)uVar1 + 0x4)) + 1;
+  return;
 }
 
 // ---- getClassName @ 006da228

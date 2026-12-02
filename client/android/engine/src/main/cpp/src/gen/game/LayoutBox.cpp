@@ -188,9 +188,18 @@ void LayoutBox::CopyMembers(LayoutBox* p1)
 }
 
 // ---- GetGridSize @ 00f21b20
-undefined4 LayoutBox::GetGridSize(int&, int&)
+undefined4 LayoutBox::GetGridSize(int &n1, int &n2)
 {
-  return (undefined4)0;
+  uint32_t uVar1;
+
+  n1 = 0;
+  n2 = 0;
+  uVar1 = (*(uint32_t *)((char *)this + 0xec));
+  if (((*(uint32_t *)((char *)this + 0xf0)) - uVar1 >> 2) != 0) {
+    n1 = (int)reinterpret_cast<LayoutFrame *>((uintptr_t)uVar1)->GetWidth();
+    n2 = (int)reinterpret_cast<LayoutFrame *>((uintptr_t)(*(uint32_t *)((char *)this + 0xec)))->GetHeight();
+  }
+  return 1;
 }
 
 // ---- GetVisibleGridCount @ 00f21b5c

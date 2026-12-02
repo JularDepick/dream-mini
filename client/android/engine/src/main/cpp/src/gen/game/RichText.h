@@ -40,10 +40,10 @@ public:
   int GetAccurateViewLines();  // 0x00f3375c
   undefined4 GetDispPos();  // 0x00f33328
   undefined4 GetDispPosX();  // 0x00f33338
-  void GetEndDispPos();  // 0x00f33378
+  float GetEndDispPos();  // 0x00f33378
   undefined4 GetLineHeight(int);  // 0x00f33610
   undefined4 GetLineWidth(int);  // 0x00f335cc
-  void GetStartDispPos();  // 0x00f33340
+  float GetStartDispPos();  // 0x00f33340
   void GetTextExtentHeight(char const*);  // 0x00f33828
   void GetTextExtentWidth(char const*);  // 0x00f337dc
   int GetTextLines();  // 0x00f3350c

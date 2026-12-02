@@ -21,7 +21,7 @@ public:
   void LoadUIAccels(Ogre::XMLNode);  // 0x00f4da98
   void LoadUICursor(Ogre::XMLNode);  // 0x00f4d72c
   void LoadUIFont(Ogre::XMLNode);  // 0x00f4d830
-  void LoadUIFromXml(char const*, bool);  // 0x00f4f670
+  undefined4 LoadUIFromXml(char const*, bool);  // 0x00f4f670 (反编译返 undefined4, 原声明 void 丢返回值)
   undefined4 LoadUIFromXmlWithOutLuaFile(char const*, bool);  // 0x00f4eb64
   int LoadUIObject(Ogre::XMLNode);  // 0x00f4e988
   bool SaveUIToXml(char const*, bool);  // 0x00f510fc

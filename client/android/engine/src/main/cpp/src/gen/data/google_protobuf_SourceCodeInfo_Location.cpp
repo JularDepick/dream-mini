@@ -107,6 +107,8 @@ void google::protobuf::SourceCodeInfo_Location::Swap(google::protobuf::SourceCod
 {
   if (other != this)
   {
+    std::swap(f0004_u32, other->f0004_u32);
+    std::swap(f0008_u32, other->f0008_u32);
     std::swap(f000c_u32, other->f000c_u32);
     std::swap(f0010_u32, other->f0010_u32);
     std::swap(f0020_u32, other->f0020_u32);

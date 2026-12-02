@@ -53,6 +53,8 @@ static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 static int32_t iRam00f1d198 = 0;
+static int32_t iRam00f1d542 = 0;
+static int32_t iRam00f1d570 = 0;
 static int32_t iRam00f1d1a0 = 0;
 static int32_t iRam00f1d1a4 = 0;
 static int32_t iRam00f1d1a8 = 0;

@@ -67,6 +67,8 @@ static inline int32_t ui01_aeabi_f2iz(uint32_t fb) {
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 static int32_t iRam00a784c8 = 0;
+static int32_t iRam00a7878c = 0;
+static inline intptr_t stub_stub_func_0x01885cb0(...) { return 0; }
 static int32_t iRam00a785a4 = 0;
 static int32_t iRam00a785a8 = 0;
 static int32_t iRam00a785ac = 0;
@@ -811,9 +813,18 @@ void UIActorBodyMgr::changeHSBToRGB(float f1, float f2, float f3)
 }
 
 // ---- checkAvtPartResIsLoaded @ 00a78d48
-undefined4 UIActorBodyMgr::checkAvtPartResIsLoaded(int)
+undefined4 UIActorBodyMgr::checkAvtPartResIsLoaded(int n1)
 {
-  return (undefined4)0;
+  uint32_t *puVar1 = (uint32_t *)(uintptr_t)(*(uint32_t *)((char *)this + 0x1d0));
+  uint32_t *puVar2 = (uint32_t *)(uintptr_t)(*(uint32_t *)((char *)this + 0x1d4));
+
+  while (puVar1 != puVar2) {
+    if (*puVar1 == (uint32_t)n1) {
+      return 1;
+    }
+    puVar1 = puVar1 + 1;
+  }
+  return 0;
 }
 
 // ---- clearActorbody @ 00a78398
@@ -3919,8 +3930,27 @@ undefined4 UIActorBodyMgr::resetAvatarTexture(int n1, char const* p2)
 }
 
 // ---- setCurARCarmeraTexture @ 00a78758
-void UIActorBodyMgr::setCurARCarmeraTexture(Ogre::Texture*)
+void UIActorBodyMgr::setCurARCarmeraTexture(Ogre::Texture* p1)
 {
+  uint32_t uVar1 = (uint32_t)(uintptr_t)p1;
+
+  if (p1 != 0) {
+    uint32_t *puVar2 = *(uint32_t **)p1;
+    uint32_t uVar3 = puVar2[2];
+    uint32_t uVar4 = *(uint32_t *)(uintptr_t)(iRam00a7878c + 0xa7876a);
+    if (uVar3 != uVar4) {
+      ((ui01_Fn)(uintptr_t)uVar3)((void *)p1);
+    }
+    else {
+      stub_stub_func_0x01885cb0((char *)p1 + 4, 1);
+    }
+  }
+  uVar1 = (*(uint32_t *)((char *)this + 0x4));
+  if (uVar1 != 0) {
+    ((ui01_Fn)(*(void **)(*(uint32_t *)(uintptr_t)uVar1 + 0x4)))((void *)(uintptr_t)uVar1);
+  }
+  (*(uint32_t *)((char *)this + 0x4)) = (uint32_t)(uintptr_t)p1;
+  return;
 }
 
 // ---- setStretchScreenState @ 00a786ac

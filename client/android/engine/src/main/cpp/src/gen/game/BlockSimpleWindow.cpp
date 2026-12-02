@@ -351,8 +351,12 @@ undefined4 BlockSimpleWindow::getDrawType()
 }
 
 // ---- getBaseTexName @ 006e6fd0
-void BlockSimpleWindow::getBaseTexName(char*, BlockDef const*, int&)
+void BlockSimpleWindow::getBaseTexName(char *p1, BlockDef const *p2, int &n3)
 {
+  uint32_t uVar1 = (*(uint32_t *)((char *)this + 0xc));
+
+  n3 = 1;
+  (void)*(uint32_t *)(uintptr_t)(uVar1 + 0xb0);
 }
 
 // ---- newObject @ 006c44ac

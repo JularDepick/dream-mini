@@ -68,6 +68,7 @@ static inline uint64_t ui01_aeabi_ddiv(uint32_t alo, uint32_t ahi, uint32_t blo,
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 static int32_t iRam00f06dd0 = 0;
+static int32_t iRam00f070bc = 0;
 static int32_t iRam00f06ef4 = 0;
 static int32_t iRam00f06efc = 0;
 static int32_t iRam00f07010 = 0;
@@ -451,8 +452,35 @@ int EditBox::GetTypeName()
 }
 
 // ---- UpdateSelf @ 00f08ba8
-void EditBox::UpdateSelf(float)
+void EditBox::UpdateSelf(float f)
 {
+  int32_t iVar1;
+
+  if ((*(uint8_t *)((char *)this + 0x29)) == 0) {
+    return;
+  }
+  reinterpret_cast<Frame *>(this)->UpdateSelf(f);
+  this->CheckForReason();
+  if ((uint32_t)reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f070bc + 0xf070a6))
+          ->getCurEditBox() != (uint32_t)(uintptr_t)this) {
+    (*(uint32_t *)((char *)this + 0x198)) = 1;
+    (*(uint32_t *)((char *)this + 0x194)) = 0;
+    return;
+  }
+  iVar1 = (int32_t)(f * 1000.0f);
+  iVar1 = iVar1 + (*(int32_t *)((char *)this + 0x194));
+  (*(uint32_t *)((char *)this + 0x194)) = (uint32_t)iVar1;
+  if ((*(int32_t *)((char *)this + 0x198)) != 0) {
+    if (iVar1 <= (*(int32_t *)((char *)this + 0x19c))) {
+      return;
+    }
+  }
+  else if (iVar1 <= (*(int32_t *)((char *)this + 0x1a0))) {
+    return;
+  }
+  (*(uint32_t *)((char *)this + 0x198)) = 1 - (*(uint32_t *)((char *)this + 0x198));
+  (*(uint32_t *)((char *)this + 0x194)) = 0;
+  return;
 }
 
 // ---- Draw @ 00f09100
@@ -1442,7 +1470,14 @@ uint EditBox::IsCoderEditMethod()
 // ---- IsCursorVisible @ 00f07088
 bool EditBox::IsCursorVisible()
 {
-  return (bool)0;
+  if ((*(uint32_t *)((char *)this + 0x190)) != (*(uint32_t *)((char *)this + 0x188))) {
+    return false;
+  }
+  if ((uint32_t)reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f070bc + 0xf070a6))
+          ->getCurEditBox() != (uint32_t)(uintptr_t)this) {
+    return false;
+  }
+  return (*(int32_t *)((char *)this + 0x198)) > 0;
 }
 
 // ---- OnChangeText @ 00f072e8

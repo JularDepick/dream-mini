@@ -32,6 +32,8 @@ google::protobuf::io::FileInputStream::CopyingFileInputStream::~CopyingFileInput
 // ---- Read @ 0x0166d08c
 int google::protobuf::io::FileInputStream::CopyingFileInputStream::Read(void *buffer, int size)
 {
+  // 原库首行判 is_closed_ 后 GOOGLE_LOG(FATAL); 本树以 -1 表达同一前置条件.
+  if (is_closed_) return -1;
   int ret;
   do
   {
@@ -46,6 +48,8 @@ int google::protobuf::io::FileInputStream::CopyingFileInputStream::Read(void *bu
 // 原库: 首次尝试 lseek 前进, 失败置 skip_failed_ 后改走基类的读跳过.
 int google::protobuf::io::FileInputStream::CopyingFileInputStream::Skip(int count)
 {
+  // 原库首行判 is_closed_ 后 GOOGLE_LOG(FATAL); 本树以 -1 表达同一前置条件.
+  if (is_closed_) return -1;
   if (!skip_failed_)
   {
     if (lseek(file_, (off_t)count, SEEK_CUR) != (off_t)-1) return count;
