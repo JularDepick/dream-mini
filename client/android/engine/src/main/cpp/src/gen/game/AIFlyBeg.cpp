@@ -2,6 +2,8 @@
 // class: AIFlyBeg
 #include "gen/game/AIFlyBeg.h"
 
+static int32_t iRam006ae35c = 0;
+
 AIFlyBeg::AIFlyBeg()
 {
 }
@@ -10,8 +12,12 @@ AIFlyBeg::AIFlyBeg(ClientMob*, int, int, bool)
 {
 }
 
+// ---- ~AIFlyBeg @ 006ae344
 AIFlyBeg::~AIFlyBeg()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006ae35c + 0x6ae34e) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AIFlyBeg::willRun()

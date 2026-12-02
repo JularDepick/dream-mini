@@ -11,8 +11,19 @@ ozcollide::AABBTreePolyBuilder::AABBTreePolyBuilder()
   f0008_u32 = 0;
 }
 
+// ---- ~AABBTreePolyBuilder @ 0x0118abf4
+// 原库: +0x00 非空时调用释放辅助.
+static void stub_AABBTreePolyBuilder_func_0x006424a8(...);
+void stub_AABBTreePolyBuilder_func_0x006424a8(...)
+{
+
+}
 ozcollide::AABBTreePolyBuilder::~AABBTreePolyBuilder()
 {
+  if (f0000_u32 != 0u)
+  {
+    stub_AABBTreePolyBuilder_func_0x006424a8();
+  }
 }
 
 void ozcollide::AABBTreePolyBuilder::build(ozcollide::Monitor*)

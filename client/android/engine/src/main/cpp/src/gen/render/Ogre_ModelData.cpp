@@ -117,9 +117,18 @@ void Ogre::ModelData::getBoneTrack(int const&, Ogre::FixedString const&)
 {
 }
 
-undefined4 Ogre::ModelData::getBoneTrack(int const&, int)
+// ---- getBoneTrack @ 0x00edd43c ----
+undefined4 Ogre::ModelData::getBoneTrack(int const& sequenceId, int boneIndex)
 {
-  return (undefined4)0;
+  // 原库: seq<0 或 findAnimationDataBySequenceId 返回 0 时返回 0, 否则委派 AnimationData::getBoneTrack.
+  if (sequenceId < 0) {
+    return (undefined4)0;
+  }
+  int anim = this->findAnimationDataBySequenceId(sequenceId);
+  if (anim == 0) {
+    return (undefined4)0;
+  }
+  return reinterpret_cast<Ogre::AnimationData*>(static_cast<uintptr_t>(anim))->getBoneTrack((unsigned int)boneIndex);
 }
 
 void Ogre::ModelData::getBoneTranslate(Ogre::FixedString const&)

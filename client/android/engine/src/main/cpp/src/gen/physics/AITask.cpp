@@ -47,8 +47,20 @@ undefined4 AITask::canUse(AITaskEntry&)
   return (undefined4)0;
 }
 
+// ---- clearAllRunningTasks @ 0x006bd2ec
+// 原库遍历 +0xc..+0x10 的任务条目链, 逐项调用条目虚表 +0x18 的清理例程,
+// 再通过链表推进辅助取下一项; AITask 非多态, 字段偏移无需 ABI 补偿.
 void AITask::clearAllRunningTasks()
 {
+  unsigned char* entry = reinterpret_cast<unsigned char*>(f000c_ptr);
+  unsigned char* const end = reinterpret_cast<unsigned char*>(f0010_ptr);
+  while (entry != end)
+  {
+    const unsigned int vptr = *reinterpret_cast<unsigned int*>(entry);
+    const unsigned int fn = *reinterpret_cast<unsigned int*>(vptr + 0x18);
+    reinterpret_cast<void(*)()>(fn)();
+    entry = *reinterpret_cast<unsigned char**>(entry + 0x14);  // 链表下一项槽
+  }
 }
 
 bool AITask::isEntryRunning(AITaskEntry const&)

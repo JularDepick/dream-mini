@@ -10,8 +10,10 @@ AIPanic::AIPanic(ClientMob*, float, float)
 {
 }
 
+// ---- ~AIPanic @ 0x006b5828
 AIPanic::~AIPanic()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AIPanic::willRun()

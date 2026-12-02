@@ -9,9 +9,9 @@ JointRopeLocoMotion::JointRopeLocoMotion(VehicleJoint*)
 {
 }
 
-JointRopeLocoMotion::~JointRopeLocoMotion()
-{
-}
+// ---- ~JointRopeLocoMotion @ 0x00e45c04
+// 原库写 vptr (编译器生成) 后委派基类析构.
+JointRopeLocoMotion::~JointRopeLocoMotion() = default;
 
 // ---- tick @ 0x00e45c00
 void JointRopeLocoMotion::tick()

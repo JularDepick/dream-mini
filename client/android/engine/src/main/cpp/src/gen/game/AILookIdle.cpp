@@ -10,8 +10,10 @@ AILookIdle::AILookIdle(ClientMob*, int)
 {
 }
 
+// ---- ~AILookIdle @ 0x006b322c
 AILookIdle::~AILookIdle()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AILookIdle::willRun()

@@ -10,8 +10,10 @@ AILeapAtTarget::AILeapAtTarget(ClientMob*, float, int, int)
 {
 }
 
+// ---- ~AILeapAtTarget @ 0x006b1d18
 AILeapAtTarget::~AILeapAtTarget()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AILeapAtTarget::willRun()

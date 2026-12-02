@@ -2,16 +2,26 @@
 // class: AIGhostIceAttack
 #include "gen/game/AIGhostIceAttack.h"
 
-AIGhostIceAttack::AIGhostIceAttack()
+static int32_t iRam006afd08 = 0;
+static int32_t iRam006afd60 = 0;
+
+// ---- AIGhostIceAttack @ 006afd2c
+AIGhostIceAttack::AIGhostIceAttack() : AIWizardProjectileAttack()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006afd60 + 0x6afd58) + 8U;
+  return;
 }
 
 AIGhostIceAttack::AIGhostIceAttack(ClientMob*, float, int, int, float, int, float, int, int)
 {
 }
 
+// ---- ~AIGhostIceAttack @ 006afcf0
 AIGhostIceAttack::~AIGhostIceAttack()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006afd08 + 0x6afcfa) + 8U;
+  AIWizardProjectileAttack::~AIWizardProjectileAttack();
+  return;
 }
 
 undefined4 AIGhostIceAttack::willRun()

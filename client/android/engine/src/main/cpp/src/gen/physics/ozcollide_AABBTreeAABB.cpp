@@ -6,13 +6,15 @@ ozcollide::AABBTreeAABB::AABBTreeAABB()
 {
 }
 
-ozcollide::AABBTreeAABB::AABBTreeAABB(int)
+// ---- AABBTreeAABB @ 0x0118758c
+// 原库委派基类 AABBTree(leafType=2), vptr 由编译器生成.
+ozcollide::AABBTreeAABB::AABBTreeAABB(int leafType) : ozcollide::AABBTree(ozcollide::AABBTREE_LEAFTYPE(2), leafType)
 {
 }
 
-ozcollide::AABBTreeAABB::~AABBTreeAABB()
-{
-}
+// ---- ~AABBTreeAABB @ 0x01187388
+// 原库写 vptr (编译器生成) 后委派基类析构.
+ozcollide::AABBTreeAABB::~AABBTreeAABB() = default;
 
 int ozcollide::AABBTreeAABB::saveBinary(char const*)
 {

@@ -10,8 +10,10 @@ AIPickupItem::AIPickupItem(ClientMob*, int, int, int, int, float, int, int, floa
 {
 }
 
+// ---- ~AIPickupItem @ 0x006b72dc
 AIPickupItem::~AIPickupItem()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AIPickupItem::willRun()

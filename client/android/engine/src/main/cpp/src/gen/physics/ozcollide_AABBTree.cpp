@@ -15,8 +15,16 @@ ozcollide::AABBTree::~AABBTree()
 {
 }
 
+// ---- destroy @ 0x01186f64
+// 原库: 非空则经虚表 +0x4 调用析构.
 void ozcollide::AABBTree::destroy()
 {
+  if (this != nullptr)
+  {
+    uintptr_t vptr = *reinterpret_cast<uintptr_t*>(this);
+    uintptr_t fn = *reinterpret_cast<uintptr_t*>(vptr + 0x4);
+    reinterpret_cast<void(*)(uintptr_t)>(fn)(reinterpret_cast<uintptr_t>(this));
+  }
 }
 
 int ozcollide::AABBTree::loadBinary(char const*, ozcollide::AABBTree**)

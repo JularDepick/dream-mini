@@ -3,6 +3,10 @@
 #include "gen/render/Ogre_InputManager.h"
 #include "gen/render/render_ptr_slot.h"
 
+// 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号.
+static inline intptr_t stub_stub_func_0x00642430(...) { return 0; }
+static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }
+
 Ogre::InputManager::InputManager()
 {
 }
@@ -152,8 +156,13 @@ void Ogre::InputManager::setHWnd(void* wnd)
   this->f0064_u32 = Ogre::RenderSlot::Put(this, 0x64, wnd);
 }
 
-void Ogre::InputManager::setInitialInput(char const*)
+// ---- setInitialInput @ 0x00ecff00 ----
+void Ogre::InputManager::setInitialInput(char const* input)
 {
+  // 原库: uVar1 = func_0x00642430(input); func_0x0187157c(this+0x80,input,uVar1).
+  uintptr_t in = (uintptr_t)input;
+  uintptr_t uVar1 = stub_stub_func_0x00642430(in);
+  stub_stub_func_0x0187157c(((uintptr_t)this) + 0x80, in, uVar1);
 }
 
 void Ogre::InputManager::touchEventDeal(int, int, int*, float*, float*)

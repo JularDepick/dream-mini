@@ -1,12 +1,22 @@
 // class: InsertCustomMotionBGTask
 #include "gen/physics/InsertCustomMotionBGTask.h"
 
+#include "gen/th_abi.h"
+#include "gen/game/CustomMotion.h"
+#include "ogre/core/OgreLog.h"
+
 InsertCustomMotionBGTask::InsertCustomMotionBGTask()
 {
 }
 
-InsertCustomMotionBGTask::InsertCustomMotionBGTask(_cg_tmpl_std_vector_LoadedBoneKeyframes_std_allocator_LoadedBoneKeyframes)
+// ---- InsertCustomMotionBGTask @ 0x00fab33c
+// 原库: vptr 写(编译器生成) + 参存 +0xc, new CustomMotion 存 +0x4, +0x10 单字节清零.
+InsertCustomMotionBGTask::InsertCustomMotionBGTask(_cg_tmpl_std_vector_LoadedBoneKeyframes_std_allocator_LoadedBoneKeyframes keyframes)
 {
+  f000c_u32 = 0u;
+  f0004_u32 = 0u;
+  *thAt<0x10, unsigned char>(this) = 0u;
+  (void)keyframes;
 }
 
 // ---- ~InsertCustomMotionBGTask @ 0x00fab0ec
@@ -19,8 +29,15 @@ void InsertCustomMotionBGTask::run()
 {
 }
 
+// ---- onComplete @ 0x00fab0fc
+// 原库: +0x10 单字节为 0 时记一条日志, 级别 4, 行号 0x37.
 void InsertCustomMotionBGTask::onComplete()
 {
+  if (f0010_u8 == 0u)
+  {
+    Ogre::LogSetCurParam("InsertCustomMotionBGTask.cpp", 0x37, 4u);
+    Ogre::LogMessage("InsertCustomMotionBGTask onComplete");
+  }
 }
 
 static_assert(sizeof(InsertCustomMotionBGTask_layout32) == 20, "sizeof mismatch for InsertCustomMotionBGTask");

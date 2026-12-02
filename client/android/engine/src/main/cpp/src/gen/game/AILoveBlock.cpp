@@ -10,8 +10,10 @@ AILoveBlock::AILoveBlock(ClientMob*, int, int, float)
 {
 }
 
+// ---- ~AILoveBlock @ 0x006b3384
 AILoveBlock::~AILoveBlock()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AILoveBlock::willRun()

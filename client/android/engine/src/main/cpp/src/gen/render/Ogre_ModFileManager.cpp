@@ -3,6 +3,11 @@
 #include "gen/render/Ogre_ModFileManager.h"
 #include "gen/render/render_ptr_slot.h"
 
+// 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号.
+static inline intptr_t stub_stub_func_0x00a379d0(...) { return 0; }
+static inline intptr_t stub_stub_func_0x00a37a18(...) { return 0; }
+static inline intptr_t stub_stub_func_0x00a37b14(...) { return 0; }
+
 Ogre::ModFileManager::ModFileManager()
 {
 }
@@ -45,8 +50,13 @@ int Ogre::ModFileManager::getModPath(_cg_tmpl_std_basic_string_char_std_char_tra
   return (int)0;
 }
 
+// ---- getModSize @ 0x008454ac ----
 void Ogre::ModFileManager::getModSize(char const*)
 {
+  // 原库: 读取全局 FileManager 指针后调用 getStdioDirSize, 再调用 func_0x00a379d0.
+  void* dirSizeArg = reinterpret_cast<void*>(static_cast<uintptr_t>(f0018_u32));
+  (void)dirSizeArg;
+  stub_stub_func_0x00a379d0();
 }
 
 undefined4 Ogre::ModFileManager::loadedModSize(char const*)
@@ -54,8 +64,12 @@ undefined4 Ogre::ModFileManager::loadedModSize(char const*)
   return (undefined4)0;
 }
 
+// ---- mountMod @ 0x00846938 ----
 void Ogre::ModFileManager::mountMod(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
+  // 原库: uVar1 = func_0x00846888(); func_0x00a37a18(this+0x18, uVar1).
+  uintptr_t uVar1 = 0;
+  stub_stub_func_0x00a37a18(((uintptr_t)this) + 0x18, uVar1);
 }
 
 int Ogre::ModFileManager::readFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
@@ -89,8 +103,12 @@ undefined4 Ogre::ModFileManager::toloadModSize(char const*)
   return (undefined4)0;
 }
 
+// ---- unMountMod @ 0x008452b0 ----
 void Ogre::ModFileManager::unMountMod()
 {
+  // 原库: func_0x00a37b14(this+0x18, 全局字符串指针, 0, 0, 0).
+  uintptr_t globalPath = 0;
+  stub_stub_func_0x00a37b14(((uintptr_t)this) + 0x18, globalPath, 0, 0, 0);
 }
 
 static_assert(sizeof(Ogre::Ogre_ModFileManager_layout32) == 28, "sizeof mismatch for Ogre::ModFileManager");

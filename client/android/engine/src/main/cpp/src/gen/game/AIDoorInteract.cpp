@@ -10,8 +10,10 @@ AIDoorInteract::AIDoorInteract(ClientMob*)
 {
 }
 
+// ---- ~AIDoorInteract @ 0x006aaa4c
 AIDoorInteract::~AIDoorInteract()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AIDoorInteract::willRun()

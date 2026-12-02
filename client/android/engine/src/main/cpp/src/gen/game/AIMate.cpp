@@ -10,8 +10,10 @@ AIMate::AIMate(ClientMob*, float, int, int)
 {
 }
 
+// ---- ~AIMate @ 0x006b3d84
 AIMate::~AIMate()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AIMate::willRun()

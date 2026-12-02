@@ -10,8 +10,10 @@ AIEatFeedBlock::AIEatFeedBlock(ClientMob*, int, int)
 {
 }
 
+// ---- ~AIEatFeedBlock @ 0x006aacd8
 AIEatFeedBlock::~AIEatFeedBlock()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AIEatFeedBlock::willRun()

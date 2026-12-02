@@ -7,8 +7,11 @@ Ogre::LightData::LightData()
 {
 }
 
+// ---- ~LightData @ 0x0103d3c8 ----
 Ogre::LightData::~LightData()
 {
+  // 原库写 vptr 并释放 +0x8 的 FixedString; vptr 区 0x0 跳过.
+  Ogre::FixedString::release(reinterpret_cast<char*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(reinterpret_cast<unsigned char*>(this) + 0x8))));
 }
 
 // ---- getRTTI @ 0x0103d3bc

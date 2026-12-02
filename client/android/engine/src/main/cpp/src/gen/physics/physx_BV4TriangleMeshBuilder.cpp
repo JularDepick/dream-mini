@@ -2,6 +2,8 @@
 // class: physx::BV4TriangleMeshBuilder
 #include "gen/physics/physx_BV4TriangleMeshBuilder.h"
 
+#include "gen/th_abi.h"
+
 physx::BV4TriangleMeshBuilder::BV4TriangleMeshBuilder()
 {
 }
@@ -10,8 +12,20 @@ physx::BV4TriangleMeshBuilder::BV4TriangleMeshBuilder(physx::PxCookingParams con
 {
 }
 
+// ---- ~BV4TriangleMeshBuilder @ 0x01196bb8
+// 原库写 vptr (编译器生成), +0x4 子对象 vptr 重写, 再依次析构四个内嵌子对象.
+static void stub_BV4TriangleMeshBuilder_subdtor(...);
+void stub_BV4TriangleMeshBuilder_subdtor(...)
+{
+
+}
 physx::BV4TriangleMeshBuilder::~BV4TriangleMeshBuilder()
 {
+  *thAt<0x4, uintptr_t>(this) = 0u;
+  stub_BV4TriangleMeshBuilder_subdtor(thAt<0x20, void>(this));
+  stub_BV4TriangleMeshBuilder_subdtor(thAt<0x1a, void>(this));
+  stub_BV4TriangleMeshBuilder_subdtor(thAt<0x4, void>(this));
+  stub_BV4TriangleMeshBuilder_subdtor(this);
 }
 
 // ---- getMidphaseID @ 0x0119454c ----

@@ -9,9 +9,9 @@ JointArmPrismaticLocoMotion::JointArmPrismaticLocoMotion(VehicleJoint*)
 {
 }
 
-JointArmPrismaticLocoMotion::~JointArmPrismaticLocoMotion()
-{
-}
+// ---- ~JointArmPrismaticLocoMotion @ 0x00e44460
+// 原库写 vptr (编译器生成) 后委派基类析构.
+JointArmPrismaticLocoMotion::~JointArmPrismaticLocoMotion() = default;
 
 void JointArmPrismaticLocoMotion::tick()
 {

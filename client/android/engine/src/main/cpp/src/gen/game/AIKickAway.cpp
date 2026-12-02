@@ -10,8 +10,10 @@ AIKickAway::AIKickAway(ClientMob*, int, int, int)
 {
 }
 
+// ---- ~AIKickAway @ 0x006b10b4
 AIKickAway::~AIKickAway()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AIKickAway::willRun()

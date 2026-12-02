@@ -2,6 +2,8 @@
 // class: AIFishBeg
 #include "gen/game/AIFishBeg.h"
 
+static int32_t iRam006ad7b0 = 0;
+
 AIFishBeg::AIFishBeg()
 {
 }
@@ -10,8 +12,12 @@ AIFishBeg::AIFishBeg(ClientMob*, int, int, bool)
 {
 }
 
+// ---- ~AIFishBeg @ 006ad798
 AIFishBeg::~AIFishBeg()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006ad7b0 + 0x6ad7a2) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AIFishBeg::willRun()

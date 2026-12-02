@@ -111,7 +111,7 @@ void Ogre::Matrix4::getScale(Ogre::Matrix4&) const
 {
 }
 
-// ---- identity @ 00e56dac (_ZN4Ogre7Matrix48identityEv) ----
+// ---- identity @ 0x00e56dac ----
 // 反汇编 20 字节: ldr/add/ldr 取 GOT 槽 0x1bb98d4 里的 &Iden, 再 bl 0x00e56490
 // (= operator=(Matrix4 const&), 内部 memcpy 0x40), 即整对象 64 字节覆盖写.
 // Iden 是 64 字节静态矩阵(见文件末尾), 不是常量表达式可直接内联的 16 次赋值.

@@ -7,8 +7,10 @@ Ogre::DynamicVertexBuffer::DynamicVertexBuffer()
 {
 }
 
+// ---- ~DynamicVertexBuffer @ 0x00e82244 ----
 Ogre::DynamicVertexBuffer::~DynamicVertexBuffer()
 {
+  Ogre::VertexBuffer::~VertexBuffer();
 }
 
 // ---- getRTTI @ 0x00e81d50
@@ -45,8 +47,13 @@ Ogre::BaseObject* Ogre::DynamicVertexBuffer::newObject()
   return new Ogre::DynamicVertexBuffer();
 }
 
-void Ogre::DynamicVertexBuffer::reset(Ogre::DynamicBufferPool*, unsigned int, Ogre::VertexFormat const&, unsigned int)
+// ---- reset @ 0x00e82f9c ----
+void Ogre::DynamicVertexBuffer::reset(Ogre::DynamicBufferPool*, unsigned int size, Ogre::VertexFormat const& fmt, unsigned int param_5)
 {
+  f002c_u32 = size;
+  f0028_ptr = size;
+  f0020_u32 = param_5;
+  f0024_u32 = f0028_ptr;
 }
 
 Ogre::RuntimeClass Ogre::DynamicVertexBuffer::m_RTTI("DynamicVertexBuffer", &Ogre::VertexBuffer::m_RTTI, 100, &Ogre::DynamicVertexBuffer::newObject);

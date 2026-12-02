@@ -7,8 +7,12 @@ Ogre::MotionElementData::MotionElementData()
 {
 }
 
+// ---- ~MotionElementData @ 0x00ec87ec ----
 Ogre::MotionElementData::~MotionElementData()
 {
+  // 原库写 vptr, 释放 +0x2c 与 +0x8 两个 FixedString; vptr 区 0x0 跳过.
+  Ogre::FixedString::release(reinterpret_cast<char*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(reinterpret_cast<unsigned char*>(this) + 0x2c))));
+  Ogre::FixedString::release(reinterpret_cast<char*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(reinterpret_cast<unsigned char*>(this) + 0x8))));
 }
 
 // ---- getRTTI @ 0x00ec8734

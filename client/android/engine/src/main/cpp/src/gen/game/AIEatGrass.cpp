@@ -10,8 +10,10 @@ AIEatGrass::AIEatGrass(ClientMob*)
 {
 }
 
+// ---- ~AIEatGrass @ 0x006ab974
 AIEatGrass::~AIEatGrass()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AIEatGrass::willRun()

@@ -2,6 +2,8 @@
 // class: AIHunger
 #include "gen/game/AIHunger.h"
 
+static int32_t iRam006b0b00 = 0;
+
 AIHunger::AIHunger()
 {
 }
@@ -10,8 +12,12 @@ AIHunger::AIHunger(ClientMob*, int, int, float, int, int)
 {
 }
 
+// ---- ~AIHunger @ 006b0ae8
 AIHunger::~AIHunger()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006b0b00 + 0x6b0af2) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AIHunger::willRun()

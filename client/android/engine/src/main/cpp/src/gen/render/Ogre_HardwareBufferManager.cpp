@@ -2,12 +2,17 @@
 // class: Ogre::HardwareBufferManager
 #include "gen/render/Ogre_HardwareBufferManager.h"
 
+// 原库 getHBuf 等处经 GOT 槽取得的管理器单例指针.
+Ogre::HardwareBufferManager* Ogre::gHardwareBufferManagerSingleton = 0;
+
 Ogre::HardwareBufferManager::HardwareBufferManager()
 {
 }
 
+// ---- ~HardwareBufferManager @ 0x01036d64 ----
 Ogre::HardwareBufferManager::~HardwareBufferManager()
 {
+  gHardwareBufferManagerSingleton = 0;
 }
 
 void Ogre::HardwareBufferManager::garbageCollect()

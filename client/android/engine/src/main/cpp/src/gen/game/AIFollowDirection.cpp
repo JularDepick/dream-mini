@@ -2,6 +2,8 @@
 // class: AIFollowDirection
 #include "gen/game/AIFollowDirection.h"
 
+static int32_t iRam006aeb78 = 0;
+
 AIFollowDirection::AIFollowDirection()
 {
 }
@@ -10,8 +12,12 @@ AIFollowDirection::AIFollowDirection(ClientMob*, float)
 {
 }
 
+// ---- ~AIFollowDirection @ 006aeb60
 AIFollowDirection::~AIFollowDirection()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006aeb78 + 0x6aeb6a) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AIFollowDirection::willRun()

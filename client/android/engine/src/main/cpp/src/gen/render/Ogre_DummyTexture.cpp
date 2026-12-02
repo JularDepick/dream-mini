@@ -9,9 +9,11 @@ Ogre::DummyTexture::DummyTexture()
 {
 }
 
+// ---- ~DummyTexture @ 0x00eee974 ----
 Ogre::DummyTexture::~DummyTexture()
 
 {
+  Ogre::Texture::~Texture();
 }
 
 // ---- getRTTI @ 0x00eee800

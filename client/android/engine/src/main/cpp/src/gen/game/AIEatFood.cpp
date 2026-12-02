@@ -10,8 +10,10 @@ AIEatFood::AIEatFood(ClientMob*, int, int, int, int, int)
 {
 }
 
+// ---- ~AIEatFood @ 0x006ab394
 AIEatFood::~AIEatFood()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AIEatFood::willRun()

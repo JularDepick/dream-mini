@@ -3,6 +3,7 @@
 #include "gen/render/Ogre_MaterialManager.h"
 #include "gen/render/Ogre_CompiledShaderGroup.h"
 #include "gen/render/Ogre_ShaderConfigMgr.h"
+#include "gen/render/Ogre_MaterialTemplate.h"
 
 Ogre::MaterialManager* Ogre::MaterialManager::ms_Singleton = 0;
 #include "gen/render/Ogre_XMLNode.h"
@@ -30,9 +31,22 @@ void Ogre::MaterialManager::loadShaderCache()
   reinterpret_cast<Ogre::CompiledShaderGroup*>(static_cast<uintptr_t>(f0020_u32))->loadShaderCache();
 }
 
+// ---- onLostDevice @ 0x00e758e0 ----
 void Ogre::MaterialManager::onLostDevice()
 
 {
+  // 原库先对 +0x20 的 CompiledShaderGroup 调 onLostDevice,
+  // 再沿 +0x10 起算的链表逐节点对 +0x14 的 MaterialTemplate 调 onLostDevice.
+  reinterpret_cast<Ogre::CompiledShaderGroup*>(static_cast<uintptr_t>(f0020_u32))->onLostDevice();
+  uint32_t node = f0010_u32;
+  unsigned int guard = 0;
+  while (node != 0 && guard++ < 1024) {
+    uint32_t tmpl = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(node) + 0x14);
+    if (tmpl != 0) {
+      reinterpret_cast<Ogre::MaterialTemplate*>(static_cast<uintptr_t>(tmpl))->onLostDevice();
+    }
+    node = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(node));
+  }
 }
 
 // ---- onResetDevice @ 00e75908

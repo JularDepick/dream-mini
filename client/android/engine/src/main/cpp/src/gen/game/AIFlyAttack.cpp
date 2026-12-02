@@ -2,6 +2,8 @@
 // class: AIFlyAttack
 #include "gen/game/AIFlyAttack.h"
 
+static int32_t iRam006adfe4 = 0;
+
 AIFlyAttack::AIFlyAttack()
 {
 }
@@ -10,8 +12,12 @@ AIFlyAttack::AIFlyAttack(ClientMob*, bool, float, int, int)
 {
 }
 
+// ---- ~AIFlyAttack @ 006adfcc
 AIFlyAttack::~AIFlyAttack()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006adfe4 + 0x6adfd6) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AIFlyAttack::willRun()

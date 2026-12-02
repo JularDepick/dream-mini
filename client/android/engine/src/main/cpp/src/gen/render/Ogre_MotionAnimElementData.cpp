@@ -10,8 +10,12 @@ Ogre::MotionAnimElementData::MotionAnimElementData()
 {
 }
 
+// ---- ~MotionAnimElementData @ 0x00ec8830 ----
 Ogre::MotionAnimElementData::~MotionAnimElementData()
 {
+  // 原库写 vptr 后委派基类 MotionElementData 析构; vptr 区 0x0 跳过.
+  Ogre::MotionElementData* base = this;
+  base->~MotionElementData();
 }
 
 // ---- getRTTI @ 0x00ec8740

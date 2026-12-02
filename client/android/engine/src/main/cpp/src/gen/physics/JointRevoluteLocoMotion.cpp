@@ -10,16 +10,31 @@ JointRevoluteLocoMotion::JointRevoluteLocoMotion(VehicleJoint*)
 {
 }
 
-JointRevoluteLocoMotion::~JointRevoluteLocoMotion()
-{
-}
+// ---- ~JointRevoluteLocoMotion @ 0x00e44ff4
+// 原库写 vptr (编译器生成) 后委派基类析构.
+JointRevoluteLocoMotion::~JointRevoluteLocoMotion() = default;
 
 void JointRevoluteLocoMotion::tick()
 {
 }
 
+// ---- endRotate @ 0x00e459ec
+// 原库: mJoint(+4) 与它 +8 的关节都非空时, 经关节虚表 +0x5c 下发结束旋转,
+// 实参为本对象 +0x30 的角度值与末参.
 void JointRevoluteLocoMotion::endRotate()
 {
+  if (mJoint != nullptr)
+  {
+    unsigned char* joint = reinterpret_cast<unsigned char*>(mJoint);
+    uintptr_t target = *reinterpret_cast<uintptr_t*>(joint + 0x8);
+    if (target != 0u)
+    {
+      uintptr_t vptr = *reinterpret_cast<uintptr_t*>(target);
+      uintptr_t fn = *reinterpret_cast<uintptr_t*>(vptr + 0x5c);
+      reinterpret_cast<void(*)(uintptr_t, unsigned int, unsigned int, uintptr_t, unsigned int)>(fn)(
+        target, f0030_u32, 0u, fn, 0u);
+    }
+  }
 }
 
 undefined4 JointRevoluteLocoMotion::fixRadian(float)

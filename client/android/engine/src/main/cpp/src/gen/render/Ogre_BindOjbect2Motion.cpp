@@ -93,9 +93,14 @@ void Ogre::BindOjbect2Motion::OnChildStop(Ogre::ObjectMotion*, Ogre::Entity*)
   // 原库空实现.
 }
 
-void Ogre::BindOjbect2Motion::OnChildUpdate(Ogre::ObjectMotion*, float, Ogre::Entity*)
+// ---- OnChildUpdate @ 0x00eca900 ----
+// 原库状态不为 1 时按子对象虚表 slot2 转发; slot2 对应 UpdateData(float, Entity*).
+void Ogre::BindOjbect2Motion::OnChildUpdate(Ogre::ObjectMotion* child, float dt, Ogre::Entity* entity)
 
 {
+  if (mState != 1) {
+    child->UpdateData(dt, entity);
+  }
 }
 
 

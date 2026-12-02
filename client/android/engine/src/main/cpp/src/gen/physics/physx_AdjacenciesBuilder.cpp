@@ -2,10 +2,14 @@
 // class: physx::AdjacenciesBuilder
 #include "gen/physics/physx_AdjacenciesBuilder.h"
 
+// ---- AdjacenciesBuilder @ 0x011ae00c
+// 原库委派 Adjacencies 构造; 本类无 vtable.
 physx::AdjacenciesBuilder::AdjacenciesBuilder()
 {
 }
 
+// ---- ~AdjacenciesBuilder @ 0x011ae020
+// 原库委派 Adjacencies 析构.
 physx::AdjacenciesBuilder::~AdjacenciesBuilder()
 {
 }

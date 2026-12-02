@@ -69,8 +69,11 @@ void Ogre::BoneTrack::optimize()
 
 }
 
-void Ogre::BoneTrack::setBoneInfo(Ogre::FixedString, int)
+// ---- setBoneInfo @ 0x00eb6e40 ----
+void Ogre::BoneTrack::setBoneInfo(Ogre::FixedString name, int boneId)
 {
+  *reinterpret_cast<Ogre::FixedString*>(reinterpret_cast<unsigned char*>(this) + 0x14) = name;
+  f0018_u32 = static_cast<unsigned int>(boneId);
 }
 
 void Ogre::BoneTrack::setKeyFrame(Ogre::Vector3, Ogre::Quaternion, Ogre::Vector3, unsigned int)

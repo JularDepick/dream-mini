@@ -6,8 +6,10 @@ Ogre::FontGlyphMapFreeType::FontGlyphMapFreeType()
 {
 }
 
+// ---- ~FontGlyphMapFreeType @ 0x010349cc ----
 Ogre::FontGlyphMapFreeType::~FontGlyphMapFreeType()
 {
+  m_vecFontFaces = 0u;
 }
 
 bool Ogre::FontGlyphMapFreeType::IsSameness(int, int, char const*, unsigned int)

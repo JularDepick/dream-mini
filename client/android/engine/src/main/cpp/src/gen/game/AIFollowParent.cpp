@@ -2,6 +2,8 @@
 // class: AIFollowParent
 #include "gen/game/AIFollowParent.h"
 
+static int32_t iRam006af750 = 0;
+
 AIFollowParent::AIFollowParent()
 {
 }
@@ -10,8 +12,12 @@ AIFollowParent::AIFollowParent(ClientMob*, float)
 {
 }
 
+// ---- ~AIFollowParent @ 006af738
 AIFollowParent::~AIFollowParent()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006af750 + 0x6af742) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AIFollowParent::willRun()

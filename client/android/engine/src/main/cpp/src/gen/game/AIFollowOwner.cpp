@@ -2,6 +2,8 @@
 // class: AIFollowOwner
 #include "gen/game/AIFollowOwner.h"
 
+static int32_t iRam006af228 = 0;
+
 AIFollowOwner::AIFollowOwner()
 {
 }
@@ -10,8 +12,12 @@ AIFollowOwner::AIFollowOwner(ClientMob*, float, int, int, int)
 {
 }
 
+// ---- ~AIFollowOwner @ 006af210
 AIFollowOwner::~AIFollowOwner()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006af228 + 0x6af21a) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AIFollowOwner::willRun()

@@ -3,6 +3,9 @@
 #include "gen/render/Ogre_GraphicsCapsOGL.h"
 #include "gen/th_abi.h"
 
+// 原库 func_0x006430b4 = glGetString(GLenum), 返回驻留字符串指针.
+extern "C" char const* glGetString(unsigned int);
+
 Ogre::GraphicsCapsOGL::GraphicsCapsOGL()
 {
 }
@@ -49,16 +52,24 @@ undefined4 Ogre::GraphicsCapsOGL::HasCircularBuffer()
   return 0;
 }
 
+// ---- HasClipDistance @ 0x00f85920 ----
 void Ogre::GraphicsCapsOGL::HasClipDistance()
 {
+  if (this->IsGfxLevelCore(gl::GfxDeviceLevelGL_placeholder) == 0u) {
+    this->HasExtension((gl::OGLExtensionsEnum)0x32);
+  }
 }
 
 void Ogre::GraphicsCapsOGL::HasComputeShader()
 {
 }
 
+// ---- HasDepthClamp @ 0x00f85938 ----
 void Ogre::GraphicsCapsOGL::HasDepthClamp()
 {
+  if (this->IsGfxLevelCore(gl::GfxDeviceLevelGL_placeholder) == 0u) {
+    this->HasExtension((gl::OGLExtensionsEnum)9);
+  }
 }
 
 bool Ogre::GraphicsCapsOGL::HasExtension(char const*)
@@ -100,12 +111,20 @@ int Ogre::GraphicsCapsOGL::HasTessellationShader()
   return (int)0;
 }
 
+// ---- HasTexSRGBDecode @ 0x00f85950 ----
 void Ogre::GraphicsCapsOGL::HasTexSRGBDecode()
 {
+  if (this->IsGfxLevelES(gl::GfxDeviceLevelGL_placeholder) == 0u) {
+    this->HasExtension((gl::OGLExtensionsEnum)0x57);
+  }
 }
 
+// ---- HasUniformBuffer @ 0x00f85908 ----
 void Ogre::GraphicsCapsOGL::HasUniformBuffer()
 {
+  if (this->IsGfxLevelES3() == 0u) {
+    this->HasExtension((gl::OGLExtensionsEnum)0x2c);
+  }
 }
 
 undefined4 Ogre::GraphicsCapsOGL::HasVertexArrayObject()
@@ -175,8 +194,10 @@ undefined4 Ogre::GraphicsCapsOGL::getGLLevel()
   return level;
 }
 
+// ---- getRenderer @ 0x00f85424 ----
 void Ogre::GraphicsCapsOGL::getRenderer()
 {
+  (void)glGetString(0x1f01u);
 }
 
 undefined4 Ogre::GraphicsCapsOGL::getV(unsigned int)
@@ -184,12 +205,16 @@ undefined4 Ogre::GraphicsCapsOGL::getV(unsigned int)
   return (undefined4)0;
 }
 
+// ---- getVendor @ 0x00f85418 ----
 void Ogre::GraphicsCapsOGL::getVendor()
 {
+  (void)glGetString(0x1f00u);
 }
 
+// ---- getVersion @ 0x00f85434 ----
 void Ogre::GraphicsCapsOGL::getVersion()
 {
+  (void)glGetString(0x1f02u);
 }
 
 void Ogre::GraphicsCapsOGL::init()

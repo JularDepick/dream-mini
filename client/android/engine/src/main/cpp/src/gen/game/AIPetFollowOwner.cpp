@@ -10,8 +10,10 @@ AIPetFollowOwner::AIPetFollowOwner(ClientMob*, float, int, int)
 {
 }
 
+// ---- ~AIPetFollowOwner @ 0x006b6864
 AIPetFollowOwner::~AIPetFollowOwner()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AIPetFollowOwner::willRun()

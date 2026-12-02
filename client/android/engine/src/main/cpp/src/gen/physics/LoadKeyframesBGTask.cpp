@@ -2,6 +2,9 @@
 // class: LoadKeyframesBGTask
 #include "gen/physics/LoadKeyframesBGTask.h"
 
+#include "gen/th_abi.h"
+#include "gen/game/AbsBodyAR.h"
+
 LoadKeyframesBGTask::LoadKeyframesBGTask()
 {
 }
@@ -18,8 +21,30 @@ void LoadKeyframesBGTask::run()
 {
 }
 
+// ---- onComplete @ 0x00fab69c
+// 原库: +0xc 单字节为 0 时报告加载失败, 否则委派 AbsBodyAR 完成回调.
+// 两个回调都是非静态成员; 原库从全局单例槽取实例, 这里以同形桩表示取到的实例.
+static AbsBodyAR* stub_LoadKeyframesBGTask_absBodyAR();
+AbsBodyAR* stub_LoadKeyframesBGTask_absBodyAR()
+{
+  return 0;
+}
 void LoadKeyframesBGTask::onComplete()
 {
+  AbsBodyAR* ar = stub_LoadKeyframesBGTask_absBodyAR();
+  if (ar == nullptr)
+  {
+    return;
+  }
+  if (*thAt<0xc, unsigned char>(this) == 0u)
+  {
+    ar->onLoadRecordedKeyFramesFail();
+  }
+  else
+  {
+    ar->onCompleteLoadingRecordedKeyFrames(
+      _cg_tmpl_std_vector_LoadedBoneKeyframes_std_allocator_LoadedBoneKeyframes());
+  }
 }
 
 static_assert(sizeof(LoadKeyframesBGTask_layout32) == 16, "sizeof mismatch for LoadKeyframesBGTask");

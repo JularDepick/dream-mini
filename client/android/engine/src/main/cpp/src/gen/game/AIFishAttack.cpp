@@ -2,6 +2,8 @@
 // class: AIFishAttack
 #include "gen/game/AIFishAttack.h"
 
+static int32_t iRam006ad498 = 0;
+
 AIFishAttack::AIFishAttack()
 {
 }
@@ -10,8 +12,12 @@ AIFishAttack::AIFishAttack(ClientMob*, bool, float)
 {
 }
 
+// ---- ~AIFishAttack @ 006ad480
 AIFishAttack::~AIFishAttack()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006ad498 + 0x6ad48a) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AIFishAttack::willRun()

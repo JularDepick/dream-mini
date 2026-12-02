@@ -54,7 +54,7 @@ void Ogre::Entity::enableUVMask(bool mask, bool buildFont)
   }
 }
 
-// ---- setLiuGuangTexture @ 00ec0fd4
+// ---- setLiuGuangTexture @ 0x00ec0fd4 ----
 void Ogre::Entity::setLiuGuangTexture(Ogre::TextureData* texture)
 {
   Ogre::Model* model = Ogre::RenderSlot::Ptr<Ogre::Model>(this, 0x184, this->mModelSlot);
@@ -192,12 +192,29 @@ bool Ogre::Entity::addPartModel(int, _cg_ns_Ogre_Model*)
   return (bool)0;
 }
 
-void Ogre::Entity::bindCunstomObject(Ogre::FixedString const&, Ogre::MovableObject*, int, int)
+// ---- bindCunstomObject @ 0x00ec74fc ----
+void Ogre::Entity::bindCunstomObject(Ogre::FixedString const& boneName, Ogre::MovableObject* obj, int p3, int p4)
 {
+  Ogre::Model* model = Ogre::RenderSlot::Ptr<Ogre::Model>(this, 0x184, this->mModelSlot);
+  if (model == 0) {
+    return;
+  }
+  int anchor = model->addCustomAnchorByBoneName(boneName);
+  this->bindCunstomObject2Anchor(anchor, obj, p3, p4);
 }
 
-void Ogre::Entity::bindCunstomObject2Anchor(int, Ogre::MovableObject*, int, int)
+// ---- bindCunstomObject2Anchor @ 0x00ec74d0 ----
+void Ogre::Entity::bindCunstomObject2Anchor(int anchor, Ogre::MovableObject* obj, int p3, int p4)
 {
+  Ogre::Model* model = Ogre::RenderSlot::Ptr<Ogre::Model>(this, 0x184, this->mModelSlot);
+  if (model == 0) {
+    return;
+  }
+  if (anchor < 0) {
+    this->bindObject(0u, obj, p3, p4);
+  } else {
+    this->bindObject((unsigned int)anchor, obj, p3, p4);
+  }
 }
 
 void Ogre::Entity::bindObject(unsigned int, Ogre::MovableObject*, int, int)
@@ -330,9 +347,13 @@ void Ogre::Entity::getActionList(_cg_tmpl_std_vector_Ogre_ACTION_INFO_std_alloca
 {
 }
 
-undefined4 * Ogre::Entity::getAnchorWorldPos(unsigned int)
+// ---- getAnchorWorldPos @ 0x00ec2a48 ----
+undefined4 * Ogre::Entity::getAnchorWorldPos(unsigned int anchor)
 {
-  return 0;
+  unsigned int tm[12];
+  this->getAnchorWorldTM((int)anchor);
+  (void)tm;
+  return (undefined4*)0;
 }
 
 undefined4 Ogre::Entity::getAnchorWorldTM(int)
@@ -531,8 +552,15 @@ void Ogre::Entity::registerEvent(Ogre::FixedString, Ogre::MotionEventHandler*)
 {
 }
 
-void Ogre::Entity::releaseChildObject(Ogre::MovableObject*)
+// ---- releaseChildObject @ 0x00ec2820 ----
+void Ogre::Entity::releaseChildObject(Ogre::MovableObject* child)
 {
+  child->setSRTFather((Ogre::MovableObject*)0, 0);
+  *thAt<0xbc, unsigned int>(child) = 0u;
+  if (*thAt<0xcc, unsigned int>(this) != 0u) {
+    child->detachFromScene();
+  }
+  child->release();
 }
 
 // ---- setBoreder @ 0x00ec1cb0 ----
@@ -593,8 +621,10 @@ void Ogre::Entity::setPostSceneRenderer(Ogre::SceneRenderer* renderer)
   this->f01e4_u32 = Ogre::RenderSlot::Put(this, 0x1e4, renderer);
 }
 
-void Ogre::Entity::setPublicMotionDir(char const*)
+// ---- setPublicMotionDir @ 0x00ec2e94 ----
+void Ogre::Entity::setPublicMotionDir(char const* dir)
 {
+  *thAt<0x1dc, Ogre::FixedString>(this) = dir;
 }
 
 void Ogre::Entity::setRimColor(Ogre::ColourValue*, float)

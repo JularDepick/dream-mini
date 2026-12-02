@@ -2,6 +2,8 @@
 // class: AIFearItem
 #include "gen/game/AIFearItem.h"
 
+static int32_t iRam006ad03c = 0;
+
 AIFearItem::AIFearItem()
 {
 }
@@ -10,8 +12,12 @@ AIFearItem::AIFearItem(ClientMob*, float, int, int)
 {
 }
 
+// ---- ~AIFearItem @ 006ad024
 AIFearItem::~AIFearItem()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006ad03c + 0x6ad02e) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AIFearItem::willRun()

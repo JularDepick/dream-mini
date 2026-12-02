@@ -49,6 +49,10 @@ struct Ogre_HardwareBufferManager_layout32
   unsigned int f0014_u32;
 };
 #pragma pack(pop)
-}
+
+// 原库 GOT 槽 0x01bbxxxx 对应的管理器单例指针(由 getHBuf 等外部访问).
+extern HardwareBufferManager* gHardwareBufferManagerSingleton;
+
+}  // namespace Ogre
 
 #endif

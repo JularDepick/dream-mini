@@ -7,8 +7,12 @@ Ogre::BoneData::BoneData()
 {
 }
 
+// ---- ~BoneData @ 0x00ee79c8 ----
 Ogre::BoneData::~BoneData()
 {
+  // 原库分别释放本类 +0x18/+0x14, 再用 Resource 析构释放 +0x08.
+  Ogre::FixedString::release(reinterpret_cast<char*>(static_cast<uintptr_t>(f0018_u32)));
+  Ogre::FixedString::release(reinterpret_cast<char*>(static_cast<uintptr_t>(f0014_u32)));
 }
 
 // ---- getRTTI @ 0x00ee79b0

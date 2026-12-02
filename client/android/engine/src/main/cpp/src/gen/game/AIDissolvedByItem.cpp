@@ -10,8 +10,10 @@ AIDissolvedByItem::AIDissolvedByItem(ClientMob*, float, int)
 {
 }
 
+// ---- ~AIDissolvedByItem @ 0x006aa7dc
 AIDissolvedByItem::~AIDissolvedByItem()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AIDissolvedByItem::willRun()

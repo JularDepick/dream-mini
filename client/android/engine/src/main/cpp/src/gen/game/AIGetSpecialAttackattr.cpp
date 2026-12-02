@@ -2,6 +2,8 @@
 // class: AIGetSpecialAttackattr
 #include "gen/game/AIGetSpecialAttackattr.h"
 
+static int32_t iRam006af7f8 = 0;
+
 AIGetSpecialAttackattr::AIGetSpecialAttackattr()
 {
 }
@@ -10,8 +12,12 @@ AIGetSpecialAttackattr::AIGetSpecialAttackattr(ClientMob*, int, int, float)
 {
 }
 
+// ---- ~AIGetSpecialAttackattr @ 006af7e0
 AIGetSpecialAttackattr::~AIGetSpecialAttackattr()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006af7f8 + 0x6af7ea) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AIGetSpecialAttackattr::willRun()

@@ -2,17 +2,28 @@
 // class: JointPrismaticLocoMotion
 #include "gen/physics/JointPrismaticLocoMotion.h"
 
+#include "gen/th_abi.h"
+
 JointPrismaticLocoMotion::JointPrismaticLocoMotion()
 {
 }
 
-JointPrismaticLocoMotion::JointPrismaticLocoMotion(VehicleJoint*)
+// ---- JointPrismaticLocoMotion @ 0x00e44c90
+// 原库: 基类构造 -> vptr (编译器生成) -> +0x8/+0xc/+0x10/+0x34 清零,
+// +0x30=2, +0x38=5.  +0x8/+0xc/+0x10/+0x34 属无具名字段槽, 按 32 位逻辑偏移写.
+JointPrismaticLocoMotion::JointPrismaticLocoMotion(VehicleJoint* joint) : JointLocoMotion(joint)
 {
+  *thAt<0x8, unsigned int>(this) = 0u;
+  *thAt<0xc, unsigned int>(this) = 0u;
+  *thAt<0x10, unsigned int>(this) = 0u;
+  *thAt<0x30, unsigned int>(this) = 2u;
+  *thAt<0x34, unsigned int>(this) = 0u;
+  *thAt<0x38, unsigned int>(this) = 5u;
 }
 
-JointPrismaticLocoMotion::~JointPrismaticLocoMotion()
-{
-}
+// ---- ~JointPrismaticLocoMotion @ 0x00e44b0c
+// 原库写 vptr (编译器生成) 后委派基类析构.
+JointPrismaticLocoMotion::~JointPrismaticLocoMotion() = default;
 
 void JointPrismaticLocoMotion::tick()
 {

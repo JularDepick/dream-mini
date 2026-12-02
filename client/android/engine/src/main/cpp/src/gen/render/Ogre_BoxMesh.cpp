@@ -10,8 +10,18 @@ Ogre::BoxMesh::BoxMesh(Ogre::BoxMesh const&)
 {
 }
 
+// ---- ~BoxMesh @ 0x00d21084 ----
 Ogre::BoxMesh::~BoxMesh()
 {
+  if (f0018_u32 != 0) {
+    ::operator delete(reinterpret_cast<void*>(static_cast<uintptr_t>(f0018_u32)));
+  }
+  if (f000c_u32 != 0) {
+    ::operator delete(reinterpret_cast<void*>(static_cast<uintptr_t>(f000c_u32)));
+  }
+  if (f0000_u32 != 0) {
+    ::operator delete(reinterpret_cast<void*>(static_cast<uintptr_t>(f0000_u32)));
+  }
 }
 
 void Ogre::BoxMesh::append(Ogre::BoxMesh const&)

@@ -2,6 +2,8 @@
 // class: AIHatch
 #include "gen/game/AIHatch.h"
 
+static int32_t iRam006b0044 = 0;
+
 AIHatch::AIHatch()
 {
 }
@@ -10,8 +12,12 @@ AIHatch::AIHatch(ClientMob*, int, int)
 {
 }
 
+// ---- ~AIHatch @ 006b002c
 AIHatch::~AIHatch()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006b0044 + 0x6b0036) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AIHatch::willRun()

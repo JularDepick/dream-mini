@@ -10,8 +10,10 @@ AIMilking::AIMilking(ClientMob*)
 {
 }
 
+// ---- ~AIMilking @ 0x006b4694
 AIMilking::~AIMilking()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AIMilking::willRun()

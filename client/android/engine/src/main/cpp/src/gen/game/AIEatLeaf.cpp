@@ -10,8 +10,10 @@ AIEatLeaf::AIEatLeaf(ClientMob*, int, int)
 {
 }
 
+// ---- ~AIEatLeaf @ 0x006abddc
 AIEatLeaf::~AIEatLeaf()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AIEatLeaf::willRun()

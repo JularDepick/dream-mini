@@ -10,9 +10,9 @@ ozcollide::AABBTreeSphere::AABBTreeSphere(int)
 {
 }
 
-ozcollide::AABBTreeSphere::~AABBTreeSphere()
-{
-}
+// ---- ~AABBTreeSphere @ 0x0118a37c
+// 原库写 vptr (编译器生成) 后委派基类析构.
+ozcollide::AABBTreeSphere::~AABBTreeSphere() = default;
 
 int ozcollide::AABBTreeSphere::saveBinary(char const*)
 {

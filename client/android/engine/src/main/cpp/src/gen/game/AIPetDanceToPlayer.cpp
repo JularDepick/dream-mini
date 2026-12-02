@@ -10,8 +10,10 @@ AIPetDanceToPlayer::AIPetDanceToPlayer(ClientMob*, int, int, int, int, float)
 {
 }
 
+// ---- ~AIPetDanceToPlayer @ 0x006b63e0
 AIPetDanceToPlayer::~AIPetDanceToPlayer()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AIPetDanceToPlayer::willRun()

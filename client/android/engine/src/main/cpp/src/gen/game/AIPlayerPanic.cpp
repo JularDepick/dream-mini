@@ -10,8 +10,10 @@ AIPlayerPanic::AIPlayerPanic(ClientMob*, float, int, int, int)
 {
 }
 
+// ---- ~AIPlayerPanic @ 0x006b8304
 AIPlayerPanic::~AIPlayerPanic()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AIPlayerPanic::willRun()

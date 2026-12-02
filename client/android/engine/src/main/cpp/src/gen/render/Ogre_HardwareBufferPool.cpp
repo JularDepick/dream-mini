@@ -2,8 +2,16 @@
 // class: Ogre::HardwareBufferPool
 #include "gen/render/Ogre_HardwareBufferPool.h"
 
+// ---- HardwareBufferPool @ 0x01036e94 ----
 Ogre::HardwareBufferPool::HardwareBufferPool()
 {
+  // 原库: vptr + 两组链表哨兵(+0x4..0x18) + 尾部 LockSection(+0x1c); vptr 区 0x0 跳过.
+  f0004_ptr = (unsigned int)(uintptr_t)(this + 1);
+  f0008_u32 = (unsigned int)(uintptr_t)(this + 1);
+  f000c_u32 = 0;
+  f0010_ptr = (unsigned int)(uintptr_t)(this + 4);
+  f0014_u32 = (unsigned int)(uintptr_t)(this + 4);
+  f0018_u32 = 0;
 }
 
 Ogre::HardwareBufferPool::~HardwareBufferPool()

@@ -10,8 +10,10 @@ AIEatThenMutate::AIEatThenMutate(ClientMob*, int, int, float, int, int, int, int
 {
 }
 
+// ---- ~AIEatThenMutate @ 0x006ac52c
 AIEatThenMutate::~AIEatThenMutate()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AIEatThenMutate::willRun()

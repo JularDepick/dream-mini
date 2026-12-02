@@ -10,8 +10,10 @@ AICombine::AICombine(ClientMob*, float, int, int, int, float, float)
 {
 }
 
+// ---- ~AICombine @ 0x006a80e8
 AICombine::~AICombine()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AICombine::willRun()
@@ -59,8 +61,10 @@ void AICombine::callback(ClientMob* arg1)
   return;
 }
 
+// ---- spawnMob @ 0x006a83c8
 void AICombine::spawnMob(ClientMob*)
 {
+  SpawnMobOnPos((ClientMob*)f0008_ptr, (ClientMob*)0, 0);
 }
 
 static_assert(sizeof(AICombine_layout32) == 56, "sizeof mismatch for AICombine");

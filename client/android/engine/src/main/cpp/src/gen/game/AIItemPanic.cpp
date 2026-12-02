@@ -10,8 +10,10 @@ AIItemPanic::AIItemPanic(ClientMob*, float, int, int, int, int, int)
 {
 }
 
+// ---- ~AIItemPanic @ 0x006b0e64
 AIItemPanic::~AIItemPanic()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AIItemPanic::willRun()

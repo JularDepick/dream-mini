@@ -2,6 +2,8 @@
 // class: AIFlyLoveBlock
 #include "gen/game/AIFlyLoveBlock.h"
 
+static int32_t iRam006ae95c = 0;
+
 AIFlyLoveBlock::AIFlyLoveBlock()
 {
 }
@@ -10,8 +12,12 @@ AIFlyLoveBlock::AIFlyLoveBlock(ClientMob*, int, int, float, int)
 {
 }
 
+// ---- ~AIFlyLoveBlock @ 006ae944
 AIFlyLoveBlock::~AIFlyLoveBlock()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006ae95c + 0x6ae94e) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AIFlyLoveBlock::willRun()

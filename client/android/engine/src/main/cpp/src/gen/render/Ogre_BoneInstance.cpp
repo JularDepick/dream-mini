@@ -2,14 +2,27 @@
 // class: Ogre::BoneInstance
 #include "gen/render/Ogre_BoneInstance.h"
 
+#include <new>
+
+#include "gen/render/Ogre_Matrix4.h"
+
 namespace {
 inline unsigned int bitsOf(float v) { unsigned int u; __builtin_memcpy(&u, &v, 4); return u; }
 inline float bitsToF(unsigned int v) { float f; __builtin_memcpy(&f, &v, 4); return f; }
 }  // namespace
 
 
+// ---- BoneInstance @ 0x00ee6c08 ----
 Ogre::BoneInstance::BoneInstance()
+  : f0014_u32(0)
+  , f0018_u32(0)
+  , f001c_u32(0)
+  , f0020_u32(bitsOf(1.0f))
 {
+  // 原库在 +0x38 就地构造 Matrix4 后调用 identity().
+  Matrix4* matrix = reinterpret_cast<Matrix4*>(reinterpret_cast<unsigned char*>(this) + 0x38);
+  new (matrix) Matrix4();
+  matrix->identity();
 }
 
 void Ogre::BoneInstance::addBlendXform(float, Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const&)

@@ -10,8 +10,10 @@ AIBananaFanTamed::AIBananaFanTamed(ClientMob*, float, int)
 {
 }
 
+// ---- ~AIBananaFanTamed @ 0x006a4434
 AIBananaFanTamed::~AIBananaFanTamed()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AIBananaFanTamed::willRun()

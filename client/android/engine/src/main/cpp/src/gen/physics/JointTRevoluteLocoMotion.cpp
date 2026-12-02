@@ -6,13 +6,15 @@ JointTRevoluteLocoMotion::JointTRevoluteLocoMotion()
 {
 }
 
-JointTRevoluteLocoMotion::JointTRevoluteLocoMotion(VehicleJoint*)
+// ---- JointTRevoluteLocoMotion @ 0x00e45d14
+// 原库委派 JointRevolute 构造后写本类 vptr (编译器生成).
+JointTRevoluteLocoMotion::JointTRevoluteLocoMotion(VehicleJoint* joint) : JointRevoluteLocoMotion(joint)
 {
 }
 
-JointTRevoluteLocoMotion::~JointTRevoluteLocoMotion()
-{
-}
+// ---- ~JointTRevoluteLocoMotion @ 0x00e45ce4
+// 原库写 vptr (编译器生成) 后委派 JointLocoMotion 析构.
+JointTRevoluteLocoMotion::~JointTRevoluteLocoMotion() = default;
 
 void JointTRevoluteLocoMotion::setAxisPose(int)
 {

@@ -15,8 +15,11 @@ physx::Bp::PairManagerData::PairManagerData()
   *reinterpret_cast<unsigned int*>((char*)this + 0x18) = 0;
 }
 
+// ---- ~PairManagerData @ 0x01320538
+// 原库只调用 purge 清理内部对表.
 physx::Bp::PairManagerData::~PairManagerData()
 {
+  purge();
 }
 
 uint physx::Bp::PairManagerData::growPairs(unsigned int)

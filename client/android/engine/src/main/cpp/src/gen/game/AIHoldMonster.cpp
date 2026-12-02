@@ -2,6 +2,11 @@
 // class: AIHoldMonster
 #include "gen/game/AIHoldMonster.h"
 
+static uint32_t uRam006b03a4 = 0;
+static uint32_t uRam006b03a8 = 0;
+
+static int32_t iRam006b0350 = 0;
+
 AIHoldMonster::AIHoldMonster()
 {
 }
@@ -10,8 +15,12 @@ AIHoldMonster::AIHoldMonster(ClientMob*, int, int)
 {
 }
 
+// ---- ~AIHoldMonster @ 006b0338
 AIHoldMonster::~AIHoldMonster()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006b0350 + 0x6b0342) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AIHoldMonster::willRun()
@@ -33,8 +42,21 @@ void AIHoldMonster::start()
   return;
 }
 
+// ---- reset @ 006b0374
 void AIHoldMonster::reset()
 {
+  uintptr_t uVar2;
+
+  f0018_u32 = 0;
+  f001c_u32 = 0;
+  f0028_u32 = 0;
+  f0024_u32 = 0;
+  uVar2 = (uintptr_t)f0008_ptr;
+  (*(uint32_t *)(uVar2 + 0x98)) = uRam006b03a4 & (*(uint32_t *)(uVar2 + 0x98));
+  if (f0028_u32 == 3) {
+    (*(uint32_t *)(uVar2 + 0x98)) = uRam006b03a8 & (*(uint32_t *)(uVar2 + 0x98));
+  }
+  return;
 }
 
 // ---- update @ 006b0334

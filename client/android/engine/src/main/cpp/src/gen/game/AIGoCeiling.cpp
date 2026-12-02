@@ -2,6 +2,8 @@
 // class: AIGoCeiling
 #include "gen/game/AIGoCeiling.h"
 
+static int32_t iRam006afdf4 = 0;
+
 AIGoCeiling::AIGoCeiling()
 {
 }
@@ -10,8 +12,12 @@ AIGoCeiling::AIGoCeiling(ClientMob*, int)
 {
 }
 
+// ---- ~AIGoCeiling @ 006afddc
 AIGoCeiling::~AIGoCeiling()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006afdf4 + 0x6afde6) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AIGoCeiling::willRun()

@@ -44,8 +44,15 @@ void Ogre::Model::update(unsigned int)
 {
 }
 
-void Ogre::Model::resetUpdate(bool, unsigned int)
+// ---- resetUpdate @ 0x00ed2374 ----
+void Ogre::Model::resetUpdate(bool pause, unsigned int sequenceId)
 {
+  // 原库写 +0xc4 暂停标志, 若 seq!=-1 且 +0x1f8 存在动画播放器则委派 resetUpdate.
+  *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(this) + 0xc4) = pause ? 1 : 0;
+  uint32_t player = *reinterpret_cast<uint32_t*>(reinterpret_cast<unsigned char*>(this) + 0x1f8);
+  if ((int)sequenceId != -1 && player != 0) {
+    reinterpret_cast<Ogre::AnimationPlayer*>(static_cast<uintptr_t>(player))->resetUpdate(sequenceId);
+  }
 }
 
 
@@ -84,8 +91,14 @@ void Ogre::Model::AddAnimation(Ogre::FixedString&)
 {
 }
 
-void Ogre::Model::AddAnimation(Ogre::Resource*)
+// ---- AddAnimation @ 0x00ed683c ----
+void Ogre::Model::AddAnimation(Ogre::Resource* resource)
 {
+  // 原库取 +0x118 的 ModelData, 非空则委派 addAnimation.
+  uint32_t data = *reinterpret_cast<uint32_t*>(reinterpret_cast<unsigned char*>(this) + 0x118);
+  if (data != 0) {
+    reinterpret_cast<Ogre::ModelData*>(static_cast<uintptr_t>(data))->addAnimation(reinterpret_cast<Ogre::AnimationData*>(resource), false);
+  }
 }
 
 void Ogre::Model::AddAvatar(int, Ogre::ModelData*, Ogre::Texture*, Ogre::Texture*)
@@ -335,8 +348,15 @@ void Ogre::Model::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&, Ogre:
 {
 }
 
-void Ogre::Model::renderMesh(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&, Ogre::MeshInstance*, Ogre::Material*)
+// ---- renderMesh @ 0x00ed6434 ----
+void Ogre::Model::renderMesh(Ogre::SceneRenderer* renderer, Ogre::ShaderEnvData const& env, Ogre::MeshInstance* mesh, Ogre::Material* material)
 {
+  // 原库按 MeshInstance+0x44 字节选静态/皮肤分支.
+  if (mesh != 0 && (*reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(mesh) + 0x44)) == 0) {
+    this->renderStaticMesh(renderer, env, mesh, material);
+  } else {
+    this->renderSkinMesh(renderer, env, mesh, material);
+  }
 }
 
 void Ogre::Model::renderSkinMesh(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&, Ogre::MeshInstance*, Ogre::Material*)
@@ -351,8 +371,14 @@ void Ogre::Model::renderStaticMesh(Ogre::SceneRenderer*, Ogre::ShaderEnvData con
 {
 }
 
-void Ogre::Model::resetTexture(Ogre::FixedString const&)
+// ---- resetTexture @ 0x00ed71c4 ----
+void Ogre::Model::resetTexture(Ogre::FixedString const& name)
 {
+  // 原库按固定全局资源管理器 blockLoad, 构造 FixedString 临时后调 setTexture 并释放.
+  uint32_t tex = 0;
+  uint32_t fs = 0;
+  this->setTexture(name, reinterpret_cast<Ogre::Texture*>(static_cast<uintptr_t>(tex)), reinterpret_cast<char*>(static_cast<uintptr_t>(fs)), reinterpret_cast<Ogre::TextureData*>(0));
+  Ogre::FixedString::release(reinterpret_cast<char*>(static_cast<uintptr_t>(fs)));
 }
 
 void Ogre::Model::setAvatarTexture(Ogre::FixedString const&, Ogre::Texture*, int)
@@ -428,12 +454,30 @@ void Ogre::Model::setTextureByID(int, char const*)
 {
 }
 
-void Ogre::Model::setTextureData(Ogre::Texture*, Ogre::TextureDataLoader*)
+// ---- setTextureData @ 0x00edafbc ----
+void Ogre::Model::setTextureData(Ogre::Texture* texture, Ogre::TextureDataLoader* loader)
 {
+  // 原库查 +0x168 处的纹理数据槽, 命中非哨兵则取 +0x14 的 ID 调 setTextureByID_2.
+  if (loader == 0) {
+    return;
+  }
+  unsigned char* base = reinterpret_cast<unsigned char*>(this) + 0x168;
+  uint32_t slot = *reinterpret_cast<uint32_t*>(base);
+  if (slot != 0 && slot != (uint32_t)(uintptr_t)(base + 4)) {
+    uint32_t id = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(slot) + 0x14);
+    (void)texture;
+    this->setTextureByID((int)id, loader);
+  }
 }
 
-void Ogre::Model::showSkin(Ogre::FixedString const&, bool)
+// ---- showSkin @ 0x00ed687c ----
+void Ogre::Model::showSkin(Ogre::FixedString const& name, bool visible)
 {
+  // 原库按名字 findMesh, 命中则写 +0x4 的显示标志.
+  uint32_t mesh = this->findMesh(name);
+  if (mesh != 0) {
+    *reinterpret_cast<unsigned char*>(static_cast<uintptr_t>(mesh) + 0x4) = visible ? 1 : 0;
+  }
 }
 
 void Ogre::Model::showSkins(bool)

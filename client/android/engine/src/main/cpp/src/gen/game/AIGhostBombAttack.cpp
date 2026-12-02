@@ -2,16 +2,27 @@
 // class: AIGhostBombAttack
 #include "gen/game/AIGhostBombAttack.h"
 
-AIGhostBombAttack::AIGhostBombAttack()
+static int32_t iRam006afb88 = 0;
+
+static int32_t iRam006afb30 = 0;
+
+// ---- AIGhostBombAttack @ 006afb54
+AIGhostBombAttack::AIGhostBombAttack() : AIWizardProjectileAttack()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006afb88 + 0x6afb80) + 8U;
+  return;
 }
 
 AIGhostBombAttack::AIGhostBombAttack(ClientMob*, float, int, int, float, int, float, int, int)
 {
 }
 
+// ---- ~AIGhostBombAttack @ 006afb18
 AIGhostBombAttack::~AIGhostBombAttack()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006afb30 + 0x6afb22) + 8U;
+  AIWizardProjectileAttack::~AIWizardProjectileAttack();
+  return;
 }
 
 undefined4 AIGhostBombAttack::willRun()

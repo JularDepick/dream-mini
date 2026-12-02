@@ -10,8 +10,10 @@ AILayEggInNest::AILayEggInNest(ClientMob*, int, int, int)
 {
 }
 
+// ---- ~AILayEggInNest @ 0x006b1768
 AILayEggInNest::~AILayEggInNest()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AILayEggInNest::willRun()

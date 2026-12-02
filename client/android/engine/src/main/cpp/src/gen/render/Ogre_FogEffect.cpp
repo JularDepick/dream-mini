@@ -12,8 +12,10 @@ Ogre::FogEffect::FogEffect(Ogre::FOG_TYPE)
 {
 }
 
+// ---- ~FogEffect @ 0x00e961a0 ----
 Ogre::FogEffect::~FogEffect()
 {
+  Ogre::EffectObject::~EffectObject();
 }
 
 // ---- getRTTI @ 0x00e96188

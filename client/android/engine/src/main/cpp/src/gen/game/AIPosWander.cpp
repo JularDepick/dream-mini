@@ -10,8 +10,10 @@ AIPosWander::AIPosWander(ClientMob*, int, int, int, float, int)
 {
 }
 
+// ---- ~AIPosWander @ 0x006b84e8
 AIPosWander::~AIPosWander()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AIPosWander::willRun()

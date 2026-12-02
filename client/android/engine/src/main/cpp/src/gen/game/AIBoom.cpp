@@ -10,8 +10,10 @@ AIBoom::AIBoom(ClientMob*)
 {
 }
 
+// ---- ~AIBoom @ 0x006a4f20
 AIBoom::~AIBoom()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AIBoom::willRun()

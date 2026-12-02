@@ -2,6 +2,8 @@
 // class: ozcollide::AABBTreePoly
 #include "gen/physics/ozcollide_AABBTreePoly.h"
 
+#include "gen/th_abi.h"
+
 ozcollide::AABBTreePoly::AABBTreePoly()
 {
 }
@@ -68,8 +70,30 @@ void ozcollide::AABBTreePoly::collideWithOBB(ozcollide::OBB const&, _cg_ns_ozcol
 {
 }
 
-void ozcollide::AABBTreePoly::collideWithOBB(ozcollide::OBB const&, void *, void*)
+// ---- collideWithOBB @ 0x011891e4
+// 原库: OBB 非空时写 +0x30/+0x34 的 OBB 指针与参数, 清 +0x3c/+0xec,
+// 经辅助把 box 拷到 +0xb0, 再以 +0x8 的树根调用 collideWithBox_2.
+static void stub_AABBTreePoly_func_0x0064237c(...);
+void stub_AABBTreePoly_func_0x0064237c(...)
 {
+
+}
+static void stub_AABBTreePoly_collideWithBox_2(...);
+void stub_AABBTreePoly_collideWithBox_2(...)
+{
+
+}
+void ozcollide::AABBTreePoly::collideWithOBB(ozcollide::OBB const&, void*, void* result)
+{
+  if (&result != nullptr)
+  {
+    *thAt<0x30, uintptr_t>(this) = reinterpret_cast<uintptr_t>(&result);
+    *thAt<0x34, unsigned int>(this) = 0u;
+    *thAt<0x3c, unsigned int>(this) = 0u;
+    *thAt<0xec, unsigned int>(this) = 0u;
+    stub_AABBTreePoly_func_0x0064237c(thAt<0xb0, void>(this), 0u, 0x3c);
+    stub_AABBTreePoly_collideWithBox_2(this, *thAt<0x8, uintptr_t>(this));
+  }
 }
 
 void ozcollide::AABBTreePoly::collideWithSegment(ozcollide::AABBTreeNode const&)

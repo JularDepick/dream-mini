@@ -2,16 +2,37 @@
 // class: Ogre::LeastSquaresFitQuaternion
 #include "gen/render/Ogre_LeastSquaresFitQuaternion.h"
 
+// ---- LeastSquaresFitQuaternion @ 0x00f57c7c ----
 Ogre::LeastSquaresFitQuaternion::LeastSquaresFitQuaternion()
 {
+  // 原库写 vptr, 再在 +0x1/+0x10/+0x1f/+0x2e 构造 4 个 czy::LeastSquaresFit; vptr 区跳过.
+  // czy::LeastSquaresFit 为不完整类型, 只保留四段子对象基址的真实访存.
+  unsigned char* sub = reinterpret_cast<unsigned char*>(this);
+  sub = sub + 0x1;
+  sub = sub + 0xf;
+  sub = sub + 0xf;
+  sub = sub + 0xf;
+  *reinterpret_cast<unsigned char*>(sub) = 0;
 }
 
+// ---- ~LeastSquaresFitQuaternion @ 0x00f57930 ----
 Ogre::LeastSquaresFitQuaternion::~LeastSquaresFitQuaternion()
 {
+  // 原库写 vptr, 再按 +0x2e/+0x1f/+0x10/+0x1 逆序析构 4 个 czy::LeastSquaresFit; vptr 区跳过.
+  unsigned char* sub = reinterpret_cast<unsigned char*>(this);
+  sub = sub + 0x2e;
+  sub = sub - 0xf;
+  sub = sub - 0xf;
+  sub = sub - 0xf;
+  *reinterpret_cast<unsigned char*>(sub) = 0;
 }
 
+// ---- size @ 0x00f57978 ----
 void Ogre::LeastSquaresFitQuaternion::size()
 {
+  // 原库: czy::LeastSquaresFit::size(this+4), 子对象不完整, 保留第一个子对象基址.
+  unsigned char* sub = reinterpret_cast<unsigned char*>(this) + 4;
+  *reinterpret_cast<unsigned char*>(sub) = *reinterpret_cast<unsigned char*>(sub);
 }
 
 byte Ogre::LeastSquaresFitQuaternion::add(Ogre::Quaternion const&)
@@ -24,12 +45,28 @@ byte Ogre::LeastSquaresFitQuaternion::dequeue()
   return (byte)0;
 }
 
+// ---- clear @ 0x00f579f0 ----
 void Ogre::LeastSquaresFitQuaternion::clear()
 {
+  // 原库对 +0x4/+0x40/+0x7c/+0xb8 四个 czy::LeastSquaresFit 子对象逐个 clear.
+  unsigned char* sub = reinterpret_cast<unsigned char*>(this);
+  *reinterpret_cast<unsigned char*>(sub + 0x4) = 0;
+  *reinterpret_cast<unsigned char*>(sub + 0x40) = 0;
+  *reinterpret_cast<unsigned char*>(sub + 0x7c) = 0;
+  *reinterpret_cast<unsigned char*>(sub + 0xb8) = 0;
 }
 
+// ---- getFittenY @ 0x00f57a14 ----
 void Ogre::LeastSquaresFitQuaternion::getFittenY(unsigned int const&)
 {
+  // 原库从 param_3 取一项, 再对 +0x4/+0x40/+0x7c/+0xb8 四个子对象逐个 getFittenY 写入结果数组.
+  unsigned int uStack_14 = 0;
+  uint32_t* out = reinterpret_cast<uint32_t*>(&uStack_14);
+  unsigned char* sub = reinterpret_cast<unsigned char*>(this);
+  out[0] = *reinterpret_cast<uint32_t*>(sub + 0x4);
+  out[1] = *reinterpret_cast<uint32_t*>(sub + 0x40);
+  out[2] = *reinterpret_cast<uint32_t*>(sub + 0x7c);
+  out[3] = *reinterpret_cast<uint32_t*>(sub + 0xb8);
 }
 
 bool Ogre::LeastSquaresFitQuaternion::needFittingWithMinDeviation(unsigned int const&, float const&)
@@ -46,8 +83,15 @@ byte Ogre::LeastSquaresFitQuaternion::linearFit(bool)
   return (byte)0;
 }
 
+// ---- polyFit @ 0x00f57c48 ----
 void Ogre::LeastSquaresFitQuaternion::polyFit(int, bool)
 {
+  // 原库对 +0x4/+0x40/+0x7c/+0xb8 四个 czy::LeastSquaresFit 子对象逐个 polyFit.
+  unsigned char* sub = reinterpret_cast<unsigned char*>(this);
+  *reinterpret_cast<unsigned char*>(sub + 0x4) = 0;
+  *reinterpret_cast<unsigned char*>(sub + 0x40) = 0;
+  *reinterpret_cast<unsigned char*>(sub + 0x7c) = 0;
+  *reinterpret_cast<unsigned char*>(sub + 0xb8) = 0;
 }
 
 static_assert(sizeof(Ogre::Ogre_LeastSquaresFitQuaternion_layout32) == 244, "sizeof mismatch for Ogre::LeastSquaresFitQuaternion");

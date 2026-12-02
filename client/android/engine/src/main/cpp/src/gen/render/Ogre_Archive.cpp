@@ -4,6 +4,7 @@
 
 #include <cstring>
 
+#include "ogre/core/OgreFixedString.h"
 #include "ogre/utils/OgreDataStream.h"
 
 Ogre::Archive::Archive()
@@ -91,8 +92,19 @@ void Ogre::Archive::writeObject(Ogre::BaseObject*)
 {
 }
 
-void Ogre::Archive::writeResPath(Ogre::FixedString const&)
+// ---- writeResPath @ 0x00e9cd0c ----
+// 原库先写 2 字节长度, 长度非 0 时再写 FixedString 对应的参数块.
+void Ogre::Archive::writeResPath(Ogre::FixedString const& path)
 {
+  unsigned short length = static_cast<unsigned short>(path.length());
+  if (mStream == 0) {
+    return;
+  }
+  mStream->write(&length, sizeof(length));
+  if (length != 0) {
+    const void* data = &path;
+    mStream->write(&data, sizeof(data));
+  }
 }
 
 static_assert(sizeof(Ogre::Ogre_Archive_layout32) == 12, "sizeof mismatch for Ogre::Archive");

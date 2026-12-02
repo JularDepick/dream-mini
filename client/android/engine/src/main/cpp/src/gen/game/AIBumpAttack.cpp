@@ -10,8 +10,10 @@ AIBumpAttack::AIBumpAttack(ClientMob*, int, int, int, int, float, float, float, 
 {
 }
 
+// ---- ~AIBumpAttack @ 0x006a55e4
 AIBumpAttack::~AIBumpAttack()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AIBumpAttack::willRun()

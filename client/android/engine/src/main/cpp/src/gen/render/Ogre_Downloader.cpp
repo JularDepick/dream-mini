@@ -104,16 +104,28 @@ void Ogre::Downloader::SetDownloadMaxSpeed(long long)
 {
 }
 
-void Ogre::Downloader::SetFileName(char const*)
+// ---- SetFileName @ 0x00ec07d4 ----
+void Ogre::Downloader::SetFileName(char const* param_2)
 {
+  unsigned int uVar1 = 0;
+  if (param_2 != (char const*)0) {
+    while (param_2[uVar1] != '\0') {
+      ++uVar1;
+    }
+  }
+  this->f0144_u32 = uVar1;
+  this->f0140_u32 = 1;
 }
 
 void Ogre::Downloader::StopDownload()
 {
 }
 
-void Ogre::Downloader::WriteFunction(void*, unsigned int, unsigned int, void*)
+// ---- WriteFunction @ 0x00ec0d48 ----
+void Ogre::Downloader::WriteFunction(void* param_1, unsigned int param_2, unsigned int param_3, void* param_4)
 {
+  this->OnWrite(param_1, param_2 * param_3);
+  (void)param_4;
 }
 
 bool Ogre::Downloader::_BlockDownload(char const*, int, int)
@@ -121,8 +133,12 @@ bool Ogre::Downloader::_BlockDownload(char const*, int, int)
   return (bool)0;
 }
 
+// ---- clearCurl @ 0x00ec0418 ----
 void Ogre::Downloader::clearCurl()
 {
+  if (this->f0028_u32 != 0u) {
+    this->f0028_u32 = 0u;
+  }
 }
 
 void Ogre::Downloader::curlGetHttpsRequest(char const*, char const*, char const*)

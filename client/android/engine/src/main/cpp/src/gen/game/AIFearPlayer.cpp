@@ -2,6 +2,8 @@
 // class: AIFearPlayer
 #include "gen/game/AIFearPlayer.h"
 
+static int32_t iRam006ad26c = 0;
+
 AIFearPlayer::AIFearPlayer()
 {
 }
@@ -10,8 +12,12 @@ AIFearPlayer::AIFearPlayer(ClientMob*, int, float)
 {
 }
 
+// ---- ~AIFearPlayer @ 006ad254
 AIFearPlayer::~AIFearPlayer()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006ad26c + 0x6ad25e) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AIFearPlayer::willRun()

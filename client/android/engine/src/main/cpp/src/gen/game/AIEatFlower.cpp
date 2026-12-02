@@ -10,8 +10,10 @@ AIEatFlower::AIEatFlower(ClientMob*, int, int)
 {
 }
 
+// ---- ~AIEatFlower @ 0x006ab030
 AIEatFlower::~AIEatFlower()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AIEatFlower::willRun()

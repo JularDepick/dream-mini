@@ -10,8 +10,10 @@ AIBeg::AIBeg(ClientMob*, int, int)
 {
 }
 
+// ---- ~AIBeg @ 0x006a4860
 AIBeg::~AIBeg()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AIBeg::willRun()

@@ -2,16 +2,26 @@
 // class: AIGhostBumpAttack
 #include "gen/game/AIGhostBumpAttack.h"
 
-AIGhostBumpAttack::AIGhostBumpAttack()
+static int32_t iRam006afc1c = 0;
+static int32_t iRam006afcec = 0;
+
+// ---- AIGhostBumpAttack @ 006afcb8
+AIGhostBumpAttack::AIGhostBumpAttack() : AIBumpAttack()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006afcec + 0x6afce4) + 8U;
+  return;
 }
 
 AIGhostBumpAttack::AIGhostBumpAttack(ClientMob*, int, int, int, int, float, float, float, int)
 {
 }
 
+// ---- ~AIGhostBumpAttack @ 006afc04
 AIGhostBumpAttack::~AIGhostBumpAttack()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006afc1c + 0x6afc0e) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AIGhostBumpAttack::willRun()

@@ -10,8 +10,10 @@ AICraftItem::AICraftItem(ClientMob*, int, int, float, int, float)
 {
 }
 
+// ---- ~AICraftItem @ 0x006a8ba8
 AICraftItem::~AICraftItem()
 {
+  AIBase::~AIBase();
 }
 
 undefined4 AICraftItem::willRun()

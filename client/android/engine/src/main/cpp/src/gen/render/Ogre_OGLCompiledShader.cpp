@@ -2,12 +2,28 @@
 // class: Ogre::OGLCompiledShader
 #include "gen/render/Ogre_OGLCompiledShader.h"
 
+// ---- OGLCompiledShader @ 0x00f88920 ----
 Ogre::OGLCompiledShader::OGLCompiledShader()
 {
+  // 原库先调用基类 CompiledShader 构造, 写 vptr, 再清 +0x18..0x28 的 5 个槽; vptr 区 0x0 跳过.
+  unsigned char* sub = reinterpret_cast<unsigned char*>(this);
+  *reinterpret_cast<uint32_t*>(sub + 0x18) = 0;
+  *reinterpret_cast<uint32_t*>(sub + 0x1c) = 0;
+  *reinterpret_cast<uint32_t*>(sub + 0x20) = 0;
+  *reinterpret_cast<uint32_t*>(sub + 0x24) = 0;
+  *reinterpret_cast<uint32_t*>(sub + 0x28) = 0;
 }
 
+// ---- OGLCompiledShader @ 0x00f88920 ----
 Ogre::OGLCompiledShader::OGLCompiledShader(Ogre::COMPILED_TYPE)
 {
+  // 同 0x00f88920 默认构造: 清 +0x18..0x28 的 5 个槽, vptr 区跳过.
+  unsigned char* sub = reinterpret_cast<unsigned char*>(this);
+  *reinterpret_cast<uint32_t*>(sub + 0x18) = 0;
+  *reinterpret_cast<uint32_t*>(sub + 0x1c) = 0;
+  *reinterpret_cast<uint32_t*>(sub + 0x20) = 0;
+  *reinterpret_cast<uint32_t*>(sub + 0x24) = 0;
+  *reinterpret_cast<uint32_t*>(sub + 0x28) = 0;
 }
 
 Ogre::OGLCompiledShader::~OGLCompiledShader()

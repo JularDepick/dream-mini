@@ -1,7 +1,9 @@
 // class: BTNodeTask
 #include "gen/physics/BTNodeTask.h"
 
-BTNodeTask::BTNodeTask()
+// ---- BTNodeTask @ 0x00fbf78c
+// 原库先委派基类构造, 再写本类 vptr (偏移 0x0 属虚表区, 由编译器生成, 不显式写).
+BTNodeTask::BTNodeTask() : BTNodeBase()
 {
 }
 
