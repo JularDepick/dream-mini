@@ -208,6 +208,8 @@ void physx::Ext::SphericalJoint::Joint_vt48()
 {
 }
 
+// ---- exportExtraData @ 0x01436284 ----
+// 跳过: 原库对 PxSerializationContext 有 3 次未定名虚调用 (vtable +0xc/+8/+0x10, 含 jumptable 告警), 按规则不落地.
 void physx::Ext::SphericalJoint::exportExtraData(physx::PxSerializationContext&)
 {
 }

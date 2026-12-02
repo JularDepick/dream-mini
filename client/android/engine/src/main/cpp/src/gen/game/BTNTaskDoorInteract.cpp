@@ -6,8 +6,10 @@ BTNTaskDoorInteract::BTNTaskDoorInteract()
 {
 }
 
+// ---- ~BTNTaskDoorInteract @ 00fc3698
 BTNTaskDoorInteract::~BTNTaskDoorInteract()
 {
+  BTNodeTask::~BTNodeTask();
 }
 
 int BTNTaskDoorInteract::GetType() const
@@ -15,12 +17,28 @@ int BTNTaskDoorInteract::GetType() const
   return (int)0;
 }
 
-void BTNTaskDoorInteract::OnStart(BTNodeRunData const&)
+// ---- OnStart @ 00fc3944
+void BTNTaskDoorInteract::OnStart(BTNodeRunData const& arg1)
 {
+  BTNodeTask::OnStart(arg1);
+  (*thAt<0x44, uint8_t>(this)) = 0;
+  uintptr_t iVar2 = *thAt<0x1c, uintptr_t>(this);
+  uintptr_t pActor = *thAtU<0xa8, uintptr_t>(iVar2);
+  (*thAt<0x48, uint32_t>(this)) = (uint32_t)(*thAt<0x38, uint32_t>(this)) + 0x32 - (*thAtU<0x3c, uint32_t>(pActor));
+  (*thAt<0x4c, uint32_t>(this)) = (uint32_t)(*thAt<0x40, uint32_t>(this)) + 0x32 - (*thAtU<0x44, uint32_t>(pActor));
 }
 
+// ---- OnEnd @ 00fc3970
 void BTNTaskDoorInteract::OnEnd()
 {
+  uintptr_t iVar2 = *thAt<0x1c, uintptr_t>(this);
+  uintptr_t pActor = *thAtU<0xa8, uintptr_t>(iVar2);
+  int32_t dx = (int32_t)(*thAt<0x38, uint32_t>(this)) + 0x32 - (int32_t)(*thAtU<0x3c, uint32_t>(pActor));
+  int32_t dy = (int32_t)(*thAt<0x40, uint32_t>(this)) + 0x32 - (int32_t)(*thAtU<0x44, uint32_t>(pActor));
+  if ((dx * (int32_t)(*thAt<0x48, uint32_t>(this)) + dy * (int32_t)(*thAt<0x4c, uint32_t>(this))) < 0) {
+    (*thAt<0x44, uint8_t>(this)) = 1;
+  }
+  BTNodeTask::OnEnd();
 }
 
 bool BTNTaskDoorInteract::ActivateCondition(BTNodeRunData const&)

@@ -287,6 +287,8 @@ void physx::Ext::D6Joint::Joint_vt64()
 {
 }
 
+// ---- exportExtraData @ 0x0140f838 ----
+// 跳过: 原库对 PxSerializationContext 有 3 次未定名虚调用 (vtable +0xc/+8/+0x10, 含 jumptable 告警), 按规则不落地.
 void physx::Ext::D6Joint::exportExtraData(physx::PxSerializationContext&)
 {
 }

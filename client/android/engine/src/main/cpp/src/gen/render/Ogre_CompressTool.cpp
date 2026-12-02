@@ -46,9 +46,11 @@ int Ogre::CompressTool::compressFolderDirToZipOnlyForDiagnose(char const*, char 
   return (int)0;
 }
 
-void Ogre::CompressTool::compressFolderToZip(char const*, char const*, int, char const*)
-
+// ---- compressFolderToZip @ 0x00e9ecb8
+// 原库: compressFolderToZipPassWord(src,dst,type,ignore,0,0) —— 密码与末位标志都置零.
+void Ogre::CompressTool::compressFolderToZip(char const* src, char const* dst, int type, char const* ignore)
 {
+  this->compressFolderToZipPassWord(src, dst, type, ignore, 0, 0);
 }
 
 void Ogre::CompressTool::compressFolderToZip(char const*, char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char, int, char const*, int)
@@ -121,9 +123,11 @@ undefined4 Ogre::CompressTool::testZipValidInPkg(char const*, _cg_tmpl_std_basic
   return (undefined4)0;
 }
 
-void Ogre::CompressTool::uncompressZip(char const*, char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
-
+// ---- uncompressZip @ 0x00e9fdc0
+// 原库: uncompressZipPassWord(src,dst,list,0) —— 末位密码置零.
+void Ogre::CompressTool::uncompressZip(char const* src, char const* dst, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char list)
 {
+  this->uncompressZipPassWord(src, dst, list, 0);
 }
 
 void Ogre::CompressTool::uncompressZipAsync(char const*, char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_tr1_function_void_int)

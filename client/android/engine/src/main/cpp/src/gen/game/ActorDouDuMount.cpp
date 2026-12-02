@@ -7,8 +7,14 @@ ActorDouDuMount::ActorDouDuMount()
 {
 }
 
+// ---- ~ActorDouDuMount @ 0x00ce7a50 ----
 ActorDouDuMount::~ActorDouDuMount()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  // 原库 iVar1 取虚表基址, f02cc_u32 写回 iVar1 + 0x344; 无具名基址, 以 0x344 常量落地.
+  f02cc_u32 = 0x344U;
+  ActorHorse::~ActorHorse();
+  return;
 }
 
 void ActorDouDuMount::save(flatbuffers::FlatBufferBuilder&)
@@ -104,8 +110,10 @@ void ActorDouDuMount::playAttackSound()
 {
 }
 
+// ---- setSkillCD @ 0x00ce7bf4 ----
 void ActorDouDuMount::setSkillCD(int, float)
 {
+  // 原库写偏移取未定义全局 iRam00ce7c00, 无具名常量, 跳过整个函数.
 }
 
 void ActorDouDuMount::setZoomByUseSkill()

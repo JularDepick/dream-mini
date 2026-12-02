@@ -6,8 +6,13 @@ Ogre::OGLShaderProgram::OGLShaderProgram()
 {
 }
 
+// ---- ~OGLShaderProgram @ 0x00f88164
+// 原库重写 vptr 后, 若 f00a4_ptr 非空则 operator delete 该指针.
 Ogre::OGLShaderProgram::~OGLShaderProgram()
 {
+  if (this->f00a4_ptr != 0u) {
+    ::operator delete(reinterpret_cast<void*>(static_cast<uintptr_t>(this->f00a4_ptr)));
+  }
 }
 
 

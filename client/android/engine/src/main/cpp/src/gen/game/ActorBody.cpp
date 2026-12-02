@@ -86,8 +86,10 @@ void ActorBody::alterAvatarPartColor(Ogre::ColourValue, int, int, int)
 {
 }
 
+// ---- alterAvatarPartColor @ 0x00ce334c ----
 void ActorBody::alterAvatarPartColor(float, float, float, int, int, int)
 {
+  // 原库转发到未定名具名函数 alterAvatarPartColor_2, 头文件无此声明, 跳过整个函数.
 }
 
 undefined4 ActorBody::alterBodyStyle(float, float, float, float, bool)
@@ -532,8 +534,17 @@ void ActorBody::playWeaponAnim(int)
 {
 }
 
+// ---- playWeaponMotion @ 0x00cd400c ----
 void ActorBody::playWeaponMotion(char const*, bool, int, float)
 {
+  // 原库对 f0058_u32 指向对象做 __dynamic_cast, 两个 type_info 取未定义全局
+  // iRam00cd4050 / iRam00cd404c, 无法具名调用, 跳过其调用;
+  // 落地 f0058_u32 的空指针守卫读.
+  uintptr_t uVar1 = rbGetPtrSlot(f0058_u32);
+  if (uVar1 != 0) {
+    return;
+  }
+  return;
 }
 
 void ActorBody::putonCustomEquipPart(EquipmentPartDef*, int, int)
@@ -642,8 +653,14 @@ void ActorBody::setCurAnim(int, int)
 {
 }
 
-void ActorBody::setCustomDiffuseTexture(char const*)
+// ---- setCustomDiffuseTexture @ 0x00cd3eec ----
+void ActorBody::setCustomDiffuseTexture(char const* p1)
 {
+  // 原库 ResourceManager 单例取未定义全局 iRam00cd3f30, 无法具名调用 blockLoad;
+  // 仅落地本类的真实字段访存.
+  f0141_u8 = 1;
+  f004c_ptr = 0;
+  return;
 }
 
 void ActorBody::setCustomEquip(EQUIP_SLOT_TYPE, int)
@@ -728,8 +745,15 @@ void ActorBody::setLookAt(float, float, float, float)
 {
 }
 
-void ActorBody::setMotionScale(char const*, float)
+// ---- setMotionScale @ 0x00cd82f4 ----
+void ActorBody::setMotionScale(char const* p1, float p2)
 {
+  uintptr_t uVar1 = rbGetPtrSlot(f0060_ptr);
+  if (uVar1 != 0) {
+    Ogre::Vector3 scale(p2, p2, p2);
+    reinterpret_cast<Ogre::Entity *>(uVar1)->setMotionScale(p1, scale);
+  }
+  return;
 }
 
 // ---- setNeedUpdateAnim @ 00cd3fd0
@@ -829,8 +853,18 @@ void ActorBody::showSpecailTryShapeAnim()
 {
 }
 
+// ---- stopAllAnim @ 0x00cd67e8 ----
 void ActorBody::stopAllAnim()
 {
+  uintptr_t uVar1 = rbGetPtrSlot(f0060_ptr);
+  if (uVar1 != 0) {
+    reinterpret_cast<Ogre::Entity *>(uVar1)->stopAnim();
+    f0148_u32 = 0xffffffffU;
+    f014c_u32 = 0xffffffffU;
+    f0150_u32 = 0xffffffffU;
+    f0154_u32 = 0xffffffffU;
+  }
+  return;
 }
 
 // ---- stopAnim @ 0x00cd88b0 ----
@@ -894,12 +928,30 @@ void ActorBody::stopMotion(int arg1)
   return;
 }
 
+// ---- stopWeaponAnim @ 0x00cd40b8 ----
 void ActorBody::stopWeaponAnim(int)
 {
+  // 原库对 f0058_u32 指向对象做 __dynamic_cast, 两个 type_info 取未定义全局
+  // iRam00cd40e8 / iRam00cd40e4, 无法具名调用, 跳过其调用;
+  // 落地 f0058_u32 的空指针守卫读.
+  uintptr_t uVar1 = rbGetPtrSlot(f0058_u32);
+  if (uVar1 != 0) {
+    return;
+  }
+  return;
 }
 
+// ---- stopWeaponMotion @ 0x00cd4054 ----
 void ActorBody::stopWeaponMotion(int)
 {
+  // 原库对 f0058_u32 指向对象做 __dynamic_cast, 两个 type_info 取未定义全局
+  // iRam00cd4080 / iRam00cd407c, 无法具名调用, 跳过其调用;
+  // 落地 f0058_u32 的空指针守卫读.
+  uintptr_t uVar1 = rbGetPtrSlot(f0058_u32);
+  if (uVar1 != 0) {
+    return;
+  }
+  return;
 }
 
 void ActorBody::syncBackgroundLoad()

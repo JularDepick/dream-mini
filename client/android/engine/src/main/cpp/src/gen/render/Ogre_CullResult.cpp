@@ -18,8 +18,15 @@ Ogre::CullResult::CullResult()
   f0244_u32 = 0u;
 }
 
+// ---- ~CullResult @ 0x00ece7ec
+// 原库清 vptr 槽(0x0), 若 f023c_u32 非空则 operator delete 该指针, 再析构 +4 的 CullFrustum 子对象.
 Ogre::CullResult::~CullResult()
 {
+  *reinterpret_cast<uint32_t*>(this) = 0u;
+  if (this->f023c_u32 != 0u) {
+    ::operator delete(reinterpret_cast<void*>(static_cast<uintptr_t>(this->f023c_u32)));
+  }
+  reinterpret_cast<Ogre::CullFrustum*>(reinterpret_cast<unsigned char*>(this) + 4)->~CullFrustum();
 }
 
 void Ogre::CullResult::addRenderable(Ogre::GameScene*, Ogre::RenderableObject*, int, void*)

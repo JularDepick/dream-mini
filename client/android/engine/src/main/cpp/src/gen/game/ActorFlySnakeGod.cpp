@@ -167,8 +167,11 @@ void ActorFlySnakeGod::trySprintSkill()
 {
 }
 
+// ---- tryWildWindSkill @ 0x00cf42dc ----
 void ActorFlySnakeGod::tryWildWindSkill()
 {
+  readyFly(6.0f, 20.0f);
+  return;
 }
 
 void ActorFlySnakeGod::wildWindSkill()

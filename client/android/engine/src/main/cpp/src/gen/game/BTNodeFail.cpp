@@ -6,8 +6,10 @@ BTNodeFail::BTNodeFail()
 {
 }
 
+// ---- ~BTNodeFail @ 00fbf4d4
 BTNodeFail::~BTNodeFail()
 {
+  BTNodeSingle::~BTNodeSingle();
 }
 
 int BTNodeFail::GetType() const

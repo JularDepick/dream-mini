@@ -3,6 +3,8 @@
 #include "gen/physics/physx_Cct_CharacterControllerManager.h"
 
 #include "gen/physics/physx_ptr_slot.h"
+#include "gen/physics/physx_Cm_RenderBuffer.h"
+#include "gen/th_abi.h"
 
 #include <stddef.h>
 
@@ -54,8 +56,23 @@ int * physx::Cct::CharacterControllerManager::getRenderBuffer()
   return 0;
 }
 
-void physx::Cct::CharacterControllerManager::setDebugRenderingFlags(_cg_tmpl_physx_PxFlags_physx_PxControllerDebugRenderFlag_Enum_unsigned_int)
+// ---- setDebugRenderingFlags @ 0x013fb7a4 ----
+// 原库: flags 字存 +0x10; flags 为 0 时若 +0xc 的 RenderBuffer 非空则调 D0 析构再清槽.
+void physx::Cct::CharacterControllerManager::setDebugRenderingFlags(_cg_tmpl_physx_PxFlags_physx_PxControllerDebugRenderFlag_Enum_unsigned_int flags)
 {
+  const unsigned int bits = *reinterpret_cast<const unsigned int*>(&flags);
+  *thAt<0x10, unsigned int>(this) = bits;
+  if (bits != 0u)
+  {
+    return;
+  }
+  unsigned int& slot = *thAt<0xc, unsigned int>(this);
+  physx::Cm::RenderBuffer* buffer = static_cast<physx::Cm::RenderBuffer*>(physx_rt::ptrSlotGet(slot));
+  if (buffer != nullptr)
+  {
+    buffer->~RenderBuffer();
+  }
+  slot = 0u;
 }
 
 // ---- getNbObstacleContexts @ 0x013f9c98 ----

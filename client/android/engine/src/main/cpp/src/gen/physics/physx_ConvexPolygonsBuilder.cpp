@@ -6,8 +6,8 @@ physx::ConvexPolygonsBuilder::ConvexPolygonsBuilder()
 {
 }
 
-// 原库: 委派 ConvexHullBuilder 构造, 然后把 +0x24 与 +0x28 两个指针槽清零.
 // ---- ConvexPolygonsBuilder @ 0x0119c26c ----
+// 落地: 原库委派 ConvexHullBuilder 构造 (非多态, 无 vptr), 再把 +0x24/+0x28 两个指针槽清零.
 physx::ConvexPolygonsBuilder::ConvexPolygonsBuilder(physx::Gu::ConvexHullData*, bool)
 {
   *reinterpret_cast<unsigned int*>((char*)this + 0x24) = 0u;

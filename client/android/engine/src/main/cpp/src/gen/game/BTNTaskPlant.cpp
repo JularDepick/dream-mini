@@ -20,8 +20,10 @@ undefined4 BTNTaskPlant::SetParam(_cg_tmpl_std_basic_string_char_std_char_traits
   return (undefined4)0;
 }
 
-void BTNTaskPlant::OnStart(BTNodeRunData const&)
+// ---- OnStart @ 00fc2a84
+void BTNTaskPlant::OnStart(BTNodeRunData const& arg1)
 {
+  BTNodeTask::OnStart(arg1);
 }
 
 void BTNTaskPlant::OnEnd()

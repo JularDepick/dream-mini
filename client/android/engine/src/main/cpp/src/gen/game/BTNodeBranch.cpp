@@ -2,12 +2,16 @@
 // class: BTNodeBranch
 #include "gen/game/BTNodeBranch.h"
 
+// ---- BTNodeBranch @ 00fbe8d8
 BTNodeBranch::BTNodeBranch()
 {
+  (*thAt<0x40, uint32_t>(this)) = 0;
 }
 
+// ---- ~BTNodeBranch @ 00fbe854
 BTNodeBranch::~BTNodeBranch()
 {
+  BTNodeLogic::~BTNodeLogic();
 }
 
 int BTNodeBranch::GetType() const
@@ -15,12 +19,21 @@ int BTNodeBranch::GetType() const
   return (int)0;
 }
 
-void BTNodeBranch::OnStart(BTNodeRunData const&)
+// ---- OnStart @ 00fbe8f4
+void BTNodeBranch::OnStart(BTNodeRunData const& arg1)
 {
+  BTNodeLogic::OnStart(arg1);
+  uintptr_t first = *thAt<0x34, uintptr_t>(this);
+  uintptr_t last = *thAt<0x38, uintptr_t>(this);
+  uint32_t uVar1 = (first == last) ? 0 : *(uint32_t *)first;
+  (*thAt<0x40, uint32_t>(this)) = uVar1;
 }
 
+// ---- OnEnd @ 00fbe908
 void BTNodeBranch::OnEnd()
 {
+  (*thAt<0x40, uint32_t>(this)) = 0;
+  BTNodeLogic::OnEnd();
 }
 
 // ---- MaxChildren @ 00fbe850

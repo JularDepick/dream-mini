@@ -10,8 +10,17 @@ Ogre::OGLHardwarePixelBufferManager::OGLHardwarePixelBufferManager(Ogre::OGLRend
 {
 }
 
+// ---- ~OGLHardwarePixelBufferManager @ 0x00f87008
+// 原库重写 vptr 后释放 +0x30 与 +0x24 两处指针, 再调基类析构.
 Ogre::OGLHardwarePixelBufferManager::~OGLHardwarePixelBufferManager()
 {
+  if (this->f0030_ptr != 0u) {
+    ::operator delete(reinterpret_cast<void*>(static_cast<uintptr_t>(this->f0030_ptr)));
+  }
+  if (this->f0024_ptr != 0u) {
+    ::operator delete(reinterpret_cast<void*>(static_cast<uintptr_t>(this->f0024_ptr)));
+  }
+  Ogre::HardwarePixelBufferManager::~HardwarePixelBufferManager();
 }
 
 void Ogre::OGLHardwarePixelBufferManager::newPixelBufferPool(Ogre::HardwareBufferUsage, Ogre::TextureDesc const&)

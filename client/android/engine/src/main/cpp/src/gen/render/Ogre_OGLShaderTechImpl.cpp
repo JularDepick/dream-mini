@@ -4,8 +4,9 @@
 #include "gen/render/Ogre_OGLShaderProgram.h"
 #include "gen/render/render_ptr_slot.h"
 
+// ---- OGLShaderTechImpl @ 0x00f88850
+// 原库调基类 ShaderTechImpl 构造后重写 vptr; 宿主侧基类构造自动完成, vptr 由语言负责.
 Ogre::OGLShaderTechImpl::OGLShaderTechImpl()
-
 {
 }
 

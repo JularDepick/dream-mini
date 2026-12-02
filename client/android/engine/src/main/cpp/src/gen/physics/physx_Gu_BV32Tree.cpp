@@ -8,7 +8,7 @@
 
 #include <cstddef>
 
-// ---- BV32Tree @ 0x015682b8 (40 字节)
+// ---- BV32Tree @ 0x015682b8
 physx::Gu::BV32Tree::BV32Tree()
 {
   f0004_u32 = 0;
@@ -32,8 +32,11 @@ physx::Gu::BV32Tree::BV32Tree(physx::Gu::SourceMesh*, physx::PxBounds3 const&)
 {
 }
 
+// ---- ~BV32Tree @ 0x01568280 ----
+// 落地: 原库仅调用具名 release().
 physx::Gu::BV32Tree::~BV32Tree()
 {
+  release();
 }
 
 void physx::Gu::BV32Tree::calculateLeafNode(physx::Gu::BV32Data&)

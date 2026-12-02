@@ -2,12 +2,17 @@
 // class: BTNodeSelector
 #include "gen/game/BTNodeSelector.h"
 
+// ---- BTNodeSelector @ 00fbf240
 BTNodeSelector::BTNodeSelector()
 {
+  /* BTNodeLogic::BTNodeLogic() 由 C++ 构造链隐式调用; 原生体仅写虚表槽 (+0x00), 按规则跳过. */
+  f0044_u32 = 1;
 }
 
+// ---- ~BTNodeSelector @ 00fbf1a0
 BTNodeSelector::~BTNodeSelector()
 {
+  /* BTNodeLogic::~BTNodeLogic() 由 C++ 析构链隐式调用; 原生体仅写虚表槽 (+0x00), 按规则跳过. */
 }
 
 int BTNodeSelector::GetType() const
@@ -15,12 +20,17 @@ int BTNodeSelector::GetType() const
   return (int)0;
 }
 
-void BTNodeSelector::OnStart(BTNodeRunData const&)
+// ---- OnStart @ 00fbf260
+void BTNodeSelector::OnStart(BTNodeRunData const& pData)
 {
+  BTNodeLogic::OnStart(pData);
+  BTNodeLogic::FirstChild();
 }
 
+// ---- OnEnd @ 00fbf270
 void BTNodeSelector::OnEnd()
 {
+  BTNodeLogic::OnEnd();
 }
 
 undefined4 BTNodeSelector::RunActive(BTNodeRunData const&)

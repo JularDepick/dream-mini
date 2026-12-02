@@ -10,8 +10,12 @@ ActorChaosBall::ActorChaosBall(ActorLiving*, Ogre::Vector3 const&, int)
 {
 }
 
+// ---- ~ActorChaosBall @ 0x00cf13d4 ----
 ActorChaosBall::~ActorChaosBall()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ActorFireBall::~ActorFireBall();
+  return;
 }
 
 void ActorChaosBall::save(flatbuffers::FlatBufferBuilder&)

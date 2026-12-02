@@ -2,14 +2,25 @@
 // class: Ogre::OSThread
 #include "gen/render/Ogre_OSThread.h"
 
-Ogre::OSThread::OSThread()
+#include <new>
+#include "gen/render/Ogre_OSEvent.h"
 
+// ---- OSThread @ 0x00e9c680
+// 原库重写 vptr, 清 +4 与 +0x14, 在 +2 构造 OSEvent(0,0,this_vptr,param_4).
+// 宿主侧 vptr 由语言负责; OSEvent 子对象 placement-new 到 +2.
+Ogre::OSThread::OSThread()
 {
+  this->f0004_u32 = 0u;
+  new (reinterpret_cast<unsigned char*>(this) + 2) Ogre::OSEvent();
+  this->f0014_u32 = 0u;
 }
 
+// ---- ~OSThread @ 0x00e9c72c
+// 原库重写 vptr, 调 shutdown(), 再析构 +2 的 OSEvent 子对象.
 Ogre::OSThread::~OSThread()
-
 {
+  this->shutdown();
+  reinterpret_cast<Ogre::OSEvent*>(reinterpret_cast<unsigned char*>(this) + 2)->~OSEvent();
 }
 
 // ---- getDefaultWaitTime @ 0084a4a8

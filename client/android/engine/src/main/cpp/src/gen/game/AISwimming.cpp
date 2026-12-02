@@ -25,8 +25,17 @@ undefined4 AISwimming::willRun()
   return (undefined4)0;
 }
 
+// ---- update @ 0x006bb4f0 ----
 void AISwimming::update()
 {
+  // 原库两个 func_0x00a379dc / func_0x00a37b9c 未定名, 跳过其调用;
+  // 落地 this+8 的 ClientMob 指针读(原库传给具名 jumpOnce).
+  uintptr_t uVar1 = (uintptr_t)f0008_u32;
+  if (uVar1 != 0) {
+    // jumpOnce 入口在生成头无声明, 未定名调用按规则跳过.
+    return;
+  }
+  return;
 }
 
 // ---- getMotionType @ 006bb4cc

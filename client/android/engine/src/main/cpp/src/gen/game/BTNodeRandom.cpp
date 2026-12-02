@@ -3,12 +3,25 @@
 #include "gen/game/BTNodeRandom.h"
 #include "gen/game/_rebuild32.h"
 
+// ---- BTNodeRandom @ 00fbee0c
 BTNodeRandom::BTNodeRandom()
 {
+  /* BTNodeLogic::BTNodeLogic() 由 C++ 构造链隐式调用. */
+  f0048_u32 = 100;
+  f004c_u32 = 0;
+  rbSetPtrSlot(f0050_ptr, 0);
+  rbSetPtrSlot(f0054_ptr, 0);
+  f0058_u32 = 0;
 }
 
+// ---- ~BTNodeRandom @ 00fbedd0
 BTNodeRandom::~BTNodeRandom()
 {
+  if (f0050_ptr != 0)
+  {
+    delete (void *)rbGetPtrSlot(f0050_ptr);
+  }
+  /* BTNodeLogic::~BTNodeLogic() 由 C++ 析构链隐式调用. */
 }
 
 int BTNodeRandom::GetType() const
@@ -21,12 +34,22 @@ undefined4 BTNodeRandom::SetParam(_cg_tmpl_std_basic_string_char_std_char_traits
   return (undefined4)0;
 }
 
-void BTNodeRandom::OnStart(BTNodeRunData const&)
+// ---- OnStart @ 00fbf128
+void BTNodeRandom::OnStart(BTNodeRunData const& pData)
 {
+  UpdateTotalWeight();
+  BTNodeLogic::OnStart(pData);
+  int iVar1 = RandomIdxByWeight();
+  if (iVar1 >= 0)
+  {
+    SetChild(iVar1);
+  }
 }
 
+// ---- OnEnd @ 00fbf14c
 void BTNodeRandom::OnEnd()
 {
+  BTNodeLogic::OnEnd();
 }
 
 undefined4 BTNodeRandom::AddChild(BTNodeBase*)
@@ -86,12 +109,28 @@ void BTNodeRandom::RemoveWeight(unsigned int)
 {
 }
 
-void BTNodeRandom::SetWeight(unsigned int, int)
+// ---- SetWeight @ 00fbef2c
+void BTNodeRandom::SetWeight(unsigned int uIndex, int iWeight)
 {
+  uint32_t uCount = (uint32_t)(((int32_t)f0054_ptr - (int32_t)f0050_ptr) >> 2);
+  if (uIndex < uCount)
+  {
+    int32_t *pWeights = (int32_t *)rbGetPtrSlot(f0050_ptr);
+    pWeights[uIndex] = iWeight;
+  }
+  else
+  {
+    AddWeight(uIndex, iWeight);
+  }
 }
 
+// ---- UpdateTotalWeight @ 00fbee98
 void BTNodeRandom::UpdateTotalWeight()
 {
+  if (f004c_u32 == 0)
+  {
+    f004c_u32 = (uint32_t)CalcTotalWeight();
+  }
 }
 
 unsigned int BTNodeRandom::ms_paramkey_defWeight = 0;

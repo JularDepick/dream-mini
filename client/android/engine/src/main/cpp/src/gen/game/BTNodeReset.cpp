@@ -2,12 +2,16 @@
 // class: BTNodeReset
 #include "gen/game/BTNodeReset.h"
 
+// ---- BTNodeReset @ 00fbf770
 BTNodeReset::BTNodeReset()
 {
+  /* BTNodeTask::BTNodeTask() 由 C++ 构造链隐式调用; 原生体仅写虚表槽 (+0x00), 按规则跳过. */
 }
 
+// ---- ~BTNodeReset @ 00fbf728
 BTNodeReset::~BTNodeReset()
 {
+  /* BTNodeTask::~BTNodeTask() 由 C++ 析构链隐式调用; 原生体仅写虚表槽 (+0x00), 按规则跳过. */
 }
 
 int BTNodeReset::GetType() const

@@ -7,7 +7,7 @@ JointTRevoluteLocoMotion::JointTRevoluteLocoMotion()
 }
 
 // ---- JointTRevoluteLocoMotion @ 0x00e45d14
-// 原库委派 JointRevolute 构造后写本类 vptr (编译器生成).
+// 跳过: 原库仅委派 JointRevolute 构造 + 写本类 vptr (编译器生成), 无具名字段访问, 按规则不落地.
 JointTRevoluteLocoMotion::JointTRevoluteLocoMotion(VehicleJoint* joint) : JointRevoluteLocoMotion(joint)
 {
 }

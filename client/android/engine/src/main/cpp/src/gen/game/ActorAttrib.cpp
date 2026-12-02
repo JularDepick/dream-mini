@@ -90,8 +90,21 @@ void ActorAttrib::setMaxHP(float)
 {
 }
 
-void ActorAttrib::setSpeedAtt(int, float)
+// ---- setSpeedAtt @ 0x00cc1044 ----
+void ActorAttrib::setSpeedAtt(int p1, float p2)
 {
+  if (p1 < 5) {
+    // 原库 (param_2 + 10) * 4 落在 f0028_u32 起的 5 槽数组.
+    uint32_t *slot = &f0028_u32 + (uint32_t)p1;
+    *slot = rb_fb(p2);
+    if (f0004_ptr != 0) {
+      typedef void (*RefreshFn)(uintptr_t);
+      uintptr_t uVar1 = rbGetPtrSlot(f0004_ptr);
+      RefreshFn pfn = (RefreshFn)(*(uintptr_t *)(*(uintptr_t *)uVar1 + 0xd0));
+      pfn(uVar1);
+    }
+  }
+  return;
 }
 
 unsigned char ActorAttrib::m_DisplayHurtNumber = 0;

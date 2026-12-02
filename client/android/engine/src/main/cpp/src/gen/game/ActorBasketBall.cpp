@@ -2,6 +2,9 @@
 // class: ActorBasketBall
 #include "gen/game/ActorBasketBall.h"
 #include "gen/game/BasketBallLocoMotion.h"
+#include "gen/game/_rebuild32.h"
+#include "gen/render/Ogre_FixedString.h"
+#include "gen/render/Ogre_Entity.h"
 
 ActorBasketBall::ActorBasketBall()
 {
@@ -112,8 +115,16 @@ void ActorBasketBall::playBodyEffect(char const*, bool)
 {
 }
 
-void ActorBasketBall::stopBodyEffect(char const*, bool)
+// ---- stopBodyEffect @ 0x00cccc48 ----
+void ActorBasketBall::stopBodyEffect(char const* p1, bool)
 {
+  uintptr_t uVar1 = rbGetPtrSlot(f01b8_ptr);
+  if (uVar1 != 0) {
+    Ogre::FixedString *pStr = (Ogre::FixedString *)(uintptr_t)Ogre::FixedString::insert(p1, -1);
+    reinterpret_cast<Ogre::Entity *>(uVar1)->stopMotion(*pStr);
+    Ogre::FixedString::release((char *)pStr);
+  }
+  return;
 }
 
 // ---- getObjType @ 00ccca20
@@ -185,8 +196,17 @@ void ActorBasketBall::isPhysics()
 {
 }
 
+// ---- playDribbleMotion @ 0x00ccd9d4 ----
 void ActorBasketBall::playDribbleMotion()
 {
+  uintptr_t uVar1 = rbGetPtrSlot(f01b8_ptr);
+  if ((uVar1 != 0) && (f01d8_u8 != 0)) {
+    Ogre::Entity *pEntity = reinterpret_cast<Ogre::Entity *>(uVar1);
+    if (pEntity->hasAnimPlaying((int)f01d8_u8) == 0) {
+      pEntity->playAnim(0, -1);
+    }
+  }
+  return;
 }
 
 void ActorBasketBall::playSoundByPhysCollision()
@@ -201,8 +221,17 @@ void ActorBasketBall::playedByPlayerWithoutBall(int, float, ClientActor*)
 {
 }
 
+// ---- stopDribbleMotion @ 0x00ccda08 ----
 void ActorBasketBall::stopDribbleMotion()
 {
+  uintptr_t uVar1 = rbGetPtrSlot(f01b8_ptr);
+  if (uVar1 != 0) {
+    Ogre::Entity *pEntity = reinterpret_cast<Ogre::Entity *>(uVar1);
+    if (pEntity->hasAnimPlaying(0) != 0) {
+      pEntity->stopAnim(0);
+    }
+  }
+  return;
 }
 
 void ActorBasketBall::tryAimTarget(PlayerControl*)

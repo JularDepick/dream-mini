@@ -37,6 +37,8 @@ void physx::Dy::SetupDescsTask::release()
 {
 }
 
+// ---- runInternal @ 0x0134be68 ----
+// 跳过: 原库先调 DynamicsTGSContext::setupDescs, 7 个实参来自无具名字段的 +0x1c..+0x34 槽, 无法映射到具名类型引用, 按规则不落地.
 void physx::Dy::SetupDescsTask::runInternal()
 {
 }

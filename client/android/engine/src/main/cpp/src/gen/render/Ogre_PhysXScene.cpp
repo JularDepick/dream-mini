@@ -132,8 +132,11 @@ void Ogre::PhysXScene::DebugRender(Ogre::DebugRenderer*)
 {
 }
 
-void Ogre::PhysXScene::DebugVehicle(unsigned int, unsigned int, Ogre::UIRenderer*, void* const&, Ogre::DebugRenderer*)
+// ---- DebugVehicle @ 0x00b20f58
+// 原库把 +0x78 的 VehicleArticulationManager 子对象连同 5 个实参转给 debugRender.
+void Ogre::PhysXScene::DebugVehicle(unsigned int flags, unsigned int mode, Ogre::UIRenderer* uiRenderer, void* const& data, Ogre::DebugRenderer* debugRenderer)
 {
+  (thAt<0x78, Ogre::VehicleArticulationManager>(this))->debugRender(flags, mode, uiRenderer, data, debugRenderer);
 }
 
 undefined4 Ogre::PhysXScene::DeleteArticulationJoint(Ogre::ArticulationJoint*)

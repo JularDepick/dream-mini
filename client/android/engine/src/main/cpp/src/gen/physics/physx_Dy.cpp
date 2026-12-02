@@ -197,10 +197,15 @@ void physx::Dy::createFinalizeSolverContacts4Coulomb(physx::PxsContactManagerOut
 {
 }
 
+// ---- createFinalizeSolverContacts4Coulomb1D @ 0x0133a4f4 ----
+// 跳过: 原库仅转调 createFinalizeSolverContacts4Coulomb, 但末参 PxFrictionType 常量未定名
+// (反编译未给出实参, 类型定义是占位), 按规则不落地.
 void physx::Dy::createFinalizeSolverContacts4Coulomb1D(physx::PxsContactManagerOutput**, _cg_ns_physx_Dy_ThreadContext&, physx::PxSolverContactDesc*, float, float, float, float, float, physx::PxConstraintAllocator&)
 {
 }
 
+// ---- createFinalizeSolverContacts4Coulomb2D @ 0x0133a538 ----
+// 跳过: 原库仅转调具名函数, 但 末参 PxFrictionType 常量未定名 (反编译未给出实参, 类型定义是占位), 按规则不落地.
 void physx::Dy::createFinalizeSolverContacts4Coulomb2D(physx::PxsContactManagerOutput**, _cg_ns_physx_Dy_ThreadContext&, physx::PxSolverContactDesc*, float, float, float, float, float, physx::PxConstraintAllocator&)
 {
 }
@@ -217,10 +222,14 @@ void physx::Dy::createFinalizeSolverContactsCoulomb(physx::PxSolverContactDesc&,
 {
 }
 
+// ---- createFinalizeSolverContactsCoulomb1D @ 0x012511ac ----
+// 跳过: 原库仅转调具名函数, 但 末参 PxFrictionType 常量未定名 (反编译未给出实参, 类型定义是占位), 按规则不落地.
 void physx::Dy::createFinalizeSolverContactsCoulomb1D(physx::PxSolverContactDesc&, physx::PxsContactManagerOutput&, _cg_ns_physx_Dy_ThreadContext&, float, float, float, float, float, physx::PxConstraintAllocator&, physx::Cm::SpatialVectorF*)
 {
 }
 
+// ---- createFinalizeSolverContactsCoulomb2D @ 0x012511f8 ----
+// 跳过: 原库仅转调具名函数, 但 末参 PxFrictionType 常量未定名 (反编译未给出实参, 类型定义是占位), 按规则不落地.
 void physx::Dy::createFinalizeSolverContactsCoulomb2D(physx::PxSolverContactDesc&, physx::PxsContactManagerOutput&, _cg_ns_physx_Dy_ThreadContext&, float, float, float, float, float, physx::PxConstraintAllocator&, physx::Cm::SpatialVectorF*)
 {
 }

@@ -192,6 +192,8 @@ void physx::Ext::FixedJoint::Joint_vt43()
 {
 }
 
+// ---- exportExtraData @ 0x014233e4 ----
+// 跳过: 原库对 PxSerializationContext 有 3 次未定名虚调用 (vtable +0xc/+8/+0x10, 含 jumptable 告警), 按规则不落地.
 void physx::Ext::FixedJoint::exportExtraData(physx::PxSerializationContext&)
 {
 }

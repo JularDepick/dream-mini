@@ -6,8 +6,14 @@ ActorDragonMount::ActorDragonMount()
 {
 }
 
+// ---- ~ActorDragonMount @ 0x00cebb00 ----
 ActorDragonMount::~ActorDragonMount()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  // 原库 iVar1 取虚表基址, f02cc_u32 写回 iVar1 + 0x344; 无具名基址, 以 0x344 常量落地.
+  f02cc_u32 = 0x344U;
+  ActorHorse::~ActorHorse();
+  return;
 }
 
 void ActorDragonMount::save(flatbuffers::FlatBufferBuilder&)
@@ -98,8 +104,13 @@ void ActorDragonMount::playAttackSound()
 {
 }
 
-void ActorDragonMount::setSkillCD(int, float)
+// ---- setSkillCD @ 0x00cebf24 ----
+void ActorDragonMount::setSkillCD(int, float arg2)
 {
+  if (arg2 == 0.0f) {
+    (*thAt<0x41c, float>(this)) = arg2;
+  }
+  return;
 }
 
 void ActorDragonMount_subvt1::index2Grid(int)

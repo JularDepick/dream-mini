@@ -2,8 +2,15 @@
 // class: physx::Gu::BV4Tree
 #include "gen/physics/physx_Gu_BV4Tree.h"
 
+// ---- BV4Tree @ 0x0153fb10 ----
+// 落地: 原库把 +0x04/+0x08/+0x0c/+0x10 四个字槽清零后调 reset(); 本类非多态, 用裸偏移.
 physx::Gu::BV4Tree::BV4Tree()
 {
+  *reinterpret_cast<unsigned int*>((char*)this + 0x04) = 0u;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x08) = 0u;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x0c) = 0u;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x10) = 0u;
+  reset();
 }
 
 physx::Gu::BV4Tree::BV4Tree(physx::PxEMPTY)
@@ -14,10 +21,15 @@ physx::Gu::BV4Tree::BV4Tree(physx::Gu::SourceMesh*, physx::PxBounds3 const&)
 {
 }
 
+// ---- ~BV4Tree @ 0x0153fb84 ----
+// 落地: 原库仅调用具名 release().
 physx::Gu::BV4Tree::~BV4Tree()
 {
+  release();
 }
 
+// ---- exportExtraData @ 0x0153fd70 ----
+// 跳过: 原库对 PxSerializationContext 有 2 次未定名虚调用 (vtable +0xc/+8, 含 jumptable 告警), 按规则不落地.
 void physx::Gu::BV4Tree::exportExtraData(physx::PxSerializationContext&)
 {
 }

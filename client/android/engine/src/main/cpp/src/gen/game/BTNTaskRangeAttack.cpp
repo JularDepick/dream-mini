@@ -24,8 +24,13 @@ void BTNTaskRangeAttack::OnStart(BTNodeRunData const&)
 {
 }
 
+// ---- OnEnd @ 00fc32f0
 void BTNTaskRangeAttack::OnEnd()
 {
+  (*thAt<0x70, uint32_t>(this)) = 0xffffffff;
+  (*thAt<0x3c, uint32_t>(this)) = 0;
+  (*thAt<0x80, uint32_t>(this)) = 0;
+  BTNodeTask::OnEnd();
 }
 
 bool BTNTaskRangeAttack::ActivateCondition(BTNodeRunData const&)

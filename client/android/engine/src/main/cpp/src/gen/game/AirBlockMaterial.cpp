@@ -6,8 +6,12 @@ AirBlockMaterial::AirBlockMaterial()
 {
 }
 
+// ---- ~AirBlockMaterial @ 0x006c5194 ----
 AirBlockMaterial::~AirBlockMaterial()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在析构入口自行布置 vptr, 此处按语义保留槽值.
+  BlockMaterial::~BlockMaterial();
+  return;
 }
 
 int AirBlockMaterial::getClassName() const

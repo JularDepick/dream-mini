@@ -10,13 +10,13 @@ InsertCustomMotionBGTask::InsertCustomMotionBGTask()
 }
 
 // ---- InsertCustomMotionBGTask @ 0x00fab33c
-// 原库: vptr 写(编译器生成) + 参存 +0xc, new CustomMotion 存 +0x4, +0x10 单字节清零.
+// 原库: vptr 写(编译器生成) + keyframes 指针存 +0x8, new CustomMotion(0x34) 存 +0x4, +0x10 单字节清零.
 InsertCustomMotionBGTask::InsertCustomMotionBGTask(_cg_tmpl_std_vector_LoadedBoneKeyframes_std_allocator_LoadedBoneKeyframes keyframes)
 {
-  f000c_u32 = 0u;
-  f0004_u32 = 0u;
+  *thAt<0x8, uintptr_t>(this) = reinterpret_cast<uintptr_t>(&keyframes);
+  CustomMotion* motion = new CustomMotion();
+  *thAt<0x4, uintptr_t>(this) = reinterpret_cast<uintptr_t>(motion);
   *thAt<0x10, unsigned char>(this) = 0u;
-  (void)keyframes;
 }
 
 // ---- ~InsertCustomMotionBGTask @ 0x00fab0ec

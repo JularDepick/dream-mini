@@ -2,12 +2,16 @@
 // class: BTNodeSequence
 #include "gen/game/BTNodeSequence.h"
 
+// ---- BTNodeSequence @ 00fbf320
 BTNodeSequence::BTNodeSequence()
 {
+  /* BTNodeLogic::BTNodeLogic() 由 C++ 构造链隐式调用; 原生体仅写虚表槽 (+0x00), 按规则跳过. */
 }
 
+// ---- ~BTNodeSequence @ 00fbf284
 BTNodeSequence::~BTNodeSequence()
 {
+  /* BTNodeLogic::~BTNodeLogic() 由 C++ 析构链隐式调用; 原生体仅写虚表槽 (+0x00), 按规则跳过. */
 }
 
 int BTNodeSequence::GetType() const
@@ -15,12 +19,17 @@ int BTNodeSequence::GetType() const
   return (int)0;
 }
 
-void BTNodeSequence::OnStart(BTNodeRunData const&)
+// ---- OnStart @ 00fbf33c
+void BTNodeSequence::OnStart(BTNodeRunData const& pData)
 {
+  BTNodeLogic::OnStart(pData);
+  BTNodeLogic::FirstChild();
 }
 
+// ---- OnEnd @ 00fbf34c
 void BTNodeSequence::OnEnd()
 {
+  BTNodeLogic::OnEnd();
 }
 
 undefined4 BTNodeSequence::RunActive(BTNodeRunData const&)

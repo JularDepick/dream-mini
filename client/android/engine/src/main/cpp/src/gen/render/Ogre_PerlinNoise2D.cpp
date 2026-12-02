@@ -10,8 +10,16 @@ Ogre::PerlinNoise2D::PerlinNoise2D(int, int)
 {
 }
 
+// ---- ~PerlinNoise2D @ 0x00e58f90
+// 原库: +8 与 +0xc 两个指针非空则逐个 operator delete.
 Ogre::PerlinNoise2D::~PerlinNoise2D()
 {
+  if (this->f0008_u32 != 0u) {
+    ::operator delete(reinterpret_cast<void*>(static_cast<uintptr_t>(this->f0008_u32)));
+  }
+  if (this->f000c_u32 != 0u) {
+    ::operator delete(reinterpret_cast<void*>(static_cast<uintptr_t>(this->f000c_u32)));
+  }
 }
 
 void Ogre::PerlinNoise2D::SampleNoise(int, int, int, int, int)

@@ -66,6 +66,8 @@ void physx::Dy::FeatherstoneArticulation::unpackJointData(float const*, float*)
 {
 }
 
+// ---- initializeCommonData @ 0x0123b8c8 ----
+// 跳过: 原库 jcalc 末两参均为 param_4, 与具名签名 jcalc(ArticulationData&, bool) 的实参映射不确定, 按规则不落地.
 void physx::Dy::FeatherstoneArticulation::initializeCommonData()
 {
 }
@@ -210,6 +212,8 @@ undefined4 physx::Dy::FeatherstoneArticulation::getMotionAcceleration(unsigned i
   return (undefined4)0;
 }
 
+// ---- fillIndexedManager @ 0x01209804 ----
+// 跳过: 反编译有 4 个参数 (含 uint* 输出), 与重建侧 3 参签名 (uint, uint&, uchar&) 无法一一对应, 按规则不落地.
 void physx::Dy::FeatherstoneArticulation::fillIndexedManager(unsigned int, unsigned int&, unsigned char&)
 {
 }
@@ -421,8 +425,12 @@ void physx::Dy::FeatherstoneArticulation::getImpulseResponseW(unsigned int, phys
 {
 }
 
-void physx::Dy::FeatherstoneArticulation::getImpulseResponseWithJ(unsigned int, bool, physx::Dy::ArticulationData const&, physx::Cm::SpatialVectorF*, physx::Cm::SpatialVectorF const&, float*)
+// ---- getImpulseResponseWithJ @ 0x01217960 ----
+// 落地: 原库依次调 getZ(linkIndex, data, out, in) 与 getDeltaVWithDeltaJV(b, linkIndex, data, out, floats), 返回 this.
+void physx::Dy::FeatherstoneArticulation::getImpulseResponseWithJ(unsigned int linkIndex, bool b, physx::Dy::ArticulationData const& data, physx::Cm::SpatialVectorF* out, physx::Cm::SpatialVectorF const& in, float* floats)
 {
+  getZ(linkIndex, data, out, in);
+  getDeltaVWithDeltaJV(b, linkIndex, data, out, floats);
 }
 
 void physx::Dy::FeatherstoneArticulation::getImpulseSelfResponse(physx::Dy::ArticulationLink*, bool, physx::Cm::SpatialVectorF*, physx::Dy::ArticulationData const&, unsigned int, physx::Cm::SpatialVectorV const&, physx::Cm::SpatialVectorV&, unsigned int, physx::Cm::SpatialVectorV const&, physx::Cm::SpatialVectorV&)
@@ -515,10 +523,14 @@ void physx::Dy::FeatherstoneArticulation::setupInternalConstraintsRecursive(phys
 {
 }
 
+// ---- setupSolverConstraints @ 0x0122926c ----
+// 跳过: 原库含 __aeabi_fdiv 浮点除法内联调用, 实参含重复 param_4/param_5/param_6 等无法与具名签名一一对应, 按规则不落地.
 void physx::Dy::FeatherstoneArticulation::setupSolverConstraints(physx::Dy::ArticulationLink*, unsigned int, bool, physx::Dy::ArticulationData&, physx::Cm::SpatialVectorF*, unsigned int&)
 {
 }
 
+// ---- setupSolverConstraintsTGS @ 0x012292e8 ----
+// 跳过: 原库 setupInternalConstraints 传 10 个实参 (含全局 uRam01229358 与字节掩码), 与重建侧签名无法对应, 按规则不落地.
 void physx::Dy::FeatherstoneArticulation::setupSolverConstraintsTGS(physx::Dy::ArticulationSolverDesc const&, physx::PxcConstraintBlockStream&, physx::PxSolverConstraintDesc*, float, float, float, unsigned int&, physx::PxsConstraintBlockManager&, physx::Cm::SpatialVectorF*)
 {
 }

@@ -6,8 +6,10 @@ BTNodeInversion::BTNodeInversion()
 {
 }
 
+// ---- ~BTNodeInversion @ 00fbf53c
 BTNodeInversion::~BTNodeInversion()
 {
+  BTNodeSingle::~BTNodeSingle();
 }
 
 int BTNodeInversion::GetType() const

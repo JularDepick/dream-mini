@@ -2,14 +2,21 @@
 // class: Ogre::OGLHardwarePixelBuffer
 #include "gen/render/Ogre_OGLHardwarePixelBuffer.h"
 
+#include "gen/render/Ogre_OGLPixelBufferPool.h"
+
 Ogre::OGLHardwarePixelBuffer::OGLHardwarePixelBuffer()
 
 {
 }
 
+// ---- ~OGLHardwarePixelBuffer @ 0x00f87160
+// 原库重写 vptr 后取 +0xc 的池指针, 调 releasePixelBufferSysTexture(pool,this,1).
 Ogre::OGLHardwarePixelBuffer::~OGLHardwarePixelBuffer()
-
 {
+  if (this->f000c_u32 != 0u) {
+    reinterpret_cast<Ogre::OGLPixelBufferPool*>(static_cast<uintptr_t>(this->f000c_u32))
+        ->releasePixelBufferSysTexture(this, true);
+  }
 }
 
 // ---- getColorBit @ 00f86ec4

@@ -5,6 +5,7 @@
 #include <cstring>
 #include <cstdint>
 #include "gen/render/Ogre_Quaternion.h"
+#include "gen/render/Ogre_Vector3.h"
 #include "gen/render/Ogre_RuntimeClass.h"
 
 namespace {
@@ -42,9 +43,13 @@ void Ogre::Camera::update(unsigned int)
 {
 }
 
-void Ogre::Camera::canSeePointInWorld(Ogre::WorldPos const&)
-
+// ---- canSeePointInWorld @ 0x00ebc214
+// 原库: pointWorldToWindow_2(this,&x,&y,world,0) —— 把世界点投到窗口坐标, 深度位丢弃.
+void Ogre::Camera::canSeePointInWorld(Ogre::WorldPos const& world)
 {
+  float windowX = 0.0f;
+  float windowY = 0.0f;
+  this->pointWorldToWindow(windowX, windowY, world, 0);
 }
 
 void Ogre::Camera::copyMembers(Ogre::Camera*)
@@ -167,14 +172,36 @@ void Ogre::Camera::rotateCamera(float pitch, float yaw, float roll)
   this->invalidWorldCache();
 }
 
-void Ogre::Camera::rotateCameraLR(float)
-
+// ---- rotateCameraLR @ 0x00ebb6a0
+// 原库: getAxisY(&axis, this+0x14); rotate_2(this+0x14,&axis,angle).
+// getAxisY 是四元数 Y 轴列; 按反编译公式从 mQuat 四字算出该轴, 再让 mQuat 绕它旋转.
+void Ogre::Camera::rotateCameraLR(float angle)
 {
+  const float qx = this->mQuat.f0004_f32;
+  const float qy = this->mQuat.f0008_f32;
+  const float qz = this->mQuat.f000c_f32;
+  const float qw = reinterpret_cast<float const*>(&this->mQuat)[3];
+  Ogre::Vector3 axis;
+  axis.x = qx * qy * 2.0f - qw * qz * 2.0f;
+  axis.y = 1.0f - qx * qx * 2.0f - qz * qz * 2.0f;
+  axis.z = qy * qz * 2.0f + qw * qx * 2.0f;
+  this->mQuat.rotate(axis, angle);
 }
 
-void Ogre::Camera::rotateCameraUD(float)
-
+// ---- rotateCameraUD @ 0x00ebb6c4
+// 原库: getAxisX(&axis, this+0x14); rotate_2(this+0x14,&axis,angle).
+// getAxisX 是四元数 X 轴列; 按反编译公式从 mQuat 四字算出该轴, 再让 mQuat 绕它旋转.
+void Ogre::Camera::rotateCameraUD(float angle)
 {
+  const float qx = this->mQuat.f0004_f32;
+  const float qy = this->mQuat.f0008_f32;
+  const float qz = this->mQuat.f000c_f32;
+  const float qw = reinterpret_cast<float const*>(&this->mQuat)[3];
+  Ogre::Vector3 axis;
+  axis.x = 1.0f - qy * qy * 2.0f - qz * qz * 2.0f;
+  axis.y = qx * qy * 2.0f + qz * qw * 2.0f;
+  axis.z = qz * qx * 2.0f - qw * qy * 2.0f;
+  this->mQuat.rotate(axis, angle);
 }
 
 // ---- setCamera @ 0x00ebb6fc: 三个 32 位实参按位模式落 mSize, 再走 vt[17] invalidWorldCache

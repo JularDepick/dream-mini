@@ -6,8 +6,18 @@ ActorBoat::ActorBoat()
 {
 }
 
+// ---- ~ActorBoat @ 0x00cd26e8 ----
 ActorBoat::~ActorBoat()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  if (f01d8_ptr != 0) {
+    typedef void (*ReleaseFn)(uintptr_t);
+    uintptr_t uVar1 = (uintptr_t)f01d8_ptr;
+    ReleaseFn pfn = (ReleaseFn)(*(uintptr_t *)(*(uintptr_t *)uVar1 + 4));
+    pfn(uVar1);
+    f01d8_ptr = 0;
+  }
+  return;
 }
 
 void ActorBoat::save(flatbuffers::FlatBufferBuilder&)

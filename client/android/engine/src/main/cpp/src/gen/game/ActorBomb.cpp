@@ -12,8 +12,18 @@ ActorBomb::ActorBomb(WCoord const&, ClientActor*, int, BOMB_TYPE, int, int)
 {
 }
 
+// ---- ~ActorBomb @ 0x00ce40a4 ----
 ActorBomb::~ActorBomb()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  if (f01c8_ptr != 0) {
+    typedef void (*ReleaseFn)(uintptr_t);
+    uintptr_t uVar1 = (uintptr_t)f01c8_ptr;
+    ReleaseFn pfn = (ReleaseFn)(*(uintptr_t *)(*(uintptr_t *)uVar1 + 4));
+    pfn(uVar1);
+    f01c8_ptr = 0;
+  }
+  return;
 }
 
 void ActorBomb::save(flatbuffers::FlatBufferBuilder&)

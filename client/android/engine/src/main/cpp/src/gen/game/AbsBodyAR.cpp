@@ -307,8 +307,18 @@ void AbsBodyAR::setARMode(bool)
 {
 }
 
-void AbsBodyAR::setActorBody(ActorBody*)
+// ---- setActorBody @ 0x00fa74a4 ----
+void AbsBodyAR::setActorBody(ActorBody* p1)
 {
+  if (p1 != nullptr) {
+    f0178_u32 = (uint32_t)(uintptr_t)p1;
+    // 原库两处 onPostCreateActorBody 的第三个实参取未定义全局 uRam00fa74d4,
+    // 且首处多传一个 param_4; 具名 helper 只有 3 形参, 按真签名调用.
+    onPostCreateActorBody(p1, 0, 0);
+    onPostCreateActorBody(p1, 0, 0);
+    onPostGetActorBodyCache(p1);
+  }
+  return;
 }
 
 void AbsBodyAR::setAnimName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

@@ -2,12 +2,19 @@
 // class: AltarMaterial
 #include "gen/game/AltarMaterial.h"
 
-AltarMaterial::AltarMaterial()
+// ---- AltarMaterial @ 0x00d91b34 ----
+AltarMaterial::AltarMaterial() : ModelBlockMaterial()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在构造入口自行布置 vptr, 此处按语义保留槽值.
+  return;
 }
 
+// ---- ~AltarMaterial @ 0x00d919d0 ----
 AltarMaterial::~AltarMaterial()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在析构入口自行布置 vptr, 此处按语义保留槽值.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int AltarMaterial::getClassName() const

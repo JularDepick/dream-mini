@@ -947,6 +947,8 @@ void physx::Gu::sweepCapsule_MeshGeom_RTREE(physx::Gu::TriangleMesh const*, phys
 {
 }
 
+// ---- sweepConvex_MeshGeom_RTREE @ 0x01550dcc ----
+// 跳过: 原库调用 MeshRayCollider::collideOBB, 该符号在重建侧无具名声明, 按规则不落地.
 void physx::Gu::sweepConvex_MeshGeom_RTREE(physx::Gu::TriangleMesh const*, physx::Gu::Box const&, physx::PxVec3 const&, float, physx::Gu::SweepConvexMeshHitCallback&, bool)
 {
 }

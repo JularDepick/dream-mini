@@ -25,6 +25,8 @@ void physx::Cm::PtrTable::clear(physx::Cm::PtrTableStorageManager&)
 {
 }
 
+// ---- exportExtraData @ 0x0143eb24 ----
+// 跳过: count>=2 时对 PxSerializationContext 有两次未定名虚调用 (vtable +0xc/+8), 按规则不落地.
 void physx::Cm::PtrTable::exportExtraData(physx::PxSerializationContext&)
 {
 }

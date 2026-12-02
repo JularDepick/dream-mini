@@ -7,8 +7,12 @@ ActorChassis::ActorChassis()
 {
 }
 
+// ---- ~ActorChassis @ 0x00ce5fe8 ----
 ActorChassis::~ActorChassis()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ActorComponent::~ActorComponent();
+  return;
 }
 
 void ActorChassis::save(flatbuffers::FlatBufferBuilder&)

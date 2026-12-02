@@ -16,6 +16,7 @@ JointPrismaticLocoMotion::JointPrismaticLocoMotion(VehicleJoint* joint) : JointL
   *thAt<0x8, unsigned int>(this) = 0u;
   *thAt<0xc, unsigned int>(this) = 0u;
   *thAt<0x10, unsigned int>(this) = 0u;
+  *thAt<0x14, unsigned int>(this) = 0u;
   *thAt<0x30, unsigned int>(this) = 2u;
   *thAt<0x34, unsigned int>(this) = 0u;
   *thAt<0x38, unsigned int>(this) = 5u;

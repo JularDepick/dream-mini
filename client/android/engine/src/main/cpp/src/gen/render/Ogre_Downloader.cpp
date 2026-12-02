@@ -28,6 +28,8 @@ void Ogre::Downloader::AbortDownload()
   this->f0160_u8 = 1;
 }
 
+// ---- BlockDownload @ 0x00ec0b94
+// 原库: BlockDownload(url,file,0) —— 2 参重载转 3 参重载, 末位 0.
 void Ogre::Downloader::BlockDownload(char const* param_2, char const* param_3)
 {
   this->BlockDownload(param_2, param_3, 0);
@@ -96,8 +98,11 @@ int Ogre::Downloader::OnWrite(void*, unsigned int)
   return (int)0;
 }
 
-void Ogre::Downloader::ProgressFunction(void*, double, double, double, double)
+// ---- ProgressFunction @ 0x00ec0e44
+// 原库把栈上 4 个 double 原样转给 OnProgress(double,double,double,double); 首参 void* 不参与.
+void Ogre::Downloader::ProgressFunction(void*, double d1, double d2, double d3, double d4)
 {
+  this->OnProgress(d1, d2, d3, d4);
 }
 
 void Ogre::Downloader::SetDownloadMaxSpeed(long long)
