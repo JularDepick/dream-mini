@@ -73,7 +73,7 @@ void AnimOjbectMotion::StartObject(Ogre::Entity* entity)
   mState = 1;
 }
 
-// ---- EndObject @ 0x00eca710 / StopObject @ 0x00eca728: 停动作并置状态 2 ----
+// ---- EndObject @ 0x00eca710: 停动作并置状态 2 ----
 void AnimOjbectMotion::EndObject(Ogre::Entity* entity)
 {
 
@@ -81,7 +81,7 @@ void AnimOjbectMotion::EndObject(Ogre::Entity* entity)
   mState = 2;
 }
 
-// ---- StopObject @ 0x00eca728
+// ---- StopObject @ 0x00eca728: 停动作并置状态 2 ----
 void AnimOjbectMotion::StopObject(Ogre::Entity* entity)
 {
 
