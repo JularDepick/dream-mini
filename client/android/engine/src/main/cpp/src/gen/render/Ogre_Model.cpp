@@ -92,9 +92,10 @@ void Ogre::Model::AddAnimation(Ogre::FixedString&)
 }
 
 // ---- AddAnimation @ 0x00ed683c ----
+// 反编译: +0x118 的 ModelData 非空时委派 addAnimation(res,0,0x118,param_4);
+// 重建侧 addAnimation 只接 (AnimationData*, bool), 末两参无具名对应, 按既有口径传 false.
 void Ogre::Model::AddAnimation(Ogre::Resource* resource)
 {
-  // 原库取 +0x118 的 ModelData, 非空则委派 addAnimation.
   uint32_t data = *reinterpret_cast<uint32_t*>(reinterpret_cast<unsigned char*>(this) + 0x118);
   if (data != 0) {
     reinterpret_cast<Ogre::ModelData*>(static_cast<uintptr_t>(data))->addAnimation(reinterpret_cast<Ogre::AnimationData*>(resource), false);

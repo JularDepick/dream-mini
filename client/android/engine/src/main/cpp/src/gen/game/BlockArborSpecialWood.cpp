@@ -6,8 +6,10 @@ BlockArborSpecialWood::BlockArborSpecialWood()
 {
 }
 
+// ---- ~BlockArborSpecialWood @ 0x00d91be8 ----
 BlockArborSpecialWood::~BlockArborSpecialWood()
 {
+  // 原库仅写虚表指针 (this+0x0), 位于 vptr 区, 跳过.
 }
 
 int BlockArborSpecialWood::getClassName() const
@@ -33,8 +35,10 @@ void BlockArborSpecialWood::onBlockRemoved(World*, WCoord const&, int, int)
 {
 }
 
+// ---- newObject @ 0x006c3d18 ----
 int * BlockArborSpecialWood::newObject()
 {
+  // 原库经未定名分配函数 func_0x00a37a0c 与未定名虚表全局构造对象, 跳过整个函数.
   return 0;
 }
 

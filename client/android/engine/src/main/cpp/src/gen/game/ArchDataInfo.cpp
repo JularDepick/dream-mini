@@ -6,8 +6,14 @@ ArchDataInfo::ArchDataInfo()
 {
 }
 
-ArchDataInfo::ArchDataInfo(jsonxx::Object&)
+// ---- ArchDataInfo @ 0x00a614e0 ----
+ArchDataInfo::ArchDataInfo(jsonxx::Object& arg1)
 {
+  uint32_t iVar1 = (uint32_t)(uintptr_t)&arg1 + 0xcU;
+  (*(uint32_t *)((char *)this + 0x8)) = iVar1;
+  (*(uint32_t *)((char *)this + 0x18)) = iVar1;
+  resetByJson(arg1);
+  return;
 }
 
 void ArchDataInfo::getInfoJson(jsonxx::Object&)

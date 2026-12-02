@@ -60,6 +60,9 @@ bool Ogre::RFontCommonImpl::Init(Ogre::UIRenderer*, int, int, char const*, unsig
 
 
 
+// ---- destroyFontCache @ 0x01034728 ----
+// 反编译: 读全局 iRam01034744+0x1034730 处的 FontCacheTexture*, 非空则析构并 delete;
+// 该全局在重建侧没有具名声明, 整个函数跳过.
 void Ogre::RFontCommonImpl::destroyFontCache()
 {
 }

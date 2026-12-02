@@ -27,6 +27,8 @@ physx::NpArticulationJointReducedCoordinate::NpArticulationJointReducedCoordinat
 {
 }
 
+// ---- ~NpArticulationJointReducedCoordinate @ 0x0139ba0c ----
+// 跳过: 原库仅 vptr 写(编译器生成) + 委派具名 ArticulationJointCore 析构, 无具名字段访存.
 physx::NpArticulationJointReducedCoordinate::~NpArticulationJointReducedCoordinate()
 {
 }

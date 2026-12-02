@@ -8,6 +8,9 @@ Ogre::PostEffect::PostEffect()
 {
 }
 
+// ---- ~PostEffect @ 0x00eb0a60 ----
+// 反编译: +0x00 vptr 写 (跳过区); 原库释放 param_1[1] 处的 FixedString.
+// 重建侧该字段为 FixedString 对象而非裸指针, 无具名 release 入口, 整个函数跳过.
 Ogre::PostEffect::~PostEffect()
 
 {

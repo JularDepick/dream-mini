@@ -82,6 +82,8 @@ undefined4 Ogre::OGLPixelBufferPool::onResetDevice()
   return (undefined4)0;
 }
 
+// ---- releasePixelBufferSysTexture @ 0x00f87138 ----
+// 反编译: +0x14 sys texture 非空且 bool 真时调 func_0x00642fa0(未定名), 整个函数跳过.
 void Ogre::OGLPixelBufferPool::releasePixelBufferSysTexture(Ogre::OGLHardwarePixelBuffer*, bool)
 
 {

@@ -48,7 +48,7 @@ Ogre::RigidDynamicActor::RigidDynamicActor()
 }
 
 // ---- RigidDynamicActor @ 0x00b1b590 ----
-// 反编译: 先转调 RigidBaseActor(PxRigidActor*, PxMaterial*) @ 0xb1a9fc, 再回写本类 vptr.
+// 反编译: 先转调 RigidBaseActor(PxRigidActor*, PxMaterial*) @ 0xb1a9fc, 再回写本类 vptr (跳过区).
 Ogre::RigidDynamicActor::RigidDynamicActor(physx::PxRigidActor* actor, physx::PxMaterial* material)
   : Ogre::RigidBaseActor(actor, material)
 {

@@ -6,6 +6,9 @@ Ogre::ReachabilityManager::ReachabilityManager()
 {
 }
 
+// ---- ~ReachabilityManager @ 0x00b02e24 ----
+// 反编译: +0x00 vptr 写 (跳过区), +0x08 赋值, LockSection::~LockSection(+0x14),
+// 末段 delete() 无操作数(未定名全局对象), 整个函数跳过.
 Ogre::ReachabilityManager::~ReachabilityManager()
 {
 }

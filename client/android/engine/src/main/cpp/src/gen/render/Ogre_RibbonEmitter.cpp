@@ -52,8 +52,15 @@ void Ogre::RibbonEmitter::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const
 
 
 
-void Ogre::RibbonEmitter::getRenderPassRequired(Ogre::RenderPassDesc&)
+// ---- getRenderPassRequired @ 0x01038054 ----
+// 反编译: +0x118 指向的对象 +0x2c 字节非零则给 *param_2 置 0x20.
+void Ogre::RibbonEmitter::getRenderPassRequired(Ogre::RenderPassDesc& desc)
 {
+  const unsigned char* data =
+      reinterpret_cast<const unsigned char*>(static_cast<uintptr_t>(f0118_u32));
+  if (data[0x2c] != 0) {
+    *reinterpret_cast<unsigned int*>(&desc) |= 0x20u;
+  }
 }
 
 

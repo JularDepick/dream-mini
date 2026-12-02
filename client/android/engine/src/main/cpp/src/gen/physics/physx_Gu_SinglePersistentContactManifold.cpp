@@ -14,6 +14,9 @@ void physx::Gu::SinglePersistentContactManifold::addBatchManifoldContactsConvex(
 {
 }
 
+// ---- addBatchManifoldContactsSphere @ 0x015d5764 ----
+// 跳过: 反编译只恢复出 2/4 个参数, reduceBatchContactsSphere() 调用实参未定名,
+// 参数到 patch 的映射无法确定, 按规则整函数跳过.
 void physx::Gu::SinglePersistentContactManifold::addBatchManifoldContactsSphere(physx::Gu::MeshPersistentContact const*, unsigned int, physx::Gu::PCMContactPatch&, physx::shdfnd::aos::FloatV const&)
 {
 }

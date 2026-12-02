@@ -55,6 +55,7 @@ void Ogre::Entity::enableUVMask(bool mask, bool buildFont)
 }
 
 // ---- setLiuGuangTexture @ 0x00ec0fd4 ----
+// 反编译: +0x184 的 Model* 非空则经 vt[9] 委派 (原库取 vptr 后调 +0x24, 即 rebuild 的 vt[9]).
 void Ogre::Entity::setLiuGuangTexture(Ogre::TextureData* texture)
 {
   Ogre::Model* model = Ogre::RenderSlot::Ptr<Ogre::Model>(this, 0x184, this->mModelSlot);

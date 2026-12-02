@@ -6,8 +6,10 @@ BlockBamboo::BlockBamboo()
 {
 }
 
+// ---- ~BlockBamboo @ 0x00d92608 ----
 BlockBamboo::~BlockBamboo()
 {
+  // 原库仅写虚表指针 (this+0x0), 位于 vptr 区, 跳过.
 }
 
 int BlockBamboo::getClassName() const
@@ -28,8 +30,10 @@ void BlockBamboo::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
+// ---- newObject @ 0x006c3808 ----
 int * BlockBamboo::newObject()
 {
+  // 原库经未定名分配函数 func_0x00a37a0c 与未定名虚表全局构造对象, 跳过整个函数.
   return 0;
 }
 

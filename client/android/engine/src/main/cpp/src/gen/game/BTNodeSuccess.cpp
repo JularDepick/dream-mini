@@ -2,12 +2,16 @@
 // class: BTNodeSuccess
 #include "gen/game/BTNodeSuccess.h"
 
+// ---- BTNodeSuccess @ 0x00fbf6f0 ----
 BTNodeSuccess::BTNodeSuccess()
 {
+  /* BTNodeSingle::BTNodeSingle() 由 C++ 构造链隐式调用; 原生体仅写虚表槽 (+0x00), 按规则跳过. */
 }
 
+// ---- ~BTNodeSuccess @ 0x00fbf6c0 ----
 BTNodeSuccess::~BTNodeSuccess()
 {
+  /* BTNodeSingle::~BTNodeSingle() 由 C++ 析构链隐式调用; 原生体仅写虚表槽 (+0x00), 按规则跳过. */
 }
 
 int BTNodeSuccess::GetType() const

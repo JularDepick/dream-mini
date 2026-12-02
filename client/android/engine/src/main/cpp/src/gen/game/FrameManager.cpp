@@ -1420,8 +1420,26 @@ void FrameManager::GetUIClientFrame()
 }
 
 // ---- HandleMouseInOutByCapture @ 00f1c4f8
-void FrameManager::HandleMouseInOutByCapture(Frame*, int)
+void FrameManager::HandleMouseInOutByCapture(Frame* p1, int n2)
 {
+  uintptr_t __b_p1 = (uintptr_t)p1;
+  uint8_t auStack_24 [0x24];
+
+  // 0xf1c508 ldr r1,[r6,r3], r3=0x94; 0xf1c512 bl 0xf1604c -> FindUIObjectOnPoint(int,int,bool)
+  this->FindUIObjectOnPoint((int)(*(uint32_t *)((char *)this + 0x94)), n2, 0);
+  // 0xf1c51c ldrh r1,[r6,r2], r2=0x94; 0xf1c526/0xf1c528 strh 到事件栈槽 4/6
+  *(uint16_t *)(auStack_24 + 4) = *(uint16_t *)((char *)this + 0x94);
+  *(uint16_t *)(auStack_24 + 6) = *(uint16_t *)((char *)this + 0x94);
+  *(uint32_t *)(auStack_24 + 8) = 0;
+  *(uint32_t *)(auStack_24 + 0x14) = 0;
+  *(uint32_t *)(auStack_24 + 0x18) = 0;
+  *(uint32_t *)(auStack_24 + 0x1c) = 0;
+  if (__b_p1 != 0) {
+    // 0xf1c538 ldr r3,[r7]; 0xf1c53c ldr r3,[r3,#0x5c]; 0xf1c540 blx r3
+    ((ui01_Fn)(*(void **)(*(uint32_t *)(uintptr_t)__b_p1 + 0x5c)))((void *)(uintptr_t)__b_p1, (void *)auStack_24);
+    this->clearFrameMouseID((Frame *)(uintptr_t)__b_p1);
+  }
+  return;
 }
 
 // ---- InitFaceTexture @ 00f173c4

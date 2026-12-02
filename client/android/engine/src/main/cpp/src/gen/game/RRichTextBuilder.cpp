@@ -437,9 +437,38 @@ undefined4 RRichTextBuilder::OnParseNewLineChar(char const* p1)
 }
 
 // ---- OnParseNormalText @ 00f58478
-undefined4 RRichTextBuilder::OnParseNormalText(RichTextLine*)
+undefined4 RRichTextBuilder::OnParseNormalText(RichTextLine* p1)
 {
-  return (undefined4)0;
+  uintptr_t __b_p1 = (uintptr_t)p1;
+
+  uint32_t uVar1;
+  uint32_t uVar2;
+
+  // 0xf58486 bl 0xf58340 -> createTextObjectOnCurPos; 返回 0 时走 0xf5850e
+  if ((uint32_t)this->createTextObjectOnCurPos() == 0) {
+    return (undefined4)0;
+  }
+  // 0xf58490 ldrb [r6,#0x28]; 0xf58496/0xf58498 ldr [r6,#0x30]/[r6,#0x34]; 0xf584a8 str [r6,#0x30]
+  if ((*(uint32_t *)((char *)this + 0x28)) != 0) {
+    if ((*(uint32_t *)((char *)this + 0x30)) == (*(uint32_t *)((char *)this + 0x34))) {
+      return (undefined4)0;
+    }
+    if ((*(uint32_t *)((char *)this + 0x30)) != 0) {
+      *(uint32_t *)(*(uint32_t *)((char *)this + 0x30)) = 0;
+    }
+    (*(uint32_t *)((char *)this + 0x30)) += 4;
+  }
+  // 0xf584aa/0xf584ac ldr [r5,#8]/[r5,#0x10]; 0xf584ae bl 0x1884ef8 (__aeabi_fsub)
+  uVar1 = ui01_fb(ui01_asf(*(uint32_t *)(uintptr_t)(__b_p1 + 0x10)) -
+                  ui01_asf(*(uint32_t *)(uintptr_t)(__b_p1 + 8)));
+  // 0xf584b2 ldr [r6,#4]; 0xf584b4 bl 0x1884ef8; 0xf584b8 str [r6,#4]
+  (*(uint32_t *)((char *)this + 4)) = ui01_fb(ui01_asf(*(uint32_t *)((char *)this + 4)) -
+                                            ui01_asf(uVar1));
+  // 0xf584ba ldr [r4]; 0xf584bc bl 0x1884efc (__aeabi_fadd); 0xf584c0 str [r4,#8]
+  uVar2 = ui01_fb(ui01_asf(*(uint32_t *)((char *)this + 4)) +
+                  ui01_asf(*(uint32_t *)(uintptr_t)__b_p1));
+  *(uint32_t *)(uintptr_t)(__b_p1 + 8) = uVar2;
+  return (undefined4)1;
 }
 
 // ---- OnParsePictureChar @ 00f588ec

@@ -14,10 +14,16 @@ Ogre::OGLHardwareBufferManager::~OGLHardwareBufferManager()
 {
 }
 
+// ---- createStaticVB @ 0x00f869e4 ----
+// 反编译: HardwareBufferPool::allocBuffer(+0x1c) 返回非空则写 +0x18=第三参;
+// 重建侧 allocBuffer(unsigned int) 返回 void 且无 +0x18 字段, 口径不一致, 整个函数跳过.
 void Ogre::OGLHardwareBufferManager::createStaticVB(unsigned int, unsigned int)
 {
 }
 
+// ---- createStaticIB @ 0x00f869f8 ----
+// 反编译: HardwareBufferPool::allocBuffer(+0x20, size<<1, p3, p4, p4) 返回非空则写 +0x18=2;
+// 重建侧无此 allocBuffer 重载且无 +0x18 字段, 整个函数跳过.
 void Ogre::OGLHardwareBufferManager::createStaticIB(unsigned int)
 {
 }

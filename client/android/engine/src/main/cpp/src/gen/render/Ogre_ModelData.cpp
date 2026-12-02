@@ -118,9 +118,9 @@ void Ogre::ModelData::getBoneTrack(int const&, Ogre::FixedString const&)
 }
 
 // ---- getBoneTrack @ 0x00edd43c ----
+// 反编译: seq<0 或 findAnimationDataBySequenceId 返回 0 时 return 0, 否则 AnimationData::getBoneTrack(anim, boneIndex).
 undefined4 Ogre::ModelData::getBoneTrack(int const& sequenceId, int boneIndex)
 {
-  // 原库: seq<0 或 findAnimationDataBySequenceId 返回 0 时返回 0, 否则委派 AnimationData::getBoneTrack.
   if (sequenceId < 0) {
     return (undefined4)0;
   }

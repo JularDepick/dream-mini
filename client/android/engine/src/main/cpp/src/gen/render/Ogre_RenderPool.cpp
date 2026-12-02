@@ -14,6 +14,9 @@ RenderPool::RenderPool()
 {
 }
 
+// ---- RenderPool @ 0x00e7c214 ----
+// 反编译: 先 new(uRam00e7c24c) 构造 ShaderContextPool, 再 new(0x3c) 构造 DynamicBufferPool,
+// 两个分配尺寸都是未解析的 uRam 常量, 不能还原成具名分配; 整个函数跳过.
 RenderPool::RenderPool(unsigned int, unsigned int)
 {
 }

@@ -2,8 +2,11 @@
 // class: BTNodeInversion
 #include "gen/game/BTNodeInversion.h"
 
+// ---- BTNodeInversion @ 0x00fbf56c ----
 BTNodeInversion::BTNodeInversion()
 {
+  /* BTNodeSingle::BTNodeSingle() 由 C++ 构造链隐式调用; 原生体仅写虚表槽 (+0x00), 按规则跳过. */
+  return;
 }
 
 // ---- ~BTNodeInversion @ 00fbf53c

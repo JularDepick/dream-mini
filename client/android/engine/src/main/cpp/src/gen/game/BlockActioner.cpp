@@ -2,16 +2,26 @@
 // class: BlockActioner
 #include "gen/game/BlockActioner.h"
 
+// ---- BlockActioner @ 00d90910 ----
 BlockActioner::BlockActioner()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  return;
 }
 
+// ---- ~BlockActioner @ 00d903b4 ----
 BlockActioner::~BlockActioner()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
-void BlockActioner::init(int)
+// ---- init @ 0x00d90b44 ----
+void BlockActioner::init(int arg1)
 {
+  ModelBlockMaterial::init(arg1);
+  return;
 }
 
 int BlockActioner::getClassName() const

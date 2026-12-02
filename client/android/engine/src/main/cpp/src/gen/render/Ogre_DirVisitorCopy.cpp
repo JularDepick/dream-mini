@@ -6,6 +6,9 @@ Ogre::DirVisitorCopy::DirVisitorCopy()
 {
 }
 
+// ---- handleDirBegin @ 0x00ea484c ----
+// 反编译: func_0x00642448(栈缓冲, 全局字面量, +0x1c, 相对 +0x8 的路径) 后 Ogre::DirVisitor::makeDir;
+// func_0x00642448 未定名, 整个函数跳过 (严禁声明未定义 stub 后调用).
 void Ogre::DirVisitorCopy::handleDirBegin(char const*)
 {
 }

@@ -6,8 +6,10 @@ BlockBambooShoot::BlockBambooShoot()
 {
 }
 
+// ---- ~BlockBambooShoot @ 0x00d925cc ----
 BlockBambooShoot::~BlockBambooShoot()
 {
+  // 原库仅写虚表指针 (this+0x0), 位于 vptr 区, 跳过.
 }
 
 int BlockBambooShoot::getClassName() const
@@ -58,8 +60,10 @@ void BlockBambooShoot::growTree(World*, WCoord const&)
 {
 }
 
+// ---- markOrGrowMarked @ 0x00d928bc ----
 void BlockBambooShoot::markOrGrowMarked(World*, WCoord const&)
 {
+  // 原库经 World 对象虚表槽 +0x40 / +0x50 做未定名间接调用, 跳过整个函数.
 }
 
 int * BlockBambooShoot::newObject()

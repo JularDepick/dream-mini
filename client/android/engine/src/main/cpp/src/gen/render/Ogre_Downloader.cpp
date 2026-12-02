@@ -28,11 +28,11 @@ void Ogre::Downloader::AbortDownload()
   this->f0160_u8 = 1;
 }
 
-// ---- BlockDownload @ 0x00ec0b94
-// 原库: BlockDownload(url,file,0) —— 2 参重载转 3 参重载, 末位 0.
-void Ogre::Downloader::BlockDownload(char const* param_2, char const* param_3)
+// ---- BlockDownload @ 0x00ec0b94 ----
+// 反编译: BlockDownload(void) 转调 BlockDownload_4(url,file,0); 重建侧 2 参重载对应 BlockDownload_4.
+void Ogre::Downloader::BlockDownload(char const* url, char const* file)
 {
-  this->BlockDownload(param_2, param_3, 0);
+  this->BlockDownload(url, file, 0);
 }
 
 void Ogre::Downloader::BlockDownload(char const*, char const*, int)

@@ -26,8 +26,18 @@ void physx::IG::IslandSim::activateNodeInternal(physx::IG::NodeIndex)
 {
 }
 
-void physx::IG::IslandSim::addArticulation(physx::Sc::ArticulationSim*, physx::Dy::ArticulationV*, bool, physx::IG::NodeIndex)
+// ---- addArticulation @ 0x013a4010 ----
+// 原库: addNode(param_4,param_3,0,1,node) 后把 artic 指针写到
+//   *(this+0x10 基址 + (node 原始字 >>7)*0x18 + 0x14).
+// 本模型 NodeIndex 为不透明占位类, 其前 4 字节即原库 uint 索引值.
+void physx::IG::IslandSim::addArticulation(physx::Sc::ArticulationSim*, physx::Dy::ArticulationV* artic, bool kind, physx::IG::NodeIndex node)
 {
+  addNode(kind, false, static_cast<physx::IG::Node::NodeType>(1), node);
+  const unsigned int raw = *reinterpret_cast<const unsigned int*>(&node);
+  unsigned int* const slot = reinterpret_cast<unsigned int*>(
+      *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x10)
+      + (raw >> 7) * 0x18u + 0x14u);
+  *slot = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(artic));
 }
 
 void physx::IG::IslandSim::addConnection(physx::IG::NodeIndex, physx::IG::NodeIndex, physx::IG::Edge::EdgeType, unsigned int)
@@ -50,8 +60,16 @@ void physx::IG::IslandSim::addNode(bool, bool, physx::IG::Node::NodeType, physx:
 {
 }
 
-void physx::IG::IslandSim::addRigidBody(physx::PxsRigidBody*, bool, bool, physx::IG::NodeIndex)
+// ---- addRigidBody @ 0x013a3fd0 ----
+// 原库: addNode(param_4,param_3,0,node) 后把 body 指针写到 this+0x10 基址按 node>>7 索引的槽 +0x14.
+void physx::IG::IslandSim::addRigidBody(physx::PxsRigidBody* body, bool isActive, bool isKinematic, physx::IG::NodeIndex node)
 {
+  addNode(isActive, isKinematic, physx::IG::Node::NodeType_placeholder, node);
+  const unsigned int raw = *reinterpret_cast<const unsigned int*>(&node);
+  unsigned int* const slot = reinterpret_cast<unsigned int*>(
+      *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x10)
+      + (raw >> 7) * 0x18u + 0x14u);
+  *slot = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(body));
 }
 
 undefined4 physx::IG::IslandSim::canFindRoot(physx::IG::NodeIndex, physx::IG::NodeIndex, _cg_tmpl_physx_shdfnd_Array_physx_IG_NodeIndex_physx_shdfnd_ReflectionAllocator_physx_IG_NodeIndex)

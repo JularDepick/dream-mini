@@ -10,6 +10,8 @@ physx::Gu::BV4TriangleMesh::BV4TriangleMesh(physx::GuMeshFactory&, physx::Gu::Tr
 {
 }
 
+// ---- ~BV4TriangleMesh @ 0x015672d8 ----
+// 跳过: 原库仅 vptr 写(编译器生成, +0x8) + 委派三个具名基类析构, 无具名字段访存.
 physx::Gu::BV4TriangleMesh::~BV4TriangleMesh()
 {
 }

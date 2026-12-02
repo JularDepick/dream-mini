@@ -6,8 +6,12 @@ BlockAlienTotem::BlockAlienTotem()
 {
 }
 
+// ---- ~BlockAlienTotem @ 00d912d4 ----
 BlockAlienTotem::~BlockAlienTotem()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockAlienTotem::getClassName() const

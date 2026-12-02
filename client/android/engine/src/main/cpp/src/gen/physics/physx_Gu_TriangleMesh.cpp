@@ -32,6 +32,8 @@ physx::Gu::TriangleMesh::~TriangleMesh()
 {
 }
 
+// ---- release @ 0x0160412c ----
+// 跳过: 原子减引用计数后走未定名虚调用 (jumptable 告警), 按规则不落地.
 void physx::Gu::TriangleMesh::release()
 {
 }

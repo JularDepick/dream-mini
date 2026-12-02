@@ -140,10 +140,15 @@ void physx::NpArticulationReducedCoordinate::getArticulationFlags()
 {
 }
 
+// ---- getDofs @ 0x01399e38 ----
+// 跳过: 原库从 +0x18 槽取接口后走未定名虚调用 (jumptable 告警), 按规则不落地.
 void physx::NpArticulationReducedCoordinate::getDofs()
 {
 }
 
+// ---- createCache @ 0x01399e40 ----
+// 跳过: 原库委派 Sc::ArticulationCore::createCache 返回不透明槽,
+// 后续写 +0x38 的基址由该槽间接得到, 无具名字段访问器, 按规则整函数跳过.
 void physx::NpArticulationReducedCoordinate::createCache()
 {
 }
@@ -153,6 +158,8 @@ int physx::NpArticulationReducedCoordinate::getCacheDataSize()
   return (int)0;
 }
 
+// ---- zeroCache @ 0x01399e68 ----
+// 跳过: 原库获取 cache size 后经未定名函数指针 pcRam01bbc8a8 调用, 按规则不落地.
 void physx::NpArticulationReducedCoordinate::zeroCache(physx::PxArticulationCache&)
 {
 }

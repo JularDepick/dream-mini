@@ -6,8 +6,12 @@ BlockArbor::BlockArbor()
 {
 }
 
+// ---- ~BlockArbor @ 00d91c9c ----
 BlockArbor::~BlockArbor()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockArbor::getClassName() const

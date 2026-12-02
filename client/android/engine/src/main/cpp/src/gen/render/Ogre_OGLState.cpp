@@ -3,7 +3,7 @@
 #include "gen/render/Ogre_OGLState.h"
 #include "gen/render/Ogre_OGLStateCache.h"
 
-// ---- OGLState @ 00f863f8
+// ---- OGLState @ 0x00f863f8 ----
 Ogre::OGLState::OGLState()
 {
   unsigned char* base = reinterpret_cast<unsigned char*>(this);

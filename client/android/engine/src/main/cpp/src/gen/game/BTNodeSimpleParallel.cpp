@@ -2,6 +2,7 @@
 // class: BTNodeSimpleParallel
 #include "gen/game/BTNodeSimpleParallel.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/th_abi.h"
 
 // ---- BTNodeSimpleParallel @ 00fbf3f8
 BTNodeSimpleParallel::BTNodeSimpleParallel()
@@ -38,12 +39,21 @@ void BTNodeSimpleParallel::Reset()
   BTNodeLogic::Reset();
 }
 
-void BTNodeSimpleParallel::OnStart(BTNodeRunData const&)
+// ---- OnStart @ 0x00fbf49c ----
+void BTNodeSimpleParallel::OnStart(BTNodeRunData const& arg1)
 {
+  BTNodeLogic::OnStart(arg1);
+  (*thAt<0x40, uint32_t>(this)) = BTNodeLogic::GetFirstChild();
+  (*thAt<0x48, uint32_t>(this)) = BTNodeLogic::GetSecondChild();
+  return;
 }
 
+// ---- OnEnd @ 0x00fbf4b8 ----
 void BTNodeSimpleParallel::OnEnd()
 {
+  rbSetPtrSlot(f0040_ptr, 0);
+  rbSetPtrSlot(f0048_ptr, 0);
+  BTNodeLogic::OnEnd();
 }
 
 undefined4 BTNodeSimpleParallel::RunActive(BTNodeRunData const&)

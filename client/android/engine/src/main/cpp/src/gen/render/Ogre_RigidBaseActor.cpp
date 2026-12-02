@@ -39,8 +39,8 @@ Ogre::RigidBaseActor::RigidBaseActor()
 }
 
 // ---- RigidBaseActor @ 0x00b1a9fc ----
-// 反编译: 回写本类 vptr; f0004 = PxRigidActor*; f0008 = PxMaterial*;
-// 材质非空时再对材质做一次虚调用 (原库是 vt[7], 重建侧该槽无名字, 见 REPORT 偏离一节).
+// 反编译: +0x00 写本类 vptr (跳过区); f0004 = PxRigidActor*, f0008 = PxMaterial*;
+// 材质非空时对材质 vt[7]/4 做一次无参虚调用 (重建侧该槽无具名方法, 跳过该调用).
 Ogre::RigidBaseActor::RigidBaseActor(physx::PxRigidActor* actor, physx::PxMaterial* material)
 
 {

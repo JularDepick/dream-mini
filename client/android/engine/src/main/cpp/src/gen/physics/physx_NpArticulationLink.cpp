@@ -398,6 +398,9 @@ void physx::NpArticulationLink::setGlobalPoseInternal(physx::PxTransform const&,
 {
 }
 
+// ---- setKinematicLink @ 0x012cd5f0 ----
+// 跳过: 写入目标是 getSim() 返回的不透明槽索引解出的 BodySim 对象偏移,
+// 非本类具名字段, 且写入基址无具名访问器, 按规则整函数跳过.
 void physx::NpArticulationLink::setKinematicLink(bool)
 {
 }

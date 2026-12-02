@@ -6,8 +6,10 @@ BlockArithmatic::BlockArithmatic()
 {
 }
 
+// ---- ~BlockArithmatic @ 0x00da405c ----
 BlockArithmatic::~BlockArithmatic()
 {
+  // 原库仅写虚表指针 (this+0x0), 位于 vptr 区, 跳过.
 }
 
 int BlockArithmatic::getClassName() const
@@ -35,8 +37,11 @@ undefined4 BlockArithmatic::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
-void BlockArithmatic::blockTick(World*, WCoord const&)
+// ---- blockTick @ 0x00da4704 ----
+void BlockArithmatic::blockTick(World* p1, WCoord const& p2)
 {
+  comparatorChange(p1, p2);
+  return;
 }
 
 void BlockArithmatic::onBlockRemoved(World*, WCoord const&, int, int)
@@ -117,8 +122,10 @@ void BlockArithmatic::comparatorChange(World*, WCoord const&)
 {
 }
 
+// ---- newObject @ 0x006c4f3c ----
 int * BlockArithmatic::newObject()
 {
+  // 原库经未定名分配函数 func_0x00a37a0c 与未定名虚表全局构造对象, 跳过整个函数.
   return 0;
 }
 

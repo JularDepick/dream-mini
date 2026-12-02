@@ -35,6 +35,8 @@ int * Ogre::ResourceManager::blockLoad(Ogre::FixedString const&, int)
   return 0;
 }
 
+// ---- blockLoadEx @ 0x00ee48a0 ----
+// 反编译: blockLoad() 返回非空后调 *(vptr+4) 虚方法; 该虚槽未具名, 整个函数跳过.
 int * Ogre::ResourceManager::blockLoadEx(Ogre::FixedString const&, int)
 {
   return 0;
@@ -49,6 +51,9 @@ void Ogre::ResourceManager::checkResource(void*, Ogre::Resource*&)
 {
 }
 
+// ---- chkBatchGCResouces @ 0x00ee4d68 ----
+// 反编译: +0x54 有符号值 >=0 则 doGCWork() 并把 +0x54 减 500.
+// 但 +0x54 属重建侧未知字段 (头文件没有 +0x54 布局), 整个函数跳过.
 void Ogre::ResourceManager::chkBatchGCResouces()
 {
 }
@@ -61,6 +66,9 @@ void Ogre::ResourceManager::forceReload(Ogre::FixedString const&)
 {
 }
 
+// ---- gcResouces @ 0x00ee4d80 ----
+// 反编译: 第二参为 0 时把 uRam00ee4d94 作为第二/第四参传给 doGCWork;
+// 该全局未具名, 整个函数跳过.
 void Ogre::ResourceManager::gcResouces(bool)
 {
 }

@@ -3,6 +3,7 @@
 #include "gen/game/ActorFlySnakeGod.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/game/ChunkViewer.h"
+#include "gen/game/GameEventQue.h"
 #include "gen/game/ActorLiving.h"
 
 ActorFlySnakeGod::ActorFlySnakeGod()
@@ -12,6 +13,10 @@ ActorFlySnakeGod::ActorFlySnakeGod()
 // ---- ~ActorFlySnakeGod @ 0x00cf3504 ----
 ActorFlySnakeGod::~ActorFlySnakeGod()
 {
+  GameEventQue *pq = rbPtrCast<GameEventQue>(f025c_ptr);
+  if (pq != 0) {
+    pq->postBossState((int)f0258_u32, -1);
+  }
   ((ChunkViewer *)((char *)this + 0x84))->~ChunkViewer();
   return;
 }

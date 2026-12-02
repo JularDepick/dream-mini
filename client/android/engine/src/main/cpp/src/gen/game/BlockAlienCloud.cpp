@@ -6,8 +6,12 @@ BlockAlienCloud::BlockAlienCloud()
 {
 }
 
+// ---- ~BlockAlienCloud @ 00d90ed4 ----
 BlockAlienCloud::~BlockAlienCloud()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  BasicBlockMaterial::~BasicBlockMaterial();
+  return;
 }
 
 int BlockAlienCloud::getClassName() const

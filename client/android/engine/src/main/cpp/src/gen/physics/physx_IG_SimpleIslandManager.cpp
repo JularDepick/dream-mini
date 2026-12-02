@@ -3,6 +3,7 @@
 #include "gen/physics/physx_IG_SimpleIslandManager.h"
 
 #include "gen/physics/physx_ptr_slot.h"
+#include "gen/fullrt.h"
 
 #include <stddef.h>
 
@@ -110,8 +111,20 @@ void physx::IG::SimpleIslandManager::setEdgeDisconnected(unsigned int)
 {
 }
 
-void physx::IG::SimpleIslandManager::setEdgeRigidCM(unsigned int, physx::PxsContactManager*)
+// ---- setEdgeRigidCM @ 0x01303e5c ----
+// 原库: 以 edge / [this+0x94] 做整除与取余, 用商索引 [this+0x80] 的表,
+//   余数索引内层表, 把 cm 指针落到该槽, 并回写 cm+0x40 = edge.
+void physx::IG::SimpleIslandManager::setEdgeRigidCM(unsigned int edge, physx::PxsContactManager* cm)
 {
+  const unsigned int divisor = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x94);
+  const unsigned int q = __uidiv(edge, divisor);
+  const unsigned int r = static_cast<unsigned int>(__uidivmod(edge, divisor));
+  unsigned char* const outer = static_cast<unsigned char*>(
+      physx_rt::ptrSlotGet(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x80)));
+  const unsigned int innerSlot = *reinterpret_cast<unsigned int*>(outer + q * 4u);
+  unsigned char* const inner = static_cast<unsigned char*>(physx_rt::ptrSlotGet(innerSlot));
+  *reinterpret_cast<unsigned int*>(inner + r * 4u) = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(cm));
+  *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(cm) + 0x40) = edge;
 }
 
 void physx::IG::SimpleIslandManager::setKinematic(physx::IG::NodeIndex)

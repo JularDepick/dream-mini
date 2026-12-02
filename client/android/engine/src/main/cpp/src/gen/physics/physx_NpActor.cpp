@@ -24,6 +24,8 @@ int physx::NpActor::getAPIScene(physx::PxActor const&)
   return (int)0;
 }
 
+// ---- getAggregate @ 0x012c0ae4 ----
+// 跳过: 原库委派 getNpAggregate() 后走未定名虚调用 (jumptable 告警), 按规则不落地.
 void physx::NpActor::getAggregate()
 {
 }

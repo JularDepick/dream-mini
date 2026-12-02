@@ -163,8 +163,19 @@ int * physx::NpAggregate::createObject(unsigned char*&, physx::PxDeserialization
   return 0;
 }
 
-void physx::NpAggregate::importExtraData(physx::PxDeserializationContext&)
+// ---- importExtraData @ 0x012c38b4 ----
+// 原库: 若 actors 指针槽(+0x28)非空, 从反序列化游标 +4 取 16 字节对齐基址,
+//   游标前移 nbActors(+0x24)*4, 基址写回 +0x28.
+void physx::NpAggregate::importExtraData(physx::PxDeserializationContext& context)
 {
+  if (mActors == 0u)
+  {
+    return;
+  }
+  unsigned char* const cursor = reinterpret_cast<unsigned char*>(&context) + 4;
+  const unsigned int base = (*reinterpret_cast<const unsigned int*>(cursor) + 0xfu) & 0xfffffff0u;
+  *reinterpret_cast<unsigned int*>(cursor) = base + mNbActors * 4u;
+  mActors = base;
 }
 
 // 原库单条 str, 把 +0x18 复位成 0xffffffff (序列化前的脏位时间戳清零).

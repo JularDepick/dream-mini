@@ -16,10 +16,15 @@ physx::Gu::HeightField::HeightField(physx::GuMeshFactory&, physx::Gu::HeightFiel
 {
 }
 
+// ---- ~HeightField @ 0x01519aa0 ----
+// 原库: vptr 写(编译器生成, +0x0 与 +0x8 两个子对象) + 委派具名 releaseMemory().
 physx::Gu::HeightField::~HeightField()
 {
+  releaseMemory();
 }
 
+// ---- release @ 0x015197f4 ----
+// 跳过: 原子减引用计数后走未定名虚调用 (jumptable 告警), 按规则不落地.
 void physx::Gu::HeightField::release()
 {
 }

@@ -9,6 +9,8 @@ physx::NpArticulation::NpArticulation()
 {
 }
 
+// ---- ~NpArticulation @ 0x012c5254 ----
+// 跳过: 原库仅 vptr 写(编译器生成) + 委派两个具名函数, 无具名字段访存.
 physx::NpArticulation::~NpArticulation()
 {
 }

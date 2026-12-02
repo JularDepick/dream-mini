@@ -166,6 +166,8 @@ void Ogre::PhysXScene::DeleteRoleController(Ogre::RoleController*)
 {
 }
 
+// ---- FrameMove @ 0x00b1c0b0 ----
+// 反编译: +0x8 PxScene* 非空时做两次未定名虚调用 (+0xc8/+0xdc), 整个函数跳过.
 void Ogre::PhysXScene::FrameMove(float)
 {
 }
@@ -205,10 +207,14 @@ void Ogre::PhysXScene::ResetRigidDynamicVehicleArticulation(Ogre::Vector3 const&
 {
 }
 
+// ---- SetBounceThresholdVelocity @ 0x00b1c134 ----
+// 反编译: +0x8 PxScene* 非空时 vt[0xf8/4] 无参虚调用; 重建侧该槽未具名, 跳过.
 void Ogre::PhysXScene::SetBounceThresholdVelocity(float)
 {
 }
 
+// ---- SetGravity @ 0x00b1c0f4 ----
+// 反编译: +0x8 PxScene* 非空时 vt[0xf0/4] 无参虚调用; 重建侧该槽未具名, 跳过.
 void Ogre::PhysXScene::SetGravity(float)
 {
 }
@@ -223,6 +229,9 @@ void Ogre::PhysXScene::UpdateArticulationJoint(float)
 {
 }
 
+// ---- UpdateVehicleManager @ 0x00b1ca3c ----
+// 反编译: +0x78 VehicleManager::suspensionRaycasts(+0x8) 后再 vt[0xf4/4](栈缓冲),
+// 虚调用槽未具名且栈缓冲语义不明, 整个函数跳过.
 void Ogre::PhysXScene::UpdateVehicleManager(float)
 {
 }

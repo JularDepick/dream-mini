@@ -6,8 +6,12 @@ BlockActorModel::BlockActorModel()
 {
 }
 
+// ---- ~BlockActorModel @ 00d90cf0 ----
 BlockActorModel::~BlockActorModel()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  BasicBlockMaterial::~BasicBlockMaterial();
+  return;
 }
 
 int BlockActorModel::getClassName() const

@@ -166,12 +166,26 @@ void Ogre::Quaternion::setAxisAngleX(float angle)
   setAxisAngle(axis, angle);
 }
 
-void Ogre::Quaternion::setAxisAngleY(float)
+// ---- setAxisAngleY @ 0x00e59b28 ----
+// 反编译: 栈上轴向量 = {0,1,0}, 再 setAxisAngle(axis, angle).
+void Ogre::Quaternion::setAxisAngleY(float angle)
 {
+  Ogre::Vector3 axis;
+  axis.x = 0.0f;
+  axis.y = 1.0f;
+  axis.z = 0.0f;
+  setAxisAngle(axis, angle);
 }
 
-void Ogre::Quaternion::setAxisAngleZ(float)
+// ---- setAxisAngleZ @ 0x00e59b48 ----
+// 反编译: 栈上轴向量 = {0,0,1}, 再 setAxisAngle(axis, angle).
+void Ogre::Quaternion::setAxisAngleZ(float angle)
 {
+  Ogre::Vector3 axis;
+  axis.x = 0.0f;
+  axis.y = 0.0f;
+  axis.z = 1.0f;
+  setAxisAngle(axis, angle);
 }
 
 void Ogre::Quaternion::setEulerAngle(float, float, float)

@@ -32,6 +32,8 @@ physx::NpArticulationJoint::NpArticulationJoint(physx::NpArticulationLink&, phys
 {
 }
 
+// ---- ~NpArticulationJoint @ 0x012c5ad0 ----
+// 跳过: 原库仅 vptr 写(编译器生成) + 委派具名 ArticulationJointCore 析构, 无具名字段访存.
 physx::NpArticulationJoint::~NpArticulationJoint()
 {
 }

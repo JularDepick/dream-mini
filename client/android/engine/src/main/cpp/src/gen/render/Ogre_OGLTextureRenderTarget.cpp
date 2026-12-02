@@ -44,6 +44,9 @@ undefined4 Ogre::OGLTextureRenderTarget::beginScene()
   return (undefined4)0;
 }
 
+// ---- endScene @ 0x00f87de0 ----
+// 反编译: +0xc==0 && +0x8 非空则取 +0x14/+0x3c 调 OGLRenderSystem::readRenderTarget;
+// 末句 func_0x00643000(未定名, 实参 uRam00f87e04) 无法还原, 整个函数跳过.
 void Ogre::OGLTextureRenderTarget::endScene()
 
 {

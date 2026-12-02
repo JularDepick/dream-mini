@@ -2,8 +2,11 @@
 // class: BTNodeFail
 #include "gen/game/BTNodeFail.h"
 
+// ---- BTNodeFail @ 0x00fbf504 ----
 BTNodeFail::BTNodeFail()
 {
+  /* BTNodeSingle::BTNodeSingle() 由 C++ 构造链隐式调用; 原生体仅写虚表槽 (+0x00), 按规则跳过. */
+  return;
 }
 
 // ---- ~BTNodeFail @ 00fbf4d4

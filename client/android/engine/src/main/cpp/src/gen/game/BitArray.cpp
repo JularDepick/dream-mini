@@ -10,8 +10,11 @@ BitArray::BitArray(unsigned int)
 {
 }
 
+// ---- ~BitArray @ 0x01315298 ----
 BitArray::~BitArray()
 {
+  empty();
+  return;
 }
 
 void BitArray::empty()

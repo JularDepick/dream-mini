@@ -29,6 +29,8 @@ physx::Gu::ConvexMesh::~ConvexMesh()
 {
 }
 
+// ---- release @ 0x01501dc4 ----
+// 跳过: 原库原子减引用计数后走未定名虚调用 (jumptable 告警), 按规则不落地.
 void physx::Gu::ConvexMesh::release()
 {
 }

@@ -2,16 +2,21 @@
 // class: Astar
 #include "gen/game/Astar.h"
 
-Astar::Astar()
+// ---- Astar @ 0x009902d8 ----
+Astar::Astar() : ISearch()
 {
+  return;
 }
 
 Astar::Astar(double, int, int, int)
 {
 }
 
+// ---- ~Astar @ 0x009906c0 ----
 Astar::~Astar()
 {
+  ISearch::~ISearch();
+  return;
 }
 
 void Astar::computeHFromCellToCell(int, int, int, int, int, int, ASEnvironmentOptions const&)

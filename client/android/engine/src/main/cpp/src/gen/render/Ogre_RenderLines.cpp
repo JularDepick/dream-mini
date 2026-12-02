@@ -40,6 +40,9 @@ void Ogre::RenderLines::update(unsigned int)
 
 
 
+// ---- updateWorldCache @ 0x00e96ad8 ----
+// 反编译: 先调基类 updateWorldCache, 再把 +0x98..0xac 清成 {0,0,0,-1.0f,-1.0f,-1.0f};
+// +0xb0 的原库值是未解析的 uRam00e96b04, 整个函数跳过, 不落假值.
 void Ogre::RenderLines::updateWorldCache()
 {
 }
