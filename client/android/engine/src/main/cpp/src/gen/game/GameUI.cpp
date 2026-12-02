@@ -119,11 +119,11 @@ GameUI::GameUI()
   (*(uint32_t *)((char *)this + 0x10)) = 0;
   (*(uint32_t *)((char *)this + 0x14)) = 0;
   (*(uint32_t *)((char *)this + 0x18)) = 0;
-  uVar1 = (uint32_t)(uintptr_t)::operator new(0x1c8);
+  uVar1 = (uint32_t)(uintptr_t)::operator new(sizeof(uVar1));
   (::new ((void *)(uintptr_t)uVar1) FrameManager());
   (**(uint32_t **)(iVar3 + iRam00f1db70)) = uVar1;
   (*(uint8_t *)((char *)this + 0x20)) = 1;
-  iVar2 = (int32_t)(uintptr_t)::operator new(0x34);
+  iVar2 = (int32_t)(uintptr_t)::operator new(sizeof(iVar2));
   (::new ((void *)(uintptr_t)iVar2) XMLManager());
   (*(uint32_t *)((char *)this + 0x1c)) = (uint32_t)iVar2;
   return;

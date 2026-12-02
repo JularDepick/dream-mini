@@ -31,9 +31,9 @@ undefined4 MechaSection::getBiomeGen(WCoord const& arg1)
   return (*(unsigned int *)((char *)(const void *)this + 0x24));
 }
 
-int MechaSection::getBlock(int, int, int)
+uint16_t *MechaSection::getBlock(int, int, int)
 {
-  return (int)0;
+  return nullptr;
 }
 
 int MechaSection::getNeighborBlock(WCoord const&, DirectionType)

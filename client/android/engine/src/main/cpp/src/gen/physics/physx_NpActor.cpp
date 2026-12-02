@@ -2,6 +2,12 @@
 // namespace: physx::NpActor
 #include "gen/physics/physx_NpActor.h"
 
+// ---- ~NpActor @ 0x012c0798 ----
+// 原库空体: 只由编译器写 vptr, 无其他访存.
+physx::NpActor::~NpActor()
+{
+}
+
 void physx::NpActor::addConnector(physx::NpConnectorType::Enum, physx::PxBase*, char const*)
 {
 }

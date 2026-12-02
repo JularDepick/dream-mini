@@ -3,19 +3,33 @@
 #include "gen/render/Ogre_RoleController.h"
 #include "gen/render/render_ptr_slot.h"
 
+#include "gen/physics/physx_PxController.h"
+
 Ogre::RoleController::RoleController()
 
 {
 }
 
+// ---- ~RoleController @ 00b1a27c ----
+// 原库先回填主表与 +0x04 次基类表两组 vptr(宿主语言负责), 再对 +0x08 槽里的
+// 控制器指针走其虚表 slot1(删除析构); 槽字节原样保留, 只撤侧表登记.
 Ogre::RoleController::~RoleController()
 
 {
+  if (this->f0008_ptr != 0) {
+    physx::PxController* controller =
+        Ogre::RenderSlot::Ptr<physx::PxController>(this, 0x08, this->f0008_ptr);
+    delete controller;
+    Ogre::RenderSlot::Clear(this, 0x08);
+  }
 }
 
-void Ogre::RoleController::onShapeHit(physx::PxControllerShapeHit const&)
+// ---- onShapeHit @ 00b1c0a8 ----
+// 原库不读命中信息, 直接转默认 CCT 交互.
+void Ogre::RoleController::onShapeHit(physx::PxControllerShapeHit const& hit)
 
 {
+  defaultCCTInteraction(hit);
 }
 
 // ---- onControllerHit @ 00b1a098

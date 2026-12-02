@@ -52,7 +52,7 @@ void BlockDragonCup::getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord co
 {
   G14Coord3 const &c = g14Coord(p4);
   /* 原库取方块 id 的低 16 位: 高 4 位是变体, 其下 3 位是朝向. */
-  uint32_t id = (uint32_t)p3->getBlock(c.x, c.y, c.z);
+  uint32_t id = (uint32_t)*(uint16_t const *)p3->getBlock(c.x, c.y, c.z);
   uint32_t v = id & 0xffffu;
   *p1 = (int)(v >> 12) >> 3;
   *p2 = (int)((v >> 12) & 7u);

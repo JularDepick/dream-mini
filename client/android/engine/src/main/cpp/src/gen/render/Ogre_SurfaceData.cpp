@@ -7,8 +7,13 @@ Ogre::SurfaceData::SurfaceData()
 {
 }
 
-Ogre::SurfaceData::SurfaceData(Ogre::PixelFormat, unsigned int, unsigned int, unsigned int)
+// ---- SurfaceData @ 0x00eef0f8 (4 参重载) ----
+// 反汇编 0x00eef0f8: +0x04 的引用计数先写 1, 回填本类虚表(宿主负责), 再转 init(格式,宽,高,深);
+// 第 4 实参走栈([sp,#0x18] 再转存到 [sp]), 反编译器漏记了这个实参.
+Ogre::SurfaceData::SurfaceData(Ogre::PixelFormat format, unsigned int width, unsigned int height, unsigned int depth)
 {
+  mRefCount = 1;
+  init(format, width, height, depth);
 }
 
 Ogre::SurfaceData::~SurfaceData()

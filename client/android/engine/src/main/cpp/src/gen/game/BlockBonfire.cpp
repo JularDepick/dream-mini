@@ -2,16 +2,26 @@
 // class: BlockBonfire
 #include "gen/game/BlockBonfire.h"
 
-BlockBonfire::BlockBonfire()
+// ---- BlockBonfire @ 0x00d95ec0 ----
+BlockBonfire::BlockBonfire() : ModelBlockMaterial()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在构造入口自行布置 vptr, 此处按语义保留槽值.
+  return;
 }
 
+// ---- ~BlockBonfire @ 0x00d958f4 ----
 BlockBonfire::~BlockBonfire()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在析构入口自行布置 vptr, 此处按语义保留槽值.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
-void BlockBonfire::init(int)
+// ---- init @ 0x00d9657c ----
+void BlockBonfire::init(int arg1)
 {
+  ModelBlockMaterial::init(arg1);
+  return;
 }
 
 int BlockBonfire::getClassName() const

@@ -73,7 +73,7 @@ FrameScript::FrameScript(FrameScript const& p1)
   puVar1 = (uint32_t *)(*(uint32_t *)(__b_p1 + 0x8));
   *puLink = 0;
   while (puVar1 != 0) {
-    puVar2 = (uint32_t *)::operator new(0x10);
+    puVar2 = (uint32_t *)::operator new(sizeof(uint32_t));
     puVar2[0] = puVar1[0];
     puVar2[1] = puVar1[1];
     puVar2[2] = 0;

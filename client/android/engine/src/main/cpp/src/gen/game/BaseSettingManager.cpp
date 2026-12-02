@@ -73,6 +73,9 @@ undefined4 BaseSettingManager::getMapIntro(int)
   return (undefined4)0;
 }
 
+// ---- getMaxLevel @ 0079f9b4 ----
+// 原库转调 getLevelModelAttr(this, 3, p3, p4, p4), 生成头里该成员只声明了 1 个形参
+// (LEVEL_MODE_ATTR_TYPE), 实参个数不符, 按口径整处跳过, 不造占位.
 void BaseSettingManager::getMaxLevel()
 {
 }

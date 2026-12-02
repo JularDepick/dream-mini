@@ -16,7 +16,7 @@ public:
   virtual int getWorld() = 0;  // vt[2] descendant own=__cxa_pure_virtual
   virtual void getOrigin() = 0;  // vt[3] descendant own=__cxa_pure_virtual
   virtual undefined4 getBiomeGen(WCoord const&) = 0;  // vt[4] descendant own=__cxa_pure_virtual
-  virtual int getBlock(int, int, int) = 0;  // vt[5] descendant own=__cxa_pure_virtual
+  virtual uint16_t *getBlock(int, int, int) = 0;  // vt[5] descendant own=__cxa_pure_virtual
   virtual int getNeighborBlock(WCoord const&, DirectionType) = 0;  // vt[6] descendant own=__cxa_pure_virtual
   virtual int getNeighborBlock(WCoord const&, WCoord const&) = 0;  // vt[7] descendant own=__cxa_pure_virtual
   virtual undefined4 getLight2(WCoord const&, bool) = 0;  // vt[8] descendant own=__cxa_pure_virtual

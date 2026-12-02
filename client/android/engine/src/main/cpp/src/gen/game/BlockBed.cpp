@@ -2,12 +2,20 @@
 // class: BlockBed
 #include "gen/game/BlockBed.h"
 
+// ---- BlockBed @ 006bff40 ----
 BlockBed::BlockBed()
 {
+  // 原库 ModelBlockMaterial::ModelBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 之后把尾字节 f00a8_u8 (原库 +0xa8) 清零.
+  f00a8_u8 = 0;
 }
 
+// ---- ~BlockBed @ 006bfb38 ----
 BlockBed::~BlockBed()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockBed::getClassName() const
@@ -54,8 +62,15 @@ undefined4 BlockBed::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-void BlockBed::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)
+// ---- dropBlockAsItem @ 006c0804 ----
+void BlockBed::dropBlockAsItem(World *world, WCoord const &pos, int count, BLOCK_MINE_TYPE mineType, float speed)
 {
+  // 原库判 in_r3 << 0x1d 的符号位, 即第 3 个实参的 bit2 为 0 时尾调基类同名函数,
+  // 尾调不改寄存器, 实参原样透传.
+  if ((count & 4) == 0) {
+    BlockMaterial::dropBlockAsItem(world, pos, count, mineType, speed);
+  }
+  return;
 }
 
 // ---- ignoreCheckUpBlockWhenNotify @ 006bfa08

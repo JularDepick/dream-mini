@@ -119,7 +119,7 @@ ScrollFrame::ScrollFrame(ScrollFrame const& p1)
   stub_stub_Frame_Frame_2();
   (*(uint32_t *)((char *)this + 0x164)) = *(int *)(__b_p1 + 0x164);
   if (*(int *)(__b_p1 + 0x168) != 0) {
-    iVar1 = (uintptr_t)::operator new(0x138);
+    iVar1 = (uintptr_t)::operator new(sizeof(FontString));
     (::new ((void *)(iVar1)) FontString());
     (*(uint32_t *)((char *)this + 0x168)) = iVar1;
   }

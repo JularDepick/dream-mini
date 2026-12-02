@@ -4,6 +4,8 @@
 
 #include <cstring>
 #include "gen/render/Ogre_RuntimeClass.h"
+#include "gen/render/render_ptr_slot.h"
+#include "ogre/audio/OgreISound.h"
 
 Ogre::SoundNode::SoundNode()
 
@@ -20,9 +22,18 @@ Ogre::SoundNode::SoundNode(char const*, Ogre::SoundCreateInfo3D const&)
 {
 }
 
+// ---- ~SoundNode @ 0103fff0 ----
+// 原库回填本类 vptr 后, 对 +0x21c 的 ISound 走删除析构(+0x04)并清槽, 再调基类析构.
 Ogre::SoundNode::~SoundNode()
 
 {
+  Ogre::ISound* sound = Ogre::RenderSlot::Ptr<Ogre::ISound>(this, 0x21c, this->f021c_ptr);
+  if (sound != 0) {
+    delete sound;
+    Ogre::RenderSlot::Clear(this, 0x21c);
+    this->f021c_ptr = 0;
+  }
+  Ogre::MovableObject::~MovableObject();
 }
 
 // ---- getRTTI @ 0x0103ffe4
@@ -89,9 +100,18 @@ void Ogre::SoundNode::play()
 {
 }
 
-void Ogre::SoundNode::setDistance(float, float)
+// ---- setDistance @ 01040700 ----
+// 反汇编 0x01040700: +0x1e4 <- r1(第一个距离), +0x1e8 <- r2(第二个距离), 随后
+// 对 +0x21c 的 ISound 走 +0x3c(slot15) 且 r1/r2 原样透传(反编译器漏掉了这两个实参).
+void Ogre::SoundNode::setDistance(float minDistance, float maxDistance)
 
 {
+  std::memcpy(&f01e4_u32, &minDistance, 4);
+  f01e8_f32 = maxDistance;
+  Ogre::ISound* sound = Ogre::RenderSlot::Ptr<Ogre::ISound>(this, 0x21c, this->f021c_ptr);
+  if (sound != 0) {
+    sound->setDistance(minDistance, maxDistance);
+  }
 }
 
 // ---- setIsLoop @ 0104086c
@@ -128,14 +148,29 @@ void Ogre::SoundNode::setVelocity(Ogre::Vector3 const&)
 {
 }
 
-void Ogre::SoundNode::setVolume(float)
+// ---- setVolume @ 010404ac ----
+// 原库先把音量写 +0x1ec, 再对 +0x21c 的 ISound 走 +0x0c(slot3) 下发(值为 0 也下发).
+void Ogre::SoundNode::setVolume(float volume)
 
 {
+  f01ec_f32 = volume;
+  Ogre::ISound* sound = Ogre::RenderSlot::Ptr<Ogre::ISound>(this, 0x21c, this->f021c_ptr);
+  if (sound != 0) {
+    sound->setVolume(volume);
+  }
 }
 
+// ---- stop @ 010404dc ----
+// 原库对 +0x21c 的 ISound 走删除析构(+0x04), 成功后把槽清 0.
 void Ogre::SoundNode::stop()
 
 {
+  Ogre::ISound* sound = Ogre::RenderSlot::Ptr<Ogre::ISound>(this, 0x21c, this->f021c_ptr);
+  if (sound != 0) {
+    delete sound;
+    Ogre::RenderSlot::Clear(this, 0x21c);
+    this->f021c_ptr = 0;
+  }
 }
 
 Ogre::RuntimeClass Ogre::SoundNode::m_RTTI("SoundNode", &Ogre::MovableObject::m_RTTI, 100, &Ogre::SoundNode::newObject);

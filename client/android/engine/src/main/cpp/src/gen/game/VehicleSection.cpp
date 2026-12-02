@@ -29,9 +29,9 @@ undefined4 VehicleSection::getBiomeGen(WCoord const& arg1)
   return (*(unsigned int *)((char *)(const void *)this + 0xb0));
 }
 
-int VehicleSection::getBlock(int, int, int)
+uint16_t *VehicleSection::getBlock(int, int, int)
 {
-  return (int)0;
+  return nullptr;
 }
 
 int VehicleSection::getNeighborBlock(WCoord const&, DirectionType)

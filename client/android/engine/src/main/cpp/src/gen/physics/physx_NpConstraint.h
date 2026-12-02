@@ -25,7 +25,7 @@ public:
   virtual void setActors(physx::PxRigidActor*, physx::PxRigidActor*);  // vt[8]
   virtual void markDirty();  // vt[9]
   virtual void setFlags(_cg_tmpl_physx_PxFlags_physx_PxConstraintFlag_Enum_unsigned_short);  // vt[10]
-  virtual void getFlags();  // vt[11]
+  virtual unsigned short getFlags() const;  // vt[11] (原库经 sret 口返回 2 字节标志字)
   virtual void setFlag(physx::PxConstraintFlag::Enum, bool);  // vt[12]
   virtual void getForce(physx::PxVec3&, physx::PxVec3&);  // vt[13]
   virtual uint isValid();  // vt[14]

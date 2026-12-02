@@ -399,7 +399,7 @@ RichText::RichText(RichText const& p1)
     (*(uint32_t *)((char *)this + 0x174)) = 0;
   }
   else {
-    pObj = (uint32_t *)::operator new(0x18);
+    pObj = (uint32_t *)::operator new(sizeof(uint32_t));
     pSrc = (uint32_t *)(*(uint32_t *)(__b_p1 + 0x174));
     for (k = 0; k < 6; k = k + 1) {
       pObj[k] = pSrc[k];

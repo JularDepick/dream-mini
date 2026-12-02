@@ -3,16 +3,22 @@
 #include "gen/game/BlockFuelTank.h"
 #include "gen/game/WCoord.h"
 
+// ---- BlockFuelTank @ 00daf3f0
 BlockFuelTank::BlockFuelTank()
 {
+  /* 原库体只有基类构造转调与 vptr 改写, 均属语言级隐式行为. */
 }
 
+// ---- ~BlockFuelTank @ 00daf040
 BlockFuelTank::~BlockFuelTank()
 {
+  /* 原库体只有 vptr 改写与基类析构转调, 宿主编译器在析构入口自行布置 vptr 并串接基类析构, 故空体即等价. */
 }
 
-void BlockFuelTank::init(int)
+// ---- init @ 00daf6d8
+void BlockFuelTank::init(int arg1)
 {
+  ModelBlockMaterial::init(arg1);
 }
 
 int BlockFuelTank::getClassName() const
@@ -44,8 +50,10 @@ void BlockFuelTank::onBlockAdded(World*, WCoord const&)
 {
 }
 
-void BlockFuelTank::onBlockRemoved(World*, WCoord const&, int, int)
+// ---- onBlockRemoved @ 00daf6e0
+void BlockFuelTank::onBlockRemoved(World* arg1, WCoord const& arg2, int arg3, int arg4)
 {
+  BlockMaterial::onBlockRemoved(arg1, arg2, arg3, arg4);
 }
 
 void BlockFuelTank::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)

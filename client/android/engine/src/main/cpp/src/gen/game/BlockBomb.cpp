@@ -6,8 +6,12 @@ BlockBomb::BlockBomb()
 {
 }
 
+// ---- ~BlockBomb @ 006ec620 ----
 BlockBomb::~BlockBomb()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockBomb::getClassName() const
@@ -33,9 +37,13 @@ void BlockBomb::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
 {
 }
 
+// ---- newObject @ 0x006c3004 ----
 int * BlockBomb::newObject()
 {
-  return 0;
+  // 原库 func_0x00a37a0c(0xa8) 即 ::operator new(sizeof(BlockBomb)), 随后就地构造并写回 vptr.
+  BlockBomb *pObj = (BlockBomb *)::operator new(sizeof(BlockBomb));
+  ::new ((void *)pObj) BlockBomb();
+  return (int *)pObj;
 }
 
 static_assert(sizeof(BlockBomb_layout32) == 12, "sizeof mismatch for BlockBomb");

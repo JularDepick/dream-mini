@@ -2,6 +2,11 @@
 // class: physx::NpRigidStatic
 #include "gen/physics/physx_NpRigidStatic.h"
 
+#include "gen/th_abi.h"
+#include "gen/physics/physx_NpActor.h"
+#include "gen/physics/physx_NpShapeManager.h"
+#include "gen/physics/physx_Sc_RigidCore.h"
+
 physx::NpRigidStatic::NpRigidStatic()
 {
 }
@@ -10,8 +15,17 @@ physx::NpRigidStatic::NpRigidStatic(physx::PxTransform const&)
 {
 }
 
+// ---- ~NpRigidStatic @ 0x012eb404 ----
+// 原库: 依次写主 vptr 与两处次 vptr (编译器生成, 不落地), 再按成员顺序拆解内嵌子对象:
+// +0x40 的 Sc::RigidCore, +0x14 的 NpShapeManager, 然后由 +0x0c 的 NpActor 先把 this 注销
+// (onActorRelease 收的是整对象) 再析构自身.
 physx::NpRigidStatic::~NpRigidStatic()
 {
+  thAt<0x40, physx::Sc::RigidCore>(this)->~RigidCore();
+  thAt<0x14, physx::NpShapeManager>(this)->~NpShapeManager();
+  physx::NpActor* actor = thAt<0xc, physx::NpActor>(this);
+  actor->onActorRelease(reinterpret_cast<physx::PxActor*>(this));
+  actor->~NpActor();
 }
 
 void physx::NpRigidStatic::release()

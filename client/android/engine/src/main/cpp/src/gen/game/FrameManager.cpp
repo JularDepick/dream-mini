@@ -372,7 +372,7 @@ FrameManager::FrameManager()
   (*(uint32_t *)((char *)this + 0x148)) = 0;
   (*(uint32_t *)((char *)this + 0x140)) = 0;
   (*(uint32_t *)((char *)this + 0x134)) = 0;
-  piVar3 = (int *)::operator new(0x34);
+  piVar3 = (int *)::operator new(sizeof(int));
   piVar3[0] = iVar8 + 0xc;
   piVar3[1] = iVar8 + 0xc;
   piVar3[8] = 0;

@@ -38,9 +38,11 @@ void BlockAlienCloud::onActorWalking(World*, WCoord const&, ClientActor*)
 {
 }
 
+// ---- newObject @ 006c4c34 ----
 int * BlockAlienCloud::newObject()
 {
-  return 0;
+  // 原库 operator new(0xe0) 后调 BasicBlockMaterial::BasicBlockMaterial(), 由本类构造链完成.
+  return (int *)new BlockAlienCloud();
 }
 
 static_assert(sizeof(BlockAlienCloud_layout32) == 140, "sizeof mismatch for BlockAlienCloud");

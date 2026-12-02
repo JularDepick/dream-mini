@@ -37,7 +37,7 @@ public:
   undefined4 getAirLandBiome(int, int);  // 0x009cb380
   void getBiome(int, int);  // 0x009cb358
   void getBiomeGen(int, int);  // 0x009cb3a8
-  int getBlock(int, int, int);  // 0x009cb3ec
+  uint16_t *getBlock(int, int, int);  // 0x009cb3ec
   int getPrecipitationHeight(int, int);  // 0x009cbd28
   int * getSearchBlocks(int);  // 0x009cc21c
   int getTopFilledSegment();  // 0x009cb06c

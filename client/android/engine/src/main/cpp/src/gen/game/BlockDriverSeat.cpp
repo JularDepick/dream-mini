@@ -6,8 +6,11 @@ BlockDriverSeat::BlockDriverSeat()
 {
 }
 
+// ---- ~BlockDriverSeat @ 006d21b4
 BlockDriverSeat::~BlockDriverSeat()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  // 原库尾调用 ModelBlockMaterial::~ModelBlockMaterial(); 由 C++ 析构链(经 BlockPhysicsParts)自动执行, 不再显式重复调用.
 }
 
 int BlockDriverSeat::getClassName() const
@@ -44,9 +47,11 @@ undefined4 BlockDriverSeat::outputStrongEnergy(World*, WCoord const&, WCoord con
   return (undefined4)0;
 }
 
+// ---- newObject @ 006c3ac8
 int * BlockDriverSeat::newObject()
 {
-  return 0;
+  // 原库 operator new(0xac) -> ModelBlockMaterial 构造 -> 写回虚表 +8, 由 new 表达式一并完成.
+  return (int *)new BlockDriverSeat();
 }
 
 static_assert(sizeof(BlockDriverSeat_layout32) == 4, "sizeof mismatch for BlockDriverSeat");

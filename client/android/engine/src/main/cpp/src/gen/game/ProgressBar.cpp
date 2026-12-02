@@ -145,7 +145,7 @@ ProgressBar::ProgressBar(ProgressBar const& p1)
     (*(uint32_t *)((char *)this + 0x164)) = 0;
   }
   else {
-    iVar1 = (uintptr_t)::operator new(0x178);
+    iVar1 = (uintptr_t)::operator new(sizeof(Texture));
     (::new ((void *)(iVar1)) Texture());
     (*(uint32_t *)((char *)this + 0x164)) = iVar1;
   }

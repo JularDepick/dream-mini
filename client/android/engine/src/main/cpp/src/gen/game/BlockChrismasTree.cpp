@@ -6,8 +6,12 @@ BlockChrismasTree::BlockChrismasTree()
 {
 }
 
+// ---- ~BlockChrismasTree @ 0x00d9cd50 ----
 BlockChrismasTree::~BlockChrismasTree()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在析构入口自行布置 vptr, 此处按语义保留槽值.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockChrismasTree::getClassName() const

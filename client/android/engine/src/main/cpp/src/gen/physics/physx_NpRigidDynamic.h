@@ -83,7 +83,7 @@ public:
   virtual float getSleepThreshold() const;  // vt[66]
   virtual void setStabilizationThreshold(float);  // vt[67]
   virtual float getStabilizationThreshold() const;  // vt[68]
-  virtual void getRigidDynamicLockFlags();  // vt[69]
+  virtual unsigned char getRigidDynamicLockFlags() const;  // vt[69] (原库经 sret 口返回 1 字节锁定标志)
   virtual void setRigidDynamicLockFlag(physx::PxRigidDynamicLockFlag::Enum, bool);  // vt[70]
   virtual void setRigidDynamicLockFlags(_cg_tmpl_physx_PxFlags_physx_PxRigidDynamicLockFlag_Enum_unsigned_char);  // vt[71]
   virtual void setWakeCounter(float);  // vt[72]

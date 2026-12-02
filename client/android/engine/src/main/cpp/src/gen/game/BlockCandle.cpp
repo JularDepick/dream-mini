@@ -6,12 +6,19 @@ BlockCandle::BlockCandle()
 {
 }
 
+// ---- ~BlockCandle @ 0x00dc5da8 ----
 BlockCandle::~BlockCandle()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在析构入口自行布置 vptr, 此处按语义保留槽值.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
-void BlockCandle::init(int)
+// ---- init @ 0x00dc6238 ----
+void BlockCandle::init(int arg1)
 {
+  BlockLamp::init(arg1);
+  return;
 }
 
 int BlockCandle::getClassName() const
@@ -28,9 +35,13 @@ undefined4 BlockCandle::onTrigger(World*, WCoord const&, DirectionType, ClientPl
   return (undefined4)0;
 }
 
+// ---- newObject @ 0x006c3588 ----
 int * BlockCandle::newObject()
 {
-  return 0;
+  // 原库 func_0x00a37a0c(0xac) 即 ::operator new(sizeof(BlockCandle)), 随后就地构造并写回 vptr.
+  BlockCandle *pObj = (BlockCandle *)::operator new(sizeof(BlockCandle));
+  ::new ((void *)pObj) BlockCandle();
+  return (int *)pObj;
 }
 
 unsigned int BlockCandle::m_ActiveID = 0;

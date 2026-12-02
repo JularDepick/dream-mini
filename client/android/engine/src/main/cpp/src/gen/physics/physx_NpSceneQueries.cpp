@@ -2,6 +2,10 @@
 // class: physx::NpSceneQueries
 #include "gen/physics/physx_NpSceneQueries.h"
 
+#include "gen/th_abi.h"
+#include "gen/physics/physx_Scb_Scene.h"
+#include "gen/physics/physx_Sq_SceneQueryManager.h"
+
 physx::NpSceneQueries::NpSceneQueries()
 {
 }
@@ -10,8 +14,13 @@ physx::NpSceneQueries::NpSceneQueries(physx::PxSceneDesc const&)
 {
 }
 
+// ---- ~NpSceneQueries @ 0x011d4f48 ----
+// 原库: 写主 vptr (编译器生成, 不落地), 再按成员顺序析构 +0x15d0 内嵌的 Sq::SceneQueryManager
+// 与 +0x10 内嵌的 Scb::Scene.
 physx::NpSceneQueries::~NpSceneQueries()
 {
+  thAt<0x15d0, physx::Sq::SceneQueryManager>(this)->~SceneQueryManager();
+  thAt<0x10, physx::Scb::Scene>(this)->~Scene();
 }
 
 void physx::NpSceneQueries::raycast(physx::PxVec3 const&, physx::PxVec3 const&, float, _cg_tmpl_physx_PxHitCallback_physx_PxRaycastHit, _cg_tmpl_physx_PxFlags_physx_PxHitFlag_Enum_unsigned_short, physx::PxQueryFilterData const&, physx::PxQueryFilterCallback*, physx::PxQueryCache const*) const

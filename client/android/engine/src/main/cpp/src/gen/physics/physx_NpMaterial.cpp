@@ -2,6 +2,7 @@
 // class: physx::NpMaterial
 #include "gen/physics/physx_NpMaterial.h"
 #include "gen/physics/physx_shdfnd.h"
+#include "gen/physics/physx_NpPhysics.h"
 
 physx::NpMaterial::NpMaterial()
 {
@@ -11,10 +12,18 @@ physx::NpMaterial::NpMaterial(physx::Sc::MaterialCore const&)
 {
 }
 
+// ---- ~NpMaterial @ 0x012e3664 ----
+// 原库: 先写两处 vptr (主表 +0x00 与次表 +0x0c, 编译器生成, 不落地),
+// 再把 this 交给 NpPhysics 单例从材质表摘除, 无返回值.
 physx::NpMaterial::~NpMaterial()
 {
+  physx::NpPhysics::mInstance->removeMaterialFromTable(*this);
 }
 
+// ---- release @ 0x012e3894 ----
+// 跳过: 原库先对 +0x10 的引用计数做 shdfnd::atomicDecrement 并判新值是否为 0, 为 0 时经
+// +0x0c 次表 vt[1] 尾调释放 (该槽未具名). 另外生成头把 atomicDecrement 声明成 void,
+// 与本处"取返回值"的用法对不上, 两处都属未定名项, 按规则整函数跳过.
 void physx::NpMaterial::release()
 {
 }

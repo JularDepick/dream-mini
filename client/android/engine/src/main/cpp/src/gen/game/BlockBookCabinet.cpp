@@ -2,12 +2,19 @@
 // class: BlockBookCabinet
 #include "gen/game/BlockBookCabinet.h"
 
-BlockBookCabinet::BlockBookCabinet()
+// ---- BlockBookCabinet @ 0x00d96b3c ----
+BlockBookCabinet::BlockBookCabinet() : ModelBlockMaterial()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在构造入口自行布置 vptr, 此处按语义保留槽值.
+  return;
 }
 
+// ---- ~BlockBookCabinet @ 0x00d966b8 ----
 BlockBookCabinet::~BlockBookCabinet()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在析构入口自行布置 vptr, 此处按语义保留槽值.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockBookCabinet::getClassName() const

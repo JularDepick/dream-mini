@@ -11,6 +11,8 @@ class NpActor
 public:
   class Offsets;
 
+  ~NpActor();  // 0x012c0798 (原库空体)
+
   void addConnector(physx::NpConnectorType::Enum, physx::PxBase*, char const*);  // 0x012c238c
   void addConstraintsToSceneInternal();  // 0x012c2720
   void exportExtraData(physx::PxSerializationContext&);  // 0x012c20dc

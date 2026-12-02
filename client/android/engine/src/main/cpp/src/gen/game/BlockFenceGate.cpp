@@ -6,8 +6,11 @@ BlockFenceGate::BlockFenceGate()
 {
 }
 
+// ---- ~BlockFenceGate @ 00daa3b4
 BlockFenceGate::~BlockFenceGate()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  // 原库尾调用 ModelBlockMaterial::~ModelBlockMaterial(); 由 C++ 析构链自动执行, 不再显式重复调用.
 }
 
 int BlockFenceGate::getClassName() const
@@ -19,8 +22,11 @@ void BlockFenceGate::createCollideData(CollisionDetect*, World*, WCoord const&)
 {
 }
 
-void BlockFenceGate::createPickData(CollisionDetect*, World*, WCoord const&)
+// ---- createPickData @ 00daa670
+void BlockFenceGate::createPickData(CollisionDetect* collide, World* world, WCoord const& pos)
 {
+  // 原库 createPickData 体只有一条 bl createCollideData: r1/r2/r3 未改动, 三实参原样下传.
+  ModelBlockMaterial::createCollideData(collide, world, pos);
 }
 
 uint BlockFenceGate::canBlocksMovement(World*, WCoord const&)
@@ -74,9 +80,11 @@ void BlockFenceGate::actorCollide(World*, WCoord const&)
 {
 }
 
+// ---- newObject @ 006c30e4
 int * BlockFenceGate::newObject()
 {
-  return 0;
+  // 原库 operator new(0xa8) -> ModelBlockMaterial 构造 -> 写回虚表 +8, 由 new 表达式一并完成.
+  return (int *)new BlockFenceGate();
 }
 
 static_assert(sizeof(BlockFenceGate_layout32) == 264, "sizeof mismatch for BlockFenceGate");

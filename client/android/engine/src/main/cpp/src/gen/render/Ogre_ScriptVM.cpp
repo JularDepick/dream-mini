@@ -2,6 +2,22 @@
 // class: Ogre::ScriptVM
 #include "gen/render/Ogre_ScriptVM.h"
 
+extern "C" {
+#include "lua.h"
+}
+
+#include "tolua++.h"
+
+#include "gen/render/render_ptr_slot.h"
+#include "ogre/utils/OgreLockSection.h"
+
+namespace {
+
+// 原库 luagc 的阈值: 字面量池 0x00ee5c90 处的 double 9000.0 (已用内存 KB).
+const double kLuaGcThresholdKb = 9000.0;
+
+}  // namespace
+
 Ogre::ScriptVM::ScriptVM()
 
 {
@@ -12,9 +28,18 @@ Ogre::ScriptVM::ScriptVM(unsigned long)
 {
 }
 
+// ---- ~ScriptVM @ 00ee5c24 ----
+// 原库: +0x00 的 lua_State 槽非空则 lua_close, 随后析构 +0x08 的 LockSection 子对象.
 Ogre::ScriptVM::~ScriptVM()
 
 {
+  lua_State* state = Ogre::RenderSlot::Ptr<lua_State>(this, 0x00, this->f0000_u32);
+  if (state != 0) {
+    lua_close(state);
+    Ogre::RenderSlot::Clear(this, 0x00);
+  }
+  reinterpret_cast<Ogre::LockSection*>(
+      reinterpret_cast<unsigned char*>(this) + 0x08)->~LockSection();
 }
 
 void Ogre::ScriptVM::LuaStateAlloc(void*, void*, unsigned int, unsigned int)
@@ -112,9 +137,21 @@ undefined4 Ogre::ScriptVM::loadString(char const*)
   return (undefined4)0;
 }
 
+// ---- luagc @ 00ee5c70 ----
+// 原库取 getLuaMemCount()(已用内存 KB, 返回 double) 与 9000.0 比较, >= 则整回收
+// (lua_gc 的第 2 参 2 即 LUA_GCCOLLECT). getLuaMemCount 本体尚未落地, 这里按它在原库
+// 里的算法就地算: 字节 = GCCOUNTB(不足 1KB 的余字节) + GCCOUNT(整 KB) * 1024, >>10 得 KB.
 void Ogre::ScriptVM::luagc()
 
 {
+  lua_State* state = Ogre::RenderSlot::Ptr<lua_State>(this, 0x00, this->f0000_u32);
+  const int extraBytes = lua_gc(state, LUA_GCCOUNTB, 0);
+  const int kiloBytes = lua_gc(state, LUA_GCCOUNT, 0);
+  const int totalBytes = extraBytes + kiloBytes * 1024;
+  const double memKb = static_cast<double>(totalBytes / 1024);
+  if (memKb >= kLuaGcThresholdKb) {
+    lua_gc(state, LUA_GCCOLLECT, 0);
+  }
 }
 
 void Ogre::ScriptVM::preInitLuaState()
@@ -122,9 +159,17 @@ void Ogre::ScriptVM::preInitLuaState()
 {
 }
 
-void Ogre::ScriptVM::setUserTypePointer(char const*, char const*, void*)
+// ---- setUserTypePointer @ 00ee6ac0 ----
+// 反汇编 0x00ee6ac0: top = lua_gettop(L); tolua_pushusertype(L, ptr, type);
+// lua_setfield(L, 池字 -10002 = LUA_GLOBALSINDEX, name); lua_settop(L, top).
+void Ogre::ScriptVM::setUserTypePointer(char const* name, char const* type, void* ptr)
 
 {
+  lua_State* state = Ogre::RenderSlot::Ptr<lua_State>(this, 0x00, this->f0000_u32);
+  const int top = lua_gettop(state);
+  tolua_pushusertype(state, ptr, type);
+  lua_setfield(state, LUA_GLOBALSINDEX, name);
+  lua_settop(state, top);
 }
 
 // ---- setValue @ 00ee6b50

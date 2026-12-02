@@ -2,16 +2,26 @@
 // class: BlockBuildBluePrint
 #include "gen/game/BlockBuildBluePrint.h"
 
-BlockBuildBluePrint::BlockBuildBluePrint()
+// ---- BlockBuildBluePrint @ 0x00d98538 ----
+BlockBuildBluePrint::BlockBuildBluePrint() : ModelBlockMaterial()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在构造入口自行布置 vptr, 此处按语义保留槽值.
+  return;
 }
 
+// ---- ~BlockBuildBluePrint @ 0x00d97f18 ----
 BlockBuildBluePrint::~BlockBuildBluePrint()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在析构入口自行布置 vptr, 此处按语义保留槽值.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
-void BlockBuildBluePrint::init(int)
+// ---- init @ 0x00d98554 ----
+void BlockBuildBluePrint::init(int arg1)
 {
+  ModelBlockMaterial::init(arg1);
+  return;
 }
 
 int BlockBuildBluePrint::getClassName() const
@@ -19,8 +29,11 @@ int BlockBuildBluePrint::getClassName() const
   return (int)0;
 }
 
-void BlockBuildBluePrint::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+// ---- createBlockMesh @ 0x00d9862c ----
+void BlockBuildBluePrint::createBlockMesh(BaseSection* arg1, WCoord const& arg2, SectionMesh* arg3)
 {
+  ModelBlockMaterial::createBlockMesh(arg1, arg2, arg3);
+  return;
 }
 
 void BlockBuildBluePrint::onBlockAdded(World*, WCoord const&)

@@ -10,7 +10,7 @@ typedef uintptr_t (*ui01_Fn)(...);
 ActorExpOrb::ActorExpOrb()
 {
   f01b8_ptr = 0;
-  OrbLocoMotion *pVar1 = (OrbLocoMotion *)::operator new(0xf4);
+  OrbLocoMotion *pVar1 = (OrbLocoMotion *)::operator new(sizeof(OrbLocoMotion));
   ::new ((void *)pVar1) OrbLocoMotion(this);
   rbSetPtrSlot(f00a8_ptr, (uintptr_t)pVar1);
   f01c0_u32 = 10;

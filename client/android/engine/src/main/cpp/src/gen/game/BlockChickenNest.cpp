@@ -6,8 +6,12 @@ BlockChickenNest::BlockChickenNest()
 {
 }
 
+// ---- ~BlockChickenNest @ 0x00d9ccb0 ----
 BlockChickenNest::~BlockChickenNest()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在析构入口自行布置 vptr, 此处按语义保留槽值.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockChickenNest::getClassName() const
@@ -25,9 +29,13 @@ void BlockChickenNest::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
+// ---- newObject @ 0x006c36d4 ----
 int * BlockChickenNest::newObject()
 {
-  return 0;
+  // 原库 func_0x00a37a0c(0xa8) 即 ::operator new(sizeof(BlockChickenNest)), 随后就地构造并写回 vptr.
+  BlockChickenNest *pObj = (BlockChickenNest *)::operator new(sizeof(BlockChickenNest));
+  ::new ((void *)pObj) BlockChickenNest();
+  return (int *)pObj;
 }
 
 static_assert(sizeof(BlockChickenNest_layout32) == 4, "sizeof mismatch for BlockChickenNest");

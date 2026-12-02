@@ -6,8 +6,12 @@ BlockCake::BlockCake()
 {
 }
 
+// ---- ~BlockCake @ 0x00d99e40 ----
 BlockCake::~BlockCake()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在析构入口自行布置 vptr, 此处按语义保留槽值.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockCake::getClassName() const
@@ -28,9 +32,13 @@ void BlockCake::getProtoBlockGeomID(int*, int*)
 {
 }
 
+// ---- newObject @ 0x006c3030 ----
 int * BlockCake::newObject()
 {
-  return 0;
+  // 原库 func_0x00a37a0c(0xa8) 即 ::operator new(sizeof(BlockCake)), 随后就地构造并写回 vptr.
+  BlockCake *pObj = (BlockCake *)::operator new(sizeof(BlockCake));
+  ::new ((void *)pObj) BlockCake();
+  return (int *)pObj;
 }
 
 static_assert(sizeof(BlockCake_layout32) == 4, "sizeof mismatch for BlockCake");

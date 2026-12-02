@@ -7,8 +7,12 @@ BTNodeFactory::BTNodeFactory()
 {
 }
 
+// ---- ~BTNodeFactory @ 00fbcd4c ----
 BTNodeFactory::~BTNodeFactory()
 {
+  // 原库此处只写回虚表地址(+0x0)并调 BTFactory<BTNodeBase>::~BTFactory(); vptr 区按口径跳过,
+  // 生成头未声明该基类, 析构链没有其他可写点.
+  return;
 }
 
 int * BTNodeFactory::CreateNode(int, char const*)

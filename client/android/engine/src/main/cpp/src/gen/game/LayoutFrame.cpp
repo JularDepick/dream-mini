@@ -423,7 +423,7 @@ LayoutFrame::LayoutFrame(LayoutFrame const& p1)
   while (uVar13 < (uint32_t)(((*(uint32_t *)(__b_p1 + 0x98)) - (uint32_t)(uintptr_t)puVar9) >> 2)) {
     iVar10 = (*(uint32_t *)(puVar9 + uVar13 * 4));
     if (iVar10 != 0) {
-      puVar2 = (uint32_t *)::operator new(0xa0);
+      puVar2 = (uint32_t *)::operator new(sizeof(uint32_t));
       (::new ((void *)(puVar2)) LayoutFrame(*(LayoutFrame const *)(uintptr_t)iVar10));
       puVar7 = (char *)(*(uint32_t *)((char *)this + 0x98));
       if ((uint32_t)(uintptr_t)puVar7 == (*(uint32_t *)((char *)this + 0x9c))) {

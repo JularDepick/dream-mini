@@ -6,8 +6,10 @@ BlockFullyCustom::BlockFullyCustom()
 {
 }
 
+// ---- ~BlockFullyCustom @ 00daf71c
 BlockFullyCustom::~BlockFullyCustom()
 {
+  /* 原库体只有 vptr 改写与基类析构转调, 宿主编译器在析构入口自行布置 vptr 并串接基类析构, 故空体即等价. */
 }
 
 int BlockFullyCustom::getClassName() const

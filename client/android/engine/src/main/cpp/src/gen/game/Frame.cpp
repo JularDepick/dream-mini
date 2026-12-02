@@ -474,7 +474,7 @@ LAB_00f1442c:
           uVar1 = ((ui01_Fn)(*(void **)(*piVar10 + 4)))(piVar10);
           iVar5 = stub_stub_func_0x00642508(uVar1,("Texture"));
           if (iVar5 == 0) {
-            piVar2 = (int *)(uintptr_t)::operator new(0x178);
+            piVar2 = (int *)(uintptr_t)::operator new(sizeof(Texture));
             (::new ((void *)(piVar2)) Texture());
           }
           else {
@@ -488,14 +488,14 @@ LAB_00f1442c:
               uVar1 = ((ui01_Fn)(*(void **)(*piVar10 + 4)))(piVar10);
               iVar5 = stub_stub_func_0x00642508(uVar1,("FontString"));
               if (iVar5 == 0) {
-                piVar2 = (int *)(uintptr_t)::operator new(0x138);
+                piVar2 = (int *)(uintptr_t)::operator new(sizeof(FontString));
                 (::new ((void *)(piVar2)) FontString());
               }
               else {
                 uVar1 = ((ui01_Fn)(*(void **)(*piVar10 + 4)))(piVar10);
                 iVar5 = stub_stub_func_0x00642508(uVar1,("ModelView"));
                 if (iVar5 == 0) {
-                  piVar2 = (int *)(uintptr_t)::operator new(0x2f8);
+                  piVar2 = (int *)(uintptr_t)::operator new(sizeof(ModelView));
                   (::new ((void *)(piVar2)) ModelView());
                 }
                 else {
@@ -553,7 +553,7 @@ LAB_00f143b8:
       uVar1 = ((ui01_Fn)(*(void **)(*piVar10 + 4)))(piVar10);
       iVar5 = stub_stub_func_0x00642508(uVar1,("Button"));
       if (iVar5 == 0) {
-        piVar2 = (int *)(uintptr_t)::operator new(0x1d8);
+        piVar2 = (int *)(uintptr_t)::operator new(sizeof(Button));
         (::new ((void *)(piVar2)) Button());
 LAB_00f14564:
         piVar10 = (int *)(*(uint32_t *)((char *)this + 0xf0));
@@ -581,28 +581,28 @@ LAB_00f14570:
             uVar1 = ((ui01_Fn)(*(void **)(*piVar10 + 4)))(piVar10);
             iVar5 = stub_stub_func_0x00642508(uVar1,("IconBar"));
             if (iVar5 == 0) {
-              piVar2 = (int *)(uintptr_t)::operator new(0x1d8);
+              piVar2 = (int *)(uintptr_t)::operator new(sizeof(IconBar));
               (::new ((void *)(piVar2)) IconBar());
             }
             else {
               uVar1 = ((ui01_Fn)(*(void **)(*piVar10 + 4)))(piVar10);
               iVar5 = stub_stub_func_0x00642508(uVar1,("ListBox"));
               if (iVar5 == 0) {
-                piVar2 = (int *)(uintptr_t)::operator new(0x188);
+                piVar2 = (int *)(uintptr_t)::operator new(sizeof(ListBox));
                 (::new ((void *)(piVar2)) ListBox());
               }
               else {
                 uVar1 = ((ui01_Fn)(*(void **)(*piVar10 + 4)))(piVar10);
                 iVar5 = stub_stub_func_0x00642508(uVar1,("RichText"));
                 if (iVar5 == 0) {
-                  piVar2 = (int *)(uintptr_t)::operator new(0x248);
+                  piVar2 = (int *)(uintptr_t)::operator new(sizeof(RichText));
                   (::new ((void *)(piVar2)) RichText());
                 }
                 else {
                   uVar1 = ((ui01_Fn)(*(void **)(*piVar10 + 4)))(piVar10);
                   iVar5 = stub_stub_func_0x00642508(uVar1,("LineFrame"));
                   if (iVar5 == 0) {
-                    piVar2 = (int *)(uintptr_t)::operator new(0x178);
+                    piVar2 = (int *)(uintptr_t)::operator new(sizeof(LineFrame));
                     (::new ((void *)(piVar2)) LineFrame());
                   }
                   else {
@@ -616,14 +616,14 @@ LAB_00f14570:
                       uVar1 = ((ui01_Fn)(*(void **)(*piVar10 + 4)))(piVar10);
                       iVar5 = stub_stub_func_0x00642508(uVar1,("SlidingFrame"));
                       if (iVar5 == 0) {
-                        piVar2 = (int *)(uintptr_t)::operator new(0x1e8);
+                        piVar2 = (int *)(uintptr_t)::operator new(sizeof(SlidingFrame));
                         (::new ((void *)(piVar2)) SlidingFrame());
                       }
                       else {
                         uVar1 = ((ui01_Fn)(*(void **)(*piVar10 + 4)))(piVar10);
                         iVar5 = stub_stub_func_0x00642508(uVar1,("ProgressBar"));
                         if (iVar5 == 0) {
-                          piVar2 = (int *)(uintptr_t)::operator new(0x188);
+                          piVar2 = (int *)(uintptr_t)::operator new(sizeof(ProgressBar));
                           (::new ((void *)(piVar2)) ProgressBar());
                         }
                         else {
@@ -644,21 +644,21 @@ LAB_00f14570:
                               uVar1 = ((ui01_Fn)(*(void **)(*piVar10 + 4)))(piVar10);
                               iVar5 = stub_stub_func_0x00642508(uVar1,("Fanshape"));
                               if (iVar5 == 0) {
-                                piVar2 = (int *)(uintptr_t)::operator new(0x178);
+                                piVar2 = (int *)(uintptr_t)::operator new(sizeof(Fanshape));
                                 (::new ((void *)(piVar2)) Fanshape());
                               }
                               else {
                                 uVar1 = ((ui01_Fn)(*(void **)(*piVar10 + 4)))(piVar10);
                                 iVar5 = stub_stub_func_0x00642508(uVar1,("ListViewFrame"));
                                 if (iVar5 == 0) {
-                                  piVar2 = (int *)(uintptr_t)::operator new(0x278);
+                                  piVar2 = (int *)(uintptr_t)::operator new(sizeof(ListViewFrame));
                                   (::new ((void *)(piVar2)) ListViewFrame());
                                 }
                                 else {
                                   uVar1 = ((ui01_Fn)(*(void **)(*piVar10 + 4)))(piVar10);
                                   iVar5 = stub_stub_func_0x00642508(uVar1,("TreeFrame"));
                                   if (iVar5 == 0) {
-                                    piVar2 = (int *)(uintptr_t)::operator new(0x1c0);
+                                    piVar2 = (int *)(uintptr_t)::operator new(sizeof(Frame));
                                     (::new ((void *)(piVar2)) Frame());
                                     *piVar2 = *(int *)(iRam00f14b84 + 0xf149fc) + 8;
                                     stub_stub_func_0x00f12538(piVar2 + 0x59,piVar10 + 0x59);
@@ -741,7 +741,7 @@ LAB_00f14570:
                                     piVar2[0x6e] = piVar10[0x6e];
                                   }
                                   else {
-                                    piVar2 = (int *)(uintptr_t)::operator new(0x168);
+                                    piVar2 = (int *)(uintptr_t)::operator new(sizeof(Frame));
                                     (::new ((void *)(piVar2)) Frame());
                                   }
                                 }
@@ -799,7 +799,7 @@ LAB_00f145da:
     (*(uint32_t *)((char *)this + 0x15c)) = 0;
   }
   else {
-    iVar5 = (uintptr_t)::operator new(0x10);
+    iVar5 = (uintptr_t)::operator new(sizeof(FrameScript));
     (::new ((void *)(iVar5)) FrameScript());
     (*(uint32_t *)((char *)this + 0x15c)) = iVar5;
   }

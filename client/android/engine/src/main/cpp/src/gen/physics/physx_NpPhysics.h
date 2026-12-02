@@ -29,7 +29,7 @@ public:
   undefined4 createTriangleMesh(physx::PxInputStream&);  // 0x011c35e0
   uint getBVHStructures(physx::PxBVHStructure**, unsigned int, unsigned int);  // 0x011c36bc
   uint getConvexMeshes(physx::PxConvexMesh**, unsigned int, unsigned int);  // 0x011c3680
-  void getFoundation();  // 0x011c3294
+  physx::shdfnd::Foundation& getFoundation();  // 0x011c3294
   uint getHeightFields(physx::PxHeightField**, unsigned int, unsigned int);  // 0x011c3644
   int getMaterials(physx::PxMaterial**, unsigned int, unsigned int);  // 0x011c38b0
   undefined4 getNbBVHStructures();  // 0x011c36a8
@@ -56,6 +56,9 @@ public:
   void unregisterDeletionListener(physx::PxDeletionListener&);  // 0x011c43f8
   void unregisterDeletionListenerObjects(physx::PxDeletionListener&, physx::PxBase const* const*, unsigned int);  // 0x011c45ec
   void updateMaterial(physx::NpMaterial&);  // 0x011c3d10
+  // ---- static data members ----
+  // 原库材质/场景表的宿主单例: 反编译里以 (iRam..) 槽位间接给出, 与 NpFactory::mInstance 同口径.
+  static physx::NpPhysics* mInstance;
 };
 }
 

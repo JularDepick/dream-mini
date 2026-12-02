@@ -322,7 +322,7 @@ MultiEditBox::MultiEditBox(MultiEditBox const& p1)
   (*(uint8_t *)((char *)this + 0x18c)) = 1;
   stub_stub_func_0x01871e84(reinterpret_cast<uintptr_t>(this) + 0x190, __b_p1 + 0x190);
   if ((*(uint32_t *)((char *)this + 0x1a0)) != 0) {
-    pSliding = (SlidingFrame *)::operator new(0x1e8);
+    pSliding = (SlidingFrame *)::operator new(sizeof(SlidingFrame));
     (::new ((void *)(pSliding)) SlidingFrame(*(SlidingFrame const *)(uintptr_t)(*(uint32_t *)(__b_p1 + 0x1a0))));
     (*(uint32_t *)((char *)this + 0x1a0)) = (uint32_t)(uintptr_t)pSliding;
   }

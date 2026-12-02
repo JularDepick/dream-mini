@@ -6,8 +6,12 @@ BlockBookShelf::BlockBookShelf()
 {
 }
 
+// ---- ~BlockBookShelf @ 0x006c2da8 ----
 BlockBookShelf::~BlockBookShelf()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在析构入口自行布置 vptr, 此处按语义保留槽值.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockBookShelf::getClassName() const
@@ -20,9 +24,13 @@ undefined4 BlockBookShelf::onTrigger(World*, WCoord const&, DirectionType, Clien
   return (undefined4)0;
 }
 
+// ---- newObject @ 0x006c3ed0 ----
 int * BlockBookShelf::newObject()
 {
-  return 0;
+  // 原库 func_0x00a37a0c(0xa8) 即 ::operator new(sizeof(BlockBookShelf)), 随后就地构造并写回 vptr.
+  BlockBookShelf *pObj = (BlockBookShelf *)::operator new(sizeof(BlockBookShelf));
+  ::new ((void *)pObj) BlockBookShelf();
+  return (int *)pObj;
 }
 
 static_assert(sizeof(BlockBookShelf_layout32) == 4, "sizeof mismatch for BlockBookShelf");

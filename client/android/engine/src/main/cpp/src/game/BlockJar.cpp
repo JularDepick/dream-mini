@@ -137,7 +137,7 @@ void BlockJar::getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p
 {
   G14Coord3 const &c = g14Coord(p4);
   /* 原库 getBlock(区域) 的落点是该格方块数据指针 (ldrh 取低 16 位), 高 4 位既是网格编号. */
-  uint32_t data = (uint32_t)*(uint16_t const *)(uintptr_t)(uint32_t)p3->getBlock(c.x, c.y, c.z);
+  uint32_t data = (uint32_t)*(uint16_t const *)(uintptr_t)(uint32_t)*(uint16_t const *)p3->getBlock(c.x, c.y, c.z);
   uint32_t mesh = data >> 12;
   *p1 = (int)mesh;
   /* 网格编号越界 (>= 模板网格数) 时归 0; 第二出参恒 2 (箱体几何号). */

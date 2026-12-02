@@ -29,9 +29,9 @@ undefined4 Section::getBiomeGen(WCoord const&)
   return (undefined4)0;
 }
 
-int Section::getBlock(int, int, int)
+uint16_t *Section::getBlock(int, int, int)
 {
-  return (int)0;
+  return nullptr;
 }
 
 int Section::getNeighborBlock(WCoord const&, DirectionType)

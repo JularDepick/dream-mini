@@ -131,9 +131,9 @@ void Chunk::getBiomeGen(int, int)
 {
 }
 
-int Chunk::getBlock(int, int, int)
+uint16_t *Chunk::getBlock(int, int, int)
 {
-  return (int)0;
+  return nullptr;
 }
 
 int Chunk::getPrecipitationHeight(int, int)

@@ -6,8 +6,12 @@ BlockChestInitial::BlockChestInitial()
 {
 }
 
+// ---- ~BlockChestInitial @ 0x00d9c4f0 ----
 BlockChestInitial::~BlockChestInitial()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在析构入口自行布置 vptr, 此处按语义保留槽值.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockChestInitial::getClassName() const
@@ -51,9 +55,13 @@ void BlockChestInitial::getProtoBlockGeomID(int*, int*)
 {
 }
 
+// ---- newObject @ 0x006c3530 ----
 int * BlockChestInitial::newObject()
 {
-  return 0;
+  // 原库 func_0x00a37a0c(0xa8) 即 ::operator new(sizeof(BlockChestInitial)), 随后就地构造并写回 vptr.
+  BlockChestInitial *pObj = (BlockChestInitial *)::operator new(sizeof(BlockChestInitial));
+  ::new ((void *)pObj) BlockChestInitial();
+  return (int *)pObj;
 }
 
 static_assert(sizeof(BlockChestInitial_layout32) == 12, "sizeof mismatch for BlockChestInitial");

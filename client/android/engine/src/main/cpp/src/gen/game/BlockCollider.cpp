@@ -6,8 +6,12 @@ BlockCollider::BlockCollider()
 {
 }
 
+// ---- ~BlockCollider @ 0x00d9d9a8 ----
 BlockCollider::~BlockCollider()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在析构入口自行布置 vptr, 此处按语义保留槽值.
+  BasicBlockMaterial::~BasicBlockMaterial();
+  return;
 }
 
 void BlockCollider::init(int)
@@ -116,9 +120,11 @@ void BlockCollider::doCheckNeighbor(ClientActor*, World*, WCoord const&, _cg_tmp
 {
 }
 
+// ---- newObject @ 006c4bdc
 int * BlockCollider::newObject()
 {
-  return 0;
+  // 原库 operator new(0xec) -> BasicBlockMaterial 构造 -> 写回虚表 +8, 由 new 表达式一并完成.
+  return (int *)new BlockCollider();
 }
 
 void BlockCollider::onNotifyByActor(World*, WCoord const&, int, ClientActor*)

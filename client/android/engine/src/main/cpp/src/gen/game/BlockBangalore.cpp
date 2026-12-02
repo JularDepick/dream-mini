@@ -6,8 +6,12 @@ BlockBangalore::BlockBangalore()
 {
 }
 
+// ---- ~BlockBangalore @ 006ec65c ----
 BlockBangalore::~BlockBangalore()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockBangalore::getClassName() const
@@ -23,8 +27,11 @@ void BlockBangalore::onBlockRemoved(World*, WCoord const&, int, int)
 {
 }
 
+// ---- onBlockDestroyedBy @ 006ecadc ----
 void BlockBangalore::onBlockDestroyedBy(World*, WCoord const&, int, BLOCK_DESTROY_REASON_T, ClientActor*)
 {
+  // 原库只有一处尾调用 checkExplode(), 但本类 checkExplode(World*, WCoord const&, int,
+  // ClientActor*, bool) 是 5 形参, 尾调用透传的实参个数/类型无法从反编译复原, 按口径整处跳过.
 }
 
 undefined4 BlockBangalore::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
@@ -55,9 +62,12 @@ void BlockBangalore::checkExplode(World*, WCoord const&, int, ClientActor*, bool
 {
 }
 
+// ---- newObject @ 006c2fd8 ----
 int * BlockBangalore::newObject()
 {
-  return 0;
+  // 原库按 0xa8 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 宿主类布局比原库宽, 走本类 new 表达式让分配尺寸跟随宿主布局.
+  return (int *)new BlockBangalore();
 }
 
 static_assert(sizeof(BlockBangalore_layout32) == 12, "sizeof mismatch for BlockBangalore");

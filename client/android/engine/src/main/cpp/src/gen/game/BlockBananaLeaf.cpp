@@ -6,8 +6,12 @@ BlockBananaLeaf::BlockBananaLeaf()
 {
 }
 
+// ---- ~BlockBananaLeaf @ 00d92c54 ----
 BlockBananaLeaf::~BlockBananaLeaf()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockBananaLeaf::getClassName() const
@@ -34,17 +38,23 @@ void BlockBananaLeaf::onNotify(World*, WCoord const&, int)
 {
 }
 
+// ---- canPutOntoFace @ 00d92dec ----
 void BlockBananaLeaf::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
+  // 原库在面号 4/5 之外转调未定名 func_0x00d92d98(...), 该符号不在类/全局表里,
+  // 且头文件声明返回 void 与原库返回 undefined4 不符, 按口径整处跳过.
 }
 
 void BlockBananaLeaf::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
+// ---- newObject @ 006c3bfc ----
 int * BlockBananaLeaf::newObject()
 {
-  return 0;
+  // 原库按 0xa8 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 宿主类布局比原库宽, 走本类 new 表达式让分配尺寸跟随宿主布局.
+  return (int *)new BlockBananaLeaf();
 }
 
 static_assert(sizeof(BlockBananaLeaf_layout32) == 16, "sizeof mismatch for BlockBananaLeaf");

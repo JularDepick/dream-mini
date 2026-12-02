@@ -6,8 +6,12 @@ BlockBanana::BlockBanana()
 {
 }
 
+// ---- ~BlockBanana @ 00d92c90 ----
 BlockBanana::~BlockBanana()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockBanana::getClassName() const
@@ -33,9 +37,12 @@ void BlockBanana::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
 }
 
+// ---- newObject @ 006c3bd0 ----
 int * BlockBanana::newObject()
 {
-  return 0;
+  // 原库按 0xa8 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 宿主类布局比原库宽, 走本类 new 表达式让分配尺寸跟随宿主布局.
+  return (int *)new BlockBanana();
 }
 
 static_assert(sizeof(BlockBanana_layout32) == 16, "sizeof mismatch for BlockBanana");

@@ -3,6 +3,7 @@
 #include "gen/physics/physx_NpArticulationReducedCoordinate.h"
 
 #include "gen/th_abi.h"
+#include "gen/physics/physx_Sc_ArticulationCore.h"
 
 physx::NpArticulationReducedCoordinate::NpArticulationReducedCoordinate()
 {
@@ -168,48 +169,89 @@ void physx::NpArticulationReducedCoordinate::applyCache(physx::PxArticulationCac
 {
 }
 
-void physx::NpArticulationReducedCoordinate::copyInternalStateToCache(physx::PxArticulationCache&, _cg_tmpl_physx_PxFlags_physx_PxArticulationCache_Enum_unsigned_char)
+// ---- copyInternalStateToCache @ 0x01399e70
+// 原库: 把 flags 实参的首字节复制到栈上 1 字节临时量, 再以该临时量作第三参,
+// 用 this+0x18 内嵌的 Sc::ArticulationCore 走同名函数, 无返回值.
+void physx::NpArticulationReducedCoordinate::copyInternalStateToCache(physx::PxArticulationCache& cache, _cg_tmpl_physx_PxFlags_physx_PxArticulationCache_Enum_unsigned_char flags)
 {
+  physx::Sc::ArticulationCore* core = thAt<0x18, physx::Sc::ArticulationCore>(this);
+  core->copyInternalStateToCache(cache, flags);
 }
 
 void physx::NpArticulationReducedCoordinate::releaseCache(physx::PxArticulationCache&)
 {
 }
 
-void physx::NpArticulationReducedCoordinate::packJointData(float const*, float*)
+// ---- packJointData @ 0x01399ea0
+// 原库: this 改写成 this+0x18 后尾调 Sc::ArticulationCore::packJointData, 两个实参原样透传.
+void physx::NpArticulationReducedCoordinate::packJointData(float const* src, float* dst)
 {
+  physx::Sc::ArticulationCore* core = thAt<0x18, physx::Sc::ArticulationCore>(this);
+  core->packJointData(src, dst);
 }
 
-void physx::NpArticulationReducedCoordinate::unpackJointData(float const*, float*)
+// ---- unpackJointData @ 0x01399ea8
+// 原库: this 改写成 this+0x18 后尾调 Sc::ArticulationCore::unpackJointData, 两个实参原样透传.
+void physx::NpArticulationReducedCoordinate::unpackJointData(float const* src, float* dst)
 {
+  physx::Sc::ArticulationCore* core = thAt<0x18, physx::Sc::ArticulationCore>(this);
+  core->unpackJointData(src, dst);
 }
 
+// ---- commonInit @ 0x01399eb0
+// 原库: this 改写成 this+0x18 后尾调 Sc::ArticulationCore::commonInit, 无实参无返回值.
 void physx::NpArticulationReducedCoordinate::commonInit()
 {
+  physx::Sc::ArticulationCore* core = thAt<0x18, physx::Sc::ArticulationCore>(this);
+  core->commonInit();
 }
 
-void physx::NpArticulationReducedCoordinate::computeGeneralizedGravityForce(physx::PxArticulationCache&)
+// ---- computeGeneralizedGravityForce @ 0x01399eb8
+// 原库: this 改写成 this+0x18 后尾调 Sc::ArticulationCore::computeGeneralizedGravityForce, cache 原样透传.
+void physx::NpArticulationReducedCoordinate::computeGeneralizedGravityForce(physx::PxArticulationCache& cache)
 {
+  physx::Sc::ArticulationCore* core = thAt<0x18, physx::Sc::ArticulationCore>(this);
+  core->computeGeneralizedGravityForce(cache);
 }
 
-void physx::NpArticulationReducedCoordinate::computeCoriolisAndCentrifugalForce(physx::PxArticulationCache&)
+// ---- computeCoriolisAndCentrifugalForce @ 0x01399ec0
+// 原库: this 改写成 this+0x18 后尾调 Sc::ArticulationCore::computeCoriolisAndCentrifugalForce, cache 原样透传.
+void physx::NpArticulationReducedCoordinate::computeCoriolisAndCentrifugalForce(physx::PxArticulationCache& cache)
 {
+  physx::Sc::ArticulationCore* core = thAt<0x18, physx::Sc::ArticulationCore>(this);
+  core->computeCoriolisAndCentrifugalForce(cache);
 }
 
-void physx::NpArticulationReducedCoordinate::computeGeneralizedExternalForce(physx::PxArticulationCache&)
+// ---- computeGeneralizedExternalForce @ 0x01399ec8
+// 原库: this 改写成 this+0x18 后尾调 Sc::ArticulationCore::computeGeneralizedExternalForce, cache 原样透传.
+void physx::NpArticulationReducedCoordinate::computeGeneralizedExternalForce(physx::PxArticulationCache& cache)
 {
+  physx::Sc::ArticulationCore* core = thAt<0x18, physx::Sc::ArticulationCore>(this);
+  core->computeGeneralizedExternalForce(cache);
 }
 
-void physx::NpArticulationReducedCoordinate::computeJointAcceleration(physx::PxArticulationCache&)
+// ---- computeJointAcceleration @ 0x01399ed0
+// 原库: this 改写成 this+0x18 后尾调 Sc::ArticulationCore::computeJointAcceleration, cache 原样透传.
+void physx::NpArticulationReducedCoordinate::computeJointAcceleration(physx::PxArticulationCache& cache)
 {
+  physx::Sc::ArticulationCore* core = thAt<0x18, physx::Sc::ArticulationCore>(this);
+  core->computeJointAcceleration(cache);
 }
 
-void physx::NpArticulationReducedCoordinate::computeJointForce(physx::PxArticulationCache&)
+// ---- computeJointForce @ 0x01399ed8
+// 原库: this 改写成 this+0x18 后尾调 Sc::ArticulationCore::computeJointForce, cache 原样透传.
+void physx::NpArticulationReducedCoordinate::computeJointForce(physx::PxArticulationCache& cache)
 {
+  physx::Sc::ArticulationCore* core = thAt<0x18, physx::Sc::ArticulationCore>(this);
+  core->computeJointForce(cache);
 }
 
-void physx::NpArticulationReducedCoordinate::computeDenseJacobian(physx::PxArticulationCache&, unsigned int&, unsigned int&)
+// ---- computeDenseJacobian @ 0x01399ee0
+// 原库: this 改写成 this+0x18 后尾调 Sc::ArticulationCore::computeDenseJacobian, cache 与两个 out 参数原样透传.
+void physx::NpArticulationReducedCoordinate::computeDenseJacobian(physx::PxArticulationCache& cache, unsigned int& nRows, unsigned int& nCols)
 {
+  physx::Sc::ArticulationCore* core = thAt<0x18, physx::Sc::ArticulationCore>(this);
+  core->computeDenseJacobian(cache, nRows, nCols);
 }
 
 void physx::NpArticulationReducedCoordinate::computeCoefficientMatrix(physx::PxArticulationCache&)
@@ -220,8 +262,12 @@ void physx::NpArticulationReducedCoordinate::computeLambda(physx::PxArticulation
 {
 }
 
-void physx::NpArticulationReducedCoordinate::computeGeneralizedMassMatrix(physx::PxArticulationCache&)
+// ---- computeGeneralizedMassMatrix @ 0x01399f3c
+// 原库: this 改写成 this+0x18 后尾调 Sc::ArticulationCore::computeGeneralizedMassMatrix, cache 原样透传.
+void physx::NpArticulationReducedCoordinate::computeGeneralizedMassMatrix(physx::PxArticulationCache& cache)
 {
+  physx::Sc::ArticulationCore* core = thAt<0x18, physx::Sc::ArticulationCore>(this);
+  core->computeGeneralizedMassMatrix(cache);
 }
 
 void physx::NpArticulationReducedCoordinate::addLoopJoint(physx::PxJoint*)
@@ -258,6 +304,10 @@ undefined4 physx::NpArticulationReducedCoordinate::getLinkVelocity(unsigned int)
   return (undefined4)0;
 }
 
+// ---- getLinkAcceleration @ 0x0139a010 ----
+// 跳过: 原库走 sret 口径 (r0 为三浮点结果缓冲, r1 换成 this+0x18 再尾调
+// Sc::ArticulationCore::getLinkAcceleration), 而本类题头把该槽声明成 void, 与 Sc 侧
+// undefined4* 返回槽对不上; 落地只能把返回值丢弃, 按规则整函数跳过.
 void physx::NpArticulationReducedCoordinate::getLinkAcceleration(unsigned int)
 {
 }

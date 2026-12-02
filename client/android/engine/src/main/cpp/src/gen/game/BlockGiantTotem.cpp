@@ -6,8 +6,10 @@ BlockGiantTotem::BlockGiantTotem()
 {
 }
 
+// ---- ~BlockGiantTotem @ 00db3c88
 BlockGiantTotem::~BlockGiantTotem()
 {
+  /* 原库体只有 vptr 改写与基类析构转调, 宿主编译器在析构入口自行布置 vptr 并串接基类析构, 故空体即等价. */
 }
 
 int BlockGiantTotem::getClassName() const
@@ -26,8 +28,10 @@ undefined4 BlockGiantTotem::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
-void BlockGiantTotem::onBlockAdded(World*, WCoord const&)
+// ---- onBlockAdded @ 00db408c
+void BlockGiantTotem::onBlockAdded(World* arg1, WCoord const& arg2)
 {
+  BlockMaterial::onBlockAdded(arg1, arg2);
 }
 
 void BlockGiantTotem::onBlockRemoved(World*, WCoord const&, int, int)

@@ -2,6 +2,7 @@
 // class: physx::NpConstraint
 #include "gen/physics/physx_NpConstraint.h"
 
+#include "gen/th_abi.h"
 #include "gen/physics/physx_ptr_slot.h"
 
 #include <stddef.h>
@@ -14,6 +15,10 @@ physx::NpConstraint::NpConstraint(physx::PxRigidActor*, physx::PxRigidActor*, ph
 {
 }
 
+// ---- ~NpConstraint @ 0x012d34f4 ----
+// 跳过: 原库先按 +0x06 处的 u16 bit0 决定是否走连接器释放钩子, 该读落在 0x00..0x07 的头部区,
+// 且钩子经连接器 vt[1] 间接调用 (生成头把该槽标成 private 推断名, 非原库语义), 属未定名项;
+// 同函数余下的 NpFactory::onConstraintRelease 与 Sc::ConstraintCore 析构因此一并不落地.
 physx::NpConstraint::~NpConstraint()
 {
 }
@@ -68,8 +73,18 @@ void physx::NpConstraint::setFlags(_cg_tmpl_physx_PxFlags_physx_PxConstraintFlag
 {
 }
 
-void physx::NpConstraint::getFlags()
+// ---- getFlags @ 0x012d3554 ----
+// 原库: 底字取 +0x74 的 u16, 与 0xfbfe 置位 (mvn #0x400; sub #1) 后作掩码;
+// 掩码再与"脏位 mFlags&4 为 0 ? 本对象 +0x1c : mCore 指向对象 +0x10"的 u16 取交集.
+unsigned short physx::NpConstraint::getFlags() const
 {
+  const unsigned short mask = static_cast<unsigned short>(*thAt<0x74, unsigned short>(this) | 0xfbfeu);
+  if ((mFlags & 4u) == 0u)
+  {
+    return static_cast<unsigned short>(mask & *thAt<0x1c, unsigned short>(this));
+  }
+  const unsigned char* core = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore));
+  return static_cast<unsigned short>(mask & *reinterpret_cast<const unsigned short*>(core + 0x10));
 }
 
 void physx::NpConstraint::setFlag(physx::PxConstraintFlag::Enum, bool)

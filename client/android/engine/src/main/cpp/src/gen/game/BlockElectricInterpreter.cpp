@@ -6,8 +6,11 @@ BlockElectricInterpreter::BlockElectricInterpreter()
 {
 }
 
+// ---- ~BlockElectricInterpreter @ 00da6c2c
 BlockElectricInterpreter::~BlockElectricInterpreter()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  // 原库尾调用 BlockElectricUnit::~BlockElectricUnit(); 由 C++ 析构链自动执行, 不再显式重复调用.
 }
 
 int BlockElectricInterpreter::getClassName() const
@@ -41,9 +44,11 @@ void BlockElectricInterpreter::updateOnNeighborChange(World*, WCoord const&, int
 {
 }
 
+// ---- newObject @ 006c4fc0
 int * BlockElectricInterpreter::newObject()
 {
-  return 0;
+  // 原库 operator new(0xfc) -> BlockElectricUnit 构造 -> 写回虚表 +8, 由 new 表达式一并完成.
+  return (int *)new BlockElectricInterpreter();
 }
 
 static_assert(sizeof(BlockElectricInterpreter_layout32) == 228, "sizeof mismatch for BlockElectricInterpreter");

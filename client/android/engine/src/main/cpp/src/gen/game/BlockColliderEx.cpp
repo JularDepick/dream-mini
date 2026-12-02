@@ -6,8 +6,11 @@ BlockColliderEx::BlockColliderEx()
 {
 }
 
+// ---- ~BlockColliderEx @ 00d9d9e4
 BlockColliderEx::~BlockColliderEx()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  // 原库尾调用 BasicBlockMaterial::~BasicBlockMaterial(); 由 C++ 析构链经 BlockCollider 自动执行, 不再显式重复调用.
 }
 
 int BlockColliderEx::getClassName() const
@@ -45,9 +48,11 @@ void BlockColliderEx::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVecto
 {
 }
 
+// ---- newObject @ 006c4c08
 int * BlockColliderEx::newObject()
 {
-  return 0;
+  // 原库 operator new(0xec) -> BasicBlockMaterial 构造 -> 写回虚表 +8, 由 new 表达式一并完成.
+  return (int *)new BlockColliderEx();
 }
 
 static_assert(sizeof(BlockColliderEx_layout32) == 4, "sizeof mismatch for BlockColliderEx");

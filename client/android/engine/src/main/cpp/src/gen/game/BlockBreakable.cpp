@@ -6,8 +6,12 @@ BlockBreakable::BlockBreakable()
 {
 }
 
+// ---- ~BlockBreakable @ 0x00d97c8c ----
 BlockBreakable::~BlockBreakable()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在析构入口自行布置 vptr, 此处按语义保留槽值.
+  BasicBlockMaterial::~BasicBlockMaterial();
+  return;
 }
 
 int BlockBreakable::getClassName() const
@@ -35,9 +39,13 @@ void BlockBreakable::onActorWalking(World*, WCoord const&, ClientActor*)
 {
 }
 
+// ---- newObject @ 0x006c4b58 ----
 int * BlockBreakable::newObject()
 {
-  return 0;
+  // 原库 func_0x00a37a0c(0xe0) 即 ::operator new(sizeof(BlockBreakable)), 随后就地构造并写回 vptr.
+  BlockBreakable *pObj = (BlockBreakable *)::operator new(sizeof(BlockBreakable));
+  ::new ((void *)pObj) BlockBreakable();
+  return (int *)pObj;
 }
 
 static_assert(sizeof(BlockBreakable_layout32) == 140, "sizeof mismatch for BlockBreakable");

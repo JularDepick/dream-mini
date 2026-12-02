@@ -218,7 +218,7 @@ Button::Button(Button const& p1)
     (*(uint8_t *)((char *)this + 0x17c)) = 0;
   }
   else {
-    pTex = (Texture *)::operator new(0x178);
+    pTex = (Texture *)::operator new(sizeof(Texture));
     (::new ((void *)(pTex)) Texture(*(Texture const *)(uintptr_t)(*(uint32_t *)(__b_p1 + 0x164))));
     (*(uint32_t *)((char *)this + 0x164)) = (uint32_t)(uintptr_t)pTex;
     (*(uint8_t *)((char *)this + 0x17c)) = (*(uint8_t *)(__b_p1 + 0x17c));
@@ -228,7 +228,7 @@ Button::Button(Button const& p1)
     (*(uint8_t *)((char *)this + 0x17d)) = 0;
   }
   else {
-    pTex = (Texture *)::operator new(0x178);
+    pTex = (Texture *)::operator new(sizeof(Texture));
     (::new ((void *)(pTex)) Texture(*(Texture const *)(uintptr_t)(*(uint32_t *)(__b_p1 + 0x168))));
     (*(uint32_t *)((char *)this + 0x168)) = (uint32_t)(uintptr_t)pTex;
     (*(uint8_t *)((char *)this + 0x17d)) = (*(uint8_t *)(__b_p1 + 0x17d));
@@ -238,7 +238,7 @@ Button::Button(Button const& p1)
     (*(uint8_t *)((char *)this + 0x17e)) = 0;
   }
   else {
-    pTex = (Texture *)::operator new(0x178);
+    pTex = (Texture *)::operator new(sizeof(Texture));
     (::new ((void *)(pTex)) Texture(*(Texture const *)(uintptr_t)(*(uint32_t *)(__b_p1 + 0x16c))));
     (*(uint32_t *)((char *)this + 0x16c)) = (uint32_t)(uintptr_t)pTex;
     (*(uint8_t *)((char *)this + 0x17e)) = (*(uint8_t *)(__b_p1 + 0x17e));
@@ -248,7 +248,7 @@ Button::Button(Button const& p1)
     (*(uint8_t *)((char *)this + 0x17f)) = 0;
   }
   else {
-    pTex = (Texture *)::operator new(0x178);
+    pTex = (Texture *)::operator new(sizeof(Texture));
     (::new ((void *)(pTex)) Texture(*(Texture const *)(uintptr_t)(*(uint32_t *)(__b_p1 + 0x170))));
     (*(uint32_t *)((char *)this + 0x170)) = (uint32_t)(uintptr_t)pTex;
     (*(uint8_t *)((char *)this + 0x17f)) = (*(uint8_t *)(__b_p1 + 0x17f));
@@ -258,7 +258,7 @@ Button::Button(Button const& p1)
     (*(uint8_t *)((char *)this + 0x180)) = 0;
   }
   else {
-    pTex = (Texture *)::operator new(0x178);
+    pTex = (Texture *)::operator new(sizeof(Texture));
     (::new ((void *)(pTex)) Texture(*(Texture const *)(uintptr_t)(*(uint32_t *)(__b_p1 + 0x174))));
     (*(uint32_t *)((char *)this + 0x174)) = (uint32_t)(uintptr_t)pTex;
     (*(uint8_t *)((char *)this + 0x180)) = (*(uint8_t *)(__b_p1 + 0x180));
@@ -268,7 +268,7 @@ Button::Button(Button const& p1)
     (*(uint8_t *)((char *)this + 0x181)) = 0;
   }
   else {
-    pTex = (Texture *)::operator new(0x178);
+    pTex = (Texture *)::operator new(sizeof(Texture));
     (::new ((void *)(pTex)) Texture(*(Texture const *)(uintptr_t)(*(uint32_t *)(__b_p1 + 0x178))));
     (*(uint32_t *)((char *)this + 0x178)) = (uint32_t)(uintptr_t)pTex;
     (*(uint8_t *)((char *)this + 0x181)) = (*(uint8_t *)(__b_p1 + 0x181));
@@ -277,7 +277,7 @@ Button::Button(Button const& p1)
     (*(uint32_t *)((char *)this + 0x184)) = 0;
   }
   else {
-    piVar6 = (int *)::operator new(0x1c);
+    piVar6 = (int *)::operator new(sizeof(int));
     pSrc = (uint32_t *)(*(uint32_t *)(__b_p1 + 0x184));
     for (uVar1 = 0; uVar1 < 7; uVar1 = uVar1 + 1) {
       piVar6[uVar1] = pSrc[uVar1];
@@ -288,7 +288,7 @@ Button::Button(Button const& p1)
     (*(uint32_t *)((char *)this + 0x188)) = 0;
   }
   else {
-    pFont = (FontString *)::operator new(0x138);
+    pFont = (FontString *)::operator new(sizeof(FontString));
     (::new ((void *)(pFont)) FontString(*(FontString const *)(uintptr_t)(*(uint32_t *)(__b_p1 + 0x188))));
     (*(uint32_t *)((char *)this + 0x188)) = (uint32_t)(uintptr_t)pFont;
   }
@@ -313,7 +313,7 @@ Button::Button(Button const& p1)
     (*(uint32_t *)((char *)this + 0x1c8)) = 0;
   }
   else {
-    pFrame = (Frame *)::operator new(0x168);
+    pFrame = (Frame *)::operator new(sizeof(Frame));
     (::new ((void *)(pFrame)) Frame(*(Frame const *)(uintptr_t)(*(uint32_t *)(__b_p1 + 0x1c8))));
     (*(uint32_t *)((char *)this + 0x1c8)) = (uint32_t)(uintptr_t)pFrame;
   }

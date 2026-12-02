@@ -6,8 +6,12 @@ BlockBananaWood::BlockBananaWood()
 {
 }
 
+// ---- ~BlockBananaWood @ 00d92ccc ----
 BlockBananaWood::~BlockBananaWood()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockBananaWood::getClassName() const
@@ -43,9 +47,12 @@ void BlockBananaWood::checkSuitableFruitPos(World*, WCoord const&, _cg_tmpl_std_
 {
 }
 
+// ---- newObject @ 006c3ba4 ----
 int * BlockBananaWood::newObject()
 {
-  return 0;
+  // 原库按 0xa8 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 宿主类布局比原库宽, 走本类 new 表达式让分配尺寸跟随宿主布局.
+  return (int *)new BlockBananaWood();
 }
 
 static_assert(sizeof(BlockBananaWood_layout32) == 16, "sizeof mismatch for BlockBananaWood");

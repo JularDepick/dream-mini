@@ -2,12 +2,20 @@
 // class: BlockClaw
 #include "gen/game/BlockClaw.h"
 
-BlockClaw::BlockClaw()
+// ---- BlockClaw @ 0x00d9d0d0 ----
+BlockClaw::BlockClaw() : ModelBlockMaterial()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在构造入口自行布置 vptr, 此处按语义保留槽值.
+  f00a8_u32 = 0;
+  return;
 }
 
+// ---- ~BlockClaw @ 0x00d9ce5c ----
 BlockClaw::~BlockClaw()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在析构入口自行布置 vptr, 此处按语义保留槽值.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 void BlockClaw::init(int)

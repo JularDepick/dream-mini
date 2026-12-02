@@ -41,9 +41,12 @@ void BlockArbor::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
+// ---- newObject @ 006c3c5c ----
 int * BlockArbor::newObject()
 {
-  return 0;
+  // 原库按 0xa8 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 宿主类布局比原库宽, 走本类 new 表达式让分配尺寸跟随宿主布局.
+  return (int *)new BlockArbor();
 }
 
 static_assert(sizeof(BlockArbor_layout32) == 16, "sizeof mismatch for BlockArbor");

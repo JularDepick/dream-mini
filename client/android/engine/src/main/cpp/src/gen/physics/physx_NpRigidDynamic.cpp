@@ -2,6 +2,11 @@
 // class: physx::NpRigidDynamic
 #include "gen/physics/physx_NpRigidDynamic.h"
 
+#include "gen/th_abi.h"
+#include "gen/physics/physx_NpActor.h"
+#include "gen/physics/physx_NpShapeManager.h"
+#include "gen/physics/physx_Sc_BodyCore.h"
+
 #include "gen/physics/physx_ptr_slot.h"
 
 #include <stddef.h>
@@ -29,8 +34,17 @@ physx::NpRigidDynamic::NpRigidDynamic(physx::PxTransform const&)
 {
 }
 
+// ---- ~NpRigidDynamic @ 0x012e436c ----
+// 原库: 依次写主 vptr 与两处次 vptr (编译器生成, 不落地), 再按成员顺序拆解内嵌子对象:
+// +0x40 的 Sc::BodyCore, +0x14 的 NpShapeManager, 然后由 +0x0c 的 NpActor 先把 this 注销
+// (onActorRelease 收的是整对象) 再析构自身.
 physx::NpRigidDynamic::~NpRigidDynamic()
 {
+  thAt<0x40, physx::Sc::BodyCore>(this)->~BodyCore();
+  thAt<0x14, physx::NpShapeManager>(this)->~NpShapeManager();
+  physx::NpActor* actor = thAt<0xc, physx::NpActor>(this);
+  actor->onActorRelease(reinterpret_cast<physx::PxActor*>(this));
+  actor->~NpActor();
 }
 
 void physx::NpRigidDynamic::release()
@@ -357,8 +371,17 @@ float physx::NpRigidDynamic::getStabilizationThreshold() const
   return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + 0xb0);
 }
 
-void physx::NpRigidDynamic::getRigidDynamicLockFlags()
+// ---- getRigidDynamicLockFlags @ 0x012e46a8 ----
+// 原库: 脏位 (+0x13c 的 0x4000) 为 0 时取本对象 +0xee 的单字节;
+// 否则取 +0x38 槽指向对象 +0xb8 的单字节 (与 getLinearDamping 同源, 但按字节取).
+unsigned char physx::NpRigidDynamic::getRigidDynamicLockFlags() const
 {
+  if ((mFlags & 0x4000u) == 0u)
+  {
+    return *thAt<0xee, unsigned char>(this);
+  }
+  const unsigned char* core = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore));
+  return *reinterpret_cast<const unsigned char*>(core + 0xb8);
 }
 
 void physx::NpRigidDynamic::setRigidDynamicLockFlag(physx::PxRigidDynamicLockFlag::Enum, bool)

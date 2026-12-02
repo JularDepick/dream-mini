@@ -4,9 +4,15 @@
 #include "gen/render/Ogre_RuntimeClass.h"
 #include "gen/render/Ogre_WorldPos.h"
 
+// ---- SimpleGameScene @ 00ecf7fc ----
+// 原库只调基类 GameScene 构造(宿主隐式初始化完成)并回填本类虚表(宿主语言负责), 随后把
+// 基类三个渲染对象 vector 槽 +0x3c/+0x40/+0x44 清 0.
 Ogre::SimpleGameScene::SimpleGameScene()
 
 {
+  f003c_ptr = 0;
+  f0040_ptr = 0;
+  f0044_ptr = 0;
 }
 
 Ogre::SimpleGameScene::~SimpleGameScene()

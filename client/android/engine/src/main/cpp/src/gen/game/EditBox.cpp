@@ -309,7 +309,7 @@ EditBox::EditBox(EditBox const& p1)
     iVar3 = *(int *)(__b_p1 + 0x168);
   }
   else {
-    iVar3 = (uintptr_t)::operator new(0x138);
+    iVar3 = (uintptr_t)::operator new(sizeof(FontString));
     (::new ((void *)(iVar3)) FontString());
     (*(uint32_t *)((char *)this + 0x164)) = iVar3;
     iVar3 = *(int *)(__b_p1 + 0x168);
@@ -318,7 +318,7 @@ EditBox::EditBox(EditBox const& p1)
     (*(uint32_t *)((char *)this + 0x168)) = 0;
   }
   else {
-    iVar3 = (uintptr_t)::operator new(0x138);
+    iVar3 = (uintptr_t)::operator new(sizeof(FontString));
     (::new ((void *)(iVar3)) FontString());
     (*(uint32_t *)((char *)this + 0x168)) = iVar3;
   }

@@ -6,8 +6,11 @@ BlockCustom::BlockCustom()
 {
 }
 
+// ---- ~BlockCustom @ 00da11c4
 BlockCustom::~BlockCustom()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  // 原库尾调用 ModelBlockMaterial::~ModelBlockMaterial(); 由 C++ 析构链自动执行, 不再显式重复调用.
 }
 
 int BlockCustom::getClassName() const
@@ -58,9 +61,11 @@ int * BlockCustom::createBlockModelProtoMesh(_cg_tmpl_std_basic_string_char_std_
   return 0;
 }
 
+// ---- newObject @ 006c39c0
 int * BlockCustom::newObject()
 {
-  return 0;
+  // 原库 operator new(0xa8) -> ModelBlockMaterial 构造 -> 写回虚表 +8, 由 new 表达式一并完成.
+  return (int *)new BlockCustom();
 }
 
 static_assert(sizeof(BlockCustom_layout32) == 324, "sizeof mismatch for BlockCustom");

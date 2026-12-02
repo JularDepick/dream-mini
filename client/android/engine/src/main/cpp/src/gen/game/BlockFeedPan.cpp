@@ -6,8 +6,11 @@ BlockFeedPan::BlockFeedPan()
 {
 }
 
+// ---- ~BlockFeedPan @ 00d99e04
 BlockFeedPan::~BlockFeedPan()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  // 原库尾调用 ModelBlockMaterial::~ModelBlockMaterial(); 由 C++ 析构链自动执行, 不再显式重复调用.
 }
 
 int BlockFeedPan::getClassName() const
@@ -27,9 +30,11 @@ void BlockFeedPan::getProtoBlockGeomID(int*, int*)
 {
 }
 
+// ---- newObject @ 006c305c
 int * BlockFeedPan::newObject()
 {
-  return 0;
+  // 原库 operator new(0xa8) -> ModelBlockMaterial 构造 -> 写回虚表 +8, 由 new 表达式一并完成.
+  return (int *)new BlockFeedPan();
 }
 
 static_assert(sizeof(BlockFeedPan_layout32) == 4, "sizeof mismatch for BlockFeedPan");

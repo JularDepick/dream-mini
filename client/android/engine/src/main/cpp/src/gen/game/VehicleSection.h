@@ -18,7 +18,7 @@ public:
   virtual int getWorld();  // vt[2]
   virtual void getOrigin();  // vt[3]
   virtual undefined4 getBiomeGen(WCoord const&);  // vt[4]
-  virtual int getBlock(int, int, int);  // vt[5] aligned-to-base:Section
+  virtual uint16_t *getBlock(int, int, int);  // vt[5] aligned-to-base:Section
   virtual int getNeighborBlock(WCoord const&, DirectionType);  // vt[6] aligned-to-base:Section
   virtual int getNeighborBlock(WCoord const&, WCoord const&);  // vt[7] aligned-to-base:Section
   virtual undefined4 getLight2(WCoord const&, bool);  // vt[8]

@@ -19,8 +19,11 @@ uint BlockGeomTemplate::getFaceVerts(BlockGeomMeshInfo&, unsigned int, GetGeomDe
   return (uint)0;
 }
 
-void BlockGeomTemplate::getFaceVerts(BlockGeomMeshInfo&, unsigned int, bool)
+// ---- getFaceVerts @ 00782ef0
+void BlockGeomTemplate::getFaceVerts(BlockGeomMeshInfo& arg1, unsigned int arg2, bool)
 {
+  /* 原库把描述指针置 0 后转调指针重载 (r3 = 0). */
+  getFaceVerts(arg1, arg2, (GetGeomDesc const *)0);
 }
 
 void BlockGeomTemplate::getFaceVerts(BlockGeomMeshInfo&, unsigned int, float, int, int, int, Ogre::Matrix3 const*, int, bool)

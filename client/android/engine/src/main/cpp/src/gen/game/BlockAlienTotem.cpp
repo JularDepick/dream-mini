@@ -54,21 +54,29 @@ undefined4 BlockAlienTotem::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
+// ---- createSafeArea @ 00d91414 ----
 void BlockAlienTotem::createSafeArea(World*, WCoord const&, int)
 {
+  // 原库主体为 World 虚槽 vt[43] getCurMapID() 判定后调未定名函数 func_0x00d91198(...),
+  // 该符号在类/全局符号表里都没有名字, 按口径整处跳过.
 }
 
+// ---- destroySafeArea @ 00d91444 ----
 void BlockAlienTotem::destroySafeArea(int, World*, WCoord const&, int)
 {
+  // 同 createSafeArea: 依赖未定名 func_0x00d91198(...), 整处跳过.
 }
 
 void BlockAlienTotem::enableSafeArea(World*, WCoord const&)
 {
 }
 
+// ---- newObject @ 006c38e4 ----
 int * BlockAlienTotem::newObject()
 {
-  return 0;
+  // 原库按 0xa8 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 宿主类布局比原库宽, 走本类 new 表达式让分配尺寸跟随宿主布局.
+  return (int *)new BlockAlienTotem();
 }
 
 void BlockAlienTotem::stepUpdateSafeArea(int, World*, WCoord const&, int)

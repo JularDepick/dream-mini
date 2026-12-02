@@ -6,8 +6,11 @@ BlockDirt::BlockDirt()
 {
 }
 
+// ---- ~BlockDirt @ 00da1800
 BlockDirt::~BlockDirt()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  // 原库尾调用 BasicBlockMaterial::~BasicBlockMaterial(); 由 C++ 析构链自动执行, 不再显式重复调用.
 }
 
 int BlockDirt::getClassName() const
@@ -23,9 +26,11 @@ void BlockDirt::onNotify(World*, WCoord const&, int)
 {
 }
 
+// ---- newObject @ 006c4c60
 int * BlockDirt::newObject()
 {
-  return 0;
+  // 原库 operator new(0xe0) -> BasicBlockMaterial 构造 -> 写回虚表 +8, 由 new 表达式一并完成.
+  return (int *)new BlockDirt();
 }
 
 static_assert(sizeof(BlockDirt_layout32) == 4, "sizeof mismatch for BlockDirt");

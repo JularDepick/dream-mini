@@ -158,7 +158,7 @@ DoubleSlider::DoubleSlider(DoubleSlider const& p1)
     (*(uint32_t *)((char *)this + 0x164)) = 0;
   }
   else {
-    pTex = (Texture *)::operator new(0x178);
+    pTex = (Texture *)::operator new(sizeof(Texture));
     (::new ((void *)(pTex)) Texture());
     (*(uint32_t *)((char *)this + 0x164)) = (uint32_t)(uintptr_t)pTex;
   }
@@ -166,7 +166,7 @@ DoubleSlider::DoubleSlider(DoubleSlider const& p1)
     (*(uint32_t *)((char *)this + 0x168)) = 0;
   }
   else {
-    pTex = (Texture *)::operator new(0x178);
+    pTex = (Texture *)::operator new(sizeof(Texture));
     (::new ((void *)(pTex)) Texture());
     (*(uint32_t *)((char *)this + 0x168)) = (uint32_t)(uintptr_t)pTex;
   }
@@ -182,7 +182,7 @@ DoubleSlider::DoubleSlider(DoubleSlider const& p1)
     (*(uint32_t *)((char *)this + 0x18c)) = 0;
   }
   else {
-    pTex = (Texture *)::operator new(0x178);
+    pTex = (Texture *)::operator new(sizeof(Texture));
     (::new ((void *)(pTex)) Texture());
     (*(uint32_t *)((char *)this + 0x18c)) = (uint32_t)(uintptr_t)pTex;
   }

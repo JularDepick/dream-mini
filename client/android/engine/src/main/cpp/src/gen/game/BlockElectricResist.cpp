@@ -6,8 +6,11 @@ BlockElectricResist::BlockElectricResist()
 {
 }
 
+// ---- ~BlockElectricResist @ 00da2f88
 BlockElectricResist::~BlockElectricResist()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  // 原库尾调用 ModelBlockMaterial::~ModelBlockMaterial(); 由 C++ 析构链自动执行, 不再显式重复调用.
 }
 
 int BlockElectricResist::getClassName() const
@@ -38,8 +41,11 @@ undefined4 BlockElectricResist::onTrigger(World*, WCoord const&, DirectionType, 
   return (undefined4)0;
 }
 
-void BlockElectricResist::onNotify(World*, WCoord const&, int)
+// ---- onNotify @ 00da341c
+void BlockElectricResist::onNotify(World* world, WCoord const& pos, int)
 {
+  // 原库 onNotify 体只有一条 bl updateAndPropagatePower: r1/r2 未改动, 即把 World*/WCoord 原样下传.
+  updateAndPropagatePower(world, pos);
 }
 
 undefined4 BlockElectricResist::outputStrongEnergy(World*, WCoord const&, DirectionType)
@@ -73,9 +79,11 @@ void BlockElectricResist::getBlockGeomID(int*, int*, BaseSection*, WCoord const&
 {
 }
 
+// ---- newObject @ 006c3758
 int * BlockElectricResist::newObject()
 {
-  return 0;
+  // 原库 operator new(0xa8) -> ModelBlockMaterial 构造 -> 写回虚表 +8, 由 new 表达式一并完成.
+  return (int *)new BlockElectricResist();
 }
 
 void BlockElectricResist::notifyWireNeighborsOfNeighborChange(World*, WCoord const&)
