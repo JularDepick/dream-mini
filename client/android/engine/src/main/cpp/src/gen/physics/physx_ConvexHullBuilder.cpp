@@ -6,8 +6,19 @@ physx::ConvexHullBuilder::ConvexHullBuilder()
 {
 }
 
-physx::ConvexHullBuilder::ConvexHullBuilder(physx::Gu::ConvexHullData*, bool)
+// ---- ConvexHullBuilder @ 0x011b8cdc
+// 原库先落 +0x1c 的 ConvexHullData 指针与 +0x20 的拷贝标志, 再清 +0x00..+0x18 七个字槽.
+physx::ConvexHullBuilder::ConvexHullBuilder(physx::Gu::ConvexHullData* hull, bool copy)
 {
+  *reinterpret_cast<physx::Gu::ConvexHullData**>((char*)this + 0x1c) = hull;
+  *reinterpret_cast<unsigned char*>((char*)this + 0x20) = copy ? 1u : 0u;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x00) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x04) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x08) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x0c) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x10) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x14) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x18) = 0;
 }
 
 physx::ConvexHullBuilder::~ConvexHullBuilder()

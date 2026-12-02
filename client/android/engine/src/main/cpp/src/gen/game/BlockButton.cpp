@@ -76,6 +76,7 @@ static int32_t iRam00d999f0 = 0;
 static int32_t iRam00d99a48 = 0;
 static int32_t iRam00d99a4c = 0;
 static int32_t iRam00d99a50 = 0;
+static int32_t iRam00d992cc = 0;
 static uint32_t uRam00d99870 = 0;
 static uint32_t uRam00d99880 = 0;
 static uint32_t uRam00d999ec = 0;
@@ -649,6 +650,10 @@ LAB_00d98fa4:
 // ---- hasActorCollided @ 00d98a30
 void BlockButton::hasActorCollided(World*, WCoord const&, bool)
 {
+  if ((*(uint32_t *)((char *)this + 0xb0)) == 0) {
+    return;
+  }
+  return;
 }
 
 // ---- actorCollide @ 00d99674
@@ -733,13 +738,34 @@ undefined4 BlockButton::newObject()
 }
 
 // ---- onChangeState @ 00d99190
-void BlockButton::onChangeState(World*, WCoord const&, int)
+void BlockButton::onChangeState(World* p1, WCoord const& p2, int n3)
 {
+  uintptr_t __b_p1 = (uintptr_t)p1;
+  uintptr_t __b_p2 = (uintptr_t)&p2;
+  int iVar4;
+  int iStack_2c;
+  int iStack_28;
+  int iStack_24;
+
+  ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,__b_p2,(*(uint32_t *)((char *)this + 0x8)));
+  iVar4 = (*(int *)(iRam00d992cc + 0xd991ba)) + n3 * 0xc;
+  iStack_2c = (*(int *)(iVar4)) + (*(int *)((char *)__b_p2));
+  iStack_28 = (*(int *)((char *)__b_p2 + 4)) + (*(int *)(iVar4 + 4));
+  iStack_24 = (*(int *)(iVar4 + 8)) + (*(int *)((char *)__b_p2 + 8));
+  ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,&iStack_2c,(*(uint32_t *)((char *)this + 0x8)));
+  return;
 }
 
 // ---- setActive @ 00d992e8
-void BlockButton::setActive(World*, WCoord const&, int)
+void BlockButton::setActive(World* p1, WCoord const& p2, int n3)
 {
+  uintptr_t __b_p1 = (uintptr_t)p1;
+  uintptr_t __b_p2 = (uintptr_t)&p2;
+
+  if ((*(uint8_t *)((char *)this + 0xa8)) != 0) {
+    ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x50)))(__b_p1,__b_p2,(*(uint32_t *)((char *)this + 0x8)),3);
+  }
+  return;
 }
 
 static_assert(sizeof(BlockButton_layout32) == 264, "sizeof mismatch for BlockButton");

@@ -92,6 +92,7 @@ void google::protobuf::io::StringOutputStream::BackUp(int count)
   target_->resize(target_->size() - (std::size_t)count);
 }
 
+// ---- ByteCount @ 0x0166d87e (12 字节)
 long long google::protobuf::io::StringOutputStream::ByteCount() const
 {
   // 原库体: 回 target_->size() (int64).

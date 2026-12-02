@@ -11,7 +11,7 @@ MainTreeAABBOverlapCompoundPrunerCallback::MainTreeAABBOverlapCompoundPrunerCall
 {
 }
 
-// ~MainTreeAABBOverlapCompoundPrunerCallback @ 0137f198
+// ---- ~MainTreeAABBOverlapCompoundPrunerCallback @ 0137f198
 MainTreeAABBOverlapCompoundPrunerCallback::~MainTreeAABBOverlapCompoundPrunerCallback()
 {
     return;

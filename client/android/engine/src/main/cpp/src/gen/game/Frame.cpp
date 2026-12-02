@@ -2279,8 +2279,22 @@ void Frame::FindFrameOnPoint(int n1, int n2, _cg_tmpl_std_vector_Frame_std_alloc
 }
 
 // ---- AddChildFrame @ 00f10760
-void Frame::AddChildFrame(Frame*)
+void Frame::AddChildFrame(Frame* p1)
 {
+  uintptr_t __b_p1 = (uintptr_t)p1;
+  uint32_t *piVar5;
+
+  (*(uint32_t *)(__b_p1 + 0x50)) = (uint32_t)(uintptr_t)this;
+  ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x48)))(__b_p1,(*(uint32_t *)((char *)this + 0x54)));
+  piVar5 = (uint32_t *)(*(uint32_t *)((char *)this + 0xf0));
+  if (piVar5 == (uint32_t *)(*(uint32_t *)((char *)this + 0xf4))) {
+    return;
+  }
+  if (piVar5 != 0) {
+    *piVar5 = (uint32_t)__b_p1;
+  }
+  (*(uint32_t *)((char *)this + 0xf0)) = (*(uint32_t *)((char *)this + 0xf0)) + 4;
+  return;
 }
 
 // ---- AddCustomView @ 00f127e0
@@ -2658,8 +2672,12 @@ void Frame::CallScript(char const* p1, char const* p2, ...)
 }
 
 // ---- CallScript @ 00f11a84
-void Frame::CallScript(int, char const*, ...)
+void Frame::CallScript(int n1, char const* p2, ...)
 {
+  if ((*(int8_t *)((char *)this + 0x160)) != 0) {
+    return;
+  }
+  return;
 }
 
 // ---- CopyMembers @ 00f113a8
@@ -2987,6 +3005,30 @@ void Frame::DisableDrawLayer(DRAWLAYER_T v1)
 // ---- DrawBackDrop @ 00f0fe48
 void Frame::DrawBackDrop()
 {
+  int iVar12;
+  int iVar13;
+  int iVar14;
+  int iVar15;
+  float uVar2;
+
+  uVar2 = (*(float *)((char *)this + 0x54));
+  iVar15 = (*(int *)((char *)this + 0x2c));
+  iVar12 = (*(int *)((char *)this + 0x30));
+  iVar13 = (*(int *)((char *)this + 0x34)) - iVar15;
+  iVar14 = (*(int *)((char *)this + 0x38)) - iVar12;
+  if ((int)(*(int16_t *)((char *)this + 0xbc)) == 0) {
+    return;
+  }
+  if (iVar13 == 0 && iVar14 == 0) {
+    return;
+  }
+  if ((*(int *)((char *)this + 0x120)) == 0) {
+    return;
+  }
+  if ((*(int *)((char *)this + 0xfc)) == 0) {
+    return;
+  }
+  return;
 }
 
 // ---- EnableDrawLayer @ 00f10ed8
@@ -3621,6 +3663,29 @@ void Frame::UnRegisterEvent(char const*)
 // ---- UpdateHiddenFrameRecursive @ 00f10b00
 void Frame::UpdateHiddenFrameRecursive()
 {
+  int iVar3;
+  uint32_t uVar6;
+
+  if ((*(int8_t *)((char *)this + 0x29)) == 0) {
+    return;
+  }
+  iVar3 = (*(int *)((char *)this + 0xa0));
+  uVar6 = 0;
+  while (uVar6 < (uint32_t)(((*(int *)((char *)this + 0xa4)) - iVar3) >> 3)) {
+    if (((*(int *)(iVar3 + uVar6 * 8 + 0x30)) < (*(int *)((char *)this + 0x30))) ||
+        ((*(int *)((char *)this + 0x38)) < (*(int *)(iVar3 + uVar6 * 8 + 0x38)))) {
+      return;
+    }
+    iVar3 = (*(int *)((char *)this + 0xa0));
+    uVar6 = uVar6 + 1;
+  }
+  iVar3 = (*(int *)((char *)this + 0xec));
+  uVar6 = 0;
+  while (uVar6 < (uint32_t)(((*(int *)((char *)this + 0xf0)) - iVar3) >> 2)) {
+    iVar3 = (*(int *)((char *)this + 0xec));
+    uVar6 = uVar6 + 1;
+  }
+  return;
 }
 
 // ---- addScriptFunc @ 00f11308

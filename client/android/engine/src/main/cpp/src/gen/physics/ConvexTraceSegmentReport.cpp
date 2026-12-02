@@ -25,7 +25,7 @@ ConvexTraceSegmentReport::ConvexTraceSegmentReport(physx::Gu::HeightFieldUtil co
 {
 }
 
-// ~ConvexTraceSegmentReport @ 0152691c
+// ---- ~ConvexTraceSegmentReport @ 0152691c
 ConvexTraceSegmentReport::~ConvexTraceSegmentReport()
 {
     return;

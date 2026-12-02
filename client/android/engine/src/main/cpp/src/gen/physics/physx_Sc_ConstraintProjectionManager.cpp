@@ -18,8 +18,33 @@ void physx::Sc::ConstraintProjectionManager::addToPendingTreeUpdates(physx::Sc::
 {
 }
 
-void physx::Sc::ConstraintProjectionManager::groupUnion(physx::Sc::ConstraintGroupNode&, physx::Sc::ConstraintGroupNode&)
+// ---- groupUnion @ 0x0128dc90
+// 按秩 (+0x0c) 合并: 秩小的一方挂到秩大的一方下面, 秩相等时把后者秩加一;
+// 合并后子节点的 +0x04 指向父, 父的 +0x08 链首的 +0x10 回指子, 父的 +0x08 换成子的 +0x08.
+void physx::Sc::ConstraintProjectionManager::groupUnion(physx::Sc::ConstraintGroupNode& a, physx::Sc::ConstraintGroupNode& b)
 {
+  if (&a == &b)
+  {
+    return;
+  }
+  char* child;
+  char* parent;
+  if (*reinterpret_cast<unsigned int*>((char*)&b + 0x0c) < *reinterpret_cast<unsigned int*>((char*)&a + 0x0c))
+  {
+    parent = reinterpret_cast<char*>(&a);
+    child = reinterpret_cast<char*>(&b);
+  }
+  else
+  {
+    *reinterpret_cast<unsigned int*>((char*)&b + 0x0c) = *reinterpret_cast<unsigned int*>((char*)&b + 0x0c) + 1;
+    parent = reinterpret_cast<char*>(&b);
+    child = reinterpret_cast<char*>(&a);
+  }
+  void* const childNext = *reinterpret_cast<void* const*>(child + 0x08);
+  void* const parentNext = *reinterpret_cast<void* const*>(parent + 0x08);
+  *reinterpret_cast<char**>(child + 0x04) = parent;
+  *reinterpret_cast<char**>(reinterpret_cast<char*>(parentNext) + 0x10) = child;
+  *reinterpret_cast<void**>(parent + 0x08) = childNext;
 }
 
 void physx::Sc::ConstraintProjectionManager::invalidateGroup(physx::Sc::ConstraintGroupNode&, physx::Sc::ConstraintSim*)

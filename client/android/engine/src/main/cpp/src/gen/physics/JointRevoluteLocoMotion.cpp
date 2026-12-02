@@ -40,8 +40,11 @@ void JointRevoluteLocoMotion::setDriveTarget(float)
 {
 }
 
-void JointRevoluteLocoMotion::setEnd(bool)
+// ---- setEnd @ 0x00e45aa0
+// 原库只写 +0x2c 的单字节结束标志.
+void JointRevoluteLocoMotion::setEnd(bool end)
 {
+  f002c_u8 = end ? 1u : 0u;
 }
 
 void JointRevoluteLocoMotion::setRealAngle(int, bool)

@@ -2,6 +2,7 @@
 // class: cv::Moments
 #include "gen/render/cv_Moments.h"
 
+// ---- Moments @ 0x017f7c70 (128 字节)
 cv::Moments::Moments()
 {
   uint32_t uVar1;
@@ -59,6 +60,7 @@ cv::Moments::Moments()
   return;
 }
 
+// ---- Moments @ 0x017f8048 (106 字节)
 cv::Moments::Moments(CvMoments const&)
 {
   uint32_t uVar1;
@@ -116,6 +118,7 @@ cv::Moments::Moments(CvMoments const&)
   return;
 }
 
+// ---- Moments @ 0x017f7cf0 (856 字节)
 cv::Moments::Moments(double, double, double, double, double, double, double, double, double, double)
 {
   uint32_t uVar1;

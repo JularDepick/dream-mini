@@ -83,7 +83,7 @@ DataStructures::ByteQueue::~ByteQueue()
   (__nf<uint32_t>(this, 0x0) = 0);
 }
 
-// ---- Clear @ 001031380
+// ---- Clear @ 0x01031380
 void DataStructures::ByteQueue::Clear(char const *file, unsigned int line)
 {
   (void)file;
@@ -95,14 +95,14 @@ void DataStructures::ByteQueue::Clear(char const *file, unsigned int line)
   (__nf<uint32_t>(this, 0xc) = 0);
 }
 
-// ---- DecrementReadOffset @ 001031554
+// ---- DecrementReadOffset @ 0x01031554
 void DataStructures::ByteQueue::DecrementReadOffset(unsigned int length)
 {
   unsigned int off = __nf<uint32_t>(this, 0x4);
   __nf<uint32_t>(this, 0x4) = (length <= off) ? (off - length) : 0u;
 }
 
-// ---- GetBytesWritten @ 0010313c0
+// ---- GetBytesWritten @ 0x010313c0
 int DataStructures::ByteQueue::GetBytesWritten()
 {
   unsigned int written = __nf<uint32_t>(this, 0xc);
@@ -110,7 +110,7 @@ int DataStructures::ByteQueue::GetBytesWritten()
   return (int)((written > off) ? (written - off) : 0u);
 }
 
-// ---- IncrementReadOffset @ 0010314c0
+// ---- IncrementReadOffset @ 0x010314c0
 void DataStructures::ByteQueue::IncrementReadOffset(unsigned int length)
 {
   unsigned int off = __nf<uint32_t>(this, 0x4);
@@ -119,7 +119,7 @@ void DataStructures::ByteQueue::IncrementReadOffset(unsigned int length)
   __nf<uint32_t>(this, 0x4) = (next <= written) ? next : written;
 }
 
-// ---- PeekContiguousBytes @ 001031368
+// ---- PeekContiguousBytes @ 0x01031368
 int DataStructures::ByteQueue::PeekContiguousBytes(unsigned int *outLength)
 {
   unsigned int written = __nf<uint32_t>(this, 0xc);
@@ -145,13 +145,13 @@ int DataStructures::ByteQueue::PeekContiguousBytes(unsigned int *outLength)
   return (int)(intptr_t)(base + off);
 }
 
-// ---- Print @ 001031568
+// ---- Print @ 0x01031568
 void DataStructures::ByteQueue::Print()
 {
   // 原库这里只把队列内容打到标准输出, 重建侧保留状态不给输出端加依赖.
 }
 
-// ---- ReadBytes @ 0010314d4
+// ---- ReadBytes @ 0x010314d4
 undefined4 DataStructures::ByteQueue::ReadBytes(char *out, unsigned int length, bool peek)
 {
   unsigned int written = __nf<uint32_t>(this, 0xc);
@@ -173,7 +173,7 @@ undefined4 DataStructures::ByteQueue::ReadBytes(char *out, unsigned int length, 
   return 1;
 }
 
-// ---- WriteBytes @ 0010313d4
+// ---- WriteBytes @ 0x010313d4
 void DataStructures::ByteQueue::WriteBytes(char const *input, unsigned int length,
                                            char const *file, unsigned int line)
 {

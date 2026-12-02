@@ -23,14 +23,19 @@ int physx::Sc::RigidCore::getPxActor()
   return (int)0;
 }
 
+// ---- getRigidID @ 0x0129c410
+// sim (+0x00) -> +0x30 的刚体号.
 undefined4 physx::Sc::RigidCore::getRigidID()
 {
-  return (undefined4)0;
+  void* const sim = *reinterpret_cast<void* const*>((char*)this + 0x00);
+  return *reinterpret_cast<undefined4 const*>(reinterpret_cast<char const*>(sim) + 0x30);
 }
 
+// ---- getSim @ 0x0129c208
+// 原库直接返回 +0x00 的 sim 槽.
 undefined4 physx::Sc::RigidCore::getSim()
 {
-  return (undefined4)0;
+  return *reinterpret_cast<undefined4*>((char*)this + 0x00);
 }
 
 void physx::Sc::RigidCore::onShapeChange(physx::Sc::ShapeCore&, _cg_tmpl_physx_PxFlags_physx_Sc_ShapeChangeNotifyFlag_Enum_unsigned_int, _cg_tmpl_physx_PxFlags_physx_PxShapeFlag_Enum_unsigned_char, bool)

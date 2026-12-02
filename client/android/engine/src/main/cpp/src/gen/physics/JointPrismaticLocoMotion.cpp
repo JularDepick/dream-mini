@@ -26,18 +26,36 @@ void JointPrismaticLocoMotion::getCurSlidePos()
 {
 }
 
+// ---- getSlideAxis @ 0x00e44ce8
 undefined4 JointPrismaticLocoMotion::getSlideAxis()
 {
-  return (undefined4)0;
+  return f0030_u32;
 }
 
+// ---- getSlideLen @ 0x00e44d6c
 undefined4 JointPrismaticLocoMotion::getSlideLen()
 {
-  return (undefined4)0;
+  return f0034_u32;
 }
 
-void JointPrismaticLocoMotion::setSlideAxis(Ogre::JointAxis)
+// ---- setSlideAxis @ 0x00e44cc0
+// 原库把轴枚举原样落到 +0x30, 再按 0/1 -> 3, 4/5 -> 4, 2/3 -> 5 映射到 +0x38 的驱动轴槽.
+void JointPrismaticLocoMotion::setSlideAxis(Ogre::JointAxis axis)
 {
+  const unsigned int a = static_cast<unsigned int>(axis);
+  f0030_u32 = a;
+  if (a < 2u)
+  {
+    f0038_u32 = 3u;
+  }
+  else if (a - 4u < 2u)
+  {
+    f0038_u32 = 4u;
+  }
+  else if (a - 2u < 2u)
+  {
+    f0038_u32 = 5u;
+  }
 }
 
 void JointPrismaticLocoMotion::setSlideLen(int)

@@ -301,8 +301,24 @@ undefined4 WorldBookEditorTableContainer::getUnionType()
 }
 
 // ---- save @ 00dcfe34
-undefined4 WorldBookEditorTableContainer::save(flatbuffers::FlatBufferBuilder&)
+undefined4 WorldBookEditorTableContainer::save(flatbuffers::FlatBufferBuilder& p1)
 {
+  uintptr_t __b_p1 = (uintptr_t)&p1;
+  int iVar4;
+  uint uVar11;
+
+  iVar4 = (*(uint32_t *)((char *)this + 0x50));
+  if ((((*(uint32_t *)((char *)this + 0x54)) - iVar4) >> 2) * 0xeeeeeeef == 0) {
+    return (undefined4)0;
+  }
+  uVar11 = 0;
+  while (uVar11 < (uint)(((*(uint32_t *)((char *)this + 0x54)) - iVar4) >> 2) * 0xeeeeeeef) {
+    if ((*(uint8_t *)(__b_p1 + 0x20)) != 0) {
+      iVar4 = (*(uint32_t *)((char *)this + 0x50));
+    }
+    uVar11 = uVar11 + 1;
+    iVar4 = (*(uint32_t *)((char *)this + 0x50));
+  }
   return (undefined4)0;
 }
 
@@ -357,9 +373,19 @@ undefined4 WorldBookEditorTableContainer::load(void const* p1)
 }
 
 // ---- getItemAndAttrib @ 00dcf954
-undefined4 WorldBookEditorTableContainer::getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData, _cg_tmpl_google_protobuf_RepeatedField_float)
+undefined4 WorldBookEditorTableContainer::getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData o1, _cg_tmpl_google_protobuf_RepeatedField_float o2)
 {
-  return (undefined4)0;
+  uint uVar4;
+  int iVar1;
+  int iVar3;
+
+  iVar1 = (*(uint32_t *)((char *)this + 0x50));
+  iVar3 = ((*(uint32_t *)((char *)this + 0x54)) - iVar1) >> 2;
+  uVar4 = iVar3 * 0xeeeeeeef;
+  if (uVar4 == 0) {
+    return (undefined4)0;
+  }
+  return (undefined4)uVar4;
 }
 
 // ---- syncItemUserdata @ 00dd01ac

@@ -272,8 +272,18 @@ void LayoutBox::UpdateLayout(bool b1)
 }
 
 // ---- UpdateLayout @ 00f21bf0
-void LayoutBox::UpdateLayout(char const*, int, int, bool)
+void LayoutBox::UpdateLayout(char const* p1, int n2, int n3, bool v4)
 {
+  int iVar1;
+
+  iVar1 = (int)this->String2Style(p1);
+  (*(uint32_t *)((char *)this + 0x164)) = (uint32_t)iVar1;
+  (*(uint32_t *)((char *)this + 0x16c)) = (uint32_t)n2;
+  (*(uint32_t *)((char *)this + 0x170)) = (uint32_t)n3;
+  if (5 < iVar1) {
+    return;
+  }
+  return;
 }
 
 // ---- setAdjustHeight @ 00f21be0

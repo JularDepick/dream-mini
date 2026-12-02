@@ -23,9 +23,11 @@ void physx::shdfnd::Time::getElapsedSeconds()
 {
 }
 
+// ---- getLastTime @ 0x01633b94
+// 原库直接返回对象首 8 字节 (上次采样时刻).
 undefined8 physx::shdfnd::Time::getLastTime()
 {
-  return (undefined8)0;
+  return *reinterpret_cast<undefined8 const*>((char*)this + 0x00);
 }
 
 void physx::shdfnd::Time::peekElapsedSeconds()

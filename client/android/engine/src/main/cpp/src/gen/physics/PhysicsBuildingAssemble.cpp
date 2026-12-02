@@ -65,7 +65,7 @@ PhysicsBuildingAssemble::PhysicsBuildingAssemble()
 {
 }
 
-// ~PhysicsBuildingAssemble @ 00d7ad18
+// ---- ~PhysicsBuildingAssemble @ 00d7ad18
 PhysicsBuildingAssemble::~PhysicsBuildingAssemble()
 {
     intptr_t *piVar1;
@@ -100,7 +100,7 @@ void PhysicsBuildingAssemble::init(World*, WCoord, WCoord, int, ContainerWorksit
 {
 }
 
-// create @ 00d7afc8
+// ---- create @ 00d7afc8
 void PhysicsBuildingAssemble::create()
 {
     uint16_t uVar1;
@@ -190,7 +190,7 @@ int * PhysicsBuildingAssemble::create(World*, WCoord, WCoord, int, ContainerWork
   return 0;
 }
 
-// initBlocks @ 00d7ae58
+// ---- initBlocks @ 00d7ae58
 void PhysicsBuildingAssemble::initBlocks()
 {
     uint16_t uVar1;

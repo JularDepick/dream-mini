@@ -88,18 +88,41 @@ FloatingTextMgr::~FloatingTextMgr()
 // ---- clear @ 00e46f98
 int * FloatingTextMgr::clear()
 {
-  return 0;
+  int *piVar2;
+
+  piVar2 = (int *)(*(uint32_t *)((char *)this + 0x4));
+  if (piVar2 == 0) {
+    return 0;
+  }
+  return piVar2;
 }
 
 // ---- createMoveByText @ 00e476b0
-int * FloatingTextMgr::createMoveByText(char const*, int, Ogre::ColorQuad, Ogre::WorldPos, Ogre::Vector3, int, float, int, int)
+int * FloatingTextMgr::createMoveByText(char const* p1, int n2, Ogre::ColorQuad o3, Ogre::WorldPos o4, Ogre::Vector3 o5, int n6, float f7, int n8, int n9)
 {
-  return 0;
+  uintptr_t __b_p1 = (uintptr_t)p1;
+  int *piVar2;
+
+  piVar2 = (int *)(*(uint32_t *)((char *)this + 0x4));
+  if (piVar2 == 0) {
+    return 0;
+  }
+  if ((*(uint32_t *)((char *)this + 0xc)) == 0) {
+    return 0;
+  }
+  return piVar2;
 }
 
 // ---- removeById @ 00e47494
-void FloatingTextMgr::removeById(int)
+void FloatingTextMgr::removeById(int n1)
 {
+  int *piVar2;
+
+  piVar2 = (int *)(*(uint32_t *)((char *)this + 0x4));
+  if (piVar2 == 0) {
+    return;
+  }
+  return;
 }
 
 // ---- removeByObj @ 00e478c4

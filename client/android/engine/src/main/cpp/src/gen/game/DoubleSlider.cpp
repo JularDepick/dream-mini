@@ -148,8 +148,45 @@ DoubleSlider::DoubleSlider()
 }
 
 // ---- DoubleSlider @ 00f7cc20
-DoubleSlider::DoubleSlider(DoubleSlider const&)
+DoubleSlider::DoubleSlider(DoubleSlider const& p1)
 {
+  uintptr_t __b_p1 = (uintptr_t)&p1;
+  Texture *pTex;
+
+  ((void)0);
+  if ((*(uint32_t *)(__b_p1 + 0x164)) == 0) {
+    (*(uint32_t *)((char *)this + 0x164)) = 0;
+  }
+  else {
+    pTex = (Texture *)::operator new(0x178);
+    (::new ((void *)(pTex)) Texture());
+    (*(uint32_t *)((char *)this + 0x164)) = (uint32_t)(uintptr_t)pTex;
+  }
+  if ((*(uint32_t *)(__b_p1 + 0x168)) == 0) {
+    (*(uint32_t *)((char *)this + 0x168)) = 0;
+  }
+  else {
+    pTex = (Texture *)::operator new(0x178);
+    (::new ((void *)(pTex)) Texture());
+    (*(uint32_t *)((char *)this + 0x168)) = (uint32_t)(uintptr_t)pTex;
+  }
+  (*(uint32_t *)((char *)this + 0x16c)) = (*(uint32_t *)(__b_p1 + 0x16c));
+  (*(uint32_t *)((char *)this + 0x170)) = (*(uint32_t *)(__b_p1 + 0x170));
+  (*(uint32_t *)((char *)this + 0x174)) = (*(uint32_t *)(__b_p1 + 0x174));
+  (*(uint32_t *)((char *)this + 0x178)) = (*(uint32_t *)(__b_p1 + 0x178));
+  (*(uint32_t *)((char *)this + 0x17c)) = (*(uint32_t *)(__b_p1 + 0x17c));
+  (*(uint32_t *)((char *)this + 0x180)) = (*(uint32_t *)(__b_p1 + 0x180));
+  (*(uint32_t *)((char *)this + 0x184)) = (*(uint32_t *)(__b_p1 + 0x184));
+  (*(uint32_t *)((char *)this + 0x188)) = (*(uint32_t *)(__b_p1 + 0x188));
+  if ((*(uint32_t *)(__b_p1 + 0x18c)) == 0) {
+    (*(uint32_t *)((char *)this + 0x18c)) = 0;
+  }
+  else {
+    pTex = (Texture *)::operator new(0x178);
+    (::new ((void *)(pTex)) Texture());
+    (*(uint32_t *)((char *)this + 0x18c)) = (uint32_t)(uintptr_t)pTex;
+  }
+  return;
 }
 
 // ---- ~DoubleSlider @ 00f7cb30

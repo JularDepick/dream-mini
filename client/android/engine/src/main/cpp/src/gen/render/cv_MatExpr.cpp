@@ -3,6 +3,7 @@
 #include "gen/render/cv_MatExpr.h"
 #include "gen/th_abi.h"
 
+// ---- MatExpr @ 0x01696fb8 (188 字节)
 cv::MatExpr::MatExpr()
 {
   uint32_t uVar1;
@@ -69,6 +70,7 @@ cv::MatExpr::MatExpr()
   return;
 }
 
+// ---- MatExpr @ 0x01697b90 (288 字节)
 cv::MatExpr::MatExpr(cv::Mat const&)
 {
   uint32_t uVar1;
@@ -135,6 +137,7 @@ cv::MatExpr::MatExpr(cv::Mat const&)
   return;
 }
 
+// ---- MatExpr @ 0x01697078 (502 字节)
 cv::MatExpr::MatExpr(cv::MatOp const*, int, cv::Mat const&, cv::Mat const&, cv::Mat const&, double, double, _cg_tmpl_cv_Scalar_double_const)
 {
   uint32_t uVar1;
@@ -201,6 +204,7 @@ cv::MatExpr::MatExpr(cv::MatOp const*, int, cv::Mat const&, cv::Mat const&, cv::
   return;
 }
 
+// ---- ~MatExpr @ 0x0169412c (252 字节)
 cv::MatExpr::~MatExpr()
 {
   uint32_t uVar1;

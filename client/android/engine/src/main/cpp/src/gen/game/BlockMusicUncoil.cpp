@@ -26,7 +26,7 @@ BlockMusicUncoil::BlockMusicUncoil()
 {
 }
 
-// ~BlockMusicUncoil @ 006cfcd8
+// ---- ~BlockMusicUncoil @ 006cfcd8
 BlockMusicUncoil::~BlockMusicUncoil()
 {
     __m<uint8_t>(this) = *(intptr_t *)((uintptr_t)iRam006cfcf0 + 0x6cfce2) + 8;
@@ -34,7 +34,7 @@ BlockMusicUncoil::~BlockMusicUncoil()
     return;
 }
 
-// getClassName @ 006cfa78
+// ---- getClassName @ 006cfa78
 int BlockMusicUncoil::getClassName() const
 {
     return (int)(iRam006cfa80 + 0x6cfa7e);
@@ -44,7 +44,7 @@ void BlockMusicUncoil::onNotify(World*, WCoord const&, int)
 {
 }
 
-// newObject @ 006c4a50
+// ---- newObject @ 006c4a50
 int * BlockMusicUncoil::newObject()
 {
     intptr_t *piVar1;

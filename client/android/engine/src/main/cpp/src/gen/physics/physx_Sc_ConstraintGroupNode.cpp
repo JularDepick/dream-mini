@@ -6,12 +6,34 @@ physx::Sc::ConstraintGroupNode::ConstraintGroupNode()
 {
 }
 
-physx::Sc::ConstraintGroupNode::ConstraintGroupNode(physx::Sc::BodySim&)
+// ---- ConstraintGroupNode @ 0x0128d8c8
+// 原库把 +0x00 置为所属 BodySim, +0x04/+0x08 指向自身 (循环链表自环), 其余清零.
+physx::Sc::ConstraintGroupNode::ConstraintGroupNode(physx::Sc::BodySim& body)
 {
+  *reinterpret_cast<physx::Sc::BodySim**>((char*)this + 0x00) = &body;
+  *reinterpret_cast<void**>((char*)this + 0x04) = this;
+  *reinterpret_cast<void**>((char*)this + 0x08) = this;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x0c) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x10) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x14) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x18) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x1c) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x20) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x24) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x28) = 0;
+  *reinterpret_cast<unsigned char*>((char*)this + 0x2c) = 0;
 }
 
+// ---- clearProjectionData @ 0x0128d9bc
+// 清 +0x14..+0x28 六个投影相关槽.
 void physx::Sc::ConstraintGroupNode::clearProjectionData()
 {
+  *reinterpret_cast<unsigned int*>((char*)this + 0x14) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x18) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x1c) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x20) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x24) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x28) = 0;
 }
 
 int physx::Sc::ConstraintGroupNode::getRoot()
@@ -19,8 +41,18 @@ int physx::Sc::ConstraintGroupNode::getRoot()
   return (int)0;
 }
 
-void physx::Sc::ConstraintGroupNode::initProjectionData(physx::Sc::ConstraintGroupNode*, physx::Sc::ConstraintSim*)
+// ---- initProjectionData @ 0x0128d99c
+// +0x28 存 ConstraintSim; 有父节点时把自己挂到父的 +0x20 链首, +0x24 继承原链首, +0x1c 记父.
+void physx::Sc::ConstraintGroupNode::initProjectionData(physx::Sc::ConstraintGroupNode* group, physx::Sc::ConstraintSim* sim)
 {
+  *reinterpret_cast<physx::Sc::ConstraintSim**>((char*)this + 0x28) = sim;
+  if (group == 0)
+  {
+    return;
+  }
+  *reinterpret_cast<void**>((char*)this + 0x24) = *reinterpret_cast<void**>((char*)group + 0x20);
+  *reinterpret_cast<physx::Sc::ConstraintGroupNode**>((char*)group + 0x20) = this;
+  *reinterpret_cast<physx::Sc::ConstraintGroupNode**>((char*)this + 0x1c) = group;
 }
 
 void physx::Sc::ConstraintGroupNode::markForProjectionTreeRebuild(physx::Sc::ConstraintProjectionManager&)

@@ -32,7 +32,7 @@ PhysicsMaterialDef::PhysicsMaterialDef(PhysicsMaterialDef const&)
 {
 }
 
-// ~PhysicsMaterialDef @ 007a9288
+// ---- ~PhysicsMaterialDef @ 007a9288
 PhysicsMaterialDef::~PhysicsMaterialDef()
 {
     intptr_t iVar1;

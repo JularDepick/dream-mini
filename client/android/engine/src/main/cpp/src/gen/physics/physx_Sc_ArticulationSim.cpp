@@ -104,14 +104,52 @@ void physx::Sc::ArticulationSim::debugCheckWakeCounterOfLinks(float) const
 {
 }
 
-int physx::Sc::ArticulationSim::findBodyIndex(physx::Sc::BodySim&) const
+// ---- findBodyIndex @ 0x012863cc
+// 线性扫描 +0x18 的 link 数组 (长度 +0x1c), 找不到返回 PX_INVALID_U32 的一半 (0x80000000).
+int physx::Sc::ArticulationSim::findBodyIndex(physx::Sc::BodySim& body) const
 {
-  return (int)0;
+  const int count = *reinterpret_cast<int*>((char*)this + 0x1c);
+  if (count != 0)
+  {
+    physx::Sc::BodySim* const* const list =
+        *reinterpret_cast<physx::Sc::BodySim* const* const*>((char*)this + 0x18);
+    if (list[0] == &body)
+    {
+      return 0;
+    }
+    for (int i = 1; i != count; ++i)
+    {
+      if (list[i] == &body)
+      {
+        return i;
+      }
+    }
+  }
+  return -0x80000000;
 }
 
-int physx::Sc::ArticulationSim::getCCDLinks(physx::Sc::BodySim**)
+// ---- getCCDLinks @ 0x012869ac
+// 遍历 +0x18 的 link 数组, 把 solver body (+0x64) 的 +0x1c 字节第 2 位置位的 link 收集到出参.
+int physx::Sc::ArticulationSim::getCCDLinks(physx::Sc::BodySim** links)
 {
-  return (int)0;
+  const int count = *reinterpret_cast<int*>((char*)this + 0x1c);
+  if (count == 0)
+  {
+    return 0;
+  }
+  void* const* const list = *reinterpret_cast<void* const* const*>((char*)this + 0x18);
+  int n = 0;
+  for (int i = 0; i != count; ++i)
+  {
+    void* const bodySim = list[i];
+    void* const solver = *reinterpret_cast<void* const*>(reinterpret_cast<char*>(bodySim) + 100);
+    if ((*reinterpret_cast<unsigned char const*>(reinterpret_cast<char*>(solver) + 0x1c) & 4) != 0)
+    {
+      links[n] = static_cast<physx::Sc::BodySim*>(bodySim);
+      ++n;
+    }
+  }
+  return n;
 }
 
 int physx::Sc::ArticulationSim::getCacheDataSize() const
@@ -155,9 +193,16 @@ void physx::Sc::ArticulationSim::internalWakeUp(float)
 {
 }
 
+// ---- isSleeping @ 0x01286b98
+// 没有 link 视为睡眠; 否则看首个 link 的 sim +0x98 是否落在无效区 (> 0xfffffffd).
 bool physx::Sc::ArticulationSim::isSleeping() const
 {
-  return (bool)0;
+  if (*reinterpret_cast<int*>((char*)this + 0x1c) == 0)
+  {
+    return true;
+  }
+  void* const* const list = *reinterpret_cast<void* const* const*>((char*)this + 0x18);
+  return 0xfffffffdU < *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(list[0]) + 0x98);
 }
 
 void physx::Sc::ArticulationSim::markShapesUpdated(_cg_tmpl_physx_Cm_BitMapBase_physx_shdfnd_VirtualAllocator)
@@ -180,8 +225,46 @@ void physx::Sc::ArticulationSim::removeBody(physx::Sc::BodySim&)
 {
 }
 
-void physx::Sc::ArticulationSim::removeLoopConstraint(physx::Sc::ConstraintSim*)
+// ---- removeLoopConstraint @ 0x0128641c
+// 在 +0x34 的 3 字槽数组 (长度 +0x38) 里按第 2 个字匹配, 用末元素覆盖后长度减一.
+void physx::Sc::ArticulationSim::removeLoopConstraint(physx::Sc::ConstraintSim* c)
 {
+  int count = *reinterpret_cast<int*>((char*)this + 0x38);
+  if (count == 0)
+  {
+    return;
+  }
+  unsigned int* const base = *reinterpret_cast<unsigned int* const*>((char*)this + 0x34);
+  unsigned int* slot = 0;
+  if (base[2] == reinterpret_cast<std::uintptr_t>(c))
+  {
+    slot = base;
+  }
+  else
+  {
+    int i = 0;
+    unsigned int* p = base;
+    for (;;)
+    {
+      ++i;
+      if (i == count)
+      {
+        return;
+      }
+      unsigned int* const next = p + 3;
+      slot = next;
+      p = next;
+      if (p[2] == reinterpret_cast<std::uintptr_t>(c))
+      {
+        break;
+      }
+    }
+  }
+  count = count - 1;
+  *reinterpret_cast<int*>((char*)this + 0x38) = count;
+  slot[0] = base[count * 3];
+  slot[1] = base[count * 3 + 1];
+  slot[2] = base[count * 3 + 2];
 }
 
 void physx::Sc::ArticulationSim::saveLastCCDTransform()
@@ -204,8 +287,16 @@ void physx::Sc::ArticulationSim::setJointDirty(physx::Dy::ArticulationJointCore&
 {
 }
 
-void physx::Sc::ArticulationSim::setKinematicLink(bool)
+// ---- setKinematicLink @ 0x01287204
+// 写 solver body (+0x0c -> +0x10) 的 +0x9f 字节.
+void physx::Sc::ArticulationSim::setKinematicLink(bool value)
 {
+  if (*reinterpret_cast<int*>((char*)this + 0x10) != 0)
+  {
+    void* const owner = *reinterpret_cast<void* const*>((char*)this + 0x0c);
+    void* const body = *reinterpret_cast<void* const*>(reinterpret_cast<char*>(owner) + 0x10);
+    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(body) + 0x9f) = value ? 1u : 0u;
+  }
 }
 
 void physx::Sc::ArticulationSim::sleepCheck(float)

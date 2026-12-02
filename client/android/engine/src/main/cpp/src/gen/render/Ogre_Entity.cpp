@@ -11,6 +11,7 @@
 #include "gen/render/Ogre_Material.h"
 #include "gen/render/Ogre_ModelMotion.h"
 #include "gen/render/render_ptr_slot.h"
+#include "gen/th_abi.h"
 
 namespace {
 inline unsigned int bitsOf(float v) { unsigned int u; __builtin_memcpy(&u, &v, 4); return u; }
@@ -219,6 +220,7 @@ void Ogre::Entity::checkRes()
 {
 }
 
+// ---- clearAllOverlayMaterial @ 0x00ec2fc4 (86 字节)
 void Ogre::Entity::clearAllOverlayMaterial()
 {
   unsigned int* base = Ogre::RenderSlot::Ptr<unsigned int>(this, 0x1e8, f01e8_ptr);
@@ -247,6 +249,7 @@ void Ogre::Entity::clearDeleteObjs()
 {
 }
 
+// ---- clearMotions @ 0x00ec2378 (60 字节)
 void Ogre::Entity::clearMotions()
 {
   unsigned int* motions = Ogre::RenderSlot::Ptr<unsigned int>(this, 0x1a8, f01a8_ptr);
@@ -261,6 +264,7 @@ void Ogre::Entity::clearMotions()
   }
 }
 
+// ---- clearTopMaterial @ 0x00ec301c (58 字节)
 void Ogre::Entity::clearTopMaterial()
 {
   if ((f01ec_ptr - f01e8_ptr) >> 3 != 0) {
@@ -550,8 +554,11 @@ void Ogre::Entity::setCustomKeyFrames(int, Ogre::FixedString, unsigned int, unsi
 {
 }
 
-void Ogre::Entity::setCustomSequenceEndtime(int, int)
+void Ogre::Entity::setCustomSequenceEndtime(int param_2, int param_3)
 {
+  if (((int32_t)(*thAt<0x184, int32_t>(this))) != (0)) {
+    (Ogre::RenderSlot::Ptr<Ogre::Model>(this, 0x184, this->mModelSlot))->setCustomSequenceEndtime(param_2, param_3);
+  }
 }
 
 void Ogre::Entity::setDeadScale(float)
@@ -621,8 +628,11 @@ void Ogre::Entity::stopAnim()
   }
 }
 
-void Ogre::Entity::stopAnim(int)
+void Ogre::Entity::stopAnim(int param_2)
 {
+  if (((int32_t)(*thAt<0x184, int32_t>(this))) != (0)) {
+    (Ogre::RenderSlot::Ptr<Ogre::Model>(this, 0x184, this->mModelSlot))->stopAnim(param_2);
+  }
 }
 
 void Ogre::Entity::stopMotion()

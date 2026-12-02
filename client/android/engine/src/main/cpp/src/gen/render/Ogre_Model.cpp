@@ -6,6 +6,8 @@
 #include "gen/render/Ogre_ColourValue.h"
 #include "gen/render/Ogre_FixedString.h"
 #include "gen/render/Ogre_ModelData.h"
+#include "gen/render/Ogre_AnimationPlayer.h"
+#include "gen/th_abi.h"
 
 Ogre::Model::Model()
 {
@@ -375,8 +377,11 @@ void Ogre::Model::setCustomKeyFrames(int, Ogre::FixedString, unsigned int, unsig
 {
 }
 
-void Ogre::Model::setCustomSequenceEndtime(int, int)
+void Ogre::Model::setCustomSequenceEndtime(int param_2, int param_3)
 {
+  if (((int32_t)(*thAt<0x118, int32_t>(this))) != (0)) {
+    (Ogre::RenderSlot::Ptr<Ogre::ModelData>(this, 0x118, this->f0118_ptr))->setCustomSequenceEndtime(param_2, param_3);
+  }
 }
 
 void Ogre::Model::setOverlayColor(Ogre::ColourValue*)
@@ -437,10 +442,19 @@ void Ogre::Model::showSkins(bool)
 
 void Ogre::Model::stopAnim()
 {
+  if (((int32_t)(*thAt<0x1f8, int32_t>(this))) != (0)) {
+    (Ogre::RenderSlot::Ptr<Ogre::AnimationPlayer>(this, 0x1f8, this->f01f8_u32))->stopAll();
+  }
 }
 
-void Ogre::Model::stopAnim(int)
+void Ogre::Model::stopAnim(int param_2)
 {
+  if (((int32_t)(*thAt<0x1f8, int32_t>(this))) != (0)) {
+    int ved751c = (Ogre::RenderSlot::Ptr<Ogre::AnimationPlayer>(this, 0x1f8, this->f01f8_u32))->findPlayTrack(param_2);
+    if (((int32_t)(ved751c)) != (0)) {
+      (Ogre::RenderSlot::Ptr<Ogre::AnimationPlayer>(this, 0x1f8, this->f01f8_u32))->stop(reinterpret_cast<Ogre::AnimPlayTrack*>(ved751c));
+    }
+  }
 }
 
 Ogre::RuntimeClass Ogre::Model::m_RTTI("Model", &Ogre::RenderableObject::m_RTTI, 100, &Ogre::Model::newObject);

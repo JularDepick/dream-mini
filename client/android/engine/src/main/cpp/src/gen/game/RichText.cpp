@@ -349,8 +349,92 @@ RichText::RichText()
 }
 
 // ---- RichText @ 00f354a8
-RichText::RichText(RichText const&)
+RichText::RichText(RichText const& p1)
 {
+  uintptr_t __b_p1 = (uintptr_t)&p1;
+  int iVar7;
+  uint32_t k;
+  uint32_t *pObj;
+  uint32_t *pSrc;
+
+  ((void)0);
+  iVar7 = *(int *)(iRam00f34f50 + 0xf34dda);
+  (*(uint32_t *)((char *)this + 0x180)) = (uint32_t)(reinterpret_cast<uintptr_t>(this) + 0x180);
+  (*(uint32_t *)((char *)this + 0x184)) = (uint32_t)(reinterpret_cast<uintptr_t>(this) + 0x180);
+  (*(uint32_t *)((char *)this + 0x188)) = (uint32_t)(iVar7 + 0xc);
+  (*(uint32_t *)((char *)this + 0x18c)) = 0;
+  (*(uint32_t *)((char *)this + 0x190)) = 0;
+  (*(uint32_t *)((char *)this + 0x194)) = 0;
+  (*(uint32_t *)((char *)this + 0x198)) = 0;
+  (*(uint32_t *)((char *)this + 0x1b4)) = 0;
+  (*(uint32_t *)((char *)this + 0x1b8)) = 0;
+  (*(uint32_t *)((char *)this + 0x1bc)) = 0;
+  (*(uint32_t *)((char *)this + 0x1c0)) = 0;
+  (*(uint32_t *)((char *)this + 0x1c4)) = 0;
+  (*(uint32_t *)((char *)this + 0x1c8)) = 0;
+  (*(uint32_t *)((char *)this + 0x1cc)) = 0;
+  (*(uint32_t *)((char *)this + 0x1d0)) = 0;
+  (*(uint32_t *)((char *)this + 0x1d4)) = 0;
+  (*(uint32_t *)((char *)this + 0x1d8)) = 0;
+  stub_stub_func_0x00f34d00(reinterpret_cast<uintptr_t>(this) + 0x1b4, 0);
+  (*(uint32_t *)((char *)this + 0x1fc)) = (uint32_t)(iVar7 + 0xc);
+  (*(uint32_t *)((char *)this + 0x200)) = 0;
+  (*(uint32_t *)((char *)this + 0x204)) = 0;
+  (*(uint32_t *)((char *)this + 0x208)) = 0;
+  (*(uint32_t *)((char *)this + 0x21c)) = 0;
+  (*(uint32_t *)((char *)this + 0x220)) = 0;
+  (*(uint32_t *)((char *)this + 0x224)) = 0;
+  (*(uint32_t *)((char *)this + 0x228)) = 0;
+  (*(uint32_t *)((char *)this + 0x230)) = 0;
+  (*(uint32_t *)((char *)this + 0x234)) = 0;
+  (*(uint32_t *)((char *)this + 0x240)) = 0;
+  (*(uint32_t *)((char *)this + 0x238)) = (uint32_t)(reinterpret_cast<uintptr_t>(this) + 0x230);
+  (*(uint32_t *)((char *)this + 0x23c)) = (uint32_t)(reinterpret_cast<uintptr_t>(this) + 0x230);
+  (*(uint16_t *)((char *)this + 0x164)) = (*(uint16_t *)(__b_p1 + 0x164));
+  *(uint16_t *)(reinterpret_cast<uintptr_t>(this) + 0x166) = *(uint16_t *)(__b_p1 + 0x166);
+  (*(uint32_t *)((char *)this + 0x168)) = (*(uint32_t *)(__b_p1 + 0x168));
+  (*(uint32_t *)((char *)this + 0x16c)) = (*(uint32_t *)(__b_p1 + 0x16c));
+  (*(uint32_t *)((char *)this + 0x170)) = (*(uint32_t *)(__b_p1 + 0x170));
+  if ((*(uint32_t *)(__b_p1 + 0x174)) == 0) {
+    (*(uint32_t *)((char *)this + 0x174)) = 0;
+  }
+  else {
+    pObj = (uint32_t *)::operator new(0x18);
+    pSrc = (uint32_t *)(*(uint32_t *)(__b_p1 + 0x174));
+    for (k = 0; k < 6; k = k + 1) {
+      pObj[k] = pSrc[k];
+    }
+    (*(uint32_t *)((char *)this + 0x174)) = (uint32_t)(uintptr_t)pObj;
+  }
+  (*(uint32_t *)((char *)this + 0x178)) = (*(uint32_t *)(__b_p1 + 0x178));
+  (*(uint32_t *)((char *)this + 0x17c)) = (*(uint32_t *)(__b_p1 + 0x17c));
+  stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(this) + 0x188, __b_p1 + 0x188);
+  (*(uint32_t *)((char *)this + 0x18c)) = (*(uint32_t *)(__b_p1 + 0x18c));
+  (*(uint32_t *)((char *)this + 0x190)) = (*(uint32_t *)(__b_p1 + 0x190));
+  (*(uint32_t *)((char *)this + 0x194)) = (*(uint32_t *)(__b_p1 + 0x194));
+  (*(uint32_t *)((char *)this + 0x198)) = (*(uint32_t *)(__b_p1 + 0x198));
+  (*(uint32_t *)((char *)this + 0x19c)) = (*(uint32_t *)(__b_p1 + 0x19c));
+  (*(uint8_t *)((char *)this + 0x1a0)) = (*(uint8_t *)(__b_p1 + 0x1a0));
+  (*(uint32_t *)((char *)this + 0x1a4)) = (*(uint32_t *)(__b_p1 + 0x1a4));
+  (*(uint32_t *)((char *)this + 0x1a8)) = (*(uint32_t *)(__b_p1 + 0x1a8));
+  (*(uint32_t *)((char *)this + 0x1dc)) = (*(uint32_t *)(__b_p1 + 0x1dc));
+  (*(uint8_t *)((char *)this + 0x1f0)) = (*(uint8_t *)(__b_p1 + 0x1f0));
+  (*(uint32_t *)((char *)this + 0x1f4)) = (*(uint32_t *)(__b_p1 + 0x1f4));
+  (*(uint32_t *)((char *)this + 0x21c)) = (*(uint32_t *)(__b_p1 + 0x21c));
+  (*(uint32_t *)((char *)this + 0x220)) = (*(uint32_t *)(__b_p1 + 0x220));
+  (*(uint32_t *)((char *)this + 0x224)) = (*(uint32_t *)(__b_p1 + 0x224));
+  (*(uint32_t *)((char *)this + 0x228)) = (*(uint32_t *)(__b_p1 + 0x228));
+  stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(this) + 0x1fc, __b_p1 + 0x1fc);
+  (*(uint32_t *)((char *)this + 0x200)) = (*(uint32_t *)(__b_p1 + 0x200));
+  (*(uint32_t *)((char *)this + 0x204)) = (*(uint32_t *)(__b_p1 + 0x204));
+  (*(uint32_t *)((char *)this + 0x208)) = (*(uint32_t *)(__b_p1 + 0x208));
+  (*(uint32_t *)((char *)this + 0x20c)) = (*(uint32_t *)(__b_p1 + 0x20c));
+  (*(uint32_t *)((char *)this + 0x210)) = (*(uint32_t *)(__b_p1 + 0x210));
+  (*(uint32_t *)((char *)this + 0x214)) = (*(uint32_t *)(__b_p1 + 0x214));
+  (*(uint32_t *)((char *)this + 0x218)) = (*(uint32_t *)(__b_p1 + 0x218));
+  (*(uint8_t *)((char *)this + 0x1ac)) = (*(uint8_t *)(__b_p1 + 0x1ac));
+  (*(uint32_t *)((char *)this + 0x1b0)) = (*(uint32_t *)(__b_p1 + 0x1b0));
+  return;
 }
 
 // ---- ~RichText @ 00f3538c

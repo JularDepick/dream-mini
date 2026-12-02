@@ -178,8 +178,25 @@ HonorFrameContainer::~HonorFrameContainer()
 }
 
 // ---- enterWorld @ 00dd8b94
-void HonorFrameContainer::enterWorld(World*)
+void HonorFrameContainer::enterWorld(World* p1)
 {
+  uintptr_t __b_p1 = (uintptr_t)p1;
+  int iVar1;
+  int *piVar5;
+
+  iVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0xc)))(__b_p1);
+  if (iVar1 == 0) {
+    (*(uint32_t *)((char *)this + 0x20)) = (uint32_t)__b_p1;
+  }
+  else {
+    piVar5 = (int *)__b_p1;
+    (*(uint32_t *)((char *)this + 0x24)) = (uint32_t)(uintptr_t)piVar5;
+    (*(uint32_t *)((char *)this + 0x20)) = (uint32_t)(piVar5[0x184]);
+  }
+  if ((*(uint32_t *)((char *)this + 0x54)) == 0) {
+    return;
+  }
+  return;
 }
 
 // ---- leaveWorld @ 00dd85c8
@@ -209,8 +226,21 @@ undefined4 HonorFrameContainer::getUnionType()
 }
 
 // ---- save @ 00dd8d20
-undefined4 HonorFrameContainer::save(flatbuffers::FlatBufferBuilder&)
+undefined4 HonorFrameContainer::save(flatbuffers::FlatBufferBuilder& p1)
 {
+  uintptr_t __b_p1 = (uintptr_t)&p1;
+  int16_t sVar3;
+  int8_t cVar1;
+
+  sVar3 = (*(int16_t *)((char *)this + 0x50));
+  cVar1 = (*(int8_t *)((char *)this + 0x52));
+  (*(uint8_t *)(__b_p1 + 0x20)) = 1;
+  if ((sVar3 != 0) || ((*(int8_t *)(__b_p1 + 0x34)) != 0)) {
+    return (undefined4)(uint32_t)(uint16_t)sVar3;
+  }
+  if (cVar1 != 0) {
+    return (undefined4)1;
+  }
   return (undefined4)0;
 }
 

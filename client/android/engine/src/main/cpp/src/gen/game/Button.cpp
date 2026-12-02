@@ -72,6 +72,7 @@ static int32_t iRam00f747fc = 0;
 static int32_t iRam00f7493c = 0;
 static int32_t iRam00f74940 = 0;
 static int32_t iRam00f74944 = 0;
+static int32_t iRam00f74bd8 = 0;
 static int32_t iRam00f74948 = 0;
 static int32_t iRam00f74dc4 = 0;
 static int32_t iRam00f74eac = 0;
@@ -197,8 +198,130 @@ Button::Button()
 }
 
 // ---- Button @ 00f7494c
-Button::Button(Button const&)
+Button::Button(Button const& p1)
 {
+  uintptr_t __b_p1 = (uintptr_t)&p1;
+  int iVar1;
+  int *piVar6;
+  uint32_t uVar1;
+  uint32_t *pSrc;
+  Texture *pTex;
+  FontString *pFont;
+  Frame *pFrame;
+
+  ((void)0);
+  iVar1 = *(int *)(iRam00f74bd8 + 0xf7497c) + 0xc;
+  (*(uint32_t *)((char *)this + 0x1c4)) = (uint32_t)iVar1;
+  (*(uint32_t *)((char *)this + 0x1cc)) = (uint32_t)iVar1;
+  if ((*(uint32_t *)(__b_p1 + 0x164)) == 0) {
+    (*(uint32_t *)((char *)this + 0x164)) = 0;
+    (*(uint8_t *)((char *)this + 0x17c)) = 0;
+  }
+  else {
+    pTex = (Texture *)::operator new(0x178);
+    (::new ((void *)(pTex)) Texture(*(Texture const *)(uintptr_t)(*(uint32_t *)(__b_p1 + 0x164))));
+    (*(uint32_t *)((char *)this + 0x164)) = (uint32_t)(uintptr_t)pTex;
+    (*(uint8_t *)((char *)this + 0x17c)) = (*(uint8_t *)(__b_p1 + 0x17c));
+  }
+  if ((*(uint32_t *)(__b_p1 + 0x168)) == 0) {
+    (*(uint32_t *)((char *)this + 0x168)) = 0;
+    (*(uint8_t *)((char *)this + 0x17d)) = 0;
+  }
+  else {
+    pTex = (Texture *)::operator new(0x178);
+    (::new ((void *)(pTex)) Texture(*(Texture const *)(uintptr_t)(*(uint32_t *)(__b_p1 + 0x168))));
+    (*(uint32_t *)((char *)this + 0x168)) = (uint32_t)(uintptr_t)pTex;
+    (*(uint8_t *)((char *)this + 0x17d)) = (*(uint8_t *)(__b_p1 + 0x17d));
+  }
+  if ((*(uint32_t *)(__b_p1 + 0x16c)) == 0) {
+    (*(uint32_t *)((char *)this + 0x16c)) = 0;
+    (*(uint8_t *)((char *)this + 0x17e)) = 0;
+  }
+  else {
+    pTex = (Texture *)::operator new(0x178);
+    (::new ((void *)(pTex)) Texture(*(Texture const *)(uintptr_t)(*(uint32_t *)(__b_p1 + 0x16c))));
+    (*(uint32_t *)((char *)this + 0x16c)) = (uint32_t)(uintptr_t)pTex;
+    (*(uint8_t *)((char *)this + 0x17e)) = (*(uint8_t *)(__b_p1 + 0x17e));
+  }
+  if ((*(uint32_t *)(__b_p1 + 0x170)) == 0) {
+    (*(uint32_t *)((char *)this + 0x170)) = 0;
+    (*(uint8_t *)((char *)this + 0x17f)) = 0;
+  }
+  else {
+    pTex = (Texture *)::operator new(0x178);
+    (::new ((void *)(pTex)) Texture(*(Texture const *)(uintptr_t)(*(uint32_t *)(__b_p1 + 0x170))));
+    (*(uint32_t *)((char *)this + 0x170)) = (uint32_t)(uintptr_t)pTex;
+    (*(uint8_t *)((char *)this + 0x17f)) = (*(uint8_t *)(__b_p1 + 0x17f));
+  }
+  if ((*(uint32_t *)(__b_p1 + 0x174)) == 0) {
+    (*(uint32_t *)((char *)this + 0x174)) = 0;
+    (*(uint8_t *)((char *)this + 0x180)) = 0;
+  }
+  else {
+    pTex = (Texture *)::operator new(0x178);
+    (::new ((void *)(pTex)) Texture(*(Texture const *)(uintptr_t)(*(uint32_t *)(__b_p1 + 0x174))));
+    (*(uint32_t *)((char *)this + 0x174)) = (uint32_t)(uintptr_t)pTex;
+    (*(uint8_t *)((char *)this + 0x180)) = (*(uint8_t *)(__b_p1 + 0x180));
+  }
+  if ((*(uint32_t *)(__b_p1 + 0x178)) == 0) {
+    (*(uint32_t *)((char *)this + 0x178)) = 0;
+    (*(uint8_t *)((char *)this + 0x181)) = 0;
+  }
+  else {
+    pTex = (Texture *)::operator new(0x178);
+    (::new ((void *)(pTex)) Texture(*(Texture const *)(uintptr_t)(*(uint32_t *)(__b_p1 + 0x178))));
+    (*(uint32_t *)((char *)this + 0x178)) = (uint32_t)(uintptr_t)pTex;
+    (*(uint8_t *)((char *)this + 0x181)) = (*(uint8_t *)(__b_p1 + 0x181));
+  }
+  if ((*(uint32_t *)(__b_p1 + 0x184)) == 0) {
+    (*(uint32_t *)((char *)this + 0x184)) = 0;
+  }
+  else {
+    piVar6 = (int *)::operator new(0x1c);
+    pSrc = (uint32_t *)(*(uint32_t *)(__b_p1 + 0x184));
+    for (uVar1 = 0; uVar1 < 7; uVar1 = uVar1 + 1) {
+      piVar6[uVar1] = pSrc[uVar1];
+    }
+    (*(uint32_t *)((char *)this + 0x184)) = (uint32_t)(uintptr_t)piVar6;
+  }
+  if ((*(uint32_t *)(__b_p1 + 0x188)) == 0) {
+    (*(uint32_t *)((char *)this + 0x188)) = 0;
+  }
+  else {
+    pFont = (FontString *)::operator new(0x138);
+    (::new ((void *)(pFont)) FontString(*(FontString const *)(uintptr_t)(*(uint32_t *)(__b_p1 + 0x188))));
+    (*(uint32_t *)((char *)this + 0x188)) = (uint32_t)(uintptr_t)pFont;
+  }
+  (*(uint32_t *)((char *)this + 0x18c)) = (*(uint32_t *)(__b_p1 + 0x18c));
+  (*(uint32_t *)((char *)this + 0x190)) = (*(uint32_t *)(__b_p1 + 0x190));
+  (*(uint32_t *)((char *)this + 0x194)) = (*(uint32_t *)(__b_p1 + 0x194));
+  (*(uint32_t *)((char *)this + 0x198)) = (*(uint32_t *)(__b_p1 + 0x198));
+  (*(uint8_t *)((char *)this + 0x19c)) = (*(uint8_t *)(__b_p1 + 0x19c));
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x19d) = *(uint8_t *)(__b_p1 + 0x19d);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x19e) = *(uint8_t *)(__b_p1 + 0x19e);
+  (*(uint32_t *)((char *)this + 0x1a0)) = (*(uint32_t *)(__b_p1 + 0x1a0));
+  (*(uint32_t *)((char *)this + 0x1a4)) = (*(uint32_t *)(__b_p1 + 0x1a4));
+  (*(uint32_t *)((char *)this + 0x1a8)) = (*(uint32_t *)(__b_p1 + 0x1a8));
+  (*(uint32_t *)((char *)this + 0x1ac)) = (*(uint32_t *)(__b_p1 + 0x1ac));
+  (*(uint32_t *)((char *)this + 0x1b0)) = (*(uint32_t *)(__b_p1 + 0x1b0));
+  (*(uint32_t *)((char *)this + 0x1b4)) = (*(uint32_t *)(__b_p1 + 0x1b4));
+  (*(uint32_t *)((char *)this + 0x1b8)) = (*(uint32_t *)(__b_p1 + 0x1b8));
+  (*(uint32_t *)((char *)this + 0x1bc)) = (*(uint32_t *)(__b_p1 + 0x1bc));
+  (*(uint32_t *)((char *)this + 0x1c0)) = (*(uint32_t *)(__b_p1 + 0x1c0));
+  stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(this) + 0x1c4, __b_p1 + 0x1c4);
+  if ((*(uint32_t *)(__b_p1 + 0x1c8)) == 0) {
+    (*(uint32_t *)((char *)this + 0x1c8)) = 0;
+  }
+  else {
+    pFrame = (Frame *)::operator new(0x168);
+    (::new ((void *)(pFrame)) Frame(*(Frame const *)(uintptr_t)(*(uint32_t *)(__b_p1 + 0x1c8))));
+    (*(uint32_t *)((char *)this + 0x1c8)) = (uint32_t)(uintptr_t)pFrame;
+  }
+  stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(this) + 0x1cc, __b_p1 + 0x1cc);
+  (*(uint8_t *)((char *)this + 0x19f)) = 0;
+  (*(uint32_t *)((char *)this + 0x1d4)) = (*(uint32_t *)(__b_p1 + 0x1d4));
+  (*(uint32_t *)((char *)this + 0x1d0)) = (*(uint32_t *)(__b_p1 + 0x1d0));
+  return;
 }
 
 // ---- ~Button @ 00f74788

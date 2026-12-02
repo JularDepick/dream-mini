@@ -3,6 +3,7 @@
 #include "gen/render/cv_KDTree.h"
 #include "gen/th_abi.h"
 
+// ---- KDTree @ 0x01758070 (68 字节)
 cv::KDTree::KDTree()
 {
   uint32_t uVar1;
@@ -32,6 +33,7 @@ cv::KDTree::KDTree()
   return;
 }
 
+// ---- KDTree @ 0x0176325c (120 字节)
 cv::KDTree::KDTree(cv::_InputArray const&, bool)
 {
   uint32_t uVar1;
@@ -61,6 +63,7 @@ cv::KDTree::KDTree(cv::_InputArray const&, bool)
   return;
 }
 
+// ---- KDTree @ 0x017631c8 (120 字节)
 cv::KDTree::KDTree(cv::_InputArray const&, cv::_InputArray const&, bool)
 {
   uint32_t uVar1;

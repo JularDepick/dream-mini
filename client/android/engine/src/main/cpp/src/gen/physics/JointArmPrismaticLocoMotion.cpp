@@ -31,9 +31,10 @@ void JointArmPrismaticLocoMotion::getCurExtendSize()
 {
 }
 
+// ---- getExtendAxis @ 0x00e44a00
 undefined4 JointArmPrismaticLocoMotion::getExtendAxis()
 {
-  return (undefined4)0;
+  return f0030_u32;
 }
 
 void JointArmPrismaticLocoMotion::initExtendSize(int)
@@ -50,8 +51,24 @@ void JointArmPrismaticLocoMotion::setEnd(bool)
   return;
 }
 
-void JointArmPrismaticLocoMotion::setExtendAxis(Ogre::JointAxis)
+// ---- setExtendAxis @ 0x00e4486c
+// 原库把轴枚举原样落到 +0x30, 再按 0/1 -> 3, 4/5 -> 4, 2/3 -> 5 映射到 +0x34 的驱动轴槽.
+void JointArmPrismaticLocoMotion::setExtendAxis(Ogre::JointAxis axis)
 {
+  const unsigned int a = static_cast<unsigned int>(axis);
+  f0030_u32 = a;
+  if (a < 2u)
+  {
+    f0034_u32 = 3u;
+  }
+  else if (a - 4u < 2u)
+  {
+    f0034_u32 = 4u;
+  }
+  else if (a - 2u < 2u)
+  {
+    f0034_u32 = 5u;
+  }
 }
 
 undefined1 JointArmPrismaticLocoMotion::setExtendSize(float)

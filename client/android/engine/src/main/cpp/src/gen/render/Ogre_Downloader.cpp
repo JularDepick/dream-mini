@@ -28,8 +28,9 @@ void Ogre::Downloader::AbortDownload()
   this->f0160_u8 = 1;
 }
 
-void Ogre::Downloader::BlockDownload(char const*, char const*)
+void Ogre::Downloader::BlockDownload(char const* param_2, char const* param_3)
 {
+  this->BlockDownload(param_2, param_3, 0);
 }
 
 void Ogre::Downloader::BlockDownload(char const*, char const*, int)

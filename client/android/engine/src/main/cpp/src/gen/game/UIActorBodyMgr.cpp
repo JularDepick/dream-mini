@@ -168,6 +168,7 @@ static int32_t iRam00a8056c = 0;
 static int32_t iRam00a80570 = 0;
 static int32_t iRam00a80574 = 0;
 static int32_t iRam00a80818 = 0;
+static int32_t x = 0;
 static uint32_t uRam00a78698 = 0;
 static uint32_t uRam00a7869c = 0;
 static uint32_t uRam00a786a0 = 0;
@@ -230,6 +231,107 @@ static inline intptr_t stub_stub_func_0x018722e4(...) { return 0; }
 // ---- UIActorBodyMgr @ 00a8081c
 UIActorBodyMgr::UIActorBodyMgr()
 {
+  (*(uint32_t *)((char *)this + 0x18)) = (uint32_t)((uintptr_t)this + 0x10);
+  (*(uint32_t *)((char *)this + 0x1c)) = (uint32_t)((uintptr_t)this + 0x10);
+  (*(uint32_t *)((char *)this + 0x30)) = (uint32_t)((uintptr_t)this + 0x28);
+  (*(uint32_t *)((char *)this + 0x34)) = (uint32_t)((uintptr_t)this + 0x28);
+  (*(uint32_t *)((char *)this + 0x48)) = (uint32_t)((uintptr_t)this + 0x40);
+  (*(uint32_t *)((char *)this + 0x4c)) = (uint32_t)((uintptr_t)this + 0x40);
+  (*(uint32_t *)((char *)this + 0x68)) = (uint32_t)((uintptr_t)this + 0x60);
+  (*(uint32_t *)((char *)this + 0x6c)) = (uint32_t)((uintptr_t)this + 0x60);
+  (*(uint32_t *)((char *)this + 0x0)) = 0;
+  (*(uint32_t *)((char *)this + 0x4)) = 0;
+  (*(uint32_t *)((char *)this + 0x10)) = 0;
+  (*(uint32_t *)((char *)this + 0x14)) = 0;
+  (*(uint32_t *)((char *)this + 0x20)) = 0;
+  (*(uint32_t *)((char *)this + 0x28)) = 0;
+  (*(uint32_t *)((char *)this + 0x2c)) = 0;
+  (*(uint32_t *)((char *)this + 0x38)) = 0;
+  (*(uint32_t *)((char *)this + 0x40)) = 0;
+  (*(uint32_t *)((char *)this + 0x44)) = 0;
+  (*(uint32_t *)((char *)this + 0x50)) = 0;
+  (*(uint32_t *)((char *)this + 0x54)) = 0;
+  (*(uint32_t *)((char *)this + 0x58)) = 0;
+  (*(uint32_t *)((char *)this + 0x60)) = 0;
+  (*(uint32_t *)((char *)this + 0x64)) = 0;
+  (*(uint32_t *)((char *)this + 0x70)) = 0;
+  (*(uint32_t *)((char *)this + 0x78)) = 0;
+  (*(uint32_t *)((char *)this + 0x7c)) = 0;
+  (*(uint32_t *)((char *)this + 0x88)) = 0;
+  (*(uint32_t *)((char *)this + 0x80)) = (uint32_t)((uintptr_t)this + 0x78);
+  (*(uint32_t *)((char *)this + 0x84)) = (uint32_t)((uintptr_t)this + 0x78);
+  (*(uint32_t *)((char *)this + 0x90)) = 0;
+  (*(uint32_t *)((char *)this + 0x94)) = 0;
+  (*(uint32_t *)((char *)this + 0xa0)) = 0;
+  (*(uint32_t *)((char *)this + 0x98)) = (uint32_t)((uintptr_t)this + 0x90);
+  (*(uint32_t *)((char *)this + 0x9c)) = (uint32_t)((uintptr_t)this + 0x90);
+  (*(uint32_t *)((char *)this + 0xa8)) = 0;
+  (*(uint32_t *)((char *)this + 0xac)) = 0;
+  (*(uint32_t *)((char *)this + 0xb8)) = 0;
+  (*(uint32_t *)((char *)this + 0xb0)) = (uint32_t)((uintptr_t)this + 0xa8);
+  (*(uint32_t *)((char *)this + 0xb4)) = (uint32_t)((uintptr_t)this + 0xa8);
+  (*(uint32_t *)((char *)this + 0xc0)) = 0;
+  (*(uint32_t *)((char *)this + 0xc4)) = 0;
+  (*(uint32_t *)((char *)this + 0xd0)) = 0;
+  (*(uint32_t *)((char *)this + 0xc8)) = (uint32_t)((uintptr_t)this + 0xc0);
+  (*(uint32_t *)((char *)this + 0xcc)) = (uint32_t)((uintptr_t)this + 0xc0);
+  (*(uint32_t *)((char *)this + 0xd8)) = 0;
+  (*(uint32_t *)((char *)this + 0xdc)) = 0;
+  (*(uint32_t *)((char *)this + 0xe8)) = 0;
+  (*(uint32_t *)((char *)this + 0xe0)) = (uint32_t)((uintptr_t)this + 0xd8);
+  (*(uint32_t *)((char *)this + 0xe4)) = (uint32_t)((uintptr_t)this + 0xd8);
+  (*(uint32_t *)((char *)this + 0xf0)) = 0;
+  (*(uint32_t *)((char *)this + 0xf4)) = 0;
+  (*(uint32_t *)((char *)this + 0x100)) = 0;
+  (*(uint32_t *)((char *)this + 0xf8)) = (uint32_t)((uintptr_t)this + 0xf0);
+  (*(uint32_t *)((char *)this + 0xfc)) = (uint32_t)((uintptr_t)this + 0xf0);
+  (*(uint32_t *)((char *)this + 0x108)) = 0;
+  (*(uint32_t *)((char *)this + 0x10c)) = 0;
+  (*(uint32_t *)((char *)this + 0x118)) = 0;
+  (*(uint32_t *)((char *)this + 0x110)) = (uint32_t)((uintptr_t)this + 0x108);
+  (*(uint32_t *)((char *)this + 0x114)) = (uint32_t)((uintptr_t)this + 0x108);
+  (*(uint32_t *)((char *)this + 0x120)) = 0;
+  (*(uint32_t *)((char *)this + 0x124)) = 0;
+  (*(uint32_t *)((char *)this + 0x130)) = 0;
+  (*(uint32_t *)((char *)this + 0x128)) = (uint32_t)((uintptr_t)this + 0x120);
+  (*(uint32_t *)((char *)this + 0x12c)) = (uint32_t)((uintptr_t)this + 0x120);
+  (*(uint32_t *)((char *)this + 0x138)) = 0;
+  (*(uint32_t *)((char *)this + 0x13c)) = 0;
+  (*(uint32_t *)((char *)this + 0x148)) = 0;
+  (*(uint32_t *)((char *)this + 0x140)) = (uint32_t)((uintptr_t)this + 0x138);
+  (*(uint32_t *)((char *)this + 0x144)) = (uint32_t)((uintptr_t)this + 0x138);
+  (*(uint32_t *)((char *)this + 0x14c)) = 0;
+  (*(uint32_t *)((char *)this + 0x150)) = 0;
+  (*(uint32_t *)((char *)this + 0x154)) = 0;
+  (*(uint32_t *)((char *)this + 0x164)) = (uint32_t)((uintptr_t)this + 0x15c);
+  (*(uint32_t *)((char *)this + 0x168)) = (uint32_t)((uintptr_t)this + 0x15c);
+  (*(uint32_t *)((char *)this + 0x15c)) = 0;
+  (*(uint32_t *)((char *)this + 0x160)) = 0;
+  (*(uint32_t *)((char *)this + 0x16c)) = 0;
+  (*(uint32_t *)((char *)this + 0x174)) = 0;
+  (*(uint32_t *)((char *)this + 0x178)) = 0;
+  (*(uint32_t *)((char *)this + 0x184)) = 0;
+  (*(uint32_t *)((char *)this + 0x17c)) = (uint32_t)((uintptr_t)this + 0x174);
+  (*(uint32_t *)((char *)this + 0x180)) = (uint32_t)((uintptr_t)this + 0x174);
+  (*(uint32_t *)((char *)this + 0x18c)) = 0;
+  (*(uint32_t *)((char *)this + 0x190)) = 0;
+  (*(uint32_t *)((char *)this + 0x19c)) = 0;
+  (*(uint32_t *)((char *)this + 0x194)) = (uint32_t)((uintptr_t)this + 0x18c);
+  (*(uint32_t *)((char *)this + 0x198)) = (uint32_t)((uintptr_t)this + 0x18c);
+  (*(uint32_t *)((char *)this + 0x1a4)) = 0;
+  (*(uint32_t *)((char *)this + 0x1a8)) = 0;
+  (*(uint32_t *)((char *)this + 0x1b4)) = 0;
+  (*(uint32_t *)((char *)this + 0x1ac)) = (uint32_t)((uintptr_t)this + 0x1a4);
+  (*(uint32_t *)((char *)this + 0x1b0)) = (uint32_t)((uintptr_t)this + 0x1a4);
+  (*(uint32_t *)((char *)this + 0x1bc)) = 0;
+  (*(uint32_t *)((char *)this + 0x1c0)) = 0;
+  (*(uint32_t *)((char *)this + 0x1cc)) = 0;
+  (*(uint32_t *)((char *)this + 0x1c4)) = (uint32_t)((uintptr_t)this + 0x1bc);
+  (*(uint32_t *)((char *)this + 0x1c8)) = (uint32_t)((uintptr_t)this + 0x1bc);
+  (*(uint32_t *)((char *)this + 0x1d0)) = 0;
+  (*(uint32_t *)((char *)this + 0x1d4)) = 0;
+  (*(uint32_t *)((char *)this + 0x1d8)) = 0;
+  return;
 }
 
 // ---- ~UIActorBodyMgr @ 00a80284
@@ -1430,8 +1532,23 @@ LAB_00a7c73a:
 }
 
 // ---- getCustomModelBody @ 00a7ca0c
-int UIActorBodyMgr::getCustomModelBody(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool)
+int UIActorBodyMgr::getCustomModelBody(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char o1, bool v2)
 {
+  uint32_t *puVar4;
+  uint32_t iVar2;
+
+  puVar4 = (uint32_t *)(*(uint32_t *)((char *)this + 0x150));
+  if (puVar4 == (uint32_t *)(*(uint32_t *)((char *)this + 0x154))) {
+    stub_stub_func_0x00a79ce4((uintptr_t)this + 0x14c,0);
+  }
+  else {
+    *puVar4 = 0;
+    iVar2 = (*(uint32_t *)((char *)this + 0x150));
+    (*(uint32_t *)((char *)this + 0x150)) = (uint32_t)(iVar2 + 4);
+  }
+  if ((*(uint32_t *)((char *)this + 0x14c)) == 0) {
+    return (int)0;
+  }
   return (int)0;
 }
 
@@ -1615,8 +1732,24 @@ undefined4 UIActorBodyMgr::getHorseBodyWithoutCache(int n1)
 }
 
 // ---- getItemsBody @ 00a7c194
-void UIActorBodyMgr::getItemsBody(int, bool)
+void UIActorBodyMgr::getItemsBody(int n1, bool v2)
 {
+  uint32_t *puVar4;
+  uint32_t iVar2;
+
+  puVar4 = (uint32_t *)(*(uint32_t *)((char *)this + 0x150));
+  if (puVar4 == (uint32_t *)(*(uint32_t *)((char *)this + 0x154))) {
+    stub_stub_func_0x00a79ce4((uintptr_t)this + 0x14c,0);
+  }
+  else {
+    *puVar4 = 0;
+    iVar2 = (*(uint32_t *)((char *)this + 0x150));
+    (*(uint32_t *)((char *)this + 0x150)) = (uint32_t)(iVar2 + 4);
+  }
+  if ((*(uint32_t *)((char *)this + 0x14c)) == 0) {
+    return ;
+  }
+  return ;
 }
 
 // ---- getMonsterBody @ 00a7c150
@@ -1636,8 +1769,23 @@ undefined4 UIActorBodyMgr::getMonsterBody(int n1, bool b2)
 }
 
 // ---- getMonsterBodyByDef @ 00a7bed4
-undefined4 UIActorBodyMgr::getMonsterBodyByDef(MonsterDef const*, bool)
+undefined4 UIActorBodyMgr::getMonsterBodyByDef(MonsterDef const* p1, bool v2)
 {
+  uint32_t *puVar4;
+  uint32_t iVar2;
+
+  puVar4 = (uint32_t *)(*(uint32_t *)((char *)this + 0x150));
+  if (puVar4 == (uint32_t *)(*(uint32_t *)((char *)this + 0x154))) {
+    stub_stub_func_0x00a79ce4((uintptr_t)this + 0x14c,0);
+  }
+  else {
+    *puVar4 = 0;
+    iVar2 = (*(uint32_t *)((char *)this + 0x150));
+    (*(uint32_t *)((char *)this + 0x150)) = (uint32_t)(iVar2 + 4);
+  }
+  if ((*(uint32_t *)((char *)this + 0x14c)) == 0) {
+    return (undefined4)0;
+  }
   return (undefined4)0;
 }
 
@@ -1723,8 +1871,24 @@ LAB_00a7ac3a:
 }
 
 // ---- getPlayerBody @ 00a7ad10
-void UIActorBodyMgr::getPlayerBody(int, int, int, bool, bool, char const*)
+void UIActorBodyMgr::getPlayerBody(int n1, int n2, int n3, bool v4, bool v5, char const* p6)
 {
+  uint32_t *puVar4;
+  uint32_t iVar2;
+
+  puVar4 = (uint32_t *)(*(uint32_t *)((char *)this + 0x150));
+  if (puVar4 == (uint32_t *)(*(uint32_t *)((char *)this + 0x154))) {
+    stub_stub_func_0x00a79ce4((uintptr_t)this + 0x14c,0);
+  }
+  else {
+    *puVar4 = 0;
+    iVar2 = (*(uint32_t *)((char *)this + 0x150));
+    (*(uint32_t *)((char *)this + 0x150)) = (uint32_t)(iVar2 + 4);
+  }
+  if ((*(uint32_t *)((char *)this + 0x14c)) == 0) {
+    return ;
+  }
+  return ;
 }
 
 // ---- getPointBody @ 00a7b2a4
@@ -1840,8 +2004,23 @@ LAB_00a7b3c6:
 }
 
 // ---- getPreviewCMBody @ 00a7cd9c
-int UIActorBodyMgr::getPreviewCMBody(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool, int)
+int UIActorBodyMgr::getPreviewCMBody(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char o1, bool v2, int n3)
 {
+  uint32_t *puVar4;
+  uint32_t iVar2;
+
+  puVar4 = (uint32_t *)(*(uint32_t *)((char *)this + 0x150));
+  if (puVar4 == (uint32_t *)(*(uint32_t *)((char *)this + 0x154))) {
+    stub_stub_func_0x00a79ce4((uintptr_t)this + 0x14c,0);
+  }
+  else {
+    *puVar4 = 0;
+    iVar2 = (*(uint32_t *)((char *)this + 0x150));
+    (*(uint32_t *)((char *)this + 0x150)) = (uint32_t)(iVar2 + 4);
+  }
+  if ((*(uint32_t *)((char *)this + 0x14c)) == 0) {
+    return (int)0;
+  }
   return (int)0;
 }
 
@@ -1992,8 +2171,23 @@ undefined4 * UIActorBodyMgr::getScreenColor(int n1, int n2)
 }
 
 // ---- getSkinBody @ 00a7afd4
-int UIActorBodyMgr::getSkinBody(int, bool)
+int UIActorBodyMgr::getSkinBody(int n1, bool v2)
 {
+  uint32_t *puVar4;
+  uint32_t iVar2;
+
+  puVar4 = (uint32_t *)(*(uint32_t *)((char *)this + 0x150));
+  if (puVar4 == (uint32_t *)(*(uint32_t *)((char *)this + 0x154))) {
+    stub_stub_func_0x00a79ce4((uintptr_t)this + 0x14c,0);
+  }
+  else {
+    *puVar4 = 0;
+    iVar2 = (*(uint32_t *)((char *)this + 0x150));
+    (*(uint32_t *)((char *)this + 0x150)) = (uint32_t)(iVar2 + 4);
+  }
+  if ((*(uint32_t *)((char *)this + 0x14c)) == 0) {
+    return (int)0;
+  }
   return (int)0;
 }
 
@@ -2032,8 +2226,23 @@ int UIActorBodyMgr::getSkinBodyIcon(int n1)
 }
 
 // ---- getSkinBodyWithoutCache @ 00a79d88
-undefined4 UIActorBodyMgr::getSkinBodyWithoutCache(int)
+undefined4 UIActorBodyMgr::getSkinBodyWithoutCache(int n1)
 {
+  uint32_t *puVar4;
+  uint32_t iVar2;
+
+  puVar4 = (uint32_t *)(*(uint32_t *)((char *)this + 0x150));
+  if (puVar4 == (uint32_t *)(*(uint32_t *)((char *)this + 0x154))) {
+    stub_stub_func_0x00a79ce4((uintptr_t)this + 0x14c,0);
+  }
+  else {
+    *puVar4 = 0;
+    iVar2 = (*(uint32_t *)((char *)this + 0x150));
+    (*(uint32_t *)((char *)this + 0x150)) = (uint32_t)(iVar2 + 4);
+  }
+  if ((*(uint32_t *)((char *)this + 0x14c)) == 0) {
+    return (undefined4)0;
+  }
   return (undefined4)0;
 }
 
@@ -3790,6 +3999,16 @@ void UIActorBodyMgr::releaseAvatarIconBySaveId(char const* p1)
 // ---- releaseFriendChatShareBody @ 00a7a664
 void UIActorBodyMgr::releaseFriendChatShareBody()
 {
+  int iVar3;
+
+  if ((*(uint32_t *)((char *)this + 0x16c)) == 0) {
+    return;
+  }
+  iVar3 = (*(uint32_t *)((char *)this + 0x164));
+  while ((uintptr_t)this + 0x15c != (uintptr_t)iVar3) {
+    iVar3 = (int)stub_stub_func_0x0185ead8(iVar3);
+  }
+  return;
 }
 
 // ---- releasePointBody @ 00a7a17c

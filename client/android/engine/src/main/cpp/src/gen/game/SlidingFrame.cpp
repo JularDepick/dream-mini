@@ -334,8 +334,15 @@ int SlidingFrame::GetTypeName()
 }
 
 // ---- UpdateSelf @ 00f3dcf0
-void SlidingFrame::UpdateSelf(float)
+void SlidingFrame::UpdateSelf(float f1)
 {
+  int8_t cVar1;
+
+  cVar1 = (*(int8_t *)((char *)this + 0x29));
+  if (cVar1 == 0) {
+    return;
+  }
+  return;
 }
 
 // ---- Save @ 00f3b580
@@ -917,8 +924,24 @@ void SlidingFrame::ReSetSliderBarSize()
 }
 
 // ---- TileLayout @ 00f3b3e0
-undefined4 SlidingFrame::TileLayout(int, int, int, int)
+undefined4 SlidingFrame::TileLayout(int n1, int n2, int n3, int n4)
 {
+  int iVar4;
+  int iVar9;
+  uint32_t uVar7;
+
+  iVar4 = (*(uint32_t *)((char *)this + 0xec));
+  if ((((*(uint32_t *)((char *)this + 0xf0)) - iVar4) >> 2) != 0) {
+    uVar7 = 0;
+    while (uVar7 < (uint32_t)(((*(uint32_t *)((char *)this + 0xf0)) - iVar4) >> 2)) {
+      iVar9 = (int)(uVar7 * 4);
+      if ((*(uint32_t *)((char *)this + 0x1ac)) != (*(uint32_t *)(iVar4 + iVar9))) {
+        return (undefined4)(*(uint32_t *)((char *)this + 0x1ac));
+      }
+      iVar4 = (*(uint32_t *)((char *)this + 0xec));
+      uVar7 = uVar7 + 1;
+    }
+  }
   return (undefined4)0;
 }
 

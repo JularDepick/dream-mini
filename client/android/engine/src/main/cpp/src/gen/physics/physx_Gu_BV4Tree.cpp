@@ -22,8 +22,18 @@ void physx::Gu::BV4Tree::exportExtraData(physx::PxSerializationContext&)
 {
 }
 
-void physx::Gu::BV4Tree::importExtraData(physx::PxDeserializationContext&)
+// ---- importExtraData @ 0x0153fdbc
+// 节点数 (+0x14) 非 0 时, 从反序列化游标按 16 字节对齐切 16 字节/节点的一段, 基址落 +0x18.
+void physx::Gu::BV4Tree::importExtraData(physx::PxDeserializationContext& context)
 {
+  if (*reinterpret_cast<int*>((char*)this + 0x14) == 0)
+  {
+    return;
+  }
+  unsigned int* const cursor = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&context) + 0x04);
+  const unsigned int aligned = (*cursor + 0x0fu) & 0xfffffff0u;
+  *cursor = aligned + static_cast<unsigned int>(*reinterpret_cast<int*>((char*)this + 0x14)) * 0x10u;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x18) = aligned;
 }
 
 undefined4 physx::Gu::BV4Tree::init(physx::Gu::SourceMesh*, physx::PxBounds3 const&)
@@ -45,6 +55,20 @@ void physx::Gu::BV4Tree::release()
 {
 }
 
+// ---- reset @ 0x0153fad4
+// 原库清 +0x00, +0x14..+0x1c, +0x38/+0x39 两个字节, +0x20..+0x34 六个字槽; +0x04..+0x10 不动.
 void physx::Gu::BV4Tree::reset()
 {
+  *reinterpret_cast<unsigned int*>((char*)this + 0x00) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x14) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x18) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x1c) = 0;
+  *reinterpret_cast<unsigned char*>((char*)this + 0x38) = 0;
+  *reinterpret_cast<unsigned char*>((char*)this + 0x39) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x20) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x24) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x28) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x2c) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x30) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x34) = 0;
 }

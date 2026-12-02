@@ -30,7 +30,7 @@ BlockMusicLoop::BlockMusicLoop()
 {
 }
 
-// ~BlockMusicLoop @ 006cfd14
+// ---- ~BlockMusicLoop @ 006cfd14
 BlockMusicLoop::~BlockMusicLoop()
 {
     __m<uint8_t>(this) = *(intptr_t *)((uintptr_t)iRam006cfd2c + 0x6cfd1e) + 8;
@@ -38,7 +38,7 @@ BlockMusicLoop::~BlockMusicLoop()
     return;
 }
 
-// getClassName @ 006cfa68
+// ---- getClassName @ 006cfa68
 int BlockMusicLoop::getClassName() const
 {
     return (int)(iRam006cfa70 + 0x6cfa6e);
@@ -59,7 +59,7 @@ undefined4 BlockMusicLoop::getSegmentMask()
   return 3;
 }
 
-// getActivateSound @ 006cfbe8
+// ---- getActivateSound @ 006cfbe8
 undefined4 BlockMusicLoop::getActivateSound()
 {
     intptr_t iVar1;
@@ -69,7 +69,7 @@ undefined4 BlockMusicLoop::getActivateSound()
     return (undefined4)(iVar1);
 }
 
-// newObject @ 006c4a24
+// ---- newObject @ 006c4a24
 int * BlockMusicLoop::newObject()
 {
     intptr_t *piVar1;

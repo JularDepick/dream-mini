@@ -60,6 +60,7 @@ void Ogre::BeamEmitter::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 
 
 
+// ---- getRenderPassRequired @ 0x00e8d660 (24 字节)
 void Ogre::BeamEmitter::getRenderPassRequired(Ogre::RenderPassDesc& p2)
 {
   if ((*reinterpret_cast<uint8_t*>((uintptr_t)((rb_f2b(this->f0114_f32) + 0x91u)))) != 0u) {

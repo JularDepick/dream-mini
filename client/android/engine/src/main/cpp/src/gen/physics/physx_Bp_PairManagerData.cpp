@@ -2,8 +2,17 @@
 // class: physx::Bp::PairManagerData
 #include "gen/physics/physx_Bp_PairManagerData.h"
 
+// ---- PairManagerData @ 0x01320470
+// 原库把 +0x00..+0x18 七个字槽全部清零.
 physx::Bp::PairManagerData::PairManagerData()
 {
+  *reinterpret_cast<unsigned int*>((char*)this + 0x00) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x04) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x08) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x0c) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x10) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x14) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x18) = 0;
 }
 
 physx::Bp::PairManagerData::~PairManagerData()

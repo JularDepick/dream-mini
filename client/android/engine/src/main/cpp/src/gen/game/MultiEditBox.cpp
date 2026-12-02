@@ -5,6 +5,7 @@
 #include "gen/game/Frame.h"
 #include "gen/game/FrameManager.h"
 #include "gen/game/LayoutFrame.h"
+#include "gen/game/SlidingFrame.h"
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -62,6 +63,7 @@ static int32_t iRam00f2e020 = 0;
 static int32_t iRam00f2d860 = 0;
 static int32_t iRam00f2da98 = 0;
 static int32_t iRam00f2da9c = 0;
+static int32_t iRam00f2de64 = 0;
 static int32_t iRam00f2daa0 = 0;
 static int32_t iRam00f2daa4 = 0;
 static int32_t iRam00f2e11c = 0;
@@ -290,8 +292,74 @@ LAB_00f2da10:
 }
 
 // ---- MultiEditBox @ 00f2daa8
-MultiEditBox::MultiEditBox(MultiEditBox const&)
+MultiEditBox::MultiEditBox(MultiEditBox const& p1)
 {
+  uintptr_t __b_p1 = (uintptr_t)&p1;
+  int iVar2;
+  uint32_t uVar10;
+  uint32_t nCount;
+  uint32_t k;
+  uint32_t *pNew;
+  SlidingFrame *pSliding;
+
+  ((void)0);
+  iVar2 = *(int *)(iRam00f2de64 + 0xf2dad8) + 0xc;
+  (*(uint32_t *)((char *)this + 0x164)) = (uint32_t)iVar2;
+  (*(uint32_t *)((char *)this + 0x190)) = (uint32_t)iVar2;
+  (*(uint32_t *)((char *)this + 0x1a4)) = 0;
+  (*(uint32_t *)((char *)this + 0x1a8)) = 0;
+  (*(uint32_t *)((char *)this + 0x1ac)) = 0;
+  (*(uint32_t *)((char *)this + 0x1e4)) = (uint32_t)iVar2;
+  stub_stub_func_0x01871e84(reinterpret_cast<uintptr_t>(this) + 0x164, __b_p1 + 0x164);
+  (*(uint32_t *)((char *)this + 0x168)) = (*(uint32_t *)(__b_p1 + 0x168));
+  (*(uint32_t *)((char *)this + 0x16c)) = (*(uint32_t *)(__b_p1 + 0x16c));
+  (*(uint32_t *)((char *)this + 0x170)) = (*(uint32_t *)(__b_p1 + 0x170));
+  (*(uint32_t *)((char *)this + 0x174)) = (*(uint32_t *)(__b_p1 + 0x174));
+  (*(uint32_t *)((char *)this + 0x178)) = (*(uint32_t *)(__b_p1 + 0x178));
+  (*(uint32_t *)((char *)this + 0x17c)) = (*(uint32_t *)(__b_p1 + 0x17c));
+  (*(uint32_t *)((char *)this + 0x180)) = (*(uint32_t *)(__b_p1 + 0x180));
+  (*(uint32_t *)((char *)this + 0x184)) = (*(uint32_t *)(__b_p1 + 0x184));
+  (*(uint8_t *)((char *)this + 0x18c)) = 1;
+  stub_stub_func_0x01871e84(reinterpret_cast<uintptr_t>(this) + 0x190, __b_p1 + 0x190);
+  if ((*(uint32_t *)((char *)this + 0x1a0)) != 0) {
+    pSliding = (SlidingFrame *)::operator new(0x1e8);
+    (::new ((void *)(pSliding)) SlidingFrame(*(SlidingFrame const *)(uintptr_t)(*(uint32_t *)(__b_p1 + 0x1a0))));
+    (*(uint32_t *)((char *)this + 0x1a0)) = (uint32_t)(uintptr_t)pSliding;
+  }
+  iVar2 = (*(uint32_t *)(__b_p1 + 0x1a4));
+  nCount = ((*(uint32_t *)(__b_p1 + 0x1a8)) - (uint32_t)iVar2) / 0x1c;
+  if (nCount != 0) {
+    pNew = (uint32_t *)::operator new(nCount * 0x1c);
+    for (k = 0; k < nCount * 7; k = k + 1) {
+      pNew[k] = ((uint32_t *)(uintptr_t)iVar2)[k];
+    }
+    (*(uint32_t *)((char *)this + 0x1a4)) = (uint32_t)(uintptr_t)pNew;
+    (*(uint32_t *)((char *)this + 0x1a8)) = (uint32_t)(uintptr_t)(pNew + nCount * 7);
+    (*(uint32_t *)((char *)this + 0x1ac)) = (uint32_t)(uintptr_t)(pNew + nCount * 7);
+  }
+  uVar10 = 0;
+  while (uVar10 < nCount) {
+    (*(uint32_t *)((char *)this + 0x16c)) = (*(uint32_t *)((char *)this + 0x16c)) + (uint32_t)stub_stub_func_0x00642430((uintptr_t)(iVar2 + uVar10 * 0x1c) + 0x11);
+    uVar10 = uVar10 + 1;
+  }
+  (*(uint32_t *)((char *)this + 0x1b0)) = (*(uint32_t *)(__b_p1 + 0x1b0));
+  (*(uint32_t *)((char *)this + 0x1b4)) = (*(uint32_t *)(__b_p1 + 0x1b4));
+  (*(uint32_t *)((char *)this + 0x1b8)) = (*(uint32_t *)(__b_p1 + 0x1b8));
+  (*(uint32_t *)((char *)this + 0x1bc)) = (*(uint32_t *)(__b_p1 + 0x1bc));
+  (*(uint32_t *)((char *)this + 0x1c0)) = (*(uint32_t *)(__b_p1 + 0x1c0));
+  (*(uint32_t *)((char *)this + 0x1c8)) = (*(uint32_t *)(__b_p1 + 0x1c8));
+  (*(uint32_t *)((char *)this + 0x1cc)) = (*(uint32_t *)(__b_p1 + 0x1cc));
+  (*(uint32_t *)((char *)this + 0x1d0)) = (*(uint32_t *)(__b_p1 + 0x1d0));
+  (*(uint32_t *)((char *)this + 0x1d4)) = (*(uint32_t *)(__b_p1 + 0x1d4));
+  (*(uint32_t *)((char *)this + 0x1d8)) = (*(uint32_t *)(__b_p1 + 0x1d8));
+  (*(uint32_t *)((char *)this + 0x1dc)) = (*(uint32_t *)(__b_p1 + 0x1dc));
+  (*(uint8_t *)((char *)this + 0x1e0)) = (*(uint8_t *)(__b_p1 + 0x1e0));
+  stub_stub_func_0x01871e84(reinterpret_cast<uintptr_t>(this) + 0x1e4, __b_p1 + 0x1e4);
+  (*(uint8_t *)((char *)this + 0x19c)) = (*(uint8_t *)(__b_p1 + 0x19c));
+  (*(uint32_t *)((char *)this + 0x194)) = (*(uint32_t *)(__b_p1 + 0x194));
+  (*(uint32_t *)((char *)this + 0x198)) = (*(uint32_t *)(__b_p1 + 0x198));
+  (*(uint32_t *)((char *)this + 0x188)) = (*(uint32_t *)(__b_p1 + 0x188));
+  return;
 }
 
 // ---- ~MultiEditBox @ 00f2d7b8

@@ -26,7 +26,7 @@ BlockMusicNote::BlockMusicNote()
 {
 }
 
-// ~BlockMusicNote @ 006cfc9c
+// ---- ~BlockMusicNote @ 006cfc9c
 BlockMusicNote::~BlockMusicNote()
 {
     __m<uint8_t>(this) = *(intptr_t *)((uintptr_t)iRam006cfcb4 + 0x6cfca6) + 8;
@@ -34,7 +34,7 @@ BlockMusicNote::~BlockMusicNote()
     return;
 }
 
-// getClassName @ 006cfa84
+// ---- getClassName @ 006cfa84
 int BlockMusicNote::getClassName() const
 {
     return (int)(iRam006cfa8c + 0x6cfa8a);
@@ -44,7 +44,7 @@ void BlockMusicNote::onNotify(World*, WCoord const&, int)
 {
 }
 
-// newObject @ 006c4a7c
+// ---- newObject @ 006c4a7c
 int * BlockMusicNote::newObject()
 {
     intptr_t *piVar1;

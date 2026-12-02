@@ -11,7 +11,7 @@ ConvexMeshContactGenerationCallback::ConvexMeshContactGenerationCallback()
 {
 }
 
-// ~ConvexMeshContactGenerationCallback @ 014ebc48
+// ---- ~ConvexMeshContactGenerationCallback @ 014ebc48
 ConvexMeshContactGenerationCallback::~ConvexMeshContactGenerationCallback()
 {
     return;

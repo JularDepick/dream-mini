@@ -290,6 +290,28 @@ void Slider::UpdateSelf(float f)
 // ---- Draw @ 00f39234
 void Slider::Draw()
 {
+  float uVar2;
+  float uVar3;
+  int iVar1;
+
+  if ((*(int *)((char *)this + 0xdc)) << 0x1c < 0) {
+    if ((*(int *)((char *)this + 0x10)) == 0) {
+      return;
+    }
+  }
+  uVar3 = (*(float *)((char *)this + 0x170));
+  uVar2 = (*(float *)((char *)this + 0x16c));
+  if (uVar3 < uVar2) {
+    uVar2 = (*(float *)((char *)this + 0x168)) / uVar2;
+  }
+  iVar1 = (*(int *)((char *)this + 0x180));
+  if ((*(int *)((char *)this + 0x17c)) == 0) {
+    return;
+  }
+  if ((*(int *)((char *)this + 0x164)) == 0) {
+    return;
+  }
+  return;
 }
 
 // ---- Save @ 00f394a0

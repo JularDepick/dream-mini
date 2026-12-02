@@ -2,8 +2,20 @@
 // class: physx::Bp::SapPairManager
 #include "gen/physics/physx_Bp_SapPairManager.h"
 
+// ---- SapPairManager @ 0x0131e68c
+// 原库把 +0x00..+0x24 十个字槽全部清零.
 physx::Bp::SapPairManager::SapPairManager()
 {
+  *reinterpret_cast<unsigned int*>((char*)this + 0x00) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x04) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x08) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x0c) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x10) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x14) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x18) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x1c) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x20) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x24) = 0;
 }
 
 // ---- ~SapPairManager @ 0x0131e6bc ----

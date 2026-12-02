@@ -3,13 +3,26 @@
 #include "gen/game/VehicleControlInputs.h"
 #include "gen/fullrt.h"
 
-// VehicleControlInputs @ 00d8dd00
+// ---- VehicleControlInputs @ 00d8dd00
 VehicleControlInputs::VehicleControlInputs()
 {
-    return;
+  (*(uint8_t *)((char *)this + 0x0)) = 0;
+  (*(uint8_t *)((char *)this + 0x1)) = 0;
+  (*(uint8_t *)((char *)this + 0x2)) = 0;
+  (*(uint8_t *)((char *)this + 0x3)) = 0;
+  (*(uint8_t *)((char *)this + 0x4)) = 0;
+  (*(uint8_t *)((char *)this + 0x5)) = 0;
+  (*(uint8_t *)((char *)this + 0x6)) = 0;
+  (*(uint32_t *)((char *)this + 0x8)) = 0;
+  (*(uint8_t *)((char *)this + 0xc)) = 0;
+  (*(uint8_t *)((char *)this + 0xd)) = 0;
+  (*(uint32_t *)((char *)this + 0x10)) = 0;
+  (*(uint32_t *)((char *)this + 0x14)) = 0;
+  (*(uint8_t *)((char *)this + 0x18)) = 0;
+  return;
 }
 
-// ~VehicleControlInputs @ 00d8dd20
+// ---- ~VehicleControlInputs @ 00d8dd20
 VehicleControlInputs::~VehicleControlInputs()
 {
     return;

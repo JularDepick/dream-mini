@@ -77,6 +77,7 @@ int Ogre::Archive::serializeRawArray(_cg_tmpl_std_vector_Ogre_PECollisionFace_st
   return (int)0;
 }
 
+// ---- serializeResPath @ 0x00e9cd40 (20 字节)
 void Ogre::Archive::serializeResPath(Ogre::FixedString& path)
 {
   if (mIsReading == 1) {

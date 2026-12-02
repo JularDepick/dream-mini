@@ -93,6 +93,7 @@ float Ogre::Matrix4::det() const
   return r;
 }
 
+// ---- getMatrix3 @ 0x00e57ac0 (38 字节)
 void Ogre::Matrix4::getMatrix3(Ogre::Matrix3& out) const
 {
   out.f0000_f32 = f0000_f32;
@@ -199,6 +200,7 @@ void Ogre::Matrix4::makeRotateMatrix(Ogre::Vector3 const&, float)
 {
 }
 
+// ---- makeRotateX @ 0x00e582f4 (68 字节)
 void Ogre::Matrix4::makeRotateX(float angle)
 {
   identity();
@@ -211,6 +213,7 @@ void Ogre::Matrix4::makeRotateX(float angle)
   f0024_f32 = -s;
 }
 
+// ---- makeRotateY @ 0x00e58338 (68 字节)
 void Ogre::Matrix4::makeRotateY(float angle)
 {
   identity();
@@ -223,6 +226,7 @@ void Ogre::Matrix4::makeRotateY(float angle)
   f0020_f32 = s;
 }
 
+// ---- makeRotateZ @ 0x00e5837c (68 字节)
 void Ogre::Matrix4::makeRotateZ(float angle)
 {
   identity();
@@ -239,6 +243,7 @@ void Ogre::Matrix4::makeSRTMatrix(Ogre::Vector3 const&, Ogre::Quaternion const&,
 {
 }
 
+// ---- makeScaleMatrix @ 0x00e58140 (24 字节)
 void Ogre::Matrix4::makeScaleMatrix(Ogre::Vector3 const& scale)
 {
   identity();
@@ -247,6 +252,7 @@ void Ogre::Matrix4::makeScaleMatrix(Ogre::Vector3 const& scale)
   f0028_f32 = scale.z;
 }
 
+// ---- makeTranslateMatrix @ 0x00e58120 (30 字节)
 void Ogre::Matrix4::makeTranslateMatrix(Ogre::Vector3 const& offset)
 {
   identity();

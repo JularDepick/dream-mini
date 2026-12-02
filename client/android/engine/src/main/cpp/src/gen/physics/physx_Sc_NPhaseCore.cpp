@@ -70,9 +70,45 @@ void physx::Sc::NPhaseCore::findActorPair(physx::Sc::ShapeSim*, physx::Sc::Shape
 {
 }
 
-undefined4 physx::Sc::NPhaseCore::findInteraction(_cg_ns_physx_Sc_ElementSim*, _cg_ns_physx_Sc_ElementSim*)
+// ---- findInteraction @ 0x01293694
+// 以两个 ElementSim 的低 18 位构造键, 走 +0x7b0 的桶数组 (+0x7b8 掩码) 与 +0x7ac 的链,
+// 命中后比较 +0x7a8 的 12 字节条目 (键 2 字 + 载荷 1 字).
+undefined4 physx::Sc::NPhaseCore::findInteraction(_cg_ns_physx_Sc_ElementSim* a, _cg_ns_physx_Sc_ElementSim* b)
 {
-  return (undefined4)0;
+  unsigned int lo = static_cast<unsigned int>(reinterpret_cast<std::uintptr_t>(a));
+  unsigned int hi = static_cast<unsigned int>(reinterpret_cast<std::uintptr_t>(b));
+  if (hi < lo)
+  {
+    const unsigned int swap = lo;
+    lo = hi;
+    hi = swap;
+  }
+  if (*reinterpret_cast<int*>((char*)this + 0x7c8) == 0)
+  {
+    return 0;
+  }
+  unsigned int h = ((((lo & 0x3ffffu) >> 2) | ((hi >> 2) << 0x10)) * 0xffff8001u) - 1u;
+  h = (h ^ (h >> 10)) * 9u;
+  h = ((h ^ (h >> 6)) * 0xfffff801u) - 1u;
+  const unsigned int mask = *reinterpret_cast<unsigned int*>((char*)this + 0x7b8) - 1u;
+  int const* const buckets = *reinterpret_cast<int const* const*>((char*)this + 0x7b0);
+  int idx = buckets[(h ^ (h >> 0x10)) & mask];
+  if (idx != -1)
+  {
+    char const* const entries = *reinterpret_cast<char const* const*>((char*)this + 0x7a8);
+    int const* const next = *reinterpret_cast<int const* const*>((char*)this + 0x7ac);
+    do
+    {
+      char const* const entry = entries + idx * 0xc;
+      if (lo == *reinterpret_cast<unsigned int const*>(entry) &&
+          hi == *reinterpret_cast<unsigned int const*>(entry + 4))
+      {
+        return *reinterpret_cast<undefined4 const*>(entry + 8);
+      }
+      idx = next[idx];
+    } while (idx != -1);
+  }
+  return 0;
 }
 
 void physx::Sc::NPhaseCore::fireCustomFilteringCallbacks(physx::PxsContactManagerOutputIterator&, bool)
@@ -105,9 +141,44 @@ void physx::Sc::NPhaseCore::onOverlapRemoved(_cg_ns_physx_Sc_ElementSim*, _cg_ns
 {
 }
 
-undefined4 physx::Sc::NPhaseCore::onOverlapRemovedStage1(_cg_ns_physx_Sc_ElementSim*, _cg_ns_physx_Sc_ElementSim*)
+// ---- onOverlapRemovedStage1 @ 0x012938d0
+// 原库与 findInteraction 是同一份查表指令序列, 只差符号名.
+undefined4 physx::Sc::NPhaseCore::onOverlapRemovedStage1(_cg_ns_physx_Sc_ElementSim* a, _cg_ns_physx_Sc_ElementSim* b)
 {
-  return (undefined4)0;
+  unsigned int lo = static_cast<unsigned int>(reinterpret_cast<std::uintptr_t>(a));
+  unsigned int hi = static_cast<unsigned int>(reinterpret_cast<std::uintptr_t>(b));
+  if (hi < lo)
+  {
+    const unsigned int swap = lo;
+    lo = hi;
+    hi = swap;
+  }
+  if (*reinterpret_cast<int*>((char*)this + 0x7c8) == 0)
+  {
+    return 0;
+  }
+  unsigned int h = ((((lo & 0x3ffffu) >> 2) | ((hi >> 2) << 0x10)) * 0xffff8001u) - 1u;
+  h = (h ^ (h >> 10)) * 9u;
+  h = ((h ^ (h >> 6)) * 0xfffff801u) - 1u;
+  const unsigned int mask = *reinterpret_cast<unsigned int*>((char*)this + 0x7b8) - 1u;
+  int const* const buckets = *reinterpret_cast<int const* const*>((char*)this + 0x7b0);
+  int idx = buckets[(h ^ (h >> 0x10)) & mask];
+  if (idx != -1)
+  {
+    char const* const entries = *reinterpret_cast<char const* const*>((char*)this + 0x7a8);
+    int const* const next = *reinterpret_cast<int const* const*>((char*)this + 0x7ac);
+    do
+    {
+      char const* const entry = entries + idx * 0xc;
+      if (lo == *reinterpret_cast<unsigned int const*>(entry) &&
+          hi == *reinterpret_cast<unsigned int const*>(entry + 4))
+      {
+        return *reinterpret_cast<undefined4 const*>(entry + 8);
+      }
+      idx = next[idx];
+    } while (idx != -1);
+  }
+  return 0;
 }
 
 void physx::Sc::NPhaseCore::onVolumeRemoved(_cg_ns_physx_Sc_ElementSim*, unsigned int, physx::PxsContactManagerOutputIterator&, bool)
@@ -131,8 +202,18 @@ void physx::Sc::NPhaseCore::registerInteraction(physx::Sc::ElementSimInteraction
 {
 }
 
-void physx::Sc::NPhaseCore::releaseActorPairContactReportData(physx::Sc::ActorPairContactReportData*)
+// ---- releaseActorPairContactReportData @ 0x0129426c
+// 空闲链表头在 +0x620, 计数在 +0x618; 归还时把条目挂到表头.
+void physx::Sc::NPhaseCore::releaseActorPairContactReportData(physx::Sc::ActorPairContactReportData* data)
 {
+  if (data == 0)
+  {
+    return;
+  }
+  *reinterpret_cast<int*>((char*)this + 0x618) = *reinterpret_cast<int*>((char*)this + 0x618) - 1;
+  *reinterpret_cast<undefined4*>(reinterpret_cast<char*>(data) + 0x00) =
+      *reinterpret_cast<undefined4*>((char*)this + 0x620);
+  *reinterpret_cast<physx::Sc::ActorPairContactReportData**>((char*)this + 0x620) = data;
 }
 
 void physx::Sc::NPhaseCore::releaseElementPair(physx::Sc::ElementSimInteraction*, unsigned int, unsigned int, bool, physx::PxsContactManagerOutputIterator&, bool)
@@ -143,8 +224,24 @@ void physx::Sc::NPhaseCore::removeFromDirtyInteractionList(physx::Sc::Interactio
 {
 }
 
-void physx::Sc::NPhaseCore::removeFromForceThresholdContactEventPairs(physx::Sc::ShapeInteraction*)
+// ---- removeFromForceThresholdContactEventPairs @ 0x01293c44
+// 把 +0x2c 标志字的第 23 位清掉, 再用 +0x20 数组的末元素覆盖被删槽位 (+0x24 计数减一),
+// 被搬动的元素回写自己的 +0x34 下标.
+void physx::Sc::NPhaseCore::removeFromForceThresholdContactEventPairs(physx::Sc::ShapeInteraction* si)
 {
+  unsigned int const index = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(si) + 0x34);
+  *reinterpret_cast<undefined4*>(reinterpret_cast<char*>(si) + 0x34) = 0xffffffffu;
+  *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(si) + 0x2c) =
+      *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(si) + 0x2c) & 0xff7fffffu;
+  unsigned int const last = *reinterpret_cast<unsigned int*>((char*)this + 0x24) - 1u;
+  void* const* const list = *reinterpret_cast<void* const* const*>((char*)this + 0x20);
+  void* const moved = list[last];
+  *reinterpret_cast<unsigned int*>((char*)this + 0x24) = last;
+  const_cast<void**>(list)[index] = moved;
+  if (index < last)
+  {
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(const_cast<void**>(list)[index]) + 0x34) = index;
+  }
 }
 
 void physx::Sc::NPhaseCore::removeFromPersistentContactEventPairs(physx::Sc::ShapeInteraction*)

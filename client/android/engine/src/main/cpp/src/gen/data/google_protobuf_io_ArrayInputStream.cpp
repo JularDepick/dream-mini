@@ -85,6 +85,7 @@ bool google::protobuf::io::ArrayInputStream::Skip(int count)
 }
 
 // 反汇编: ldr r0,[r0,#0x10] 后 asrs r1,r0,#0x1f 补高位, 即 (int64)pos_.
+// ---- ByteCount @ 0x0166d83e (6 字节)
 long long google::protobuf::io::ArrayInputStream::ByteCount() const
 {
   return static_cast<long long>(pos_);

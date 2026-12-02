@@ -11,6 +11,7 @@ Ogre::CompiledShader::CompiledShader()
   f0014_u32 = 0;
 }
 
+// ---- CompiledShader @ 0x01033274 (32 字节)
 Ogre::CompiledShader::CompiledShader(Ogre::COMPILED_TYPE type)
 {
   f0004_u32 = 1;
@@ -20,6 +21,7 @@ Ogre::CompiledShader::CompiledShader(Ogre::COMPILED_TYPE type)
   f0014_u32 = 0;
 }
 
+// ---- ~CompiledShader @ 0x01033294 (32 字节)
 Ogre::CompiledShader::~CompiledShader()
 {
   if (f000c_u32 != 0) {

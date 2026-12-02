@@ -3,17 +3,20 @@
 #include "gen/render/Ogre_CullFrustum.h"
 #include "gen/render/Ogre_Plane.h"
 
+// ---- CullFrustum @ 0x00e547dc (10 字节)
 Ogre::CullFrustum::CullFrustum()
 {
   f0200_u32 = 0;
 }
 
+// ---- ~CullFrustum @ 0x00e547e8 (2 字节)
 Ogre::CullFrustum::~CullFrustum()
 {
   this->f0200_u32 = 0u;
   return;
 }
 
+// ---- addCullPlane @ 0x00e55148 (34 字节)
 void Ogre::CullFrustum::addCullPlane(Ogre::Plane const& plane)
 {
   const unsigned int index = f0200_u32;

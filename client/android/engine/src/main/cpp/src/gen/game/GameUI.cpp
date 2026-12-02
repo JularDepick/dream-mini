@@ -216,8 +216,13 @@ LAB_00f1d172:
 }
 
 // ---- onInputEvent @ 00f1e0e0
-bool GameUI::onInputEvent(Ogre::InputEvent const&)
+bool GameUI::onInputEvent(Ogre::InputEvent const& p1)
 {
+  uintptr_t __b_p1 = (uintptr_t)&p1;
+
+  if ((*(int8_t *)((char *)this + 0x20)) != 0) {
+    return (bool)1;
+  }
   return (bool)0;
 }
 

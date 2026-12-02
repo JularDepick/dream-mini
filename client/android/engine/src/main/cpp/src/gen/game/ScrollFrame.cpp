@@ -235,6 +235,21 @@ void ScrollFrame::UpdateSelf(float f1)
 // ---- Draw @ 00f38a28
 void ScrollFrame::Draw()
 {
+  int iVar4;
+  int iVar5;
+  int iVar9;
+
+  if ((*(int *)((char *)this + 0xdc)) << 0x1c < 0) {
+    if ((*(int *)((char *)this + 0x168)) == 0) {
+      return;
+    }
+  }
+  iVar4 = (*(int *)((char *)this + 0xec));
+  iVar9 = ((*(int *)((char *)this + 0xf0)) - iVar4) >> 2;
+  for (iVar5 = 0; iVar5 < iVar9; iVar5 = iVar5 + 1) {
+    iVar4 = (*(int *)((char *)this + 0xec));
+  }
+  return;
 }
 
 // ---- Save @ 00f38b08
@@ -658,8 +673,27 @@ void ScrollFrame::IncreaseHorizonalScroll(float)
 }
 
 // ---- IncreaseScrollChildRect @ 00f385dc
-void ScrollFrame::IncreaseScrollChildRect(float, float)
+void ScrollFrame::IncreaseScrollChildRect(float f1, float f2)
 {
+  int iVar6;
+  int iVar7;
+  int iVar9;
+  float uVar3;
+  float uVar4;
+
+  iVar7 = (*(int *)((char *)this + 0xec));
+  iVar9 = 0;
+  iVar6 = ((*(int *)((char *)this + 0xf0)) - iVar7) >> 2;
+  while (iVar6 != 0) {
+    uVar3 = (float)(-(*(int *)((char *)this + 0x194)) * (*(int *)((char *)this + 0x164)));
+    uVar4 = (float)(-(*(int *)((char *)this + 0x198)) * (*(int *)((char *)this + 0x164)));
+    if (iVar9 == iVar6) {
+      break;
+    }
+    iVar7 = (*(int *)((char *)this + 0xec));
+    iVar9 = iVar9 + 1;
+  }
+  return;
 }
 
 // ---- IncreaseVerticalScroll @ 00f38708

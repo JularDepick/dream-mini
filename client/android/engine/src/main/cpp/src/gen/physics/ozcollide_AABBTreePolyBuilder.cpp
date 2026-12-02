@@ -2,8 +2,13 @@
 // class: ozcollide::AABBTreePolyBuilder
 #include "gen/physics/ozcollide_AABBTreePolyBuilder.h"
 
+// ---- AABBTreePolyBuilder @ 0x0118abe8
+// 原库只清 +0x00..+0x08 三个字槽.
 ozcollide::AABBTreePolyBuilder::AABBTreePolyBuilder()
 {
+  f0000_u32 = 0;
+  f0004_u32 = 0;
+  f0008_u32 = 0;
 }
 
 ozcollide::AABBTreePolyBuilder::~AABBTreePolyBuilder()

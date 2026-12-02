@@ -11,6 +11,7 @@ Ogre::BSPData::BSPData(Ogre::BSPData const&)
 {
 }
 
+// ---- ~BSPData @ 0x00edc4fc (72 字节)
 Ogre::BSPData::~BSPData()
 {
   if (f002c_u32 != 0) {

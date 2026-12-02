@@ -23,7 +23,7 @@ BlockMusicBase::BlockMusicBase()
 {
 }
 
-// ~BlockMusicBase @ 006cfc24
+// ---- ~BlockMusicBase @ 006cfc24
 BlockMusicBase::~BlockMusicBase()
 {
     __m<uint8_t>(this) = *(intptr_t *)((uintptr_t)iRam006cfc3c + 0x6cfc2e) + 8;

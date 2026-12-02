@@ -3,6 +3,7 @@
 #include "gen/render/Ogre_AnimationData.h"
 #include "gen/render/render_ptr_slot.h"
 #include "gen/render/Ogre_RuntimeClass.h"
+#include "gen/render/Ogre_BoneTrack.h"
 
 Ogre::AnimationData::AnimationData()
 
@@ -53,9 +54,13 @@ void Ogre::AnimationData::clearKeyframes()
 {
 }
 
-void Ogre::AnimationData::delCustomKeyFrame(Ogre::FixedString&, unsigned int)
+void Ogre::AnimationData::delCustomKeyFrame(Ogre::FixedString& param_2, unsigned int param_3)
 
 {
+  int veb963c = this->findBoneTrackByName(param_2);
+  if (((int32_t)(veb963c)) != (0)) {
+    (reinterpret_cast<Ogre::BoneTrack*>(veb963c))->delKeyFrame(param_3);
+  }
 }
 
 int Ogre::AnimationData::findBoneTrackByName(Ogre::FixedString const&)

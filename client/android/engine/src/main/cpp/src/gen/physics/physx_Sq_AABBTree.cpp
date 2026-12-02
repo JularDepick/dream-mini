@@ -64,8 +64,20 @@ void physx::Sq::AABBTree::release(bool)
 {
 }
 
-void physx::Sq::AABBTree::shiftIndices(unsigned int)
+// ---- shiftIndices @ 0x0136eb08
+// 把 +0x00 指向的索引数组 (+0x04 元素数) 每项加上位移量.
+void physx::Sq::AABBTree::shiftIndices(unsigned int shift)
 {
+  const int count = *reinterpret_cast<int*>((char*)this + 0x04);
+  if (count == 0)
+  {
+    return;
+  }
+  unsigned int* const indices = *reinterpret_cast<unsigned int* const*>((char*)this + 0x00);
+  for (int i = 0; i < count; ++i)
+  {
+    indices[i] = indices[i] + shift;
+  }
 }
 
 void physx::Sq::AABBTree::shiftOrigin(physx::PxVec3 const&)

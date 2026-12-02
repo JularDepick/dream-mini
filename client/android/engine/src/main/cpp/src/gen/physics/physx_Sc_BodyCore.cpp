@@ -72,8 +72,28 @@ void physx::Sc::BodyCore::addSpatialVelocity(_cg_tmpl_physx_shdfnd_Pool_physx_Sc
 {
 }
 
-void physx::Sc::BodyCore::backup(physx::Sc::SimStateData&)
+// ---- backup @ 0x01289ae0
+// 把 +0x70..+0x8c 的 8 个字槽搬进 SimStateData (+0x20..+0x3c), 再把内部缓存重置为
+// 空速度与 FLT_MAX 包围盒; 逐槽对应原库的 8 次 ldr/str.
+void physx::Sc::BodyCore::backup(physx::Sc::SimStateData& state)
 {
+  unsigned int* const out = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&state) + 0x20);
+  out[0] = *reinterpret_cast<unsigned int*>((char*)this + 0x80);
+  out[1] = *reinterpret_cast<unsigned int*>((char*)this + 0x84);
+  out[2] = *reinterpret_cast<unsigned int*>((char*)this + 0x88);
+  out[3] = *reinterpret_cast<unsigned int*>((char*)this + 0x8c);
+  out[4] = *reinterpret_cast<unsigned int*>((char*)this + 0x78);
+  out[5] = *reinterpret_cast<unsigned int*>((char*)this + 0x7c);
+  out[6] = *reinterpret_cast<unsigned int*>((char*)this + 0x70);
+  out[7] = *reinterpret_cast<unsigned int*>((char*)this + 0x74);
+  *reinterpret_cast<unsigned int*>((char*)this + 0x8c) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x80) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x84) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x88) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x78) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x7c) = 0;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x70) = 0x7f7fffff;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x74) = 0x7f7fffff;
 }
 
 // ---- checkSimStateKinematicStatus @ 0x01289abc
@@ -91,8 +111,21 @@ void physx::Sc::BodyCore::clearSpatialVelocity(bool, bool)
 {
 }
 
-void physx::Sc::BodyCore::disableInternalCaching(bool)
+// ---- disableInternalCaching @ 0x01289ba4
+// 原库是两条尾调用: 状态块非空时, 关缓存转发 backup, 开缓存转发 restore.
+void physx::Sc::BodyCore::disableInternalCaching(bool disable)
 {
+  physx::Sc::SimStateData* const state = *reinterpret_cast<physx::Sc::SimStateData**>((char*)this + 0xb0);
+  if (state == 0)
+  {
+    return;
+  }
+  if (disable)
+  {
+    restore();
+    return;
+  }
+  backup(*state);
 }
 
 // ---- getAngularDamping @ 0x01289620
@@ -150,9 +183,26 @@ float physx::Sc::BodyCore::getInverseMass() const
   return ll->inverseMass;
 }
 
-undefined4 physx::Sc::BodyCore::getKinematicTarget(physx::PxTransform&) const
+// ---- getKinematicTarget @ 0x01289d48
+// 状态块 (+0xb0) 必须存在, +0x1f 字节为 1 (运动学), +0x1c 字节非 0 (目标有效), 才把 7 个字
+// (PxTransform: 四元数 4 字 + 位移 3 字) 拷进出参.
+undefined4 physx::Sc::BodyCore::getKinematicTarget(physx::PxTransform& target) const
 {
-  return (undefined4)0;
+  unsigned char const* const state = *reinterpret_cast<unsigned char const* const*>((char*)this + 0xb0);
+  if (state == 0 || state[0x1f] != 1 || state[0x1c] == 0)
+  {
+    return 0;
+  }
+  unsigned int const* const src = reinterpret_cast<unsigned int const*>(state);
+  unsigned int* const dst = reinterpret_cast<unsigned int*>(&target);
+  dst[0] = src[0];
+  dst[1] = src[1];
+  dst[2] = src[2];
+  dst[3] = src[3];
+  dst[4] = src[4];
+  dst[5] = src[5];
+  dst[6] = src[6];
+  return 1;
 }
 
 // ---- getLinearDamping @ 0x01289580
@@ -228,44 +278,27 @@ void physx::Sc::BodyCore::putToSleep()
 {
 }
 
+// ---- restore @ 0x01289b54
+// 把 SimStateData (+0xb0) 的 +0x20..+0x3c 搬回 +0x70..+0x8c, 次序与 backup 的逆映射一致.
 void physx::Sc::BodyCore::restore()
 {
+  unsigned int const* const in =
+      reinterpret_cast<unsigned int const*>(reinterpret_cast<char*>(*reinterpret_cast<void**>((char*)this + 0xb0)) + 0x20);
+  *reinterpret_cast<unsigned int*>((char*)this + 0x80) = in[0];
+  *reinterpret_cast<unsigned int*>((char*)this + 0x84) = in[1];
+  *reinterpret_cast<unsigned int*>((char*)this + 0x88) = in[2];
+  *reinterpret_cast<unsigned int*>((char*)this + 0x8c) = in[3];
+  *reinterpret_cast<unsigned int*>((char*)this + 0x78) = in[4];
+  *reinterpret_cast<unsigned int*>((char*)this + 0x7c) = in[5];
+  *reinterpret_cast<unsigned int*>((char*)this + 0x70) = in[6];
+  *reinterpret_cast<unsigned int*>((char*)this + 0x74) = in[7];
 }
 
+// ---- restoreDynamicData @ 0x01289ba0
+// 该符号是 restore 的 4 字节跳板 (b 0x01289b54), 语义等同 restore.
 void physx::Sc::BodyCore::restoreDynamicData()
 {
-}
-
-void physx::Sc::BodyCore::setAngularDamping(float)
-{
-}
-
-void physx::Sc::BodyCore::setAngularVelocity(physx::PxVec3 const&)
-{
-}
-
-void physx::Sc::BodyCore::setBody2Actor(physx::PxTransform const&)
-{
-}
-
-void physx::Sc::BodyCore::setBody2World(physx::PxTransform const&)
-{
-}
-
-void physx::Sc::BodyCore::setFlags(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData*, _cg_tmpl_physx_PxFlags_physx_PxRigidBodyFlag_Enum_unsigned_char)
-{
-}
-
-void physx::Sc::BodyCore::setFreezeThreshold(float)
-{
-}
-
-void physx::Sc::BodyCore::setInverseInertia(physx::PxVec3 const&)
-{
-}
-
-void physx::Sc::BodyCore::setInverseMass(float)
-{
+  restore();
 }
 
 // ---- setKinematicLink @ 0x01289df4
@@ -347,3 +380,44 @@ static_assert(offsetof(physx::Sc::physx_Sc_BodyCore_layout32, mAngularDamping) =
 static_assert(offsetof(physx::Sc::physx_Sc_BodyCore_layout32, mInverseInertia) == 0x80, "offset mismatch");
 static_assert(offsetof(physx::Sc::physx_Sc_BodyCore_layout32, mInverseMass) == 0x8c, "offset mismatch");
 static_assert(offsetof(physx::Sc::physx_Sc_BodyCore_layout32, mLLBodySlot) == 0xb0, "offset mismatch");
+
+// ---- 以下 8 个定义在 r21-phy 重写时被误删, 从 HEAD 恢复 ----
+
+void physx::Sc::BodyCore::setAngularDamping(float)
+{
+}
+
+
+void physx::Sc::BodyCore::setAngularVelocity(physx::PxVec3 const&)
+{
+}
+
+
+void physx::Sc::BodyCore::setBody2Actor(physx::PxTransform const&)
+{
+}
+
+
+void physx::Sc::BodyCore::setBody2World(physx::PxTransform const&)
+{
+}
+
+
+void physx::Sc::BodyCore::setFlags(_cg_tmpl_physx_shdfnd_Pool_physx_Sc_SimStateData_physx_shdfnd_ReflectionAllocator_physx_Sc_SimStateData*, _cg_tmpl_physx_PxFlags_physx_PxRigidBodyFlag_Enum_unsigned_char)
+{
+}
+
+
+void physx::Sc::BodyCore::setFreezeThreshold(float)
+{
+}
+
+
+void physx::Sc::BodyCore::setInverseInertia(physx::PxVec3 const&)
+{
+}
+
+
+void physx::Sc::BodyCore::setInverseMass(float)
+{
+}

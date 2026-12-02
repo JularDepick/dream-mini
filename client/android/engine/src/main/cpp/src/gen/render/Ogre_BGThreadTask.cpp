@@ -10,6 +10,7 @@ void Ogre::BGThreadTask::addTask(Ogre::BGTask*)
 {
 }
 
+// ---- init @ 0x00e9cae0 (16 字节)
 void Ogre::BGThreadTask::init()
 {
   Ogre::BGThreadTask::_bgThread = 0;

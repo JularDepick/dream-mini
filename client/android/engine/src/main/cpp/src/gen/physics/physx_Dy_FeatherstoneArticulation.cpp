@@ -31,8 +31,13 @@ void physx::Dy::FeatherstoneArticulation::removeBody()
 {
 }
 
-void physx::Dy::FeatherstoneArticulation::getDataSizes(unsigned int, unsigned int&, unsigned int&, unsigned int&)
+// ---- getDataSizes @ 0x0120978c
+// 原库对三个出参一律写 0 (本实现不区分 dof 布局, 交由调用方按 0 分配).
+void physx::Dy::FeatherstoneArticulation::getDataSizes(unsigned int, unsigned int& nbLinks, unsigned int& nbDofs, unsigned int& nbRows)
 {
+  nbLinks = 0;
+  nbDofs = 0;
+  nbRows = 0;
 }
 
 int physx::Dy::FeatherstoneArticulation::getDofs()

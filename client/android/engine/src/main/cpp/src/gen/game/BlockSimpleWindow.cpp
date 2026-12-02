@@ -64,6 +64,8 @@ static int32_t iRam006e74d8 = 0;
 static inline intptr_t stub_stub_BlockGeomTemplate_getFaceVerts_2(...) { return 0; }
 static inline intptr_t stub_stub_ModelBlockMaterial_init(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00a37a0c(...) { return 0; }
+static inline intptr_t stub_stub_BlockGeomTemplate_getFaceVerts(...) { return 0; }
+static inline intptr_t stub_stub_SectionMesh_SectionMesh(...) { return 0; }
 
 // ---- BlockSimpleWindow @ 006e74dc
 BlockSimpleWindow::BlockSimpleWindow()
@@ -246,9 +248,16 @@ void BlockSimpleWindow::createBlockMesh(BaseSection* p1, WCoord const& p2, Secti
 }
 
 // ---- createBlockProtoMesh @ 006e71f8
-undefined4 BlockSimpleWindow::createBlockProtoMesh(int)
+undefined4 BlockSimpleWindow::createBlockProtoMesh(int n1)
 {
-  return (undefined4)0;
+  int *piVar1;
+
+  piVar1 = (int *)stub_stub_func_0x00a37a0c(0x14c);
+  stub_stub_SectionMesh_SectionMesh((uintptr_t)piVar1,1);
+  ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)piVar1, 0) + 0x78)))(piVar1,(*(uint32_t *)((char *)this + 0xa4)),1);
+  stub_stub_BlockGeomTemplate_getFaceVerts((*(uint32_t *)((char *)this + 0x14)),0,0,0x3f800000,0,2,0,0,0,0);
+  stub_stub_BlockGeomTemplate_getFaceVerts((*(uint32_t *)((char *)this + 0x14)),0,0,0x3f800000,0,2,2,0,0,0);
+  return (undefined4)(uintptr_t)piVar1;
 }
 
 // ---- onNotify @ 006e7350

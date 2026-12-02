@@ -70,7 +70,7 @@ BlockPhysicsParts::BlockPhysicsParts()
 {
 }
 
-// ~BlockPhysicsParts @ 006d2178
+// ---- ~BlockPhysicsParts @ 006d2178
 BlockPhysicsParts::~BlockPhysicsParts()
 {
     __m<uint8_t>(this) = *(intptr_t *)((uintptr_t)iRam006d2190 + 0x6d2182) + 8;
@@ -78,7 +78,7 @@ BlockPhysicsParts::~BlockPhysicsParts()
     return;
 }
 
-// init @ 006d2618
+// ---- init @ 006d2618
 void BlockPhysicsParts::init(int n1)
 {
     stub_BlockPhysicsParts_ModelBlockMaterial_init();
@@ -87,7 +87,7 @@ void BlockPhysicsParts::init(int n1)
     return;
 }
 
-// getClassName @ 006d1ce4
+// ---- getClassName @ 006d1ce4
 int BlockPhysicsParts::getClassName() const
 {
     return (int)(iRam006d1cec + 0x6d1cea);
@@ -104,7 +104,7 @@ undefined4 BlockPhysicsParts::hasContainer()
     return (undefined4)(1);
 }
 
-// createContainer @ 006d2110
+// ---- createContainer @ 006d2110
 undefined4 BlockPhysicsParts::createContainer(World* p1, WCoord const& p2)
 {
     intptr_t iVar1;
@@ -232,7 +232,7 @@ undefined4 BlockPhysicsParts::convertDataByRotate(int n1, int n2)
     return (n1 & 0xc) + uVar1;
 }
 
-// getDrawType @ 006d1d04
+// ---- getDrawType @ 006d1d04
 undefined4 BlockPhysicsParts::getDrawType()
 {
     return (uintptr_t)(__m<uint32_t>(&((BlockMaterial *)(uintptr_t)this)->f0008_u32) + iRam006d1d24) < 2 ||
@@ -247,7 +247,7 @@ void BlockPhysicsParts::isBlockInWorkshop(World*, WCoord)
 {
 }
 
-// newObject @ 006c3a9c
+// ---- newObject @ 006c3a9c
 int * BlockPhysicsParts::newObject()
 {
     intptr_t *piVar1;

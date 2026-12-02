@@ -55,6 +55,7 @@ static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 static int32_t iRam006c3a40 = 0;
 static int32_t iRam00d941b8 = 0;
+static int32_t iRam00d94a4c = 0;
 static int32_t iRam00d94430 = 0;
 static int32_t iRam00d94434 = 0;
 static int32_t iRam00d94438 = 0;
@@ -254,6 +255,10 @@ undefined4 BlockBasketFrame::coverNeighbor(int n1, SolidBlockMaterial* p2, int n
 // ---- hasActorCollided @ 00d94b84
 void BlockBasketFrame::hasActorCollided(World*, WCoord const&, bool)
 {
+  if ((*(uint8_t *)((char *)this + 0xa8)) != 0) {
+    (*(uint8_t *)((char *)this + 0xa8)) = 0;
+  }
+  return;
 }
 
 // ---- getDrawType @ 00d941d4
@@ -348,14 +353,62 @@ LAB_00d94388:
 }
 
 // ---- calculatePowerByActor @ 00d94c84
-bool BlockBasketFrame::calculatePowerByActor(World*, WCoord const&, ClientActor*)
+bool BlockBasketFrame::calculatePowerByActor(World* p1, WCoord const& p2, ClientActor* p3)
 {
+  uintptr_t __b_p1 = (uintptr_t)p1;
+  uintptr_t __b_p2 = (uintptr_t)&p2;
+  uintptr_t __b_p3 = (uintptr_t)p3;
+  uint uVar1;
+  uint uStack_44;
+  uint uStack_3c;
+  int *piVar2;
+  int iVar3;
+
+  uVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x40)))(__b_p1, __b_p2);
+  piVar2 = (int *)((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0xa4)))(__b_p1);
+  iVar3 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)piVar2, 0) + 0x14)))(piVar2, __b_p2);
+  uStack_44 = uVar1;
+  if ((iVar3 == 0) || (__b_p3 == 0)) {
+    uStack_3c = 0;
+  }
+  else if ((*(uint8_t *)(iVar3 + 0x5c)) == 0) {
+    uStack_3c = 0;
+  }
+  else {
+    if ((int)uVar1 < 0xf) {
+      uStack_44 = 0xf;
+    }
+    uStack_3c = 0xf;
+  }
+  if ((*(uint8_t *)((char *)this + 0xa9)) == 0) {
+    if ((int)uStack_44 <= (int)uStack_44) {
+      uStack_44 = uStack_44 - (uStack_44 != 0);
+    }
+  }
+  if ((int)uStack_44 < (int)uStack_3c) {
+    uStack_44 = uStack_3c;
+  }
+  if (uVar1 != uStack_44) {
+    ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x50)))(__b_p1, __b_p2, uStack_44, 2);
+  }
+  if ((*(uint8_t *)((char *)this + 0xa9)) != 0) {
+    return (bool)((*(uint32_t *)((char *)this + 0x8)) == uStack_44);
+  }
   return (bool)0;
 }
 
 // ---- canTriggerByCollided @ 00d94704
-void BlockBasketFrame::canTriggerByCollided(int, ClientActor*, World*, WCoord const&)
+void BlockBasketFrame::canTriggerByCollided(int n1, ClientActor* p2, World* p3, WCoord const& p4)
 {
+  uintptr_t __b_p3 = (uintptr_t)p3;
+
+  if (__b_p3 == 0) {
+    return;
+  }
+  if ((*(uint32_t *)((char *)this + 0x8)) != iRam00d94a4c) {
+    return;
+  }
+  return;
 }
 
 // ---- doCheckNeighbor @ 00d944dc

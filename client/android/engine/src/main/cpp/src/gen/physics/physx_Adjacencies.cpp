@@ -10,8 +10,12 @@
 static_assert(sizeof(physx::Adjacencies) == 0x100, "Adjacencies size");
 static_assert(offsetof(physx::Adjacencies, mEdges) == 0x04, "mEdges");
 
+// ---- Adjacencies @ 0x011ada70
+// 原库只清 +0x00 与 +0x04 两个字槽.
 physx::Adjacencies::Adjacencies()
 {
+  *reinterpret_cast<unsigned int*>((char*)this + 0x00) = 0;
+  mEdges = 0;
 }
 
 physx::Adjacencies::~Adjacencies()

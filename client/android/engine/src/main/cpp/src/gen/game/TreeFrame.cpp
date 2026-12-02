@@ -237,9 +237,14 @@ undefined4 TreeFrame::OnInputMessage(Ogre::InputEvent const& p1)
 }
 
 // ---- AddNode @ 00f4a714
-undefined4 TreeFrame::AddNode(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, Frame*, int)
+undefined4 TreeFrame::AddNode(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const o1, Frame* p2, int n3)
 {
-  return (undefined4)0;
+  uintptr_t __b_p2 = (uintptr_t)p2;
+  int iVar2;
+
+  iVar2 = (int)(*(uint32_t *)((char *)this + 0x18c));
+  (*(uint8_t *)((char *)this + 0x18c)) = 0;
+  return (undefined4)(uint32_t)iVar2;
 }
 
 // ---- ClearNodes @ 00f49dc0
@@ -453,8 +458,17 @@ LAB_00f49ba4:
 }
 
 // ---- DrawNode @ 00f494b4
-void TreeFrame::DrawNode(TreeInfo const&, _cg_tmpl_Ogre_TRect_float_const, bool, float, float)
+void TreeFrame::DrawNode(TreeInfo const& p1, _cg_tmpl_Ogre_TRect_float_const v2, bool v3, float f4, float f5)
 {
+  int iVar11;
+  int uVar13;
+
+  uVar13 = (*(int *)((char *)this + 0x194));
+  iVar11 = (*(int *)((char *)this + 0x190));
+  if ((uVar13 - iVar11) >> 2 == 0) {
+    return;
+  }
+  return;
 }
 
 // ---- DrawTree @ 00f49770

@@ -4,6 +4,7 @@
 #include "gen/th_abi.h"
 #include "gen/render/Ogre_RuntimeClass.h"
 
+// ---- EntityMotionData @ 0x00ec98a0 (36 字节)
 Ogre::EntityMotionData::EntityMotionData()
 {
   int32_t iVar1;
@@ -21,6 +22,7 @@ Ogre::EntityMotionData::EntityMotionData()
   return;
 }
 
+// ---- ~EntityMotionData @ 0x00ec88fc (96 字节)
 Ogre::EntityMotionData::~EntityMotionData()
 {
   int32_t iVar1;

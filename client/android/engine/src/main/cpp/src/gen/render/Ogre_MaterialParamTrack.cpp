@@ -4,6 +4,7 @@
 #include "gen/th_abi.h"
 #include "gen/render/Ogre_RuntimeClass.h"
 
+// ---- MaterialParamTrack @ 0x00eb976c (36 字节)
 Ogre::MaterialParamTrack::MaterialParamTrack()
 {
   int32_t iVar1;
@@ -21,6 +22,7 @@ Ogre::MaterialParamTrack::MaterialParamTrack()
   return;
 }
 
+// ---- ~MaterialParamTrack @ 0x00eb8f28 (72 字节)
 Ogre::MaterialParamTrack::~MaterialParamTrack()
 {
   int32_t iVar1;

@@ -27,6 +27,7 @@ Ogre::AnimationPlayer::AnimationPlayer()
   f0038_ptr = 0;
 }
 
+// ---- AnimationPlayer @ 0x00eba09c (40 字节)
 Ogre::AnimationPlayer::AnimationPlayer(_cg_ns_Ogre_Model* model)
 {
   f0000_u32 = 0;
@@ -116,6 +117,7 @@ void Ogre::AnimationPlayer::stop(Ogre::AnimPlayTrack* track)
   track->f0014_u32 = 0;
 }
 
+// ---- stopAll @ 0x00eba148 (40 字节)
 void Ogre::AnimationPlayer::stopAll()
 {
   unsigned int* tracks = Ogre::RenderSlot::Ptr<unsigned int>(this, 0x00, f0000_u32);

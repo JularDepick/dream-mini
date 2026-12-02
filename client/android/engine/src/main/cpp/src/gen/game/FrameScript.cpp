@@ -52,11 +52,37 @@ static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (
 // ---- FrameScript @ 00f0f7a8
 FrameScript::FrameScript()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = 0;
+  (*(uint32_t *)((char *)this + 0x4)) = 0;
+  (*(uint32_t *)((char *)this + 0x8)) = 0;
+  (*(uint32_t *)((char *)this + 0xc)) = 0;
 }
 
 // ---- FrameScript @ 00f0f7a8
-FrameScript::FrameScript(FrameScript const&)
+FrameScript::FrameScript(FrameScript const& p1)
 {
+  uintptr_t __b_p1 = (uintptr_t)&p1;
+  uint32_t *puVar1;
+  uint32_t *puVar2;
+  uint32_t *puLink;
+
+  (*(uint32_t *)((char *)this + 0x0)) = (*(uint32_t *)(__b_p1 + 0x0));
+  (*(uint32_t *)((char *)this + 0x4)) = (*(uint32_t *)(__b_p1 + 0x4));
+  (*(uint32_t *)((char *)this + 0xc)) = (*(uint32_t *)(__b_p1 + 0xc));
+  puLink = (uint32_t *)((char *)this + 0x8);
+  puVar1 = (uint32_t *)(*(uint32_t *)(__b_p1 + 0x8));
+  *puLink = 0;
+  while (puVar1 != 0) {
+    puVar2 = (uint32_t *)::operator new(0x10);
+    puVar2[0] = puVar1[0];
+    puVar2[1] = puVar1[1];
+    puVar2[2] = 0;
+    puVar2[3] = puVar1[3];
+    *puLink = (uint32_t)(uintptr_t)puVar2;
+    puLink = puVar2 + 2;
+    puVar1 = (uint32_t *)puVar1[2];
+  }
+  return;
 }
 
 static_assert(sizeof(FrameScript_layout32) == 16, "sizeof mismatch for FrameScript");

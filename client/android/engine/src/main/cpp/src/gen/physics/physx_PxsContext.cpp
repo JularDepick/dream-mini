@@ -51,8 +51,34 @@ void physx::PxsContext::createTransformCache(physx::shdfnd::VirtualAllocatorCall
 {
 }
 
-void physx::PxsContext::destroyCache(physx::Gu::Cache&)
+// ---- destroyCache @ 0x012fcf9c
+// Cache (+0x07 标志位) 归还到两条空闲链之一: +0x41 字节为 1 走大块链 (+0x3a4, 计数 +0x39c),
+// 否则走普通链 (+0x280, 计数 +0x278); 归还后清 +0x00 与 +0x07.
+void physx::PxsContext::destroyCache(physx::Gu::Cache& cache)
 {
+  char* const c = reinterpret_cast<char*>(&cache);
+  if ((c[7] & 1) == 0)
+  {
+    return;
+  }
+  if ((c[7] & 2) == 0)
+  {
+    void** const block = *reinterpret_cast<void***>(c);
+    if (reinterpret_cast<char*>(block)[0x41] == 1)
+    {
+      *reinterpret_cast<int*>((char*)this + 0x39c) = *reinterpret_cast<int*>((char*)this + 0x39c) - 1;
+      block[0] = *reinterpret_cast<void**>((char*)this + 0x3a4);
+      *reinterpret_cast<void**>((char*)this + 0x3a4) = block;
+    }
+    else
+    {
+      *reinterpret_cast<int*>((char*)this + 0x278) = *reinterpret_cast<int*>((char*)this + 0x278) - 1;
+      block[0] = *reinterpret_cast<void**>((char*)this + 0x280);
+      *reinterpret_cast<void**>((char*)this + 0x280) = block;
+    }
+  }
+  *reinterpret_cast<unsigned int*>(c) = 0;
+  c[7] = 0;
 }
 
 void physx::PxsContext::destroyContactManager(physx::PxsContactManager*)
@@ -71,8 +97,22 @@ void physx::PxsContext::fillManagerTouchEvents(physx::PxvContactManagerTouchEven
 {
 }
 
-void physx::PxsContext::getManagerTouchEventCount(int*, int*, int*)
+// ---- getManagerTouchEventCount @ 0x012fd288
+// 三个出参各自可空; 分别取 +0x3e8 / +0x3e4 / +0x3ec 的计数.
+void physx::PxsContext::getManagerTouchEventCount(int* touchFound, int* touchLost, int* touchExit)
 {
+  if (touchFound != 0)
+  {
+    *touchFound = *reinterpret_cast<int*>((char*)this + 0x3e8);
+  }
+  if (touchLost != 0)
+  {
+    *touchLost = *reinterpret_cast<int*>((char*)this + 0x3e4);
+  }
+  if (touchExit != 0)
+  {
+    *touchExit = *reinterpret_cast<int*>((char*)this + 0x3ec);
+  }
 }
 
 // 原库读 [this + 0x408 + e*4], 无上界检查.

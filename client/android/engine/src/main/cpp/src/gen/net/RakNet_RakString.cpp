@@ -142,6 +142,7 @@ int RakNet::RakString::ToInteger(char const *p1) {
   for (char const *p = p1; *p != 0; p++) h = h * 0x1003f + (int)(signed char)*p;
   return h;
 }
+// ---- ToInteger @ 0x01022fb4 (12 字节)
 void RakNet::RakString::ToInteger(_cg_ns_RakNet_RakString &p1) { (void)ToInteger(text_of(&p1)); return; }
 
 // ---- ReadIntFromSubstring @ 01022fc0: 拷贝 <=31 字节到栈缓冲区再 atoi
@@ -280,7 +281,9 @@ void RakNet::RakString::Erase(unsigned int n1, unsigned int n2) {
 
 // ---- Replace @ 01024068 / SetChar @ 0102408c,010240bc
 void RakNet::RakString::Replace(unsigned int n1, unsigned int n2, unsigned char n3) { SharedData *d = data_for(this); if (d->text && n1 < strlen(d->text)) d->text[n1] = (char)n3; (void)n2; return; }
+// ---- SetChar @ 0x0102408c (20 字节)
 void RakNet::RakString::SetChar(unsigned int n1, unsigned char n2) { SharedData *d = data_for(this); if (d->text && n1 < strlen(d->text)) d->text[n1] = (char)n2; return; }
+// ---- SetChar @ 0x010240bc (110 字节)
 void RakNet::RakString::SetChar(unsigned int n1, _cg_ns_RakNet_RakString n2) { SharedData *d = data_for(this); const char *s = text_of(&n2); if (d->text && s && *s && n1 < strlen(d->text)) d->text[n1] = s[0]; return; }
 
 // ---- RemoveCharacter / Terminate* / StartAfter*
@@ -499,6 +502,7 @@ int RakNet::RakString::ToString(long long n1) {
   idx = (idx + 1) & 63;
   return (int)(uintptr_t)p;
 }
+// ---- ToString @ 0x01022f44 (72 字节)
 int RakNet::RakString::ToString(unsigned long long n1) {
   static char buffers[64][64];
   static unsigned int idx = 0;

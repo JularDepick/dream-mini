@@ -2,6 +2,7 @@
 // class: cv::FileStorage
 #include "gen/render/cv_FileStorage.h"
 
+// ---- FileStorage @ 0x017a4050 (44 字节)
 cv::FileStorage::FileStorage()
 {
   int32_t iVar1;
@@ -19,6 +20,7 @@ cv::FileStorage::FileStorage()
   return;
 }
 
+// ---- FileStorage @ 0x017a42f0 (248 字节)
 cv::FileStorage::FileStorage(CvFileStorage*)
 {
   int32_t iVar1;
@@ -36,6 +38,7 @@ cv::FileStorage::FileStorage(CvFileStorage*)
   return;
 }
 
+// ---- FileStorage @ 0x017aa1c4 (96 字节)
 cv::FileStorage::FileStorage(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
   int32_t iVar1;
@@ -53,6 +56,7 @@ cv::FileStorage::FileStorage(_cg_tmpl_std_basic_string_char_std_char_traits_char
   return;
 }
 
+// ---- ~FileStorage @ 0x017a8ab0 (136 字节)
 cv::FileStorage::~FileStorage()
 {
   int32_t iVar1;

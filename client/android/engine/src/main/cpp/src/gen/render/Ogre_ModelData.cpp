@@ -5,6 +5,8 @@
 #include "gen/render/Ogre_FixedString.h"
 #include "gen/render/Ogre_SkeletonData.h"
 #include "gen/render/render_ptr_slot.h"
+#include "gen/render/Ogre_AnimationData.h"
+#include "gen/th_abi.h"
 
 Ogre::ModelData::ModelData()
 {
@@ -180,8 +182,14 @@ Ogre::BaseObject* Ogre::ModelData::newObject()
   return new Ogre::ModelData();
 }
 
-void Ogre::ModelData::optimizeKeyFrames(int)
+void Ogre::ModelData::optimizeKeyFrames(int param_2)
 {
+  if (((int32_t)(*thAt<0x20, int32_t>(this))) != (0)) {
+    int vedd60c = this->findAnimationDataBySequenceId(param_2);
+    if (((int32_t)(vedd60c)) != (0)) {
+      (reinterpret_cast<Ogre::AnimationData*>(vedd60c))->optimizeKeyframes();
+    }
+  }
 }
 
 void Ogre::ModelData::setCustomBone(Ogre::FixedString, Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const&)

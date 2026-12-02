@@ -8,6 +8,7 @@
 
 #include <cstddef>
 
+// ---- BV32Tree @ 0x015682b8 (40 字节)
 physx::Gu::BV32Tree::BV32Tree()
 {
   f0004_u32 = 0;
@@ -17,6 +18,7 @@ physx::Gu::BV32Tree::BV32Tree()
   reset();
 }
 
+// ---- BV32Tree @ 0x01568474 (32 字节)
 physx::Gu::BV32Tree::BV32Tree(physx::PxEMPTY)
 {
   f0004_u32 = 0;

@@ -53,8 +53,12 @@ static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 static int32_t iRam006c3f7c = 0;
 static int32_t iRam006e4370 = 0;
+static int32_t iRam006e4710 = 0;
+static int32_t iRam006e4714 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_stub_func_0x00a37a0c(...) { return 0; }
+static inline intptr_t stub_stub_BlockGeomTemplate_getFaceVerts(...) { return 0; }
+static inline intptr_t stub_stub_SectionMesh_SectionMesh(...) { return 0; }
 
 // ---- BlockSimpleTable @ -
 BlockSimpleTable::BlockSimpleTable()
@@ -81,9 +85,15 @@ int BlockSimpleTable::getGeomName()
 }
 
 // ---- createBlockProtoMesh @ 006e4d90
-undefined4 BlockSimpleTable::createBlockProtoMesh(int)
+undefined4 BlockSimpleTable::createBlockProtoMesh(int n1)
 {
-  return (undefined4)0;
+  int *piVar1;
+
+  piVar1 = (int *)stub_stub_func_0x00a37a0c(0x14c);
+  stub_stub_SectionMesh_SectionMesh((uintptr_t)piVar1,1);
+  ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)piVar1, 0) + 0x78)))(piVar1,(*(uint32_t *)((char *)this + 0xa4)),1);
+  stub_stub_BlockGeomTemplate_getFaceVerts((*(uint32_t *)((char *)this + 0x14)),0,3,1);
+  return (undefined4)(uintptr_t)piVar1;
 }
 
 // ---- createCollideData @ 006e4d14
@@ -145,11 +155,29 @@ undefined4 BlockSimpleTable::convertDataByRotate(int n1, int n2)
 // ---- getBlockGeomID @ 006e4374
 void BlockSimpleTable::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
+  int iVar7;
+
+  iVar7 = (*(int *)((char *)this + 0x8)) + iRam006e4710;
+  if (iVar7 == 0) {
+    return;
+  }
+  if ((*(int *)((char *)this + 0x8)) + iRam006e4714 == 0) {
+    return;
+  }
+  return;
 }
 
 // ---- changeModel @ 006e51e8
-void BlockSimpleTable::changeModel(World*, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord_const)
+void BlockSimpleTable::changeModel(World* p1, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord_const v2)
 {
+  uintptr_t __b_p1 = (uintptr_t)p1;
+  int iVar7;
+
+  iVar7 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1);
+  if (iVar7 == (*(int *)((char *)this + 0x8))) {
+    return;
+  }
+  return;
 }
 
 // ---- mergeTable @ 006e4e88
@@ -230,8 +258,17 @@ int * BlockSimpleTable::newObject()
 }
 
 // ---- rebuildTableBlocks @ 006e5664
-void BlockSimpleTable::rebuildTableBlocks(World*, WCoord const&, bool)
+void BlockSimpleTable::rebuildTableBlocks(World* p1, WCoord const& p2, bool v3)
 {
+  uintptr_t __b_p1 = (uintptr_t)p1;
+  uintptr_t __b_p2 = (uintptr_t)&p2;
+  int iVar1;
+
+  iVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1,__b_p2);
+  if (iVar1 == (*(int *)((char *)this + 0x8))) {
+    return;
+  }
+  return;
 }
 
 static_assert(sizeof(BlockSimpleTable_layout32) == 16, "sizeof mismatch for BlockSimpleTable");

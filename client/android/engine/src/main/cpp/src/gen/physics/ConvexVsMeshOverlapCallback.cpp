@@ -23,7 +23,7 @@ ConvexVsMeshOverlapCallback::ConvexVsMeshOverlapCallback(physx::Gu::ConvexMesh c
 {
 }
 
-// ~ConvexVsMeshOverlapCallback @ 015554a4
+// ---- ~ConvexVsMeshOverlapCallback @ 015554a4
 ConvexVsMeshOverlapCallback::~ConvexVsMeshOverlapCallback()
 {
     return;

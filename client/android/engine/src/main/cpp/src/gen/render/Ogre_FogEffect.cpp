@@ -53,6 +53,7 @@ void Ogre::FogEffect::queryShaderEnv(Ogre::ShaderEnvData&, Ogre::Matrix4 const&)
 {
 }
 
+// ---- queryShaderEnv @ 0x00e96228 (76 字节)
 void Ogre::FogEffect::queryShaderEnv(Ogre::ShaderEnvData& p2)
 {
   uint32_t uVar1;

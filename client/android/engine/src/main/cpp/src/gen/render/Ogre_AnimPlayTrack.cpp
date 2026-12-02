@@ -6,6 +6,7 @@ Ogre::AnimPlayTrack::AnimPlayTrack()
 {
 }
 
+// ---- resetUpdate @ 0x00eba410 (20 字节)
 void Ogre::AnimPlayTrack::resetUpdate(unsigned int deltaTime)
 {
   f001c_u32 = f0020_u32;

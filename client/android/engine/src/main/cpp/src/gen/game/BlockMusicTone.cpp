@@ -16,7 +16,7 @@ BlockMusicTone::BlockMusicTone()
 {
 }
 
-// ~BlockMusicTone @ 006cfc60
+// ---- ~BlockMusicTone @ 006cfc60
 BlockMusicTone::~BlockMusicTone()
 {
     __m<uint8_t>(this) = *(intptr_t *)((uintptr_t)iRam006cfc78 + 0x6cfc6a) + 8;
@@ -24,7 +24,7 @@ BlockMusicTone::~BlockMusicTone()
     return;
 }
 
-// init @ 006d09a0
+// ---- init @ 006d09a0
 void BlockMusicTone::init(int n1)
 {
     stub_BlockMusicTone_BlockMusicBase_init();
@@ -32,7 +32,7 @@ void BlockMusicTone::init(int n1)
     return;
 }
 
-// getClassName @ 006cfa90
+// ---- getClassName @ 006cfa90
 int BlockMusicTone::getClassName() const
 {
     return (int)(iRam006cfa98 + 0x6cfa96);
@@ -50,7 +50,7 @@ undefined4 BlockMusicTone::getSegmentMask()
   return 0xf;
 }
 
-// newObject @ 006c4aa8
+// ---- newObject @ 006c4aa8
 int * BlockMusicTone::newObject()
 {
     intptr_t *piVar1;

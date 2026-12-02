@@ -173,6 +173,8 @@ static int32_t iRam00f19f0c = 0;
 static int32_t iRam00f19f10 = 0;
 static int32_t iRam00f1a090 = 0;
 static int32_t iRam00f1a0cc = 0;
+static int32_t iRam00f1acb8 = 0;
+static int32_t uRam00f1acc0 = 0;
 static int32_t iRam00f1a0d0 = 0;
 static int32_t iRam00f1a8d8 = 0;
 static int32_t iRam00f1c20c = 0;
@@ -270,6 +272,118 @@ static inline intptr_t stub_stub_operator_Ogre_eq(...) { return 0; }
 // ---- FrameManager @ 00f1a95c
 FrameManager::FrameManager()
 {
+  int iVar5;
+  int iVar8;
+  int *piVar3;
+  UICursor *pCursor;
+
+  (*(uint32_t *)((char *)this + 0x24)) = 0;
+  (*(uint32_t *)((char *)this + 0x3c)) = 0;
+  (*(uint32_t *)((char *)this + 0x54)) = 0;
+  (*(uint32_t *)((char *)this + 0x68)) = 0;
+  (*(uint32_t *)((char *)this + 0x70)) = 0;
+  (*(uint32_t *)((char *)this + 0x74)) = 0;
+  (*(uint32_t *)((char *)this + 0x78)) = 0;
+  (*(uint32_t *)((char *)this + 0x7c)) = 0;
+  (*(uint32_t *)((char *)this + 0x80)) = 0;
+  (*(uint32_t *)((char *)this + 0x88)) = 0;
+  (*(uint32_t *)((char *)this + 0xa0)) = 0;
+  (*(uint32_t *)((char *)this + 0xa4)) = 0;
+  (*(uint32_t *)((char *)this + 0xb0)) = 0;
+  (*(uint32_t *)((char *)this + 0xa8)) = (uint32_t)((uintptr_t)this + 0xa0);
+  (*(uint32_t *)((char *)this + 0xac)) = (uint32_t)((uintptr_t)this + 0xa0);
+  (*(uint32_t *)((char *)this + 0xb8)) = 0;
+  (*(uint32_t *)((char *)this + 0xbc)) = 0;
+  (*(uint32_t *)((char *)this + 0xc8)) = 0;
+  (*(uint32_t *)((char *)this + 0xc0)) = (uint32_t)((uintptr_t)this + 0xb8);
+  (*(uint32_t *)((char *)this + 0xc4)) = (uint32_t)((uintptr_t)this + 0xb8);
+  (*(uint32_t *)((char *)this + 0xd0)) = 0;
+  (*(uint32_t *)((char *)this + 0xd4)) = 0;
+  (*(uint32_t *)((char *)this + 0xd8)) = 0;
+  (*(uint32_t *)((char *)this + 0xe0)) = 0;
+  (*(uint32_t *)((char *)this + 0xe4)) = 0;
+  (*(uint32_t *)((char *)this + 0xe8)) = 0;
+  (*(uint32_t *)((char *)this + 0xec)) = 0;
+  (*(uint32_t *)((char *)this + 0xf0)) = 0;
+  (*(uint32_t *)((char *)this + 0xf4)) = 0;
+  iVar8 = *(int *)(iRam00f1acb8 + 0xf1a9f4);
+  iVar5 = iVar8 + 0xc;
+  (*(uint32_t *)((char *)this + 0xf8)) = (uint32_t)iVar5;
+  (*(uint32_t *)((char *)this + 0x100)) = 0;
+  (*(uint32_t *)((char *)this + 0x104)) = 0;
+  (*(uint32_t *)((char *)this + 0x108)) = 0;
+  (*(uint32_t *)((char *)this + 0x10c)) = 0;
+  (*(uint32_t *)((char *)this + 0x110)) = 0;
+  (*(uint32_t *)((char *)this + 0x114)) = 0;
+  (*(uint32_t *)((char *)this + 0x11c)) = 0;
+  (*(uint32_t *)((char *)this + 0x120)) = 0;
+  (*(uint32_t *)((char *)this + 0x12c)) = 0;
+  (*(uint32_t *)((char *)this + 0x124)) = (uint32_t)((uintptr_t)this + 0x11c);
+  (*(uint32_t *)((char *)this + 0x128)) = (uint32_t)((uintptr_t)this + 0x11c);
+  (*(uint32_t *)((char *)this + 0x138)) = (uint32_t)iVar5;
+  (*(uint32_t *)((char *)this + 0x13c)) = (uint32_t)iVar5;
+  (*(uint32_t *)((char *)this + 0x178)) = (uint32_t)iVar5;
+  (*(uint32_t *)((char *)this + 0x17c)) = 0;
+  (*(uint8_t *)((char *)this + 0x188)) = 1;
+  (*(uint32_t *)((char *)this + 0x190)) = 0;
+  (*(uint32_t *)((char *)this + 0x194)) = 0;
+  (*(uint32_t *)((char *)this + 0x1a0)) = 0;
+  (*(uint32_t *)((char *)this + 0x198)) = (uint32_t)((uintptr_t)this + 0x190);
+  (*(uint32_t *)((char *)this + 0x19c)) = (uint32_t)((uintptr_t)this + 0x190);
+  (*(uint32_t *)((char *)this + 0x1a4)) = 0;
+  (*(uint32_t *)((char *)this + 0x1a8)) = 0;
+  (*(uint32_t *)((char *)this + 0x1ac)) = 0;
+  (*(uint32_t *)((char *)this + 0x1b4)) = 0;
+  (*(uint32_t *)((char *)this + 0x1b8)) = 0;
+  (*(uint32_t *)((char *)this + 0x1c4)) = 0;
+  (*(uint32_t *)((char *)this + 0x1bc)) = (uint32_t)((uintptr_t)this + 0x1b4);
+  (*(uint32_t *)((char *)this + 0x1c0)) = (uint32_t)((uintptr_t)this + 0x1b4);
+  (*(uint32_t *)((char *)this + 0x4)) = 0;
+  (*(uint32_t *)((char *)this + 0x1c)) = 1;
+  (*(uint32_t *)((char *)this + 0x0)) = 0x3f800000;
+  (*(uint32_t *)((char *)this + 0x10)) = 0x3f800000;
+  (*(uint32_t *)((char *)this + 0x14)) = 0x3f800000;
+  (*(uint32_t *)((char *)this + 0xc)) = 0;
+  (*(uint32_t *)((char *)this + 0x8)) = 0;
+  (*(uint32_t *)((char *)this + 0xdc)) = 0;
+  (*(uint32_t *)((char *)this + 0x18)) = 0x3f800000;
+  (*(uint32_t *)((char *)this + 0x2c)) = (uint32_t)((uintptr_t)this + 0x24);
+  (*(uint32_t *)((char *)this + 0x30)) = (uint32_t)((uintptr_t)this + 0x24);
+  (*(uint32_t *)((char *)this + 0x28)) = 0;
+  (*(uint32_t *)((char *)this + 0x34)) = 0;
+  (*(uint32_t *)((char *)this + 0x44)) = (uint32_t)((uintptr_t)this + 0x3c);
+  (*(uint32_t *)((char *)this + 0x40)) = 0;
+  (*(uint32_t *)((char *)this + 0x48)) = (uint32_t)((uintptr_t)this + 0x3c);
+  (*(uint32_t *)((char *)this + 0x4c)) = 0;
+  (*(uint32_t *)((char *)this + 0x6c)) = 0;
+  (*(uint32_t *)((char *)this + 0x84)) = 0;
+  (*(uint32_t *)((char *)this + 0x5c)) = (uint32_t)((uintptr_t)this + 0x54);
+  (*(uint32_t *)((char *)this + 0x60)) = (uint32_t)((uintptr_t)this + 0x54);
+  (*(uint32_t *)((char *)this + 0x58)) = 0;
+  (*(uint32_t *)((char *)this + 0x64)) = 0;
+  (*(uint32_t *)((char *)this + 0x8c)) = 0;
+  pCursor = new UICursor();
+  (*(uint32_t *)((char *)this + 0xcc)) = (uint32_t)(uintptr_t)pCursor;
+  (*(uint32_t *)((char *)this + 0x174)) = 0;
+  (*(uint32_t *)((char *)this + 0x90)) = 0;
+  (*(uint32_t *)((char *)this + 0x130)) = 0;
+  (*(uint8_t *)((char *)this + 0x189)) = 1;
+  (*(uint32_t *)((char *)this + 0x144)) = 0;
+  (*(uint32_t *)((char *)this + 0x148)) = 0;
+  (*(uint32_t *)((char *)this + 0x140)) = 0;
+  (*(uint32_t *)((char *)this + 0x134)) = 0;
+  piVar3 = (int *)::operator new(0x34);
+  piVar3[0] = iVar8 + 0xc;
+  piVar3[1] = iVar8 + 0xc;
+  piVar3[8] = 0;
+  piVar3[9] = 0;
+  piVar3[0xc] = 0;
+  piVar3[10] = (int)(uintptr_t)(piVar3 + 8);
+  piVar3[0xb] = (int)(uintptr_t)(piVar3 + 8);
+  (*(uint32_t *)((char *)this + 0x170)) = (uint32_t)(uintptr_t)piVar3;
+  (*(uint32_t *)((char *)this + 0x180)) = (uint32_t)uRam00f1acc0;
+  (*(uint8_t *)((char *)this + 0xfc)) = 1;
+  return;
 }
 
 // ---- ~FrameManager @ 00f183fc
@@ -617,8 +731,20 @@ void FrameManager::AddRootFrame(Frame* p1)
 }
 
 // ---- BringFrameAboveFrame @ 00f151d0
-undefined4 FrameManager::BringFrameAboveFrame(char const*, char const*)
+undefined4 FrameManager::BringFrameAboveFrame(char const* p1, char const* p2)
 {
+  int iVar6;
+  uint32_t uVar7;
+
+  iVar6 = (*(int *)((char *)this + 0x68));
+  if ((((*(int *)((char *)this + 0x6c)) - iVar6) >> 2) == 0) {
+    return (undefined4)0;
+  }
+  uVar7 = 0;
+  while (uVar7 < (uint32_t)(((*(int *)((char *)this + 0x6c)) - iVar6) >> 2)) {
+    iVar6 = (*(int *)((char *)this + 0x68));
+    uVar7 = uVar7 + 1;
+  }
   return (undefined4)0;
 }
 
@@ -876,8 +1002,18 @@ undefined4 FrameManager::FindLayoutFrame(_cg_tmpl_std_basic_string_char_std_char
 }
 
 // ---- FindModalFrame @ 00f15f04
-void FrameManager::FindModalFrame(char const*, _cg_tmpl_std_vector_Frame_std_allocator_Frame)
+void FrameManager::FindModalFrame(char const* p1, _cg_tmpl_std_vector_Frame_std_allocator_Frame v2)
 {
+  int iVar7;
+  uint32_t uVar9;
+
+  iVar7 = (*(int *)((char *)this + 0x68));
+  uVar9 = 0;
+  while (uVar9 < (uint32_t)(((*(int *)((char *)this + 0x6c)) - iVar7) >> 2)) {
+    iVar7 = (*(int *)((char *)this + 0x68));
+    uVar9 = uVar9 + 1;
+  }
+  return;
 }
 
 // ---- FindTexture @ 00f19c34
@@ -2711,8 +2847,17 @@ void FrameManager::disRegisterObject(LayoutFrame* p1, Frame* p2)
 }
 
 // ---- findFramesByTouchID @ 00f1a1e0
-void FrameManager::findFramesByTouchID(_cg_tmpl_std_vector_Frame_std_allocator_Frame, int)
+void FrameManager::findFramesByTouchID(_cg_tmpl_std_vector_Frame_std_allocator_Frame v1, int n2)
 {
+  uint32_t *piVar4;
+  uint32_t *piVar3;
+
+  piVar4 = (uint32_t *)(*(uint32_t *)((char *)this + 0x1a4));
+  piVar3 = (uint32_t *)(*(uint32_t *)((char *)this + 0x1a8));
+  if (piVar4 == piVar3) {
+    return;
+  }
+  return;
 }
 
 // ---- frameHide @ 00f19be8

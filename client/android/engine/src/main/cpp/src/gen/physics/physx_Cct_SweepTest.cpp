@@ -31,8 +31,14 @@ void physx::Cct::SweepTest::onObstacleAdded(unsigned int, physx::PxObstacleConte
 {
 }
 
-void physx::Cct::SweepTest::onObstacleRemoved(unsigned int)
+// ---- onObstacleRemoved @ 0x014042b8
+// +0xb0 缓存的是当前被跟踪的障碍句柄; 命中就置为无效 (0xffffffff).
+void physx::Cct::SweepTest::onObstacleRemoved(unsigned int handle)
 {
+  if (*reinterpret_cast<unsigned int*>((char*)this + 0xb0) == handle)
+  {
+    *reinterpret_cast<undefined4*>((char*)this + 0xb0) = 0xffffffffu;
+  }
 }
 
 void physx::Cct::SweepTest::onObstacleUpdated(unsigned int, physx::PxObstacleContext const*, physx::PxVec3 const&, physx::PxVec3 const&, float)

@@ -29,6 +29,7 @@ void Ogre::BoneTrack::_serialize(Ogre::Archive&, int)
 }
 
 
+// ---- clearKeyframes @ 0x00eb71b8 (34 字节)
 void Ogre::BoneTrack::clearKeyframes()
 {
   this->f0038_u32 = this->f0034_u32;

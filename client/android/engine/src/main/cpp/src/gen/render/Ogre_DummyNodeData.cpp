@@ -4,6 +4,7 @@
 #include "gen/th_abi.h"
 #include "gen/render/Ogre_RuntimeClass.h"
 
+// ---- DummyNodeData @ 0x0103d380 (32 字节)
 Ogre::DummyNodeData::DummyNodeData()
 {
   int32_t iVar1;
@@ -18,6 +19,7 @@ Ogre::DummyNodeData::DummyNodeData()
   return;
 }
 
+// ---- ~DummyNodeData @ 0x0103d300 (28 字节)
 Ogre::DummyNodeData::~DummyNodeData()
 {
   int32_t iVar1;

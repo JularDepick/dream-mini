@@ -221,8 +221,29 @@ int LineFrame::Save(tinyxml2::XMLElement* p1, bool b2)
 }
 
 // ---- AddLine @ 00f265fc
-void LineFrame::AddLine(int, int, int, int, int, int, int)
+void LineFrame::AddLine(int n1, int n2, int n3, int n4, int n5, int n6, int n7)
 {
+  uint32_t *puVar5;
+  int iVar6;
+
+  puVar5 = (uint32_t *)(uintptr_t)(*thAt<0x16c, uint32_t>(this));
+  if (puVar5 == (uint32_t *)(uintptr_t)(*thAt<0x170, uint32_t>(this))) {
+    return;
+  }
+  iVar6 = 0;
+  if (puVar5 != 0) {
+    puVar5[1] = (uint32_t)n2;
+    puVar5[2] = (uint32_t)n3;
+    puVar5[0] = (uint32_t)n1;
+    (*(uint8_t *)((char *)puVar5 + 0x10)) = (uint8_t)n6;
+    puVar5[3] = (uint32_t)n5;
+    (*(uint8_t *)((char *)puVar5 + 0x11)) = (uint8_t)n7;
+    (*(uint8_t *)((char *)puVar5 + 0x12)) = (uint8_t)n6;
+    (*(uint8_t *)((char *)puVar5 + 0x13)) = 0xff;
+    iVar6 = (int)(*thAt<0x16c, uint32_t>(this));
+  }
+  (*thAt<0x16c, uint32_t>(this)) = (uint32_t)(iVar6 + 0x14);
+  return;
 }
 
 // ---- CopyMembers @ 00f265c8
