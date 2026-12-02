@@ -116,7 +116,7 @@ void ContainerWorkshop::buildVehicleBlock()
 // ---- getVehicleBuildInfo @ 0070f00c
 undefined4 ContainerWorkshop::getVehicleBuildInfo()
 {
-  return (*(unsigned char *)((char *)(const void *)this + 0xa0));
+  return (*(unsigned char *)((char *)(const void *)this + 0x9c));
 }
 
 // ---- VehicleCentroidDisplay @ 0070f004

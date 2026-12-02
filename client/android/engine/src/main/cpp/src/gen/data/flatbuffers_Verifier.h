@@ -124,12 +124,12 @@ private:
     return t;
   }
 
-  const unsigned char *buf_;      // 0x00 缓冲区起点
-  const unsigned char *buf_end_;  // 0x04 缓冲区终点 (起点 + 长度)
-  uoffset_t depth_;               // 0x08 当前表嵌套深度
-  uoffset_t max_depth_;           // 0x0c 深度上限
-  uoffset_t num_tables_;          // 0x10 已校验表数
-  uoffset_t max_tables_;          // 0x14 表数上限
+  const unsigned char *buf_;      // +0x00 缓冲区起点
+  const unsigned char *buf_end_;  // +0x04 缓冲区终点 (起点 + 长度)
+  uoffset_t depth_;               // +0x08 当前表嵌套深度
+  uoffset_t max_depth_;           // +0x0c 深度上限
+  uoffset_t num_tables_;          // +0x10 已校验表数
+  uoffset_t max_tables_;          // +0x14 表数上限
 };
 
 // ---- VerifyBufferFromStart<T> ----

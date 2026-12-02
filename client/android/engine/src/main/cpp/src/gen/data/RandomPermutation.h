@@ -15,7 +15,7 @@ public:
   // ---- non-virtual member functions ----
   void popNumber(ChunkRandGen&);  // 0x00721ea4
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned int f0000_u32;  // 0x00 真字段 (RandomPermutation 访问 *param_1)
+  unsigned int f0000_u32;  // +0x00 真字段 (RandomPermutation 访问 *param_1)
   unsigned int f0004_u32;  // certain
   unsigned int f0008_u32;  // certain
 };

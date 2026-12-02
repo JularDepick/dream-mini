@@ -22,9 +22,9 @@ public:
   void stop();  // 0x00eaed1c
   double getElapsedTime();  // 0x00eaed38
   // ---- fields (offset / type), 反编译体锁定 ----
-  double startTime_;    // 0x00
-  double elapsedTime_;  // 0x08
-  bool started_;        // 0x10
+  double startTime_;    // +0x00
+  double elapsedTime_;  // +0x08
+  bool started_;        // +0x10
 };
 }
 

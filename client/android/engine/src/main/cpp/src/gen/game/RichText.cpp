@@ -269,8 +269,8 @@ RichText::RichText()
   ((void)0);
   (*(uint16_t *)((char *)this + 0x164)) = 0;
   iVar1 = *(int *)(iRam00f34f50 + 0xf34dda);
-  (*(uint32_t *)((char *)this + 0x180)) = (int)(((uintptr_t)this) + 0x180);
-  (*(uint32_t *)((char *)this + 0x184)) = (int)(((uintptr_t)this) + 0x180);
+  (*(uint32_t *)((char *)this + 0x180)) = (int)(reinterpret_cast<uintptr_t>(this) + 0x180);
+  (*(uint32_t *)((char *)this + 0x184)) = (int)(reinterpret_cast<uintptr_t>(this) + 0x180);
   (*(uint32_t *)((char *)this + 0x188)) = iVar1 + 0xc;
   (*(uint32_t *)((char *)this + 0x18c)) = 0;
   (*(uint32_t *)((char *)this + 0x190)) = 0;
@@ -287,7 +287,7 @@ RichText::RichText()
   (*(uint32_t *)((char *)this + 0x1d0)) = 0;
   (*(uint32_t *)((char *)this + 0x1d4)) = 0;
   (*(uint32_t *)((char *)this + 0x1d8)) = 0;
-  stub_stub_func_0x00f34d00(((uintptr_t)this) + 0x1b4,0);
+  stub_stub_func_0x00f34d00(reinterpret_cast<uintptr_t>(this) + 0x1b4,0);
   (*(uint32_t *)((char *)this + 0x1fc)) = iVar1 + 0xc;
   (*(uint32_t *)((char *)this + 0x200)) = 0;
   (*(uint32_t *)((char *)this + 0x204)) = 0;
@@ -299,9 +299,9 @@ RichText::RichText()
   (*(uint32_t *)((char *)this + 0x230)) = 0;
   (*(uint32_t *)((char *)this + 0x234)) = 0;
   (*(uint32_t *)((char *)this + 0x240)) = 0;
-  (*(uint32_t *)((char *)this + 0x238)) = (int)(((uintptr_t)this) + 0x230);
-  (*(uint32_t *)((char *)this + 0x23c)) = (int)(((uintptr_t)this) + 0x230);
-  *(uint16_t *)(((uintptr_t)this) + 0x166) = 0;
+  (*(uint32_t *)((char *)this + 0x238)) = (int)(reinterpret_cast<uintptr_t>(this) + 0x230);
+  (*(uint32_t *)((char *)this + 0x23c)) = (int)(reinterpret_cast<uintptr_t>(this) + 0x230);
+  *(uint16_t *)(reinterpret_cast<uintptr_t>(this) + 0x166) = 0;
   (*(uint32_t *)((char *)this + 0x19c)) = 0x3f800000;
   (*(uint32_t *)((char *)this + 0x17c)) = 100;
   **(int **)(iRam00f34f54 + 0xf34e9c) = **(int **)(iRam00f34f54 + 0xf34e9c) + 1;
@@ -312,14 +312,14 @@ RichText::RichText()
   (*(uint32_t *)((char *)this + 0x174)) = 0;
   (*(uint32_t *)((char *)this + 0x194)) = 0;
   (*(uint32_t *)((char *)this + 0x198)) = 0;
-  *(uint8_t *)(((uintptr_t)this) + 0x17a) = 0xff;
-  *(uint8_t *)(((uintptr_t)this) + 0x179) = 0x50;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x17a) = 0xff;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x179) = 0x50;
   (*(uint8_t *)((char *)this + 0x178)) = 0x50;
-  *(uint8_t *)(((uintptr_t)this) + 0x17b) = 0xff;
-  *(uint8_t *)(((uintptr_t)this) + 0x172) = 0;
-  *(uint8_t *)(((uintptr_t)this) + 0x171) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x17b) = 0xff;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x172) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x171) = 0;
   (*(uint8_t *)((char *)this + 0x170)) = 0;
-  *(uint8_t *)(((uintptr_t)this) + 0x173) = 0xff;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x173) = 0xff;
   (*(uint8_t *)((char *)this + 0x1f0)) = 0;
   (*(uint32_t *)((char *)this + 0x1a4)) = 0;
   (*(uint32_t *)((char *)this + 0x1a8)) = 0;
@@ -1236,13 +1236,13 @@ void RichText::AddText(char const* p1, int n2, int n3, int n4)
     uVar2 = stub_stub_func_0x00642430(__b_p1);
     stub_stub_func_0x0187157c(&iStack_30,__b_p1,uVar2);
     (*(uint8_t *)((char *)this + 0x1f8)) = n4;
-    *(uint8_t *)(((uintptr_t)this) + 0x1f9) = n3;
-    *(uint8_t *)(((uintptr_t)this) + 0x1fa) = n2;
-    *(uint8_t *)(((uintptr_t)this) + 0x1fb) = 0xff;
+    *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x1f9) = n3;
+    *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x1fa) = n2;
+    *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x1fb) = 0xff;
     iStack_2c = (*(uint32_t *)((char *)this + 0x1f8));
     iVar4 = (*(uint32_t *)((char *)this + 0x1cc));
     if (iVar4 == (*(uint32_t *)((char *)this + 0x1d4)) + -8) {
-      stub_stub_func_0x00f34a1c(((uintptr_t)this) + 0x1b4,&iStack_30);
+      stub_stub_func_0x00f34a1c(reinterpret_cast<uintptr_t>(this) + 0x1b4,&iStack_30);
     }
     else {
       iVar5 = 0;
@@ -1254,7 +1254,7 @@ void RichText::AddText(char const* p1, int n2, int n3, int n4)
       (*(uint32_t *)((char *)this + 0x1cc)) = iVar5 + 8;
     }
     this->UpdateSelf(0.0f);
-    this->AddRenderText((char const *)(uintptr_t)(__b_p1), (*(Ogre::ColorQuad *)(uintptr_t)(((uintptr_t)this) + 0x1f8)));
+    this->AddRenderText((char const *)(uintptr_t)(__b_p1), (*(Ogre::ColorQuad *)(uintptr_t)(reinterpret_cast<uintptr_t>(this) + 0x1f8)));
     iVar4 = iStack_30 + -0xc;
     if ((iVar4 != iVar3) && (iVar3 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_30 + -4)),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
       stub_stub_func_0x01871148(iVar4,auStack_34);

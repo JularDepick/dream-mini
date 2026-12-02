@@ -34,10 +34,10 @@ public:
 
   // ---- 原库字段 (32 位布局: 0x00 capacity_, 0x04 buf_, 0x08 cur_, 0x0c allocator_) ----
   // 64 位目标上指针槽变宽, 偏移以 layout32 为准.
-  unsigned int capacity_;      // 0x00 已分配的字节数
-  unsigned char *buf_;         // 0x04 分配块首址
-  unsigned char *cur_;         // 0x08 当前写位置(向下生长)
-  simple_allocator *allocator_;// 0x0c 分配器
+  unsigned int capacity_;      // +0x00 已分配的字节数
+  unsigned char *buf_;         // +0x04 分配块首址
+  unsigned char *cur_;         // +0x08 当前写位置(向下生长)
+  simple_allocator *allocator_;// +0x0c 分配器
 };
 
 }

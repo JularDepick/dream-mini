@@ -25,9 +25,7 @@ public:
   void setViewPointSacleEnable(bool);  // 0x00e52270
   void updateDPIState(Ogre::PostEffectMgr*);  // 0x00e52234
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[1];
-  unsigned char f0001_u8;  // certain
-  unsigned char _pad_0002[2];
+  float f0000_f32;  // +0x00 DPI 缩放, 构造写 0x3f800000(1.0f)
   unsigned char f0004_u8;  // guess
   unsigned char f0005_u8;  // certain
   unsigned char f0006_u8;  // certain
@@ -42,9 +40,7 @@ public:
 #pragma pack(push, 1)
 struct Ogre_ScaleDPIMgr_layout32
 {
-  unsigned char _pad_0000[1];
-  unsigned char f0001_u8;
-  unsigned char _pad_0002[2];
+  float f0000_f32;
   unsigned char f0004_u8;
   unsigned char f0005_u8;
   unsigned char f0006_u8;

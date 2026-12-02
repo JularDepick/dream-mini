@@ -21,7 +21,7 @@ public:
   bool operator==(Guid const&) const;  // 0x00e52cf0
   bool operator!=(Guid const&) const;  // 0x00e52d14
   // ---- fields (offset / type), from struct-extract + 反汇编确认 ----
-  std::vector<unsigned char> mBytes;  // 0x0000 16 字节标识(begin/end/cap 三连)
+  std::vector<unsigned char> mBytes;  // +0x0000 16 字节标识(begin/end/cap 三连)
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

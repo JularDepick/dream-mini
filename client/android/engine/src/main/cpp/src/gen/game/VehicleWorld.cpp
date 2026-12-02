@@ -58,7 +58,7 @@ undefined4 VehicleWorld::getChunk(WCoord const&)
 // ---- getSection @ 00d8eaa4
 undefined4 VehicleWorld::getSection(WCoord const& arg1)
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x63c));
+  return (*(unsigned int *)((char *)(const void *)this + 0x638));
 }
 
 void VehicleWorld::getBlockMaterial(WCoord const&)
@@ -198,7 +198,7 @@ undefined4 VehicleWorld::isGameMakerRunMode()
 // ---- getContainerMgr @ 00d8ecac
 undefined4 VehicleWorld::getContainerMgr()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x61c));
+  return (*(unsigned int *)((char *)(const void *)this + 0x618));
 }
 
 undefined4 VehicleWorld::getActorMgr()
@@ -247,7 +247,7 @@ void VehicleWorld::tick()
 // ---- getRealWorld @ 006dfe1c
 undefined4 VehicleWorld::getRealWorld()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x614));
+  return (*(unsigned int *)((char *)(const void *)this + 0x610));
 }
 
 void VehicleWorld::getBlock(int, int, int)

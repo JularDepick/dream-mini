@@ -28,10 +28,10 @@ public:
   void SetCloseOnDelete(bool value) { close_on_delete_ = value; }
   int file_descriptor() const { return file_; }
   // ---- fields (offset / type), 反编译体逐个锁定 ----
-  int file_;               // 0x04
-  bool close_on_delete_;   // 0x08
-  bool is_closed_;         // 0x09
-  int errno_;              // 0x0c
+  int file_;               // +0x04
+  bool close_on_delete_;   // +0x08
+  bool is_closed_;         // +0x09
+  int errno_;              // +0x0c
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

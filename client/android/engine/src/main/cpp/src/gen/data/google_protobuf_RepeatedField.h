@@ -91,9 +91,9 @@ public:
   // ---- fields ----
   // 原库为 private (加上 repeated_field.h 内的友元); 树内按字段具名直接访问, 与
   // data-9 的 RepeatedPtrFieldBase 保持同一种写法.
-  Element *elements_;  // 0x00 元素数组基址
-  int current_size_;  // 0x04 当前元素个数
-  int total_size_;  // 0x08 数组容量
+  Element *elements_;  // +0x00 元素数组基址
+  int current_size_;  // +0x04 当前元素个数
+  int total_size_;  // +0x08 数组容量
 };
 
 // ---- 析构 @ 0x0165067c (int 实例, 18 字节)

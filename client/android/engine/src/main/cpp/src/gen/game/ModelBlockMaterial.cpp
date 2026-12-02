@@ -22,7 +22,7 @@ int ModelBlockMaterial::getClassName() const
 // ---- getGeomName @ 006c0b60
 int ModelBlockMaterial::getGeomName()
 {
-  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0xb4));
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0xc)) + 0xb4));
 }
 
 undefined4 ModelBlockMaterial::getDefaultGeomName()
@@ -110,7 +110,7 @@ undefined4 ModelBlockMaterial::getCollideAddHeight()
 // ---- getGeomMtl @ 006bf9f4
 undefined4 ModelBlockMaterial::getGeomMtl(BaseSection* arg1, WCoord const& arg2)
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0xa8));
+  return (*(unsigned int *)((char *)(const void *)this + 0xa4));
 }
 
 undefined4 ModelBlockMaterial::newObject()

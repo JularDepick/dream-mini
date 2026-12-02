@@ -13,7 +13,7 @@ ChannelList::~ChannelList()
 // ---- isCollapsableDevice @ 00f573f8
 undefined1 ChannelList::isCollapsableDevice()
 {
-  return (*(unsigned char *)((char *)(const void *)this + 0x8));
+  return (*(unsigned char *)((char *)(const void *)this + 0x4));
 }
 
 undefined4 ChannelList::matchPackage(char const*)

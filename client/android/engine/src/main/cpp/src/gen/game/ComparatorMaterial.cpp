@@ -93,13 +93,13 @@ undefined4 ComparatorMaterial::getDelayTicks(int arg1)
 // ---- getActiveID @ 00da4ba0
 undefined4 ComparatorMaterial::getActiveID()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0xc));
+  return (*(unsigned int *)((char *)(const void *)this + 0x8));
 }
 
 // ---- getIdleID @ 00da4ba4
 undefined4 ComparatorMaterial::getIdleID()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0xc));
+  return (*(unsigned int *)((char *)(const void *)this + 0x8));
 }
 
 // ---- getNumSwitch @ 00da4b8c

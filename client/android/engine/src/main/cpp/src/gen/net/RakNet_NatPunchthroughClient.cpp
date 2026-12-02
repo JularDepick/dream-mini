@@ -10,12 +10,6 @@
 
 namespace {
 
-// 按字节基址取裸地址.
-inline void *raw_at(const void *base, size_t off)
-{
-  return reinterpret_cast<char *>(const_cast<char *>(reinterpret_cast<const char *>(base))) + off;
-}
-
 // 4 字节指针槽 -> 真指针.
 inline void *ptr_slot(const void *base, size_t off)
 {
@@ -76,10 +70,10 @@ RakNet::NatPunchthroughClient::~NatPunchthroughClient()
   __nf<uint32_t>(this, 0x0) = (uint32_t)(1);
   this->Clear();
   if ((__nf<uint32_t>(this, 0x18c) != 0) && (__nf<uint32_t>(this, 0x180) != 0)) {
-    ::free(ptr_slot(this, 0x180));
+    ::free((void *)(uintptr_t)__nf<uint32_t>(this, 0x180));
   }
   if ((__nf<uint32_t>(this, 0x17c) != 0) && (__nf<uint32_t>(this, 0x174) != 0)) {
-    ::free(ptr_slot(this, 0x174));
+    ::free((void *)(uintptr_t)__nf<uint32_t>(this, 0x174));
   }
   return;
 }
@@ -1497,7 +1491,7 @@ void RakNet::NatPunchthroughClient::PushFailure()
   if (packet == 0) {
     return;
   }
-  unsigned char *data = static_cast<unsigned char *>(ptr_slot(packet, 0x30));
+  unsigned char *data = static_cast<unsigned char *>((void *)(uintptr_t)__nf<uint32_t>(packet, 0x30));
   if (data != 0) {
     data[0] = 0x42;
     data[1] = __nf<uint8_t>(this, 0x118);
@@ -1510,7 +1504,7 @@ void RakNet::NatPunchthroughClient::PushFailure()
   __nf<uint32_t>(packet, 0x1c) = __nf<uint32_t>(this, 0x10c);
   __nf<uint16_t>(packet, 0x20) = __nf<uint16_t>(this, 0x110);
   __nf<uint8_t>(packet, 0x35) = 1;
-  RakNet::RakPeerInterface *peer = static_cast<RakNet::RakPeerInterface *>(ptr_slot(this, 0x4));
+  RakNet::RakPeerInterface *peer = static_cast<RakNet::RakPeerInterface *>((void *)(uintptr_t)__nf<uint32_t>(this, 0x4));
   if (peer != 0) {
     peer->PushBackPacket(reinterpret_cast<RakNet::Packet *>(packet), 1);
   }
@@ -1526,7 +1520,7 @@ void RakNet::NatPunchthroughClient::PushSuccess()
   if (packet == 0) {
     return;
   }
-  unsigned char *data = static_cast<unsigned char *>(ptr_slot(packet, 0x30));
+  unsigned char *data = static_cast<unsigned char *>((void *)(uintptr_t)__nf<uint32_t>(packet, 0x30));
   if (data != 0) {
     data[0] = 0x43;
     data[1] = __nf<uint8_t>(this, 0x118);
@@ -1537,7 +1531,7 @@ void RakNet::NatPunchthroughClient::PushSuccess()
   __nf<uint32_t>(packet, 0x1c) = __nf<uint32_t>(this, 0x10c);
   __nf<uint16_t>(packet, 0x20) = __nf<uint16_t>(this, 0x110);
   __nf<uint8_t>(packet, 0x35) = 1;
-  RakNet::RakPeerInterface *peer = static_cast<RakNet::RakPeerInterface *>(ptr_slot(this, 0x4));
+  RakNet::RakPeerInterface *peer = static_cast<RakNet::RakPeerInterface *>((void *)(uintptr_t)__nf<uint32_t>(this, 0x4));
   if (peer != 0) {
     peer->PushBackPacket(reinterpret_cast<RakNet::Packet *>(packet), 1);
   }

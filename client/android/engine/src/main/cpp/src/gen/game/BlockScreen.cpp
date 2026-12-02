@@ -22,7 +22,7 @@ int BlockScreen::getClassName() const
 // ---- getGeomName @ 006de6ec
 int BlockScreen::getGeomName()
 {
-  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0xb0));
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0xc)) + 0xb0));
 }
 
 void BlockScreen::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

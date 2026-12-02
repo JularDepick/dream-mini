@@ -325,7 +325,7 @@ LAB_00d943b6:
     piVar3 = piVar3 + 3;
   } while (piVar3 != piVar7);
 LAB_00d9435e:
-  if ((*(char *)(((uintptr_t)this) + 0xa9) == '\0') || ((*(uint32_t *)((char *)this + 0x8)) != iRam00d94430)) {
+  if ((*(char *)(reinterpret_cast<uintptr_t>(this) + 0xa9) == '\0') || ((*(uint32_t *)((char *)this + 0x8)) != iRam00d94430)) {
     if ((int)uVar6 <= (int)uStack_3c) {
       if (uStack_3c == 0) goto LAB_00d94388;
       goto LAB_00d943c2;

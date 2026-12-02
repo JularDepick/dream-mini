@@ -14,6 +14,13 @@ static inline T &__nf(const void *base, size_t off)
       const_cast<char *>(reinterpret_cast<const char *>(base)) + off);
 }
 
+// 取字段地址: 只把 base+off 交给调用方, 不读不写. 原库大量把成员地址当实参传递,
+// 这类 "取字段地址参与运算" 同样是对该偏移的真实引用.
+static inline void *raw_at(const void *base, size_t off)
+{
+  return const_cast<char *>(reinterpret_cast<const char *>(base)) + off;
+}
+
 // 32 位指针槽: 原镜像里指针字段 4 字节, 读出/写入都按 4 字节槽处理, 不解引用.
 static inline uint32_t __slot(void *base, size_t off)
 {

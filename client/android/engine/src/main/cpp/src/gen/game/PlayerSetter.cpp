@@ -26,13 +26,13 @@ undefined4 PlayerSetter::getBaseItem(int)
 // ---- getCustomFuncState @ 0079e3c4
 bool PlayerSetter::getCustomFuncState(int arg1)
 {
-  return (((*(unsigned int *)((char *)(const void *)this + 0x5c)) & arg1) != 0);
+  return (((*(unsigned int *)((char *)(const void *)this + 0x58)) & arg1) != 0);
 }
 
 // ---- getPermitState @ 0079e3a4
 bool PlayerSetter::getPermitState(int arg1)
 {
-  return (((*(unsigned int *)((char *)(const void *)this + 0x58)) & arg1) != 0);
+  return (((*(unsigned int *)((char *)(const void *)this + 0x54)) & arg1) != 0);
 }
 
 void PlayerSetter::load(FBSave::PlayerSetterData const*)

@@ -69,7 +69,7 @@ UDPConnection::UDPConnection()
   __nf<uint32_t>(this, 0x8) = 0;
   iVar2 = __unres() + 0x864720;
   __unres(((uintptr_t)((uintptr_t)this) + 3),iVar2);
-  __unres(((uintptr_t)((uintptr_t)this) + 4),iVar2,auStack_2c);
+  __unres((uintptr_t)raw_at(this, 0x4),iVar2,auStack_2c);
   iVar2 = __unres();
   __nf<uint16_t>(this, 0x5) = 0;
   __unres(((uintptr_t)((uintptr_t)this) + 6),iVar2 + 0x864746,auStack_2c);
@@ -493,7 +493,7 @@ void UDPConnection::connectionFailed(int n1)
   }
   UDPConnectionHandler *h = handler_of(this);
   if (h != 0) {
-    if (__flag(this, 0x5)) {
+    if ((__nf<uint8_t>(this, 0x5) != 0)) {
       h->onRnHostConnectFailed();
     } else {
       h->onRnClientConnectFailed(n1);
@@ -1452,7 +1452,7 @@ void UDPConnection::setPassword(char const* p1)
   uintptr_t piVar1 = 0;
   uint32_t uVar2 = 0;
   if ((p1 == 0) || (((uint32_t)__unres()) == '\0')) {
-  __unres(((uintptr_t)((uintptr_t)this) + 0xc),0,((uint32_t)__unres()),0,x3);
+  __unres((uintptr_t)raw_at(this, 0xc),0,((uint32_t)__unres()),0,x3);
   piVar1 = (uintptr_t)__nf<uint32_t>(this, 0x90);
   if (piVar1 != 0) {
   __unres();
@@ -1460,7 +1460,7 @@ void UDPConnection::setPassword(char const* p1)
   }
   else {
   uVar2 = __unres(p1);
-  __unres(((uintptr_t)((uintptr_t)this) + 0xc),p1,uVar2);
+  __unres((uintptr_t)raw_at(this, 0xc),p1,uVar2);
   piVar1 = (uintptr_t)__nf<uint32_t>(this, 0x90);
   if (piVar1 != 0) {
   __unres();

@@ -48,11 +48,11 @@ public:
   // ---- 字段 (原库 32 位偏移, 具名) ----
   // 0x00..0x03 是基类 vptr, 由编译器插入 (MessageLite 的 static_assert 已钉住只有 vptr),
   // 原骨架把它当 _pad 又写了一遍, 会让整块后移 4 字节, 这里不再重复占位.
-  google::protobuf::UnknownFieldSet unknown_fields_;  // 0x04 Clear/empty/MergeFrom 的实参
-  unsigned int has_bits_;                             // 0x08 位 0/1 对应 start/end 是否已设
-  mutable int cached_size_;                           // 0x0c ByteSize/SetCachedSize 在 const 函数里写
-  int start_;                                         // 0x10 字段号 1 (WriteInt32 实参)
-  int end_;                                           // 0x14 字段号 2
+  google::protobuf::UnknownFieldSet unknown_fields_;  // +0x04 Clear/empty/MergeFrom 的实参
+  unsigned int has_bits_;                             // +0x08 位 0/1 对应 start/end 是否已设
+  mutable int cached_size_;                           // +0x0c ByteSize/SetCachedSize 在 const 函数里写
+  int start_;                                         // +0x10 字段号 1 (WriteInt32 实参)
+  int end_;                                           // +0x14 字段号 2
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

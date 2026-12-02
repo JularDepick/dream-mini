@@ -10,15 +10,6 @@
 #include "gen/net/RakNet_BitStream.h"
 #include "gen/net/RakNet_RakString.h"
 
-namespace {
-
-// 按字节基址取裸地址.
-inline void *raw_at(const void *base, size_t off)
-{
-  return reinterpret_cast<char *>(const_cast<char *>(reinterpret_cast<const char *>(base))) + off;
-}
-
-} // namespace
 #include "gen/net/RakNet_AddressOrGUID.h"
 #include "gen/net/RakNet_SystemAddress.h"
 #include "gen/net/RakNet_RakNetGUID.h"
@@ -59,7 +50,7 @@ RakNet::RakPeer::RakPeer()
   __nf<uint32_t>(this, 0x2c4) = 0;
   __nf<uint32_t>(this, 0x2c8) = 0;
   __nf<uint32_t>(this, 0x2cc) = 0x4000;
-  __unres(((uintptr_t)((uintptr_t)this) + 720));
+  __unres((uintptr_t)raw_at(this, 0x2d0));
   __nf<uint32_t>(this, 0x2e4) = 0;
   __nf<uint32_t>(this, 0x2d8) = 0;
   __nf<uint32_t>(this, 0x2dc) = 0;
@@ -89,7 +80,7 @@ RakNet::RakPeer::RakPeer()
   __nf<uint32_t>(this, 0x364) = 0;
   __nf<uint32_t>(this, 0x368) = 0;
   __unres(((uintptr_t)((uintptr_t)this) + 884));
-  __unres(((uintptr_t)((uintptr_t)this) + 912));
+  __unres((uintptr_t)raw_at(this, 0x390));
   __unres(((uintptr_t)((uintptr_t)this) + 936));
   __nf<uint32_t>(this, 0x3d0) = 0;
   __nf<uint32_t>(this, 0x3c8) = 0;
@@ -211,7 +202,7 @@ RakNet::RakPeer::~RakPeer()
   if ((__nf<uint32_t>(this, 0x2e4) != 0) && (__nf<uint32_t>(this, 0x2d8) != 0)) {
   __unres();
   }
-  __unres(((uintptr_t)((uintptr_t)this) + 720));
+  __unres((uintptr_t)raw_at(this, 0x2d0));
 // 编译降级: __unres()<__unres()>::__unres(((uintptr_t)((uintptr_t)this) + 700),__unres() + 0x1020b5e,0x5b);
   __unres(((uintptr_t)((uintptr_t)this) + 692));
   if ((__nf<uint32_t>(this, 0x2b0) != 0) && (__nf<uint32_t>(this, 0x2a4) != 0)) {
@@ -278,7 +269,7 @@ undefined4 RakNet::RakPeer::Startup(unsigned int n1, RakNet::SocketDescriptor* p
   if (uVar2 != 0) {
   return 1;
   }
-  piVar6 = ((uintptr_t)((uintptr_t)this) + 912);
+  piVar6 = (uintptr_t)raw_at(this, 0x390);
   if ((((uint32_t)__unres()) == 0 && __nf<uint32_t>(this, 0x394) == 0) && (__unres(((uintptr_t)this)), ((uint32_t)__unres()) == 0 && __nf<uint32_t>(this, 0x394) == 0)) {
   return 10;
   }
@@ -334,7 +325,7 @@ undefined4 RakNet::RakPeer::Startup(unsigned int n1, RakNet::SocketDescriptor* p
   return 7;
   }
   }
-// 编译降级: __unres()<__unres()*>::__unres(((uintptr_t)((uintptr_t)this) + 868),&piStack_5c,__unres() + 0x10201ec,__unres());
+// 编译降级: __unres()<__unres()*>::__unres((uintptr_t)raw_at(this, 0x364),&piStack_5c,__unres() + 0x10201ec,__unres());
   iVar3 = iVar3 + 1;
   psVar12 = psVar12 + 0x1a;
   } while (iVar3 != n3);
@@ -1257,7 +1248,7 @@ int RakNet::RakPeer::Receive()
 if (0) {
   __unres(((uintptr_t)this),((uint32_t)__unres()) + 1,iVar2,0x1b,iVar5,iVar4);
   }
-  __unres(((uintptr_t)this),((uintptr_t)((uintptr_t)this) + 652),iVar2);
+  __unres(((uintptr_t)this),(uintptr_t)raw_at(this, 0x28c),iVar2);
   __unres(((uintptr_t)this),((uintptr_t)((uintptr_t)this) + 664),iVar2);
   if (__nf<uint32_t>(this, 0x290) != 0) {
   uVar3 = 0;
@@ -1443,7 +1434,7 @@ void RakNet::RakPeer::CloseConnection(RakNet::AddressOrGUID n1, bool b2, unsigne
   // 未还原: *(undefined1 *)((int)puVar3 + 0x35) = 1;
   puStack_4c = puVar3;
   __unres(((uintptr_t)((uintptr_t)this) + 1248));
-// 编译降级: __unres()<__unres()*>::__unres(((uintptr_t)((uintptr_t)this) + 1256),&puStack_4c,__unres() + 0x101fec0,__unres());
+// 编译降级: __unres()<__unres()*>::__unres((uintptr_t)raw_at(this, 0x4e8),&puStack_4c,__unres() + 0x101fec0,__unres());
   __unres(((uintptr_t)((uintptr_t)this) + 1248));
   }
   }
@@ -2020,7 +2011,7 @@ void RakNet::RakPeer::Ping(char const* p1, unsigned short n2, bool b3, unsigned 
   }
   __unres(((uintptr_t)aiStack_13c),__unres() + 0x1019d4a,0x10);
   if (((uint32_t)__unres()) == (uintptr_t)(__unres() + 0x1019d5c)) {
-  __unres(&uStack_160,((uintptr_t)((uintptr_t)this) + 912),0x10);
+  __unres(&uStack_160,(uintptr_t)raw_at(this, 0x390),0x10);
   }
   else {
   __unres();
@@ -2997,7 +2988,7 @@ void RakNet::RakPeer::AttachPlugin(RakNet::PluginInterface2* p1)
   if (((uint32_t)__unres()) != pcVar1) {
   __unres();
   }
-// 编译降级: __unres()<__unres()*>::__unres(((uintptr_t)((uintptr_t)this) + 652),&piStack_14,__unres() + 0x101ad28,__unres(),pcVar1);
+// 编译降级: __unres()<__unres()*>::__unres((uintptr_t)raw_at(this, 0x28c),&piStack_14,__unres() + 0x101ad28,__unres(),pcVar1);
   return;
 }
 
@@ -3113,12 +3104,12 @@ void RakNet::RakPeer::PushBackPacket(RakNet::Packet* p1, bool b2)
   iVar7 = ((uintptr_t)((uintptr_t)this) + 1248);
   __unres(iVar7);
   if (b2 == 0) {
-// 编译降级: __unres()<__unres()*>::__unres(((uintptr_t)((uintptr_t)this) + 1256),apuStack_2c,__unres() + 0x101b006,__unres());
+// 编译降级: __unres()<__unres()*>::__unres((uintptr_t)raw_at(this, 0x4e8),apuStack_2c,__unres() + 0x101b006,__unres());
   LAB_0101b00a:
   __unres(iVar7);
   }
   else {
-// 编译降级: __unres()<__unres()*>::__unres(((uintptr_t)((uintptr_t)this) + 1256),apuStack_2c,__unres() + 0x101af90,__unres());
+// 编译降级: __unres()<__unres()*>::__unres((uintptr_t)raw_at(this, 0x4e8),apuStack_2c,__unres() + 0x101af90,__unres());
   uVar6 = __nf<uint32_t>(this, 0x4ec);
   uVar8 = __nf<uint32_t>(this, 0x4f0);
   if (uVar8 < uVar6) {
@@ -3168,9 +3159,9 @@ void RakNet::RakPeer::ChangeSystemAddress(RakNet::RakNetGUID n1, RakNet::SystemA
   int32_t iVar2 = 0;
   uintptr_t UNRECOVERED_JUMPTABLE = 0;
   int32_t iStack_1c = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 720));
+  __unres((uintptr_t)raw_at(this, 0x2d0));
 // 编译降级: iVar1 = __unres()<__unres()>::__unres(((uintptr_t)((uintptr_t)this) + 700),__unres() + 0x101eca6,__unres());
-  __unres(((uintptr_t)((uintptr_t)this) + 720));
+  __unres((uintptr_t)raw_at(this, 0x2d0));
   iVar2 = 0x20;
   if (iVar1 != 0) {
   iVar2 = iVar1 + 0x20;
@@ -3229,9 +3220,9 @@ void RakNet::RakPeer::GetSocket(RakNet::SystemAddress n1)
 // 编译降级: uStack_c = n1;
   uStack_8 = x2;
   uStack_4 = x3;
-  __unres(((uintptr_t)((uintptr_t)this) + 720));
+  __unres((uintptr_t)raw_at(this, 0x2d0));
 // 编译降级: iVar1 = __unres()<__unres()>::__unres(((uintptr_t)((uintptr_t)this) + 700),__unres() + 0x101f1da,__unres());
-  __unres(((uintptr_t)((uintptr_t)this) + 720));
+  __unres((uintptr_t)raw_at(this, 0x2d0));
   iVar7 = 0x20;
   if (iVar1 != 0) {
   iVar7 = iVar1 + 0x20;
@@ -3317,9 +3308,9 @@ void RakNet::RakPeer::GetSockets(_cg_tmpl_DataStructures_List_RakNet_RakNetSocke
   int32_t iVar7 = 0;
   int32_t aiStack_24[4];
   __unres(p1);
-  __unres(((uintptr_t)((uintptr_t)this) + 720));
+  __unres((uintptr_t)raw_at(this, 0x2d0));
 // 编译降级: iVar3 = __unres()<__unres()>::__unres(((uintptr_t)((uintptr_t)this) + 700),__unres() + 0x101f3b6,__unres());
-  __unres(((uintptr_t)((uintptr_t)this) + 720));
+  __unres((uintptr_t)raw_at(this, 0x2d0));
   iVar7 = 0x20;
   if (iVar3 != 0) {
   iVar7 = iVar3 + 0x20;
@@ -3396,11 +3387,11 @@ void RakNet::RakPeer::WriteOutOfBandHeader(RakNet::BitStream* p1)
   __unres(p1,((uintptr_t)auStack_18),8,1);
   iVar1 = __unres();
   if (iVar1 == 0) {
-  __unres(((uintptr_t)((uintptr_t)this) + 912),((uintptr_t)auStack_18),8);
+  __unres((uintptr_t)raw_at(this, 0x390),((uintptr_t)auStack_18),8);
   __unres(p1,((uintptr_t)auStack_18),0x40,1);
   }
   else {
-  __unres(p1,((uintptr_t)((uintptr_t)this) + 912),0x40,1);
+  __unres(p1,(uintptr_t)raw_at(this, 0x390),0x40,1);
   }
   __unres(p1,__unres() + 0x1017f6a,0x10);
   return;
@@ -4009,9 +4000,9 @@ void RakNet::RakPeer::RunUpdateCycle(RakNet::BitStream& p1)
   __unres(((uintptr_t)((uintptr_t)this) + 844));
   }
   }
-  __unres(((uintptr_t)((uintptr_t)this) + 720));
+  __unres((uintptr_t)raw_at(this, 0x2d0));
 // 编译降级: __unres()<__unres()>::__unres(((uintptr_t)((uintptr_t)this) + 700),puVar27,__unres() + 0x1020fc2,__unres());
-  __unres(((uintptr_t)((uintptr_t)this) + 720));
+  __unres((uintptr_t)raw_at(this, 0x2d0));
   if (__nf<uint32_t>(this, 0x2dc) == __nf<uint32_t>(this, 0x2e0)) {
   __unres();
   }
@@ -4416,7 +4407,7 @@ if (0) {
   // 未还原: *(undefined4 *)(iVar18 + 0x18) = uVar21;
   // 未还原: *(undefined4 *)(iVar18 + 0x1c) = uVar29;
   __unres(((uintptr_t)((uintptr_t)this) + 1248));
-// 编译降级: __unres()<__unres()*>::__unres(((uintptr_t)((uintptr_t)this) + 1256),((uintptr_t)&uStack0000006c + iVar15),__unres() + 0x1021a7c, __unres());
+// 编译降级: __unres()<__unres()*>::__unres((uintptr_t)raw_at(this, 0x4e8),((uintptr_t)&uStack0000006c + iVar15),__unres() + 0x1021a7c, __unres());
   __unres(((uintptr_t)((uintptr_t)this) + 1248));
   LAB_01021b12:
   __unres((int)__reg_00000054 + iVar15 + 0x21c);
@@ -4490,7 +4481,7 @@ if (0) {
   // 未还原: *(undefined4 *)(iVar18 + 0x18) = uVar21;
   // 未还原: *(undefined4 *)(iVar18 + 0x1c) = uVar29;
   __unres(((uintptr_t)((uintptr_t)this) + 1248));
-// 编译降级: __unres()<__unres()*>::__unres(((uintptr_t)((uintptr_t)this) + 1256),((uintptr_t)&uStack00000070 + iVar15),iVar33,__unres());
+// 编译降级: __unres()<__unres()*>::__unres((uintptr_t)raw_at(this, 0x4e8),((uintptr_t)&uStack00000070 + iVar15),iVar33,__unres());
   __unres(((uintptr_t)((uintptr_t)this) + 1248));
   pcVar22 = pcVar37 + __unres();
   // 未还原: pcVar22[0] = '\x02';
@@ -4544,7 +4535,7 @@ if (0) {
   // 未还原: *(undefined4 *)(iVar18 + 0x18) = uVar21;
   // 未还原: *(undefined4 *)(iVar18 + 0x1c) = uVar29;
   __unres(((uintptr_t)((uintptr_t)this) + 1248));
-// 编译降级: __unres()<__unres()*>::__unres(((uintptr_t)((uintptr_t)this) + 1256),((uintptr_t)&uStack00000078 + iVar15),iVar33,__unres());
+// 编译降级: __unres()<__unres()*>::__unres((uintptr_t)raw_at(this, 0x4e8),((uintptr_t)&uStack00000078 + iVar15),iVar33,__unres());
   __unres(((uintptr_t)((uintptr_t)this) + 1248));
   }
   else {
@@ -4581,7 +4572,7 @@ if (0) {
   // 未还原: *(undefined2 *)(iVar18 + 0x12) = uVar3;
   // 未还原: *(undefined2 *)(iVar18 + 0x20) = uVar3;
   __unres(((uintptr_t)((uintptr_t)this) + 1248));
-// 编译降级: __unres()<__unres()*>::__unres(((uintptr_t)((uintptr_t)this) + 1256),((uintptr_t)&uStack00000068 + iVar15),__unres() + 0x1021cfe,__unres()) ;
+// 编译降级: __unres()<__unres()*>::__unres((uintptr_t)raw_at(this, 0x4e8),((uintptr_t)&uStack00000068 + iVar15),__unres() + 0x1021cfe,__unres()) ;
   __unres(((uintptr_t)((uintptr_t)this) + 1248));
   }
   __unres((int)__reg_00000054 + iVar15 + 0x21c);
@@ -5080,7 +5071,7 @@ void RakNet::RakPeer::ClearBufferedCommands()
   int32_t iVar8 = 0;
   int32_t iVar9 = 0;
   iVar6 = ((uintptr_t)((uintptr_t)this) + 744);
-  iVar8 = ((uintptr_t)((uintptr_t)this) + 720);
+  iVar8 = (uintptr_t)raw_at(this, 0x2d0);
   iVar9 = ((uintptr_t)((uintptr_t)this) + 700);
   while( true ) {
   __unres(iVar6);
@@ -5368,9 +5359,9 @@ void RakNet::RakPeer::CloseConnectionInternal(RakNet::AddressOrGUID const& p1, b
   }
   if (b2 == 0) {
   if (b3 == 0) {
-  __unres(((uintptr_t)((uintptr_t)this) + 720));
+  __unres((uintptr_t)raw_at(this, 0x2d0));
 // 编译降级: iVar2 = __unres()<__unres()>::__unres(((uintptr_t)((uintptr_t)this) + 700),__unres() + 0x101fcda,__unres());
-  __unres(((uintptr_t)((uintptr_t)this) + 720));
+  __unres((uintptr_t)raw_at(this, 0x2d0));
   iVar5 = 0x20;
   if (iVar2 != 0) {
   iVar5 = iVar2 + 0x20;
@@ -5431,7 +5422,7 @@ void RakNet::RakPeer::DerefAllSockets()
   uVar2 = uVar2 + 1;
   } while (uVar2 < __nf<uint32_t>(this, 0x368));
   }
-  __unres(((uintptr_t)((uintptr_t)this) + 868));
+  __unres((uintptr_t)raw_at(this, 0x364));
   return;
 }
 
@@ -5966,7 +5957,7 @@ void RakNet::RakPeer::GetSystemIndexFromGuid(RakNet::RakNetGUID n1)
   uStack_8 = x2;
   uStack_4 = x3;
   iVar1 = __unres(&uStack_8,__unres() + 0x10180ac,x2,x3,x3) ;
-  if ((iVar1 == 0) && (iVar1 = __unres(&uStack_8,((uintptr_t)((uintptr_t)this) + 912)), iVar1 == 0)) {
+  if ((iVar1 == 0) && (iVar1 = __unres(&uStack_8,(uintptr_t)raw_at(this, 0x390)), iVar1 == 0)) {
   uVar3 = (uint)x4;
   if (uVar3 == __unres()) {
   LAB_01018126:
@@ -6042,7 +6033,7 @@ int RakNet::RakPeer::IsLoopbackAddress(RakNet::AddressOrGUID const& p1, bool b2)
   }
   }
   else {
-  iVar1 = __unres(p1,((uintptr_t)((uintptr_t)this) + 912));
+  iVar1 = __unres(p1,(uintptr_t)raw_at(this, 0x390));
   }
   return iVar1;
 }
@@ -6571,7 +6562,7 @@ void RakNet::RakPeer::SendBuffered(char const* p1, unsigned int n2, PacketPriori
   uint32_t uVar4 = 0;
   int32_t iVar5 = 0;
   uintptr_t apiStack_2c = 0;
-  iVar5 = ((uintptr_t)((uintptr_t)this) + 720);
+  iVar5 = (uintptr_t)raw_at(this, 0x2d0);
   __unres(iVar5,p1,n4);
 // 编译降级: piVar1 = (uintptr_t)__unres()<__unres()>::__unres(((uintptr_t)((uintptr_t)this) + 700),__unres() + 0x101f63c,__unres());
   __unres(iVar5);
@@ -6661,10 +6652,10 @@ void RakNet::RakPeer::SendBufferedList(char const** p1, int const* p2, int n3, P
   // 未还原: (*(code *)**(undefined4 **)(iRam0101eee8 + 0x101eeb6)) (iVar1,iRam0101eeec + 0x101eeba,uRam0101eef0);
   }
   else {
-  __unres(((uintptr_t)((uintptr_t)this) + 720));
+  __unres((uintptr_t)raw_at(this, 0x2d0));
 // 编译降级: piVar2 = (uintptr_t)__unres()<__unres()>::
   __unres(((uintptr_t)((uintptr_t)this) + 700),__unres() + 0x101edea,__unres());
-  __unres(((uintptr_t)((uintptr_t)this) + 720));
+  __unres((uintptr_t)raw_at(this, 0x2d0));
   piVar5 = (uintptr_t)0x20;
   if (piVar2 != 0) {
   piVar5 = piVar2 + 8;

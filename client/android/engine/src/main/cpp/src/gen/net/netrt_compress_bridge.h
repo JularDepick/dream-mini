@@ -1,7 +1,9 @@
 // NET 下一批: BitStream 压缩链路桥接 (NEW 文件, 不修改任何既有成果).
 // 背景: 骨架 RakNet_BitStream.cpp 里 WriteCompressed / ReadBits / ReadCompressed /
-// AddBitsAndReallocate / IsNetworkOrderInternal / ReverseBytes 的函数体仍是 __unres 占位,
-// 本桥按 temp/trials/decompile-all/out/RakNet__BitStream.c 的完整可读函数体补齐真实实现.
+// AddBitsAndReallocate / IsNetworkOrderInternal / ReverseBytes 的函数体曾是 __unres 占位,
+// 本桥按 temp/trials/decompile-all/out/RakNet__BitStream.c 的完整可读函数体补齐.
+// 其中 AddBitsAndReallocate / WriteBits / ReadBits / ReadCompressed 已回填到
+// RakNet::BitStream 的成员函数体, 本桥同名函数只做转发.
 //
 // 存储 ABI 口径 (32 位槽 vs 64 位原生指针):
 //   BitStream 对象由本仓库头文件按宿主 ABI 编译, data 槽 (f000c_ptr) 在 32 位下是

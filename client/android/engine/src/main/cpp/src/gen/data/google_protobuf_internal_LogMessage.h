@@ -39,10 +39,10 @@ public:
   LogMessage &operator<<(unsigned long value);           // 0x0163ff40 (76 字节)
   LogMessage &operator<<(double value);                 // 0x0163ff8c (80 字节)
 
-  google::protobuf::LogLevel level_;  // 0x00 日志级别 (0 信息 / 1 警告 / 2 错误 / 3 致命)
-  char const *filename_;              // 0x04 源文件路径
-  int line_;                          // 0x08 行号
-  std::string message_;               // 0x0c 已拼装的消息正文
+  google::protobuf::LogLevel level_;  // +0x00 日志级别 (0 信息 / 1 警告 / 2 错误 / 3 致命)
+  char const *filename_;              // +0x04 源文件路径
+  int line_;                          // +0x08 行号
+  std::string message_;               // +0x0c 已拼装的消息正文
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

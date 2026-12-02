@@ -535,12 +535,12 @@ undefined4 UIActorBodyMgr::GetAvatarIconDescBySaveId(char const* p1)
   int iStack_14;
 
   stub_stub_func_0x018722e4(&iStack_14,__b_p1,auStack_1c);
-  iVar1 = stub_stub_func_0x007343c8(((uintptr_t)this) + 0x1a0,&iStack_14);
+  iVar1 = stub_stub_func_0x007343c8(reinterpret_cast<uintptr_t>(this) + 0x1a0,&iStack_14);
   if ((iStack_14 + -0xc != *(int *)(iRam00a7a428 + 0xa7a3f8)) &&
      (iVar3 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_14 + -4)),-1,__ATOMIC_SEQ_CST), iVar3 < 1)) {
     stub_stub_func_0x01871148(iStack_14 + -0xc,auStack_18);
   }
-  if (iVar1 == ((uintptr_t)this) + 0x1a4) {
+  if (iVar1 == reinterpret_cast<uintptr_t>(this) + 0x1a4) {
     uVar2 = 0;
   }
   else {
@@ -1437,15 +1437,15 @@ undefined4 UIActorBodyMgr::getExampleFCMBody(_cg_tmpl_std_basic_string_char_std_
   int aiStack_24 [2];
 
   if (b2 == 0) {
-    iVar1 = stub_stub_func_0x00a7a34c(((uintptr_t)this) + 0xec);
-    if (iVar1 == ((uintptr_t)this) + 0xf0) goto LAB_00a7c934;
+    iVar1 = stub_stub_func_0x00a7a34c(reinterpret_cast<uintptr_t>(this) + 0xec);
+    if (iVar1 == reinterpret_cast<uintptr_t>(this) + 0xf0) goto LAB_00a7c934;
     iVar4 = this->findCurrentShow((ActorBody *)(uintptr_t)(*(uint32_t *)(iVar1 + 0x14)));
     if (iVar4 != 0) goto LAB_00a7c906;
   }
   else {
     (*(uint32_t *)((char *)this + 0x150)) = (*(uint32_t *)((char *)this + 0x14c));
-    iVar1 = stub_stub_func_0x00a7a34c(((uintptr_t)this) + 0xec);
-    if (iVar1 == ((uintptr_t)this) + 0xf0) {
+    iVar1 = stub_stub_func_0x00a7a34c(reinterpret_cast<uintptr_t>(this) + 0xec);
+    if (iVar1 == reinterpret_cast<uintptr_t>(this) + 0xf0) {
 LAB_00a7c934:
       uVar2 = (uintptr_t)::operator new(0x31c);
       (::new ((void *)(uVar2)) ActorBody());
@@ -1456,7 +1456,7 @@ LAB_00a7c934:
          (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_24[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
         stub_stub_func_0x01871148(aiStack_24[0] + -0xc,auStack_2c);
       }
-      puVar3 = (uint32_t *)stub_stub_func_0x00a7c5c8(((uintptr_t)this) + 0xec,__b_o1);
+      puVar3 = (uint32_t *)stub_stub_func_0x00a7c5c8(reinterpret_cast<uintptr_t>(this) + 0xec,__b_o1);
       *puVar3 = uStack_28;
       reinterpret_cast<ActorBody *>(uStack_28)->setIsInUI(1);
       if ((b2 == 0) && (iVar1 = this->findCurrentShow((ActorBody *)(uintptr_t)(uStack_28)), iVar1 != 0)) {
@@ -1464,7 +1464,7 @@ LAB_00a7c934:
       }
       puVar3 = ui01_ptr<uint32_t *>((*(uint32_t *)((char *)this + 0x150)));
       if (puVar3 == ui01_ptr<uint32_t *>((*(uint32_t *)((char *)this + 0x154)))) {
-        stub_stub_func_0x00a79ce4(((uintptr_t)this) + 0x14c,&uStack_28);
+        stub_stub_func_0x00a79ce4(reinterpret_cast<uintptr_t>(this) + 0x14c,&uStack_28);
         return (undefined4)(uStack_28);
       }
       iVar1 = 0;
@@ -1478,7 +1478,7 @@ LAB_00a7c934:
   }
   puVar3 = ui01_ptr<uint32_t *>((*(uint32_t *)((char *)this + 0x150)));
   if (puVar3 == ui01_ptr<uint32_t *>((*(uint32_t *)((char *)this + 0x154)))) {
-    stub_stub_func_0x00a79ce4(((uintptr_t)this) + 0x14c,iVar1 + 0x14);
+    stub_stub_func_0x00a79ce4(reinterpret_cast<uintptr_t>(this) + 0x14c,iVar1 + 0x14);
   }
   else {
     iVar4 = 0;
@@ -1504,15 +1504,15 @@ undefined4 UIActorBodyMgr::getHorseBody(int n1, bool b2)
 
   auStack_2c[0] = n1;
   if (b2 == 0) {
-    iVar1 = stub_stub_func_0x00a79cb0(((uintptr_t)this) + 0x74,auStack_2c);
-    if (iVar1 == ((uintptr_t)this) + 0x78) goto LAB_00a7ab28;
+    iVar1 = stub_stub_func_0x00a79cb0(reinterpret_cast<uintptr_t>(this) + 0x74,auStack_2c);
+    if (iVar1 == reinterpret_cast<uintptr_t>(this) + 0x78) goto LAB_00a7ab28;
     iVar4 = this->findCurrentShow((ActorBody *)(uintptr_t)(*(uint32_t *)(iVar1 + 0x14)));
     if (iVar4 != 0) goto LAB_00a7aaf6;
   }
   else {
     (*(uint32_t *)((char *)this + 0x150)) = (*(uint32_t *)((char *)this + 0x14c));
-    iVar1 = stub_stub_func_0x00a79cb0(((uintptr_t)this) + 0x74,auStack_2c);
-    if (iVar1 == ((uintptr_t)this) + 0x78) {
+    iVar1 = stub_stub_func_0x00a79cb0(reinterpret_cast<uintptr_t>(this) + 0x74,auStack_2c);
+    if (iVar1 == reinterpret_cast<uintptr_t>(this) + 0x78) {
 LAB_00a7ab28:
       uVar2 = (uintptr_t)::operator new(0x31c);
       (::new ((void *)(uVar2)) ActorBody());
@@ -1526,13 +1526,13 @@ LAB_00a7ab28:
       }
       reinterpret_cast<ClientMob *>(auStack_24[0])->initMobBody((ActorBody *)(uintptr_t)(uVar2), 0, 0);
       reinterpret_cast<ActorBody *>(auStack_24[0])->showSaddle(*(uint32_t *)(iVar1 + 0x3c));
-      puVar3 = (uint32_t *)stub_stub_func_0x00a7a8bc(((uintptr_t)this) + 0x74,auStack_2c);
+      puVar3 = (uint32_t *)stub_stub_func_0x00a7a8bc(reinterpret_cast<uintptr_t>(this) + 0x74,auStack_2c);
       *puVar3 = auStack_24[0];
       reinterpret_cast<ActorBody *>(auStack_24[0])->setIsInUI(1);
       if ((b2 != 0) || (iVar1 = this->findCurrentShow((ActorBody *)(uintptr_t)(auStack_24[0])), iVar1 == 0)) {
         puVar3 = ui01_ptr<uint32_t *>((*(uint32_t *)((char *)this + 0x150)));
         if (puVar3 == ui01_ptr<uint32_t *>((*(uint32_t *)((char *)this + 0x154)))) {
-          stub_stub_func_0x00a79ce4(((uintptr_t)this) + 0x14c,auStack_24);
+          stub_stub_func_0x00a79ce4(reinterpret_cast<uintptr_t>(this) + 0x14c,auStack_24);
         }
         else {
           iVar1 = 0;
@@ -1543,13 +1543,13 @@ LAB_00a7ab28:
           (*(int32_t *)((char *)this + 0x150)) = iVar1 + 4;
         }
       }
-      puVar3 = (uint32_t *)stub_stub_func_0x00a7a8bc(((uintptr_t)this) + 0x74,auStack_2c);
+      puVar3 = (uint32_t *)stub_stub_func_0x00a7a8bc(reinterpret_cast<uintptr_t>(this) + 0x74,auStack_2c);
       return (undefined4)(*puVar3);
     }
   }
   puVar3 = ui01_ptr<uint32_t *>((*(uint32_t *)((char *)this + 0x150)));
   if (puVar3 == ui01_ptr<uint32_t *>((*(uint32_t *)((char *)this + 0x154)))) {
-    stub_stub_func_0x00a79ce4(((uintptr_t)this) + 0x14c,iVar1 + 0x14);
+    stub_stub_func_0x00a79ce4(reinterpret_cast<uintptr_t>(this) + 0x14c,iVar1 + 0x14);
   }
   else {
     iVar4 = 0;
@@ -1659,28 +1659,28 @@ undefined4 UIActorBodyMgr::getPlantBody(int n1, bool b2)
 
   auStack_124[0] = n1;
   if (b2 == 0) {
-    iVar1 = stub_stub_func_0x00a79cb0(((uintptr_t)this) + 0x8c,auStack_124);
-    if (iVar1 == ((uintptr_t)this) + 0x90) goto LAB_00a7ac6a;
+    iVar1 = stub_stub_func_0x00a79cb0(reinterpret_cast<uintptr_t>(this) + 0x8c,auStack_124);
+    if (iVar1 == reinterpret_cast<uintptr_t>(this) + 0x90) goto LAB_00a7ac6a;
     iVar4 = this->findCurrentShow((ActorBody *)(uintptr_t)(*(uint32_t *)(iVar1 + 0x14)));
     if (iVar4 != 0) goto LAB_00a7ac3a;
   }
   else {
     (*(uint32_t *)((char *)this + 0x150)) = (*(uint32_t *)((char *)this + 0x14c));
-    iVar1 = stub_stub_func_0x00a79cb0(((uintptr_t)this) + 0x8c,auStack_124);
-    if (iVar1 == ((uintptr_t)this) + 0x90) {
+    iVar1 = stub_stub_func_0x00a79cb0(reinterpret_cast<uintptr_t>(this) + 0x8c,auStack_124);
+    if (iVar1 == reinterpret_cast<uintptr_t>(this) + 0x90) {
 LAB_00a7ac6a:
       uVar2 = (uintptr_t)::operator new(0x31c);
       (::new ((void *)(uVar2)) ActorBody());
       uStack_11c = uVar2;
       stub_stub_func_0x00642448(auStack_118,iRam00a7ad0c + 0xa7ac84,auStack_124[0]);
       reinterpret_cast<ActorBody *>(uStack_11c)->initMonster((char const *)(uintptr_t)(auStack_118), 0x3f800000, 0, 0, 0, 0);
-      puVar3 = (uint32_t *)stub_stub_func_0x00a7a8bc(((uintptr_t)this) + 0x8c,auStack_124);
+      puVar3 = (uint32_t *)stub_stub_func_0x00a7a8bc(reinterpret_cast<uintptr_t>(this) + 0x8c,auStack_124);
       *puVar3 = uStack_11c;
       reinterpret_cast<ActorBody *>(uStack_11c)->setIsInUI(1);
       if ((b2 != 0) || (iVar1 = this->findCurrentShow((ActorBody *)(uintptr_t)(uStack_11c)), iVar1 == 0)) {
         puVar3 = ui01_ptr<uint32_t *>((*(uint32_t *)((char *)this + 0x150)));
         if (puVar3 == ui01_ptr<uint32_t *>((*(uint32_t *)((char *)this + 0x154)))) {
-          stub_stub_func_0x00a79ce4(((uintptr_t)this) + 0x14c,&uStack_11c);
+          stub_stub_func_0x00a79ce4(reinterpret_cast<uintptr_t>(this) + 0x14c,&uStack_11c);
         }
         else {
           iVar1 = 0;
@@ -1691,13 +1691,13 @@ LAB_00a7ac6a:
           (*(int32_t *)((char *)this + 0x150)) = iVar1 + 4;
         }
       }
-      puVar3 = (uint32_t *)stub_stub_func_0x00a7a8bc(((uintptr_t)this) + 0x8c,auStack_124);
+      puVar3 = (uint32_t *)stub_stub_func_0x00a7a8bc(reinterpret_cast<uintptr_t>(this) + 0x8c,auStack_124);
       return (undefined4)(*puVar3);
     }
   }
   puVar3 = ui01_ptr<uint32_t *>((*(uint32_t *)((char *)this + 0x150)));
   if (puVar3 == ui01_ptr<uint32_t *>((*(uint32_t *)((char *)this + 0x154)))) {
-    stub_stub_func_0x00a79ce4(((uintptr_t)this) + 0x14c,iVar1 + 0x14);
+    stub_stub_func_0x00a79ce4(reinterpret_cast<uintptr_t>(this) + 0x14c,iVar1 + 0x14);
   }
   else {
     iVar4 = 0;
@@ -1850,15 +1850,15 @@ undefined4 UIActorBodyMgr::getRoleBody(int n1, bool b2)
     auStack_124[0] = 0;
   }
   if (b2 == 0) {
-    iVar1 = stub_stub_func_0x00a79cb0(((uintptr_t)this) + 0xc,auStack_124);
-    if (iVar1 == ((uintptr_t)this) + 0x10) goto LAB_00a7a9f0;
+    iVar1 = stub_stub_func_0x00a79cb0(reinterpret_cast<uintptr_t>(this) + 0xc,auStack_124);
+    if (iVar1 == reinterpret_cast<uintptr_t>(this) + 0x10) goto LAB_00a7a9f0;
     iVar4 = this->findCurrentShow((ActorBody *)(uintptr_t)(*(uint32_t *)(iVar1 + 0x14)));
     if (iVar4 != 0) goto LAB_00a7a9c0;
   }
   else {
     (*(uint32_t *)((char *)this + 0x150)) = (*(uint32_t *)((char *)this + 0x14c));
-    iVar1 = stub_stub_func_0x00a79cb0(((uintptr_t)this) + 0xc,auStack_124);
-    if (iVar1 == ((uintptr_t)this) + 0x10) {
+    iVar1 = stub_stub_func_0x00a79cb0(reinterpret_cast<uintptr_t>(this) + 0xc,auStack_124);
+    if (iVar1 == reinterpret_cast<uintptr_t>(this) + 0x10) {
 LAB_00a7a9f0:
       uVar2 = (uintptr_t)::operator new(0x31c);
       (::new ((void *)(uVar2)) ActorBody());
@@ -1866,12 +1866,12 @@ LAB_00a7a9f0:
       stub_stub_func_0x00642448(auStack_118,iRam00a7aa9c + 0xa7aa14,auStack_124[0] + iRam00a7aa98);
       reinterpret_cast<ActorBody *>(uStack_11c)->initMonster((char const *)(uintptr_t)(auStack_118), 0x3f800000, 0, 0, 0, 0);
       reinterpret_cast<ActorBody *>(uStack_11c)->setIsInUI(1);
-      puVar3 = (uint32_t *)stub_stub_func_0x00a7a8bc(((uintptr_t)this) + 0xc,auStack_124);
+      puVar3 = (uint32_t *)stub_stub_func_0x00a7a8bc(reinterpret_cast<uintptr_t>(this) + 0xc,auStack_124);
       *puVar3 = uStack_11c;
       if ((b2 != 0) || (iVar1 = this->findCurrentShow((ActorBody *)(uintptr_t)(uStack_11c)), iVar1 == 0)) {
         puVar3 = ui01_ptr<uint32_t *>((*(uint32_t *)((char *)this + 0x150)));
         if (puVar3 == ui01_ptr<uint32_t *>((*(uint32_t *)((char *)this + 0x154)))) {
-          stub_stub_func_0x00a79ce4(((uintptr_t)this) + 0x14c,&uStack_11c);
+          stub_stub_func_0x00a79ce4(reinterpret_cast<uintptr_t>(this) + 0x14c,&uStack_11c);
         }
         else {
           iVar1 = 0;
@@ -1882,13 +1882,13 @@ LAB_00a7a9f0:
           (*(int32_t *)((char *)this + 0x150)) = iVar1 + 4;
         }
       }
-      puVar3 = (uint32_t *)stub_stub_func_0x00a7a8bc(((uintptr_t)this) + 0xc,auStack_124);
+      puVar3 = (uint32_t *)stub_stub_func_0x00a7a8bc(reinterpret_cast<uintptr_t>(this) + 0xc,auStack_124);
       return (undefined4)(*puVar3);
     }
   }
   puVar3 = ui01_ptr<uint32_t *>((*(uint32_t *)((char *)this + 0x150)));
   if (puVar3 == ui01_ptr<uint32_t *>((*(uint32_t *)((char *)this + 0x154)))) {
-    stub_stub_func_0x00a79ce4(((uintptr_t)this) + 0x14c,iVar1 + 0x14);
+    stub_stub_func_0x00a79ce4(reinterpret_cast<uintptr_t>(this) + 0x14c,iVar1 + 0x14);
   }
   else {
     iVar4 = 0;
@@ -1997,12 +1997,12 @@ int UIActorBodyMgr::getSkinBodyIcon(int n1)
   uint8_t auStack_118 [260];
 
   uStack_124 = n1;
-  iVar1 = stub_stub_func_0x00a7a0a4(((uintptr_t)this) + 0x24,&uStack_124);
-  if (((uintptr_t)this) + 0x28 == iVar1) {
+  iVar1 = stub_stub_func_0x00a7a0a4(reinterpret_cast<uintptr_t>(this) + 0x24,&uStack_124);
+  if (reinterpret_cast<uintptr_t>(this) + 0x28 == iVar1) {
     this->getSkinBody(uStack_124, 0);
   }
-  iVar1 = stub_stub_func_0x00a7a0a4(((uintptr_t)this) + 0x24,&uStack_124);
-  if (((uintptr_t)this) + 0x28 == iVar1) {
+  iVar1 = stub_stub_func_0x00a7a0a4(reinterpret_cast<uintptr_t>(this) + 0x24,&uStack_124);
+  if (reinterpret_cast<uintptr_t>(this) + 0x28 == iVar1) {
     iVar2 = 0;
   }
   else {
@@ -3650,13 +3650,13 @@ void UIActorBodyMgr::releaseAvatarHeadBySaveId(char const* p1)
   int aiStack_24 [2];
 
   stub_stub_func_0x018722e4(aiStack_24,__b_p1,auStack_2c);
-  iVar1 = stub_stub_func_0x007343c8(((uintptr_t)this) + 0x1b8,aiStack_24);
+  iVar1 = stub_stub_func_0x007343c8(reinterpret_cast<uintptr_t>(this) + 0x1b8,aiStack_24);
   iVar4 = *(int *)(iRam00a7a5b0 + 0xa7a526);
   if ((aiStack_24[0] + -0xc != iVar4) &&
      (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_24[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
     stub_stub_func_0x01871148(aiStack_24[0] + -0xc,auStack_28);
   }
-  if (((uintptr_t)this) + 0x1bc != iVar1) {
+  if (reinterpret_cast<uintptr_t>(this) + 0x1bc != iVar1) {
     iVar2 = *(int *)(iVar1 + 0x14);
     if (*(int **)(iVar2 + 8) != 0) {
       ((ui01_Fn)(*(void **)(**(int **)(iVar2 + 8) + 4)))();
@@ -3667,7 +3667,7 @@ void UIActorBodyMgr::releaseAvatarHeadBySaveId(char const* p1)
     if (iVar3 == 0) {
       ::operator delete((void *)iVar2);
     }
-    iVar1 = stub_stub_func_0x0185eda4(iVar1,((uintptr_t)this) + 0x1bc);
+    iVar1 = stub_stub_func_0x0185eda4(iVar1,reinterpret_cast<uintptr_t>(this) + 0x1bc);
     iVar2 = *(int *)(iVar1 + 0x10) + -0xc;
     if ((iVar2 != iVar4) &&
        (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(*(int *)(iVar1 + 0x10) + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
@@ -3747,13 +3747,13 @@ void UIActorBodyMgr::releaseAvatarIconBySaveId(char const* p1)
   int aiStack_24 [2];
 
   stub_stub_func_0x018722e4(aiStack_24,__b_p1,auStack_2c);
-  iVar1 = stub_stub_func_0x007343c8(((uintptr_t)this) + 0x1a0,aiStack_24);
+  iVar1 = stub_stub_func_0x007343c8(reinterpret_cast<uintptr_t>(this) + 0x1a0,aiStack_24);
   iVar4 = *(int *)(iRam00a7a4ec + 0xa7a462);
   if ((aiStack_24[0] + -0xc != iVar4) &&
      (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_24[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
     stub_stub_func_0x01871148(aiStack_24[0] + -0xc,auStack_28);
   }
-  if (((uintptr_t)this) + 0x1a4 != iVar1) {
+  if (reinterpret_cast<uintptr_t>(this) + 0x1a4 != iVar1) {
     iVar2 = *(int *)(iVar1 + 0x14);
     if (*(int **)(iVar2 + 8) != 0) {
       ((ui01_Fn)(*(void **)(**(int **)(iVar2 + 8) + 4)))();
@@ -3764,7 +3764,7 @@ void UIActorBodyMgr::releaseAvatarIconBySaveId(char const* p1)
     if (iVar3 == 0) {
       ::operator delete((void *)iVar2);
     }
-    iVar1 = stub_stub_func_0x0185eda4(iVar1,((uintptr_t)this) + 0x1a4);
+    iVar1 = stub_stub_func_0x0185eda4(iVar1,reinterpret_cast<uintptr_t>(this) + 0x1a4);
     iVar2 = *(int *)(iVar1 + 0x10) + -0xc;
     if ((iVar2 != iVar4) &&
        (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(*(int *)(iVar1 + 0x10) + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
@@ -3887,8 +3887,8 @@ undefined4 UIActorBodyMgr::resetAvatarTexture(int n1, char const* p2)
   int iStack_1c;
 
   uStack_2c = n1;
-  iVar1 = stub_stub_func_0x00a7a0a4(((uintptr_t)this) + 0x3c,&uStack_2c);
-  if ((iVar1 == ((uintptr_t)this) + 0x40) || (*(int *)(iVar1 + 0x14) == 0)) {
+  iVar1 = stub_stub_func_0x00a7a0a4(reinterpret_cast<uintptr_t>(this) + 0x3c,&uStack_2c);
+  if ((iVar1 == reinterpret_cast<uintptr_t>(this) + 0x40) || (*(int *)(iVar1 + 0x14) == 0)) {
     uVar3 = 0;
   }
   else if (__b_p2 == 0 || __b_p2 == iRam00a7a338 + 0xa7a250) {

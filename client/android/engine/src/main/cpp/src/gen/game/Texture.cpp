@@ -112,7 +112,7 @@ void Texture::FixedUVOffset(TextureUV& arg1, int arg2, int arg3)
 // ---- GetAngle @ 00f3efc0
 undefined4 Texture::GetAngle()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0xd4));
+  return (*(unsigned int *)((char *)(const void *)this + 0xd0));
 }
 
 void Texture::GetBlendAlpha()
@@ -122,13 +122,13 @@ void Texture::GetBlendAlpha()
 // ---- GetTextureHuires @ 00f3ec2c
 undefined4 Texture::GetTextureHuires()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0xa4));
+  return (*(unsigned int *)((char *)(const void *)this + 0xa0));
 }
 
 // ---- IsGray @ 00f3ec64
 uint Texture::IsGray()
 {
-  return ((*(unsigned int *)((char *)(const void *)this + 0xb8)) & 1);
+  return ((*(unsigned int *)((char *)(const void *)this + 0xb4)) & 1);
 }
 
 // ---- MirrorHorizontally @ 00f3ed0c
@@ -324,10 +324,10 @@ void Texture::SetTexUV(char const*)
 // ---- SetTexUV @ 00f3efd0
 void Texture::SetTexUV(int arg1, int arg2, int arg3, int arg4)
 {
-  (*(unsigned int *)((char *)(const void *)this + 0xc4)) = arg1;
-  (*(unsigned int *)((char *)(const void *)this + 0xc8)) = arg2;
-  (*(unsigned int *)((char *)(const void *)this + 0xcc)) = arg3;
-  (*(unsigned int *)((char *)(const void *)this + 0xd0)) = arg4;
+  (*(unsigned int *)((char *)(const void *)this + 0xc0)) = arg1;
+  (*(unsigned int *)((char *)(const void *)this + 0xc4)) = arg2;
+  (*(unsigned int *)((char *)(const void *)this + 0xc8)) = arg3;
+  (*(unsigned int *)((char *)(const void *)this + 0xcc)) = arg4;
   return;
 }
 
@@ -392,13 +392,13 @@ void Texture::StopUVAnim()
 // ---- getRelHeight @ 00f3f0f0
 undefined4 Texture::getRelHeight()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0xc0));
+  return (*(unsigned int *)((char *)(const void *)this + 0xbc));
 }
 
 // ---- getRelWidth @ 00f3f0e8
 undefined4 Texture::getRelWidth()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0xbc));
+  return (*(unsigned int *)((char *)(const void *)this + 0xb8));
 }
 
 void Texture::setMask(Ogre::Resource*)

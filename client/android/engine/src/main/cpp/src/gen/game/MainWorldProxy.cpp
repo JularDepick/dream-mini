@@ -113,7 +113,7 @@ undefined4 MainWorldProxy::getChunkActualHeight()
 // ---- getWorld @ 0098c534
 undefined4 MainWorldProxy::getWorld()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x8));
+  return (*(unsigned int *)((char *)(const void *)this + 0x4));
 }
 
 static_assert(sizeof(MainWorldProxy_layout32) == 8, "sizeof mismatch for MainWorldProxy");

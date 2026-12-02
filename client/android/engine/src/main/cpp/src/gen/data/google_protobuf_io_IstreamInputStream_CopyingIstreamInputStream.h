@@ -24,7 +24,7 @@ public:
   // vt[3] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)
   virtual ~CopyingIstreamInputStream();  // vt[0..1]
   virtual int Read(void*, int);  // vt[2]
-  std::istream *input_;  // 0x04
+  std::istream *input_;  // +0x04
 };
 }
 

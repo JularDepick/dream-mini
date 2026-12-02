@@ -104,10 +104,12 @@ FontInstance::FontInstance(FontInstance const& p1)
   stub_stub_func_0x01871e84(((uintptr_t)this) + 0x18,__b_p1 + 0x18);
   stub_stub_func_0x01871e84(((uintptr_t)this) + 0x1c,__b_p1 + 0x1c);
   (*(uint32_t *)((char *)this + 0x20)) = *(uint32_t *)(__b_p1 + 0x20);
+  (*(uint8_t *)((char *)this + 0x1)) = *(uint8_t *)(__b_p1 + 0x1);
   (*(uint32_t *)((char *)this + 0x4)) = ui01_fldd((uintptr_t)__b_p1, (1) * 4);
   (*(uint32_t *)((char *)this + 0x24)) = *(uint32_t *)(__b_p1 + 0x24);
   (*(uint32_t *)((char *)this + 0x28)) = *(uint32_t *)(__b_p1 + 0x28);
   (*(uint32_t *)((char *)this + 0x2c)) = *(uint16_t *)(__b_p1 + 0x2c);
+  (*(uint8_t *)((char *)this + 0x2)) = *(uint8_t *)(__b_p1 + 0x2);
   (*(uint32_t *)((char *)this + 0x8)) = ui01_fldd((uintptr_t)__b_p1, (2) * 4);
   (*(uint32_t *)((char *)this + 0x38)) = *(uint32_t *)(__b_p1 + 0x38);
   (*(uint32_t *)((char *)this + 0x30)) = *(uint32_t *)(__b_p1 + 0x30);

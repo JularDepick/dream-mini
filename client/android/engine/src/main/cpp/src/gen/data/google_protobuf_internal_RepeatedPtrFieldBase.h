@@ -80,10 +80,10 @@ public:
   void Reserve(int new_size);  // 0x01665760
   void Swap(RepeatedPtrFieldBase *other);  // 0x016657a6
   // ---- fields ----
-  void **elements_;  // 0x00 元素指针数组基址
-  int current_size_;  // 0x04 当前元素个数
-  int allocated_size_;  // 0x08 已分配元素个数
-  int total_size_;  // 0x0c 数组容量
+  void **elements_;  // +0x00 元素指针数组基址
+  int current_size_;  // +0x04 当前元素个数
+  int allocated_size_;  // +0x08 已分配元素个数
+  int total_size_;  // +0x0c 数组容量
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

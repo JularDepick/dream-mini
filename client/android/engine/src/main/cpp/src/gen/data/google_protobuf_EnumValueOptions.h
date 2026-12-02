@@ -48,12 +48,12 @@ public:
   // ---- 字段 (原库 32 位偏移, 具名) ----
   // 0x00..0x03 是基类 vptr, 由编译器插入 (MessageLite 侧已 static_assert 只有 vptr);
   // 原骨架在这里又写了 4 字节 _pad, 使整块后移 4 字节, 这里不再重复占位.
-  unsigned char extension_set_[0x18];                 // 0x04 internal::ExtensionSet (树内被误判成命名空间, 无类类型)
-  google::protobuf::UnknownFieldSet unknown_fields_;  // 0x1c Clear/empty/MergeFrom 的实参
-  unsigned int has_bits_;                             // 0x20
-  mutable int cached_size_;                           // 0x24 ByteSize/SetCachedSize 在 const 函数里写
-  unsigned char uninterpreted_option_[0x10];          // 0x28 RepeatedPtrField<UninterpretedOption> (0x28..0x37)
-  bool deprecated_;  // 0x38 字段号 1
+  unsigned char extension_set_[0x18];                 // +0x04 internal::ExtensionSet (树内被误判成命名空间, 无类类型)
+  google::protobuf::UnknownFieldSet unknown_fields_;  // +0x1c Clear/empty/MergeFrom 的实参
+  unsigned int has_bits_;                             // +0x20
+  mutable int cached_size_;                           // +0x24 ByteSize/SetCachedSize 在 const 函数里写
+  unsigned char uninterpreted_option_[0x10];          // +0x28 RepeatedPtrField<UninterpretedOption> (0x28..0x37)
+  bool deprecated_;  // +0x38 字段号 1
   unsigned char tail_pad_[3];  // 尾到 sizeof 0x3c
 };
 

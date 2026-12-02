@@ -48,7 +48,7 @@ int * CustomModelPackingSelectArea::getCurOperatePos()
 // ---- getOperateMode @ 0074bea8
 undefined4 CustomModelPackingSelectArea::getOperateMode()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x44));
+  return (*(unsigned int *)((char *)(const void *)this + 0x40));
 }
 
 void CustomModelPackingSelectArea::init()

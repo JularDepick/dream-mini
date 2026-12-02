@@ -23,6 +23,8 @@ Mini::ReportTask::ReportTask()
   __nf<uint32_t>(this, 0x24) = iVar2;
   __unres(((uintptr_t)((uintptr_t)this) + 300));
   __nf<uint8_t>(this, 0xc) = 0;
+  this->f000d_u8 = 0;
+  this->f000e_u8 = 0;
   __nf<uint8_t>(this, 0x34) = 0;
   __nf<uint8_t>(this, 0x38) = 0;
   __nf<uint8_t>(this, 0x130) = 0;

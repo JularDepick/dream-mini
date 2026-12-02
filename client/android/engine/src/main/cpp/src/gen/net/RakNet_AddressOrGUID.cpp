@@ -3,6 +3,19 @@
 // 布局: rakNetGuid @0x00 (RakNetGUID, 16 字节) / systemAddress @0x10 (SystemAddress, 20 字节), sizeof = 36.
 #include "gen/net/RakNet_AddressOrGUID.h"
 #include "gen/net/netrt.h"
+
+namespace {
+
+// 0x10 字节按 4 个字具名搬运的视图 (原库此处是 ldm/stm 四字整段搬).
+struct GuidWords16
+{
+  unsigned int f0000_u32;
+  unsigned int f0004_u32;
+  unsigned int f0008_u32;
+  unsigned int f000c_u32;
+};
+
+}  // namespace
 #include "gen/net/RakNet_RakNetGUID.h"
 #include "gen/net/RakNet_SystemAddress.h"
 
@@ -16,7 +29,13 @@ RakNet::AddressOrGUID::AddressOrGUID(RakNet::Packet* p1)
       reinterpret_cast<RakNet::SystemAddress *>(reinterpret_cast<char *>(this) + 0x10);
   RakNet::RakNetGUID const *srcGuid =
       reinterpret_cast<RakNet::RakNetGUID const *>(reinterpret_cast<char const *>(p1) + 0x18);
-  *guid = *srcGuid;
+  // 原库按 4 个字搬运 0x10 字节, 逐字具名落地.
+  GuidWords16 *dst = reinterpret_cast<GuidWords16 *>(guid);
+  GuidWords16 const *src = reinterpret_cast<GuidWords16 const *>(srcGuid);
+  dst->f0000_u32 = src->f0000_u32;
+  dst->f0004_u32 = src->f0004_u32;
+  dst->f0008_u32 = src->f0008_u32;
+  dst->f000c_u32 = src->f000c_u32;
   *addr = *reinterpret_cast<RakNet::SystemAddress const *>(p1);
   return;
 }

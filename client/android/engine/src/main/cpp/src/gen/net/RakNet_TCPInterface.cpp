@@ -11,12 +11,6 @@
 
 namespace {
 
-// 按字节基址取裸地址 (放置构造/析构用).
-inline void *raw_at(const void *base, size_t off)
-{
-  return reinterpret_cast<char *>(const_cast<char *>(reinterpret_cast<const char *>(base))) + off;
-}
-
 // 4 字节指针槽 -> 真指针.
 inline void *ptr_slot(const void *base, size_t off)
 {
@@ -122,56 +116,56 @@ RakNet::TCPInterface::~TCPInterface()
   __unres();  // StringTable::RemoveReference
   reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x198))->~SimpleMutex();
   if ((__nf<uint32_t>(this, 0x194) != 0) && (__nf<uint32_t>(this, 0x18c) != 0)) {
-    ::free(ptr_slot(this, 0x18c));
+    ::free((void *)(uintptr_t)__nf<uint32_t>(this, 0x18c));
   }
   if ((__nf<uint32_t>(this, 0x184) != 0) && (__nf<uint32_t>(this, 0x178) != 0)) {
-    ::free(ptr_slot(this, 0x178));
+    ::free((void *)(uintptr_t)__nf<uint32_t>(this, 0x178));
   }
   if ((__nf<uint32_t>(this, 0x174) != 0) && (__nf<uint32_t>(this, 0x168) != 0)) {
-    ::free(ptr_slot(this, 0x168));
+    ::free((void *)(uintptr_t)__nf<uint32_t>(this, 0x168));
   }
   reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x160))->~SimpleMutex();
   reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x158))->~SimpleMutex();
   reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x150))->~SimpleMutex();
   if ((__nf<uint32_t>(this, 0x14c) != 0) && (__nf<uint32_t>(this, 0x140) != 0)) {
-    ::free(ptr_slot(this, 0x140));
+    ::free((void *)(uintptr_t)__nf<uint32_t>(this, 0x140));
   }
   reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x138))->~SimpleMutex();
   __unres(((uintptr_t)((uintptr_t)this) + 292));  // MemoryPool<RemoteClient*>::Clear 未还原
   reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x11c))->~SimpleMutex();
   if ((__nf<uint32_t>(this, 0x118) != 0) && (__nf<uint32_t>(this, 0x10c) != 0)) {
-    ::free(ptr_slot(this, 0x10c));
+    ::free((void *)(uintptr_t)__nf<uint32_t>(this, 0x10c));
   }
   reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x104))->~SimpleMutex();
   __unres(((uintptr_t)((uintptr_t)this) + 240));  // MemoryPool<SystemAddress*>::Clear 未还原
   reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0xe8))->~SimpleMutex();
   if ((__nf<uint32_t>(this, 0xe4) != 0) && (__nf<uint32_t>(this, 0xd8) != 0)) {
-    ::free(ptr_slot(this, 0xd8));
+    ::free((void *)(uintptr_t)__nf<uint32_t>(this, 0xd8));
   }
   reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0xd0))->~SimpleMutex();
   __unres(((uintptr_t)((uintptr_t)this) + 188));  // MemoryPool<SystemAddress*>::Clear 未还原
   reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0xb4))->~SimpleMutex();
   if ((__nf<uint32_t>(this, 0xb0) != 0) && (__nf<uint32_t>(this, 0xa4) != 0)) {
-    ::free(ptr_slot(this, 0xa4));
+    ::free((void *)(uintptr_t)__nf<uint32_t>(this, 0xa4));
   }
   reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x9c))->~SimpleMutex();
   __unres(((uintptr_t)((uintptr_t)this) + 136));  // MemoryPool<SystemAddress*>::Clear 未还原
   reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x80))->~SimpleMutex();
   if ((__nf<uint32_t>(this, 0x7c) != 0) && (__nf<uint32_t>(this, 0x70) != 0)) {
-    ::free(ptr_slot(this, 0x70));
+    ::free((void *)(uintptr_t)__nf<uint32_t>(this, 0x70));
   }
   reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x68))->~SimpleMutex();
   __unres(((uintptr_t)((uintptr_t)this) + 84));   // MemoryPool<Packet*>::Clear 未还原
   if ((__nf<uint32_t>(this, 0x48) != 0) && (__nf<uint32_t>(this, 0x3c) != 0)) {
-    ::free(ptr_slot(this, 0x3c));
+    ::free((void *)(uintptr_t)__nf<uint32_t>(this, 0x3c));
   }
   if ((__nf<uint32_t>(this, 0x38) != 0) && (__nf<uint32_t>(this, 0x2c) != 0)) {
-    ::free(ptr_slot(this, 0x2c));
+    ::free((void *)(uintptr_t)__nf<uint32_t>(this, 0x2c));
   }
   reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x1c))->~SimpleMutex();  // LocklessUint32_t 内嵌互斥量
   reinterpret_cast<RakNet::SimpleMutex *>(raw_at(this, 0x10))->~SimpleMutex();
   if ((__nf<uint32_t>(this, 0xc) != 0) && (__nf<uint32_t>(this, 0x4) != 0)) {
-    ::free(ptr_slot(this, 0x4));
+    ::free((void *)(uintptr_t)__nf<uint32_t>(this, 0x4));
   }
   return;
 }

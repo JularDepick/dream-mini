@@ -78,9 +78,9 @@ public:
   }
 
 private:
-  T *begin_;  // 0x00
-  T *end_;    // 0x04
-  T *cap_;    // 0x08
+  T *begin_;  // +0x00
+  T *end_;    // +0x04
+  T *cap_;    // +0x08
 };
 
 class FlatBufferBuilder
@@ -228,16 +228,16 @@ private:
   template <typename T> static bool Equal(T a, T b) { return a == b; }
 
   // ---- 原库字段, 按 32 位布局顺序声明 (64 位目标上指针槽变宽, 见 layout32) ----
-  simple_allocator own_allocator_;  // 0x00 内联默认分配器 (只有 vptr)
-  vector_downward buf_;             // 0x04 缓冲区
-  SimpleVector<FieldLoc> vtable_;   // 0x14 当前表的字段槽
-  bool nested_;                     // 0x20
-  bool finished_;                   // 0x21
-  SimpleVector<uoffset_t> vtables_; // 0x24 已生成的 vtable 偏移
-  unsigned int minalign_;           // 0x30
-  bool force_defaults_;             // 0x34
-  bool dedup_vtables_;              // 0x35
-  void *string_pool_;               // 0x38 字符串池 (本构建恒为空)
+  simple_allocator own_allocator_;  // +0x00 内联默认分配器 (只有 vptr)
+  vector_downward buf_;             // +0x04 缓冲区
+  SimpleVector<FieldLoc> vtable_;   // +0x14 当前表的字段槽
+  bool nested_;                     // +0x20
+  bool finished_;                   // +0x21
+  SimpleVector<uoffset_t> vtables_; // +0x24 已生成的 vtable 偏移
+  unsigned int minalign_;           // +0x30
+  bool force_defaults_;             // +0x34
+  bool dedup_vtables_;              // +0x35
+  void *string_pool_;               // +0x38 字符串池 (本构建恒为空)
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

@@ -582,8 +582,14 @@ bool TreeFrame::OnLBtnDown(float, float)
 }
 
 // ---- OnLBtnUp @ 00f49f10
-void TreeFrame::OnLBtnUp(float, float)
+void TreeFrame::OnLBtnUp(float f1, float f2)
 {
+  if ((*(uint8_t *)((char *)this + 0x1b0)) != 0) {
+    (*(uint8_t *)((char *)this + 0x1b0)) = 0;
+    (*(uint32_t *)((char *)this + 0x1b4)) = ui01_fb(f1);
+    (*(uint32_t *)((char *)this + 0x1b8)) = ui01_fb(f2);
+  }
+  return;
 }
 
 // ---- OnMouseMove @ 00f49f30

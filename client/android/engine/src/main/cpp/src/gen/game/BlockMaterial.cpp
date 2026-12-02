@@ -21,7 +21,7 @@ void BlockMaterial::changeGeom()
 // ---- hasGeom @ 006c0948
 bool BlockMaterial::hasGeom()
 {
-  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x18))) != 0);
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x14))) != 0);
 }
 
 int BlockMaterial::getClassName() const
@@ -107,7 +107,7 @@ undefined4 BlockMaterial::isAir()
 uint BlockMaterial::isReplaceable()
 {
   int32_t iVar1 = 0;
-  iVar1 = (*(int32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0x24));
+  iVar1 = (*(int32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0xc)) + 0x24));
   return ((uint32_t)(((uint32_t)(((int32_t)(iVar1) >> (int32_t)(0x1f)) - iVar1))) >> (uint32_t)(0x1f));
 }
 
@@ -146,20 +146,20 @@ void BlockMaterial::hasSolidTopSurface(int)
 // ---- isBuddyBlockID @ 006c09f0
 bool BlockMaterial::isBuddyBlockID(int arg1)
 {
-  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xc))) == arg1);
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8))) == arg1);
 }
 
 // ---- canBlocksMovement @ 006c09fc
 uint BlockMaterial::canBlocksMovement(World* arg1, WCoord const& arg2)
 {
   uint32_t uVar1 = 0;
-  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x10))) == 0))
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xc))) == 0))
   {
     uVar1 = 0;
   }
   else
   {
-    uVar1 = ((*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0x10)) & 1);
+    uVar1 = ((*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0xc)) + 0x10)) & 1);
   }
   return uVar1;
 }
@@ -348,7 +348,7 @@ undefined4 BlockMaterial::hasDestroyScore(int arg1)
 // ---- getDestroyHardness @ 006c0a6c
 undefined4 BlockMaterial::getDestroyHardness(int arg1, ClientPlayer* arg2)
 {
-  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0x2c));
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0xc)) + 0x2c));
 }
 
 // ---- canDestroy @ 006bf9c8
@@ -468,14 +468,14 @@ int BlockMaterial::getBlockProtoMesh(int)
 undefined4 BlockMaterial::getBlockSettingAttState(int arg1)
 {
   uint32_t uVar1 = 0;
-  if (((int32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xa4)))) < (int32_t)(0)))
+  if (((int32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xa0)))) < (int32_t)(0)))
   {
     uVar1 = 1;
   }
   else
   {
     uVar1 = 0;
-    if ((((*(unsigned int *)((char *)(const void *)this + 0xa4)) & arg1) != 0))
+    if ((((*(unsigned int *)((char *)(const void *)this + 0xa0)) & arg1) != 0))
     {
       uVar1 = 2;
     }

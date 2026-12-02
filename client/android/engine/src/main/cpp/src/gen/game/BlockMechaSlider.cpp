@@ -348,7 +348,7 @@ void BlockMechaSlider::getFaceMtl(BiomeDef const* p1, DirectionType v2, int n3, 
     uVar1 = (*(uint32_t *)((char *)this + 0xb0));
   }
   else {
-    uVar1 = *(uint32_t *)((((int)n3 >> 3) + 0x2a) * 4 + ((uintptr_t)this));
+    uVar1 = *(uint32_t *)((char *)this + 0xa8 + (((int)n3 >> 3) * 4));
   }
   return;
 }

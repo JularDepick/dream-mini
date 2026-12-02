@@ -24,7 +24,7 @@ public:
   virtual void SkipField(google::protobuf::io::CodedInputStream*, unsigned int);  // vt[2]
   virtual void SkipMessage(google::protobuf::io::CodedInputStream*);  // vt[3]
   virtual void SkipUnknownEnum(int, int);  // vt[4]
-  google::protobuf::io::CodedOutputStream *unknown_fields_stream_;  // 0x04
+  google::protobuf::io::CodedOutputStream *unknown_fields_stream_;  // +0x04
 };
 }
 

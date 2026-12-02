@@ -18,7 +18,7 @@ int BlockSimpleCloset::getClassName() const
 // ---- getGeomName @ 006e2e2c
 int BlockSimpleCloset::getGeomName()
 {
-  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0xb4));
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0xc)) + 0xb4));
 }
 
 undefined4 BlockSimpleCloset::createBlockProtoMesh(int)

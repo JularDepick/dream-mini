@@ -24,13 +24,13 @@ void MapEditManager::AddCmdByClient(int, MAP_EDIT_CMD_DATA, bool)
 bool MapEditManager::CanRecoverCmd()
 {
   uint8_t bVar1 = 0;
-  if (((int32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x28)))) < (int32_t)(0)))
+  if (((int32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x24)))) < (int32_t)(0)))
   {
     bVar1 = 0;
   }
   else
   {
-    bVar1 = ((int32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x28)))) < (int32_t)((((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x20))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x1c))))) >> (int32_t)(3)) * (-(0x49249249)))));
+    bVar1 = ((int32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x24)))) < (int32_t)((((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x1c))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x18))))) >> (int32_t)(3)) * (-(0x49249249)))));
   }
   return bVar1;
 }
@@ -40,14 +40,14 @@ uint MapEditManager::CanRevokeCmd()
 {
   uint32_t uVar1 = 0;
   uint32_t uVar2 = 0;
-  uVar2 = (*(unsigned int *)((char *)(const void *)this + 0x28));
+  uVar2 = (*(unsigned int *)((char *)(const void *)this + 0x24));
   if (((int32_t)(((int32_t)uVar2)) < (int32_t)(1)))
   {
     uVar2 = 0;
   }
   else
   {
-    uVar1 = (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x20))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x1c))))) >> (int32_t)(3)) * (-(0x49249249)));
+    uVar1 = (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x1c))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x18))))) >> (int32_t)(3)) * (-(0x49249249)));
     uVar2 = (((((int32_t)(((int32_t)uVar1)) >> (int32_t)(0x1f)) - ((int32_t)(((int32_t)uVar2)) >> (int32_t)(0x1f))) + ((uint32_t)((uint32_t)(uVar2) <= (uint32_t)(uVar1)))) & 0xff);
   }
   return uVar2;
@@ -163,7 +163,7 @@ int MapEditManager::GetCurAreaBlockNum()
 // ---- GetCurEditParam @ 0078d4b0
 undefined4 MapEditManager::GetCurEditParam()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x10));
+  return (*(unsigned int *)((char *)(const void *)this + 0xc));
 }
 
 void MapEditManager::GetEndPos()
@@ -183,7 +183,7 @@ bool MapEditManager::GetIsSelectArea()
 // ---- GetIsStartEdit @ 0078d4ac
 undefined1 MapEditManager::GetIsStartEdit()
 {
-  return (*(unsigned char *)((char *)(const void *)this + 0x8));
+  return (*(unsigned char *)((char *)(const void *)this + 0x4));
 }
 
 void MapEditManager::Init()

@@ -23,7 +23,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~CopyingOstreamOutputStream();  // vt[0..1]
   virtual bool Write(void const*, int);  // vt[2] aligned-to-base:google::protobuf::io::CopyingOutputStream
-  std::ostream *output_;  // 0x04
+  std::ostream *output_;  // +0x04
 };
 }
 

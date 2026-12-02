@@ -74,10 +74,10 @@ LayoutBox::LayoutBox()
   ((void)0);
   (*(uint32_t *)((char *)this + 0xe8)) = 0x10;
   (*(uint32_t *)((char *)this + 0xe0)) = 0x80;
-  *(uint8_t *)(((uintptr_t)this) + 0x2a) = 1;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x2a) = 1;
   (*(uint32_t *)((char *)this + 0x164)) = 0;
   (*(uint8_t *)((char *)this + 0x168)) = 0;
-  *(uint8_t *)(((uintptr_t)this) + 0x169) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x169) = 0;
   (*(uint32_t *)((char *)this + 0x16c)) = 0;
   (*(uint32_t *)((char *)this + 0x170)) = 0;
   (*(uint8_t *)((char *)this + 0x174)) = 1;
@@ -96,7 +96,7 @@ LayoutBox::LayoutBox(LayoutBox const& p1)
   stub_stub_Frame_Frame_2();
   (*(uint32_t *)((char *)this + 0x164)) = *(int *)(__b_p1 + 0x164);
   (*(uint8_t *)((char *)this + 0x168)) = *(uint8_t *)(__b_p1 + 0x168);
-  *(uint8_t *)(((uintptr_t)this) + 0x169) = *(uint8_t *)(__b_p1 + 0x169);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x169) = *(uint8_t *)(__b_p1 + 0x169);
   (*(uint32_t *)((char *)this + 0x16c)) = *(int *)(__b_p1 + 0x16c);
   (*(uint32_t *)((char *)this + 0x170)) = *(int *)(__b_p1 + 0x170);
   return;

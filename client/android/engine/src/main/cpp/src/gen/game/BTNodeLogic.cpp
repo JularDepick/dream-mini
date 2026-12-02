@@ -75,13 +75,13 @@ undefined4 BTNodeLogic::GetFirstChild()
 undefined4 BTNodeLogic::GetLastChild()
 {
   uint32_t uVar1 = 0;
-  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x38))) == ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x3c)))))
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x34))) == ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x38)))))
   {
     uVar1 = 0;
   }
   else
   {
-    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x3c)) + (-(4))));
+    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x38)) + (-(4))));
   }
   return uVar1;
 }
@@ -95,13 +95,13 @@ int BTNodeLogic::GetNextChild(BTNodeBase*)
 undefined4 BTNodeLogic::GetSecondChild()
 {
   uint32_t uVar1 = 0;
-  if (((uint32_t)(((uint32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x3c))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x38)))))) < (uint32_t)(8)))
+  if (((uint32_t)(((uint32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x38))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x34)))))) < (uint32_t)(8)))
   {
     uVar1 = 0;
   }
   else
   {
-    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x38)) + 4));
+    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x34)) + 4));
   }
   return uVar1;
 }
@@ -110,13 +110,13 @@ undefined4 BTNodeLogic::GetSecondChild()
 undefined4 BTNodeLogic::GetThirdChild()
 {
   uint32_t uVar1 = 0;
-  if (((uint32_t)(((uint32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x3c))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x38)))))) < (uint32_t)(0xc)))
+  if (((uint32_t)(((uint32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x38))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x34)))))) < (uint32_t)(0xc)))
   {
     uVar1 = 0;
   }
   else
   {
-    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x38)) + 8));
+    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x34)) + 8));
   }
   return uVar1;
 }

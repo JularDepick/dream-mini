@@ -69,7 +69,7 @@ void ClientWorldContainer::setSensorValueAndIsRever(int, bool)
 // ---- getMobGiftNum @ 006f9d3c
 bool ClientWorldContainer::getMobGiftNum()
 {
-  return ((*(int32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0x24)) != 0);
+  return ((*(int32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0xc)) + 0x24)) != 0);
 }
 
 void ClientWorldContainer::doLuckyDraw()

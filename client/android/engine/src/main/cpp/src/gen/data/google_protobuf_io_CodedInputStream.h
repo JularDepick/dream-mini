@@ -91,28 +91,28 @@ public:
   void DecrementRecursionDepth();
 
   // ---- 字段 (原库 32 位偏移, 具名) ----
-  google::protobuf::io::ZeroCopyInputStream *input_;  // 0x00 平铺数组构造时为 NULL
-  unsigned char const *buffer_;                       // 0x04
-  unsigned char const *buffer_end_;                   // 0x08
-  int total_bytes_read_;                              // 0x0c
-  int overflow_bytes_;                                // 0x10
-  unsigned int last_tag_;                             // 0x14
-  bool legitimate_message_end_;                       // 0x18
-  bool aliasing_enabled_;                             // 0x19
-  Limit current_limit_;                               // 0x1c
-  int buffer_size_after_limit_;                       // 0x20
-  int total_bytes_limit_;                             // 0x24
-  int total_bytes_warning_threshold_;                 // 0x28
-  int recursion_depth_;                               // 0x2c
-  int recursion_limit_;                               // 0x30
+  google::protobuf::io::ZeroCopyInputStream *input_;  // +0x00 平铺数组构造时为 NULL
+  unsigned char const *buffer_;                       // +0x04
+  unsigned char const *buffer_end_;                   // +0x08
+  int total_bytes_read_;                              // +0x0c
+  int overflow_bytes_;                                // +0x10
+  unsigned int last_tag_;                             // +0x14
+  bool legitimate_message_end_;                       // +0x18
+  bool aliasing_enabled_;                             // +0x19
+  Limit current_limit_;                               // +0x1c
+  int buffer_size_after_limit_;                       // +0x20
+  int total_bytes_limit_;                             // +0x24
+  int total_bytes_warning_threshold_;                 // +0x28
+  int recursion_depth_;                               // +0x2c
+  int recursion_limit_;                               // +0x30
   // 原库此处是 const DescriptorPool* / MessageFactory*. 树内 types.h 把 DescriptorPool
   // 声明成 namespace (第 2465 行), 无法当类型用, 故 0x34 暂按等宽 void const* 具名;
   // 0x38 的 MessageFactory* 按原类型保留. SetExtensionRegistry / GetExtensionPool /
   // GetExtensionFactory 三个内联访问器原库无独立符号, 等类型可用后再补.
-  void const *extension_pool_;                        // 0x34
-  google::protobuf::MessageFactory *extension_factory_;  // 0x38
+  void const *extension_pool_;                        // +0x34
+  google::protobuf::MessageFactory *extension_factory_;  // +0x38
 
-  static int default_recursion_limit_;  // 0x1bf4874 = 100 (按字节模式从镜像反查)
+  static int default_recursion_limit_;  // +0x1bf4874 = 100 (按字节模式从镜像反查)
 
 private:
   void Advance(int amount);

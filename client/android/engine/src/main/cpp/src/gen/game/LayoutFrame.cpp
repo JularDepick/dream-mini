@@ -261,28 +261,28 @@ LayoutFrame::LayoutFrame()
   int iStack_2c;
 
   (*(uint8_t *)((char *)this + 0x4)) = 0;
-  *(uint8_t *)(((uintptr_t)this) + 5) = 0;
-  *(uint8_t *)(((uintptr_t)this) + 6) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 5) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 6) = 0;
   (*(uint32_t *)((char *)this + 0x10)) = 0;
   (*(uint32_t *)((char *)this + 0x14)) = 0;
   (*(uint32_t *)((char *)this + 0x18)) = 1;
-  *(uint8_t *)(((uintptr_t)this) + 7) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 7) = 0;
   (*(uint8_t *)((char *)this + 0x8)) = 0;
-  *(uint8_t *)(((uintptr_t)this) + 9) = 0;
-  *(uint8_t *)(((uintptr_t)this) + 10) = 0;
-  *(uint8_t *)(((uintptr_t)this) + 0xb) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 9) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 10) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xb) = 0;
   (*(uint8_t *)((char *)this + 0xc)) = 0;
-  *(uint8_t *)(((uintptr_t)this) + 0xd) = 0;
-  *(uint8_t *)(((uintptr_t)this) + 0xe) = 0;
-  *(uint8_t *)(((uintptr_t)this) + 0xf) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xd) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xe) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xf) = 0;
   uStack_3c = stub_stub_FixedString_insert(iRam00f22588 + 0xf223b2, 0xffffffff);
-  stub_stub_FixedString_operator_assign(((uintptr_t)this) + 0x10,&uStack_3c);
+  stub_stub_FixedString_operator_assign(reinterpret_cast<uintptr_t>(this) + 0x10,&uStack_3c);
   stub_stub_FixedString_release(uStack_3c);
-  *(uint8_t *)(((uintptr_t)this) + 0x29) = 1;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x29) = 1;
   (*(uint32_t *)((char *)this + 0x50)) = 0;
-  (::new ((void *)(((uintptr_t)this) + 0x58)) LayoutDim());
-  (::new ((void *)(((uintptr_t)this) + 0x64)) LayoutAnchor());
-  (::new ((void *)(((uintptr_t)this) + 0x78)) LayoutAnchor());
+  (::new ((void *)(reinterpret_cast<uintptr_t>(this) + 0x58)) LayoutDim());
+  (::new ((void *)(reinterpret_cast<uintptr_t>(this) + 0x64)) LayoutAnchor());
+  (::new ((void *)(reinterpret_cast<uintptr_t>(this) + 0x78)) LayoutAnchor());
   (*(uint32_t *)((char *)this + 0x94)) = 0;
   (*(uint32_t *)((char *)this + 0x98)) = 0;
   (*(uint32_t *)((char *)this + 0x9c)) = 0;
@@ -290,9 +290,9 @@ LayoutFrame::LayoutFrame()
   iVar1 = iRam00f22590;
   (*(uint32_t *)((char *)this + 0x20)) = 0;
   (*(uint32_t *)((char *)this + 0x24)) = 0;
-  stub_stub_operator_FixedString_assign(((uintptr_t)this) + 0x14,iVar1 + 0xf22424);
+  stub_stub_operator_FixedString_assign(reinterpret_cast<uintptr_t>(this) + 0x14,iVar1 + 0xf22424);
   (*(uint8_t *)((char *)this + 0x28)) = 0;
-  *(uint8_t *)(((uintptr_t)this) + 0x2a) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x2a) = 0;
   (*(uint32_t *)((char *)this + 0x2c)) = 0;
   (*(uint32_t *)((char *)this + 0x30)) = 0;
   (*(uint32_t *)((char *)this + 0x34)) = 0;
@@ -304,34 +304,34 @@ LayoutFrame::LayoutFrame()
   (*(uint32_t *)((char *)this + 0x4c)) = 0;
   (::new ((void *)(&uStack_3c)) LayoutAnchor());
   (*(uint16_t *)((char *)this + 0x78)) = (uint16_t)uStack_3c;
-  *(uint16_t *)(((uintptr_t)this) + 0x7a) = ((uint16_t)((uint64_t)uStack_3c >> 16));
-  stub_stub_FixedString_operator_assign(((uintptr_t)this) + 0x7c,auStack_38);
+  *(uint16_t *)(reinterpret_cast<uintptr_t>(this) + 0x7a) = ((uint16_t)((uint64_t)uStack_3c >> 16));
+  stub_stub_FixedString_operator_assign(reinterpret_cast<uintptr_t>(this) + 0x7c,auStack_38);
   (*(uint8_t *)((char *)this + 0x80)) = uStack_34;
-  *(uint8_t *)(((uintptr_t)this) + 0x81) = uStack_33;
-  *(uint8_t *)(((uintptr_t)this) + 0x82) = uStack_32;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x81) = uStack_33;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x82) = uStack_32;
   (*(uint32_t *)((char *)this + 0x84)) = iStack_30;
   (*(uint32_t *)((char *)this + 0x88)) = iStack_2c;
   (*(int16_t *)((char *)this + 0x64)) = (short)(*(uint32_t *)((char *)this + 0x78));
-  *(uint16_t *)(((uintptr_t)this) + 0x66) = *(uint16_t *)(((uintptr_t)this) + 0x7a);
-  stub_stub_FixedString_operator_assign(((uintptr_t)this) + 0x68,((uintptr_t)this) + 0x7c);
+  *(uint16_t *)(reinterpret_cast<uintptr_t>(this) + 0x66) = *(uint16_t *)(reinterpret_cast<uintptr_t>(this) + 0x7a);
+  stub_stub_FixedString_operator_assign(reinterpret_cast<uintptr_t>(this) + 0x68,reinterpret_cast<uintptr_t>(this) + 0x7c);
   (*(int8_t *)((char *)this + 0x6c)) = (char)(*(uint32_t *)((char *)this + 0x80));
-  *(uint8_t *)(((uintptr_t)this) + 0x6d) = *(uint8_t *)(((uintptr_t)this) + 0x81);
-  *(uint8_t *)(((uintptr_t)this) + 0x6e) = *(uint8_t *)(((uintptr_t)this) + 0x82);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x6d) = *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x81);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x6e) = *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x82);
   (*(uint32_t *)((char *)this + 0x70)) = (*(uint32_t *)((char *)this + 0x84));
   (*(uint32_t *)((char *)this + 0x74)) = (*(uint32_t *)((char *)this + 0x88));
   (::new ((void *)(&uStack_3c)) LayoutAnchor());
   (*(uint32_t *)((char *)this + 0x8c)) = 0;
   (::new ((void *)(&uStack_48)) LayoutDim());
   (*(uint8_t *)((char *)this + 0x58)) = uStack_48;
-  *(uint8_t *)(((uintptr_t)this) + 0x59) = uStack_47;
-  *(uint8_t *)(((uintptr_t)this) + 0x5a) = uStack_46;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x59) = uStack_47;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x5a) = uStack_46;
   (*(uint32_t *)((char *)this + 0x5c)) = iStack_44;
   (*(uint32_t *)((char *)this + 0x60)) = iStack_40;
   (::new ((void *)(&uStack_48)) LayoutDim());
   (*(uint32_t *)((char *)this + 0x54)) = 0x3f800000;
-  *(uint8_t *)(((uintptr_t)this) + 0x2b) = 1;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x2b) = 1;
   (*(uint8_t *)((char *)this + 0x90)) = 0;
-  *(uint8_t *)(((uintptr_t)this) + 0x91) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x91) = 0;
   return;
 }
 
@@ -834,7 +834,7 @@ undefined1 LayoutFrame::isAutoTextLangScale()
 // ---- Show @ 00f220a4
 void LayoutFrame::Show()
 {
-  *(uint8_t *)(((uintptr_t)this) + 0x29) = 1;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x29) = 1;
   if ((*(uint32_t *)((char *)this + 0x1c)) == 6) {
     reinterpret_cast<Frame *>(this)->AddLevelRecursive(1);
   }
@@ -845,7 +845,7 @@ void LayoutFrame::Show()
 // ---- Hide @ 00f21fec
 void LayoutFrame::Hide()
 {
-  *(uint8_t *)(((uintptr_t)this) + 0x29) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x29) = 0;
   ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 0x2c)))();
   return;
 }
@@ -1478,7 +1478,7 @@ void LayoutFrame::SetAnchorOffset(float f1, float f2)
   uVar1 = ((int32_t)ui01_asf(__v_f1));
   uVar2 = ((int32_t)ui01_asf(__v_f2));
   reinterpret_cast<LayoutDim *>(auStack_24)->SetAbsDim(uVar1, uVar2);
-  reinterpret_cast<LayoutAnchor *>(((uintptr_t)this) + 0x64)->SetPoint((*(FRAMEPOINT_T *)(uintptr_t)((int)(short)(*(uint32_t *)((char *)this + 0x64)))), (*(FRAMEPOINT_T *)(uintptr_t)((int)*(short *)(((uintptr_t)this) + 0x66))), (*(LayoutDim *)(uintptr_t)(auStack_24)));
+  reinterpret_cast<LayoutAnchor *>(reinterpret_cast<uintptr_t>(this) + 0x64)->SetPoint((*(FRAMEPOINT_T *)(uintptr_t)((int)(short)(*(uint32_t *)((char *)this + 0x64)))), (*(FRAMEPOINT_T *)(uintptr_t)((int)*(short *)(reinterpret_cast<uintptr_t>(this) + 0x66))), (*(LayoutDim *)(uintptr_t)(auStack_24)));
   this->onAnchorChanged();
   (::new ((void *)(auStack_24)) LayoutDim());
   return;
@@ -1539,8 +1539,8 @@ void LayoutFrame::SetLayOutSize(LayoutDim v1)
 {
   uintptr_t __b_v1 = (uintptr_t)&v1;
   (*(uint8_t *)((char *)this + 0x58)) = ui01_fldd((uintptr_t)__b_v1, 0);
-  *(uint8_t *)(((uintptr_t)this) + 0x59) = ui01_fldd((uintptr_t)__b_v1, (1) * 4);
-  *(uint8_t *)(((uintptr_t)this) + 0x5a) = ui01_fldd((uintptr_t)__b_v1, (2) * 4);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x59) = ui01_fldd((uintptr_t)__b_v1, (1) * 4);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x5a) = ui01_fldd((uintptr_t)__b_v1, (2) * 4);
   (*(uint32_t *)((char *)this + 0x5c)) = *(int *)(__b_v1 + 4);
   (*(uint32_t *)((char *)this + 0x60)) = *(int *)(__b_v1 + 8);
   ((ui01_Fn)(*(void **)((*(uint32_t *)((char *)this + 0x0)) + 0x4c)))();

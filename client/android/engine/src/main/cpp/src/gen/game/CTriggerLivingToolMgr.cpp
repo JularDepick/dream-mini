@@ -65,9 +65,9 @@ int * CTriggerLivingToolMgr::getLivingTool(int)
 int CTriggerLivingToolMgr::getLivingToolByIndex(int arg1)
 {
   int32_t iVar1 = 0;
-  if (((int32_t)(arg1) < (int32_t)((((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x18))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x14))))) >> (int32_t)(3)) * (-(0x33333333))))))
+  if (((int32_t)(arg1) < (int32_t)((((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x14))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x10))))) >> (int32_t)(3)) * (-(0x33333333))))))
   {
-    iVar1 = (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x14))) + (arg1 * 0x28));
+    iVar1 = (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x10))) + (arg1 * 0x28));
   }
   else
   {

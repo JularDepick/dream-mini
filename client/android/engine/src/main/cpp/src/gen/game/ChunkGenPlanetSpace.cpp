@@ -66,7 +66,7 @@ int * ChunkGenPlanetSpace::createSpawnPoint(ChunkRandGen&)
 // ---- getBiomeManager @ 00e04f1c
 undefined4 ChunkGenPlanetSpace::getBiomeManager()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x1c));
+  return (*(unsigned int *)((char *)(const void *)this + 0x18));
 }
 
 void ChunkGenPlanetSpace::createChunkData(unsigned short*&, unsigned char*&, unsigned char*&, int, int)

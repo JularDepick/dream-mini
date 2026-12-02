@@ -31,10 +31,12 @@ HttpDownloadTask::HttpDownloadTask()
   __unres(((uintptr_t)((uintptr_t)this) + 356),x1);
   __unres(((uintptr_t)((uintptr_t)this) + 360),x2);
   __unres(((uintptr_t)((uintptr_t)this) + 24),x4);
+  this->f0185_u8 = 0;
   __nf<uint8_t>(this, 0x184) = 0;
   __nf<uint8_t>(this, 0x614) = 0;
   __nf<uint32_t>(this, 0x188) = x5;
   __nf<uint8_t>(this, 0x16c) = 0;
+  this->f016d_u8 = 0;
   __nf<uint8_t>(this, 0x5b4) = 0;
   return;
 }

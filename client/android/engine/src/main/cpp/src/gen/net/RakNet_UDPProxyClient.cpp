@@ -22,14 +22,16 @@ inline void *ptr_slot(const void *base, size_t off)
   return reinterpret_cast<void *>(static_cast<uintptr_t>(__nf<uint32_t>(base, off)));
 }
 
-inline RakNet::RakPeerInterface *peer_of(RakNet::UDPProxyClient *self)
+// 指针槽 -> 真指针. 调用点把具名成员直接传进来 (0x04 继承自 PluginInterface2,
+// 0x0c 是 resultHandler), 于是每个调用点本身都是一次对槽位的真实读取.
+inline RakNet::RakPeerInterface *peer_from(uint32_t slot)
 {
-  return static_cast<RakNet::RakPeerInterface *>(ptr_slot(self, 0x4));
+  return reinterpret_cast<RakNet::RakPeerInterface *>(static_cast<uintptr_t>(slot));
 }
 
-inline RakNet::UDPProxyClientResultHandler *handler_of(RakNet::UDPProxyClient *self)
+inline RakNet::UDPProxyClientResultHandler *handler_from(uint32_t slot)
 {
-  return static_cast<RakNet::UDPProxyClientResultHandler *>(ptr_slot(self, 0xc));
+  return reinterpret_cast<RakNet::UDPProxyClientResultHandler *>(static_cast<uintptr_t>(slot));
 }
 
 // RakNetGUID -> AddressOrGUID (guid @0x0, systemAddress @0x10).
@@ -48,7 +50,7 @@ inline unsigned int packet_length(RakNet::Packet *p)
 
 inline unsigned char *packet_data(RakNet::Packet *p)
 {
-  return static_cast<unsigned char *>(ptr_slot(reinterpret_cast<const void *>(p), 0x30));
+  return static_cast<unsigned char *>((void *)(uintptr_t)__nf<uint32_t>(reinterpret_cast<const void *>(p), 0x30));
 }
 
 } // namespace
@@ -99,7 +101,7 @@ void RakNet::UDPProxyClient::SetResultHandler(RakNet::UDPProxyClientResultHandle
 void RakNet::UDPProxyClient::OnLoginProxySuccess(RakNet::Packet* p1)
 {
   // 原库: resultHandler 虚表槽 0x8/4 = vt[2] OnLoginProxySuccess.
-  RakNet::UDPProxyClientResultHandler *h = handler_of(this);
+  RakNet::UDPProxyClientResultHandler *h = handler_from(this->f000c_u32);
   if (h != 0) {
     h->OnLoginProxySuccess(p1);
   }
@@ -110,7 +112,7 @@ void RakNet::UDPProxyClient::OnLoginProxySuccess(RakNet::Packet* p1)
 void RakNet::UDPProxyClient::OnProxyProxySuccess(RakNet::Packet* p1)
 {
   // 原库: resultHandler 虚表槽 0xc/4 = vt[3] OnProxyProxySuccess.
-  RakNet::UDPProxyClientResultHandler *h = handler_of(this);
+  RakNet::UDPProxyClientResultHandler *h = handler_from(this->f000c_u32);
   if (h != 0) {
     h->OnProxyProxySuccess(p1);
   }
@@ -121,7 +123,7 @@ void RakNet::UDPProxyClient::OnProxyProxySuccess(RakNet::Packet* p1)
 void RakNet::UDPProxyClient::OnProxyProxyFailed(RakNet::Packet* p1)
 {
   // 原库: resultHandler 虚表槽 0x10/4 = vt[4] OnProxyProxyFailed.
-  RakNet::UDPProxyClientResultHandler *h = handler_of(this);
+  RakNet::UDPProxyClientResultHandler *h = handler_from(this->f000c_u32);
   if (h != 0) {
     h->OnProxyProxyFailed(p1);
   }
@@ -132,7 +134,7 @@ void RakNet::UDPProxyClient::OnProxyProxyFailed(RakNet::Packet* p1)
 void RakNet::UDPProxyClient::OnNewClientIncoming(RakNet::Packet* p1)
 {
   // 原库: resultHandler 虚表槽 0x14/4 = vt[5] OnNewClientIncoming.
-  RakNet::UDPProxyClientResultHandler *h = handler_of(this);
+  RakNet::UDPProxyClientResultHandler *h = handler_from(this->f000c_u32);
   if (h != 0) {
     h->OnNewClientIncoming(p1);
   }
@@ -175,7 +177,7 @@ void RakNet::UDPProxyClient::LoginToProxy(RakNet::SystemAddress n1, RakNet::RakN
 {
   // 原库: vt[28] GetConnectionState(proxyOwner) == 2 (IS_CONNECTED) 才发登录包;
   // 消息体 = 0x5c + 0x1e + 网络序 64 位口令; vt[22] Send(priority=2, reliability=3).
-  RakNet::RakPeerInterface *peer = peer_of(this);
+  RakNet::RakPeerInterface *peer = peer_from(this->f0004_ptr);
   if (peer == 0) {
     return;
   }
@@ -204,7 +206,7 @@ void RakNet::UDPProxyClient::LoginToProxy(RakNet::SystemAddress n1, RakNet::RakN
 void RakNet::UDPProxyClient::ProxyToProxy(RakNet::SystemAddress n1, RakNet::RakNetGUID n2, RakNet::RakNetGUID n3)
 {
   // 原库: 与 LoginToProxy 同构, 消息号 0x20, 追加写目标 GUID 的 64 位 systemId.
-  RakNet::RakPeerInterface *peer = peer_of(this);
+  RakNet::RakPeerInterface *peer = peer_from(this->f0004_ptr);
   if (peer == 0) {
     return;
   }

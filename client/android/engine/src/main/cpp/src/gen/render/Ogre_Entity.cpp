@@ -162,8 +162,14 @@ void Ogre::Entity::addCustomBone(Ogre::FixedString, Ogre::FixedString, Ogre::Vec
 {
 }
 
-void Ogre::Entity::addCustomSequenceID(int, Ogre::AnimPlayMode)
+// ---- addCustomSequenceID @ 0x00ec3358 ----
+// 反编译: Model* m = *(Model**)(this+0x184); if (m != 0) m->addCustomSequenceID(id, mode);
+void Ogre::Entity::addCustomSequenceID(int id, Ogre::AnimPlayMode mode)
 {
+  Ogre::Model* model = Ogre::RenderSlot::Ptr<Ogre::Model>(this, 0x184, mModelSlot);
+  if (model != 0) {
+    model->addCustomSequenceID(id, mode);
+  }
 }
 
 void Ogre::Entity::addMotion(_cg_ns_Ogre_ModelMotion*)
@@ -444,8 +450,17 @@ undefined4 Ogre::Entity::playBindAnim(int, int)
   return (undefined4)0;
 }
 
+// ---- playCurAnim @ 0x00ec3058 ----
+// 反编译: if (*(int*)(this+0x1d4) >= 0) { if (playAnim(*(int*)(this+0x1d4), *(int*)(this+0x1d8)) != 0)
+//   { *(int*)(this+0x1d4) = -1; *(int*)(this+0x1d8) = -1; } }
 void Ogre::Entity::playCurAnim()
 {
+  if (static_cast<int>(f01d4_u32) >= 0) {
+    if (playAnim(static_cast<int>(f01d4_u32), static_cast<int>(f01d8_u32)) != 0) {
+      f01d4_u32 = 0xffffffffu;
+      f01d8_u32 = 0xffffffffu;
+    }
+  }
 }
 
 void Ogre::Entity::playFlashChain(Ogre::FixedString const&, Ogre::Vector3, int, int)
@@ -481,8 +496,11 @@ void Ogre::Entity::releaseChildObject(Ogre::MovableObject*)
 {
 }
 
-void Ogre::Entity::setBoreder(Ogre::Material*)
+// ---- setBoreder @ 0x00ec1cb0 ----
+// 反编译: *(undefined4 *)(this + 0x1f4) = param_2; 指针槽按 RenderSlot 口径登记.
+void Ogre::Entity::setBoreder(Ogre::Material* border)
 {
+  this->f01f4_u32 = Ogre::RenderSlot::Put(this, 0x1f4, border);
 }
 
 void Ogre::Entity::setCustomBone(Ogre::FixedString, Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const&)
@@ -558,8 +576,14 @@ void Ogre::Entity::setUVMaskSpeed(Ogre::Vector2)
 {
 }
 
+// ---- stopAnim @ 0x00ec2bf4 ----
+// 反编译: Model* m = *(Model**)(this+0x184); if (m != 0) m->stopAnim();
 void Ogre::Entity::stopAnim()
 {
+  Ogre::Model* model = Ogre::RenderSlot::Ptr<Ogre::Model>(this, 0x184, mModelSlot);
+  if (model != 0) {
+    model->stopAnim();
+  }
 }
 
 void Ogre::Entity::stopAnim(int)

@@ -59,12 +59,12 @@ RakNet::CCRakNetSlidingWindow::~CCRakNetSlidingWindow()
 void RakNet::CCRakNetSlidingWindow::Init(unsigned long long n1, unsigned int n2)
 {
   (void)n1;  // 原库同样丢弃 initialRTT
-  __setd(this, 0x48, kNegOne);
-  __setd(this, 0x40, kNegOne);
-  __setd(this, 0x38, kNegOne);
+  (__nf<double>(this, 0x48) = kNegOne);
+  (__nf<double>(this, 0x40) = kNegOne);
+  (__nf<double>(this, 0x38) = kNegOne);
   __nf<uint32_t>(this, 0x0) = (uint32_t)n2;          // MTU
-  __setd(this, 0x8, (double)n2);                     // CWND = MTU
-  __setd(this, 0x10, 0.0);                           // B
+  (__nf<double>(this, 0x8) = (double)n2);                     // CWND = MTU
+  (__nf<double>(this, 0x10) = 0.0);                           // B
   __nf<uint64_t>(this, 0x18) = 0;                    // lastUpdateTime
   __nf<uint32_t>(this, 0x20) = 0;
   __nf<uint32_t>(this, 0x24) = 0;
@@ -98,7 +98,7 @@ undefined4 RakNet::CCRakNetSlidingWindow::GetTransmissionBandwidth(unsigned long
   (void)n1;
   (void)n2;
   __nf<uint8_t>(this, 0x30) = b4 ? 1 : 0;
-  double cwnd = __getd(this, 0x8);
+  double cwnd = __nf<double>(this, 0x8);
   double want = (double)n3;
   if (!(want <= cwnd)) {
   return 0;
@@ -146,16 +146,16 @@ void RakNet::CCRakNetSlidingWindow::OnResend(unsigned long long n1, unsigned lon
   if (__nf<uint8_t>(this, 0x30) == 0 || __nf<uint8_t>(this, 0x28) != 0) {
   return;
   }
-  double cwnd = __getd(this, 0x8);
+  double cwnd = __nf<double>(this, 0x8);
   double twiceMtu = (double)(__nf<uint32_t>(this, 0x0) << 1);
   if (!(cwnd > twiceMtu)) {
   return;
   }
   double halved = cwnd * 0.5;
   double mtu = (double)__nf<uint32_t>(this, 0x0);
-  __setd(this, 0x10, (halved < mtu) ? mtu : halved);
+  (__nf<double>(this, 0x10) = (halved < mtu) ? mtu : halved);
   __nf<uint32_t>(this, 0x24) = __nf<uint32_t>(this, 0x20);
-  __setd(this, 0x8, mtu);
+  (__nf<double>(this, 0x8) = mtu);
   __nf<uint8_t>(this, 0x28) = 1;
   return;
 }
@@ -166,7 +166,13 @@ void RakNet::CCRakNetSlidingWindow::OnNAK(unsigned long long n1, RakNet::uint24_
   (void)n1;
   (void)n2;
   if (__nf<uint8_t>(this, 0x30) != 0 && __nf<uint8_t>(this, 0x28) == 0) {
-  __setd(this, 0x10, __getd(this, 0x8) * 0.5);
+  // 原库 @0x0102f4f8 / @0x0102f4fa: CWND 按两个 32 位字读取 (0x0c 高位, 0x08 低位),
+  // 再按 double 位模式还原, 与 32 位镜像口径一致.
+  uint64_t cwndBits = ((uint64_t)__nf<uint32_t>(this, 0xc) << 32) |
+                      (uint64_t)__nf<uint32_t>(this, 0x8);
+  double cwnd = 0.0;
+  ::memcpy(&cwnd, &cwndBits, sizeof(cwnd));
+  __nf<double>(this, 0x10) = cwnd * 0.5;
   }
   return;
 }
@@ -211,9 +217,9 @@ void RakNet::CCRakNetSlidingWindow::OnSendNACK(unsigned long long n1, unsigned i
 undefined8 RakNet::CCRakNetSlidingWindow::GetRTOForRetransmission(unsigned char n1)
 {
   (void)n1;
-  double rtt2 = __getd(this, 0x40);
+  double rtt2 = __nf<double>(this, 0x40);
   if (rtt2 != kNegOne) {
-  double sum = (rtt2 + rtt2) + (__getd(this, 0x48) * 4.0);
+  double sum = (rtt2 + rtt2) + (__nf<double>(this, 0x48) * 4.0);
   uint64_t v = (uint64_t)sum + 30000ull;
   if ((v >> 32) == 0 && (uint32_t)v <= 2000000u) {
   return v;
@@ -245,7 +251,7 @@ undefined8 RakNet::CCRakNetSlidingWindow::GetLocalReceiveRate(unsigned long long
 // ---- GetRTT @ 0102f5d0
 double RakNet::CCRakNetSlidingWindow::GetRTT()
 {
-  double rtt = __getd(this, 0x38);
+  double rtt = __nf<double>(this, 0x38);
   if (rtt == kNegOne) {
   return 0.0;
   }
@@ -315,7 +321,7 @@ undefined8 RakNet::CCRakNetSlidingWindow::GetBytesPerSecondLimitByCongestionCont
 // 这里先按 64 位饱和转换再取低 32 位, 与实测的截断结果一致.
 unsigned int RakNet::CCRakNetSlidingWindow::GetSenderRTOForACK()
 {
-  double rtt = __getd(this, 0x38);
+  double rtt = __nf<double>(this, 0x38);
   if (rtt == kNegOne) {
   return 0;
   }
@@ -337,8 +343,8 @@ bool RakNet::CCRakNetSlidingWindow::ShouldSendACKs(unsigned long long n1, unsign
 // ---- IsInSlowStart @ 0102f758
 bool RakNet::CCRakNetSlidingWindow::IsInSlowStart()
 {
-  double b = __getd(this, 0x10);
-  if (__getd(this, 0x8) <= b) {
+  double b = __nf<double>(this, 0x10);
+  if (__nf<double>(this, 0x8) <= b) {
   return true;
   }
   return b == 0.0;
@@ -353,8 +359,8 @@ void RakNet::CCRakNetSlidingWindow::OnAck(unsigned long long n1, unsigned long l
   (void)f5;
   (void)f6;
   double sample = (double)n2;
-  double rtt2 = __getd(this, 0x40);
-  __setd(this, 0x38, sample);
+  double rtt2 = __nf<double>(this, 0x40);
+  (__nf<double>(this, 0x38) = sample);
   double rtt3 = sample;
   if (rtt2 != kNegOne) {
   double delta = sample - rtt2;
@@ -362,11 +368,11 @@ void RakNet::CCRakNetSlidingWindow::OnAck(unsigned long long n1, unsigned long l
   int32_t idelta = (int32_t)delta;
   uint32_t absBits = (uint32_t)idelta;
   double absDelta = (double)(idelta < 0 ? -idelta : (int32_t)absBits);
-  rtt3 = __getd(this, 0x48) + (absDelta - __getd(this, 0x48)) * 0.05;
+  rtt3 = __nf<double>(this, 0x48) + (absDelta - __nf<double>(this, 0x48)) * 0.05;
   rtt2 = nextRtt2;
   }
-  __setd(this, 0x48, rtt3);
-  __setd(this, 0x40, rtt2);
+  (__nf<double>(this, 0x48) = rtt3);
+  (__nf<double>(this, 0x40) = rtt2);
   __nf<uint8_t>(this, 0x30) = b7 ? 1 : 0;
   if (!b7) {
   return;
@@ -384,18 +390,18 @@ void RakNet::CCRakNetSlidingWindow::OnAck(unsigned long long n1, unsigned long l
   __nf<uint8_t>(this, 0x29) = 0;
   __nf<uint32_t>(this, 0x24) = __nf<uint32_t>(this, 0x20);
   if (!IsInSlowStart()) {
-  double cwnd = __getd(this, 0x8);
+  double cwnd = __nf<double>(this, 0x8);
   double mtu = (double)__nf<uint32_t>(this, 0x0);
-  __setd(this, 0x8, cwnd + (mtu * mtu) / cwnd);
+  (__nf<double>(this, 0x8) = cwnd + (mtu * mtu) / cwnd);
   return;
   }
   }
   double mtuD = (double)__nf<uint32_t>(this, 0x0);
-  double grown = mtuD + __getd(this, 0x8);
-  __setd(this, 0x8, grown);
-  double b = __getd(this, 0x10);
+  double grown = mtuD + __nf<double>(this, 0x8);
+  (__nf<double>(this, 0x8) = grown);
+  double b = __nf<double>(this, 0x10);
   if (grown > b && b != 0.0) {
-  __setd(this, 0x8, b + (mtuD * mtuD) / grown);
+  (__nf<double>(this, 0x8) = b + (mtuD * mtuD) / grown);
   }
   return;
 }

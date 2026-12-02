@@ -102,24 +102,24 @@ public:
   void GetSourceLocation(google::protobuf::SourceLocation *);  // 0x01646fa0
 
   // ---- 字段 (原库 32 位偏移, 具名) ----
-  std::string const *name_;                // 0x00
-  std::string const *full_name_;           // 0x04
-  FileDescriptor const *file_;             // 0x08
-  Descriptor const *containing_type_;      // 0x0c
-  MessageOptions const *options_;          // 0x10
-  unsigned int mUnk14;                     // 0x14 未定位 (FieldDescriptor::CopyTo 以 +0x15 字节读)
-  int field_count_;                        // 0x18
-  FieldDescriptor *fields_;                // 0x1c 元素步长 0x50
-  int oneof_decl_count_;                   // 0x20
-  OneofDescriptor *oneof_decls_;           // 0x24 元素步长 0x18
-  int nested_type_count_;                  // 0x28
-  Descriptor *nested_types_;               // 0x2c 元素步长 0x48
-  int enum_type_count_;                    // 0x30
-  EnumDescriptor *enum_types_;             // 0x34 元素步长 0x20
-  int extension_range_count_;              // 0x38
-  ExtensionRange *extension_ranges_;       // 0x3c 元素步长 8
-  int extension_count_;                    // 0x40
-  FieldDescriptor *extensions_;            // 0x44 元素步长 0x50
+  std::string const *name_;                // +0x00
+  std::string const *full_name_;           // +0x04
+  FileDescriptor const *file_;             // +0x08
+  Descriptor const *containing_type_;      // +0x0c
+  MessageOptions const *options_;          // +0x10
+  unsigned int mUnk14;                     // +0x14 未定位 (FieldDescriptor::CopyTo 以 +0x15 字节读)
+  int field_count_;                        // +0x18
+  FieldDescriptor *fields_;                // +0x1c 元素步长 0x50
+  int oneof_decl_count_;                   // +0x20
+  OneofDescriptor *oneof_decls_;           // +0x24 元素步长 0x18
+  int nested_type_count_;                  // +0x28
+  Descriptor *nested_types_;               // +0x2c 元素步长 0x48
+  int enum_type_count_;                    // +0x30
+  EnumDescriptor *enum_types_;             // +0x34 元素步长 0x20
+  int extension_range_count_;              // +0x38
+  ExtensionRange *extension_ranges_;       // +0x3c 元素步长 8
+  int extension_count_;                    // +0x40
+  FieldDescriptor *extensions_;            // +0x44 元素步长 0x50
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

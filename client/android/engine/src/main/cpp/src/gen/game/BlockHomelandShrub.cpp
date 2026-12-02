@@ -22,7 +22,7 @@ int BlockHomelandShrub::getClassName() const
 // ---- getGeomName @ 00dbf33c
 int BlockHomelandShrub::getGeomName()
 {
-  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0xb0));
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0xc)) + 0xb0));
 }
 
 void BlockHomelandShrub::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

@@ -124,27 +124,27 @@ public:
   void GetSourceLocation(google::protobuf::SourceLocation *);  // 0x01647028
 
   // ---- 字段 (原库 32 位偏移, 具名; 未定位的字节段按 mUnkNN 具名占位, 使 armv7 上偏移逐一吻合) ----
-  std::string const *name_;              // 0x00
-  std::string const *full_name_;         // 0x04
-  unsigned char mUnk08;                  // 0x08 未定位
-  unsigned char mUnk09[8];               // 0x09 未定位
-  unsigned char mUnk11;                  // 0x11 未定位
-  unsigned char mUnk12[2];               // 0x12 未定位
-  int number_;                          // 0x14
-  int type_;                            // 0x18 见 Type
-  int label_;                           // 0x1c 见 Label
-  bool is_extension_;                   // 0x20
-  unsigned char mUnk21[7];              // 0x21 未定位
-  Descriptor const *containing_type_;   // 0x28
-  OneofDescriptor const *containing_oneof_;  // 0x2c
-  Descriptor const *extension_scope_;   // 0x30
-  unsigned char mUnk34;                 // 0x34 未定位
-  unsigned char mUnk35[3];              // 0x35 未定位
-  EnumDescriptor const *enum_type_;     // 0x38 ENUM 字段的枚举描述符 (依据见文件头)
-  unsigned char mUnk3c[4];              // 0x3c 未定位
-  FieldOptions const *options_;         // 0x40
-  bool has_default_value_;              // 0x44
-  unsigned char mUnk45[11];             // 0x45 未定位 (使 32 位 sizeof 落在 0x50)
+  std::string const *name_;              // +0x00
+  std::string const *full_name_;         // +0x04
+  unsigned char mUnk08;                  // +0x08 未定位
+  unsigned char mUnk09[8];               // +0x09 未定位
+  unsigned char mUnk11;                  // +0x11 未定位
+  unsigned char mUnk12[2];               // +0x12 未定位
+  int number_;                          // +0x14
+  int type_;                            // +0x18 见 Type
+  int label_;                           // +0x1c 见 Label
+  bool is_extension_;                   // +0x20
+  unsigned char mUnk21[7];              // +0x21 未定位
+  Descriptor const *containing_type_;   // +0x28
+  OneofDescriptor const *containing_oneof_;  // +0x2c
+  Descriptor const *extension_scope_;   // +0x30
+  unsigned char mUnk34;                 // +0x34 未定位
+  unsigned char mUnk35[3];              // +0x35 未定位
+  EnumDescriptor const *enum_type_;     // +0x38 ENUM 字段的枚举描述符 (依据见文件头)
+  unsigned char mUnk3c[4];              // +0x3c 未定位
+  FieldOptions const *options_;         // +0x40
+  bool has_default_value_;              // +0x44
+  unsigned char mUnk45[11];             // +0x45 未定位 (使 32 位 sizeof 落在 0x50)
 
   // ---- static data members (原库是常量表, 这里保持骨架的声明) ----
   static unsigned int kCppTypeToName;

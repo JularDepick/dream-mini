@@ -26,11 +26,11 @@ public:
   virtual void BackUp(int);  // vt[3]
   virtual void ByteCount() const;  // vt[4]
   // ---- fields (offset / type), 反编译体逐个锁定 ----
-  unsigned char *data_;            // 0x04
-  int size_;                       // 0x08
-  int block_size_;                 // 0x0c 构造时 block_size < 1 则取 size_
-  int position_;                   // 0x10 ByteCount 直读该字
-  int last_returned_size_;         // 0x14 供 BackUp 校验
+  unsigned char *data_;            // +0x04
+  int size_;                       // +0x08
+  int block_size_;                 // +0x0c 构造时 block_size < 1 则取 size_
+  int position_;                   // +0x10 ByteCount 直读该字
+  int last_returned_size_;         // +0x14 供 BackUp 校验
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

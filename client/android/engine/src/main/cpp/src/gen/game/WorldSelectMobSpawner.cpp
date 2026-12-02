@@ -86,7 +86,7 @@ void WorldSelectMobSpawner::setGenerationSwitch(bool arg1)
 // ---- getGenerationSwitch @ 0071c8e0
 undefined1 WorldSelectMobSpawner::getGenerationSwitch()
 {
-  return (*(unsigned char *)((char *)(const void *)this + 0x89));
+  return (*(unsigned char *)((char *)(const void *)this + 0x85));
 }
 
 // ---- setIsFirstSpawn @ 006df84c
@@ -99,7 +99,7 @@ void WorldSelectMobSpawner::setIsFirstSpawn(bool arg1)
 // ---- getIsFirstSpawn @ 0071c8e8
 undefined1 WorldSelectMobSpawner::getIsFirstSpawn()
 {
-  return (*(unsigned char *)((char *)(const void *)this + 0x94));
+  return (*(unsigned char *)((char *)(const void *)this + 0x90));
 }
 
 // ---- getSpawnWorld @ 0071cb2c

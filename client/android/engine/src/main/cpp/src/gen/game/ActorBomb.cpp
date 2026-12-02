@@ -39,7 +39,7 @@ undefined4 ActorBomb::needWalkEffects()
 // ---- canBeCollidedWith @ 00ce409c
 undefined4 ActorBomb::canBeCollidedWith()
 {
-  return ((uint32_t)((*(unsigned int *)((char *)(const void *)this + 0x1c))) >> (uint32_t)(0x1f));
+  return ((uint32_t)((*(unsigned int *)((char *)(const void *)this + 0x18))) >> (uint32_t)(0x1f));
 }
 
 undefined4 ActorBomb::attackedFrom(OneAttackData&, ClientActor*)

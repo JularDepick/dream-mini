@@ -31,13 +31,13 @@ bool EffectParticle::getPosition(WCoord&)
 undefined4 EffectParticle::getScale()
 {
   uint32_t uVar1 = 0;
-  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x24))) == 0))
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x20))) == 0))
   {
     uVar1 = 0x3f800000;
   }
   else
   {
-    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x24)) + 0x24));
+    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x20)) + 0x24));
   }
   return uVar1;
 }
@@ -46,13 +46,13 @@ undefined4 EffectParticle::getScale()
 undefined1 EffectParticle::isShow()
 {
   uint8_t uVar1 = 0;
-  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x24))) == 0))
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x20))) == 0))
   {
     uVar1 = 0;
   }
   else
   {
-    uVar1 = (*(uint8_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x24)) + 0xc3));
+    uVar1 = (*(uint8_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x20)) + 0xc3));
   }
   return uVar1;
 }

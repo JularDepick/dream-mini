@@ -25,7 +25,7 @@ public:
   virtual void SkipMessage(google::protobuf::io::CodedInputStream*);  // vt[3]
   virtual void SkipUnknownEnum(int, int);  // vt[4]
   // 0x04: 收集端; 原库三处调用都按 this+4 取它, 0 表示丢弃.
-  google::protobuf::UnknownFieldSet *unknown_fields_;
+  google::protobuf::UnknownFieldSet *unknown_fields_;  // +0x04
 };
 }
 

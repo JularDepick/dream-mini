@@ -18,7 +18,7 @@ int BlockSimpleSofa::getClassName() const
 // ---- getGeomName @ 006e3e08
 int BlockSimpleSofa::getGeomName()
 {
-  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0xb4));
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0xc)) + 0xb4));
 }
 
 undefined4 BlockSimpleSofa::createBlockProtoMesh(int)

@@ -49,7 +49,7 @@ public:
   unsigned char _pad_0001[3];
   unsigned int f0004_u32;  // high
   unsigned char _pad_0008[4];
-  mutable unsigned int f000c_u32;  // 0x0c cached_size (GetCachedSize/SetCachedSize)
+  mutable unsigned int f000c_u32;  // +0x0c cached_size (GetCachedSize/SetCachedSize)
   unsigned int f0010_ptr;  // certain
   unsigned int f0014_u32;  // certain
   unsigned int f0018_u32;  // certain

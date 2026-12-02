@@ -23,7 +23,7 @@ void ClientMob::load(void const*, int)
 // ---- isSleeping @ 0067fc30
 undefined4 ClientMob::isSleeping()
 {
-  return ((uint32_t)(((*(unsigned int *)((char *)(const void *)this + 0x9c)) & 0x1ff)) >> (uint32_t)(8));
+  return ((uint32_t)(((*(unsigned int *)((char *)(const void *)this + 0x98)) & 0x1ff)) >> (uint32_t)(8));
 }
 
 undefined4 ClientMob::getJumpHighest()
@@ -60,7 +60,7 @@ undefined4 ClientMob::getMoveMode()
 // ---- getAttackTargetType @ 0067fcfc
 undefined4 ClientMob::getAttackTargetType()
 {
-  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x214)) + 0x70));
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x210)) + 0x70));
 }
 
 undefined4 ClientMob::attackedFrom(OneAttackData&, ClientActor*)
@@ -90,13 +90,13 @@ bool ClientMob::isDead()
 undefined4 ClientMob::canNavigation()
 {
   uint8_t bVar1 = 0;
-  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xac))) == 0))
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xa8))) == 0))
   {
     bVar1 = 1;
   }
   else
   {
-    bVar1 = ((*(uint8_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0xac)) + 5)) ^ 1);
+    bVar1 = ((*(uint8_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0xa8)) + 5)) ^ 1);
   }
   return bVar1;
 }
@@ -104,7 +104,7 @@ undefined4 ClientMob::canNavigation()
 // ---- getViewDist @ 0067fc00
 undefined4 ClientMob::getViewDist()
 {
-  return ((*(int32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x214)) + 0x140)) * 100);
+  return ((*(int32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x210)) + 0x140)) * 100);
 }
 
 undefined4 ClientMob::getVerticalFaceSpeed()
@@ -164,13 +164,13 @@ void ClientMob::updateBodyByImportModel()
 undefined4 ClientMob::getMass()
 {
   uint32_t uVar1 = 0;
-  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x214))) == 0))
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x210))) == 0))
   {
     uVar1 = 0;
   }
   else
   {
-    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x214)) + 0x1bc));
+    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x210)) + 0x1bc));
   }
   return uVar1;
 }
@@ -293,9 +293,9 @@ bool ClientMob::canDespawn()
 {
   uint8_t bVar1 = 0;
   bVar1 = 0;
-  if (((int32_t)((-(1))) < (int32_t)(((uint32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x9c)))) << (uint32_t)(0x1e)))))
+  if (((int32_t)((-(1))) < (int32_t)(((uint32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x98)))) << (uint32_t)(0x1e)))))
   {
-    bVar1 = ((uint32_t)(1) < (uint32_t)(((*(int32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x214)) + 100)) - 1)));
+    bVar1 = ((uint32_t)(1) < (uint32_t)(((*(int32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x210)) + 100)) - 1)));
   }
   return bVar1;
 }
@@ -314,9 +314,9 @@ undefined1 ClientMob::needUpdateAI()
 {
   uint8_t uVar1 = 0;
   uVar1 = 0;
-  if (((int32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x1c)))) < (int32_t)(0)))
+  if (((int32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x18)))) < (int32_t)(0)))
   {
-    uVar1 = (*(unsigned char *)((char *)(const void *)this + 0x254));
+    uVar1 = (*(unsigned char *)((char *)(const void *)this + 0x250));
   }
   return uVar1;
 }
@@ -329,13 +329,13 @@ void ClientMob::AddLevelExp2Killer(ClientPlayer*)
 undefined4 ClientMob::GetBlackboardID()
 {
   uint32_t uVar1 = 0;
-  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x2c8))) == 0))
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x2c4))) == 0))
   {
     uVar1 = 0;
   }
   else
   {
-    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x2c8)) + 4));
+    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x2c4)) + 4));
   }
   return uVar1;
 }
@@ -882,13 +882,13 @@ void ClientMob::getInteractData(_cg_tmpl_google_protobuf_RepeatedPtrField_game_c
 // ---- getInteractDef @ 00683d0c
 int ClientMob::getInteractDef(int arg1)
 {
-  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x28c))) + (arg1 * 0xc));
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x288))) + (arg1 * 0xc));
 }
 
 // ---- getInteractNum @ 00683ce4
 int ClientMob::getInteractNum()
 {
-  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x290))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x28c))))) >> (int32_t)(2)) * (-(0x55555555)));
+  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x28c))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x288))))) >> (int32_t)(2)) * (-(0x55555555)));
 }
 
 bool ClientMob::getIsHomeLandPet()
@@ -904,7 +904,7 @@ bool ClientMob::getIsPet()
 // ---- getMonsterDef @ 00683d1c
 undefined4 ClientMob::getMonsterDef()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x214));
+  return (*(unsigned int *)((char *)(const void *)this + 0x210));
 }
 
 int ClientMob::getNearbyItem(_cg_tmpl_std_vector_int_std_allocator_int_const, int)
@@ -963,7 +963,7 @@ bool ClientMob::isInHomeDist(int, int, int)
 // ---- isInteracting @ 00681754
 bool ClientMob::isInteracting()
 {
-  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x280))) != ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x284))));
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x27c))) != ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x280))));
 }
 
 void ClientMob::mobAdult()
@@ -1086,8 +1086,8 @@ void ClientMob::setDisplayName(_cg_tmpl_std_basic_string_char_std_char_traits_ch
 void ClientMob::setHome(int arg1, int arg2, int arg3, int arg4)
 {
   int32_t iVar1 = 0;
-  (*(unsigned int *)((char *)(const void *)this + 0x238)) = arg1;
-  iVar1 = ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xac)));
+  (*(unsigned int *)((char *)(const void *)this + 0x234)) = arg1;
+  iVar1 = ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xa8)));
   (*(uint32_t *)((char *)(uintptr_t)iVar1 + 100)) = arg3;
   (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0x60)) = arg2;
   (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0x68)) = arg4;

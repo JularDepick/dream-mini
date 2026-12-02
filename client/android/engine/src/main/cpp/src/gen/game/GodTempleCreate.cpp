@@ -121,7 +121,7 @@ undefined4 GodTempleCreate::resume(World*, WorldMapData*)
 void GodTempleCreate::saveProgress(int arg1)
 {
   int32_t iVar1 = 0;
-  iVar1 = ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x84)));
+  iVar1 = ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x80)));
   if ((iVar1 != 0))
   {
     if (((int32_t)(arg1) < (int32_t)(0)))
@@ -131,17 +131,17 @@ void GodTempleCreate::saveProgress(int arg1)
     else
     {
       (*(uint8_t *)((char *)(uintptr_t)iVar1 + 0x94)) = 1;
-      iVar1 = ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x84)));
-      (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0x98)) = (*(unsigned int *)((char *)(const void *)this + 0x24));
-      (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0x9c)) = (*(unsigned int *)((char *)(const void *)this + 0x28));
-      (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0xa0)) = (*(unsigned int *)((char *)(const void *)this + 0x2c));
-      iVar1 = ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x84)));
-      (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0xa4)) = (*(unsigned int *)((char *)(const void *)this + 0x30));
-      (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0xa8)) = (*(unsigned int *)((char *)(const void *)this + 0x34));
-      (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0xac)) = (*(unsigned int *)((char *)(const void *)this + 0x38));
-      (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x84)) + 0xb4)) = (*(unsigned int *)((char *)(const void *)this + 0xc));
-      (*(int32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x84)) + 0xb0)) = arg1;
-      (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x84)) + 0xb8)) = (*(unsigned int *)((char *)(const void *)this + 0x20));
+      iVar1 = ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x80)));
+      (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0x98)) = (*(unsigned int *)((char *)(const void *)this + 0x20));
+      (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0x9c)) = (*(unsigned int *)((char *)(const void *)this + 0x24));
+      (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0xa0)) = (*(unsigned int *)((char *)(const void *)this + 0x28));
+      iVar1 = ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x80)));
+      (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0xa4)) = (*(unsigned int *)((char *)(const void *)this + 0x2c));
+      (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0xa8)) = (*(unsigned int *)((char *)(const void *)this + 0x30));
+      (*(uint32_t *)((char *)(uintptr_t)iVar1 + 0xac)) = (*(unsigned int *)((char *)(const void *)this + 0x34));
+      (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x80)) + 0xb4)) = (*(unsigned int *)((char *)(const void *)this + 0x8));
+      (*(int32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x80)) + 0xb0)) = arg1;
+      (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x80)) + 0xb8)) = (*(unsigned int *)((char *)(const void *)this + 0x1c));
     }
   }
   return;

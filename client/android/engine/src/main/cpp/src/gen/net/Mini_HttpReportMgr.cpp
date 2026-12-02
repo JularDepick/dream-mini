@@ -17,7 +17,7 @@ Mini::HttpReportMgr::HttpReportMgr()
   int32_t iVar1 = 0;
 // 编译降级: *((uint32_t)__unres()) = ((uintptr_t)this);
   __unres();
-  __unres(((uintptr_t)((uintptr_t)this) + 48));
+  __unres((uintptr_t)raw_at(this, 0x30));
   __unres(((uintptr_t)((uintptr_t)this) + 52));
 // 编译降级: __unres()<__unres()>::__unres(((uintptr_t)((uintptr_t)this) + 108),1);
 // 编译降级: __unres()<__unres()>::__unres(((uintptr_t)((uintptr_t)this) + 168),1);
@@ -83,7 +83,7 @@ Mini::HttpReportMgr::HttpReportMgr(Ogre::ScriptVM* p1)
   int32_t iVar1 = 0;
 // 编译降级: *((uint32_t)__unres()) = ((uintptr_t)this);
   __unres();
-  __unres(((uintptr_t)((uintptr_t)this) + 48));
+  __unres((uintptr_t)raw_at(this, 0x30));
   __unres(((uintptr_t)((uintptr_t)this) + 52));
 // 编译降级: __unres()<__unres()>::__unres(((uintptr_t)((uintptr_t)this) + 108),1);
 // 编译降级: __unres()<__unres()>::__unres(((uintptr_t)((uintptr_t)this) + 168),1);
@@ -336,9 +336,9 @@ Mini::HttpReportMgr::~HttpReportMgr()
 // 编译降级: __unres()<__unres()>::~__unres(((uintptr_t)((uintptr_t)this) + 108));
   iVar4 = __unres();
   __unres(((uintptr_t)((uintptr_t)this) + 52));
-  __unres(((uintptr_t)((uintptr_t)this) + 48));
+  __unres((uintptr_t)raw_at(this, 0x30));
   pcVar7 = ((uint32_t)__unres());
-  piVar2 = ((uintptr_t)((uintptr_t)this) + 48);
+  piVar2 = (uintptr_t)raw_at(this, 0x30);
   do {
   while( true ) {
   piVar5 = piVar2 + -0xc;
@@ -387,7 +387,7 @@ void Mini::HttpReportMgr::addData(_cg_tmpl_std_basic_string_char_std_char_traits
   uintptr_t piStack_2c = 0;
   uintptr_t piStack_28 = 0;
   if (((uint32_t)__unres()) != 0) {
-  iVar5 = ((uintptr_t)((uintptr_t)this) + 48);
+  iVar5 = (uintptr_t)raw_at(this, 0x30);
   if (iVar5 != 0) {
   __unres(iVar5);
   }
@@ -470,7 +470,7 @@ void Mini::HttpReportMgr::addStandData(_cg_tmpl_std_basic_string_char_std_char_t
   uintptr_t piStack_2c = 0;
   uintptr_t piStack_28 = 0;
   if (((uint32_t)__unres()) != 0) {
-  iVar5 = ((uintptr_t)((uintptr_t)this) + 48);
+  iVar5 = (uintptr_t)raw_at(this, 0x30);
   if (iVar5 != 0) {
   __unres(iVar5);
   }
@@ -554,7 +554,7 @@ void Mini::HttpReportMgr::addTask(_cg_tmpl_std_basic_string_char_std_char_traits
   int32_t iStack_24 = 0;
   int32_t iStack_20 = 0;
   uint32_t uStack_1c = 0;
-  iVar2 = ((uintptr_t)((uintptr_t)this) + 48);
+  iVar2 = (uintptr_t)raw_at(this, 0x30);
   if (iVar2 != 0) {
   __unres(iVar2);
   }
@@ -1021,7 +1021,7 @@ void Mini::HttpReportMgr::customReport(char const* p1, char const* p2)
   int32_t aiStack_28[4];
   iVar2 = __unres() + 0xf93262;
   if (p1 != 0) {
-  iVar3 = ((uintptr_t)((uintptr_t)this) + 48);
+  iVar3 = (uintptr_t)raw_at(this, 0x30);
   if (iVar3 != 0) {
   __unres(iVar3);
   }
@@ -1390,7 +1390,7 @@ void Mini::HttpReportMgr::finishTask(Mini::ReportTask* p1, bool b2)
   int32_t aiStack_38[4];
   uint32_t uStack_30 = 0;
   uint32_t uStack_2c = 0;
-  iVar9 = ((uintptr_t)((uintptr_t)this) + 48);
+  iVar9 = (uintptr_t)raw_at(this, 0x30);
   iVar8 = __unres() + 0xf93c36;
   if (iVar9 != 0) {
   __unres(iVar9);
@@ -1664,7 +1664,7 @@ int Mini::HttpReportMgr::getTask()
 {
   int32_t iVar1 = 0;
   int32_t iVar2 = 0;
-  iVar2 = ((uintptr_t)((uintptr_t)this) + 48);
+  iVar2 = (uintptr_t)raw_at(this, 0x30);
   if (iVar2 != 0) {
   __unres(iVar2);
   }
@@ -2001,7 +2001,7 @@ void Mini::HttpReportMgr::readCache()
   int32_t iVar1 = 0;
   uintptr_t puVar2 = 0;
   if (__nf<int8_t>(this, 0x128) != '\0') {
-  __unres(((uintptr_t)((uintptr_t)this) + 48));
+  __unres((uintptr_t)raw_at(this, 0x30));
   puVar2 = ((uint32_t)__unres());
   iVar1 = __unres(__nf<uint32_t>(this, 0x124),__nf<uint32_t>(this, 0x138),((uint32_t)__unres()),1);
   if (iVar1 == 0) {
@@ -2017,7 +2017,7 @@ void Mini::HttpReportMgr::readCache()
 // 编译降级: iVar1 = __unres(__nf<uint32_t>(this, 0x124),*((uint32_t)__unres()), ((uint32_t)__unres()),1);
   __nf<int32_t>(this, 0x5c) = iVar1;
   __nf<int32_t>(this, 0x40) = iVar1 + 1;
-  __unres(((uintptr_t)((uintptr_t)this) + 48));
+  __unres((uintptr_t)raw_at(this, 0x30));
   }
   return;
 }

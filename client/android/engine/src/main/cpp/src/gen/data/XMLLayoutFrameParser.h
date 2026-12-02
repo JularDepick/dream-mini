@@ -20,7 +20,7 @@ public:
   void FrameStrataParser(char const*);  // 0x00f4b970
   int SizeParser(Ogre::XMLNode);  // 0x00f4b7fc
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[4];  // 0x0004..0x0007
+  unsigned char _pad_0004[4];  // +0x0004..0x0007
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

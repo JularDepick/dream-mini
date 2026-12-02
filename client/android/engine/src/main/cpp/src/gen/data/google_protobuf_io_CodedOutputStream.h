@@ -96,12 +96,12 @@ public:
   bool HadError() const;
 
   // ---- 字段 (原库 32 位偏移, 具名) ----
-  google::protobuf::io::ZeroCopyOutputStream *output_;  // 0x00
-  unsigned char *buffer_;                               // 0x04
-  int buffer_size_;                                     // 0x08
-  int total_bytes_;                                     // 0x0c
-  bool had_error_;                                      // 0x10
-  bool aliasing_enabled_;                               // 0x11
+  google::protobuf::io::ZeroCopyOutputStream *output_;  // +0x00
+  unsigned char *buffer_;                               // +0x04
+  int buffer_size_;                                     // +0x08
+  int total_bytes_;                                     // +0x0c
+  bool had_error_;                                      // +0x10
+  bool aliasing_enabled_;                               // +0x11
 
 private:
   void Advance(int amount);

@@ -34,13 +34,13 @@ public:
   void FreeBuffer();  // 0x0166e11a
   bool WriteBuffer();  // 0x0166e128 (体回 bool: 底层 Write 失败即 false)
   // ---- fields (offset / type), 反编译体逐个锁定 ----
-  google::protobuf::io::CopyingOutputStream *copying_output_;  // 0x04
-  bool close_output_on_delete_;  // 0x08
-  bool had_error_;  // 0x09
-  long long byte_count_;  // 0x10
-  unsigned char *buffer_;  // 0x18
-  int buffer_size_;  // 0x1c
-  int buffer_used_;  // 0x20
+  google::protobuf::io::CopyingOutputStream *copying_output_;  // +0x04
+  bool close_output_on_delete_;  // +0x08
+  bool had_error_;  // +0x09
+  long long byte_count_;  // +0x10
+  unsigned char *buffer_;  // +0x18
+  int buffer_size_;  // +0x1c
+  int buffer_used_;  // +0x20
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

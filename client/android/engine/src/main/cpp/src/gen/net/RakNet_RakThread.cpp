@@ -29,5 +29,5 @@ void RakNet::RakThread::Create(void * p1, void* p2, int n3)
   int rc = pthread_create(&handle, &attr, reinterpret_cast<RakThreadEntry>(p1), p2);
   pthread_attr_destroy(&attr);
   // 句柄在原库里没有落地成员; 失败时保持对象体不变.
-  __setslot(this, 0x0, rc == 0 ? (uint32_t)handle : 0u);
+  (__nf<uint32_t>(this, 0x0) = rc == 0 ? (uint32_t)handle : 0u);
 }

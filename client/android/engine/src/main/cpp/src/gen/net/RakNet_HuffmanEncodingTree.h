@@ -55,8 +55,8 @@ public:
   // root@0x00; encodingTable@0x04 起 256 项, 每项 8 字节. 证据: EncodeArray @0x10315a0
   //   ldrb r2,[r4]; lsls r2,r2,#3; adds r2,r6,r2; ldr r1,[r2,#4]; ldrh r2,[r2,#8]
   // 32 位 sizeof = 0x04 + 256*8 = 0x804 = 2052; 64 位指针 8 字节, 由编译器重排.
-  HuffmanEncodingTreeNode *root;
-  HuffmanEncodingTableEntry encodingTable[256];
+  HuffmanEncodingTreeNode *root;  // +0x00 根节点指针
+  HuffmanEncodingTableEntry encodingTable[256];  // +0x04 起 256 项, 每项 8 字节
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

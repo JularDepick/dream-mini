@@ -13,9 +13,21 @@ unsigned int s_httpFileDownloadMgrInstance = 0;
 // 头结点: +0 颜色 / +4 父 / +8 左 / +0xc 右 / +0x10 计数; 节点: +8 左 / +0xc 右 / +0x10 键 / +0x14 值.
 // 0x0084a914 的 find 与 0x00a37a00 的 _Rb_tree_increment 都按这套偏移还原, 不走真 STL.
 
-inline uint32_t rbField32(uint32_t node, size_t off)
+// _Rb_tree 节点的 32 位镜像布局, 具名成员按镜像偏移命名 (字段具名口径).
+// 头结点与普通节点共用前 5 个槽, 普通节点多一个 +0x14 的值槽.
+struct RbNode32
 {
-  return __nf<uint32_t>((void *)(uintptr_t)node, off);
+  unsigned int f0000_u32;  // 0x00 颜色 (红/黑)
+  unsigned int f0004_u32;  // 0x04 父
+  unsigned int f0008_u32;  // 0x08 左
+  unsigned int f000c_u32;  // 0x0c 右
+  unsigned int f0010_u32;  // 0x10 键
+  unsigned int f0014_u32;  // 0x14 值 (任务指针槽)
+};
+
+inline RbNode32 *rbNode(uint32_t node)
+{
+  return reinterpret_cast<RbNode32 *>(static_cast<uintptr_t>(node));
 }
 
 inline uint32_t rbHeaderOf(void *self)
@@ -26,18 +38,18 @@ inline uint32_t rbHeaderOf(void *self)
 // std::_Rb_tree::find: 命中返回节点地址, 未命中返回头结点地址.
 uint32_t rbFindIntKey(uint32_t header, int key)
 {
-  uint32_t x = rbField32(header, 4);
+  uint32_t x = rbNode(header)->f0004_u32;
   uint32_t y = header;
   while (x != 0) {
-    if (!(key < (int32_t)rbField32(x, 0x10))) {
+    if (!(key < (int32_t)rbNode(x)->f0010_u32)) {
       y = x;
-      x = rbField32(x, 0x8);
+      x = rbNode(x)->f0008_u32;
     }
     else {
-      x = rbField32(x, 0xc);
+      x = rbNode(x)->f000c_u32;
     }
   }
-  if (y == header || key < (int32_t)rbField32(y, 0x10)) {
+  if (y == header || key < (int32_t)rbNode(y)->f0010_u32) {
     return header;
   }
   return y;
@@ -46,20 +58,20 @@ uint32_t rbFindIntKey(uint32_t header, int key)
 // std::_Rb_tree_increment (0x00a37a00): 中序后继, 末尾返回头结点.
 uint32_t rbIncrement32(uint32_t node)
 {
-  if (rbField32(node, 0xc) != 0) {
-    uint32_t x = rbField32(node, 0xc);
-    while (rbField32(x, 0x8) != 0) {
-      x = rbField32(x, 0x8);
+  if (rbNode(node)->f000c_u32 != 0) {
+    uint32_t x = rbNode(node)->f000c_u32;
+    while (rbNode(x)->f0008_u32 != 0) {
+      x = rbNode(x)->f0008_u32;
     }
     return x;
   }
   uint32_t x = node;
-  uint32_t y = rbField32(x, 4);
-  while (x == rbField32(y, 0xc)) {
+  uint32_t y = rbNode(x)->f0004_u32;
+  while (x == rbNode(y)->f000c_u32) {
     x = y;
-    y = rbField32(y, 4);
+    y = rbNode(y)->f0004_u32;
   }
-  if (rbField32(x, 0xc) != y) {
+  if (rbNode(x)->f000c_u32 != y) {
     x = y;
   }
   return x;
@@ -69,8 +81,8 @@ uint32_t rbIncrement32(uint32_t node)
 void rbErase32(uint32_t node)
 {
   while (node != 0) {
-    rbErase32(rbField32(node, 0xc));
-    uint32_t left = rbField32(node, 0x8);
+    rbErase32(rbNode(node)->f000c_u32);
+    uint32_t left = rbNode(node)->f0008_u32;
     ::operator delete((void *)(uintptr_t)node);
     node = left;
   }
@@ -328,7 +340,7 @@ undefined8 HttpFileDownloadMgr::getCostTime(int n1)
   if (node == header) {
     return 0;
   }
-  uint32_t task = rbField32(node, 0x14);
+  uint32_t task = rbNode(node)->f0014_u32;
   if (task == 0) {
     return 0;
   }
@@ -344,7 +356,7 @@ undefined8 HttpFileDownloadMgr::getNetSpeed(int n1)
   if (node == header) {
     return 0;
   }
-  uint32_t task = rbField32(node, 0x14);
+  uint32_t task = rbNode(node)->f0014_u32;
   if (task == 0) {
     return 0;
   }
@@ -360,7 +372,7 @@ undefined4 HttpFileDownloadMgr::getRemoteIp(int n1)
   if (node == header) {
     return 0;
   }
-  uint32_t task = rbField32(node, 0x14);
+  uint32_t task = rbNode(node)->f0014_u32;
   if (task == 0) {
     return 0;
   }
@@ -376,7 +388,7 @@ undefined4 HttpFileDownloadMgr::getTaskProgress(int n1)
   if (node == header) {
     return (undefined4)-2;
   }
-  uint32_t task = rbField32(node, 0x14);
+  uint32_t task = rbNode(node)->f0014_u32;
   if (task == 0) {
     return (undefined4)-2;
   }
@@ -392,7 +404,7 @@ undefined4 HttpFileDownloadMgr::getTaskRespCode(int n1)
   if (node == header) {
     return (undefined4)-2;
   }
-  uint32_t task = rbField32(node, 0x14);
+  uint32_t task = rbNode(node)->f0014_u32;
   if (task == 0) {
     return (undefined4)-2;
   }
@@ -557,7 +569,7 @@ undefined4 HttpFileDownloadMgr::stopAllTasks()
   uint32_t header = rbHeaderOf(this);
   uint32_t node = __nf<uint32_t>(this, 0xc);
   while (node != header) {
-    uint32_t task = rbField32(node, 0x14);
+    uint32_t task = rbNode(node)->f0014_u32;
     if (task != 0) {
       ((HttpFileTask *)(uintptr_t)task)->request_stop();
     }
@@ -572,7 +584,7 @@ undefined4 HttpFileDownloadMgr::stopTask(int n1)
   uint32_t header = rbHeaderOf(this);
   uint32_t node = rbFindIntKey(header, n1);
   if (node == header) { return (undefined4)0xfffffffe; }
-  uint32_t task = rbField32(node, 0x14);
+  uint32_t task = rbNode(node)->f0014_u32;
   if (task != 0) { ((HttpFileTask *)(uintptr_t)task)->request_stop(); }
   return 0;
 }

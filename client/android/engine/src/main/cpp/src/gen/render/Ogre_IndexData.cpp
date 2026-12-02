@@ -2,6 +2,7 @@
 // class: Ogre::IndexData
 #include "gen/render/Ogre_IndexData.h"
 #include "gen/render/Ogre_RuntimeClass.h"
+#include "gen/render/render_ptr_slot.h"
 
 Ogre::IndexData::IndexData()
 {
@@ -60,8 +61,14 @@ Ogre::BaseObject* Ogre::IndexData::newObject()
   return new Ogre::IndexData();
 }
 
+// ---- unlock @ 0x00e82f24 ----
+// 反编译: 锁定块指针 *(undefined4 *)(this + 0x24) 非空时, 把该块 +0x0c 的脏标志置 1.
 void Ogre::IndexData::unlock()
 {
+  unsigned char* block = Ogre::RenderSlot::Ptr<unsigned char>(this, 0x24, f0024_ptr);
+  if (block != 0) {
+    block[0x0c] = 1;
+  }
 }
 
 Ogre::RuntimeClass Ogre::IndexData::m_RTTI("IndexData", &Ogre::IndexBuffer::m_RTTI, 100, &Ogre::IndexData::newObject);

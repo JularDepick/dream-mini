@@ -159,7 +159,7 @@ Button::Button()
   iVar2 = iRam00f7493c;
   (*(uint32_t *)((char *)this + 0x184)) = 0;
   (*(uint32_t *)((char *)this + 0x188)) = 0;
-  *(uint8_t *)(((uintptr_t)this) + 0x19e) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x19e) = 0;
   iVar2 = *(int *)(iVar2 + 0xf74846);
   (*(uint32_t *)((char *)this + 0x1bc)) = iVar1;
   iVar2 = iVar2 + 0xc;
@@ -167,7 +167,7 @@ Button::Button()
   (*(uint32_t *)((char *)this + 0x1cc)) = iVar2;
   (*(uint32_t *)((char *)this + 0xe8)) = 3;
   (*(uint8_t *)((char *)this + 0x19c)) = 0;
-  *(uint8_t *)(((uintptr_t)this) + 0x19d) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x19d) = 0;
   (*(uint32_t *)((char *)this + 0x1a0)) = 0;
   (*(uint32_t *)((char *)this + 0x1a4)) = 0;
   (*(uint32_t *)((char *)this + 0x18c)) = (*(uint32_t *)((char *)this + 0x2c));
@@ -180,17 +180,17 @@ Button::Button()
   (*(uint32_t *)((char *)this + 0x1b4)) = 0;
   (*(uint32_t *)((char *)this + 0x1b0)) = 0;
   (*(uint8_t *)((char *)this + 0x164)) = 0;
-  *(uint8_t *)(((uintptr_t)this) + 0x165) = 0;
-  *(uint8_t *)(((uintptr_t)this) + 0x166) = 0;
-  *(uint8_t *)(((uintptr_t)this) + 0x167) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x165) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x166) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x167) = 0;
   (*(uint8_t *)((char *)this + 0x168)) = 0;
-  *(uint8_t *)(((uintptr_t)this) + 0x169) = 0;
-  stub_stub_func_0x0064240c(((uintptr_t)this) + 0x164,0,0x18);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x169) = 0;
+  stub_stub_func_0x0064240c(reinterpret_cast<uintptr_t>(this) + 0x164,0,0x18);
   (*(uint32_t *)((char *)this + 0x1c8)) = 0;
   iVar2 = iRam00f74944;
-  *(uint8_t *)(((uintptr_t)this) + 0x19f) = 0;
-  stub_stub_func_0x0187157c(((uintptr_t)this) + 0x1c4,iVar2 + 0xf748e2,0);
-  stub_stub_func_0x0187157c(((uintptr_t)this) + 0x1cc,iRam00f74948 + 0xf748f2,0);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x19f) = 0;
+  stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(this) + 0x1c4,iVar2 + 0xf748e2,0);
+  stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(this) + 0x1cc,iRam00f74948 + 0xf748f2,0);
   (*(uint32_t *)((char *)this + 0x1d4)) = 0;
   (*(uint32_t *)((char *)this + 0x1d0)) = 0;
   return;
@@ -931,7 +931,7 @@ uint Button::GetPushedState()
 // ---- GetStateRegion @ 00f74d88
 undefined4 Button::GetStateRegion(int n1)
 {
-  return (undefined4)(*(uint32_t *)(((uintptr_t)this) + (n1 + 0x58) * 4 + 4));
+  return (undefined4)(*(uint32_t *)((char *)this + 0x164 + n1 * 4));
 }
 
 // ---- GetText @ 00f74dac

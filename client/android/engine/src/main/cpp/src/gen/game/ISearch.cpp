@@ -34,7 +34,7 @@ void ISearch::resetParent(Node, Node, Map const&, ASEnvironmentOptions const&)
 // ---- stopCriterion @ 0098f8ac
 bool ISearch::stopCriterion()
 {
-  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x68))) == 0);
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x64))) == 0);
 }
 
 void ISearch::MoveCost(int, int, int, int, int, int, ASEnvironmentOptions const&)

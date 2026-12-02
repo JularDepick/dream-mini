@@ -44,6 +44,7 @@ GameNetManager::GameNetManager()
   // 未还原: *param_1 = iVar1 + 8;
   iVar1 = __unres();
   __nf<uint8_t>(this, 0x1) = 0;
+  this->f0004_u8 = 0;
   __nf<uint32_t>(this, 0xc) = 0;
   __nf<uint32_t>(this, 0x10) = 0;
   __nf<uint32_t>(this, 0x1c) = 0;

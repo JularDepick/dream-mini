@@ -52,12 +52,12 @@ undefined4 SaplingMaterial::canStayOnPos(WorldProxy*, WCoord const&)
 bool SaplingMaterial::canThisPlantGrowOnThisBlockID(int arg1)
 {
   uint8_t bVar1 = 0;
-  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xc))) == 0x103))
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8))) == 0x103))
   {
     bVar1 = (arg1 == 0x89);
   }
   else
-    if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xc))) == 0x107))
+    if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8))) == 0x107))
     {
       bVar1 = (arg1 == 0x74);
     }

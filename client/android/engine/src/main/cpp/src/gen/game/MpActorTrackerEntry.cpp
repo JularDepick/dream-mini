@@ -70,7 +70,7 @@ void MpActorTrackerEntry::sendPlayerEnterToClient(int, ClientPlayer*)
 // ---- shouldRemoveEntry @ 00a8d178
 undefined1 MpActorTrackerEntry::shouldRemoveEntry()
 {
-  return (*(unsigned char *)((char *)(const void *)this + 0x20));
+  return (*(unsigned char *)((char *)(const void *)this + 0x1c));
 }
 
 void MpActorTrackerEntry::updateTracker(_cg_tmpl_std_set_ClientPlayer_std_less_ClientPlayer_std_allocator_ClientPlayer_const)

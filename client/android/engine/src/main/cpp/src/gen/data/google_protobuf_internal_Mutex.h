@@ -24,7 +24,7 @@ public:
   void Lock();  // 0x016402b4
   void Unlock();  // 0x016400c4
 
-  pthread_mutex_t *mu_;  // 0x00 互斥体指针
+  pthread_mutex_t *mu_;  // +0x00 互斥体指针
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

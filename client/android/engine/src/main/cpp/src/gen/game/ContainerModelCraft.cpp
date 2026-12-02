@@ -21,7 +21,7 @@ ContainerModelCraft::~ContainerModelCraft()
 // ---- index2Grid @ 00703e2c
 undefined4 ContainerModelCraft::index2Grid(int arg1)
 {
-  return (((uint32_t)(uintptr_t)this + ((arg1 - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8)))) * 0x3c)) + 0x50);
+  return (((uint32_t)reinterpret_cast<uintptr_t>(this) + ((arg1 - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4)))) * 0x3c)) + 0x50);
 }
 
 void ContainerModelCraft::afterChangeGrid(int)
@@ -31,7 +31,7 @@ void ContainerModelCraft::afterChangeGrid(int)
 // ---- canPutItem @ 00703e3c
 undefined4 ContainerModelCraft::canPutItem(int arg1)
 {
-  return ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8))) + 1) != arg1);
+  return ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4))) + 1) != arg1);
 }
 
 void ContainerModelCraft::onAttachUI()

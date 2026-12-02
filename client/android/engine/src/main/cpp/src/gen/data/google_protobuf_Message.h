@@ -33,8 +33,8 @@ class Reflection;
 //     证明 vt[19] 是按字节回传而非回传指针.
 struct Metadata
 {
-  Descriptor const *descriptor;  // 0x00
-  Reflection const *reflection;  // 0x04
+  Descriptor const *descriptor;  // +0x00
+  Reflection const *reflection;  // +0x04
 };
 
 class Message : public google::protobuf::MessageLite

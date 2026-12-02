@@ -18,7 +18,7 @@ WorldBlueprint::~WorldBlueprint()
 // ---- index2Grid @ 0071c960
 undefined4 WorldBlueprint::index2Grid(int arg1)
 {
-  return (((uint32_t)(uintptr_t)this + ((arg1 - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8)))) * 0x3c)) + 0x50);
+  return (((uint32_t)reinterpret_cast<uintptr_t>(this) + ((arg1 - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4)))) * 0x3c)) + 0x50);
 }
 
 void WorldBlueprint::afterChangeGrid(int)
@@ -28,7 +28,7 @@ void WorldBlueprint::afterChangeGrid(int)
 // ---- canPutItem @ 0071c970
 undefined4 WorldBlueprint::canPutItem(int arg1)
 {
-  return ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8))) + 1) != arg1);
+  return ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4))) + 1) != arg1);
 }
 
 void WorldBlueprint::onAttachUI()

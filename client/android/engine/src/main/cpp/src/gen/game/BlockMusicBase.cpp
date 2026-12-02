@@ -55,7 +55,7 @@ undefined4 BlockMusicBase::getSegmentMask()
 // ---- getActivateSound @ 006cfa60
 undefined4 BlockMusicBase::getActivateSound()
 {
-  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0xb4));
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0xc)) + 0xb4));
 }
 
 static_assert(sizeof(BlockMusicBase_layout32) == 16, "sizeof mismatch for BlockMusicBase");

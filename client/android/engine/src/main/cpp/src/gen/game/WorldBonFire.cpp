@@ -120,7 +120,7 @@ undefined4 WorldBonFire::getAttractCountDown(int)
 // ---- getAttractStatus @ 00722a54
 undefined4 WorldBonFire::getAttractStatus()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0xa4));
+  return (*(unsigned int *)((char *)(const void *)this + 0xa0));
 }
 
 int WorldBonFire::getFireStatus()
@@ -141,7 +141,7 @@ undefined4 WorldBonFire::getHeatWeakRate(int)
 // ---- getMeatNum @ 00722710
 bool WorldBonFire::getMeatNum()
 {
-  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x78))) != 0);
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x74))) != 0);
 }
 
 int WorldBonFire::getNextStateItemId()
@@ -157,7 +157,7 @@ undefined4 WorldBonFire::getRoastCountDown(int)
 // ---- getRoastState @ 00722a4c
 undefined4 WorldBonFire::getRoastState()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x9c));
+  return (*(unsigned int *)((char *)(const void *)this + 0x98));
 }
 
 undefined4 WorldBonFire::hasArriveActor()

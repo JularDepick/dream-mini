@@ -22,7 +22,7 @@ int BlockSimpleDoor::getClassName() const
 // ---- getGeomName @ 00da1968
 int BlockSimpleDoor::getGeomName()
 {
-  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0xb4));
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0xc)) + 0xb4));
 }
 
 void BlockSimpleDoor::getBaseTexName(char*, BlockDef const*, int&)

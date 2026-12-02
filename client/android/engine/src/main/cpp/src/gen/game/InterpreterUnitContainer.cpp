@@ -17,7 +17,7 @@ InterpreterUnitContainer::~InterpreterUnitContainer()
 // ---- index2Grid @ 00dda030
 undefined4 InterpreterUnitContainer::index2Grid(int arg1)
 {
-  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x124))) + ((arg1 - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8)))) * 0x3c));
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x120))) + ((arg1 - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4)))) * 0x3c));
 }
 
 void InterpreterUnitContainer::afterChangeGrid(int)
@@ -94,13 +94,13 @@ void InterpreterUnitContainer::onAttachToMech()
 // ---- getGridNum @ 00dda00c
 undefined4 InterpreterUnitContainer::getGridNum()
 {
-  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x128))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x124))))) >> (int32_t)(2)) * (-(0x11111111)));
+  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x124))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x120))))) >> (int32_t)(2)) * (-(0x11111111)));
 }
 
 // ---- setValueInt @ 00dd9ff4
 void InterpreterUnitContainer::setValueInt(int arg1, int arg2)
 {
-  (*(uint32_t *)(((char *)this + ((arg2 + 0x1e) * 4)) + 4)) = arg1;
+  (*(uint32_t *)(((char *)this + 0x7c + arg2 * 4))) = arg1;
   return;
 }
 
@@ -143,20 +143,20 @@ undefined4 InterpreterUnitContainer::extractOne(World*, WCoord const&, int)
 // ---- getActiveInterID @ 00ddadb0
 undefined4 InterpreterUnitContainer::getActiveInterID()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x120));
+  return (*(unsigned int *)((char *)(const void *)this + 0x11c));
 }
 
 // ---- getActiveInterSpeed @ 00ddadb8
 int InterpreterUnitContainer::getActiveInterSpeed()
 {
   int32_t iVar1 = 0;
-  if (((uint32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x7c))) - 2)) < (uint32_t)(5)))
+  if (((uint32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x78))) - 2)) < (uint32_t)(5)))
   {
-    iVar1 = ((uint32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x7c)))) << (uint32_t)(1));
+    iVar1 = ((uint32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x78)))) << (uint32_t)(1));
   }
   else
   {
-    (*(unsigned int *)((char *)(const void *)this + 0x7c)) = 2;
+    (*(unsigned int *)((char *)(const void *)this + 0x78)) = 2;
     iVar1 = 4;
   }
   return iVar1;

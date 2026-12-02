@@ -26,7 +26,7 @@ public:
   void sortPointClockwise(_cg_tmpl_std_vector_cv_Point_int_std_allocator_cv_Point_int);  // 0x0171f730
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x20];
-  unsigned char _pad_0024[36];  // 0x0024..0x0047
+  unsigned char _pad_0024[36];  // +0x0024..0x0047
 };
 }
 

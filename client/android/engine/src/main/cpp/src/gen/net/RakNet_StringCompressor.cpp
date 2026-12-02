@@ -53,9 +53,17 @@ RakNet::StringCompressor::StringCompressor()
   m->size = 0;
   m->allocated = 0;
   m->sorted = 0;
+  // 原库 @0x0102bbbe..0x0102bbc4: 对象槽 0x08 / 0x00 / 0x04 三个 4 字节槽与 0x14 字节槽清零.
+  this->f0008_u32 = 0;
+  this->f0000_u32 = 0;
+  this->f0004_u32 = 0;
+  this->f0014_u8 = 0;
   RakNet::HuffmanEncodingTree *tree = new RakNet::HuffmanEncodingTree();
   tree->GenerateFromFrequencyTable(const_cast<unsigned int *>(kDefaultFrequencies));
   netrt::map_set(m, 0, (uint32_t)(uintptr_t)tree);
+  // 侧表是宿主 ABI 的承载, 对象槽 0x04 / 0x08 始终与原库口径同步.
+  this->f0004_u32 = m->size;
+  this->f0008_u32 = m->allocated;
   return;
 }
 
@@ -63,7 +71,9 @@ RakNet::StringCompressor::StringCompressor()
 RakNet::StringCompressor::~StringCompressor()
 {
   netrt::StrMap *m = netrt::strmap_for(this);
-  for (uint32_t i = 0; i < m->size; i++) {
+  // 原库 @0x0102b61e: 条目数直接读对象槽 0x04.
+  uint32_t count = this->f0004_u32;
+  for (uint32_t i = 0; i < count; i++) {
     RakNet::HuffmanEncodingTree *tree = reinterpret_cast<RakNet::HuffmanEncodingTree *>(m->items[i].value);
     if (tree != 0) {
       delete tree;

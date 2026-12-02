@@ -180,10 +180,10 @@ Slider::Slider()
   (*(uint32_t *)((char *)this + 0x180)) = 1;
   (*(uint32_t *)((char *)this + 0x17c)) = 6;
   (*(uint8_t *)((char *)this + 0x178)) = 0;
-  *(uint8_t *)(((uintptr_t)this) + 0x179) = 1;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x179) = 1;
   (*(uint32_t *)((char *)this + 0x184)) = iRam00f38e2c;
   (*(uint8_t *)((char *)this + 0x18c)) = 0;
-  *(uint8_t *)(((uintptr_t)this) + 0x18d) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x18d) = 0;
   return;
 }
 
@@ -207,12 +207,12 @@ Slider::Slider(Slider const& p1)
   (*(uint32_t *)((char *)this + 0x170)) = *(int *)(__b_p1 + 0x170);
   (*(uint32_t *)((char *)this + 0x174)) = *(int *)(__b_p1 + 0x174);
   (*(uint8_t *)((char *)this + 0x178)) = *(uint8_t *)(__b_p1 + 0x178);
-  *(uint8_t *)(((uintptr_t)this) + 0x179) = *(uint8_t *)(__b_p1 + 0x179);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x179) = *(uint8_t *)(__b_p1 + 0x179);
   (*(uint32_t *)((char *)this + 0x180)) = *(int *)(__b_p1 + 0x180);
   (*(uint32_t *)((char *)this + 0x17c)) = *(int *)(__b_p1 + 0x17c);
   (*(uint32_t *)((char *)this + 0x184)) = *(int *)(__b_p1 + 0x184);
   (*(uint32_t *)((char *)this + 0x188)) = *(int *)(__b_p1 + 0x188);
-  *(uint8_t *)(((uintptr_t)this) + 0x18d) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x18d) = 0;
   return;
 }
 
@@ -974,13 +974,31 @@ undefined4 Slider::GetValueStep()
 }
 
 // ---- SetMaxValue @ 00f390e4
-void Slider::SetMaxValue(float)
+void Slider::SetMaxValue(float f1)
 {
+  uint32_t uVar2;
+
+  (*(uint32_t *)((char *)this + 0x16c)) = ui01_fb(f1);
+  uVar2 = (*(uint32_t *)((char *)this + 0x168));
+  if (!(ui01_asf(ui01_fb(f1)) > ui01_asf(uVar2))) {
+    uVar2 = ui01_fb(f1);
+  }
+  (*(uint32_t *)((char *)this + 0x168)) = uVar2;
+  return;
 }
 
 // ---- SetMinValue @ 00f390b4
-void Slider::SetMinValue(float)
+void Slider::SetMinValue(float f1)
 {
+  uint32_t uVar2;
+
+  (*(uint32_t *)((char *)this + 0x168)) = ui01_fb(f1);
+  uVar2 = (*(uint32_t *)((char *)this + 0x16c));
+  if (!(ui01_asf(ui01_fb(f1)) < ui01_asf(uVar2))) {
+    uVar2 = ui01_fb(f1);
+  }
+  (*(uint32_t *)((char *)this + 0x16c)) = uVar2;
+  return;
 }
 
 // ---- SetThumbTexture @ 00f39000

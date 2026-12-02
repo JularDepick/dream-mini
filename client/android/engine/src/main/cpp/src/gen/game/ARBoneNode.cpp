@@ -30,7 +30,7 @@ void ARBoneNode::leastSquares(_cg_ns_ARBoneNode_SDKBonePos&)
 // ---- needFixing @ 00fb6bb8
 undefined1 ARBoneNode::needFixing()
 {
-  return (*(unsigned char *)((char *)(const void *)this + 0xed));
+  return (*(unsigned char *)((char *)(const void *)this + 0xe9));
 }
 
 void ARBoneNode::reset()

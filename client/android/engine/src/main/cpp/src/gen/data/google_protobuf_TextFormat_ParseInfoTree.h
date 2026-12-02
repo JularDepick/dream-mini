@@ -31,8 +31,8 @@ public:
   unsigned char _pad_001c[4];
   unsigned int f0020_u32;  // guess
   unsigned int f0024_u32;  // guess
-  unsigned char _pad_0028[4];  // 0x0028..0x002b
-  unsigned int f002c_u32;  // 0x002c 宽 4
+  unsigned char _pad_0028[4];  // +0x0028..0x002b
+  unsigned int f002c_u32;  // +0x002c 宽 4
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -48,8 +48,8 @@ struct google_protobuf_TextFormat_ParseInfoTree_layout32
   unsigned char _pad_001c[4];
   unsigned int f0020_u32;
   unsigned int f0024_u32;
-  unsigned char _pad_0028[4];  // 0x0028..0x002b
-  unsigned int f002c_u32;  // 0x002c 宽 4
+  unsigned char _pad_0028[4];  // +0x0028..0x002b
+  unsigned int f002c_u32;  // +0x002c 宽 4
 };
 #pragma pack(pop)
 }

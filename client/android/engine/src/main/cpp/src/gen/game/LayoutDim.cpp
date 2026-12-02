@@ -65,6 +65,8 @@ LayoutDim::LayoutDim()
 LayoutDim::LayoutDim(LayoutDim const& p1)
 {
   uintptr_t __b_p1 = (uintptr_t)&p1;
+  (*(uint8_t *)((char *)this + 0x1)) = *(uint8_t *)(__b_p1 + 0x1);
+  (*(uint8_t *)((char *)this + 0x2)) = *(uint8_t *)(__b_p1 + 0x2);
   (*(uint32_t *)((char *)this + 0x4)) = ui01_fldd((uintptr_t)__b_p1, (1) * 4);
   (*(uint32_t *)((char *)this + 0x8)) = ui01_fldd((uintptr_t)__b_p1, (2) * 4);
   (*(uint32_t *)((char *)this + 0x4)) = *(uint32_t *)(__b_p1 + 4);
@@ -111,7 +113,8 @@ void LayoutDim::SetAbsDim(int n1, int n2)
 {
   uint32_t uVar1;
 
-  (*(uint32_t *)((char *)this + 0x0)) = 0;
+  (*(uint8_t *)((char *)this + 0x0)) = 0;
+  (*(uint8_t *)((char *)this + 0x1)) = 0;
   (*(uint32_t *)((char *)this + 0x4)) = 0;
   uVar1 = ui01_fb((float)(int32_t)ui01_w32(n1));
   (*(uint32_t *)((char *)this + 0x4)) = uVar1;
@@ -143,13 +146,21 @@ void LayoutDim::SetAbsY(int n1)
 }
 
 // ---- SetRelDim @ 00f21814
-void LayoutDim::SetRelDim(float, float)
+void LayoutDim::SetRelDim(float f1, float f2)
 {
+  (*(uint32_t *)((char *)this + 0x4)) = ui01_fb(f1);
+  (*(uint8_t *)((char *)this + 0x0)) = 1;
+  (*(uint8_t *)((char *)this + 0x1)) = 1;
+  (*(uint32_t *)((char *)this + 0x8)) = ui01_fb(f2);
+  return;
 }
 
 // ---- SetRelX @ 00f21848
-void LayoutDim::SetRelX(float)
+void LayoutDim::SetRelX(float f1)
 {
+  (*(uint32_t *)((char *)this + 0x4)) = ui01_fb(f1);
+  (*(uint8_t *)((char *)this + 0x0)) = 1;
+  return;
 }
 
 // ---- SetRelY @ 00f21850

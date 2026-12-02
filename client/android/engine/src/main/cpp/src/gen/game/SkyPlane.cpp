@@ -66,7 +66,7 @@ undefined4 * SkyPlane::calSunPosOnCloud()
 // ---- getCloudDensity @ 00dee69c
 int SkyPlane::getCloudDensity()
 {
-  return (0xff - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x350))));
+  return (0xff - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x34c))));
 }
 
 void SkyPlane::getDayNightColor(DAYNIGHT_COLOR, float)
@@ -95,7 +95,7 @@ void SkyPlane::getSunDirect()
 // ---- getSunFOV @ 00dee6a8
 undefined4 SkyPlane::getSunFOV()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x320));
+  return (*(unsigned int *)((char *)(const void *)this + 0x31c));
 }
 
 void SkyPlane::getSunPosition(Ogre::Camera*)

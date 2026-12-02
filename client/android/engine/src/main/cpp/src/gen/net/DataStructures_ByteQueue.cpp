@@ -27,7 +27,7 @@ QueueSlot g_slots[kQueueSlots];
 
 unsigned int slot_of(void *self, bool create)
 {
-  unsigned int idx = __slot(self, 0x0);
+  unsigned int idx = __nf<uint32_t>(self, 0x0);
   if (idx != 0 && idx <= (unsigned int)kQueueSlots && g_slots[idx - 1].used)
   {
     return idx;
@@ -43,7 +43,7 @@ unsigned int slot_of(void *self, bool create)
       g_slots[i].used = true;
       g_slots[i].data = 0;
       g_slots[i].maxBytes = 0;
-      __setslot(self, 0x0, (unsigned int)(i + 1));
+      (__nf<uint32_t>(self, 0x0) = (unsigned int)(i + 1));
       return (unsigned int)(i + 1);
     }
   }
@@ -68,10 +68,10 @@ void release_slot(unsigned int idx)
 DataStructures::ByteQueue::ByteQueue()
 {
 
-  __setslot(this, 0x0, 0);
-  __setslot(this, 0x4, 0);
-  __setslot(this, 0x8, 0);
-  __setslot(this, 0xc, 0);
+  (__nf<uint32_t>(this, 0x0) = 0);
+  (__nf<uint32_t>(this, 0x4) = 0);
+  (__nf<uint32_t>(this, 0x8) = 0);
+  (__nf<uint32_t>(this, 0xc) = 0);
   slot_of(this, true);
 }
 
@@ -80,7 +80,7 @@ DataStructures::ByteQueue::~ByteQueue()
 {
 
   release_slot(slot_of(this, false));
-  __setslot(this, 0x0, 0);
+  (__nf<uint32_t>(this, 0x0) = 0);
 }
 
 // ---- Clear @ 001031380
@@ -90,9 +90,9 @@ void DataStructures::ByteQueue::Clear(char const *file, unsigned int line)
   (void)line;
   release_slot(slot_of(this, false));
   slot_of(this, true);
-  __setslot(this, 0x4, 0);
-  __setslot(this, 0x8, 0);
-  __setslot(this, 0xc, 0);
+  (__nf<uint32_t>(this, 0x4) = 0);
+  (__nf<uint32_t>(this, 0x8) = 0);
+  (__nf<uint32_t>(this, 0xc) = 0);
 }
 
 // ---- DecrementReadOffset @ 001031554

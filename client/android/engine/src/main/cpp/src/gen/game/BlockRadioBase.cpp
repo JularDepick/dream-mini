@@ -71,13 +71,13 @@ undefined4 BlockRadioBase::getDelayTicks(int arg1)
 // ---- getActiveID @ 00da5764
 undefined4 BlockRadioBase::getActiveID()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0xc));
+  return (*(unsigned int *)((char *)(const void *)this + 0x8));
 }
 
 // ---- getIdleID @ 00da5768
 undefined4 BlockRadioBase::getIdleID()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0xc));
+  return (*(unsigned int *)((char *)(const void *)this + 0x8));
 }
 
 // ---- getNumSwitch @ 00da576c

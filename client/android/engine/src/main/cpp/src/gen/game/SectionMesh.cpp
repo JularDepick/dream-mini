@@ -30,10 +30,10 @@ void SectionMesh::getMemStat(MemStat&)
 // ---- clearSectionOffset @ 009a82a4
 void SectionMesh::clearSectionOffset()
 {
+  (*(unsigned int *)((char *)(const void *)this + 0x12c)) = 0;
   (*(unsigned int *)((char *)(const void *)this + 0x130)) = 0;
   (*(unsigned int *)((char *)(const void *)this + 0x134)) = 0;
-  (*(unsigned int *)((char *)(const void *)this + 0x138)) = 0;
-  (*(unsigned char *)((char *)(const void *)this + 0x117)) = 1;
+  (*(unsigned char *)((char *)(const void *)this + 0x113)) = 1;
   return;
 }
 
@@ -103,10 +103,10 @@ void SectionMesh::setSectionOffset(WCoord const&)
 // ---- setSectionOffsetY @ 009a824c
 void SectionMesh::setSectionOffsetY(int arg1)
 {
-  (*(unsigned int *)((char *)(const void *)this + 0x130)) = 0;
-  (*(unsigned int *)((char *)(const void *)this + 0x134)) = arg1;
-  (*(unsigned int *)((char *)(const void *)this + 0x138)) = 0;
-  (*(unsigned char *)((char *)(const void *)this + 0x117)) = (arg1 == 0);
+  (*(unsigned int *)((char *)(const void *)this + 0x12c)) = 0;
+  (*(unsigned int *)((char *)(const void *)this + 0x130)) = arg1;
+  (*(unsigned int *)((char *)(const void *)this + 0x134)) = 0;
+  (*(unsigned char *)((char *)(const void *)this + 0x113)) = (arg1 == 0);
   return;
 }
 

@@ -41,7 +41,7 @@ undefined4 ActorBoat::preventActorSpawning()
 // ---- canBeCollidedWith @ 00cd25e8
 undefined4 ActorBoat::canBeCollidedWith()
 {
-  return ((uint32_t)((*(unsigned int *)((char *)(const void *)this + 0x1c))) >> (uint32_t)(0x1f));
+  return ((uint32_t)((*(unsigned int *)((char *)(const void *)this + 0x18))) >> (uint32_t)(0x1f));
 }
 
 void ActorBoat::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
@@ -90,7 +90,7 @@ void ActorBoat::setRiddenByActor(ClientActor*, int)
 // ---- getNumRiddenPos @ 00cd25f4
 undefined4 ActorBoat::getNumRiddenPos()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x1c4));
+  return (*(unsigned int *)((char *)(const void *)this + 0x1c0));
 }
 
 undefined4 * ActorBoat::getRiddenBindPos(ClientActor*)

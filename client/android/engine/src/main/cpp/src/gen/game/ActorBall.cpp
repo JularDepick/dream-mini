@@ -56,7 +56,7 @@ void ActorBall::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 // ---- canBePushed @ 00cc9c0c
 undefined4 ActorBall::canBePushed()
 {
-  return ((*(unsigned char *)((char *)(const void *)this + 0x1d8)) ^ 1);
+  return ((*(unsigned char *)((char *)(const void *)this + 0x1d4)) ^ 1);
 }
 
 void ActorBall::onClear()

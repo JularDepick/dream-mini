@@ -65,13 +65,13 @@ public:
 
   // ---- static data members (7 个, 原库全在 .rodata, 取值见 .cpp) ----
   // FieldType 0..18 共 19 项, 故两个映射表各 76 字节.
-  static const int kWireTypeForFieldType[19];  // 0x01b338c0 (76 字节)
-  static const int kFieldTypeToCppTypeMap[19];  // 0x01b3390c (76 字节)
-  static const int kMessageSetItemTagsSize;  // 0x01b33958
-  static const unsigned int kMessageSetMessageTag;  // 0x01b3395c
-  static const unsigned int kMessageSetTypeIdTag;  // 0x01b33960
-  static const unsigned int kMessageSetItemEndTag;  // 0x01b33964
-  static const unsigned int kMessageSetItemStartTag;  // 0x01b33968
+  static const int kWireTypeForFieldType[19];  // +0x01b338c0 (76 字节)
+  static const int kFieldTypeToCppTypeMap[19];  // +0x01b3390c (76 字节)
+  static const int kMessageSetItemTagsSize;  // +0x01b33958
+  static const unsigned int kMessageSetMessageTag;  // +0x01b3395c
+  static const unsigned int kMessageSetTypeIdTag;  // +0x01b33960
+  static const unsigned int kMessageSetItemEndTag;  // +0x01b33964
+  static const unsigned int kMessageSetItemStartTag;  // +0x01b33968
 
   // ---- static member functions ----
   // 写侧: 标量/字符串/消息, 全部只经 io::CodedOutputStream 成员或静态成员转发.

@@ -60,7 +60,7 @@ void ContainerRegionReplicator::getKnot()
 // ---- getState @ 00708f74
 undefined4 ContainerRegionReplicator::getState()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x60));
+  return (*(unsigned int *)((char *)(const void *)this + 0x5c));
 }
 
 void ContainerRegionReplicator::markRelativeBlocksForUpdate()

@@ -36,7 +36,7 @@ undefined4 VehicleContainerActioner::load(void const*)
 // ---- canAddToChunk @ 00d86dbc
 undefined4 VehicleContainerActioner::canAddToChunk(Chunk* arg1)
 {
-  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x28))) == 0);
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x24))) == 0);
 }
 
 void VehicleContainerActioner::updateTick()

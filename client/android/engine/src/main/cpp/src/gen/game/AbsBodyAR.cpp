@@ -95,7 +95,7 @@ int AbsBodyAR::getMonsterActorBody(int)
 // ---- getRecordedKeyframeCount @ 00fa8c94
 undefined4 AbsBodyAR::getRecordedKeyframeCount()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x78));
+  return (*(unsigned int *)((char *)(const void *)this + 0x74));
 }
 
 undefined4 AbsBodyAR::getRecordedTicks()
@@ -117,13 +117,13 @@ int AbsBodyAR::getRoleActorBody(int)
 undefined4 AbsBodyAR::getSDKPointsFittingCount()
 {
   uint32_t uVar1 = 0;
-  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x84))) == 0))
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x80))) == 0))
   {
     uVar1 = 0;
   }
   else
   {
-    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x84)) + 0x10c));
+    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x80)) + 0x10c));
   }
   return uVar1;
 }
@@ -132,13 +132,13 @@ undefined4 AbsBodyAR::getSDKPointsFittingCount()
 undefined4 AbsBodyAR::getSDKPointsFittingMaxRMSE()
 {
   uint32_t uVar1 = 0;
-  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x84))) == 0))
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x80))) == 0))
   {
     uVar1 = 0;
   }
   else
   {
-    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x84)) + 0x110));
+    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x80)) + 0x110));
   }
   return uVar1;
 }
@@ -165,7 +165,7 @@ void AbsBodyAR::imitateSkinAppearance(int)
 // ---- isRecording @ 00fa8a18
 undefined1 AbsBodyAR::isRecording()
 {
-  return (*(unsigned char *)((char *)(const void *)this + 0x1d9));
+  return (*(unsigned char *)((char *)(const void *)this + 0x1d5));
 }
 
 void AbsBodyAR::loadCustomMotion(char const*, int)

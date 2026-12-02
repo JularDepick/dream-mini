@@ -72,7 +72,7 @@ void WorldSignsContainer::updateDisplay(float)
 // ---- getText @ 0070b490
 undefined4 WorldSignsContainer::getText()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x64));
+  return (*(unsigned int *)((char *)(const void *)this + 0x60));
 }
 
 void WorldSignsContainer::setText(char const*)

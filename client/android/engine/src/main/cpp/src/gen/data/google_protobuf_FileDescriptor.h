@@ -27,7 +27,7 @@ public:
   void FindServiceByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x016413f2
   void GetSourceLocation(_cg_tmpl_std_vector_int_std_allocator_int_const, google::protobuf::SourceLocation*);  // 0x016420a0
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned int f0000_u32;  // 0x00 真字段 (CopyTo 访问 *param_1)
+  unsigned int f0000_u32;  // +0x00 真字段 (CopyTo 访问 *param_1)
   unsigned int f0004_u32;  // guess
   unsigned char _pad_0008[4];
   unsigned int f000c_u32;  // guess
@@ -46,8 +46,8 @@ public:
   unsigned char _pad_0040[4];
   unsigned int f0044_u32;  // guess
   unsigned int f0048_u32;  // high
-  unsigned char _pad_004c[4];  // 0x004c..0x004f
-  int f0050_i32;  // 0x0050 宽 4
+  unsigned char _pad_004c[4];  // +0x004c..0x004f
+  int f0050_i32;  // +0x0050 宽 4
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -75,8 +75,8 @@ struct google_protobuf_FileDescriptor_layout32
   unsigned char _pad_0040[4];
   unsigned int f0044_u32;
   unsigned int f0048_u32;
-  unsigned char _pad_004c[4];  // 0x004c..0x004f
-  int f0050_i32;  // 0x0050 宽 4
+  unsigned char _pad_004c[4];  // +0x004c..0x004f
+  int f0050_i32;  // +0x0050 宽 4
 };
 #pragma pack(pop)
 }

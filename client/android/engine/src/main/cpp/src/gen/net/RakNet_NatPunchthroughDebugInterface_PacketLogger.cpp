@@ -19,7 +19,7 @@ RakNet::NatPunchthroughDebugInterface_PacketLogger::~NatPunchthroughDebugInterfa
 // ---- OnClientMessage @ 01012490
 void RakNet::NatPunchthroughDebugInterface_PacketLogger::OnClientMessage(char const* p1)
 {
-  if (__slot(this, 0x4) != 0)
+  if (__nf<uint32_t>(this, 0x4) != 0)
   {
     // 4 字节槽里的目标在 arm64 上会截断, 按既定口径降级为占位调用.
     __unres(p1);

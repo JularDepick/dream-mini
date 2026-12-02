@@ -25,7 +25,7 @@ void DecalBlock::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 // ---- getSubMesh @ 00dc8b3c
 int DecalBlock::getSubMesh(RenderBlockMaterial* arg1, bool arg2)
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x154));
+  return (*(unsigned int *)((char *)(const void *)this + 0x150));
 }
 
 void DecalBlock::setBlock(World*, WCoord const&, int)

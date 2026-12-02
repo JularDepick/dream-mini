@@ -773,9 +773,9 @@ undefined4 FrameManager::DeleteTemplateByName(char const* p1)
   uint32_t uStack_14;
 
   uStack_14 = stub_stub_FixedString_insert(__b_p1, 0xffffffff);
-  iVar1 = stub_stub_func_0x00f08558(((uintptr_t)this) + 0x38,&uStack_14);
+  iVar1 = stub_stub_func_0x00f08558(reinterpret_cast<uintptr_t>(this) + 0x38,&uStack_14);
   stub_stub_FixedString_release(uStack_14);
-  if (((uintptr_t)this) + 0x3c == iVar1) {
+  if (reinterpret_cast<uintptr_t>(this) + 0x3c == iVar1) {
     uVar2 = 0;
   }
   else {
@@ -806,8 +806,8 @@ undefined4 FrameManager::FindLayoutFrame(Ogre::FixedString const& p1)
   int iVar1;
   uint32_t uVar2;
 
-  iVar1 = stub_stub_func_0x00f08558(((uintptr_t)this) + 0x20);
-  if (iVar1 == ((uintptr_t)this) + 0x24) {
+  iVar1 = stub_stub_func_0x00f08558(reinterpret_cast<uintptr_t>(this) + 0x20);
+  if (iVar1 == reinterpret_cast<uintptr_t>(this) + 0x24) {
     uVar2 = 0;
   }
   else {
@@ -864,8 +864,8 @@ undefined4 FrameManager::FindTexture(_cg_tmpl_std_basic_string_char_std_char_tra
   uint32_t auStack_24 [2];
 
   auStack_24[0] = stub_stub_FixedString_insert(ui01_fldd((uintptr_t)__b_p1, 0), 0xffffffff);
-  iVar1 = stub_stub_func_0x00f08558(((uintptr_t)this) + 0x20,auStack_24);
-  if (iVar1 != ((uintptr_t)this) + 0x24) {
+  iVar1 = stub_stub_func_0x00f08558(reinterpret_cast<uintptr_t>(this) + 0x20,auStack_24);
+  if (iVar1 != reinterpret_cast<uintptr_t>(this) + 0x24) {
     iVar4 = *(int *)(iVar1 + 0x14);
     iVar1 = *(int *)(iVar4 + 0xa0);
     if (*(int *)(iVar4 + 0xa4) - iVar1 >> 3 != 0) {
@@ -2659,8 +2659,8 @@ void FrameManager::disRegisterObject(LayoutFrame* p1, Frame* p2)
   int *piVar4;
 
   if (__b_p1 != 0) {
-    iVar1 = stub_stub_func_0x00f08558(((uintptr_t)this) + 0x20,__b_p1 + 0x10);
-    if (((uintptr_t)this) + 0x24 != iVar1) {
+    iVar1 = stub_stub_func_0x00f08558(reinterpret_cast<uintptr_t>(this) + 0x20,__b_p1 + 0x10);
+    if (reinterpret_cast<uintptr_t>(this) + 0x24 != iVar1) {
       if (__b_p2 != 0) {
         uVar2 = reinterpret_cast<UIObject *>(__b_p1)->GetName();
         reinterpret_cast<Frame *>(__b_p2)->DeleteChildFrame((char const *)(uintptr_t)(uVar2));
@@ -2670,7 +2670,7 @@ void FrameManager::disRegisterObject(LayoutFrame* p1, Frame* p2)
         reinterpret_cast<LayoutFrame *>(iVar3)->DeleteRelFrame((LayoutFrame *)(uintptr_t)(__b_p1));
       }
       piVar4 = *(int **)(iVar1 + 0x14);
-      iVar1 = stub_stub_func_0x0185eda4(iVar1,((uintptr_t)this) + 0x24);
+      iVar1 = stub_stub_func_0x0185eda4(iVar1,reinterpret_cast<uintptr_t>(this) + 0x24);
       stub_stub_FixedString_release(*(uint32_t *)(iVar1 + 0x10));
       ::operator delete((void *)iVar1);
       (*(int32_t *)((char *)this + 0x34)) = (*(int32_t *)((char *)this + 0x34)) + -1;
@@ -2784,8 +2784,8 @@ undefined4 FrameManager::getFrameBindMouseID(Frame* p1)
   uint32_t uStack_c;
 
   uStack_c = __b_p1;
-  iVar1 = stub_stub_func_0x00f1a2d4(((uintptr_t)this) + 0x9c,&uStack_c);
-  if (iVar1 == ((uintptr_t)this) + 0xa0) {
+  iVar1 = stub_stub_func_0x00f1a2d4(reinterpret_cast<uintptr_t>(this) + 0x9c,&uStack_c);
+  if (iVar1 == reinterpret_cast<uintptr_t>(this) + 0xa0) {
     uVar2 = 0xffffffff;
   }
   else {
@@ -2795,9 +2795,32 @@ undefined4 FrameManager::getFrameBindMouseID(Frame* p1)
 }
 
 // ---- getMouseIDBindFrame @ 00f17810
-undefined4 FrameManager::getMouseIDBindFrame(int, bool&)
+undefined4 FrameManager::getMouseIDBindFrame(int n1, bool& b2)
 {
-  return (undefined4)0;
+  uint32_t iVar1;
+  uint32_t iVar3;
+  uint32_t uVar2;
+  uint32_t uThis;
+
+  uThis = (uint32_t)(uintptr_t)this;
+  b2 = false;
+  iVar1 = (*(uint32_t *)((char *)this + 0xa8));
+  if (iVar1 == uThis + 0xa0) {
+    uVar2 = 0;
+  }
+  else {
+    iVar3 = (*(uint32_t *)(uintptr_t)(iVar1 + 0x14));
+    while (iVar3 != (uint32_t)n1) {
+      iVar1 = (uint32_t)(uintptr_t)stub_stub_func_0x0185ead8();
+      if (iVar1 == uThis + 0xa0) {
+        return (undefined4)0;
+      }
+      iVar3 = (*(uint32_t *)(uintptr_t)(iVar1 + 0x14));
+    }
+    b2 = ((*(uint8_t *)(uintptr_t)(iVar1 + 0x18)) != 0);
+    uVar2 = (*(uint32_t *)(uintptr_t)(iVar1 + 0x10));
+  }
+  return (undefined4)(uVar2);
 }
 
 // ---- getSystemTick @ 00f17220
@@ -2816,8 +2839,8 @@ undefined4 FrameManager::getTemplateObject(char const* p1)
   uint32_t uStack_c;
 
   uStack_c = stub_stub_FixedString_insert(__b_p1, 0xffffffff);
-  iVar1 = stub_stub_func_0x00f08558(((uintptr_t)this) + 0x38,&uStack_c);
-  if (iVar1 == ((uintptr_t)this) + 0x3c) {
+  iVar1 = stub_stub_func_0x00f08558(reinterpret_cast<uintptr_t>(this) + 0x38,&uStack_c);
+  if (iVar1 == reinterpret_cast<uintptr_t>(this) + 0x3c) {
     uVar2 = 0;
   }
   else {
@@ -2994,8 +3017,8 @@ bool FrameManager::isInAccelKeyState(int n1)
 
   auStack_14[0] = n1;
   uVar1 = stub_stub_Timer_getSystemTick();
-  iVar2 = stub_stub_func_0x00a6f250(((uintptr_t)this) + 0x18c,auStack_14);
-  if (iVar2 == ((uintptr_t)this) + 400) {
+  iVar2 = stub_stub_func_0x00a6f250(reinterpret_cast<uintptr_t>(this) + 0x18c,auStack_14);
+  if (iVar2 == reinterpret_cast<uintptr_t>(this) + 400) {
     bVar3 = false;
   }
   else {
@@ -3199,8 +3222,8 @@ void FrameManager::setBindFrameCapture(Frame* p1, int n2, bool b3)
   uint32_t uStack_14;
 
   uStack_14 = __b_p1;
-  iVar1 = stub_stub_func_0x00f1a2d4(((uintptr_t)this) + 0x9c,&uStack_14);
-  if ((iVar1 != ((uintptr_t)this) + 0xa0) && (*(int *)(iVar1 + 0x14) == n2)) {
+  iVar1 = stub_stub_func_0x00f1a2d4(reinterpret_cast<uintptr_t>(this) + 0x9c,&uStack_14);
+  if ((iVar1 != reinterpret_cast<uintptr_t>(this) + 0xa0) && (*(int *)(iVar1 + 0x14) == n2)) {
     *(char *)(iVar1 + 0x18) = (char)b3;
   }
   if (b3 == 0) {

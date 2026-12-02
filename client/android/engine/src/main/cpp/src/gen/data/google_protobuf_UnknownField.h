@@ -40,8 +40,8 @@ public:
   void SerializeLengthDelimitedNoTag(google::protobuf::io::CodedOutputStream *);  // 0x016691a6
   void SerializeLengthDelimitedNoTagToArray(unsigned char *);  // 0x016691d4
 
-  uint32_t number_;  // 0x00 字段号
-  int32_t type_;     // 0x04 见 Type
+  uint32_t number_;  // +0x00 字段号
+  int32_t type_;     // +0x04 见 Type
   union Value        // 0x08 按 type_ 解释
   {
     unsigned long long varint_;

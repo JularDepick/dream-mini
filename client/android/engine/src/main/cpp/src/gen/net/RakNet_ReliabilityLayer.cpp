@@ -197,11 +197,11 @@ RakNet::ReliabilityLayer::~ReliabilityLayer()
   __unres();
   }
   }
-// 编译降级: __unres()<__unres()>::__unres(((uintptr_t)((uintptr_t)this) + 84),__unres() + 0x1026c14,0x5b);
+// 编译降级: __unres()<__unres()>::__unres((uintptr_t)raw_at(this, 0x54),__unres() + 0x1026c14,0x5b);
   if ((__nf<uint32_t>(this, 0x4c) != 0) && (__nf<uint32_t>(this, 0x44) != 0)) {
   __unres();
   }
-// 编译降级: __unres()<__unres()>::__unres(((uintptr_t)((uintptr_t)this) + 48),__unres() + 0x1026c32,0x5b);
+// 编译降级: __unres()<__unres()>::__unres((uintptr_t)raw_at(this, 0x30),__unres() + 0x1026c32,0x5b);
   if ((__nf<uint32_t>(this, 0x2c) != 0) && (__nf<uint32_t>(this, 0x20) != 0)) {
   __unres();
   }
@@ -280,7 +280,7 @@ void RakNet::ReliabilityLayer::AddFirstToDatagramHistory(RakNet::uint24_t n1, un
   __nf<uint32_t>(this, 0x50) = __nf<int32_t>(this, 0x50) + 1U & 0xffffff;
   }
   iVar3 = __unres() + 0x1027db2;
-// 编译降级: puVar1 = (uintptr_t) __unres()<__unres()>::__unres(((uintptr_t)((uintptr_t)this) + 48),iVar3,__unres());
+// 编译降级: puVar1 = (uintptr_t) __unres()<__unres()>::__unres((uintptr_t)raw_at(this, 0x30),iVar3,__unres());
   // 未还原: puVar1[1] = 0;
   // 未还原: *puVar1 = *param_3;
   uStack_20 = x4;
@@ -295,7 +295,7 @@ void RakNet::ReliabilityLayer::AddSubsequentToDatagramHistory(_cg_ns_RakNet_Reli
 {
   uintptr_t x3 = 0;
   uintptr_t puVar1 = 0;
-// 编译降级: puVar1 = (uintptr_t) __unres()<__unres()>::__unres(((uintptr_t)((uintptr_t)this) + 48),__unres() + 0x1027e28,__unres(),x3,x3);
+// 编译降级: puVar1 = (uintptr_t) __unres()<__unres()>::__unres((uintptr_t)raw_at(this, 0x30),__unres() + 0x1027e28,__unres(),x3,x3);
   // 未还原: *(undefined4 **)(param_2 + 4) = puVar1;
   // 未还原: *puVar1 = *param_3;
   // 未还原: *(undefined4 *)(*(int *)(param_2 + 4) + 4) = 0;
@@ -398,7 +398,7 @@ void RakNet::ReliabilityLayer::AllocateFromInternalPacketPool()
   uintptr_t x2 = 0;
   uintptr_t x3 = 0;
   uintptr_t puVar1 = 0;
-// 编译降级: puVar1 = (uintptr_t) __unres()<__unres()>::__unres(((uintptr_t)((uintptr_t)this) + 84),__unres() + 0x10271c0,__unres(),x3,x3);
+// 编译降级: puVar1 = (uintptr_t) __unres()<__unres()>::__unres((uintptr_t)raw_at(this, 0x54),__unres() + 0x10271c0,__unres(),x3,x3);
   // 未还原: *puVar1 = uRam010271f4;
   // 未还原: *(undefined1 *)(puVar1 + 9) = 0;
   // 未还原: puVar1[5] = 0;
@@ -573,7 +573,7 @@ void RakNet::ReliabilityLayer::ClearPacketsAndDatagrams()
   } while (uVar2 < ((uint32_t)__unres()));
   }
   LAB_01025b94:
-  __unres(((uintptr_t)((uintptr_t)this) + 3840),1);
+  __unres((uintptr_t)raw_at(this, 0xf00),1);
   return;
 }
 
@@ -968,7 +968,7 @@ void RakNet::ReliabilityLayer::FreeThreadSafeMemory()
   // 未还原: *(undefined4 *)(iVar3 + 4) = 0;
   }
 // 编译降级: __unres()<__unres()*>::__unres(iVar3,0x200,__unres() + 0x10264dc,__unres());
-  __unres(((uintptr_t)((uintptr_t)this) + 3840),0);
+  __unres((uintptr_t)raw_at(this, 0xf00),0);
   iVar3 = __unres();
   uVar12 = __nf<uint32_t>(this, 0xf08);
   if (uVar12 == 0) {
@@ -1009,7 +1009,7 @@ void RakNet::ReliabilityLayer::FreeThreadSafeMemory()
   iVar1 = (uintptr_t)((uintptr_t)this) + __unres();
   __unres(iVar1,0);
   __unres(iVar1,0x80,iVar3,600);
-// 编译降级: __unres()<__unres()>::__unres(((uintptr_t)((uintptr_t)this) + 84),iVar3,__unres());
+// 编译降级: __unres()<__unres()>::__unres((uintptr_t)raw_at(this, 0x54),iVar3,__unres());
 // 编译降级: __unres()<__unres()>::__unres((uintptr_t)((uintptr_t)this) + __unres(),iVar3,0x25c);
   uVar12 = __nf<uint32_t>(this, 0x24);
   while( true ) {
@@ -1028,7 +1028,7 @@ void RakNet::ReliabilityLayer::FreeThreadSafeMemory()
   }
   __nf<uint32_t>(this, 0x50) = __nf<uint32_t>(this, 0x50) + 1U & 0xffffff;
   }
-// 编译降级: __unres()<__unres()>::__unres(((uintptr_t)((uintptr_t)this) + 48),__unres() + 0x1026642,__unres());
+// 编译降级: __unres()<__unres()>::__unres((uintptr_t)raw_at(this, 0x30),__unres() + 0x1026642,__unres());
   __nf<uint32_t>(this, 0x50) = 0;
   __unres(((uintptr_t)((uintptr_t)this) + 3936),1);
   __unres((uintptr_t)((uintptr_t)this) + __unres(),1);
@@ -2771,7 +2771,7 @@ void RakNet::ReliabilityLayer::PushPacket(unsigned long long n1, RakNet::Interna
   iVar2 = __unres() + 0x1028db8;
 // 编译降级: __unres()<__unres()*>::__unres(((uintptr_t)this) + __unres(),&x4,iVar2,__unres());
   bStack_19 = bVar1 ^ 1;
-// 编译降级: __unres()<bool>::__unres(((uintptr_t)((uintptr_t)this) + 3840),&bStack_19,iVar2,__unres());
+// 编译降级: __unres()<bool>::__unres((uintptr_t)raw_at(this, 0xf00),&bStack_19,iVar2,__unres());
   __unres(((uintptr_t)((uintptr_t)this) + 3744),x4,p2,b3, (((uint32_t)__unres()) + 7U >> 3) + (((uint32_t)__unres()) + 7U >> 3));
   return;
 }
@@ -3102,7 +3102,7 @@ void RakNet::ReliabilityLayer::ResetPacketsAndDatagrams()
   }
   // 未还原: *(undefined4 *)(iVar1 + 4) = 0;
   }
-  __unres(((uintptr_t)((uintptr_t)this) + 3840),1,x2,0xf00,x3);
+  __unres((uintptr_t)raw_at(this, 0xf00),1,x2,0xf00,x3);
   __unres(((uintptr_t)this) + __unres(),1);
   __unres(((uintptr_t)this) + __unres(),1);
   __unres(((uintptr_t)this) + __unres(),1);
@@ -3622,7 +3622,7 @@ void RakNet::ReliabilityLayer::Update(RakNet::RakNetSocket2* p1, RakNet::SystemA
   uint8_t uStack_2b = 0;
   lVar1 = CONCAT44(n5,n4);
   iVar12 = __unres() + 0x1028f3a;
-  puVar13 = (uintptr_t)(((uintptr_t)((uintptr_t)this) + 3648));
+  puVar13 = (uintptr_t)((uintptr_t)raw_at(this, 0xe40));
   uVar22 = ((uint32_t)__unres());
   uVar26 = __nf<uint32_t>(this, 0xe44);
   if ((n5 < uVar26 || n5 == uVar26) && ((n5 != uVar26 || (n4 <= uVar22)))) {

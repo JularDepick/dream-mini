@@ -93,13 +93,13 @@ undefined4 BlockArithmatic::getDelayTicks(int arg1)
 // ---- getActiveID @ 00da3f9c
 undefined4 BlockArithmatic::getActiveID()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0xc));
+  return (*(unsigned int *)((char *)(const void *)this + 0x8));
 }
 
 // ---- getIdleID @ 00da3fa0
 undefined4 BlockArithmatic::getIdleID()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0xc));
+  return (*(unsigned int *)((char *)(const void *)this + 0x8));
 }
 
 // ---- getNumSwitch @ 00da3fa4

@@ -71,13 +71,13 @@ void ContainerActioner::getActionerDataStr(bool, WCoord)
 // ---- getActionerPartsCount @ 00dc8f50
 int ContainerActioner::getActionerPartsCount()
 {
-  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x58))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x54))))) >> (int32_t)(3)) * (-(0x6eb3e453)));
+  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x54))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x50))))) >> (int32_t)(3)) * (-(0x6eb3e453)));
 }
 
 // ---- getActionPartDef @ 00dc8f70
 int ContainerActioner::getActionPartDef(int arg1)
 {
-  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x54))) + (arg1 * 0x128));
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x50))) + (arg1 * 0x128));
 }
 
 void ContainerActioner::AddNewPart(World*, WCoord, int)

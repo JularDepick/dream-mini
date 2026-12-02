@@ -21,7 +21,7 @@ void CraftingContainer::afterChangeGrid(int)
 // ---- canPutItem @ 00dd4094
 undefined4 CraftingContainer::canPutItem(int arg1)
 {
-  return ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8))) + ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x20)))) != arg1);
+  return ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4))) + ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x1c)))) != arg1);
 }
 
 void CraftingContainer::checkCrafting()

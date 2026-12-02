@@ -22,14 +22,14 @@ undefined4 CSimpleToken::Filtrate(char*, int, int&)
 // ---- getWord @ 00df3fec
 undefined4 CSimpleToken::getWord()
 {
-  return (*(unsigned short *)((char *)(const void *)this + 0x8));
+  return (*(unsigned short *)((char *)(const void *)this + 0x4));
 }
 
 // ---- Creat @ 00df3fe4
 undefined4 CSimpleToken::Creat(unsigned short arg1, int arg2)
 {
-  (*(unsigned short *)((char *)(const void *)this + 0x8)) = arg1;
-  (*(unsigned char *)((char *)(const void *)this + 0xa)) = arg2;
+  (*(unsigned short *)((char *)(const void *)this + 0x4)) = arg1;
+  (*(unsigned char *)((char *)(const void *)this + 0x6)) = arg2;
   return 1;
 }
 

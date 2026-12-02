@@ -215,9 +215,9 @@ static inline intptr_t stub_stub_func_0x01871e84(...) { return 0; }
 FontString::FontString()
 {
   ((void)0);
-  (::new ((void *)(((uintptr_t)this) + 0xa0)) FontInstance());
-  (*(uint32_t *)((char *)this + 0x12c)) = (int)(((uintptr_t)this) + 0x124);
-  (*(uint32_t *)((char *)this + 0x130)) = (int)(((uintptr_t)this) + 0x124);
+  (::new ((void *)(reinterpret_cast<uintptr_t>(this) + 0xa0)) FontInstance());
+  (*(uint32_t *)((char *)this + 0x12c)) = (int)(reinterpret_cast<uintptr_t>(this) + 0x124);
+  (*(uint32_t *)((char *)this + 0x130)) = (int)(reinterpret_cast<uintptr_t>(this) + 0x124);
   (*(uint32_t *)((char *)this + 0x124)) = 0;
   (*(uint32_t *)((char *)this + 0x128)) = 0;
   (*(uint32_t *)((char *)this + 0x134)) = 0;
@@ -227,11 +227,11 @@ FontString::FontString()
   (*(uint8_t *)((char *)this + 0xe0)) = 0;
   (*(uint32_t *)((char *)this + 0xec)) = 0x3f800000;
   (*(uint32_t *)((char *)this + 0x10c)) = 0;
-  *(uint8_t *)(((uintptr_t)this) + 0xdd) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xdd) = 0;
   (*(uint32_t *)((char *)this + 0xf4)) = 0;
   (*(uint32_t *)((char *)this + 0xf0)) = 0;
-  *(uint8_t *)(((uintptr_t)this) + 0xde) = 0;
-  *(uint8_t *)(((uintptr_t)this) + 0xdf) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xde) = 0;
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xdf) = 0;
   (*(uint32_t *)((char *)this + 0x100)) = 0;
   (*(uint32_t *)((char *)this + 0x104)) = 0;
   (*(uint32_t *)((char *)this + 0x108)) = 0;
@@ -247,17 +247,17 @@ FontString::FontString(FontString const& p1)
 {
   uintptr_t __b_p1 = (uintptr_t)&p1;
   stub_stub_LayoutFrame_LayoutFrame_2();
-  stub_stub_FontInstance_FontInstance_2(((uintptr_t)this) + 0xa0, __b_p1 + 0xa0);
+  stub_stub_FontInstance_FontInstance_2(reinterpret_cast<uintptr_t>(this) + 0xa0, __b_p1 + 0xa0);
   (*(uint32_t *)((char *)this + 0x124)) = 0;
   (*(uint32_t *)((char *)this + 0x128)) = 0;
   (*(uint32_t *)((char *)this + 0x134)) = 0;
-  (*(uint32_t *)((char *)this + 0x12c)) = (int)(((uintptr_t)this) + 0x124);
-  (*(uint32_t *)((char *)this + 0x130)) = (int)(((uintptr_t)this) + 0x124);
+  (*(uint32_t *)((char *)this + 0x12c)) = (int)(reinterpret_cast<uintptr_t>(this) + 0x124);
+  (*(uint32_t *)((char *)this + 0x130)) = (int)(reinterpret_cast<uintptr_t>(this) + 0x124);
   (*(uint8_t *)((char *)this + 0xdc)) = *(uint8_t *)(__b_p1 + 0xdc);
   (*(uint8_t *)((char *)this + 0xe0)) = *(uint8_t *)(__b_p1 + 0xe0);
-  *(uint8_t *)(((uintptr_t)this) + 0xdd) = *(uint8_t *)(__b_p1 + 0xdd);
-  *(uint8_t *)(((uintptr_t)this) + 0xde) = *(uint8_t *)(__b_p1 + 0xde);
-  *(uint8_t *)(((uintptr_t)this) + 0xdf) = *(uint8_t *)(__b_p1 + 0xdf);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xdd) = *(uint8_t *)(__b_p1 + 0xdd);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xde) = *(uint8_t *)(__b_p1 + 0xde);
+  *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xdf) = *(uint8_t *)(__b_p1 + 0xdf);
   (*(uint32_t *)((char *)this + 0x10c)) = *(int *)(__b_p1 + 0x10c);
   (*(uint32_t *)((char *)this + 0xe4)) = *(int *)(__b_p1 + 0xe4);
   (*(uint32_t *)((char *)this + 0xe8)) = *(int *)(__b_p1 + 0xe8);
@@ -1013,8 +1013,12 @@ void FontString::SetBlendAlpha(float)
 }
 
 // ---- SetBufferTimer @ 00f0d250
-void FontString::SetBufferTimer(float, float)
+void FontString::SetBufferTimer(float f1, float f2)
 {
+  (*(uint8_t *)((char *)this + 0xdd)) = 1;
+  (*(uint32_t *)((char *)this + 0xf0)) = ui01_fb(f1);
+  (*(uint32_t *)((char *)this + 0xf4)) = ui01_fb(f2);
+  return;
 }
 
 // ---- SetFontSize @ 00f0d690
@@ -1067,13 +1071,21 @@ void FontString::SetScale(float arg1)
 }
 
 // ---- SetScrollNumber @ 00f0cb90
-void FontString::SetScrollNumber(unsigned int, unsigned int, float)
+void FontString::SetScrollNumber(unsigned int n1, unsigned int n2, float f3)
 {
+  (*(uint32_t *)((char *)this + 0xf8)) = n1;
+  (*(uint32_t *)((char *)this + 0xfc)) = n2;
+  (*(uint32_t *)((char *)this + 0x100)) = ui01_fb(f3);
+  (*(uint8_t *)((char *)this + 0xde)) = 1;
+  return;
 }
 
 // ---- SetScrollNumberWithUint @ 00f0cba8
-void FontString::SetScrollNumberWithUint(unsigned int, unsigned int, float)
+void FontString::SetScrollNumberWithUint(unsigned int n1, unsigned int n2, float f3)
 {
+  (*(uint8_t *)((char *)this + 0xdf)) = 1;
+  reinterpret_cast<FontString *>(this)->SetScrollNumber(n1, n2, f3);
+  return;
 }
 
 // ---- SetShadowBlendAlpha @ 00f0d280
@@ -1104,11 +1116,11 @@ void FontString::SetText(char const* p1)
   ui01_Fn pcVar7;
 
   if (__b_p1 == 0) {
-    stub_stub_func_0x0187157c(((uintptr_t)this) + 0xb4,iRam00f0d390 + 0xf0d380,0);
+    stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(this) + 0xb4,iRam00f0d390 + 0xf0d380,0);
   }
   else {
     uVar1 = stub_stub_func_0x00642430(__b_p1);
-    stub_stub_func_0x0187157c(((uintptr_t)this) + 0xb4,__b_p1,uVar1);
+    stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(this) + 0xb4,__b_p1,uVar1);
     (*(uint32_t *)((char *)this + 0xd0)) = 0;
     iVar2 = reinterpret_cast<LayoutFrame *>(this)->GetParent();
     if ((iVar2 != 0) && (piVar3 = (int *)reinterpret_cast<LayoutFrame *>(this)->GetParentFrame(), piVar3 != 0)
@@ -1143,7 +1155,7 @@ LAB_00f0d348:
           if (iVar2 != 0) goto LAB_00f0d324;
         }
         if (*(ui01_Fn *)((*(uint32_t *)((char *)this + 0x0)) + 0x34) == pcVar7) {
-          uVar5 = (uint)*(uint8_t *)(((uintptr_t)this) + 0x91);
+          uVar5 = (uint)*(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x91);
         }
         else {
           uVar5 = this->isAutoTextLangScale();

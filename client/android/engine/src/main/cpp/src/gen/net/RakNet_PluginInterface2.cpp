@@ -36,14 +36,16 @@ inline void set_ptr_slot(void *base, size_t off, const void *p)
   __nf<uint32_t>(base, off) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
 }
 
-inline RakNet::RakPeerInterface *peer_of(RakNet::PluginInterface2 *self)
+// 指针槽 -> 真指针. 调用点把具名成员 f0004_ptr / f0008_u32 直接传进来,
+// 这样每个调用点本身就是一次对 0x04 / 0x08 槽的真实读取.
+inline RakNet::RakPeerInterface *peer_from(uint32_t slot)
 {
-  return static_cast<RakNet::RakPeerInterface *>(ptr_slot(self, 0x4));
+  return reinterpret_cast<RakNet::RakPeerInterface *>(static_cast<uintptr_t>(slot));
 }
 
-inline RakNet::TCPInterface *tcp_of(RakNet::PluginInterface2 *self)
+inline RakNet::TCPInterface *tcp_from(uint32_t slot)
 {
-  return static_cast<RakNet::TCPInterface *>(ptr_slot(self, 0x8));
+  return reinterpret_cast<RakNet::TCPInterface *>(static_cast<uintptr_t>(slot));
 }
 
 // AddressOrGUID 布局 (36 字节): RakNetGUID(0x10) @0x0, SystemAddress(0x14) @0x10.
@@ -177,14 +179,14 @@ void RakNet::PluginInterface2::OnPushBackPacket(char const* p1, unsigned int n2,
 // ---- AllocatePacketUnified @ 01015440
 int RakNet::PluginInterface2::AllocatePacketUnified(unsigned int n1)
 {
-  RakNet::RakPeerInterface *peer = peer_of(this);
+  RakNet::RakPeerInterface *peer = peer_from(this->f0004_ptr);
   if (peer != 0) {
     // 原库虚表槽 0x124/4 = vt[73] AllocatePacket, 返回 Packet*;
     // 重建头文件签名收口成 void, 这里按 0 收口 (骨架同口径).
     peer->AllocatePacket(n1);
     return 0;
   }
-  RakNet::TCPInterface *tcp = tcp_of(this);
+  RakNet::TCPInterface *tcp = tcp_from(this->f0008_u32);
   if (tcp != 0) {
     // 原库直调 RakNet::TCPInterface::AllocatePacket.
     return tcp->AllocatePacket(n1);
@@ -206,13 +208,13 @@ int RakNet::PluginInterface2::AllocatePacketUnified(unsigned int n1)
 // ---- DeallocPacketUnified @ 01015530
 void RakNet::PluginInterface2::DeallocPacketUnified(RakNet::Packet* p1)
 {
-  RakNet::RakPeerInterface *peer = peer_of(this);
+  RakNet::RakPeerInterface *peer = peer_from(this->f0004_ptr);
   if (peer != 0) {
     // 原库虚表槽 100/4 = vt[25] DeallocatePacket.
     peer->DeallocatePacket(p1);
     return;
   }
-  RakNet::TCPInterface *tcp = tcp_of(this);
+  RakNet::TCPInterface *tcp = tcp_from(this->f0008_u32);
   if (tcp != 0) {
     // 原库直调 RakNet::TCPInterface::DeallocatePacket.
     tcp->DeallocatePacket(p1);
@@ -221,7 +223,7 @@ void RakNet::PluginInterface2::DeallocPacketUnified(RakNet::Packet* p1)
   // 双侧皆空: rakFree(packet->data) 后 delete(packet).
   if (p1 != 0) {
     void *packet = reinterpret_cast<void *>(p1);
-    ::free(ptr_slot(packet, kPacketDataOff));
+    ::free((void *)(uintptr_t)__nf<uint32_t>(packet, kPacketDataOff));
     ::operator delete(packet);
   }
   return;
@@ -232,8 +234,8 @@ undefined4 RakNet::PluginInterface2::GetMyGUIDUnified()
 {
   // 原库: sret 0x10 字节 RakNetGUID; peer 非空走 vt[51] GetMyGUID, 否则 UNASSIGNED.
   // 重建签名 undefined4, 按窄返回收口: 只回传 GUID 低 32 位.
-  if (peer_of(this) != 0) {
-    RakNet::RakNetGUID got = peer_of(this)->GetMyGUID();
+  if (peer_from(this->f0004_ptr) != 0) {
+    RakNet::RakNetGUID got = peer_from(this->f0004_ptr)->GetMyGUID();
     return __nf<uint32_t>(&got, 0x0);
   }
   RakNet::RakNetGUID guid;
@@ -243,13 +245,13 @@ undefined4 RakNet::PluginInterface2::GetMyGUIDUnified()
 // ---- PushBackPacketUnified @ 010154d8
 void RakNet::PluginInterface2::PushBackPacketUnified(RakNet::Packet* p1, bool b2)
 {
-  RakNet::RakPeerInterface *peer = peer_of(this);
+  RakNet::RakPeerInterface *peer = peer_from(this->f0004_ptr);
   if (peer != 0) {
     // 原库虚表槽 0x11c/4 = vt[71] PushBackPacket.
     peer->PushBackPacket(p1, b2);
     return;
   }
-  RakNet::TCPInterface *tcp = tcp_of(this);
+  RakNet::TCPInterface *tcp = tcp_from(this->f0008_u32);
   if (tcp != 0) {
     // 原库 TCPInterface 虚表槽 0x18/4 = vt[6] PushBackPacket.
     tcp->PushBackPacket(p1, b2);
@@ -265,13 +267,13 @@ void RakNet::PluginInterface2::PushBackPacketUnified(RakNet::Packet* p1, bool b2
 // ---- SendListUnified @ 01015810
 uint RakNet::PluginInterface2::SendListUnified(char const** p1, int const* p2, int n3, PacketPriority n4, PacketReliability n5, char n6, RakNet::AddressOrGUID n7, bool b8)
 {
-  RakNet::RakPeerInterface *peer = peer_of(this);
+  RakNet::RakPeerInterface *peer = peer_from(this->f0004_ptr);
   if (peer != 0) {
     // 原库虚表槽 0x5c/4 = vt[23] SendList, 返回非 0 记 1.
     int sent = peer->SendList(p1, p2, n3, n4, n5, n6, n7, b8, 0);
     return static_cast<uint>(sent != 0);
   }
-  RakNet::TCPInterface *tcp = tcp_of(this);
+  RakNet::TCPInterface *tcp = tcp_from(this->f0008_u32);
   if (tcp != 0) {
     // 原库 TCPInterface 虚表槽 0xc/4 = vt[3] SendList.
     return static_cast<uint>(tcp->SendList(p1, reinterpret_cast<unsigned int const*>(p2), n3, addr_of(n7), b8));
@@ -310,13 +312,13 @@ uint RakNet::PluginInterface2::SendListUnified(char const** p1, int const* p2, i
 // ---- SendUnified @ 010155a4
 void RakNet::PluginInterface2::SendUnified(RakNet::BitStream const* p1, PacketPriority n2, PacketReliability n3, char n4, RakNet::AddressOrGUID n5, bool b6)
 {
-  RakNet::RakPeerInterface *peer = peer_of(this);
+  RakNet::RakPeerInterface *peer = peer_from(this->f0004_ptr);
   if (peer != 0) {
     // 原库虚表槽 0x58/4 = vt[22] Send(BitStream const*...).
     peer->Send(p1, n2, n3, n4, n5, b6, 0);
     return;
   }
-  RakNet::TCPInterface *tcp = tcp_of(this);
+  RakNet::TCPInterface *tcp = tcp_from(this->f0008_u32);
   if (tcp != 0) {
     // 原库 TCPInterface 虚表槽 0x8/4 = vt[2] Send: 字节长 = (bitsUsed+7)>>3.
     unsigned int bitsUsed = p1->f0000_u32;
@@ -337,13 +339,13 @@ void RakNet::PluginInterface2::SendUnified(RakNet::BitStream const* p1, PacketPr
 // ---- SendUnified @ 010156dc
 void RakNet::PluginInterface2::SendUnified(char const* p1, int n2, PacketPriority n3, PacketReliability n4, char n5, RakNet::AddressOrGUID n6, bool b7)
 {
-  RakNet::RakPeerInterface *peer = peer_of(this);
+  RakNet::RakPeerInterface *peer = peer_from(this->f0004_ptr);
   if (peer != 0) {
     // 原库虚表槽 0x50/4 = vt[20] Send(char const*...).
     peer->Send(p1, n2, n3, n4, n5, n6, b7, 0);
     return;
   }
-  RakNet::TCPInterface *tcp = tcp_of(this);
+  RakNet::TCPInterface *tcp = tcp_from(this->f0008_u32);
   if (tcp != 0) {
     // 原库 TCPInterface 虚表槽 0x8/4 = vt[2] Send.
     tcp->Send(p1, static_cast<unsigned int>(n2), addr_of(n6), b7);
@@ -362,14 +364,14 @@ void RakNet::PluginInterface2::SendUnified(char const* p1, int n2, PacketPriorit
 // ---- SetRakPeerInterface @ 01015574
 void RakNet::PluginInterface2::SetRakPeerInterface(RakNet::RakPeerInterface* p1)
 {
-  set_ptr_slot(this, 0x4, p1);  // f0004_ptr
+  (__nf<uint32_t>(this, 0x4) = (uint32_t)(uintptr_t)(p1));  // f0004_ptr
   return;
 }
 
 // ---- SetTCPInterface @ 01015578
 void RakNet::PluginInterface2::SetTCPInterface(RakNet::TCPInterface* p1)
 {
-  set_ptr_slot(this, 0x8, p1);  // f0008_u32
+  (__nf<uint32_t>(this, 0x8) = (uint32_t)(uintptr_t)(p1));  // f0008_u32
   return;
 }
 

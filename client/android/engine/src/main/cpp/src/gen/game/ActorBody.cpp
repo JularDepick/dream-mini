@@ -184,7 +184,7 @@ int ActorBody::getCurPlayAnimIds(_cg_tmpl_std_vector_int_std_allocator_int)
 // ---- getEntity @ 00cd5d38
 undefined4 ActorBody::getEntity()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x64));
+  return (*(unsigned int *)((char *)(const void *)this + 0x60));
 }
 
 undefined4 ActorBody::getForward()
@@ -200,20 +200,20 @@ int ActorBody::getHPChangeTextMgr()
 // ---- getHPVisible @ 00cd4d20
 undefined1 ActorBody::getHPVisible()
 {
-  return (*(unsigned char *)((char *)(const void *)this + 0x310));
+  return (*(unsigned char *)((char *)(const void *)this + 0x30c));
 }
 
 // ---- getModelData @ 00cd5d3c
 undefined4 ActorBody::getModelData()
 {
   uint32_t uVar1 = 0;
-  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4c))) == 0))
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x48))) == 0))
   {
     uVar1 = 0;
   }
   else
   {
-    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x4c)) + 0x118));
+    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x48)) + 0x118));
   }
   return uVar1;
 }
@@ -236,7 +236,7 @@ undefined4 ActorBody::getMotionScale(char const*)
 // ---- getPosition @ 00cd70f0
 int ActorBody::getPosition()
 {
-  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x64))) + 8);
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x60))) + 8);
 }
 
 undefined4 ActorBody::getRight()
@@ -247,7 +247,7 @@ undefined4 ActorBody::getRight()
 // ---- getRotation @ 00cd70f8
 int ActorBody::getRotation()
 {
-  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x64))) + 0x14);
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x60))) + 0x14);
 }
 
 void ActorBody::getSkinPart(char*, EQUIP_SLOT_TYPE, int)
@@ -349,7 +349,7 @@ bool ActorBody::isInPlayerAction()
 // ---- isLoaded @ 00cd4a24
 bool ActorBody::isLoaded()
 {
-  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4c))) != 0);
+  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x48))) != 0);
 }
 
 bool ActorBody::isNormalEquip(int)

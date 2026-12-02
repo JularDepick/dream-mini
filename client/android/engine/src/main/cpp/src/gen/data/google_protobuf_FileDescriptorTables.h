@@ -55,8 +55,8 @@ public:
   // f007c_unknown: width unknown (guess)
   unsigned char _pad_007c[8];
   unsigned int f0084_u32;  // guess
-  unsigned char _pad_0088[8];  // 0x0088..0x008f
-  unsigned int f0090_u32;  // 0x0090 宽 4
+  unsigned char _pad_0088[8];  // +0x0088..0x008f
+  unsigned int f0090_u32;  // +0x0090 宽 4
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -89,8 +89,8 @@ struct google_protobuf_FileDescriptorTables_layout32
   unsigned char _pad_0078[4];
   unsigned char _pad_007c[8];
   unsigned int f0084_u32;
-  unsigned char _pad_0088[8];  // 0x0088..0x008f
-  unsigned int f0090_u32;  // 0x0090 宽 4
+  unsigned char _pad_0088[8];  // +0x0088..0x008f
+  unsigned int f0090_u32;  // +0x0090 宽 4
 };
 #pragma pack(pop)
 }

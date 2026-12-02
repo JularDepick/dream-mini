@@ -35,7 +35,7 @@ undefined4 WorldStringContainer::load(void const*)
 // ---- getText @ 0071c864
 undefined4 WorldStringContainer::getText()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x58));
+  return (*(unsigned int *)((char *)(const void *)this + 0x54));
 }
 
 void WorldStringContainer::setText(char const*)

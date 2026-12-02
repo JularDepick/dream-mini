@@ -5,6 +5,7 @@
 #include "gen/render/Ogre_RuntimeClass.h"
 #include "gen/render/Ogre_ColourValue.h"
 #include "gen/render/Ogre_FixedString.h"
+#include "gen/render/Ogre_ModelData.h"
 
 Ogre::Model::Model()
 {
@@ -135,8 +136,14 @@ void Ogre::Model::addCustomMesh(Ogre::MeshData*)
 {
 }
 
-void Ogre::Model::addCustomSequenceID(int, Ogre::AnimPlayMode)
+// ---- addCustomSequenceID @ 0x00ed7ba0 ----
+// 反编译: ModelData* d = *(ModelData**)(this+0x118); if (d != 0) d->addCustomSequenceID(id, mode);
+void Ogre::Model::addCustomSequenceID(int id, Ogre::AnimPlayMode mode)
 {
+  Ogre::ModelData* data = Ogre::RenderSlot::Ptr<Ogre::ModelData>(this, 0x118, f0118_ptr);
+  if (data != 0) {
+    data->addCustomSequenceID(id, mode);
+  }
 }
 
 void Ogre::Model::applyAnimation(Ogre::AnimPlayTrack**, unsigned int)

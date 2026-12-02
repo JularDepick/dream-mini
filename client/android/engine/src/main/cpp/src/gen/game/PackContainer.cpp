@@ -44,7 +44,7 @@ void PackContainer::onDetachUI()
 // ---- getGridCount @ 006f9c34
 undefined4 PackContainer::getGridCount()
 {
-  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x14))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x10))))) >> (int32_t)(2)) * (-(0x11111111)));
+  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x10))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xc))))) >> (int32_t)(2)) * (-(0x11111111)));
 }
 
 undefined4 PackContainer::addItem(int, int, int, int, int const*, void*, char const*)

@@ -22,6 +22,8 @@ MiniCodeHttpFileTask::MiniCodeHttpFileTask()
 // 编译降级: __unres(__unres() + 0x1010476,x4,*x2);
   __nf<uint32_t>(this, 0x0) = (uint32_t)(x1);
   __nf<uint8_t>(this, 0x8) = 0;
+  this->f0009_u8 = 0;
+  this->f000a_u8 = 0;
   __nf<uint8_t>(this, 0x24) = 0;
   __nf<uint32_t>(this, 0x4) = x4;
   __unres(((uintptr_t)((uintptr_t)this) + 12),x2);

@@ -203,7 +203,11 @@ bool RakNet::SystemAddress::FromStringExplicitPort(char const* p1, unsigned shor
   __assign_addr(this, __unassigned());
   return false;
   }
-  SetPortNetworkOrder(n2);
+  // 原库 @0x010169a0 / 0x010169a8: SetPortNetworkOrder 被内联, 网络序写 +0x02,
+  // 主机序写 +0x10.
+  unsigned short swapped = (unsigned short)((unsigned short)(n2 << 8) | (unsigned short)(n2 >> 8));
+  this->f0002_u16 = swapped;
+  this->f0010_u16 = n2;
   return true;
 }
 

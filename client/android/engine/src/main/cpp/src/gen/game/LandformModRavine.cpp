@@ -17,7 +17,7 @@ void LandformModRavine::recursiveModify(World*, int, int, int, int, ChunkGenData
 // ---- getEllipseY @ 00e11fb4
 undefined8 LandformModRavine::getEllipseY()
 {
-  return (*(unsigned long long *)((char *)(const void *)this + 0x3c));
+  return (*(unsigned long long *)((char *)(const void *)this + 0x38));
 }
 
 static_assert(sizeof(LandformModRavine_layout32) == 64, "sizeof mismatch for LandformModRavine");

@@ -103,13 +103,13 @@ void VehicleAssembleLocoMotion::getBrakeAnalog()
 undefined4 VehicleAssembleLocoMotion::getCurrentGear()
 {
   uint32_t uVar1 = 0;
-  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x1a8))) == 0))
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x1a4))) == 0))
   {
     uVar1 = 1;
   }
   else
   {
-    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x1a8)) + 0xe4));
+    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x1a4)) + 0xe4));
   }
   return uVar1;
 }
@@ -118,13 +118,13 @@ undefined4 VehicleAssembleLocoMotion::getCurrentGear()
 undefined4 VehicleAssembleLocoMotion::getEngineRotationSpeed()
 {
   uint32_t uVar1 = 0;
-  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x1a8))) == 0))
+  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x1a4))) == 0))
   {
     uVar1 = 0;
   }
   else
   {
-    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x1a8)) + 0xec));
+    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x1a4)) + 0xec));
   }
   return uVar1;
 }

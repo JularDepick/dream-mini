@@ -70,7 +70,7 @@ void CustomModelPacking::extractCustomModelDatas(_cg_tmpl_std_map_int_CustomMode
 // ---- getEditActorBody @ 00747804
 undefined4 CustomModelPacking::getEditActorBody()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x10));
+  return (*(unsigned int *)((char *)(const void *)this + 0xc));
 }
 
 // ---- getOffsetRange @ 00747930
@@ -93,7 +93,7 @@ uint CustomModelPacking::getRealPlaceDir(int, int)
 // ---- isStartPacking @ 0074774c
 undefined1 CustomModelPacking::isStartPacking()
 {
-  return (*(unsigned char *)((char *)(const void *)this + 0x8));
+  return (*(unsigned char *)((char *)(const void *)this + 0x4));
 }
 
 void CustomModelPacking::lineFrameModelShow(bool)

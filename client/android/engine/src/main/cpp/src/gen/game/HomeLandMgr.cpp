@@ -38,7 +38,7 @@ void HomeLandMgr::CreatePrayTree()
 // ---- GetPrayStage @ 00b06f58
 undefined4 HomeLandMgr::GetPrayStage()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x24));
+  return (*(unsigned int *)((char *)(const void *)this + 0x20));
 }
 
 undefined4 HomeLandMgr::GetPrayTreeID()
@@ -300,7 +300,7 @@ undefined4 HomeLandMgr::isHomelandCrop(WCoord const&, int, bool)
 // ---- isLv1SelfBuildLoadFinish @ 00b08578
 bool HomeLandMgr::isLv1SelfBuildLoadFinish()
 {
-  return ((int32_t)(5) < (int32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x1e4)))));
+  return ((int32_t)(5) < (int32_t)(((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x1e0)))));
 }
 
 undefined1 HomeLandMgr::isRightTool(int)

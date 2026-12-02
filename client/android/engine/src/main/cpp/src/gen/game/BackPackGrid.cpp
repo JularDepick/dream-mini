@@ -348,7 +348,7 @@ undefined4 BackPackGrid::getItemMeshType()
 // ---- getIthEnchant @ 006f8030
 undefined4 BackPackGrid::getIthEnchant(int n1)
 {
-  return (undefined4)(*(uint32_t *)((n1 + 4) * 4 + ((uintptr_t)this)));
+  return (undefined4)(*(uint32_t *)((char *)this + 0x10 + n1 * 4));
 }
 
 // ---- getMaxDuration @ 006f8118

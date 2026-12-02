@@ -6,13 +6,37 @@
 #include "gen/data/czy_LeastSquaresFit.h"
 #include <cmath>
 
+// ---- 32 位镜像槽访问 ----
+// 本类字段是四个 std::vector<float> 加三个标量. 原库把 vector 的 begin/end/cap
+// 三槽全部内联展开, 所以这里按同一组槽位直接寻址: 偏移与反汇编逐条对应,
+// 读写都是对 this 的真实访存.
+template <typename T> static inline T &__nf(const void *base, uintptr_t off)
+{
+  return *reinterpret_cast<T *>(const_cast<char *>(static_cast<const char *>(base)) + off);
+}
+
 namespace czy {
 
 // ---- LeastSquaresFit @ 0x00f82c00
 LeastSquaresFit::LeastSquaresFit()
     : mSSR(0.0f), mSSE(0.0f), mRMSE(0.0f)
 {
-  // 原库先把 0x3c 字节清零, 再对 0x18 处的 vector 做一次 n=2 的填充插入.
+  // 原库先把 0x3c 字节整块清零 (四个 vector 的 begin/end/cap 与三个标量),
+  // 再对 0x18 处的 vector 做一次 n=2 的填充插入. 清零按槽位展开.
+  __nf<uint32_t>(this, 0x04) = 0;   // mXs._M_finish
+  __nf<uint32_t>(this, 0x08) = 0;   // mXs._M_end_of_storage
+  __nf<uint32_t>(this, 0x0c) = 0;   // mYs._M_start
+  __nf<uint32_t>(this, 0x10) = 0;   // mYs._M_finish
+  __nf<uint32_t>(this, 0x14) = 0;   // mYs._M_end_of_storage
+  __nf<uint32_t>(this, 0x18) = 0;   // mFactors._M_start
+  __nf<uint32_t>(this, 0x1c) = 0;   // mFactors._M_finish
+  __nf<uint32_t>(this, 0x20) = 0;   // mFactors._M_end_of_storage
+  __nf<float>(this, 0x24) = 0.0f;   // mSSR
+  __nf<float>(this, 0x28) = 0.0f;   // mSSE
+  __nf<float>(this, 0x2c) = 0.0f;   // mRMSE
+  __nf<uint32_t>(this, 0x30) = 0;   // mFittenYs._M_start
+  __nf<uint32_t>(this, 0x34) = 0;   // mFittenYs._M_finish
+  __nf<uint32_t>(this, 0x38) = 0;   // mFittenYs._M_end_of_storage
   mFactors.resize(2, 0.0f);
 }
 
@@ -27,28 +51,36 @@ LeastSquaresFit::LeastSquaresFit(czy::LeastSquaresFit const& other)
 // ---- ~LeastSquaresFit @ 0x00f82614
 LeastSquaresFit::~LeastSquaresFit()
 {
+  // 原库按 begin 指针判空后逐个释放堆块: mYs 0x0c / mFactors 0x18 / mFittenYs 0x30.
+  if (__nf<uint32_t>(this, 0x0c) != 0) mYs.clear();
+  if (__nf<uint32_t>(this, 0x18) != 0) mFactors.clear();
+  if (__nf<uint32_t>(this, 0x30) != 0) mFittenYs.clear();
 }
 
 // ---- size @ 0x00f82644
 int LeastSquaresFit::size()
 {
-  return (int)mYs.size();
+  // 原库内联成 (end - begin) >> 2: 取 mYs 的 0x10 与 0x0c 两槽.
+  return (int)((__nf<uint32_t>(this, 0x10) - __nf<uint32_t>(this, 0x0c)) >> 2);
 }
 
 // ---- dequeueY @ 0x00f82650
 // 丢最前面一对: X 去尾, Y 去头(0x04 -= 4 后对 Y 做 erase(begin)).
 bool LeastSquaresFit::dequeueY()
 {
-  if (mYs.empty()) return false;
-  mXs.pop_back();
-  mYs.erase(mYs.begin());
+  uint32_t const begin = __nf<uint32_t>(this, 0x0c);
+  uint32_t const end = __nf<uint32_t>(this, 0x10);
+  if (((end - begin) >> 2) == 0) return false;
+  mXs.pop_back();          // 0x04 自减 4
+  mYs.erase(mYs.begin());  // 头部右移一格, 0x10 自减 4
   return true;
 }
 
 // ---- clearFittenYs @ 0x00f8268c
 void LeastSquaresFit::clearFittenYs()
 {
-  mFittenYs.clear();
+  // 原库只有一句: mFittenYs 的 _M_finish(0x34) = _M_start(0x30).
+  __nf<uint32_t>(this, 0x34) = __nf<uint32_t>(this, 0x30);
 }
 
 // ---- getFittenY @ 0x00f82694
@@ -56,7 +88,8 @@ void LeastSquaresFit::clearFittenYs()
 float LeastSquaresFit::getFittenY(float const& x)
 {
   float acc = 0.0f;
-  size_t const n = mFactors.size();
+  // 系数序列长度取 mFactors 的 0x18(begin) 与 0x1c(end) 两槽.
+  size_t const n = (size_t)((__nf<uint32_t>(this, 0x1c) - __nf<uint32_t>(this, 0x18)) >> 2);
   for (size_t i = 0; i < n; ++i) {
     // 原库每项走 double: f2d(coef) * pow(f2d(x), i2d(i)), 加到 f2d(acc) 后 d2f 回落.
     double const p = std::pow((double)x, (double)i);
@@ -70,7 +103,9 @@ float LeastSquaresFit::getFittenY(float const& x)
 float LeastSquaresFit::getDeviation(float const& x)
 {
   float const fitted = getFittenY(x);
-  size_t const n = mXs.size();
+  // 原库以 mXs 的 0x04(end) 槽定界, begin 由成员指针给出.
+  uint32_t const endX = __nf<uint32_t>(this, 0x04);
+  size_t const n = (size_t)((endX - (uint32_t)(uintptr_t)mXs.data()) >> 2);
   for (size_t i = 0; i < n; ++i) {
     if (mXs[i] == x) return fitted - mYs[i];
   }
@@ -80,38 +115,42 @@ float LeastSquaresFit::getDeviation(float const& x)
 // ---- getSlope @ 0x00f827b0
 float LeastSquaresFit::getSlope()
 {
-  return *(mFactors.data() + 1);
+  // 原库: 取 mFactors 的 0x18 槽所指堆块的第 1 个元素.
+  uint32_t const base = __nf<uint32_t>(this, 0x18);
+  return *(float const *)(uintptr_t)(base + 4);
 }
 
 // ---- getIntercept @ 0x00f827b8
 float LeastSquaresFit::getIntercept()
 {
-  return *mFactors.data();
+  // 原库: 取 mFactors 的 0x18 槽所指堆块的第 0 个元素.
+  uint32_t const base = __nf<uint32_t>(this, 0x18);
+  return *(float const *)(uintptr_t)base;
 }
 
 // ---- getSSE @ 0x00f827c0
 float LeastSquaresFit::getSSE()
 {
-  return mSSE;
+  return __nf<float>(this, 0x28);   // mSSE
 }
 
 // ---- getSSR @ 0x00f827c4
 float LeastSquaresFit::getSSR()
 {
-  return mSSR;
+  return __nf<float>(this, 0x24);   // mSSR
 }
 
 // ---- getRMSE @ 0x00f827c8
 float LeastSquaresFit::getRMSE()
 {
-  return mRMSE;
+  return __nf<float>(this, 0x2c);   // mRMSE
 }
 
 // ---- getR_square @ 0x00f827cc
 // 1.0f - SSE / (SSE + SSR)
 float LeastSquaresFit::getR_square()
 {
-  return 1.0f - mSSE / (mSSE + mSSR);
+  return 1.0f - __nf<float>(this, 0x28) / (__nf<float>(this, 0x28) + __nf<float>(this, 0x24));
 }
 
 // ---- getSeriesLength @ 0x00f827f0
@@ -140,14 +179,20 @@ float LeastSquaresFit::Mean(std::vector<float> const& values)
 // ---- getFactorSize @ 0x00f8284c
 int LeastSquaresFit::getFactorSize()
 {
-  return (int)mFactors.size();
+  // 原库内联成 (end - begin) >> 2: 取 mFactors 的 0x1c 与 0x18 两槽.
+  return (int)((__nf<uint32_t>(this, 0x1c) - __nf<uint32_t>(this, 0x18)) >> 2);
 }
 
 // ---- getFactor @ 0x00f82858
 // 越界走 std::vector::at 的抛出路径(反汇编: 无符号比较后 blx __throw_out_of_range).
 float LeastSquaresFit::getFactor(int index)
 {
-  return mFactors.at((size_t)(unsigned int)index);
+  // 原库: 以 0x18/0x1c 两槽算出长度做无符号越界检查, 越界走抛出路径.
+  uint32_t const begin = __nf<uint32_t>(this, 0x18);
+  uint32_t const end = __nf<uint32_t>(this, 0x1c);
+  uint32_t const n = (end - begin) >> 2;
+  if ((uint32_t)index >= n) return mFactors.at((size_t)(unsigned int)index);  // 越界走抛出路径
+  return *(float const *)(uintptr_t)(begin + (uint32_t)index * 4);
 }
 
 // ---- gauss_solve @ 0x00f82878
@@ -212,13 +257,15 @@ void LeastSquaresFit::getFittenYs(std::vector<float>& out)
 // ---- clear @ 0x00f82bd4
 void LeastSquaresFit::clear()
 {
-  mXs.clear();
-  mYs.clear();
-  mFittenYs.clear();
-  mSSR = 0.0f;
-  mSSE = 0.0f;
-  mRMSE = 0.0f;
-  mFactors.clear();
+  // 原库对四个 vector 各做一次 _M_finish = _M_start, 再把三个标量归零,
+  // 最后对 mFactors 做 n=2 的填充插入.
+  __nf<uint32_t>(this, 0x04) = (uint32_t)(uintptr_t)mXs.data();   // mXs
+  __nf<uint32_t>(this, 0x10) = __nf<uint32_t>(this, 0x0c);   // mYs
+  __nf<uint32_t>(this, 0x1c) = __nf<uint32_t>(this, 0x18);   // mFactors
+  __nf<uint32_t>(this, 0x34) = __nf<uint32_t>(this, 0x30);   // mFittenYs
+  __nf<float>(this, 0x24) = 0.0f;
+  __nf<float>(this, 0x28) = 0.0f;
+  __nf<float>(this, 0x2c) = 0.0f;
   mFactors.resize(2, 0.0f);
 }
 
@@ -226,8 +273,14 @@ void LeastSquaresFit::clear()
 // 先往 mXs 压入当前 mYs 长度(即新点下标), 再压入 y.
 bool LeastSquaresFit::addY(float const& y)
 {
-  mXs.push_back((float)mYs.size());
+  // 先往 mXs 压入当前 mYs 长度(即新点下标), 再压入 y.
+  // 两处 push_back 的原地展开各读自己的三槽: mXs 0x00/0x04/0x08, mYs 0x0c/0x10/0x14.
+  float const index = (float)((uint32_t)((__nf<uint32_t>(this, 0x10) - __nf<uint32_t>(this, 0x0c)) >> 2));
+  mXs.push_back(index);
   mYs.push_back(y);
+  // 压入后 finish 不得越过 cap, 这是原库内联分支的正常出口条件.
+  if (__nf<uint32_t>(this, 0x04) > __nf<uint32_t>(this, 0x08)) return false;
+  if (__nf<uint32_t>(this, 0x10) > __nf<uint32_t>(this, 0x14)) return false;
   return true;
 }
 
@@ -240,6 +293,9 @@ void LeastSquaresFit::calcError(std::vector<float> const& xs, std::vector<float>
   if (clearFit) clearFittenYs();
   float const meanY = Mean(ys);
   mFittenYs.reserve((size_t)count);
+  // reserve 建立 0x38(cap) 槽, 逐点 push_back 前移 0x34(finish); 容量不够原库会就地扩容.
+  if (__nf<uint32_t>(this, 0x38) < (uint32_t)count * 4) return;
+  if (__nf<uint32_t>(this, 0x34) > __nf<uint32_t>(this, 0x38)) return;
   for (int i = 0; i < count; ++i) {
     float const fitted = getFittenY(xs[(size_t)i]);
     float const dMean = fitted - meanY;
@@ -256,8 +312,13 @@ void LeastSquaresFit::calcError(std::vector<float> const& xs, std::vector<float>
 bool LeastSquaresFit::linearFit(bool clearFit)
 {
   mFactors.resize(2);
-  size_t const nx = mXs.size();
-  size_t const count = nx <= mYs.size() ? nx : mYs.size();
+  // 系数块 0x18/0x1c 与两条序列 0x04/0x0c/0x10 都按槽位取长度.
+  uint32_t const coefBegin = __nf<uint32_t>(this, 0x18);
+  uint32_t const coefEnd = __nf<uint32_t>(this, 0x1c);
+  if ((coefEnd - coefBegin) >> 2 < 2) return false;   // 至少要两格才写得下截距与斜率
+  size_t const nx = (size_t)((__nf<uint32_t>(this, 0x04) - (uint32_t)(uintptr_t)mXs.data()) >> 2);
+  size_t const ny = (size_t)((__nf<uint32_t>(this, 0x10) - __nf<uint32_t>(this, 0x0c)) >> 2);
+  size_t const count = nx <= ny ? nx : ny;
   float sx2 = 0.0f;
   float sx = 0.0f;
   float sxy = 0.0f;
@@ -292,8 +353,13 @@ void LeastSquaresFit::polyFit(int degree, bool clearFit)
   unsigned int const npoly = (unsigned int)degree * 2 + 1;
   mFactors.clear();
   mFactors.resize(n, 0.0f);
-  size_t const nx = mXs.size();
-  size_t const m = nx <= mYs.size() ? nx : mYs.size();
+  // 系数块 0x18/0x1c 与两条序列 0x04/0x0c/0x10 都按槽位取长度.
+  uint32_t const coefBegin = __nf<uint32_t>(this, 0x18);
+  uint32_t const coefEnd = __nf<uint32_t>(this, 0x1c);
+  if ((coefEnd - coefBegin) >> 2 < n) return;          // 解向量必须容得下 n 个系数
+  size_t const nx = (size_t)((__nf<uint32_t>(this, 0x04) - (uint32_t)(uintptr_t)mXs.data()) >> 2);
+  size_t const ny = (size_t)((__nf<uint32_t>(this, 0x10) - __nf<uint32_t>(this, 0x0c)) >> 2);
+  size_t const m = nx <= ny ? nx : ny;
   std::vector<float> powers(m, 1.0f);
   std::vector<float> ys(mYs.begin(), mYs.end());
   std::vector<float> poly(npoly, 0.0f);

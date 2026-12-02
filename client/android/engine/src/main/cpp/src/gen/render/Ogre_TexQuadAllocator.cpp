@@ -2,6 +2,8 @@
 // class: Ogre::TexQuadAllocator
 #include "gen/render/Ogre_TexQuadAllocator.h"
 
+#include "gen/render/render_ptr_slot.h"
+
 Ogre::TexQuadAllocator::TexQuadAllocator()
 {
 }
@@ -19,8 +21,16 @@ int Ogre::TexQuadAllocator::allocQuadOnLevel(int, int, int)
   return (int)0;
 }
 
-void Ogre::TexQuadAllocator::freeQuad(int)
+// ---- freeQuad @ 0x01035434 ----
+// 反编译: base = *(undefined1**)(this+0x08); q = base + quad*4;
+//   v = (*(int*)(this+0x00) / *(int*)(this+0x04)) >> q[1]; q[0] = (char)v; recalParentFreeBits(quad, v).
+void Ogre::TexQuadAllocator::freeQuad(int quad)
 {
+  unsigned char* bits = Ogre::RenderSlot::Ptr<unsigned char>(this, 0x08, f0008_u32);
+  unsigned char* slot = bits + quad * 4;
+  const int level = (static_cast<int>(f0000_u32) / static_cast<int>(f0004_u32)) >> slot[1];
+  slot[0] = static_cast<unsigned char>(level);
+  recalParentFreeBits(quad, level);
 }
 
 void Ogre::TexQuadAllocator::getQuadUV(int, _cg_tmpl_Ogre_TRect_int)

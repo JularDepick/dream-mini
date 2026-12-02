@@ -31,6 +31,8 @@ HttpFileTask::HttpFileTask()
 // 编译降级: __unres(__unres() + 0x84b820,x4,*x2);
   __nf<uint32_t>(this, 0x0) = (uint32_t)(x1);
   __nf<uint8_t>(this, 0x8) = 0;
+  this->f0009_u8 = 0;
+  this->f000a_u8 = 0;
   __nf<uint8_t>(this, 0x24) = 0;
   __nf<uint32_t>(this, 0x4) = x4;
   __unres(((uintptr_t)((uintptr_t)this) + 12),x2);
@@ -233,7 +235,8 @@ void HttpFileTask::post_download_client_event(int n1)
   uVar2 = __unres(0);
   iVar1 = __unres();
   __nf<uint32_t>(this, 0x24) = uVar2;
-// 编译降级: __unres(*((uint32_t)__unres()),__nf<uint32_t>(this, 0x4),n1);
+  // 原库 @0x0084b904 / @0x0084b94c: ldr r1,[r4,#4] —— 事件回调实参取对象槽 0x04.
+  __unres(__nf<uint32_t>(this, 0x4), n1);
   }
   return;
 }
@@ -251,7 +254,8 @@ void HttpFileTask::post_upload_client_event(int n1)
   uVar2 = __unres(0);
   iVar1 = __unres();
   __nf<uint32_t>(this, 0x24) = uVar2;
-// 编译降级: __unres(*((uint32_t)__unres()),__nf<uint32_t>(this, 0x4),n1);
+  // 原库 @0x0084b904 / @0x0084b94c: ldr r1,[r4,#4] —— 事件回调实参取对象槽 0x04.
+  __unres(__nf<uint32_t>(this, 0x4), n1);
   }
   return;
 }

@@ -43,7 +43,7 @@ undefined4 TransferMgr::getTransferDefIDByMap(int, WCoord const&, ActorVehicleAs
 // ---- getTransferDefNum @ 00a72454
 int TransferMgr::getTransferDefNum()
 {
-  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x28))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x24))))) >> (int32_t)(3)) * 0x38e38e39);
+  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x24))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x20))))) >> (int32_t)(3)) * 0x38e38e39);
 }
 
 int * TransferMgr::getTransferTargetPos(int, int, ClientPlayer*)

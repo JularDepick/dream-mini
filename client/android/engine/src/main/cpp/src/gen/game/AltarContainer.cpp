@@ -73,13 +73,13 @@ int AltarContainer::getContainerName() const
 // ---- getOblationID @ 00dcddd0
 undefined4 AltarContainer::getOblationID()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x9c));
+  return (*(unsigned int *)((char *)(const void *)this + 0x98));
 }
 
 // ---- getOblationCount @ 00dcddd8
 undefined4 AltarContainer::getOblationCount()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0xa0));
+  return (*(unsigned int *)((char *)(const void *)this + 0x9c));
 }
 
 void AltarContainer::doLuckyDraw()

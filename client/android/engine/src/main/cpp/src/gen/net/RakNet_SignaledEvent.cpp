@@ -29,20 +29,20 @@ RakNet::SignaledEvent::~SignaledEvent()
 void RakNet::SignaledEvent::InitEvent()
 {
   netrt::sem_init_slot(&__nf<uint32_t>(this, 0x0c));
-  __setslot(this, 0x0c, 0u);
+  (__nf<uint32_t>(this, 0x0c) = 0u);
   netrt::mutex_init(&__nf<uint32_t>(this, 0x10));
-  __setslot(this, 0x10, 0u);
-  __setslot(this, 0x14, 0u);
+  (__nf<uint32_t>(this, 0x10) = 0u);
+  (__nf<uint32_t>(this, 0x14) = 0u);
 }
 
 // ---- CloseEvent @ 0102b460
 void RakNet::SignaledEvent::CloseEvent()
 {
   sem_destroy(netrt::sem_for(&__nf<uint32_t>(this, 0x0c)));
-  __setslot(this, 0x0c, 0u);
+  (__nf<uint32_t>(this, 0x0c) = 0u);
   netrt::mutex_release(&__nf<uint32_t>(this, 0x10));
-  __setslot(this, 0x10, 0u);
-  __setslot(this, 0x14, 0u);
+  (__nf<uint32_t>(this, 0x10) = 0u);
+  (__nf<uint32_t>(this, 0x14) = 0u);
 }
 
 // ---- SetEvent @ 0102b47c

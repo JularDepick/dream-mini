@@ -27,7 +27,7 @@ void HWBodyARDemo::recycle(IBodyARSDKData*)
 // ---- getKeyframeCount @ 00fadfe8
 int HWBodyARDemo::getKeyframeCount()
 {
-  return ((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x14))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x10))))) >> (int32_t)(2));
+  return ((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x10))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xc))))) >> (int32_t)(2));
 }
 
 undefined4 HWBodyARDemo::getUpdateInterval()

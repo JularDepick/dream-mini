@@ -53,7 +53,7 @@ public:
   bool empty() const;                                          // 0x0164c82e
   int field_count() const;                                     // 0x016697cc
 
-  std::vector<UnknownField> *fields_;  // 0x00 惰性分配, 空集时为 0
+  std::vector<UnknownField> *fields_;  // +0x00 惰性分配, 空集时为 0
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

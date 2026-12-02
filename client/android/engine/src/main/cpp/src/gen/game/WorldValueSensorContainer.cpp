@@ -46,13 +46,13 @@ void WorldValueSensorContainer::setSensorValue(int arg1)
 // ---- getSensorValue @ 00709eac
 undefined4 WorldValueSensorContainer::getSensorValue()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x54));
+  return (*(unsigned int *)((char *)(const void *)this + 0x50));
 }
 
 // ---- getIsSensorRever @ 00709eb0
 undefined4 WorldValueSensorContainer::getIsSensorRever()
 {
-  return (*(unsigned char *)((char *)(const void *)this + 0x58));
+  return (*(unsigned char *)((char *)(const void *)this + 0x54));
 }
 
 // ---- setIsSensorRever @ 00709e84

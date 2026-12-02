@@ -93,7 +93,7 @@ void ClientActorBlockLaser::setNeedClearEx(int)
 // ---- passActor @ 00d5d61c
 undefined4 ClientActorBlockLaser::passActor()
 {
-  return (*(unsigned char *)((char *)(const void *)this + 0x27c));
+  return (*(unsigned char *)((char *)(const void *)this + 0x278));
 }
 
 undefined4 ClientActorBlockLaser::getBlockLaserNext()

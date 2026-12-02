@@ -95,7 +95,7 @@ void BlockFunnel::updateBlockData(World*, WCoord const&)
 // ---- upsideDown @ 00dafbb4
 bool BlockFunnel::upsideDown(int arg1)
 {
-  return (((*(int32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x10)) + 0x94)) == 1) || ((arg1 & 7) == 5));
+  return (((*(int32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0xc)) + 0x94)) == 1) || ((arg1 & 7) == 5));
 }
 
 static_assert(sizeof(BlockFunnel_layout32) == 320, "sizeof mismatch for BlockFunnel");

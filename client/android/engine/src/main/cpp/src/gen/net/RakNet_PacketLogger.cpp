@@ -59,8 +59,11 @@ void RakNet::PacketLogger::OnDirectSocketSend(char const* p1, unsigned int n2, R
 // 编译降级: uVar4 = CONCAT44(p1,((uintptr_t)this));
 // 编译降级: uStack_4 = n3;
   if ((char)this->f000c_u8 != '\0') {
+  // 原库 @0x01014bec: ldr r3,[r7,#4] —— 转发基址取 rakPeerInterface 槽 0x04.
+  void *logTarget = reinterpret_cast<void *>(static_cast<uintptr_t>(this->f0004_ptr));
   pcVar3 = ((uint32_t)__unres());
   uVar1 = ((uint32_t)__unres());
+  __unres((uintptr_t)logTarget);
   uVar2 = __unres();
   __unres();
   // 未还原: (*pcVar3)(param_1,auStack_128,iRam01014db8 + 0x1014daa,iRam01014dbc + 0x1014dac,0,0,uVar1, param_3,uVar2,0,auStack_13c,&uStack_4,0xffffffff,0xffffffff,0xffffffff,0xffffffff);
@@ -86,8 +89,11 @@ void RakNet::PacketLogger::OnDirectSocketReceive(char const* p1, unsigned int n2
 // 编译降级: uVar3 = CONCAT44(p1,((uintptr_t)this));
 // 编译降级: uStack_4 = n3;
   if ((char)this->f000c_u8 != '\0') {
+  // 原库 @0x01014e90: 转发基址取 rakPeerInterface 槽 0x04.
+  void *logTarget = reinterpret_cast<void *>(static_cast<uintptr_t>(this->f0004_ptr));
   pcVar2 = ((uint32_t)__unres());
   uVar1 = ((uint32_t)__unres());
+  __unres((uintptr_t)logTarget);
   uVar3 = __unres();
   __unres();
   // 未还原: (*pcVar2)(param_1,auStack_130,iRam01014e7c + 0x1014e68,iRam01014e80 + 0x1014e6a,0,0,uVar1, param_3,uVar3,auStack_144,&uStack_4,0xffffffff,0xffffffff,0xffffffff,0xffffffff);

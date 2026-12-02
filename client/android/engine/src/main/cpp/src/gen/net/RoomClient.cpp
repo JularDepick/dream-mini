@@ -7592,7 +7592,7 @@ undefined4 RoomClient::searchUins(int* p1, int n2)
   auStack_2c[0] = ((uint32_t)__unres());
   puVar2 = (uintptr_t)__nf<uint32_t>(this, 0x654);
   if (puVar2 == (uintptr_t)__nf<uint32_t>(this, 0x658)) {
-  __unres(((uintptr_t)((uintptr_t)this) + 0x650),auStack_2c);
+  __unres((uintptr_t)raw_at(this, 0x650),auStack_2c);
   }
   else {
   iVar4 = 0;
