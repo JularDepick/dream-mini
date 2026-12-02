@@ -1,5 +1,5 @@
-// class: ozcollide::Polygon 行为还原.
-// 逐函数对照 temp/trials/decompile-all/out/ozcollide__Polygon.c
+// class: ozcollide::Polygon
+// 行为还原. 逐函数对照 temp/trials/decompile-all/out/ozcollide__Polygon.c
 // (0x01191e3c..0x01191e96, 6 个成员).
 // 工具函数对照: 0x0064237c=memcpy, 0x01843798=operator new(unsigned int).
 #include "gen/physics/ozcollide_Polygon.h"

@@ -18,8 +18,8 @@ public:
   virtual void runInternal();  // vt[8]
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[24];
-  physx::Sc::BodyCore* const* mBodies;  // 0x1c, high
-  unsigned int mNbBodies;               // 0x20, high
+  physx::Sc::BodyCore* const* mBodies;  // +0x1c, high
+  unsigned int mNbBodies;               // +0x20, high
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

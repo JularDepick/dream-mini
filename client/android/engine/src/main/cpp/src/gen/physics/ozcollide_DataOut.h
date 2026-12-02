@@ -41,9 +41,9 @@ public:
   void writeWord(short value);             // 0x0118cb80 大端
 
   // ---- 字段(原库 32 位偏移, 具名) ----
-  unsigned int mFileSlot;      // 0x04 FILE* 指针槽(4 字节, 侧表见文件头)
-  unsigned int mReserved0008;  // 0x08 原库本类方法既不读也不写(构造也不清)
-  unsigned int mFileNameSlot;  // 0x0c strdup 的文件名槽(4 字节, 侧表见文件头)
+  unsigned int mFileSlot;      // +0x04 FILE* 指针槽(4 字节, 侧表见文件头)
+  unsigned int mReserved0008;  // +0x08 原库本类方法既不读也不写(构造也不清)
+  unsigned int mFileNameSlot;  // +0x0c strdup 的文件名槽(4 字节, 侧表见文件头)
 };
 
 // 32 位目标布局: sizeof 与每个字段偏移在 .cpp 里断言.

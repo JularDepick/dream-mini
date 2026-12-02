@@ -205,6 +205,18 @@ static inline intptr_t stub_stub_func_0x01871b44(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871e84(...) { return 0; }
 static inline intptr_t stub_stub_func_0x018722e4(...) { return 0; }
 
+static inline intptr_t stub_stub_Frame_OnInputMessage(...) { return 0; }
+static int32_t iRam00f2f2e0 = 0;
+static int32_t iRam00f2f2dc = 0;
+static uint32_t uRam00f2f2e4 = 0;
+static inline int32_t ui01_aeabi_f2iz(uint32_t fb) {
+  float f = ui01_asf(fb);
+  if (f != f) return 0;
+  if (!(f >= -2147483648.0f)) return (int32_t)0x80000000;
+  if (!(f < 2147483648.0f)) return (int32_t)0x7fffffff;
+  return (int32_t)f;
+}
+static inline uint32_t ui01_aeabi_i2f(int32_t v) { return ui01_fb((float)v); }
 // ---- MultiEditBox @ 00f2d878
 MultiEditBox::MultiEditBox()
 {
@@ -329,8 +341,48 @@ int MultiEditBox::GetTypeName()
 }
 
 // ---- UpdateSelf @ 00f2f218
-void MultiEditBox::UpdateSelf(float)
+void MultiEditBox::UpdateSelf(float f1)
 {
+  uint32_t uVar1;
+  int32_t iVar2;
+  int32_t iVar3;
+  int32_t *piVar5;
+  uint32_t __v_f1 = ui01_fb(f1);
+
+  piVar5 = *(int32_t **)(iRam00f2f2e0 + 0xf2f234);
+  iVar2 = (*(int32_t *)(uintptr_t)**(uint32_t **)(iRam00f2f2dc + 0xf2f222));
+  uVar1 = ((ui01_Fn)(*(void **)((uintptr_t)iVar2 + 0x24)))(
+      (int *)(uintptr_t)**(uint32_t **)(iRam00f2f2dc + 0xf2f222),
+      (*(uint32_t *)(uintptr_t)((*(int32_t *)(uintptr_t)((*piVar5) + 0xd0)) +
+          (*(int32_t *)((char *)this + 0x17c)) * 0x24 + 0x14)));
+  (*(uint32_t *)((char *)this + 0x1dc)) = uVar1;
+  this->CheckForReason();
+  iVar2 = reinterpret_cast<FrameManager *>((uintptr_t)(*piVar5))->getCurEditBox();
+  if (iVar2 == (int32_t)(uintptr_t)this) {
+    iVar2 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(__v_f1) * ui01_asf(uRam00f2f2e4)));
+    iVar2 = iVar2 + (*(int32_t *)((char *)this + 0x1cc));
+    (*(int32_t *)((char *)this + 0x1cc)) = iVar2;
+    if ((*(int32_t *)((char *)this + 0x1d0)) == 0) {
+      iVar3 = (*(int32_t *)((char *)this + 0x1d8));
+    }
+    else {
+      iVar3 = (*(int32_t *)((char *)this + 0x1d4));
+    }
+    if (iVar3 < iVar2) {
+      (*(int32_t *)((char *)this + 0x1d0)) = 1 - (*(int32_t *)((char *)this + 0x1d0));
+      (*(uint32_t *)((char *)this + 0x1cc)) = 0;
+    }
+  }
+  else {
+    (*(uint32_t *)((char *)this + 0x1d0)) = 1;
+    (*(uint32_t *)((char *)this + 0x1cc)) = 0;
+  }
+  if ((*(int8_t *)((char *)this + 0x1e0)) != '\0') {
+    this->SetUpdateDirty(0);
+    this->AjustForReason();
+    this->UpdateScrollBar();
+  }
+  return;
 }
 
 // ---- Draw @ 00f2fd44
@@ -829,9 +881,13 @@ void MultiEditBox::onAnchorChanged()
 }
 
 // ---- OnInputMessage @ 00f3151c
-undefined4 MultiEditBox::OnInputMessage(Ogre::InputEvent const&)
+undefined4 MultiEditBox::OnInputMessage(Ogre::InputEvent const& p1)
 {
-  return (undefined4)0;
+  (*(int32_t *)((char *)this + 0x1c4)) = (*(int32_t *)((char *)this + 0x1c4)) + 1;
+  if (0x12 < (*(uint32_t *)(uintptr_t)&p1)) {
+    return stub_stub_Frame_OnInputMessage(this, (void *)(uintptr_t)&p1);
+  }
+  return 0;
 }
 
 // ---- onGainFocus @ 00f31698

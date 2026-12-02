@@ -84,6 +84,17 @@ static inline intptr_t stub_stub_func_0x01870b58(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871f40(...) { return 0; }
 
+static int32_t iRam00f497ec = 0;
+static int32_t iRam00f49eb4 = 0;
+static inline intptr_t stub_stub_func_0x01884ef8(...) { return 0; }
+static inline int32_t ui01_aeabi_f2iz(uint32_t fb) {
+  float f = ui01_asf(fb);
+  if (f != f) return 0;
+  if (!(f >= -2147483648.0f)) return (int32_t)0x80000000;
+  if (!(f < 2147483648.0f)) return (int32_t)0x7fffffff;
+  return (int32_t)f;
+}
+static inline uint32_t ui01_aeabi_i2f(int32_t v) { return ui01_fb((float)v); }
 // ---- TreeFrame @ 00f4a128
 TreeFrame::TreeFrame()
 {
@@ -449,6 +460,29 @@ void TreeFrame::DrawNode(TreeInfo const&, _cg_tmpl_Ogre_TRect_float_const, bool,
 // ---- DrawTree @ 00f49770
 void TreeFrame::DrawTree()
 {
+  uint32_t uVar1;
+  uint32_t uVar2;
+  uint32_t uVar3;
+  uint32_t uStack_28;
+  uint32_t uStack_24;
+  uint32_t uStack_20;
+  uint32_t uStack_1c;
+
+  uVar1 = ui01_aeabi_i2f((*(int32_t *)((char *)this + 0x2c)));
+  uVar1 = ui01_fb(ui01_asf(uVar1) + ui01_asf((*(uint32_t *)((char *)this + 0x19c))));
+  uVar3 = (*(uint32_t *)((char *)this + 0x1a0));
+  uStack_28 = uVar1;
+  uVar2 = ui01_aeabi_i2f((*(int32_t *)((char *)this + 0x30)));
+  uStack_24 = ui01_fb(ui01_asf(uVar2) + ui01_asf(uVar3));
+  uVar2 = ui01_aeabi_i2f((*(int32_t *)(**(int **)(iRam00f497ec + 0xf497a6) + 8)));
+  uStack_20 = ui01_fb(ui01_asf(uVar1) + ui01_asf(uVar2));
+  uVar1 = ui01_aeabi_i2f((*(int32_t *)((char *)this + 0x38)));
+  uStack_1c = ui01_fb(ui01_asf(uVar3) + ui01_asf(uVar1));
+  if ((*(int32_t *)((char *)this + 0x188)) != 0) {
+    this->DrawNode((*(TreeInfo const *)((char *)this + 0x164)),
+        (*(_cg_tmpl_Ogre_TRect_float_const *)(uintptr_t)&uStack_28), false, 0.0f, 0.0f);
+  }
+  return;
 }
 
 // ---- GetInfoByKey @ 00f497f0
@@ -564,9 +598,35 @@ int * TreeFrame::GetInfoByPos(float f1, float f2)
 }
 
 // ---- IsNeedShow @ 00f49e14
-undefined4 TreeFrame::IsNeedShow(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+undefined4 TreeFrame::IsNeedShow(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p1)
 {
-  return (undefined4)0;
+  int *iVar1;
+  uint32_t uVar2;
+  uint32_t iVar3;
+  uint32_t iVar4;
+  uint32_t uVar5;
+  uint32_t uVar6;
+
+  iVar1 = this->GetInfoByKey(p1, true);
+  if (iVar1 == 0) {
+    uVar2 = 0;
+  }
+  else {
+    uVar2 = ui01_aeabi_i2f((*(int32_t *)((char *)this + 0x2c)));
+    iVar3 = ui01_fb(ui01_asf(uVar2) + ui01_asf((*(uint32_t *)((char *)this + 0x19c))));
+    uVar6 = (*(uint32_t *)((char *)this + 0x1a0));
+    uVar2 = ui01_aeabi_i2f((*(int32_t *)((char *)this + 0x30)));
+    iVar4 = ui01_fb(ui01_asf(uVar2) + ui01_asf(uVar6));
+    uVar2 = ui01_aeabi_i2f((*(int32_t *)(**(int **)(iRam00f49eb4 + 0xf49e68) + 8)));
+    uVar2 = ui01_fb(ui01_asf(iVar3) + ui01_asf(uVar2));
+    uVar2 = (uint32_t)stub_stub_func_0x01884ef8(uVar2, iVar3);
+    uVar5 = ui01_aeabi_i2f((*(int32_t *)((char *)this + 0x38)));
+    uVar5 = ui01_fb(ui01_asf(uVar6) + ui01_asf(uVar5));
+    uVar5 = (uint32_t)stub_stub_func_0x01884ef8(uVar5, iVar4);
+    uVar2 = (uint32_t)reinterpret_cast<TreeInfo *>((uintptr_t)iVar1)->CheckDrawRange(
+        (float)ui01_asf(iVar3), (float)ui01_asf(iVar4), (float)ui01_asf(uVar2), (float)ui01_asf(uVar5));
+  }
+  return (undefined4)uVar2;
 }
 
 // ---- Normalize @ 00f49dd8

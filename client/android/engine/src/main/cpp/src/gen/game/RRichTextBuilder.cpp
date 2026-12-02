@@ -82,6 +82,10 @@ RRichTextBuilder::RRichTextBuilder()
 {
 }
 
+static int32_t iRam00f58338 = 0;
+static int32_t iRam00f5833c = 0;
+static inline intptr_t stub_stub_func_0x01884ef8(...) { return 0; }
+static inline intptr_t stub_stub_func_0x006424d8(...) { return 0; }
 // ---- BuildNewOneLine @ 00f58d84
 uint RRichTextBuilder::BuildNewOneLine(RichTextLine*&)
 {
@@ -89,9 +93,49 @@ uint RRichTextBuilder::BuildNewOneLine(RichTextLine*&)
 }
 
 // ---- BuildNewOneTextObject @ 00f5827c
-int * RRichTextBuilder::BuildNewOneTextObject(char const*, _cg_tmpl_Ogre_TRect_float)
+int * RRichTextBuilder::BuildNewOneTextObject(char const* p1, _cg_tmpl_Ogre_TRect_float p2)
 {
-  return 0;
+  uint32_t uVar1;
+  uint32_t uVar2;
+  int32_t *piVar3;
+  int32_t iVar4;
+  int32_t iVar5;
+  int32_t iVar6;
+  uintptr_t __b_p2 = (uintptr_t)&p2;
+
+  if ((*(int8_t *)((char *)this)) != '\0') {
+    iVar4 = (*(int32_t *)(uintptr_t)__b_p2);
+    iVar6 = (*(int32_t *)(uintptr_t)(__b_p2 + 8));
+    uVar1 = (uint32_t)stub_stub_func_0x01884ef8(
+        (*(uint32_t *)(uintptr_t)((*(int32_t *)((char *)this + 0xc)) + 0x1e8)),
+        (*(uint32_t *)(uintptr_t)((*(int32_t *)((char *)this + 0xc)) + 0x1e0)));
+    uVar2 = (uint32_t)stub_stub_func_0x01884ef8((uint32_t)iVar6, (uint32_t)iVar4);
+    uVar1 = (uint32_t)stub_stub_func_0x01884ef8(uVar1, uVar2);
+    uVar1 = ui01_fb(ui01_asf(uVar1) * ui01_asf(0x3f000000));
+    iVar4 = (int32_t)ui01_fb(ui01_asf((uint32_t)iVar4) + ui01_asf(uVar1));
+    (*(int32_t *)(uintptr_t)__b_p2) = iVar4;
+    iVar4 = (int32_t)ui01_fb(ui01_asf((uint32_t)iVar6) + ui01_asf(uVar1));
+    (*(int32_t *)(uintptr_t)(__b_p2 + 8)) = iVar4;
+  }
+  iVar4 = (int32_t)stub_stub_func_0x00642430((uint32_t)(uintptr_t)p1);
+  piVar3 = (int32_t *)(uintptr_t)::operator new(0x28);
+  piVar3[0] = (*(int32_t *)(iRam00f58338 + 0xf582ee)) + 8;
+  piVar3[9] = (*(int32_t *)(iRam00f5833c + 0xf582f8)) + 0xc;
+  piVar3[8] = 0;
+  piVar3[1] = 0;
+  iVar6 = (*(int32_t *)(uintptr_t)(__b_p2 + 4));
+  iVar5 = (*(int32_t *)(uintptr_t)(__b_p2 + 8));
+  piVar3[2] = (*(int32_t *)(uintptr_t)__b_p2);
+  piVar3[3] = iVar6;
+  piVar3[4] = iVar5;
+  piVar3[5] = (*(int32_t *)(uintptr_t)(__b_p2 + 12));
+  piVar3[7] = (*(int32_t *)((char *)this + 0x1c));
+  (*(int8_t *)((uintptr_t)piVar3 + 0x19)) = (*(int8_t *)((char *)this + 0x20));
+  (*(int8_t *)(uintptr_t)(piVar3 + 6)) = (*(int8_t *)((char *)this + 0x21));
+  iVar4 = (int32_t)(uintptr_t)::operator new((uintptr_t)(iVar4 + 1));
+  piVar3[8] = iVar4;
+  stub_stub_func_0x006424d8(iVar4, (uint32_t)(uintptr_t)p1);
+  return piVar3;
 }
 
 // ---- BuildText @ 00f590c8

@@ -16,8 +16,14 @@ void Ogre::SceneDebugger::doRender(Ogre::Camera*, float, float)
 
 }
 
+// ---- rebuilt ----
 void Ogre::SceneDebugger::flipBuffer()
 {
+  uint32_t uVar1;
+  uVar1 = this->f0008_u32;
+  this->f0008_u32 = this->f000c_u32;
+  this->f000c_u32 = uVar1;
+  return;
 }
 
 void Ogre::SceneDebugger::getBoxEdgeLines(_cg_tmpl_std_vector_Ogre_SceneDebugger_stLine_std_allocator_Ogre_SceneDebugger_stLine, Ogre::Vector3 const&, Ogre::Vector3 const&, unsigned int)

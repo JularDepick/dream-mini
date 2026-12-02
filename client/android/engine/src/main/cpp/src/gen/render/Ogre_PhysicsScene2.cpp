@@ -2,12 +2,30 @@
 // class: Ogre::PhysicsScene2
 #include "gen/render/Ogre_PhysicsScene2.h"
 
+// ---- rebuilt ----
 Ogre::PhysicsScene2::PhysicsScene2()
 {
+  this->f0004_u32 = 0u;
+  this->f0008_u32 = 0u;
+  this->f000c_u32 = 0u;
+  this->f0010_u32 = 0u;
+  this->f0014_u32 = 0u;
+  this->f0018_u32 = 0u;
+  this->f0000_ptr = 0u;
+  return;
 }
 
+// ---- rebuilt ----
 Ogre::PhysicsScene2::~PhysicsScene2()
 {
+  this->f0004_u32 = 0u;
+  this->f0008_u32 = 0u;
+  this->f000c_u32 = 0u;
+  this->f0010_u32 = 0u;
+  this->f0014_u32 = 0u;
+  this->f0018_u32 = 0u;
+  this->f0000_ptr = 0u;
+  return;
 }
 
 void Ogre::PhysicsScene2::addStaticBSPData(Ogre::BSPData*, Ogre::Matrix4 const&)

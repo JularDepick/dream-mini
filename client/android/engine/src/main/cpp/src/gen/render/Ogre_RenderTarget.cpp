@@ -46,8 +46,10 @@ undefined4 RenderTarget::isSuccessCreateDSBuffer()
 
 // ---- setStretchRect @ 00eb4698
 // 原库: bx lr (空体, 8 个 int 形参一个都不读)
+// ---- rebuilt ----
 void RenderTarget::setStretchRect(int, int, int, int, int, int, int, int)
 {
+  return;
 }
 
 }

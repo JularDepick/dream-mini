@@ -55,13 +55,17 @@ void Resource::save(Ogre::FixedString const& name)
 }
 
 // ---- setDebugName @ 0x00ee26ac (bx lr) ----
+// ---- rebuilt ----
 void Resource::setDebugName(char const*)
 {
+  return;
 }
 
 // ---- setDebugName @ 0x00ee26b0 (bx lr) ----
+// ---- rebuilt ----
 void Resource::setDebugName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
+  return;
 }
 
 Ogre::RuntimeClass Ogre::Resource::m_RTTI("Resource", &Ogre::BaseObject::m_RTTI, 100, 0);

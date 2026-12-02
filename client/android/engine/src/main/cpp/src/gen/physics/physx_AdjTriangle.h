@@ -23,9 +23,9 @@ public:
   void Flip();  // 0x011ad930
   undefined1 HasNeighbor(unsigned int, unsigned int*) const;  // 0x011ad9b8
   // ---- fields (offset / type / confidence), from decompile ----
-  unsigned int mRef0;  // 0x00
-  unsigned int mRef1;  // 0x04
-  unsigned int mRef2;  // 0x08
+  unsigned int mRef0;  // +0x00
+  unsigned int mRef1;  // +0x04
+  unsigned int mRef2;  // +0x08
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

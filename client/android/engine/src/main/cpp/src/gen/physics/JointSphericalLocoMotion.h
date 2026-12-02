@@ -18,11 +18,11 @@ public:
   virtual void tick();  // vt[2]
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0008[12];
-  float mQuatX;        // 0x14
-  float mQuatY;        // 0x18
-  float mQuatZ;        // 0x1c
-  float mQuatW;        // 0x20
-  float mLimit;        // 0x24
+  float mQuatX;        // +0x14
+  float mQuatY;        // +0x18
+  float mQuatZ;        // +0x1c
+  float mQuatW;        // +0x20
+  float mLimit;        // +0x24
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

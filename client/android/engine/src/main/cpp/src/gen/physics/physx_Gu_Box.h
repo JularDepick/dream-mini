@@ -17,9 +17,9 @@ public:
   // ---- non-virtual member functions ----
   void create(physx::Gu::Capsule const&);  // 0x01446d74
   // ---- 4 字节值槽: 原库按 dword 索引读写(rotation 9 槽 + center 3 槽 + extents 3 槽) ----
-  float mRot[9];
-  float mCenter[3];
-  float mExtents[3];
+  float mRot[9];  // +0x00
+  float mCenter[3];  // +0x24
+  float mExtents[3];  // +0x30
   unsigned char _opaque[0x100 - 60];
 };
 }

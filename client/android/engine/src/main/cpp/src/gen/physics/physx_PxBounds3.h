@@ -18,8 +18,8 @@ public:
   void poseExtent(physx::PxTransform const&, physx::PxVec3 const&);  // 0x015ea90c
   void transformFast(physx::PxTransform const&, physx::PxBounds3 const&);  // 0x0137f6a4
   // ---- 4 字节值槽: 原库按 dword 索引读写(minimum.xyz + maximum.xyz) ----
-  float mMinimum[3];
-  float mMaximum[3];
+  float mMinimum[3];  // +0x00
+  float mMaximum[3];  // +0x0c
   unsigned char _opaque[0x100 - 24];
 };
 }

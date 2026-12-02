@@ -82,6 +82,10 @@ static inline intptr_t stub_stub_func_0x00642520(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f38720(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f387cc(...) { return 0; }
 
+static int32_t iRam00f38d54 = 0;
+static int32_t iRam00f38d50 = 0;
+static int32_t iRam00f38d58 = 0;
+static int32_t iRam00f38d4c = 0;
 // ---- ScrollFrame @ 00f3807c
 ScrollFrame::ScrollFrame()
 {
@@ -182,8 +186,50 @@ void ScrollFrame::CalAbsRectSelf(unsigned int)
 }
 
 // ---- UpdateSelf @ 00f38c38
-void ScrollFrame::UpdateSelf(float)
+void ScrollFrame::UpdateSelf(float f1)
 {
+  int32_t iVar1;
+
+  if ((*(int8_t *)((char *)this + 0x29)) != '\0') {
+    reinterpret_cast<Frame *>(this)->UpdateSelf(f1);
+    if (((*(int8_t *)((char *)this + 0x19c)) == '\0') ||
+       ((*(int32_t *)((char *)this + 0x1a0)) !=
+        (*(int32_t *)((char *)this + 0xf0) - *(int32_t *)((char *)this + 0xec)) >> 2)) {
+      this->AdjustChildren();
+    }
+    if ((*(int8_t *)((char *)this + 0x1a4)) != '\0') {
+      this->reCalChildrenAbs();
+    }
+    if (((*(int32_t *)((char *)this + 0x198)) != 0) &&
+       (iVar1 = (int32_t)reinterpret_cast<Frame *>(this)->hasScriptsEvent(0x2f), iVar1 != 0)) {
+      reinterpret_cast<Frame *>(this)->CallScript(0x2f, (char const *)(uintptr_t)(iRam00f38d54 + 0xf38d2a),
+          (*(uint32_t *)((char *)this + 0x198)));
+      (*(uint32_t *)((char *)this + 0x198)) = 0;
+    }
+    if (((*(int32_t *)((char *)this + 0x194)) != 0) &&
+       (iVar1 = (int32_t)reinterpret_cast<Frame *>(this)->hasScriptsEvent(0x12), iVar1 != 0)) {
+      reinterpret_cast<Frame *>(this)->CallScript(0x12, (char const *)(uintptr_t)(iRam00f38d50 + 0xf38d0a),
+          (*(uint32_t *)((char *)this + 0x194)));
+      (*(uint32_t *)((char *)this + 0x194)) = 0;
+    }
+    if ((*(int32_t *)((char *)this + 0x190)) != (*(int32_t *)((char *)this + 0x184))) {
+      iVar1 = (int32_t)reinterpret_cast<Frame *>(this)->hasScriptsEvent(0x25);
+      if (iVar1 != 0) {
+        reinterpret_cast<Frame *>(this)->CallScript(0x25, (char const *)(uintptr_t)(iRam00f38d58 + 0xf38d46),
+            (*(uint32_t *)((char *)this + 0x184)));
+      }
+      (*(uint32_t *)((char *)this + 0x190)) = (*(uint32_t *)((char *)this + 0x184));
+    }
+    if ((*(int32_t *)((char *)this + 0x18c)) != (*(int32_t *)((char *)this + 0x17c))) {
+      iVar1 = (int32_t)reinterpret_cast<Frame *>(this)->hasScriptsEvent(0x25);
+      if (iVar1 != 0) {
+        reinterpret_cast<Frame *>(this)->CallScript(0x25, (char const *)(uintptr_t)(iRam00f38d4c + 0xf38cee),
+            (*(uint32_t *)((char *)this + 0x17c)));
+      }
+      (*(uint32_t *)((char *)this + 0x18c)) = (*(uint32_t *)((char *)this + 0x17c));
+    }
+  }
+  return;
 }
 
 // ---- Draw @ 00f38a28
@@ -511,13 +557,59 @@ bool ScrollFrame::CanDraw(_cg_tmpl_Ogre_TRect_int_const p1)
 }
 
 // ---- ClampHorizonalScroll @ 00f384dc
-void ScrollFrame::ClampHorizonalScroll(float)
+void ScrollFrame::ClampHorizonalScroll(float f1)
 {
+  uint32_t __v_f1 = ui01_fb(f1);
+  int32_t iVar3;
+  int32_t iVar4;
+  int32_t iVar5;
+  int32_t iVar6;
+
+  iVar3 = ui01_aeabi_f2iz(ui01_fb((float)(int32_t)ui01_w32(__v_f1 & 0x7fffffff)));
+  iVar3 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(__v_f1) * (ui01_asf((uint32_t)iVar3) / ui01_asf(__v_f1 & 0x7fffffff))));
+  iVar5 = (*(int32_t *)((char *)this + 0x164));
+  iVar6 = (*(int32_t *)((char *)this + 0x178));
+  iVar4 = iVar5 * iVar3 + iVar6;
+  if ((*(int32_t *)((char *)this + 0x174)) < iVar4) {
+    iVar3 = ui01_idiv((*(int32_t *)((char *)this + 0x174)) - iVar6, iVar5);
+    iVar4 = iVar6 + iVar5 * iVar3;
+  }
+  if (iVar4 < 0) {
+    iVar3 = ui01_idiv(-iVar6, iVar5);
+    iVar4 = iVar6 + iVar5 * iVar3;
+  }
+  (*(int32_t *)((char *)this + 0x194)) = iVar3;
+  (*(int32_t *)((char *)this + 0x178)) = iVar4;
+  (*(int32_t *)((char *)this + 0x188)) = iVar3 + (*(int32_t *)((char *)this + 0x188));
+  return;
 }
 
 // ---- ClampVerticalScroll @ 00f3855c
-void ScrollFrame::ClampVerticalScroll(float)
+void ScrollFrame::ClampVerticalScroll(float f1)
 {
+  uint32_t __v_f1 = ui01_fb(f1);
+  int32_t iVar3;
+  int32_t iVar4;
+  int32_t iVar5;
+  int32_t iVar6;
+
+  iVar3 = ui01_aeabi_f2iz(ui01_fb((float)(int32_t)ui01_w32(__v_f1 & 0x7fffffff)));
+  iVar3 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(__v_f1) * (ui01_asf((uint32_t)iVar3) / ui01_asf(__v_f1 & 0x7fffffff))));
+  iVar5 = (*(int32_t *)((char *)this + 0x164));
+  iVar6 = (*(int32_t *)((char *)this + 0x170));
+  iVar4 = iVar5 * iVar3 + iVar6;
+  if ((*(int32_t *)((char *)this + 0x16c)) < iVar4) {
+    iVar3 = ui01_idiv((*(int32_t *)((char *)this + 0x16c)) - iVar6, iVar5);
+    iVar4 = iVar6 + iVar5 * iVar3;
+  }
+  if (iVar4 < 0) {
+    iVar3 = ui01_idiv(-iVar6, iVar5);
+    iVar4 = iVar6 + iVar5 * iVar3;
+  }
+  (*(int32_t *)((char *)this + 0x198)) = iVar3;
+  (*(int32_t *)((char *)this + 0x170)) = iVar4;
+  (*(int32_t *)((char *)this + 0x180)) = iVar3 + (*(int32_t *)((char *)this + 0x180));
+  return;
 }
 
 // ---- CopyMembers @ 00f381e0

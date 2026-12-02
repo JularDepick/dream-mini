@@ -16,7 +16,7 @@ public:
   virtual ~JointLocoMotion();  // vt[0..1]
   virtual void tick();  // vt[2]
   // ---- fields (offset / type / confidence), from struct-extract ----
-  VehicleJoint* mJoint;  // 0x04, certain
+  VehicleJoint* mJoint;  // +0x04, certain
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

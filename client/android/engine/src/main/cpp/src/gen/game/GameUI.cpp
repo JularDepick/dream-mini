@@ -5,6 +5,7 @@
 #include "gen/game/FrameManager.h"
 #include "gen/game/UICursor.h"
 #include "gen/data/XMLManager.h"
+#include "gen/render/Ogre_Timer.h"
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -86,9 +87,46 @@ static inline intptr_t stub_stub_ScriptVM_callFunction(...) { return 0; }
 static inline intptr_t stub_stub_ScriptVM_setUserTypePointer(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 
+static int32_t iRam00f1db6c = 0;
+static int32_t iRam00f1db64 = 0;
+static int32_t iRam00f1db68 = 0;
+static int32_t iRam00f1db70 = 0;
+static int32_t iRam00f1d448 = 0;
+static int32_t iRam00f1d44c = 0;
+static int32_t iRam00f1d450 = 0;
+static int32_t iRam00f1d454 = 0;
+static int32_t iRam00f1d458 = 0;
+static int32_t iRam00f1d510 = 0;
+static int32_t iRam00f1d540 = 0;
+static inline intptr_t stub_Ogre_LogSetCurParam(...) { return 0; }
+static inline intptr_t stub_Ogre_LogMessage(...) { return 0; }
+static inline intptr_t stub_XMLManager_parseSingleTOCFile(...) { return 0; }
+static inline intptr_t stub_XMLManager_LoadUIFromXml(...) { return 0; }
 // ---- GameUI @ 00f1da90
 GameUI::GameUI()
 {
+  uint32_t uVar1;
+  int32_t iVar2;
+  int32_t iVar3;
+
+  iVar2 = iRam00f1db6c;
+  iVar3 = iRam00f1db64 + 0xf1daa4;
+  (**(int **)(iVar3 + iRam00f1db68)) = (int)(uintptr_t)this;
+  (*(uint32_t *)((char *)this)) = (*(uint32_t *)(iVar3 + iVar2)) + 8;
+  (*(uint32_t *)((char *)this + 0x4)) = 0;
+  (*(uint32_t *)((char *)this + 0x8)) = 0;
+  (*(uint32_t *)((char *)this + 0xc)) = 0;
+  (*(uint32_t *)((char *)this + 0x10)) = 0;
+  (*(uint32_t *)((char *)this + 0x14)) = 0;
+  (*(uint32_t *)((char *)this + 0x18)) = 0;
+  uVar1 = (uint32_t)(uintptr_t)::operator new(0x1c8);
+  (::new ((void *)(uintptr_t)uVar1) FrameManager());
+  (**(uint32_t **)(iVar3 + iRam00f1db70)) = uVar1;
+  (*(uint8_t *)((char *)this + 0x20)) = 1;
+  iVar2 = (int32_t)(uintptr_t)::operator new(0x34);
+  (::new ((void *)(uintptr_t)iVar2) XMLManager());
+  (*(uint32_t *)((char *)this + 0x1c)) = (uint32_t)iVar2;
+  return;
 }
 
 // ---- ~GameUI @ 00f1d028
@@ -184,9 +222,29 @@ bool GameUI::onInputEvent(Ogre::InputEvent const&)
 }
 
 // ---- AppendTOCFile @ 00f1d3c8
-int GameUI::AppendTOCFile(char const*)
+int GameUI::AppendTOCFile(char const* p1)
 {
-  return (int)0;
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+
+  iVar4 = iRam00f1d448 + 0xf1d3d6;
+  stub_Ogre_LogSetCurParam(iVar4, 0x1c4, 2, 0, 0);
+  stub_Ogre_LogMessage(iRam00f1d44c + 0xf1d3e6, (uint32_t)(uintptr_t)p1);
+  iVar1 = Ogre::Timer::getSystemTick();
+  iVar2 = reinterpret_cast<XMLManager *>((uintptr_t)(*(uint32_t *)((char *)this + 0x1c)))->LoadTOCFile(p1);
+  if (iVar2 != 0) {
+    iVar3 = Ogre::Timer::getSystemTick();
+    stub_Ogre_LogSetCurParam(iVar4, 0x1cc, 2);
+    stub_Ogre_LogMessage(iRam00f1d450 + 0xf1d414, (uint32_t)(iVar3 - iVar1));
+    (*(uint8_t *)(uintptr_t)(**(int **)(iRam00f1d454 + 0xf1d41e) + 0xfc)) = 1;
+    reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f1d454 + 0xf1d41e))->InitRootFrames();
+    iVar1 = Ogre::Timer::getSystemTick();
+    stub_Ogre_LogSetCurParam(iVar4, 0x1d1, 2);
+    stub_Ogre_LogMessage(iRam00f1d458 + 0xf1d442, (uint32_t)(iVar1 - iVar3));
+  }
+  return iVar2;
 }
 
 // ---- Create @ 00f1d930
@@ -250,15 +308,43 @@ void GameUI::InitUIEditRootFrames()
 }
 
 // ---- LoadXMLFile @ 00f1d514
-int GameUI::LoadXMLFile(char const*)
+int GameUI::LoadXMLFile(char const* p1)
 {
-  return (int)0;
+  int iVar1;
+  int *piVar2;
+
+  if (p1 != 0) {
+    piVar2 = *(int **)(iRam00f1d540 + 0xf1d520);
+    iVar1 = *piVar2;
+    (*(uint32_t *)(uintptr_t)(iVar1 + 0x78)) = (*(uint32_t *)(uintptr_t)(iVar1 + 0x74));
+    iVar1 = (int)stub_XMLManager_LoadUIFromXml((*(uint32_t *)((char *)this + 0x1c)),
+        (uint32_t)(uintptr_t)p1, 0, (uint32_t)iVar1, 0);
+    if (iVar1 != 0) {
+      reinterpret_cast<FrameManager *>(*piVar2)->InitRootFramesReload();
+      return iVar1;
+    }
+  }
+  return 0;
 }
 
 // ---- LoadXMLString @ 00f1d544
-int GameUI::LoadXMLString(char const*)
+int GameUI::LoadXMLString(char const* p1)
 {
-  return (int)0;
+  int iVar1;
+  int *piVar2;
+
+  if (p1 != 0) {
+    piVar2 = *(int **)(iRam00f1d570 + 0xf1d550);
+    iVar1 = *piVar2;
+    (*(uint32_t *)(uintptr_t)(iVar1 + 0x78)) = (*(uint32_t *)(uintptr_t)(iVar1 + 0x74));
+    iVar1 = (int)stub_XMLManager_LoadUIFromXml((*(uint32_t *)((char *)this + 0x1c)),
+        (uint32_t)(uintptr_t)p1, 1, (uint32_t)iVar1, 0);
+    if (iVar1 != 0) {
+      reinterpret_cast<FrameManager *>(*piVar2)->InitRootFramesReload();
+      return iVar1;
+    }
+  }
+  return 0;
 }
 
 // ---- NewXMLFile @ 00f1d7a8
@@ -376,9 +462,17 @@ void GameUI::isCursorDrag()
 }
 
 // ---- parseSingleTOCFile @ 00f1d4d4
-undefined4 GameUI::parseSingleTOCFile(int)
+undefined4 GameUI::parseSingleTOCFile(int n1)
 {
-  return (undefined4)0;
+  undefined4 uVar1;
+
+  uVar1 = (undefined4)stub_XMLManager_parseSingleTOCFile((*(uint32_t *)((char *)this + 0x1c)),
+      (uint32_t)(*(int32_t *)((char *)this + 0x4) + n1 * 4));
+  if (n1 == ((*(int32_t *)((char *)this + 0x8) - *(int32_t *)((char *)this + 0x4)) >> 2) + -1) {
+    (*(uint8_t *)(uintptr_t)(**(int **)(iRam00f1d510 + 0xf1d502) + 0xfc)) = 1;
+    reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f1d510 + 0xf1d502))->InitRootFrames();
+  }
+  return uVar1;
 }
 
 // ---- readTOCList @ 00f1d45c

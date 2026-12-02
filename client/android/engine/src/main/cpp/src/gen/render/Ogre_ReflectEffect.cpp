@@ -57,8 +57,10 @@ ReflectEffect::~ReflectEffect()
 
 // ---- prepare @ 00e9a2e4
 // 反汇编即 bx lr(空实现).
+// ---- rebuilt ----
 void ReflectEffect::prepare(Ogre::SceneRenderer*, unsigned int)
 {
+  return;
 }
 
 // ---- getEffectWeight @ 00e9a2e8
@@ -104,8 +106,10 @@ void ReflectEffect::onLostDevice()
 
 // ---- doRender @ 00e9a344
 // 反汇编即 bx lr(空实现).
+// ---- rebuilt ----
 void ReflectEffect::doRender()
 {
+  return;
 }
 
 // ---- queryShaderEnv @ 00e9a3a0

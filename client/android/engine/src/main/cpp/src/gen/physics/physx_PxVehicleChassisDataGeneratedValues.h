@@ -15,7 +15,7 @@ public:
   PxVehicleChassisDataGeneratedValues();
   PxVehicleChassisDataGeneratedValues(physx::PxVehicleChassisData const*);
   // ---- 4 字节值槽: 原库按 dword 索引读写; 用 u32 数组保持 32 位步长, arm64 上不因指针放大改变布局 ----
-  undefined4 mValues[7];
+  undefined4 mValues[7];  // +0x00
   static_assert(sizeof(mValues) >= 28, "GeneratedValues storage too small");
   unsigned char _opaque[0x100 - 28];
 };

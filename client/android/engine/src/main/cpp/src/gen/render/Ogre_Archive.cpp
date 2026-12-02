@@ -77,8 +77,13 @@ int Ogre::Archive::serializeRawArray(_cg_tmpl_std_vector_Ogre_PECollisionFace_st
   return (int)0;
 }
 
-void Ogre::Archive::serializeResPath(Ogre::FixedString&)
+void Ogre::Archive::serializeResPath(Ogre::FixedString& path)
 {
+  if (mIsReading == 1) {
+    readResPath(path);
+  } else {
+    writeResPath(path);
+  }
 }
 
 void Ogre::Archive::writeObject(Ogre::BaseObject*)

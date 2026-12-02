@@ -24,9 +24,9 @@ public:
   // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
   static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
 
-  unsigned int mLength;                    // 0x04, certain
-  unsigned char const* mData;              // 0x08, certain
-  unsigned int mOffset;                    // 0x0c, certain
+  unsigned int mLength;                    // +0x04, certain
+  unsigned char const* mData;              // +0x08, certain
+  unsigned int mOffset;                    // +0x0c, certain
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

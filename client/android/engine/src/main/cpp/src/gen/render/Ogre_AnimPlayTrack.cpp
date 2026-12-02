@@ -6,8 +6,12 @@ Ogre::AnimPlayTrack::AnimPlayTrack()
 {
 }
 
-void Ogre::AnimPlayTrack::resetUpdate(unsigned int)
+void Ogre::AnimPlayTrack::resetUpdate(unsigned int deltaTime)
 {
+  f001c_u32 = f0020_u32;
+  f0040_u32 = 0;
+  f0044_u32 = 0;
+  update(deltaTime);
 }
 
 void Ogre::AnimPlayTrack::update(unsigned int)

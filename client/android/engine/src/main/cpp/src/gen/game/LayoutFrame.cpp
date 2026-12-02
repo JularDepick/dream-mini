@@ -244,6 +244,7 @@ static inline intptr_t stub_stub_func_0x018722e4(...) { return 0; }
 static inline intptr_t stub_stub_operator_FixedString_assign(...) { return 0; }
 static inline intptr_t stub_stub_operator_Ogre_eq(...) { return 0; }
 
+static inline intptr_t stub_Ogre_FixedString_operator_assign(...) { return 0; }
 // ---- LayoutFrame @ 00f22368
 LayoutFrame::LayoutFrame()
 {
@@ -940,8 +941,26 @@ void LayoutFrame::Active()
 }
 
 // ---- AddAnchor @ 00f22f60
-void LayoutFrame::AddAnchor(LayoutAnchor const&)
+void LayoutFrame::AddAnchor(LayoutAnchor const& p1)
 {
+  int32_t iVar1;
+  uintptr_t iVar2;
+  uintptr_t aVar;
+
+  iVar1 = (*(int32_t *)((char *)this + 0x8c));
+  (*(int32_t *)((char *)this + 0x8c)) = iVar1 + 1;
+  iVar1 = iVar1 * 0x14;
+  iVar2 = (uintptr_t)this + iVar1;
+  aVar = iVar2 + 0x60;
+  (*(uint16_t *)(iVar2 + 0x64)) = (*(uint16_t *)(uintptr_t)&p1);
+  (*(uint16_t *)(iVar2 + 0x66)) = (*(uint16_t *)((uintptr_t)&p1 + 2));
+  stub_Ogre_FixedString_operator_assign((uintptr_t)((char *)this + 0x68 + iVar1), (uintptr_t)&p1 + 4);
+  (*(uint8_t *)((char *)this + 0x6c + iVar1)) = (*(uint8_t *)((uintptr_t)&p1 + 8));
+  (*(uint8_t *)((char *)this + 0x6d + iVar1)) = (*(uint8_t *)((uintptr_t)&p1 + 9));
+  (*(uint8_t *)((char *)this + 0x6e + iVar1)) = (*(uint8_t *)((uintptr_t)&p1 + 10));
+  (*(uint32_t *)((char *)this + 0x70 + iVar1)) = (*(uint32_t *)((uintptr_t)&p1 + 12));
+  (*(uint32_t *)((char *)this + 0x74 + iVar1)) = (*(uint32_t *)((uintptr_t)&p1 + 16));
+  return;
 }
 
 // ---- AddRelFrame @ 00f239ac

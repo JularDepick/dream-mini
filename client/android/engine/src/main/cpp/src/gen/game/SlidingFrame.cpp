@@ -850,8 +850,38 @@ void SlidingFrame::CopyMembers(SlidingFrame* p1)
 }
 
 // ---- PointInSlidingPlane @ 00f3af6c
-void SlidingFrame::PointInSlidingPlane(int, int)
+uint SlidingFrame::PointInSlidingPlane(int n1, int n2)
 {
+  int32_t iVar1;
+  int32_t iVar2;
+  int32_t iVar3;
+  int32_t iVar4;
+  uint32_t uVar5;
+  int32_t iVar6;
+
+  if (((*(int32_t *)((char *)this + 0x1c4)) == 0) && ((*(int32_t *)((char *)this + 0x1c8)) == 0)) {
+    uVar5 = (uint32_t)reinterpret_cast<LayoutFrame *>((uintptr_t)(*(uint32_t *)((char *)this + 0x1ac)))->PointInLayoutFrame(n1, n2);
+  }
+  else {
+    iVar6 = (*(int32_t *)(uintptr_t)((*(int32_t *)((char *)this + 0x1ac)) + 0x2c));
+    iVar1 = (int32_t)reinterpret_cast<LayoutFrame *>((uintptr_t)(*(uint32_t *)((char *)this + 0x1bc)))->toScreenX(n1);
+    iVar6 = iVar6 + iVar1;
+    iVar4 = (*(int32_t *)(uintptr_t)((*(int32_t *)((char *)this + 0x1ac)) + 0x30));
+    iVar1 = (int32_t)reinterpret_cast<LayoutFrame *>((uintptr_t)(*(uint32_t *)((char *)this + 0x1c0)))->toScreenY(n2);
+    iVar2 = (int32_t)reinterpret_cast<LayoutFrame *>((uintptr_t)(*(uint32_t *)((char *)this + 0x1c4)))->toScreenX(n1);
+    iVar3 = (int32_t)reinterpret_cast<LayoutFrame *>((uintptr_t)(*(uint32_t *)((char *)this + 0x1c8)))->toScreenY(n2);
+    if (iVar6 < n1) {
+      uVar5 = 0;
+      if (n1 < iVar2 + iVar6) {
+        iVar1 = iVar1 + iVar4;
+        uVar5 = (uint32_t)(n2 < iVar1 + iVar3 && iVar1 < n2);
+      }
+    }
+    else {
+      uVar5 = 0;
+    }
+  }
+  return uVar5;
 }
 
 // ---- ReSetSliderBarSize @ 00f3ae08

@@ -25,20 +25,26 @@ SceneRenderer::~SceneRenderer()
 
 // ---- vistRenderable @ 00784eb8
 // 反汇编即 bx lr(空实现).
+// ---- rebuilt ----
 void SceneRenderer::vistRenderable(Ogre::RenderableObject*, Ogre::Material*)
 {
+  return;
 }
 
 // ---- onLostDevice @ 00e6e8a8
 // 反汇编即 bx lr(空实现).
+// ---- rebuilt ----
 void SceneRenderer::onLostDevice()
 {
+  return;
 }
 
 // ---- onRestoreDevice @ 00e6e8ac
 // 反汇编即 bx lr(空实现).
+// ---- rebuilt ----
 void SceneRenderer::onRestoreDevice()
 {
+  return;
 }
 
 // ---- setClearParams @ 00e7d33c

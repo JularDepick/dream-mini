@@ -8,6 +8,8 @@
 #include "gen/render/Ogre_Vector3.h"
 #include "gen/render/Ogre_Model.h"
 #include "gen/render/Ogre_TextureData.h"
+#include "gen/render/Ogre_Material.h"
+#include "gen/render/Ogre_ModelMotion.h"
 #include "gen/render/render_ptr_slot.h"
 
 namespace {
@@ -219,6 +221,18 @@ void Ogre::Entity::checkRes()
 
 void Ogre::Entity::clearAllOverlayMaterial()
 {
+  unsigned int* base = Ogre::RenderSlot::Ptr<unsigned int>(this, 0x1e8, f01e8_ptr);
+  const unsigned int count = (f01ec_ptr - f01e8_ptr) >> 3;
+  for (unsigned int i = 0; i < count; ++i) {
+    unsigned int* slot = base + i * 2;
+    Ogre::Material* material =
+        Ogre::RenderSlot::Ptr<Ogre::Material>(this, 0x1e8 + i * 8, slot[0]);
+    if (material != 0) {
+      delete material;
+      slot[0] = 0;
+    }
+  }
+  f01ec_ptr = f01e8_ptr;
 }
 
 void Ogre::Entity::clearBindCusntomObjs()
@@ -235,10 +249,31 @@ void Ogre::Entity::clearDeleteObjs()
 
 void Ogre::Entity::clearMotions()
 {
+  unsigned int* motions = Ogre::RenderSlot::Ptr<unsigned int>(this, 0x1a8, f01a8_ptr);
+  const unsigned int count = (f01ac_ptr - f01a8_ptr) >> 2;
+  for (unsigned int i = 0; i < count; ++i) {
+    Ogre::ModelMotion* motion =
+        Ogre::RenderSlot::Ptr<Ogre::ModelMotion>(this, 0x1a8 + i * 4, motions[i]);
+    delete motion;
+  }
+  if (count != 0) {
+    f01ac_ptr = f01a8_ptr;
+  }
 }
 
 void Ogre::Entity::clearTopMaterial()
 {
+  if ((f01ec_ptr - f01e8_ptr) >> 3 != 0) {
+    const unsigned int count = (f01ec_ptr - f01e8_ptr) >> 3;
+    const unsigned int off = 0x1e8 + (count - 1) * 8;
+    unsigned int* slot = Ogre::RenderSlot::Ptr<unsigned int>(this, off, f01ec_ptr - 8);
+    Ogre::Material* material = Ogre::RenderSlot::Ptr<Ogre::Material>(this, off, slot[0]);
+    if (material != 0) {
+      delete material;
+      slot[0] = 0;
+    }
+    f01ec_ptr = f01ec_ptr - 8;
+  }
 }
 
 void Ogre::Entity::delCustomBone(Ogre::FixedString)

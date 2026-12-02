@@ -15,9 +15,9 @@ public:
   AABBTreeAABBLeaf();
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[32];
-  unsigned int mIndex0;  // 0x20, certain
-  unsigned int mIndex1;  // 0x24, certain
-  unsigned int mIndex2;  // 0x28, certain
+  unsigned int mIndex0;  // +0x20, certain
+  unsigned int mIndex1;  // +0x24, certain
+  unsigned int mIndex2;  // +0x28, certain
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

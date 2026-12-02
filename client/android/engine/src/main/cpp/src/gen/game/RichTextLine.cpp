@@ -49,6 +49,8 @@ static inline uint64_t ui01_llsl(uint64_t a, uint32_t b) { return a << (b & 63);
 static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (a > b ? 1 : 0); }
 
 
+static int32_t iRam00f57f10 = 0;
+static inline intptr_t stub_stub_func_0x01847f08(...) { return 0; }
 // ---- RichTextLine @ 00f57e68
 RichTextLine::RichTextLine()
 {
@@ -58,8 +60,48 @@ RichTextLine::RichTextLine()
 }
 
 // ---- RichTextLine @ 00f57e74
-RichTextLine::RichTextLine(RichTextLine const&)
+RichTextLine::RichTextLine(RichTextLine const& p1)
 {
+  int32_t *piVar1;
+  uint32_t *puVar2;
+  int32_t iVar3;
+  uint32_t *puVar4;
+  uint32_t uVar5;
+  int32_t iVar6;
+  int32_t iVar7;
+  uint32_t uVar8;
+  int32_t *piVar9;
+
+  puVar4 = (uint32_t *)((char *)this + 0x10);
+  (*(uint32_t *)((char *)this + 0x10)) = (uint32_t)(uintptr_t)puVar4;
+  (*(uint32_t *)((char *)this + 0x14)) = (uint32_t)(uintptr_t)puVar4;
+  uVar5 = (*(uint32_t *)((uintptr_t)&p1 + 4));
+  uVar8 = (*(uint32_t *)((uintptr_t)&p1 + 8));
+  (*(uint32_t *)((char *)this)) = (*(uint32_t *)(uintptr_t)&p1);
+  (*(uint32_t *)((char *)this + 4)) = uVar5;
+  (*(uint32_t *)((char *)this + 8)) = uVar8;
+  (*(uint32_t *)((char *)this + 0xc)) = (*(uint32_t *)((uintptr_t)&p1 + 12));
+  for (piVar9 = *(int32_t **)((uintptr_t)&p1 + 0x10); piVar9 != (int32_t *)((uintptr_t)&p1 + 0x10);
+       piVar9 = (int32_t *)*piVar9) {
+    iVar6 = piVar9[2];
+    if (iVar6 != 0) {
+      piVar1 = (int32_t *)(uintptr_t)::operator new(0x18);
+      piVar1[0] = (*(int32_t *)(iRam00f57f10 + 0xf57eba)) + 8;
+      piVar1[1] = (*(int32_t *)(uintptr_t)(iVar6 + 4));
+      iVar3 = (*(int32_t *)(uintptr_t)(iVar6 + 0xc));
+      iVar7 = (*(int32_t *)(uintptr_t)(iVar6 + 0x10));
+      piVar1[2] = (*(int32_t *)(uintptr_t)(iVar6 + 8));
+      piVar1[3] = iVar3;
+      piVar1[4] = iVar7;
+      piVar1[5] = (*(int32_t *)(uintptr_t)(iVar6 + 0x14));
+      puVar2 = (uint32_t *)(uintptr_t)::operator new(0xc);
+      puVar2[0] = 0;
+      puVar2[1] = 0;
+      puVar2[2] = (uint32_t)(uintptr_t)piVar1;
+      stub_stub_func_0x01847f08(puVar2, puVar4);
+    }
+  }
+  return;
 }
 
 // ---- ~RichTextLine @ 00f57f14

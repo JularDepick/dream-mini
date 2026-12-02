@@ -212,6 +212,18 @@ static inline intptr_t stub_stub_func_0x0185ec2c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871e84(...) { return 0; }
 
+static int32_t iRam00f0d678 = 0;
+static int32_t iRam00f0d67c = 0;
+static int32_t iRam00f0d680 = 0;
+static int32_t iRam00f0d684 = 0;
+static int32_t iRam00f0d68c = 0;
+static uint32_t uRam00f0d688 = 0;
+static inline intptr_t stub_stub_func_0x018722e4(...) { return 0; }
+static inline intptr_t stub_stub_func_0x01870a48(...) { return 0; }
+static inline intptr_t stub_stub_func_0x018858cc(...) { return 0; }
+static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
+static inline intptr_t stub_Ogre_LogSetCurParam(...) { return 0; }
+static inline intptr_t stub_Ogre_LogMessage(...) { return 0; }
 // ---- FontString @ 00f0c928
 FontString::FontString()
 {
@@ -1059,8 +1071,38 @@ void FontString::SetFontStyle(short h1)
 }
 
 // ---- SetFontType @ 00f0d5c8
-void FontString::SetFontType(char const*)
+void FontString::SetFontType(char const* p1)
 {
+  uint32_t uVar1;
+  int32_t iVar2;
+  int32_t iVar3;
+  uint32_t *puVar4;
+  uint8_t auStack_24 [4];
+  uint8_t auStack_20 [4];
+  int32_t aiStack_1c [2];
+
+  stub_stub_func_0x018722e4(aiStack_1c, (uint32_t)(uintptr_t)p1, auStack_24);
+  iVar3 = iRam00f0d678 + 0xf0d5e6;
+  stub_stub_func_0x01870a48(((uintptr_t)this) + 0xbc, aiStack_1c);
+  if ((aiStack_1c[0] + -0xc != (*(int32_t *)(iVar3 + iRam00f0d67c))) &&
+     (iVar2 = (int32_t)stub_stub_func_0x018858cc(aiStack_1c[0] + -4, 0xffffffff), iVar2 < 1)) {
+    stub_stub_func_0x01871148(aiStack_1c[0] + -0xc, auStack_20);
+  }
+  puVar4 = *(uint32_t **)(iVar3 + iRam00f0d680);
+  iVar3 = reinterpret_cast<FrameManager *>((uintptr_t)*puVar4)->getUIFontByName(p1);
+  if (iVar3 == 0) {
+    stub_Ogre_LogSetCurParam(iRam00f0d684 + 0xf0d63a, uRam00f0d688, 2);
+    stub_Ogre_LogMessage(iRam00f0d68c + 0xf0d644, (uint32_t)(uintptr_t)p1);
+  }
+  else {
+    uVar1 = (uint32_t)reinterpret_cast<FrameManager *>((uintptr_t)*puVar4)->getUIFontIndexByName(p1);
+    (*(uint32_t *)((char *)this + 0xa4)) = uVar1;
+    (*(uint32_t *)((char *)this + 0xa8)) = uVar1;
+    iVar3 = reinterpret_cast<FrameManager *>((uintptr_t)*puVar4)->getUIFontByIndex((int)uVar1);
+    (*(uint32_t *)((char *)this + 0xd0)) = (*(uint32_t *)(uintptr_t)(iVar3 + 0x14));
+    (*(uint32_t *)((char *)this + 0xd4)) = (*(uint32_t *)(uintptr_t)(iVar3 + 0x18));
+  }
+  return;
 }
 
 // ---- SetGray @ 00f0d6bc

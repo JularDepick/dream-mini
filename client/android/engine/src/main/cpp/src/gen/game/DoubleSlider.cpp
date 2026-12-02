@@ -121,6 +121,12 @@ static inline intptr_t stub_stub_func_0x00642454(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f08558(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f7d970(...) { return 0; }
 
+static int32_t iRam00f7ce60 = 0;
+static inline intptr_t stub_stub_func_0x01884ef8(...) { return 0; }
+static inline intptr_t stub_LayoutFrame_GetSize(...) { return 0; }
+static inline intptr_t stub_LayoutDim_GetX(...) { return 0; }
+static inline intptr_t stub_FloatToInt(...) { return 0; }
+static inline intptr_t stub_LayoutFrame_SetPoint_2(...) { return 0; }
 // ---- DoubleSlider @ 00f7cba8
 DoubleSlider::DoubleSlider()
 {
@@ -654,8 +660,35 @@ undefined4 DoubleSlider::OnInputMessage(Ogre::InputEvent const&)
 }
 
 // ---- CalSliderTexturePos @ 00f7cdb4
-void DoubleSlider::CalSliderTexturePos(float, Texture*)
+void DoubleSlider::CalSliderTexturePos(float f1, Texture* p2)
 {
+  uint32_t uVar2;
+  uint32_t uVar3;
+  uint32_t uVar4;
+  uint32_t auStack_24 [3];
+
+  uVar4 = (*(uint32_t *)((char *)this + 0x170));
+  if ((ui01_asf(ui01_fb(f1)) <= ui01_asf(uVar4))) {
+    uVar3 = (*(uint32_t *)((char *)this + 0x16c));
+    uVar2 = (uint32_t)stub_stub_func_0x01884ef8(ui01_fb(f1), uVar3);
+    uVar4 = (uint32_t)stub_stub_func_0x01884ef8(uVar4, uVar3);
+    uVar4 = ui01_fb(ui01_asf(uVar2) / ui01_asf(uVar4));
+  }
+  else {
+    uVar4 = 0x3f800000;
+  }
+  stub_LayoutFrame_GetSize(auStack_24, (uintptr_t)this);
+  uVar2 = (uint32_t)stub_LayoutDim_GetX(auStack_24);
+  uVar4 = ui01_fb(ui01_asf(uVar4) * ui01_asf(uVar2));
+  uVar4 = (uint32_t)stub_stub_func_0x01884ef8(uVar4, 0x40000000);
+  if (p2 != 0) {
+    uVar2 = (*(uint32_t *)((char *)this + 0x10));
+    uVar4 = (uint32_t)stub_FloatToInt(uVar4);
+    stub_LayoutFrame_SetPoint_2((uintptr_t)p2, iRam00f7ce60 + 0xf7ce36, uVar2,
+        iRam00f7ce60 + 0xf7ce36, uVar4, 0);
+    ((ui01_Fn)(*(void **)((*(uintptr_t *)p2) + 0x24)))(p2);
+  }
+  return;
 }
 
 // ---- CopyMember @ 00f7cf64

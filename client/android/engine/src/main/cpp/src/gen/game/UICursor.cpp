@@ -72,6 +72,19 @@ static inline intptr_t stub_stub_func_0x00642424(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00642454(...) { return 0; }
 static inline intptr_t stub_stub_func_0x006424e4(...) { return 0; }
 
+static int32_t iRam00f7c9a8 = 0;
+static uint32_t uRam00f7c9a4 = 0;
+static inline intptr_t stub_updateCursor(...) { return 0; }
+static inline intptr_t stub_GetScreenUIScale(...) { return 0; }
+static inline intptr_t stub_LayoutFrame_SetPoint_2(...) { return 0; }
+static inline int32_t ui01_aeabi_f2iz(uint32_t fb) {
+  float f = ui01_asf(fb);
+  if (f != f) return 0;
+  if (!(f >= -2147483648.0f)) return (int32_t)0x80000000;
+  if (!(f < 2147483648.0f)) return (int32_t)0x7fffffff;
+  return (int32_t)f;
+}
+static inline uint32_t ui01_aeabi_i2f(int32_t v) { return ui01_fb((float)v); }
 // ---- UICursor @ 00f7c588
 UICursor::UICursor()
 {
@@ -344,8 +357,49 @@ void UICursor::setCursor(char const* p1)
 }
 
 // ---- update @ 00f7c8d4
-void UICursor::update(float)
+void UICursor::update(float f1)
 {
+  int32_t iVar1;
+  uint32_t uVar2;
+  uint32_t uVar3;
+  uint32_t uVar4;
+  uint32_t uVar5;
+  uint32_t uVar6;
+  int32_t iVar7;
+  uint32_t *puVar8;
+  int32_t iVar9;
+  uint64_t uVar10;
+  uint32_t __v_f1 = ui01_fb(f1);
+    iVar9 = (*(int32_t *)((char *)this));
+  uVar6 = (*(uint32_t *)(uintptr_t)((char *)this + 0x34));
+  if (uVar6 < (uint32_t)(((*(int32_t *)(uintptr_t)((char *)this + 0x4)) - iVar9 >> 5) * -0x55555555)) {
+    uVar2 = ui01_fb(ui01_asf(__v_f1) * ui01_asf(uRam00f7c9a4));
+    iVar1 = ui01_aeabi_f2iz(uVar2);
+    iVar7 = (*(int32_t *)(uintptr_t)((char *)this + 0x38));
+    iVar9 = iVar9 + (int32_t)(uVar6 * 0x60);
+    (*(int32_t *)(uintptr_t)((char *)this + 0x38)) = iVar1 + iVar7;
+    uVar2 = (uint32_t)ui01_idiv(iVar1 + iVar7, (*(int32_t *)(uintptr_t)(iVar9 + 0x44)));
+    uVar10 = ui01_idivmod((int32_t)uVar2,
+        (*(int32_t *)(uintptr_t)(iVar9 + 0x50)) * (*(int32_t *)(uintptr_t)(iVar9 + 0x54)));
+    if ((uint32_t)(uVar10 >> 32) != (*(uint32_t *)(uintptr_t)((char *)this + 0x3c))) {
+      (*(uint32_t *)(uintptr_t)((char *)this + 0x3c)) = (uint32_t)(uVar10 >> 32);
+      stub_updateCursor((uintptr_t)this);
+    }
+    if ((*(int32_t *)(uintptr_t)((char *)this + 0xc)) != 0) {
+      puVar8 = *(uint32_t **)(iRam00f7c9a8 + 0xf7c94c);
+      uVar2 = ui01_aeabi_i2f((int32_t)*puVar8);
+      uVar3 = (uint32_t)stub_GetScreenUIScale();
+      uVar4 = ui01_aeabi_i2f((int32_t)puVar8[1]);
+      uVar5 = (uint32_t)stub_GetScreenUIScale();
+      iVar9 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(uVar2) / ui01_asf(uVar3)));
+      iVar7 = (*(int32_t *)(uintptr_t)((char *)this + 0xc));
+      iVar9 = iVar9 + (*(int32_t *)(uintptr_t)((char *)this + 0x28));
+      iVar1 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(uVar4) / ui01_asf(uVar5)));
+      stub_LayoutFrame_SetPoint_2((uintptr_t)iVar7, 0, 0, 0, (uint32_t)iVar9,
+          (uint32_t)(iVar1 + (*(int32_t *)(uintptr_t)((char *)this + 0x2c))));
+    }
+  }
+  return;
 }
 
 // ---- updateCursor @ 00f7c7b8

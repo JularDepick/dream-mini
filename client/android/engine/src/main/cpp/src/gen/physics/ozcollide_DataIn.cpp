@@ -1,5 +1,5 @@
-// class: ozcollide::DataIn 行为还原.
-// 逐函数对照 temp/trials/decompile-all/out/ozcollide__DataIn.c
+// class: ozcollide::DataIn
+// 行为还原. 逐函数对照 temp/trials/decompile-all/out/ozcollide__DataIn.c
 // (0x0118c7c4..0x0118ca58, 21 个成员).
 // 工具函数对照: 0x006425ec=strdup, 0x0064246c=fopen, 0x00642484=fclose,
 //   0x006424fc=fseek, 0x00642748=ftell, 0x00642478=fread, 0x0064237c=memcpy.

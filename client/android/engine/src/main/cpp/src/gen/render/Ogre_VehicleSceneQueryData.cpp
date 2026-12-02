@@ -14,8 +14,11 @@ Ogre::VehicleSceneQueryData::~VehicleSceneQueryData()
 {
 }
 
+// ---- rebuilt ----
 void Ogre::VehicleSceneQueryData::init()
 {
+  this->f0018_u32 = (0xffffff2bu + 0xb22d6eu);
+  return;
 }
 
 void Ogre::VehicleSceneQueryData::resize(unsigned int)

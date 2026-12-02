@@ -4,14 +4,27 @@
 
 Ogre::CompiledShader::CompiledShader()
 {
+  f0004_u32 = 1;
+  f0008_u32 = 0;
+  f000c_u32 = 0;
+  f0010_u32 = 0;
+  f0014_u32 = 0;
 }
 
-Ogre::CompiledShader::CompiledShader(Ogre::COMPILED_TYPE)
+Ogre::CompiledShader::CompiledShader(Ogre::COMPILED_TYPE type)
 {
+  f0004_u32 = 1;
+  f0008_u32 = (unsigned int)type;
+  f000c_u32 = 0;
+  f0010_u32 = 0;
+  f0014_u32 = 0;
 }
 
 Ogre::CompiledShader::~CompiledShader()
 {
+  if (f000c_u32 != 0) {
+    ::operator delete(reinterpret_cast<void*>(static_cast<uintptr_t>(f000c_u32)));
+  }
 }
 
 

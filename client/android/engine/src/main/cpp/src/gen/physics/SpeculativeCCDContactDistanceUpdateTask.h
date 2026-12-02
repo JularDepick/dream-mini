@@ -18,11 +18,11 @@ public:
   virtual void runInternal();  // vt[8]
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[24];
-  float* mContactDistance;                    // 0x1c, guess
-  float mContactDistanceBase;                 // 0x20, high
-  physx::Sc::BodySim* mBodies[128];           // 0x24..0x224
-  unsigned int mNbBodies;                     // 0x224, high
-  physx::Bp::BoundsArray* mBoundsArray;       // 0x228, guess
+  float* mContactDistance;                    // +0x1c, guess
+  float mContactDistanceBase;                 // +0x20, high
+  physx::Sc::BodySim* mBodies[128];           // +0x24..0x224
+  unsigned int mNbBodies;                     // +0x224, high
+  physx::Bp::BoundsArray* mBoundsArray;       // +0x228, guess
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

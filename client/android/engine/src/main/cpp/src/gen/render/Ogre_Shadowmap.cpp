@@ -56,8 +56,10 @@ Shadowmap::~Shadowmap()
 
 // ---- queryShaderEnv @ 00e98c28
 // 反汇编即 bx lr(空实现).
+// ---- rebuilt ----
 void Shadowmap::queryShaderEnv(Ogre::ShaderEnvData&, Ogre::Matrix4 const&)
 {
+  return;
 }
 
 // ---- getEffectWeight @ 00e98c2c

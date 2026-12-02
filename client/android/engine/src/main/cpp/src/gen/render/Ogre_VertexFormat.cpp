@@ -2,16 +2,31 @@
 // class: Ogre::VertexFormat
 #include "gen/render/Ogre_VertexFormat.h"
 
+// ---- rebuilt ----
 Ogre::VertexFormat::VertexFormat()
 {
+  this->f0000_u32 = 0u;
+  this->f0004_u32 = 0u;
+  this->f0008_u32 = 0u;
+  return;
 }
 
+// ---- rebuilt ----
 Ogre::VertexFormat::VertexFormat(Ogre::VertexFormat const&)
 {
+  this->f0000_u32 = 0u;
+  this->f0004_u32 = 0u;
+  this->f0008_u32 = 0u;
+  return;
 }
 
+// ---- rebuilt ----
 Ogre::VertexFormat::~VertexFormat()
 {
+  this->f0000_u32 = 0u;
+  this->f0004_u32 = 0u;
+  this->f0008_u32 = 0u;
+  return;
 }
 
 void Ogre::VertexFormat::addElement(Ogre::VertexElementType, Ogre::VertexElementSemantic, unsigned int, unsigned int, unsigned int)

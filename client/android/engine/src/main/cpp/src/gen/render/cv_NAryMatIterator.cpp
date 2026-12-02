@@ -2,16 +2,46 @@
 // class: cv::NAryMatIterator
 #include "gen/render/cv_NAryMatIterator.h"
 
+// ---- rebuilt ----
 cv::NAryMatIterator::NAryMatIterator()
 {
+  this->f0000_u32 = 0u;
+  this->f0004_u32 = 0u;
+  this->f0008_u32 = 0u;
+  this->f000c_u32 = 0u;
+  this->f0010_u32 = 0u;
+  this->f0014_u32 = 0u;
+  this->f0018_u32 = 0u;
+  this->f001c_u32 = 0u;
+  return;
 }
 
+// ---- rebuilt ----
 cv::NAryMatIterator::NAryMatIterator(cv::Mat const**, cv::Mat*, int)
 {
+  this->f0000_u32 = 0u;
+  this->f0004_u32 = 0u;
+  this->f0008_u32 = 0u;
+  this->f000c_u32 = 0u;
+  this->f0010_u32 = 0u;
+  this->f0014_u32 = 0u;
+  this->f0018_u32 = 0u;
+  this->f001c_u32 = 0u;
+  return;
 }
 
+// ---- rebuilt ----
 cv::NAryMatIterator::NAryMatIterator(cv::Mat const**, unsigned char**, int)
 {
+  this->f0000_u32 = 0u;
+  this->f0004_u32 = 0u;
+  this->f0008_u32 = 0u;
+  this->f000c_u32 = 0u;
+  this->f0010_u32 = 0u;
+  this->f0014_u32 = 0u;
+  this->f0018_u32 = 0u;
+  this->f001c_u32 = 0u;
+  return;
 }
 
 void cv::NAryMatIterator::init(cv::Mat const**, cv::Mat*, unsigned char**, int)

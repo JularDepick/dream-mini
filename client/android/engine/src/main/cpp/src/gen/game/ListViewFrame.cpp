@@ -133,6 +133,8 @@ static inline intptr_t stub_stub_func_0x01871e10(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871e84(...) { return 0; }
 static inline intptr_t stub_stub_func_0x018722e4(...) { return 0; }
 
+static inline intptr_t stub_stub_func_0x00642454(...) { return 0; }
+static inline intptr_t stub_stub_func_0x006424e4(...) { return 0; }
 // ---- ListViewFrame @ 00f297d0
 ListViewFrame::ListViewFrame()
 {
@@ -706,9 +708,53 @@ LAB_00f29dc2:
 }
 
 // ---- dequeueCell @ 00f28960
-int ListViewFrame::dequeueCell(int&, char const*)
+int ListViewFrame::dequeueCell(int& p1, char const* p2)
 {
-  return (int)0;
+  int32_t *piVar1;
+  int32_t *piVar2;
+  int32_t iVar3;
+  int32_t *piVar4;
+  int32_t iVar5;
+  int32_t *piVar6;
+  uintptr_t __b_p2 = (uintptr_t)&p2;
+
+  piVar4 = *(int32_t **)((char *)this + 0x22c);
+  piVar6 = *(int32_t **)((char *)this + 0x230);
+  iVar3 = (int32_t)((uintptr_t)piVar6 - (uintptr_t)piVar4) >> 2;
+  if (0 < iVar3) {
+    if ((*(int8_t *)(uintptr_t)__b_p2) == '\0') {
+      iVar5 = piVar4[iVar3 + -1];
+      (*(uint32_t *)((char *)this + 0x230)) = (uint32_t)(uintptr_t)(piVar6 + -1);
+      if (iVar5 != 0) {
+LAB_00f2899a:
+        p1 = 0;
+        return iVar5;
+      }
+    }
+    else {
+      do {
+        iVar5 = *piVar4;
+        iVar3 = (int32_t)stub_stub_func_0x00642454((*(uint32_t *)(uintptr_t)(iVar5 + 0x14)),
+            (uint32_t)(uintptr_t)p2);
+        if (iVar3 == 0) {
+          piVar1 = piVar4 + 1;
+          piVar2 = piVar1;
+          if ((piVar6 != piVar1) &&
+             (piVar2 = piVar6, (int32_t)((uintptr_t)piVar6 - (uintptr_t)piVar1) >> 2 != 0)) {
+            stub_stub_func_0x006424e4(piVar4);
+            piVar2 = *(int32_t **)((char *)this + 0x230);
+          }
+          (*(uint32_t *)((char *)this + 0x230)) = (uint32_t)(uintptr_t)(piVar2 + -1);
+          goto LAB_00f2899a;
+        }
+        piVar4 = piVar4 + 1;
+      } while (piVar6 != piVar4);
+    }
+  }
+  iVar3 = (*(int32_t *)((char *)this + 0x258)) + 1;
+  (*(int32_t *)((char *)this + 0x258)) = iVar3;
+  p1 = iVar3;
+  return 0;
 }
 
 // ---- getDirection @ 00f28a08

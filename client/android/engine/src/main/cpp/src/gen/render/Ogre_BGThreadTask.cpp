@@ -12,6 +12,7 @@ void Ogre::BGThreadTask::addTask(Ogre::BGTask*)
 
 void Ogre::BGThreadTask::init()
 {
+  Ogre::BGThreadTask::_bgThread = 0;
 }
 
 void Ogre::BGThreadTask::stop()

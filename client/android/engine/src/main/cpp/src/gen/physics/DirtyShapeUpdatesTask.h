@@ -18,10 +18,10 @@ public:
   virtual void runInternal();  // vt[8]
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[24];
-  physx::PxsTransformCache* mTransformCache;  // 0x1c, guess
-  physx::Bp::BoundsArray* mBoundsArray;       // 0x20, high
-  physx::Sc::ShapeSim* mShapes[256];          // 0x24..0x424
-  unsigned int mNbShapes;                     // 0x424, high
+  physx::PxsTransformCache* mTransformCache;  // +0x1c, guess
+  physx::Bp::BoundsArray* mBoundsArray;       // +0x20, high
+  physx::Sc::ShapeSim* mShapes[256];          // +0x24..0x424
+  unsigned int mNbShapes;                     // +0x424, high
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

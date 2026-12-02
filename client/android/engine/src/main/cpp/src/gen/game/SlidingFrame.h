@@ -27,7 +27,7 @@ public:
   virtual void touchEnded(int, int, int, int, int);  // vt[31]
   // ---- non-virtual member functions ----
   void CopyMembers(SlidingFrame*);  // 0x00f3aea0
-  void PointInSlidingPlane(int, int);  // 0x00f3af6c
+  uint PointInSlidingPlane(int, int);  // 0x00f3af6c
   void ReSetSliderBarSize();  // 0x00f3ae08
   undefined4 TileLayout(int, int, int, int);  // 0x00f3b3e0
   void doTick();  // 0x00f3b02c

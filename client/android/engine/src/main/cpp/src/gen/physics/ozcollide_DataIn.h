@@ -47,12 +47,12 @@ public:
   int tell() const;                        // 0x0118c8fc
 
   // ---- 字段(原库 32 位偏移, 具名) ----
-  unsigned int mSourceType;    // 0x04 0=文件源 1=内存源(构造不初始化, 与原库一致)
-  unsigned int mFileSlot;      // 0x08 FILE* 指针槽(4 字节, 侧表见文件头)
-  unsigned int mBufferSlot;    // 0x0c 内存源基址槽(4 字节, 侧表见文件头)
-  int mSize;                   // 0x10 内存源字节数
-  int mPos;                    // 0x14 当前读位置
-  unsigned int mFileNameSlot;  // 0x18 strdup 的文件名槽(4 字节, 侧表见文件头)
+  unsigned int mSourceType;    // +0x04 0=文件源 1=内存源(构造不初始化, 与原库一致)
+  unsigned int mFileSlot;      // +0x08 FILE* 指针槽(4 字节, 侧表见文件头)
+  unsigned int mBufferSlot;    // +0x0c 内存源基址槽(4 字节, 侧表见文件头)
+  int mSize;                   // +0x10 内存源字节数
+  int mPos;                    // +0x14 当前读位置
+  unsigned int mFileNameSlot;  // +0x18 strdup 的文件名槽(4 字节, 侧表见文件头)
 };
 
 // 32 位目标布局: sizeof 与每个字段偏移在 .cpp 里断言.

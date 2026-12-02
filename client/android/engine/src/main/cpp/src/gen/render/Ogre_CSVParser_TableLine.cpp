@@ -4,8 +4,10 @@
 #include "gen/render/Ogre_CSVParser_TableLine.h"
 
 // ---- TableLine @ 0x00e9d0b0 ----
+// ---- rebuilt ----
 Ogre::CSVParser::TableLine::TableLine()
 {
+  return;
 }
 
 static_assert(sizeof(Ogre_CSVParser_TableLine_layout32) == 8, "sizeof mismatch for Ogre::CSVParser::TableLine");

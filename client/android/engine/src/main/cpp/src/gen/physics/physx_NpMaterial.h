@@ -52,13 +52,13 @@ public:
   unsigned short f0006_u16;  // certain
   unsigned int f0008_u32;  // certain
   unsigned int f000c_u32;  // certain
-  unsigned int mRefCount;  // certain
+  unsigned int mRefCount;  // +0x10, certain
   unsigned char _pad_0014[12];
   float mDynamicFriction;  // +0x20 原库按 float 位模式存取 (getter 直接返回 dword)
   float mStaticFriction;   // +0x24
   float mRestitution;      // +0x28
   unsigned short mFlags;  // high
-  unsigned char mCombineModes;  // certain
+  unsigned char mCombineModes;  // +0x2e, certain
   unsigned char f002f_u8;  // certain
   unsigned int f0030_u32;  // certain
   unsigned short f0034_u16;  // high

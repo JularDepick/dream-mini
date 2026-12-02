@@ -150,8 +150,27 @@ void Ogre::Text3D::setProgressVisible(bool a1)
   this->f0178_u8 = a1;
 }
 
-void Ogre::Text3D::setTextColor(int, int, int)
+// ---- rebuilt ----
+void Ogre::Text3D::setTextColor(int p2, int p3, int p4)
 {
+  uint8_t bVar1;
+  if (p2 < 0x100u) {
+    this->f012e_u8 = (uint8_t)(((uint8_t)(p2) & ((uint32_t)((int8_t)((~(uint8_t)(((uint32_t)((uint32_t)(p2)) >> (uint32_t)(0x18u)))))) >> (uint32_t)(7u))));
+  } else {
+    this->f012e_u8 = (uint8_t)(0xffu);
+  }
+  if (p3 < 0x100u) {
+    this->f012d_u8 = (uint8_t)(((uint8_t)(p3) & ((uint32_t)((int8_t)((~(uint8_t)(((uint32_t)((uint32_t)(p3)) >> (uint32_t)(0x18u)))))) >> (uint32_t)(7u))));
+  } else {
+    this->f012d_u8 = (uint8_t)(0xffu);
+  }
+  if (p4 < 0x100u) {
+    bVar1 = ((uint8_t)(p4) & ((uint32_t)((int8_t)((~(uint8_t)(((uint32_t)((uint32_t)(p4)) >> (uint32_t)(0x18u)))))) >> (uint32_t)(7u)));
+  } else {
+    bVar1 = 0xffu;
+  }
+  this->f012c_u8 = (uint8_t)(bVar1);
+  return;
 }
 
 // ---- setVisible @ 0x00ee922c

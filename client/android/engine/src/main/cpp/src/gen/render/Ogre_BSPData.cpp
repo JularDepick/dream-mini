@@ -13,6 +13,15 @@ Ogre::BSPData::BSPData(Ogre::BSPData const&)
 
 Ogre::BSPData::~BSPData()
 {
+  if (f002c_u32 != 0) {
+    ::operator delete(reinterpret_cast<void*>(static_cast<uintptr_t>(f002c_u32)));
+  }
+  if (f0020_u32 != 0) {
+    ::operator delete(reinterpret_cast<void*>(static_cast<uintptr_t>(f0020_u32)));
+  }
+  if (f0014_u32 != 0) {
+    ::operator delete(reinterpret_cast<void*>(static_cast<uintptr_t>(f0014_u32)));
+  }
 }
 
 // ---- getRTTI @ 0x00edc47c

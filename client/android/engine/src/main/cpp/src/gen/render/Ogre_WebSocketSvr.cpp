@@ -114,8 +114,10 @@ void WebSocketSvr::message(int fd, _cg_tmpl_std_basic_string_char_std_char_trait
 }
 
 // ---- service @ 010320f0 (原库空函数)
+// ---- rebuilt ----
 void WebSocketSvr::service()
 {
+  return;
 }
 
 // ---- clientGone @ 01032430

@@ -2,6 +2,12 @@
 // class: Ogre::Quaternion
 #include "gen/render/Ogre_Quaternion.h"
 
+namespace {
+// 浮点按 4 字节位型传递: 与 __aeabi_f*/__subsf3 的位级语义一致.
+inline float rb_b2f(unsigned int u) { float f; __builtin_memcpy(&f, &u, 4); return f; }
+inline unsigned int rb_f2b(float f) { unsigned int u; __builtin_memcpy(&u, &f, 4); return u; }
+}  // namespace
+
 #include "gen/render/Ogre_Vector3.h"
 
 Ogre::Quaternion::Quaternion()
@@ -55,8 +61,27 @@ uint Ogre::Quaternion::compressToInt()
   return (uint)0;
 }
 
-void Ogre::Quaternion::decompressFromInt(unsigned int)
+// ---- rebuilt ----
+void Ogre::Quaternion::decompressFromInt(unsigned int p2)
 {
+  uint32_t uVar1;
+  uVar1 = rb_f2b((float)(uint32_t)((p2 & 0xffu)));
+  uVar1 = rb_f2b(rb_b2f(uVar1) / rb_b2f(0x42ff0000u));
+  uVar1 = rb_f2b(rb_b2f(uVar1) - rb_b2f(0x3f800000u));
+  (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x0)) = uVar1;
+  uVar1 = rb_f2b((float)(uint32_t)((((uint32_t)(p2) >> (uint32_t)(8u)) & 0xffu)));
+  uVar1 = rb_f2b(rb_b2f(uVar1) / rb_b2f(0x42ff0000u));
+  uVar1 = rb_f2b(rb_b2f(uVar1) - rb_b2f(0x3f800000u));
+  this->f0004_f32 = rb_b2f(uVar1);
+  uVar1 = rb_f2b((float)(uint32_t)((((uint32_t)(p2) >> (uint32_t)(0x10u)) & 0xffu)));
+  uVar1 = rb_f2b(rb_b2f(uVar1) / rb_b2f(0x42ff0000u));
+  uVar1 = rb_f2b(rb_b2f(uVar1) - rb_b2f(0x3f800000u));
+  this->f0008_f32 = rb_b2f(uVar1);
+  uVar1 = rb_f2b((float)(uint32_t)(((uint32_t)(p2) >> (uint32_t)(0x18u))));
+  uVar1 = rb_f2b(rb_b2f(uVar1) / rb_b2f(0x42ff0000u));
+  uVar1 = rb_f2b(rb_b2f(uVar1) - rb_b2f(0x3f800000u));
+  this->f000c_f32 = rb_b2f(uVar1);
+  return;
 }
 
 undefined4 * Ogre::Quaternion::getAxisX()
@@ -87,8 +112,31 @@ undefined4 Ogre::Quaternion::magnitude()
   return (undefined4)0;
 }
 
+// ---- rebuilt ----
 void Ogre::Quaternion::normalize()
 {
+  uint32_t uVar1;
+  int32_t iVar2;
+  uint32_t uVar3;
+  uVar1 = this->magnitude();
+  iVar2 = (uint32_t)(rb_b2f(uVar1) > rb_b2f(0u));
+  if (iVar2 == 0u) {
+    this->f0008_f32 = rb_b2f(0u);
+    this->f0004_f32 = rb_b2f(0u);
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x0)) = 0u;
+    this->f000c_f32 = rb_b2f(0x3f800000u);
+  } else {
+    uVar1 = rb_f2b(rb_b2f(0x3f800000u) / rb_b2f(uVar1));
+    uVar3 = rb_f2b(rb_b2f((*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x0))) * rb_b2f(uVar1));
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x0)) = uVar3;
+    uVar3 = rb_f2b(rb_b2f(rb_f2b(this->f0004_f32)) * rb_b2f(uVar1));
+    this->f0004_f32 = rb_b2f(uVar3);
+    uVar3 = rb_f2b(rb_b2f(rb_f2b(this->f0008_f32)) * rb_b2f(uVar1));
+    this->f0008_f32 = rb_b2f(uVar3);
+    uVar1 = rb_f2b(rb_b2f(rb_f2b(this->f000c_f32)) * rb_b2f(uVar1));
+    this->f000c_f32 = rb_b2f(uVar1);
+  }
+  return;
 }
 
 void Ogre::Quaternion::rotate(Ogre::Vector3 const&, float)

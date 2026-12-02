@@ -2,13 +2,48 @@
 // class: Ogre::AnimationPlayer
 #include "gen/render/Ogre_AnimationPlayer.h"
 #include "gen/render/Ogre_AnimPlayTrack.h"
+#include "gen/render/render_ptr_slot.h"
+
+namespace {
+const float kDefaultAnimDelay = 0.2f;
+}
 
 Ogre::AnimationPlayer::AnimationPlayer()
 {
+  f0000_u32 = 0;
+  f0004_u32 = 0;
+  f0008_u32 = 0;
+  f000c_f32 = kDefaultAnimDelay;
+  f0010_f32 = kDefaultAnimDelay;
+  f0014_u32 = 0;
+  f0018_u32 = 0;
+  f001c_u32 = 0;
+  f0020_ptr = 0;
+  f0024_ptr = 0;
+  f0028_ptr = 0;
+  f002c_u32 = 0;
+  f0030_u32 = 0;
+  f0034_ptr = 0;
+  f0038_ptr = 0;
 }
 
-Ogre::AnimationPlayer::AnimationPlayer(_cg_ns_Ogre_Model*)
+Ogre::AnimationPlayer::AnimationPlayer(_cg_ns_Ogre_Model* model)
 {
+  f0000_u32 = 0;
+  f0004_u32 = 0;
+  f0008_u32 = 0;
+  f000c_f32 = kDefaultAnimDelay;
+  f0010_f32 = kDefaultAnimDelay;
+  f0014_u32 = 0;
+  f0018_u32 = Ogre::RenderSlot::Put(this, 0x18, model);
+  f001c_u32 = 0;
+  f0020_ptr = 0;
+  f0024_ptr = 0;
+  f0028_ptr = 0;
+  f002c_u32 = 0;
+  f0030_u32 = 0;
+  f0034_ptr = 0;
+  f0038_ptr = 0;
 }
 
 Ogre::AnimationPlayer::~AnimationPlayer()
@@ -83,6 +118,13 @@ void Ogre::AnimationPlayer::stop(Ogre::AnimPlayTrack* track)
 
 void Ogre::AnimationPlayer::stopAll()
 {
+  unsigned int* tracks = Ogre::RenderSlot::Ptr<unsigned int>(this, 0x00, f0000_u32);
+  const unsigned int count = (f0004_u32 - f0000_u32) >> 2;
+  for (unsigned int i = 0; i < count; ++i) {
+    Ogre::AnimPlayTrack* track =
+        Ogre::RenderSlot::Ptr<Ogre::AnimPlayTrack>(this, 0x00 + i * 4, tracks[i]);
+    track->f0014_u32 = 0;
+  }
 }
 
 void Ogre::AnimationPlayer::update(unsigned int)

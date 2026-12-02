@@ -10,8 +10,14 @@ Ogre::ShaderEnvData::ShaderEnvData(Ogre::ShaderEnvData const&)
 {
 }
 
+// ---- rebuilt ----
 void Ogre::ShaderEnvData::clearFlags()
 {
+  (*reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x0)) = 0u;
+  this->f0001_u8 = (uint8_t)(0u);
+  this->f0002_u8 = (uint8_t)(0u);
+  this->f0003_u8 = (uint8_t)(0u);
+  return;
 }
 
 static_assert(sizeof(Ogre::Ogre_ShaderEnvData_layout32) == 1164, "sizeof mismatch for Ogre::ShaderEnvData");

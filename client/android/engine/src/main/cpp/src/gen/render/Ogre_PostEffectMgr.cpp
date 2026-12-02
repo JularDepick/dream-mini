@@ -73,8 +73,10 @@ PostEffectMgr::~PostEffectMgr()
 
 // ---- onRestoreDevice @ 00e52400
 // 反汇编即 bx lr(空实现).
+// ---- rebuilt ----
 void PostEffectMgr::onRestoreDevice()
 {
+  return;
 }
 
 // ---- doSceneRender @ 00e526c8
@@ -142,8 +144,10 @@ Ogre::RenderTarget* PostEffectMgr::getInputTarget()
 
 // ---- clearTempTargets @ 00e5284c
 // 反汇编即 bx lr(空实现).
+// ---- rebuilt ----
 void PostEffectMgr::clearTempTargets()
 {
+  return;
 }
 
 

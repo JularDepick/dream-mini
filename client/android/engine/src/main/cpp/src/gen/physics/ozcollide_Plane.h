@@ -19,8 +19,8 @@ public:
   void fromPoints(ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Vec3f const&);  // 0x01191b04
   void fromPointsNN(ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Vec3f const&);  // 0x01191c6c
   // ---- 4 字节值槽: 原库按 dword 索引读写(normal.xyz + d); 用 float 数组保持 32 位步长 ----
-  float mNormal[3];
-  float mD;
+  float mNormal[3];  // +0x00
+  float mD;  // +0x0c
   unsigned char _opaque[0x100 - 16];
 };
 }

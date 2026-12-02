@@ -18,9 +18,9 @@ public:
   bool read(unsigned char*, unsigned int&);  // 0x01613bdc
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[4];
-  unsigned char const* mData;  // 0x04, high: 当前读位置
-  unsigned char const* mEnd;   // 0x08, guess: 缓冲末尾
-  unsigned char mOpen;         // 0x0c, high: 仍有数据可读
+  unsigned char const* mData;  // +0x04, high: 当前读位置
+  unsigned char const* mEnd;   // +0x08, guess: 缓冲末尾
+  unsigned char mOpen;         // +0x0c, high: 仍有数据可读
   unsigned char _pad_000d[3];  // tail to sizeof
 };
 
