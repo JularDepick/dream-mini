@@ -2,6 +2,8 @@
 // class: AITakeItem
 #include "gen/game/AITakeItem.h"
 
+static int32_t iRam006bb588 = 0;
+
 AITakeItem::AITakeItem()
 {
 }
@@ -10,8 +12,12 @@ AITakeItem::AITakeItem(ClientMob*, int, int, int, int, int, int, float, int, int
 {
 }
 
+// ---- ~AITakeItem @ 0x006bb570
 AITakeItem::~AITakeItem()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bb588 + 0x6bb57a) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AITakeItem::willRun()

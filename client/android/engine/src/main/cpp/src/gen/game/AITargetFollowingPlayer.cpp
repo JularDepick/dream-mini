@@ -2,6 +2,8 @@
 // class: AITargetFollowingPlayer
 #include "gen/game/AITargetFollowingPlayer.h"
 
+static int32_t iRam006bbd44 = 0;
+
 AITargetFollowingPlayer::AITargetFollowingPlayer()
 {
 }
@@ -10,8 +12,12 @@ AITargetFollowingPlayer::AITargetFollowingPlayer(ClientMob*, int, bool, int)
 {
 }
 
+// ---- ~AITargetFollowingPlayer @ 0x006bbd2c
 AITargetFollowingPlayer::~AITargetFollowingPlayer()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bbd44 + 0x6bbd36) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AITargetFollowingPlayer::willRun()

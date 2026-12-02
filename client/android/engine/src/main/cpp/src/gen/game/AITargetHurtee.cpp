@@ -2,16 +2,29 @@
 // class: AITargetHurtee
 #include "gen/game/AITargetHurtee.h"
 
+static int32_t iRam006bc894 = 0;
+static int32_t iRam006bc690 = 0;
+
 AITargetHurtee::AITargetHurtee()
 {
 }
 
-AITargetHurtee::AITargetHurtee(ClientMob*, bool, bool)
+// ---- AITargetHurtee @ 0x006bc86c
+AITargetHurtee::AITargetHurtee(ClientMob* p1, bool p2, bool p3) : AITarget(p1, false)
 {
+  f0014_u32 = 0;
+  f0018_u8 = (unsigned char)p2;
+  f0019_u8 = (unsigned char)p3;
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bc894 + 0x6bc88a) + 8U;
+  return;
 }
 
+// ---- ~AITargetHurtee @ 0x006bc678
 AITargetHurtee::~AITargetHurtee()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bc690 + 0x6bc682) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AITargetHurtee::willRun()

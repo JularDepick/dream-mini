@@ -2,6 +2,10 @@
 // class: AIWander
 #include "gen/game/AIWander.h"
 
+static int32_t iRam006be14c = 0;
+#include "gen/game/ActorBody.h"
+#include "gen/game/NavigationPath.h"
+
 AIWander::AIWander()
 {
 }
@@ -10,8 +14,12 @@ AIWander::AIWander(ClientMob*, float, int, bool)
 {
 }
 
+// ---- ~AIWander @ 006be134
 AIWander::~AIWander()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006be14c + 0x6be13e) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AIWander::willRun()
@@ -19,8 +27,16 @@ undefined4 AIWander::willRun()
   return (undefined4)0;
 }
 
+// ---- continueRun @ 006be204
 void AIWander::continueRun()
 {
+  uint32_t uVar1 = (uint32_t)reinterpret_cast<ActorBody *>(
+      *(uint32_t *)((uintptr_t)f0008_ptr + 0x70))->hasAnimPlaying(0x15);
+  if (uVar1 == 0) {
+    uVar1 = reinterpret_cast<NavigationPath *>(
+        *(uint32_t *)((uintptr_t)f0008_ptr + 0xbc))->noPath() ^ 1U;
+  }
+  return;
 }
 
 void AIWander::start()

@@ -2,8 +2,20 @@
 // class: Ogre::CullResult
 #include "gen/render/Ogre_CullResult.h"
 
+#include <new>
+
+#include "gen/render/Ogre_CullFrustum.h"
+
+// ---- CullResult @ 0x00ece7c8 ----
+// 原库先在 +0x04 子对象上构造 CullFrustum, 再把 +0x238..0x244 四个记录槽清 0.
 Ogre::CullResult::CullResult()
 {
+  Ogre::CullFrustum* frustum = new (reinterpret_cast<unsigned char*>(this) + 4)
+      Ogre::CullFrustum();
+  f0238_u32 = 0u;
+  f023c_u32 = 0u;
+  f0240_u32 = 0u;
+  f0244_u32 = 0u;
 }
 
 Ogre::CullResult::~CullResult()

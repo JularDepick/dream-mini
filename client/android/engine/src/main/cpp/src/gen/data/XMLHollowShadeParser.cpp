@@ -3,12 +3,22 @@
 #include "gen/data/XMLHollowShadeParser.h"
 #include "gen/render/Ogre_XMLNode.h"
 
-XMLHollowShadeParser::XMLHollowShadeParser()
+static int32_t iRam00f80238 = 0;
+static int32_t iRam00f80254 = 0;
+
+// ---- XMLHollowShadeParser @ 0x00f80220
+XMLHollowShadeParser::XMLHollowShadeParser() : XMLFrameParser()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam00f80238 + 0xf80230) + 8U;
+  return;
 }
 
+// ---- ~XMLHollowShadeParser @ 0x00f8023c
 XMLHollowShadeParser::~XMLHollowShadeParser()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam00f80254 + 0xf80246) + 8U;
+  XMLFrameParser::~XMLFrameParser();
+  return;
 }
 
 undefined4 XMLHollowShadeParser::LoadUIObjectParam(UIObject*, Ogre::XMLNode, bool)

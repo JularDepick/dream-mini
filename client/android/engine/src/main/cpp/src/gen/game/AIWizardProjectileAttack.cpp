@@ -2,6 +2,8 @@
 // class: AIWizardProjectileAttack
 #include "gen/game/AIWizardProjectileAttack.h"
 
+static int32_t iRam006bf32c = 0;
+
 AIWizardProjectileAttack::AIWizardProjectileAttack()
 {
 }
@@ -10,8 +12,12 @@ AIWizardProjectileAttack::AIWizardProjectileAttack(ClientMob*, float, int, int, 
 {
 }
 
+// ---- ~AIWizardProjectileAttack @ 006bf314
 AIWizardProjectileAttack::~AIWizardProjectileAttack()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bf32c + 0x6bf31e) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AIWizardProjectileAttack::willRun()

@@ -2,6 +2,8 @@
 // class: AIWarning
 #include "gen/game/AIWarning.h"
 
+static int32_t iRam006be2b8 = 0;
+
 AIWarning::AIWarning()
 {
 }
@@ -10,8 +12,12 @@ AIWarning::AIWarning(ClientMob*, int, int, int)
 {
 }
 
+// ---- ~AIWarning @ 006be2a0
 AIWarning::~AIWarning()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006be2b8 + 0x6be2aa) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AIWarning::willRun()

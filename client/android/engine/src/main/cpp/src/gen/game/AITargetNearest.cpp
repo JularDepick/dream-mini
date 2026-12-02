@@ -2,6 +2,8 @@
 // class: AITargetNearest
 #include "gen/game/AITargetNearest.h"
 
+static int32_t iRam006bc8b8 = 0;
+
 AITargetNearest::AITargetNearest()
 {
 }
@@ -10,8 +12,12 @@ AITargetNearest::AITargetNearest(ClientMob*, int, bool, float, float)
 {
 }
 
+// ---- ~AITargetNearest @ 0x006bc8a0
 AITargetNearest::~AITargetNearest()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bc8b8 + 0x6bc8aa) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AITargetNearest::willRun()

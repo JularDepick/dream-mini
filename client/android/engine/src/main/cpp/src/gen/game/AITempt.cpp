@@ -2,6 +2,8 @@
 // class: AITempt
 #include "gen/game/AITempt.h"
 
+static int32_t iRam006bd7bc = 0;
+
 AITempt::AITempt()
 {
 }
@@ -10,8 +12,12 @@ AITempt::AITempt(ClientMob*, float, int, bool)
 {
 }
 
+// ---- ~AITempt @ 006bd7a4
 AITempt::~AITempt()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bd7bc + 0x6bd7ae) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AITempt::willRun()

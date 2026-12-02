@@ -14,8 +14,11 @@ int google::protobuf::CEscapeInternal(char const*, int, char*, int, bool, bool)
   return (int)0;
 }
 
-void google::protobuf::CEscapeString(char const*, int, char*, int)
+// ---- CEscapeString @ 0x0166e9d0
+void google::protobuf::CEscapeString(char const* src, int srcLen, char* dest, int destLen)
 {
+  CEscapeInternal(src, srcLen, dest, destLen, false, false);
+  return;
 }
 
 void google::protobuf::CheckFieldIndex(_cg_ns_google_protobuf_FieldDescriptor*, int)
@@ -35,12 +38,18 @@ void google::protobuf::DoubleToBuffer(double, char*)
 {
 }
 
-void google::protobuf::FastHex32ToBuffer(unsigned int, char*)
+// ---- FastHex32ToBuffer @ 0x0166edfa
+void google::protobuf::FastHex32ToBuffer(unsigned int value, char* buf)
 {
+  InternalFastHexToBuffer((unsigned long long)value, buf, 8);
+  return;
 }
 
-void google::protobuf::FastHex64ToBuffer(unsigned long long, char*)
+// ---- FastHex64ToBuffer @ 0x0166edf0
+void google::protobuf::FastHex64ToBuffer(unsigned long long value, char* buf)
 {
+  InternalFastHexToBuffer(value, buf, 16);
+  return;
 }
 
 void google::protobuf::FastHexToBuffer(int, char*)

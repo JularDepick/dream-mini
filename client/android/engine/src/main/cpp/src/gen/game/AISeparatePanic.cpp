@@ -2,6 +2,8 @@
 // class: AISeparatePanic
 #include "gen/game/AISeparatePanic.h"
 
+static int32_t iRam006b9e94 = 0;
+
 AISeparatePanic::AISeparatePanic()
 {
 }
@@ -10,8 +12,12 @@ AISeparatePanic::AISeparatePanic(ClientMob*, float, int)
 {
 }
 
+// ---- ~AISeparatePanic @ 0x006b9e7c
 AISeparatePanic::~AISeparatePanic()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006b9e94 + 0x6b9e86) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AISeparatePanic::willRun()

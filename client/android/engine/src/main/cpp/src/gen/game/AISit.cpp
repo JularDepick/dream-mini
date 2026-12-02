@@ -2,6 +2,8 @@
 // class: AISit
 #include "gen/game/AISit.h"
 
+static int32_t iRam006ba06c = 0;
+
 AISit::AISit()
 {
 }
@@ -10,8 +12,12 @@ AISit::AISit(ClientMob*)
 {
 }
 
+// ---- ~AISit @ 0x006ba054
 AISit::~AISit()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006ba06c + 0x6ba05e) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AISit::willRun()

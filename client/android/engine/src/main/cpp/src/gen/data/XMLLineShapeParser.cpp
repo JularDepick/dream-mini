@@ -3,12 +3,22 @@
 #include "gen/data/XMLLineShapeParser.h"
 #include "gen/render/Ogre_XMLNode.h"
 
-XMLLineShapeParser::XMLLineShapeParser()
+static int32_t iRam00f4c454 = 0;
+static int32_t iRam00f4c470 = 0;
+
+// ---- XMLLineShapeParser @ 0x00f4c43c
+XMLLineShapeParser::XMLLineShapeParser() : XMLLayoutFrameParser()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam00f4c454 + 0xf4c44c) + 8U;
+  return;
 }
 
+// ---- ~XMLLineShapeParser @ 0x00f4c458
 XMLLineShapeParser::~XMLLineShapeParser()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam00f4c470 + 0xf4c462) + 8U;
+  XMLLayoutFrameParser::~XMLLayoutFrameParser();
+  return;
 }
 
 undefined4 XMLLineShapeParser::LoadUIObjectParam(UIObject*, Ogre::XMLNode, bool)

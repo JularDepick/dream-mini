@@ -2,6 +2,8 @@
 // class: AISeparate
 #include "gen/game/AISeparate.h"
 
+static int32_t iRam006b9be0 = 0;
+
 AISeparate::AISeparate()
 {
 }
@@ -10,8 +12,12 @@ AISeparate::AISeparate(ClientMob*, int)
 {
 }
 
+// ---- ~AISeparate @ 0x006b9bc8
 AISeparate::~AISeparate()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006b9be0 + 0x6b9bd2) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 // ---- willRun @ 006b9bb0
@@ -26,8 +32,16 @@ void AISeparate::start()
   return;
 }
 
+// ---- reset @ 0x006b9e48
 void AISeparate::reset()
 {
+  uintptr_t vt;
+
+  vt = *(uintptr_t *)(*(uintptr_t *)((uintptr_t)f0008_ptr) + 0xb4);
+  if (((int (*)())vt)() != 0) {
+    spawnMob();
+  }
+  return;
 }
 
 // ---- update @ 006b9bc4

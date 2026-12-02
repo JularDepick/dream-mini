@@ -2,6 +2,8 @@
 // class: AITargetNonTamed
 #include "gen/game/AITargetNonTamed.h"
 
+static int32_t iRam006bcabc = 0;
+
 AITargetNonTamed::AITargetNonTamed()
 {
 }
@@ -10,8 +12,12 @@ AITargetNonTamed::AITargetNonTamed(ClientMob*, int, int)
 {
 }
 
+// ---- ~AITargetNonTamed @ 0x006bcaa4
 AITargetNonTamed::~AITargetNonTamed()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bcabc + 0x6bcaae) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AITargetNonTamed::willRun()

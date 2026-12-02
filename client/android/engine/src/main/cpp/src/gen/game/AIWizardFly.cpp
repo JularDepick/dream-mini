@@ -2,6 +2,8 @@
 // class: AIWizardFly
 #include "gen/game/AIWizardFly.h"
 
+static int32_t iRam006bf0cc = 0;
+
 AIWizardFly::AIWizardFly()
 {
 }
@@ -10,8 +12,12 @@ AIWizardFly::AIWizardFly(ClientMob*, int, int, int, int)
 {
 }
 
+// ---- ~AIWizardFly @ 006bf0b4
 AIWizardFly::~AIWizardFly()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bf0cc + 0x6bf0be) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AIWizardFly::willRun()

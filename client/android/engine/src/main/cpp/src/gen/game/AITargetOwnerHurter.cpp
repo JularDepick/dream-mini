@@ -2,16 +2,29 @@
 // class: AITargetOwnerHurter
 #include "gen/game/AITargetOwnerHurter.h"
 
+static int32_t iRam006bccb4 = 0;
+
+static int32_t iRam006bcd70 = 0;
+
 AITargetOwnerHurter::AITargetOwnerHurter()
 {
 }
 
-AITargetOwnerHurter::AITargetOwnerHurter(ClientMob*)
+// ---- AITargetOwnerHurter @ 006bcd50
+AITargetOwnerHurter::AITargetOwnerHurter(ClientMob* param_1) : AITarget(param_1, false)
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bcd70 + 0x6bcd62) + 8U;
+  (*(uint32_t *)((char *)this + 0x14)) = 0U;
+  (*(uint32_t *)((char *)this + 0x4)) = 1U;
+  return;
 }
 
+// ---- ~AITargetOwnerHurter @ 006bcc9c
 AITargetOwnerHurter::~AITargetOwnerHurter()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bccb4 + 0x6bcca6) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AITargetOwnerHurter::willRun()

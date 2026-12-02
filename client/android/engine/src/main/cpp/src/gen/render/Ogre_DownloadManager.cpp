@@ -2,6 +2,8 @@
 // class: Ogre::DownloadManager
 #include "gen/render/Ogre_DownloadManager.h"
 
+#include "gen/render/Ogre_Downloader.h"
+
 Ogre::DownloadManager::DownloadManager()
 {
 }
@@ -58,8 +60,20 @@ void Ogre::DownloadManager::RequestAsyLoadByRealPath(_cg_tmpl_std_basic_string_c
 {
 }
 
-void Ogre::DownloadManager::SetQuitLoading(bool)
+// ---- SetQuitLoading @ 0x00ebeb98 ----
+// 原库写 +0x33c 字节; 非 0 时对 +0x58 与 +0x1c0 两个 Downloader 子对象调 AbortDownload.
+void Ogre::DownloadManager::SetQuitLoading(bool quit)
 {
+  this->f033c_u8 = static_cast<unsigned char>(quit ? 1 : 0);
+  if (quit)
+  {
+    Ogre::Downloader* first = reinterpret_cast<Ogre::Downloader*>(
+        reinterpret_cast<unsigned char*>(this) + 0x58);
+    Ogre::Downloader* second = reinterpret_cast<Ogre::Downloader*>(
+        reinterpret_cast<unsigned char*>(this) + 0x1c0);
+    first->AbortDownload();
+    second->AbortDownload();
+  }
 }
 
 void Ogre::DownloadManager::UiBreakAllLoad()

@@ -2,6 +2,8 @@
 // class: AITargetScream
 #include "gen/game/AITargetScream.h"
 
+static int32_t iRam006bcd8c = 0;
+
 AITargetScream::AITargetScream()
 {
 }
@@ -10,8 +12,12 @@ AITargetScream::AITargetScream(ClientMob*, int)
 {
 }
 
+// ---- ~AITargetScream @ 006bcd74
 AITargetScream::~AITargetScream()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bcd8c + 0x6bcd7e) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AITargetScream::willRun()

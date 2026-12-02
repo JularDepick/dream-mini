@@ -2,6 +2,18 @@
 // class: AbsBodyAR
 #include "gen/game/AbsBodyAR.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/game/ActorBody.h"
+#include "gen/game/AbsBodyARDemo.h"
+#include "gen/game/LayoutFrame.h"
+#include "gen/game/ModelView.h"
+#include "gen/game/AbsARSkeletonTree.h"
+#include "gen/render/Ogre_ModelData.h"
+
+static int32_t iRam00fa7920 = 0;
+static int32_t iRam00fa7940 = 0;
+static int32_t iRam00fa7f38 = 0;
+static int32_t iRam00fa7f3c = 0;
+static int32_t iRam00fa8d6c = 0;
 
 AbsBodyAR::AbsBodyAR()
 {
@@ -11,8 +23,13 @@ AbsBodyAR::~AbsBodyAR()
 {
 }
 
-void AbsBodyAR::update(float)
+// ---- update @ 0x00fa7174 ----
+void AbsBodyAR::update(float arg1)
 {
+  updateModelViewLeft(arg1);
+  updateModelViewRight(arg1);
+  updateGuideMotions(arg1);
+  return;
 }
 
 void AbsBodyAR::onSetSkeletonData(IBodyARSDKData*)
@@ -231,12 +248,23 @@ void AbsBodyAR::onCompleteLoadingRecordedKeyFrames(_cg_tmpl_std_vector_LoadedBon
 {
 }
 
+// ---- onLoadRecordedKeyFramesFail @ 0x00fa8d54 ----
 void AbsBodyAR::onLoadRecordedKeyFramesFail()
 {
+  showGameTips((char const *)(uintptr_t)(iRam00fa8d6c + 0xfa8d5c));
+  f01d8_u8 = 0;
+  return;
 }
 
-void AbsBodyAR::onPostCreateActorBody(ActorBody*, int, int)
+// ---- onPostCreateActorBody @ 0x00fa7334 ----
+void AbsBodyAR::onPostCreateActorBody(ActorBody* arg1, int arg2, int)
 {
+  uintptr_t uVar1;
+
+  if ((arg1 != nullptr) && (uVar1 = (uintptr_t)arg1->getModelData(), uVar1 != 0)) {
+    reinterpret_cast<Ogre::ModelData *>(uVar1)->addCustomSequenceIDWithCopiedBones((int32_t)arg2,(Ogre::AnimPlayMode)3,0,0);
+  }
+  return;
 }
 
 void AbsBodyAR::onPostGetActorBodyCache(ActorBody*)
@@ -259,8 +287,12 @@ void AbsBodyAR::recordKeyframe(IBodyARSDKData*)
 {
 }
 
+// ---- resetPlayDemo @ 0x00fa7924 ----
 void AbsBodyAR::resetPlayDemo()
 {
+  showGameTips((char const *)(uintptr_t)(iRam00fa7940 + 0xfa792c));
+  rbPtrCast<AbsBodyARDemo>(f0084_u32)->setIndex((int32_t)0xffffffff);
+  return;
 }
 
 void AbsBodyAR::saveCustomMotion(Ogre::AnimationData*, CustomMotion*)
@@ -313,8 +345,16 @@ void AbsBodyAR::setLoadingMode()
 {
 }
 
-void AbsBodyAR::setModelData(ActorBody*)
+// ---- setModelData @ 0x00fa72c8 ----
+void AbsBodyAR::setModelData(ActorBody* arg1)
 {
+  uintptr_t uVar1;
+
+  if ((arg1 != nullptr) && (rbGetPtrSlot(f0080_u32) != 0)) {
+    uVar1 = (uintptr_t)arg1->getModelData();
+    AbsARSkeletonTree::setModelData(reinterpret_cast<Ogre::ModelData *>(uVar1));
+  }
+  return;
 }
 
 // ---- setSDKPointsFittingCount @ 00fa81b4
@@ -355,8 +395,17 @@ void AbsBodyAR::setUseSDKPointsFitting(bool)
 {
 }
 
-void AbsBodyAR::setUseWorldCenter(bool)
+// ---- setUseWorldCenter @ 0x00fa7f18 ----
+void AbsBodyAR::setUseWorldCenter(bool arg1)
 {
+  f01d0_u8 = (unsigned char)arg1;
+  if (!arg1) {
+    showGameTips((char const *)(uintptr_t)(iRam00fa7f38 + 0xfa7f2a));
+  }
+  else {
+    showGameTips((char const *)(uintptr_t)(iRam00fa7f3c + 0xfa7f34));
+  }
+  return;
 }
 
 void AbsBodyAR::showCurLoopPlayingRow()
@@ -377,8 +426,15 @@ void AbsBodyAR::startRecording()
 {
 }
 
+// ---- stopPlayingDemo @ 0x00fa7904 ----
 void AbsBodyAR::stopPlayingDemo()
 {
+  f0064_u32 = 0;
+  if (f007c_u8 != '\0') {
+    f007c_u8 = 0;
+    showGameTips((char const *)(uintptr_t)(iRam00fa7920 + 0xfa791c));
+  }
+  return;
 }
 
 void AbsBodyAR::stopRecording()
@@ -389,8 +445,16 @@ void AbsBodyAR::switchFittingSDKPoints()
 {
 }
 
+// ---- switchPlayingDemo @ 0x00fa79b8 ----
 void AbsBodyAR::switchPlayingDemo(char const*)
 {
+  if (f007c_u8 == '\0') {
+    startPlayingDemo(nullptr);
+  }
+  else {
+    stopPlayingDemo();
+  }
+  return;
 }
 
 void AbsBodyAR::switchUseWorldCenter()
@@ -411,12 +475,36 @@ void AbsBodyAR::updateGuideMotions(float)
 {
 }
 
-void AbsBodyAR::updateModelViewLeft(float)
+// ---- updateModelViewLeft @ 0x00fa7094 ----
+void AbsBodyAR::updateModelViewLeft(float arg1)
 {
+  uint32_t uVar1;
+  int32_t iVar1;
+
+  uVar1 = f0170_u32;
+  if ((uVar1 != 0) && (iVar1 = (int32_t)reinterpret_cast<LayoutFrame *>((uintptr_t)uVar1)->IsShown(), iVar1 != 0)) {
+    iVar1 = (int32_t)reinterpret_cast<ModelView *>((uintptr_t)uVar1)->getActorbody(0);
+    if (iVar1 != 0) {
+      reinterpret_cast<ActorBody *>((uintptr_t)iVar1)->update(arg1);
+    }
+  }
+  return;
 }
 
-void AbsBodyAR::updateModelViewRight(float)
+// ---- updateModelViewRight @ 0x00fa70c4 ----
+void AbsBodyAR::updateModelViewRight(float arg1)
 {
+  uint32_t uVar1;
+  int32_t iVar1;
+
+  uVar1 = f0174_u32;
+  if ((uVar1 != 0) && (iVar1 = (int32_t)reinterpret_cast<LayoutFrame *>((uintptr_t)uVar1)->IsShown(), iVar1 != 0)) {
+    iVar1 = (int32_t)reinterpret_cast<ModelView *>((uintptr_t)uVar1)->getActorbody(0);
+    if (iVar1 != 0) {
+      reinterpret_cast<ActorBody *>((uintptr_t)iVar1)->update(arg1);
+    }
+  }
+  return;
 }
 
 unsigned int AbsBodyAR::ACTING_AVATAR_ANIM_SEQUENCE_ID = 0;

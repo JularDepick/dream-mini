@@ -55,8 +55,12 @@ void AccountData::addMiniCoin(int)
 {
 }
 
+// ---- addNickModify @ 0x009fc5a0 ----
 void AccountData::addNickModify()
 {
+  f0074_u8 = (unsigned char)(f0074_u8 + 1);
+  save();
+  return;
 }
 
 void AccountData::addOWScore(long long, float)
@@ -71,8 +75,12 @@ void AccountData::clearAccountData()
 {
 }
 
+// ---- clearRole @ 0x009fc458 ----
 void AccountData::clearRole()
 {
+  f0010_ptr = f000c_ptr;
+  save();
+  return;
 }
 
 void AccountData::delCollectUin(int)

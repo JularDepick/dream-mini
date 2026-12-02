@@ -3,12 +3,22 @@
 #include "gen/data/XMLModelViewParser.h"
 #include "gen/render/Ogre_XMLNode.h"
 
-XMLModelViewParser::XMLModelViewParser()
+static int32_t iRam00f4c51c = 0;
+static int32_t iRam00f4c538 = 0;
+
+// ---- XMLModelViewParser @ 0x00f4c504
+XMLModelViewParser::XMLModelViewParser() : XMLFrameParser()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam00f4c51c + 0xf4c514) + 8U;
+  return;
 }
 
+// ---- ~XMLModelViewParser @ 0x00f4c520
 XMLModelViewParser::~XMLModelViewParser()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam00f4c538 + 0xf4c52a) + 8U;
+  XMLFrameParser::~XMLFrameParser();
+  return;
 }
 
 undefined4 XMLModelViewParser::LoadUIObjectParam(UIObject*, Ogre::XMLNode, bool)

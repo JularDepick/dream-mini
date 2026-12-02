@@ -2,6 +2,8 @@
 // class: AIStoreItem
 #include "gen/game/AIStoreItem.h"
 
+static int32_t iRam006bac40 = 0;
+
 AIStoreItem::AIStoreItem()
 {
 }
@@ -10,8 +12,12 @@ AIStoreItem::AIStoreItem(ClientMob*, int, int, int, int, int, int, float, int, i
 {
 }
 
+// ---- ~AIStoreItem @ 0x006bac28
 AIStoreItem::~AIStoreItem()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bac40 + 0x6bac32) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AIStoreItem::willRun()

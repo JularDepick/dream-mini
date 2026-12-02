@@ -2,6 +2,8 @@
 // class: AIWizardAttack
 #include "gen/game/AIWizardAttack.h"
 
+static int32_t iRam006beb70 = 0;
+
 AIWizardAttack::AIWizardAttack()
 {
 }
@@ -10,8 +12,12 @@ AIWizardAttack::AIWizardAttack(ClientMob*, float, int, int, int, int, int, int, 
 {
 }
 
+// ---- ~AIWizardAttack @ 006beb58
 AIWizardAttack::~AIWizardAttack()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006beb70 + 0x6beb62) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AIWizardAttack::willRun()

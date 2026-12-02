@@ -2,6 +2,8 @@
 // class: RecordEditCamera
 #include "gen/data/RecordEditCamera.h"
 
+static int32_t iRam0072d27c = 0;
+
 RecordEditCamera::RecordEditCamera()
 {
 }
@@ -10,8 +12,12 @@ RecordEditCamera::RecordEditCamera(CameraManager*)
 {
 }
 
+// ---- ~RecordEditCamera @ 0x0072d264
 RecordEditCamera::~RecordEditCamera()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam0072d27c + 0x72d26e) + 8U;
+  TPSCamera::~TPSCamera();
+  return;
 }
 
 void RecordEditCamera::update(float)

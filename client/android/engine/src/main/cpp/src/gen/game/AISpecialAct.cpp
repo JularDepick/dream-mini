@@ -2,6 +2,8 @@
 // class: AISpecialAct
 #include "gen/game/AISpecialAct.h"
 
+static int32_t iRam006baa9c = 0;
+
 AISpecialAct::AISpecialAct()
 {
 }
@@ -10,8 +12,12 @@ AISpecialAct::AISpecialAct(ClientMob*, int, int, int, int)
 {
 }
 
+// ---- ~AISpecialAct @ 0x006baa84
 AISpecialAct::~AISpecialAct()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006baa9c + 0x6baa8e) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AISpecialAct::willRun()

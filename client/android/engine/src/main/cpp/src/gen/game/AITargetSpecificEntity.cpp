@@ -2,6 +2,8 @@
 // class: AITargetSpecificEntity
 #include "gen/game/AITargetSpecificEntity.h"
 
+static int32_t iRam006bcfc4 = 0;
+
 AITargetSpecificEntity::AITargetSpecificEntity()
 {
 }
@@ -10,8 +12,12 @@ AITargetSpecificEntity::AITargetSpecificEntity(ClientMob*, int, int)
 {
 }
 
+// ---- ~AITargetSpecificEntity @ 006bcfac
 AITargetSpecificEntity::~AITargetSpecificEntity()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bcfc4 + 0x6bcfb6) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AITargetSpecificEntity::willRun()
@@ -19,8 +25,15 @@ undefined4 AITargetSpecificEntity::willRun()
   return (undefined4)0;
 }
 
+// ---- start @ 006bcfe8
 void AITargetSpecificEntity::start()
 {
+  uint32_t uVar1 = (*(uint32_t *)((char *)this + 0x24));
+  int32_t iVar2 = (int32_t)(*(uint32_t *)((char *)this + 0x8));
+  (*(uint32_t *)((char *)iVar2 + 0x48)) = (*(uint32_t *)((char *)this + 0x20));
+  (*(uint32_t *)((char *)iVar2 + 0x4c)) = uVar1;
+  AITarget::start();
+  return;
 }
 
 static_assert(sizeof(AITargetSpecificEntity_layout32) == 40, "sizeof mismatch for AITargetSpecificEntity");

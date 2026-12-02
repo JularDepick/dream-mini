@@ -2,6 +2,8 @@
 // class: AISwimming
 #include "gen/game/AISwimming.h"
 
+static int32_t iRam006bb4e8 = 0;
+
 AISwimming::AISwimming()
 {
 }
@@ -10,8 +12,12 @@ AISwimming::AISwimming(ClientMob*)
 {
 }
 
+// ---- ~AISwimming @ 0x006bb4d0
 AISwimming::~AISwimming()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bb4e8 + 0x6bb4da) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AISwimming::willRun()

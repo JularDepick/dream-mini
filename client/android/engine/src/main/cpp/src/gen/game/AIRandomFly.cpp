@@ -2,6 +2,8 @@
 // class: AIRandomFly
 #include "gen/game/AIRandomFly.h"
 
+static int32_t iRam006b8fe4 = 0;
+
 AIRandomFly::AIRandomFly()
 {
 }
@@ -10,8 +12,12 @@ AIRandomFly::AIRandomFly(ClientMob*, int, int, int)
 {
 }
 
+// ---- ~AIRandomFly @ 0x006b8fcc
 AIRandomFly::~AIRandomFly()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006b8fe4 + 0x6b8fd6) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AIRandomFly::willRun()

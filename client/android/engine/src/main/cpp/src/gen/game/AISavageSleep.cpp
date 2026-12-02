@@ -2,6 +2,8 @@
 // class: AISavageSleep
 #include "gen/game/AISavageSleep.h"
 
+static int32_t iRam006b9958 = 0;
+
 AISavageSleep::AISavageSleep()
 {
 }
@@ -10,8 +12,12 @@ AISavageSleep::AISavageSleep(ClientMob*)
 {
 }
 
+// ---- ~AISavageSleep @ 0x006b9940
 AISavageSleep::~AISavageSleep()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006b9958 + 0x6b994a) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AISavageSleep::willRun()

@@ -6,8 +6,11 @@ physx::Cct::HandleManager::HandleManager()
 {
 }
 
+// ---- ~HandleManager @ 0x013ff058
+// 原库: 以全空参数委派 SetupLists 释放三张处理表.
 physx::Cct::HandleManager::~HandleManager()
 {
+  SetupLists(nullptr, nullptr, nullptr, nullptr);
 }
 
 uint physx::Cct::HandleManager::Add(void*)

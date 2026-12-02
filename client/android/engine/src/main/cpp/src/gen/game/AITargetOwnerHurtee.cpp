@@ -2,16 +2,29 @@
 // class: AITargetOwnerHurtee
 #include "gen/game/AITargetOwnerHurtee.h"
 
+static int32_t iRam006bcc94 = 0;
+
+static int32_t iRam006bcbd8 = 0;
+
 AITargetOwnerHurtee::AITargetOwnerHurtee()
 {
 }
 
-AITargetOwnerHurtee::AITargetOwnerHurtee(ClientMob*)
+// ---- AITargetOwnerHurtee @ 006bcc74
+AITargetOwnerHurtee::AITargetOwnerHurtee(ClientMob* param_1) : AITarget(param_1, false)
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bcc94 + 0x6bcc86) + 8U;
+  (*(uint32_t *)((char *)this + 0x14)) = 0U;
+  (*(uint32_t *)((char *)this + 0x4)) = 1U;
+  return;
 }
 
+// ---- ~AITargetOwnerHurtee @ 006bcbc0
 AITargetOwnerHurtee::~AITargetOwnerHurtee()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bcbd8 + 0x6bcbca) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AITargetOwnerHurtee::willRun()

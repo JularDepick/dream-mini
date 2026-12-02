@@ -112,9 +112,11 @@ void AnimOjbectMotion::DelayStopObject(Ogre::Entity* entity, float)
   StopObject(entity);
 }
 
-// 原库析构只有"落回本类虚表 + 调基类析构", 由编译器生成的析构完成.
+// ---- ~AnimOjbectMotion @ 0x00ecb060 ----
+// 原库: *this = vtable+8 (编译器生成的虚表回填), 调基类析构.
 AnimOjbectMotion::~AnimOjbectMotion()
 {
+  Ogre::ObjectMotion::~ObjectMotion();
 }
 
 }  // namespace Ogre

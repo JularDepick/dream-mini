@@ -61,8 +61,13 @@ void Ogre::ParticleEmitter::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData con
 
 
 
-void Ogre::ParticleEmitter::getRenderPassRequired(Ogre::RenderPassDesc&)
+// ---- getRenderPassRequired @ 00e60734
+void Ogre::ParticleEmitter::getRenderPassRequired(Ogre::RenderPassDesc& desc)
 {
+  const unsigned char* data = reinterpret_cast<const unsigned char*>(static_cast<uintptr_t>(f0114_u32));
+  if (data[0xbd] != 0) {
+    *reinterpret_cast<unsigned int*>(&desc) |= 0x20u;
+  }
 }
 
 

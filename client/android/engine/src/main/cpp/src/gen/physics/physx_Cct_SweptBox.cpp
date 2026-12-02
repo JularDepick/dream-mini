@@ -2,12 +2,18 @@
 // class: physx::Cct::SweptBox
 #include "gen/physics/physx_Cct_SweptBox.h"
 
+#include "gen/th_abi.h"
+#include "gen/physics/physx_Cct_SweptVolume.h"
+
 physx::Cct::SweptBox::SweptBox()
 {
 }
 
+// ---- ~SweptBox @ 0x0140e940
+// 原库: 写本类 vptr(编译器生成) 后委派 SweptVolume 析构.
 physx::Cct::SweptBox::~SweptBox()
 {
+  reinterpret_cast<physx::Cct::SweptVolume*>(this)->~SweptVolume();
 }
 
 void physx::Cct::SweptBox::computeTemporalBox(physx::Cct::SweepTest const&, physx::PxExtendedBounds3&, physx::PxExtendedVec3 const&, physx::PxVec3 const&)

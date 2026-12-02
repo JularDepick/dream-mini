@@ -3,12 +3,22 @@
 #include "gen/data/XMLTextureParser.h"
 #include "gen/render/Ogre_XMLNode.h"
 
-XMLTextureParser::XMLTextureParser()
+static int32_t iRam00f4c7c8 = 0;
+static int32_t iRam00f4c7e4 = 0;
+
+// ---- XMLTextureParser @ 0x00f4c7b0
+XMLTextureParser::XMLTextureParser() : XMLLayoutFrameParser()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam00f4c7c8 + 0xf4c7c0) + 8U;
+  return;
 }
 
+// ---- ~XMLTextureParser @ 0x00f4c7cc
 XMLTextureParser::~XMLTextureParser()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam00f4c7e4 + 0xf4c7d6) + 8U;
+  XMLLayoutFrameParser::~XMLLayoutFrameParser();
+  return;
 }
 
 undefined4 XMLTextureParser::LoadUIObjectParam(UIObject*, Ogre::XMLNode, bool)

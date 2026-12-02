@@ -2,6 +2,8 @@
 // class: AISitBlock
 #include "gen/game/AISitBlock.h"
 
+static int32_t iRam006ba194 = 0;
+
 AISitBlock::AISitBlock()
 {
 }
@@ -10,8 +12,12 @@ AISitBlock::AISitBlock(ClientMob*, int, int, float, int)
 {
 }
 
+// ---- ~AISitBlock @ 0x006ba17c
 AISitBlock::~AISitBlock()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006ba194 + 0x6ba186) + 8U;
+  AIBase::~AIBase();
+  return;
 }
 
 undefined4 AISitBlock::willRun()

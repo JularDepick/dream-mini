@@ -31,8 +31,13 @@ void AIThief::reset()
 {
 }
 
+// ---- update @ 006bdf58
 void AIThief::update()
 {
+  if (-1 < (int32_t)(*(uint32_t *)((char *)(*(uint32_t *)((char *)this + 0x8)) + 0x98))) {
+    FollowTarget();
+  }
+  return;
 }
 
 // ---- getMotionType @ 006bda5c
