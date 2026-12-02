@@ -2,6 +2,8 @@
 // class: physx::NpArticulationReducedCoordinate
 #include "gen/physics/physx_NpArticulationReducedCoordinate.h"
 
+#include "gen/th_abi.h"
+
 physx::NpArticulationReducedCoordinate::NpArticulationReducedCoordinate()
 {
 }
@@ -223,9 +225,11 @@ void physx::NpArticulationReducedCoordinate::removeLoopJoint(physx::PxJoint*)
 {
 }
 
+// ---- getNbLoopJoints @ 0x01399c28
+// 闭环关节计数缓存 +0x7c
 undefined4 physx::NpArticulationReducedCoordinate::getNbLoopJoints()
 {
-  return (undefined4)0;
+  return *thAt<0x7c, undefined4>(this);
 }
 
 uint physx::NpArticulationReducedCoordinate::getLoopJoints(physx::PxJoint**, unsigned int, unsigned int)

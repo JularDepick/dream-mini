@@ -45,16 +45,17 @@ Ray::Ray()
 // t >= 0 且 t <= maxDist 时写 *out 并返回 1.
 uint Ray::intersectHorizon(float elevation, float* out) const
 {
-  const float dy = direction.y;
+  float const* const self = reinterpret_cast<float const*>(this);
+  const float dy = self[4];
   if (dy == 0.0f) {
     return 0u;
   }
-  const float t = (elevation - origin.y) / dy;
+  const float t = (elevation - self[1]) / dy;
   // 原库是 fcmplt(t,0)==0 且 fcmpgt(t,maxDist)==0 才继续: NaN 两条都为假, 返回 0.
   if (!(t >= 0.0f)) {
     return 0u;
   }
-  if (!(t <= maxDist)) {
+  if (!(t <= self[6])) {
     return 0u;
   }
   if (out != 0) {
@@ -69,11 +70,12 @@ uint Ray::intersectHorizon(float elevation, float* out) const
 // 0 <= t <= maxDist 时写 *out 并返回 1.
 bool Ray::intersectPlane(Plane const* plane, float* out) const
 {
+  float const* const self = reinterpret_cast<float const*>(this);
   const float nx = plane->normal.x;
   const float ny = plane->normal.y;
   const float nz = plane->normal.z;
   const float nd = plane->d;
-  const float denom = (nx * direction.x + ny * direction.y) + nz * direction.z;
+  const float denom = (nx * self[3] + ny * self[4]) + nz * self[5];
   const double ddenom = static_cast<double>(denom);
   if (ddenom > -1e-6 && ddenom < 1e-6) {
     return false;
@@ -82,14 +84,14 @@ bool Ray::intersectPlane(Plane const* plane, float* out) const
   const float ndx = -(nd * nx);
   const float ndy = -(nd * ny);
   const float ndz = -(nd * nz);
-  const float tx = nx * (ndx - origin.x);
-  const float ty = ny * (ndy - origin.y);
-  const float tz = nz * (ndz - origin.z);
+  const float tx = nx * (ndx - self[0]);
+  const float ty = ny * (ndy - self[1]);
+  const float tz = nz * (ndz - self[2]);
   const float t = ((tx + ty) + tz) / denom;
   if (!(t >= 0.0f)) {
     return false;
   }
-  if (!(t <= maxDist)) {
+  if (!(t <= self[6])) {
     return false;
   }
   if (out != 0) {
@@ -104,12 +106,13 @@ bool Ray::intersectPlane(Plane const* plane, float* out) const
 // 返回值编码: x 进 0/出 1, z 进 2/出 3, y 进 4/出 5, 全在盒内 7, 未命中 0xffffffff.
 uint Ray::intersectBox(Ogre::Vector3 const& min, Ogre::Vector3 const& max, float* out) const
 {
+  float const* const self = reinterpret_cast<float const*>(this);
   const float cx = (min.x + max.x) * 0.5f;
   const float cy = (min.y + max.y) * 0.5f;
   const float cz = (min.z + max.z) * 0.5f;
-  const float ox = origin.x - cx;
-  const float oy = origin.y - cy;
-  const float oz = origin.z - cz;
+  const float ox = self[0] - cx;
+  const float oy = self[1] - cy;
+  const float oz = self[2] - cz;
   const float hix = max.x - cx;
   const float hiy = max.y - cy;
   const float hiz = max.z - cz;
@@ -122,9 +125,9 @@ uint Ray::intersectBox(Ogre::Vector3 const& min, Ogre::Vector3 const& max, float
     }
     return 7u;
   }
-  const float dx = direction.x;
-  const float dy = direction.y;
-  const float dz = direction.z;
+  const float dx = self[3];
+  const float dy = self[4];
+  const float dz = self[5];
   bool tested = false;
   float t = 0.0f;
   bool low = false;
@@ -148,7 +151,7 @@ uint Ray::intersectBox(Ogre::Vector3 const& min, Ogre::Vector3 const& max, float
     }
     const float y = t * dy + oy;
     const float z = t * dz + oz;
-    if (y > loy && y < hiy && z > loz && z < hiz && t < maxDist) {
+    if (y > loy && y < hiy && z > loz && z < hiz && t < self[6]) {
       if (out != 0) {
         *out = t;
       }
@@ -176,7 +179,7 @@ uint Ray::intersectBox(Ogre::Vector3 const& min, Ogre::Vector3 const& max, float
     }
     const float x = t * dx + ox;
     const float z = t * dz + oz;
-    if (x > lox && x < hix && z > loz && z < hiz && t < maxDist) {
+    if (x > lox && x < hix && z > loz && z < hiz && t < self[6]) {
       if (out != 0) {
         *out = t;
       }
@@ -208,7 +211,7 @@ uint Ray::intersectBox(Ogre::Vector3 const& min, Ogre::Vector3 const& max, float
   }
   const float x = t * dx + ox;
   const float y = t * dy + oy;
-  if (x > lox && x < hix && y > loy && y < hiy && t < maxDist) {
+  if (x > lox && x < hix && y > loy && y < hiy && t < self[6]) {
     if (out != 0) {
       *out = t;
     }
@@ -232,12 +235,13 @@ uint Ray::intersectBox(Ogre::BoxBound const* bound, float* out) const
 // 原库: oc = origin - center; a = dir.dir; b = dir.oc; c = oc.oc - r^2; disc = b*b - a*c.
 uint Ray::intersectSphere(Ogre::SphereBound const* sphere, float* out) const
 {
-  const float ocx = origin.x - boundF32(sphere, 0x00);
-  const float ocy = origin.y - boundF32(sphere, 0x04);
-  const float ocz = origin.z - boundF32(sphere, 0x08);
-  const float dx = direction.x;
-  const float dy = direction.y;
-  const float dz = direction.z;
+  float const* const self = reinterpret_cast<float const*>(this);
+  const float ocx = self[0] - boundF32(sphere, 0x00);
+  const float ocy = self[1] - boundF32(sphere, 0x04);
+  const float ocz = self[2] - boundF32(sphere, 0x08);
+  const float dx = self[3];
+  const float dy = self[4];
+  const float dz = self[5];
   const float a = (dx * dx + dy * dy) + dz * dz;
   const float b = (dx * ocx + dy * ocy) + dz * ocz;
   const float r = boundF32(sphere, 0x0c);
@@ -305,15 +309,16 @@ void Ray::intersectBoxSphere(Ogre::BoxSphereBound const* bound, float* out) cons
 bool Ray::intersectTriangle(Ogre::Vector3 const& a, Ogre::Vector3 const& b,
                             Ogre::Vector3 const& c, float* out) const
 {
+  float const* const self = reinterpret_cast<float const*>(this);
   const float e1x = b.x - a.x;
   const float e1y = b.y - a.y;
   const float e1z = b.z - a.z;
   const float e2x = c.x - a.x;
   const float e2y = c.y - a.y;
   const float e2z = c.z - a.z;
-  const float dx = direction.x;
-  const float dy = direction.y;
-  const float dz = direction.z;
+  const float dx = self[3];
+  const float dy = self[4];
+  const float dz = self[5];
   const float px = dy * e2z - e2y * dz;
   const float py = e2x * dz - e2z * dx;
   const float pz = e2y * dx - dy * e2x;
@@ -321,9 +326,9 @@ bool Ray::intersectTriangle(Ogre::Vector3 const& a, Ogre::Vector3 const& b,
   if (det == 0.0f) {
     return false;
   }
-  const float tvx = origin.x - a.x;
-  const float tvy = origin.y - a.y;
-  const float tvz = origin.z - a.z;
+  const float tvx = self[0] - a.x;
+  const float tvy = self[1] - a.y;
+  const float tvz = self[2] - a.z;
   const float qx = e1z * tvy - e1y * tvz;
   const float qy = e1x * tvz - e1z * tvx;
   const float qz = e1y * tvx - e1x * tvy;
@@ -333,7 +338,7 @@ bool Ray::intersectTriangle(Ogre::Vector3 const& a, Ogre::Vector3 const& b,
   if (t < 0.0f) {
     return false;
   }
-  if (t > maxDist) {
+  if (t > self[6]) {
     return false;
   }
   const float uratio = (tvx * px + tvy * py) + tvz * pz;
@@ -360,15 +365,16 @@ bool Ray::intersectTriangle(Ogre::Vector3 const& a, Ogre::Vector3 const& b,
 bool Ray::intersectQuad(Ogre::Vector3 const& v0, Ogre::Vector3 const& v1,
                         Ogre::Vector3 const& v2, float* out) const
 {
+  float const* const self = reinterpret_cast<float const*>(this);
   const float e1x = v1.x - v0.x;
   const float e1y = v1.y - v0.y;
   const float e1z = v1.z - v0.z;
   const float e2x = v2.x - v0.x;
   const float e2y = v2.y - v0.y;
   const float e2z = v2.z - v0.z;
-  const float dx = direction.x;
-  const float dy = direction.y;
-  const float dz = direction.z;
+  const float dx = self[3];
+  const float dy = self[4];
+  const float dz = self[5];
   const float px = dy * e2z - e2y * dz;
   const float py = e2x * dz - e2z * dx;
   const float pz = e2y * dx - dy * e2x;
@@ -376,9 +382,9 @@ bool Ray::intersectQuad(Ogre::Vector3 const& v0, Ogre::Vector3 const& v1,
   if (det == 0.0f) {
     return false;
   }
-  const float tvx = origin.x - v0.x;
-  const float tvy = origin.y - v0.y;
-  const float tvz = origin.z - v0.z;
+  const float tvx = self[0] - v0.x;
+  const float tvy = self[1] - v0.y;
+  const float tvz = self[2] - v0.z;
   const float qx = e1z * tvy - e1y * tvz;
   const float qy = e1x * tvz - e1z * tvx;
   const float qz = e1y * tvx - e1x * tvy;
@@ -386,7 +392,7 @@ bool Ray::intersectQuad(Ogre::Vector3 const& v0, Ogre::Vector3 const& v1,
   const float tratio = (e2x * qx + e2y * qy) + e2z * qz;
   const float t = inv * tratio;
   if (t < 0.0f) {
-    if (t > maxDist) {
+    if (t > self[6]) {
       return false;
     }
   }

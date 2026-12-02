@@ -2,6 +2,8 @@
 // class: physx::pvdsdk::PvdMemClient
 #include "gen/physics/physx_pvdsdk_PvdMemClient.h"
 
+#include "gen/th_abi.h"
+
 physx::pvdsdk::PvdMemClient::PvdMemClient()
 {
 }
@@ -26,9 +28,11 @@ undefined4 physx::pvdsdk::PvdMemClient::getUserRender()
   return (undefined4)0;
 }
 
+// ---- isConnected @ 0x01611e4c
+// 连接标志 +0x10
 undefined1 physx::pvdsdk::PvdMemClient::isConnected()
 {
-  return (undefined1)0;
+  return *thAt<0x10, undefined1>(this);
 }
 
 void physx::pvdsdk::PvdMemClient::onPvdConnected()

@@ -28,7 +28,8 @@ ContextMacro::~ContextMacro()
 // ---- operator== @ 00e7ebf8
 bool ContextMacro::operator==(Ogre::ContextMacro const& other) const
 {
-  return mHash == other.mHash && mKeywordLo == other.mKeywordLo &&
+  return mName.c_str() == other.mName.c_str() && mHash == other.mHash &&
+         mKeywordLo == other.mKeywordLo &&
          mKeywordHi == other.mKeywordHi && mUnk10[0] == other.mUnk10[0] &&
          mUnk10[1] == other.mUnk10[1] && mUnk10[2] == other.mUnk10[2] &&
          mUnk10[3] == other.mUnk10[3];

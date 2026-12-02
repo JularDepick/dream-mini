@@ -8,6 +8,9 @@
 //   +0x13c 模板指针  +0x140 transparent  +0x144 参数表(3 字)  +0x150 BlendMode(0x10)
 //   +0x160 cullMode  +0x164 depthBias  +0x168 ?  +0x16c zWrite/zFunc/zTest
 //   +0x170 渲染状态尾块(0xc)
+//   BlendMode 内嵌子字段(setBlendMode/setBlendAlpha/setAlphaTest 直接按字节写):
+//   +0x151 mSrcFactor  +0x152 mDstFactor  +0x153 mAlphaBlend  +0x154 mAlphaSrc
+//   +0x155 mAlphaDst  +0x15a mModeType
 #ifndef CODEGEN_OGRE_MATERIAL_H
 #define CODEGEN_OGRE_MATERIAL_H
 #include "gen/prelude.h"

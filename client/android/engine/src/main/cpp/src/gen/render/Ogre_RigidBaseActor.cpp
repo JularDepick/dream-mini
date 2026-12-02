@@ -10,9 +10,10 @@
 
 namespace {
 
-physx::PxRigidActor* actorOf(Ogre::RigidBaseActor& self)
+// 槽值由调用方传入: 原库每个成员函数各自 ldr [r0,#4] 再解引用, 没有共享的取指针函数.
+physx::PxRigidActor* actorOf(unsigned int slot)
 {
-  return static_cast<physx::PxRigidActor*>(physx_rt::ptrSlotGet(self.f0004_ptr));
+  return static_cast<physx::PxRigidActor*>(physx_rt::ptrSlotGet(slot));
 }
 
 // PxTransform 在重建侧只有前向声明; 原库布局是 PxQuat(16) 紧跟 PxVec3(12) 的 28 字节.
@@ -55,7 +56,7 @@ Ogre::RigidBaseActor::~RigidBaseActor()
 
 {
 
-  physx::PxRigidActor* const actor = actorOf(*this);
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
   if (actor != 0) {
     actor->release();
     f0004_ptr = 0;
@@ -130,7 +131,7 @@ uint Ogre::RigidBaseActor::GetDisableGravity()
 
 {
 
-  physx::PxRigidActor* const actor = actorOf(*this);
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
   if (actor == 0) {
     return 0;
   }
@@ -143,7 +144,7 @@ uint Ogre::RigidBaseActor::GetDisableSimulation()
 
 {
 
-  physx::PxRigidActor* const actor = actorOf(*this);
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
   if (actor == 0) {
     return 0;
   }
@@ -207,7 +208,7 @@ undefined4 Ogre::RigidBaseActor::GetUserData()
 void Ogre::RigidBaseActor::SetDisableGravity(bool disabled)
 
 {
-  physx::PxRigidActor* const actor = actorOf(*this);
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
   if (actor == 0) {
     return;
   }
@@ -219,7 +220,7 @@ void Ogre::RigidBaseActor::SetDisableGravity(bool disabled)
 void Ogre::RigidBaseActor::SetDisableSimulation(bool disabled)
 
 {
-  physx::PxRigidActor* const actor = actorOf(*this);
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
   if (actor == 0) {
     return;
   }
@@ -242,7 +243,7 @@ void Ogre::RigidBaseActor::SetMaterial(float, float, float)
 void Ogre::RigidBaseActor::SetPos(Ogre::Vector3 const& pos, Ogre::Quaternion const& rot)
 
 {
-  physx::PxRigidActor* const actor = actorOf(*this);
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
   if (actor == 0) {
     return;
   }

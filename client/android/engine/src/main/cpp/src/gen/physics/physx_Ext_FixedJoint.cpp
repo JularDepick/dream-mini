@@ -2,6 +2,9 @@
 // class: physx::Ext::FixedJoint
 #include "gen/physics/physx_Ext_FixedJoint.h"
 
+#include "gen/physics/physx_ptr_slot.h"
+#include "gen/th_abi.h"
+
 physx::Ext::FixedJoint::FixedJoint()
 {
 }
@@ -129,18 +132,24 @@ void physx::Ext::FixedJoint::setProjectionLinearTolerance(float)
 {
 }
 
+// ---- getProjectionLinearTolerance @ 0x01423394
+// JointData 指针在 +0x50; 线性容差槽 +0x50
 undefined4 physx::Ext::FixedJoint::getProjectionLinearTolerance()
 {
-  return (undefined4)0;
+  const unsigned char* jd = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(*thAt<0x50, unsigned int>(this)));
+  return *reinterpret_cast<const undefined4*>(jd + 0x50);
 }
 
 void physx::Ext::FixedJoint::setProjectionAngularTolerance(float)
 {
 }
 
+// ---- getProjectionAngularTolerance @ 0x014233bc
+// 角容差槽 +0x54
 undefined4 physx::Ext::FixedJoint::getProjectionAngularTolerance()
 {
-  return (undefined4)0;
+  const unsigned char* jd = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(*thAt<0x50, unsigned int>(this)));
+  return *reinterpret_cast<const undefined4*>(jd + 0x54);
 }
 
 void physx::Ext::FixedJoint::Joint_vt34()

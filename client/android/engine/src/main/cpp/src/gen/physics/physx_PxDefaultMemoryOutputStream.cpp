@@ -2,6 +2,8 @@
 // class: physx::PxDefaultMemoryOutputStream
 #include "gen/physics/physx_PxDefaultMemoryOutputStream.h"
 
+#include "gen/th_abi.h"
+
 physx::PxDefaultMemoryOutputStream::PxDefaultMemoryOutputStream()
 {
 }
@@ -19,9 +21,11 @@ int physx::PxDefaultMemoryOutputStream::write(void const*, unsigned int)
   return (int)0;
 }
 
+// ---- getSize @ 0x01422e0c
+// 已写字节数 +0x0c
 undefined4 physx::PxDefaultMemoryOutputStream::getSize()
 {
-  return (undefined4)0;
+  return *thAt<0x0c, undefined4>(this);
 }
 
 undefined4 physx::PxDefaultMemoryOutputStream::getData()

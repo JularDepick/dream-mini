@@ -2,6 +2,9 @@
 // class: physx::Ext::SphericalJoint
 #include "gen/physics/physx_Ext_SphericalJoint.h"
 
+#include "gen/physics/physx_ptr_slot.h"
+#include "gen/th_abi.h"
+
 physx::Ext::SphericalJoint::SphericalJoint()
 {
 }
@@ -157,9 +160,12 @@ void physx::Ext::SphericalJoint::setProjectionLinearTolerance(float)
 {
 }
 
+// ---- getProjectionLinearTolerance @ 0x014361b4
+// JointData 指针在 +0x50; 球关节线性容差槽 +0x6c
 undefined4 physx::Ext::SphericalJoint::getProjectionLinearTolerance()
 {
-  return (undefined4)0;
+  const unsigned char* jd = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(*thAt<0x50, unsigned int>(this)));
+  return *reinterpret_cast<const undefined4*>(jd + 0x6c);
 }
 
 void physx::Ext::SphericalJoint::Joint_vt39()

@@ -387,8 +387,24 @@ uint physx::shdfnd::strlcpy(char*, unsigned int, char const*)
   return (uint)0;
 }
 
-void physx::shdfnd::strlwr(char*)
+// ---- strlwr @ 0x01632100
+// ASCII 大写转小写, 原地改写直到结尾 NUL
+void physx::shdfnd::strlwr(char* s)
 {
+  unsigned int c = static_cast<unsigned int>(*s);
+  if (c == 0u)
+  {
+    return;
+  }
+  do
+  {
+    if (c - 0x41u < 0x1au)
+    {
+      *s = static_cast<char>(c + 0x20u);
+    }
+    ++s;
+    c = static_cast<unsigned int>(*s);
+  } while (c != 0u);
 }
 
 void physx::shdfnd::strncmp(char const*, char const*, unsigned int)
@@ -399,8 +415,24 @@ void physx::shdfnd::strnicmp(char const*, char const*, unsigned int)
 {
 }
 
-void physx::shdfnd::strupr(char*)
+// ---- strupr @ 0x01632130
+// ASCII 小写转大写, 原地改写直到结尾 NUL
+void physx::shdfnd::strupr(char* s)
 {
+  unsigned int c = static_cast<unsigned int>(*s);
+  if (c == 0u)
+  {
+    return;
+  }
+  do
+  {
+    if (c - 0x61u < 0x1au)
+    {
+      *s = static_cast<char>(c - 0x20u);
+    }
+    ++s;
+    c = static_cast<unsigned int>(*s);
+  } while (c != 0u);
 }
 
 void physx::shdfnd::vsnprintf(char*, unsigned int, char const*, _cg_ns_std_va_list)

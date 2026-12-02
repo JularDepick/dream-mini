@@ -56,6 +56,11 @@ static int32_t iRam006f814c = 0;
 static int32_t iRam006f8394 = 0;
 static int32_t iRam006f85b8 = 0;
 static int32_t iRam006f85e4 = 0;
+static int32_t iRam006f8244 = 0;
+static int32_t iRam006f8884 = 0;
+static int32_t iRam006f8888 = 0;
+static int32_t iRam006f8ac0 = 0;
+static uint32_t uRam006f888c = 0;
 static int32_t iRam006f8b70 = 0;
 static uint32_t uRam006f7f80 = 0;
 static uint32_t uRam006f805c = 0;
@@ -443,8 +448,152 @@ bool BackPackGrid::isEmpty()
 }
 
 // ---- load @ 006f862c
-void BackPackGrid::load(FBSave::ItemGrid const*)
+void BackPackGrid::load(FBSave::ItemGrid const* p1)
 {
+  uintptr_t __b_p1 = (uintptr_t)p1;
+  uintptr_t puVar7;
+  uintptr_t uVar3;
+  uint32_t uVar6;
+  int iVar2;
+  int iVar4;
+  int iVar9;
+  int *piVar8;
+
+  if (*(uint16_t *)(__b_p1 - (uintptr_t)(*(int32_t *)__b_p1)) < 5) {
+    uVar6 = 0;
+    iVar4 = 0;
+  }
+  else {
+    uVar6 = (uint32_t)*(uint16_t *)(__b_p1 - (uintptr_t)(*(int32_t *)__b_p1) + 4);
+    if (uVar6 == 0) {
+      uVar6 = 0;
+      iVar4 = 0;
+    }
+    else {
+      iVar4 = *(int *)(__b_p1 + uVar6);
+      uVar6 = (uint32_t)((iVar4 >> 0x1f) - iVar4) >> 0x1f;
+    }
+  }
+  iVar2 = (int)reinterpret_cast<DefManager *>(*(uint32_t *)(iRam006f8884 + 0x6f8634))->getItemDef(iVar4, uVar6 != 0);
+  iVar4 = iRam006f8888;
+  (*(int32_t *)((char *)this + 0x24)) = iVar2;
+  if (uRam006f888c < (uint32_t)((*(uint32_t *)((char *)this + 0x0)) + (uint32_t)iVar4)) {
+    iVar4 = 0;
+    if ((6 < *(uint16_t *)(__b_p1 - (uintptr_t)(*(int32_t *)__b_p1))) &&
+       (uVar6 = (uint32_t)*(uint16_t *)(__b_p1 - (uintptr_t)(*(int32_t *)__b_p1) + 6), uVar6 != 0)) {
+      iVar9 = (int)*(int16_t *)(__b_p1 + uVar6);
+      iVar4 = 1;
+      if ((-1 < iVar9) &&
+         (((iVar2 == 0) || (iVar9 <= *(int *)(iVar2 + 0x144))) || (iVar4 = 200, iVar9 < 0xc9))) {
+        iVar4 = iVar9;
+      }
+    }
+  }
+  else {
+    iVar4 = 0;
+    if ((6 < *(uint16_t *)(__b_p1 - (uintptr_t)(*(int32_t *)__b_p1))) &&
+       (uVar6 = (uint32_t)*(uint16_t *)(__b_p1 - (uintptr_t)(*(int32_t *)__b_p1) + 6), uVar6 != 0)) {
+      iVar4 = (int)*(int16_t *)(__b_p1 + uVar6);
+    }
+  }
+  this->setNum(iVar4);
+  iVar4 = (int)this->getNum();
+  if ((iVar4 == 0) &&
+     (uRam006f888c < (uint32_t)((*(uint32_t *)((char *)this + 0x0)) + (uint32_t)iRam006f8888))) {
+    this->clear();
+  }
+  else {
+    if ((*(uint16_t *)(__b_p1 - (uintptr_t)(*(int32_t *)__b_p1)) < 9) ||
+       (uVar6 = (uint32_t)*(uint16_t *)(__b_p1 - (uintptr_t)(*(int32_t *)__b_p1) + 8), uVar6 == 0)) {
+      (*(int32_t *)((char *)this + 0x8)) = 0;
+      puVar7 = __b_p1 - (uintptr_t)(*(int32_t *)__b_p1);
+    }
+    else {
+      (*(int32_t *)((char *)this + 0x8)) = (int)*(int16_t *)(__b_p1 + uVar6);
+      puVar7 = __b_p1 - (uintptr_t)(*(int32_t *)__b_p1);
+    }
+    if ((*(uint16_t *)puVar7 < 0xb) ||
+       (piVar8 = (int *)(__b_p1 + (uint32_t)*(uint16_t *)(puVar7 + 10)), *(uint16_t *)(puVar7 + 10) == 0)) {
+      __builtin_trap();
+    }
+    iVar4 = *(int *)((uintptr_t)piVar8 + (uintptr_t)(uint32_t)*piVar8);
+    (*(int32_t *)((char *)this + 0xc)) = iVar4;
+    if (iVar4 < 6) {
+      if (0 < iVar4) {
+        iVar2 = 0;
+        if ((10 < *(uint16_t *)(__b_p1 - (uintptr_t)(*(int32_t *)__b_p1))) &&
+           (uVar6 = (uint32_t)*(uint16_t *)(__b_p1 - (uintptr_t)(*(int32_t *)__b_p1) + 10),
+           piVar8 = (int *)(__b_p1 + uVar6), uVar6 != 0)) {
+          iVar2 = (int)((uintptr_t)piVar8 + (uintptr_t)(uint32_t)*piVar8);
+        }
+        (*(int32_t *)((char *)this + 0x10)) = *(int *)((uintptr_t)iVar2 + 4);
+        if (iVar4 != 1) {
+          iVar2 = 0;
+          if ((10 < *(uint16_t *)(__b_p1 - (uintptr_t)(*(int32_t *)__b_p1))) &&
+             (uVar6 = (uint32_t)*(uint16_t *)(__b_p1 - (uintptr_t)(*(int32_t *)__b_p1) + 10),
+             piVar8 = (int *)(__b_p1 + uVar6), uVar6 != 0)) {
+            iVar2 = (int)((uintptr_t)piVar8 + (uintptr_t)(uint32_t)*piVar8);
+          }
+          (*(int32_t *)((char *)this + 0x14)) = *(int *)((uintptr_t)iVar2 + 8);
+          if (iVar4 != 2) {
+            iVar2 = 0;
+            if ((10 < *(uint16_t *)(__b_p1 - (uintptr_t)(*(int32_t *)__b_p1))) &&
+               (uVar6 = (uint32_t)*(uint16_t *)(__b_p1 - (uintptr_t)(*(int32_t *)__b_p1) + 10),
+               piVar8 = (int *)(__b_p1 + uVar6), uVar6 != 0)) {
+              iVar2 = (int)((uintptr_t)piVar8 + (uintptr_t)(uint32_t)*piVar8);
+            }
+            (*(int32_t *)((char *)this + 0x18)) = *(int *)((uintptr_t)iVar2 + 0xc);
+            if (iVar4 != 3) {
+              iVar2 = 0;
+              if ((10 < *(uint16_t *)(__b_p1 - (uintptr_t)(*(int32_t *)__b_p1))) &&
+                 (uVar6 = (uint32_t)*(uint16_t *)(__b_p1 - (uintptr_t)(*(int32_t *)__b_p1) + 10),
+                 piVar8 = (int *)(__b_p1 + uVar6), uVar6 != 0)) {
+                iVar2 = (int)((uintptr_t)piVar8 + (uintptr_t)(uint32_t)*piVar8);
+              }
+              (*(int32_t *)((char *)this + 0x1c)) = *(int *)((uintptr_t)iVar2 + 0x10);
+              if (iVar4 == 5) {
+                iVar4 = 0;
+                if ((10 < *(uint16_t *)(__b_p1 - (uintptr_t)(*(int32_t *)__b_p1))) &&
+                   (uVar6 = (uint32_t)*(uint16_t *)(__b_p1 - (uintptr_t)(*(int32_t *)__b_p1) + 10),
+                   piVar8 = (int *)(__b_p1 + uVar6), uVar6 != 0)) {
+                  iVar4 = (int)((uintptr_t)piVar8 + (uintptr_t)(uint32_t)*piVar8);
+                }
+                (*(int32_t *)((char *)this + 0x20)) = *(int *)((uintptr_t)iVar4 + 0x14);
+              }
+            }
+          }
+        }
+      }
+    }
+    else {
+      (*(int32_t *)((char *)this + 0xc)) = 0;
+    }
+    iVar4 = 0;
+    if ((0xc < *(uint16_t *)(__b_p1 - (uintptr_t)(*(int32_t *)__b_p1))) &&
+       (uVar6 = (uint32_t)*(uint16_t *)(__b_p1 - (uintptr_t)(*(int32_t *)__b_p1) + 12), uVar6 != 0)) {
+      iVar4 = (int)*(int16_t *)(__b_p1 + uVar6);
+    }
+    (*(int32_t *)((char *)this + 0x28)) = iVar4;
+    puVar7 = __b_p1 - (uintptr_t)(*(int32_t *)__b_p1);
+    if (0xe < *(uint16_t *)puVar7) {
+      piVar8 = (int *)(__b_p1 + (uint32_t)*(uint16_t *)(puVar7 + 14));
+      if ((*(uint16_t *)(puVar7 + 14) != 0) &&
+         (iVar4 = (int)((uintptr_t)piVar8 + (uintptr_t)(uint32_t)*piVar8), iVar4 != 0)) {
+        iVar4 = iVar4 + 4;
+        uVar3 = stub_stub_func_0x00642430(iVar4);
+        stub_stub_func_0x00a37b14(((uintptr_t)this) + 0x34, iVar4, uVar3);
+        puVar7 = __b_p1 - (uintptr_t)(*(int32_t *)__b_p1);
+      }
+      if ((0x10 < *(uint16_t *)puVar7) &&
+         (__b_p1 = __b_p1 + (uint32_t)*(uint16_t *)(puVar7 + 16), *(uint16_t *)(puVar7 + 16) != 0) &&
+         (iVar4 = (int)(__b_p1 + (uintptr_t)(uint32_t)(*(int32_t *)__b_p1)), iVar4 != 0)) {
+        iVar4 = iVar4 + 4;
+        uVar3 = stub_stub_func_0x00642430(iVar4);
+        stub_stub_func_0x00a37b14(((uintptr_t)this) + 0x38, iVar4, uVar3);
+      }
+    }
+  }
+  return;
 }
 
 // ---- load @ 006f8890
@@ -469,8 +618,66 @@ bool BackPackGrid::needSrcItemId()
 }
 
 // ---- onEnchantChange @ 006f8188
-void BackPackGrid::onEnchantChange(int)
+void BackPackGrid::onEnchantChange(int n1)
 {
+  uint32_t *puSlot;
+  uint32_t *puTable;
+  uint32_t *puCur;
+  uint32_t *puNext;
+  uint32_t *puBucket;
+  uint64_t uDiv;
+  uint32_t uRem;
+  int iVar3;
+  int iVar4;
+  int iVar6;
+
+  if ((*(int32_t *)((char *)this + 0x24)) == 0) {
+    return;
+  }
+  puSlot = *(uint32_t **)(iRam006f8244 + 0x6f81a4);
+  puTable = (uint32_t *)(uintptr_t)reinterpret_cast<DefManager *>(*puSlot)->getToolTable();
+  iVar6 = **(int **)((char *)this + 0x24);
+  if (puTable[3] == 0) {
+    return;
+  }
+  iVar3 = (int)puTable[1];
+  uDiv = ui01_uidivmod((uint32_t)iVar6, (uint32_t)iVar3);
+  uRem = (uint32_t)(uDiv >> 32);
+  puBucket = (uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)puTable[0] + uRem * 4));
+  if (puBucket == (uint32_t *)0x0) {
+    return;
+  }
+  puCur = (uint32_t *)(uintptr_t)(*puBucket);
+  iVar4 = *(int *)((uintptr_t)puCur + 4);
+  while (iVar6 != iVar4) {
+    puNext = (uint32_t *)(uintptr_t)(*puCur);
+    if (puNext == (uint32_t *)0x0) {
+      return;
+    }
+    iVar4 = *(int *)((uintptr_t)puNext + 4);
+    uDiv = ui01_uidivmod((uint32_t)iVar4, (uint32_t)iVar3);
+    if (uRem != (uint32_t)(uDiv >> 32)) {
+      return;
+    }
+    puCur = puNext;
+  }
+  if (puCur == (uint32_t *)0x0) {
+    return;
+  }
+  iVar3 = (int)this->getDurationEnchant();
+  iVar4 = *(int *)((uintptr_t)puCur + 0x6c);
+  iVar3 = stub_stub_func_0x00a37b20(iVar4 * (iVar3 - n1), 100);
+  (*(int32_t *)((char *)this + 0x8)) = iVar3 + (*(int32_t *)((char *)this + 0x8));
+  iVar3 = this->getMaxDuration();
+  iVar4 = (*(int32_t *)((char *)this + 0x8));
+  if (iVar4 < 1) {
+    iVar3 = 1;
+  }
+  else if (iVar3 > iVar4) {
+    iVar3 = iVar4;
+  }
+  (*(int32_t *)((char *)this + 0x8)) = iVar3;
+  return;
 }
 
 // ---- removeEnchant @ 006f8398

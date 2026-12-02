@@ -46,53 +46,48 @@ static const char* const kMacroSelfPower = "g_SelfPower";
 static const char* const kMacroDoubleSide = "DOUBLE_SIDE";
 static const char* const kMacroSelfIllumTex = "USE_SELFILLUM_TEX";
 
-// 原库 4 个构造函数开头逐字节写的那组初值(0x00e740c0..0x00e741ac).
-static void initDefaults(Ogre::Material& m)
-{
-  m.mName = Ogre::FixedString();
-  m.mTemplateName = Ogre::FixedString();
-  m.mTechName = Ogre::FixedString();
-  m.mTemplate = 0;
-  m.mTransparent = 0;
-  m.mUnk141 = 0;
-  m.mUnk142 = 0;
-  m._pad_0143 = 0;
-  m.mParams.clear();
-  m.mBlendMode.mColorMask = 0x0f;
-  m.mBlendMode.mSrcFactor = 1;
-  m.mBlendMode.mDstFactor = 0;
-  m.mBlendMode.mAlphaBlend = 0;
-  m.mBlendMode.mAlphaSrc = 1;
-  m.mBlendMode.mAlphaDst = 0;
-  m.mBlendMode.mModeType = 0;
-  m.mBlendMode.mBlendOp = 7;
-  m.mCullMode = 2;
-  m.mDepthBias = 0;
-  m.mUnk168 = 0;
-  m.mZWrite = 1;
-  m.mZFunc = 2;
-  m.mZTest = 1;
-  m.mState170[0] = 0;
-  m.mState170[1] = 0xff;
-  m.mState170[2] = 0xff;
-  m.mState170[3] = 8;
-  m.mState170[4] = 0;
-  m.mState170[5] = 0;
-  m.mState170[6] = 0;
-  m.mState170[7] = 8;
-  m.mState170[8] = 0;
-  m.mState170[9] = 0;
-  m.mState170[10] = 0;
-  m.mState170[11] = 0;
-}
-
 // ---- Material_3 @ 00e740c0 (默认构造)
 Material::Material()
 {
   mRefCount = 1;
   mFlag0c = 1;
   mCollectionArg = 0;
-  initDefaults(*this);
+  // 原库 4 个构造函数各自在函数体内逐字节写这组初值(0x00e740c0..0x00e741ac),
+  // 不是调用公共函数; 这里按反汇编展开在同一函数体内.
+  mName = Ogre::FixedString();
+  mTemplateName = Ogre::FixedString();
+  mTechName = Ogre::FixedString();
+  mTemplate = 0;
+  mTransparent = 0;
+  mUnk141 = 0;
+  mUnk142 = 0;
+  mParams.clear();
+  mBlendMode.mColorMask = 0x0f;
+  mBlendMode.mSrcFactor = 1;
+  mBlendMode.mDstFactor = 0;
+  mBlendMode.mAlphaBlend = 0;
+  mBlendMode.mAlphaSrc = 1;
+  mBlendMode.mAlphaDst = 0;
+  mBlendMode.mModeType = 0;
+  mBlendMode.mBlendOp = 7;
+  mCullMode = 2;
+  mDepthBias = 0;
+  mUnk168 = 0;
+  mZWrite = 1;
+  mZFunc = 2;
+  mZTest = 1;
+  mState170[0] = 0;
+  mState170[1] = 0xff;
+  mState170[2] = 0xff;
+  mState170[3] = 8;
+  mState170[4] = 0;
+  mState170[5] = 0;
+  mState170[6] = 0;
+  mState170[7] = 8;
+  mState170[8] = 0;
+  mState170[9] = 0;
+  mState170[10] = 0;
+  mState170[11] = 0;
 }
 
 // ---- Material_4 @ 00e750d0 (拷贝构造)
@@ -101,7 +96,42 @@ Material::Material(Ogre::Material& rhs)
   mRefCount = 1;
   mFlag0c = 1;
   mCollectionArg = 0;
-  initDefaults(*this);
+  // 原库 4 个构造函数各自在函数体内逐字节写这组初值(0x00e740c0..0x00e741ac),
+  // 不是调用公共函数; 这里按反汇编展开在同一函数体内.
+  mName = Ogre::FixedString();
+  mTemplateName = Ogre::FixedString();
+  mTechName = Ogre::FixedString();
+  mTemplate = 0;
+  mTransparent = 0;
+  mUnk141 = 0;
+  mUnk142 = 0;
+  mParams.clear();
+  mBlendMode.mColorMask = 0x0f;
+  mBlendMode.mSrcFactor = 1;
+  mBlendMode.mDstFactor = 0;
+  mBlendMode.mAlphaBlend = 0;
+  mBlendMode.mAlphaSrc = 1;
+  mBlendMode.mAlphaDst = 0;
+  mBlendMode.mModeType = 0;
+  mBlendMode.mBlendOp = 7;
+  mCullMode = 2;
+  mDepthBias = 0;
+  mUnk168 = 0;
+  mZWrite = 1;
+  mZFunc = 2;
+  mZTest = 1;
+  mState170[0] = 0;
+  mState170[1] = 0xff;
+  mState170[2] = 0xff;
+  mState170[3] = 8;
+  mState170[4] = 0;
+  mState170[5] = 0;
+  mState170[6] = 0;
+  mState170[7] = 8;
+  mState170[8] = 0;
+  mState170[9] = 0;
+  mState170[10] = 0;
+  mState170[11] = 0;
   mTemplate = rhs.mTemplate;
   mTransparent = rhs.mTransparent;
   mBlendMode = rhs.mBlendMode;
@@ -132,7 +162,42 @@ Material::Material(Ogre::FixedString const& templateName, char const* techName)
   mRefCount = 1;
   mFlag0c = 1;
   mCollectionArg = 0;
-  initDefaults(*this);
+  // 原库 4 个构造函数各自在函数体内逐字节写这组初值(0x00e740c0..0x00e741ac),
+  // 不是调用公共函数; 这里按反汇编展开在同一函数体内.
+  mName = Ogre::FixedString();
+  mTemplateName = Ogre::FixedString();
+  mTechName = Ogre::FixedString();
+  mTemplate = 0;
+  mTransparent = 0;
+  mUnk141 = 0;
+  mUnk142 = 0;
+  mParams.clear();
+  mBlendMode.mColorMask = 0x0f;
+  mBlendMode.mSrcFactor = 1;
+  mBlendMode.mDstFactor = 0;
+  mBlendMode.mAlphaBlend = 0;
+  mBlendMode.mAlphaSrc = 1;
+  mBlendMode.mAlphaDst = 0;
+  mBlendMode.mModeType = 0;
+  mBlendMode.mBlendOp = 7;
+  mCullMode = 2;
+  mDepthBias = 0;
+  mUnk168 = 0;
+  mZWrite = 1;
+  mZFunc = 2;
+  mZTest = 1;
+  mState170[0] = 0;
+  mState170[1] = 0xff;
+  mState170[2] = 0xff;
+  mState170[3] = 8;
+  mState170[4] = 0;
+  mState170[5] = 0;
+  mState170[6] = 0;
+  mState170[7] = 8;
+  mState170[8] = 0;
+  mState170[9] = 0;
+  mState170[10] = 0;
+  mState170[11] = 0;
   mTemplate = (Ogre::MaterialTemplateObj*)(uintptr_t)Ogre::MaterialManager::instance()->getMtlTemplate(templateName);
   if (mTemplate == 0) {
     Ogre::LogMessage("Material not found template_name:%s,techName:%s", templateName.c_str(), techName);
@@ -165,7 +230,42 @@ Material::Material(Ogre::FixedString const& templateName, int techIndex)
   mRefCount = 1;
   mFlag0c = 1;
   mCollectionArg = 0;
-  initDefaults(*this);
+  // 原库 4 个构造函数各自在函数体内逐字节写这组初值(0x00e740c0..0x00e741ac),
+  // 不是调用公共函数; 这里按反汇编展开在同一函数体内.
+  mName = Ogre::FixedString();
+  mTemplateName = Ogre::FixedString();
+  mTechName = Ogre::FixedString();
+  mTemplate = 0;
+  mTransparent = 0;
+  mUnk141 = 0;
+  mUnk142 = 0;
+  mParams.clear();
+  mBlendMode.mColorMask = 0x0f;
+  mBlendMode.mSrcFactor = 1;
+  mBlendMode.mDstFactor = 0;
+  mBlendMode.mAlphaBlend = 0;
+  mBlendMode.mAlphaSrc = 1;
+  mBlendMode.mAlphaDst = 0;
+  mBlendMode.mModeType = 0;
+  mBlendMode.mBlendOp = 7;
+  mCullMode = 2;
+  mDepthBias = 0;
+  mUnk168 = 0;
+  mZWrite = 1;
+  mZFunc = 2;
+  mZTest = 1;
+  mState170[0] = 0;
+  mState170[1] = 0xff;
+  mState170[2] = 0xff;
+  mState170[3] = 8;
+  mState170[4] = 0;
+  mState170[5] = 0;
+  mState170[6] = 0;
+  mState170[7] = 8;
+  mState170[8] = 0;
+  mState170[9] = 0;
+  mState170[10] = 0;
+  mState170[11] = 0;
   mTemplate = (Ogre::MaterialTemplateObj*)(uintptr_t)Ogre::MaterialManager::instance()->getMtlTemplate(templateName);
   if (mTemplate == 0) {
     Ogre::LogMessage("Material not found template_name:%s,techName:%s", templateName.c_str(), (char const*)0);

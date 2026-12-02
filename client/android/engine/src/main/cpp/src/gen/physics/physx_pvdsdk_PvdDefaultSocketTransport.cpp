@@ -2,6 +2,9 @@
 // class: physx::pvdsdk::PvdDefaultSocketTransport
 #include "gen/physics/physx_pvdsdk_PvdDefaultSocketTransport.h"
 
+#include "gen/th_abi.h"
+#include "gen/physics/physx_ptr_slot.h"
+
 physx::pvdsdk::PvdDefaultSocketTransport::PvdDefaultSocketTransport()
 {
 }
@@ -23,9 +26,12 @@ void physx::pvdsdk::PvdDefaultSocketTransport::disconnect()
 {
 }
 
+// ---- isConnected @ 0x0160f414
+// 套接字对象指针在 +0x08, 连接标志在其 +0x12
 undefined1 physx::pvdsdk::PvdDefaultSocketTransport::isConnected()
 {
-  return (undefined1)0;
+  const unsigned char* s = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
+  return *reinterpret_cast<const undefined1*>(s + 0x12);
 }
 
 char physx::pvdsdk::PvdDefaultSocketTransport::write(unsigned char const*, unsigned int)
@@ -46,9 +52,11 @@ void physx::pvdsdk::PvdDefaultSocketTransport::flush()
 {
 }
 
+// ---- getWrittenDataSize @ 0x0160f3dc
+// 已写字节计数 +0x20 (64 位)
 undefined8 physx::pvdsdk::PvdDefaultSocketTransport::getWrittenDataSize()
 {
-  return (undefined8)0;
+  return *thAt<0x20, undefined8>(this);
 }
 
 void physx::pvdsdk::PvdDefaultSocketTransport::release()

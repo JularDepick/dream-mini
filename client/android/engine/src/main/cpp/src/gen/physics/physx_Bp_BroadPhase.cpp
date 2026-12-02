@@ -45,8 +45,11 @@ undefined4 physx::Bp::BroadPhase::getOutOfBoundsObjects()
   return (undefined4)0;
 }
 
+// ---- singleThreadedUpdate @ 0x0130fdf0
+// 原库体为单条 bx lr, 无读写无调用
 void physx::Bp::BroadPhase::singleThreadedUpdate(physx::PxcScratchAllocator*, physx::Bp::BroadPhaseUpdateData const&)
 {
+  return;
 }
 
 void physx::Bp::BroadPhase::create(physx::PxBroadPhaseType::Enum, unsigned int, unsigned int, unsigned int, unsigned int, unsigned long long)

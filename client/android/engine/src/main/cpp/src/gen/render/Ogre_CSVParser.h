@@ -85,9 +85,9 @@ public:
 
 private:
   char* bufferPtr() const;          // 0x0c 槽解引用(侧表优先)
-  char** cellsPtr() const;          // 0x10 槽解引用
+  char** cellsPtr(unsigned int slot) const;  // 0x10 槽解引用(槽值由调用方传入, 与原库内联读法一致)
   TableLine* linesPtr() const;      // 0x14 槽解引用
-  char* cellEntry(unsigned int index) const;  // 单元格槽内第 index 个 char* 解引用
+  char* cellEntry(char** cells, unsigned int index) const;  // 单元格槽内第 index 个 char* 解引用
 };
 
 }

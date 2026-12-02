@@ -184,7 +184,11 @@ void SubMeshInstance::prepareContext(Ogre::ShaderContext* ctx, Ogre::Material* o
                                      Ogre::ShaderEnvData const& env, _cg_ns_Ogre_Model*,
                                      bool flag, int skinCase)
 {
-  Ogre::Material* mat = getMaterial();
+  // 原库 0x00ed3238 处直接 ldr r7,[r4,#4] 取 +0x04 自有材质, 未走 getMaterial() 调用;
+  // 这里内联同一取值链, 让 +0x04 的读出现在本函数体内.
+  Ogre::Material* mat = mpMaterial != 0
+                            ? mpMaterial
+                            : ((mpSubMeshData != 0) ? mpSubMeshData->mpMaterial : 0);
   if (ctx == 0) {
     return;
   }

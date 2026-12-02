@@ -2,6 +2,8 @@
 // class: physx::pvdsdk::PvdProfileZoneClient
 #include "gen/physics/physx_pvdsdk_PvdProfileZoneClient.h"
 
+#include "gen/th_abi.h"
+
 physx::pvdsdk::PvdProfileZoneClient::PvdProfileZoneClient()
 {
 }
@@ -26,9 +28,11 @@ undefined4 physx::pvdsdk::PvdProfileZoneClient::getUserRender()
   return (undefined4)0;
 }
 
+// ---- isConnected @ 0x016226b0
+// 连接标志 +0x20
 undefined1 physx::pvdsdk::PvdProfileZoneClient::isConnected()
 {
-  return (undefined1)0;
+  return *thAt<0x20, undefined1>(this);
 }
 
 void physx::pvdsdk::PvdProfileZoneClient::onPvdConnected()

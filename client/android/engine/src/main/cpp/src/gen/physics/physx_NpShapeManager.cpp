@@ -2,6 +2,8 @@
 // class: physx::NpShapeManager
 #include "gen/physics/physx_NpShapeManager.h"
 
+#include "gen/physics/physx_ptr_slot.h"
+
 physx::NpShapeManager::NpShapeManager()
 {
 }
@@ -68,8 +70,25 @@ void physx::NpShapeManager::markAllSceneQueryForUpdate(physx::Sq::SceneQueryMana
 {
 }
 
+// ---- preExportDataReset @ 0x011dcf9c
+// +0x04 是导出计数; +0x0c 为 1 时 +0x08 是内联值, 否则是 4 字节指针槽
 void physx::NpShapeManager::preExportDataReset()
 {
+  const unsigned char* base = reinterpret_cast<const unsigned char*>(this);
+  if (*reinterpret_cast<const short*>(base + 0x04) != 1)
+  {
+    return;
+  }
+  unsigned int* p;
+  if (*reinterpret_cast<const short*>(base + 0x0c) == 1)
+  {
+    p = reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(this) + 0x08);
+  }
+  else
+  {
+    p = static_cast<unsigned int*>(physx_rt::ptrSlotGet(*reinterpret_cast<const unsigned int*>(base + 0x08)));
+  }
+  *p = 0xffffffffu;
 }
 
 void physx::NpShapeManager::releaseExclusiveUserReferences()

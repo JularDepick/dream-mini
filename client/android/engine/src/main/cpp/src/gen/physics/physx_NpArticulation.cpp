@@ -2,6 +2,9 @@
 // class: physx::NpArticulation
 #include "gen/physics/physx_NpArticulation.h"
 
+#include "gen/th_abi.h"
+#include "gen/physics/physx_ptr_slot.h"
+
 physx::NpArticulation::NpArticulation()
 {
 }
@@ -135,36 +138,64 @@ void physx::NpArticulation::setMaxProjectionIterations(unsigned int)
 {
 }
 
+// ---- getMaxProjectionIterations @ 0x012c3ac4
+// +0x10 脏位 0x04 表示投影迭代次数已下发到 core; 未下发时读本地缓存 +0x24
 undefined4 physx::NpArticulation::getMaxProjectionIterations()
 {
-  return (undefined4)0;
+  if ((*thAt<0x10, unsigned int>(this) & 4u) == 0)
+  {
+    return *thAt<0x24, undefined4>(this);
+  }
+  const unsigned char* core = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(*thAt<0x14, unsigned int>(this)));
+  return *reinterpret_cast<const undefined4*>(core + 0x08);
 }
 
 void physx::NpArticulation::setSeparationTolerance(float)
 {
 }
 
+// ---- getSeparationTolerance @ 0x012c3adc
+// 脏位 0x08 对应分离容差
 undefined4 physx::NpArticulation::getSeparationTolerance()
 {
-  return (undefined4)0;
+  if ((*thAt<0x10, unsigned int>(this) & 8u) == 0)
+  {
+    return *thAt<0x2c, undefined4>(this);
+  }
+  const unsigned char* core = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(*thAt<0x14, unsigned int>(this)));
+  return *reinterpret_cast<const undefined4*>(core + 0x0c);
 }
 
 void physx::NpArticulation::setInternalDriveIterations(unsigned int)
 {
 }
 
+// ---- getInternalDriveIterations @ 0x012c3a94
+// 脏位 0x01 对应内部驱动迭代次数
 undefined4 physx::NpArticulation::getInternalDriveIterations()
 {
-  return (undefined4)0;
+  if ((*thAt<0x10, unsigned int>(this) & 1u) == 0)
+  {
+    return *thAt<0x1c, undefined4>(this);
+  }
+  const unsigned char* core = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(*thAt<0x14, unsigned int>(this)));
+  return *reinterpret_cast<const undefined4*>(core);
 }
 
 void physx::NpArticulation::setExternalDriveIterations(unsigned int)
 {
 }
 
+// ---- getExternalDriveIterations @ 0x012c3aac
+// 脏位 0x02 对应外部驱动迭代次数
 undefined4 physx::NpArticulation::getExternalDriveIterations()
 {
-  return (undefined4)0;
+  if ((*thAt<0x10, unsigned int>(this) & 2u) == 0)
+  {
+    return *thAt<0x20, undefined4>(this);
+  }
+  const unsigned char* core = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(*thAt<0x14, unsigned int>(this)));
+  return *reinterpret_cast<const undefined4*>(core + 0x04);
 }
 
 void physx::NpArticulation::createDriveCache(float, unsigned int)

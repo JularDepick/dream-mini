@@ -116,13 +116,13 @@ char* CSVParser::bufferPtr() const
   return widen(mBufferSlot);
 }
 
-char** CSVParser::cellsPtr() const
+char** CSVParser::cellsPtr(unsigned int slot) const
 {
   CsvSlotEntry* e = csv_slot_for(this);
   if (e != 0 && e->cells != 0) {
     return e->cells;
   }
-  return (char**)widen(mCellsSlot);
+  return (char**)widen(slot);
 }
 
 CSVParser::TableLine* CSVParser::linesPtr() const
@@ -134,9 +134,8 @@ CSVParser::TableLine* CSVParser::linesPtr() const
   return (CSVParser::TableLine*)widen(mLinesSlot);
 }
 
-char* CSVParser::cellEntry(unsigned int index) const
+char* CSVParser::cellEntry(char** cells, unsigned int index) const
 {
-  char** cells = cellsPtr();
   if (cells == 0) {
     return 0;
   }
@@ -155,7 +154,7 @@ void CSVParser::Clear()
     delete[] bufferPtr();
     mBufferSlot = 0;
     if (mCellsSlot != 0) {
-      delete[] cellsPtr();
+      delete[] cellsPtr(mCellsSlot);
     }
     mCellsSlot = 0;
     if (mLinesSlot != 0) {
@@ -239,7 +238,7 @@ bool CSVParser::ParseTextTable()
           }
           if (mCellsSlot != 0) {
             *write = '\0';
-            ((unsigned int*)(void*)cellsPtr())[(unsigned int)(mColCount * row + col)] =
+            ((unsigned int*)(void*)cellsPtr(mCellsSlot))[(unsigned int)(mColCount * row + col)] =
                 (unsigned int)(uintptr_t)token;
           }
           if (mColCount < col + 1) {
@@ -256,7 +255,7 @@ bool CSVParser::ParseTextTable()
         // 分隔符(引号外): 收尾当前单元格; 原库此分支写 bVar1(恒 false), 等价 '\0'
         if (mCellsSlot != 0) {
           *write = '\0';
-          ((unsigned int*)(void*)cellsPtr())[(unsigned int)(mColCount * row + col)] =
+          ((unsigned int*)(void*)cellsPtr(mCellsSlot))[(unsigned int)(mColCount * row + col)] =
           (unsigned int)(uintptr_t)token;
         }
         if (mColCount < col + 1) {
@@ -278,7 +277,7 @@ bool CSVParser::ParseTextTable()
   if (token != next) {
     if (mCellsSlot != 0) {
       *write = '\0';
-      ((unsigned int*)(void*)cellsPtr())[(unsigned int)(mColCount * row + col)] =
+      ((unsigned int*)(void*)cellsPtr(mCellsSlot))[(unsigned int)(mColCount * row + col)] =
           (unsigned int)(uintptr_t)token;
     }
     if (mColCount < col + 1) {
@@ -346,14 +345,14 @@ bool CSVParser::FindPosByString(const char* name, int& row, int& col)
   const int rows = mRowCount;
   if (0 < rows) {
     const int cols = mColCount;
-    char** cells = cellsPtr();
+    char** cells = cellsPtr(mCellsSlot);
     int r = 0;
     // 原库: 行基址按 cols*4 步进, 行内列指针单独 ++, 这里按 行主序索引直读
     do {
       if (0 < cols) {
         int c = 0;
         do {
-          char* cell = cellEntry((unsigned int)(r * cols + c));
+          char* cell = cellEntry(cells, (unsigned int)(r * cols + c));
           if (cell != 0 && strcmp(cell, name) == 0) {
             row = r;
             col = c;
@@ -397,11 +396,11 @@ CSVParser::TableLine* CSVParser::operator[](const char* name) const
   const int rows = mRowCount;
   if (0 < rows) {
     const int cols = mColCount;
-    char** cells = cellsPtr();
+    char** cells = cellsPtr(mCellsSlot);
     TableLine* lines = linesPtr();
     unsigned int slot = (unsigned int)mKeyCol * 4;
     for (int i = 0; i != rows; i++, slot += (unsigned int)cols * 4) {
-      char* cell = cellEntry(slot / 4);
+      char* cell = cellEntry(cells, slot / 4);
       if (cell != 0 && strcmp(cell, name) == 0) {
         // 原库返回行表基址 + 行号*8(行对象步长 8 字节)
         return const_cast<TableLine*>(
@@ -417,11 +416,11 @@ bool CSVParser::HasColumn(const char* name) const
 {
   const int cols = mColCount;
   if (0 < cols) {
-    char** cells = cellsPtr();
+    char** cells = cellsPtr(mCellsSlot);
     // 原库从 表头行号*列数 那一格起连扫 cols 个单元格(表头行)
     unsigned int slot = (unsigned int)(cols * mHeaderRow);
     for (int i = 0; i != cols; i++, slot++) {
-      char* cell = cellEntry(slot);
+      char* cell = cellEntry(cells, slot);
       if (cell != 0 && strcmp(cell, name) == 0) {
         return true;
       }
@@ -442,12 +441,12 @@ int CSVParser::GetString(int row, const char* name) const
   if (cols < 1) {
     return (int)(uintptr_t)kEmptyString;
   }
-  char** cells = cellsPtr();
+  char** cells = cellsPtr(mCellsSlot);
   unsigned int slot = (unsigned int)(cols * mHeaderRow);
   for (int col = 0; col != cols; col++, slot++) {
-    char* header = cellEntry(slot);
+    char* header = cellEntry(cells, slot);
     if (header != 0 && strcmp(header, name) == 0) {
-      char* cell = cellEntry((unsigned int)(cols * row + col));
+      char* cell = cellEntry(cells, (unsigned int)(cols * row + col));
       if (cell == 0) {
         return (int)(uintptr_t)kEmptyString;
       }
@@ -471,7 +470,8 @@ int CSVParser::GetString(int row, int col) const
       col >= mColCount) {
     return 0;
   }
-  char* cell = cellEntry((unsigned int)(mColCount * row + col));
+  char** cells = cellsPtr(mCellsSlot);
+  char* cell = cellEntry(cells, (unsigned int)(mColCount * row + col));
   if (cell == 0) {
     return 0;
   }
@@ -484,7 +484,8 @@ int CSVParser::GetString(int row, int col) const
 // 统一形态: 单元格存在则窄化写入出参(窄返回显式掩码), 返回存在性.
 bool CSVParser::Char(unsigned int row, unsigned int col, char& out) const
 {
-  char* cell = cellEntry((unsigned int)(mColCount * row + col));
+  char** cells = cellsPtr(mCellsSlot);
+  char* cell = cellEntry(cells, (unsigned int)(mColCount * row + col));
   bool ok = cell != 0;
   if (ok) {
     out = (char)atoi(cell);
@@ -496,7 +497,8 @@ bool CSVParser::Char(unsigned int row, unsigned int col, char& out) const
 bool CSVParser::Byte(unsigned int row, unsigned int col, unsigned char& out) const
 {
 
-  char* cell = cellEntry((unsigned int)(mColCount * row + col));
+  char** cells = cellsPtr(mCellsSlot);
+  char* cell = cellEntry(cells, (unsigned int)(mColCount * row + col));
   bool ok = cell != 0;
   if (ok) {
     out = (unsigned char)(atoi(cell) & 0xff);
@@ -508,7 +510,8 @@ bool CSVParser::Byte(unsigned int row, unsigned int col, unsigned char& out) con
 bool CSVParser::Short(unsigned int row, unsigned int col, short& out) const
 {
 
-  char* cell = cellEntry((unsigned int)(mColCount * row + col));
+  char** cells = cellsPtr(mCellsSlot);
+  char* cell = cellEntry(cells, (unsigned int)(mColCount * row + col));
   bool ok = cell != 0;
   if (ok) {
     out = (short)(atoi(cell) & 0xffff);
@@ -520,7 +523,8 @@ bool CSVParser::Short(unsigned int row, unsigned int col, short& out) const
 bool CSVParser::Word(unsigned int row, unsigned int col, unsigned short& out) const
 {
 
-  char* cell = cellEntry((unsigned int)(mColCount * row + col));
+  char** cells = cellsPtr(mCellsSlot);
+  char* cell = cellEntry(cells, (unsigned int)(mColCount * row + col));
   bool ok = cell != 0;
   if (ok) {
     out = (unsigned short)(atoi(cell) & 0xffff);
@@ -532,7 +536,8 @@ bool CSVParser::Word(unsigned int row, unsigned int col, unsigned short& out) co
 bool CSVParser::Int(unsigned int row, unsigned int col, int& out) const
 {
 
-  char* cell = cellEntry((unsigned int)(mColCount * row + col));
+  char** cells = cellsPtr(mCellsSlot);
+  char* cell = cellEntry(cells, (unsigned int)(mColCount * row + col));
   bool ok = cell != 0;
   if (ok) {
     out = atoi(cell);
@@ -544,7 +549,8 @@ bool CSVParser::Int(unsigned int row, unsigned int col, int& out) const
 bool CSVParser::UInt(unsigned int row, unsigned int col, unsigned int& out) const
 {
 
-  char* cell = cellEntry((unsigned int)(mColCount * row + col));
+  char** cells = cellsPtr(mCellsSlot);
+  char* cell = cellEntry(cells, (unsigned int)(mColCount * row + col));
   bool ok = cell != 0;
   if (ok) {
     out = (unsigned int)atoi(cell);
@@ -556,7 +562,8 @@ bool CSVParser::UInt(unsigned int row, unsigned int col, unsigned int& out) cons
 bool CSVParser::Long(unsigned int row, unsigned int col, long& out) const
 {
 
-  char* cell = cellEntry((unsigned int)(mColCount * row + col));
+  char** cells = cellsPtr(mCellsSlot);
+  char* cell = cellEntry(cells, (unsigned int)(mColCount * row + col));
   bool ok = cell != 0;
   if (ok) {
     out = (long)strtol(cell, 0, 10);
@@ -568,7 +575,8 @@ bool CSVParser::Long(unsigned int row, unsigned int col, long& out) const
 bool CSVParser::DWord(unsigned int row, unsigned int col, unsigned long& out) const
 {
 
-  char* cell = cellEntry((unsigned int)(mColCount * row + col));
+  char** cells = cellsPtr(mCellsSlot);
+  char* cell = cellEntry(cells, (unsigned int)(mColCount * row + col));
   bool ok = cell != 0;
   if (ok) {
     out = (unsigned long)strtol(cell, 0, 10);
@@ -580,7 +588,8 @@ bool CSVParser::DWord(unsigned int row, unsigned int col, unsigned long& out) co
 bool CSVParser::Float(unsigned int row, unsigned int col, float& out) const
 {
 
-  char* cell = cellEntry((unsigned int)(mColCount * row + col));
+  char** cells = cellsPtr(mCellsSlot);
+  char* cell = cellEntry(cells, (unsigned int)(mColCount * row + col));
   bool ok = cell != 0;
   if (ok) {
     out = (float)strtod(cell, 0);
@@ -592,7 +601,8 @@ bool CSVParser::Float(unsigned int row, unsigned int col, float& out) const
 bool CSVParser::Double(unsigned int row, unsigned int col, double& out) const
 {
 
-  char* cell = cellEntry((unsigned int)(mColCount * row + col));
+  char** cells = cellsPtr(mCellsSlot);
+  char* cell = cellEntry(cells, (unsigned int)(mColCount * row + col));
   bool ok = cell != 0;
   if (ok) {
     out = strtod(cell, 0);

@@ -2,6 +2,9 @@
 // class: physx::Ext::D6Joint
 #include "gen/physics/physx_Ext_D6Joint.h"
 
+#include "gen/physics/physx_ptr_slot.h"
+#include "gen/th_abi.h"
+
 physx::Ext::D6Joint::D6Joint()
 {
 }
@@ -133,8 +136,13 @@ void physx::Ext::D6Joint::setMotion(physx::PxD6Axis::Enum, physx::PxD6Motion::En
 {
 }
 
-undefined4 physx::Ext::D6Joint::getMotion(physx::PxD6Axis::Enum)
+// ---- getMotion @ 0x0140f008
+// 驱动表基址 +0x50, 每轴 4 字节, 轴 0 落在 +0x50
+undefined4 physx::Ext::D6Joint::getMotion(physx::PxD6Axis::Enum axis)
 {
+  const unsigned char* jd = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(*thAt<0x50, unsigned int>(this)));
+  const unsigned int a = static_cast<unsigned int>(axis);
+  return *reinterpret_cast<const undefined4*>(jd + (a + 0x14u) * 4u);
   return (undefined4)0;
 }
 
@@ -219,18 +227,24 @@ void physx::Ext::D6Joint::setProjectionLinearTolerance(float)
 {
 }
 
+// ---- getProjectionLinearTolerance @ 0x0140f51c
+// D6 线性容差槽 +0x1d4
 undefined4 physx::Ext::D6Joint::getProjectionLinearTolerance()
 {
-  return (undefined4)0;
+  const unsigned char* jd = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(*thAt<0x50, unsigned int>(this)));
+  return *reinterpret_cast<const undefined4*>(jd + 0x1d4);
 }
 
 void physx::Ext::D6Joint::setProjectionAngularTolerance(float)
 {
 }
 
+// ---- getProjectionAngularTolerance @ 0x0140f4f4
+// D6 角容差槽 +0x1d8
 undefined4 physx::Ext::D6Joint::getProjectionAngularTolerance()
 {
-  return (undefined4)0;
+  const unsigned char* jd = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(*thAt<0x50, unsigned int>(this)));
+  return *reinterpret_cast<const undefined4*>(jd + 0x1d8);
 }
 
 void physx::Ext::D6Joint::Joint_vt55()

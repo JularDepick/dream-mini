@@ -14,9 +14,11 @@ void physx::Dy::PxvArticulationDriveCache::getImpulseResponse(physx::Dy::FsData 
 {
 }
 
+// ---- getLinkCount @ 0x011ff4f0
+// 非多态类, 无 vptr; 链接数在 +0x04 (u16)
 undefined2 physx::Dy::PxvArticulationDriveCache::getLinkCount(physx::Dy::FsData const&)
 {
-  return (undefined2)0;
+  return *reinterpret_cast<const undefined2*>(reinterpret_cast<const unsigned char*>(this) + 0x04);
 }
 
 void physx::Dy::PxvArticulationDriveCache::initialize(physx::Dy::FsData&, unsigned short, physx::Dy::ArticulationLink const*, float, unsigned int, char*, unsigned int)

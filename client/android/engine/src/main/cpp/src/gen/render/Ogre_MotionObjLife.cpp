@@ -16,9 +16,10 @@ namespace {
 // 原库 OnRestart 用的常量 0x3c83126f(约 1/60).
 const float kBeginEpsilon = 0.016f;
 
-inline Ogre::ObjectMotion* owner_of(Ogre::MotionObjLife* life)
+// 槽值由调用方传入: 原库每个成员函数各自 ldr [r0,#4] 再解引用, 没有共享的取指针函数.
+inline Ogre::ObjectMotion* owner_of(Ogre::MotionObjLife* life, unsigned int slot)
 {
-  return RenderSlot::Ptr<Ogre::ObjectMotion>(life, 0x04, life->mOwnerSlot);
+  return RenderSlot::Ptr<Ogre::ObjectMotion>(life, 0x04, slot);
 }
 
 }  // namespace
@@ -47,7 +48,7 @@ void MotionObjLife::OnPlay(Ogre::Entity* entity)
   {
     return;
   }
-  Ogre::ObjectMotion* owner = owner_of(this);
+  Ogre::ObjectMotion* owner = owner_of(this, mOwnerSlot);
   if (owner == 0)
   {
     return;
@@ -64,7 +65,7 @@ void MotionObjLife::OnPlay(Ogre::Entity* entity)
 void MotionObjLife::OnEnd(Ogre::Entity* entity)
 {
 
-  Ogre::ObjectMotion* owner = owner_of(this);
+  Ogre::ObjectMotion* owner = owner_of(this, mOwnerSlot);
   if (owner == 0)
   {
     return;
@@ -85,7 +86,7 @@ void MotionObjLife::OnEnd(Ogre::Entity* entity)
 void MotionObjLife::OnStop(Ogre::Entity* entity)
 {
 
-  Ogre::ObjectMotion* owner = owner_of(this);
+  Ogre::ObjectMotion* owner = owner_of(this, mOwnerSlot);
   if (owner == 0)
   {
     return;
@@ -106,7 +107,7 @@ void MotionObjLife::OnStop(Ogre::Entity* entity)
 void MotionObjLife::OnDelayStop(Ogre::Entity* entity, float time)
 {
 
-  Ogre::ObjectMotion* owner = owner_of(this);
+  Ogre::ObjectMotion* owner = owner_of(this, mOwnerSlot);
   if (owner == 0)
   {
     return;
@@ -129,7 +130,7 @@ void MotionObjLife::OnDelayStop(Ogre::Entity* entity, float time)
 void MotionObjLife::OnRestart(Ogre::Entity* entity, float time)
 {
 
-  Ogre::ObjectMotion* owner = owner_of(this);
+  Ogre::ObjectMotion* owner = owner_of(this, mOwnerSlot);
   if (owner == 0)
   {
     return;
@@ -168,7 +169,7 @@ void MotionObjLife::Update(Ogre::Entity* entity, float elapsed)
 {
 
   float begin = (mManual == 0) ? 0.0f : mBeginTime;
-  Ogre::ObjectMotion* owner = owner_of(this);
+  Ogre::ObjectMotion* owner = owner_of(this, mOwnerSlot);
   if (owner == 0)
   {
     return;

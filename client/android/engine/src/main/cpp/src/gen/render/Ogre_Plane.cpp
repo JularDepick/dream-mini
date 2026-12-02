@@ -31,9 +31,11 @@ float boundF32(void const* base, unsigned int off)
   return bits.f;
 }
 
-inline float planeE(Ogre::Vector3 const& n, float nx, float ny, float nz, float nd)
+// 平面四分量由调用方按 self[0..3] 传入: 原库各成员函数直接读 param_1[0..3],
+// 没有共享的求值函数, 传入 float 值才能让每个函数各自完成这四次读.
+inline float planeE(float n0, float n1, float n2, float nx, float ny, float nz, float nd)
 {
-  return ((n.x * nx + n.y * ny) + n.z * nz) + nd;
+  return ((n0 * nx + n1 * ny) + n2 * nz) + nd;
 }
 
 }  // namespace
@@ -56,19 +58,20 @@ void Plane::rotate(Ogre::Matrix4 const& matrix)
 // 写入次序在反编译里是 y,x,z,d, 四个分量互不依赖, 顺序无关.
 void Plane::transformIT(Ogre::Matrix4 const& matrix)
 {
+  float* const self = reinterpret_cast<float*>(this);
   const float* m = reinterpret_cast<float const*>(&matrix);
-  const float nx = normal.x;
-  const float ny = normal.y;
-  const float nz = normal.z;
-  const float nd = d;
+  const float nx = self[0];
+  const float ny = self[1];
+  const float nz = self[2];
+  const float nd = self[3];
   const float oy = ((nx * m[1] + ny * m[5]) + nz * m[9]) + nd * m[0xd];
   const float ox = ((nx * m[0] + ny * m[4]) + nz * m[8]) + nd * m[0xc];
   const float oz = ((nx * m[2] + ny * m[6]) + nz * m[10]) + nd * m[0xe];
   const float ow = ((nx * m[3] + ny * m[7]) + nz * m[11]) + nd * m[0xf];
-  normal.x = ox;
-  normal.y = oy;
-  normal.z = oz;
-  d = ow;
+  self[0] = ox;
+  self[1] = oy;
+  self[2] = oz;
+  self[3] = ow;
 }
 
 // ---- transform @ 00e97eb4 ----
@@ -86,11 +89,12 @@ void Plane::transform(Ogre::Matrix4 const& matrix)
 // 原库: len = sqrt(nx*nx + ny*ny + nz*nz), 四个分量都除以 len, 没有零长度分支.
 void Plane::normalize()
 {
-  const float len = sqrtf(normal.x * normal.x + normal.y * normal.y + normal.z * normal.z);
-  normal.x = normal.x / len;
-  normal.y = normal.y / len;
-  normal.z = normal.z / len;
-  d = d / len;
+  float* const self = reinterpret_cast<float*>(this);
+  const float len = sqrtf(self[0] * self[0] + self[1] * self[1] + self[2] * self[2]);
+  self[0] = self[0] / len;
+  self[1] = self[1] / len;
+  self[2] = self[2] / len;
+  self[3] = self[3] / len;
 }
 
 // ---- setFromThreePoints @ 00e97f40 ----
@@ -99,6 +103,7 @@ void Plane::normalize()
 float Plane::setFromThreePoints(Ogre::Vector3 const& p0, Ogre::Vector3 const& p1,
                                Ogre::Vector3 const& p2)
 {
+  float* const self = reinterpret_cast<float*>(this);
   const float ax = p1.x - p0.x;
   const float ay = p1.y - p0.y;
   const float az = p1.z - p0.z;
@@ -108,24 +113,24 @@ float Plane::setFromThreePoints(Ogre::Vector3 const& p0, Ogre::Vector3 const& p1
   const float cx = ay * bz - az * by;
   const float cy = az * bx - ax * bz;
   const float cz = ax * by - ay * bx;
-  normal.x = cx;
-  normal.z = cz;
-  normal.y = cy;
+  self[0] = cx;
+  self[2] = cz;
+  self[1] = cy;
   const float len2 = (cx * cx + cy * cy) + cz * cz;
   if (len2 < 1e-10f) {
-    normal.x = 0.0f;
-    normal.y = 0.0f;
-    normal.z = 0.0f;
-    d = 0.0f;
+    self[0] = 0.0f;
+    self[1] = 0.0f;
+    self[2] = 0.0f;
+    self[3] = 0.0f;
     return 0.0f;
   }
   const float len = sqrtf(len2);
   const float inv = 1.0f / len;
-  normal.x = inv * cx;
-  normal.y = inv * cy;
-  normal.z = inv * cz;
-  const float dot = (normal.x * p0.x + normal.y * p0.y) + normal.z * p0.z;
-  d = -dot;
+  self[0] = inv * cx;
+  self[1] = inv * cy;
+  self[2] = inv * cz;
+  const float dot = (self[0] * p0.x + self[1] * p0.y) + self[2] * p0.z;
+  self[3] = -dot;
   return len;
 }
 
@@ -134,12 +139,13 @@ float Plane::setFromThreePoints(Ogre::Vector3 const& p0, Ogre::Vector3 const& p1
 // __addsf3(-e,-e) 得到 -2e(两个操作数都是 -e, 不是漏参), out = p + (-2e)*n.
 void Plane::mirrorPoint(Ogre::Vector3& out, Ogre::Vector3 const& point)
 {
-  const float e = ((normal.x * point.x + normal.y * point.y) + normal.z * point.z) + d;
+  float* const self = reinterpret_cast<float*>(this);
+  const float e = ((self[0] * point.x + self[1] * point.y) + self[2] * point.z) + self[3];
   const float ne = -e;
   const float t = ne + ne;
-  out.x = point.x + t * normal.x;
-  out.y = point.y + t * normal.y;
-  out.z = point.z + t * normal.z;
+  out.x = point.x + t * self[0];
+  out.y = point.y + t * self[1];
+  out.z = point.z + t * self[2];
 }
 
 // ---- mirrorVector @ 00e98168 ----
@@ -147,12 +153,13 @@ void Plane::mirrorPoint(Ogre::Vector3& out, Ogre::Vector3 const& point)
 // out = v + (-2e)*n.
 void Plane::mirrorVector(Ogre::Vector3& out, Ogre::Vector3 const& vec)
 {
-  const float e = (normal.x * vec.x + normal.y * vec.y) + normal.z * vec.z;
+  float* const self = reinterpret_cast<float*>(this);
+  const float e = (self[0] * vec.x + self[1] * vec.y) + self[2] * vec.z;
   const float ne = -e;
   const float t = ne + ne;
-  out.x = vec.x + t * normal.x;
-  out.y = vec.y + t * normal.y;
-  out.z = vec.z + t * normal.z;
+  out.x = vec.x + t * self[0];
+  out.y = vec.y + t * self[1];
+  out.z = vec.z + t * self[2];
 }
 
 // ---- boxSide @ 00e98204 ----
@@ -160,14 +167,15 @@ void Plane::mirrorVector(Ogre::Vector3& out, Ogre::Vector3 const& vec)
 // 返回: e > f -> 0, e < -f -> 1, 其余 -> 2 (原库枚举, 见 0x00e98310 一带).
 int Plane::boxSide(Ogre::BoxBound const& bound) const
 {
+  float const* const self = reinterpret_cast<float const*>(this);
   const float cx = (boundF32(&bound, 0x00) + boundF32(&bound, 0x0c)) * 0.5f;
   const float cy = (boundF32(&bound, 0x04) + boundF32(&bound, 0x10)) * 0.5f;
   const float cz = (boundF32(&bound, 0x08) + boundF32(&bound, 0x14)) * 0.5f;
-  const float e = ((normal.x * cx + normal.y * cy) + normal.z * cz) + d;
+  const float e = ((self[0] * cx + self[1] * cy) + self[2] * cz) + self[3];
   const float hx = (boundF32(&bound, 0x0c) - boundF32(&bound, 0x00)) * 0.5f;
   const float hy = (boundF32(&bound, 0x10) - boundF32(&bound, 0x04)) * 0.5f;
   const float hz = (boundF32(&bound, 0x14) - boundF32(&bound, 0x08)) * 0.5f;
-  const float f = (std::fabs(normal.x * hx) + std::fabs(normal.y * hy)) + std::fabs(normal.z * hz);
+  const float f = (std::fabs(self[0] * hx) + std::fabs(self[1] * hy)) + std::fabs(self[2] * hz);
   if (e > f) {
     return 0;
   }
@@ -181,8 +189,9 @@ int Plane::boxSide(Ogre::BoxBound const& bound) const
 // SphereBound: center +0x00, radius +0x0c.
 int Plane::sphereSide(Ogre::SphereBound const& sphere) const
 {
-  const float e = planeE(normal, boundF32(&sphere, 0x00), boundF32(&sphere, 0x04),
-                         boundF32(&sphere, 0x08), d);
+  float const* const self = reinterpret_cast<float const*>(this);
+  const float e = planeE(self[0], self[1], self[2], boundF32(&sphere, 0x00),
+                         boundF32(&sphere, 0x04), boundF32(&sphere, 0x08), self[3]);
   const float r = boundF32(&sphere, 0x0c);
   if (r < e) {
     return 0;
@@ -197,8 +206,9 @@ int Plane::sphereSide(Ogre::SphereBound const& sphere) const
 // BoxSphereBound: center +0x00, extent +0x0c, radius +0x18.
 int Plane::boxSphereBoundSide(Ogre::BoxSphereBound const& bound) const
 {
-  const float e = planeE(normal, boundF32(&bound, 0x00), boundF32(&bound, 0x04),
-                         boundF32(&bound, 0x08), d);
+  float const* const self = reinterpret_cast<float const*>(this);
+  const float e = planeE(self[0], self[1], self[2], boundF32(&bound, 0x00),
+                         boundF32(&bound, 0x04), boundF32(&bound, 0x08), self[3]);
   const float r = boundF32(&bound, 0x18);
   if (r < e) {
     return 0;

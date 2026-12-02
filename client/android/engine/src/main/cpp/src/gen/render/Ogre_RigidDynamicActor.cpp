@@ -10,9 +10,10 @@
 namespace {
 
 // f0004 是 32 位镜像里的指针槽: 真指针走上 physx_ptr_slot 侧表, 32 位地址直接入槽.
-physx::PxRigidActor* actorOf(Ogre::RigidBaseActor& self)
+// 槽值由调用方传入: 原库每个成员函数各自 ldr [r0,#4] 再解引用, 没有共享的取指针函数.
+physx::PxRigidActor* actorOf(unsigned int slot)
 {
-  return static_cast<physx::PxRigidActor*>(physx_rt::ptrSlotGet(self.f0004_ptr));
+  return static_cast<physx::PxRigidActor*>(physx_rt::ptrSlotGet(slot));
 }
 
 // Ogre::Vector3 (12 字节 x/y/z) -> PxVec3. 原库把这 3 个 float 逐字搬进栈上 12 字节缓冲,
@@ -63,7 +64,7 @@ Ogre::RigidDynamicActor::~RigidDynamicActor()
 // 反编译: vt[40] setLinearVelocity(PxVec3 const&, bool), 第二实参固定 true (wakeUp).
 void Ogre::RigidDynamicActor::SetLinearVelocity(Ogre::Vector3 const& v)
 {
-  physx::PxRigidActor* const actor = actorOf(*this);
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
   if (actor == 0) {
     return;
   }
@@ -74,7 +75,7 @@ void Ogre::RigidDynamicActor::SetLinearVelocity(Ogre::Vector3 const& v)
 // 反编译: vt[42] setAngularVelocity(PxVec3 const&, bool), 第二实参固定 true.
 void Ogre::RigidDynamicActor::SetAngularVelocity(Ogre::Vector3 const& v)
 {
-  physx::PxRigidActor* const actor = actorOf(*this);
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
   if (actor == 0) {
     return;
   }
@@ -86,7 +87,7 @@ void Ogre::RigidDynamicActor::SetAngularVelocity(Ogre::Vector3 const& v)
 // 重建侧该成员声明为 void (见 gen/render/Ogre_RigidDynamicActor.h), 结果无处可写, 只保留同槽调用.
 void Ogre::RigidDynamicActor::GetLinearVelocity()
 {
-  physx::PxRigidActor* const actor = actorOf(*this);
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
   if (actor == 0) {
     return;
   }
@@ -98,7 +99,7 @@ void Ogre::RigidDynamicActor::GetLinearVelocity()
 // 反编译: vt[41] getAngularVelocity() const, 走 sret; 空对象时把 3 个字清零后返回.
 void Ogre::RigidDynamicActor::GetAngularVelocity()
 {
-  physx::PxRigidActor* const actor = actorOf(*this);
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
   if (actor == 0) {
     return;
   }
@@ -110,7 +111,7 @@ void Ogre::RigidDynamicActor::GetAngularVelocity()
 // 反编译: vt[35] setLinearDamping(float), 空对象直接返回.
 void Ogre::RigidDynamicActor::SetLinearDamping(float damping)
 {
-  physx::PxRigidActor* const actor = actorOf(*this);
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
   if (actor == 0) {
     return;
   }
@@ -121,7 +122,7 @@ void Ogre::RigidDynamicActor::SetLinearDamping(float damping)
 // 反编译: vt[37] setAngularDamping(float).
 void Ogre::RigidDynamicActor::SetAngularDamping(float damping)
 {
-  physx::PxRigidActor* const actor = actorOf(*this);
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
   if (actor == 0) {
     return;
   }
@@ -133,7 +134,7 @@ void Ogre::RigidDynamicActor::SetAngularDamping(float damping)
 undefined4 Ogre::RigidDynamicActor::GetMass()
 {
 
-  physx::PxRigidActor* const actor = actorOf(*this);
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
   if (actor == 0) {
     return 0;
   }
@@ -144,7 +145,7 @@ undefined4 Ogre::RigidDynamicActor::GetMass()
 // 反编译: vt[64] isSleeping() const; 空对象返回 1 (原库行为).
 undefined4 Ogre::RigidDynamicActor::IsSleeping()
 {
-  physx::PxRigidActor* const actor = actorOf(*this);
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
   if (actor == 0) {
     return 1;
   }
@@ -155,7 +156,7 @@ undefined4 Ogre::RigidDynamicActor::IsSleeping()
 // 反编译: vt[47] addForce(PxVec3 const&, PxForceMode::Enum, bool); mode 固定 0 (eFORCE), wakeUp 固定 true.
 void Ogre::RigidDynamicActor::AddForce(Ogre::Vector3 const& v)
 {
-  physx::PxRigidActor* const actor = actorOf(*this);
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
   if (actor == 0) {
     return;
   }
@@ -167,7 +168,7 @@ void Ogre::RigidDynamicActor::AddForce(Ogre::Vector3 const& v)
 // 反编译: vt[48] addTorque(PxVec3 const&, PxForceMode::Enum, bool); mode 固定 0, wakeUp 固定 true.
 void Ogre::RigidDynamicActor::AddTorque(Ogre::Vector3 const& v)
 {
-  physx::PxRigidActor* const actor = actorOf(*this);
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
   if (actor == 0) {
     return;
   }
@@ -179,7 +180,7 @@ void Ogre::RigidDynamicActor::AddTorque(Ogre::Vector3 const& v)
 // 反编译: vt[76] setSolverIterationCounts(unsigned, unsigned), 两个实参都取同一个入参.
 void Ogre::RigidDynamicActor::SetSolverIterationCounts(unsigned int counts)
 {
-  physx::PxRigidActor* const actor = actorOf(*this);
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
   if (actor == 0) {
     return;
   }
@@ -190,7 +191,7 @@ void Ogre::RigidDynamicActor::SetSolverIterationCounts(unsigned int counts)
 // 反编译: vt[68] getStabilizationThreshold() const, r0 原样返回; 空对象返回 0.
 undefined4 Ogre::RigidDynamicActor::GetStabilizationThreshold()
 {
-  physx::PxRigidActor* const actor = actorOf(*this);
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
   if (actor == 0) {
     return 0;
   }
@@ -201,7 +202,7 @@ undefined4 Ogre::RigidDynamicActor::GetStabilizationThreshold()
 // 反编译: vt[67] setStabilizationThreshold(float).
 void Ogre::RigidDynamicActor::SetStabilizationThreshold(float threshold)
 {
-  physx::PxRigidActor* const actor = actorOf(*this);
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
   if (actor == 0) {
     return;
   }
@@ -212,7 +213,7 @@ void Ogre::RigidDynamicActor::SetStabilizationThreshold(float threshold)
 // 反编译: vt[52] setRigidBodyFlag(PxRigidBodyFlag::Enum, bool), flag 固定 1 (eKINEMATIC).
 void Ogre::RigidDynamicActor::SetKinematicMode(bool enabled)
 {
-  physx::PxRigidActor* const actor = actorOf(*this);
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
   if (actor == 0) {
     return;
   }
@@ -224,7 +225,7 @@ void Ogre::RigidDynamicActor::SetKinematicMode(bool enabled)
 // 反编译: vt[54] getRigidBodyFlags() const 走内存返回, 取返回缓冲首字节的 bit0 (eKINEMATIC).
 byte Ogre::RigidDynamicActor::GetKinematicMode()
 {
-  physx::PxRigidActor* const actor = actorOf(*this);
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
   if (actor == 0) {
     return (byte)0;
   }
@@ -238,7 +239,7 @@ byte Ogre::RigidDynamicActor::GetKinematicMode()
 // 再走 vt[62] setKinematicTarget(PxTransform const&).
 void Ogre::RigidDynamicActor::SetKinematicPos(Ogre::Vector3 const& pos, Ogre::Quaternion const& rot)
 {
-  physx::PxRigidActor* const actor = actorOf(*this);
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
   if (actor == 0) {
     return;
   }

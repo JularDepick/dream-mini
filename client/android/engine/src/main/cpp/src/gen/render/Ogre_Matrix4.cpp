@@ -417,16 +417,40 @@ static_assert(offsetof(Ogre::Ogre_Matrix4_layout32, f003c_f32) == 60, "offset mi
 void Ogre::Matrix4::operator*=(Ogre::Matrix4 const& rhs)
 {
   static_assert(sizeof(Ogre::Matrix4) == 64, "operator*= 按 16 个 float 覆盖整个对象");
-  Ogre::Matrix4 tmp(*this);
-  const float* a = reinterpret_cast<const float*>(&tmp.f0000_f32);
-  const float* b = reinterpret_cast<const float*>(&rhs.f0000_f32);
-  float* d = reinterpret_cast<float*>(&this->f0000_f32);
-  for (int i = 0; i < 4; ++i) {
-    for (int j = 0; j < 4; ++j) {
-      d[i * 4 + j] = a[i * 4 + 0] * b[0 * 4 + j]
-                   + a[i * 4 + 1] * b[1 * 4 + j]
-                   + a[i * 4 + 2] * b[2 * 4 + j]
-                   + a[i * 4 + 3] * b[3 * 4 + j];
-    }
-  }
+  // 原库 0x00e56744 把 16 个元素全部解卷, 逐个算、逐个写回 *this;
+  // 这里按同样的行主序展开, 不写循环(循环会把写回位置藏进下标, 与反汇编对不上).
+  const Ogre::Matrix4 a(*this);
+  const Ogre::Matrix4& b = rhs;
+  this->f0000_f32 = a.f0000_f32 * b.f0000_f32 + a.f0004_f32 * b.f0010_f32 +
+                  a.f0008_f32 * b.f0020_f32 + a.f000c_f32 * b.f0030_f32;
+  this->f0004_f32 = a.f0000_f32 * b.f0004_f32 + a.f0004_f32 * b.f0014_f32 +
+                  a.f0008_f32 * b.f0024_f32 + a.f000c_f32 * b.f0034_f32;
+  this->f0008_f32 = a.f0000_f32 * b.f0008_f32 + a.f0004_f32 * b.f0018_f32 +
+                  a.f0008_f32 * b.f0028_f32 + a.f000c_f32 * b.f0038_f32;
+  this->f000c_f32 = a.f0000_f32 * b.f000c_f32 + a.f0004_f32 * b.f001c_f32 +
+                  a.f0008_f32 * b.f002c_f32 + a.f000c_f32 * b.f003c_f32;
+  this->f0010_f32 = a.f0010_f32 * b.f0000_f32 + a.f0014_f32 * b.f0010_f32 +
+                  a.f0018_f32 * b.f0020_f32 + a.f001c_f32 * b.f0030_f32;
+  this->f0014_f32 = a.f0010_f32 * b.f0004_f32 + a.f0014_f32 * b.f0014_f32 +
+                  a.f0018_f32 * b.f0024_f32 + a.f001c_f32 * b.f0034_f32;
+  this->f0018_f32 = a.f0010_f32 * b.f0008_f32 + a.f0014_f32 * b.f0018_f32 +
+                  a.f0018_f32 * b.f0028_f32 + a.f001c_f32 * b.f0038_f32;
+  this->f001c_f32 = a.f0010_f32 * b.f000c_f32 + a.f0014_f32 * b.f001c_f32 +
+                  a.f0018_f32 * b.f002c_f32 + a.f001c_f32 * b.f003c_f32;
+  this->f0020_f32 = a.f0020_f32 * b.f0000_f32 + a.f0024_f32 * b.f0010_f32 +
+                  a.f0028_f32 * b.f0020_f32 + a.f002c_f32 * b.f0030_f32;
+  this->f0024_f32 = a.f0020_f32 * b.f0004_f32 + a.f0024_f32 * b.f0014_f32 +
+                  a.f0028_f32 * b.f0024_f32 + a.f002c_f32 * b.f0034_f32;
+  this->f0028_f32 = a.f0020_f32 * b.f0008_f32 + a.f0024_f32 * b.f0018_f32 +
+                  a.f0028_f32 * b.f0028_f32 + a.f002c_f32 * b.f0038_f32;
+  this->f002c_f32 = a.f0020_f32 * b.f000c_f32 + a.f0024_f32 * b.f001c_f32 +
+                  a.f0028_f32 * b.f002c_f32 + a.f002c_f32 * b.f003c_f32;
+  this->f0030_f32 = a.f0030_f32 * b.f0000_f32 + a.f0034_f32 * b.f0010_f32 +
+                  a.f0038_f32 * b.f0020_f32 + a.f003c_f32 * b.f0030_f32;
+  this->f0034_f32 = a.f0030_f32 * b.f0004_f32 + a.f0034_f32 * b.f0014_f32 +
+                  a.f0038_f32 * b.f0024_f32 + a.f003c_f32 * b.f0034_f32;
+  this->f0038_f32 = a.f0030_f32 * b.f0008_f32 + a.f0034_f32 * b.f0018_f32 +
+                  a.f0038_f32 * b.f0028_f32 + a.f003c_f32 * b.f0038_f32;
+  this->f003c_f32 = a.f0030_f32 * b.f000c_f32 + a.f0034_f32 * b.f001c_f32 +
+                  a.f0038_f32 * b.f002c_f32 + a.f003c_f32 * b.f003c_f32;
 }

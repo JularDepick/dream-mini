@@ -36,8 +36,11 @@ void physx::PxVehicleWheels::requiresObjects(physx::PxProcessPxBaseCallback&)
 {
 }
 
+// ---- preExportDataReset @ 0x013a6528
+// 原库体为单条 bx lr
 void physx::PxVehicleWheels::preExportDataReset()
 {
+  return;
 }
 
 void physx::PxVehicleWheels::exportExtraData(physx::PxSerializationContext&)

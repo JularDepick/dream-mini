@@ -2,6 +2,8 @@
 // class: physx::profile::PxProfileMemoryEventBufferImpl
 #include "gen/physics/physx_profile_PxProfileMemoryEventBufferImpl.h"
 
+#include "gen/th_abi.h"
+
 physx::profile::PxProfileMemoryEventBufferImpl::PxProfileMemoryEventBufferImpl()
 {
 }
@@ -30,9 +32,11 @@ void physx::profile::PxProfileMemoryEventBufferImpl::removeClient(physx::profile
 {
 }
 
+// ---- hasClients @ 0x01622ed0
+// 客户端挂接标志 +0x54
 undefined1 physx::profile::PxProfileMemoryEventBufferImpl::hasClients()
 {
-  return (undefined1)0;
+  return *thAt<0x54, undefined1>(this);
 }
 
 void physx::profile::PxProfileMemoryEventBufferImpl::flushProfileEvents()
