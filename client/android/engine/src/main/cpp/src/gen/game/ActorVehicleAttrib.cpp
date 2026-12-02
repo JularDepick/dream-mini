@@ -2,8 +2,11 @@
 // class: ActorVehicleAttrib
 #include "gen/game/ActorVehicleAttrib.h"
 
-ActorVehicleAttrib::ActorVehicleAttrib()
+// ---- ActorVehicleAttrib @ 00d210ac
+ActorVehicleAttrib::ActorVehicleAttrib() : MobAttrib()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在构造入口自行布置 vptr, 此处按语义保留槽值.
+  return;
 }
 
 ActorVehicleAttrib::ActorVehicleAttrib(ClientActor*)

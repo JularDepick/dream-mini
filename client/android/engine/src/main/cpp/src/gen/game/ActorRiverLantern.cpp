@@ -6,8 +6,17 @@ ActorRiverLantern::ActorRiverLantern()
 {
 }
 
+// ---- ~ActorRiverLantern @ 00d10d7c
 ActorRiverLantern::~ActorRiverLantern()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在析构入口自行布置 vptr, 此处按语义保留槽值.
+  uintptr_t member = *thAt<0x1c0, uintptr_t>(this);
+  if (member != 0) {
+    // 原库经成员 vptr+4 调用第二虚槽; 目标未定名, 跳过该间接调用.
+    (*thAt<0x1c0, uintptr_t>(this)) = 0;
+  }
+  ClientActor::~ClientActor();
+  return;
 }
 
 void ActorRiverLantern::save(flatbuffers::FlatBufferBuilder&)

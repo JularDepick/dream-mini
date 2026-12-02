@@ -43,6 +43,8 @@ int * physx::Cct::CharacterControllerManager::createController(physx::PxControll
   return 0;
 }
 
+// 跳过: 循环体依赖控制表未定名的虚调用取句柄, 按规则不落地.
+// ---- purgeControllers @ 0x013fc16c ----
 void physx::Cct::CharacterControllerManager::purgeControllers()
 {
 }

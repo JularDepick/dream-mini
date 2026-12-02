@@ -10,7 +10,7 @@ AITargetOwnerHurter::AITargetOwnerHurter()
 {
 }
 
-// ---- AITargetOwnerHurter @ 006bcd50
+// ---- AITargetOwnerHurter @ 0x006bcd50 ----
 AITargetOwnerHurter::AITargetOwnerHurter(ClientMob* param_1) : AITarget(param_1, false)
 {
   (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bcd70 + 0x6bcd62) + 8U;

@@ -42,8 +42,11 @@ undefined4 ActorDragonMount::init(int)
   return (undefined4)0;
 }
 
+// ---- startCharge @ 0x00ced48c ----
 void ActorDragonMount::startCharge()
 {
+  ActorHorse::startCharge();
+  return;
 }
 
 void ActorDragonMount::endCharge()

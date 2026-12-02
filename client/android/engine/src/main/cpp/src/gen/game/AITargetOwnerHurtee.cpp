@@ -10,7 +10,7 @@ AITargetOwnerHurtee::AITargetOwnerHurtee()
 {
 }
 
-// ---- AITargetOwnerHurtee @ 006bcc74
+// ---- AITargetOwnerHurtee @ 0x006bcc74 ----
 AITargetOwnerHurtee::AITargetOwnerHurtee(ClientMob* param_1) : AITarget(param_1, false)
 {
   (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bcc94 + 0x6bcc86) + 8U;

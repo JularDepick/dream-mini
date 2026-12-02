@@ -39,8 +39,18 @@ undefined8 google::protobuf::DescriptorPool::Tables::AllocateString(_cg_tmpl_std
   return (undefined8)0;
 }
 
+// ---- ClearLastCheckpoint @ 0x01640e70
 void google::protobuf::DescriptorPool::Tables::ClearLastCheckpoint()
 {
+  // 原库体: 把 checkpoint 游标回退一格; 若与基线相等则把三对镜像槽同步回基线.
+  // Tables 非多态, 具名字段里的偏移就是 32 位镜像偏移, 直接读写真实成员.
+  this->f00d0_ptr = this->f00cc_u32 - 0x1c;
+  if (this->f00cc_u32 == this->f00d0_ptr)
+  {
+    this->f00dc_u32 = this->f00d8_u32;
+    this->f00e8_u32 = this->f00e4_u32;
+    this->f00f4_ptr = this->f00f0_u32;
+  }
 }
 
 void google::protobuf::DescriptorPool::Tables::FindFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)

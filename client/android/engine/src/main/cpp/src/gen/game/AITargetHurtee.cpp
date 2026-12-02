@@ -9,13 +9,13 @@ AITargetHurtee::AITargetHurtee()
 {
 }
 
-// ---- AITargetHurtee @ 0x006bc86c
+// ---- AITargetHurtee @ 0x006bc86c ----
 AITargetHurtee::AITargetHurtee(ClientMob* p1, bool p2, bool p3) : AITarget(p1, false)
 {
   f0014_u32 = 0;
   f0018_u8 = (unsigned char)p2;
   f0019_u8 = (unsigned char)p3;
-  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bc894 + 0x6bc88a) + 8U;
+  f0004_u32 = 1;
   return;
 }
 

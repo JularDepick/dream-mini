@@ -5,8 +5,11 @@
 #include "gen/th_abi.h"
 #include "gen/physics/physx_Cct_SweptVolume.h"
 
+// 原库: 委派 SweptVolume 构造并写入本类 vptr, 然后 +0x24 存类型枚举 1.
+// ---- SweptCapsule @ 0x0140eabc ----
 physx::Cct::SweptCapsule::SweptCapsule()
 {
+  *thAt<0x24, unsigned int>(this) = 1u;
 }
 
 // ---- ~SweptCapsule @ 0x0140ea2c

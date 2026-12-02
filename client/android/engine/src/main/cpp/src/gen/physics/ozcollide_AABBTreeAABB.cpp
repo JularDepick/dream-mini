@@ -6,8 +6,8 @@ ozcollide::AABBTreeAABB::AABBTreeAABB()
 {
 }
 
-// ---- AABBTreeAABB @ 0x0118758c
 // 原库委派基类 AABBTree(leafType=2), vptr 由编译器生成.
+// ---- AABBTreeAABB @ 0x0118758c ----
 ozcollide::AABBTreeAABB::AABBTreeAABB(int leafType) : ozcollide::AABBTree(ozcollide::AABBTREE_LEAFTYPE(2), leafType)
 {
 }

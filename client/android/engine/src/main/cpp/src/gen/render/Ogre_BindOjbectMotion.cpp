@@ -3,6 +3,8 @@
 #include "gen/render/Ogre_BindOjbectMotion.h"
 
 #include "gen/render/Ogre_MotionObjLife.h"
+#include "gen/render/Ogre_Entity.h"
+#include "gen/render/Ogre_MovableObject.h"
 #include "gen/render/render_ptr_slot.h"
 
 Ogre::BindOjbectMotion::BindOjbectMotion()
@@ -25,9 +27,20 @@ void Ogre::BindOjbectMotion::StartObject(Ogre::Entity*)
 {
 }
 
-void Ogre::BindOjbectMotion::EndObject(Ogre::Entity*)
+// ---- EndObject @ 0x00eca914 ----
+void Ogre::BindOjbectMotion::EndObject(Ogre::Entity* entity)
 
 {
+  if (mState == 1) {
+    Ogre::MovableObject* bound =
+        reinterpret_cast<Ogre::MovableObject*>(static_cast<uintptr_t>(f005c_ptr));
+    if (bound != 0) {
+      entity->unbindObject(bound);
+      bound->release();
+      f005c_ptr = 0;
+    }
+    mState = 2;
+  }
 }
 
 // ---- StopObject @ 00eca4b0

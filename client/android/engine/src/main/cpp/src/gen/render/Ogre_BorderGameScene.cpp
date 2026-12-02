@@ -4,6 +4,7 @@
 
 #include <cstring>
 #include "gen/render/Ogre_RuntimeClass.h"
+#include "gen/render/Ogre_Material.h"
 #include "gen/render/Ogre_WorldPos.h"
 #include "gen/render/Ogre_Vector3.h"
 
@@ -12,9 +13,16 @@ Ogre::BorderGameScene::BorderGameScene()
 {
 }
 
+// ---- ~BorderGameScene @ 0x00e95470 ----
 Ogre::BorderGameScene::~BorderGameScene()
 
 {
+  clear();
+  reinterpret_cast<Ogre::Material*>(static_cast<uintptr_t>(f0048_u32))->release();
+  reinterpret_cast<Ogre::Material*>(static_cast<uintptr_t>(f004c_u32))->release();
+  if (f003c_ptr != 0) {
+    ::operator delete(reinterpret_cast<void*>(static_cast<uintptr_t>(f003c_ptr)));
+  }
 }
 
 // ---- getRTTI @ 0x00e94f28

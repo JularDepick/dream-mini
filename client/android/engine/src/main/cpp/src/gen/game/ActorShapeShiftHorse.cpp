@@ -7,8 +7,17 @@ ActorShapeShiftHorse::ActorShapeShiftHorse()
 {
 }
 
+// 原库 GOT 槽 0xd14fac -> 本类 vtab 基址, 宿主无法取得真实值, 以 0 占位保留字段写入.
+static uint32_t iRam00d14fac = 0;
+
+// ---- ~ActorShapeShiftHorse @ 00d14f84
 ActorShapeShiftHorse::~ActorShapeShiftHorse()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在析构入口自行布置 vptr, 此处按语义保留槽值.
+  // 原库另写 param_1[0xb3] = vtab + 0x344 (二级子对象 vptr 槽).
+  (*thAt<0x2cc, uint32_t>(this)) = iRam00d14fac + 0x344;
+  ActorHorse::~ActorHorse();
+  return;
 }
 
 void ActorShapeShiftHorse::save(flatbuffers::FlatBufferBuilder&)

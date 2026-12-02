@@ -67,6 +67,42 @@ static int32_t iRam00e3949c = 0;
 
 static int32_t iRam00e394a0 = 0;
 
+static int32_t iRam00e393a8 = 0;
+
+static int32_t iRam00e393ac = 0;
+
+static int32_t iRam00e393b0 = 0;
+
+static int32_t iRam00e39618 = 0;
+
+static int32_t iRam00e3961c = 0;
+
+static int32_t iRam00e39620 = 0;
+
+static int32_t iRam00e3965c = 0;
+
+static int32_t iRam00e39660 = 0;
+
+static int32_t iRam00e39664 = 0;
+
+static int32_t iRam00e39754 = 0;
+
+static int32_t iRam00e39758 = 0;
+
+static int32_t iRam00e3975c = 0;
+
+static int32_t iRam00e39798 = 0;
+
+static int32_t iRam00e3979c = 0;
+
+static int32_t iRam00e397a0 = 0;
+
+static int32_t iRam00e397dc = 0;
+
+static int32_t iRam00e397e0 = 0;
+
+static int32_t iRam00e397e4 = 0;
+
 ARInterface::ARInterface()
 {
 }
@@ -169,12 +205,28 @@ void ARInterface::setFrontCamera()
 {
 }
 
-void ARInterface::setMaskThreshold(float)
+// ---- setMaskThreshold @ 0x00e3971c ----
+void ARInterface::setMaskThreshold(float p1)
 {
+  JavaMethodInvokerBuilder *uVar1 = JavaMethodInvokerFactory::obtain();
+  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)(iRam00e39754 + 0xe39732));
+  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)(iRam00e39758 + 0xe3973a));
+  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)(iRam00e3975c + 0xe39742));
+  uVar1->addFloat(p1);
+  uVar1->call();
+  return;
 }
 
-void ARInterface::setMaxGradientBottom(float)
+// ---- setMaxGradientBottom @ 0x00e39760 ----
+void ARInterface::setMaxGradientBottom(float p1)
 {
+  JavaMethodInvokerBuilder *uVar1 = JavaMethodInvokerFactory::obtain();
+  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)(iRam00e39798 + 0xe39776));
+  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)(iRam00e3979c + 0xe3977e));
+  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)(iRam00e397a0 + 0xe39786));
+  uVar1->addFloat(p1);
+  uVar1->call();
+  return;
 }
 
 void ARInterface::setPortrait()
@@ -185,20 +237,52 @@ void ARInterface::setRearCamera()
 {
 }
 
-void ARInterface::setRenderCameraBg(bool)
+// ---- setRenderCameraBg @ 0x00e395e0 ----
+void ARInterface::setRenderCameraBg(bool p1)
 {
+  JavaMethodInvokerBuilder *uVar1 = JavaMethodInvokerFactory::obtain();
+  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)(iRam00e39618 + 0xe395f6));
+  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)(iRam00e3961c + 0xe395fe));
+  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)(iRam00e39620 + 0xe39606));
+  uVar1->addBoolean(p1);
+  uVar1->call();
+  return;
 }
 
-void ARInterface::setSaveSDKData(bool)
+// ---- setSaveSDKData @ 0x00e39624 ----
+void ARInterface::setSaveSDKData(bool p1)
 {
+  JavaMethodInvokerBuilder *uVar1 = JavaMethodInvokerFactory::obtain();
+  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)(iRam00e3965c + 0xe3963a));
+  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)(iRam00e39660 + 0xe39642));
+  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)(iRam00e39664 + 0xe3964a));
+  uVar1->addBoolean(p1);
+  uVar1->call();
+  return;
 }
 
-void ARInterface::setShowDebugDrawing(bool)
+// ---- setShowDebugDrawing @ 0x00e39370 ----
+void ARInterface::setShowDebugDrawing(bool p1)
 {
+  JavaMethodInvokerBuilder *uVar1 = JavaMethodInvokerFactory::obtain();
+  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)(iRam00e393a8 + 0xe39386));
+  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)(iRam00e393ac + 0xe3938e));
+  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)(iRam00e393b0 + 0xe39396));
+  uVar1->addBoolean(p1);
+  uVar1->call();
+  return;
 }
 
-void ARInterface::setShowSpecialBg(bool)
+// ---- setShowSpecialBg @ 0x00e397a4 ----
+void ARInterface::setShowSpecialBg(bool p1)
 {
+  JavaMethodInvokerBuilder *uVar1 = JavaMethodInvokerFactory::obtain();
+  uVar1 = uVar1->setClassName((const char *)(uintptr_t)(uint32_t)(iRam00e397dc + 0xe397ba));
+  uVar1 = uVar1->setMethodName((const char *)(uintptr_t)(uint32_t)(iRam00e397e0 + 0xe397c2));
+  uVar1 = uVar1->setSignature((const char *)(uintptr_t)(uint32_t)(iRam00e397e4 + 0xe397ca));
+  uVar1->addBoolean(p1);
+  uVar1->call();
+  return;
 }
 
 void ARInterface::switchShowDebugDrawing()

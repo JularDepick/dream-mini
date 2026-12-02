@@ -10,8 +10,16 @@ ActorFlyingBlock::ActorFlyingBlock(World*, WCoord const&, int, int, int)
 {
 }
 
+// ---- ~ActorFlyingBlock @ 00cf64e4
 ActorFlyingBlock::~ActorFlyingBlock()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在析构入口自行布置 vptr, 此处按语义保留槽值.
+  uint32_t *member = *thAt<0x1b8, uint32_t *>(this);
+  if (member != 0) {
+    // 原库经成员 vptr+4 调用第二虚槽; 槽对应函数未定名, 跳过该间接调用.
+  }
+  ClientActor::~ClientActor();
+  return;
 }
 
 void ActorFlyingBlock::save(flatbuffers::FlatBufferBuilder&)
@@ -22,8 +30,18 @@ void ActorFlyingBlock::load(void const*, int)
 {
 }
 
+// ---- tick @ 00cf64c4
 void ActorFlyingBlock::tick()
 {
+  if ((*thAt<0x1bc, uint32_t>(this)) == 0) {
+    this->setNeedClear(0);
+  }
+  // 原库经 this->f00a8 成员 vptr+0xc 调用虚槽; 目标未定名, 保留成员指针读取.
+  uintptr_t child = *thAt<0xa8, uintptr_t>(this);
+  if (child != 0) {
+    // 跳过该间接调用.
+  }
+  return;
 }
 
 void ActorFlyingBlock::update(float)

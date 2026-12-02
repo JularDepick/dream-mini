@@ -19,8 +19,11 @@ void ActorDouDuMount::load(void const*, int)
 {
 }
 
-void ActorDouDuMount::enterWorld(World*)
+// ---- enterWorld @ 0x00ce9064 ----
+void ActorDouDuMount::enterWorld(World* arg1)
 {
+  ActorHorse::enterWorld((uintptr_t)arg1);
+  return;
 }
 
 void ActorDouDuMount::tick()
@@ -31,8 +34,11 @@ void ActorDouDuMount::update(float)
 {
 }
 
-void ActorDouDuMount::moveToPosition(WCoord const&, float, float, int)
+// ---- moveToPosition @ 0x00ce9450 ----
+void ActorDouDuMount::moveToPosition(WCoord const& arg1, float arg2, float arg3, int arg4)
 {
+  ActorHorse::moveToPosition((uintptr_t)&arg1, arg2, arg3, arg4);
+  return;
 }
 
 undefined4 ActorDouDuMount::getRunWalkFactor()

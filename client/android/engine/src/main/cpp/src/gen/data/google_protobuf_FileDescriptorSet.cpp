@@ -2,8 +2,17 @@
 // class: google::protobuf::FileDescriptorSet
 #include "gen/data/google_protobuf_FileDescriptorSet.h"
 
+// ---- FileDescriptorSet @ 0x0164db5c
 google::protobuf::FileDescriptorSet::FileDescriptorSet()
 {
+  // 原库: 装 vptr(编译器生成), UnknownFieldSet 构造于 +0x04(仅 fields_=0),
+  //       再把 +0x10/+0x14/+0x18/+0x1c 四个槽清零, 最后 SharedCtor.
+  this->f0004_u32 = 0;
+  this->f0010_ptr = 0;
+  this->f0014_u32 = 0;
+  this->f0018_u32 = 0;
+  this->f001c_u32 = 0;
+  SharedCtor();
 }
 
 google::protobuf::FileDescriptorSet::FileDescriptorSet(google::protobuf::FileDescriptorSet const&)

@@ -6,12 +6,12 @@ AIBreakDoor::AIBreakDoor()
 {
 }
 
-// ---- AIBreakDoor @ 0x006a55b0
+// ---- AIBreakDoor @ 0x006a55b0 ----
 AIBreakDoor::AIBreakDoor(ClientMob*)
 {
-  // 基类 AIDoorInteract 的默认构造由 C++ 构造序列自动调用.
   f0028_u32 = 0;
   f002c_u32 = 0xffffffffU;
+  return;
 }
 
 // ---- ~AIBreakDoor @ 0x006a52c8

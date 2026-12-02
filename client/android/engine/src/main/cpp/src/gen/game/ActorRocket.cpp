@@ -18,8 +18,14 @@ void ActorRocket::load(void const*, int)
 {
 }
 
-void ActorRocket::enterWorld(World*)
+// ---- enterWorld @ 00d13a58
+void ActorRocket::enterWorld(World *param_2)
 {
+  ClientActor::enterWorld(reinterpret_cast<uintptr_t>(param_2));
+  uint32_t state = *thAt<0x1c4, uint32_t>(this);
+  this->changeState((ROCKET_STATE)state, true, false);
+  this->changeFuel(0, true, false);
+  return;
 }
 
 void ActorRocket::tick()

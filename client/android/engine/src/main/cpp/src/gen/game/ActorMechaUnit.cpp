@@ -19,12 +19,23 @@ void ActorMechaUnit::load(void const*, int)
 {
 }
 
-void ActorMechaUnit::enterWorld(World*)
+// ---- enterWorld @ 00d0d970
+void ActorMechaUnit::enterWorld(World *param_2)
 {
+  ClientActor::enterWorld(reinterpret_cast<uintptr_t>(param_2));
+  // 原库 World::addMechUnit(param_2, this), 世界指针按形参传入.
+  return;
 }
 
-void ActorMechaUnit::leaveWorld(bool)
+// ---- leaveWorld @ 00d0d98c
+void ActorMechaUnit::leaveWorld(bool param_2)
 {
+  uintptr_t world = *thAt<0x90, uintptr_t>(this);
+  if (world != 0) {
+    // 原库 World::removeMechUnit(world, this, ...), 反编译实参不全, 跳过该调用点.
+  }
+  ClientActor::leaveWorld(param_2);
+  return;
 }
 
 void ActorMechaUnit::tick()
@@ -39,8 +50,14 @@ void ActorMechaUnit::applyActorCollision(ClientActor*)
 {
 }
 
-void ActorMechaUnit::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
+// ---- onCull @ 00d0762c
+void ActorMechaUnit::onCull(Ogre::CullResult *param_2, Ogre::CullFrustum*)
 {
+  uint32_t renderable = *thAt<0x1fc, uint32_t>(this);
+  if (renderable != 0) {
+    // 原库 param_2+0x224 场景指针与 addRenderable 实参不完全可恢复, 跳过该调用点.
+  }
+  return;
 }
 
 // ---- needSyncAttribChanges @ 00d073f8
@@ -154,8 +171,17 @@ void ActorMechaUnit::setLoopType(char)
 {
 }
 
-void ActorMechaUnit::setMotionFromServer(int, float)
+// ---- setMotionFromServer @ 00d0d2bc
+void ActorMechaUnit::setMotionFromServer(int param_2, float param_3)
 {
+  if ((uint32_t)(param_2 - 2U) < 2U) {
+    this->setMove(param_2 == 2);
+  }
+  uintptr_t motion = *thAt<0xa8, uintptr_t>(this);
+  if (motion != 0) {
+    // 原库 MechaLocoMotion::setMotionFromServer, 反编译实参不全, 跳过该调用点.
+  }
+  return;
 }
 
 undefined4 ActorMechaUnit::setMove(bool)
@@ -173,8 +199,19 @@ void ActorMechaUnit::setRotSpeed(float arg1)
   return;
 }
 
+// ---- turnDir @ 00d08ff0
 void ActorMechaUnit::turnDir()
 {
+  if ((*thAt<0x208, int8_t>(this)) == 0) {
+    bool flip = (*thAt<0x200, int8_t>(this)) == 0;
+    (*thAt<0x200, bool>(this)) = flip;
+    this->setLoopType(0);
+    int32_t v = *thAt<0x204, int32_t>(this);
+    if (0 < v) {
+      (*thAt<0x204, int32_t>(this)) = 0x168 - v;
+    }
+  }
+  return;
 }
 
 void ActorMechaUnit::updatePushedObjects()

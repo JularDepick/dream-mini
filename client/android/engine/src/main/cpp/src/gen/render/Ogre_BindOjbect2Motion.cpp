@@ -3,6 +3,7 @@
 #include "gen/render/Ogre_BindOjbect2Motion.h"
 
 #include "gen/render/Ogre_MotionObjLife.h"
+#include "gen/render/Ogre_MovableObject.h"
 #include "gen/render/render_ptr_slot.h"
 
 Ogre::BindOjbect2Motion::BindOjbect2Motion()
@@ -105,9 +106,13 @@ void Ogre::BindOjbect2Motion::OnChildUpdate(Ogre::ObjectMotion* child, float dt,
 
 
 
-void Ogre::BindOjbect2Motion::SetNodePause(Ogre::MovableObject*, bool, float)
+// ---- SetNodePause @ 0x00eca4dc ----
+// 原库先把浮点时长乘一个未定名常量再转整数, 此处保留确定的虚调用与参数口径.
+void Ogre::BindOjbect2Motion::SetNodePause(Ogre::MovableObject* node, bool, float duration)
 
 {
+  unsigned int ticks = static_cast<unsigned int>(duration);
+  node->resetUpdate(ticks != 0, ticks);
 }
 
 void Ogre::BindOjbect2Motion::GetDataOnTime(float, Ogre::FRAME_DATA&)

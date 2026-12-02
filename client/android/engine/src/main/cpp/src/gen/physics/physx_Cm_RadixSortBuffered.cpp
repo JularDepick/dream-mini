@@ -4,6 +4,8 @@
 
 #include "gen/physics/physx_Cm_RadixSort.h"
 
+// 原库: 委派 RadixSort 构造并写入本类 vptr, 无额外可见字段写入.
+// ---- RadixSortBuffered @ 0x0143fac0 ----
 physx::Cm::RadixSortBuffered::RadixSortBuffered()
 {
 }

@@ -33,6 +33,8 @@ undefined4 physx::Dy::SetStepperTask::getReference()
   return (undefined4)0;
 }
 
+// 跳过: 两处均为未定名虚调用, 按规则不落地.
+// ---- release @ 0x01341628 ----
 void physx::Dy::SetStepperTask::release()
 {
 }

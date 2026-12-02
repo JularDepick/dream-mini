@@ -10,8 +10,12 @@ ActorLavaBall::ActorLavaBall(ActorLiving*, Ogre::Vector3 const&, int)
 {
 }
 
+// ---- ~ActorLavaBall @ 00cf1410
 ActorLavaBall::~ActorLavaBall()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在析构入口自行布置 vptr, 此处按语义保留槽值.
+  ActorFireBall::~ActorFireBall();
+  return;
 }
 
 void ActorLavaBall::save(flatbuffers::FlatBufferBuilder&)

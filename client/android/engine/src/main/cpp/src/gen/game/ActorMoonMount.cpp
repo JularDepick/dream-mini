@@ -6,8 +6,17 @@ ActorMoonMount::ActorMoonMount()
 {
 }
 
+// 原库 GOT 槽 0xd0e374 -> 本类 vtab 基址, 宿主无法取得真实值, 以 0 占位保留字段写入.
+static uint32_t iRam00d0e374 = 0;
+
+// ---- ~ActorMoonMount @ 00d0e34c
 ActorMoonMount::~ActorMoonMount()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在析构入口自行布置 vptr, 此处按语义保留槽值.
+  // 原库另写 param_1[0xb3] = vtab + 0x344 (二级子对象 vptr 槽).
+  (*thAt<0x2cc, uint32_t>(this)) = iRam00d0e374 + 0x344;
+  ActorHorse::~ActorHorse();
+  return;
 }
 
 void ActorMoonMount::save(flatbuffers::FlatBufferBuilder&)
@@ -42,8 +51,11 @@ undefined4 ActorMoonMount::init(int)
   return (undefined4)0;
 }
 
+// ---- startCharge @ 00d0fa48
 void ActorMoonMount::startCharge()
 {
+  ActorHorse::startCharge();
+  return;
 }
 
 void ActorMoonMount::endCharge()
@@ -54,8 +66,17 @@ void ActorMoonMount::doSkillAttack(ClientActor*)
 {
 }
 
-void ActorMoonMount::getHorseFlySkills(float*)
+// ---- getHorseFlySkills @ 00d0f714
+void ActorMoonMount::getHorseFlySkills(float *param_2)
 {
+  // 原库先调 ActorHorse::getHorseSkill(this,0x24,0), 再分支; 这些是基类具名调用.
+  uint32_t fly = ActorHorse::getHorseSkill(0x24, 0);
+  if (fly == 0) {
+    ActorHorse::getHorseFlySkills(reinterpret_cast<uintptr_t>(param_2));
+  } else {
+    ActorHorse::getHorseSkill(0x24, reinterpret_cast<uintptr_t>(param_2));
+  }
+  return;
 }
 
 void ActorMoonMount::checkBindPlayer(bool)
@@ -91,8 +112,10 @@ void ActorMoonMount::playAttackSound()
 {
 }
 
+// ---- setSkillCD @ 00d0e6cc
 void ActorMoonMount::setSkillCD(int, float)
 {
+  // 原库写 this + iRam00d0e6d8 (未解析 GOT 偏移), 该全局未定名, 跳过整个函数.
 }
 
 void ActorMoonMount_subvt1::index2Grid(int)

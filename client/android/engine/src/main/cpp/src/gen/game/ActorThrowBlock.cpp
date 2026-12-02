@@ -6,8 +6,21 @@ ActorThrowBlock::ActorThrowBlock()
 {
 }
 
+// ---- ~ActorThrowBlock @ 00d074f0
 ActorThrowBlock::~ActorThrowBlock()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在析构入口自行布置 vptr, 此处按语义保留槽值.
+  uintptr_t p1 = *thAt<0x1b8, uintptr_t>(this);
+  if (p1 != 0) {
+    // 原库经成员 vptr+4 调用第二虚槽; 目标未定名, 跳过该间接调用.
+  }
+  uintptr_t p2 = *thAt<0x1bc, uintptr_t>(this);
+  if (p2 != 0) {
+    // 原库经成员 vptr+4 调用第二虚槽; 目标未定名, 跳过该间接调用.
+    (*thAt<0x1bc, uintptr_t>(this)) = 0;
+  }
+  ClientActor::~ClientActor();
+  return;
 }
 
 void ActorThrowBlock::save(flatbuffers::FlatBufferBuilder&)
@@ -18,8 +31,11 @@ void ActorThrowBlock::load(void const*, int)
 {
 }
 
+// ---- enterWorld @ 00d0d984
 void ActorThrowBlock::enterWorld(World*)
 {
+  ClientActor::enterWorld(0);
+  return;
 }
 
 void ActorThrowBlock::leaveWorld(bool)
@@ -34,8 +50,14 @@ void ActorThrowBlock::update(float)
 {
 }
 
-void ActorThrowBlock::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
+// ---- onCull @ 00d07650
+void ActorThrowBlock::onCull(Ogre::CullResult *param_2, Ogre::CullFrustum*)
 {
+  uint32_t renderable = *thAt<0x1b8, uint32_t>(this);
+  if (renderable != 0) {
+    // 原库 param_2+0x224 场景指针与 addRenderable 实参不完全可恢复, 跳过该调用点.
+  }
+  return;
 }
 
 // ---- getObjType @ 00d074b0

@@ -2,12 +2,22 @@
 // class: ActorSkinNpc
 #include "gen/game/ActorSkinNpc.h"
 
-ActorSkinNpc::ActorSkinNpc()
+// ---- ActorSkinNpc @ 00d18a94
+ActorSkinNpc::ActorSkinNpc() : ClientActor()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在构造入口自行布置 vptr, 此处按语义保留槽值.
+  (*thAt<0x1b8, uint32_t>(this)) = 0;
+  (*thAt<0x1bc, uint32_t>(this)) = 0;
+  (*thAt<0x1c0, uint32_t>(this)) = 0;
+  return;
 }
 
+// ---- ~ActorSkinNpc @ 00d18a58
 ActorSkinNpc::~ActorSkinNpc()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在析构入口自行布置 vptr, 此处按语义保留槽值.
+  ClientActor::~ClientActor();
+  return;
 }
 
 void ActorSkinNpc::save(flatbuffers::FlatBufferBuilder&)

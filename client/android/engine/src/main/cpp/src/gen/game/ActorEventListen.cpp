@@ -10,8 +10,11 @@ ActorEventListen::ActorEventListen(ClientActor*)
 {
 }
 
+// ---- ~ActorEventListen @ 0x00d90004 ----
 ActorEventListen::~ActorEventListen()
 {
+  Release();
+  return;
 }
 
 void ActorEventListen::OnEvent(char const*, ObserverEvent const*)

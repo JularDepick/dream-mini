@@ -2,6 +2,15 @@
 // class: ActorBody
 #include "gen/game/ActorBody.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/game/ModelView.h"
+#include "gen/render/Ogre_Model.h"
+#include "gen/render/Ogre_FixedString.h"
+#include "gen/render/Ogre_ProgressBarIn3D.h"
+#include "gen/render/Ogre_Vector3.h"
+#include "gen/render/Ogre_Text3D.h"
+#include "gen/render/Ogre_Entity.h"
+
+typedef uintptr_t (*ui01_Fn)(...);
 #include "gen/render/Ogre_ColourValue.h"
 
 ActorBody::ActorBody()
@@ -59,8 +68,13 @@ void ActorBody::addIdleAnimal(int, int)
 {
 }
 
-void ActorBody::addNameTexId(int)
+// ---- addNameTexId @ 0x00cd5308 ----
+void ActorBody::addNameTexId(int p1)
 {
+  if (f0120_ptr != 0) {
+    ((Ogre::Text3D *)(uintptr_t)f0120_ptr)->addNameTexId(p1);
+  }
+  return;
 }
 
 undefined4 ActorBody::addTestPartModel(int, int)
@@ -149,8 +163,25 @@ void ActorBody::createHPChangeText(char const*, int, Ogre::ColorQuad const&, boo
 {
 }
 
-void ActorBody::detachUIModelView(ModelView*, int)
+// ---- detachUIModelView @ 0x00cd83ac ----
+void ActorBody::detachUIModelView(ModelView* arg1, int arg2)
 {
+  uintptr_t uVar1;
+  uintptr_t uVar2;
+
+  if (((int32_t)f01cc_u32) != 0)
+  {
+    uVar1 = rbGetPtrSlot(f01cc_u32);
+    reinterpret_cast<ModelView *>(uVar1)->setRootNode((Ogre::MovableObject *)0, (int)f01d0_u32);
+    reinterpret_cast<ModelView *>(uVar1)->setActorbody((ActorBody *)0, (int)f01d0_u32);
+    uVar2 = rbGetPtrSlot(f0060_ptr);
+    if (uVar2 != 0)
+    {
+      ((ui01_Fn)(*(uintptr_t *)(*(uintptr_t *)uVar2 + 0x38)))();
+    }
+    f01cc_u32 = 0;
+  }
+  return;
 }
 
 uint ActorBody::exchangePartFace(int, int, bool, char const*)
@@ -263,9 +294,16 @@ undefined4 ActorBody::getUp()
   return (undefined4)0;
 }
 
+// ---- getWorldMatrix @ 0x00cd7100 ----
 int * ActorBody::getWorldMatrix()
 {
-  return 0;
+  uintptr_t puVar1 = rbGetPtrSlot(f0060_ptr);
+
+  if ((*(char *)(puVar1 + 0x30)) != '\0')
+  {
+    ((ui01_Fn)(*(uintptr_t *)(*(uintptr_t *)puVar1 + 0x48)))(puVar1);
+  }
+  return (int *)((char *)puVar1 + 0x3c);
 }
 
 undefined4 ActorBody::hasAnimPlaying(int)
@@ -278,8 +316,16 @@ undefined4 ActorBody::hasWeaponAnimPlaying(int)
   return (undefined4)0;
 }
 
-void ActorBody::hideAvatarPartModel(int)
+// ---- hideAvatarPartModel @ 0x00cd839c ----
+void ActorBody::hideAvatarPartModel(int arg1)
 {
+  uintptr_t uVar1 = rbGetPtrSlot(f0048_ptr);
+
+  if (uVar1 != 0)
+  {
+    reinterpret_cast<Ogre::Model *>(uVar1)->ShowAvatar((int)arg1, false);
+  }
+  return;
 }
 
 void ActorBody::hideSpecailTryShapeAnim()
@@ -384,8 +430,22 @@ void ActorBody::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
 {
 }
 
+// ---- onDie @ 0x00cd7458 ----
 void ActorBody::onDie()
 {
+  uintptr_t uVar1 = rbGetPtrSlot(f0060_ptr);
+
+  if (uVar1 != 0)
+  {
+    reinterpret_cast<Ogre::Entity *>(uVar1)->stopMotion(0);
+    if (uVar1 != 0)
+    {
+      reinterpret_cast<Ogre::Entity *>(uVar1)->setOverlayColor((Ogre::ColourValue *)0);
+    }
+  }
+  this->show(true, false);
+  f01d5_u8 = 0;
+  return;
 }
 
 // ---- onEnterWorld @ 00cd7180
@@ -400,8 +460,11 @@ void ActorBody::onLeaveWorld()
 {
 }
 
+// ---- onRevive @ 0x00cdef24 ----
 void ActorBody::onRevive()
 {
+  this->setCurAnim(0, 0);
+  return;
 }
 
 void ActorBody::playAct(int)
@@ -425,8 +488,11 @@ void ActorBody::playAnimCheck(int, int)
 {
 }
 
+// ---- playAttack @ 0x00cdc3b4 ----
 void ActorBody::playAttack()
 {
+  this->playAnim(2);
+  return;
 }
 
 void ActorBody::playEffect(ACTORBODY_EFFECT)
@@ -441,8 +507,19 @@ void ActorBody::playLookAt(Ogre::Vector3 const&)
 {
 }
 
-void ActorBody::playMotion(char const*, int, bool)
+// ---- playMotion @ 0x00cd807c ----
+void ActorBody::playMotion(char const* arg1, int arg2, bool arg3)
 {
+  uintptr_t uVar1;
+  char *pcVar1;
+
+  if ((arg1 != 0) && ((uVar1 = rbGetPtrSlot(f0060_ptr)) != 0))
+  {
+    pcVar1 = Ogre::FixedString::insert(arg1, -1);
+    reinterpret_cast<Ogre::Entity *>(uVar1)->playMotion(Ogre::FixedString(pcVar1), false, arg2);
+    Ogre::FixedString::release(pcVar1);
+  }
+  return;
 }
 
 // ---- playRotate @ 00cd717c
@@ -506,8 +583,19 @@ void ActorBody::rotateBodyTo(WCoord const&, bool)
 {
 }
 
-void ActorBody::rotateTo(float)
+// ---- rotateTo @ 0x00cd668c ----
+void ActorBody::rotateTo(float arg1)
 {
+  uintptr_t uVar1;
+  uint32_t uVar2 = rb_fb(arg1);
+
+  if ((rbGetPtrSlot(f003c_ptr) != 0) &&
+     ((uVar1 = (uintptr_t)(*(uint32_t *)(rbGetPtrSlot(f003c_ptr) + 0xa8))) != 0))
+  {
+    f0030_f32 = rb_asf(uVar2);
+    *(uint32_t *)(uVar1 + 0xc) = uVar2;
+  }
+  return;
 }
 
 undefined4 ActorBody::seqType2ID(int)
@@ -582,20 +670,39 @@ void ActorBody::setFaceModel(int)
 {
 }
 
-void ActorBody::setHPColor(int, int, int, int)
+// ---- setHPColor @ 0x00cd4d4c ----
+void ActorBody::setHPColor(int arg1, int arg2, int arg3, int arg4)
 {
+  this->checkAndNewHPOBJ();
+  reinterpret_cast<Ogre::ProgressBarIn3D *>(rbGetPtrSlot(f0124_ptr))->setColor(arg1, arg2, arg3, arg4);
+  return;
 }
 
-void ActorBody::setHPTextrueName(char const*, char const*)
+// ---- setHPTextrueName @ 0x00cd4d74 ----
+void ActorBody::setHPTextrueName(char const* arg1, char const* arg2)
 {
+  this->checkAndNewHPOBJ();
+  reinterpret_cast<Ogre::ProgressBarIn3D *>(rbGetPtrSlot(f0124_ptr))->setTextrueName(arg1, arg2);
+  return;
 }
 
-void ActorBody::setHPVale(int, int)
+// ---- setHPVale @ 0x00cd4d28 ----
+void ActorBody::setHPVale(int arg1, int arg2)
 {
+  uintptr_t uVar1;
+
+  this->checkAndNewHPOBJ();
+  uVar1 = rbGetPtrSlot(f0124_ptr);
+  reinterpret_cast<Ogre::ProgressBarIn3D *>(uVar1)->setVale(arg1, arg2);
+  return;
 }
 
-void ActorBody::setHPVisible(bool)
+// ---- setHPVisible @ 0x00cd4d0c ----
+void ActorBody::setHPVisible(bool arg1)
 {
+  this->checkAndNewHPOBJ();
+  f030c_u8 = (unsigned char)arg1;
+  return;
 }
 
 void ActorBody::setHairColor(char const*, unsigned int, int)
@@ -644,16 +751,39 @@ void ActorBody::setRealScale(float)
 {
 }
 
-void ActorBody::setScale(float)
+// ---- setScale @ 0x00cd5d20 ----
+void ActorBody::setScale(float arg1)
 {
+  f01bc_u32 = rb_fb(arg1);
+  if (rbGetPtrSlot(f003c_ptr) == 0)
+  {
+    this->setRealScale(rb_asf(f01bc_u32));
+  }
+  return;
 }
 
-void ActorBody::setShowDialog(bool)
+// ---- setShowDialog @ 0x00cd52e0 ----
+void ActorBody::setShowDialog(bool arg1)
 {
+  uintptr_t uVar1 = rbGetPtrSlot(f0120_ptr);
+
+  if (uVar1 != 0)
+  {
+    reinterpret_cast<Ogre::Text3D *>(uVar1)->setDialogShow(arg1);
+  }
+  return;
 }
 
-void ActorBody::setVisibleDispayName(bool)
+// ---- setVisibleDispayName @ 0x00cd52f4 ----
+void ActorBody::setVisibleDispayName(bool arg1)
 {
+  uintptr_t uVar1 = rbGetPtrSlot(f0120_ptr);
+
+  if (uVar1 != 0)
+  {
+    reinterpret_cast<Ogre::Text3D *>(uVar1)->setVisible(arg1);
+  }
+  return;
 }
 
 // ---- setkeeplook @ 00cdabe0
@@ -671,8 +801,16 @@ void ActorBody::show(bool, bool)
 {
 }
 
-void ActorBody::showAvatarPartModel(int)
+// ---- showAvatarPartModel @ 0x00cd8378 ----
+void ActorBody::showAvatarPartModel(int arg1)
 {
+  uintptr_t uVar1 = rbGetPtrSlot(f0048_ptr);
+
+  if ((uVar1 != 0) && (reinterpret_cast<Ogre::Model *>(uVar1)->IsShowAvatar(arg1) == 0))
+  {
+    reinterpret_cast<Ogre::Model *>(uVar1)->ShowAvatar(arg1, true);
+  }
+  return;
 }
 
 void ActorBody::showNecklace(int)
@@ -695,12 +833,34 @@ void ActorBody::stopAllAnim()
 {
 }
 
-void ActorBody::stopAnim(int)
+// ---- stopAnim @ 0x00cd88b0 ----
+void ActorBody::stopAnim(int arg1)
 {
+  uintptr_t uVar1;
+  undefined4 uVar2 = this->seqType2ID(arg1);
+
+  uVar1 = rbGetPtrSlot(f0060_ptr);
+  if (uVar1 != 0)
+  {
+    reinterpret_cast<Ogre::Entity *>(uVar1)->stopAnim((int)uVar2);
+  }
+  return;
 }
 
-void ActorBody::stopAnimBySeqId(int)
+// ---- stopAnimBySeqId @ 0x00cd666c ----
+void ActorBody::stopAnimBySeqId(int arg1)
 {
+  uintptr_t uVar1 = rbGetPtrSlot(f0060_ptr);
+
+  if (f0158_u32 == (uint32_t)arg1)
+  {
+    f0158_u32 = 0xffffffffU;
+  }
+  if (uVar1 != 0)
+  {
+    reinterpret_cast<Ogre::Entity *>(uVar1)->stopAnim();
+  }
+  return;
 }
 
 void ActorBody::stopEffect(ACTORBODY_EFFECT)
@@ -722,8 +882,16 @@ void ActorBody::stopMotion(char const*)
 {
 }
 
-void ActorBody::stopMotion(int)
+// ---- stopMotion @ 0x00cd82e4 ----
+void ActorBody::stopMotion(int arg1)
 {
+  uintptr_t uVar1 = rbGetPtrSlot(f0060_ptr);
+
+  if (uVar1 != 0)
+  {
+    reinterpret_cast<Ogre::Entity *>(uVar1)->stopMotion();
+  }
+  return;
 }
 
 void ActorBody::stopWeaponAnim(int)

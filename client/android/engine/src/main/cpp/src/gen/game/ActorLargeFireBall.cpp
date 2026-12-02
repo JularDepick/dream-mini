@@ -10,8 +10,12 @@ ActorLargeFireBall::ActorLargeFireBall(ActorLiving*, Ogre::Vector3 const&, int)
 {
 }
 
+// ---- ~ActorLargeFireBall @ 00cf144c
 ActorLargeFireBall::~ActorLargeFireBall()
 {
+  // 原库把 vptr 写成 vtab+8; 宿主编译器在析构入口自行布置 vptr, 此处按语义保留槽值.
+  ActorFireBall::~ActorFireBall();
+  return;
 }
 
 void ActorLargeFireBall::save(flatbuffers::FlatBufferBuilder&)
@@ -22,8 +26,19 @@ void ActorLargeFireBall::load(void const*, int)
 {
 }
 
-void ActorLargeFireBall::onImpact(IntersectResult*)
+// ---- onImpact @ 00cf0810
+void ActorLargeFireBall::onImpact(IntersectResult *param_2)
 {
+  // 原库 param_2 是第二个参数 (IntersectResult*), 此处保持签名顺序; this 对应原 param_1.
+  if ((*reinterpret_cast<const int8_t *>(reinterpret_cast<const char *>(param_2) + 1)) != '\0') {
+    // 原库经成员 vptr+0x160 调用, 目标未定名, 跳过该间接调用.
+  }
+  // 原库经 this->f0090 成员 vptr+0x64 调用, 实参取值为下列字段; 目标未定名, 跳过该调用.
+  uintptr_t effect = *thAt<0x90, uintptr_t>(this);
+  uintptr_t argA = *thAt<0xa8, uintptr_t>(this) + 0x3c;
+  uint32_t argB = *thAt<0x1dc, uint32_t>(this);
+  this->setNeedClear(0);
+  return;
 }
 
 static_assert(sizeof(ActorLargeFireBall_layout32) == 480, "sizeof mismatch for ActorLargeFireBall");

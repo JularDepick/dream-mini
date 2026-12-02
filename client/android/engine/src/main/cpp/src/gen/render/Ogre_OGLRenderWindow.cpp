@@ -15,9 +15,11 @@ Ogre::OGLRenderWindow::OGLRenderWindow(Ogre::OGLRenderSystem*, _cg_ns_Ogre_Rende
 {
 }
 
+// ---- ~OGLRenderWindow @ 0x00f85320 ----
 Ogre::OGLRenderWindow::~OGLRenderWindow()
 
 {
+  this->onShutdown();
 }
 
 

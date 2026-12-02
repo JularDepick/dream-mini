@@ -2,8 +2,17 @@
 // class: google::protobuf::EnumDescriptorProto
 #include "gen/data/google_protobuf_EnumDescriptorProto.h"
 
+// ---- EnumDescriptorProto @ 0x0164e530
 google::protobuf::EnumDescriptorProto::EnumDescriptorProto()
 {
+  // 原库: 装 vptr(编译器生成), UnknownFieldSet 构造于 +0x04(仅 fields_=0),
+  //       再把 +0x14/+0x18/+0x1c/+0x20 四个槽清零, 最后 SharedCtor.
+  this->f0004_u32 = 0;
+  this->f0014_ptr = 0;
+  this->f0018_u32 = 0;
+  this->f001c_u32 = 0;
+  this->f0020_u32 = 0;
+  SharedCtor();
 }
 
 google::protobuf::EnumDescriptorProto::EnumDescriptorProto(google::protobuf::EnumDescriptorProto const&)

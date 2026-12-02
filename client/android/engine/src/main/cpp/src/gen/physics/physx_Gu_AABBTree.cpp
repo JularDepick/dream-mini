@@ -6,8 +6,11 @@ physx::Gu::AABBTree::AABBTree()
 {
 }
 
+// 原库: 调用本类 release().
+// ---- ~AABBTree @ 0x015432d8 ----
 physx::Gu::AABBTree::~AABBTree()
 {
+  release();
 }
 
 undefined4 physx::Gu::AABBTree::buildFromMesh(physx::Gu::SourceMesh&, unsigned int)

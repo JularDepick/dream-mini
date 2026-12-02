@@ -2,6 +2,7 @@
 // class: ActorBall
 #include "gen/game/ActorBall.h"
 #include "gen/render/Ogre_Vector3.h"
+#include "gen/game/BallLocoMotion.h"
 
 ActorBall::ActorBall()
 {
@@ -19,12 +20,27 @@ void ActorBall::load(void const*, int)
 {
 }
 
-void ActorBall::enterWorld(World*)
+// ---- enterWorld @ 0x00ccc704 ----
+void ActorBall::enterWorld(World* p1)
 {
+  ClientActor::enterWorld((uintptr_t)p1);
+  BallLocoMotion *pBall = (BallLocoMotion *)(uintptr_t)f00a8_ptr;
+  if (pBall != 0) {
+    pBall->checkPhysWorld();
+    pBall->attachPhysActor();
+  }
+  return;
 }
 
-void ActorBall::leaveWorld(bool)
+// ---- leaveWorld @ 0x00ccc71c ----
+void ActorBall::leaveWorld(bool p1)
 {
+  BallLocoMotion *pBall = (BallLocoMotion *)(uintptr_t)f00a8_ptr;
+  if (pBall != 0) {
+    pBall->detachPhysActor();
+  }
+  ClientActor::leaveWorld(p1);
+  return;
 }
 
 void ActorBall::tick()

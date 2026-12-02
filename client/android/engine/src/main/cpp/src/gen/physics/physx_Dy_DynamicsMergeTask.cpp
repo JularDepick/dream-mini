@@ -33,6 +33,8 @@ undefined4 physx::Dy::DynamicsMergeTask::getReference()
   return (undefined4)0;
 }
 
+// 跳过: 两次释放均为未定名虚调用, 按规则不落地.
+// ---- release @ 0x01341524 ----
 void physx::Dy::DynamicsMergeTask::release()
 {
 }
