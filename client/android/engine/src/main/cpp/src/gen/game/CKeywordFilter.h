@@ -20,7 +20,7 @@ public:
   undefined4 Creat();  // 0x00df11dc
   void addOneFilterString(char const*, int, unsigned char, unsigned int, unsigned int, unsigned int);  // 0x00df1b98
   int enc_get_utf8_size(char const*);  // 0x00df11e0
-  void enc_utf8_to_unicode_one(char const*, unsigned short*);  // 0x00df1238
+  undefined4 enc_utf8_to_unicode_one(char const*, unsigned short*);  // 0x00df1238, 返回槽在 r0
   undefined4 isFilter(char*, bool);  // 0x00df35c8
   void setCheckPingyin(bool);  // 0x00df15c4
   void setDivideTokens(unsigned char*, unsigned char*);  // 0x00df1a54

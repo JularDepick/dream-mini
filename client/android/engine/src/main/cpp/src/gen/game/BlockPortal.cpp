@@ -135,8 +135,9 @@ void BlockPortal::placePortal(World*, WCoord const&, bool)
 {
 }
 
-void BlockPortal::tryCreatePortal(World*, WCoord&, int, int, int)
+undefined4 BlockPortal::tryCreatePortal(World*, WCoord&, int, int, int)
 {
+  return (undefined4)0;
 }
 
 static_assert(sizeof(BlockPortal_layout32) == 12, "sizeof mismatch for BlockPortal");

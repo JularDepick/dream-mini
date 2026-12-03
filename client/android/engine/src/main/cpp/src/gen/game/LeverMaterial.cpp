@@ -119,8 +119,9 @@ undefined4 LeverMaterial::getFuncBlockTrigger(World*, WCoord const&)
   return (undefined4)0;
 }
 
-void LeverMaterial::hasTriggerSThruster(World*, WCoord const&, int)
+undefined4 LeverMaterial::hasTriggerSThruster(World*, WCoord const&, int)
 {
+  return (undefined4)0;
 }
 
 undefined4 LeverMaterial::newObject()

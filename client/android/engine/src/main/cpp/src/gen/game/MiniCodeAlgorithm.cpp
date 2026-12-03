@@ -38,16 +38,18 @@ void MiniCodeAlgorithm::generateBlocksPosAtSphereOuter(_cg_tmpl_std_vector_WCoor
 {
 }
 
-void MiniCodeAlgorithm::getValueOfAxis(WCoord const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+undefined4 MiniCodeAlgorithm::getValueOfAxis(WCoord const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
+  return (undefined4)0;
 }
 
 void MiniCodeAlgorithm::setPos(WCoord&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int)
 {
 }
 
-void MiniCodeAlgorithm::squaredDistance(double, double, double, double, double, double)
+undefined4 MiniCodeAlgorithm::squaredDistance(double, double, double, double, double, double)
 {
+  return (undefined4)0;
 }
 
 void MiniCodeAlgorithm::stretchToAxis(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, int, int, int, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord)

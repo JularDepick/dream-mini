@@ -22,7 +22,7 @@ public:
   int * blockLoad(Ogre::FixedString const&, int);  // 0x00ee42d0
   int * blockLoadEx(Ogre::FixedString const&, int);  // 0x00ee48a0
   bool checkLoadingRecord();  // 0x00ee3e60
-  void checkResource(void*, Ogre::Resource*&);  // 0x00ee4a0c
+  float checkResource(void*, Ogre::Resource*&);  // 0x00ee4a0c
   void chkBatchGCResouces();  // 0x00ee4d68
   void doGCWork(unsigned int);  // 0x00ee4b90
   void forceReload(Ogre::FixedString const&);  // 0x00ee420c

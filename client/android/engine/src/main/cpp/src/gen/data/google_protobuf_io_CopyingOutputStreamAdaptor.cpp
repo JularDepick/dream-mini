@@ -44,6 +44,7 @@ bool google::protobuf::io::CopyingOutputStreamAdaptor::Flush()
 // ---- WriteBuffer @ 0x0166e128
 // 原库: 出错即 false; 有数据时调底层 Write, 失败置 had_error_ 并释放缓冲;
 //       成功后 byte_count_ += buffer_used_, buffer_used_ = 0.
+// ---- WriteBuffer @ 0x0166e128
 bool google::protobuf::io::CopyingOutputStreamAdaptor::WriteBuffer()
 {
   if (had_error_) return false;
@@ -90,6 +91,7 @@ void google::protobuf::io::CopyingOutputStreamAdaptor::BackUp(int count)
 
 // ---- ByteCount @ 0x0166d924 (16 字节)
 // 反汇编: 读 +0x20 (buffer_used_) 与 +0x10/+0x14 组成的 int64 byte_count_, 相减后回.
+// ---- ByteCount @ 0x0166d924
 long long google::protobuf::io::CopyingOutputStreamAdaptor::ByteCount() const
 {
   return byte_count_ - static_cast<long long>(buffer_used_);

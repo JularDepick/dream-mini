@@ -74,8 +74,26 @@ void physx::Gu::PersistentContactManifold::drawTriangle(physx::Cm::RenderOutput&
 {
 }
 
-void physx::Gu::PersistentContactManifold::recordWarmStart(unsigned char*, unsigned char*, unsigned char&)
+// ---- recordWarmStart @ 0x015d0eac ----
+// 原库: 先取 +0x42 的触点个数写回出参, 个数为 0 时不拷; 否则按 8 位下标把 +0x43.. 与 +0x47.. 两段
+// 逐字节抄到两个输出缓冲, 下标以 0xff 回绕; 本类非多态, 裸偏移即宿主偏移.
+void physx::Gu::PersistentContactManifold::recordWarmStart(unsigned char* indices, unsigned char* localPoints, unsigned char& count)
 {
+  unsigned char* base = reinterpret_cast<unsigned char*>(this);
+  count = *reinterpret_cast<unsigned char*>(base + 0x42);
+  if (count == 0u)
+  {
+    return;
+  }
+  const unsigned char* srcIndices = base + 0x43;
+  const unsigned char* srcPoints = base + 0x47;
+  unsigned int i = 0u;
+  do
+  {
+    indices[i] = srcIndices[i];
+    localPoints[i] = srcPoints[i];
+    i = (i + 1u) & 0xffu;
+  } while (i < static_cast<unsigned int>(*reinterpret_cast<unsigned char*>(base + 0x42)));
 }
 
 void physx::Gu::PersistentContactManifold::reduceBatchContacts(physx::Gu::PersistentContact const*, unsigned int, float)
@@ -98,10 +116,40 @@ void physx::Gu::PersistentContactManifold::reduceContactsForPCM(physx::shdfnd::a
 {
 }
 
-void physx::Gu::PersistentContactManifold::replaceManifoldPoint(physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec4V const&, physx::shdfnd::aos::FloatV const&)
+int physx::Gu::PersistentContactManifold::replaceManifoldPoint(physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec4V const&, physx::shdfnd::aos::FloatV const&)
 {
+  return 0;
 }
 
-void physx::Gu::PersistentContactManifold::setWarmStart(unsigned char const*, unsigned char const*, unsigned char)
+// ---- setWarmStart @ 0x015d0ef4 ----
+// 原库: +0x42 记触点个数, 随后按个数逐字节把两个输入缓冲写进 +0x43.. 与 +0x47..;
+// 每个触点一段 if 保护, 与原始展开的 4 级判断一致.
+void physx::Gu::PersistentContactManifold::setWarmStart(unsigned char const* indices, unsigned char const* localPoints, unsigned char count)
 {
+  unsigned char* base = reinterpret_cast<unsigned char*>(this);
+  *reinterpret_cast<unsigned char*>(base + 0x42) = count;
+  if (count == 0u)
+  {
+    return;
+  }
+  *reinterpret_cast<unsigned char*>(base + 0x43) = indices[0];
+  *reinterpret_cast<unsigned char*>(base + 0x47) = localPoints[0];
+  if (count < 2u)
+  {
+    return;
+  }
+  *reinterpret_cast<unsigned char*>(base + 0x44) = indices[1];
+  *reinterpret_cast<unsigned char*>(base + 0x48) = localPoints[1];
+  if (count == 2u)
+  {
+    return;
+  }
+  *reinterpret_cast<unsigned char*>(base + 0x45) = indices[2];
+  *reinterpret_cast<unsigned char*>(base + 0x49) = localPoints[2];
+  if (count == 3u)
+  {
+    return;
+  }
+  *reinterpret_cast<unsigned char*>(base + 0x46) = indices[3];
+  *reinterpret_cast<unsigned char*>(base + 0x4a) = localPoints[3];
 }

@@ -18,7 +18,7 @@ public:
   virtual void doBeforeLeaving() = 0;  // vt[4] descendant own=__cxa_pure_virtual
   // ---- non-virtual member functions ----
   void addTransition(PlayerStateTransition, PlayerStateID);  // 0x00980a00
-  void getCurTick();  // 0x00dfe734
+  undefined4 getCurTick();  // 0x00dfe734, 返回槽在 r0
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[20];
   // f0018_unknown: width unknown (guess)

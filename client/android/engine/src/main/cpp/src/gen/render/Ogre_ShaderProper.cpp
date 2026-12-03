@@ -13,6 +13,7 @@ Ogre::ShaderProper::ShaderProper()
 // 原库汇编四条写: WriteUint64(this[0],this[4]) / WriteUint64(this[8],this[0xc]) /
 // WriteUint32(this[0x10]) / WriteUint32(this[0x14]).
 // 每次 r0 都是 buf(r4), 所以 buf 是显式实参, 不是 this.
+// ---- packToBinary_2 @ 0x00eb3288
 void Ogre::ShaderProper::packToBinary(CBuffer& buf)
 {
   buf.WriteUint64(m_qword0);
@@ -24,6 +25,7 @@ void Ogre::ShaderProper::packToBinary(CBuffer& buf)
 // ---- unPackFromBinary @ 00eb32b4 ----
 // 原库汇编把 ReadUint64 的 r0:r1 直接 str 到 [r4] / [r4,#4] 与 [r4,#8] / [r4,#0xc],
 // 再 ReadUint32 存 [r4,#0x10] 与 [r4,#0x14], 次序与 pack 完全对称.
+// ---- unPackFromBinary_2 @ 0x00eb32b4
 void Ogre::ShaderProper::unPackFromBinary(CBuffer& buf)
 {
   m_qword0 = buf.ReadUint64();

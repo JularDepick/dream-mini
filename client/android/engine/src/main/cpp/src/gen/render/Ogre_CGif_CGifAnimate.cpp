@@ -320,6 +320,7 @@ CGifFrame* CGifAnimate::LoadNextFrame()
 
 // ---- LoadFrameByIndex @ 01036cbc
 // 越界时原库返回未初始化的栈值(反编译 iVar1 未赋值); 这里明确返回 0 并在此标注.
+// ---- LoadFrameByIndex_2 @ 0x01036cbc
 CGifFrame* CGifAnimate::LoadFrameByIndex(int index)
 {
   if (index < 0 || static_cast<int>(mFrameCount) <= index) {

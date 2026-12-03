@@ -22,7 +22,7 @@ public:
   void raycast(physx::PxVec3 const&, physx::PxVec3 const&, float&, physx::Sq::PrunerCallback&);  // 0x01377258
   void release();  // 0x01370eec
   undefined4 removeMarkedObjects(unsigned int);  // 0x013710b0
-  void removeObject(unsigned int, unsigned int, unsigned int&);  // 0x01371c78
+  int removeObject(unsigned int, unsigned int, unsigned int&);  // 0x01371c78
   void shiftOrigin(physx::PxVec3 const&);  // 0x013711cc
   void swapIndex(unsigned int, unsigned int);  // 0x01372000
   void sweep(physx::Gu::ShapeData const&, physx::PxVec3 const&, float&, physx::Sq::PrunerCallback&);  // 0x01375c00

@@ -19,7 +19,7 @@ public:
   void decryptLogFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a35408
   void drawBounds(CollideAABB const*);  // 0x00a348e0
   void drawCamera(Ogre::WorldPos&, Ogre::Quaternion&);  // 0x00a34ad4
-  void getCameraFov();  // 0x00a35244
+  float getCameraFov();  // 0x00a35244, 返回槽在 r0
   undefined4 getCameraInfo();  // 0x00a35300
   undefined4 getCameraPos();  // 0x00a35214
   undefined4 getCameraRot();  // 0x00a3522c

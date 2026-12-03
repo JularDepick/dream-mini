@@ -24,7 +24,7 @@ public:
   virtual undefined4 getSectionType();  // vt[10]
   // ---- non-virtual member functions ----
   void getBlockVertexLight(WCoord const&, float*);  // 0x009c7918
-  void getNeighborCover(WCoord const&, SolidBlockMaterial*, int, DirectionType);  // 0x009c78bc
+  undefined4 getNeighborCover(WCoord const&, SolidBlockMaterial*, int, DirectionType);  // 0x009c78bc, 返回槽在 r0
   // ---- static data members ----
   static unsigned int CornerNeighborCoord;
   static unsigned int SideNeighborCoord;

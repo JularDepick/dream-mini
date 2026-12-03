@@ -71,8 +71,9 @@ void MapEditManager::CancelSelectEndPos()
   return;
 }
 
-void MapEditManager::CharToInt(char*)
+undefined4 MapEditManager::CharToInt(char*)
 {
+  return (undefined4)0;
 }
 
 void MapEditManager::CheckCmd(_cg_tmpl_std_vector_MAP_EDIT_CMD_DATA_std_allocator_MAP_EDIT_CMD_DATA, int&, MAP_EDIT_CMD_DATA*, int)

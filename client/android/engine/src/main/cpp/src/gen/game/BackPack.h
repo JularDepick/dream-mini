@@ -22,13 +22,13 @@ public:
   int addItem(int, int, int, int, int const*, void*, char const*);  // 0x009c1f58
   void addItemToEquip(int, int, int);  // 0x009c1ec0
   int addItemWithPickUp(int, int, int, int, int const*, void*, char const*);  // 0x009c22e4
-  void addStorageItem(int, int, int);  // 0x009c6ac8
+  undefined4 * addStorageItem(int, int, int);  // 0x009c6ac8, 返回槽在 r0
   void afterChangeGrid(int);  // 0x009c1c40
   void attachContainer(BaseContainer*);  // 0x009c2a14
   undefined4 canPutItem(int);  // 0x009c29b4
-  void checkCanCraftNum(int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int);  // 0x009c36bc
+  undefined4 checkCanCraftNum(int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int);  // 0x009c36bc, 返回槽在 r0
   uint checkCraftingMaterial(int);  // 0x009c42c0
-  void checkOneMaterialCraftNum(int, int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int, bool);  // 0x009c2e0c
+  undefined4 checkOneMaterialCraftNum(int, int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int, bool);  // 0x009c2e0c, 返回槽在 r0
   void clearEnchant(int);  // 0x009c3030
   void clearPack();  // 0x009c2a8c
   void clearPackByType(int);  // 0x009c2a80

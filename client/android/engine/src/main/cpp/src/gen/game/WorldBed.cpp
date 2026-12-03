@@ -50,9 +50,40 @@ undefined4 WorldBed::save(flatbuffers::FlatBufferBuilder&)
   return (undefined4)0;
 }
 
-undefined4 WorldBed::load(void const*)
+// ---- load @ 0x0071f584 ----
+undefined4 WorldBed::load(void const *arg1)
 {
-  return (undefined4)0;
+  const char *p = reinterpret_cast<const char *>(arg1);
+  const char *vtable = p - *reinterpret_cast<const int32_t *>(p);
+  const char *common = 0;
+  if (4 < *reinterpret_cast<const uint16_t *>(vtable)) {
+    uint32_t off = reinterpret_cast<const uint16_t *>(vtable)[2];
+    const char *field = p + off;
+    if (off != 0) {
+      common = field + *reinterpret_cast<const int32_t *>(field);
+    }
+  }
+  WorldContainer::loadContainerCommon(reinterpret_cast<FBSave::ContainerCommon const *>(common));
+  uint32_t uVar2 = 0;
+  uint32_t uVar4 = 0;
+  if (6 < *reinterpret_cast<const uint16_t *>(vtable)) {
+    uint32_t off = reinterpret_cast<const uint16_t *>(vtable)[3];
+    if (off != 0) {
+      uVar2 = *reinterpret_cast<const uint32_t *>(p + off);
+      uVar4 = *reinterpret_cast<const uint32_t *>(p + off + 4);
+    }
+  }
+  *thAt<0x50, uint32_t>(this) = uVar2;
+  *thAt<0x54, uint32_t>(this) = uVar4;
+  int16_t sVar6 = 0;
+  if (8 < *reinterpret_cast<const uint16_t *>(vtable)) {
+    uint32_t off = reinterpret_cast<const uint16_t *>(vtable)[4];
+    if (off != 0) {
+      sVar6 = (int16_t)(int8_t)(*(p + off));
+    }
+  }
+  *thAt<0x58, int16_t>(this) = sVar6;
+  return 1;
 }
 
 void WorldBed::getEffectPos(int)

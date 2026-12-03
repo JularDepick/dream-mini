@@ -37,7 +37,7 @@ public:
   virtual ~BindOjbect2Motion();  // vt[16..17]
   virtual void SetNodePause(Ogre::MovableObject*, bool, float);  // vt[20]
   // ---- non-virtual member functions ----
-  void GetDataOnTime(float, Ogre::FRAME_DATA&);  // 0x00ecb17c
+  float GetDataOnTime(float, Ogre::FRAME_DATA&);  // 0x00ecb17c
   // ---- fields (offset / type / confidence), from struct-extract ----
   // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
   static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");

@@ -5,6 +5,9 @@
 static int32_t iRam006be14c = 0;
 #include "gen/game/ActorBody.h"
 #include "gen/game/NavigationPath.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/ClientMob.h"
+#include "gen/game/ClientActorMgr.h"
 
 AIWander::AIWander()
 {
@@ -39,12 +42,16 @@ void AIWander::continueRun()
   return;
 }
 
+// ---- start @ 0x006be150 ----
 void AIWander::start()
 {
+  reinterpret_cast<NavigationPath *>(*(uint32_t *)((uintptr_t)f0008_ptr + 0xbc))->tryMoveTo((int)f000c_u32, (int)f0010_u32, (int)f0014_u32, *reinterpret_cast<float *>(&f0018_u32), -1, -1, false);
 }
 
+// ---- reset @ 0x006be17c ----
 void AIWander::reset()
 {
+  reinterpret_cast<NavigationPath *>(*(uint32_t *)((uintptr_t)f0008_ptr + 0xbc))->clearPathEntity();
 }
 
 void AIWander::update()

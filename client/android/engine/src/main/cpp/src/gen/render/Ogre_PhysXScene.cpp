@@ -21,8 +21,9 @@ void Ogre::PhysXScene::AddArticulationLinkChassis(Ogre::VehicleArticulation*, Og
 {
 }
 
-void Ogre::PhysXScene::AddRigidDynamicActor(Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const&, float, float, float, float, bool, void*, Ogre::Vector3 const*, bool)
+int Ogre::PhysXScene::AddRigidDynamicActor(Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const&, float, float, float, float, bool, void*, Ogre::Vector3 const*, bool)
 {
+  return (int)0;
 }
 
 void Ogre::PhysXScene::AddRigidDynamicActor(Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const*, Ogre::Vector3 const*, unsigned int, float, float, float, float, bool, void*)
@@ -41,12 +42,14 @@ void Ogre::PhysXScene::AddRigidDynamicActor(Ogre::Vector3 const&, Ogre::Quaterni
 {
 }
 
-void Ogre::PhysXScene::AddRigidDynamicActor(Ogre::Vector3 const&, Ogre::Quaternion const&, float, float, float, float, float, float, bool, void*, Ogre::Vector3 const*, int, bool)
+int Ogre::PhysXScene::AddRigidDynamicActor(Ogre::Vector3 const&, Ogre::Quaternion const&, float, float, float, float, float, float, bool, void*, Ogre::Vector3 const*, int, bool)
 {
+  return (int)0;
 }
 
-void Ogre::PhysXScene::AddRigidDynamicChassis(Ogre::Vector3 const&, Ogre::Quaternion const&, float, float, float, float, float, bool, void*, Ogre::Vector3 const*, bool, Ogre::BoxMesh const&)
+int Ogre::PhysXScene::AddRigidDynamicChassis(Ogre::Vector3 const&, Ogre::Quaternion const&, float, float, float, float, float, bool, void*, Ogre::Vector3 const*, bool, Ogre::BoxMesh const&)
 {
+  return (int)0;
 }
 
 void Ogre::PhysXScene::AddRigidDynamicVehicle(Ogre::Vector3 const&, Ogre::Quaternion const&, float, float, float, float, float, bool, void*, Ogre::Vector3 const*, bool, _cg_tmpl_std_vector_Ogre_RAWMesh_std_allocator_Ogre_RAWMesh_const, physx::PxVehicleDrive4W*&)
@@ -57,16 +60,19 @@ void Ogre::PhysXScene::AddRigidDynamicVehicleArticulation(Ogre::Vector3 const&, 
 {
 }
 
-void Ogre::PhysXScene::AddRigidDynamicVehicleAssemble(Ogre::Vector3 const&, Ogre::Quaternion const&, float, float, float, float, float, bool, void*, Ogre::Vector3 const*, bool, _cg_tmpl_std_vector_Ogre_BoxMesh_std_allocator_Ogre_BoxMesh_const, _cg_tmpl_std_vector_Ogre_RAWMesh_std_allocator_Ogre_RAWMesh_const, Ogre::VehicleCreateParam const&, physx::PxVehicleDriveCustom*&)
+int Ogre::PhysXScene::AddRigidDynamicVehicleAssemble(Ogre::Vector3 const&, Ogre::Quaternion const&, float, float, float, float, float, bool, void*, Ogre::Vector3 const*, bool, _cg_tmpl_std_vector_Ogre_BoxMesh_std_allocator_Ogre_BoxMesh_const, _cg_tmpl_std_vector_Ogre_RAWMesh_std_allocator_Ogre_RAWMesh_const, Ogre::VehicleCreateParam const&, physx::PxVehicleDriveCustom*&)
 {
+  return (int)0;
 }
 
-void Ogre::PhysXScene::AddRigidDynamicWheel(Ogre::Vector3 const&, Ogre::Quaternion const&, float, float, float, float, float, bool, void*, Ogre::Vector3 const*, bool, Ogre::RAWMesh const&, float, float)
+int Ogre::PhysXScene::AddRigidDynamicWheel(Ogre::Vector3 const&, Ogre::Quaternion const&, float, float, float, float, float, bool, void*, Ogre::Vector3 const*, bool, Ogre::RAWMesh const&, float, float)
 {
+  return (int)0;
 }
 
-void Ogre::PhysXScene::AddRigidStaticActor(Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const&, float, float, float, void*, Ogre::Vector3 const*)
+int Ogre::PhysXScene::AddRigidStaticActor(Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const&, float, float, float, void*, Ogre::Vector3 const*)
 {
+  return (int)0;
 }
 
 void Ogre::PhysXScene::AddRigidStaticActor(Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const*, Ogre::Vector3 const*, unsigned int, float, float, float, void*)
@@ -101,6 +107,7 @@ void Ogre::PhysXScene::AddShape(Ogre::RigidDynamicActor*, Ogre::Vector3 const&, 
 {
 }
 
+// ---- CreateArticulationJoint @ 0x00b1c5dc
 int * Ogre::PhysXScene::CreateArticulationJoint(Ogre::RigidDynamicActor*, Ogre::JointCreateParam const&, long long, int)
 {
   return 0;
@@ -134,6 +141,7 @@ void Ogre::PhysXScene::DebugRender(Ogre::DebugRenderer*)
 
 // ---- DebugVehicle @ 0x00b20f58
 // 原库把 +0x78 的 VehicleArticulationManager 子对象连同 5 个实参转给 debugRender.
+// ---- DebugVehicle_2 @ 0x00b20f58
 void Ogre::PhysXScene::DebugVehicle(unsigned int flags, unsigned int mode, Ogre::UIRenderer* uiRenderer, void* const& data, Ogre::DebugRenderer* debugRenderer)
 {
   (thAt<0x78, Ogre::VehicleArticulationManager>(this))->debugRender(flags, mode, uiRenderer, data, debugRenderer);
@@ -152,11 +160,13 @@ void Ogre::PhysXScene::DeleteRigidActor(Ogre::RigidBaseActor*)
 {
 }
 
+// ---- DeleteRigidDynamicVehicle @ 0x00b1c318
 void Ogre::PhysXScene::DeleteRigidDynamicVehicle(physx::PxVehicleWheels* param_2)
 {
   (thAt<0x78, Ogre::VehicleManager>(this))->deleteVehicle(param_2);
 }
 
+// ---- DeleteRigidDynamicVehicleArticulation @ 0x00b1c324
 void Ogre::PhysXScene::DeleteRigidDynamicVehicleArticulation(Ogre::VehicleArticulation* param_2)
 {
   (thAt<0x78, Ogre::VehicleArticulationManager>(this))->deleteVehicleArticulation(param_2);
@@ -172,6 +182,7 @@ void Ogre::PhysXScene::DeleteRoleController(Ogre::RoleController*)
 //     原库只把 flags 置 1, 三个回调与 filterCallback 传 0; 六个实参的落位(r2/r3/栈两字)与
 //     该签名逐字对上. 第二实参寄存器 r1 在反汇编里确实没有被写入(沿用调用方残值), 这里按 0 传.
 //   vt+0xdc = PxScene::fetchResults(block=true, errorState=0), 实参 r1=1/r2=0 与签名对上.
+// ---- FrameMove_2 @ 0x00b1c0b0
 void Ogre::PhysXScene::FrameMove(float dt)
 {
   void* scene = reinterpret_cast<void*>(static_cast<uintptr_t>(f0008_ptr));
@@ -223,6 +234,7 @@ void Ogre::PhysXScene::ResetRigidDynamicVehicleArticulation(Ogre::Vector3 const&
 // ---- SetBounceThresholdVelocity @ 0x00b1c134 ----
 // 反汇编: +0x8 PxScene* 非空即走 vt+0xf8 = setBounceThresholdVelocity(PxReal), 浮点实参
 // 原样留在 s0, 所以反汇编里看不到 r0/r1 的赋值.
+// ---- SetBounceThresholdVelocity_2 @ 0x00b1c134
 void Ogre::PhysXScene::SetBounceThresholdVelocity(float threshold)
 {
   void* scene = reinterpret_cast<void*>(static_cast<uintptr_t>(f0008_ptr));
@@ -237,6 +249,7 @@ void Ogre::PhysXScene::SetBounceThresholdVelocity(float threshold)
 // ---- SetGravity @ 0x00b1c0f4 ----
 // 反汇编: 栈上拼 12 字节 {0, 实参位型, 0} 作 PxVec3(即重力只有 Y 分量),
 // 再走 PxScene vt+0xf0 = setGravity(PxVec3 const&)(r1 = 该缓冲地址).
+// ---- SetGravity_2 @ 0x00b1c0f4
 void Ogre::PhysXScene::SetGravity(float y)
 {
   void* scene = reinterpret_cast<void*>(static_cast<uintptr_t>(f0008_ptr));
@@ -268,6 +281,7 @@ void Ogre::PhysXScene::UpdateArticulationJoint(float)
 // sret 约定"(12 字节结构体 r0 收隐藏返回指针, r1 才是 this), 即 PxScene::getGravity()。
 // 取到的重力再连同 dt 交给 VehicleArticulationManager::update(this+0x78, dt, gravity)。
 // 原库这两个指针全程不做空判, 这里保持同形。
+// ---- UpdateVehicleManager_2 @ 0x00b1ca3c
 void Ogre::PhysXScene::UpdateVehicleManager(float dt)
 {
   void* scene = reinterpret_cast<void*>(static_cast<uintptr_t>(f0008_ptr));

@@ -18,7 +18,7 @@ public:
   void gcCustomModel(int);  // 0x00992408
   undefined4 genAnimModel(Ogre::FixedString, unsigned char*, int);  // 0x009929b0
   undefined4 genCustomModelByPath(char const*);  // 0x00992134
-  void genItemModel(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, _cg_tmpl_std_vector_unsigned_int_std_allocator_unsigned_int, ITEM_MESH_TYPE, bool);  // 0x00992a08
+  undefined4 genItemModel(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, _cg_tmpl_std_vector_unsigned_int_std_allocator_unsigned_int, ITEM_MESH_TYPE, bool);  // 0x00992a08, 返回槽在 r0
   int getFullyModelData(Ogre::FixedString);  // 0x00992224
   // ---- static data members ----
   static unsigned int check_pos;

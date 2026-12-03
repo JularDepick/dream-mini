@@ -30,6 +30,7 @@ int Ogre::SkeletonInstance::getBoneName(int)
   return (int)0;
 }
 
+// ---- getBoneRotation @ 0x00ee6e78
 undefined4 * Ogre::SkeletonInstance::getBoneRotation(int)
 {
   return 0;

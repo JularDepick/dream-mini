@@ -22,10 +22,10 @@ public:
   undefined4 * checkSoundPath(char const*);  // 0x009a242c
   void clearParticleEffect();  // 0x009a1268
   int getParticleOnPos(WCoord const&, char const*);  // 0x009a1284
-  void playActorSound(ClientActor*, char const*, float, float, bool, bool, int);  // 0x009a26f8
+  undefined4 * playActorSound(ClientActor*, char const*, float, float, bool, bool, int);  // 0x009a26f8, 返回槽在 r0
   void playBlockCrackEffect(WCoord const&, int, long long);  // 0x009a2db8
   void playBlockDestroyEffect(int, WCoord const&, DirectionType, int, int);  // 0x009a2b34
-  void playLoopSound(WCoord const&, char const*, float, float);  // 0x009a2564
+  undefined4 * playLoopSound(WCoord const&, char const*, float, float);  // 0x009a2564, 返回槽在 r0
   void playMusicGrid(WCoord const&, char const*, float, bool, int);  // 0x009a4638
   void playParticleEffect(char const*, WCoord const&, int, float, float, bool, int, int, Ogre::ColorQuad, char*);  // 0x009a37dc
   void playParticleEffectCommon(int, char const*, WCoord const&, int, float, float, bool, int, int, Ogre::ColorQuad, char*);  // 0x009a33fc

@@ -70,8 +70,9 @@ void ContainerOneQuarterBlock::getBlockGeomID(int*, int*)
 {
 }
 
-void ContainerOneQuarterBlock::getPlacePosIndex(Ogre::Vector3 const&, bool, int)
+undefined4 ContainerOneQuarterBlock::getPlacePosIndex(Ogre::Vector3 const&, bool, int)
 {
+  return (undefined4)0;
 }
 
 static_assert(sizeof(ContainerOneQuarterBlock_layout32) == 104, "sizeof mismatch for ContainerOneQuarterBlock");

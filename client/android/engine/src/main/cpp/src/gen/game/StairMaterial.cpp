@@ -56,8 +56,13 @@ undefined4 * StairMaterial::getPhisicMeshBit(BaseSection*, WCoord const&)
   return 0;
 }
 
-void StairMaterial::getProtoBlockGeomID(int*, int*)
+// ---- getProtoBlockGeomID @ 006e9d88 ----
+void StairMaterial::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  // 原库把原型几何组编号出参写 0, 几何模板编号出参写 2.
+  *arg1 = 0;
+  *arg2 = 2;
+  return;
 }
 
 void StairMaterial::GetMeshIDFromBlocks(BaseSection*, WCoord const&, int&, bool&)

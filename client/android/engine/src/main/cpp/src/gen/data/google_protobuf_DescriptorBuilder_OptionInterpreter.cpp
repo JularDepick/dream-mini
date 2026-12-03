@@ -17,8 +17,9 @@ void google::protobuf::DescriptorBuilder::OptionInterpreter::AddWithoutInterpret
 {
 }
 
-void google::protobuf::DescriptorBuilder::OptionInterpreter::ExamineIfOptionIsSet(_cg_tmpl_gnu_cxx_normal_iterator_google_protobuf_FieldDescriptor_const_const_std_vector_google_protobuf_FieldDescriptor_const_std_allocator_google_protobuf_FieldDescriptor_const, _cg_tmpl_gnu_cxx_normal_iterator_google_protobuf_FieldDescriptor_const_const_std_vector_google_protobuf_FieldDescriptor_const_std_allocator_google_protobuf_FieldDescriptor_const, _cg_ns_google_protobuf_FieldDescriptor*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, google::protobuf::UnknownFieldSet const&)
+undefined4 google::protobuf::DescriptorBuilder::OptionInterpreter::ExamineIfOptionIsSet(_cg_tmpl_gnu_cxx_normal_iterator_google_protobuf_FieldDescriptor_const_const_std_vector_google_protobuf_FieldDescriptor_const_std_allocator_google_protobuf_FieldDescriptor_const, _cg_tmpl_gnu_cxx_normal_iterator_google_protobuf_FieldDescriptor_const_const_std_vector_google_protobuf_FieldDescriptor_const_std_allocator_google_protobuf_FieldDescriptor_const, _cg_ns_google_protobuf_FieldDescriptor*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, google::protobuf::UnknownFieldSet const&)
 {
+  return (undefined4)0;
 }
 
 int google::protobuf::DescriptorBuilder::OptionInterpreter::InterpretSingleOption(google::protobuf::Message*)
@@ -39,8 +40,9 @@ void google::protobuf::DescriptorBuilder::OptionInterpreter::SetInt64(int, long 
 {
 }
 
-void google::protobuf::DescriptorBuilder::OptionInterpreter::SetOptionValue(_cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::UnknownFieldSet*)
+undefined4 * google::protobuf::DescriptorBuilder::OptionInterpreter::SetOptionValue(_cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::UnknownFieldSet*)
 {
+  return (undefined4 *)0;
 }
 
 void google::protobuf::DescriptorBuilder::OptionInterpreter::SetUInt32(int, unsigned int, _cg_ns_google_protobuf_FieldDescriptor_Type, google::protobuf::UnknownFieldSet*)

@@ -25,6 +25,7 @@ google::protobuf::Descriptor::Descriptor()
 // 原库体: if (containing_type_ == 0) this - file_ 的顶层消息数组 (+0x28);
 //          else this - containing_type_->nested_types_ (+0x2c), 再按 sizeof(Descriptor) = 0x48 归一.
 // 顶层分支卡在 FileDescriptor 的 +0x28 还没有具名, 未还原.
+// ---- index @ 0x01640c5c
 int google::protobuf::Descriptor::index() const
 {
   if (containing_type_ == 0)
@@ -111,8 +112,9 @@ google::protobuf::FieldDescriptor const *google::protobuf::Descriptor::FindExten
 // ---- FindExtensionByLowercaseName @ 0x01641250 / FindExtensionByCamelcaseName @ 0x01641278
 // 原库体: 同上, 但查的是 tables_ 里的大小写小写/驼峰两张字符串键表 (+0x18 / +0x30).
 // 依赖 FileDescriptorTables 未转写, 未还原.
-void google::protobuf::Descriptor::FindFieldByLowercaseName(std::string const &)
+undefined4 google::protobuf::Descriptor::FindFieldByLowercaseName(std::string const &)
 {
+  return (undefined4)0;
 }
 
 void google::protobuf::Descriptor::FindFieldByCamelcaseName(std::string const &)

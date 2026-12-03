@@ -45,7 +45,7 @@ public:
   int create(World*, ClientPlayer*, int, int, int, float, float, float);  // 0x00cd0ed0
   void doBallPath(int, int, float, ClientPlayer*, float, WCoord const&, int, float);  // 0x00cd060c
   void doPassFollow();  // 0x00cce59c
-  void doPlayerPick(PlayerControl*, int&, float&, float&, WCoord&);  // 0x00ccec98
+  undefined4 doPlayerPick(PlayerControl*, int&, float&, float&, WCoord&);  // 0x00ccec98, 返回槽在 r0
   void init();  // 0x00ccda30
   void isPhysics();  // 0x00ccff80
   void playDribbleMotion();  // 0x00ccd9d4

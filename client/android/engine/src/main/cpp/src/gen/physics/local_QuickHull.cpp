@@ -22,8 +22,9 @@ void local::QuickHull::addPointToFace(local::QuickHullFace&, local::QuickHullVer
 {
 }
 
-void local::QuickHull::addPointToHull(local::QuickHullVertex const*, local::QuickHullFace&, bool&)
+int local::QuickHull::addPointToHull(local::QuickHullVertex const*, local::QuickHullFace&, bool&)
 {
+  return (int)0;
 }
 
 void local::QuickHull::addSimplex(local::QuickHullVertex*, bool)

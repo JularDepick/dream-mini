@@ -32,14 +32,39 @@ void VehicleMgr::caculateConnectByLua()
 {
 }
 
-char VehicleMgr::caculateRotateType(int, int)
+// ---- caculateRotateType @ 0x00a81a28 ----
+char VehicleMgr::caculateRotateType(int arg1, int arg2)
 {
-  return (char)0;
+  int32_t iVar2 = (int32_t)changeDirToSquence(arg1);
+  int32_t iVar3 = (int32_t)changeDirToSquence(arg2);
+  if (iVar2 == iVar3) {
+    return 0;
+  }
+  int32_t iVar2d = iVar2 - iVar3;
+  char cVar1 = 1;
+  if (((uint32_t)(iVar2d + 3) & 0xfffffffb) != 0) {
+    cVar1 = 3;
+    if (((uint32_t)(iVar2d + 1) & 0xfffffffb) != 0) {
+      cVar1 = (char)((((uint32_t)(iVar2d + 2) & 0xfffffffb) == 0) * 2);
+    }
+  }
+  return cVar1;
 }
 
-char VehicleMgr::changeDirToSquence(int)
+// ---- changeDirToSquence @ 0x00a81a10 ----
+char VehicleMgr::changeDirToSquence(int arg1)
 {
-  return (char)0;
+  char cVar1;
+  if (arg1 == 2) {
+    cVar1 = 1;
+  }
+  else {
+    cVar1 = 3;
+    if (arg1 != 3) {
+      cVar1 = (char)((arg1 == 1) * 2);
+    }
+  }
+  return cVar1;
 }
 
 int VehicleMgr::checkIfCanPlaceBlockInWorkShop(ClientPlayer*, int, WCoord const&, bool)
@@ -68,8 +93,50 @@ void VehicleMgr::clearWorkshopEndLink()
 {
 }
 
-void VehicleMgr::converBlockPosByPlaceDir(WCoord&, int, WCoord&, int)
+// ---- converBlockPosByPlaceDir @ 0x00a811a0 ----
+void VehicleMgr::converBlockPosByPlaceDir(WCoord& arg1, int arg2, WCoord& arg3, int arg4)
 {
+  int32_t *param_2 = reinterpret_cast<int32_t *>(&arg1);
+  int32_t param_3 = arg2;
+  int32_t *param_4 = reinterpret_cast<int32_t *>(&arg3);
+  int32_t param_5 = arg4;
+  int32_t iVar1 = *param_4;
+  int32_t iVar3 = param_4[2];
+  uint32_t uVar4 = (uint32_t)(iVar1 + (iVar1 >> 0x1f)) ^ (uint32_t)(iVar1 >> 0x1f);
+  uint32_t uVar5 = (uint32_t)(iVar3 + (iVar3 >> 0x1f)) ^ (uint32_t)(iVar3 >> 0x1f);
+  if (param_5 == 0) {
+    if (param_3 == 1) {
+      iVar1 = *param_2;
+      *param_2 = param_2[2];
+      param_2[2] = (int32_t)(uVar4 - (uint32_t)iVar1);
+    }
+    else if (param_3 == 3) {
+      *param_2 = (int32_t)(uVar4 - (uint32_t)*param_2);
+      param_2[2] = (int32_t)(uVar5 - (uint32_t)param_2[2]);
+    }
+    else if (param_3 == 0) {
+      iVar1 = param_2[2];
+      param_2[2] = *param_2;
+      *param_2 = (int32_t)(uVar5 - (uint32_t)iVar1);
+    }
+  }
+  else if (param_3 == 1) {
+    int32_t iVar2 = *param_2;
+    *param_2 = iVar3 - param_2[2];
+    param_2[2] = iVar1 - iVar2;
+  }
+  else if (param_3 == 3) {
+    param_2[2] = (int32_t)(uVar5 - (uint32_t)param_2[2]);
+  }
+  else if (param_3 == 0) {
+    iVar1 = *param_2;
+    *param_2 = param_2[2];
+    param_2[2] = iVar1;
+  }
+  else {
+    *param_2 = (int32_t)(uVar4 - (uint32_t)*param_2);
+  }
+  return;
 }
 
 void VehicleMgr::convertWcoordByRotate(int, WCoord)
@@ -80,8 +147,9 @@ void VehicleMgr::createVehicleWithItem(ClientPlayer*, int, int, int, int, int)
 {
 }
 
-void VehicleMgr::doCheckNeighborCore(ClientActor*, WCoord const&, _cg_tmpl_Ogre_HashTable_WCoord_bool_WCoordHashCoder, WCoord const&, WCoord const&)
+int VehicleMgr::doCheckNeighborCore(ClientActor*, WCoord const&, _cg_tmpl_Ogre_HashTable_WCoord_bool_WCoordHashCoder, WCoord const&, WCoord const&)
 {
+  return (int)0;
 }
 
 int VehicleMgr::dropItem(ClientPlayer*, ActorVehicleAssemble*, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
@@ -129,9 +197,20 @@ void VehicleMgr::getModelIcon(int, _cg_tmpl_std_basic_string_char_std_char_trait
 {
 }
 
-uint VehicleMgr::getRealPosByBit(int, int)
+// ---- getRealPosByBit @ 0x00a81220 ----
+uint VehicleMgr::getRealPosByBit(int arg1, int arg2)
 {
-  return (uint)0;
+  uint32_t v = (uint32_t)arg1;
+  if (arg2 == 0) {
+    v = v & 0xff;
+  }
+  else if (arg2 == 1) {
+    v = (v & 0xffff) >> 8;
+  }
+  else {
+    v = (v & 0xffffff) >> 0x10;
+  }
+  return v;
 }
 
 void VehicleMgr::goInOutVehicleWorkshop(bool, WCoord)
@@ -142,8 +221,9 @@ void VehicleMgr::interruptVehicleBuild(World*, WCoord, WCoord, int, ContainerWor
 {
 }
 
-void VehicleMgr::isLineMatch(int, int, WCoord)
+float VehicleMgr::isLineMatch(int, int, WCoord)
 {
+  return 0.0f;
 }
 
 // ---- isNodeMatch @ 00a8229c
@@ -169,9 +249,18 @@ undefined4 VehicleMgr::isNodeMatch(int nodeId)
   return 1;
 }
 
-bool VehicleMgr::isOutBox(WCoord const&, WCoord const&, WCoord const&)
+// ---- isOutBox @ 0x00a80e8c ----
+bool VehicleMgr::isOutBox(WCoord const& arg1, WCoord const& arg2, WCoord const& arg3)
 {
-  return (bool)0;
+  const int32_t *param_2 = reinterpret_cast<const int32_t *>(&arg1);
+  const int32_t *param_3 = reinterpret_cast<const int32_t *>(&arg2);
+  const int32_t *param_4 = reinterpret_cast<const int32_t *>(&arg3);
+  bool bVar1 = true;
+  if ((((*param_3 <= *param_2) && (*param_2 <= *param_4)) && (param_3[1] <= param_2[1])) &&
+      ((param_2[1] <= param_4[1]) && (param_3[2] <= param_2[2]))) {
+    bVar1 = param_4[2] < param_2[2];
+  }
+  return bVar1;
 }
 
 void VehicleMgr::leaveWorld()
@@ -199,8 +288,9 @@ void VehicleMgr::makesureWorkshopEndLink()
 {
 }
 
-void VehicleMgr::parseUserdatastr(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_vector_BlockData_std_allocator_BlockData, _cg_tmpl_std_vector_int_std_allocator_int, _cg_tmpl_std_vector_int_std_allocator_int, _cg_tmpl_std_vector_int_std_allocator_int, int&, _cg_tmpl_std_map_WCoord_char_std_less_WCoord_std_allocator_std_pair_WCoord_const_char, ActorVehicleAssemble*, bool)
+int VehicleMgr::parseUserdatastr(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_vector_BlockData_std_allocator_BlockData, _cg_tmpl_std_vector_int_std_allocator_int, _cg_tmpl_std_vector_int_std_allocator_int, _cg_tmpl_std_vector_int_std_allocator_int, int&, _cg_tmpl_std_map_WCoord_char_std_less_WCoord_std_allocator_std_pair_WCoord_const_char, ActorVehicleAssemble*, bool)
 {
+  return (int)0;
 }
 
 bool VehicleMgr::parseUserdatastrForNameDesc(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

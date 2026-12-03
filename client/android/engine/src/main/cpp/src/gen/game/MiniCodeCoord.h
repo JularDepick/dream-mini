@@ -14,7 +14,7 @@ public:
   MiniCodeCoord(WCoord&);
   MiniCodeCoord(int, int, int);
   // ---- non-virtual member functions ----
-  void toWCoord();  // 0x00fcd2a8
+  WCoord toWCoord();  // 0x00fcd2a8, sret 12B
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0000_u32;  // 0x00 真字段 (MiniCodeCoord_2 访问 *param_1)
   unsigned int f0004_u32;  // certain

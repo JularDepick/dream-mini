@@ -32,8 +32,9 @@ void BlockArborLeafAction::onBlockRemoved(World* arg1, WCoord const& arg2, int a
   return;
 }
 
-void BlockArborLeafAction::RandomTransformNormal2Special(World*, WCoord const&, int, int, int, int)
+undefined4 * BlockArborLeafAction::RandomTransformNormal2Special(World*, WCoord const&, int, int, int, int)
 {
+  return (undefined4 *)0;
 }
 
 void BlockArborLeafAction::TryTransform(World*, WCoord const&, int, int, int)

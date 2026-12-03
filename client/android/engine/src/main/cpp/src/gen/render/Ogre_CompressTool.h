@@ -15,7 +15,7 @@ public:
   CompressTool();
   CompressTool(int);
   // ---- non-virtual member functions ----
-  void compress(void*, unsigned int&, void const*, unsigned int, int);  // 0x00e9e03c
+  int compress(void*, unsigned int&, void const*, unsigned int, int);  // 0x00e9e03c
   void compressAsync(int, void*, unsigned int&, void const*, unsigned int, int, _cg_tmpl_std_tr1_function_void_int);  // 0x00e9eef0
   int compressBound(unsigned int);  // 0x00e9dffc
   int compressFilesToZip(char const*, char const*, int, char const*);  // 0x00e9e600
@@ -25,9 +25,9 @@ public:
   void compressFolderToZip(char const*, char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char, int, char const*, int);  // 0x00e9ebdc
   void compressFolderToZipAsync(char const*, char const*, bool, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_tr1_function_void_int);  // 0x00e9f3fc
   void compressFolderToZipAsync(char const*, char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char, int, char const*, _cg_tmpl_std_tr1_function_void_int);  // 0x00e9f218
-  void compressFolderToZipInPkg(char const*, char const*, int, char const*);  // 0x00e9eccc
-  void compressFolderToZipInPkgWithIgnore(char const*, char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, char const*, int);  // 0x00e9f4ec
-  void compressFolderToZipOnlyForDiagnose(char const*, char const*, int, char const*, bool, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00e9e55c
+  int compressFolderToZipInPkg(char const*, char const*, int, char const*);  // 0x00e9eccc
+  int compressFolderToZipInPkgWithIgnore(char const*, char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, char const*, int);  // 0x00e9f4ec
+  int compressFolderToZipOnlyForDiagnose(char const*, char const*, int, char const*, bool, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00e9e55c
   void compressFolderToZipPassWord(char const*, char const*, int, char const*, char const*, int);  // 0x00e9ec20
   int compressFolderToZipPassWord(char const*, char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char, int, char const*, char const*, int);  // 0x00e9e7a0
   uint decompress(void*, unsigned int, void const*, unsigned int);  // 0x00e9e118
@@ -37,7 +37,7 @@ public:
   undefined4 testZipValidInPkg(char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00ea0014
   void uncompressZip(char const*, char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00e9fdc0
   void uncompressZipAsync(char const*, char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_tr1_function_void_int);  // 0x00e9edd8
-  void uncompressZipInPkg(char const*, char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00e9fdcc
+  int uncompressZipInPkg(char const*, char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00e9fdcc
   // ---- fields ----
   unsigned int f0000_u32;  // 原库 +0x00 构造参数, 仅 CompressTool(int) 写入
   uint uncompressZipPassWord(char const*, char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, char const*);  // 0x00e9f864

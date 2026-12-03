@@ -10,12 +10,14 @@ physx::PxMeshOverlapUtil::~PxMeshOverlapUtil()
 {
 }
 
-void physx::PxMeshOverlapUtil::findOverlap(physx::PxGeometry const&, physx::PxTransform const&, physx::PxHeightFieldGeometry const&, physx::PxTransform const&)
+int physx::PxMeshOverlapUtil::findOverlap(physx::PxGeometry const&, physx::PxTransform const&, physx::PxHeightFieldGeometry const&, physx::PxTransform const&)
 {
+  return 0;
 }
 
-void physx::PxMeshOverlapUtil::findOverlap(physx::PxGeometry const&, physx::PxTransform const&, physx::PxTriangleMeshGeometry const&, physx::PxTransform const&)
+int physx::PxMeshOverlapUtil::findOverlap(physx::PxGeometry const&, physx::PxTransform const&, physx::PxTriangleMeshGeometry const&, physx::PxTransform const&)
 {
+  return 0;
 }
 
 static_assert(sizeof(physx::physx_PxMeshOverlapUtil_layout32) == 1036, "sizeof mismatch for physx::PxMeshOverlapUtil");

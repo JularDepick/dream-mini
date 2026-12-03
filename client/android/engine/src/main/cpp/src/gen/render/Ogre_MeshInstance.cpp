@@ -20,6 +20,7 @@ Ogre::MeshInstance::~MeshInstance()
 {
 }
 
+// ---- findSubMeshByMaterial @ 0x00ed3d7c
 int * Ogre::MeshInstance::findSubMeshByMaterial(Ogre::FixedString const&)
 {
   return 0;
@@ -29,6 +30,7 @@ void Ogre::MeshInstance::getLocalBounds(Ogre::BoxBound&)
 {
 }
 
+// ---- getName @ 0x00ed3d20
 undefined4 * Ogre::MeshInstance::getName()
 {
   return 0;
@@ -46,6 +48,7 @@ undefined4 Ogre::MeshInstance::getTexture(Ogre::FixedString const&)
 
 // ---- makeInstance @ 0x00ed3e10 ----
 // 原库: 遍历 +0x08 起的子网格实例表, 逐个把入参位标志转下去.
+// ---- makeInstance_2 @ 0x00ed3e10
 void Ogre::MeshInstance::makeInstance(unsigned int flags)
 {
   const unsigned char* base = reinterpret_cast<const unsigned char*>(this);

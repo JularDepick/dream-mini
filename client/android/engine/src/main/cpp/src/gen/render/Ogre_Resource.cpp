@@ -19,6 +19,7 @@ Resource::Resource()
 
 // ---- getRTTI @ 0x00ee2610 ----
 // 原库: 池字 0x00cd72fa + add pc -> 0x01bb9910 指针槽 -> 0x020dfec0, 即 &m_RTTI.
+// ---- getRTTI_2 @ 0x00ee2610
 Ogre::RuntimeClass const* Ogre::Resource::getRTTI() const
 {
 
@@ -35,6 +36,7 @@ Resource::~Resource()
 // ---- release @ 0x00ee265c ----
 // 原库: 先裸递减 +4 的引用计数(非原子); <=0 走 vt[6](删除型析构), 否则在
 // +0x10 收集槽非空且计数落到 1 时把该槽交给 ResourceManager::resourceNeedCollected.
+// ---- release_2 @ 0x00ee265c
 void Resource::release()
 {
   mRefCount = mRefCount - 1;
@@ -48,6 +50,7 @@ void Resource::release()
 
 // ---- save @ 0x00ee2694 ----
 // 原库: r0 = *(0x01bf8504)(管理器), r1 = 名字实参, r2 = this.
+// ---- save_2 @ 0x00ee2694
 void Resource::save(Ogre::FixedString const& name)
 {
 

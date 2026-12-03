@@ -15,9 +15,13 @@ physx::Sq::BucketPrunerMap::BucketPrunerMap()
   f0018_u32 = 0;
 }
 
+// ---- ~BucketPrunerMap @ 0x01390274 ----
+// 原库析构体只剩一次 purge() 调用, 没有字段清理.
 physx::Sq::BucketPrunerMap::~BucketPrunerMap()
 {
+  purge();
 }
+
 
 int physx::Sq::BucketPrunerMap::addPair(physx::Sq::PrunerPayload const&, unsigned int, unsigned int)
 {
@@ -37,8 +41,9 @@ void physx::Sq::BucketPrunerMap::reallocPairs()
 {
 }
 
-void physx::Sq::BucketPrunerMap::removePair(physx::Sq::PrunerPayload const&, unsigned int&, unsigned int&)
+int physx::Sq::BucketPrunerMap::removePair(physx::Sq::PrunerPayload const&, unsigned int&, unsigned int&)
 {
+  return (int)0;
 }
 
 void physx::Sq::BucketPrunerMap::removePairInternal(physx::Sq::PrunerPayload const&, unsigned int, unsigned int)

@@ -35,7 +35,7 @@ void CrossLinkMethod(google::protobuf::MethodDescriptor*, google::protobuf::Meth
 void CrossLinkService(google::protobuf::ServiceDescriptor*, google::protobuf::ServiceDescriptorProto const&);  // 0x0164ab3c
 void IsInPackage(google::protobuf::FileDescriptor const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01641b2c
 void LogUnusedDependency(google::protobuf::FileDescriptor const*);  // 0x0164515c
-void NewPlaceholderFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01646cf8
+undefined4 NewPlaceholderFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01646cf8, 返回槽在 r0
 void RecordPublicDependencies(google::protobuf::FileDescriptor const*);  // 0x01644d68
 void ValidateEnumOptions(google::protobuf::EnumDescriptor*, google::protobuf::EnumDescriptorProto const&);  // 0x01645cc4
 void ValidateEnumValueOptions(google::protobuf::EnumValueDescriptor*, google::protobuf::EnumValueDescriptorProto const&);  // 0x01641ccc

@@ -118,7 +118,7 @@ void WorldSelectMobSpawner::getSpawnCenter()
 {
 }
 
-// ---- checkDataValid @ 0071cb68
+// ---- checkDataValid @ 0x0071cb68 ----
 undefined4 WorldSelectMobSpawner::checkDataValid()
 {
   return 1;
@@ -144,8 +144,24 @@ void WorldSelectMobSpawner::checkDataValid_vt97()
 {
 }
 
-void WorldSelectMobSpawner::init(int)
+// ---- init @ 0x00722380 ----
+void WorldSelectMobSpawner::init(int arg1)
 {
+  *thAt<0x5c, int32_t>(this) = 0x14;
+  *thAt<0x60, int32_t>(this) = 0x14;
+  *thAt<0x54, int32_t>(this) = -1;
+  *thAt<0x68, int32_t>(this) = 4000;
+  *thAt<0x58, int32_t>(this) = 1;
+  *thAt<0x64, int32_t>(this) = 1;
+  *thAt<0x6c, uint8_t>(this) = 1;
+  *thAt<0x70, int32_t>(this) = 10;
+  *thAt<0x78, int32_t>(this) = 2;
+  int32_t v = *thAt<0x2c, int32_t>(this);
+  if (0xffu < (uint32_t)(v - 1)) {
+    v = 10;
+  }
+  *thAt<0x8c, int32_t>(this) = v;
+  return;
 }
 
 // ---- refreshMonster @ 007223b4

@@ -38,10 +38,10 @@ public:
   void checkForHarden(World*, WCoord const&);  // 0x00dad27c
   uint getEffectiveFlowDecay(Block*);  // 0x00dad994
   int getEffectiveFlowDecay(World*, WCoord const&);  // 0x00dad92c
-  void getFlowDecay(World*, WCoord const&);  // 0x00dad18c
+  undefined4 getFlowDecay(World*, WCoord const&);  // 0x00dad18c, 返回槽在 r0
   void getFlowVector(BaseSection*, WCoord const&);  // 0x00dadc90
-  void getFlowVector(World*, WCoord const&);  // 0x00dad9e8
-  void getFluidHeight(BaseSection*, WCoord const&, WCoord const&);  // 0x00dad744
+  Ogre::Vector3 getFlowVector(World*, WCoord const&);  // 0x00dad9e8, sret 12B
+  float getFluidHeight(BaseSection*, WCoord const&, WCoord const&);  // 0x00dad744, 返回槽在 r0
   undefined4 getFluidHeight(World*, WCoord const&);  // 0x00dad4e8
   uint getWaterGrade(Section*, WCoord const&, WCoord const&);  // 0x00dad43c
   bool isHoney(int);  // 0x00dad144

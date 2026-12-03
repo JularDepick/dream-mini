@@ -2,6 +2,7 @@
 // class: Section
 #include "gen/game/Section.h"
 #include "gen/th_abi.h"
+#include "gen/game/WCoord.h"
 
 Section::Section()
 {
@@ -149,8 +150,9 @@ void Section::genConnectGraph()
 {
 }
 
-void Section::getNeighborCoord(WCoord const&, DirectionType)
+WCoord Section::getNeighborCoord(WCoord const&, DirectionType)
 {
+  return WCoord();
 }
 
 undefined4 Section::getNeighbourSection(int, int, int)

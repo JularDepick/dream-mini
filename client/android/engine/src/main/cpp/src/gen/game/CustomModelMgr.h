@@ -71,7 +71,7 @@ public:
   void getModelIcon(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, int&, int&, int&, int&, int&, int&, int&);  // 0x00739014
   int getOrCreateCurEditActorBody(ACTOR_MODEL_TYPE);  // 0x0073c95c
   bool hasAvatarModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00736cd0
-  void hasCustomModel(unsigned long, unsigned long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x0072e5e4
+  undefined4 hasCustomModel(unsigned long, unsigned long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x0072e5e4, 返回槽在 r0
   bool isBlockCM(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0072fb7c
   undefined4 isDownloadCM(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00736dd8
   uint isSecondaryCreationByEditActor();  // 0x0073cf98
@@ -92,16 +92,16 @@ public:
   void loadOneModCustomRes(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool);  // 0x00737130
   void loadOneResCustomModel(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool);  // 0x007372e4
   void loadResCustomModel(bool, ResourceDefineType, int, int);  // 0x00731084
-  void moveActorModelRes(int, CustomActorModelData*, ResourceFolderSetInfo*);  // 0x00744bd8
+  undefined4 moveActorModelRes(int, CustomActorModelData*, ResourceFolderSetInfo*);  // 0x00744bd8, 返回槽在 r0
   void moveCustomItemClass(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00745940
   int moveCustomModelRes(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceFolderSetInfo*);  // 0x00737708
   void onLoadCustomModel(long long, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, CustomModel*, bool, _cg_tmpl_std_tr1_function_void_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x007330a0
   void onSwitchAccountSucceed(int);  // 0x00733690
   void preLoadMapCustomModelData(long long, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceDefineType, int);  // 0x0073152c
-  void reEncryptCustomActor(long long, int, int);  // 0x0073fe0c
+  undefined4 reEncryptCustomActor(long long, int, int);  // 0x0073fe0c, 返回槽在 r0
   void reEncryptCustomModelData(long long, int, int, int);  // 0x0072fbd8
   undefined4 reEncryptDownloadModLibRes(long long, int, int);  // 0x00734cf4
-  void reEncryptDownloadModelRes(long long, int, int);  // 0x0073503c
+  undefined4 reEncryptDownloadModelRes(long long, int, int);  // 0x0073503c, 返回槽在 r0
   void removeActorModelByMod(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, GameMod*);  // 0x0073dc60
   undefined4 removeActorResByResourceCenter(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0073f568
   void removeInvalidCustomItemData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x007456c0

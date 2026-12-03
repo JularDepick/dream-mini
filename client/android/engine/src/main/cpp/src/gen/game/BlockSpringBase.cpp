@@ -94,8 +94,9 @@ void BlockSpringBase::getProtoBlockGeomID(int*, int*)
 {
 }
 
-void BlockSpringBase::isIndirectlyPowered(World*, WCoord const&, int)
+undefined4 BlockSpringBase::isIndirectlyPowered(World*, WCoord const&, int)
 {
+  return (undefined4)0;
 }
 
 // ---- newObject @ 006c3168 ----

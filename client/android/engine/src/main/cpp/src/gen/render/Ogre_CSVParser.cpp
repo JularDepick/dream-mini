@@ -88,6 +88,7 @@ namespace Ogre {
 
 // ---- CSVParser @ 00e9d0b4
 // 原库构造还写入 vtable+8 / vtable+0xc 两个虚表指针; 重建不声明虚表, 两槽置 0.
+// ---- CSVParser_2 @ 0x00e9d0b4
 CSVParser::CSVParser()
 {
   mVptrSlot = 0;
@@ -110,6 +111,7 @@ CSVParser::CSVParser()
 //     if (atomic_add([handle-4], -1) <= 0) destroy(block); }
 // 即该槽是"静态计数块"句柄(构造写入 第二表+0xc). 重建不声明第二个基类,
 // 构造只把该槽置 0, 因此零值走"无句柄"分支; 非零仍按原库口径递减并销毁块.
+// ---- ~CSVParser_2 @ 0x00e9d15c
 CSVParser::~CSVParser()
 {
   Clear();
@@ -189,6 +191,7 @@ void CSVParser::Clear()
 // ---- ParseTextTable @ 00e9d1bc
 // 原库恒返回 1; 状态机逐行还原: 引号转义("" -> ")、分隔符、CRLF 行界,
 // 单元格表未分配时仍推进行列计数(首次扫描), 分配后写入指针(二次扫描).
+// ---- ParseTextTable_2 @ 0x00e9d1bc
 bool CSVParser::ParseTextTable()
 {
   char* read = bufferPtr();
@@ -349,6 +352,7 @@ int CSVParser::LoadBuffer(char* text, int len, bool trimSpaces)
 // new char[size+1] 落 0x0c 槽 -> read -> 末尾补 0 -> delete 流, 之后与 LoadBuffer 同构:
 // 首次 ParseTextTable 只计数, 再按 行数*列数 分配 0x10 槽并清零、按 行数 分配 0x14 槽并
 // 逐个置 行号/宿主, 最后二次 ParseTextTable 落单元格指针.
+// ---- Load_2 @ 0x00e9d400
 int CSVParser::Load(const std::string& path, bool trimSpaces)
 {
   (void)trimSpaces;
@@ -536,6 +540,7 @@ int CSVParser::GetString(int row, int col) const
 // ---- Int @ 00e9d7a8 / UInt @ 00e9d7cc / Long @ 00e9d7f0 / DWord @ 00e9d814
 // ---- Float @ 00e9d838 / Double @ 00e9d860
 // 统一形态: 单元格存在则窄化写入出参(窄返回显式掩码), 返回存在性.
+// ---- Char_2 @ 0x00e9d718
 bool CSVParser::Char(unsigned int row, unsigned int col, char& out) const
 {
   char** cells = cellsPtr(mCellsSlot);

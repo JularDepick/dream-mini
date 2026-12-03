@@ -35,13 +35,13 @@ public:
   void generateHeightMap();  // 0x009cb420
   void generateSkylightMap();  // 0x009cb7ec
   undefined4 getAirLandBiome(int, int);  // 0x009cb380
-  void getBiome(int, int);  // 0x009cb358
-  void getBiomeGen(int, int);  // 0x009cb3a8
+  undefined4 * getBiome(int, int);  // 0x009cb358, 返回槽在 r0
+  undefined4 getBiomeGen(int, int);  // 0x009cb3a8, 返回槽在 r0
   uint16_t *getBlock(int, int, int);  // 0x009cb3ec
   int getPrecipitationHeight(int, int);  // 0x009cbd28
   int * getSearchBlocks(int);  // 0x009cc21c
   int getTopFilledSegment();  // 0x009cb06c
-  void loadFromBuffer(char const*, unsigned int, unsigned int, World*, bool, int);  // 0x009d5bb0
+  undefined4 loadFromBuffer(char const*, unsigned int, unsigned int, World*, bool, int);  // 0x009d5bb0, 返回槽在 r0
   void markLightDirty(unsigned char, unsigned char, unsigned char, unsigned char);  // 0x009cc990
   void markLightDirtySuspended(unsigned char, unsigned char, unsigned char, unsigned char);  // 0x009ca50c
   void markNeighbourLightDirty(int, int, int, int);  // 0x009cca30
@@ -59,7 +59,7 @@ public:
   undefined4 * saveDBBuffer();  // 0x009d8018
   int savePBBuffer(game::common::PB_ChunkSaveDB*, bool, bool, int);  // 0x009d7d6c
   void savePBBufferUncompress(game::common::PB_ChunkSaveDB*, bool, bool, int);  // 0x009d7efc
-  void setBlockAll(int, int, int, int, int);  // 0x009cced4
+  undefined4 * setBlockAll(int, int, int, int, int);  // 0x009cced4, 返回槽在 r0
   int setBlockData(int, int, int, int);  // 0x009cb264
   void setBlockLight(int, int, int, int, int);  // 0x009cbca0
   void updateRelightChecks();  // 0x009cbeb0

@@ -39,8 +39,9 @@ undefined8 google::protobuf::DescriptorPool::FindEnumValueByName(_cg_tmpl_std_ba
   return (undefined8)0;
 }
 
-void google::protobuf::DescriptorPool::FindExtensionByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+undefined4 * google::protobuf::DescriptorPool::FindExtensionByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
+  return (undefined4 *)0;
 }
 
 int google::protobuf::DescriptorPool::FindExtensionByNumber(_cg_ns_google_protobuf_Descriptor*, int)
@@ -52,8 +53,9 @@ void google::protobuf::DescriptorPool::FindFieldByName(_cg_tmpl_std_basic_string
 {
 }
 
-void google::protobuf::DescriptorPool::FindFileByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+undefined4 * google::protobuf::DescriptorPool::FindFileByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
+  return (undefined4 *)0;
 }
 
 int google::protobuf::DescriptorPool::FindFileContainingSymbol(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)

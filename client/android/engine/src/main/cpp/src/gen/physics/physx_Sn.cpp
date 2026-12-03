@@ -56,8 +56,9 @@ uint physx::Sn::readReference(physx::XmlReader&, physx::PxCollection&, char cons
   return (uint)0;
 }
 
-void physx::Sn::strToFloat(char const*, char const**)
+float physx::Sn::strToFloat(char const*, char const**)
 {
+  return 0.0f;
 }
 
 void physx::Sn::stringToFlagsType(char const*, physx::XmlMemoryAllocator&, unsigned int&, physx::PxU32ToName const*)

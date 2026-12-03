@@ -34,11 +34,13 @@ void cv::GlBuffer::create(int, int, int, _cg_ns_cv_GlBuffer_Usage)
 {
 }
 
+// ---- mapDevice @ 0x016ca16c
 undefined4 * cv::GlBuffer::mapDevice()
 {
   return 0;
 }
 
+// ---- mapHost @ 0x016c9ee8
 undefined4 * cv::GlBuffer::mapHost()
 {
   return 0;

@@ -2,8 +2,15 @@
 // class: ModelViewTextureData
 #include "gen/game/ModelViewTextureData.h"
 
+// ---- ModelViewTextureData @ 00f2ad0c ----
 ModelViewTextureData::ModelViewTextureData()
 {
+  // 原库把三个 32 位成员清零.
+  int32_t *slot = reinterpret_cast<int32_t *>(this);
+  slot[0] = 0;
+  slot[1] = 0;
+  slot[2] = 0;
+  return;
 }
 
 ModelViewTextureData::~ModelViewTextureData()

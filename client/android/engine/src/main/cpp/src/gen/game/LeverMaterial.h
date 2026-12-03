@@ -37,7 +37,7 @@ public:
   virtual void setFuncBlockTrigger(World*, WCoord const&, bool);  // vt[69]
   virtual undefined4 getFuncBlockTrigger(World*, WCoord const&);  // vt[70] aligned-to-base:ModelBlockMaterial
   // ---- non-virtual member functions ----
-  void hasTriggerSThruster(World*, WCoord const&, int);  // 0x00dc6c44
+  undefined4 hasTriggerSThruster(World*, WCoord const&, int);  // 0x00dc6c44, 返回槽在 r0
   undefined4 newObject();  // 0x006c5484
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];

@@ -2,6 +2,7 @@
 // class: MechaLocoMotion
 #include "gen/game/MechaLocoMotion.h"
 #include "gen/th_abi.h"
+#include "gen/th_abi.h"
 
 MechaLocoMotion::MechaLocoMotion()
 {
@@ -30,8 +31,24 @@ void MechaLocoMotion::tick()
   return;
 }
 
-void MechaLocoMotion::getCollideBox(CollideAABB&)
+// ---- getCollideBox @ 00d073fc ----
+void MechaLocoMotion::getCollideBox(CollideAABB &arg1)
 {
+  // 原库把 +0x3c 的位置与 +0x120 的偏移合成最小点, 再按 +0x12c 的尺寸算三个跨度.
+  int32_t *box = reinterpret_cast<int32_t *>(&arg1);
+  int32_t px = *thAt<0x3c, int32_t>(this);
+  int32_t py = *thAt<0x40, int32_t>(this);
+  int32_t pz = *thAt<0x44, int32_t>(this);
+  int32_t minX = px + *thAt<0x120, int32_t>(this);
+  int32_t minY = py + *thAt<0x124, int32_t>(this);
+  int32_t minZ = pz + *thAt<0x128, int32_t>(this);
+  box[0] = minX;
+  box[1] = minY;
+  box[2] = minZ;
+  box[3] = (px + *thAt<0x12c, int32_t>(this)) - minX;
+  box[4] = (py + *thAt<0x130, int32_t>(this)) - minY;
+  box[5] = (pz + *thAt<0x134, int32_t>(this)) - minZ;
+  return;
 }
 
 int MechaLocoMotion::getCurAngle()
@@ -81,8 +98,18 @@ void MechaLocoMotion::setEnd(bool arg1)
   return;
 }
 
-void MechaLocoMotion::setMotionFromServer(int, float)
+// ---- setMotionFromServer @ 00d081a8 ----
+void MechaLocoMotion::setMotionFromServer(int arg1, float arg2)
 {
+  // 原库先把 +0x138 的落地标志写成"实参为 0", 再按 +0xf4 的运功类型决定落点.
+  *thAt<0x138, unsigned char>(this) = static_cast<unsigned char>(arg1 == 0);
+  uint32_t kind = *thAt<0xf4, uint32_t>(this);
+  if (kind - 1u < 2u) {
+    *thAt<0xfc, int32_t>(this) = static_cast<int32_t>(arg2);
+  } else if (kind == 3u) {
+    *thAt<0xc, float>(this) = arg2;
+  }
+  return;
 }
 
 void MechaLocoMotion::setRotateDir(bool)

@@ -24,8 +24,9 @@ undefined4 google::protobuf::internal::ExtensionSet::Extension::GetSize()
   return (undefined4)0;
 }
 
-void google::protobuf::internal::ExtensionSet::Extension::MessageSetItemByteSize(int)
+undefined4 * google::protobuf::internal::ExtensionSet::Extension::MessageSetItemByteSize(int)
 {
+  return (undefined4 *)0;
 }
 
 void google::protobuf::internal::ExtensionSet::Extension::SerializeFieldWithCachedSizes(int, google::protobuf::io::CodedOutputStream*)
@@ -40,8 +41,9 @@ void google::protobuf::internal::ExtensionSet::Extension::SerializeMessageSetIte
 {
 }
 
-void google::protobuf::internal::ExtensionSet::Extension::SerializeMessageSetItemWithCachedSizesToArray(int, unsigned char*)
+undefined4 * google::protobuf::internal::ExtensionSet::Extension::SerializeMessageSetItemWithCachedSizesToArray(int, unsigned char*)
 {
+  return (undefined4 *)0;
 }
 
 int google::protobuf::internal::ExtensionSet::Extension::SpaceUsedExcludingSelf()

@@ -52,7 +52,7 @@ void WorldBlueprint::enterWorld(World*)
 {
 }
 
-// ---- leaveWorld @ 00728660 ----
+// ---- leaveWorld @ 0x00728660 ----
 void WorldBlueprint::leaveWorld()
 {
   WorldContainer::leaveWorld();

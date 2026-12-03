@@ -20,9 +20,9 @@ public:
   void generateBlocksPosAtLine(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, WCoord const&, WCoord const&);  // 0x0100b514
   void generateBlocksPosAtSphereInner(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, WCoord const&, int);  // 0x0100c910
   void generateBlocksPosAtSphereOuter(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, WCoord const&, int);  // 0x0100c250
-  void getValueOfAxis(WCoord const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0100b3e8
+  undefined4 getValueOfAxis(WCoord const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0100b3e8, 返回槽在 r0
   void setPos(WCoord&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int);  // 0x0100b420
-  void squaredDistance(double, double, double, double, double, double);  // 0x0100b498
+  undefined4 squaredDistance(double, double, double, double, double, double);  // 0x0100b498, 返回槽在 r0
   void stretchToAxis(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, int, int, int, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord);  // 0x0100b288
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];

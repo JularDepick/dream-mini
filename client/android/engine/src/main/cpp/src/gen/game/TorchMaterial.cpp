@@ -58,9 +58,10 @@ uint TorchMaterial::canPutOntoPos(WorldProxy*, WCoord const&)
   return (uint)0;
 }
 
-undefined4 TorchMaterial::canAttachedToMecha(int, DirectionType, int, int)
+// ---- canAttachedToMecha @ 0x006eea94 ----
+undefined4 TorchMaterial::canAttachedToMecha(int arg1, DirectionType arg2, int arg3, int arg4)
 {
-  return (undefined4)0;
+  return (undefined4)(arg1 == (int32_t)arg2);
 }
 
 undefined4 TorchMaterial::convertDataByRotate(int, int)
@@ -72,8 +73,13 @@ void TorchMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-void TorchMaterial::getProtoBlockGeomID(int*, int*)
+// ---- getProtoBlockGeomID @ 006eeb10 ----
+void TorchMaterial::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  // 原库把原型几何组编号出参写 1, 几何模板编号出参写 2.
+  *arg1 = 1;
+  *arg2 = 2;
+  return;
 }
 
 bool TorchMaterial::canPlaceTorchOn(WorldProxy*, WCoord const&)

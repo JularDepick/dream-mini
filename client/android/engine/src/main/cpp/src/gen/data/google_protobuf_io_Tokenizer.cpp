@@ -36,8 +36,9 @@ undefined8 google::protobuf::io::Tokenizer::ConsumeString(char)
   return (undefined8)0;
 }
 
-void google::protobuf::io::Tokenizer::IsIdentifier(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+undefined4 google::protobuf::io::Tokenizer::IsIdentifier(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
+  return (undefined4)0;
 }
 
 undefined4 google::protobuf::io::Tokenizer::Next()
@@ -58,8 +59,9 @@ undefined8 google::protobuf::io::Tokenizer::ParseFloat(_cg_tmpl_std_basic_string
   return (undefined8)0;
 }
 
-void google::protobuf::io::Tokenizer::ParseInteger(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, unsigned long long, unsigned long long*)
+undefined4 google::protobuf::io::Tokenizer::ParseInteger(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, unsigned long long, unsigned long long*)
 {
+  return (undefined4)0;
 }
 
 void google::protobuf::io::Tokenizer::ParseStringAppend(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
@@ -79,8 +81,9 @@ bool google::protobuf::io::Tokenizer::TryConsume(char)
   return (bool)0;
 }
 
-void google::protobuf::io::Tokenizer::TryConsumeCommentStart()
+undefined4 google::protobuf::io::Tokenizer::TryConsumeCommentStart()
 {
+  return (undefined4)0;
 }
 
 static_assert(sizeof(google::protobuf::io::google_protobuf_io_Tokenizer_layout32) == 96, "sizeof mismatch for google::protobuf::io::Tokenizer");

@@ -27,7 +27,7 @@ public:
   // ---- non-virtual member functions ----
   uint CanTreeGrow(World*, WCoord const&);  // 0x006ddda4
   void growTree(World*, WCoord const&);  // 0x006ddf98
-  void isSameSaplingAround(World*, int, int, int);  // 0x006ddec4
+  undefined4 isSameSaplingAround(World*, int, int, int);  // 0x006ddec4, 返回槽在 r0
   void markOrGrowMarked(World*, WCoord const&);  // 0x006de4b0
   int * newObject();  // 0x006c41c4
   // ---- fields (offset / type / confidence), from struct-extract ----

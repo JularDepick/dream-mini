@@ -7,6 +7,8 @@
 #include "gen/render/Ogre_FixedString.h"
 #include "gen/render/Ogre_ModelData.h"
 #include "gen/render/Ogre_AnimationPlayer.h"
+#include "gen/render/Ogre_SkeletonData.h"
+#include "gen/render/Ogre_SkeletonInstance.h"
 #include "gen/th_abi.h"
 
 Ogre::Model::Model()
@@ -144,8 +146,31 @@ int Ogre::Model::addCustomAnchorByBoneName(Ogre::FixedString const&)
   return (int)0;
 }
 
-void Ogre::Model::addCustomBone(Ogre::FixedString, Ogre::FixedString, Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const&, bool)
+// ---- addCustomBone @ 0x00ed7bc8
+void Ogre::Model::addCustomBone(Ogre::FixedString boneName, Ogre::FixedString parentName, Ogre::Vector3 const& pos, Ogre::Quaternion const& rot, Ogre::Vector3 const& scale, bool build)
 {
+  Ogre::ModelData* data = Ogre::RenderSlot::Ptr<Ogre::ModelData>(this, 0x118, f0118_ptr);
+  if (data != 0) {
+    data->addCustomBone(boneName, parentName, pos, rot, scale, build);
+  }
+  // 原库: 先释放 +0x11c 的骨架实例, 再用 ModelData 的骨架数据 (+0x20) 重建一个.
+  Ogre::SkeletonInstance* skeleton = Ogre::RenderSlot::Ptr<Ogre::SkeletonInstance>(this, 0x11c, f011c_u32);
+  if (skeleton != 0) {
+    delete skeleton;
+  }
+  Ogre::SkeletonData* skeletonData = 0;
+  if (data != 0) {
+    skeletonData = Ogre::RenderSlot::Ptr<Ogre::SkeletonData>(data, 0x20, data->mSkeletonSlot);
+  }
+  skeleton = new Ogre::SkeletonInstance(skeletonData);
+  f011c_u32 = Ogre::RenderSlot::Put(this, 0x11c, skeleton);
+  // 动画播放器同样重建: 原库以 Model* 作实参, 重建侧沿用 AnimationPlayer 声明的形参类型.
+  Ogre::AnimationPlayer* player = Ogre::RenderSlot::Ptr<Ogre::AnimationPlayer>(this, 0x1f8, f01f8_u32);
+  if (player != 0) {
+    delete player;
+  }
+  player = new Ogre::AnimationPlayer(reinterpret_cast<_cg_ns_Ogre_Model*>(this));
+  f01f8_u32 = Ogre::RenderSlot::Put(this, 0x1f8, player);
 }
 
 void Ogre::Model::addCustomMesh(Ogre::MeshData*)
@@ -154,6 +179,7 @@ void Ogre::Model::addCustomMesh(Ogre::MeshData*)
 
 // ---- addCustomSequenceID @ 0x00ed7ba0 ----
 // 反编译: ModelData* d = *(ModelData**)(this+0x118); if (d != 0) d->addCustomSequenceID(id, mode);
+// ---- addCustomSequenceID_2 @ 0x00ed7ba0
 void Ogre::Model::addCustomSequenceID(int id, Ogre::AnimPlayMode mode)
 {
   Ogre::ModelData* data = Ogre::RenderSlot::Ptr<Ogre::ModelData>(this, 0x118, f0118_ptr);
@@ -174,8 +200,28 @@ void Ogre::Model::changeCustomBoneFather(Ogre::FixedString, Ogre::FixedString)
 {
 }
 
-void Ogre::Model::changeCustomBoneName(Ogre::FixedString, Ogre::FixedString)
+// ---- changeCustomBoneName @ 0x00ed8328
+void Ogre::Model::changeCustomBoneName(Ogre::FixedString boneName, Ogre::FixedString newName)
 {
+  Ogre::ModelData* data = Ogre::RenderSlot::Ptr<Ogre::ModelData>(this, 0x118, f0118_ptr);
+  if (data != 0) {
+    data->changeCustomBoneName(boneName, newName);
+  }
+  Ogre::SkeletonInstance* skeleton = Ogre::RenderSlot::Ptr<Ogre::SkeletonInstance>(this, 0x11c, f011c_u32);
+  Ogre::AnimationPlayer* player = Ogre::RenderSlot::Ptr<Ogre::AnimationPlayer>(this, 0x1f8, f01f8_u32);
+  if (skeleton != 0) {
+    delete skeleton;
+    Ogre::SkeletonData* skeletonData = 0;
+    if (data != 0) {
+      skeletonData = Ogre::RenderSlot::Ptr<Ogre::SkeletonData>(data, 0x20, data->mSkeletonSlot);
+    }
+    f011c_u32 = Ogre::RenderSlot::Put(this, 0x11c, new Ogre::SkeletonInstance(skeletonData));
+  }
+  if (player != 0) {
+    delete player;
+    f01f8_u32 = Ogre::RenderSlot::Put(
+        this, 0x1f8, new Ogre::AnimationPlayer(reinterpret_cast<_cg_ns_Ogre_Model*>(this)));
+  }
 }
 
 bool Ogre::Model::checkBonesSize()
@@ -199,8 +245,14 @@ void Ogre::Model::delCustomBone(Ogre::FixedString)
 {
 }
 
-void Ogre::Model::delCustomKeyFrame(int, Ogre::FixedString, unsigned int)
+// ---- delCustomKeyFrame @ 0x00ed851c
+void Ogre::Model::delCustomKeyFrame(int sequenceId, Ogre::FixedString boneName, unsigned int frame)
 {
+  Ogre::ModelData* data = Ogre::RenderSlot::Ptr<Ogre::ModelData>(this, 0x118, f0118_ptr);
+  if (data != 0) {
+    // 原库在调用前后各有一条 addRef/release (按值传参的引用计数对); release 在重建侧是空函数.
+    data->delCustomKeyFrame(sequenceId, boneName, frame);
+  }
 }
 
 undefined4 Ogre::Model::findMesh(Ogre::FixedString const&)
@@ -236,8 +288,13 @@ void Ogre::Model::getBoneData(Ogre::FixedString, Ogre::Vector3&, Ogre::Quaternio
 {
 }
 
-void Ogre::Model::getCustomKeyFrame(int, Ogre::FixedString, unsigned int, Ogre::Vector3&, Ogre::Quaternion&, Ogre::Vector3&, bool)
+// ---- getCustomKeyFrame @ 0x00ed8434
+void Ogre::Model::getCustomKeyFrame(int sequenceId, Ogre::FixedString boneName, unsigned int frame, Ogre::Vector3& pos, Ogre::Quaternion& rot, Ogre::Vector3& scale, bool force)
 {
+  Ogre::ModelData* data = Ogre::RenderSlot::Ptr<Ogre::ModelData>(this, 0x118, f0118_ptr);
+  if (data != 0) {
+    data->getCustomKeyFrame(sequenceId, boneName, frame, pos, rot, scale, force);
+  }
 }
 
 void Ogre::Model::getCustomMeshs(_cg_tmpl_std_vector_Ogre_MeshData_std_allocator_Ogre_MeshData)
@@ -299,8 +356,13 @@ undefined4 Ogre::Model::hasSubmesh(char const*)
   return (undefined4)0;
 }
 
-void Ogre::Model::insertCustomKeyFrame(int, Ogre::FixedString, unsigned int, Ogre::Vector3&, Ogre::Quaternion&, Ogre::Vector3&)
+// ---- insertCustomKeyFrame @ 0x00ed8488
+void Ogre::Model::insertCustomKeyFrame(int sequenceId, Ogre::FixedString boneName, unsigned int frame, Ogre::Vector3& pos, Ogre::Quaternion& rot, Ogre::Vector3& scale)
 {
+  Ogre::ModelData* data = Ogre::RenderSlot::Ptr<Ogre::ModelData>(this, 0x118, f0118_ptr);
+  if (data != 0) {
+    data->insertCustomKeyFrame(sequenceId, boneName, frame, pos, rot, scale);
+  }
 }
 
 undefined4 Ogre::Model::load(Ogre::ModelData*)
@@ -392,18 +454,34 @@ void Ogre::Model::setCanUseStaticLight(bool a1)
   this->f023c_u8 = a1;
 }
 
-void Ogre::Model::setCustomBone(Ogre::FixedString, Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const&)
+// ---- setCustomBone @ 0x00ed7c9c
+void Ogre::Model::setCustomBone(Ogre::FixedString boneName, Ogre::Vector3 const& pos, Ogre::Quaternion const& rot, Ogre::Vector3 const& scale)
 {
+  Ogre::ModelData* data = Ogre::RenderSlot::Ptr<Ogre::ModelData>(this, 0x118, f0118_ptr);
+  if (data != 0) {
+    data->setCustomBone(boneName, pos, rot, scale);
+  }
 }
 
-void Ogre::Model::setCustomKeyFrame(int, Ogre::FixedString, unsigned int, Ogre::Vector3&, Ogre::Quaternion&, Ogre::Vector3&)
+// ---- setCustomKeyFrame @ 0x00ed83ec
+void Ogre::Model::setCustomKeyFrame(int sequenceId, Ogre::FixedString boneName, unsigned int frame, Ogre::Vector3& pos, Ogre::Quaternion& rot, Ogre::Vector3& scale)
 {
+  Ogre::ModelData* data = Ogre::RenderSlot::Ptr<Ogre::ModelData>(this, 0x118, f0118_ptr);
+  if (data != 0) {
+    data->setCustomKeyFrame(sequenceId, boneName, frame, pos, rot, scale);
+  }
 }
 
-void Ogre::Model::setCustomKeyFrames(int, Ogre::FixedString, unsigned int, unsigned int const*, Ogre::Vector3*, Ogre::Quaternion*, Ogre::Vector3*)
+// ---- setCustomKeyFrames @ 0x00ed84d0
+void Ogre::Model::setCustomKeyFrames(int sequenceId, Ogre::FixedString boneName, unsigned int count, unsigned int const* frames, Ogre::Vector3* pos, Ogre::Quaternion* rot, Ogre::Vector3* scale)
 {
+  Ogre::ModelData* data = Ogre::RenderSlot::Ptr<Ogre::ModelData>(this, 0x118, f0118_ptr);
+  if (data != 0) {
+    data->setCustomKeyFrames(sequenceId, boneName, count, frames, pos, rot, scale);
+  }
 }
 
+// ---- setCustomSequenceEndtime @ 0x00ed7bb4
 void Ogre::Model::setCustomSequenceEndtime(int param_2, int param_3)
 {
   if (((int32_t)(*thAt<0x118, int32_t>(this))) != (0)) {
@@ -483,6 +561,7 @@ void Ogre::Model::showSkin(Ogre::FixedString const& name, bool visible)
 
 // ---- showSkins @ 0x00ed6810 ----
 // 原库: 遍历 +0x120 起的皮肤对象表, 把每个对象的 +0x04 可见字节置成入参.
+// ---- showSkins_2 @ 0x00ed6810
 void Ogre::Model::showSkins(bool visible)
 {
   const unsigned int* slots = thAt<0x120, unsigned int>(this);
@@ -504,6 +583,7 @@ void Ogre::Model::stopAnim()
   }
 }
 
+// ---- stopAnim @ 0x00ed750c
 void Ogre::Model::stopAnim(int param_2)
 {
   if (((int32_t)(*thAt<0x1f8, int32_t>(this))) != (0)) {

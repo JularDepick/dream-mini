@@ -51,6 +51,7 @@ void Ogre::NormalSceneRenderer::clearClipPlane()
 
 // ---- freeCameraShakeChannel @ 0x00e7166c
 // 原库 20 字节体: (5*i)<<2 = 20*i, 基址 0x2e8 + 8 = 0x2f0, 池字 0xbf800000(-1.0f) 写入该通道首字.
+// ---- freeCameraShakeChannel_2 @ 0x00e7166c
 void Ogre::NormalSceneRenderer::freeCameraShakeChannel(int index)
 {
   mCameraShakeChannels[index].mShakeWeightBits = 0xbf800000u;
@@ -58,6 +59,7 @@ void Ogre::NormalSceneRenderer::freeCameraShakeChannel(int index)
 
 // ---- setCameraShake @ 0x00e71688 ----
 // 原库: 基址 +0x2e4 起是步长 0x14 的抖动项数组, 每项 {Vector3 位置, float 频率}.
+// ---- setCameraShake_2 @ 0x00e71688
 void Ogre::NormalSceneRenderer::setCameraShake(int index, float rate,
                                               Ogre::Vector3 const& offset)
 {

@@ -16,9 +16,9 @@ public:
   EdgeListBuilder();
   ~EdgeListBuilder();
   // ---- non-virtual member functions ----
-  void computeActiveEdges(unsigned int, unsigned int const*, unsigned short const*, physx::PxVec3 const*, float);  // 0x011b1ca0
+  int computeActiveEdges(unsigned int, unsigned int const*, unsigned short const*, physx::PxVec3 const*, float);  // 0x011b1ca0
   int createEdgesToFaces(unsigned int, unsigned int const*, unsigned short const*);  // 0x011b2320
-  void createFacesToEdges(unsigned int, unsigned int const*, unsigned short const*);  // 0x011b1d30
+  int createFacesToEdges(unsigned int, unsigned int const*, unsigned short const*);  // 0x011b1d30
   char init(physx::Gu::EDGELISTCREATE const&);  // 0x011b2548
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x20];

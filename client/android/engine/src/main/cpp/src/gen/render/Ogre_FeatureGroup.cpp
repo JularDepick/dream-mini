@@ -44,6 +44,7 @@ void Ogre::FeatureGroup::cfgKeyword(unsigned char bit)
 // ---- disableFeature @ 0x00e7e858 ----
 // 反编译: 首次调用先把掩码整体取反落到 +0x08..+0x17 并置 +0x18 = 1, 再用掩码与调用方的
 // 128 位集合按位与, 结果写回调用方.
+// ---- disableFeature_2 @ 0x00e7e858
 void Ogre::FeatureGroup::disableFeature(_cg_tmpl_fixed_bitset_128_unsigned_long_long mask)
 {
   unsigned int* out = reinterpret_cast<unsigned int*>(&mask);

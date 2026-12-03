@@ -41,6 +41,7 @@ MotionObjLife::~MotionObjLife()
 
 // ---- OnPlay @ 0x00eca8c4 ----
 // 手动标志非零或无所属动作对象时直接返回; 否则启动动作并通知父动作"子项开始".
+// ---- OnPlay_2 @ 0x00eca8c4
 void MotionObjLife::OnPlay(Ogre::Entity* entity)
 {
 
@@ -127,6 +128,7 @@ void MotionObjLife::OnDelayStop(Ogre::Entity* entity, float time)
 //   比较 0xecad9a / blx 0xecae0a (LR=0xecae0d) 第 1 次, 判"状态 2";
 //   比较 0xecadac / blx 0xecae00 (LR=0xecae03) 第 2 次, 仅第 1 次结果非 2 时到达, 判"状态 1";
 //   比较 0xecadee / blx 0xecadf6 (LR=0xecadf9) 第 3 次, 仅第 2 次结果非 1 时到达, 返回值被丢弃.
+// ---- OnRestart_2 @ 0x00ecad84
 void MotionObjLife::OnRestart(Ogre::Entity* entity, float time)
 {
 
@@ -165,6 +167,7 @@ void MotionObjLife::OnRestart(Ogre::Entity* entity, float time)
 //   0xecac14 比较 / 0xecad1e blx 回边 (LR=0xecad21, 第一次, 判"未开始")
 //   0xecac46 比较 / 0xecad22 blx 回边 (LR=0xecad25, 第二次, 仅在第一次结果非 0 时到达, 判"已开始")
 // 两次是"前一次返回后按结果再取一次", 不是互斥分支的一选一, 故照此串行还原.
+// ---- Update_2 @ 0x00ecabf0
 void MotionObjLife::Update(Ogre::Entity* entity, float elapsed)
 {
 

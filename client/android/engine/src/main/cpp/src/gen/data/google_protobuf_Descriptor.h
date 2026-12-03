@@ -93,7 +93,7 @@ public:
   void FindExtensionByLowercaseName(std::string const &);  // 0x01641250
   FieldDescriptor const *FindExtensionByName(std::string const &);  // 0x01641222
   void FindFieldByCamelcaseName(std::string const &);  // 0x016411aa
-  void FindFieldByLowercaseName(std::string const &);  // 0x01641182
+  undefined4 FindFieldByLowercaseName(std::string const &);  // 0x01641182, 返回槽在 r0
   FieldDescriptor const *FindFieldByName(std::string const &);  // 0x016411d2
   FieldDescriptor const *FindFieldByNumber(int number) const;  // 0x01641150
   void FindNestedTypeByName(std::string const &);  // 0x016412a0

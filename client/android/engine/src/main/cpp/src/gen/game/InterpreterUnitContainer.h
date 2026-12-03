@@ -39,11 +39,11 @@ public:
   virtual void disconnectBy(WCoord const&);  // vt[93]
   virtual void disconnectAll();  // vt[94]
   // ---- non-virtual member functions ----
-  void chkValidCol(int);  // 0x00ddae84
+  undefined4 chkValidCol(int);  // 0x00ddae84, 返回槽在 r0
   undefined4 extractOne(World*, WCoord const&, int);  // 0x00ddca1c
   undefined4 getActiveInterID();  // 0x00ddadb0
   int getActiveInterSpeed();  // 0x00ddadb8
-  void getInputFromGridByLinePos(int, int);  // 0x00ddae04
+  undefined4 getInputFromGridByLinePos(int, int);  // 0x00ddae04, 返回槽在 r0
   undefined4 interpreterOne(World*, WCoord const&, int, void *);  // 0x00ddaefc
   undefined4 isTriggerItem(int);  // 0x00ddad34
   void parseInputGrid(BackPackGrid*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00ddbe78

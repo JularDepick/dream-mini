@@ -43,6 +43,7 @@ struct MotionEventHandlerVector
 // 末尾把 0x10 的触发标志置 1.
 // 口径说明: Entity::getEventHandler 现声明返回 int(32 位), arm64 上会截断指针, 该类由
 // Entity 批次改为裸指针返回后此处需同步改型(届时编译器会直接报错).
+// ---- TriggerMe_2 @ 0x00ecc460
 void Ogre::MotionEvent::TriggerMe(Ogre::Entity* entity)
 {
   unsigned int* cur = Ogre::RenderSlot::Ptr<unsigned int>(this, 0x0, f0000_u32);

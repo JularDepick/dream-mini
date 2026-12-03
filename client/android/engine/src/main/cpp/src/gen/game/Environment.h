@@ -22,14 +22,14 @@ public:
   void addLightning(WCoord*, WCoord*);  // 0x009d84c8
   void addWeaterForecastBlock(WCoord const&);  // 0x009d8b08
   void calConvertWeather(int, int&);  // 0x009d8324
-  void calculateSkylightSubtracted();  // 0x009d8788
+  float calculateSkylightSubtracted();  // 0x009d8788, 返回槽在 r0
   void createLightning(WCoord&);  // 0x009d84d8
   void createOneLightning(int);  // 0x009d9028
-  void getCelestialAngle();  // 0x009d8274
-  void getDarkStrength();  // 0x009d8304
+  float getCelestialAngle();  // 0x009d8274, 返回槽在 r0
+  float getDarkStrength();  // 0x009d8304, 返回槽在 r0
   undefined4 getLightningImpactFactor();  // 0x009d8750
-  void getRainStrength();  // 0x009d82c4
-  void getThunderStrength();  // 0x009d82e4
+  float getRainStrength();  // 0x009d82c4, 返回槽在 r0
+  float getThunderStrength();  // 0x009d82e4, 返回槽在 r0
   void getWeatherForecastType(int&, int&);  // 0x009d899c
   undefined4 getWeatherRandomTime(int);  // 0x009d834c
   uint isLightning();  // 0x009d8734

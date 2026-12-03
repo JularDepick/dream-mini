@@ -68,6 +68,7 @@ undefined4 Ogre::SkeletonData::getWorldTM(int const&)
   return (undefined4)0;
 }
 
+// ---- getWorldVector @ 0x00ee7b80
 undefined4 * Ogre::SkeletonData::getWorldVector(int const&)
 {
   return 0;

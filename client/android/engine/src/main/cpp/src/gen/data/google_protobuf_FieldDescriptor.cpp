@@ -24,6 +24,7 @@ google::protobuf::FieldDescriptor::FieldDescriptor()
 // 反汇编: 判 +0x20 的布尔; 非扩展走 (this+0x28)->+0x1c (containing_type_->fields_);
 //         扩展先取 +0x30 (extension_scope_), 为 0 时改取 +0x10 (file_) 再读其 +0x44
 //         (FileDescriptor 的扩展数组), 最后 (this - base) / 0x50 归一.
+// ---- index @ 0x01640c34
 int google::protobuf::FieldDescriptor::index() const
 {
   if (!is_extension_)
@@ -82,6 +83,7 @@ google::protobuf::FieldDescriptor::CppType google::protobuf::FieldDescriptor::cp
 // ---- is_packed @ 0x016418f4 (30 字节)
 // 原库体: label_ == LABEL_REPEATED && (3 < (unsigned)(type_ - 9)) && options_ && options_->packed_.
 // 卡在 FieldOptions 的 +0x2c (packed) 还没有具名, 未还原.
+// ---- is_packed @ 0x016418f4
 bool google::protobuf::FieldDescriptor::is_packed() const
 {
   const bool packable = (label_ == LABEL_REPEATED) && (3u < static_cast<unsigned int>(type_) - 9u);

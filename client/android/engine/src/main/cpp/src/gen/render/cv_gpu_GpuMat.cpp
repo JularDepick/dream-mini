@@ -30,6 +30,7 @@ cv::gpu::GpuMat::GpuMat(int, int, int, void*, unsigned int)
 {
 }
 
+// ---- adjustROI @ 0x01765a58
 uint * cv::gpu::GpuMat::adjustROI(int, int, int, int)
 {
   return 0;
@@ -63,6 +64,7 @@ void cv::gpu::GpuMat::release()
 {
 }
 
+// ---- reshape @ 0x01767c50
 uint * cv::gpu::GpuMat::reshape(int, int)
 {
   return 0;
@@ -73,8 +75,17 @@ undefined4 cv::gpu::GpuMat::setTo(_cg_tmpl_cv_Scalar_double, cv::gpu::GpuMat con
   return (undefined4)0;
 }
 
-void cv::gpu::GpuMat::swap(cv::gpu::GpuMat&)
+// ---- swap @ 0x0176595c
+void cv::gpu::GpuMat::swap(cv::gpu::GpuMat& rhs)
 {
+  // 原库交换 +0x00..+0x1f 共 8 个字 (自身字段宽 4 字节, 该类无 vptr).
+  unsigned int* mine = reinterpret_cast<unsigned int*>(this);
+  unsigned int* other = reinterpret_cast<unsigned int*>(&rhs);
+  for (int i = 0; i < 8; i++) {
+    const unsigned int tmp = mine[i];
+    mine[i] = other[i];
+    other[i] = tmp;
+  }
 }
 
 void cv::gpu::GpuMat::upload(cv::Mat const&)

@@ -74,8 +74,9 @@ undefined4 NavigationPath::getPathTo(ClientActor*, int, int)
   return (undefined4)0;
 }
 
-void NavigationPath::getPathTo(int, int, int, int, int)
+undefined4 * NavigationPath::getPathTo(int, int, int, int, int)
 {
+  return (undefined4 *)0;
 }
 
 int NavigationPath::getPathableYPos()
@@ -88,8 +89,9 @@ int NavigationPath::isDirectPathBetweenPoints(WCoord const&, WCoord const&, WCoo
   return (int)0;
 }
 
-void NavigationPath::isPositionClear(WCoord const&, WCoord const&, WCoord const&, float, float)
+undefined4 NavigationPath::isPositionClear(WCoord const&, WCoord const&, WCoord const&, float, float)
 {
+  return (undefined4)0;
 }
 
 int NavigationPath::isSafeToStandAt(WCoord const&, WCoord const&, WCoord const&, float, float)

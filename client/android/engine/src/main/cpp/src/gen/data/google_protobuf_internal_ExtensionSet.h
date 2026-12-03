@@ -27,10 +27,10 @@ undefined8 ClearExtension(int);  // 0x0165d254
 undefined8 ExtensionSize(int);  // 0x0165acb6
 undefined1 ExtensionType(int);  // 0x0165acd4
 byte FindExtensionInfoFromFieldNumber(int, int, google::protobuf::internal::ExtensionFinder*, google::protobuf::internal::ExtensionInfo*, bool*);  // 0x01659ec4
-void FindExtensionInfoFromTag(unsigned int, google::protobuf::internal::ExtensionFinder*, int*, google::protobuf::internal::ExtensionInfo*, bool*);  // 0x01659f18
+undefined4 FindExtensionInfoFromTag(unsigned int, google::protobuf::internal::ExtensionFinder*, int*, google::protobuf::internal::ExtensionInfo*, bool*);  // 0x01659f18, 返回槽在 r0
 void GetBool(int, bool);  // 0x0165b0bc
 void GetDouble(int, double);  // 0x0165b028
-void GetEnum(int, int);  // 0x0165b15c
+undefined4 * GetEnum(int, int);  // 0x0165b15c, 返回槽在 r0
 void GetFloat(int, float);  // 0x0165afa0
 void GetInt32(int, int);  // 0x0165ad60
 void GetInt64(int, long long);  // 0x0165ade8
@@ -39,7 +39,7 @@ void GetMessage(int, google::protobuf::MessageLite const&);  // 0x0165b26c
 void GetRawRepeatedField(int, void const*);  // 0x0165b140
 void GetRepeatedBool(int, int);  // 0x0165b0e0
 void GetRepeatedDouble(int, int);  // 0x0165b054
-void GetRepeatedEnum(int, int);  // 0x0165b180
+undefined4 * GetRepeatedEnum(int, int);  // 0x0165b180, 返回槽在 r0
 void GetRepeatedFloat(int, int);  // 0x0165afc4
 void GetRepeatedInt32(int, int);  // 0x0165ad84
 void GetRepeatedInt64(int, int);  // 0x0165ae18
@@ -52,27 +52,27 @@ void GetUInt32(int, unsigned int);  // 0x0165ae80
 void GetUInt64(int, unsigned long long);  // 0x0165af08
 undefined8 Has(int);  // 0x0165ac96
 undefined8 IsInitialized();  // 0x0165aa7c
-void MaybeNewExtension(int, _cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::internal::ExtensionSet::Extension**);  // 0x0165bbd2
+undefined4 MaybeNewExtension(int, _cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::internal::ExtensionSet::Extension**);  // 0x0165bbd2, 返回槽在 r0
 void MergeFrom(_cg_ns_google_protobuf_internal_ExtensionSet&);  // 0x0165ca98
 void MessageSetByteSize();  // 0x0165ea98
 void MutableMessage(_cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::MessageFactory*);  // 0x0165d854
-void MutableMessage(int, unsigned char, google::protobuf::MessageLite const&, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x0165c0c0
+undefined4 * MutableMessage(int, unsigned char, google::protobuf::MessageLite const&, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x0165c0c0, 返回槽在 r0
 void MutableRawRepeatedField(int);  // 0x0165b604
 void MutableRawRepeatedField(int, unsigned char, bool, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x0165bf80
 void MutableRepeatedMessage(int, int);  // 0x0165b728
 void MutableRepeatedString(int, int);  // 0x0165b6c4
 void MutableString(int, unsigned char, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x0165c048
 void NumExtensions();  // 0x0165aa50
-void ParseField(unsigned int, google::protobuf::io::CodedInputStream*, google::protobuf::Message const*, google::protobuf::UnknownFieldSet*);  // 0x0165d9c0
+undefined4 ParseField(unsigned int, google::protobuf::io::CodedInputStream*, google::protobuf::Message const*, google::protobuf::UnknownFieldSet*);  // 0x0165d9c0, 返回槽在 r0
 undefined4 ParseField(unsigned int, google::protobuf::io::CodedInputStream*, google::protobuf::MessageLite const*);  // 0x0165ca1c
 undefined4 ParseField(unsigned int, google::protobuf::io::CodedInputStream*, google::protobuf::MessageLite const*, google::protobuf::io::CodedOutputStream*);  // 0x0165ca58
-void ParseField(unsigned int, google::protobuf::io::CodedInputStream*, google::protobuf::internal::ExtensionFinder*, google::protobuf::internal::FieldSkipper*);  // 0x0165c9d4
-void ParseFieldMaybeLazily(int, int, google::protobuf::io::CodedInputStream*, google::protobuf::internal::ExtensionFinder*, google::protobuf::internal::MessageSetFieldSkipper*);  // 0x0165e968
+undefined4 ParseField(unsigned int, google::protobuf::io::CodedInputStream*, google::protobuf::internal::ExtensionFinder*, google::protobuf::internal::FieldSkipper*);  // 0x0165c9d4, 返回槽在 r0
+undefined4 ParseFieldMaybeLazily(int, int, google::protobuf::io::CodedInputStream*, google::protobuf::internal::ExtensionFinder*, google::protobuf::internal::MessageSetFieldSkipper*);  // 0x0165e968, 返回槽在 r0
 void ParseFieldWithExtensionInfo(int, bool, google::protobuf::internal::ExtensionInfo const&, google::protobuf::io::CodedInputStream*, google::protobuf::internal::FieldSkipper*);  // 0x0165c1d0
 void ParseMessageSet(google::protobuf::io::CodedInputStream*, google::protobuf::Message const*, google::protobuf::UnknownFieldSet*);  // 0x0165ee7c
 void ParseMessageSet(google::protobuf::io::CodedInputStream*, google::protobuf::MessageLite const*);  // 0x0165ef00
-void ParseMessageSet(google::protobuf::io::CodedInputStream*, google::protobuf::internal::ExtensionFinder*, google::protobuf::internal::MessageSetFieldSkipper*);  // 0x0165ee24
-void ParseMessageSetItem(google::protobuf::io::CodedInputStream*, google::protobuf::internal::ExtensionFinder*, google::protobuf::internal::MessageSetFieldSkipper*);  // 0x0165eca4
+undefined4 ParseMessageSet(google::protobuf::io::CodedInputStream*, google::protobuf::internal::ExtensionFinder*, google::protobuf::internal::MessageSetFieldSkipper*);  // 0x0165ee24, 返回槽在 r0
+undefined4 ParseMessageSetItem(google::protobuf::io::CodedInputStream*, google::protobuf::internal::ExtensionFinder*, google::protobuf::internal::MessageSetFieldSkipper*);  // 0x0165eca4, 返回槽在 r0
 void RegisterEnumExtension(google::protobuf::MessageLite const*, int, unsigned char, bool, bool, void *);  // 0x0165d54c
 void RegisterExtension(google::protobuf::MessageLite const*, int, unsigned char, bool, bool);  // 0x0165d5bc
 void RegisterMessageExtension(google::protobuf::MessageLite const*, int, unsigned char, bool, bool, google::protobuf::MessageLite const*);  // 0x0165d4d8
@@ -83,7 +83,7 @@ void RemoveLast(int);  // 0x0165d0d0
 void SerializeMessageSetWithCachedSizes(google::protobuf::io::CodedOutputStream*);  // 0x0165ea70
 void SerializeMessageSetWithCachedSizesToArray(unsigned char*);  // 0x0165eac2
 void SerializeWithCachedSizes(int, int, google::protobuf::io::CodedOutputStream*);  // 0x0165ab26
-void SerializeWithCachedSizesToArray(int, int, unsigned char*);  // 0x0165eaee
+undefined4 SerializeWithCachedSizesToArray(int, int, unsigned char*);  // 0x0165eaee, 返回槽在 r0
 void SetAllocatedMessage(int, unsigned char, _cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::MessageLite*);  // 0x0165d26e
 void SetBool(int, unsigned char, bool, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x0165bf06
 void SetDouble(int, unsigned char, double, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x0165be84
@@ -101,7 +101,7 @@ void SetRepeatedUInt32(int, int, unsigned int);  // 0x0165b400
 void SetRepeatedUInt64(int, int, unsigned long long);  // 0x0165b464
 void SetUInt32(int, unsigned char, unsigned int, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x0165bd12
 void SetUInt64(int, unsigned char, unsigned long long, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x0165bd8a
-void SpaceUsedExcludingSelf();  // 0x0165ea48
+int SpaceUsedExcludingSelf();  // 0x0165ea48, 返回槽在 r0
 void Swap(_cg_ns_google_protobuf_internal_ExtensionSet*);  // 0x01659e5c
 void SwapElements(int, int, int);  // 0x0165b808
 void SwapExtension(_cg_ns_google_protobuf_internal_ExtensionSet*, int);  // 0x0165baf4

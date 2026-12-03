@@ -16,7 +16,7 @@ public:
   PerlinNoise2D(int, int);
   ~PerlinNoise2D();
   // ---- non-virtual member functions ----
-  void SampleNoise(int, int, int, int, int);  // 0x00e58fac
+  int SampleNoise(int, int, int, int, int);  // 0x00e58fac
   void calNoiseData(float*, int);  // 0x00e5927c
   void calNoiseData(unsigned char*, int);  // 0x00e590d0
   void calNoiseDataRow(unsigned char*, int, int);  // 0x00e591a8

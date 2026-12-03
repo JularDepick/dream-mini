@@ -48,6 +48,7 @@ RenderPool::~RenderPool()
 
 // ---- reset @ 00e7c27c
 // 原库不做判空, 直接转发两个池的 reset.
+// ---- reset_2 @ 0x00e7c27c
 void RenderPool::reset()
 {
   Ogre::ShaderContextPool* scp =

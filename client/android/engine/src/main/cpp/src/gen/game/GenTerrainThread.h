@@ -19,7 +19,7 @@ public:
   virtual int getClassName();  // vt[6]
   // ---- non-virtual member functions ----
   void addRequest(ChunkIndex);  // 0x00e02708
-  void popResult(ChunkIndex&, unsigned char*&, unsigned char*&);  // 0x00e02868
+  undefined4 popResult(ChunkIndex&, unsigned char*&, unsigned char*&);  // 0x00e02868, 返回槽在 r0
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];
   // f0008_unknown: width unknown (guess)

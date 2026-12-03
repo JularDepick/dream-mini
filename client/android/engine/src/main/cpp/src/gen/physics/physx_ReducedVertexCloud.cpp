@@ -10,9 +10,13 @@ physx::ReducedVertexCloud::ReducedVertexCloud(physx::PxVec3 const*, unsigned int
 {
 }
 
+// ---- ~ReducedVertexCloud @ 0x011ae744 ----
+// 原库析构体只剩一次 Clean() 调用.
 physx::ReducedVertexCloud::~ReducedVertexCloud()
 {
+  Clean();
 }
+
 
 int physx::ReducedVertexCloud::Clean()
 {

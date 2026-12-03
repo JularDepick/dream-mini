@@ -84,6 +84,7 @@ void Ogre::DecalNode::BuildMesh(_cg_tmpl_std_vector_Ogre_RenderableObject_std_al
 {
 }
 
+// ---- GetWorldFatAabb @ 0x0103bbe0
 undefined4 * Ogre::DecalNode::GetWorldFatAabb()
 
 {

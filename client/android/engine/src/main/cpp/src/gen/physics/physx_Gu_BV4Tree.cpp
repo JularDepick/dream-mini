@@ -15,9 +15,13 @@ physx::Gu::BV4Tree::BV4Tree()
   reset();
 }
 
+// ---- BV4Tree @ 0x0153fd64 ----
+// 落地: 原库只把 +0x38 单字节置 1, 其它槽不动; 本类非多态, 裸偏移即宿主偏移.
 physx::Gu::BV4Tree::BV4Tree(physx::PxEMPTY)
 {
+  *reinterpret_cast<unsigned char*>((char*)this + 0x38) = 1u;
 }
+
 
 physx::Gu::BV4Tree::BV4Tree(physx::Gu::SourceMesh*, physx::PxBounds3 const&)
 {

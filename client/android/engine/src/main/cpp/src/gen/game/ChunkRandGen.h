@@ -14,8 +14,8 @@ public:
   ChunkRandGen(long long);
   // ---- non-virtual member functions ----
   void _dorand48();  // 0x009d3668
-  void getDouble();  // 0x009d36f0
-  void getFloat();  // 0x009d36ac
+  undefined4 getDouble();  // 0x009d36f0, 返回槽在 r0
+  float getFloat();  // 0x009d36ac, 返回槽在 r0
   ulonglong getSeed();  // 0x009d3780
   int * randOffset(WCoord const&, int, int, int);  // 0x00e0f570
   void setSeed(unsigned int);  // 0x009d3758

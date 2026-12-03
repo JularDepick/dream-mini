@@ -114,6 +114,7 @@ void AnimOjbectMotion::DelayStopObject(Ogre::Entity* entity, float)
 
 // ---- ~AnimOjbectMotion @ 0x00ecb060 ----
 // 原库: *this = vtable+8 (编译器生成的虚表回填), 调基类析构.
+// ---- ~AnimOjbectMotion_2 @ 0x00ecb060
 AnimOjbectMotion::~AnimOjbectMotion()
 {
   Ogre::ObjectMotion::~ObjectMotion();

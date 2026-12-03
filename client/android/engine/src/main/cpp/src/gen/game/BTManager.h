@@ -15,9 +15,9 @@ public:
   virtual ~BTManager();  // vt[0..1]
   // ---- non-virtual member functions ----
   void BTreeBindBlackboard(BTreeIns*, BTBlackboard*);  // 0x00fb73dc
-  void CreateBTree(char const*);  // 0x00fb7394
+  undefined4 CreateBTree(char const*);  // 0x00fb7394, 返回槽在 r0
   int CreateBTreeForTarget(char const*, ClientActor*);  // 0x00fb73a0
-  void CreateBlackboard(char const*);  // 0x00fb73c4
+  undefined4 CreateBlackboard(char const*);  // 0x00fb73c4, 返回槽在 r0
   void DestoryBlackboard(BTBlackboard*);  // 0x00fb73d0
   void DestroyBTree(BTreeIns*);  // 0x00fb73b8
   int Init();  // 0x00fb7338

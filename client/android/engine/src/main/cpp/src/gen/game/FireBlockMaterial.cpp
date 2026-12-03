@@ -90,8 +90,9 @@ void FireBlockMaterial::canNeighborBurn(WorldProxy*, WCoord const&)
 {
 }
 
-void FireBlockMaterial::getChanceOfNeighborsEncouragingFire(World*, WCoord const&)
+undefined4 FireBlockMaterial::getChanceOfNeighborsEncouragingFire(World*, WCoord const&)
 {
+  return (undefined4)0;
 }
 
 int FireBlockMaterial::getChanceToEncourageFire(World*, WCoord const&, int)

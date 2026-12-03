@@ -29,7 +29,7 @@ public:
   undefined4 getCurTran();  // 0x00f7c584
   void getPosition();  // 0x00f7c244
   void getRotation();  // 0x00f7c254
-  void getScale();  // 0x00f7c264
+  Ogre::Vector3 getScale();  // 0x00f7c264, sret 12B
   void resetScale();  // 0x00f7c564
   void setCoordScale(Ogre::Vector3);  // 0x00f7c348
   void setCurrType(COORD_TYPE);  // 0x00f7c544

@@ -25,7 +25,7 @@ public:
   // ---- non-virtual member functions ----
   int fetchNextTask();  // 0x01422bd4
   void getAffinityMasks(unsigned int*, unsigned int);  // 0x014225cc
-  void getJob();  // 0x01422b00
+  int getJob();  // 0x01422b00
   void resetWakeSignal();  // 0x01422bf8
   int stealJob();  // 0x01422b78
   // ---- no field evidence: placeholder storage ----

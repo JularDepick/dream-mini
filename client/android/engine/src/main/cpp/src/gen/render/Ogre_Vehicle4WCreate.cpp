@@ -10,6 +10,7 @@ Ogre::Vehicle4WCreate::~Vehicle4WCreate()
 {
 }
 
+// ---- computeChassisAABBDimensions @ 0x00e30c74
 undefined4 * Ogre::Vehicle4WCreate::computeChassisAABBDimensions()
 {
   return 0;

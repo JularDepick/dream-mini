@@ -14,6 +14,7 @@ void physx::PxsMaterialCombiner::combineIsotropicFriction(physx::PxsMaterialData
 {
 }
 
-void physx::PxsMaterialCombiner::combineRestitution(physx::PxsMaterialData const&, physx::PxsMaterialData const&)
+int physx::PxsMaterialCombiner::combineRestitution(physx::PxsMaterialData const&, physx::PxsMaterialData const&)
 {
+  return 0;
 }

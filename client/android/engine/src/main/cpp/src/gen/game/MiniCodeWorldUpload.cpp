@@ -10,12 +10,14 @@ MiniCodeWorldUpload::~MiniCodeWorldUpload()
 {
 }
 
-void MiniCodeWorldUpload::cancelUploadMCode(int)
+undefined4 MiniCodeWorldUpload::cancelUploadMCode(int)
 {
+  return (undefined4)0;
 }
 
-void MiniCodeWorldUpload::cancelUploadMCodeGringotts(int)
+undefined4 MiniCodeWorldUpload::cancelUploadMCodeGringotts(int)
 {
+  return (undefined4)0;
 }
 
 int MiniCodeWorldUpload::getInstance()
@@ -27,12 +29,14 @@ void MiniCodeWorldUpload::postTaskStatus(int, int)
 {
 }
 
-void MiniCodeWorldUpload::reqPreUploadMCode(long long)
+undefined4 MiniCodeWorldUpload::reqPreUploadMCode(long long)
 {
+  return (undefined4)0;
 }
 
-void MiniCodeWorldUpload::reqPreUploadMCodeGringotts(long long)
+undefined4 MiniCodeWorldUpload::reqPreUploadMCodeGringotts(long long)
 {
+  return (undefined4)0;
 }
 
 int MiniCodeWorldUpload::reqUploadMCode(long long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int)

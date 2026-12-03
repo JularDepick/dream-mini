@@ -48,7 +48,7 @@ public:
   uint getShowCellAcceSign(AcceSignType, char const*, int);  // 0x007aff44
   undefined4 getShowMainAcceSign(AcceSignType);  // 0x007aba4c
   undefined4 getShowTabsAcceSign(AcceSignType, char const*);  // 0x007aba94
-  void getSize();  // 0x007a9728
+  undefined4 getSize();  // 0x007a9728, 返回槽在 r0
   void getSlotDir(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x007ac808
   bool hasCustomRes(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x007affcc
   int isDownLoadResFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x007ac7b4

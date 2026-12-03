@@ -19,7 +19,7 @@ public:
   int strn3CmpKey(char*, unsigned short, int, int&, int);  // 0x00e46af4
   int strnCmpAnyKey(char*, char*, int, int&);  // 0x00e468ac
   int strnCmpKey(char*, char*, int, int&);  // 0x00e469b0
-  void strnCmpKey(char*, unsigned short, int, int&, int);  // 0x00e46a64
+  undefined4 strnCmpKey(char*, unsigned short, int, int&, int);  // 0x00e46a64, 返回槽在 r0
   bool strnCmpPinyinKey(char*, char*, int);  // 0x00e46954
   // ---- fields (offset / type / confidence), from struct-extract ----
 };

@@ -12,7 +12,7 @@ void Cholesky(float*, unsigned int, int, float*, unsigned int, int);  // 0x0176a
 void GaussianBlur(cv::_InputArray const&, cv::_OutputArray const&, _cg_tmpl_cv_Size_int, double, double, int);  // 0x0180c410
 void HuMoments(cv::Moments const&, cv::_OutputArray const&);  // 0x017fa1fc
 void HuMoments(cv::Moments const&, double*);  // 0x017f81a0
-void JacobiImpl_(double*, unsigned int, double*, double*, unsigned int, int, unsigned char*);  // 0x0176b9d8
+int JacobiImpl_(double*, unsigned int, double*, double*, unsigned int, int, unsigned char*);  // 0x0176b9d8
 void JacobiImpl_(float*, unsigned int, float*, float*, unsigned int, int, unsigned char*);  // 0x0176b118
 void JacobiSVDImpl_(double*, unsigned int, double*, double*, unsigned int, int, int, int, double, double);  // 0x0176d0a0
 void JacobiSVDImpl_(float*, unsigned int, float*, float*, unsigned int, int, int, int, double, float);  // 0x0176c508
@@ -60,7 +60,7 @@ void calcHist(cv::_InputArray const&, _cg_tmpl_std_vector_int_std_allocator_int_
 void cartToPolar(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, bool);  // 0x01779190
 undefined1 checkHardwareSupport(int);  // 0x016e223c
 uint checkIntegerRange(cv::Mat, _cg_tmpl_cv_Point_int, int, int, double&);  // 0x01777cf0
-void checkRange(cv::_InputArray const&, bool, _cg_tmpl_cv_Point_int, double, double);  // 0x0177ac38
+int checkRange(cv::_InputArray const&, bool, _cg_tmpl_cv_Point_int, double, double);  // 0x0177ac38
 bool checkScalar(cv::Mat const&, int, int, int);  // 0x0172a6a4
 void circle(cv::Mat&, _cg_tmpl_cv_Point_int, int, _cg_tmpl_cv_Scalar_double_const, int, int, int);  // 0x01822fdc
 void clearSeq(CvSeq*);  // 0x0175cba0
@@ -68,7 +68,7 @@ void clipLine(_cg_tmpl_cv_Rect_int, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point_int
 void clipLine(_cg_tmpl_cv_Size_int, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point_int);  // 0x0181f204
 void compare(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&, int);  // 0x0172ead0
 undefined8 compareHist(_cg_ns_cv_SparseMat&, _cg_ns_cv_SparseMat&, int);  // 0x017ebf00
-void compareHist(cv::_InputArray const&, cv::_InputArray const&, int);  // 0x017eb500
+int compareHist(cv::_InputArray const&, cv::_InputArray const&, int);  // 0x017eb500
 void completeSymm(cv::_OutputArray const&, bool);  // 0x016b22bc
 undefined8 contourArea(cv::_InputArray const&, bool);  // 0x017bbb84
 void convertAndUnrollScalar(cv::Mat const&, int, unsigned char*, unsigned int);  // 0x0172bfb4

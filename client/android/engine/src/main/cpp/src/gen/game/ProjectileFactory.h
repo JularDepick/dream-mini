@@ -12,9 +12,9 @@ class ProjectileFactory
 public:
   ProjectileFactory();
   // ---- non-virtual member functions ----
-  void createProjectile(int, ClientActor*);  // 0x006a2228
+  undefined4 createProjectile(int, ClientActor*);  // 0x006a2228, 返回槽在 r0
   undefined4 getTypeFromItemId(int);  // 0x006a1208
-  void throwItemByActor(World*, ClientActor*, float, int, bool, bool);  // 0x006a1988
+  undefined4 throwItemByActor(World*, ClientActor*, float, int, bool, bool);  // 0x006a1988, 返回槽在 r0
   int throwItemByActorSpecifyTransform(World*, ClientActor*, float, float, WCoord, float, int, bool, bool);  // 0x006a1340
   int throwItemByMob(World*, ClientActor*, float, int, int, int, int);  // 0x006a15d4
   // ---- no field evidence: placeholder storage ----

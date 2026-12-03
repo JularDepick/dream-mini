@@ -62,8 +62,13 @@ void HomelandColorHerbMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord 
 {
 }
 
-void HomelandColorHerbMaterial::getProtoBlockGeomID(int*, int*)
+// ---- getProtoBlockGeomID ----
+void HomelandColorHerbMaterial::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  // 原库把原型几何组编号出参写 0, 几何模板编号出参写 0.
+  *arg1 = 0;
+  *arg2 = 0;
+  return;
 }
 
 undefined4 HomelandColorHerbMaterial::newObject()

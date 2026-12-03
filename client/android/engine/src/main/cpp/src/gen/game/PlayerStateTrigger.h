@@ -12,7 +12,7 @@ class PlayerStateTrigger
 public:
   PlayerStateTrigger();
   // ---- non-virtual member functions ----
-  void makeInsid();  // 0x009813f8
+  undefined4 makeInsid();  // 0x009813f8, 返回槽在 r0
   undefined4 regListen(_cg_tmpl_std_function_void_const);  // 0x00981a2c
   void trigger();  // 0x00981534
   void unregListen(int);  // 0x0098140c

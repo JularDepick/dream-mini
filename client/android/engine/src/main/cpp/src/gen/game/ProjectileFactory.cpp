@@ -7,8 +7,9 @@ ProjectileFactory::ProjectileFactory()
 {
 }
 
-void ProjectileFactory::createProjectile(int, ClientActor*)
+undefined4 ProjectileFactory::createProjectile(int, ClientActor*)
 {
+  return (undefined4)0;
 }
 
 undefined4 ProjectileFactory::getTypeFromItemId(int)
@@ -16,8 +17,9 @@ undefined4 ProjectileFactory::getTypeFromItemId(int)
   return (undefined4)0;
 }
 
-void ProjectileFactory::throwItemByActor(World*, ClientActor*, float, int, bool, bool)
+undefined4 ProjectileFactory::throwItemByActor(World*, ClientActor*, float, int, bool, bool)
 {
+  return (undefined4)0;
 }
 
 int ProjectileFactory::throwItemByActorSpecifyTransform(World*, ClientActor*, float, float, WCoord, float, int, bool, bool)

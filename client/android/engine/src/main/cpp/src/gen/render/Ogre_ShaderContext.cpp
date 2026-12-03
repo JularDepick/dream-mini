@@ -168,6 +168,7 @@ ShaderContext::ShaderContext(Ogre::ShaderContextPool* pool)
 // ---- reset @ 00e7eea4
 // 原库: 0x00 槽非空则对其虚表 vt[1](release) 并清槽; 0x04 槽非空则同样 release(不清槽);
 // 然后 memset(this, 0, 0xc8), 再清 0x68..0x6b 四字节(与 memset 重复), 最后写 +0x10 = pool.
+// ---- reset_2 @ 0x00e7eea4
 void ShaderContext::reset(Ogre::ShaderContextPool* pool)
 {
   Ogre::VertexBuffer* vb =
@@ -214,6 +215,7 @@ void ShaderContext::setTransparentFlags(unsigned char flags)
 
 // ---- setTransparent @ 00e7efb0
 // 原库 movs r1,#1 后直接转发 setTransparentFlags.
+// ---- setTransparent_2 @ 0x00e7efb0
 void ShaderContext::setTransparent(bool)
 {
   this->setTransparentFlags(1);
@@ -222,6 +224,7 @@ void ShaderContext::setTransparent(bool)
 // ---- setIB @ 00e7efbc
 // 原库先写 0x04 槽; 空则只清 0x2c; 非空则调 IB 虚表 vt[2](addRef),
 // 再把 IB+0x18 写 0x30、IB+0x14 写 0x2c.
+// ---- setIB_2 @ 0x00e7efbc
 void ShaderContext::setIB(Ogre::IndexBuffer* ib)
 {
   mIndexBufferSlot = Ogre::RenderSlot::Put(this, 0x04, ib);
@@ -237,6 +240,7 @@ void ShaderContext::setIB(Ogre::IndexBuffer* ib)
 
 // ---- setVB @ 00e7eff8
 // 原库先写 0x00 槽, 非空则调 VB 虚表 vt[2](addRef).
+// ---- setVB_2 @ 0x00e7eff8
 void ShaderContext::setVB(Ogre::VertexBuffer* vb)
 {
   mVertexBufferSlot = Ogre::RenderSlot::Put(this, 0x00, vb);
@@ -250,6 +254,7 @@ void ShaderContext::setVB(Ogre::VertexBuffer* vb)
 // 原库: 取 12 号材质参数名(GetMaterialProperName), findOrNewParam 命中时写一个浮点参数
 // (材质 +0x142 为 0 或那个全局字节非 0 时写 1.0f, 否则写 0), 再把 material+0x13c 写 +0x08,
 // 最后 commitToShaderContext(material, +0x64 的渲染用途, this).
+// ---- setMaterial_2 @ 0x00e7f024
 void ShaderContext::setMaterial(Ogre::Material* material)
 {
   if (material == 0) {
@@ -276,6 +281,7 @@ void ShaderContext::setMaterial(Ogre::Material* material)
 
 // ---- isTransparent @ 00e7f084
 // 原库 ldrh r3,[r0,#0x1a]; and r0,r3,#1 —— 即 +0x18 排序键的 bit16.
+// ---- isTransparent_2 @ 0x00e7f084
 ushort ShaderContext::isTransparent()
 {
   return static_cast<ushort>((mSortKey >> 0x10) & 1u);
@@ -284,6 +290,7 @@ ushort ShaderContext::isTransparent()
 // ---- addValueParam @ 00e7f3ac
 // 原库: 值为空直接返回; 否则转发 pool->addValueParam(usage, value, type, size),
 // 首个参数登记首索引(+0x70), 计数 +0x6c 自增.
+// ---- addValueParam_2 @ 0x00e7f3ac
 void ShaderContext::addValueParam(Ogre::ShaderParamUsage usage, void const* value,
                                   Ogre::ShaderParamType type, unsigned int size)
 {
@@ -305,6 +312,7 @@ void ShaderContext::addValueParam(Ogre::ShaderParamUsage usage, void const* valu
 // ---- addTextureParam @ 00e7f580
 // 原库: 池为空直接返回; 否则转发 pool->addTextureParam(usage, texture, int),
 // 首个参数登记首索引(+0x74), 计数 +0x78 自增.
+// ---- addTextureParam_2 @ 0x00e7f580
 void ShaderContext::addTextureParam(Ogre::ShaderParamUsage usage, Ogre::Texture* texture,
                                    int param)
 {
@@ -325,6 +333,7 @@ void ShaderContext::addTextureParam(Ogre::ShaderParamUsage usage, Ogre::Texture*
 // 再取 +0x78 纹理参数个数(超 8 截到 8), 逐个 pool->getHardwareTexture(+0x74 + i, &entry[i]),
 // entry 是 12 字节 {用途, 像素缓冲, 索引}; 最后对每个 entry 调着色技术虚表 vt[16]
 // (setTexture(ShaderParamUsage, HardwarePixelBuffer*, int)), 第三实参为 0 时前两个也传 0.
+// ---- applyShaderParam_2 @ 0x00e801d0
 void ShaderContext::applyShaderParam(int)
 {
   Ogre::ShaderContextPool* pool =
@@ -374,6 +383,7 @@ void ShaderContext::applyShaderParam(int)
 // applyShaderParam(0); 拿全局渲染系统, vt[22] setVertexBuffer(+0x1c, hbuf),
 // VB vt[9](getNumVertex) 累进统计, 无 IB 走 vt[23] draw(图元类型, 起始索引, 图元数),
 // 有 IB 时按 hbuf+0x10 的索引数换算图元数并取 min(+0x24), 走 vt[24] 的六参 draw.
+// ---- draw_2 @ 0x00e802ac
 void ShaderContext::draw(Ogre::ShaderTechImpl* tech)
 {
   if (tech == 0) {
@@ -424,6 +434,7 @@ void ShaderContext::draw(Ogre::ShaderTechImpl* tech)
 
 // ---- getContextMacro @ 00e803ec
 // 原库 adds r0,r0,#0x80; bx lr —— 返回 +0x80 的 ContextMacro 地址.
+// ---- getContextMacro_2 @ 0x00e803ec
 Ogre::ContextMacro* ShaderContext::getContextMacro()
 {
   return this->macroView(true);
@@ -434,6 +445,7 @@ Ogre::ContextMacro* ShaderContext::getContextMacro()
 // 并把返回的着色技术写 +0x0c.
 // 待接线: 重建侧 MaterialTemplate::getShaderTechnique 声明为 void(原始返回值被调用点写入
 // +0x0c), 拿不到返回指针; 该函数体本身也还是占位, 故这里只转发调用, 槽位保持原值.
+// ---- prepareDraw_2 @ 0x00e803f0
 void ShaderContext::prepareDraw(Ogre::RenderUsage usage)
 {
   Ogre::MaterialTemplateObj* tmpl =
@@ -452,6 +464,7 @@ void ShaderContext::prepareDraw(Ogre::RenderUsage usage)
 // handleEnvParam(this, params[i], env, 矩阵).
 // 待接线: 重建侧 MaterialTemplate::getRequiredParams 同样声明为 void, 返回的个数取不到,
 // 故循环暂不展开(见 REPORT.md).
+// ---- setInstanceEnvData_2 @ 0x00e80410
 void ShaderContext::setInstanceEnvData(Ogre::SceneRenderer* renderer,
                                        Ogre::RenderableObject* object,
                                        Ogre::ShaderEnvData const& env,
@@ -484,6 +497,7 @@ void ShaderContext::setInstanceEnvData(Ogre::SceneRenderer* renderer,
 
 // ---- setShaderMacroKey @ 00e804a0
 // 原库 (r0,r1,r2) -> ShaderMacroKey::copyTo(r2, r1, r0+0x80), 即 key.copyTo(usage, macro).
+// ---- setShaderMacroKey_2 @ 0x00e804a0
 void ShaderContext::setShaderMacroKey(Ogre::RenderUsage usage, Ogre::ShaderMacroKey& key)
 {
   Ogre::ContextMacro* macro = this->getContextMacro();
@@ -492,6 +506,7 @@ void ShaderContext::setShaderMacroKey(Ogre::RenderUsage usage, Ogre::ShaderMacro
 
 // ---- isStateEqual @ 00e804b0
 // 原库依次比较 +0x98(16 字节) / +0xa8(12) / +0xb4(3) / +0xb8(12), 全等即相等.
+// ---- isStateEqual_2 @ 0x00e804b0
 bool ShaderContext::isStateEqual(Ogre::ShaderContext& other)
 {
   const unsigned char* a = reinterpret_cast<const unsigned char*>(this);
@@ -515,6 +530,7 @@ bool ShaderContext::isStateEqual(Ogre::ShaderContext& other)
 // 本批未逐支转写: 跳转表与全部目标地址已经解出(见 REPORT.md 的表), 但其中 0x02 号分支
 // 是一段 1168 字节的浮点链(16 个 (a+b)*(c+d) 累乘构造 4x4), 转录风险高, 留作后续.
 // 目前只保留与原库一致的前置动作与越界返回, 不产生参数.
+// ---- handleEnvParam_2 @ 0x00e7f5a0
 int ShaderContext::handleEnvParam(Ogre::ShaderParamUsage usage, Ogre::ShaderEnvData const&,
                                   Ogre::Matrix4 const*)
 {

@@ -160,6 +160,7 @@ undefined4 Ogre::RigidDynamicActor::IsSleeping()
 
 // ---- AddForce @ 0x00b1b5c0 ----
 // 反编译: vt[47] addForce(PxVec3 const&, PxForceMode::Enum, bool); mode 固定 0 (eFORCE), wakeUp 固定 true.
+// ---- AddForce_2 @ 0x00b1b5c0
 void Ogre::RigidDynamicActor::AddForce(Ogre::Vector3 const& v)
 {
   physx::PxRigidActor* const actor = actorOf(f0004_ptr);
@@ -172,6 +173,7 @@ void Ogre::RigidDynamicActor::AddForce(Ogre::Vector3 const& v)
 
 // ---- AddTorque @ 0x00b1b5e8 ----
 // 反编译: vt[48] addTorque(PxVec3 const&, PxForceMode::Enum, bool); mode 固定 0, wakeUp 固定 true.
+// ---- AddTorque_2 @ 0x00b1b5e8
 void Ogre::RigidDynamicActor::AddTorque(Ogre::Vector3 const& v)
 {
   physx::PxRigidActor* const actor = actorOf(f0004_ptr);
@@ -184,6 +186,7 @@ void Ogre::RigidDynamicActor::AddTorque(Ogre::Vector3 const& v)
 
 // ---- SetSolverIterationCounts @ 0x00b1b6bc ----
 // 反编译: vt[76] setSolverIterationCounts(unsigned, unsigned), 两个实参都取同一个入参.
+// ---- SetSolverIterationCounts_2 @ 0x00b1b6bc
 void Ogre::RigidDynamicActor::SetSolverIterationCounts(unsigned int counts)
 {
   physx::PxRigidActor* const actor = actorOf(f0004_ptr);
@@ -195,6 +198,7 @@ void Ogre::RigidDynamicActor::SetSolverIterationCounts(unsigned int counts)
 
 // ---- GetStabilizationThreshold @ 0x00b1b6a4 ----
 // 反编译: vt[68] getStabilizationThreshold() const, r0 原样返回; 空对象返回 0.
+// ---- GetStabilizationThreshold_2 @ 0x00b1b6a4
 undefined4 Ogre::RigidDynamicActor::GetStabilizationThreshold()
 {
   physx::PxRigidActor* const actor = actorOf(f0004_ptr);
@@ -206,6 +210,7 @@ undefined4 Ogre::RigidDynamicActor::GetStabilizationThreshold()
 
 // ---- SetStabilizationThreshold @ 0x00b1b690 ----
 // 反编译: vt[67] setStabilizationThreshold(float).
+// ---- SetStabilizationThreshold_2 @ 0x00b1b690
 void Ogre::RigidDynamicActor::SetStabilizationThreshold(float threshold)
 {
   physx::PxRigidActor* const actor = actorOf(f0004_ptr);
@@ -217,6 +222,7 @@ void Ogre::RigidDynamicActor::SetStabilizationThreshold(float threshold)
 
 // ---- SetKinematicMode @ 0x00b1b610 ----
 // 反编译: vt[52] setRigidBodyFlag(PxRigidBodyFlag::Enum, bool), flag 固定 1 (eKINEMATIC).
+// ---- SetKinematicMode_2 @ 0x00b1b610
 void Ogre::RigidDynamicActor::SetKinematicMode(bool enabled)
 {
   physx::PxRigidActor* const actor = actorOf(f0004_ptr);
@@ -229,6 +235,7 @@ void Ogre::RigidDynamicActor::SetKinematicMode(bool enabled)
 
 // ---- GetKinematicMode @ 0x00b1b628 ----
 // 反编译: vt[54] getRigidBodyFlags() const 走内存返回, 取返回缓冲首字节的 bit0 (eKINEMATIC).
+// ---- GetKinematicMode_2 @ 0x00b1b628
 byte Ogre::RigidDynamicActor::GetKinematicMode()
 {
   physx::PxRigidActor* const actor = actorOf(f0004_ptr);
@@ -243,6 +250,7 @@ byte Ogre::RigidDynamicActor::GetKinematicMode()
 // ---- SetKinematicPos @ 0x00b1b64c ----
 // 反编译: 把 Quaternion 的 4 个字与 Vector3 的 3 个 float 拼成 28 字节 PxTransform,
 // 再走 vt[62] setKinematicTarget(PxTransform const&).
+// ---- SetKinematicPos_2 @ 0x00b1b64c
 void Ogre::RigidDynamicActor::SetKinematicPos(Ogre::Vector3 const& pos, Ogre::Quaternion const& rot)
 {
   physx::PxRigidActor* const actor = actorOf(f0004_ptr);

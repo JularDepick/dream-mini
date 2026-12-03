@@ -257,8 +257,9 @@ void physx::PxVehicleUpdates(float, physx::PxVec3 const&, physx::PxVehicleDrivab
 {
 }
 
-void physx::PxcCacheLocalContacts(physx::PxcNpThreadContext&, physx::Gu::Cache&, physx::PxTransform const&, physx::PxTransform const&, void *, physx::Gu::GeometryUnion const&, physx::Gu::GeometryUnion const&)
+int physx::PxcCacheLocalContacts(physx::PxcNpThreadContext&, physx::Gu::Cache&, physx::PxTransform const&, physx::PxTransform const&, void *, physx::Gu::GeometryUnion const&, physx::Gu::GeometryUnion const&)
 {
+  return (int)0;
 }
 
 void physx::PxcDiscreteNarrowPhase(physx::PxcNpThreadContext&, physx::PxcNpWorkUnit const&, physx::Gu::Cache&, physx::PxsContactManagerOutput&)
@@ -362,8 +363,9 @@ void physx::computeSuspensionSweep(physx::PxTransform const&, physx::PxQuat cons
 {
 }
 
-void physx::computeSweepData(physx::PxTriangleMeshGeometry const&, physx::PxVec3&, physx::PxVec3&, physx::PxVec3&, float)
+int physx::computeSweepData(physx::PxTriangleMeshGeometry const&, physx::PxVec3&, physx::PxVec3&, physx::PxVec3&, float)
 {
+  return (int)0;
 }
 
 void physx::computeTankDiff(float, float, unsigned int, bool const*, float*, float*, float*)
@@ -378,16 +380,18 @@ void physx::computeVolumeIntegralsEberly(physx::PxConvexMeshDesc const&, float, 
 {
 }
 
-void physx::computeVolumeIntegralsEberlySIMD(physx::PxConvexMeshDesc const&, float, physx::PxIntegrals&, physx::PxVec3 const&)
+int physx::computeVolumeIntegralsEberlySIMD(physx::PxConvexMeshDesc const&, float, physx::PxIntegrals&, physx::PxVec3 const&)
 {
+  return (int)0;
 }
 
 void physx::computeWheelLocalPoses(physx::PxVehicleWheels4SimData const&, physx::PxVehicleWheels4DynData const&, physx::PxWheelQueryResult const*, unsigned int, physx::PxTransform const&, physx::PxTransform*)
 {
 }
 
-void physx::convexHullCrop(physx::ConvexHull const&, physx::PxPlane const&, float)
+int physx::convexHullCrop(physx::ConvexHull const&, physx::PxPlane const&, float)
 {
+  return (int)0;
 }
 
 void physx::createMemoryManager()
@@ -459,8 +463,9 @@ void physx::intersectCylinderPlane(physx::PxTransform const&, physx::PxVec3, flo
 {
 }
 
-void physx::intersectPlanes(physx::PxVec4 const&, physx::PxVec4 const&, physx::PxVec3&, physx::PxVec3&)
+int physx::intersectPlanes(physx::PxVec4 const&, physx::PxVec4 const&, physx::PxVec3&, physx::PxVec3&)
 {
+  return (int)0;
 }
 
 bool physx::intersectRayPlane(physx::PxTransform const&, physx::PxVec3 const&, physx::PxVec3 const&, float, float, float, physx::PxVec4 const&, float&, physx::PxVec3&)
@@ -488,8 +493,9 @@ void physx::procesAntiRollSuspension(physx::PxVehicleWheelsSimData const&, physx
 {
 }
 
-void physx::processDigitalValue(unsigned int, physx::PxVehicleKeySmoothingData const&, bool, float, float)
+int physx::processDigitalValue(unsigned int, physx::PxVehicleKeySmoothingData const&, bool, float, float)
 {
+  return (int)0;
 }
 
 void physx::processGears(float, physx::PxVehicleGearsData const&, physx::PxVehicleDriveDynData&)
@@ -519,8 +525,9 @@ undefined4 physx::readFloatBuffer(float*, unsigned int, bool, physx::PxInputStre
   return (undefined4)0;
 }
 
-void physx::readHeader(signed char, signed char, signed char, signed char, unsigned int&, bool&, physx::PxInputStream&)
+int physx::readHeader(signed char, signed char, signed char, signed char, unsigned int&, bool&, physx::PxInputStream&)
 {
+  return (int)0;
 }
 
 void physx::readIndices(unsigned int, unsigned int, unsigned int*, physx::PxInputStream&, bool)
@@ -555,8 +562,9 @@ int physx::saveHeightField(physx::Gu::HeightField const&, physx::PxOutputStream&
   return (int)0;
 }
 
-void physx::setSerializationRegistryPtr(physx::PxSerializationRegistry const*)
+int physx::setSerializationRegistryPtr(physx::PxSerializationRegistry const*)
 {
+  return (int)0;
 }
 
 void physx::setVehicleDefaults()
@@ -629,8 +637,9 @@ void physx::writeFloatBuffer(float const*, unsigned int, bool, physx::PxOutputSt
 {
 }
 
-void physx::writeHeader(signed char, signed char, signed char, signed char, unsigned int, bool, physx::PxOutputStream&)
+int physx::writeHeader(signed char, signed char, signed char, signed char, unsigned int, bool, physx::PxOutputStream&)
 {
+  return (int)0;
 }
 
 void physx::writeWord(unsigned short, bool, physx::PxOutputStream&)

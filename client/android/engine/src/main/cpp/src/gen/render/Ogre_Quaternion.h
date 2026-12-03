@@ -15,15 +15,15 @@ public:
   Quaternion();
   Quaternion(Ogre::Vector3 const&, Ogre::Vector3 const&);
   // ---- non-virtual member functions ----
-  void Angle(Ogre::Quaternion const&, Ogre::Quaternion const&);  // 0x00e5c4b8
+  float Angle(Ogre::Quaternion const&, Ogre::Quaternion const&);  // 0x00e5c4b8
   // 原库 0x00e59ec0 末尾 return param_1 -> 返回 *this.
   Ogre::Quaternion& Euler(Ogre::Vector3 const&);  // 0x00e59ec0
   void Euler(float, float, float);  // 0x00e59d00
   undefined4 * EulerAngle();  // 0x00e59b68
   undefined4 * QuaternionToEuler(Ogre::Quaternion const&);  // 0x00e5ace4
   void QuaternionToEuler(Ogre::Quaternion&, float*, float*, float*);  // 0x00e5a828
-  void Slerp(Ogre::Quaternion const&, Ogre::Quaternion const&, float);  // 0x00e59ed4
-  void XYZAngleToQuat(float, float, float);  // 0x00e5b780
+  Ogre::Quaternion Slerp(Ogre::Quaternion const&, Ogre::Quaternion const&, float);  // 0x00e59ed4
+  Ogre::Quaternion XYZAngleToQuat(float, float, float);  // 0x00e5b780
   uint compressToInt();  // 0x00e5c530
   void decompressFromInt(unsigned int);  // 0x00e5c5f0
   undefined4 * getAxisX();  // 0x00e5aed0

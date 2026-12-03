@@ -17,7 +17,7 @@ public:
   ~HandleManager();
   // ---- non-virtual member functions ----
   uint Add(void*);  // 0x013ff14c
-  void GetObject(unsigned int);  // 0x013ff4ac
+  int GetObject(unsigned int);  // 0x013ff4ac
   void Remove(unsigned int);  // 0x013ff3f0
   void SetupLists(void**, unsigned short*, unsigned short*, unsigned short*);  // 0x013fef90
   undefined4 UpdateObject(unsigned int, void*);  // 0x013ff6f8

@@ -18,15 +18,15 @@ public:
   virtual void createEntityPathTo(ClientActor*, WCoord const&, int, int);  // vt[3]
   // ---- non-virtual member functions ----
   void addToPath(ClientActor*, PathFinderNode*, PathFinderNode*, WCoord const&, int, int);  // 0x00e19e2c
-  void checkPosToJump(WCoord&, ClientActor*, WCoord const&);  // 0x00e189ec
+  undefined4 checkPosToJump(WCoord&, ClientActor*, WCoord const&);  // 0x00e189ec, 返回槽在 r0
   void createEntityPath(PathFinderNode*, PathFinderNode*);  // 0x00e19c84
   int findPathOptions(ClientActor*, PathFinderNode*, WCoord const&, PathFinderNode*, int);  // 0x00e195f4
   int getSafePoint(ClientActor*, WCoord const&, WCoord const&, int);  // 0x00e18a48
-  void getSafePointByJump(PathFinderNode*, WCoord&, ClientActor*, WCoord const&, WCoord const&, int);  // 0x00e193ac
+  undefined4 getSafePointByJump(PathFinderNode*, WCoord&, ClientActor*, WCoord const&, WCoord const&, int);  // 0x00e193ac, 返回槽在 r0
   int getStandingFlags(ClientActor*, WCoord const&, WCoord const&, bool, bool, bool, bool, bool);  // 0x00e18684
   int * getStartPointByFence(ClientActor*, WCoord&, WCoord&, WCoord const&, int);  // 0x00e19038
-  void getVerticalOffset(ClientActor*, WCoord const&, WCoord const&, bool);  // 0x00e189bc
-  void isSaftPoint(ClientActor*, WCoord const&, WCoord const&, WCoord const&, int);  // 0x00e18f34
+  undefined4 getVerticalOffset(ClientActor*, WCoord const&, WCoord const&, bool);  // 0x00e189bc, 返回槽在 r0
+  undefined4 isSaftPoint(ClientActor*, WCoord const&, WCoord const&, WCoord const&, int);  // 0x00e18f34, 返回槽在 r0
   uint * openPoint(WCoord const&, bool);  // 0x00e18594
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // high

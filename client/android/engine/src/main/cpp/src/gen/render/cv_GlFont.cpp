@@ -14,6 +14,7 @@ void cv::GlFont::draw(char const*, int)
 {
 }
 
+// ---- get @ 0x016cb76c
 undefined4 * cv::GlFont::get(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, _cg_ns_cv_GlFont_Weight, _cg_ns_cv_GlFont_Style)
 {
   return 0;

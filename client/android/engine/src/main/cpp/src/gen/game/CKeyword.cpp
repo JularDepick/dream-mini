@@ -21,8 +21,9 @@ int CKeyword::strnCmpKey(char*, char*, int, int&)
   return (int)0;
 }
 
-void CKeyword::strnCmpKey(char*, unsigned short, int, int&, int)
+undefined4 CKeyword::strnCmpKey(char*, unsigned short, int, int&, int)
 {
+  return (undefined4)0;
 }
 
 bool CKeyword::strnCmpPinyinKey(char*, char*, int)

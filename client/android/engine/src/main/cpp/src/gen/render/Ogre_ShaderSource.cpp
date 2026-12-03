@@ -12,6 +12,7 @@ Ogre::ShaderSource::ShaderSource()
 
 // ---- packToBinary @ 00eb32e0 ----
 // 原库汇编: r0 = buf(r1), r1 = this, bl 0x00eb4110 = CBuffer::WriteString(std::string const&).
+// ---- packToBinary_2 @ 0x00eb32e0
 void Ogre::ShaderSource::packToBinary(CBuffer& buf)
 {
   buf.WriteString(m_source);
@@ -19,6 +20,7 @@ void Ogre::ShaderSource::packToBinary(CBuffer& buf)
 
 // ---- unPackFromBinary @ 00eb32f0 ----
 // 原库同样只转交 this, 目标 0x00eb4304 = CBuffer::ReadString(std::string&).
+// ---- unPackFromBinary_2 @ 0x00eb32f0
 void Ogre::ShaderSource::unPackFromBinary(CBuffer& buf)
 {
   buf.ReadString(m_source);

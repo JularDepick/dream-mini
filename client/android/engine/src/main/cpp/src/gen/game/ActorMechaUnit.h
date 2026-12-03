@@ -28,13 +28,13 @@ public:
   // ---- non-virtual member functions ----
   void addBlockRecursive(World*, WCoord const&, Block*, BlockLight const*, _cg_tmpl_std_set_WCoord_std_less_WCoord_std_allocator_WCoord);  // 0x00d0b77c
   void addCollisionDetect(CollisionDetect&, CollideAABB const&);  // 0x00d08354
-  void calBlockRecursive(World*, WCoord const&, Block*, BlockLight const*, _cg_tmpl_std_set_WCoord_std_less_WCoord_std_allocator_WCoord);  // 0x00d0b4b4
+  undefined4 calBlockRecursive(World*, WCoord const&, Block*, BlockLight const*, _cg_tmpl_std_set_WCoord_std_less_WCoord_std_allocator_WCoord);  // 0x00d0b4b4, 返回槽在 r0
   void calBlockRecursive(World*, WCoord const&, WCoord const&, MECHA_MOVE_T);  // 0x00d0b684
   void calBoundBox(WCoord&, WCoord&);  // 0x00d08f10
   int checkBlockCollision(WCoord const&, WCoord const&, int, bool&);  // 0x00d090cc
   undefined4 checkRotateCollision(float);  // 0x00d0937c
   bool continueMove();  // 0x00d08dc0
-  void createFromStartBlock(World*, WCoord const&, WCoord const&, MECHA_MOVE_T);  // 0x00d0c43c
+  float createFromStartBlock(World*, WCoord const&, WCoord const&, MECHA_MOVE_T);  // 0x00d0c43c, 返回槽在 r0
   void createMesh(WCoord const&, WCoord const&, WCoord const&);  // 0x00d097e0
   int findSlideTargetBlock(int, WCoord const&);  // 0x00d08c90
   undefined4 getAngle();  // 0x00d08fe8

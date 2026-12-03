@@ -18,7 +18,7 @@ public:
   virtual ~Scanner();  // vt[0..1]
   // ---- non-virtual member functions ----
   void choosePoint(_cg_tmpl_cv_Point_int, _cg_tmpl_std_vector_cv_Point_int_std_allocator_cv_Point_int, int);  // 0x0171efe0
-  void pointSideLine(_cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point_int);  // 0x0171f2a4
+  undefined4 pointSideLine(_cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point_int);  // 0x0171f2a4, 返回槽在 r0
   void preprocessedImage(cv::Mat&, int, int);  // 0x0171ed00
   undefined4 * resizeImage();  // 0x0171ead8
   void scanPoint();  // 0x01720090

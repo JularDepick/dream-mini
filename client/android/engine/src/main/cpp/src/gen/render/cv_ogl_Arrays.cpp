@@ -22,16 +22,19 @@ void cv::ogl::Arrays::release()
   return;
 }
 
+// ---- resetColorArray @ 0x016c82ac
 void cv::ogl::Arrays::resetColorArray()
 {
   (thAt<0x18, cv::ogl::Buffer>(this))->release();
 }
 
+// ---- resetNormalArray @ 0x016c82b8
 void cv::ogl::Arrays::resetNormalArray()
 {
   (thAt<0x2c, cv::ogl::Buffer>(this))->release();
 }
 
+// ---- resetTexCoordArray @ 0x016c82c4
 void cv::ogl::Arrays::resetTexCoordArray()
 {
   (thAt<0x40, cv::ogl::Buffer>(this))->release();
@@ -41,6 +44,7 @@ void cv::ogl::Arrays::resetVertexArray()
 {
 }
 
+// ---- setAutoRelease @ 0x016c85d0
 void cv::ogl::Arrays::setAutoRelease(bool param_2)
 {
   (thAt<0x4, cv::ogl::Buffer>(this))->setAutoRelease(param_2);

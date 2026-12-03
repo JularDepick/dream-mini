@@ -27,8 +27,8 @@ public:
   void createGRBData();  // 0x011985c8
   void createGRBMidPhaseAndData(unsigned int);  // 0x01198c7c
   void createSharedEdgeData(bool, bool);  // 0x0119660c
-  void importMesh(physx::PxTriangleMeshDesc const&, physx::PxCookingParams const&, physx::PxTriangleMeshCookingResult::Enum*, bool);  // 0x01196d30
-  void loadFromDesc(physx::PxTriangleMeshDesc const&, physx::PxTriangleMeshCookingResult::Enum*, bool);  // 0x01198e6c
+  int importMesh(physx::PxTriangleMeshDesc const&, physx::PxCookingParams const&, physx::PxTriangleMeshCookingResult::Enum*, bool);  // 0x01196d30
+  int loadFromDesc(physx::PxTriangleMeshDesc const&, physx::PxTriangleMeshCookingResult::Enum*, bool);  // 0x01198e6c
   void recordTriangleIndices();  // 0x011963bc
   void releaseEdgeList();  // 0x01196ad0
   void remapTopology(unsigned int const*);  // 0x011957ac

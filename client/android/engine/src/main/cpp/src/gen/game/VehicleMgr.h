@@ -30,7 +30,7 @@ public:
   void converBlockPosByPlaceDir(WCoord&, int, WCoord&, int);  // 0x00a811a0
   void convertWcoordByRotate(int, WCoord);  // 0x00a817f0
   void createVehicleWithItem(ClientPlayer*, int, int, int, int, int);  // 0x00a816b8
-  void doCheckNeighborCore(ClientActor*, WCoord const&, _cg_tmpl_Ogre_HashTable_WCoord_bool_WCoordHashCoder, WCoord const&, WCoord const&);  // 0x00a80ec4
+  int doCheckNeighborCore(ClientActor*, WCoord const&, _cg_tmpl_Ogre_HashTable_WCoord_bool_WCoordHashCoder, WCoord const&, WCoord const&);  // 0x00a80ec4
   int dropItem(ClientPlayer*, ActorVehicleAssemble*, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a8af08
   void dropItem(ClientPlayer*, void *, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, WCoord, _cg_tmpl_std_vector_VehicleBlockLine_std_allocator_VehicleBlockLine);  // 0x00a89f98
   uint findBlockLinesOrder(int, int);  // 0x00a8232c
@@ -44,7 +44,7 @@ public:
   uint getRealPosByBit(int, int);  // 0x00a81220
   void goInOutVehicleWorkshop(bool, WCoord);  // 0x00a822c8
   void interruptVehicleBuild(World*, WCoord, WCoord, int, ContainerWorkshop*, int, _cg_tmpl_std_vector_BlockData_std_allocator_BlockData);  // 0x00a818d8
-  void isLineMatch(int, int, WCoord);  // 0x00a840b8
+  float isLineMatch(int, int, WCoord);  // 0x00a840b8
   undefined4 isNodeMatch(int);  // 0x00a8229c
   bool isOutBox(WCoord const&, WCoord const&, WCoord const&);  // 0x00a80e8c
   void leaveWorld();  // 0x00a82a1c
@@ -53,7 +53,7 @@ public:
   void makesureVehicleActorEndLink();  // 0x00a8b980
   undefined4 makesureVehicleEndLink();  // 0x00a8c5cc
   void makesureWorkshopEndLink();  // 0x00a8bff0
-  void parseUserdatastr(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_vector_BlockData_std_allocator_BlockData, _cg_tmpl_std_vector_int_std_allocator_int, _cg_tmpl_std_vector_int_std_allocator_int, _cg_tmpl_std_vector_int_std_allocator_int, int&, _cg_tmpl_std_map_WCoord_char_std_less_WCoord_std_allocator_std_pair_WCoord_const_char, ActorVehicleAssemble*, bool);  // 0x00a88530
+  int parseUserdatastr(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_vector_BlockData_std_allocator_BlockData, _cg_tmpl_std_vector_int_std_allocator_int, _cg_tmpl_std_vector_int_std_allocator_int, _cg_tmpl_std_vector_int_std_allocator_int, int&, _cg_tmpl_std_map_WCoord_char_std_less_WCoord_std_allocator_std_pair_WCoord_const_char, ActorVehicleAssemble*, bool);  // 0x00a88530
   bool parseUserdatastrForNameDesc(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a84aa0
   void playBuildSound(World*, int, WCoord);  // 0x00a8123c
   void preVehicleBlock(World*, WCoord, WCoord, _cg_tmpl_std_vector_PreBlocksData_std_allocator_PreBlocksData, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, MachineInfo&);  // 0x00a84df0

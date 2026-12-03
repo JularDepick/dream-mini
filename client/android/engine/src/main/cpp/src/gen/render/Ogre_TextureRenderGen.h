@@ -24,7 +24,7 @@ public:
   // ---- non-virtual member functions ----
   int * addLight(Ogre::LightType);  // 0x00ef4408
   void gen(int, int, Ogre::RenderableObject**, int);  // 0x00ef4674
-  void genOne(int, int, Ogre::RenderableObject*);  // 0x00ef443c
+  int genOne(int, int, Ogre::RenderableObject*);  // 0x00ef443c
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[165];
   unsigned char f00a5_u8;  // certain

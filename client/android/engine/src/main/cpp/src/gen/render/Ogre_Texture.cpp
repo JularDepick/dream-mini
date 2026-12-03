@@ -36,6 +36,7 @@ undefined4 Texture::isLoaded()
 // ---- printMemStat @ 00e7c140
 // 原库取一个全局 MemStat 实例, 经虚表槽 13 (0x34/4) 调 this->getMemStat,
 // 汇总由 MemStat::end 输出. 重建侧用函数级静态实例承担全局实例.
+// ---- printMemStat_2 @ 0x00e7c140
 void Texture::printMemStat(_cg_ph_sFILE*)
 {
   static MemStat s_printStat;

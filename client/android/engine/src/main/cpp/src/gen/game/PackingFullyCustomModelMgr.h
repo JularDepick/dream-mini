@@ -30,7 +30,7 @@ public:
   void moveMapPackingFcmToRes(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, long long, int);  // 0x00772b40
   int moveResPackingFcmToMap(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, long long, int);  // 0x007728f4
   void onShortcutChange(int);  // 0x00773d88
-  void packingFcmItem_OnUse(ClientPlayer*, World*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0077120c
+  undefined4 packingFcmItem_OnUse(ClientPlayer*, World*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0077120c, 返回槽在 r0
   void reEncryptFullyCustomModelData(long long, int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x00771544
   bool removeResByResourceCenter(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00770c1c
   void saveFcmByPackingCM(FullyCustomModel*, long long, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ClientPlayer*, int);  // 0x00772e14

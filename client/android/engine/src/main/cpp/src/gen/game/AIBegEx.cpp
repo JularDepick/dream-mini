@@ -2,6 +2,10 @@
 // class: AIBegEx
 #include "gen/game/AIBegEx.h"
 #include "game/cm_stubs.h"
+#include "gen/game/NavigationPath.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/ClientMob.h"
+#include "common/stubs.h"
 
 AIBegEx::AIBegEx()
 {
@@ -29,8 +33,10 @@ void AIBegEx::continueRun()
 {
 }
 
+// ---- start @ 0x006a4ab8 ----
 void AIBegEx::start()
 {
+  f0014_u32 = (uint32_t)GenRandomInt_2(0x28, 0x4f);
 }
 
 // ---- reset @ 006a4a78

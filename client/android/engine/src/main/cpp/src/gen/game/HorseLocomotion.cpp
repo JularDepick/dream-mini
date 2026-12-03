@@ -65,8 +65,9 @@ undefined4 HorseLocomotion::isDoingRush()
   return (undefined4)0;
 }
 
-void HorseLocomotion::isFloatageing()
+bool HorseLocomotion::isFloatageing()
 {
+  return (bool)0;
 }
 
 // ---- setSpecialGravity @ 00cfe250

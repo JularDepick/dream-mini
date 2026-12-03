@@ -30,6 +30,7 @@ Ogre::ArticulationJoint::~ArticulationJoint()
 
 // ---- GetPxArticulationJoint @ 0x00b1a9f8 ----
 // 反编译: ldr r0,[r0,#4], 即原样返回 f0004 槽值.
+// ---- GetPxArticulationJoint_2 @ 0x00b1a9f8
 undefined4 Ogre::ArticulationJoint::GetPxArticulationJoint()
 {
   return f0004_u32;

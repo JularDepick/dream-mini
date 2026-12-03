@@ -57,8 +57,18 @@ void VehicleContainerMecha::SetActionMode(int arg1)
   return;
 }
 
-void VehicleContainerMecha::SetActionerPos(WCoord)
+// ---- SetActionerPos @ 0x00d8c934 ----
+void VehicleContainerMecha::SetActionerPos(WCoord arg1)
 {
+  WCoord prev;
+  prev.x = *thAt<0x74, int32_t>(this);
+  prev.y = *thAt<0x78, int32_t>(this);
+  prev.z = *thAt<0x7c, int32_t>(this);
+  SetLastActionerPos(prev);
+  *thAt<0x74, int32_t>(this) = arg1.x;
+  *thAt<0x78, int32_t>(this) = arg1.y;
+  *thAt<0x7c, int32_t>(this) = arg1.z;
+  return;
 }
 
 // ---- SetActionerVal @ 00d8c91c
@@ -68,8 +78,13 @@ void VehicleContainerMecha::SetActionerVal(int arg1)
   return;
 }
 
-void VehicleContainerMecha::SetLastActionerPos(WCoord)
+// ---- SetLastActionerPos @ 0x00d8c920 ----
+void VehicleContainerMecha::SetLastActionerPos(WCoord arg1)
 {
+  *thAt<0x94, int32_t>(this) = arg1.x;
+  *thAt<0x98, int32_t>(this) = arg1.y;
+  *thAt<0x9c, int32_t>(this) = arg1.z;
+  return;
 }
 
 // ---- calRealAngle @ 00d8c67c

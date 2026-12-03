@@ -70,8 +70,9 @@ void RainbowGrassMaterial::getBottomMaterial(int, unsigned int)
 {
 }
 
-void RainbowGrassMaterial::getTopMaterial(int, unsigned int)
+undefined4 * RainbowGrassMaterial::getTopMaterial(int, unsigned int)
 {
+  return (undefined4 *)0;
 }
 
 undefined4 RainbowGrassMaterial::newObject()

@@ -32,7 +32,7 @@ public:
   void getIndirectlyPowered(World*, WCoord const&, int);  // 0x006d76d8
   void getMaxIndirectPowerOutput(World*, WCoord const&, int, int&);  // 0x006d76bc
   int * newObject();  // 0x006c372c
-  void tryExtend(World*, WCoord const&, int, int);  // 0x006d70dc
+  undefined4 tryExtend(World*, WCoord const&, int, int);  // 0x006d70dc, 返回槽在 r0
   void updateState(World*, WCoord const&);  // 0x006d7810
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];

@@ -64,6 +64,7 @@ void Shadowmap::queryShaderEnv(Ogre::ShaderEnvData&, Ogre::Matrix4 const&)
 
 // ---- getEffectWeight @ 00e98c2c
 // 反汇编即 movs r0,#0 / bx lr(恒返回 0).
+// ---- getEffectWeight_2 @ 0x00e98c2c
 undefined4 Shadowmap::getEffectWeight(Ogre::Vector3 const&, float)
 {
   return 0;
@@ -71,6 +72,7 @@ undefined4 Shadowmap::getEffectWeight(Ogre::Vector3 const&, float)
 
 // ---- onLostDevice @ 00e9a170
 // 原库先释放 +0x6c 的渲染目标(vt[1]=release), 再释放 +0x44 的渲染纹理, 都清槽.
+// ---- onLostDevice_2 @ 0x00e9a170
 void Shadowmap::onLostDevice()
 {
   Ogre::RenderTarget* target =

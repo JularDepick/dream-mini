@@ -17,9 +17,9 @@ public:
   void banItem(int, bool);  // 0x00a6ea50
   bool canCSPermit(int, int, int);  // 0x00a6f6d8
   undefined4 canInteractorActor(int);  // 0x00a6e800
-  void canInteractorBlock(int, int, int, _cg_tmpl_std_vector_CSPermitBitType_std_allocator_CSPermitBitType);  // 0x00a6f7b8
+  undefined4 * canInteractorBlock(int, int, int, _cg_tmpl_std_vector_CSPermitBitType_std_allocator_CSPermitBitType);  // 0x00a6f7b8, 返回槽在 r0
   bool canPermit(int, int, int);  // 0x00a6f184
-  void canUseItem(int, int);  // 0x00a6f1f4
+  undefined4 canUseItem(int, int);  // 0x00a6f1f4, 返回槽在 r0
   int changeToRealHost(int);  // 0x00a6e924
   void clearMutePlayers();  // 0x00a71008
   uint getAllMuteMode();  // 0x00a6e7b0
@@ -29,7 +29,7 @@ public:
   uint getBits(unsigned int, int);  // 0x00a6e90c
   undefined4 * getCSAuthority(int);  // 0x00a6f214
   undefined4 getCSPlayerPermits(int);  // 0x00a6f284
-  void getCSPlayerPermits(int, int);  // 0x00a6f670
+  undefined4 getCSPlayerPermits(int, int);  // 0x00a6f670, 返回槽在 r0
   uint getGuestMode();  // 0x00a6e73c
   undefined4 getPlayerPermits(int);  // 0x00a6f040
   undefined4 getPlayerPermits(int, int);  // 0x00a6f10c

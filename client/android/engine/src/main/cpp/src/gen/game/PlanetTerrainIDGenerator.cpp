@@ -2,6 +2,7 @@
 // class: PlanetTerrainIDGenerator
 #include "gen/game/PlanetTerrainIDGenerator.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/th_abi.h"
 
 PlanetTerrainIDGenerator::PlanetTerrainIDGenerator()
 {
@@ -26,8 +27,15 @@ void PlanetTerrainIDGenerator::getGenIDs(_cg_tmpl_std_vector_int_std_allocator_i
   }
 }
 
-void PlanetTerrainIDGenerator::getGenIndices(_cg_tmpl_std_vector_int_std_allocator_int, int, int, int, int)
+// ---- getGenIndices @ 00e142ac ----
+void PlanetTerrainIDGenerator::getGenIndices(_cg_tmpl_std_vector_int_std_allocator_int arg1, int arg2, int arg3, int arg4, int arg5)
 {
+  // 原库: r0 = *(this+8), 非空时按虚表槽 4 (+0x10) 派发.
+    uint32_t *obj = *thAt<0x08, uint32_t *>(this);
+    if (obj != 0) {
+      reinterpret_cast<void (*)(void *)>(obj[4])(obj);
+    }
+    return;
 }
 
 bool PlanetTerrainIDGenerator::isBiomeAllowed(BIOME_TYPE)

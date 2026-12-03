@@ -52,8 +52,9 @@ void SectionSubMesh::genMesh()
 {
 }
 
-void SectionSubMesh::intersectRay(Ogre::IntersectType, Ogre::Ray const&, float*)
+float SectionSubMesh::intersectRay(Ogre::IntersectType, Ogre::Ray const&, float*)
 {
+  return 0.0f;
 }
 
 void SectionSubMesh::onCreate()

@@ -61,7 +61,7 @@ public:
   void getStrPos(int, int, int);  // 0x00fc5740
   void getWorldLua(long long);  // 0x00fc4898
   void initShortcuts();  // 0x00fc4bc0
-  void isEduScriptExist(long long, char const*);  // 0x00fc6eec
+  undefined4 isEduScriptExist(long long, char const*);  // 0x00fc6eec, 返回槽在 r0
   bool isMiniCodeRTStart();  // 0x00fc68e4
   void jimuLuaReflectToJs(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00fc7c9c
   int loadEduScript(long long, char const*, int);  // 0x00fc6f1c
@@ -99,7 +99,7 @@ public:
   void setView(int, bool);  // 0x00fc5630
   void setWeather(int);  // 0x00fc5614
   void setWindowState(int);  // 0x00fc643c
-  void showFloatingMsg(char const*);  // 0x00fc6e6c
+  undefined4 showFloatingMsg(char const*);  // 0x00fc6e6c, 返回槽在 r0
   void startMiniCodeRT(int, int);  // 0x00fc684c
   void startMiniCodeRTFromSnapShot();  // 0x00fc68f0
   void stopMiniCodeRT();  // 0x00fc68ac

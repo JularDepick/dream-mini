@@ -24,7 +24,7 @@ public:
   virtual undefined4 checkCanUpAndDown(float);  // vt[31] aligned-to-base:LivingLocoMotion
   virtual undefined4 isDoingRush();  // vt[32] aligned-to-base:LivingLocoMotion
   // ---- non-virtual member functions ----
-  void isFloatageing();  // 0x00cfe268
+  bool isFloatageing();  // 0x00cfe268, 返回槽在 r0
   void setSpecialGravity(float, float);  // 0x00cfe250
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[1];

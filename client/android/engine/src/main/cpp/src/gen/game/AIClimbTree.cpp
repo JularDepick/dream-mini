@@ -2,6 +2,9 @@
 // class: AIClimbTree
 #include "gen/game/AIClimbTree.h"
 #include "gen/game/NavigationPath.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/ClientMob.h"
+#include "gen/game/ClientActorMgr.h"
 
 AIClimbTree::AIClimbTree()
 {
@@ -32,8 +35,15 @@ undefined4 AIClimbTree::isInterruptible()
   return 1;
 }
 
+// ---- start @ 0x006a64c4 ----
 void AIClimbTree::start()
 {
+  if (f0038_u32 == 0) {
+    NavigationPath *path = reinterpret_cast<NavigationPath *>(*(uint32_t *)((uintptr_t)f0008_ptr + 0xbc));
+    path->clearPathEntity();
+    int moved = path->tryMoveTo((int)f0020_u32, (int)f0024_u32, (int)f0028_u32, *reinterpret_cast<float *>(&f000c_u32), -1, -1, false);
+    f0038_u32 = (moved == 0) ? 5U : 1U;
+  }
 }
 
 // ---- reset @ 006a6424
@@ -46,8 +56,25 @@ void AIClimbTree::reset()
   return;
 }
 
+// ---- update @ 0x006a753c ----
 void AIClimbTree::update()
 {
+  uint32_t state = f0038_u32;
+  if (state == 1) {
+    UpdateNavigateToTree();
+    state = f0038_u32;
+  }
+  if (state == 2) {
+    UpdateClimbingTree();
+    state = f0038_u32;
+  }
+  if (state == 4) {
+    UpdateLeaveTree();
+    state = f0038_u32;
+  }
+  if (state == 3) {
+    UpdateIdleOnTree();
+  }
 }
 
 undefined1 AIClimbTree::FindGroundPos(WCoord&)

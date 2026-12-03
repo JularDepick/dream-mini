@@ -31,7 +31,7 @@ public:
   uint canBlockCatchFire(WorldProxy*, WCoord const&);  // 0x00daaf34
   uint canBlockCatchFire(int);  // 0x00daaccc
   void canNeighborBurn(WorldProxy*, WCoord const&);  // 0x00daaf64
-  void getChanceOfNeighborsEncouragingFire(World*, WCoord const&);  // 0x00daac54
+  undefined4 getChanceOfNeighborsEncouragingFire(World*, WCoord const&);  // 0x00daac54, 返回槽在 r0
   int getChanceToEncourageFire(World*, WCoord const&, int);  // 0x00daac20
   undefined4 newObject();  // 0x006c544c
   void tryToCatchBlockOnFire(World*, WCoord const&, int, int);  // 0x00daaa4c

@@ -269,8 +269,9 @@ undefined4 * physx::Sc::Scene::allocateConstraintBlock(unsigned int)
   return 0;
 }
 
-void physx::Sc::Scene::allocatePointerBlock(unsigned int)
+int physx::Sc::Scene::allocatePointerBlock(unsigned int)
 {
+  return (int)0;
 }
 
 void physx::Sc::Scene::beforeSolver(physx::PxBaseTask*)
@@ -705,8 +706,19 @@ void physx::Sc::Scene::postBroadPhaseStage2(physx::PxBaseTask*)
 {
 }
 
+// ---- postBroadPhaseStage3 @ 0x012a1998 ----
+// 原库把 +0x3d4 对象的 +0x14c 与 +0x158 两个丢失计数累加进 +0x3d0 对象的 +0x704, 再刷新丢失对队列;
+// 累加按 "旧值 + 第一项" 得到中间值再与第二项相加. 本类非多态, 裸偏移即宿主偏移.
 void physx::Sc::Scene::postBroadPhaseStage3(physx::PxBaseTask*)
 {
+  unsigned char* base = reinterpret_cast<unsigned char*>(this);
+  unsigned char* bpCore = reinterpret_cast<unsigned char*>(static_cast<uintptr_t>(*reinterpret_cast<unsigned int*>(base + 0x3d0)));
+  unsigned char* bpAux = reinterpret_cast<unsigned char*>(static_cast<uintptr_t>(*reinterpret_cast<unsigned int*>(base + 0x3d4)));
+  const int lostFromPairs = *reinterpret_cast<int*>(bpAux + 0x14c);
+  const int accumulated = lostFromPairs + *reinterpret_cast<int*>(bpCore + 0x704);
+  *reinterpret_cast<int*>(bpCore + 0x704) = accumulated;
+  *reinterpret_cast<int*>(bpCore + 0x704) = accumulated + *reinterpret_cast<int*>(bpAux + 0x158);
+  processLostTouchPairs();
 }
 
 void physx::Sc::Scene::postCCDPass(physx::PxBaseTask*)

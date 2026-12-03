@@ -103,6 +103,7 @@ void Ogre::SoundNode::play()
 // ---- setDistance @ 01040700 ----
 // 反汇编 0x01040700: +0x1e4 <- r1(第一个距离), +0x1e8 <- r2(第二个距离), 随后
 // 对 +0x21c 的 ISound 走 +0x3c(slot15) 且 r1/r2 原样透传(反编译器漏掉了这两个实参).
+// ---- setDistance_2 @ 0x01040700
 void Ogre::SoundNode::setDistance(float minDistance, float maxDistance)
 
 {
@@ -150,6 +151,7 @@ void Ogre::SoundNode::setVelocity(Ogre::Vector3 const&)
 
 // ---- setVolume @ 010404ac ----
 // 原库先把音量写 +0x1ec, 再对 +0x21c 的 ISound 走 +0x0c(slot3) 下发(值为 0 也下发).
+// ---- setVolume_2 @ 0x010404ac
 void Ogre::SoundNode::setVolume(float volume)
 
 {
@@ -162,6 +164,7 @@ void Ogre::SoundNode::setVolume(float volume)
 
 // ---- stop @ 010404dc ----
 // 原库对 +0x21c 的 ISound 走删除析构(+0x04), 成功后把槽清 0.
+// ---- stop_2 @ 0x010404dc
 void Ogre::SoundNode::stop()
 
 {

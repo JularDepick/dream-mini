@@ -19,7 +19,7 @@ void readAllProperties(physx::PxRepXInstantiationArgs, _cg_tmpl_physx_profile_Px
 void readAllProperties(physx::PxRepXInstantiationArgs, _cg_tmpl_physx_profile_PxProfileArray_physx_Sn_ReaderNameStackEntry, _cg_tmpl_physx_profile_PxProfileArray_unsigned_int, physx::XmlReader&, physx::PxVehicleWheelsDynData*, physx::XmlMemoryAllocator&, physx::PxCollection&, physx::PxVehicleWheelsDynDataGeneratedInfo const&);  // 0x013b4bd8
 void readProperty(physx::XmlReader&, char const*, unsigned int&);  // 0x013cae70
 uint readReference(physx::XmlReader&, physx::PxCollection&, char const*, physx::PxRigidActor*&);  // 0x013cad88
-void strToFloat(char const*, char const**);  // 0x013aba50
+float strToFloat(char const*, char const**);  // 0x013aba50
 void stringToFlagsType(char const*, physx::XmlMemoryAllocator&, unsigned int&, physx::PxU32ToName const*);  // 0x013aca08
 void writeAllProperties(physx::PxVehicleDrive4W const*, physx::XmlWriter&, physx::MemoryBuffer&, physx::PxCollection&);  // 0x013cd41c
 void writeAllProperties(physx::PxVehicleDriveNW const*, physx::XmlWriter&, physx::MemoryBuffer&, physx::PxCollection&);  // 0x013cd858

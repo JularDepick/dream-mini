@@ -6,6 +6,7 @@ local::QuickHullHalfEdge::QuickHullHalfEdge()
 {
 }
 
-void local::QuickHullHalfEdge::getOppositeFaceDistance()
+float local::QuickHullHalfEdge::getOppositeFaceDistance()
 {
+  return 0.0f;
 }

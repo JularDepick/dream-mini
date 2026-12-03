@@ -30,12 +30,14 @@ void BlockGeomTemplate::getFaceVerts(BlockGeomMeshInfo&, unsigned int, float, in
 {
 }
 
-void BlockGeomTemplate::getFaceVertsInternal(GeomRawVertex*&, unsigned short*&, unsigned int&, unsigned int&, unsigned int, GetGeomDesc const*)
+undefined4 BlockGeomTemplate::getFaceVertsInternal(GeomRawVertex*&, unsigned short*&, unsigned int&, unsigned int&, unsigned int, GetGeomDesc const*)
 {
+  return (undefined4)0;
 }
 
-void BlockGeomTemplate::getFaceVertsInternalThread(GeomRawVertex*&, unsigned short*&, unsigned int&, unsigned int&, unsigned int, GetGeomDesc const*)
+undefined4 BlockGeomTemplate::getFaceVertsInternalThread(GeomRawVertex*&, unsigned short*&, unsigned int&, unsigned int&, unsigned int, GetGeomDesc const*)
 {
+  return (undefined4)0;
 }
 
 int BlockGeomTemplate::getFaceVertsThread(BlockGeomMeshInfo&, unsigned int, GetGeomDesc const*)

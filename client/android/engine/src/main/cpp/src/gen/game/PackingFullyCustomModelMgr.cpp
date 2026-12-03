@@ -160,8 +160,9 @@ void PackingFullyCustomModelMgr::onShortcutChange(int)
 {
 }
 
-void PackingFullyCustomModelMgr::packingFcmItem_OnUse(ClientPlayer*, World*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+undefined4 PackingFullyCustomModelMgr::packingFcmItem_OnUse(ClientPlayer*, World*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
 {
+  return (undefined4)0;
 }
 
 void PackingFullyCustomModelMgr::reEncryptFullyCustomModelData(long long, int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int)

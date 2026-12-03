@@ -2,6 +2,9 @@
 // class: WorldSensorContainer
 #include "gen/game/WorldSensorContainer.h"
 #include "gen/th_abi.h"
+#include "gen/game/_rebuild32.h"
+#include "gen/game/BackPackGrid.h"
+#include "gen/th_abi.h"
 
 WorldSensorContainer::WorldSensorContainer()
 {
@@ -79,8 +82,16 @@ undefined4 WorldSensorContainer::getItemAndAttrib(_cg_tmpl_google_protobuf_Repea
   return (undefined4)0;
 }
 
+// ---- dropItems @ 0x00709ee8 ----
 void WorldSensorContainer::dropItems()
 {
+  /* +0x60/+0x64 是格子数组的首尾 4 字节指针槽, 元素步长 0x3c. */
+  char *begin = rbPtrCast<char>(*thAt<0x60, uint32_t>(this));
+  char *end = rbPtrCast<char>(*thAt<0x64, uint32_t>(this));
+  for (char *grid = begin; grid != end; grid += 0x3c) {
+    WorldContainer::dropOneItem((uintptr_t)grid);
+  }
+  return;
 }
 
 undefined4 WorldSensorContainer::checkPutItem(int, int)
@@ -97,11 +108,10 @@ void WorldSensorContainer::clear()
 {
 }
 
-// ---- setSensorValue @ 0070b374 ----
+// ---- setSensorValue @ 0x0070b374 ----
 void WorldSensorContainer::setSensorValue(int arg1)
 {
-  // 原库先记下 +0x50 的传感器值, 再向范围内广播.
-  *thAt<0x50, int>(this) = arg1;
+  *thAt<0x50, int32_t>(this) = arg1;
   sendBroadCastForSensor();
   return;
 }
@@ -118,9 +128,19 @@ undefined4 WorldSensorContainer::getGridNum()
   return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x64))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x60))))) >> (int32_t)(2)) * (-(0x11111111)));
 }
 
+// ---- getGridsItemNum @ 0x0070a6f4 ----
 int WorldSensorContainer::getGridsItemNum()
 {
-  return (int)0;
+  char *begin = rbPtrCast<char>(*thAt<0x60, uint32_t>(this));
+  char *end = rbPtrCast<char>(*thAt<0x64, uint32_t>(this));
+  int iVar1 = 0;
+  /* 每格 +0x24 是物品号, 非 0 记一格. */
+  for (char *p = begin + 0x24; p != end + 0x24; p += 0x3c) {
+    if (*reinterpret_cast<int32_t *>(p) != 0) {
+      iVar1 = iVar1 + 1;
+    }
+  }
+  return iVar1;
 }
 
 undefined4 WorldSensorContainer::isMobInItem(int, bool)
@@ -128,9 +148,25 @@ undefined4 WorldSensorContainer::isMobInItem(int, bool)
   return (undefined4)0;
 }
 
-undefined4 WorldSensorContainer::isTriggerItem(int)
+// ---- isTriggerItem @ 0x0070a608 ----
+undefined4 WorldSensorContainer::isTriggerItem(int arg1)
 {
-  return (undefined4)0;
+  char *begin = rbPtrCast<char>(*thAt<0x60, uint32_t>(this));
+  char *end = rbPtrCast<char>(*thAt<0x64, uint32_t>(this));
+  if (begin == end) {
+    return 1;
+  }
+  undefined4 uVar3 = 1;
+  for (char *p = begin; p != end; p += 0x3c) {
+    int32_t id = (int32_t)reinterpret_cast<BackPackGrid *>(p)->getItemID();
+    if (0 < id) {
+      if (id == arg1) {
+        return 1;
+      }
+      uVar3 = 0;
+    }
+  }
+  return uVar3;
 }
 
 void WorldSensorContainer::sendBroadCastForSensor()

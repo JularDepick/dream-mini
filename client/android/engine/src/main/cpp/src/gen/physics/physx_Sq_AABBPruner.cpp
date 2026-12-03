@@ -4,6 +4,8 @@
 
 #include <stddef.h>
 
+#include "gen/th_abi.h"
+
 physx::Sq::AABBPruner::AABBPruner()
 {
 }
@@ -76,8 +78,12 @@ void physx::Sq::AABBPruner::visualize(physx::Cm::RenderOutput&, unsigned int)
 {
 }
 
+// ---- purge @ 0x01368ee4 ----
+// 原库先 release() 释放树, 再把 +0x151 的 1 字节置起(标记已清空); 该类多态, 用 thAt 补偿.
 void physx::Sq::AABBPruner::purge()
 {
+  release();
+  *thAt<0x151, unsigned char>(this) = 1u;
 }
 
 // ---- setRebuildRateHint @ 0x013664bc

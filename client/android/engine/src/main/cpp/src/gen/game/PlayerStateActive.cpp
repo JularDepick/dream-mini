@@ -2,8 +2,23 @@
 // class: PlayerStateActive
 #include "gen/game/PlayerStateActive.h"
 
+// ---- PlayerStateActive @ 00981568 ----
 PlayerStateActive::PlayerStateActive()
 {
+  // 原库按 32 位字把状态体清零, 只把类型写 8, +0x01 置 1; +0x20 一项未写.
+  unsigned char *base = reinterpret_cast<unsigned char *>(this);
+  *reinterpret_cast<uint32_t *>(base) = 8;
+  base[1] = 1;
+  base[5] = 0;
+  base[6] = 0;
+  *reinterpret_cast<uint32_t *>(base + 0x8) = 0;
+  *reinterpret_cast<uint32_t *>(base + 0xc) = 0;
+  *reinterpret_cast<uint32_t *>(base + 0x10) = 0;
+  *reinterpret_cast<uint32_t *>(base + 0x1c) = 0;
+  *reinterpret_cast<uint32_t *>(base + 0x24) = 0;
+  *reinterpret_cast<uint32_t *>(base + 0x28) = 0;
+  *reinterpret_cast<uint32_t *>(base + 0x2c) = 0;
+  return;
 }
 
 PlayerStateActive::~PlayerStateActive()
@@ -21,8 +36,16 @@ undefined1 PlayerStateActive::getNeedSync()
   return (*(unsigned char *)((char *)(const void *)this + 0x6));
 }
 
-void PlayerStateActive::init(PLAYERST_TYPE, bool, bool, bool)
+// ---- init @ 00981588 ----
+void PlayerStateActive::init(PLAYERST_TYPE arg1, bool arg2, bool arg3, bool arg4)
 {
+  // 原库写 32 位状态类型与 +0x01/+0x05/+0x06 三个布尔位.
+  unsigned char *base = reinterpret_cast<unsigned char *>(this);
+  *reinterpret_cast<uint32_t *>(base) = static_cast<uint32_t>(arg1);
+  base[1] = static_cast<unsigned char>(arg2 ? 1 : 0);
+  base[5] = static_cast<unsigned char>(arg3 ? 1 : 0);
+  base[6] = static_cast<unsigned char>(arg4 ? 1 : 0);
+  return;
 }
 
 void PlayerStateActive::initInteractST(_cg_tmpl_std_vector_PLAYERST_TYPE_std_allocator_PLAYERST_TYPE_const, _cg_tmpl_std_function_void_PLAYERST_TYPE_bool_const)

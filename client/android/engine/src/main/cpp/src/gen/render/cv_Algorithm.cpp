@@ -52,11 +52,13 @@ cv::AlgorithmInfo* cv::Algorithm::info() const
   return 0;
 }
 
+// ---- _create @ 0x018177d4
 int * cv::Algorithm::_create(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
   return 0;
 }
 
+// ---- getAlgorithm @ 0x0181d684
 undefined4 * cv::Algorithm::getAlgorithm(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
   return 0;
@@ -81,11 +83,13 @@ void cv::Algorithm::getList(_cg_tmpl_std_vector_std_basic_string_char_std_char_t
 {
 }
 
+// ---- getMat @ 0x0181d6cc
 undefined4 * cv::Algorithm::getMat(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
   return 0;
 }
 
+// ---- getMatVector @ 0x0181d79c
 undefined4 * cv::Algorithm::getMatVector(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
   return 0;
@@ -95,6 +99,7 @@ void cv::Algorithm::getParams(_cg_tmpl_std_vector_std_basic_string_char_std_char
 {
 }
 
+// ---- getString @ 0x0181d744
 int * cv::Algorithm::getString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
   return 0;

@@ -68,6 +68,7 @@ void Ogre::MoveByText::setAlphaEnd(int a1)
 
 // ---- setMoveParam @ 0x00eede3c ----
 // 原库: 目标点写 +0x12c/+0x130/+0x134; 速度非 0 时写 +0x144.
+// ---- setMoveParam_2 @ 0x00eede3c
 void Ogre::MoveByText::setMoveParam(Ogre::Vector3 const& position, float speed)
 {
   *thAt<0x12c, float>(this) = position.x;

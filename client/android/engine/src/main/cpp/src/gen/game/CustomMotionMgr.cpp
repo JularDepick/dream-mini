@@ -62,16 +62,22 @@ void CustomMotionMgr::loadResCustomMotion()
 {
 }
 
-void CustomMotionMgr::onLoadCustomMotion(CustomMotion*, RES_LIB_TYPE)
+// ---- onLoadCustomMotion @ 0077a208 ----
+void CustomMotionMgr::onLoadCustomMotion(CustomMotion *motion, RES_LIB_TYPE type)
 {
+  if (motion != 0) {
+      addCustomMotion(motion, type);
+    }
+    return;
 }
 
 void CustomMotionMgr::onSwitchAccountSucceed(int)
 {
 }
 
-void CustomMotionMgr::reEncryptCustomMotion(long long, int, int)
+undefined4 CustomMotionMgr::reEncryptCustomMotion(long long, int, int)
 {
+  return (undefined4)0;
 }
 
 static_assert(sizeof(CustomMotionMgr_layout32) == 72, "sizeof mismatch for CustomMotionMgr");

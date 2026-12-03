@@ -112,7 +112,7 @@ int google::protobuf::MessageLite::ParseFromCodedStream(google::protobuf::io::Co
 
 // ---- ParsePartialFromCodedStream @ 0x01664a7c (24 字节)
 // 原库体: Clear() 后尾调 vt[8] (MergePartialFromCodedStream), 不做初始化判定.
-void google::protobuf::MessageLite::ParsePartialFromCodedStream(
+int google::protobuf::MessageLite::ParsePartialFromCodedStream(
     google::protobuf::io::CodedInputStream *input)
 {
   this->Clear();
@@ -139,7 +139,7 @@ undefined1 google::protobuf::MessageLite::ParsePartialFromArray(void const *data
 
 // ---- SerializeToCodedStream @ 0x01664d60 (8 字节)
 // 原库体: 尾调 SerializePartialToCodedStream (初始化判定在其内部/调用方, 本函数无额外语句).
-void google::protobuf::MessageLite::SerializeToCodedStream(
+int google::protobuf::MessageLite::SerializeToCodedStream(
     google::protobuf::io::CodedOutputStream *output)
 {
   this->SerializePartialToCodedStream(output);

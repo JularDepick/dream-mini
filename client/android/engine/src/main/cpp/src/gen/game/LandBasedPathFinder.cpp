@@ -22,8 +22,9 @@ void LandBasedPathFinder::addToPath(ClientActor*, PathFinderNode*, PathFinderNod
 {
 }
 
-void LandBasedPathFinder::checkPosToJump(WCoord&, ClientActor*, WCoord const&)
+undefined4 LandBasedPathFinder::checkPosToJump(WCoord&, ClientActor*, WCoord const&)
 {
+  return (undefined4)0;
 }
 
 void LandBasedPathFinder::createEntityPath(PathFinderNode*, PathFinderNode*)
@@ -40,8 +41,9 @@ int LandBasedPathFinder::getSafePoint(ClientActor*, WCoord const&, WCoord const&
   return (int)0;
 }
 
-void LandBasedPathFinder::getSafePointByJump(PathFinderNode*, WCoord&, ClientActor*, WCoord const&, WCoord const&, int)
+undefined4 LandBasedPathFinder::getSafePointByJump(PathFinderNode*, WCoord&, ClientActor*, WCoord const&, WCoord const&, int)
 {
+  return (undefined4)0;
 }
 
 int LandBasedPathFinder::getStandingFlags(ClientActor*, WCoord const&, WCoord const&, bool, bool, bool, bool, bool)
@@ -54,12 +56,14 @@ int * LandBasedPathFinder::getStartPointByFence(ClientActor*, WCoord&, WCoord&, 
   return 0;
 }
 
-void LandBasedPathFinder::getVerticalOffset(ClientActor*, WCoord const&, WCoord const&, bool)
+undefined4 LandBasedPathFinder::getVerticalOffset(ClientActor*, WCoord const&, WCoord const&, bool)
 {
+  return (undefined4)0;
 }
 
-void LandBasedPathFinder::isSaftPoint(ClientActor*, WCoord const&, WCoord const&, WCoord const&, int)
+undefined4 LandBasedPathFinder::isSaftPoint(ClientActor*, WCoord const&, WCoord const&, WCoord const&, int)
 {
+  return (undefined4)0;
 }
 
 uint * LandBasedPathFinder::openPoint(WCoord const&, bool)

@@ -131,8 +131,9 @@ void InterpreterUnitContainer::disconnectAll()
 {
 }
 
-void InterpreterUnitContainer::chkValidCol(int)
+undefined4 InterpreterUnitContainer::chkValidCol(int)
 {
+  return (undefined4)0;
 }
 
 undefined4 InterpreterUnitContainer::extractOne(World*, WCoord const&, int)
@@ -162,8 +163,9 @@ int InterpreterUnitContainer::getActiveInterSpeed()
   return iVar1;
 }
 
-void InterpreterUnitContainer::getInputFromGridByLinePos(int, int)
+undefined4 InterpreterUnitContainer::getInputFromGridByLinePos(int, int)
 {
+  return (undefined4)0;
 }
 
 undefined4 InterpreterUnitContainer::interpreterOne(World*, WCoord const&, int, void *)

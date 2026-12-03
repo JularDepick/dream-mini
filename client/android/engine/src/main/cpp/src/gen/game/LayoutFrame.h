@@ -44,8 +44,8 @@ public:
   undefined4 FP2Name(FRAMEPOINT_T);  // 0x00f22a74
   bool FindRelFrame(LayoutFrame*);  // 0x00f238ec
   void GetAbsRect(_cg_tmpl_Ogre_TRect_int);  // 0x00f232e8
-  void GetAnchorOffsetX();  // 0x00f22ff4
-  void GetAnchorOffsetY();  // 0x00f23000
+  float GetAnchorOffsetX();  // 0x00f22ff4, 返回槽在 r0
+  float GetAnchorOffsetY();  // 0x00f23000, 返回槽在 r0
   undefined4 GetBottom();  // 0x00f22df8
   undefined4 * GetFramePoint(FRAMEPOINT_T, int&, int&);  // 0x00f23174
   undefined4 GetFrameStrata();  // 0x00f22a88
@@ -54,12 +54,12 @@ public:
   undefined4 GetParent();  // 0x00f22efc
   undefined4 GetParentFrame();  // 0x00f22ef8
   int GetPoint(int);  // 0x00f23074
-  void GetRealBottom();  // 0x00f22ea4
+  undefined4 * GetRealBottom();  // 0x00f22ea4, 返回槽在 r0
   int GetRealHeight();  // 0x00f22dfc
   int GetRealHeight2();  // 0x00f22ed0
-  void GetRealLeft();  // 0x00f22e0c
-  void GetRealRight();  // 0x00f22e38
-  void GetRealTop();  // 0x00f22e78
+  int GetRealLeft();  // 0x00f22e0c, 返回槽在 r0
+  undefined4 * GetRealRight();  // 0x00f22e38, 返回槽在 r0
+  undefined4 * GetRealTop();  // 0x00f22e78, 返回槽在 r0
   int GetRealWidth();  // 0x00f22e04
   int GetRealWidth2();  // 0x00f22e64
   int GetRelativePoint(int);  // 0x00f23100
@@ -90,8 +90,8 @@ public:
   void extendRect(int, int);  // 0x00f22ee4
   undefined4 * getAbsRect();  // 0x00f23734
   undefined8 getFrameDrawLevel();  // 0x00f23790
-  void getFrameSizeX();  // 0x00f237c8
-  void getFrameSizeY();  // 0x00f23804
+  float getFrameSizeX();  // 0x00f237c8, 返回槽在 r0
+  float getFrameSizeY();  // 0x00f23804, 返回槽在 r0
   undefined4 getRootFrame();  // 0x00f22f44
   undefined4 getRootFrameName();  // 0x00f22f10
   void removeRelFrames(LayoutFrame*);  // 0x00f23910

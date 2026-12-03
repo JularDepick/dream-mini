@@ -52,11 +52,13 @@ void cv::ogl::Buffer::create(int, int, int, _cg_ns_cv_ogl_Buffer_Target, bool)
 {
 }
 
+// ---- mapDevice @ 0x016c8670
 undefined4 * cv::ogl::Buffer::mapDevice()
 {
   return 0;
 }
 
+// ---- mapHost @ 0x016c8630
 undefined4 * cv::ogl::Buffer::mapHost(_cg_ns_cv_ogl_Buffer_Access)
 {
   return 0;

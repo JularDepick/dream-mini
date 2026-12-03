@@ -101,8 +101,13 @@ void ModelBlockMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-void ModelBlockMaterial::getProtoBlockGeomID(int*, int*)
+// ---- getProtoBlockGeomID @ 006c0b30 ----
+void ModelBlockMaterial::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  // 原库把原型几何组编号出参写 0, 几何模板编号出参写 2.
+  *arg1 = 0;
+  *arg2 = 2;
+  return;
 }
 
 // ---- getCollideAddHeight @ 006bf9f0

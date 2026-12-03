@@ -39,6 +39,7 @@ int Ogre::ThreadWeb::getClassName()
 // ---- spawn @ 0x010408f8 ----
 // 原库把 runnable 落 +0x1c, 线程入口参数落 +0x20, 再 start(); 恒返回 1 但调用方不取.
 // 4 字节槽放不下宿主指针, 走 RenderSlot 侧表(与 Ogre::Entity 的指针槽同口径).
+// ---- spawn_2 @ 0x010408f8
 void Ogre::ThreadWeb::spawn(Ogre::IRunnable* runnable, int, int entry)
 {
   *thAt<0x1c, unsigned int>(this) = (unsigned int)Ogre::RenderSlot::Put(this, 0x1c, runnable);

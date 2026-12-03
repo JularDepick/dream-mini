@@ -98,8 +98,9 @@ void CoordInteract::getRotation()
 {
 }
 
-void CoordInteract::getScale()
+Ogre::Vector3 CoordInteract::getScale()
 {
+  return Ogre::Vector3();
 }
 
 // ---- resetScale @ 00f7c564 ----

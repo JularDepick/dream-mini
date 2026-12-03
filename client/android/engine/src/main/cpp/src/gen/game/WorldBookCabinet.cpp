@@ -20,10 +20,10 @@ undefined4 WorldBookCabinet::index2Grid(int)
   return (undefined4)0;
 }
 
-// ---- afterChangeGrid @ 00728a58 ----
-  void WorldBookCabinet::afterChangeGrid(int slotIndex)
+// ---- afterChangeGrid @ 0x00728a58 ----
+void WorldBookCabinet::afterChangeGrid(int arg1)
 {
-  WorldContainer::afterChangeGrid(slotIndex);
+  WorldContainer::afterChangeGrid(arg1);
   return;
 }
 
@@ -59,15 +59,17 @@ void WorldBookCabinet::syncItemUserdata(ClientPlayer*)
 {
 }
 
-// ---- dropItems @ 0071ff0c ----
+// ---- dropItems @ 0x0071ff0c ----
 void WorldBookCabinet::dropItems()
 {
-  // 非多态容器槽区: +0x50 起, 跨度 0x3c, 截止 +0x1b8.
-  char *slot = reinterpret_cast<char *>(thAt<0x50>(this));
-  char *last = reinterpret_cast<char *>(thAt<0x1b8>(this));
-  for (; slot != last; slot += 0x3c) {
-    WorldContainer::dropOneItem((uintptr_t)slot);
-  }
+  // +0x50 起 10 个 0x3c 字节的格子一路丢到 +0x1b8.
+  char *p = reinterpret_cast<char *>(thAt<0x50>(this));
+  char *end = reinterpret_cast<char *>(thAt<0x1b8>(this));
+  do {
+    char *next = p + 0x3c;
+    WorldContainer::dropOneItem((uintptr_t)p);
+    p = next;
+  } while (p != end);
   return;
 }
 

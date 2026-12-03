@@ -1281,17 +1281,17 @@ void LayoutFrame::GetAbsRect(_cg_tmpl_Ogre_TRect_int)
 }
 
 // ---- GetAnchorOffsetX @ 00f22ff4
-void LayoutFrame::GetAnchorOffsetX()
+float LayoutFrame::GetAnchorOffsetX()
 {
   reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x6c)->GetX();
-  return;
+  return 0.0f;
 }
 
 // ---- GetAnchorOffsetY @ 00f23000
-void LayoutFrame::GetAnchorOffsetY()
+float LayoutFrame::GetAnchorOffsetY()
 {
   reinterpret_cast<LayoutDim *>(((uintptr_t)this) + 0x6c)->GetY();
-  return;
+  return 0.0f;
 }
 
 // ---- GetBottom @ 00f22df8
@@ -1368,7 +1368,7 @@ int LayoutFrame::GetPoint(int)
 }
 
 // ---- GetRealBottom @ 00f22ea4
-void LayoutFrame::GetRealBottom()
+undefined4 * LayoutFrame::GetRealBottom()
 {
   uint32_t uVar1;
   uint32_t uVar2;
@@ -1379,7 +1379,7 @@ void LayoutFrame::GetRealBottom()
   uVar2 = ui01_fb(ui01_asf(*puVar3) * ui01_asf(puVar3[5]));
   ui01_fb(ui01_asf(uVar1) / ui01_asf(uVar2));
   stub_FloatToInt();
-  return;
+  return (undefined4 *)0;
 }
 
 // ---- GetRealHeight @ 00f22dfc
@@ -1395,7 +1395,7 @@ int LayoutFrame::GetRealHeight2()
 }
 
 // ---- GetRealLeft @ 00f22e0c
-void LayoutFrame::GetRealLeft()
+int LayoutFrame::GetRealLeft()
 {
   uint32_t uVar1;
   uint32_t uVar2;
@@ -1406,11 +1406,11 @@ void LayoutFrame::GetRealLeft()
   uVar2 = ui01_fb(ui01_asf(*puVar3) * ui01_asf(puVar3[5]));
   ui01_fb(ui01_asf(uVar1) / ui01_asf(uVar2));
   stub_FloatToInt();
-  return;
+  return (int)0;
 }
 
 // ---- GetRealRight @ 00f22e38
-void LayoutFrame::GetRealRight()
+undefined4 * LayoutFrame::GetRealRight()
 {
   uint32_t uVar1;
   uint32_t uVar2;
@@ -1421,11 +1421,11 @@ void LayoutFrame::GetRealRight()
   uVar2 = ui01_fb(ui01_asf(*puVar3) * ui01_asf(puVar3[5]));
   ui01_fb(ui01_asf(uVar1) / ui01_asf(uVar2));
   stub_FloatToInt();
-  return;
+  return (undefined4 *)0;
 }
 
 // ---- GetRealTop @ 00f22e78
-void LayoutFrame::GetRealTop()
+undefined4 * LayoutFrame::GetRealTop()
 {
   uint32_t uVar1;
   uint32_t uVar2;
@@ -1436,7 +1436,7 @@ void LayoutFrame::GetRealTop()
   uVar2 = ui01_fb(ui01_asf(*puVar3) * ui01_asf(puVar3[5]));
   ui01_fb(ui01_asf(uVar1) / ui01_asf(uVar2));
   stub_FloatToInt();
-  return;
+  return (undefined4 *)0;
 }
 
 // ---- GetRealWidth @ 00f22e04
@@ -1879,7 +1879,7 @@ undefined8 LayoutFrame::getFrameDrawLevel()
 }
 
 // ---- getFrameSizeX @ 00f237c8
-void LayoutFrame::getFrameSizeX()
+float LayoutFrame::getFrameSizeX()
 {
   uint32_t uVar1;
   uint32_t uVar2;
@@ -1893,11 +1893,11 @@ void LayoutFrame::getFrameSizeX()
                         *(int *)((*(int32_t *)((char *)this + 0x50)) + 0x2c)));
     ui01_fb(ui01_asf(uVar1) * ui01_asf(uVar2));
   }
-  return;
+  return 0.0f;
 }
 
 // ---- getFrameSizeY @ 00f23804
-void LayoutFrame::getFrameSizeY()
+float LayoutFrame::getFrameSizeY()
 {
   uint32_t uVar1;
   uint32_t uVar2;
@@ -1911,7 +1911,7 @@ void LayoutFrame::getFrameSizeY()
                         *(int *)((*(int32_t *)((char *)this + 0x50)) + 0x30)));
     ui01_fb(ui01_asf(uVar1) * ui01_asf(uVar2));
   }
-  return;
+  return 0.0f;
 }
 
 // ---- getRootFrame @ 00f22f44

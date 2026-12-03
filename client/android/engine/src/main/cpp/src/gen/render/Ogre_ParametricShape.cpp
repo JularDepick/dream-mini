@@ -124,9 +124,10 @@ void Ogre::ParametricShape::SetTubeRadius(float radiusInner, float radiusOuter, 
   std::memcpy(&f0158_u32, &height, 4);
 }
 
-void Ogre::ParametricShape::fillContext(Ogre::SceneRenderer*, Ogre::DynamicVertexBuffer*&, Ogre::DynamicIndexBuffer*&, Ogre::PARAMSHAPE_TYPE, unsigned int, unsigned int)
+int Ogre::ParametricShape::fillContext(Ogre::SceneRenderer*, Ogre::DynamicVertexBuffer*&, Ogre::DynamicIndexBuffer*&, Ogre::PARAMSHAPE_TYPE, unsigned int, unsigned int)
 
 {
+  return 0;
 }
 
 void Ogre::ParametricShape::getLocalBound(Ogre::BoxSphereBound&)

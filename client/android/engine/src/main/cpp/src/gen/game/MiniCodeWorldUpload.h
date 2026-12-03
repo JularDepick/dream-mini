@@ -13,12 +13,12 @@ public:
   MiniCodeWorldUpload();
   ~MiniCodeWorldUpload();
   // ---- non-virtual member functions ----
-  void cancelUploadMCode(int);  // 0x00fd142c
-  void cancelUploadMCodeGringotts(int);  // 0x00fd174c
+  undefined4 cancelUploadMCode(int);  // 0x00fd142c, 返回槽在 r0
+  undefined4 cancelUploadMCodeGringotts(int);  // 0x00fd174c, 返回槽在 r0
   int getInstance();  // 0x00fd18dc
   void postTaskStatus(int, int);  // 0x00fd19f4
-  void reqPreUploadMCode(long long);  // 0x00fd0e3c
-  void reqPreUploadMCodeGringotts(long long);  // 0x00fd1454
+  undefined4 reqPreUploadMCode(long long);  // 0x00fd0e3c, 返回槽在 r0
+  undefined4 reqPreUploadMCodeGringotts(long long);  // 0x00fd1454, 返回槽在 r0
   int reqUploadMCode(long long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x00fd1c88
   int reqUploadMCodeGringotts(long long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x00fd2ca0
   int reqUploadRecordMp4(long long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x00fd24d8

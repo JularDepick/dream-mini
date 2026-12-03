@@ -24,7 +24,7 @@ public:
   virtual undefined4 isFarHide();  // vt[80]
   // ---- non-virtual member functions ----
   undefined4 canPlacedOn(int);  // 0x006cf538
-  void canStay(World*, WCoord const&);  // 0x006cf5d4
+  undefined4 canStay(World*, WCoord const&);  // 0x006cf5d4, 返回槽在 r0
   int * newObject();  // 0x006c4694
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[160];

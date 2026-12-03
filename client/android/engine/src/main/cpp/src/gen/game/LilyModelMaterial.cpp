@@ -47,8 +47,13 @@ void LilyModelMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-void LilyModelMaterial::getProtoBlockGeomID(int*, int*)
+// ---- getProtoBlockGeomID ----
+void LilyModelMaterial::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  // 原库把原型几何组编号出参写 0, 几何模板编号出参写 0.
+  *arg1 = 0;
+  *arg2 = 0;
+  return;
 }
 
 // ---- newObject @ 006c37dc ----

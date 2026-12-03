@@ -72,7 +72,7 @@ public:
   void deltaMotionToMotionVelocity(physx::Dy::ArticulationSolverDesc const&, float);  // 0x011e9f8c
   int getFsDataSize(unsigned int);  // 0x011f08ec
   int getLtbDataSize(unsigned int);  // 0x011f08fc
-  void getResistance(float);  // 0x011f22f0
+  float getResistance(float);  // 0x011f22f0
   void prepareDataBlock(physx::Dy::FsData&, physx::Dy::ArticulationLink const*, unsigned short, physx::PxTransform*, physx::PxQuat*, physx::Dy::FsInertia*, physx::Dy::ArticulationJointTransforms*, unsigned int);  // 0x011f1cd8
   void prepareFsData(physx::Dy::FsData&, physx::Dy::ArticulationLink const*);  // 0x011f20c4
   void prepareLtbMatrix(physx::Dy::FsData&, physx::Dy::FsInertia const*, physx::PxTransform const*, physx::Dy::ArticulationJointTransforms const*, float);  // 0x011f2304

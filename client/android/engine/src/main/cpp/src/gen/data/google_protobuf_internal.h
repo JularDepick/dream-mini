@@ -9,10 +9,10 @@ namespace google {
 namespace protobuf {
 namespace internal {
 void AllAreInitialized(_cg_tmpl_google_protobuf_RepeatedPtrField_game_hc_PB_VehicleSTrustersPowerLevel_const);  // 0x0091d08c
-void AllAreInitialized(_cg_tmpl_google_protobuf_RepeatedPtrField_google_protobuf_DescriptorProto_const);  // 0x016506da
-void AllAreInitialized(_cg_tmpl_google_protobuf_RepeatedPtrField_google_protobuf_EnumDescriptorProto_const);  // 0x016506fa
-void AllAreInitialized(_cg_tmpl_google_protobuf_RepeatedPtrField_google_protobuf_FieldDescriptorProto_const);  // 0x0165071a
-void AllAreInitialized(_cg_tmpl_google_protobuf_RepeatedPtrField_google_protobuf_UninterpretedOption_const);  // 0x01651d60
+undefined4 AllAreInitialized(_cg_tmpl_google_protobuf_RepeatedPtrField_google_protobuf_DescriptorProto_const);  // 0x016506da, 返回槽在 r0
+undefined4 * AllAreInitialized(_cg_tmpl_google_protobuf_RepeatedPtrField_google_protobuf_EnumDescriptorProto_const);  // 0x016506fa, 返回槽在 r0
+undefined4 AllAreInitialized(_cg_tmpl_google_protobuf_RepeatedPtrField_google_protobuf_FieldDescriptorProto_const);  // 0x0165071a, 返回槽在 r0
+undefined4 AllAreInitialized(_cg_tmpl_google_protobuf_RepeatedPtrField_google_protobuf_UninterpretedOption_const);  // 0x01651d60, 返回槽在 r0
 void DefaultLogHandler(google::protobuf::LogLevel, char const*, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0163fca4
 void DeleteLogSilencerCount();  // 0x01640098
 void GetEmptyString();  // 0x0164c610

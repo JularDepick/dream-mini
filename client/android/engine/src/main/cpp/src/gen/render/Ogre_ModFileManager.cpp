@@ -85,6 +85,7 @@ void Ogre::ModFileManager::refreshAllModsPath(char const*)
 {
 }
 
+// ---- scanFolder @ 0x0084549c
 void Ogre::ModFileManager::scanFolder(char const* param_2, Ogre::DirVisitorScaner* param_3)
 {
   this->scanFolder(Ogre::RenderSlot::Ptr<char const>(this, 0x18, this->f0018_u32), param_2, param_3);

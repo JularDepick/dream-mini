@@ -46,11 +46,11 @@ public:
   undefined4 getCurLevelExp();  // 0x00cc33c0
   undefined4 getEquipItemDuration(EQUIP_SLOT_TYPE);  // 0x00cc31b0
   uint getExp();  // 0x00cc334c
-  void getFoodLevel();  // 0x00cc31e8
-  void getFoodMaxLevel();  // 0x00cc4ec0
+  int getFoodLevel();  // 0x00cc31e8, 返回槽在 r0
+  int getFoodMaxLevel();  // 0x00cc4ec0, 返回槽在 r0
   void getFoodSatLevel();  // 0x00cc31f4
   void getItemAttAction(_cg_tmpl_std_vector_int_std_allocator_int);  // 0x00cc3804
-  void getLevelExp(int);  // 0x00cc349c
+  undefined4 getLevelExp(int);  // 0x00cc349c, 返回槽在 r0
   int getLevelSumExp(int);  // 0x00cc3720
   undefined4 getMaxLevel();  // 0x00cc33d4
   undefined4 getPlayerBaseAttr(int);  // 0x00cc3774

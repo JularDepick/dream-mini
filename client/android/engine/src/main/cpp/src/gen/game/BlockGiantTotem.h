@@ -24,8 +24,8 @@ public:
   void createPolluteArea(World*, WCoord const&, int);  // 0x00db3dc8
   void destroyPolluteArea(int, World*, WCoord const&, int);  // 0x00db3df8
   int * newObject();  // 0x006c393c
-  void stepUpdateCleanArea(int, World*, WCoord const&, int, int, int, int);  // 0x00db3f9c
-  void stepUpdatePolluteArea(int, World*, WCoord const&, int, int, int, int);  // 0x00db3e28
+  undefined4 stepUpdateCleanArea(int, World*, WCoord const&, int, int, int, int);  // 0x00db3f9c, 返回槽在 r0
+  undefined4 * stepUpdatePolluteArea(int, World*, WCoord const&, int, int, int, int);  // 0x00db3e28, 返回槽在 r0
   // ---- fields (offset / type / confidence), from struct-extract ----
 };
 

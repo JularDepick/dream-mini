@@ -104,8 +104,9 @@ void BlockRopeHeader::isBlockInWorkshop(World*, WCoord)
 {
 }
 
-void BlockRopeHeader::isConnected(WCoord, World*)
+undefined4 BlockRopeHeader::isConnected(WCoord, World*)
 {
+  return (undefined4)0;
 }
 
 undefined4 BlockRopeHeader::newObject()

@@ -30,7 +30,7 @@ public:
   void UpdateParam();  // 0x00dee84c
   undefined4 * calSunPosOnCloud();  // 0x00dedae8
   int getCloudDensity();  // 0x00dee69c
-  void getDayNightColor(DAYNIGHT_COLOR, float);  // 0x00dee708
+  Ogre::ColourValue getDayNightColor(DAYNIGHT_COLOR, float);  // 0x00dee708, sret 16B
   undefined4 getNumSunFlare();  // 0x00dee704
   undefined4 getSkyFogColor(Ogre::Vector3 const&);  // 0x00dee838
   void getSkyLight();  // 0x00dedc00

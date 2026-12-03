@@ -48,7 +48,7 @@ public:
   // ---- non-virtual member functions ----
   void computeCellCoordinates(float, float, float&, float&);  // 0x0151a90c
   int * createObject(unsigned char*&, physx::PxDeserializationContext&);  // 0x015199a4
-  void getHeightInternal2(unsigned int, float, float);  // 0x0151f7f8
+  float getHeightInternal2(unsigned int, float, float);  // 0x0151f7f8
   void importExtraData(physx::PxDeserializationContext&);  // 0x0151997c
   uint isCollisionVertexPreca(unsigned int, unsigned int, unsigned int, unsigned short);  // 0x0151a48c
   undefined4 isSolidVertex(unsigned int, unsigned int, unsigned int, unsigned short, bool&);  // 0x0151a34c

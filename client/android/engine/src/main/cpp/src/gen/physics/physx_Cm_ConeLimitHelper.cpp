@@ -6,6 +6,7 @@ physx::Cm::ConeLimitHelper::ConeLimitHelper()
 {
 }
 
-void physx::Cm::ConeLimitHelper::getLimit(physx::PxQuat const&, physx::PxVec3&, float&)
+int physx::Cm::ConeLimitHelper::getLimit(physx::PxQuat const&, physx::PxVec3&, float&)
 {
+  return 0;
 }

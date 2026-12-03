@@ -154,8 +154,9 @@ undefined4 GameMod::getShowTabsAcceSign(AcceSignType, char const*)
   return (undefined4)0;
 }
 
-void GameMod::getSize()
+undefined4 GameMod::getSize()
 {
+  return (undefined4)0;
 }
 
 void GameMod::getSlotDir(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

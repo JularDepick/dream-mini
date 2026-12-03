@@ -76,8 +76,9 @@ void MobAttrib::setMoveBaseSpeed(float arg1, int arg2)
   return;
 }
 
-void MobAttrib::defSpeed2MoveSpeed(int)
+float MobAttrib::defSpeed2MoveSpeed(int)
 {
+  return 0.0f;
 }
 
 void MobAttrib::dropBagsItems()

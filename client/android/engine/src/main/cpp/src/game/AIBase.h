@@ -22,10 +22,9 @@ public:
   virtual undefined4 canInterruptedByInteract(); // vt[9]
   virtual undefined4 getMotionType();            // vt[10]
 
-  // 原库对象体 8 字节: vptr(4) + 4 字节字段槽.
+  // 原库对象体 8 字节: vptr(4) + 4 字节字段槽 (struct-extract: AIBase size=8).
+  // 该 4 字节是真实字段槽: 派生体下界 (AIDigBlock 192) 要求基类 >= 8, 故不再加冗余 pad.
   uint8_t _opaque[4];
   inline uint32_t &fld_0x4_u32() const { return gpFld<0x4, uint32_t>(const_cast<AIBase *>(this)); }
-private:
-  uint32_t gpPad0;
 };
 #endif

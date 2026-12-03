@@ -18,6 +18,7 @@ void Ogre::PixelUtil::bulkPixelConversion(void*, Ogre::PixelFormat, void*, Ogre:
 {
 }
 
+// ---- getBNFExpressionOfPixelFormats @ 0x00e7ba90
 int * Ogre::PixelUtil::getBNFExpressionOfPixelFormats(bool)
 
 {

@@ -15,8 +15,8 @@ public:
   PxMeshOverlapUtil();
   ~PxMeshOverlapUtil();
   // ---- non-virtual member functions ----
-  void findOverlap(physx::PxGeometry const&, physx::PxTransform const&, physx::PxHeightFieldGeometry const&, physx::PxTransform const&);  // 0x0143d930
-  void findOverlap(physx::PxGeometry const&, physx::PxTransform const&, physx::PxTriangleMeshGeometry const&, physx::PxTransform const&);  // 0x0143d7e8
+  int findOverlap(physx::PxGeometry const&, physx::PxTransform const&, physx::PxHeightFieldGeometry const&, physx::PxTransform const&);  // 0x0143d930
+  int findOverlap(physx::PxGeometry const&, physx::PxTransform const&, physx::PxTriangleMeshGeometry const&, physx::PxTransform const&);  // 0x0143d7e8
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[1];
   // f0001_unknown: width unknown (guess)

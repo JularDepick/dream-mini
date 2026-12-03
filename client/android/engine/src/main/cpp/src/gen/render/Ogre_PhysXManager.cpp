@@ -87,6 +87,7 @@ Ogre::PhysXManager* Ogre::PhysXManager::ms_Singleton = 0;
 
 // ---- getSingleton @ 0x00b1cb18
 // 原库 10 字节体: 池字 0x0109c3b2 + add pc -> GOT 槽 0x01bb8ed0 -> 0x020c3514, 再取槽内容.
+// ---- getSingleton_2 @ 0x00b1cb18
 Ogre::PhysXManager* Ogre::PhysXManager::getSingleton()
 {
   return Ogre::PhysXManager::ms_Singleton;
@@ -94,6 +95,7 @@ Ogre::PhysXManager* Ogre::PhysXManager::getSingleton()
 
 // ---- getSingletonPtr @ 0x00b1cb08
 // 同上, 同一 GOT 槽, 两函数体逐字节等价.
+// ---- getSingletonPtr_2 @ 0x00b1cb08
 Ogre::PhysXManager* Ogre::PhysXManager::getSingletonPtr()
 {
   return Ogre::PhysXManager::ms_Singleton;

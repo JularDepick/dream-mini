@@ -37,7 +37,7 @@ public:
   void resetContext(PerfContext_t*);  // 0x00eae3d8
   void resume();  // 0x00eae3ec
   void start();  // 0x00eae3dc
-  void startFrame();  // 0x00eaea6c
+  undefined4 startFrame();  // 0x00eaea6c, 返回槽在 r0
   // ---- static data members ----
   static unsigned int _Instance;
   // ---- fields (offset / type / confidence), from struct-extract ----

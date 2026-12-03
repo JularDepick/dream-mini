@@ -34,22 +34,23 @@ void google::protobuf::DoNothing()
 {
 }
 
-void google::protobuf::DoubleToBuffer(double, char*)
+undefined4 google::protobuf::DoubleToBuffer(double, char*)
 {
+  return (undefined4)0;
 }
 
 // ---- FastHex32ToBuffer @ 0x0166edfa
-void google::protobuf::FastHex32ToBuffer(unsigned int value, char* buf)
+undefined4 google::protobuf::FastHex32ToBuffer(unsigned int value, char* buf)
 {
   InternalFastHexToBuffer((unsigned long long)value, buf, 8);
-  return;
+  return (undefined4)0;
 }
 
 // ---- FastHex64ToBuffer @ 0x0166edf0
-void google::protobuf::FastHex64ToBuffer(unsigned long long value, char* buf)
+undefined4 google::protobuf::FastHex64ToBuffer(unsigned long long value, char* buf)
 {
   InternalFastHexToBuffer(value, buf, 16);
-  return;
+  return (undefined4)0;
 }
 
 void google::protobuf::FastHexToBuffer(int, char*)
@@ -61,8 +62,15 @@ char * google::protobuf::FastInt32ToBuffer(int, char*)
   return 0;
 }
 
-void google::protobuf::FastInt32ToBufferLeft(int, char*)
+// ---- FastInt32ToBufferLeft @ 0x0166ef6c
+void google::protobuf::FastInt32ToBufferLeft(int value, char *buffer)
 {
+  if (value < 0) {
+    *buffer = '-';
+    value = -value;
+    buffer = buffer + 1;
+  }
+  google::protobuf::FastUInt32ToBufferLeft((unsigned int)value, buffer);
 }
 
 undefined8 google::protobuf::FastInt64ToBuffer(long long, char*)
@@ -70,12 +78,20 @@ undefined8 google::protobuf::FastInt64ToBuffer(long long, char*)
   return (undefined8)0;
 }
 
-void google::protobuf::FastInt64ToBufferLeft(long long, char*)
+// ---- FastInt64ToBufferLeft @ 0x0166f050
+void google::protobuf::FastInt64ToBufferLeft(long long value, char *buffer)
 {
+  if (value < 0) {
+    *buffer = '-';
+    value = -value;
+    buffer = buffer + 1;
+  }
+  google::protobuf::FastUInt64ToBufferLeft((unsigned long long)value, buffer);
 }
 
-void google::protobuf::FastUInt32ToBufferLeft(unsigned int, char*)
+undefined4 google::protobuf::FastUInt32ToBufferLeft(unsigned int, char*)
 {
+  return (undefined4)0;
 }
 
 void google::protobuf::FastUInt64ToBufferLeft(unsigned long long, char*)
@@ -144,17 +160,28 @@ bool google::protobuf::HasPrefixString(_cg_tmpl_std_basic_string_char_std_char_t
   return (bool)0;
 }
 
-void google::protobuf::InsertIfNotPresent(_cg_tmpl_std_map_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_google_protobuf_FileDescriptorProto_const_std_less_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_allocator_std_pair_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_const_google_protobuf_FileDescriptorProto_const, _cg_tmpl_std_map_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_google_protobuf_FileDescriptorProto_const_std_less_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_allocator_std_pair_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_const_google_protobuf_FileDescriptorProto_const_value_type_first_type_const, _cg_tmpl_std_map_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_google_protobuf_FileDescriptorProto_const_std_less_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_allocator_std_pair_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_const_google_protobuf_FileDescriptorProto_const_value_type_second_type_const)
+undefined4 google::protobuf::InsertIfNotPresent(_cg_tmpl_std_map_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_google_protobuf_FileDescriptorProto_const_std_less_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_allocator_std_pair_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_const_google_protobuf_FileDescriptorProto_const, _cg_tmpl_std_map_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_google_protobuf_FileDescriptorProto_const_std_less_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_allocator_std_pair_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_const_google_protobuf_FileDescriptorProto_const_value_type_first_type_const, _cg_tmpl_std_map_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_google_protobuf_FileDescriptorProto_const_std_less_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_allocator_std_pair_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_const_google_protobuf_FileDescriptorProto_const_value_type_second_type_const)
 {
+  return (undefined4)0;
 }
 
-void google::protobuf::InsertIfNotPresent(_cg_tmpl_std_map_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_pair_void_const_int_std_less_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_allocator_std_pair_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_const_std_pair_void_const_int, _cg_tmpl_std_map_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_pair_void_const_int_std_less_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_allocator_std_pair_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_const_std_pair_void_const_int_value_type_first_type_const, _cg_tmpl_std_map_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_pair_void_const_int_std_less_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_allocator_std_pair_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_const_std_pair_void_const_int_value_type_second_type_const)
+undefined4 google::protobuf::InsertIfNotPresent(_cg_tmpl_std_map_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_pair_void_const_int_std_less_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_allocator_std_pair_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_const_std_pair_void_const_int, _cg_tmpl_std_map_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_pair_void_const_int_std_less_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_allocator_std_pair_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_const_std_pair_void_const_int_value_type_first_type_const, _cg_tmpl_std_map_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_pair_void_const_int_std_less_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_allocator_std_pair_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_const_std_pair_void_const_int_value_type_second_type_const)
 {
+  return (undefined4)0;
 }
 
-int google::protobuf::InternalFastHexToBuffer(unsigned long long, char*, int)
+// ---- InternalFastHexToBuffer @ 0x0166edc0
+int google::protobuf::InternalFastHexToBuffer(unsigned long long value, char *buffer, int len)
 {
-  return (int)0;
+  uint32_t lo = (uint32_t)value;
+  uint32_t hi = (uint32_t)(value >> 32);
+  buffer[len] = 0;
+  while ((len = len - 1) > -1) {
+    buffer[len] = "0123456789abcdef"[lo & 0xf];
+    lo = (lo >> 4) | (hi << 28);
+    hi = hi >> 4;
+  }
+  return (int)(intptr_t)buffer;
 }
 
 void google::protobuf::JoinStrings(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char_const, char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

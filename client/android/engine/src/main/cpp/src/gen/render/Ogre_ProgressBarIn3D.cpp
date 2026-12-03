@@ -102,6 +102,7 @@ void Ogre::ProgressBarIn3D::setColor(int r, int g, int b, int a)
 // ---- setScaleByWidth @ 0x00eebf40 ----
 // 原库: 以 +0x130 基准宽求缩放比写入 +0x14c, 再按比例换算 +0x128/+0x12c;
 // +0x15c 的上限为正且小于换算后的 +0x12c 时, +0x12c 截到该上限.
+// ---- setScaleByWidth_2 @ 0x00eebf40
 void Ogre::ProgressBarIn3D::setScaleByWidth(float width)
 {
   const int base = *thAt<0x130, int>(this);
@@ -133,6 +134,7 @@ void Ogre::ProgressBarIn3D::setTextrueName(char const*, char const*)
 
 // ---- setVale @ 0x00ee8790 ----
 // 原库: 上限 <= 0 或当前值 < 0 时不动; 否则 clamp 到 [0,上限] 并写进度比.
+// ---- setVale_2 @ 0x00ee8790
 void Ogre::ProgressBarIn3D::setVale(int value, int maximum)
 {
   if (maximum > 0 && value >= 0) {

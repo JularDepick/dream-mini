@@ -13,6 +13,7 @@ static const unsigned int kTypeCount[10] = { 1u, 2u, 3u, 4u, 1u, 1u, 2u, 3u, 4u,
 
 // ---- getTypeSize @ 00e823dc
 // 原库: t = 0; if (type <= 9) t = kTypeSize[type]; return t;
+// ---- getTypeSize_2 @ 0x00e823dc
 unsigned int VertexElement::getTypeSize(Ogre::VertexElementType type)
 {
   unsigned int t = static_cast<unsigned int>(type);

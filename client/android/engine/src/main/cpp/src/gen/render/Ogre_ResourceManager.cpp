@@ -10,6 +10,7 @@ Ogre::ResourceManager::~ResourceManager()
 {
 }
 
+// ---- atomicInsertRecord @ 0x00ee36d0
 int * Ogre::ResourceManager::atomicInsertRecord(Ogre::FixedString const&, int)
 {
   return 0;
@@ -30,6 +31,7 @@ int Ogre::ResourceManager::backgroundLoad(Ogre::FixedString const&, int)
   return (int)0;
 }
 
+// ---- blockLoad @ 0x00ee42d0
 int * Ogre::ResourceManager::blockLoad(Ogre::FixedString const&, int)
 {
   return 0;
@@ -37,6 +39,7 @@ int * Ogre::ResourceManager::blockLoad(Ogre::FixedString const&, int)
 
 // ---- blockLoadEx @ 0x00ee48a0 ----
 // 反编译: blockLoad() 返回非空后调 *(vptr+4) 虚方法; 该虚槽未具名, 整个函数跳过.
+// ---- blockLoadEx_2 @ 0x00ee48a0
 int * Ogre::ResourceManager::blockLoadEx(Ogre::FixedString const&, int)
 {
   return 0;
@@ -47,13 +50,15 @@ bool Ogre::ResourceManager::checkLoadingRecord()
   return (bool)0;
 }
 
-void Ogre::ResourceManager::checkResource(void*, Ogre::Resource*&)
+float Ogre::ResourceManager::checkResource(void*, Ogre::Resource*&)
 {
+  return 0.0f;
 }
 
 // ---- chkBatchGCResouces @ 0x00ee4d68 ----
 // 反编译: ldr [r0,#0x54] 后 cmp #0 / blt 跳过, 即有符号值 >=0 才进函数体;
 // 成立时把该槽值原样作为 doGCWork(+0xee4b90) 的实参, 再把同一槽减 500 (subs #0xf5 再 subs #0xff).
+// ---- chkBatchGCResouces_2 @ 0x00ee4d68
 void Ogre::ResourceManager::chkBatchGCResouces()
 {
   if (static_cast<int>(f0054_u32) >= 0) {
@@ -77,6 +82,7 @@ void Ogre::ResourceManager::gcResouces(bool)
 {
 }
 
+// ---- getFixedSkinPath @ 0x00ee540c
 int * Ogre::ResourceManager::getFixedSkinPath(char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
   return 0;
@@ -86,6 +92,7 @@ void Ogre::ResourceManager::getRealTexPath(_cg_tmpl_std_basic_string_char_std_ch
 {
 }
 
+// ---- getSkinFixedResfileName @ 0x00ee54bc
 int * Ogre::ResourceManager::getSkinFixedResfileName(char const*)
 {
   return 0;
@@ -100,11 +107,13 @@ bool Ogre::ResourceManager::hasTexSize(_cg_tmpl_std_basic_string_char_std_char_t
   return (bool)0;
 }
 
+// ---- loadModResource @ 0x00ee3814
 int * Ogre::ResourceManager::loadModResource(Ogre::FixedString const&, int)
 {
   return 0;
 }
 
+// ---- loadTexFromCommonSkinPkg @ 0x00ee55e0
 int * Ogre::ResourceManager::loadTexFromCommonSkinPkg(char const*, int)
 {
   return 0;
@@ -133,6 +142,7 @@ int * Ogre::ResourceManager::readResourceFile(Ogre::FixedString const&, Ogre::Da
   return 0;
 }
 
+// ---- readResourceFile @ 0x00ee32ec
 int * Ogre::ResourceManager::readResourceFile(Ogre::FixedString const&, int, Ogre::Resource*)
 {
   return 0;

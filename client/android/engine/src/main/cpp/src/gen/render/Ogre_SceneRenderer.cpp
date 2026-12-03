@@ -50,6 +50,7 @@ void SceneRenderer::onRestoreDevice()
 // ---- setClearParams @ 00e7d33c
 // 原库把 r1/r2/r3/r4 依次写进 +0x26c/+0x270/+0x274/+0x278, 不做范围检查.
 // 第三个是 float, 按位模式原样存(调用方按 float 读).
+// ---- setClearParams_2 @ 0x00e7d33c
 void SceneRenderer::setClearParams(unsigned int r, unsigned int g, float a, unsigned int u)
 {
   mClearParams[0] = r;
@@ -74,6 +75,7 @@ void SceneRenderer::newContext(Ogre::RenderLayer layer)
 
 // ---- newDynamicIB @ 00e7d3a0
 // 原库只换 r0(池), r1/r2 原样传给池的 allocIndexBuffer(size, dynamic).
+// ---- newDynamicIB_2 @ 0x00e7d3a0
 Ogre::DynamicIndexBuffer* SceneRenderer::newDynamicIB(unsigned int size, bool dynamic)
 {
   Ogre::DynamicBufferPool* pool =
@@ -86,6 +88,7 @@ Ogre::DynamicIndexBuffer* SceneRenderer::newDynamicIB(unsigned int size, bool dy
 
 // ---- newDynamicVB @ 00e7d3b0
 // 原库只换 r0(池), r1/r2/r3 原样传给池的 allocVertexBuffer(format, size, dynamic).
+// ---- newDynamicVB_2 @ 0x00e7d3b0
 Ogre::DynamicVertexBuffer* SceneRenderer::newDynamicVB(Ogre::VertexFormat const& format,
                                                        unsigned int size, bool dynamic)
 {
@@ -99,6 +102,7 @@ Ogre::DynamicVertexBuffer* SceneRenderer::newDynamicVB(Ogre::VertexFormat const&
 
 // ---- getRenderTarget @ 00e7d404
 // 原库直接返回 +0x260 的 4 字节槽值.
+// ---- getRenderTarget_2 @ 0x00e7d404
 undefined4 SceneRenderer::getRenderTarget()
 {
   return mRenderTargetSlot;
@@ -106,6 +110,7 @@ undefined4 SceneRenderer::getRenderTarget()
 
 // ---- getShaderContextPool @ 00e7d40c
 // 原库直接返回 +0x23c 的 4 字节槽值.
+// ---- getShaderContextPool_2 @ 0x00e7d40c
 undefined4 SceneRenderer::getShaderContextPool()
 {
   return mShaderContextPoolSlot;
@@ -126,6 +131,7 @@ void SceneRenderer::RenderResult(Ogre::ShaderEnvData&, Ogre::CullResult const*, 
 {
 }
 
+// ---- newContext_2 @ 0x00e7d370
 Ogre::ShaderContext* SceneRenderer::newContext(Ogre::RenderLayer, Ogre::ShaderEnvData const&,
                                                Ogre::Material*, unsigned long, Ogre::VertexBuffer*,
                                                Ogre::IndexBuffer*, Ogre::PrimitiveType, unsigned int)

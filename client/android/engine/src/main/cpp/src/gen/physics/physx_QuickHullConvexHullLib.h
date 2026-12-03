@@ -20,7 +20,7 @@ public:
   virtual void fillConvexMeshDesc(physx::PxConvexMeshDesc&);  // vt[3]
   virtual void createEdgeList(unsigned int, unsigned char const*, unsigned char**, unsigned short**, unsigned short**);  // vt[4]
   // ---- non-virtual member functions ----
-  void cleanupForSimplex(physx::PxVec3*, unsigned int, local::QuickHullVertex*, local::QuickHullVertex*, float&, float&);  // 0x011a2338
+  int cleanupForSimplex(physx::PxVec3*, unsigned int, local::QuickHullVertex*, local::QuickHullVertex*, float&, float&);  // 0x011a2338
   undefined4 expandHull();  // 0x011a7920
   undefined4 expandHullOBB();  // 0x011a8568
   void fillConvexMeshDescFromCroppedHull(physx::PxConvexMeshDesc&);  // 0x011a32c8

@@ -24,7 +24,7 @@ public:
   virtual void updateDisplay(float);  // vt[27]
   // ---- non-virtual member functions ----
   void destoryKnot();  // 0x0070908c
-  void getKnot();  // 0x007090e8
+  WCoord getKnot();  // 0x007090e8, sret 12B
   undefined4 getState();  // 0x00708f74
   void markRelativeBlocksForUpdate();  // 0x00708f40
   void setKnot(WCoord);  // 0x00709078

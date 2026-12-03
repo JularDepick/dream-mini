@@ -18,8 +18,9 @@ void physx::Ext::CpuWorkerThread::execute()
 {
 }
 
-void physx::Ext::CpuWorkerThread::giveUpJob()
+int physx::Ext::CpuWorkerThread::giveUpJob()
 {
+  return 0;
 }
 
 // ---- initialize @ 0x0143e4d0 ----
@@ -29,6 +30,7 @@ void physx::Ext::CpuWorkerThread::initialize(physx::Ext::DefaultCpuDispatcher* d
   physx_rt::ptrSlotSet(*thAt<0x10, uint32_t>(this), dispatcher);
 }
 
-void physx::Ext::CpuWorkerThread::tryAcceptJobToLocalQueue(physx::PxBaseTask&, unsigned int)
+int physx::Ext::CpuWorkerThread::tryAcceptJobToLocalQueue(physx::PxBaseTask&, unsigned int)
 {
+  return 0;
 }

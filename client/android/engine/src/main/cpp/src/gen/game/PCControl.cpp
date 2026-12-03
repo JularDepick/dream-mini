@@ -2,6 +2,8 @@
 // class: PCControl
 #include "gen/game/PCControl.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/render/Ogre_Timer.h"
+#include "gen/th_abi.h"
 
 PCControl::PCControl()
 {
@@ -53,8 +55,15 @@ void PCControl::ResetAllInput()
 {
 }
 
-void PCControl::GetDpadValueRaw(float&, float&)
+// ---- GetDpadValueRaw @ 00a40088 ----
+void PCControl::GetDpadValueRaw(float &arg1, float &arg2)
 {
+  // 原库把 GetAxis 返回的 32 位原始值原样写进两个 float 出参.
+  uint32_t raw = static_cast<uint32_t>(GetAxis(0));
+  arg1 = *reinterpret_cast<float *>(&raw);
+  raw = static_cast<uint32_t>(GetAxis(1));
+  arg2 = *reinterpret_cast<float *>(&raw);
+  return;
 }
 
 // ---- GetDpadValue @ 00a3d680
@@ -154,8 +163,12 @@ void PCControl::setBasketBallLockState(bool arg1, float arg2, float arg3)
   return;
 }
 
-void PCControl::setReversalY(int)
+// ---- setReversalY @ 00a3d800 ----
+void PCControl::setReversalY(int arg1)
 {
+  // 原库把 +0xd4 的 Y 轴反转开关写成 1 - (实参 == 0).
+  *thAt<0xd4, unsigned char>(this) = static_cast<unsigned char>(1 - (arg1 == 0));
+  return;
 }
 
 void PCControl::setSensitivity(int)
@@ -188,12 +201,26 @@ void PCControl::tick()
 {
 }
 
+// ---- triggerHeadshotTip @ 00a3d8fc ----
 void PCControl::triggerHeadshotTip()
 {
+  // 原库置 +0x180 的爆头提示标记, 清 +0x194 与 +0x190 的计时, 并把 +0x18c 记成系统刻.
+  *thAt<0x180, unsigned char>(this) = 1;
+  *thAt<0x194, uint32_t>(this) = 0;
+  *thAt<0x18c, int32_t>(this) = Ogre::Timer::getSystemTick();
+  *thAt<0x190, uint32_t>(this) = 0;
+  return;
 }
 
+// ---- triggerNormalshotTip @ 00a3d8d4 ----
 void PCControl::triggerNormalshotTip()
 {
+  // 原库置 +0x181 的普通命中提示标记, 其余与爆头提示同一套计时清零.
+  *thAt<0x181, unsigned char>(this) = 1;
+  *thAt<0x194, uint32_t>(this) = 0;
+  *thAt<0x18c, int32_t>(this) = Ogre::Timer::getSystemTick();
+  *thAt<0x190, uint32_t>(this) = 0;
+  return;
 }
 
 void PCControl::update(float)

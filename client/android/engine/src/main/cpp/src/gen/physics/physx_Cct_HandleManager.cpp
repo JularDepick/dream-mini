@@ -18,8 +18,9 @@ uint physx::Cct::HandleManager::Add(void*)
   return (uint)0;
 }
 
-void physx::Cct::HandleManager::GetObject(unsigned int)
+int physx::Cct::HandleManager::GetObject(unsigned int)
 {
+  return 0;
 }
 
 void physx::Cct::HandleManager::Remove(unsigned int)

@@ -63,6 +63,7 @@ Ogre::BaseObject* Ogre::IndexData::newObject()
 
 // ---- unlock @ 0x00e82f24 ----
 // 反编译: 锁定块指针 *(undefined4 *)(this + 0x24) 非空时, 把该块 +0x0c 的脏标志置 1.
+// ---- unlock_2 @ 0x00e82f24
 void Ogre::IndexData::unlock()
 {
   unsigned char* block = Ogre::RenderSlot::Ptr<unsigned char>(this, 0x24, f0024_ptr);

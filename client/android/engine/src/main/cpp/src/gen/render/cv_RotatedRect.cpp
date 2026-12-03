@@ -6,6 +6,7 @@ cv::RotatedRect::RotatedRect()
 {
 }
 
+// ---- boundingRect @ 0x016a9a68
 int * cv::RotatedRect::boundingRect()
 {
   return 0;

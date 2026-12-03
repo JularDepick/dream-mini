@@ -51,8 +51,9 @@ void Environment::calConvertWeather(int, int&)
 {
 }
 
-void Environment::calculateSkylightSubtracted()
+float Environment::calculateSkylightSubtracted()
 {
+  return 0.0f;
 }
 
 void Environment::createLightning(WCoord&)
@@ -63,12 +64,14 @@ void Environment::createOneLightning(int)
 {
 }
 
-void Environment::getCelestialAngle()
+float Environment::getCelestialAngle()
 {
+  return 0.0f;
 }
 
-void Environment::getDarkStrength()
+float Environment::getDarkStrength()
 {
+  return 0.0f;
 }
 
 undefined4 Environment::getLightningImpactFactor()
@@ -76,12 +79,14 @@ undefined4 Environment::getLightningImpactFactor()
   return (undefined4)0;
 }
 
-void Environment::getRainStrength()
+float Environment::getRainStrength()
 {
+  return 0.0f;
 }
 
-void Environment::getThunderStrength()
+float Environment::getThunderStrength()
 {
+  return 0.0f;
 }
 
 void Environment::getWeatherForecastType(int&, int&)

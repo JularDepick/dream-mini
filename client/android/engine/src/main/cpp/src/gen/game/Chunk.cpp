@@ -123,12 +123,14 @@ undefined4 Chunk::getAirLandBiome(int, int)
   return (undefined4)0;
 }
 
-void Chunk::getBiome(int, int)
+undefined4 * Chunk::getBiome(int, int)
 {
+  return (undefined4 *)0;
 }
 
-void Chunk::getBiomeGen(int, int)
+undefined4 Chunk::getBiomeGen(int, int)
 {
+  return (undefined4)0;
 }
 
 uint16_t *Chunk::getBlock(int, int, int)
@@ -151,8 +153,9 @@ int Chunk::getTopFilledSegment()
   return (int)0;
 }
 
-void Chunk::loadFromBuffer(char const*, unsigned int, unsigned int, World*, bool, int)
+undefined4 Chunk::loadFromBuffer(char const*, unsigned int, unsigned int, World*, bool, int)
 {
+  return (undefined4)0;
 }
 
 void Chunk::markLightDirty(unsigned char, unsigned char, unsigned char, unsigned char)
@@ -230,8 +233,9 @@ void Chunk::savePBBufferUncompress(game::common::PB_ChunkSaveDB*, bool, bool, in
 {
 }
 
-void Chunk::setBlockAll(int, int, int, int, int)
+undefined4 * Chunk::setBlockAll(int, int, int, int, int)
 {
+  return (undefined4 *)0;
 }
 
 int Chunk::setBlockData(int, int, int, int)

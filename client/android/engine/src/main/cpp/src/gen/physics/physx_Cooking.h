@@ -33,7 +33,7 @@ public:
   // ---- non-virtual member functions ----
   int cookConvexMeshInternal(physx::PxConvexMeshDesc const&, physx::ConvexMeshBuilder&, physx::ConvexHullLib*, physx::PxConvexMeshCookingResult::Enum*);  // 0x01192ffc
   int cookTriangleMesh(physx::TriangleMeshBuilder&, physx::PxTriangleMeshDesc const&, physx::PxOutputStream&, physx::PxTriangleMeshCookingResult::Enum*);  // 0x01192e9c
-  void createTriangleMesh(physx::TriangleMeshBuilder&, physx::PxTriangleMeshDesc const&, physx::PxPhysicsInsertionCallback&, physx::PxTriangleMeshCookingResult::Enum*);  // 0x01192f44
+  int createTriangleMesh(physx::TriangleMeshBuilder&, physx::PxTriangleMeshDesc const&, physx::PxPhysicsInsertionCallback&, physx::PxTriangleMeshCookingResult::Enum*);  // 0x01192f44
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x50];
 };

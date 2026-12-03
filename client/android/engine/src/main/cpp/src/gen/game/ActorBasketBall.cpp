@@ -184,8 +184,9 @@ void ActorBasketBall::doPassFollow()
 {
 }
 
-void ActorBasketBall::doPlayerPick(PlayerControl*, int&, float&, float&, WCoord&)
+undefined4 ActorBasketBall::doPlayerPick(PlayerControl*, int&, float&, float&, WCoord&)
 {
+  return (undefined4)0;
 }
 
 void ActorBasketBall::init()

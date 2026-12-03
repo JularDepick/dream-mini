@@ -83,7 +83,7 @@ void WorldFurnace::updateTick()
 {
 }
 
-// ---- dropItems @ 0071fec8 ----
+// ---- dropItems @ 0x0071fec8 ----
 void WorldFurnace::dropItems()
 {
   WorldContainer::dropOneItem((uintptr_t)thAt<0x50>(this));
@@ -97,9 +97,17 @@ undefined4 WorldFurnace::calComparatorInputOverride()
   return (undefined4)0;
 }
 
-undefined4 WorldFurnace::getAttrib(int)
+// ---- getAttrib @ 0x0071ff6c ----
+undefined4 WorldFurnace::getAttrib(int arg1)
 {
-  return (undefined4)0;
+  // 两个分支都只写 UI, 原库此函数不落值.
+  if (arg1 == 0) {
+    getHeatPercent();
+  }
+  else {
+    getMeltTicksPercent();
+  }
+  return 0;
 }
 
 void WorldFurnace::clear()

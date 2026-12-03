@@ -44,6 +44,7 @@ Ogre::Archive::~Archive()
 {
 }
 
+// ---- readObject @ 0x00e9caf0
 int * Ogre::Archive::readObject()
 {
   return 0;
@@ -94,6 +95,7 @@ void Ogre::Archive::writeObject(Ogre::BaseObject*)
 
 // ---- writeResPath @ 0x00e9cd0c ----
 // 原库先写 2 字节长度, 长度非 0 时再写 FixedString 对应的参数块.
+// ---- writeResPath_2 @ 0x00e9cd0c
 void Ogre::Archive::writeResPath(Ogre::FixedString const& path)
 {
   unsigned short length = static_cast<unsigned short>(path.length());

@@ -27,6 +27,7 @@ Ogre::HardwareBufferManager::~HardwareBufferManager()
 // ---- garbageCollect @ 0x01036e70 ----
 // 原库: 用 Timer::getSystemTick 与 +0x10 上次刻度求差, 差值按 500 上限截断,
 // 再把差值累加进 +0x10 与 +0x14 两个计数槽.
+// ---- garbageCollect_2 @ 0x01036e70
 void Ogre::HardwareBufferManager::garbageCollect()
 {
   const int now = Ogre::Timer::getSystemTick();
@@ -39,6 +40,7 @@ void Ogre::HardwareBufferManager::garbageCollect()
   *thAt<0x14, unsigned int>(this) = elapsed + *thAt<0x14, unsigned int>(this);
 }
 
+// ---- getTmpBuffer @ 0x01036da8
 undefined1 * Ogre::HardwareBufferManager::getTmpBuffer(unsigned int)
 {
   return 0;

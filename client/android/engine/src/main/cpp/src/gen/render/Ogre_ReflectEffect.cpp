@@ -65,6 +65,7 @@ void ReflectEffect::prepare(Ogre::SceneRenderer*, unsigned int)
 
 // ---- getEffectWeight @ 00e9a2e8
 // 反汇编即 movs r0,#0 / bx lr(恒返回 0).
+// ---- getEffectWeight_2 @ 0x00e9a2e8
 undefined4 ReflectEffect::getEffectWeight(Ogre::Vector3 const&, float)
 {
   return 0;
@@ -72,6 +73,7 @@ undefined4 ReflectEffect::getEffectWeight(Ogre::Vector3 const&, float)
 
 // ---- onLostDevice @ 00e9a2ec
 // 原库按 +0x2d4 -> +0x2c0 -> +0x2d8 -> +0x2c4 的顺序逐个 release(vt[1]) 并清槽.
+// ---- onLostDevice_2 @ 0x00e9a2ec
 void ReflectEffect::onLostDevice()
 {
   Ogre::RenderTarget* target =
@@ -115,6 +117,7 @@ void ReflectEffect::doRender()
 // ---- queryShaderEnv @ 00e9a3a0
 // 原库把 +0x280 的矩阵整体拷进 ShaderEnvData 的 +0xd4, 再把 +0x2c0 的槽值写进 +0x7c.
 // ShaderEnvData 的 +0xd4 在重建侧尚未具名(见 Ogre_ShaderEnvData.h), 这里按偏移取址.
+// ---- queryShaderEnv_2 @ 0x00e9a3a0
 void ReflectEffect::queryShaderEnv(Ogre::ShaderEnvData& env, Ogre::Matrix4 const&)
 {
   // 原库是 64 字节矩阵整体赋值; ShaderEnvData 的 +0xd4 就是 Matrix4 本体, 按类型赋值.
@@ -125,6 +128,7 @@ void ReflectEffect::queryShaderEnv(Ogre::ShaderEnvData& env, Ogre::Matrix4 const
 // ---- ValidateCreateResult @ 00e9a65c
 // 原库: 目标为空或 isSuccessCreateRenderTarget() 为 0 时返回 1;
 // 否则返回 isSuccessCreateDSBuffer() 取反(按字节截断).
+// ---- ValidateCreateResult_2 @ 0x00e9a65c
 byte ReflectEffect::ValidateCreateResult()
 {
   Ogre::RenderTarget* target =

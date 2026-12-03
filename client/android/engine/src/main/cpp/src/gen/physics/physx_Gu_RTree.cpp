@@ -11,9 +11,17 @@ void physx::Gu::RTree::exportExtraData(physx::PxSerializationContext&)
 {
 }
 
-void physx::Gu::RTree::importExtraData(physx::PxDeserializationContext&)
+// ---- importExtraData @ 0x0155a8d4 ----
+// 同 BV32Tree 的游标推进: 上取整到 128 字节, 再按 +0x50 个结点 * 0x70 字节加长, 起点记到 +0x58.
+void physx::Gu::RTree::importExtraData(physx::PxDeserializationContext& context)
 {
+  unsigned char* base = reinterpret_cast<unsigned char*>(this);
+  unsigned char* cursor = reinterpret_cast<unsigned char*>(&context) + 0x04;
+  const unsigned int start = (*reinterpret_cast<unsigned int*>(cursor) + 0x7fU) & 0xffffff80U;
+  *reinterpret_cast<unsigned int*>(cursor) = *reinterpret_cast<unsigned int*>(base + 0x50) * 0x70u + start;
+  *reinterpret_cast<unsigned int*>(base + 0x58) = start;
 }
+
 
 undefined4 physx::Gu::RTree::load(physx::PxInputStream&, unsigned int, bool)
 {

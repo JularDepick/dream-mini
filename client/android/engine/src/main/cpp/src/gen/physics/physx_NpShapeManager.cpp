@@ -36,8 +36,9 @@ void physx::NpShapeManager::detachAll(_cg_ns_physx_NpScene*, physx::PxRigidActor
 {
 }
 
-void physx::NpShapeManager::detachShape(physx::NpShape&, physx::PxRigidActor&, bool)
+int physx::NpShapeManager::detachShape(physx::NpShape&, physx::PxRigidActor&, bool)
 {
+  return 0;
 }
 
 void physx::NpShapeManager::exportExtraData(physx::PxSerializationContext&)

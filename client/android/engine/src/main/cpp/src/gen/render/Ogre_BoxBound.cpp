@@ -10,6 +10,7 @@
 // 原库: 置 valid=0; 逐顶点按 stride 前进, 首顶点同时写 min/max, 其后各自收缩.
 // 比较的两处极性照抄反编译: 顶点"不小于"min 时写 min, 顶点"不大于"max 时写 max
 // (即 fcmplt(min,v) 取反, 与 libm 的 fminf 语义在 NaN 上不同, 不要换成 fminf).
+// ---- setVertexBuffer_2 @ 0x00e5378c
 void Ogre::BoxBound::setVertexBuffer(float const* vertices, unsigned int stride, unsigned int count)
 {
   valid = false;
@@ -59,6 +60,7 @@ void Ogre::BoxBound::setVertexBuffer(float const* vertices, unsigned int stride,
 // 八个角各做一次行向量变换(x' = ((x*m0 + y*m4) + z*m8) + m12), 折出新的 min/max.
 // 原库 0x00e52e44 处 r0 存进 fp 当返回缓冲, r1=this 当源盒, r2=矩阵,
 // 故返回类型是按值返回的 BoxBound(_ZNK 只给 const 与 Matrix4 const&).
+// ---- transformBy_2 @ 0x00e52e44
 Ogre::BoxBound Ogre::BoxBound::transformBy(Ogre::Matrix4 const& m) const
 {
   const float* const t = reinterpret_cast<float const*>(&m);
@@ -110,6 +112,7 @@ Ogre::BoxBound Ogre::BoxBound::transformBy(Ogre::Matrix4 const& m) const
 // 全读出来再写回, 所以别名安全.
 // 重建侧 Matrix4::transformVec4(0x00e57d58) 目前仍是空体(该类归 matrix 批次),
 // 故这里按 0x00e57d58 的实测次序内联; 该方法落地后可换成 m.transformVec4(v, v).
+// ---- transformProjectBy_2 @ 0x00e53630
 Ogre::BoxBound Ogre::BoxBound::transformProjectBy(Ogre::Matrix4 const& m) const
 {
   const float* const t = reinterpret_cast<float const*>(&m);

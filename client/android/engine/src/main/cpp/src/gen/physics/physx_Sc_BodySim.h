@@ -51,7 +51,7 @@ public:
   void updateContactDistance(float*, float, physx::Bp::BoundsArray&);  // 0x0128aa80
   void updateForces(float, physx::PxsRigidBody**, unsigned int*, unsigned int&, physx::Cm::SpatialVector*, bool, bool);  // 0x0128bf70
   void updateKinematicPose();  // 0x0128bedc
-  void updateWakeCounter(float, float, physx::Cm::SpatialVector const&);  // 0x0128b4a8
+  int updateWakeCounter(float, float, physx::Cm::SpatialVector const&);  // 0x0128b4a8
   void wakeUp();  // 0x0128d0ac
   // ---- fields (按本类函数体的访问点还原, 32 位镜像偏移) ----
   unsigned char _unknown_0000[0x2c];  // +0x00..+0x2b vptr + Sc::ActorSim 基类区 (本批不展开)

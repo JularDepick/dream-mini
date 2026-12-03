@@ -57,6 +57,7 @@ void Ogre::SurfaceData::clearColor(int, int, int, int)
 // ---- clearLSB @ 0x00ef0c38 ----
 // 原库: 只在 +0x08 为 0xc(RGBA8) 且 +0x10 行数非 0 时执行; 逐行取行首字节,
 // 每像素清掉 RGB 的低 4 位并把 A 置 0xff.
+// ---- clearLSB_2 @ 0x00ef0c38
 void Ogre::SurfaceData::clearLSB()
 {
   if (*thAt<0x08, int>(this) != 0xc) {
@@ -100,6 +101,7 @@ void Ogre::SurfaceData::getPixel(void*, unsigned int, unsigned int, unsigned int
 // ---- getRowBits @ 00eef144 ----
 // 返回 (data + row * f001c_rowStride + layer * f0020_layerStride);
 // 原库按 32 位语义计算, 直接以 int 返回.
+// ---- getRowBits_2 @ 0x00eef144
 int Ogre::SurfaceData::getRowBits(unsigned int row, unsigned int layer)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(mData))

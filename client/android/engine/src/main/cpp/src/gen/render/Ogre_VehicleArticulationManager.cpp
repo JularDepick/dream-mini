@@ -88,6 +88,7 @@ void Ogre::VehicleArticulationManager::setFocusVehicleArticulation(Ogre::Vehicle
 
 // ---- shutdown @ 0x00b211ac ----
 // 原库: 先跑基类 shutdown, 再把 +0xf4..+0xf8 的绞接车指针表逐个 free.
+// ---- shutdown_2 @ 0x00b211ac
 void Ogre::VehicleArticulationManager::shutdown()
 {
   Ogre::VehicleManager::shutdown();

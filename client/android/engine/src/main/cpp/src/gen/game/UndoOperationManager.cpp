@@ -19,8 +19,9 @@ void UndoOperationManager::createRolePosOper(int, WCoord, float, WCoord, float)
 {
 }
 
-void UndoOperationManager::createSetBlockOper(WCoord, int, int, int, int)
+int UndoOperationManager::createSetBlockOper(WCoord, int, int, int, int)
 {
+  return (int)0;
 }
 
 // ---- curInxIsVaild @ 00fce928

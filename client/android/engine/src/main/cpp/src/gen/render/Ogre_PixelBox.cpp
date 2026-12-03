@@ -10,6 +10,7 @@ Ogre::PixelBox::PixelBox()
 // ---- getConsecutiveSize @ 0x00e77adc ----
 // 原库: getMemorySize(right-left, bottom-top, back-front, +0x1c 像素格式).
 // 返回字节数被调用方丢弃 (原声明为 void), 这里同样不取值.
+// ---- getConsecutiveSize_2 @ 0x00e77adc
 void Ogre::PixelBox::getConsecutiveSize()
 {
   Ogre::PixelUtil::getMemorySize(f000c_u32 - f0000_u32, f0010_u32 - f0004_u32,
@@ -17,6 +18,7 @@ void Ogre::PixelBox::getConsecutiveSize()
                                  static_cast<Ogre::PixelFormat>(f001c_u32));
 }
 
+// ---- getSubVolume @ 0x00e77afc
 int * Ogre::PixelBox::getSubVolume(_cg_tmpl_Ogre_TBox_int_const)
 {
   return 0;

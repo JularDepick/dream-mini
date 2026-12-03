@@ -352,6 +352,7 @@ GifFileType* CGifDevice::gifFile()
 
 // ---- CalcFrameDurationByIndex @ 010364c0
 // 原库取图形控制扩展块(giflib 功能号 0xf9)第 2/3 字节为延时, 单位 10ms, 下限 50ms.
+// ---- CalcFrameDurationByIndex_2 @ 0x010364c0
 uint CGifDevice::CalcFrameDurationByIndex(int index)
 {
   GifFileType* gif = CGifDeviceGif(this, mGifSlot);
@@ -496,6 +497,7 @@ byte CGifDevice::GetTransparencyAndDisposalMethod(int frameIndex, int& disposalM
 // ---- FillFrame @ 0103669c
 // 目标像素按 gif 逻辑宽度 SWidth 排布: 行首 = SWidth * Top + Left, 逐行前进 SWidth,
 // 行内跳 Width 个像素; 与透明索引相同的像素保留底色.
+// ---- FillFrame_2 @ 0x0103669c
 undefined4 CGifDevice::FillFrame(int frameIndex, CGifPixelBuffer& dst, int transparentColorIndex)
 {
   GifFileType* gif = CGifDeviceGif(this, mGifSlot);

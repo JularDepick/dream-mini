@@ -117,8 +117,9 @@ void Ogre::GameExit(bool)
 {
 }
 
-void Ogre::GameHasTPPay()
+undefined4 Ogre::GameHasTPPay()
 {
+  return (undefined4)0;
 }
 
 void Ogre::GameMoreGame()
@@ -664,8 +665,9 @@ int Ogre::StrCatShaderHex(Ogre::FixedString, Ogre::FixedString, Ogre::FixedStrin
   return (int)0;
 }
 
-void Ogre::Stricmp(char const*, char const*)
+undefined4 Ogre::Stricmp(char const*, char const*)
 {
+  return (undefined4)0;
 }
 
 void Ogre::SumDigestCal(char*, _cg_tmpl_std_vector_Ogre_DigestData_std_allocator_Ogre_DigestData)
@@ -734,8 +736,9 @@ void Ogre::blend2(Ogre::Vector3, Ogre::Vector3, float)
 {
 }
 
-void Ogre::blend3(Ogre::Vector3, Ogre::Vector3, Ogre::Vector3, float)
+Ogre::Vector3 Ogre::blend3(Ogre::Vector3, Ogre::Vector3, Ogre::Vector3, float)
 {
+  return Ogre::Vector3();
 }
 
 void Ogre::calculatePaintColors58H(unsigned char, unsigned char, void *, void *)
@@ -751,8 +754,9 @@ void Ogre::crashlyticsLog(char const*)
 {
 }
 
-void Ogre::createChassisConvexMesh(physx::PxVec3 const*, unsigned int, physx::PxPhysics&, physx::PxCooking&)
+undefined4 Ogre::createChassisConvexMesh(physx::PxVec3 const*, unsigned int, physx::PxPhysics&, physx::PxCooking&)
 {
+  return (undefined4)0;
 }
 
 void Ogre::createChassisTriangleMesh(physx::PxVec3 const*, unsigned int, unsigned int const*, unsigned int, physx::PxPhysics&, physx::PxCooking&)
@@ -764,8 +768,9 @@ undefined4 Ogre::createConvexMesh(physx::PxVec3 const*, unsigned int, physx::PxP
   return (undefined4)0;
 }
 
-void Ogre::createCylinderConvexMesh(float, float, unsigned int, physx::PxPhysics&, physx::PxCooking&)
+undefined4 * Ogre::createCylinderConvexMesh(float, float, unsigned int, physx::PxPhysics&, physx::PxCooking&)
 {
+  return (undefined4 *)0;
 }
 
 int Ogre::createObjectFromResource(Ogre::BaseObject*)
@@ -823,12 +828,14 @@ undefined4 Ogre::fastACos(float)
   return (undefined4)0;
 }
 
-void Ogre::fastCos(float)
+float Ogre::fastCos(float)
 {
+  return 0.0f;
 }
 
-void Ogre::fastSin(float)
+float Ogre::fastSin(float)
 {
+  return 0.0f;
 }
 
 

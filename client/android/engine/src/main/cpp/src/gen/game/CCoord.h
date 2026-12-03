@@ -20,10 +20,10 @@ public:
   void BindToModel(_cg_ns_Ogre_Entity*, char*);  // 0x00f79910
   void BindToModelByAnchorId(_cg_ns_Ogre_Entity*, int);  // 0x00f79834
   void CreateVertex();  // 0x00f78e9c
-  void GetTrans(float, float, COOR_ARROW);  // 0x00f79b6c
-  void GetXTrans(float, float);  // 0x00f7a684
-  void GetYTrans(float, float);  // 0x00f7a690
-  void GetZTrans(float, float);  // 0x00f7a69c
+  undefined4 GetTrans(float, float, COOR_ARROW);  // 0x00f79b6c, 返回槽在 r0
+  float GetXTrans(float, float);  // 0x00f7a684, 返回槽在 r0
+  float GetYTrans(float, float);  // 0x00f7a690, 返回槽在 r0
+  float GetZTrans(float, float);  // 0x00f7a69c, 返回槽在 r0
   void ResetHighLight();  // 0x00f7bc68
   undefined4 SelectArrow(float, float);  // 0x00f7aa20
   void SetCurrType(COORD_TYPE);  // 0x00f7a6a8

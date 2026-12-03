@@ -34,7 +34,7 @@ public:
   void deactivateNode(physx::IG::NodeIndex);  // 0x0139f6ec
   void deactivateNodeInternal(physx::IG::NodeIndex);  // 0x0139f150
   void disconnectEdge(physx::IG::EdgeInstance&, unsigned int, _cg_ns_physx_IG_Node&);  // 0x0139e914
-  void findRoute(physx::IG::NodeIndex, physx::IG::NodeIndex, unsigned int);  // 0x013a1a90
+  int findRoute(physx::IG::NodeIndex, physx::IG::NodeIndex, unsigned int);  // 0x013a1a90
   void insertNewEdges();  // 0x013a2f98
   undefined4 isPathTo(physx::IG::NodeIndex, physx::IG::NodeIndex);  // 0x0139eb44
   uint mergeIslands(unsigned int, unsigned int, physx::IG::NodeIndex, physx::IG::NodeIndex);  // 0x0139f41c
@@ -50,7 +50,7 @@ public:
   void resize(unsigned int, unsigned int, unsigned int);  // 0x013a304c
   void setDynamic(physx::IG::NodeIndex);  // 0x013a4054
   void setKinematic(physx::IG::NodeIndex);  // 0x013a111c
-  void tryFastPath(physx::IG::NodeIndex, physx::IG::NodeIndex, unsigned int);  // 0x013a18a4
+  int tryFastPath(physx::IG::NodeIndex, physx::IG::NodeIndex, unsigned int);  // 0x013a18a4
   void unwindRoute(unsigned int, physx::IG::NodeIndex, unsigned int, unsigned int);  // 0x0139eae0
   void wakeIslands();  // 0x0139fd98
   void wakeIslands2();  // 0x013a047c

@@ -32,14 +32,14 @@ public:
   void createObjectByCurEditModel(ClientPlayer*, WCoord&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x007630a0
   void delCustomBone(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0075a2fc
   void delCustomKeyFrame(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x0075aa90
-  void findFullyCustomModel(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool);  // 0x0075ac3c
-  void genModelTexture(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int&, int, int&, int);  // 0x0075ce7c
+  undefined4 findFullyCustomModel(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool);  // 0x0075ac3c, 返回槽在 r0
+  undefined4 genModelTexture(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int&, int, int&, int);  // 0x0075ce7c, 返回槽在 r0
   void getBoneData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, short&, short&, short&, float&, float&, float&, float&);  // 0x0075a650
   int getCurEditActorBody(bool);  // 0x00759c18
   undefined4 getCurEditFullyCustomModel();  // 0x00759cd0
   void getCustomKeyFrame(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, short&, short&, short&, float&, float&, float&, float&);  // 0x0075a9d4
   uint getDownloadResInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00764964
-  void getEntity(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_std_vector_CustomAvatarModelData_std_allocator_CustomAvatarModelData_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_std_vector_CustomAvatarModelData_std_allocator_CustomAvatarModelData, bool);  // 0x0075c3b8
+  undefined4 getEntity(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_std_vector_CustomAvatarModelData_std_allocator_CustomAvatarModelData_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_std_vector_CustomAvatarModelData_std_allocator_CustomAvatarModelData, bool);  // 0x0075c3b8, 返回槽在 r0
   int * getEntityByResClass(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_std_vector_CustomAvatarModelData_std_allocator_CustomAvatarModelData_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_std_vector_CustomAvatarModelData_std_allocator_CustomAvatarModelData, bool);  // 0x0075c188
   int getFreeId(int);  // 0x0075ab90
   undefined4 getFullyCustomModelByIndex(int, int);  // 0x00759bc4

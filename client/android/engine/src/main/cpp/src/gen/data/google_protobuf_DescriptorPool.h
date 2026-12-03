@@ -16,10 +16,10 @@ void ClearUnusedImportTrackFiles();  // 0x0164348c
 void FindAllExtensions(_cg_ns_google_protobuf_Descriptor*, _cg_tmpl_std_vector_google_protobuf_FieldDescriptor_const_std_allocator_google_protobuf_FieldDescriptor_const);  // 0x0164ba6c
 undefined8 FindEnumTypeByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0164a488
 undefined8 FindEnumValueByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0164a4a4
-void FindExtensionByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0164a446
+undefined4 * FindExtensionByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0164a446, 返回槽在 r0
 int FindExtensionByNumber(_cg_ns_google_protobuf_Descriptor*, int);  // 0x0164b9f0
 void FindFieldByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0164a420
-void FindFileByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0164a234
+undefined4 * FindFileByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0164a234, 返回槽在 r0
 int FindFileContainingSymbol(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0164a30a
 undefined8 FindMessageTypeByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0164a404
 undefined8 FindMethodByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0164a4dc

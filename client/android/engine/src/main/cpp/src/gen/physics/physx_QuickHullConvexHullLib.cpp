@@ -27,8 +27,9 @@ void physx::QuickHullConvexHullLib::createEdgeList(unsigned int, unsigned char c
 {
 }
 
-void physx::QuickHullConvexHullLib::cleanupForSimplex(physx::PxVec3*, unsigned int, local::QuickHullVertex*, local::QuickHullVertex*, float&, float&)
+int physx::QuickHullConvexHullLib::cleanupForSimplex(physx::PxVec3*, unsigned int, local::QuickHullVertex*, local::QuickHullVertex*, float&, float&)
 {
+  return (int)0;
 }
 
 undefined4 physx::QuickHullConvexHullLib::expandHull()

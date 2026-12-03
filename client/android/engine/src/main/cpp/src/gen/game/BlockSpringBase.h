@@ -28,7 +28,7 @@ public:
   virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   virtual void getProtoBlockGeomID(int*, int*);  // vt[81]
   // ---- non-virtual member functions ----
-  void isIndirectlyPowered(World*, WCoord const&, int);  // 0x006e92d4
+  undefined4 isIndirectlyPowered(World*, WCoord const&, int);  // 0x006e92d4, 返回槽在 r0
   int * newObject();  // 0x006c3168
   void pushActors(World*, WCoord const&, int, int);  // 0x006e82a8
   void pushActorsOfVehicle(World*, WCoord const&, Ogre::Vector3 const&, int);  // 0x006e8708

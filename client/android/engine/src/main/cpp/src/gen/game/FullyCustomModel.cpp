@@ -159,12 +159,14 @@ void FullyCustomModel::moveMapAvatarModelToRes(long long, FullyCustomBoneData*, 
 {
 }
 
-void FullyCustomModel::moveResAvatarModelToMap(long long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, FullyCustomBoneData*, bool, int)
+undefined4 FullyCustomModel::moveResAvatarModelToMap(long long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, FullyCustomBoneData*, bool, int)
 {
+  return (undefined4)0;
 }
 
-void FullyCustomModel::moveSubModelRes(int, long long, FullyCustomBoneData*, bool)
+undefined4 FullyCustomModel::moveSubModelRes(int, long long, FullyCustomBoneData*, bool)
 {
+  return (undefined4)0;
 }
 
 void FullyCustomModel::oneBoneDataConvertToMotion(FullyCustomBoneData*, _cg_tmpl_std_map_int_CustomMotion_std_less_int_std_allocator_std_pair_int_const_CustomMotion, int, int&)

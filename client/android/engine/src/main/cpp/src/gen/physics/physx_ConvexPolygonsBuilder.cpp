@@ -18,8 +18,9 @@ physx::ConvexPolygonsBuilder::~ConvexPolygonsBuilder()
 {
 }
 
-void physx::ConvexPolygonsBuilder::computeHullPolygons(unsigned int const&, physx::PxVec3 const*, unsigned int const&, unsigned int const*)
+int physx::ConvexPolygonsBuilder::computeHullPolygons(unsigned int const&, physx::PxVec3 const*, unsigned int const&, unsigned int const*)
 {
+  return 0;
 }
 
 undefined4 physx::ConvexPolygonsBuilder::createPolygonData()

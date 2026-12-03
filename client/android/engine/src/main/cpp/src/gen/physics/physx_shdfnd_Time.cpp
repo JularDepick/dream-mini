@@ -15,8 +15,9 @@ void physx::shdfnd::Time::getCounterFrequency()
 {
 }
 
-void physx::shdfnd::Time::getCurrentCounterValue()
+int physx::shdfnd::Time::getCurrentCounterValue()
 {
+  return (int)0;
 }
 
 void physx::shdfnd::Time::getElapsedSeconds()

@@ -14,7 +14,7 @@ public:
   ~ClientCSOWorld();
   // ---- non-virtual member functions ----
   void ContinueDownloadMap(MapInfoHttp const&);  // 0x00a23c7c
-  void DetermineDownloadDest(MapInfoHttp const&, bool);  // 0x00a21048
+  undefined4 DetermineDownloadDest(MapInfoHttp const&, bool);  // 0x00a21048, 返回槽在 r0
   longlong DownloadMap(MapInfoHttp const&, bool, bool);  // 0x00a237ec
   void PauseDownloadMap(MapInfoHttp const&);  // 0x00a24de0
   void addDownloadServer(char const*);  // 0x00a1f7ac
@@ -45,7 +45,7 @@ public:
   void isQQMap(long long);  // 0x00a20b64
   void loadWorldBackupInfos(long long);  // 0x00a26fe8
   void notifyServerDownloadFinish(long long);  // 0x00a21354
-  void onGameEvent(GameEvent*);  // 0x00a2b28c
+  undefined4 onGameEvent(GameEvent*);  // 0x00a2b28c, 返回槽在 r0
   uint onSyncMyWorldFromServer(MapInfoHttp const&);  // 0x00a23d84
   void onSyncMyWorldFromServerFinish();  // 0x00a214b0
   undefined4 onSyncOtherUserWorldInfoFromServer(long long, int, int, int);  // 0x00a213f0

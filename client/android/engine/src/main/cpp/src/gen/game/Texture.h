@@ -38,7 +38,7 @@ public:
   void FixedNineSquareUVOffset(int, int);  // 0x00f430dc
   void FixedUVOffset(TextureUV&, int, int);  // 0x00f430c8
   undefined4 GetAngle();  // 0x00f3efc0
-  void GetBlendAlpha();  // 0x00f3f114
+  float GetBlendAlpha();  // 0x00f3f114, 返回槽在 r0
   undefined4 GetTextureHuires();  // 0x00f3ec2c
   uint IsGray();  // 0x00f3ec64
   void MirrorHorizontally();  // 0x00f3ed0c

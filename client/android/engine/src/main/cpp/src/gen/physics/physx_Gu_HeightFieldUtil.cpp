@@ -10,8 +10,9 @@ void physx::Gu::HeightFieldUtil::computeLocalBounds(physx::PxBounds3&)
 {
 }
 
-void physx::Gu::HeightFieldUtil::findClosestPointOnEdge(unsigned int, unsigned int, unsigned int, unsigned int, physx::PxVec3 const&, physx::PxVec3&)
+int physx::Gu::HeightFieldUtil::findClosestPointOnEdge(unsigned int, unsigned int, unsigned int, unsigned int, physx::PxVec3 const&, physx::PxVec3&)
 {
+  return (int)0;
 }
 
 int physx::Gu::HeightFieldUtil::findClosestPointsOnCell(unsigned int, unsigned int, physx::PxVec3, physx::PxVec3*, unsigned int*, bool, bool, bool)

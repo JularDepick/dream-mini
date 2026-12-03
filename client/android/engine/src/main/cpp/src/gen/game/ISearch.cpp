@@ -37,8 +37,9 @@ bool ISearch::stopCriterion()
   return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x64))) == 0);
 }
 
-void ISearch::MoveCost(int, int, int, int, int, int, ASEnvironmentOptions const&)
+undefined4 ISearch::MoveCost(int, int, int, int, int, int, ASEnvironmentOptions const&)
 {
+  return (undefined4)0;
 }
 
 void ISearch::deleteMin(Node, int)

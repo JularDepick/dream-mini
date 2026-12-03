@@ -146,8 +146,9 @@ uint HomeLandMgr::canRecover(WCoord const&, int, bool)
   return (uint)0;
 }
 
-void HomeLandMgr::checkEditBlock(World*, WCoord const&)
+undefined4 HomeLandMgr::checkEditBlock(World*, WCoord const&)
 {
+  return (undefined4)0;
 }
 
 void HomeLandMgr::clearSummonPet()
@@ -204,8 +205,9 @@ int HomeLandMgr::getHomeLandLivingData(_cg_tmpl_std_basic_string_char_std_char_t
   return (int)0;
 }
 
-void HomeLandMgr::getHomeLandLivingProgressData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int&, int&)
+undefined4 HomeLandMgr::getHomeLandLivingProgressData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int&, int&)
 {
+  return (undefined4)0;
 }
 
 void HomeLandMgr::getHomeRegionConfig(int, int, _cg_tmpl_std_vector_int_std_allocator_int)
@@ -252,8 +254,9 @@ undefined4 HomeLandMgr::getTypeWithPos(int, int)
   return (undefined4)0;
 }
 
-void HomeLandMgr::initFarm()
+undefined4 HomeLandMgr::initFarm()
 {
+  return (undefined4)0;
 }
 
 void HomeLandMgr::initFarmlandUnlockSign(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

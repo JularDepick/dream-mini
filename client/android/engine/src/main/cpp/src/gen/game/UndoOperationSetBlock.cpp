@@ -2,6 +2,8 @@
 // class: UndoOperationSetBlock
 #include "gen/game/UndoOperationSetBlock.h"
 #include "gen/game/WCoord.h"
+#include "gen/th_abi.h"
+#include "gen/game/WCoord.h"
 
 UndoOperationSetBlock::UndoOperationSetBlock()
 {
@@ -34,12 +36,28 @@ bool UndoOperationSetBlock::isInViewer(_cg_ns_UndoOperationSetBlock_SData&)
   return (bool)0;
 }
 
-void UndoOperationSetBlock::saveChangeStatus(WCoord, int, int)
+// ---- saveChangeStatus @ 00fce660 ----
+void UndoOperationSetBlock::saveChangeStatus(WCoord pos, int arg2, int arg3)
 {
+  saveOrignalStatus(pos, arg2, arg3, true);
+    return;
 }
 
-void UndoOperationSetBlock::saveOrignalStatus(WCoord, int, int, bool)
+// ---- saveOrignalStatus @ 00fce630 ----
+void UndoOperationSetBlock::saveOrignalStatus(WCoord arg1, int arg2, int arg3, bool arg4)
 {
+  // 原库按"改前/改后"两套槽位 (+0x04 或 +0x18) 记一份 5 字快照: 坐标三轴加旧/新方块号.
+  char *slot = reinterpret_cast<char *>(this) + thOffset<0x4>();
+  if (arg4) {
+    slot = reinterpret_cast<char *>(this) + thOffset<0x18>();
+  }
+  int32_t *fields = reinterpret_cast<int32_t *>(slot);
+  fields[0] = arg1.x;
+  fields[1] = arg1.y;
+  fields[2] = arg1.z;
+  fields[3] = arg2;
+  fields[4] = arg3;
+  return;
 }
 
 void UndoOperationSetBlock::undoredo(bool, bool, Chunk*)

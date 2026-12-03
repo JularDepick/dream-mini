@@ -2,6 +2,8 @@
 // class: UndoOperationRolePosition
 #include "gen/game/UndoOperationRolePosition.h"
 #include "gen/game/WCoord.h"
+#include "gen/th_abi.h"
+#include "gen/game/WCoord.h"
 
 UndoOperationRolePosition::UndoOperationRolePosition()
 {
@@ -33,8 +35,21 @@ void UndoOperationRolePosition::saveChangeStatus(int, WCoord, float)
 {
 }
 
-void UndoOperationRolePosition::saveOrignalStatus(int, WCoord, float, bool)
+// ---- saveOrignalStatus @ 00fce084 ----
+void UndoOperationRolePosition::saveOrignalStatus(int arg1, WCoord arg2, float arg3, bool arg4)
 {
+  // 原库按"改前/改后"两套槽位 (+0x04 或 +0x18) 记一份 5 字快照: 角色号, 朝向, 坐标三轴.
+  char *slot = reinterpret_cast<char *>(this) + thOffset<0x4>();
+  if (arg4) {
+    slot = reinterpret_cast<char *>(this) + thOffset<0x18>();
+  }
+  int32_t *fields = reinterpret_cast<int32_t *>(slot);
+  fields[0] = arg1;
+  fields[1] = *reinterpret_cast<int32_t *>(&arg3);
+  fields[2] = arg2.x;
+  fields[3] = arg2.y;
+  fields[4] = arg2.z;
+  return;
 }
 
 void UndoOperationRolePosition::undoredo(bool)

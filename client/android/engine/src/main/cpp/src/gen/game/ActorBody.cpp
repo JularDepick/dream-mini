@@ -12,6 +12,7 @@
 
 typedef uintptr_t (*ui01_Fn)(...);
 #include "gen/render/Ogre_ColourValue.h"
+#include "gen/th_abi.h"
 
 ActorBody::ActorBody()
 {
@@ -319,7 +320,7 @@ undefined4 ActorBody::hasWeaponAnimPlaying(int)
 }
 
 // ---- hideAvatarPartModel @ 0x00cd839c ----
-void ActorBody::hideAvatarPartModel(int arg1)
+undefined4 ActorBody::hideAvatarPartModel(int arg1)
 {
   uintptr_t uVar1 = rbGetPtrSlot(f0048_ptr);
 
@@ -327,7 +328,7 @@ void ActorBody::hideAvatarPartModel(int arg1)
   {
     reinterpret_cast<Ogre::Model *>(uVar1)->ShowAvatar((int)arg1, false);
   }
-  return;
+  return (undefined4)0;
 }
 
 void ActorBody::hideSpecailTryShapeAnim()
@@ -636,8 +637,16 @@ void ActorBody::setActTrigger(int)
 {
 }
 
+// ---- setBodyAmbient @ 0x00cd4a2c ----
 void ActorBody::setBodyAmbient()
 {
+  uintptr_t model = (uintptr_t)f0048_ptr;
+  if (model != 0) {
+    *(float *)(model + 0x218) = 0.1f;
+    *(float *)(model + 0x21c) = 0.1f;
+    *(float *)(model + 0x220) = 0.1f;
+    *(float *)(model + 0x224) = 0.1f;
+  }
 }
 
 undefined4 ActorBody::setBodyColor(unsigned int, bool)
@@ -763,8 +772,10 @@ void ActorBody::setNeedUpdateAnim(bool arg1)
   return;
 }
 
-void ActorBody::setNeedUpdateSkin(bool)
+// ---- setNeedUpdateSkin @ 0x00cdabe8 ----
+void ActorBody::setNeedUpdateSkin(bool need)
 {
+  *thAt<0x319, uint8_t>(this) = (uint8_t)need;
 }
 
 void ActorBody::setPosition(Ogre::WorldPos const&)

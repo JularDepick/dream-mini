@@ -34,6 +34,7 @@ google::protobuf::Descriptor const *google::protobuf::Message::GetDescriptor() c
 
 // ---- Clear @ 0x01663d56 (2 字节)
 // 原库体: 尾调 internal::ReflectionOps::Clear(this).
+// ---- Clear @ 0x01663d56
 void google::protobuf::Message::Clear()
 {
   google::protobuf::internal::ReflectionOps::Clear(this);
@@ -42,6 +43,7 @@ void google::protobuf::Message::Clear()
 // ---- IsInitialized @ 0x01663d5e (2 字节)
 // 原库体: 尾调 internal::ReflectionOps::IsInitialized(*this).
 // 原库回传 bool; 本骨架声明仍是 void (bool 返回未还原, 见 REPORT 第 3 处结构问题).
+// ---- IsInitialized @ 0x01663d5e
 void google::protobuf::Message::IsInitialized() const
 {
   google::protobuf::internal::ReflectionOps::IsInitialized(*this);
@@ -49,6 +51,7 @@ void google::protobuf::Message::IsInitialized() const
 
 // ---- DiscardUnknownFields @ 0x01663d66 (2 字节)
 // 原库体: 尾调 internal::ReflectionOps::DiscardUnknownFields(this).
+// ---- DiscardUnknownFields @ 0x01663d66
 void google::protobuf::Message::DiscardUnknownFields()
 {
   google::protobuf::internal::ReflectionOps::DiscardUnknownFields(this);
@@ -72,6 +75,7 @@ void google::protobuf::Message::SerializeWithCachedSizes(google::protobuf::io::C
 // ---- ByteSize @ 0x01663d94 (20 字节)
 // 原库体: size = WireFormat::ByteSize(*this); this->SetCachedSize(size); 回传 size.
 // 原库回传 int; 本骨架声明仍是 void (窄返回未还原).
+// ---- ByteSize @ 0x01663d94
 int google::protobuf::Message::ByteSize() const
 {
   const int size = google::protobuf::internal::WireFormat::ByteSize(*this);
@@ -91,6 +95,7 @@ void google::protobuf::Message::CheckTypeAndMergeFrom(google::protobuf::MessageL
 // ---- SpaceUsed @ 0x01663cb8 (14 字节)
 // 原库体: reflection = this->GetReflection(); 再调 reflection 的 vt[4] (SpaceUsed(*this)).
 // 原库回传 int; 本骨架声明仍是 void (窄返回未还原).
+// ---- SpaceUsed @ 0x01663cb8
 void google::protobuf::Message::SpaceUsed() const
 {
   GetReflection()->SpaceUsed(*this);

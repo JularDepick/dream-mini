@@ -14,8 +14,9 @@ physx::Gu::EdgeListBuilder::~EdgeListBuilder()
 {
 }
 
-void physx::Gu::EdgeListBuilder::computeActiveEdges(unsigned int, unsigned int const*, unsigned short const*, physx::PxVec3 const*, float)
+int physx::Gu::EdgeListBuilder::computeActiveEdges(unsigned int, unsigned int const*, unsigned short const*, physx::PxVec3 const*, float)
 {
+  return (int)0;
 }
 
 int physx::Gu::EdgeListBuilder::createEdgesToFaces(unsigned int, unsigned int const*, unsigned short const*)
@@ -23,8 +24,9 @@ int physx::Gu::EdgeListBuilder::createEdgesToFaces(unsigned int, unsigned int co
   return (int)0;
 }
 
-void physx::Gu::EdgeListBuilder::createFacesToEdges(unsigned int, unsigned int const*, unsigned short const*)
+int physx::Gu::EdgeListBuilder::createFacesToEdges(unsigned int, unsigned int const*, unsigned short const*)
 {
+  return (int)0;
 }
 
 char physx::Gu::EdgeListBuilder::init(physx::Gu::EDGELISTCREATE const&)

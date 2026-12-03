@@ -994,7 +994,7 @@ void FontString::GetTextExtentFitInWidth(char const* p1, int n2, bool b3, int n4
 }
 
 // ---- GetTextExtentHeight @ 00f0cc04
-void FontString::GetTextExtentHeight(char const* p1)
+undefined4 FontString::GetTextExtentHeight(char const* p1)
 {
   uintptr_t __b_p1 = (uintptr_t)p1;
   int iVar1;
@@ -1006,11 +1006,11 @@ void FontString::GetTextExtentHeight(char const* p1)
             ((int *)**(uint32_t **)(iRam00f0cc4c + 0xf0cc26),*(uint32_t *)(iVar1 + 0x14),__b_p1
              ,auStack_18,auStack_14,(*(uint32_t *)((char *)this + 0xa2)));
   stub_FloatToInt(auStack_14[0]);
-  return;
+  return (undefined4)0;
 }
 
 // ---- GetTextExtentWidth @ 00f0cbb8
-void FontString::GetTextExtentWidth(char const* p1)
+undefined4 FontString::GetTextExtentWidth(char const* p1)
 {
   uintptr_t __b_p1 = (uintptr_t)p1;
   int iVar1;
@@ -1022,7 +1022,7 @@ void FontString::GetTextExtentWidth(char const* p1)
             ((int *)**(uint32_t **)(iRam00f0cc00 + 0xf0cbda),*(uint32_t *)(iVar1 + 0x14),__b_p1
              ,&uStack_18,auStack_14,(*(uint32_t *)((char *)this + 0xa2)));
   stub_FloatToInt(uStack_18);
-  return;
+  return (undefined4)0;
 }
 
 // ---- SetAngle @ 00f0d5b8

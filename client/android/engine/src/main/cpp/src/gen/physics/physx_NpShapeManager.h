@@ -21,7 +21,7 @@ public:
   void attachShape(physx::NpShape&, physx::PxRigidActor&);  // 0x011de1dc
   void clearShapesOnRelease(physx::Scb::Scene&, physx::PxRigidActor&);  // 0x011dd660
   void detachAll(_cg_ns_physx_NpScene*, physx::PxRigidActor const&);  // 0x011dd888
-  void detachShape(physx::NpShape&, physx::PxRigidActor&, bool);  // 0x011de95c
+  int detachShape(physx::NpShape&, physx::PxRigidActor&, bool);  // 0x011de95c
   void exportExtraData(physx::PxSerializationContext&);  // 0x011dcfc4
   undefined4 findSceneQueryData(physx::NpShape const&);  // 0x011dd9b8
   void findSceneQueryData(physx::NpShape const&, unsigned int&);  // 0x011dd9dc

@@ -64,7 +64,7 @@ public:
   void DrawRectMemoryGuard();  // 0x00efa3e8
   void DrawUIElement(Ogre::PrimitiveType, Ogre::VertexBuffer*, unsigned int, Ogre::BlendModeType, Ogre::Texture*, int);  // 0x00efac60
   void DrawUIElementFairy(Ogre::PrimitiveType, Ogre::VertexBuffer*, unsigned int, Ogre::IndexBuffer*, unsigned int, Ogre::BlendModeType, Ogre::Texture*, Ogre::Matrix4&, int);  // 0x00ef9b84
-  void FindSamenessFont(int, int, char const*, unsigned int);  // 0x00ef99e0
+  int FindSamenessFont(int, int, char const*, unsigned int);  // 0x00ef99e0
   int * GetTextureRes(char const*);  // 0x00ef9d78
   void GetTextureSize(void*, int&, int&);  // 0x00ef9d6c
   undefined4 IsBadHandle(void*);  // 0x00efaa60

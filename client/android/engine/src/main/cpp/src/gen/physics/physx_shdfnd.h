@@ -14,10 +14,10 @@ void TlsGet(unsigned int);  // 0x016338b4
 void TlsGetValue(unsigned int);  // 0x016338b8
 bool TlsSet(unsigned int, void*);  // 0x016338bc
 bool TlsSetValue(unsigned int, unsigned int);  // 0x016338d0
-void atomicAdd(int volatile*, int);  // 0x016324d8
-void atomicCompareExchange(int volatile*, int, int);  // 0x016324a0
+int atomicAdd(int volatile*, int);  // 0x016324d8
+int atomicCompareExchange(int volatile*, int, int);  // 0x016324a0
 void atomicCompareExchangePointer(void volatile**, void*, void*);  // 0x01632488
-void atomicDecrement(int volatile*);  // 0x016324c8
+int atomicDecrement(int volatile*);  // 0x016324c8
 void atomicExchange(int volatile*, int);  // 0x01632520
 void atomicIncrement(int volatile*);  // 0x016324b8
 int atomicMax(int volatile*, int);  // 0x016324e4

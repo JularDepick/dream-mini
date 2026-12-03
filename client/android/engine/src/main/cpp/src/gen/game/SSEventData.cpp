@@ -18,8 +18,9 @@ void SSEventData::EventTrigger(char const*, ObserverEvent const*)
 {
 }
 
-void SSEventData::IsActive()
+undefined4 SSEventData::IsActive()
 {
+  return (undefined4)0;
 }
 
 void SSEventData::OnActor(char const*, ObserverEvent const*)
@@ -38,8 +39,19 @@ void SSEventData::OnCraftItem(char const*, ObserverEvent const*)
 {
 }
 
-void SSEventData::OnEvent(char const*, ObserverEvent const*)
+// ---- OnEvent @ 00f8dc30 ----
+void SSEventData::OnEvent(char const *arg1, ObserverEvent const *arg2)
 {
+  // 原库把同一对实参按事件类别转发给 8 个分类处理入口.
+  OnBlock(arg1, arg2);
+  OnActor(arg1, arg2);
+  OnItem(arg1, arg2);
+  OnBuffer(arg1, arg2);
+  OnFurnace(arg1, arg2);
+  OnCraftItem(arg1, arg2);
+  OnPlot(arg1, arg2);
+  EventTrigger(arg1, arg2);
+  return;
 }
 
 void SSEventData::OnFurnace(char const*, ObserverEvent const*)

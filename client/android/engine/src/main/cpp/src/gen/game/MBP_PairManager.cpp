@@ -2,8 +2,15 @@
 // class: MBP_PairManager
 #include "gen/game/MBP_PairManager.h"
 
+// ---- MBP_PairManager @ 01315534 ----
 MBP_PairManager::MBP_PairManager()
 {
+  // 原库先跑基类 Bp::PairManagerData 的构造, 再把 +0x1c..+0x24 三个槽位清零.
+  char *base = reinterpret_cast<char *>(this);
+  *reinterpret_cast<uint32_t *>(base + 0x1c) = 0;
+  *reinterpret_cast<uint32_t *>(base + 0x20) = 0;
+  *reinterpret_cast<uint32_t *>(base + 0x24) = 0;
+  return;
 }
 
 MBP_PairManager::~MBP_PairManager()

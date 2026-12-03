@@ -27,9 +27,9 @@ public:
   bool SaveUIToXml(char const*, bool);  // 0x00f510fc
   int getTOCList(char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00f4f148
   undefined4 getTextureHuires(char const*);  // 0x00f50468
-  void loadTextureTile(Ogre::XMLNode, int&, int&, _cg_tmpl_Ogre_TRect_int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00f50d90
+  undefined4 loadTextureTile(Ogre::XMLNode, int&, int&, _cg_tmpl_Ogre_TRect_int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00f50d90, 返回槽在 r0
   void loadTextureTile(char const*, char const*, _cg_tmpl_Ogre_TRect_int);  // 0x00f50f50
-  void loadTextureTile(char const*, char const*, int&, int&, _cg_tmpl_Ogre_TRect_int);  // 0x00f50fec
+  undefined4 loadTextureTile(char const*, char const*, int&, int&, _cg_tmpl_Ogre_TRect_int);  // 0x00f50fec, 返回槽在 r0
   int parseLuaFileInXml(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00f4f5b4
   int parseSingleTOCFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00f4f9e4
   int parseUIInXml(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00f4ed74

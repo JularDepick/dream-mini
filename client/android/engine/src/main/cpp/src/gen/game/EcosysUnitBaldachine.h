@@ -20,10 +20,10 @@ public:
   uint canAddBaldachine(ChunkRandGen*);  // 0x00e0ca28
   uint canAddGodStaue(ChunkRandGen&, int, int);  // 0x00e0ca68
   void fillBaldachineUpAir(WorldProxy*, WCoord const&);  // 0x00e0c6dc
-  void findAddPos(WorldProxy*, int, int, WCoord&);  // 0x00e0c99c
+  undefined4 findAddPos(WorldProxy*, int, int, WCoord&);  // 0x00e0c99c, 返回槽在 r0
   uint findAllVertexLoadedPos(WorldProxy*, int, int, WCoord&);  // 0x00e0c884
-  void getAverageY(WorldProxy*, int, int, bool&);  // 0x00e0c79c
-  void getDim();  // 0x00e0c620
+  undefined4 getAverageY(WorldProxy*, int, int, bool&);  // 0x00e0c79c, 返回槽在 r0
+  WCoord getDim();  // 0x00e0c620, sret 12B
   bool isSuitDistance(int, int);  // 0x00e0cd88
   void setBaldachine(WorldProxy*, ChunkRandGen&, WCoord const&, bool&);  // 0x00e0caa0
   void setBaldachineFoundation(WorldProxy*, WCoord const&);  // 0x00e0c63c

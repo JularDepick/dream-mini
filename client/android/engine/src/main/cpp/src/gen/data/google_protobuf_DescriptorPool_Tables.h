@@ -24,7 +24,7 @@ public:
   undefined8 AllocateFileTables();  // 0x01646a94
   undefined8 AllocateString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01646754
   void ClearLastCheckpoint();  // 0x01640e70
-  void FindFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01640ea0
+  undefined4 FindFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01640ea0, 返回槽在 r0
   void RollbackToLastCheckpoint();  // 0x0164873c
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[84];

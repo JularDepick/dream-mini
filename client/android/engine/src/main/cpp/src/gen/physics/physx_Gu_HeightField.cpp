@@ -179,8 +179,9 @@ int * physx::Gu::HeightField::createObject(unsigned char*&, physx::PxDeserializa
   return 0;
 }
 
-void physx::Gu::HeightField::getHeightInternal2(unsigned int, float, float)
+float physx::Gu::HeightField::getHeightInternal2(unsigned int, float, float)
 {
+  return 0.0f;
 }
 
 // ---- importExtraData @ 0x0151997c ----

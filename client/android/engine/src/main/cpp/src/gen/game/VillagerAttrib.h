@@ -23,7 +23,7 @@ public:
   // ---- non-virtual member functions ----
   void addExtremisVal(short);  // 0x00cc2bb8
   void addHugger(short);  // 0x00cc2a60
-  void getExtremisStage();  // 0x00cc2a74
+  int getExtremisStage();  // 0x00cc2a74
   void onChangeExtremisState(bool, int);  // 0x00cc2aa8
   void setExtremisVal(short);  // 0x00cc2c40
   void setHugger(short);  // 0x00cc2a6c

@@ -17,9 +17,9 @@ public:
   bool canAddTeam(int);  // 0x0079f66c
   void fitWithOldRules(GameMakerManager*);  // 0x007a76d0
   int getCurEnableTeams(bool);  // 0x0079ede0
-  void getCustomFuncState(int, int);  // 0x0079ecac
+  undefined4 getCustomFuncState(int, int);  // 0x0079ecac, 返回槽在 r0
   undefined4 getEnabledTeamIdByIndex(int);  // 0x0079ef90
-  void getEnabledTeamsNum();  // 0x0079ef20
+  undefined4 getEnabledTeamsNum();  // 0x0079ef20, 返回槽在 r0
   char getIndexByTeamId(int);  // 0x0079f02c
   undefined4 getLevelExp(int);  // 0x0079f994
   undefined4 getLevelModelAttr(LEVEL_MODE_ATTR_TYPE);  // 0x0079f980
@@ -27,13 +27,13 @@ public:
   void getMaxLevel();  // 0x0079f9b4
   bool getNeedShowIntroFrame();  // 0x0079f530
   bool getNeedShowSelTeamFrame();  // 0x0079f560
-  void getPermitStatesValue(int);  // 0x0079ed18
+  undefined4 getPermitStatesValue(int);  // 0x0079ed18, 返回槽在 r0
   bool getPlayerAttrState(int);  // 0x0079f9c0
-  void getPlayerBaseAttr(PRIME_ATTR_TYPE, int);  // 0x0079e4fc
-  void getPlayerBaseItem(int, int);  // 0x007a2d8c
+  float getPlayerBaseAttr(PRIME_ATTR_TYPE, int);  // 0x0079e4fc, 返回槽在 r0
+  undefined4 getPlayerBaseItem(int, int);  // 0x007a2d8c, 返回槽在 r0
   undefined4 getPlayerBaseModelData(int, bool);  // 0x0079e5d4
-  void getPlayerBaseModelID(int);  // 0x0079e578
-  void getPlayerBaseModelScale(int);  // 0x0079e608
+  undefined4 getPlayerBaseModelID(int);  // 0x0079e578, 返回槽在 r0
+  undefined4 getPlayerBaseModelScale(int);  // 0x0079e608, 返回槽在 r0
   uint getPlayerPermit(int, int);  // 0x0079eb10
   void getRandomTeam();  // 0x0079f710
   undefined4 getTeamAssignMode();  // 0x0079edd0

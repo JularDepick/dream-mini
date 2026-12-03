@@ -57,8 +57,9 @@ int * MiniCodeUtils::getJsCurTime()
   return 0;
 }
 
-void MiniCodeUtils::getJsonArrVal(jsonxx::Array, int)
+undefined4 MiniCodeUtils::getJsonArrVal(jsonxx::Array, int)
 {
+  return (undefined4)0;
 }
 
 int MiniCodeUtils::getRandomInt(unsigned int, unsigned int)

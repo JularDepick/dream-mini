@@ -23,17 +23,17 @@ public:
   void ConsumeLineComment(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0166c344
   undefined8 ConsumeNumber(bool, bool);  // 0x0166c158
   undefined8 ConsumeString(char);  // 0x0166bf94
-  void IsIdentifier(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0166cbe4
+  undefined4 IsIdentifier(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0166cbe4, 返回槽在 r0
   undefined4 Next();  // 0x0166c534
   void NextChar();  // 0x0166be54
   void NextWithComments(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0166cca0
   undefined8 ParseFloat(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0166c854
-  void ParseInteger(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, unsigned long long, unsigned long long*);  // 0x0166c760
+  undefined4 ParseInteger(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, unsigned long long, unsigned long long*);  // 0x0166c760, 返回槽在 r0
   void ParseStringAppend(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0166c900
   void Refresh();  // 0x0166bdec
   void StopRecording();  // 0x0166bf58
   bool TryConsume(char);  // 0x0166bf7c
-  void TryConsumeCommentStart();  // 0x0166c4c4
+  undefined4 TryConsumeCommentStart();  // 0x0166c4c4, 返回槽在 r0
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[1];
   // f0001_unknown: width unknown (guess)

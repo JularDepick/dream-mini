@@ -37,7 +37,7 @@ public:
   void setDownloadOrder(bool);  // 0x00ebf7d4
   void setDownloadStop(bool);  // 0x00ebf7e0
   void setRequestFront(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00ebfaec
-  void startAntLoad(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, unsigned short, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, unsigned char, int);  // 0x00ebfd4c
+  int startAntLoad(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, unsigned short, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, unsigned char, int);  // 0x00ebfd4c
   void statisticsLoadedState(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x00ebf7f0
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[3];

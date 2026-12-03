@@ -63,8 +63,9 @@ undefined4 BlockRegionReplicator::coverNeighbor(int, SolidBlockMaterial*, int, D
   return (undefined4)0;
 }
 
-void BlockRegionReplicator::findNearestMatchedBlock(WCoord&, World*, WCoord const&, WCoord const&, WCoord const&)
+undefined4 * BlockRegionReplicator::findNearestMatchedBlock(WCoord&, World*, WCoord const&, WCoord const&, WCoord const&)
 {
+  return (undefined4 *)0;
 }
 
 undefined4 BlockRegionReplicator::newObject()

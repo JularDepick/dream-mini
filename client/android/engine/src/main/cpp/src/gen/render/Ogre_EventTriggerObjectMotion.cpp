@@ -298,6 +298,7 @@ void EventTriggerObjectMotion::OnRestartObject(Ogre::Entity* entity, float)
 // ---- Clear @ 0x00ecc58c ----
 // 逐个事件: 释放内部字符串句柄 -> 释放句柄数组 -> delete 事件; 最后把表回卷(end = begin).
 // 原库不释放外层缓冲(只回卷 end), 侧表里对应的真实 vector 保留容量, 与之一致。
+// ---- Clear_2 @ 0x00ecc58c
 void EventTriggerObjectMotion::Clear()
 {
 
@@ -335,6 +336,7 @@ void EventTriggerObjectMotion::Clear()
 // ---- LoadFromEventList @ 0x00ecc7b4 ----
 // 源表 +0x30/+0x34 是 4 字节槽数组, 每个源元素 { +0x00 时间, +0x04 起 / +0x08 止 字符串表 }.
 // 逐个克隆成 MotionEvent { +0x00..+0x08 字符串表, +0x0c 时间, +0x10 未触发 } 并追加。
+// ---- LoadFromEventList_2 @ 0x00ecc7b4
 void EventTriggerObjectMotion::LoadFromEventList(Ogre::MotionEventElementData* src)
 {
 

@@ -27,8 +27,9 @@ void cv::HuMoments(cv::Moments const&, double*)
 {
 }
 
-void cv::JacobiImpl_(double*, unsigned int, double*, double*, unsigned int, int, unsigned char*)
+int cv::JacobiImpl_(double*, unsigned int, double*, double*, unsigned int, int, unsigned char*)
 {
+  return (int)0;
 }
 
 void cv::JacobiImpl_(float*, unsigned int, float*, float*, unsigned int, int, unsigned char*)
@@ -232,8 +233,9 @@ uint cv::checkIntegerRange(cv::Mat, _cg_tmpl_cv_Point_int, int, int, double&)
   return (uint)0;
 }
 
-void cv::checkRange(cv::_InputArray const&, bool, _cg_tmpl_cv_Point_int, double, double)
+int cv::checkRange(cv::_InputArray const&, bool, _cg_tmpl_cv_Point_int, double, double)
 {
+  return (int)0;
 }
 
 bool cv::checkScalar(cv::Mat const&, int, int, int)
@@ -266,8 +268,9 @@ undefined8 cv::compareHist(_cg_ns_cv_SparseMat&, _cg_ns_cv_SparseMat&, int)
   return (undefined8)0;
 }
 
-void cv::compareHist(cv::_InputArray const&, cv::_InputArray const&, int)
+int cv::compareHist(cv::_InputArray const&, cv::_InputArray const&, int)
 {
+  return (int)0;
 }
 
 void cv::completeSymm(cv::_OutputArray const&, bool)

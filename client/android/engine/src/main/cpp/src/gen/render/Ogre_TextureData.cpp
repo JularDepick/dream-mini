@@ -329,6 +329,7 @@ void TextureData::clearColor(int r, int g, int b, int a)
 
 // ---- loadFromOtherImage @ 00ef07cc
 // 原库函数体只有两句: setDebugName(name) 后直接返回 1(没有读流、没有改描述块).
+// ---- loadFromOtherImage_2 @ 0x00ef07cc
 undefined4 TextureData::loadFromOtherImage(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const name, Ogre::DataStream*, int)
 {
   setDebugName(name);
@@ -360,6 +361,7 @@ void TextureData::convertToBit16(int bpp)
 // ---- convertToBit16Depend @ 00ef106c
 // 原库: 先读 +0x2c(格式); 只有格式为 0xc 时才按 flag 选 1/4 位深, 其余一律按 0,
 // 选出的值作为实参调虚槽 18(convertToBit16). 原库不写 +0x48.
+// ---- convertToBit16Depend_2 @ 0x00ef106c
 void TextureData::convertToBit16Depend(bool flag)
 {
   if (mFormat != 0xcu) {
@@ -1404,6 +1406,7 @@ undefined4 TextureData::loadFromKTXBuffer(Ogre::DataStream* stream, int)
 // 先载主纹理, 成功后在扩展名前插入 "_alpha" 再查一次文件(xxx.ktx -> xxx_alpha.ktx),
 // 打开成功后新建一个 TextureData 把该分块装进去, 挂到 mpAlphaTexture(+0x58) 链上;
 // 分块装载失败只释放那个 TextureData, 流不关(与原库一致). 返回主纹理的载入结果.
+// ---- loadFromKTX_2 @ 0x00ef7510
 int TextureData::loadFromKTX(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const name, Ogre::DataStream* stream, int flag)
 {
   const int ret = static_cast<int>(loadFromKTXBuffer(stream, flag));
@@ -1767,6 +1770,7 @@ int TextureData::loadFromJpg(_cg_tmpl_std_basic_string_char_std_char_traits_char
 // 解码走 CWebp::decodeWebpBuffer(返回 0 成功), 像素固定 RGBA8; 源行从第 0 行递增
 // (与 Jpg 的上下翻转相反), 32 位按渲染后端交换 R/B, 24 位取两侧通道; flags 低 8 位是 mipmap 粒度,
 // 0x100 预乘 Alpha, 0x200 转 16 位, 0x800 清 +0x0c 标志字节, 0x7ff 高 3 位到 mUnk44.
+// ---- loadFromWebp_2 @ 0x00ef1c04
 int TextureData::loadFromWebp(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const name, Ogre::DataStream* stream, int flags)
 {
   setDebugName(name);
@@ -1848,6 +1852,7 @@ int TextureData::loadFromWebp(_cg_tmpl_std_basic_string_char_std_char_traits_cha
 // ---- loadFromGif @ 00ef2c1c
 // 原库: 建 CGifDevice 用流缓冲解 gif, 成功再建 CGifAnimate 取首帧像素(RGBA8),
 // 逐行写进新 SurfaceData。Gif 没有预乘 Alpha 与 16 位转换分支, 源行不翻转.
+// ---- loadFromGif_2 @ 0x00ef2c1c
 int TextureData::loadFromGif(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const name, Ogre::DataStream* stream, int flags)
 {
   setDebugName(name);

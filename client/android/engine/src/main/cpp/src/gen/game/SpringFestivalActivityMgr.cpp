@@ -45,8 +45,14 @@ undefined1 SpringFestivalActivityMgr::getSFActivityState()
   return (*(unsigned char *)((char *)(const void *)this + 0x1c));
 }
 
+// ---- leaveWorld @ 0x00fa5e78 ----
 void SpringFestivalActivityMgr::leaveWorld()
 {
+  if (getSFActivityState() != 0) {
+    f0014_u32 = 0;
+    f0010_u32 = 0;
+    reset();
+  }
 }
 
 void SpringFestivalActivityMgr::loadSpringFestivalActivityFBS(int, int)
@@ -73,8 +79,17 @@ void SpringFestivalActivityMgr::setConditionProgress(int, int, int)
 {
 }
 
+// ---- tick @ 0x00fa5854 ----
 void SpringFestivalActivityMgr::tick()
 {
+  if (getSFActivityState() == 0) return;
+  int n = (int)f0010_u32 + 1;
+  f0010_u32 = (uint32_t)n;
+  if (n > 100 && f000c_u8 != 0) {
+    f000c_u8 = 0;
+    f0010_u32 = 0;
+    saveSpringFestivalActivityFBS();
+  }
 }
 
 static_assert(sizeof(SpringFestivalActivityMgr_layout32) == 32, "sizeof mismatch for SpringFestivalActivityMgr");

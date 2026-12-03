@@ -2,6 +2,7 @@
 // class: TombStoneContainer
 #include "gen/game/TombStoneContainer.h"
 #include "gen/th_abi.h"
+#include "gen/game/_rebuild32.h"
 
 TombStoneContainer::TombStoneContainer()
 {
@@ -83,13 +84,19 @@ void TombStoneContainer::updateTick()
   return;
 }
 
-void TombStoneContainer::updateDisplay(float)
+// ---- updateDisplay @ 0x0070d420 ----
+void TombStoneContainer::updateDisplay(float arg1)
 {
+  if (*thAt<0x24, int32_t>(this) != 0) {
+    applyBlockDir();
+  }
+  return;
 }
 
-// ---- dropItems @ 0070c9e4 ----
+// ---- dropItems @ 0x0070c9e4 ----
 void TombStoneContainer::dropItems()
 {
+  // 只有 +0x74 一个格子.
   WorldContainer::dropOneItem((uintptr_t)thAt<0x74>(this));
   return;
 }
@@ -176,9 +183,15 @@ undefined4 TombStoneContainer::getAllText()
   return (undefined4)0;
 }
 
+// ---- getGridItemId @ 0x0070d4f4 ----
 undefined4 TombStoneContainer::getGridItemId()
 {
-  return (undefined4)0;
+  // +0x98 是 4 字节指针槽, 指向格子的 BackPackGrid; 取该格子首字(方块号).
+  uint32_t slot = *thAt<0x98, uint32_t>(this);
+  if (slot == 0) {
+    return 0;
+  }
+  return *rbPtrCast<uint32_t>(slot);
 }
 
 void TombStoneContainer::getMobLootItem(ClientPlayer*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

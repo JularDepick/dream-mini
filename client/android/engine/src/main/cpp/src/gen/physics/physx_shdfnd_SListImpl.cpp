@@ -27,8 +27,9 @@ undefined4 physx::shdfnd::SListImpl::getSize()
   return (undefined4)0;
 }
 
-void physx::shdfnd::SListImpl::pop()
+int physx::shdfnd::SListImpl::pop()
 {
+  return 0;
 }
 
 void physx::shdfnd::SListImpl::push(physx::shdfnd::SListEntry*)

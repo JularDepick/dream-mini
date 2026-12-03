@@ -253,8 +253,9 @@ int physx::Sc::NPhaseCore::reserveContactReportPairData(unsigned int, unsigned i
   return (int)0;
 }
 
-void physx::Sc::NPhaseCore::resizeContactReportPairData(unsigned int, unsigned int, physx::Sc::ContactStreamManager&)
+int physx::Sc::NPhaseCore::resizeContactReportPairData(unsigned int, unsigned int, physx::Sc::ContactStreamManager&)
 {
+  return (int)0;
 }
 
 void physx::Sc::NPhaseCore::runOverlapFilters(unsigned int, physx::Bp::AABBOverlap const*, physx::PxFilterInfo*, unsigned int&, unsigned int&, unsigned int&, unsigned int*, unsigned int*)

@@ -46,7 +46,7 @@ public:
   void computeForwardSpeed();  // 0x00b1ae10
   void computeMagnitudeSpeed();  // 0x00b1adc4
   void computeSidewaysSpeed();  // 0x00b1b090
-  void computeVerticalSpeed();  // 0x00b1b30c
+  float computeVerticalSpeed();  // 0x00b1b30c
   // ---- fields (offset / type / confidence), from struct-extract ----
   // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
   static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");

@@ -46,8 +46,15 @@ undefined4 ContainerItemExpo::load(void const*)
   return (undefined4)0;
 }
 
+// ---- updateTick @ 00701144 ----
 void ContainerItemExpo::updateTick()
 {
+  // 原库: r0 = *(this+0x50), 非空时按虚表槽 38 (+0x98) 派发.
+    uint32_t *obj = *thAt<0x50, uint32_t *>(this);
+    if (obj != 0) {
+      reinterpret_cast<void (*)(void *)>(obj[38])(obj);
+    }
+    return;
 }
 
 void ContainerItemExpo::updateDisplay(float)

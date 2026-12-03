@@ -9,6 +9,7 @@
 // 原库体: InitLogSilencerCountOnce();
 //         Mutex::Lock(log_silencer_count_mutex_); ++log_silencer_count_;
 //         Mutex::Unlock(log_silencer_count_mutex_); return this.
+// ---- LogSilencer @ 0x01640308
 google::protobuf::LogSilencer::LogSilencer()
 {
   google::protobuf::internal::InitLogSilencerCountOnce();
@@ -21,6 +22,7 @@ google::protobuf::LogSilencer::LogSilencer()
 // 原库体: InitLogSilencerCountOnce();
 //         Mutex::Lock(log_silencer_count_mutex_); --log_silencer_count_;
 //         Mutex::Unlock(log_silencer_count_mutex_); return this.
+// ---- ~LogSilencer @ 0x01640330
 google::protobuf::LogSilencer::~LogSilencer()
 {
   google::protobuf::internal::InitLogSilencerCountOnce();

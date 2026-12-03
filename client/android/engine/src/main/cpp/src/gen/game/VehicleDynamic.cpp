@@ -2,6 +2,7 @@
 // class: VehicleDynamic
 #include "gen/game/VehicleDynamic.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/th_abi.h"
 
 VehicleDynamic::VehicleDynamic()
 {

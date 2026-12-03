@@ -18,6 +18,7 @@ void google::protobuf::MessageFactory::InternalRegisterGeneratedMessage(_cg_ns_g
 {
 }
 
-void google::protobuf::MessageFactory::generated_factory()
+undefined4 google::protobuf::MessageFactory::generated_factory()
 {
+  return (undefined4)0;
 }

@@ -21,7 +21,7 @@ public:
   virtual void resetParent(Node, Node, Map const&, ASEnvironmentOptions const&);  // vt[7]
   virtual bool stopCriterion();  // vt[8]
   // ---- non-virtual member functions ----
-  void MoveCost(int, int, int, int, int, int, ASEnvironmentOptions const&);  // 0x0098ff20
+  undefined4 MoveCost(int, int, int, int, int, int, ASEnvironmentOptions const&);  // 0x0098ff20, 返回槽在 r0
   void deleteMin(Node, int);  // 0x00990140
   int findMin(int);  // 0x00990b08
   void startSearch(Map const&, ASEnvironmentOptions const&);  // 0x00990c08

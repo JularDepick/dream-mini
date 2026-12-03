@@ -49,8 +49,14 @@ undefined4 VehicleSection::getLight2(WCoord const&, bool)
   return (undefined4)0;
 }
 
-void VehicleSection::getFaceVertexLight(WCoord const&, DirectionType, float*)
+// ---- getFaceVertexLight @ 0x00d8ea68 ----
+void VehicleSection::getFaceVertexLight(WCoord const& arg1, DirectionType arg2, float *arg3)
 {
+  // 面的 8 个顶点光照一律满亮 (0x3f800000).
+  for (int i = 0; i < 8; ++i) {
+    arg3[i] = 1.0f;
+  }
+  return;
 }
 
 int VehicleSection::getNeighborLight(WCoord const&, DirectionType)

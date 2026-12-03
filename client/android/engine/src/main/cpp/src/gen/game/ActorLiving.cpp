@@ -260,8 +260,9 @@ undefined4 ActorLiving::getAtkingTarget()
   return (undefined4)0;
 }
 
-void ActorLiving::getMineBlockTicks(int, int, int, BLOCK_MINE_TYPE*)
+undefined4 ActorLiving::getMineBlockTicks(int, int, int, BLOCK_MINE_TYPE*)
 {
+  return (undefined4)0;
 }
 
 undefined4 ActorLiving::getUIViewBody()

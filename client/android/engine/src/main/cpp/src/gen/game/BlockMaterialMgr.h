@@ -35,7 +35,7 @@ public:
   undefined4 getGeomTemplate(Ogre::FixedString const&);  // 0x006c6da8
   undefined4 getInitStepCount();  // 0x006c5818
   int getMaterial(int);  // 0x006c615c
-  void getModel(char const*, char const*, int);  // 0x006c58d8
+  undefined4 getModel(char const*, char const*, int);  // 0x006c58d8, 返回槽在 r0
   undefined4 getRenderMaterial(Ogre::FixedString const&);  // 0x006c6ff4
   undefined4 getShareMaterial(int);  // 0x006c64f0
   void initOneBlockMaterial(BlockDef const*, int);  // 0x006c60e0

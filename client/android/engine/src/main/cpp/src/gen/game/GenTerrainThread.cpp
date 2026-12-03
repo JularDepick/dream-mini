@@ -28,8 +28,9 @@ void GenTerrainThread::addRequest(ChunkIndex)
 {
 }
 
-void GenTerrainThread::popResult(ChunkIndex&, unsigned char*&, unsigned char*&)
+undefined4 GenTerrainThread::popResult(ChunkIndex&, unsigned char*&, unsigned char*&)
 {
+  return (undefined4)0;
 }
 
 static_assert(sizeof(GenTerrainThread_layout32) == 116, "sizeof mismatch for GenTerrainThread");

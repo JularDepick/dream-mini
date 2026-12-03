@@ -44,12 +44,14 @@ void physx::TriangleMeshBuilder::createSharedEdgeData(bool, bool)
 {
 }
 
-void physx::TriangleMeshBuilder::importMesh(physx::PxTriangleMeshDesc const&, physx::PxCookingParams const&, physx::PxTriangleMeshCookingResult::Enum*, bool)
+int physx::TriangleMeshBuilder::importMesh(physx::PxTriangleMeshDesc const&, physx::PxCookingParams const&, physx::PxTriangleMeshCookingResult::Enum*, bool)
 {
+  return 0;
 }
 
-void physx::TriangleMeshBuilder::loadFromDesc(physx::PxTriangleMeshDesc const&, physx::PxTriangleMeshCookingResult::Enum*, bool)
+int physx::TriangleMeshBuilder::loadFromDesc(physx::PxTriangleMeshDesc const&, physx::PxTriangleMeshCookingResult::Enum*, bool)
 {
+  return 0;
 }
 
 void physx::TriangleMeshBuilder::recordTriangleIndices()

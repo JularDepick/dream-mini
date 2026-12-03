@@ -18,12 +18,12 @@ void median3(physx::PxsIndexedContactManager*, int, int, physx::Dy::EnhancedSort
 void median3(physx::Sc::BodyRank*, int, int, _cg_tmpl_physx_shdfnd_Greater_physx_Sc_BodyRank_const);  // 0x0128f7a8
 void median3(unsigned int*, int, int, physx::SortBoundsPredicate const&);  // 0x011b6320
 void partition(SortKey*, int, int, _cg_tmpl_physx_shdfnd_Less_SortKey_const);  // 0x014ff0e0
-void partition(_cg_ns_physx_GrbTrimeshCookerHelper_SortedNeighbor*, int, int, _cg_tmpl_physx_shdfnd_Less_physx_GrbTrimeshCookerHelper_SortedNeighbor_const);  // 0x01199480
+int partition(_cg_ns_physx_GrbTrimeshCookerHelper_SortedNeighbor*, int, int, _cg_tmpl_physx_shdfnd_Less_physx_GrbTrimeshCookerHelper_SortedNeighbor_const);  // 0x01199480
 void partition(physx::Gu::SortedTriangle*, int, int, _cg_tmpl_physx_shdfnd_Less_physx_Gu_SortedTriangle_const);  // 0x01593fe4
-void partition(physx::PxSolverConstraintDesc*, int, int, physx::Dy::ArticulationStaticConstraintSortPredicate const&);  // 0x012295d8
-void partition(physx::PxsIndexedContactManager*, int, int, physx::Dy::EnhancedSortPredicate const&);  // 0x0125f408
-void partition(unsigned int*, int, int, physx::SortBoundsPredicate const&);  // 0x011b64f0
-void partition(void**, int, int, _cg_tmpl_physx_shdfnd_Less_void_const);  // 0x011d1558
+int partition(physx::PxSolverConstraintDesc*, int, int, physx::Dy::ArticulationStaticConstraintSortPredicate const&);  // 0x012295d8
+int partition(physx::PxsIndexedContactManager*, int, int, physx::Dy::EnhancedSortPredicate const&);  // 0x0125f408
+int partition(unsigned int*, int, int, physx::SortBoundsPredicate const&);  // 0x011b64f0
+int partition(void**, int, int, _cg_tmpl_physx_shdfnd_Less_void_const);  // 0x011d1558
 void smallSort(void**, int, int, _cg_tmpl_physx_shdfnd_Less_void_const);  // 0x012d63b8
 }
 }

@@ -27,7 +27,7 @@ public:
   undefined1 getCustomizeCamera() const;  // 0x00ebaf50
   Ogre::Matrix4* getProjectMatrix();  // 0x00ebb714
   void getProjectMatrix(float, float);  // 0x00ebb71c
-  void getViewDir();  // 0x00ebc1e0
+  Ogre::Vector3 getViewDir();  // 0x00ebc1e0
   Ogre::Matrix4* getViewMatrix();  // 0x00ebb70c
   void getViewRayByScreenPt(Ogre::WorldRay*, float, float);  // 0x00ebbff8
   void getViewSizeOnNearPlane(float&, float&);  // 0x00ebb94c

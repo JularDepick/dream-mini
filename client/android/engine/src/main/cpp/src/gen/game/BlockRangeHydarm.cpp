@@ -107,8 +107,9 @@ int * BlockRangeHydarm::newObject()
   return (int *)new BlockRangeHydarm();
 }
 
-void BlockRangeHydarm::tryExtend(World*, WCoord const&, int, int)
+undefined4 BlockRangeHydarm::tryExtend(World*, WCoord const&, int, int)
 {
+  return (undefined4)0;
 }
 
 void BlockRangeHydarm::updateState(World*, WCoord const&)

@@ -37,7 +37,7 @@ void Direction2PitchYaw(float*, float*, Ogre::Vector3 const&);  // 0x00edd61c
 void GameApiId();  // 0x00ee0380
 void GameDnsIps(char const*);  // 0x00ee03d0
 void GameExit(bool);  // 0x00ee0370
-void GameHasTPPay();  // 0x00ee053c
+undefined4 GameHasTPPay();  // 0x00ee053c, 返回槽在 r0
 void GameMoreGame();  // 0x00ee0544
 void GamePay(char*, float, char*, int, int, char const*);  // 0x00ee05a0
 void GameSetAccount(int, char const*);  // 0x00ee0570
@@ -188,7 +188,7 @@ int SqrDistance(Ogre::Ray const&, Ogre::Segment const&, float*, float*);  // 0x0
 void StartMiniwShare(char const*, char const*, char const*, char const*, char const*);  // 0x00ee0690
 void StartOnlineShare(char const*, char const*, char const*, char const*, char const*);  // 0x00ee0680
 int StrCatShaderHex(Ogre::FixedString, Ogre::FixedString, Ogre::FixedString);  // 0x00e84654
-void Stricmp(char const*, char const*);  // 0x00ead504
+undefined4 Stricmp(char const*, char const*);  // 0x00ead504, 返回槽在 r0
 void SumDigestCal(char*, _cg_tmpl_std_vector_Ogre_DigestData_std_allocator_Ogre_DigestData);  // 0x00eab298
 void TakeARAvatar(char const*, int, bool);  // 0x00ee0554
 void ThreadSleep(unsigned int);  // 0x00ee0014
@@ -207,15 +207,15 @@ void WindowBrowserShowWebpage();  // 0x00ee0644
 void addForceAtPosInternal(physx::PxRigidBody&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxForceMode::Enum, bool);  // 0x00b1b980
 void alloc(unsigned int);  // 0x00eb0d18
 void blend2(Ogre::Vector3, Ogre::Vector3, float);  // 0x00ed43b8
-void blend3(Ogre::Vector3, Ogre::Vector3, Ogre::Vector3, float);  // 0x00ed443c
+Ogre::Vector3 blend3(Ogre::Vector3, Ogre::Vector3, Ogre::Vector3, float);  // 0x00ed443c, sret 12B
 void calculatePaintColors58H(unsigned char, unsigned char, void *, void *);  // 0x00ef4d5c
 void calculatePaintColors59T(unsigned char, unsigned char, void *, void *);  // 0x00ef4ae4
 undefined4 confuse(unsigned char*, int);  // 0x00eaaea8
 void crashlyticsLog(char const*);  // 0x00ee059c
-void createChassisConvexMesh(physx::PxVec3 const*, unsigned int, physx::PxPhysics&, physx::PxCooking&);  // 0x00b21d68
+undefined4 createChassisConvexMesh(physx::PxVec3 const*, unsigned int, physx::PxPhysics&, physx::PxCooking&);  // 0x00b21d68, 返回槽在 r0
 void createChassisTriangleMesh(physx::PxVec3 const*, unsigned int, unsigned int const*, unsigned int, physx::PxPhysics&, physx::PxCooking&);  // 0x00b21758
 undefined4 createConvexMesh(physx::PxVec3 const*, unsigned int, physx::PxPhysics&, physx::PxCooking&);  // 0x00b2176c
-void createCylinderConvexMesh(float, float, unsigned int, physx::PxPhysics&, physx::PxCooking&);  // 0x00b217f8
+undefined4 * createCylinderConvexMesh(float, float, unsigned int, physx::PxPhysics&, physx::PxCooking&);  // 0x00b217f8, 返回槽在 r0
 int createObjectFromResource(Ogre::BaseObject*);  // 0x00ee26b4
 undefined4 createObjectFromResource(char const*);  // 0x00ee2a20
 void createTriangleMesh(physx::PxVec3 const*, unsigned int, unsigned int const*, unsigned int, physx::PxPhysics&, physx::PxCooking&);  // 0x00b216bc
@@ -229,8 +229,8 @@ void decompressBlockTHUMB59Tc(unsigned int, unsigned int, unsigned char*, int, i
 void decompressColor(int, int, int, void *, void *);  // 0x00ef4a60
 void developerCertificationToMinibox(char const*);  // 0x00ee0900
 undefined4 fastACos(float);  // 0x00eb0b64
-void fastCos(float);  // 0x00eb0c68
-void fastSin(float);  // 0x00eb0bcc
+float fastCos(float);  // 0x00eb0c68, 返回槽在 r0
+float fastSin(float);  // 0x00eb0bcc, 返回槽在 r0
 undefined4 getLogFileSaveState();  // 0x00ed079c
 undefined4 getMobileRotate();  // 0x00ee0564
 undefined4 getOGLState();  // 0x00f84834

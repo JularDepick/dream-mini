@@ -40,7 +40,7 @@ public:
   void GetDefaultText();  // 0x00f08100
   undefined4 GetPassWord();  // 0x00f07f54
   uint GetSelctTexLen();  // 0x00f07564
-  void GetText();  // 0x00f07f44
+  undefined4 GetText();  // 0x00f07f44, 返回槽在 r0
   void GetTextExtentWidth(char const*);  // 0x00f08040
   bool IsAnyTextSelect();  // 0x00f0757c
   uint IsCoderEditMethod();  // 0x00f08134

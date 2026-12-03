@@ -27,7 +27,7 @@ public:
   void loadResCustomMotion();  // 0x00778e90
   void onLoadCustomMotion(CustomMotion*, RES_LIB_TYPE);  // 0x0077a208
   void onSwitchAccountSucceed(int);  // 0x007791f8
-  void reEncryptCustomMotion(long long, int, int);  // 0x0077924c
+  undefined4 reEncryptCustomMotion(long long, int, int);  // 0x0077924c, 返回槽在 r0
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0000_ptr;  // 0x00 4 字节指针槽 (~CustomMotionMgr 解引用 *param_1)
   unsigned int f0004_ptr;  // certain

@@ -30,6 +30,7 @@ void google::protobuf::io::CopyingInputStreamAdaptor::AllocateBufferIfNeeded()
 
 // ---- FreeBuffer @ 0x0166e054
 // 原库: DCHECK(backup_bytes_ == 0); buffer_used_ = 0; delete[] buffer_; buffer_ = 0.
+// ---- FreeBuffer @ 0x0166e054
 void google::protobuf::io::CopyingInputStreamAdaptor::FreeBuffer()
 {
   buffer_used_ = 0;
@@ -97,6 +98,7 @@ bool google::protobuf::io::CopyingInputStreamAdaptor::Skip(int count)
 // ---- ByteCount @ 0x0166d904
 // 原库: (byte_count_ - backup_bytes_) 按 int64 回.
 // 反汇编: 读 +0x24 (backup_bytes_) 与 +0x10/+0x14 组成的 int64 byte_count_, 相减后回.
+// ---- ByteCount @ 0x0166d904
 long long google::protobuf::io::CopyingInputStreamAdaptor::ByteCount() const
 {
   return byte_count_ - static_cast<long long>(backup_bytes_);

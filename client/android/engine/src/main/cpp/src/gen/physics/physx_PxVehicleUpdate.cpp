@@ -6,8 +6,9 @@ physx::PxVehicleUpdate::PxVehicleUpdate()
 {
 }
 
-void physx::PxVehicleUpdate::computeNumberOfSubsteps(physx::PxVehicleWheelsSimData const&, physx::PxVec3 const&, physx::PxTransform const&, physx::PxVec3 const&)
+int physx::PxVehicleUpdate::computeNumberOfSubsteps(physx::PxVehicleWheelsSimData const&, physx::PxVec3 const&, physx::PxTransform const&, physx::PxVec3 const&)
 {
+  return 0;
 }
 
 char physx::PxVehicleUpdate::isOnDynamicActor(physx::PxVehicleWheelsSimData const&, physx::PxVehicleWheelsDynData const&)

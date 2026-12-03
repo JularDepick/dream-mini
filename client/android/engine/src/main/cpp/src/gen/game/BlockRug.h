@@ -19,7 +19,7 @@ public:
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]
   virtual void onBlockRemoved(World*, WCoord const&, int, int);  // vt[38]
   // ---- non-virtual member functions ----
-  void getPlaceDir(World*, WCoord const&, int);  // 0x00db1120
+  undefined4 getPlaceDir(World*, WCoord const&, int);  // 0x00db1120, 返回槽在 r0
   int * newObject();  // 0x006c3454
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];

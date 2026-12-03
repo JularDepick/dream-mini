@@ -162,12 +162,14 @@ uint PlayerAttrib::getExp()
   return (uint)0;
 }
 
-void PlayerAttrib::getFoodLevel()
+int PlayerAttrib::getFoodLevel()
 {
+  return (int)0;
 }
 
-void PlayerAttrib::getFoodMaxLevel()
+int PlayerAttrib::getFoodMaxLevel()
 {
+  return (int)0;
 }
 
 void PlayerAttrib::getFoodSatLevel()
@@ -178,8 +180,9 @@ void PlayerAttrib::getItemAttAction(_cg_tmpl_std_vector_int_std_allocator_int)
 {
 }
 
-void PlayerAttrib::getLevelExp(int)
+undefined4 PlayerAttrib::getLevelExp(int)
 {
+  return (undefined4)0;
 }
 
 int PlayerAttrib::getLevelSumExp(int)

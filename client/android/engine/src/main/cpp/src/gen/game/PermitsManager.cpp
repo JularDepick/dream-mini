@@ -30,8 +30,9 @@ undefined4 PermitsManager::canInteractorActor(int arg1)
   return 1;
 }
 
-void PermitsManager::canInteractorBlock(int, int, int, _cg_tmpl_std_vector_CSPermitBitType_std_allocator_CSPermitBitType)
+undefined4 * PermitsManager::canInteractorBlock(int, int, int, _cg_tmpl_std_vector_CSPermitBitType_std_allocator_CSPermitBitType)
 {
+  return (undefined4 *)0;
 }
 
 bool PermitsManager::canPermit(int, int, int)
@@ -40,14 +41,14 @@ bool PermitsManager::canPermit(int, int, int)
 }
 
 // ---- canUseItem @ 00a6f1f4 ----
-void PermitsManager::canUseItem(int arg1, int arg2)
+undefined4 PermitsManager::canUseItem(int arg1, int arg2)
 {
   // 宿主(房主)不受限; 否则按 9 号权限项走 canPermit.
   if (!isHost(arg1))
   {
     canPermit(arg1, arg2, 9);
   }
-  return;
+  return (undefined4)0;
 }
 
 int PermitsManager::changeToRealHost(int)
@@ -107,8 +108,9 @@ undefined4 PermitsManager::getCSPlayerPermits(int)
   return (undefined4)0;
 }
 
-void PermitsManager::getCSPlayerPermits(int, int)
+undefined4 PermitsManager::getCSPlayerPermits(int, int)
 {
+  return (undefined4)0;
 }
 
 // ---- getGuestMode @ 00a6e73c

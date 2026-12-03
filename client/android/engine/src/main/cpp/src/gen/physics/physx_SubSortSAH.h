@@ -14,7 +14,7 @@ class SubSortSAH
 public:
   SubSortSAH();
   // ---- non-virtual member functions ----
-  void computeSA(unsigned int const*, physx::Interval const&);  // 0x011b3248
+  float computeSA(unsigned int const*, physx::Interval const&);  // 0x011b3248
   void sort4(unsigned int*, unsigned int, _cg_tmpl_physx_shdfnd_Array_physx_RTreeNodeNQ_physx_shdfnd_ReflectionAllocator_physx_RTreeNodeNQ, unsigned int&, unsigned int, physx::RTreeNodeNQ*);  // 0x011b4270
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];

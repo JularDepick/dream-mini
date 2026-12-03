@@ -667,9 +667,12 @@ undefined4 ScrollFrame::GetVerticalScrollRange()
   return (undefined4)((*(uint32_t *)((char *)this + 0x17c)));
 }
 
-// ---- IncreaseHorizonalScroll @ 00f38714
-void ScrollFrame::IncreaseHorizonalScroll(float)
+// ---- IncreaseHorizonalScroll @ 00f38714 ----
+void ScrollFrame::IncreaseHorizonalScroll(float arg1)
 {
+  // 原库把横向增量作为第一个实参, 纵向补 0 交给滚屏子矩形的累加式设置.
+  IncreaseScrollChildRect(arg1, 0.0f);
+  return;
 }
 
 // ---- IncreaseScrollChildRect @ 00f385dc
@@ -696,14 +699,20 @@ void ScrollFrame::IncreaseScrollChildRect(float f1, float f2)
   return;
 }
 
-// ---- IncreaseVerticalScroll @ 00f38708
-void ScrollFrame::IncreaseVerticalScroll(float)
+// ---- IncreaseVerticalScroll @ 00f38708 ----
+void ScrollFrame::IncreaseVerticalScroll(float arg1)
 {
+  // 原库把纵向增量作为第二个实参, 横向补 0 交给滚屏子矩形的累加式设置.
+  IncreaseScrollChildRect(0.0f, arg1);
+  return;
 }
 
-// ---- SetHorizonalScroll @ 00f386fc
-void ScrollFrame::SetHorizonalScroll(float)
+// ---- SetHorizonalScroll @ 00f386fc ----
+void ScrollFrame::SetHorizonalScroll(float arg1)
 {
+  // 原库把横向目标值作为第一个实参, 纵向补 0 交给滚屏子矩形的绝对设置.
+  SetScrollChildRect(arg1, 0.0f);
+  return;
 }
 
 // ---- SetHorizonalScrollRange @ 00f384cc
@@ -730,9 +739,12 @@ void ScrollFrame::SetValueStep(int n1)
   return;
 }
 
-// ---- SetVerticalScroll @ 00f386f0
-void ScrollFrame::SetVerticalScroll(float)
+// ---- SetVerticalScroll @ 00f386f0 ----
+void ScrollFrame::SetVerticalScroll(float arg1)
 {
+  // 原库把纵向目标值作为第二个实参, 横向补 0 交给滚屏子矩形的绝对设置.
+  SetScrollChildRect(0.0f, arg1);
+  return;
 }
 
 // ---- SetVerticalScrollRange @ 00f384b4

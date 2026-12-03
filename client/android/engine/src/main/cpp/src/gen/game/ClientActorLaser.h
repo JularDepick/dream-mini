@@ -32,7 +32,7 @@ public:
   virtual void doTrigger();  // vt[162]
   virtual void setNeedClearEx(int);  // vt[163]
   // ---- non-virtual member functions ----
-  void getActorGiant();  // 0x00d62700
+  undefined4 * getActorGiant();  // 0x00d62700, 返回槽在 r0
   undefined4 getTransformState();  // 0x00d626bc
   void initFlySound();  // 0x00d62600
   void onAttackActor(ClientActor*);  // 0x00d62730

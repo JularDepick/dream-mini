@@ -18,7 +18,7 @@ public:
   // ---- non-virtual member functions ----
   void collectOldCache(_cg_tmpl_std_vector_Ogre_CacheRecord_std_allocator_Ogre_CacheRecord, unsigned int);  // 0x010358bc
   undefined4 createTexture(Ogre::UIRenderer*, int);  // 0x0103557c
-  void findFontCache(long long, _cg_tmpl_Ogre_TRect_int, Ogre::FontGlyphSlot&);  // 0x0103583c
+  float findFontCache(long long, _cg_tmpl_Ogre_TRect_int, Ogre::FontGlyphSlot&);  // 0x0103583c
   void insertFontCache(long long, Ogre::FontGlyphSlot const&, unsigned char*);  // 0x010360fc
   void prepareCollectOldCache(_cg_tmpl_std_vector_Ogre_CacheRecord_std_allocator_Ogre_CacheRecord);  // 0x01035ee4
   void unlock();  // 0x01035558

@@ -100,8 +100,10 @@ int AbsBodyAR::getAppearanceImitatedSkinActorBody(int)
   return (int)0;
 }
 
+// ---- getCurLoopPlayingRow @ 0x00fa7a2c ----
 void AbsBodyAR::getCurLoopPlayingRow()
 {
+  reinterpret_cast<AbsBodyARDemo *>((uintptr_t)f0084_u32)->getIndex();
 }
 
 int AbsBodyAR::getMonsterActorBody(int)
@@ -218,8 +220,9 @@ int AbsBodyAR::newAvatarActorBody(char const*, int const&)
   return (int)0;
 }
 
-void AbsBodyAR::newFullyCustomModelActorBody(char const*, char const*, int)
+undefined4 AbsBodyAR::newFullyCustomModelActorBody(char const*, char const*, int)
 {
+  return (undefined4)0;
 }
 
 int AbsBodyAR::newMonsterActorBody(int)
@@ -279,8 +282,9 @@ void AbsBodyAR::printBoneNames()
 {
 }
 
-void AbsBodyAR::readDemoData(char const*)
+undefined4 AbsBodyAR::readDemoData(char const*)
 {
+  return (undefined4)0;
 }
 
 void AbsBodyAR::recordKeyframe(IBodyARSDKData*)

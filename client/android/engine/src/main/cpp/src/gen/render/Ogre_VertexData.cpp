@@ -47,6 +47,7 @@ undefined4 Ogre::VertexData::getNumVertex()
 
 // ---- getMemSize @ 00e82be8 ----
 // 反编译: (*(int *)(this+0x48) - *(int *)(this+0x40)) + 0x54 + (顶点缓冲指针 ? [buf+0x14] : 0)
+// ---- getMemSize_2 @ 0x00e82be8
 int Ogre::VertexData::getMemSize()
 {
   int extra = 0;
@@ -69,6 +70,7 @@ void Ogre::VertexData::init(Ogre::VertexFormat const&, unsigned int)
 
 // ---- lock @ 00e82c28 ----
 // 反编译: p = *(this+0x40); return (p == *(this+0x44)) ? 0 : p;
+// ---- lock_2 @ 0x00e82c28
 int Ogre::VertexData::lock()
 {
   unsigned int pointer = f0040_u32;
@@ -86,6 +88,7 @@ Ogre::BaseObject* Ogre::VertexData::newObject()
 
 // ---- unlock @ 00e82c38 ----
 // 反编译: 顶点缓冲槽非空时把 [buf+0xc] 置 1(脏标记).
+// ---- unlock_2 @ 0x00e82c38
 void Ogre::VertexData::unlock()
 {
   if (f004c_ptr != 0) {

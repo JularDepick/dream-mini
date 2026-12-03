@@ -38,7 +38,7 @@ public:
   undefined4 removeEnchant(int);  // 0x006f8398
   void reset(int);  // 0x006f8590
   void save(flatbuffers::FlatBufferBuilder&);  // 0x006f9664
-  void saveWithIndex(flatbuffers::FlatBufferBuilder&);  // 0x006f9a88
+  undefined4 saveWithIndex(flatbuffers::FlatBufferBuilder&);  // 0x006f9a88, 返回槽在 r0
   void setDuration(int);  // 0x006f8184
   void setEnchants(int, int const*);  // 0x006f8088
   void setIndex(int);  // 0x006f7f70

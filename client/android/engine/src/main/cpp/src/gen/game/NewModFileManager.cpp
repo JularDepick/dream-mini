@@ -14,8 +14,9 @@ void NewModFileManager::copyPkgFile(char const*, char const*, bool)
 {
 }
 
-void NewModFileManager::decrypt(char*, unsigned int, unsigned int*)
+undefined4 NewModFileManager::decrypt(char*, unsigned int, unsigned int*)
 {
+  return (undefined4)0;
 }
 
 void NewModFileManager::deleteFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
@@ -32,8 +33,9 @@ int NewModFileManager::getAllModsPath(char const*)
   return (int)0;
 }
 
-void NewModFileManager::readFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, bool)
+undefined4 NewModFileManager::readFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, bool)
 {
+  return (undefined4)0;
 }
 
 int NewModFileManager::readFileByPath(char const*, bool)

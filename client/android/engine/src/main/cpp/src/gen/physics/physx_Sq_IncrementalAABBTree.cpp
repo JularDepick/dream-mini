@@ -49,8 +49,9 @@ void physx::Sq::IncrementalAABBTree::hierarchyCheck(unsigned int, physx::PxBound
 {
 }
 
-void physx::Sq::IncrementalAABBTree::insert(unsigned int, physx::PxBounds3 const*, _cg_tmpl_physx_shdfnd_Array_physx_Sq_IncrementalAABBTreeNode_physx_shdfnd_ReflectionAllocator_physx_Sq_IncrementalAABBTreeNode)
+int physx::Sq::IncrementalAABBTree::insert(unsigned int, physx::PxBounds3 const*, _cg_tmpl_physx_shdfnd_Array_physx_Sq_IncrementalAABBTreeNode_physx_shdfnd_ReflectionAllocator_physx_Sq_IncrementalAABBTreeNode)
 {
+  return (int)0;
 }
 
 void physx::Sq::IncrementalAABBTree::release()
@@ -83,6 +84,7 @@ void physx::Sq::IncrementalAABBTree::update(physx::Sq::IncrementalAABBTreeNode*,
 {
 }
 
-void physx::Sq::IncrementalAABBTree::updateFast(physx::Sq::IncrementalAABBTreeNode*, unsigned int, physx::PxBounds3 const*, _cg_tmpl_physx_shdfnd_Array_physx_Sq_IncrementalAABBTreeNode_physx_shdfnd_ReflectionAllocator_physx_Sq_IncrementalAABBTreeNode)
+int physx::Sq::IncrementalAABBTree::updateFast(physx::Sq::IncrementalAABBTreeNode*, unsigned int, physx::PxBounds3 const*, _cg_tmpl_physx_shdfnd_Array_physx_Sq_IncrementalAABBTreeNode_physx_shdfnd_ReflectionAllocator_physx_Sq_IncrementalAABBTreeNode)
 {
+  return (int)0;
 }

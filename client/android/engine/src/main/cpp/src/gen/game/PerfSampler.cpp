@@ -142,8 +142,9 @@ void PerfSampler::start()
   return;
 }
 
-void PerfSampler::startFrame()
+undefined4 PerfSampler::startFrame()
 {
+  return (undefined4)0;
 }
 
 unsigned int PerfSampler::_Instance = 0;

@@ -23,7 +23,7 @@ public:
   int * escapeQuote(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00fcdb08
   undefined4 getInstance();  // 0x00fcd2fc
   int * getJsCurTime();  // 0x00fcdc10
-  void getJsonArrVal(jsonxx::Array, int);  // 0x01003458
+  undefined4 getJsonArrVal(jsonxx::Array, int);  // 0x01003458, 返回槽在 r0
   int getRandomInt(unsigned int, unsigned int);  // 0x00fcd348
   void intToString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x00fcd884
   undefined4 readFromFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00fcd38c

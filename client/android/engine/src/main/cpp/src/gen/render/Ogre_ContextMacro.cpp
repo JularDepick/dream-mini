@@ -77,6 +77,7 @@ void ContextMacro::getHash()
 // 每个置位宏追加 StringUtil::formatString("%s->%s ON\n"(0x01a6c150), mName, 宏名),
 // 末尾 append("logShader end\n", 14)(0x01a6c15c), 拼完交给日志回调一次性输出.
 // 重建没有该回调入口, 用 LogMessage 输出同一份文本.
+// ---- logMacroInfoReport_2 @ 0x00e7ec60
 void ContextMacro::logMacroInfoReport()
 {
   Ogre::LogSetCurParam("OgreContextMacro.cpp", 0x5b, 2);
@@ -108,6 +109,7 @@ void ContextMacro::noShaderReport(char const* text)
 // ---- logMacroInfo @ 00e7edd8
 // 原库逐位走日志处理器: 起始 "log start"(0x01a6c1b4), 每个置位宏先 LogSetCurParam(0x5f,2)
 // 再 LogMessage("%s->%s ON\n"(0x01a6c150), mName, 宏名), 收尾 "log end"(0x01a6c1c0).
+// ---- logMacroInfo_2 @ 0x00e7edd8
 void ContextMacro::logMacroInfo()
 {
   Ogre::LogSetCurParam("OgreContextMacro.cpp", 0x5b, 2);

@@ -41,7 +41,7 @@ public:
   bool _BlockDownload(char const*, int, int);  // 0x00ec07f0
   void clearCurl();  // 0x00ec0418
   void curlGetHttpsRequest(char const*, char const*, char const*);  // 0x00ec06e4
-  void curlPostHttpsRequest(char const*, char const*, char const*, char const*);  // 0x00ec05cc
+  int curlPostHttpsRequest(char const*, char const*, char const*, char const*);  // 0x00ec05cc
   static void setGzipFlag(int);  // 0x00ec0310
   void setIsHttps(bool);  // 0x00ec0ec4
   // ---- static data members ----

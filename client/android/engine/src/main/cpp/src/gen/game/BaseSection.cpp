@@ -24,8 +24,9 @@ void BaseSection::getBlockVertexLight(WCoord const&, float*)
 {
 }
 
-void BaseSection::getNeighborCover(WCoord const&, SolidBlockMaterial*, int, DirectionType)
+undefined4 BaseSection::getNeighborCover(WCoord const&, SolidBlockMaterial*, int, DirectionType)
 {
+  return (undefined4)0;
 }
 
 unsigned int BaseSection::CornerNeighborCoord = 0;

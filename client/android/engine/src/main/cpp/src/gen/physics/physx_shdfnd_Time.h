@@ -17,7 +17,7 @@ public:
   // ---- non-virtual member functions ----
   int getBootCounterFrequency();  // 0x01633a34
   void getCounterFrequency();  // 0x01633b9c
-  void getCurrentCounterValue();  // 0x01633bc0
+  int getCurrentCounterValue();  // 0x01633bc0
   void getElapsedSeconds();  // 0x01633ab0
   undefined8 getLastTime();  // 0x01633b94
   void peekElapsedSeconds();  // 0x01633b28

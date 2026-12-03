@@ -52,8 +52,9 @@ undefined4 ActionIdleState::gravityGunState(float)
   return (undefined4)0;
 }
 
-void ActionIdleState::itemSkillUse(bool&)
+undefined4 * ActionIdleState::itemSkillUse(bool&)
 {
+  return (undefined4 *)0;
 }
 
 void ActionIdleState::updateOnMobile(float)

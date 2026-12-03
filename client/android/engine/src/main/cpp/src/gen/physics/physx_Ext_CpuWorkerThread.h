@@ -18,9 +18,9 @@ public:
   virtual ~CpuWorkerThread();  // vt[0..1]
   virtual void execute();  // vt[2]
   // ---- non-virtual member functions ----
-  void giveUpJob();  // 0x0143e5b4
+  int giveUpJob();  // 0x0143e5b4
   void initialize(physx::Ext::DefaultCpuDispatcher*);  // 0x0143e4d0
-  void tryAcceptJobToLocalQueue(physx::PxBaseTask&, unsigned int);  // 0x0143e4d8
+  int tryAcceptJobToLocalQueue(physx::PxBaseTask&, unsigned int);  // 0x0143e4d8
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x20];
 };

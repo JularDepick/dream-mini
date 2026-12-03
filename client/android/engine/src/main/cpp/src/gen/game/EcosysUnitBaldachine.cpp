@@ -2,6 +2,7 @@
 // class: EcosysUnitBaldachine
 #include "gen/game/EcosysUnitBaldachine.h"
 #include "gen/game/VoxelModel.h"
+#include "gen/game/WCoord.h"
 
 EcosysUnitBaldachine::EcosysUnitBaldachine()
 {
@@ -43,8 +44,9 @@ void EcosysUnitBaldachine::fillBaldachineUpAir(WorldProxy*, WCoord const&)
 {
 }
 
-void EcosysUnitBaldachine::findAddPos(WorldProxy*, int, int, WCoord&)
+undefined4 EcosysUnitBaldachine::findAddPos(WorldProxy*, int, int, WCoord&)
 {
+  return (undefined4)0;
 }
 
 uint EcosysUnitBaldachine::findAllVertexLoadedPos(WorldProxy*, int, int, WCoord&)
@@ -52,12 +54,14 @@ uint EcosysUnitBaldachine::findAllVertexLoadedPos(WorldProxy*, int, int, WCoord&
   return (uint)0;
 }
 
-void EcosysUnitBaldachine::getAverageY(WorldProxy*, int, int, bool&)
+undefined4 EcosysUnitBaldachine::getAverageY(WorldProxy*, int, int, bool&)
 {
+  return (undefined4)0;
 }
 
-void EcosysUnitBaldachine::getDim()
+WCoord EcosysUnitBaldachine::getDim()
 {
+  return WCoord();
 }
 
 bool EcosysUnitBaldachine::isSuitDistance(int, int)

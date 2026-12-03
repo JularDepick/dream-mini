@@ -481,7 +481,7 @@ undefined4 GameUI::parseSingleTOCFile(int n1)
 }
 
 // ---- readTOCList @ 00f1d45c
-void GameUI::readTOCList(char const* p1)
+undefined4 GameUI::readTOCList(char const* p1)
 {
   uintptr_t __b_p1 = (uintptr_t)p1;
   int iVar1;
@@ -512,7 +512,7 @@ void GameUI::readTOCList(char const* p1)
 LAB_00f1d4b2:
   ui01_pfldw<int *>((*(uint32_t *)((char *)this + 0x8))) = piVar2;
   reinterpret_cast<XMLManager *>((*(uint32_t *)((char *)this + 0x1c)))->getTOCList((char const *)(uintptr_t)(__b_p1), (*(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char *)(uintptr_t)(((uintptr_t)this) + 4)));
-  return;
+  return (undefined4)0;
 }
 
 // ---- resetScreenSize @ 00f1d1c0

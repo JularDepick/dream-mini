@@ -20,8 +20,9 @@ void physx::Gu::PCMContactConvexMesh(physx::Gu::PolygonalData const&, physx::Gu:
 {
 }
 
-void physx::Gu::ReadHeader(unsigned char, unsigned char, unsigned char, unsigned char, unsigned int&, bool&, physx::PxInputStream&)
+int physx::Gu::ReadHeader(unsigned char, unsigned char, unsigned char, unsigned char, unsigned int&, bool&, physx::PxInputStream&)
 {
+  return (int)0;
 }
 
 void physx::Gu::ReadIndices(unsigned int, unsigned int, unsigned int*, physx::PxInputStream&, bool)
@@ -87,12 +88,14 @@ undefined4 physx::Gu::UnimplementedTriangleSweep(physx::Gu::GeometryUnion const&
   return (undefined4)0;
 }
 
-void physx::Gu::WriteHeader(unsigned char, unsigned char, unsigned char, unsigned char, unsigned int, bool, physx::PxOutputStream&)
+int physx::Gu::WriteHeader(unsigned char, unsigned char, unsigned char, unsigned char, unsigned int, bool, physx::PxOutputStream&)
 {
+  return (int)0;
 }
 
-void physx::Gu::addGJKEPAContacts(physx::Gu::GjkConvex const*, physx::Gu::GjkConvex const*, physx::shdfnd::aos::PsMatTransformV const&, physx::Gu::GjkStatus, physx::Gu::PersistentContact*, physx::shdfnd::aos::FloatV, physx::shdfnd::aos::FloatV, physx::Gu::GjkOutput&, physx::Gu::PersistentContactManifold&)
+int physx::Gu::addGJKEPAContacts(physx::Gu::GjkConvex const*, physx::Gu::GjkConvex const*, physx::shdfnd::aos::PsMatTransformV const&, physx::Gu::GjkStatus, physx::Gu::PersistentContact*, physx::shdfnd::aos::FloatV, physx::shdfnd::aos::FloatV, physx::Gu::GjkOutput&, physx::Gu::PersistentContactManifold&)
 {
+  return (int)0;
 }
 
 void physx::Gu::addManifoldPoint(physx::Gu::PersistentContact*, physx::Gu::PersistentContactManifold&, physx::Gu::GjkOutput&, physx::shdfnd::aos::PsMatTransformV const&, physx::shdfnd::aos::FloatV)
@@ -166,12 +169,14 @@ void physx::Gu::computeBoxTriImpactData(physx::PxVec3&, physx::PxVec3&, physx::P
 {
 }
 
-void physx::Gu::computeBox_HeightFieldMTD(physx::PxHeightFieldGeometry const&, physx::PxTransform const&, physx::Gu::Box const&, physx::PxTransform const&, float, bool, unsigned int, physx::PxSweepHit&)
+int physx::Gu::computeBox_HeightFieldMTD(physx::PxHeightFieldGeometry const&, physx::PxTransform const&, physx::Gu::Box const&, physx::PxTransform const&, float, bool, unsigned int, physx::PxSweepHit&)
 {
+  return (int)0;
 }
 
-void physx::Gu::computeBox_TriangleMeshMTD(physx::PxTriangleMeshGeometry const&, physx::PxTransform const&, physx::Gu::Box const&, physx::PxTransform const&, float, bool, physx::PxSweepHit&)
+int physx::Gu::computeBox_TriangleMeshMTD(physx::PxTriangleMeshGeometry const&, physx::PxTransform const&, physx::Gu::Box const&, physx::PxTransform const&, float, bool, physx::PxSweepHit&)
 {
+  return (int)0;
 }
 
 undefined4 physx::Gu::computeCapsule_CapsuleMTD(physx::Gu::Capsule const&, physx::Gu::Capsule const&, physx::PxSweepHit&)
@@ -189,12 +194,14 @@ int physx::Gu::computeCapsule_TriangleMeshMTD(physx::PxTriangleMeshGeometry cons
   return (int)0;
 }
 
-void physx::Gu::computeConvex_HeightFieldMTD(physx::PxHeightFieldGeometry const&, physx::PxTransform const&, physx::PxConvexMeshGeometry const&, physx::PxTransform const&, float, bool, unsigned int, physx::PxSweepHit&)
+int physx::Gu::computeConvex_HeightFieldMTD(physx::PxHeightFieldGeometry const&, physx::PxTransform const&, physx::PxConvexMeshGeometry const&, physx::PxTransform const&, float, bool, unsigned int, physx::PxSweepHit&)
 {
+  return (int)0;
 }
 
-void physx::Gu::computeConvex_TriangleMeshMTD(physx::PxTriangleMeshGeometry const&, physx::PxTransform const&, physx::PxConvexMeshGeometry const&, physx::PxTransform const&, float, bool, physx::PxSweepHit&)
+int physx::Gu::computeConvex_TriangleMeshMTD(physx::PxTriangleMeshGeometry const&, physx::PxTransform const&, physx::PxConvexMeshGeometry const&, physx::PxTransform const&, float, bool, physx::PxSweepHit&)
 {
+  return (int)0;
 }
 
 void physx::Gu::computeEdgeEdgeNormal(physx::PxVec3&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&, float)
@@ -354,28 +361,33 @@ void physx::Gu::contactSphereSphere(physx::Gu::GeometryUnion const&, physx::Gu::
 {
 }
 
-void physx::Gu::distancePointBoxSquared(physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxMat33 const&, physx::PxVec3*)
+int physx::Gu::distancePointBoxSquared(physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxMat33 const&, physx::PxVec3*)
 {
+  return (int)0;
 }
 
-void physx::Gu::distancePointSegmentSquared(physx::Gu::Segment const&, physx::PxVec3 const&, float*)
+float physx::Gu::distancePointSegmentSquared(physx::Gu::Segment const&, physx::PxVec3 const&, float*)
 {
+  return 0.0f;
 }
 
 void physx::Gu::distancePointTriangleSquared(physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&)
 {
 }
 
-void physx::Gu::distanceSegmentBoxSquared(physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxMat33 const&, float*, physx::PxVec3*)
+int physx::Gu::distanceSegmentBoxSquared(physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxMat33 const&, float*, physx::PxVec3*)
 {
+  return (int)0;
 }
 
-void physx::Gu::distanceSegmentSegmentSquared(physx::PxVec3 const&, physx::PxVec3 const&, float, physx::PxVec3 const&, physx::PxVec3 const&, float, float*, float*)
+int physx::Gu::distanceSegmentSegmentSquared(physx::PxVec3 const&, physx::PxVec3 const&, float, physx::PxVec3 const&, physx::PxVec3 const&, float, float*, float*)
 {
+  return (int)0;
 }
 
-void physx::Gu::distanceSegmentSegmentSquared(physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&, float*, float*)
+int physx::Gu::distanceSegmentSegmentSquared(physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&, float*, float*)
 {
+  return (int)0;
 }
 
 void physx::Gu::distanceSegmentSegmentSquared(physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::FloatV&)
@@ -486,12 +498,14 @@ undefined4 physx::Gu::getSweepFuncTable()
   return (undefined4)0;
 }
 
-void physx::Gu::gjk(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::FloatV&)
+int physx::Gu::gjk(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::FloatV&)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjk(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::FloatV&)
+int physx::Gu::gjk(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::FloatV&)
 {
+  return (int)0;
 }
 
 void physx::Gu::gjk(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_BoxV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::FloatV&)
@@ -502,172 +516,210 @@ void physx::Gu::gjk(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_ConvexHullV_const,
 {
 }
 
-void physx::Gu::gjk(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::FloatV&)
+int physx::Gu::gjk(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::FloatV&)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
+int physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullNoScaleV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
+int physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullNoScaleV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
 {
+  return (int)0;
 }
 
 void physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
 {
 }
 
-void physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
+int physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
+int physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_BoxV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
+int physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_BoxV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_BoxV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullNoScaleV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
+int physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_BoxV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullNoScaleV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_BoxV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
+int physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_BoxV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
+int physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_CapsuleV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
+int physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_CapsuleV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
+int physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
 {
+  return (int)0;
 }
 
 void physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_ConvexHullNoScaleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullNoScaleV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
 {
 }
 
-void physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_ConvexHullNoScaleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
+int physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_ConvexHullNoScaleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
 {
+  return (int)0;
 }
 
 void physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_ConvexHullV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullNoScaleV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
 {
 }
 
-void physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_ConvexHullV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
+int physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_ConvexHullV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
+int physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_CapsuleV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
+int physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_CapsuleV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
+int physx::Gu::gjkPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, bool, unsigned char*, unsigned char*, unsigned char&, physx::Gu::GjkOutput&)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
+int physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
+int physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
+int physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
+int physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_BoxV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
+int physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_BoxV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_BoxV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
+int physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_BoxV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
+int physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_CapsuleV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
+int physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_CapsuleV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
+int physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_ConvexHullV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
+int physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_ConvexHullV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
+int physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_CapsuleV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
+int physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_CapsuleV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
+int physx::Gu::gjkRaycast(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkRaycastPenetration(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float, bool)
+int physx::Gu::gjkRaycastPenetration(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float, bool)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkRaycastPenetration(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float, bool)
+int physx::Gu::gjkRaycastPenetration(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float, bool)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkRaycastPenetration(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float, bool)
+int physx::Gu::gjkRaycastPenetration(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float, bool)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkRaycastPenetration(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float, bool)
+int physx::Gu::gjkRaycastPenetration(_cg_tmpl_physx_Gu_LocalConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float, bool)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkRaycastPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_BoxV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float, bool)
+int physx::Gu::gjkRaycastPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_BoxV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float, bool)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkRaycastPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_BoxV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float, bool)
+int physx::Gu::gjkRaycastPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_BoxV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float, bool)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkRaycastPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float, bool)
+int physx::Gu::gjkRaycastPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float, bool)
 {
+  return (int)0;
 }
 
 void physx::Gu::gjkRaycastPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_CapsuleV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float, bool)
 {
 }
 
-void physx::Gu::gjkRaycastPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float, bool)
+int physx::Gu::gjkRaycastPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_CapsuleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float, bool)
 {
+  return (int)0;
 }
 
-void physx::Gu::gjkRaycastPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_ConvexHullV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float, bool)
+int physx::Gu::gjkRaycastPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_ConvexHullV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float, bool)
 {
+  return (int)0;
 }
 
 void physx::Gu::gjkRaycastPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_BoxV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float, bool)
@@ -678,12 +730,14 @@ void physx::Gu::gjkRaycastPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_
 {
 }
 
-void physx::Gu::gjkRaycastPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float, bool)
+int physx::Gu::gjkRaycastPenetration(_cg_tmpl_physx_Gu_RelativeConvex_physx_Gu_TriangleV_const, _cg_tmpl_physx_Gu_LocalConvex_physx_Gu_ConvexHullV_const, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::FloatV&, physx::shdfnd::aos::Vec3V&, physx::shdfnd::aos::Vec3V&, float, bool)
 {
+  return (int)0;
 }
 
-void physx::Gu::initAABBTreeBuild(physx::Gu::AABBTreeBuildParams&, physx::Gu::NodeAllocator&, physx::Gu::BuildStats&, unsigned int*&)
+int physx::Gu::initAABBTreeBuild(physx::Gu::AABBTreeBuildParams&, physx::Gu::NodeAllocator&, physx::Gu::BuildStats&, unsigned int*&)
 {
+  return (int)0;
 }
 
 uint physx::Gu::intersectBoxVsMesh_RTREE(physx::Gu::Box const&, physx::Gu::TriangleMesh const&, physx::PxTransform const&, physx::PxMeshScale const&, physx::Gu::LimitedResults*)
@@ -743,8 +797,9 @@ int physx::Gu::intersectRaySphere(physx::PxVec3 const&, physx::PxVec3 const&, fl
   return (int)0;
 }
 
-void physx::Gu::intersectRaySphereBasic(physx::PxVec3 const&, physx::PxVec3 const&, float, physx::PxVec3 const&, float, float&, physx::PxVec3*)
+int physx::Gu::intersectRaySphereBasic(physx::PxVec3 const&, physx::PxVec3 const&, float, physx::PxVec3 const&, float, float&, physx::PxVec3*)
 {
+  return (int)0;
 }
 
 bool physx::Gu::intersectSphereBox(physx::Gu::Sphere const&, physx::Gu::Box const&)
@@ -757,8 +812,9 @@ uint physx::Gu::intersectSphereVsMesh_RTREE(physx::Gu::Sphere const&, physx::Gu:
   return (uint)0;
 }
 
-void physx::Gu::intersectTriangleBox(physx::Gu::BoxPadded const&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&)
+int physx::Gu::intersectTriangleBox(physx::Gu::BoxPadded const&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&)
 {
+  return (int)0;
 }
 
 void physx::Gu::intersectTriangleBox_ReferenceCode(physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&)
@@ -908,8 +964,9 @@ int physx::Gu::sweepBoxSphere(physx::Gu::Box const&, float, physx::PxVec3 const&
   return (int)0;
 }
 
-void physx::Gu::sweepBoxTriangle(physx::PxTriangle const&, physx::PxBounds3 const&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3&, physx::PxVec3&, float&, bool)
+int physx::Gu::sweepBoxTriangle(physx::PxTriangle const&, physx::PxBounds3 const&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3&, physx::PxVec3&, float&, bool)
 {
+  return (int)0;
 }
 
 int physx::Gu::sweepBoxTriangles(unsigned int, physx::PxTriangle const*, bool, physx::PxBoxGeometry const&, physx::PxTransform const&, physx::PxVec3 const&, float, physx::PxSweepHit&, unsigned int const*, float, _cg_tmpl_physx_PxFlags_physx_PxHitFlag_Enum_unsigned_short)
@@ -930,8 +987,9 @@ bool physx::Gu::sweepCapsuleBox(physx::Gu::Capsule const&, physx::PxTransform co
   return (bool)0;
 }
 
-void physx::Gu::sweepCapsuleCapsule(physx::Gu::Capsule const&, physx::Gu::Capsule const&, physx::PxVec3 const&, float, float&, physx::PxVec3&, physx::PxVec3&, unsigned int, unsigned short&)
+int physx::Gu::sweepCapsuleCapsule(physx::Gu::Capsule const&, physx::Gu::Capsule const&, physx::PxVec3 const&, float, float&, physx::PxVec3&, physx::PxVec3&, unsigned int, unsigned short&)
 {
+  return (int)0;
 }
 
 void physx::Gu::sweepCapsuleTriangles(unsigned int, physx::PxTriangle const*, bool, physx::PxCapsuleGeometry const&, physx::PxTransform const&, physx::PxVec3 const&, float, physx::PxSweepHit&, unsigned int const*, float, _cg_tmpl_physx_PxFlags_physx_PxHitFlag_Enum_unsigned_short)
@@ -958,8 +1016,9 @@ int physx::Gu::sweepSphereCapsule(physx::Gu::Sphere const&, physx::Gu::Capsule c
   return (int)0;
 }
 
-void physx::Gu::sweepSphereSphere(physx::PxVec3 const&, float, physx::PxVec3 const&, float, physx::PxVec3 const&, float&, physx::PxVec3&)
+int physx::Gu::sweepSphereSphere(physx::PxVec3 const&, float, physx::PxVec3 const&, float, physx::PxVec3 const&, float&, physx::PxVec3&)
 {
+  return (int)0;
 }
 
 int physx::Gu::sweepSphereTriangles(unsigned int, physx::PxTriangle const*, physx::PxVec3 const&, float, physx::PxVec3 const&, float, unsigned int const*, physx::PxSweepHit&, physx::PxVec3&, bool, bool, bool, bool)
@@ -977,6 +1036,7 @@ int physx::Gu::sweepSphereVSTri(physx::PxVec3 const*, physx::PxVec3 const&, phys
   return (int)0;
 }
 
-void physx::Gu::triBoxSweepTestBoxSpace(physx::PxTriangle const&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&, float, float&, bool)
+int physx::Gu::triBoxSweepTestBoxSpace(physx::PxTriangle const&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&, float, float&, bool)
 {
+  return (int)0;
 }

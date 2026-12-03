@@ -30,20 +30,24 @@ void google::protobuf::internal::AllAreInitialized(_cg_tmpl_google_protobuf_Repe
 {
 }
 
-void google::protobuf::internal::AllAreInitialized(_cg_tmpl_google_protobuf_RepeatedPtrField_google_protobuf_DescriptorProto_const)
+undefined4 google::protobuf::internal::AllAreInitialized(_cg_tmpl_google_protobuf_RepeatedPtrField_google_protobuf_DescriptorProto_const)
 {
+  return (undefined4)0;
 }
 
-void google::protobuf::internal::AllAreInitialized(_cg_tmpl_google_protobuf_RepeatedPtrField_google_protobuf_EnumDescriptorProto_const)
+undefined4 * google::protobuf::internal::AllAreInitialized(_cg_tmpl_google_protobuf_RepeatedPtrField_google_protobuf_EnumDescriptorProto_const)
 {
+  return (undefined4 *)0;
 }
 
-void google::protobuf::internal::AllAreInitialized(_cg_tmpl_google_protobuf_RepeatedPtrField_google_protobuf_FieldDescriptorProto_const)
+undefined4 google::protobuf::internal::AllAreInitialized(_cg_tmpl_google_protobuf_RepeatedPtrField_google_protobuf_FieldDescriptorProto_const)
 {
+  return (undefined4)0;
 }
 
-void google::protobuf::internal::AllAreInitialized(_cg_tmpl_google_protobuf_RepeatedPtrField_google_protobuf_UninterpretedOption_const)
+undefined4 google::protobuf::internal::AllAreInitialized(_cg_tmpl_google_protobuf_RepeatedPtrField_google_protobuf_UninterpretedOption_const)
 {
+  return (undefined4)0;
 }
 
 // ---- DefaultLogHandler @ 0x0163fca4 (100 字节)
@@ -60,6 +64,7 @@ void google::protobuf::internal::DefaultLogHandler(google::protobuf::LogLevel le
 // ---- DeleteLogSilencerCount @ 0x01640098 (46 字节)
 // 原库体: if (log_silencer_count_mutex_ != 0) { ~Mutex(); operator delete(); }
 //         log_silencer_count_mutex_ = 0;
+// ---- DeleteLogSilencerCount @ 0x01640098
 void google::protobuf::internal::DeleteLogSilencerCount()
 {
   if (log_silencer_count_mutex_ != 0)
@@ -87,6 +92,7 @@ void google::protobuf::internal::InitEmptyString()
 // 原库体: uVar1 = operator new(4); Mutex::Mutex(uVar1); log_silencer_count_mutex_ = uVar1;
 //         OnShutdown(&DeleteLogSilencerCount);
 // 注: OnShutdown 属关停链 (本批未实现), 调用保留以对齐原库调用顺序, 目前是空桩.
+// ---- InitLogSilencerCount @ 0x01640524
 void google::protobuf::internal::InitLogSilencerCount()
 {
   log_silencer_count_mutex_ = new Mutex;
@@ -96,6 +102,7 @@ void google::protobuf::internal::InitLogSilencerCount()
 // ---- InitLogSilencerCountOnce @ 0x0163fdd8 (20 字节)
 // 原库体: GoogleOnceInit(&log_silencer_count_init_, &InitLogSilencerCount);
 // 等价改写为静态标志 (见文件头说明).
+// ---- InitLogSilencerCountOnce @ 0x0163fdd8
 void google::protobuf::internal::InitLogSilencerCountOnce()
 {
   if (log_silencer_count_inited)

@@ -15,7 +15,7 @@ bool parse_identifier(_cg_tmpl_std_basic_istream_char_std_char_traits_char, _cg_
 uint parse_null(_cg_tmpl_std_basic_istream_char_std_char_traits_char);  // 0x016398b0
 bool parse_number(_cg_tmpl_std_basic_istream_char_std_char_traits_char, long double&);  // 0x01639698
 void parse_object(_cg_tmpl_std_basic_istream_char_std_char_traits_char, jsonxx::Object&);  // 0x0163d3d4
-void parse_string(_cg_tmpl_std_basic_istream_char_std_char_traits_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x016398d4
+int parse_string(_cg_tmpl_std_basic_istream_char_std_char_traits_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x016398d4
 void parse_value(_cg_tmpl_std_basic_istream_char_std_char_traits_char, jsonxx::Value&);  // 0x0163d53c
 int * reformat(_cg_tmpl_std_basic_istream_char_std_char_traits_char);  // 0x0163dcb0
 undefined4 reformat(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0163dd88

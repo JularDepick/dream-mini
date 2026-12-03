@@ -72,6 +72,7 @@ void Ogre::OGLPixelBufferPool::getSupportedParam(Ogre::HardwareBufferUsage, Ogre
 
 // ---- getSurfaceSize @ 0x00f87454 ----
 // 原库: 宽高各自右移 level 位, 下溢到 0 时按 1 处理.
+// ---- getSurfaceSize_2 @ 0x00f87454
 void Ogre::OGLPixelBufferPool::getSurfaceSize(unsigned int level, unsigned int& width,
                                              unsigned int& height)
 {
@@ -103,6 +104,7 @@ undefined4 Ogre::OGLPixelBufferPool::onResetDevice()
 // ---- releasePixelBufferSysTexture @ 0x00f87138 ----
 // 反汇编: [r1+0x14] 为 GL 纹理号, 非空且第二参真时 glDeleteTextures(1, &tex), 再清 0;
 // 末句把 this+0x50 所指计数结构的 +0x8 递减(同一 +0x8 在 createPixelBufferSysTexture 里递增).
+// ---- releasePixelBufferSysTexture_2 @ 0x00f87138
 void Ogre::OGLPixelBufferPool::releasePixelBufferSysTexture(Ogre::OGLHardwarePixelBuffer* pixelBuffer,
                                                            bool deleteTexture)
 {

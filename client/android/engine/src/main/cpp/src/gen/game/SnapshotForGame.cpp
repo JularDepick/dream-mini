@@ -10,8 +10,9 @@ SnapshotForGame::~SnapshotForGame()
 {
 }
 
-void SnapshotForGame::GetHashMd5(long long, int)
+int SnapshotForGame::GetHashMd5(long long, int)
 {
+  return (int)0;
 }
 
 void SnapshotForGame::GetHashPath(long long, int, int)
@@ -46,8 +47,9 @@ undefined4 SnapshotForGame::getSnapshotPath(int)
   return (undefined4)0;
 }
 
-void SnapshotForGame::isExistIntroImg(long long, int)
+undefined4 SnapshotForGame::isExistIntroImg(long long, int)
 {
+  return (undefined4)0;
 }
 
 // ---- isSnapshotFinished @ 009f5344

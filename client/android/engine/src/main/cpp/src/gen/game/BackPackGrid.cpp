@@ -762,8 +762,9 @@ void BackPackGrid::save(flatbuffers::FlatBufferBuilder&)
 }
 
 // ---- saveWithIndex @ 006f9a88
-void BackPackGrid::saveWithIndex(flatbuffers::FlatBufferBuilder&)
+undefined4 BackPackGrid::saveWithIndex(flatbuffers::FlatBufferBuilder&)
 {
+  return (undefined4)0;
 }
 
 // ---- setDuration @ 006f8184

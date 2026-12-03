@@ -289,16 +289,18 @@ void physx::Dy::getFrictionPatches(physx::Dy::CorrelationBuffer&, unsigned char 
 {
 }
 
-void physx::Dy::getImpulseResponse(physx::Dy::SolverExtBody const&, physx::Cm::SpatialVector const&, physx::Cm::SpatialVector&, float, float, physx::Dy::SolverExtBody const&, physx::Cm::SpatialVector const&, physx::Cm::SpatialVector&, float, float, physx::Cm::SpatialVectorF*, bool)
+float physx::Dy::getImpulseResponse(physx::Dy::SolverExtBody const&, physx::Cm::SpatialVector const&, physx::Cm::SpatialVector&, float, float, physx::Dy::SolverExtBody const&, physx::Cm::SpatialVector const&, physx::Cm::SpatialVector&, float, float, physx::Cm::SpatialVectorF*, bool)
 {
+  return 0.0f;
 }
 
 void physx::Dy::getImpulseResponse(physx::Dy::SolverExtBody const&, physx::Cm::SpatialVectorV const&, physx::Cm::SpatialVectorV&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::FloatV const&, physx::Dy::SolverExtBody const&, physx::Cm::SpatialVectorV const&, physx::Cm::SpatialVectorV&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::FloatV const&, physx::Cm::SpatialVectorV*, bool)
 {
 }
 
-void physx::Dy::getImpulseResponse(physx::Dy::SolverExtBodyStep const&, physx::Cm::SpatialVector const&, physx::Cm::SpatialVector&, float, float, physx::Dy::SolverExtBodyStep const&, physx::Cm::SpatialVector const&, physx::Cm::SpatialVector&, float, float, bool)
+float physx::Dy::getImpulseResponse(physx::Dy::SolverExtBodyStep const&, physx::Cm::SpatialVector const&, physx::Cm::SpatialVector&, float, float, physx::Dy::SolverExtBodyStep const&, physx::Cm::SpatialVector const&, physx::Cm::SpatialVector&, float, float, bool)
 {
+  return 0.0f;
 }
 
 void physx::Dy::getImpulseResponse(physx::Dy::SolverExtBodyStep const&, physx::Cm::SpatialVectorV const&, physx::Cm::SpatialVectorV&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::FloatV const&, physx::Dy::SolverExtBodyStep const&, physx::Cm::SpatialVectorV const&, physx::Cm::SpatialVectorV&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::FloatV const&, bool)

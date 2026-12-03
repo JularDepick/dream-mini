@@ -22,7 +22,7 @@ public:
   undefined4 callString(char const*, int);  // 0x00ee5ffc
   void callStringForMiniCode_Task(char const*, int&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00ee6180
   bool callStringNoBack(char const*, int);  // 0x00ee5c98
-  void callStringWithLuaThreadPool(char const*, int);  // 0x00ee5df4
+  int callStringWithLuaThreadPool(char const*, int);  // 0x00ee5df4
   undefined4 checkCallValid(char const*);  // 0x00ee5c20
   void clearUserTypePointer(char const*);  // 0x00ee6b10
   void destroy();  // 0x00ee6ba4

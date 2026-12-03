@@ -97,8 +97,9 @@ void ClientActorLaser::setNeedClearEx(int arg1)
   return;
 }
 
-void ClientActorLaser::getActorGiant()
+undefined4 * ClientActorLaser::getActorGiant()
 {
+  return (undefined4 *)0;
 }
 
 undefined4 ClientActorLaser::getTransformState()

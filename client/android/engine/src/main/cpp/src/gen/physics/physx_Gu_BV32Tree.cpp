@@ -51,9 +51,18 @@ void physx::Gu::BV32Tree::exportExtraData(physx::PxSerializationContext&)
 {
 }
 
-void physx::Gu::BV32Tree::importExtraData(physx::PxDeserializationContext&)
+// ---- importExtraData @ 0x015684d8 ----
+// 原库把反序列化游标 (+0x04) 先上取整到 16 字节, 再按本树 +0x14 个结点 * 0x490 字节加长游标,
+// 并把对齐后的起点记到 +0x1c; 本类非多态, 裸偏移即宿主偏移.
+void physx::Gu::BV32Tree::importExtraData(physx::PxDeserializationContext& context)
 {
+  unsigned char* base = reinterpret_cast<unsigned char*>(this);
+  unsigned char* cursor = reinterpret_cast<unsigned char*>(&context) + 0x04;
+  const unsigned int start = (*reinterpret_cast<unsigned int*>(cursor) + 0xfU) & 0xfffffff0U;
+  *reinterpret_cast<unsigned int*>(cursor) = *reinterpret_cast<unsigned int*>(base + 0x14) * 0x490u + start;
+  *reinterpret_cast<unsigned int*>(base + 0x1c) = start;
 }
+
 
 undefined4 physx::Gu::BV32Tree::init(physx::Gu::SourceMesh*, physx::PxBounds3 const&)
 {

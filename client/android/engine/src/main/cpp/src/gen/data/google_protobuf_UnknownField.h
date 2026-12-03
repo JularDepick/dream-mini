@@ -39,7 +39,7 @@ public:
   void Delete();    // 0x016690a6
   // 以下两个依赖 io::CodedOutputStream, 该类型在树内只有前置声明, 体未转写.
   void SerializeLengthDelimitedNoTag(google::protobuf::io::CodedOutputStream *);  // 0x016691a6
-  void SerializeLengthDelimitedNoTagToArray(unsigned char *);  // 0x016691d4
+  int SerializeLengthDelimitedNoTagToArray(unsigned char *);  // 0x016691d4, 返回槽在 r0
 
   uint32_t number_;  // +0x00 字段号
   int32_t type_;     // +0x04 见 Type

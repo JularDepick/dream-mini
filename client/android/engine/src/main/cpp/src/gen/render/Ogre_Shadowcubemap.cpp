@@ -49,6 +49,7 @@ void Ogre::Shadowcubemap::SetLightPosRange(Ogre::WorldPos const&, float)
 
 // ---- getCameras @ 0x00e9a7a4 ----
 // 原库: 把 +0x24 起的 6 个相机指针槽原样拷到 out[0..5].
+// ---- getCameras_2 @ 0x00e9a7a4
 void Ogre::Shadowcubemap::getCameras(Ogre::Camera** cameras)
 {
   const unsigned int* slots = thAt<0x24, unsigned int>(this);

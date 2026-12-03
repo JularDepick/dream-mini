@@ -19,6 +19,7 @@ byte physx::Cct::shapeHitCallback(physx::Cct::InternalCBData_OnHit const*, physx
   return (byte)0;
 }
 
-void physx::Cct::userHitCallback(physx::Cct::InternalCBData_OnHit const*, physx::Cct::SweptContact const&, physx::PxVec3 const&, float)
+int physx::Cct::userHitCallback(physx::Cct::InternalCBData_OnHit const*, physx::Cct::SweptContact const&, physx::PxVec3 const&, float)
 {
+  return 0;
 }

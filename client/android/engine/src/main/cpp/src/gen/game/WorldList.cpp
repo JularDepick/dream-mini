@@ -3,8 +3,12 @@
 #include "gen/game/WorldList.h"
 #include "gen/game/_rebuild32.h"
 
+// ---- WorldList @ 0x00a33740 ----
 WorldList::WorldList()
 {
+  f0000_u32 = 0;
+  f0004_ptr = 0;
+  f0008_ptr = 0;
 }
 
 WorldList::~WorldList()
@@ -178,9 +182,13 @@ void WorldList::getNumOpenWorld()
   }
 }
 
+// ---- getNumWorld @ 0x00a33e14 ----
 int WorldList::getNumWorld()
 {
-  return (int)0;
+  /* 首尾槽各存一个 32 位指针令牌, 还原成真实地址后按 4 字节元素数求长度. */
+  uintptr_t begin = rbGetPtrSlot(f0000_u32);
+  uintptr_t end = rbGetPtrSlot(f0004_ptr);
+  return (int)((end - begin) >> 2);
 }
 
 // ---- getRecentlyOpenedWorldId @ 00a33d98
@@ -206,14 +214,31 @@ undefined8 WorldList::getRecentlyOpenedWorldId()
   return ((uint64_t)uVar5 << 32) | (uint64_t)uVar4;
 }
 
-undefined4 WorldList::getWorldDesc(int)
+// ---- getWorldDesc @ 0x00a33e20 ----
+undefined4 WorldList::getWorldDesc(int arg1)
 {
-  return (undefined4)0;
+  uint32_t uVar1 = (uint32_t)getNumWorld();
+  uint32_t t = (uint32_t)((((int32_t)arg1 >> 0x1f) - ((int32_t)uVar1 >> 0x1f)) +
+                          (int32_t)(uVar1 <= (uint32_t)arg1));
+  if (((t & 0xff) == 0) && (-1 < arg1)) {
+    return rbPtrCast<uint32_t>(f0000_u32)[arg1];
+  }
+  return 0;
 }
 
-undefined4 WorldList::getWorldGameLabel(int)
+// ---- getWorldGameLabel @ 0x00a33e48 ----
+undefined4 WorldList::getWorldGameLabel(int arg1)
 {
-  return (undefined4)0;
+  uint32_t uVar1 = (uint32_t)getNumWorld();
+  uint32_t t = (uint32_t)((((int32_t)arg1 >> 0x1f) - ((int32_t)uVar1 >> 0x1f)) +
+                          (int32_t)(uVar1 <= (uint32_t)arg1));
+  if (((t & 0xff) == 0) && (-1 < arg1)) {
+    uint32_t iVar3 = rbPtrCast<uint32_t>(f0000_u32)[arg1];
+    if (iVar3 != 0) {
+      return rbPtrCast<uint32_t>(iVar3)[0x20];
+    }
+  }
+  return 0;
 }
 
 void WorldList::initMy(tagCSMyOWList const&)

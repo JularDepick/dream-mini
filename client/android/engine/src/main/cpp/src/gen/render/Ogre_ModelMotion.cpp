@@ -316,6 +316,7 @@ void ModelMotion::PlayForcePE(Ogre::Entity* entity, Ogre::Vector3 pos, float arg
 // EventTriggerObjectMotion(0x48), 并从 src 的 0x16..0x21 扩展字段取参;
 // MotionElementData 这些字段(0x14 起)未具名且其头文件不在本批范围, 先按未识别类型
 // 返回 0(与原库未知类型的 software_udf 崩溃路径不同, 走 LoadFromSource 的空表语义).
+// ---- CreateObjMotionFromSrc_2 @ 0x00ec7d90
 Ogre::ObjectMotion* ModelMotion::CreateObjMotionFromSrc(Ogre::MotionElementData* src)
 {
   (void)src;
@@ -326,6 +327,7 @@ Ogre::ObjectMotion* ModelMotion::CreateObjMotionFromSrc(Ogre::MotionElementData*
 // 原库: 存源指针并 addRef; 从源 0x14(时长)/0x18(名字)/0x1c(循环)/0x20(LOD) 取值;
 // 遍历源 0x24..0x28 的子元素表逐个 CreateObjMotionFromSrc, 按子元素 0x28 的父序号
 // SetParent 接线后入表. 所需字段见文件头清单, 先按空表处理.
+// ---- LoadFromSource_2 @ 0x00ec7fa8
 void ModelMotion::LoadFromSource(Ogre::EntityMotionData* src)
 {
   mSource = src;
@@ -340,6 +342,7 @@ void ModelMotion::LoadFromSource(Ogre::EntityMotionData* src)
 // 原库: ResourceManager::saveMemory 决定预算, 令牌未清先 breakLoad, 组路径名后
 // backgroundLoad(令牌写 0x38)或 blockLoad(同步 LoadFromSource). ResourceManager
 // 加载面与 LoadWrap::backgroundLoad 的令牌返回(现声明 void)不在本批范围.
+// ---- LoadFromName_2 @ 0x00ec8120
 void ModelMotion::LoadFromName(Ogre::FixedString const& name, bool sync)
 {
   (void)name;
@@ -349,6 +352,7 @@ void ModelMotion::LoadFromName(Ogre::FixedString const& name, bool sync)
 
 // ---- LoadAvatarEffect @ 00ec8204
 // 同 LoadFromName, 仅路径模板不同(avatar 特效).
+// ---- LoadAvatarEffect_2 @ 0x00ec8204
 void ModelMotion::LoadAvatarEffect(int id, bool sync)
 {
   (void)id;

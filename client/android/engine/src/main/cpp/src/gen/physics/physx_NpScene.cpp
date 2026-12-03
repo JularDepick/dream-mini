@@ -2,6 +2,8 @@
 // class: physx::NpScene  (namespace-to-class rewrite)
 #include "gen/physics/physx_NpScene.h"
 
+#include "gen/th_abi.h"
+
 physx::NpScene::NpScene(physx::PxSceneDesc const&)
 {
 }
@@ -346,10 +348,16 @@ void physx::NpScene::processCallbacks(physx::PxBaseTask*)
 
 }
 
-// ---- vt[58] ----
-void physx::NpScene::fetchResultsFinish(unsigned int*)
+// ---- vt[58] ---- @ 0x011d10f0
+// 原库: +0x18d2 单字节清零, 跑接触回调, 出参非空时写 0.
+void physx::NpScene::fetchResultsFinish(unsigned int* errorState)
 {
-
+  *thAt<0x18d2, unsigned char>(this) = 0u;
+  fetchResultsPostContactCallbacks();
+  if (errorState != nullptr)
+  {
+    *errorState = 0u;
+  }
 }
 
 // ---- vt[59] ----
@@ -370,10 +378,18 @@ void physx::NpScene::getGravity() const
 
 }
 
-// ---- vt[62] ----
-void physx::NpScene::setBounceThresholdVelocity(float)
+// ---- vt[62] ---- @ 0x011c6674
+// 原库: +0x12c1 单字节为 0 时写核对象 (+0x40c 指向) 的 +0x54, 写入前把符号位翻转;
+// 否则缓存到 +0x15b8 并把 +0x15cc 的 2 号脏位置起.
+void physx::NpScene::setBounceThresholdVelocity(float threshold)
 {
-
+  if (*thAt<0x12c1, unsigned char>(this) == 0u)
+  {
+    *reinterpret_cast<float*>(static_cast<char*>(*thAt<0x40c, void*>(this)) + 0x54) = -threshold;
+    return;
+  }
+  *thAt<0x15b8, float>(this) = threshold;
+  *thAt<0x15cc, unsigned int>(this) = *thAt<0x15cc, unsigned int>(this) | 2u;
 }
 
 // ---- vt[63] ----
@@ -400,10 +416,11 @@ void physx::NpScene::getFrictionOffsetThreshold() const
 
 }
 
-// ---- vt[67] ----
-void physx::NpScene::setFrictionType(physx::PxFrictionType::Enum)
+// ---- vt[67] ---- @ 0x011c6884
+// 原库: 直接把枚举写进核对象 (+0x40c 指向) 的 +0x70.
+void physx::NpScene::setFrictionType(physx::PxFrictionType::Enum frictionType)
 {
-
+  *reinterpret_cast<unsigned int*>(static_cast<char*>(*thAt<0x40c, void*>(this)) + 0x70) = static_cast<unsigned int>(frictionType);
 }
 
 // ---- vt[68] ----
@@ -490,10 +507,11 @@ void physx::NpScene::forceDynamicTreeRebuild(bool, bool)
 
 }
 
-// ---- vt[82] ----
-void physx::NpScene::setSceneQueryUpdateMode(physx::PxSceneQueryUpdateMode::Enum)
+// ---- vt[82] ---- @ 0x011c6034
+// 原库: 枚举写 +0x16c0.
+void physx::NpScene::setSceneQueryUpdateMode(physx::PxSceneQueryUpdateMode::Enum updateMode)
 {
-
+  *thAt<0x16c0, unsigned int>(this) = static_cast<unsigned int>(updateMode);
 }
 
 // ---- vt[83] ----
@@ -634,10 +652,18 @@ unsigned int physx::NpScene::getContactReportStreamBufferSize() const
   return (unsigned int)0;
 }
 
-// ---- vt[106] ----
-void physx::NpScene::setSolverBatchSize(unsigned int)
+// ---- vt[106] ---- @ 0x011c6960
+// 原库: +0x12c1 单字节为 0 时写核对象 (+0x40c 指向) 的 +0x68;
+// 否则缓存到 +0x15c0 并把 +0x15cc 的 0x10 脏位置起.
+void physx::NpScene::setSolverBatchSize(unsigned int batchSize)
 {
-
+  if (*thAt<0x12c1, unsigned char>(this) == 0u)
+  {
+    *reinterpret_cast<unsigned int*>(static_cast<char*>(*thAt<0x40c, void*>(this)) + 0x68) = batchSize;
+    return;
+  }
+  *thAt<0x15c0, unsigned int>(this) = batchSize;
+  *thAt<0x15cc, unsigned int>(this) = *thAt<0x15cc, unsigned int>(this) | 0x10u;
 }
 
 // ---- vt[107] ----
@@ -646,10 +672,18 @@ unsigned int physx::NpScene::getSolverBatchSize() const
   return (unsigned int)0;
 }
 
-// ---- vt[108] ----
-void physx::NpScene::setSolverArticulationBatchSize(unsigned int)
+// ---- vt[108] ---- @ 0x011c69ac
+// 原库: +0x12c1 单字节为 0 时写核对象 (+0x40c 指向) 的 +0x6c;
+// 否则缓存到 +0x15c4 并把 +0x15cc 的 0x80 脏位置起.
+void physx::NpScene::setSolverArticulationBatchSize(unsigned int batchSize)
 {
-
+  if (*thAt<0x12c1, unsigned char>(this) == 0u)
+  {
+    *reinterpret_cast<unsigned int*>(static_cast<char*>(*thAt<0x40c, void*>(this)) + 0x6c) = batchSize;
+    return;
+  }
+  *thAt<0x15c4, unsigned int>(this) = batchSize;
+  *thAt<0x15cc, unsigned int>(this) = *thAt<0x15cc, unsigned int>(this) | 0x80u;
 }
 
 // ---- vt[109] ----
@@ -694,10 +728,11 @@ unsigned int physx::NpScene::getFrozenActors(unsigned int&)
   return (unsigned int)0;
 }
 
-// ---- vt[116] ----
-void physx::NpScene::setFrozenActorFlag(bool)
+// ---- vt[116] ---- @ 0x011c5f3c
+// 原库: 只写 +0x18d3 单字节.
+void physx::NpScene::setFrozenActorFlag(bool frozen)
 {
-
+  *thAt<0x18d3, unsigned char>(this) = frozen ? 1u : 0u;
 }
 
 // ---- vt[117] ----

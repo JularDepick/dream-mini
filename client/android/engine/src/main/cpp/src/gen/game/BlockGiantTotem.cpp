@@ -79,12 +79,14 @@ int * BlockGiantTotem::newObject()
   return (int *)new BlockGiantTotem();
 }
 
-void BlockGiantTotem::stepUpdateCleanArea(int, World*, WCoord const&, int, int, int, int)
+undefined4 BlockGiantTotem::stepUpdateCleanArea(int, World*, WCoord const&, int, int, int, int)
 {
+  return (undefined4)0;
 }
 
-void BlockGiantTotem::stepUpdatePolluteArea(int, World*, WCoord const&, int, int, int, int)
+undefined4 * BlockGiantTotem::stepUpdatePolluteArea(int, World*, WCoord const&, int, int, int, int)
 {
+  return (undefined4 *)0;
 }
 
 static_assert(sizeof(BlockGiantTotem_layout32) == 4, "sizeof mismatch for BlockGiantTotem");

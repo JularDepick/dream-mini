@@ -39,7 +39,7 @@ public:
   virtual undefined4 getNumSwitch() = 0;  // vt[96] descendant own=__cxa_pure_virtual
   // ---- non-virtual member functions ----
   int getMaxSidePower(World*, WCoord const&, int);  // 0x00da3c18
-  void getOneSideBlockPower(World*, WCoord const&, DirectionType);  // 0x00da3bac
+  undefined4 getOneSideBlockPower(World*, WCoord const&, DirectionType);  // 0x00da3bac, 返回槽在 r0
   void getTwoSidePower(int&, int&, World*, WCoord const&, int);  // 0x00da3cac
   bool repeaterDifferentDir(World*, WCoord const&, int);  // 0x00da3a2c
   // ---- fields (offset / type / confidence), from struct-extract ----

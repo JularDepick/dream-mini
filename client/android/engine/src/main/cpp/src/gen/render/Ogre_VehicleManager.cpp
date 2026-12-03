@@ -21,6 +21,7 @@ void Ogre::VehicleManager::addVehicle(unsigned int, physx::PxVehicleWheels*)
 {
 }
 
+// ---- clearTelemetryData @ 0x00b223e0
 void Ogre::VehicleManager::clearTelemetryData()
 {
   if (((int32_t)(*thAt<0xf0, int32_t>(this))) != (0)) {

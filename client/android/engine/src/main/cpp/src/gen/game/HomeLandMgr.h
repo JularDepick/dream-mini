@@ -43,7 +43,7 @@ public:
   void UpdateHomeLandRanchOneAnimalFromClient(game::ch::PB_HomeLandRanchUpdateAnimalStateCH);  // 0x00b06f70
   uint canEditBlock(World*, WCoord const&);  // 0x00b0a528
   uint canRecover(WCoord const&, int, bool);  // 0x00b0d78c
-  void checkEditBlock(World*, WCoord const&);  // 0x00b0a498
+  undefined4 checkEditBlock(World*, WCoord const&);  // 0x00b0a498, 返回槽在 r0
   void clearSummonPet();  // 0x00b094c4
   undefined4 clickHomeActor(ClientActor*);  // 0x00b079a4
   int clickHomeBlock(WCoord);  // 0x00b0e760
@@ -56,7 +56,7 @@ public:
   void freePet(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00b0ad28
   void getChunkListByType(HomeLandRegionType);  // 0x00b07ef4
   int getHomeLandLivingData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00b097c8
-  void getHomeLandLivingProgressData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int&, int&);  // 0x00b098d8
+  undefined4 getHomeLandLivingProgressData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int&, int&);  // 0x00b098d8, 返回槽在 r0
   void getHomeRegionConfig(int, int, _cg_tmpl_std_vector_int_std_allocator_int);  // 0x00b0be28
   uint getHomelandNoSelfBuildChangeBlock(int, int);  // 0x00b0a3f4
   undefined4 getNpcActor(HomeLandNpcType);  // 0x00b0880c
@@ -66,7 +66,7 @@ public:
   undefined4 getSpawnRotateRaw();  // 0x00b07d94
   undefined4 getSpecialBlockNumber(int, int);  // 0x00b0858c
   undefined4 getTypeWithPos(int, int);  // 0x00b0725c
-  void initFarm();  // 0x00b07da4
+  undefined4 initFarm();  // 0x00b07da4, 返回槽在 r0
   void initFarmlandUnlockSign(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00b0a640
   void initHomelandPetInfo(HomelandPetData);  // 0x00b0b428
   void initHomelandRank(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00b078d4

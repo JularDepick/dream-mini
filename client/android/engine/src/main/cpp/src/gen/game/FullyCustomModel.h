@@ -46,8 +46,8 @@ public:
   void loadDownloadSubCMs(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_bool_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_bool, int);  // 0x0074cd8c
   void loadOneFullyCustomBoneData(FBSave::FullyCustomBoneData const*, _cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_bool_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_bool, int&, LoadMapModData*);  // 0x00755c10
   void moveMapAvatarModelToRes(long long, FullyCustomBoneData*, bool, int);  // 0x0074ee00
-  void moveResAvatarModelToMap(long long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, FullyCustomBoneData*, bool, int);  // 0x0074e734
-  void moveSubModelRes(int, long long, FullyCustomBoneData*, bool);  // 0x0074efd4
+  undefined4 moveResAvatarModelToMap(long long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, FullyCustomBoneData*, bool, int);  // 0x0074e734, 返回槽在 r0
+  undefined4 moveSubModelRes(int, long long, FullyCustomBoneData*, bool);  // 0x0074efd4, 返回槽在 r0
   void oneBoneDataConvertToMotion(FullyCustomBoneData*, _cg_tmpl_std_map_int_CustomMotion_std_less_int_std_allocator_std_pair_int_const_CustomMotion, int, int&);  // 0x00758f2c
   void packingFcmConvertFcm();  // 0x0074fa40
   undefined4 placeDirConverAngle();  // 0x0074e6d8

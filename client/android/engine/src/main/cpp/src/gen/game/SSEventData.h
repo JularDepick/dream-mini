@@ -17,7 +17,7 @@ public:
   virtual ~SSEventData();  // vt[0..1]
   // ---- non-virtual member functions ----
   void EventTrigger(char const*, ObserverEvent const*);  // 0x00f8d914
-  void IsActive();  // 0x00f8d598
+  undefined4 IsActive();  // 0x00f8d598, 返回槽在 r0
   void OnActor(char const*, ObserverEvent const*);  // 0x00f8da00
   void OnBlock(char const*, ObserverEvent const*);  // 0x00f8d9a4
   void OnBuffer(char const*, ObserverEvent const*);  // 0x00f8dac0

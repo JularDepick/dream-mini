@@ -65,8 +65,9 @@ undefined4 BlockBookCabinet::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-void BlockBookCabinet::get2DRealAngle(Ogre::Vector2 const&, Ogre::Vector2 const&)
+float BlockBookCabinet::get2DRealAngle(Ogre::Vector2 const&, Ogre::Vector2 const&)
 {
+  return 0.0f;
 }
 
 int BlockBookCabinet::getBookCabinetBlockDir(World*, WCoord const&)
@@ -74,8 +75,9 @@ int BlockBookCabinet::getBookCabinetBlockDir(World*, WCoord const&)
   return (int)0;
 }
 
-void BlockBookCabinet::getBookTriggerIndex(int, Ogre::Vector3 const&)
+undefined4 BlockBookCabinet::getBookTriggerIndex(int, Ogre::Vector3 const&)
 {
+  return (undefined4)0;
 }
 
 char BlockBookCabinet::getBookTriggerIndexOnVehicle(Ogre::Vector3 const&, Ogre::Vector3 const&)

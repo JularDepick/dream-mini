@@ -28,8 +28,9 @@ undefined4 AquaticLocomotion::AccumulateForce(Ogre::Vector3&, Ogre::Vector3 cons
   return (undefined4)0;
 }
 
-void AquaticLocomotion::GetSpeedInWater()
+float AquaticLocomotion::GetSpeedInWater()
 {
+  return 0.0f;
 }
 
 // ---- SetBehaviorTypeWeight @ 00d4dbec

@@ -98,8 +98,9 @@ int BlockElectricUnit::getMaxSidePower(World*, WCoord const&, int)
   return (int)0;
 }
 
-void BlockElectricUnit::getOneSideBlockPower(World*, WCoord const&, DirectionType)
+undefined4 BlockElectricUnit::getOneSideBlockPower(World*, WCoord const&, DirectionType)
 {
+  return (undefined4)0;
 }
 
 void BlockElectricUnit::getTwoSidePower(int&, int&, World*, WCoord const&, int)

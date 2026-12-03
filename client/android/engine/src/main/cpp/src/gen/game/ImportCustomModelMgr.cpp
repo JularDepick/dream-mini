@@ -68,8 +68,9 @@ undefined4 ImportCustomModelMgr::getImportHandModel(_cg_tmpl_std_basic_string_ch
   return (undefined4)0;
 }
 
-void ImportCustomModelMgr::getImportModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int*, int)
+undefined4 ImportCustomModelMgr::getImportModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int*, int)
 {
+  return (undefined4)0;
 }
 
 void ImportCustomModelMgr::getModelIcon(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int&, int&, int&, int&, int&, int&, int&)
@@ -143,8 +144,9 @@ void ImportCustomModelMgr::preLoadMapImportCustomModelData(long long, int)
 {
 }
 
-void ImportCustomModelMgr::reEncryptImportCustomModel(long long, int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+undefined4 ImportCustomModelMgr::reEncryptImportCustomModel(long long, int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
+  return (undefined4)0;
 }
 
 bool ImportCustomModelMgr::removeMapImportCustomModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

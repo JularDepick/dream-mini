@@ -59,8 +59,17 @@ int ClientActorAttract::getObjType()
   return 0x2f;
 }
 
-void ClientActorAttract::getViewBox(CollideAABB&)
+// ---- getViewBox @ 0x00d5b630 ----
+void ClientActorAttract::getViewBox(CollideAABB& aabb)
 {
+  int *out = reinterpret_cast<int *>(&aabb);
+  uint32_t body = f00a8_u32;
+  out[4] = *(int *)((uintptr_t)body + 0x40) - (int)f01c4_u32;
+  out[5] = *(int *)((uintptr_t)body + 0x44) - (int)f01c8_u32;
+  out[3] = *(int *)((uintptr_t)body + 0x3c) - (int)f01c0_u32;
+  out[0] = (int)f01c0_u32;
+  out[1] = (int)f01c4_u32;
+  out[2] = (int)f01c8_u32;
 }
 
 void ClientActorAttract::init(int, ClientActor*)

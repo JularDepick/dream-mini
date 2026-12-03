@@ -4,6 +4,7 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/game/CoordInteract.h"
 #include "gen/render/Ogre_Model.h"
+#include "gen/render/Ogre_Camera.h"
 #include "gen/render/Ogre_Vector3.h"
 #include "gen/th_abi.h"
 
@@ -116,8 +117,11 @@ void ModelView::detachRootNode(int)
 {
 }
 
-void ModelView::getActorBody(int)
+// ---- getActorBody @ 00f2cf34 ----
+void ModelView::getActorBody(int arg1)
 {
+  getActorbody(arg1);
+    return;
 }
 
 undefined4 ModelView::getActorOnScreenPoint(int, int)
@@ -323,8 +327,13 @@ void ModelView::setCameraLookAt(float, float, float, float, float, float)
 {
 }
 
-void ModelView::setCameraPosition(int, int, int)
+// ---- setCameraPosition @ 00f2b84c ----
+void ModelView::setCameraPosition(int arg1, int arg2, int arg3)
 {
+  // 原库把三个整型尺寸转交 +0x16c 处的相机对象.
+  Ogre::Camera *camera = reinterpret_cast<Ogre::Camera *>(*thAt<0x16c, uintptr_t>(this));
+  camera->setCamera(arg1, arg2, arg3);
+  return;
 }
 
 void ModelView::setCameraWidthFov(float)
@@ -362,8 +371,19 @@ void ModelView::setIsNeedRealFullScreen(bool arg1)
   return;
 }
 
-void ModelView::setModelAngle(bool, float, float, float, int)
+// ---- setModelAngle @ 00f2b038 ----
+void ModelView::setModelAngle(bool arg1, float arg2, float arg3, float arg4, int arg5)
 {
+  // 原库按槽位号取一组 0x30 字节的角度记录, 置 +0x1ac 的脏位并写三轴角度.
+  if (static_cast<unsigned int>(arg5) < 6u && arg1) {
+    char *slot = reinterpret_cast<char *>(this) + thOffset<0x1ac>() +
+                 static_cast<std::size_t>(arg5) * 0x30;
+    *reinterpret_cast<unsigned char *>(slot) = 1;
+    *reinterpret_cast<float *>(slot + 4) = arg2;
+    *reinterpret_cast<float *>(slot + 8) = arg3;
+    *reinterpret_cast<float *>(slot + 0xc) = arg4;
+  }
+  return;
 }
 
 // ---- setPosition @ 00f2b488 ----

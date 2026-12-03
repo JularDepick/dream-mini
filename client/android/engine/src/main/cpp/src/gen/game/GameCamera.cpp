@@ -3,13 +3,21 @@
 #include "gen/game/GameCamera.h"
 #include "gen/game/CameraModel.h"
 #include "gen/th_abi.h"
+#include "gen/render/Ogre_CameraAnimation.h"
 
 GameCamera::GameCamera()
 {
 }
 
+// ---- ~GameCamera @ 0072b68c ----
 GameCamera::~GameCamera()
 {
+  // 原库: 成员槽 +0x20 非空时按虚表槽 1 (+0x4, 删除析构) 回收.
+    uint32_t *obj = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(f0020_ptr));
+    if (obj != 0) {
+      reinterpret_cast<void (*)(void *)>(obj[1])(obj);
+    }
+    return;
 }
 
 int * GameCamera::CalCollidedEyePos(World*, Ogre::WorldPos const&, Ogre::Vector3 const&, float)
@@ -41,8 +49,10 @@ void GameCamera::disableZoom()
 {
 }
 
+// ---- endCaptureAnim @ 0x0072d104 ----
 void GameCamera::endCaptureAnim()
 {
+  reinterpret_cast<Ogre::CameraAnimation *>((uintptr_t)f00a8_u32)->endCapture();
 }
 
 // ---- getBobbing @ 0072b6b0
@@ -157,8 +167,10 @@ void GameCamera::setZoomInOut(float, int, int)
 {
 }
 
+// ---- stopAnim @ 0x0072d128 ----
 void GameCamera::stopAnim()
 {
+  reinterpret_cast<Ogre::CameraAnimation *>((uintptr_t)f00a8_u32)->endPlay();
 }
 
 // ---- tick @ 0072b6a0 ----

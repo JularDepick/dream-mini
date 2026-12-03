@@ -67,8 +67,13 @@ void SolidBlockMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-void SolidBlockMaterial::getProtoBlockGeomID(int*, int*)
+// ---- getProtoBlockGeomID ----
+void SolidBlockMaterial::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  // 原库把原型几何组编号出参写 0, 几何模板编号出参写 2.
+  *arg1 = 0;
+  *arg2 = 2;
+  return;
 }
 
 // ---- getBlockHeight @ 006c0a9c

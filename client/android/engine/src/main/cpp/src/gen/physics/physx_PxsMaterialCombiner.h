@@ -16,7 +16,7 @@ public:
   PxsMaterialCombiner(float, float);
   // ---- non-virtual member functions ----
   void combineIsotropicFriction(physx::PxsMaterialData const&, physx::PxsMaterialData const&);  // 0x01300224
-  void combineRestitution(physx::PxsMaterialData const&, physx::PxsMaterialData const&);  // 0x01300168
+  int combineRestitution(physx::PxsMaterialData const&, physx::PxsMaterialData const&);  // 0x01300168
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x20];
 };

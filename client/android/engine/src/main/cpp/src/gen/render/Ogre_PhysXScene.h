@@ -18,18 +18,18 @@ public:
   // ---- non-virtual member functions ----
   void AddArticulationJoint(Ogre::ArticulationJoint*);  // 0x00b1ff9c
   void AddArticulationLinkChassis(Ogre::VehicleArticulation*, Ogre::RigidDynamicActor*, Ogre::Vector3 const&, Ogre::Quaternion const&, float, float, float, float, Ogre::VehicleCreateParam const&, bool, void*, Ogre::Vector3 const*, bool, Ogre::BoxMesh const&, float, bool);  // 0x00b1ce18
-  void AddRigidDynamicActor(Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const&, float, float, float, float, bool, void*, Ogre::Vector3 const*, bool);  // 0x00b1e87c
+  int AddRigidDynamicActor(Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const&, float, float, float, float, bool, void*, Ogre::Vector3 const*, bool);  // 0x00b1e87c
   void AddRigidDynamicActor(Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const*, Ogre::Vector3 const*, unsigned int, float, float, float, float, bool, void*);  // 0x00b1ea50
   void AddRigidDynamicActor(Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const*, float const*, float const*, unsigned int, float, float, float, float, bool, void*);  // 0x00b1f3f0
   void AddRigidDynamicActor(Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const*, float const*, unsigned int, float, float, float, float, bool, void*);  // 0x00b1edec
   void AddRigidDynamicActor(Ogre::Vector3 const&, Ogre::Quaternion const&, float, float, float, float, float, bool, void*, Ogre::Vector3 const*, bool);  // 0x00b1ec28
-  void AddRigidDynamicActor(Ogre::Vector3 const&, Ogre::Quaternion const&, float, float, float, float, float, float, bool, void*, Ogre::Vector3 const*, int, bool);  // 0x00b1efb0
-  void AddRigidDynamicChassis(Ogre::Vector3 const&, Ogre::Quaternion const&, float, float, float, float, float, bool, void*, Ogre::Vector3 const*, bool, Ogre::BoxMesh const&);  // 0x00b1f8c4
+  int AddRigidDynamicActor(Ogre::Vector3 const&, Ogre::Quaternion const&, float, float, float, float, float, float, bool, void*, Ogre::Vector3 const*, int, bool);  // 0x00b1efb0
+  int AddRigidDynamicChassis(Ogre::Vector3 const&, Ogre::Quaternion const&, float, float, float, float, float, bool, void*, Ogre::Vector3 const*, bool, Ogre::BoxMesh const&);  // 0x00b1f8c4
   void AddRigidDynamicVehicle(Ogre::Vector3 const&, Ogre::Quaternion const&, float, float, float, float, float, bool, void*, Ogre::Vector3 const*, bool, _cg_tmpl_std_vector_Ogre_RAWMesh_std_allocator_Ogre_RAWMesh_const, physx::PxVehicleDrive4W*&);  // 0x00b1f5c0
   void AddRigidDynamicVehicleArticulation(Ogre::Vector3 const&, Ogre::Quaternion const&, float, float, float, float, float, bool, void*, Ogre::Vector3 const*, bool, Ogre::VehicleCreateMesh const&, Ogre::VehicleCreateParam const&, physx::PxVehicleDriveCustom*&, Ogre::VehicleArticulation*&, Ogre::RigidDynamicActor*);  // 0x00b1d528
-  void AddRigidDynamicVehicleAssemble(Ogre::Vector3 const&, Ogre::Quaternion const&, float, float, float, float, float, bool, void*, Ogre::Vector3 const*, bool, _cg_tmpl_std_vector_Ogre_BoxMesh_std_allocator_Ogre_BoxMesh_const, _cg_tmpl_std_vector_Ogre_RAWMesh_std_allocator_Ogre_RAWMesh_const, Ogre::VehicleCreateParam const&, physx::PxVehicleDriveCustom*&);  // 0x00b1fd2c
-  void AddRigidDynamicWheel(Ogre::Vector3 const&, Ogre::Quaternion const&, float, float, float, float, float, bool, void*, Ogre::Vector3 const*, bool, Ogre::RAWMesh const&, float, float);  // 0x00b1fb1c
-  void AddRigidStaticActor(Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const&, float, float, float, void*, Ogre::Vector3 const*);  // 0x00b1de20
+  int AddRigidDynamicVehicleAssemble(Ogre::Vector3 const&, Ogre::Quaternion const&, float, float, float, float, float, bool, void*, Ogre::Vector3 const*, bool, _cg_tmpl_std_vector_Ogre_BoxMesh_std_allocator_Ogre_BoxMesh_const, _cg_tmpl_std_vector_Ogre_RAWMesh_std_allocator_Ogre_RAWMesh_const, Ogre::VehicleCreateParam const&, physx::PxVehicleDriveCustom*&);  // 0x00b1fd2c
+  int AddRigidDynamicWheel(Ogre::Vector3 const&, Ogre::Quaternion const&, float, float, float, float, float, bool, void*, Ogre::Vector3 const*, bool, Ogre::RAWMesh const&, float, float);  // 0x00b1fb1c
+  int AddRigidStaticActor(Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const&, float, float, float, void*, Ogre::Vector3 const*);  // 0x00b1de20
   void AddRigidStaticActor(Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const*, Ogre::Vector3 const*, unsigned int, float, float, float, void*);  // 0x00b1dfb4
   void AddRigidStaticActor(Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const*, float const*, float const*, unsigned int, float, float, float, void*);  // 0x00b1e56c
   void AddRigidStaticActor(Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const*, float const*, unsigned int, float, float, float, void*);  // 0x00b1e2ac

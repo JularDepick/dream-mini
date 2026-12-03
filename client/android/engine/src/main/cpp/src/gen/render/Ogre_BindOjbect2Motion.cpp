@@ -115,9 +115,10 @@ void Ogre::BindOjbect2Motion::SetNodePause(Ogre::MovableObject* node, bool, floa
   node->resetUpdate(ticks != 0, ticks);
 }
 
-void Ogre::BindOjbect2Motion::GetDataOnTime(float, Ogre::FRAME_DATA&)
+float Ogre::BindOjbect2Motion::GetDataOnTime(float, Ogre::FRAME_DATA&)
 
 {
+  return 0.0f;
 }
 
 static_assert(sizeof(Ogre::Ogre_BindOjbect2Motion_layout32) == 76, "sizeof mismatch for Ogre::BindOjbect2Motion");

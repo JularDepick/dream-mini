@@ -2,6 +2,9 @@
 // class: AIMoveTowardsRestriction
 #include "gen/game/AIMoveTowardsRestriction.h"
 #include "gen/game/NavigationPath.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/ClientMob.h"
+#include "common/stubs.h"
 
 AIMoveTowardsRestriction::AIMoveTowardsRestriction()
 {
@@ -32,8 +35,10 @@ void AIMoveTowardsRestriction::continueRun()
   return;
 }
 
+// ---- start @ 0x006b47e4 ----
 void AIMoveTowardsRestriction::start()
 {
+  reinterpret_cast<NavigationPath *>(*(uint32_t *)((uintptr_t)f0008_u32 + 0xbc))->tryMoveTo((int)f000c_u32, (int)f0010_u32, (int)f0014_u32, *reinterpret_cast<float *>(&f0018_u32), -1, -1, false);
 }
 
 // ---- reset @ 006b47ac

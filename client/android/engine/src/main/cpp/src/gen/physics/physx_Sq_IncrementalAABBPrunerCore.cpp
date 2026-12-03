@@ -35,8 +35,9 @@ undefined4 physx::Sq::IncrementalAABBPrunerCore::removeMarkedObjects(unsigned in
   return (undefined4)0;
 }
 
-void physx::Sq::IncrementalAABBPrunerCore::removeObject(unsigned int, unsigned int, unsigned int&)
+int physx::Sq::IncrementalAABBPrunerCore::removeObject(unsigned int, unsigned int, unsigned int&)
 {
+  return 0;
 }
 
 void physx::Sq::IncrementalAABBPrunerCore::shiftOrigin(physx::PxVec3 const&)

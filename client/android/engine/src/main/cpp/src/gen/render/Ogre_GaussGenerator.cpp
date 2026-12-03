@@ -63,6 +63,7 @@ GaussGenerator::~GaussGenerator()
 
 // ---- getCurrent @ 00e5c770
 // 原库: ldr r0,[r0,#0x14]; bx lr
+// ---- getCurrent_2 @ 0x00e5c770
 float GaussGenerator::getCurrent() const
 {
   return mCurrent;
@@ -70,6 +71,7 @@ float GaussGenerator::getCurrent() const
 
 // ---- set @ 00e5c774
 // 原库: str r1,[r0,#4]; str r2,[r0,#8]
+// ---- set_4 @ 0x00e5c774
 void GaussGenerator::set(float mean, float stdDev)
 {
   mMean = mean;
@@ -116,6 +118,7 @@ void GaussGenerator::setStandardDeviation(float stdDev)
 //   sd != 0                        -> 若 min > -1e20 或 max < 1e20 走四参格式, 否则 "%0.3f:%0.3f"
 // 四参格式恒为 "%0.3f:%0.3f<%0.3f:%0.3f>", 实参顺序 mean, sd, min, max (都要先扩成 double).
 // 两个比较用 __aeabi_fcmpgt / __aeabi_fcmplt, NaN 下都返回 0, 所以这里保持 ">"/"<" 写法.
+// ---- getString_2 @ 0x00e5c798
 void GaussGenerator::getString(char* pOut) const
 {
   float sd = mStdDev;
@@ -152,6 +155,7 @@ void GaussGenerator::getString(char* pOut) const
 // 二倍减一得 [-1,1], 两个分量求平方和 s, 直到 s < 1.0f 才出循环;
 // 然后 mSeed = 新的 seed (循环内最后一次 LCG 之后的状态),
 // f = sqrtf((logf(s) * -2.0f) / s), +0x18 = f * a (返回值), +0x1c = f * b, 置标志.
+// ---- randGauss_2 @ 0x00e5c884
 float GaussGenerator::randGauss()
 {
   float result;
@@ -193,6 +197,7 @@ float GaussGenerator::randGauss()
 // ---- getGauss @ 00e5c96c
 // 原库: v = randGauss() * mStdDev + mMean; 夹到 [mMin, mMax]; mCurrent = v; 返回 v.
 // 两个夹取分别是 __aeabi_fcmplt(v, mMin) 与 __aeabi_fcmpgt(v, mMax), NaN 下都不夹.
+// ---- getGauss_2 @ 0x00e5c96c
 float GaussGenerator::getGauss()
 {
   float v = randGauss() * mStdDev;

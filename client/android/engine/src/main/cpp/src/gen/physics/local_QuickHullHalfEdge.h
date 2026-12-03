@@ -14,7 +14,7 @@ class QuickHullHalfEdge
 public:
   QuickHullHalfEdge();
   // ---- non-virtual member functions ----
-  void getOppositeFaceDistance();  // 0x011a05ec
+  float getOppositeFaceDistance();  // 0x011a05ec
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x30];
 };

@@ -42,28 +42,33 @@ void physx::shdfnd::internal::partition(SortKey*, int, int, _cg_tmpl_physx_shdfn
 {
 }
 
-void physx::shdfnd::internal::partition(_cg_ns_physx_GrbTrimeshCookerHelper_SortedNeighbor*, int, int, _cg_tmpl_physx_shdfnd_Less_physx_GrbTrimeshCookerHelper_SortedNeighbor_const)
+int physx::shdfnd::internal::partition(_cg_ns_physx_GrbTrimeshCookerHelper_SortedNeighbor*, int, int, _cg_tmpl_physx_shdfnd_Less_physx_GrbTrimeshCookerHelper_SortedNeighbor_const)
 {
+  return 0;
 }
 
 void physx::shdfnd::internal::partition(physx::Gu::SortedTriangle*, int, int, _cg_tmpl_physx_shdfnd_Less_physx_Gu_SortedTriangle_const)
 {
 }
 
-void physx::shdfnd::internal::partition(physx::PxSolverConstraintDesc*, int, int, physx::Dy::ArticulationStaticConstraintSortPredicate const&)
+int physx::shdfnd::internal::partition(physx::PxSolverConstraintDesc*, int, int, physx::Dy::ArticulationStaticConstraintSortPredicate const&)
 {
+  return 0;
 }
 
-void physx::shdfnd::internal::partition(physx::PxsIndexedContactManager*, int, int, physx::Dy::EnhancedSortPredicate const&)
+int physx::shdfnd::internal::partition(physx::PxsIndexedContactManager*, int, int, physx::Dy::EnhancedSortPredicate const&)
 {
+  return 0;
 }
 
-void physx::shdfnd::internal::partition(unsigned int*, int, int, physx::SortBoundsPredicate const&)
+int physx::shdfnd::internal::partition(unsigned int*, int, int, physx::SortBoundsPredicate const&)
 {
+  return 0;
 }
 
-void physx::shdfnd::internal::partition(void**, int, int, _cg_tmpl_physx_shdfnd_Less_void_const)
+int physx::shdfnd::internal::partition(void**, int, int, _cg_tmpl_physx_shdfnd_Less_void_const)
 {
+  return 0;
 }
 
 void physx::shdfnd::internal::smallSort(void**, int, int, _cg_tmpl_physx_shdfnd_Less_void_const)

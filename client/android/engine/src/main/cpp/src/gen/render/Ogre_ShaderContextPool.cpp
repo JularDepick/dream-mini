@@ -143,6 +143,7 @@ void ShaderContextPool::endQueue()
 {
 }
 
+// ---- getQueueSize @ 0x00e808a4
 int ShaderContextPool::getQueueSize()
 {
   return 0;
@@ -216,6 +217,7 @@ void ShaderContextPool::pushContext(Ogre::ShaderContext* ctx)
 // 原库: 计数 == 向量长度时新建一个 ShaderContext(池) 并追加(满了走 func_0x00e808d0),
 // 然后计数 +1, 取向量第 [旧计数] 项, setLayer, 再把 +0x14(排序距离) 与 +0x08(模板指针槽) 清 0.
 // 注意 0x810 是计数, 上下文向量三字在 0x804/0x808/0x80c —— 不是 0x820.
+// ---- newContext_3 @ 0x00e80974
 Ogre::ShaderContext* Ogre::ShaderContextPool::newContext(Ogre::RenderLayer layer)
 {
   const unsigned int index = mContextCount;

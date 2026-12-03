@@ -39,6 +39,7 @@ RandomGenerator::RandomGenerator()
 
 // ---- reset @ 00e5c660
 // 原库: *this = Timer::getSystemTick()
+// ---- reset_2 @ 0x00e5c660
 void RandomGenerator::reset()
 {
   mSeed = static_cast<unsigned int>(Ogre::Timer::getSystemTick());
@@ -51,6 +52,7 @@ void RandomGenerator::reset()
 //   r = sqrtf(1.0f - y*y);
 //   a = (((float)((s2 & 0x7fffffff) >> 16) * (1/32768)) * 360.0f + 0.0f) * 0.017453292f;
 //   out = (r*cos(a), y, r*sin(a))
+// ---- getDirection_2 @ 0x00e5c66c
 Ogre::Vector3 RandomGenerator::getDirection()
 {
   unsigned int s1 = kLcgMul * mSeed + kLcgAdd;

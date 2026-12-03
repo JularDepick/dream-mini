@@ -48,8 +48,9 @@ int EffectManager::getParticleOnPos(WCoord const&, char const*)
   return (int)0;
 }
 
-void EffectManager::playActorSound(ClientActor*, char const*, float, float, bool, bool, int)
+undefined4 * EffectManager::playActorSound(ClientActor*, char const*, float, float, bool, bool, int)
 {
+  return (undefined4 *)0;
 }
 
 void EffectManager::playBlockCrackEffect(WCoord const&, int, long long)
@@ -60,8 +61,9 @@ void EffectManager::playBlockDestroyEffect(int, WCoord const&, DirectionType, in
 {
 }
 
-void EffectManager::playLoopSound(WCoord const&, char const*, float, float)
+undefined4 * EffectManager::playLoopSound(WCoord const&, char const*, float, float)
 {
+  return (undefined4 *)0;
 }
 
 void EffectManager::playMusicGrid(WCoord const&, char const*, float, bool, int)

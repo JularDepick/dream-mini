@@ -23,8 +23,9 @@ int Ogre::VehicleArticulationCreate::createVehicle(bool)
   return (int)0;
 }
 
-void Ogre::VehicleArticulationCreate::createVehicleActor(physx::PxVehicleChassisData const&, physx::PxArticulationReducedCoordinate*, physx::PxArticulationLink*)
+int Ogre::VehicleArticulationCreate::createVehicleActor(physx::PxVehicleChassisData const&, physx::PxArticulationReducedCoordinate*, physx::PxArticulationLink*)
 {
+  return (int)0;
 }
 
 void Ogre::VehicleArticulationCreate::createVehicleSimulationData(physx::PxVehicleWheelsSimData&, physx::PxVehicleDriveSimDataCustom&, physx::PxVehicleChassisData&)

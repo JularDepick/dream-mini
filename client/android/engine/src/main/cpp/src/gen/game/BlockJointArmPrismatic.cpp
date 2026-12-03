@@ -117,8 +117,9 @@ int BlockJointArmPrismatic::getBlockGeomIdEx(int*, int*, int, int)
   return (int)0;
 }
 
-void BlockJointArmPrismatic::getContainerWithSectionPos(BaseSection*, WCoord const&)
+undefined4 * BlockJointArmPrismatic::getContainerWithSectionPos(BaseSection*, WCoord const&)
 {
+  return (undefined4 *)0;
 }
 
 int BlockJointArmPrismatic::getIndirectlyPower(World*, WCoord const&, int, bool)

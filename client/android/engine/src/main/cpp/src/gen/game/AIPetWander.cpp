@@ -3,6 +3,8 @@
 #include "gen/game/AIPetWander.h"
 #include "gen/game/ClientMob.h"
 #include "gen/game/NavigationPath.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/ClientActorMgr.h"
 
 AIPetWander::AIPetWander()
 {
@@ -38,12 +40,16 @@ void AIPetWander::continueRun()
   return;
 }
 
+// ---- start @ 0x006b71d4 ----
 void AIPetWander::start()
 {
+  reinterpret_cast<NavigationPath *>(*(uint32_t *)((uintptr_t)f0008_u32 + 0xbc))->tryMoveTo((int)f000c_u32, (int)f0010_u32, (int)f0014_u32, *reinterpret_cast<float *>(&f0018_u32), -1, -1, false);
 }
 
+// ---- reset @ 0x006b7200 ----
 void AIPetWander::reset()
 {
+  reinterpret_cast<NavigationPath *>(*(uint32_t *)((uintptr_t)f0008_u32 + 0xbc))->clearPathEntity();
 }
 
 // ---- getMotionType @ 006b71b4

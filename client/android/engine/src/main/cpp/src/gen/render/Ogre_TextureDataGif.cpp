@@ -93,6 +93,7 @@ TextureDataGif::~TextureDataGif()
 
 // ---- ReleaseGifFile @ 00ef3748
 // 共享表里摘除该设备: 设备空闲(没有动画在跑)才析构, 否则留给最后一个使用者.
+// ---- ReleaseGifFile_2 @ 0x00ef3748
 void TextureDataGif::ReleaseGifFile(Ogre::CGif::CGifDevice* device)
 {
   if (device == 0) {
@@ -159,6 +160,7 @@ bool TextureDataGif::IsAnimateValid()
 // 取目标时刻对应的帧, 清屏后按动画尺寸重建 SurfaceData 并逐行搬运像素.
 // 格式描述字 mPixelFormat: 每个 SurfaceData 重建时都会被重算一次(低 8 位保留, 高位拆出
 // 通道位写进 mUnk44), 与原库两次写 0x60 的顺序一致.
+// ---- UpdateTexture_2 @ 0x00ef388c
 undefined4 TextureDataGif::UpdateTexture(unsigned int timeMs)
 {
   if (mpAnimate == 0) {
@@ -267,6 +269,7 @@ int TextureDataGif::getHardwareTexture()
 
 // ---- CreateGifAnimate @ 00ef40a8
 // 原库: 先丢掉在跑的动画, 再按文件名取设备(共享表命中直接复用), 取到才建 CGifAnimate.
+// ---- CreateGifAnimate_2 @ 0x00ef40a8
 bool TextureDataGif::CreateGifAnimate(std::string const& name, Ogre::DataStream* stream)
 {
   if (mpAnimate != 0) {
@@ -314,6 +317,7 @@ Ogre::CGif::CGifDevice* TextureDataGif::LoadGifFile(std::string const& name,
 // ---- loadFromGif @ 00ef40f4
 // 原库: 记录格式描述字 -> 建动画 -> 按 0 时刻出第一帧 -> auto 模式记计时起点 ->
 // 动画有效时按纹理上限/显存预算决定是否丢弃.
+// ---- loadFromGif_2 @ 0x00ef40f4
 int TextureDataGif::loadFromGif(std::string const& name, Ogre::DataStream* stream, int format)
 {
   mPixelFormat = static_cast<unsigned int>(format);

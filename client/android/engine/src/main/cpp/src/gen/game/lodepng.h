@@ -19,7 +19,7 @@ void encode(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_ch
 int encode(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, unsigned char const*, unsigned int, unsigned int, LodePNGColorType, unsigned int);  // 0x00e8cfcc
 void encode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char_const, unsigned int, unsigned int, LodePNGColorType, unsigned int);  // 0x00e8cf78
 void encode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char_const, unsigned int, unsigned int, lodepng::State&);  // 0x00e8d0b0
-void encode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, unsigned char const*, unsigned int, unsigned int, LodePNGColorType, unsigned int);  // 0x00e8cf30
+int encode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, unsigned char const*, unsigned int, unsigned int, LodePNGColorType, unsigned int);  // 0x00e8cf30
 void encode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, unsigned char const*, unsigned int, unsigned int, lodepng::State&);  // 0x00e8d06c
 void load_file(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00e8c930
 undefined4 save_file(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00e8caf8

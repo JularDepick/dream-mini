@@ -50,7 +50,7 @@ public:
   void removeFromForceThresholdContactEventPairs(physx::Sc::ShapeInteraction*);  // 0x01293c44
   void removeFromPersistentContactEventPairs(physx::Sc::ShapeInteraction*);  // 0x01293bac
   int reserveContactReportPairData(unsigned int, unsigned int, unsigned int&, physx::Sc::ContactReportAllocationManager*);  // 0x01293c88
-  void resizeContactReportPairData(unsigned int, unsigned int, physx::Sc::ContactStreamManager&);  // 0x01293f48
+  int resizeContactReportPairData(unsigned int, unsigned int, physx::Sc::ContactStreamManager&);  // 0x01293f48
   void runOverlapFilters(unsigned int, physx::Bp::AABBOverlap const*, physx::PxFilterInfo*, unsigned int&, unsigned int&, unsigned int&, unsigned int*, unsigned int*);  // 0x01293014
   void unregisterInteraction(physx::Sc::ElementSimInteraction*);  // 0x01293750
   void updateDirtyInteractions(physx::PxsContactManagerOutputIterator&, bool);  // 0x0129bbfc

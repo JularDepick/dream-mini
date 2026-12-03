@@ -147,8 +147,9 @@ void MapEditPreview::stackAimPoint(WCoord)
 {
 }
 
-void MapEditPreview::twoPointDistance(WCoord, WCoord)
+undefined4 MapEditPreview::twoPointDistance(WCoord, WCoord)
 {
+  return (undefined4)0;
 }
 
 int * MapEditPreview::update(MAP_EDIT_PARAM*, MAP_EDIT_POS*, _cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData)

@@ -23,7 +23,7 @@ public:
   undefined4 carringState(float);  // 0x00df7cb0
   undefined4 footballerState(float);  // 0x00df78f0
   undefined4 gravityGunState(float);  // 0x00df7a3c
-  void itemSkillUse(bool&);  // 0x00df7df8
+  undefined4 * itemSkillUse(bool&);  // 0x00df7df8, 返回槽在 r0
   void updateOnMobile(float);  // 0x00df8790
   void updateOnPC(float);  // 0x00df9418
   // ---- fields (offset / type / confidence), from struct-extract ----

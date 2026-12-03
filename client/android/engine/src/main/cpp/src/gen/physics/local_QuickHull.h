@@ -18,7 +18,7 @@ public:
   // ---- non-virtual member functions ----
   void addNewFacesFromHorizon(local::QuickHullVertex const*, _cg_tmpl_physx_shdfnd_Array_local_QuickHullHalfEdge_physx_shdfnd_ReflectionAllocator_local_QuickHullHalfEdge_const, _cg_tmpl_physx_shdfnd_Array_local_QuickHullFace_physx_shdfnd_ReflectionAllocator_local_QuickHullFace);  // 0x011a62fc
   void addPointToFace(local::QuickHullFace&, local::QuickHullVertex*, float);  // 0x011a1364
-  void addPointToHull(local::QuickHullVertex const*, local::QuickHullFace&, bool&);  // 0x011a660c
+  int addPointToHull(local::QuickHullVertex const*, local::QuickHullFace&, bool&);  // 0x011a660c
   void addSimplex(local::QuickHullVertex*, bool);  // 0x011a553c
   undefined4 buildHull();  // 0x011a67d4
   void calculateHorizon(physx::PxVec3 const&, local::QuickHullHalfEdge*, local::QuickHullFace&, _cg_tmpl_physx_shdfnd_Array_local_QuickHullHalfEdge_physx_shdfnd_ReflectionAllocator_local_QuickHullHalfEdge, _cg_tmpl_physx_shdfnd_Array_local_QuickHullFace_physx_shdfnd_ReflectionAllocator_local_QuickHullFace);  // 0x011a645c

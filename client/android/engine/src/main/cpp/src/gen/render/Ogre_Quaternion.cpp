@@ -18,8 +18,9 @@ Ogre::Quaternion::Quaternion(Ogre::Vector3 const&, Ogre::Vector3 const&)
 {
 }
 
-void Ogre::Quaternion::Angle(Ogre::Quaternion const&, Ogre::Quaternion const&)
+float Ogre::Quaternion::Angle(Ogre::Quaternion const&, Ogre::Quaternion const&)
 {
+  return 0.0f;
 }
 
 // ---- Euler(Vector3 const&) @ 00e59ec0 ----
@@ -34,6 +35,7 @@ void Ogre::Quaternion::Euler(float, float, float)
 {
 }
 
+// ---- EulerAngle @ 0x00e59b68
 undefined4 * Ogre::Quaternion::EulerAngle()
 {
   return 0;
@@ -48,12 +50,14 @@ void Ogre::Quaternion::QuaternionToEuler(Ogre::Quaternion&, float*, float*, floa
 {
 }
 
-void Ogre::Quaternion::Slerp(Ogre::Quaternion const&, Ogre::Quaternion const&, float)
+Ogre::Quaternion Ogre::Quaternion::Slerp(Ogre::Quaternion const&, Ogre::Quaternion const&, float)
 {
+  return Ogre::Quaternion();
 }
 
-void Ogre::Quaternion::XYZAngleToQuat(float, float, float)
+Ogre::Quaternion Ogre::Quaternion::XYZAngleToQuat(float, float, float)
 {
+  return Ogre::Quaternion();
 }
 
 uint Ogre::Quaternion::compressToInt()
@@ -84,16 +88,19 @@ void Ogre::Quaternion::decompressFromInt(unsigned int p2)
   return;
 }
 
+// ---- getAxisX @ 0x00e5aed0
 undefined4 * Ogre::Quaternion::getAxisX()
 {
   return 0;
 }
 
+// ---- getAxisY @ 0x00e5af6c
 undefined4 * Ogre::Quaternion::getAxisY()
 {
   return 0;
 }
 
+// ---- getAxisZ @ 0x00e5b010
 undefined4 * Ogre::Quaternion::getAxisZ()
 {
   return 0;
@@ -157,6 +164,7 @@ void Ogre::Quaternion::setAxisAngle(Ogre::Vector3 const&, float)
 
 // ---- setAxisAngleX @ 00e59b0c ----
 // 反编译: 栈上轴向量 = {1.0f, 0, 0}, 再 setAxisAngle(axis, angle).
+// ---- setAxisAngleX_2 @ 0x00e59b0c
 void Ogre::Quaternion::setAxisAngleX(float angle)
 {
   Ogre::Vector3 axis;
@@ -168,6 +176,7 @@ void Ogre::Quaternion::setAxisAngleX(float angle)
 
 // ---- setAxisAngleY @ 0x00e59b28 ----
 // 反编译: 栈上轴向量 = {0,1,0}, 再 setAxisAngle(axis, angle).
+// ---- setAxisAngleY_2 @ 0x00e59b28
 void Ogre::Quaternion::setAxisAngleY(float angle)
 {
   Ogre::Vector3 axis;
@@ -179,6 +188,7 @@ void Ogre::Quaternion::setAxisAngleY(float angle)
 
 // ---- setAxisAngleZ @ 0x00e59b48 ----
 // 反编译: 栈上轴向量 = {0,0,1}, 再 setAxisAngle(axis, angle).
+// ---- setAxisAngleZ_2 @ 0x00e59b48
 void Ogre::Quaternion::setAxisAngleZ(float angle)
 {
   Ogre::Vector3 axis;

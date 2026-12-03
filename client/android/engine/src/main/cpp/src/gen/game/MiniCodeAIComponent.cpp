@@ -2,6 +2,7 @@
 // class: MiniCodeAIComponent
 #include "gen/game/MiniCodeAIComponent.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/th_abi.h"
 
 MiniCodeAIComponent::MiniCodeAIComponent()
 {

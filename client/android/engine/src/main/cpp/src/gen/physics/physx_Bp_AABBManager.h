@@ -17,12 +17,12 @@ public:
   AABBManager(physx::Bp::BroadPhase&, physx::Bp::BoundsArray&, _cg_tmpl_physx_shdfnd_Array_float_physx_shdfnd_VirtualAllocator, unsigned int, unsigned int, physx::shdfnd::VirtualAllocator&, unsigned long long, physx::PxPairFilteringMode::Enum, physx::PxPairFilteringMode::Enum);
   ~AABBManager();
   // ---- non-virtual member functions ----
-  void addBounds(unsigned int, float, physx::Bp::FilterGroup::Enum, void*, unsigned int, physx::Bp::ElementType::Enum);  // 0x0130cfd0
+  int addBounds(unsigned int, float, physx::Bp::FilterGroup::Enum, void*, unsigned int, physx::Bp::ElementType::Enum);  // 0x0130cfd0
   uint createAggregate(unsigned int, physx::Bp::FilterGroup::Enum, void*, bool);  // 0x0130d1bc
-  void createPersistentActorAggregatePair(unsigned int, unsigned int);  // 0x01308c78
-  void createPersistentAggregateAggregatePair(unsigned int, unsigned int);  // 0x01308d54
+  int createPersistentActorAggregatePair(unsigned int, unsigned int);  // 0x01308c78
+  int createPersistentAggregateAggregatePair(unsigned int, unsigned int);  // 0x01308d54
   void destroy();  // 0x01308968
-  void destroyAggregate(unsigned int&, physx::Bp::FilterGroup::Enum&, unsigned int);  // 0x013091cc
+  int destroyAggregate(unsigned int&, physx::Bp::FilterGroup::Enum&, unsigned int);  // 0x013091cc
   void finalizeUpdate(unsigned int, physx::PxcScratchAllocator*, physx::PxBaseTask*, physx::PxBaseTask*);  // 0x01308ac0
   void freeBuffers();  // 0x01308e1c
   void getBpCacheData();  // 0x01308e60

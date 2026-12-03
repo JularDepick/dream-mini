@@ -3,6 +3,8 @@
 
 // 原库 RTTI 链: BaseContainer; 主虚表 12 槽 (56 字节), 槽位逐槽对齐.
 // 独立根类: vptr 由编译器生成; 原库对象体 12 字节 (vptr 4 + 8 字段槽).
+// 这 8 字节字段槽由各派生生成头逐个重声明, 本类只留 vptr: 否则派生字段整体后移
+// sizeof(本类)-4 字节. 依据见 temp/r33-layout-audit/REPORT.md 与 temp/reports/risk-register.md.
 #include "prelude.h"
 #include "cm_rt.h"
 #include "gp8_rt.h"
@@ -25,7 +27,6 @@ public:
   virtual undefined4 getGridCount();                            // vt[10]
   virtual undefined4 addItem(int n1, int n2, int n3, int n4, const int *p5, void *p6, const char *s7); // vt[11]
 
-  uint8_t _opaque[4];
   inline uint32_t &fld_0x4_u32() const { return gpFld<0x4, uint32_t>(const_cast<BaseContainer *>(this)); }
   inline uint32_t &fld_0x8_u32() const { return gpFld<0x8, uint32_t>(const_cast<BaseContainer *>(this)); }
 };

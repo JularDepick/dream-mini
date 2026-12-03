@@ -34,8 +34,9 @@ void BTManager::BTreeBindBlackboard(BTreeIns* arg1, BTBlackboard* arg2)
   return;
 }
 
-void BTManager::CreateBTree(char const*)
+undefined4 BTManager::CreateBTree(char const*)
 {
+  return (undefined4)0;
 }
 
 int BTManager::CreateBTreeForTarget(char const*, ClientActor*)
@@ -44,10 +45,10 @@ int BTManager::CreateBTreeForTarget(char const*, ClientActor*)
 }
 
 // ---- CreateBlackboard @ 0x00fb73c4 ----
-void BTManager::CreateBlackboard(char const* name)
+undefined4 BTManager::CreateBlackboard(char const* name)
 {
   reinterpret_cast<BTreeCreator *>((char *)this + 0x10)->LoadBlackboard(name);
-  return;
+  return (undefined4)0;
 }
 
 // ---- DestoryBlackboard @ 0x00fb73d0 ----

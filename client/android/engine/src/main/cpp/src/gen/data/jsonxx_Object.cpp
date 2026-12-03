@@ -59,7 +59,7 @@ undefined4 jsonxx::Object::json()
 }
 
 // ---- kv_map @ 0x01639e7c (原库空体)
-void jsonxx::Object::kv_map()
+undefined4 * jsonxx::Object::kv_map()
 {
   // 原库体: 空.
 }

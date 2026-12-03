@@ -31,7 +31,7 @@ public:
   undefined4 IsNeedShow(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00f49e14
   void Normalize();  // 0x00f49dd8
   bool OnLBtnDown(float, float);  // 0x00f49eec
-  void OnLBtnUp(float, float);  // 0x00f49f10
+  undefined4 OnLBtnUp(float, float);  // 0x00f49f10, 返回槽在 r0
   char OnMouseMove(float, float);  // 0x00f49f30
   bool OnRBtnDown(float, float);  // 0x00f49fa4
   void SetNode(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int);  // 0x00f49eb8

@@ -65,8 +65,14 @@ undefined4 MechaSection::getLight2(WCoord const&, bool)
   return (undefined4)0;
 }
 
-void MechaSection::getFaceVertexLight(WCoord const&, DirectionType, float*)
+// ---- getFaceVertexLight @ 00d07498 ----
+void MechaSection::getFaceVertexLight(WCoord const &, DirectionType, float *arg3)
 {
+  // 原库把该面 8 个顶点的环境光全填成满亮度 1.0.
+  for (int i = 0; i < 8; ++i) {
+    arg3[i] = 1.0f;
+  }
+  return;
 }
 
 // ---- getSectionType @ 00d073f4

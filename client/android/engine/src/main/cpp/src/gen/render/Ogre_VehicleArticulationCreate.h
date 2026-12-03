@@ -20,7 +20,7 @@ public:
   void createMesh(Ogre::VehicleCreateMesh const&);  // 0x00e34678
   void createVehicle(Ogre::VehicleCreateMesh const&, Ogre::VehicleCreateParam const&, Ogre::VehicleArticulation*, physx::PxArticulationLink*, physx::PxTransform const&, physx::PxScene*, physx::PxMaterial*);  // 0x00e34e10
   int createVehicle(bool);  // 0x00e33ffc
-  void createVehicleActor(physx::PxVehicleChassisData const&, physx::PxArticulationReducedCoordinate*, physx::PxArticulationLink*);  // 0x00e335f8
+  int createVehicleActor(physx::PxVehicleChassisData const&, physx::PxArticulationReducedCoordinate*, physx::PxArticulationLink*);  // 0x00e335f8
   void createVehicleSimulationData(physx::PxVehicleWheelsSimData&, physx::PxVehicleDriveSimDataCustom&, physx::PxVehicleChassisData&);  // 0x00e33880
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[8];

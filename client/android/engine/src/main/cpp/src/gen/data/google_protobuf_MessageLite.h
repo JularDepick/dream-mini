@@ -46,7 +46,7 @@ public:
   undefined1 ParseFromZeroCopyStream(google::protobuf::io::ZeroCopyInputStream*);  // 0x01664a94
   undefined1 ParsePartialFromArray(void const*, int);  // 0x01664cbc
   bool ParsePartialFromBoundedZeroCopyStream(google::protobuf::io::ZeroCopyInputStream*, int);  // 0x01664b30
-  void ParsePartialFromCodedStream(google::protobuf::io::CodedInputStream*);  // 0x01664a7c
+  int ParsePartialFromCodedStream(google::protobuf::io::CodedInputStream*);  // 0x01664a7c, 返回槽在 r0
   undefined1 ParsePartialFromString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01664bfc
   undefined1 ParsePartialFromZeroCopyStream(google::protobuf::io::ZeroCopyInputStream*);  // 0x01664ac0
   int * SerializeAsString();  // 0x01664e80
@@ -56,7 +56,7 @@ public:
   void SerializePartialToString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x01664e22
   undefined4 SerializePartialToZeroCopyStream(google::protobuf::io::ZeroCopyOutputStream*);  // 0x01664d8c
   void SerializeToArray(void*, int);  // 0x01664e78
-  void SerializeToCodedStream(google::protobuf::io::CodedOutputStream*);  // 0x01664d60
+  int SerializeToCodedStream(google::protobuf::io::CodedOutputStream*);  // 0x01664d60, 返回槽在 r0
   void SerializeToString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x01664e0c
   undefined4 SerializeToZeroCopyStream(google::protobuf::io::ZeroCopyOutputStream*);  // 0x01664d68
   // ---- fields: 无 (只有编译器插入的 vptr) ----

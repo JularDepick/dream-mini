@@ -2,6 +2,10 @@
 // class: AILayEggs
 #include "gen/game/AILayEggs.h"
 #include "gen/render/Ogre_FixedString.h"
+#include "gen/game/NavigationPath.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/ClientMob.h"
+#include "common/stubs.h"
 
 AILayEggs::AILayEggs()
 {
@@ -27,8 +31,11 @@ void AILayEggs::continueRun()
 {
 }
 
+// ---- start @ 0x006b1b5c ----
 void AILayEggs::start()
 {
+  f0018_u32 = 0x14;
+  reinterpret_cast<NavigationPath *>(*(uint32_t *)((uintptr_t)f0008_u32 + 0xbc))->clearPathEntity();
 }
 
 // ---- reset @ 006b1b10

@@ -43,6 +43,7 @@ Ray::Ray()
 // ---- intersectHorizon @ 00e5cb08 ----
 // 原库: dir.y == 0 直接 0; t = (elevation - origin.y) / dir.y;
 // t >= 0 且 t <= maxDist 时写 *out 并返回 1.
+// ---- intersectHorizon_2 @ 0x00e5cb08
 uint Ray::intersectHorizon(float elevation, float* out) const
 {
   float const* const self = reinterpret_cast<float const*>(this);
@@ -68,6 +69,7 @@ uint Ray::intersectHorizon(float elevation, float* out) const
 // 原库: denom = n . dir; (double)denom 与 +-1e-6(池字 0x3eb0c6f7a0b5ed8d) 比较,
 // |denom| < 1e-6 直接 false; 否则 t = [nx*(-d*nx - ox) + ny*(-d*ny - oy) + nz*(-d*nz - oz)] / denom,
 // 0 <= t <= maxDist 时写 *out 并返回 1.
+// ---- intersectPlane_2 @ 0x00e5cb60
 bool Ray::intersectPlane(Plane const* plane, float* out) const
 {
   float const* const self = reinterpret_cast<float const*>(this);
@@ -104,6 +106,7 @@ bool Ray::intersectPlane(Plane const* plane, float* out) const
 // 原库: centre = (min+max)*0.5; 起点在盒内直接返回 7(*out=0);
 // 否则依次按 x/y/z 三个 slab 求 t, 另外两轴严格落在 (min,max) 内且 t < maxDist 才算命中.
 // 返回值编码: x 进 0/出 1, z 进 2/出 3, y 进 4/出 5, 全在盒内 7, 未命中 0xffffffff.
+// ---- intersectBox_2 @ 0x00e5cc98
 uint Ray::intersectBox(Ogre::Vector3 const& min, Ogre::Vector3 const& max, float* out) const
 {
   float const* const self = reinterpret_cast<float const*>(this);
@@ -233,6 +236,7 @@ uint Ray::intersectBox(Ogre::BoxBound const* bound, float* out) const
 
 // ---- intersectSphere @ 00e5d0c0 ----
 // 原库: oc = origin - center; a = dir.dir; b = dir.oc; c = oc.oc - r^2; disc = b*b - a*c.
+// ---- intersectSphere_2 @ 0x00e5d0c0
 uint Ray::intersectSphere(Ogre::SphereBound const* sphere, float* out) const
 {
   float const* const self = reinterpret_cast<float const*>(this);
@@ -287,6 +291,7 @@ uint Ray::intersectSphere(Ogre::SphereBound const* sphere, float* out) const
 
 // ---- intersectBoxSphere @ 00e5d268 ----
 // 原库: 由 center/extent 造 box(min=center-extent, max=center+extent), 调三参重载(t 传 0), 丢弃返回值.
+// ---- intersectBoxSphere_2 @ 0x00e5d268
 void Ray::intersectBoxSphere(Ogre::BoxSphereBound const* bound, float* out) const
 {
   const float cx = boundF32(bound, 0x00);
@@ -306,6 +311,7 @@ void Ray::intersectBoxSphere(Ogre::BoxSphereBound const* bound, float* out) cons
 // 原库: Moller-Trumbore. e1 = b-a, e2 = c-a, p = dir x e2, det = e1.p;
 // det == 0 -> false; t = e2.q / det, u = tvec.p / det, v = dir.q / det (q = tvec x e1);
 // 0 <= u, 0 <= v, u + v <= 1 且 0 <= t <= maxDist 才算命中.
+// ---- intersectTriangle_2 @ 0x00e5d2e4
 bool Ray::intersectTriangle(Ogre::Vector3 const& a, Ogre::Vector3 const& b,
                             Ogre::Vector3 const& c, float* out) const
 {
@@ -362,6 +368,7 @@ bool Ray::intersectTriangle(Ogre::Vector3 const& a, Ogre::Vector3 const& b,
 // 原库: 与三角形同构, 但 u/v 各自要求 0..1(不是 u+v<=1);
 // t 的范围判定只拒绝 t<0 且 t>maxDist, 即 t>=0 时不再比 maxDist,
 // t<0 且不超上界时还会返回负 t(0x00e5d750 的 bne 到 0x00e5d832 二次判定), 照抄.
+// ---- intersectQuad_2 @ 0x00e5d58c
 bool Ray::intersectQuad(Ogre::Vector3 const& v0, Ogre::Vector3 const& v1,
                         Ogre::Vector3 const& v2, float* out) const
 {
@@ -413,6 +420,7 @@ bool Ray::intersectQuad(Ogre::Vector3 const& v0, Ogre::Vector3 const& v1,
 // 原库: 把两个端点拷成 Segment, 调 Ogre::SqrDistance(ray, seg, 0, 0), 结果 < radius^2 即命中.
 // 跨批依赖: 原库 SqrDistance 在 r0 返回 float, 重建头 gen/game/Ogre.h 声明为 int,
 // 该函数真正实现前这里只能保持结构等价(见报告).
+// ---- intersectCapsule_2 @ 0x00e5dce0
 bool Ray::intersectCapsule(Ogre::Vector3 const& start, Ogre::Vector3 const& end, float radius) const
 {
   struct SegmentBytes

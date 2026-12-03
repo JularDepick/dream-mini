@@ -5,6 +5,7 @@
 #include "gen/data/jsonxx_Object.h"
 #include "gen/th_abi.h"
 #include "gen/game/ActorBody.h"
+#include "gen/game/ActorLiving.h"
 
 ClientMob::ClientMob()
 {
@@ -46,8 +47,19 @@ void ClientMob::leaveWorld(bool)
 {
 }
 
+// ---- tick @ 0x0069d294 ----
 void ClientMob::tick()
 {
+  ActorLiving::tick();
+  MobTick();
+  mobHPTick();
+  uint32_t n = f02a4_u32;
+  if (n > 9) {
+    f02a4_u32 = 0;
+    triggerActorAttribChunk();
+    n = f02a4_u32;
+  }
+  f02a4_u32 = n + 1;
 }
 
 // ---- onCollideWithPlayer @ 0069dff0
@@ -829,8 +841,9 @@ void ClientMob::checkActorDisplayName(int, bool)
 {
 }
 
-void ClientMob::checkIfActorCanAttack()
+undefined4 ClientMob::checkIfActorCanAttack()
 {
+  return (undefined4)0;
 }
 
 uint ClientMob::checkIfSavageSleeping()
@@ -855,8 +868,9 @@ void ClientMob::dropBagsAll()
 {
 }
 
-void ClientMob::findNearRandomBlock(int, WCoord&, int, int, int)
+undefined4 ClientMob::findNearRandomBlock(int, WCoord&, int, int, int)
 {
+  return (undefined4)0;
 }
 
 undefined4 ClientMob::followOwnerAttack(ClientActor*, ClientActor*)
@@ -864,8 +878,9 @@ undefined4 ClientMob::followOwnerAttack(ClientActor*, ClientActor*)
   return (undefined4)0;
 }
 
-void ClientMob::getBlockPathWeight(WCoord const&)
+float ClientMob::getBlockPathWeight(WCoord const&)
 {
+  return 0.0f;
 }
 
 undefined4 ClientMob::getBlockPathWeight(World*, WCoord const&)
@@ -874,11 +889,11 @@ undefined4 ClientMob::getBlockPathWeight(World*, WCoord const&)
 }
 
 // ---- getCurToolID @ 00683b64 ----
-void ClientMob::getCurToolID()
+undefined4 ClientMob::getCurToolID()
 {
   // 原库固定取 5 号装备槽作为当前手持物.
   getEquipItem(5);
-  return;
+  return (undefined4)0;
 }
 
 undefined4 ClientMob::getDisplayName()
@@ -886,12 +901,14 @@ undefined4 ClientMob::getDisplayName()
   return (undefined4)0;
 }
 
-void ClientMob::getEquipItem(int)
+undefined4 ClientMob::getEquipItem(int)
 {
+  return (undefined4)0;
 }
 
-void ClientMob::getInteractData(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_IntertactData)
+undefined4 ClientMob::getInteractData(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_IntertactData)
 {
+  return (undefined4)0;
 }
 
 // ---- getInteractDef @ 00683d0c
@@ -1027,8 +1044,9 @@ void ClientMob::pickItem(ClientItem*, int)
 {
 }
 
-void ClientMob::placeBlock(int, int, int, int, int, float, float, float)
+undefined4 * ClientMob::placeBlock(int, int, int, int, int, float, float, float)
 {
+  return (undefined4 *)0;
 }
 
 void ClientMob::playBlockDigSound(int, int, int, int)
@@ -1064,8 +1082,9 @@ void ClientMob::resetInteractData(_cg_tmpl_google_protobuf_RepeatedPtrField_game
 {
 }
 
-void ClientMob::saveMob(flatbuffers::FlatBufferBuilder&)
+undefined4 ClientMob::saveMob(flatbuffers::FlatBufferBuilder&)
 {
+  return (undefined4)0;
 }
 
 int * ClientMob::selectAllMobs(int, int, int)
@@ -1085,8 +1104,14 @@ void ClientMob::setCollarColor(int arg1)
   return;
 }
 
-void ClientMob::setColor(int)
+// ---- setColor @ 0x0069d430 ----
+void ClientMob::setColor(int color)
 {
+  if (f021c_u32 != (uint32_t)color) {
+    reinterpret_cast<ActorBody *>((uintptr_t)f0070_u32)->setBodyColor((unsigned int)color, ((f0098_u32 & 0x3f) >> 5) != 0);
+    f021c_u32 = (uint32_t)color;
+    notifyBodyChange();
+  }
 }
 
 // ---- setColorEx @ 0069d458 ----
@@ -1133,8 +1158,17 @@ void ClientMob::setRandWildmanName(_cg_tmpl_std_basic_string_char_std_char_trait
 {
 }
 
-void ClientMob::setSheared(bool)
+// ---- setSheared @ 0x0069d3f8 ----
+void ClientMob::setSheared(bool sheared)
 {
+  uint32_t flags = f0098_u32;
+  uint32_t cur = (flags & 0x3f) >> 5;
+  if ((uint32_t)(sheared ? 1 : 0) != cur) {
+    if (!sheared) flags &= 0xffffffdfU; else flags |= 0x20U;
+    f0098_u32 = flags;
+    reinterpret_cast<ActorBody *>((uintptr_t)f0070_u32)->setBodyColor(f021c_u32, ((flags & 0x3f) >> 5) != 0);
+    notifyBodyChange();
+  }
 }
 
 void ClientMob::setTamedOwnerUin(int)

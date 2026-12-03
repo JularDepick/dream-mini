@@ -32,12 +32,12 @@ public:
   undefined4 placeDirConverRotateMode(int);  // 0x00748268
   void requestCreatePackingFcm(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, int, int, PACKING_CM_RORATE_MODE, int, ClientPlayer*);  // 0x0074b5e0
   char rotateModeConverPlaceDir(PACKING_CM_RORATE_MODE);  // 0x0074824c
-  void setEditActorBodyByPackingBlock(_cg_tmpl_std_map_int_CustomModelData_std_less_int_std_allocator_std_pair_int_const_CustomModelData, WCoord&);  // 0x00749028
+  undefined4 setEditActorBodyByPackingBlock(_cg_tmpl_std_map_int_CustomModelData_std_less_int_std_allocator_std_pair_int_const_CustomModelData, WCoord&);  // 0x00749028, 返回槽在 r0
   void setEditActorBodyByPackingCM(World*);  // 0x00749548
   void setEditData(int, int, int, PACKING_CM_RORATE_MODE);  // 0x00747808
   void setEditPos(PACKING_CM_MODE);  // 0x00748310
-  void setFCMByPackingBlock(FullyCustomModel*, World*, WCoord, WCoord, WCoord);  // 0x0074a690
-  void setFCMByPackingCM(FullyCustomModel*, World*, WCoord, WCoord);  // 0x00747eac
+  undefined4 setFCMByPackingBlock(FullyCustomModel*, World*, WCoord, WCoord, WCoord);  // 0x0074a690, 返回槽在 r0
+  undefined4 setFCMByPackingCM(FullyCustomModel*, World*, WCoord, WCoord);  // 0x00747eac, 返回槽在 r0
   void setOperateDistance(int);  // 0x007477e4
   void setOperateMode(PACKING_CM_MODE);  // 0x007477f4
   void startPacking();  // 0x00747750

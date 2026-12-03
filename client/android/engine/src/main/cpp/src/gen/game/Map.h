@@ -16,7 +16,7 @@ public:
   bool CellIsObstacle(int, int, int);  // 0x0098fce0
   bool CellIsTraversable(int, int, int);  // 0x0098fccc
   uint CellOnGrid(int, int, int);  // 0x0098fcf8
-  void getMap(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, WCoord, WCoord);  // 0x0098fd14
+  undefined4 getMap(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, WCoord, WCoord);  // 0x0098fd14, 返回槽在 r0
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0000_u32;  // 0x00 真字段 (~Map 访问 *param_1)
   unsigned int f0004_u32;  // certain

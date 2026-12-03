@@ -27,7 +27,8 @@ Ogre::Matrix3::Matrix3()
 
 // ---- det @ 0x00e55f5c: 原库把行列式放在 r0 返回, 声明侧 det() 为 void.
 // 算式保留给 inverse 复用, 本函数按声明只能算不返回, 故保持空体并在此记录.
-void Ogre::Matrix3::det()
+// ---- det_2 @ 0x00e55f5c
+float Ogre::Matrix3::det()
 {
   uint32_t uVar1;
   uint32_t uVar2;
@@ -56,8 +57,7 @@ void Ogre::Matrix3::det()
   uVar3 = rb_f2b(rb_b2f(uVar7) * rb_b2f(uVar6));
   uVar2 = rb_f2b(rb_b2f(uVar2) - rb_b2f(uVar3));
   uVar2 = rb_f2b(rb_b2f(uVar2) * rb_b2f(rb_f2b(this->f0018_f32)));
-  rb_f2b(rb_b2f(uVar1) + rb_b2f(uVar2));
-  return;
+  return rb_b2f(uVar1) + rb_b2f(uVar2);
 }
 
 // ---- inverse @ 0x00e55ffc: 伴随矩阵乘 1/det; det 为 0 时原库整段跳过 ----

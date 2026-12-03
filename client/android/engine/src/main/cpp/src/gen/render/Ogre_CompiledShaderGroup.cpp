@@ -29,6 +29,7 @@ bool Ogre::CompiledShaderGroup::loadShaderCache()
 // ---- onLostDevice @ 0x00eb1714
 // 原库沿 +0x14 与 +0x30 两条链表逐节点走: 节点 +0 是 next, +8 是 CompiledShader*,
 // 对 shader 调 vt[10] onLostDevice (vtable +0x28).
+// ---- onLostDevice_2 @ 0x00eb1714
 void Ogre::CompiledShaderGroup::onLostDevice()
 {
   uint32_t node = this->f0014_ptr;

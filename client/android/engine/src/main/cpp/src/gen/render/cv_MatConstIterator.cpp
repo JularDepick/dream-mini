@@ -11,6 +11,7 @@ int cv::MatConstIterator::lpos()
   return (int)0;
 }
 
+// ---- pos @ 0x016a8f1c
 undefined4 * cv::MatConstIterator::pos()
 {
   return 0;

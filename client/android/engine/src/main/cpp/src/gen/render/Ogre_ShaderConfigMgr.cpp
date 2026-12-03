@@ -138,6 +138,7 @@ void ShaderConfigMgr::getMacroEnumByName(Ogre::FixedString const& name)
 
 // ---- CheckFeature @ 00e840b8
 // 原库 param_1 = this + (param_2 >> 6) * 8, 再读 +0x38/+0x3c, 即两字位图按 64 位分组.
+// ---- CheckFeature_2 @ 0x00e840b8
 uint ShaderConfigMgr::CheckFeature(Ogre::ShaderMacroEnum feature)
 {
   const unsigned int value = static_cast<unsigned int>(gen_enum::enum_arg_value(feature));

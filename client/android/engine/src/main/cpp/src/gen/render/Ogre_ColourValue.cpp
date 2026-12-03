@@ -55,6 +55,7 @@ int ColourValue::getAsABGR()
 
 // ---- setAsRGBA @ 0x00e54124 ----
 // 原库按 (最高字节 -> +0x00, 次高 -> +0x04, 再次 -> +0x08, 最低 -> +0x0c) 落位.
+// ---- setAsRGBA_2 @ 0x00e54124
 void ColourValue::setAsRGBA(unsigned int packed)
 {
 
@@ -96,6 +97,7 @@ void ColourValue::setAsABGR(unsigned int packed)
 
 // ---- setColorQuad @ 0x00e54254 ----
 // SWAP_RED_BLUE 为 0 时按 (r,g) 取 param_2 的高位两个字节, 否则按低位顺序取.
+// ---- setColorQuad_2 @ 0x00e54254
 void ColourValue::setColorQuad(unsigned int packed)
 {
 
@@ -228,6 +230,7 @@ void ColourValue::setHSB(float hue, float sat, float bright)
 
 // ---- getHSB @ 0x00e54574 ----
 // 原库先把 this 三个分量夹到 [0,1] 并回写, 再按 max/min/delta 求 H/S/B.
+// ---- getHSB_2 @ 0x00e54574
 void ColourValue::getHSB(float& hue, float& sat, float& bright)
 {
 

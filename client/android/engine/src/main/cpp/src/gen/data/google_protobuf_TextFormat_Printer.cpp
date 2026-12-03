@@ -45,8 +45,9 @@ byte google::protobuf::TextFormat::Printer::PrintUnknownFields(google::protobuf:
   return (byte)0;
 }
 
-void google::protobuf::TextFormat::Printer::PrintUnknownFieldsToString(google::protobuf::UnknownFieldSet const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+undefined4 google::protobuf::TextFormat::Printer::PrintUnknownFieldsToString(google::protobuf::UnknownFieldSet const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
 {
+  return (undefined4)0;
 }
 
 void google::protobuf::TextFormat::Printer::RegisterFieldValuePrinter(_cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::TextFormat::FieldValuePrinter const*)

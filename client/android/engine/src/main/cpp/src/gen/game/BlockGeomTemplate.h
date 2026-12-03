@@ -12,8 +12,8 @@ void getClippedFaceVerts(BlockGeomMeshInfo&, unsigned int, float, float, float, 
 uint getFaceVerts(BlockGeomMeshInfo&, unsigned int, GetGeomDesc const*);  // 0x00782a48
 void getFaceVerts(BlockGeomMeshInfo&, unsigned int, bool);  // 0x00782ef0
 void getFaceVerts(BlockGeomMeshInfo&, unsigned int, float, int, int, int, Ogre::Matrix3 const*, int, bool);  // 0x00782efc
-void getFaceVertsInternal(GeomRawVertex*&, unsigned short*&, unsigned int&, unsigned int&, unsigned int, GetGeomDesc const*);  // 0x00782810
-void getFaceVertsInternalThread(GeomRawVertex*&, unsigned short*&, unsigned int&, unsigned int&, unsigned int, GetGeomDesc const*);  // 0x007821b8
+undefined4 getFaceVertsInternal(GeomRawVertex*&, unsigned short*&, unsigned int&, unsigned int&, unsigned int, GetGeomDesc const*);  // 0x00782810, 返回槽在 r0
+undefined4 getFaceVertsInternalThread(GeomRawVertex*&, unsigned short*&, unsigned int&, unsigned int&, unsigned int, GetGeomDesc const*);  // 0x007821b8, 返回槽在 r0
 int getFaceVertsThread(BlockGeomMeshInfo&, unsigned int, GetGeomDesc const*);  // 0x00782410
 undefined4 getMesh(int);  // 0x00781e24
 int getMeshCount();  // 0x00781e10

@@ -49,6 +49,7 @@ void Ogre::Timer::getMillisecondsCPU()
 // 然后 gettimeofday 取当前值, 返回 (秒差 * 1000) + (微秒差 / 1000000).
 // 除数是池字 0x00eadb68 = 1000000 (不是 1000); 与 getMicroseconds 的 /1000 不同,
 // 这里按原库逐字保留, 不改成"看起来更对"的写法.
+// ---- getSystemTick_2 @ 0x00eadb0c
 int Ogre::Timer::getSystemTick()
 
 {

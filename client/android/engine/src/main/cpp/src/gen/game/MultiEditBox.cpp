@@ -1512,8 +1512,9 @@ int MultiEditBox::InputRawChar(char)
 }
 
 // ---- InputRawChar @ 00f2fb58
-void MultiEditBox::InputRawChar(char const*, int)
+undefined4 MultiEditBox::InputRawChar(char const*, int)
 {
+  return (undefined4)0;
 }
 
 // ---- InsertRichChar @ 00f2fa74

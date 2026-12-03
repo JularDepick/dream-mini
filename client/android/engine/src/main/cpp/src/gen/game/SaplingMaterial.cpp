@@ -85,8 +85,9 @@ void SaplingMaterial::growTree(World*, WCoord const&)
 {
 }
 
-void SaplingMaterial::isSameSaplingAround(World*, int, int, int)
+undefined4 SaplingMaterial::isSameSaplingAround(World*, int, int, int)
 {
+  return (undefined4)0;
 }
 
 void SaplingMaterial::markOrGrowMarked(World*, WCoord const&)

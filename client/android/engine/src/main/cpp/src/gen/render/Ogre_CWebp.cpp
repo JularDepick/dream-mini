@@ -208,6 +208,7 @@ int CWebp::decodeWebpBuffer(unsigned char const* data, unsigned int size,
 // ---- cropARRGBA2Webp @ 00e83500 ----
 // RGBA 原图 -> 裁切(非方形按 A4 比例) -> 缩放到 512x512 -> 编码 webp 并落盘.
 // 返回码与原库一致: 0 成功, 4..9 各初始化/编码/写盘失败, 10 裁切失败, 0xb 缩放失败.
+// ---- cropARRGBA2Webp_2 @ 0x00e83500
 int CWebp::cropARRGBA2Webp(char const* outName, unsigned char const* rgba,
                            int width, int height, int quality)
 {
@@ -291,6 +292,7 @@ int CWebp::cropARRGBA2Webp(char const* outName, unsigned char const* rgba,
 
 // ---- loadPngRawData @ 00e83734 ----
 // PNG -> RGBA 原始数据; 原库经 FileManager::openFile 取 DataStream, 此处以 stdio 等价替换.
+// ---- loadPngRawData_2 @ 0x00e83734
 int CWebp::loadPngRawData(char const* filename,
                           _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char& out,
                           unsigned int& w, unsigned int& h)
@@ -397,6 +399,7 @@ int CWebp::png2webp(char const* pngFile, char const* webpFile, int quality)
 // ---- loadGlobalPngRawData @ 00e839e0 ----
 // 全局安装包 PNG: 原库先 fopen 直读, 失败再走 FileHandleDataStream(apk 资产)分支;
 // FileHandleDataStream 在 gen 侧未实装, 此分支登记为偏差, 仅保留 stdio 直读路径.
+// ---- loadGlobalPngRawData_2 @ 0x00e839e0
 int CWebp::loadGlobalPngRawData(char const* filename,
                                 _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char& out,
                                 unsigned int& w, unsigned int& h)
@@ -447,6 +450,7 @@ char CWebp::cropArPng2Wepb(char const* pngFile, char const* webpFile, int qualit
 // ---- ARPictureHasAlpha @ 00e83b9c ----
 // param_1/param_2 两路: 含 "webp" 扩展者走 WebPGetFeatures 的 has_alpha(features.has_alpha);
 // 否则按 PNG RGBA 扫描透明像素(计数 > 10 或 == 总像素/4 判有 alpha).
+// ---- ARPictureHasAlpha_2 @ 0x00e83b9c
 undefined1 CWebp::ARPictureHasAlpha(char const* fileA, char const* fileB)
 {
   if (!hasFileExt(fileB, "webp")) {

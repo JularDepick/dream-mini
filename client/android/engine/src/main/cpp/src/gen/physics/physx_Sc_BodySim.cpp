@@ -174,8 +174,9 @@ void physx::Sc::BodySim::updateKinematicPose()
 {
 }
 
-void physx::Sc::BodySim::updateWakeCounter(float, float, physx::Cm::SpatialVector const&)
+int physx::Sc::BodySim::updateWakeCounter(float, float, physx::Cm::SpatialVector const&)
 {
+  return 0;
 }
 
 void physx::Sc::BodySim::wakeUp()

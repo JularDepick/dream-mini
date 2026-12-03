@@ -19,7 +19,7 @@ public:
   void hasSolidTopSurface();  // 0x009c7a5c
   undefined1 lightAtten();  // 0x009c79c0
   void lightSource();  // 0x009c7994
-  void moveCollide();  // 0x009c7954
+  float moveCollide();  // 0x009c7954, 返回槽在 r0
   undefined4 placeDir();  // 0x009c79f8
   void setAll(int, int);  // 0x009c7a50
   void setAllData(int);  // 0x009c7a58

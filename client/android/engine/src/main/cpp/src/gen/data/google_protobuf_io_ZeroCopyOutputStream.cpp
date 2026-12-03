@@ -14,6 +14,7 @@ undefined4 google::protobuf::io::ZeroCopyOutputStream::AllowsAliasing() const
 // ---- WriteAliasedRaw @ 0x0166fa68
 // 原库形态: LogMessage(FATAL) << 说明串, 再由 LogFinisher 收尾, 最后回 0.
 // 串正文落在 0x0166faa0 附近的字面池, 反编译体只给出地址, 正文按 protobuf 2.6 原文补.
+// ---- WriteAliasedRaw @ 0x0166fa68
 undefined4 google::protobuf::io::ZeroCopyOutputStream::WriteAliasedRaw(void const*, int)
 {
   google::protobuf::internal::LogMessage message(

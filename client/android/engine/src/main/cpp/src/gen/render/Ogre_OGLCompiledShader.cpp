@@ -63,6 +63,7 @@ void Ogre::OGLCompiledShader::bindAttr(unsigned int)
 {
 }
 
+// ---- loadShaderProgram @ 0x00f889e4
 undefined4 * Ogre::OGLCompiledShader::loadShaderProgram(char const*, int)
 {
   return 0;

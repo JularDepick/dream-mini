@@ -28,6 +28,7 @@ undefined4 BaseObject::getRefCount()
 
 // ---- getRTTI @ 0x00776e68 ----
 // 原库: 池字 0x014407fe + add pc -> 0x01bb766c 指针槽 -> 0x020c9e74, 即 &m_RTTI.
+// ---- getRTTI_2 @ 0x00776e68
 Ogre::RuntimeClass const* Ogre::BaseObject::getRTTI() const
 {
 
@@ -46,6 +47,7 @@ BaseObject::~BaseObject()
 
 // ---- deleteThis @ 0x00776e7c ----
 // 原库: this 非空时取 vt[6](删除型析构) 直接调用, 等价于 delete this.
+// ---- deleteThis_2 @ 0x00776e7c
 void BaseObject::deleteThis()
 {
 
@@ -57,6 +59,7 @@ void BaseObject::deleteThis()
 // ---- release @ 0x007777a0 ----
 // 原库: __atomic_sub_fetch(&mRefCount,1) <= 0 时比较 vt[7] 是否仍指回基类 deleteThis,
 // 是就直调 vt[6](删除型析构), 否则走 vt[7] 虚调用; 两条路径效果相同, 这里按虚调用写.
+// ---- release_2 @ 0x007777a0
 void BaseObject::release()
 {
   if (__atomic_sub_fetch(&mRefCount, 1, __ATOMIC_SEQ_CST) <= 0) {
@@ -68,6 +71,7 @@ void BaseObject::release()
 // 原库: vt[0] 指回基类 getRTTI 时直接取静态 RTTI 对象, 否则调虚函数并判空;
 // 随后沿 RTTI 的 +0x04 父链上溯比对同一个 RuntimeClass.
 // 快路径只是省一次虚调用, 结果与虚调用等价, 这里统一走虚调用.
+// ---- isKindOf_2 @ 0x00e8d618
 undefined4 BaseObject::isKindOf(Ogre::RuntimeClass const* kind) const
 {
 

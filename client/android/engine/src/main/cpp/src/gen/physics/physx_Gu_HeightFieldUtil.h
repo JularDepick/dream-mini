@@ -16,7 +16,7 @@ public:
   HeightFieldUtil();
   // ---- non-virtual member functions ----
   void computeLocalBounds(physx::PxBounds3&);  // 0x0151b4b4
-  void findClosestPointOnEdge(unsigned int, unsigned int, unsigned int, unsigned int, physx::PxVec3 const&, physx::PxVec3&);  // 0x0151bd80
+  int findClosestPointOnEdge(unsigned int, unsigned int, unsigned int, unsigned int, physx::PxVec3 const&, physx::PxVec3&);  // 0x0151bd80
   int findClosestPointsOnCell(unsigned int, unsigned int, physx::PxVec3, physx::PxVec3*, unsigned int*, bool, bool, bool);  // 0x0151cab0
   bool findProjectionOnTriangle(unsigned int, unsigned int, unsigned int, physx::PxVec3 const&, physx::PxVec3&);  // 0x0151c6c8
   void getEdge(unsigned int, unsigned int, unsigned int, unsigned int, physx::PxVec3&, physx::PxVec3&);  // 0x0151d480

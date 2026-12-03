@@ -81,6 +81,7 @@ void Ogre::Matrix4::debugOutput() const
 // (行 2/3 取互补两列的 2x2 行列式), 符号 + - + + - +. 每项内部都是两次 fmul 后
 // 一次 fsub, 项间按左结合 fadd/fsub, 与反编译逐语句同序, 不得重排.
 // 反编译末句 `__aeabi_fadd(uVar1,uVar2); return;` 的返回值即 float 返回(Ghidra 记成 void).
+// ---- det_2 @ 0x00e56ba4
 float Ogre::Matrix4::det() const
 {
   const float* m = reinterpret_cast<float const*>(this);
@@ -116,6 +117,7 @@ void Ogre::Matrix4::getScale(Ogre::Matrix4&) const
 // 反汇编 20 字节: ldr/add/ldr 取 GOT 槽 0x1bb98d4 里的 &Iden, 再 bl 0x00e56490
 // (= operator=(Matrix4 const&), 内部 memcpy 0x40), 即整对象 64 字节覆盖写.
 // Iden 是 64 字节静态矩阵(见文件末尾), 不是常量表达式可直接内联的 16 次赋值.
+// ---- identity_2 @ 0x00e56dac
 void Ogre::Matrix4::identity()
 {
   *this = Iden;
@@ -193,8 +195,29 @@ void Ogre::Matrix4::makeRotateMatrix(Ogre::Quaternion const&)
 {
 }
 
-void Ogre::Matrix4::makeRotateMatrix(Ogre::Vector3 const&, Ogre::Vector3 const&, Ogre::Vector3 const&)
+// ---- makeRotateMatrix @ 0x00e583c0
+void Ogre::Matrix4::makeRotateMatrix(Ogre::Vector3 const& col0, Ogre::Vector3 const& col1, Ogre::Vector3 const& col2)
 {
+  // 原库逐元素写 0..0xf: 三行取三个 Vector3 的分量, 第 4 列补 0, 末元素补 1.0f.
+  const float* a = reinterpret_cast<const float*>(&col0);
+  const float* b = reinterpret_cast<const float*>(&col1);
+  const float* c = reinterpret_cast<const float*>(&col2);
+  this->f0000_f32 = a[0];
+  this->f0004_f32 = a[1];
+  this->f0008_f32 = a[2];
+  this->f000c_f32 = 0.0f;
+  this->f0010_f32 = b[0];
+  this->f0014_f32 = b[1];
+  this->f0018_f32 = b[2];
+  this->f001c_f32 = 0.0f;
+  this->f0020_f32 = c[0];
+  this->f0024_f32 = c[1];
+  this->f0028_f32 = c[2];
+  this->f002c_f32 = 0.0f;
+  this->f0030_f32 = 0.0f;
+  this->f0034_f32 = 0.0f;
+  this->f0038_f32 = 0.0f;
+  this->f003c_f32 = 1.0f;
 }
 
 void Ogre::Matrix4::makeRotateMatrix(Ogre::Vector3 const&, float)
@@ -265,6 +288,7 @@ void Ogre::Matrix4::makeTranslateMatrix(Ogre::Vector3 const& offset)
 
 // ---- makeViewMatrix @ 0x00e587a8 ----
 // 原库: 先用四元数写旋转部分, 再把观察点写进 +0x30 起的平移列 (+0x3c = 1.0f), 最后原地求逆.
+// ---- makeViewMatrix_2 @ 0x00e587a8
 void Ogre::Matrix4::makeViewMatrix(Ogre::Vector3 const& position,
                                    Ogre::Quaternion const& orientation)
 {
@@ -326,6 +350,7 @@ void Ogre::Matrix4::quickInverse(Ogre::Matrix4& dest) const
 // ---- quickInverse() @ 00e57a70 (_ZN4Ogre7Matrix412quickInverseEv, 非 const, 原地) ----
 // 反编译: 栈上 68 字节临时对象 <- 拷贝构造(*this); quickInverse_2(临时对象, *this);
 // 函数返回 void(反汇编结尾没有把 *this 写回 r0, 与 inverse() 不同).
+// ---- quickInverse @ 0x00e57a70
 void Ogre::Matrix4::quickInverse()
 {
   Ogre::Matrix4 tmp(*this);
@@ -339,6 +364,7 @@ void Ogre::Matrix4::transformCoord(Ogre::Vector3&, Ogre::Vector3 const&) const
 // ---- transformNormal @ 00e57f54 ----
 // 原库: out = M3x3 * in, 行主序; 三个分量各按 ((x*m0 + y*m4) + z*m8) 归一结合,
 // 写入次序 y,x,z(0x00e57f74 先写 param_2[1]).
+// ---- transformNormal_2 @ 0x00e57f54
 void Ogre::Matrix4::transformNormal(Ogre::Vector3& out, Ogre::Vector3 const& in) const
 {
   const float* m = reinterpret_cast<float const*>(this);
@@ -361,6 +387,7 @@ void Ogre::Matrix4::transformVec4(Ogre::Vector4&, Ogre::Vector4 const&) const
 // 原库原地交换 6 对元素: (0,1)<->(1,0), (0,2)<->(2,0), (0,3)<->(3,0),
 // (1,2)<->(2,1), (1,3)<->(3,1), (2,3)<->(3,2), 即偏移 4<->0x10, 8<->0x20, 0xc<->0x30,
 // 0x18<->0x24, 0x1c<->0x34, 0x2c<->0x38.
+// ---- transpose_2 @ 0x00e57a8c
 void Ogre::Matrix4::transpose()
 {
   float* m = reinterpret_cast<float*>(this);

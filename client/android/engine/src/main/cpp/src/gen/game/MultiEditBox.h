@@ -42,7 +42,7 @@ public:
   void IniMultiEditSlider();  // 0x00f2f0ac
   undefined4 InputMultiRawChar(char const*, int);  // 0x00f2fc6c
   int InputRawChar(char);  // 0x00f2fc30
-  void InputRawChar(char const*, int);  // 0x00f2fb58
+  undefined4 InputRawChar(char const*, int);  // 0x00f2fb58, 返回槽在 r0
   void InsertRichChar(int, stRichChar);  // 0x00f2fa74
   bool IsCursorVisible();  // 0x00f2dfec
   bool IsHalfDBCSPre(int);  // 0x00f2e748

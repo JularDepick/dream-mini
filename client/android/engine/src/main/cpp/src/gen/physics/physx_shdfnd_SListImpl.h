@@ -18,7 +18,7 @@ public:
   // ---- non-virtual member functions ----
   undefined4 flush();  // 0x01632978
   undefined4 getSize();  // 0x016329c4
-  void pop();  // 0x01632920
+  int pop();  // 0x01632920
   void push(physx::shdfnd::SListEntry*);  // 0x016328d0
   // ---- 字段 (非多态: 逻辑偏移即宿主偏移) ----
   // 构造 @ 0x016328bc 两个 str: +0x00/+0x04 清 0.

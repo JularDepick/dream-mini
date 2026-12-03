@@ -460,6 +460,7 @@ static void buildBillboardBasis(Ogre::Vector3 const& axis, bool mirrored, Ogre::
 //     0 三维面向摄像机, 1 圆柱面向 (压平到 XZ 平面), 2 与 1 只差 makeRotateMatrix 的第 2/3
 //     轴向次序 (反面朝向), 3 直接沿用世界矩阵朝向;
 //   D 朝向 × 环境投影矩阵 (env+0x3d8), 取动态 IB/VB 填四角顶点, 建 ShaderContext 后提交矩阵.
+// ---- render_2 @ 0x00e91934
 void Billboard::render(Ogre::SceneRenderer* renderer, Ogre::ShaderEnvData const& env)
 {
   if (mWorldDirty != 0) {

@@ -3,6 +3,7 @@
 #include "gen/game/GameMakerManager.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/render/Ogre_ScriptVM.h"
+#include "gen/game/WCoord.h"
 
 GameMakerManager::GameMakerManager()
 {
@@ -82,8 +83,9 @@ undefined4 GameMakerManager::callEventScript(WEVENT_SCRIPT_TYPE, void*, void*, v
   return (undefined4)0;
 }
 
-void GameMakerManager::checkLifeNum(int)
+undefined4 GameMakerManager::checkLifeNum(int)
 {
+  return (undefined4)0;
 }
 
 void GameMakerManager::clearDataByResetRound()
@@ -195,8 +197,9 @@ int GameMakerManager::getNumSpawnPoint(int)
   return (int)0;
 }
 
-void GameMakerManager::getNumTeam()
+undefined4 GameMakerManager::getNumTeam()
 {
+  return (undefined4)0;
 }
 
 undefined4 * GameMakerManager::getPrePoint(int, ClientPlayer*)
@@ -218,8 +221,9 @@ undefined4 * GameMakerManager::getSpawnPoint(int)
   return 0;
 }
 
-void GameMakerManager::getSpawnPoint(int, ClientPlayer*)
+WCoord GameMakerManager::getSpawnPoint(int, ClientPlayer*)
 {
+  return WCoord();
 }
 
 undefined4 GameMakerManager::getTeamDieTimes(int)
@@ -227,8 +231,9 @@ undefined4 GameMakerManager::getTeamDieTimes(int)
   return (undefined4)0;
 }
 
-void GameMakerManager::getTeamPlayers(int)
+undefined4 GameMakerManager::getTeamPlayers(int)
 {
+  return (undefined4)0;
 }
 
 undefined4 GameMakerManager::getTeamResults(int)
@@ -331,8 +336,9 @@ undefined4 GameMakerManager::saveRunData(flatbuffers::FlatBufferBuilder&)
   return (undefined4)0;
 }
 
-void GameMakerManager::scoreReachTarget()
+undefined4 GameMakerManager::scoreReachTarget()
 {
+  return (undefined4)0;
 }
 
 void GameMakerManager::setCustomGameStage(CGAME_STAGE_TYPE, int)

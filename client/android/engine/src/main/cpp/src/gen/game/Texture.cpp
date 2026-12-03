@@ -116,8 +116,9 @@ undefined4 Texture::GetAngle()
   return (*(unsigned int *)((char *)(const void *)this + 0xd0));
 }
 
-void Texture::GetBlendAlpha()
+float Texture::GetBlendAlpha()
 {
+  return 0.0f;
 }
 
 // ---- GetTextureHuires @ 00f3ec2c
@@ -221,8 +222,14 @@ void Texture::SetCentral()
 {
 }
 
-void Texture::SetColor(int, int, int, int)
+// ---- SetColor @ 0x00f3ec34 ----
+void Texture::SetColor(int p2, int p3, int p4, int p5)
 {
+  unsigned char *c = reinterpret_cast<unsigned char *>(&f00b0_u32);
+  c[0] = (unsigned char)p4;
+  c[1] = (unsigned char)p3;
+  c[2] = (unsigned char)p2;
+  c[3] = (unsigned char)p5;
 }
 
 // ---- SetDrawType @ 00f4307c

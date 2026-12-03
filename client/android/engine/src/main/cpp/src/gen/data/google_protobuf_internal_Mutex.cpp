@@ -17,6 +17,7 @@ google::protobuf::internal::Mutex::Mutex()
 
 // ---- ~Mutex @ 0x01640084 (20 字节)
 // 原库体: pthread_mutex_destroy(*param_1); operator delete(*param_1);
+// ---- ~Mutex @ 0x01640084
 google::protobuf::internal::Mutex::~Mutex()
 {
   pthread_mutex_destroy(mu_);
@@ -32,6 +33,7 @@ void google::protobuf::internal::Mutex::AssertHeld()
 // 原库体: iVar1 = pthread_mutex_unlock(*param_1);
 //         若 iVar1 != 0: LogMessage(LOGLEVEL_FATAL=3, "./src/google/protobuf/stubs/common.cc", 311)
 //                        << "pthread_mutex_unlock: " << strerror(iVar1); LogFinisher()(msg); ~LogMessage().
+// ---- Unlock @ 0x016400c4
 void google::protobuf::internal::Mutex::Unlock()
 {
   const int err = pthread_mutex_unlock(mu_);
@@ -48,6 +50,7 @@ void google::protobuf::internal::Mutex::Unlock()
 // 原库体: iVar1 = pthread_mutex_lock(*param_1);
 //         若 iVar1 != 0: LogMessage(LOGLEVEL_FATAL=3, "./src/google/protobuf/stubs/common.cc", 304)
 //                        << "pthread_mutex_lock: " << strerror(iVar1); LogFinisher()(msg); ~LogMessage().
+// ---- Lock @ 0x016402b4
 void google::protobuf::internal::Mutex::Lock()
 {
   const int err = pthread_mutex_lock(mu_);

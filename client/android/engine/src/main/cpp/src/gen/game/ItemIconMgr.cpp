@@ -16,8 +16,9 @@ undefined4 ItemIconMgr::addIconByPath(int, char const*)
   return (undefined4)0;
 }
 
-void ItemIconMgr::addIconByTex(int, Ogre::Texture*, int, int, int, int, Ogre::ColorQuad)
+undefined4 ItemIconMgr::addIconByTex(int, Ogre::Texture*, int, int, int, int, Ogre::ColorQuad)
 {
+  return (undefined4)0;
 }
 
 undefined4 ItemIconMgr::buildImageMeshData(IconDesc&)
@@ -56,11 +57,11 @@ void ItemIconMgr::getIconTexture(int, _cg_tmpl_Ogre_TRect_int, Ogre::ColorQuad&)
 }
 
 // ---- getImageMeshData @ 00a6d1fc ----
-void ItemIconMgr::getImageMeshData(int arg1)
+undefined4 * ItemIconMgr::getImageMeshData(int arg1)
 {
   /* 原库把实参与 false 交给 getItemIconDesc, 返回值不被后续指令使用. */
   getItemIconDesc(arg1, false);
-  return;
+  return (undefined4 *)0;
 }
 
 int ItemIconMgr::getItemIcon(int)

@@ -28,7 +28,7 @@ public:
   void appendSpawnPoint(int, WCoord const&);  // 0x0079bef4
   void applyEventScripts();  // 0x0079bb24
   undefined4 callEventScript(WEVENT_SCRIPT_TYPE, void*, void*, void*, void*, void*);  // 0x0079bc04
-  void checkLifeNum(int);  // 0x0079cee8
+  undefined4 checkLifeNum(int);  // 0x0079cee8, 返回槽在 r0
   void clearDataByResetRound();  // 0x007a5940
   void clearEventScripts();  // 0x0079abe8
   void clearWESFuncs();  // 0x0079abc4
@@ -48,14 +48,14 @@ public:
   byte getNeedShowPrepareFrame(int);  // 0x0079f580
   int getNumPrePoint(int);  // 0x0079c71c
   int getNumSpawnPoint(int);  // 0x0079c260
-  void getNumTeam();  // 0x0079c920
+  undefined4 getNumTeam();  // 0x0079c920, 返回槽在 r0
   undefined4 * getPrePoint(int, ClientPlayer*);  // 0x0079c870
   void getRuleOptionID(int, int&, float&);  // 0x0079bd5c
   undefined4 getRuleOptionVal(GAMEMAKER_RULE);  // 0x0079bdf4
   undefined4 * getSpawnPoint(int);  // 0x0079c328
-  void getSpawnPoint(int, ClientPlayer*);  // 0x0079d534
+  WCoord getSpawnPoint(int, ClientPlayer*);  // 0x0079d534, sret 12B
   undefined4 getTeamDieTimes(int);  // 0x0079ce98
-  void getTeamPlayers(int);  // 0x0079cb80
+  undefined4 getTeamPlayers(int);  // 0x0079cb80, 返回槽在 r0
   undefined4 getTeamResults(int);  // 0x0079cb38
   undefined4 getTeamScore(int);  // 0x0079c9bc
   uint hasFixedPoint(int);  // 0x0079d4e0
@@ -79,7 +79,7 @@ public:
   void resetRound();  // 0x007a7ba8
   void save(flatbuffers::FlatBufferBuilder&);  // 0x007a369c
   undefined4 saveRunData(flatbuffers::FlatBufferBuilder&);  // 0x0079fb84
-  void scoreReachTarget();  // 0x0079cd48
+  undefined4 scoreReachTarget();  // 0x0079cd48, 返回槽在 r0
   void setCustomGameStage(CGAME_STAGE_TYPE, int);  // 0x007a6860
   bool setEventScripts(char const*);  // 0x0079bb44
   undefined4 setEventScriptsFile(char const*);  // 0x0079bb70

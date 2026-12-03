@@ -116,7 +116,8 @@ public:
   void notifyChange2Openers(int n1, bool b2, uintptr_t p3);
   void saveContainerCommon(flatbuffers::FlatBufferBuilder &p1);
 
-  uint8_t _opaque[0x14c];
+  // 原库对象体 0x158 字节里属于本类的字段区已由各派生生成头逐个重声明 (ContainerDragonCup
+  // 4/12/88 -> sizeof 96 == 原库 new(0x60)), 本类只留 vptr, 否则派生字段整体后移 336 字节.
   inline uint32_t &fld_0x4_u32() const { return gpFld<0x4, uint32_t>(const_cast<WorldContainer *>(this)); }
   inline uint32_t &fld_0x8_u32() const { return gpFld<0x8, uint32_t>(const_cast<WorldContainer *>(this)); }
   inline uint32_t &fld_0xc_u32() const { return gpFld<0xc, uint32_t>(const_cast<WorldContainer *>(this)); }

@@ -176,6 +176,7 @@ void Ogre::RigidBaseActor::GetPos(Ogre::Vector3&, Ogre::Quaternion&)
 
 // ---- GetPxRigidActor @ 00b1adc0 ----
 // 反编译: ldr r0,[r0,#4], 即原样返回 f0004 槽值.
+// ---- GetPxRigidActor_2 @ 0x00b1adc0
 undefined4 Ogre::RigidBaseActor::GetPxRigidActor()
 
 {
@@ -208,6 +209,7 @@ undefined4 Ogre::RigidBaseActor::GetUserData()
 
 // ---- SetDisableGravity @ 00b1ab9c ----
 // 反编译: vt[11] setActorFlag(PxActorFlag::Enum, bool), flag 固定 2 (eDISABLE_GRAVITY).
+// ---- SetDisableGravity_2 @ 0x00b1ab9c
 void Ogre::RigidBaseActor::SetDisableGravity(bool disabled)
 
 {
@@ -220,6 +222,7 @@ void Ogre::RigidBaseActor::SetDisableGravity(bool disabled)
 
 // ---- SetDisableSimulation @ 00b1abd4 ----
 // 反编译: vt[11] setActorFlag(PxActorFlag::Enum, bool), flag 固定 8 (eDISABLE_SIMULATION).
+// ---- SetDisableSimulation_2 @ 0x00b1abd4
 void Ogre::RigidBaseActor::SetDisableSimulation(bool disabled)
 
 {
@@ -243,6 +246,7 @@ void Ogre::RigidBaseActor::SetMaterial(float, float, float)
 // ---- SetPos @ 00b1aa24 ----
 // 反编译: 把 Quaternion 的 4 个字与 Vector3 的 3 个 float 拼成 28 字节 PxTransform,
 // 再走 vt[20] setGlobalPose(PxTransform const&, bool), 第二实参固定 true.
+// ---- SetPos_2 @ 0x00b1aa24
 void Ogre::RigidBaseActor::SetPos(Ogre::Vector3 const& pos, Ogre::Quaternion const& rot)
 
 {
@@ -286,9 +290,10 @@ void Ogre::RigidBaseActor::computeSidewaysSpeed()
 {
 }
 
-void Ogre::RigidBaseActor::computeVerticalSpeed()
+float Ogre::RigidBaseActor::computeVerticalSpeed()
 
 {
+  return 0.0f;
 }
 
 static_assert(sizeof(Ogre::Ogre_RigidBaseActor_layout32) == 12, "sizeof mismatch for Ogre::RigidBaseActor");

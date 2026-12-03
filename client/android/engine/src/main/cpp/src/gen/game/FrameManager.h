@@ -33,7 +33,7 @@ public:
   undefined4 FindLayoutFrame(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00f19c00
   void FindModalFrame(char const*, _cg_tmpl_std_vector_Frame_std_allocator_Frame);  // 0x00f15f04
   undefined4 FindTexture(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00f19c34
-  void FindUIObjectOnPoint(int, int, bool);  // 0x00f1604c
+  undefined4 * FindUIObjectOnPoint(int, int, bool);  // 0x00f1604c, 返回槽在 r0
   void FindUIObjectOnPoint(_cg_tmpl_std_vector_Frame_std_allocator_Frame, int, int, bool);  // 0x00f15e48
   void FindUISlidingObjectOnPoint(int, int);  // 0x00f15db4
   undefined4 GetAllSelfScale();  // 0x00f16d8c
@@ -42,7 +42,7 @@ public:
   int GetFrameCount();  // 0x00f1717c
   int GetFramePoint(FRAMEPOINT_T, int&, int&);  // 0x00f1722c
   int GetRootFrame(Frame*);  // 0x00f16ee4
-  void GetUIClientFrame();  // 0x00f19b8c
+  undefined4 GetUIClientFrame();  // 0x00f19b8c, 返回槽在 r0
   void HandleMouseInOutByCapture(Frame*, int);  // 0x00f1c4f8
   void InitFaceTexture(int, int);  // 0x00f173c4
   void InitPictureTexture(int, int);  // 0x00f1a88c

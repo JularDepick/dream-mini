@@ -8,7 +8,7 @@
 namespace ozcollide {
 void distancePointToBox(ozcollide::Vec3f const&, ozcollide::Box const&, ozcollide::Vec3f*);  // 0x01191fd4
 void distancePointToLine(ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Vec3f*);  // 0x0119213c
-void intersectRayBox(ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Box const&, float&, float&);  // 0x0118d784
+float intersectRayBox(ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Box const&, float&, float&);  // 0x0118d784
 void intersectRaySphere(ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Vec3f const&, float);  // 0x01192498
 bool intersectionLinePlane(ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Plane const&, ozcollide::Vec3f*);  // 0x0118dd78
 int isPointInsidePolygon(int, ozcollide::Vec3f const*, ozcollide::Vec3f const&);  // 0x01191ab8
@@ -26,7 +26,7 @@ uint testIntersectionRayTri(ozcollide::Vec3f const&, ozcollide::Vec3f const&, oz
 bool testIntersectionSegmentBox(ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Box const&);  // 0x0118d488
 uint testIntersectionSegmentTri(ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Vec3f*);  // 0x0118dc08
 bool testIntersectionSphereBox(ozcollide::Sphere const&, ozcollide::Box const&);  // 0x0118de8c
-void testIntersectionSphereLine(ozcollide::Sphere const&, ozcollide::Vec3f const&, ozcollide::Vec3f const&, int*, float*, float*);  // 0x011921f8
+float testIntersectionSphereLine(ozcollide::Sphere const&, ozcollide::Vec3f const&, ozcollide::Vec3f const&, int*, float*, float*);  // 0x011921f8
 bool testIntersectionSphereTriangle(ozcollide::Vec3f&, float, ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Plane const&, ozcollide::Vec3f*, int*);  // 0x0118df64
 void testIntersectionTriBox(ozcollide::Polygon const&, ozcollide::Vec3f const*, ozcollide::Box const&);  // 0x0119012c
 undefined4 testIntersectionTriBox(ozcollide::Vec3f const*, ozcollide::Box const&);  // 0x0118f87c

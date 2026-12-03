@@ -43,8 +43,9 @@ void jsonxx::parse_object(_cg_tmpl_std_basic_istream_char_std_char_traits_char, 
 {
 }
 
-void jsonxx::parse_string(_cg_tmpl_std_basic_istream_char_std_char_traits_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+int jsonxx::parse_string(_cg_tmpl_std_basic_istream_char_std_char_traits_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
 {
+  return 0;
 }
 
 void jsonxx::parse_value(_cg_tmpl_std_basic_istream_char_std_char_traits_char, jsonxx::Value&)

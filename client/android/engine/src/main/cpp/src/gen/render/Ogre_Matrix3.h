@@ -14,7 +14,7 @@ class Matrix3
 public:
   Matrix3();
   // ---- non-virtual member functions ----
-  void det();  // 0x00e55f5c
+  float det();  // 0x00e55f5c
   void inverse();  // 0x00e56154
   void inverse(Ogre::Matrix3&);  // 0x00e55ffc
   void makeRotateVector2Matrix(float);  // 0x00e56174

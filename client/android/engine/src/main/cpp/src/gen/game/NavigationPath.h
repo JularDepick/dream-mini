@@ -26,10 +26,10 @@ public:
   undefined4 getPathTo(ClientActor*, ClientActor*, int, bool, bool, bool, bool, bool, int);  // 0x00994c2c
   void getPathTo(ClientActor*, WCoord const&, int, bool, bool, bool, bool, bool, int);  // 0x009946f0
   undefined4 getPathTo(ClientActor*, int, int);  // 0x00994c90
-  void getPathTo(int, int, int, int, int);  // 0x00994814
+  undefined4 * getPathTo(int, int, int, int, int);  // 0x00994814, 返回槽在 r0
   int getPathableYPos();  // 0x00994874
   int isDirectPathBetweenPoints(WCoord const&, WCoord const&, WCoord const&);  // 0x00995080
-  void isPositionClear(WCoord const&, WCoord const&, WCoord const&, float, float);  // 0x00994d5c
+  undefined4 isPositionClear(WCoord const&, WCoord const&, WCoord const&, float, float);  // 0x00994d5c, 返回槽在 r0
   int isSafeToStandAt(WCoord const&, WCoord const&, WCoord const&, float, float);  // 0x00994edc
   uint noPath();  // 0x00995414
   void pathFollow();  // 0x00995958

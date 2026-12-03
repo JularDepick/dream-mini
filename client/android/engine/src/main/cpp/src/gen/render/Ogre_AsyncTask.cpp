@@ -22,6 +22,7 @@ void Ogre::AsyncTask::onComplete()
 // ---- waitFor @ 00e9c810 ----
 // 原库汇编: adds r0, #4 / bl 0x00ea74d0(Ogre::OSEvent::wait(unsigned int)).
 // 只把 this+4 交给 OSEvent::wait, 返回值丢弃.
+// ---- waitFor_2 @ 0x00e9c810
 void Ogre::AsyncTask::waitFor(int timeout)
 {
   m_event.wait(static_cast<unsigned int>(timeout));

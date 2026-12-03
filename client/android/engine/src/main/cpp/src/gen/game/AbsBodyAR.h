@@ -55,7 +55,7 @@ public:
   void loadToCustomMotion(char const*);  // 0x00fa7b30
   void loopReadingDemoPoints();  // 0x00fa79d0
   int newAvatarActorBody(char const*, int const&);  // 0x00fa74d8
-  void newFullyCustomModelActorBody(char const*, char const*, int);  // 0x00fa75b4
+  undefined4 newFullyCustomModelActorBody(char const*, char const*, int);  // 0x00fa75b4, 返回槽在 r0
   int newMonsterActorBody(int);  // 0x00fa9b08
   int newRoleActorBody(int);  // 0x00fa9c98
   undefined4 newSkinActorBody(int);  // 0x00fa99d0
@@ -66,7 +66,7 @@ public:
   void onPostGetActorBodyCache(ActorBody*);  // 0x00fa735c
   void playLoadingActorBodies();  // 0x00fa882c
   void printBoneNames();  // 0x00fa7a44
-  void readDemoData(char const*);  // 0x00fa7944
+  undefined4 readDemoData(char const*);  // 0x00fa7944, 返回槽在 r0
   void recordKeyframe(IBodyARSDKData*);  // 0x00fa8a74
   void resetPlayDemo();  // 0x00fa7924
   void saveCustomMotion(Ogre::AnimationData*, CustomMotion*);  // 0x00fa82b4

@@ -271,6 +271,7 @@ cv::MatExpr::~MatExpr()
   return;
 }
 
+// ---- col @ 0x01697da0
 undefined4 * cv::MatExpr::col(int)
 {
   return 0;
@@ -281,6 +282,7 @@ undefined4 cv::MatExpr::cross(cv::Mat const&)
   return (undefined4)0;
 }
 
+// ---- diag @ 0x01697e90
 undefined4 * cv::MatExpr::diag(int)
 {
   return 0;
@@ -291,6 +293,7 @@ undefined8 cv::MatExpr::dot(cv::Mat const&)
   return (undefined8)0;
 }
 
+// ---- inv @ 0x01698288
 undefined4 * cv::MatExpr::inv(int)
 {
   return 0;
@@ -304,6 +307,7 @@ void cv::MatExpr::mul(cv::MatExpr const&, double)
 {
 }
 
+// ---- row @ 0x01697cb0
 undefined4 * cv::MatExpr::row(int)
 {
   return 0;

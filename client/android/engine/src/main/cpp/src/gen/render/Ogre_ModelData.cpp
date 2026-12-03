@@ -37,6 +37,7 @@ void Ogre::ModelData::CheckRemoveAnims(long long)
 
 // ---- ReleaseSkeleton @ 00edcca8
 // 骨架数据是引用计数对象: vt[1]=release 后清槽.
+// ---- ReleaseSkeleton_2 @ 0x00edcca8
 void Ogre::ModelData::ReleaseSkeleton()
 {
   Ogre::SkeletonData* skeleton = Ogre::RenderSlot::Ptr<Ogre::SkeletonData>(this, 0x20, this->mSkeletonSlot);
@@ -78,8 +79,14 @@ void Ogre::ModelData::clearKeyframes(int const&)
 {
 }
 
-void Ogre::ModelData::delCustomBone(Ogre::FixedString)
+// ---- delCustomBone @ 0x00edea30
+void Ogre::ModelData::delCustomBone(Ogre::FixedString boneName)
 {
+  Ogre::SkeletonData* skeleton = Ogre::RenderSlot::Ptr<Ogre::SkeletonData>(this, 0x20, this->mSkeletonSlot);
+  if (skeleton != 0) {
+    skeleton->delBone(boneName);
+    this->buildAllCunsomData();
+  }
 }
 
 void Ogre::ModelData::delCustomKeyFrame(int, Ogre::FixedString, unsigned int)
@@ -191,6 +198,7 @@ Ogre::BaseObject* Ogre::ModelData::newObject()
   return new Ogre::ModelData();
 }
 
+// ---- optimizeKeyFrames @ 0x00edd604
 void Ogre::ModelData::optimizeKeyFrames(int param_2)
 {
   if (((int32_t)(*thAt<0x20, int32_t>(this))) != (0)) {
@@ -201,8 +209,16 @@ void Ogre::ModelData::optimizeKeyFrames(int param_2)
   }
 }
 
-void Ogre::ModelData::setCustomBone(Ogre::FixedString, Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const&)
+// ---- setCustomBone @ 0x00edcf84
+void Ogre::ModelData::setCustomBone(Ogre::FixedString boneName, Ogre::Vector3 const& pos, Ogre::Quaternion const& rot, Ogre::Vector3 const& scale)
 {
+  // 原库: 槽 +0x20 为空时先 new 一个 SkeletonData (0x38 字节) 挂上, 再写骨.
+  Ogre::SkeletonData* skeleton = Ogre::RenderSlot::Ptr<Ogre::SkeletonData>(this, 0x20, this->mSkeletonSlot);
+  if (skeleton == 0) {
+    skeleton = new Ogre::SkeletonData();
+    this->mSkeletonSlot = Ogre::RenderSlot::Put(this, 0x20, skeleton);
+  }
+  skeleton->setBone(boneName, pos, rot, scale);
 }
 
 void Ogre::ModelData::setCustomKeyFrame(int, Ogre::FixedString, unsigned int, Ogre::Vector3&, Ogre::Quaternion&, Ogre::Vector3&)

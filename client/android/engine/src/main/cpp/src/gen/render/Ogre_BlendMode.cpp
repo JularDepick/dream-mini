@@ -64,6 +64,7 @@ void BlendMode::setModeType(int mode)
 // 反向查表: 由 (srcFactor, dstFactor, modeType) 反解模式号.
 // 原库 srcFactor==1 && dstFactor==0 一项用 modeType 是否为 0 区分模式 0/1,
 // 其余分支都要求 modeType==0, 否则返回 0(false).
+// ---- GetModeToModeType_2 @ 0x00e83d88
 int BlendMode::GetModeToModeType()
 {
   const int src = mSrcFactor;

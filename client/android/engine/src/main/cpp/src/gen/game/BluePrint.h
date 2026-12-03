@@ -17,7 +17,7 @@ public:
   // ---- non-virtual member functions ----
   void addMaterial(WorldContainer*);  // 0x00e21ad4
   void addMaterial(int);  // 0x00e21c78
-  void buildBluePrintOneBlock(World*, WCoord, int, ContainerBuildBluePrint*, int);  // 0x00e20308
+  undefined4 buildBluePrintOneBlock(World*, WCoord, int, ContainerBuildBluePrint*, int);  // 0x00e20308, 返回槽在 r0
   void convertWcoordByRotate(int, WCoord);  // 0x00e1fa48
   void createActorBody();  // 0x00e212a8
   int getActorBody();  // 0x00e21460

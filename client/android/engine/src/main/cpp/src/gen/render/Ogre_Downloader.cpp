@@ -30,6 +30,7 @@ void Ogre::Downloader::AbortDownload()
 
 // ---- BlockDownload @ 0x00ec0b94 ----
 // 反编译: BlockDownload(void) 转调 BlockDownload_4(url,file,0); 重建侧 2 参重载对应 BlockDownload_4.
+// ---- BlockDownload_2 @ 0x00ec0b94
 void Ogre::Downloader::BlockDownload(char const* url, char const* file)
 {
   this->BlockDownload(url, file, 0);
@@ -100,6 +101,7 @@ int Ogre::Downloader::OnWrite(void*, unsigned int)
 
 // ---- ProgressFunction @ 0x00ec0e44
 // 原库把栈上 4 个 double 原样转给 OnProgress(double,double,double,double); 首参 void* 不参与.
+// ---- ProgressFunction_2 @ 0x00ec0e44
 void Ogre::Downloader::ProgressFunction(void*, double d1, double d2, double d3, double d4)
 {
   this->OnProgress(d1, d2, d3, d4);
@@ -107,6 +109,7 @@ void Ogre::Downloader::ProgressFunction(void*, double d1, double d2, double d3, 
 
 // ---- SetDownloadMaxSpeed @ 0x00ec0f44 ----
 // 原库: 64 位限速值按两个字写进 +0x158/+0x15c.
+// ---- SetDownloadMaxSpeed_2 @ 0x00ec0f44
 void Ogre::Downloader::SetDownloadMaxSpeed(long long bytesPerSec)
 {
   f0158_u32 = (unsigned int)((unsigned long long)bytesPerSec & 0xffffffffull);
@@ -154,12 +157,14 @@ void Ogre::Downloader::curlGetHttpsRequest(char const*, char const*, char const*
 {
 }
 
-void Ogre::Downloader::curlPostHttpsRequest(char const*, char const*, char const*, char const*)
+int Ogre::Downloader::curlPostHttpsRequest(char const*, char const*, char const*, char const*)
 {
+  return (int)0;
 }
 
 // ---- setGzipFlag @ 0x00ec0310
 // 原库 10 字节体: 池字 0x00cf990a + add pc -> GOT 槽 -> 0x020fd0b0, 把首参原样存进该 4 字节全局.
+// ---- setGzipFlag_2 @ 0x00ec0310
 void Ogre::Downloader::setGzipFlag(int flag)
 {
   Ogre::Downloader::m_need_gzip = (unsigned int)flag;

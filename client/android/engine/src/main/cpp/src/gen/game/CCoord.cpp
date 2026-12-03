@@ -34,32 +34,33 @@ void CCoord::CreateVertex()
 {
 }
 
-void CCoord::GetTrans(float, float, COOR_ARROW)
+undefined4 CCoord::GetTrans(float, float, COOR_ARROW)
 {
+  return (undefined4)0;
 }
 
 // ---- GetXTrans @ 00f7a684 ----
-void CCoord::GetXTrans(float arg1, float arg2)
+float CCoord::GetXTrans(float arg1, float arg2)
 {
   /* 原库把第三实参固定为坐标轴枚举的 X 值(1)再尾调 GetTrans. */
   GetTrans(arg1, arg2, (COOR_ARROW)1);
-  return;
+  return 0.0f;
 }
 
 // ---- GetYTrans @ 00f7a690 ----
-void CCoord::GetYTrans(float arg1, float arg2)
+float CCoord::GetYTrans(float arg1, float arg2)
 {
   /* 原库把第三实参固定为坐标轴枚举的 Y 值(2)再尾调 GetTrans. */
   GetTrans(arg1, arg2, (COOR_ARROW)2);
-  return;
+  return 0.0f;
 }
 
 // ---- GetZTrans @ 00f7a69c ----
-void CCoord::GetZTrans(float arg1, float arg2)
+float CCoord::GetZTrans(float arg1, float arg2)
 {
   /* 原库把第三实参固定为坐标轴枚举的 Z 值(3)再尾调 GetTrans. */
   GetTrans(arg1, arg2, (COOR_ARROW)3);
-  return;
+  return 0.0f;
 }
 
 void CCoord::ResetHighLight()

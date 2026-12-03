@@ -34,8 +34,9 @@ undefined4 GenCustomModelManager::genCustomModelByPath(char const* arg1)
   return 0;
 }
 
-void GenCustomModelManager::genItemModel(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, _cg_tmpl_std_vector_unsigned_int_std_allocator_unsigned_int, ITEM_MESH_TYPE, bool)
+undefined4 GenCustomModelManager::genItemModel(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, _cg_tmpl_std_vector_unsigned_int_std_allocator_unsigned_int, ITEM_MESH_TYPE, bool)
 {
+  return (undefined4)0;
 }
 
 int GenCustomModelManager::getFullyModelData(Ogre::FixedString)

@@ -25,7 +25,7 @@ public:
   int getTreeLeafDepth(physx::Sq::IncrementalAABBTreeNode*);  // 0x01378344
   void hierarchyCheck(physx::PxBounds3 const*);  // 0x013782ac
   void hierarchyCheck(unsigned int, physx::PxBounds3 const*);  // 0x01378218
-  void insert(unsigned int, physx::PxBounds3 const*, _cg_tmpl_physx_shdfnd_Array_physx_Sq_IncrementalAABBTreeNode_physx_shdfnd_ReflectionAllocator_physx_Sq_IncrementalAABBTreeNode);  // 0x0137bbc4
+  int insert(unsigned int, physx::PxBounds3 const*, _cg_tmpl_physx_shdfnd_Array_physx_Sq_IncrementalAABBTreeNode_physx_shdfnd_ReflectionAllocator_physx_Sq_IncrementalAABBTreeNode);  // 0x0137bbc4
   void release();  // 0x013775ac
   void releaseNode(physx::Sq::IncrementalAABBTreeNode*);  // 0x013774f0
   uint * remove(physx::Sq::IncrementalAABBTreeNode*, unsigned int, physx::PxBounds3 const*);  // 0x013775d0
@@ -33,7 +33,7 @@ public:
   void shiftOrigin(physx::PxVec3 const&);  // 0x013781c8
   int * splitLeafNode(physx::Sq::IncrementalAABBTreeNode*, unsigned int, physx::shdfnd::aos::Vec4V const&, physx::shdfnd::aos::Vec4V const&, physx::PxBounds3 const*);  // 0x0137b174
   void update(physx::Sq::IncrementalAABBTreeNode*, unsigned int, physx::PxBounds3 const*, _cg_tmpl_physx_shdfnd_Array_physx_Sq_IncrementalAABBTreeNode_physx_shdfnd_ReflectionAllocator_physx_Sq_IncrementalAABBTreeNode);  // 0x0137cd84
-  void updateFast(physx::Sq::IncrementalAABBTreeNode*, unsigned int, physx::PxBounds3 const*, _cg_tmpl_physx_shdfnd_Array_physx_Sq_IncrementalAABBTreeNode_physx_shdfnd_ReflectionAllocator_physx_Sq_IncrementalAABBTreeNode);  // 0x0137ce14
+  int updateFast(physx::Sq::IncrementalAABBTreeNode*, unsigned int, physx::PxBounds3 const*, _cg_tmpl_physx_shdfnd_Array_physx_Sq_IncrementalAABBTreeNode_physx_shdfnd_ReflectionAllocator_physx_Sq_IncrementalAABBTreeNode);  // 0x0137ce14
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x260];
 };

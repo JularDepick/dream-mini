@@ -104,11 +104,13 @@ bool cv::_InputArray::empty() const
   return (bool)0;
 }
 
+// ---- getOGlBuffer @ 0x016af0f0
 undefined4 * cv::_InputArray::getOGlBuffer()
 {
   return 0;
 }
 
+// ---- getOGlTexture2D @ 0x016af284
 undefined4 * cv::_InputArray::getOGlTexture2D()
 {
   return 0;

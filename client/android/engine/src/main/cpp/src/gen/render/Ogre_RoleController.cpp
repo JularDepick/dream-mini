@@ -73,6 +73,7 @@ undefined4 Ogre::RoleController::GetHalfHeight()
   return (undefined4)0;
 }
 
+// ---- GetPosition @ 0x00b1b78c
 undefined4 * Ogre::RoleController::GetPosition()
 
 {
@@ -124,6 +125,7 @@ void Ogre::RoleController::defaultCCTInteraction(physx::PxControllerShapeHit con
 
 // ---- init @ 0x00b1b774 ----
 // 反编译: *(undefined4 *)(this + 0x08) = param_2(控制器指针槽); param_3 非空时 SetUserData(param_3); 末尾 SetCCTFlag().
+// ---- init_2 @ 0x00b1b774
 void Ogre::RoleController::init(physx::PxController* controller, void* userData)
 
 {

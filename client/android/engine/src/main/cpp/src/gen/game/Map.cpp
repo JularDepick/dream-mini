@@ -3,8 +3,24 @@
 #include "gen/game/Map.h"
 #include "gen/game/WCoord.h"
 
+// ---- Map @ 0098fc20 ----
 Map::Map()
 {
+  // 原库把 6 个坐标上限写成 -1, 4 个步长/计数写成 0x14 或 0, 首字段清零.
+  int32_t *slot = reinterpret_cast<int32_t *>(this);
+  slot[0] = 0;
+  slot[1] = 0x14;
+  slot[2] = 0x14;
+  slot[3] = 0x14;
+  slot[4] = 0;
+  slot[5] = 0x14;
+  slot[6] = -1;
+  slot[7] = -1;
+  slot[8] = -1;
+  slot[9] = -1;
+  slot[10] = -1;
+  slot[11] = -1;
+  return;
 }
 
 Map::~Map()
@@ -33,8 +49,9 @@ uint Map::CellOnGrid(int arg1, int arg2, int arg3)
   return uVar1;
 }
 
-void Map::getMap(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, WCoord, WCoord)
+undefined4 Map::getMap(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, WCoord, WCoord)
 {
+  return (undefined4)0;
 }
 
 static_assert(sizeof(Map_layout32) == 48, "sizeof mismatch for Map");

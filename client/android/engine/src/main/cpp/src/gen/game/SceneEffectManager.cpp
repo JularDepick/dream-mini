@@ -33,8 +33,12 @@ void SceneEffectManager::MoveSceneEffect(int arg1, WCoord const& arg2)
   return;
 }
 
+// ---- update @ 00e1f8b0 ----
 void SceneEffectManager::update(float)
 {
+  // 原库的每帧推进就是转交一次绘制调度, 时间实参未使用.
+  Draw();
+  return;
 }
 
 unsigned int SceneEffectManager::ms_SceneEffectId = 0;

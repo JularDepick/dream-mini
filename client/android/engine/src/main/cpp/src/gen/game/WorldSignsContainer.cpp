@@ -66,11 +66,10 @@ void WorldSignsContainer::updateTick()
 {
 }
 
-// ---- updateDisplay @ 0070be68 ----
-void WorldSignsContainer::updateDisplay(float)
+// ---- updateDisplay @ 0x0070be68 ----
+void WorldSignsContainer::updateDisplay(float arg1)
 {
-  // +0x24 处持有牌面对象, 有实例才按方块朝向重排显示.
-  if (*thAt<0x24, uintptr_t>(this) != 0) {
+  if (*thAt<0x24, int32_t>(this) != 0) {
     applyBlockDir();
   }
   return;

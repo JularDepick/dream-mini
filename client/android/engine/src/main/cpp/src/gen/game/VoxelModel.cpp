@@ -2,8 +2,14 @@
 // class: VoxelModel
 #include "gen/game/VoxelModel.h"
 
+// ---- VoxelModel @ 0x00998f94 ----
 VoxelModel::VoxelModel()
 {
+  f0000_ptr = 0;
+  f0004_u32 = 0;
+  f0008_u32 = 0;
+  f000c_u32 = 0;
+  f0010_u32 = 0;
 }
 
 VoxelModel::~VoxelModel()

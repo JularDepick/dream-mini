@@ -40,7 +40,7 @@ public:
   void advanceStep(physx::PxBaseTask*);  // 0x012a2178
   void afterIntegration(physx::PxBaseTask*);  // 0x012a6de0
   undefined4 * allocateConstraintBlock(unsigned int);  // 0x012b7780
-  void allocatePointerBlock(unsigned int);  // 0x012b68a4
+  int allocatePointerBlock(unsigned int);  // 0x012b68a4
   void beforeSolver(physx::PxBaseTask*);  // 0x012a2b78
   void broadPhase(physx::PxBaseTask*);  // 0x0129ef14
   void buildActiveActors();  // 0x012a9e90

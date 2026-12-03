@@ -15,7 +15,7 @@ class ConeLimitHelper
 public:
   ConeLimitHelper();
   // ---- non-virtual member functions ----
-  void getLimit(physx::PxQuat const&, physx::PxVec3&, float&);  // 0x01202b28
+  int getLimit(physx::PxQuat const&, physx::PxVec3&, float&);  // 0x01202b28
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

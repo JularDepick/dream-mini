@@ -122,24 +122,25 @@ void ClientItem::createRenderObjs()
 {
 }
 
-void ClientItem::getItemArmorPosition()
+undefined4 * ClientItem::getItemArmorPosition()
 {
+  return (undefined4 *)0;
 }
 
 // ---- getItemID @ 00d77794 ----
-void ClientItem::getItemID()
+undefined4 * ClientItem::getItemID()
 {
   // 原库把 +0x1b8 处内嵌的 BackPackGrid 子对象地址转交同名函数 (反编译体省略 this 实参).
   reinterpret_cast<BackPackGrid *>(thAt<0x1b8, void>(this))->getItemID();
-  return;
+  return (undefined4 *)0;
 }
 
 // ---- getItemNum @ 00d777a8 ----
-void ClientItem::getItemNum()
+undefined4 ClientItem::getItemNum()
 {
   // 同上, 转交 BackPackGrid::getNum.
   reinterpret_cast<BackPackGrid *>(thAt<0x1b8, void>(this))->getNum();
-  return;
+  return (undefined4)0;
 }
 
 int ClientItem::getRealModelItemId(int)

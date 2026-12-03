@@ -16,7 +16,7 @@ public:
   ConvexPolygonsBuilder(physx::Gu::ConvexHullData*, bool);
   ~ConvexPolygonsBuilder();
   // ---- non-virtual member functions ----
-  void computeHullPolygons(unsigned int const&, physx::PxVec3 const*, unsigned int const&, unsigned int const*);  // 0x0119ff6c
+  int computeHullPolygons(unsigned int const&, physx::PxVec3 const*, unsigned int const&, unsigned int const*);  // 0x0119ff6c
   undefined4 createPolygonData();  // 0x0119ee9c
   undefined4 createTrianglesFromPolygons();  // 0x0119c334
   // ---- no field evidence: placeholder storage ----

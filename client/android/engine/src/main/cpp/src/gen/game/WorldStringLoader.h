@@ -16,7 +16,7 @@ public:
   int * GetFilterContent(jsonxx::Object, SAVEFILETYPE);  // 0x00e2dd58
   void InsertActorVehicle(void const*, int);  // 0x00e2b000
   void InsertContainerSign(void const*, int);  // 0x00e2b2b4
-  void LoadByWorldId(long long, int);  // 0x00e2eb84
+  int LoadByWorldId(long long, int);  // 0x00e2eb84
   void OnLoadChunks(int);  // 0x00e2e350
   void OnLoadCustomModel(int);  // 0x00e2be88
   int OnLoadPlayer(int);  // 0x00e2e974

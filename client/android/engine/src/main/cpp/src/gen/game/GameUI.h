@@ -43,7 +43,7 @@ public:
   void getCurrentCursor();  // 0x00f1d2b0
   void isCursorDrag();  // 0x00f1d298
   undefined4 parseSingleTOCFile(int);  // 0x00f1d4d4
-  void readTOCList(char const*);  // 0x00f1d45c
+  undefined4 readTOCList(char const*);  // 0x00f1d45c, 返回槽在 r0
   void resetScreenSize(int, int);  // 0x00f1d1c0
   void setApiId(int);  // 0x00f1d588
   // ---- fields (offset / type / confidence), from struct-extract ----

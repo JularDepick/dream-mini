@@ -14,7 +14,7 @@ class PxVehicleUpdate
 public:
   PxVehicleUpdate();
   // ---- non-virtual member functions ----
-  void computeNumberOfSubsteps(physx::PxVehicleWheelsSimData const&, physx::PxVec3 const&, physx::PxTransform const&, physx::PxVec3 const&);  // 0x013dd074
+  int computeNumberOfSubsteps(physx::PxVehicleWheelsSimData const&, physx::PxVec3 const&, physx::PxTransform const&, physx::PxVec3 const&);  // 0x013dd074
   char isOnDynamicActor(physx::PxVehicleWheelsSimData const&, physx::PxVehicleWheelsDynData const&);  // 0x013dd37c
   void setInternalDynamicsToZero(physx::PxVehicleWheelsDynData&);  // 0x013dd314
   void shiftOrigin(physx::PxVec3 const&, unsigned int, physx::PxVehicleWheels**);  // 0x013df704

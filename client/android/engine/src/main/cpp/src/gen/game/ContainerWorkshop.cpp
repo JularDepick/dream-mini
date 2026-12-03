@@ -131,12 +131,14 @@ undefined4 ContainerWorkshop::doOpenContainer()
   return (undefined4)0;
 }
 
-void ContainerWorkshop::GetAbsoluteDim()
+WCoord ContainerWorkshop::GetAbsoluteDim()
 {
+  return WCoord();
 }
 
-void ContainerWorkshop::GetAbsoluteStartPos()
+WCoord ContainerWorkshop::GetAbsoluteStartPos()
 {
+  return WCoord();
 }
 
 void ContainerWorkshop::HandleActionerPartByLines(WCoord, WCoord, WCoord, bool, int)
@@ -193,8 +195,9 @@ int ContainerWorkshop::checkIfConnectCore(WCoord const&)
   return (int)0;
 }
 
-void ContainerWorkshop::checkMaxValue(int, int, int, int)
+undefined4 ContainerWorkshop::checkMaxValue(int, int, int, int)
 {
+  return (undefined4)0;
 }
 
 void ContainerWorkshop::checkPlayerIsInWorkshop()
@@ -337,8 +340,9 @@ void ContainerWorkshop::syncPreBlocks(int)
 {
 }
 
-void ContainerWorkshop::updateMachineAttrib()
+undefined4 ContainerWorkshop::updateMachineAttrib()
 {
+  return (undefined4)0;
 }
 
 void ContainerWorkshop::updateVehicleRope(WCoord, bool)

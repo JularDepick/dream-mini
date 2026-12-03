@@ -30,6 +30,7 @@ void Ogre::TextureRenderGen::doRender()
 }
 
 
+// ---- addLight @ 0x00ef4408
 int * Ogre::TextureRenderGen::addLight(Ogre::LightType)
 {
   return 0;
@@ -39,8 +40,9 @@ void Ogre::TextureRenderGen::gen(int, int, Ogre::RenderableObject**, int)
 {
 }
 
-void Ogre::TextureRenderGen::genOne(int, int, Ogre::RenderableObject*)
+int Ogre::TextureRenderGen::genOne(int, int, Ogre::RenderableObject*)
 {
+  return 0;
 }
 
 static_assert(sizeof(Ogre::Ogre_TextureRenderGen_layout32) == 660, "sizeof mismatch for Ogre::TextureRenderGen");

@@ -48,6 +48,7 @@ Plane::Plane()
 // ---- rotate @ 00e97d6c ----
 // 原库: r0=this(矩阵), r1=r2=this(平面), 即 Matrix4::transformNormal(法线, 法线).
 // 只旋转法线, 平面常数 d 不动.
+// ---- rotate_2 @ 0x00e97d6c
 void Plane::rotate(Ogre::Matrix4 const& matrix)
 {
   matrix.transformNormal(normal, normal);
@@ -56,6 +57,7 @@ void Plane::rotate(Ogre::Matrix4 const& matrix)
 // ---- transformIT @ 00e97d7c ----
 // 原库: (nx,ny,nz,d) 右乘矩阵(行主序), 每个分量 = nx*m[4k]+ny*m[4k+1]+nz*m[4k+2]+d*m[4k+3].
 // 写入次序在反编译里是 y,x,z,d, 四个分量互不依赖, 顺序无关.
+// ---- transformIT_2 @ 0x00e97d7c
 void Plane::transformIT(Ogre::Matrix4 const& matrix)
 {
   float* const self = reinterpret_cast<float*>(this);
@@ -77,6 +79,7 @@ void Plane::transformIT(Ogre::Matrix4 const& matrix)
 // ---- transform @ 00e97eb4 ----
 // 原库: 临时 Matrix4 -> this 的逆 -> transpose -> transformIT.
 // 依赖 Matrix4::inverse(Matrix4&), 该函数在重建侧尚是空体(不属本批), 故不进差分.
+// ---- transform_2 @ 0x00e97eb4
 void Plane::transform(Ogre::Matrix4 const& matrix)
 {
   Ogre::Matrix4 inv;
@@ -87,6 +90,7 @@ void Plane::transform(Ogre::Matrix4 const& matrix)
 
 // ---- normalize @ 00e97edc ----
 // 原库: len = sqrt(nx*nx + ny*ny + nz*nz), 四个分量都除以 len, 没有零长度分支.
+// ---- normalize_2 @ 0x00e97edc
 void Plane::normalize()
 {
   float* const self = reinterpret_cast<float*>(this);
@@ -100,6 +104,7 @@ void Plane::normalize()
 // ---- setFromThreePoints @ 00e97f40 ----
 // 原库: n = (p1-p0) x (p2-p0); |n|^2 < 1e-10(池字 0x2edbe6fe) 时四字段清零并返回 0;
 // 否则归一化, d = -(n . p0), 返回 sqrt(|n|^2)(在 r0 里返回, 见 0x00e9803c/0x00e980b8).
+// ---- setFromThreePoints_2 @ 0x00e97f40
 float Plane::setFromThreePoints(Ogre::Vector3 const& p0, Ogre::Vector3 const& p1,
                                Ogre::Vector3 const& p2)
 {
@@ -137,6 +142,7 @@ float Plane::setFromThreePoints(Ogre::Vector3 const& p0, Ogre::Vector3 const& p1
 // ---- mirrorPoint @ 00e980c0 ----
 // 原库: e = n.p + d; 0x00e9811c 把 e 的符号位取反得到 -e, 0x00e98120 再
 // __addsf3(-e,-e) 得到 -2e(两个操作数都是 -e, 不是漏参), out = p + (-2e)*n.
+// ---- mirrorPoint_2 @ 0x00e980c0
 void Plane::mirrorPoint(Ogre::Vector3& out, Ogre::Vector3 const& point)
 {
   float* const self = reinterpret_cast<float*>(this);
@@ -151,6 +157,7 @@ void Plane::mirrorPoint(Ogre::Vector3& out, Ogre::Vector3 const& point)
 // ---- mirrorVector @ 00e98168 ----
 // 原库: e = n.v(不含 d); 0x00e981b8/0x00e981bc 同样用 __addsf3(-e,-e) 得到 -2e,
 // out = v + (-2e)*n.
+// ---- mirrorVector_2 @ 0x00e98168
 void Plane::mirrorVector(Ogre::Vector3& out, Ogre::Vector3 const& vec)
 {
   float* const self = reinterpret_cast<float*>(this);
@@ -165,6 +172,7 @@ void Plane::mirrorVector(Ogre::Vector3& out, Ogre::Vector3 const& vec)
 // ---- boxSide @ 00e98204 ----
 // BoxBound: min +0x00, max +0x0c. e = n.center + d, f = |nx|*hx + |ny|*hy + |nz|*hz.
 // 返回: e > f -> 0, e < -f -> 1, 其余 -> 2 (原库枚举, 见 0x00e98310 一带).
+// ---- boxSide_2 @ 0x00e98204
 int Plane::boxSide(Ogre::BoxBound const& bound) const
 {
   float const* const self = reinterpret_cast<float const*>(this);
@@ -187,6 +195,7 @@ int Plane::boxSide(Ogre::BoxBound const& bound) const
 
 // ---- sphereSide @ 00e98364 ----
 // SphereBound: center +0x00, radius +0x0c.
+// ---- sphereSide_2 @ 0x00e98364
 int Plane::sphereSide(Ogre::SphereBound const& sphere) const
 {
   float const* const self = reinterpret_cast<float const*>(this);
@@ -204,6 +213,7 @@ int Plane::sphereSide(Ogre::SphereBound const& sphere) const
 
 // ---- boxSphereBoundSide @ 00e983c8 ----
 // BoxSphereBound: center +0x00, extent +0x0c, radius +0x18.
+// ---- boxSphereBoundSide_2 @ 0x00e983c8
 int Plane::boxSphereBoundSide(Ogre::BoxSphereBound const& bound) const
 {
   float const* const self = reinterpret_cast<float const*>(this);

@@ -7,8 +7,9 @@ Ogre::WorldPlane::WorldPlane()
 {
 }
 
-void Ogre::WorldPlane::distanceToPoint(Ogre::WorldPos const&)
+float Ogre::WorldPlane::distanceToPoint(Ogre::WorldPos const&)
 {
+  return 0.0f;
 }
 
 void Ogre::WorldPlane::mirrorPoint(Ogre::WorldPos&, Ogre::WorldPos const&)
@@ -17,6 +18,7 @@ void Ogre::WorldPlane::mirrorPoint(Ogre::WorldPos&, Ogre::WorldPos const&)
 
 // ---- mirrorVector @ 0x00e985c4 ----
 // 原库: dot = n.x*v.x + n.y*v.y + n.z*v.z, 结果 = v + (-dot)*n.
+// ---- mirrorVector_2 @ 0x00e985c4
 void Ogre::WorldPlane::mirrorVector(Ogre::Vector3& out, Ogre::Vector3 const& vec)
 {
   const float dot = f0000_f32 * vec.x + f0004_f32 * vec.y + f0008_f32 * vec.z;

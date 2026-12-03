@@ -25,8 +25,9 @@ undefined4 Ogre::FontCacheTexture::createTexture(Ogre::UIRenderer*, int)
   return (undefined4)0;
 }
 
-void Ogre::FontCacheTexture::findFontCache(long long, _cg_tmpl_Ogre_TRect_int, Ogre::FontGlyphSlot&)
+float Ogre::FontCacheTexture::findFontCache(long long, _cg_tmpl_Ogre_TRect_int, Ogre::FontGlyphSlot&)
 {
+  return 0.0f;
 }
 
 void Ogre::FontCacheTexture::insertFontCache(long long, Ogre::FontGlyphSlot const&, unsigned char*)
@@ -42,6 +43,7 @@ void Ogre::FontCacheTexture::prepareCollectOldCache(_cg_tmpl_std_vector_Ogre_Cac
 // (unlock(unsigned,unsigned)) 解锁这张缓存纹理(实参 0,0), 再把锁指针清 0;
 // 末了对 +0x1c 的自增计数是版本号. +0x14 非空意味着 createTexture 已建好 +0x0c,
 // 原库此处不判空.
+// ---- unlock_2 @ 0x01035558
 void Ogre::FontCacheTexture::unlock()
 {
   if (*thAt<0x14, unsigned int>(this) != 0u) {

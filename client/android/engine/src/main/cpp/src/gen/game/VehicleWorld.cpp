@@ -94,9 +94,10 @@ void VehicleWorld::setBlockAir(WCoord const&, int)
 {
 }
 
-undefined4 VehicleWorld::destroyBlock(WCoord const&, BLOCK_MINE_TYPE, int)
+// ---- destroyBlock @ 0x00d8ead4 ----
+undefined4 VehicleWorld::destroyBlock(WCoord const& arg1, BLOCK_MINE_TYPE arg2, int arg3)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void VehicleWorld::setBlockData(WCoord const&, int, int)
@@ -147,9 +148,12 @@ undefined4 VehicleWorld::doesBlockHaveSolidTopSurface(WCoord const&)
   return (undefined4)0;
 }
 
-int VehicleWorld::getActorsInBox(_cg_tmpl_std_vector_ClientActor_std_allocator_ClientActor, CollideAABB const&, int, bool)
+// ---- getActorsInBox @ 0x00d8ead8 ----
+int VehicleWorld::getActorsInBox(_cg_tmpl_std_vector_ClientActor_std_allocator_ClientActor arg1,
+                                   CollideAABB const& arg2, int arg3, bool arg4)
 {
-  return (int)0;
+  // 载具世界不参与围攻判定, 原库此处直接返回 0.
+  return 0;
 }
 
 int VehicleWorld::getBlockPowerInput(WCoord const&)

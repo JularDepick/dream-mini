@@ -73,6 +73,7 @@ void Ogre::RenderLines::addLine(Ogre::Vector3 const&, Ogre::Vector3 const&, Ogre
 
 // ---- addLineList @ 0x00e974f0 ----
 // 原库: 顶点数组按每两个点成一条线, 步长 0x18 (两个 Vector3), 共 count/2 条.
+// ---- addLineList_2 @ 0x00e974f0
 void Ogre::RenderLines::addLineList(Ogre::Vector3 const* points, unsigned int count,
                                     Ogre::ColorQuad color)
 {
@@ -84,6 +85,7 @@ void Ogre::RenderLines::addLineList(Ogre::Vector3 const* points, unsigned int co
 
 // ---- addLineStrip @ 0x00e97494 ----
 // 原库: 相邻顶点两两成线; closed 为真时再补一条末点到首点.
+// ---- addLineStrip_2 @ 0x00e97494
 void Ogre::RenderLines::addLineStrip(Ogre::Vector3 const* points, unsigned int count,
                                      Ogre::ColorQuad color, bool closed)
 {

@@ -63,7 +63,7 @@ void PxVehicleSuspensionSweeps(physx::PxBatchQuery*, unsigned int, physx::PxVehi
 void PxVehicleUpdateCMassLocalPose(physx::PxTransform const&, physx::PxTransform const&, unsigned int, physx::PxVehicleWheels*);  // 0x013f41d4
 void PxVehicleUpdateSingleVehicleAndStoreTelemetryData(float, physx::PxVec3 const&, physx::PxVehicleDrivableSurfaceToTireFrictionPairs const&, physx::PxVehicleWheels*, physx::PxVehicleWheelQueryResult*, physx::PxVehicleTelemetryData&);  // 0x013eec2c
 void PxVehicleUpdates(float, physx::PxVec3 const&, physx::PxVehicleDrivableSurfaceToTireFrictionPairs const&, unsigned int, physx::PxVehicleWheels**, physx::PxVehicleWheelQueryResult*, physx::PxVehicleConcurrentUpdateData*);  // 0x013eee68
-void PxcCacheLocalContacts(physx::PxcNpThreadContext&, physx::Gu::Cache&, physx::PxTransform const&, physx::PxTransform const&, void *, physx::Gu::GeometryUnion const&, physx::Gu::GeometryUnion const&);  // 0x012ec838
+int PxcCacheLocalContacts(physx::PxcNpThreadContext&, physx::Gu::Cache&, physx::PxTransform const&, physx::PxTransform const&, void *, physx::Gu::GeometryUnion const&, physx::Gu::GeometryUnion const&);  // 0x012ec838
 void PxcDiscreteNarrowPhase(physx::PxcNpThreadContext&, physx::PxcNpWorkUnit const&, physx::Gu::Cache&, physx::PxsContactManagerOutput&);  // 0x0139dbe8
 void PxcDiscreteNarrowPhasePCM(physx::PxcNpThreadContext&, physx::PxcNpWorkUnit const&, physx::Gu::Cache&, physx::PxsContactManagerOutput&);  // 0x0139df44
 undefined4 PxcGetMaterialHeightField(physx::PxsShapeCore const*, unsigned int, physx::PxcNpThreadContext&, physx::PxsMaterialInfo*);  // 0x013a5f2c
@@ -87,13 +87,13 @@ ushort computeMaxIndex(unsigned short const*, unsigned int);  // 0x01470600
 undefined4 computeOBBFromConvex(physx::PxConvexMeshDesc const&, physx::PxVec3&, physx::PxTransform&);  // 0x011bd76c
 void computeSprungMasses(unsigned int, physx::PxVec3 const*, physx::PxVec3 const&, float, unsigned int, float*);  // 0x013cf140
 void computeSuspensionSweep(physx::PxTransform const&, physx::PxQuat const&, float, physx::PxVec3, physx::PxVec3 const&, float, float, physx::PxTransform&, physx::PxVec3&);  // 0x013d1050
-void computeSweepData(physx::PxTriangleMeshGeometry const&, physx::PxVec3&, physx::PxVec3&, physx::PxVec3&, float);  // 0x0154c54c
+int computeSweepData(physx::PxTriangleMeshGeometry const&, physx::PxVec3&, physx::PxVec3&, physx::PxVec3&, float);  // 0x0154c54c
 void computeTankDiff(float, float, unsigned int, bool const*, float*, float*, float*);  // 0x013d2568
 void computeVolumeIntegrals(physx::PxSimpleTriangleMesh const&, float, physx::PxIntegrals&);  // 0x011a9c78
 void computeVolumeIntegralsEberly(physx::PxConvexMeshDesc const&, float, physx::PxIntegrals&, physx::PxVec3 const&);  // 0x011ac390
-void computeVolumeIntegralsEberlySIMD(physx::PxConvexMeshDesc const&, float, physx::PxIntegrals&, physx::PxVec3 const&);  // 0x011ad6d8
+int computeVolumeIntegralsEberlySIMD(physx::PxConvexMeshDesc const&, float, physx::PxIntegrals&, physx::PxVec3 const&);  // 0x011ad6d8
 void computeWheelLocalPoses(physx::PxVehicleWheels4SimData const&, physx::PxVehicleWheels4DynData const&, physx::PxWheelQueryResult const*, unsigned int, physx::PxTransform const&, physx::PxTransform*);  // 0x013dc55c
-void convexHullCrop(physx::ConvexHull const&, physx::PxPlane const&, float);  // 0x011c10e4
+int convexHullCrop(physx::ConvexHull const&, physx::PxPlane const&, float);  // 0x011c10e4
 void createMemoryManager();  // 0x012ffee8
 int * createNphaseImplementationContext(physx::PxsContext&, physx::IG::IslandSim*);  // 0x01300c28
 void createQuantizer();  // 0x011c2388
@@ -110,21 +110,21 @@ void integrateUndriveWheelRotationSpeeds(float, float, float, float const*, floa
 void integrateWheelRotationAngles(float, float, float, float, float const*, float const*, float const*, bool const*, physx::PxVehicleDriveSimData const&, physx::PxVehicleWheels4SimData const&, physx::PxVehicleDriveDynData&, physx::PxVehicleWheels4DynData&);  // 0x013dbad0
 void intersectCylinderPlane(physx::PxTransform const&, physx::PxQuat const&, float, physx::PxVec3 const&, physx::PxVec3 const&, float, float, float, physx::PxVec4 const&, bool, float&, physx::PxVec3&);  // 0x013d42c4
 void intersectCylinderPlane(physx::PxTransform const&, physx::PxVec3, float, float, float, physx::PxVec4 const&, bool, float&, physx::PxVec3&);  // 0x013d3708
-void intersectPlanes(physx::PxVec4 const&, physx::PxVec4 const&, physx::PxVec3&, physx::PxVec3&);  // 0x013d3348
+int intersectPlanes(physx::PxVec4 const&, physx::PxVec4 const&, physx::PxVec3&, physx::PxVec3&);  // 0x013d3348
 bool intersectRayPlane(physx::PxTransform const&, physx::PxVec3 const&, physx::PxVec3 const&, float, float, float, physx::PxVec4 const&, float&, physx::PxVec3&);  // 0x013d2d5c
 void localSearch(unsigned int&, physx::PxVec3 const&, physx::PxVec3 const*, physx::Gu::BigConvexRawData const*);  // 0x01505250
 void poseWheels(physx::PxVehicleWheels4SimData const&, physx::PxTransform const*, unsigned int, physx::PxRigidDynamic*);  // 0x013dcfbc
 void printCCDDebug(char const*, physx::PxsRigidBody const*, physx::PxGeometryType::Enum, bool);  // 0x012f1250
 void printShape(physx::PxsRigidBody*, physx::PxGeometryType::Enum, char const*, float, unsigned int, bool);  // 0x012f124c
 void procesAntiRollSuspension(physx::PxVehicleWheelsSimData const&, physx::PxTransform const&, physx::PxWheelQueryResult const*, physx::PxVec3&);  // 0x013d84e0
-void processDigitalValue(unsigned int, physx::PxVehicleKeySmoothingData const&, bool, float, float);  // 0x013f244c
+int processDigitalValue(unsigned int, physx::PxVehicleKeySmoothingData const&, bool, float, float);  // 0x013f244c
 void processGears(float, physx::PxVehicleGearsData const&, physx::PxVehicleDriveDynData&);  // 0x013d2410
 void processSuspTireWheels(unsigned int, physx::ProcessSuspWheelTireConstData const&, physx::ProcessSuspWheelTireInputData const&, physx::ProcessSuspWheelTireOutputData&);  // 0x013d5190
 void readChunk(signed char&, signed char&, signed char&, signed char&, physx::PxInputStream&);  // 0x0146fd2c
 undefined4 readDword(bool, physx::PxInputStream&);  // 0x0146fdec
 undefined4 readFloat(bool, physx::PxInputStream&);  // 0x0146fe44
 undefined4 readFloatBuffer(float*, unsigned int, bool, physx::PxInputStream&);  // 0x0146ff88
-void readHeader(signed char, signed char, signed char, signed char, unsigned int&, bool&, physx::PxInputStream&);  // 0x014703ec
+int readHeader(signed char, signed char, signed char, signed char, unsigned int&, bool&, physx::PxInputStream&);  // 0x014703ec
 void readIndices(unsigned int, unsigned int, unsigned int*, physx::PxInputStream&, bool);  // 0x014706e0
 undefined2 readWord(bool, physx::PxInputStream&);  // 0x0146fda4
 void readWordBuffer(unsigned short*, unsigned int, bool, physx::PxInputStream&);  // 0x01470128
@@ -132,7 +132,7 @@ undefined4 resetSerializationRegistryPtr();  // 0x013cf124
 void resetVehicleToleranceScale();  // 0x013cf098
 int * resolveConstraintPtr(physx::PxDeserializationContext&, physx::PxConstraint*, physx::PxConstraintConnector*, physx::PxConstraintShaderTable&);  // 0x0142a65c
 int saveHeightField(physx::Gu::HeightField const&, physx::PxOutputStream&, bool);  // 0x0119431c
-void setSerializationRegistryPtr(physx::PxSerializationRegistry const*);  // 0x013cf110
+int setSerializationRegistryPtr(physx::PxSerializationRegistry const*);  // 0x013cf110
 void setVehicleDefaults();  // 0x013ceef0
 void setVehicleToleranceScale(physx::PxTolerancesScale const&);  // 0x013cefe8
 void solveDrive4WInternaDynamicsEnginePlusDrivenWheels(physx::ImplicitSolverInput const&, physx::ImplicitSolverOutput*);  // 0x013d8d1c
@@ -150,7 +150,7 @@ byte * writeCompressedContact(physx::Gu::ContactPoint const*, unsigned int, phys
 void writeDword(unsigned int, bool, physx::PxOutputStream&);  // 0x0146fee0
 void writeFloat(float, bool, physx::PxOutputStream&);  // 0x0146ff34
 void writeFloatBuffer(float const*, unsigned int, bool, physx::PxOutputStream&);  // 0x01470008
-void writeHeader(signed char, signed char, signed char, signed char, unsigned int, bool, physx::PxOutputStream&);  // 0x01470194
+int writeHeader(signed char, signed char, signed char, signed char, unsigned int, bool, physx::PxOutputStream&);  // 0x01470194
 void writeWord(unsigned short, bool, physx::PxOutputStream&);  // 0x0146fe9c
 void writeWordBuffer(unsigned short const*, unsigned int, bool, physx::PxOutputStream&);  // 0x014700a4
 }

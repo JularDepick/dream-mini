@@ -122,8 +122,9 @@ int BlockMaterialMgr::getMaterial(int)
   return (int)0;
 }
 
-void BlockMaterialMgr::getModel(char const*, char const*, int)
+undefined4 BlockMaterialMgr::getModel(char const*, char const*, int)
 {
+  return (undefined4)0;
 }
 
 undefined4 BlockMaterialMgr::getRenderMaterial(Ogre::FixedString const&)

@@ -52,6 +52,7 @@ void Ogre::AnimationData::addMtlParamTrack(Ogre::MaterialParamTrack*)
 
 // ---- clearKeyframes @ 0x00eb9710 ----
 // 原库: 遍历 +0x2c..+0x30 的骨骼轨道指针表, 逐个清空关键帧.
+// ---- clearKeyframes_2 @ 0x00eb9710
 void Ogre::AnimationData::clearKeyframes()
 {
   const unsigned int* slots = thAt<0x2c, unsigned int>(this);
@@ -64,6 +65,7 @@ void Ogre::AnimationData::clearKeyframes()
   }
 }
 
+// ---- delCustomKeyFrame @ 0x00eb9638
 void Ogre::AnimationData::delCustomKeyFrame(Ogre::FixedString& param_2, unsigned int param_3)
 
 {
@@ -136,6 +138,7 @@ void Ogre::AnimationData::reCreateByBoneChange(_cg_tmpl_std_map_Ogre_FixedString
 
 // ---- setEndTime @ 0x00eb9738 ----
 // 原库: 在 +0x20..+0x24 的 16 字节步长动画表里按序号定位, 命中则把结束时间写进 +0x08.
+// ---- setEndTime_2 @ 0x00eb9738
 void Ogre::AnimationData::setEndTime(int sequenceId, unsigned int endTime)
 {
   const unsigned int firstSlot = *thAt<0x20, unsigned int>(this);

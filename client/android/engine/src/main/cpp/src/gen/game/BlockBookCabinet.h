@@ -25,9 +25,9 @@ public:
   virtual undefined4 onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // vt[42] aligned-to-base:ModelBlockMaterial
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:ModelBlockMaterial
   // ---- non-virtual member functions ----
-  void get2DRealAngle(Ogre::Vector2 const&, Ogre::Vector2 const&);  // 0x00d96ef8
+  float get2DRealAngle(Ogre::Vector2 const&, Ogre::Vector2 const&);  // 0x00d96ef8, 返回槽在 r0
   int getBookCabinetBlockDir(World*, WCoord const&);  // 0x00d96b58
-  void getBookTriggerIndex(int, Ogre::Vector3 const&);  // 0x00d96c90
+  undefined4 getBookTriggerIndex(int, Ogre::Vector3 const&);  // 0x00d96c90, 返回槽在 r0
   char getBookTriggerIndexOnVehicle(Ogre::Vector3 const&, Ogre::Vector3 const&);  // 0x00d96fd4
   undefined4 newObject();  // 0x006c4d94
   // ---- fields (offset / type / confidence), from struct-extract ----

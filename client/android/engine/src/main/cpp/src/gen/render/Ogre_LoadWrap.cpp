@@ -19,6 +19,7 @@ Ogre::LoadWrap::~LoadWrap()
 // ---- ResourceLoad @ 01040c58 ----
 // 原库汇编: ldr r3,[r0] / ldr r3,[r3,#8] / blx r3 —— 对本对象取 vt[2] 并调用,
 // 两个形参只被原样留在 r1/r2 里, 不参与调用. vt[2] 即 addRef.
+// ---- ResourceLoad_2 @ 0x01040c58
 void Ogre::LoadWrap::ResourceLoad(Ogre::Resource*, void*)
 {
   this->addRef();

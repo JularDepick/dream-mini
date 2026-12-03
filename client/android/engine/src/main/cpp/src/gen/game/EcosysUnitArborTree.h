@@ -27,10 +27,10 @@ public:
   void generateBranchLeafUmbrella(_cg_ns_EcosysUnitArborTree_GenerateInfo&, WCoord const&);  // 0x00987ab0
   void generateBranchSmall(_cg_ns_EcosysUnitArborTree_GenerateInfo&, int);  // 0x00987d20
   void generateBranchWoodData(_cg_ns_EcosysUnitArborTree_GenerateInfo&, WCoord const&, _cg_ns_EcosysUnitArborTree_ARBORBLOCKTYPE);  // 0x00986db4
-  void generateCrown(_cg_ns_EcosysUnitArborTree_GenerateInfo&);  // 0x00987eac
+  undefined4 generateCrown(_cg_ns_EcosysUnitArborTree_GenerateInfo&);  // 0x00987eac, 返回槽在 r0
   undefined4 generateFruit(_cg_ns_EcosysUnitArborTree_GenerateInfo&);  // 0x00986254
   char generateFruitOnTrunk(_cg_ns_EcosysUnitArborTree_GenerateInfo&);  // 0x009860cc
-  void generateLeafTop(_cg_ns_EcosysUnitArborTree_GenerateInfo&);  // 0x009879e4
+  int generateLeafTop(_cg_ns_EcosysUnitArborTree_GenerateInfo&);  // 0x009879e4, 返回槽在 r0
   undefined4 generateLeafTop_Spherical(_cg_ns_EcosysUnitArborTree_GenerateInfo&);  // 0x00987900
   void generateLeafTop_SphericalWood(_cg_ns_EcosysUnitArborTree_GenerateInfo&, int);  // 0x00987490
   undefined4 generateLeafTop_Taper(_cg_ns_EcosysUnitArborTree_GenerateInfo&);  // 0x009876e0

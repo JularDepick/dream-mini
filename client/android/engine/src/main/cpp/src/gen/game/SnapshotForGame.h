@@ -13,7 +13,7 @@ public:
   SnapshotForGame();
   ~SnapshotForGame();
   // ---- non-virtual member functions ----
-  void GetHashMd5(long long, int);  // 0x009f58f8
+  int GetHashMd5(long long, int);  // 0x009f58f8, 返回槽在 r0
   void GetHashPath(long long, int, int);  // 0x009f571c
   void GetPicDir(long long, int);  // 0x009f5390
   void GetPicPath(long long, int, int);  // 0x009f5440
@@ -21,7 +21,7 @@ public:
   bool IsLocalFileModify(int);  // 0x009f5988
   undefined4 getSnapshotMd5(int);  // 0x009f6288
   undefined4 getSnapshotPath(int);  // 0x009f569c
-  void isExistIntroImg(long long, int);  // 0x009f5b48
+  undefined4 isExistIntroImg(long long, int);  // 0x009f5b48, 返回槽在 r0
   undefined1 isSnapshotFinished();  // 0x009f5344
   void onLostDevice();  // 0x009f5348
   void onRestoreDevice();  // 0x009f538c

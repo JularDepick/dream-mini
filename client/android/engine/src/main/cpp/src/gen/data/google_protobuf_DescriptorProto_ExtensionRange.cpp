@@ -14,6 +14,7 @@
 #include "gen/data/google_protobuf_io_CodedOutputStream.h"
 
 #include <algorithm>
+#include "gen/data/google_protobuf.h"
 
 // ---- DescriptorProto_ExtensionRange @ 0x0164dd74 (32 字节)
 // 原库体: 装自身 vptr (vtable+8), UnknownFieldSet 构造于 +0x04, 再 SharedCtor.
@@ -44,6 +45,7 @@ google::protobuf::DescriptorProto_ExtensionRange::~DescriptorProto_ExtensionRang
 
 // ---- Clear @ 0x0164c646 (26 字节)
 // 原库体: memset(this+0x10, 0, 8) -> memset(this+8, 0, 4) -> UnknownFieldSet::Clear(this+4).
+// ---- Clear @ 0x0164c646
 void google::protobuf::DescriptorProto_ExtensionRange::Clear()
 {
   start_ = 0;
@@ -106,6 +108,7 @@ void google::protobuf::DescriptorProto_ExtensionRange::SerializeWithCachedSizes(
 
 // ---- GetCachedSize @ 0x0164bba0 (4 字节)
 // 原库体: 回本对象 +0x0c.
+// ---- GetCachedSize @ 0x0164bba0
 undefined4 google::protobuf::DescriptorProto_ExtensionRange::GetCachedSize() const
 {
   return (undefined4)cached_size_;
@@ -195,6 +198,7 @@ void google::protobuf::DescriptorProto_ExtensionRange::MergeFrom(
 
 // ---- SharedCtor @ 0x0164dd5e (22 字节)
 // 原库体: +0x0c = 0; +0x10 = 0; +0x14 = 0; memset(this+8, 0, 4).
+// ---- SharedCtor @ 0x0164dd5e
 void google::protobuf::DescriptorProto_ExtensionRange::SharedCtor()
 {
   cached_size_ = 0;
@@ -227,10 +231,10 @@ void google::protobuf::DescriptorProto_ExtensionRange::Swap(
 // 以下 6 个函数缺口, 保留骨架体 (不计入已落地): New / MergePartialFromCodedStream /
 // SerializeWithCachedSizesToArray / GetMetadata / default_instance / descriptor.
 
+// ---- New @ 0x0164dd94
 undefined4 google::protobuf::DescriptorProto_ExtensionRange::New() const
 {
-  // 原库体: new(0x18) + 本类默认构造 + 回传 Message*; 骨架回传 undefined4, 缺口.
-  return (undefined4)0;
+  return (undefined4)(uintptr_t)(new google::protobuf::DescriptorProto_ExtensionRange());
 }
 
 // ---- MergePartialFromCodedStream @ 0x0164d776 (172 字节)
@@ -317,10 +321,13 @@ google::protobuf::Metadata google::protobuf::DescriptorProto_ExtensionRange::Get
   return google::protobuf::Metadata();
 }
 
+// ---- default_instance @ 0x0164fba0
 int google::protobuf::DescriptorProto_ExtensionRange::default_instance()
 {
-  // 原库体: 首次访问时调 protobuf_AddDesc_google_2fprotobuf_2fdescriptor_2eproto 再回全局实例.
-  return 0;
+  if (default_instance_ == 0) {
+    google::protobuf::protobuf_AddDesc_google_2fprotobuf_2fdescriptor_2eproto();
+  }
+  return (int)default_instance_;
 }
 
 undefined4 google::protobuf::DescriptorProto_ExtensionRange::descriptor()

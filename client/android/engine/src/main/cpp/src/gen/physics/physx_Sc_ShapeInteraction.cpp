@@ -49,8 +49,12 @@ void physx::Sc::ShapeInteraction::onShapeChangeWhileSleeping(bool)
 {
 }
 
-void physx::Sc::ShapeInteraction::processUserNotification(unsigned int, unsigned short, bool, unsigned int, bool, physx::PxsContactManagerOutputIterator&)
+// ---- processUserNotification @ 0x012bc868 ----
+// 原库先跑同步路径, 再把同样的入参连同空分配器转交异步路径.
+void physx::Sc::ShapeInteraction::processUserNotification(unsigned int a0, unsigned short a1, bool a2, unsigned int a3, bool a4, physx::PxsContactManagerOutputIterator& iterator)
 {
+  processUserNotificationSync();
+  processUserNotificationAsync(a0, a1, a2, a3, a4, iterator, nullptr);
 }
 
 void physx::Sc::ShapeInteraction::processUserNotificationAsync(unsigned int, unsigned short, bool, unsigned int, bool, physx::PxsContactManagerOutputIterator&, physx::Sc::ContactReportAllocationManager*)

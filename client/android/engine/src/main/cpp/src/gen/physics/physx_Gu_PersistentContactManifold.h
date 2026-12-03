@@ -38,7 +38,7 @@ public:
   void reduceBatchContactsCluster(physx::Gu::PersistentContact const*, unsigned int);  // 0x015d3964
   void reduceContactSegment(physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec4V const&);  // 0x015d114c
   void reduceContactsForPCM(physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec4V const&);  // 0x015d12d4
-  void replaceManifoldPoint(physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec4V const&, physx::shdfnd::aos::FloatV const&);  // 0x015d0f5c
+  int replaceManifoldPoint(physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec4V const&, physx::shdfnd::aos::FloatV const&);  // 0x015d0f5c
   void setWarmStart(unsigned char const*, unsigned char const*, unsigned char);  // 0x015d0ef4
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x60];

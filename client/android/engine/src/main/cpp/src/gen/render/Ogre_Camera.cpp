@@ -46,6 +46,7 @@ void Ogre::Camera::update(unsigned int)
 
 // ---- canSeePointInWorld @ 0x00ebc214
 // 原库: pointWorldToWindow_2(this,&x,&y,world,0) —— 把世界点投到窗口坐标, 深度位丢弃.
+// ---- canSeePointInWorld_2 @ 0x00ebc214
 void Ogre::Camera::canSeePointInWorld(Ogre::WorldPos const& world)
 {
   float windowX = 0.0f;
@@ -65,6 +66,7 @@ void Ogre::Camera::getCullFrustum(Ogre::CullFrustum&)
 
 // ---- getCustomizeCamera @ 0x00ebaf50
 // 原库 8 字节体: 池字 0x00000241 + ldrb r0,[r0,#0x241] —— 只读本对象 +0x241 的一个字节.
+// ---- getCustomizeCamera_2 @ 0x00ebaf50
 undefined1 Ogre::Camera::getCustomizeCamera() const
 {
   return mCustomizeCamera;
@@ -83,9 +85,10 @@ void Ogre::Camera::getProjectMatrix(float, float)
 {
 }
 
-void Ogre::Camera::getViewDir()
+Ogre::Vector3 Ogre::Camera::getViewDir()
 
 {
+  return Ogre::Vector3();
 }
 
 // ---- getViewMatrix @ 00ebb70c
@@ -153,6 +156,7 @@ void Ogre::Camera::pointWorldToViewport(float&, float&, Ogre::WorldPos const&)
 {
 }
 
+// ---- pointWorldToWindow @ 0x00ebba88
 byte Ogre::Camera::pointWorldToWindow(Ogre::Vector3&, Ogre::Vector3 const&)
 
 {
@@ -176,6 +180,7 @@ void Ogre::Camera::rotateCamera(float pitch, float yaw, float roll)
 // ---- rotateCameraLR @ 0x00ebb6a0
 // 原库: getAxisY(&axis, this+0x14); rotate_2(this+0x14,&axis,angle).
 // getAxisY 是四元数 Y 轴列; 按反编译公式从 mQuat 四字算出该轴, 再让 mQuat 绕它旋转.
+// ---- rotateCameraLR_2 @ 0x00ebb6a0
 void Ogre::Camera::rotateCameraLR(float angle)
 {
   const float qx = this->mQuat.f0004_f32;
@@ -192,6 +197,7 @@ void Ogre::Camera::rotateCameraLR(float angle)
 // ---- rotateCameraUD @ 0x00ebb6c4
 // 原库: getAxisX(&axis, this+0x14); rotate_2(this+0x14,&axis,angle).
 // getAxisX 是四元数 X 轴列; 按反编译公式从 mQuat 四字算出该轴, 再让 mQuat 绕它旋转.
+// ---- rotateCameraUD_2 @ 0x00ebb6c4
 void Ogre::Camera::rotateCameraUD(float angle)
 {
   const float qx = this->mQuat.f0004_f32;
@@ -218,6 +224,7 @@ void Ogre::Camera::setCamera(int width, int height, int depth)
 
 // ---- setCustomizeCamera @ 0x00ebaf44
 // 原库 8 字节体: 池字 0x00000241 + strb r1,[r0,#0x241] —— 只写本对象 +0x241 的一个字节.
+// ---- setCustomizeCamera_2 @ 0x00ebaf44
 void Ogre::Camera::setCustomizeCamera(bool customize)
 {
   mCustomizeCamera = customize ? 1 : 0;
@@ -247,9 +254,22 @@ void Ogre::Camera::setRatio(float ratio)
   std::memcpy(&f0104_u32, &ratio, 4);
 }
 
-void Ogre::Camera::setUserClipPlane(unsigned int, Ogre::Plane const*, bool)
-
+// ---- setUserClipPlane @ 0x00ebc22c
+void Ogre::Camera::setUserClipPlane(unsigned int index, Ogre::Plane const* plane, bool enable)
 {
+  this->f0240_u8 = enable ? (unsigned char)1 : (unsigned char)0;
+  if (!enable) {
+    return;
+  }
+  // 原库把平面法向 3 个分量写进 +0x1d8 起第 index 段 (每段 0x10), 第 4 分量写进
+  // 相邻段数组 (+0x1e8 起第 index 段) 的段首.
+  const unsigned int* words = reinterpret_cast<const unsigned int*>(plane);
+  unsigned char* slot = thAt<0x1d8, unsigned char>(this) + static_cast<std::size_t>(index) * 0x10;
+  *reinterpret_cast<unsigned int*>(slot + 4) = words[0];
+  *reinterpret_cast<unsigned int*>(slot + 8) = words[1];
+  *reinterpret_cast<unsigned int*>(slot + 0xc) = words[2];
+  *reinterpret_cast<unsigned int*>(
+      thAt<0x1e8, unsigned char>(this) + static_cast<std::size_t>(index) * 0x10) = words[3];
 }
 
 // ---- setViewTransform#0 @ 00ebaf5c
@@ -273,6 +293,7 @@ void Ogre::Camera::setViewTransform(Ogre::WorldPos const& position, Ogre::Quater
 
 // ---- setViewport @ 0x00ebb004 ----
 // 原库: 六个视口参数依次写进逻辑偏移 +0xe4..+0xf8.
+// ---- setViewport_2 @ 0x00ebb004
 void Ogre::Camera::setViewport(float left, float top, float width, float height,
                                float nearClip, float farClip)
 {

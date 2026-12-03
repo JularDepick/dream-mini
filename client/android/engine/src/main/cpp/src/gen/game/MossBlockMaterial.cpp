@@ -59,8 +59,9 @@ undefined4 MossBlockMaterial::canPlacedOn(int)
   return (undefined4)0;
 }
 
-void MossBlockMaterial::canStay(World*, WCoord const&)
+undefined4 MossBlockMaterial::canStay(World*, WCoord const&)
 {
+  return (undefined4)0;
 }
 
 // ---- newObject @ 006c4694 ----

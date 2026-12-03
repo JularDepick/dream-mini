@@ -24,6 +24,7 @@ google::protobuf::internal::MutexLockMaybe::MutexLockMaybe(
 
 // ---- ~MutexLockMaybe @ 0x01640c20 (14 字节)
 // 原库体: mu_ 非空则 Mutex::Unlock(mu_).
+// ---- ~MutexLockMaybe @ 0x01640c20
 google::protobuf::internal::MutexLockMaybe::~MutexLockMaybe()
 {
   if (mu_ != 0)

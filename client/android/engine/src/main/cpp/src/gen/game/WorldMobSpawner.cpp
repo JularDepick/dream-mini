@@ -41,9 +41,94 @@ undefined4 WorldMobSpawner::save(flatbuffers::FlatBufferBuilder&)
   return (undefined4)0;
 }
 
-undefined4 WorldMobSpawner::load(void const*)
+// ---- load @ 0x00703544 ----
+undefined4 WorldMobSpawner::load(void const *arg1)
 {
-  return (undefined4)0;
+  const char *p = reinterpret_cast<const char *>(arg1);
+  const char *vtable = p - *reinterpret_cast<const int32_t *>(p);
+  const char *common = 0;
+  if (4 < *reinterpret_cast<const uint16_t *>(vtable)) {
+    uint32_t off = reinterpret_cast<const uint16_t *>(vtable)[2];
+    if (off != 0) {
+      common = (p + off) + *reinterpret_cast<const int32_t *>(p + off);
+    }
+  }
+  WorldContainer::loadContainerCommon(reinterpret_cast<FBSave::ContainerCommon const *>(common));
+  int32_t iVar2 = 0;
+  if (6 < *reinterpret_cast<const uint16_t *>(vtable)) {
+    uint32_t off = reinterpret_cast<const uint16_t *>(vtable)[3];
+    if (off != 0) {
+      iVar2 = (int32_t)*reinterpret_cast<const int16_t *>(p + off);
+    }
+  }
+  *thAt<0x54, int32_t>(this) = iVar2;
+  *thAt<0x58, int32_t>(this) = iVar2;
+  iVar2 = 0;
+  if (8 < *reinterpret_cast<const uint16_t *>(vtable)) {
+    uint32_t off = reinterpret_cast<const uint16_t *>(vtable)[4];
+    if (off != 0) {
+      iVar2 = (int32_t)*reinterpret_cast<const int16_t *>(p + off);
+    }
+  }
+  *thAt<0x5c, int32_t>(this) = iVar2;
+  iVar2 = 0;
+  if (10 < *reinterpret_cast<const uint16_t *>(vtable)) {
+    uint32_t off = reinterpret_cast<const uint16_t *>(vtable)[5];
+    if (off != 0) {
+      iVar2 = (int32_t)*reinterpret_cast<const int16_t *>(p + off);
+    }
+  }
+  *thAt<0x60, int32_t>(this) = iVar2;
+  iVar2 = 0;
+  if (0xc < *reinterpret_cast<const uint16_t *>(vtable)) {
+    uint32_t off = reinterpret_cast<const uint16_t *>(vtable)[6];
+    if (off != 0) {
+      iVar2 = (int32_t)*reinterpret_cast<const int8_t *>(p + off);
+    }
+  }
+  *thAt<0x64, int32_t>(this) = iVar2;
+  uint8_t bVar5 = 0;
+  if (0xe < *reinterpret_cast<const uint16_t *>(vtable)) {
+    uint32_t off = reinterpret_cast<const uint16_t *>(vtable)[7];
+    if (off != 0) {
+      iVar2 = (int32_t)*reinterpret_cast<const int8_t *>(p + off);
+      bVar5 = (uint8_t)((uint32_t)((iVar2 >> 0x1f) - iVar2) >> 0x1f);
+    }
+  }
+  *thAt<0x6c, uint8_t>(this) = bVar5;
+  uint32_t uVar4 = 0;
+  if (0x10 < *reinterpret_cast<const uint16_t *>(vtable)) {
+    uint32_t off = reinterpret_cast<const uint16_t *>(vtable)[8];
+    if (off != 0) {
+      uVar4 = *reinterpret_cast<const uint32_t *>(p + off);
+    }
+  }
+  *thAt<0x68, uint32_t>(this) = uVar4;
+  uVar4 = 0;
+  if (0x12 < *reinterpret_cast<const uint16_t *>(vtable)) {
+    uint32_t off = reinterpret_cast<const uint16_t *>(vtable)[9];
+    if (off != 0) {
+      uVar4 = *reinterpret_cast<const uint32_t *>(p + off);
+    }
+  }
+  *thAt<0x70, uint32_t>(this) = uVar4;
+  uVar4 = 0;
+  if (0x14 < *reinterpret_cast<const uint16_t *>(vtable)) {
+    uint32_t off = reinterpret_cast<const uint16_t *>(vtable)[10];
+    if (off != 0) {
+      uVar4 = *reinterpret_cast<const uint32_t *>(p + off);
+    }
+  }
+  *thAt<0x74, uint32_t>(this) = uVar4;
+  uVar4 = 0;
+  if (0x16 < *reinterpret_cast<const uint16_t *>(vtable)) {
+    uint32_t off = reinterpret_cast<const uint16_t *>(vtable)[11];
+    if (off != 0) {
+      uVar4 = *reinterpret_cast<const uint32_t *>(p + off);
+    }
+  }
+  *thAt<0x78, uint32_t>(this) = uVar4;
+  return 1;
 }
 
 void WorldMobSpawner::updateTick()

@@ -46,6 +46,7 @@ cv::Mat::Mat(int, int const*, int, void*, unsigned int const*)
 {
 }
 
+// ---- adjustROI @ 0x016ae630
 uint * cv::Mat::adjustROI(int, int, int, int)
 {
   return 0;
@@ -76,6 +77,7 @@ void cv::Mat::create(int, int const*, int)
 {
 }
 
+// ---- cross @ 0x016c10b8
 undefined4 * cv::Mat::cross(cv::_InputArray const&)
 {
   return 0;
@@ -85,6 +87,7 @@ void cv::Mat::deallocate()
 {
 }
 
+// ---- diag @ 0x016b846c
 uint * cv::Mat::diag(int)
 {
   return 0;
@@ -104,6 +107,7 @@ void cv::Mat::eye(int, int, int)
 {
 }
 
+// ---- inv @ 0x0169e108
 undefined4 * cv::Mat::inv(int)
 {
   return 0;
@@ -166,6 +170,7 @@ void cv::Mat::reserve(unsigned int)
 {
 }
 
+// ---- reshape @ 0x016b8d00
 uint * cv::Mat::reshape(int, int)
 {
   return 0;

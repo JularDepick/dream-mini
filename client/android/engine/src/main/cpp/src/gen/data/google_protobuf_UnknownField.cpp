@@ -14,6 +14,7 @@ google::protobuf::UnknownField::UnknownField()
 // ---- Delete @ 0x016690a6 (24 字节)
 // 原库体: type==3 时 delete string_; type==4 时 delete group_; 其余什么都不做.
 // (两种 delete 前的判空是 delete 表达式自带的空指针保护)
+// ---- Delete @ 0x016690a6
 void google::protobuf::UnknownField::Delete()
 {
   if (type_ == TYPE_LENGTH_DELIMITED)
@@ -30,6 +31,7 @@ void google::protobuf::UnknownField::Delete()
 // 原库体: type==3: p = new std::string(*value_.string_);
 //         type==4: p = new UnknownFieldSet(); p->MergeFrom(*value_.group_);
 //         然后 value_ 指向 p (深拷贝).
+// ---- DeepCopy @ 0x016695c0
 void google::protobuf::UnknownField::DeepCopy()
 {
   if (type_ == TYPE_LENGTH_DELIMITED)
@@ -58,7 +60,7 @@ void google::protobuf::UnknownField::SerializeLengthDelimitedNoTag(
 // ---- SerializeLengthDelimitedNoTagToArray @ 0x016691d4 (52 字节)
 // 反汇编: 同一个 string_ 取长度; 长度 <= 0x7f 时内联成单字节写, 否则走
 // WriteVarint32FallbackToArray; 最后 WriteRawToArray 写正文.
-void google::protobuf::UnknownField::SerializeLengthDelimitedNoTagToArray(unsigned char *target)
+int google::protobuf::UnknownField::SerializeLengthDelimitedNoTagToArray(unsigned char *target)
 {
   std::string const &data = *value_.string_;
   unsigned char *p = google::protobuf::io::CodedOutputStream::WriteVarint32ToArray(

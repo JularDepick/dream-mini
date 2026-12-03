@@ -27,7 +27,7 @@ public:
   virtual uint canPutOntoPos(WorldProxy*, WCoord const&);  // vt[49] aligned-to-base:HerbMaterial
   // ---- non-virtual member functions ----
   void getBottomMaterial(int, unsigned int);  // 0x006d6878
-  void getTopMaterial(int, unsigned int);  // 0x006d6a10
+  undefined4 * getTopMaterial(int, unsigned int);  // 0x006d6a10, 返回槽在 r0
   undefined4 newObject();  // 0x006c5044
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];

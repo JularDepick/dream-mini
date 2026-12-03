@@ -30,7 +30,7 @@ public:
   virtual undefined4 getDrawType();  // vt[67]
   virtual undefined4 getGeomMtl(BaseSection*, WCoord const&);  // vt[83]
   // ---- non-virtual member functions ----
-  void findNeighborBlock(World*, int, WCoord const&);  // 0x006f0774
+  undefined4 findNeighborBlock(World*, int, WCoord const&);  // 0x006f0774, 返回槽在 r0
   undefined4 newObject();  // 0x006c4dcc
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[8];

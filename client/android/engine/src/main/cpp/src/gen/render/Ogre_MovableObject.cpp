@@ -146,6 +146,7 @@ void MovableObject::intersectRay(Ogre::IntersectType type, Ogre::Ray const& ray,
 
 // ---- getAnchorWorldMatrix @ 00784440
 // 原库签名 (this, Matrix4* out) -> Matrix4*, 重建沿用 int 装载出参指针.
+// ---- getAnchorWorldMatrix_2 @ 0x00784440
 undefined4 MovableObject::getAnchorWorldMatrix(int outMatrix)
 {
   if (mWorldDirty != 0) {

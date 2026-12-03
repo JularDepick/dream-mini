@@ -8,8 +8,9 @@ int google::protobuf::TextFormat::Parser::ParserImpl::Consume(_cg_tmpl_std_basic
   return (int)0;
 }
 
-void google::protobuf::TextFormat::Parser::ParserImpl::ConsumeDouble(double*)
+int google::protobuf::TextFormat::Parser::ParserImpl::ConsumeDouble(double*)
 {
+  return (int)0;
 }
 
 undefined4 google::protobuf::TextFormat::Parser::ParserImpl::ConsumeField(google::protobuf::Message*)
@@ -25,16 +26,19 @@ void google::protobuf::TextFormat::Parser::ParserImpl::ConsumeFieldValue(google:
 {
 }
 
-void google::protobuf::TextFormat::Parser::ParserImpl::ConsumeIdentifier(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+undefined4 google::protobuf::TextFormat::Parser::ParserImpl::ConsumeIdentifier(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
 {
+  return (undefined4)0;
 }
 
-void google::protobuf::TextFormat::Parser::ParserImpl::ConsumeMessage(google::protobuf::Message*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+undefined4 google::protobuf::TextFormat::Parser::ParserImpl::ConsumeMessage(google::protobuf::Message*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
 {
+  return (undefined4)0;
 }
 
-void google::protobuf::TextFormat::Parser::ParserImpl::ConsumeSignedInteger(long long*, unsigned long long)
+undefined4 google::protobuf::TextFormat::Parser::ParserImpl::ConsumeSignedInteger(long long*, unsigned long long)
 {
+  return (undefined4)0;
 }
 
 int google::protobuf::TextFormat::Parser::ParserImpl::ConsumeUnsignedDecimalInteger(unsigned long long*, unsigned long long)

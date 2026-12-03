@@ -25,6 +25,7 @@ Ogre::OGLStateCache::OGLStateCache()
 
 // ---- Reset @ 00f8638c ----
 // 写入次序按反编译列出; 字写与字节写互不重叠, 次序不影响结果.
+// ---- Reset_2 @ 0x00f8638c
 void Ogre::OGLStateCache::Reset()
 {
   f0028_u32 = 2;

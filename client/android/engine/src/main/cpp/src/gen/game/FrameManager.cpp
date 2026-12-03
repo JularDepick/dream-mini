@@ -1052,7 +1052,7 @@ LAB_00f19ca6:
 }
 
 // ---- FindUIObjectOnPoint @ 00f1604c
-void FrameManager::FindUIObjectOnPoint(int n1, int n2, bool b3)
+undefined4 * FrameManager::FindUIObjectOnPoint(int n1, int n2, bool b3)
 {
   int *piVar1;
   int iVar2;
@@ -1154,7 +1154,7 @@ LAB_00f160e6:
   if (puStack_40 != 0) {
     ::operator delete((void *)0);
   }
-  return;
+  return (undefined4 *)0;
 LAB_00f161aa:
   piVar6 = piVar1 + 4;
   if (piVar4 == piVar6) goto code_r0x00f161b2;
@@ -1410,13 +1410,13 @@ int FrameManager::GetRootFrame(Frame* p1)
 }
 
 // ---- GetUIClientFrame @ 00f19b8c
-void FrameManager::GetUIClientFrame()
+undefined4 FrameManager::GetUIClientFrame()
 {
   uint32_t v1 = 0;
   uint32_t v2 = 0;
   uint32_t v3 = 0;
   this->FindLayoutFrame((*(Ogre::FixedString *)(uintptr_t)(**(uint32_t **)(iRam00f19b9c + 0xf19b94))));
-  return;
+  return (undefined4)0;
 }
 
 // ---- HandleMouseInOutByCapture @ 00f1c4f8

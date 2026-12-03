@@ -75,9 +75,10 @@ bool Ogre::ScriptVM::callStringNoBack(char const*, int)
   return (bool)0;
 }
 
-void Ogre::ScriptVM::callStringWithLuaThreadPool(char const*, int)
+int Ogre::ScriptVM::callStringWithLuaThreadPool(char const*, int)
 
 {
+  return 0;
 }
 
 // ---- checkCallValid @ 00ee5c20
@@ -100,6 +101,7 @@ void Ogre::ScriptVM::destroy()
 // ---- developer @ 00ee6bf8
 // 原库: 池字 0x00cd31be + add pc -> 0x01bb9dbc 指针槽 -> 0x020dfee4, 再取该槽内容.
 // 槽由 preInitLuaState 0x00ee6b58 的第二次写入建立 (ScriptVM(0) 那一支).
+// ---- developer_2 @ 0x00ee6bf8
 Ogre::ScriptVM* Ogre::ScriptVM::developer()
 {
   return Ogre::ScriptVM::s_DeveloperScriptVM;
@@ -108,6 +110,7 @@ Ogre::ScriptVM* Ogre::ScriptVM::developer()
 // ---- game @ 00ee6be8
 // 原库: 池字 0x00cd31ca + add pc -> 0x01bb9db8 指针槽 -> 0x020dfedc, 再取该槽内容.
 // 槽由 preInitLuaState 0x00ee6b58 的第一次写入建立 (ScriptVM(getPthreadSelf()) 那一支).
+// ---- game_2 @ 0x00ee6be8
 Ogre::ScriptVM* Ogre::ScriptVM::game()
 {
   return Ogre::ScriptVM::s_ScriptVM;
@@ -141,6 +144,7 @@ undefined4 Ogre::ScriptVM::loadString(char const*)
 // 原库取 getLuaMemCount()(已用内存 KB, 返回 double) 与 9000.0 比较, >= 则整回收
 // (lua_gc 的第 2 参 2 即 LUA_GCCOLLECT). getLuaMemCount 本体尚未落地, 这里按它在原库
 // 里的算法就地算: 字节 = GCCOUNTB(不足 1KB 的余字节) + GCCOUNT(整 KB) * 1024, >>10 得 KB.
+// ---- luagc_2 @ 0x00ee5c70
 void Ogre::ScriptVM::luagc()
 
 {
@@ -162,6 +166,7 @@ void Ogre::ScriptVM::preInitLuaState()
 // ---- setUserTypePointer @ 00ee6ac0 ----
 // 反汇编 0x00ee6ac0: top = lua_gettop(L); tolua_pushusertype(L, ptr, type);
 // lua_setfield(L, 池字 -10002 = LUA_GLOBALSINDEX, name); lua_settop(L, top).
+// ---- setUserTypePointer_2 @ 0x00ee6ac0
 void Ogre::ScriptVM::setUserTypePointer(char const* name, char const* type, void* ptr)
 
 {

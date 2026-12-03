@@ -14,6 +14,7 @@
 // 按 |max-min|*0.5 的三轴平方和开方得半径(0x00642544 是 sqrtf 的 PLT 桩).
 // 注: AArch64 上 clang 会把 sqrtf 降成 fsqrt 指令, 值同为正确舍入(IEEE), 与原库的
 // libm 调用只差 errno; 差分台子另加 -fno-builtin-sqrtf 强制真调用以便挂 sqrtf 桩.
+// ---- setVertexBuffer_2 @ 0x00e5387c
 void Ogre::SphereBound::setVertexBuffer(float const* vertices, unsigned int stride, unsigned int count)
 {
   Ogre::BoxBound box;

@@ -126,8 +126,9 @@ char CustomModelPacking::rotateModeConverPlaceDir(PACKING_CM_RORATE_MODE)
   return (char)0;
 }
 
-void CustomModelPacking::setEditActorBodyByPackingBlock(_cg_tmpl_std_map_int_CustomModelData_std_less_int_std_allocator_std_pair_int_const_CustomModelData, WCoord&)
+undefined4 CustomModelPacking::setEditActorBodyByPackingBlock(_cg_tmpl_std_map_int_CustomModelData_std_less_int_std_allocator_std_pair_int_const_CustomModelData, WCoord&)
 {
+  return (undefined4)0;
 }
 
 void CustomModelPacking::setEditActorBodyByPackingCM(World*)
@@ -142,12 +143,14 @@ void CustomModelPacking::setEditPos(PACKING_CM_MODE)
 {
 }
 
-void CustomModelPacking::setFCMByPackingBlock(FullyCustomModel*, World*, WCoord, WCoord, WCoord)
+undefined4 CustomModelPacking::setFCMByPackingBlock(FullyCustomModel*, World*, WCoord, WCoord, WCoord)
 {
+  return (undefined4)0;
 }
 
-void CustomModelPacking::setFCMByPackingCM(FullyCustomModel*, World*, WCoord, WCoord)
+undefined4 CustomModelPacking::setFCMByPackingCM(FullyCustomModel*, World*, WCoord, WCoord)
 {
+  return (undefined4)0;
 }
 
 // ---- setOperateDistance @ 007477e4 ----

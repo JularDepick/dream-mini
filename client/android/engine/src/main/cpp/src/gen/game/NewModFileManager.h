@@ -14,11 +14,11 @@ public:
   ~NewModFileManager();
   // ---- non-virtual member functions ----
   void copyPkgFile(char const*, char const*, bool);  // 0x00844d7c
-  void decrypt(char*, unsigned int, unsigned int*);  // 0x00844c0c
+  undefined4 decrypt(char*, unsigned int, unsigned int*);  // 0x00844c0c, 返回槽在 r0
   void deleteFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00844b44
   int encrypt(char*, unsigned int*);  // 0x00844b94
   int getAllModsPath(char const*);  // 0x00844f9c
-  void readFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, bool);  // 0x00844d48
+  undefined4 readFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, bool);  // 0x00844d48, 返回槽在 r0
   int readFileByPath(char const*, bool);  // 0x00844c88
   void setCurrModPath(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00844b3c
   // ---- fields (offset / type / confidence), from struct-extract ----

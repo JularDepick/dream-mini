@@ -25,7 +25,7 @@ public:
   void addTriangleListThread(BlockGeomVert const*, unsigned int, unsigned short const*, unsigned int, WCoord const*, int);  // 0x009a9424
   void gcMeshList();  // 0x009a7cb0
   void genMesh();  // 0x009a9bc8
-  void intersectRay(Ogre::IntersectType, Ogre::Ray const&, float*);  // 0x009a7a00
+  float intersectRay(Ogre::IntersectType, Ogre::Ray const&, float*);  // 0x009a7a00, 返回槽在 r0
   void onCreate();  // 0x009a78b4
   void reset(bool);  // 0x009a7820
   // ---- fields (offset / type / confidence), from struct-extract ----

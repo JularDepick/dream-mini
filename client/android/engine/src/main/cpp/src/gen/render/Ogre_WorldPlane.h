@@ -14,7 +14,7 @@ class WorldPlane
 public:
   WorldPlane();
   // ---- non-virtual member functions ----
-  void distanceToPoint(Ogre::WorldPos const&);  // 0x00e984d8
+  float distanceToPoint(Ogre::WorldPos const&);  // 0x00e984d8
   void mirrorPoint(Ogre::WorldPos&, Ogre::WorldPos const&);  // 0x00e98550
   void mirrorVector(Ogre::Vector3&, Ogre::Vector3 const&);  // 0x00e985c4
   void relativePlane(Ogre::Plane&, Ogre::WorldPos const&);  // 0x00e98430

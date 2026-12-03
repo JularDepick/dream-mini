@@ -45,7 +45,7 @@ public:
   void createPhysPaneMesh(_cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short, PaneGrid*, int*, int*, int*, DirectionType);  // 0x009dcca4
   void createRawMesh(WCoord const&, SectionMesh*);  // 0x009dcba4
   void genConnectGraph();  // 0x009d9b0c
-  void getNeighborCoord(WCoord const&, DirectionType);  // 0x009d9924
+  WCoord getNeighborCoord(WCoord const&, DirectionType);  // 0x009d9924, sret 12B
   undefined4 getNeighbourSection(int, int, int);  // 0x009d9784
   void removeActor(ClientActor*);  // 0x009d9738
   void setMeshInvalid(bool);  // 0x009db1c8

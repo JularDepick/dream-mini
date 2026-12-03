@@ -95,6 +95,7 @@ SceneManager::~SceneManager()
 
 // ---- setShadowmap @ 00e7c290
 // 形参取原始字节: 原库按 r1 低字节是否非 0 分支, 不做 0/1 归一.
+// ---- setShadowmap_2 @ 0x00e7c290
 void SceneManager::setShadowmap(bool enable)
 {
   unsigned char raw = *reinterpret_cast<unsigned char const*>(&enable);
@@ -114,6 +115,7 @@ void SceneManager::setShadowmap(bool enable)
 
 // ---- setReflectmap @ 00e7c2d0
 // 关闭走虚析构(vt[1])后清槽, 打开时按 0x2dc 字节新建.
+// ---- setReflectmap_2 @ 0x00e7c2d0
 void SceneManager::setReflectmap(bool enable)
 {
   unsigned char raw = *reinterpret_cast<unsigned char const*>(&enable);
@@ -145,6 +147,7 @@ bool SceneManager::isShadowmapEnable()
 
 // ---- setSperateRender @ 00e7c31c
 // 原库只写 +0x7d 一个字节, 取形参原始字节.
+// ---- setSperateRender_2 @ 0x00e7c31c
 void SceneManager::setSperateRender(bool enable)
 {
   mSperateRender = *reinterpret_cast<unsigned char const*>(&enable);
@@ -152,6 +155,7 @@ void SceneManager::setSperateRender(bool enable)
 
 // ---- addSceneRenderer @ 00e7c4d4
 // 原库算出 this + (index + 0x28) * 4 + 4 直接写, 不做下标越界检查.
+// ---- addSceneRenderer_2 @ 0x00e7c4d4
 void SceneManager::addSceneRenderer(int index, Ogre::SceneRenderer* renderer)
 {
   mSceneRendererSlots[index] = Ogre::RenderSlot::Put(this, 0xa4 + index * 4, renderer);
@@ -159,6 +163,7 @@ void SceneManager::addSceneRenderer(int index, Ogre::SceneRenderer* renderer)
 
 // ---- removeSceneRenderer @ 00e7c4e0
 // 原库把 0xa4..0xe0 十六个槽逐个与实参比较, 相等就清 0(全表扫描, 不是只清第一个).
+// ---- removeSceneRenderer_2 @ 0x00e7c4e0
 void SceneManager::removeSceneRenderer(Ogre::SceneRenderer* renderer)
 {
   unsigned int slot = Ogre::RenderSlot::Value(renderer);
@@ -172,6 +177,7 @@ void SceneManager::removeSceneRenderer(Ogre::SceneRenderer* renderer)
 
 // ---- getSceneRenderer @ 00e7c61c
 // 原库同 addSceneRenderer 一样不做下标越界检查, 直接读槽.
+// ---- getSceneRenderer_2 @ 0x00e7c61c
 undefined4 SceneManager::getSceneRenderer(int index)
 {
   return mSceneRendererSlots[index];
@@ -180,6 +186,7 @@ undefined4 SceneManager::getSceneRenderer(int index)
 // ---- freeTextureGen @ 00e7c728
 // 原库: 先在 0xe4/0xe8 里定位实参(整表扫描), 命中位置之后做一次 remove 口径的
 // 左移覆盖(把所有等于实参的元素都挤掉), 再把 end 回退, 最后 delete 实参本身.
+// ---- freeTextureGen_2 @ 0x00e7c728
 void SceneManager::freeTextureGen(Ogre::TextureRenderGen* gen)
 {
   std::vector<Ogre::TextureRenderGen*>* vec =
@@ -219,6 +226,7 @@ void SceneManager::freeTextureGen(Ogre::TextureRenderGen* gen)
 
 // ---- onLostEffect @ 00e7c7fc
 // 清效果有效标志, 然后按 0x08 -> 0x0c -> 0x1c -> 0x20 -> 0x18 的顺序释放对象.
+// ---- onLostEffect_2 @ 0x00e7c7fc
 void SceneManager::onLostEffect()
 {
   mEffectValid = 0;
@@ -262,6 +270,7 @@ void SceneManager::onLostEffect()
 // ---- onLostDevice @ 00e7c86c
 // 效果有效时先转发四个效果的 onLostDevice(vt[2]), 再遍历纹理生成器向量,
 // 最后遍历 0xa4..0xe0 十六个场景渲染器, 逐个转发 onLostDevice.
+// ---- onLostDevice_2 @ 0x00e7c86c
 void SceneManager::onLostDevice()
 {
   if (mEffectValid != 0) {
@@ -324,6 +333,7 @@ void SceneManager::onLostDevice()
 
 // ---- onRestoreDevice @ 00e7c8ec
 // 与 onLostDevice 同结构, 转发的是 onRestoreDevice(vt[3]).
+// ---- onRestoreDevice_2 @ 0x00e7c8ec
 void SceneManager::onRestoreDevice()
 {
   if (mEffectValid != 0) {
@@ -385,6 +395,7 @@ void SceneManager::onRestoreDevice()
 
 // ---- setDisplayMode @ 00e7d194
 // 原库置握手标志与两个参数, 然后每次睡 10ms 等标志被别处清 0(忙等).
+// ---- setDisplayMode_2 @ 0x00e7d194
 void SceneManager::setDisplayMode(int width, int height)
 {
   mDisplayModePending = 1;
@@ -399,11 +410,13 @@ void SceneManager::setDisplayMode(int width, int height)
 // ---- 以下为未落地函数的占位实现 ----
 // 原因见本文件头: 它们都引用 iRamX + imm 绝对取址(全局单例槽或 rodata 字面量),
 // 归 lead 正在统一改写的那一批. 这里保留定义以免库链接缺失, 行为尚未还原.
+// ---- GetD3DDevice @ 0x00e7c9dc
 undefined4 SceneManager::GetD3DDevice()
 {
   return 0;
 }
 
+// ---- _drawThreadFunc @ 0x00e7d170
 undefined4 SceneManager::_drawThreadFunc()
 {
   return 0;
@@ -429,11 +442,13 @@ void SceneManager::drawDirect()
 {
 }
 
+// ---- newTextureGen @ 0x00e7c628
 undefined4 SceneManager::newTextureGen(int, int)
 {
   return 0;
 }
 
+// ---- resetDeviceLost @ 0x00e7ca10
 undefined4 SceneManager::resetDeviceLost()
 {
   return 0;

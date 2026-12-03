@@ -35,6 +35,7 @@ Ogre::ColourValue RenderSystem::GetScreenColor()
 
 // ---- getD3DDevice @ 00e7c054
 // 原库固定返回 0(反汇编即 movs r0,#0 / bx lr).
+// ---- getD3DDevice_2 @ 0x00e7c054
 undefined4 RenderSystem::getD3DDevice()
 {
   return 0;
@@ -42,6 +43,7 @@ undefined4 RenderSystem::getD3DDevice()
 
 // ---- setCurRenderTarget @ 00e7c058
 // 原库只写 +0x38 一个 4 字节槽, 不做引用计数或回调.
+// ---- setCurRenderTarget_2 @ 0x00e7c058
 void RenderSystem::setCurRenderTarget(Ogre::RenderTarget* target)
 {
   mCurRenderTargetSlot = Ogre::RenderSlot::Put(this, 0x38, target);
@@ -49,6 +51,7 @@ void RenderSystem::setCurRenderTarget(Ogre::RenderTarget* target)
 
 // ---- beginStats @ 00e7c0d8
 // 原库把本帧统计 5 个字全部清 0, 写入顺序 0x20/0x28/0x24/0x2c/0x30.
+// ---- beginStats_2 @ 0x00e7c0d8
 void RenderSystem::beginStats()
 {
   mFrameStat[0] = 0;
@@ -61,6 +64,7 @@ void RenderSystem::beginStats()
 // ---- endStats @ 00e7c0e8
 // 原库把本帧统计搬到上一帧, 写入顺序 0x0c<-0x20, 0x14<-0x28, 0x10<-0x24,
 // 0x18<-0x2c, 0x1c<-0x30(顺序照抄, 便于与原库逐条对照).
+// ---- endStats_2 @ 0x00e7c0e8
 void RenderSystem::endStats()
 {
   mLastStat[0] = mFrameStat[0];
@@ -72,6 +76,7 @@ void RenderSystem::endStats()
 
 // ---- SetStretchScreenState @ 00e7c100
 // 原库只写 +0x59 一个字节; 取形参原始字节, 免得编译器把 bool 归一化成 0/1.
+// ---- SetStretchScreenState_2 @ 0x00e7c100
 void RenderSystem::SetStretchScreenState(bool enable)
 {
   unsigned char raw = *reinterpret_cast<unsigned char const*>(&enable);
@@ -80,6 +85,7 @@ void RenderSystem::SetStretchScreenState(bool enable)
 
 // ---- GetStretchScreenState @ 00e7c108
 // 原库按字节读 +0x59 并原样返回(窄返回由声明位宽决定, 这里显式零扩展).
+// ---- GetStretchScreenState_2 @ 0x00e7c108
 undefined1 RenderSystem::GetStretchScreenState()
 {
   return static_cast<undefined1>(mStretchScreen);
@@ -88,6 +94,7 @@ undefined1 RenderSystem::GetStretchScreenState()
 // ---- getWinSize @ 00e7c110
 // 原库: r0->[0x20](getMainWindow) 取出窗口, 再调窗口的 [0x20](getSize)(r1,r2),
 // 不做判空(窗口为空时原库同样会解引用空指针).
+// ---- getWinSize_2 @ 0x00e7c110
 void RenderSystem::getWinSize(unsigned int& width, unsigned int& height)
 {
   Ogre::RenderWindow* window = reinterpret_cast<Ogre::RenderWindow*>(

@@ -45,7 +45,7 @@ public:
   undefined4 isEqualToPreBlocks(_cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData);  // 0x00794174
   void setPosition(float, float, float);  // 0x00792eb8
   void stackAimPoint(WCoord);  // 0x007969a0
-  void twoPointDistance(WCoord, WCoord);  // 0x00792e24
+  undefined4 twoPointDistance(WCoord, WCoord);  // 0x00792e24, 返回槽在 r0
   int * update(MAP_EDIT_PARAM*, MAP_EDIT_POS*, _cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData);  // 0x0079a348
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // certain

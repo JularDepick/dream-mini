@@ -29,11 +29,13 @@ int Ogre::GraphicsCapsOGL::GetMaxVertexUniforms()
   return (int)0;
 }
 
+// ---- Has2DArrayTexture @ 0x00f85710
 byte Ogre::GraphicsCapsOGL::Has2DArrayTexture()
 {
   return (byte)0;
 }
 
+// ---- HasBlendSeparateMRT @ 0x00f858ec
 void Ogre::GraphicsCapsOGL::HasBlendSeparateMRT()
 {
   if ((*thAt<0x1dc, int32_t>(this)) <= (3)) {
@@ -60,8 +62,9 @@ void Ogre::GraphicsCapsOGL::HasClipDistance()
   }
 }
 
-void Ogre::GraphicsCapsOGL::HasComputeShader()
+int Ogre::GraphicsCapsOGL::HasComputeShader()
 {
+  return (int)0;
 }
 
 // ---- HasDepthClamp @ 0x00f85938 ----
@@ -82,8 +85,9 @@ bool Ogre::GraphicsCapsOGL::HasExtension(gl::OGLExtensionsEnum)
   return (bool)0;
 }
 
-void Ogre::GraphicsCapsOGL::HasFenceSync()
+int Ogre::GraphicsCapsOGL::HasFenceSync()
 {
+  return (int)0;
 }
 
 int Ogre::GraphicsCapsOGL::HasGeometryShader()
@@ -166,8 +170,9 @@ uint Ogre::GraphicsCapsOGL::IsGfxLevelES3()
   return (uint)((int)this->f01dc_u32 > 0);
 }
 
-void Ogre::GraphicsCapsOGL::IsOpenGLES2OnlyGPU(gl::GfxDeviceLevelGL, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+int Ogre::GraphicsCapsOGL::IsOpenGLES2OnlyGPU(gl::GfxDeviceLevelGL, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
+  return (int)0;
 }
 
 // ---- getExtension @ 0x00f85444

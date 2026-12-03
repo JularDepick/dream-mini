@@ -2,6 +2,9 @@
 // class: WorldRenderer
 #include "gen/game/WorldRenderer.h"
 #include "gen/game/SkyPlane.h"
+#include "gen/game/ShadowFaceRender.h"
+#include "gen/game/DecalBlock.h"
+#include "gen/game/_rebuild32.h"
 #include "gen/th_abi.h"
 
 WorldRenderer::WorldRenderer()
@@ -21,8 +24,13 @@ int WorldRenderer::addGlobalEffect(char const*)
   return (int)0;
 }
 
-void WorldRenderer::addShadow(WCoord const&, int, float)
+// ---- addShadow @ 0x009efddc ----
+void WorldRenderer::addShadow(WCoord const& arg1, int arg2, float arg3)
 {
+  if (f000c_ptr != 0) {
+    rbPtrCast<ShadowFaceRender>(f000c_ptr)->addShadow(rbPtrCast<World>(f0000_ptr), arg1, arg2, arg3);
+  }
+  return;
 }
 
 // ---- clearWireBlock @ 009efdcc
@@ -89,8 +97,16 @@ void WorldRenderer::setGlobalEffectScale(int, float, float, float)
 {
 }
 
-void WorldRenderer::setWireBlockPos(WCoord const&)
+// ---- setWireBlockPos @ 0x009efdac ----
+void WorldRenderer::setWireBlockPos(WCoord const& arg1)
 {
+  if (f0008_ptr != 0) {
+    DecalBlock *decal = rbPtrCast<DecalBlock>(f0008_ptr);
+    // +0xc3 是该方块渲染体的"线框已占用"字节.
+    *(reinterpret_cast<uint8_t *>(decal) + 0xc3) = 1;
+    decal->setBlock(rbPtrCast<World>(f0000_ptr), arg1, 0);
+  }
+  return;
 }
 
 void WorldRenderer::tick()

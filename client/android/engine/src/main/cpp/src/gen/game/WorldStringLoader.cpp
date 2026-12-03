@@ -24,8 +24,9 @@ void WorldStringLoader::InsertContainerSign(void const*, int)
 {
 }
 
-void WorldStringLoader::LoadByWorldId(long long, int)
+int WorldStringLoader::LoadByWorldId(long long, int)
 {
+  return (int)0;
 }
 
 void WorldStringLoader::OnLoadChunks(int)

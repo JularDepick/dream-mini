@@ -40,6 +40,7 @@ MaterialTemplate::~MaterialTemplate()
 
 // ---- onLostDevice @ 00e76028
 // 逐个技术缓存清空已编译着色器链(原库按 usage 取模扫桶), 这里按同一语义清桶.
+// ---- onLostDevice_2 @ 0x00e76028
 void MaterialTemplate::onLostDevice()
 {
   for (unsigned int i = 0; i < mTechCaches.size(); i++) {

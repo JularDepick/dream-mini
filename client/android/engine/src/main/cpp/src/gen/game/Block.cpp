@@ -35,8 +35,9 @@ void Block::lightSource()
 {
 }
 
-void Block::moveCollide()
+float Block::moveCollide()
 {
+  return 0.0f;
 }
 
 undefined4 Block::placeDir()

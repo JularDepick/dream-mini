@@ -160,9 +160,10 @@ undefined4 VehicleAssembleLocoMotion::getPhysIndexWithGroupId(int)
   return (undefined4)0;
 }
 
+// ---- getSpeed @ 0x00d7f304 ----
 uint VehicleAssembleLocoMotion::getSpeed()
 {
-  return (uint)0;
+  return (uint)getActualSpeed() & 0x7fffffff;
 }
 
 // ---- getSteerLeftAnalog @ 00d7f010 ----

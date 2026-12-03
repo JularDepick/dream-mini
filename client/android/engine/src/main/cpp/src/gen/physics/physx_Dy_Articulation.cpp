@@ -266,8 +266,9 @@ int physx::Dy::Articulation::getLtbDataSize(unsigned int nbLinks)
   return static_cast<int>(nbLinks * 400u);
 }
 
-void physx::Dy::Articulation::getResistance(float)
+float physx::Dy::Articulation::getResistance(float)
 {
+  return 0.0f;
 }
 
 void physx::Dy::Articulation::prepareDataBlock(physx::Dy::FsData&, physx::Dy::ArticulationLink const*, unsigned short, physx::PxTransform*, physx::PxQuat*, physx::Dy::FsInertia*, physx::Dy::ArticulationJointTransforms*, unsigned int)

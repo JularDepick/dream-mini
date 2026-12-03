@@ -23,8 +23,9 @@ void BluePrint::addMaterial(int)
 {
 }
 
-void BluePrint::buildBluePrintOneBlock(World*, WCoord, int, ContainerBuildBluePrint*, int)
+undefined4 BluePrint::buildBluePrintOneBlock(World*, WCoord, int, ContainerBuildBluePrint*, int)
 {
+  return (undefined4)0;
 }
 
 void BluePrint::convertWcoordByRotate(int, WCoord)

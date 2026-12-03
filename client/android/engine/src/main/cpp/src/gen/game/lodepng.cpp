@@ -59,8 +59,9 @@ void lodepng::encode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_ch
 {
 }
 
-void lodepng::encode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, unsigned char const*, unsigned int, unsigned int, LodePNGColorType, unsigned int)
+int lodepng::encode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, unsigned char const*, unsigned int, unsigned int, LodePNGColorType, unsigned int)
 {
+  return (int)0;
 }
 
 void lodepng::encode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, unsigned char const*, unsigned int, unsigned int, lodepng::State&)

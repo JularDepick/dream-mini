@@ -109,9 +109,12 @@ void TriggerProgress::setVale(int n1, int n2)
   return;
 }
 
-// ---- update @ 00e46c2c
-void TriggerProgress::update(float)
+// ---- update @ 00e46c2c ----
+void TriggerProgress::update(float arg1)
 {
+  // 原库把浮点秒数截成无符号毫秒后转交基类推进.
+  Ogre::ProgressBarIn3D::update(static_cast<unsigned int>(arg1));
+  return;
 }
 
 // ---- printMemStat @ -

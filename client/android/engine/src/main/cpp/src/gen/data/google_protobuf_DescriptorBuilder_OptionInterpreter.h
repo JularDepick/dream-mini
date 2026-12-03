@@ -12,12 +12,12 @@ namespace OptionInterpreter {
 longlong AddNameError(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01641a62
 longlong AddValueError(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01641a48
 void AddWithoutInterpreting(google::protobuf::UninterpretedOption const&, google::protobuf::Message*);  // 0x01641d84
-void ExamineIfOptionIsSet(_cg_tmpl_gnu_cxx_normal_iterator_google_protobuf_FieldDescriptor_const_const_std_vector_google_protobuf_FieldDescriptor_const_std_allocator_google_protobuf_FieldDescriptor_const, _cg_tmpl_gnu_cxx_normal_iterator_google_protobuf_FieldDescriptor_const_const_std_vector_google_protobuf_FieldDescriptor_const_std_allocator_google_protobuf_FieldDescriptor_const, _cg_ns_google_protobuf_FieldDescriptor*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, google::protobuf::UnknownFieldSet const&);  // 0x01642798
+undefined4 ExamineIfOptionIsSet(_cg_tmpl_gnu_cxx_normal_iterator_google_protobuf_FieldDescriptor_const_const_std_vector_google_protobuf_FieldDescriptor_const_std_allocator_google_protobuf_FieldDescriptor_const, _cg_tmpl_gnu_cxx_normal_iterator_google_protobuf_FieldDescriptor_const_const_std_vector_google_protobuf_FieldDescriptor_const_std_allocator_google_protobuf_FieldDescriptor_const, _cg_ns_google_protobuf_FieldDescriptor*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, google::protobuf::UnknownFieldSet const&);  // 0x01642798, 返回槽在 r0
 int InterpretSingleOption(google::protobuf::Message*);  // 0x016492c4
 int SetAggregateOption(_cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::UnknownFieldSet*);  // 0x01648af4
 void SetInt32(int, int, _cg_ns_google_protobuf_FieldDescriptor_Type, google::protobuf::UnknownFieldSet*);  // 0x01641e10
 void SetInt64(int, long long, _cg_ns_google_protobuf_FieldDescriptor_Type, google::protobuf::UnknownFieldSet*);  // 0x01641e7c
-void SetOptionValue(_cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::UnknownFieldSet*);  // 0x01648d44
+undefined4 * SetOptionValue(_cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::UnknownFieldSet*);  // 0x01648d44, 返回槽在 r0
 void SetUInt32(int, unsigned int, _cg_ns_google_protobuf_FieldDescriptor_Type, google::protobuf::UnknownFieldSet*);  // 0x01641ef0
 void SetUInt64(int, unsigned long long, _cg_ns_google_protobuf_FieldDescriptor_Type, google::protobuf::UnknownFieldSet*);  // 0x01641f4c
 }

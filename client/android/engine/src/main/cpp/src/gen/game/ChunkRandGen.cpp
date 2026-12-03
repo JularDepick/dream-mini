@@ -17,12 +17,14 @@ void ChunkRandGen::_dorand48()
 {
 }
 
-void ChunkRandGen::getDouble()
+undefined4 ChunkRandGen::getDouble()
 {
+  return (undefined4)0;
 }
 
-void ChunkRandGen::getFloat()
+float ChunkRandGen::getFloat()
 {
+  return 0.0f;
 }
 
 ulonglong ChunkRandGen::getSeed()

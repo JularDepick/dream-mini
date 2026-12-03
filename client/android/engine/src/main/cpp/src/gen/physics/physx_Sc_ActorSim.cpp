@@ -21,8 +21,14 @@ void physx::Sc::ActorSim::postActorFlagChange(unsigned int, unsigned int)
 {
 }
 
-void physx::Sc::ActorSim::onElementAttach(_cg_ns_physx_Sc_ElementSim&)
+// ---- onElementAttach @ 0x0128539c
+// 原库把元素挂到 +0x20 的头指针上: 元素首槽存旧头, +0x20 换成本元素, 计数 +0x24 加一.
+void physx::Sc::ActorSim::onElementAttach(_cg_ns_physx_Sc_ElementSim& element)
 {
+  const unsigned int count = f0024_u32;
+  *reinterpret_cast<unsigned int*>(&element) = f0020_ptr;
+  f0020_ptr = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(&element));
+  f0024_u32 = count + 1u;
 }
 
 void physx::Sc::ActorSim::onElementDetach(_cg_ns_physx_Sc_ElementSim&)

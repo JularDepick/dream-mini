@@ -51,8 +51,9 @@ int BackPack::addItemWithPickUp(int, int, int, int, int const*, void*, char cons
   return (int)0;
 }
 
-void BackPack::addStorageItem(int, int, int)
+undefined4 * BackPack::addStorageItem(int, int, int)
 {
+  return (undefined4 *)0;
 }
 
 // ---- afterChangeGrid @ 0x009c1c40 ----
@@ -74,7 +75,7 @@ undefined4 BackPack::canPutItem(int)
 }
 
 // ---- checkCanCraftNum @ 0x009c36bc ----
-void BackPack::checkCanCraftNum(int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int)
+undefined4 BackPack::checkCanCraftNum(int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int)
 {
   /* 原生体经 DefManager::getCraftingDef 与 GetNeedMaterialID 两张未定名依赖, 整函数跳过. */
 }
@@ -84,8 +85,9 @@ uint BackPack::checkCraftingMaterial(int)
   return (uint)0;
 }
 
-void BackPack::checkOneMaterialCraftNum(int, int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int, bool)
+undefined4 BackPack::checkOneMaterialCraftNum(int, int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int, bool)
 {
+  return (undefined4)0;
 }
 
 // ---- clearEnchant @ 0x009c3030 ----

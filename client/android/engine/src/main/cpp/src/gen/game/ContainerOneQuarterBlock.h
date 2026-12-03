@@ -28,7 +28,7 @@ public:
   void changeDataByRotateBluePrint(int);  // 0x007061bc
   undefined4 createCollideData(CollisionDetect*, WCoord const&);  // 0x00706898
   void getBlockGeomID(int*, int*);  // 0x00706828
-  void getPlacePosIndex(Ogre::Vector3 const&, bool, int);  // 0x00706284
+  undefined4 getPlacePosIndex(Ogre::Vector3 const&, bool, int);  // 0x00706284, 返回槽在 r0
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // certain
   unsigned char _pad_0008[4];

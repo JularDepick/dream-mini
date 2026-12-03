@@ -22,8 +22,9 @@ Ogre::PerlinNoise2D::~PerlinNoise2D()
   }
 }
 
-void Ogre::PerlinNoise2D::SampleNoise(int, int, int, int, int)
+int Ogre::PerlinNoise2D::SampleNoise(int, int, int, int, int)
 {
+  return 0;
 }
 
 void Ogre::PerlinNoise2D::calNoiseData(float*, int)

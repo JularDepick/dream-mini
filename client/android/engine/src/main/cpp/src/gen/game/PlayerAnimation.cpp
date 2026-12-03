@@ -32,8 +32,9 @@ void PlayerAnimation::performArrowAttackShoot()
 {
 }
 
-void PlayerAnimation::performArrowAttackStart()
+float PlayerAnimation::performArrowAttackStart()
 {
+  return 0.0f;
 }
 
 void PlayerAnimation::performChargeCancel(int)

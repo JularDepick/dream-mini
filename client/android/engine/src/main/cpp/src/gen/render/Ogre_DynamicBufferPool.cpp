@@ -19,11 +19,13 @@ int Ogre::DynamicBufferPool::allocBuffer(unsigned int, bool)
   return (int)0;
 }
 
+// ---- allocIndexBuffer @ 0x00e83070
 int * Ogre::DynamicBufferPool::allocIndexBuffer(unsigned int, bool)
 {
   return 0;
 }
 
+// ---- allocVertexBuffer @ 0x00e831b0
 int * Ogre::DynamicBufferPool::allocVertexBuffer(Ogre::VertexFormat const&, unsigned int, bool)
 {
   return 0;

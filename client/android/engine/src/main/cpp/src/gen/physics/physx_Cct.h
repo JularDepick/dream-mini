@@ -11,7 +11,7 @@ void computeTemporalBox(physx::PxExtendedBounds3&, float, float, float, float, p
 void findTouchedGeometry(physx::Cct::InternalCBData_FindTouchedGeom const*, physx::PxExtendedBounds3 const&, physx::Cct::TriArray&, _cg_tmpl_physx_shdfnd_Array_unsigned_int_physx_shdfnd_ReflectionAllocator_unsigned_int, _cg_tmpl_physx_shdfnd_Array_unsigned_int_physx_shdfnd_ReflectionAllocator_unsigned_int, physx::Cct::CCTFilter const&, physx::Cct::CCTParams const&, unsigned short&);  // 0x0140bb78
 void getSceneTimestamp(physx::Cct::InternalCBData_FindTouchedGeom const*);  // 0x0140b09c
 byte shapeHitCallback(physx::Cct::InternalCBData_OnHit const*, physx::Cct::SweptContact const&, physx::PxVec3 const&, float);  // 0x0140b0ac
-void userHitCallback(physx::Cct::InternalCBData_OnHit const*, physx::Cct::SweptContact const&, physx::PxVec3 const&, float);  // 0x0140b198
+int userHitCallback(physx::Cct::InternalCBData_OnHit const*, physx::Cct::SweptContact const&, physx::PxVec3 const&, float);  // 0x0140b198
 }
 }
 

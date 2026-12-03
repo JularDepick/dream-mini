@@ -62,8 +62,9 @@ void EcosysUnitArborTree::generateBranchWoodData(_cg_ns_EcosysUnitArborTree_Gene
 {
 }
 
-void EcosysUnitArborTree::generateCrown(_cg_ns_EcosysUnitArborTree_GenerateInfo&)
+undefined4 EcosysUnitArborTree::generateCrown(_cg_ns_EcosysUnitArborTree_GenerateInfo&)
 {
+  return (undefined4)0;
 }
 
 undefined4 EcosysUnitArborTree::generateFruit(_cg_ns_EcosysUnitArborTree_GenerateInfo&)
@@ -76,8 +77,9 @@ char EcosysUnitArborTree::generateFruitOnTrunk(_cg_ns_EcosysUnitArborTree_Genera
   return (char)0;
 }
 
-void EcosysUnitArborTree::generateLeafTop(_cg_ns_EcosysUnitArborTree_GenerateInfo&)
+int EcosysUnitArborTree::generateLeafTop(_cg_ns_EcosysUnitArborTree_GenerateInfo&)
 {
+  return (int)0;
 }
 
 undefined4 EcosysUnitArborTree::generateLeafTop_Spherical(_cg_ns_EcosysUnitArborTree_GenerateInfo&)

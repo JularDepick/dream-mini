@@ -10,8 +10,9 @@ void ozcollide::distancePointToLine(ozcollide::Vec3f const&, ozcollide::Vec3f co
 {
 }
 
-void ozcollide::intersectRayBox(ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Box const&, float&, float&)
+float ozcollide::intersectRayBox(ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Box const&, float&, float&)
 {
+  return 0.0f;
 }
 
 void ozcollide::intersectRaySphere(ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Vec3f const&, float)
@@ -94,8 +95,9 @@ bool ozcollide::testIntersectionSphereBox(ozcollide::Sphere const&, ozcollide::B
   return (bool)0;
 }
 
-void ozcollide::testIntersectionSphereLine(ozcollide::Sphere const&, ozcollide::Vec3f const&, ozcollide::Vec3f const&, int*, float*, float*)
+float ozcollide::testIntersectionSphereLine(ozcollide::Sphere const&, ozcollide::Vec3f const&, ozcollide::Vec3f const&, int*, float*, float*)
 {
+  return 0.0f;
 }
 
 bool ozcollide::testIntersectionSphereTriangle(ozcollide::Vec3f&, float, ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Vec3f const&, ozcollide::Plane const&, ozcollide::Vec3f*, int*)

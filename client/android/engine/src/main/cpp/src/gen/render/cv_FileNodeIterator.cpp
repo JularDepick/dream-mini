@@ -32,6 +32,7 @@ cv::FileNodeIterator::FileNodeIterator(CvFileStorage const*, CvFileNode const*, 
   return;
 }
 
+// ---- readRaw @ 0x017afe7c
 int * cv::FileNodeIterator::readRaw(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, unsigned char*, unsigned int)
 {
   return 0;

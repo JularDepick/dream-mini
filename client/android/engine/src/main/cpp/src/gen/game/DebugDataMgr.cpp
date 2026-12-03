@@ -39,8 +39,9 @@ void DebugDataMgr::drawCamera(Ogre::WorldPos&, Ogre::Quaternion&)
 {
 }
 
-void DebugDataMgr::getCameraFov()
+float DebugDataMgr::getCameraFov()
 {
+  return 0.0f;
 }
 
 undefined4 DebugDataMgr::getCameraInfo()

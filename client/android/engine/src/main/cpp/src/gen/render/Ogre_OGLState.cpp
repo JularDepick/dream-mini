@@ -135,6 +135,7 @@ void Ogre::OGLState::setZWrite(bool)
 
 // ---- updateRevertCache @ 0x00f8666c ----
 // 原库: setColorMask(+0x54 的低字节), setZWrite(+0x18 字节).
+// ---- updateRevertCache_2 @ 0x00f8666c
 void Ogre::OGLState::updateRevertCache()
 {
   setColorMask((unsigned char)(f0054_u32 & 0xffu));

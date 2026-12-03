@@ -20,7 +20,7 @@ public:
   int findPair(physx::Sq::PrunerPayload const&);  // 0x0139030c
   void purge();  // 0x013900c4
   void reallocPairs();  // 0x013905fc
-  void removePair(physx::Sq::PrunerPayload const&, unsigned int&, unsigned int&);  // 0x013911bc
+  int removePair(physx::Sq::PrunerPayload const&, unsigned int&, unsigned int&);  // 0x013911bc
   void removePairInternal(physx::Sq::PrunerPayload const&, unsigned int, unsigned int);  // 0x01390420
   void reserveMemory(unsigned int);  // 0x013917e8
   void shrinkMemory();  // 0x01390df0

@@ -25,7 +25,7 @@ public:
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
   virtual undefined4 coverNeighbor(int, SolidBlockMaterial*, int, DirectionType);  // vt[65]
   // ---- non-virtual member functions ----
-  void findNearestMatchedBlock(WCoord&, World*, WCoord const&, WCoord const&, WCoord const&);  // 0x006d8f80
+  undefined4 * findNearestMatchedBlock(WCoord&, World*, WCoord const&, WCoord const&, WCoord const&);  // 0x006d8f80, 返回槽在 r0
   undefined4 newObject();  // 0x006c4e74
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];

@@ -24,7 +24,7 @@ public:
   void fillTempleBody(World*, int, int, int);  // 0x00db6630
   void fillTempleFoundation(World*, int, int, int);  // 0x00db5c38
   void findStartPosY(World*, WCoord const&);  // 0x00db53e0
-  void getOffsetPos(int, int, int);  // 0x00db5318
+  WCoord getOffsetPos(int, int, int);  // 0x00db5318, sret 12B
   int getRandomPos(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord);  // 0x00db5130
   undefined4 getRotate(int);  // 0x00db54d4
   undefined4 getTransRotateData(int, int);  // 0x00db54e4

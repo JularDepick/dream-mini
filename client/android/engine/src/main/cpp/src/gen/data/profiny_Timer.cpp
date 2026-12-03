@@ -11,6 +11,7 @@ profiny::Timer::Timer() : startTime_(0.0), elapsedTime_(0.0), started_(false)
 
 // ---- getTime @ 0x00eaecc8
 // 原库: clock_gettime(CLOCK_MONOTONIC=1, &ts); (double)ts.tv_sec + (double)ts.tv_nsec * 1e-9.
+// ---- getTime @ 0x00eaecc8
 double profiny::Timer::getTime()
 {
   struct timespec ts;
@@ -27,6 +28,7 @@ void profiny::Timer::start()
 
 // ---- stop @ 0x00eaed1c
 // 原库: started_ = false; elapsedTime_ = getTime() - startTime_.
+// ---- stop @ 0x00eaed1c
 void profiny::Timer::stop()
 {
   started_ = false;
@@ -35,6 +37,7 @@ void profiny::Timer::stop()
 
 // ---- getElapsedTime @ 0x00eaed38
 // 原库: 未启动直读 elapsedTime_, 否则现算 getTime() - startTime_.
+// ---- getElapsedTime @ 0x00eaed38
 double profiny::Timer::getElapsedTime()
 {
   if (!started_) return elapsedTime_;

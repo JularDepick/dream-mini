@@ -111,9 +111,12 @@ TriggerFloatingText::~TriggerFloatingText()
   return;
 }
 
-// ---- update @ 00e46cd8
-void TriggerFloatingText::update(float)
+// ---- update @ 00e46cd8 ----
+void TriggerFloatingText::update(float arg1)
 {
+  // 原库把浮点秒数截成无符号毫秒后转交基类推进.
+  Ogre::MoveByText::update(static_cast<unsigned int>(arg1));
+  return;
 }
 
 // ---- printMemStat @ -

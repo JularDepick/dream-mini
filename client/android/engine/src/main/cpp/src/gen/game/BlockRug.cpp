@@ -27,8 +27,9 @@ void BlockRug::onBlockRemoved(World*, WCoord const&, int, int)
 {
 }
 
-void BlockRug::getPlaceDir(World*, WCoord const&, int)
+undefined4 BlockRug::getPlaceDir(World*, WCoord const&, int)
 {
+  return (undefined4)0;
 }
 
 // ---- newObject @ 006c3454 ----

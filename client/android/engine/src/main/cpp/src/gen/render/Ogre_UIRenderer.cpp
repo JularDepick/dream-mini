@@ -290,11 +290,13 @@ void Ogre::UIRenderer::DrawUIElementFairy(Ogre::PrimitiveType, Ogre::VertexBuffe
 {
 }
 
-void Ogre::UIRenderer::FindSamenessFont(int, int, char const*, unsigned int)
+int Ogre::UIRenderer::FindSamenessFont(int, int, char const*, unsigned int)
 
 {
+  return (int)0;
 }
 
+// ---- GetTextureRes @ 0x00ef9d78
 int * Ogre::UIRenderer::GetTextureRes(char const*)
 
 {
@@ -404,6 +406,7 @@ int Ogre::UIRenderer::getUITargetEffect(char const*)
 // ---- init @ 0x00ef8fec
 // 原库 18 字节体: 池字 0x00000260 + str r1,[r0,#0x260]; 池字 0x0000084c + str r2,[r0,#0x84c].
 // 两处都是 4 字节指针槽, 宿主按 render_ptr_slot 侧表口径登记真实指针.
+// ---- init_2 @ 0x00ef8fec
 void Ogre::UIRenderer::init(Ogre::RenderTarget* target, void (*callback)())
 {
   mRenderTargetSlot = Ogre::RenderSlot::Put(this, 0x260, target);

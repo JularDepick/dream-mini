@@ -2,6 +2,8 @@
 // class: TransferMgr
 #include "gen/game/TransferMgr.h"
 #include "gen/th_abi.h"
+#include "gen/game/_rebuild32.h"
+#include "gen/game/WCoord.h"
 
 TransferMgr::TransferMgr()
 {
@@ -36,9 +38,22 @@ int * TransferMgr::getTransferDef(int, bool)
   return 0;
 }
 
-undefined4 TransferMgr::getTransferDefIDByMap(int, WCoord const&, ActorVehicleAssemble*)
+// ---- getTransferDefIDByMap @ 0x00a72258 ----
+undefined4 TransferMgr::getTransferDefIDByMap(int arg1, WCoord const& arg2, ActorVehicleAssemble *arg3)
 {
-  return (undefined4)0;
+  const int32_t *param_3 = reinterpret_cast<const int32_t *>(&arg2);
+  uint32_t *puVar1 = rbPtrCast<uint32_t>(*thAt<0x20, uint32_t>(this));
+  uint32_t *end = rbPtrCast<uint32_t>(*thAt<0x24, uint32_t>(this));
+  while (end != puVar1) {
+    if ((((int32_t)puVar1[4] == arg1) && ((int32_t)puVar1[5] == param_3[0])) &&
+        (((int32_t)puVar1[6] == param_3[1]) && ((int32_t)puVar1[7] == param_3[2])) &&
+        ((arg3 == 0) || ((*reinterpret_cast<const int32_t *>(reinterpret_cast<const char *>(arg3) + 0xe0) == (int32_t)puVar1[8]) &&
+                         (*reinterpret_cast<const int32_t *>(reinterpret_cast<const char *>(arg3) + 0xe4) == (int32_t)puVar1[9])))) {
+      return puVar1[0];
+    }
+    puVar1 = puVar1 + 0x12;
+  }
+  return 0;
 }
 
 // ---- getTransferDefNum @ 00a72454

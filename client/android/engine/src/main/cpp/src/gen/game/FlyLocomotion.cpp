@@ -28,8 +28,9 @@ undefined4 FlyLocomotion::AccumulateForce(Ogre::Vector3&, Ogre::Vector3 const&)
   return (undefined4)0;
 }
 
-void FlyLocomotion::GetSpeedInAir()
+float FlyLocomotion::GetSpeedInAir()
 {
+  return 0.0f;
 }
 
 void FlyLocomotion::SetBehaviorTypeWeight(_cg_ns_FlyLocomotion_BehaviorType, float)

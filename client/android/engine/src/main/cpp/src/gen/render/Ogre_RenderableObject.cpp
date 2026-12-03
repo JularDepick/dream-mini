@@ -34,6 +34,7 @@ void RenderableObject::setLiuGuangTexture(char const*)
 
 // ---- BuildDecalMesh @ 007843c8
 // 基类只清零两个引用出参, 实体网格构建由派生类覆盖.
+// ---- BuildDecalMesh_2 @ 0x007843c8
 void RenderableObject::BuildDecalMesh(Ogre::BoxBound const&, Ogre::Vector3*,
                                       unsigned short*, int, int, int& outA, int& outB)
 {
@@ -67,6 +68,7 @@ void RenderableObject::visitSceneRenderer(Ogre::SceneRenderer*)
 
 // ---- printMemStat @ 00e98660
 // 原库取全局 MemStat 实例后经虚表槽 20 调 this->getMemStat.
+// ---- printMemStat_2 @ 0x00e98660
 void RenderableObject::printMemStat(_cg_ph_sFILE*)
 {
   static MemStat s_printStat;

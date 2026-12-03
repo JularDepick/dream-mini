@@ -16,11 +16,13 @@ Ogre::VehicleArticulation::~VehicleArticulation()
 {
 }
 
+// ---- addChassis @ 0x00e31f84
 int * Ogre::VehicleArticulation::addChassis()
 {
   return 0;
 }
 
+// ---- addWheel @ 0x00e32118
 int * Ogre::VehicleArticulation::addWheel(Ogre::ChassisArticulation*, bool, physx::PxTransform const&)
 {
   return 0;
@@ -38,6 +40,7 @@ void Ogre::VehicleArticulation::getDofStartsVec(_cg_tmpl_std_vector_unsigned_int
 {
 }
 
+// ---- getVelocity @ 0x00e31ddc
 void Ogre::VehicleArticulation::getVelocity()
 {
   (Ogre::RenderSlot::Ptr<Ogre::WheelArticulation>(this, 0x18, this->f0018_ptr))->getVelocity();

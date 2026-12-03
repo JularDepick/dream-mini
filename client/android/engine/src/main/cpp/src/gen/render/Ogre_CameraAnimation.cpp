@@ -31,6 +31,7 @@ undefined4 Ogre::CameraAnimation::endCapture()
 
 // ---- endPlay @ 00ebcf20
 // 释放录制用 Camera (vt[1]=release) 并清槽, 再把播放帧号置 -1.
+// ---- endPlay_2 @ 0x00ebcf20
 void Ogre::CameraAnimation::endPlay()
 {
   Ogre::Camera* camera = Ogre::RenderSlot::Ptr<Ogre::Camera>(this, 0x90, this->mCameraSlot);

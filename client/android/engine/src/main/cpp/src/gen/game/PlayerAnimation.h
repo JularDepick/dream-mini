@@ -18,7 +18,7 @@ public:
   void performActionIdle();  // 0x0096d118
   void performArrowAttackReady();  // 0x0096d394
   void performArrowAttackShoot();  // 0x0096d488
-  void performArrowAttackStart();  // 0x0096d2d0
+  float performArrowAttackStart();  // 0x0096d2d0, 返回槽在 r0
   void performChargeCancel(int);  // 0x0096d6f4
   void performChargeDigReady();  // 0x0096d114
   void performChargeDigShoot();  // 0x0096d630

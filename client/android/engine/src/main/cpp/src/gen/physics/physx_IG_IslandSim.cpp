@@ -103,8 +103,9 @@ void physx::IG::IslandSim::disconnectEdge(physx::IG::EdgeInstance&, unsigned int
 {
 }
 
-void physx::IG::IslandSim::findRoute(physx::IG::NodeIndex, physx::IG::NodeIndex, unsigned int)
+int physx::IG::IslandSim::findRoute(physx::IG::NodeIndex, physx::IG::NodeIndex, unsigned int)
 {
+  return 0;
 }
 
 void physx::IG::IslandSim::insertNewEdges()
@@ -169,8 +170,9 @@ void physx::IG::IslandSim::setKinematic(physx::IG::NodeIndex)
 {
 }
 
-void physx::IG::IslandSim::tryFastPath(physx::IG::NodeIndex, physx::IG::NodeIndex, unsigned int)
+int physx::IG::IslandSim::tryFastPath(physx::IG::NodeIndex, physx::IG::NodeIndex, unsigned int)
 {
+  return 0;
 }
 
 void physx::IG::IslandSim::unwindRoute(unsigned int, physx::IG::NodeIndex, unsigned int, unsigned int)

@@ -14,10 +14,10 @@ public:
   ~EditorLang();
   // ---- non-virtual member functions ----
   undefined4 createLangDesc(char const*);  // 0x009f0d88
-  void createLangFile(long long, char const*);  // 0x009f266c
+  undefined4 createLangFile(long long, char const*);  // 0x009f266c, 返回槽在 r0
   void getFilePath(long long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x009f0d48
   void getLangByKey(long long, long long, char const*);  // 0x009f2c38
-  void loadLangFile(long long, char const*, char const*);  // 0x009f2830
+  undefined4 loadLangFile(long long, char const*, char const*);  // 0x009f2830, 返回槽在 r0
   void releaseWorld(_cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_LangDesc_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_LangDesc);  // 0x009f139c
   void saveLangFile(long long);  // 0x009f2090
   void saveTriggerLangFile(long long, _cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_LangDesc_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_LangDesc);  // 0x009f19b4

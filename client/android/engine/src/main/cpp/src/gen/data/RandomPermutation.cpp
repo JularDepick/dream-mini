@@ -10,8 +10,9 @@ RandomPermutation::RandomPermutation(int)
 {
 }
 
-void RandomPermutation::popNumber(ChunkRandGen&)
+undefined4 RandomPermutation::popNumber(ChunkRandGen&)
 {
+  return (undefined4)0;
 }
 
 static_assert(sizeof(RandomPermutation_layout32) == 12, "sizeof mismatch for RandomPermutation");

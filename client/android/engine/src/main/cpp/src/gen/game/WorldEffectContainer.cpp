@@ -3,6 +3,7 @@
 #include "gen/game/WorldEffectContainer.h"
 #include "gen/th_abi.h"
 #include "gen/game/EffectParticle.h"
+#include "gen/game/_rebuild32.h"
 
 WorldEffectContainer::WorldEffectContainer()
 {
@@ -24,12 +25,13 @@ void WorldEffectContainer::enterWorld(World*)
 {
 }
 
-// ---- leaveWorld @ 006fdf40 ----
+// ---- leaveWorld @ 0x006fdf40 ----
 void WorldEffectContainer::leaveWorld()
 {
-  uintptr_t effect = *thAt<0x58, uintptr_t>(this);
-  if (effect != 0) {
-    (*(uint8_t *)(effect + 4)) = 1;
+  // +0x58 是 4 字节指针槽, 指向粒子; 撤场前把粒子 +0x4 的停用字节置 1.
+  uint32_t slot = *thAt<0x58, uint32_t>(this);
+  if (slot != 0) {
+    *reinterpret_cast<uint8_t *>(rbGetPtrSlot(slot) + 4) = 1;
   }
   WorldContainer::leaveWorld();
   return;

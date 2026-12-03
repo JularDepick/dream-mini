@@ -11,6 +11,7 @@ google::protobuf::internal::FunctionClosure0::~FunctionClosure0()
 // ---- Run @ 0x0163fd04 (24 字节)
 // 原库体: iVar1 = this[2] (self_deleting_); (*this[1])() (function_);
 //         若 (char)iVar1 != 0 则 (*(*this+4))(this) —— 即虚表槽 1 的 deleting 析构, 等价 delete this.
+// ---- Run @ 0x0163fd04
 void google::protobuf::internal::FunctionClosure0::Run()
 {
   const bool self_deleting = *reinterpret_cast<unsigned char const *>(&self_deleting_) != 0;

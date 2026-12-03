@@ -40,8 +40,8 @@ public:
   virtual void VehicleCentroidDisplay(bool);  // vt[58]
   virtual undefined4 doOpenContainer();  // vt[84]
   // ---- non-virtual member functions ----
-  void GetAbsoluteDim();  // 0x00711098
-  void GetAbsoluteStartPos();  // 0x00710c94
+  WCoord GetAbsoluteDim();  // 0x00711098, sret 12B
+  WCoord GetAbsoluteStartPos();  // 0x00710c94, sret 12B
   void HandleActionerPartByLines(WCoord, WCoord, WCoord, bool, int);  // 0x00710be4
   void ProductOne();  // 0x0071a8b8
   void TransferActionerData();  // 0x00710e54
@@ -55,7 +55,7 @@ public:
   void calculateConnectMap();  // 0x00717ebc
   uint checkIfBlockInWorkshop(WCoord const&);  // 0x0070f5dc
   int checkIfConnectCore(WCoord const&);  // 0x00713830
-  void checkMaxValue(int, int, int, int);  // 0x0070fe2c
+  undefined4 checkMaxValue(int, int, int, int);  // 0x0070fe2c, 返回槽在 r0
   void checkPlayerIsInWorkshop();  // 0x0071ac50
   void clearActionerContainerInfo();  // 0x00710d80
   void clearPreBlocksMesh();  // 0x0070f630
@@ -88,7 +88,7 @@ public:
   void showCarDirArrowEffect(WCoord const&, WCoord&, int);  // 0x00714528
   void startBlocksByClient(int);  // 0x0070f698
   void syncPreBlocks(int);  // 0x00719428
-  void updateMachineAttrib();  // 0x00717444
+  undefined4 updateMachineAttrib();  // 0x00717444, 返回槽在 r0
   void updateVehicleRope(WCoord, bool);  // 0x007103b0
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // certain

@@ -14,8 +14,9 @@ physx::Bp::AABBManager::~AABBManager()
 {
 }
 
-void physx::Bp::AABBManager::addBounds(unsigned int, float, physx::Bp::FilterGroup::Enum, void*, unsigned int, physx::Bp::ElementType::Enum)
+int physx::Bp::AABBManager::addBounds(unsigned int, float, physx::Bp::FilterGroup::Enum, void*, unsigned int, physx::Bp::ElementType::Enum)
 {
+  return 0;
 }
 
 uint physx::Bp::AABBManager::createAggregate(unsigned int, physx::Bp::FilterGroup::Enum, void*, bool)
@@ -23,20 +24,23 @@ uint physx::Bp::AABBManager::createAggregate(unsigned int, physx::Bp::FilterGrou
   return (uint)0;
 }
 
-void physx::Bp::AABBManager::createPersistentActorAggregatePair(unsigned int, unsigned int)
+int physx::Bp::AABBManager::createPersistentActorAggregatePair(unsigned int, unsigned int)
 {
+  return 0;
 }
 
-void physx::Bp::AABBManager::createPersistentAggregateAggregatePair(unsigned int, unsigned int)
+int physx::Bp::AABBManager::createPersistentAggregateAggregatePair(unsigned int, unsigned int)
 {
+  return 0;
 }
 
 void physx::Bp::AABBManager::destroy()
 {
 }
 
-void physx::Bp::AABBManager::destroyAggregate(unsigned int&, physx::Bp::FilterGroup::Enum&, unsigned int)
+int physx::Bp::AABBManager::destroyAggregate(unsigned int&, physx::Bp::FilterGroup::Enum&, unsigned int)
 {
+  return 0;
 }
 
 void physx::Bp::AABBManager::finalizeUpdate(unsigned int, physx::PxcScratchAllocator*, physx::PxBaseTask*, physx::PxBaseTask*)

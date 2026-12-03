@@ -83,9 +83,12 @@ TriggerText::~TriggerText()
   return;
 }
 
-// ---- update @ 00e46c78
-void TriggerText::update(float)
+// ---- update @ 00e46c78 ----
+void TriggerText::update(float arg1)
 {
+  // 原库把浮点秒数截成无符号毫秒后转交基类推进.
+  Ogre::TextBoardIn3D::update(static_cast<unsigned int>(arg1));
+  return;
 }
 
 // ---- printMemStat @ -

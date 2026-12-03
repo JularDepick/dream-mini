@@ -30,7 +30,7 @@ public:
   void SetTextureRes(Ogre::TextureData*);  // 0x0103d5c0
   void SetTorusRadius(float, float);  // 0x0103d5b0
   void SetTubeRadius(float, float, float);  // 0x0103d598
-  void fillContext(Ogre::SceneRenderer*, Ogre::DynamicVertexBuffer*&, Ogre::DynamicIndexBuffer*&, Ogre::PARAMSHAPE_TYPE, unsigned int, unsigned int);  // 0x0103dbc8
+  int fillContext(Ogre::SceneRenderer*, Ogre::DynamicVertexBuffer*&, Ogre::DynamicIndexBuffer*&, Ogre::PARAMSHAPE_TYPE, unsigned int, unsigned int);  // 0x0103dbc8
   void getLocalBound(Ogre::BoxSphereBound&);  // 0x0103d760
   static Ogre::BaseObject* newObject();  // 0x0103dba8
   // ---- static data members ----

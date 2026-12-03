@@ -195,20 +195,20 @@ public:
   void attackActorRanged(ClientActor*);  // 0x00683314
   void calUnmountPos(ClientActor*);  // 0x00683618
   void checkActorDisplayName(int, bool);  // 0x0069ea58
-  void checkIfActorCanAttack();  // 0x006872b0
+  undefined4 checkIfActorCanAttack();  // 0x006872b0, 返回槽在 r0
   uint checkIfSavageSleeping();  // 0x006871c0
   void closeDialogue();  // 0x0069ba9c
   int * createFromDef(int, int);  // 0x006814cc
   void destroyBlock(WCoord const&, bool);  // 0x006839d4
   void dropBagsAll();  // 0x006831a8
-  void findNearRandomBlock(int, WCoord&, int, int, int);  // 0x00682cc8
+  undefined4 findNearRandomBlock(int, WCoord&, int, int, int);  // 0x00682cc8, 返回槽在 r0
   undefined4 followOwnerAttack(ClientActor*, ClientActor*);  // 0x00683598
-  void getBlockPathWeight(WCoord const&);  // 0x0068314c
+  float getBlockPathWeight(WCoord const&);  // 0x0068314c, 返回槽在 r0
   undefined4 getBlockPathWeight(World*, WCoord const&);  // 0x00682de8
-  void getCurToolID();  // 0x00683b64
+  undefined4 getCurToolID();  // 0x00683b64, 返回槽在 r0
   undefined4 getDisplayName();  // 0x00688010
-  void getEquipItem(int);  // 0x0068344c
-  void getInteractData(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_IntertactData);  // 0x0068322c
+  undefined4 getEquipItem(int);  // 0x0068344c, 返回槽在 r0
+  undefined4 getInteractData(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_IntertactData);  // 0x0068322c, 返回槽在 r0
   int getInteractDef(int);  // 0x00683d0c
   int getInteractNum();  // 0x00683ce4
   bool getIsHomeLandPet();  // 0x00688114
@@ -237,7 +237,7 @@ public:
   void onBuffRemove(int, int);  // 0x00687cc4
   undefined4 onFeed(int);  // 0x006831d8
   void pickItem(ClientItem*, int);  // 0x00681770
-  void placeBlock(int, int, int, int, int, float, float, float);  // 0x00683d24
+  undefined4 * placeBlock(int, int, int, int, int, float, float, float);  // 0x00683d24, 返回槽在 r0
   void playBlockDigSound(int, int, int, int);  // 0x00683bec
   void playBlockPlaceSound(int, int, int, int);  // 0x00683b70
   void playInteractionEffect();  // 0x0068212c
@@ -246,7 +246,7 @@ public:
   int removeItemInNormalPack(int, int);  // 0x00683c9c
   void removeOpenDialogueUIN(int);  // 0x0069c87c
   void resetInteractData(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_IntertactData_const);  // 0x00689b20
-  void saveMob(flatbuffers::FlatBufferBuilder&);  // 0x006896f8
+  undefined4 saveMob(flatbuffers::FlatBufferBuilder&);  // 0x006896f8, 返回槽在 r0
   int * selectAllMobs(int, int, int);  // 0x0068283c
   int selectNearMob(int, int, int);  // 0x00682a08
   void setCollarColor(int);  // 0x006834a0

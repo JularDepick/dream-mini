@@ -35,9 +35,10 @@ uint UnloadBlockMaterial::canBlocksMovement(World* arg1, WCoord const& arg2)
   return 1;
 }
 
-undefined4 UnloadBlockMaterial::coverNeighbor(int, SolidBlockMaterial*, int, DirectionType)
+// ---- coverNeighbor @ 0x006c08dc ----
+undefined4 UnloadBlockMaterial::coverNeighbor(int arg1, SolidBlockMaterial *arg2, int arg3, DirectionType arg4)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 // ---- newObject @ 006c50a8 ----

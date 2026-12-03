@@ -29,6 +29,20 @@ void physx::Sc::Interaction::removeFromDirtyList()
 {
 }
 
-void physx::Sc::Interaction::setClean(bool)
+// ---- setClean @ 0x012921c0 ----
+// 原库: +0x15 的 8 号位是脏标记; 参数为真时先摘出脏表再清位, 最后 +0x16 归 0.
+void physx::Sc::Interaction::setClean(bool unlist)
 {
+  unsigned char* base = reinterpret_cast<unsigned char*>(this);
+  unsigned char flags = *reinterpret_cast<unsigned char*>(base + 0x15);
+  if ((flags & 8u) != 0u)
+  {
+    if (unlist)
+    {
+      removeFromDirtyList();
+    }
+    *reinterpret_cast<unsigned char*>(base + 0x15) = static_cast<unsigned char>(flags & 0xf7u);
+  }
+  *reinterpret_cast<unsigned char*>(base + 0x16) = 0u;
 }
+

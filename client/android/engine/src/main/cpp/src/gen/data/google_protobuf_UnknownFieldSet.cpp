@@ -25,6 +25,7 @@ google::protobuf::UnknownFieldSet::UnknownFieldSet()
 
 // ---- ~UnknownFieldSet @ 0x016690fa (34 字节)
 // 原库体: Clear(); 若 fields_ != 0: 释放其内部数组 (vector 析构), 再 delete fields_.
+// ---- ~UnknownFieldSet @ 0x016690fa
 google::protobuf::UnknownFieldSet::~UnknownFieldSet()
 {
   Clear();
@@ -36,6 +37,7 @@ google::protobuf::UnknownFieldSet::~UnknownFieldSet()
 
 // ---- Clear @ 0x0164c638 (14 字节)
 // 原库体: if (*this != 0) ClearFallback();
+// ---- Clear @ 0x0164c638
 void google::protobuf::UnknownFieldSet::Clear()
 {
   if (fields_ != 0)
@@ -46,6 +48,7 @@ void google::protobuf::UnknownFieldSet::Clear()
 
 // ---- ClearFallback @ 0x016690d6 (36 字节)
 // 原库体: 逐个 UnknownField::Delete, 然后把 vector 的 end 拉回 begin.
+// ---- ClearFallback @ 0x016690d6
 void google::protobuf::UnknownFieldSet::ClearFallback()
 {
   std::vector<UnknownField> *fields = fields_;
@@ -58,6 +61,7 @@ void google::protobuf::UnknownFieldSet::ClearFallback()
 
 // ---- empty @ 0x0164c82e (24 字节)
 // 原库体: fields_ == 0 或 begin == end.
+// ---- empty @ 0x0164c82e
 bool google::protobuf::UnknownFieldSet::empty() const
 {
   if (fields_ == 0)
@@ -69,6 +73,7 @@ bool google::protobuf::UnknownFieldSet::empty() const
 
 // ---- field_count @ 0x016697cc (18 字节)
 // 原库体: fields_ ? (end - begin) >> 4 : 0.
+// ---- field_count @ 0x016697cc
 int google::protobuf::UnknownFieldSet::field_count() const
 {
   if (fields_ == 0)
@@ -80,6 +85,7 @@ int google::protobuf::UnknownFieldSet::field_count() const
 
 // ---- SpaceUsed @ 0x0166904e (10 字节)
 // 原库体: SpaceUsedExcludingSelf() + 4;  (4 = sizeof(*this))
+// ---- SpaceUsed @ 0x0166904e
 int google::protobuf::UnknownFieldSet::SpaceUsed() const
 {
   return SpaceUsedExcludingSelf() + 4;
@@ -89,6 +95,7 @@ int google::protobuf::UnknownFieldSet::SpaceUsed() const
 // 原库体: size = 0x0c (vector 自身) + 元素数 * 0x10;
 //         逐元素: type==3 时 size += 4 + StringSpaceUsedExcludingSelf(*str);
 //                 type==4 时 size += group->SpaceUsed().
+// ---- SpaceUsedExcludingSelf @ 0x01669058
 int google::protobuf::UnknownFieldSet::SpaceUsedExcludingSelf() const
 {
   if (fields_ == 0)
@@ -114,6 +121,7 @@ int google::protobuf::UnknownFieldSet::SpaceUsedExcludingSelf() const
 
 // ---- ClearAndFreeMemory @ 0x0166911c (42 字节)
 // 原库体: if (*this != 0) { Clear(); 释放并 delete fields_; *this = 0; }
+// ---- ClearAndFreeMemory @ 0x0166911c
 void google::protobuf::UnknownFieldSet::ClearAndFreeMemory()
 {
   if (fields_ != 0)

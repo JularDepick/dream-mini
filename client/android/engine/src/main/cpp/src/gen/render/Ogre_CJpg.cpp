@@ -102,6 +102,7 @@ inline int jpegAbort(struct jpeg_decompress_struct* cinfo, int code)
 
 // ---- bgr_flip_rgb @ 00e739e8 ----
 // 按 (bpp + (bpp>>31>>29)) >> 3 取像素步长, 交换第 0 与第 2 字节.
+// ---- bgr_flip_rgb_2 @ 0x00e739e8
 void CJpg::bgr_flip_rgb(unsigned char* data, int size, int bpp)
 {
   if (size <= 0) {
@@ -121,6 +122,7 @@ void CJpg::bgr_flip_rgb(unsigned char* data, int size, int bpp)
 
 // ---- read_file_to_mem @ 00e73a0c ----
 // fopen/fseek(END)/ftell, 超过 0x1400000 (20MB) 拒绝; 成功返回 0 并回填缓冲与长度.
+// ---- read_file_to_mem_2 @ 0x00e73a0c
 int CJpg::read_file_to_mem(char const* filename, unsigned char** out, int* outSize)
 {
   std::FILE* fp = std::fopen(filename, "rb");
@@ -144,6 +146,7 @@ int CJpg::read_file_to_mem(char const* filename, unsigned char** out, int* outSi
 
 // ---- jpgmem_to_rgb @ 00e73a70 ----
 // JPEG 内存解码为 RGB(3 通道), 自底向上回填行(垂直翻转).
+// ---- jpgmem_to_rgb_2 @ 0x00e73a70
 int CJpg::jpgmem_to_rgb(unsigned char* data, int size, unsigned char** out,
                         int* outSize, int* w, int* h, int* bpp)
 {
@@ -184,6 +187,7 @@ int CJpg::jpgmem_to_rgb(unsigned char* data, int size, unsigned char** out,
 
 // ---- jpgmem_to_rgba @ 00e73b98 ----
 // JPEG 内存解码为 RGBA: 通道数 +1, 缓冲预填 0xff 作 alpha, 逐像素拷贝分量; 行序自底向上.
+// ---- jpgmem_to_rgba_2 @ 0x00e73b98
 int CJpg::jpgmem_to_rgba(unsigned char const* data, int size, unsigned char** out,
                          int* outSize, int* w, int* h, int* bpp)
 {

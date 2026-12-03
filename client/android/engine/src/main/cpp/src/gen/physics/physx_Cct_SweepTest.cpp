@@ -14,8 +14,9 @@ physx::Cct::SweepTest::~SweepTest()
 {
 }
 
-void physx::Cct::SweepTest::doSweepTest(physx::Cct::InternalCBData_FindTouchedGeom const*, physx::Cct::InternalCBData_OnHit*, physx::Cct::UserObstacles const&, physx::Cct::SweptVolume&, physx::PxVec3 const&, physx::PxVec3 const&, unsigned int, unsigned int*, float, physx::PxControllerFilters const&, physx::Cct::SweepPass, physx::PxRigidActor const*&, physx::PxShape const*&, unsigned long long)
+int physx::Cct::SweepTest::doSweepTest(physx::Cct::InternalCBData_FindTouchedGeom const*, physx::Cct::InternalCBData_OnHit*, physx::Cct::UserObstacles const&, physx::Cct::SweptVolume&, physx::PxVec3 const&, physx::PxVec3 const&, unsigned int, unsigned int*, float, physx::PxControllerFilters const&, physx::Cct::SweepPass, physx::PxRigidActor const*&, physx::PxShape const*&, unsigned long long)
 {
+  return 0;
 }
 
 void physx::Cct::SweepTest::findTouchedObstacles(physx::Cct::UserObstacles const&, physx::PxExtendedBounds3 const&)

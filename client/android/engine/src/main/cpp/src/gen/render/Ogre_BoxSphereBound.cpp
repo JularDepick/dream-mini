@@ -14,6 +14,7 @@
 //     用 (变换点 - 新 center) 逐轴取最大, 即旋转后的半长;
 // 三, radius 乘上矩阵的最大行长 sqrt(max(行0², 行1², 行2²)), 行长取 m[0..2]/m[4..6]/m[8..10].
 // 0x00e53954 处 r0 存进 r7 当返回缓冲, r1=this, r2=矩阵, 故按值返回.
+// ---- transformBy_2 @ 0x00e53954
 Ogre::BoxSphereBound Ogre::BoxSphereBound::transformBy(Ogre::Matrix4 const& m) const
 {
   const float* const t = reinterpret_cast<float const*>(&m);

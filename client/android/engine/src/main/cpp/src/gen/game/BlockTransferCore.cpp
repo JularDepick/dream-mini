@@ -94,8 +94,9 @@ undefined4 BlockTransferCore::getGeomMtl(BaseSection*, WCoord const&)
   return (undefined4)0;
 }
 
-void BlockTransferCore::findNeighborBlock(World*, int, WCoord const&)
+undefined4 BlockTransferCore::findNeighborBlock(World*, int, WCoord const&)
 {
+  return (undefined4)0;
 }
 
 undefined4 BlockTransferCore::newObject()

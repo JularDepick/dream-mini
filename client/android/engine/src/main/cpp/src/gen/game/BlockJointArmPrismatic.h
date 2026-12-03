@@ -35,7 +35,7 @@ public:
   virtual void getProtoBlockGeomID(int*, int*);  // vt[81]
   // ---- non-virtual member functions ----
   int getBlockGeomIdEx(int*, int*, int, int);  // 0x00dc2984
-  void getContainerWithSectionPos(BaseSection*, WCoord const&);  // 0x00dc29fc
+  undefined4 * getContainerWithSectionPos(BaseSection*, WCoord const&);  // 0x00dc29fc, 返回槽在 r0
   int getIndirectlyPower(World*, WCoord const&, int, bool);  // 0x00dc2f64
   undefined4 newObject();  // 0x006c4864
   void onNotifyVehicleWorld(VehicleWorld*, WCoord const&, int);  // 0x00dc323c

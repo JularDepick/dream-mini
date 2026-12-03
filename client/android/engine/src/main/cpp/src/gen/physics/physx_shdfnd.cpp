@@ -37,13 +37,14 @@ bool physx::shdfnd::TlsSetValue(unsigned int, unsigned int)
 // ---- atomicAdd @ 0x016324d8
 // 原库: 尾调 __sync_add_and_fetch_4(p, v) 后直接返回 (push {r3,lr} / blx / pop {r3,pc}),
 //   即 "把 v 加到 *p 并返回新值".
-void physx::shdfnd::atomicAdd(int volatile* p, int v)
+int physx::shdfnd::atomicAdd(int volatile* p, int v)
 {
-  __sync_add_and_fetch(const_cast<int*>(p), v);
+  return __sync_add_and_fetch(const_cast<int*>(p), v);
 }
 
-void physx::shdfnd::atomicCompareExchange(int volatile*, int, int)
+int physx::shdfnd::atomicCompareExchange(int volatile*, int, int)
 {
+  return (int)0;
 }
 
 void physx::shdfnd::atomicCompareExchangePointer(void volatile**, void*, void*)
@@ -52,9 +53,9 @@ void physx::shdfnd::atomicCompareExchangePointer(void volatile**, void*, void*)
 
 // ---- atomicDecrement @ 0x016324c8
 // 原库: mov r1,#1; blx __sync_sub_and_fetch_4 —— 把 *p 减一并返回新值.
-void physx::shdfnd::atomicDecrement(int volatile* p)
+int physx::shdfnd::atomicDecrement(int volatile* p)
 {
-  __sync_sub_and_fetch(const_cast<int*>(p), 1);
+  return __sync_sub_and_fetch(const_cast<int*>(p), 1);
 }
 
 void physx::shdfnd::atomicExchange(int volatile*, int)

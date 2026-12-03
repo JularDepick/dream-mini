@@ -134,6 +134,7 @@ void ObjectMotion::OnChildUpdate(Ogre::ObjectMotion*, float, Ogre::Entity*)
 
 // ---- GetLifeCtrl @ 0x00ec799c: 返回 +0x08 指针槽的真实指针 ----
 // 原库 32 位返回槽内 4 字节; 宿主侧表优先, 未命中时把槽值零扩展(与差分夹具同形)。
+// ---- GetLifeCtrl_2 @ 0x00ec799c
 Ogre::MotionObjLife* ObjectMotion::GetLifeCtrl()
 
 {

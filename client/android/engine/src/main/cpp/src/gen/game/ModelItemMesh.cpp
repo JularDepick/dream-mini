@@ -3,6 +3,7 @@
 #include "gen/game/ModelItemMesh.h"
 #include "gen/render/Ogre_ColourValue.h"
 #include "gen/render/Ogre_Entity.h"
+#include "gen/render/Ogre_Model.h"
 #include "gen/th_abi.h"
 
 ModelItemMesh::ModelItemMesh()
@@ -41,12 +42,36 @@ void ModelItemMesh::playMotion(char const*, bool, int, float)
 {
 }
 
-void ModelItemMesh::playAnim(int)
+// ---- playAnim @ 00b04190 ----
+void ModelItemMesh::playAnim(int arg1)
 {
+  // 原库优先用 +0x140 的实体播放动画; 否则回落到 +0x13c 的模型, 且模型确有该段动画才播.
+  if (*thAt<0x140, uintptr_t>(this) == 0) {
+    Ogre::Model *model = reinterpret_cast<Ogre::Model *>(*thAt<0x13c, uintptr_t>(this));
+    if (model != 0 && model->hasAnim(arg1) != 0) {
+      model->playAnim(arg1, 1.0f, 1.0f, -1);
+    }
+  } else {
+    Ogre::Entity *entity = reinterpret_cast<Ogre::Entity *>(*thAt<0x140, uintptr_t>(this));
+    entity->playAnim(arg1, -1);
+  }
+  return;
 }
 
-void ModelItemMesh::stopAnim(int)
+// ---- stopAnim @ 00b041d8 ----
+void ModelItemMesh::stopAnim(int arg1)
 {
+  // 原库与 playAnim 同一套回落: 实体优先, 否则模型里确有该段动画才停.
+  if (*thAt<0x140, uintptr_t>(this) == 0) {
+    Ogre::Model *model = reinterpret_cast<Ogre::Model *>(*thAt<0x13c, uintptr_t>(this));
+    if (model != 0 && model->hasAnim(arg1) != 0) {
+      model->stopAnim(arg1);
+    }
+  } else {
+    Ogre::Entity *entity = reinterpret_cast<Ogre::Entity *>(*thAt<0x140, uintptr_t>(this));
+    entity->stopAnim();
+  }
+  return;
 }
 
 undefined4 ModelItemMesh::hasAnimPlaying(int)

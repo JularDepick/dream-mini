@@ -40,8 +40,9 @@ int CKeywordFilter::enc_get_utf8_size(char const*)
   return (int)0;
 }
 
-void CKeywordFilter::enc_utf8_to_unicode_one(char const*, unsigned short*)
+undefined4 CKeywordFilter::enc_utf8_to_unicode_one(char const*, unsigned short*)
 {
+  return (undefined4)0;
 }
 
 undefined4 CKeywordFilter::isFilter(char*, bool)

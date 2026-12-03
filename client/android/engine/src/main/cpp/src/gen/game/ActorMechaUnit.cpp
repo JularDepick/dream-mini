@@ -86,8 +86,9 @@ void ActorMechaUnit::addCollisionDetect(CollisionDetect&, CollideAABB const&)
 {
 }
 
-void ActorMechaUnit::calBlockRecursive(World*, WCoord const&, Block*, BlockLight const*, _cg_tmpl_std_set_WCoord_std_less_WCoord_std_allocator_WCoord)
+undefined4 ActorMechaUnit::calBlockRecursive(World*, WCoord const&, Block*, BlockLight const*, _cg_tmpl_std_set_WCoord_std_less_WCoord_std_allocator_WCoord)
 {
+  return (undefined4)0;
 }
 
 void ActorMechaUnit::calBlockRecursive(World*, WCoord const&, WCoord const&, MECHA_MOVE_T)
@@ -113,8 +114,9 @@ bool ActorMechaUnit::continueMove()
   return (bool)0;
 }
 
-void ActorMechaUnit::createFromStartBlock(World*, WCoord const&, WCoord const&, MECHA_MOVE_T)
+float ActorMechaUnit::createFromStartBlock(World*, WCoord const&, WCoord const&, MECHA_MOVE_T)
 {
+  return 0.0f;
 }
 
 void ActorMechaUnit::createMesh(WCoord const&, WCoord const&, WCoord const&)

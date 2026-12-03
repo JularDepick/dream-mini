@@ -30,7 +30,7 @@ int BaseSettingManager::getCurEnableTeams(bool)
 }
 
 // ---- getCustomFuncState @ 0x0079ecac ----
-void BaseSettingManager::getCustomFuncState(int arg1, int arg2)
+undefined4 BaseSettingManager::getCustomFuncState(int arg1, int arg2)
 {
   uint32_t idx = (uint32_t)arg2;
   PlayerSetter *setter;
@@ -41,7 +41,7 @@ void BaseSettingManager::getCustomFuncState(int arg1, int arg2)
     setter = (PlayerSetter *)(uintptr_t)f0004_u32;
   }
   setter->getCustomFuncState(0);
-  return;
+  return (undefined4)0;
 }
 
 undefined4 BaseSettingManager::getEnabledTeamIdByIndex(int)
@@ -49,8 +49,9 @@ undefined4 BaseSettingManager::getEnabledTeamIdByIndex(int)
   return (undefined4)0;
 }
 
-void BaseSettingManager::getEnabledTeamsNum()
+undefined4 BaseSettingManager::getEnabledTeamsNum()
 {
+  return (undefined4)0;
 }
 
 char BaseSettingManager::getIndexByTeamId(int)
@@ -91,18 +92,18 @@ bool BaseSettingManager::getNeedShowSelTeamFrame()
 }
 
 // ---- getPermitStatesValue @ 0x0079ed18 ----
-void BaseSettingManager::getPermitStatesValue(int arg1)
+undefined4 BaseSettingManager::getPermitStatesValue(int arg1)
 {
   uint32_t idx = (uint32_t)arg1;
   if (idx < 7) {
     PlayerSetter *setter = (PlayerSetter *)((char *)this + idx * 0x70 + 8);
     if (setter->getCustomFuncState(2)) {
-      return;
+      return (undefined4)0;
     }
-    return;
+    return (undefined4)0;
   }
   (void)(*(uint32_t *)((char *)this + 4));
-  return;
+  return (undefined4)0;
 }
 
 // ---- getPlayerAttrState @ 0079f9c0
@@ -111,12 +112,30 @@ bool BaseSettingManager::getPlayerAttrState(int arg1)
   return (((*(unsigned int *)((char *)(const void *)this + 0x448)) & arg1) != 0);
 }
 
-void BaseSettingManager::getPlayerBaseAttr(PRIME_ATTR_TYPE, int)
+// ---- getPlayerBaseAttr @ 0x0079e4fc ----
+float BaseSettingManager::getPlayerBaseAttr(PRIME_ATTR_TYPE type, int team)
 {
+  if ((unsigned int)team < 7) {
+    PlayerSetter *setter = reinterpret_cast<PlayerSetter *>((char *)this + team * 0x70 + 8);
+    if (setter->getCustomFuncState(4)) {
+      setter->getBaseAttr(type);
+      return 0.0f;
+    }
+  }
+  reinterpret_cast<PlayerSetter *>((uintptr_t)f0004_u32)->getBaseAttr(type);
 }
 
-void BaseSettingManager::getPlayerBaseItem(int, int)
+// ---- getPlayerBaseItem @ 0x007a2d8c ----
+undefined4 BaseSettingManager::getPlayerBaseItem(int item, int team)
 {
+  if ((unsigned int)team < 7) {
+    PlayerSetter *setter = reinterpret_cast<PlayerSetter *>((char *)this + team * 0x70 + 8);
+    if (setter->getCustomFuncState(8)) {
+      setter->getBaseItem(item);
+      return (undefined4)0;
+    }
+  }
+  reinterpret_cast<PlayerSetter *>((uintptr_t)f0004_u32)->getBaseItem(item);
 }
 
 undefined4 BaseSettingManager::getPlayerBaseModelData(int, bool)
@@ -124,12 +143,14 @@ undefined4 BaseSettingManager::getPlayerBaseModelData(int, bool)
   return (undefined4)0;
 }
 
-void BaseSettingManager::getPlayerBaseModelID(int)
+undefined4 BaseSettingManager::getPlayerBaseModelID(int)
 {
+  return (undefined4)0;
 }
 
-void BaseSettingManager::getPlayerBaseModelScale(int)
+undefined4 BaseSettingManager::getPlayerBaseModelScale(int)
 {
+  return (undefined4)0;
 }
 
 uint BaseSettingManager::getPlayerPermit(int, int)
@@ -204,8 +225,10 @@ void BaseSettingManager::setLevelExp(int arg1, int arg2)
   return;
 }
 
-void BaseSettingManager::setLevelModelAttr(LEVEL_MODE_ATTR_TYPE, int)
+// ---- setLevelModelAttr @ 0x0079f978 ----
+void BaseSettingManager::setLevelModelAttr(LEVEL_MODE_ATTR_TYPE attr, int value)
 {
+  *reinterpret_cast<uint32_t *>((char *)this + ((int)attr + 0xc6) * 4) = (uint32_t)value;
 }
 
 void BaseSettingManager::setMapIntro(int, bool, char const*, bool, int)
@@ -258,16 +281,30 @@ void BaseSettingManager::setTeamAssignMode(int arg1)
   return;
 }
 
-void BaseSettingManager::setTeamEnable(int, bool)
+// ---- setTeamEnable @ 0x0079ed94 ----
+void BaseSettingManager::setTeamEnable(int team, bool enable)
 {
+  if ((unsigned int)team < 7) {
+    *(unsigned char *)((char *)this + team * 0x70 + 0x68) = (unsigned char)enable;
+  }
+  else {
+    /* 越界支路在原库只写日志, 本树无日志实现. */
+  }
 }
 
 void BaseSettingManager::setTeamName(char const*, int)
 {
 }
 
-void BaseSettingManager::setTeamPlayerNum(int, int)
+// ---- setTeamPlayerNum @ 0x0079ec74 ----
+void BaseSettingManager::setTeamPlayerNum(int num, int team)
 {
+  if ((unsigned int)team < 7) {
+    *(uint32_t *)((char *)this + team * 0x70 + 0x6c) = (uint32_t)num;
+  }
+  else {
+    /* 越界支路在原库只写日志, 本树无日志实现. */
+  }
 }
 
 void BaseSettingManager::swapMapIntro(int, int)

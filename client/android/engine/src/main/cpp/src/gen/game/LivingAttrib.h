@@ -63,32 +63,32 @@ public:
   void execBuff(ActorBuff*, int);  // 0x00cc7664
   void execSpecialEffect(BuffAttrType);  // 0x00cc5b00
   void execStatusEffect(ActorBuff*);  // 0x00cc4f3c
-  void getActorAttValueWithStatus(int, float);  // 0x00cc444c
+  float getActorAttValueWithStatus(int, float);  // 0x00cc444c, 返回槽在 r0
   int getArmorBaseLua(int);  // 0x00cc1af8
   void getArmorPoint(ATTACK_TYPE);  // 0x00cc1b28
   void getArmorPointLua(int);  // 0x00cc1d18
-  void getAromrPointWithStatus(ATTACK_TYPE, float);  // 0x00cc4c04
+  float getAromrPointWithStatus(ATTACK_TYPE, float);  // 0x00cc4c04, 返回槽在 r0
   undefined4 getAttackAndDefenseBase(int, bool);  // 0x00cc1db0
   int getAttackBaseLua(int);  // 0x00cc1910
   undefined4 getAttackPoint(ATTACK_TYPE);  // 0x00cc1940
-  void getAttackPointWithStatus(ATTACK_TYPE, float);  // 0x00cc4bc4
+  float getAttackPointWithStatus(ATTACK_TYPE, float);  // 0x00cc4bc4, 返回槽在 r0
   int getBuffIndex(int);  // 0x00cc12c0
   undefined4 * getBuffInfo(int);  // 0x00cc1f1c
   int getBuffNum();  // 0x00cc130c
   int getBuffNumById(int);  // 0x00cc132c
-  void getDigProbEnchant();  // 0x00cc1630
+  int getDigProbEnchant();  // 0x00cc1630, 返回槽在 r0
   int getEffectType(EffectInfo const&, BuffEffectDef const*);  // 0x00cc21b8
-  void getEnchantArmorPoint(ATTACK_TYPE);  // 0x00cc1684
+  float getEnchantArmorPoint(ATTACK_TYPE);  // 0x00cc1684, 返回槽在 r0
   void getEnchantAttackPercent(ATTACK_TYPE);  // 0x00cc1668
-  void getEnchantAttackPoint(ATTACK_TYPE, ATTACK_TARGET_TYPE);  // 0x00cc1650
+  undefined4 getEnchantAttackPoint(ATTACK_TYPE, ATTACK_TARGET_TYPE);  // 0x00cc1650, 返回槽在 r0
   int getEquipEnchant(EQUIP_SLOT_TYPE, ENCHANT_TYPE, ATTACK_TYPE, ATTACK_TARGET_TYPE);  // 0x00cc16c8
-  void getEquipEnchantValue(EQUIP_SLOT_TYPE, ENCHANT_TYPE, ATTACK_TYPE, ATTACK_TARGET_TYPE, float*);  // 0x00cc159c
-  void getFireAspect(int&);  // 0x00cc1d84
-  void getHurtPointWithStatus(ATTACK_TYPE, float, ClientActor*);  // 0x00cc575c
+  float getEquipEnchantValue(EQUIP_SLOT_TYPE, ENCHANT_TYPE, ATTACK_TYPE, ATTACK_TARGET_TYPE, float*);  // 0x00cc159c, 返回槽在 r0
+  int getFireAspect(int&);  // 0x00cc1d84, 返回槽在 r0
+  float getHurtPointWithStatus(ATTACK_TYPE, float, ClientActor*);  // 0x00cc575c, 返回槽在 r0
   undefined4 getKnockUp(ATTACK_TYPE, ATTACK_TARGET_TYPE);  // 0x00cc4b18
-  void getKnockbackResistance();  // 0x00cc4b60
+  float getKnockbackResistance();  // 0x00cc4b60, 返回槽在 r0
   undefined4 getModAttrib(int);  // 0x00cc18a4
-  void getRandomAttValueWithStatus(int);  // 0x00cc5a08
+  float getRandomAttValueWithStatus(int);  // 0x00cc5a08, 返回槽在 r0
   void getStatusAddAttInfo(int, _cg_tmpl_std_vector_StatusAttInfo_std_allocator_StatusAttInfo);  // 0x00cc4200
   undefined4 hasBuff(int, int);  // 0x00cc1278
   undefined4 hasBuffByNature(int);  // 0x00cc1dcc

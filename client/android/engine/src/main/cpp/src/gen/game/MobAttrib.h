@@ -28,7 +28,7 @@ public:
   virtual undefined4 getMoveBaseSpeed(int);  // vt[27]
   virtual void setMoveBaseSpeed(float, int);  // vt[28]
   // ---- non-virtual member functions ----
-  void defSpeed2MoveSpeed(int);  // 0x00cc2494
+  float defSpeed2MoveSpeed(int);  // 0x00cc2494, 返回槽在 r0
   void dropBagsItems();  // 0x00cc2560
   void dropItem(bool);  // 0x00cc26d8
   void dropOneEquipItem(EQUIP_SLOT_TYPE);  // 0x00cc24cc

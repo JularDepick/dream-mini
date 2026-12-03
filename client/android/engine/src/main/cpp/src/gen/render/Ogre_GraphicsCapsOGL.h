@@ -23,11 +23,11 @@ public:
   undefined4 HasBufferCopy();  // 0x00f85a80
   undefined4 HasCircularBuffer();  // 0x00f857a0
   void HasClipDistance();  // 0x00f85920
-  void HasComputeShader();  // 0x00f85a08
+  int HasComputeShader();  // 0x00f85a08
   void HasDepthClamp();  // 0x00f85938
   bool HasExtension(char const*);  // 0x00f86330
   bool HasExtension(gl::OGLExtensionsEnum);  // 0x00f85808
-  void HasFenceSync();  // 0x00f857a4
+  int HasFenceSync();  // 0x00f857a4
   int HasGeometryShader();  // 0x00f859b8
   undefined4 HasInstancedDraw();  // 0x00f858b8
   int HasMapbufferRange();  // 0x00f85a4c
@@ -40,7 +40,7 @@ public:
   uint IsGfxLevelES(gl::GfxDeviceLevelGL);  // 0x00f853a8
   bool IsGfxLevelES2();  // 0x00f85448
   uint IsGfxLevelES3();  // 0x00f85454
-  void IsOpenGLES2OnlyGPU(gl::GfxDeviceLevelGL, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00f85498
+  int IsOpenGLES2OnlyGPU(gl::GfxDeviceLevelGL, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00f85498
   undefined4 getExtension();  // 0x00f85444
   undefined4 getGLLevel();  // 0x00f853f0
   void getRenderer();  // 0x00f85424

@@ -256,8 +256,11 @@ undefined4 CustomModelMgr::getCustomModel(int, _cg_tmpl_std_basic_string_char_st
   return (undefined4)0;
 }
 
-void CustomModelMgr::getCustomModelByIndex(int, int)
+// ---- getCustomModelByIndex @ 0072ee70 ----
+void CustomModelMgr::getCustomModelByIndex(int arg1, int arg2)
 {
+  getCustomModel(arg1, arg2);
+    return;
 }
 
 int CustomModelMgr::getCustomModelNum(int)
@@ -289,8 +292,9 @@ bool CustomModelMgr::hasAvatarModel(_cg_tmpl_std_basic_string_char_std_char_trai
   return (bool)0;
 }
 
-void CustomModelMgr::hasCustomModel(unsigned long, unsigned long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int)
+undefined4 CustomModelMgr::hasCustomModel(unsigned long, unsigned long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int)
 {
+  return (undefined4)0;
 }
 
 bool CustomModelMgr::isBlockCM(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
@@ -381,8 +385,9 @@ void CustomModelMgr::loadResCustomModel(bool, ResourceDefineType, int, int)
 {
 }
 
-void CustomModelMgr::moveActorModelRes(int, CustomActorModelData*, ResourceFolderSetInfo*)
+undefined4 CustomModelMgr::moveActorModelRes(int, CustomActorModelData*, ResourceFolderSetInfo*)
 {
+  return (undefined4)0;
 }
 
 void CustomModelMgr::moveCustomItemClass(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
@@ -406,8 +411,9 @@ void CustomModelMgr::preLoadMapCustomModelData(long long, int, _cg_tmpl_std_basi
 {
 }
 
-void CustomModelMgr::reEncryptCustomActor(long long, int, int)
+undefined4 CustomModelMgr::reEncryptCustomActor(long long, int, int)
 {
+  return (undefined4)0;
 }
 
 void CustomModelMgr::reEncryptCustomModelData(long long, int, int, int)
@@ -419,8 +425,9 @@ undefined4 CustomModelMgr::reEncryptDownloadModLibRes(long long, int, int)
   return (undefined4)0;
 }
 
-void CustomModelMgr::reEncryptDownloadModelRes(long long, int, int)
+undefined4 CustomModelMgr::reEncryptDownloadModelRes(long long, int, int)
 {
+  return (undefined4)0;
 }
 
 void CustomModelMgr::removeActorModelByMod(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, GameMod*)

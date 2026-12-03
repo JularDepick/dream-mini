@@ -91,11 +91,13 @@ void cv::FileStorage::getDefaultObjectName(_cg_tmpl_std_basic_string_char_std_ch
 {
 }
 
+// ---- releaseAndGetString @ 0x017a8dc0
 int * cv::FileStorage::releaseAndGetString()
 {
   return 0;
 }
 
+// ---- root @ 0x017a5470
 int * cv::FileStorage::root(int)
 {
   return 0;

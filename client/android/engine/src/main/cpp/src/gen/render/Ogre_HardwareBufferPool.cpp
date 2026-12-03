@@ -18,6 +18,7 @@ Ogre::HardwareBufferPool::~HardwareBufferPool()
 {
 }
 
+// ---- allocBuffer @ 0x01036fa8
 Ogre::HardwareBuffer* Ogre::HardwareBufferPool::allocBuffer(unsigned int)
 {
   return 0;

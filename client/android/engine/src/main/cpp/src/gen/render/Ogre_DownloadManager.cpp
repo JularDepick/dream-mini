@@ -62,6 +62,7 @@ void Ogre::DownloadManager::RequestAsyLoadByRealPath(_cg_tmpl_std_basic_string_c
 
 // ---- SetQuitLoading @ 0x00ebeb98 ----
 // 原库写 +0x33c 字节; 非 0 时对 +0x58 与 +0x1c0 两个 Downloader 子对象调 AbortDownload.
+// ---- SetQuitLoading_2 @ 0x00ebeb98
 void Ogre::DownloadManager::SetQuitLoading(bool quit)
 {
   this->f033c_u8 = static_cast<unsigned char>(quit ? 1 : 0);
@@ -108,6 +109,7 @@ void Ogre::DownloadManager::pushLoadLast(_cg_ns_Ogre_DownloadManager_LoadRequest
 
 // ---- setDownloadOrder @ 0x00ebf7d4
 // 原库 8 字节体: 池字 0x0000033d + strb r1,[r0,#0x33d].
+// ---- setDownloadOrder_2 @ 0x00ebf7d4
 void Ogre::DownloadManager::setDownloadOrder(bool order)
 {
   mDownloadOrder = order ? 1 : 0;
@@ -115,6 +117,7 @@ void Ogre::DownloadManager::setDownloadOrder(bool order)
 
 // ---- setDownloadStop @ 0x00ebf7e0
 // 原库 8 字节体: 池字 0x0000033e + strb r1,[r0,#0x33e].
+// ---- setDownloadStop_2 @ 0x00ebf7e0
 void Ogre::DownloadManager::setDownloadStop(bool stop)
 {
   mDownloadStop = stop ? 1 : 0;
@@ -124,8 +127,9 @@ void Ogre::DownloadManager::setRequestFront(_cg_tmpl_std_basic_string_char_std_c
 {
 }
 
-void Ogre::DownloadManager::startAntLoad(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, unsigned short, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, unsigned char, int)
+int Ogre::DownloadManager::startAntLoad(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, unsigned short, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, unsigned char, int)
 {
+  return 0;
 }
 
 void Ogre::DownloadManager::statisticsLoadedState(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int)

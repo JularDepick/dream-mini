@@ -11,13 +11,13 @@ namespace TextFormat {
 namespace Parser {
 namespace ParserImpl {
 int Consume(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01666eb8
-void ConsumeDouble(double*);  // 0x01666688
+int ConsumeDouble(double*);  // 0x01666688, 返回槽在 r0
 undefined4 ConsumeField(google::protobuf::Message*);  // 0x016681cc
 void ConsumeFieldMessage(google::protobuf::Message*, google::protobuf::Reflection const*, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x016680dc
 void ConsumeFieldValue(google::protobuf::Message*, google::protobuf::Reflection const*, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x01666938
-void ConsumeIdentifier(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x01665f5c
-void ConsumeMessage(google::protobuf::Message*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x01668be0
-void ConsumeSignedInteger(long long*, unsigned long long);  // 0x016667e8
+undefined4 ConsumeIdentifier(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x01665f5c, 返回槽在 r0
+undefined4 ConsumeMessage(google::protobuf::Message*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x01668be0, 返回槽在 r0
+undefined4 ConsumeSignedInteger(long long*, unsigned long long);  // 0x016667e8, 返回槽在 r0
 int ConsumeUnsignedDecimalInteger(unsigned long long*, unsigned long long);  // 0x0166602c
 int ConsumeUnsignedInteger(unsigned long long*, unsigned long long);  // 0x01665fbc
 void ReportError(int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01665d98

@@ -51,9 +51,10 @@ void WindowsMaterial::onNotify(World*, WCoord const&, int)
 {
 }
 
-uint WindowsMaterial::canPutOntoPos(WorldProxy*, WCoord const&)
+// ---- canPutOntoPos @ 0x006f5188 ----
+uint WindowsMaterial::canPutOntoPos(WorldProxy *arg1, WCoord const& arg2)
 {
-  return (uint)0;
+  return BlockMaterial::canPutOntoPos(arg1, arg2);
 }
 
 undefined4 WindowsMaterial::convertDataByRotate(int, int)

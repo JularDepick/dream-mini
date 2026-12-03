@@ -38,6 +38,7 @@ void cv::SparseMat::erase(int const*, unsigned int*)
 {
 }
 
+// ---- newNode @ 0x016a95f8
 undefined4 * cv::SparseMat::newNode(int const*, unsigned int)
 {
   return 0;

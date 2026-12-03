@@ -83,6 +83,7 @@ void PostEffectMgr::onRestoreDevice()
 // 原库从 +0x20 取当前输入渲染纹理, 遍历 +0x14..+0x18 的效果表:
 // 效果非空且 isActive 为真时先 blit(输入纹理, 本管理器), 再把输入纹理换成该效果的输出.
 // 效果被删除时输入纹理保留上一次的值(原库也不做空指针检查).
+// ---- doSceneRender_2 @ 0x00e526c8
 void PostEffectMgr::doSceneRender()
 {
   Ogre::RenderTexture* input = Ogre::RenderSlot::Ptr<Ogre::RenderTexture>(
@@ -124,6 +125,7 @@ void PostEffectMgr::doSceneRender()
 
 // ---- doScaleDPIRender @ 00e52718
 // 原库只换 r0(+0x28 的效果对象), blit 的实参是 (+0x20 的输入纹理, 本管理器).
+// ---- doScaleDPIRender_2 @ 0x00e52718
 void PostEffectMgr::doScaleDPIRender()
 {
   Ogre::PostEffect* effect =
@@ -135,6 +137,7 @@ void PostEffectMgr::doScaleDPIRender()
 
 // ---- getInputTarget @ 00e52728
 // 原库尾调 RenderTexture::getRenderTarget(0x00ef1574), 返回值即本函数返回值.
+// ---- getInputTarget_2 @ 0x00e52728
 Ogre::RenderTarget* PostEffectMgr::getInputTarget()
 {
   Ogre::RenderTexture* input =
@@ -161,11 +164,13 @@ void PostEffectMgr::addPostEffect(Ogre::PostEffect*)
 {
 }
 
+// ---- getMainWinTarget @ 0x00e52734
 undefined4 PostEffectMgr::getMainWinTarget()
 {
   return 0;
 }
 
+// ---- getFullSceneTempRenderTexture @ 0x00e5274c
 undefined4 PostEffectMgr::getFullSceneTempRenderTexture()
 {
   return 0;

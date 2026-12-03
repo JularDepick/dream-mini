@@ -120,8 +120,9 @@ void google::protobuf::DescriptorBuilder::LogUnusedDependency(google::protobuf::
 {
 }
 
-void google::protobuf::DescriptorBuilder::NewPlaceholderFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+undefined4 google::protobuf::DescriptorBuilder::NewPlaceholderFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
+  return (undefined4)0;
 }
 
 void google::protobuf::DescriptorBuilder::RecordPublicDependencies(google::protobuf::FileDescriptor const*)

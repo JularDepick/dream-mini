@@ -36,6 +36,7 @@ Ogre::ScaleDPIMgr::~ScaleDPIMgr()
 
 // ---- getDPIScale @ 0x00e52224 ----
 // 反编译: *param_2 = *(float *)(this + 0x00);
+// ---- getDPIScale_2 @ 0x00e52224
 void Ogre::ScaleDPIMgr::getDPIScale(float& scale)
 {
   scale = f0000_f32;
@@ -69,6 +70,7 @@ undefined1 Ogre::ScaleDPIMgr::isScaleDPIEnable()
 
 // ---- setDPIScale @ 0x00e5220c ----
 // 反编译: 新旧值不等时先置 +0x04 变更标志(fcmpeq 为假), 再写 +0x00.
+// ---- setDPIScale_2 @ 0x00e5220c
 void Ogre::ScaleDPIMgr::setDPIScale(float scale)
 {
   if (!(f0000_f32 == scale)) {
@@ -85,6 +87,7 @@ void Ogre::ScaleDPIMgr::setViewPointSacleEnable(bool a1)
 
 // ---- updateDPIState @ 0x00e52234 ----
 // 反编译: 变更标志置位时, 按缩放是否等于 1.0f 写 +0x06 并回调 processDPIChanged(bool), 末尾清标志.
+// ---- updateDPIState_2 @ 0x00e52234
 void Ogre::ScaleDPIMgr::updateDPIState(Ogre::PostEffectMgr* mgr)
 {
   if (f0004_u8 != 0) {

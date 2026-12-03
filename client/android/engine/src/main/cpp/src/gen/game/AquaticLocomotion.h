@@ -19,7 +19,7 @@ public:
   virtual void collideWithNearbyActors();  // vt[25]
   // ---- non-virtual member functions ----
   undefined4 AccumulateForce(Ogre::Vector3&, Ogre::Vector3 const&);  // 0x00d4e4b0
-  void GetSpeedInWater();  // 0x00d4d9f8
+  float GetSpeedInWater();  // 0x00d4d9f8, 返回槽在 r0
   void SetBehaviorTypeWeight(BehaviorType, float);  // 0x00d4dbec
   void SetSmoothRotation(bool);  // 0x00d4dc2c
   void UpdateRotation();  // 0x00d4da10

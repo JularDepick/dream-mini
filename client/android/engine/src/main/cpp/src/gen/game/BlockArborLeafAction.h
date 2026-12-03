@@ -17,7 +17,7 @@ public:
   virtual void onBlockAdded(World*, WCoord const&);  // vt[2]
   virtual void onBlockRemoved(World*, WCoord const&, int, int);  // vt[3]
   // ---- non-virtual member functions ----
-  void RandomTransformNormal2Special(World*, WCoord const&, int, int, int, int);  // 0x00d92230
+  undefined4 * RandomTransformNormal2Special(World*, WCoord const&, int, int, int, int);  // 0x00d92230, 返回槽在 r0
   void TryTransform(World*, WCoord const&, int, int, int);  // 0x00d9240c
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // guess

@@ -19,7 +19,7 @@ void PrintShortRepeatedField(google::protobuf::Message const&, google::protobuf:
 void PrintToString(google::protobuf::Message const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x01668e40
 void PrintUnknownFields(google::protobuf::UnknownFieldSet const&, google::protobuf::TextFormat::Printer::TextGenerator&);  // 0x01666398
 byte PrintUnknownFields(google::protobuf::UnknownFieldSet const&, google::protobuf::io::ZeroCopyOutputStream*);  // 0x01666634
-void PrintUnknownFieldsToString(google::protobuf::UnknownFieldSet const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x01668f74
+undefined4 PrintUnknownFieldsToString(google::protobuf::UnknownFieldSet const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x01668f74, 返回槽在 r0
 void RegisterFieldValuePrinter(_cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::TextFormat::FieldValuePrinter const*);  // 0x0166630c
 void SetDefaultFieldValuePrinter(google::protobuf::TextFormat::FieldValuePrinter const*);  // 0x01666280
 void SetUseUtf8StringEscaping(bool);  // 0x0166629c

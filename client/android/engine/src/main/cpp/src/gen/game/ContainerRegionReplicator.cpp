@@ -58,8 +58,9 @@ void ContainerRegionReplicator::destoryKnot()
 {
 }
 
-void ContainerRegionReplicator::getKnot()
+WCoord ContainerRegionReplicator::getKnot()
 {
+  return WCoord();
 }
 
 // ---- getState @ 00708f74

@@ -26,7 +26,7 @@ public:
   int genModelTexture(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int*);  // 0x0076efbc
   int getFreeId(int);  // 0x007693a8
   undefined4 getImportHandModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0076f464
-  void getImportModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int*, int);  // 0x0076e544
+  undefined4 getImportModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int*, int);  // 0x0076e544, 返回槽在 r0
   void getModelIcon(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int&, int&, int&, int&, int&, int&, int&);  // 0x0076f1f4
   int * importResModelZip(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0076b60c
   void leaveWorld();  // 0x0076aebc
@@ -42,7 +42,7 @@ public:
   int moveResImportCustomModelToMap(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x007706e0
   void onSwitchAccountSucceed(int);  // 0x0076d198
   void preLoadMapImportCustomModelData(long long, int);  // 0x00769350
-  void reEncryptImportCustomModel(long long, int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00769c5c
+  undefined4 reEncryptImportCustomModel(long long, int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00769c5c, 返回槽在 r0
   bool removeMapImportCustomModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x007697cc
   bool removeResByResourceCenter(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0076944c
   void syncImportModel(int, unsigned int);  // 0x00770340

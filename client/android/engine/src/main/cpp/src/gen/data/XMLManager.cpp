@@ -3,8 +3,25 @@
 #include "gen/data/XMLManager.h"
 #include "gen/render/Ogre_XMLNode.h"
 
+static XMLManager *g_xmlManagerInstance = 0;
+
+// ---- XMLManager @ 0x00f4d700
 XMLManager::XMLManager()
 {
+  // 原镜像全局槽 (转写侧持有零初值副本): 构造时登记本实例.
+  g_xmlManagerInstance = this;
+  *(int *)((char *)this + 0x0c) = (int)(intptr_t)((char *)this + 4);
+  *(int *)((char *)this + 0x10) = (int)(intptr_t)((char *)this + 4);
+  *(uint32_t *)((char *)this + 0x04) = 0;
+  *(uint32_t *)((char *)this + 0x08) = 0;
+  *(uint32_t *)((char *)this + 0x14) = 0;
+  *(uint32_t *)((char *)this + 0x18) = 0;
+  *(uint32_t *)((char *)this + 0x20) = 0;
+  *(uint32_t *)((char *)this + 0x24) = 0;
+  *(uint32_t *)((char *)this + 0x30) = 0;
+  *(int *)((char *)this + 0x28) = (int)(intptr_t)((char *)this + 0x20);
+  *(int *)((char *)this + 0x2c) = (int)(intptr_t)((char *)this + 0x20);
+  return;
 }
 
 XMLManager::~XMLManager()
@@ -78,16 +95,18 @@ undefined4 XMLManager::getTextureHuires(char const*)
   return (undefined4)0;
 }
 
-void XMLManager::loadTextureTile(Ogre::XMLNode, int&, int&, _cg_tmpl_Ogre_TRect_int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+undefined4 XMLManager::loadTextureTile(Ogre::XMLNode, int&, int&, _cg_tmpl_Ogre_TRect_int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
 {
+  return (undefined4)0;
 }
 
 void XMLManager::loadTextureTile(char const*, char const*, _cg_tmpl_Ogre_TRect_int)
 {
 }
 
-void XMLManager::loadTextureTile(char const*, char const*, int&, int&, _cg_tmpl_Ogre_TRect_int)
+undefined4 XMLManager::loadTextureTile(char const*, char const*, int&, int&, _cg_tmpl_Ogre_TRect_int)
 {
+  return (undefined4)0;
 }
 
 int XMLManager::parseLuaFileInXml(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)

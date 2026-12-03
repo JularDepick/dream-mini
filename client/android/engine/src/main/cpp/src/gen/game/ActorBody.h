@@ -69,7 +69,7 @@ public:
   int * getWorldMatrix();  // 0x00cd7100
   undefined4 hasAnimPlaying(int);  // 0x00cd88d8
   undefined4 hasWeaponAnimPlaying(int);  // 0x00cd40ec
-  void hideAvatarPartModel(int);  // 0x00cd839c
+  undefined4 hideAvatarPartModel(int);  // 0x00cd839c, 返回槽在 r0
   void hideSpecailTryShapeAnim();  // 0x00cd3ea8
   void initBluePrint(_cg_ns_Ogre_Model*);  // 0x00cd84a8
   void initCustomActor(ACTOR_MODEL_TYPE, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, float, int);  // 0x00ce0998

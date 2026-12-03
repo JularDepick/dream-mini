@@ -2,6 +2,7 @@
 // class: WorldMeasureDistance
 #include "gen/game/WorldMeasureDistance.h"
 #include "gen/th_abi.h"
+#include "gen/game/_rebuild32.h"
 
 WorldMeasureDistance::WorldMeasureDistance()
 {
@@ -44,9 +45,21 @@ undefined4 WorldMeasureDistance::save(flatbuffers::FlatBufferBuilder&)
   return (undefined4)0;
 }
 
-undefined4 WorldMeasureDistance::load(void const*)
+// ---- load @ 0x0071f2ec ----
+undefined4 WorldMeasureDistance::load(void const *arg1)
 {
-  return (undefined4)0;
+  const char *p = reinterpret_cast<const char *>(arg1);
+  const char *vtable = p - *reinterpret_cast<const int32_t *>(p);
+  const char *common = 0;
+  if (4 < *reinterpret_cast<const uint16_t *>(vtable)) {
+    uint32_t off = reinterpret_cast<const uint16_t *>(vtable)[2];
+    const char *field = p + off;
+    if (off != 0) {
+      common = field + *reinterpret_cast<const int32_t *>(field);
+    }
+  }
+  WorldContainer::loadContainerCommon(reinterpret_cast<FBSave::ContainerCommon const *>(common));
+  return 1;
 }
 
 void WorldMeasureDistance::updateDisplay(float)

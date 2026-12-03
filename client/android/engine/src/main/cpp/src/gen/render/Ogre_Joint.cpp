@@ -102,6 +102,7 @@ void Ogre::Joint::GetBreakForce(float& force, float& torque)
 
 // ---- SetBreakable @ 0x00b1a944 ----
 // 原库: setConstraintFlag(PxConstraintFlag(1), value); 1 是 eBROKEN 位.
+// ---- SetBreakable_2 @ 0x00b1a944
 void Ogre::Joint::SetBreakable(bool value)
 {
 
@@ -114,6 +115,7 @@ void Ogre::Joint::SetBreakable(bool value)
 
 // ---- GetBreakable @ 0x00b1a958 ----
 // 原库: 取 getConstraintFlags() 的低 16 位, 结果 = bits & 1.
+// ---- GetBreakable_2 @ 0x00b1a958
 ushort Ogre::Joint::GetBreakable()
 {
 
@@ -129,6 +131,7 @@ ushort Ogre::Joint::GetBreakable()
 
 // ---- SetCollisionEnable @ 0x00b1a97c ----
 // 原库: setConstraintFlag(PxConstraintFlag(8), value); 8 是 eCOLLISION_ENABLED 位.
+// ---- SetCollisionEnable_2 @ 0x00b1a97c
 void Ogre::Joint::SetCollisionEnable(bool value)
 {
 
@@ -141,6 +144,7 @@ void Ogre::Joint::SetCollisionEnable(bool value)
 
 // ---- GetCollisionEnable @ 0x00b1a990 ----
 // 原库: (getConstraintFlags() >> 3) & 1.
+// ---- GetCollisionEnable_2 @ 0x00b1a990
 uint Ogre::Joint::GetCollisionEnable()
 {
 

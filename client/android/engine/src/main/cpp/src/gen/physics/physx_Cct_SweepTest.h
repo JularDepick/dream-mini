@@ -17,7 +17,7 @@ public:
   SweepTest(bool);
   ~SweepTest();
   // ---- non-virtual member functions ----
-  void doSweepTest(physx::Cct::InternalCBData_FindTouchedGeom const*, physx::Cct::InternalCBData_OnHit*, physx::Cct::UserObstacles const&, physx::Cct::SweptVolume&, physx::PxVec3 const&, physx::PxVec3 const&, unsigned int, unsigned int*, float, physx::PxControllerFilters const&, physx::Cct::SweepPass, physx::PxRigidActor const*&, physx::PxShape const*&, unsigned long long);  // 0x014072f8
+  int doSweepTest(physx::Cct::InternalCBData_FindTouchedGeom const*, physx::Cct::InternalCBData_OnHit*, physx::Cct::UserObstacles const&, physx::Cct::SweptVolume&, physx::PxVec3 const&, physx::PxVec3 const&, unsigned int, unsigned int*, float, physx::PxControllerFilters const&, physx::Cct::SweepPass, physx::PxRigidActor const*&, physx::PxShape const*&, unsigned long long);  // 0x014072f8
   void findTouchedObstacles(physx::Cct::UserObstacles const&, physx::PxExtendedBounds3 const&);  // 0x01405ca8
   byte * moveCharacter(physx::Cct::InternalCBData_FindTouchedGeom const*, physx::Cct::InternalCBData_OnHit*, physx::Cct::SweptVolume&, physx::PxVec3 const&, physx::Cct::UserObstacles const&, float, physx::PxControllerFilters const&, bool, bool, physx::PxRigidActor const*&, physx::PxShape const*&, unsigned long long);  // 0x01408d14
   void onObstacleAdded(unsigned int, physx::PxObstacleContext const*, physx::PxVec3 const&, physx::PxVec3 const&, float);  // 0x01404108

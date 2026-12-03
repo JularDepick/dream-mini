@@ -93,6 +93,7 @@ int physx::Cooking::cookTriangleMesh(physx::TriangleMeshBuilder&, physx::PxTrian
   return (int)0;
 }
 
-void physx::Cooking::createTriangleMesh(physx::TriangleMeshBuilder&, physx::PxTriangleMeshDesc const&, physx::PxPhysicsInsertionCallback&, physx::PxTriangleMeshCookingResult::Enum*)
+int physx::Cooking::createTriangleMesh(physx::TriangleMeshBuilder&, physx::PxTriangleMeshDesc const&, physx::PxPhysicsInsertionCallback&, physx::PxTriangleMeshCookingResult::Enum*)
 {
+  return (int)0;
 }

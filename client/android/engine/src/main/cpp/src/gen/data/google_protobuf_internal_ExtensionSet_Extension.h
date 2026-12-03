@@ -21,11 +21,11 @@ public:
   int * Clear();  // 0x0165d17c
   void Free();  // 0x0165cff8
   undefined4 GetSize();  // 0x0165a8fc
-  void MessageSetItemByteSize(int);  // 0x0165e9e0
+  undefined4 * MessageSetItemByteSize(int);  // 0x0165e9e0, 返回槽在 r0
   void SerializeFieldWithCachedSizes(int, google::protobuf::io::CodedOutputStream*);  // 0x01659f34
   void SerializeFieldWithCachedSizesToArray(int, unsigned char*);  // 0x0165db24
   void SerializeMessageSetItemWithCachedSizes(int, google::protobuf::io::CodedOutputStream*);  // 0x0165e97c
-  void SerializeMessageSetItemWithCachedSizesToArray(int, unsigned char*);  // 0x0165e8bc
+  undefined4 * SerializeMessageSetItemWithCachedSizesToArray(int, unsigned char*);  // 0x0165e8bc, 返回槽在 r0
   int SpaceUsedExcludingSelf();  // 0x0165da4c
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[2];

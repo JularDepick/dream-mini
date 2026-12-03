@@ -14,8 +14,9 @@ void ClientCSOWorld::ContinueDownloadMap(MapInfoHttp const&)
 {
 }
 
-void ClientCSOWorld::DetermineDownloadDest(MapInfoHttp const&, bool)
+undefined4 ClientCSOWorld::DetermineDownloadDest(MapInfoHttp const&, bool)
 {
+  return (undefined4)0;
 }
 
 longlong ClientCSOWorld::DownloadMap(MapInfoHttp const&, bool, bool)
@@ -157,8 +158,9 @@ void ClientCSOWorld::notifyServerDownloadFinish(long long)
 {
 }
 
-void ClientCSOWorld::onGameEvent(GameEvent*)
+undefined4 ClientCSOWorld::onGameEvent(GameEvent*)
 {
+  return (undefined4)0;
 }
 
 uint ClientCSOWorld::onSyncMyWorldFromServer(MapInfoHttp const&)

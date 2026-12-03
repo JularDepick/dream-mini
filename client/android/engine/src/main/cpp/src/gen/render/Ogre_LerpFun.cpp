@@ -16,6 +16,7 @@ LerpFun::LerpFun()
 
 // ---- Create @ 0103806c
 // 原库: [2] = value0; [1] = slope; [0] = ((valueEnd - slope*tEnd) - value0) / (tEnd*tEnd)
+// ---- Create_2 @ 0x0103806c
 void LerpFun::Create(float value0, float slope, float valueEnd, float tEnd)
 {
   mC = value0;
@@ -25,6 +26,7 @@ void LerpFun::Create(float value0, float slope, float valueEnd, float tEnd)
 
 // ---- GetVal @ 010380a4
 // 原库: ((t*a)*t + t*b) + c
+// ---- GetVal_2 @ 0x010380a4
 float LerpFun::GetVal(float t)
 {
   return (t * mA) * t + t * mB + mC;
@@ -32,6 +34,7 @@ float LerpFun::GetVal(float t)
 
 // ---- GetDer @ 010380d4
 // 原库: (a + a)*t + b
+// ---- GetDer_2 @ 0x010380d4
 float LerpFun::GetDer(float t)
 {
   return (mA + mA) * t + mB;

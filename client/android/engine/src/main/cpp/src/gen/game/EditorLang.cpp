@@ -15,8 +15,9 @@ undefined4 EditorLang::createLangDesc(char const*)
   return (undefined4)0;
 }
 
-void EditorLang::createLangFile(long long, char const*)
+undefined4 EditorLang::createLangFile(long long, char const*)
 {
+  return (undefined4)0;
 }
 
 void EditorLang::getFilePath(long long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
@@ -27,8 +28,9 @@ void EditorLang::getLangByKey(long long, long long, char const*)
 {
 }
 
-void EditorLang::loadLangFile(long long, char const*, char const*)
+undefined4 EditorLang::loadLangFile(long long, char const*, char const*)
 {
+  return (undefined4)0;
 }
 
 void EditorLang::releaseWorld(_cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_LangDesc_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_LangDesc)

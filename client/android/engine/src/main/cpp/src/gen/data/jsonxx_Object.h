@@ -26,7 +26,7 @@ public:
   void import(jsonxx::Object const&);  // 0x0163ea58
   void import(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, jsonxx::Value const&);  // 0x0163eb98
   undefined4 json();  // 0x0163c9f4
-  void kv_map();  // 0x01639e7c
+  undefined4 * kv_map();  // 0x01639e7c, 返回槽在 r0
   void parse(_cg_tmpl_std_basic_istream_char_std_char_traits_char);  // 0x0163d3c4
   int parse(_cg_tmpl_std_basic_istream_char_std_char_traits_char, jsonxx::Object&);  // 0x0163d18c
   undefined4 parse(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0163e324
