@@ -16,8 +16,8 @@ public:
   virtual ~BlockFeedPan();  // vt[0..1]
   virtual int getClassName() const;  // vt[5]
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
-  virtual void getProtoBlockGeomID(int*, int*);  // vt[81]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getProtoBlockGeomID(int*, int*);  // vt[81]
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c305c
   // ---- fields (offset / type / confidence), from struct-extract ----

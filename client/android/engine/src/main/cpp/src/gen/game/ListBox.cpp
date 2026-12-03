@@ -16,9 +16,13 @@ ListBox::~ListBox()
 {
 }
 
+// ---- CreateClone @ 00f279c4 ----
 int * ListBox::CreateClone()
 {
-  return 0;
+  // 原库按本类尺寸分配后拷贝构造, 再逐成员复制一次.
+  ListBox *clone = new ListBox(*this);
+  CopyMembers(clone);
+  return (int *)clone;
 }
 
 int ListBox::GetTypeName()

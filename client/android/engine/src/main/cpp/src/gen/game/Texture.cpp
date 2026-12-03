@@ -21,9 +21,11 @@ int * Texture::CreateClone()
   return 0;
 }
 
+// ---- GetTypeName @ 0x00f3e044 ----
 int Texture::GetTypeName()
 {
-  return (int)0;
+  // 原库返回 .rodata@0x19c1eb8 处的常量字符串.
+  return (int)(intptr_t)"Texture";
 }
 
 void Texture::UpdateSelf(float)

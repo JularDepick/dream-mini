@@ -19,9 +19,11 @@ int BlockMechaMarker::getClassName() const
   return (int)0;
 }
 
+
+// ---- onTrigger @ 0x006cb4e4 ----
 undefined4 BlockMechaMarker::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined4 BlockMechaMarker::canAttachedToMecha(int, DirectionType, int, int)

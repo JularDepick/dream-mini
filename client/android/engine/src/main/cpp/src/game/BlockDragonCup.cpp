@@ -48,7 +48,7 @@ undefined4 BlockDragonCup::getPlaceBlockData(World *w1, WCoord const &p2, Direct
 }
 
 // ---- getBlockGeomID @ 00da2ae4  (_ZN14BlockDragonCup14getBlockGeomIDEPiS0_P11BaseSectionRK6WCoord)
-void BlockDragonCup::getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p4)
+int BlockDragonCup::getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p4)
 {
   G14Coord3 const &c = g14Coord(p4);
   /* 原库取方块 id 的低 16 位: 高 4 位是变体, 其下 3 位是朝向. */
@@ -56,6 +56,8 @@ void BlockDragonCup::getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord co
   uint32_t v = id & 0xffffu;
   *p1 = (int)(v >> 12) >> 3;
   *p2 = (int)((v >> 12) & 7u);
+
+  return 1;
 }
 
 // ---- createContainer @ 00da2b08  (_ZN14BlockDragonCup15createContainerEP5WorldRK6WCoord)

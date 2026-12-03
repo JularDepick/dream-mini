@@ -42,9 +42,11 @@ void BlockSpringBase::onBlockAdded(World *world, WCoord const &pos)
   return;
 }
 
+
+// ---- getPlaceBlockData @ 0x006e80fc ----
 undefined4 BlockSpringBase::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
 {
-  return (undefined4)0;
+  return 7;
 }
 
 // ---- onBlockPlacedBy @ 006e97c8
@@ -86,12 +88,15 @@ undefined4 BlockSpringBase::convertDirToData(int arg1, int arg2)
   return ((arg1 & 8) + arg2);
 }
 
-void BlockSpringBase::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockSpringBase::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-void BlockSpringBase::getProtoBlockGeomID(int*, int*)
+int BlockSpringBase::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  *arg1 = 2;
+  *arg2 = 2;
+  return 1;
 }
 
 undefined4 BlockSpringBase::isIndirectlyPowered(World*, WCoord const&, int)

@@ -27,23 +27,23 @@ undefined4 AIProjectileAttack::willRun()
 }
 
 // ---- continueRun @ 0x006b8754
-void AIProjectileAttack::continueRun()
+int AIProjectileAttack::continueRun()
 {
   int *piVar1;
   uintptr_t vt;
+  int uVar3;
 
   piVar1 = (int *)(uintptr_t)((ClientActor *)(uintptr_t)f0008_ptr)->getToAttackTarget();
   if (piVar1 == (int *)0) {
-    return;
+    uVar3 = 0;
+  } else if ((vt = *(uintptr_t *)(*(uintptr_t *)piVar1 + 0xb4), ((uintptr_t (*)())vt)() != 0)) {
+    uVar3 = 0;
+  } else if (piVar1[6] >= 0) {
+    uVar3 = 0;
+  } else {
+    uVar3 = 1;
   }
-  vt = *(uintptr_t *)(*(uintptr_t *)piVar1 + 0xb4);
-  if (((uintptr_t (*)())vt)() != 0) {
-    return;
-  }
-  if (piVar1[6] >= 0) {
-    return;
-  }
-  return;
+  return uVar3;
 }
 
 void AIProjectileAttack::start()

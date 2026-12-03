@@ -14,14 +14,18 @@ RepeaterMaterial::~RepeaterMaterial()
   return;
 }
 
+// ---- getClassName @ 0x00da636c ----
 int RepeaterMaterial::getClassName() const
 {
-  return (int)0;
+  // 原库返回 .rodata@0x1a56818 处的常量字符串.
+  return (int)(intptr_t)"RepeaterMaterial";
 }
 
+// ---- getGeomName @ 0x00da637c ----
 int RepeaterMaterial::getGeomName()
 {
-  return (int)0;
+  // 原库返回 .rodata@0x19a5b6c 处的常量字符串.
+  return (int)(intptr_t)"repeater";
 }
 
 void RepeaterMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

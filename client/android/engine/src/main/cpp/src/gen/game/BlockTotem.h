@@ -21,7 +21,7 @@ public:
   virtual void onBlockRemoved(World*, WCoord const&, int, int);  // vt[38]
   virtual undefined4 onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // vt[42] aligned-to-base:ModelBlockMaterial
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:ModelBlockMaterial
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   virtual undefined4 getGeomMtl(BaseSection*, WCoord const&);  // vt[83]
   // ---- non-virtual member functions ----
   undefined4 newObject();  // 0x006c51ec

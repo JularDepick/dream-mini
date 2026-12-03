@@ -94,9 +94,12 @@ uint BlockTombTone::canPutOntoPos(WorldProxy*, WCoord const&)
   return (uint)0;
 }
 
-undefined4 BlockTombTone::canAttachedToMecha(int, DirectionType, int, int)
+
+
+// ---- canAttachedToMecha @ 0x006edf74 ----
+undefined4 BlockTombTone::canAttachedToMecha(int arg1, DirectionType arg2, int arg3, int arg4)
 {
-  return (undefined4)0;
+  return arg2 == 4;
 }
 
 undefined4 BlockTombTone::convertDataByRotate(int, int)
@@ -104,17 +107,22 @@ undefined4 BlockTombTone::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
+
+// ---- coverNeighbor @ 0x006eded8 ----
 undefined4 BlockTombTone::coverNeighbor(int, SolidBlockMaterial*, int, DirectionType)
 {
-  return (undefined4)0;
+  return 0;
 }
 
-void BlockTombTone::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockTombTone::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-void BlockTombTone::getProtoBlockGeomID(int*, int*)
+int BlockTombTone::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  *arg1 = 0;
+  *arg2 = 0;
+  return 1;
 }
 
 void BlockTombTone::computeTextXform(Ogre::WorldPos&, Ogre::Quaternion&, World*, VehicleWorld*, WCoord const&)

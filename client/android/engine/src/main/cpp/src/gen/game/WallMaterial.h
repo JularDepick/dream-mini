@@ -16,8 +16,8 @@ public:
   virtual ~WallMaterial();  // vt[0..1]
   virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7]
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80] aligned-to-base:ModelBlockMaterial
-  virtual void getProtoBlockGeomID(int*, int*);  // vt[81]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80] aligned-to-base:ModelBlockMaterial
+  virtual int getProtoBlockGeomID(int*, int*);  // vt[81]
   virtual undefined4 getCollideAddHeight();  // vt[82]
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c2fac

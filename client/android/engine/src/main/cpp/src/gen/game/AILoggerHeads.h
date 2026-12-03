@@ -16,7 +16,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~AILoggerHeads();  // vt[0..1]
   virtual undefined4 willRun();  // vt[2]
-  virtual void continueRun();  // vt[3]
+  virtual int continueRun();  // vt[3]
   virtual undefined4 isInterruptible();  // vt[4]
   virtual void start();  // vt[5]
   virtual void reset();  // vt[6]

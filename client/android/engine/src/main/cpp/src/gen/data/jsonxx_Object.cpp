@@ -62,6 +62,7 @@ undefined4 jsonxx::Object::json()
 undefined4 * jsonxx::Object::kv_map()
 {
   // 原库体: 空.
+  return (undefined4 *)0;
 }
 
 void jsonxx::Object::parse(_cg_tmpl_std_basic_istream_char_std_char_traits_char)

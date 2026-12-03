@@ -2,6 +2,7 @@
 // class: BTNodeLogic
 #include "gen/game/BTNodeLogic.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/th_abi.h"
 
 // ---- BTNodeLogic @ 00fbeb58
 BTNodeLogic::BTNodeLogic()

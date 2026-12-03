@@ -22,8 +22,8 @@ public:
   undefined4 getDestroyTexture(Block *p1, BlockTexDesc &r2) override;                        // vt[13]
 
   /* ---- 非虚函数 ---- */
-  void getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p4);   // 0x00d9f760
-  void getProtoBlockGeomID(int *p1, int *p2);                                 // 0x00d9fab0
+  int getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p4);   // 0x00d9f760
+  int getProtoBlockGeomID(int *p1, int *p2);                                 // 0x00d9fab0
   ColorHerbMaterial *newObject();                                             // 0x006c5564
 
   /* ---- 字段访问器 ---- */

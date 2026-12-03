@@ -62,7 +62,7 @@ void BlockOneQuarter::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYP
 {
 }
 
-void BlockOneQuarter::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockOneQuarter::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

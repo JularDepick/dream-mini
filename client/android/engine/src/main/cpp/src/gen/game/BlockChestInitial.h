@@ -21,8 +21,8 @@ public:
   virtual void onBlockRemoved(World*, WCoord const&, int, int);  // vt[38]
   virtual void onBlockPlacedBy(World*, WCoord const&, ClientPlayer*);  // vt[40]
   virtual undefined4 onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // vt[42] aligned-to-base:ModelBlockMaterial
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
-  virtual void getProtoBlockGeomID(int*, int*);  // vt[81]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getProtoBlockGeomID(int*, int*);  // vt[81]
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c3530
   // ---- fields (offset / type / confidence), from struct-extract ----

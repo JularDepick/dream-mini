@@ -77,16 +77,22 @@ void ChangeModelMgr::checkDownModel()
   return;
 }
 
-void ChangeModelMgr::load(long long)
+
+// ---- load @ 0x00a6a10c ----
+void ChangeModelMgr::load(long long arg1)
 {
+  return;
 }
 
 void ChangeModelMgr::notifiyModel(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
 {
 }
 
-void ChangeModelMgr::requestModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+
+// ---- requestModel @ 0x00a68e44 ----
+void ChangeModelMgr::requestModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char arg1)
 {
+  return;
 }
 
 // ---- save @ 00a6a110

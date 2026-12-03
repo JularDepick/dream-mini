@@ -26,8 +26,8 @@ public:
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:ModelBlockMaterial
   virtual undefined4 convertDirToData(int, int);  // vt[59] aligned-to-base:ModelBlockMaterial
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80] aligned-to-base:ModelBlockMaterial
-  virtual void getProtoBlockGeomID(int*, int*);  // vt[81]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80] aligned-to-base:ModelBlockMaterial
+  virtual int getProtoBlockGeomID(int*, int*);  // vt[81]
   // ---- non-virtual member functions ----
   void getIndirectlyPowered(World*, WCoord const&, int);  // 0x006d76d8
   void getMaxIndirectPowerOutput(World*, WCoord const&, int, int&);  // 0x006d76bc

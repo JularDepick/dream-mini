@@ -31,7 +31,7 @@ undefined4 AIHungry::willRun()
   return (undefined4)0;
 }
 
-void AIHungry::continueRun()
+int AIHungry::continueRun()
 {
 }
 

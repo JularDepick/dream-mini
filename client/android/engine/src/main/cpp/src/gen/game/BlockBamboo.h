@@ -17,7 +17,7 @@ public:
   virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7]
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80] aligned-to-base:ModelBlockMaterial
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80] aligned-to-base:ModelBlockMaterial
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c3808
   // ---- fields (offset / type / confidence), from struct-extract ----

@@ -29,7 +29,7 @@ undefined4 AIGhostBumpAttack::willRun()
   return (undefined4)0;
 }
 
-void AIGhostBumpAttack::continueRun()
+int AIGhostBumpAttack::continueRun()
 {
 }
 

@@ -14,9 +14,11 @@ TrapDoorMaterial::~TrapDoorMaterial()
   return;
 }
 
+// ---- getClassName @ 0x006f0c88 ----
 int TrapDoorMaterial::getClassName() const
 {
-  return (int)0;
+  // 原库返回 .rodata@0x19a7328 处的常量字符串.
+  return (int)(intptr_t)"TrapDoorMaterial";
 }
 
 void TrapDoorMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

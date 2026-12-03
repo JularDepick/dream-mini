@@ -25,7 +25,7 @@ undefined4 AIPetFollowOwner::willRun()
   return (undefined4)0;
 }
 
-void AIPetFollowOwner::continueRun()
+int AIPetFollowOwner::continueRun()
 {
 }
 

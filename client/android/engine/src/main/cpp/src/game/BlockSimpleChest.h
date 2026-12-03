@@ -29,8 +29,8 @@ public:
   undefined4 onTrigger(World *w1, WCoord const &p2, DirectionType d3, ClientPlayer *p4,
                        Ogre::Vector3 const &v5) override;                             // vt[42]
   undefined4 convertDataByRotate(int n1, int n2) override;                             // vt[58]
-  void getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p4) override;   // vt[80]
-  void getProtoBlockGeomID(int *p1, int *p2) override;                                 // vt[81]
+  int getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p4) override;   // vt[80]
+  int getProtoBlockGeomID(int *p1, int *p2) override;                                 // vt[81]
 
   /* ---- 非虚函数 ---- */
   BlockSimpleChest *newObject();   // 0x006c3218

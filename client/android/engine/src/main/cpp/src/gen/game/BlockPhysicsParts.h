@@ -26,7 +26,7 @@ public:
   virtual void canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50] aligned-to-base:ModelBlockMaterial
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:ModelBlockMaterial
   virtual undefined4 getDrawType();  // vt[67] aligned-to-base:ModelBlockMaterial
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----
   void isBlockInWorkshop(World*, WCoord);  // 0x006d23d8
   int * newObject();  // 0x006c3a9c

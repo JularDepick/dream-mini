@@ -23,9 +23,12 @@ void BlockChrismasTree::onPlayRandEffect(World*, WCoord const&)
 {
 }
 
-undefined4 BlockChrismasTree::canAttachedToMecha(int, DirectionType, int, int)
+
+
+// ---- canAttachedToMecha @ 0x00d9cd48 ----
+undefined4 BlockChrismasTree::canAttachedToMecha(int arg1, DirectionType arg2, int arg3, int arg4)
 {
-  return (undefined4)0;
+  return arg2 == 4;
 }
 
 // ---- canOnlyOnDirt @ 00d9cd44

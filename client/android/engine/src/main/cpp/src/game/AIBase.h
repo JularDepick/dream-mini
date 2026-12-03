@@ -13,7 +13,7 @@ public:
   virtual ~AIBase();
 
   virtual undefined4 willRun() = 0;  // vt[2]
-  virtual void continueRun();        // vt[3]
+  virtual int continueRun();        // vt[3]
   virtual undefined4 isInterruptible();  // vt[4]
   virtual void start();              // vt[5]
   virtual void reset();              // vt[6]

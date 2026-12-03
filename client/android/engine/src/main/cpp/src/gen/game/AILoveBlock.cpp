@@ -25,7 +25,7 @@ undefined4 AILoveBlock::willRun()
   return (undefined4)0;
 }
 
-void AILoveBlock::continueRun()
+int AILoveBlock::continueRun()
 {
 }
 

@@ -14,6 +14,7 @@
 #include "src/game/ClientPlayer.h"
 #include "game/World.h"
 #include "gen/fullrt.h"
+#include "gen/th_abi.h"
 extern "C" int32_t iRam006c3ac4;
 extern "C" int32_t iRam006d1cec;
 extern "C" int32_t iRam006d1d24;
@@ -247,7 +248,7 @@ undefined4 BlockPhysicsParts::getDrawType()
            __m<uint32_t>(&((BlockMaterial *)(uintptr_t)this)->f0008_u32) + iRam006d1d28 == 0;
 }
 
-void BlockPhysicsParts::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockPhysicsParts::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

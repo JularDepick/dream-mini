@@ -26,8 +26,12 @@ undefined4 AIWarning::willRun()
   return (undefined4)0;
 }
 
-void AIWarning::continueRun()
+
+// ---- continueRun @ 006be294
+int AIWarning::continueRun()
 {
+  /* 原库取 f0008 指向对象 0x98 槽的高 2 位. */
+  return (int)((*(uint32_t *)((uintptr_t)f0008_ptr + 0x98) & 0x3fffffffu) >> 0x1d);
 }
 
 void AIWarning::start()

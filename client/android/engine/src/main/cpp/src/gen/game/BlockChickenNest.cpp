@@ -25,7 +25,7 @@ undefined4 BlockChickenNest::getDrawType()
   return 1;
 }
 
-void BlockChickenNest::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockChickenNest::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

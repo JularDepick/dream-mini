@@ -21,7 +21,7 @@ undefined4 AIPetDanceToPlayer::willRun()
   return (undefined4)0;
 }
 
-void AIPetDanceToPlayer::continueRun()
+int AIPetDanceToPlayer::continueRun()
 {
 }
 

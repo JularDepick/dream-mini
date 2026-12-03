@@ -31,9 +31,15 @@ undefined4 Section::getBiomeGen(WCoord const&)
   return (undefined4)0;
 }
 
-uint16_t *Section::getBlock(int, int, int)
+// ---- getBlock @ 0x006cd9c0 ----
+uint16_t *Section::getBlock(int x, int z, int y)
 {
-  return nullptr;
+  if (*thAt<0x18, uint32_t>(this) == 0)
+  {
+    return reinterpret_cast<uint16_t *>(thAt<0x94>(this));
+  }
+  uintptr_t blocks = (uintptr_t)(*thAt<0x18, uint32_t>(this));
+  return reinterpret_cast<uint16_t *>(blocks + (uintptr_t)((y << 4) | x | (z << 8)) * 2);
 }
 
 int Section::getNeighborBlock(WCoord const&, DirectionType)
@@ -155,9 +161,17 @@ WCoord Section::getNeighborCoord(WCoord const&, DirectionType)
   return WCoord();
 }
 
-undefined4 Section::getNeighbourSection(int, int, int)
+// ---- getNeighbourSection @ 0x009d9784 ----
+undefined4 Section::getNeighbourSection(int a, int b, int c)
 {
-  return (undefined4)0;
+  uint32_t side = (uint32_t)(*thAt<0x10, int32_t>(this) >> 4) + (uint32_t)b;
+  uintptr_t chunk = (uintptr_t)(*thAt<0x8, uint32_t>(this));
+  int32_t table = *(int32_t *)(chunk + (uintptr_t)(((c + 1) * 3 + a + 0x149) * 4 + 4));
+  if ((side < 0x10) && (table != 0))
+  {
+    return *(undefined4 *)((uintptr_t)table + (uintptr_t)(side + 0x170) * 4);
+  }
+  return 0;
 }
 
 void Section::removeActor(ClientActor*)

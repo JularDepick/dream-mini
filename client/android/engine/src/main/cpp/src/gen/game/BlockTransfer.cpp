@@ -83,9 +83,12 @@ void BlockTransfer::onNotify(World*, WCoord const&, int)
 {
 }
 
-undefined4 BlockTransfer::coverNeighbor(int, SolidBlockMaterial*, int, DirectionType)
+
+
+// ---- coverNeighbor @ 0x006efa00 ----
+undefined4 BlockTransfer::coverNeighbor(int arg1, SolidBlockMaterial* arg2, int arg3, DirectionType arg4)
 {
-  return (undefined4)0;
+  return *(int *)(arg2 + 8) == ((int32_t)f0008_u32);
 }
 
 void BlockTransfer::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&)

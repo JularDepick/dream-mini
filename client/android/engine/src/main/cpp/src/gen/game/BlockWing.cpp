@@ -28,7 +28,7 @@ undefined4 * BlockWing::getPhisicMeshBit(BaseSection*, WCoord const&)
   return 0;
 }
 
-void BlockWing::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockWing::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

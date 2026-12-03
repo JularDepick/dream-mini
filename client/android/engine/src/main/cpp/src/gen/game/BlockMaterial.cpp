@@ -117,8 +117,11 @@ undefined4 BlockMaterial::canPlacedAgain(World* arg1, int arg2, Ogre::Vector3 co
   return 0;
 }
 
-void BlockMaterial::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*, Ogre::Vector3 const&, bool, int)
+
+// ---- onBlockPlacedBy @ 0x006c09d8 ----
+void BlockMaterial::onBlockPlacedBy(World* arg1, WCoord const& arg2, ClientPlayer* arg3, Ogre::Vector3 const& arg4, bool arg5, int arg6)
 {
+  return;
 }
 
 // ---- isOpaqueCube @ 006c09b4
@@ -233,13 +236,18 @@ void BlockMaterial::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
 {
 }
 
-void BlockMaterial::onBlockDestroyedBy(World*, WCoord const&, int, BLOCK_DESTROY_REASON_T, ClientActor*)
+
+// ---- onBlockDestroyedBy @ 0x006c0a30 ----
+void BlockMaterial::onBlockDestroyedBy(World* arg1, WCoord const& arg2, int arg3, BLOCK_DESTROY_REASON_T arg4, ClientActor* arg5)
 {
+  return;
 }
 
+
+// ---- onTrigger @ 0x006c0a34 ----
 undefined4 BlockMaterial::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 // ---- onEvent @ 006c0a38
@@ -287,14 +295,18 @@ void BlockMaterial::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
 }
 
+
+// ---- canStayOnPos @ 0x006c0a58 ----
 undefined4 BlockMaterial::canStayOnPos(WorldProxy*, WCoord const&)
 {
-  return (undefined4)0;
+  return 1;
 }
 
+
+// ---- outputStrongEnergy @ 0x006bf9bc ----
 undefined4 BlockMaterial::outputStrongEnergy(World*, WCoord const&, DirectionType)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined4 BlockMaterial::outputStrongEnergy(World*, WCoord const&, WCoord const&)
@@ -302,9 +314,11 @@ undefined4 BlockMaterial::outputStrongEnergy(World*, WCoord const&, WCoord const
   return (undefined4)0;
 }
 
+
+// ---- outputWeakEnergy @ 0x006c0a60 ----
 undefined4 BlockMaterial::outputWeakEnergy(World*, WCoord const&, DirectionType)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 // ---- canOutputQuantityEnergy @ 006c0a64
@@ -313,14 +327,18 @@ undefined4 BlockMaterial::canOutputQuantityEnergy()
   return 0;
 }
 
+
+// ---- outputQuantityEnergy @ 0x006c0a68 ----
 undefined4 BlockMaterial::outputQuantityEnergy(World*, WCoord const&, DirectionType)
 {
-  return (undefined4)0;
+  return 0;
 }
 
+
+// ---- canAttachedToMecha @ 0x006c08bc ----
 undefined4 BlockMaterial::canAttachedToMecha(int, DirectionType, int, int)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 // ---- convertDataByRotate @ 006c08c0
@@ -362,9 +380,11 @@ undefined4 BlockMaterial::isUseCustomModel()
   return (undefined4)0;
 }
 
+
+// ---- coverNeighbor @ 0x006bf9cc ----
 undefined4 BlockMaterial::coverNeighbor(int, SolidBlockMaterial*, int, DirectionType)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void BlockMaterial::hasActorCollided(World*, WCoord const&, bool)

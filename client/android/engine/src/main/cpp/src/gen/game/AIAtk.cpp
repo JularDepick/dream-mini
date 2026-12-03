@@ -23,7 +23,7 @@ undefined4 AIAtk::willRun()
   return (undefined4)0;
 }
 
-void AIAtk::continueRun()
+int AIAtk::continueRun()
 {
 }
 

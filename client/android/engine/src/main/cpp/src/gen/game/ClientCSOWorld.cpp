@@ -200,14 +200,18 @@ void ClientCSOWorld::reqPreUploadTempFile(UploadTempFileInfo&)
 {
 }
 
+
+// ---- reqSetMapBlack @ 0x00a213ec ----
 undefined4 ClientCSOWorld::reqSetMapBlack(long long, bool)
 {
-  return (undefined4)0;
+  return 0;
 }
 
+
+// ---- reqSetMapChosen @ 0x00a213e8 ----
 undefined4 ClientCSOWorld::reqSetMapChosen(long long, bool)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined4 ClientCSOWorld::reqStopDownload(long long)

@@ -24,6 +24,7 @@ int BlockEmitter::getGeomName()
   return (int)0;
 }
 
+
 void BlockEmitter::hasSolidTopSurface(int)
 {
 }
@@ -94,7 +95,7 @@ undefined4 BlockEmitter::convertDirToData(int arg1, int arg2)
   return ((arg1 & 8) + arg2);
 }
 
-void BlockEmitter::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockEmitter::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

@@ -34,7 +34,7 @@ void DeletePointerArray(_cg_tmpl_std_vector_ItemDef_std_allocator_ItemDef);  // 
 void DeletePointerArray(_cg_tmpl_std_vector_Ogre_MeshInstance_std_allocator_Ogre_MeshInstance);  // 0x00ed855c
 void DeletePointerArray(_cg_tmpl_std_vector_WorldDesc_std_allocator_WorldDesc);  // 0x00a02678
 void Direction2PitchYaw(float*, float*, Ogre::Vector3 const&);  // 0x00edd61c
-void GameApiId();  // 0x00ee0380
+undefined4 GameApiId();  // 0x00ee0380, 返回槽在 r0
 void GameDnsIps(char const*);  // 0x00ee03d0
 void GameExit(bool);  // 0x00ee0370
 undefined4 GameHasTPPay();  // 0x00ee053c, 返回槽在 r0
@@ -118,7 +118,7 @@ void OnOmletDeepLink(int, char const*);  // 0x00ee018c
 void OnOpenMiniProgram();  // 0x00ee021c
 void OnOpenMiniProgramWithType(int);  // 0x00ee0224
 void OnPlayAdSuccessCallback(int);  // 0x00ee02ec
-void OnReqSdkAD(char const*, int, void *, int, int);  // 0x00ee02a8
+undefined4 OnReqSdkAD(char const*, int, void *, int, int);  // 0x00ee02a8, 返回槽在 r0
 void OnRequestReview();  // 0x00ee0274
 void OnRespWatchAD(int);  // 0x00ee0238
 void OnScreenCaptureCallback(char const*);  // 0x00ee0350

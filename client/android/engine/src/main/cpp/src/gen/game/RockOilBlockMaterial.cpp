@@ -14,9 +14,11 @@ RockOilBlockMaterial::~RockOilBlockMaterial()
   return;
 }
 
+// ---- getClassName @ 0x006da784 ----
 int RockOilBlockMaterial::getClassName() const
 {
-  return (int)0;
+  // 原库返回 .rodata@0x19a6c38 处的常量字符串.
+  return (int)(intptr_t)"RockOilBlockMaterial";
 }
 
 void RockOilBlockMaterial::onPlayRandEffect(World*, WCoord const&)

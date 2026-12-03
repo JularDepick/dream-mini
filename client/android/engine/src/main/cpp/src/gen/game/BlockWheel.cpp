@@ -54,9 +54,11 @@ void BlockWheel::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
 {
 }
 
+
+// ---- coverNeighbor @ 0x006f3dac ----
 undefined4 BlockWheel::coverNeighbor(int, SolidBlockMaterial*, int, DirectionType)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined4 BlockWheel::newObject()

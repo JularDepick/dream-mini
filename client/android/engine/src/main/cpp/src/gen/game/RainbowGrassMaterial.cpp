@@ -18,14 +18,18 @@ void RainbowGrassMaterial::init(int arg1)
   return;
 }
 
+// ---- getClassName @ 0x006d6260 ----
 int RainbowGrassMaterial::getClassName() const
 {
-  return (int)0;
+  // 原库返回 .rodata@0x19a6ab4 处的常量字符串.
+  return (int)(intptr_t)"RainbowGrassMaterial";
 }
 
+// ---- getGeomName @ 0x006d6270 ----
 int RainbowGrassMaterial::getGeomName()
 {
-  return (int)0;
+  // 原库返回 .rodata@0x19a6718 处的常量字符串.
+  return (int)(intptr_t)"hurbs";
 }
 
 void RainbowGrassMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

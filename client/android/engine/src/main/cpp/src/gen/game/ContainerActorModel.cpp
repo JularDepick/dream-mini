@@ -88,9 +88,11 @@ undefined4 ContainerActorModel::canAddToChunk(Chunk* arg1)
   return (arg1 != 0);
 }
 
+
+// ---- getItemAndAttrib @ 0x00dcb5a8 ----
 undefined4 ContainerActorModel::getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData, _cg_tmpl_google_protobuf_RepeatedField_float)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void ContainerActorModel::syncCustomActorModelData(ClientPlayer*)

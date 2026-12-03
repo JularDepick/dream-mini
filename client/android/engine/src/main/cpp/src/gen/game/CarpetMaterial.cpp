@@ -31,6 +31,7 @@ undefined4 CarpetMaterial::getRenderType()
   return 3;
 }
 
+
 void CarpetMaterial::hasSolidTopSurface(int)
 {
 }
@@ -50,9 +51,12 @@ uint CarpetMaterial::canPutOntoPos(WorldProxy*, WCoord const&)
   return (uint)0;
 }
 
-undefined4 CarpetMaterial::canAttachedToMecha(int, DirectionType, int, int)
+
+
+// ---- canAttachedToMecha @ 0x00d99fdc ----
+undefined4 CarpetMaterial::canAttachedToMecha(int arg1, DirectionType arg2, int arg3, int arg4)
 {
-  return (undefined4)0;
+  return arg2 == 4;
 }
 
 // ---- getBlockHeight @ 00d99fe4

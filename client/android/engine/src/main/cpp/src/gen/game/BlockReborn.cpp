@@ -41,7 +41,7 @@ undefined4 BlockReborn::getDestroyHardness(int, ClientPlayer*)
   return (undefined4)0;
 }
 
-void BlockReborn::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockReborn::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

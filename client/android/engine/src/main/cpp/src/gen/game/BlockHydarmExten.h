@@ -24,7 +24,7 @@ public:
   virtual undefined4 canAttachedToMecha(int, DirectionType, int, int);  // vt[57] aligned-to-base:ModelBlockMaterial
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:ModelBlockMaterial
   virtual undefined4 convertDirToData(int, int);  // vt[59] aligned-to-base:ModelBlockMaterial
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c313c
   // ---- fields (offset / type / confidence), from struct-extract ----

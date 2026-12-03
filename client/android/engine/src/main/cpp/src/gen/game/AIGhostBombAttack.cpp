@@ -30,7 +30,7 @@ undefined4 AIGhostBombAttack::willRun()
   return (undefined4)0;
 }
 
-void AIGhostBombAttack::continueRun()
+int AIGhostBombAttack::continueRun()
 {
 }
 

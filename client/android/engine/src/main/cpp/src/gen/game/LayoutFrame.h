@@ -54,12 +54,12 @@ public:
   undefined4 GetParent();  // 0x00f22efc
   undefined4 GetParentFrame();  // 0x00f22ef8
   int GetPoint(int);  // 0x00f23074
-  undefined4 * GetRealBottom();  // 0x00f22ea4, 返回槽在 r0
+  int GetRealBottom();  // 0x00f22ea4, 返回槽在 r0 (与 GetRealLeft 同构, 尾随 FloatToInt)
   int GetRealHeight();  // 0x00f22dfc
   int GetRealHeight2();  // 0x00f22ed0
   int GetRealLeft();  // 0x00f22e0c, 返回槽在 r0
-  undefined4 * GetRealRight();  // 0x00f22e38, 返回槽在 r0
-  undefined4 * GetRealTop();  // 0x00f22e78, 返回槽在 r0
+  int GetRealRight();  // 0x00f22e38, 返回槽在 r0 (与 GetRealLeft 同构, 尾随 FloatToInt)
+  int GetRealTop();  // 0x00f22e78, 返回槽在 r0 (与 GetRealLeft 同构, 尾随 FloatToInt)
   int GetRealWidth();  // 0x00f22e04
   int GetRealWidth2();  // 0x00f22e64
   int GetRelativePoint(int);  // 0x00f23100

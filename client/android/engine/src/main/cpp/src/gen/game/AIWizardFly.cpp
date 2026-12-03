@@ -25,8 +25,11 @@ undefined4 AIWizardFly::willRun()
   return (undefined4)0;
 }
 
-void AIWizardFly::continueRun()
+
+// ---- continueRun @ 006bf060
+int AIWizardFly::continueRun()
 {
+  return 1;
 }
 
 // ---- start @ 006bf064

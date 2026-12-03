@@ -26,7 +26,7 @@ undefined4 AIPickupItem::willRun()
   return (undefined4)0;
 }
 
-void AIPickupItem::continueRun()
+int AIPickupItem::continueRun()
 {
 }
 

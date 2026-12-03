@@ -31,8 +31,8 @@ public:
   virtual void getBaseTexName(char*, BlockDef const*, int&);  // vt[77]
   virtual undefined4 baseTexNeed4BitAlpha();  // vt[78]
   virtual undefined4 getMipmapMethod();  // vt[79]
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
-  virtual void getProtoBlockGeomID(int*, int*);  // vt[81]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getProtoBlockGeomID(int*, int*);  // vt[81]
   virtual undefined4 getCollideAddHeight();  // vt[82]
   virtual undefined4 getGeomMtl(BaseSection*, WCoord const&);  // vt[83]
   // ---- non-virtual member functions ----

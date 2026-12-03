@@ -23,7 +23,7 @@ undefined4 AILeopardAtk::willRun()
   return (undefined4)0;
 }
 
-void AILeopardAtk::continueRun()
+int AILeopardAtk::continueRun()
 {
 }
 

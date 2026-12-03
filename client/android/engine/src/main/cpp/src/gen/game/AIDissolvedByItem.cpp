@@ -25,7 +25,7 @@ undefined4 AIDissolvedByItem::willRun()
   return (undefined4)0;
 }
 
-void AIDissolvedByItem::continueRun()
+int AIDissolvedByItem::continueRun()
 {
 }
 

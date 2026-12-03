@@ -51,9 +51,11 @@ void BlockTeamSpawnPoint::onNotify(World*, WCoord const&, int)
 {
 }
 
+
+// ---- canAttachedToMecha @ 0x006ecdc4 ----
 undefined4 BlockTeamSpawnPoint::canAttachedToMecha(int, DirectionType, int, int)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 // ---- newObject @ 006c34ac ----

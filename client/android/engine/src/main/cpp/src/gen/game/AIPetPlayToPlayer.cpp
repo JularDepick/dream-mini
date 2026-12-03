@@ -19,7 +19,7 @@ undefined4 AIPetPlayToPlayer::willRun()
   return (undefined4)0;
 }
 
-void AIPetPlayToPlayer::continueRun()
+int AIPetPlayToPlayer::continueRun()
 {
 }
 

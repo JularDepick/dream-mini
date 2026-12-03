@@ -18,7 +18,7 @@ public:
   virtual void onBlockPlacedBy(World*, WCoord const&, ClientPlayer*);  // vt[40]
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:ModelBlockMaterial
   virtual undefined4 * getPhisicMeshBit(BaseSection*, WCoord const&);  // vt[72]
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----
   bool checkNeighborFlags(BlockMaterial*, BaseSection*, WCoord const&, DirectionType);  // 0x00da85f0
   void checkNeighborFlags(int*, BlockMaterial*, BaseSection*, WCoord const&);  // 0x00da8618

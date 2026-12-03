@@ -14,9 +14,13 @@ IconBar::~IconBar()
 {
 }
 
+// ---- CreateClone @ 00f1f7e8 ----
 int * IconBar::CreateClone()
 {
-  return 0;
+  // 原库按本类尺寸分配后拷贝构造, 再逐成员复制一次.
+  IconBar *clone = new IconBar(*this);
+  CopyMembers(clone);
+  return (int *)clone;
 }
 
 int IconBar::GetTypeName()

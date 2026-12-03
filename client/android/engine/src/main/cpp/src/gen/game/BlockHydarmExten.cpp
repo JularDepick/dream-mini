@@ -43,6 +43,7 @@ uint BlockHydarmExten::canPutOntoPos(WorldProxy* arg1, WCoord const& arg2)
   return 0;
 }
 
+
 void BlockHydarmExten::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
 }
@@ -63,7 +64,7 @@ undefined4 BlockHydarmExten::convertDirToData(int arg1, int arg2)
   return ((arg1 & 8) + arg2);
 }
 
-void BlockHydarmExten::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockHydarmExten::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

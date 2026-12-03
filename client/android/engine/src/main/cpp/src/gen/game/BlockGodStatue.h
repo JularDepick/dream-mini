@@ -20,7 +20,7 @@ public:
   virtual undefined4 getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int);  // vt[39] aligned-to-base:ModelBlockMaterial
   virtual undefined4 onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // vt[42] aligned-to-base:ModelBlockMaterial
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:ModelBlockMaterial
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   virtual int startCreateGodTemple(World*, WCoord const&, int);  // vt[84]
   virtual uint isCompleteStatue(int) const;  // vt[85]
   virtual uint isSystemCreateStatue(int) const;  // vt[86]

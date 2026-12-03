@@ -17,7 +17,7 @@ public:
   virtual int getClassName() const;  // vt[5]
   virtual void createBlockMesh(BaseSection*, WCoord const&, SectionMesh*);  // vt[9]
   virtual undefined4 getDrawType();  // vt[67]
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c40ec
   // ---- fields (offset / type / confidence), from struct-extract ----

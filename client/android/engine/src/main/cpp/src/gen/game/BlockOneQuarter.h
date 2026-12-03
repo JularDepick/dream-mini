@@ -24,7 +24,7 @@ public:
   virtual void onBlockRemoved(World*, WCoord const&, int, int);  // vt[38]
   virtual uint canPutOntoPos(WorldProxy*, WCoord const&);  // vt[49] aligned-to-base:ModelBlockMaterial
   virtual void dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float);  // vt[60]
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----
   void getBlockGeomIDWithContainer(int*, int*, BaseSection*, WCoord const&, WorldContainer*);  // 0x006d1224
   undefined4 newObject();  // 0x006c4574

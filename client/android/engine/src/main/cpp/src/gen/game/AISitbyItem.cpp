@@ -27,7 +27,7 @@ undefined4 AISitbyItem::willRun()
   return (undefined4)0;
 }
 
-void AISitbyItem::continueRun()
+int AISitbyItem::continueRun()
 {
 }
 

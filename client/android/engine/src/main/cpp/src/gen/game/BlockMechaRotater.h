@@ -28,7 +28,7 @@ public:
   virtual undefined4 canAttachedToMecha(int, DirectionType, int, int);  // vt[57] aligned-to-base:ModelBlockMaterial
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:ModelBlockMaterial
   virtual undefined4 convertDirToData(int, int);  // vt[59] aligned-to-base:ModelBlockMaterial
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   virtual void onNotifyVehicleWorld(VehicleWorld*, WCoord const&, int);  // vt[84]
   virtual void onNotifyWorld(World*, WCoord const&, int);  // vt[85]
   virtual uint onTriggerVehicleWorld(VehicleWorld*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // vt[86]

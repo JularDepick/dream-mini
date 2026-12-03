@@ -23,7 +23,7 @@ public:
   virtual void canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50]
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:ModelBlockMaterial
   virtual undefined4 convertDirToData(int, int);  // vt[59] aligned-to-base:ModelBlockMaterial
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c388c
   void onNotifyVehicleWorld(VehicleWorld*, World*, WCoord const&, int);  // 0x00d9ae18

@@ -3,6 +3,7 @@
 #include "gen/game/ActorDungeonEye.h"
 #include "gen/render/Ogre_Entity.h"
 #include "game/mps_stubs.h"
+#include "gen/th_abi.h"
 
 ActorDungeonEye::ActorDungeonEye()
 {

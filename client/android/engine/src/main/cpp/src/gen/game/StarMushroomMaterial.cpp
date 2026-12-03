@@ -14,9 +14,11 @@ StarMushroomMaterial::~StarMushroomMaterial()
   return;
 }
 
+// ---- getClassName @ 0x006eaacc ----
 int StarMushroomMaterial::getClassName() const
 {
-  return (int)0;
+  // 原库返回 .rodata@0x19a7154 处的常量字符串.
+  return (int)(intptr_t)"StarMushroomMaterial";
 }
 
 undefined4 StarMushroomMaterial::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

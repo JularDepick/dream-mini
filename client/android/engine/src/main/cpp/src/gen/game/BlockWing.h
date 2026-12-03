@@ -17,7 +17,7 @@ public:
   virtual int getClassName() const;  // vt[5]
   virtual void onBlockPlacedBy(World*, WCoord const&, ClientPlayer*);  // vt[40]
   virtual undefined4 * getPhisicMeshBit(BaseSection*, WCoord const&);  // vt[72]
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c3af4
   // ---- fields (offset / type / confidence), from struct-extract ----

@@ -14,14 +14,18 @@ TorchMaterial::~TorchMaterial()
   return;
 }
 
+// ---- getClassName @ 0x006eea7c ----
 int TorchMaterial::getClassName() const
 {
-  return (int)0;
+  // 原库返回 .rodata@0x19a7258 处的常量字符串.
+  return (int)(intptr_t)"TorchMaterial";
 }
 
+// ---- getGeomName @ 0x006eea88 ----
 int TorchMaterial::getGeomName()
 {
-  return (int)0;
+  // 原库返回 .rodata@0x19a5ad4 处的常量字符串.
+  return (int)(intptr_t)"torch";
 }
 
 void TorchMaterial::createCollideData(CollisionDetect*, World*, WCoord const&)
@@ -69,17 +73,16 @@ undefined4 TorchMaterial::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-void TorchMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int TorchMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
 // ---- getProtoBlockGeomID @ 006eeb10 ----
-void TorchMaterial::getProtoBlockGeomID(int *arg1, int *arg2)
+int TorchMaterial::getProtoBlockGeomID(int *arg1, int *arg2)
 {
-  // 原库把原型几何组编号出参写 1, 几何模板编号出参写 2.
   *arg1 = 1;
   *arg2 = 2;
-  return;
+  return 1;
 }
 
 bool TorchMaterial::canPlaceTorchOn(WorldProxy*, WCoord const&)

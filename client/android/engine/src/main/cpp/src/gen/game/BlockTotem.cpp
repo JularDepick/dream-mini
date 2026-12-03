@@ -2,6 +2,7 @@
 // class: BlockTotem
 #include "gen/game/BlockTotem.h"
 #include "gen/game/WorldManager.h"
+#include "gen/game/BaseSection.h"
 
 /* 原库 0x006ef5c4 处的全局槽: 指向世界管理器单例指针的二级槽, 转写侧持零初值副本. */
 static int32_t iRam006ef5c4 = 0;
@@ -60,8 +61,14 @@ undefined4 BlockTotem::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-void BlockTotem::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockTotem::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
+  int const *c = reinterpret_cast<int const *>(&arg4);
+  uint16_t const *puVar2 = arg3->getBlock(c[0], c[1], c[2]);
+  uint16_t uVar1 = *puVar2;
+  *arg1 = 0;
+  *arg2 = (uVar1 & 0x3fff) >> 0xc;
+  return 1;
 }
 
 undefined4 BlockTotem::getGeomMtl(BaseSection*, WCoord const&)

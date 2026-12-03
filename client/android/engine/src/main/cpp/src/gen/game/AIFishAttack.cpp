@@ -25,7 +25,7 @@ undefined4 AIFishAttack::willRun()
   return (undefined4)0;
 }
 
-void AIFishAttack::continueRun()
+int AIFishAttack::continueRun()
 {
 }
 

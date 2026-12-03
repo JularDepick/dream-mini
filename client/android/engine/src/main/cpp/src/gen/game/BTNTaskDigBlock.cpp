@@ -43,9 +43,11 @@ undefined4 BTNTaskDigBlock::RunActive(BTNodeRunData const&)
   return (undefined4)0;
 }
 
+
+// ---- canDigBlock @ 0x00fc06b0 ----
 undefined4 BTNTaskDigBlock::canDigBlock(ClientActor*, WCoord&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 unsigned int BTNTaskDigBlock::ms_paramkey_block_pos_key = 0;

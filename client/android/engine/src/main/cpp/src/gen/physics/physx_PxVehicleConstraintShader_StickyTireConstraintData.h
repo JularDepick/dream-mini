@@ -15,6 +15,8 @@ class PxVehicleConstraintShader::StickyTireConstraintData
 {
 public:
   StickyTireConstraintData();
+  // ---- 隐式拷贝赋值: 原库在 0x013ddabc 逐字拷贝前 29 个 32 位字 ----
+  StickyTireConstraintData& operator=(StickyTireConstraintData const&);
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

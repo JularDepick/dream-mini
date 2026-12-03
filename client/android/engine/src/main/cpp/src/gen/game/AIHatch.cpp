@@ -29,7 +29,7 @@ undefined4 AIHatch::willRun()
   return (undefined4)0;
 }
 
-void AIHatch::continueRun()
+int AIHatch::continueRun()
 {
 }
 

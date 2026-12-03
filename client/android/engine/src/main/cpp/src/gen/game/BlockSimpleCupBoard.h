@@ -18,7 +18,7 @@ public:
   virtual void onBlockPlacedBy(World*, WCoord const&, ClientPlayer*);  // vt[40]
   virtual void onBlockDestroyedBy(World*, WCoord const&, int, BLOCK_DESTROY_REASON_T, ClientActor*);  // vt[41]
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c3efc
   // ---- fields (offset / type / confidence), from struct-extract ----

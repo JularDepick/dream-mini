@@ -25,7 +25,7 @@ undefined4 AIEatFeedBlock::willRun()
   return (undefined4)0;
 }
 
-void AIEatFeedBlock::continueRun()
+int AIEatFeedBlock::continueRun()
 {
 }
 

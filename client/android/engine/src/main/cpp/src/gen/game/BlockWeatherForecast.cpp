@@ -55,12 +55,15 @@ undefined4 BlockWeatherForecast::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-void BlockWeatherForecast::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockWeatherForecast::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-void BlockWeatherForecast::getProtoBlockGeomID(int*, int*)
+int BlockWeatherForecast::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  *arg1 = 0;
+  *arg2 = 3;
+  return 1;
 }
 
 undefined4 BlockWeatherForecast::newObject()

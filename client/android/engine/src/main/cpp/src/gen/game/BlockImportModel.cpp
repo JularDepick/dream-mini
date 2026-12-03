@@ -57,9 +57,11 @@ void BlockImportModel::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
 {
 }
 
+
+// ---- canAttachedToMecha @ 0x00dc1d84 ----
 undefined4 BlockImportModel::canAttachedToMecha(int, DirectionType, int, int)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 // ---- getDrawType @ 00dc1d7c

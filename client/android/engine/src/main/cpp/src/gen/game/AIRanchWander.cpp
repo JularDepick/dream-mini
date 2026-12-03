@@ -26,7 +26,7 @@ undefined4 AIRanchWander::willRun()
   return (undefined4)0;
 }
 
-void AIRanchWander::continueRun()
+int AIRanchWander::continueRun()
 {
 }
 

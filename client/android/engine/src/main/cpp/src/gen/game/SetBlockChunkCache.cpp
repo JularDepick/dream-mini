@@ -3,8 +3,15 @@
 #include "gen/game/SetBlockChunkCache.h"
 #include "gen/game/_rebuild32.h"
 
+// ---- SetBlockChunkCache @ 0x00fce140 ----
 SetBlockChunkCache::SetBlockChunkCache()
 {
+  f0004_u32 = 0;
+  f0008_u32 = 0;
+  f0014_u32 = 0;
+  f000c_u32 = (unsigned int)(uintptr_t)((char *)this + 4);
+  f0010_u32 = (unsigned int)(uintptr_t)((char *)this + 4);
+  f0018_u8 = 1;
 }
 
 SetBlockChunkCache::~SetBlockChunkCache()

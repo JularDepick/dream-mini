@@ -25,7 +25,7 @@ public:
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
   virtual uint canPutOntoPos(WorldProxy*, WCoord const&);  // vt[49] aligned-to-base:ModelBlockMaterial
   virtual undefined4 baseTexNeed4BitAlpha();  // vt[78]
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80] aligned-to-base:ModelBlockMaterial
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80] aligned-to-base:ModelBlockMaterial
   virtual undefined4 getGeomMtl(BaseSection*, WCoord const&);  // vt[83]
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c3c28

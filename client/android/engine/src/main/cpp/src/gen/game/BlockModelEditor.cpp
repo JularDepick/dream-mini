@@ -70,14 +70,18 @@ undefined4 BlockModelEditor::onTrigger(World*, WCoord const&, DirectionType, Cli
   return (undefined4)0;
 }
 
+
+// ---- canAttachedToMecha @ 0x006ce4d8 ----
 undefined4 BlockModelEditor::canAttachedToMecha(int, DirectionType, int, int)
 {
-  return (undefined4)0;
+  return 0;
 }
 
+
+// ---- coverNeighbor @ 0x006ce4cc ----
 undefined4 BlockModelEditor::coverNeighbor(int, SolidBlockMaterial*, int, DirectionType)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 // ---- getDrawType @ 006ce4c8

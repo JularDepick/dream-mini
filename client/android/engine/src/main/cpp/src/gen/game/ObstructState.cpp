@@ -2,13 +2,27 @@
 // class: ObstructState
 #include "gen/game/ObstructState.h"
 #include "gen/th_abi.h"
+#include "gen/game/_rebuild32.h"
 
 ObstructState::ObstructState()
 {
 }
 
-ObstructState::ObstructState(PlayerControl*)
+// ---- ObstructState @ 00dfdfa0 ----
+ObstructState::ObstructState(PlayerControl *arg1)
 {
+  // 原库此处写回虚表指针, 按口径跳过; 基类构造由本类构造隐式完成.
+  (*thAt<0x04, uint32_t>(this)) = 0x17;
+  rbSetPtrSlot(*thAt<0x08, uint32_t>(this), (uintptr_t)arg1);
+  (*thAt<0x0c, uint32_t>(this)) = 0;
+  (*thAt<0x10, uint32_t>(this)) = 0;
+  (*thAt<0x18, uint32_t>(this)) = 0;
+  (*thAt<0x1c, uint32_t>(this)) = 0;
+  // +0x18 起的链表头自指: 前驱与后继都指向该头结点.
+  rbSetPtrSlot(*thAt<0x20, uint32_t>(this), (uintptr_t)((char *)this + thOffset<0x18>()));
+  rbSetPtrSlot(*thAt<0x24, uint32_t>(this), (uintptr_t)((char *)this + thOffset<0x18>()));
+  (*thAt<0x28, uint32_t>(this)) = 0;
+  return;
 }
 
 ObstructState::~ObstructState()

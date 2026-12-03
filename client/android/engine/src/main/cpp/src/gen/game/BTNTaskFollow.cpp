@@ -3,6 +3,7 @@
 #include "gen/game/BTNTaskFollow.h"
 #include "gen/game/NavigationPath.h"
 #include "game/ClientActor.h"
+#include "gen/th_abi.h"
 
 BTNTaskFollow::BTNTaskFollow()
 {

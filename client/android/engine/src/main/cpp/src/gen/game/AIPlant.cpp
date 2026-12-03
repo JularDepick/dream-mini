@@ -26,7 +26,7 @@ undefined4 AIPlant::willRun()
   return (undefined4)0;
 }
 
-void AIPlant::continueRun()
+int AIPlant::continueRun()
 {
 }
 

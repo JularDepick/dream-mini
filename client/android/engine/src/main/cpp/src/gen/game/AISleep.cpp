@@ -25,7 +25,7 @@ undefined4 AISleep::willRun()
   return (undefined4)0;
 }
 
-void AISleep::continueRun()
+int AISleep::continueRun()
 {
 }
 

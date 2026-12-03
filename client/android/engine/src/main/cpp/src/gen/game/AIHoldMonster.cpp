@@ -28,7 +28,7 @@ undefined4 AIHoldMonster::willRun()
   return (undefined4)0;
 }
 
-void AIHoldMonster::continueRun()
+int AIHoldMonster::continueRun()
 {
 }
 

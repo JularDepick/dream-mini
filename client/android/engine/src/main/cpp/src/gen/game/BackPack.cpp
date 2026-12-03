@@ -78,6 +78,7 @@ undefined4 BackPack::canPutItem(int)
 undefined4 BackPack::checkCanCraftNum(int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int)
 {
   /* 原生体经 DefManager::getCraftingDef 与 GetNeedMaterialID 两张未定名依赖, 整函数跳过. */
+  return (undefined4)0;
 }
 
 uint BackPack::checkCraftingMaterial(int)
@@ -174,9 +175,12 @@ undefined4 BackPack::getContainer(int)
   return (undefined4)0;
 }
 
-undefined4 BackPack::getCurCraftId(int)
+
+
+// ---- getCurCraftId @ 0x009c2f50 ----
+undefined4 BackPack::getCurCraftId(int arg1)
 {
-  return (undefined4)0;
+  return *(undefined4 *)(arg1 * 4 + ((int32_t)f00b0_u32));
 }
 
 // ---- getCurCraftIdsNum @ 009c2f40

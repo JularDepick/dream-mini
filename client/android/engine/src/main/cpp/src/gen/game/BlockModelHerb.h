@@ -24,7 +24,7 @@ public:
   virtual undefined4 canAttachedToMecha(int, DirectionType, int, int);  // vt[57] aligned-to-base:ModelBlockMaterial
   virtual void dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float);  // vt[60]
   virtual undefined4 getDrawType();  // vt[67]
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   virtual undefined4 canOnlyOnDirt();  // vt[84]
   // ---- non-virtual member functions ----
   void generateFlowerPotMesh(BaseSection*, WCoord const&, SectionMesh*, int, Ogre::Vector3);  // 0x006cee68

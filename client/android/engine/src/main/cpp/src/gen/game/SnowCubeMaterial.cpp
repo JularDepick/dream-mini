@@ -14,9 +14,11 @@ SnowCubeMaterial::~SnowCubeMaterial()
   return;
 }
 
+// ---- getClassName @ 0x006e7db4 ----
 int SnowCubeMaterial::getClassName() const
 {
-  return (int)0;
+  // 原库返回 .rodata@0x19a7070 处的常量字符串.
+  return (int)(intptr_t)"SnowCubeMaterial";
 }
 
 void SnowCubeMaterial::blockTick(World*, WCoord const&)

@@ -89,9 +89,11 @@ undefined4 ContainerImportModel::canAddToChunk(Chunk* arg1)
   return (arg1 != 0);
 }
 
+
+// ---- getItemAndAttrib @ 0x00dd967c ----
 undefined4 ContainerImportModel::getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData, _cg_tmpl_google_protobuf_RepeatedField_float)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void ContainerImportModel::updateTick()

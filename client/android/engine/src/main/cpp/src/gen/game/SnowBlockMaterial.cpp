@@ -14,9 +14,11 @@ SnowBlockMaterial::~SnowBlockMaterial()
   return;
 }
 
+// ---- getClassName @ 0x006e7dc0 ----
 int SnowBlockMaterial::getClassName() const
 {
-  return (int)0;
+  // 原库返回 .rodata@0x19a7084 处的常量字符串.
+  return (int)(intptr_t)"SnowBlockMaterial";
 }
 
 // ---- isOpaqueCube @ 006e7de8

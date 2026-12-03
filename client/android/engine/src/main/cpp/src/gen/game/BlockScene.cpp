@@ -65,14 +65,18 @@ void BlockScene::onCull(Ogre::Camera*, Ogre::RenderUsage)
 {
 }
 
+
+// ---- pickObject @ 0x00de4f94 ----
 undefined4 BlockScene::pickObject(Ogre::IntersectType, Ogre::WorldRay const&, float*, unsigned int)
 {
-  return (undefined4)0;
+  return 0;
 }
 
+
+// ---- pickGround @ 0x00de4f98 ----
 undefined4 BlockScene::pickGround(Ogre::WorldRay const&, float*)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined4 BlockScene::pickGround(int, int, int*, Ogre::Vector3*, float*)

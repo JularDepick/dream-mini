@@ -37,7 +37,7 @@ void BlockArbor::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
 }
 
-void BlockArbor::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockArbor::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

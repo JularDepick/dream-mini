@@ -16,7 +16,7 @@ public:
   virtual ~SleepingBag();  // vt[0..1]
   virtual int getClassName() const;  // vt[5]
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   virtual void doSleep(World*, ClientPlayer*, WCoord const&) const;  // vt[84]
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c45ac

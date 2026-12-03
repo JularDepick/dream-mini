@@ -584,9 +584,11 @@ void cv::getLinearRowFilter(int, int, cv::_InputArray const&, int, int)
 {
 }
 
+
+// ---- getNumThreads @ 0x016cc8e4 ----
 undefined4 cv::getNumThreads()
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 cv::getNumberOfCPUs()
@@ -624,9 +626,11 @@ void cv::getTextSize(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_all
 {
 }
 
+
+// ---- getThreadNum @ 0x016cc8ec ----
 undefined4 cv::getThreadNum()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 longlong cv::getTickCount()
@@ -1118,8 +1122,11 @@ void cv::setIdentity(cv::_OutputArray const&, _cg_tmpl_cv_Scalar_double_const)
 {
 }
 
-void cv::setNumThreads(int)
+
+// ---- setNumThreads @ 0x016cc8e8 ----
+void cv::setNumThreads(int arg1)
 {
+  return;
 }
 
 void cv::setUseOptimized(bool)

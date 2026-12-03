@@ -21,7 +21,7 @@ undefined4 AIDoorInteract::willRun()
   return (undefined4)0;
 }
 
-void AIDoorInteract::continueRun()
+int AIDoorInteract::continueRun()
 {
 }
 

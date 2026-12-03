@@ -15,6 +15,8 @@ class PxVehicleConstraintShader::SuspLimitConstraintData
 {
 public:
   SuspLimitConstraintData();
+  // ---- 隐式拷贝赋值: 原库在 0x013dd9d4 逐字拷贝前 29 个 32 位字 ----
+  SuspLimitConstraintData& operator=(SuspLimitConstraintData const&);
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

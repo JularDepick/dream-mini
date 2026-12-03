@@ -164,9 +164,11 @@ void MapEditManager::GetCenterPos()
 {
 }
 
-undefined4 MapEditManager::GetCmd(MAP_EDIT_HANDLE_TYPE)
+// ---- GetCmd @ 0078d934 ----
+undefined4 MapEditManager::GetCmd(MAP_EDIT_HANDLE_TYPE arg1)
 {
-  return (undefined4)0;
+  /* +0x5c 起是 4 字节一项的命令表, 按下标取. */
+  return (*(uint32_t *)((char *)this + thSlotBias + ((int32_t)arg1 + 0x16) * 4 + 4));
 }
 
 void MapEditManager::GetCurAreaBlcokIds()

@@ -30,7 +30,7 @@ undefined4 AIFleeSun::willRun()
 }
 
 // ---- continueRun @ 006add8c
-void AIFleeSun::continueRun()
+int AIFleeSun::continueRun()
 {
   uint8_t bVar1;
   uintptr_t uVar2;
@@ -38,7 +38,7 @@ void AIFleeSun::continueRun()
   uVar2 = (uintptr_t)f0008_u32;
   bVar1 = (uint8_t)reinterpret_cast<NavigationPath *>(*(uint32_t *)(uVar2 + 0xbc))->noPath();
   bVar1 = (uint8_t)(bVar1 ^ 1);
-  return;
+  return (int)bVar1;
 }
 
 // ---- start @ 0x006adda4 ----

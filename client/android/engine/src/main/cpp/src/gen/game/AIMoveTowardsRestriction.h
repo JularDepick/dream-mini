@@ -16,7 +16,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~AIMoveTowardsRestriction();  // vt[0..1]
   virtual undefined4 willRun();  // vt[2]
-  virtual void continueRun();  // vt[3] aligned-to-base:AIBase
+  virtual int continueRun();  // vt[3] aligned-to-base:AIBase
   virtual void start();  // vt[5]
   virtual void reset();  // vt[6]
   // ---- fields (offset / type / confidence), from struct-extract ----

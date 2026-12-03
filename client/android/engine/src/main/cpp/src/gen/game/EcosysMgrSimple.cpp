@@ -29,6 +29,7 @@ void EcosysMgrSimple::getIndexEcosystems(_cg_tmpl_std_vector_Ecosystem_std_alloc
 {
 }
 
+
 void EcosysMgrSimple::getEcosystem(int)
 {
 }

@@ -14,9 +14,13 @@ HollowShade::~HollowShade()
 {
 }
 
+// ---- CreateClone @ 00f1e564 ----
 int * HollowShade::CreateClone()
 {
-  return 0;
+  // 原库按本类尺寸分配后拷贝构造, 再逐成员复制一次.
+  HollowShade *clone = new HollowShade(*this);
+  CopyMembers(clone);
+  return (int *)clone;
 }
 
 int HollowShade::GetTypeName()

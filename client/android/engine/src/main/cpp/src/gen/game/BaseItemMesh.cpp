@@ -11,41 +11,67 @@ BaseItemMesh::~BaseItemMesh()
 {
 }
 
-void BaseItemMesh::setOverlay(int)
+
+// ---- setOverlay @ 0x00784404 ----
+void BaseItemMesh::setOverlay(int arg1)
 {
+  return;
 }
 
-void BaseItemMesh::playMotion(char const*, bool, int, float)
+
+// ---- playMotion @ 0x00784408 ----
+void BaseItemMesh::playMotion(char const* arg1, bool arg2, int arg3, float arg4)
 {
+  return;
 }
 
-void BaseItemMesh::playAnim(int)
+
+// ---- playAnim @ 0x00784410 ----
+void BaseItemMesh::playAnim(int arg1)
 {
+  return;
 }
 
-void BaseItemMesh::stopAnim(int)
+
+// ---- stopAnim @ 0x00784414 ----
+void BaseItemMesh::stopAnim(int arg1)
 {
+  return;
 }
 
+
+// ---- hasAnimPlaying @ 0x00784418 ----
 undefined4 BaseItemMesh::hasAnimPlaying(int)
 {
-  return (undefined4)0;
+  return 0;
 }
 
-void BaseItemMesh::switchModel(int, int)
+
+// ---- switchModel @ 0x0078441c ----
+void BaseItemMesh::switchModel(int arg1, int arg2)
 {
+  return;
 }
 
-void BaseItemMesh::setInstanceAmbient(Ogre::ColourValue)
+
+// ---- setInstanceAmbient @ 0x00784420 ----
+void BaseItemMesh::setInstanceAmbient(Ogre::ColourValue arg1)
 {
+  return;
 }
 
-void BaseItemMesh::setInstanceData(Ogre::Vector4 const&)
+
+// ---- setInstanceData @ 0x0078442c ----
+void BaseItemMesh::setInstanceData(Ogre::Vector4 const& arg1)
 {
+  return;
 }
 
+
+// ---- updateTick @ 0x00784430 ----
 void BaseItemMesh::updateTick()
 {
+  return;
 }
 
 // ---- setMeshModel @ 00784434
@@ -55,8 +81,11 @@ void BaseItemMesh::setMeshModel(bool arg1)
   return;
 }
 
-void BaseItemMesh::stopMotion(int)
+
+// ---- stopMotion @ 0x0078440c ----
+void BaseItemMesh::stopMotion(int arg1)
 {
+  return;
 }
 
 void BaseItemMesh_subvt1::printMemStat(_cg_ph_sFILE*)

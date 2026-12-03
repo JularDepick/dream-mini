@@ -96,9 +96,11 @@ void CustomModelMgr::clearDownLoadResArchive()
 {
 }
 
+
+// ---- clientHasAvatarModel @ 0x0072fb78 ----
 undefined4 CustomModelMgr::clientHasAvatarModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void CustomModelMgr::closeEditActorModel(ClientPlayer*, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, WCoord)

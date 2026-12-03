@@ -36,26 +36,39 @@ void BlockClaw::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
 }
 
+
+// ---- hasContainer @ 0x00d9ce34 ----
 undefined4 BlockClaw::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+
+// ---- createContainer @ 0x00d9ce44 ----
 undefined4 BlockClaw::createContainer(World*, WCoord const&)
 {
-  return (undefined4)0;
+  return 0;
 }
 
-void BlockClaw::onPlayRandEffect(World*, WCoord const&)
+
+// ---- onPlayRandEffect @ 0x00d9ce48 ----
+void BlockClaw::onPlayRandEffect(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
-void BlockClaw::onBlockAdded(World*, WCoord const&)
+
+// ---- onBlockAdded @ 0x00d9ce38 ----
+void BlockClaw::onBlockAdded(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
-void BlockClaw::onBlockRemoved(World*, WCoord const&, int, int)
+
+// ---- onBlockRemoved @ 0x00d9ce3c ----
+void BlockClaw::onBlockRemoved(World* arg1, WCoord const& arg2, int arg3, int arg4)
 {
+  return;
 }
 
 undefined4 BlockClaw::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
@@ -72,9 +85,11 @@ void BlockClaw::onNotify(World*, WCoord const&, int)
 {
 }
 
+
+// ---- canAttachedToMecha @ 0x00d9ce40 ----
 undefined4 BlockClaw::canAttachedToMecha(int, DirectionType, int, int)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockClaw::convertDirToData(int, int)
@@ -87,12 +102,18 @@ undefined4 BlockClaw::newObject()
   return (undefined4)0;
 }
 
-void BlockClaw::onNotifyVehicleWorld(VehicleWorld*, WCoord const&, int)
+
+// ---- onNotifyVehicleWorld @ 0x00d9d0f0 ----
+void BlockClaw::onNotifyVehicleWorld(VehicleWorld* arg1, WCoord const& arg2, int arg3)
 {
+  return;
 }
 
-void BlockClaw::onNotifyWorld(World*, WCoord const&, int)
+
+// ---- onNotifyWorld @ 0x00d9d0f4 ----
+void BlockClaw::onNotifyWorld(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
 }
 
 void BlockClaw::onTriggerVehicleWorld(VehicleWorld*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

@@ -84,8 +84,11 @@ void BlockSensorValue::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
 {
 }
 
-void BlockSensorValue::onBlockDestroyedBy(World*, WCoord const&, int, BLOCK_DESTROY_REASON_T, ClientActor*)
+
+// ---- onBlockDestroyedBy @ 0x006e167c ----
+void BlockSensorValue::onBlockDestroyedBy(World* arg1, WCoord const& arg2, int arg3, BLOCK_DESTROY_REASON_T arg4, ClientActor* arg5)
 {
+  return;
 }
 
 undefined4 BlockSensorValue::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
@@ -126,7 +129,7 @@ undefined4 BlockSensorValue::convertDirToData(int, int)
   return (undefined4)0;
 }
 
-void BlockSensorValue::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockSensorValue::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

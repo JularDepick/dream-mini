@@ -2,6 +2,7 @@
 // class: ClientItem
 #include "gen/game/ClientItem.h"
 #include "gen/game/BackPackGrid.h"
+#include "gen/th_abi.h"
 
 ClientItem::ClientItem()
 {
@@ -128,19 +129,17 @@ undefined4 * ClientItem::getItemArmorPosition()
 }
 
 // ---- getItemID @ 00d77794 ----
-undefined4 * ClientItem::getItemID()
+undefined4 ClientItem::getItemID()
 {
   // 原库把 +0x1b8 处内嵌的 BackPackGrid 子对象地址转交同名函数 (反编译体省略 this 实参).
-  reinterpret_cast<BackPackGrid *>(thAt<0x1b8, void>(this))->getItemID();
-  return (undefined4 *)0;
+  return reinterpret_cast<BackPackGrid *>(thAt<0x1b8, void>(this))->getItemID();
 }
 
 // ---- getItemNum @ 00d777a8 ----
 undefined4 ClientItem::getItemNum()
 {
   // 同上, 转交 BackPackGrid::getNum.
-  reinterpret_cast<BackPackGrid *>(thAt<0x1b8, void>(this))->getNum();
-  return (undefined4)0;
+  return reinterpret_cast<BackPackGrid *>(thAt<0x1b8, void>(this))->getNum();
 }
 
 int ClientItem::getRealModelItemId(int)

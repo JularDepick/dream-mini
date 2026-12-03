@@ -14,9 +14,11 @@ ReedMaterial::~ReedMaterial()
   return;
 }
 
+// ---- getClassName @ 0x006d8208 ----
 int ReedMaterial::getClassName() const
 {
-  return (int)0;
+  // 原库返回 .rodata@0x19a6b94 处的常量字符串.
+  return (int)(intptr_t)"ReedMaterial";
 }
 
 void ReedMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

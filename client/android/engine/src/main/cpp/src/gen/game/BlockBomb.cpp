@@ -29,6 +29,7 @@ void BlockBomb::createCollideData(CollisionDetect*, World*, WCoord const&)
 {
 }
 
+
 void BlockBomb::getCollisionBoundingBox(CollideAABB&, World*, WCoord const&)
 {
 }

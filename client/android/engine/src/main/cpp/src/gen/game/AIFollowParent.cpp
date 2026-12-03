@@ -25,7 +25,7 @@ undefined4 AIFollowParent::willRun()
   return (undefined4)0;
 }
 
-void AIFollowParent::continueRun()
+int AIFollowParent::continueRun()
 {
 }
 

@@ -43,9 +43,16 @@ void Ogre::GraphicsCapsOGL::HasBlendSeparateMRT()
   }
 }
 
+// ---- HasBufferCopy @ 0x00f85a80
+// 原库: Core 5 或 ES 1 及以上直接可用, 否则看扩展表第 7 项.
 undefined4 Ogre::GraphicsCapsOGL::HasBufferCopy()
 {
-  return (undefined4)0;
+  if (this->IsGfxLevelCore((gl::GfxDeviceLevelGL)5) == 0u &&
+      this->IsGfxLevelES((gl::GfxDeviceLevelGL)1) == 0u)
+  {
+    return this->HasExtension((gl::OGLExtensionsEnum)7) ? 1 : 0;
+  }
+  return 1;
 }
 
 // ---- HasCircularBuffer @ 0x00f857a0
@@ -62,9 +69,21 @@ void Ogre::GraphicsCapsOGL::HasClipDistance()
   }
 }
 
+// ---- HasComputeShader @ 0x00f85a08
+// 原库: Core 10 或 ES 2 直接可用; ES 2 以下要求 6 与 0x1e 两项扩展都在, 再看 0x1f.
 int Ogre::GraphicsCapsOGL::HasComputeShader()
 {
-  return (int)0;
+  if (this->IsGfxLevelCore((gl::GfxDeviceLevelGL)10) == 0u &&
+      this->IsGfxLevelES((gl::GfxDeviceLevelGL)2) == 0u)
+  {
+    if (this->HasExtension((gl::OGLExtensionsEnum)6) &&
+        this->HasExtension((gl::OGLExtensionsEnum)0x1e))
+    {
+      return this->HasExtension((gl::OGLExtensionsEnum)0x1f) ? 1 : 0;
+    }
+    return 0;
+  }
+  return 1;
 }
 
 // ---- HasDepthClamp @ 0x00f85938 ----
@@ -90,19 +109,54 @@ int Ogre::GraphicsCapsOGL::HasFenceSync()
   return (int)0;
 }
 
+// ---- HasGeometryShader @ 0x00f859b8
+// 原库: Core 5 / ES 3 直接可用; ES 2 下要 0x17 或 0x76 任一扩展, 都没有再看 0x40.
 int Ogre::GraphicsCapsOGL::HasGeometryShader()
 {
-  return (int)0;
+  if (this->IsGfxLevelCore((gl::GfxDeviceLevelGL)5) == 0u &&
+      this->IsGfxLevelES((gl::GfxDeviceLevelGL)3) == 0u)
+  {
+    if (this->IsGfxLevelES((gl::GfxDeviceLevelGL)2) != 0u)
+    {
+      if (this->HasExtension((gl::OGLExtensionsEnum)0x17) == 0 &&
+          this->HasExtension((gl::OGLExtensionsEnum)0x76) == 0)
+      {
+        return this->HasExtension((gl::OGLExtensionsEnum)0x40) ? 1 : 0;
+      }
+      return 1;
+    }
+    return 0;
+  }
+  return 1;
 }
 
+// ---- HasInstancedDraw @ 0x00f858b8
+// 原库: 非 ES2 档, 或 99 / 0x3d 任一扩展在即成立; 否则退到 0xf.
 undefined4 Ogre::GraphicsCapsOGL::HasInstancedDraw()
 {
-  return (undefined4)0;
+  if (this->IsGfxLevelES2() ||
+      this->HasExtension((gl::OGLExtensionsEnum)99) != 0 ||
+      this->HasExtension((gl::OGLExtensionsEnum)0x3d) != 0)
+  {
+    return 1;
+  }
+  return this->HasExtension((gl::OGLExtensionsEnum)0xf) ? 1 : 0;
 }
 
+// ---- HasMapbufferRange @ 0x00f85a4c
+// 原库: Core 5 / ES 1 及以上直接可用; 否则先看 0x41, 再退到 0x1b.
 int Ogre::GraphicsCapsOGL::HasMapbufferRange()
 {
-  return (int)0;
+  if (this->IsGfxLevelCore((gl::GfxDeviceLevelGL)5) == 0u &&
+      this->IsGfxLevelES((gl::GfxDeviceLevelGL)1) == 0u)
+  {
+    if (this->HasExtension((gl::OGLExtensionsEnum)0x41) == 0)
+    {
+      return this->HasExtension((gl::OGLExtensionsEnum)0x1b) ? 1 : 0;
+    }
+    return 1;
+  }
+  return 1;
 }
 
 undefined1 Ogre::GraphicsCapsOGL::HasSRGBReadWrite()
@@ -110,9 +164,25 @@ undefined1 Ogre::GraphicsCapsOGL::HasSRGBReadWrite()
   return (undefined1)0;
 }
 
+// ---- HasTessellationShader @ 0x00f85968
+// 原库: ES 3 / Core 7 直接可用; ES 2 下要 0x22 或 0x7a 任一扩展, 都没有再看 0x4c.
 int Ogre::GraphicsCapsOGL::HasTessellationShader()
 {
-  return (int)0;
+  if (this->IsGfxLevelES((gl::GfxDeviceLevelGL)3) == 0u &&
+      this->IsGfxLevelCore((gl::GfxDeviceLevelGL)7) == 0u)
+  {
+    if (this->IsGfxLevelES((gl::GfxDeviceLevelGL)2) != 0u)
+    {
+      if (this->HasExtension((gl::OGLExtensionsEnum)0x22) == 0 &&
+          this->HasExtension((gl::OGLExtensionsEnum)0x7a) == 0)
+      {
+        return this->HasExtension((gl::OGLExtensionsEnum)0x4c) ? 1 : 0;
+      }
+      return 1;
+    }
+    return 0;
+  }
+  return 1;
 }
 
 // ---- HasTexSRGBDecode @ 0x00f85950 ----
@@ -131,9 +201,16 @@ void Ogre::GraphicsCapsOGL::HasUniformBuffer()
   }
 }
 
+// ---- HasVertexArrayObject @ 0x00f8577c
+// 原库拿 +0x1dc 的档位值当 Core 上界比较, 失败再看 ES 2.
 undefined4 Ogre::GraphicsCapsOGL::HasVertexArrayObject()
 {
-  return (undefined4)0;
+  if (this->IsGfxLevelCore((gl::GfxDeviceLevelGL)this->f01dc_u32) == 0u &&
+      this->IsGfxLevelES((gl::GfxDeviceLevelGL)2) == 0u)
+  {
+    return 0;
+  }
+  return 1;
 }
 
 // ---- IsGfxLevelCore @ 0x00f853cc

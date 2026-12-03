@@ -2,6 +2,7 @@
 // class: ActorMechaUnit
 #include "gen/game/ActorMechaUnit.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/th_abi.h"
 
 ActorMechaUnit::ActorMechaUnit()
 {

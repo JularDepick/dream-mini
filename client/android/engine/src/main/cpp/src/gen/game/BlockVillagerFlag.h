@@ -28,7 +28,7 @@ public:
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
   virtual uint canPutOntoPos(WorldProxy*, WCoord const&);  // vt[49] aligned-to-base:ModelBlockMaterial
   virtual undefined4 getDrawType();  // vt[67]
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----
   void OnRecordBlockOwner(ClientPlayer*, World*, WCoord const&, int);  // 0x006f25c8
   uint getPartIndex(int);  // 0x006f26ac

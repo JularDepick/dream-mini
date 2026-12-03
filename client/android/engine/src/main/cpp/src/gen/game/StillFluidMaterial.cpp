@@ -16,9 +16,11 @@ StillFluidMaterial::~StillFluidMaterial()
   return;
 }
 
+// ---- getClassName @ 0x00daecf8 ----
 int StillFluidMaterial::getClassName() const
 {
-  return (int)0;
+  // 原库返回 .rodata@0x1a56b0c 处的常量字符串.
+  return (int)(intptr_t)"StillFluidMaterial";
 }
 
 undefined4 StillFluidMaterial::getTickRandomly()

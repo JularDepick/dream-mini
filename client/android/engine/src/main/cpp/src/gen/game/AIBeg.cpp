@@ -25,7 +25,7 @@ undefined4 AIBeg::willRun()
   return (undefined4)0;
 }
 
-void AIBeg::continueRun()
+int AIBeg::continueRun()
 {
 }
 

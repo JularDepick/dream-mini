@@ -69,9 +69,11 @@ void BlockFuelTank::onNotify(World*, WCoord const&, int)
 {
 }
 
+
+// ---- canAttachedToMecha @ 0x00daf038 ----
 undefined4 BlockFuelTank::canAttachedToMecha(int, DirectionType, int, int)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 // ---- convertDirToData @ 00daf03c
@@ -80,11 +82,11 @@ undefined4 BlockFuelTank::convertDirToData(int arg1, int arg2)
   return arg1;
 }
 
-void BlockFuelTank::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockFuelTank::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-void BlockFuelTank::getProtoBlockGeomID(int*, int*)
+int BlockFuelTank::getProtoBlockGeomID(int*, int*)
 {
 }
 
@@ -109,9 +111,11 @@ void BlockFuelTank::onNotifyWorld(World* arg1, WCoord const& arg2, int arg3)
   return;
 }
 
+
+// ---- onTriggerVehicleWorld @ 0x00daf468 ----
 undefined4 BlockFuelTank::onTriggerVehicleWorld(VehicleWorld*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 int BlockFuelTank::onTriggerWorld(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

@@ -36,9 +36,12 @@ undefined4 BuddyInfo::getBuddyOWorld(long long)
   return (undefined4)0;
 }
 
-undefined4 BuddyInfo::getChatInfo(int)
+
+
+// ---- getChatInfo @ 0x00a08bf0 ----
+undefined4 BuddyInfo::getChatInfo(int arg1)
 {
-  return (undefined4)0;
+  return *(undefined4 *)(arg1 * 4 + ((int32_t)f0050_ptr));
 }
 
 // ---- getCredit @ 00a08f4c

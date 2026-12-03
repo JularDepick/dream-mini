@@ -33,6 +33,7 @@ uint BlockSpringExten::canPutOntoPos(WorldProxy* arg1, WCoord const& arg2)
   return 0;
 }
 
+
 void BlockSpringExten::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
 }

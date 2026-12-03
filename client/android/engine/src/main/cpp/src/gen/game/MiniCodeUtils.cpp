@@ -71,9 +71,11 @@ void MiniCodeUtils::intToString(_cg_tmpl_std_basic_string_char_std_char_traits_c
 {
 }
 
-undefined4 MiniCodeUtils::readFromFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+// ---- readFromFile @ 00fcd38c ----
+undefined4 MiniCodeUtils::readFromFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const arg1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char arg2)
 {
-  return (undefined4)0;
+  // 原库直接返回 0, 文件读取在别处完成.
+  return 0;
 }
 
 undefined4 MiniCodeUtils::stringToWString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
@@ -90,9 +92,11 @@ void MiniCodeUtils::wcharToString(_cg_tmpl_std_basic_string_char_std_char_traits
 {
 }
 
-undefined4 MiniCodeUtils::writeToFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+// ---- writeToFile @ 00fcd78c ----
+undefined4 MiniCodeUtils::writeToFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const arg1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const arg2)
 {
-  return (undefined4)0;
+  // 原库直接返回 -1, 落盘在别处完成.
+  return 0xffffffff;
 }
 
 unsigned int MiniCodeUtils::instance = 0;

@@ -308,8 +308,13 @@ void AccountData::loadAccountDataFromBillData(tagAccBillData*, int)
 {
 }
 
-void AccountData::loadActivityData(tagNationalDayData*)
+
+// ---- loadActivityData @ 0x009f97a0 ----
+void AccountData::loadActivityData(tagNationalDayData* arg1)
 {
+  f0108_u32 = *(uint32_t *)(uintptr_t)arg1;
+  f010c_u32 = *(uint32_t *)((uintptr_t)arg1 + 4);
+  return;
 }
 
 void AccountData::loadShopInfo(tagAccountShopTbl const&)

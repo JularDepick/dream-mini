@@ -52,9 +52,12 @@ undefined4 CoralMaterial::hasDestroyScore(int arg1)
   return (arg1 == 0xf);
 }
 
-undefined4 CoralMaterial::coverNeighbor(int, SolidBlockMaterial*, int, DirectionType)
+
+
+// ---- coverNeighbor @ 0x00d9fae0 ----
+undefined4 CoralMaterial::coverNeighbor(int arg1, SolidBlockMaterial* arg2, int arg3, DirectionType arg4)
 {
-  return (undefined4)0;
+  return *(int32_t *)((uintptr_t)arg2 + 8) - 3U < 2;
 }
 
 // ---- newObject @ 006c421c ----

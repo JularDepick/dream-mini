@@ -32,6 +32,7 @@ void BlockThruster::createCollideData(CollisionDetect*, World*, WCoord const&)
 {
 }
 
+
 void BlockThruster::hasSolidTopSurface(int)
 {
 }
@@ -55,7 +56,7 @@ undefined4 BlockThruster::convertDirToData(int arg1, int arg2)
   return ((arg1 & 8) + arg2);
 }
 
-void BlockThruster::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockThruster::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

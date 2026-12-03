@@ -27,7 +27,7 @@ public:
   virtual undefined4 onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // vt[42] aligned-to-base:ModelBlockMaterial
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
   virtual undefined4 canAttachedToMecha(int, DirectionType, int, int);  // vt[57]
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   virtual undefined4 getGeomMtl(BaseSection*, WCoord const&);  // vt[83] aligned-to-base:ModelBlockMaterial
   // ---- non-virtual member functions ----
   int checkConnectPowered(World*, WCoord const&, int);  // 0x006d4fd4

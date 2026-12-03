@@ -31,8 +31,8 @@ public:
   virtual undefined4 canAttachedToMecha(int, DirectionType, int, int);  // vt[57] aligned-to-base:ModelBlockMaterial
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:ModelBlockMaterial
   virtual undefined4 coverNeighbor(int, SolidBlockMaterial*, int, DirectionType);  // vt[65]
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
-  virtual void getProtoBlockGeomID(int*, int*);  // vt[81]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getProtoBlockGeomID(int*, int*);  // vt[81]
   // ---- non-virtual member functions ----
   void computeTextXform(Ogre::WorldPos&, Ogre::Quaternion&, World*, VehicleWorld*, WCoord const&);  // 0x006ee8a0
   undefined4 newObject();  // 0x006c4714

@@ -25,7 +25,7 @@ undefined4 AIFearPlayer::willRun()
   return (undefined4)0;
 }
 
-void AIFearPlayer::continueRun()
+int AIFearPlayer::continueRun()
 {
 }
 

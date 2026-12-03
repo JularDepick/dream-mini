@@ -21,7 +21,7 @@ undefined4 AICombine::willRun()
   return (undefined4)0;
 }
 
-void AICombine::continueRun()
+int AICombine::continueRun()
 {
 }
 

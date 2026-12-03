@@ -15,9 +15,11 @@ SleepingBag::~SleepingBag()
   ModelBlockMaterial::~ModelBlockMaterial();
 }
 
+// ---- getClassName @ 0x006bfa10 ----
 int SleepingBag::getClassName() const
 {
-  return (int)0;
+  // 原库返回 .rodata@0x19a5800 处的常量字符串.
+  return (int)(intptr_t)"SleepingBag";
 }
 
 // ---- createCollideData @ 006bfadc ----
@@ -36,7 +38,7 @@ void SleepingBag::createCollideData(CollisionDetect *arg1, World *, WCoord const
   return;
 }
 
-void SleepingBag::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int SleepingBag::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

@@ -18,9 +18,12 @@ void CutScenesMgr::enableInput()
 {
 }
 
-undefined4 CutScenesMgr::getTimer(int)
+
+
+// ---- getTimer @ 0x00a6b524 ----
+undefined4 CutScenesMgr::getTimer(int arg1)
 {
-  return (undefined4)0;
+  return *(undefined4 *)(arg1 * 4 + ((int32_t)f000c_u32));
 }
 
 void CutScenesMgr::lerpCamera(int, int, int, float, float, float, float, float)

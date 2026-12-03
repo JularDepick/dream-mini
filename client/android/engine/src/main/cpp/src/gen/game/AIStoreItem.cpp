@@ -30,7 +30,7 @@ undefined4 AIStoreItem::willRun()
   return (undefined4)0;
 }
 
-void AIStoreItem::continueRun()
+int AIStoreItem::continueRun()
 {
 }
 

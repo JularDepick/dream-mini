@@ -16,7 +16,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~AIGhostBumpAttack();  // vt[0..1]
   virtual undefined4 willRun();  // vt[2] aligned-to-base:AIBumpAttack
-  virtual void continueRun();  // vt[3] aligned-to-base:AIBumpAttack
+  virtual int continueRun();  // vt[3] aligned-to-base:AIBumpAttack
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];
   unsigned int f0008_u32;  // high

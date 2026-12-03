@@ -44,11 +44,11 @@ void BlockGravitySystem::onNotify(World* arg1, WCoord const& arg2, int arg3)
   return;
 }
 
-void BlockGravitySystem::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockGravitySystem::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-void BlockGravitySystem::getProtoBlockGeomID(int*, int*)
+int BlockGravitySystem::getProtoBlockGeomID(int*, int*)
 {
 }
 

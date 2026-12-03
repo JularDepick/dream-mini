@@ -72,9 +72,11 @@ void BlockRope::onBlockPlacedBy(World* arg1, WCoord const& arg2, ClientPlayer* a
   return;
 }
 
+
+// ---- onTrigger @ 0x006da9b0 ----
 undefined4 BlockRope::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 // ---- onNotify @ 006da9ac
@@ -97,7 +99,7 @@ undefined4 BlockRope::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-void BlockRope::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockRope::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
@@ -118,14 +120,18 @@ void BlockRope::onNotifyWorld(World* arg1, WCoord const& arg2, int arg3)
   return;
 }
 
+
+// ---- onTriggerVehicleWorld @ 0x006daf88 ----
 undefined4 BlockRope::onTriggerVehicleWorld(VehicleWorld*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
 {
-  return (undefined4)0;
+  return 1;
 }
 
+
+// ---- onTriggerWorld @ 0x006daf84 ----
 undefined4 BlockRope::onTriggerWorld(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 static_assert(sizeof(BlockRope_layout32) == 320, "sizeof mismatch for BlockRope");

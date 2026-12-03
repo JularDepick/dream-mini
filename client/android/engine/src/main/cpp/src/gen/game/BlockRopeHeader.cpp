@@ -2,6 +2,7 @@
 // class: BlockRopeHeader
 #include "gen/game/BlockRopeHeader.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/BaseSection.h"
 
 BlockRopeHeader::BlockRopeHeader()
 {
@@ -71,9 +72,11 @@ void BlockRopeHeader::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
 {
 }
 
+
+// ---- onTrigger @ 0x006db48c ----
 undefined4 BlockRopeHeader::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 // ---- onNotify @ 006db488
@@ -96,8 +99,14 @@ undefined4 BlockRopeHeader::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-void BlockRopeHeader::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockRopeHeader::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
+  int const *c = reinterpret_cast<int const *>(&arg4);
+  uint16_t const *puVar2 = arg3->getBlock(c[0], c[1], c[2]);
+  uint16_t uVar1 = *puVar2;
+  *arg1 = 0;
+  *arg2 = (uVar1 & 0x3fff) >> 0xc;
+  return 1;
 }
 
 void BlockRopeHeader::isBlockInWorkshop(World*, WCoord)
@@ -126,14 +135,18 @@ void BlockRopeHeader::onNotifyWorld(World* arg1, WCoord const& arg2, int arg3)
   return;
 }
 
+
+// ---- onTriggerVehicleWorld @ 0x006dba50 ----
 undefined4 BlockRopeHeader::onTriggerVehicleWorld(VehicleWorld*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
 {
-  return (undefined4)0;
+  return 1;
 }
 
+
+// ---- onTriggerWorld @ 0x006dba4c ----
 undefined4 BlockRopeHeader::onTriggerWorld(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void BlockRopeHeader::tryConnect(WCoord const&, WCoord const&, ClientPlayer*, World*)

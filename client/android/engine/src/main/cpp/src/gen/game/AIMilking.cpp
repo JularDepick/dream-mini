@@ -21,7 +21,7 @@ undefined4 AIMilking::willRun()
   return (undefined4)0;
 }
 
-void AIMilking::continueRun()
+int AIMilking::continueRun()
 {
 }
 

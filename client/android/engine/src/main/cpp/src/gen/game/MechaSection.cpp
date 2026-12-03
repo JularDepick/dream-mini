@@ -6,6 +6,7 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/th_abi.h"
 #include <new>
+#include "gen/game/WCoord.h"
 
 MechaSection::MechaSection()
 {
@@ -85,9 +86,16 @@ void MechaSection::addBlock(WCoord const&, Block, BlockLight)
 {
 }
 
-int MechaSection::block2Index(WCoord const&)
+// ---- block2Index @ 00d09660 ----
+int MechaSection::block2Index(WCoord const &arg1)
 {
-  return (int)0;
+  // 三维下标按 (y 轴跨度 * 段宽 + x 偏移) * 段深 + z 偏移展开.
+  int32_t x0 = (int32_t)(*thAt<0x0c, uint32_t>(this));
+  int32_t y0 = (int32_t)(*thAt<0x10, uint32_t>(this));
+  int32_t z0 = (int32_t)(*thAt<0x14, uint32_t>(this));
+  int32_t sx = (int32_t)(*thAt<0x18, uint32_t>(this));
+  int32_t sz = (int32_t)(*thAt<0x20, uint32_t>(this));
+  return ((int32_t)arg1.y - y0) * sx * sz + ((int32_t)arg1.x - x0) * sz + ((int32_t)arg1.z - z0);
 }
 
 int MechaSection::block2Index(int, int, int)

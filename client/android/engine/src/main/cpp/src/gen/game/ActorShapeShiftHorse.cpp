@@ -2,6 +2,7 @@
 // class: ActorShapeShiftHorse
 #include "gen/game/ActorShapeShiftHorse.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/th_abi.h"
 
 ActorShapeShiftHorse::ActorShapeShiftHorse()
 {

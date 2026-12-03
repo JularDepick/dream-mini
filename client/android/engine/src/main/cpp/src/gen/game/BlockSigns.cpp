@@ -67,12 +67,15 @@ undefined4 BlockSigns::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-void BlockSigns::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockSigns::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-void BlockSigns::getProtoBlockGeomID(int*, int*)
+int BlockSigns::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  *arg1 = 0;
+  *arg2 = 0;
+  return 1;
 }
 
 void BlockSigns::computeTextXform(Ogre::WorldPos&, Ogre::Quaternion&, World*, VehicleWorld*, WCoord const&)

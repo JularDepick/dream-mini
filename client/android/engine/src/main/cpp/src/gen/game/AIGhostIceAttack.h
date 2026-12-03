@@ -16,7 +16,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~AIGhostIceAttack();  // vt[0..1]
   virtual undefined4 willRun();  // vt[2] aligned-to-base:AIWizardProjectileAttack
-  virtual void continueRun();  // vt[3] aligned-to-base:AIWizardProjectileAttack
+  virtual int continueRun();  // vt[3] aligned-to-base:AIWizardProjectileAttack
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];
   unsigned int f0008_u32;  // high

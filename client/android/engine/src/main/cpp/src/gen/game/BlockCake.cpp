@@ -24,12 +24,15 @@ undefined4 BlockCake::onTrigger(World*, WCoord const&, DirectionType, ClientPlay
   return (undefined4)0;
 }
 
-void BlockCake::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockCake::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-void BlockCake::getProtoBlockGeomID(int*, int*)
+int BlockCake::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  *arg1 = 0;
+  *arg2 = 2;
+  return 1;
 }
 
 // ---- newObject @ 0x006c3030 ----

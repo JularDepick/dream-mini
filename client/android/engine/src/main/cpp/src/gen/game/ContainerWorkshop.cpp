@@ -2,6 +2,7 @@
 // class: ContainerWorkshop
 #include "gen/game/ContainerWorkshop.h"
 #include "gen/game/WCoord.h"
+#include "gen/th_abi.h"
 
 ContainerWorkshop::ContainerWorkshop()
 {
@@ -30,8 +31,12 @@ void ContainerWorkshop::onAttachUI()
 {
 }
 
+
+// ---- onDetachUI @ 0x0070effc ----
 void ContainerWorkshop::onDetachUI()
 {
+  *thAt<0x8, uint8_t>(this) = 0;
+  return;
 }
 
 void ContainerWorkshop::enterWorld(World*)

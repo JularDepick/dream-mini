@@ -12,9 +12,11 @@ void Ogre::AndroidDeleteFile(char const*)
 {
 }
 
-bool Ogre::AnimPlayTrackPred(Ogre::AnimPlayTrack*, Ogre::AnimPlayTrack*)
+// ---- AnimPlayTrackPred @ 00eba088 ----
+bool Ogre::AnimPlayTrackPred(Ogre::AnimPlayTrack *arg1, Ogre::AnimPlayTrack *arg2)
 {
-  return (bool)0;
+  // 按各自 +0x2c 处的排序键比较, 供反向排序复用同一比较器.
+  return (*(int32_t *)((char *)arg2 + 0x2c)) < (*(int32_t *)((char *)arg1 + 0x2c));
 }
 
 void Ogre::BigLittleSwapVecL(unsigned int*, int)
@@ -25,9 +27,15 @@ void Ogre::BigLittleSwapVecS(unsigned short*, int)
 {
 }
 
-bool Ogre::BindObjLessThan(_cg_ns_Ogre_Entity_BindObj*, _cg_ns_Ogre_Entity_BindObj*)
+// ---- BindObjLessThan @ 00ec0f90 ----
+bool Ogre::BindObjLessThan(_cg_ns_Ogre_Entity_BindObj *arg1, _cg_ns_Ogre_Entity_BindObj *arg2)
 {
-  return (bool)0;
+  // 任一为空即视为不小于; 否则按 +0x8 处的键升序.
+  bool less = false;
+  if (arg1 != 0 && arg2 != 0) {
+    less = (*(int32_t *)((char *)arg1 + 8)) < (*(int32_t *)((char *)arg2 + 8));
+  }
+  return less;
 }
 
 void Ogre::BrowserShowWebpage(char const*, int)
@@ -235,9 +243,11 @@ void Ogre::GetPerpendicular(Ogre::Vector3&, Ogre::Vector3&, Ogre::Vector3 const&
 {
 }
 
+// ---- GetProcessUsedMemory @ 00ee0054 ----
 undefined4 Ogre::GetProcessUsedMemory()
 {
-  return (undefined4)0;
+  // 原库在无平台实现时恒返回 0.
+  return 0;
 }
 
 undefined4 Ogre::GetQQUserInfo()
@@ -264,9 +274,11 @@ undefined4 Ogre::GetShouQParams()
   return (undefined4)0;
 }
 
+// ---- GetSpecialReviewMode @ 00ee08dc ----
 undefined4 Ogre::GetSpecialReviewMode()
 {
-  return (undefined4)0;
+  // 原库在无平台实现时恒返回 0.
+  return 0;
 }
 
 undefined4 Ogre::GetTimeStamp()
@@ -538,9 +550,11 @@ bool Ogre::ParamCompare(Ogre::MaterialParam*, Ogre::MaterialParam*)
   return (bool)0;
 }
 
-bool Ogre::PkgLess(Ogre::FilePkgBase*, Ogre::FilePkgBase*)
+// ---- PkgLess @ 00ea479c ----
+bool Ogre::PkgLess(Ogre::FilePkgBase *arg1, Ogre::FilePkgBase *arg2)
 {
-  return (bool)0;
+  // 按各自 +0xc 处的序号比较, 供反向排序复用同一比较器.
+  return (*(int32_t *)((char *)arg2 + 0xc)) < (*(int32_t *)((char *)arg1 + 0xc));
 }
 
 void Ogre::PolygonRectClip(Ogre::UIFaceVert*, int, Ogre::UIFaceVert*, int, _cg_tmpl_Ogre_TRect_float_const)
@@ -688,12 +702,28 @@ void Ogre::TransformUV(Ogre::Vector2&, Ogre::Vector2 const&, Ogre::Vector2 const
 
 
 
-void Ogre::Vec3f_to_Vector3(Ogre::Vector3&, ozcollide::Vec3f const&)
+// ---- Vec3f_to_Vector3 @ 00ee1da4 ----
+void Ogre::Vec3f_to_Vector3(Ogre::Vector3 &arg1, ozcollide::Vec3f const &arg2)
 {
+  // 两边都是三个连续 float, 逐分量搬运.
+  float *dst = reinterpret_cast<float *>(&arg1);
+  float const *src = reinterpret_cast<float const *>(&arg2);
+  dst[0] = src[0];
+  dst[1] = src[1];
+  dst[2] = src[2];
+  return;
 }
 
-void Ogre::Vector3_to_Vec3f(ozcollide::Vec3f&, Ogre::Vector3 const&)
+// ---- Vector3_to_Vec3f @ 00ee1d94 ----
+void Ogre::Vector3_to_Vec3f(ozcollide::Vec3f &arg1, Ogre::Vector3 const &arg2)
 {
+  // 两边都是三个连续 float, 逐分量搬运.
+  float *dst = reinterpret_cast<float *>(&arg1);
+  float const *src = reinterpret_cast<float const *>(&arg2);
+  dst[0] = src[0];
+  dst[1] = src[1];
+  dst[2] = src[2];
+  return;
 }
 
 void Ogre::VehicleSetupDrivableShapeQueryFilterData(physx::PxFilterData*)
@@ -863,19 +893,25 @@ void Ogre::insertStr(char*, int, char const*, int)
 {
 }
 
-uint Ogre::isCCDActive(physx::PxFilterData&)
+// ---- isCCDActive @ 00b1a788 ----
+uint Ogre::isCCDActive(physx::PxFilterData &arg1)
 {
-  return (uint)0;
+  // 过滤字 +0xc 的第 29~30 位.
+  return ((*(uint32_t *)((char *)&arg1 + 0xc)) & 0x3fffffff) >> 0x1d;
 }
 
-uint Ogre::isCCTFlag(physx::PxFilterData&)
+// ---- isCCTFlag @ 00b1a7b8 ----
+uint Ogre::isCCTFlag(physx::PxFilterData &arg1)
 {
-  return (uint)0;
+  // 过滤字 +0xc 的最高两位.
+  return ((*(uint32_t *)((char *)&arg1 + 0xc)) & 0x7fffffff) >> 0x1e;
 }
 
-uint Ogre::isVehicleFlag(physx::PxFilterData&)
+// ---- isVehicleFlag @ 00b1a7e8 ----
+uint Ogre::isVehicleFlag(physx::PxFilterData &arg1)
 {
-  return (uint)0;
+  // 过滤字 +0xc 的最高位.
+  return (*(uint32_t *)((char *)&arg1 + 0xc)) >> 0x1f;
 }
 
 bool Ogre::iswide(int)
@@ -959,4 +995,4 @@ int Ogre::versionFromStr(char const*)
   return (int)0;
 }
 
-namespace Ogre { void GameApiId() {} }
+namespace Ogre { undefined4 GameApiId() { return (undefined4)0; } }

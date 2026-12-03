@@ -2,6 +2,7 @@
 // class: ClientActorAttract
 #include "gen/game/ClientActorAttract.h"
 #include "game/World.h"
+#include "gen/th_abi.h"
 
 ClientActorAttract::ClientActorAttract()
 {

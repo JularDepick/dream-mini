@@ -16,9 +16,11 @@ int * TerrainMonsterPreview::CreateClone()
   return 0;
 }
 
+// ---- GetTypeName @ 0x009f39bc ----
 int TerrainMonsterPreview::GetTypeName()
 {
-  return (int)0;
+  // 原库返回 .rodata@0x19a39b4 处的常量字符串.
+  return (int)(intptr_t)"TerrainMonsterPreview";
 }
 
 // ---- UpdateSelf @ 009f3f8c

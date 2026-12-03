@@ -25,7 +25,7 @@ undefined4 AIFlyAttack::willRun()
   return (undefined4)0;
 }
 
-void AIFlyAttack::continueRun()
+int AIFlyAttack::continueRun()
 {
 }
 

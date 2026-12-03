@@ -16,7 +16,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~AILeapAtTarget();  // vt[0..1]
   virtual undefined4 willRun();  // vt[2] aligned-to-base:AIBase
-  virtual void continueRun();  // vt[3] aligned-to-base:AIBase
+  virtual int continueRun();  // vt[3] aligned-to-base:AIBase
   virtual void start();  // vt[5]
   virtual undefined4 canInterruptInteract();  // vt[8]
   virtual undefined4 canInterruptedByInteract();  // vt[9]

@@ -18,9 +18,11 @@ void SlabMaterial::init(int)
 {
 }
 
+// ---- getClassName @ 0x006e755c ----
 int SlabMaterial::getClassName() const
 {
-  return (int)0;
+  // 原库返回 .rodata@0x19a705c 处的常量字符串.
+  return (int)(intptr_t)"SlabMaterial";
 }
 
 int SlabMaterial::getGeomName()

@@ -26,8 +26,8 @@ public:
                                float f5, float f6, int n7) override;                  // vt[39]
   void dropBlockAsItem(World *w1, WCoord const &p2, int n3, BLOCK_MINE_TYPE m4,
                        float f5) override;                                          // vt[60]
-  void getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p4) override;   // vt[80]
-  void getProtoBlockGeomID(int *p1, int *p2) override;                                // vt[81]
+  int getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p4) override;   // vt[80]
+  int getProtoBlockGeomID(int *p1, int *p2) override;                                // vt[81]
   virtual undefined4 getInitialDataOnPlaced(long long key1, WCoord const &p2);         // vt[84] 本类新增槽
   virtual bool getSelectMethod();                                                     // vt[85] 本类新增槽
 

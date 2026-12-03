@@ -22,7 +22,7 @@ public:
   virtual undefined4 hasActorCollidedWithBlockLogic();  // vt[44]
   virtual undefined4 onActorCollidedWithBlock(World*, WCoord const&, ClientActor*);  // vt[45] aligned-to-base:ModelBlockMaterial
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----
   void checkExplode(World*, WCoord const&, int, ClientActor*, bool);  // 0x006ec85c
   int * newObject();  // 0x006c2fd8

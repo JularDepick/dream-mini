@@ -29,7 +29,7 @@ undefined4 AIBegEx::willRun()
   return (undefined4)0;
 }
 
-void AIBegEx::continueRun()
+int AIBegEx::continueRun()
 {
 }
 

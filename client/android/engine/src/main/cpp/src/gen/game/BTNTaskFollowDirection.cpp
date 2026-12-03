@@ -2,6 +2,7 @@
 // class: BTNTaskFollowDirection
 #include "gen/game/BTNTaskFollowDirection.h"
 #include "gen/game/NavigationPath.h"
+#include "gen/th_abi.h"
 
 BTNTaskFollowDirection::BTNTaskFollowDirection()
 {

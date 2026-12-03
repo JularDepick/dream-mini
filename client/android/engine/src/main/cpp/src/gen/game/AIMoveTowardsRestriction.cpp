@@ -26,13 +26,13 @@ undefined4 AIMoveTowardsRestriction::willRun()
 }
 
 // ---- continueRun @ 0x006b47cc
-void AIMoveTowardsRestriction::continueRun()
+int AIMoveTowardsRestriction::continueRun()
 {
   uint8_t bVar1;
 
   bVar1 = (uint8_t)reinterpret_cast<NavigationPath *>(*(uint32_t *)((uintptr_t)f0008_u32 + 0xbc))->noPath();
   bVar1 = (uint8_t)(bVar1 ^ 1);
-  return;
+  return (int)bVar1;
 }
 
 // ---- start @ 0x006b47e4 ----

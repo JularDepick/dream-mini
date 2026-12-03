@@ -28,7 +28,7 @@ public:
   void onBlockPlacedBy(World *w1, WCoord const &p2, ClientPlayer *p3) override;      // vt[40]
   undefined4 onTrigger(World *w1, WCoord const &p2, DirectionType d3, ClientPlayer *p4,
                        Ogre::Vector3 const &v5) override;                          // vt[42]
-  void getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p4) override;  // vt[80]
+  int getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p4) override;  // vt[80]
 
   /* ---- 非虚函数 ---- */
   int *newObject();   // 0x006c334c

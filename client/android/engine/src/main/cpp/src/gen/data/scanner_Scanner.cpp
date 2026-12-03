@@ -22,6 +22,7 @@ void scanner::Scanner::choosePoint(_cg_tmpl_cv_Point_int, _cg_tmpl_std_vector_cv
 undefined4 scanner::Scanner::pointSideLine(_cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point_int)
 {
   // 原库体: 空.
+  return (undefined4)0;
 }
 
 void scanner::Scanner::preprocessedImage(cv::Mat&, int, int)

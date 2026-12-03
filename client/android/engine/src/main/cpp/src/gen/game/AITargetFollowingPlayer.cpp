@@ -25,7 +25,7 @@ undefined4 AITargetFollowingPlayer::willRun()
   return (undefined4)0;
 }
 
-void AITargetFollowingPlayer::continueRun()
+int AITargetFollowingPlayer::continueRun()
 {
 }
 

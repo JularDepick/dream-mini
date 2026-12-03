@@ -58,9 +58,11 @@ void BlockRegionReplicator::onNotify(World* arg1, WCoord const& arg2, int arg3)
   return;
 }
 
+
+// ---- coverNeighbor @ 0x006d8afc ----
 undefined4 BlockRegionReplicator::coverNeighbor(int, SolidBlockMaterial*, int, DirectionType)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined4 * BlockRegionReplicator::findNearestMatchedBlock(WCoord&, World*, WCoord const&, WCoord const&, WCoord const&)

@@ -1434,8 +1434,7 @@ uint EditBox::GetSelctTexLen()
 // ---- GetText @ 00f07f44
 undefined4 EditBox::GetText()
 {
-  reinterpret_cast<FontString *>((*(uint32_t *)((char *)this + 0x164)))->GetText();
-  return (undefined4)0;
+  return reinterpret_cast<FontString *>((*(uint32_t *)((char *)this + 0x164)))->GetText();
 }
 
 // ---- GetTextExtentWidth @ 00f08040

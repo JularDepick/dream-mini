@@ -257,9 +257,11 @@ undefined4 ClientMob::getOxygenUseRate()
   return (undefined4)0;
 }
 
+
+// ---- getAttackAnimTicks @ 0x0067fcec ----
 int ClientMob::getAttackAnimTicks(ATTACK_TYPE)
 {
-  return (int)0;
+  return (int)*(short *)(((int32_t)f0210_ptr) + 0x124);
 }
 
 void ClientMob::doActualAttack(ClientActor*)
@@ -892,8 +894,7 @@ undefined4 ClientMob::getBlockPathWeight(World*, WCoord const&)
 undefined4 ClientMob::getCurToolID()
 {
   // 原库固定取 5 号装备槽作为当前手持物.
-  getEquipItem(5);
-  return (undefined4)0;
+  return getEquipItem(5);
 }
 
 undefined4 ClientMob::getDisplayName()

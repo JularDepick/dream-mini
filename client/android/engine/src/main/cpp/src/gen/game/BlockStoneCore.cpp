@@ -3,6 +3,7 @@
 #include "gen/game/BlockStoneCore.h"
 #include "game/World.h"
 #include "game/ClientPlayer.h"
+#include "gen/game/BaseSection.h"
 
 // ---- BlockStoneCore @ 006eb200 ----
 BlockStoneCore::BlockStoneCore()
@@ -48,9 +49,11 @@ void BlockStoneCore::onBlockAdded(World*, WCoord const&)
 {
 }
 
+
+// ---- getPlaceBlockData @ 0x006eafe0 ----
 undefined4 BlockStoneCore::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
 {
-  return (undefined4)0;
+  return 7;
 }
 
 // ---- onBlockPlacedBy @ 006eb7dc
@@ -81,12 +84,21 @@ undefined4 BlockStoneCore::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-void BlockStoneCore::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockStoneCore::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
+  int const *c = reinterpret_cast<int const *>(&arg4);
+  uint16_t const *puVar2 = arg3->getBlock(c[0], c[1], c[2]);
+  uint16_t uVar1 = *puVar2;
+  *arg1 = (uint)((int)(uint)uVar1 >> 0xc) >> 3;
+  *arg2 = (int)(uint)uVar1 >> 0xc & 7;
+  return 1;
 }
 
-void BlockStoneCore::getProtoBlockGeomID(int*, int*)
+int BlockStoneCore::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  *arg1 = 0;
+  *arg2 = 2;
+  return 1;
 }
 
 undefined4 BlockStoneCore::getGeomMtl(BaseSection*, WCoord const&)

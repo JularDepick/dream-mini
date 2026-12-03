@@ -45,7 +45,7 @@ void BlockBananaLeaf::canPutOntoFace(WorldProxy*, WCoord const&, int)
   // 且头文件声明返回 void 与原库返回 undefined4 不符, 按口径整处跳过.
 }
 
-void BlockBananaLeaf::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockBananaLeaf::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

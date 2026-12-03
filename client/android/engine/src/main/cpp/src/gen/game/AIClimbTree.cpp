@@ -25,7 +25,7 @@ undefined4 AIClimbTree::willRun()
   return (undefined4)0;
 }
 
-void AIClimbTree::continueRun()
+int AIClimbTree::continueRun()
 {
 }
 

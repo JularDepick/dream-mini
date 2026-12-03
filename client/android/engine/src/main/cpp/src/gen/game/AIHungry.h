@@ -16,7 +16,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~AIHungry();  // vt[0..1]
   virtual undefined4 willRun();  // vt[2] aligned-to-base:AIBase
-  virtual void continueRun();  // vt[3] aligned-to-base:AIBase
+  virtual int continueRun();  // vt[3] aligned-to-base:AIBase
   virtual void start();  // vt[5]
   virtual void reset();  // vt[6]
   virtual void update();  // vt[7]

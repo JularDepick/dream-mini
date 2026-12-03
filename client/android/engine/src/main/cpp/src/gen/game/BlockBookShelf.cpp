@@ -19,9 +19,11 @@ int BlockBookShelf::getClassName() const
   return (int)0;
 }
 
+
+// ---- onTrigger @ 0x006c2d7c ----
 undefined4 BlockBookShelf::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 // ---- newObject @ 0x006c3ed0 ----

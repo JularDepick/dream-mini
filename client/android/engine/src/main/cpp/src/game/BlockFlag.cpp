@@ -62,7 +62,7 @@ undefined4 BlockFlag::onTrigger(World *w1, WCoord const &p2, DirectionType d3, C
 }
 
 // ---- getBlockGeomID @ 00dab6a0  (_ZN9BlockFlag14getBlockGeomIDEPiS0_P11BaseSectionRK6WCoord)
-void BlockFlag::getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p4)
+int BlockFlag::getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p4)
 {
   /* 原库按 32 位取坐标三轴, 顺序是 (x, y, z) = p4[0..2]. */
   int32_t const *c = (int32_t const *)(const void *)&p4;
@@ -92,4 +92,6 @@ void BlockFlag::getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &
   *p1 = 0;
   /* 原库按格值高 4 位算几何变体高度: (45 * n) / 2 + 6. */
   *p2 = (int)((45 * (int32_t)(v >> 12)) / 2 + 6);
+
+  return 1;
 }

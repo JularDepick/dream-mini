@@ -28,7 +28,7 @@ public:
   virtual undefined4 outputQuantityEnergy(World*, WCoord const&, DirectionType);  // vt[56]
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:ModelBlockMaterial
   virtual undefined4 convertDirToData(int, int);  // vt[59] aligned-to-base:ModelBlockMaterial
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c32f4
   void updateBlockData(World*, WCoord const&);  // 0x00daff3c

@@ -26,7 +26,7 @@ public:
   virtual uint canPutOntoPos(WorldProxy*, WCoord const&);  // vt[49] aligned-to-base:ModelBlockMaterial
   virtual void hasActorCollided(World*, WCoord const&, bool);  // vt[66] aligned-to-base:ModelBlockMaterial
   virtual undefined4 getPhisicMeshBitWithWorld(World*, WCoord const&, int&, int&);  // vt[73] aligned-to-base:ModelBlockMaterial
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----
   void actorCollide(World*, WCoord const&);  // 0x00daa5e8
   int * newObject();  // 0x006c30e4

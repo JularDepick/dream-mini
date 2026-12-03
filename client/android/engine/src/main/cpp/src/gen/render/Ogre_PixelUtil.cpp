@@ -96,10 +96,16 @@ uint Ogre::PixelUtil::hasAlpha(Ogre::PixelFormat format)
   return static_cast<uint>(getFlags(format)) & 1u;
 }
 
-bool Ogre::PixelUtil::isAccessible(Ogre::PixelFormat)
+// ---- isAccessible @ 0x00e77ccc
+// 原库: 格式 0 直接不可访问; 否则看标志位 1|3 (压缩或非 CPU 可读) 是否为零.
+bool Ogre::PixelUtil::isAccessible(Ogre::PixelFormat format)
 
 {
-  return (bool)0;
+  if (format == (Ogre::PixelFormat)0u)
+  {
+    return false;
+  }
+  return (static_cast<unsigned int>(getFlags(format)) & 10u) == 0u;
 }
 
 // ---- isCompressed @ 00e77a34

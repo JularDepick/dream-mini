@@ -104,7 +104,7 @@ void ColorHerbMaterial::init(int n1)
 }
 
 // ---- getBlockGeomID @ 00d9f760  (_ZN17ColorHerbMaterial14getBlockGeomIDEPiS0_P11BaseSectionRK6WCoord)
-void ColorHerbMaterial::getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p4)
+int ColorHerbMaterial::getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p4)
 {
   Gt13SectionView *sec = gt13SectionView(p3);
   Gt13Coord const &pos = gt13Coord(p4);
@@ -123,13 +123,17 @@ void ColorHerbMaterial::getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord
   /* 原库取 rng 对象 +0x2 的半字低 4 位, 换算为 (值 * 22.5 + 6.0) 后向零截断. */
   int32_t r = (int32_t)(uint32_t)(rng.f0002_u16 & 0xf);
   *p2 = (int)gt13_f2iz(gt13_fadd(gt13_fmul(gt13_i2f(r), 0x41b40000u), 0x40c00000u));
+
+  return 1;
 }
 
 // ---- getProtoBlockGeomID @ 00d9fab0  (_ZN17ColorHerbMaterial19getProtoBlockGeomIDEPiS0_)
-void ColorHerbMaterial::getProtoBlockGeomID(int *p1, int *p2)
+int ColorHerbMaterial::getProtoBlockGeomID(int *p1, int *p2)
 {
   *p1 = 0;
   *p2 = 0;
+
+  return 1;
 }
 
 // ---- createBlockMesh @ 00d9fa9c  (_ZN17ColorHerbMaterial15createBlockMeshEP11BaseSectionRK6WCoordP10SectionMesh)

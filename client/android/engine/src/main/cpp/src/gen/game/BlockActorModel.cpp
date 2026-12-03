@@ -60,14 +60,18 @@ undefined4 BlockActorModel::onTrigger(World*, WCoord const&, DirectionType, Clie
   return (undefined4)0;
 }
 
+
+// ---- canAttachedToMecha @ 0x00d90bbc ----
 undefined4 BlockActorModel::canAttachedToMecha(int, DirectionType, int, int)
 {
-  return (undefined4)0;
+  return 0;
 }
 
+
+// ---- coverNeighbor @ 0x00d90bb0 ----
 undefined4 BlockActorModel::coverNeighbor(int, SolidBlockMaterial*, int, DirectionType)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 // ---- getDrawType @ 00d90bac

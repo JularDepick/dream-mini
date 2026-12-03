@@ -37,9 +37,11 @@ void cv::FilterEngine::init(_cg_tmpl_cv_Ptr_cv_BaseFilter_const, _cg_tmpl_cv_Ptr
 {
 }
 
+// ---- remainingInputRows @ 0x017d2498
+// 原库: (源行尾 - 源行首) - 已消费行数.
 int cv::FilterEngine::remainingInputRows()
 {
-  return (int)0;
+  return static_cast<int>(f0098_u32 - f0090_u32) - static_cast<int>(f009c_u32);
 }
 
 // ---- remainingOutputRows @ 0x017d24ac

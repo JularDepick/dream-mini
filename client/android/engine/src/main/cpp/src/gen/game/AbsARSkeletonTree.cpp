@@ -16,9 +16,9 @@ void AbsARSkeletonTree::createARBoneNodes(int)
 {
 }
 
+
 undefined4 AbsARSkeletonTree::getBoneCount()
 {
-  return (undefined4)0;
 }
 
 void AbsARSkeletonTree::getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3)
@@ -71,9 +71,9 @@ byte AbsARSkeletonTree::isParallel(Ogre::Vector3 const&, Ogre::Vector3 const&)
   return (byte)0;
 }
 
+
 undefined1 AbsARSkeletonTree::isTPoseInitialized()
 {
-  return (undefined1)0;
 }
 
 void AbsARSkeletonTree::resetVRBoneMatrix4()

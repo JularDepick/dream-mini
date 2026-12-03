@@ -84,9 +84,15 @@ undefined1 PerfSampler::frameStarted()
   return (undefined1)0;
 }
 
+// ---- index @ 00eaea58 ----
 undefined4 PerfSampler::index()
 {
-  return (undefined4)0;
+  // 当前采样上下文为空时返回 -1, 否则取其后 +0x10 处的序号.
+  uintptr_t ctx = (uintptr_t)context();
+  if (ctx == 0) {
+    return 0xffffffff;
+  }
+  return (*(uint32_t *)(ctx + 0x10));
 }
 
 void PerfSampler::init(char const*, int)
@@ -110,9 +116,11 @@ bool PerfSampler::isPaused()
   return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4))) != 1);
 }
 
+// ---- max_count @ 00eae34c ----
 undefined4 PerfSampler::max_count()
 {
-  return (undefined4)0;
+  // 对象首字就是计数上限.
+  return (*(uint32_t *)((char *)this + 0x00));
 }
 
 // ---- pause @ 00eae3e4

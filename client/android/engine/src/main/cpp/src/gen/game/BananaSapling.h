@@ -23,7 +23,7 @@ public:
   virtual undefined4 onFertilized(World*, WCoord const&, int);  // vt[48]
   virtual uint canPutOntoPos(WorldProxy*, WCoord const&);  // vt[49] aligned-to-base:ModelBlockMaterial
   virtual undefined4 canStayOnPos(WorldProxy*, WCoord const&);  // vt[51] aligned-to-base:ModelBlockMaterial
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80] aligned-to-base:ModelBlockMaterial
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80] aligned-to-base:ModelBlockMaterial
   // ---- non-virtual member functions ----
   void growTree(World*, WCoord const&);  // 0x00d93204
   void markOrGrowMarked(World*, WCoord const&);  // 0x00d93344

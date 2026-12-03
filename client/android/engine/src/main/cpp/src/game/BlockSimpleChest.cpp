@@ -35,7 +35,7 @@ int BlockSimpleChest::getGeomName() { return (int)(uintptr_t) "box"; }
 undefined4 BlockSimpleChest::hasContainer() { return 1; }
 
 // ---- getBlockGeomID @ 00d9c818  (_ZN16BlockSimpleChest14getBlockGeomIDEPiS0_P11BaseSectionRK6WCoord)
-void BlockSimpleChest::getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p4)
+int BlockSimpleChest::getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p4)
 {
   G14Coord3 const &c = g14Coord(p4);
   /* 原库取方块 id 的低 16 位: 12 位起 2 位是朝向, 其上 3 位是箱体样式. */
@@ -43,13 +43,17 @@ void BlockSimpleChest::getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord 
   uint32_t v = id & 0xffffu;
   *p2 = (int)((v >> 12) & 3u);
   *p1 = (int)(((v >> 12) & 7u) >> 2);
+
+  return 1;
 }
 
 // ---- getProtoBlockGeomID @ 00d9c840  (_ZN16BlockSimpleChest19getProtoBlockGeomIDEPiS0_)
-void BlockSimpleChest::getProtoBlockGeomID(int *p1, int *p2)
+int BlockSimpleChest::getProtoBlockGeomID(int *p1, int *p2)
 {
   *p1 = 0;
   *p2 = 2;
+
+  return 1;
 }
 
 // ---- onBlockPlacedBy @ 00d9c864  (_ZN16BlockSimpleChest15onBlockPlacedByEP5WorldRK6WCoordP11ClientPlayer)

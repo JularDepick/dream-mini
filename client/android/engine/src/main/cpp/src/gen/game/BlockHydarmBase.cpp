@@ -50,9 +50,11 @@ void BlockHydarmBase::onBlockAdded(World *world, WCoord const &pos)
   return;
 }
 
+
+// ---- getPlaceBlockData @ 0x00dc0994 ----
 undefined4 BlockHydarmBase::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
 {
-  return (undefined4)0;
+  return 7;
 }
 
 // ---- onBlockPlacedBy @ 00dc123c ----
@@ -95,11 +97,11 @@ undefined4 BlockHydarmBase::convertDirToData(int arg1, int arg2)
   return ((arg1 & 8) + arg2);
 }
 
-void BlockHydarmBase::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockHydarmBase::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-void BlockHydarmBase::getProtoBlockGeomID(int*, int*)
+int BlockHydarmBase::getProtoBlockGeomID(int*, int*)
 {
 }
 

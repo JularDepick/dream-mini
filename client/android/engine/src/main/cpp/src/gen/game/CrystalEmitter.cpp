@@ -27,6 +27,7 @@ int CrystalEmitter::getClassName() const
   return (int)0;
 }
 
+
 void CrystalEmitter::hasSolidTopSurface(int)
 {
 }

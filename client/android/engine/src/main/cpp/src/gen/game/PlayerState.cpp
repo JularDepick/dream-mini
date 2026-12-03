@@ -18,9 +18,8 @@ void PlayerState::addTransition(PlayerStateTransition, PlayerStateID)
 // ---- getCurTick @ 00dfe734 ----
 undefined4 PlayerState::getCurTick()
 {
-  // 原库直接取系统时钟并作为返回值回传 (声明为 void, 结果丢弃).
-  Ogre::Timer::getSystemTick();
-  return (undefined4)0;
+  // 原库直接取系统时钟并作为返回值回传.
+  return (undefined4)Ogre::Timer::getSystemTick();
 }
 
 static_assert(sizeof(PlayerState_layout32) == 44, "sizeof mismatch for PlayerState");

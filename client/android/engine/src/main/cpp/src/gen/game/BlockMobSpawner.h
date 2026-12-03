@@ -20,7 +20,7 @@ public:
   virtual void createBlockMesh(BaseSection*, WCoord const&, SectionMesh*);  // vt[9]
   virtual undefined4 hasContainer();  // vt[30]
   virtual undefined4 createContainer(World*, WCoord const&);  // vt[31] aligned-to-base:ModelBlockMaterial
-  virtual void getProtoBlockGeomID(int*, int*);  // vt[81]
+  virtual int getProtoBlockGeomID(int*, int*);  // vt[81]
   // ---- non-virtual member functions ----
   undefined4 newObject();  // 0x006c53dc
   // ---- fields (offset / type / confidence), from struct-extract ----

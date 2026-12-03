@@ -29,7 +29,7 @@ undefined4 AIFollowOwner::willRun()
   return (undefined4)0;
 }
 
-void AIFollowOwner::continueRun()
+int AIFollowOwner::continueRun()
 {
 }
 

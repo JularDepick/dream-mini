@@ -19,7 +19,7 @@ undefined4 AIMutateFly::willRun()
   return (undefined4)0;
 }
 
-void AIMutateFly::continueRun()
+int AIMutateFly::continueRun()
 {
 }
 

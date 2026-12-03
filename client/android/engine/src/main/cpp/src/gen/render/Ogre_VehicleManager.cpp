@@ -55,9 +55,22 @@ void Ogre::VehicleManager::free(physx::PxVehicleWheels*)
 {
 }
 
+// ---- getFocusVehicle @ 0x00b22224
+// 原库: +0x38 是焦点下标, 越界或为负返回 0, 否则取 +0x04 数组的第 index 项.
 undefined4 Ogre::VehicleManager::getFocusVehicle()
 {
-  return (undefined4)0;
+  const int index = static_cast<int>(f0038_u32);
+  const int count = static_cast<int>((f0008_ptr - f0004_ptr) >> 2);
+  if (index < count && index >= 0)
+  {
+    unsigned int const* vehicles =
+        Ogre::RenderSlot::Ptr<unsigned int>(this, 0x04, f0004_ptr);
+    if (vehicles != 0)
+    {
+      return vehicles[index];
+    }
+  }
+  return 0;
 }
 
 int Ogre::VehicleManager::getVehicleId(physx::PxVehicleWheels*)

@@ -31,8 +31,8 @@ public:
   virtual undefined4 canAttachedToMecha(int, DirectionType, int, int);  // vt[57]
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:ModelBlockMaterial
   virtual undefined4 convertDirToData(int, int);  // vt[59]
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
-  virtual void getProtoBlockGeomID(int*, int*);  // vt[81]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getProtoBlockGeomID(int*, int*);  // vt[81]
   // ---- non-virtual member functions ----
   int getBlockGeomIdEx(int*, int*, int, int);  // 0x00dc2984
   undefined4 * getContainerWithSectionPos(BaseSection*, WCoord const&);  // 0x00dc29fc, 返回槽在 r0

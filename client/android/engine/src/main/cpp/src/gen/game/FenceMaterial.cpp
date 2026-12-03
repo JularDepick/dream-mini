@@ -52,11 +52,11 @@ void FenceMaterial::hasActorCollided(World*, WCoord const&, bool)
 {
 }
 
-void FenceMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int FenceMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-void FenceMaterial::getProtoBlockGeomID(int*, int*)
+int FenceMaterial::getProtoBlockGeomID(int*, int*)
 {
 }
 

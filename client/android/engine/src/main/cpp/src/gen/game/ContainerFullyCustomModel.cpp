@@ -89,9 +89,11 @@ undefined4 ContainerFullyCustomModel::canAddToChunk(Chunk* arg1)
   return (arg1 != 0);
 }
 
+
+// ---- getItemAndAttrib @ 0x006febe0 ----
 undefined4 ContainerFullyCustomModel::getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData, _cg_tmpl_google_protobuf_RepeatedField_float)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined4 ContainerFullyCustomModel::syncFullyCustomModelData(ClientPlayer*)

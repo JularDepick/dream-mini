@@ -27,13 +27,15 @@ undefined4 AIRandomSwim::willRun()
 }
 
 // ---- continueRun @ 0x006b9260
-void AIRandomSwim::continueRun()
+int AIRandomSwim::continueRun()
 {
+  int iVar1;
+
   if ((f0008_u32 == 0) ||
-      (((ClientActor *)(uintptr_t)f0008_u32)->isInWater() == 0)) {
-    return;
+      ((iVar1 = (int)((ClientActor *)(uintptr_t)f0008_u32)->isInWater()) == 0)) {
+    iVar1 = 0;
   }
-  return;
+  return iVar1;
 }
 
 // ---- start @ 006b91d8

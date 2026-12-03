@@ -63,9 +63,12 @@ void BlockMechaRotater::onNotify(World*, WCoord const&, int)
 {
 }
 
-undefined4 BlockMechaRotater::canAttachedToMecha(int, DirectionType, int, int)
+
+
+// ---- canAttachedToMecha @ 0x006cb688 ----
+undefined4 BlockMechaRotater::canAttachedToMecha(int arg1, DirectionType arg2, int arg3, int arg4)
 {
-  return (undefined4)0;
+  return arg2 != (arg1 & 7);
 }
 
 undefined4 BlockMechaRotater::convertDataByRotate(int, int)
@@ -79,7 +82,7 @@ undefined4 BlockMechaRotater::convertDirToData(int arg1, int arg2)
   return ((arg1 & 8) + arg2);
 }
 
-void BlockMechaRotater::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockMechaRotater::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

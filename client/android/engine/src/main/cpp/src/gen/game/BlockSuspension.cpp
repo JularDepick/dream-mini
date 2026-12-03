@@ -54,6 +54,7 @@ undefined4 BlockSuspension::getRenderType()
   return 3;
 }
 
+
 void BlockSuspension::hasSolidTopSurface(int)
 {
 }
@@ -96,7 +97,7 @@ undefined4 BlockSuspension::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-void BlockSuspension::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockSuspension::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

@@ -14,9 +14,11 @@ WallMaterial::~WallMaterial()
   return;
 }
 
+// ---- getClassName @ 0x006f2d60 ----
 int WallMaterial::getClassName() const
 {
-  return (int)0;
+  // 原库返回 .rodata@0x19a73dc 处的常量字符串.
+  return (int)(intptr_t)"WallMaterial";
 }
 
 int WallMaterial::getGeomName()
@@ -24,11 +26,11 @@ int WallMaterial::getGeomName()
   return (int)0;
 }
 
-void WallMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int WallMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-void WallMaterial::getProtoBlockGeomID(int*, int*)
+int WallMaterial::getProtoBlockGeomID(int*, int*)
 {
 }
 

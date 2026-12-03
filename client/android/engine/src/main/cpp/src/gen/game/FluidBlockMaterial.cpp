@@ -34,39 +34,53 @@ undefined4 FluidBlockMaterial::getDestroyTexture(Block*, BlockTexDesc&)
   return (undefined4)0;
 }
 
+
+// ---- isSolid @ 0x00daca88 ----
 undefined4 FluidBlockMaterial::isSolid()
 {
   return (undefined4)0;
 }
 
+
+// ---- isLiquid @ 0x00daca8c ----
 undefined4 FluidBlockMaterial::isLiquid()
 {
-  return (undefined4)0;
+  return (undefined4)1;
 }
 
+
+// ---- isOpaqueCube @ 0x00daca90 ----
 undefined4 FluidBlockMaterial::isOpaqueCube()
 {
   return (undefined4)0;
 }
 
+
+// ---- getRenderType @ 0x00daca94 ----
 undefined4 FluidBlockMaterial::getRenderType()
 {
-  return (undefined4)0;
+  return (undefined4)2;
 }
 
-bool FluidBlockMaterial::isBuddyBlockID(int)
+
+// ---- isBuddyBlockID @ 0x00dacab8 ----
+bool FluidBlockMaterial::isBuddyBlockID(int arg1)
 {
-  return (bool)0;
+  return ((int32_t)f0008_u32 + 1) / 2 == (arg1 + 1) / 2;
 }
 
+
+// ---- canBlocksMovement @ 0x00daca98 ----
 uint FluidBlockMaterial::canBlocksMovement(World*, WCoord const&)
 {
-  return (uint)0;
+  return f0008_u32 - 5U < 2U;
 }
 
+
+// ---- getTickRandomly @ 0x00dacaac ----
 undefined4 FluidBlockMaterial::getTickRandomly()
 {
-  return (undefined4)0;
+  return (undefined4)1;
 }
 
 void FluidBlockMaterial::onPlayRandEffect(World*, WCoord const&)
@@ -94,6 +108,8 @@ void FluidBlockMaterial::onNotify(World *world, WCoord const &pos, int)
   return;
 }
 
+
+// ---- canAttachedToMecha @ 0x00dacab0 ----
 undefined4 FluidBlockMaterial::canAttachedToMecha(int, DirectionType, int, int)
 {
   return (undefined4)0;
@@ -104,10 +120,13 @@ undefined4 FluidBlockMaterial::coverNeighbor(int, SolidBlockMaterial*, int, Dire
   return (undefined4)0;
 }
 
+
 void FluidBlockMaterial::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&)
 {
 }
 
+
+// ---- isFullHeight @ 0x00dacab4 ----
 undefined4 FluidBlockMaterial::isFullHeight()
 {
   return (undefined4)0;
@@ -156,19 +175,25 @@ uint FluidBlockMaterial::getWaterGrade(Section*, WCoord const&, WCoord const&)
   return (uint)0;
 }
 
-bool FluidBlockMaterial::isHoney(int)
+
+// ---- isHoney @ 0x00dad144 ----
+bool FluidBlockMaterial::isHoney(int arg1)
 {
-  return (bool)0;
+  return (uint32_t)(arg1 - 0xb) < 2U;
 }
 
-bool FluidBlockMaterial::isLava(int)
+
+// ---- isLava @ 0x00dacc08 ----
+bool FluidBlockMaterial::isLava(int arg1)
 {
-  return (bool)0;
+  return (uint32_t)(arg1 - 5) < 2U;
 }
 
-bool FluidBlockMaterial::isWater(int)
+
+// ---- isWater @ 0x00dacc18 ----
+bool FluidBlockMaterial::isWater(int arg1)
 {
-  return (bool)0;
+  return (uint32_t)(arg1 - 3) < 2U;
 }
 
 void FluidBlockMaterial::triggerLavaMixEffects(World*, WCoord const&)

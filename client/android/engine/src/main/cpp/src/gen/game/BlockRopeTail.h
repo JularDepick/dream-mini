@@ -30,7 +30,7 @@ public:
   virtual uint canPutOntoPos(WorldProxy*, WCoord const&);  // vt[49] aligned-to-base:ModelBlockMaterial
   virtual void canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50]
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:ModelBlockMaterial
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----
   undefined4 newObject();  // 0x006c47f4
   void onNotifyVehicleWorld(VehicleWorld*, WCoord const&, int);  // 0x006dcc1c

@@ -32,7 +32,7 @@ undefined4 * BlockEmpennage::getPhisicMeshBit(BaseSection*, WCoord const&)
   return 0;
 }
 
-void BlockEmpennage::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockEmpennage::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

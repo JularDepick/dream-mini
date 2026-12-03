@@ -22,14 +22,18 @@ undefined4 PCControl::GetButton(UIButtonKey)
   return (undefined4)0;
 }
 
-undefined4 PCControl::GetButtonDown(UIButtonKey)
+// ---- GetButtonDown @ 00a3d684 ----
+undefined4 PCControl::GetButtonDown(UIButtonKey arg1)
 {
-  return (undefined4)0;
+  // PC 端没有按键按下态, 恒返回 0.
+  return 0;
 }
 
-undefined4 PCControl::GetButtonUp(UIButtonKey)
+// ---- GetButtonUp @ 00a3d688 ----
+undefined4 PCControl::GetButtonUp(UIButtonKey arg1)
 {
-  return (undefined4)0;
+  // PC 端没有按键抬起态, 恒返回 0.
+  return 0;
 }
 
 undefined1 PCControl::GetKey(int)

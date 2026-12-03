@@ -137,9 +137,17 @@ void Ogre::OGLRenderWindow::onLostDevice()
   destroyDeviceObj();
 }
 
-void Ogre::OGLRenderWindow::onResetDevice(int, int)
+// ---- onResetDevice @ 0x00f85384
+// 原库: 记录新尺寸(+0x1c 宽 / +0x20 高), 清 +0x18, 把 +0x10 设备对象的 +0x118 也清零,
+// 最后重建设备对象.
+void Ogre::OGLRenderWindow::onResetDevice(int width, int height)
 
 {
+  f0020_u32 = static_cast<unsigned int>(height);
+  f001c_u32 = static_cast<unsigned int>(width);
+  f0018_u32 = 0u;
+  *reinterpret_cast<unsigned int*>(static_cast<uintptr_t>(f0010_u32) + 0x118) = 0u;
+  this->createDeviceObj();
 }
 
 // ---- onShutdown @ 00f8531c

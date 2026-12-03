@@ -21,7 +21,7 @@ undefined4 AIMate::willRun()
   return (undefined4)0;
 }
 
-void AIMate::continueRun()
+int AIMate::continueRun()
 {
 }
 

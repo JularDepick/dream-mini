@@ -25,7 +25,7 @@ undefined4 AILayEggInNest::willRun()
   return (undefined4)0;
 }
 
-void AILayEggInNest::continueRun()
+int AILayEggInNest::continueRun()
 {
 }
 

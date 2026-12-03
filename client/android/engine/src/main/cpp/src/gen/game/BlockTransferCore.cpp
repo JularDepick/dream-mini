@@ -79,6 +79,7 @@ void BlockTransferCore::onNotify(World*, WCoord const&, int)
 {
 }
 
+
 void BlockTransferCore::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
 }

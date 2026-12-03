@@ -30,7 +30,7 @@ public:
   virtual void dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float);  // vt[60]
   virtual undefined4 hasDestroyScore(int);  // vt[61] aligned-to-base:ModelBlockMaterial
   virtual undefined4 getDrawType();  // vt[67]
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----
   undefined4 newObject();  // 0x006c54f4
   // ---- fields (offset / type / confidence), from struct-extract ----

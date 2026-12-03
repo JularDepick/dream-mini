@@ -52,8 +52,11 @@ void BlockCustom::refreshCusotmBlock()
 {
 }
 
-void BlockCustom::getProtoBlockGeomID(int*, int*)
+int BlockCustom::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  *arg1 = 0;
+  *arg2 = 2;
+  return 1;
 }
 
 int * BlockCustom::createBlockModelProtoMesh(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

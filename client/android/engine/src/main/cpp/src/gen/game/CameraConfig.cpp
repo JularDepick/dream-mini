@@ -19,7 +19,8 @@ void CameraConfig::GetDefaultValue(unsigned char, CameraConfig&)
 {
 }
 
-void CameraConfig::copyFrom(CameraConfig const*)
+
+void CameraConfig::copyFrom(CameraConfig const* arg1)
 {
 }
 

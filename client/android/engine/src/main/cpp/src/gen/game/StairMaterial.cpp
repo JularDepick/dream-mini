@@ -14,9 +14,11 @@ StairMaterial::~StairMaterial()
   return;
 }
 
+// ---- getClassName @ 0x006e9d74 ----
 int StairMaterial::getClassName() const
 {
-  return (int)0;
+  // 原库返回 .rodata@0x19a7138 处的常量字符串.
+  return (int)(intptr_t)"StairMaterial";
 }
 
 // ---- getGeomName @ 006e9d80
@@ -57,12 +59,11 @@ undefined4 * StairMaterial::getPhisicMeshBit(BaseSection*, WCoord const&)
 }
 
 // ---- getProtoBlockGeomID @ 006e9d88 ----
-void StairMaterial::getProtoBlockGeomID(int *arg1, int *arg2)
+int StairMaterial::getProtoBlockGeomID(int *arg1, int *arg2)
 {
-  // 原库把原型几何组编号出参写 0, 几何模板编号出参写 2.
   *arg1 = 0;
   *arg2 = 2;
-  return;
+  return 1;
 }
 
 void StairMaterial::GetMeshIDFromBlocks(BaseSection*, WCoord const&, int&, bool&)

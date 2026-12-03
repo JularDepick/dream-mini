@@ -4,6 +4,7 @@
 #include "gen/game/BackPackGrid.h"
 #include "gen/th_abi.h"
 #include "stubs.h"
+#include "gen/game/_rebuild32.h"
 
 LivingAttrib::LivingAttrib()
 {
@@ -107,14 +108,18 @@ void LivingAttrib::damageArmor(float, ClientActor*)
 {
 }
 
-undefined4 LivingAttrib::getBasicAttackPoint(ATTACK_TYPE)
+// ---- getBasicAttackPoint @ 00cc0524 ----
+undefined4 LivingAttrib::getBasicAttackPoint(ATTACK_TYPE arg1)
 {
-  return (undefined4)0;
+  // 原库恒返回 0: 基础攻击点数不吃攻击类型.
+  return 0;
 }
 
-undefined4 LivingAttrib::getBasicArmorPoint(ATTACK_TYPE)
+// ---- getBasicArmorPoint @ 00cc0528 ----
+undefined4 LivingAttrib::getBasicArmorPoint(ATTACK_TYPE arg1)
 {
-  return (undefined4)0;
+  // 原库恒返回 0: 基础护甲点数不吃攻击类型.
+  return 0;
 }
 
 void LivingAttrib::SetBuffTick(int, int, int)
@@ -142,8 +147,16 @@ void LivingAttrib::addEquipBuff(int)
 {
 }
 
-void LivingAttrib::addModAttrib(int, float)
+// ---- addModAttrib @ 00cc1744 ----
+void LivingAttrib::addModAttrib(int arg1, float arg2)
 {
+  /* +0x78/+0x7c 是 float 向量的首尾; 下标在范围内时按位累加. */
+  int32_t count = (int32_t)(((*thAt<0x7c, uint32_t>(this)) - (*thAt<0x78, uint32_t>(this))) >> 2);
+  if (arg1 < count) {
+    float *slot = (float *)(rbGetPtrSlot(*thAt<0x78, uint32_t>(this)) + (uintptr_t)arg1 * 4);
+    *slot = *slot + arg2;
+  }
+  return;
 }
 
 void LivingAttrib::addNormalEffect(ActorBuff*, EffectInfo const&, BuffEffectDef const*)
@@ -311,9 +324,8 @@ int LivingAttrib::getBuffNumById(int)
 // ---- getDigProbEnchant @ 00cc1630 ----
 int LivingAttrib::getDigProbEnchant()
 {
-  // 原库取附魔槽 5 的 0x11 项数值后转 int (返回值被丢弃).
-  getEquipEnchantValue((EQUIP_SLOT_TYPE)5, (ENCHANT_TYPE)0x11, (ATTACK_TYPE)-1, (ATTACK_TARGET_TYPE)-1, 0);
-  return (int)0;
+  // 原库取附魔槽 5 的 0x11 项数值, 用 __aeabi_f2iz 截成整数后回传.
+  return (int)getEquipEnchantValue((EQUIP_SLOT_TYPE)5, (ENCHANT_TYPE)0x11, (ATTACK_TYPE)-1, (ATTACK_TARGET_TYPE)-1, 0);
 }
 
 int LivingAttrib::getEffectType(EffectInfo const&, BuffEffectDef const*)
@@ -375,9 +387,11 @@ float LivingAttrib::getKnockbackResistance()
   return 0.0f;
 }
 
-undefined4 LivingAttrib::getModAttrib(int)
+// ---- getModAttrib @ 00cc18a4 ----
+undefined4 LivingAttrib::getModAttrib(int arg1)
 {
-  return (undefined4)0;
+  /* +0x78 是 float 向量首址(32 位令牌), 按下标取一项. */
+  return (*(uint32_t *)(rbGetPtrSlot(*thAt<0x78, uint32_t>(this)) + (uintptr_t)arg1 * 4));
 }
 
 float LivingAttrib::getRandomAttValueWithStatus(int)

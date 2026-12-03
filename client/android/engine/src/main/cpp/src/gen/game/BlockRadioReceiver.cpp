@@ -15,9 +15,11 @@ int BlockRadioReceiver::getClassName() const
   return (int)0;
 }
 
+
+// ---- outputStrongEnergy @ 0x00da57e8 ----
 undefined4 BlockRadioReceiver::outputStrongEnergy(World*, WCoord const&, DirectionType)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined4 BlockRadioReceiver::outputStrongEnergy(World*, WCoord const&, WCoord const&)

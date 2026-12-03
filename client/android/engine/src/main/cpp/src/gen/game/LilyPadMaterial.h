@@ -27,8 +27,8 @@ public:
   virtual undefined4 isDoubleSide();  // vt[79]
   // ---- non-virtual member functions ----
   undefined4 blockdata2Item(int);  // 0x00dc7464
-  void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // 0x00dc753c
-  void getProtoBlockGeomID(int*, int*);  // 0x00dc77b0
+  int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // 0x00dc753c
+  int getProtoBlockGeomID(int*, int*);  // 0x00dc77b0
   uint item2Blockdata(int, int);  // 0x00dc7478
   int * newObject();  // 0x006c4668
   // ---- fields (offset / type / confidence), from struct-extract ----

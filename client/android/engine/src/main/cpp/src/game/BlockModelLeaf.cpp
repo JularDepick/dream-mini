@@ -59,13 +59,15 @@ int BlockModelLeaf::getGeomName()
 }
 
 // ---- getBlockGeomID @ 006cf138  (_ZN14BlockModelLeaf14getBlockGeomIDEPiS0_P11BaseSectionRK6WCoord)
-void BlockModelLeaf::getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p4)
+int BlockModelLeaf::getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p4)
 {
   (void)p3;
   Gt13Coord const &pos = gt13Coord(p4);
   /* 几何编号只取坐标散列的 2 位, 保证同株叶子几何一致. */
   *p2 = (int)(((uint32_t)(pos.x * 0x1f + pos.y) * 0x1f + (uint32_t)pos.z) & 3);
   *p1 = 0;
+
+  return 1;
 }
 
 // ---- getBaseTexName @ 006cf160  (_ZN14BlockModelLeaf14getBaseTexNameEPcPK8BlockDefRi)

@@ -28,14 +28,14 @@ undefined4 AIToppleOver::willRun()
 }
 
 // ---- continueRun @ 006bdf8c
-void AIToppleOver::continueRun()
+int AIToppleOver::continueRun()
 {
   uint32_t owner = (uint32_t)reinterpret_cast<ClientMob *>((uintptr_t)f0008_u32)->getTamedOwner();
   bool bVar2 = false;
   if (((*(uint32_t *)((char *)(*(uint32_t *)((char *)this + 0x8)) + 0x98)) >> 0x11 & (uint32_t)(owner != 0)) != 0) {
     bVar2 = reinterpret_cast<ClientActor *>((uintptr_t)f0008_u32)->getBeHurtTarget() == 0;
   }
-  return;
+  return (int)bVar2;
 }
 
 void AIToppleOver::start()

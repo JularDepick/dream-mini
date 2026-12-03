@@ -26,8 +26,12 @@ undefined4 AITransfiguration::willRun()
   return 1;
 }
 
-void AITransfiguration::continueRun()
+
+// ---- continueRun @ 006be06c
+int AITransfiguration::continueRun()
 {
+  /* 原库取 0x14 槽字节取反: 未变身时继续跑. */
+  return (int)(f0014_u8 ^ 1);
 }
 
 // ---- reset @ 006be074

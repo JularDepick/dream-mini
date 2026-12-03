@@ -21,8 +21,12 @@ undefined4 AIClosestDance::willRun()
   return (undefined4)0;
 }
 
-void AIClosestDance::continueRun()
+// ---- continueRun @ 006a757c
+int AIClosestDance::continueRun()
 {
+  /* 原库读 ClientMob 0x25c 槽的计数, 归一成 0/1: (uVar1 < 4) - (uVar1 >> 31). */
+  uint32_t uVar1 = *(uint32_t *)((uintptr_t)f0008_ptr + 0x25c);
+  return (int)((uint32_t)(uVar1 < 4u) - (uint32_t)((int32_t)uVar1 >> 0x1f));
 }
 
 // ---- start @ 006a7594

@@ -48,9 +48,12 @@ undefined4 BlockModelHerb::canStayOnPos(WorldProxy*, WCoord const&)
   return (undefined4)0;
 }
 
-undefined4 BlockModelHerb::canAttachedToMecha(int, DirectionType, int, int)
+
+
+// ---- canAttachedToMecha @ 0x006cea7c ----
+undefined4 BlockModelHerb::canAttachedToMecha(int arg1, DirectionType arg2, int arg3, int arg4)
 {
-  return (undefined4)0;
+  return arg2 == 4;
 }
 
 // ---- dropBlockAsItem @ 006cef7c
@@ -70,7 +73,7 @@ undefined4 BlockModelHerb::getDrawType()
   return 1;
 }
 
-void BlockModelHerb::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockModelHerb::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

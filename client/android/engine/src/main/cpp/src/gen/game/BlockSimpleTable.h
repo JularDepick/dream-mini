@@ -22,7 +22,7 @@ public:
   virtual void onBlockPlacedBy(World*, WCoord const&, ClientPlayer*);  // vt[40]
   virtual void onBlockDestroyedBy(World*, WCoord const&, int, BLOCK_DESTROY_REASON_T, ClientActor*);  // vt[41]
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:ModelBlockMaterial
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----
   void changeModel(World*, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord_const);  // 0x006e51e8
   int mergeTable(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord_const, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord_const);  // 0x006e4e88

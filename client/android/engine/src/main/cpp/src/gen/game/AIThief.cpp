@@ -19,7 +19,7 @@ undefined4 AIThief::willRun()
   return (undefined4)0;
 }
 
-void AIThief::continueRun()
+int AIThief::continueRun()
 {
 }
 

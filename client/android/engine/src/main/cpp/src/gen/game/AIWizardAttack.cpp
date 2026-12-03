@@ -25,7 +25,7 @@ undefined4 AIWizardAttack::willRun()
   return (undefined4)0;
 }
 
-void AIWizardAttack::continueRun()
+int AIWizardAttack::continueRun()
 {
 }
 

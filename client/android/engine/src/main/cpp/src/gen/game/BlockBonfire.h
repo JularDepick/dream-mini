@@ -31,8 +31,8 @@ public:
   virtual uint canPutOntoPos(WorldProxy*, WCoord const&);  // vt[49] aligned-to-base:ModelBlockMaterial
   virtual undefined4 coverNeighbor(int, SolidBlockMaterial*, int, DirectionType);  // vt[65] aligned-to-base:ModelBlockMaterial
   virtual undefined1 getBlockLightSrc(int);  // vt[76] aligned-to-base:ModelBlockMaterial
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
-  virtual void getProtoBlockGeomID(int*, int*);  // vt[81]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getProtoBlockGeomID(int*, int*);  // vt[81]
   virtual undefined4 getCollideAddHeight();  // vt[82]
   // ---- non-virtual member functions ----
   uint canBlockCatchFire(WorldProxy*, WCoord const&);  // 0x00d9644c

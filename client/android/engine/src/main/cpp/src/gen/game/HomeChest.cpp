@@ -16,9 +16,14 @@ undefined4 HomeChest::getBuddyChestTreeLevel()
   return (*(unsigned int *)((char *)(const void *)this + 0x18));
 }
 
+// ---- getChestGiftInfo @ 00b06948 ----
 int HomeChest::getChestGiftInfo()
 {
-  return (int)0;
+  // +0x24 是内嵌容器头, 首字为 0 表示尚未构造, 此时返回空指针.
+  if (f0024_u32 == 0) {
+    return 0;
+  }
+  return (int)(uintptr_t)((char *)this + 0x24);
 }
 
 // ---- getChestGiftItem @ 00b06a20
@@ -45,9 +50,14 @@ int HomeChest::getChestInfosNum()
   return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x34))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x30))))) >> (int32_t)(2)) * (-(0x55555555)));
 }
 
+// ---- getSelfChestTreeInfo @ 00b06938 ----
 int HomeChest::getSelfChestTreeInfo()
 {
-  return (int)0;
+  // +0x0c 是内嵌容器头, 首字为 0 表示尚未构造, 此时返回空指针.
+  if (f000c_u32 == 0) {
+    return 0;
+  }
+  return (int)(uintptr_t)((char *)this + 0xc);
 }
 
 // ---- getVisitInfo @ 00b06a0c

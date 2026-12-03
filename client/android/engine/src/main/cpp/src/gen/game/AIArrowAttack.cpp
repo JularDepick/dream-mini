@@ -23,7 +23,7 @@ undefined4 AIArrowAttack::willRun()
 }
 
 // ---- continueRun @ 0x006a2480
-void AIArrowAttack::continueRun()
+int AIArrowAttack::continueRun()
 {
   uint uVar1;
 
@@ -31,7 +31,7 @@ void AIArrowAttack::continueRun()
   if (uVar1 == 0) {
     uVar1 = reinterpret_cast<NavigationPath *>(*(uint32_t *)((uintptr_t)f0008_u32 + 0xbc))->noPath() ^ 1U;
   }
-  return;
+  return (int)uVar1;
 }
 
 // ---- start @ 006a23fc

@@ -25,7 +25,7 @@ undefined4 AIPatrolOnBlock::willRun()
   return (undefined4)0;
 }
 
-void AIPatrolOnBlock::continueRun()
+int AIPatrolOnBlock::continueRun()
 {
 }
 

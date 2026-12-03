@@ -29,7 +29,7 @@ public:
   virtual undefined4 outputQuantityEnergy(World*, WCoord const&, DirectionType);  // vt[56]
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:ModelBlockMaterial
   virtual undefined4 convertDirToData(int, int);  // vt[59] aligned-to-base:ModelBlockMaterial
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----
   void doEmit(World*, WCoord const&);  // 0x00da7df4
   void emitOneItem(World*, WCoord const&, Ogre::Vector3 const&, BackPackGrid*, long long);  // 0x00da7bf8

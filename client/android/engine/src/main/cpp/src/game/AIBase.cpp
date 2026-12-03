@@ -22,7 +22,7 @@ undefined4 AIBase::canInterruptedByInteract() { return 1; }
 undefined4 AIBase::getMotionType() { return 0; }
 
 // ---- continueRun @ 006a482c
-void AIBase::continueRun()
+int AIBase::continueRun()
 {
   // 原库: (**(code **)(*param_1 + 8))(); 槽 2 即纯虚 willRun.
   (void)this->willRun();

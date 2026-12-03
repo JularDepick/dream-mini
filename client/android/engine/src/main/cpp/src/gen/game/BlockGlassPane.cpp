@@ -50,7 +50,7 @@ undefined4 BlockGlassPane::baseTexNeed4BitAlpha()
   return 1;
 }
 
-void BlockGlassPane::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockGlassPane::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

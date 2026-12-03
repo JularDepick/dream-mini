@@ -22,7 +22,7 @@ public:
   virtual undefined4 convertDataByRotate(int, int);  // vt[58]
   virtual undefined4 getDrawType();  // vt[67]
   virtual undefined4 baseTexNeed4BitAlpha();  // vt[78]
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80] aligned-to-base:ModelBlockMaterial
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80] aligned-to-base:ModelBlockMaterial
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c30b4
   // ---- fields (offset / type / confidence), from struct-extract ----

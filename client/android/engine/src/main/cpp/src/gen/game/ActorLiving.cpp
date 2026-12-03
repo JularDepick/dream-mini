@@ -2,6 +2,7 @@
 // class: ActorLiving
 #include "gen/game/ActorLiving.h"
 #include "gen/game/LivingAttrib.h"
+#include "gen/th_abi.h"
 
 ActorLiving::ActorLiving()
 {
@@ -34,14 +35,18 @@ void ActorLiving::update(float param_2)
   return;
 }
 
+
+// ---- needWalkEffects @ 0x0067fbc4 ----
 undefined4 ActorLiving::needWalkEffects()
 {
-  return (undefined4)0;
+  return (undefined4)1;
 }
 
+
+// ---- preventActorSpawning @ 0x0067fbc0 ----
 undefined4 ActorLiving::preventActorSpawning()
 {
-  return (undefined4)0;
+  return (undefined4)1;
 }
 
 undefined4 ActorLiving::canBeCollidedWith()
@@ -54,23 +59,29 @@ undefined4 ActorLiving::attackedFrom(OneAttackData&, ClientActor*)
   return (undefined4)0;
 }
 
+
+// ---- canBePushed @ 0x00d63314 ----
 undefined4 ActorLiving::canBePushed()
 {
-  return (undefined4)0;
+  return f0018_u32 >> 0x1f;
 }
 
 void ActorLiving::moveToPosition(WCoord const&, float, float, int)
 {
 }
 
+
+// ---- getStepHeight @ 0x0067fbc8 ----
 undefined4 ActorLiving::getStepHeight()
 {
-  return (undefined4)0;
+  return (undefined4)0x32;
 }
 
+
+// ---- castShadow @ 0x00d6331c ----
 undefined4 ActorLiving::castShadow()
 {
-  return (undefined4)0;
+  return f0038_u32 == 0 && f003c_u32 == 0;
 }
 
 undefined4 * ActorLiving::getEyePosition()
@@ -82,9 +93,14 @@ void ActorLiving::setScale(float)
 {
 }
 
+
+// ---- getScale @ 0x00d6332c ----
 undefined4 ActorLiving::getScale()
 {
-  return (undefined4)0;
+  if (f0070_ptr == 0) {
+    return (undefined4)0x3f800000U;
+  }
+  return *(undefined4 *)((uintptr_t)f0070_ptr + 0x1bc);
 }
 
 // ---- updateScale @ 00d63340
@@ -97,9 +113,11 @@ void ActorLiving::setCustomScale(float)
 {
 }
 
+
+// ---- getCustomScale @ 0x0067fbe0 ----
 undefined4 ActorLiving::getCustomScale()
 {
-  return (undefined4)0;
+  return *reinterpret_cast<undefined4 *>(&f01f4_f32);
 }
 
 undefined4 ActorLiving::isBurning()
@@ -151,6 +169,8 @@ void ActorLiving::addHPEffect(float)
 {
 }
 
+
+// ---- checkNeedTickFactorForHPProgress @ 0x00d63310 ----
 undefined4 ActorLiving::checkNeedTickFactorForHPProgress()
 {
   return (undefined4)0;
@@ -183,13 +203,22 @@ void ActorLiving::getSoundPitch()
   // 原库仅调用未定名全局 GenRandomFloat / func_0x01884ef8 与未定义全局 uRam00d63510, 无本类字段访存, 跳过整个函数.
 }
 
-uint ActorLiving::isSameTeam(ActorLiving*)
+
+// ---- isSameTeam @ 0x00d633a4 ----
+uint ActorLiving::isSameTeam(ActorLiving* arg1)
 {
-  return (uint)0;
+  if (arg1 == 0) {
+    return 0;
+  }
+  int32_t iVar2 = (int32_t)f01c4_u32;
+  return (uint32_t)((iVar2 >> 0x1f) - iVar2) >> 0x1f & (uint32_t)(iVar2 == (int32_t)arg1->f01c4_u32);
 }
 
-void ActorLiving::addGameScoreByRule(GAMEMAKER_RULE, int)
+
+// ---- addGameScoreByRule @ 0x00d633c8 ----
+void ActorLiving::addGameScoreByRule(GAMEMAKER_RULE arg1, int arg2)
 {
+  return;
 }
 
 void ActorLiving::onBuffChange(int, int, int, int, int)
@@ -211,14 +240,18 @@ void ActorLiving::playAnim(int param_2, bool param_3, int param_4)
   return;
 }
 
+
+// ---- getOxygenUseInterval @ 0x00d63390 ----
 undefined4 ActorLiving::getOxygenUseInterval()
 {
-  return (undefined4)0;
+  return (undefined4)0x3c;
 }
 
+
+// ---- getOxygenUseRate @ 0x00d63394 ----
 undefined4 ActorLiving::getOxygenUseRate()
 {
-  return (undefined4)0;
+  return (undefined4)0x3f800000U;
 }
 
 // ---- setTeam @ 0067fbe8
@@ -233,13 +266,18 @@ void ActorLiving::doActualItemSkillAttack(ClientActor*, ATTACK_TYPE, int)
 {
 }
 
+
+// ---- getUIModelViewScale @ 0x0067fbf8 ----
 undefined4 ActorLiving::getUIModelViewScale()
 {
-  return (undefined4)0;
+  return (undefined4)0x3f800000U;
 }
 
+
+// ---- updateHPProgress @ 0x00ce4e2c ----
 void ActorLiving::updateHPProgress()
 {
+  return;
 }
 
 void ActorLiving::attachUIModelView(ModelView*, int)
@@ -265,9 +303,11 @@ undefined4 ActorLiving::getMineBlockTicks(int, int, int, BLOCK_MINE_TYPE*)
   return (undefined4)0;
 }
 
+
+// ---- getUIViewBody @ 0x00d63b68 ----
 undefined4 ActorLiving::getUIViewBody()
 {
-  return (undefined4)0;
+  return f01d4_u32;
 }
 
 int ActorLiving::hasActivatedFurnaceOxy()

@@ -25,7 +25,7 @@ undefined4 AIRideHorse::willRun()
   return (undefined4)0;
 }
 
-void AIRideHorse::continueRun()
+int AIRideHorse::continueRun()
 {
 }
 

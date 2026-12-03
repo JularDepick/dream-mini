@@ -25,7 +25,7 @@ undefined4 AIHunger::willRun()
   return (undefined4)0;
 }
 
-void AIHunger::continueRun()
+int AIHunger::continueRun()
 {
 }
 

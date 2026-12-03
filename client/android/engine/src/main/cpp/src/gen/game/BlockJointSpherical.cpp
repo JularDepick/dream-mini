@@ -43,26 +43,39 @@ void BlockJointSpherical::createBlockMeshEx(BaseSection*, WCoord const&, Section
 {
 }
 
+
+// ---- hasContainer @ 0x00dc38e8 ----
 undefined4 BlockJointSpherical::hasContainer()
 {
-  return (undefined4)0;
+  return 1;
 }
 
+
+// ---- createContainer @ 0x00dc38f8 ----
 undefined4 BlockJointSpherical::createContainer(World*, WCoord const&)
 {
-  return (undefined4)0;
+  return 0;
 }
 
-void BlockJointSpherical::onPlayRandEffect(World*, WCoord const&)
+
+// ---- onPlayRandEffect @ 0x00dc38fc ----
+void BlockJointSpherical::onPlayRandEffect(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
-void BlockJointSpherical::onBlockAdded(World*, WCoord const&)
+
+// ---- onBlockAdded @ 0x00dc38ec ----
+void BlockJointSpherical::onBlockAdded(World* arg1, WCoord const& arg2)
 {
+  return;
 }
 
-void BlockJointSpherical::onBlockRemoved(World*, WCoord const&, int, int)
+
+// ---- onBlockRemoved @ 0x00dc38f0 ----
+void BlockJointSpherical::onBlockRemoved(World* arg1, WCoord const& arg2, int arg3, int arg4)
 {
+  return;
 }
 
 undefined4 BlockJointSpherical::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
@@ -79,9 +92,11 @@ void BlockJointSpherical::onNotify(World*, WCoord const&, int)
 {
 }
 
+
+// ---- canAttachedToMecha @ 0x00dc38f4 ----
 undefined4 BlockJointSpherical::canAttachedToMecha(int, DirectionType, int, int)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockJointSpherical::convertDirToData(int, int)
@@ -94,12 +109,18 @@ undefined4 BlockJointSpherical::newObject()
   return (undefined4)0;
 }
 
-void BlockJointSpherical::onNotifyVehicleWorld(VehicleWorld*, WCoord const&, int)
+
+// ---- onNotifyVehicleWorld @ 0x00dc3c08 ----
+void BlockJointSpherical::onNotifyVehicleWorld(VehicleWorld* arg1, WCoord const& arg2, int arg3)
 {
+  return;
 }
 
-void BlockJointSpherical::onNotifyWorld(World*, WCoord const&, int)
+
+// ---- onNotifyWorld @ 0x00dc3c0c ----
+void BlockJointSpherical::onNotifyWorld(World* arg1, WCoord const& arg2, int arg3)
 {
+  return;
 }
 
 void BlockJointSpherical::onTriggerVehicleWorld(VehicleWorld*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

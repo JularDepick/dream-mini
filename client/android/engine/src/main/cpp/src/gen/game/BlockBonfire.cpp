@@ -93,9 +93,10 @@ uint BlockBonfire::canPutOntoPos(WorldProxy*, WCoord const&)
   return (uint)0;
 }
 
-undefined4 BlockBonfire::coverNeighbor(int, SolidBlockMaterial*, int, DirectionType)
+
+
+undefined4 BlockBonfire::coverNeighbor(int arg1, SolidBlockMaterial* arg2, int arg3, DirectionType arg4)
 {
-  return (undefined4)0;
 }
 
 undefined1 BlockBonfire::getBlockLightSrc(int)
@@ -103,12 +104,15 @@ undefined1 BlockBonfire::getBlockLightSrc(int)
   return (undefined1)0;
 }
 
-void BlockBonfire::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockBonfire::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-void BlockBonfire::getProtoBlockGeomID(int*, int*)
+int BlockBonfire::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  *arg1 = 0;
+  *arg2 = 2;
+  return 1;
 }
 
 // ---- getCollideAddHeight @ 00d958f0

@@ -27,8 +27,8 @@ public:
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
   virtual undefined4 canAttachedToMecha(int, DirectionType, int, int);  // vt[57]
   virtual undefined4 convertDirToData(int, int);  // vt[59]
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
-  virtual void getProtoBlockGeomID(int*, int*);  // vt[81]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getProtoBlockGeomID(int*, int*);  // vt[81]
   // ---- non-virtual member functions ----
   void isBlockInWorkshop(World*, WCoord);  // 0x00daf46c
   undefined4 newObject();  // 0x006c47bc

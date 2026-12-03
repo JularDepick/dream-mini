@@ -38,9 +38,12 @@ undefined4 BlockLeafPile::canStayOnPos(WorldProxy*, WCoord const&)
   return (undefined4)0;
 }
 
-undefined4 BlockLeafPile::canAttachedToMecha(int, DirectionType, int, int)
+
+
+// ---- canAttachedToMecha @ 0x00dab734 ----
+undefined4 BlockLeafPile::canAttachedToMecha(int arg1, DirectionType arg2, int arg3, int arg4)
 {
-  return (undefined4)0;
+  return arg2 == 4;
 }
 
 // ---- getPlacedFace @ 00dab730

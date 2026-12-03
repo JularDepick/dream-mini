@@ -23,7 +23,7 @@ undefined4 AIEvade::willRun()
   return (undefined4)0;
 }
 
-void AIEvade::continueRun()
+int AIEvade::continueRun()
 {
 }
 

@@ -41,8 +41,11 @@ void BlockGravel::onBlockAdded(World*, WCoord const&)
 {
 }
 
-void BlockGravel::onBlockDestroyedBy(World*, WCoord const&, int, BLOCK_DESTROY_REASON_T, ClientActor*)
+
+// ---- onBlockDestroyedBy @ 0x00db7540 ----
+void BlockGravel::onBlockDestroyedBy(World* arg1, WCoord const& arg2, int arg3, BLOCK_DESTROY_REASON_T arg4, ClientActor* arg5)
 {
+  return;
 }
 
 void BlockGravel::onActorWalking(World*, WCoord const&, ClientActor*)

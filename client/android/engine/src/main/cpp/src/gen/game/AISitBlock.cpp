@@ -25,7 +25,7 @@ undefined4 AISitBlock::willRun()
   return (undefined4)0;
 }
 
-void AISitBlock::continueRun()
+int AISitBlock::continueRun()
 {
 }
 

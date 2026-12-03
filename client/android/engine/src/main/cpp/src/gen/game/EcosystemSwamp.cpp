@@ -14,6 +14,7 @@ EcosystemSwamp::~EcosystemSwamp()
   return;
 }
 
+
 void EcosystemSwamp::getRandomTreeGen(ChunkRandGen*)
 {
 }

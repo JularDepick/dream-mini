@@ -20,9 +20,13 @@ ModelView::~ModelView()
 {
 }
 
+// ---- CreateClone @ 00f2cd34 ----
 int * ModelView::CreateClone()
 {
-  return 0;
+  // 原库按本类尺寸分配后拷贝构造, 再逐成员复制一次.
+  ModelView *clone = new ModelView(*this);
+  CopyMembers(clone);
+  return (int *)clone;
 }
 
 int ModelView::GetTypeName()
@@ -196,9 +200,14 @@ void ModelView::getPosition(float&, float&, float&)
 {
 }
 
-undefined4 ModelView::getRotateAngle(int)
+// ---- getRotateAngle @ 00f2b5f0 ----
+undefined4 ModelView::getRotateAngle(int arg1)
 {
-  return (undefined4)0;
+  /* +0x19c 起每项 0x30 字节存一个朝向角, 只有前 6 项有效. */
+  if (arg1 < 6) {
+    return (*(uint32_t *)((char *)this + thSlotBias + arg1 * 0x30 + 0x19c));
+  }
+  return 0;
 }
 
 void ModelView::getRotation(float&, float&, float&, float&)

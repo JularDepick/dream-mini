@@ -2,6 +2,7 @@
 // class: BananaSapling
 #include "gen/game/BananaSapling.h"
 #include "game/World.h"
+#include "gen/game/BaseSection.h"
 
 BananaSapling::BananaSapling()
 {
@@ -60,8 +61,11 @@ undefined4 BananaSapling::canStayOnPos(WorldProxy*, WCoord const&)
   return (undefined4)0;
 }
 
-void BananaSapling::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BananaSapling::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
+  *arg1 = 0;
+  *arg2 = 2;
+  return 1;
 }
 
 void BananaSapling::growTree(World*, WCoord const&)

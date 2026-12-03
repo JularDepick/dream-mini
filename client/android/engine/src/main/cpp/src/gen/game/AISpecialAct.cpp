@@ -25,7 +25,7 @@ undefined4 AISpecialAct::willRun()
   return (undefined4)0;
 }
 
-void AISpecialAct::continueRun()
+int AISpecialAct::continueRun()
 {
 }
 

@@ -18,9 +18,11 @@ void UnloadBlockMaterial::init(int)
 {
 }
 
+// ---- getClassName @ 0x006c08cc ----
 int UnloadBlockMaterial::getClassName() const
 {
-  return (int)0;
+  // 原库返回 .rodata@0x19a5824 处的常量字符串.
+  return (int)(intptr_t)"UnloadBlockMaterial";
 }
 
 // ---- getRenderType @ 006c08e0

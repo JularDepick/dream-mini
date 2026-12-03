@@ -24,8 +24,8 @@ public:
   virtual void onBlockRemoved(World*, WCoord const&, int, int);  // vt[38]
   virtual void dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float);  // vt[60]
   // ---- non-virtual member functions ----
-  void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // 0x00dbcdfc
-  void getProtoBlockGeomID(int*, int*);  // 0x00dbd118
+  int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // 0x00dbcdfc
+  int getProtoBlockGeomID(int*, int*);  // 0x00dbd118
   undefined4 newObject();  // 0x006c4448
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[8];

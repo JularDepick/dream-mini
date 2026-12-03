@@ -24,7 +24,7 @@ public:
   virtual undefined4 outputStrongEnergy(World*, WCoord const&, DirectionType);  // vt[52] aligned-to-base:ModelBlockMaterial
   virtual undefined4 outputWeakEnergy(World*, WCoord const&, DirectionType);  // vt[54] aligned-to-base:ModelBlockMaterial
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:ModelBlockMaterial
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c3758
   void notifyWireNeighborsOfNeighborChange(World*, WCoord const&);  // 0x00da3050

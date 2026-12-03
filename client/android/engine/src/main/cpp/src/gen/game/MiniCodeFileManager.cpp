@@ -49,9 +49,14 @@ undefined4 MiniCodeFileManager::getInstance()
   return (undefined4)0;
 }
 
-bool MiniCodeFileManager::isEmptyString(char const*)
+// ---- isEmptyString @ 0100d2b4 ----
+bool MiniCodeFileManager::isEmptyString(char const *arg1)
 {
-  return (bool)0;
+  // 空指针与首字节为 0 都算空串.
+  if (arg1 == 0) {
+    return true;
+  }
+  return (*arg1 == '\0');
 }
 
 undefined4 MiniCodeFileManager::isExist(char const*)

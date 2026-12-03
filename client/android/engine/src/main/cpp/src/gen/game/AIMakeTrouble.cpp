@@ -21,7 +21,7 @@ undefined4 AIMakeTrouble::willRun()
   return (undefined4)0;
 }
 
-void AIMakeTrouble::continueRun()
+int AIMakeTrouble::continueRun()
 {
 }
 

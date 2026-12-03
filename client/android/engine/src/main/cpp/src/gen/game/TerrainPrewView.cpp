@@ -28,9 +28,11 @@ int * TerrainPrewView::CreateClone()
   return 0;
 }
 
+// ---- GetTypeName @ 0x009f3fa4 ----
 int TerrainPrewView::GetTypeName()
 {
-  return (int)0;
+  // 原库返回 .rodata@0x19a39a4 处的常量字符串.
+  return (int)(intptr_t)"TerrainPrewView";
 }
 
 void TerrainPrewView::UpdateSelf(float)

@@ -22,8 +22,8 @@ public:
   virtual undefined4 hasActorCollidedWithBlockLogic();  // vt[44]
   virtual undefined4 onActorCollidedWithBlock(World*, WCoord const&, ClientActor*);  // vt[45]
   virtual void hasActorCollided(World*, WCoord const&, bool);  // vt[66] aligned-to-base:ModelBlockMaterial
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80] aligned-to-base:ModelBlockMaterial
-  virtual void getProtoBlockGeomID(int*, int*);  // vt[81]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80] aligned-to-base:ModelBlockMaterial
+  virtual int getProtoBlockGeomID(int*, int*);  // vt[81]
   virtual undefined4 getCollideAddHeight();  // vt[82]
   virtual undefined4 singleNeedCross();  // vt[84]
   // ---- non-virtual member functions ----

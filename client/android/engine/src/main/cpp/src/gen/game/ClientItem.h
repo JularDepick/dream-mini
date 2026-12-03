@@ -38,7 +38,7 @@ public:
   int * createItemModel(int, ITEM_MODELDISP_TYPE, float, int, ITEM_MESH_TYPE, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00d77aa4
   void createRenderObjs();  // 0x00d77de8
   undefined4 * getItemArmorPosition();  // 0x00d78374, 返回槽在 r0
-  undefined4 * getItemID();  // 0x00d77794, 返回槽在 r0
+  undefined4 getItemID();  // 0x00d77794, 返回槽在 r0 (转交 BackPackGrid::getItemID)
   undefined4 getItemNum();  // 0x00d777a8, 返回槽在 r0
   int getRealModelItemId(int);  // 0x00d779e0
   undefined4 getServerID();  // 0x00d783cc

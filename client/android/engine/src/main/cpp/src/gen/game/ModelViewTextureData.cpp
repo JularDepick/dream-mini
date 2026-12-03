@@ -13,8 +13,13 @@ ModelViewTextureData::ModelViewTextureData()
   return;
 }
 
+// ---- ~ModelViewTextureData @ 00f2ad0c ----
 ModelViewTextureData::~ModelViewTextureData()
 {
+  f0000_u32 = 0;
+  f0004_u32 = 0;
+  f0008_u32 = 0;
+  return;
 }
 
 static_assert(sizeof(ModelViewTextureData_layout32) == 12, "sizeof mismatch for ModelViewTextureData");

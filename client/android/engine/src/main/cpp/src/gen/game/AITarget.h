@@ -16,7 +16,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~AITarget();  // vt[0..1]
   virtual undefined4 willRun() = 0;  // vt[2] descendant aligned-to-base:AIBase own=__cxa_pure_virtual
-  virtual void continueRun();  // vt[3] aligned-to-base:AIBase
+  virtual int continueRun();  // vt[3] aligned-to-base:AIBase
   virtual void start();  // vt[5]
   virtual void reset();  // vt[6]
   // ---- non-virtual member functions ----

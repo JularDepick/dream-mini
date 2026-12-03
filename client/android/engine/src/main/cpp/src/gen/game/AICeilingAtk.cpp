@@ -23,7 +23,7 @@ undefined4 AICeilingAtk::willRun()
   return (undefined4)0;
 }
 
-void AICeilingAtk::continueRun()
+int AICeilingAtk::continueRun()
 {
 }
 

@@ -22,7 +22,7 @@ public:
   virtual void onBlockPlacedBy(World*, WCoord const&, ClientPlayer*);  // vt[40]
   virtual undefined4 getDrawType();  // vt[67]
   virtual void refreshCusotmBlock();  // vt[71]
-  virtual void getProtoBlockGeomID(int*, int*);  // vt[81]
+  virtual int getProtoBlockGeomID(int*, int*);  // vt[81]
   // ---- non-virtual member functions ----
   int * createBlockModelProtoMesh(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00da1200
   int * newObject();  // 0x006c39c0

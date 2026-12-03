@@ -153,18 +153,18 @@ undefined4 BlockSimpleTable::convertDataByRotate(int n1, int n2)
 }
 
 // ---- getBlockGeomID @ 006e4374
-void BlockSimpleTable::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockSimpleTable::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
   int iVar7;
 
   iVar7 = (*(int *)((char *)this + 0x8)) + iRam006e4710;
   if (iVar7 == 0) {
-    return;
+    return 1;
   }
   if ((*(int *)((char *)this + 0x8)) + iRam006e4714 == 0) {
-    return;
+    return 1;
   }
-  return;
+  return 1;
 }
 
 // ---- changeModel @ 006e51e8

@@ -21,8 +21,13 @@ undefined4 AIItemPanic::willRun()
   return (undefined4)0;
 }
 
-void AIItemPanic::continueRun()
+
+// ---- continueRun @ 006b0e58
+int AIItemPanic::continueRun()
 {
+  /* 原库把 0x14 槽的符号位归一成 0/1: ((v >> 31) - v) >> 31. */
+  int32_t v = (int32_t)f0014_u32;
+  return (int)((uint32_t)((v >> 0x1f) - v) >> 0x1f);
 }
 
 void AIItemPanic::start()

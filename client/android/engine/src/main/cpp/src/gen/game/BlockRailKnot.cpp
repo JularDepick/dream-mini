@@ -73,12 +73,14 @@ void BlockRailKnot::onNotify(World*, WCoord const&, int)
 {
 }
 
+
+// ---- canAttachedToMecha @ 0x006d4e98 ----
 undefined4 BlockRailKnot::canAttachedToMecha(int, DirectionType, int, int)
 {
-  return (undefined4)0;
+  return 0;
 }
 
-void BlockRailKnot::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockRailKnot::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

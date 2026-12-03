@@ -39,8 +39,11 @@ undefined4 BlockMobSpawner::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
-void BlockMobSpawner::getProtoBlockGeomID(int*, int*)
+int BlockMobSpawner::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  *arg1 = 0;
+  *arg2 = 2;
+  return 1;
 }
 
 undefined4 BlockMobSpawner::newObject()

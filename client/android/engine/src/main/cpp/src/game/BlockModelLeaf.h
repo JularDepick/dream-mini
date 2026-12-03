@@ -25,7 +25,7 @@ public:
   undefined4 getDrawType() override;                                                       // vt[67]
   void getBaseTexName(char *p1, BlockDef const *p2, int &r3) override;                        // vt[77]
   undefined4 getMipmapMethod() override;                                                   // vt[79]
-  void getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p4) override;          // vt[80]
+  int getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p4) override;          // vt[80]
 
   /* ---- 非虚函数 ---- */
   BlockModelLeaf *newObject();   // 0x006c3784

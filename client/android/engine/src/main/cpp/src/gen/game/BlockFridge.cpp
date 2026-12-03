@@ -31,7 +31,7 @@ undefined4 BlockFridge::getDrawType()
   return 0;
 }
 
-void BlockFridge::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockFridge::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

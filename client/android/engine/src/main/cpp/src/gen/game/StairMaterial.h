@@ -23,7 +23,7 @@ public:
   virtual void onBlockPlacedBy(World*, WCoord const&, ClientPlayer*);  // vt[40]
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:ModelBlockMaterial
   virtual undefined4 * getPhisicMeshBit(BaseSection*, WCoord const&);  // vt[72]
-  virtual void getProtoBlockGeomID(int*, int*);  // vt[81]
+  virtual int getProtoBlockGeomID(int*, int*);  // vt[81]
   // ---- non-virtual member functions ----
   void GetMeshIDFromBlocks(BaseSection*, WCoord const&, int&, bool&);  // 0x006ea0c4
   int * newObject();  // 0x006c2efc

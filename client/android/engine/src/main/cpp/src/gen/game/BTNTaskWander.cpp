@@ -2,6 +2,7 @@
 // class: BTNTaskWander
 #include "gen/game/BTNTaskWander.h"
 #include "gen/game/NavigationPath.h"
+#include "gen/th_abi.h"
 
 // ---- BTNTaskWander @ 00fc40ec
 BTNTaskWander::BTNTaskWander()

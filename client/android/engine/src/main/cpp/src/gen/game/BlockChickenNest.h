@@ -16,7 +16,7 @@ public:
   virtual ~BlockChickenNest();  // vt[0..1]
   virtual int getClassName() const;  // vt[5]
   virtual undefined4 getDrawType();  // vt[67]
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c36d4
   // ---- fields (offset / type / confidence), from struct-extract ----

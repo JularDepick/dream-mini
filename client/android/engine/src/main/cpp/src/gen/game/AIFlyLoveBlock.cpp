@@ -25,7 +25,7 @@ undefined4 AIFlyLoveBlock::willRun()
   return (undefined4)0;
 }
 
-void AIFlyLoveBlock::continueRun()
+int AIFlyLoveBlock::continueRun()
 {
 }
 

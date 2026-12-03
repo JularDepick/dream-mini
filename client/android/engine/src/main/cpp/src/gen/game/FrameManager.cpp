@@ -1415,8 +1415,7 @@ undefined4 FrameManager::GetUIClientFrame()
   uint32_t v1 = 0;
   uint32_t v2 = 0;
   uint32_t v3 = 0;
-  this->FindLayoutFrame((*(Ogre::FixedString *)(uintptr_t)(**(uint32_t **)(iRam00f19b9c + 0xf19b94))));
-  return (undefined4)0;
+  return this->FindLayoutFrame((*(Ogre::FixedString *)(uintptr_t)(**(uint32_t **)(iRam00f19b9c + 0xf19b94))));
 }
 
 // ---- HandleMouseInOutByCapture @ 00f1c4f8

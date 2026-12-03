@@ -46,9 +46,11 @@ void BlockRangeHydarm::createCollideData(CollisionDetect*, World*, WCoord const&
   return;
 }
 
+
+// ---- getPlaceBlockData @ 0x006d6e18 ----
 undefined4 BlockRangeHydarm::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
 {
-  return (undefined4)0;
+  return 7;
 }
 
 void BlockRangeHydarm::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
@@ -83,11 +85,11 @@ undefined4 BlockRangeHydarm::convertDirToData(int arg1, int arg2)
   return ((arg1 & 8) + arg2);
 }
 
-void BlockRangeHydarm::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockRangeHydarm::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-void BlockRangeHydarm::getProtoBlockGeomID(int*, int*)
+int BlockRangeHydarm::getProtoBlockGeomID(int*, int*)
 {
 }
 

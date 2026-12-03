@@ -39,9 +39,11 @@ int Ogre::OGLShaderProgram::getUniformPtr(char const*)
   return (int)0;
 }
 
-bool Ogre::OGLShaderProgram::hasConstant(Ogre::ShaderParamUsage)
+// ---- hasConstant @ 0x00f88320
+// 原库: 用法槽只要不是 -1 就说明该常量已被声明.
+bool Ogre::OGLShaderProgram::hasConstant(Ogre::ShaderParamUsage usage)
 {
-  return (bool)0;
+  return this->getUniformPtr(usage) != 0xffffffffu;
 }
 
 bool Ogre::OGLShaderProgram::init(Ogre::OGLCompiledShader*, Ogre::OGLCompiledShader*, _cg_ns_Ogre_MaterialTemplate*)

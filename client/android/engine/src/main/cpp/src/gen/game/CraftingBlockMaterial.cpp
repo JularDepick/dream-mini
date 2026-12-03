@@ -32,7 +32,7 @@ undefined4 CraftingBlockMaterial::onTrigger(World*, WCoord const&, DirectionType
   return (undefined4)0;
 }
 
-void CraftingBlockMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int CraftingBlockMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

@@ -132,9 +132,12 @@ undefined4 BlockMaterialMgr::getRenderMaterial(Ogre::FixedString const&)
   return (undefined4)0;
 }
 
-undefined4 BlockMaterialMgr::getShareMaterial(int)
+
+
+// ---- getShareMaterial @ 0x006c64f0 ----
+undefined4 BlockMaterialMgr::getShareMaterial(int arg1)
 {
-  return (undefined4)0;
+  return *(undefined4 *)(arg1 * 4 + ((int32_t)f014c_ptr));
 }
 
 void BlockMaterialMgr::initOneBlockMaterial(BlockDef const*, int)

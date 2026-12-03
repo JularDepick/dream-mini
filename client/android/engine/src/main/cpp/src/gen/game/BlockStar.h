@@ -21,7 +21,7 @@ public:
   virtual undefined4 createContainer(World*, WCoord const&);  // vt[31]
   virtual undefined4 hasActorCollidedWithBlockLogic();  // vt[44]
   virtual undefined4 onActorCollidedWithBlock(World*, WCoord const&, ClientActor*);  // vt[45] aligned-to-base:ModelBlockMaterial
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80] aligned-to-base:ModelBlockMaterial
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80] aligned-to-base:ModelBlockMaterial
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c3504
   // ---- fields (offset / type / confidence), from struct-extract ----

@@ -29,7 +29,7 @@ undefined4 AIGhostIceAttack::willRun()
   return (undefined4)0;
 }
 
-void AIGhostIceAttack::continueRun()
+int AIGhostIceAttack::continueRun()
 {
 }
 

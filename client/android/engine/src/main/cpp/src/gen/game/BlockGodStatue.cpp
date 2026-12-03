@@ -45,7 +45,7 @@ undefined4 BlockGodStatue::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-void BlockGodStatue::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockGodStatue::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

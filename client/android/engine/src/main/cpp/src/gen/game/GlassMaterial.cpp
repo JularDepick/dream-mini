@@ -25,9 +25,11 @@ undefined4 GlassMaterial::isOpaqueCube()
   return 0;
 }
 
+
+// ---- coverNeighbor @ 0x00db40b4 ----
 undefined4 GlassMaterial::coverNeighbor(int, SolidBlockMaterial*, int, DirectionType)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 // ---- getDrawType @ 00db40b0

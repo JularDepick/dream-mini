@@ -31,7 +31,7 @@ undefined4 AIWander::willRun()
 }
 
 // ---- continueRun @ 006be204
-void AIWander::continueRun()
+int AIWander::continueRun()
 {
   uint32_t uVar1 = (uint32_t)reinterpret_cast<ActorBody *>(
       *(uint32_t *)((uintptr_t)f0008_ptr + 0x70))->hasAnimPlaying(0x15);
@@ -39,7 +39,7 @@ void AIWander::continueRun()
     uVar1 = reinterpret_cast<NavigationPath *>(
         *(uint32_t *)((uintptr_t)f0008_ptr + 0xbc))->noPath() ^ 1U;
   }
-  return;
+  return (int)uVar1;
 }
 
 // ---- start @ 0x006be150 ----

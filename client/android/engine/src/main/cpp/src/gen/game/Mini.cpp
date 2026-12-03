@@ -67,9 +67,11 @@ void Mini::mmkvGetVector(char const*, _cg_tmpl_std_vector_std_basic_string_char_
 {
 }
 
+// ---- mmkvIsValid @ 00f9a9ec ----
 undefined4 Mini::mmkvIsValid()
 {
-  return (undefined4)0;
+  // 原库恒返回 1: 本端总是视为可用.
+  return 1;
 }
 
 void Mini::mmkvRemoveValueForKey(char const*, char const*, int)

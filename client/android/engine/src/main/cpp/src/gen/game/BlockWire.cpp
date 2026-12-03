@@ -34,12 +34,15 @@ undefined4 BlockWire::getDrawType()
   return 1;
 }
 
-void BlockWire::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockWire::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-void BlockWire::getProtoBlockGeomID(int*, int*)
+int BlockWire::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  *arg1 = 0;
+  *arg2 = 0;
+  return 1;
 }
 
 // ---- newObject @ 006c2f80 ----

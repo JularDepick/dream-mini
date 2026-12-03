@@ -125,15 +125,17 @@ undefined4 BlockJar::getInitialDataOnPlaced(long long key1, WCoord const &p2)
 }
 
 // ---- getProtoBlockGeomID @ 00dc20c4  (_ZN7BlockJar19getProtoBlockGeomIDEPiS0_)
-void BlockJar::getProtoBlockGeomID(int *p1, int *p2)
+int BlockJar::getProtoBlockGeomID(int *p1, int *p2)
 {
   /* 原库 r0 另返 1; 基类把该槽登记成 void, 覆写签名随基类. */
   *p1 = 0;
   *p2 = 2;
+
+  return 1;
 }
 
 // ---- getBlockGeomID @ 00dc2214  (_ZN7BlockJar14getBlockGeomIDEPiS0_P11BaseSectionRK6WCoord)
-void BlockJar::getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p4)
+int BlockJar::getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p4)
 {
   G14Coord3 const &c = g14Coord(p4);
   /* 原库 getBlock(区域) 的落点是该格方块数据指针 (ldrh 取低 16 位), 高 4 位既是网格编号. */
@@ -144,6 +146,8 @@ void BlockJar::getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p
   if (g15GetMeshCount(m_nGeomTemplate()) <= (int)mesh)
     *p1 = 0;
   *p2 = 2;
+
+  return 1;
 }
 
 // ---- dropBlockAsItem @ 00dc2148  (_ZN7BlockJar15dropBlockAsItemEP5WorldRK6WCoord9BLOCK_MINE_TYPEf)

@@ -21,8 +21,14 @@ undefined4 AILeapAtTarget::willRun()
   return (undefined4)0;
 }
 
-void AILeapAtTarget::continueRun()
+
+// ---- continueRun @ 0x006b1d08 ----
+int AILeapAtTarget::continueRun()
 {
+  /* 原库取 (ActorBody*)f0008->0xa8 指向对象的 0xa8 处字节, 取反后返回. */
+  uintptr_t a = *(uint32_t *)((uintptr_t)f0008_u32 + 0xa8);
+  uint8_t b = *(uint8_t *)(a + 0xa8);
+  return (int)(b ^ 1);
 }
 
 void AILeapAtTarget::start()

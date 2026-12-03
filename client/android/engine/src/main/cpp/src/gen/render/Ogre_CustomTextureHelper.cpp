@@ -40,8 +40,11 @@ void Ogre::CustomTextureHelper::GetModAuthorUin()
   return;
 }
 
+// ---- GetTextureDataBuffer @ 0x00e7220c
+// 原库不读 this: 直接把首参 +0x21 (像素数据前的头长度) 写进引用出参.
 void Ogre::CustomTextureHelper::GetTextureDataBuffer(unsigned char* a1, unsigned char*& a2)
 {
+  a2 = a1 + 0x21;
 }
 
 bool Ogre::CustomTextureHelper::IsCostomTextFormat(unsigned char const*, int)

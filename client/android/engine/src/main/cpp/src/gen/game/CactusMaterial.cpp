@@ -76,7 +76,7 @@ undefined4 CactusMaterial::canStayOnPos(WorldProxy*, WCoord const&)
   return (undefined4)0;
 }
 
-void CactusMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int CactusMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

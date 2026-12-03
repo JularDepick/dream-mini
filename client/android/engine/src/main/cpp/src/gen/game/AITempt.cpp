@@ -29,7 +29,7 @@ undefined4 AITempt::willRun()
   return (undefined4)0;
 }
 
-void AITempt::continueRun()
+int AITempt::continueRun()
 {
 }
 

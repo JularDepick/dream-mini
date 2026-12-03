@@ -74,9 +74,11 @@ void BlockPortal::onPlayRandEffect(World*, WCoord const&)
 {
 }
 
+
+// ---- getPlaceBlockData @ 0x006d30e4 ----
 undefined4 BlockPortal::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 // ---- hasActorCollidedWithBlockLogic @ 006d2f1c
@@ -98,9 +100,12 @@ void BlockPortal::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
 }
 
-undefined4 BlockPortal::coverNeighbor(int, SolidBlockMaterial*, int, DirectionType)
+
+
+// ---- coverNeighbor @ 0x006d30d8 ----
+undefined4 BlockPortal::coverNeighbor(int arg1, SolidBlockMaterial* arg2, int arg3, DirectionType arg4)
 {
-  return (undefined4)0;
+  return ((int32_t)f0008_u32) == *(int *)(arg2 + 8);
 }
 
 // ---- getDrawType @ 006d2f34

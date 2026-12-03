@@ -14,14 +14,18 @@ SaplingMaterial::~SaplingMaterial()
   return;
 }
 
+// ---- getClassName @ 0x006dd600 ----
 int SaplingMaterial::getClassName() const
 {
-  return (int)0;
+  // 原库返回 .rodata@0x19a6d60 处的常量字符串.
+  return (int)(intptr_t)"SaplingMaterial";
 }
 
+// ---- getGeomName @ 0x006dd644 ----
 int SaplingMaterial::getGeomName()
 {
-  return (int)0;
+  // 原库返回 .rodata@0x19a5b04 处的常量字符串.
+  return (int)(intptr_t)"sapling";
 }
 
 void SaplingMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

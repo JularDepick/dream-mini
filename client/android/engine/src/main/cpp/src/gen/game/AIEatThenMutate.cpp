@@ -25,7 +25,7 @@ undefined4 AIEatThenMutate::willRun()
   return (undefined4)0;
 }
 
-void AIEatThenMutate::continueRun()
+int AIEatThenMutate::continueRun()
 {
 }
 

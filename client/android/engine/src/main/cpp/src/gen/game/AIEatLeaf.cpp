@@ -25,7 +25,7 @@ undefined4 AIEatLeaf::willRun()
   return (undefined4)0;
 }
 
-void AIEatLeaf::continueRun()
+int AIEatLeaf::continueRun()
 {
 }
 

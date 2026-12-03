@@ -14,7 +14,7 @@ AITarget::~AITarget()
 {
 }
 
-void AITarget::continueRun()
+int AITarget::continueRun()
 {
 }
 

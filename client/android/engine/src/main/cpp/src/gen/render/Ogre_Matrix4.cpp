@@ -191,8 +191,13 @@ void Ogre::Matrix4::makeReflectMatrix(Ogre::Vector4 const&)
 {
 }
 
-void Ogre::Matrix4::makeRotateMatrix(Ogre::Quaternion const&)
+// ---- makeRotateMatrix @ 0x00e58158
+// 原库自始至终只有一条调用: 以四元数为 this、矩阵为出参走 Quaternion::getMatrix(Matrix4&),
+// 函数体本身不再做别的写.
+void Ogre::Matrix4::makeRotateMatrix(Ogre::Quaternion const& quat)
 {
+  // getMatrix 在重建头里是非 const 成员, 而原库以 const 引用接收, 故显式去 const 后调用.
+  const_cast<Ogre::Quaternion&>(quat).getMatrix(*this);
 }
 
 // ---- makeRotateMatrix @ 0x00e583c0

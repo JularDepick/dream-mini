@@ -27,8 +27,13 @@ undefined4 AILayEggs::willRun()
   return (undefined4)0;
 }
 
-void AILayEggs::continueRun()
+
+// ---- continueRun @ 0x006b1b04 ----
+int AILayEggs::continueRun()
 {
+  /* 原库把 iVar 的符号位归一成 0/1: ((v >> 31) - v) >> 31. */
+  int32_t v = (int32_t)f0018_u32;
+  return (int)((uint32_t)((v >> 0x1f) - v) >> 0x1f);
 }
 
 // ---- start @ 0x006b1b5c ----

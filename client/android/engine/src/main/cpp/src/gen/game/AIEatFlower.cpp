@@ -25,7 +25,7 @@ undefined4 AIEatFlower::willRun()
   return (undefined4)0;
 }
 
-void AIEatFlower::continueRun()
+int AIEatFlower::continueRun()
 {
 }
 

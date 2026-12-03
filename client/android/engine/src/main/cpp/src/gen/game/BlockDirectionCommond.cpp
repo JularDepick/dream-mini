@@ -60,12 +60,15 @@ undefined4 BlockDirectionCommond::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-void BlockDirectionCommond::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockDirectionCommond::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-void BlockDirectionCommond::getProtoBlockGeomID(int*, int*)
+int BlockDirectionCommond::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  *arg1 = 0;
+  *arg2 = 0;
+  return 1;
 }
 
 // ---- newObject @ 006c36a8

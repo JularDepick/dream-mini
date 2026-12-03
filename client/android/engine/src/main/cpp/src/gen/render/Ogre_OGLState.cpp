@@ -3,6 +3,18 @@
 #include "gen/render/Ogre_OGLState.h"
 #include "gen/render/Ogre_OGLStateCache.h"
 
+// 原库这些函数都直接落到 libGLESv2 的 PLT 桩, 这里按同一签名声明.
+extern "C" void glEnable(unsigned int);
+extern "C" void glDisable(unsigned int);
+extern "C" void glDepthMask(unsigned char);
+extern "C" void glColorMask(unsigned char, unsigned char, unsigned char, unsigned char);
+
+// GLES2 枚举: GL_DEPTH_TEST 0x0b71, GL_BLEND 0x0be2 (原库字面池同值).
+namespace {
+constexpr unsigned int kGLDepthTest = 0x0b71u;
+constexpr unsigned int kGLBlend = 0x0be2u;
+}  // namespace
+
 // ---- OGLState @ 0x00f863f8 ----
 Ogre::OGLState::OGLState()
 {
@@ -109,28 +121,51 @@ void Ogre::OGLState::setBackFaceMode(bool enabled)
   ApplyBackfaceMode();
 }
 
-void Ogre::OGLState::setBlendEnable(bool)
+// ---- setBlendEnable @ 0x00f86684
+// 原库: 关时 glDisable, 开时 glEnable(GL_BLEND).
+void Ogre::OGLState::setBlendEnable(bool enabled)
 {
+  if (!enabled)
+  {
+    ::glDisable(kGLBlend);
+    return;
+  }
+  ::glEnable(kGLBlend);
 }
 
-void Ogre::OGLState::setColorMask(unsigned char)
+// ---- setColorMask @ 0x00f86650
+// 原库把掩码字节按 bit3..bit0 拆给 glColorMask 的 r/g/b/a.
+void Ogre::OGLState::setColorMask(unsigned char mask)
 {
+  ::glColorMask((unsigned char)((mask >> 3) & 1u), (unsigned char)((mask >> 2) & 1u),
+                (unsigned char)((mask >> 1) & 1u), (unsigned char)(mask & 1u));
 }
 
 void Ogre::OGLState::setCullMode(Ogre::CullMode)
 {
 }
 
-void Ogre::OGLState::setZTest(bool)
+// ---- setZTest @ 0x00f86544
+// 原库: 关时 glDisable, 开时 glEnable(GL_DEPTH_TEST).
+void Ogre::OGLState::setZTest(bool enabled)
 {
+  if (!enabled)
+  {
+    ::glDisable(kGLDepthTest);
+    return;
+  }
+  ::glEnable(kGLDepthTest);
 }
 
 void Ogre::OGLState::setZTestFunc(Ogre::CompareFunction)
 {
 }
 
-void Ogre::OGLState::setZWrite(bool)
+// ---- setZWrite @ 0x00f8656c
+// 原库直接按 flag 取 0/1 喂 glDepthMask.
+void Ogre::OGLState::setZWrite(bool enabled)
 {
+  ::glDepthMask((unsigned char)(enabled ? 1u : 0u));
 }
 
 // ---- updateRevertCache @ 0x00f8666c ----

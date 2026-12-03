@@ -2,8 +2,15 @@
 // class: HomeDrawDef
 #include "gen/game/HomeDrawDef.h"
 
+// ---- HomeDrawDef @ 00c78540 ----
 HomeDrawDef::HomeDrawDef()
 {
+  // 原库把 +0x00..+0x78 的 31 个槽位清零, 再在 +0x7c/+0x80/+0x84 就地构造三个内嵌字符串;
+  // 三个字符串的构造函数在符号表里没有名字, 该三处跳过.
+  for (uint32_t off = 0; off < 0x7c; off += 4) {
+    (*(uint32_t *)((char *)this + off)) = 0;
+  }
+  return;
 }
 
 HomeDrawDef::~HomeDrawDef()

@@ -25,7 +25,7 @@ public:
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:ModelBlockMaterial
   virtual void dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float);  // vt[60]
   virtual void ignoreCheckUpBlockWhenNotify(bool);  // vt[74]
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   virtual void doSleep(World*, ClientPlayer*, WCoord const&) const;  // vt[84]
   // ---- non-virtual member functions ----
   uint IsBedOccupied(int);  // 0x006bff60

@@ -22,12 +22,15 @@ void BlockFeedPan::createCollideData(CollisionDetect*, World*, WCoord const&)
 {
 }
 
-void BlockFeedPan::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockFeedPan::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-void BlockFeedPan::getProtoBlockGeomID(int*, int*)
+int BlockFeedPan::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  *arg1 = 0;
+  *arg2 = 2;
+  return 1;
 }
 
 // ---- newObject @ 006c305c

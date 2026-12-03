@@ -21,8 +21,12 @@ undefined4 AILookIdle::willRun()
   return (undefined4)0;
 }
 
-void AILookIdle::continueRun()
+
+// ---- continueRun @ 006b3220
+int AILookIdle::continueRun()
 {
+  /* 原库取 0xc 槽按位取反后的最高位: 槽非 0 时返回 1. */
+  return (int)(~f000c_u32 >> 0x1f);
 }
 
 void AILookIdle::start()

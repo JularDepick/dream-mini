@@ -21,7 +21,7 @@ undefined4 AIBumpAttack::willRun()
   return (undefined4)0;
 }
 
-void AIBumpAttack::continueRun()
+int AIBumpAttack::continueRun()
 {
 }
 

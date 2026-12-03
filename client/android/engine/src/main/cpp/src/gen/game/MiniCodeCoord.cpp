@@ -26,9 +26,15 @@ MiniCodeCoord::MiniCodeCoord(int arg1, int arg2, int arg3)
   return;
 }
 
+// ---- toWCoord @ 00fcd2a8 ----
 WCoord MiniCodeCoord::toWCoord()
 {
-  return WCoord();
+  // 三个 32 位分量原样搬进 WCoord; 本类非多态, 具名字段即逻辑偏移.
+  WCoord out;
+  out.x = static_cast<int32_t>(f0000_u32);
+  out.y = static_cast<int32_t>(f0004_u32);
+  out.z = static_cast<int32_t>(f0008_u32);
+  return out;
 }
 
 static_assert(sizeof(MiniCodeCoord_layout32) == 12, "sizeof mismatch for MiniCodeCoord");

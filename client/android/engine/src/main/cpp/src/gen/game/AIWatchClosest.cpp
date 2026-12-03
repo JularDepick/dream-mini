@@ -25,7 +25,7 @@ undefined4 AIWatchClosest::willRun()
   return (undefined4)0;
 }
 
-void AIWatchClosest::continueRun()
+int AIWatchClosest::continueRun()
 {
 }
 

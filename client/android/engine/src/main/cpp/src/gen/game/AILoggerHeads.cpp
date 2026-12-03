@@ -24,7 +24,7 @@ undefined4 AILoggerHeads::willRun()
   return (undefined4)0;
 }
 
-void AILoggerHeads::continueRun()
+int AILoggerHeads::continueRun()
 {
 }
 

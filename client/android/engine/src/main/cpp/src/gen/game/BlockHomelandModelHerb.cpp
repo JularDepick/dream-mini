@@ -2,6 +2,7 @@
 // class: BlockHomelandModelHerb
 #include "gen/game/BlockHomelandModelHerb.h"
 #include "gen/render/Ogre_Vector3.h"
+#include "gen/game/BaseSection.h"
 
 BlockHomelandModelHerb::BlockHomelandModelHerb()
 {
@@ -54,9 +55,12 @@ undefined4 BlockHomelandModelHerb::canStayOnPos(WorldProxy*, WCoord const&)
   return (undefined4)0;
 }
 
-undefined4 BlockHomelandModelHerb::canAttachedToMecha(int, DirectionType, int, int)
+
+
+// ---- canAttachedToMecha @ 0x00dbd61c ----
+undefined4 BlockHomelandModelHerb::canAttachedToMecha(int arg1, DirectionType arg2, int arg3, int arg4)
 {
-  return (undefined4)0;
+  return arg2 == 4;
 }
 
 // ---- getDrawType @ 00dbd62c
@@ -65,8 +69,13 @@ undefined4 BlockHomelandModelHerb::getDrawType()
   return 1;
 }
 
-void BlockHomelandModelHerb::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockHomelandModelHerb::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
+  int const *c = reinterpret_cast<int const *>(&arg4);
+  uint16_t const *puVar1 = arg3->getBlock(c[0], c[1], c[2]);
+  *arg1 = (uint)((int)(uint)*puVar1 >> 0xc == 0);
+  *arg2 = 0;
+  return 1;
 }
 
 // ---- canOnlyOnDirt @ 00dbd624

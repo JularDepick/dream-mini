@@ -14,14 +14,18 @@ WindowsMaterial::~WindowsMaterial()
   return;
 }
 
+// ---- getClassName @ 0x006f3fa8 ----
 int WindowsMaterial::getClassName() const
 {
-  return (int)0;
+  // 原库返回 .rodata@0x19a746c 处的常量字符串.
+  return (int)(intptr_t)"WindowsMaterial";
 }
 
+// ---- getGeomName @ 0x006f3fb8 ----
 int WindowsMaterial::getGeomName()
 {
-  return (int)0;
+  // 原库返回 .rodata@0x19a5f18 处的常量字符串.
+  return (int)(intptr_t)"windows";
 }
 
 void WindowsMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

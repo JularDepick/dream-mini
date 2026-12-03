@@ -25,7 +25,7 @@ undefined4 AIEatGrass::willRun()
   return (undefined4)0;
 }
 
-void AIEatGrass::continueRun()
+int AIEatGrass::continueRun()
 {
 }
 

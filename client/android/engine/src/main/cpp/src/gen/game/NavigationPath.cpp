@@ -45,9 +45,14 @@ undefined4 * NavigationPath::getActorPosition()
   return 0;
 }
 
+// ---- getPath @ 00994d34 ----
 undefined4 NavigationPath::getPath()
 {
-  return (undefined4)0;
+  // +0x10 是路径有效标志, 有效时返回 +0x0c 的路径指针.
+  if ((*(uint8_t *)((char *)this + 0x10)) == 0) {
+    return 0;
+  }
+  return (*(uint32_t *)((char *)this + 0x0c));
 }
 
 int NavigationPath::getPathLeft()

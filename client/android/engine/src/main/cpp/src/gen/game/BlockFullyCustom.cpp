@@ -52,9 +52,11 @@ void BlockFullyCustom::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
 {
 }
 
+
+// ---- canAttachedToMecha @ 0x00daf704 ----
 undefined4 BlockFullyCustom::canAttachedToMecha(int, DirectionType, int, int)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 // ---- getDrawType @ 00daf6fc

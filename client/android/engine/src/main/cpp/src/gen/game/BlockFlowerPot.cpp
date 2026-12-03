@@ -3,6 +3,7 @@
 #include "gen/game/BlockFlowerPot.h"
 #include "gen/th_abi.h"
 #include <new>
+#include "gen/game/BaseSection.h"
 
 BlockFlowerPot::BlockFlowerPot()
 {
@@ -42,8 +43,11 @@ void BlockFlowerPot::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE
 {
 }
 
-void BlockFlowerPot::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockFlowerPot::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
+  *arg1 = 0;
+  *arg2 = 2;
+  return 1;
 }
 
 undefined4 BlockFlowerPot::blockdata2Item(int, bool)

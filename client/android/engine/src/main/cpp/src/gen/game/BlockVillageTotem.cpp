@@ -98,7 +98,7 @@ uint BlockVillageTotem::canPutOntoPos(WorldProxy*, WCoord const&)
   return (uint)0;
 }
 
-void BlockVillageTotem::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockVillageTotem::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

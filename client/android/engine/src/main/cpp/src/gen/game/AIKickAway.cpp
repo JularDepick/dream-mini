@@ -21,7 +21,7 @@ undefined4 AIKickAway::willRun()
   return (undefined4)0;
 }
 
-void AIKickAway::continueRun()
+int AIKickAway::continueRun()
 {
 }
 

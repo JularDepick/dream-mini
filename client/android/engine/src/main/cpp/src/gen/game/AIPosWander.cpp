@@ -25,7 +25,7 @@ undefined4 AIPosWander::willRun()
   return (undefined4)0;
 }
 
-void AIPosWander::continueRun()
+int AIPosWander::continueRun()
 {
 }
 

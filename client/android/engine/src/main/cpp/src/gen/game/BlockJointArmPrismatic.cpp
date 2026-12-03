@@ -88,9 +88,11 @@ void BlockJointArmPrismatic::onNotify(World*, WCoord const&, int)
 {
 }
 
+
+// ---- canAttachedToMecha @ 0x00dc2704 ----
 undefined4 BlockJointArmPrismatic::canAttachedToMecha(int, DirectionType, int, int)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 undefined4 BlockJointArmPrismatic::convertDataByRotate(int, int)
@@ -104,12 +106,15 @@ undefined4 BlockJointArmPrismatic::convertDirToData(int arg1, int arg2)
   return arg1;
 }
 
-void BlockJointArmPrismatic::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockJointArmPrismatic::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-void BlockJointArmPrismatic::getProtoBlockGeomID(int*, int*)
+int BlockJointArmPrismatic::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  *arg1 = 0;
+  *arg2 = 2;
+  return 1;
 }
 
 int BlockJointArmPrismatic::getBlockGeomIdEx(int*, int*, int, int)
@@ -142,14 +147,18 @@ void BlockJointArmPrismatic::onNotifyWorld(World* arg1, WCoord const& arg2, int 
   return;
 }
 
+
+// ---- onTriggerVehicleWorld @ 0x00dc2ef8 ----
 undefined4 BlockJointArmPrismatic::onTriggerVehicleWorld(VehicleWorld*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
 {
-  return (undefined4)0;
+  return 1;
 }
 
+
+// ---- onTriggerWorld @ 0x00dc2efc ----
 undefined4 BlockJointArmPrismatic::onTriggerWorld(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void BlockJointArmPrismatic::playEffectSound(World*, WCoord const&, int)

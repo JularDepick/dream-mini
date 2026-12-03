@@ -25,7 +25,7 @@ undefined4 AIBreakDoor::willRun()
   return (undefined4)0;
 }
 
-void AIBreakDoor::continueRun()
+int AIBreakDoor::continueRun()
 {
 }
 

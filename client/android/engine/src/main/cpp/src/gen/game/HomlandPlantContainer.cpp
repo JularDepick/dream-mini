@@ -74,8 +74,14 @@ void HomlandPlantContainer::setDisplay(bool arg1)
   return;
 }
 
-void HomlandPlantContainer::setHarvestEffectOffset(WCoord)
+// ---- setHarvestEffectOffset @ 00dd7fa4 ----
+void HomlandPlantContainer::setHarvestEffectOffset(WCoord arg1)
 {
+  // 三个分量按原库顺序落 +0x88/+0x8c/+0x90.
+  (*thAt<0x88, uint32_t>(this)) = (uint32_t)arg1.x;
+  (*thAt<0x8c, uint32_t>(this)) = (uint32_t)arg1.y;
+  (*thAt<0x90, uint32_t>(this)) = (uint32_t)arg1.z;
+  return;
 }
 
 // ---- setIsBeHarvest @ 00dd802c

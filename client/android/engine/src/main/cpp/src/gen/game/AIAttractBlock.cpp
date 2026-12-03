@@ -23,7 +23,7 @@ undefined4 AIAttractBlock::willRun()
   return (undefined4)0;
 }
 
-void AIAttractBlock::continueRun()
+int AIAttractBlock::continueRun()
 {
 }
 

@@ -25,7 +25,7 @@ undefined4 AIFishBeg::willRun()
   return (undefined4)0;
 }
 
-void AIFishBeg::continueRun()
+int AIFishBeg::continueRun()
 {
 }
 

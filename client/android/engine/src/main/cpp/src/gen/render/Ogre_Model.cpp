@@ -346,9 +346,28 @@ int Ogre::Model::hasAnimPlaying(int)
   return (int)0;
 }
 
+// ---- hasCustomMesh @ 0x00ed64fc
+// 原库遍历 +0x120 起的皮肤对象表, 命中第一个 +0x05 标志非空且 +0x00 指针非空的对象,
+// 把该标志字节原样返回; 遍历完没有则返回 0.
 char Ogre::Model::hasCustomMesh()
 {
-  return (char)0;
+  const unsigned int* slots = thAt<0x120, unsigned int>(this);
+  const unsigned int count =
+      (*thAt<0x124, unsigned int>(this) - *thAt<0x120, unsigned int>(this)) >> 2;
+  for (unsigned int i = 0; i < count; i++)
+  {
+    unsigned char* skin = Ogre::RenderSlot::Ptr<unsigned char>(this, 0x120 + i * 4, slots[i]);
+    if (skin == 0)
+    {
+      continue;
+    }
+    const char flag = reinterpret_cast<char*>(skin)[5];
+    if (flag != 0 && *reinterpret_cast<int*>(skin) != 0)
+    {
+      return flag;
+    }
+  }
+  return 0;
 }
 
 undefined4 Ogre::Model::hasSubmesh(char const*)

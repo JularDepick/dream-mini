@@ -28,7 +28,7 @@ public:
                                float f5, float f6, int n7) override;                        // vt[39]
   void onBlockPlacedBy(World *w1, WCoord const &p2, ClientPlayer *p3) override;             // vt[40]
   undefined4 convertDataByRotate(int n1, int n2) override;                                  // vt[58]
-  void getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p4) override;        // vt[80]
+  int getBlockGeomID(int *p1, int *p2, BaseSection *p3, WCoord const &p4) override;        // vt[80]
 
   /* ---- 非虚函数 ---- */
   BlockDragonCup *newObject();   // 0x006c329c

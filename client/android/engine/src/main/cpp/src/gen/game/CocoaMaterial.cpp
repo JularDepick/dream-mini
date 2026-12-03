@@ -94,7 +94,7 @@ undefined4 CocoaMaterial::getDrawType()
   return 1;
 }
 
-void CocoaMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int CocoaMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

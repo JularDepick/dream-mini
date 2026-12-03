@@ -21,7 +21,7 @@ undefined4 AIBananaFanTamed::willRun()
   return (undefined4)0;
 }
 
-void AIBananaFanTamed::continueRun()
+int AIBananaFanTamed::continueRun()
 {
 }
 

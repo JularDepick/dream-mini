@@ -25,8 +25,11 @@ undefined4 AIRandomFly::willRun()
   return (undefined4)0;
 }
 
-void AIRandomFly::continueRun()
+
+// ---- continueRun @ 006b8f78
+int AIRandomFly::continueRun()
 {
+  return 1;
 }
 
 // ---- start @ 006b8f7c

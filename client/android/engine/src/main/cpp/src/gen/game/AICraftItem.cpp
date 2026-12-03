@@ -21,7 +21,7 @@ undefined4 AICraftItem::willRun()
   return (undefined4)0;
 }
 
-void AICraftItem::continueRun()
+int AICraftItem::continueRun()
 {
 }
 

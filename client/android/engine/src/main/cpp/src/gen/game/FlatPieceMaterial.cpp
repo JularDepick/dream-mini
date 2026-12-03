@@ -35,9 +35,12 @@ void FlatPieceMaterial::createCollideData(CollisionDetect*, World*, WCoord const
 {
 }
 
-undefined4 FlatPieceMaterial::canAttachedToMecha(int, DirectionType, int, int)
+
+
+// ---- canAttachedToMecha @ 0x00dab748 ----
+undefined4 FlatPieceMaterial::canAttachedToMecha(int arg1, DirectionType arg2, int arg3, int arg4)
 {
-  return (undefined4)0;
+  return arg1 == arg2;
 }
 
 // ---- getPlacedFace @ 006cf338

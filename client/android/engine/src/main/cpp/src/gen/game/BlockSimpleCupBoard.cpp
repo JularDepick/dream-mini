@@ -33,7 +33,7 @@ void BlockSimpleCupBoard::onNotify(World* arg1, WCoord const& arg2, int arg3)
   return;
 }
 
-void BlockSimpleCupBoard::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockSimpleCupBoard::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

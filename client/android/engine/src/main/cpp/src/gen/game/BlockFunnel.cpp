@@ -28,6 +28,7 @@ void BlockFunnel::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
 }
 
+
 void BlockFunnel::hasSolidTopSurface(int)
 {
 }
@@ -88,7 +89,7 @@ undefined4 BlockFunnel::convertDirToData(int arg1, int arg2)
   return ((arg1 & 8) + arg2);
 }
 
-void BlockFunnel::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockFunnel::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

@@ -41,13 +41,16 @@ uint BlockHydarmMoving::canPutOntoPos(WorldProxy* arg1, WCoord const& arg2)
   return 0;
 }
 
+
 void BlockHydarmMoving::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
 }
 
+
+// ---- canAttachedToMecha @ 0x00dc1b4c ----
 undefined4 BlockHydarmMoving::canAttachedToMecha(int, DirectionType, int, int)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 void BlockHydarmMoving::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)

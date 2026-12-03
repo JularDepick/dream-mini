@@ -36,8 +36,8 @@ public:
   virtual undefined4 convertDataByRotate(int, int);  // vt[58]
   virtual undefined4 convertDirToData(int, int);  // vt[59] aligned-to-base:ModelBlockMaterial
   virtual void getBaseTexName(char*, BlockDef const*, int&);  // vt[77]
-  virtual void getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
-  virtual void getProtoBlockGeomID(int*, int*);  // vt[81]
+  virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
+  virtual int getProtoBlockGeomID(int*, int*);  // vt[81]
   virtual void setStateIfMobInteractsWithPlate(World*, WCoord const&, int);  // vt[84]
   // ---- non-virtual member functions ----
   void doNotify(World*, WCoord const&);  // 0x006d42f4

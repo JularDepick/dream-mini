@@ -25,8 +25,13 @@ undefined4 AISeparatePanic::willRun()
   return (undefined4)0;
 }
 
-void AISeparatePanic::continueRun()
+
+// ---- continueRun @ 006b9e70
+int AISeparatePanic::continueRun()
 {
+  /* 原库把 0x1c 槽的符号位归一成 0/1: ((v >> 31) - v) >> 31. */
+  int32_t v = (int32_t)f001c_u32;
+  return (int)((uint32_t)((v >> 0x1f) - v) >> 0x1f);
 }
 
 void AISeparatePanic::start()

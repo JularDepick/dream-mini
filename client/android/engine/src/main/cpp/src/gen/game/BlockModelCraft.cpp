@@ -64,9 +64,11 @@ void BlockModelCraft::onNotify(World* arg1, WCoord const& arg2, int arg3)
   return;
 }
 
+
+// ---- coverNeighbor @ 0x006ce218 ----
 undefined4 BlockModelCraft::coverNeighbor(int, SolidBlockMaterial*, int, DirectionType)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined4 BlockModelCraft::newObject()

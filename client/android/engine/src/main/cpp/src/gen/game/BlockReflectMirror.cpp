@@ -76,12 +76,15 @@ undefined4 BlockReflectMirror::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-void BlockReflectMirror::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockReflectMirror::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-void BlockReflectMirror::getProtoBlockGeomID(int*, int*)
+int BlockReflectMirror::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  *arg1 = 0;
+  *arg2 = 0;
+  return 1;
 }
 
 int * BlockReflectMirror::createContainer(World*, WCoord const&, int, ClientActorBlockLaser*)

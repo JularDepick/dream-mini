@@ -27,7 +27,7 @@ undefined4 AIPanicBuff::willRun()
 }
 
 // ---- continueRun @ 0x006b5b90
-void AIPanicBuff::continueRun()
+int AIPanicBuff::continueRun()
 {
   uint8_t bVar1;
   uint8_t bVar2;
@@ -37,7 +37,7 @@ void AIPanicBuff::continueRun()
     0xffffffffu, 0xb0u, 0);
   bVar2 = (uint8_t)reinterpret_cast<NavigationPath *>(*(uint32_t *)((uintptr_t)f0008_u32 + 0xbc))->noPath();
   bVar1 = (uint8_t)((bVar2 ^ 1) & bVar1);
-  return;
+  return (int)bVar1;
 }
 
 void AIPanicBuff::start()

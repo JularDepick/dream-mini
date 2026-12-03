@@ -22,7 +22,7 @@ undefined4 AINpcSleep::willRun()
   return (undefined4)0;
 }
 
-void AINpcSleep::continueRun()
+int AINpcSleep::continueRun()
 {
 }
 

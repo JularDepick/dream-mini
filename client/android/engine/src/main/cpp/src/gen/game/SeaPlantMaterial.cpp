@@ -14,9 +14,11 @@ SeaPlantMaterial::~SeaPlantMaterial()
   return;
 }
 
+// ---- getClassName @ 0x006df1d4 ----
 int SeaPlantMaterial::getClassName() const
 {
-  return (int)0;
+  // 原库返回 .rodata@0x19a6d8c 处的常量字符串.
+  return (int)(intptr_t)"SeaPlantMaterial";
 }
 
 void SeaPlantMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

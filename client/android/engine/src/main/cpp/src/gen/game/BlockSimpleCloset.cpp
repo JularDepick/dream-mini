@@ -59,7 +59,7 @@ void BlockSimpleCloset::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_T
 {
 }
 
-void BlockSimpleCloset::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockSimpleCloset::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

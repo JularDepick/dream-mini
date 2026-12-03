@@ -30,7 +30,7 @@ undefined4 AITakeItem::willRun()
   return (undefined4)0;
 }
 
-void AITakeItem::continueRun()
+int AITakeItem::continueRun()
 {
 }
 

@@ -29,7 +29,7 @@ undefined4 AIGetSpecialAttackattr::willRun()
   return (undefined4)0;
 }
 
-void AIGetSpecialAttackattr::continueRun()
+int AIGetSpecialAttackattr::continueRun()
 {
 }
 

@@ -66,8 +66,13 @@ undefined4 BlockCatapult::convertDirToData(int arg1, int arg2)
   return ((arg1 & 0xc) + (arg2 & 3));
 }
 
-void BlockCatapult::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockCatapult::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
+  int const *c = reinterpret_cast<int const *>(&arg4);
+  uint16_t const *puVar1 = arg3->getBlock(c[0], c[1], c[2]);
+  *arg1 = (uint)(*puVar1 >> 0xf);
+  *arg2 = (*puVar1 & 0x3fff) >> 0xc;
+  return 1;
 }
 
 // ---- newObject @ 0x006c388c ----

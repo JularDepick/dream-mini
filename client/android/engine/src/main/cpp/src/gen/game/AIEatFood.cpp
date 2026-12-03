@@ -21,7 +21,7 @@ undefined4 AIEatFood::willRun()
   return (undefined4)0;
 }
 
-void AIEatFood::continueRun()
+int AIEatFood::continueRun()
 {
 }
 

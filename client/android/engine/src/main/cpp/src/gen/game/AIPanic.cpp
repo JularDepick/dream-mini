@@ -21,7 +21,7 @@ undefined4 AIPanic::willRun()
   return (undefined4)0;
 }
 
-void AIPanic::continueRun()
+int AIPanic::continueRun()
 {
 }
 

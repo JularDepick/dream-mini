@@ -186,7 +186,7 @@ void BlockPhotoFrame::canPutOntoFace(WorldProxy* p1, WCoord const& p2, int n3)
 }
 
 // ---- getBlockGeomID @ 006d1b34
-void BlockPhotoFrame::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+int BlockPhotoFrame::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 

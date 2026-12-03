@@ -29,7 +29,7 @@ undefined4 AIFearItem::willRun()
   return (undefined4)0;
 }
 
-void AIFearItem::continueRun()
+int AIFearItem::continueRun()
 {
 }
 
