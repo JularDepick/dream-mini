@@ -6,8 +6,12 @@ LilyPadMaterial::LilyPadMaterial()
 {
 }
 
+// ---- ~LilyPadMaterial @ 00dc7310 ----
 LilyPadMaterial::~LilyPadMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  FlatPieceMaterial::~FlatPieceMaterial();
+  return;
 }
 
 int LilyPadMaterial::getClassName() const
@@ -92,9 +96,12 @@ uint LilyPadMaterial::item2Blockdata(int arg1, int arg2)
   return uVar1;
 }
 
+// ---- newObject @ 006c4668 ----
 int * LilyPadMaterial::newObject()
 {
-  return 0;
+  // 原库按 0xa8 字节分配后调 FlatPieceMaterial::FlatPieceMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new LilyPadMaterial();
 }
 
 static_assert(sizeof(LilyPadMaterial_layout32) == 4, "sizeof mismatch for LilyPadMaterial");

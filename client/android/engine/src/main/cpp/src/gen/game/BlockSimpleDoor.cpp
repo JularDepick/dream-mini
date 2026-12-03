@@ -6,8 +6,12 @@ BlockSimpleDoor::BlockSimpleDoor()
 {
 }
 
+// ---- ~BlockSimpleDoor @ 00da1a18 ----
 BlockSimpleDoor::~BlockSimpleDoor()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  DoorMaterial::~DoorMaterial();
+  return;
 }
 
 void BlockSimpleDoor::init(int)
@@ -29,9 +33,12 @@ void BlockSimpleDoor::getBaseTexName(char*, BlockDef const*, int&)
 {
 }
 
+// ---- newObject @ 006c4480 ----
 int * BlockSimpleDoor::newObject()
 {
-  return 0;
+  // 原库按 0xb0 字节分配后调 DoorMaterial::DoorMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new BlockSimpleDoor();
 }
 
 static_assert(sizeof(BlockSimpleDoor_layout32) == 16, "sizeof mismatch for BlockSimpleDoor");

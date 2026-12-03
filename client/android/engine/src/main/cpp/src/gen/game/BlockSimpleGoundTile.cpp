@@ -6,8 +6,12 @@ BlockSimpleGoundTile::BlockSimpleGoundTile()
 {
 }
 
+// ---- ~BlockSimpleGoundTile @ 006e3c30 ----
 BlockSimpleGoundTile::~BlockSimpleGoundTile()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  CubeBlockMaterial::~CubeBlockMaterial();
+  return;
 }
 
 void BlockSimpleGoundTile::init(int)

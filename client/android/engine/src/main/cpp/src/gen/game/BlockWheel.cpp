@@ -2,16 +2,27 @@
 // class: BlockWheel
 #include "gen/game/BlockWheel.h"
 
+// ---- BlockWheel @ 006f3f20 ----
 BlockWheel::BlockWheel()
 {
+  // 原库 ModelBlockMaterial::ModelBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 反编译体没有其它字段初始化.
 }
 
+// ---- ~BlockWheel @ 006f3db0 ----
 BlockWheel::~BlockWheel()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
-void BlockWheel::init(int)
+// ---- init @ 006f3f3c ----
+void BlockWheel::init(int arg1)
 {
+  // 原库仅把实参转交 ModelBlockMaterial::init, 反编译体省略了透传参数.
+  ModelBlockMaterial::init(arg1);
+  return;
 }
 
 int BlockWheel::getClassName() const

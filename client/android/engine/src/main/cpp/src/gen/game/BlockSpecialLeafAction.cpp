@@ -6,8 +6,11 @@ BlockSpecialLeafAction::BlockSpecialLeafAction()
 {
 }
 
+// ---- onBlockDestroyedBy @ 00d924a0 ----
 void BlockSpecialLeafAction::onBlockDestroyedBy(World*, WCoord const&, int, BLOCK_DESTROY_REASON_T, ClientActor*)
 {
+  // 原库尾调 BlockArborLeafAction::TryTransform(), 其具名声明为 5 参数, 与原库无参调用形态不符, 跳过该调用.
+  return;
 }
 
 void BlockSpecialLeafAction::blockTick(World*, WCoord const&)

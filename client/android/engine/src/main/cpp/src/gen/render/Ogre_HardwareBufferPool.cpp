@@ -18,8 +18,9 @@ Ogre::HardwareBufferPool::~HardwareBufferPool()
 {
 }
 
-void Ogre::HardwareBufferPool::allocBuffer(unsigned int)
+Ogre::HardwareBuffer* Ogre::HardwareBufferPool::allocBuffer(unsigned int)
 {
+  return 0;
 }
 
 void Ogre::HardwareBufferPool::freeBuffer(Ogre::HardwareBuffer*)

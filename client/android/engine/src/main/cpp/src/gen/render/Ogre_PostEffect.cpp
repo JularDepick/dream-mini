@@ -2,6 +2,7 @@
 // class: Ogre::PostEffect
 #include "gen/render/Ogre_PostEffect.h"
 #include "gen/render/Ogre_PostEffectMgr.h"
+#include "ogre/core/OgreFixedString.h"
 
 Ogre::PostEffect::PostEffect()
 
@@ -9,11 +10,12 @@ Ogre::PostEffect::PostEffect()
 }
 
 // ---- ~PostEffect @ 0x00eb0a60 ----
-// 反编译: +0x00 vptr 写 (跳过区); 原库释放 param_1[1] 处的 FixedString.
-// 重建侧该字段为 FixedString 对象而非裸指针, 无具名 release 入口, 整个函数跳过.
+// 反编译: +0x00 vptr 写 (跳过区); 随后 FixedString::release(+0x04 处的驻留串指针).
+// 口径与 Ogre_BoneData.cpp 的同址场景一致: 4 字节槽里存的是驻留池指针, 直接交 release.
 Ogre::PostEffect::~PostEffect()
 
 {
+  Ogre::FixedString::release(reinterpret_cast<char*>(static_cast<uintptr_t>(f0004_u32)));
 }
 
 void Ogre::PostEffect::blit(Ogre::RenderTexture*, Ogre::PostEffectMgr*)

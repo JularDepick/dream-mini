@@ -2,8 +2,12 @@
 // class: BlockStoneCore
 #include "gen/game/BlockStoneCore.h"
 
+// ---- BlockStoneCore @ 006eb200 ----
 BlockStoneCore::BlockStoneCore()
 {
+  // 原库 ModelBlockMaterial::ModelBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 之后把 f00a8_u32 (原库 +0xa8) 清零.
+  f00a8_u32 = 0;
 }
 
 BlockStoneCore::~BlockStoneCore()
@@ -56,8 +60,12 @@ undefined4 BlockStoneCore::onTrigger(World*, WCoord const&, DirectionType, Clien
   return (undefined4)0;
 }
 
-void BlockStoneCore::onNotify(World*, WCoord const&, int)
+// ---- onNotify @ 006eb808 ----
+void BlockStoneCore::onNotify(World *world, WCoord const &pos, int)
 {
+  // 原库尾调 updateState(World*, WCoord const&), 第三个实参不参与.
+  updateState(world, pos);
+  return;
 }
 
 undefined4 BlockStoneCore::convertDataByRotate(int, int)

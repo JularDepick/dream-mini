@@ -6,12 +6,22 @@ EnergyLightMaterial::EnergyLightMaterial()
 {
 }
 
+// ---- ~EnergyLightMaterial @ 00da8b2c ----
 EnergyLightMaterial::~EnergyLightMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  BasicBlockMaterial::~BasicBlockMaterial();
+  return;
 }
 
-void EnergyLightMaterial::init(int)
+// ---- init @ 00da8bd0 ----
+void EnergyLightMaterial::init(int arg1)
 {
+  BasicBlockMaterial::init(arg1);
+  // 原库取 +0xc 所指向对象的 +0x3c 是否为空, 得到 0/1 后取反写入 +0xe0.
+  bool isNull = (*(int *)((char *)(uintptr_t)f000c_u32 + 0x3c) == 0);
+  f00e0_u8 = (unsigned char)(1 - (isNull ? 1 : 0));
+  return;
 }
 
 int EnergyLightMaterial::getClassName() const
@@ -35,9 +45,12 @@ void EnergyLightMaterial::setSpecialBlockActive(World*, WCoord const&, bool)
 {
 }
 
+// ---- newObject @ 006c491c ----
 int * EnergyLightMaterial::newObject()
 {
-  return 0;
+  // 原库按 0xe4 字节分配后调 BasicBlockMaterial::BasicBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new EnergyLightMaterial();
 }
 
 unsigned int EnergyLightMaterial::ACTIVE_ID = 0;

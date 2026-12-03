@@ -2,6 +2,11 @@
 // class: Ogre::OGLPixelBufferPool
 #include "gen/render/Ogre_OGLPixelBufferPool.h"
 
+#include <GLES2/gl2.h>
+
+#include "gen/render/Ogre_OGLHardwarePixelBuffer.h"
+#include "gen/render/render_ptr_slot.h"
+
 Ogre::OGLPixelBufferPool::OGLPixelBufferPool()
 
 {
@@ -83,10 +88,22 @@ undefined4 Ogre::OGLPixelBufferPool::onResetDevice()
 }
 
 // ---- releasePixelBufferSysTexture @ 0x00f87138 ----
-// 反编译: +0x14 sys texture 非空且 bool 真时调 func_0x00642fa0(未定名), 整个函数跳过.
-void Ogre::OGLPixelBufferPool::releasePixelBufferSysTexture(Ogre::OGLHardwarePixelBuffer*, bool)
-
+// 反汇编: [r1+0x14] 为 GL 纹理号, 非空且第二参真时 glDeleteTextures(1, &tex), 再清 0;
+// 末句把 this+0x50 所指计数结构的 +0x8 递减(同一 +0x8 在 createPixelBufferSysTexture 里递增).
+void Ogre::OGLPixelBufferPool::releasePixelBufferSysTexture(Ogre::OGLHardwarePixelBuffer* pixelBuffer,
+                                                           bool deleteTexture)
 {
+  if (pixelBuffer->f0014_u32 != 0) {
+    if (deleteTexture) {
+      glDeleteTextures(1, reinterpret_cast<const GLuint*>(&pixelBuffer->f0014_u32));
+    }
+    pixelBuffer->f0014_u32 = 0;
+  }
+  unsigned int* stats =
+      Ogre::RenderSlot::Ptr<unsigned int>(this, 0x50, f0050_u32);
+  if (stats != 0) {
+    stats[2] -= 1;
+  }
 }
 
 void Ogre::OGLPixelBufferPool::releaseRenderTarget(_cg_ns_Ogre_OGLTextureRenderTarget*)

@@ -6,8 +6,12 @@ CoralMaterial::CoralMaterial()
 {
 }
 
+// ---- ~CoralMaterial @ 00d9faf4 ----
 CoralMaterial::~CoralMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ColorHerbMaterial::~ColorHerbMaterial();
+  return;
 }
 
 int CoralMaterial::getClassName() const
@@ -53,9 +57,12 @@ undefined4 CoralMaterial::coverNeighbor(int, SolidBlockMaterial*, int, Direction
   return (undefined4)0;
 }
 
+// ---- newObject @ 006c421c ----
 int * CoralMaterial::newObject()
 {
-  return 0;
+  // 原库按 0xb4 字节分配后调 ColorHerbMaterial::ColorHerbMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new CoralMaterial();
 }
 
 static_assert(sizeof(CoralMaterial_layout32) == 4, "sizeof mismatch for CoralMaterial");

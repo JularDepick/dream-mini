@@ -2,16 +2,25 @@
 // class: ItemLocoMotion
 #include "gen/game/ItemLocoMotion.h"
 
+// ---- ItemLocoMotion @ 00d773d4 ----
 ItemLocoMotion::ItemLocoMotion()
 {
+  // 原库 ActorLocoMotion::ActorLocoMotion() 由构造链完成, vptr 区(+0x0) 按口径跳过; 之后初始化本类新增字段.
+  f0024_u32 = 0x19U;
+  f0028_u32 = 0x19U;
+  f002c_u32 = 0xcU;
 }
 
 ItemLocoMotion::ItemLocoMotion(ClientItem*)
 {
 }
 
+// ---- ~ItemLocoMotion @ 00d76c40 ----
 ItemLocoMotion::~ItemLocoMotion()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ActorLocoMotion::~ActorLocoMotion();
+  return;
 }
 
 void ItemLocoMotion::tick()

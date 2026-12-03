@@ -20,11 +20,17 @@ RenderSystem::~RenderSystem()
 }
 
 // ---- GetScreenColor @ 00a78368
-// 该地址上的字节不是本函数的实现: 反汇编为"把 r0 起的 4 个字写成 0x3f800000",
-// 与 (int,int) 参数表对不上 —— 符号表里这条是 ICF 折叠后的同址别名.
-// 不按折叠体猜语义, 留空实现并上报.
-void RenderSystem::GetScreenColor(int, int)
+// 反汇编(14 字节): movs r3,#0xfe; lsls r3,#0x16(=0x3f800000); str r3,[r0]/[r0+4]/[r0+8]/[r0+0xc].
+// r0 是 sret 返回缓冲, r1 全程未读 -> 原型是"按值返回四个 1.0f 的 ColourValue"。
+// 据此把声明从 (int,int)/void 订正为 ColourValue GetScreenColor(), 槽位 vt[26] 不变.
+Ogre::ColourValue RenderSystem::GetScreenColor()
 {
+  Ogre::ColourValue colour;
+  colour.mR = 1.0f;
+  colour.mG = 1.0f;
+  colour.mB = 1.0f;
+  colour.mA = 1.0f;
+  return colour;
 }
 
 // ---- getD3DDevice @ 00e7c054

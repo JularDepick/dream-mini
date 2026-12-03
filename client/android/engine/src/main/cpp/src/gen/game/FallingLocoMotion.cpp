@@ -2,8 +2,15 @@
 // class: FallingLocoMotion
 #include "gen/game/FallingLocoMotion.h"
 
+// ---- FallingLocoMotion @ 00ceff94 ----
 FallingLocoMotion::FallingLocoMotion()
 {
+  // 原库 PhysicsLocoMotion::PhysicsLocoMotion() 由构造链完成, vptr 区(+0x0) 按口径跳过;
+  // 之后初始化本类新增字段.
+  f0024_u32 = 0x62U;
+  f0028_u32 = 0x62U;
+  f002c_u32 = 0x31U;
+  f01a4_u32 = 0;
 }
 
 FallingLocoMotion::FallingLocoMotion(ClientActor*)

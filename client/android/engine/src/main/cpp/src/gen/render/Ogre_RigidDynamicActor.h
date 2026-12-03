@@ -18,10 +18,10 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual void SetLinearVelocity(Ogre::Vector3 const&);  // vt[0]
   virtual void SetAngularVelocity(Ogre::Vector3 const&);  // vt[1]
-  virtual void GetAngularVelocity();  // vt[2] aligned-to-base:Ogre::RigidBaseActor
+  virtual Ogre::Vector3 GetAngularVelocity();  // vt[2] aligned-to-base:Ogre::RigidBaseActor (sret)
   virtual void SetLinearDamping(float);  // vt[3]
   virtual void SetAngularDamping(float);  // vt[4]
-  virtual void GetLinearVelocity();  // vt[5] aligned-to-base:Ogre::RigidBaseActor
+  virtual Ogre::Vector3 GetLinearVelocity();  // vt[5] aligned-to-base:Ogre::RigidBaseActor (sret)
   virtual undefined4 IsSleeping();  // vt[6]
   virtual undefined4 GetMass();  // vt[7]
   virtual ~RigidDynamicActor();  // vt[8..9]
@@ -36,11 +36,10 @@ public:
   void SetSolverIterationCounts(unsigned int);  // 0x00b1b6bc
   void SetStabilizationThreshold(float);  // 0x00b1b690
   // ---- fields (offset / type / confidence), from struct-extract ----
-  // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
+  // 本类没有自有字段: +0x04/+0x08 两个槽全在 RigidBaseActor 里 (单继承, 子对象偏移 0).
+  // 早期生成的同名副本会把它们重新排在基类之后 (+0x0c/+0x10), 子类方法就会读错槽,
+  // 所以这里不再重复声明, 一律沿用基类字段.
   static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
-
-  unsigned int f0004_ptr;  // high
-  unsigned int f0008_u32;  // high
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

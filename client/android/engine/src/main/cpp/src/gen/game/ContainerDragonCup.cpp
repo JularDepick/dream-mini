@@ -10,8 +10,12 @@ ContainerDragonCup::ContainerDragonCup(WCoord const&)
 {
 }
 
+// ---- ~ContainerDragonCup @ 00dd4524 ----
 ContainerDragonCup::~ContainerDragonCup()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  WorldContainer::~WorldContainer();
+  return;
 }
 
 // ---- onAttachUI @ 00dd4508

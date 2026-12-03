@@ -6,8 +6,12 @@ ComparatorMaterial::ComparatorMaterial()
 {
 }
 
+// ---- ~ComparatorMaterial @ 00da4c1c ----
 ComparatorMaterial::~ComparatorMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  BlockElectricUnit::~BlockElectricUnit();
+  return;
 }
 
 int ComparatorMaterial::getClassName() const
@@ -35,8 +39,12 @@ undefined4 ComparatorMaterial::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
-void ComparatorMaterial::blockTick(World*, WCoord const&)
+// ---- blockTick @ 00da5458 ----
+void ComparatorMaterial::blockTick(World *world, WCoord const &pos)
 {
+  // 原库尾调 comparatorChange(World*, WCoord const&), 反编译体省略透传参数.
+  comparatorChange(world, pos);
+  return;
 }
 
 void ComparatorMaterial::onBlockRemoved(World*, WCoord const&, int, int)
@@ -117,9 +125,12 @@ void ComparatorMaterial::comparatorChange(World*, WCoord const&)
 {
 }
 
+// ---- newObject @ 006c4ee4 ----
 int * ComparatorMaterial::newObject()
 {
-  return 0;
+  // 原库按 0xfc 字节分配后调 BlockElectricUnit::BlockElectricUnit() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new ComparatorMaterial();
 }
 
 static_assert(sizeof(ComparatorMaterial_layout32) == 368, "sizeof mismatch for ComparatorMaterial");

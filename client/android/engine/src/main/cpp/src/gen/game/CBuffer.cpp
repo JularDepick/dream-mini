@@ -14,8 +14,11 @@ CBuffer::CBuffer(char const*, unsigned int)
 {
 }
 
+// ---- ~CBuffer @ 00eb3f8c ----
 CBuffer::~CBuffer()
 {
+  Release();
+  return;
 }
 
 // ---- GetData @ 00eb4414
@@ -116,28 +119,62 @@ undefined1 CBuffer::WriteData(char const*, unsigned int)
   return (undefined1)0;
 }
 
-void CBuffer::WriteShortString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+// ---- WriteShortString @ 00eb40ec ----
+void CBuffer::WriteShortString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const str)
 {
+  // 原库从 std::string 头部取长度 (旧 COW ABI 的 [-0xc]), 等价于 str.size();
+  // 首字节写长度, 随后只写低 8 位长度覆盖的字符数据.
+  uint32_t n = (uint32_t)str.size();
+  WriteUint8((unsigned char)(n & 0xffU));
+  WriteData(str.c_str(), n & 0xffU);
+  return;
 }
 
-void CBuffer::WriteString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+// ---- WriteString @ 00eb4110 ----
+void CBuffer::WriteString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const str)
 {
+  // 原库从 std::string 头部取长度 (旧 COW ABI 的 [-0xc]), 等价于 str.size();
+  // 先写 32 位长度, 再写全部字符数据.
+  uint32_t n = (uint32_t)str.size();
+  WriteUint32(n);
+  WriteData(str.c_str(), n);
+  return;
 }
 
-void CBuffer::WriteUint16(unsigned short)
+// ---- WriteUint16 @ 00eb404c ----
+void CBuffer::WriteUint16(unsigned short arg1)
 {
+  unsigned short v = arg1;
+  // 原库 +0x0 字节为 0 时按大端序写出, 即 16 位字节交换.
+  if ((*(unsigned char *)((char *)(const void *)this + 0x0)) == 0) {
+    v = (unsigned short)((unsigned int)arg1 >> 8 | ((unsigned int)arg1 << 8));
+  }
+  WriteData((char const *)&v, 2);
+  return;
 }
 
-void CBuffer::WriteUint32(unsigned int)
+// ---- WriteUint32 @ 00eb4074 ----
+void CBuffer::WriteUint32(unsigned int arg1)
 {
+  uint32_t v = arg1;
+  // 原库 +0x0 字节为 0 时按大端序写出, 即 32 位字节反转.
+  if ((*(unsigned char *)((char *)(const void *)this + 0x0)) == 0) {
+    v = ((arg1 >> 0x10 & 0xffU) << 8) | (((arg1 & 0xffffU) >> 8) << 0x10) | (arg1 >> 0x18) | (arg1 << 0x18);
+  }
+  WriteData((char const *)&v, 4);
+  return;
 }
 
 void CBuffer::WriteUint64(unsigned long long)
 {
 }
 
-void CBuffer::WriteUint8(unsigned char)
+// ---- WriteUint8 @ 00eb4034 ----
+void CBuffer::WriteUint8(unsigned char arg1)
 {
+  char one = (char)arg1;
+  WriteData(&one, 1);
+  return;
 }
 
 // ---- isEnd @ 00eb4404

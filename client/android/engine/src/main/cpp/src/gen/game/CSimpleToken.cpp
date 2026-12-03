@@ -10,8 +10,14 @@ CSimpleToken::~CSimpleToken()
 {
 }
 
+// ---- Release @ 00df42f8 ----
 void CSimpleToken::Release()
 {
+  // 原库判对象指针非空后显式调自身析构再释放, 语义即 delete this.
+  if (this != 0) {
+    delete this;
+  }
+  return;
 }
 
 undefined4 CSimpleToken::Filtrate(char*, int, int&)

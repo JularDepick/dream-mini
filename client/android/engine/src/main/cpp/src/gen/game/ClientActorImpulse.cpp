@@ -2,12 +2,20 @@
 // class: ClientActorImpulse
 #include "gen/game/ClientActorImpulse.h"
 
+// ---- ClientActorImpulse @ 00d613a8 ----
 ClientActorImpulse::ClientActorImpulse()
 {
+  // 原库 ClientActorProjectile::ClientActorProjectile() 由构造链完成, vptr 区(+0x0) 按口径跳过; 之后初始化本类新增字段.
+  f0240_u32 = 0x78U;
+  f0244_u32 = 0;
 }
 
+// ---- ~ClientActorImpulse @ 00d60b4c ----
 ClientActorImpulse::~ClientActorImpulse()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ClientActorProjectile::~ClientActorProjectile();
+  return;
 }
 
 void ClientActorImpulse::save(flatbuffers::FlatBufferBuilder&)

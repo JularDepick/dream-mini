@@ -2,16 +2,27 @@
 // class: BlockSuspension
 #include "gen/game/BlockSuspension.h"
 
+// ---- BlockSuspension @ 006ec28c ----
 BlockSuspension::BlockSuspension()
 {
+  // 原库 ModelBlockMaterial::ModelBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 反编译体没有其它字段初始化.
 }
 
+// ---- ~BlockSuspension @ 006eb884 ----
 BlockSuspension::~BlockSuspension()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
-void BlockSuspension::init(int)
+// ---- init @ 006ec598 ----
+void BlockSuspension::init(int arg1)
 {
+  // 原库仅把实参转交 ModelBlockMaterial::init, 反编译体省略了透传参数.
+  ModelBlockMaterial::init(arg1);
+  return;
 }
 
 int BlockSuspension::getClassName() const
@@ -58,8 +69,12 @@ undefined4 BlockSuspension::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
-void BlockSuspension::onBlockRemoved(World*, WCoord const&, int, int)
+// ---- onBlockRemoved @ 006ec5a0 ----
+void BlockSuspension::onBlockRemoved(World *world, WCoord const &pos, int a, int b)
 {
+  // 原库尾调基类同名函数, 反编译体省略透传参数, 实参原样透传.
+  BlockMaterial::onBlockRemoved(world, pos, a, b);
+  return;
 }
 
 undefined4 BlockSuspension::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)

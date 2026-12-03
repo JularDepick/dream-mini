@@ -2,24 +2,34 @@
 // class: DynamicEmpLocoMotion
 #include "gen/game/DynamicEmpLocoMotion.h"
 
+// ---- DynamicEmpLocoMotion @ 00e427a0 ----
 DynamicEmpLocoMotion::DynamicEmpLocoMotion()
 {
+  // 原库 DynamicLocoMotion::DynamicLocoMotion() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 反编译体没有其它字段初始化.
 }
 
 DynamicEmpLocoMotion::DynamicEmpLocoMotion(VehicleDynamic*)
 {
 }
 
+// ---- ~DynamicEmpLocoMotion @ 00e42764 ----
 DynamicEmpLocoMotion::~DynamicEmpLocoMotion()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  DynamicLocoMotion::~DynamicLocoMotion();
+  return;
 }
 
 void DynamicEmpLocoMotion::tick()
 {
 }
 
+// ---- updateQuat @ 00e42b10 ----
 void DynamicEmpLocoMotion::updateQuat()
 {
+  DynamicLocoMotion::updateQuat();
+  return;
 }
 
 static_assert(sizeof(DynamicEmpLocoMotion_layout32) == 56, "sizeof mismatch for DynamicEmpLocoMotion");

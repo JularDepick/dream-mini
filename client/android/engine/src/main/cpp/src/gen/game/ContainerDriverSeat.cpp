@@ -33,8 +33,11 @@ void ContainerDriverSeat::enterWorld(World*)
 {
 }
 
+// ---- leaveWorld @ 006fde58 ----
 void ContainerDriverSeat::leaveWorld()
 {
+  WorldContainer::leaveWorld();
+  return;
 }
 
 // ---- getObjType @ 006fbadc

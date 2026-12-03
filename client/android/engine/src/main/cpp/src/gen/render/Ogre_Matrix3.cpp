@@ -155,9 +155,18 @@ void Ogre::Matrix3::makeTranslateVector2Matrix(float x, float y)
 }
 
 // ---- transform(Vector2&, Vector2 const&) @ 0x00e562d8 ----
-// Ogre::Vector2 在 gen/types.h 是占位 enum(无 x/y 成员), 无法落地, 保持空体.
-void Ogre::Matrix3::transform(Ogre::Vector2&, Ogre::Vector2 const&)
+// 2D 仿射: out.x = m00*x + m01*y + m02, out.y = m10*x + m11*y + m12;
+// 原库不读第三列(m20/m21/m22), 反汇编位移集合只有 0x4/0xc/0x10/0x18/0x1c.
+// 参数口径: 原库 Ogre::Vector2 是两个 float; 重建侧 gen/types.h 里它仍是 4 字节占位
+// enum(待 types.h 批次修), 这里按二进制实测的 2xfloat 口径直读/直写参数对象.
+void Ogre::Matrix3::transform(Ogre::Vector2& out, Ogre::Vector2 const& in)
 {
+  const float* iv = reinterpret_cast<const float*>(&in);
+  float* ov = reinterpret_cast<float*>(&out);
+  const float x = iv[0];
+  const float y = iv[1];
+  ov[0] = x * f0000_f32 + y * f000c_f32 + f0018_f32;
+  ov[1] = x * f0004_f32 + y * f0010_f32 + f001c_f32;
 }
 
 // ---- transform(Vector3&, Vector3 const&) @ 0x00e56224 ----
@@ -172,9 +181,20 @@ void Ogre::Matrix3::transform(Ogre::Vector3& out, Ogre::Vector3 const& in)
 }
 
 // ---- transform(WorldPos&, WorldPos const&) @ 0x00e56334 ----
-// Ogre::WorldPos 在 gen/types.h 只有前置声明, 无成员定义, 无法落地.
-void Ogre::Matrix3::transform(Ogre::WorldPos&, Ogre::WorldPos const&)
+// 原库: 入参三个 int 经 __aeabi_i2f 转 float 后做完整 3x3 变换, 结果再 __aeabi_f2iz 回 int.
+// WorldPos 按三字(int32)世界坐标落地(与 Camera::setViewTransform 的 12 字节口径一致).
+void Ogre::Matrix3::transform(Ogre::WorldPos& out, Ogre::WorldPos const& in)
 {
+  int32_t src[3];
+  std::memcpy(src, &in, sizeof(src));
+  const float x = (float)src[0];
+  const float y = (float)src[1];
+  const float z = (float)src[2];
+  int32_t dst[3];
+  dst[0] = (int32_t)(x * f0000_f32 + y * f000c_f32 + z * f0018_f32);
+  dst[1] = (int32_t)(x * f0004_f32 + y * f0010_f32 + z * f001c_f32);
+  dst[2] = (int32_t)(x * f0008_f32 + y * f0014_f32 + z * f0020_f32);
+  std::memcpy(&out, dst, sizeof(dst));
 }
 
 static_assert(sizeof(Ogre::Ogre_Matrix3_layout32) == 36, "sizeof mismatch for Ogre::Matrix3");

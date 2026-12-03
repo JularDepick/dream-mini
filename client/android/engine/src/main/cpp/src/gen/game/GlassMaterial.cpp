@@ -6,8 +6,12 @@ GlassMaterial::GlassMaterial()
 {
 }
 
+// ---- ~GlassMaterial @ 00db40bc ----
 GlassMaterial::~GlassMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  BasicBlockMaterial::~BasicBlockMaterial();
+  return;
 }
 
 int GlassMaterial::getClassName() const

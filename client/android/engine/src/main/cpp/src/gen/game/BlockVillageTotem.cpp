@@ -2,16 +2,27 @@
 // class: BlockVillageTotem
 #include "gen/game/BlockVillageTotem.h"
 
+// ---- BlockVillageTotem @ 006f1864 ----
 BlockVillageTotem::BlockVillageTotem()
 {
+  // 原库 ModelBlockMaterial::ModelBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 反编译体没有其它字段初始化.
 }
 
+// ---- ~BlockVillageTotem @ 006f17d4 ----
 BlockVillageTotem::~BlockVillageTotem()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
-void BlockVillageTotem::init(int)
+// ---- init @ 006f1d00 ----
+void BlockVillageTotem::init(int arg1)
 {
+  // 原库仅把实参转交 ModelBlockMaterial::init, 反编译体省略了透传参数.
+  ModelBlockMaterial::init(arg1);
+  return;
 }
 
 int BlockVillageTotem::getClassName() const

@@ -7,8 +7,8 @@
 //   std::string const& 文件名, 共享表 ms_mapGifFiles(std::map<std::string, CGifDevice*>)
 //   同名 gif 只解码一次. gen/types.h 里 std::basic_string 占位已换成真实 std::string,
 //   文件名可直接参与查表与登记(此前占位是 0x40 字节不透明块, 取不到内容).
-// 一处有意偏离: 原库 UpdateTexture 会把基类 Resource 的 +0x0c 标志字节清 0, 该字节在
-//   重建侧没有具名成员, 按裸偏移写会在 arm64 上压到别的字段, 因此保留不清(见 UpdateTexture).
+// UpdateTexture 的格式描述字处理: bit10 拆进 +0x44, bit11 置位时把基类 Resource 的
+//   +0x0c 标志字节清 0(重建侧该字节是具名成员 mFlag0c, 按名访问不依赖 32 位偏移).
 #include "gen/render/Ogre_TextureDataGif.h"
 
 #include <map>
@@ -180,6 +180,10 @@ undefined4 TextureDataGif::UpdateTexture(unsigned int timeMs)
   int height = static_cast<int>(mpAnimate->mHeight);
   unsigned int format = mPixelFormat;
   mUnk44 = static_cast<unsigned char>((format & 0x7ff) >> 10);
+  // 原库 0x00ef38d2: 描述字 bit11 置位时把基类 Resource 的 +0x0c 标志字节清 0.
+  if ((format & 0x800u) != 0u) {
+    mFlag0c = 0;
+  }
   mPixelFormat = format & 0xff;
 
   mWidth = static_cast<unsigned int>(width);

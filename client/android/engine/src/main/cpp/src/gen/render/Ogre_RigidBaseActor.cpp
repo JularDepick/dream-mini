@@ -2,6 +2,8 @@
 // class: Ogre::RigidBaseActor
 #include "gen/render/Ogre_RigidBaseActor.h"
 
+#include "ogre/core/OgreVector3.h"
+
 #include "gen/physics/physx_PxMaterial.h"
 #include "gen/physics/physx_PxRigidActor.h"
 #include "gen/physics/physx_ptr_slot.h"
@@ -83,11 +85,12 @@ void Ogre::RigidBaseActor::SetAngularVelocity(Ogre::Vector3 const&)
 }
 
 // ---- GetLinearVelocity @ 00b1a118 ----
-// 反编译: 把 sret 缓冲的 3 个字全部写 0, 即返回 Vector3(0,0,0).
-void Ogre::RigidBaseActor::GetLinearVelocity()
+// 反编译: 结构体按值返回走 sret (r0 是调用方 12 字节缓冲), 体里 str #0 依次写 [r0]/[r0,#4]/[r0,#8],
+// 即返回 Vector3(0,0,0).
+Ogre::Vector3 Ogre::RigidBaseActor::GetLinearVelocity()
 
 {
-  // 原库按 sret 收 12 字节并写 0; 重建侧该成员声明为 void, 无可写目标.
+  return Ogre::Vector3();
 }
 
 // ---- SetLinearDamping @ 00b1a110 ----
@@ -105,11 +108,11 @@ void Ogre::RigidBaseActor::SetAngularDamping(float)
 }
 
 // ---- GetAngularVelocity @ 00b1a124 ----
-// 反编译: 与 GetLinearVelocity 同形, sret 缓冲写 0.
-void Ogre::RigidBaseActor::GetAngularVelocity()
+// 反编译: 与 GetLinearVelocity 同形, sret 缓冲 3 个字全写 0.
+Ogre::Vector3 Ogre::RigidBaseActor::GetAngularVelocity()
 
 {
-  // 原库按 sret 收 12 字节并写 0; 重建侧该成员声明为 void, 无可写目标.
+  return Ogre::Vector3();
 }
 
 // ---- IsSleeping @ 00b1a130 ----

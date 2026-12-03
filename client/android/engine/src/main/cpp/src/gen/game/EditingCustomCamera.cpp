@@ -10,8 +10,12 @@ EditingCustomCamera::EditingCustomCamera(CameraManager*)
 {
 }
 
+// ---- ~EditingCustomCamera @ 0072d8bc ----
 EditingCustomCamera::~EditingCustomCamera()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  TPSCamera::~TPSCamera();
+  return;
 }
 
 void EditingCustomCamera::update(float)

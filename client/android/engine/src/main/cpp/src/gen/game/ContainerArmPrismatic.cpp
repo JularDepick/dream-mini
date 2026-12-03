@@ -11,8 +11,12 @@ ContainerArmPrismatic::ContainerArmPrismatic(WCoord const&)
 {
 }
 
+// ---- ~ContainerArmPrismatic @ 00dcebc0 ----
 ContainerArmPrismatic::~ContainerArmPrismatic()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  WorldContainer::~WorldContainer();
+  return;
 }
 
 void ContainerArmPrismatic::startVehicle()

@@ -10,8 +10,14 @@ CKeyPinyinSameTone::~CKeyPinyinSameTone()
 {
 }
 
+// ---- Release @ 00df3f0c ----
 void CKeyPinyinSameTone::Release()
 {
+  // 原库判对象指针非空后显式调自身析构再释放, 语义即 delete this.
+  if (this != 0) {
+    delete this;
+  }
+  return;
 }
 
 undefined4 CKeyPinyinSameTone::Filtrate(char*, int, int&)

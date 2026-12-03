@@ -6,12 +6,20 @@ CactusMaterial::CactusMaterial()
 {
 }
 
+// ---- ~CactusMaterial @ 00d99acc ----
 CactusMaterial::~CactusMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
-void CactusMaterial::init(int)
+// ---- init @ 00d99d04 ----
+void CactusMaterial::init(int arg1)
 {
+  // 原库仅把实参转交 ModelBlockMaterial::init, 反编译体省略了透传参数.
+  ModelBlockMaterial::init(arg1);
+  return;
 }
 
 int CactusMaterial::getClassName() const
@@ -72,9 +80,12 @@ void CactusMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
+// ---- newObject @ 006c2e20 ----
 int * CactusMaterial::newObject()
 {
-  return 0;
+  // 原库按 0xa8 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new CactusMaterial();
 }
 
 static_assert(sizeof(CactusMaterial_layout32) == 256, "sizeof mismatch for CactusMaterial");

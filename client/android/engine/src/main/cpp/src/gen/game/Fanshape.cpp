@@ -6,12 +6,23 @@ Fanshape::Fanshape()
 {
 }
 
-Fanshape::Fanshape(Fanshape const&)
+// ---- Fanshape @ 00f7e2dc ----
+Fanshape::Fanshape(Fanshape const &other)
 {
+  // 原库 Frame::Frame_2() 是基类拷贝构造, 由构造链完成; vptr 区(+0x0) 按口径跳过.
+  // 之后按原库 +0x164..+0x170 逐字段拷贝源对象.
+  f0164_u32 = other.f0164_u32;
+  f0168_f32 = other.f0168_f32;
+  f016c_f32 = other.f016c_f32;
+  f0170_u32 = other.f0170_u32;
 }
 
+// ---- ~Fanshape @ 00f7e260 ----
 Fanshape::~Fanshape()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  Frame::~Frame();
+  return;
 }
 
 int * Fanshape::CreateClone()

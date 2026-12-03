@@ -2,12 +2,19 @@
 // class: ClientActorSnowBall
 #include "gen/game/ClientActorSnowBall.h"
 
+// ---- ClientActorSnowBall @ 00d73cd0 ----
 ClientActorSnowBall::ClientActorSnowBall()
 {
+  // 原库 ClientActorProjectile::ClientActorProjectile() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 反编译体没有其它字段初始化.
 }
 
+// ---- ~ClientActorSnowBall @ 00d73bf4 ----
 ClientActorSnowBall::~ClientActorSnowBall()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ClientActorProjectile::~ClientActorProjectile();
+  return;
 }
 
 void ClientActorSnowBall::save(flatbuffers::FlatBufferBuilder&)

@@ -2,16 +2,26 @@
 // class: BombLocoMotion
 #include "gen/game/BombLocoMotion.h"
 
+// ---- BombLocoMotion @ 00ce43d8 ----
 BombLocoMotion::BombLocoMotion()
 {
+  // 原库 ActorLocoMotion::ActorLocoMotion() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 之后把 f0024_u32 / f0028_u32 置 0x62, f002c_u32 置 0x31.
+  f0024_u32 = 0x62U;
+  f0028_u32 = 0x62U;
+  f002c_u32 = 0x31U;
 }
 
 BombLocoMotion::BombLocoMotion(ClientActor*)
 {
 }
 
+// ---- ~BombLocoMotion @ 00ce4238 ----
 BombLocoMotion::~BombLocoMotion()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ActorLocoMotion::~ActorLocoMotion();
+  return;
 }
 
 void BombLocoMotion::tick()

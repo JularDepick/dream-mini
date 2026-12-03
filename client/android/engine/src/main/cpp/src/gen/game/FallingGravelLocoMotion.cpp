@@ -2,16 +2,27 @@
 // class: FallingGravelLocoMotion
 #include "gen/game/FallingGravelLocoMotion.h"
 
+// ---- FallingGravelLocoMotion @ 00db77f4 ----
 FallingGravelLocoMotion::FallingGravelLocoMotion()
 {
+  // 原库 ActorLocoMotion::ActorLocoMotion() 由构造链完成, vptr 区(+0x0) 按口径跳过;
+  // 之后初始化本类新增字段.
+  f0024_u32 = 0x62U;
+  f0028_u32 = 0x62U;
+  f002c_u32 = 0x31U;
+  f00f4_u32 = 0;
 }
 
 FallingGravelLocoMotion::FallingGravelLocoMotion(ClientActor*)
 {
 }
 
+// ---- ~FallingGravelLocoMotion @ 00db7688 ----
 FallingGravelLocoMotion::~FallingGravelLocoMotion()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ActorLocoMotion::~ActorLocoMotion();
+  return;
 }
 
 void FallingGravelLocoMotion::tick()

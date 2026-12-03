@@ -33,8 +33,11 @@ void ContainerActioner::enterWorld(World*)
 {
 }
 
+// ---- leaveWorld @ 00dc8f80 ----
 void ContainerActioner::leaveWorld()
 {
+  WorldContainer::leaveWorld();
+  return;
 }
 
 // ---- getObjType @ 00dc8f3c

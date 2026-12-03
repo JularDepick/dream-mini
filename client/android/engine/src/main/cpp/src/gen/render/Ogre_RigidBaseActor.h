@@ -17,10 +17,10 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual void SetLinearVelocity(Ogre::Vector3 const&);  // vt[0]
   virtual void SetAngularVelocity(Ogre::Vector3 const&);  // vt[1]
-  virtual void GetAngularVelocity();  // vt[2]
+  virtual Ogre::Vector3 GetAngularVelocity();  // vt[2] sret: 按值回传 12 字节 Vector3
   virtual void SetLinearDamping(float);  // vt[3]
   virtual void SetAngularDamping(float);  // vt[4]
-  virtual void GetLinearVelocity();  // vt[5]
+  virtual Ogre::Vector3 GetLinearVelocity();  // vt[5] sret: 按值回传 12 字节 Vector3
   virtual undefined4 IsSleeping();  // vt[6]
   virtual undefined4 GetMass();  // vt[7]
   virtual ~RigidBaseActor();  // vt[8..9]

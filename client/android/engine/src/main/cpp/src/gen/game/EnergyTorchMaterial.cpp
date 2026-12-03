@@ -2,16 +2,29 @@
 // class: EnergyTorchMaterial
 #include "gen/game/EnergyTorchMaterial.h"
 
+// ---- EnergyTorchMaterial @ 00da8eec ----
 EnergyTorchMaterial::EnergyTorchMaterial()
 {
+  // 原库 ModelBlockMaterial::ModelBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过; 之后初始化本类新增字段.
+  f00a8_u8 = 0;
 }
 
+// ---- ~EnergyTorchMaterial @ 00da8c4c ----
 EnergyTorchMaterial::~EnergyTorchMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
-void EnergyTorchMaterial::init(int)
+// ---- init @ 00da8c34 ----
+void EnergyTorchMaterial::init(int arg1)
 {
+  ModelBlockMaterial::init(arg1);
+  // 原库取 +0xc 所指向对象的 +0x3c 是否为空, 得到 0/1 后取反写入 +0xa8.
+  bool isNull = (*(int *)((char *)(uintptr_t)f000c_u32 + 0x3c) == 0);
+  f00a8_u8 = (unsigned char)(1 - (isNull ? 1 : 0));
+  return;
 }
 
 int EnergyTorchMaterial::getClassName() const

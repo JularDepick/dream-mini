@@ -52,10 +52,14 @@ void Ogre::ResourceManager::checkResource(void*, Ogre::Resource*&)
 }
 
 // ---- chkBatchGCResouces @ 0x00ee4d68 ----
-// 反编译: +0x54 有符号值 >=0 则 doGCWork() 并把 +0x54 减 500.
-// 但 +0x54 属重建侧未知字段 (头文件没有 +0x54 布局), 整个函数跳过.
+// 反编译: ldr [r0,#0x54] 后 cmp #0 / blt 跳过, 即有符号值 >=0 才进函数体;
+// 成立时把该槽值原样作为 doGCWork(+0xee4b90) 的实参, 再把同一槽减 500 (subs #0xf5 再 subs #0xff).
 void Ogre::ResourceManager::chkBatchGCResouces()
 {
+  if (static_cast<int>(f0054_u32) >= 0) {
+    doGCWork(f0054_u32);
+    f0054_u32 -= 500;
+  }
 }
 
 void Ogre::ResourceManager::doGCWork(unsigned int)

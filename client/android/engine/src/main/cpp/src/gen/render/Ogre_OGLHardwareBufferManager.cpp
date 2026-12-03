@@ -2,6 +2,9 @@
 // class: Ogre::OGLHardwareBufferManager
 #include "gen/render/Ogre_OGLHardwareBufferManager.h"
 
+#include "gen/render/Ogre_HardwareBufferPool.h"
+#include "gen/render/render_ptr_slot.h"
+
 Ogre::OGLHardwareBufferManager::OGLHardwareBufferManager()
 {
 }
@@ -15,17 +18,36 @@ Ogre::OGLHardwareBufferManager::~OGLHardwareBufferManager()
 }
 
 // ---- createStaticVB @ 0x00f869e4 ----
-// 反编译: HardwareBufferPool::allocBuffer(+0x1c) 返回非空则写 +0x18=第三参;
-// 重建侧 allocBuffer(unsigned int) 返回 void 且无 +0x18 字段, 口径不一致, 整个函数跳过.
-void Ogre::OGLHardwareBufferManager::createStaticVB(unsigned int, unsigned int)
+// 反汇编: r0=0x1c 槽(顶点缓冲池), r1 原样(size), bl allocBuffer; 返回非空则 [r0+0x18]=r2.
+void Ogre::OGLHardwareBufferManager::createStaticVB(unsigned int size, unsigned int type)
 {
+  Ogre::HardwareBufferPool* pool =
+      Ogre::RenderSlot::Ptr<Ogre::HardwareBufferPool>(this, 0x1c, f001c_u32);
+  if (pool == 0) {
+    return;
+  }
+  Ogre::HardwareBuffer* buffer = pool->allocBuffer(size);
+  if (buffer != 0) {
+    // 原库把第三实参写进缓冲对象的 +0x18 槽; HardwareBuffer 侧尚未定名该成员,
+    // 按反汇编实测偏移写.
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(buffer) + 0x18) = type;
+  }
 }
 
 // ---- createStaticIB @ 0x00f869f8 ----
-// 反编译: HardwareBufferPool::allocBuffer(+0x20, size<<1, p3, p4, p4) 返回非空则写 +0x18=2;
-// 重建侧无此 allocBuffer 重载且无 +0x18 字段, 整个函数跳过.
-void Ogre::OGLHardwareBufferManager::createStaticIB(unsigned int)
+// 反汇编: size = 索引数 << 1(16 位索引), r0=0x20 槽(索引缓冲池), bl allocBuffer;
+// 返回非空则 [r0+0x18]=2(索引缓冲类型标签).
+void Ogre::OGLHardwareBufferManager::createStaticIB(unsigned int count)
 {
+  Ogre::HardwareBufferPool* pool =
+      Ogre::RenderSlot::Ptr<Ogre::HardwareBufferPool>(this, 0x20, f0020_u32);
+  if (pool == 0) {
+    return;
+  }
+  Ogre::HardwareBuffer* buffer = pool->allocBuffer(count << 1);
+  if (buffer != 0) {
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(buffer) + 0x18) = 2;
+  }
 }
 
 void Ogre::OGLHardwareBufferManager::createDynamicVB(unsigned int, unsigned int)

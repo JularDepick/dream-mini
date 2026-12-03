@@ -2,12 +2,20 @@
 // class: CrystalEmitter
 #include "gen/game/CrystalEmitter.h"
 
+// ---- CrystalEmitter @ 00da039c ----
 CrystalEmitter::CrystalEmitter()
 {
+  // 原库 CubeBlockMaterial::CubeBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 之后把 f00c0_u32 (原库 +0xc0) 清零.
+  f00c0_u32 = 0;
 }
 
+// ---- ~CrystalEmitter @ 00da0120 ----
 CrystalEmitter::~CrystalEmitter()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  CubeBlockMaterial::~CubeBlockMaterial();
+  return;
 }
 
 void CrystalEmitter::init(int)

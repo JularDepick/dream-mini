@@ -2,8 +2,13 @@
 // class: BlockTotem
 #include "gen/game/BlockTotem.h"
 
+// ---- BlockTotem @ 006ef900 ----
 BlockTotem::BlockTotem()
 {
+  // 原库 ModelBlockMaterial::ModelBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 之后把 f00a8_u32 / f00ac_u32 (原库 +0xa8 / +0xac) 清零.
+  f00a8_u32 = 0;
+  f00ac_u32 = 0;
 }
 
 BlockTotem::~BlockTotem()

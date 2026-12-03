@@ -10,8 +10,12 @@ BlockSigns::~BlockSigns()
 {
 }
 
-void BlockSigns::init(int)
+// ---- init @ 006e2600 ----
+void BlockSigns::init(int arg1)
 {
+  ModelBlockMaterial::init(arg1);
+  f00a8_u8 = (unsigned char)isFreestand(arg1);
+  return;
 }
 
 int BlockSigns::getClassName() const
@@ -76,9 +80,12 @@ uint BlockSigns::isFreestand(int)
   return (uint)0;
 }
 
+// ---- newObject @ 006c3270 ----
 int * BlockSigns::newObject()
 {
-  return 0;
+  // 原库按 0xac 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 宿主类布局比原库宽, 走本类 new 表达式让分配尺寸跟随宿主布局.
+  return (int *)new BlockSigns();
 }
 
 static_assert(sizeof(BlockSigns_layout32) == 172, "sizeof mismatch for BlockSigns");

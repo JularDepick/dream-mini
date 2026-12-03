@@ -9,6 +9,7 @@
 #include "gen/game/LayoutFrame.h"
 #include "gen/game/UIObject.h"
 #include "gen/data/XMLUIObjectParser.h"
+#include "gen/th_abi.h"
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -66,6 +67,44 @@ static int32_t iRam00f4ba4c = 0;
 static int32_t iRam00f4ba50 = 0;
 static int32_t iRam00f4ba54 = 0;
 static int32_t iRam00f4ba58 = 0;
+static int32_t iRam00f4b938 = 0;
+static int32_t iRam00f4b93c = 0;
+static int32_t iRam00f4b940 = 0;
+static int32_t iRam00f4b944 = 0;
+static int32_t iRam00f4b948 = 0;
+static int32_t iRam00f4b94c = 0;
+static int32_t iRam00f4b950 = 0;
+static int32_t iRam00f4b954 = 0;
+static int32_t iRam00f4b958 = 0;
+static int32_t iRam00f4b95c = 0;
+static int32_t iRam00f4b960 = 0;
+static int32_t iRam00f4b964 = 0;
+static int32_t iRam00f4b968 = 0;
+static int32_t iRam00f4b96c = 0;
+static int32_t iRam00f4c1b4 = 0;
+static int32_t iRam00f4c1b8 = 0;
+static int32_t iRam00f4c1bc = 0;
+static int32_t iRam00f4c1c0 = 0;
+static int32_t iRam00f4c1c4 = 0;
+static int32_t iRam00f4c1c8 = 0;
+static int32_t iRam00f4c1cc = 0;
+static int32_t iRam00f4c1d0 = 0;
+static int32_t iRam00f4c1d4 = 0;
+static int32_t iRam00f4c1d8 = 0;
+static int32_t iRam00f4c1dc = 0;
+static int32_t iRam00f4c1e0 = 0;
+static int32_t iRam00f4c1e4 = 0;
+static int32_t iRam00f4c1e8 = 0;
+static int32_t iRam00f4c1ec = 0;
+static int32_t iRam00f4c1f0 = 0;
+static int32_t iRam00f4c418 = 0;
+static int32_t iRam00f4c41c = 0;
+static int32_t iRam00f4c420 = 0;
+static int32_t iRam00f4c424 = 0;
+static int32_t iRam00f4c428 = 0;
+static int32_t iRam00f4c42c = 0;
+static int32_t iRam00f4c430 = 0;
+static int32_t iRam00f4c434 = 0;
 static int32_t iRam00f4be3c = 0;
 static int32_t iRam00f4be40 = 0;
 static int32_t iRam00f4be44 = 0;
@@ -85,6 +124,9 @@ static int32_t iRam00f4be78 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_IsUsedForCurPlatform(...) { return 0; }
 static inline intptr_t stub_stub_FrameManager_FindLayoutFrame_2(...) { return 0; }
+static inline intptr_t stub_stub_XMLNode_attribToBool(...) { return 0; }
+static inline intptr_t stub_stub_XMLNode_attribToFloat(...) { return 0; }
+static inline intptr_t stub_stub_XMLNode_attribToInt(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_attribToString(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_getName(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_hasAttrib(...) { return 0; }
@@ -96,6 +138,8 @@ static inline intptr_t stub_stub_func_0x00f4ba5c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871e10(...) { return 0; }
 static inline intptr_t stub_stub_func_0x018722e4(...) { return 0; }
+// LayoutFrame::GetSize 的返回槽在调用方 (r0 传 LayoutDim*), 这里按同一写法留一个取址调用口.
+static inline intptr_t stub_LayoutFrame_GetSize(...) { return 0; }
 
 // ---- XMLLayoutFrameParser @ 00f4b7c4
 XMLLayoutFrameParser::XMLLayoutFrameParser()
@@ -112,9 +156,124 @@ XMLLayoutFrameParser::~XMLLayoutFrameParser()
 }
 
 // ---- LoadUIObjectParam @ 00f4be7c
-undefined4 XMLLayoutFrameParser::LoadUIObjectParam(UIObject*, Ogre::XMLNode, bool)
+// 原库体: 先把 UIObject 挂到 this+0x4, 转调基类解析; 之后依次吃 draw / name / 可见性属性,
+// 再按 abs/rel 两套属性组合出 LayoutDim 交给 LayoutFrame::SetLayOutSize; 子节点里 <Size> 走
+// SizeParser, <Anchor> 走 AnchorsParser; 一个尺寸都没给时退回 GetSize 的当前值, 取不到就设成
+// 相对 1.0; 没解析到锚点时补一个以 (0,0) 为基准、相对父框的默认锚点.
+undefined4 XMLLayoutFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, bool b3)
 {
-  return (undefined4)0;
+  uintptr_t __b_p1 = (uintptr_t)p1;
+  bool bVar1;
+  bool bVar2;
+  uint8_t uVar1;
+  uint32_t uVar2;
+  uint32_t uStack_5c;
+  UIObject *pObj;
+
+  uStack_5c = (uintptr_t)&v2;
+  pObj = (UIObject *)(uintptr_t)(__b_p1);
+  (*thAt<0x4, uint32_t>(this)) = (uint32_t)(__b_p1);
+  reinterpret_cast<XMLUIObjectParser *>(this)->LoadUIObjectParam((UIObject *)(uintptr_t)(__b_p1), (*(Ogre::XMLNode *)(uintptr_t)(uStack_5c)), false);
+  if (stub_stub_XMLNode_attribToString(&uStack_5c, iRam00f4c1b8 + 0xf4beac) != 0) {
+    uVar2 = stub_stub_XMLNode_attribToString(&uStack_5c, iRam00f4c1b8 + 0xf4beac);
+    uVar2 = stub_stub_func_0x00642508(uVar2, iRam00f4c1bc + 0xf4bece);
+    reinterpret_cast<LayoutFrame *>(pObj)->DrawShow(uVar2 == 0);
+  }
+  if (stub_stub_XMLNode_hasAttrib(&uStack_5c, iRam00f4c1c0 + 0xf4bee8) != 0) {
+    *(uint8_t *)(reinterpret_cast<char *>(pObj) + 5) = 1;
+  }
+  if (stub_stub_XMLNode_attribToString(&uStack_5c, iRam00f4c1c4 + 0xf4befe) != 0) {
+    uVar2 = stub_stub_XMLNode_attribToString(&uStack_5c, iRam00f4c1c4 + 0xf4befe);
+    pObj->SetName((char const *)(uintptr_t)(uVar2));
+  }
+  if (stub_stub_XMLNode_hasAttrib(&uStack_5c, iRam00f4c1c8 + 0xf4bf22) != 0) {
+    uVar1 = stub_stub_XMLNode_attribToBool(&uStack_5c, iRam00f4c1c8 + 0xf4bf22);
+    *(uint8_t *)(reinterpret_cast<char *>(pObj) + 0x2a) = uVar1;
+  }
+  bVar2 = false;
+  if ((stub_stub_XMLNode_hasAttrib(&uStack_5c, iRam00f4c1cc + 0xf4bf34) != 0) &&
+     (stub_stub_XMLNode_hasAttrib(&uStack_5c, iRam00f4c430 + 0xf4c32c) != 0)) {
+    LayoutDim dim;
+    int iAbsW = (int)(stub_stub_XMLNode_attribToInt(&uStack_5c, iRam00f4c1cc + 0xf4bf34));
+    int iAbsH = (int)(stub_stub_XMLNode_attribToInt(&uStack_5c, iRam00f4c434 + 0xf4c34c));
+    dim.SetAbsDim(iAbsW, iAbsH);
+    reinterpret_cast<LayoutFrame *>(pObj)->SetLayOutSize(dim);
+    bVar2 = true;
+  }
+  if ((stub_stub_XMLNode_hasAttrib(&uStack_5c, iRam00f4c1d0 + 0xf4bf4a) != 0) &&
+     (stub_stub_XMLNode_hasAttrib(&uStack_5c, iRam00f4c428 + 0xf4c2ce) != 0)) {
+    LayoutDim dim;
+    dim.SetRelDim(ui01_asf((uint32_t)(stub_stub_XMLNode_attribToFloat(&uStack_5c, iRam00f4c1d0 + 0xf4bf4a))),
+                  ui01_asf((uint32_t)(stub_stub_XMLNode_attribToFloat(&uStack_5c, iRam00f4c42c + 0xf4c2f0))));
+    reinterpret_cast<LayoutFrame *>(pObj)->SetLayOutSize(dim);
+    bVar2 = true;
+  }
+  if ((stub_stub_XMLNode_hasAttrib(&uStack_5c, iRam00f4c1d4 + 0xf4bf5c) != 0) &&
+     (stub_stub_XMLNode_hasAttrib(&uStack_5c, iRam00f4c420 + 0xf4c26c) != 0)) {
+    LayoutDim dim;
+    dim.SetAbsX((int)(stub_stub_XMLNode_attribToInt(&uStack_5c, iRam00f4c1d4 + 0xf4bf5c)));
+    dim.SetRelY(ui01_asf((uint32_t)(stub_stub_XMLNode_attribToFloat(&uStack_5c, iRam00f4c424 + 0xf4c294))));
+    reinterpret_cast<LayoutFrame *>(pObj)->SetLayOutSize(dim);
+    bVar2 = true;
+  }
+  if ((stub_stub_XMLNode_hasAttrib(&uStack_5c, iRam00f4c1d8 + 0xf4bf6e) != 0) &&
+     (stub_stub_XMLNode_hasAttrib(&uStack_5c, iRam00f4c418 + 0xf4c1fc) != 0)) {
+    LayoutDim dim;
+    dim.SetRelX(ui01_asf((uint32_t)(stub_stub_XMLNode_attribToFloat(&uStack_5c, iRam00f4c1d8 + 0xf4bf6e))));
+    dim.SetAbsY((int)(stub_stub_XMLNode_attribToInt(&uStack_5c, iRam00f4c41c + 0xf4c224)));
+    reinterpret_cast<LayoutFrame *>(pObj)->SetLayOutSize(dim);
+    bVar2 = true;
+  }
+  bVar1 = false;
+  int iStack_50 = stub_stub_XMLNode_iterateChild(&uStack_5c);
+  while (iStack_50 != 0) {
+    uVar2 = stub_stub_XMLNode_getName(&iStack_50);
+    if ((stub_stub_func_0x00642508(uVar2, iRam00f4c1dc + 0xf4bf92) == 0) &&
+       (stub_IsUsedForCurPlatform(&iStack_50) != 0)) {
+      LayoutDim dim = this->SizeParser((*(Ogre::XMLNode *)(uintptr_t)(iStack_50)));
+      reinterpret_cast<LayoutFrame *>(pObj)->SetLayOutSize(dim);
+        bVar2 = true;
+      if (stub_stub_XMLNode_hasAttrib(&iStack_50, iRam00f4c1ec + 0xf4c0fa) != 0) {
+        *(uint8_t *)(reinterpret_cast<char *>(pObj) + 0xf) = 1;
+      }
+    }
+    uVar2 = stub_stub_XMLNode_getName(&iStack_50);
+    if (stub_stub_func_0x00642508(uVar2, iRam00f4c1e0 + 0xf4bfb0) == 0) {
+      std::string anchorName;
+      if (*(uint32_t *)(reinterpret_cast<char *>(pObj) + 0x50) == 0) {
+        anchorName.assign((char const *)(uintptr_t)(iRam00f4c1f0 + 0xf4c11a));
+      }
+      else {
+        anchorName.assign((char const *)(uintptr_t)reinterpret_cast<UIObject *>(pObj)->GetName());
+      }
+      this->AnchorsParser((*(Ogre::XMLNode *)(uintptr_t)(iStack_50)), anchorName, pObj, b3);
+      bVar1 = true;
+    }
+    iStack_50 = stub_stub_XMLNode_iterateChild_2(&uStack_5c, iStack_50);
+  }
+  if (!bVar2) {
+    LayoutDim cur;
+    stub_LayoutFrame_GetSize((uintptr_t)(&cur), (uintptr_t)(pObj));
+    uVar2 = cur.GetX();
+    if (ui01_asf(uVar2) == 0.0f) {
+      LayoutDim rel;
+      rel.SetRelDim(ui01_asf(0x3f800000u), ui01_asf(0x3f800000u));
+      reinterpret_cast<LayoutFrame *>(pObj)->SetLayOutSize(rel);
+    }
+  }
+  if (bVar1) {
+    return (undefined4)(1);
+  }
+  char *pcName = *(char **)(reinterpret_cast<char *>(pObj) + 0x68);
+  if ((pcName == (char *)0) || (*pcName == '\0')) {
+    LayoutAnchor anchor;
+    LayoutDim pointDim(0, 0);
+    anchor.SetPoint((FRAMEPOINT_T)0, (FRAMEPOINT_T)0, pointDim);
+    std::string relFrame((char const *)(uintptr_t)(iRam00f4c1e8 + 0xf4c072));
+    anchor.SetRelFrame(relFrame);
+    reinterpret_cast<LayoutFrame *>(pObj)->AddAnchor(anchor);
+  }
+  return (undefined4)(1);
 }
 
 // ---- AnchorsParser @ 00f4bb00
@@ -348,9 +507,56 @@ void XMLLayoutFrameParser::FrameStrataParser(char const* p1)
 }
 
 // ---- SizeParser @ 00f4b7fc
-int XMLLayoutFrameParser::SizeParser(Ogre::XMLNode)
+// 原库体: 默认构造结果 LayoutDim, 再遍历 <Size> 的子节点; <Abs> 走 SetAbsDim 并把第三个属性
+// 的布尔写进结果的 +0x2 标志, <Rel> 走 SetRelDim, <Point> 按有无 rel 系列属性在
+// SetAbsX/SetRelX、SetAbsY/SetRelY 之间二选一; 遇到别的名字直接返回当前结果.
+LayoutDim XMLLayoutFrameParser::SizeParser(Ogre::XMLNode v1)
 {
-  return (int)0;
+  uint32_t uStack_2c = (uintptr_t)&v1;
+  uint8_t uVar1;
+  uint32_t uVar2;
+  uint32_t uVar4;
+  LayoutDim ret;
+  int iStack_24;
+
+  iStack_24 = stub_stub_XMLNode_iterateChild(&uStack_2c);
+  while (iStack_24 != 0) {
+    uVar2 = stub_stub_XMLNode_getName(&iStack_24);
+    if (stub_stub_func_0x00642508(uVar2, iRam00f4b93c + 0xf4b824) == 0) {
+      uVar2 = stub_stub_XMLNode_attribToInt(&iStack_24, iRam00f4b940 + 0xf4b82e);
+      uVar4 = stub_stub_XMLNode_attribToInt(&iStack_24, iRam00f4b944 + 0xf4b838);
+      ret.SetAbsDim((int)(uVar2), (int)(uVar4));
+      uVar1 = stub_stub_XMLNode_attribToBool(&iStack_24, iRam00f4b948 + 0xf4b84e);
+      *(uint8_t *)(reinterpret_cast<char *>(&ret) + 2) = uVar1;
+    }
+    else {
+      uVar2 = stub_stub_XMLNode_getName(&iStack_24);
+      if (stub_stub_func_0x00642508(uVar2, iRam00f4b938 + 0xf4b820) == 0) {
+        ret.SetRelDim(ui01_asf((uint32_t)(stub_stub_XMLNode_attribToFloat(&iStack_24, iRam00f4b94c + 0xf4b88a))),
+                      ui01_asf((uint32_t)(stub_stub_XMLNode_attribToFloat(&iStack_24, iRam00f4b950 + 0xf4b894))));
+      }
+      else {
+        uVar2 = stub_stub_XMLNode_getName(&iStack_24);
+        if (stub_stub_func_0x00642508(uVar2, iRam00f4b954 + 0xf4b8b0) != 0) {
+          return ret;
+        }
+        if (stub_stub_XMLNode_hasAttrib(&iStack_24, iRam00f4b958 + 0xf4b8be) == 0) {
+          ret.SetAbsX((int)(stub_stub_XMLNode_attribToInt(&iStack_24, iRam00f4b968 + 0xf4b900)));
+        }
+        else {
+          ret.SetRelX(ui01_asf((uint32_t)(stub_stub_XMLNode_attribToFloat(&iStack_24, iRam00f4b95c + 0xf4b8cc))));
+        }
+        if (stub_stub_XMLNode_hasAttrib(&iStack_24, iRam00f4b960 + 0xf4b8de) == 0) {
+          ret.SetAbsY((int)(stub_stub_XMLNode_attribToInt(&iStack_24, iRam00f4b96c + 0xf4b914)));
+        }
+        else {
+          ret.SetRelY(ui01_asf((uint32_t)(stub_stub_XMLNode_attribToFloat(&iStack_24, iRam00f4b964 + 0xf4b8ec))));
+        }
+      }
+    }
+    iStack_24 = stub_stub_XMLNode_iterateChild_2(&uStack_2c, iStack_24);
+  }
+  return ret;
 }
 
 static_assert(sizeof(XMLLayoutFrameParser_layout32) == 4, "sizeof mismatch for XMLLayoutFrameParser");

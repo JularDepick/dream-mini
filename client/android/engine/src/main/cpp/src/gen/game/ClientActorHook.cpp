@@ -2,12 +2,24 @@
 // class: ClientActorHook
 #include "gen/game/ClientActorHook.h"
 
+// ---- ClientActorHook @ 00d5fdd8 ----
 ClientActorHook::ClientActorHook()
 {
+  // 原库 ClientActorProjectile::ClientActorProjectile() 由构造链完成, vptr 区(+0x0) 按口径跳过; 之后初始化本类新增字段.
+  f0240_u32 = 0;
+  f0244_u32 = 0;
+  f0248_u32 = 0;
+  f024c_u32 = 0;
+  f0250_u32 = 0;
+  f0254_u32 = 0x78U;
 }
 
+// ---- ~ClientActorHook @ 00d5f8b0 ----
 ClientActorHook::~ClientActorHook()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ClientActorProjectile::~ClientActorProjectile();
+  return;
 }
 
 void ClientActorHook::save(flatbuffers::FlatBufferBuilder&)

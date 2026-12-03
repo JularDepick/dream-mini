@@ -10,8 +10,12 @@ ContainerHorseEgg::ContainerHorseEgg(WCoord const&)
 {
 }
 
+// ---- ~ContainerHorseEgg @ 00dd902c ----
 ContainerHorseEgg::~ContainerHorseEgg()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  WorldContainer::~WorldContainer();
+  return;
 }
 
 // ---- onAttachUI @ 00dd9010

@@ -10,6 +10,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "ogre/utils/OgreDataStream.h"
+#include "ogre/utils/OgreFileManager.h"
+#include <new>
+
 namespace {
 
 // ---- 指针槽侧表: 对象地址 -> 三块真实分配 ----
@@ -101,9 +105,21 @@ CSVParser::CSVParser()
 }
 
 // ---- ~CSVParser @ 00e9d15c
+// 原库尾部对本对象 +0x08 槽做一次引用计数释放(0x00e9d170 起):
+//   handle = [this+8]; block = handle-0xc; if (block != <静态空块>) {
+//     if (atomic_add([handle-4], -1) <= 0) destroy(block); }
+// 即该槽是"静态计数块"句柄(构造写入 第二表+0xc). 重建不声明第二个基类,
+// 构造只把该槽置 0, 因此零值走"无句柄"分支; 非零仍按原库口径递减并销毁块.
 CSVParser::~CSVParser()
 {
   Clear();
+  const unsigned int handle = mSecondSlot;
+  if (handle != 0) {
+    int* refCount = (int*)(uintptr_t)(handle - 4u);
+    if (__atomic_sub_fetch(refCount, 1, __ATOMIC_ACQ_REL) <= 0) {
+      ::operator delete((void*)(uintptr_t)(handle - 0xcu));
+    }
+  }
   csv_slot_release(this);
 }
 
@@ -329,14 +345,52 @@ int CSVParser::LoadBuffer(char* text, int len, bool trimSpaces)
 }
 
 // ---- Load @ 00e9d400
-// 原库经 Ogre::FileManager::openFile 读整份文件后与 LoadBuffer 同构;
-// FileManager 不在本批范围, 先按未打开文件处理(原库 openFile 失败即返回 0).
+// 原库: Clear -> FileManager::openFile(name, readOnly=1)(失败返回 0) -> size() ->
+// new char[size+1] 落 0x0c 槽 -> read -> 末尾补 0 -> delete 流, 之后与 LoadBuffer 同构:
+// 首次 ParseTextTable 只计数, 再按 行数*列数 分配 0x10 槽并清零、按 行数 分配 0x14 槽并
+// 逐个置 行号/宿主, 最后二次 ParseTextTable 落单元格指针.
 int CSVParser::Load(const std::string& path, bool trimSpaces)
 {
-  (void)path;
   (void)trimSpaces;
   Clear();
-  return 0;
+  Ogre::DataStream* stream = Ogre::FileManager::getSingleton().openFile(path.c_str(), true);
+  int loaded;
+  if (stream == 0) {
+    loaded = 0;
+  } else {
+    const int len = (int)stream->size();
+    char* buf = new char[len + 1];
+    mBufferSlot = (unsigned int)(uintptr_t)buf;
+    CsvSlotEntry* entry = csv_slot_acquire(this);
+    if (entry != 0) {
+      entry->buffer = buf;
+    }
+    stream->read(buf, (size_t)len);
+    buf[len] = '\0';
+    delete stream;
+    loaded = ParseTextTable() ? 1 : 0;
+    if (loaded == 0) {
+      Clear();
+    } else {
+      const unsigned int cellCount = (unsigned int)mRowCount * (unsigned int)mColCount;
+      char** cells = new char*[cellCount];
+      mCellsSlot = (unsigned int)(uintptr_t)cells;
+      memset(cells, 0, (size_t)cellCount * sizeof(char*));
+      const unsigned int lineCount = (unsigned int)mRowCount;
+      CSVParser::TableLine* lines = new CSVParser::TableLine[lineCount];
+      mLinesSlot = (unsigned int)(uintptr_t)lines;
+      for (unsigned int i = 0; i < lineCount; i++) {
+        lines[i].mIndex = (int)i;
+        lines[i].mOwnerSlot = (unsigned int)(uintptr_t)this;
+      }
+      if (entry != 0) {
+        entry->cells = cells;
+        entry->lines = lines;
+      }
+      ParseTextTable();
+    }
+  }
+  return loaded;
 }
 
 // ---- FindPosByString @ 00e9d4fc

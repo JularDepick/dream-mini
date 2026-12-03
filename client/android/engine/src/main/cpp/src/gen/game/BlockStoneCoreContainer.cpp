@@ -6,8 +6,12 @@ BlockStoneCoreContainer::BlockStoneCoreContainer()
 {
 }
 
+// ---- ~BlockStoneCoreContainer @ 0070c208 ----
 BlockStoneCoreContainer::~BlockStoneCoreContainer()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  WorldContainer::~WorldContainer();
+  return;
 }
 
 // ---- getObjType @ 0070c204

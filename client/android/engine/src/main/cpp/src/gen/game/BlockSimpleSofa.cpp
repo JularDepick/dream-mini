@@ -6,8 +6,12 @@ BlockSimpleSofa::BlockSimpleSofa()
 {
 }
 
+// ---- ~BlockSimpleSofa @ 006e3e74 ----
 BlockSimpleSofa::~BlockSimpleSofa()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockSimpleSofa::getClassName() const
@@ -39,8 +43,15 @@ undefined4 BlockSimpleSofa::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-void BlockSimpleSofa::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)
+// ---- dropBlockAsItem @ 006e3e1c ----
+void BlockSimpleSofa::dropBlockAsItem(World *world, WCoord const &pos, int count, BLOCK_MINE_TYPE mineType, float speed)
 {
+  // 原库判 in_r3 << 0x1d 的符号位, 即第 3 个实参的 bit2 为 0 时尾调基类同名函数,
+  // 尾调不改寄存器, 实参原样透传.
+  if ((count & 4) == 0) {
+    BlockMaterial::dropBlockAsItem(world, pos, count, mineType, speed);
+  }
+  return;
 }
 
 void BlockSimpleSofa::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
@@ -51,9 +62,12 @@ void BlockSimpleSofa::getProtoBlockGeomID(int*, int*)
 {
 }
 
+// ---- newObject @ 006c3f80 ----
 int * BlockSimpleSofa::newObject()
 {
-  return 0;
+  // 原库按 0xa8 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new BlockSimpleSofa();
 }
 
 static_assert(sizeof(BlockSimpleSofa_layout32) == 16, "sizeof mismatch for BlockSimpleSofa");

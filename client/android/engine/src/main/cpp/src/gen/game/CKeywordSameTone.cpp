@@ -10,8 +10,14 @@ CKeywordSameTone::~CKeywordSameTone()
 {
 }
 
+// ---- Release @ 00df3ea0 ----
 void CKeywordSameTone::Release()
 {
+  // 原库判对象指针非空后显式调自身析构再释放, 语义即 delete this.
+  if (this != 0) {
+    delete this;
+  }
+  return;
 }
 
 undefined4 CKeywordSameTone::Filtrate(char*, int, int&)

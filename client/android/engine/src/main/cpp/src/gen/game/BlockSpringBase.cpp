@@ -6,12 +6,20 @@ BlockSpringBase::BlockSpringBase()
 {
 }
 
+// ---- ~BlockSpringBase @ 006e8108 ----
 BlockSpringBase::~BlockSpringBase()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
-void BlockSpringBase::init(int)
+// ---- init @ 006e9b50 ----
+void BlockSpringBase::init(int arg1)
 {
+  // 原库仅把实参转交 ModelBlockMaterial::init, 反编译体省略了透传参数.
+  ModelBlockMaterial::init(arg1);
+  return;
 }
 
 int BlockSpringBase::getClassName() const
@@ -24,8 +32,12 @@ int BlockSpringBase::getGeomName()
   return (int)0;
 }
 
-void BlockSpringBase::onBlockAdded(World*, WCoord const&)
+// ---- onBlockAdded @ 006e97fc ----
+void BlockSpringBase::onBlockAdded(World *world, WCoord const &pos)
 {
+  // 原库尾调 updateSpringState(World*, WCoord const&), 反编译体省略透传参数.
+  updateSpringState(world, pos);
+  return;
 }
 
 undefined4 BlockSpringBase::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
@@ -47,8 +59,12 @@ undefined4 BlockSpringBase::onEvent(World*, WCoord const&, int, int)
   return (undefined4)0;
 }
 
-void BlockSpringBase::onNotify(World*, WCoord const&, int)
+// ---- onNotify @ 006e97f4 ----
+void BlockSpringBase::onNotify(World *world, WCoord const &pos, int)
 {
+  // 原库尾调 updateSpringState(World*, WCoord const&), 第三个实参不参与.
+  updateSpringState(world, pos);
+  return;
 }
 
 undefined4 BlockSpringBase::convertDataByRotate(int, int)
@@ -74,9 +90,12 @@ void BlockSpringBase::isIndirectlyPowered(World*, WCoord const&, int)
 {
 }
 
+// ---- newObject @ 006c3168 ----
 int * BlockSpringBase::newObject()
 {
-  return 0;
+  // 原库按 0xa8 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new BlockSpringBase();
 }
 
 void BlockSpringBase::pushActors(World*, WCoord const&, int, int)

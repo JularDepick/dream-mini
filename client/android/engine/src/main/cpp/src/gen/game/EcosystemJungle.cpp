@@ -2,8 +2,13 @@
 // class: EcosystemJungle
 #include "gen/game/EcosystemJungle.h"
 
+// ---- EcosystemJungle @ 0098f0bc ----
 EcosystemJungle::EcosystemJungle()
 {
+  // 原库 Ecosystem::Ecosystem() 由构造链完成, vptr 区(+0x0) 按口径跳过; 之后初始化本类新增字段.
+  f00ac_u32 = 0;
+  f00b0_u32 = 0;
+  f00b4_u32 = 0;
 }
 
 EcosystemJungle::~EcosystemJungle()

@@ -6,8 +6,12 @@ BlockTeamSpawnPoint::BlockTeamSpawnPoint()
 {
 }
 
+// ---- ~BlockTeamSpawnPoint @ 006eceb8 ----
 BlockTeamSpawnPoint::~BlockTeamSpawnPoint()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockTeamSpawnPoint::getClassName() const
@@ -52,9 +56,12 @@ undefined4 BlockTeamSpawnPoint::canAttachedToMecha(int, DirectionType, int, int)
   return (undefined4)0;
 }
 
+// ---- newObject @ 006c34ac ----
 int * BlockTeamSpawnPoint::newObject()
 {
-  return 0;
+  // 原库按 0xa8 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new BlockTeamSpawnPoint();
 }
 
 void BlockTeamSpawnPoint::removeContainer(World*, WCoord const&)

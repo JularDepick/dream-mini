@@ -6,8 +6,12 @@ FlowFluidMaterial::FlowFluidMaterial()
 {
 }
 
+// ---- ~FlowFluidMaterial @ 00dae448 ----
 FlowFluidMaterial::~FlowFluidMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  FluidBlockMaterial::~FluidBlockMaterial();
+  return;
 }
 
 int FlowFluidMaterial::getClassName() const
@@ -57,9 +61,12 @@ byte FlowFluidMaterial::liquidCanDisplaceBlock(World*, WCoord const&)
   return (byte)0;
 }
 
+// ---- newObject @ 006c559c ----
 int * FlowFluidMaterial::newObject()
 {
-  return 0;
+  // 原库按 0xcc 字节分配后调 FluidBlockMaterial::FluidBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new FlowFluidMaterial();
 }
 
 void FlowFluidMaterial::updateFlow(World*, WCoord const&)

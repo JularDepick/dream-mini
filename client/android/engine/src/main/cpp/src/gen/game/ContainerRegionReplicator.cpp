@@ -11,8 +11,12 @@ ContainerRegionReplicator::ContainerRegionReplicator(WCoord const&)
 {
 }
 
+// ---- ~ContainerRegionReplicator @ 00708e10 ----
 ContainerRegionReplicator::~ContainerRegionReplicator()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  WorldContainer::~WorldContainer();
+  return;
 }
 
 void ContainerRegionReplicator::enterWorld(World*)

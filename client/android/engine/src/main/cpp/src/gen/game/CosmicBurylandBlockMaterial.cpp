@@ -6,8 +6,12 @@ CosmicBurylandBlockMaterial::CosmicBurylandBlockMaterial()
 {
 }
 
+// ---- ~CosmicBurylandBlockMaterial @ 00d9fdac ----
 CosmicBurylandBlockMaterial::~CosmicBurylandBlockMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  FarmlandBlockMaterial::~FarmlandBlockMaterial();
+  return;
 }
 
 int CosmicBurylandBlockMaterial::getClassName() const
@@ -36,9 +40,12 @@ undefined1 CosmicBurylandBlockMaterial::isCropsNearby(World*, WCoord const&)
   return (undefined1)0;
 }
 
+// ---- newObject @ 006c5018 ----
 int * CosmicBurylandBlockMaterial::newObject()
 {
-  return 0;
+  // 原库按 0xb4 字节分配后调 FarmlandBlockMaterial::FarmlandBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new CosmicBurylandBlockMaterial();
 }
 
 static_assert(sizeof(CosmicBurylandBlockMaterial_layout32) == 4, "sizeof mismatch for CosmicBurylandBlockMaterial");

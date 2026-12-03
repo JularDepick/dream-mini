@@ -6,8 +6,12 @@ BlockWing::BlockWing()
 {
 }
 
+// ---- ~BlockWing @ 006f51cc ----
 BlockWing::~BlockWing()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockWing::getClassName() const
@@ -28,9 +32,12 @@ void BlockWing::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
+// ---- newObject @ 006c3af4 ----
 int * BlockWing::newObject()
 {
-  return 0;
+  // 原库按 0xa8 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new BlockWing();
 }
 
 static_assert(sizeof(BlockWing_layout32) == 320, "sizeof mismatch for BlockWing");

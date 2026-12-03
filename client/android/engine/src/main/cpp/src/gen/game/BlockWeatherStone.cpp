@@ -6,8 +6,12 @@ BlockWeatherStone::BlockWeatherStone()
 {
 }
 
+// ---- ~BlockWeatherStone @ 006f325c ----
 BlockWeatherStone::~BlockWeatherStone()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockWeatherStone::getClassName() const

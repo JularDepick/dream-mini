@@ -2,6 +2,8 @@
 // class: Ogre::HardwareBufferManager
 #include "gen/render/Ogre_HardwareBufferManager.h"
 
+#include <new>
+
 // 原库 getHBuf 等处经 GOT 槽取得的管理器单例指针.
 Ogre::HardwareBufferManager* Ogre::gHardwareBufferManagerSingleton = 0;
 
@@ -10,8 +12,13 @@ Ogre::HardwareBufferManager::HardwareBufferManager()
 }
 
 // ---- ~HardwareBufferManager @ 0x01036d64 ----
+// 原库两条: +0x04 的临时缓冲对象非空即 operator delete(0x01036d72 起);
+// 随后把管理器单例槽整字清零(0x01036d7c 起).
 Ogre::HardwareBufferManager::~HardwareBufferManager()
 {
+  if (f0004_ptr != 0u) {
+    ::operator delete(reinterpret_cast<void*>((uintptr_t)f0004_ptr));
+  }
   gHardwareBufferManagerSingleton = 0;
 }
 

@@ -2,8 +2,14 @@
 // class: FluidBlockMaterial
 #include "gen/game/FluidBlockMaterial.h"
 
+// ---- FluidBlockMaterial @ 00dacb4c ----
 FluidBlockMaterial::FluidBlockMaterial()
 {
+  // 原库 SolidBlockMaterial::SolidBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过; 之后初始化本类新增字段.
+  f00a8_u32 = 0;
+  f00ac_u32 = 0;
+  f00b0_u32 = 0;
+  f00b4_u32 = 0;
 }
 
 FluidBlockMaterial::~FluidBlockMaterial()
@@ -71,12 +77,20 @@ undefined4 FluidBlockMaterial::getTickInterval()
   return (undefined4)0;
 }
 
-void FluidBlockMaterial::onBlockAdded(World*, WCoord const&)
+// ---- onBlockAdded @ 00dad434 ----
+void FluidBlockMaterial::onBlockAdded(World *world, WCoord const &pos)
 {
+  // 原库尾调 checkForHarden(World*, WCoord const&), 反编译体省略透传参数.
+  checkForHarden(world, pos);
+  return;
 }
 
-void FluidBlockMaterial::onNotify(World*, WCoord const&, int)
+// ---- onNotify @ 00dad42c ----
+void FluidBlockMaterial::onNotify(World *world, WCoord const &pos, int)
 {
+  // 原库尾调 checkForHarden(World*, WCoord const&), 第三个实参不参与.
+  checkForHarden(world, pos);
+  return;
 }
 
 undefined4 FluidBlockMaterial::canAttachedToMecha(int, DirectionType, int, int)

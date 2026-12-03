@@ -14,8 +14,11 @@ ContainerImportModel::~ContainerImportModel()
 {
 }
 
-void ContainerImportModel::afterChangeGrid(int)
+// ---- afterChangeGrid @ 00dd968c ----
+void ContainerImportModel::afterChangeGrid(int arg1)
 {
+  WorldContainer::afterChangeGrid(arg1);
+  return;
 }
 
 // ---- canPutItem @ 00dd9688

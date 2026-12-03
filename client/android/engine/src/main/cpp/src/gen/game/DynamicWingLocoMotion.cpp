@@ -2,24 +2,34 @@
 // class: DynamicWingLocoMotion
 #include "gen/game/DynamicWingLocoMotion.h"
 
+// ---- DynamicWingLocoMotion @ 00e44230 ----
 DynamicWingLocoMotion::DynamicWingLocoMotion()
 {
+  // 原库 DynamicLocoMotion::DynamicLocoMotion() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 反编译体没有其它字段初始化.
 }
 
 DynamicWingLocoMotion::DynamicWingLocoMotion(VehicleDynamic*)
 {
 }
 
+// ---- ~DynamicWingLocoMotion @ 00e441f4 ----
 DynamicWingLocoMotion::~DynamicWingLocoMotion()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  DynamicLocoMotion::~DynamicLocoMotion();
+  return;
 }
 
 void DynamicWingLocoMotion::tick()
 {
 }
 
+// ---- updateQuat @ 00e44458 ----
 void DynamicWingLocoMotion::updateQuat()
 {
+  DynamicLocoMotion::updateQuat();
+  return;
 }
 
 static_assert(sizeof(DynamicWingLocoMotion_layout32) == 56, "sizeof mismatch for DynamicWingLocoMotion");

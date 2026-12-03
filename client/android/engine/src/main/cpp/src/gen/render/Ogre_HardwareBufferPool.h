@@ -18,7 +18,9 @@ public:
   // 原库返回裸指针(32 位 undefined4 就是指针宽度); 重建侧改成具名基类指针, 双 ABI 都能表达.
   virtual Ogre::HardwareBuffer* newBuffer(unsigned int) = 0;  // vt[2] descendant own=__cxa_pure_virtual
   // ---- non-virtual member functions ----
-  void allocBuffer(unsigned int);  // 0x01036fa8
+  // 反汇编 0x01036fa8 的 r0 是取到的缓冲对象(复用空闲链或走 vt[2] newBuffer), 原声明成 void
+  // 会让调用方拿不到句柄; 体仍在 HardwareBufferPool 批次待落地.
+  Ogre::HardwareBuffer* allocBuffer(unsigned int);  // 0x01036fa8
   void freeBuffer(Ogre::HardwareBuffer*);  // 0x0103709c
   void garbageCollect();  // 0x010371ac
   void onLostDevice();  // 0x01037108

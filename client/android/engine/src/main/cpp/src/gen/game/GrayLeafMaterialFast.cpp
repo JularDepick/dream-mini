@@ -2,12 +2,19 @@
 // class: GrayLeafMaterialFast
 #include "gen/game/GrayLeafMaterialFast.h"
 
+// ---- GrayLeafMaterialFast @ 00db9d90 ----
 GrayLeafMaterialFast::GrayLeafMaterialFast()
 {
+  // 原库 GrayLeafMaterial::GrayLeafMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 反编译体没有其它字段初始化.
 }
 
+// ---- ~GrayLeafMaterialFast @ 00db92a8 ----
 GrayLeafMaterialFast::~GrayLeafMaterialFast()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  GrayLeafMaterial::~GrayLeafMaterial();
+  return;
 }
 
 int GrayLeafMaterialFast::getClassName() const

@@ -14,8 +14,11 @@ ContainerFullyCustomModel::~ContainerFullyCustomModel()
 {
 }
 
-void ContainerFullyCustomModel::afterChangeGrid(int)
+// ---- afterChangeGrid @ 006febf0 ----
+void ContainerFullyCustomModel::afterChangeGrid(int arg1)
 {
+  WorldContainer::afterChangeGrid(arg1);
+  return;
 }
 
 // ---- canPutItem @ 006febec

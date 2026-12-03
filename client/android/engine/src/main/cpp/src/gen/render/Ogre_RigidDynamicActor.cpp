@@ -2,6 +2,8 @@
 // class: Ogre::RigidDynamicActor
 #include "gen/render/Ogre_RigidDynamicActor.h"
 
+#include "ogre/core/OgreVector3.h"
+
 #include "gen/physics/physx_PxRigidDynamic.h"
 #include "gen/physics/physx_ptr_slot.h"
 
@@ -83,28 +85,32 @@ void Ogre::RigidDynamicActor::SetAngularVelocity(Ogre::Vector3 const& v)
 }
 
 // ---- GetLinearVelocity @ 0x00b1a190 ----
-// 反编译: vt[39] getLinearVelocity() const, 12 字节按 sret 收进栈缓冲后写回调用方.
-// 重建侧该成员声明为 void (见 gen/render/Ogre_RigidDynamicActor.h), 结果无处可写, 只保留同槽调用.
-void Ogre::RigidDynamicActor::GetLinearVelocity()
+// 反编译: sret 收 12 字节; +0x4 槽为空时把 r0 缓冲的 3 个字清零后返回,
+// 否则 vt[39] getLinearVelocity() const 取进栈缓冲, 再把 3 个字逐个搬进 r0.
+Ogre::Vector3 Ogre::RigidDynamicActor::GetLinearVelocity()
 {
+  Ogre::Vector3 out;
   physx::PxRigidActor* const actor = actorOf(f0004_ptr);
   if (actor == 0) {
-    return;
+    return out;
   }
   physx::PxVec3 const value = static_cast<physx::PxRigidDynamic*>(actor)->getLinearVelocity();
-  (void)value;
+  memcpy(&out, &value, sizeof(out));
+  return out;
 }
 
 // ---- GetAngularVelocity @ 0x00b1a1ec ----
-// 反编译: vt[41] getAngularVelocity() const, 走 sret; 空对象时把 3 个字清零后返回.
-void Ogre::RigidDynamicActor::GetAngularVelocity()
+// 反编译: 与 GetLinearVelocity 同形, 走 vt[41] getAngularVelocity() const; 空对象时 3 个字清零后返回.
+Ogre::Vector3 Ogre::RigidDynamicActor::GetAngularVelocity()
 {
+  Ogre::Vector3 out;
   physx::PxRigidActor* const actor = actorOf(f0004_ptr);
   if (actor == 0) {
-    return;
+    return out;
   }
   physx::PxVec3 const value = static_cast<physx::PxRigidDynamic*>(actor)->getAngularVelocity();
-  (void)value;
+  memcpy(&out, &value, sizeof(out));
+  return out;
 }
 
 // ---- SetLinearDamping @ 0x00b1a220 ----

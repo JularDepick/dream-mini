@@ -2,8 +2,12 @@
 // class: DoorMaterial
 #include "gen/game/DoorMaterial.h"
 
+// ---- DoorMaterial @ 00da1cbc ----
 DoorMaterial::DoorMaterial()
 {
+  // 原库 ModelBlockMaterial::ModelBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过; 之后初始化本类新增字段.
+  f00a8_u32 = 0;
+  f00ac_u8 = 0;
 }
 
 DoorMaterial::~DoorMaterial()
@@ -61,8 +65,15 @@ undefined4 DoorMaterial::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-void DoorMaterial::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)
+// ---- dropBlockAsItem @ 00da2850 ----
+void DoorMaterial::dropBlockAsItem(World *world, WCoord const &pos, int count, BLOCK_MINE_TYPE mineType, float speed)
 {
+  // 原库判 in_r3 << 0x1d 的符号位, 即第 3 个实参的 bit2 为 0 时尾调基类同名函数,
+  // 尾调不改寄存器, 实参原样透传.
+  if ((count & 4) == 0) {
+    BlockMaterial::dropBlockAsItem(world, pos, count, mineType, speed);
+  }
+  return;
 }
 
 // ---- getDrawType @ 00da1950

@@ -6,8 +6,12 @@ BlockSpringExten::BlockSpringExten()
 {
 }
 
+// ---- ~BlockSpringExten @ 006e9b6c ----
 BlockSpringExten::~BlockSpringExten()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  BlockMaterial::~BlockMaterial();
+  return;
 }
 
 int BlockSpringExten::getClassName() const
@@ -38,9 +42,12 @@ undefined4 BlockSpringExten::canAttachedToMecha(int, DirectionType, int, int)
   return (undefined4)0;
 }
 
+// ---- newObject @ 006c5100 ----
 int * BlockSpringExten::newObject()
 {
-  return 0;
+  // 原库按 0xa4 字节分配后调 BlockMaterial::BlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new BlockSpringExten();
 }
 
 static_assert(sizeof(BlockSpringExten_layout32) == 4, "sizeof mismatch for BlockSpringExten");

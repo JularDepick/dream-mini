@@ -167,9 +167,22 @@ void Ogre::PhysXScene::DeleteRoleController(Ogre::RoleController*)
 }
 
 // ---- FrameMove @ 0x00b1c0b0 ----
-// 反编译: +0x8 PxScene* 非空时做两次未定名虚调用 (+0xc8/+0xdc), 整个函数跳过.
-void Ogre::PhysXScene::FrameMove(float)
+// 反汇编: +0x8 PxScene* 非空时先走 vt+0xc8, 再走 vt+0xdc.
+//   vt+0xc8 = PhysX PxScene::simulate(dt, callback, contactModify, ccdModify, filterCallback, flags):
+//     原库只把 flags 置 1, 三个回调与 filterCallback 传 0; 六个实参的落位(r2/r3/栈两字)与
+//     该签名逐字对上. 第二实参寄存器 r1 在反汇编里确实没有被写入(沿用调用方残值), 这里按 0 传.
+//   vt+0xdc = PxScene::fetchResults(block=true, errorState=0), 实参 r1=1/r2=0 与签名对上.
+void Ogre::PhysXScene::FrameMove(float dt)
 {
+  void* scene = reinterpret_cast<void*>(static_cast<uintptr_t>(f0008_ptr));
+  if (scene == 0) {
+    return;
+  }
+  void** vtable = *reinterpret_cast<void***>(scene);
+  typedef void (*SceneSimulate)(void*, float, void*, void*, void*, void const*, unsigned int);
+  reinterpret_cast<SceneSimulate>(vtable[0xc8 / 4])(scene, dt, 0, 0, 0, 0, 1);
+  typedef bool (*SceneFetchResults)(void*, bool, unsigned int*);
+  reinterpret_cast<SceneFetchResults>(vtable[0xdc / 4])(scene, true, 0);
 }
 
 undefined4 Ogre::PhysXScene::GetBounceThresholdVelocity()
@@ -208,15 +221,35 @@ void Ogre::PhysXScene::ResetRigidDynamicVehicleArticulation(Ogre::Vector3 const&
 }
 
 // ---- SetBounceThresholdVelocity @ 0x00b1c134 ----
-// 反编译: +0x8 PxScene* 非空时 vt[0xf8/4] 无参虚调用; 重建侧该槽未具名, 跳过.
-void Ogre::PhysXScene::SetBounceThresholdVelocity(float)
+// 反汇编: +0x8 PxScene* 非空即走 vt+0xf8 = setBounceThresholdVelocity(PxReal), 浮点实参
+// 原样留在 s0, 所以反汇编里看不到 r0/r1 的赋值.
+void Ogre::PhysXScene::SetBounceThresholdVelocity(float threshold)
 {
+  void* scene = reinterpret_cast<void*>(static_cast<uintptr_t>(f0008_ptr));
+  if (scene == 0) {
+    return;
+  }
+  void** vtable = *reinterpret_cast<void***>(scene);
+  typedef void (*SceneSetBounceThreshold)(void*, float);
+  reinterpret_cast<SceneSetBounceThreshold>(vtable[0xf8 / 4])(scene, threshold);
 }
 
 // ---- SetGravity @ 0x00b1c0f4 ----
-// 反编译: +0x8 PxScene* 非空时 vt[0xf0/4] 无参虚调用; 重建侧该槽未具名, 跳过.
-void Ogre::PhysXScene::SetGravity(float)
+// 反汇编: 栈上拼 12 字节 {0, 实参位型, 0} 作 PxVec3(即重力只有 Y 分量),
+// 再走 PxScene vt+0xf0 = setGravity(PxVec3 const&)(r1 = 该缓冲地址).
+void Ogre::PhysXScene::SetGravity(float y)
 {
+  void* scene = reinterpret_cast<void*>(static_cast<uintptr_t>(f0008_ptr));
+  if (scene == 0) {
+    return;
+  }
+  float gravity[3];
+  gravity[0] = 0.0f;
+  gravity[1] = y;
+  gravity[2] = 0.0f;
+  void** vtable = *reinterpret_cast<void***>(scene);
+  typedef void (*SceneSetGravity)(void*, float const*);
+  reinterpret_cast<SceneSetGravity>(vtable[0xf0 / 4])(scene, gravity);
 }
 
 // ---- SetNeedUpdateState @ 0x00b1c0e4
@@ -230,10 +263,27 @@ void Ogre::PhysXScene::UpdateArticulationJoint(float)
 }
 
 // ---- UpdateVehicleManager @ 0x00b1ca3c ----
-// 反编译: +0x78 VehicleManager::suspensionRaycasts(+0x8) 后再 vt[0xf4/4](栈缓冲),
-// 虚调用槽未具名且栈缓冲语义不明, 整个函数跳过.
-void Ogre::PhysXScene::UpdateVehicleManager(float)
+// 反汇编: dt 经 __aeabi_fcmpgt(dt, 0) 判正, 为真才 VehicleManager::suspensionRaycasts(this+0x78, mScene);
+// 随后 PxScene vt+0xf4 以 r0=栈上 3 字缓冲, r1=mScene 调用 —— 该形状是"按值返回 PxVec3 的
+// sret 约定"(12 字节结构体 r0 收隐藏返回指针, r1 才是 this), 即 PxScene::getGravity()。
+// 取到的重力再连同 dt 交给 VehicleArticulationManager::update(this+0x78, dt, gravity)。
+// 原库这两个指针全程不做空判, 这里保持同形。
+void Ogre::PhysXScene::UpdateVehicleManager(float dt)
 {
+  void* scene = reinterpret_cast<void*>(static_cast<uintptr_t>(f0008_ptr));
+  if (dt > 0.0f) {
+    thAt<0x78, Ogre::VehicleManager>(this)->suspensionRaycasts(
+        reinterpret_cast<physx::PxScene*>(scene));
+  }
+  float gravity[3];
+  gravity[0] = 0.0f;
+  gravity[1] = 0.0f;
+  gravity[2] = 0.0f;
+  void** vtable = *reinterpret_cast<void***>(scene);
+  typedef void (*SceneGetGravity)(float*, void*);
+  reinterpret_cast<SceneGetGravity>(vtable[0xf4 / 4])(gravity, scene);
+  thAt<0x78, Ogre::VehicleArticulationManager>(this)->update(
+      dt, reinterpret_cast<physx::PxVec3 const&>(gravity));
 }
 
 void Ogre::PhysXScene::attachShapesToRigidActor(physx::PxRigidBody&, physx::PxMaterial*, Ogre::BoxMesh const&, void*, bool, _cg_tmpl_std_vector_physx_PxShape_std_allocator_physx_PxShape)

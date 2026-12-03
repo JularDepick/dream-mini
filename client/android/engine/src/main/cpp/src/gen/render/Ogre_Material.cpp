@@ -599,7 +599,16 @@ void Material::commitToShaderContext(Ogre::RenderUsage usage, Ogre::ShaderContex
                            param->mTexture, param->mTextureFlag);
     }
   }
+  // 原库 0x00e74560 起把三块渲染状态直接搬进 ShaderContext:
+  //   ctx+0x98 <- this+0x150(0x10, mBlendMode 起)  ctx+0xa8 <- this+0x160(0xc)
+  //   ctx+0xb4/b5/b6 <- this+0x16c/0x16d/0x16e(逐字节)
+  //   ctx+0xb8 <- this+0x170(0xc)
   std::memcpy((unsigned char*)ctx + 0x98, &mBlendMode, 0x10);
+  std::memcpy((unsigned char*)ctx + 0xa8, &mCullMode, 0xc);
+  ((unsigned char*)ctx)[0xb4] = mZWrite;
+  ((unsigned char*)ctx)[0xb5] = mZFunc;
+  ((unsigned char*)ctx)[0xb6] = mZTest;
+  std::memcpy((unsigned char*)ctx + 0xb8, mState170, 0xc);
   if (mTransparent != 0) {
     ctx->setTransparentFlags(mTransparent);
   }

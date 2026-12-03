@@ -2,12 +2,19 @@
 // class: BlockSticker
 #include "gen/game/BlockSticker.h"
 
+// ---- BlockSticker @ 006eade4 ----
 BlockSticker::BlockSticker()
 {
+  // 原库 FlatPieceMaterial::FlatPieceMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 反编译体没有其它字段初始化.
 }
 
+// ---- ~BlockSticker @ 006eac08 ----
 BlockSticker::~BlockSticker()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  FlatPieceMaterial::~FlatPieceMaterial();
+  return;
 }
 
 int BlockSticker::getClassName() const

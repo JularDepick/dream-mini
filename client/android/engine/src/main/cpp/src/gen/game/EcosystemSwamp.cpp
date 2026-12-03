@@ -6,8 +6,12 @@ EcosystemSwamp::EcosystemSwamp()
 {
 }
 
+// ---- ~EcosystemSwamp @ 0098df70 ----
 EcosystemSwamp::~EcosystemSwamp()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  Ecosystem::~Ecosystem();
+  return;
 }
 
 void EcosystemSwamp::getRandomTreeGen(ChunkRandGen*)

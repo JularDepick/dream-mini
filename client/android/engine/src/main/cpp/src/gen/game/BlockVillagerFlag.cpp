@@ -2,8 +2,13 @@
 // class: BlockVillagerFlag
 #include "gen/game/BlockVillagerFlag.h"
 
+// ---- BlockVillagerFlag @ 006f25a4 ----
 BlockVillagerFlag::BlockVillagerFlag()
 {
+  // 原库 ModelBlockMaterial::ModelBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 之后把 f00a8_u32 / f00ac_u32 (原库 +0xa8 / +0xac) 清零.
+  f00a8_u32 = 0;
+  f00ac_u32 = 0;
 }
 
 BlockVillagerFlag::~BlockVillagerFlag()
@@ -53,8 +58,14 @@ void BlockVillagerFlag::onBlockRemoved(World*, WCoord const&, int, int)
 {
 }
 
-void BlockVillagerFlag::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+// ---- onBlockPlacedBy @ 006f2694 ----
+void BlockVillagerFlag::onBlockPlacedBy(World *world, WCoord const &pos, ClientPlayer *player)
 {
+  // 原库要求玩家对象与世界对象都非空, 才把 (玩家, 世界, 坐标, 本对象 +0x8) 交给 OnRecordBlockOwner.
+  if (player != 0 && world != 0) {
+    OnRecordBlockOwner(player, world, pos, (int)f0008_u32);
+  }
+  return;
 }
 
 undefined4 BlockVillagerFlag::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

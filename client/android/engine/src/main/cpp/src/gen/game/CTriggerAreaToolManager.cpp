@@ -119,8 +119,15 @@ undefined4 CTriggerAreaToolManager::RevertPoint()
   return (undefined4)0;
 }
 
-void CTriggerAreaToolManager::SetColorId(int, int)
+// ---- SetColorId @ 00e2f150 ----
+void CTriggerAreaToolManager::SetColorId(int uuid, int colorId)
 {
+  int data = GetAreaToolDataByUUID((unsigned int)uuid);
+  if (data != 0) {
+    // TriggerAreaToolData 在 gen/types.h 里是不透明块, 颜色 id 落在原库 +0x2c.
+    *(int *)((char *)(uintptr_t)data + 0x2c) = colorId;
+  }
+  return;
 }
 
 // ---- SetDirtyState @ 00e2efbc

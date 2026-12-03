@@ -10,8 +10,12 @@ LineShape::LineShape(LineShape const&)
 {
 }
 
+// ---- ~LineShape @ 00f26c0c ----
 LineShape::~LineShape()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  LayoutFrame::~LayoutFrame();
+  return;
 }
 
 int * LineShape::CreateClone()

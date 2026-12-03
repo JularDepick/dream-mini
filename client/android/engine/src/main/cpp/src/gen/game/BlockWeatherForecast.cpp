@@ -2,12 +2,19 @@
 // class: BlockWeatherForecast
 #include "gen/game/BlockWeatherForecast.h"
 
+// ---- BlockWeatherForecast @ 006f31e8 ----
 BlockWeatherForecast::BlockWeatherForecast()
 {
+  // 原库 ModelBlockMaterial::ModelBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 反编译体没有其它字段初始化.
 }
 
+// ---- ~BlockWeatherForecast @ 006f2f68 ----
 BlockWeatherForecast::~BlockWeatherForecast()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockWeatherForecast::getClassName() const

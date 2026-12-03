@@ -6,8 +6,12 @@ BlockThruster::BlockThruster()
 {
 }
 
+// ---- ~BlockThruster @ 006edcf8 ----
 BlockThruster::~BlockThruster()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 void BlockThruster::init(int)
@@ -65,9 +69,12 @@ uint BlockThruster::isIndirectlyPowered(World*, WCoord const&, int)
   return (uint)0;
 }
 
+// ---- newObject @ 006c3a44 ----
 int * BlockThruster::newObject()
 {
-  return 0;
+  // 原库按 0xac 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new BlockThruster();
 }
 
 static_assert(sizeof(BlockThruster_layout32) == 172, "sizeof mismatch for BlockThruster");

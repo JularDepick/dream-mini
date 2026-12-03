@@ -2,20 +2,30 @@
 // class: EnchantContainer
 #include "gen/game/EnchantContainer.h"
 
+// ---- EnchantContainer @ 00dd5a3c ----
 EnchantContainer::EnchantContainer()
 {
+  // 原库 PackContainer::PackContainer() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 反编译体没有其它字段初始化.
 }
 
 EnchantContainer::EnchantContainer(int, int)
 {
 }
 
+// ---- ~EnchantContainer @ 00dd5a00 ----
 EnchantContainer::~EnchantContainer()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  PackContainer::~PackContainer();
+  return;
 }
 
-void EnchantContainer::afterChangeGrid(int)
+// ---- afterChangeGrid @ 00dd5a5c ----
+void EnchantContainer::afterChangeGrid(int arg1)
 {
+  PackContainer::afterChangeGrid(arg1);
+  return;
 }
 
 // ---- canPutItem @ 00dd59fc

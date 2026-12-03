@@ -2,8 +2,12 @@
 // class: LeverMaterial
 #include "gen/game/LeverMaterial.h"
 
+// ---- LeverMaterial @ 00dc6c24 ----
 LeverMaterial::LeverMaterial()
 {
+  // 原库 ModelBlockMaterial::ModelBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 之后把 f00a8_u32 (原库 +0xa8) 清零.
+  f00a8_u32 = 0;
 }
 
 LeverMaterial::~LeverMaterial()

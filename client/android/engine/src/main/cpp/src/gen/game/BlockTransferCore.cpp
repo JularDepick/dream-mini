@@ -2,8 +2,12 @@
 // class: BlockTransferCore
 #include "gen/game/BlockTransferCore.h"
 
+// ---- BlockTransferCore @ 006f0754 ----
 BlockTransferCore::BlockTransferCore()
 {
+  // 原库 ModelBlockMaterial::ModelBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 之后把 f00a8_u32 (原库 +0xa8) 清零.
+  f00a8_u32 = 0;
 }
 
 BlockTransferCore::~BlockTransferCore()
@@ -19,8 +23,12 @@ int BlockTransferCore::getClassName() const
   return (int)0;
 }
 
-void BlockTransferCore::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+// ---- createBlockMesh @ 006f0c80 ----
+void BlockTransferCore::createBlockMesh(BaseSection *section, WCoord const &pos, SectionMesh *mesh)
 {
+  // 原库尾调基类同名函数, 反编译体省略透传参数, 实参原样透传.
+  ModelBlockMaterial::createBlockMesh(section, pos, mesh);
+  return;
 }
 
 // ---- getRenderType @ 006f05fc
@@ -46,8 +54,12 @@ undefined4 BlockTransferCore::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
-void BlockTransferCore::onBlockAdded(World*, WCoord const&)
+// ---- onBlockAdded @ 006f0bb0 ----
+void BlockTransferCore::onBlockAdded(World *world, WCoord const &pos)
 {
+  // 原库尾调基类同名函数, 反编译体省略透传参数, 实参原样透传.
+  BlockMaterial::onBlockAdded(world, pos);
+  return;
 }
 
 void BlockTransferCore::onBlockRemoved(World*, WCoord const&, int, int)

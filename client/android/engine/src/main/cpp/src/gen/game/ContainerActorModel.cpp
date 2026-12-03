@@ -14,8 +14,11 @@ ContainerActorModel::~ContainerActorModel()
 {
 }
 
-void ContainerActorModel::afterChangeGrid(int)
+// ---- afterChangeGrid @ 00dcb5b8 ----
+void ContainerActorModel::afterChangeGrid(int arg1)
 {
+  WorldContainer::afterChangeGrid(arg1);
+  return;
 }
 
 // ---- canPutItem @ 00dcb5b4

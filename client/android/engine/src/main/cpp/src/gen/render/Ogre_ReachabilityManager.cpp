@@ -2,15 +2,25 @@
 // class: Ogre::ReachabilityManager
 #include "gen/render/Ogre_ReachabilityManager.h"
 
+#include <new>
+
 Ogre::ReachabilityManager::ReachabilityManager()
 {
 }
 
 // ---- ~ReachabilityManager @ 0x00b02e24 ----
-// 反编译: +0x00 vptr 写 (跳过区), +0x08 赋值, LockSection::~LockSection(+0x14),
-// 末段 delete() 无操作数(未定名全局对象), 整个函数跳过.
+// 反编译: +0x00 vptr 写(跳过区); 先 LockSection::~LockSection(+0x14), 再内联的
+// std::vector 析构: end(+0x08) = begin(+0x04) 后 operator delete(begin).
+// 成员销毁序为声明逆序, 故 +0x14 的锁先于 +0x04.. 的矢量体销毁, 与原库一致.
+// 注: 重建侧把 +0x14 的内嵌 LockSection 记为填充字节(全仓同类布局同一口径),
+// 因此这里只逐条还原可写的两处偏移.
 Ogre::ReachabilityManager::~ReachabilityManager()
 {
+  f0008_ptr = f0004_ptr;
+  void* storage = reinterpret_cast<void*>(static_cast<uintptr_t>(f0004_ptr));
+  if (storage != 0) {
+    ::operator delete(storage);
+  }
 }
 
 undefined4 Ogre::ReachabilityManager::AddObserver(Ogre::ReachabilityObserver*)

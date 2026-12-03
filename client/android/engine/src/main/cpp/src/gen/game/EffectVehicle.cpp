@@ -10,8 +10,12 @@ EffectVehicle::EffectVehicle(World*, char const*, WCoord const&, long long, int,
 {
 }
 
+// ---- ~EffectVehicle @ 009a73a4 ----
 EffectVehicle::~EffectVehicle()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  EffectParticle::~EffectParticle();
+  return;
 }
 
 void EffectVehicle::update(float)

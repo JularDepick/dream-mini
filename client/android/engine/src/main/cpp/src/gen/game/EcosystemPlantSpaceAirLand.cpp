@@ -10,8 +10,12 @@ EcosystemPlantSpaceAirLand::~EcosystemPlantSpaceAirLand()
 {
 }
 
-void EcosystemPlantSpaceAirLand::addEcoUnits(WorldProxy*, ChunkRandGen*, int, int)
+// ---- addEcoUnits @ 0098e1cc ----
+void EcosystemPlantSpaceAirLand::addEcoUnits(WorldProxy *proxy, ChunkRandGen *rand, int a, int b)
 {
+  // 原库尾调基类同名函数, 反编译体省略透传参数, 实参原样透传.
+  Ecosystem::addEcoUnits(proxy, rand, a, b);
+  return;
 }
 
 void EcosystemPlantSpaceAirLand::getRandomTreeGen(ChunkRandGen*)

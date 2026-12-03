@@ -6,8 +6,12 @@ BookEditorBlockMaterial::BookEditorBlockMaterial()
 {
 }
 
+// ---- ~BookEditorBlockMaterial @ 00d974c8 ----
 BookEditorBlockMaterial::~BookEditorBlockMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BookEditorBlockMaterial::getClassName() const
@@ -43,9 +47,12 @@ void BookEditorBlockMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord co
 {
 }
 
+// ---- newObject @ 006c39ec ----
 int * BookEditorBlockMaterial::newObject()
 {
-  return 0;
+  // 原库按 0xa8 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new BookEditorBlockMaterial();
 }
 
 static_assert(sizeof(BookEditorBlockMaterial_layout32) == 4, "sizeof mismatch for BookEditorBlockMaterial");

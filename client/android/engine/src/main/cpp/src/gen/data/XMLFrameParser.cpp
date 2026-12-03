@@ -6,6 +6,15 @@
 #include "gen/game/Frame.h"
 #include "gen/game/LayoutFrame.h"
 #include "gen/data/XMLLayoutFrameParser.h"
+#include "gen/data/XMLManager.h"
+#include "gen/data/XMLUIObjectParser.h"
+#include "gen/data/XMLTextureParser.h"
+#include "gen/data/XMLDrawLineFrameParser.h"
+#include "gen/data/XMLLineShapeParser.h"
+#include "gen/data/XMLFontStringParser.h"
+#include "gen/data/XMLModelViewParser.h"
+#include "gen/data/XMLCustomViewParser.h"
+#include "gen/game/FrameManager.h"
 #include "gen/th_abi.h"
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
@@ -52,9 +61,41 @@ static inline uint64_t ui01_uldivmod(uint64_t a, uint64_t b) { return b ? a / b 
 static inline uint64_t ui01_lmul(uint64_t a, uint64_t b) { return a * b; }
 static inline uint64_t ui01_llsl(uint64_t a, uint32_t b) { return a << (b & 63); }
 static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (a > b ? 1 : 0); }
+/* UIObject 的引用计数释放: 原库把 +0x18 的计数减一, 归零时走 vtable+0x10 的销毁槽. */
+static inline void ui01_release(UIObject *pObj)
+{
+  int32_t iVar1;
+  if (pObj == (UIObject *)0) {
+    return;
+  }
+  iVar1 = *reinterpret_cast<int32_t *>(reinterpret_cast<char *>(pObj) + 0x18);
+  *reinterpret_cast<int32_t *>(reinterpret_cast<char *>(pObj) + 0x18) = iVar1 - 1;
+  if (iVar1 - 1 == 0) {
+    typedef void (*ui01_ReleaseFn)(UIObject *);
+    (*reinterpret_cast<ui01_ReleaseFn *>(*reinterpret_cast<uintptr_t *>(pObj) + 0x10))(pObj);
+  }
+}
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 static int32_t iRam00f4ac68 = 0;
+static int32_t iRam00f4adf4 = 0;
+static int32_t iRam00f4adf8 = 0;
+static int32_t iRam00f4adfc = 0;
+static int32_t iRam00f4ae00 = 0;
+static int32_t iRam00f4ae04 = 0;
+static int32_t iRam00f4b460 = 0;
+static int32_t iRam00f4b464 = 0;
+static int32_t iRam00f4b468 = 0;
+static int32_t iRam00f4b46c = 0;
+static int32_t iRam00f4b470 = 0;
+static int32_t iRam00f4b474 = 0;
+static int32_t iRam00f4b478 = 0;
+static int32_t iRam00f4b47c = 0;
+static int32_t iRam00f4b480 = 0;
+static int32_t iRam00f4b484 = 0;
+static int32_t iRam00f4b488 = 0;
+static int32_t iRam00f4b48c = 0;
+static int32_t iRam00f4b490 = 0;
 static int32_t iRam00f4b0ac = 0;
 static int32_t iRam00f4b0b0 = 0;
 static int32_t iRam00f4b0b4 = 0;
@@ -91,6 +132,7 @@ static int32_t iRam00f4b7a0 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_GetScriptEventName(...) { return 0; }
 static inline intptr_t stub_IsUsedForCurPlatform(...) { return 0; }
+static inline intptr_t stub_IsUsedForCurLangVer(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_attribToBool(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_attribToInt(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_attribToString(...) { return 0; }
@@ -403,15 +445,251 @@ void XMLFrameParser::FanShpaeParser(Frame* p1, Ogre::XMLNode v2)
 }
 
 // ---- FrameParserRecursive @ 00f4ac6c
-undefined4 XMLFrameParser::FrameParserRecursive(Frame*, Ogre::XMLNode)
+// 原库体: 逐个遍历 frame 的子节点, 先用 platform/lang_ver 过滤; 名为 "Cooldown" 的子节点把
+// frame+0x19c 的冷却位清 0, 其余节点以 frame 的名字为键交给 XMLManager::CreateObjectByType 建对象,
+// 再按 UIObject 的 +0x4 标志决定挂到 frame 下 (Frame::AddChildFrame) 还是登记进 FrameManager,
+// 迭代完一节点后按 +0x18 的引用计数释放对象并销毁解析器.
+undefined4 XMLFrameParser::FrameParserRecursive(Frame* p1, Ogre::XMLNode v2)
 {
-  return (undefined4)0;
+  uintptr_t __b_p1 = (uintptr_t)p1;
+  uintptr_t __b_v2 = (uintptr_t)&v2;
+  int iVar2;
+  int iVar4;
+  int iVar5;
+  uint32_t uVar3;
+  uint32_t uStack_34;
+  int iStack_30;
+  UIObject *pObj;
+  XMLUIObjectParser *pParser;
+  char const *pcName;
+
+  uStack_34 = __b_v2;
+  iStack_30 = stub_stub_XMLNode_iterateChild(&uStack_34);
+  iVar5 = iRam00f4adf4 + 0xf4ac90;
+  iVar4 = iRam00f4adf8 + 0xf4ac94;
+  while (iStack_30 != 0) {
+    iVar2 = stub_IsUsedForCurPlatform(&iStack_30);
+    if ((iVar2 != 0) && (iVar2 = stub_IsUsedForCurLangVer(&iStack_30), iVar2 != 0)) {
+      uVar3 = stub_stub_XMLNode_getName(&iStack_30);
+      iVar2 = stub_stub_func_0x00642508(uVar3, iVar4);
+      if (iVar2 != 0) {
+        pObj = (UIObject *)0;
+        pParser = (XMLUIObjectParser *)0;
+        pcName = (char const *)(uintptr_t)reinterpret_cast<UIObject *>((uintptr_t)(*(thAt<0x8, uint32_t>(this))))->GetName();
+        std::string ownerName(pcName);
+        reinterpret_cast<XMLManager *>((uintptr_t)(iVar5 + iRam00f4adfc))
+            ->CreateObjectByType((*(Ogre::XMLNode *)(uintptr_t)(iStack_30)), pObj, pParser, ownerName);
+        if (pObj == (UIObject *)0) {
+          if (pParser != (XMLUIObjectParser *)0) {
+            pParser->~XMLUIObjectParser();
+            delete pParser;
+          }
+          return (undefined4)0;
+        }
+        iVar2 = pParser->LoadUIObjectParam(pObj, (*(Ogre::XMLNode *)(uintptr_t)(iStack_30)),
+                                           (*(uint8_t *)(reinterpret_cast<char *>(pObj) + 4)) != 0);
+        if (iVar2 == 0) {
+          pParser->~XMLUIObjectParser();
+          delete pParser;
+          ui01_release(pObj);
+          return (undefined4)0;
+        }
+        if (*(uint8_t *)(reinterpret_cast<char *>(pObj) + 4) == 0) {
+          reinterpret_cast<Frame *>(__b_p1)->AddChildFrame(reinterpret_cast<Frame *>(pObj));
+        }
+        else {
+          reinterpret_cast<FrameManager *>((uintptr_t)(*(uint32_t *)(uintptr_t)(iVar5 + iRam00f4ae00)))
+              ->RegisterObject(pObj, (char const *)(uintptr_t)(iRam00f4ae04 + 0xf4ad36));
+        }
+        iStack_30 = stub_stub_XMLNode_iterateChild_2(&uStack_34, iStack_30);
+        ui01_release(pObj);
+        pParser->~XMLUIObjectParser();
+        delete pParser;
+        continue;
+      }
+      *(uint8_t *)(__b_p1 + 0x19c) = 0;
+    }
+    iStack_30 = stub_stub_XMLNode_iterateChild_2(&uStack_34, iStack_30);
+  }
+  return (undefined4)(1);
 }
 
 // ---- LayersParser @ 00f4b0f0
-undefined4 XMLFrameParser::LayersParser(Ogre::XMLNode, bool)
+// 原库体: 遍历 <Layers> 下的子节点; 名为 "Layer" 的节点先取 layer 名, 在 5 档名字表里定位档位
+// (定不到按 2 档), 再遍历它下面的对象节点, 按 platform/lang_ver 过滤后由
+// XMLManager::CreateObjectByType 建对象, 依名字分派到 texture / drawline / lineshape /
+// fontstring / modelview / customview 六种解析器, 各自把档位写进对象的层号字段并挂到 frame.
+undefined4 XMLFrameParser::LayersParser(Ogre::XMLNode v1, bool b2)
 {
-  return (undefined4)0;
+  uintptr_t __b_v1 = (uintptr_t)&v1;
+  bool bVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  uint32_t uVar1;
+  uint32_t uStack_4c;
+  int iStack_3c;
+  int iStack_38;
+  UIObject *pObj;
+  XMLUIObjectParser *pParser;
+
+  uStack_4c = __b_v1;
+  iStack_3c = stub_stub_XMLNode_iterateChild(&uStack_4c);
+  while (iStack_3c != 0) {
+    iVar5 = iRam00f4b460 + 0xf4b11e;
+    iVar6 = iRam00f4b464 + 0xf4b124;
+    uVar1 = stub_stub_XMLNode_getName(&iStack_3c);
+    iVar2 = stub_stub_func_0x00642508(uVar1, iVar5);
+    if (iVar2 == 0) {
+      bVar1 = false;
+      iVar7 = 0;
+      iVar2 = stub_stub_XMLNode_attribToString(&iStack_3c, iVar6);
+      if (iVar2 != 0) {
+        iVar3 = iRam00f4b468 + 0xf4b150;
+        iVar4 = iRam00f4b46c + 0xf4b152;
+        do {
+          uVar1 = stub_stub_XMLNode_attribToString(&iStack_3c, iVar3);
+          iVar2 = stub_stub_func_0x00642508(uVar1, (*(uint32_t *)(uintptr_t)(iVar7 * 4 + iVar4)));
+          if (iVar2 == 0) {
+            bVar1 = true;
+            break;
+          }
+          iVar7 = iVar7 + 1;
+        } while (iVar7 != 5);
+      }
+      if (!bVar1) {
+        iVar7 = 2;
+      }
+      iStack_38 = stub_stub_XMLNode_iterateChild(&iStack_3c);
+      while (iStack_38 != 0) {
+        iVar2 = stub_IsUsedForCurPlatform(&iStack_38);
+        if ((iVar2 != 0) && (iVar2 = stub_IsUsedForCurLangVer(&iStack_38), iVar2 != 0)) {
+          pObj = (UIObject *)0;
+          pParser = (XMLUIObjectParser *)0;
+          std::string typeName((char const *)(uintptr_t)(iRam00f4b470 + 0xf4b20c));
+          reinterpret_cast<XMLManager *>((uintptr_t)(iRam00f4b474 + 0xf4b22a))
+              ->CreateObjectByType((*(Ogre::XMLNode *)(uintptr_t)(iStack_38)), pObj, pParser, typeName);
+          if (pObj == (UIObject *)0) {
+            if (pParser != (XMLUIObjectParser *)0) {
+              pParser->~XMLUIObjectParser();
+              delete pParser;
+            }
+            return (undefined4)0;
+          }
+          uVar1 = stub_stub_XMLNode_getName(&iStack_38);
+          iVar2 = stub_stub_func_0x00642508(uVar1, iRam00f4b478 + 0xf4b246);
+          if ((iVar2 == 0) && (iVar2 = stub_IsUsedForCurPlatform(&iStack_38), iVar2 != 0)) {
+            XMLTextureParser *pTexture = new XMLTextureParser();
+            *reinterpret_cast<int32_t *>(reinterpret_cast<char *>(pObj) + 0x164) = iVar7;
+            reinterpret_cast<Frame *>((uintptr_t)(*(thAt<0x8, uint32_t>(this))))
+                ->AddTexture((DRAWLAYER_T)iVar7, reinterpret_cast<Texture *>(pObj));
+            iVar2 = pTexture->LoadUIObjectParam(pObj, (*(Ogre::XMLNode *)(uintptr_t)(iStack_38)), b2);
+            if (iVar2 == 0) {
+              return (undefined4)0;
+            }
+            pTexture->~XMLTextureParser();
+            delete pTexture;
+          }
+          else {
+            uVar1 = stub_stub_XMLNode_getName(&iStack_38);
+            iVar2 = stub_stub_func_0x00642508(uVar1, iRam00f4b47c + 0xf4b258);
+            if (iVar2 == 0) {
+              XMLDrawLineFrameParser *pLine = new XMLDrawLineFrameParser();
+              *reinterpret_cast<int32_t *>(reinterpret_cast<char *>(pObj) + 0xb8) = iVar7;
+              reinterpret_cast<Frame *>((uintptr_t)(*(thAt<0x8, uint32_t>(this))))
+                  ->AddLineFrame((DRAWLAYER_T)iVar7, reinterpret_cast<DrawLineFrame *>(pObj));
+              iVar2 = pLine->LoadUIObjectParam(pObj, (*(Ogre::XMLNode *)(uintptr_t)(iStack_38)), b2);
+              if (iVar2 == 0) {
+                return (undefined4)0;
+              }
+              pLine->~XMLDrawLineFrameParser();
+              delete pLine;
+            }
+            else {
+              uVar1 = stub_stub_XMLNode_getName(&iStack_38);
+              iVar2 = stub_stub_func_0x00642508(uVar1, iRam00f4b480 + 0xf4b26a);
+              if (iVar2 == 0) {
+                XMLLineShapeParser *pShape = new XMLLineShapeParser();
+                *reinterpret_cast<int32_t *>(reinterpret_cast<char *>(pObj) + 0xb0) = iVar7;
+                reinterpret_cast<Frame *>((uintptr_t)(*(thAt<0x8, uint32_t>(this))))
+                    ->AddLineShape((DRAWLAYER_T)iVar7, reinterpret_cast<LineShape *>(pObj));
+                iVar2 = pShape->LoadUIObjectParam(pObj, (*(Ogre::XMLNode *)(uintptr_t)(iStack_38)), b2);
+                if (iVar2 == 0) {
+                  return (undefined4)0;
+                }
+                pShape->~XMLLineShapeParser();
+                delete pShape;
+              }
+              else {
+                uVar1 = stub_stub_XMLNode_getName(&iStack_38);
+                iVar2 = stub_stub_func_0x00642508(uVar1, iRam00f4b484 + 0xf4b318);
+                if (iVar2 == 0) {
+                  XMLFontStringParser *pFont = new XMLFontStringParser();
+                  *reinterpret_cast<int32_t *>(reinterpret_cast<char *>(pObj) + 0x10c) = iVar7;
+                  reinterpret_cast<Frame *>((uintptr_t)(*(thAt<0x8, uint32_t>(this))))
+                      ->AddFontString((DRAWLAYER_T)iVar7, reinterpret_cast<FontString *>(pObj));
+                  iVar2 = pFont->LoadUIObjectParam(pObj, (*(Ogre::XMLNode *)(uintptr_t)(iStack_38)), b2);
+                  if (iVar2 == 0) {
+                    return (undefined4)0;
+                  }
+                  pFont->~XMLFontStringParser();
+                  delete pFont;
+                }
+                else {
+                  uVar1 = stub_stub_XMLNode_getName(&iStack_38);
+                  iVar2 = stub_stub_func_0x00642508(uVar1, iRam00f4b488 + 0xf4b3ac);
+                  if (iVar2 == 0) {
+                    XMLModelViewParser *pModel = new XMLModelViewParser();
+                    *reinterpret_cast<int32_t *>(reinterpret_cast<char *>(pObj) + 0x168) = iVar7;
+                    reinterpret_cast<Frame *>((uintptr_t)(*(thAt<0x8, uint32_t>(this))))
+                        ->AddModelView((DRAWLAYER_T)iVar7, reinterpret_cast<ModelView *>(pObj));
+                    iVar2 = pModel->LoadUIObjectParam(pObj, (*(Ogre::XMLNode *)(uintptr_t)(iStack_38)), b2);
+                    if (iVar2 == 0) {
+                      return (undefined4)0;
+                    }
+                    pModel->~XMLModelViewParser();
+                    delete pModel;
+                  }
+                  else {
+                    uVar1 = stub_stub_XMLNode_getName(&iStack_38);
+                    iVar2 = stub_stub_func_0x00642508(uVar1, iRam00f4b48c + 0xf4b3fe);
+                    if (iVar2 != 0) {
+                      uVar1 = stub_stub_XMLNode_getName(&iStack_38);
+                      iVar2 = stub_stub_func_0x00642508(uVar1, iRam00f4b490 + 0xf4b44a);
+                      if (iVar2 != 0) {
+                        goto LAB_00f4b1b6;
+                      }
+                    }
+                    XMLCustomViewParser *pCustom = new XMLCustomViewParser();
+                    reinterpret_cast<Frame *>((uintptr_t)(*(thAt<0x8, uint32_t>(this))))
+                        ->AddCustomView((DRAWLAYER_T)iVar7, reinterpret_cast<CustomView *>(pObj));
+                    iVar2 = pCustom->LoadUIObjectParam(pObj, (*(Ogre::XMLNode *)(uintptr_t)(iStack_38)), b2);
+                    if (iVar2 == 0) {
+                      return (undefined4)0;
+                    }
+                    pCustom->~XMLCustomViewParser();
+                    delete pCustom;
+                  }
+                }
+              }
+            }
+          }
+LAB_00f4b1b6:
+          ui01_release(pObj);
+          if (pParser != (XMLUIObjectParser *)0) {
+            pParser->~XMLUIObjectParser();
+            delete pParser;
+          }
+        }
+        iStack_38 = stub_stub_XMLNode_iterateChild_2(&iStack_3c, iStack_38);
+      }
+    }
+    iStack_3c = stub_stub_XMLNode_iterateChild_2(&uStack_4c, iStack_3c);
+  }
+  return (undefined4)(1);
 }
 
 // ---- LoadFrameScript @ 00f4abc4

@@ -130,8 +130,15 @@ void CTriggerLivingToolMgr::setSelectObjIDFromMod(int)
 {
 }
 
-void CTriggerLivingToolMgr::setSelectType(int)
+// ---- setSelectType @ 00b139bc ----
+void CTriggerLivingToolMgr::setSelectType(int type)
 {
+  // 选中类型变化时先取消当前选中, 再记下新类型 (+0x44).
+  if ((int)f0044_u32 != type) {
+    cancelSelect();
+    f0044_u32 = (unsigned int)type;
+  }
+  return;
 }
 
 void CTriggerLivingToolMgr::showAllPreviewLives(bool)

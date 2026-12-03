@@ -44,6 +44,15 @@ bool IsPVRFile(char const*, int);
 
 unsigned char TextureData::m_KeepOriginImage = 0;
 
+// getHardwareTexture 的 +0x0c 分支里读的那个全局字节来自渲染系统全局对象(经 GOT
+// 双重指针取得), 含义是"渲染系统是否已生效". 重建侧 Root/渲染系统未接入, 按已生效
+// 处理(即保留原库正常路径); 接入真实全局后改这里的返回值即可.
+static bool TextureDataRenderSystemReady()
+{
+  static bool s_ready = true;
+  return s_ready;
+}
+
 // PixelUtil 成员为实例方法, 原库走全局单例; 重建侧用文件级实例承接.
 static Ogre::PixelUtil s_pixelUtil;
 Ogre::RuntimeClass Ogre::TextureData::m_RTTI("TextureData", &Ogre::Texture::m_RTTI, 100, &Ogre::TextureData::newObject);
@@ -349,10 +358,15 @@ void TextureData::convertToBit16(int bpp)
 }
 
 // ---- convertToBit16Depend @ 00ef106c
+// 原库: 先读 +0x2c(格式); 只有格式为 0xc 时才按 flag 选 1/4 位深, 其余一律按 0,
+// 选出的值作为实参调虚槽 18(convertToBit16). 原库不写 +0x48.
 void TextureData::convertToBit16Depend(bool flag)
 {
-  // 原库按 (mUnk4C==0xc && !flag) 选粒度 1 否则 4, 结果写 +0x48 槽.
-  mMipmapGranularity = ((mUnk4C == 0xc) && !flag) ? 1u : 4u;
+  if (mFormat != 0xcu) {
+    convertToBit16(0);
+    return;
+  }
+  convertToBit16(flag ? 4 : 1);
 }
 
 // ---- newSurface @ 00ef108c
@@ -406,6 +420,17 @@ int TextureData::getHardwareTexture()
           mSurfaces.size() == 1) {
         genMipmaps(mMipmapGranularity, 0, 0);
       }
+    }
+    // 原库 0x00ef17e8: 本资源的 +0x0c 标志字节为 0(未标记保留)且渲染系统未生效时,
+    // 整条 mip 链的 SurfaceData 逐个析构释放, 表面向量截断为空(0x00ef1862 段).
+    if (mFlag0c == 0 && !TextureDataRenderSystemReady()) {
+      for (unsigned int i = 0; i < mSurfaces.size(); i++) {
+        Ogre::SurfaceData* surface = mSurfaces[i];
+        if (surface != 0) {
+          delete surface;  // 原库析构后紧跟 operator delete(0x00ef187a)
+        }
+      }
+      mSurfaces.clear();
     }
     if (mSurfaces.empty()) {
       return 0;

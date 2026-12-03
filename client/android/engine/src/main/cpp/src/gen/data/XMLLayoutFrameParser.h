@@ -18,7 +18,7 @@ public:
   // ---- non-virtual member functions ----
   void AnchorsParser(Ogre::XMLNode, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, UIObject*, bool);  // 0x00f4bb00
   void FrameStrataParser(char const*);  // 0x00f4b970
-  int SizeParser(Ogre::XMLNode);  // 0x00f4b7fc
+  LayoutDim SizeParser(Ogre::XMLNode);  // 0x00f4b7fc, 返回槽在 r0 (LayoutDim 按值返回)
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];  // +0x0004..0x0007
 };

@@ -41,10 +41,17 @@ void Ogre::RenderLines::update(unsigned int)
 
 
 // ---- updateWorldCache @ 0x00e96ad8 ----
-// 反编译: 先调基类 updateWorldCache, 再把 +0x98..0xac 清成 {0,0,0,-1.0f,-1.0f,-1.0f};
-// +0xb0 的原库值是未解析的 uRam00e96b04, 整个函数跳过, 不落假值.
+// 反汇编: 先 bl 基类 Ogre::MovableObject::updateWorldCache(0x00e979d8), 再复位世界缓存:
+//   +0x98/+0x9c/+0xa0 = 0(缓存位置 mCachedPos), +0xa4/+0xa8/+0xac 与 +0xb0 = 0x4f000000
+//   连写三字后第四字取 rodata 常量(0xe96b04 = 0x4f5db3d7), 即 Light 缓存 range 的四个位型.
 void Ogre::RenderLines::updateWorldCache()
 {
+  Ogre::MovableObject::updateWorldCache();
+  mCachedPos.setXYZ(0.0f, 0.0f, 0.0f);
+  mCachedExtra[0] = 0x4f000000u;
+  mCachedExtra[1] = 0x4f000000u;
+  mCachedExtra[2] = 0x4f000000u;
+  mCachedExtra[3] = 0x4f5db3d7u;
 }
 
 void Ogre::RenderLines::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)

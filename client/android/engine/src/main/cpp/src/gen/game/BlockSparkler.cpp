@@ -6,12 +6,20 @@ BlockSparkler::BlockSparkler()
 {
 }
 
+// ---- ~BlockSparkler @ 00dc5d6c ----
 BlockSparkler::~BlockSparkler()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
-void BlockSparkler::init(int)
+// ---- init @ 00dc6240 ----
+void BlockSparkler::init(int arg1)
 {
+  // 原库仅把实参转交 BlockLamp::init, 反编译体省略了透传参数.
+  BlockLamp::init(arg1);
+  return;
 }
 
 int BlockSparkler::getClassName() const
@@ -28,9 +36,12 @@ undefined4 BlockSparkler::onTrigger(World*, WCoord const&, DirectionType, Client
   return (undefined4)0;
 }
 
+// ---- newObject @ 006c35b4 ----
 int * BlockSparkler::newObject()
 {
-  return 0;
+  // 原库按 0xac 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new BlockSparkler();
 }
 
 unsigned int BlockSparkler::m_ActiveID = 0;

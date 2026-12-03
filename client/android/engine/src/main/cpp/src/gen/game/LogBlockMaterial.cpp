@@ -6,8 +6,12 @@ LogBlockMaterial::LogBlockMaterial()
 {
 }
 
+// ---- ~LogBlockMaterial @ 00dc78bc ----
 LogBlockMaterial::~LogBlockMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  CubeBlockMaterial::~CubeBlockMaterial();
+  return;
 }
 
 void LogBlockMaterial::init(int)
@@ -53,9 +57,12 @@ void LogBlockMaterial::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVect
 {
 }
 
+// ---- newObject @ 006c42a0 ----
 int * LogBlockMaterial::newObject()
 {
-  return 0;
+  // 原库按 0xc0 字节分配后调 CubeBlockMaterial::CubeBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new LogBlockMaterial();
 }
 
 static_assert(sizeof(LogBlockMaterial_layout32) == 4, "sizeof mismatch for LogBlockMaterial");

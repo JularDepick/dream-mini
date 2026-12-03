@@ -2,10 +2,29 @@
 // 逐函数对照 temp/trials/decompile-all/out/Ogre__ContextMacro.c.
 #include "gen/render/Ogre_ContextMacro.h"
 
+#include <cstdio>
 #include <cstring>
+#include <string>
 
 #include "gen/render/Ogre_ShaderConfigMgr.h"
 #include "ogre/core/OgreLog.h"
+
+namespace {
+
+// 两个报告函数共用同一套取位(原库 0x00e7ec9e 起 / 0x00e7ee0a 起):
+// bit < 0x20 取 lo>>bit | hi<<(0x20-bit), 否则取 hi>>(bit-0x20).
+// 原库 bit==0 时 lsls 移位 0x20 结果为 0, C++ 的移位宽度是 UB, 这里显式给出 0.
+inline unsigned int macroBitValue(unsigned int lo, unsigned int hi, unsigned int bit)
+{
+  if (bit < 0x20) {
+    const unsigned int shift = 0x20 - bit;
+    const unsigned int carry = shift < 0x20 ? (hi << shift) : 0u;
+    return (lo >> bit) | carry;
+  }
+  return hi >> (bit - 0x20);
+}
+
+}  // namespace
 
 namespace Ogre {
 
@@ -54,18 +73,29 @@ void ContextMacro::getHash()
 }
 
 // ---- logMacroInfoReport @ 00e7ec60
+// 原库把整份报告拼进 std::string: 起始串 "logShader start\n"(0x01a6c13c),
+// 每个置位宏追加 StringUtil::formatString("%s->%s ON\n"(0x01a6c150), mName, 宏名),
+// 末尾 append("logShader end\n", 14)(0x01a6c15c), 拼完交给日志回调一次性输出.
+// 重建没有该回调入口, 用 LogMessage 输出同一份文本.
 void ContextMacro::logMacroInfoReport()
 {
   Ogre::LogSetCurParam("OgreContextMacro.cpp", 0x5b, 2);
+  std::string report("logShader start\n");
   for (unsigned int bit = 0; bit < 0x2b; bit++) {
-    const unsigned int value = bit < 0x20 ? ((mKeywordLo >> bit) | (mKeywordHi << ((0x20 - bit) & 0xff)))
-                                          : (mKeywordHi >> ((bit - 0x20) & 0xff));
+    const unsigned int value = macroBitValue(mKeywordLo, mKeywordHi, bit);
     if ((value & 1u) == 0) {
       continue;
     }
-    Ogre::LogMessage("macro: %s", "");
+    // 原库实参次序: 格式串, [this+0x04](mName 内的 char*), 宏名
+    const undefined4 name = Ogre::ShaderConfigMgr::instance()->getMacroName(
+        Ogre::gen_enum::enum_arg_make<Ogre::ShaderMacroEnum>((int)bit));
+    char line[0x100];
+    std::snprintf(line, sizeof(line), "%s->%s ON\n", mName.c_str(),
+                  (const char*)(uintptr_t)name);
+    report += line;
   }
-  Ogre::LogMessage("end macro report");
+  report.append("logShader end\n", 0xe);
+  Ogre::LogMessage("%s", report.c_str());
 }
 
 // ---- noShaderReport @ 00e7edc0
@@ -76,20 +106,25 @@ void ContextMacro::noShaderReport(char const* text)
 }
 
 // ---- logMacroInfo @ 00e7edd8
+// 原库逐位走日志处理器: 起始 "log start"(0x01a6c1b4), 每个置位宏先 LogSetCurParam(0x5f,2)
+// 再 LogMessage("%s->%s ON\n"(0x01a6c150), mName, 宏名), 收尾 "log end"(0x01a6c1c0).
 void ContextMacro::logMacroInfo()
 {
   Ogre::LogSetCurParam("OgreContextMacro.cpp", 0x5b, 2);
-  Ogre::LogMessage("macro info");
+  Ogre::LogMessage("log start");
   for (unsigned int bit = 0; bit < 0x2b; bit++) {
-    const unsigned int value = bit < 0x20 ? ((mKeywordLo >> bit) | (mKeywordHi << ((0x20 - bit) & 0xff)))
-                                          : (mKeywordHi >> ((bit - 0x20) & 0xff));
-    if ((value & 1u) != 0) {
-      Ogre::LogSetCurParam("OgreContextMacro.cpp", 0x5f, 2);
-      Ogre::LogMessage("macro bit %u", bit);
+    const unsigned int value = macroBitValue(mKeywordLo, mKeywordHi, bit);
+    if ((value & 1u) == 0) {
+      continue;
     }
+    // 原库实参次序: 格式串, [this+0x04](mName 内的 char*), 宏名
+    const undefined4 name = Ogre::ShaderConfigMgr::instance()->getMacroName(
+        Ogre::gen_enum::enum_arg_make<Ogre::ShaderMacroEnum>((int)bit));
+    Ogre::LogSetCurParam("OgreContextMacro.cpp", 0x5f, 2);
+    Ogre::LogMessage("%s->%s ON\n", mName.c_str(), (const char*)(uintptr_t)name);
   }
   Ogre::LogSetCurParam("OgreContextMacro.cpp", 0x62, 2);
-  Ogre::LogMessage("end macro info");
+  Ogre::LogMessage("log end");
 }
 
 static_assert(sizeof(Ogre::ContextMacro) >= 0x18, "layout below decompiled lower bound");

@@ -6,8 +6,12 @@ HomelandSaplingMaterial::HomelandSaplingMaterial()
 {
 }
 
+// ---- ~HomelandSaplingMaterial @ 00dbe67c ----
 HomelandSaplingMaterial::~HomelandSaplingMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ColorHerbMaterial::~ColorHerbMaterial();
+  return;
 }
 
 int HomelandSaplingMaterial::getClassName() const

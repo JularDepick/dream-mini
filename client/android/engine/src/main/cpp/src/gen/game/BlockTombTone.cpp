@@ -2,16 +2,27 @@
 // class: BlockTombTone
 #include "gen/game/BlockTombTone.h"
 
+// ---- BlockTombTone @ 006ee2fc ----
 BlockTombTone::BlockTombTone()
 {
+  // 原库 ModelBlockMaterial::ModelBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 反编译体没有其它字段初始化.
 }
 
+// ---- ~BlockTombTone @ 006edf88 ----
 BlockTombTone::~BlockTombTone()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
-void BlockTombTone::init(int)
+// ---- init @ 006eea5c ----
+void BlockTombTone::init(int arg1)
 {
+  // 原库仅把实参转交 ModelBlockMaterial::init, 反编译体省略了透传参数.
+  ModelBlockMaterial::init(arg1);
+  return;
 }
 
 int BlockTombTone::getClassName() const

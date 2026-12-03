@@ -10,8 +10,12 @@ ContainerWheel::ContainerWheel(WCoord const&)
 {
 }
 
+// ---- ~ContainerWheel @ 0070ea10 ----
 ContainerWheel::~ContainerWheel()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  WorldContainer::~WorldContainer();
+  return;
 }
 
 // ---- getObjType @ 0070ea04

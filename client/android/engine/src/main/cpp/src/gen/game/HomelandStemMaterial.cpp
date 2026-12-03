@@ -2,8 +2,14 @@
 // class: HomelandStemMaterial
 #include "gen/game/HomelandStemMaterial.h"
 
+// ---- HomelandStemMaterial @ 00dc0048 ----
 HomelandStemMaterial::HomelandStemMaterial()
 {
+  // 原库 BlockMaterial::BlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过; 之后初始化本类新增字段.
+  f00a4_u32 = 0;
+  f00a8_u32 = 0;
+  f00ac_u32 = 0;
+  f00b0_u32 = 0;
 }
 
 HomelandStemMaterial::~HomelandStemMaterial()

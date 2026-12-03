@@ -2,8 +2,15 @@
 // class: BlockTransfer
 #include "gen/game/BlockTransfer.h"
 
+// ---- BlockTransfer @ 006efe60 ----
 BlockTransfer::BlockTransfer()
 {
+  // 原库 BasicBlockMaterial::BasicBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 之后把 f00e0/f00e4/f00e8/f00ec (原库 +0xe0..+0xec) 四个字清零.
+  f00e0_u32 = 0;
+  f00e4_u32 = 0;
+  f00e8_u32 = 0;
+  f00ec_u32 = 0;
 }
 
 BlockTransfer::~BlockTransfer()

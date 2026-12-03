@@ -74,9 +74,16 @@ undefined4 BlockThicket::getGeomMtl(BaseSection*, WCoord const&)
   return (undefined4)0;
 }
 
+// ---- newObject @ 006c3c28 ----
 int * BlockThicket::newObject()
 {
-  return 0;
+  // 原库按 0xb0 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  // 分配后原库还把 +0xa8 / +0xac 两个字清零.
+  BlockThicket *obj = new BlockThicket();
+  obj->f00a8_u32 = 0;
+  obj->f00ac_u32 = 0;
+  return (int *)obj;
 }
 
 static_assert(sizeof(BlockThicket_layout32) == 176, "sizeof mismatch for BlockThicket");

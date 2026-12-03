@@ -6,12 +6,25 @@ CSameToneSingleToken::CSameToneSingleToken()
 {
 }
 
+// ---- ~CSameToneSingleToken @ 00df428c ----
 CSameToneSingleToken::~CSameToneSingleToken()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过;
+  // 之后释放 f000c_u32 (原库 +0xc) 持有的对象.
+  if (f000c_u32 != 0) {
+    ::operator delete((void *)(uintptr_t)f000c_u32);
+  }
+  return;
 }
 
+// ---- Release @ 00df42ac ----
 void CSameToneSingleToken::Release()
 {
+  // 原库判对象指针非空后显式调自身析构再释放, 语义即 delete this.
+  if (this != 0) {
+    delete this;
+  }
+  return;
 }
 
 undefined4 CSameToneSingleToken::Filtrate(char*, int, int&)

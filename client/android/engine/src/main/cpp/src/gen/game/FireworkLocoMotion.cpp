@@ -3,16 +3,25 @@
 #include "gen/game/FireworkLocoMotion.h"
 #include "gen/game/_rebuild32.h"
 
+// ---- FireworkLocoMotion @ 00cf2630 ----
 FireworkLocoMotion::FireworkLocoMotion()
 {
+  // 原库 ActorLocoMotion::ActorLocoMotion() 由构造链完成, vptr 区(+0x0) 按口径跳过; 之后初始化本类新增字段.
+  f0024_u32 = 0x19U;
+  f0028_u32 = 0x19U;
+  f002c_u32 = 0xcU;
 }
 
 FireworkLocoMotion::FireworkLocoMotion(ClientActor*)
 {
 }
 
+// ---- ~FireworkLocoMotion @ 00cf2560 ----
 FireworkLocoMotion::~FireworkLocoMotion()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ActorLocoMotion::~ActorLocoMotion();
+  return;
 }
 
 void FireworkLocoMotion::tick()

@@ -15,10 +15,15 @@ RenderPool::RenderPool()
 }
 
 // ---- RenderPool @ 0x00e7c214 ----
-// 反编译: 先 new(uRam00e7c24c) 构造 ShaderContextPool, 再 new(0x3c) 构造 DynamicBufferPool,
-// 两个分配尺寸都是未解析的 uRam 常量, 不能还原成具名分配; 整个函数跳过.
-RenderPool::RenderPool(unsigned int, unsigned int)
+// 反汇编: operator new(0x8fc) + ShaderContextPool(实参1) 落 +0x00 槽,
+// 随后 operator new(0x3c) + DynamicBufferPool(实参2) 落 +0x04 槽.
+// 分配尺寸按实际类型 sizeof 走 new 表达式, 不沿用原库立即数.
+RenderPool::RenderPool(unsigned int shaderContextCount, unsigned int dynamicBufferCount)
 {
+  Ogre::ShaderContextPool* shaderPool = new Ogre::ShaderContextPool(shaderContextCount);
+  mShaderContextPoolSlot = Ogre::RenderSlot::Put(this, 0x00, shaderPool);
+  Ogre::DynamicBufferPool* dynamicPool = new Ogre::DynamicBufferPool(dynamicBufferCount);
+  mDynamicBufferPoolSlot = Ogre::RenderSlot::Put(this, 0x04, dynamicPool);
 }
 
 // ---- ~RenderPool @ 00e7c250

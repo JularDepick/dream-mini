@@ -37,9 +37,12 @@ void BlockSimpleWallBrick::getFaceMtl(BiomeDef const*, DirectionType, int, Block
 {
 }
 
+// ---- newObject @ 006c43d4 ----
 int * BlockSimpleWallBrick::newObject()
 {
-  return 0;
+  // 原库按 0xc8 字节分配后调 CubeBlockMaterial::CubeBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new BlockSimpleWallBrick();
 }
 
 static_assert(sizeof(BlockSimpleWallBrick_layout32) == 200, "sizeof mismatch for BlockSimpleWallBrick");

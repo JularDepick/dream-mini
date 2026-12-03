@@ -2,16 +2,25 @@
 // class: FlyingLocoMotion
 #include "gen/game/FlyingLocoMotion.h"
 
+// ---- FlyingLocoMotion @ 00cf66d0 ----
 FlyingLocoMotion::FlyingLocoMotion()
 {
+  // 原库 ActorLocoMotion::ActorLocoMotion() 由构造链完成, vptr 区(+0x0) 按口径跳过; 之后初始化本类新增字段.
+  f0024_u32 = 0x62U;
+  f0028_u32 = 0x62U;
+  f002c_u32 = 0x31U;
 }
 
 FlyingLocoMotion::FlyingLocoMotion(ClientActor*)
 {
 }
 
+// ---- ~FlyingLocoMotion @ 00cf6548 ----
 FlyingLocoMotion::~FlyingLocoMotion()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ActorLocoMotion::~ActorLocoMotion();
+  return;
 }
 
 void FlyingLocoMotion::tick()

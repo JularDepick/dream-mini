@@ -28,9 +28,12 @@ undefined1 BurylandBlockMaterial::isCropsNearby(World*, WCoord const&)
   return (undefined1)0;
 }
 
+// ---- newObject @ 006c4fec ----
 int * BurylandBlockMaterial::newObject()
 {
-  return 0;
+  // 原库按 0xb4 字节分配后调 FarmlandBlockMaterial::FarmlandBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new BurylandBlockMaterial();
 }
 
 static_assert(sizeof(BurylandBlockMaterial_layout32) == 4, "sizeof mismatch for BurylandBlockMaterial");

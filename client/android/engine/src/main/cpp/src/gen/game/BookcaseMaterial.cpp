@@ -2,12 +2,19 @@
 // class: BookcaseMaterial
 #include "gen/game/BookcaseMaterial.h"
 
+// ---- BookcaseMaterial @ 00d979f0 ----
 BookcaseMaterial::BookcaseMaterial()
 {
+  // 原库 ModelBlockMaterial::ModelBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 反编译体没有其它字段初始化.
 }
 
+// ---- ~BookcaseMaterial @ 00d97650 ----
 BookcaseMaterial::~BookcaseMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BookcaseMaterial::getClassName() const

@@ -10,9 +10,12 @@ Ogre::DynamicIndexBuffer::DynamicIndexBuffer()
 }
 
 // ---- ~DynamicIndexBuffer @ 0x00e81e8c ----
+// 原库本类析构体是"回写虚表 + 释放 +0x08 的资源名驻留串"两条 (0x00e81e8c, 0x00e81e96),
+// 即把 ~Resource 的唯一动作内联了进来; 基类 ~IndexBuffer 在原库没有析构体
+// (vt[5..6] 为 0, 见 Ogre_IndexBuffer.cpp), 所以这里直接补上该释放.
 Ogre::DynamicIndexBuffer::~DynamicIndexBuffer()
 {
-  Ogre::IndexBuffer::~IndexBuffer();
+  Ogre::FixedString::release(const_cast<char*>(mName.c_str()));
 }
 
 // ---- getRTTI @ 0x00e81d60
