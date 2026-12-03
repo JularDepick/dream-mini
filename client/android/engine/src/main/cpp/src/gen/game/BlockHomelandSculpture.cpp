@@ -6,8 +6,12 @@ BlockHomelandSculpture::BlockHomelandSculpture()
 {
 }
 
+// ---- ~BlockHomelandSculpture @ 00dbeac8 ----
 BlockHomelandSculpture::~BlockHomelandSculpture()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockHomelandSculpture::getClassName() const
@@ -27,9 +31,12 @@ void BlockHomelandSculpture::onBlockRemoved(World*, WCoord const&, int, int)
 {
 }
 
+// ---- newObject @ 006c4094 ----
 int * BlockHomelandSculpture::newObject()
 {
-  return 0;
+  // 原库按 0xa8 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new BlockHomelandSculpture();
 }
 
 static_assert(sizeof(BlockHomelandSculpture_layout32) == 4, "sizeof mismatch for BlockHomelandSculpture");

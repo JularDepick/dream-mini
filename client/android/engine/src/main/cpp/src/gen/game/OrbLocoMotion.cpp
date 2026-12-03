@@ -10,8 +10,12 @@ OrbLocoMotion::OrbLocoMotion(ActorExpOrb*)
 {
 }
 
+// ---- ~OrbLocoMotion @ 00cef598 ----
 OrbLocoMotion::~OrbLocoMotion()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ActorLocoMotion::~ActorLocoMotion();
+  return;
 }
 
 void OrbLocoMotion::tick()

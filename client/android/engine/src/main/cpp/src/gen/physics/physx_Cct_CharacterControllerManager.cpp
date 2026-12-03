@@ -45,10 +45,18 @@ int * physx::Cct::CharacterControllerManager::createController(physx::PxControll
   return 0;
 }
 
-// 跳过: 循环体依赖控制表未定名的虚调用取句柄, 按规则不落地.
 // ---- purgeControllers @ 0x013fc16c ----
+// 原库: 每轮取控制表首项 (+0x44), 经该元素的虚槽 +0x10 取出它自己的 PxController 身份,
+// 交给 releaseController(它按同一虚槽比对并把该元素从表里摘掉, 计数 +0x48 随之自减),
+// 直到计数归零. 那份身份虚槽在 releaseController 里就是与实参同一对象的比对键, 故此处
+// 直接以表项本身作身份传递; 元素类 (Cct::Controller) 尚未还原成类, 虚槽未具名.
 void physx::Cct::CharacterControllerManager::purgeControllers()
 {
+  while (mNbControllers != 0u)
+  {
+    unsigned int const* const controllers = static_cast<unsigned int const*>(physx_rt::ptrSlotGet(mControllers));
+    releaseController(*reinterpret_cast<physx::PxController*>(physx_rt::ptrSlotGet(controllers[0])));
+  }
 }
 
 int * physx::Cct::CharacterControllerManager::getRenderBuffer()

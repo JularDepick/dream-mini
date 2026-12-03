@@ -2,6 +2,7 @@
 // class: CTriggerObjLibManager
 #include "gen/game/CTriggerObjLibManager.h"
 #include "gen/game/CTriggerAreaToolManager.h"
+#include "gen/game/CTriggerPositionToolManager.h"
 
 CTriggerObjLibManager::CTriggerObjLibManager()
 {
@@ -84,8 +85,15 @@ void CTriggerObjLibManager::ModifyAreaNameByUUID(int, char*)
 {
 }
 
-void CTriggerObjLibManager::ModifyPositionNameByUUID(int, char*)
+// ---- ModifyPositionNameByUUID @ 00b1763c ----
+void CTriggerObjLibManager::ModifyPositionNameByUUID(int arg1, char *arg2)
 {
+  /* 原库把 +0xc 处的坐标工具管理器当接收者, 其余实参原样透传. */
+  CTriggerPositionToolManager *mgr = (CTriggerPositionToolManager *)(uintptr_t)f000c_u32;
+  if (mgr != 0) {
+    mgr->ModifyName(arg1, arg2);
+  }
+  return;
 }
 
 undefined4 CTriggerObjLibManager::NeedSave()
@@ -101,8 +109,19 @@ void CTriggerObjLibManager::RefreshAreaLib()
   return;
 }
 
+// ---- Save @ 00b18638 ----
 void CTriggerObjLibManager::Save()
 {
+  /* 原库先看坐标工具管理器是否需要保存, 需要则落盘; 再按 +0x10 与 +0x14 两个
+     指针槽之差(按 4 字节元素计)决定是否走区域保存. */
+  CTriggerPositionToolManager *mgr = (CTriggerPositionToolManager *)(uintptr_t)f000c_u32;
+  if (mgr != 0 && mgr->IsNeedSave() != 0) {
+    mgr->Save2FlatBuffer();
+  }
+  if (((int32_t)(f0014_ptr - f0010_ptr) >> 2) != 0) {
+    AreaSaveFlatBuffer();
+  }
+  return;
 }
 
 // ---- SetAreaColorId @ 00b173e0 ----
@@ -233,8 +252,13 @@ void CTriggerObjLibManager::onShowOrHideEffect(bool)
 {
 }
 
-void CTriggerObjLibManager::setShowEffectState(bool)
+// ---- setShowEffectState @ 00b172e0 ----
+void CTriggerObjLibManager::setShowEffectState(bool arg1)
 {
+  /* 原库先把开关写进 +0x44 的字节标志, 再把同一取值转交给显示后处理. */
+  f0044_u8 = (unsigned char)arg1;
+  onShowOrHideEffect(arg1);
+  return;
 }
 
 unsigned int CTriggerObjLibManager::m_nEffectCount = 0;

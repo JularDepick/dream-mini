@@ -3,6 +3,9 @@
 #include "gen/game/ChunkViewerList.h"
 #include "gen/game/_rebuild32.h"
 
+/* 原库常量池 0x0099f6a8 处的槽: 全局待清理表, 以首尾指针表示; 转写侧持零初值副本. */
+static int32_t iRam0099f6a8 = 0;
+
 ChunkViewerList::ChunkViewerList()
 {
 }
@@ -15,8 +18,15 @@ void ChunkViewerList::addViewer(ChunkViewer*)
 {
 }
 
+// ---- clearDirtyWatchers @ 0099f694 ----
 void ChunkViewerList::clearDirtyWatchers()
 {
+  /* 原库经全局槽取待清理表(首/尾两个 32 位指针槽), 元素个数非零时把尾指针拉回首. */
+  int32_t *table = *(int32_t **)(iRam0099f6a8 + 0x99f69a);
+  if (((table[1] - table[0]) >> 2) != 0) {
+    table[1] = table[0];
+  }
+  return;
 }
 
 void ChunkViewerList::flushSendUpdate()

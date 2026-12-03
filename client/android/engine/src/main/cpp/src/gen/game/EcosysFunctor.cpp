@@ -24,8 +24,18 @@ void EcosysFunctor::doFunction()
 {
 }
 
-void EcosysFunctor::doFunction(WorldProxy*, ChunkRandGen*, int, int)
+// ---- doFunction @ 00e0a460 ----
+void EcosysFunctor::doFunction(WorldProxy *arg1, ChunkRandGen *arg2, int arg3, int arg4)
 {
+  /* 原库先把四个实参暂存到 +0xa8..+0xb4, 调无参重载, 之后再把前两个槽清零. */
+  f00a8_ptr = (unsigned int)(uintptr_t)arg1;
+  f00ac_u32 = (unsigned int)(uintptr_t)arg2;
+  f00b0_u32 = (unsigned int)arg3;
+  f00b4_u32 = (unsigned int)arg4;
+  doFunction();
+  f00a8_ptr = 0;
+  f00ac_u32 = 0;
+  return;
 }
 
 void EcosysFunctor::genStandardOre1(_cg_ns_EcosysFunctor_MinableGen&, int, EcosysUnit*, int, int)

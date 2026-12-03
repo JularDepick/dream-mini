@@ -10,8 +10,12 @@ ChunkGenFlat::ChunkGenFlat(World*, ChunkIndex, ChunkIndex, TERRAIN_TYPE)
 {
 }
 
+// ---- ~ChunkGenFlat @ 00dffd28 ----
 ChunkGenFlat::~ChunkGenFlat()
 {
+  /* vptr 区(+0x0) 原库写回虚表地址, 按口径跳过. */
+  ChunkGenerator::~ChunkGenerator();
+  return;
 }
 
 int ChunkGenFlat::createChunk(int, int)

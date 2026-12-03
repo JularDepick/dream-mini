@@ -2,8 +2,18 @@
 // class: BlockGoal
 #include "gen/game/BlockGoal.h"
 
+// ---- BlockGoal @ 00db4cf0 ----
 BlockGoal::BlockGoal()
 {
+  // 原库 ModelBlockMaterial::ModelBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 之后把 f00a8_u32 ~ f00c0_u32 (原库 +0xa8 ~ +0xc0) 七个字清零.
+  f00a8_u32 = 0;
+  f00ac_u32 = 0;
+  f00b0_u32 = 0;
+  f00b4_u32 = 0;
+  f00b8_u32 = 0;
+  f00bc_u32 = 0;
+  f00c0_u32 = 0;
 }
 
 BlockGoal::~BlockGoal()

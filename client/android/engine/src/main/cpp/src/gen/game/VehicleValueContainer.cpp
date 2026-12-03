@@ -6,8 +6,12 @@ VehicleValueContainer::VehicleValueContainer()
 {
 }
 
+// ---- ~VehicleValueContainer @ 00da4014 ----
 VehicleValueContainer::~VehicleValueContainer()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  VehicleContainer::~VehicleContainer();
+  return;
 }
 
 // ---- getObjType @ 00da3fa8

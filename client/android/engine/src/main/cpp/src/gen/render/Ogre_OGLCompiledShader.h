@@ -26,15 +26,14 @@ public:
   void bindAttr(unsigned int);  // 0x00f88948
   undefined4 * loadShaderProgram(char const*, int);  // 0x00f889e4
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[8];
-  unsigned int f0008_u32;  // guess
-  unsigned int f000c_ptr;  // high
-  unsigned int f0010_ptr;  // high
-  unsigned int f0014_ptr;  // high
+  // 基类 CompiledShader 到 +0x18 为止 (其末字段 f0014_u32 在 +0x14, 由基类声明).
+  // 旧生成器把 +0x00 起的基类槽位重排到基类之后 (含与基类同名的 f0008_u32), 已删;
+  // 自有槽位是 +0x18 起的 5 个 4 字节槽 (原库构造清零 0x18/0x1c/0x20/0x24/0x28).
   unsigned int f0018_u32;  // high
   unsigned int f001c_u32;  // guess
   unsigned int f0020_u32;  // high
   unsigned int f0024_u32;  // high
+  unsigned int f0028_u32;  // high (原库 +0x28: 构造清零, 与 +0x20/+0x24 连着构成三槽)
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -52,6 +51,7 @@ struct Ogre_OGLCompiledShader_layout32
   unsigned int f001c_u32;
   unsigned int f0020_u32;
   unsigned int f0024_u32;
+  unsigned int f0028_u32;
 };
 #pragma pack(pop)
 }

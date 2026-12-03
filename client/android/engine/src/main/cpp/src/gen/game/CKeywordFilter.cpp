@@ -57,8 +57,18 @@ void CKeywordFilter::setDivideTokens(unsigned char*, unsigned char*)
 {
 }
 
-void CKeywordFilter::setInvalidCode(unsigned char*, int)
+// ---- setInvalidCode @ 00df1400 ----
+void CKeywordFilter::setInvalidCode(unsigned char *arg1, int arg2)
 {
+  /* 原库先解一个 UTF-8 码点到栈上 16 位量, 与常量 0xffff 比较; 非 0xffff 时
+     按码点作下标, 把实参低字节 OR 进本对象 +0x4 起的失效码表. */
+  unsigned short decoded[3] = { 0, 0, 0 };
+  enc_utf8_to_unicode_one((char const *)(uintptr_t)arg1, decoded);
+  if (decoded[0] != (unsigned short)0xffffu) {
+    uint8_t *slot = (uint8_t *)((char *)(uintptr_t)this + (uintptr_t)decoded[0] + 4);
+    *slot = (uint8_t)(*slot | (uint8_t)arg2);
+  }
+  return;
 }
 
 void CKeywordFilter::setInvalidCodes(unsigned char*, int)

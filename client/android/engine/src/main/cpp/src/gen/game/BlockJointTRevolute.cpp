@@ -2,12 +2,19 @@
 // class: BlockJointTRevolute
 #include "gen/game/BlockJointTRevolute.h"
 
+// ---- BlockJointTRevolute @ 00dc5638 ----
 BlockJointTRevolute::BlockJointTRevolute()
 {
+  /* 原库体只有 BlockMechaRotater::BlockMechaRotater() 转调与 vptr 改写;
+     构造链由宿主编译器完成, vptr 区(+0x0) 按口径跳过. */
 }
 
+// ---- ~BlockJointTRevolute @ 00dc3d20 ----
 BlockJointTRevolute::~BlockJointTRevolute()
 {
+  /* vptr 区(+0x0) 原库写回虚表地址, 按口径跳过. */
+  BlockMechaRotater::~BlockMechaRotater();
+  return;
 }
 
 void BlockJointTRevolute::init(int)

@@ -2,8 +2,12 @@
 // class: BlockSensorValue
 #include "gen/game/BlockSensorValue.h"
 
+// ---- BlockSensorValue @ 006e1a34 ----
 BlockSensorValue::BlockSensorValue()
 {
+  // 原库 ModelBlockMaterial::ModelBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 之后把 f00a8_u32 清零.
+  f00a8_u32 = 0;
 }
 
 BlockSensorValue::~BlockSensorValue()

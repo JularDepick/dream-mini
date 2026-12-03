@@ -10,8 +10,12 @@ SceneAreaRect::SceneAreaRect(World*, unsigned int, WCoord const&, WCoord const&)
 {
 }
 
+// ---- ~SceneAreaRect @ 00e4843c ----
 SceneAreaRect::~SceneAreaRect()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  SceneArea::~SceneArea();
+  return;
 }
 
 uint SceneAreaRect::CheckPositionInArea(int, int, int) const

@@ -6,8 +6,12 @@ SeaPlantMaterial::SeaPlantMaterial()
 {
 }
 
+// ---- ~SeaPlantMaterial @ 006df424 ----
 SeaPlantMaterial::~SeaPlantMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ColorHerbMaterial::~ColorHerbMaterial();
+  return;
 }
 
 int SeaPlantMaterial::getClassName() const
@@ -65,9 +69,12 @@ undefined4 SeaPlantMaterial::coverNeighbor(int, SolidBlockMaterial*, int, Direct
   return (undefined4)0;
 }
 
+// ---- newObject @ 006c41f0 ----
 int * SeaPlantMaterial::newObject()
 {
-  return 0;
+  // 原库按 0xb4 字节分配后调 ColorHerbMaterial::ColorHerbMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new SeaPlantMaterial();
 }
 
 static_assert(sizeof(SeaPlantMaterial_layout32) == 180, "sizeof mismatch for SeaPlantMaterial");

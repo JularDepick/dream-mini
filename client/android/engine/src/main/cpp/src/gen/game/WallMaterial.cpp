@@ -6,8 +6,12 @@ WallMaterial::WallMaterial()
 {
 }
 
+// ---- ~WallMaterial @ 006f2dac ----
 WallMaterial::~WallMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int WallMaterial::getClassName() const

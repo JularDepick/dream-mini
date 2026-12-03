@@ -2,8 +2,14 @@
 // class: HWBodyARDemo
 #include "gen/game/HWBodyARDemo.h"
 
+// ---- HWBodyARDemo @ 00fae0e4 ----
 HWBodyARDemo::HWBodyARDemo()
 {
+  /* 原库 AbsBodyARDemo::AbsBodyARDemo() 由构造链完成, vptr 区(+0x0) 按口径跳过;
+     之后把 +0xc / +0x10 / +0x14 三个指针槽清零. */
+  f000c_ptr = 0;
+  f0010_ptr = 0;
+  f0014_ptr = 0;
 }
 
 HWBodyARDemo::~HWBodyARDemo()

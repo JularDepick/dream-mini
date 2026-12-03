@@ -2,8 +2,15 @@
 // class: BlockRailKnot
 #include "gen/game/BlockRailKnot.h"
 
+// ---- BlockRailKnot @ 006d4fa8 ----
 BlockRailKnot::BlockRailKnot()
 {
+  // 原库 ModelBlockMaterial::ModelBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 之后把 +0xa8 首字节清零, 再把 f00ac_u32 / f00b0_u32 / f00b4_u32 三个字清零.
+  f00a8_u8 = 0;
+  f00ac_u32 = 0;
+  f00b0_u32 = 0;
+  f00b4_u32 = 0;
 }
 
 BlockRailKnot::~BlockRailKnot()

@@ -25,8 +25,12 @@ void ClientActorSnowBall::load(void const*, int)
 {
 }
 
-void ClientActorSnowBall::onImpactWithActor(ClientActor*)
+// ---- onImpactWithActor @ 00d73e50
+void ClientActorSnowBall::onImpactWithActor(ClientActor *arg1)
 {
+  // 原库仅把实参转交基类同名函数 (基类形参是 uintptr_t 句柄), 反编译体省略了透传参数.
+  ClientActorProjectile::onImpactWithActor((uintptr_t)arg1);
+  return;
 }
 
 static_assert(sizeof(ClientActorSnowBall_layout32) == 524, "sizeof mismatch for ClientActorSnowBall");

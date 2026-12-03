@@ -2,16 +2,27 @@
 // class: BlockJointSpherical
 #include "gen/game/BlockJointSpherical.h"
 
+// ---- BlockJointSpherical @ 00dc3bec ----
 BlockJointSpherical::BlockJointSpherical()
 {
+  /* 原库体只有 ModelBlockMaterial::ModelBlockMaterial() 转调与 vptr 改写;
+     构造链由宿主编译器完成, vptr 区(+0x0) 按口径跳过. */
 }
 
+// ---- ~BlockJointSpherical @ 00dc3910 ----
 BlockJointSpherical::~BlockJointSpherical()
 {
+  /* vptr 区(+0x0) 原库写回虚表地址, 按口径跳过. */
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
-void BlockJointSpherical::init(int)
+// ---- init @ 00dc3d00 ----
+void BlockJointSpherical::init(int arg1)
 {
+  /* 原库仅把实参转交 ModelBlockMaterial::init, 反编译体省略了透传参数. */
+  ModelBlockMaterial::init(arg1);
+  return;
 }
 
 int BlockJointSpherical::getClassName() const

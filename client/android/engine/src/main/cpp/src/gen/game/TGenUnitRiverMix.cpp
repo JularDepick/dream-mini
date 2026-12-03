@@ -6,8 +6,12 @@ TGenUnitRiverMix::TGenUnitRiverMix()
 {
 }
 
+// ---- ~TGenUnitRiverMix @ 00e14538 ----
 TGenUnitRiverMix::~TGenUnitRiverMix()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  TerrIDGenUnit::~TerrIDGenUnit();
+  return;
 }
 
 void TGenUnitRiverMix::resetWorldSeed(unsigned long long)

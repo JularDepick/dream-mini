@@ -3,6 +3,7 @@
 #include "gen/physics/physx_Ext_FixedJoint.h"
 
 #include "gen/physics/physx_ptr_slot.h"
+#include "gen/physics/physx_PxSerializationContext.h"
 #include "gen/th_abi.h"
 
 physx::Ext::FixedJoint::FixedJoint()
@@ -193,9 +194,17 @@ void physx::Ext::FixedJoint::Joint_vt43()
 }
 
 // ---- exportExtraData @ 0x014233e4 ----
-// 跳过: 原库对 PxSerializationContext 有 3 次未定名虚调用 (vtable +0xc/+8/+0x10, 含 jumptable 告警), 按规则不落地.
-void physx::Ext::FixedJoint::exportExtraData(physx::PxSerializationContext&)
+// 原库: +0x50 的 JointData 非空时先按 16 字节对齐, 再整段写出 (本类 0x60 字节);
+// 随后把 +0x10 的名字槽交给 writeName.
+void physx::Ext::FixedJoint::exportExtraData(physx::PxSerializationContext& context)
 {
+  void* const data = physx_rt::ptrSlotGet(mData);
+  if (data != nullptr)
+  {
+    context.alignData(0x10u);
+    context.writeData(data, 0x60u);
+  }
+  context.writeName(static_cast<char const*>(physx_rt::ptrSlotGet(mName)));
 }
 
 undefined4 physx::Ext::FixedJoint::getPrep()

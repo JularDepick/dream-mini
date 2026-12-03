@@ -6,12 +6,20 @@ BlockReplicator::BlockReplicator()
 {
 }
 
+// ---- ~BlockReplicator @ 006da5e0 ----
 BlockReplicator::~BlockReplicator()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  BasicBlockMaterial::~BasicBlockMaterial();
+  return;
 }
 
-void BlockReplicator::init(int)
+// ---- init @ 006da77c
+void BlockReplicator::init(int arg1)
 {
+  // 原库仅把实参转交 BasicBlockMaterial::init, 反编译体省略了透传参数.
+  BasicBlockMaterial::init(arg1);
+  return;
 }
 
 int BlockReplicator::getClassName() const
@@ -27,9 +35,12 @@ void BlockReplicator::onNotify(World*, WCoord const&, int)
 {
 }
 
+// ---- newObject @ 006c4b00 ----
 int * BlockReplicator::newObject()
 {
-  return 0;
+  // 原库按 0xe0 字节分配后调 BasicBlockMaterial::BasicBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new BlockReplicator();
 }
 
 static_assert(sizeof(BlockReplicator_layout32) == 12, "sizeof mismatch for BlockReplicator");

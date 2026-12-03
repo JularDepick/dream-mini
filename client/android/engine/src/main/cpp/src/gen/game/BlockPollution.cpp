@@ -6,8 +6,12 @@ BlockPollution::BlockPollution()
 {
 }
 
+// ---- ~BlockPollution @ 006d2dd8
 BlockPollution::~BlockPollution()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  BasicBlockMaterial::~BasicBlockMaterial();
+  return;
 }
 
 int BlockPollution::getClassName() const
@@ -23,9 +27,11 @@ void BlockPollution::onBlockRemoved(World*, WCoord const&, int, int)
 {
 }
 
+// ---- newObject @ 006c4d3c
 int * BlockPollution::newObject()
 {
-  return 0;
+  // 原库 operator new(0xe0) 后调 BasicBlockMaterial::BasicBlockMaterial(), 由本类构造链完成.
+  return (int *)new BlockPollution();
 }
 
 static_assert(sizeof(BlockPollution_layout32) == 4, "sizeof mismatch for BlockPollution");

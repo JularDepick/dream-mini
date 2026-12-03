@@ -6,12 +6,20 @@ BlockRope::BlockRope()
 {
 }
 
+// ---- ~BlockRope @ 006da9ec ----
 BlockRope::~BlockRope()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
-void BlockRope::init(int)
+// ---- init @ 006db188
+void BlockRope::init(int arg1)
 {
+  // 原库仅把实参转交 ModelBlockMaterial::init, 反编译体省略了透传参数.
+  ModelBlockMaterial::init(arg1);
+  return;
 }
 
 int BlockRope::getClassName() const

@@ -2,12 +2,19 @@
 // class: BlockImportModel
 #include "gen/game/BlockImportModel.h"
 
+// ---- BlockImportModel @ 00dc1fe4 ----
 BlockImportModel::BlockImportModel()
 {
+  /* 原库体只有 ModelBlockMaterial::ModelBlockMaterial() 转调与 vptr 改写;
+     构造链由宿主编译器完成, vptr 区(+0x0) 按口径跳过. */
 }
 
+// ---- ~BlockImportModel @ 00dc1d9c ----
 BlockImportModel::~BlockImportModel()
 {
+  /* vptr 区(+0x0) 原库写回虚表地址, 按口径跳过. */
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockImportModel::getClassName() const

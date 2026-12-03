@@ -2,6 +2,7 @@
 // class: LoadKeyframesBGTask
 #include "gen/physics/LoadKeyframesBGTask.h"
 
+#include "gen/physics/physx_ptr_slot.h"
 #include "gen/th_abi.h"
 #include "gen/game/AbsBodyAR.h"
 
@@ -39,12 +40,18 @@ void LoadKeyframesBGTask::onComplete()
   if (*thAt<0xc, unsigned char>(this) == 0u)
   {
     ar->onLoadRecordedKeyFramesFail();
+    return;
   }
-  else
+  // 原库把 +0x4 的关键帧向量地址直接放进 r1 交给完成回调; 生成侧该形参被压成 0x40 字节的
+  // 占位类按值传递, 因此按同一地址解引用出向量本体.
+  _cg_tmpl_std_vector_LoadedBoneKeyframes_std_allocator_LoadedBoneKeyframes const* const keyframes =
+      static_cast<_cg_tmpl_std_vector_LoadedBoneKeyframes_std_allocator_LoadedBoneKeyframes const*>(
+          physx_rt::ptrSlotGet(f0004_keyframes));
+  if (keyframes == nullptr)
   {
-    ar->onCompleteLoadingRecordedKeyFrames(
-      _cg_tmpl_std_vector_LoadedBoneKeyframes_std_allocator_LoadedBoneKeyframes());
+    return;
   }
+  ar->onCompleteLoadingRecordedKeyFrames(*keyframes);
 }
 
 static_assert(sizeof(LoadKeyframesBGTask_layout32) == 16, "sizeof mismatch for LoadKeyframesBGTask");

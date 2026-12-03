@@ -16,8 +16,12 @@ CoordInteract::CoordInteract(Ogre::Camera*, Ogre::SimpleGameScene*)
 {
 }
 
+// ---- ~CoordInteract @ 00f7c3c4 ----
 CoordInteract::~CoordInteract()
 {
+  /* vptr 区(+0x0) 原库写回虚表地址, 按口径跳过; 之后走一次清理. */
+  Clear();
+  return;
 }
 
 byte CoordInteract::OnInputMessage(int, float&, float&)

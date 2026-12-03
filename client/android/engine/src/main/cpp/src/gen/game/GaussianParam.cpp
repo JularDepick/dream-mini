@@ -10,8 +10,13 @@ GaussianParam::GaussianParam(int)
 {
 }
 
+// ---- ~GaussianParam @ 00df6848 ----
 GaussianParam::~GaussianParam()
 {
+  /* 原库在 +0x4 的数组指针槽非空时按数组形式释放; 本类非多态, 无基类析构可串接. */
+  if (f0004_u32 != 0) {
+    ::operator delete[]((void *)(uintptr_t)f0004_u32);
+  }
 }
 
 static_assert(sizeof(GaussianParam_layout32) == 16, "sizeof mismatch for GaussianParam");

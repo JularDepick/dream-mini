@@ -41,8 +41,12 @@ void TombStoneContainer::enterWorld(World*)
 {
 }
 
+// ---- leaveWorld @ 0070c95c
 void TombStoneContainer::leaveWorld()
 {
+  // 原库只转交 WorldContainer::leaveWorld, 反编译体省略了透传的 this 之外无实参.
+  WorldContainer::leaveWorld();
+  return;
 }
 
 // ---- getObjType @ 0070c92c

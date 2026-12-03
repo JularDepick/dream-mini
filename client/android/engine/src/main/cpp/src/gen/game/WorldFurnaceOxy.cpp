@@ -10,8 +10,12 @@ WorldFurnaceOxy::WorldFurnaceOxy(WCoord const&)
 {
 }
 
+// ---- ~WorldFurnaceOxy @ 0071e854 ----
 WorldFurnaceOxy::~WorldFurnaceOxy()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  WorldFurnace::~WorldFurnace();
+  return;
 }
 
 void WorldFurnaceOxy::afterChangeGrid(int)

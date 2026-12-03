@@ -2,8 +2,17 @@
 // class: MapEditCmdStack
 #include "gen/game/MapEditCmdStack.h"
 
+// ---- MapEditCmdStack @ 00df72e8 ----
 MapEditCmdStack::MapEditCmdStack()
 {
+  // 原库 MapEditCmdBase::MapEditCmdBase() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 之后清零 f0028_u32 / f002c_u32 / f0030_u32 / f0034_u32 / f003c_u32, 并把 +0x38 首字节清零.
+  f0028_u32 = 0;
+  f002c_u32 = 0;
+  f0030_u32 = 0;
+  f0034_u32 = 0;
+  (*(uint8_t *)((char *)this + 0x38)) = 0;
+  f003c_u32 = 0;
 }
 
 MapEditCmdStack::~MapEditCmdStack()

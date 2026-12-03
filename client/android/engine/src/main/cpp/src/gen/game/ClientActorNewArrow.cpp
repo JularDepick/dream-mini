@@ -6,8 +6,12 @@ ClientActorNewArrow::ClientActorNewArrow()
 {
 }
 
+// ---- ~ClientActorNewArrow @ 00d6b6dc ----
 ClientActorNewArrow::~ClientActorNewArrow()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ClientActorProjectile::~ClientActorProjectile();
+  return;
 }
 
 void ClientActorNewArrow::save(flatbuffers::FlatBufferBuilder&)
@@ -28,8 +32,12 @@ void ClientActorNewArrow::onImpactWithActor(ClientActor*)
 {
 }
 
-void ClientActorNewArrow::onImpactWithBlock(WCoord const*, int)
+// ---- onImpactWithBlock @ 00d6c838
+void ClientActorNewArrow::onImpactWithBlock(WCoord const *arg1, int arg2)
 {
+  // 原库仅把实参转交基类同名函数 (基类首形参是 uintptr_t 句柄), 反编译体省略了透传参数.
+  ClientActorProjectile::onImpactWithBlock((uintptr_t)arg1, arg2);
+  return;
 }
 
 void ClientActorNewArrow::doAttackActor(ClientActor*, Ogre::Vector3&)

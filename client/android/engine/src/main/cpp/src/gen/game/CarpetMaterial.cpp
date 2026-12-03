@@ -6,8 +6,12 @@ CarpetMaterial::CarpetMaterial()
 {
 }
 
+// ---- ~CarpetMaterial @ 00d9a03c ----
 CarpetMaterial::~CarpetMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  BasicBlockMaterial::~BasicBlockMaterial();
+  return;
 }
 
 int CarpetMaterial::getClassName() const

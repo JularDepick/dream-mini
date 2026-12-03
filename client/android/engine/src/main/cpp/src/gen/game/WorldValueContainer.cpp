@@ -6,8 +6,12 @@ WorldValueContainer::WorldValueContainer()
 {
 }
 
+// ---- ~WorldValueContainer @ 0071ecac ----
 WorldValueContainer::~WorldValueContainer()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  WorldContainer::~WorldContainer();
+  return;
 }
 
 // ---- getObjType @ 0071c924

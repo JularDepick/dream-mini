@@ -10,8 +10,12 @@ RainbowGrassMaterial::~RainbowGrassMaterial()
 {
 }
 
-void RainbowGrassMaterial::init(int)
+// ---- init @ 006d62d8
+void RainbowGrassMaterial::init(int arg1)
 {
+  // 原库仅把实参转交 BlockMaterial::init, 反编译体省略了透传参数.
+  BlockMaterial::init(arg1);
+  return;
 }
 
 int RainbowGrassMaterial::getClassName() const

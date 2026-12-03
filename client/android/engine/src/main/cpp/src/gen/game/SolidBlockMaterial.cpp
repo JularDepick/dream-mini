@@ -2,8 +2,12 @@
 // class: SolidBlockMaterial
 #include "gen/game/SolidBlockMaterial.h"
 
+// ---- SolidBlockMaterial @ 006c20dc ----
 SolidBlockMaterial::SolidBlockMaterial()
 {
+  // 原库 BlockMaterial::BlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 之后把 f00a4_u32 清零.
+  f00a4_u32 = 0;
 }
 
 SolidBlockMaterial::~SolidBlockMaterial()

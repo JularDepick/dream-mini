@@ -10,8 +10,12 @@ CurveFaceRender::~CurveFaceRender()
 {
 }
 
+// ---- updateWorldCache @ 00eb46a4
 void CurveFaceRender::updateWorldCache()
 {
+  // 原库尾调 Ogre::MovableObject::updateWorldCache (RenderableObject 未覆写, 实现在祖父类).
+  Ogre::MovableObject::updateWorldCache();
+  return;
 }
 
 void CurveFaceRender::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)

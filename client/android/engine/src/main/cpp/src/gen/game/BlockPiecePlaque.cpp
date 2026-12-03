@@ -2,12 +2,18 @@
 // class: BlockPiecePlaque
 #include "gen/game/BlockPiecePlaque.h"
 
+// ---- BlockPiecePlaque @ 006d284c
 BlockPiecePlaque::BlockPiecePlaque()
 {
+  /* 原库体只有基类构造转调与 vptr 改写, 均属语言级隐式行为. */
 }
 
+// ---- ~BlockPiecePlaque @ 006d2708
 BlockPiecePlaque::~BlockPiecePlaque()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  FlatPieceMaterial::~FlatPieceMaterial();
+  return;
 }
 
 int BlockPiecePlaque::getClassName() const

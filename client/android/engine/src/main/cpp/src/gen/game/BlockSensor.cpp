@@ -2,8 +2,13 @@
 // class: BlockSensor
 #include "gen/game/BlockSensor.h"
 
+// ---- BlockSensor @ 006e0114 ----
 BlockSensor::BlockSensor()
 {
+  // 原库 SolidBlockMaterial::SolidBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 之后把 f00a8_u32 / f00ac_u32 两个字清零.
+  f00a8_u32 = 0;
+  f00ac_u32 = 0;
 }
 
 BlockSensor::~BlockSensor()

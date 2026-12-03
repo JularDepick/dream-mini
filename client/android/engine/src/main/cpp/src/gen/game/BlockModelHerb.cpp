@@ -7,8 +7,12 @@ BlockModelHerb::BlockModelHerb()
 {
 }
 
+// ---- ~BlockModelHerb @ 006ceadc
 BlockModelHerb::~BlockModelHerb()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockModelHerb::getClassName() const
@@ -49,8 +53,15 @@ undefined4 BlockModelHerb::canAttachedToMecha(int, DirectionType, int, int)
   return (undefined4)0;
 }
 
-void BlockModelHerb::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)
+// ---- dropBlockAsItem @ 006cef7c
+void BlockModelHerb::dropBlockAsItem(World *world, WCoord const &pos, int count, BLOCK_MINE_TYPE mineType, float speed)
 {
+  // 原库判 in_r3 << 0x1c 的符号位, 即第 3 个实参的 bit3 为 0 时尾调基类同名函数,
+  // 尾调不改寄存器, 实参原样透传.
+  if ((count & 8) == 0) {
+    BlockMaterial::dropBlockAsItem(world, pos, count, mineType, speed);
+  }
+  return;
 }
 
 // ---- getDrawType @ 006cea8c
@@ -73,9 +84,12 @@ void BlockModelHerb::generateFlowerPotMesh(BaseSection*, WCoord const&, SectionM
 {
 }
 
+// ---- newObject @ 006c3638
 int * BlockModelHerb::newObject()
 {
-  return 0;
+  // 原库 operator new(0xb0) 后调 ModelBlockMaterial::ModelBlockMaterial(), 由本类构造链完成;
+  // 紧随其后的两处 4 字节清零属成员初始化语义.
+  return (int *)new BlockModelHerb();
 }
 
 static_assert(sizeof(BlockModelHerb_layout32) == 336, "sizeof mismatch for BlockModelHerb");

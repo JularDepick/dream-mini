@@ -6,8 +6,19 @@ EcosysModTreeFunctor::EcosysModTreeFunctor()
 {
 }
 
-EcosysModTreeFunctor::EcosysModTreeFunctor(Ecosystem*, BiomeDef const*)
+// ---- EcosysModTreeFunctor @ 00e0c1f0 ----
+EcosysModTreeFunctor::EcosysModTreeFunctor(Ecosystem *arg1, BiomeDef const *arg2)
 {
+  /* 原库 vptr 区(+0x0) 按口径跳过; 之后按 (生态, 生物群系) 填 +0x14 / +0x18,
+     清零 +0x4 与 +0x20..+0x28, 生成树木清单, 最后把生物群系 +0x78 的整数抄进 +0x1c. */
+  f0004_ptr = 0;
+  f0014_u32 = (unsigned int)(uintptr_t)arg2;
+  f0018_ptr = (unsigned int)(uintptr_t)arg1;
+  f0020_u32 = 0;
+  f0024_ptr = 0;
+  f0028_ptr = 0;
+  initModTreeGens();
+  f001c_u32 = (*(uint32_t *)((char *)(uintptr_t)arg2 + 0x78));
 }
 
 EcosysModTreeFunctor::~EcosysModTreeFunctor()

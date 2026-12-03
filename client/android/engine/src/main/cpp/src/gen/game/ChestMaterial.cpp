@@ -2,12 +2,19 @@
 // class: ChestMaterial
 #include "gen/game/ChestMaterial.h"
 
+// ---- ChestMaterial @ 00d9c2fc ----
 ChestMaterial::ChestMaterial()
 {
+  // 原库 ModelBlockMaterial::ModelBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 反编译体没有其它字段初始化.
 }
 
+// ---- ~ChestMaterial @ 00d9bac8 ----
 ChestMaterial::~ChestMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int ChestMaterial::getClassName() const
@@ -28,8 +35,12 @@ void ChestMaterial::createCollideData(CollisionDetect*, World*, WCoord const&)
 {
 }
 
-void ChestMaterial::createPickData(CollisionDetect*, World*, WCoord const&)
+// ---- createPickData @ 00d9c464
+void ChestMaterial::createPickData(CollisionDetect *arg1, World *arg2, WCoord const &arg3)
 {
+  // 原库尾调基类的 createCollideData (注意不是同名函数), 反编译体省略透传实参.
+  ModelBlockMaterial::createCollideData(arg1, arg2, arg3);
+  return;
 }
 
 // ---- hasContainer @ 00d9ba90

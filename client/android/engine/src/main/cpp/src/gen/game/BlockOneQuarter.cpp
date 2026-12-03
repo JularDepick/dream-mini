@@ -2,12 +2,18 @@
 // class: BlockOneQuarter
 #include "gen/game/BlockOneQuarter.h"
 
+// ---- BlockOneQuarter @ 006d1208
 BlockOneQuarter::BlockOneQuarter()
 {
+  /* 原库体只有基类构造转调与 vptr 改写, 均属语言级隐式行为. */
 }
 
+// ---- ~BlockOneQuarter @ 006d0f3c
 BlockOneQuarter::~BlockOneQuarter()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockOneQuarter::getClassName() const

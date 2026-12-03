@@ -6,8 +6,12 @@ BlockGodStatue::BlockGodStatue()
 {
 }
 
+// ---- ~BlockGodStatue @ 00db4ef0 ----
 BlockGodStatue::~BlockGodStatue()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockGodStatue::getClassName() const

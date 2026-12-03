@@ -55,8 +55,12 @@ void ItemIconMgr::getIconTexture(int, _cg_tmpl_Ogre_TRect_int, Ogre::ColorQuad&)
 {
 }
 
-void ItemIconMgr::getImageMeshData(int)
+// ---- getImageMeshData @ 00a6d1fc ----
+void ItemIconMgr::getImageMeshData(int arg1)
 {
+  /* 原库把实参与 false 交给 getItemIconDesc, 返回值不被后续指令使用. */
+  getItemIconDesc(arg1, false);
+  return;
 }
 
 int ItemIconMgr::getItemIcon(int)

@@ -102,8 +102,12 @@ public:
   void resolveReferences(physx::PxDeserializationContext&);  // 0x01419c38
   // ---- static data members ----
   static unsigned int sShaders;
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x60];
+  // ---- fields (原库 32 位逻辑偏移; 64 位物理偏移 = 逻辑 + 4) ----
+  unsigned int mUnk0004[3];          // +0x0004..+0x000f
+  unsigned int mName;                // +0x0010 名字指针槽 (exportExtraData 交给 writeName)
+  unsigned char _pad_0014[0x3c];     // +0x0014..+0x004f
+  unsigned int mData;                // +0x0050 JointData 指针槽 (exportExtraData 交给 writeData)
+  unsigned char _pad_0054[0x0c];     // +0x0054..+0x005f
 };
 }
 

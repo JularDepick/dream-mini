@@ -31,9 +31,12 @@ void BlockRug::getPlaceDir(World*, WCoord const&, int)
 {
 }
 
+// ---- newObject @ 006c3454 ----
 int * BlockRug::newObject()
 {
-  return 0;
+  // 原库按 0xa8 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new BlockRug();
 }
 
 static_assert(sizeof(BlockRug_layout32) == 168, "sizeof mismatch for BlockRug");

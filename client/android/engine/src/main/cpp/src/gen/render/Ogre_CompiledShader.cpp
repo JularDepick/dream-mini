@@ -4,7 +4,7 @@
 
 Ogre::CompiledShader::CompiledShader()
 {
-  f0004_u32 = 1;
+  mRefCount = 1;  // +0x04 是 BaseObject 的引用计数槽 (原库 str 1,[r0,#4])
   f0008_u32 = 0;
   f000c_u32 = 0;
   f0010_u32 = 0;
@@ -14,7 +14,7 @@ Ogre::CompiledShader::CompiledShader()
 // ---- CompiledShader @ 0x01033274 (32 字节)
 Ogre::CompiledShader::CompiledShader(Ogre::COMPILED_TYPE type)
 {
-  f0004_u32 = 1;
+  mRefCount = 1;  // +0x04 是 BaseObject 的引用计数槽 (原库 str 1,[r0,#4])
   f0008_u32 = (unsigned int)type;
   f000c_u32 = 0;
   f0010_u32 = 0;

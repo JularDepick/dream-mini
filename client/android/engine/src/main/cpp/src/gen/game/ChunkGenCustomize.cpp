@@ -10,8 +10,12 @@ ChunkGenCustomize::ChunkGenCustomize(World*, ChunkIndex&, ChunkIndex&, ChunkInde
 {
 }
 
+// ---- ~ChunkGenCustomize @ 00dffaa8 ----
 ChunkGenCustomize::~ChunkGenCustomize()
 {
+  /* vptr 区(+0x0) 原库写回虚表地址, 按口径跳过. */
+  ChunkGenerator::~ChunkGenerator();
+  return;
 }
 
 int ChunkGenCustomize::createChunk(int, int)

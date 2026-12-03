@@ -10,8 +10,12 @@ WorldVillagerFlag::WorldVillagerFlag(WCoord const&)
 {
 }
 
+// ---- ~WorldVillagerFlag @ 0071eabc ----
 WorldVillagerFlag::~WorldVillagerFlag()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  WorldContainer::~WorldContainer();
+  return;
 }
 
 void WorldVillagerFlag::enterWorld(World*)

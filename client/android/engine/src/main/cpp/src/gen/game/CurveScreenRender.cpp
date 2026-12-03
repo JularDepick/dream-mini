@@ -10,8 +10,12 @@ CurveScreenRender::~CurveScreenRender()
 {
 }
 
+// ---- updateWorldCache @ 00eb4bc4
 void CurveScreenRender::updateWorldCache()
 {
+  // 原库尾调 Ogre::MovableObject::updateWorldCache (RenderableObject 未覆写, 实现在祖父类).
+  Ogre::MovableObject::updateWorldCache();
+  return;
 }
 
 void CurveScreenRender::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)

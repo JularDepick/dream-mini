@@ -43,7 +43,9 @@ public:
   static unsigned char m_DrawRight2Left;
   static unsigned char m_WordBoundWrap;
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[12];
+  // 基类 IFont 只占 +0x00 的 vptr (4 字节); 本类首字段 f000c_u32 在 +0x0c,
+  // 故 +0x04..+0x0b 是原库无已知字段的间隔.
+  unsigned char _pad_0004[8];
   unsigned int f000c_u32;  // high
   unsigned int f0010_u32;  // guess
   unsigned int f0014_u32;  // guess

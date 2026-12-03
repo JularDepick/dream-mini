@@ -2,8 +2,12 @@
 // class: MeasureDistanceMaterial
 #include "gen/game/MeasureDistanceMaterial.h"
 
+// ---- MeasureDistanceMaterial @ 006ca678 ----
 MeasureDistanceMaterial::MeasureDistanceMaterial()
 {
+  // 原库 ModelBlockMaterial::ModelBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 之后把 f00a8_u32 清零.
+  f00a8_u32 = 0;
 }
 
 MeasureDistanceMaterial::~MeasureDistanceMaterial()
@@ -62,8 +66,12 @@ void MeasureDistanceMaterial::onBlockAdded(World*, WCoord const&)
 {
 }
 
-void MeasureDistanceMaterial::onBlockRemoved(World*, WCoord const&, int, int)
+// ---- onBlockRemoved @ 006cb2c8
+void MeasureDistanceMaterial::onBlockRemoved(World *arg1, WCoord const &arg2, int arg3, int arg4)
 {
+  // 原库仅把实参转交 BlockMaterial::onBlockRemoved, 反编译体省略了透传参数.
+  BlockMaterial::onBlockRemoved(arg1, arg2, arg3, arg4);
+  return;
 }
 
 void MeasureDistanceMaterial::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)

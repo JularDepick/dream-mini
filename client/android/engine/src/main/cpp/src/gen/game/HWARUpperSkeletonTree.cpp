@@ -6,8 +6,14 @@ HWARUpperSkeletonTree::HWARUpperSkeletonTree()
 {
 }
 
+// ---- ~HWARUpperSkeletonTree @ 00fb62bc ----
 HWARUpperSkeletonTree::~HWARUpperSkeletonTree()
 {
+  /* vptr 区(+0x0) 原库写回虚表地址, 按口径跳过; 之后把 +0x34 的游标回写到
+     +0x38 的尾指针, 最后串接基类析构. */
+  f0038_u32 = f0034_u32;
+  HWARSkeletonTree::~HWARSkeletonTree();
+  return;
 }
 
 undefined4 * HWARUpperSkeletonTree::getARHipVector()

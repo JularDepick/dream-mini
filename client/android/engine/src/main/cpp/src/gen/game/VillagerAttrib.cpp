@@ -10,8 +10,12 @@ VillagerAttrib::VillagerAttrib(ClientActor*)
 {
 }
 
+// ---- ~VillagerAttrib @ 00cc3ae4 ----
 VillagerAttrib::~VillagerAttrib()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  MobAttrib::~MobAttrib();
+  return;
 }
 
 void VillagerAttrib::tick()

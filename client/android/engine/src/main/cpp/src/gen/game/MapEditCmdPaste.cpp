@@ -6,8 +6,12 @@ MapEditCmdPaste::MapEditCmdPaste()
 {
 }
 
+// ---- ~MapEditCmdPaste @ 00df6514 ----
 MapEditCmdPaste::~MapEditCmdPaste()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  MapEditCmdBase::~MapEditCmdBase();
+  return;
 }
 
 undefined4 MapEditCmdPaste::Excute(MAP_EDIT_PARAM*, MAP_EDIT_POS*, _cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData, int)

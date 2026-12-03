@@ -6,8 +6,12 @@ BlockGlassBottle::BlockGlassBottle()
 {
 }
 
+// ---- ~BlockGlassBottle @ 00db42cc ----
 BlockGlassBottle::~BlockGlassBottle()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockGlassBottle::getClassName() const
@@ -44,9 +48,12 @@ void BlockGlassBottle::getInitialDataOnPlaced(long long, WCoord const&)
 {
 }
 
+// ---- newObject @ 006c38b8 ----
 int * BlockGlassBottle::newObject()
 {
-  return 0;
+  // 原库按 0xa8 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new BlockGlassBottle();
 }
 
 static_assert(sizeof(BlockGlassBottle_layout32) == 4, "sizeof mismatch for BlockGlassBottle");

@@ -6,8 +6,12 @@ BlockRice::BlockRice()
 {
 }
 
+// ---- ~BlockRice @ 006f369c ----
 BlockRice::~BlockRice()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  WheatMaterial::~WheatMaterial();
+  return;
 }
 
 int BlockRice::getClassName() const
@@ -34,9 +38,12 @@ undefined4 BlockRice::canStayOnPos(WorldProxy*, WCoord const&)
   return (undefined4)0;
 }
 
+// ---- newObject @ 006c5208 ----
 int * BlockRice::newObject()
 {
-  return 0;
+  // 原库按 0xc8 字节分配后调 WheatMaterial::WheatMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new BlockRice();
 }
 
 static_assert(sizeof(BlockRice_layout32) == 204, "sizeof mismatch for BlockRice");

@@ -20,8 +20,12 @@ int TerrainMonsterPreview::GetTypeName()
   return (int)0;
 }
 
-void TerrainMonsterPreview::UpdateSelf(float)
+// ---- UpdateSelf @ 009f3f8c
+void TerrainMonsterPreview::UpdateSelf(float arg1)
 {
+  // 原库尾调 LayoutFrame::UpdateSelf, 反编译体省略了透传实参.
+  LayoutFrame::UpdateSelf(arg1);
+  return;
 }
 
 void TerrainMonsterPreview::Draw()

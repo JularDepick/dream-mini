@@ -42,12 +42,20 @@ void GameSurviveRecord::update(float)
 {
 }
 
+// ---- beginGame @ 00a2d3e4
 void GameSurviveRecord::beginGame()
 {
+  // 原库尾调 SurviveGame::beginGame (MpGameSurvive 未覆写, 实现在祖父类), 无实参.
+  SurviveGame::beginGame();
+  return;
 }
 
-void GameSurviveRecord::sendChat(char const*, int, int, int)
+// ---- sendChat @ 00a2d3ec
+void GameSurviveRecord::sendChat(char const *arg1, int arg2, int arg3, int arg4)
 {
+  // 原库仅把实参转交 SurviveGame::sendChat (基类首形参是 uintptr_t 句柄), 反编译体省略了透传参数.
+  SurviveGame::sendChat((uintptr_t)arg1, arg2, arg3, arg4);
+  return;
 }
 
 void GameSurviveRecord::handleRoleEnterWorld2Client(tagPackData const&)

@@ -48,8 +48,12 @@ void ClientMob::tick()
 {
 }
 
-void ClientMob::onCollideWithPlayer(ClientPlayer*)
+// ---- onCollideWithPlayer @ 0069dff0
+void ClientMob::onCollideWithPlayer(ClientPlayer *arg1)
 {
+  // 原库仅把实参转交基类同名函数 (基类形参是 uintptr_t 句柄), 反编译体省略了透传参数.
+  ClientActor::onCollideWithPlayer((uintptr_t)arg1);
+  return;
 }
 
 undefined4 ClientMob::getMoveMode()
@@ -137,8 +141,13 @@ undefined4 ClientMob::isPotionApplicable(int)
   return (undefined4)0;
 }
 
-void ClientMob::setScale(float)
+// ---- setScale @ 0069cc1c
+void ClientMob::setScale(float arg1)
 {
+  // 原库先转交基类同名函数(反编译体省略透传实参), 再按新的缩放刷新包围盒.
+  ActorLiving::setScale(arg1);
+  updateBound();
+  return;
 }
 
 // ---- getObjType @ 0067fc9c

@@ -11,8 +11,12 @@ VehicleContainerMecha::VehicleContainerMecha(WCoord const&)
 {
 }
 
+// ---- ~VehicleContainerMecha @ 00d8c4a0 ----
 VehicleContainerMecha::~VehicleContainerMecha()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  VehicleContainer::~VehicleContainer();
+  return;
 }
 
 void VehicleContainerMecha::startVehicle()

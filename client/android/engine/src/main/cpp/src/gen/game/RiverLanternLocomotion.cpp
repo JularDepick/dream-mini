@@ -6,8 +6,12 @@ RiverLanternLocomotion::RiverLanternLocomotion()
 {
 }
 
+// ---- ~RiverLanternLocomotion @ 00d10dc0 ----
 RiverLanternLocomotion::~RiverLanternLocomotion()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ActorLocoMotion::~ActorLocoMotion();
+  return;
 }
 
 void RiverLanternLocomotion::tick()

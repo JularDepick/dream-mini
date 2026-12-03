@@ -18,7 +18,7 @@ public:
   virtual void run();  // vt[2]
   virtual void onComplete();  // vt[3]
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[4];
+  unsigned int f0004_keyframes;  // +0x0004 关键帧向量地址 (onComplete 交给完成回调)
   unsigned int f0008_u32;  // high
   unsigned char _pad_000c[4];  // tail to sizeof
 };
@@ -30,7 +30,7 @@ public:
 struct LoadKeyframesBGTask_layout32
 {
   unsigned int f0000_vfptr;
-  unsigned char _pad_0004[4];
+  unsigned int f0004_keyframes;
   unsigned int f0008_u32;
   unsigned char _pad_000c[4];
 };

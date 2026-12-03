@@ -18,8 +18,18 @@ CraftingContainer::~CraftingContainer()
   return;
 }
 
-void CraftingContainer::afterChangeGrid(int)
+// ---- afterChangeGrid @ 00dd44d8
+void CraftingContainer::afterChangeGrid(int arg1)
 {
+  // 原库先转交 PackContainer::afterChangeGrid, 再按 +0x4 与 +0x1c 两字槽之和是否等于新格子数
+  // 分派到 doCrafting(反编译体省略透传实参) 或 checkCrafting.
+  PackContainer::afterChangeGrid(arg1);
+  if ((int)(*thAt<0x4, undefined4>(this) + *thAt<0x1c, undefined4>(this)) == arg1) {
+    doCrafting(arg1);
+  } else {
+    checkCrafting();
+  }
+  return;
 }
 
 // ---- canPutItem @ 00dd4094

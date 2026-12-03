@@ -2,6 +2,8 @@
 // class: physx::Cm::PtrTable
 #include "gen/physics/physx_Cm_PtrTable.h"
 
+#include "gen/physics/physx_PxSerializationContext.h"
+
 // ---- PtrTable @ 0x0143ea40
 // 原库: +0x00 列表指针清零, +0x04 计数半字清零, +0x06 置 1 (内联存储标志), +0x07 清零.
 physx::Cm::PtrTable::PtrTable()
@@ -26,9 +28,18 @@ void physx::Cm::PtrTable::clear(physx::Cm::PtrTableStorageManager&)
 }
 
 // ---- exportExtraData @ 0x0143eb24 ----
-// 跳过: count>=2 时对 PxSerializationContext 有两次未定名虚调用 (vtable +0xc/+8), 按规则不落地.
-void physx::Cm::PtrTable::exportExtraData(physx::PxSerializationContext&)
+// 原库: 计数 (+0x04) 大于 1 时列表已搬出对象, 先按 16 字节对齐再把 4 字节/项的一段写出;
+// 计数为 0/1 时列表就地存在对象里, 随对象本体走, 不产生额外数据 (入口处 bxls lr 提前返回).
+void physx::Cm::PtrTable::exportExtraData(physx::PxSerializationContext& context)
 {
+  unsigned int const count = *reinterpret_cast<unsigned short const*>((char*)this + 0x04);
+  if (count < 2)
+  {
+    return;
+  }
+  context.alignData(0x10u);
+  context.writeData(reinterpret_cast<void const*>(*reinterpret_cast<unsigned int const*>((char*)this + 0x00)),
+                    count * 4u);
 }
 
 // ---- find @ 0x0143eac8

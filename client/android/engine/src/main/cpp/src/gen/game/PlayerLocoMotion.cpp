@@ -10,8 +10,12 @@ PlayerLocoMotion::PlayerLocoMotion(ClientActor*)
 {
 }
 
+// ---- ~PlayerLocoMotion @ 0097e758 ----
 PlayerLocoMotion::~PlayerLocoMotion()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  LivingLocoMotion::~LivingLocoMotion();
+  return;
 }
 
 void PlayerLocoMotion::tick()

@@ -2,16 +2,26 @@
 // class: BlockModelCraft
 #include "gen/game/BlockModelCraft.h"
 
+// ---- BlockModelCraft @ 006ce3c0
 BlockModelCraft::BlockModelCraft()
 {
+  /* 原库体只有基类构造转调与 vptr 改写, 均属语言级隐式行为. */
 }
 
+// ---- ~BlockModelCraft @ 006ce220
 BlockModelCraft::~BlockModelCraft()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
-void BlockModelCraft::init(int)
+// ---- init @ 006ce3dc
+void BlockModelCraft::init(int arg1)
 {
+  // 原库仅把实参转交 ModelBlockMaterial::init, 反编译体省略了透传参数.
+  ModelBlockMaterial::init(arg1);
+  return;
 }
 
 int BlockModelCraft::getClassName() const

@@ -2,12 +2,19 @@
 // class: CustomView
 #include "gen/game/CustomView.h"
 
+// ---- CustomView @ 00f06d68 ----
 CustomView::CustomView()
 {
+  /* 原库体只有 LayoutFrame::LayoutFrame() 转调与 vptr 改写;
+     构造链由宿主编译器完成, vptr 区(+0x0) 按口径跳过. */
 }
 
+// ---- ~CustomView @ 00f06d38 ----
 CustomView::~CustomView()
 {
+  /* vptr 区(+0x0) 原库写回虚表地址, 按口径跳过. */
+  LayoutFrame::~LayoutFrame();
+  return;
 }
 
 int * CustomView::CreateClone()

@@ -6,8 +6,12 @@ BurylandBlockMaterial::BurylandBlockMaterial()
 {
 }
 
+// ---- ~BurylandBlockMaterial @ 00d9864c ----
 BurylandBlockMaterial::~BurylandBlockMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  FarmlandBlockMaterial::~FarmlandBlockMaterial();
+  return;
 }
 
 int BurylandBlockMaterial::getClassName() const

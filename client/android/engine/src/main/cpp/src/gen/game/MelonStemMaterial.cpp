@@ -2,8 +2,15 @@
 // class: MelonStemMaterial
 #include "gen/game/MelonStemMaterial.h"
 
+// ---- MelonStemMaterial @ 006cdf68 ----
 MelonStemMaterial::MelonStemMaterial()
 {
+  // 原库 BlockMaterial::BlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 之后把 f00a4_u32 / f00a8_u32 / f00ac_u32 / f00b0_u32 (原库 +0xa4 ~ +0xb0) 清零.
+  f00a4_u32 = 0;
+  f00a8_u32 = 0;
+  f00ac_u32 = 0;
+  f00b0_u32 = 0;
 }
 
 MelonStemMaterial::~MelonStemMaterial()

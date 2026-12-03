@@ -2,8 +2,13 @@
 // class: HWBodyARSDKData
 #include "gen/game/HWBodyARSDKData.h"
 
+// ---- HWBodyARSDKData @ 00faeaac ----
 HWBodyARSDKData::HWBodyARSDKData()
 {
+  /* 原库先写 +0x4 = 0x3c 与 +0x8 = 0, vptr 区(+0x0) 按口径跳过, 最后走一次回收. */
+  f0004_u32 = 0x3c;
+  f0008_u32 = 0;
+  onRecycle();
 }
 
 HWBodyARSDKData::~HWBodyARSDKData()

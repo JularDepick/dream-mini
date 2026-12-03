@@ -14,8 +14,12 @@ WorldTransferContainer::WorldTransferContainer(WCoord const&, int, int)
 {
 }
 
+// ---- ~WorldTransferContainer @ 0070e078 ----
 WorldTransferContainer::~WorldTransferContainer()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  WorldContainer::~WorldContainer();
+  return;
 }
 
 void WorldTransferContainer::enterWorld(World*)

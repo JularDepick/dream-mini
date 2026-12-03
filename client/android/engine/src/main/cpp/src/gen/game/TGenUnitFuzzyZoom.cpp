@@ -6,8 +6,12 @@ TGenUnitFuzzyZoom::TGenUnitFuzzyZoom()
 {
 }
 
+// ---- ~TGenUnitFuzzyZoom @ 00e14664 ----
 TGenUnitFuzzyZoom::~TGenUnitFuzzyZoom()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  TerrIDGenUnit::~TerrIDGenUnit();
+  return;
 }
 
 void TGenUnitFuzzyZoom::genTerrainIDs(_cg_tmpl_std_vector_int_std_allocator_int, int, int, int, int)

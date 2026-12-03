@@ -2,8 +2,15 @@
 // class: BlockSensorDistance
 #include "gen/game/BlockSensorDistance.h"
 
+// ---- BlockSensorDistance @ 006e0a30 ----
 BlockSensorDistance::BlockSensorDistance()
 {
+  // 原库 SolidBlockMaterial::SolidBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 之后把 f00a8_u32 ~ f00b4_u32 四个字清零.
+  f00a8_u32 = 0;
+  f00ac_u32 = 0;
+  f00b0_u32 = 0;
+  f00b4_u32 = 0;
 }
 
 BlockSensorDistance::~BlockSensorDistance()

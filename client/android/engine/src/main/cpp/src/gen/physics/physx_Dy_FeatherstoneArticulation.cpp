@@ -2,6 +2,10 @@
 // class: physx::Dy::FeatherstoneArticulation
 #include "gen/physics/physx_Dy_FeatherstoneArticulation.h"
 
+#include "gen/physics/physx_Dy_ArticulationData.h"
+#include "gen/physics/physx_ptr_slot.h"
+#include "gen/th_abi.h"
+
 physx::Dy::FeatherstoneArticulation::FeatherstoneArticulation()
 {
 }
@@ -67,9 +71,17 @@ void physx::Dy::FeatherstoneArticulation::unpackJointData(float const*, float*)
 }
 
 // ---- initializeCommonData @ 0x0123b8c8 ----
-// 跳过: 原库 jcalc 末两参均为 param_4, 与具名签名 jcalc(ArticulationData&, bool) 的实参映射不确定, 按规则不落地.
+// 原库: 以 +0x70 的内嵌 ArticulationData 逐项初始化后, 把 +0x1e8 的 1 字节标志清零.
+// 四处调用的第二参都是 this+0x70 的同一个地址; jcalc 的末两参在原库同为 param_4 (无信息),
+// 按重建侧的具名签名取 bool false.
 void physx::Dy::FeatherstoneArticulation::initializeCommonData()
 {
+  physx::Dy::ArticulationData& data = *thAt<0x70, physx::Dy::ArticulationData>(this);
+  jcalc(data, false);
+  computeRelativeTransformC2P(data);
+  computeRelativeTransformC2B(data);
+  computeSpatialInertia(data);
+  f01e8_flag = 0u;
 }
 
 void physx::Dy::FeatherstoneArticulation::getGeneralizedGravityForce(physx::PxVec3 const&, physx::PxArticulationCache&)
@@ -213,9 +225,22 @@ undefined4 physx::Dy::FeatherstoneArticulation::getMotionAcceleration(unsigned i
 }
 
 // ---- fillIndexedManager @ 0x01209804 ----
-// 跳过: 反编译有 4 个参数 (含 uint* 输出), 与重建侧 3 参签名 (uint, uint&, uchar&) 无法一一对应, 按规则不落地.
-void physx::Dy::FeatherstoneArticulation::fillIndexedManager(unsigned int, unsigned int&, unsigned char&)
+// 原库: 按 32 字节步长取 +0x1bc 记录表的第 index 项, 读该项 +0x10 的指针所指对象的 +0x9f 字节;
+// 该字节为 0 时回填 2 与 (this | index) 的 32 位句柄, 否则回填 3 且不动句柄.
+void physx::Dy::FeatherstoneArticulation::fillIndexedManager(unsigned int index, unsigned int& linkIndex, unsigned char& managerStatus)
 {
+  unsigned char const* const records = static_cast<unsigned char const*>(physx_rt::ptrSlotGet(f01bc_links));
+  unsigned char const* const manager = static_cast<unsigned char const*>(physx_rt::ptrSlotGet(
+      *reinterpret_cast<unsigned int const*>(records + index * 0x20u + 0x10u)));
+  if (manager[0x9f] == 0u)
+  {
+    managerStatus = 2u;
+    linkIndex = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(this)) | index;
+  }
+  else
+  {
+    managerStatus = 3u;
+  }
 }
 
 void physx::Dy::FeatherstoneArticulation::pxcFsApplyImpulses(physx::Cm::SpatialVectorF*)

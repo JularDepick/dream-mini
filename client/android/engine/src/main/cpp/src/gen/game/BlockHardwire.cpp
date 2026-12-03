@@ -2,8 +2,14 @@
 // class: BlockHardwire
 #include "gen/game/BlockHardwire.h"
 
+// ---- BlockHardwire @ 00dbb6e4 ----
 BlockHardwire::BlockHardwire()
 {
+  // 原库 ModelBlockMaterial::ModelBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 之后把 f00a8_u32 / f00ac_u32 / f00b0_u32 (原库 +0xa8 / +0xac / +0xb0) 清零.
+  f00a8_u32 = 0;
+  f00ac_u32 = 0;
+  f00b0_u32 = 0;
 }
 
 BlockHardwire::~BlockHardwire()
@@ -54,8 +60,12 @@ undefined4 BlockHardwire::onTrigger(World*, WCoord const&, DirectionType, Client
   return (undefined4)0;
 }
 
-void BlockHardwire::onNotify(World*, WCoord const&, int)
+// ---- onNotify @ 00dbb6dc ----
+void BlockHardwire::onNotify(World *world, WCoord const &pos, int)
 {
+  // 原库尾调 calEnergyRecursive(World*, WCoord const&), 第三个实参不参与.
+  calEnergyRecursive(world, pos);
+  return;
 }
 
 undefined4 BlockHardwire::outputStrongEnergy(World*, WCoord const&, DirectionType)

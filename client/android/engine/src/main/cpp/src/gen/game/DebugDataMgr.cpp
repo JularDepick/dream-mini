@@ -2,6 +2,9 @@
 // class: DebugDataMgr
 #include "gen/game/DebugDataMgr.h"
 
+/* 原库 0x00a348dc 处的全局槽, 转写侧持零初值副本. */
+static int32_t iRam00a348dc = 0;
+
 DebugDataMgr::DebugDataMgr()
 {
 }
@@ -149,8 +152,14 @@ void DebugDataMgr::toggleDebugMenu()
 {
 }
 
+// ---- toggleRenderDraw @ 00a348c8 ----
 void DebugDataMgr::toggleRenderDraw()
 {
+  /* 原库把 +0x1b 的字节开关取反写回, 再把同一取值同步到经全局槽取得的渲染开关字节(+0x10). */
+  uint8_t v = (uint8_t)(f001b_u8 ^ 1);
+  f001b_u8 = v;
+  (*(uint8_t *)((char *)(uintptr_t)(*(int32_t **)(iRam00a348dc + 0xa348d6)) + 0x10)) = v;
+  return;
 }
 
 static_assert(sizeof(DebugDataMgr_layout32) == 36, "sizeof mismatch for DebugDataMgr");

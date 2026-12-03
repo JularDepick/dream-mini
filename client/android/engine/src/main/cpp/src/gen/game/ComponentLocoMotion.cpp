@@ -2,8 +2,12 @@
 // class: ComponentLocoMotion
 #include "gen/game/ComponentLocoMotion.h"
 
+// ---- ComponentLocoMotion @ 00d79790 ----
 ComponentLocoMotion::ComponentLocoMotion()
 {
+  /* 原库 PhysicsLocoMotion::PhysicsLocoMotion() 由构造链完成, vptr 区(+0x0) 按口径跳过;
+     之后把 +0x1a4 的槽清零. */
+  f01a4_u32 = 0;
 }
 
 ComponentLocoMotion::ComponentLocoMotion(ClientActor*)

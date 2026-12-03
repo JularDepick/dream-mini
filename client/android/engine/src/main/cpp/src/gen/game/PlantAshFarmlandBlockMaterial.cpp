@@ -2,8 +2,13 @@
 // class: PlantAshFarmlandBlockMaterial
 #include "gen/game/PlantAshFarmlandBlockMaterial.h"
 
+// ---- PlantAshFarmlandBlockMaterial @ 006d2920 ----
 PlantAshFarmlandBlockMaterial::PlantAshFarmlandBlockMaterial()
 {
+  // 原库 SolidBlockMaterial::SolidBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 之后把 f00a8_u32 / f00ac_u32 两个字清零.
+  f00a8_u32 = 0;
+  f00ac_u32 = 0;
 }
 
 PlantAshFarmlandBlockMaterial::~PlantAshFarmlandBlockMaterial()

@@ -3,6 +3,7 @@
 #include "gen/game/BlockMusicBase.h"
 #include "gen/game/EffectManager.h"
 #include "gen/fullrt.h"
+#include "game/World.h"
 extern "C" int32_t iRam006cfc3c;
 extern "C" int32_t iRam006d0990;
 extern "C" int32_t iRam006d0994;
@@ -35,8 +36,13 @@ void BlockMusicBase::init(int)
 {
 }
 
-void BlockMusicBase::onBlockRemoved(World*, WCoord const&, int, int)
+// ---- onBlockRemoved @ 006cfc0c
+void BlockMusicBase::onBlockRemoved(World *world, WCoord const &pos, int, int)
 {
+  // 原库虚槽 vt[8] (+0x20) 取效果管理器, 再转调 stopMusicGrid(位置, 空音名).
+  uint32_t effectMgr = world->getEffectMgr();
+  reinterpret_cast<EffectManager *>(static_cast<uintptr_t>(effectMgr))->stopMusicGrid(pos, 0);
+  return;
 }
 
 undefined4 BlockMusicBase::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

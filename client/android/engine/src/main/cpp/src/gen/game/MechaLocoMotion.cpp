@@ -10,8 +10,12 @@ MechaLocoMotion::MechaLocoMotion(ClientActor*)
 {
 }
 
+// ---- ~MechaLocoMotion @ 00d074b4 ----
 MechaLocoMotion::~MechaLocoMotion()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ActorLocoMotion::~ActorLocoMotion();
+  return;
 }
 
 void MechaLocoMotion::tick()

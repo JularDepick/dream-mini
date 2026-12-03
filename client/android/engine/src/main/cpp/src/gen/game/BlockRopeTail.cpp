@@ -6,12 +6,20 @@ BlockRopeTail::BlockRopeTail()
 {
 }
 
+// ---- ~BlockRopeTail @ 006dc68c ----
 BlockRopeTail::~BlockRopeTail()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
-void BlockRopeTail::init(int)
+// ---- init @ 006dcc2c
+void BlockRopeTail::init(int arg1)
 {
+  // 原库仅把实参转交 ModelBlockMaterial::init, 反编译体省略了透传参数.
+  ModelBlockMaterial::init(arg1);
+  return;
 }
 
 int BlockRopeTail::getClassName() const

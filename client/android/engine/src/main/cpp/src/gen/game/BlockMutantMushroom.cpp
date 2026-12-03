@@ -6,8 +6,12 @@ BlockMutantMushroom::BlockMutantMushroom()
 {
 }
 
+// ---- ~BlockMutantMushroom @ 006d0d40
 BlockMutantMushroom::~BlockMutantMushroom()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  BasicBlockMaterial::~BasicBlockMaterial();
+  return;
 }
 
 int BlockMutantMushroom::getClassName() const
@@ -35,9 +39,11 @@ int BlockMutantMushroom::Leaf_OnTrigger(BlockMaterial*, World*, WCoord const&, D
   return (int)0;
 }
 
+// ---- newObject @ 006c4cb8
 int * BlockMutantMushroom::newObject()
 {
-  return 0;
+  // 原库 operator new(0xe0) 后调 BasicBlockMaterial::BasicBlockMaterial(), 由本类构造链完成.
+  return (int *)new BlockMutantMushroom();
 }
 
 static_assert(sizeof(BlockMutantMushroom_layout32) == 12, "sizeof mismatch for BlockMutantMushroom");

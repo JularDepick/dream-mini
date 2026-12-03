@@ -25,8 +25,11 @@ public:
   virtual void GetTextExtent(char const*, float&, float&, bool) = 0;  // vt[9] descendant own=__cxa_pure_virtual
   virtual void GetTextExtentFitInWidth(char const*, float, float&, int&, bool, bool, int) = 0;  // vt[10] descendant own=__cxa_pure_virtual
   virtual void TextOutRect(char const*, _cg_tmpl_Ogre_TRect_float_const, float, float, bool, Ogre::ColorQuad const&, unsigned int, bool, float, Ogre::ColorQuad const&) = 0;  // vt[11] descendant own=__cxa_pure_virtual
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
+  // ---- no field evidence ----
+  // 纯接口基类, 无数据成员: 32 位镜像下只有 vptr (4 字节).
+  // 早期生成的 _opaque[0x100] 占位把整个字体继承链 (RFontBase/RFontBitmapImpl/
+  // RFontCommonImpl) 的字段整体后移 0x100 字节, 与原库访问点矛盾
+  // (RFontBase::GetFontSize 读 +0x10/+0x14, RFontCommonImpl::getGlyph 读 +0x40), 已删.
 };
 }
 

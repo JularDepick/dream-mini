@@ -33,9 +33,12 @@ int BlockSThruster::getIndirectlyPower(VehicleWorld*, WCoord const&, _cg_tmpl_st
   return (int)0;
 }
 
+// ---- newObject @ 006c3b4c ----
 int * BlockSThruster::newObject()
 {
-  return 0;
+  // 原库按 0xac 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new BlockSThruster();
 }
 
 void BlockSThruster::onNotifyVehicleWorld(VehicleWorld*, WCoord const&, int)

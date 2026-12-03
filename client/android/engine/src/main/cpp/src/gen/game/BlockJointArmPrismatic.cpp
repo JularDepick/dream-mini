@@ -2,8 +2,17 @@
 // class: BlockJointArmPrismatic
 #include "gen/game/BlockJointArmPrismatic.h"
 
+// ---- BlockJointArmPrismatic @ 00dc294c ----
 BlockJointArmPrismatic::BlockJointArmPrismatic()
 {
+  /* 原库 ModelBlockMaterial::ModelBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过;
+     之后把 +0xa8..+0xbc 六个 32 位槽依次清零. */
+  f00a8_u32 = 0;
+  f00ac_u32 = 0;
+  f00b0_u32 = 0;
+  f00b4_u32 = 0;
+  f00b8_u32 = 0;
+  f00bc_u32 = 0;
 }
 
 BlockJointArmPrismatic::~BlockJointArmPrismatic()
@@ -53,8 +62,12 @@ void BlockJointArmPrismatic::onBlockAdded(World*, WCoord const&)
 {
 }
 
-void BlockJointArmPrismatic::onBlockRemoved(World*, WCoord const&, int, int)
+// ---- onBlockRemoved @ 00dc38c0 ----
+void BlockJointArmPrismatic::onBlockRemoved(World *world, WCoord const &pos, int arg3, int arg4)
 {
+  /* 原库原样转交基类实现, 四个实参全部透传. */
+  BlockMaterial::onBlockRemoved(world, pos, arg3, arg4);
+  return;
 }
 
 undefined4 BlockJointArmPrismatic::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)

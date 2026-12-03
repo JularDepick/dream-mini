@@ -6,8 +6,12 @@ BlockLeafPile::BlockLeafPile()
 {
 }
 
+// ---- ~BlockLeafPile @ 00dab8e0 ----
 BlockLeafPile::~BlockLeafPile()
 {
+  /* vptr 区(+0x0) 原库写回虚表地址, 按口径跳过. */
+  FlatPieceMaterial::~FlatPieceMaterial();
+  return;
 }
 
 int BlockLeafPile::getClassName() const

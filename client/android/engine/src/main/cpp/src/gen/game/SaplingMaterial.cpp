@@ -6,8 +6,12 @@ SaplingMaterial::SaplingMaterial()
 {
 }
 
+// ---- ~SaplingMaterial @ 006dd650 ----
 SaplingMaterial::~SaplingMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ColorHerbMaterial::~ColorHerbMaterial();
+  return;
 }
 
 int SaplingMaterial::getClassName() const
@@ -89,9 +93,12 @@ void SaplingMaterial::markOrGrowMarked(World*, WCoord const&)
 {
 }
 
+// ---- newObject @ 006c41c4 ----
 int * SaplingMaterial::newObject()
 {
-  return 0;
+  // 原库按 0xb4 字节分配后调 ColorHerbMaterial::ColorHerbMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new SaplingMaterial();
 }
 
 static_assert(sizeof(SaplingMaterial_layout32) == 312, "sizeof mismatch for SaplingMaterial");

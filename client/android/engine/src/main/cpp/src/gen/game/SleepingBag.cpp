@@ -27,9 +27,12 @@ void SleepingBag::doSleep(World*, ClientPlayer*, WCoord const&) const
 {
 }
 
+// ---- newObject @ 006c45ac ----
 int * SleepingBag::newObject()
 {
-  return 0;
+  // 原库按 0xac 字节分配后调 BlockBed::BlockBed() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new SleepingBag();
 }
 
 static_assert(sizeof(SleepingBag_layout32) == 4, "sizeof mismatch for SleepingBag");

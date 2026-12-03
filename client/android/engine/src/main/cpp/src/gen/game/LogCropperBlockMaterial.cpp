@@ -6,8 +6,12 @@ LogCropperBlockMaterial::LogCropperBlockMaterial()
 {
 }
 
+// ---- ~LogCropperBlockMaterial @ 00dc7934 ----
 LogCropperBlockMaterial::~LogCropperBlockMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  CubeBlockMaterial::~CubeBlockMaterial();
+  return;
 }
 
 int LogCropperBlockMaterial::getClassName() const
@@ -23,9 +27,12 @@ void LogCropperBlockMaterial::onBlockRemoved(World*, WCoord const&, int, int)
 {
 }
 
+// ---- newObject @ 006c42cc ----
 int * LogCropperBlockMaterial::newObject()
 {
-  return 0;
+  // 原库按 0xc0 字节分配后调 CubeBlockMaterial::CubeBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new LogCropperBlockMaterial();
 }
 
 static_assert(sizeof(LogCropperBlockMaterial_layout32) == 12, "sizeof mismatch for LogCropperBlockMaterial");

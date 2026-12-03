@@ -6,8 +6,12 @@ BlockHiveEmpty::BlockHiveEmpty()
 {
 }
 
+// ---- ~BlockHiveEmpty @ 00dbb8b4 ----
 BlockHiveEmpty::~BlockHiveEmpty()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  BasicBlockMaterial::~BasicBlockMaterial();
+  return;
 }
 
 int BlockHiveEmpty::getClassName() const
@@ -33,9 +37,12 @@ void BlockHiveEmpty::onBlockDestroyedBy(World*, WCoord const&, int, BLOCK_DESTRO
 {
 }
 
+// ---- newObject @ 006c4bb0 ----
 int * BlockHiveEmpty::newObject()
 {
-  return 0;
+  // 原库按 0xe0 字节分配后调 BasicBlockMaterial::BasicBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new BlockHiveEmpty();
 }
 
 static_assert(sizeof(BlockHiveEmpty_layout32) == 140, "sizeof mismatch for BlockHiveEmpty");

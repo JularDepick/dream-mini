@@ -2,6 +2,7 @@
 // class: CameraModel
 #include "gen/game/CameraModel.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/render/Ogre_Model.h"
 
 CameraModel::CameraModel()
 {
@@ -70,16 +71,40 @@ void CameraModel::onLeaveWorld()
 {
 }
 
-void CameraModel::playHandAnim(int)
+// ---- playHandAnim @ 00ddebc0 ----
+void CameraModel::playHandAnim(int arg1)
 {
+  /* 原库手部模型槽(+0x4)非空时按 (序号, 1.0f, 1.0f, -1) 播放一次动画. */
+  Ogre::Model *hand = (Ogre::Model *)(uintptr_t)f0004_ptr;
+  if (hand != 0) {
+    hand->playAnim(arg1, 1.0f, 1.0f, -1);
+  }
+  return;
 }
 
+// ---- playItemAnim @ 00ddec04 ----
 void CameraModel::playItemAnim(int)
 {
+  /* 原库持物对象槽(+0x24)非空时经其虚表 +0x80 槽唤起动画, 无额外实参. */
+  uintptr_t item = (uintptr_t)f0024_ptr;
+  if (item != 0) {
+    (reinterpret_cast<void (*)(uintptr_t)>(*(uintptr_t *)item))(item);
+  }
+  return;
 }
 
-void CameraModel::playItemMotion(char const*, bool, int, float)
+// ---- playItemMotion @ 00ddec44 ----
+void CameraModel::playItemMotion(char const *arg1, bool arg2, int arg3, float arg4)
 {
+  /* 原库持物对象槽(+0x24)非空时经其虚表 +0x78 槽转发;
+     前三个实参原样透传, 浮点实参按原库口径以 32 位位模式压栈传递. */
+  uintptr_t item = (uintptr_t)f0024_ptr;
+  if (item != 0) {
+    uintptr_t bits = (uintptr_t)rb_fb(arg4);
+    (reinterpret_cast<void (*)(uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t)>(
+        *(uintptr_t *)item))(item, (uintptr_t)arg1, (uintptr_t)arg2, (uintptr_t)arg3, bits);
+  }
+  return;
 }
 
 // ---- playWeaponMotion @ 00ddeef0
@@ -129,16 +154,37 @@ void CameraModel::showMoveDir(bool arg1)
   return;
 }
 
-void CameraModel::stopHandAnim(int)
+// ---- stopHandAnim @ 00ddebe0 ----
+void CameraModel::stopHandAnim(int arg1)
 {
+  /* 原库手部模型槽(+0x4)非空时按序号停止动画. */
+  Ogre::Model *hand = (Ogre::Model *)(uintptr_t)f0004_ptr;
+  if (hand != 0) {
+    hand->stopAnim(arg1);
+  }
+  return;
 }
 
+// ---- stopItemAnim @ 00ddec18 ----
 void CameraModel::stopItemAnim(int)
 {
+  /* 原库持物对象槽(+0x24)非空时经其虚表 +0x84 槽停止动画, 无额外实参. */
+  uintptr_t item = (uintptr_t)f0024_ptr;
+  if (item != 0) {
+    (reinterpret_cast<void (*)(uintptr_t)>(*(uintptr_t *)item))(item);
+  }
+  return;
 }
 
+// ---- stopItemMotion @ 00ddec5c ----
 void CameraModel::stopItemMotion(int)
 {
+  /* 原库持物对象槽(+0x24)非空时经其虚表 +0x7c 槽停止动作, 无额外实参. */
+  uintptr_t item = (uintptr_t)f0024_ptr;
+  if (item != 0) {
+    (reinterpret_cast<void (*)(uintptr_t)>(*(uintptr_t *)item))(item);
+  }
+  return;
 }
 
 // ---- stopWeaponMotion @ 00ddeef4

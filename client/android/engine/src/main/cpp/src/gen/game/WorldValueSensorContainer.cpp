@@ -10,8 +10,12 @@ WorldValueSensorContainer::WorldValueSensorContainer(WCoord const&)
 {
 }
 
+// ---- ~WorldValueSensorContainer @ 00709eb8 ----
 WorldValueSensorContainer::~WorldValueSensorContainer()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  WorldContainer::~WorldContainer();
+  return;
 }
 
 // ---- getObjType @ 00709ea8

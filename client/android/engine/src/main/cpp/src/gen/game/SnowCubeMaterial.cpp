@@ -6,8 +6,12 @@ SnowCubeMaterial::SnowCubeMaterial()
 {
 }
 
+// ---- ~SnowCubeMaterial @ 006e7e30 ----
 SnowCubeMaterial::~SnowCubeMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  BasicBlockMaterial::~BasicBlockMaterial();
+  return;
 }
 
 int SnowCubeMaterial::getClassName() const

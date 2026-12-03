@@ -2,6 +2,8 @@
 // class: physx::Gu::BV4Tree
 #include "gen/physics/physx_Gu_BV4Tree.h"
 
+#include "gen/physics/physx_PxSerializationContext.h"
+
 // ---- BV4Tree @ 0x0153fb10 ----
 // 落地: 原库把 +0x04/+0x08/+0x0c/+0x10 四个字槽清零后调 reset(); 本类非多态, 用裸偏移.
 physx::Gu::BV4Tree::BV4Tree()
@@ -29,9 +31,18 @@ physx::Gu::BV4Tree::~BV4Tree()
 }
 
 // ---- exportExtraData @ 0x0153fd70 ----
-// 跳过: 原库对 PxSerializationContext 有 2 次未定名虚调用 (vtable +0xc/+8, 含 jumptable 告警), 按规则不落地.
-void physx::Gu::BV4Tree::exportExtraData(physx::PxSerializationContext&)
+// 原库: 节点数 (+0x14) 为 0 时入口直接返回; 否则先按 16 字节对齐, 再把 16 字节/节点
+// 的一段 (+0x18 起的节点表) 写出. 与同文件的 importExtraData 对称.
+void physx::Gu::BV4Tree::exportExtraData(physx::PxSerializationContext& context)
 {
+  int const nodes = *reinterpret_cast<int*>((char*)this + 0x14);
+  if (nodes == 0)
+  {
+    return;
+  }
+  context.alignData(0x10u);
+  context.writeData(reinterpret_cast<void const*>(*reinterpret_cast<unsigned int const*>((char*)this + 0x18)),
+                    static_cast<unsigned int>(nodes) * 0x10u);
 }
 
 // ---- importExtraData @ 0x0153fdbc

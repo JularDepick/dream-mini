@@ -10,8 +10,12 @@ VehicleDynamicEmp::VehicleDynamicEmp(ActorVehicleAssemble*)
 {
 }
 
+// ---- ~VehicleDynamicEmp @ 00d8dd44 ----
 VehicleDynamicEmp::~VehicleDynamicEmp()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  VehicleDynamic::~VehicleDynamic();
+  return;
 }
 
 void VehicleDynamicEmp::tick()

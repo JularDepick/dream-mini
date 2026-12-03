@@ -6,8 +6,12 @@ RepeaterMaterial::RepeaterMaterial()
 {
 }
 
+// ---- ~RepeaterMaterial @ 00da63e0 ----
 RepeaterMaterial::~RepeaterMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  BlockElectricUnit::~BlockElectricUnit();
+  return;
 }
 
 int RepeaterMaterial::getClassName() const

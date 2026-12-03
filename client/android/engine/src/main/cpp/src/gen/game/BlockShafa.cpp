@@ -28,9 +28,12 @@ undefined4 BlockShafa::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
+// ---- newObject @ 006c3428 ----
 int * BlockShafa::newObject()
 {
-  return 0;
+  // 原库按 0xa8 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new BlockShafa();
 }
 
 static_assert(sizeof(BlockShafa_layout32) == 168, "sizeof mismatch for BlockShafa");

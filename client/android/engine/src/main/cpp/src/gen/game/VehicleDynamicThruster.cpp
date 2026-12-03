@@ -10,8 +10,12 @@ VehicleDynamicThruster::VehicleDynamicThruster(ActorVehicleAssemble*)
 {
 }
 
+// ---- ~VehicleDynamicThruster @ 00d8de2c ----
 VehicleDynamicThruster::~VehicleDynamicThruster()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  VehicleDynamic::~VehicleDynamic();
+  return;
 }
 
 void VehicleDynamicThruster::tick()

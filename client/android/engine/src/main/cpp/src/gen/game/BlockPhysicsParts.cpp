@@ -12,6 +12,7 @@
 #include "gen/physics/CollisionDetect.h"
 #include "src/game/ClientActor.h"
 #include "src/game/ClientPlayer.h"
+#include "game/World.h"
 #include "gen/fullrt.h"
 extern "C" int32_t iRam006c3ac4;
 extern "C" int32_t iRam006d1cec;
@@ -130,8 +131,15 @@ undefined4 BlockPhysicsParts::getPlaceBlockData(World*, WCoord const&, Direction
   return (undefined4)0;
 }
 
-void BlockPhysicsParts::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+// ---- onBlockPlacedBy @ 006d2238
+void BlockPhysicsParts::onBlockPlacedBy(World *world, WCoord const &pos, ClientPlayer *player)
 {
+  // 原库读自身 +0xa8 的布尔位, 为 0 时按玩家当前放置朝向写回方块数据 (虚槽 vt[20] +0x50).
+  if (*thAt<0xa8, uint8_t>(this) == 0) {
+    int dir = (int)player->getCurPlaceDir();
+    world->setBlockData((uintptr_t)&pos, dir, 3);
+  }
+  return;
 }
 
 undefined4 BlockPhysicsParts::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

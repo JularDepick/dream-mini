@@ -7,12 +7,20 @@ BlockRopeHeader::BlockRopeHeader()
 {
 }
 
+// ---- ~BlockRopeHeader @ 006db4b4 ----
 BlockRopeHeader::~BlockRopeHeader()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
-void BlockRopeHeader::init(int)
+// ---- init @ 006dc388
+void BlockRopeHeader::init(int arg1)
 {
+  // 原库仅把实参转交 ModelBlockMaterial::init, 反编译体省略了透传参数.
+  ModelBlockMaterial::init(arg1);
+  return;
 }
 
 int BlockRopeHeader::getClassName() const

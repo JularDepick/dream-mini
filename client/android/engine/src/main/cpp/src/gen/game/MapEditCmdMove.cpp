@@ -2,8 +2,14 @@
 // class: MapEditCmdMove
 #include "gen/game/MapEditCmdMove.h"
 
+// ---- MapEditCmdMove @ 00df57ac ----
 MapEditCmdMove::MapEditCmdMove()
 {
+  // 原库 MapEditCmdBase::MapEditCmdBase() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 之后把 f0028_u32 / f002c_u32 / f0030_u32 三个字清零.
+  f0028_u32 = 0;
+  f002c_u32 = 0;
+  f0030_u32 = 0;
 }
 
 MapEditCmdMove::~MapEditCmdMove()

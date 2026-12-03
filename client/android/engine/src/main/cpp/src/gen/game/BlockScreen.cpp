@@ -2,8 +2,15 @@
 // class: BlockScreen
 #include "gen/game/BlockScreen.h"
 
+// ---- BlockScreen @ 006dec28 ----
 BlockScreen::BlockScreen()
 {
+  // 原库 ModelBlockMaterial::ModelBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 之后把 f00a8_u32 / f00ac_u32 / f00b0_u32 三个字与 f00b4_u8 一个字节清零.
+  f00a8_u32 = 0;
+  f00ac_u32 = 0;
+  f00b0_u32 = 0;
+  f00b4_u8 = 0;
 }
 
 BlockScreen::~BlockScreen()

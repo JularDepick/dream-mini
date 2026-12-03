@@ -6,8 +6,12 @@ BlockLuker::BlockLuker()
 {
 }
 
+// ---- ~BlockLuker @ 00dc8660
 BlockLuker::~BlockLuker()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockLuker::getClassName() const
@@ -68,9 +72,11 @@ void BlockLuker::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
+// ---- newObject @ 006c3860
 int * BlockLuker::newObject()
 {
-  return 0;
+  // 原库 operator new(0xa8) 后调 ModelBlockMaterial::ModelBlockMaterial(), 由本类构造链完成.
+  return (int *)new BlockLuker();
 }
 
 static_assert(sizeof(BlockLuker_layout32) == 140, "sizeof mismatch for BlockLuker");

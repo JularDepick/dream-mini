@@ -25,17 +25,11 @@ public:
   void setMoveParam(Ogre::Vector3 const&, float);  // 0x00eede3c
   void step(float);  // 0x00eee418
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[8];
-  unsigned int f0008_u32;  // high
-  unsigned int f000c_u32;  // high
-  unsigned int f0010_u32;  // high
-  unsigned char _pad_0014[48];
-  // f0044_unknown: width unknown (guess)
-  unsigned char _pad_0044[156];
-  unsigned int f00e0_u32;  // certain
-  unsigned char _pad_00e4[56];
-  unsigned int f011c_u32;  // guess
-  unsigned char _pad_0120[12];
+  // 本类自有字段从 +0x12c 起 (直接基类 OnlyText3D 到 +0x12c 为止, 单继承子对象偏移 0).
+  // 早期生成的扁平副本把 +0x08..+0x11c 段的祖先链槽位重新排到基类之后, 其中 f011c_u32
+  // 与 OnlyText3D 同名 (遮蔽), 其余 (_pad_0000/f0008/f000c/f0010/f00e0 等) 落在
+  // RenderableObject/MovableObject 区; 已全部删除, 只保留自有字段.
+  // 归位结果与原库一致: setAlphaEnd -> str [r0,#0x150], setMoveParam -> +0x12c/+0x130/+0x134/+0x144.
   float f012c_f32;  // certain
   float f0130_f32;  // certain
   float f0134_f32;  // certain

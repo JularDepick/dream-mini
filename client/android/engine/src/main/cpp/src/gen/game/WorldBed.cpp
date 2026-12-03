@@ -10,8 +10,12 @@ WorldBed::WorldBed(WCoord const&)
 {
 }
 
+// ---- ~WorldBed @ 0071eb34 ----
 WorldBed::~WorldBed()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  WorldContainer::~WorldContainer();
+  return;
 }
 
 void WorldBed::enterWorld(World*)

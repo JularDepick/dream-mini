@@ -19,8 +19,12 @@ void VehicleContainerActioner::enterWorld(World*)
 {
 }
 
+// ---- leaveWorld @ 00d8c488
 void VehicleContainerActioner::leaveWorld()
 {
+  // 原库只转交 WorldContainer::leaveWorld, 无额外实参.
+  WorldContainer::leaveWorld();
+  return;
 }
 
 undefined4 VehicleContainerActioner::save(flatbuffers::FlatBufferBuilder&)

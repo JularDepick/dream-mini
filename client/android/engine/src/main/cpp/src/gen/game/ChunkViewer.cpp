@@ -6,8 +6,13 @@ ChunkViewer::ChunkViewer()
 {
 }
 
+// ---- ~ChunkViewer @ 0099f0a0 ----
 ChunkViewer::~ChunkViewer()
 {
+  /* 原库在 +0xc 的指针槽非空时释放该堆块, 本类无基类析构可串接. */
+  if (f000c_ptr != 0) {
+    ::operator delete((void *)(uintptr_t)f000c_ptr);
+  }
 }
 
 void ChunkViewer::enterWorld(World*, WCoord const&, int)

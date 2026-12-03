@@ -10,8 +10,12 @@ VehicleDynamicWing::VehicleDynamicWing(ActorVehicleAssemble*)
 {
 }
 
+// ---- ~VehicleDynamicWing @ 00d8dea0 ----
 VehicleDynamicWing::~VehicleDynamicWing()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  VehicleDynamic::~VehicleDynamic();
+  return;
 }
 
 void VehicleDynamicWing::tick()

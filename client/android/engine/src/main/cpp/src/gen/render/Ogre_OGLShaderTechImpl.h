@@ -30,8 +30,9 @@ public:
   virtual void begin();  // vt[18]
   virtual void end();  // vt[19]
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[160];
-  unsigned int f00a0_u32;  // high
+  // 基类 ShaderTechImpl 到 +0xa4 为止 (其末字段 f00a0_u32 在 +0xa0, 由基类声明).
+  // 旧生成器把 +0x00 起的基类槽位重排到基类之后 (含与基类同名的 f00a0_u32), 已删;
+  // 自有字段从 +0xa8 起, +0xa4..+0xa7 原库无已知字段.
   unsigned char _pad_00a4[4];
   unsigned int f00a8_u32;  // high
   unsigned char _pad_00ac[4];

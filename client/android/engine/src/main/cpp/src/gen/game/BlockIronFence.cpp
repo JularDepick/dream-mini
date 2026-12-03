@@ -6,8 +6,12 @@ BlockIronFence::BlockIronFence()
 {
 }
 
+// ---- ~BlockIronFence @ 006c2de4 ----
 BlockIronFence::~BlockIronFence()
 {
+  /* vptr 区(+0x0) 原库写回虚表地址, 按口径跳过. */
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int BlockIronFence::getClassName() const

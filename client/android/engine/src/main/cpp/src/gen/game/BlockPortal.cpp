@@ -6,8 +6,12 @@ BlockPortal::BlockPortal()
 {
 }
 
+// ---- ~BlockPortal @ 006d30e8
 BlockPortal::~BlockPortal()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  BasicBlockMaterial::~BasicBlockMaterial();
+  return;
 }
 
 void BlockPortal::init(int)
@@ -112,9 +116,12 @@ int * BlockPortal::getPortalOriginAndDir(World*, WCoord const&, int&, int&, int&
   return 0;
 }
 
+// ---- newObject @ 006c49f8 ----
 int * BlockPortal::newObject()
 {
-  return 0;
+  // 原库按 0xe0 字节分配后调 BasicBlockMaterial::BasicBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new BlockPortal();
 }
 
 void BlockPortal::placePortal(World*, WCoord const&, bool)

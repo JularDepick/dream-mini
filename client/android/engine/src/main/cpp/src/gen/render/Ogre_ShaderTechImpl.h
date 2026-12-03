@@ -34,7 +34,8 @@ public:
   // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
   static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
 
-  unsigned int f0004_u32;  // certain
+  // +0x04 是 BaseObject::mRefCount 的槽位, 旧生成器在此重复声明 f0004_u32,
+  // 使本类后续字段整体后移 4 字节; 已删, 自有字段从 +0x08 起.
   unsigned int f0008_u32;  // guess
   // f000c_unknown: width unknown (guess)
   unsigned char _pad_000c[24];

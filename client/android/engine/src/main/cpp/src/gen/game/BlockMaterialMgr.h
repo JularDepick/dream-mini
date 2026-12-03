@@ -18,7 +18,7 @@ public:
   void clearOnEndGame();  // 0x006c6ac8
   int * colorTexture(Ogre::TextureData*, Ogre::ColorQuad const&);  // 0x006c68d4
   int * copyTexture(Ogre::TextureData*);  // 0x006c6574
-  void createRandomRenderMaterial(char const*, char const*, GameMod*, int, unsigned int, int);  // 0x006ca37c
+  int * createRandomRenderMaterial(char const*, char const*, GameMod*, int, unsigned int, int);  // 0x006ca37c  原库返回新建材质对象
   void createRandomRenderTexture(Ogre::TextureData*, int, unsigned int, int);  // 0x006ca134
   int createRenderMaterial(char const*, GameMod*, int, BlockDrawType, int, char const*);  // 0x006c81f0
   void createRenderMaterialStages(RenderBlockMaterial**, int, GameMod*, char const*, BlockDrawType, int);  // 0x006c8328

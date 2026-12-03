@@ -26,12 +26,23 @@ void ClientItem::load(void const*, int)
 {
 }
 
-void ClientItem::enterWorld(World*)
+// ---- enterWorld @ 00d7920c
+void ClientItem::enterWorld(World *arg1)
 {
+  // 原库先进世界 (虚槽 vt[8] +0x20, 反编译体省略透传实参), 再把 +0x204 的存活计数置 10,
+  // 最后重建渲染对象.
+  ClientActor::enterWorld((uintptr_t)arg1);
+  *thAt<0x204, undefined4>(this) = 10;
+  createRenderObjs();
+  return;
 }
 
-void ClientItem::leaveWorld(bool)
+// ---- leaveWorld @ 00d79224
+void ClientItem::leaveWorld(bool arg1)
 {
+  // 原库仅把实参转交基类同名函数, 反编译体省略了透传参数.
+  ClientActor::leaveWorld(arg1);
+  return;
 }
 
 void ClientItem::tick()

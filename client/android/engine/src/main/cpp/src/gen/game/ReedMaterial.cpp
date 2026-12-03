@@ -6,8 +6,12 @@ ReedMaterial::ReedMaterial()
 {
 }
 
+// ---- ~ReedMaterial @ 006d82d8 ----
 ReedMaterial::~ReedMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ColorHerbMaterial::~ColorHerbMaterial();
+  return;
 }
 
 int ReedMaterial::getClassName() const

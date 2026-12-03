@@ -6,8 +6,11 @@ ChunkRandGen::ChunkRandGen()
 {
 }
 
-ChunkRandGen::ChunkRandGen(long long)
+// ---- ChunkRandGen @ 009d3774 ----
+ChunkRandGen::ChunkRandGen(long long arg1)
 {
+  /* 原库构造体只把整体 64 位种子交给 setSeed64. */
+  setSeed64(arg1);
 }
 
 void ChunkRandGen::_dorand48()

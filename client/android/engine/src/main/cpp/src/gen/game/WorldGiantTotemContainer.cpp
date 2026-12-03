@@ -6,8 +6,12 @@ WorldGiantTotemContainer::WorldGiantTotemContainer()
 {
 }
 
+// ---- ~WorldGiantTotemContainer @ 00dd6d58 ----
 WorldGiantTotemContainer::~WorldGiantTotemContainer()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  WorldContainer::~WorldContainer();
+  return;
 }
 
 void WorldGiantTotemContainer::enterWorld(World*)

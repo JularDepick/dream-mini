@@ -2,12 +2,19 @@
 // class: ChestPasswordMaterial
 #include "gen/game/ChestPasswordMaterial.h"
 
+// ---- ChestPasswordMaterial @ 00d9cc84 ----
 ChestPasswordMaterial::ChestPasswordMaterial()
 {
+  /* 原库体只有 ModelBlockMaterial::ModelBlockMaterial() 转调与 vptr 改写;
+     构造链由宿主编译器完成, vptr 区(+0x0) 按口径跳过. */
 }
 
+// ---- ~ChestPasswordMaterial @ 00d9c994 ----
 ChestPasswordMaterial::~ChestPasswordMaterial()
 {
+  /* vptr 区(+0x0) 原库写回虚表地址, 按口径跳过. */
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int ChestPasswordMaterial::getClassName() const

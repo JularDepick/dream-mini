@@ -6,8 +6,13 @@ BlockMutantLog::BlockMutantLog()
 {
 }
 
+// ---- ~BlockMutantLog @ 006d0bf4
 BlockMutantLog::~BlockMutantLog()
 {
+  // 原库把 LogBlockMaterial 的析构体内联进来, 直接显示祖父类 CubeBlockMaterial 的析构转调;
+  // vptr 区(+0x0) 按口径跳过, 宿主串接本类直接基类析构即等价.
+  LogBlockMaterial::~LogBlockMaterial();
+  return;
 }
 
 int BlockMutantLog::getClassName() const
@@ -25,9 +30,11 @@ void BlockMutantLog::blockTick(World*, WCoord const&)
 {
 }
 
+// ---- newObject @ 006c437c
 int * BlockMutantLog::newObject()
 {
-  return 0;
+  // 原库 operator new(0xc0) 后调 CubeBlockMaterial::CubeBlockMaterial(), 由本类构造链完成.
+  return (int *)new BlockMutantLog();
 }
 
 static_assert(sizeof(BlockMutantLog_layout32) == 12, "sizeof mismatch for BlockMutantLog");

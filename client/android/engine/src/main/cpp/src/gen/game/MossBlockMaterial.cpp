@@ -6,8 +6,12 @@ MossBlockMaterial::MossBlockMaterial()
 {
 }
 
+// ---- ~MossBlockMaterial @ 006cf38c ----
 MossBlockMaterial::~MossBlockMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  FlatPieceMaterial::~FlatPieceMaterial();
+  return;
 }
 
 int MossBlockMaterial::getClassName() const
@@ -59,9 +63,12 @@ void MossBlockMaterial::canStay(World*, WCoord const&)
 {
 }
 
+// ---- newObject @ 006c4694 ----
 int * MossBlockMaterial::newObject()
 {
-  return 0;
+  // 原库按 0xa8 字节分配后调 FlatPieceMaterial::FlatPieceMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new MossBlockMaterial();
 }
 
 static_assert(sizeof(MossBlockMaterial_layout32) == 168, "sizeof mismatch for MossBlockMaterial");

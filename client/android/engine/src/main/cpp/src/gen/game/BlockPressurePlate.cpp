@@ -6,8 +6,12 @@ BlockPressurePlate::BlockPressurePlate()
 {
 }
 
+// ---- ~BlockPressurePlate @ 006d40c0 ----
 BlockPressurePlate::~BlockPressurePlate()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 void BlockPressurePlate::init(int)
@@ -162,9 +166,12 @@ void BlockPressurePlate::getSensitiveAABB(CollideAABB& arg1, WCoord const& arg2,
   return;
 }
 
+// ---- newObject @ 006c3194 ----
 int * BlockPressurePlate::newObject()
 {
-  return 0;
+  // 原库按 0xb8 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new BlockPressurePlate();
 }
 
 static_assert(sizeof(BlockPressurePlate_layout32) == 336, "sizeof mismatch for BlockPressurePlate");

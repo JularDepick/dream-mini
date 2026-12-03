@@ -6,8 +6,12 @@ StarMushroomMaterial::StarMushroomMaterial()
 {
 }
 
+// ---- ~StarMushroomMaterial @ 006eaad8 ----
 StarMushroomMaterial::~StarMushroomMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  BasicBlockMaterial::~BasicBlockMaterial();
+  return;
 }
 
 int StarMushroomMaterial::getClassName() const
@@ -25,9 +29,12 @@ int StarMushroomMaterial::Leaf_OnTrigger(BlockMaterial*, World*, WCoord const&, 
   return (int)0;
 }
 
+// ---- newObject @ 006c4ce4 ----
 int * StarMushroomMaterial::newObject()
 {
-  return 0;
+  // 原库按 0xe0 字节分配后调 BasicBlockMaterial::BasicBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new StarMushroomMaterial();
 }
 
 static_assert(sizeof(StarMushroomMaterial_layout32) == 4, "sizeof mismatch for StarMushroomMaterial");

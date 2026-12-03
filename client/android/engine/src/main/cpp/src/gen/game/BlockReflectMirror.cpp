@@ -6,12 +6,20 @@ BlockReflectMirror::BlockReflectMirror()
 {
 }
 
+// ---- ~BlockReflectMirror @ 006d8760 ----
 BlockReflectMirror::~BlockReflectMirror()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
-void BlockReflectMirror::init(int)
+// ---- init @ 006d8a40
+void BlockReflectMirror::init(int arg1)
 {
+  // 原库仅把实参转交 ModelBlockMaterial::init, 反编译体省略了透传参数.
+  ModelBlockMaterial::init(arg1);
+  return;
 }
 
 int BlockReflectMirror::getClassName() const
@@ -19,12 +27,20 @@ int BlockReflectMirror::getClassName() const
   return (int)0;
 }
 
-void BlockReflectMirror::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+// ---- createBlockMesh @ 006d8ad8
+void BlockReflectMirror::createBlockMesh(BaseSection *arg1, WCoord const &arg2, SectionMesh *arg3)
 {
+  // 原库仅把实参转交 ModelBlockMaterial::createBlockMesh, 反编译体省略了透传参数.
+  ModelBlockMaterial::createBlockMesh(arg1, arg2, arg3);
+  return;
 }
 
-void BlockReflectMirror::createCollideData(CollisionDetect*, World*, WCoord const&)
+// ---- createCollideData @ 006d8ae0
+void BlockReflectMirror::createCollideData(CollisionDetect *arg1, World *arg2, WCoord const &arg3)
 {
+  // 原库仅把实参转交 ModelBlockMaterial::createCollideData, 反编译体省略了透传参数.
+  ModelBlockMaterial::createCollideData(arg1, arg2, arg3);
+  return;
 }
 
 // ---- hasContainer @ 006d8600
@@ -73,9 +89,12 @@ int * BlockReflectMirror::createContainer(World*, WCoord const&, int, ClientActo
   return 0;
 }
 
+// ---- newObject @ 006c3968 ----
 int * BlockReflectMirror::newObject()
 {
-  return 0;
+  // 原库按 0xa8 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new BlockReflectMirror();
 }
 
 void BlockReflectMirror::reflectLaser(World*, WCoord const&, int, ClientActorBlockLaser*)

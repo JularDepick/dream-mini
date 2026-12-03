@@ -128,8 +128,15 @@ int ImportCustomModelMgr::moveResImportCustomModelToMap(_cg_tmpl_std_basic_strin
   return (int)0;
 }
 
+// ---- onSwitchAccountSucceed @ 0076d198 ----
 void ImportCustomModelMgr::onSwitchAccountSucceed(int)
 {
+  /* 原库先清 +0x40 的字节标志, 再清空资源侧与预导入模型表, 最后重新装载资源侧数据. */
+  f0040_u8 = 0;
+  clearResImportModels();
+  clearPreImportModels();
+  loadResImportCustomModelData();
+  return;
 }
 
 void ImportCustomModelMgr::preLoadMapImportCustomModelData(long long, int)

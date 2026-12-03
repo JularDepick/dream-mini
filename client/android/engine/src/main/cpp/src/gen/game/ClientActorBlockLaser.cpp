@@ -10,8 +10,12 @@ ClientActorBlockLaser::ClientActorBlockLaser(bool, int, long long, WCoord&, int)
 {
 }
 
+// ---- ~ClientActorBlockLaser @ 00d5d634 ----
 ClientActorBlockLaser::~ClientActorBlockLaser()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ClientActorProjectile::~ClientActorProjectile();
+  return;
 }
 
 void ClientActorBlockLaser::save(flatbuffers::FlatBufferBuilder&)
@@ -40,8 +44,12 @@ void ClientActorBlockLaser::tick()
 {
 }
 
-void ClientActorBlockLaser::update(float)
+// ---- update @ 00d5ed80
+void ClientActorBlockLaser::update(float arg1)
 {
+  // 原库仅把实参转交基类同名函数, 反编译体省略了透传参数.
+  ClientActor::update(arg1);
+  return;
 }
 
 // ---- onCollideWithPlayer @ 00d5d62c

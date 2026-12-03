@@ -6,8 +6,18 @@ Graphicsdata::Graphicsdata()
 {
 }
 
+// ---- Graphicsdata @ 00e1b80c ----
 Graphicsdata::Graphicsdata(GraphicsMgr*)
 {
+  /* 原库 vptr 区(+0x0) 按口径跳过, 之后把 +0x4..+0x18 六个 32 位槽清零再走 clear();
+     形参未被读取. */
+  f0004_u32 = 0;
+  f0008_u32 = 0;
+  f000c_u32 = 0;
+  f0010_u32 = 0;
+  f0014_u32 = 0;
+  f0018_u32 = 0;
+  clear();
 }
 
 Graphicsdata::~Graphicsdata()

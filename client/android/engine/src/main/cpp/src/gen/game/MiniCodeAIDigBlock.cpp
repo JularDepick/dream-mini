@@ -10,8 +10,12 @@ MiniCodeAIDigBlock::MiniCodeAIDigBlock(MiniCodeRole*, int, int, int, WCoord&)
 {
 }
 
+// ---- ~MiniCodeAIDigBlock @ 00fd0600 ----
 MiniCodeAIDigBlock::~MiniCodeAIDigBlock()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  AIDigBlock::~AIDigBlock();
+  return;
 }
 
 undefined4 MiniCodeAIDigBlock::willRun()

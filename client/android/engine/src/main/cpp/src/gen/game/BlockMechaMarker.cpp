@@ -6,8 +6,12 @@ BlockMechaMarker::BlockMechaMarker()
 {
 }
 
+// ---- ~BlockMechaMarker @ 006cbb8c
 BlockMechaMarker::~BlockMechaMarker()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  BasicBlockMaterial::~BasicBlockMaterial();
+  return;
 }
 
 int BlockMechaMarker::getClassName() const
@@ -25,9 +29,11 @@ undefined4 BlockMechaMarker::canAttachedToMecha(int, DirectionType, int, int)
   return (undefined4)0;
 }
 
+// ---- newObject @ 006c4b2c
 int * BlockMechaMarker::newObject()
 {
-  return 0;
+  // 原库 operator new(0xe0) 后调 BasicBlockMaterial::BasicBlockMaterial(), 由本类构造链完成.
+  return (int *)new BlockMechaMarker();
 }
 
 static_assert(sizeof(BlockMechaMarker_layout32) == 4, "sizeof mismatch for BlockMechaMarker");

@@ -10,12 +10,20 @@ RepairContainer::RepairContainer(int, int)
 {
 }
 
+// ---- ~RepairContainer @ 00dde4e4 ----
 RepairContainer::~RepairContainer()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  PackContainer::~PackContainer();
+  return;
 }
 
-void RepairContainer::afterChangeGrid(int)
+// ---- afterChangeGrid @ 00dde53c
+void RepairContainer::afterChangeGrid(int arg1)
 {
+  // 原库仅把实参转交 PackContainer::afterChangeGrid, 反编译体省略了透传参数.
+  PackContainer::afterChangeGrid(arg1);
+  return;
 }
 
 // ---- canPutItem @ 00dde4e0

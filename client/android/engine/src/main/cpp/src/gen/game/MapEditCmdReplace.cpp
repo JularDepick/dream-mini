@@ -2,12 +2,19 @@
 // class: MapEditCmdReplace
 #include "gen/game/MapEditCmdReplace.h"
 
+// ---- MapEditCmdReplace @ 00df6764 ----
 MapEditCmdReplace::MapEditCmdReplace()
 {
+  /* 原库体只有 MapEditCmdBase::MapEditCmdBase() 转调与 vptr 改写;
+     构造链由宿主编译器完成, vptr 区(+0x0) 按口径跳过. */
 }
 
+// ---- ~MapEditCmdReplace @ 00df6614 ----
 MapEditCmdReplace::~MapEditCmdReplace()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  MapEditCmdBase::~MapEditCmdBase();
+  return;
 }
 
 undefined4 MapEditCmdReplace::Excute(MAP_EDIT_PARAM*, MAP_EDIT_POS*, _cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData, int)

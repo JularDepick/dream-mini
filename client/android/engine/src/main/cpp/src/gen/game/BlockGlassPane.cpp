@@ -54,9 +54,15 @@ void BlockGlassPane::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
+// ---- newObject @ 006c30b4 ----
 int * BlockGlassPane::newObject()
 {
-  return 0;
+  // 原库按 0xac 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  // 分配后原库还把 +0xa8 一个字清零.
+  BlockGlassPane *obj = new BlockGlassPane();
+  obj->f00a8_u32 = 0;
+  return (int *)obj;
 }
 
 static_assert(sizeof(BlockGlassPane_layout32) == 320, "sizeof mismatch for BlockGlassPane");

@@ -72,8 +72,12 @@ void CustomModelPackingSelectArea::setOperateMode(PACKING_CM_MODE)
 {
 }
 
+// ---- tick @ 0074cc78 ----
 void CustomModelPackingSelectArea::tick()
 {
+  /* 原库尾调区域框变化检查, 无其它动作. */
+  checkAreaBoxChange();
+  return;
 }
 
 void CustomModelPackingSelectArea::updateAreaBox(WCoord)

@@ -6,8 +6,12 @@ BlockSigns::BlockSigns()
 {
 }
 
+// ---- ~BlockSigns @ 006e22c0 ----
 BlockSigns::~BlockSigns()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 // ---- init @ 006e2600 ----

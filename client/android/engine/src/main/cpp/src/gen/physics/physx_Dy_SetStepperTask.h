@@ -23,8 +23,12 @@ public:
   virtual undefined4 getReference();  // vt[6]
   virtual void release();  // vt[7]
   virtual void runInternal();  // vt[8]
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x30];
+  // ---- fields (原库 32 位逻辑偏移; 64 位物理偏移 = 逻辑 + 4) ----
+  unsigned int f0004_u32[4];      // +0x0004..+0x0013
+  unsigned int f0014_task;        // +0x0014 任务指针槽 (release 里按 vt[5] 掉引用)
+  unsigned int f0018_u32[3];      // +0x0018..+0x0023
+  unsigned int f0024_task;        // +0x0024 任务指针槽 (release 里按 vt[5] 掉引用)
+  unsigned char _pad_0028[0x0c];  // +0x0028..+0x0033
 };
 }
 

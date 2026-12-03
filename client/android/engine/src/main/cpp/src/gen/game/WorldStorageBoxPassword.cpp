@@ -10,8 +10,12 @@ WorldStorageBoxPassword::WorldStorageBoxPassword(WCoord const&)
 {
 }
 
+// ---- ~WorldStorageBoxPassword @ 0071ea80 ----
 WorldStorageBoxPassword::~WorldStorageBoxPassword()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  WorldStorageBox::~WorldStorageBox();
+  return;
 }
 
 // ---- getUnionType @ 0071c8bc

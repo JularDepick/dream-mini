@@ -34,28 +34,12 @@ public:
   // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
   static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
 
-  unsigned int f0004_u32;  // certain
-  unsigned int f0008_u32;  // certain
-  unsigned char _pad_000c[4];
-  unsigned int f0010_u32;  // certain
-  unsigned int f0014_u32;  // certain
-  unsigned int f0018_u32;  // certain
-  unsigned int f001c_u32;  // certain
-  unsigned int f0020_u32;  // certain
-  unsigned int f0024_u32;  // certain
-  unsigned int f0028_u32;  // certain
-  unsigned char _pad_002c[8];
-  unsigned int f0034_u32;  // certain
-  unsigned int f0038_u32;  // certain
-  unsigned int f003c_u32;  // certain
-  unsigned int f0040_ptr;  // high
-  // f0044_unknown: width unknown (guess)
-  unsigned char _pad_0044[12];
-  unsigned int f0050_u32;  // certain
-  unsigned int f0054_u32;  // certain
-  unsigned int f0058_u32;  // certain
-  unsigned int f005c_u32;  // certain
-  unsigned int f0060_u32;  // certain
+  // 基类 RFontBase 到 +0x60 为止 (其末字段 f005c_u32 在 +0x5c, 由基类声明).
+  // 旧生成器把 +0x04..+0x5c 段的基类槽位重排到基类之后, 其中 f0010/f0014/f0018/f001c/
+  // f0020/f0034/f0038/f003c/f0054/f0058/f005c 与 RFontBase 同名 (遮蔽);
+  // f0004/f0008/f0040_ptr/f0050_u32 也落在基类区 (+0x40/+0x50 在 RFontBase 里仍是 _pad),
+  // 一并删除: 本类自有槽位从 +0x60 起 (原库构造在此写 vector 的 begin/end/cap).
+  unsigned int f0060_u32;  // certain (原库 +0x60: 与 +0x58/+0x5c 连成三槽, 构造写 begin/end/cap)
   unsigned int f0064_u32;  // certain
   unsigned char f0068_u8;  // guess
   unsigned char _pad_0069[3];  // tail to sizeof

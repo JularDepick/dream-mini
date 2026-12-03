@@ -6,8 +6,12 @@ TorchMaterial::TorchMaterial()
 {
 }
 
+// ---- ~TorchMaterial @ 006eebd4 ----
 TorchMaterial::~TorchMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int TorchMaterial::getClassName() const
@@ -82,9 +86,12 @@ int TorchMaterial::checkDrop(World*, WCoord const&)
   return (int)0;
 }
 
+// ---- newObject @ 006c2f28 ----
 int * TorchMaterial::newObject()
 {
-  return 0;
+  // 原库按 0xa8 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new TorchMaterial();
 }
 
 static_assert(sizeof(TorchMaterial_layout32) == 240, "sizeof mismatch for TorchMaterial");

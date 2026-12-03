@@ -11,8 +11,19 @@ ContainerActioner::ContainerActioner(WCoord const&)
 {
 }
 
+// ---- ~ContainerActioner @ 00dc8f88 ----
 ContainerActioner::~ContainerActioner()
 {
+  /* vptr 区(+0x0) 原库写回虚表地址, 按口径跳过; 之后依次释放 +0x5c 与 +0x50
+     两个指针槽指向的堆块, 最后串接基类析构. */
+  if (f005c_ptr != 0) {
+    ::operator delete((void *)(uintptr_t)f005c_ptr);
+  }
+  if (f0050_u32 != 0) {
+    ::operator delete((void *)(uintptr_t)f0050_u32);
+  }
+  WorldContainer::~WorldContainer();
+  return;
 }
 
 // ---- onAttachUI @ 00dc8f40

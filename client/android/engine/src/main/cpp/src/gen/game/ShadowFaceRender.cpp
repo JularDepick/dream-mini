@@ -11,8 +11,12 @@ ShadowFaceRender::~ShadowFaceRender()
 {
 }
 
+// ---- updateWorldCache @ 00f02840
 void ShadowFaceRender::updateWorldCache()
 {
+  // 原库尾调 Ogre::MovableObject::updateWorldCache (RenderableObject 未覆写, 实现在祖父类).
+  Ogre::MovableObject::updateWorldCache();
+  return;
 }
 
 void ShadowFaceRender::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)

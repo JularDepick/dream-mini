@@ -219,8 +219,16 @@ int FullyCustomModelMgr::moveResFullyCustomModelToMap(_cg_tmpl_std_basic_string_
   return (int)0;
 }
 
+// ---- onSwitchAccountSucceed @ 0075f4fc ----
 void FullyCustomModelMgr::onSwitchAccountSucceed(int)
 {
+  /* 原库先清 +0xbc 的字节标志, 再清空资源侧模型表并重新装载资源与装备侧模型
+     (装备侧的第二实参为 false). */
+  f00bc_u8 = 0;
+  clearResFullyModels();
+  loadResFullyCustomModel();
+  loadEquipFullyCustomModel(false);
+  return;
 }
 
 void FullyCustomModelMgr::openEditUI2Client(ContainerFullyCustomModel*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool, int, int)

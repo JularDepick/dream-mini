@@ -6,8 +6,12 @@ MapEditCmdFill::MapEditCmdFill()
 {
 }
 
+// ---- ~MapEditCmdFill @ 00df55d8 ----
 MapEditCmdFill::~MapEditCmdFill()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  MapEditCmdBase::~MapEditCmdBase();
+  return;
 }
 
 undefined4 MapEditCmdFill::Excute(MAP_EDIT_PARAM*, MAP_EDIT_POS*, _cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData, int)

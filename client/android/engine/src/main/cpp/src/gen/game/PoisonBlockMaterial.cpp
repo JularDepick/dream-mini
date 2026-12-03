@@ -6,8 +6,12 @@ PoisonBlockMaterial::PoisonBlockMaterial()
 {
 }
 
+// ---- ~PoisonBlockMaterial @ 006d2b7c ----
 PoisonBlockMaterial::~PoisonBlockMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  BlockMaterial::~BlockMaterial();
+  return;
 }
 
 int PoisonBlockMaterial::getClassName() const

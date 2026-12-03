@@ -68,7 +68,7 @@ undefined4 * Ogre::OGLCompiledShader::loadShaderProgram(char const*, int)
   return 0;
 }
 
-static_assert(sizeof(Ogre::Ogre_OGLCompiledShader_layout32) == 40, "sizeof mismatch for Ogre::OGLCompiledShader");
+static_assert(sizeof(Ogre::Ogre_OGLCompiledShader_layout32) == 44, "sizeof mismatch for Ogre::OGLCompiledShader");
 static_assert(offsetof(Ogre::Ogre_OGLCompiledShader_layout32, f0008_u32) == 8, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_OGLCompiledShader_layout32, f000c_ptr) == 12, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_OGLCompiledShader_layout32, f0010_ptr) == 16, "offset mismatch");
@@ -77,3 +77,4 @@ static_assert(offsetof(Ogre::Ogre_OGLCompiledShader_layout32, f0018_u32) == 24, 
 static_assert(offsetof(Ogre::Ogre_OGLCompiledShader_layout32, f001c_u32) == 28, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_OGLCompiledShader_layout32, f0020_u32) == 32, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_OGLCompiledShader_layout32, f0024_u32) == 36, "offset mismatch");
+static_assert(offsetof(Ogre::Ogre_OGLCompiledShader_layout32, f0028_u32) == 40, "offset mismatch");

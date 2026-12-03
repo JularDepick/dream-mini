@@ -2,8 +2,13 @@
 // class: BlockSelectMobSpawner
 #include "gen/game/BlockSelectMobSpawner.h"
 
+// ---- BlockSelectMobSpawner @ 006dfd1c ----
 BlockSelectMobSpawner::BlockSelectMobSpawner()
 {
+  // 原库 ModelBlockMaterial::ModelBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 之后把 f00ac_u32 / f00a8_u32 两个字清零.
+  f00ac_u32 = 0;
+  f00a8_u32 = 0;
 }
 
 BlockSelectMobSpawner::~BlockSelectMobSpawner()

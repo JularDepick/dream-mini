@@ -34,22 +34,12 @@ public:
   // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
   static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");
 
-  unsigned int f0004_u32;  // high
-  unsigned int f0008_u32;  // guess
-  unsigned int f000c_ptr;  // high
-  unsigned int f0010_u32;  // high
-  unsigned int f0014_u32;  // high
-  unsigned int f0018_u32;  // guess
-  unsigned int f001c_u32;  // guess
-  // f0020_unknown: width unknown (guess)
-  unsigned char _pad_0020[20];
-  unsigned int f0034_u32;  // high
-  unsigned int f0038_u32;  // high
-  unsigned int f003c_ptr;  // high
-  unsigned char _pad_0040[24];
-  unsigned int f0058_u32;  // guess
-  unsigned char _pad_005c[8];
-  unsigned int f0064_u32;  // guess
+  // 基类 RFontBase 到 +0x60 为止 (其末字段 f005c_u32 在 +0x5c, 由基类声明).
+  // 旧生成器把 +0x04..+0x5c 段的基类槽位重排到基类之后, 其中 f0010/f0014/f0018/f001c/
+  // f0034/f0038/f0058 与 RFontBase 同名 (遮蔽), f0004/f0008/f000c/f003c 落在更上游的
+  // 基类区; 已全部删除, 自有槽位从 +0x64 起, +0x60..+0x63 无已知字段.
+  unsigned char _pad_0060[4];
+  unsigned int f0064_u32;  // guess (原库 +0x64 为次基类 IFontGlyphMap 的虚表槽, 本类不建模该基类)
   unsigned int f0068_u32;  // high
   unsigned int f006c_u32;  // high
   unsigned int f0070_ptr;  // high

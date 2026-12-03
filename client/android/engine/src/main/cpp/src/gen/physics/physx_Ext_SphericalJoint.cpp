@@ -3,6 +3,7 @@
 #include "gen/physics/physx_Ext_SphericalJoint.h"
 
 #include "gen/physics/physx_ptr_slot.h"
+#include "gen/physics/physx_PxSerializationContext.h"
 #include "gen/th_abi.h"
 
 physx::Ext::SphericalJoint::SphericalJoint()
@@ -209,9 +210,17 @@ void physx::Ext::SphericalJoint::Joint_vt48()
 }
 
 // ---- exportExtraData @ 0x01436284 ----
-// 跳过: 原库对 PxSerializationContext 有 3 次未定名虚调用 (vtable +0xc/+8/+0x10, 含 jumptable 告警), 按规则不落地.
-void physx::Ext::SphericalJoint::exportExtraData(physx::PxSerializationContext&)
+// 原库: +0x50 的 JointData 非空时先按 16 字节对齐, 再整段写出 (本类 0x80 字节);
+// 随后把 +0x10 的名字槽交给 writeName.
+void physx::Ext::SphericalJoint::exportExtraData(physx::PxSerializationContext& context)
 {
+  void* const data = physx_rt::ptrSlotGet(mData);
+  if (data != nullptr)
+  {
+    context.alignData(0x10u);
+    context.writeData(data, 0x80u);
+  }
+  context.writeName(static_cast<char const*>(physx_rt::ptrSlotGet(mName)));
 }
 
 undefined4 physx::Ext::SphericalJoint::getPrep()

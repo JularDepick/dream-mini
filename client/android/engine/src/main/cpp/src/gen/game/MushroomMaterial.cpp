@@ -6,8 +6,12 @@ MushroomMaterial::MushroomMaterial()
 {
 }
 
+// ---- ~MushroomMaterial @ 006cf750 ----
 MushroomMaterial::~MushroomMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ColorHerbMaterial::~ColorHerbMaterial();
+  return;
 }
 
 int MushroomMaterial::getClassName() const
@@ -40,9 +44,12 @@ bool MushroomMaterial::canThisPlantGrowOnThisBlockID(int)
   return (bool)0;
 }
 
+// ---- newObject @ 006c4198 ----
 int * MushroomMaterial::newObject()
 {
-  return 0;
+  // 原库按 0xb4 字节分配后调 ColorHerbMaterial::ColorHerbMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new MushroomMaterial();
 }
 
 static_assert(sizeof(MushroomMaterial_layout32) == 308, "sizeof mismatch for MushroomMaterial");

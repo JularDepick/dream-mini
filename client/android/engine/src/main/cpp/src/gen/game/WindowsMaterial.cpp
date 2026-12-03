@@ -6,8 +6,12 @@ WindowsMaterial::WindowsMaterial()
 {
 }
 
+// ---- ~WindowsMaterial @ 006f401c ----
 WindowsMaterial::~WindowsMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  ModelBlockMaterial::~ModelBlockMaterial();
+  return;
 }
 
 int WindowsMaterial::getClassName() const
@@ -95,9 +99,12 @@ uint WindowsMaterial::ParseWindowDataInVehicle(VehicleWorld*, WCoord const&, boo
   return (uint)0;
 }
 
+// ---- newObject @ 006c37b0 ----
 int * WindowsMaterial::newObject()
 {
-  return 0;
+  // 原库按 0xa8 字节分配后调 ModelBlockMaterial::ModelBlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new WindowsMaterial();
 }
 
 void WindowsMaterial::onPoweredBlockChange(World*, WCoord const&, bool)

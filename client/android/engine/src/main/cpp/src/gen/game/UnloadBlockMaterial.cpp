@@ -6,8 +6,12 @@ UnloadBlockMaterial::UnloadBlockMaterial()
 {
 }
 
+// ---- ~UnloadBlockMaterial @ 006c0b7c ----
 UnloadBlockMaterial::~UnloadBlockMaterial()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  BlockMaterial::~BlockMaterial();
+  return;
 }
 
 void UnloadBlockMaterial::init(int)
@@ -36,9 +40,12 @@ undefined4 UnloadBlockMaterial::coverNeighbor(int, SolidBlockMaterial*, int, Dir
   return (undefined4)0;
 }
 
+// ---- newObject @ 006c50a8 ----
 int * UnloadBlockMaterial::newObject()
 {
-  return 0;
+  // 原库按 0xa4 字节分配后调 BlockMaterial::BlockMaterial() 并写回 vptr;
+  // 分配尺寸交给本类 new 表达式, 跟随宿主 sizeof 而不是原库立即数.
+  return (int *)new UnloadBlockMaterial();
 }
 
 static_assert(sizeof(UnloadBlockMaterial_layout32) == 16, "sizeof mismatch for UnloadBlockMaterial");

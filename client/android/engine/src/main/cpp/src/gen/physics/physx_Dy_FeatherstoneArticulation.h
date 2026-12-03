@@ -151,8 +151,12 @@ public:
   void updateBodiesTGS(physx::Dy::ArticulationSolverDesc const&, float);  // 0x012367a4
   void updateJointProperties(float const*, physx::Cm::SpatialVectorF const*, float*, float*);  // 0x01232b08
   void updateRootBody(physx::Cm::SpatialVectorF const&, physx::PxTransform const&, physx::Dy::ArticulationData&, float);  // 0x01235fe0
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x2b0];
+  // ---- fields (原库 32 位逻辑偏移; 64 位物理偏移 = 逻辑 + 4) ----
+  unsigned char _pad_0004[0x1b8];   // +0x0004..+0x01bb
+  unsigned int f01bc_links;         // +0x01bc link 记录基址 (32 字节/项) 的 4 字节指针槽
+  unsigned char _pad_01c0[0x28];    // +0x01c0..+0x01e7
+  unsigned char f01e8_flag;         // +0x01e8 initializeCommonData 末尾清零的 1 字节标志
+  unsigned char _pad_01e9[0xcb];    // +0x01e9..+0x02b3
 };
 }
 

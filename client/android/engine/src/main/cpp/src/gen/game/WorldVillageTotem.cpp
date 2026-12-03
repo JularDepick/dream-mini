@@ -10,8 +10,12 @@ WorldVillageTotem::WorldVillageTotem(WCoord const&)
 {
 }
 
+// ---- ~WorldVillageTotem @ 0071eaf8 ----
 WorldVillageTotem::~WorldVillageTotem()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  WorldContainer::~WorldContainer();
+  return;
 }
 
 void WorldVillageTotem::enterWorld(World*)

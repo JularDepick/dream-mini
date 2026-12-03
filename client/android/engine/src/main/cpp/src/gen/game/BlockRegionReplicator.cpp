@@ -2,8 +2,13 @@
 // class: BlockRegionReplicator
 #include "gen/game/BlockRegionReplicator.h"
 
+// ---- BlockRegionReplicator @ 006d8b74 ----
 BlockRegionReplicator::BlockRegionReplicator()
 {
+  // 原库 BasicBlockMaterial::BasicBlockMaterial() 由构造链完成, vptr 区(+0x0) 按口径跳过,
+  // 之后把 f00e0_u32 / f00e4_u32 两个字清零.
+  f00e0_u32 = 0;
+  f00e4_u32 = 0;
 }
 
 BlockRegionReplicator::~BlockRegionReplicator()

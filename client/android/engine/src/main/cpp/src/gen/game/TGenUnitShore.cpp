@@ -6,8 +6,12 @@ TGenUnitShore::TGenUnitShore()
 {
 }
 
+// ---- ~TGenUnitShore @ 00e144fc ----
 TGenUnitShore::~TGenUnitShore()
 {
+  // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
+  TerrIDGenUnit::~TerrIDGenUnit();
+  return;
 }
 
 void TGenUnitShore::genTerrainIDs(_cg_tmpl_std_vector_int_std_allocator_int, int, int, int, int)

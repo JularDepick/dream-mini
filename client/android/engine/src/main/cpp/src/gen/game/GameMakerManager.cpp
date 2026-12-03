@@ -2,6 +2,7 @@
 // class: GameMakerManager
 #include "gen/game/GameMakerManager.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/render/Ogre_ScriptVM.h"
 
 GameMakerManager::GameMakerManager()
 {
@@ -63,8 +64,17 @@ void GameMakerManager::appendSpawnPoint(int, WCoord const&)
 {
 }
 
+// ---- applyEventScripts @ 0079bb24 ----
 void GameMakerManager::applyEventScripts()
 {
+  /* 原库先清事件脚本表; 若 +0x54 槽指向的 rep 头(基址 -0xc)非空, 则取全局
+     game 侧 ScriptVM 装载该槽里的脚本串. 原库该访问器不带 this. */
+  clearWESFuncs();
+  if ((*(int32_t *)((char *)((uintptr_t)f0054_u32 - 0xc))) != 0) {
+    Ogre::ScriptVM *vm = reinterpret_cast<Ogre::ScriptVM *>((void *)0)->game();
+    vm->loadString((char const *)(uintptr_t)f0054_u32);
+  }
+  return;
 }
 
 undefined4 GameMakerManager::callEventScript(WEVENT_SCRIPT_TYPE, void*, void*, void*, void*, void*)
