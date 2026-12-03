@@ -18,8 +18,12 @@ void MiniCodeSpecialItemDealer::dealWithSpecialItemAfterPlace(int, WCoord&)
   return;
 }
 
-void MiniCodeSpecialItemDealer::dealWithSpecialItemBeforePlace(int, WCoord&)
+// ---- dealWithSpecialItemBeforePlace @ 0x00FCDEC8 ----
+void MiniCodeSpecialItemDealer::dealWithSpecialItemBeforePlace(int a1, WCoord& a2)
 {
+  if (!(((a1 + 0xFFFFFD2B) & ~4))) {
+    *(uint8_t *)(uintptr_t)this = 1;
+  }
 }
 
 bool MiniCodeSpecialItemDealer::isForbbidenByEdu(int)

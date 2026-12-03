@@ -14,14 +14,16 @@ void BlockSThruster::init(int)
 {
 }
 
+// ---- getClassName @ 0x006dce00
 int BlockSThruster::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockSThruster";
 }
 
+// ---- getGeomName @ 0x006dce0c
 int BlockSThruster::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"Spacecraft_thruster";
 }
 
 void BlockSThruster::onNotify(World*, WCoord const&, int)

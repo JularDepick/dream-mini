@@ -7,10 +7,6 @@ Ogre::RenderLines::RenderLines()
 {
 }
 
-Ogre::RenderLines::RenderLines(bool)
-{
-}
-
 Ogre::RenderLines::~RenderLines()
 {
 }
@@ -166,3 +162,7 @@ static_assert(offsetof(Ogre::Ogre_RenderLines_layout32, f0128_u32) == 296, "offs
 static_assert(offsetof(Ogre::Ogre_RenderLines_layout32, f0144_u8) == 324, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_RenderLines_layout32, f0148_u32) == 328, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_RenderLines_layout32, f014c_u32) == 332, "offset mismatch");
+
+Ogre::RenderLines::RenderLines(bool)
+{
+}

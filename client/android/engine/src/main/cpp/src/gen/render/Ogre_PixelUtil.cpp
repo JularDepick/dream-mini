@@ -13,11 +13,6 @@ void Ogre::PixelUtil::bulkPixelConversion(Ogre::PixelBox const&, Ogre::PixelBox 
 {
 }
 
-void Ogre::PixelUtil::bulkPixelConversion(void*, Ogre::PixelFormat, void*, Ogre::PixelFormat, unsigned int)
-
-{
-}
-
 // ---- getBNFExpressionOfPixelFormats @ 0x00e7ba90
 int * Ogre::PixelUtil::getBNFExpressionOfPixelFormats(bool)
 
@@ -158,16 +153,6 @@ void Ogre::PixelUtil::packColour(Ogre::ColourValue const& colour, Ogre::PixelFor
   packColour(colour.mR, colour.mG, colour.mB, colour.mA, format, dest);
 }
 
-void Ogre::PixelUtil::packColour(float, float, float, float, Ogre::PixelFormat, void*)
-
-{
-}
-
-void Ogre::PixelUtil::packColour(unsigned char, unsigned char, unsigned char, unsigned char, Ogre::PixelFormat, void*)
-
-{
-}
-
 // ---- unpackColour#0 @ 00e79190
 // ---- unpackColour @ 0x00e79190
 void Ogre::PixelUtil::unpackColour(Ogre::ColourValue* colour, Ogre::PixelFormat format, void const* src)
@@ -185,5 +170,9 @@ void Ogre::PixelUtil::unpackColour(float*, float*, float*, float*, Ogre::PixelFo
 
 void Ogre::PixelUtil::unpackColour(unsigned char*, unsigned char*, unsigned char*, unsigned char*, Ogre::PixelFormat, void const*)
 
+{
+}
+
+void Ogre::PixelUtil::packColour(float, float, float, float, Ogre::PixelFormat, void*)
 {
 }

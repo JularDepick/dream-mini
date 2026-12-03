@@ -13,9 +13,10 @@ BTNTaskFollow::~BTNTaskFollow()
 {
 }
 
+// ---- GetType @ 0x00fc0dc8
 int BTNTaskFollow::GetType() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BTNTaskFollow";
 }
 
 undefined4 BTNTaskFollow::SetParam(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, BTLuaData const&)

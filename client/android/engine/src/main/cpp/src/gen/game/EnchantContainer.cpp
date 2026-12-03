@@ -9,10 +9,6 @@ EnchantContainer::EnchantContainer()
   // 反编译体没有其它字段初始化.
 }
 
-EnchantContainer::EnchantContainer(int, int)
-{
-}
-
 // ---- ~EnchantContainer @ 00dd5a00 ----
 EnchantContainer::~EnchantContainer()
 {

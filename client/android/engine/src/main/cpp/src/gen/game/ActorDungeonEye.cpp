@@ -17,8 +17,56 @@ void ActorDungeonEye::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ActorDungeonEye::load(void const*, int)
+// ---- load @ 0x00ceda9c ----
+void ActorDungeonEye::load(uintptr_t p1, int n2)
 {
+  intptr_t param_1 = (intptr_t)this;
+  int *param_2 = (int *)(intptr_t)p1;
+  uint *puVar1;
+  intptr_t iVar3;
+  undefined4 uVar4;
+  uint uVar5;
+  undefined4 uVar6;
+  uint *puVar7;
+  undefined4 *puVar8;
+  bool bVar9;
+
+  puVar7 = (uint *)((intptr_t)param_2 - *param_2);
+  uVar5 = (uint)(uint16_t)*puVar7;
+  iVar3 = 0;
+  if (4 < uVar5) {
+    puVar1 = puVar7 + 1;
+    puVar7 = (uint *)((intptr_t)param_2 + (uint)(uint16_t)*puVar1);
+    uVar5 = 0;
+    if ((uint16_t)*puVar1 != 0) {
+      uVar5 = *puVar7;
+      iVar3 = (intptr_t)puVar7 + uVar5;
+    }
+  }
+  ClientActor::loadActorCommon((uintptr_t)iVar3);
+  bVar9 = false;
+  if ((10 < *(uint16_t *)((intptr_t)param_2 - *param_2)) && (uVar5 = (uint)((uint16_t *)((intptr_t)param_2 - *param_2))[5], uVar5 != 0)) {
+    bVar9 = *(char *)((intptr_t)param_2 + uVar5) != '\0';
+  }
+  *(bool *)(param_1 + 0x1cc) = bVar9;
+  if ((8 < *(uint16_t *)((intptr_t)param_2 - *param_2)) && (uVar5 = (uint)((uint16_t *)((intptr_t)param_2 - *param_2))[4],
+      puVar8 = (undefined4 *)((intptr_t)param_2 + uVar5), uVar5 != 0)) {
+    uVar4 = puVar8[1];
+    uVar6 = puVar8[2];
+    *(undefined4 *)(param_1 + 0x1c0) = *puVar8;
+    *(undefined4 *)(param_1 + 0x1c4) = uVar4;
+    *(undefined4 *)(param_1 + 0x1c8) = uVar6;
+    if ((6 < *(uint16_t *)((intptr_t)param_2 - *param_2)) && (uVar5 = (uint)((uint16_t *)((intptr_t)param_2 - *param_2))[3],
+        puVar8 = (undefined4 *)((intptr_t)param_2 + uVar5), uVar5 != 0)) {
+      uVar4 = puVar8[1];
+      uVar6 = puVar8[2];
+      *(undefined4 *)(param_1 + 0x1d0) = *puVar8;
+      *(undefined4 *)(param_1 + 0x1d4) = uVar4;
+      *(undefined4 *)(param_1 + 0x1d8) = uVar6;
+      return;
+    }
+  }
+  __builtin_trap();
 }
 
 void ActorDungeonEye::tick()

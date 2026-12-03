@@ -12,11 +12,6 @@ Ogre::SoundNode::SoundNode()
 {
 }
 
-Ogre::SoundNode::SoundNode(Ogre::SoundData*, bool)
-
-{
-}
-
 Ogre::SoundNode::SoundNode(char const*, Ogre::SoundCreateInfo3D const&)
 
 {

@@ -11,13 +11,15 @@ physx::Dy::PxsSolverConstraintPostProcessTask::~PxsSolverConstraintPostProcessTa
 {
 }
 
+// ---- run @ 0125136c ----
 void physx::Dy::PxsSolverConstraintPostProcessTask::run()
 {
+  return;
 }
 
-int physx::Dy::PxsSolverConstraintPostProcessTask::getName()
+const char* physx::Dy::PxsSolverConstraintPostProcessTask::getName() const
 {
-  return (int)0;
+  return "PxsDynamics.solverConstraintPostProcess";
 }
 
 void physx::Dy::PxsSolverConstraintPostProcessTask::addReference()

@@ -5,7 +5,3 @@
 google::protobuf::strings::internal::SubstituteArg::SubstituteArg()
 {
 }
-
-google::protobuf::strings::internal::SubstituteArg::SubstituteArg(int)
-{
-}

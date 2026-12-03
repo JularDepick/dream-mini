@@ -21,9 +21,10 @@ void BlockScreen::init(int)
 {
 }
 
+// ---- getClassName @ 0x006de6d0
 int BlockScreen::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockScreen";
 }
 
 // ---- getGeomName @ 006de6ec

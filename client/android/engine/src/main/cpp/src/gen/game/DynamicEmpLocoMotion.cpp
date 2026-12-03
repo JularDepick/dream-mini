@@ -9,10 +9,6 @@ DynamicEmpLocoMotion::DynamicEmpLocoMotion()
   // 反编译体没有其它字段初始化.
 }
 
-DynamicEmpLocoMotion::DynamicEmpLocoMotion(VehicleDynamic*)
-{
-}
-
 // ---- ~DynamicEmpLocoMotion @ 00e42764 ----
 DynamicEmpLocoMotion::~DynamicEmpLocoMotion()
 {
@@ -43,3 +39,7 @@ static_assert(offsetof(DynamicEmpLocoMotion_layout32, f0018_u32) == 24, "offset 
 static_assert(offsetof(DynamicEmpLocoMotion_layout32, f002c_u32) == 44, "offset mismatch");
 static_assert(offsetof(DynamicEmpLocoMotion_layout32, f0030_u32) == 48, "offset mismatch");
 static_assert(offsetof(DynamicEmpLocoMotion_layout32, f0034_u32) == 52, "offset mismatch");
+
+DynamicEmpLocoMotion::DynamicEmpLocoMotion(VehicleDynamic*)
+{
+}

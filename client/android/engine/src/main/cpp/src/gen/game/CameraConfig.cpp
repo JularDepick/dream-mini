@@ -11,8 +11,10 @@ CameraConfig::CameraConfig(CameraConfig const&)
 {
 }
 
+// ---- ~CameraConfig @ 0x0079dfcc ----
 CameraConfig::~CameraConfig()
 {
+  return;
 }
 
 void CameraConfig::GetDefaultValue(unsigned char, CameraConfig&)

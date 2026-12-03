@@ -2,6 +2,12 @@
 // 依据: temp/trials/decompile-all/out/physx__Bp__BroadPhaseMBP.c (0x01314b98..0x0131781c).
 #include "gen/physics/physx_Bp_BroadPhaseMBP.h"
 #include "gen/physics/physx_ptr_slot.h"
+#include "gen/th_abi.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 namespace {
 // PxBroadPhaseCaps 在 gen/types.h 只有前置声明; 按原库写点取视图.
@@ -162,7 +168,8 @@ int physx::Bp::BroadPhaseMBP::postUpdate()
   return (int)0;
 }
 
-void physx::Bp::BroadPhaseMBP::removeObjects(physx::Bp::BroadPhaseUpdateData const&)
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void physx::Bp::BroadPhaseMBP::removeObjects(physx::Bp::BroadPhaseUpdateData const& p1)
 {
 }
 

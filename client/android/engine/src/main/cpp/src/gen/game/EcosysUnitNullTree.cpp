@@ -6,8 +6,10 @@ EcosysUnitNullTree::EcosysUnitNullTree()
 {
 }
 
+// ---- ~EcosysUnitNullTree @ 0x00e0fdac ----
 EcosysUnitNullTree::~EcosysUnitNullTree()
 {
+  return;
 }
 
 // ---- addToWorld @ 00e0fda8

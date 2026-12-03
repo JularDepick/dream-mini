@@ -6,10 +6,6 @@ cv::GlFont::GlFont()
 {
 }
 
-cv::GlFont::GlFont(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, _cg_ns_cv_GlFont_Weight, _cg_ns_cv_GlFont_Style)
-{
-}
-
 void cv::GlFont::draw(char const*, int)
 {
 }

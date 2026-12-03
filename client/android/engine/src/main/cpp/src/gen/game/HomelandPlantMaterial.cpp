@@ -22,9 +22,10 @@ void HomelandPlantMaterial::init(int)
 {
 }
 
+// ---- getClassName @ 0x00dbdb7c
 int HomelandPlantMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"HomelandPlantMaterial";
 }
 
 int HomelandPlantMaterial::getGeomName()

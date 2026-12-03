@@ -6,10 +6,6 @@ EcosysMgrPlanet::EcosysMgrPlanet()
 {
 }
 
-EcosysMgrPlanet::EcosysMgrPlanet(unsigned long long, TERRAIN_TYPE)
-{
-}
-
 EcosysMgrPlanet::~EcosysMgrPlanet()
 {
 }

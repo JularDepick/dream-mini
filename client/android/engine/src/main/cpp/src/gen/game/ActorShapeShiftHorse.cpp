@@ -25,7 +25,7 @@ void ActorShapeShiftHorse::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ActorShapeShiftHorse::load(void const*, int)
+void ActorShapeShiftHorse::load(uintptr_t p1, int n2)
 {
 }
 
@@ -142,8 +142,11 @@ void ActorShapeShiftHorse::missileAttack()
 {
 }
 
+// ---- playAttackSound @ 0x00d152a4 ----
 void ActorShapeShiftHorse::playAttackSound()
 {
+  *thAt<0x42C, uint32_t>(this) = 0x3E4CCCCD;
+  return;
 }
 
 void ActorShapeShiftHorse::roarSlowBuff()

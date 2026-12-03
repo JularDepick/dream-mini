@@ -11,13 +11,15 @@ physx::Dy::KinematicCopyTask::~KinematicCopyTask()
 {
 }
 
+// ---- run @ 01251348 ----
 void physx::Dy::KinematicCopyTask::run()
 {
+  return;
 }
 
-int physx::Dy::KinematicCopyTask::getName()
+const char* physx::Dy::KinematicCopyTask::getName() const
 {
-  return (int)0;
+  return "KinematicCopyTask";
 }
 
 void physx::Dy::KinematicCopyTask::addReference()

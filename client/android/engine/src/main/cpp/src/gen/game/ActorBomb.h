@@ -15,7 +15,7 @@ public:
   ActorBomb(WCoord const&, ClientActor*, int, BOMB_TYPE, int, int);
   // ---- virtual functions, in vtable slot order ----
   virtual void save(flatbuffers::FlatBufferBuilder&);  // vt[0]
-  virtual void load(void const*, int);  // vt[2] aligned-to-base:ClientActor
+  virtual void load(uintptr_t p1, int p2);  // vt[2] aligned-to-base:ClientActor
   virtual void tick();  // vt[10]
   virtual void update(float);  // vt[11]
   virtual undefined4 needWalkEffects();  // vt[19]

@@ -22,9 +22,10 @@ int * CustomView::CreateClone()
   return 0;
 }
 
+// ---- GetTypeName @ 0x00f06d2c
 int CustomView::GetTypeName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"CustomView";
 }
 
 // ---- onShowOrHide @ 00f06db8 ----

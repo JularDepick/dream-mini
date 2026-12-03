@@ -25,14 +25,16 @@ void BlockJointSpherical::init(int arg1)
   return;
 }
 
+// ---- getClassName @ 0x00dc38d0
 int BlockJointSpherical::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockJointSpherical";
 }
 
+// ---- getGeomName @ 0x00dc38dc
 int BlockJointSpherical::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"spherical";
 }
 
 void BlockJointSpherical::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
@@ -127,8 +129,11 @@ void BlockJointSpherical::onTriggerVehicleWorld(VehicleWorld*, WCoord const&, Di
 {
 }
 
-void BlockJointSpherical::onTriggerWorld(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
+// ---- onTriggerWorld @ 0x00dc3c8c
+void BlockJointSpherical::onTriggerWorld(World* a1, WCoord const& a2, DirectionType a3, ClientPlayer* a4, Ogre::Vector3 const& a5)
 {
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + 0x8))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
+  return;
 }
 
 static_assert(sizeof(BlockJointSpherical_layout32) == 168, "sizeof mismatch for BlockJointSpherical");

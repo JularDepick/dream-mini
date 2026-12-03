@@ -6,6 +6,12 @@
 #include "gen/physics/physx_ptr_slot.h"
 
 #include <stddef.h>
+#include "gen/th_abi.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 physx::Bp::BroadPhaseABP::BroadPhaseABP()
 {
@@ -140,7 +146,8 @@ undefined4 physx::Bp::BroadPhaseABP::postUpdate()
   return (undefined4)0;
 }
 
-void physx::Bp::BroadPhaseABP::removeObjects(physx::Bp::BroadPhaseUpdateData const&)
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void physx::Bp::BroadPhaseABP::removeObjects(physx::Bp::BroadPhaseUpdateData const& p1)
 {
 }
 
@@ -159,7 +166,8 @@ int physx::Bp::BroadPhaseABP::update()
   return (int)0;
 }
 
-void physx::Bp::BroadPhaseABP::updateObjects(physx::Bp::BroadPhaseUpdateData const&)
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void physx::Bp::BroadPhaseABP::updateObjects(physx::Bp::BroadPhaseUpdateData const& p1)
 {
 }
 

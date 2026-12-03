@@ -34,10 +34,6 @@ void Ogre::VehicleController::processRawInputs(float, bool, physx::PxVehicleDriv
 {
 }
 
-void Ogre::VehicleController::processRawInputs(float, bool, physx::PxVehicleDriveTankRawInputData&)
-{
-}
-
 void Ogre::VehicleController::restart()
 {
 }

@@ -96,8 +96,16 @@ undefined4 ContainerImportModel::getItemAndAttrib(_cg_tmpl_google_protobuf_Repea
   return 0;
 }
 
+// ---- updateTick @ 0x00dd9740
 void ContainerImportModel::updateTick()
 {
+  if (*thAt<0x5C, uint8_t>(this)) {
+    if (*thAt<0x20, uint32_t>(this)) {
+      uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x20, uint32_t>(this))) + 0xA4))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x20, uint32_t>(this))));
+      uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)) + 0xC))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)));
+    }
+  }
+  return;
 }
 
 void ContainerImportModel::updateDisplay(float)

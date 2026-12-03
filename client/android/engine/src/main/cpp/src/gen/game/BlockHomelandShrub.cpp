@@ -14,9 +14,10 @@ void BlockHomelandShrub::init(int)
 {
 }
 
+// ---- getClassName @ 0x00dbf328
 int BlockHomelandShrub::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockHomelandShrub";
 }
 
 // ---- getGeomName @ 00dbf33c

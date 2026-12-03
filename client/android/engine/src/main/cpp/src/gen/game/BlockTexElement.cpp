@@ -6,10 +6,6 @@ BlockTexElement::BlockTexElement()
 {
 }
 
-BlockTexElement::BlockTexElement(Ogre::TextureData*)
-{
-}
-
 BlockTexElement::~BlockTexElement()
 {
 }

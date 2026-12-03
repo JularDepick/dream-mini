@@ -6,8 +6,10 @@ ClientNoviceGuide::ClientNoviceGuide()
 {
 }
 
+// ---- ~ClientNoviceGuide @ 0x00a3355c ----
 ClientNoviceGuide::~ClientNoviceGuide()
 {
+  return;
 }
 
 undefined4 ClientNoviceGuide::getCurGuideLevel()
@@ -21,8 +23,10 @@ undefined4 ClientNoviceGuide::getCurGuideStep()
   return (*(unsigned int *)((char *)(const void *)this + 0x4));
 }
 
-void ClientNoviceGuide::setCurGuideLevel(int)
+// ---- setCurGuideLevel @ 0x00a33564 ----
+void ClientNoviceGuide::setCurGuideLevel(int a1)
 {
+  *(uint32_t *)((uintptr_t)this + 0x0) = a1;
 }
 
 // ---- setCurGuideStep @ 00a3356c

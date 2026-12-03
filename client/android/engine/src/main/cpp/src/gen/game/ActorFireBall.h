@@ -15,7 +15,7 @@ public:
   ActorFireBall(ActorLiving*, Ogre::Vector3 const&);
   // ---- virtual functions, in vtable slot order ----
   virtual void save(flatbuffers::FlatBufferBuilder&) = 0;  // vt[0] descendant own=__cxa_pure_virtual
-  virtual void load(void const*, int) = 0;  // vt[2] descendant aligned-to-base:ClientActor own=__cxa_pure_virtual
+  virtual void load(uintptr_t p1, int p2) = 0;  // vt[2] descendant aligned-to-base:ClientActor own=__cxa_pure_virtual
   virtual void tick();  // vt[10]
   virtual void update(float);  // vt[11]
   virtual void onCull(Ogre::CullResult*, Ogre::CullFrustum*);  // vt[31]

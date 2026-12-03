@@ -13,8 +13,10 @@ ozcollide::Polygon::Polygon()
 }
 
 // ---- ~Polygon @ 0x01191e44
+// ---- ~Polygon @ 01191e44 ----
 ozcollide::Polygon::~Polygon()
 {
+  return;
 }
 
 // ---- setNbIndices @ 0x01191e48

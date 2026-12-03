@@ -9,10 +9,6 @@ AIProjectileAttack::AIProjectileAttack()
 {
 }
 
-AIProjectileAttack::AIProjectileAttack(ClientMob*, float, int, int, float, int, float, int, int)
-{
-}
-
 // ---- ~AIProjectileAttack @ 0x006b8724
 AIProjectileAttack::~AIProjectileAttack()
 {

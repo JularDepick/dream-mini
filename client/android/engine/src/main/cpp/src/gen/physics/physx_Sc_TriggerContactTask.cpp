@@ -10,13 +10,15 @@ physx::Sc::TriggerContactTask::~TriggerContactTask()
 {
 }
 
+// ---- run @ 01292210 ----
 void physx::Sc::TriggerContactTask::run()
 {
+  return;
 }
 
-int physx::Sc::TriggerContactTask::getName()
+const char* physx::Sc::TriggerContactTask::getName() const
 {
-  return (int)0;
+  return "ScNPhaseCore.triggerInteractionWork";
 }
 
 void physx::Sc::TriggerContactTask::addReference()

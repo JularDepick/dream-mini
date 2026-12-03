@@ -6,8 +6,10 @@ EcosysUnitCactus::EcosysUnitCactus()
 {
 }
 
+// ---- ~EcosysUnitCactus @ 0x00e0d3c0 ----
 EcosysUnitCactus::~EcosysUnitCactus()
 {
+  return;
 }
 
 int EcosysUnitCactus::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

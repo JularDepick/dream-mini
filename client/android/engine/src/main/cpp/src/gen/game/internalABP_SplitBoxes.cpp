@@ -26,10 +26,6 @@ void internalABP::SplitBoxes::init(internalABP::SplitBoxes const&)
 {
 }
 
-void internalABP::SplitBoxes::init(unsigned int, unsigned int, internalABP::SIMD_AABB_X4*, internalABP::SIMD_AABB_YZ4*)
-{
-}
-
 void internalABP::SplitBoxes::reset(bool)
 {
 }
@@ -37,11 +33,6 @@ void internalABP::SplitBoxes::reset(bool)
 int internalABP::SplitBoxes::resize()
 {
   return (int)0;
-}
-
-uint internalABP::SplitBoxes::resize(unsigned int)
-{
-  return (uint)0;
 }
 
 static_assert(sizeof(internalABP::internalABP_SplitBoxes_layout32) == 16, "sizeof mismatch for internalABP::SplitBoxes");

@@ -4,6 +4,12 @@
 #include "gen/th_abi.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/ActorVehicleAssemble.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 TransferMgr::TransferMgr()
 {
@@ -105,8 +111,23 @@ undefined4 TransferMgr::loadTransferDataByHost(game::hc::PB_TransferDataHC&)
   return (undefined4)0;
 }
 
-void TransferMgr::notifyTransferUIByHost(game::hc::PB_OpenUIHC&)
+// ---- notifyTransferUIByHost @ 0x00a72f88 ----
+void TransferMgr::notifyTransferUIByHost(game::hc::PB_OpenUIHC& param_2)
 {
+  uintptr_t p1 = (uintptr_t)&param_2;
+  int32_t iVar1 = 0;
+  uint32_t uStack_1c = 0;
+  uint32_t uStack_18 = 0;
+  uint32_t uStack_14 = 0;
+  iVar1 = (int32_t)(uintptr_t)this->getTransferDef(*thAtU<0x18, uint32_t>(p1), 0x0);
+  if ((iVar1 != 0x0))
+  {
+    uStack_18 = *thAtU<0x18, uint32_t>(((uintptr_t)iVar1));
+    uStack_1c = *thAtU<0x14, uint32_t>(((uintptr_t)iVar1));
+    uStack_14 = *thAtU<0x1C, uint32_t>(((uintptr_t)iVar1));
+    this->openTransferUI(*thAtU<0x10, uint32_t>(((uintptr_t)iVar1)), *reinterpret_cast<WCoord const *>((uintptr_t)((uintptr_t)&uStack_1c)), reinterpret_cast<ActorVehicleAssemble *>((uintptr_t)0x0));
+  }
+  return;
 }
 
 void TransferMgr::openTransferUI(bool, int, WCoord const&, ActorVehicleAssemble*)

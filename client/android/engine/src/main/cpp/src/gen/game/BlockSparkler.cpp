@@ -22,9 +22,10 @@ void BlockSparkler::init(int arg1)
   return;
 }
 
+// ---- getClassName @ 0x00dc5b70
 int BlockSparkler::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockSparkler";
 }
 
 void BlockSparkler::onPlayRandEffect(World*, WCoord const&)

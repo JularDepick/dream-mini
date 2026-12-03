@@ -6,10 +6,6 @@ EcosysMgrNormal::EcosysMgrNormal()
 {
 }
 
-EcosysMgrNormal::EcosysMgrNormal(unsigned long long, TERRAIN_TYPE)
-{
-}
-
 EcosysMgrNormal::~EcosysMgrNormal()
 {
 }
@@ -38,10 +34,6 @@ uint EcosysMgrNormal::findEcosystemOn(WCoord&, int, int, int, int, ChunkRandGen&
   return (uint)0;
 }
 
-void EcosysMgrNormal::findEcosystemOn(WCoord&, int, int, int, int, int)
-{
-}
-
 static_assert(sizeof(EcosysMgrNormal_layout32) == 36, "sizeof mismatch for EcosysMgrNormal");
 static_assert(offsetof(EcosysMgrNormal_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(EcosysMgrNormal_layout32, f0004_u32) == 4, "offset mismatch");
@@ -49,3 +41,7 @@ static_assert(offsetof(EcosysMgrNormal_layout32, f0010_u32) == 16, "offset misma
 static_assert(offsetof(EcosysMgrNormal_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(EcosysMgrNormal_layout32, f001c_u32) == 28, "offset mismatch");
 static_assert(offsetof(EcosysMgrNormal_layout32, f0020_u32) == 32, "offset mismatch");
+
+void EcosysMgrNormal::findEcosystemOn(WCoord&, int, int, int, int, int)
+{
+}

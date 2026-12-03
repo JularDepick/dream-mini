@@ -64,6 +64,7 @@ undefined4 SolidBlockMaterial::coverNeighbor(int, SolidBlockMaterial*, int, Dire
   return (undefined4)0;
 }
 
+// ---- getBlockGeomID @ 0x006c0aa4
 int SolidBlockMaterial::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   int const *c = reinterpret_cast<int const *>(&arg4);

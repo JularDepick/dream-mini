@@ -38,6 +38,7 @@ void Ogre::Shadowcubemap::queryShaderEnv(Ogre::ShaderEnvData& a1, Ogre::Matrix4 
 }
 
 // ---- getEffectWeight @ 0x00e9a6a8
+// ---- getEffectWeight @ 0x00e9a6a8 ----
 undefined4 Ogre::Shadowcubemap::getEffectWeight(Ogre::Vector3 const& a1, float a2)
 {
   return 0;

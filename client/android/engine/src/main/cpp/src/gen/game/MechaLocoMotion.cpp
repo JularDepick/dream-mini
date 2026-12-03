@@ -3,12 +3,13 @@
 #include "gen/game/MechaLocoMotion.h"
 #include "gen/th_abi.h"
 #include "gen/th_abi.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 MechaLocoMotion::MechaLocoMotion()
-{
-}
-
-MechaLocoMotion::MechaLocoMotion(ClientActor*)
 {
 }
 
@@ -61,8 +62,26 @@ bool MechaLocoMotion::getRoteteDir()
   return (bool)0;
 }
 
-void MechaLocoMotion::resetNewTarget(WCoord const&)
+// ---- resetNewTarget @ 0x00d07e50
+void MechaLocoMotion::resetNewTarget(WCoord const& a1)
 {
+  *(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0x84 << 1))) = *(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0x8A << 1)));
+  *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x84 << 1))) + 0x4) = *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x8A << 1))) + 0x4);
+  *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x84 << 1))) + 0x8) = *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x8A << 1))) + 0x8);
+  *(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0x8A << 1))) = ((0x64 * *(uint32_t *)(uintptr_t)(const void *)&a1) + *(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0x8A << 1))));
+  *(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0x8C << 1))) = ((0x64 * *(uint32_t *)((uintptr_t)(const void *)&a1 + 0x4)) + *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x8A << 1))) + 0x4));
+  *(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0x8E << 1))) = ((*(uint32_t *)((uintptr_t)(const void *)&a1 + 0x8) * 0x64) + *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x8A << 1))) + 0x8));
+  if ((int)((((((0x64 * *(uint32_t *)((uintptr_t)(const void *)&a1 + 0x4)) + *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x8A << 1))) + 0x4)) - *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x84 << 1))) + 0x4)) + ((int)((((0x64 * *(uint32_t *)((uintptr_t)(const void *)&a1 + 0x4)) + *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x8A << 1))) + 0x4)) - *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x84 << 1))) + 0x4))) >> 0x1F)) ^ ((int)((((0x64 * *(uint32_t *)((uintptr_t)(const void *)&a1 + 0x4)) + *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x8A << 1))) + 0x4)) - *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x84 << 1))) + 0x4))) >> 0x1F))) < (int)((((((0x64 * *(uint32_t *)(uintptr_t)(const void *)&a1) + *(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0x8A << 1)))) - *(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0x84 << 1)))) + ((int)((((0x64 * *(uint32_t *)(uintptr_t)(const void *)&a1) + *(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0x8A << 1)))) - *(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0x84 << 1))))) >> 0x1F)) ^ ((int)((((0x64 * *(uint32_t *)(uintptr_t)(const void *)&a1) + *(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0x8A << 1)))) - *(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0x84 << 1))))) >> 0x1F)))) {
+  }
+  if ((int)((((((0x64 * *(uint32_t *)(uintptr_t)(const void *)&a1) + *(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0x8A << 1)))) - *(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0x84 << 1)))) + ((int)((((0x64 * *(uint32_t *)(uintptr_t)(const void *)&a1) + *(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0x8A << 1)))) - *(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0x84 << 1))))) >> 0x1F)) ^ ((int)((((0x64 * *(uint32_t *)(uintptr_t)(const void *)&a1) + *(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0x8A << 1)))) - *(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0x84 << 1))))) >> 0x1F))) < (int)((((((*(uint32_t *)((uintptr_t)(const void *)&a1 + 0x8) * 0x64) + *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x8A << 1))) + 0x8)) - *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x84 << 1))) + 0x8)) + ((int)((((*(uint32_t *)((uintptr_t)(const void *)&a1 + 0x8) * 0x64) + *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x8A << 1))) + 0x8)) - *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x84 << 1))) + 0x8))) >> 0x1F)) ^ ((int)((((*(uint32_t *)((uintptr_t)(const void *)&a1 + 0x8) * 0x64) + *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x8A << 1))) + 0x8)) - *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x84 << 1))) + 0x8))) >> 0x1F)))) {
+  }
+  *thAt<0xF8, uint32_t>(this) = (((((*(uint32_t *)((uintptr_t)(const void *)&a1 + 0x8) * 0x64) + *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x8A << 1))) + 0x8)) - *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x84 << 1))) + 0x8)) + ((int)((((*(uint32_t *)((uintptr_t)(const void *)&a1 + 0x8) * 0x64) + *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x8A << 1))) + 0x8)) - *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x84 << 1))) + 0x8))) >> 0x1F)) ^ ((int)((((*(uint32_t *)((uintptr_t)(const void *)&a1 + 0x8) * 0x64) + *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x8A << 1))) + 0x8)) - *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x84 << 1))) + 0x8))) >> 0x1F));
+  *thAt<0xFC, uint32_t>(this) = 0;
+  *(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0x80 << 1))) = 0;
+  *thAt<0x3C, uint32_t>(this) = *(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0x84 << 1)));
+  *thAt<0x40, uint32_t>(this) = *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x84 << 1))) + 0x4);
+  *thAt<0x44, uint32_t>(this) = *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0x84 << 1))) + 0x8);
+  return;
 }
 
 // ---- reverseMoveDir @ 00d07ef8

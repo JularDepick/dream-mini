@@ -6,6 +6,12 @@
 #include "gen/th_abi.h"
 #include "gen/game/ActorBody.h"
 #include "gen/game/ActorLiving.h"
+#include "game/AIBase.h"
+#include "gen/physics/AITask.h"
+#include "gen/game/BTreeIns.h"
+#include "gen/game/BackPackGrid.h"
+#include "game/ClientActorMgr.h"
+#include "gen/game/MobAttrib.h"
 
 ClientMob::ClientMob()
 {
@@ -19,7 +25,7 @@ void ClientMob::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ClientMob::load(void const*, int)
+void ClientMob::load(uintptr_t p1, int n2)
 {
 }
 
@@ -43,7 +49,7 @@ void ClientMob::enterWorld(World*)
 {
 }
 
-void ClientMob::leaveWorld(bool)
+void ClientMob::leaveWorld(bool a1)
 {
 }
 
@@ -51,16 +57,15 @@ void ClientMob::leaveWorld(bool)
 void ClientMob::tick()
 {
   ActorLiving::tick();
-  MobTick();
-  mobHPTick();
-  uint32_t n = f02a4_u32;
-  if (n > 9) {
-    f02a4_u32 = 0;
-    triggerActorAttribChunk();
-    n = f02a4_u32;
+  ClientMob::MobTick();
+  ClientMob::mobHPTick();
+  if (((int32_t)(*thAt<0x2A4, uint32_t>(this)) > (int32_t)(9))) {
+    *thAt<0x2A4, uint32_t>(this) = 0;
+    ClientMob::triggerActorAttribChunk();
   }
-  f02a4_u32 = n + 1;
+  *thAt<0x2A4, uint32_t>(this) = (*thAt<0x2A4, uint32_t>(this) + 1);
 }
+
 
 // ---- onCollideWithPlayer @ 0069dff0
 void ClientMob::onCollideWithPlayer(ClientPlayer *arg1)
@@ -86,8 +91,14 @@ undefined4 ClientMob::attackedFrom(OneAttackData&, ClientActor*)
   return (undefined4)0;
 }
 
+// ---- onClear @ 0x006804d0 ----
 void ClientMob::onClear()
 {
+  if ((*thAt<0x248, int8_t>(this) != 0x0))
+  {
+    this->playParticles(((uintptr_t)"10021.ent"), 0x64, 0x0, 0x1);
+  }
+  return;
 }
 
 undefined1 ClientMob::isInvulnerable(ClientActor*)
@@ -819,7 +830,7 @@ void ClientMob::addCurToolDuration(int)
 {
 }
 
-void ClientMob::addInitEquip(int, int, int)
+void ClientMob::addInitEquip(int a1, int a2, int a3)
 {
 }
 
@@ -1066,8 +1077,15 @@ void ClientMob::playTameEffect(bool)
 {
 }
 
-void ClientMob::removeAiTaskTempt(AIBase*)
+// ---- removeAiTaskTempt @ 0x00684c98 ----
+void ClientMob::removeAiTaskTempt(AIBase* a1)
 {
+  if (*thAt<0x254, uint32_t>(this)) {
+    if (*thAt<0x29C, uint32_t>(this)) {
+      reinterpret_cast<AITask *>((uintptr_t)(*thAt<0x254, uint32_t>(this)))->removeTask(a1);
+      *thAt<0x29C, uint32_t>(this) = 0;
+    }
+  }
 }
 
 int ClientMob::removeItemInNormalPack(int, int)
@@ -1176,8 +1194,10 @@ void ClientMob::setTamedOwnerUin(int)
 {
 }
 
-void ClientMob::shortcutItemUsed(bool)
+// ---- shortcutItemUsed @ 0x00683cd4 ----
+void ClientMob::shortcutItemUsed(bool a1)
 {
+  reinterpret_cast<MobAttrib *>((uintptr_t)(*thAt<0xB0, uint32_t>(this)))->onCurToolUsed(0xFFFFFFFF);
 }
 
 // ---- showSkin @ 00683b10 ----

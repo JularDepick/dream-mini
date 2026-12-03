@@ -22,9 +22,10 @@ void BlockReplicator::init(int arg1)
   return;
 }
 
+// ---- getClassName @ 0x006da5d4
 int BlockReplicator::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockReplicator";
 }
 
 void BlockReplicator::onPlayRandEffect(World*, WCoord const&)

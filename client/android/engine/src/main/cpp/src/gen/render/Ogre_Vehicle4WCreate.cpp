@@ -29,10 +29,6 @@ int Ogre::Vehicle4WCreate::createVehicle(bool)
   return (int)0;
 }
 
-void Ogre::Vehicle4WCreate::createVehicle(_cg_tmpl_std_vector_Ogre_RAWMesh_std_allocator_Ogre_RAWMesh_const, physx::PxScene*, physx::PxMaterial*)
-{
-}
-
 undefined4 Ogre::Vehicle4WCreate::createVehicleActor(physx::PxVehicleChassisData const&)
 {
   return (undefined4)0;

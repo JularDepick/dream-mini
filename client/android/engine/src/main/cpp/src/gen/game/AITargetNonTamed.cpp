@@ -8,10 +8,6 @@ AITargetNonTamed::AITargetNonTamed()
 {
 }
 
-AITargetNonTamed::AITargetNonTamed(ClientMob*, int, int)
-{
-}
-
 // ---- ~AITargetNonTamed @ 0x006bcaa4
 AITargetNonTamed::~AITargetNonTamed()
 {

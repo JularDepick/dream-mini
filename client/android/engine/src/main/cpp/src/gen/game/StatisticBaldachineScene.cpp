@@ -7,10 +7,6 @@ StatisticBaldachineScene::StatisticBaldachineScene()
 {
 }
 
-StatisticBaldachineScene::StatisticBaldachineScene(_cg_tmpl_std_set_ChunkIndex_std_less_ChunkIndex_std_allocator_ChunkIndex)
-{
-}
-
 // ---- clear @ 00a37558
 void StatisticBaldachineScene::clear()
 {
@@ -29,11 +25,13 @@ void StatisticBaldachineScene::statisticEnter() const
 {
 }
 
+// ---- statisticExit @ 0x00a36950 ----
 void StatisticBaldachineScene::statisticExit() const
 {
+  return;
 }
 
-void StatisticBaldachineScene::onAddAABB(WCoord const&, WCoord const&)
+void StatisticBaldachineScene::onAddAABB(WCoord const& a1, WCoord const& a2)
 {
 }
 

@@ -19,8 +19,24 @@ void ActorBall::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ActorBall::load(void const*, int)
+// ---- load @ 0x00ccad58 ----
+void ActorBall::load(uintptr_t p1, int n2)
 {
+  int *param_2 = (int *)(intptr_t)p1;
+  intptr_t iVar1;
+  uint uVar2;
+
+  iVar1 = 0;
+  if (4 < *(uint16_t *)((intptr_t)param_2 - *param_2)) {
+    uVar2 = (uint)((uint16_t *)((intptr_t)param_2 - *param_2))[2];
+    param_2 = (int *)((intptr_t)param_2 + uVar2);
+    if (uVar2 != 0) {
+      iVar1 = (intptr_t)param_2 + *param_2;
+    }
+  }
+  ClientActor::loadActorCommon((uintptr_t)iVar1);
+  init();
+  return;
 }
 
 // ---- enterWorld @ 0x00ccc704 ----
@@ -82,7 +98,6 @@ void ActorBall::onClear()
 {
 }
 
-// ---- moveToPosition @ 00cc9c44
 void ActorBall::moveToPosition(WCoord const& arg1, Ogre::Quaternion& arg2, int arg3)
 {
   int32_t iVar1 = 0;

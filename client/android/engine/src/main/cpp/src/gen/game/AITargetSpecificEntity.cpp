@@ -8,10 +8,6 @@ AITargetSpecificEntity::AITargetSpecificEntity()
 {
 }
 
-AITargetSpecificEntity::AITargetSpecificEntity(ClientMob*, int, int)
-{
-}
-
 // ---- ~AITargetSpecificEntity @ 006bcfac
 AITargetSpecificEntity::~AITargetSpecificEntity()
 {

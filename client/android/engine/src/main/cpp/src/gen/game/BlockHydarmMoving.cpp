@@ -2,6 +2,7 @@
 // class: BlockHydarmMoving
 #include "gen/game/BlockHydarmMoving.h"
 #include <new>
+#include "game/World.h"
 
 BlockHydarmMoving::BlockHydarmMoving()
 {
@@ -15,9 +16,10 @@ BlockHydarmMoving::~BlockHydarmMoving()
   return;
 }
 
+// ---- getClassName @ 0x00dc1b38
 int BlockHydarmMoving::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockHydarmMoving";
 }
 
 void BlockHydarmMoving::onBlockRemoved(World*, WCoord const&, int, int)
@@ -53,7 +55,7 @@ undefined4 BlockHydarmMoving::canAttachedToMecha(int, DirectionType, int, int)
   return 0;
 }
 
-void BlockHydarmMoving::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)
+void BlockHydarmMoving::dropBlockAsItem(World* a1, WCoord const& a2, int a3, BLOCK_MINE_TYPE a4, float a5)
 {
 }
 

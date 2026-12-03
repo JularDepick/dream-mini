@@ -11,9 +11,9 @@ PxsCMDiscreteUpdateTask::~PxsCMDiscreteUpdateTask()
   return;
 }
 
-int PxsCMDiscreteUpdateTask::getName()
+const char* PxsCMDiscreteUpdateTask::getName() const
 {
-  return (int)0;
+  return "PxsContext.contactManagerDiscreteUpdate";
 }
 
 void PxsCMDiscreteUpdateTask::runInternal()

@@ -24,8 +24,36 @@ void ActorRiverLantern::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ActorRiverLantern::load(void const*, int)
+// ---- load @ 0x00d114b8 ----
+void ActorRiverLantern::load(uintptr_t p1, int n2)
 {
+  intptr_t param_1 = (intptr_t)this;
+  int *param_2 = (int *)(intptr_t)p1;
+  uint *puVar1;
+  intptr_t iVar2;
+  uint uVar4;
+  undefined4 uVar3;
+  uint *puVar5;
+
+  puVar5 = (uint *)((intptr_t)param_2 - *param_2);
+  uVar4 = (uint)(uint16_t)*puVar5;
+  iVar2 = 0;
+  if (4 < uVar4) {
+    puVar1 = puVar5 + 1;
+    puVar5 = (uint *)((intptr_t)param_2 + (uint)(uint16_t)*puVar1);
+    uVar4 = 0;
+    if ((uint16_t)*puVar1 != 0) {
+      uVar4 = *puVar5;
+      iVar2 = (intptr_t)puVar5 + uVar4;
+    }
+  }
+  ClientActor::loadActorCommon((uintptr_t)iVar2);
+  uVar3 = 0;
+  if ((6 < *(uint16_t *)((intptr_t)param_2 - *param_2)) && (uVar4 = (uint)((uint16_t *)((intptr_t)param_2 - *param_2))[3], uVar4 != 0)) {
+    uVar3 = *(undefined4 *)((intptr_t)param_2 + uVar4);
+  }
+  init((int)uVar3);
+  return;
 }
 
 void ActorRiverLantern::tick()

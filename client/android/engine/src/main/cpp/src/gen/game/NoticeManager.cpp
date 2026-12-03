@@ -53,7 +53,7 @@ undefined4 NoticeManager::getType()
   return (*(unsigned int *)((char *)(const void *)this + 0x8));
 }
 
-void NoticeManager::setCaptainCode(int)
+void NoticeManager::setCaptainCode(int a1)
 {
 }
 

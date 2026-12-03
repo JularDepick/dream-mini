@@ -14,9 +14,10 @@ BlockHiveEmpty::~BlockHiveEmpty()
   return;
 }
 
+// ---- getClassName @ 0x00dbb8a0
 int BlockHiveEmpty::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockHiveEmpty";
 }
 
 void BlockHiveEmpty::blockTick(World*, WCoord const&)

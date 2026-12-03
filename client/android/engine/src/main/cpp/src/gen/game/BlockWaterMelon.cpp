@@ -14,9 +14,10 @@ BlockWaterMelon::~BlockWaterMelon()
   return;
 }
 
+// ---- getClassName @ 0x00dc7850
 int BlockWaterMelon::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockWaterMelon";
 }
 
 void BlockWaterMelon::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)

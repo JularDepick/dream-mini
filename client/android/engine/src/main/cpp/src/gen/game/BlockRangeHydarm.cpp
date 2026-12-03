@@ -2,6 +2,9 @@
 // class: BlockRangeHydarm
 #include "gen/game/BlockRangeHydarm.h"
 #include "gen/th_abi.h"
+#include "game/ClientPlayer.h"
+#include "gen/physics/CollisionDetect.h"
+#include "game/World.h"
 
 BlockRangeHydarm::BlockRangeHydarm()
 {
@@ -25,17 +28,19 @@ void BlockRangeHydarm::init(int arg1)
   return;
 }
 
+// ---- getClassName @ 0x006d6d88
 int BlockRangeHydarm::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockRangeHydarm";
 }
 
+// ---- getGeomName @ 0x006d6d94
 int BlockRangeHydarm::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"hyd_arm";
 }
 
-void BlockRangeHydarm::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockRangeHydarm::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
 }
 
@@ -53,7 +58,7 @@ undefined4 BlockRangeHydarm::getPlaceBlockData(World*, WCoord const&, DirectionT
   return 7;
 }
 
-void BlockRangeHydarm::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void BlockRangeHydarm::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlayer* a3)
 {
 }
 
@@ -89,16 +94,30 @@ int BlockRangeHydarm::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-int BlockRangeHydarm::getProtoBlockGeomID(int*, int*)
+// ---- getProtoBlockGeomID @ 0x006d6dfc ----
+int BlockRangeHydarm::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  /* 与 BlockHydarmBase 同形: 0xa8 标志位决定第二格几何号. */
+  arg1[0] = 0;
+  arg1[1] = 2 - (int32_t)(f00a8_u8 == 0);
+  arg2[0] = 2;
+  arg2[1] = 2;
+  return 2;
 }
 
 void BlockRangeHydarm::getIndirectlyPowered(World*, WCoord const&, int)
 {
 }
 
-void BlockRangeHydarm::getMaxIndirectPowerOutput(World*, WCoord const&, int, int&)
+// ---- getMaxIndirectPowerOutput @ 0x006d76bc
+void BlockRangeHydarm::getMaxIndirectPowerOutput(World* a1, WCoord const& a2, int a3, int& a4)
 {
+  unsigned char _lcl[0x454];
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + 0x8C))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
+  if ((int)(_t0) > (int)(*(uint32_t *)(uintptr_t)(*(uint32_t *)(_lcl + 0x410)))) {
+    *(uint32_t *)(uintptr_t)(*(uint32_t *)(_lcl + 0x410)) = _t0;
+  }
+  return;
 }
 
 // ---- newObject @ 006c372c ----

@@ -24,9 +24,10 @@ void BlockModelCraft::init(int arg1)
   return;
 }
 
+// ---- getClassName @ 0x006ce204
 int BlockModelCraft::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockModelCraft";
 }
 
 // ---- getRenderType @ 006ce214

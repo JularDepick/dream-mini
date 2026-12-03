@@ -1,9 +1,17 @@
 // class: physx::PxVehicleNoDrive
 #include "gen/physics/physx_PxVehicleNoDrive.h"
+#include "gen/physics/physx_PxVehicleWheels.h"
+#include <cstring>
 
 #include "gen/physics/physx_ptr_slot.h"
 
 #include <stddef.h>
+#include "gen/th_abi.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 physx::PxVehicleNoDrive::PxVehicleNoDrive()
 {
@@ -27,9 +35,9 @@ ushort physx::PxVehicleNoDrive::isReleasable()
   return (ushort)0;
 }
 
-bool physx::PxVehicleNoDrive::isKindOf(char const*)
+bool physx::PxVehicleNoDrive::isKindOf(char const* name)
 {
-  return (bool)0;
+  return strcmp(name, "PxVehicleNoDrive") == 0 || strcmp(name, "PxBase") == 0;
 }
 
 void physx::PxVehicleNoDrive::init(unsigned int)
@@ -88,7 +96,8 @@ undefined4 physx::PxVehicleNoDrive::getSteerAngle(unsigned int id)
   return *reinterpret_cast<const unsigned int*>(static_cast<const float*>(physx_rt::ptrSlotGet(mSteerAngles)) + id);
 }
 
-void physx::PxVehicleNoDrive::importExtraData(physx::PxDeserializationContext&)
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void physx::PxVehicleNoDrive::importExtraData(physx::PxDeserializationContext& p1)
 {
 }
 

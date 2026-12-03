@@ -6,8 +6,10 @@ EcosysUnitSandsoil::EcosysUnitSandsoil()
 {
 }
 
+// ---- ~EcosysUnitSandsoil @ 0x00e109b4 ----
 EcosysUnitSandsoil::~EcosysUnitSandsoil()
 {
+  return;
 }
 
 int EcosysUnitSandsoil::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

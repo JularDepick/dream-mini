@@ -14,9 +14,10 @@ BTNodeSuccess::~BTNodeSuccess()
   /* BTNodeSingle::~BTNodeSingle() 由 C++ 析构链隐式调用; 原生体仅写虚表槽 (+0x00), 按规则跳过. */
 }
 
+// ---- GetType @ 0x00fbf6b4
 int BTNodeSuccess::GetType() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BTNodeSuccess";
 }
 
 undefined4 BTNodeSuccess::RunActive(BTNodeRunData const&)

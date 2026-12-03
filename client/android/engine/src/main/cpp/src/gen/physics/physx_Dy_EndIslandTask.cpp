@@ -11,13 +11,15 @@ physx::Dy::EndIslandTask::~EndIslandTask()
 {
 }
 
+// ---- run @ 01341730 ----
 void physx::Dy::EndIslandTask::run()
 {
+  return;
 }
 
-int physx::Dy::EndIslandTask::getName()
+const char* physx::Dy::EndIslandTask::getName() const
 {
-  return (int)0;
+  return "EndIslandTask";
 }
 
 void physx::Dy::EndIslandTask::addReference()

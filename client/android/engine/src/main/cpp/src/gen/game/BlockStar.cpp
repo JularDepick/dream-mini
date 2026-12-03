@@ -2,6 +2,7 @@
 // class: BlockStar
 #include "gen/game/BlockStar.h"
 #include "gen/game/BaseSection.h"
+#include "gen/physics/CollisionDetect.h"
 
 BlockStar::BlockStar()
 {
@@ -15,17 +16,19 @@ BlockStar::~BlockStar()
   return;
 }
 
+// ---- getClassName @ 0x006ea6dc
 int BlockStar::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockStar";
 }
 
+// ---- getGeomName @ 0x006ea6e8
 int BlockStar::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"flag";
 }
 
-void BlockStar::createPickData(CollisionDetect*, World*, WCoord const&)
+void BlockStar::createPickData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
 }
 
@@ -52,6 +55,7 @@ undefined4 BlockStar::onActorCollidedWithBlock(World*, WCoord const&, ClientActo
 }
 
 
+// ---- getBlockGeomID @ 0x006ea6fc
 int BlockStar::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   return 0;

@@ -16,6 +16,9 @@
 #include <algorithm>
 #include "gen/data/google_protobuf.h"
 
+// 原镜像 0x0212ad30 起的描述符表(前 0x80 段为消息, 其后为枚举), 转写侧持零初值副本.
+static unsigned char g_descriptorTable[0x100];
+
 // ---- DescriptorProto_ExtensionRange @ 0x0164dd74 (32 字节)
 // 原库体: 装自身 vptr (vtable+8), UnknownFieldSet 构造于 +0x04, 再 SharedCtor.
 // 重建侧 vptr 由编译器插入, 成员构造由初始化列表承担.
@@ -330,10 +333,12 @@ int google::protobuf::DescriptorProto_ExtensionRange::default_instance()
   return (int)default_instance_;
 }
 
+// ---- descriptor @ 0x0164dde4 (20 字节)
+// 原库: 先确保 descriptor.proto 的描述符表建好, 再取表内 +0x60 处的 Descriptor*.
 undefined4 google::protobuf::DescriptorProto_ExtensionRange::descriptor()
 {
-  // 原库体: 同上, 回全局描述符指针.
-  return (undefined4)0;
+  google::protobuf::protobuf_AddDesc_google_2fprotobuf_2fdescriptor_2eproto();
+  return *(undefined4 *)(void *)(g_descriptorTable + 0x60);
 }
 
 unsigned int google::protobuf::DescriptorProto_ExtensionRange::default_instance_ = 0;

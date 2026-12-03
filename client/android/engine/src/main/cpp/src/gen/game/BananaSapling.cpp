@@ -16,9 +16,10 @@ BananaSapling::~BananaSapling()
   return;
 }
 
+// ---- getClassName @ 0x00d92a80
 int BananaSapling::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BananaSapling";
 }
 
 int BananaSapling::getGeomName()
@@ -61,6 +62,7 @@ undefined4 BananaSapling::canStayOnPos(WorldProxy*, WCoord const&)
   return (undefined4)0;
 }
 
+// ---- getBlockGeomID @ 0x00d92b6c
 int BananaSapling::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   *arg1 = 0;

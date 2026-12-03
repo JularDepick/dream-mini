@@ -14,7 +14,7 @@ Ogre::ModelMotion::FlashChainPlayer::~FlashChainPlayer()
 {
 }
 
-void Ogre::ModelMotion::FlashChainPlayer::onPlay(_cg_ns_Ogre_ModelMotion*, _cg_ns_Ogre_Entity*)
+void Ogre::ModelMotion::FlashChainPlayer::onPlay(_cg_ns_Ogre_ModelMotion* a1, _cg_ns_Ogre_Entity* a2)
 {
 }
 

@@ -5,9 +5,15 @@
 
 #include "gen/physics/physx_PxController.h"
 
+// ---- RoleController @ 0x00b1b6f0 ----
+// 原库: 主表与 +0x04 次基类表两组 vptr 由编译器回填; 本体写 +0x08 = 0 (控制器槽),
+// +0x0c = 1000 (默认质量), +0x10 字节 = 0.
 Ogre::RoleController::RoleController()
 
 {
+  this->f0008_ptr = 0;
+  this->f000c_u32 = 1000;
+  this->f0010_u8 = 0;
 }
 
 // ---- ~RoleController @ 00b1a27c ----

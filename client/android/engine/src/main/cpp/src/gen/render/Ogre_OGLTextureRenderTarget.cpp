@@ -13,11 +13,6 @@ Ogre::OGLTextureRenderTarget::OGLTextureRenderTarget()
 {
 }
 
-Ogre::OGLTextureRenderTarget::OGLTextureRenderTarget(Ogre::OGLRenderSystem*, Ogre::OGLHardwarePixelBuffer*, unsigned int, int, _cg_ns_Ogre_OGLTextureRenderTarget_RenderTargetType, bool)
-
-{
-}
-
 Ogre::OGLTextureRenderTarget::~OGLTextureRenderTarget()
 
 {

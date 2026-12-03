@@ -141,8 +141,10 @@ void physx::NpMaterial::_vt24()
 {
 }
 
+// ---- _vt25 @ 012e361c ----
 void physx::NpMaterial::_vt25()
 {
+  return;
 }
 
 void physx::NpMaterial::onRefCountZero_vt28()

@@ -11,13 +11,15 @@ physx::Dy::UpdateContinuationTask::~UpdateContinuationTask()
 {
 }
 
+// ---- run @ 0125134c ----
 void physx::Dy::UpdateContinuationTask::run()
 {
+  return;
 }
 
-int physx::Dy::UpdateContinuationTask::getName()
+const char* physx::Dy::UpdateContinuationTask::getName() const
 {
-  return (int)0;
+  return "UpdateContinuationTask";
 }
 
 void physx::Dy::UpdateContinuationTask::addReference()

@@ -13,7 +13,7 @@ public:
   ScArticBeforeSolverTask();
   // ---- virtual functions, in vtable slot order ----
   virtual ~ScArticBeforeSolverTask();  // vt[0..1]
-  virtual int getName();  // vt[3]
+  virtual const char* getName() const;  // vt[3]
   virtual void runInternal();  // vt[8]
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[24];

@@ -6,10 +6,6 @@ google::protobuf::DescriptorPoolDatabase::DescriptorPoolDatabase()
 {
 }
 
-google::protobuf::DescriptorPoolDatabase::DescriptorPoolDatabase(_cg_ns_google_protobuf_DescriptorPool&)
-{
-}
-
 google::protobuf::DescriptorPoolDatabase::~DescriptorPoolDatabase()
 {
 }

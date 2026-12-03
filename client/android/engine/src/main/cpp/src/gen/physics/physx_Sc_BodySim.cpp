@@ -2,8 +2,15 @@
 // class: physx::Sc::BodySim
 #include "gen/physics/physx_Sc_BodySim.h"
 #include "gen/physics/physx_ptr_slot.h"
+#include "gen/physics/physx_Sc_ShapeSim.h"
+#include "gen/th_abi.h"
 
 #include <cstddef>
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 physx::Sc::BodySim::BodySim()
 {
@@ -55,16 +62,36 @@ ushort physx::Sc::BodySim::deactivateKinematic()
   return (ushort)0;
 }
 
+// ---- destroySqBounds @ 0x0128c458
+// 原库: 从 +0x20 取元素链头 (ActorSim 基类的 onElementAttach 挂链), 逐个元素的 +0x00
+//   即后继指针, 每节点调 ShapeSim::destroySqBounds.
 void physx::Sc::BodySim::destroySqBounds()
 {
+  uintptr_t node = *thAt<0x20, uintptr_t>(this);
+  while (node != 0)
+  {
+    reinterpret_cast<physx::Sc::ShapeSim*>(node)->destroySqBounds();
+    node = *reinterpret_cast<uintptr_t*>(node);
+  }
 }
 
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
 void physx::Sc::BodySim::disableCompound()
 {
 }
 
-void physx::Sc::BodySim::freezeTransforms(_cg_tmpl_physx_Cm_BitMapBase_physx_shdfnd_VirtualAllocator)
+// ---- freezeTransforms @ 0x0128c480
+// 原库: 同一条元素链, 每节点先 ShapeSim::updateCached(1, bitmap) 再 destroySqBounds.
+void physx::Sc::BodySim::freezeTransforms(_cg_tmpl_physx_Cm_BitMapBase_physx_shdfnd_VirtualAllocator bitmap)
 {
+  uintptr_t node = *thAt<0x20, uintptr_t>(this);
+  while (node != 0)
+  {
+    physx::Sc::ShapeSim* shape = reinterpret_cast<physx::Sc::ShapeSim*>(node);
+    shape->updateCached(1u, bitmap);
+    shape->destroySqBounds();
+    node = *reinterpret_cast<uintptr_t*>(node);
+  }
 }
 
 void physx::Sc::BodySim::internalWakeUp(float)
@@ -154,11 +181,23 @@ void physx::Sc::BodySim::setArticulation(physx::Sc::ArticulationSim*, float, boo
 {
 }
 
-void physx::Sc::BodySim::updateCached(_cg_tmpl_physx_Cm_BitMapBase_physx_shdfnd_VirtualAllocator)
+// ---- updateCached @ 0x0128aa08
+// 原库: +0x5c 的 bit0 为 0 时遍历元素链, 每节点 ShapeSim::updateCached(0, bitmap).
+void physx::Sc::BodySim::updateCached(_cg_tmpl_physx_Cm_BitMapBase_physx_shdfnd_VirtualAllocator bitmap)
 {
+  if ((*thAt<0x5c, unsigned short>(this) & 1u) != 0)
+  {
+    return;
+  }
+  uintptr_t node = *thAt<0x20, uintptr_t>(this);
+  while (node != 0)
+  {
+    reinterpret_cast<physx::Sc::ShapeSim*>(node)->updateCached(0u, bitmap);
+    node = *reinterpret_cast<uintptr_t*>(node);
+  }
 }
 
-void physx::Sc::BodySim::updateCached(physx::PxsTransformCache&, physx::Bp::BoundsArray&)
+void physx::Sc::BodySim::updateCached(physx::PxsTransformCache& p1, physx::Bp::BoundsArray& p2)
 {
 }
 

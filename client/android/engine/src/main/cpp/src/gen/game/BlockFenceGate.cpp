@@ -2,6 +2,7 @@
 // class: BlockFenceGate
 #include "gen/game/BlockFenceGate.h"
 #include "gen/game/BaseSection.h"
+#include "game/ClientActor.h"
 
 BlockFenceGate::BlockFenceGate()
 {
@@ -14,9 +15,10 @@ BlockFenceGate::~BlockFenceGate()
   // 原库尾调用 ModelBlockMaterial::~ModelBlockMaterial(); 由 C++ 析构链自动执行, 不再显式重复调用.
 }
 
+// ---- getClassName @ 0x00da9e6c
 int BlockFenceGate::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockFenceGate";
 }
 
 void BlockFenceGate::createCollideData(CollisionDetect*, World*, WCoord const&)
@@ -35,8 +37,12 @@ uint BlockFenceGate::canBlocksMovement(World*, WCoord const&)
   return (uint)0;
 }
 
-void BlockFenceGate::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+// ---- onBlockPlacedBy @ 0x00da9eb8
+void BlockFenceGate::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlayer* a3)
 {
+  uintptr_t _t0 = ((ClientActor *)(uintptr_t)(a3))->getCurPlaceDir();
+  uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + 0x50))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
+  return;
 }
 
 undefined4 BlockFenceGate::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
@@ -73,6 +79,7 @@ undefined4 BlockFenceGate::getPhisicMeshBitWithWorld(World*, WCoord const&, int&
   return (undefined4)0;
 }
 
+// ---- getBlockGeomID @ 0x00da9e7c
 int BlockFenceGate::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   int const *c = reinterpret_cast<int const *>(&arg4);

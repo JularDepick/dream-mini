@@ -8,10 +8,6 @@ AIFlyBeg::AIFlyBeg()
 {
 }
 
-AIFlyBeg::AIFlyBeg(ClientMob*, int, int, bool)
-{
-}
-
 // ---- ~AIFlyBeg @ 006ae344
 AIFlyBeg::~AIFlyBeg()
 {

@@ -10,13 +10,15 @@ physx::Dy::PxsSolverCreateFinalizeConstraintsTask::~PxsSolverCreateFinalizeConst
 {
 }
 
+// ---- run @ 01251350 ----
 void physx::Dy::PxsSolverCreateFinalizeConstraintsTask::run()
 {
+  return;
 }
 
-int physx::Dy::PxsSolverCreateFinalizeConstraintsTask::getName()
+const char* physx::Dy::PxsSolverCreateFinalizeConstraintsTask::getName() const
 {
-  return (int)0;
+  return "PxsDynamics.solverCreateFinalizeConstraints";
 }
 
 void physx::Dy::PxsSolverCreateFinalizeConstraintsTask::addReference()

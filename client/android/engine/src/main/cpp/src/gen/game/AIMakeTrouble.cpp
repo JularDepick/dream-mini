@@ -6,10 +6,6 @@ AIMakeTrouble::AIMakeTrouble()
 {
 }
 
-AIMakeTrouble::AIMakeTrouble(ClientMob*, int, int, float, float, bool)
-{
-}
-
 // ---- ~AIMakeTrouble @ 0x006b399c
 AIMakeTrouble::~AIMakeTrouble()
 {

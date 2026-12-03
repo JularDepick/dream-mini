@@ -2,9 +2,10 @@
 // namespace: cv::ogl
 #include "gen/render/cv_ogl.h"
 
-undefined4 cv::ogl::checkError(char const*, int, char const*)
+// ---- checkError @ 0x016c8270 ----
+undefined4 cv::ogl::checkError(char const* a1, int a2, char const* a3)
 {
-  return (undefined4)0;
+  return 1;
 }
 
 void cv::ogl::render(cv::ogl::Arrays const&, cv::_InputArray const&, int, _cg_tmpl_cv_Scalar_double)
@@ -12,9 +13,5 @@ void cv::ogl::render(cv::ogl::Arrays const&, cv::_InputArray const&, int, _cg_tm
 }
 
 void cv::ogl::render(cv::ogl::Arrays const&, int, _cg_tmpl_cv_Scalar_double)
-{
-}
-
-void cv::ogl::render(_cg_ns_cv_ogl_Texture2D&, _cg_tmpl_cv_Rect_double, _cg_tmpl_cv_Rect_double)
 {
 }

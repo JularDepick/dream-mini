@@ -2,17 +2,16 @@
 // class: ActorAttrib
 #include "gen/game/ActorAttrib.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/th_abi.h"
 
 ActorAttrib::ActorAttrib()
 {
 }
 
-ActorAttrib::ActorAttrib(ClientActor*)
-{
-}
-
+// ---- ~ActorAttrib @ 0x00cc052c ----
 ActorAttrib::~ActorAttrib()
 {
+  return;
 }
 
 // ---- revive @ 00cc0530
@@ -22,8 +21,16 @@ void ActorAttrib::revive()
   return;
 }
 
+// ---- tick @ 0x00cc08bc
 void ActorAttrib::tick()
 {
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x4, uint32_t>(this))) + 0xB4))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x4, uint32_t>(this))));
+  if (!(_t0)) {
+    if ((int)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x18)) > (int)(0)) {
+      *(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x18) = (*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x18) - 1);
+    }
+  }
+  return;
 }
 
 uint ActorAttrib::attackedFrom(OneAttackData&, ClientActor*)
@@ -31,8 +38,13 @@ uint ActorAttrib::attackedFrom(OneAttackData&, ClientActor*)
   return (uint)0;
 }
 
+// ---- onDie @ 0x00cc0538 ----
 void ActorAttrib::onDie()
 {
+  *thAt<0x8, uint32_t>(this) = (-1.0f);
+  *thAt<0x18, uint32_t>(this) = 0x0;
+  *thAt<0x1C, uint32_t>(this) = 0x0;
+  return;
 }
 
 // ---- resetByToggleGameMakerMode @ 00cc04f8

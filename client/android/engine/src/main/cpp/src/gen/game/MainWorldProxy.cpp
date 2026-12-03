@@ -3,13 +3,17 @@
 #include "gen/game/MainWorldProxy.h"
 #include "gen/game/World.h"
 #include "gen/th_abi.h"
+#include "gen/game/BlockMaterialMgr.h"
 
+#include "gen/game/WorldContainerMgr.h"
 MainWorldProxy::MainWorldProxy()
 {
 }
 
+// ---- ~MainWorldProxy @ 0x009c1420 ----
 MainWorldProxy::~MainWorldProxy()
 {
+  return;
 }
 
 // ---- isRemoteMode @ 009c1430 ----
@@ -150,16 +154,23 @@ void MainWorldProxy::clearCacheBlock()
   return;
 }
 
-void MainWorldProxy::scheduleImmediateBlockTick(int, WCoord const&)
+void MainWorldProxy::scheduleImmediateBlockTick(int a1, WCoord const& a2)
 {
 }
 
-void MainWorldProxy::addDungeonChest(WCoord const&, int, int, ChunkRandGen const&)
+
+void MainWorldProxy::addDungeonChest(WCoord const& a1, int a2, int a3, ChunkRandGen const& a4)
 {
 }
 
-void MainWorldProxy::addStorageBox(int, int, int, int)
+
+// ---- addStorageBox @ 0x009C15C0 ----
+void MainWorldProxy::addStorageBox(int a1, int a2, int a3, int a4)
 {
+  undefined4 _t0 = (*(code *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x4, uint32_t>(this))) + 0xA4))((uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x4, uint32_t>(this))));
+  if (_t0) {
+    ((WorldContainerMgr *)(uintptr_t)(_t0))->addStorageBox((int)(a1), (int)(a2), (int)(a3));
+  }
 }
 
 void MainWorldProxy::spawnMob(WCoord const&, int, bool, bool)

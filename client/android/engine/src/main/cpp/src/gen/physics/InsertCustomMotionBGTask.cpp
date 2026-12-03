@@ -25,8 +25,10 @@ InsertCustomMotionBGTask::~InsertCustomMotionBGTask()
   return;
 }
 
+// ---- run @ 00fab0ed ----
 void InsertCustomMotionBGTask::run()
 {
+  return;
 }
 
 // ---- onComplete @ 0x00fab0fc

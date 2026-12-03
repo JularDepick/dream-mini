@@ -15,9 +15,10 @@ BlockBangalore::~BlockBangalore()
   return;
 }
 
+// ---- getClassName @ 0x006ec5b0
 int BlockBangalore::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockBangalore";
 }
 
 void BlockBangalore::onBlockAdded(World*, WCoord const&)
@@ -55,6 +56,7 @@ void BlockBangalore::onNotify(World*, WCoord const&, int)
 {
 }
 
+// ---- getBlockGeomID @ 0x006ec5cc
 int BlockBangalore::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   *arg1 = 0;

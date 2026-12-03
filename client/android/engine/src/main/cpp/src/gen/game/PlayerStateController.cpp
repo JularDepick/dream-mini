@@ -2,6 +2,7 @@
 // class: PlayerStateController
 #include "gen/game/PlayerStateController.h"
 #include "gen/game/PlayerFSM.h"
+#include "gen/th_abi.h"
 
 PlayerStateController::PlayerStateController()
 {
@@ -29,22 +30,36 @@ void PlayerStateController::constructMovementFSM()
 {
 }
 
+// ---- getActionState @ 00980d00 ----
 undefined4 PlayerStateController::getActionState()
 {
-  return (undefined4)0;
+  uintptr_t fsm = *thAt<0x04, uintptr_t>(this);
+  uintptr_t state = ((PlayerFSM *)fsm)->getCurrentState();
+  return *(undefined4 *)(state + 4);
 }
 
+// ---- getMovementState @ 00980cf4 ----
 undefined4 PlayerStateController::getMovementState()
 {
-  return (undefined4)0;
+  uintptr_t fsm = *(uintptr_t *)(const void *)this;
+  uintptr_t state = ((PlayerFSM *)fsm)->getCurrentState();
+  return *(undefined4 *)(state + 4);
 }
 
+// ---- onDie @ 00981284 ----
 void PlayerStateController::onDie()
 {
+  if (getActionState() != 8) {
+    reinterpret_cast<PlayerFSM *>(static_cast<uintptr_t>(f0004_u32))->performTransition((PlayerStateTransition)8);
+  }
 }
 
+// ---- onSwitchThingInHand @ 009812b0 ----
 void PlayerStateController::onSwitchThingInHand()
 {
+  if (getActionState() != 8) {
+    reinterpret_cast<PlayerFSM *>(static_cast<uintptr_t>(f0004_u32))->performTransition((PlayerStateTransition)8);
+  }
 }
 
 // ---- performActionTransition @ 00981274 ----

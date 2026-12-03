@@ -16,10 +16,6 @@ int * google::protobuf::ServiceDescriptor::DebugString()
   return 0;
 }
 
-void google::protobuf::ServiceDescriptor::DebugString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
-{
-}
-
 void google::protobuf::ServiceDescriptor::FindMethodByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
 }

@@ -18,9 +18,10 @@ void BlockCollider::init(int)
 {
 }
 
+// ---- getClassName @ 0x00d9d888
 int BlockCollider::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockCollider";
 }
 
 // ---- isSolid @ 00d9d898

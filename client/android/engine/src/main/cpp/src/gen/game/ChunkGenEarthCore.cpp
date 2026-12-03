@@ -7,10 +7,6 @@ ChunkGenEarthCore::ChunkGenEarthCore()
 {
 }
 
-ChunkGenEarthCore::ChunkGenEarthCore(World*, unsigned int, unsigned int, ChunkIndex, ChunkIndex)
-{
-}
-
 ChunkGenEarthCore::~ChunkGenEarthCore()
 {
 }

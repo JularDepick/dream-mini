@@ -15,8 +15,10 @@ void physx::Sq::CompoundPrunerExt::addToDirtyList(unsigned int, unsigned int)
 }
 
 // ---- flushMemory @ 0x01283c10 ----
+// ---- flushMemory @ 01283c10 ----
 void physx::Sq::CompoundPrunerExt::flushMemory()
 {
+  return;
 }
 
 void physx::Sq::CompoundPrunerExt::flushShapes()

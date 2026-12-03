@@ -20,8 +20,10 @@ physx::PxsContactManager::PxsContactManager(physx::PxsContext*, unsigned int)
 }
 
 // ---- ~PxsContactManager @ 0x012fccc4 ----
+// ---- ~PxsContactManager @ 012fccc4 ----
 physx::PxsContactManager::~PxsContactManager()
 {
+  return;
 }
 
 // 原库三条写: +0x24 = 0, +0x2a = 0, +0x20 = 0 (顺序按反汇编, 不影响结果).

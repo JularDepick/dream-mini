@@ -14,9 +14,10 @@ LadderMaterial::~LadderMaterial()
   return;
 }
 
+// ---- getClassName @ 0x00dc57c8
 int LadderMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"LadderMaterial";
 }
 
 undefined4 LadderMaterial::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)

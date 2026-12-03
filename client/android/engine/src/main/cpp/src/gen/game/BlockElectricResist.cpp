@@ -14,9 +14,10 @@ BlockElectricResist::~BlockElectricResist()
   // 原库尾调用 ModelBlockMaterial::~ModelBlockMaterial(); 由 C++ 析构链自动执行, 不再显式重复调用.
 }
 
+// ---- getClassName @ 0x00da2ec8
 int BlockElectricResist::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockElectricResist";
 }
 
 // ---- canProvidePower @ 00da2ed4
@@ -76,6 +77,7 @@ undefined4 BlockElectricResist::convertDataByRotate(int arg1, int arg2)
   return (uVar1 | (arg1 & 7));
 }
 
+// ---- getBlockGeomID @ 0x00da2f10
 int BlockElectricResist::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   int const *c = reinterpret_cast<int const *>(&arg4);

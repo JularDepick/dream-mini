@@ -14,9 +14,10 @@ BlueprintBlockMaterial::~BlueprintBlockMaterial()
   return;
 }
 
+// ---- getClassName @ 0x00d952f4
 int BlueprintBlockMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlueprintBlockMaterial";
 }
 
 // ---- hasContainer @ 00d95300

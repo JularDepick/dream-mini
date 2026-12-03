@@ -14,14 +14,16 @@ BlockRice::~BlockRice()
   return;
 }
 
+// ---- getClassName @ 0x006f33e8
 int BlockRice::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockRice";
 }
 
+// ---- getGeomName @ 0x006f33f4
 int BlockRice::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"rice";
 }
 
 // ---- onBlockRemoved @ 006f3514 ----

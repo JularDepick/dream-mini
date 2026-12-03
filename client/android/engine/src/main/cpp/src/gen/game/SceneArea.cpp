@@ -7,10 +7,6 @@ SceneArea::SceneArea()
 {
 }
 
-SceneArea::SceneArea(World*, unsigned int)
-{
-}
-
 SceneArea::~SceneArea()
 {
 }
@@ -24,7 +20,7 @@ void SceneArea::update()
   actorInOutside();
 }
 
-void SceneArea::getActorArray(tagOBJ_TYPE, _cg_tmpl_std_vector_long_long_std_allocator_long_long)
+void SceneArea::getActorArray(tagOBJ_TYPE a1, _cg_tmpl_std_vector_long_long_std_allocator_long_long a2)
 {
 }
 

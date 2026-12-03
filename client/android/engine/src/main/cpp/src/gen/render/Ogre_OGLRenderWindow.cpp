@@ -10,11 +10,6 @@ Ogre::OGLRenderWindow::OGLRenderWindow()
 {
 }
 
-Ogre::OGLRenderWindow::OGLRenderWindow(Ogre::OGLRenderSystem*, _cg_ns_Ogre_RenderSystem_InitDesc&, bool)
-
-{
-}
-
 // ---- ~OGLRenderWindow @ 0x00f85320 ----
 Ogre::OGLRenderWindow::~OGLRenderWindow()
 

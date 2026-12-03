@@ -26,11 +26,6 @@ void Ogre::SkeletonData::_serialize(Ogre::Archive&, int)
 {
 }
 
-
-void Ogre::SkeletonData::addBone(Ogre::BoneData*)
-{
-}
-
 bool Ogre::SkeletonData::addBone(Ogre::FixedString, Ogre::FixedString, Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const&)
 {
   return (bool)0;

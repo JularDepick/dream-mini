@@ -55,7 +55,7 @@ AnimOjbectMotion::AnimOjbectMotion()
 }
 
 // ---- UpdateData @ 0x00eca4c0: 空实现(原库 2 字节 bx lr) ----
-void AnimOjbectMotion::UpdateData(float, Ogre::Entity*)
+void AnimOjbectMotion::UpdateData(float a1, Ogre::Entity* a2)
 {
 }
 

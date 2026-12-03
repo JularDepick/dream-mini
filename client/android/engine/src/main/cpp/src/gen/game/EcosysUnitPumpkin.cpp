@@ -6,8 +6,10 @@ EcosysUnitPumpkin::EcosysUnitPumpkin()
 {
 }
 
+// ---- ~EcosysUnitPumpkin @ 0x00e10304 ----
 EcosysUnitPumpkin::~EcosysUnitPumpkin()
 {
+  return;
 }
 
 int EcosysUnitPumpkin::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

@@ -2,6 +2,7 @@
 // class: ActorFirework
 #include "gen/game/ActorFirework.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/game/Ogre.h"
 
 typedef uintptr_t (*ui01_Fn)(...);
 
@@ -28,7 +29,7 @@ void ActorFirework::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ActorFirework::load(void const*, int)
+void ActorFirework::load(uintptr_t p1, int n2)
 {
 }
 
@@ -52,7 +53,7 @@ undefined4 ActorFirework::canBeCollidedWith()
   return ((uint32_t)((*(unsigned int *)((char *)(const void *)this + 0x18))) >> (uint32_t)(0x1f));
 }
 
-void ActorFirework::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
+void ActorFirework::onCull(Ogre::CullResult* a1, Ogre::CullFrustum* a2)
 {
 }
 
@@ -64,11 +65,6 @@ void ActorFirework::onDie()
 int ActorFirework::getObjType()
 {
   return 0x14;
-}
-
-int ActorFirework::create(World*, ClientActor*, int, int)
-{
-  return (int)0;
 }
 
 int ActorFirework::create(World*, WCoord const&, int, int)

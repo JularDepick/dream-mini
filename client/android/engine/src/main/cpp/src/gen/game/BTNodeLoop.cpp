@@ -17,9 +17,10 @@ BTNodeLoop::~BTNodeLoop()
   /* BTNodeSingle::~BTNodeSingle() 由 C++ 析构链隐式调用. */
 }
 
+// ---- GetType @ 0x00fbf5a4
 int BTNodeLoop::GetType() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BTNodeLoop";
 }
 
 undefined4 BTNodeLoop::SetParam(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, BTLuaData const&)

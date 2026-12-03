@@ -4,6 +4,7 @@
 #include "game/World.h"
 #include "game/ClientPlayer.h"
 #include "gen/game/BaseSection.h"
+#include "gen/physics/CollisionDetect.h"
 
 // ---- BlockStoneCore @ 006eb200 ----
 BlockStoneCore::BlockStoneCore()
@@ -21,21 +22,23 @@ void BlockStoneCore::init(int)
 {
 }
 
+// ---- getClassName @ 0x006eaf6c
 int BlockStoneCore::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockStoneCore";
 }
 
+// ---- getGeomName @ 0x006eaf78
 int BlockStoneCore::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"stonecore";
 }
 
 void BlockStoneCore::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
 }
 
-void BlockStoneCore::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockStoneCore::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
 }
 
@@ -45,8 +48,10 @@ undefined4 BlockStoneCore::hasContainer()
   return 1;
 }
 
-void BlockStoneCore::onBlockAdded(World*, WCoord const&)
+// ---- onBlockAdded @ 0x006eb810 ----
+void BlockStoneCore::onBlockAdded(World* a1, WCoord const& a2)
 {
+  BlockStoneCore::updateState(a1, a2);
 }
 
 
@@ -84,6 +89,7 @@ undefined4 BlockStoneCore::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
+// ---- getBlockGeomID @ 0x006eafb0
 int BlockStoneCore::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   int const *c = reinterpret_cast<int const *>(&arg4);
@@ -94,6 +100,7 @@ int BlockStoneCore::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoo
   return 1;
 }
 
+// ---- getProtoBlockGeomID @ 0x006eafd4
 int BlockStoneCore::getProtoBlockGeomID(int *arg1, int *arg2)
 {
   *arg1 = 0;

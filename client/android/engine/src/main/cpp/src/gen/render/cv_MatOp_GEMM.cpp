@@ -11,6 +11,7 @@ cv::MatOp_GEMM::~MatOp_GEMM()
 }
 
 // ---- elementWise @ 0x01694ef0
+// ---- elementWise @ 0x01694ef0 ----
 undefined4 cv::MatOp_GEMM::elementWise(cv::MatExpr const& a1) const
 {
   return 0;

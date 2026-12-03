@@ -6,10 +6,6 @@ JetpackState::JetpackState()
 {
 }
 
-JetpackState::JetpackState(PlayerControl*)
-{
-}
-
 JetpackState::~JetpackState()
 {
 }

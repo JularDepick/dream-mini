@@ -18,10 +18,11 @@ HardwarePixelBuffer::~HardwarePixelBuffer()
 }
 
 // ---- changeSysTexture @ 0x00e716b0 ----
-void HardwarePixelBuffer::changeSysTexture(int, bool)
+void HardwarePixelBuffer::changeSysTexture(int a1, bool a2)
 {
 }
 
+// ---- getOGLSysTexture @ 0x00f86eb0 ----
 // ---- getOGLSysTexture @ 0x00f86eb0 ----
 undefined4 HardwarePixelBuffer::getOGLSysTexture()
 {

@@ -5,13 +5,42 @@
 #include "gen/game/ClientActor.h"
 #include "gen/game/ClientMob.h"
 #include "gen/game/ClientActorMgr.h"
+#include "gen/th_abi.h"
 
 AILeopardAtk::AILeopardAtk()
 {
 }
 
-AILeopardAtk::AILeopardAtk(ClientMob*, bool, int, int, int, float, float, float)
+// ---- AILeopardAtk @ 0x006b1e9c ----
+AILeopardAtk::AILeopardAtk(ClientMob* param_2, bool param_3, int param_4, int param_5, int param_6, float param_7, float param_8, float param_9)
 {
+  uintptr_t p1 = (uintptr_t)param_2;
+  auto p2 = (bool)param_3;
+  auto p3 = (int32_t)param_4;
+  auto p4 = (int32_t)param_5;
+  auto p5 = (int32_t)param_6;
+  auto p6 = (float)param_7;
+  auto p7 = (float)param_8;
+  auto p8 = (float)param_9;
+  int32_t iVar1 = 0;
+  *thAt<0x18, uint32_t>(this) = p3;
+  *thAt<0x8, uint32_t>(this) = p1;
+  *thAt<0x20, uint32_t>(this) = p5;
+  *thAt<0x24, uint32_t>(this) = p6;
+  *thAt<0x1C, uint32_t>(this) = (p4 * 0x64);
+  *thAt<0x28, uint32_t>(this) = p7;
+  *thAt<0x2C, uint32_t>(this) = p8;
+  *thAt<0xE, uint8_t>(this) = p2;
+  *thAt<0x40, uint32_t>(this) = 0x0;
+  *thAt<0x44, uint32_t>(this) = 0x0;
+  *thAt<0x48, uint32_t>(this) = 0x0;
+  *thAt<0x50, uint32_t>(this) = 0x0;
+  *thAt<0x30, uint32_t>(this) = 0x0;
+  *thAt<0x34, uint32_t>(this) = 0x0;
+  *thAt<0x3C, uint32_t>(this) = 0x0;
+  *thAt<0x4C, uint32_t>(this) = 0x0;
+  *thAt<0x4, uint32_t>(this) = 0x3;
+  return;
 }
 
 AILeopardAtk::~AILeopardAtk()
@@ -23,8 +52,29 @@ undefined4 AILeopardAtk::willRun()
   return (undefined4)0;
 }
 
+// ---- continueRun @ 0x006b218c ----
 int AILeopardAtk::continueRun()
 {
+  uintptr_t const self = (uintptr_t)this;
+  uintptr_t const mob = *(uint32_t *)(self + 0x8);
+  uintptr_t const piVar1 = (uintptr_t)reinterpret_cast<ClientActor *>(mob)->getToAttackTarget();
+
+  if (piVar1 == 0)
+    return 0;
+  if ((int32_t)((code *)(uintptr_t)(*(uint32_t *)piVar1 + 0xb4))() != 0)
+    return 0;
+  if (*(int32_t *)(piVar1 + 0x18) >= 0)
+    return 0;
+  if (*(int8_t *)(self + 0x38) == 0) {
+    if ((int32_t)atkDist(reinterpret_cast<ClientActor *>(piVar1)) == 0 &&
+        reinterpret_cast<NavigationPath *>((uintptr_t)*(uint32_t *)(mob + 0xbc))->noPath() != 0)
+      /* 0x4c 为正时取 1, 否则 0 (原库符号位折叠). */
+      return ((uint32_t)((*(int32_t *)(self + 0x4c) >> 0x1f) - *(int32_t *)(self + 0x4c))) >> 0x1f;
+    return 1;
+  }
+  uintptr_t const home = *(uint32_t *)(piVar1 + 0xa8);
+  return (uint32_t)reinterpret_cast<ClientMob *>(mob)->isInHomeDist(
+      *(int32_t *)(home + 0x3c), *(int32_t *)(home + 0x40), *(int32_t *)(home + 0x44));
 }
 
 // ---- start @ 0x006b1e10 ----

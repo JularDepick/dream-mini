@@ -6,10 +6,6 @@ CvModule::CvModule()
 {
 }
 
-CvModule::CvModule(CvModuleInfo*)
-{
-}
-
 CvModule::~CvModule()
 {
 }

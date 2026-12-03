@@ -11,13 +11,15 @@ physx::Dy::PxsPreIntegrateTask::~PxsPreIntegrateTask()
 {
 }
 
+// ---- run @ 01251374 ----
 void physx::Dy::PxsPreIntegrateTask::run()
 {
+  return;
 }
 
-int physx::Dy::PxsPreIntegrateTask::getName()
+const char* physx::Dy::PxsPreIntegrateTask::getName() const
 {
-  return (int)0;
+  return "PxsDynamics.preIntegrate";
 }
 
 void physx::Dy::PxsPreIntegrateTask::addReference()

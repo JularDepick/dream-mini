@@ -18,9 +18,10 @@ void LogBlockMaterial::init(int)
 {
 }
 
+// ---- getClassName @ 0x00dc7838
 int LogBlockMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"LogBlockMaterial";
 }
 
 // ---- renderTexRotByDir @ 00dc78b4

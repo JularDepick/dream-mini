@@ -16,9 +16,10 @@ Ogre::RuntimeClass const* Ogre::Texture::getRTTI() const
 }
 
 // ---- getAlphaTexture @ 00e7c134
+// ---- getAlphaTexture @ 0x00e7c134 ----
 undefined4 Texture::getAlphaTexture()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 // ---- UpdateSelf @ 00e7c138

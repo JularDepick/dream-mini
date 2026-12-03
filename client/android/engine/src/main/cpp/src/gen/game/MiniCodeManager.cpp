@@ -10,6 +10,9 @@
 
 #include "data/RecordPkgManager.h"
 
+#include "gen/game/ModManager.h"
+#include "gen/game/World.h"
+#include "gen/render/Ogre_ScriptVM.h"
 MiniCodeManager::MiniCodeManager()
 {
 }
@@ -255,6 +258,8 @@ void MiniCodeManager::initShortcuts()
 {
 }
 
+
+
 undefined4 MiniCodeManager::isEduScriptExist(long long, char const*)
 {
   return (undefined4)0;
@@ -266,8 +271,13 @@ bool MiniCodeManager::isMiniCodeRTStart()
   return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x110))) != 0);
 }
 
+// ---- jimuLuaReflectToJs @ 0x00fc7c9c
 void MiniCodeManager::jimuLuaReflectToJs(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
 {
+  if (*thAt<0x1C, uint32_t>(this)) {
+    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(this) + 0x1C))((void *)(uintptr_t)(this));
+  }
+  return;
 }
 
 int MiniCodeManager::loadEduScript(long long, char const*, int)
@@ -278,6 +288,8 @@ int MiniCodeManager::loadEduScript(long long, char const*, int)
 void MiniCodeManager::loadTerrainMod()
 {
 }
+
+
 
 void MiniCodeManager::notifyPosChanged(int, float)
 {
@@ -295,12 +307,22 @@ void MiniCodeManager::onLeaveWorldBefore()
 {
 }
 
+
+
+// ---- onLostFocus @ 0x00FC7E20 ----
 void MiniCodeManager::onLostFocus()
 {
+  if (!(*(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0x88 << 1))))) {
+    undefined4 _t0 = (*(code *)(uintptr_t)(*(uint32_t *)(uintptr_t)((uintptr_t)this) + 0x1C))((uintptr_t)((uintptr_t)this));
+    undefined4 _t1 = (*(code *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(*thAt<0x58, uint32_t>(this)) + 0x6F4))) + 0x1C))((uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(*thAt<0x58, uint32_t>(this)) + 0x6F4))));
+  }
 }
 
+// ---- onResume @ 0x00fc5720
 void MiniCodeManager::onResume()
 {
+  MiniCodeManager::playBGM((bool)(*thAt<0xD0, uint8_t>(this)));
+  return;
 }
 
 void MiniCodeManager::playBGM(bool)
@@ -488,7 +510,6 @@ void MiniCodeManager::startMiniCodeRT(int, int)
 {
 }
 
-// ---- startMiniCodeRTFromSnapShot @ 00fc68f0 ----
 void MiniCodeManager::startMiniCodeRTFromSnapShot()
 {
   if ((*thAt<0x11c, uint8_t>(this)) != 0) {

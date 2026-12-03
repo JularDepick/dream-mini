@@ -17,9 +17,10 @@ BTNodeWait::~BTNodeWait()
   /* BTNodeTask::~BTNodeTask() 由 C++ 析构链隐式调用; 原生体仅写虚表槽 (+0x00), 按规则跳过. */
 }
 
+// ---- GetType @ 0x00fbfa54
 int BTNodeWait::GetType() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BTNodeWait";
 }
 
 undefined4 BTNodeWait::SetParam(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, BTLuaData const&)

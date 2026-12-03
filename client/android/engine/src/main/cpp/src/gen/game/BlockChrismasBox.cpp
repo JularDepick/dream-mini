@@ -14,9 +14,10 @@ void BlockChrismasBox::init(int)
 {
 }
 
+// ---- getClassName @ 0x00dc2074
 int BlockChrismasBox::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockChrismasBox";
 }
 
 void BlockChrismasBox::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

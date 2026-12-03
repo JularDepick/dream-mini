@@ -6,10 +6,6 @@ SSEventData::SSEventData()
 {
 }
 
-SSEventData::SSEventData(ScriptSupportEvent*)
-{
-}
-
 SSEventData::~SSEventData()
 {
 }

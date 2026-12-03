@@ -59,22 +59,7 @@ int Ogre::Archive::serializeArray(_cg_tmpl_std_vector_Ogre_MaterialParamTrack_st
   return (int)0;
 }
 
-int Ogre::Archive::serializeArray(_cg_tmpl_std_vector_Ogre_MotionElementData_std_allocator_Ogre_MotionElementData)
-{
-  return (int)0;
-}
-
 int Ogre::Archive::serializeRawArray(_cg_tmpl_std_vector_Ogre_BaseKeyFrameArray_AnimRange_std_allocator_Ogre_BaseKeyFrameArray_AnimRange)
-{
-  return (int)0;
-}
-
-int Ogre::Archive::serializeRawArray(_cg_tmpl_std_vector_Ogre_ModelAnchor_std_allocator_Ogre_ModelAnchor)
-{
-  return (int)0;
-}
-
-int Ogre::Archive::serializeRawArray(_cg_tmpl_std_vector_Ogre_PECollisionFace_std_allocator_Ogre_PECollisionFace)
 {
   return (int)0;
 }

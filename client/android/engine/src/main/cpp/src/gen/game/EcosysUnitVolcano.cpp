@@ -6,8 +6,10 @@ EcosysUnitVolcano::EcosysUnitVolcano()
 {
 }
 
+// ---- ~EcosysUnitVolcano @ 0x00e11800 ----
 EcosysUnitVolcano::~EcosysUnitVolcano()
 {
+  return;
 }
 
 int EcosysUnitVolcano::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

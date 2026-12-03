@@ -16,9 +16,10 @@ BlockPiecePlaque::~BlockPiecePlaque()
   return;
 }
 
+// ---- getClassName @ 0x006d26bc
 int BlockPiecePlaque::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockPiecePlaque";
 }
 
 // ---- hasContainer @ 006d26c8
@@ -37,7 +38,7 @@ undefined4 BlockPiecePlaque::getPlaceBlockData(World*, WCoord const&, DirectionT
   return (undefined4)0;
 }
 
-void BlockPiecePlaque::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void BlockPiecePlaque::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlayer* a3)
 {
 }
 

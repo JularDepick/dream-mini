@@ -32,8 +32,10 @@ physx::BigConvexDataBuilder::BigConvexDataBuilder(physx::Gu::ConvexHullData cons
 
 // ---- ~BigConvexDataBuilder @ 0x011b7ce8
 // 原库空体: 三个槽都不持有内存.
+// ---- ~BigConvexDataBuilder @ 011b7ce8 ----
 physx::BigConvexDataBuilder::~BigConvexDataBuilder()
 {
+  return;
 }
 
 static_assert(sizeof(physx::BigConvexDataBuilder) == 12, "sizeof mismatch for physx::BigConvexDataBuilder");

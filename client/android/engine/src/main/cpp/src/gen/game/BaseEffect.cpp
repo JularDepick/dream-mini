@@ -6,8 +6,10 @@ BaseEffect::BaseEffect()
 {
 }
 
+// ---- ~BaseEffect @ 0x0078bef4 ----
 BaseEffect::~BaseEffect()
 {
+  return;
 }
 
 // ---- tick @ 0078bef8

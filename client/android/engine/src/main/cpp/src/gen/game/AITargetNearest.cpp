@@ -8,10 +8,6 @@ AITargetNearest::AITargetNearest()
 {
 }
 
-AITargetNearest::AITargetNearest(ClientMob*, int, bool, float, float)
-{
-}
-
 // ---- ~AITargetNearest @ 0x006bc8a0
 AITargetNearest::~AITargetNearest()
 {

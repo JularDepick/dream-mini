@@ -7,10 +7,6 @@ ChunkGenPlanetSpace::ChunkGenPlanetSpace()
 {
 }
 
-ChunkGenPlanetSpace::ChunkGenPlanetSpace(World*, bool, unsigned int, unsigned int, ChunkIndex, ChunkIndex)
-{
-}
-
 ChunkGenPlanetSpace::~ChunkGenPlanetSpace()
 {
 }
@@ -90,7 +86,7 @@ void ChunkGenPlanetSpace::geneBottomChunkData(ChunkGenData&, unsigned char*&, in
 {
 }
 
-void ChunkGenPlanetSpace::generateAirLandTerrain(ChunkGenData&, int, int, _cg_tmpl_std_vector_int_std_allocator_int)
+void ChunkGenPlanetSpace::generateAirLandTerrain(ChunkGenData& a1, int a2, int a3, _cg_tmpl_std_vector_int_std_allocator_int a4)
 {
 }
 

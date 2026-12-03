@@ -23,9 +23,10 @@ int * IconBar::CreateClone()
   return (int *)clone;
 }
 
+// ---- GetTypeName @ 0x00f1ef50
 int IconBar::GetTypeName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"IconBar";
 }
 
 // ---- isFrame @ 00f1ef5c

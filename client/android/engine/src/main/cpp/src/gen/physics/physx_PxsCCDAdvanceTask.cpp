@@ -11,13 +11,15 @@ physx::PxsCCDAdvanceTask::~PxsCCDAdvanceTask()
 {
 }
 
+// ---- run @ 012f0efc ----
 void physx::PxsCCDAdvanceTask::run()
 {
+  return;
 }
 
-int physx::PxsCCDAdvanceTask::getName()
+const char* physx::PxsCCDAdvanceTask::getName() const
 {
-  return (int)0;
+  return "PxsContext.CCDAdvance";
 }
 
 void physx::PxsCCDAdvanceTask::addReference()

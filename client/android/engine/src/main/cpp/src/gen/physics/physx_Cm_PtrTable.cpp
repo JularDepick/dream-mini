@@ -15,8 +15,10 @@ physx::Cm::PtrTable::PtrTable()
 }
 
 // ---- ~PtrTable @ 0x0143ea5c ----
+// ---- ~PtrTable @ 0143ea5c ----
 physx::Cm::PtrTable::~PtrTable()
 {
+  return;
 }
 
 void physx::Cm::PtrTable::add(void*, physx::Cm::PtrTableStorageManager&)

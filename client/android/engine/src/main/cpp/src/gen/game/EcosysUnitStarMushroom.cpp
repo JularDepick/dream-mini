@@ -6,12 +6,10 @@ EcosysUnitStarMushroom::EcosysUnitStarMushroom()
 {
 }
 
-EcosysUnitStarMushroom::EcosysUnitStarMushroom(int, int, int, int)
-{
-}
-
+// ---- ~EcosysUnitStarMushroom @ 0x0098c538 ----
 EcosysUnitStarMushroom::~EcosysUnitStarMushroom()
 {
+  return;
 }
 
 int EcosysUnitStarMushroom::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

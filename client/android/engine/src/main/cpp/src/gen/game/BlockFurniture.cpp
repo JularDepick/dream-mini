@@ -3,6 +3,7 @@
 #include "gen/game/BlockFurniture.h"
 #include "gen/th_abi.h"
 #include <new>
+#include "game/ClientActor.h"
 
 BlockFurniture::BlockFurniture()
 {
@@ -14,13 +15,18 @@ BlockFurniture::~BlockFurniture()
   /* 原库体只有 vptr 改写与基类析构转调, 宿主编译器在析构入口自行布置 vptr 并串接基类析构, 故空体即等价. */
 }
 
+// ---- getClassName @ 0x00db087c
 int BlockFurniture::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockFurniture";
 }
 
-void BlockFurniture::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+// ---- onBlockPlacedBy @ 0x00db0a04
+void BlockFurniture::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlayer* a3)
 {
+  uintptr_t _t0 = ((ClientActor *)(uintptr_t)(a3))->getCurPlaceDir();
+  uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + 0x50))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
+  return;
 }
 
 // ---- newObject @ 006c33d0

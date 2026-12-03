@@ -14,9 +14,10 @@ BlockHiveFull::~BlockHiveFull()
   return;
 }
 
+// ---- getClassName @ 0x00dbbcbc
 int BlockHiveFull::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockHiveFull";
 }
 
 void BlockHiveFull::onBlockDestroyedBy(World*, WCoord const&, int, BLOCK_DESTROY_REASON_T, ClientActor*)

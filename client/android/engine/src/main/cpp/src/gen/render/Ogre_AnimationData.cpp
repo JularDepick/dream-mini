@@ -6,9 +6,29 @@
 #include "gen/render/Ogre_BoneTrack.h"
 #include "gen/th_abi.h"
 
+// ---- AnimationData @ 0x00eb94bc ----
+// 原库: 引用计数 1, +0xc 标志字节 1, 资源名/收集槽清零, 然后 +0x14..+0x40 十二字清零,
+// +0x48/+0x4c 清零. +0x44 原库不写.
 Ogre::AnimationData::AnimationData()
 
 {
+  this->mRefCount = 1;
+  this->mFlag0c = 1;
+  this->mCollectionArg = 0;
+  *thAt<0x14, unsigned int>(this) = 0;
+  *thAt<0x18, unsigned int>(this) = 0;
+  *thAt<0x1c, unsigned int>(this) = 0;
+  *thAt<0x20, unsigned int>(this) = 0;
+  *thAt<0x24, unsigned int>(this) = 0;
+  this->f0028_u32 = 0;
+  this->f002c_ptr = 0;
+  this->f0030_ptr = 0;
+  this->f0034_ptr = 0;
+  this->f0038_ptr = 0;
+  this->f003c_ptr = 0;
+  this->f0040_ptr = 0;
+  this->f0048_u32 = 0;
+  this->f004c_u32 = 0;
 }
 
 Ogre::AnimationData::~AnimationData()

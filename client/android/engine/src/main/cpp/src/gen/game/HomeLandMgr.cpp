@@ -386,14 +386,6 @@ void HomeLandMgr::setSummonPet()
 {
 }
 
-void HomeLandMgr::setSummonPet(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, int, int, int)
-{
-}
-
-void HomeLandMgr::setSummonPet(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, int, int, int, WCoord, ClientPlayer*)
-{
-}
-
 void HomeLandMgr::setTranverseChunkSwitch(bool)
 {
 }
@@ -406,17 +398,9 @@ void HomeLandMgr::spawnNewAnimal(_cg_tmpl_std_basic_string_char_std_char_traits_
 {
 }
 
-void HomeLandMgr::spawnNewAnimal(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, int, int, bool)
-{
-}
-
 int HomeLandMgr::spawnPet(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool, unsigned int, unsigned int, unsigned int, WCoord, ClientPlayer*)
 {
   return (int)0;
-}
-
-void HomeLandMgr::spawnPet(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool, unsigned int, unsigned int, unsigned int, int, int, int, ClientPlayer*)
-{
 }
 
 void HomeLandMgr::tick()
@@ -448,10 +432,6 @@ void HomeLandMgr::updateHomeLandLivesList(_cg_tmpl_std_basic_string_char_std_cha
 }
 
 void HomeLandMgr::updateHomelandPetData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, int, int, int, WCoord, bool)
-{
-}
-
-void HomeLandMgr::updateHomelandPetData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, int, int, int, int, int, int, bool)
 {
 }
 

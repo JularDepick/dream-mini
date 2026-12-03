@@ -6,8 +6,10 @@ EcosysUnitVines::EcosysUnitVines()
 {
 }
 
+// ---- ~EcosysUnitVines @ 0x00e116c0 ----
 EcosysUnitVines::~EcosysUnitVines()
 {
+  return;
 }
 
 int EcosysUnitVines::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

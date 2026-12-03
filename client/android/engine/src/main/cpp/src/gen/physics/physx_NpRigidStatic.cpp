@@ -67,8 +67,12 @@ undefined4 physx::NpRigidStatic::NpActorTemplate_vt9()
   return (undefined4)0;
 }
 
-void physx::NpRigidStatic::NpRigidActorTemplate(float)
+// ---- NpRigidActorTemplate @ 012eaf40 ----
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void physx::NpRigidStatic::NpRigidActorTemplate(float p1)
 {
+  *thAt<0xc, uint32_t>(this) = p1;
+  return;
 }
 
 void physx::NpRigidStatic::NpRigidActorTemplate(physx::PxActorFlag::Enum, bool)

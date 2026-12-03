@@ -6,10 +6,6 @@ MpActorManager::MpActorManager()
 {
 }
 
-MpActorManager::MpActorManager(World*)
-{
-}
-
 MpActorManager::~MpActorManager()
 {
 }

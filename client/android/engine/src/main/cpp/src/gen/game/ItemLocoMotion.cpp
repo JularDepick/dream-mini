@@ -11,10 +11,6 @@ ItemLocoMotion::ItemLocoMotion()
   f002c_u32 = 0xcU;
 }
 
-ItemLocoMotion::ItemLocoMotion(ClientItem*)
-{
-}
-
 // ---- ~ItemLocoMotion @ 00d76c40 ----
 ItemLocoMotion::~ItemLocoMotion()
 {

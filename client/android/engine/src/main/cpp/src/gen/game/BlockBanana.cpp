@@ -14,9 +14,10 @@ BlockBanana::~BlockBanana()
   return;
 }
 
+// ---- getClassName @ 0x00d92afc
 int BlockBanana::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockBanana";
 }
 
 int BlockBanana::getGeomName()

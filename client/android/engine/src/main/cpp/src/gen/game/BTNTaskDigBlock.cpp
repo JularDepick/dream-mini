@@ -10,9 +10,10 @@ BTNTaskDigBlock::~BTNTaskDigBlock()
 {
 }
 
+// ---- GetType @ 0x00fc00fc
 int BTNTaskDigBlock::GetType() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BTNTaskDigBlock";
 }
 
 undefined4 BTNTaskDigBlock::SetParam(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, BTLuaData const&)

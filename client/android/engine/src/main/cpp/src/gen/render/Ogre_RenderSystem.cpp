@@ -36,6 +36,7 @@ Ogre::ColourValue RenderSystem::GetScreenColor()
 // ---- getD3DDevice @ 00e7c054
 // 原库固定返回 0(反汇编即 movs r0,#0 / bx lr).
 // ---- getD3DDevice_2 @ 0x00e7c054
+// ---- getD3DDevice @ 0x00e7c054 ----
 undefined4 RenderSystem::getD3DDevice()
 {
   return 0;

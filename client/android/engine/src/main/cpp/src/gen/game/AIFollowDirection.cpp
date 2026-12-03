@@ -8,10 +8,6 @@ AIFollowDirection::AIFollowDirection()
 {
 }
 
-AIFollowDirection::AIFollowDirection(ClientMob*, float)
-{
-}
-
 // ---- ~AIFollowDirection @ 006aeb60
 AIFollowDirection::~AIFollowDirection()
 {

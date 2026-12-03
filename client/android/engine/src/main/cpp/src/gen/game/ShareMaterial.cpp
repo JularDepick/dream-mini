@@ -6,10 +6,6 @@ ShareMaterial::ShareMaterial()
 {
 }
 
-ShareMaterial::ShareMaterial(bool, int)
-{
-}
-
 ShareMaterial::~ShareMaterial()
 {
 }

@@ -5,6 +5,11 @@
 #include "gen/physics/physx_ptr_slot.h"
 #include "gen/physics/physx_PxSerializationContext.h"
 #include "gen/th_abi.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 physx::Ext::FixedJoint::FixedJoint()
 {
@@ -266,7 +271,8 @@ int * physx::Ext::FixedJoint::createObject(unsigned char*&, physx::PxDeserializa
   return 0;
 }
 
-void physx::Ext::FixedJoint::importExtraData(physx::PxDeserializationContext&)
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void physx::Ext::FixedJoint::importExtraData(physx::PxDeserializationContext& p1)
 {
 }
 

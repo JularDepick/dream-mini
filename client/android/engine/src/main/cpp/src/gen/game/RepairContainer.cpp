@@ -6,7 +6,7 @@ RepairContainer::RepairContainer()
 {
 }
 
-RepairContainer::RepairContainer(int, int)
+RepairContainer::RepairContainer(int a1, int a2)
 {
 }
 

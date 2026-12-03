@@ -11,13 +11,15 @@ physx::Bp::SortAggregateBoundsParallel::~SortAggregateBoundsParallel()
 {
 }
 
+// ---- run @ 01306f40 ----
 void physx::Bp::SortAggregateBoundsParallel::run()
 {
+  return;
 }
 
-int physx::Bp::SortAggregateBoundsParallel::getName()
+const char* physx::Bp::SortAggregateBoundsParallel::getName() const
 {
-  return (int)0;
+  return "SortAggregateBoundsParallel";
 }
 
 void physx::Bp::SortAggregateBoundsParallel::addReference()

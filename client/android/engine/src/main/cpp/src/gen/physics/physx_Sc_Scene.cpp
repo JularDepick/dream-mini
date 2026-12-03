@@ -44,6 +44,11 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 namespace {
 
@@ -650,8 +655,21 @@ void physx::Sc::Scene::initContactsIterator(physx::Sc::ContactIterator&, physx::
 {
 }
 
+// ---- initDominanceMatrix @ 0x012a14ac
+// 原库: 从 +0x9dc 起 (先自增到 +0x9e0) 到 +0xa5c 之前, 逐字写 ~(0xfffffffe 逐次左移),
+//   即 1, 3, 7 ... (非多态类, 裸偏移).
 void physx::Sc::Scene::initDominanceMatrix()
 {
+  unsigned char* base = reinterpret_cast<unsigned char*>(this);
+  unsigned int mask = 0xfffffffeu;
+  unsigned int* cur = reinterpret_cast<unsigned int*>(base + 0x9dc);
+  unsigned int* const end = reinterpret_cast<unsigned int*>(base + 0xa5c);
+  do
+  {
+    ++cur;
+    *cur = ~mask;
+    mask <<= 1;
+  } while (cur != end);
 }
 
 void physx::Sc::Scene::integrateKinematicPose()
@@ -678,7 +696,7 @@ void physx::Sc::Scene::notifyInteractionActivated(physx::Sc::Interaction*)
 {
 }
 
-void physx::Sc::Scene::notifyInteractionDeactivated(physx::Sc::Interaction*)
+void physx::Sc::Scene::notifyInteractionDeactivated(physx::Sc::Interaction* p1)
 {
 }
 
@@ -761,11 +779,11 @@ void physx::Sc::Scene::preallocateContactManagers(physx::PxBaseTask*)
 {
 }
 
-void physx::Sc::Scene::prefetchForRemove(physx::Sc::BodyCore const&)
+void physx::Sc::Scene::prefetchForRemove(physx::Sc::BodyCore const& p1)
 {
 }
 
-void physx::Sc::Scene::prefetchForRemove(physx::Sc::StaticCore const&)
+void physx::Sc::Scene::prefetchForRemove(physx::Sc::StaticCore const& p1)
 {
 }
 
@@ -1022,7 +1040,7 @@ void physx::Sc::Scene::setVisualizationCullingBox(physx::PxBounds3 const& bounds
   }
 }
 
-void physx::Sc::Scene::setVisualizationParameter(physx::PxVisualizationParameter::Enum, float)
+void physx::Sc::Scene::setVisualizationParameter(physx::PxVisualizationParameter::Enum p1, float p2)
 {
 }
 
@@ -1050,7 +1068,7 @@ void physx::Sc::Scene::stepSetupSolve(physx::PxBaseTask*)
 {
 }
 
-void physx::Sc::Scene::swapInActiveBodyList(physx::Sc::BodySim&)
+void physx::Sc::Scene::swapInActiveBodyList(physx::Sc::BodySim& p1)
 {
 }
 

@@ -6,10 +6,6 @@ AIBumpAttack::AIBumpAttack()
 {
 }
 
-AIBumpAttack::AIBumpAttack(ClientMob*, int, int, int, int, float, float, float, int)
-{
-}
-
 // ---- ~AIBumpAttack @ 0x006a55e4
 AIBumpAttack::~AIBumpAttack()
 {

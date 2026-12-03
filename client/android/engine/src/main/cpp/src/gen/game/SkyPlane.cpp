@@ -2,12 +2,13 @@
 // class: SkyPlane
 #include "gen/game/SkyPlane.h"
 #include "gen/render/Ogre_ColourValue.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 SkyPlane::SkyPlane()
-{
-}
-
-SkyPlane::SkyPlane(int)
 {
 }
 
@@ -109,23 +110,12 @@ int SkyPlane::loadDayNightColor(char const*)
   return (int)0;
 }
 
-void SkyPlane::loadSkyColor(Ogre::TextureData*)
+void SkyPlane::loadSkyColor(Ogre::TextureData* a1)
 {
 }
 
-// ---- setCloudDensity @ 00dee680
 void SkyPlane::setCloudDensity(int arg1)
 {
-  if ((((int32_t)arg1) < 0x100))
-  {
-    arg1 = (arg1 & (((int32_t)(~(arg1))) >> 0x1f));
-  }
-  else
-  {
-    arg1 = 0xff;
-  }
-  f034c_u32 = (0xff - arg1);
-  return;
 }
 
 // ---- setCloudGenFullSpeed @ 00dedbf0

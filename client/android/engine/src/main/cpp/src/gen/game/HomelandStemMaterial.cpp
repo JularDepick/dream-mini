@@ -20,14 +20,16 @@ void HomelandStemMaterial::init(int)
 {
 }
 
+// ---- getClassName @ 0x00dbfcd8
 int HomelandStemMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"HomelandStemMaterial";
 }
 
+// ---- getGeomName @ 0x00dbfcec
 int HomelandStemMaterial::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"hurbs";
 }
 
 void HomelandStemMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

@@ -6,8 +6,10 @@ EcosysUnitSwamp::EcosysUnitSwamp()
 {
 }
 
+// ---- ~EcosysUnitSwamp @ 0x00e10ed8 ----
 EcosysUnitSwamp::~EcosysUnitSwamp()
 {
+  return;
 }
 
 int EcosysUnitSwamp::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

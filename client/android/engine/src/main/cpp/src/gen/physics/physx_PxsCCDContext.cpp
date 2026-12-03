@@ -67,6 +67,8 @@ void physx::PxsCCDContext::updateCCDEnd()
 }
 
 // ---- verifyCCDBegin @ 0x012f3ec8 ----
+// ---- verifyCCDBegin @ 012f3ec8 ----
 void physx::PxsCCDContext::verifyCCDBegin()
 {
+  return;
 }

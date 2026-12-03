@@ -14,7 +14,7 @@ public:
   ClientActorThrowable();
   // ---- virtual functions, in vtable slot order ----
   virtual void save(flatbuffers::FlatBufferBuilder&);  // vt[0]
-  virtual void load(void const*, int);  // vt[2]
+  virtual void load(uintptr_t p1, int p2);  // vt[2]
   virtual void update(float);  // vt[11]
   virtual void onCollideWithPlayer(ClientPlayer*);  // vt[12]
   virtual void onCull(Ogre::CullResult*, Ogre::CullFrustum*);  // vt[31]

@@ -12,10 +12,6 @@ AIFleeSun::AIFleeSun()
 {
 }
 
-AIFleeSun::AIFleeSun(ClientMob*, float)
-{
-}
-
 // ---- ~AIFleeSun @ 006add70
 AIFleeSun::~AIFleeSun()
 {

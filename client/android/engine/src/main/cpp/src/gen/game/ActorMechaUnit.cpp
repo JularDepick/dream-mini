@@ -16,7 +16,7 @@ void ActorMechaUnit::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ActorMechaUnit::load(void const*, int)
+void ActorMechaUnit::load(uintptr_t p1, int n2)
 {
 }
 

@@ -6,10 +6,6 @@ ASEnvironmentOptions::ASEnvironmentOptions()
 {
 }
 
-ASEnvironmentOptions::ASEnvironmentOptions(int, bool, double, double, int, bool)
-{
-}
-
 static_assert(sizeof(ASEnvironmentOptions_layout32) == 28, "sizeof mismatch for ASEnvironmentOptions");
 static_assert(offsetof(ASEnvironmentOptions_layout32, f0001_u8) == 1, "offset mismatch");
 static_assert(offsetof(ASEnvironmentOptions_layout32, f0005_u8) == 5, "offset mismatch");

@@ -6,8 +6,10 @@ EcosysUnitReeds::EcosysUnitReeds()
 {
 }
 
+// ---- ~EcosysUnitReeds @ 0x00e10690 ----
 EcosysUnitReeds::~EcosysUnitReeds()
 {
+  return;
 }
 
 int EcosysUnitReeds::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

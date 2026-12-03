@@ -7,10 +7,6 @@ ParticleNode::ParticleNode()
 {
 }
 
-ParticleNode::ParticleNode(ParticleTemplate*)
-{
-}
-
 ParticleNode::~ParticleNode()
 {
 }
@@ -78,7 +74,7 @@ void ParticleNode::setParticleCommonVar(ParticleUnit&)
 {
 }
 
-void ParticleNode::setTexture(Ogre::Texture*, float const*)
+void ParticleNode::setTexture(Ogre::Texture* a1, float const* a2)
 {
 }
 

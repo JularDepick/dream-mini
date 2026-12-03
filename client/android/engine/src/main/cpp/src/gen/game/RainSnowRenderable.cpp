@@ -18,7 +18,7 @@ void RainSnowRenderable::update(unsigned int)
 {
 }
 
-void RainSnowRenderable::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
+void RainSnowRenderable::render(Ogre::SceneRenderer* a1, Ogre::ShaderEnvData const& a2)
 {
 }
 

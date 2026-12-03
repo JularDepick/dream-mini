@@ -18,11 +18,6 @@ void Ogre::VehicleArticulationCreate::createVehicle(Ogre::VehicleCreateMesh cons
 {
 }
 
-int Ogre::VehicleArticulationCreate::createVehicle(bool)
-{
-  return (int)0;
-}
-
 int Ogre::VehicleArticulationCreate::createVehicleActor(physx::PxVehicleChassisData const&, physx::PxArticulationReducedCoordinate*, physx::PxArticulationLink*)
 {
   return (int)0;

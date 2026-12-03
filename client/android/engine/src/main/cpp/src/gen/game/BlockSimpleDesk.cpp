@@ -2,6 +2,7 @@
 // class: BlockSimpleDesk
 #include "gen/game/BlockSimpleDesk.h"
 #include "gen/game/BaseSection.h"
+#include "gen/physics/CollisionDetect.h"
 
 BlockSimpleDesk::BlockSimpleDesk()
 {
@@ -15,9 +16,10 @@ BlockSimpleDesk::~BlockSimpleDesk()
   return;
 }
 
+// ---- getClassName @ 0x006e38e8
 int BlockSimpleDesk::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockSimpleDesk";
 }
 
 // ---- getGeomName @ 006e3928
@@ -31,7 +33,7 @@ undefined4 BlockSimpleDesk::createBlockProtoMesh(int)
   return (undefined4)0;
 }
 
-void BlockSimpleDesk::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockSimpleDesk::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
 }
 
@@ -56,6 +58,7 @@ void BlockSimpleDesk::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYP
 {
 }
 
+// ---- getBlockGeomID @ 0x006e38f4
 int BlockSimpleDesk::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   int const *c = reinterpret_cast<int const *>(&arg4);
@@ -66,6 +69,7 @@ int BlockSimpleDesk::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCo
   return 1;
 }
 
+// ---- getProtoBlockGeomID @ 0x006e391c
 int BlockSimpleDesk::getProtoBlockGeomID(int *arg1, int *arg2)
 {
   *arg1 = 0;

@@ -6,10 +6,6 @@ internalABP::BoxManager::BoxManager()
 {
 }
 
-internalABP::BoxManager::BoxManager(physx::Bp::FilterType::Enum)
-{
-}
-
 internalABP::BoxManager::~BoxManager()
 {
 }

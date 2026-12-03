@@ -372,8 +372,23 @@ void physx::Sc::ShapeCore::exportExtraData(physx::PxSerializationContext&)
 
 // ---- importExtraData @ 0x012b8668 (未重写) ----
 // 原库: 类型 5/6 时把 ctx+0x04 的对齐指针写进索引槽并推进 ctx+0x04.
-void physx::Sc::ShapeCore::importExtraData(physx::PxDeserializationContext&)
+// ---- importExtraData @ 012b8668 ----
+void physx::Sc::ShapeCore::importExtraData(physx::PxDeserializationContext& p1)
 {
+  uint32_t uVar1;
+  if (*(int32_t *)((unsigned char *)this + 0x44) == 5) {
+    uVar1 = *(int32_t *)((unsigned char *)((&p1)) + 0x4) + 0xfU & 0xfffffff0;
+    *(uint32_t *)((unsigned char *)((&p1)) + 0x4) = uVar1 + (uint32_t)*(uint16_t *)((unsigned char *)this + 0x78) * 2;
+    *(uint32_t *)((unsigned char *)this + 0x74) = uVar1;
+    return;
+  }
+  if (*(int32_t *)((unsigned char *)this + 0x44) == 6) {
+    uVar1 = *(int32_t *)((unsigned char *)((&p1)) + 0x4) + 0xfU & 0xfffffff0;
+    *(uint32_t *)((unsigned char *)((&p1)) + 0x4) = uVar1 + (uint32_t)*(uint16_t *)((unsigned char *)this + 0x64) * 2;
+    *(uint32_t *)((unsigned char *)this + 0x60) = uVar1;
+    return;
+  }
+  return;
 }
 
 // ---- resolveReferences @ 0x012b86f4 (未重写) ----

@@ -12,10 +12,6 @@ BombLocoMotion::BombLocoMotion()
   f002c_u32 = 0x31U;
 }
 
-BombLocoMotion::BombLocoMotion(ClientActor*)
-{
-}
-
 // ---- ~BombLocoMotion @ 00ce4238 ----
 BombLocoMotion::~BombLocoMotion()
 {

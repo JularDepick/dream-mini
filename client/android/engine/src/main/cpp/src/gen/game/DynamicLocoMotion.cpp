@@ -6,20 +6,24 @@ DynamicLocoMotion::DynamicLocoMotion()
 {
 }
 
-DynamicLocoMotion::DynamicLocoMotion(VehicleDynamic*)
-{
-}
-
+// ---- ~DynamicLocoMotion @ 0x00e42b18 ----
 DynamicLocoMotion::~DynamicLocoMotion()
 {
+  return;
 }
 
+// ---- tick @ 0x00e42b1c ----
 void DynamicLocoMotion::tick()
 {
+  updateQuat();
+  updatePos();
 }
 
-void DynamicLocoMotion::update(float)
+// ---- update @ 0x00e42b30 ----
+void DynamicLocoMotion::update(float a1)
 {
+  updateQuat();
+  updatePos();
 }
 
 void DynamicLocoMotion::updateQuat()

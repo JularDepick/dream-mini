@@ -11,9 +11,9 @@ OnOverlapCreatedTask::~OnOverlapCreatedTask()
   return;
 }
 
-int OnOverlapCreatedTask::getName()
+const char* OnOverlapCreatedTask::getName() const
 {
-  return (int)0;
+  return "OnOverlapCreatedTask";
 }
 
 void OnOverlapCreatedTask::runInternal()

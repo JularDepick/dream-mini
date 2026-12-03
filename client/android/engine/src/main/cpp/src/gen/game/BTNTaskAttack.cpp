@@ -11,9 +11,10 @@ BTNTaskAttack::~BTNTaskAttack()
 {
 }
 
+// ---- GetType @ 0x00fbfb74
 int BTNTaskAttack::GetType() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BTNTaskAttack";
 }
 
 undefined4 BTNTaskAttack::SetParam(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, BTLuaData const&)

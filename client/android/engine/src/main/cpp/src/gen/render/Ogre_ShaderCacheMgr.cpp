@@ -11,11 +11,6 @@ undefined4 Ogre::ShaderCacheMgr::getShadeCache(char const*)
   return (undefined4)0;
 }
 
-int * Ogre::ShaderCacheMgr::getShadeProper(Ogre::ShaderCache*, _cg_tmpl_fixed_bitset_128_unsigned_long_long_const)
-{
-  return 0;
-}
-
 int * Ogre::ShaderCacheMgr::getShadeProper(char const*, _cg_tmpl_fixed_bitset_128_unsigned_long_long_const)
 {
   return 0;

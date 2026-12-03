@@ -15,6 +15,11 @@
 #include <stdint.h>
 
 #include "gen/physics/physx_ptr_slot.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 namespace {
 // 车轮块元素步长 (原库立即数 0x1c0 = sizeof(PxVehicleWheels4DynData))
@@ -199,7 +204,7 @@ void physx::PxVehicleWheelsDynData::setToRestState()
 // ---- copy @ 0x013f22bc (未落地)
 // 原库按 0x1c0 步长在四个车轮块之间深拷贝旋转/滑移/shader 数据; 分支依赖块内 0x1b4/0x1b8
 // 标志, 需要车轮块字段名与 shader 语义, 本批不做.
-void physx::PxVehicleWheelsDynData::copy(physx::PxVehicleWheelsDynData const&, unsigned int, unsigned int)
+void physx::PxVehicleWheelsDynData::copy(physx::PxVehicleWheelsDynData const& p1, unsigned int, unsigned int_2)
 {
 }
 

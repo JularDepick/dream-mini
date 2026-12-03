@@ -7,10 +7,6 @@ ActorVision::ActorVision()
 {
 }
 
-ActorVision::ActorVision(ClientActor*)
-{
-}
-
 // ---- ~ActorVision @ 0x00d4d4ec ----
 ActorVision::~ActorVision()
 {

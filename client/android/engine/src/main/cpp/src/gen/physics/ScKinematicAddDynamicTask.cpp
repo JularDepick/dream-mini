@@ -11,9 +11,9 @@ ScKinematicAddDynamicTask::~ScKinematicAddDynamicTask()
   return;
 }
 
-int ScKinematicAddDynamicTask::getName()
+const char* ScKinematicAddDynamicTask::getName() const
 {
-  return (int)0;
+  return "ScScene.KinematicAddDynamicTask";
 }
 
 void ScKinematicAddDynamicTask::runInternal()

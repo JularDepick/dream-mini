@@ -18,9 +18,10 @@ void HomelandLogMaterial::init(int)
 {
 }
 
+// ---- getClassName @ 0x00dbd310
 int HomelandLogMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"HomelandLogMaterial";
 }
 
 // ---- renderTexRotByDir @ 00dbd328

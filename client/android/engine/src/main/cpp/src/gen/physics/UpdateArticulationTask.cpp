@@ -11,9 +11,9 @@ UpdateArticulationTask::~UpdateArticulationTask()
   return;
 }
 
-int UpdateArticulationTask::getName()
+const char* UpdateArticulationTask::getName() const
 {
-  return (int)0;
+  return "UpdateArticulationTask";
 }
 
 void UpdateArticulationTask::runInternal()

@@ -24,8 +24,86 @@ void ActorBoat::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ActorBoat::load(void const*, int)
+// ---- load @ 0x00cd2ba8 ----
+void ActorBoat::load(uintptr_t p1, int n2)
 {
+  intptr_t param_1 = (intptr_t)this;
+  int *param_2 = (int *)(intptr_t)p1;
+  uint16_t uVar1;
+  intptr_t iVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  uint *puVar5;
+  uint uVar6;
+  int *piVar7;
+  undefined4 *puVar8;
+  uint16_t *puVar9;
+
+  iVar2 = 0;
+  if (4 < *(uint16_t *)((intptr_t)param_2 - *param_2)) {
+    uVar6 = (uint)((uint16_t *)((intptr_t)param_2 - *param_2))[2];
+    piVar7 = (int *)((intptr_t)param_2 + uVar6);
+    if (uVar6 != 0) {
+      iVar2 = (intptr_t)piVar7 + *piVar7;
+    }
+  }
+  ClientActor::loadActorCommon((uintptr_t)iVar2);
+  uVar3 = 0;
+  if ((6 < *(uint16_t *)((intptr_t)param_2 - *param_2)) && (uVar6 = (uint)((uint16_t *)((intptr_t)param_2 - *param_2))[3], uVar6 != 0)) {
+    uVar3 = *(undefined4 *)((intptr_t)param_2 + uVar6);
+  }
+  init((int)uVar3);
+  uVar3 = 0;
+  uVar4 = 0;
+  if ((8 < *(uint16_t *)((intptr_t)param_2 - *param_2)) && (uVar6 = (uint)((uint16_t *)((intptr_t)param_2 - *param_2))[4], uVar6 != 0)) {
+    puVar8 = (undefined4 *)((intptr_t)param_2 + uVar6);
+    uVar3 = *puVar8;
+    uVar4 = puVar8[1];
+  }
+  *(undefined4 *)(param_1 + 0x40) = uVar3;
+  *(undefined4 *)(param_1 + 0x44) = uVar4;
+  puVar9 = (uint16_t *)((intptr_t)param_2 - *param_2);
+  uVar1 = *puVar9;
+  if (uVar1 < 0xb) {
+    iVar2 = (intptr_t)*(uint32_t *)(param_1 + 0xb0);
+    uVar3 = 0;
+  } else {
+    piVar7 = (int *)((intptr_t)param_2 + (uint)puVar9[5]);
+    if (((puVar9[5] != 0) &&
+         (puVar5 = (uint *)((intptr_t)piVar7 + *piVar7), puVar5 != (uint *)0x0)) &&
+        (*puVar5 != 0)) {
+      uVar6 = puVar5[2];
+      *(uint *)(param_1 + 0x1c8) = puVar5[1];
+      *(uint *)(param_1 + 0x1cc) = uVar6;
+      if (1 < *puVar5) {
+        uVar6 = puVar5[4];
+        *(uint *)(param_1 + 0x1d0) = puVar5[3];
+        *(uint *)(param_1 + 0x1d4) = uVar6;
+      }
+      puVar9 = (uint16_t *)((intptr_t)param_2 - *param_2);
+      uVar1 = *puVar9;
+    }
+    iVar2 = (intptr_t)*(uint32_t *)(param_1 + 0xb0);
+    if ((uVar1 < 0xd) || (puVar9[6] == 0)) {
+      uVar3 = 0;
+    } else {
+      uVar3 = *(undefined4 *)((intptr_t)param_2 + (uint)puVar9[6]);
+    }
+  }
+  *(undefined4 *)(iVar2 + 8) = uVar3;
+  if (n2 == 0) {
+    iVar2 = (intptr_t)*(uint32_t *)(param_1 + 0xb0);
+    uVar3 = __fb(__asf(*(uint32_t *)(iVar2 + 8)) * 5.0f);
+    *(undefined4 *)(iVar2 + 8) = uVar3;
+  }
+  iVar2 = (intptr_t)*(uint32_t *)(param_1 + 0xb0);
+  uVar3 = *(undefined4 *)(iVar2 + 8);
+  uVar4 = *(undefined4 *)(iVar2 + 0xc);
+  if ((__asf(*(uint32_t *)&uVar3) == 0.0f) ||
+      (__asf(*(uint32_t *)&uVar3) > __asf(*(uint32_t *)&uVar4))) {
+    *(undefined4 *)(iVar2 + 8) = uVar4;
+  }
+  return;
 }
 
 void ActorBoat::tick()

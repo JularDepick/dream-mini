@@ -20,7 +20,7 @@ void FullyCustomModelMgr::addDownload(_cg_tmpl_std_basic_string_char_std_char_tr
 {
 }
 
-void FullyCustomModelMgr::afterLoadMapPackingFcm(long long, int, int)
+void FullyCustomModelMgr::afterLoadMapPackingFcm(long long, int a2, int a3)
 {
 }
 
@@ -205,10 +205,6 @@ void FullyCustomModelMgr::loadResFullyCustomModel()
 {
 }
 
-void FullyCustomModelMgr::loadResFullyCustomModel(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
-{
-}
-
 int FullyCustomModelMgr::moveFcmRes(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, FullyCustomModel*, ResourceFolderSetInfo*)
 {
   return (int)0;
@@ -336,7 +332,7 @@ void FullyCustomModelMgr::setCustomKeyFrame(int, _cg_tmpl_std_basic_string_char_
 {
 }
 
-void FullyCustomModelMgr::setCustomSequenceEndtime(int, int)
+void FullyCustomModelMgr::setCustomSequenceEndtime(int a1, int a2)
 {
 }
 
@@ -435,3 +431,7 @@ static_assert(offsetof(FullyCustomModelMgr_layout32, f0108_u32) == 264, "offset 
 static_assert(offsetof(FullyCustomModelMgr_layout32, f010c_u32) == 268, "offset mismatch");
 static_assert(offsetof(FullyCustomModelMgr_layout32, f0110_u32) == 272, "offset mismatch");
 static_assert(offsetof(FullyCustomModelMgr_layout32, f0114_u32) == 276, "offset mismatch");
+
+void FullyCustomModelMgr::loadResFullyCustomModel(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+{
+}

@@ -70,8 +70,14 @@ undefined4 VineMaterial::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
+// ---- getRenderColor @ 0x006f2978
 void VineMaterial::getRenderColor()
 {
+  *(uint8_t *)((uintptr_t)this + 0x0) = 0xFF;
+  *(uint8_t *)((uintptr_t)this + 0x1) = 0xFF;
+  *(uint8_t *)((uintptr_t)this + 0x2) = 0xFF;
+  *(uint8_t *)((uintptr_t)this + 0x3) = 0xFF;
+  return;
 }
 
 // ---- isDoubleSide @ 006f2974

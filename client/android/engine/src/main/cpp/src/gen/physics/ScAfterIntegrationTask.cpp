@@ -11,9 +11,9 @@ ScAfterIntegrationTask::~ScAfterIntegrationTask()
   return;
 }
 
-int ScAfterIntegrationTask::getName()
+const char* ScAfterIntegrationTask::getName() const
 {
-  return (int)0;
+  return "ScScene.afterIntegrationTask";
 }
 
 void ScAfterIntegrationTask::runInternal()

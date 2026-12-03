@@ -15,9 +15,10 @@ BlockGodStatueBase::~BlockGodStatueBase()
   return;
 }
 
+// ---- getClassName @ 0x00db4db8
 int BlockGodStatueBase::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockGodStatueBase";
 }
 
 int BlockGodStatueBase::getGeomName()
@@ -42,6 +43,7 @@ undefined4 BlockGodStatueBase::convertDataByRotate(int arg1, int arg2)
   return arg1;
 }
 
+// ---- getBlockGeomID @ 0x00db4e30
 int BlockGodStatueBase::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   int const *c = reinterpret_cast<int const *>(&arg4);

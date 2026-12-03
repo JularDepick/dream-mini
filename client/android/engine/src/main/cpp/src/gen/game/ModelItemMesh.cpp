@@ -5,20 +5,13 @@
 #include "gen/render/Ogre_Entity.h"
 #include "gen/render/Ogre_Model.h"
 #include "gen/th_abi.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 ModelItemMesh::ModelItemMesh()
-{
-}
-
-ModelItemMesh::ModelItemMesh(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, int, ITEM_MESH_TYPE)
-{
-}
-
-ModelItemMesh::ModelItemMesh(int, int, int, ITEM_MESH_TYPE)
-{
-}
-
-ModelItemMesh::ModelItemMesh(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, int, ITEM_MESH_TYPE)
 {
 }
 
@@ -38,7 +31,7 @@ void ModelItemMesh::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 {
 }
 
-void ModelItemMesh::playMotion(char const*, bool, int, float)
+void ModelItemMesh::playMotion(char const* a1, bool a2, int a3, float a4)
 {
 }
 
@@ -107,12 +100,13 @@ undefined4 ModelItemMesh::getModelType()
   return 2;
 }
 
-void ModelItemMesh::stopMotion(int)
+// ---- stopMotion @ 0x00b04120
+void ModelItemMesh::stopMotion(int a1)
 {
-}
-
-void ModelItemMesh::switchModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
-{
+  if (*(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0xA0 << 1)))) {
+    ((Ogre::Entity *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0xA0 << 1)))))->stopMotion((int)(a1));
+  }
+  return;
 }
 
 void ModelItemMesh_subvt1::printMemStat(_cg_ph_sFILE*)

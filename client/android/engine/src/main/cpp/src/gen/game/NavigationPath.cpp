@@ -7,7 +7,7 @@ NavigationPath::NavigationPath()
 {
 }
 
-NavigationPath::NavigationPath(ClientActor*)
+NavigationPath::NavigationPath(ClientActor* a1)
 {
 }
 
@@ -65,23 +65,8 @@ undefined4 NavigationPath::getPathSearchRange()
   return (undefined4)0;
 }
 
-undefined4 NavigationPath::getPathTo(ClientActor*, ClientActor*, int, bool, bool, bool, bool, bool, int)
-{
-  return (undefined4)0;
-}
-
 void NavigationPath::getPathTo(ClientActor*, WCoord const&, int, bool, bool, bool, bool, bool, int)
 {
-}
-
-undefined4 NavigationPath::getPathTo(ClientActor*, int, int)
-{
-  return (undefined4)0;
-}
-
-undefined4 * NavigationPath::getPathTo(int, int, int, int, int)
-{
-  return (undefined4 *)0;
 }
 
 int NavigationPath::getPathableYPos()
@@ -104,9 +89,17 @@ int NavigationPath::isSafeToStandAt(WCoord const&, WCoord const&, WCoord const&,
   return (int)0;
 }
 
+// ---- noPath @ 00995414 ----
 uint NavigationPath::noPath()
 {
-  return (uint)0;
+  uint result = 1;
+  if (*thAt<0x10, uint8_t>(this) != 0) {
+    uintptr_t path = *thAt<0x0c, uintptr_t>(this);
+    if (path == 0) {
+      result = 0;
+    }
+  }
+  return result;
 }
 
 void NavigationPath::pathFollow()
@@ -136,7 +129,7 @@ void NavigationPath::tryMoveTo(ClientActor*, float, int, int)
 
 int NavigationPath::tryMoveTo(int, int, int, float, int, int, bool)
 {
-  return (int)0;
+  return 0;
 }
 
 static_assert(sizeof(NavigationPath_layout32) == 324, "sizeof mismatch for NavigationPath");

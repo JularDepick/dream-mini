@@ -6,6 +6,11 @@
 
 #include <stddef.h>
 #include <string.h>
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 static_assert(sizeof(physx::PxsContext) == 0x730, "PxsContext size");
 static_assert(offsetof(physx::PxsContext, mVisualizationParams) == 0x408, "mVisualizationParams");

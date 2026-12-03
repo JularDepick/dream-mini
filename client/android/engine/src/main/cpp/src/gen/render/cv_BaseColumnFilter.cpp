@@ -2,8 +2,12 @@
 // class: cv::BaseColumnFilter
 #include "gen/render/cv_BaseColumnFilter.h"
 
+// ---- BaseColumnFilter @ 0x017d0680 ----
+// 原库只写 vptr (编译器自动) 与 bf/cn 两个 -1 初值.
 cv::BaseColumnFilter::BaseColumnFilter()
 {
+  f0004_u32 = 0xffffffffu;
+  f0008_u32 = 0xffffffffu;
 }
 
 cv::BaseColumnFilter::~BaseColumnFilter()

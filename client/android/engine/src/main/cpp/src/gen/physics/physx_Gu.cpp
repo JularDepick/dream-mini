@@ -161,8 +161,45 @@ void physx::Gu::computeBoxAroundCapsule(physx::Gu::Capsule const&, physx::Gu::Bo
 {
 }
 
-void physx::Gu::computeBoxPoints(physx::PxBounds3 const&, physx::PxVec3*)
+// ---- computeBoxPoints @ 0x01448a74
+// 原库把 PxBounds3 (min 3 字 + max 3 字) 展开成 8 个顶点, 24 个字逐字写出;
+//   写序按反汇编原样保留 (第 7、8 组内部顺序与前面不同).
+void physx::Gu::computeBoxPoints(physx::PxBounds3 const& bounds, physx::PxVec3* pts)
 {
+  const unsigned int* a = reinterpret_cast<const unsigned int*>(&bounds);
+  unsigned int* o = reinterpret_cast<unsigned int*>(pts);
+
+  o[0] = a[0];
+  o[1] = a[1];
+  o[2] = a[2];
+
+  o[3] = a[3];
+  o[4] = a[1];
+  o[5] = a[2];
+
+  o[6] = a[3];
+  o[7] = a[4];
+  o[8] = a[2];
+
+  o[9] = a[0];
+  o[10] = a[4];
+  o[11] = a[2];
+
+  o[0xc] = a[0];
+  o[0xd] = a[1];
+  o[0xe] = a[5];
+
+  o[0xf] = a[3];
+  o[0x10] = a[1];
+  o[0x11] = a[5];
+
+  o[0x13] = a[4];
+  o[0x14] = a[5];
+  o[0x12] = a[3];
+
+  o[0x16] = a[4];
+  o[0x17] = a[5];
+  o[0x15] = a[0];
 }
 
 void physx::Gu::computeBoxTriImpactData(physx::PxVec3&, physx::PxVec3&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxTriangle const&, float)

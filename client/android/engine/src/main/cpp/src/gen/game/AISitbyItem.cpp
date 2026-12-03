@@ -3,14 +3,15 @@
 #include "gen/game/AISitbyItem.h"
 #include "gen/game/NavigationPath.h"
 #include "game/mps_stubs.h"
+#include "gen/game/ActorLiving.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/ClientMob.h"
+#include "gen/game/ClientActorMgr.h"
+#include "gen/th_abi.h"
 
 static int32_t iRam006ba61c = 0;
 
 AISitbyItem::AISitbyItem()
-{
-}
-
-AISitbyItem::AISitbyItem(ClientMob*, float)
 {
 }
 
@@ -39,8 +40,11 @@ void AISitbyItem::start()
   return;
 }
 
+// ---- reset @ 0x006ba5f0 ----
 void AISitbyItem::reset()
 {
+  *thAtU<0x98, uint32_t>(*thAt<0x8, int32_t>(this)) = (0xFFFFFDFFU & *thAtU<0x98, uint32_t>(*thAt<0x8, int32_t>(this)));
+  return;
 }
 
 // ---- update @ 0x006ba894

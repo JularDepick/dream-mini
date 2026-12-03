@@ -8,10 +8,6 @@ AIWizardFly::AIWizardFly()
 {
 }
 
-AIWizardFly::AIWizardFly(ClientMob*, int, int, int, int)
-{
-}
-
 // ---- ~AIWizardFly @ 006bf0b4
 AIWizardFly::~AIWizardFly()
 {

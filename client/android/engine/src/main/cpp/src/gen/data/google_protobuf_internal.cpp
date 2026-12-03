@@ -30,26 +30,6 @@ void google::protobuf::internal::AllAreInitialized(_cg_tmpl_google_protobuf_Repe
 {
 }
 
-undefined4 google::protobuf::internal::AllAreInitialized(_cg_tmpl_google_protobuf_RepeatedPtrField_google_protobuf_DescriptorProto_const)
-{
-  return (undefined4)0;
-}
-
-undefined4 * google::protobuf::internal::AllAreInitialized(_cg_tmpl_google_protobuf_RepeatedPtrField_google_protobuf_EnumDescriptorProto_const)
-{
-  return (undefined4 *)0;
-}
-
-undefined4 google::protobuf::internal::AllAreInitialized(_cg_tmpl_google_protobuf_RepeatedPtrField_google_protobuf_FieldDescriptorProto_const)
-{
-  return (undefined4)0;
-}
-
-undefined4 google::protobuf::internal::AllAreInitialized(_cg_tmpl_google_protobuf_RepeatedPtrField_google_protobuf_UninterpretedOption_const)
-{
-  return (undefined4)0;
-}
-
 // ---- DefaultLogHandler @ 0x0163fca4 (100 字节)
 // 原库体: fprintf(stderr, "[libprotobuf %s %s:%d] %s\\n", level_names[level], filename, line, msg);
 //         fflush(stderr). level_names = {"INFO","WARNING","ERROR","FATAL"}

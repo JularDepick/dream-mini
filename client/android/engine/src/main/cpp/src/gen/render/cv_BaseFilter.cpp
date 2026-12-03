@@ -2,8 +2,14 @@
 // class: cv::BaseFilter
 #include "gen/render/cv_BaseFilter.h"
 
+// ---- BaseFilter @ 0x017d1d78 ----
+// 原库只写 vptr (编译器自动) 与四个 -1 初值: 形参 -1 表示"由 set 侧补齐".
 cv::BaseFilter::BaseFilter()
 {
+  f0004_u32 = 0xffffffffu;
+  f0008_u32 = 0xffffffffu;
+  f000c_u32 = 0xffffffffu;
+  f0010_u32 = 0xffffffffu;
 }
 
 cv::BaseFilter::~BaseFilter()

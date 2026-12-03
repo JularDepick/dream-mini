@@ -13,10 +13,6 @@ AIStoreItem::AIStoreItem()
 {
 }
 
-AIStoreItem::AIStoreItem(ClientMob*, int, int, int, int, int, int, float, int, int, float)
-{
-}
-
 // ---- ~AIStoreItem @ 0x006bac28
 AIStoreItem::~AIStoreItem()
 {

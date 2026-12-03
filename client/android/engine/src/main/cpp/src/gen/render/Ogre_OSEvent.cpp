@@ -6,10 +6,6 @@ Ogre::OSEvent::OSEvent()
 {
 }
 
-Ogre::OSEvent::OSEvent(bool, bool)
-{
-}
-
 Ogre::OSEvent::~OSEvent()
 {
 }

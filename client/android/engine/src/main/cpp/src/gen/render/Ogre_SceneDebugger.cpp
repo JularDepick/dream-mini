@@ -11,9 +11,8 @@ Ogre::SceneDebugger::~SceneDebugger()
 }
 
 // ---- doRender @ 0x00eb276c
-void Ogre::SceneDebugger::doRender(Ogre::Camera*, float, float)
+void Ogre::SceneDebugger::doRender(Ogre::Camera* a1, float a2, float a3)
 {
-
 }
 
 // ---- flipBuffer @ 0x00eb2760 ----

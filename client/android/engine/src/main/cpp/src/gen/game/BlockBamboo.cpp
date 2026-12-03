@@ -13,20 +13,23 @@ BlockBamboo::~BlockBamboo()
   // 原库仅写虚表指针 (this+0x0), 位于 vptr 区, 跳过.
 }
 
+// ---- getClassName @ 0x00d92524
 int BlockBamboo::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockBamboo";
 }
 
+// ---- getGeomName @ 0x00d92544
 int BlockBamboo::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"bamboo";
 }
 
 void BlockBamboo::onNotify(World*, WCoord const&, int)
 {
 }
 
+// ---- getBlockGeomID @ 0x00d92550
 int BlockBamboo::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   *arg1 = 0;

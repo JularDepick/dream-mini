@@ -7,6 +7,11 @@
 #include "gen/physics/physx_Gu_BV32Tree.h"
 
 #include <cstddef>
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 // ---- BV32Tree @ 0x015682b8
 physx::Gu::BV32Tree::BV32Tree()
@@ -39,7 +44,7 @@ physx::Gu::BV32Tree::~BV32Tree()
   release();
 }
 
-void physx::Gu::BV32Tree::calculateLeafNode(physx::Gu::BV32Data&)
+void physx::Gu::BV32Tree::calculateLeafNode(physx::Gu::BV32Data& p1)
 {
 }
 

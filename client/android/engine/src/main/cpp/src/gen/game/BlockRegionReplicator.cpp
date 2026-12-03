@@ -19,9 +19,10 @@ void BlockRegionReplicator::init(int)
 {
 }
 
+// ---- getClassName @ 0x006d8ae8
 int BlockRegionReplicator::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockRegionReplicator";
 }
 
 void BlockRegionReplicator::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

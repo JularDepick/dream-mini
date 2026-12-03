@@ -24,9 +24,10 @@ BTNodeRandom::~BTNodeRandom()
   /* BTNodeLogic::~BTNodeLogic() 由 C++ 析构链隐式调用. */
 }
 
+// ---- GetType @ 0x00fbedb8
 int BTNodeRandom::GetType() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BTNodeRandom";
 }
 
 undefined4 BTNodeRandom::SetParam(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, BTLuaData const&)

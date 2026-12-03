@@ -8,6 +8,8 @@
 #include "gen/game/ModelView.h"
 #include "gen/game/AbsARSkeletonTree.h"
 #include "gen/render/Ogre_ModelData.h"
+#include "gen/th_abi.h"
+#include "gen/game/Ogre.h"
 
 static int32_t iRam00fa7920 = 0;
 static int32_t iRam00fa7940 = 0;
@@ -52,8 +54,12 @@ void AbsBodyAR::switchDataShowingPositionFlag()
   return;
 }
 
-void AbsBodyAR::addHighlightBone(char const*)
+// ---- addHighlightBone @ 0x00fa7480 ----
+void AbsBodyAR::addHighlightBone(char const* param_2)
 {
+  uintptr_t p1 = (uintptr_t)param_2;
+  this->drawHighlights(reinterpret_cast<ActorBody *>((uintptr_t)*thAt<0x178, uint32_t>(this)), reinterpret_cast<char const *>((uintptr_t)p1), 0xFF00FFFFU, __builtin_bit_cast(float, 0x3F19999AU));
+  return;
 }
 
 void AbsBodyAR::bindModelViewLeft(char const*)
@@ -274,8 +280,42 @@ void AbsBodyAR::onPostGetActorBodyCache(ActorBody*)
 {
 }
 
+// ---- playLoadingActorBodies @ 0x00fa882c ----
 void AbsBodyAR::playLoadingActorBodies()
 {
+  if ((*thAt<0x1D9, int8_t>(this) == 0x0))
+  {
+    *thAt<0x1D9, uint8_t>(this) = 0x1;
+    if ((*thAt<0x178, int32_t>(this) != 0x0))
+    {
+      reinterpret_cast<ActorBody *>((uintptr_t)*thAt<0x178, int32_t>(this))->playAnimBySeqId(0x16E3C7, 0xffffffff);
+    }
+    if ((*thAt<0x188, int32_t>(this) != 0x0))
+    {
+      reinterpret_cast<ActorBody *>((uintptr_t)*thAt<0x188, int32_t>(this))->playAnimBySeqId(0x16E3C7, 0xffffffff);
+    }
+    if ((*thAt<0x18C, int32_t>(this) != 0x0))
+    {
+      reinterpret_cast<ActorBody *>((uintptr_t)*thAt<0x18C, int32_t>(this))->playAnimBySeqId(0x16E3C7, 0xffffffff);
+    }
+  }
+  else
+  {
+    *thAt<0x1D9, uint8_t>(this) = 0x0;
+    if ((*thAt<0x178, int32_t>(this) != 0x0))
+    {
+      reinterpret_cast<ActorBody *>((uintptr_t)*thAt<0x178, int32_t>(this))->stopAnimBySeqId(0x16E3C7);
+    }
+    if ((*thAt<0x188, int32_t>(this) != 0x0))
+    {
+      reinterpret_cast<ActorBody *>((uintptr_t)*thAt<0x188, int32_t>(this))->stopAnimBySeqId(0x16E3C7);
+    }
+    if ((*thAt<0x18C, int32_t>(this) != 0x0))
+    {
+      reinterpret_cast<ActorBody *>((uintptr_t)*thAt<0x18C, int32_t>(this))->stopAnimBySeqId(0x16E3C7);
+    }
+  }
+  return;
 }
 
 void AbsBodyAR::printBoneNames()
@@ -336,7 +376,7 @@ void AbsBodyAR::setAnimTypeId(int const& arg1)
   return;
 }
 
-void AbsBodyAR::setCurLoopPlayingRow(int)
+void AbsBodyAR::setCurLoopPlayingRow(int a1)
 {
 }
 
@@ -351,12 +391,58 @@ void AbsBodyAR::setGuideMotionTextures(char const*, int, int)
 {
 }
 
-void AbsBodyAR::setGuideMotionVisibility(bool)
+// ---- setGuideMotionVisibility @ 0x00fa80f8
+void AbsBodyAR::setGuideMotionVisibility(bool a1)
 {
+  if ((unsigned)(*thAt<0x7D, uint8_t>(this)) < (unsigned)(a1)) {
+    *thAt<0x6C, uint32_t>(this) = (-1);
+  }
+  *thAt<0x7D, uint8_t>(this) = a1;
+  if (((int)((*thAt<0x5C, uint32_t>(this) - *thAt<0x58, uint32_t>(this))) >> 2)) {
+    if (!(a1)) {
+      if ((int)(*thAt<0x6C, uint32_t>(this)) >= (int)(0)) {
+        if ((unsigned)(*thAt<0x6C, uint32_t>(this)) < (unsigned)(((int)((*thAt<0x5C, uint32_t>(this) - *thAt<0x58, uint32_t>(this))) >> 2))) {
+          uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((*thAt<0x6C, uint32_t>(this) << 2)) + 0x0 + (uintptr_t)(*thAt<0x58, uint32_t>(this))))) + 0x3C))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((*thAt<0x6C, uint32_t>(this) << 2)) + 0x0 + (uintptr_t)(*thAt<0x58, uint32_t>(this))))));
+        }
+      }
+    }
+  }
+  return;
 }
 
+// ---- setLoadingMode @ 0x00fa86dc ----
 void AbsBodyAR::setLoadingMode()
 {
+  uint8_t bVar1 = 0;
+  bVar1 = (*thAt<0x1D7, uint8_t>(this) ^ 0x1);
+  *thAt<0x1D7, uint8_t>(this) = bVar1;
+  if ((bVar1 == 0x0))
+  {
+    reinterpret_cast<ActorBody *>((uintptr_t)*thAt<0x188, uint32_t>(this))->detachUIModelView(reinterpret_cast<ModelView *>((uintptr_t)*thAt<0x170, uint32_t>(this)), 0x0);
+    if ((*thAt<0x188, int32_t>(this) != 0x0))
+    {
+      reinterpret_cast<ActorBody *>((uintptr_t)*thAt<0x178, uint32_t>(this))->attachUIModelView(reinterpret_cast<ModelView *>((uintptr_t)*thAt<0x170, uint32_t>(this)), 0x0, 0x1);
+    }
+    if ((*thAt<0x174, int32_t>(this) != 0x0))
+    {
+      reinterpret_cast<ActorBody *>((uintptr_t)*thAt<0x18C, uint32_t>(this))->detachUIModelView(reinterpret_cast<ModelView *>((uintptr_t)*thAt<0x174, int32_t>(this)), 0x0);
+      reinterpret_cast<ActorBody *>((uintptr_t)*thAt<0x17C, uint32_t>(this))->attachUIModelView(reinterpret_cast<ModelView *>((uintptr_t)*thAt<0x174, uint32_t>(this)), 0x0, 0x1);
+    }
+  }
+  else
+  {
+    reinterpret_cast<ActorBody *>((uintptr_t)*thAt<0x178, uint32_t>(this))->detachUIModelView(reinterpret_cast<ModelView *>((uintptr_t)*thAt<0x170, uint32_t>(this)), 0x0);
+    if ((*thAt<0x188, int32_t>(this) != 0x0))
+    {
+      reinterpret_cast<ActorBody *>((uintptr_t)*thAt<0x188, int32_t>(this))->attachUIModelView(reinterpret_cast<ModelView *>((uintptr_t)*thAt<0x170, uint32_t>(this)), 0x0, 0x1);
+    }
+    if ((*thAt<0x174, int32_t>(this) != 0x0))
+    {
+      reinterpret_cast<ActorBody *>((uintptr_t)*thAt<0x17C, uint32_t>(this))->detachUIModelView(reinterpret_cast<ModelView *>((uintptr_t)*thAt<0x174, int32_t>(this)), 0x0);
+      reinterpret_cast<ActorBody *>((uintptr_t)*thAt<0x18C, uint32_t>(this))->attachUIModelView(reinterpret_cast<ModelView *>((uintptr_t)*thAt<0x174, uint32_t>(this)), 0x0, 0x1);
+    }
+  }
+  return;
 }
 
 // ---- setModelData @ 0x00fa72c8 ----
@@ -405,11 +491,25 @@ void AbsBodyAR::setSimplifyRecordingTick(bool arg1)
   return;
 }
 
-void AbsBodyAR::setUseSDKPointsFitting(bool)
+// ---- setUseSDKPointsFitting @ 0x00fa816c ----
+void AbsBodyAR::setUseSDKPointsFitting(bool param_2)
 {
+  auto p1 = (bool)param_2;
+  if ((*thAt<0x80, int32_t>(this) != 0x0))
+  {
+    *thAtU<0x118, uint8_t>(*thAt<0x80, int32_t>(this)) = p1;
+    if ((*thAtU<0x118, int8_t>(*thAt<0x80, int32_t>(this)) == 0x0))
+    {
+      this->showGameTips(reinterpret_cast<char const *>((uintptr_t)"SDK points fitting OFF"));
+    }
+    else
+    {
+      this->showGameTips(reinterpret_cast<char const *>((uintptr_t)"SDK points fitting ON"));
+    }
+  }
+  return;
 }
 
-// ---- setUseWorldCenter @ 0x00fa7f18 ----
 void AbsBodyAR::setUseWorldCenter(bool arg1)
 {
   f01d0_u8 = (unsigned char)arg1;
@@ -489,21 +589,10 @@ void AbsBodyAR::updateGuideMotions(float)
 {
 }
 
-// ---- updateModelViewLeft @ 0x00fa7094 ----
 void AbsBodyAR::updateModelViewLeft(float arg1)
 {
-  uint32_t uVar1;
-  int32_t iVar1;
-
-  uVar1 = f0170_u32;
-  if ((uVar1 != 0) && (iVar1 = (int32_t)reinterpret_cast<LayoutFrame *>((uintptr_t)uVar1)->IsShown(), iVar1 != 0)) {
-    iVar1 = (int32_t)reinterpret_cast<ModelView *>((uintptr_t)uVar1)->getActorbody(0);
-    if (iVar1 != 0) {
-      reinterpret_cast<ActorBody *>((uintptr_t)iVar1)->update(arg1);
-    }
-  }
-  return;
 }
+
 
 // ---- updateModelViewRight @ 0x00fa70c4 ----
 void AbsBodyAR::updateModelViewRight(float arg1)

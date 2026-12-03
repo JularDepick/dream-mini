@@ -12,10 +12,6 @@ AITempt::AITempt()
 {
 }
 
-AITempt::AITempt(ClientMob*, float, int, bool)
-{
-}
-
 // ---- ~AITempt @ 006bd7a4
 AITempt::~AITempt()
 {

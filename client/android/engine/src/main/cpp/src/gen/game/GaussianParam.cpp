@@ -6,10 +6,6 @@ GaussianParam::GaussianParam()
 {
 }
 
-GaussianParam::GaussianParam(int)
-{
-}
-
 // ---- ~GaussianParam @ 00df6848 ----
 GaussianParam::~GaussianParam()
 {

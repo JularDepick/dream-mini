@@ -8,10 +8,6 @@ AIRestrictSun::AIRestrictSun()
 {
 }
 
-AIRestrictSun::AIRestrictSun(ClientMob*)
-{
-}
-
 // ---- ~AIRestrictSun @ 0x006b93d8
 AIRestrictSun::~AIRestrictSun()
 {

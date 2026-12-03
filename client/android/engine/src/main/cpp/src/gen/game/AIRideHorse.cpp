@@ -8,10 +8,6 @@ AIRideHorse::AIRideHorse()
 {
 }
 
-AIRideHorse::AIRideHorse(ClientMob*, int, int)
-{
-}
-
 // ---- ~AIRideHorse @ 0x006b943c
 AIRideHorse::~AIRideHorse()
 {

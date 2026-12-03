@@ -7,10 +7,6 @@ CBuffer::CBuffer()
 {
 }
 
-CBuffer::CBuffer(unsigned int)
-{
-}
-
 CBuffer::CBuffer(char const*, unsigned int)
 {
 }
@@ -52,17 +48,9 @@ int CBuffer::ReadCurData()
   return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4))) + ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xc))));
 }
 
-void CBuffer::ReadShortString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
-{
-}
-
 undefined4 CBuffer::ReadShortString(unsigned char&)
 {
   return (undefined4)0;
-}
-
-void CBuffer::ReadString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
-{
 }
 
 undefined4 CBuffer::ReadString(unsigned int&)
@@ -195,6 +183,10 @@ void CBuffer::WriteUint8(unsigned char arg1)
 bool CBuffer::isEnd()
 {
   return ((uint32_t)((*(unsigned int *)((char *)(const void *)this + 0x8))) <= (uint32_t)((*(unsigned int *)((char *)(const void *)this + 0xc))));
+}
+
+void CBuffer::ReadString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+{
 }
 
 static_assert(sizeof(CBuffer_layout32) == 20, "sizeof mismatch for CBuffer");

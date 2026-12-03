@@ -51,8 +51,14 @@ undefined4 PlayerSetter::save(flatbuffers::FlatBufferBuilder&)
   return (undefined4)0;
 }
 
-void PlayerSetter::setBaseAttr(PRIME_ATTR_TYPE, float)
+// ---- setBaseAttr @ 0x0079e3f8 ----
+void PlayerSetter::setBaseAttr(PRIME_ATTR_TYPE arg1, float arg2)
 {
+  uint16_t uVar1;
+
+  uVar1 = (uint16_t)(int32_t)arg2;
+  (*(uint16_t *)((char *)this + thOffset<0x04>() + ((int)arg1 + 8) * 2)) = uVar1;
+  return;
 }
 
 void PlayerSetter::setBaseItem(int, int, int)

@@ -9,10 +9,6 @@ ActorVehicleAttrib::ActorVehicleAttrib() : MobAttrib()
   return;
 }
 
-ActorVehicleAttrib::ActorVehicleAttrib(ClientActor*)
-{
-}
-
 // ---- ~ActorVehicleAttrib @ 0x00d2086c ----
 ActorVehicleAttrib::~ActorVehicleAttrib()
 {

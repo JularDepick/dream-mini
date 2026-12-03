@@ -23,5 +23,5 @@ int * physx::pvdsdk::PvdObjectModelMetaData::create(physx::pvdsdk::PvdInputStrea
 // ---- getCurrentPvdObjectModelVersion @ 0x016189b8 ----
 undefined4 physx::pvdsdk::PvdObjectModelMetaData::getCurrentPvdObjectModelVersion()
 {
-  return (undefined4)0;
+  return (undefined4)1;
 }

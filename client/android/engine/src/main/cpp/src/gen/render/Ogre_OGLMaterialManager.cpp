@@ -11,11 +11,6 @@ Ogre::OGLMaterialManager::OGLMaterialManager()
 {
 }
 
-Ogre::OGLMaterialManager::OGLMaterialManager(Ogre::OGLRenderSystem*)
-
-{
-}
-
 Ogre::OGLMaterialManager::~OGLMaterialManager()
 
 {

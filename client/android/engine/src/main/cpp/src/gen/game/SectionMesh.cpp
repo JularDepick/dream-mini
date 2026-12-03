@@ -11,10 +11,6 @@ SectionMesh::SectionMesh()
 {
 }
 
-SectionMesh::SectionMesh(bool)
-{
-}
-
 SectionMesh::~SectionMesh()
 {
 }

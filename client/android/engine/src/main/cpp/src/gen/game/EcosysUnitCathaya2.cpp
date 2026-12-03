@@ -6,8 +6,10 @@ EcosysUnitCathaya2::EcosysUnitCathaya2()
 {
 }
 
+// ---- ~EcosysUnitCathaya2 @ 0x00989438 ----
 EcosysUnitCathaya2::~EcosysUnitCathaya2()
 {
+  return;
 }
 
 int EcosysUnitCathaya2::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

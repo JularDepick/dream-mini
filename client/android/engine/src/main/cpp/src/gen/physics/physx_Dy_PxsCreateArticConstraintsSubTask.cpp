@@ -11,13 +11,15 @@ physx::Dy::PxsCreateArticConstraintsSubTask::~PxsCreateArticConstraintsSubTask()
 {
 }
 
+// ---- run @ 01341744 ----
 void physx::Dy::PxsCreateArticConstraintsSubTask::run()
 {
+  return;
 }
 
-int physx::Dy::PxsCreateArticConstraintsSubTask::getName()
+const char* physx::Dy::PxsCreateArticConstraintsSubTask::getName() const
 {
-  return (int)0;
+  return "PxsDynamics.PxsCreateArticConstraintsSubTask";
 }
 
 void physx::Dy::PxsCreateArticConstraintsSubTask::addReference()

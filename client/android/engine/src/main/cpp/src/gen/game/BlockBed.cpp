@@ -2,6 +2,7 @@
 // class: BlockBed
 #include "gen/game/BlockBed.h"
 #include "gen/game/BaseSection.h"
+#include "gen/physics/CollisionDetect.h"
 
 // ---- BlockBed @ 006bff40 ----
 BlockBed::BlockBed()
@@ -19,9 +20,10 @@ BlockBed::~BlockBed()
   return;
 }
 
+// ---- getClassName @ 0x006bf9fc
 int BlockBed::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockBed";
 }
 
 // ---- getGeomName @ 006bfa48
@@ -35,7 +37,7 @@ undefined4 BlockBed::createBlockProtoMesh(int)
   return (undefined4)0;
 }
 
-void BlockBed::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockBed::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
 }
 
@@ -81,6 +83,7 @@ void BlockBed::ignoreCheckUpBlockWhenNotify(bool arg1)
   return;
 }
 
+// ---- getBlockGeomID @ 0x006bfa20
 int BlockBed::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   int const *c = reinterpret_cast<int const *>(&arg4);

@@ -348,9 +348,15 @@ uint BlockSimpleWindow::canPutOntoPos(WorldProxy*, WCoord const&)
   return (uint)0;
 }
 
-// ---- dropBlockAsItem @ 006e6fdc
-void BlockSimpleWindow::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)
+// ---- dropBlockAsItem @ 0x006e6fdc ----
+void BlockSimpleWindow::dropBlockAsItem(World* param_2, WCoord const& param_3, int param_4, BLOCK_MINE_TYPE param_5, float param_6)
 {
+  uintptr_t p1 = (uintptr_t)param_2;
+  uintptr_t p2 = (uintptr_t)&param_3;
+  auto p3 = (int32_t)param_4;
+  auto p4 = param_5;
+  auto p5 = (float)param_6;
+  return;
 }
 
 // ---- getDrawType @ 006e6fb4

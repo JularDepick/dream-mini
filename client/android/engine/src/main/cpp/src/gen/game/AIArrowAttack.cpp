@@ -7,10 +7,6 @@ AIArrowAttack::AIArrowAttack()
 {
 }
 
-AIArrowAttack::AIArrowAttack(ClientMob*, float, int, int, float, bool)
-{
-}
-
 // ---- ~AIArrowAttack @ 0x006a241c
 AIArrowAttack::~AIArrowAttack()
 {

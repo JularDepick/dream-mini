@@ -6,8 +6,10 @@ EcosysUnitPlanetsPlants::EcosysUnitPlanetsPlants()
 {
 }
 
+// ---- ~EcosysUnitPlanetsPlants @ 0x0098bac4 ----
 EcosysUnitPlanetsPlants::~EcosysUnitPlanetsPlants()
 {
+  return;
 }
 
 int EcosysUnitPlanetsPlants::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

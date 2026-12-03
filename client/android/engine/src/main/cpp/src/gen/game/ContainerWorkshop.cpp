@@ -266,8 +266,47 @@ void ContainerWorkshop::goInOutVehicleWorkshop(int)
 {
 }
 
+// ---- initMachine @ 0x0070f470 ----
 void ContainerWorkshop::initMachine()
 {
+  int32_t iVar1 = 0;
+  int32_t iVar2 = 0;
+  int32_t iVar3 = 0;
+  int32_t iVar4 = 0;
+  int32_t iVar5 = 0;
+  int32_t iVar6 = 0;
+  int32_t iVar7 = 0;
+  iVar1 = *thAt<0xBC, int32_t>(this);
+  iVar4 = (iVar1 + *thAt<0xB0, int32_t>(this));
+  iVar3 = *thAt<0xC0, int32_t>(this);
+  iVar5 = *thAt<0xC4, int32_t>(this);
+  iVar6 = (iVar3 + *thAt<0xB4, int32_t>(this));
+  iVar7 = (iVar5 + *thAt<0xB8, int32_t>(this));
+  iVar2 = iVar1;
+  if ((*thAt<0xB0, int32_t>(this) < 0x1))
+  {
+    iVar2 = iVar4;
+    iVar4 = iVar1;
+  }
+  *thAt<0x178, int32_t>(this) = iVar2;
+  *thAt<0x184, int32_t>(this) = iVar4;
+  iVar2 = iVar3;
+  if ((*thAt<0xB4, int32_t>(this) < 0x1))
+  {
+    iVar2 = iVar6;
+    iVar6 = iVar3;
+  }
+  *thAt<0x17C, int32_t>(this) = iVar2;
+  *thAt<0x188, int32_t>(this) = iVar6;
+  iVar2 = iVar5;
+  if ((*thAt<0xB8, int32_t>(this) < 0x1))
+  {
+    iVar2 = iVar7;
+    iVar7 = iVar5;
+  }
+  *thAt<0x180, int32_t>(this) = iVar2;
+  *thAt<0x18C, int32_t>(this) = iVar7;
+  return;
 }
 
 void ContainerWorkshop::interruptVehicleBuild()
@@ -315,8 +354,66 @@ void ContainerWorkshop::sendItemInfoToClient(int)
 {
 }
 
-void ContainerWorkshop::setDim(int)
+// ---- setDim @ 0x0070f4ec ----
+void ContainerWorkshop::setDim(int param_2)
 {
+  auto p1 = (int32_t)param_2;
+  int32_t iVar1 = 0;
+  uint32_t uVar2 = 0;
+  if ((*thAt<0xC0, int32_t>(this) == (-0x1)))
+  {
+    *thAt<0xBC, uint32_t>(this) = *thAt<0x28, uint32_t>(this);
+    *thAt<0xC0, uint32_t>(this) = *thAt<0x2C, uint32_t>(this);
+    *thAt<0xC4, uint32_t>(this) = *thAt<0x30, uint32_t>(this);
+  }
+  if ((p1 == 0x0))
+  {
+    uVar2 = (*thAt<0xB0, int32_t>(this) >> 0x1f);
+    *thAt<0xB0, uint32_t>(this) = ((*thAt<0xB0, int32_t>(this) + uVar2) ^ uVar2);
+    uVar2 = (*thAt<0xB4, int32_t>(this) >> 0x1f);
+    *thAt<0xB4, uint32_t>(this) = ((*thAt<0xB4, int32_t>(this) + uVar2) ^ uVar2);
+    uVar2 = (*thAt<0xB8, int32_t>(this) >> 0x1f);
+    *thAt<0xB8, uint32_t>(this) = ((*thAt<0xB8, int32_t>(this) + uVar2) ^ uVar2);
+    *thAt<0xBC, int32_t>(this) = (*thAt<0xBC, int32_t>(this) + 0x1);
+  }
+  else
+    if ((p1 == 0x1))
+    {
+      uVar2 = (*thAt<0xB0, int32_t>(this) >> 0x1f);
+      *thAt<0xB0, uint32_t>(this) = ((uVar2 - *thAt<0xB0, int32_t>(this)) ^ uVar2);
+      uVar2 = (*thAt<0xB4, int32_t>(this) >> 0x1f);
+      *thAt<0xB4, uint32_t>(this) = ((*thAt<0xB4, int32_t>(this) + uVar2) ^ uVar2);
+      uVar2 = (*thAt<0xB8, int32_t>(this) >> 0x1f);
+      *thAt<0xB8, uint32_t>(this) = ((uVar2 - *thAt<0xB8, int32_t>(this)) ^ uVar2);
+      *thAt<0xBC, int32_t>(this) = (*thAt<0xBC, int32_t>(this) + (-0x1));
+    }
+    else
+      if ((p1 == 0x2))
+      {
+        iVar1 = *thAt<0xB0, int32_t>(this);
+        uVar2 = (*thAt<0xB8, int32_t>(this) >> 0x1f);
+        *thAt<0xB0, uint32_t>(this) = ((uVar2 - *thAt<0xB8, int32_t>(this)) ^ uVar2);
+        uVar2 = (*thAt<0xB4, int32_t>(this) >> 0x1f);
+        *thAt<0xB4, uint32_t>(this) = ((*thAt<0xB4, int32_t>(this) + uVar2) ^ uVar2);
+        uVar2 = (iVar1 >> 0x1f);
+        *thAt<0xB8, uint32_t>(this) = ((iVar1 + uVar2) ^ uVar2);
+        *thAt<0xC4, int32_t>(this) = (*thAt<0xC4, int32_t>(this) + 0x1);
+      }
+      else
+        if ((p1 == 0x3))
+        {
+          iVar1 = *thAt<0xB0, int32_t>(this);
+          uVar2 = (*thAt<0xB8, int32_t>(this) >> 0x1f);
+          *thAt<0xB0, uint32_t>(this) = ((*thAt<0xB8, int32_t>(this) + uVar2) ^ uVar2);
+          uVar2 = (*thAt<0xB4, int32_t>(this) >> 0x1f);
+          *thAt<0xB4, uint32_t>(this) = ((*thAt<0xB4, int32_t>(this) + uVar2) ^ uVar2);
+          uVar2 = (iVar1 >> 0x1f);
+          *thAt<0xB8, uint32_t>(this) = ((uVar2 - iVar1) ^ uVar2);
+          *thAt<0xC4, int32_t>(this) = (*thAt<0xC4, int32_t>(this) + (-0x1));
+        }
+  *thAt<0xC8, int32_t>(this) = p1;
+  ContainerWorkshop::initMachine();
+  return;
 }
 
 void ContainerWorkshop::setItemInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)

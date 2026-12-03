@@ -6,8 +6,10 @@ EcosysUnitNest::EcosysUnitNest()
 {
 }
 
+// ---- ~EcosysUnitNest @ 0x00e0fca4 ----
 EcosysUnitNest::~EcosysUnitNest()
 {
+  return;
 }
 
 int EcosysUnitNest::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

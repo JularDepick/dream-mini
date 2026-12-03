@@ -7,10 +7,6 @@ RocketLocoMotion::RocketLocoMotion()
 {
 }
 
-RocketLocoMotion::RocketLocoMotion(ClientActor*)
-{
-}
-
 // ---- ~RocketLocoMotion @ 00d11c18 ----
 RocketLocoMotion::~RocketLocoMotion()
 {

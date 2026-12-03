@@ -7,10 +7,6 @@ VehicleSection::VehicleSection()
 {
 }
 
-VehicleSection::VehicleSection(VehicleWorld*)
-{
-}
-
 VehicleSection::~VehicleSection()
 {
 }
@@ -20,8 +16,13 @@ int VehicleSection::getWorld()
   return (int)0;
 }
 
+// ---- getOrigin @ 0x00d8e9b4
 void VehicleSection::getOrigin()
 {
+  *(uint32_t *)((uintptr_t)this + 0x0) = 0;
+  *thAt<0x4, uint32_t>(this) = 0;
+  *thAt<0x8, uint32_t>(this) = 0;
+  return;
 }
 
 // ---- getBiomeGen @ 00d8e9c0

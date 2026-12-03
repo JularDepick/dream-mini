@@ -6,10 +6,6 @@ MobEventListen::MobEventListen()
 {
 }
 
-MobEventListen::MobEventListen(ClientActor*)
-{
-}
-
 // ---- ~MobEventListen @ 0x006a23b8 ----
 MobEventListen::~MobEventListen()
 {

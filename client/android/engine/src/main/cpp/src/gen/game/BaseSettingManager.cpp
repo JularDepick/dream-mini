@@ -2,12 +2,9 @@
 // class: BaseSettingManager
 #include "gen/game/BaseSettingManager.h"
 #include "gen/game/PlayerSetter.h"
+#include "gen/th_abi.h"
 
 BaseSettingManager::BaseSettingManager()
-{
-}
-
-BaseSettingManager::BaseSettingManager(WorldManager*)
 {
 }
 
@@ -266,22 +263,37 @@ void BaseSettingManager::setPlayerBaseModel(char const*, float, int)
 {
 }
 
-void BaseSettingManager::setPlayerBaseModelData(char const*, int)
+// ---- setPlayerBaseModelData @ 0x0079e5a0 ----
+void BaseSettingManager::setPlayerBaseModelData(char const* param_2, int param_3)
 {
+  uintptr_t p1 = (uintptr_t)param_2;
+  auto p2 = (int32_t)param_3;
+  int32_t iVar1 = 0;
+  int32_t iVar2 = 0;
+  if ((p2 < 0x7))
+  {
+    iVar2 = (((uintptr_t)this + (p2 * 0x70)) + 0x8);
+    iVar1 = reinterpret_cast<PlayerSetter *>((uintptr_t)((uintptr_t)iVar2))->getCustomFuncState(0x1);
+    if ((iVar1 != 0x0))
+    {
+      reinterpret_cast<PlayerSetter *>((uintptr_t)((uintptr_t)iVar2))->setBaseModelData(reinterpret_cast<char const *>((uintptr_t)p1));
+      return;
+    }
+  }
+  reinterpret_cast<PlayerSetter *>((uintptr_t)*thAt<0x4, uint32_t>(this))->setBaseModelData(reinterpret_cast<char const *>((uintptr_t)p1));
+  return;
 }
 
 void BaseSettingManager::setPlayerPermit(int, bool, int)
 {
 }
 
-// ---- setTeamAssignMode @ 0079edd8
 void BaseSettingManager::setTeamAssignMode(int arg1)
 {
   f0440_u32 = arg1;
   return;
 }
 
-// ---- setTeamEnable @ 0x0079ed94 ----
 void BaseSettingManager::setTeamEnable(int team, bool enable)
 {
   if ((unsigned int)team < 7) {

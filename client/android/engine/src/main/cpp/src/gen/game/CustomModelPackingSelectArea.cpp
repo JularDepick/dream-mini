@@ -2,9 +2,25 @@
 // class: CustomModelPackingSelectArea
 #include "gen/game/CustomModelPackingSelectArea.h"
 #include "gen/game/WCoord.h"
+#include "gen/th_abi.h"
 
+// ---- CustomModelPackingSelectArea @ 0x0074bef8 ----
 CustomModelPackingSelectArea::CustomModelPackingSelectArea()
 {
+  *thAt<0x4, uint32_t>(this) = 0x0;
+  *thAt<0x8, uint32_t>(this) = 0x0;
+  *thAt<0xC, uint32_t>(this) = 0x0;
+  *thAt<0x10, uint32_t>(this) = 0x0;
+  *thAt<0x14, uint32_t>(this) = 0x0;
+  *thAt<0x18, uint32_t>(this) = 0x0;
+  *thAt<0x1C, uint32_t>(this) = 0x0;
+  *thAt<0x20, uint32_t>(this) = 0x0;
+  *thAt<0x24, uint32_t>(this) = 0x0;
+  *thAt<0x34, uint32_t>(this) = 0x0;
+  *thAt<0x38, uint32_t>(this) = 0x0;
+  *thAt<0x3C, uint32_t>(this) = 0x0;
+  CustomModelPackingSelectArea::init();
+  return;
 }
 
 CustomModelPackingSelectArea::~CustomModelPackingSelectArea()
@@ -51,8 +67,25 @@ undefined4 CustomModelPackingSelectArea::getOperateMode()
   return (*(unsigned int *)((char *)(const void *)this + 0x40));
 }
 
+// ---- init @ 0x0074bec8 ----
 void CustomModelPackingSelectArea::init()
 {
+  *thAt<0x20, uint32_t>(this) = 0xffffffff;
+  *thAt<0x14, uint32_t>(this) = 0xffffffff;
+  *thAt<0x8, uint32_t>(this) = 0xffffffff;
+  *thAt<0x2E, uint16_t>(this) = 0x5;
+  *thAt<0x2C, uint16_t>(this) = 0x63;
+  *thAt<0x2A, uint16_t>(this) = 0x63;
+  *thAt<0x28, uint16_t>(this) = 0x63;
+  *thAt<0x1C, uint32_t>(this) = 0x0;
+  *thAt<0x24, uint32_t>(this) = 0x0;
+  *thAt<0x10, uint32_t>(this) = 0x0;
+  *thAt<0x18, uint32_t>(this) = 0x0;
+  *thAt<0x4, uint32_t>(this) = 0x0;
+  *thAt<0xC, uint32_t>(this) = 0x0;
+  *thAt<0x30, uint8_t>(this) = 0x0;
+  *thAt<0x40, uint32_t>(this) = 0x1;
+  return;
 }
 
 // ---- isValidPos @ 0074bddc
@@ -68,8 +101,39 @@ void CustomModelPackingSelectArea::setOperateDistance(int arg1)
   return;
 }
 
-void CustomModelPackingSelectArea::setOperateMode(PACKING_CM_MODE)
+// ---- setOperateMode @ 0x0074be60 ----
+void CustomModelPackingSelectArea::setOperateMode(PACKING_CM_MODE param_2)
 {
+  auto p1 = param_2;
+  if ((*thAt<0x40, int32_t>(this) != p1))
+  {
+    *thAt<0x40, int32_t>(this) = p1;
+    if ((p1 == 0x1))
+    {
+      *thAt<0x2A, uint16_t>(this) = 0x63;
+      *thAt<0x2C, uint16_t>(this) = 0x63;
+      *thAt<0x28, uint16_t>(this) = 0x63;
+    }
+    else
+      if ((p1 == 0x2))
+      {
+        *thAt<0x2A, uint16_t>(this) = 0x4;
+        *thAt<0x2C, uint16_t>(this) = 0x4;
+        *thAt<0x28, uint16_t>(this) = 0x4;
+      }
+    *thAt<0x20, uint32_t>(this) = 0xffffffff;
+    *thAt<0x14, uint32_t>(this) = 0xffffffff;
+    *thAt<0x8, uint32_t>(this) = 0xffffffff;
+    *thAt<0x1C, uint32_t>(this) = 0x0;
+    *thAt<0x24, uint32_t>(this) = 0x0;
+    *thAt<0x10, uint32_t>(this) = 0x0;
+    *thAt<0x18, uint32_t>(this) = 0x0;
+    *thAt<0x4, uint32_t>(this) = 0x0;
+    *thAt<0xC, uint32_t>(this) = 0x0;
+    *thAt<0x30, uint8_t>(this) = 0x0;
+    CustomModelPackingSelectArea::clearPreBlocksMesh();
+  }
+  return;
 }
 
 // ---- tick @ 0074cc78 ----

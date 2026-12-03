@@ -24,9 +24,10 @@ void BlockTotem::init(int)
 {
 }
 
+// ---- getClassName @ 0x006ef50c
 int BlockTotem::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockTotem";
 }
 
 void BlockTotem::onPlayRandEffect(World*, WCoord const&)
@@ -61,6 +62,7 @@ undefined4 BlockTotem::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
+// ---- getBlockGeomID @ 0x006ef578
 int BlockTotem::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   int const *c = reinterpret_cast<int const *>(&arg4);

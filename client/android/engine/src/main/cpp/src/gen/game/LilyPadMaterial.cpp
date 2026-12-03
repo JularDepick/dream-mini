@@ -2,6 +2,9 @@
 // class: LilyPadMaterial
 #include "gen/game/LilyPadMaterial.h"
 #include "gen/th_abi.h"
+#include "stubs.h"
+#include "gen/game/BaseSection.h"
+#include "gen/game/WCoord.h"
 
 LilyPadMaterial::LilyPadMaterial()
 {
@@ -15,9 +18,10 @@ LilyPadMaterial::~LilyPadMaterial()
   return;
 }
 
+// ---- getClassName @ 0x00dc7298
 int LilyPadMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"LilyPadMaterial";
 }
 
 void LilyPadMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
@@ -79,8 +83,31 @@ undefined4 LilyPadMaterial::blockdata2Item(int arg1)
   return uVar1;
 }
 
-int LilyPadMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
+// ---- getBlockGeomID @ 0x00dc753c ----
+int LilyPadMaterial::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
+  uintptr_t const sec = (uintptr_t)arg3;
+  int32_t const *c = reinterpret_cast<int32_t const *>(&arg4);
+  uint16_t const *puVar1;
+
+  /* 快路径: 分段 vt[5] 仍是原库 BaseSection::getBlock 时 (GOT 0x01bb7364 里存 0x006cd9c1),
+   * 直接按 0x18 的区块块数据基址 + 格内偏移取 16 位格值; 否则回到虚调用. */
+  if (*(uint32_t *)(*(uint32_t *)sec + 0x14) == 0x006cd9c1u) {
+    uint32_t const chunk = *(uint32_t *)(sec + 0x18);
+    puVar1 = chunk == 0
+                 ? reinterpret_cast<uint16_t const *>(sec + 0x94)
+                 : reinterpret_cast<uint16_t const *>(
+                       (uintptr_t)(chunk + (uint32_t)(c[0] | (c[2] << 4) | (c[1] << 8)) * 2));
+  } else {
+    puVar1 = arg3->getBlock(c[0], c[1], c[2]);
+  }
+  *arg1 = 4;
+  /* 位型常数 45.0f / 6.0f 取自镜像槽 uRam00dc75a0 / uRam00dc75a4. */
+  uint32_t uVar3 = (uint32_t)__aeabi_i2f((int32_t)((((uint32_t)*puVar1) & 0x7fff) >> 0xc));
+  uVar3 = (uint32_t)__aeabi_fmul((int32_t)uVar3, 0x42340000);
+  uVar3 = (uint32_t)__aeabi_fadd((int32_t)uVar3, 0x40c00000);
+  *arg2 = (int32_t)__aeabi_f2iz((int32_t)uVar3);
+  return 1;
 }
 
 // ---- getProtoBlockGeomID ----

@@ -13,7 +13,7 @@ public:
   PxsCMDiscreteUpdateTask();
   // ---- virtual functions, in vtable slot order ----
   virtual ~PxsCMDiscreteUpdateTask();  // vt[0..1]
-  virtual int getName();  // vt[3]
+  virtual const char* getName() const;  // vt[3]
   virtual void runInternal();  // vt[8]
   // ---- non-virtual member functions ----
   void processCms(physx::PxcNpThreadContext*);  // 0x01301bb8

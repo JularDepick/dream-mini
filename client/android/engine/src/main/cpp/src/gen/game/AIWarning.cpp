@@ -2,14 +2,13 @@
 // class: AIWarning
 #include "gen/game/AIWarning.h"
 #include "gen/game/NavigationPath.h"
+#include "game/ClientActor.h"
+#include "gen/game/ClientMob.h"
+#include "gen/th_abi.h"
 
 static int32_t iRam006be2b8 = 0;
 
 AIWarning::AIWarning()
-{
-}
-
-AIWarning::AIWarning(ClientMob*, int, int, int)
 {
 }
 
@@ -34,8 +33,17 @@ int AIWarning::continueRun()
   return (int)((*(uint32_t *)((uintptr_t)f0008_ptr + 0x98) & 0x3fffffffu) >> 0x1d);
 }
 
+// ---- start @ 0x006be2bc
 void AIWarning::start()
 {
+  *thAt<0x14, uint32_t>(this) = *thAt<0xC, uint32_t>(this);
+  *thAt<0x18, uint32_t>(this) = *thAt<0x10, uint32_t>(this);
+  *thAt<0x1C, uint32_t>(this) = 0;
+  *(uint32_t *)((uintptr_t)(*thAt<0x8, uint32_t>(this)) + 0x0 + (uintptr_t)((0x97 << 2))) = 0;
+  if ((*(uint32_t *)((uintptr_t)(*thAt<0x8, uint32_t>(this)) + 0x38) | *(uint32_t *)((uintptr_t)(*thAt<0x8, uint32_t>(this)) + 0x3C))) {
+    uintptr_t _t0 = ((ClientMob *)(uintptr_t)(*thAt<0x8, uint32_t>(this)))->mountActor((ClientActor*)(uintptr_t)(0));
+  }
+  return;
 }
 
 // ---- reset @ 0x006be2e4 ----

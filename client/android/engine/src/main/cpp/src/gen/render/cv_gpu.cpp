@@ -23,9 +23,10 @@ void cv::gpu::error(char const*, char const*, int, char const*)
 {
 }
 
+// ---- getCudaEnabledDeviceCount @ 0x01765808 ----
 undefined4 cv::gpu::getCudaEnabledDeviceCount()
 {
-  return (undefined4)0;
+  return 0;
 }
 
 undefined4 cv::gpu::getDevice()

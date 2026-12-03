@@ -2,14 +2,11 @@
 // class: AIRanchWander
 #include "gen/game/AIRanchWander.h"
 #include "gen/game/NavigationPath.h"
+#include "gen/th_abi.h"
 
 static int32_t iRam006b8b34 = 0;
 
 AIRanchWander::AIRanchWander()
-{
-}
-
-AIRanchWander::AIRanchWander(ClientMob*, float, int)
 {
 }
 
@@ -30,8 +27,11 @@ int AIRanchWander::continueRun()
 {
 }
 
+// ---- start @ 0x006b8f08 ----
 void AIRanchWander::start()
 {
+  reinterpret_cast<NavigationPath *>((uintptr_t)*thAtU<0xBC, uint32_t>(*thAt<0x8, int32_t>(this)))->tryMoveTo(*thAt<0xC, uint32_t>(this), *thAt<0x10, uint32_t>(this), *thAt<0x14, uint32_t>(this), *thAt<0x18, uint32_t>(this), 0x2710, 0xffffffff, 0x0);
+  return;
 }
 
 // ---- reset @ 0x006b8f38

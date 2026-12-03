@@ -7,8 +7,24 @@ GrabState::GrabState()
 {
 }
 
-GrabState::GrabState(PlayerControl*)
+// ---- GrabState @ 0x00dfcd3c ----
+GrabState::GrabState(PlayerControl* param_2)
 {
+  uintptr_t p1 = (uintptr_t)param_2;
+  int32_t iVar1 = 0;
+  *thAt<0x20, uint32_t>(this) = ((int32_t)((uintptr_t)this + 0x6));
+  *thAt<0x24, uint32_t>(this) = ((int32_t)((uintptr_t)this + 0x6));
+  *thAt<0x8, uint32_t>(this) = p1;
+  *thAt<0xC, uint32_t>(this) = 0x0;
+  *thAt<0x2C, uint32_t>(this) = 0x0;
+  *thAt<0x10, uint32_t>(this) = 0x0;
+  *thAt<0x18, uint32_t>(this) = 0x0;
+  *thAt<0x1C, uint32_t>(this) = 0x0;
+  *thAt<0x28, uint32_t>(this) = 0x0;
+  *thAt<0xC, uint8_t>(this) = 0x0;
+  *thAt<0x34, uint32_t>(this) = 0x0;
+  *thAt<0x4, uint32_t>(this) = 0x18;
+  return;
 }
 
 GrabState::~GrabState()

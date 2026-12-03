@@ -14,9 +14,10 @@ BlockGlassBottle::~BlockGlassBottle()
   return;
 }
 
+// ---- getClassName @ 0x00db40f8
 int BlockGlassBottle::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockGlassBottle";
 }
 
 void BlockGlassBottle::onPlayRandEffect(World*, WCoord const&)

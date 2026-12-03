@@ -95,7 +95,7 @@ int BlockPhysicsParts::getClassName() const
     return (int)(iRam006d1cec + 0x6d1cea);
 }
 
-void BlockPhysicsParts::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockPhysicsParts::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
 }
 
@@ -148,8 +148,11 @@ undefined4 BlockPhysicsParts::onTrigger(World*, WCoord const&, DirectionType, Cl
   return (undefined4)0;
 }
 
-void BlockPhysicsParts::onNotify(World*, WCoord const&, int)
+// ---- onNotify @ 0x006d1d40
+void BlockPhysicsParts::onNotify(World* a1, WCoord const& a2, int a3)
 {
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + 0x60))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
+  return;
 }
 
 void BlockPhysicsParts::canPutOntoFace(WorldProxy*, WCoord const&, int)

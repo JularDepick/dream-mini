@@ -88,8 +88,14 @@ void AccountData::buyRoleSkin(int, int)
 {
 }
 
+// ---- clearAccountData @ 0x009f9d68
 void AccountData::clearAccountData()
 {
+  *(uint32_t *)((uintptr_t)this + 0x4) = *(uint32_t *)((uintptr_t)this + 0x0);
+  *(uint32_t *)((uintptr_t)this + 0x10) = *(uint32_t *)((uintptr_t)this + 0xc);
+  *(uint32_t *)((uintptr_t)this + 0x1c) = *(uint32_t *)((uintptr_t)this + 0x18);
+  *(uint32_t *)((uintptr_t)this + 0x58) = *(uint32_t *)((uintptr_t)this + 0x54);
+  return;
 }
 
 // ---- clearRole @ 0x009fc458 ----
@@ -108,9 +114,13 @@ void AccountData::delOWScore(long long)
 {
 }
 
-int AccountData::getAccountItem(int)
+// ---- getAccountItem @ 0x009f9a6c
+int AccountData::getAccountItem(int p1)
 {
-  return (int)0;
+  if (getBagSize() <= p1) {
+    return 0;
+  }
+  return (int)((uintptr_t)*(uint32_t *)((uintptr_t)this) + ((uintptr_t)p1 << 3));
 }
 
 int * AccountData::getAccountItemById(int)
@@ -140,9 +150,10 @@ int AccountData::getAlreadyBuyNum(int)
   return (int)0;
 }
 
+// ---- getBagSize @ 0x009f9a60
 int AccountData::getBagSize()
 {
-  return (int)0;
+  return (int32_t)(*(uint32_t *)((uintptr_t)this + 0x4) - *(uint32_t *)((uintptr_t)this + 0x0)) >> 3;
 }
 
 // ---- getCollectUinNum @ 009f9b14
@@ -185,14 +196,16 @@ int AccountData::getHorseNum()
   return ((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x1c))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x18))))) >> (int32_t)(3));
 }
 
+// ---- getMiniBean @ 0x009f9bd0
 uint AccountData::getMiniBean()
 {
-  return (uint)0;
+  return (uint)(((*(uint32_t *)((uintptr_t)this + 0x70) ^ 0x385fd4acu) << 1) >> 1);
 }
 
+// ---- getMiniCoin @ 0x009f9bc0
 uint AccountData::getMiniCoin()
 {
-  return (uint)0;
+  return (uint)(((*(uint32_t *)((uintptr_t)this + 0x6c) ^ 0x385fd4acu) << 1) >> 1);
 }
 
 // ---- getNickModify @ 009f9c18
@@ -217,9 +230,10 @@ undefined4 AccountData::getOWScore(long long)
   return (undefined4)0;
 }
 
-undefined4 AccountData::getPayExtendParams(int)
+// ---- getPayExtendParams @ 0x009f9d2c
+undefined4 AccountData::getPayExtendParams(int p1)
 {
-  return (undefined4)0;
+  return (undefined4)*(uint32_t *)((uintptr_t)this + (((uintptr_t)p1 + 0x24) << 2));
 }
 
 // ---- getQQLoginInfo @ 009f9d64

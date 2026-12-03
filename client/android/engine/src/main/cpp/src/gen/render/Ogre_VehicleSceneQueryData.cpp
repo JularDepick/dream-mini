@@ -6,10 +6,6 @@ Ogre::VehicleSceneQueryData::VehicleSceneQueryData()
 {
 }
 
-Ogre::VehicleSceneQueryData::VehicleSceneQueryData(unsigned int)
-{
-}
-
 Ogre::VehicleSceneQueryData::~VehicleSceneQueryData()
 {
 }

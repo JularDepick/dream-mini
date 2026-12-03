@@ -14,7 +14,7 @@ void ClientActorArrow::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ClientActorArrow::load(void const*, int)
+void ClientActorArrow::load(uintptr_t p1, int n2)
 {
 }
 
@@ -73,11 +73,6 @@ void ClientActorArrow::setShootingActor(ClientActor* arg1)
 }
 
 int ClientActorArrow::shootArrow(World*, ClientActor*, ClientActor*, float, float, bool, ARROW_TYPE)
-{
-  return (int)0;
-}
-
-int ClientActorArrow::shootArrow(World*, ClientActor*, float, ARROW_TYPE, bool)
 {
   return (int)0;
 }

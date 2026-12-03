@@ -6,19 +6,7 @@ cv::GlBuffer::GlBuffer()
 {
 }
 
-cv::GlBuffer::GlBuffer(_cg_ns_cv_GlBuffer_Usage)
-{
-}
-
 cv::GlBuffer::GlBuffer(cv::_InputArray const&, _cg_ns_cv_GlBuffer_Usage)
-{
-}
-
-cv::GlBuffer::GlBuffer(_cg_tmpl_cv_Size_int, int, _cg_ns_cv_GlBuffer_Usage)
-{
-}
-
-cv::GlBuffer::GlBuffer(int, int, int, _cg_ns_cv_GlBuffer_Usage)
 {
 }
 
@@ -49,7 +37,6 @@ undefined4 * cv::GlBuffer::mapHost()
 // ---- release @ 0x016c9370
 void cv::GlBuffer::release()
 {
-
 }
 
 void cv::GlBuffer::unbind()

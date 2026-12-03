@@ -14,14 +14,16 @@ HomelandSaplingMaterial::~HomelandSaplingMaterial()
   return;
 }
 
+// ---- getClassName @ 0x00dbe618
 int HomelandSaplingMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"HomelandSaplingMaterial";
 }
 
+// ---- getGeomName @ 0x00dbe630
 int HomelandSaplingMaterial::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"sapling";
 }
 
 void HomelandSaplingMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

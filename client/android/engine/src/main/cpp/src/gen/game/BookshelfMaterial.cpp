@@ -18,9 +18,10 @@ void BookshelfMaterial::init(int)
 {
 }
 
+// ---- getClassName @ 0x00d97a0c
 int BookshelfMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BookshelfMaterial";
 }
 
 undefined4 BookshelfMaterial::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)

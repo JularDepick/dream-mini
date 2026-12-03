@@ -3,6 +3,13 @@
 #include "gen/game/VehicleMgr.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/ActorVehicleAssemble.h"
+#include "gen/game/ClientActor.h"
+#include "gen/th_abi.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 VehicleMgr::VehicleMgr()
 {
@@ -12,8 +19,13 @@ VehicleMgr::~VehicleMgr()
 {
 }
 
+// ---- VehicleCentroidDisplay @ 0x00a817d8
 void VehicleMgr::VehicleCentroidDisplay(bool)
 {
+  if (((int)((*thAt<0x2C, uint32_t>(this) - *thAt<0x28, uint32_t>(this))) >> 2)) {
+    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x28, uint32_t>(this)))) + 0xE8))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x28, uint32_t>(this)))));
+  }
+  return;
 }
 
 void VehicleMgr::addOneItem(int, bool)
@@ -143,16 +155,22 @@ void VehicleMgr::convertWcoordByRotate(int, WCoord)
 {
 }
 
-void VehicleMgr::createVehicleWithItem(ClientPlayer*, int, int, int, int, int)
+// ---- createVehicleWithItem @ 0x00a816b8
+void VehicleMgr::createVehicleWithItem(ClientPlayer* a1, int a2, int a3, int a4, int a5, int a6)
 {
+unsigned char _lcl[0x45C];
+  if (a1) {
+    if (*(uint32_t *)((uintptr_t)(const void *)&a1 + 0x90)) {
+      uintptr_t _t0 = ((ClientActor *)(uintptr_t)(const void *)&a1)->getCurPlaceDir();
+      *(uint32_t *)(_lcl + 0x3F8) = _t0;
+      *(uint32_t *)(_lcl + 0x3FC) = *(uint32_t *)(_lcl + 0x418);
+      uintptr_t _t1 = (uintptr_t)((ActorVehicleAssemble *)(uintptr_t)(const void *)&a1)->createWithItem((uintptr_t)(const void *)&a2, (int)(a3), (int)(*(uint32_t *)(_lcl + 0x410)), (int)(uintptr_t)(const void *)a1, (int)(a3), (int)(uintptr_t)(const void *)a2);
+    }
+  }
+  return;
 }
 
 int VehicleMgr::doCheckNeighborCore(ClientActor*, WCoord const&, _cg_tmpl_Ogre_HashTable_WCoord_bool_WCoordHashCoder, WCoord const&, WCoord const&)
-{
-  return (int)0;
-}
-
-int VehicleMgr::dropItem(ClientPlayer*, ActorVehicleAssemble*, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
 {
   return (int)0;
 }
@@ -189,8 +207,13 @@ void VehicleMgr::getItemModel(_cg_tmpl_std_basic_string_char_std_char_traits_cha
 {
 }
 
+// ---- getMachineAttribute @ 0x00a81628
 void VehicleMgr::getMachineAttribute(int, bool)
 {
+  if (((int)((*thAt<0x2C, uint32_t>(this) - *thAt<0x28, uint32_t>(this))) >> 2)) {
+    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x28, uint32_t>(this)))) + 0xD4))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x28, uint32_t>(this)))));
+  }
+  return;
 }
 
 void VehicleMgr::getModelIcon(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, int&, int&, int&, int&, int&, int&, int&)

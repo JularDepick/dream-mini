@@ -2,6 +2,7 @@
 // class: BookEditorBlockMaterial
 #include "gen/game/BookEditorBlockMaterial.h"
 #include "gen/game/BaseSection.h"
+#include "gen/physics/CollisionDetect.h"
 
 BookEditorBlockMaterial::BookEditorBlockMaterial()
 {
@@ -15,12 +16,13 @@ BookEditorBlockMaterial::~BookEditorBlockMaterial()
   return;
 }
 
+// ---- getClassName @ 0x00d97434
 int BookEditorBlockMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BookEditorBlockMaterial";
 }
 
-void BookEditorBlockMaterial::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BookEditorBlockMaterial::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
 }
 
@@ -44,6 +46,7 @@ undefined4 BookEditorBlockMaterial::onTrigger(World*, WCoord const&, DirectionTy
   return (undefined4)0;
 }
 
+// ---- getBlockGeomID @ 0x00d97444
 int BookEditorBlockMaterial::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   int const *c = reinterpret_cast<int const *>(&arg4);

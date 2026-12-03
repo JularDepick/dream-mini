@@ -6,10 +6,6 @@ ChunkGenNormal::ChunkGenNormal()
 {
 }
 
-ChunkGenNormal::ChunkGenNormal(World*, bool, unsigned int, unsigned int, ChunkIndex, ChunkIndex)
-{
-}
-
 ChunkGenNormal::~ChunkGenNormal()
 {
 }
@@ -27,7 +23,7 @@ void ChunkGenNormal::createChunkData(unsigned short*&, unsigned char*&, unsigned
 {
 }
 
-void ChunkGenNormal::generateTerrain(unsigned short*, int, int)
+void ChunkGenNormal::generateTerrain(unsigned short* a1, int a2, int a3)
 {
 }
 

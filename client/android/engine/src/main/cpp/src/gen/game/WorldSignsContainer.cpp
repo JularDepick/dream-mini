@@ -2,6 +2,12 @@
 // class: WorldSignsContainer
 #include "gen/game/WorldSignsContainer.h"
 #include "gen/th_abi.h"
+#include "gen/game/BlockSigns.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 WorldSignsContainer::WorldSignsContainer()
 {
@@ -31,8 +37,14 @@ void WorldSignsContainer::enterWorld(World*)
 {
 }
 
+// ---- leaveWorld @ 0x0070b494
 void WorldSignsContainer::leaveWorld()
 {
+  if (*thAt<0x50, uint32_t>(this)) {
+    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x50, uint32_t>(this))) + 0x38))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x50, uint32_t>(this))));
+  }
+  ((WorldContainer *)(uintptr_t)((uintptr_t)this))->leaveWorld();
+  return;
 }
 
 // ---- getObjType @ 0070b484
@@ -90,8 +102,29 @@ undefined4 WorldSignsContainer::getAttrib(int)
   return (undefined4)0;
 }
 
+// ---- applyBlockDir @ 0x0070bd64
 void WorldSignsContainer::applyBlockDir()
 {
+unsigned char _lcl[0x440];
+  if (*thAt<0x50, uint32_t>(this)) {
+    *(uint32_t *)(_lcl + 0x3F0) = 0;
+    *(uint32_t *)(_lcl + 0x3F4) = 0;
+    *(uint32_t *)(_lcl + 0x3F8) = 0;
+    *(uint32_t *)(_lcl + 0x3FC) = (0xFE << 0x16);
+    *(uint32_t *)(_lcl + 0x3D8) = ((uintptr_t)this + 0x28);
+    ((BlockSigns *)(uintptr_t)(((_lcl + 0x400) + 0xC)))->computeTextXform(*(Ogre::WorldPos *)(uintptr_t)(((_lcl + 0x400) + 0x18)), *(Ogre::Quaternion *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x20)), (World*)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x24)), (VehicleWorld*)(uintptr_t)((uintptr_t)this), *(WCoord const *)(uintptr_t)(((_lcl + 0x400) + 0x18)));
+    *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50)) + 0x14) = *(uint32_t *)(_lcl + 0x3F0);
+    *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50)) + 0x18) = *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 0x18)) + 0x4);
+    *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50)) + 0x1C) = *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 0x18)) + 0x8);
+    *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50)) + 0x20) = *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 0x18)) + 0xC);
+    uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50))) + 0x44))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50))));
+    *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50)) + 0x8) = *(uint32_t *)(_lcl + 0x3E4);
+    *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50)) + 0xC) = *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 0xC)) + 0x4);
+    *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50)) + 0x10) = *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 0xC)) + 0x8);
+    uintptr_t _t2 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50))) + 0x44))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50))));
+    uintptr_t _t3 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50))) + 0x2C))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x50))));
+  }
+  return;
 }
 
 void WorldSignsContainer::init()

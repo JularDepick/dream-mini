@@ -14,9 +14,10 @@ MossBlockMaterial::~MossBlockMaterial()
   return;
 }
 
+// ---- getClassName @ 0x006cf350
 int MossBlockMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"MossBlockMaterial";
 }
 
 undefined4 MossBlockMaterial::getDestroyTexture(Block*, BlockTexDesc&)

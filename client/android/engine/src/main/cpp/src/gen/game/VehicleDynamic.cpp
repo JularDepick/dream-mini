@@ -8,10 +8,6 @@ VehicleDynamic::VehicleDynamic()
 {
 }
 
-VehicleDynamic::VehicleDynamic(ActorVehicleAssemble*)
-{
-}
-
 // ---- ~VehicleDynamic @ 0x00e46148 ----
 VehicleDynamic::~VehicleDynamic()
 {

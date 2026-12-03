@@ -9,8 +9,17 @@
 // 原库 getHBuf 等处经 GOT 槽取得的管理器单例指针.
 Ogre::HardwareBufferManager* Ogre::gHardwareBufferManagerSingleton = 0;
 
+// ---- HardwareBufferManager @ 0x01036d1c ----
+// 原库: 管理器单例槽整字落 this, +0x04/+0x08/+0x0c 清零, +0x10 取 Timer::getSystemTick(),
+// +0x14 清零.
 Ogre::HardwareBufferManager::HardwareBufferManager()
 {
+  gHardwareBufferManagerSingleton = this;
+  f0004_ptr = 0;
+  f0008_ptr = 0;
+  f000c_ptr = 0;
+  f0010_u32 = static_cast<unsigned int>(Ogre::Timer::getSystemTick());
+  f0014_u32 = 0;
 }
 
 // ---- ~HardwareBufferManager @ 0x01036d64 ----

@@ -13,10 +13,6 @@ FallingLocoMotion::FallingLocoMotion()
   f01a4_u32 = 0;
 }
 
-FallingLocoMotion::FallingLocoMotion(ClientActor*)
-{
-}
-
 FallingLocoMotion::~FallingLocoMotion()
 {
 }

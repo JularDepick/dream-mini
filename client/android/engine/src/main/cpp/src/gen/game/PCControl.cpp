@@ -9,10 +9,6 @@ PCControl::PCControl()
 {
 }
 
-PCControl::PCControl(Ogre::UIRenderer*, PlayerControl*)
-{
-}
-
 PCControl::~PCControl()
 {
 }

@@ -6,14 +6,6 @@ google::protobuf::MergedDescriptorDatabase::MergedDescriptorDatabase()
 {
 }
 
-google::protobuf::MergedDescriptorDatabase::MergedDescriptorDatabase(_cg_tmpl_std_vector_google_protobuf_DescriptorDatabase_std_allocator_google_protobuf_DescriptorDatabase_const)
-{
-}
-
-google::protobuf::MergedDescriptorDatabase::MergedDescriptorDatabase(google::protobuf::DescriptorDatabase*, google::protobuf::DescriptorDatabase*)
-{
-}
-
 google::protobuf::MergedDescriptorDatabase::~MergedDescriptorDatabase()
 {
 }

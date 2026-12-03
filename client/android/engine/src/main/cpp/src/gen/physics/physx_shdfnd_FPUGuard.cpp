@@ -13,8 +13,10 @@ physx::shdfnd::FPUGuard::FPUGuard()
 
 // ---- ~FPUGuard @ 0x01632554
 // 原库空体.
+// ---- ~FPUGuard @ 01632554 ----
 physx::shdfnd::FPUGuard::~FPUGuard()
 {
+  return;
 }
 
 static_assert(sizeof(physx::shdfnd::FPUGuard) == 1, "sizeof mismatch for physx::shdfnd::FPUGuard");

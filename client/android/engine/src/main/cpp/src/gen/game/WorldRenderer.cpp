@@ -6,12 +6,13 @@
 #include "gen/game/DecalBlock.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/th_abi.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 WorldRenderer::WorldRenderer()
-{
-}
-
-WorldRenderer::WorldRenderer(World*)
 {
 }
 

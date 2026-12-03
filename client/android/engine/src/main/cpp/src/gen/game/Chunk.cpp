@@ -2,6 +2,7 @@
 // class: Chunk
 #include "gen/game/Chunk.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/th_abi.h"
 
 Chunk::Chunk()
 {
@@ -215,8 +216,11 @@ void Chunk::removeSearchBlock(int, int, int, int)
 {
 }
 
+// ---- resetRelightChecks @ 0x009cbea4 ----
 void Chunk::resetRelightChecks()
 {
+  *thAt<0x574, uint32_t>(this) = 0x0;
+  return;
 }
 
 undefined4 * Chunk::saveDBBuffer()

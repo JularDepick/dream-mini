@@ -25,9 +25,10 @@ void BasicBlockMaterial::init(int)
 {
 }
 
+// ---- getClassName @ 0x006cfa50
 int BasicBlockMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BasicBlockMaterial";
 }
 
 void BasicBlockMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

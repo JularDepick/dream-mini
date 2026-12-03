@@ -8,10 +8,6 @@ AITargetScream::AITargetScream()
 {
 }
 
-AITargetScream::AITargetScream(ClientMob*, int)
-{
-}
-
 // ---- ~AITargetScream @ 006bcd74
 AITargetScream::~AITargetScream()
 {

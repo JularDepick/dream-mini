@@ -11,13 +11,15 @@ physx::Dy::PartitionTask::~PartitionTask()
 {
 }
 
+// ---- run @ 0134173c ----
 void physx::Dy::PartitionTask::run()
 {
+  return;
 }
 
-int physx::Dy::PartitionTask::getName()
+const char* physx::Dy::PartitionTask::getName() const
 {
-  return (int)0;
+  return "PartitionTask";
 }
 
 void physx::Dy::PartitionTask::addReference()

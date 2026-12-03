@@ -8,10 +8,6 @@ AIFishBeg::AIFishBeg()
 {
 }
 
-AIFishBeg::AIFishBeg(ClientMob*, int, int, bool)
-{
-}
-
 // ---- ~AIFishBeg @ 006ad798
 AIFishBeg::~AIFishBeg()
 {

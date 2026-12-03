@@ -1,5 +1,6 @@
 // class: physx::PxVehicleWheels
 #include "gen/physics/physx_PxVehicleWheels.h"
+#include <cstring>
 
 physx::PxVehicleWheels::PxVehicleWheels()
 {
@@ -23,9 +24,9 @@ ushort physx::PxVehicleWheels::isReleasable()
   return (ushort)0;
 }
 
-bool physx::PxVehicleWheels::isKindOf(char const*)
+bool physx::PxVehicleWheels::isKindOf(char const* name)
 {
-  return (bool)0;
+  return strcmp(name, "PxVehicleWheels") == 0 || strcmp(name, "PxBase") == 0;
 }
 
 void physx::PxVehicleWheels::init(unsigned int)

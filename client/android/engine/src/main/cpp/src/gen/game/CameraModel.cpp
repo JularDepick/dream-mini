@@ -3,6 +3,8 @@
 #include "gen/game/CameraModel.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/render/Ogre_Model.h"
+#include "game/World.h"
+#include "gen/th_abi.h"
 
 CameraModel::CameraModel()
 {
@@ -63,12 +65,29 @@ undefined1 CameraModel::isShowMoveDir()
   return uVar1;
 }
 
-void CameraModel::onEnterWorld(World*)
+void CameraModel::onEnterWorld(World* a1)
 {
 }
 
+// ---- onLeaveWorld @ 0x00ddeb80
 void CameraModel::onLeaveWorld()
 {
+  if (*thAt<0x30, uint32_t>(this)) {
+    if (*thAt<0x4, uint32_t>(this)) {
+      uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x4, uint32_t>(this))) + 0x38))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x4, uint32_t>(this))));
+    }
+    if (*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x24)) {
+      uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x24))) + 0x38))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x24))));
+    }
+    if (*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x28)) {
+      uintptr_t _t2 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x28))) + 0x38))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x28))));
+    }
+    if (*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x78)) {
+      uintptr_t _t3 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x78))) + 0x38))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x78))));
+    }
+    *(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x30) = 0;
+  }
+  return;
 }
 
 // ---- playHandAnim @ 00ddebc0 ----
@@ -193,8 +212,13 @@ void CameraModel::stopWeaponMotion(int arg1)
   return;
 }
 
-void CameraModel::switchItemMode(int)
+// ---- switchItemMode @ 0x00ddec6c
+void CameraModel::switchItemMode(int a1)
 {
+  if (*thAt<0x24, uint32_t>(this)) {
+    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x24, uint32_t>(this))) + 0x8C))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x24, uint32_t>(this))));
+  }
+  return;
 }
 
 void CameraModel::tick()

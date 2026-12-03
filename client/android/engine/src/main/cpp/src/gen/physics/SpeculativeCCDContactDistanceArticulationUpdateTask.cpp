@@ -11,9 +11,9 @@ SpeculativeCCDContactDistanceArticulationUpdateTask::~SpeculativeCCDContactDista
   return;
 }
 
-int SpeculativeCCDContactDistanceArticulationUpdateTask::getName()
+const char* SpeculativeCCDContactDistanceArticulationUpdateTask::getName() const
 {
-  return (int)0;
+  return "SpeculativeCCDContactDistanceArticulationUpdateTask";
 }
 
 void SpeculativeCCDContactDistanceArticulationUpdateTask::runInternal()

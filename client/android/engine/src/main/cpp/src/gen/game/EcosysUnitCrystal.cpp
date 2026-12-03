@@ -6,8 +6,10 @@ EcosysUnitCrystal::EcosysUnitCrystal()
 {
 }
 
+// ---- ~EcosysUnitCrystal @ 0x00e0db48 ----
 EcosysUnitCrystal::~EcosysUnitCrystal()
 {
+  return;
 }
 
 int EcosysUnitCrystal::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

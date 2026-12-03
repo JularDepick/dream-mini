@@ -24,9 +24,10 @@ void BlockGoal::init(int)
 {
 }
 
+// ---- getClassName @ 0x00db49e0
 int BlockGoal::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockGoal";
 }
 
 void BlockGoal::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

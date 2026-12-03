@@ -3,13 +3,20 @@
 #include "gen/render/Ogre_ScriptVM.h"
 
 extern "C" {
-#include "lua.h"
+#include "../../../third_party/lua/src/lua.h"
 }
 
-#include "tolua++.h"
+// tolua++.h 内部以裸 "lua.h" 引用解释器头, 在当前 -I 口径下不可达;
+// 本翻译单元只用 tolua_pushusertype, 直接给出其原型 (TOLUA_API 即 extern).
+extern "C" void tolua_pushusertype(lua_State* L, void* value, const char* type);
 
 #include "gen/render/render_ptr_slot.h"
 #include "ogre/utils/OgreLockSection.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 namespace {
 
@@ -19,11 +26,6 @@ const double kLuaGcThresholdKb = 9000.0;
 }  // namespace
 
 Ogre::ScriptVM::ScriptVM()
-
-{
-}
-
-Ogre::ScriptVM::ScriptVM(unsigned long)
 
 {
 }

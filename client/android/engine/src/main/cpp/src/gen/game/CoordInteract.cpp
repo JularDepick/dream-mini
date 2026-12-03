@@ -5,16 +5,13 @@
 #include "gen/render/Ogre_Quaternion.h"
 #include "gen/game/CCoord.h"
 #include "gen/th_abi.h"
+#include "gen/game/Ogre.h"
 
 CoordInteract::CoordInteract()
 {
 }
 
 CoordInteract::CoordInteract(CoordInteract const&)
-{
-}
-
-CoordInteract::CoordInteract(Ogre::Camera*, Ogre::SimpleGameScene*)
 {
 }
 

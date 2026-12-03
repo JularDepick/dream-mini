@@ -25,12 +25,35 @@ int * GameCamera::CalCollidedEyePos(World*, Ogre::WorldPos const&, Ogre::Vector3
   return 0;
 }
 
-void GameCamera::SetEngineCameraPos(Ogre::WorldPos const&)
+// ---- SetEngineCameraPos @ 0x0072cb68
+void GameCamera::SetEngineCameraPos(Ogre::WorldPos const& p1)
 {
+  uintptr_t const cam = (uintptr_t)f0020_ptr;
+
+  if (cam != 0) {
+    *(uint32_t *)(cam + 0x8) = *(uint32_t *)((uintptr_t)&p1 + 0x0);
+    *(uint32_t *)(cam + 0xc) = *(uint32_t *)((uintptr_t)&p1 + 0x4);
+    *(uint32_t *)(cam + 0x10) = *(uint32_t *)((uintptr_t)&p1 + 0x8);
+    uintptr_t const vt = *(uint32_t *)cam;
+    ((void (*)(uintptr_t))(*(uint32_t *)(vt + 0x44)))(cam);
+  }
+  return;
 }
 
-void GameCamera::SetEngineCameraRot(Ogre::Quaternion const&)
+// ---- SetEngineCameraRot @ 0x0072cb84
+void GameCamera::SetEngineCameraRot(Ogre::Quaternion const& p1)
 {
+  uintptr_t const cam = (uintptr_t)f0020_ptr;
+
+  if (cam != 0) {
+    *(uint32_t *)(cam + 0x14) = *(uint32_t *)((uintptr_t)&p1 + 0x0);
+    *(uint32_t *)(cam + 0x18) = *(uint32_t *)((uintptr_t)&p1 + 0x4);
+    *(uint32_t *)(cam + 0x1c) = *(uint32_t *)((uintptr_t)&p1 + 0x8);
+    *(uint32_t *)(cam + 0x20) = *(uint32_t *)((uintptr_t)&p1 + 0xc);
+    uintptr_t const vt = *(uint32_t *)cam;
+    ((void (*)(uintptr_t))(*(uint32_t *)(vt + 0x44)))(cam);
+  }
+  return;
 }
 
 void GameCamera::UpdateEngineCamera(float)
@@ -41,12 +64,24 @@ void GameCamera::applyToEngine(World*)
 {
 }
 
-void GameCamera::beginCaptureAnim(int)
+// ---- beginCaptureAnim @ 0x0072d0f4
+void GameCamera::beginCaptureAnim(int p1)
 {
+  reinterpret_cast<Ogre::CameraAnimation *>((uintptr_t)f00a8_u32)
+      ->beginCapture(p1, reinterpret_cast<Ogre::Camera *>((uintptr_t)f0020_ptr));
+  return;
 }
 
+// ---- disableZoom @ 0x0072b77c
 void GameCamera::disableZoom()
 {
+  f0061_u8 = 0;
+  f0094_u32 = f0054_u32;
+  *(float *)((uintptr_t)this + 0x90) = *(float *)((uintptr_t)this + 0x50) - *(float *)((uintptr_t)this + 0x54);
+  *(uint8_t *)((uintptr_t)this + 0x85) = 0;
+  f0064_u32 = 0;
+  f008c_u32 = 0;
+  return;
 }
 
 // ---- endCaptureAnim @ 0x0072d104 ----
@@ -92,8 +127,12 @@ void GameCamera::moveUp(float)
 {
 }
 
-void GameCamera::playAnim(int)
+// ---- playAnim @ 0x0072d118
+void GameCamera::playAnim(int p1)
 {
+  reinterpret_cast<Ogre::CameraAnimation *>((uintptr_t)f00a8_u32)
+      ->beginPlay(p1, reinterpret_cast<Ogre::Camera *>((uintptr_t)f0020_ptr));
+  return;
 }
 
 // ---- resetZoom @ 0072b710

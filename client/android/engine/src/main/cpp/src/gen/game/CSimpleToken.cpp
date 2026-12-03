@@ -6,8 +6,10 @@ CSimpleToken::CSimpleToken()
 {
 }
 
+// ---- ~CSimpleToken @ 0x00df42f4 ----
 CSimpleToken::~CSimpleToken()
 {
+  return;
 }
 
 // ---- Release @ 00df42f8 ----

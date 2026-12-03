@@ -29,11 +29,6 @@ void Ogre::OGLShaderProgram::getSamplerIndex(char const*)
 {
 }
 
-undefined4 Ogre::OGLShaderProgram::getUniformPtr(Ogre::ShaderParamUsage)
-{
-  return (undefined4)0;
-}
-
 int Ogre::OGLShaderProgram::getUniformPtr(char const*)
 {
   return (int)0;
@@ -76,3 +71,8 @@ static_assert(offsetof(Ogre::Ogre_OGLShaderProgram_layout32, f0018_u32) == 24, "
 static_assert(offsetof(Ogre::Ogre_OGLShaderProgram_layout32, f00a4_ptr) == 164, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_OGLShaderProgram_layout32, f00a8_ptr) == 168, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_OGLShaderProgram_layout32, f00ac_u32) == 172, "offset mismatch");
+
+undefined4 Ogre::OGLShaderProgram::getUniformPtr(Ogre::ShaderParamUsage)
+{
+  return (undefined4)0;
+}

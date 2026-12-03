@@ -6,10 +6,6 @@ MiniCodeAIDigBlock::MiniCodeAIDigBlock()
 {
 }
 
-MiniCodeAIDigBlock::MiniCodeAIDigBlock(MiniCodeRole*, int, int, int, WCoord&)
-{
-}
-
 // ---- ~MiniCodeAIDigBlock @ 00fd0600 ----
 MiniCodeAIDigBlock::~MiniCodeAIDigBlock()
 {

@@ -11,6 +11,7 @@ cv::MatOp_Initializer::~MatOp_Initializer()
 }
 
 // ---- elementWise @ 0x01694f10
+// ---- elementWise @ 0x01694f10 ----
 undefined4 cv::MatOp_Initializer::elementWise(cv::MatExpr const& a1) const
 {
   return 0;

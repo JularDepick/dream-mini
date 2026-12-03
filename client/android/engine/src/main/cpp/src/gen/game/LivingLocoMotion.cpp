@@ -8,10 +8,6 @@ LivingLocoMotion::LivingLocoMotion()
 {
 }
 
-LivingLocoMotion::LivingLocoMotion(ClientActor*)
-{
-}
-
 // ---- ~LivingLocoMotion @ 0069f2f8 ----
 LivingLocoMotion::~LivingLocoMotion()
 {
@@ -95,16 +91,32 @@ bool LivingLocoMotion::canDoJump()
   return (bool)0;
 }
 
+// ---- clearTarget @ 0x006a0bd4 ----
 void LivingLocoMotion::clearTarget()
 {
+  uint32_t uVar1 = 0;
+  uVar1 = (-1.0f);
+  *thAt<0x118, uint32_t>(this) = (-1.0f);
+  *thAt<0x1C, uint32_t>(this) = uVar1;
+  *thAt<0x20, uint32_t>(this) = uVar1;
+  return;
 }
 
 void LivingLocoMotion::doJumpTarget()
 {
 }
 
-void LivingLocoMotion::setJumpToTarget(WCoord const&)
+// ---- setJumpToTarget @ 0x006a0e68 ----
+void LivingLocoMotion::setJumpToTarget(WCoord const &pos)
 {
+  uint32_t const *const src = reinterpret_cast<uint32_t const *>(&pos);
+
+  /* 置跳转标志 (+0x5), 再把目标坐标三元组抄进 +0x10c/+0x110/+0x114. */
+  *thAt<0x5, unsigned char>(this) = 1;
+  *thAt<0x10c, uint32_t>(this) = src[0];
+  *thAt<0x110, uint32_t>(this) = src[1];
+  *thAt<0x114, uint32_t>(this) = src[2];
+  return;
 }
 
 // ---- setMoveForward @ 0069f928

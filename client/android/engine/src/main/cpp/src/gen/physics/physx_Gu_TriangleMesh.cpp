@@ -7,6 +7,7 @@
 #include "gen/physics/physx_Gu_TriangleMesh.h"
 
 #include <stddef.h>
+#include "gen/th_abi.h"
 
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 
@@ -157,6 +158,51 @@ void physx::Gu::TriangleMesh::onRefCountZero_vt26()
 {
 }
 
-void physx::Gu::TriangleMesh::importExtraData(physx::PxDeserializationContext&)
+// ---- importExtraData @ 01604600 ----
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void physx::Gu::TriangleMesh::importExtraData(physx::PxDeserializationContext& p1)
 {
+  int iVar1;
+  uint32_t uVar2;
+  if (*thAt<0x18, int32_t>(this) != 0) {
+    uVar2 = *(int32_t *)((unsigned char *)((&p1)) + 0x4) + 0xfU & 0xfffffff0;
+    *(uint32_t *)((unsigned char *)((&p1)) + 0x4) = *thAt<0x10, int32_t>(this) * 0xc + uVar2;
+    *thAt<0x18, uint32_t>(this) = uVar2;
+  }
+  if (*thAt<0x1c, int32_t>(this) != 0) {
+    if ((*thAt<0x40, uint8_t>(this) & 2) == 0) {
+      iVar1 = 0xc;
+    }
+    else {
+      iVar1 = 6;
+    }
+    uVar2 = *(int32_t *)((unsigned char *)((&p1)) + 0x4) + 0xfU & 0xfffffff0;
+    *(uint32_t *)((unsigned char *)((&p1)) + 0x4) = *thAt<0x14, int32_t>(this) * iVar1 + uVar2;
+    *thAt<0x1c, uint32_t>(this) = uVar2;
+  }
+  if (*thAt<0x38, int32_t>(this) != 0) {
+    uVar2 = *(int32_t *)((unsigned char *)((&p1)) + 0x4) + 0xfU & 0xfffffff0;
+    *(uint32_t *)((unsigned char *)((&p1)) + 0x4) = uVar2 + *thAt<0x14, int32_t>(this);
+    *thAt<0x38, uint32_t>(this) = uVar2;
+  }
+  if (*thAt<0x44, int32_t>(this) != 0) {
+    uVar2 = *(int32_t *)((unsigned char *)((&p1)) + 0x4) + 0xfU & 0xfffffff0;
+    *(uint32_t *)((unsigned char *)((&p1)) + 0x4) = uVar2 + *thAt<0x14, int32_t>(this) * 2;
+    *thAt<0x44, uint32_t>(this) = uVar2;
+  }
+  if (*thAt<0x48, int32_t>(this) != 0) {
+    uVar2 = *(int32_t *)((unsigned char *)((&p1)) + 0x4) + 0xfU & 0xfffffff0;
+    *(uint32_t *)((unsigned char *)((&p1)) + 0x4) = uVar2 + *thAt<0x14, int32_t>(this) * 4;
+    *thAt<0x48, uint32_t>(this) = uVar2;
+  }
+  if (*thAt<0x4c, int32_t>(this) != 0) {
+    uVar2 = *(int32_t *)((unsigned char *)((&p1)) + 0x4) + 0xfU & 0xfffffff0;
+    *(uint32_t *)((unsigned char *)((&p1)) + 0x4) = *thAt<0x14, int32_t>(this) * 0xc + uVar2;
+    *thAt<0x4c, uint32_t>(this) = uVar2;
+  }
+  *thAt<0x54, uint32_t>(this) = 0;
+  *thAt<0x58, uint32_t>(this) = 0;
+  *thAt<0x5c, uint32_t>(this) = 0;
+  *thAt<0x60, uint32_t>(this) = 0;
+  return;
 }

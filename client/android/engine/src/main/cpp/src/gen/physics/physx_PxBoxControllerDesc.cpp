@@ -16,6 +16,8 @@ bool physx::PxBoxControllerDesc::isValid() const
   return (bool)0;
 }
 
+// ---- setToDefault @ 00b1a091 ----
 void physx::PxBoxControllerDesc::setToDefault()
 {
+  return;
 }

@@ -163,7 +163,6 @@ void Ogre::OGLRenderSystem::draw(Ogre::PrimitiveType, unsigned int, unsigned int
 }
 
 void Ogre::OGLRenderSystem::draw(Ogre::PrimitiveType, unsigned int, unsigned int, Ogre::HardwareBuffer*, unsigned int, unsigned int)
-
 {
 }
 

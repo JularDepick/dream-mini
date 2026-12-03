@@ -11,13 +11,15 @@ physx::Dy::PxsSolverStartTask::~PxsSolverStartTask()
 {
 }
 
+// ---- run @ 01251360 ----
 void physx::Dy::PxsSolverStartTask::run()
 {
+  return;
 }
 
-int physx::Dy::PxsSolverStartTask::getName()
+const char* physx::Dy::PxsSolverStartTask::getName() const
 {
-  return (int)0;
+  return "PxsDynamics.solverStart";
 }
 
 void physx::Dy::PxsSolverStartTask::addReference()

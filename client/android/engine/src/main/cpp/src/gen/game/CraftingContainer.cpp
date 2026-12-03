@@ -7,10 +7,6 @@ CraftingContainer::CraftingContainer()
 {
 }
 
-CraftingContainer::CraftingContainer(int, int)
-{
-}
-
 // ---- ~CraftingContainer @ 00dd41c8 ----
 CraftingContainer::~CraftingContainer()
 {

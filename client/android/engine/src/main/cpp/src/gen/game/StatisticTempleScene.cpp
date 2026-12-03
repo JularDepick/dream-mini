@@ -7,10 +7,6 @@ StatisticTempleScene::StatisticTempleScene()
 {
 }
 
-StatisticTempleScene::StatisticTempleScene(_cg_tmpl_std_set_ChunkIndex_std_less_ChunkIndex_std_allocator_ChunkIndex)
-{
-}
-
 void StatisticTempleScene::onPlayerPosChange(int, WCoord const&, World*)
 {
 }
@@ -24,7 +20,7 @@ void StatisticTempleScene::clear()
   return;
 }
 
-void StatisticTempleScene::isPlayerInNowWhenBeforeOut(WCoord const&, World*)
+void StatisticTempleScene::isPlayerInNowWhenBeforeOut(WCoord const& a1, World* a2)
 {
 }
 

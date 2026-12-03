@@ -10,11 +10,6 @@ Ogre::RigidStaticActor::RigidStaticActor()
 {
 }
 
-// 原库没有 out-of-line 的双参构造符号(内联), 保留空体.
-Ogre::RigidStaticActor::RigidStaticActor(physx::PxRigidActor*, physx::PxMaterial*)
-{
-}
-
 // ---- ~RigidStaticActor @ 00b1a260 ----
 // 原库先写 vptr, 再调 Ogre::RigidBaseActor::~RigidBaseActor(), 无自有成员释放.
 Ogre::RigidStaticActor::~RigidStaticActor()

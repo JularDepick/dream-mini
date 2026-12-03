@@ -90,8 +90,13 @@ void InterpreterUnitContainer::dropItems()
 {
 }
 
+// ---- onAttachToMech @ 0x00dda2ac ----
 void InterpreterUnitContainer::onAttachToMech()
 {
+  /* +0x7c 起 0x20 字节清零, 再走虚表第 94 槽 (disconnectAll). */
+  std::memset(thAt<0x7c, void>(this), 0, 0x20);
+  disconnectAll();
+  return;
 }
 
 // ---- getGridNum @ 00dda00c

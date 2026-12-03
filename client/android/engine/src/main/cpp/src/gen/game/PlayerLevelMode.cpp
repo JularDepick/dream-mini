@@ -6,7 +6,7 @@ PlayerLevelMode::PlayerLevelMode()
 {
 }
 
-PlayerLevelMode::PlayerLevelMode(PlayerAttrib*)
+PlayerLevelMode::PlayerLevelMode(PlayerAttrib* a1)
 {
 }
 

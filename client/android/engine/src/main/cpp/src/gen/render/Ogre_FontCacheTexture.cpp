@@ -8,10 +8,6 @@ Ogre::FontCacheTexture::FontCacheTexture()
 {
 }
 
-Ogre::FontCacheTexture::FontCacheTexture(Ogre::UIRenderer*, int)
-{
-}
-
 Ogre::FontCacheTexture::~FontCacheTexture()
 {
 }

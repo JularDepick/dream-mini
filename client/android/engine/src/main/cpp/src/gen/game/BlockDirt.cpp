@@ -13,9 +13,10 @@ BlockDirt::~BlockDirt()
   // 原库尾调用 BasicBlockMaterial::~BasicBlockMaterial(); 由 C++ 析构链自动执行, 不再显式重复调用.
 }
 
+// ---- getClassName @ 0x00da17f4
 int BlockDirt::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockDirt";
 }
 
 void BlockDirt::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)

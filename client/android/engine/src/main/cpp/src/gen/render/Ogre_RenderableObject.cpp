@@ -20,16 +20,14 @@ void RenderableObject::enableUVMask(bool, bool)
   return;
 }
 
-// ---- setLiuGuangTexture @ 007843c0
-void RenderableObject::setLiuGuangTexture(Ogre::TextureData*)
-{
-  return;
-}
-
 // ---- setLiuGuangTexture @ 007843c4
 void RenderableObject::setLiuGuangTexture(char const*)
 {
   return;
+}
+
+void RenderableObject::setLiuGuangTexture(Ogre::TextureData*)
+{
 }
 
 // ---- BuildDecalMesh @ 007843c8

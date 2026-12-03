@@ -6,8 +6,10 @@ EcosysUnitDeadBrush::EcosysUnitDeadBrush()
 {
 }
 
+// ---- ~EcosysUnitDeadBrush @ 0x00e0dcfc ----
 EcosysUnitDeadBrush::~EcosysUnitDeadBrush()
 {
+  return;
 }
 
 int EcosysUnitDeadBrush::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

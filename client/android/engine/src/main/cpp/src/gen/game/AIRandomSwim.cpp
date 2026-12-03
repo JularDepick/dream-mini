@@ -9,10 +9,6 @@ AIRandomSwim::AIRandomSwim()
 {
 }
 
-AIRandomSwim::AIRandomSwim(ClientMob*, int)
-{
-}
-
 // ---- ~AIRandomSwim @ 0x006b9230
 AIRandomSwim::~AIRandomSwim()
 {

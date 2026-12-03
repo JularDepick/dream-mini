@@ -6,12 +6,10 @@ EcosysUnitHugeRedTree::EcosysUnitHugeRedTree()
 {
 }
 
-EcosysUnitHugeRedTree::EcosysUnitHugeRedTree(bool, int, int, int)
-{
-}
-
+// ---- ~EcosysUnitHugeRedTree @ 0x00989c6c ----
 EcosysUnitHugeRedTree::~EcosysUnitHugeRedTree()
 {
+  return;
 }
 
 int EcosysUnitHugeRedTree::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

@@ -12,10 +12,6 @@ BTBlackboard::BTBlackboard()
 {
 }
 
-BTBlackboard::BTBlackboard(int)
-{
-}
-
 BTBlackboard::~BTBlackboard()
 {
 }

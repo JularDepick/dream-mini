@@ -6,8 +6,10 @@ EcosysUnitTotem::EcosysUnitTotem()
 {
 }
 
+// ---- ~EcosysUnitTotem @ 0x00e116b0 ----
 EcosysUnitTotem::~EcosysUnitTotem()
 {
+  return;
 }
 
 // ---- addToWorld @ 00e116ac

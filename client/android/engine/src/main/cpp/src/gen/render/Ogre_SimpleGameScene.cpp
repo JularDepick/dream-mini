@@ -99,9 +99,7 @@ undefined4 Ogre::SimpleGameScene::pickGround(Ogre::WorldRay const&, float*)
   return 0;
 }
 
-// ---- pickGround#1 @ 00ecda68
 undefined4 Ogre::SimpleGameScene::pickGround(int, int, int*, Ogre::Vector3*, float*)
-
 {
   return 0;
 }

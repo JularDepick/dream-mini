@@ -22,9 +22,14 @@ void Ogre::RFontBase::GetFontSize(int& width, int& height)
   std::memcpy(&height, &f0014_u32, 4);
 }
 
-void Ogre::RFontBase::SetCharSize(int, int)
-
+// ---- SetCharSize @ 0x00e72230 ----
+// 原库把两个整数各转 float 写进 +0x18 / +0x1c.
+void Ogre::RFontBase::SetCharSize(int width, int height)
 {
+  const float w = (float)width;
+  const float h = (float)height;
+  std::memcpy(&f0018_u32, &w, 4);
+  std::memcpy(&f001c_u32, &h, 4);
 }
 
 // ---- GetLineInterval @ 00e72248
@@ -55,6 +60,10 @@ void Ogre::RFontBase::GetCharExtent(unsigned char const*, float&, float&)
 {
 }
 
+void Ogre::RFontBase::GetCharExtent(wchar_t, float&, float&)
+{
+}
+
 void Ogre::RFontBase::GetTextExtent(char const*, float&, float&, bool)
 
 {
@@ -81,11 +90,6 @@ bool Ogre::RFontBase::Init(Ogre::UIRenderer*, int, int, char const*, unsigned in
 
 {
   return (bool)0;
-}
-
-void Ogre::RFontBase::GetCharExtent(wchar_t, float&, float&)
-
-{
 }
 
 void Ogre::RFontBase::GetTextExtent(wchar_t const*, float&, float&, bool)

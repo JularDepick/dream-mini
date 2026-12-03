@@ -14,14 +14,16 @@ void FlowerGrowMaterial::init(int)
 {
 }
 
+// ---- getClassName @ 0x00dabc14
 int FlowerGrowMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"FlowerGrowMaterial";
 }
 
+// ---- getGeomName @ 0x00dabc28
 int FlowerGrowMaterial::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"flowergrow";
 }
 
 void FlowerGrowMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

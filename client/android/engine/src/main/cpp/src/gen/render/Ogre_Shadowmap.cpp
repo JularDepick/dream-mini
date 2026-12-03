@@ -65,7 +65,8 @@ void Shadowmap::queryShaderEnv(Ogre::ShaderEnvData&, Ogre::Matrix4 const&)
 // ---- getEffectWeight @ 00e98c2c
 // 反汇编即 movs r0,#0 / bx lr(恒返回 0).
 // ---- getEffectWeight_2 @ 0x00e98c2c
-undefined4 Shadowmap::getEffectWeight(Ogre::Vector3 const&, float)
+// ---- getEffectWeight @ 0x00e98c2c ----
+undefined4 Shadowmap::getEffectWeight(Ogre::Vector3 const& a1, float a2)
 {
   return 0;
 }

@@ -15,9 +15,10 @@ BTNodeBranch::~BTNodeBranch()
   BTNodeLogic::~BTNodeLogic();
 }
 
+// ---- GetType @ 0x00fbe844
 int BTNodeBranch::GetType() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BTNodeBranch";
 }
 
 // ---- OnStart @ 00fbe8f4

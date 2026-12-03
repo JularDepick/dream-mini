@@ -230,16 +230,10 @@ void Ogre::UIRenderer::DrawTriangleFan(Ogre::Vector2*, unsigned int, unsigned lo
 }
 
 void Ogre::UIRenderer::DrawTriangleFan(Ogre::Vector2*, unsigned int, Ogre::ColorQuad*)
-
 {
 }
 
 void Ogre::UIRenderer::PushClipRect(_cg_tmpl_Ogre_TRect_float_const)
-
-{
-}
-
-void Ogre::UIRenderer::PushClipRect(_cg_tmpl_Ogre_TRect_int_const)
 
 {
 }
@@ -443,11 +437,6 @@ void Ogre::UIRenderer::renderSceneToUI(Ogre::GameScene*, Ogre::Camera*, bool)
 {
 }
 
-void Ogre::UIRenderer::renderSceneToUI(Ogre::GameScene*, Ogre::CullResult*, bool)
-
-{
-}
-
 void Ogre::UIRenderer::saveResTable()
 
 {
@@ -543,3 +532,7 @@ static_assert(offsetof(Ogre::Ogre_UIRenderer_layout32, f089c_u32) == 2204, "offs
 static_assert(offsetof(Ogre::Ogre_UIRenderer_layout32, f08a0_u32) == 2208, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_UIRenderer_layout32, f08a4_u32) == 2212, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_UIRenderer_layout32, f08a8_u32) == 2216, "offset mismatch");
+
+void Ogre::UIRenderer::PushClipRect(_cg_tmpl_Ogre_TRect_int_const)
+{
+}

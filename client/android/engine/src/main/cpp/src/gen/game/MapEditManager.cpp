@@ -130,8 +130,13 @@ void MapEditManager::CopyBlockData(WCoord, WCoord)
 {
 }
 
+// ---- CopyEditParam @ 0x0078d2d4
 void MapEditManager::CopyEditParam()
 {
+  *(uint32_t *)(uintptr_t)(*thAt<0xC, uint32_t>(this)) = *(uint32_t *)(uintptr_t)(*thAt<0x8, uint32_t>(this));
+  *(uint32_t *)((uintptr_t)(*thAt<0xC, uint32_t>(this)) + 0x4) = *(uint32_t *)((uintptr_t)(*thAt<0x8, uint32_t>(this)) + 0x4);
+  *(uint32_t *)((uintptr_t)(*thAt<0xC, uint32_t>(this)) + 0x8) = *(uint32_t *)((uintptr_t)(*thAt<0x8, uint32_t>(this)) + 0x8);
+  return;
 }
 
 // ---- EditParamIsChanged @ 0078d2d0
@@ -148,8 +153,12 @@ void MapEditManager::ExcuteCmdByClient(ClientPlayer*, MAP_EDIT_PARAM*, MAP_EDIT_
 {
 }
 
+// ---- ExcuteCmdWithRBClicked @ 0x00792530 ----
 void MapEditManager::ExcuteCmdWithRBClicked()
 {
+  if (*(uint32_t *)((uintptr_t)(*thAt<0xC, uint32_t>(this)) + 0x8) != 7) {
+    ((MapEditManager *)(uintptr_t)((uintptr_t)this))->ExcuteCmd((bool)(1));
+  }
 }
 
 void MapEditManager::ExcutePasteCmd(_cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData)
@@ -215,7 +224,7 @@ void MapEditManager::Init()
 {
 }
 
-void MapEditManager::IntToChar(int, char*)
+void MapEditManager::IntToChar(int a1, char* a2)
 {
 }
 

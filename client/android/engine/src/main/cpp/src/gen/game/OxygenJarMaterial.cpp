@@ -21,9 +21,10 @@ void OxygenJarMaterial::init(int)
 {
 }
 
+// ---- getClassName @ 0x006d163c
 int OxygenJarMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"OxygenJarMaterial";
 }
 
 // ---- getGeomName @ 006d1648
@@ -50,17 +51,38 @@ void OxygenJarMaterial::onBlockRemoved(World*, WCoord const&, int, int)
 {
 }
 
-void OxygenJarMaterial::onNotify(World*, WCoord const&, int)
+// ---- onNotify @ 0x006d1650
+void OxygenJarMaterial::onNotify(World* a1, WCoord const& a2, int)
 {
+unsigned char _lcl[0x440];
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + 0x40))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
+  *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 0xC)) + 0x4) = (*(uint32_t *)((uintptr_t)(&a2) + 0x4) - 1);
+  *(uint32_t *)(_lcl + 0x3F0) = *(uint32_t *)(uintptr_t)(&a2);
+  *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 0xC)) + 0x8) = *(uint32_t *)((uintptr_t)(&a2) + 0x8);
+  if ((int)(_t0) > (int)(0)) {
+    uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + 0x3C))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
+    if (_t1 != 0x415) {
+      uintptr_t _t2 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + 0x40))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
+      *(uint32_t *)(_lcl + 0x3E4) = 1;
+      *(uint32_t *)(_lcl + 0x3E8) = (0xFE << 0x16);
+      uintptr_t _t3 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)((uintptr_t)this)) + 0xF0))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)((uintptr_t)this)));
+      *(uint32_t *)(_lcl + 0x3E4) = 2;
+      *(uint32_t *)(_lcl + 0x3E8) = 0;
+      uintptr_t _t4 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + 0x44))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
+    }
+  }
+  return;
 }
 
 void OxygenJarMaterial::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)
 {
 }
 
+// ---- newObject @ 006c5060 ----
 undefined4 OxygenJarMaterial::newObject()
 {
-  return (undefined4)0;
+  // 原库 func_0x00a37a0c(0xb8) 分配后就地构造本类.
+  return (undefined4)(uintptr_t)new OxygenJarMaterial();
 }
 
 static_assert(sizeof(OxygenJarMaterial_layout32) == 184, "sizeof mismatch for OxygenJarMaterial");

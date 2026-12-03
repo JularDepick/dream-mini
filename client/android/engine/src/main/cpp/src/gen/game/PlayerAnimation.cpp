@@ -6,12 +6,14 @@ PlayerAnimation::PlayerAnimation()
 {
 }
 
-PlayerAnimation::PlayerAnimation(PlayerControl*)
+PlayerAnimation::PlayerAnimation(PlayerControl* a1)
 {
 }
 
+// ---- ~PlayerAnimation @ 0x0096d0fc ----
 PlayerAnimation::~PlayerAnimation()
 {
+  return;
 }
 
 void PlayerAnimation::isPerformingFireGun()
@@ -83,8 +85,12 @@ void PlayerAnimation::performReloadGun()
 {
 }
 
+// ---- refresh @ 0x0096d100 ----
 void PlayerAnimation::refresh()
 {
+  (*(uint32_t *)((char *)this + 0x04)) = (*(uint32_t *)((uintptr_t)(*(uint32_t *)((char *)this + 0x00)) + 0x6ec));
+  (*(uint32_t *)((char *)this + 0x08)) = (*(uint32_t *)((uintptr_t)(*(uint32_t *)((char *)this + 0x00)) + 0x70));
+  return;
 }
 
 static_assert(sizeof(PlayerAnimation_layout32) == 112, "sizeof mismatch for PlayerAnimation");

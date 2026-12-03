@@ -11,8 +11,10 @@ BlockMaterialMgrBGLoadTask::~BlockMaterialMgrBGLoadTask()
   return;
 }
 
+// ---- run @ 006c2d81 ----
 void BlockMaterialMgrBGLoadTask::run()
 {
+  return;
 }
 
 void BlockMaterialMgrBGLoadTask::onComplete()

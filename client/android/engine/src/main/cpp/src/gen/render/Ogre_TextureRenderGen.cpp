@@ -6,10 +6,6 @@ Ogre::TextureRenderGen::TextureRenderGen()
 {
 }
 
-Ogre::TextureRenderGen::TextureRenderGen(int, int)
-{
-}
-
 Ogre::TextureRenderGen::~TextureRenderGen()
 {
 }

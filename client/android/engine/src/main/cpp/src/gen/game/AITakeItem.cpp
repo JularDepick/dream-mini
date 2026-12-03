@@ -13,10 +13,6 @@ AITakeItem::AITakeItem()
 {
 }
 
-AITakeItem::AITakeItem(ClientMob*, int, int, int, int, int, int, float, int, int, float)
-{
-}
-
 // ---- ~AITakeItem @ 0x006bb570
 AITakeItem::~AITakeItem()
 {

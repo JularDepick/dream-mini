@@ -1,5 +1,7 @@
 // class: physx::PxVehicleDriveCustom
 #include "gen/physics/physx_PxVehicleDriveCustom.h"
+#include <cstring>
+#include "gen/physics/physx_PxVehicleDrive.h"
 
 #include "gen/physics/physx_ptr_slot.h"
 
@@ -48,9 +50,9 @@ ushort physx::PxVehicleDriveCustom::isReleasable()
   return (ushort)0;
 }
 
-bool physx::PxVehicleDriveCustom::isKindOf(char const*)
+bool physx::PxVehicleDriveCustom::isKindOf(char const* name)
 {
-  return (bool)0;
+  return strcmp(name, "PxVehicleDriveCustom") == 0 || strcmp(name, "PxBase") == 0;
 }
 
 void physx::PxVehicleDriveCustom::init(unsigned int)
@@ -114,8 +116,12 @@ void physx::PxVehicleDriveCustom::setDefaultSteerAngle(unsigned int index, float
   angles[index] = angle;
 }
 
+// ---- setToRestState @ 0x013a6b5c
+// 原库该符号只有一条尾跳转 (b 0x013a670c): 直接复用 PxVehicleDrive::setToRestState,
+//   本类不追加任何清场动作.
 void physx::PxVehicleDriveCustom::setToRestState()
 {
+  reinterpret_cast<physx::PxVehicleDrive*>(this)->setToRestState();
 }
 
 void physx::PxVehicleDriveCustom::setup(physx::PxPhysics*, physx::PxRigidBody*, physx::PxVehicleWheelsSimData const&, physx::PxVehicleDriveSimDataCustom const&, unsigned int)

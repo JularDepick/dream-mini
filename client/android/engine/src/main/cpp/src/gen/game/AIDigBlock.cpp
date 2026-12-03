@@ -10,10 +10,6 @@ AIDigBlock::AIDigBlock()
 {
 }
 
-AIDigBlock::AIDigBlock(ClientMob*, int, int, int, float, int, int, float)
-{
-}
-
 // ---- ~AIDigBlock @ 0x006a9888
 AIDigBlock::~AIDigBlock()
 {

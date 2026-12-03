@@ -15,8 +15,66 @@ void ActorRocket::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ActorRocket::load(void const*, int)
+// ---- load @ 0x00d123e8 ----
+void ActorRocket::load(uintptr_t p1, int n2)
 {
+  intptr_t param_1 = (intptr_t)this;
+  int *param_2 = (int *)(intptr_t)p1;
+  undefined4 uVar1;
+  intptr_t iVar2;
+  undefined4 uVar3;
+  uint uVar4;
+  int *piVar5;
+  undefined4 *puVar6;
+
+  iVar2 = 0;
+  if (4 < *(uint16_t *)((intptr_t)param_2 - *param_2)) {
+    uVar4 = (uint)((uint16_t *)((intptr_t)param_2 - *param_2))[2];
+    piVar5 = (int *)((intptr_t)param_2 + uVar4);
+    if (uVar4 != 0) {
+      iVar2 = (intptr_t)piVar5 + *piVar5;
+    }
+  }
+  ClientActor::loadActorCommon((uintptr_t)iVar2);
+  init();
+  uVar1 = 0;
+  uVar3 = 0;
+  if ((8 < *(uint16_t *)((intptr_t)param_2 - *param_2)) && (uVar4 = (uint)((uint16_t *)((intptr_t)param_2 - *param_2))[4], uVar4 != 0)) {
+    puVar6 = (undefined4 *)((intptr_t)param_2 + uVar4);
+    uVar1 = *puVar6;
+    uVar3 = puVar6[1];
+  }
+  *(undefined4 *)(param_1 + 0x40) = uVar1;
+  *(undefined4 *)(param_1 + 0x44) = uVar3;
+  iVar2 = 0;
+  if ((10 < *(uint16_t *)((intptr_t)param_2 - *param_2)) && (uVar4 = (uint)((uint16_t *)((intptr_t)param_2 - *param_2))[5], uVar4 != 0)) {
+    iVar2 = (intptr_t)*(int16_t *)((intptr_t)param_2 + uVar4);
+  }
+  *(int *)(param_1 + 0x1c4) = (int)iVar2;
+  iVar2 = 0;
+  if ((0xc < *(uint16_t *)((intptr_t)param_2 - *param_2)) && (uVar4 = (uint)((uint16_t *)((intptr_t)param_2 - *param_2))[6], uVar4 != 0)) {
+    iVar2 = (intptr_t)*(int16_t *)((intptr_t)param_2 + uVar4);
+  }
+  *(int *)(param_1 + 0x1c8) = (int)iVar2;
+  uVar1 = 0;
+  if ((0xe < *(uint16_t *)((intptr_t)param_2 - *param_2)) && (uVar4 = (uint)((uint16_t *)((intptr_t)param_2 - *param_2))[7], uVar4 != 0)) {
+    uVar1 = *(undefined4 *)((intptr_t)param_2 + uVar4);
+  }
+  *(undefined4 *)(param_1 + 0x1cc) = uVar1;
+  if ((*(uint16_t *)((intptr_t)param_2 - *param_2) < 0x11) || (uVar4 = (uint)((uint16_t *)((intptr_t)param_2 - *param_2))[8], uVar4 == 0)) {
+    uVar1 = 0;
+  } else {
+    uVar1 = *(undefined4 *)((intptr_t)param_2 + uVar4);
+  }
+  *(undefined4 *)((intptr_t)*(uint32_t *)(param_1 + 0xb0) + 8) = uVar1;
+  iVar2 = (intptr_t)*(uint32_t *)(param_1 + 0xb0);
+  uVar1 = *(undefined4 *)(iVar2 + 8);
+  int fcmpEq = (__asf(*(uint32_t *)&uVar1) == 0.0f);
+  uVar3 = *(undefined4 *)(iVar2 + 0xc);
+  if ((fcmpEq != 0) || (__asf(*(uint32_t *)&uVar1) > __asf(*(uint32_t *)&uVar3))) {
+    *(undefined4 *)(iVar2 + 8) = uVar3;
+  }
+  return;
 }
 
 // ---- enterWorld @ 00d13a58

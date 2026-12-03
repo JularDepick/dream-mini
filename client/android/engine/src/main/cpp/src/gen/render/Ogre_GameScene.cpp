@@ -28,7 +28,7 @@ void Ogre::GameScene::getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffect
 
 // 未落地: onCull(Camera*, RenderUsage) —— 头文件声明 vt[17], 但反编译里唯一同名函数在
 // 0x00ecda3c, 逐槽核对落在某虚表第 9 槽而非第 17 槽, 不能确认是这一个重载, 留空体待定.
-void Ogre::GameScene::onCull(Ogre::Camera*, Ogre::RenderUsage)
+void Ogre::GameScene::onCull(Ogre::Camera* a1, Ogre::RenderUsage a2)
 {
 }
 
@@ -37,6 +37,7 @@ void Ogre::GameScene::caculateShadowCamera(Ogre::Camera*, Ogre::Camera*)
 }
 
 // ---- getReflecteffect @ 0x00de4f68
+// ---- getReflecteffect @ 0x00de4f68 ----
 undefined4 Ogre::GameScene::getReflecteffect()
 {
   return 0;

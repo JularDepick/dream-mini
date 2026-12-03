@@ -31,9 +31,10 @@ int * Fanshape::CreateClone()
   return 0;
 }
 
+// ---- GetTypeName @ 0x00f7e254
 int Fanshape::GetTypeName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"Fanshape";
 }
 
 void Fanshape::Draw()

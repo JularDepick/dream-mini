@@ -14,9 +14,10 @@ LogCropperBlockMaterial::~LogCropperBlockMaterial()
   return;
 }
 
+// ---- getClassName @ 0x00dc7844
 int LogCropperBlockMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"LogCropperBlockMaterial";
 }
 
 void LogCropperBlockMaterial::onBlockAdded(World*, WCoord const&)

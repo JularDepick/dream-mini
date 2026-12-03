@@ -6,10 +6,6 @@ cv::Exception::Exception()
 {
 }
 
-cv::Exception::Exception(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int)
-{
-}
-
 cv::Exception::~Exception()
 {
 }

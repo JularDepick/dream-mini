@@ -11,10 +11,6 @@ AIHoldMonster::AIHoldMonster()
 {
 }
 
-AIHoldMonster::AIHoldMonster(ClientMob*, int, int)
-{
-}
-
 // ---- ~AIHoldMonster @ 006b0338
 AIHoldMonster::~AIHoldMonster()
 {

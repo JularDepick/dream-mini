@@ -14,14 +14,16 @@ void BlockGlassPane::init(int)
 {
 }
 
+// ---- getClassName @ 0x00db43c4
 int BlockGlassPane::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockGlassPane";
 }
 
+// ---- getGeomName @ 0x00db43d0
 int BlockGlassPane::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"glasspane";
 }
 
 void BlockGlassPane::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

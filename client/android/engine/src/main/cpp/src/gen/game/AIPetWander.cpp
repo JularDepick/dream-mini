@@ -10,10 +10,6 @@ AIPetWander::AIPetWander()
 {
 }
 
-AIPetWander::AIPetWander(ClientMob*, float, int)
-{
-}
-
 // ---- ~AIPetWander @ 0x006b71b8
 AIPetWander::~AIPetWander()
 {

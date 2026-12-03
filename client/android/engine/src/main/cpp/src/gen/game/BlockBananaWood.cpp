@@ -14,9 +14,10 @@ BlockBananaWood::~BlockBananaWood()
   return;
 }
 
+// ---- getClassName @ 0x00d92ac0
 int BlockBananaWood::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockBananaWood";
 }
 
 int BlockBananaWood::getGeomName()

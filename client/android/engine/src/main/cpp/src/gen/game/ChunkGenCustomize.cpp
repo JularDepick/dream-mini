@@ -6,10 +6,6 @@ ChunkGenCustomize::ChunkGenCustomize()
 {
 }
 
-ChunkGenCustomize::ChunkGenCustomize(World*, ChunkIndex&, ChunkIndex&, ChunkIndex&, ChunkIndex&, int)
-{
-}
-
 // ---- ~ChunkGenCustomize @ 00dffaa8 ----
 ChunkGenCustomize::~ChunkGenCustomize()
 {

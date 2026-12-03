@@ -3,6 +3,7 @@
 #include "gen/game/BlockHydarmBase.h"
 #include "game/ClientPlayer.h"
 #include <new>
+#include "gen/physics/CollisionDetect.h"
 
 /* 原库常量池 0x00dc16a8 处的字面量 0xfffffd32: init 先给实参加上该值再判零. */
 static int32_t iRam00dc16a8 = (int32_t)0xfffffd32u;
@@ -28,17 +29,19 @@ void BlockHydarmBase::init(int arg1)
   return;
 }
 
+// ---- getClassName @ 0x00dc0904
 int BlockHydarmBase::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockHydarmBase";
 }
 
+// ---- getGeomName @ 0x00dc0910
 int BlockHydarmBase::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"hyd_arm";
 }
 
-void BlockHydarmBase::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockHydarmBase::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
 }
 
@@ -101,8 +104,15 @@ int BlockHydarmBase::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-int BlockHydarmBase::getProtoBlockGeomID(int*, int*)
+// ---- getProtoBlockGeomID @ 0x00dc0978 ----
+int BlockHydarmBase::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  /* 第二格几何号随 0xa8 的标志位在 1/2 之间切换. */
+  arg1[0] = 0;
+  arg1[1] = 2 - (int32_t)(f00a8_u8 == 0);
+  arg2[0] = 2;
+  arg2[1] = 2;
+  return 2;
 }
 
 int BlockHydarmBase::isIndirectlyPowered(World*, WCoord const&, int)

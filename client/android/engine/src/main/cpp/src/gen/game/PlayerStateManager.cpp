@@ -6,17 +6,14 @@ PlayerStateManager::PlayerStateManager()
 {
 }
 
-PlayerStateManager::PlayerStateManager(ClientPlayer*)
-{
-}
-
 PlayerStateManager::~PlayerStateManager()
 {
 }
 
-undefined4 PlayerStateManager::getDefActiveState(PLAYERST_TYPE)
+// ---- getDefActiveState @ 009815f8 ----
+undefined4 PlayerStateManager::getDefActiveState(PLAYERST_TYPE state)
 {
-  return (undefined4)0;
+  return (state == 0 || state == 7) ? 1 : 0;
 }
 
 int * PlayerStateManager::getInteractState(PLAYERST_TYPE)
@@ -24,14 +21,16 @@ int * PlayerStateManager::getInteractState(PLAYERST_TYPE)
   return 0;
 }
 
-bool PlayerStateManager::getKeepState(PLAYERST_TYPE)
+// ---- getKeepState @ 009815ec ----
+bool PlayerStateManager::getKeepState(PLAYERST_TYPE state)
 {
-  return (bool)0;
+  return (uint32_t)(state - 3) > 2;
 }
 
-bool PlayerStateManager::getNeedSyncState(PLAYERST_TYPE)
+// ---- getNeedSyncState @ 00981608 ----
+bool PlayerStateManager::getNeedSyncState(PLAYERST_TYPE state)
 {
-  return (bool)0;
+  return (uint32_t)(state - 2) < 5;
 }
 
 int PlayerStateManager::regListen(PLAYERST_TYPE, _cg_tmpl_std_function_void_const)

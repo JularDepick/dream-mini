@@ -7,10 +7,6 @@ BlockScene::BlockScene()
 {
 }
 
-BlockScene::BlockScene(World*)
-{
-}
-
 BlockScene::~BlockScene()
 {
 }
@@ -55,6 +51,10 @@ void BlockScene::getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_
 {
 }
 
+void BlockScene::getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_std_allocator_Ogre_RenderableEffectInfo, Ogre::RenderableObject*)
+{
+}
+
 // ---- getRenderObjCount @ 00de4f70
 int BlockScene::getRenderObjCount()
 {
@@ -79,11 +79,6 @@ undefined4 BlockScene::pickGround(Ogre::WorldRay const&, float*)
   return 0;
 }
 
-undefined4 BlockScene::pickGround(int, int, int*, Ogre::Vector3*, float*)
-{
-  return (undefined4)0;
-}
-
 void BlockScene::updateFocusArea(Ogre::WorldPos, float)
 {
 }
@@ -98,10 +93,6 @@ int BlockScene::getShadowLight()
 undefined4 BlockScene::isInGame()
 {
   return 1;
-}
-
-void BlockScene::getEffectObjects(_cg_tmpl_std_vector_Ogre_RenderableEffectInfo_std_allocator_Ogre_RenderableEffectInfo, Ogre::RenderableObject*)
-{
 }
 
 // ---- beginOneFrame @ 00de57a4
@@ -217,3 +208,8 @@ static_assert(offsetof(BlockScene_layout32, f007c_u32) == 124, "offset mismatch"
 static_assert(offsetof(BlockScene_layout32, f0080_ptr) == 128, "offset mismatch");
 static_assert(offsetof(BlockScene_layout32, f0084_ptr) == 132, "offset mismatch");
 static_assert(offsetof(BlockScene_layout32, f0088_ptr) == 136, "offset mismatch");
+
+undefined4 BlockScene::pickGround(int, int, int*, Ogre::Vector3*, float*)
+{
+  return (undefined4)0;
+}

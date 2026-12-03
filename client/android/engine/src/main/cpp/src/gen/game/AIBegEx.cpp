@@ -11,10 +11,6 @@ AIBegEx::AIBegEx()
 {
 }
 
-AIBegEx::AIBegEx(ClientMob*, char*, int)
-{
-}
-
 // ---- ~AIBegEx @ 0x006a4a7c
 AIBegEx::~AIBegEx()
 {

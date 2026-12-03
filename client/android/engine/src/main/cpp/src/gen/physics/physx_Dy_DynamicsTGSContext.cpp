@@ -5,6 +5,11 @@
 #include "gen/physics/physx_ptr_slot.h"
 
 #include <stdint.h>
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 physx::Dy::DynamicsTGSContext::DynamicsTGSContext()
 {
@@ -37,8 +42,10 @@ void physx::Dy::DynamicsTGSContext::updateBodyCore(physx::PxBaseTask*)
 }
 
 // ---- mergeResults @ 0x01341720 ----
+// ---- mergeResults @ 01341500 ----
 void physx::Dy::DynamicsTGSContext::mergeResults()
 {
+  return;
 }
 
 // ---- setSimulationController @ 0x01341504 ----
@@ -74,7 +81,7 @@ void physx::Dy::DynamicsTGSContext::finishSolveIsland(_cg_ns_physx_Dy_ThreadCont
 {
 }
 
-void physx::Dy::DynamicsTGSContext::integrateBodies(physx::Dy::SolverIslandObjectsStep const&, unsigned int, physx::PxTGSSolverBodyVel*, physx::PxTGSSolverBodyTxInertia*, physx::PxTGSSolverBodyData const*, float)
+void physx::Dy::DynamicsTGSContext::integrateBodies(physx::Dy::SolverIslandObjectsStep const& p1, unsigned int, physx::PxTGSSolverBodyVel* p3, physx::PxTGSSolverBodyTxInertia* p4, physx::PxTGSSolverBodyData const* p5, float p6)
 {
 }
 
@@ -87,7 +94,7 @@ void physx::Dy::DynamicsTGSContext::iterativeSolveIslandParallel(physx::Dy::Solv
 {
 }
 
-void physx::Dy::DynamicsTGSContext::parallelIntegrateBodies(physx::PxTGSSolverBodyVel*, physx::PxTGSSolverBodyTxInertia*, physx::PxTGSSolverBodyData const*, unsigned int, float)
+void physx::Dy::DynamicsTGSContext::parallelIntegrateBodies(physx::PxTGSSolverBodyVel* p1, physx::PxTGSSolverBodyTxInertia* p2, physx::PxTGSSolverBodyData const* p3, unsigned int, float p5)
 {
 }
 

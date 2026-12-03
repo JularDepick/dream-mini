@@ -3,6 +3,14 @@
 #include "gen/physics/ozcollide_AABBTreePoly.h"
 
 #include "gen/th_abi.h"
+#include "gen/physics/physx_fpu.h"
+#include <cstdlib>
+#include <cstring>
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 ozcollide::AABBTreePoly::AABBTreePoly()
 {
@@ -46,7 +54,8 @@ void ozcollide::AABBTreePoly::collideWithBox(ozcollide::Box const&, _cg_ns_ozcol
 {
 }
 
-void ozcollide::AABBTreePoly::collideWithBox(ozcollide::Box const&, void *, void*)
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void ozcollide::AABBTreePoly::collideWithBox(ozcollide::Box const& p1, void * p2, void* p3)
 {
 }
 
@@ -58,7 +67,8 @@ void ozcollide::AABBTreePoly::collideWithEllipsoid(ozcollide::Ellipsoid const&, 
 {
 }
 
-void ozcollide::AABBTreePoly::collideWithEllipsoid(ozcollide::Ellipsoid const&, void *, void*)
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void ozcollide::AABBTreePoly::collideWithEllipsoid(ozcollide::Ellipsoid const& p1, void * p2, void* p3)
 {
 }
 
@@ -100,11 +110,13 @@ void ozcollide::AABBTreePoly::collideWithSegment(ozcollide::AABBTreeNode const&)
 {
 }
 
-void ozcollide::AABBTreePoly::collideWithSegment(ozcollide::Vec3f const&, ozcollide::Vec3f const&, _cg_ns_ozcollide_AABBTreePoly_SegmentColResult&)
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void ozcollide::AABBTreePoly::collideWithSegment(ozcollide::Vec3f const& p1, ozcollide::Vec3f const& p2, _cg_ns_ozcollide_AABBTreePoly_SegmentColResult& p3)
 {
 }
 
-void ozcollide::AABBTreePoly::collideWithSegment(ozcollide::Vec3f const&, ozcollide::Vec3f const&, void *, void*)
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void ozcollide::AABBTreePoly::collideWithSegment(ozcollide::Vec3f const& p1, ozcollide::Vec3f const& p2, void * p3, void* p4)
 {
 }
 
@@ -112,7 +124,8 @@ void ozcollide::AABBTreePoly::collideWithSphere(ozcollide::AABBTreeNode const&)
 {
 }
 
-void ozcollide::AABBTreePoly::collideWithSphere(ozcollide::Sphere const&, _cg_ns_ozcollide_AABBTreePoly_SphereColResult&)
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void ozcollide::AABBTreePoly::collideWithSphere(ozcollide::Sphere const& p1, _cg_ns_ozcollide_AABBTreePoly_SphereColResult& p2)
 {
 }
 
@@ -147,7 +160,8 @@ int ozcollide::AABBTreePoly::isCollideWithBox(ozcollide::AABBTreeNode const&)
   return (int)0;
 }
 
-void ozcollide::AABBTreePoly::isCollideWithBox(ozcollide::Box const&)
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void ozcollide::AABBTreePoly::isCollideWithBox(ozcollide::Box const& p1)
 {
 }
 
@@ -183,11 +197,13 @@ int ozcollide::AABBTreePoly::isCollideWithSegment(ozcollide::AABBTreeNode const&
   return (int)0;
 }
 
-void ozcollide::AABBTreePoly::isCollideWithSegment(ozcollide::Vec3f const&, ozcollide::Vec3f const&)
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void ozcollide::AABBTreePoly::isCollideWithSegment(ozcollide::Vec3f const& p1, ozcollide::Vec3f const& p2)
 {
 }
 
-void ozcollide::AABBTreePoly::isCollideWithSegment(ozcollide::Vec3f const&, ozcollide::Vec3f const&, _cg_ns_ozcollide_AABBTreePoly_SegmentColResult&)
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void ozcollide::AABBTreePoly::isCollideWithSegment(ozcollide::Vec3f const& p1, ozcollide::Vec3f const& p2, _cg_ns_ozcollide_AABBTreePoly_SegmentColResult& p3)
 {
 }
 

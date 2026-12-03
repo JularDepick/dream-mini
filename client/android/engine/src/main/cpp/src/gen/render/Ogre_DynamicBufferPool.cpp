@@ -2,12 +2,50 @@
 // class: Ogre::DynamicBufferPool
 #include "gen/render/Ogre_DynamicBufferPool.h"
 
+#include <cstdlib>
+
+// ---- DynamicBufferPool @ 0x00e82f30 ----
+// 原库本体 (两个构造共用同一地址): +0x0c..+0x38 十四字清零, +0x04 落池字节数,
+// 再以该字节数向 libc 申请池首址 (func_0x00642370, 与析构里 func_0x006424a8 成对,
+// 即 malloc/free 口径) 落 +0x00, +0x08 已用字节清零.
+// 生成侧另有一个无参构造, 原库没有对应符号 (symbols.tsv 只有 _ZN4Ogre17DynamicBufferPoolC1Ej);
+// 这里按同一写入口径以 0 字节池补齐, 不引入新语义.
 Ogre::DynamicBufferPool::DynamicBufferPool()
 {
+  this->f000c_u32 = 0;
+  this->f0010_ptr = 0;
+  this->f0014_ptr = 0;
+  this->f0018_u32 = 0;
+  this->f001c_u32 = 0;
+  this->f0020_u32 = 0;
+  this->f0024_u32 = 0;
+  this->f0028_ptr = 0;
+  this->f002c_ptr = 0;
+  this->f0030_u32 = 0;
+  this->f0034_u32 = 0;
+  this->f0038_u32 = 0;
+  this->f0004_u32 = 0;
+  this->f0000_u32 = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(std::malloc(0)));
+  this->f0008_u32 = 0;
 }
 
-Ogre::DynamicBufferPool::DynamicBufferPool(unsigned int)
+Ogre::DynamicBufferPool::DynamicBufferPool(unsigned int size)
 {
+  this->f000c_u32 = 0;
+  this->f0010_ptr = 0;
+  this->f0014_ptr = 0;
+  this->f0018_u32 = 0;
+  this->f001c_u32 = 0;
+  this->f0020_u32 = 0;
+  this->f0024_u32 = 0;
+  this->f0028_ptr = 0;
+  this->f002c_ptr = 0;
+  this->f0030_u32 = 0;
+  this->f0034_u32 = 0;
+  this->f0038_u32 = 0;
+  this->f0004_u32 = size;
+  this->f0000_u32 = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(std::malloc(size)));
+  this->f0008_u32 = 0;
 }
 
 Ogre::DynamicBufferPool::~DynamicBufferPool()

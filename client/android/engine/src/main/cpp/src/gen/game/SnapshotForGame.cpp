@@ -73,9 +73,8 @@ undefined4 SnapshotForGame::removeSnapshotByIndex(int)
   return (undefined4)0;
 }
 
-void SnapshotForGame::requestSaveSnapshot()
-{
-}
+// ---- requestSaveSnapshot @ 0x009f532c ----
+
 
 void SnapshotForGame::requestSaveSnapshot(int, int, bool)
 {
@@ -119,3 +118,7 @@ static_assert(offsetof(SnapshotForGame_layout32, f0040_u32) == 64, "offset misma
 static_assert(offsetof(SnapshotForGame_layout32, f0044_u32) == 68, "offset mismatch");
 static_assert(offsetof(SnapshotForGame_layout32, f0048_u32) == 72, "offset mismatch");
 static_assert(offsetof(SnapshotForGame_layout32, f004c_u32) == 76, "offset mismatch");
+
+void SnapshotForGame::requestSaveSnapshot()
+{
+}

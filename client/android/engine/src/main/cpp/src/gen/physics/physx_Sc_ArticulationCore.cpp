@@ -15,8 +15,10 @@ physx::Sc::ArticulationCore::ArticulationCore(bool)
 {
 }
 
+// ---- ~ArticulationCore @ 01285798 ----
 physx::Sc::ArticulationCore::~ArticulationCore()
 {
+  return;
 }
 
 void physx::Sc::ArticulationCore::applyCache(physx::PxArticulationCache&, _cg_tmpl_physx_PxFlags_physx_PxArticulationCache_Enum_unsigned_char)

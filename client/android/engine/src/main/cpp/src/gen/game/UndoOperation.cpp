@@ -6,8 +6,10 @@ UndoOperation::UndoOperation()
 {
 }
 
+// ---- ~UndoOperation @ 0x00fcdf04 ----
 UndoOperation::~UndoOperation()
 {
+  return;
 }
 
 void UndoOperation::undo()

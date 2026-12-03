@@ -14,14 +14,16 @@ void BlockMobSpawner::init(int)
 {
 }
 
+// ---- getClassName @ 0x006cdf98
 int BlockMobSpawner::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockMobSpawner";
 }
 
+// ---- getGeomName @ 0x006cdfa4
 int BlockMobSpawner::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"mobspawner";
 }
 
 void BlockMobSpawner::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
@@ -39,6 +41,7 @@ undefined4 BlockMobSpawner::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
+// ---- getProtoBlockGeomID @ 0x006cdfb4
 int BlockMobSpawner::getProtoBlockGeomID(int *arg1, int *arg2)
 {
   *arg1 = 0;

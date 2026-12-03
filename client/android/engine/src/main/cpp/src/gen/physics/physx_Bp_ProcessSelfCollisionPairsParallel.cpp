@@ -11,13 +11,15 @@ physx::Bp::ProcessSelfCollisionPairsParallel::~ProcessSelfCollisionPairsParallel
 {
 }
 
+// ---- run @ 01306f3c ----
 void physx::Bp::ProcessSelfCollisionPairsParallel::run()
 {
+  return;
 }
 
-int physx::Bp::ProcessSelfCollisionPairsParallel::getName()
+const char* physx::Bp::ProcessSelfCollisionPairsParallel::getName() const
 {
-  return (int)0;
+  return "ProcessSelfCollisionPairsParallel";
 }
 
 void physx::Bp::ProcessSelfCollisionPairsParallel::addReference()

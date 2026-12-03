@@ -14,9 +14,10 @@ BlockBookShelf::~BlockBookShelf()
   return;
 }
 
+// ---- getClassName @ 0x006c2d70
 int BlockBookShelf::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockBookShelf";
 }
 
 

@@ -2,6 +2,9 @@
 // class: BlockPressurePlate
 #include "gen/game/BlockPressurePlate.h"
 #include "gen/game/BaseSection.h"
+#include "gen/game/BlockMaterial.h"
+#include "gen/physics/CollisionDetect.h"
+#include "game/World.h"
 
 BlockPressurePlate::BlockPressurePlate()
 {
@@ -19,21 +22,23 @@ void BlockPressurePlate::init(int)
 {
 }
 
+// ---- getClassName @ 0x006d3f58
 int BlockPressurePlate::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockPressurePlate";
 }
 
+// ---- getGeomName @ 0x006d3f64
 int BlockPressurePlate::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"pressure";
 }
 
 void BlockPressurePlate::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
 }
 
-void BlockPressurePlate::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockPressurePlate::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
 }
 
@@ -59,7 +64,7 @@ undefined4 BlockPressurePlate::getTickInterval()
   return 0x14;
 }
 
-void BlockPressurePlate::onBlockRemoved(World*, WCoord const&, int, int)
+void BlockPressurePlate::onBlockRemoved(World* a1, WCoord const& a2, int a3, int a4)
 {
 }
 
@@ -79,7 +84,7 @@ undefined4 BlockPressurePlate::onActorCollidedWithBlock(World*, WCoord const&, C
   return (undefined4)0;
 }
 
-void BlockPressurePlate::onNotify(World*, WCoord const&, int)
+void BlockPressurePlate::onNotify(World* a1, WCoord const& a2, int a3)
 {
 }
 
@@ -122,10 +127,13 @@ undefined4 BlockPressurePlate::convertDirToData(int, int)
   return (undefined4)0;
 }
 
-void BlockPressurePlate::getBaseTexName(char*, BlockDef const*, int&)
+// ---- getBaseTexName @ 0x006d409c ----
+void BlockPressurePlate::getBaseTexName(char* a1, BlockDef const* a2, int& a3)
 {
+  *(uint32_t *)(uintptr_t)(a3) = 1;
 }
 
+// ---- getBlockGeomID @ 0x006d406c
 int BlockPressurePlate::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   int const *c = reinterpret_cast<int const *>(&arg4);
@@ -135,6 +143,7 @@ int BlockPressurePlate::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, 
   return 1;
 }
 
+// ---- getProtoBlockGeomID @ 0x006d4090
 int BlockPressurePlate::getProtoBlockGeomID(int *arg1, int *arg2)
 {
   *arg1 = 0;

@@ -3,6 +3,7 @@
 #include "gen/game/BlockCatapult.h"
 #include "gen/game/WCoord.h"
 #include "gen/game/BaseSection.h"
+#include "gen/physics/CollisionDetect.h"
 
 BlockCatapult::BlockCatapult()
 {
@@ -16,9 +17,10 @@ BlockCatapult::~BlockCatapult()
   return;
 }
 
+// ---- getClassName @ 0x00d9a11c
 int BlockCatapult::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockCatapult";
 }
 
 // ---- createBlockMesh @ 0x00d9ba4c ----
@@ -33,7 +35,7 @@ void BlockCatapult::createBlockMesh(BaseSection* arg1, WCoord const& arg2, Secti
   return;
 }
 
-void BlockCatapult::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockCatapult::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
 }
 
@@ -66,6 +68,7 @@ undefined4 BlockCatapult::convertDirToData(int arg1, int arg2)
   return ((arg1 & 0xc) + (arg2 & 3));
 }
 
+// ---- getBlockGeomID @ 0x00d9a12c
 int BlockCatapult::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   int const *c = reinterpret_cast<int const *>(&arg4);

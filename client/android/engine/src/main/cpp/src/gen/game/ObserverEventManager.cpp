@@ -28,10 +28,6 @@ void ObserverEventManager::RegisterEvent(char const*, ObserverEventListen*, void
 {
 }
 
-void ObserverEventManager::UnregisterEvent(ObserverEventListen*)
-{
-}
-
 void ObserverEventManager::UnregisterEvent(char const*)
 {
 }

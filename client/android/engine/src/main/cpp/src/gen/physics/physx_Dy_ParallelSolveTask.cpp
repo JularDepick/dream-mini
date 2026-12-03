@@ -11,13 +11,15 @@ physx::Dy::ParallelSolveTask::~ParallelSolveTask()
 {
 }
 
+// ---- run @ 01341738 ----
 void physx::Dy::ParallelSolveTask::run()
 {
+  return;
 }
 
-int physx::Dy::ParallelSolveTask::getName()
+const char* physx::Dy::ParallelSolveTask::getName() const
 {
-  return (int)0;
+  return "ParallelSolveTask";
 }
 
 void physx::Dy::ParallelSolveTask::addReference()

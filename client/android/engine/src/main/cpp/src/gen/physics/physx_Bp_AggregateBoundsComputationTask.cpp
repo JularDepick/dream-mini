@@ -11,13 +11,15 @@ physx::Bp::AggregateBoundsComputationTask::~AggregateBoundsComputationTask()
 {
 }
 
+// ---- run @ 01306ec4 ----
 void physx::Bp::AggregateBoundsComputationTask::run()
 {
+  return;
 }
 
-int physx::Bp::AggregateBoundsComputationTask::getName()
+const char* physx::Bp::AggregateBoundsComputationTask::getName() const
 {
-  return (int)0;
+  return "AggregateBoundsComputationTask";
 }
 
 void physx::Bp::AggregateBoundsComputationTask::addReference()

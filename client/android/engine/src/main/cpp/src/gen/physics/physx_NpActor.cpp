@@ -4,8 +4,10 @@
 
 // ---- ~NpActor @ 0x012c0798 ----
 // 原库空体: 只由编译器写 vptr, 无其他访存.
+// ---- ~NpActor @ 012c0798 ----
 physx::NpActor::~NpActor()
 {
+  return;
 }
 
 void physx::NpActor::addConnector(physx::NpConnectorType::Enum, physx::PxBase*, char const*)

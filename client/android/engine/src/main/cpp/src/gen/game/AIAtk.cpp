@@ -10,10 +10,6 @@ AIAtk::AIAtk()
 {
 }
 
-AIAtk::AIAtk(ClientMob*, int, bool, float)
-{
-}
-
 AIAtk::~AIAtk()
 {
 }
@@ -23,8 +19,30 @@ undefined4 AIAtk::willRun()
   return (undefined4)0;
 }
 
+// ---- continueRun @ 0x006a2ff4 ----
 int AIAtk::continueRun()
 {
+  uintptr_t const self = (uintptr_t)this;
+  uintptr_t const mob = *(uint32_t *)(self + 0xc);
+
+  /* 0xc 是自身 mob; 取当前攻击目标, 目标已死 (vt[45]) 或 0x18 计数非负则退出. */
+  uintptr_t const piVar1 = (uintptr_t)reinterpret_cast<ClientActor *>(mob)->getToAttackTarget();
+  if (piVar1 == 0)
+    return 0;
+  if ((int32_t)((code *)(uintptr_t)(*(uint32_t *)piVar1 + 0xb4))() != 0)
+    return 0;
+  if (*(int32_t *)(piVar1 + 0x18) >= 0)
+    return 0;
+  if (*(int8_t *)(self + 0x8) == 0) {
+    uint32_t const uVar3 = (uint32_t)atkDist(reinterpret_cast<ClientActor *>(piVar1));
+    if (uVar3 == 0)
+      return (int32_t)((((uint32_t)reinterpret_cast<NavigationPath *>((uintptr_t)*(uint32_t *)(mob + 0xbc))->noPath()) ^ 1u) & 0xffu);
+    return (int32_t)uVar3;
+  }
+  /* 目标 0x2a 槽是它的 home 坐标三元组. */
+  uintptr_t const home = *(uint32_t *)(piVar1 + 0xa8);
+  return (int32_t)reinterpret_cast<ClientMob *>(mob)->isInHomeDist(
+      *(int32_t *)(home + 0x3c), *(int32_t *)(home + 0x40), *(int32_t *)(home + 0x44));
 }
 
 // ---- start @ 0x006a2ca4 ----

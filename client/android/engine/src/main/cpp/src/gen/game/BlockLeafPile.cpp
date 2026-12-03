@@ -14,9 +14,10 @@ BlockLeafPile::~BlockLeafPile()
   return;
 }
 
+// ---- getClassName @ 0x00dab720
 int BlockLeafPile::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockLeafPile";
 }
 
 undefined4 BlockLeafPile::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)

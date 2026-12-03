@@ -1,8 +1,10 @@
 // class: ozcollide::Plane
 #include "gen/physics/ozcollide_Plane.h"
 
+// ---- Plane @ 01191af4 ----
 ozcollide::Plane::Plane()
 {
+  return;
 }
 
 // ---- Plane @ 0x01191af8

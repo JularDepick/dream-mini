@@ -11,10 +11,6 @@ VehicleDynamicWing::VehicleDynamicWing()
   rbSetPtrSlot(f0008_ptr, (uintptr_t) new DynamicWingLocoMotion(this));
 }
 
-VehicleDynamicWing::VehicleDynamicWing(ActorVehicleAssemble*)
-{
-}
-
 // ---- ~VehicleDynamicWing @ 00d8dea0 ----
 VehicleDynamicWing::~VehicleDynamicWing()
 {

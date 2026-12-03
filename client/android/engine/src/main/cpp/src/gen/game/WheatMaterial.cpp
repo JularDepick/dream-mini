@@ -111,9 +111,11 @@ uint WheatMaterial::getStage(int)
   return (uint)0;
 }
 
+// ---- newObject @ 006c552c ----
 undefined4 WheatMaterial::newObject()
 {
-  return (undefined4)0;
+  // 原库 func_0x00a37a0c(200) 分配后就地构造本类.
+  return (undefined4)(uintptr_t)new WheatMaterial();
 }
 
 static_assert(sizeof(WheatMaterial_layout32) == 312, "sizeof mismatch for WheatMaterial");

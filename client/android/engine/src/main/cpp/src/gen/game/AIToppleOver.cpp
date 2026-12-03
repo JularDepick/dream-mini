@@ -3,14 +3,12 @@
 #include "gen/game/AIToppleOver.h"
 #include "gen/game/ClientMob.h"
 #include "gen/game/ClientActor.h"
+#include "gen/game/NavigationPath.h"
+#include "gen/th_abi.h"
 
 static int32_t iRam006bdf88 = 0;
 
 AIToppleOver::AIToppleOver()
-{
-}
-
-AIToppleOver::AIToppleOver(ClientMob*)
 {
 }
 
@@ -38,8 +36,11 @@ int AIToppleOver::continueRun()
   return (int)bVar2;
 }
 
+// ---- start @ 0x006bdfb4 ----
 void AIToppleOver::start()
 {
+  reinterpret_cast<NavigationPath *>((uintptr_t)*thAtU<0xBC, uint32_t>(*thAt<0x8, int32_t>(this)))->clearPathEntity();
+  return;
 }
 
 // ---- reset @ 006bdf6c

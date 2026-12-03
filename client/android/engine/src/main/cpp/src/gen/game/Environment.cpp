@@ -8,24 +8,59 @@ Environment::Environment()
 {
 }
 
-Environment::Environment(World*)
-{
-}
-
 Environment::~Environment()
 {
 }
 
+// ---- tick @ 0x009d93d4 ----
 void Environment::tick()
 {
+  uint32_t uVar1 = 0;
+  int16_t sVar2 = 0;
+  uVar1 = Environment::calculateSkylightSubtracted();
+  *thAt<0x48, uint32_t>(this) = uVar1;
+  this->updateWeatherNew();
+  *thAt<0x70, uint32_t>(this) = 0x0;
+  if ((*thAt<0x78, int32_t>(this) == 0x2))
+  {
+    sVar2 = (*thAt<0x88, int16_t>(this) + 0x1);
+    if ((sVar2 == 0x4B0))
+    {
+      *thAt<0x88, uint16_t>(this) = 0x0;
+      this->createOneLightning(0x5);
+    }
+    else
+    {
+      *thAt<0x88, int16_t>(this) = sVar2;
+    }
+  }
+  return;
 }
 
 void Environment::update(unsigned int)
 {
 }
 
+// ---- genLightBrightTable @ 0x009d810c ----
 void Environment::genLightBrightTable()
 {
+  *thAt<0x8, uint32_t>(this) = 0x0;
+  *thAt<0xC, uint32_t>(this) = 0x3C8FB823;
+  *thAt<0x10, uint32_t>(this) = 0x3D17B426;
+  *thAt<0x14, uint32_t>(this) = 0x3D70F0F0;
+  *thAt<0x18, uint32_t>(this) = 0x3DAAAAAA;
+  *thAt<0x1C, uint32_t>(this) = 0x3DE38E3B;
+  *thAt<0x20, uint32_t>(this) = 0x3E124923;
+  *thAt<0x24, uint32_t>(this) = 0x3E37CB7E;
+  *thAt<0x28, uint32_t>(this) = 0x3E638E3B;
+  *thAt<0x2C, uint32_t>(this) = 0x3E8BA2EA;
+  *thAt<0x30, uint32_t>(this) = 0x3EAAAAAB;
+  *thAt<0x34, uint32_t>(this) = 0x3ED097B5;
+  *thAt<0x38, uint32_t>(this) = 0x3F000001;
+  *thAt<0x3C, uint32_t>(this) = 0x3F1E79E8;
+  *thAt<0x40, uint32_t>(this) = 0x3F471C71;
+  *thAt<0x44, uint32_t>(this) = 0x3F800000;
+  return;
 }
 
 void Environment::calculateCelestialAngle(int)

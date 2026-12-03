@@ -6,12 +6,10 @@ EcosysUnitFlowers::EcosysUnitFlowers()
 {
 }
 
-EcosysUnitFlowers::EcosysUnitFlowers(int, int)
-{
-}
-
+// ---- ~EcosysUnitFlowers @ 0x00e0e44c ----
 EcosysUnitFlowers::~EcosysUnitFlowers()
 {
+  return;
 }
 
 int EcosysUnitFlowers::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

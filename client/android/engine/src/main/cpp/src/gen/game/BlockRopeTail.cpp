@@ -2,6 +2,7 @@
 // class: BlockRopeTail
 #include "gen/game/BlockRopeTail.h"
 #include "gen/game/BaseSection.h"
+#include "gen/physics/CollisionDetect.h"
 
 BlockRopeTail::BlockRopeTail()
 {
@@ -23,14 +24,16 @@ void BlockRopeTail::init(int arg1)
   return;
 }
 
+// ---- getClassName @ 0x006dc63c
 int BlockRopeTail::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockRopeTail";
 }
 
+// ---- getGeomName @ 0x006dc648
 int BlockRopeTail::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"rope";
 }
 
 void BlockRopeTail::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
@@ -42,7 +45,7 @@ undefined4 BlockRopeTail::createBlockProtoMesh(int)
   return (undefined4)0;
 }
 
-void BlockRopeTail::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockRopeTail::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
 }
 
@@ -100,6 +103,7 @@ undefined4 BlockRopeTail::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
+// ---- getBlockGeomID @ 0x006dc66c
 int BlockRopeTail::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   int const *c = reinterpret_cast<int const *>(&arg4);

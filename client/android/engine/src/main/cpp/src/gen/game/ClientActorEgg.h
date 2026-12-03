@@ -14,7 +14,7 @@ public:
   ClientActorEgg();
   // ---- virtual functions, in vtable slot order ----
   virtual void save(flatbuffers::FlatBufferBuilder&);  // vt[0]
-  virtual void load(void const*, int);  // vt[2] aligned-to-base:ClientActorProjectile
+  virtual void load(uintptr_t p1, int p2);  // vt[2] aligned-to-base:ClientActorProjectile
   virtual ~ClientActorEgg();  // vt[154..155]
   virtual void onImpactWithActor(ClientActor*);  // vt[160]
   virtual void doTrigger();  // vt[162]

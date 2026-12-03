@@ -3,6 +3,7 @@
 #include "gen/game/BlockHomelandModelHerb.h"
 #include "gen/render/Ogre_Vector3.h"
 #include "gen/game/BaseSection.h"
+#include "gen/physics/CollisionDetect.h"
 
 BlockHomelandModelHerb::BlockHomelandModelHerb()
 {
@@ -16,16 +17,17 @@ BlockHomelandModelHerb::~BlockHomelandModelHerb()
   return;
 }
 
+// ---- getClassName @ 0x00dbd610
 int BlockHomelandModelHerb::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockHomelandModelHerb";
 }
 
 void BlockHomelandModelHerb::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
 }
 
-void BlockHomelandModelHerb::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockHomelandModelHerb::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
 }
 
@@ -69,6 +71,7 @@ undefined4 BlockHomelandModelHerb::getDrawType()
   return 1;
 }
 
+// ---- getBlockGeomID @ 0x00dbd634
 int BlockHomelandModelHerb::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   int const *c = reinterpret_cast<int const *>(&arg4);

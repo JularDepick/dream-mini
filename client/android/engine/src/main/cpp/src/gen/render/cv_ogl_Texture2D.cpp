@@ -10,22 +10,6 @@ cv::ogl::Texture2D::Texture2D(cv::_InputArray const&, bool)
 {
 }
 
-cv::ogl::Texture2D::Texture2D(_cg_tmpl_cv_Size_int, _cg_ns_cv_ogl_Texture2D_Format, bool)
-{
-}
-
-cv::ogl::Texture2D::Texture2D(_cg_tmpl_cv_Size_int, _cg_ns_cv_ogl_Texture2D_Format, unsigned int, bool)
-{
-}
-
-cv::ogl::Texture2D::Texture2D(int, int, _cg_ns_cv_ogl_Texture2D_Format, bool)
-{
-}
-
-cv::ogl::Texture2D::Texture2D(int, int, _cg_ns_cv_ogl_Texture2D_Format, unsigned int, bool)
-{
-}
-
 void cv::ogl::Texture2D::bind()
 {
 }
@@ -45,7 +29,6 @@ void cv::ogl::Texture2D::create(int, int, _cg_ns_cv_ogl_Texture2D_Format, bool)
 // ---- release @ 0x016c8288
 void cv::ogl::Texture2D::release()
 {
-
 }
 
 void cv::ogl::Texture2D::setAutoRelease(bool)

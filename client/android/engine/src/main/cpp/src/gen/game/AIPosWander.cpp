@@ -10,10 +10,6 @@ AIPosWander::AIPosWander()
 {
 }
 
-AIPosWander::AIPosWander(ClientMob*, int, int, int, float, int)
-{
-}
-
 // ---- ~AIPosWander @ 0x006b84e8
 AIPosWander::~AIPosWander()
 {
@@ -25,8 +21,20 @@ undefined4 AIPosWander::willRun()
   return (undefined4)0;
 }
 
+// ---- continueRun @ 0x006b8568
 int AIPosWander::continueRun()
 {
+  int32_t iVar2 = (int32_t)f0030_u32;
+  f0030_u32 = (uint32_t)(iVar2 - 1);
+  uint8_t bVar1;
+  if (iVar2 < 0) {
+    bVar1 = 0;
+  }
+  else {
+    bVar1 = (uint8_t)reinterpret_cast<NavigationPath *>(*(uint32_t *)((uintptr_t)f0008_u32 + 0xbc))->noPath();
+    bVar1 = (uint8_t)(bVar1 ^ 1);
+  }
+  return (int)bVar1;
 }
 
 // ---- start @ 0x006b8504 ----

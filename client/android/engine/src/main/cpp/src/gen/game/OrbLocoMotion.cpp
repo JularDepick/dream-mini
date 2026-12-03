@@ -6,7 +6,7 @@ OrbLocoMotion::OrbLocoMotion()
 {
 }
 
-OrbLocoMotion::OrbLocoMotion(ActorExpOrb*)
+OrbLocoMotion::OrbLocoMotion(ActorExpOrb* a1)
 {
 }
 

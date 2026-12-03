@@ -18,15 +18,25 @@ void PerfSampler::_initStreamFile(PerfContext_t*)
 {
 }
 
-void PerfSampler::_popLabel(char const*)
+// ---- _popLabel @ 0x00eaea3c ----
+void PerfSampler::_popLabel(char const *)
 {
+  int32_t iVar1;
+
+  iVar1 = context();
+  if (iVar1 != 0) {
+    if (-1 < *(int32_t *)(iVar1 + 0x838)) {
+      *(int32_t *)(iVar1 + 0x838) = *(int32_t *)(iVar1 + 0x838) + -1;
+    }
+  }
+  return;
 }
 
 void PerfSampler::_pushLabel(char const*)
 {
 }
 
-void PerfSampler::_releaseContext(PerfContext_t*)
+void PerfSampler::_releaseContext(PerfContext_t* a1)
 {
 }
 

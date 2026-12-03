@@ -55,10 +55,6 @@ void CameraManager::initGameCamera()
 {
 }
 
-void CameraManager::initGameCamera(int, int, float, float, float)
-{
-}
-
 void CameraManager::lerpCamera(int, int, int, float, float, float, float, float)
 {
 }

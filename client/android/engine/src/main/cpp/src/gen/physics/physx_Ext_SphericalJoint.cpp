@@ -7,6 +7,11 @@
 #include "gen/th_abi.h"
 
 #include <stdint.h>
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 physx::Ext::SphericalJoint::SphericalJoint()
 {
@@ -289,7 +294,8 @@ int * physx::Ext::SphericalJoint::createObject(unsigned char*&, physx::PxDeseria
   return 0;
 }
 
-void physx::Ext::SphericalJoint::importExtraData(physx::PxDeserializationContext&)
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void physx::Ext::SphericalJoint::importExtraData(physx::PxDeserializationContext& p1)
 {
 }
 

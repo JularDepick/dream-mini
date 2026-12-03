@@ -17,14 +17,16 @@ ChestPasswordMaterial::~ChestPasswordMaterial()
   return;
 }
 
+// ---- getClassName @ 0x00d9c800
 int ChestPasswordMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"ChestPasswordMaterial";
 }
 
+// ---- getGeomName @ 0x00d9c858
 int ChestPasswordMaterial::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"chest_password";
 }
 
 undefined4 ChestPasswordMaterial::createContainer(World*, WCoord const&)

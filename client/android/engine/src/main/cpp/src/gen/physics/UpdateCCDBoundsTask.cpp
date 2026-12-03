@@ -11,9 +11,9 @@ UpdateCCDBoundsTask::~UpdateCCDBoundsTask()
   return;
 }
 
-int UpdateCCDBoundsTask::getName()
+const char* UpdateCCDBoundsTask::getName() const
 {
-  return (int)0;
+  return "UpdateCCDBoundsTask";
 }
 
 void UpdateCCDBoundsTask::runInternal()

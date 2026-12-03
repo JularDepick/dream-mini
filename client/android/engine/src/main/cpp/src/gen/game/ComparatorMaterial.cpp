@@ -14,14 +14,16 @@ ComparatorMaterial::~ComparatorMaterial()
   return;
 }
 
+// ---- getClassName @ 0x00da4b70
 int ComparatorMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"ComparatorMaterial";
 }
 
+// ---- getGeomName @ 0x00da4b90
 int ComparatorMaterial::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"comparator";
 }
 
 void ComparatorMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

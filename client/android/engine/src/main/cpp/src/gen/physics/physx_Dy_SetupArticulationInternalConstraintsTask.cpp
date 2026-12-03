@@ -10,13 +10,15 @@ physx::Dy::SetupArticulationInternalConstraintsTask::~SetupArticulationInternalC
 {
 }
 
+// ---- run @ 0134174c ----
 void physx::Dy::SetupArticulationInternalConstraintsTask::run()
 {
+  return;
 }
 
-int physx::Dy::SetupArticulationInternalConstraintsTask::getName()
+const char* physx::Dy::SetupArticulationInternalConstraintsTask::getName() const
 {
-  return (int)0;
+  return "SetupArticulationInternalConstraintsTask";
 }
 
 void physx::Dy::SetupArticulationInternalConstraintsTask::addReference()

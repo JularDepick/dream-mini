@@ -14,9 +14,10 @@ void BlockSimpleWallBrick::init(int)
 {
 }
 
+// ---- getClassName @ 0x006e6d00
 int BlockSimpleWallBrick::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockSimpleWallBrick";
 }
 
 // ---- getRenderType @ 006e6d0c

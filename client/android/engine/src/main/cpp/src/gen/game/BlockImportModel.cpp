@@ -17,14 +17,16 @@ BlockImportModel::~BlockImportModel()
   return;
 }
 
+// ---- getClassName @ 0x00dc1d70
 int BlockImportModel::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockImportModel";
 }
 
+// ---- getGeomName @ 0x00dc1d8c
 int BlockImportModel::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"block";
 }
 
 // ---- createBlockMesh @ 00dc1d98

@@ -2,12 +2,9 @@
 // class: FlyLocomotion
 #include "gen/game/FlyLocomotion.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/th_abi.h"
 
 FlyLocomotion::FlyLocomotion()
-{
-}
-
-FlyLocomotion::FlyLocomotion(ClientActor*)
 {
 }
 
@@ -37,7 +34,6 @@ void FlyLocomotion::SetBehaviorTypeWeight(_cg_ns_FlyLocomotion_BehaviorType, flo
 {
 }
 
-// ---- SetSmoothRotation @ 00d79ce0
 void FlyLocomotion::SetSmoothRotation(bool arg1)
 {
   f0164_u8 = arg1;

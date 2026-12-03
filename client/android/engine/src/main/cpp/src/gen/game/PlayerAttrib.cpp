@@ -4,12 +4,10 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/th_abi.h"
 #include "gen/game/BackPack.h"
+#include "gen/game/PlayerLevelMode.h"
 
+#include "gen/game/GameEventQue.h"
 PlayerAttrib::PlayerAttrib()
-{
-}
-
-PlayerAttrib::PlayerAttrib(ClientActor*, bool)
 {
 }
 
@@ -68,9 +66,20 @@ void PlayerAttrib::equip(EQUIP_SLOT_TYPE, int, int)
 {
 }
 
-undefined4 PlayerAttrib::getEquipItem(EQUIP_SLOT_TYPE)
+// ---- getEquipItem @ 0x00cc0608
+undefined4 PlayerAttrib::getEquipItem(EQUIP_SLOT_TYPE p1)
 {
-  return (undefined4)0;
+  uintptr_t const vt = *(uint32_t *)(uintptr_t)this;
+  uintptr_t const slot = ((uintptr_t (*)(uintptr_t, EQUIP_SLOT_TYPE))(*(uint32_t *)(vt + 0x48)))((uintptr_t)this, p1);
+
+  if (slot == 0) {
+    return 0;
+  }
+  uint32_t const p = *(uint32_t *)(slot + 0x24);
+  if (p == 0) {
+    return 0;
+  }
+  return (undefined4)*(uint32_t *)(uintptr_t)p;
 }
 
 undefined4 PlayerAttrib::damageEquipItem(EQUIP_SLOT_TYPE, int)
@@ -86,9 +95,13 @@ void PlayerAttrib::dropEquipItemsToChest(int)
 {
 }
 
-undefined4 PlayerAttrib::getEquipGrid(EQUIP_SLOT_TYPE)
+// ---- getEquipGrid @ 0x00cc2ce4
+undefined4 PlayerAttrib::getEquipGrid(EQUIP_SLOT_TYPE p1)
 {
-  return (undefined4)0;
+  uintptr_t const bp = (uintptr_t)*thAt<0xbc, uint32_t>(this);
+  int32_t const idx = equipSlot2Index(p1);
+
+  return (undefined4)reinterpret_cast<BackPack *>(bp)->index2Grid(idx);
 }
 
 void PlayerAttrib::ApplyWeaponEnchantEffect(ActorBody*)
@@ -120,8 +133,39 @@ void PlayerAttrib::addLevelModelExp(int)
 {
 }
 
-void PlayerAttrib::autoAddCurShortcutItem(int)
+// ---- autoAddCurShortcutItem @ 0x00cc2f1c ----
+void PlayerAttrib::autoAddCurShortcutItem(int arg1)
 {
+  int32_t iVar1;
+  int32_t iVar2;
+  int32_t iVar3;
+  int32_t iVar4;
+
+  iVar1 = ((BackPack *)(uintptr_t)(*thAt<0xbc, uint32_t>(this)))->getShortcutStartIndex();
+  iVar1 = iVar1 + (*thAt<0xc0, int32_t>(this));
+  iVar2 = (int32_t)((BackPack *)(uintptr_t)(*thAt<0xbc, uint32_t>(this)))->getGridItem(iVar1);
+  if (iVar2 < 1) {
+    iVar2 = 0;
+    do {
+      iVar3 = ((BackPack *)(uintptr_t)(*thAt<0xbc, uint32_t>(this)))->getShortcutStartIndex();
+      iVar4 = (int32_t)((BackPack *)(uintptr_t)(*thAt<0xbc, uint32_t>(this)))->getGridItem(iVar3 + iVar2);
+      if (iVar4 == arg1) {
+        ((BackPack *)(uintptr_t)(*thAt<0xbc, uint32_t>(this)))->swapItem(iVar3 + iVar2, iVar1);
+        return;
+      }
+      iVar2 = iVar2 + 1;
+    } while (iVar2 != 8);
+    iVar2 = 0;
+    do {
+      iVar3 = (int32_t)((BackPack *)(uintptr_t)(*thAt<0xbc, uint32_t>(this)))->getGridItem(iVar2);
+      if (arg1 == iVar3) {
+        ((BackPack *)(uintptr_t)(*thAt<0xbc, uint32_t>(this)))->swapItem(iVar2, iVar1);
+        return;
+      }
+      iVar2 = iVar2 + 1;
+    } while (iVar2 != 0x1e);
+  }
+  return;
 }
 
 uint PlayerAttrib::checkIfItemHasAttAction(int, int)
@@ -142,14 +186,26 @@ void PlayerAttrib::foodTick()
 {
 }
 
+// ---- getCurLevel @ 0x00cc33ac
 undefined4 PlayerAttrib::getCurLevel()
 {
-  return (undefined4)0;
+  uintptr_t const lv = (uintptr_t)*thAt<0xc4, uint32_t>(this);
+
+  if (lv == 0) {
+    return 0;
+  }
+  return (undefined4)reinterpret_cast<PlayerLevelMode *>(lv)->GetCurLevel();
 }
 
+// ---- getCurLevelExp @ 0x00cc33c0
 undefined4 PlayerAttrib::getCurLevelExp()
 {
-  return (undefined4)0;
+  uintptr_t const lv = (uintptr_t)*thAt<0xc4, uint32_t>(this);
+
+  if (lv == 0) {
+    return 0;
+  }
+  return (undefined4)reinterpret_cast<PlayerLevelMode *>(lv)->GetCurExp();
 }
 
 undefined4 PlayerAttrib::getEquipItemDuration(EQUIP_SLOT_TYPE)
@@ -157,14 +213,16 @@ undefined4 PlayerAttrib::getEquipItemDuration(EQUIP_SLOT_TYPE)
   return (undefined4)0;
 }
 
+// ---- getExp @ 0x00cc334c
 uint PlayerAttrib::getExp()
 {
-  return (uint)0;
+  return (uint)(((*thAt<0xcc, uint32_t>(this) ^ 0x385fd4acu) << 1) >> 1);
 }
 
+// ---- getFoodLevel @ 0x00cc31e8
 int PlayerAttrib::getFoodLevel()
 {
-  return (int)0;
+  return (int32_t)*thAt<0xa4, float>(this);
 }
 
 int PlayerAttrib::getFoodMaxLevel()
@@ -239,7 +297,7 @@ void PlayerAttrib::setItemAttAction(int, int, bool)
 {
 }
 
-void PlayerAttrib::setMoveSpeed(float)
+void PlayerAttrib::setMoveSpeed(float a1)
 {
 }
 

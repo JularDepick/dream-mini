@@ -10,10 +10,6 @@ AIPetFollowOwner::AIPetFollowOwner()
 {
 }
 
-AIPetFollowOwner::AIPetFollowOwner(ClientMob*, float, int, int)
-{
-}
-
 // ---- ~AIPetFollowOwner @ 0x006b6864
 AIPetFollowOwner::~AIPetFollowOwner()
 {
@@ -25,8 +21,18 @@ undefined4 AIPetFollowOwner::willRun()
   return (undefined4)0;
 }
 
+// ---- continueRun @ 0x006b6880
 int AIPetFollowOwner::continueRun()
 {
+  int32_t iVar1 = (int32_t)reinterpret_cast<ClientMob *>((uintptr_t)f0008_ptr)->getTamedOwner();
+  uint32_t uVar2;
+  if (iVar1 == 0) {
+    uVar2 = 0;
+  }
+  else {
+    uVar2 = ~(*(uint32_t *)((uintptr_t)iVar1 + 0x98) >> 3) & 1;
+  }
+  return (int)uVar2;
 }
 
 // ---- start @ 006b6850

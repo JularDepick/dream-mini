@@ -3,6 +3,7 @@
 #include "gen/game/BlockRopeHeader.h"
 #include "gen/game/WCoord.h"
 #include "gen/game/BaseSection.h"
+#include "gen/physics/CollisionDetect.h"
 
 BlockRopeHeader::BlockRopeHeader()
 {
@@ -24,14 +25,16 @@ void BlockRopeHeader::init(int arg1)
   return;
 }
 
+// ---- getClassName @ 0x006db464
 int BlockRopeHeader::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockRopeHeader";
 }
 
+// ---- getGeomName @ 0x006db470
 int BlockRopeHeader::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"rope";
 }
 
 void BlockRopeHeader::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
@@ -43,7 +46,7 @@ undefined4 BlockRopeHeader::createBlockProtoMesh(int)
   return (undefined4)0;
 }
 
-void BlockRopeHeader::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockRopeHeader::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
 }
 
@@ -99,6 +102,7 @@ undefined4 BlockRopeHeader::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
+// ---- getBlockGeomID @ 0x006db490
 int BlockRopeHeader::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   int const *c = reinterpret_cast<int const *>(&arg4);

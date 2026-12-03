@@ -30,7 +30,7 @@ void ActorBomb::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ActorBomb::load(void const*, int)
+void ActorBomb::load(uintptr_t p1, int n2)
 {
 }
 

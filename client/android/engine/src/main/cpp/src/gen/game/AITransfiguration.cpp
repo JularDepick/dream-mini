@@ -8,10 +8,6 @@ AITransfiguration::AITransfiguration()
 {
 }
 
-AITransfiguration::AITransfiguration(ClientMob*, int, int)
-{
-}
-
 // ---- ~AITransfiguration @ 006be078
 AITransfiguration::~AITransfiguration()
 {

@@ -3,6 +3,7 @@
 #include "gen/game/Ogre.h"
 #include "gen/render/Ogre_FixedString.h"
 #include "gen/render/Ogre_Vector3.h"
+#include "gen/th_abi.h"
 
 void Ogre::AddQQFriend(char const*, char const*, char const*)
 {
@@ -19,12 +20,29 @@ bool Ogre::AnimPlayTrackPred(Ogre::AnimPlayTrack *arg1, Ogre::AnimPlayTrack *arg
   return (*(int32_t *)((char *)arg2 + 0x2c)) < (*(int32_t *)((char *)arg1 + 0x2c));
 }
 
-void Ogre::BigLittleSwapVecL(unsigned int*, int)
+// ---- BigLittleSwapVecL @ 01040958 ----
+void Ogre::BigLittleSwapVecL(unsigned int* data, int count)
 {
+  if (count > 0) {
+    unsigned int* end = data + count;
+    do {
+      unsigned int value = *data;
+      *data = ((value >> 0x10 & 0xffu) << 8) | (((value & 0xffffu) >> 8) << 0x10) | (value >> 0x18) | (value << 0x18);
+      ++data;
+    } while (data != end);
+  }
 }
 
-void Ogre::BigLittleSwapVecS(unsigned short*, int)
+// ---- BigLittleSwapVecS @ 01040980 ----
+void Ogre::BigLittleSwapVecS(unsigned short* data, int count)
 {
+  if (count > 0) {
+    unsigned short* end = data + count;
+    do {
+      *data = (unsigned short)((*data >> 8) | (*data << 8));
+      ++data;
+    } while (data != end);
+  }
 }
 
 // ---- BindObjLessThan @ 00ec0f90 ----
@@ -93,22 +111,6 @@ void Ogre::DecompressBlockETC(int, int, int, int, unsigned char const*, unsigned
 
 
 void Ogre::DeletePointerArray(_cg_tmpl_std_vector_BiomeDef_std_allocator_BiomeDef)
-{
-}
-
-void Ogre::DeletePointerArray(_cg_tmpl_std_vector_GameModDesc_std_allocator_GameModDesc)
-{
-}
-
-void Ogre::DeletePointerArray(_cg_tmpl_std_vector_ItemDef_std_allocator_ItemDef)
-{
-}
-
-void Ogre::DeletePointerArray(_cg_tmpl_std_vector_Ogre_MeshInstance_std_allocator_Ogre_MeshInstance)
-{
-}
-
-void Ogre::DeletePointerArray(_cg_tmpl_std_vector_WorldDesc_std_allocator_WorldDesc)
 {
 }
 
@@ -226,8 +228,14 @@ void Ogre::GetNetworkState()
 {
 }
 
-void Ogre::GetOpenFile(char const*, char const*, char const*, char*)
+// ---- GetOpenFile @ 0x00ee0050 ----
+void Ogre::GetOpenFile(char const* param_2, char const* param_3, char const* param_4, char* param_5)
 {
+  uintptr_t p1 = (uintptr_t)param_2;
+  uintptr_t p2 = (uintptr_t)param_3;
+  uintptr_t p3 = (uintptr_t)param_4;
+  uintptr_t p4 = (uintptr_t)param_5;
+  return;
 }
 
 undefined4 Ogre::GetOperatorAndNetworkType()
@@ -381,8 +389,11 @@ void Ogre::LoadingForOldVersion(Ogre::FixedString&, Ogre::FixedString&, int&)
 
 
 
-void Ogre::LogInfo(char const*)
+// ---- LogInfo @ 0x00ee0578 ----
+void Ogre::LogInfo(char const* param_2)
 {
+  uintptr_t p1 = (uintptr_t)param_2;
+  return;
 }
 
 
@@ -402,8 +413,10 @@ void Ogre::Normalize(Ogre::Vector3&)
 {
 }
 
+// ---- OGL_SetDefaultState @ 0x00f84a1c ----
 void Ogre::OGL_SetDefaultState()
 {
+  return;
 }
 
 
@@ -415,7 +428,7 @@ void Ogre::OnClickCopy(char*)
 {
 }
 
-void Ogre::OnContactPersons(int)
+void Ogre::OnContactPersons(int a1)
 {
 }
 
@@ -436,8 +449,10 @@ void Ogre::OnOpenMiniProgramWithType(int)
 
 
 
+// ---- OnRequestReview @ 0x00ee0274 ----
 void Ogre::OnRequestReview()
 {
+  return;
 }
 
 
@@ -514,8 +529,11 @@ void Ogre::OpenQQBuLuo()
 }
 
 
-void Ogre::OpenSchemes(char const*)
+// ---- OpenSchemes @ 0x00ee03c4 ----
+void Ogre::OpenSchemes(char const* param_2)
 {
+  uintptr_t p1 = (uintptr_t)param_2;
+  return;
 }
 
 void Ogre::OppoHyperBoostGameActionBurst(int)
@@ -545,9 +563,10 @@ int Ogre::PVRTDecompressPVRTC(void const*, int, int, void*, bool)
   return (int)0;
 }
 
-bool Ogre::ParamCompare(Ogre::MaterialParam*, Ogre::MaterialParam*)
+// ---- ParamCompare @ 00e73ec0 ----
+bool Ogre::ParamCompare(Ogre::MaterialParam* a, Ogre::MaterialParam* b)
 {
-  return (bool)0;
+  return *(int *)((char *)a + 8) < *(int *)((char *)b + 8);
 }
 
 // ---- PkgLess @ 00ea479c ----
@@ -561,8 +580,12 @@ void Ogre::PolygonRectClip(Ogre::UIFaceVert*, int, Ogre::UIFaceVert*, int, _cg_t
 {
 }
 
-void Ogre::PopMessageBox(char const*, char const*)
+// ---- PopMessageBox @ 0x00ee004c ----
+void Ogre::PopMessageBox(char const* param_2, char const* param_3)
 {
+  uintptr_t p1 = (uintptr_t)param_2;
+  uintptr_t p2 = (uintptr_t)param_3;
+  return;
 }
 
 void Ogre::PullTPApp(char const*, char const*)
@@ -574,16 +597,19 @@ void Ogre::ReleasePointerArray(_cg_tmpl_std_vector_GameMod_std_allocator_GameMod
 {
 }
 
-void Ogre::ReleasePointerArray(_cg_tmpl_std_vector_MonsterWidget_std_allocator_MonsterWidget)
+// ---- SaveAccount @ 0x00ee04d8 ----
+void Ogre::SaveAccount(char const* param_2)
 {
+  uintptr_t p1 = (uintptr_t)param_2;
+  return;
 }
 
-void Ogre::SaveAccount(char const*)
+// ---- SaveImageToPng @ 0x00ef1184 ----
+void Ogre::SaveImageToPng(char const* param_2, unsigned param_3, unsigned param_4, unsigned param_5, char* param_6)
 {
-}
-
-void Ogre::SaveImageToPng(char const*, unsigned int, unsigned int, unsigned int, char*)
-{
+  uintptr_t p1 = (uintptr_t)param_2;
+  uintptr_t p5 = (uintptr_t)param_6;
+  return;
 }
 
 
@@ -615,11 +641,11 @@ void Ogre::SerializeExternalTexture(Ogre::Archive&, Ogre::TextureData*&)
 {
 }
 
-void Ogre::SetClientEnv(int)
+void Ogre::SetClientEnv(int a1)
 {
 }
 
-void Ogre::SetClientVersion(char*)
+void Ogre::SetClientVersion(char* a1)
 {
 }
 
@@ -636,11 +662,11 @@ void Ogre::SetPayExtendParams(int, char*, int)
 }
 
 
-void Ogre::SetShaderCacheReportFun(void *)
+void Ogre::SetShaderCacheReportFun(void * a1)
 {
 }
 
-void Ogre::SetStatisticsJson(void *)
+void Ogre::SetStatisticsJson(void * a1)
 {
 }
 
@@ -780,8 +806,11 @@ void Ogre::calculatePaintColors59T(unsigned char, unsigned char, void *, void *)
 }
 
 
-void Ogre::crashlyticsLog(char const*)
+// ---- crashlyticsLog @ 0x00ee059c ----
+void Ogre::crashlyticsLog(char const* param_2)
 {
+  uintptr_t p1 = (uintptr_t)param_2;
+  return;
 }
 
 undefined4 Ogre::createChassisConvexMesh(physx::PxVec3 const*, unsigned int, physx::PxPhysics&, physx::PxCooking&)
@@ -789,7 +818,7 @@ undefined4 Ogre::createChassisConvexMesh(physx::PxVec3 const*, unsigned int, phy
   return (undefined4)0;
 }
 
-void Ogre::createChassisTriangleMesh(physx::PxVec3 const*, unsigned int, unsigned int const*, unsigned int, physx::PxPhysics&, physx::PxCooking&)
+void Ogre::createChassisTriangleMesh(physx::PxVec3 const* a1, unsigned int a2, unsigned int const* a3, unsigned int, physx::PxPhysics& a5, physx::PxCooking& a6)
 {
 }
 
@@ -801,11 +830,6 @@ undefined4 Ogre::createConvexMesh(physx::PxVec3 const*, unsigned int, physx::PxP
 undefined4 * Ogre::createCylinderConvexMesh(float, float, unsigned int, physx::PxPhysics&, physx::PxCooking&)
 {
   return (undefined4 *)0;
-}
-
-int Ogre::createObjectFromResource(Ogre::BaseObject*)
-{
-  return (int)0;
 }
 
 undefined4 Ogre::createObjectFromResource(char const*)
@@ -932,7 +956,7 @@ int Ogre::nVertex2nPrimitive(Ogre::PrimitiveType, unsigned int)
   return (int)0;
 }
 
-void Ogre::onCameraQRScanned(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+void Ogre::onCameraQRScanned(int a1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const a2)
 {
 }
 
@@ -948,16 +972,16 @@ void Ogre::resize(void*, unsigned int)
 {
 }
 
-void Ogre::setCCDActive(physx::PxShape&, physx::PxRigidBody*)
+void Ogre::setCCDActive(physx::PxShape& a1, physx::PxRigidBody* a2)
 {
 }
 
-void Ogre::setCCTFlag(physx::PxShape&, physx::PxRigidBody*)
+void Ogre::setCCTFlag(physx::PxShape& a1, physx::PxRigidBody* a2)
 {
 }
 
 
-void Ogre::setVehicleFlag(physx::PxShape&, physx::PxRigidBody*)
+void Ogre::setVehicleFlag(physx::PxShape& a1, physx::PxRigidBody* a2)
 {
 }
 
@@ -965,12 +989,30 @@ void Ogre::setupAlphaTable()
 {
 }
 
-void Ogre::t_htonlvec(unsigned int*, int)
+// ---- t_htonlvec @ 01040908 ----
+void Ogre::t_htonlvec(unsigned int* data, int count)
 {
+  if (count > 0) {
+    unsigned int* end = data + count;
+    do {
+      unsigned int value = *data;
+      *data = ((value >> 0x10 & 0xffu) << 8) | (((value & 0xffffu) >> 8) << 0x10) | (value >> 0x18) | (value << 0x18);
+      ++data;
+    } while (data != end);
+  }
 }
 
-void Ogre::t_ntohlvec(unsigned int*, int)
+// ---- t_ntohlvec @ 01040930 ----
+void Ogre::t_ntohlvec(unsigned int* data, int count)
 {
+  if (count > 0) {
+    unsigned int* end = data + count;
+    do {
+      unsigned int value = *data;
+      *data = ((value >> 0x10 & 0xffu) << 8) | (((value & 0xffffu) >> 8) << 0x10) | (value >> 0x18) | (value << 0x18);
+      ++data;
+    } while (data != end);
+  }
 }
 
 void Ogre::unstuff57bits(unsigned int, unsigned int, unsigned int&, unsigned int&)
@@ -985,9 +1027,10 @@ void Ogre::unstuff59bits(unsigned int, unsigned int, unsigned int&, unsigned int
 {
 }
 
-bool Ogre::util_number_is_power_2(unsigned int)
+// ---- util_number_is_power_2 @ 00ef81e0 ----
+bool Ogre::util_number_is_power_2(unsigned int value)
 {
-  return (bool)0;
+  return value != 0 && (value & (value - 1)) == 0;
 }
 
 int Ogre::versionFromStr(char const*)

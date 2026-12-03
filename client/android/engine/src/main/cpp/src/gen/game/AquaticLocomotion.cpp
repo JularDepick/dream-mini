@@ -7,10 +7,6 @@ AquaticLocomotion::AquaticLocomotion()
 {
 }
 
-AquaticLocomotion::AquaticLocomotion(ClientActor*)
-{
-}
-
 AquaticLocomotion::~AquaticLocomotion()
 {
 }

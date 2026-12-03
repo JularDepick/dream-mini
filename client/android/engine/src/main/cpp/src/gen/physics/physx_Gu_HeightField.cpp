@@ -158,8 +158,10 @@ void physx::Gu::HeightField::onRefCountZero()
 {
 }
 
+// ---- _vt24 @ 015195a8 ----
 void physx::Gu::HeightField::_vt24()
 {
+  return;
 }
 
 void physx::Gu::HeightField::_vt25()

@@ -11,13 +11,15 @@ physx::Dy::PreIntegrateTask::~PreIntegrateTask()
 {
 }
 
+// ---- run @ 01341758 ----
 void physx::Dy::PreIntegrateTask::run()
 {
+  return;
 }
 
-int physx::Dy::PreIntegrateTask::getName()
+const char* physx::Dy::PreIntegrateTask::getName() const
 {
-  return (int)0;
+  return "PreIntegrateTask";
 }
 
 void physx::Dy::PreIntegrateTask::addReference()

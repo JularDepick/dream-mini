@@ -15,9 +15,10 @@ BTNodeInversion::~BTNodeInversion()
   BTNodeSingle::~BTNodeSingle();
 }
 
+// ---- GetType @ 0x00fbf530
 int BTNodeInversion::GetType() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BTNodeInversion";
 }
 
 undefined4 BTNodeInversion::RunActive(BTNodeRunData const&)

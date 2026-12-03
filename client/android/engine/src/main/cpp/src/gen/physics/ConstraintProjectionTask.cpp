@@ -11,9 +11,9 @@ ConstraintProjectionTask::~ConstraintProjectionTask()
   return;
 }
 
-int ConstraintProjectionTask::getName()
+const char* ConstraintProjectionTask::getName() const
 {
-  return (int)0;
+  return "ScScene.constraintProjectionWork";
 }
 
 void ConstraintProjectionTask::runInternal()

@@ -9,16 +9,16 @@ DynamicWingLocoMotion::DynamicWingLocoMotion()
   // 反编译体没有其它字段初始化.
 }
 
-DynamicWingLocoMotion::DynamicWingLocoMotion(VehicleDynamic*)
-{
-}
-
 // ---- ~DynamicWingLocoMotion @ 00e441f4 ----
 DynamicWingLocoMotion::~DynamicWingLocoMotion()
 {
   // vptr 区(+0x0) 原库写回虚表地址, 按口径跳过.
   DynamicLocoMotion::~DynamicLocoMotion();
   return;
+}
+
+DynamicWingLocoMotion::DynamicWingLocoMotion(VehicleDynamic*)
+{
 }
 
 void DynamicWingLocoMotion::tick()

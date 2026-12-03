@@ -14,13 +14,15 @@ physx::Dy::DynamicsMergeTask::~DynamicsMergeTask()
 {
 }
 
+// ---- run @ 01341770 ----
 void physx::Dy::DynamicsMergeTask::run()
 {
+  return;
 }
 
-int physx::Dy::DynamicsMergeTask::getName()
+const char* physx::Dy::DynamicsMergeTask::getName() const
 {
-  return (int)0;
+  return "MergeTask";
 }
 
 void physx::Dy::DynamicsMergeTask::addReference()

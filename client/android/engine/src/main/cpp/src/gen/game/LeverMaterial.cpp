@@ -19,9 +19,10 @@ void LeverMaterial::init(int)
 {
 }
 
+// ---- getClassName @ 0x00dc62b0
 int LeverMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"LeverMaterial";
 }
 
 void LeverMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

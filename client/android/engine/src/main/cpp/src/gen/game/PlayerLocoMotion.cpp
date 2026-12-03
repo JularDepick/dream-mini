@@ -6,10 +6,6 @@ PlayerLocoMotion::PlayerLocoMotion()
 {
 }
 
-PlayerLocoMotion::PlayerLocoMotion(ClientActor*)
-{
-}
-
 // ---- ~PlayerLocoMotion @ 0097e758 ----
 PlayerLocoMotion::~PlayerLocoMotion()
 {

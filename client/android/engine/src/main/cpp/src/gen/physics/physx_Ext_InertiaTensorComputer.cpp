@@ -53,8 +53,10 @@ physx::Ext::InertiaTensorComputer::InertiaTensorComputer(physx::PxMat33 const& i
 }
 
 // ---- ~InertiaTensorComputer @ 0x0142e414
+// ---- ~InertiaTensorComputer @ 0142e414 ----
 physx::Ext::InertiaTensorComputer::~InertiaTensorComputer()
 {
+  return;
 }
 
 // ---- setBox @ 0x0142e418

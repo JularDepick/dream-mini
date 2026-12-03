@@ -14,9 +14,10 @@ GlassMaterial::~GlassMaterial()
   return;
 }
 
+// ---- getClassName @ 0x00db40a4
 int GlassMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"GlassMaterial";
 }
 
 // ---- isOpaqueCube @ 00db40b8

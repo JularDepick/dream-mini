@@ -14,9 +14,10 @@ BlockMechaMarker::~BlockMechaMarker()
   return;
 }
 
+// ---- getClassName @ 0x006cb4ac
 int BlockMechaMarker::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockMechaMarker";
 }
 
 

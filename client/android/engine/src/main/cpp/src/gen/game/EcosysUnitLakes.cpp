@@ -6,8 +6,10 @@ EcosysUnitLakes::EcosysUnitLakes()
 {
 }
 
+// ---- ~EcosysUnitLakes @ 0x00e0ea94 ----
 EcosysUnitLakes::~EcosysUnitLakes()
 {
+  return;
 }
 
 int EcosysUnitLakes::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

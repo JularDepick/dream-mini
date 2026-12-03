@@ -20,8 +20,10 @@ physx::Sc::ActorCore::ActorCore(physx::PxActorType::Enum type, unsigned char a, 
   *reinterpret_cast<unsigned char*>((char*)this + 0x0a) = c;
 }
 
+// ---- ~ActorCore @ 01285270 ----
 physx::Sc::ActorCore::~ActorCore()
 {
+  return;
 }
 
 // ---- reinsertShapes @ 0x012852d0

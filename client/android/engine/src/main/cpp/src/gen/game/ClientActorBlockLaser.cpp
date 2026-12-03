@@ -3,12 +3,9 @@
 #include "gen/game/ClientActorBlockLaser.h"
 #include "game/World.h"
 #include "gen/th_abi.h"
+#include "game/ClientActor.h"
 
 ClientActorBlockLaser::ClientActorBlockLaser()
-{
-}
-
-ClientActorBlockLaser::ClientActorBlockLaser(bool, int, long long, WCoord&, int)
 {
 }
 
@@ -24,7 +21,7 @@ void ClientActorBlockLaser::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ClientActorBlockLaser::load(void const*, int)
+void ClientActorBlockLaser::load(uintptr_t p1, int n2)
 {
 }
 
@@ -34,7 +31,7 @@ undefined4 ClientActorBlockLaser::needSaveInChunk()
   return 1;
 }
 
-void ClientActorBlockLaser::enterWorld(World*)
+void ClientActorBlockLaser::enterWorld(World* a1)
 {
 }
 
@@ -121,6 +118,8 @@ undefined4 ClientActorBlockLaser::getBlockLaserPre()
   return (undefined4)0;
 }
 
+// 原库 initFlySound @ 0x00d5dc44 先调全局 GenRandomFloat 再取位置;
+// GenRandomFloat 全库无声明且 src/game 不参与构建, 故整函数留空(未加题头).
 void ClientActorBlockLaser::initFlySound()
 {
 }

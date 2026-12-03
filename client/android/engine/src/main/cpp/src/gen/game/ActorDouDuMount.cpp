@@ -2,6 +2,7 @@
 // class: ActorDouDuMount
 #include "gen/game/ActorDouDuMount.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/th_abi.h"
 
 ActorDouDuMount::ActorDouDuMount()
 {
@@ -21,7 +22,7 @@ void ActorDouDuMount::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ActorDouDuMount::load(void const*, int)
+void ActorDouDuMount::load(uintptr_t p1, int n2)
 {
 }
 
@@ -106,8 +107,11 @@ void ActorDouDuMount::initRotateYaw(float arg1)
   return;
 }
 
+// ---- playAttackSound @ 0x00ce7d24 ----
 void ActorDouDuMount::playAttackSound()
 {
+  *thAt<0x424, uint32_t>(this) = 0x3E4CCCCD;
+  return;
 }
 
 // ---- setSkillCD @ 0x00ce7bf4 ----

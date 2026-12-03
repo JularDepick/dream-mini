@@ -85,9 +85,16 @@ void Ogre::AnimationPlayer::play(int, Ogre::BaseAnimationData*, short const*, fl
 {
 }
 
-bool Ogre::AnimationPlayer::popPlayMsg(Ogre::AnimPlayMsg&)
+// ---- popPlayMsg @ 0x00eba424 ----
+bool Ogre::AnimationPlayer::popPlayMsg(Ogre::AnimPlayMsg& a1)
 {
-  return (bool)0;
+  if (*(uint32_t *)((uintptr_t)this + 0x2C)) {
+    *(uint32_t *)(uintptr_t)(&a1) = *(uint32_t *)((uintptr_t)(((((*(uint32_t *)((uintptr_t)this + 0x2C) - 1) << 1) + (*(uint32_t *)((uintptr_t)this + 0x2C) - 1)) << 2)) + 0x0 + (uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x30)));
+    *(uint32_t *)((uintptr_t)(&a1) + 0x4) = *(uint32_t *)((uintptr_t)((*(uint32_t *)((uintptr_t)this + 0x30) + ((((*(uint32_t *)((uintptr_t)this + 0x2C) - 1) << 1) + (*(uint32_t *)((uintptr_t)this + 0x2C) - 1)) << 2))) + 0x4);
+    *(uint32_t *)((uintptr_t)(&a1) + 0x8) = *(uint32_t *)((uintptr_t)((*(uint32_t *)((uintptr_t)this + 0x30) + ((((*(uint32_t *)((uintptr_t)this + 0x2C) - 1) << 1) + (*(uint32_t *)((uintptr_t)this + 0x2C) - 1)) << 2))) + 0x8);
+    *(uint32_t *)((uintptr_t)this + 0x2C) = (*(uint32_t *)((uintptr_t)this + 0x2C) - 1);
+  }
+  return 1;
 }
 
 void Ogre::AnimationPlayer::pushPlayMsg(Ogre::AnimPlayMsg const&)

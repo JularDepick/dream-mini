@@ -6,10 +6,6 @@ ArrowLocoMotion::ArrowLocoMotion()
 {
 }
 
-ArrowLocoMotion::ArrowLocoMotion(ClientActorArrow*)
-{
-}
-
 // ---- ~ArrowLocoMotion @ 0x00d5965c ----
 ArrowLocoMotion::~ArrowLocoMotion()
 {

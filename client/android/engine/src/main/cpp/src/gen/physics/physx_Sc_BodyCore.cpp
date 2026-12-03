@@ -2,6 +2,12 @@
 // class: physx::Sc::BodyCore
 #include "gen/physics/physx_Sc_BodyCore.h"
 #include "gen/physics/physx_ptr_slot.h"
+#include "gen/physics/physx_fpu.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 namespace {
 // 原库 +0xb0 指向的低层共享体: 本批只按访问点取字段名。
@@ -103,11 +109,11 @@ bool physx::Sc::BodyCore::checkSimStateKinematicStatus(bool kinematic) const
   return (ll->isKinematic == 1) == kinematic;
 }
 
-void physx::Sc::BodyCore::clearSpatialAcceleration(bool, bool)
+void physx::Sc::BodyCore::clearSpatialAcceleration(bool p1, bool p2)
 {
 }
 
-void physx::Sc::BodyCore::clearSpatialVelocity(bool, bool)
+void physx::Sc::BodyCore::clearSpatialVelocity(bool p1, bool p2)
 {
 }
 
@@ -270,7 +276,7 @@ bool physx::Sc::BodyCore::isSleeping() const
   return sim->islandNodeIndex > 0xfffffffdu;
 }
 
-void physx::Sc::BodyCore::onOriginShift(physx::PxVec3 const&)
+void physx::Sc::BodyCore::onOriginShift(physx::PxVec3 const& p1)
 {
 }
 

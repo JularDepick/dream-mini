@@ -6,8 +6,10 @@ AbsBodyARDemo::AbsBodyARDemo()
 {
 }
 
+// ---- ~AbsBodyARDemo @ 0x00fab0b4 ----
 AbsBodyARDemo::~AbsBodyARDemo()
 {
+  return;
 }
 
 // ---- getIndex @ 00fab0cc

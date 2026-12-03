@@ -6,10 +6,6 @@ Ogre::WorldRay::WorldRay()
 {
 }
 
-void Ogre::WorldRay::getRelativeRay(Ogre::Ray&)
-{
-}
-
 void Ogre::WorldRay::getRelativeRay(Ogre::Ray&, Ogre::WorldPos const&)
 {
 }

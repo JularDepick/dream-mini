@@ -11,13 +11,15 @@ physx::NpScene::SceneCompletion::~SceneCompletion()
 {
 }
 
+// ---- run @ 011c60d0 ----
 void physx::NpScene::SceneCompletion::run()
 {
+  return;
 }
 
-int physx::NpScene::SceneCompletion::getName()
+const char* physx::NpScene::SceneCompletion::getName() const
 {
-  return (int)0;
+  return "NpScene.completion";
 }
 
 void physx::NpScene::SceneCompletion::addReference()

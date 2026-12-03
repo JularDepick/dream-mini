@@ -3,6 +3,7 @@
 #include "gen/game/WorldBonFire.h"
 #include "gen/th_abi.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/game/World.h"
 
 WorldBonFire::WorldBonFire()
 {
@@ -34,8 +35,16 @@ undefined4 WorldBonFire::getGridCount()
   return 1;
 }
 
+// ---- leaveWorld @ 0x007286c4 ----
 void WorldBonFire::leaveWorld()
 {
+  if ((*thAt<0xB0, int8_t>(this) != 0x0))
+  {
+    reinterpret_cast<World *>((uintptr_t)*thAt<0x20, uint32_t>(this))->stopSoundEffect(*thAt<0x28, uint32_t>(this), *thAt<0x2C, uint32_t>(this), *thAt<0x30, uint32_t>(this), ((uintptr_t)"ent.3200.dance"));
+    *thAt<0xB0, uint8_t>(this) = 0x0;
+  }
+  this->leaveWorld();
+  return;
 }
 
 // ---- getObjType @ 0071c900

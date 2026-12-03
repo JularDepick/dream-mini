@@ -2,6 +2,7 @@
 // class: BlockElectricUnit
 #include "gen/game/BlockElectricUnit.h"
 #include "gen/th_abi.h"
+#include "gen/physics/CollisionDetect.h"
 
 BlockElectricUnit::BlockElectricUnit()
 {
@@ -15,7 +16,7 @@ void BlockElectricUnit::init(int)
 {
 }
 
-void BlockElectricUnit::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockElectricUnit::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
 }
 
@@ -29,8 +30,10 @@ void BlockElectricUnit::blockTick(World*, WCoord const&)
 {
 }
 
-void BlockElectricUnit::onBlockAdded(World*, WCoord const&)
+// ---- onBlockAdded @ 0x00da3548 ----
+void BlockElectricUnit::onBlockAdded(World* a1, WCoord const& a2)
 {
+  notifyOutputBlocks(a1, a2);
 }
 
 void BlockElectricUnit::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)

@@ -36,8 +36,10 @@ void physx::Dy::DynamicsContext::updateBodyCore(physx::PxBaseTask*)
 {
 }
 
+// ---- mergeResults @ 01251244 ----
 void physx::Dy::DynamicsContext::mergeResults()
 {
+  return;
 }
 
 // ---- setSimulationController @ 0x01251248 ----
@@ -52,8 +54,19 @@ void physx::Dy::DynamicsContext::getDataStreamBase(void*&, void*&, void*&)
 {
 }
 
-void physx::Dy::DynamicsContext::addThreadStats(_cg_ns_physx_Dy_ThreadContext_ThreadSimStats&)
+// ---- addThreadStats @ 0x0125314c
+// 原库: 取 +0xb4 的 PxvSimStats 指针槽, 把线程统计的前四个 32 位字分别累加到
+//   +0x258/+0x25c/+0x260/+0x264 (与反汇编四条 ldr/add/str 一一对应).
+void physx::Dy::DynamicsContext::addThreadStats(_cg_ns_physx_Dy_ThreadContext_ThreadSimStats& stats)
 {
+  const unsigned int* src = reinterpret_cast<const unsigned int*>(&stats);
+  unsigned char* simStats = static_cast<unsigned char*>(
+      physx_rt::ptrSlotGet(*thAt<0xb4, uint32_t>(this)));
+  unsigned int* dst = reinterpret_cast<unsigned int*>(simStats);
+  dst[0x258 / 4] += src[0];
+  dst[0x25c / 4] += src[1];
+  dst[0x260 / 4] += src[2];
+  dst[0x264 / 4] += src[3];
 }
 
 int physx::Dy::DynamicsContext::create(physx::PxcNpMemBlockPool*, physx::PxcScratchAllocator&, physx::Cm::FlushPool&, physx::PxvSimStats&, physx::PxTaskManager*, physx::shdfnd::VirtualAllocatorCallback*, physx::PxsMaterialManager*, physx::IG::IslandSim*, unsigned long long, bool, bool, bool, float, bool)

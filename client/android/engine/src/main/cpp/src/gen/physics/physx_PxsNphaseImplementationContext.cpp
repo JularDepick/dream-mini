@@ -32,8 +32,10 @@ void physx::PxsNphaseImplementationContext::secondPassUpdateContactManager(float
 }
 
 // ---- fetchUpdateContactManager @ 0x01300404 ----
+// ---- fetchUpdateContactManager @ 013003dc ----
 void physx::PxsNphaseImplementationContext::fetchUpdateContactManager()
 {
+  return;
 }
 
 void physx::PxsNphaseImplementationContext::registerContactManager(physx::PxsContactManager*, int, unsigned int)
@@ -90,8 +92,10 @@ undefined4 physx::PxsNphaseImplementationContext::getGPUContactManagerOutputBase
 }
 // ---- startNarrowPhaseTasks @ 0x01300408 ----
 
+// ---- startNarrowPhaseTasks @ 01300494 ----
 void physx::PxsNphaseImplementationContext::startNarrowPhaseTasks()
 {
+  return;
 }
 
 void physx::PxsNphaseImplementationContext::appendContactManagers()
@@ -129,12 +133,16 @@ void physx::PxsNphaseImplementationContext::preallocateNewBuffers(unsigned int, 
 {
 }
 
+// ---- lock @ 013003fc ----
 void physx::PxsNphaseImplementationContext::lock()
 {
+  return;
 }
 
+// ---- unlock @ 01300400 ----
 void physx::PxsNphaseImplementationContext::unlock()
 {
+  return;
 }
 
 void physx::PxsNphaseImplementationContext::unregisterContactManagerFallback(physx::PxsContactManager*, physx::PxsContactManagerOutput*)

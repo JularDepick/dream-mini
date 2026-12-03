@@ -2,6 +2,7 @@
 // class: BlockArborLeafAction
 #include "gen/game/BlockArborLeafAction.h"
 #include "gen/th_abi.h"
+#include "gen/game/World.h"
 
 BlockArborLeafAction::BlockArborLeafAction()
 {

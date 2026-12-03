@@ -8,8 +8,23 @@ SceneAreaManager::SceneAreaManager()
 {
 }
 
-SceneAreaManager::SceneAreaManager(World*)
+// ---- SceneAreaManager @ 0x00e1e564 ----
+SceneAreaManager::SceneAreaManager(World* param_2)
 {
+  uintptr_t p1 = (uintptr_t)param_2;
+  int32_t iVar1 = 0;
+  *thAt<0x4, uint32_t>(this) = p1;
+  *thAt<0xC, uint32_t>(this) = 0x0;
+  *thAt<0x10, uint32_t>(this) = 0x0;
+  *thAt<0x1C, uint32_t>(this) = 0x0;
+  *thAt<0x20, uint32_t>(this) = 0x0;
+  *thAt<0x24, uint32_t>(this) = 0x0;
+  *thAt<0x28, uint32_t>(this) = 0x0;
+  *thAt<0x14, uint32_t>(this) = ((int32_t)((uintptr_t)this + 0x3));
+  *thAt<0x18, uint32_t>(this) = ((int32_t)((uintptr_t)this + 0x3));
+  *thAt<0x2C, uint32_t>(this) = ((int32_t)((uintptr_t)this + 0xB));
+  *thAt<0x30, uint32_t>(this) = ((int32_t)((uintptr_t)this + 0xB));
+  return;
 }
 
 SceneAreaManager::~SceneAreaManager()

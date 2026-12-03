@@ -14,9 +14,10 @@ BlockMutantMushroom::~BlockMutantMushroom()
   return;
 }
 
+// ---- getClassName @ 0x006d0d30
 int BlockMutantMushroom::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockMutantMushroom";
 }
 
 // ---- getTickRandomly @ 006d0d3c

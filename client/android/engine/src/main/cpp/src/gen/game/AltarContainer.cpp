@@ -30,8 +30,12 @@ undefined4 AltarContainer::canPutItem(int arg1)
   return 1;
 }
 
+// ---- onAttachUI @ 0x00dceac8 ----
 void AltarContainer::onAttachUI()
 {
+  AltarContainer::generateRandomOblation();
+  this->generateRandomRewards();
+  return;
 }
 
 // ---- getObjType @ 00dcddb4
@@ -65,9 +69,10 @@ void AltarContainer::updateTick()
 {
 }
 
+// ---- getContainerName @ 0x00dcddbc
 int AltarContainer::getContainerName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"AltarContainer";
 }
 
 // ---- getOblationID @ 00dcddd0
@@ -82,8 +87,10 @@ undefined4 AltarContainer::getOblationCount()
   return (*(unsigned int *)((char *)(const void *)this + 0x9c));
 }
 
+// ---- doLuckyDraw @ 0x00dcdde0 ----
 void AltarContainer::doLuckyDraw()
 {
+  doLuckyDrawByClientReq(0);
 }
 
 void AltarContainer::doLuckyDrawByClientReq(int)

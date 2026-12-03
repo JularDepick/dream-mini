@@ -1,5 +1,7 @@
 // class: physx::PxVehicleDriveNW
 #include "gen/physics/physx_PxVehicleDriveNW.h"
+#include <cstring>
+#include "gen/physics/physx_PxVehicleDrive.h"
 
 physx::PxVehicleDriveNW::PxVehicleDriveNW()
 {
@@ -23,9 +25,9 @@ ushort physx::PxVehicleDriveNW::isReleasable()
   return (ushort)0;
 }
 
-bool physx::PxVehicleDriveNW::isKindOf(char const*)
+bool physx::PxVehicleDriveNW::isKindOf(char const* name)
 {
-  return (bool)0;
+  return strcmp(name, "PxVehicleDriveNW") == 0 || strcmp(name, "PxBase") == 0;
 }
 
 void physx::PxVehicleDriveNW::init(unsigned int)
@@ -72,8 +74,12 @@ undefined4 physx::PxVehicleDriveNW::isValid()
   return 1;
 }
 
+// ---- setToRestState @ 0x013a6d74
+// 原库该符号只有一条尾跳转 (b 0x013a670c): 直接复用 PxVehicleDrive::setToRestState,
+//   本类不追加任何清场动作.
 void physx::PxVehicleDriveNW::setToRestState()
 {
+  reinterpret_cast<physx::PxVehicleDrive*>(this)->setToRestState();
 }
 
 void physx::PxVehicleDriveNW::setup(physx::PxPhysics*, physx::PxRigidDynamic*, physx::PxVehicleWheelsSimData const&, physx::PxVehicleDriveSimDataNW const&, unsigned int)

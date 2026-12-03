@@ -3,6 +3,7 @@
 #include "gen/game/SafeMultiEditBoxHelper.h"
 #include "gen/types.h"
 #include "gen/game/SafeMultiEditBox.h"
+#include <cstring>
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];

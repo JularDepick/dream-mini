@@ -11,13 +11,15 @@ physx::Bp::FinalizeUpdateTask::~FinalizeUpdateTask()
 {
 }
 
+// ---- run @ 01306ed8 ----
 void physx::Bp::FinalizeUpdateTask::run()
 {
+  return;
 }
 
-int physx::Bp::FinalizeUpdateTask::getName()
+const char* physx::Bp::FinalizeUpdateTask::getName() const
 {
-  return (int)0;
+  return "FinalizeUpdateTask";
 }
 
 void physx::Bp::FinalizeUpdateTask::addReference()

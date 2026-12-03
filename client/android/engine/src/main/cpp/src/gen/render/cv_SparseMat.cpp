@@ -10,15 +10,7 @@ void cv::SparseMat::convertTo(cv::Mat&, int, double, double)
 {
 }
 
-void cv::SparseMat::convertTo(_cg_ns_cv_SparseMat&, int, double)
-{
-}
-
 void cv::SparseMat::copyTo(cv::Mat&)
-{
-}
-
-void cv::SparseMat::copyTo(_cg_ns_cv_SparseMat&)
 {
 }
 

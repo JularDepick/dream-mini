@@ -7,10 +7,6 @@ DigState::DigState()
 {
 }
 
-DigState::DigState(PlayerControl*)
-{
-}
-
 DigState::~DigState()
 {
 }

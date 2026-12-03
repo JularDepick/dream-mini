@@ -78,15 +78,19 @@ int physx::shdfnd::atomicMax(int volatile*, int)
 // ---- disableFPExceptions @ 0x0163255c
 // 原库该函数体就是一条 bx lr (符号尺寸 4 字节): 无参数检查、无读写、无调用,
 // 因此空实现即为等价实现.
+// ---- disableFPExceptions @ 0163255c ----
 void physx::shdfnd::disableFPExceptions()
 {
+  return;
 }
 
 // ---- enableFPExceptions @ 0x01632558
 // 原库该函数体就是一条 bx lr (符号尺寸 4 字节): 无参数检查、无读写、无调用,
 // 因此空实现即为等价实现.
+// ---- enableFPExceptions @ 01632558 ----
 void physx::shdfnd::enableFPExceptions()
 {
+  return;
 }
 
 namespace {

@@ -6,10 +6,6 @@ BitArray::BitArray()
 {
 }
 
-BitArray::BitArray(unsigned int)
-{
-}
-
 // ---- ~BitArray @ 0x01315298 ----
 BitArray::~BitArray()
 {

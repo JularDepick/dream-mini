@@ -6,8 +6,10 @@ EcosysUnitBamboo::EcosysUnitBamboo()
 {
 }
 
+// ---- ~EcosysUnitBamboo @ 0x00988a40 ----
 EcosysUnitBamboo::~EcosysUnitBamboo()
 {
+  return;
 }
 
 int EcosysUnitBamboo::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

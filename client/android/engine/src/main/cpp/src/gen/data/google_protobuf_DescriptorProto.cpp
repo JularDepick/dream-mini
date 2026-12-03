@@ -2,6 +2,10 @@
 // class: google::protobuf::DescriptorProto
 #include "gen/data/google_protobuf_DescriptorProto.h"
 #include "gen/data/google_protobuf.h"
+#include "gen/data/google_protobuf_MessageOptions.h"
+
+// 原镜像 0x0212ad30 起的描述符表(前 0x80 段为消息, 其后为枚举), 转写侧持零初值副本.
+static unsigned char g_descriptorTable[0x100];
 
 google::protobuf::DescriptorProto::DescriptorProto()
 {
@@ -98,8 +102,15 @@ void google::protobuf::DescriptorProto::CopyFrom(google::protobuf::DescriptorPro
   MergeFrom(other);
 }
 
+// ---- InitAsDefaultInstance @ 0x164fcb8 (12 字节)
+// 原库: 把 MessageOptions 字段(+0x74)缓存成 MessageOptions 的默认实例指针.
 void google::protobuf::DescriptorProto::InitAsDefaultInstance()
 {
+  // 原库 MessageOptions::default_instance() 的体: 静态槽为空时先建表, 再返回该槽.
+  if (google::protobuf::MessageOptions::default_instance_ == 0) {
+    google::protobuf::protobuf_AddDesc_google_2fprotobuf_2fdescriptor_2eproto();
+  }
+  f0074_ptr = google::protobuf::MessageOptions::default_instance_;
 }
 
 void google::protobuf::DescriptorProto::MergeFrom(google::protobuf::DescriptorProto const&)
@@ -136,9 +147,12 @@ int google::protobuf::DescriptorProto::default_instance()
   return (int)default_instance_;
 }
 
+// ---- descriptor @ 0x164e034 (20 字节)
+// 原库: 先确保 descriptor.proto 的描述符表建好, 再取表内 +0x64 处的对象.
 undefined4 google::protobuf::DescriptorProto::descriptor()
 {
-  return (undefined4)0;
+  google::protobuf::protobuf_AddDesc_google_2fprotobuf_2fdescriptor_2eproto();
+  return *(undefined4 *)(void *)(g_descriptorTable + 0x64);
 }
 
 undefined4 google::protobuf::DescriptorProto::mutable_options()

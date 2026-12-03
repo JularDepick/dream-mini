@@ -11,6 +11,7 @@ cv::MatOp_Invert::~MatOp_Invert()
 }
 
 // ---- elementWise @ 0x01694ef8
+// ---- elementWise @ 0x01694ef8 ----
 undefined4 cv::MatOp_Invert::elementWise(cv::MatExpr const& a1) const
 {
   return 0;

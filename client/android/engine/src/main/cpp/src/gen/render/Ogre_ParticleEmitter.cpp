@@ -7,10 +7,6 @@ Ogre::ParticleEmitter::ParticleEmitter()
 {
 }
 
-Ogre::ParticleEmitter::ParticleEmitter(Ogre::ParticleEmitterData*)
-{
-}
-
 Ogre::ParticleEmitter::~ParticleEmitter()
 {
 }

@@ -2,6 +2,7 @@
 // class: BlockSimpleSofa
 #include "gen/game/BlockSimpleSofa.h"
 #include "gen/game/BaseSection.h"
+#include "gen/physics/CollisionDetect.h"
 
 BlockSimpleSofa::BlockSimpleSofa()
 {
@@ -15,9 +16,10 @@ BlockSimpleSofa::~BlockSimpleSofa()
   return;
 }
 
+// ---- getClassName @ 0x006e3dd4
 int BlockSimpleSofa::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockSimpleSofa";
 }
 
 // ---- getGeomName @ 006e3e08
@@ -31,7 +33,7 @@ undefined4 BlockSimpleSofa::createBlockProtoMesh(int)
   return (undefined4)0;
 }
 
-void BlockSimpleSofa::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockSimpleSofa::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
 }
 
@@ -55,6 +57,7 @@ void BlockSimpleSofa::dropBlockAsItem(World *world, WCoord const &pos, int count
   return;
 }
 
+// ---- getBlockGeomID @ 0x006e3de0
 int BlockSimpleSofa::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   int const *c = reinterpret_cast<int const *>(&arg4);
@@ -65,6 +68,7 @@ int BlockSimpleSofa::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCo
   return 1;
 }
 
+// ---- getProtoBlockGeomID @ 0x006e3e10
 int BlockSimpleSofa::getProtoBlockGeomID(int *arg1, int *arg2)
 {
   *arg1 = 0;

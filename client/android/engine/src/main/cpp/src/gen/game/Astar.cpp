@@ -8,10 +8,6 @@ Astar::Astar() : ISearch()
   return;
 }
 
-Astar::Astar(double, int, int, int)
-{
-}
-
 // ---- ~Astar @ 0x009906c0 ----
 Astar::~Astar()
 {

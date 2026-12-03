@@ -7,12 +7,10 @@ GunLogical::GunLogical()
 {
 }
 
-GunLogical::GunLogical(ClientPlayer*)
-{
-}
-
+// ---- ~GunLogical @ 0x0096c850 ----
 GunLogical::~GunLogical()
 {
+  return;
 }
 
 void GunLogical::closeTelescope()

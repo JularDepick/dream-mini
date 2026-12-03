@@ -2,6 +2,7 @@
 // class: BlockFuelTank
 #include "gen/game/BlockFuelTank.h"
 #include "gen/game/WCoord.h"
+#include "gen/physics/CollisionDetect.h"
 
 // ---- BlockFuelTank @ 00daf3f0
 BlockFuelTank::BlockFuelTank()
@@ -21,17 +22,19 @@ void BlockFuelTank::init(int arg1)
   ModelBlockMaterial::init(arg1);
 }
 
+// ---- getClassName @ 0x00daefe0
 int BlockFuelTank::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockFuelTank";
 }
 
+// ---- getGeomName @ 0x00daefec
 int BlockFuelTank::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"fuel_tank";
 }
 
-void BlockFuelTank::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockFuelTank::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
 }
 
@@ -46,8 +49,11 @@ undefined4 BlockFuelTank::createContainer(World*, WCoord const&)
   return (undefined4)0;
 }
 
-void BlockFuelTank::onBlockAdded(World*, WCoord const&)
+// ---- onBlockAdded @ 0x00daf028
+void BlockFuelTank::onBlockAdded(World* a1, WCoord const& a2)
 {
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + 0x40))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
+  return;
 }
 
 // ---- onBlockRemoved @ 00daf6e0
@@ -86,8 +92,22 @@ int BlockFuelTank::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-int BlockFuelTank::getProtoBlockGeomID(int*, int*)
+// ---- getProtoBlockGeomID @ 0x00daeffc ----
+int BlockFuelTank::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  arg1[0] = 0;
+  arg2[0] = 2;
+  arg1[1] = 6;
+  arg2[1] = 2;
+  arg1[2] = 7;
+  arg2[2] = 2;
+  arg1[3] = 8;
+  arg2[3] = 2;
+  arg1[4] = 9;
+  arg2[4] = 2;
+  arg1[5] = 10;
+  arg2[5] = 2;
+  return 6;
 }
 
 void BlockFuelTank::isBlockInWorkshop(World*, WCoord)

@@ -19,8 +19,10 @@ physx::Bp::SapPairManager::SapPairManager()
 }
 
 // ---- ~SapPairManager @ 0x0131e6bc ----
+// ---- ~SapPairManager @ 0131e6bc ----
 physx::Bp::SapPairManager::~SapPairManager()
 {
+  return;
 }
 
 int physx::Bp::SapPairManager::AddPair(unsigned int, unsigned int, unsigned char)

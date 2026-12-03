@@ -14,9 +14,10 @@ MushroomMaterial::~MushroomMaterial()
   return;
 }
 
+// ---- getClassName @ 0x006cf6b0
 int MushroomMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"MushroomMaterial";
 }
 
 // ---- getTickRandomly @ 006cf6bc

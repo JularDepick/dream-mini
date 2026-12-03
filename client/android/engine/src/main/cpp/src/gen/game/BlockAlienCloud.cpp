@@ -14,9 +14,10 @@ BlockAlienCloud::~BlockAlienCloud()
   return;
 }
 
+// ---- getClassName @ 0x00d90eac
 int BlockAlienCloud::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockAlienCloud";
 }
 
 // ---- getTickRandomly @ 00d90eb8

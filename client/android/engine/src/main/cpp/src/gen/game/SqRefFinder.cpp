@@ -6,8 +6,10 @@ SqRefFinder::SqRefFinder()
 {
 }
 
+// ---- ~SqRefFinder @ 0x011c60c0 ----
 SqRefFinder::~SqRefFinder()
 {
+  return;
 }
 
 uint SqRefFinder::find(physx::PxRigidBody const*, physx::PxShape const*)

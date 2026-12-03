@@ -6,10 +6,6 @@ AIMutateTarget::AIMutateTarget()
 {
 }
 
-AIMutateTarget::AIMutateTarget(ClientMob*, int, int, int, bool, int)
-{
-}
-
 // ---- ~AIMutateTarget @ 0x006b4cd4
 AIMutateTarget::~AIMutateTarget()
 {

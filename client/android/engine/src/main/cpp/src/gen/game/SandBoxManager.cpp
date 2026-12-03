@@ -35,12 +35,13 @@ void SandBoxManager::doAction(int, char const*)
 {
 }
 
-void SandBoxManager::doAction(int, jsonxx::Array*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
-{
-}
-
+// ---- doActionRet @ 0x009f305c
 void SandBoxManager::doActionRet(int, char const*)
 {
+  if (*thAt<0x4, uint32_t>(this)) {
+    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(this) + 0x4))((void *)(uintptr_t)(this));
+  }
+  return;
 }
 
 undefined4 SandBoxManager::doAction_(int, char const*)

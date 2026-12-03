@@ -14,9 +14,10 @@ void GrassBlockMaterial::init(int)
 {
 }
 
+// ---- getClassName @ 0x00db6960
 int GrassBlockMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"GrassBlockMaterial";
 }
 
 undefined4 GrassBlockMaterial::getDestroyTexture(Block*, BlockTexDesc&)

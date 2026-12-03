@@ -2,6 +2,7 @@
 // class: BlockHomelandTimberTree
 #include "gen/game/BlockHomelandTimberTree.h"
 #include "gen/game/BaseSection.h"
+#include "gen/physics/CollisionDetect.h"
 
 // ---- BlockHomelandTimberTree @ 00dc0464 ----
 BlockHomelandTimberTree::BlockHomelandTimberTree()
@@ -22,9 +23,10 @@ void BlockHomelandTimberTree::init(int)
 {
 }
 
+// ---- getClassName @ 0x00dc0244
 int BlockHomelandTimberTree::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockHomelandTimberTree";
 }
 
 // ---- createBlockMesh @ 00dc0630 ----
@@ -40,7 +42,7 @@ void BlockHomelandTimberTree::createBlockMesh(BaseSection *section, WCoord const
   return;
 }
 
-void BlockHomelandTimberTree::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockHomelandTimberTree::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
 }
 

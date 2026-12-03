@@ -69,12 +69,6 @@ void MovableObject::enableUVMask(bool, bool)
   return;
 }
 
-// ---- setLiuGuangTexture @ 00e96180
-void MovableObject::setLiuGuangTexture(Ogre::TextureData*)
-{
-  return;
-}
-
 // ---- setLiuGuangTexture @ 00e96184
 void MovableObject::setLiuGuangTexture(char const*)
 {
@@ -291,3 +285,7 @@ static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mUnkDC) == 0xdc, "offs
 static_assert(offsetof(Ogre::Ogre_MovableObject_layout32, mUnkDD) == 0xdd, "offset mismatch");
 
 }  // namespace Ogre
+
+void Ogre::MovableObject::setLiuGuangTexture(Ogre::TextureData*)
+{
+}

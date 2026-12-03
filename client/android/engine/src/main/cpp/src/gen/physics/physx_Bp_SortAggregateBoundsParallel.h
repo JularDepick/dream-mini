@@ -17,7 +17,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~SortAggregateBoundsParallel();  // vt[0..1]
   virtual void run();  // vt[2]
-  virtual int getName();  // vt[3]
+  virtual const char* getName() const;  // vt[3]
   virtual void addReference();  // vt[4]
   virtual void removeReference();  // vt[5]
   virtual undefined4 getReference();  // vt[6]

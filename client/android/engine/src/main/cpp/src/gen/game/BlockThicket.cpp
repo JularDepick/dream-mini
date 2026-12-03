@@ -15,9 +15,10 @@ void BlockThicket::init(int)
 {
 }
 
+// ---- getClassName @ 0x006ed3b0
 int BlockThicket::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockThicket";
 }
 
 void BlockThicket::blockTick(World*, WCoord const&)
@@ -66,6 +67,7 @@ undefined4 BlockThicket::baseTexNeed4BitAlpha()
   return 1;
 }
 
+// ---- getBlockGeomID @ 0x006ed3c8
 int BlockThicket::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   *arg1 = 0;

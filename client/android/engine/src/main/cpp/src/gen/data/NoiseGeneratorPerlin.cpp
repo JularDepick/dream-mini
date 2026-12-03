@@ -6,10 +6,6 @@ NoiseGeneratorPerlin::NoiseGeneratorPerlin()
 {
 }
 
-NoiseGeneratorPerlin::NoiseGeneratorPerlin(ChunkRandGen&)
-{
-}
-
 void NoiseGeneratorPerlin::populateNoiseArray(_cg_tmpl_std_vector_double_std_allocator_double, double, double, double, int, int, int, double, double, double, double)
 {
 }
@@ -17,3 +13,7 @@ void NoiseGeneratorPerlin::populateNoiseArray(_cg_tmpl_std_vector_double_std_all
 static_assert(sizeof(NoiseGeneratorPerlin_layout32) == 2072, "sizeof mismatch for NoiseGeneratorPerlin");
 static_assert(offsetof(NoiseGeneratorPerlin_layout32, f0008_u64) == 8, "offset mismatch");
 static_assert(offsetof(NoiseGeneratorPerlin_layout32, f0010_u64) == 16, "offset mismatch");
+
+NoiseGeneratorPerlin::NoiseGeneratorPerlin(ChunkRandGen&)
+{
+}

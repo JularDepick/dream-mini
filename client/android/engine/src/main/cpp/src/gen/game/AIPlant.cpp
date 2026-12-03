@@ -11,10 +11,6 @@ AIPlant::AIPlant()
 {
 }
 
-AIPlant::AIPlant(ClientMob*, int, int, int, int, float, int, int, float)
-{
-}
-
 // ---- ~AIPlant @ 0x006b7a80
 AIPlant::~AIPlant()
 {

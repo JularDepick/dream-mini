@@ -2,12 +2,9 @@
 // class: BluePrint
 #include "gen/game/BluePrint.h"
 #include "gen/game/WCoord.h"
+#include "gen/th_abi.h"
 
 BluePrint::BluePrint()
-{
-}
-
-BluePrint::BluePrint(WCoord, WCoord)
 {
 }
 
@@ -16,10 +13,6 @@ BluePrint::~BluePrint()
 }
 
 void BluePrint::addMaterial(WorldContainer*)
-{
-}
-
-void BluePrint::addMaterial(int)
 {
 }
 
@@ -64,10 +57,6 @@ void BluePrint::load(long long, _cg_tmpl_std_basic_string_char_std_char_traits_c
 {
 }
 
-void BluePrint::load(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
-{
-}
-
 int BluePrint::loadData(void*, int)
 {
   return (int)0;
@@ -85,8 +74,28 @@ void BluePrint::save(long long, _cg_tmpl_std_basic_string_char_std_char_traits_c
 {
 }
 
-void BluePrint::setAreaInfo(WCoord const&, WCoord const&)
+// ---- setAreaInfo @ 0x00e1fb84
+void BluePrint::setAreaInfo(WCoord const& a1, WCoord const& a2)
 {
+  *thAt<0x4, uint32_t>(this) = *(uint32_t *)(uintptr_t)((uintptr_t)&(a1));
+  *thAt<0x8, uint32_t>(this) = *(uint32_t *)((uintptr_t)((uintptr_t)&(a1)) + 0x4);
+  *thAt<0xC, uint32_t>(this) = *(uint32_t *)((uintptr_t)((uintptr_t)&(a1)) + 0x8);
+  *thAt<0x10, uint32_t>(this) = *(uint32_t *)(uintptr_t)((uintptr_t)&(a2));
+  *thAt<0x14, uint32_t>(this) = *(uint32_t *)((uintptr_t)((uintptr_t)&(a2)) + 0x4);
+  *thAt<0x18, uint32_t>(this) = *(uint32_t *)((uintptr_t)((uintptr_t)&(a2)) + 0x8);
+  if ((int)(*(uint32_t *)(uintptr_t)((uintptr_t)&(a1))) > (int)((*(uint32_t *)(uintptr_t)((uintptr_t)&(a1)) + *(uint32_t *)(uintptr_t)((uintptr_t)&(a2))))) {
+    *thAt<0x4, uint32_t>(this) = ((*(uint32_t *)(uintptr_t)((uintptr_t)&(a1)) + *(uint32_t *)(uintptr_t)((uintptr_t)&(a2))) + 1);
+  }
+  if ((int)(*thAt<0x8, uint32_t>(this)) > (int)((*thAt<0x8, uint32_t>(this) + *thAt<0x14, uint32_t>(this)))) {
+    *thAt<0x8, uint32_t>(this) = ((*thAt<0x8, uint32_t>(this) + *thAt<0x14, uint32_t>(this)) + 1);
+  }
+  if ((int)(*thAt<0xC, uint32_t>(this)) > (int)((*thAt<0xC, uint32_t>(this) + *thAt<0x18, uint32_t>(this)))) {
+    *thAt<0xC, uint32_t>(this) = ((*thAt<0xC, uint32_t>(this) + *thAt<0x18, uint32_t>(this)) + 1);
+  }
+  *thAt<0x10, uint32_t>(this) = ((*(uint32_t *)(uintptr_t)((uintptr_t)&(a2)) + ((int)(*(uint32_t *)(uintptr_t)((uintptr_t)&(a2))) >> 0x1F)) ^ ((int)(*(uint32_t *)(uintptr_t)((uintptr_t)&(a2))) >> 0x1F));
+  *thAt<0x14, uint32_t>(this) = ((*thAt<0x14, uint32_t>(this) + ((int)(*thAt<0x14, uint32_t>(this)) >> 0x1F)) ^ ((int)(*thAt<0x14, uint32_t>(this)) >> 0x1F));
+  *thAt<0x18, uint32_t>(this) = ((*thAt<0x18, uint32_t>(this) + ((int)(*thAt<0x18, uint32_t>(this)) >> 0x1F)) ^ ((int)(*thAt<0x18, uint32_t>(this)) >> 0x1F));
+  return;
 }
 
 void BluePrint::setBluePrintData(World*, bool)

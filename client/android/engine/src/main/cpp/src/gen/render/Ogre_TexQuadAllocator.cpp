@@ -8,10 +8,6 @@ Ogre::TexQuadAllocator::TexQuadAllocator()
 {
 }
 
-Ogre::TexQuadAllocator::TexQuadAllocator(int, int)
-{
-}
-
 // ---- allocQuad @ 0x010353f4 ----
 // 原库: 把请求尺寸向上取到 2 的幂再除以 +0x04 的格边, 得到要申请的层级,
 // 然后从根节点(空闲位 = +0x00/+0x04)开始递归分配. 层级算成 0 时按 1 处理.
@@ -83,10 +79,6 @@ void Ogre::TexQuadAllocator::freeQuad(int quad)
 }
 
 void Ogre::TexQuadAllocator::getQuadUV(int, _cg_tmpl_Ogre_TRect_int)
-{
-}
-
-void Ogre::TexQuadAllocator::getQuadUV(int, _cg_tmpl_Ogre_TRect_int, int, int)
 {
 }
 

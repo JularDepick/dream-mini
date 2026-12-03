@@ -21,11 +21,6 @@ undefined4 ChannelList::matchPackage(char const*)
   return (undefined4)0;
 }
 
-bool ChannelList::matchPackage(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
-{
-  return (bool)0;
-}
-
 static_assert(sizeof(ChannelList_layout32) == 8, "sizeof mismatch for ChannelList");
 static_assert(offsetof(ChannelList_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(ChannelList_layout32, f0004_u8) == 4, "offset mismatch");

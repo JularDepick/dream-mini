@@ -7,7 +7,7 @@ PrayLocomotion::PrayLocomotion()
 {
 }
 
-PrayLocomotion::PrayLocomotion(ClientActor*)
+PrayLocomotion::PrayLocomotion(ClientActor* a1)
 {
 }
 

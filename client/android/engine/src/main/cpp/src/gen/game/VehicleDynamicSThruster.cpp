@@ -11,10 +11,6 @@ VehicleDynamicSThruster::VehicleDynamicSThruster()
   rbSetPtrSlot(f0008_ptr, (uintptr_t) new DynamicSThrusterLocoMotion(this));
 }
 
-VehicleDynamicSThruster::VehicleDynamicSThruster(ActorVehicleAssemble*)
-{
-}
-
 // ---- ~VehicleDynamicSThruster @ 00d8ddb8 ----
 VehicleDynamicSThruster::~VehicleDynamicSThruster()
 {

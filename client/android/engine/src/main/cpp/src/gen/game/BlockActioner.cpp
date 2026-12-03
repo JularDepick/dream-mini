@@ -24,14 +24,16 @@ void BlockActioner::init(int arg1)
   return;
 }
 
+// ---- getClassName @ 0x00d90390
 int BlockActioner::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockActioner";
 }
 
+// ---- getGeomName @ 0x00d9039c
 int BlockActioner::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"connector";
 }
 
 void BlockActioner::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

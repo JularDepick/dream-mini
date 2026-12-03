@@ -15,9 +15,10 @@ BTNodeFail::~BTNodeFail()
   BTNodeSingle::~BTNodeSingle();
 }
 
+// ---- GetType @ 0x00fbf4c8
 int BTNodeFail::GetType() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BTNodeFail";
 }
 
 undefined4 BTNodeFail::RunActive(BTNodeRunData const&)

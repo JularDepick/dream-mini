@@ -6,10 +6,6 @@ google::protobuf::io::LimitingInputStream::LimitingInputStream()
 {
 }
 
-google::protobuf::io::LimitingInputStream::LimitingInputStream(google::protobuf::io::ZeroCopyInputStream*, long long)
-{
-}
-
 google::protobuf::io::LimitingInputStream::~LimitingInputStream()
 {
 }

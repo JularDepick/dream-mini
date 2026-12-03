@@ -2,6 +2,7 @@
 // class: XMLTextureParser
 #include "gen/data/XMLTextureParser.h"
 #include "gen/render/Ogre_XMLNode.h"
+#include "gen/game/Ogre.h"
 
 static int32_t iRam00f4c7c8 = 0;
 static int32_t iRam00f4c7e4 = 0;
@@ -26,8 +27,33 @@ undefined4 XMLTextureParser::LoadUIObjectParam(UIObject*, Ogre::XMLNode, bool)
   return (undefined4)0;
 }
 
-void XMLTextureParser::BackDropParser(Ogre::XMLNode)
+// ---- BackDropParser @ 0x00f4c7e8
+// 原库: 逐个子节点比对名字(0x00ead504 = Ogre::Stricmp). <TileSize> 下找 <AbsValue>,
+// 取其 val 属性按 16 位落到 this->[+8] 指向对象的 +0xe2; <BackgroundInsets> 只把子节点
+// 走一遍, 不消费内容.
+void XMLTextureParser::BackDropParser(Ogre::XMLNode v2)
 {
+  Ogre::XMLNode child = v2.iterateChild();
+  while (!child.isNull()) {
+    if (Ogre::Stricmp(child.getName(), "TileSize") == 0) {
+      Ogre::XMLNode sub = child.iterateChild();
+      while (!sub.isNull()) {
+        if ((Ogre::Stricmp(sub.getName(), "AbsValue") == 0) && (sub.attribToString("val") != 0)) {
+          char *pTarget = (char *)(uintptr_t)(*(uint32_t *)((char *)this + 8));
+          *(uint16_t *)(pTarget + 0xe2) = (uint16_t)sub.attribToInt("val");
+        }
+        sub = child.iterateChild(sub);
+      }
+    }
+    if (Ogre::Stricmp(child.getName(), "BackgroundInsets") == 0) {
+      Ogre::XMLNode sub = child.iterateChild();
+      while (!sub.isNull()) {
+        sub = child.iterateChild(sub);
+      }
+    }
+    child = v2.iterateChild(child);
+  }
+  return;
 }
 
 void XMLTextureParser::NineSquareParser(Ogre::XMLNode)

@@ -2,6 +2,7 @@
 // class: ClientWorldContainer
 #include "gen/game/ClientWorldContainer.h"
 #include "gen/game/WCoord.h"
+#include "gen/th_abi.h"
 
 ClientWorldContainer::ClientWorldContainer()
 {
@@ -21,12 +22,34 @@ void ClientWorldContainer::onDetachUI()
   return;
 }
 
+// ---- preVehicleBlock @ 0x006f9c9c
 void ClientWorldContainer::preVehicleBlock()
 {
+  if (*thAt<0x18, uint32_t>(this)) {
+    if (*(uint32_t *)((uintptr_t)(*thAt<0x18, uint32_t>(this)) + 0x90)) {
+      uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(*thAt<0x18, uint32_t>(this)) + 0x90))) + 0xA4))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(*thAt<0x18, uint32_t>(this)) + 0x90))));
+      uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)) + 0x14))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)));
+      if (_t1) {
+        uintptr_t _t2 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t1)) + 0xDC))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t1)));
+      }
+    }
+  }
+  return;
 }
 
+// ---- buildVehicleBlock @ 0x006f9cd0
 void ClientWorldContainer::buildVehicleBlock()
 {
+  if (*thAt<0x18, uint32_t>(this)) {
+    if (*(uint32_t *)((uintptr_t)(*thAt<0x18, uint32_t>(this)) + 0x90)) {
+      uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(*thAt<0x18, uint32_t>(this)) + 0x90))) + 0xA4))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(*thAt<0x18, uint32_t>(this)) + 0x90))));
+      uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)) + 0x14))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)));
+      if (_t1) {
+        uintptr_t _t2 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t1)) + 0xE0))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t1)));
+      }
+    }
+  }
+  return;
 }
 
 undefined4 ClientWorldContainer::getVehicleBuildInfo()

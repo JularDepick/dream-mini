@@ -11,13 +11,15 @@ physx::Dy::PxsParallelSolverTask::~PxsParallelSolverTask()
 {
 }
 
+// ---- run @ 01251370 ----
 void physx::Dy::PxsParallelSolverTask::run()
 {
+  return;
 }
 
-int physx::Dy::PxsParallelSolverTask::getName()
+const char* physx::Dy::PxsParallelSolverTask::getName() const
 {
-  return (int)0;
+  return "PxsDynamics.parallelSolver";
 }
 
 void physx::Dy::PxsParallelSolverTask::addReference()

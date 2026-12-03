@@ -18,9 +18,10 @@ void BlockSimpleDoor::init(int)
 {
 }
 
+// ---- getClassName @ 0x00da195c
 int BlockSimpleDoor::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockSimpleDoor";
 }
 
 // ---- getGeomName @ 00da1968

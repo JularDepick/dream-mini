@@ -6,10 +6,6 @@ AICombine::AICombine()
 {
 }
 
-AICombine::AICombine(ClientMob*, float, int, int, int, float, float)
-{
-}
-
 // ---- ~AICombine @ 0x006a80e8
 AICombine::~AICombine()
 {

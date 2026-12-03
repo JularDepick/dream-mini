@@ -33,9 +33,10 @@ void Ogre::BoneInstance::calculateXform()
 {
 }
 
+// ---- getParentID @ 0x00ee6df0 ----
 undefined4 Ogre::BoneInstance::getParentID()
 {
-  return (undefined4)0;
+  return *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)) + 0x20);
 }
 
 // ---- resetCache @ 0x00ee6c30

@@ -38,10 +38,6 @@ cv::Mat::Mat(cv::Mat const&, cv::Range const&, cv::Range const&)
 {
 }
 
-cv::Mat::Mat(_cg_tmpl_cv_Size_int, int, void*, unsigned int)
-{
-}
-
 cv::Mat::Mat(int, int const*, int, void*, unsigned int const*)
 {
 }
@@ -103,10 +99,6 @@ undefined4 * cv::Mat::eye(_cg_tmpl_cv_Size_int, int)
   return 0;
 }
 
-void cv::Mat::eye(int, int, int)
-{
-}
-
 // ---- inv @ 0x0169e108
 undefined4 * cv::Mat::inv(int)
 {
@@ -124,10 +116,6 @@ void cv::Mat::mul(cv::_InputArray const&, double)
 undefined4 * cv::Mat::ones(_cg_tmpl_cv_Size_int, int)
 {
   return 0;
-}
-
-void cv::Mat::ones(int, int, int)
-{
 }
 
 void cv::Mat::pop_back(unsigned int)
@@ -170,21 +158,11 @@ void cv::Mat::reserve(unsigned int)
 {
 }
 
-// ---- reshape @ 0x016b8d00
-uint * cv::Mat::reshape(int, int)
-{
-  return 0;
-}
-
 void cv::Mat::reshape(int, int, int const*)
 {
 }
 
 void cv::Mat::resize(unsigned int)
-{
-}
-
-void cv::Mat::resize(unsigned int, _cg_tmpl_cv_Scalar_double_const)
 {
 }
 
@@ -199,10 +177,6 @@ void cv::Mat::t()
 undefined4 * cv::Mat::zeros(_cg_tmpl_cv_Size_int, int)
 {
   return 0;
-}
-
-void cv::Mat::zeros(int, int, int)
-{
 }
 
 static_assert(sizeof(cv::cv_Mat_layout32) == 224, "sizeof mismatch for cv::Mat");

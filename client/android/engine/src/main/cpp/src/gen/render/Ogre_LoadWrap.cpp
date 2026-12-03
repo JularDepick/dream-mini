@@ -37,6 +37,6 @@ void Ogre::LoadWrap::backgroundLoad(Ogre::FixedString const&, int)
 
 // ---- breakLoad @ 01040c54 ----
 // 原库函数体只有 bx lr(空动作).
-void Ogre::LoadWrap::breakLoad(void*)
+void Ogre::LoadWrap::breakLoad(void* a1)
 {
 }

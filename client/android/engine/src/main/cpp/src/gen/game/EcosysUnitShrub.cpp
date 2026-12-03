@@ -6,8 +6,10 @@ EcosysUnitShrub::EcosysUnitShrub()
 {
 }
 
+// ---- ~EcosysUnitShrub @ 0x00e10cf8 ----
 EcosysUnitShrub::~EcosysUnitShrub()
 {
+  return;
 }
 
 int EcosysUnitShrub::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

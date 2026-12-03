@@ -7,10 +7,6 @@ ThrowableLocoMotion::ThrowableLocoMotion()
 {
 }
 
-ThrowableLocoMotion::ThrowableLocoMotion(ClientActorThrowable*)
-{
-}
-
 // ---- ~ThrowableLocoMotion @ 00d73e60 ----
 ThrowableLocoMotion::~ThrowableLocoMotion()
 {

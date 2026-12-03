@@ -16,10 +16,6 @@ int * google::protobuf::EnumDescriptor::DebugString()
   return 0;
 }
 
-void google::protobuf::EnumDescriptor::DebugString(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
-{
-}
-
 void google::protobuf::EnumDescriptor::FindValueByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
 }

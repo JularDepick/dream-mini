@@ -64,8 +64,10 @@ void physx::Sq::BVHCompoundPruner::visualize(physx::Cm::RenderOutput&, unsigned 
 }
 
 // ---- release @ 0x0137fc58 ----
+// ---- release @ 0137fc58 ----
 void physx::Sq::BVHCompoundPruner::release()
 {
+  return;
 }
 
 void physx::Sq::BVHCompoundPruner::test()

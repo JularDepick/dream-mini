@@ -6,10 +6,6 @@ UseState::UseState()
 {
 }
 
-UseState::UseState(PlayerControl*)
-{
-}
-
 UseState::~UseState()
 {
 }

@@ -2,6 +2,7 @@
 // class: BlockVillagerFlag
 #include "gen/game/BlockVillagerFlag.h"
 #include "gen/game/BaseSection.h"
+#include "gen/physics/CollisionDetect.h"
 
 // ---- BlockVillagerFlag @ 006f25a4 ----
 BlockVillagerFlag::BlockVillagerFlag()
@@ -20,21 +21,23 @@ void BlockVillagerFlag::init(int)
 {
 }
 
+// ---- getClassName @ 0x006f21ec
 int BlockVillagerFlag::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockVillagerFlag";
 }
 
+// ---- getGeomName @ 0x006f2208
 int BlockVillagerFlag::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"villagerflag";
 }
 
 void BlockVillagerFlag::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 {
 }
 
-void BlockVillagerFlag::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockVillagerFlag::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
 }
 
@@ -91,6 +94,7 @@ undefined4 BlockVillagerFlag::getDrawType()
   return 1;
 }
 
+// ---- getBlockGeomID @ 0x006f2214
 int BlockVillagerFlag::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   int const *c = reinterpret_cast<int const *>(&arg4);

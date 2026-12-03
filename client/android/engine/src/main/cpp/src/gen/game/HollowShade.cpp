@@ -23,9 +23,10 @@ int * HollowShade::CreateClone()
   return (int *)clone;
 }
 
+// ---- GetTypeName @ 0x00f1e2d0
 int HollowShade::GetTypeName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"HollowShade";
 }
 
 void HollowShade::Draw()

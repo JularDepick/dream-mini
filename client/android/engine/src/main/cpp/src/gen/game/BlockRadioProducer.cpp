@@ -10,9 +10,10 @@ BlockRadioProducer::~BlockRadioProducer()
 {
 }
 
+// ---- getClassName @ 0x00da5774
 int BlockRadioProducer::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockRadioProducer";
 }
 
 void BlockRadioProducer::notifyOutputBlocks(World*, WCoord const&)

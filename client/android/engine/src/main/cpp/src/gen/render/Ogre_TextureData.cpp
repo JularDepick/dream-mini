@@ -296,15 +296,17 @@ void TextureData::saveToFile(char const*)
 }
 
 // ---- convertToARGBBuffer @ 00eefd44
-undefined4 TextureData::convertToARGBBuffer(int&)
+// ---- convertToARGBBuffer @ 0x00eefd44 ----
+undefined4 TextureData::convertToARGBBuffer(int& a1)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 // ---- convertDDSFile @ 00eefd48
-undefined4 TextureData::convertDDSFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int&)
+// ---- convertDDSFile @ 0x00eefd48 ----
+undefined4 TextureData::convertDDSFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char a1, int& a2)
 {
-  return (undefined4)0;
+  return 0;
 }
 
 // ---- premultAlpha @ 00ef0748

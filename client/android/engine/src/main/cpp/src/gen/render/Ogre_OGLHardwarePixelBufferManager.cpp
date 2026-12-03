@@ -7,10 +7,6 @@ Ogre::OGLHardwarePixelBufferManager::OGLHardwarePixelBufferManager()
 {
 }
 
-Ogre::OGLHardwarePixelBufferManager::OGLHardwarePixelBufferManager(Ogre::OGLRenderSystem*)
-{
-}
-
 // ---- ~OGLHardwarePixelBufferManager @ 0x00f87008
 // 原库重写 vptr 后释放 +0x30 与 +0x24 两处指针, 再调基类析构.
 Ogre::OGLHardwarePixelBufferManager::~OGLHardwarePixelBufferManager()

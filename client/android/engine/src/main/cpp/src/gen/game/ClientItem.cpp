@@ -24,7 +24,7 @@ void ClientItem::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ClientItem::load(void const*, int)
+void ClientItem::load(uintptr_t p1, int n2)
 {
 }
 

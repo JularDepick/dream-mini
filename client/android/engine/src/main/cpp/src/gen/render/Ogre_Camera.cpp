@@ -2,7 +2,9 @@
 // class: Ogre::Camera
 #include "gen/render/Ogre_Camera.h"
 
+#include <cmath>
 #include <cstring>
+#include "gen/render/Ogre_CullResult.h"
 #include <cstdint>
 #include "gen/render/Ogre_Quaternion.h"
 #include "gen/render/Ogre_Vector3.h"
@@ -21,14 +23,50 @@ inline float render_bits_as_f32(unsigned int bits)
 
 }  // namespace
 
+// ---- Camera @ 0x00ebb028 ----
+// 原库构造顺序: 基类 MovableObject -> 三个 Matrix4 (编译期自动) -> +0xfc.. 常量簇 ->
+// mSize/mPosition/mQuat 初值 (每次写完都走 vt[17] invalidWorldCache) -> mWorldMorph 单位阵 ->
+// +0x23c/+0x240 清零 -> setViewport(0,0,1,1,0,1) -> +0xe0 处 new(0x248) 的 CullResult,
+// 并把 this 回填到它的首字.
+// 常量簇取值 (镜像 0x00ebb10c..0x00ebb11c): 60.0f / 1.0f / 50.0f / 100000.0f / 偏移 0x241 / -1000.
 Ogre::Camera::Camera()
 
 {
+  this->mSize.x = render_bits_as_f32(0u);
+  this->mSize.y = render_bits_as_f32(0u);
+  this->mSize.z = render_bits_as_f32(0xfffffc18u);
+  this->invalidWorldCache();
+  this->mPosition.x = 1.0f;
+  this->mPosition.y = 1.0f;
+  this->mPosition.z = 1.0f;
+  this->invalidWorldCache();
+  this->mQuat.setEulerAngle(0.0f, 0.0f, 0.0f);
+  this->invalidWorldCache();
+  this->f00fc_u32 = 0x42700000u;  // 60.0f
+  this->f0104_u32 = 0x3f800000u;  // 1.0f
+  this->f0108_u32 = 0x42480000u;  // 50.0f
+  this->f010c_u32 = 0x47c35000u;  // 100000.0f
+  this->mCustomizeCamera = 0;
+  this->mWorldMorph.identity();
+  this->f023c_u32 = 0;
+  this->f0240_u8 = 0;
+  this->setViewport(0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+  Ogre::CullResult* cull = new Ogre::CullResult();
+  this->f00e0_u32 = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(cull));
+  *reinterpret_cast<Ogre::Camera**>(cull) = this;
 }
 
+// ---- ~Camera @ 0x00ebaefc ----
+// 原库两条: +0xe0 的 CullResult 非空即析构并 delete 后清零, 再走基类析构.
 Ogre::Camera::~Camera()
 
 {
+  Ogre::CullResult* cull = reinterpret_cast<Ogre::CullResult*>(
+      static_cast<uintptr_t>(this->f00e0_u32));
+  if (cull != 0) {
+    delete cull;
+    this->f00e0_u32 = 0;
+  }
 }
 
 // ---- getRTTI @ 0x00ebaef0
@@ -54,9 +92,23 @@ void Ogre::Camera::canSeePointInWorld(Ogre::WorldPos const& world)
   this->pointWorldToWindow(windowX, windowY, world, 0);
 }
 
-void Ogre::Camera::copyMembers(Ogre::Camera*)
+// ---- copyMembers @ 0x00ebb140 ----
+// 原库方向: 以 this 为源, 把成员写到唯一实参 (r1) 上 —— 五个常量簇字 + 三个矩阵 +
+// +0x1dc 起 0x60 字节 + +0x23c 字 + +0x240 字节.
+void Ogre::Camera::copyMembers(Ogre::Camera* target)
 
 {
+  target->f00fc_u32 = this->f00fc_u32;
+  target->f0100_u32 = this->f0100_u32;
+  target->f0104_u32 = this->f0104_u32;
+  target->f0108_u32 = this->f0108_u32;
+  target->f010c_u32 = this->f010c_u32;
+  target->mProjMatrix = this->mProjMatrix;
+  target->mViewMatrix = this->mViewMatrix;
+  target->mWorldMorph = this->mWorldMorph;
+  std::memcpy(thAt<0x1dc, unsigned char>(target), thAt<0x1dc, unsigned char>(this), 0x60);
+  target->f023c_u32 = this->f023c_u32;
+  target->f0240_u8 = this->f0240_u8;
 }
 
 void Ogre::Camera::getCullFrustum(Ogre::CullFrustum&)
@@ -80,11 +132,6 @@ Ogre::Matrix4* Ogre::Camera::getProjectMatrix()
   return &mProjMatrix;
 }
 
-void Ogre::Camera::getProjectMatrix(float, float)
-
-{
-}
-
 Ogre::Vector3 Ogre::Camera::getViewDir()
 
 {
@@ -103,9 +150,25 @@ void Ogre::Camera::getViewRayByScreenPt(Ogre::WorldRay*, float, float)
 {
 }
 
-void Ogre::Camera::getViewSizeOnNearPlane(float&, float&)
-
+// ---- getViewSizeOnNearPlane @ 0x00ebb94c ----
+// 视场角非零: 近平面高 = tan(fov/2 转弧度) * 近距, 宽 = 高 * 纵横比 (+0x104);
+// 视场角为零 (正交): 宽 = +0x100 的一半, 高 = 宽 / 纵横比. 常量池 0x00ebb9b8 = pi/180.
+void Ogre::Camera::getViewSizeOnNearPlane(float& width, float& height)
 {
+  const float fov = render_bits_as_f32(this->f00fc_u32);
+  const float aspect = render_bits_as_f32(this->f0104_u32);
+  const float nearDistance = render_bits_as_f32(this->f0108_u32);
+
+  if (fov != 0.0f) {
+    const float rad = (fov * 0.5f) * 0.017453292f;
+    const float h = static_cast<float>(std::tan(static_cast<double>(rad))) * nearDistance;
+    height = h;
+    width = h * aspect;
+  } else {
+    const float w = render_bits_as_f32(this->f0100_u32) * 0.5f;
+    width = w;
+    height = w / aspect;
+  }
 }
 
 void Ogre::Camera::mirror(Ogre::Camera*, Ogre::WorldPlane const&)
@@ -130,14 +193,29 @@ void Ogre::Camera::pointViewToWorld(Ogre::WorldPos&, Ogre::Vector3 const&)
 {
 }
 
-void Ogre::Camera::pointViewportToWorld(Ogre::WorldPos&, float, float)
-
+// ---- pointViewportToWorld @ 0x00ebb9bc ----
+// 视口比例乘近平面尺寸得到视空间坐标, z 取 +0x108 的近平面距离 (按位型搬运), 再交 pointViewToWorld.
+void Ogre::Camera::pointViewportToWorld(Ogre::WorldPos& out, float vx, float vy)
 {
+  float sizeX = 0.0f;
+  float sizeY = 0.0f;
+  this->getViewSizeOnNearPlane(sizeX, sizeY);
+
+  Ogre::Vector3 point;
+  point.x = vx * sizeX;
+  point.y = vy * sizeY;
+  point.z = render_bits_as_f32(this->f0108_u32);
+  this->pointViewToWorld(out, point);
 }
 
-void Ogre::Camera::pointWindowToWorld(Ogre::WorldPos&, float, float)
-
+// ---- pointWindowToWorld @ 0x00ebbf98 ----
+// 窗口像素先减中心 (+0xe4/+0xe8) 再除视口尺寸 (+0xec/+0xf0) 落成 [-1,1]:
+// x 侧乘 2 减 1, y 侧取 1 减 2 (原库两次 fsub 的实参顺序不同), 再交 pointViewportToWorld.
+void Ogre::Camera::pointWindowToWorld(Ogre::WorldPos& out, float x, float y)
 {
+  const float nx = ((x - this->f00e4_f32) / this->f00ec_f32) * 2.0f - 1.0f;
+  const float ny = 1.0f - ((y - this->f00e8_f32) / this->f00f0_f32) * 2.0f;
+  this->pointViewportToWorld(out, nx, ny);
 }
 
 void Ogre::Camera::pointWorldToView(Ogre::Vector3&, Ogre::WorldPos const&)

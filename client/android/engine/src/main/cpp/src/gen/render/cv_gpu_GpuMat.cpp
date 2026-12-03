@@ -22,14 +22,6 @@ cv::gpu::GpuMat::GpuMat(cv::gpu::GpuMat const&, cv::Range, cv::Range)
 {
 }
 
-cv::gpu::GpuMat::GpuMat(_cg_tmpl_cv_Size_int, int, void*, unsigned int)
-{
-}
-
-cv::gpu::GpuMat::GpuMat(int, int, int, void*, unsigned int)
-{
-}
-
 // ---- adjustROI @ 0x01765a58
 uint * cv::gpu::GpuMat::adjustROI(int, int, int, int)
 {
@@ -37,10 +29,6 @@ uint * cv::gpu::GpuMat::adjustROI(int, int, int, int)
 }
 
 void cv::gpu::GpuMat::convertTo(cv::gpu::GpuMat&, int, double, double)
-{
-}
-
-void cv::gpu::GpuMat::copyTo(cv::gpu::GpuMat&)
 {
 }
 

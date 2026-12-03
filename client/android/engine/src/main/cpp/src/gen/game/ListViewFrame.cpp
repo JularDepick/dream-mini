@@ -264,8 +264,10 @@ void ListViewFrame::PostInit()
 }
 
 // ---- UpdateSelf @ 00f2aae8
-void ListViewFrame::UpdateSelf(float)
+void ListViewFrame::UpdateSelf(float dt)
 {
+  SlidingFrame::UpdateSelf(dt);
+  return;
 }
 
 // ---- Save @ 00f2aab0

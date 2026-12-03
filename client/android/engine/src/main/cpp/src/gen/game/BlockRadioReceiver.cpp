@@ -10,9 +10,10 @@ BlockRadioReceiver::~BlockRadioReceiver()
 {
 }
 
+// ---- getClassName @ 0x00da5784
 int BlockRadioReceiver::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockRadioReceiver";
 }
 
 
@@ -43,8 +44,15 @@ undefined4 BlockRadioReceiver::getOutputPowerStrength(World*, WCoord const&, int
   return (undefined4)0;
 }
 
-void BlockRadioReceiver::notifyOutputBlocks(World*, WCoord const&)
+// ---- notifyOutputBlocks @ 0x00da5b44
+void BlockRadioReceiver::notifyOutputBlocks(World* a1, WCoord const& a2)
 {
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + 0x54))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
+  uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + 0xC))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
+  if (_t1) {
+    uintptr_t _t2 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + 0x60))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
+  }
+  return;
 }
 
 int BlockRadioReceiver::calInputPower(World*, WCoord const&)

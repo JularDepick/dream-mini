@@ -8,7 +8,7 @@ MiniCodeAIComponent::MiniCodeAIComponent()
 {
 }
 
-MiniCodeAIComponent::MiniCodeAIComponent(MiniCodeRole*)
+MiniCodeAIComponent::MiniCodeAIComponent(MiniCodeRole* a1)
 {
 }
 
@@ -35,8 +35,17 @@ void MiniCodeAIComponent::onFinished()
 {
 }
 
+// ---- start @ 0x00fd0480
 void MiniCodeAIComponent::start()
 {
+  *thAt<0x4, uint8_t>(this) = 1;
+  *thAt<0x18, uint32_t>(this) = 0;
+  MiniCodeAIComponent::generateNodeList();
+  if (((int)((*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x10) - *(uint32_t *)((uintptr_t)((uintptr_t)this) + 0xC))) >> 2)) {
+    *(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x1C) = *(uint32_t *)((uintptr_t)((*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x18) << 2)) + 0x0 + (uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0xC)));
+    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x18) << 2)) + 0x0 + (uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0xC))))) + 0x14))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x18) << 2)) + 0x0 + (uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0xC))))));
+  }
+  return;
 }
 
 // ---- tick @ 0x00fd0340 ----

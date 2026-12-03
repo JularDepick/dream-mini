@@ -7,6 +7,12 @@
 #include "gen/render/Ogre_Camera.h"
 #include "gen/render/Ogre_Vector3.h"
 #include "gen/th_abi.h"
+#include "gen/game/ActorBody.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 ModelView::ModelView()
 {
@@ -29,9 +35,10 @@ int * ModelView::CreateClone()
   return (int *)clone;
 }
 
+// ---- GetTypeName @ 0x00f2aaf0
 int ModelView::GetTypeName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"ModelView";
 }
 
 void ModelView::UpdateSelf(float)
@@ -117,8 +124,19 @@ void ModelView::deleteBackgroundEffect(char const*)
 {
 }
 
-void ModelView::detachRootNode(int)
+// ---- detachRootNode @ 0x00f2c924
+void ModelView::detachRootNode(int a1)
 {
+  if ((unsigned)(a1) <= (unsigned)(5)) {
+    if (*(uint32_t *)((uintptr_t)(((((uintptr_t)this + (((a1 << 1) + a1) << 4)) + 0x89) + 0xFF)) + 0x4)) {
+      uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(((((uintptr_t)this + (((a1 << 1) + a1) << 4)) + 0x89) + 0xFF)) + 0x4))) + 0x38))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(((((uintptr_t)this + (((a1 << 1) + a1) << 4)) + 0x89) + 0xFF)) + 0x4))));
+      if (*(uint32_t *)((uintptr_t)(((((uintptr_t)this + (((a1 << 1) + a1) << 4)) + 0x89) + 0xFF)) + 0x4)) {
+        uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(((((uintptr_t)this + (((a1 << 1) + a1) << 4)) + 0x89) + 0xFF)) + 0x4))) + 0x4))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(((((uintptr_t)this + (((a1 << 1) + a1) << 4)) + 0x89) + 0xFF)) + 0x4))));
+        *(uint32_t *)((uintptr_t)(((((uintptr_t)this + (((a1 << 1) + a1) << 4)) + 0x89) + 0xFF)) + 0x4) = 0;
+      }
+    }
+  }
+  return;
 }
 
 // ---- getActorBody @ 00f2cf34 ----
@@ -192,8 +210,17 @@ void ModelView::getNewRotationEuler(float, float, float, float&, float&, float&)
 {
 }
 
-void ModelView::getPointToScreen(float&, float&, ActorBody*, int, int)
+// ---- getPointToScreen @ 0x00f2c8d8
+void ModelView::getPointToScreen(float& a1, float& a2, ActorBody* a3, int, int)
 {
+unsigned char _lcl[0x45C];
+  ((ActorBody *)(uintptr_t)((_lcl + 0x400)))->getBindPointPos((int)(uintptr_t)(const void *)a3, (Ogre::Vector3*)(uintptr_t)(*(uint32_t *)(_lcl + 0x414)));
+  uintptr_t _t1 = ((ModelView *)(uintptr_t)((uintptr_t)this))->getActorPosX((int)(*(uint32_t *)(_lcl + 0x418)));
+  uintptr_t _t2 = ((ModelView *)(uintptr_t)((uintptr_t)this))->getActorPosY((int)(*(uint32_t *)(_lcl + 0x418)));
+  uintptr_t _t3 = ((Ogre::Camera *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x0 + (uintptr_t)((0xB6 << 1)))))->pointWorldToWindow(*(Ogre::Vector3 *)(uintptr_t)(((_lcl + 0x400) + 0xC)), *(Ogre::Vector3 const *)(uintptr_t)((_lcl + 0x400)));
+  *(uint32_t *)(uintptr_t)(const void *)&a1 = *(uint32_t *)(_lcl + 0x3F0);
+  *(uint32_t *)(uintptr_t)(const void *)&a2 = *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 0xC)) + 0x4);
+  return;
 }
 
 void ModelView::getPosition(float&, float&, float&)
@@ -228,8 +255,17 @@ undefined4 ModelView::getScene()
   return (*(unsigned int *)((char *)(const void *)this + 0x170));
 }
 
-void ModelView::moveCamera(float, float, float)
+// ---- moveCamera @ 0x00f2ba68
+void ModelView::moveCamera(float a1, float a2, float a3)
 {
+unsigned char _lcl[0x440];
+  if (*(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0xB6 << 1)))) {
+    *(uint32_t *)(_lcl + 0x3F4) = a1;
+    *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 4)) + 0x4) = a2;
+    *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 4)) + 0x8) = a3;
+    ((Ogre::Camera *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0xB6 << 1)))))->moveCamera(*(Ogre::Vector3 const *)(uintptr_t)(((_lcl + 0x400) + 4)));
+  }
+  return;
 }
 
 void ModelView::moveForward(float)
@@ -297,8 +333,19 @@ void ModelView::setActorPosition(float, float, float, int)
 {
 }
 
-void ModelView::setActorScale(float, float, float, int)
+// ---- setActorScale @ 0x00f2b608
+void ModelView::setActorScale(float a1, float a2, float a3, int)
 {
+unsigned char _lcl[0x454];
+  if ((unsigned)(*(uint32_t *)(_lcl + 0x410)) <= (unsigned)(5)) {
+    if (*(uint32_t *)((uintptr_t)(((((uintptr_t)this + (((*(uint32_t *)(_lcl + 0x410) << 1) + *(uint32_t *)(_lcl + 0x410)) << 4)) + 0x89) + 0xFF)) + 0x4)) {
+      *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)(((((uintptr_t)this + (((*(uint32_t *)(_lcl + 0x410) << 1) + *(uint32_t *)(_lcl + 0x410)) << 4)) + 0x89) + 0xFF)) + 0x4)) + 0x2C) = a3;
+      *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)(((((uintptr_t)this + (((*(uint32_t *)(_lcl + 0x410) << 1) + *(uint32_t *)(_lcl + 0x410)) << 4)) + 0x89) + 0xFF)) + 0x4)) + 0x24) = a1;
+      *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)(((((uintptr_t)this + (((*(uint32_t *)(_lcl + 0x410) << 1) + *(uint32_t *)(_lcl + 0x410)) << 4)) + 0x89) + 0xFF)) + 0x4)) + 0x28) = a2;
+      uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(((((uintptr_t)this + (((*(uint32_t *)(_lcl + 0x410) << 1) + *(uint32_t *)(_lcl + 0x410)) << 4)) + 0x89) + 0xFF)) + 0x4))) + 0x44))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(((((uintptr_t)this + (((*(uint32_t *)(_lcl + 0x410) << 1) + *(uint32_t *)(_lcl + 0x410)) << 4)) + 0x89) + 0xFF)) + 0x4))));
+    }
+  }
+  return;
 }
 
 void ModelView::setActorbody(ActorBody*, int)
@@ -313,8 +360,19 @@ void ModelView::setBackgroundEffectPos(int, float, float, float)
 {
 }
 
-void ModelView::setBackgroundPos(float, float, float)
+// ---- setBackgroundPos @ 0x00f2bf64
+void ModelView::setBackgroundPos(float a1, float a2, float a3)
 {
+  if (*(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0xBC << 1)))) {
+    *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0xBC << 1)))) + 0x30) = a1;
+    *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0xBC << 1)))) + 0x34) = a2;
+    *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0xBC << 1)))) + 0x38) = a3;
+    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0xBC << 1))))) + 0x44))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0xBC << 1))))));
+  }
+  *(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x0 + (uintptr_t)((0xBE << 1))) = a1;
+  *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0xBE << 1))) + 0x4) = a2;
+  *(uint32_t *)((uintptr_t)(((uintptr_t)this + (0xBE << 1))) + 0x8) = a3;
+  return;
 }
 
 void ModelView::setBackrroundRotate(float, float, float)
@@ -369,8 +427,19 @@ void ModelView::setCameraWidthFov(float)
   return;
 }
 
-void ModelView::setCustomActorPosition(float, float, float, int)
+// ---- setCustomActorPosition @ 0x00f2b68c
+void ModelView::setCustomActorPosition(float a1, float a2, float a3, int)
 {
+unsigned char _lcl[0x454];
+  if ((unsigned)(*(uint32_t *)(_lcl + 0x410)) <= (unsigned)(5)) {
+    if (*(uint32_t *)((uintptr_t)(((((uintptr_t)this + (((*(uint32_t *)(_lcl + 0x410) << 1) + *(uint32_t *)(_lcl + 0x410)) << 4)) + 0x89) + 0xFF)) + 0x4)) {
+      *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)(((((uintptr_t)this + (((*(uint32_t *)(_lcl + 0x410) << 1) + *(uint32_t *)(_lcl + 0x410)) << 4)) + 0x89) + 0xFF)) + 0x4)) + 0x38) = a3;
+      *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)(((((uintptr_t)this + (((*(uint32_t *)(_lcl + 0x410) << 1) + *(uint32_t *)(_lcl + 0x410)) << 4)) + 0x89) + 0xFF)) + 0x4)) + 0x30) = a1;
+      *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)(((((uintptr_t)this + (((*(uint32_t *)(_lcl + 0x410) << 1) + *(uint32_t *)(_lcl + 0x410)) << 4)) + 0x89) + 0xFF)) + 0x4)) + 0x34) = a2;
+      uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(((((uintptr_t)this + (((*(uint32_t *)(_lcl + 0x410) << 1) + *(uint32_t *)(_lcl + 0x410)) << 4)) + 0x89) + 0xFF)) + 0x4))) + 0x44))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)(((((uintptr_t)this + (((*(uint32_t *)(_lcl + 0x410) << 1) + *(uint32_t *)(_lcl + 0x410)) << 4)) + 0x89) + 0xFF)) + 0x4))));
+    }
+  }
+  return;
 }
 
 // ---- setIsNeedRealFullScreen @ 00f2c91c

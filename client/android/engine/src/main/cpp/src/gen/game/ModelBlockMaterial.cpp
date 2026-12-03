@@ -20,9 +20,10 @@ void ModelBlockMaterial::init(int)
 {
 }
 
+// ---- getClassName @ 0x006c0908
 int ModelBlockMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"ModelBlockMaterial";
 }
 
 // ---- getGeomName @ 006c0b60
@@ -85,8 +86,10 @@ undefined4 ModelBlockMaterial::getDrawType()
   return (undefined4)0;
 }
 
-void ModelBlockMaterial::getBaseTexName(char*, BlockDef const*, int&)
+// ---- getBaseTexName @ 0x006c0b00 ----
+void ModelBlockMaterial::getBaseTexName(char* a1, BlockDef const* a2, int& a3)
 {
+  *(uint32_t *)(uintptr_t)(a3) = 1;
 }
 
 // ---- baseTexNeed4BitAlpha @ 006bf9e8
@@ -101,6 +104,7 @@ undefined4 ModelBlockMaterial::getMipmapMethod()
   return 0;
 }
 
+// ---- getBlockGeomID @ 0x006c0b0c
 int ModelBlockMaterial::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   int const *c = reinterpret_cast<int const *>(&arg4);

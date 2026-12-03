@@ -2,6 +2,7 @@
 // class: GodTempleCreate
 #include "gen/game/GodTempleCreate.h"
 #include "gen/game/WCoord.h"
+#include "gen/th_abi.h"
 
 GodTempleCreate::GodTempleCreate()
 {

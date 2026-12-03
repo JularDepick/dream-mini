@@ -6,10 +6,6 @@ google::protobuf::DynamicMessage::DynamicMessage()
 {
 }
 
-google::protobuf::DynamicMessage::DynamicMessage(_cg_ns_google_protobuf_DynamicMessage_TypeInfo*)
-{
-}
-
 google::protobuf::DynamicMessage::~DynamicMessage()
 {
 }

@@ -11,10 +11,6 @@ VehicleDynamicEmp::VehicleDynamicEmp()
   rbSetPtrSlot(f0008_ptr, (uintptr_t) new DynamicEmpLocoMotion(this));
 }
 
-VehicleDynamicEmp::VehicleDynamicEmp(ActorVehicleAssemble*)
-{
-}
-
 // ---- ~VehicleDynamicEmp @ 00d8dd44 ----
 VehicleDynamicEmp::~VehicleDynamicEmp()
 {

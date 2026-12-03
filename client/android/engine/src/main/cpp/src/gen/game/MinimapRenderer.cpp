@@ -6,10 +6,6 @@ MinimapRenderer::MinimapRenderer()
 {
 }
 
-MinimapRenderer::MinimapRenderer(Ogre::UIRenderer*)
-{
-}
-
 MinimapRenderer::~MinimapRenderer()
 {
 }

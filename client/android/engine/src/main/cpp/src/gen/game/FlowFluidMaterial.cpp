@@ -14,9 +14,10 @@ FlowFluidMaterial::~FlowFluidMaterial()
   return;
 }
 
+// ---- getClassName @ 0x00dae438
 int FlowFluidMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"FlowFluidMaterial";
 }
 
 void FlowFluidMaterial::blockTick(World*, WCoord const&)
@@ -69,8 +70,15 @@ int * FlowFluidMaterial::newObject()
   return (int *)new FlowFluidMaterial();
 }
 
-void FlowFluidMaterial::updateFlow(World*, WCoord const&)
+// ---- updateFlow @ 0x00dae7f0
+void FlowFluidMaterial::updateFlow(World* a1, WCoord const&)
 {
+  alignas(8) unsigned char _lcl[0x450];
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + 0x40))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
+  *(uint32_t *)(_lcl + 0x3F8) = 2;
+  *(uint32_t *)(_lcl + 0x3FC) = 0;
+  uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + 0x44))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
+  return;
 }
 
 static_assert(sizeof(FlowFluidMaterial_layout32) == 204, "sizeof mismatch for FlowFluidMaterial");

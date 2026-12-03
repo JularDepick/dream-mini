@@ -6,10 +6,6 @@ scanner::Scanner::Scanner()
 {
 }
 
-scanner::Scanner::Scanner(cv::Mat&)
-{
-}
-
 scanner::Scanner::~Scanner()
 {
 }

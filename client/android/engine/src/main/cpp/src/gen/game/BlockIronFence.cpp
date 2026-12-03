@@ -14,9 +14,10 @@ BlockIronFence::~BlockIronFence()
   return;
 }
 
+// ---- getClassName @ 0x006c2d4c
 int BlockIronFence::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockIronFence";
 }
 
 // ---- singleNeedCross @ 006c2d58

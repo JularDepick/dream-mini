@@ -7,10 +7,6 @@ ChunkGenerator::ChunkGenerator()
 {
 }
 
-ChunkGenerator::ChunkGenerator(World*, unsigned int, unsigned int, ChunkIndex, ChunkIndex)
-{
-}
-
 ChunkGenerator::~ChunkGenerator()
 {
 }

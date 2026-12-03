@@ -16,9 +16,10 @@ BlockOneQuarter::~BlockOneQuarter()
   return;
 }
 
+// ---- getClassName @ 0x006d0f28
 int BlockOneQuarter::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockOneQuarter";
 }
 
 void BlockOneQuarter::createBlockMeshWithContainer(BaseSection*, WCoord const&, SectionMesh*, WorldContainer*)

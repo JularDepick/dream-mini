@@ -13,9 +13,10 @@ BlockBambooShoot::~BlockBambooShoot()
   // 原库仅写虚表指针 (this+0x0), 位于 vptr 区, 跳过.
 }
 
+// ---- getClassName @ 0x00d92530
 int BlockBambooShoot::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockBambooShoot";
 }
 
 // ---- isSolid @ 00d92540
@@ -53,6 +54,7 @@ undefined4 BlockBambooShoot::canStayOnPos(WorldProxy*, WCoord const&)
   return (undefined4)0;
 }
 
+// ---- getBlockGeomID @ 0x00d9255c
 int BlockBambooShoot::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   *arg1 = 0;

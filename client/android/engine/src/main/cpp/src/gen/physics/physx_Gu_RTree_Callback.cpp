@@ -10,6 +10,8 @@ physx::Gu::RTree::Callback::~Callback()
 }
 
 // ---- profile @ 0x01546f7c
+// ---- profile @ 01546f7c ----
 void physx::Gu::RTree::Callback::profile()
 {
+  return;
 }

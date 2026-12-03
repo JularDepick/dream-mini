@@ -2,6 +2,7 @@
 // class: BlockHydarmExten
 #include "gen/game/BlockHydarmExten.h"
 #include <new>
+#include "gen/physics/CollisionDetect.h"
 
 BlockHydarmExten::BlockHydarmExten()
 {
@@ -15,17 +16,19 @@ BlockHydarmExten::~BlockHydarmExten()
   return;
 }
 
+// ---- getClassName @ 0x00dc16ac
 int BlockHydarmExten::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockHydarmExten";
 }
 
+// ---- getGeomName @ 0x00dc16b8
 int BlockHydarmExten::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"hyd_arm";
 }
 
-void BlockHydarmExten::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockHydarmExten::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
 }
 

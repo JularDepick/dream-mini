@@ -10,11 +10,11 @@ LandBasedPathFinder::~LandBasedPathFinder()
 {
 }
 
-void LandBasedPathFinder::createEntityPathTo(ClientActor*, ClientActor*, int, int)
+void LandBasedPathFinder::createEntityPathTo(ClientActor*, WCoord const&, int, int)
 {
 }
 
-void LandBasedPathFinder::createEntityPathTo(ClientActor*, WCoord const&, int, int)
+void LandBasedPathFinder::createEntityPathTo(ClientActor*, ClientActor*, int, int)
 {
 }
 

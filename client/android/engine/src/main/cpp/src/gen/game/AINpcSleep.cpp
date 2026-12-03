@@ -7,10 +7,6 @@ AINpcSleep::AINpcSleep()
 {
 }
 
-AINpcSleep::AINpcSleep(ClientMob*, int, int, float, int, float, int)
-{
-}
-
 // ---- ~AINpcSleep @ 0x006b525c
 AINpcSleep::~AINpcSleep()
 {

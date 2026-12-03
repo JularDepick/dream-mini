@@ -2,6 +2,7 @@
 // class: HorseLocomotion
 #include "gen/game/HorseLocomotion.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/th_abi.h"
 
 HorseLocomotion::HorseLocomotion()
 {

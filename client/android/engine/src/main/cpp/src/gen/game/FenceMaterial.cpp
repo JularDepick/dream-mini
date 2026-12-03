@@ -14,9 +14,10 @@ FenceMaterial::~FenceMaterial()
   return;
 }
 
+// ---- getClassName @ 0x00da9714
 int FenceMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"FenceMaterial";
 }
 
 void FenceMaterial::createCollideData(CollisionDetect*, World*, WCoord const&)
@@ -56,8 +57,16 @@ int FenceMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-int FenceMaterial::getProtoBlockGeomID(int*, int*)
+// ---- getProtoBlockGeomID @ 0x00da9724 ----
+int FenceMaterial::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  arg1[0] = 0;
+  arg2[0] = 2;
+  arg1[1] = 1;
+  arg2[1] = 0;
+  arg1[2] = 1;
+  arg2[2] = 1;
+  return 3;
 }
 
 // ---- getCollideAddHeight @ 006c2d48

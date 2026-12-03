@@ -18,9 +18,10 @@ BlockWeatherForecast::~BlockWeatherForecast()
   return;
 }
 
+// ---- getClassName @ 0x006f2f48
 int BlockWeatherForecast::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockWeatherForecast";
 }
 
 // ---- getTickRandomly @ 006f2f54
@@ -29,8 +30,14 @@ undefined4 BlockWeatherForecast::getTickRandomly()
   return 1;
 }
 
-void BlockWeatherForecast::onBlockAdded(World*, WCoord const&)
+// ---- onBlockAdded @ 0x006f2f98 ----
+void BlockWeatherForecast::onBlockAdded(World* a1, WCoord const& a2)
 {
+  if (a1) {
+    if (*(uint32_t *)((uintptr_t)(a1) + 0x10)) {
+      reinterpret_cast<Environment *>((uintptr_t)(*(uint32_t *)((uintptr_t)(a1) + 0x10)))->addWeaterForecastBlock(a2);
+    }
+  }
 }
 
 // ---- onBlockRemoved @ 006f2fac ----
@@ -59,8 +66,10 @@ int BlockWeatherForecast::getBlockGeomID(int*, int*, BaseSection*, WCoord const&
 {
 }
 
+// ---- getProtoBlockGeomID @ 0x006f2f5c
 int BlockWeatherForecast::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  // 原库把原型几何组编号出参写 0, 几何模板编号出参写 3.
   *arg1 = 0;
   *arg2 = 3;
   return 1;

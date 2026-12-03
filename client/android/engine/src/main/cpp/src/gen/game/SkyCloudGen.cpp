@@ -7,10 +7,6 @@ SkyCloudGen::SkyCloudGen()
 {
 }
 
-SkyCloudGen::SkyCloudGen(int, int)
-{
-}
-
 SkyCloudGen::~SkyCloudGen()
 {
 }

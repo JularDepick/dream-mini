@@ -14,9 +14,10 @@ BurylandBlockMaterial::~BurylandBlockMaterial()
   return;
 }
 
+// ---- getClassName @ 0x00d98640
 int BurylandBlockMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BurylandBlockMaterial";
 }
 
 void BurylandBlockMaterial::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)

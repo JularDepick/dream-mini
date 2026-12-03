@@ -3,13 +3,38 @@
 #include "gen/render/Ogre_FogEffect.h"
 #include "gen/render/Ogre_EffectObject.h"
 #include "gen/render/Ogre_RuntimeClass.h"
+#include "gen/render/render_enum_arg.h"
+#include "gen/render/Ogre_Archive.h"
 
+// ---- FogEffect @ 0x00e9633c ----
+// 原库本体 (两个构造共用同一地址, 差别只在 r1 的雾类型): +0xdd 字节清零, 然后
+// +0xe0 落雾类型, +0xe4..+0xf4 五个 1.0f, +0xf8 落 0, +0xfc 落 1.0f.
+// 生成侧另有一个无参构造, 原库只有 _ZN4Ogre9FogEffectC1ENS_8FOG_TYPEE (0x00e9633c);
+// 这里按同一写入口径以 0 号类型补齐.
 Ogre::FogEffect::FogEffect()
 {
+  this->f00dd_u8 = 0;
+  this->f00e0_u32 = 0;
+  this->f00e4_u32 = 0x3f800000u;
+  this->f00e8_u32 = 0x3f800000u;
+  this->f00ec_u32 = 0x3f800000u;
+  this->f00f0_u32 = 0x3f800000u;
+  this->f00f4_u32 = 0x3f800000u;
+  this->f00f8_u32 = 0;
+  this->f00fc_u32 = 0x3f800000u;
 }
 
-Ogre::FogEffect::FogEffect(Ogre::FOG_TYPE)
+Ogre::FogEffect::FogEffect(Ogre::FOG_TYPE type)
 {
+  this->f00dd_u8 = 0;
+  this->f00e0_u32 = static_cast<unsigned int>(Ogre::gen_enum::enum_arg_value(type));
+  this->f00e4_u32 = 0x3f800000u;
+  this->f00e8_u32 = 0x3f800000u;
+  this->f00ec_u32 = 0x3f800000u;
+  this->f00f0_u32 = 0x3f800000u;
+  this->f00f4_u32 = 0x3f800000u;
+  this->f00f8_u32 = 0;
+  this->f00fc_u32 = 0x3f800000u;
 }
 
 // ---- ~FogEffect @ 0x00e961a0 ----
@@ -28,8 +53,16 @@ Ogre::RuntimeClass const* Ogre::FogEffect::getRTTI() const
 
 
 
-void Ogre::FogEffect::_serialize(Ogre::Archive&, int)
+// ---- _serialize @ 0x00e96274 ----
+// 原库逐段走 Archive 的流原语: +0xe0 4 字节, +0xe4 0x10 字节, +0xf4/+0xf8/+0xfc 各 4 字节.
+// 读/写方向由 Archive::isLoading 决定, 与 Ogre::Archive::streamRaw 同一语义.
+void Ogre::FogEffect::_serialize(Ogre::Archive& archive, int)
 {
+  archive.streamRaw(&this->f00e0_u32, 4);
+  archive.streamRaw(&this->f00e4_u32, 0x10);
+  archive.streamRaw(&this->f00f4_u32, 4);
+  archive.streamRaw(&this->f00f8_u32, 4);
+  archive.streamRaw(&this->f00fc_u32, 4);
 }
 
 
@@ -85,9 +118,10 @@ void Ogre::FogEffect::queryShaderEnv(Ogre::ShaderEnvData& p2)
 }
 
 // ---- getEffectWeight @ 0x00e96198
+// ---- getEffectWeight @ 0x00e96198 ----
 undefined4 Ogre::FogEffect::getEffectWeight(Ogre::Vector3 const& a1, float a2)
 {
-  return 0x3f800000;
+  return 0x3F800000;
 }
 
 Ogre::RuntimeClass Ogre::FogEffect::m_RTTI("FogEffect", &Ogre::EffectObject::m_RTTI, 100, 0);

@@ -6,8 +6,10 @@ EcosysUnitSand::EcosysUnitSand()
 {
 }
 
+// ---- ~EcosysUnitSand @ 0x00e10878 ----
 EcosysUnitSand::~EcosysUnitSand()
 {
+  return;
 }
 
 int EcosysUnitSand::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

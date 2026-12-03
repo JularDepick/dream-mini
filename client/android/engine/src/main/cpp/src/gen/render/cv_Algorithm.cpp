@@ -47,6 +47,7 @@ void cv::Algorithm::read(cv::FileNode const&)
 // ---- info @ 017e1f18
 // 原库体只有 4 字节: movs r0,#0; bx lr —— 基类 Algorithm 没有 AlgorithmInfo, 一律返回 0.
 // 派生类的 info() 覆盖才给出真实指针, 本类的 set* 正是靠这个虚槽取 _info.
+// ---- info @ 0x017e1f18 ----
 cv::AlgorithmInfo* cv::Algorithm::info() const
 {
   return 0;
@@ -115,10 +116,6 @@ undefined4 cv::Algorithm::paramHelp(_cg_tmpl_std_basic_string_char_std_char_trai
 }
 
 void cv::Algorithm::paramType(char const*)
-{
-}
-
-void cv::Algorithm::paramType(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
 }
 

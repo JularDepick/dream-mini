@@ -11,10 +11,6 @@ Ogre::InputManager::InputManager()
 {
 }
 
-Ogre::InputManager::InputManager(void*, bool)
-{
-}
-
 Ogre::InputManager::~InputManager()
 {
 }

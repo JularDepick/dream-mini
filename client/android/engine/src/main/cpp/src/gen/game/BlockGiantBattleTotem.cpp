@@ -20,9 +20,10 @@ void BlockGiantBattleTotem::init(int)
 {
 }
 
+// ---- getClassName @ 0x00db350c
 int BlockGiantBattleTotem::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockGiantBattleTotem";
 }
 
 // ---- onBlockAdded @ 00db36f8

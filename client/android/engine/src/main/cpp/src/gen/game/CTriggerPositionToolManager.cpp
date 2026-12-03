@@ -6,10 +6,6 @@ CTriggerPositionToolManager::CTriggerPositionToolManager()
 {
 }
 
-CTriggerPositionToolManager::CTriggerPositionToolManager(long long, int)
-{
-}
-
 CTriggerPositionToolManager::~CTriggerPositionToolManager()
 {
 }

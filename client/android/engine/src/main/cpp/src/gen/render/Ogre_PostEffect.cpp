@@ -4,9 +4,14 @@
 #include "gen/render/Ogre_PostEffectMgr.h"
 #include "ogre/core/OgreFixedString.h"
 
+// ---- PostEffect @ 0x00eb0a90 ----
+// 原库: +0x04 与 +0x0c 两个字清零, +0x08 字节清零.
 Ogre::PostEffect::PostEffect()
 
 {
+  this->f0004_u32 = 0;
+  this->f0008_u8 = 0;
+  this->f000c_u32 = 0;
 }
 
 // ---- ~PostEffect @ 0x00eb0a60 ----

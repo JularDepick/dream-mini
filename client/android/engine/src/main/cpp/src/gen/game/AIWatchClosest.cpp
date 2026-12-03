@@ -8,10 +8,6 @@ AIWatchClosest::AIWatchClosest()
 {
 }
 
-AIWatchClosest::AIWatchClosest(ClientMob*, int, int)
-{
-}
-
 // ---- ~AIWatchClosest @ 006be964
 AIWatchClosest::~AIWatchClosest()
 {

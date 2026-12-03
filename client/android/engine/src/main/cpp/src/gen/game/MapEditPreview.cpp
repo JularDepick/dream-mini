@@ -2,6 +2,7 @@
 // class: MapEditPreview
 #include "gen/game/MapEditPreview.h"
 #include "gen/game/WCoord.h"
+#include "gen/th_abi.h"
 
 MapEditPreview::MapEditPreview()
 {
@@ -33,8 +34,45 @@ void MapEditPreview::changePlaneCirclePreview(int, int)
 {
 }
 
-void MapEditPreview::changePlaneRectanglePreview(int, int, int)
+// ---- changePlaneRectanglePreview @ 0x00797d44 ----
+void MapEditPreview::changePlaneRectanglePreview(int param_2, int param_3, int param_4)
 {
+  auto p1 = (int32_t)param_2;
+  auto p2 = (int32_t)param_3;
+  auto p3 = (int32_t)param_4;
+  int32_t iVar1 = 0;
+  if (((((*thAt<0x18, int32_t>(this) != p1) || (*thAt<0x1C, int32_t>(this) != p2)) || (*thAt<0x28, int32_t>(this) != p3)) || (*thAt<0x64, int8_t>(this) != 0x0)))
+  {
+    *thAt<0x65, uint8_t>(this) = 0x1;
+    *thAt<0x28, int32_t>(this) = p3;
+    *thAt<0x18, int32_t>(this) = p1;
+    *thAt<0x1C, int32_t>(this) = p2;
+    if (((p3 - 0x1) < 0x2))
+    {
+      iVar1 = 0x1;
+    }
+    else
+      if (((p3 - 0x3) < 0x2))
+      {
+        iVar1 = p2;
+        p2 = 0x1;
+      }
+      else
+        if (((p3 - 0x5) < 0x2))
+        {
+          iVar1 = p1;
+          p1 = 0x1;
+        }
+        else
+        {
+          iVar1 = 0x0;
+          p1 = 0x0;
+          p2 = 0x0;
+        }
+    *thAt<0x64, uint8_t>(this) = 0x1;
+    this->changeRectanglePreview(iVar1, p1, p2, 0x1);
+  }
+  return;
 }
 
 void MapEditPreview::changeRectanglePreview(int, int, int, bool)

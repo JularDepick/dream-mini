@@ -15,13 +15,15 @@ physx::IG::ThirdPassTask::~ThirdPassTask()
 {
 }
 
+// ---- run @ 0130377c ----
 void physx::IG::ThirdPassTask::run()
 {
+  return;
 }
 
-int physx::IG::ThirdPassTask::getName()
+const char* physx::IG::ThirdPassTask::getName() const
 {
-  return (int)0;
+  return "ThirdPassIslandGenTask";
 }
 
 void physx::IG::ThirdPassTask::addReference()

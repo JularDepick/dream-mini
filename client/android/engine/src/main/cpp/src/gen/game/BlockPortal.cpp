@@ -25,9 +25,10 @@ BlockPortal::~BlockPortal()
   return;
 }
 
+// ---- getClassName @ 0x006d2f10
 int BlockPortal::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockPortal";
 }
 
 void BlockPortal::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

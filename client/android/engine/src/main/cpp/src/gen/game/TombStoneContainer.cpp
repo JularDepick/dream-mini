@@ -3,6 +3,7 @@
 #include "gen/game/TombStoneContainer.h"
 #include "gen/th_abi.h"
 #include "gen/game/_rebuild32.h"
+#include "game/ClientPlayer.h"
 
 TombStoneContainer::TombStoneContainer()
 {
@@ -169,8 +170,17 @@ void TombStoneContainer::applyBlockDir()
 {
 }
 
-void TombStoneContainer::canEdit(ClientPlayer*)
+// ---- canEdit @ 0x0070d444 ----
+void TombStoneContainer::canEdit(ClientPlayer* param_2)
 {
+  uintptr_t p1 = (uintptr_t)param_2;
+  int32_t iVar1 = 0;
+  *thAt<0x61, uint8_t>(this) = 0x0;
+  if (((p1 != 0x0) && ((iVar1 = reinterpret_cast<ClientPlayer *>((uintptr_t)p1)->getCurToolID()), (((uint32_t)(iVar1 + 0xFFFFD4FDU)) < 0x6))))
+  {
+    *thAt<0x61, uint8_t>(this) = 0x1;
+  }
+  return;
 }
 
 bool TombStoneContainer::canPlaceMode(ClientPlayer*)

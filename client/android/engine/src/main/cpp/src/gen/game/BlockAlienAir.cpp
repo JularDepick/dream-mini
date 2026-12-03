@@ -14,9 +14,10 @@ BlockAlienAir::~BlockAlienAir()
   return;
 }
 
+// ---- getClassName @ 0x006c2d5c
 int BlockAlienAir::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockAlienAir";
 }
 
 // ---- isSolid @ 006c2d68

@@ -16,8 +16,10 @@ physx::Sc::ConstraintCore::ConstraintCore(physx::PxConstraintConnector&, physx::
 
 // ---- ~ConstraintCore @ 0x0128d778 ----
 // 原库空体.
+// ---- ~ConstraintCore @ 0128d778 ----
 physx::Sc::ConstraintCore::~ConstraintCore()
 {
+  return;
 }
 
 // ---- breakApart @ 0x0128d8a8 ----

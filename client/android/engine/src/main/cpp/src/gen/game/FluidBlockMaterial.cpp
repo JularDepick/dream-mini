@@ -2,6 +2,8 @@
 // class: FluidBlockMaterial
 #include "gen/game/FluidBlockMaterial.h"
 #include "gen/render/Ogre_Vector3.h"
+#include "gen/th_abi.h"
+#include "gen/game/RenderBlockMaterial.h"
 
 // ---- FluidBlockMaterial @ 00dacb4c ----
 FluidBlockMaterial::FluidBlockMaterial()
@@ -21,8 +23,12 @@ void FluidBlockMaterial::init(int)
 {
 }
 
-void FluidBlockMaterial::update(unsigned int)
+// ---- update @ 0x00dacadc
+void FluidBlockMaterial::update(unsigned int a1)
 {
+  *thAt<0xB4, uint32_t>(this) = (a1 + *thAt<0xB4, uint32_t>(this));
+  ((RenderBlockMaterial *)(uintptr_t)(*thAt<0xA8, uint32_t>(this)))->setTextureFrame((int)((a1 + *thAt<0xB4, uint32_t>(this))));
+  return;
 }
 
 void FluidBlockMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
@@ -134,11 +140,6 @@ undefined4 FluidBlockMaterial::isFullHeight()
 
 void FluidBlockMaterial::checkForHarden(World*, WCoord const&)
 {
-}
-
-uint FluidBlockMaterial::getEffectiveFlowDecay(Block*)
-{
-  return (uint)0;
 }
 
 int FluidBlockMaterial::getEffectiveFlowDecay(World*, WCoord const&)

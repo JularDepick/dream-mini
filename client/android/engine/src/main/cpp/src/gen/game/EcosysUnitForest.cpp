@@ -6,8 +6,10 @@ EcosysUnitForest::EcosysUnitForest()
 {
 }
 
+// ---- ~EcosysUnitForest @ 0x00989830 ----
 EcosysUnitForest::~EcosysUnitForest()
 {
+  return;
 }
 
 int EcosysUnitForest::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

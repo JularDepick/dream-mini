@@ -6,10 +6,6 @@ GenTerrainThread::GenTerrainThread()
 {
 }
 
-GenTerrainThread::GenTerrainThread(ChunkGenerator*)
-{
-}
-
 GenTerrainThread::~GenTerrainThread()
 {
 }
@@ -19,9 +15,10 @@ undefined4 GenTerrainThread::_run()
   return (undefined4)0;
 }
 
+// ---- getClassName @ 0x00e01c40
 int GenTerrainThread::getClassName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"GenTerrainThread";
 }
 
 void GenTerrainThread::addRequest(ChunkIndex)

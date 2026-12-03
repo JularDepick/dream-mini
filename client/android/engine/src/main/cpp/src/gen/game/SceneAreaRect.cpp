@@ -62,8 +62,28 @@ void SceneAreaRect::updateActor()
 {
 }
 
-void SceneAreaRect::Resize(WCoord const&, WCoord const&)
+// ---- Resize @ 0x00e48370
+void SceneAreaRect::Resize(WCoord const& a1, WCoord const& a2)
 {
+  if ((int)(*(uint32_t *)(uintptr_t)&a1) > (int)(*(uint32_t *)(uintptr_t)&a2)) {
+  }
+  *thAt<0x70, uint32_t>(this) = *(uint32_t *)(uintptr_t)&a2;
+  if ((int)(*(uint32_t *)((uintptr_t)&a1 + 0x4)) > (int)(*(uint32_t *)((uintptr_t)&a2 + 0x4))) {
+  }
+  *thAt<0x74, uint32_t>(this) = *(uint32_t *)((uintptr_t)&a2 + 0x4);
+  if ((int)(*(uint32_t *)((uintptr_t)&a1 + 0x8)) > (int)(*(uint32_t *)((uintptr_t)&a2 + 0x8))) {
+  }
+  *thAt<0x78, uint32_t>(this) = *(uint32_t *)((uintptr_t)&a2 + 0x8);
+  if ((int)(*(uint32_t *)(uintptr_t)&a1) < (int)(*(uint32_t *)(uintptr_t)&a2)) {
+  }
+  *thAt<0x7C, uint32_t>(this) = *(uint32_t *)(uintptr_t)&a2;
+  if ((int)(*(uint32_t *)((uintptr_t)&a1 + 0x4)) < (int)(*(uint32_t *)((uintptr_t)&a2 + 0x4))) {
+  }
+  *thAt<0x80, uint32_t>(this) = *(uint32_t *)((uintptr_t)&a2 + 0x4);
+  if ((int)(*(uint32_t *)((uintptr_t)&a1 + 0x8)) < (int)(*(uint32_t *)((uintptr_t)&a2 + 0x8))) {
+  }
+  *thAt<0x84, uint32_t>(this) = *(uint32_t *)((uintptr_t)&a2 + 0x8);
+  return;
 }
 
 static_assert(sizeof(SceneAreaRect_layout32) == 136, "sizeof mismatch for SceneAreaRect");

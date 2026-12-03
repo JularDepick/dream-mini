@@ -56,6 +56,7 @@ undefined4 Ogre::GraphicsCapsOGL::HasBufferCopy()
 }
 
 // ---- HasCircularBuffer @ 0x00f857a0
+// ---- HasCircularBuffer @ 0x00f857a0 ----
 undefined4 Ogre::GraphicsCapsOGL::HasCircularBuffer()
 {
   return 0;
@@ -101,7 +102,7 @@ bool Ogre::GraphicsCapsOGL::HasExtension(char const*)
 
 bool Ogre::GraphicsCapsOGL::HasExtension(gl::OGLExtensionsEnum)
 {
-  return (bool)0;
+  return false;
 }
 
 int Ogre::GraphicsCapsOGL::HasFenceSync()

@@ -1505,12 +1505,6 @@ undefined4 MultiEditBox::InputMultiRawChar(char const*, int)
   return (undefined4)0;
 }
 
-// ---- InputRawChar @ 00f2fc30
-int MultiEditBox::InputRawChar(char)
-{
-  return (int)0;
-}
-
 // ---- InputRawChar @ 00f2fb58
 undefined4 MultiEditBox::InputRawChar(char const*, int)
 {

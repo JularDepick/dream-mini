@@ -24,7 +24,7 @@ void ActorMoonMount::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ActorMoonMount::load(void const*, int)
+void ActorMoonMount::load(uintptr_t p1, int n2)
 {
 }
 
@@ -109,8 +109,11 @@ undefined4 ActorMoonMount::getSkillCD(int)
   return (undefined4)0;
 }
 
+// ---- playAttackSound @ 0x00d0e6f0 ----
 void ActorMoonMount::playAttackSound()
 {
+  *thAt<0x420, uint32_t>(this) = 0x3E4CCCCD;
+  return;
 }
 
 // ---- setSkillCD @ 00d0e6cc

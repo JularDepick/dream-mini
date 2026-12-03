@@ -19,9 +19,10 @@ void BlockFlowerPot::init(int)
 {
 }
 
+// ---- getClassName @ 0x00dac584
 int BlockFlowerPot::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockFlowerPot";
 }
 
 void BlockFlowerPot::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
@@ -43,6 +44,7 @@ void BlockFlowerPot::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE
 {
 }
 
+// ---- getBlockGeomID @ 0x00dac594
 int BlockFlowerPot::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   *arg1 = 0;

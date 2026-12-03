@@ -30,8 +30,16 @@ int WallMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
 }
 
-int WallMaterial::getProtoBlockGeomID(int*, int*)
+// ---- getProtoBlockGeomID @ 0x006f2d94 ----
+int WallMaterial::getProtoBlockGeomID(int *arg1, int *arg2)
 {
+  arg1[0] = 0;
+  arg2[0] = 2;
+  arg1[1] = 1;
+  arg2[1] = 0;
+  arg1[2] = 1;
+  arg2[2] = 1;
+  return 3;
 }
 
 // ---- getCollideAddHeight @ 006f2d6c

@@ -25,7 +25,7 @@ void ClientActorImpulse::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ClientActorImpulse::load(void const*, int)
+void ClientActorImpulse::load(uintptr_t p1, int n2)
 {
 }
 

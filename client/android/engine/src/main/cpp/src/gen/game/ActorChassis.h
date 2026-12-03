@@ -14,7 +14,7 @@ public:
   ActorChassis();
   // ---- virtual functions, in vtable slot order ----
   virtual void save(flatbuffers::FlatBufferBuilder&);  // vt[0]
-  virtual void load(void const*, int);  // vt[2]
+  virtual void load(uintptr_t p1, int p2);  // vt[2]
   virtual void tick();  // vt[10]
   virtual ~ActorChassis();  // vt[154..155]
   virtual void init(int);  // vt[159]

@@ -14,9 +14,10 @@ BTNTaskFollowDirection::~BTNTaskFollowDirection()
   BTNodeTask::~BTNodeTask();
 }
 
+// ---- GetType @ 0x00fc39a4
 int BTNTaskFollowDirection::GetType() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BTNTaskFollowDirection";
 }
 
 undefined4 BTNTaskFollowDirection::SetParam(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, BTLuaData const&)

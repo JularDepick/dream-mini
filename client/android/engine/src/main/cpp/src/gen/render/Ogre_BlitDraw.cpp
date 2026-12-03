@@ -31,9 +31,8 @@ void Ogre::BlitDraw::blit(Ogre::Material*, Ogre::RenderTarget*, Ogre::RenderUsag
 }
 
 // ---- initDraw @ 0x00eb44f4
-void Ogre::BlitDraw::initDraw(Ogre::RenderTarget*)
+void Ogre::BlitDraw::initDraw(Ogre::RenderTarget* a1)
 {
-
 }
 
 static_assert(sizeof(Ogre::Ogre_BlitDraw_layout32) == 24, "sizeof mismatch for Ogre::BlitDraw");

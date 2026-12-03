@@ -6,8 +6,10 @@ EcosysUnitBananaTree::EcosysUnitBananaTree()
 {
 }
 
+// ---- ~EcosysUnitBananaTree @ 0x00e0cdb4 ----
 EcosysUnitBananaTree::~EcosysUnitBananaTree()
 {
+  return;
 }
 
 int EcosysUnitBananaTree::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

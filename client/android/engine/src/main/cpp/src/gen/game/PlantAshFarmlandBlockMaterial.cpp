@@ -19,9 +19,10 @@ void PlantAshFarmlandBlockMaterial::init(int)
 {
 }
 
+// ---- getClassName @ 0x006d2868
 int PlantAshFarmlandBlockMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"PlantAshFarmlandBlockMaterial";
 }
 
 undefined4 PlantAshFarmlandBlockMaterial::getDestroyTexture(Block*, BlockTexDesc&)
@@ -35,8 +36,12 @@ undefined4 PlantAshFarmlandBlockMaterial::getRenderType()
   return 3;
 }
 
-void PlantAshFarmlandBlockMaterial::onBlockAdded(World*, WCoord const&)
+// ---- onBlockAdded @ 0x006d29a4
+void PlantAshFarmlandBlockMaterial::onBlockAdded(World* a1, WCoord const& a2)
 {
+  BlockMaterial::onBlockAdded((World*)(uintptr_t)(a1), a2);
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + 0x50))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
+  return;
 }
 
 void PlantAshFarmlandBlockMaterial::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&)
@@ -48,9 +53,11 @@ undefined4 PlantAshFarmlandBlockMaterial::getBlockHeight(int)
   return (undefined4)0;
 }
 
+// ---- newObject @ 006c45f4 ----
 undefined4 PlantAshFarmlandBlockMaterial::newObject()
 {
-  return (undefined4)0;
+  // 原库 func_0x00a37a0c(0xb0) 分配后就地构造本类.
+  return (undefined4)(uintptr_t)new PlantAshFarmlandBlockMaterial();
 }
 
 static_assert(sizeof(PlantAshFarmlandBlockMaterial_layout32) == 176, "sizeof mismatch for PlantAshFarmlandBlockMaterial");

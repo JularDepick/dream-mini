@@ -17,9 +17,10 @@ void FlatPieceMaterial::init(int)
 {
 }
 
+// ---- getGeomName @ 0x00dab73c
 int FlatPieceMaterial::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"flatpiece";
 }
 
 void FlatPieceMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
@@ -49,8 +50,14 @@ uint FlatPieceMaterial::getPlacedFace(int arg1)
   return (arg1 & 7);
 }
 
+// ---- getRenderColor @ 0x006cf340
 void FlatPieceMaterial::getRenderColor()
 {
+  // 原库此处写 vptr 区(+0x0..0x3), 按口径跳过.
+  // 原库此处写 vptr 区(+0x0..0x3), 按口径跳过.
+  // 原库此处写 vptr 区(+0x0..0x3), 按口径跳过.
+  // 原库此处写 vptr 区(+0x0..0x3), 按口径跳过.
+  return;
 }
 
 // ---- isDoubleSide @ 006d26b4

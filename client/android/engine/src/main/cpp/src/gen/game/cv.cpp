@@ -2,16 +2,17 @@
 // namespace: cv
 #include "gen/game/cv.h"
 #include "gen/render/cv_Mat.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 void cv::Canny(cv::_InputArray const&, cv::_OutputArray const&, double, double, int, bool)
 {
 }
 
 void cv::Cholesky(double*, unsigned int, int, double*, unsigned int, int)
-{
-}
-
-void cv::Cholesky(float*, unsigned int, int, float*, unsigned int, int)
 {
 }
 
@@ -40,16 +41,7 @@ void cv::JacobiSVDImpl_(double*, unsigned int, double*, double*, unsigned int, i
 {
 }
 
-void cv::JacobiSVDImpl_(float*, unsigned int, float*, float*, unsigned int, int, int, int, double, float)
-{
-}
-
 int cv::LU(double*, unsigned int, int, double*, unsigned int, int)
-{
-  return (int)0;
-}
-
-int cv::LU(float*, unsigned int, int, float*, unsigned int, int)
 {
   return (int)0;
 }
@@ -66,11 +58,8 @@ void cv::Mahalanobis(cv::_InputArray const&, cv::_InputArray const&, cv::_InputA
 {
 }
 
-// ---- Mahalonobis @ 0x017997d0 ----
 void cv::Mahalonobis(cv::_InputArray const &a, cv::_InputArray const &b, cv::_InputArray const &c)
 {
-  /* 拼写错误的历史接口, 原库直接转调正确拼写的 Mahalanobis. */
-  Mahalanobis(a, b, c);
 }
 
 void cv::PCABackProject(cv::_InputArray const&, cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&)
@@ -94,11 +83,11 @@ undefined8 cv::PSNR(cv::_InputArray const&, cv::_InputArray const&)
   return (undefined8)0;
 }
 
-void cv::SVBackSubst(cv::_InputArray const&, cv::_InputArray const&, cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&)
+void cv::SVBackSubst(cv::_InputArray const& a1, cv::_InputArray const& a2, cv::_InputArray const& a3, cv::_InputArray const& a4, cv::_OutputArray const& a5)
 {
 }
 
-void cv::SVDecomp(cv::_InputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, int)
+void cv::SVDecomp(cv::_InputArray const& a1, cv::_OutputArray const& a2, cv::_OutputArray const& a3, cv::_OutputArray const& a4, int a5)
 {
 }
 
@@ -255,17 +244,8 @@ void cv::clipLine(_cg_tmpl_cv_Rect_int, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point
 {
 }
 
-void cv::clipLine(_cg_tmpl_cv_Size_int, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point_int)
-{
-}
-
 void cv::compare(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&, int)
 {
-}
-
-undefined8 cv::compareHist(_cg_ns_cv_SparseMat&, _cg_ns_cv_SparseMat&, int)
-{
-  return (undefined8)0;
 }
 
 int cv::compareHist(cv::_InputArray const&, cv::_InputArray const&, int)
@@ -387,19 +367,11 @@ void cv::drawContours(cv::_OutputArray const&, cv::_InputArray const&, int, _cg_
 {
 }
 
-void cv::eigen(cv::_InputArray const&, bool, cv::_OutputArray const&, cv::_OutputArray const&)
-{
-}
-
-void cv::eigen(cv::_InputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, int, int)
+void cv::eigen(cv::_InputArray const& a1, cv::_OutputArray const& a2, cv::_OutputArray const& a3, int a4, int a5)
 {
 }
 
 void cv::eigen(cv::_InputArray const&, cv::_OutputArray const&, int, int)
-{
-}
-
-void cv::ellipse(cv::Mat&, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Size_int, double, double, double, _cg_tmpl_cv_Scalar_double_const, int, int, int)
 {
 }
 
@@ -435,26 +407,17 @@ void cv::extractImageCOI(void const*, cv::_OutputArray const&, int)
 {
 }
 
-undefined4 cv::fastAtan2(float, float)
-{
-  return (undefined4)0;
-}
-
 void cv::fastAtan2(float const*, float const*, float*, int, bool)
 {
 }
 
-void cv::fastFree(void*)
+void cv::fastFree(void* a1)
 {
 }
 
 uint cv::fastMalloc(unsigned int)
 {
   return (uint)0;
-}
-
-void cv::fillConvexPoly(cv::Mat&, _cg_tmpl_cv_Point_int_const, int, _cg_tmpl_cv_Scalar_double_const, int, int)
-{
 }
 
 void cv::fillConvexPoly(cv::_OutputArray const&, cv::_InputArray const&, _cg_tmpl_cv_Scalar_double_const, int, int)
@@ -511,11 +474,6 @@ void cv::gemm(cv::_InputArray const&, cv::_InputArray const&, double, cv::_Input
 {
 }
 
-undefined4 * cv::getAffineTransform(_cg_tmpl_cv_Point_float_const, _cg_tmpl_cv_Point_float_const)
-{
-  return 0;
-}
-
 undefined4 cv::getAffineTransform(cv::_InputArray const&, cv::_InputArray const&)
 {
   return (undefined4)0;
@@ -526,8 +484,11 @@ int cv::getBuildInformation()
   return (int)0;
 }
 
+// ---- getCPUTickCount @ 0x016e22d8 ----
 void cv::getCPUTickCount()
 {
+  cv::getTickCount();
+  return;
 }
 
 void cv::getColumnSumFilter(int, int, int, int, double)
@@ -601,10 +562,6 @@ undefined4 cv::getOptimalDFTSize(int)
   return (undefined4)0;
 }
 
-void cv::getPerspectiveTransform(_cg_tmpl_cv_Point_float_const, _cg_tmpl_cv_Point_float_const)
-{
-}
-
 undefined4 cv::getPerspectiveTransform(cv::_InputArray const&, cv::_InputArray const&)
 {
   return (undefined4)0;
@@ -627,10 +584,8 @@ void cv::getTextSize(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_all
 }
 
 
-// ---- getThreadNum @ 0x016cc8ec ----
 undefined4 cv::getThreadNum()
 {
-  return 0;
 }
 
 longlong cv::getTickCount()
@@ -655,18 +610,12 @@ void cv::hconcat(cv::_InputArray const&, cv::_OutputArray const&)
 {
 }
 
-// ---- idct @ 0x0182e9f0 ----
 void cv::idct(cv::_InputArray const &src, cv::_OutputArray const &dst, int flags)
 {
-  /* 逆变换即是把正变换的标志位 DCT_INVERSE (0x1) 或上后转调 dct. */
-  dct(src, dst, flags | 1);
 }
 
-// ---- idft @ 0x018280b0 ----
 void cv::idft(cv::_InputArray const &src, cv::_OutputArray const &dst, int flags, int nonzeroRows)
 {
-  /* 同上, 逆变换标志位或进 dft 后转调. */
-  dft(src, dst, flags | 1, nonzeroRows);
 }
 
 void cv::inRange(cv::_InputArray const&, cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&)
@@ -681,11 +630,7 @@ void cv::insertImageCOI(cv::_InputArray const&, void*, int)
 {
 }
 
-void cv::integral(cv::_InputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, int)
-{
-}
-
-void cv::integral(cv::_InputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, int)
+void cv::integral(cv::_InputArray const& a1, cv::_OutputArray const& a2, cv::_OutputArray const& a3, int a4)
 {
 }
 
@@ -855,10 +800,6 @@ void cv::minMaxIdx(cv::_InputArray const&, double*, double*, int*, int*, cv::_In
 {
 }
 
-void cv::minMaxLoc(_cg_ns_cv_SparseMat&, double*, double*, int*, int*)
-{
-}
-
 void cv::minMaxLoc(cv::_InputArray const&, double*, double*, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point_int, cv::_InputArray const&)
 {
 }
@@ -895,11 +836,6 @@ void cv::multiply(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArr
 int cv::noArray()
 {
   return (int)0;
-}
-
-undefined8 cv::norm(_cg_ns_cv_SparseMat&, int)
-{
-  return (undefined8)0;
 }
 
 void cv::norm(cv::_InputArray const&, cv::_InputArray const&, int, cv::_InputArray const&)
@@ -947,16 +883,15 @@ void cv::normL2_(float const*, unsigned char const*, double*, int, int)
 {
 }
 
-void cv::normalize(_cg_ns_cv_SparseMat&, _cg_ns_cv_SparseMat&, double, int)
-{
-}
-
 void cv::normalize(cv::_InputArray const&, cv::_OutputArray const&, double, double, int, int, cv::_InputArray const&)
 {
 }
 
-void cv::parallel_for_(cv::Range const&, cv::ParallelLoopBody const&, double)
+// ---- parallel_for_ @ 0x016cc8d4
+void cv::parallel_for_(cv::Range const& a1, cv::ParallelLoopBody const& a2, double a3)
 {
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)((uintptr_t)&(a1))) + 0x8))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)((uintptr_t)&(a1))));
+  return;
 }
 
 void cv::patchNaNs(cv::_OutputArray const&, double)
@@ -1011,11 +946,11 @@ void cv::randShuffle_(cv::_OutputArray const &dst, double iterFactor)
   randShuffle(dst, iterFactor, 0);
 }
 
-void cv::randn(cv::_OutputArray const&, cv::_InputArray const&, cv::_InputArray const&)
+void cv::randn(cv::_OutputArray const& a1, cv::_InputArray const& a2, cv::_InputArray const& a3)
 {
 }
 
-void cv::randu(cv::_OutputArray const&, cv::_InputArray const&, cv::_InputArray const&)
+void cv::randu(cv::_OutputArray const& a1, cv::_InputArray const& a2, cv::_InputArray const& a3)
 {
 }
 
@@ -1028,10 +963,6 @@ void cv::read(cv::FileNode const&, _cg_ns_cv_SparseMat&, _cg_ns_cv_SparseMat&)
 }
 
 void cv::rectangle(cv::Mat&, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Scalar_double_const, int, int, int)
-{
-}
-
-void cv::rectangle(cv::Mat&, _cg_tmpl_cv_Rect_int, _cg_tmpl_cv_Scalar_double_const, int, int, int)
 {
 }
 
@@ -1053,10 +984,6 @@ void cv::render(cv::GlArrays const&, int, _cg_tmpl_cv_Scalar_double)
 }
 
 void cv::render(cv::GlTexture const&, _cg_tmpl_cv_Rect_double, _cg_tmpl_cv_Rect_double)
-{
-}
-
-void cv::render(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_cv_Ptr_cv_GlFont_const, _cg_tmpl_cv_Scalar_double, _cg_tmpl_cv_Point_double)
 {
 }
 
@@ -1279,38 +1206,6 @@ void cv::write(cv::FileStorage&, _cg_tmpl_std_basic_string_char_std_char_traits_
 {
 }
 
-void cv::write(cv::FileStorage&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_ns_cv_SparseMat&)
-{
-}
-
-void cv::write(cv::FileStorage&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, double)
-{
-}
-
-void cv::write(cv::FileStorage&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, float)
-{
-}
-
-void cv::write(cv::FileStorage&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int)
-{
-}
-
-void cv::write(cv::FileStorage&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
-{
-}
-
 void cv::writeScalar(cv::FileStorage&, double)
-{
-}
-
-void cv::writeScalar(cv::FileStorage&, float)
-{
-}
-
-void cv::writeScalar(cv::FileStorage&, int)
-{
-}
-
-void cv::writeScalar(cv::FileStorage&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
 }

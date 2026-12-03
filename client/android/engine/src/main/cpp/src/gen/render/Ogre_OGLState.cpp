@@ -27,10 +27,6 @@ Ogre::OGLState::OGLState()
   f0000_u32 = 0;
 }
 
-Ogre::OGLState::OGLState(Ogre::OGLRenderSystem*)
-{
-}
-
 Ogre::OGLState::~OGLState()
 {
 }
@@ -41,14 +37,16 @@ void Ogre::OGLState::ApplyBackfaceMode()
   f003c_u8 = (unsigned char)f0000_u32;
 }
 
+// ---- GetGraphicsCaps @ 0x00f8685c ----
 undefined4 Ogre::OGLState::GetGraphicsCaps()
 {
-  return (undefined4)0;
+  return *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x4)) + 0x48);
 }
 
+// ---- GetSRGBWrite @ 0x00f86898 ----
 undefined1 Ogre::OGLState::GetSRGBWrite()
 {
-  return (undefined1)0;
+  return *(uint8_t *)((uintptr_t)this + 0x68);
 }
 
 void Ogre::OGLState::Reset()
@@ -59,8 +57,25 @@ void Ogre::OGLState::SetBlendState(Ogre::BlendMode const&)
 {
 }
 
-void Ogre::OGLState::SetDepthState(Ogre::GfxDepthState const&)
+// ---- SetDepthState @ 0x00f86584 ----
+// 状态结构按字节看: +0 深度写使能, +1 深度比较函数, +2 深度测试使能.
+// 三项都先比后写, 只在变化时下发到 GL; 原库把比较函数按 int 存 (+0x14).
+void Ogre::OGLState::SetDepthState(Ogre::GfxDepthState const& state)
 {
+  const unsigned char* s = reinterpret_cast<const unsigned char*>(&state);
+
+  if (this->f0010_u8 != s[2]) {
+    this->f0010_u8 = s[2];
+    this->setZTest(s[2] != 0);
+  }
+  if (static_cast<int>(s[1]) != static_cast<int>(this->f0014_u32)) {
+    this->f0014_u32 = static_cast<unsigned int>(s[1]);
+    this->setZTestFunc(static_cast<Ogre::CompareFunction>(s[1]));
+  }
+  if (this->f0018_u8 != s[0]) {
+    this->setZWrite(s[0] != 0);
+    this->f0018_u8 = s[0];
+  }
 }
 
 void Ogre::OGLState::SetRasterState(Ogre::GfxRasterState const&)
@@ -86,7 +101,6 @@ void Ogre::OGLState::SetStencilState(Ogre::GfxStencilState const&, int)
 // ---- UpdateSRGBWrite @ 0x00f86424
 void Ogre::OGLState::UpdateSRGBWrite()
 {
-
 }
 
 undefined4 Ogre::OGLState::getBlendFactor(Ogre::BlendModeFactor)

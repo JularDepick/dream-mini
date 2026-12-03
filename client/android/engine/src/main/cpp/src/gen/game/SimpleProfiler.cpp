@@ -16,8 +16,10 @@ undefined4 SimpleProfiler::getTime()
   return (undefined4)0;
 }
 
+// ---- printAll @ 0x00eaeea8 ----
 void SimpleProfiler::printAll()
 {
+  return;
 }
 
 void SimpleProfiler::resetAll()

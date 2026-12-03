@@ -36,7 +36,7 @@ Ogre::RuntimeClass const* Ogre::BaseObject::getRTTI() const
 }
 
 // ---- _serialize @ 0x00776e74 (bx lr) ----
-void BaseObject::_serialize(Ogre::Archive&, int)
+void BaseObject::_serialize(Ogre::Archive& a1, int a2)
 {
 }
 

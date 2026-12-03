@@ -17,14 +17,16 @@ BookcaseMaterial::~BookcaseMaterial()
   return;
 }
 
+// ---- getClassName @ 0x00d97638
 int BookcaseMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BookcaseMaterial";
 }
 
+// ---- getGeomName @ 0x00d97644
 int BookcaseMaterial::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"bookcase";
 }
 
 void BookcaseMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

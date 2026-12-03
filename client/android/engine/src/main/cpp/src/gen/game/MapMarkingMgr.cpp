@@ -59,12 +59,44 @@ void MapMarkingMgr::updateCircle(int, double, double, double)
 {
 }
 
-void MapMarkingMgr::updateLine(int, double, double, double, double)
+// ---- updateLine @ 0x00a6e368
+void MapMarkingMgr::updateLine(int a1, double a2, double a3, double, double)
 {
+unsigned char _lcl[0x468];
+  uintptr_t _t0 = MapMarkingMgr::findMark((int)(a1));
+  if (_t0) {
+    if (!(*(uint32_t *)((uintptr_t)(_t0) + 0x8))) {
+      *(uint32_t *)((uintptr_t)(_t0) + 0x10) = a2;
+      *(uint32_t *)((uintptr_t)(_t0) + 0x14) = a3;
+      *(uint32_t *)((uintptr_t)(_t0) + 0x18) = *(uint32_t *)(_lcl + 0x410);
+      *(uint32_t *)((uintptr_t)(_t0) + 0x1C) = *(uint32_t *)(_lcl + 0x414);
+      *(uint32_t *)((uintptr_t)(_t0) + 0x20) = *(uint32_t *)(_lcl + 0x418);
+      *(uint32_t *)((uintptr_t)(_t0) + 0x24) = *(uint32_t *)(_lcl + 0x41C);
+      *(uint32_t *)((uintptr_t)(_t0) + 0x28) = *(uint32_t *)(_lcl + 0x420);
+      *(uint32_t *)((uintptr_t)(_t0) + 0x2C) = *(uint32_t *)(_lcl + 0x424);
+    }
+  }
+  return;
 }
 
-void MapMarkingMgr::updateRectangle(int, double, double, double, double)
+// ---- updateRectangle @ 0x00a6e39c
+void MapMarkingMgr::updateRectangle(int a1, double a2, double a3, double, double)
 {
+unsigned char _lcl[0x468];
+  uintptr_t _t0 = MapMarkingMgr::findMark((int)(a1));
+  if (_t0) {
+    if (*(uint32_t *)((uintptr_t)(_t0) + 0x8) == 1) {
+      *(uint32_t *)((uintptr_t)(_t0) + 0x10) = a2;
+      *(uint32_t *)((uintptr_t)(_t0) + 0x14) = a3;
+      *(uint32_t *)((uintptr_t)(_t0) + 0x18) = *(uint32_t *)(_lcl + 0x410);
+      *(uint32_t *)((uintptr_t)(_t0) + 0x1C) = *(uint32_t *)(_lcl + 0x414);
+      *(uint32_t *)((uintptr_t)(_t0) + 0x20) = *(uint32_t *)(_lcl + 0x418);
+      *(uint32_t *)((uintptr_t)(_t0) + 0x24) = *(uint32_t *)(_lcl + 0x41C);
+      *(uint32_t *)((uintptr_t)(_t0) + 0x28) = *(uint32_t *)(_lcl + 0x420);
+      *(uint32_t *)((uintptr_t)(_t0) + 0x2C) = *(uint32_t *)(_lcl + 0x424);
+    }
+  }
+  return;
 }
 
 void MapMarkingMgr_subvt1::printMemStat(_cg_ph_sFILE*)

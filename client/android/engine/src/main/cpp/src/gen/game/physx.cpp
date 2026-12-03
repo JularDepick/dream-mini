@@ -7,9 +7,10 @@ int physx::ComputeCubemapNearestOffset(physx::PxVec3 const&, unsigned int)
   return (int)0;
 }
 
-undefined4 physx::GetMFrictionVsSlipGraph(physx::PxVehicleTireData const*, unsigned int, unsigned int)
+// ---- GetMFrictionVsSlipGraph @ 013f92e0 ----
+undefined4 physx::GetMFrictionVsSlipGraph(physx::PxVehicleTireData const* data, unsigned int axis, unsigned int index)
 {
-  return (undefined4)0;
+  return *(undefined4 *)((char const*)data + (index + axis * 2 + 4) * 4);
 }
 
 byte physx::GetMaterialIndex(physx::Gu::HeightFieldData const*, unsigned int)
@@ -17,18 +18,28 @@ byte physx::GetMaterialIndex(physx::Gu::HeightFieldData const*, unsigned int)
   return (byte)0;
 }
 
-undefined4 physx::GetNbTorqueCurvePair(physx::PxVehicleEngineData const*)
+// ---- GetNbTorqueCurvePair @ 013f92f0 ----
+undefined4 physx::GetNbTorqueCurvePair(physx::PxVehicleEngineData const* data)
 {
-  return (undefined4)0;
+  return *(undefined4 *)((char const*)data + 0x40);
 }
 
-int physx::NpArticulationGetRootFromScb(physx::Scb::Articulation&)
+// ---- NpArticulationGetRootFromScb @ 012c4f24 ----
+int physx::NpArticulationGetRootFromScb(physx::Scb::Articulation& scb)
 {
-  return (int)0;
+  uintptr_t base = (uintptr_t)&scb;
+  if (*(int32_t *)(base + 0x58) == 0) return 0;
+  int32_t root = *(int32_t *)(base + 0x54);
+  return root != 0 ? root + 0x30 : 0;
 }
 
-void physx::NpArticulationJointGetBodiesFromScb(physx::Scb::ArticulationJoint&, physx::Scb::Body*&, physx::Scb::Body*&)
+// ---- NpArticulationJointGetBodiesFromScb @ 012c7fbc ----
+void physx::NpArticulationJointGetBodiesFromScb(physx::Scb::ArticulationJoint& scb, physx::Scb::Body*& a, physx::Scb::Body*& b)
 {
+  uintptr_t base = (uintptr_t)&scb;
+  int32_t second = *(int32_t *)(base + 0x184);
+  a = (physx::Scb::Body*)(uintptr_t)(*(int32_t *)(base + 0x180) + 0x30);
+  b = (physx::Scb::Body*)(uintptr_t)(second + 0x30);
 }
 
 void physx::NpConstraintGetRigidObjectsFromScb(physx::Scb::Constraint const&, physx::Scb::RigidObject*&, physx::Scb::RigidObject*&)
@@ -62,9 +73,10 @@ void physx::NpShapeDecRefCount(physx::Scb::Shape&)
 {
 }
 
+// ---- NpShapeGetScPtrOffset @ 011dba9c ----
 undefined4 physx::NpShapeGetScPtrOffset()
 {
-  return (undefined4)0;
+  return 0x30;
 }
 
 int physx::NpShapeGetScRigidObjectFromScbSLOW(physx::Scb::Shape const&)
@@ -306,12 +318,16 @@ void physx::PxvRegisterHeightFields()
 {
 }
 
+// ---- PxvTerm @ 0x012ec82c ----
 void physx::PxvTerm()
 {
+  return;
 }
 
-void physx::SetMFrictionVsSlipGraph(physx::PxVehicleTireData*, unsigned int, unsigned int, float)
+// ---- SetMFrictionVsSlipGraph @ 013f92d0 ----
+void physx::SetMFrictionVsSlipGraph(physx::PxVehicleTireData* data, unsigned int axis, unsigned int index, float value)
 {
+  *(float *)((char *)data + (index + axis * 2 + 4) * 4) = value;
 }
 
 void physx::addTorqueCurvePair(physx::PxVehicleEngineData*, float, float)
@@ -425,14 +441,16 @@ int physx::getVertexEdgeIndices(physx::Gu::HeightField const&, unsigned int, uns
   return (int)0;
 }
 
-undefined4 physx::getXTorqueCurvePair(physx::PxVehicleEngineData const*, unsigned int)
+// ---- getXTorqueCurvePair @ 013f92f8 ----
+undefined4 physx::getXTorqueCurvePair(physx::PxVehicleEngineData const* data, unsigned int index)
 {
-  return (undefined4)0;
+  return *(undefined4 *)((char const*)data + index * 8);
 }
 
-undefined4 physx::getYTorqueCurvePair(physx::PxVehicleEngineData const*, unsigned int)
+// ---- getYTorqueCurvePair @ 013f9300 ----
+undefined4 physx::getYTorqueCurvePair(physx::PxVehicleEngineData const* data, unsigned int index)
 {
-  return (undefined4)0;
+  return *(undefined4 *)((char const*)data + index * 8 + 4);
 }
 
 void physx::integrateBody(float, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&, float, physx::PxVec3&, physx::PxVec3&, physx::PxTransform&)
@@ -481,12 +499,25 @@ void physx::poseWheels(physx::PxVehicleWheels4SimData const&, physx::PxTransform
 {
 }
 
-void physx::printCCDDebug(char const*, physx::PxsRigidBody const*, physx::PxGeometryType::Enum, bool)
+// ---- printCCDDebug @ 0x012f1250 ----
+void physx::printCCDDebug(char const* param_2, physx::PxsRigidBody const* param_3, physx::PxGeometryType::Enum param_4, bool param_5)
 {
+  uintptr_t p1 = (uintptr_t)param_2;
+  uintptr_t p2 = (uintptr_t)param_3;
+  auto p3 = param_4;
+  auto p4 = (bool)param_5;
+  return;
 }
 
-void physx::printShape(physx::PxsRigidBody*, physx::PxGeometryType::Enum, char const*, float, unsigned int, bool)
+// ---- printShape @ 0x012f124c ----
+void physx::printShape(physx::PxsRigidBody* param_2, physx::PxGeometryType::Enum param_3, char const* param_4, float param_5, unsigned param_6, bool param_7)
 {
+  uintptr_t p1 = (uintptr_t)param_2;
+  auto p2 = param_3;
+  uintptr_t p3 = (uintptr_t)param_4;
+  auto p4 = (float)param_5;
+  auto p6 = (bool)param_7;
+  return;
 }
 
 void physx::procesAntiRollSuspension(physx::PxVehicleWheelsSimData const&, physx::PxTransform const&, physx::PxWheelQueryResult const*, physx::PxVec3&)

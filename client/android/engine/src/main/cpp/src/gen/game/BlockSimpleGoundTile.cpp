@@ -18,9 +18,10 @@ void BlockSimpleGoundTile::init(int)
 {
 }
 
+// ---- getClassName @ 0x006e3c20
 int BlockSimpleGoundTile::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockSimpleGoundTile";
 }
 
 // ---- getRenderType @ 006e3c2c

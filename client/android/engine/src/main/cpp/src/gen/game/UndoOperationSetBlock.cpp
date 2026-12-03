@@ -9,12 +9,10 @@ UndoOperationSetBlock::UndoOperationSetBlock()
 {
 }
 
-UndoOperationSetBlock::UndoOperationSetBlock(WCoord, int, int, int, int)
-{
-}
-
+// ---- ~UndoOperationSetBlock @ 0x00fcdf0c ----
 UndoOperationSetBlock::~UndoOperationSetBlock()
 {
+  return;
 }
 
 // ---- undo @ 00fce610 ----

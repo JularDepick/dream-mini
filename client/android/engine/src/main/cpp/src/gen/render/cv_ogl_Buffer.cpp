@@ -10,22 +10,6 @@ cv::ogl::Buffer::Buffer(cv::_InputArray const&, _cg_ns_cv_ogl_Buffer_Target, boo
 {
 }
 
-cv::ogl::Buffer::Buffer(_cg_tmpl_cv_Size_int, int, unsigned int, bool)
-{
-}
-
-cv::ogl::Buffer::Buffer(_cg_tmpl_cv_Size_int, int, _cg_ns_cv_ogl_Buffer_Target, bool)
-{
-}
-
-cv::ogl::Buffer::Buffer(int, int, int, unsigned int, bool)
-{
-}
-
-cv::ogl::Buffer::Buffer(int, int, int, _cg_ns_cv_ogl_Buffer_Target, bool)
-{
-}
-
 void cv::ogl::Buffer::bind(_cg_ns_cv_ogl_Buffer_Target)
 {
 }
@@ -67,7 +51,6 @@ undefined4 * cv::ogl::Buffer::mapHost(_cg_ns_cv_ogl_Buffer_Access)
 // ---- release @ 0x016c8274
 void cv::ogl::Buffer::release()
 {
-
 }
 
 void cv::ogl::Buffer::setAutoRelease(bool)

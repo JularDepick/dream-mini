@@ -9,10 +9,6 @@ DebugDataMgr::DebugDataMgr()
 {
 }
 
-DebugDataMgr::DebugDataMgr(Ogre::UIRenderer*)
-{
-}
-
 DebugDataMgr::~DebugDataMgr()
 {
 }

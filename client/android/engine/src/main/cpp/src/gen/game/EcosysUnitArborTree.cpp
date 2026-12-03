@@ -2,13 +2,16 @@
 // class: EcosysUnitArborTree
 #include "gen/game/EcosysUnitArborTree.h"
 #include "gen/game/WCoord.h"
+#include "gen/th_abi.h"
 
 EcosysUnitArborTree::EcosysUnitArborTree()
 {
 }
 
+// ---- ~EcosysUnitArborTree @ 0x00985b4c ----
 EcosysUnitArborTree::~EcosysUnitArborTree()
 {
+  return;
 }
 
 int EcosysUnitArborTree::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)
@@ -106,10 +109,6 @@ undefined4 EcosysUnitArborTree::generateRoot(_cg_ns_EcosysUnitArborTree_Generate
 }
 
 void EcosysUnitArborTree::generateSpecialBlock(_cg_ns_EcosysUnitArborTree_GenerateInfo&)
-{
-}
-
-void EcosysUnitArborTree::generateSpecialBlock(_cg_ns_EcosysUnitArborTree_GenerateInfo&, int, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord, int, int)
 {
 }
 

@@ -5,12 +5,9 @@
 #include "gen/game/ClientActor.h"
 #include "gen/game/ClientMob.h"
 #include "common/stubs.h"
+#include "gen/th_abi.h"
 
 AIEatThenMutate::AIEatThenMutate()
-{
-}
-
-AIEatThenMutate::AIEatThenMutate(ClientMob*, int, int, float, int, int, int, int)
 {
 }
 
@@ -25,8 +22,39 @@ undefined4 AIEatThenMutate::willRun()
   return (undefined4)0;
 }
 
+// ---- continueRun @ 0x006ac5ac
 int AIEatThenMutate::continueRun()
 {
+  bool bVar3;
+  int32_t iVar1 = (int32_t)reinterpret_cast<ClientActor *>((uintptr_t)f0008_ptr)->getBeHurtTarget();
+  if (iVar1 == 0) {
+    iVar1 = (int32_t)f0018_u32;
+    if (iVar1 == 0) {
+      iVar1 = (int32_t)f0024_u32;
+      f0024_u32 = (uint32_t)(iVar1 - 1);
+      if (iVar1 < 0) {
+        bVar3 = false;
+      }
+      else {
+        uint32_t sec = *(uint32_t *)((uintptr_t)f0008_ptr + 0x90);
+        uintptr_t vt = *(uintptr_t *)(*(uintptr_t *)(uintptr_t)sec + 0x3c);
+        int32_t iVar2 = ((int32_t (*)(void *, void *))vt)((void *)(uintptr_t)sec, (void *)&f0030_u32);
+        if (iVar2 != (int32_t)f0010_u32) {
+          bVar3 = false;
+        }
+        else {
+          bVar3 = ((int32_t)f0018_u32 != 3);
+        }
+      }
+    }
+    else {
+      bVar3 = (iVar1 != 3);
+    }
+  }
+  else {
+    bVar3 = false;
+  }
+  return (int)bVar3;
 }
 
 // ---- start @ 0x006ac548 ----
@@ -36,8 +64,14 @@ void AIEatThenMutate::start()
   f0024_u32 = 200;
 }
 
+// ---- reset @ 0x006ac5f0 ----
 void AIEatThenMutate::reset()
 {
+  *thAtU<0x98, uint32_t>(*thAt<0x8, int32_t>(this)) = (0xFFFFDFFFU & *thAtU<0x98, uint32_t>(*thAt<0x8, int32_t>(this)));
+  *thAtU<0x98, uint32_t>(*thAt<0x8, int32_t>(this)) = (0xFEFFFFFFU & *thAtU<0x98, uint32_t>(*thAt<0x8, int32_t>(this)));
+  *thAt<0x18, uint32_t>(this) = 0x0;
+  *thAt<0xC, uint32_t>(this) = 0x0;
+  return;
 }
 
 void AIEatThenMutate::update()

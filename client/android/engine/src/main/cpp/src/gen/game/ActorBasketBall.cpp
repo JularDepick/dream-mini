@@ -5,6 +5,8 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/render/Ogre_FixedString.h"
 #include "gen/render/Ogre_Entity.h"
+#include "gen/game/World.h"
+#include "gen/th_abi.h"
 
 ActorBasketBall::ActorBasketBall()
 {
@@ -18,8 +20,24 @@ void ActorBasketBall::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ActorBasketBall::load(void const*, int)
+// ---- load @ 0x00ccdbb8 ----
+void ActorBasketBall::load(uintptr_t p1, int n2)
 {
+  int *param_2 = (int *)(intptr_t)p1;
+  intptr_t iVar1;
+  uint uVar2;
+
+  iVar1 = 0;
+  if (4 < *(uint16_t *)((intptr_t)param_2 - *param_2)) {
+    uVar2 = (uint)((uint16_t *)((intptr_t)param_2 - *param_2))[2];
+    param_2 = (int *)((intptr_t)param_2 + uVar2);
+    if (uVar2 != 0) {
+      iVar1 = (intptr_t)param_2 + *param_2;
+    }
+  }
+  ClientActor::loadActorCommon((uintptr_t)iVar1);
+  init();
+  return;
 }
 
 // ---- enterWorld @ 0x00cd1fcc ----
@@ -85,7 +103,6 @@ void ActorBasketBall::onClear()
 {
 }
 
-// ---- moveToPosition @ 00ccca24
 void ActorBasketBall::moveToPosition(WCoord const& arg1, Ogre::Quaternion& arg2, int arg3)
 {
   int32_t iVar1 = 0;
@@ -146,8 +163,10 @@ void ActorBasketBall::setBindInfo(long long, WCoord const&, bool)
 {
 }
 
+// ---- setUnbindPos @ 0x00cceb88 ----
 void ActorBasketBall::setUnbindPos()
 {
+  ActorBasketBall::adjustBallPos(*thAt<0x1F4, uint32_t>(this));
 }
 
 void ActorBasketBall::resetRound()
@@ -167,8 +186,35 @@ undefined4 ActorBasketBall::checkShootBasketBall(WCoord const&)
   return (undefined4)0;
 }
 
-void ActorBasketBall::clearBasketFrameEffect(ClientPlayer*)
+// ---- clearBasketFrameEffect @ 0x00ccfc2c ----
+void ActorBasketBall::clearBasketFrameEffect(ClientPlayer* param_2)
 {
+  uintptr_t p1 = (uintptr_t)param_2;
+  int32_t iVar1 = 0;
+  if ((p1 != 0x0))
+  {
+    if ((*thAt<0x204, int32_t>(this) == 0x0))
+    {
+      iVar1 = *thAt<0x208, int32_t>(this);
+      if (((iVar1 == 0x0) && (*thAt<0x20C, int32_t>(this) == 0x0)))
+      {
+        return;
+      }
+    }
+    else
+    {
+      iVar1 = *thAt<0x208, int32_t>(this);
+    }
+    reinterpret_cast<World *>((uintptr_t)*thAtU<0x90, uint32_t>(p1))->stopParticleEffectOnPos(*thAt<0x204, int32_t>(this), iVar1, *thAt<0x20C, uint32_t>(this), ((uintptr_t)"particles/item_fang.ent"));
+    reinterpret_cast<World *>((uintptr_t)*thAtU<0x90, uint32_t>(p1))->stopParticleEffectOnPos(*thAt<0x204, uint32_t>(this), *thAt<0x208, uint32_t>(this), *thAt<0x20C, uint32_t>(this), ((uintptr_t)"particles/item_guangquan_lan.ent"));
+    *thAt<0x210, uint32_t>(this) = 0x0;
+    *thAt<0x214, uint32_t>(this) = 0x0;
+    *thAt<0x218, uint32_t>(this) = 0x0;
+    *thAt<0x204, uint32_t>(this) = 0x0;
+    *thAt<0x208, uint32_t>(this) = 0x0;
+    *thAt<0x20C, uint32_t>(this) = *thAt<0x218, uint32_t>(this);
+  }
+  return;
 }
 
 int ActorBasketBall::create(World*, ClientPlayer*, int, int, int, float, float, float)

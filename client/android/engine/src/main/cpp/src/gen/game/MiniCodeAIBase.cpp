@@ -17,8 +17,10 @@ MiniCodeAIBase::MiniCodeAIBase(MiniCodeAIType arg1, MiniCodeRole *arg2)
   return;
 }
 
+// ---- ~MiniCodeAIBase @ 0x00fcfec0 ----
 MiniCodeAIBase::~MiniCodeAIBase()
 {
+  return;
 }
 
 // ---- preTick @ 00fcfeb8

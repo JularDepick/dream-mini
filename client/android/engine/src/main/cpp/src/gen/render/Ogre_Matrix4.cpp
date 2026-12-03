@@ -68,8 +68,21 @@ Ogre::Matrix4::Matrix4(float const* src)
   f003c_f32 = src[15];
 }
 
-void Ogre::Matrix4::apply4x4(Ogre::Vector3&, Ogre::Vector3 const&) const
+// ---- apply4x4 @ 0x00e58008 ----
+// out = M * (x,y,z,1), 结果按齐次坐标归一化: 先取第 3 行得 w, 三个分量各乘 1/w.
+// 写入次序 y,x,z 与原库一致.
+void Ogre::Matrix4::apply4x4(Ogre::Vector3& out, Ogre::Vector3 const& in) const
 {
+  const float* m = reinterpret_cast<float const*>(this);
+  const float x = in.x;
+  const float y = in.y;
+  const float z = in.z;
+
+  const float w = (((x * m[3] + y * m[7]) + z * m[11]) + m[15]);
+  const float inv = 1.0f / w;
+  out.y = (((x * m[1] + y * m[5]) + z * m[9]) + m[13]) * inv;
+  out.z = (((x * m[2] + y * m[6]) + z * m[10]) + m[14]) * inv;
+  out.x = (((x * m[0] + y * m[4]) + z * m[8]) + m[12]) * inv;
 }
 
 void Ogre::Matrix4::debugOutput() const
@@ -109,8 +122,25 @@ void Ogre::Matrix4::getMatrix3(Ogre::Matrix3& out) const
   out.f0020_f32 = f0028_f32;
 }
 
-void Ogre::Matrix4::getScale(Ogre::Matrix4&) const
+// ---- getScale @ 0x00e57ae8 ----
+// 先取左上 3x3, 再算 m3 * m3^T; 该矩阵对角线是各基向量长度的平方,
+// 开方后写进单位阵的第 0/5/10 槽 (原库只回填这三项, 其余保持单位值).
+void Ogre::Matrix4::getScale(Ogre::Matrix4& out) const
 {
+  out.identity();
+
+  Ogre::Matrix3 basis;
+  this->getMatrix3(basis);
+  const float* s = reinterpret_cast<float const*>(&basis);
+
+  const float p00 = (s[0] * s[0] + s[1] * s[1]) + s[2] * s[2];
+  const float p11 = (s[3] * s[3] + s[4] * s[4]) + s[5] * s[5];
+  const float p22 = (s[6] * s[6] + s[7] * s[7]) + s[8] * s[8];
+
+  float* d = reinterpret_cast<float*>(&out);
+  d[0] = std::sqrt(p00);
+  d[5] = std::sqrt(p11);
+  d[10] = std::sqrt(p22);
 }
 
 // ---- identity @ 0x00e56dac ----
@@ -175,16 +205,26 @@ void Ogre::Matrix4::makeOrthoMatrix(float, float, float, float)
 {
 }
 
-void Ogre::Matrix4::makeOrthoMatrix(float, float, float, float, float, float)
-{
-}
-
 void Ogre::Matrix4::makePerspectiveMatrix(float, float, float, float)
 {
 }
 
-void Ogre::Matrix4::makeRFTMatrix(Ogre::Quaternion const&, float, Ogre::Vector3 const&)
+// ---- makeRFTMatrix @ 0x00e583fc ----
+// 旋转缩放平移: 四元数先写满 4x4, 再把 3x3 部分整体乘同一个缩放标量,
+// 最后写平移列 (m12..m14) 与 m15 = 1.0f.
+void Ogre::Matrix4::makeRFTMatrix(Ogre::Quaternion const& quat, float scale, Ogre::Vector3 const& translation)
 {
+  const_cast<Ogre::Quaternion&>(quat).getMatrix(*this);
+  float* m = reinterpret_cast<float*>(this);
+  for (int row = 0; row < 3; ++row) {
+    m[row * 4 + 0] *= scale;
+    m[row * 4 + 1] *= scale;
+    m[row * 4 + 2] *= scale;
+  }
+  m[13] = translation.y;
+  m[14] = translation.z;
+  m[12] = translation.x;
+  m[15] = 1.0f;
 }
 
 void Ogre::Matrix4::makeReflectMatrix(Ogre::Vector4 const&)
@@ -225,8 +265,36 @@ void Ogre::Matrix4::makeRotateMatrix(Ogre::Vector3 const& col0, Ogre::Vector3 co
   this->f003c_f32 = 1.0f;
 }
 
-void Ogre::Matrix4::makeRotateMatrix(Ogre::Vector3 const&, float)
+// ---- makeRotateMatrix @ 0x00e58168 ----
+// 轴角: 半角先转弧度, 四分量的 w 取 cos(半角), (x,y,z) 取 sin(半角)*轴向量,
+// 再按四元数展开成 3x3 旋转; 原库写入次序带跳转, 这里按矩阵槽位归位.
+void Ogre::Matrix4::makeRotateMatrix(Ogre::Vector3 const& axis, float angle)
 {
+  const float half = (angle * 0.5f) * kDegToRad;
+  const float w = static_cast<float>(std::cos(static_cast<double>(half)));
+  const float s = static_cast<float>(std::sin(static_cast<double>(half)));
+  const float x = s * axis.x;
+  const float y = s * axis.y;
+  const float z = s * axis.z;
+
+  float* m = reinterpret_cast<float*>(this);
+  m[0] = 1.0f - 2.0f * (y * y + z * z);
+  m[5] = 1.0f - 2.0f * (x * x + z * z);
+  m[10] = 1.0f - 2.0f * (x * x + y * y);
+  m[15] = 1.0f;
+
+  m[1] = 2.0f * (x * y + z * w);
+  m[2] = 2.0f * (x * z - y * w);
+  m[3] = 0.0f;
+  m[4] = 2.0f * (x * y - z * w);
+  m[6] = 2.0f * (y * z + x * w);
+  m[7] = 0.0f;
+  m[8] = 2.0f * (x * z + y * w);
+  m[9] = 2.0f * (y * z - x * w);
+  m[11] = 0.0f;
+  m[12] = 0.0f;
+  m[13] = 0.0f;
+  m[14] = 0.0f;
 }
 
 // ---- makeRotateX @ 0x00e582f4 (68 字节)
@@ -268,8 +336,21 @@ void Ogre::Matrix4::makeRotateZ(float angle)
   f0010_f32 = -s;
 }
 
-void Ogre::Matrix4::makeSRTMatrix(Ogre::Vector3 const&, Ogre::Quaternion const&, Ogre::Vector3 const&)
+// ---- makeSRTMatrix @ 0x00e5847c ----
+// 缩放旋转平移: 四元数写满 4x4 后按列乘 scale.x/y/z,
+// 再把平移写进 m12..m14; 原库不动 m15, 这里同样不写.
+void Ogre::Matrix4::makeSRTMatrix(Ogre::Vector3 const& scale, Ogre::Quaternion const& quat, Ogre::Vector3 const& translation)
 {
+  const_cast<Ogre::Quaternion&>(quat).getMatrix(*this);
+  float* m = reinterpret_cast<float*>(this);
+  for (int row = 0; row < 3; ++row) {
+    m[row * 4 + 0] *= scale.x;
+    m[row * 4 + 1] *= scale.y;
+    m[row * 4 + 2] *= scale.z;
+  }
+  m[12] = translation.x;
+  m[13] = translation.y;
+  m[14] = translation.z;
 }
 
 // ---- makeScaleMatrix @ 0x00e58140 (24 字节)
@@ -362,8 +443,18 @@ void Ogre::Matrix4::quickInverse()
   tmp.quickInverse(*this);
 }
 
-void Ogre::Matrix4::transformCoord(Ogre::Vector3&, Ogre::Vector3 const&) const
+// ---- transformCoord @ 0x00e57e90 ----
+// 仿射变换: out = M * (x,y,z,1) 的前三个分量, 不做齐次归一化.
+void Ogre::Matrix4::transformCoord(Ogre::Vector3& out, Ogre::Vector3 const& in) const
 {
+  const float* m = reinterpret_cast<float const*>(this);
+  const float x = in.x;
+  const float y = in.y;
+  const float z = in.z;
+
+  out.x = ((x * m[0] + y * m[4]) + z * m[8]) + m[12];
+  out.y = ((x * m[1] + y * m[5]) + z * m[9]) + m[13];
+  out.z = ((x * m[2] + y * m[6]) + z * m[10]) + m[14];
 }
 
 // ---- transformNormal @ 00e57f54 ----
@@ -384,8 +475,22 @@ void Ogre::Matrix4::transformNormal(Ogre::Vector3& out, Ogre::Vector3 const& in)
   out.z = oz;
 }
 
-void Ogre::Matrix4::transformVec4(Ogre::Vector4&, Ogre::Vector4 const&) const
+// ---- transformVec4 @ 0x00e57d58 ----
+// 四分量齐次乘法 out = M * in, 不做归一化; Vector4 在本工程只见前置声明, 按 4 个 float 存取.
+void Ogre::Matrix4::transformVec4(Ogre::Vector4& out, Ogre::Vector4 const& in) const
 {
+  const float* m = reinterpret_cast<float const*>(this);
+  const float* v = reinterpret_cast<float const*>(&in);
+  const float x = v[0];
+  const float y = v[1];
+  const float z = v[2];
+  const float w = v[3];
+  float* o = reinterpret_cast<float*>(&out);
+
+  o[1] = ((x * m[1] + y * m[5]) + z * m[9]) + w * m[13];
+  o[0] = ((x * m[0] + y * m[4]) + z * m[8]) + w * m[12];
+  o[2] = ((x * m[2] + y * m[6]) + z * m[10]) + w * m[14];
+  o[3] = ((x * m[3] + y * m[7]) + z * m[11]) + w * m[15];
 }
 
 // ---- transpose @ 00e57a8c ----

@@ -26,7 +26,7 @@ void ActorComponent::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ActorComponent::load(void const*, int)
+void ActorComponent::load(uintptr_t p1, int n2)
 {
 }
 

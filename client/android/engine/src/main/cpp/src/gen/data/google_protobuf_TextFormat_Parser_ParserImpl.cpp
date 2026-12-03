@@ -55,15 +55,7 @@ void google::protobuf::TextFormat::Parser::ParserImpl::ReportError(int, int, _cg
 {
 }
 
-void google::protobuf::TextFormat::Parser::ParserImpl::ReportError(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
-{
-}
-
 void google::protobuf::TextFormat::Parser::ParserImpl::ReportWarning(int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
-{
-}
-
-void google::protobuf::TextFormat::Parser::ParserImpl::ReportWarning(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
 }
 

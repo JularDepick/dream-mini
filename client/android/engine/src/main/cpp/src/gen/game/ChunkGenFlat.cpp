@@ -6,10 +6,6 @@ ChunkGenFlat::ChunkGenFlat()
 {
 }
 
-ChunkGenFlat::ChunkGenFlat(World*, ChunkIndex, ChunkIndex, TERRAIN_TYPE)
-{
-}
-
 // ---- ~ChunkGenFlat @ 00dffd28 ----
 ChunkGenFlat::~ChunkGenFlat()
 {

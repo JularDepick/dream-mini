@@ -6,10 +6,6 @@ CreatePackingFcmThread::CreatePackingFcmThread()
 {
 }
 
-CreatePackingFcmThread::CreatePackingFcmThread(CustomModelPacking*)
-{
-}
-
 CreatePackingFcmThread::~CreatePackingFcmThread()
 {
 }
@@ -25,9 +21,10 @@ undefined4 CreatePackingFcmThread::_run()
   return (undefined4)0;
 }
 
+// ---- getClassName @ 0x0074723c
 int CreatePackingFcmThread::getClassName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"CreatePackingFcmThread";
 }
 
 void CreatePackingFcmThread::addCreatePackingFcm(CreatePackingFcmInfo)

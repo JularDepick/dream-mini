@@ -6,10 +6,6 @@ google::protobuf::TextFormat::Printer::TextGenerator::TextGenerator()
 {
 }
 
-google::protobuf::TextFormat::Printer::TextGenerator::TextGenerator(google::protobuf::io::ZeroCopyOutputStream*, int)
-{
-}
-
 google::protobuf::TextFormat::Printer::TextGenerator::~TextGenerator()
 {
 }
@@ -23,10 +19,6 @@ void google::protobuf::TextFormat::Printer::TextGenerator::Print(char const*)
 }
 
 void google::protobuf::TextFormat::Printer::TextGenerator::Print(char const*, int)
-{
-}
-
-void google::protobuf::TextFormat::Printer::TextGenerator::Print(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
 }
 

@@ -6,10 +6,6 @@ DribbleRunBasketBallState::DribbleRunBasketBallState()
 {
 }
 
-DribbleRunBasketBallState::DribbleRunBasketBallState(PlayerControl*)
-{
-}
-
 DribbleRunBasketBallState::~DribbleRunBasketBallState()
 {
 }

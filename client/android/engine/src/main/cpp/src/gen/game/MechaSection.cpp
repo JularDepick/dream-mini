@@ -36,8 +36,13 @@ int MechaSection::getWorld()
   return (int)0;
 }
 
+// ---- getOrigin @ 0x00d07480
 void MechaSection::getOrigin()
 {
+  // 原库此处写 vptr 区(+0x0..0x3), 按口径跳过.
+  *thAt<0x4, uint32_t>(this) = 0;
+  *thAt<0x8, uint32_t>(this) = 0;
+  return;
 }
 
 // ---- getBiomeGen @ 00d0748c
@@ -96,11 +101,6 @@ int MechaSection::block2Index(WCoord const &arg1)
   int32_t sx = (int32_t)(*thAt<0x18, uint32_t>(this));
   int32_t sz = (int32_t)(*thAt<0x20, uint32_t>(this));
   return ((int32_t)arg1.y - y0) * sx * sz + ((int32_t)arg1.x - x0) * sz + ((int32_t)arg1.z - z0);
-}
-
-int MechaSection::block2Index(int, int, int)
-{
-  return (int)0;
 }
 
 int MechaSection::getNeighborLight(WCoord const&, DirectionType)

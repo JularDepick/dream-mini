@@ -8,10 +8,6 @@ BlockMaterialMgr::BlockMaterialMgr()
 {
 }
 
-BlockMaterialMgr::BlockMaterialMgr(bool)
-{
-}
-
 BlockMaterialMgr::~BlockMaterialMgr()
 {
 }
@@ -77,22 +73,7 @@ int BlockMaterialMgr::genOneBlockIconTex(int)
   return (int)0;
 }
 
-int BlockMaterialMgr::genOneBlockIconTex(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
-{
-  return (int)0;
-}
-
 int BlockMaterialMgr::genOneItemIconTex(int)
-{
-  return (int)0;
-}
-
-int BlockMaterialMgr::genOneItemIconTex(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
-{
-  return (int)0;
-}
-
-int BlockMaterialMgr::genOneItemIconTex(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int)
 {
   return (int)0;
 }

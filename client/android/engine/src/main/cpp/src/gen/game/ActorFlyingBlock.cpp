@@ -27,7 +27,7 @@ void ActorFlyingBlock::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ActorFlyingBlock::load(void const*, int)
+void ActorFlyingBlock::load(uintptr_t p1, int n2)
 {
 }
 
@@ -65,8 +65,12 @@ int ActorFlyingBlock::getObjType()
   return 0xc;
 }
 
+// ---- dropItems @ 0x00cf689c ----
 void ActorFlyingBlock::dropItems()
 {
+  if (*thAt<0x1D4, uint8_t>(this)) {
+    ClientActor::dropItem(*thAt<0x1BC, uint32_t>(this), 1);
+  }
 }
 
 static_assert(sizeof(ActorFlyingBlock_layout32) == 472, "sizeof mismatch for ActorFlyingBlock");

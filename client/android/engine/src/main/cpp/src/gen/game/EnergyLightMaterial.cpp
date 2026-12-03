@@ -24,9 +24,10 @@ void EnergyLightMaterial::init(int arg1)
   return;
 }
 
+// ---- getClassName @ 0x00da89e4
 int EnergyLightMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"EnergyLightMaterial";
 }
 
 void EnergyLightMaterial::blockTick(World*, WCoord const&)

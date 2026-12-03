@@ -42,21 +42,9 @@ undefined4 lodepng::decompress(_cg_tmpl_std_vector_unsigned_char_std_allocator_u
   return (undefined4)0;
 }
 
-void lodepng::encode(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char_const, unsigned int, unsigned int, LodePNGColorType, unsigned int)
-{
-}
-
 int lodepng::encode(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, unsigned char const*, unsigned int, unsigned int, LodePNGColorType, unsigned int)
 {
   return (int)0;
-}
-
-void lodepng::encode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char_const, unsigned int, unsigned int, LodePNGColorType, unsigned int)
-{
-}
-
-void lodepng::encode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char_const, unsigned int, unsigned int, lodepng::State&)
-{
 }
 
 int lodepng::encode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, unsigned char const*, unsigned int, unsigned int, LodePNGColorType, unsigned int)

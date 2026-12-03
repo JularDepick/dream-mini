@@ -6,10 +6,6 @@ cv::SparseMatConstIterator::SparseMatConstIterator()
 {
 }
 
-cv::SparseMatConstIterator::SparseMatConstIterator(_cg_ns_cv_SparseMat*)
-{
-}
-
 static_assert(sizeof(cv::cv_SparseMatConstIterator_layout32) == 12, "sizeof mismatch for cv::SparseMatConstIterator");
 static_assert(offsetof(cv::cv_SparseMatConstIterator_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(cv::cv_SparseMatConstIterator_layout32, f0008_u32) == 8, "offset mismatch");

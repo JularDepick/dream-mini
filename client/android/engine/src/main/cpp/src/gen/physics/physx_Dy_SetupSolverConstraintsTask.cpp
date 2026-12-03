@@ -11,13 +11,15 @@ physx::Dy::SetupSolverConstraintsTask::~SetupSolverConstraintsTask()
 {
 }
 
+// ---- run @ 01341740 ----
 void physx::Dy::SetupSolverConstraintsTask::run()
 {
+  return;
 }
 
-int physx::Dy::SetupSolverConstraintsTask::getName()
+const char* physx::Dy::SetupSolverConstraintsTask::getName() const
 {
-  return (int)0;
+  return "SetupSolverConstraintsTask";
 }
 
 void physx::Dy::SetupSolverConstraintsTask::addReference()

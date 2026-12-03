@@ -10,10 +10,6 @@ AIDissolvedByItem::AIDissolvedByItem()
 {
 }
 
-AIDissolvedByItem::AIDissolvedByItem(ClientMob*, float, int)
-{
-}
-
 // ---- ~AIDissolvedByItem @ 0x006aa7dc
 AIDissolvedByItem::~AIDissolvedByItem()
 {
@@ -25,8 +21,23 @@ undefined4 AIDissolvedByItem::willRun()
   return (undefined4)0;
 }
 
+// ---- continueRun @ 0x006aa868 ----
 int AIDissolvedByItem::continueRun()
 {
+  uintptr_t const self = (uintptr_t)this;
+  int32_t iVar2 = *(int32_t *)(self + 0x24);
+
+  *(int32_t *)(self + 0x24) = iVar2 - 1;
+  if (iVar2 == 0) {
+    /* 0xb0 处的对象按 vt[10] 收一次权重 (入参 1.0f 与自身 +0x8 的字); 0x228 状态置 2. */
+    uintptr_t const piVar3 = *(uint32_t *)(*(uint32_t *)(self + 0x8) + 0xb0);
+    /* 0x00a37dd4 是 PLT veneer, 落点 0x01884ef8 = __subsf3 (单精度减); stubs.h 未声明该名字,
+     * 按 veneer 目标地址直接间接调用. */
+    uint32_t const uVar1 = (uint32_t)((code *)(uintptr_t)0x00a37dd4u)(1.0f, *(int32_t *)(piVar3 + 8));
+    ((code *)(uintptr_t)(*(uint32_t *)piVar3 + 0x28))(piVar3, uVar1);
+    *(uint32_t *)(*(uint32_t *)(self + 0x8) + 0x228) = 2;
+  }
+  return iVar2 != 0;
 }
 
 // ---- start @ 0x006aa7f8 ----

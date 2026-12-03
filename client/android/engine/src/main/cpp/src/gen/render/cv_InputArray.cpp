@@ -14,15 +14,7 @@ cv::_InputArray::_InputArray(double const&)
 {
 }
 
-cv::_InputArray::_InputArray(_cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat_const)
-{
-}
-
 cv::_InputArray::_InputArray(cv::MatExpr const&)
-{
-}
-
-cv::_InputArray::_InputArray(_cg_ns_cv_GlBuffer&)
 {
 }
 
@@ -31,14 +23,6 @@ cv::_InputArray::_InputArray(cv::GlTexture const&)
 }
 
 cv::_InputArray::_InputArray(cv::gpu::GpuMat const&)
-{
-}
-
-cv::_InputArray::_InputArray(_cg_ns_cv_ogl_Buffer&)
-{
-}
-
-cv::_InputArray::_InputArray(_cg_ns_cv_ogl_Texture2D&)
 {
 }
 

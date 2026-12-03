@@ -10,8 +10,10 @@ physx::Sc::ConstraintInteraction::ConstraintInteraction(physx::Sc::ConstraintSim
 {
 }
 
+// ---- ~ConstraintInteraction @ 01399308 ----
 physx::Sc::ConstraintInteraction::~ConstraintInteraction()
 {
+  return;
 }
 
 void physx::Sc::ConstraintInteraction::destroy()

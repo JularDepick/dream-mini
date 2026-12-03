@@ -4,8 +4,32 @@
 #include "gen/game/WCoord.h"
 #include "gen/th_abi.h"
 
+// ---- RadioUnitContainer @ 0x00DDD570 ----
 RadioUnitContainer::RadioUnitContainer()
 {
+  *thAt<0x4, uint32_t>(this) = 0;
+  *thAt<0x8, uint8_t>(this) = 0;
+  *thAt<0xC, uint32_t>(this) = 0;
+  *thAt<0x10, uint32_t>(this) = 0;
+  *thAt<0x14, uint32_t>(this) = 0;
+  *thAt<0x20, uint32_t>(this) = 0;
+  *thAt<0x24, uint32_t>(this) = 0;
+  *thAt<0x28, uint32_t>(this) = 0;
+  *thAt<0x2C, uint32_t>(this) = 0;
+  *thAt<0x30, uint32_t>(this) = 0;
+  *thAt<0x40, uint8_t>(this) = 0;
+  *thAt<0x41, uint8_t>(this) = 0;
+  *thAt<0x1C, uint32_t>(this) = (-1);
+  *thAt<0x44, uint32_t>(this) = 0;
+  *thAt<0x48, uint32_t>(this) = 0;
+  *thAt<0x4C, uint32_t>(this) = 0;
+  *thAt<0x18, uint32_t>(this) = 0;
+  *thAt<0x50, uint32_t>(this) = 0;
+  *thAt<0x54, uint32_t>(this) = 0;
+  *thAt<0x58, uint32_t>(this) = 0;
+  *thAt<0x5C, uint32_t>(this) = 0;
+  *thAt<0x60, uint32_t>(this) = 0;
+  *thAt<0x64, uint32_t>(this) = 0;
 }
 
 RadioUnitContainer::RadioUnitContainer(WCoord const&, int)
@@ -46,8 +70,16 @@ void RadioUnitContainer::onAttachToMech()
 {
 }
 
+// ---- onDetachFromMech @ 0x00dddbb0
 void RadioUnitContainer::onDetachFromMech()
 {
+  alignas(8) unsigned char _lcl[0x400];
+  RadioUnitContainer::connectAll();
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x20))) + 0x1C))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x20))));
+  uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x20))) + 0x3C))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x20))));
+  *(uint32_t *)(_lcl + 0x3F8) = 0;
+  uintptr_t _t2 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)) + 0xC))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(_t0)));
+  return;
 }
 
 // ---- remoteMarkBlockForUpdate @ 00dd9fec
@@ -126,10 +158,6 @@ void RadioUnitContainer::disconnectAll()
 }
 
 void RadioUnitContainer::connectAll()
-{
-}
-
-void RadioUnitContainer::connectAll(int, int)
 {
 }
 

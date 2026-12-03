@@ -15,8 +15,10 @@ InsertKeyframesBGTask::~InsertKeyframesBGTask()
   return;
 }
 
+// ---- run @ 00fab371 ----
 void InsertKeyframesBGTask::run()
 {
+  return;
 }
 
 void InsertKeyframesBGTask::onComplete()

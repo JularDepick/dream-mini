@@ -11,13 +11,15 @@ physx::Dy::PxsCreateFinalizeContactsTask::~PxsCreateFinalizeContactsTask()
 {
 }
 
+// ---- run @ 01251344 ----
 void physx::Dy::PxsCreateFinalizeContactsTask::run()
 {
+  return;
 }
 
-int physx::Dy::PxsCreateFinalizeContactsTask::getName()
+const char* physx::Dy::PxsCreateFinalizeContactsTask::getName() const
 {
-  return (int)0;
+  return "PxsDynamics.createFinalizeContacts";
 }
 
 void physx::Dy::PxsCreateFinalizeContactsTask::addReference()

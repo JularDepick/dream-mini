@@ -6,10 +6,6 @@ CTriggerAreaToolManager::CTriggerAreaToolManager()
 {
 }
 
-CTriggerAreaToolManager::CTriggerAreaToolManager(int)
-{
-}
-
 CTriggerAreaToolManager::~CTriggerAreaToolManager()
 {
 }

@@ -7,10 +7,6 @@ MobAttrib::MobAttrib()
 {
 }
 
-MobAttrib::MobAttrib(ClientActor*)
-{
-}
-
 MobAttrib::~MobAttrib()
 {
 }
@@ -90,10 +86,6 @@ void MobAttrib::dropItem(bool)
 }
 
 void MobAttrib::dropOneEquipItem(EQUIP_SLOT_TYPE)
-{
-}
-
-void MobAttrib::equip(EQUIP_SLOT_TYPE, BackPackGrid*)
 {
 }
 

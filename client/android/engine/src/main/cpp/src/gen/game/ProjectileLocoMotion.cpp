@@ -6,10 +6,6 @@ ProjectileLocoMotion::ProjectileLocoMotion()
 {
 }
 
-ProjectileLocoMotion::ProjectileLocoMotion(ClientActorProjectile*)
-{
-}
-
 ProjectileLocoMotion::~ProjectileLocoMotion()
 {
 }

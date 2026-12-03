@@ -13,10 +13,6 @@ AIWander::AIWander()
 {
 }
 
-AIWander::AIWander(ClientMob*, float, int, bool)
-{
-}
-
 // ---- ~AIWander @ 006be134
 AIWander::~AIWander()
 {

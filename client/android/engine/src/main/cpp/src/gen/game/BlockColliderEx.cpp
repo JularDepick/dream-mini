@@ -14,9 +14,10 @@ BlockColliderEx::~BlockColliderEx()
   // 原库尾调用 BasicBlockMaterial::~BasicBlockMaterial(); 由 C++ 析构链经 BlockCollider 自动执行, 不再显式重复调用.
 }
 
+// ---- getClassName @ 0x00d9d8b0
 int BlockColliderEx::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockColliderEx";
 }
 
 void BlockColliderEx::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

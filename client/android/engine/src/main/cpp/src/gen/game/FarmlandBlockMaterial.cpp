@@ -19,9 +19,10 @@ void FarmlandBlockMaterial::init(int)
 {
 }
 
+// ---- getClassName @ 0x00da9144
 int FarmlandBlockMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"FarmlandBlockMaterial";
 }
 
 undefined4 FarmlandBlockMaterial::getDestroyTexture(Block*, BlockTexDesc&)

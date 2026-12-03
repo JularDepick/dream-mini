@@ -79,9 +79,11 @@ undefined4 * RainbowGrassMaterial::getTopMaterial(int, unsigned int)
   return (undefined4 *)0;
 }
 
+// ---- newObject @ 006c5044 ----
 undefined4 RainbowGrassMaterial::newObject()
 {
-  return (undefined4)0;
+  // 原库 func_0x00a37a0c(0xdc) 分配后就地构造本类.
+  return (undefined4)(uintptr_t)new RainbowGrassMaterial();
 }
 
 static_assert(sizeof(RainbowGrassMaterial_layout32) == 220, "sizeof mismatch for RainbowGrassMaterial");

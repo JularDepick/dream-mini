@@ -17,9 +17,10 @@ GrayLeafMaterialFast::~GrayLeafMaterialFast()
   return;
 }
 
+// ---- getClassName @ 0x00db91c0
 int GrayLeafMaterialFast::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"GrayLeafMaterialFast";
 }
 
 void GrayLeafMaterialFast::onBlockAdded(World*, WCoord const&)

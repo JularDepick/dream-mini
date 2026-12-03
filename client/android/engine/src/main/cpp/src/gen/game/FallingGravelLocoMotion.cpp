@@ -13,10 +13,6 @@ FallingGravelLocoMotion::FallingGravelLocoMotion()
   f00f4_u32 = 0;
 }
 
-FallingGravelLocoMotion::FallingGravelLocoMotion(ClientActor*)
-{
-}
-
 // ---- ~FallingGravelLocoMotion @ 00db7688 ----
 FallingGravelLocoMotion::~FallingGravelLocoMotion()
 {

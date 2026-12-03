@@ -6,12 +6,10 @@ EcosysUnitGrass::EcosysUnitGrass()
 {
 }
 
-EcosysUnitGrass::EcosysUnitGrass(int, int)
-{
-}
-
+// ---- ~EcosysUnitGrass @ 0x00e0e644 ----
 EcosysUnitGrass::~EcosysUnitGrass()
 {
+  return;
 }
 
 int EcosysUnitGrass::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

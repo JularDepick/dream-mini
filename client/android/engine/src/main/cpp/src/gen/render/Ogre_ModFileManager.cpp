@@ -45,9 +45,10 @@ void Ogre::ModFileManager::getAllModsPath()
   return;
 }
 
-int Ogre::ModFileManager::getModPath(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+// ---- getModPath @ 0x008453d0 ----
+int Ogre::ModFileManager::getModPath(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const a1)
 {
-  return (int)0;
+  return (int)(uintptr_t)((char *)this + 0x18);
 }
 
 // ---- getModSize @ 0x008454ac ----

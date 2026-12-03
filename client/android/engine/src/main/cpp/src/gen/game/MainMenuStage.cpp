@@ -137,12 +137,11 @@ void MainMenuStage::renderUIEffect()
 {
 }
 
-// ---- setClickEffectEnabled @ 00a2c6cc
-void MainMenuStage::setClickEffectEnabled(bool)
+void MainMenuStage::setClickEffectEnabled(bool a1)
 {
 }
 
-// ---- tick @ 00a2beb8
+
 void MainMenuStage::tick()
 {
 }

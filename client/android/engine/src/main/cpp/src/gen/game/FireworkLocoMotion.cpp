@@ -12,10 +12,6 @@ FireworkLocoMotion::FireworkLocoMotion()
   f002c_u32 = 0xcU;
 }
 
-FireworkLocoMotion::FireworkLocoMotion(ClientActor*)
-{
-}
-
 // ---- ~FireworkLocoMotion @ 00cf2560 ----
 FireworkLocoMotion::~FireworkLocoMotion()
 {

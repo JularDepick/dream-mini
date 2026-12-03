@@ -14,7 +14,7 @@ public:
   ClientMob();
   // ---- virtual functions, in vtable slot order ----
   virtual void save(flatbuffers::FlatBufferBuilder&);  // vt[0]
-  virtual void load(void const*, int);  // vt[2]
+  virtual void load(uintptr_t p1, int p2);  // vt[2]
   virtual undefined4 isSleeping();  // vt[4] aligned-to-base:ActorLiving
   virtual undefined4 getJumpHighest();  // vt[6] aligned-to-base:ActorLiving
   virtual undefined4 getJumpLongest();  // vt[7]

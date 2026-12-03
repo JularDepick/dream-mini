@@ -27,11 +27,6 @@ void google::protobuf::internal::ExtensionSet::AddInt64(int, unsigned char, bool
 {
 }
 
-int google::protobuf::internal::ExtensionSet::AddMessage(_cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::MessageFactory*)
-{
-  return (int)0;
-}
-
 void google::protobuf::internal::ExtensionSet::AddMessage(int, unsigned char, google::protobuf::MessageLite const&, _cg_ns_google_protobuf_FieldDescriptor*)
 {
 }
@@ -110,11 +105,11 @@ void google::protobuf::internal::ExtensionSet::GetInt64(int, long long)
 {
 }
 
-void google::protobuf::internal::ExtensionSet::GetMessage(int, _cg_ns_google_protobuf_Descriptor*, google::protobuf::MessageFactory*)
+void google::protobuf::internal::ExtensionSet::GetMessage(int, google::protobuf::MessageLite const&)
 {
 }
 
-void google::protobuf::internal::ExtensionSet::GetMessage(int, google::protobuf::MessageLite const&)
+void google::protobuf::internal::ExtensionSet::GetMessage(int, _cg_ns_google_protobuf_Descriptor*, google::protobuf::MessageFactory*)
 {
 }
 
@@ -198,10 +193,6 @@ void google::protobuf::internal::ExtensionSet::MessageSetByteSize()
 {
 }
 
-void google::protobuf::internal::ExtensionSet::MutableMessage(_cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::MessageFactory*)
-{
-}
-
 undefined4 * google::protobuf::internal::ExtensionSet::MutableMessage(int, unsigned char, google::protobuf::MessageLite const&, _cg_ns_google_protobuf_FieldDescriptor*)
 {
   return (undefined4 *)0;
@@ -246,11 +237,6 @@ undefined4 google::protobuf::internal::ExtensionSet::ParseField(unsigned int, go
   return (undefined4)0;
 }
 
-undefined4 google::protobuf::internal::ExtensionSet::ParseField(unsigned int, google::protobuf::io::CodedInputStream*, google::protobuf::internal::ExtensionFinder*, google::protobuf::internal::FieldSkipper*)
-{
-  return (undefined4)0;
-}
-
 undefined4 google::protobuf::internal::ExtensionSet::ParseFieldMaybeLazily(int, int, google::protobuf::io::CodedInputStream*, google::protobuf::internal::ExtensionFinder*, google::protobuf::internal::MessageSetFieldSkipper*)
 {
   return (undefined4)0;
@@ -266,11 +252,6 @@ void google::protobuf::internal::ExtensionSet::ParseMessageSet(google::protobuf:
 
 void google::protobuf::internal::ExtensionSet::ParseMessageSet(google::protobuf::io::CodedInputStream*, google::protobuf::MessageLite const*)
 {
-}
-
-undefined4 google::protobuf::internal::ExtensionSet::ParseMessageSet(google::protobuf::io::CodedInputStream*, google::protobuf::internal::ExtensionFinder*, google::protobuf::internal::MessageSetFieldSkipper*)
-{
-  return (undefined4)0;
 }
 
 undefined4 google::protobuf::internal::ExtensionSet::ParseMessageSetItem(google::protobuf::io::CodedInputStream*, google::protobuf::internal::ExtensionFinder*, google::protobuf::internal::MessageSetFieldSkipper*)
@@ -295,11 +276,11 @@ undefined4 google::protobuf::internal::ExtensionSet::ReleaseLast(int)
   return (undefined4)0;
 }
 
-void google::protobuf::internal::ExtensionSet::ReleaseMessage(_cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::MessageFactory*)
+void google::protobuf::internal::ExtensionSet::ReleaseMessage(int, google::protobuf::MessageLite const&)
 {
 }
 
-void google::protobuf::internal::ExtensionSet::ReleaseMessage(int, google::protobuf::MessageLite const&)
+void google::protobuf::internal::ExtensionSet::ReleaseMessage(_cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::MessageFactory*)
 {
 }
 
@@ -408,3 +389,4 @@ void google::protobuf::internal::ExtensionSet::SwapElements(int, int, int)
 void google::protobuf::internal::ExtensionSet::SwapExtension(_cg_ns_google_protobuf_internal_ExtensionSet*, int)
 {
 }
+

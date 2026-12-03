@@ -10,10 +10,6 @@ AIPatrolOnBlock::AIPatrolOnBlock()
 {
 }
 
-AIPatrolOnBlock::AIPatrolOnBlock(ClientMob*, int, int, float)
-{
-}
-
 // ---- ~AIPatrolOnBlock @ 0x006b5c90
 AIPatrolOnBlock::~AIPatrolOnBlock()
 {

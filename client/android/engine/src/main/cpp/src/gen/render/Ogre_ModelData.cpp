@@ -89,7 +89,7 @@ void Ogre::ModelData::delCustomBone(Ogre::FixedString boneName)
   }
 }
 
-void Ogre::ModelData::delCustomKeyFrame(int, Ogre::FixedString, unsigned int)
+void Ogre::ModelData::delCustomKeyFrame(int a1, Ogre::FixedString a2, unsigned int)
 {
 }
 
@@ -143,10 +143,6 @@ void Ogre::ModelData::getBoneTranslate(Ogre::FixedString const&)
 }
 
 void Ogre::ModelData::getCustomKeyFrame(int, Ogre::FixedString, unsigned int, Ogre::Vector3&, Ogre::Quaternion&, Ogre::Vector3&, bool)
-{
-}
-
-void Ogre::ModelData::getCustomKeyFrameEx(int, Ogre::FixedString, unsigned int, Ogre::Vector3&, Ogre::Quaternion&, Ogre::Vector3&, bool)
 {
 }
 

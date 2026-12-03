@@ -27,14 +27,16 @@ void EnergyTorchMaterial::init(int arg1)
   return;
 }
 
+// ---- getClassName @ 0x00da8be8
 int EnergyTorchMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"EnergyTorchMaterial";
 }
 
+// ---- getGeomName @ 0x00da8bf4
 int EnergyTorchMaterial::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"etorch";
 }
 
 // ---- canProvidePower @ 00da8c08

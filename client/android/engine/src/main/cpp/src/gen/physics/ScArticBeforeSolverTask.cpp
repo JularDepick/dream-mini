@@ -11,9 +11,9 @@ ScArticBeforeSolverTask::~ScArticBeforeSolverTask()
   return;
 }
 
-int ScArticBeforeSolverTask::getName()
+const char* ScArticBeforeSolverTask::getName() const
 {
-  return (int)0;
+  return "ScScene.ScArticBeforeSolverTask";
 }
 
 void ScArticBeforeSolverTask::runInternal()

@@ -5,6 +5,9 @@
 #include "gen/data/google_protobuf.h"
 #include "gen/data/google_protobuf_internal.h"
 
+// 原镜像 0x0212ad30 起的描述符表(前 0x80 段为消息, 其后为枚举), 转写侧持零初值副本.
+static unsigned char g_descriptorTable[0x100];
+
 void google::protobuf::CEscape(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
 }
@@ -104,9 +107,12 @@ bool google::protobuf::FieldDescriptorProto_Label_IsValid(int value)
   return (unsigned int)(value - 1) < 3u;
 }
 
+// ---- FieldDescriptorProto_Label_descriptor @ 0x164e0e0 (20 字节)
+// 原库: 先确保 descriptor.proto 的描述符表建好, 再取枚举段表内 +0xb0 处的 EnumDescriptor*.
 undefined4 google::protobuf::FieldDescriptorProto_Label_descriptor()
 {
-  return (undefined4)0;
+  google::protobuf::protobuf_AddDesc_google_2fprotobuf_2fdescriptor_2eproto();
+  return *(undefined4 *)(void *)(g_descriptorTable + 0xb0);
 }
 
 // ---- FieldDescriptorProto_Type_IsValid @ 0x0164e0d4 (6 字节)
@@ -115,9 +121,12 @@ bool google::protobuf::FieldDescriptorProto_Type_IsValid(int value)
   return (unsigned int)(value - 1) < 0x12u;
 }
 
+// ---- FieldDescriptorProto_Type_descriptor @ 0x164e0c0 (20 字节)
+// 原库: 先确保 descriptor.proto 的描述符表建好, 再取枚举段表内 +0xac 处的 EnumDescriptor*.
 undefined4 google::protobuf::FieldDescriptorProto_Type_descriptor()
 {
-  return (undefined4)0;
+  google::protobuf::protobuf_AddDesc_google_2fprotobuf_2fdescriptor_2eproto();
+  return *(undefined4 *)(void *)(g_descriptorTable + 0xac);
 }
 
 // ---- FieldOptions_CType_IsValid @ 0x0164ed40 (6 字节)
@@ -126,9 +135,12 @@ bool google::protobuf::FieldOptions_CType_IsValid(int value)
   return (unsigned int)value < 3u;
 }
 
+// ---- FieldOptions_CType_descriptor @ 0x164ed2c (20 字节)
+// 原库: 先确保 descriptor.proto 的描述符表建好, 再取枚举段表内 +0xb8 处的 EnumDescriptor*.
 undefined4 google::protobuf::FieldOptions_CType_descriptor()
 {
-  return (undefined4)0;
+  google::protobuf::protobuf_AddDesc_google_2fprotobuf_2fdescriptor_2eproto();
+  return *(undefined4 *)(void *)(g_descriptorTable + 0xb8);
 }
 
 // ---- FileOptions_OptimizeMode_IsValid @ 0x0164ea68 (6 字节)
@@ -137,9 +149,12 @@ bool google::protobuf::FileOptions_OptimizeMode_IsValid(int value)
   return (unsigned int)(value - 1) < 3u;
 }
 
+// ---- FileOptions_OptimizeMode_descriptor @ 0x164ea54 (20 字节)
+// 原库: 先确保 descriptor.proto 的描述符表建好, 再取枚举段表内 +0xb4 处的 EnumDescriptor*.
 undefined4 google::protobuf::FileOptions_OptimizeMode_descriptor()
 {
-  return (undefined4)0;
+  google::protobuf::protobuf_AddDesc_google_2fprotobuf_2fdescriptor_2eproto();
+  return *(undefined4 *)(void *)(g_descriptorTable + 0xb4);
 }
 
 undefined4 google::protobuf::FloatToBuffer(float, char*)
@@ -161,11 +176,6 @@ bool google::protobuf::HasPrefixString(_cg_tmpl_std_basic_string_char_std_char_t
 }
 
 undefined4 google::protobuf::InsertIfNotPresent(_cg_tmpl_std_map_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_google_protobuf_FileDescriptorProto_const_std_less_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_allocator_std_pair_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_const_google_protobuf_FileDescriptorProto_const, _cg_tmpl_std_map_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_google_protobuf_FileDescriptorProto_const_std_less_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_allocator_std_pair_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_const_google_protobuf_FileDescriptorProto_const_value_type_first_type_const, _cg_tmpl_std_map_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_google_protobuf_FileDescriptorProto_const_std_less_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_allocator_std_pair_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_const_google_protobuf_FileDescriptorProto_const_value_type_second_type_const)
-{
-  return (undefined4)0;
-}
-
-undefined4 google::protobuf::InsertIfNotPresent(_cg_tmpl_std_map_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_pair_void_const_int_std_less_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_allocator_std_pair_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_const_std_pair_void_const_int, _cg_tmpl_std_map_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_pair_void_const_int_std_less_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_allocator_std_pair_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_const_std_pair_void_const_int_value_type_first_type_const, _cg_tmpl_std_map_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_pair_void_const_int_std_less_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_std_allocator_std_pair_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_int_const_std_pair_void_const_int_value_type_second_type_const)
 {
   return (undefined4)0;
 }
@@ -197,14 +207,6 @@ void google::protobuf::SStringPrintf(_cg_tmpl_std_basic_string_char_std_char_tra
 }
 
 void google::protobuf::STLDeleteContainerPointers(_cg_tmpl_gnu_cxx_normal_iterator_google_protobuf_FileDescriptorTables_std_vector_google_protobuf_FileDescriptorTables_std_allocator_google_protobuf_FileDescriptorTables, _cg_tmpl_gnu_cxx_normal_iterator_google_protobuf_FileDescriptorTables_std_vector_google_protobuf_FileDescriptorTables_std_allocator_google_protobuf_FileDescriptorTables)
-{
-}
-
-void google::protobuf::STLDeleteContainerPointers(_cg_tmpl_gnu_cxx_normal_iterator_google_protobuf_Message_std_vector_google_protobuf_Message_std_allocator_google_protobuf_Message, _cg_tmpl_gnu_cxx_normal_iterator_google_protobuf_Message_std_vector_google_protobuf_Message_std_allocator_google_protobuf_Message)
-{
-}
-
-void google::protobuf::STLDeleteContainerPointers(_cg_tmpl_gnu_cxx_normal_iterator_std_basic_string_char_std_char_traits_char_std_allocator_char_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_gnu_cxx_normal_iterator_std_basic_string_char_std_char_traits_char_std_allocator_char_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char)
 {
 }
 
@@ -241,26 +243,6 @@ void google::protobuf::SimpleItoa(int)
 {
 }
 
-void google::protobuf::SimpleItoa(long)
-{
-}
-
-void google::protobuf::SimpleItoa(long long)
-{
-}
-
-void google::protobuf::SimpleItoa(unsigned int)
-{
-}
-
-void google::protobuf::SimpleItoa(unsigned long)
-{
-}
-
-void google::protobuf::SimpleItoa(unsigned long long)
-{
-}
-
 void google::protobuf::SplitStringAllowEmpty(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char)
 {
 }
@@ -294,10 +276,6 @@ void google::protobuf::StringReplace(_cg_tmpl_std_basic_string_char_std_char_tra
 {
 }
 
-void google::protobuf::StringReplace(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, bool, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
-{
-}
-
 undefined8 google::protobuf::StripString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, char const*, char)
 {
   return (undefined8)0;
@@ -318,15 +296,6 @@ undefined8 google::protobuf::UnescapeCEscapeSequences(char const*, char*, _cg_tm
 
 void google::protobuf::UnescapeCEscapeString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
-}
-
-void google::protobuf::UnescapeCEscapeString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
-{
-}
-
-undefined4 google::protobuf::UnescapeCEscapeString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char)
-{
-  return (undefined4)0;
 }
 
 void google::protobuf::basic_string(void *, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, void *)

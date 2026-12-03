@@ -6,16 +6,8 @@ AchievementManager::AchievementManager()
 {
 }
 
-// ---- ~AchievementManager @ 0x009fdac8 ----
 AchievementManager::~AchievementManager()
 {
-  if (f000c_ptr != 0) {
-    ::operator delete((void *)(uintptr_t)f000c_ptr);
-  }
-  if (f0000_u32 != 0) {
-    ::operator delete((void *)(uintptr_t)f0000_u32);
-  }
-  return;
 }
 
 undefined4 AchievementManager::getAchievementArryNum(int)
@@ -70,11 +62,7 @@ int AchievementManager::initAchievementState(AchievementDef const* arg1)
   return iVar1;
 }
 
-void AchievementManager::loadAchievementList(tagAchievement const*, int)
-{
-}
-
-void AchievementManager::loadAchievementList(tagAchievementList*)
+void AchievementManager::loadAchievementList(tagAchievementList* a1)
 {
 }
 

@@ -121,8 +121,10 @@ void physx::Sq::AABBPruner::release()
 }
 
 // ---- updateBucketPruner @ 0x01367414 ----
+// ---- updateBucketPruner @ 01367414 ----
 void physx::Sq::AABBPruner::updateBucketPruner()
 {
+  return;
 }
 
 static_assert(sizeof(physx::Sq::physx_Sq_AABBPruner_layout32) == 0x174, "sizeof mismatch");

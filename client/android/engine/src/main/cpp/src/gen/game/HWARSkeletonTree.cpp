@@ -6,10 +6,6 @@ HWARSkeletonTree::HWARSkeletonTree()
 {
 }
 
-HWARSkeletonTree::HWARSkeletonTree(int)
-{
-}
-
 HWARSkeletonTree::~HWARSkeletonTree()
 {
 }

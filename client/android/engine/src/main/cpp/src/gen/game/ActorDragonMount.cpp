@@ -21,7 +21,7 @@ void ActorDragonMount::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ActorDragonMount::load(void const*, int)
+void ActorDragonMount::load(uintptr_t p1, int n2)
 {
 }
 
@@ -88,8 +88,24 @@ void ActorDragonMount::OnActorDragonMounted()
 {
 }
 
+// ---- doSpitFireSkill @ 0x00ced348 ----
 void ActorDragonMount::doSpitFireSkill()
 {
+  int32_t iVar1 = 0;
+  iVar1 = this->getHorseSkill(0x1C, 0x0);
+  if ((iVar1 == 0x0))
+  {
+    iVar1 = this->getHorseSkill(0x1D, 0x0);
+    if ((iVar1 != 0x0))
+    {
+      this->doSpitFireSkillInner(0x1D);
+    }
+  }
+  else
+  {
+    this->doSpitFireSkillInner(0x1C);
+  }
+  return;
 }
 
 void ActorDragonMount::doSpitFireSkillInner(int)
@@ -101,8 +117,11 @@ undefined4 ActorDragonMount::getSkillCD(int)
   return (undefined4)0;
 }
 
+// ---- playAttackSound @ 0x00cebe94 ----
 void ActorDragonMount::playAttackSound()
 {
+  *thAt<0x420, uint32_t>(this) = 0x3E4CCCCD;
+  return;
 }
 
 // ---- setSkillCD @ 0x00cebf24 ----

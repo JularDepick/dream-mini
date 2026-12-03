@@ -18,14 +18,16 @@ void DoorMaterial::init(int)
 {
 }
 
+// ---- getClassName @ 0x00da1944
 int DoorMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"DoorMaterial";
 }
 
+// ---- getGeomName @ 0x00da1970
 int DoorMaterial::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"door";
 }
 
 void DoorMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

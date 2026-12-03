@@ -14,9 +14,10 @@ BlockSand::~BlockSand()
   return;
 }
 
+// ---- getClassName @ 0x006dd22c
 int BlockSand::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockSand";
 }
 
 // ---- getTickRandomly @ 006dd238
@@ -25,8 +26,10 @@ undefined4 BlockSand::getTickRandomly()
   return 0;
 }
 
-void BlockSand::blockTick(World*, WCoord const&)
+// ---- blockTick @ 0x006dd5f8 ----
+void BlockSand::blockTick(World* a1, WCoord const& a2)
 {
+  BlockSand::tryToFall(a1, a2);
 }
 
 // ---- getTickInterval @ 006dd23c

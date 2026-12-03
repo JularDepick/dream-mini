@@ -14,9 +14,10 @@ BlockSpringExten::~BlockSpringExten()
   return;
 }
 
+// ---- getClassName @ 0x006e9b58
 int BlockSpringExten::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockSpringExten";
 }
 
 void BlockSpringExten::onBlockRemoved(World*, WCoord const&, int, int)

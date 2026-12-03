@@ -6,17 +6,8 @@ cv::FilterEngine::FilterEngine()
 {
 }
 
-cv::FilterEngine::FilterEngine(_cg_tmpl_cv_Ptr_cv_BaseFilter_const, _cg_tmpl_cv_Ptr_cv_BaseRowFilter_const, _cg_tmpl_cv_Ptr_cv_BaseColumnFilter_const, int, int, int, int, int, _cg_tmpl_cv_Scalar_double_const)
-{
-}
-
 cv::FilterEngine::~FilterEngine()
 {
-}
-
-undefined4 cv::FilterEngine::start(_cg_tmpl_cv_Size_int, _cg_tmpl_cv_Rect_int, int)
-{
-  return (undefined4)0;
 }
 
 int cv::FilterEngine::start(cv::Mat const&, _cg_tmpl_cv_Rect_int_const, bool, int)
@@ -100,3 +91,8 @@ static_assert(offsetof(cv::cv_FilterEngine_layout32, f00b8_ptr) == 184, "offset 
 static_assert(offsetof(cv::cv_FilterEngine_layout32, f00bc_u32) == 188, "offset mismatch");
 static_assert(offsetof(cv::cv_FilterEngine_layout32, f00c0_ptr) == 192, "offset mismatch");
 static_assert(offsetof(cv::cv_FilterEngine_layout32, f00c4_u32) == 196, "offset mismatch");
+
+undefined4 cv::FilterEngine::start(_cg_tmpl_cv_Size_int, _cg_tmpl_cv_Rect_int, int)
+{
+  return (undefined4)0;
+}

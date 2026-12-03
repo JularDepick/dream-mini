@@ -11,13 +11,15 @@ physx::Bp::PostBroadPhaseStage2Task::~PostBroadPhaseStage2Task()
 {
 }
 
+// ---- run @ 01306f4c ----
 void physx::Bp::PostBroadPhaseStage2Task::run()
 {
+  return;
 }
 
-int physx::Bp::PostBroadPhaseStage2Task::getName()
+const char* physx::Bp::PostBroadPhaseStage2Task::getName() const
 {
-  return (int)0;
+  return "PostBroadPhaseStage2Task";
 }
 
 void physx::Bp::PostBroadPhaseStage2Task::addReference()

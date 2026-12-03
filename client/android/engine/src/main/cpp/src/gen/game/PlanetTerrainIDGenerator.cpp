@@ -8,10 +8,6 @@ PlanetTerrainIDGenerator::PlanetTerrainIDGenerator()
 {
 }
 
-PlanetTerrainIDGenerator::PlanetTerrainIDGenerator(unsigned long long, TERRAIN_TYPE)
-{
-}
-
 PlanetTerrainIDGenerator::~PlanetTerrainIDGenerator()
 {
 }

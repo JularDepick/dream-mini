@@ -6,10 +6,6 @@ AIClosestDance::AIClosestDance()
 {
 }
 
-AIClosestDance::AIClosestDance(ClientMob*, int, int, float, int, int, int, int)
-{
-}
-
 // ---- ~AIClosestDance @ 0x006a75ac
 AIClosestDance::~AIClosestDance()
 {

@@ -2,12 +2,15 @@
 // class: WorldContainerMgr
 #include "gen/game/WorldContainerMgr.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/Chunk.h"
+#include "gen/th_abi.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 WorldContainerMgr::WorldContainerMgr()
-{
-}
-
-WorldContainerMgr::WorldContainerMgr(World*)
 {
 }
 
@@ -104,34 +107,57 @@ void WorldContainerMgr::getComparator(WCoord const&)
 {
 }
 
-int * WorldContainerMgr::getContainer(int, int, int)
-{
-  return 0;
-}
-
 undefined4 WorldContainerMgr::getFurnace(int, int, int)
 {
   return (undefined4)0;
 }
 
-void WorldContainerMgr::getStorageBox(int, int, int)
+// ---- getStorageBox @ 0x00721f00
+void WorldContainerMgr::getStorageBox(int a1, int a2, int a3)
 {
+unsigned char _lcl[0x440];
+  *(uint32_t *)(_lcl + 0x3F4) = a1;
+  *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 4)) + 0x4) = a2;
+  *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 4)) + 0x8) = a3;
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)) + 0x14))((void *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)));
+  return;
 }
 
-void WorldContainerMgr::removeContainer(int, int, int)
+// ---- removeContainer @ 0x00721e8c
+void WorldContainerMgr::removeContainer(int a1, int a2, int a3)
 {
+unsigned char _lcl[0x440];
+  *(uint32_t *)(_lcl + 0x3F4) = a1;
+  *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 4)) + 0x4) = a2;
+  *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 4)) + 0x8) = a3;
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)) + 0xC))((void *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)));
+  return;
 }
 
 void WorldContainerMgr::removeContainerByChunk(WorldContainer*)
 {
 }
 
-void WorldContainerMgr::removeFurnace(int, int, int)
+// ---- removeFurnace @ 0x00721d3c
+void WorldContainerMgr::removeFurnace(int a1, int a2, int a3)
 {
+unsigned char _lcl[0x440];
+  *(uint32_t *)(_lcl + 0x3F4) = a1;
+  *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 4)) + 0x4) = a2;
+  *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 4)) + 0x8) = a3;
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)) + 0xC))((void *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)));
+  return;
 }
 
-void WorldContainerMgr::removeStorageBox(int, int, int)
+// ---- removeStorageBox @ 0x00721ee8
+void WorldContainerMgr::removeStorageBox(int a1, int a2, int a3)
 {
+unsigned char _lcl[0x440];
+  *(uint32_t *)(_lcl + 0x3F4) = a1;
+  *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 4)) + 0x4) = a2;
+  *(uint32_t *)((uintptr_t)(((_lcl + 0x400) + 4)) + 0x8) = a3;
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)) + 0xC))((void *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)));
+  return;
 }
 
 int * WorldContainerMgr::spawnComparator(WCoord const&, int, bool)

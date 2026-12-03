@@ -14,9 +14,10 @@ HomelandReedMaterial::~HomelandReedMaterial()
   return;
 }
 
+// ---- getClassName @ 0x00dbe3b4
 int HomelandReedMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"HomelandReedMaterial";
 }
 
 void HomelandReedMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

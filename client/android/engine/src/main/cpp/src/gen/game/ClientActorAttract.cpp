@@ -16,7 +16,7 @@ void ClientActorAttract::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ClientActorAttract::load(void const*, int)
+void ClientActorAttract::load(uintptr_t p1, int n2)
 {
 }
 

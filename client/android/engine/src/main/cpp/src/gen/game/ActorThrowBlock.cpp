@@ -28,7 +28,7 @@ void ActorThrowBlock::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ActorThrowBlock::load(void const*, int)
+void ActorThrowBlock::load(uintptr_t p1, int n2)
 {
 }
 

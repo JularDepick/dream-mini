@@ -20,9 +20,10 @@ BlockJarEx::~BlockJarEx()
   return;
 }
 
+// ---- getClassName @ 0x00dc2068
 int BlockJarEx::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockJarEx";
 }
 
 void BlockJarEx::onPlayRandEffect(World*, WCoord const&)

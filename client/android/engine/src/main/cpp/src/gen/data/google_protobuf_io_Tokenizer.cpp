@@ -6,10 +6,6 @@ google::protobuf::io::Tokenizer::Tokenizer()
 {
 }
 
-google::protobuf::io::Tokenizer::Tokenizer(google::protobuf::io::ZeroCopyInputStream*, google::protobuf::io::ErrorCollector*)
-{
-}
-
 google::protobuf::io::Tokenizer::~Tokenizer()
 {
 }

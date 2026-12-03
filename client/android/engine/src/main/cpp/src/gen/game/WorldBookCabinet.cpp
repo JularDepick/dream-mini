@@ -79,9 +79,20 @@ undefined4 WorldBookCabinet::getGridNum()
   return 6;
 }
 
+// ---- getBookNum @ 007226c4 ----
 int WorldBookCabinet::getBookNum()
 {
-  return (int)0;
+  int result = -(uint32_t)(*thAt<0x74, uint32_t>(this) == 0);
+  int count = result + 2;
+  if (*thAt<0xb0, uint32_t>(this) == 0) count = result + 1;
+  result = count + 1;
+  if (*thAt<0xec, uint32_t>(this) == 0) result = count;
+  count = result + 1;
+  if (*thAt<0x128, uint32_t>(this) == 0) count = result;
+  result = count + 1;
+  if (*thAt<0x164, uint32_t>(this) == 0) result = count;
+  if (*thAt<0x1a0, uint32_t>(this) != 0) result = result + 1;
+  return result;
 }
 
 static_assert(sizeof(WorldBookCabinet_layout32) == 440, "sizeof mismatch for WorldBookCabinet");

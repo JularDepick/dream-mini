@@ -7,10 +7,6 @@ MGraph::MGraph()
 {
 }
 
-MGraph::MGraph(int)
-{
-}
-
 MGraph::~MGraph()
 {
 }

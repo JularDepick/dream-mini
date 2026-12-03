@@ -6,6 +6,12 @@
 #include "gen/physics/physx_NpBatchQuery.h"
 
 #include <stddef.h>
+#include "gen/th_abi.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 
@@ -92,6 +98,7 @@ physx::PxBatchQueryDesc const* physx::NpBatchQuery::getDesc() const
   return reinterpret_cast<physx::PxBatchQueryDesc const*>(&mFilterShaderData);
 }
 
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
 void physx::NpBatchQuery::finalizeExecute()
 {
 }

@@ -3,6 +3,7 @@
 #include "gen/game/BlockLamp.h"
 #include "game/ClientPlayer.h"
 #include <new>
+#include "gen/physics/CollisionDetect.h"
 
 /* 原库常量池三处字面量: 0xfffffc91, 0xfffffc5a, 0xfffff9e2 (即 -879, -934, -1566). */
 static int32_t iRam00dc6230 = (int32_t)0xfffffc91u;
@@ -33,12 +34,13 @@ void BlockLamp::init(int arg1)
   return;
 }
 
+// ---- getClassName @ 0x00dc5b58
 int BlockLamp::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockLamp";
 }
 
-void BlockLamp::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockLamp::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
 }
 

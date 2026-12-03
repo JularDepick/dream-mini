@@ -7,10 +7,6 @@ ChunkGenAirIsland::ChunkGenAirIsland()
 {
 }
 
-ChunkGenAirIsland::ChunkGenAirIsland(World*, unsigned int, unsigned int, ChunkIndex, ChunkIndex)
-{
-}
-
 ChunkGenAirIsland::~ChunkGenAirIsland()
 {
 }

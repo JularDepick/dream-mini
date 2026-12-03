@@ -15,9 +15,10 @@ BTNodeCondition::~BTNodeCondition()
   BTNodeLogic::~BTNodeLogic();
 }
 
+// ---- GetType @ 0x00fbe914
 int BTNodeCondition::GetType() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BTNodeCondition";
 }
 
 // ---- OnStart @ 00fbe9b8

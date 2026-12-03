@@ -14,9 +14,10 @@ CoralMaterial::~CoralMaterial()
   return;
 }
 
+// ---- getClassName @ 0x00d9fabc
 int CoralMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"CoralMaterial";
 }
 
 // ---- getTickRandomly @ 00d9fac8

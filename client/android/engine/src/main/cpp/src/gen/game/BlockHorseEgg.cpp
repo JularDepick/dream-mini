@@ -14,9 +14,10 @@ BlockHorseEgg::~BlockHorseEgg()
   return;
 }
 
+// ---- getClassName @ 0x00dc082c
 int BlockHorseEgg::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockHorseEgg";
 }
 
 // ---- hasContainer @ 00dc0838

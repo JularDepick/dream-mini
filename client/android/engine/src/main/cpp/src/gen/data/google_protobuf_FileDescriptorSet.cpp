@@ -3,6 +3,9 @@
 #include "gen/data/google_protobuf_FileDescriptorSet.h"
 #include "gen/data/google_protobuf.h"
 
+// 原镜像 0x0212ad30 起的描述符表(前 0x80 段为消息, 其后为枚举), 转写侧持零初值副本.
+static unsigned char g_descriptorTable[0x100];
+
 // ---- FileDescriptorSet @ 0x0164db5c
 google::protobuf::FileDescriptorSet::FileDescriptorSet()
 {
@@ -146,9 +149,12 @@ int google::protobuf::FileDescriptorSet::default_instance()
   return (int)default_instance_;
 }
 
+// ---- descriptor @ 0x164dbfc (20 字节)
+// 原库: 先确保 descriptor.proto 的描述符表建好, 再取表内 +0x58 处的对象.
 undefined4 google::protobuf::FileDescriptorSet::descriptor()
 {
-  return (undefined4)0;
+  google::protobuf::protobuf_AddDesc_google_2fprotobuf_2fdescriptor_2eproto();
+  return *(undefined4 *)(void *)(g_descriptorTable + 0x58);
 }
 
 unsigned int google::protobuf::FileDescriptorSet::default_instance_ = 0;

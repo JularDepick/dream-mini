@@ -5,6 +5,9 @@
 #include "gen/game/ChunkViewer.h"
 #include "gen/game/GameEventQue.h"
 #include "gen/game/ActorLiving.h"
+#include "gen/game/NavigationPath.h"
+#include "gen/th_abi.h"
+#include "gen/game/ClientActor.h"
 
 ActorFlySnakeGod::ActorFlySnakeGod()
 {
@@ -25,7 +28,7 @@ void ActorFlySnakeGod::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ActorFlySnakeGod::load(void const*, int)
+void ActorFlySnakeGod::load(uintptr_t p1, int n2)
 {
 }
 
@@ -69,7 +72,7 @@ void ActorFlySnakeGod::addAtkNum(int arg1)
   return;
 }
 
-void ActorFlySnakeGod::atkActor(ClientActor*)
+void ActorFlySnakeGod::atkActor(ClientActor* param_2)
 {
 }
 
@@ -101,8 +104,13 @@ int * ActorFlySnakeGod::getAtkActor()
   return 0;
 }
 
-void ActorFlySnakeGod::getSkillCollideBox(CollideAABB&)
+// ---- getSkillCollideBox @ 0x00cf40a0
+void ActorFlySnakeGod::getSkillCollideBox(CollideAABB& a1)
 {
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0xA8, uint32_t>(this))) + 0x18))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0xA8, uint32_t>(this))));
+  *(uint32_t *)(uintptr_t)((uintptr_t)&(a1)) = (*(uint32_t *)(uintptr_t)((uintptr_t)&(a1)) - 0x64);
+  *(uint32_t *)((uintptr_t)((uintptr_t)&(a1)) + 0xC) = (*(uint32_t *)((uintptr_t)((uintptr_t)&(a1)) + 0xC) + 0xC8);
+  return;
 }
 
 void ActorFlySnakeGod::init(int)
@@ -148,7 +156,6 @@ void ActorFlySnakeGod::setSpawnPoint(WCoord const&)
 {
 }
 
-// ---- setStatus @ 00cf3e10
 void ActorFlySnakeGod::setStatus(FlySnakeGodStatus arg1)
 {
   if ((((int32_t)f0254_u32) != arg1))

@@ -14,7 +14,7 @@ public:
   ActorSkinNpc();
   // ---- virtual functions, in vtable slot order ----
   virtual void save(flatbuffers::FlatBufferBuilder&);  // vt[0]
-  virtual void load(void const*, int);  // vt[2]
+  virtual void load(uintptr_t p1, int p2);  // vt[2]
   virtual undefined4 needSaveInChunk();  // vt[5]
   virtual undefined4 preventActorSpawning();  // vt[21]
   virtual undefined4 canBeCollidedWith();  // vt[23] aligned-to-base:ClientActor

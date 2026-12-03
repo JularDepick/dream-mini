@@ -4,13 +4,21 @@
 #include "gen/game/WCoord.h"
 #include "gen/game/_rebuild32.h"
 #include <new>
+#include "gen/th_abi.h"
 
 LightningMgr::LightningMgr()
 {
 }
 
-LightningMgr::LightningMgr(World*)
+// ---- LightningMgr @ 0x00deb104 ----
+LightningMgr::LightningMgr(World *world)
 {
+  /* vptr 区(+0x0) 原库写回虚表地址, 按口径跳过; +0x4..+0x0c 是闪电列表的头三元组. */
+  *thAt<0x10, uint32_t>(this) = (uint32_t)(uintptr_t)world;
+  *thAt<0x4, uint32_t>(this) = 0;
+  *thAt<0x8, uint32_t>(this) = 0;
+  *thAt<0xc, uint32_t>(this) = 0;
+  return;
 }
 
 // ---- ~LightningMgr @ 0x00deb0d0 ----

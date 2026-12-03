@@ -7,10 +7,6 @@ MechaSectionMesh::MechaSectionMesh()
 {
 }
 
-MechaSectionMesh::MechaSectionMesh(bool)
-{
-}
-
 MechaSectionMesh::~MechaSectionMesh()
 {
 }

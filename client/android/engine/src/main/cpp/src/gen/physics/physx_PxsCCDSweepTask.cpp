@@ -11,13 +11,15 @@ physx::PxsCCDSweepTask::~PxsCCDSweepTask()
 {
 }
 
+// ---- run @ 012f0f00 ----
 void physx::PxsCCDSweepTask::run()
 {
+  return;
 }
 
-int physx::PxsCCDSweepTask::getName()
+const char* physx::PxsCCDSweepTask::getName() const
 {
-  return (int)0;
+  return "PxsContext.CCDSweep";
 }
 
 void physx::PxsCCDSweepTask::addReference()

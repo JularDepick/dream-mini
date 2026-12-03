@@ -7,10 +7,6 @@ SpringFestivalActivityMgr::SpringFestivalActivityMgr()
 {
 }
 
-SpringFestivalActivityMgr::SpringFestivalActivityMgr(Ogre::ScriptVM*)
-{
-}
-
 SpringFestivalActivityMgr::~SpringFestivalActivityMgr()
 {
 }
@@ -34,9 +30,10 @@ int SpringFestivalActivityMgr::getSFActivityInfoListData(int)
   return (int)0;
 }
 
+// ---- getSFActivityInfoListNum @ 00fa4ac0 ----
 int SpringFestivalActivityMgr::getSFActivityInfoListNum()
 {
-  return (int)0;
+  return (int)((*thAt<0x18, uint32_t>(this) - *thAt<0x14, uint32_t>(this)) >> 4);
 }
 
 // ---- getSFActivityState @ 00fa4aec

@@ -6,8 +6,10 @@ EcosysUnitMinerable::EcosysUnitMinerable()
 {
 }
 
+// ---- ~EcosysUnitMinerable @ 0x00e0f8c0 ----
 EcosysUnitMinerable::~EcosysUnitMinerable()
 {
+  return;
 }
 
 int EcosysUnitMinerable::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

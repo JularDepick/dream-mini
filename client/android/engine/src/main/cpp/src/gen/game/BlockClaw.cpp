@@ -22,14 +22,16 @@ void BlockClaw::init(int)
 {
 }
 
+// ---- getClassName @ 0x00d9ce1c
 int BlockClaw::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockClaw";
 }
 
+// ---- getGeomName @ 0x00d9ce28
 int BlockClaw::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"absorb_claws";
 }
 
 void BlockClaw::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
@@ -120,8 +122,11 @@ void BlockClaw::onTriggerVehicleWorld(VehicleWorld*, WCoord const&, DirectionTyp
 {
 }
 
-void BlockClaw::onTriggerWorld(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
+// ---- onTriggerWorld @ 0x00d9d120
+void BlockClaw::onTriggerWorld(World* a1, WCoord const& a2, DirectionType a3, ClientPlayer* a4, Ogre::Vector3 const& a5)
 {
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + 0x8))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
+  return;
 }
 
 static_assert(sizeof(BlockClaw_layout32) == 172, "sizeof mismatch for BlockClaw");

@@ -76,16 +76,6 @@ ShaderContextPool::ShaderContextPool()
   mContextCount = 0;
 }
 
-// ---- ShaderContextPool @ 0x00e80a48
-ShaderContextPool::ShaderContextPool(unsigned int)
-{
-
-  mContextBegin = 0;
-  mContextEnd = 0;
-  mContextCap = 0;
-  mContextCount = 0;
-}
-
 ShaderContextPool::~ShaderContextPool()
 {
 }
@@ -144,9 +134,10 @@ void ShaderContextPool::endQueue()
 }
 
 // ---- getQueueSize @ 0x00e808a4
+// ---- getQueueSize @ 0x00e808a4 ----
 int ShaderContextPool::getQueueSize()
 {
-  return 0;
+  return ((uint32_t)(((int32_t)((*(uint32_t *)((uintptr_t)this + 0x818) - *(uint32_t *)((uintptr_t)this + 0x814))) >> 2)) >> 0x20);
 }
 
 // ---- 非原库方法: 上下文向量(侧表口径), create 为假时只查不建.
@@ -288,3 +279,7 @@ static_assert(offsetof(Ogre::Ogre_ShaderContextPool_layout32, f08c0_u32) == 2240
 static_assert(offsetof(Ogre::Ogre_ShaderContextPool_layout32, f08d0_ptr) == 2256, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_ShaderContextPool_layout32, f08e0_u32) == 2272, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_ShaderContextPool_layout32, f08f0_u32) == 2288, "offset mismatch");
+
+Ogre::ShaderContextPool::ShaderContextPool(unsigned int)
+{
+}

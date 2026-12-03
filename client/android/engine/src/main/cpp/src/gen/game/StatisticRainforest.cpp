@@ -28,9 +28,10 @@ bool StatisticRainforest::hasRainForestBiome(Chunk*)
   return (bool)0;
 }
 
-bool StatisticRainforest::isNeedReportMonsterId(int)
+bool StatisticRainforest::isNeedReportMonsterId(int monsterId)
 {
-  return (bool)0;
+  // 原库常量池 iRam00a36d60 无 +imm, 直读为纯字面量 0xfffff0e2.
+  return ((uint32_t)(monsterId + 0xfffff0e2u) & 0xfffffffdU) == 0;
 }
 
 void StatisticRainforest::load(WorldMapData*)

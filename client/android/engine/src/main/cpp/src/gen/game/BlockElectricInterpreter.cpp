@@ -13,9 +13,10 @@ BlockElectricInterpreter::~BlockElectricInterpreter()
   // 原库尾调用 BlockElectricUnit::~BlockElectricUnit(); 由 C++ 析构链自动执行, 不再显式重复调用.
 }
 
+// ---- getClassName @ 0x00da6bfc
 int BlockElectricInterpreter::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockElectricInterpreter";
 }
 
 void BlockElectricInterpreter::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

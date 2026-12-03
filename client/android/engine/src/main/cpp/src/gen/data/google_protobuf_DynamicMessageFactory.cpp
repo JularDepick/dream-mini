@@ -6,10 +6,6 @@ google::protobuf::DynamicMessageFactory::DynamicMessageFactory()
 {
 }
 
-google::protobuf::DynamicMessageFactory::DynamicMessageFactory(_cg_ns_google_protobuf_DescriptorPool*)
-{
-}
-
 google::protobuf::DynamicMessageFactory::~DynamicMessageFactory()
 {
 }

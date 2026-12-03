@@ -14,9 +14,10 @@ BlockArborSpecialLeaf::~BlockArborSpecialLeaf()
   // 原库仅写虚表指针 (this+0x0), 位于 vptr 区, 跳过.
 }
 
+// ---- getClassName @ 0x00d91bb0
 int BlockArborSpecialLeaf::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockArborSpecialLeaf";
 }
 
 // ---- blockTick @ 0x00d92508 ----

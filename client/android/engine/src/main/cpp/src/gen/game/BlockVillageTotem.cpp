@@ -2,6 +2,7 @@
 // class: BlockVillageTotem
 #include "gen/game/BlockVillageTotem.h"
 #include "gen/game/BaseSection.h"
+#include "gen/physics/CollisionDetect.h"
 
 // ---- BlockVillageTotem @ 006f1864 ----
 BlockVillageTotem::BlockVillageTotem()
@@ -26,14 +27,16 @@ void BlockVillageTotem::init(int arg1)
   return;
 }
 
+// ---- getClassName @ 0x006f16ec
 int BlockVillageTotem::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockVillageTotem";
 }
 
+// ---- getGeomName @ 0x006f1700
 int BlockVillageTotem::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"villagetotem";
 }
 
 // ---- createBlockMesh @ 006f21b4 ----
@@ -49,7 +52,7 @@ void BlockVillageTotem::createBlockMesh(BaseSection *section, WCoord const &pos,
   return;
 }
 
-void BlockVillageTotem::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockVillageTotem::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
 }
 

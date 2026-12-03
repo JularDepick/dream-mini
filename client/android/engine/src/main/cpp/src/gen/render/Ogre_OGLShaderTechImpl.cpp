@@ -3,6 +3,7 @@
 #include "gen/render/Ogre_OGLShaderTechImpl.h"
 #include "gen/render/Ogre_OGLShaderProgram.h"
 #include "gen/render/render_ptr_slot.h"
+#include "gen/th_abi.h"
 
 // ---- OGLShaderTechImpl @ 0x00f88850
 // 原库调基类 ShaderTechImpl 构造后重写 vptr; 宿主侧基类构造自动完成, vptr 由语言负责.
@@ -68,21 +69,30 @@ void Ogre::OGLShaderTechImpl::setConstant(Ogre::ShaderParamUsage, void const*, O
 
 // ---- setTexture#0 @ 00f88530
 void Ogre::OGLShaderTechImpl::setTexture(char const*, Ogre::HardwarePixelBuffer*, int)
-
 {
   // 原库空实现.
 }
 
-// ---- setTexture#1 @ 00f88530
+// ---- setTexture#1 @ 00f88534 ----
 void Ogre::OGLShaderTechImpl::setTexture(Ogre::ShaderParamUsage, Ogre::HardwarePixelBuffer*, int)
-
 {
-  // 原库空实现.
 }
 
+// ---- initProgram @ 0x00f88578 ----
+// 原库 new(0xb0) 出 OGLShaderProgram, 用 +0x98/+0x9c 的两个已编译着色器与 +0x08 的材质模板初始化,
+// 再把对象指针存进 +0xe4 槽 (析构 release 的同一槽).
 void Ogre::OGLShaderTechImpl::initProgram()
-
 {
+  const unsigned int vertexShader = *thAt<0x0098, unsigned int>(this);
+  const unsigned int fragmentShader = *thAt<0x009c, unsigned int>(this);
+  const unsigned int materialTemplate = *thAt<0x0008, unsigned int>(this);
+
+  Ogre::OGLShaderProgram* program = new Ogre::OGLShaderProgram();
+  this->mProgramSlot = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(program));
+  program->init(
+      reinterpret_cast<Ogre::OGLCompiledShader*>(static_cast<uintptr_t>(vertexShader)),
+      reinterpret_cast<Ogre::OGLCompiledShader*>(static_cast<uintptr_t>(fragmentShader)),
+      reinterpret_cast<_cg_ns_Ogre_MaterialTemplate*>(static_cast<uintptr_t>(materialTemplate)));
 }
 
 // ---- begin @ 00f88520

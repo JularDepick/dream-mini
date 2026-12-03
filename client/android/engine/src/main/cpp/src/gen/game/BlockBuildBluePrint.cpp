@@ -24,9 +24,10 @@ void BlockBuildBluePrint::init(int arg1)
   return;
 }
 
+// ---- getClassName @ 0x00d97f0c
 int BlockBuildBluePrint::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockBuildBluePrint";
 }
 
 // ---- createBlockMesh @ 0x00d9862c ----

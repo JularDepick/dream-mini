@@ -11,13 +11,15 @@ physx::Dy::KinematicCopyTGSTask::~KinematicCopyTGSTask()
 {
 }
 
+// ---- run @ 0134176c ----
 void physx::Dy::KinematicCopyTGSTask::run()
 {
+  return;
 }
 
-int physx::Dy::KinematicCopyTGSTask::getName()
+const char* physx::Dy::KinematicCopyTGSTask::getName() const
 {
-  return (int)0;
+  return "KinematicCopyTask";
 }
 
 void physx::Dy::KinematicCopyTGSTask::addReference()

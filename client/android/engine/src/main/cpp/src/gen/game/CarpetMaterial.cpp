@@ -14,9 +14,10 @@ CarpetMaterial::~CarpetMaterial()
   return;
 }
 
+// ---- getClassName @ 0x00d99fc8
 int CarpetMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"CarpetMaterial";
 }
 
 // ---- isOpaqueCube @ 00d99fec

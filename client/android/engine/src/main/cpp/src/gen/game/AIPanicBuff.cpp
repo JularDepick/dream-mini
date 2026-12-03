@@ -2,16 +2,13 @@
 // class: AIPanicBuff
 #include "gen/game/AIPanicBuff.h"
 #include "gen/game/NavigationPath.h"
+#include "gen/th_abi.h"
 // ---- 转写支撑层: 未解析的跨类调用退化为变参桩 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static inline uintptr_t stub_LivingAttrib_hasBuff(uintptr_t a, uintptr_t b, uintptr_t c, uintptr_t d, uintptr_t e)
 { (void)a; (void)b; (void)c; (void)d; (void)e; return 0; }
 
 AIPanicBuff::AIPanicBuff()
-{
-}
-
-AIPanicBuff::AIPanicBuff(ClientMob*, float, int)
 {
 }
 
@@ -40,12 +37,19 @@ int AIPanicBuff::continueRun()
   return (int)bVar1;
 }
 
+// ---- start @ 0x006b5bbc ----
 void AIPanicBuff::start()
 {
+  reinterpret_cast<NavigationPath *>((uintptr_t)*thAtU<0xBC, uint32_t>(*thAt<0x8, int32_t>(this)))->tryMoveTo(*thAt<0xC, uint32_t>(this), *thAt<0x10, uint32_t>(this), *thAt<0x14, uint32_t>(this), *thAt<0x18, uint32_t>(this), 0xffffffff, 0xffffffff, 0x0);
+  *thAtU<0x247, uint8_t>(*thAt<0x8, int32_t>(this)) = 0x1;
+  return;
 }
 
+// ---- reset @ 0x006b5b64 ----
 void AIPanicBuff::reset()
 {
+  *thAtU<0x247, uint8_t>(*thAt<0x8, int32_t>(this)) = 0x0;
+  return;
 }
 
 // ---- getMotionType @ 006b5b60

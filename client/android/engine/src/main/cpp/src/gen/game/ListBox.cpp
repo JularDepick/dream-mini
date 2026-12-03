@@ -25,9 +25,10 @@ int * ListBox::CreateClone()
   return (int *)clone;
 }
 
+// ---- GetTypeName @ 0x00f278a0
 int ListBox::GetTypeName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"ListBox";
 }
 
 int ListBox::Save(tinyxml2::XMLElement*, bool)

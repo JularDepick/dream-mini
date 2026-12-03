@@ -16,9 +16,10 @@ HearthBlockMaterial::~HearthBlockMaterial()
   return;
 }
 
+// ---- getClassName @ 0x00dbb790
 int HearthBlockMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"HearthBlockMaterial";
 }
 
 // ---- getGeomName @ 00dbb79c
@@ -27,8 +28,11 @@ int HearthBlockMaterial::getGeomName()
   return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0xc)) + 0xb4));
 }
 
-void HearthBlockMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+// ---- createBlockMesh @ 0x00dbb898
+void HearthBlockMaterial::createBlockMesh(BaseSection* a1, WCoord const& a2, SectionMesh* a3)
 {
+  ModelBlockMaterial::createBlockMesh(a1, a2, a3);
+  return;
 }
 
 // ---- onBlockPlacedBy @ 0x00dbb7e0 ----

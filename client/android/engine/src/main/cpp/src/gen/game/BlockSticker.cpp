@@ -17,9 +17,10 @@ BlockSticker::~BlockSticker()
   return;
 }
 
+// ---- getClassName @ 0x006eabc0
 int BlockSticker::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockSticker";
 }
 
 undefined4 BlockSticker::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
@@ -27,7 +28,7 @@ undefined4 BlockSticker::getPlaceBlockData(World*, WCoord const&, DirectionType,
   return (undefined4)0;
 }
 
-void BlockSticker::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+void BlockSticker::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlayer* a3)
 {
 }
 

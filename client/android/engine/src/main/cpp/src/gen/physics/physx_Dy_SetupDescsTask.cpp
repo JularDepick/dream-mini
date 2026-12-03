@@ -11,13 +11,15 @@ physx::Dy::SetupDescsTask::~SetupDescsTask()
 {
 }
 
+// ---- run @ 01341760 ----
 void physx::Dy::SetupDescsTask::run()
 {
+  return;
 }
 
-int physx::Dy::SetupDescsTask::getName()
+const char* physx::Dy::SetupDescsTask::getName() const
 {
-  return (int)0;
+  return "SetupDescsTask";
 }
 
 void physx::Dy::SetupDescsTask::addReference()

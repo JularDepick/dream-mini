@@ -14,9 +14,10 @@ BlockPollution::~BlockPollution()
   return;
 }
 
+// ---- getClassName @ 0x006d2dcc
 int BlockPollution::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockPollution";
 }
 
 void BlockPollution::onBlockAdded(World*, WCoord const&)

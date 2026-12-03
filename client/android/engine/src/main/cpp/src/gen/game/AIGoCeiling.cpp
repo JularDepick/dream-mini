@@ -8,10 +8,6 @@ AIGoCeiling::AIGoCeiling()
 {
 }
 
-AIGoCeiling::AIGoCeiling(ClientMob*, int)
-{
-}
-
 // ---- ~AIGoCeiling @ 006afddc
 AIGoCeiling::~AIGoCeiling()
 {

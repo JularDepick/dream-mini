@@ -8,10 +8,6 @@ TrainCarLocoMotion::TrainCarLocoMotion()
 {
 }
 
-TrainCarLocoMotion::TrainCarLocoMotion(ClientActor*)
-{
-}
-
 // ---- ~TrainCarLocoMotion @ 00d1b470 ----
 TrainCarLocoMotion::~TrainCarLocoMotion()
 {

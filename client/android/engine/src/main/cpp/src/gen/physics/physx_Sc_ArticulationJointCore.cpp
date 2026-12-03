@@ -12,8 +12,10 @@ physx::Sc::ArticulationJointCore::ArticulationJointCore(physx::PxTransform const
 }
 
 // ---- ~ArticulationJointCore @ 0x01285e1c
+// ---- ~ArticulationJointCore @ 01285e1c ----
 physx::Sc::ArticulationJointCore::~ArticulationJointCore()
 {
+  return;
 }
 
 // ---- setTargetVelocity @ 0x01285e48

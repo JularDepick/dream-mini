@@ -22,10 +22,6 @@ void jsonxx::Object::basic_string(_cg_tmpl_std_basic_string_char_std_char_traits
 {
 }
 
-void jsonxx::Object::basic_string(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_jsonxx_identity_std_basic_string_char_std_char_traits_char_std_allocator_char_type_const)
-{
-}
-
 // ---- empty @ 0x01639e74 (6 字节)
 bool jsonxx::Object::empty()
 {
@@ -33,15 +29,6 @@ bool jsonxx::Object::empty()
 }
 
 void jsonxx::Object::get(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
-{
-}
-
-int * jsonxx::Object::get(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_jsonxx_identity_bool_type_const)
-{
-  return 0;
-}
-
-void jsonxx::Object::get(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_jsonxx_identity_long_double_type_const)
 {
 }
 
@@ -67,16 +54,6 @@ undefined4 * jsonxx::Object::kv_map()
 
 void jsonxx::Object::parse(_cg_tmpl_std_basic_istream_char_std_char_traits_char)
 {
-}
-
-int jsonxx::Object::parse(_cg_tmpl_std_basic_istream_char_std_char_traits_char, jsonxx::Object&)
-{
-  return (int)0;
-}
-
-undefined4 jsonxx::Object::parse(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
-{
-  return (undefined4)0;
 }
 
 void jsonxx::Object::reset()

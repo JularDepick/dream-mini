@@ -6,10 +6,6 @@ EffectManager::EffectManager()
 {
 }
 
-EffectManager::EffectManager(World*)
-{
-}
-
 EffectManager::~EffectManager()
 {
 }
@@ -70,8 +66,21 @@ void EffectManager::playMusicGrid(WCoord const&, char const*, float, bool, int)
 {
 }
 
-void EffectManager::playParticleEffect(char const*, WCoord const&, int, float, float, bool, int, int, Ogre::ColorQuad, char*)
+// ---- playParticleEffect @ 0x009a37dc ----
+void EffectManager::playParticleEffect(char const* param_2, WCoord const& param_3, int param_4, float param_5, float param_6, bool param_7, int param_8, int param_9, Ogre::ColorQuad param_10, char* param_11)
 {
+  uintptr_t p1 = (uintptr_t)param_2;
+  uintptr_t p2 = (uintptr_t)&param_3;
+  auto p3 = (int32_t)param_4;
+  auto p4 = (float)param_5;
+  auto p5 = (float)param_6;
+  auto p6 = (bool)param_7;
+  auto p7 = (int32_t)param_8;
+  auto p8 = (int32_t)param_9;
+  auto p9 = param_10;
+  uintptr_t p10 = (uintptr_t)param_11;
+  this->playParticleEffectCommon(0x1, reinterpret_cast<char const *>((uintptr_t)p1), *reinterpret_cast<WCoord const *>((uintptr_t)p2), p3, p4, p5, p6, p7, p8, p9, reinterpret_cast<char *>((uintptr_t)p10));
+  return;
 }
 
 void EffectManager::playParticleEffectCommon(int, char const*, WCoord const&, int, float, float, bool, int, int, Ogre::ColorQuad, char*)

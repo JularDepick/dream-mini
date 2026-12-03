@@ -2,6 +2,8 @@
 // class: Mission
 #include "gen/game/Mission.h"
 #include "gen/game/WCoord.h"
+#include "gen/th_abi.h"
+#include "gen/game/ISearch.h"
 
 Mission::Mission()
 {
@@ -11,8 +13,17 @@ Mission::~Mission()
 {
 }
 
+// ---- createASEnvironmentOptions @ 0x00990458 ----
 void Mission::createASEnvironmentOptions()
 {
+  *(uint32_t *)((uintptr_t)this + 0x30) = 2;
+  *(uint32_t *)((uintptr_t)this + 0x48) = 0;
+  *(uint8_t *)((uintptr_t)this + 0x34) = 1;
+  *(uint32_t *)((uintptr_t)this + 0x38) = 0;
+  *(uint32_t *)((uintptr_t)this + 0x3C) = 0x3FF00000;
+  *(uint32_t *)((uintptr_t)this + 0x40) = 0x66666666;
+  *(uint32_t *)((uintptr_t)this + 0x44) = 0x3FF66666;
+  *(uint8_t *)((uintptr_t)this + 0x4C) = 0;
 }
 
 void Mission::createSearch()
@@ -31,6 +42,7 @@ int * Mission::getPath()
 void Mission::startSearch()
 {
 }
+
 
 static_assert(sizeof(Mission_layout32) == 120, "sizeof mismatch for Mission");
 static_assert(offsetof(Mission_layout32, f0000_u32) == 0, "offset mismatch");

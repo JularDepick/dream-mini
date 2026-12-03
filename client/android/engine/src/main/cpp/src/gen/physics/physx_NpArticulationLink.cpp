@@ -6,6 +6,7 @@
 
 #include <stddef.h>
 #include <string.h>
+#include "gen/th_abi.h"
 
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 
@@ -71,8 +72,12 @@ undefined4 physx::NpArticulationLink::NpActorTemplate_vt9()
   return (undefined4)0;
 }
 
-void physx::NpArticulationLink::NpRigidActorTemplate(float)
+// ---- NpRigidActorTemplate @ 012c80bc ----
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void physx::NpArticulationLink::NpRigidActorTemplate(float p1)
 {
+  *thAt<0xc, uint32_t>(this) = p1;
+  return;
 }
 
 void physx::NpArticulationLink::NpRigidActorTemplate(physx::PxActorFlag::Enum, bool)

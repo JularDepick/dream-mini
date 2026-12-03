@@ -6,10 +6,6 @@ MpActorTrackerEntry::MpActorTrackerEntry()
 {
 }
 
-MpActorTrackerEntry::MpActorTrackerEntry(ClientActor*, int, int)
-{
-}
-
 MpActorTrackerEntry::~MpActorTrackerEntry()
 {
 }

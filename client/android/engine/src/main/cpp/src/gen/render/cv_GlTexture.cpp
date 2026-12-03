@@ -6,15 +6,7 @@ cv::GlTexture::GlTexture()
 {
 }
 
-cv::GlTexture::GlTexture(_cg_tmpl_cv_Size_int, int)
-{
-}
-
 cv::GlTexture::GlTexture(cv::_InputArray const&, bool)
-{
-}
-
-cv::GlTexture::GlTexture(int, int, int)
 {
 }
 
@@ -33,7 +25,6 @@ void cv::GlTexture::create(int, int, int)
 // ---- release @ 0x016c9384
 void cv::GlTexture::release()
 {
-
 }
 
 void cv::GlTexture::unbind()

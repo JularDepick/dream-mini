@@ -12,10 +12,6 @@ AIHatch::AIHatch()
 {
 }
 
-AIHatch::AIHatch(ClientMob*, int, int)
-{
-}
-
 // ---- ~AIHatch @ 006b002c
 AIHatch::~AIHatch()
 {
@@ -29,8 +25,23 @@ undefined4 AIHatch::willRun()
   return (undefined4)0;
 }
 
+// ---- continueRun @ 0x006b0264
 int AIHatch::continueRun()
 {
+  if (-1 < (int32_t)f000c_u32) {
+    uint32_t sec = *(uint32_t *)((uintptr_t)f0008_u32 + 0x90);
+    uintptr_t vt = *(uintptr_t *)(*(uintptr_t *)(uintptr_t)sec + 0x34);
+    uint16_t *puVar2 = ((uint16_t *(*)(void *, void *))vt)((void *)(uintptr_t)sec, (void *)&f0018_u32);
+    if ((*puVar2 & 0xfff) == (uint16_t)f0010_u32) {
+      if (f000c_u32 != 0) {
+        return 1;
+      }
+      if ((int16_t)*puVar2 >= 0) {
+        return 1;
+      }
+    }
+  }
+  return 0;
 }
 
 // ---- start @ 0x006b00dc ----

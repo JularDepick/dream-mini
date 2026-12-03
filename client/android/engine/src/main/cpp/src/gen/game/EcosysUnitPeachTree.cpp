@@ -6,8 +6,10 @@ EcosysUnitPeachTree::EcosysUnitPeachTree()
 {
 }
 
+// ---- ~EcosysUnitPeachTree @ 0x0098a724 ----
 EcosysUnitPeachTree::~EcosysUnitPeachTree()
 {
+  return;
 }
 
 int EcosysUnitPeachTree::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

@@ -6,12 +6,10 @@ EcosysUnitThicket::EcosysUnitThicket()
 {
 }
 
-EcosysUnitThicket::EcosysUnitThicket(int, int)
-{
-}
-
+// ---- ~EcosysUnitThicket @ 0x0098cf0c ----
 EcosysUnitThicket::~EcosysUnitThicket()
 {
+  return;
 }
 
 int EcosysUnitThicket::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

@@ -23,9 +23,10 @@ BTNTaskDoorInteract::~BTNTaskDoorInteract()
   BTNodeTask::~BTNodeTask();
 }
 
+// ---- GetType @ 0x00fc3688
 int BTNTaskDoorInteract::GetType() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BTNTaskDoorInteract";
 }
 
 // ---- OnStart @ 00fc3944

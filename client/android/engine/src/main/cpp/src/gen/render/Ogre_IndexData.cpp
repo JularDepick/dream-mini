@@ -4,12 +4,17 @@
 #include "gen/render/Ogre_RuntimeClass.h"
 #include "gen/render/render_ptr_slot.h"
 
+// ---- IndexData @ 0x00e82c44 ----
+// 原库 (36 字节体): 引用计数 1, +0xc 标志字节 1, +0x08 资源名 0 (FixedString 默认即 0),
+// +0x10 收集槽 0, +0x1c/+0x20/+0x24 三个槽清零. +0x14/+0x18 原库不写.
 Ogre::IndexData::IndexData()
 {
-}
-
-Ogre::IndexData::IndexData(unsigned int)
-{
+  this->mRefCount = 1;
+  this->mFlag0c = 1;
+  this->mCollectionArg = 0;
+  this->f001c_u32 = 0;
+  this->f0020_u32 = 0;
+  this->f0024_ptr = 0;
 }
 
 Ogre::IndexData::IndexData(Ogre::IndexData const&)

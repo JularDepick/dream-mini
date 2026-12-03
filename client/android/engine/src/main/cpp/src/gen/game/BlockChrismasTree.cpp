@@ -14,9 +14,10 @@ BlockChrismasTree::~BlockChrismasTree()
   return;
 }
 
+// ---- getClassName @ 0x00d9cd38
 int BlockChrismasTree::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockChrismasTree";
 }
 
 void BlockChrismasTree::onPlayRandEffect(World*, WCoord const&)

@@ -6,8 +6,10 @@ EcosysUnitLotus::EcosysUnitLotus()
 {
 }
 
+// ---- ~EcosysUnitLotus @ 0x00e0f560 ----
 EcosysUnitLotus::~EcosysUnitLotus()
 {
+  return;
 }
 
 int EcosysUnitLotus::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

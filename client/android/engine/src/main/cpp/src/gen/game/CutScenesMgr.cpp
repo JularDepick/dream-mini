@@ -38,8 +38,10 @@ void CutScenesMgr::moveActor(ClientActor*, int, int, int, float)
 {
 }
 
-void CutScenesMgr::playCutScene(int)
+// ---- playCutScene @ 0x00a6b3f8 ----
+void CutScenesMgr::playCutScene(int a1)
 {
+  *(uint32_t *)((uintptr_t)this + 0x0) = a1;
 }
 
 // ---- reset @ 00a6b4b8
@@ -71,7 +73,7 @@ int CutScenesMgr::spawnNoAIMob(int, int, int, int, float)
   return;
 }
 
-void CutScenesMgr::stopTimer(int)
+void CutScenesMgr::stopTimer(int a1)
 {
 }
 

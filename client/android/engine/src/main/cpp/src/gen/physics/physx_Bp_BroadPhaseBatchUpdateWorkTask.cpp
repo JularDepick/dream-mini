@@ -10,13 +10,15 @@ physx::Bp::BroadPhaseBatchUpdateWorkTask::~BroadPhaseBatchUpdateWorkTask()
 {
 }
 
+// ---- run @ 0131a908 ----
 void physx::Bp::BroadPhaseBatchUpdateWorkTask::run()
 {
+  return;
 }
 
-int physx::Bp::BroadPhaseBatchUpdateWorkTask::getName()
+const char* physx::Bp::BroadPhaseBatchUpdateWorkTask::getName() const
 {
-  return (int)0;
+  return "BpBroadphaseSap.batchUpdate";
 }
 
 void physx::Bp::BroadPhaseBatchUpdateWorkTask::addReference()

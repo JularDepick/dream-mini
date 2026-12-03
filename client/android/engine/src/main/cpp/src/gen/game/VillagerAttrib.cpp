@@ -8,10 +8,6 @@ VillagerAttrib::VillagerAttrib()
 {
 }
 
-VillagerAttrib::VillagerAttrib(ClientActor*)
-{
-}
-
 // ---- ~VillagerAttrib @ 00cc3ae4 ----
 VillagerAttrib::~VillagerAttrib()
 {
@@ -46,8 +42,39 @@ uint VillagerAttrib::isDead()
   return (uint32_t)((uint32_t)v | ((uint32_t)v - 1U)) >> 0x1f;
 }
 
-void VillagerAttrib::addExtremisVal(short)
+// ---- addExtremisVal @ 0x00cc2bb8 ----
+void VillagerAttrib::addExtremisVal(short arg1)
 {
+  int16_t sVar1;
+  int16_t sVar2;
+  int16_t sVar3;
+  int32_t iVar4;
+  int32_t iVar5;
+
+  sVar2 = *thAt<0xbc, int16_t>(this);
+  iVar4 = getExtremisStage();
+  arg1 = *thAt<0xbc, int16_t>(this) + arg1;
+  if (arg1 < 0) {
+    arg1 = 0;
+    (*thAt<0xbc, uint16_t>(this)) = 0;
+  }
+  else {
+    (*thAt<0xbc, int16_t>(this)) = arg1;
+  }
+  sVar1 = *thAt<0xb6, int16_t>(this);
+  if (sVar1 < arg1) {
+    (*thAt<0xbc, int16_t>(this)) = sVar1;
+  }
+  if (sVar2 != -1) {
+    sVar3 = *thAt<0xbc, int16_t>(this);
+    if ((sVar2 < sVar1) && (sVar1 <= sVar3)) {
+      onChangeExtremisState(false, 0);
+    }
+    else if ((0 < sVar3) && ((sVar3 < sVar1) && ((iVar5 = getExtremisStage(), iVar4 != iVar5)))) {
+      onChangeExtremisState(true, iVar4);
+    }
+  }
+  return;
 }
 
 // ---- addHugger @ 00cc2a60
@@ -66,8 +93,37 @@ void VillagerAttrib::onChangeExtremisState(bool, int)
 {
 }
 
-void VillagerAttrib::setExtremisVal(short)
+// ---- setExtremisVal @ 0x00cc2c40 ----
+void VillagerAttrib::setExtremisVal(short arg1)
 {
+  int16_t sVar1;
+  int32_t iVar2;
+  int32_t iVar3;
+  int32_t iVar4;
+
+  sVar1 = *thAt<0xbc, int16_t>(this);
+  iVar2 = getExtremisStage();
+  if (arg1 < 0) {
+    arg1 = 0;
+    (*thAt<0xbc, uint16_t>(this)) = 0;
+  }
+  else {
+    (*thAt<0xbc, int16_t>(this)) = arg1;
+  }
+  iVar4 = (int32_t)*thAt<0xb6, int16_t>(this);
+  if (iVar4 < arg1) {
+    (*thAt<0xbc, int16_t>(this)) = *thAt<0xb6, int16_t>(this);
+  }
+  if (sVar1 != -1) {
+    iVar3 = (int32_t)*thAt<0xbc, int16_t>(this);
+    if ((sVar1 < iVar4) && (iVar4 <= iVar3)) {
+      onChangeExtremisState(false, 0);
+    }
+    else if ((0 < iVar3) && ((iVar3 < iVar4) && ((iVar4 = getExtremisStage(), iVar2 != iVar4)))) {
+      onChangeExtremisState(true, iVar2);
+    }
+  }
+  return;
 }
 
 // ---- setHugger @ 00cc2a6c

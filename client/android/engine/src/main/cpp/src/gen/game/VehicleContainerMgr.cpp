@@ -6,10 +6,6 @@ VehicleContainerMgr::VehicleContainerMgr()
 {
 }
 
-VehicleContainerMgr::VehicleContainerMgr(VehicleWorld*)
-{
-}
-
 VehicleContainerMgr::~VehicleContainerMgr()
 {
 }

@@ -80,6 +80,13 @@ static int32_t iRam00f1d35c = 0;
 static int32_t iRam00f1d394 = 0;
 static int32_t iRam00f1d3a8 = 0;
 static int32_t iRam00f1d4d0 = 0;
+static int32_t iRam00f1d3c4 = 0;
+static int32_t iRam00f1d37c = 0;
+static int32_t iRam00c9cbda = 0;
+static int32_t iRam00c9cb9e = 0;
+static int32_t iRam00c9cc6e = 0;
+static int32_t iRam00c995dc = 0;
+static int32_t iRam00c9928a = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_stub_FrameManager_setScreenParam(...) { return 0; }
 static inline intptr_t stub_stub_JavaMethodInvokerFactory_release(...) { return 0; }
@@ -267,13 +274,15 @@ void GameUI::ForceUpdateUIEditFramePos()
 // ---- GetEditMode @ 00f1d3ac
 uint GameUI::GetEditMode()
 {
-  return (uint)0;
+  uintptr_t const obj = *(uint32_t *)(uintptr_t)*(uint32_t *)(iRam00f1d3c4 + 0xf1d3b4);
+
+  return (uint)(*(int32_t *)(obj + 0x174) > 0);
 }
 
 // ---- GetFrameManagerPtr @ 00f1d370
 undefined4 GameUI::GetFrameManagerPtr()
 {
-  return (undefined4)0;
+  return (undefined4)*(uint32_t *)(uintptr_t)*(uint32_t *)(iRam00f1d37c + 0xf1d376);
 }
 
 // ---- HideAllRootFrame @ 00f1d2e8
@@ -414,18 +423,24 @@ void GameUI::SetEditingFrame(char const* p1)
 }
 
 // ---- SetGameStringFunc @ 00f1d320
-void GameUI::SetGameStringFunc(void *)
+void GameUI::SetGameStringFunc(void *p1)
 {
+  *(uint32_t *)(uintptr_t)*(uint32_t *)(iRam00c9cbda + 0xf1d326) = (uint32_t)(uintptr_t)p1;
+  return;
 }
 
 // ---- SetXMLReload @ 00f1d360
-void GameUI::SetXMLReload(bool)
+void GameUI::SetXMLReload(bool p1)
 {
+  *(uint8_t *)(uintptr_t)*(uint32_t *)(iRam00c9cb9e + 0xf1d366) = (uint8_t)p1;
+  return;
 }
 
 // ---- ShowCursor @ 00f1d288
-void GameUI::ShowCursor(bool)
+void GameUI::ShowCursor(bool p1)
 {
+  *(uint8_t *)(uintptr_t)*(uint32_t *)(iRam00c9cc6e + 0xf1d28e) = (uint8_t)p1;
+  return;
 }
 
 // ---- ShowUIPanel @ 00f1d2c8
@@ -448,8 +463,10 @@ void GameUI::UIReceiveMessage(bool b1)
 }
 
 // ---- Update @ 00f1d234
-void GameUI::Update(float)
+void GameUI::Update(float p1)
 {
+  reinterpret_cast<FrameManager *>((uintptr_t)*(uint32_t *)(uintptr_t)*(uint32_t *)(iRam00c995dc + 0xf1d23c))->Update(p1);
+  return;
 }
 
 // ---- getCurrentCursor @ 00f1d2b0
@@ -532,8 +549,14 @@ void GameUI::resetScreenSize(int n1, int n2)
 }
 
 // ---- setApiId @ 00f1d588
-void GameUI::setApiId(int)
+void GameUI::setApiId(int p1)
 {
+  uintptr_t const obj = *(uint32_t *)(uintptr_t)*(uint32_t *)(iRam00c9928a + 0xf1d58e);
+
+  if (obj != 0) {
+    *(int32_t *)(obj + 0x180) = p1;
+  }
+  return;
 }
 
 static_assert(sizeof(GameUI_layout32) == 36, "sizeof mismatch for GameUI");

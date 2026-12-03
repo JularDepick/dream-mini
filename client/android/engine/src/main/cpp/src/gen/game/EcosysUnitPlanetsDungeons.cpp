@@ -6,8 +6,10 @@ EcosysUnitPlanetsDungeons::EcosysUnitPlanetsDungeons()
 {
 }
 
+// ---- ~EcosysUnitPlanetsDungeons @ 0x00e0fdbc ----
 EcosysUnitPlanetsDungeons::~EcosysUnitPlanetsDungeons()
 {
+  return;
 }
 
 int EcosysUnitPlanetsDungeons::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

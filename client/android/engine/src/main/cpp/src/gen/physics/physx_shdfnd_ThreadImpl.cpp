@@ -20,8 +20,7 @@ physx::shdfnd::ThreadImpl::~ThreadImpl()
 // ---- getDefaultStackSize @ 0x016338e4 ----
 undefined4 physx::shdfnd::ThreadImpl::getDefaultStackSize()
 {
-
-  return (undefined4)0;
+  return (undefined4)0x200000;
 }
 
 void physx::shdfnd::ThreadImpl::getId()

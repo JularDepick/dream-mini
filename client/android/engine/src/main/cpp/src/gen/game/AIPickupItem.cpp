@@ -11,10 +11,6 @@ AIPickupItem::AIPickupItem()
 {
 }
 
-AIPickupItem::AIPickupItem(ClientMob*, int, int, int, int, float, int, int, float)
-{
-}
-
 // ---- ~AIPickupItem @ 0x006b72dc
 AIPickupItem::~AIPickupItem()
 {

@@ -13,9 +13,10 @@ BlockDriverSeat::~BlockDriverSeat()
   // 原库尾调用 ModelBlockMaterial::~ModelBlockMaterial(); 由 C++ 析构链(经 BlockPhysicsParts)自动执行, 不再显式重复调用.
 }
 
+// ---- getClassName @ 0x006d1cf4
 int BlockDriverSeat::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockDriverSeat";
 }
 
 // ---- hasContainer @ 006d1d00
@@ -38,8 +39,11 @@ undefined4 BlockDriverSeat::onTrigger(World*, WCoord const&, DirectionType, Clie
   return (undefined4)0;
 }
 
-void BlockDriverSeat::onNotify(World*, WCoord const&, int)
+// ---- onNotify @ 0x006d1d54
+void BlockDriverSeat::onNotify(World* a1, WCoord const& a2, int a3)
 {
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + 0x60))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
+  return;
 }
 
 undefined4 BlockDriverSeat::outputStrongEnergy(World*, WCoord const&, WCoord const&)

@@ -6,8 +6,10 @@ EcosysUnitSeaPlant::EcosysUnitSeaPlant()
 {
 }
 
+// ---- ~EcosysUnitSeaPlant @ 0x00e10aec ----
 EcosysUnitSeaPlant::~EcosysUnitSeaPlant()
 {
+  return;
 }
 
 int EcosysUnitSeaPlant::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

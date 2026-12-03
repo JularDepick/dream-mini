@@ -13,9 +13,10 @@ BTNTaskMoveTo::~BTNTaskMoveTo()
 {
 }
 
+// ---- GetType @ 0x00fc1458
 int BTNTaskMoveTo::GetType() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BTNTaskMoveTo";
 }
 
 undefined4 BTNTaskMoveTo::SetParam(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, BTLuaData const&)

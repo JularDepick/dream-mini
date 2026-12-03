@@ -8,10 +8,6 @@ AIRandomFly::AIRandomFly()
 {
 }
 
-AIRandomFly::AIRandomFly(ClientMob*, int, int, int)
-{
-}
-
 // ---- ~AIRandomFly @ 0x006b8fcc
 AIRandomFly::~AIRandomFly()
 {

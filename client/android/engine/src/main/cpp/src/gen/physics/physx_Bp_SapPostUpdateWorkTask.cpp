@@ -11,13 +11,15 @@ physx::Bp::SapPostUpdateWorkTask::~SapPostUpdateWorkTask()
 {
 }
 
+// ---- run @ 01320990 ----
 void physx::Bp::SapPostUpdateWorkTask::run()
 {
+  return;
 }
 
-int physx::Bp::SapPostUpdateWorkTask::getName()
+const char* physx::Bp::SapPostUpdateWorkTask::getName() const
 {
-  return (int)0;
+  return "BpSAP.postUpdateWork";
 }
 
 void physx::Bp::SapPostUpdateWorkTask::addReference()

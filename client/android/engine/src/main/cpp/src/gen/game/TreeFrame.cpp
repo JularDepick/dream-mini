@@ -5,6 +5,7 @@
 #include "gen/game/Frame.h"
 #include "gen/game/TreeInfo.h"
 #include "gen/th_abi.h"
+#include <cstring>
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -709,9 +710,16 @@ bool TreeFrame::OnRBtnDown(float f1, float f2)
   return true;
 }
 
-// ---- SetNode @ 00f49eb8
-void TreeFrame::SetNode(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int)
+// ---- SetNode @ 0x00f49eb8 ----
+void TreeFrame::SetNode(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const arg1, int arg2)
 {
+  int32_t *iVar1;
+
+  iVar1 = GetInfoByKey(arg1, false);
+  if (iVar1 != 0) {
+    (*(uint32_t *)((char *)iVar1 + 0xc)) = (uint32_t)arg2;
+  }
+  return;
 }
 
 // ---- SetOffsetTree @ 00f49ecc

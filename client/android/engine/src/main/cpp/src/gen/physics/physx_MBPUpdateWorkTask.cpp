@@ -11,13 +11,15 @@ physx::MBPUpdateWorkTask::~MBPUpdateWorkTask()
 {
 }
 
+// ---- run @ 01314b70 ----
 void physx::MBPUpdateWorkTask::run()
 {
+  return;
 }
 
-int physx::MBPUpdateWorkTask::getName()
+const char* physx::MBPUpdateWorkTask::getName() const
 {
-  return (int)0;
+  return "BpMBP.updateWork";
 }
 
 void physx::MBPUpdateWorkTask::addReference()

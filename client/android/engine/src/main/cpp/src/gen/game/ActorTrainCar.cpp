@@ -14,7 +14,7 @@ void ActorTrainCar::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ActorTrainCar::load(void const*, int)
+void ActorTrainCar::load(uintptr_t p1, int n2)
 {
 }
 

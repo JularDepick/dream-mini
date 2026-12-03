@@ -6,10 +6,6 @@ EditingCustomCamera::EditingCustomCamera()
 {
 }
 
-EditingCustomCamera::EditingCustomCamera(CameraManager*)
-{
-}
-
 // ---- ~EditingCustomCamera @ 0072d8bc ----
 EditingCustomCamera::~EditingCustomCamera()
 {

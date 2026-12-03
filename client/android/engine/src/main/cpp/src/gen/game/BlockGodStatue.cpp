@@ -14,9 +14,10 @@ BlockGodStatue::~BlockGodStatue()
   return;
 }
 
+// ---- getClassName @ 0x00db4df4
 int BlockGodStatue::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockGodStatue";
 }
 
 int BlockGodStatue::getGeomName()

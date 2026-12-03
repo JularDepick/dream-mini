@@ -5,6 +5,11 @@
 #include "gen/th_abi.h"
 #include "gen/physics/physx_ptr_slot.h"
 #include "gen/physics/physx_shdfnd.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 namespace {
 // 原库形状数据共享时 (+0x24 位标置位) 从 +0x28 指向的共享描述取值;
@@ -282,7 +287,8 @@ void* physx::NpShape::getName() const
   return physx_rt::ptrSlotGet(mNameSlot);
 }
 
-void physx::NpShape::exportExtraData(physx::PxSerializationContext&)
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void physx::NpShape::exportExtraData(physx::PxSerializationContext& p1)
 {
 }
 
@@ -342,7 +348,7 @@ void* physx::NpShape::getScRigidObjectExclusive() const
   return actor + 0x40;
 }
 
-void physx::NpShape::importExtraData(physx::PxDeserializationContext&)
+void physx::NpShape::importExtraData(physx::PxDeserializationContext& p1)
 {
 }
 

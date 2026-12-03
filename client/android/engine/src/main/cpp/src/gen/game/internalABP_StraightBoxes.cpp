@@ -33,11 +33,6 @@ int internalABP::StraightBoxes::resize()
   return (int)0;
 }
 
-uint internalABP::StraightBoxes::resize(unsigned int)
-{
-  return (uint)0;
-}
-
 static_assert(sizeof(internalABP::internalABP_StraightBoxes_layout32) == 12, "sizeof mismatch for internalABP::StraightBoxes");
 static_assert(offsetof(internalABP::internalABP_StraightBoxes_layout32, f0004_u32) == 4, "offset mismatch");
 static_assert(offsetof(internalABP::internalABP_StraightBoxes_layout32, f0008_u32) == 8, "offset mismatch");

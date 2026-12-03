@@ -18,7 +18,7 @@ void ClientActorNewArrow::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ClientActorNewArrow::load(void const*, int)
+void ClientActorNewArrow::load(uintptr_t p1, int n2)
 {
 }
 

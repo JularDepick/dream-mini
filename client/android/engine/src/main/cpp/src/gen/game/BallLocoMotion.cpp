@@ -9,10 +9,6 @@ BallLocoMotion::BallLocoMotion()
 {
 }
 
-BallLocoMotion::BallLocoMotion(ClientActor*)
-{
-}
-
 // ---- ~BallLocoMotion @ 00cc9c8c ----
 BallLocoMotion::~BallLocoMotion()
 {

@@ -11,13 +11,15 @@ physx::Dy::PxsForceThresholdTask::~PxsForceThresholdTask()
 {
 }
 
+// ---- run @ 01251368 ----
 void physx::Dy::PxsForceThresholdTask::run()
 {
+  return;
 }
 
-int physx::Dy::PxsForceThresholdTask::getName()
+const char* physx::Dy::PxsForceThresholdTask::getName() const
 {
-  return (int)0;
+  return "PxsDynamics.createForceChangeThresholdStream";
 }
 
 void physx::Dy::PxsForceThresholdTask::addReference()

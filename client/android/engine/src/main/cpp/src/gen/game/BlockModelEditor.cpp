@@ -2,6 +2,7 @@
 // class: BlockModelEditor
 #include "gen/game/BlockModelEditor.h"
 #include "gen/th_abi.h"
+#include "gen/physics/CollisionDetect.h"
 
 // ---- BlockModelEditor @ 006ce99c
 BlockModelEditor::BlockModelEditor()
@@ -18,9 +19,10 @@ void BlockModelEditor::init(int)
 {
 }
 
+// ---- getClassName @ 0x006ce4b8
 int BlockModelEditor::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockModelEditor";
 }
 
 // ---- createBlockMesh @ 006cea68
@@ -31,7 +33,7 @@ void BlockModelEditor::createBlockMesh(BaseSection* arg1, WCoord const& arg2, Se
   return;
 }
 
-void BlockModelEditor::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockModelEditor::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
 }
 

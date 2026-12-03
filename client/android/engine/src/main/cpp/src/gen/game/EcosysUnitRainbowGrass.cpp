@@ -6,8 +6,10 @@ EcosysUnitRainbowGrass::EcosysUnitRainbowGrass()
 {
 }
 
+// ---- ~EcosysUnitRainbowGrass @ 0x00e1049c ----
 EcosysUnitRainbowGrass::~EcosysUnitRainbowGrass()
 {
+  return;
 }
 
 int EcosysUnitRainbowGrass::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

@@ -18,10 +18,6 @@ ActorBody::ActorBody()
 {
 }
 
-ActorBody::ActorBody(ClientActor*)
-{
-}
-
 ActorBody::~ActorBody()
 {
 }
@@ -87,12 +83,6 @@ void ActorBody::alterAvatarPartColor(Ogre::ColourValue, int, int, int)
 {
 }
 
-// ---- alterAvatarPartColor @ 0x00ce334c ----
-void ActorBody::alterAvatarPartColor(float, float, float, int, int, int)
-{
-  // 原库转发到未定名具名函数 alterAvatarPartColor_2, 头文件无此声明, 跳过整个函数.
-}
-
 undefined4 ActorBody::alterBodyStyle(float, float, float, float, bool)
 {
   return (undefined4)0;
@@ -135,10 +125,6 @@ void ActorBody::clearAction()
 }
 
 void ActorBody::clearEquipItems()
-{
-}
-
-void ActorBody::clearEquipItems(_cg_ns_Ogre_Model*)
 {
 }
 
@@ -193,10 +179,6 @@ uint ActorBody::exchangePartFace(int, int, bool, char const*)
 }
 
 void ActorBody::getBindPointPos(int, Ogre::Vector3*)
-{
-}
-
-void ActorBody::getBindPointPos(int, int&, int&, int&)
 {
 }
 
@@ -688,10 +670,6 @@ void ActorBody::setFaceExpression(int)
 {
 }
 
-void ActorBody::setFaceExpression(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
-{
-}
-
 void ActorBody::setFaceModel(int)
 {
 }
@@ -704,31 +682,16 @@ void ActorBody::setHPColor(int arg1, int arg2, int arg3, int arg4)
   return;
 }
 
-// ---- setHPTextrueName @ 0x00cd4d74 ----
 void ActorBody::setHPTextrueName(char const* arg1, char const* arg2)
 {
-  this->checkAndNewHPOBJ();
-  reinterpret_cast<Ogre::ProgressBarIn3D *>(rbGetPtrSlot(f0124_ptr))->setTextrueName(arg1, arg2);
-  return;
 }
 
-// ---- setHPVale @ 0x00cd4d28 ----
 void ActorBody::setHPVale(int arg1, int arg2)
 {
-  uintptr_t uVar1;
-
-  this->checkAndNewHPOBJ();
-  uVar1 = rbGetPtrSlot(f0124_ptr);
-  reinterpret_cast<Ogre::ProgressBarIn3D *>(uVar1)->setVale(arg1, arg2);
-  return;
 }
 
-// ---- setHPVisible @ 0x00cd4d0c ----
 void ActorBody::setHPVisible(bool arg1)
 {
-  this->checkAndNewHPOBJ();
-  f030c_u8 = (unsigned char)arg1;
-  return;
 }
 
 void ActorBody::setHairColor(char const*, unsigned int, int)
@@ -746,12 +709,16 @@ void ActorBody::setIsInUI(bool arg1)
   return;
 }
 
-void ActorBody::setLookAt(WCoord const&, float, float)
+// ---- setLookAt @ 0x00cd5818
+void ActorBody::setLookAt(float a1, float a2, float a3, float a4)
 {
-}
-
-void ActorBody::setLookAt(float, float, float, float)
-{
+  unsigned char _lcl[0x450];
+  *(uint8_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0x44 + 0xFF))) = 1;
+  *thAt<0x20, uint32_t>(this) = a2;
+  *thAt<0x1C, uint32_t>(this) = a1;
+  *thAt<0x24, uint32_t>(this) = a3;
+  *thAt<0x28, uint32_t>(this) = *(uint32_t *)(_lcl + 0x40C);
+  return;
 }
 
 // ---- setMotionScale @ 0x00cd82f4 ----
@@ -778,12 +745,35 @@ void ActorBody::setNeedUpdateSkin(bool need)
   *thAt<0x319, uint8_t>(this) = (uint8_t)need;
 }
 
-void ActorBody::setPosition(Ogre::WorldPos const&)
+// ---- setPosition @ 0x00cd6830
+void ActorBody::setPosition(Ogre::WorldPos const& a1)
 {
+  if (*thAt<0x60, uint32_t>(this)) {
+    *(uint32_t *)((uintptr_t)(*thAt<0x60, uint32_t>(this)) + 0x8) = *(uint32_t *)(uintptr_t)((uintptr_t)&(a1));
+    *(uint32_t *)((uintptr_t)(*thAt<0x60, uint32_t>(this)) + 0xC) = *(uint32_t *)((uintptr_t)((uintptr_t)&(a1)) + 0x4);
+    *(uint32_t *)((uintptr_t)(*thAt<0x60, uint32_t>(this)) + 0x10) = *(uint32_t *)((uintptr_t)((uintptr_t)&(a1)) + 0x8);
+    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x60, uint32_t>(this))) + 0x44))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x60, uint32_t>(this))));
+  }
+  if (*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x0 + (uintptr_t)((0xC4 << 2)))) {
+    *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x0 + (uintptr_t)((0xC4 << 2)))) + 0x8) = *(uint32_t *)(uintptr_t)((uintptr_t)&(a1));
+    *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x0 + (uintptr_t)((0xC4 << 2)))) + 0xC) = *(uint32_t *)((uintptr_t)((uintptr_t)&(a1)) + 0x4);
+    *(uint32_t *)((uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x0 + (uintptr_t)((0xC4 << 2)))) + 0x10) = *(uint32_t *)((uintptr_t)((uintptr_t)&(a1)) + 0x8);
+    uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x0 + (uintptr_t)((0xC4 << 2))))) + 0x44))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)((uintptr_t)this) + 0x0 + (uintptr_t)((0xC4 << 2))))));
+  }
+  return;
 }
 
-void ActorBody::setRealScale(float)
+// ---- setRealScale @ 0x00cd5d04
+void ActorBody::setRealScale(float a1)
 {
+  *(uint32_t *)((uintptr_t)this + 0x0 + (uintptr_t)((0xDA << 1))) = a1;
+  if (*thAt<0x60, uint32_t>(this)) {
+    *(uint32_t *)((uintptr_t)(*thAt<0x60, uint32_t>(this)) + 0x24) = a1;
+    *(uint32_t *)((uintptr_t)(*thAt<0x60, uint32_t>(this)) + 0x28) = a1;
+    *(uint32_t *)((uintptr_t)(*thAt<0x60, uint32_t>(this)) + 0x2C) = a1;
+    uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x60, uint32_t>(this))) + 0x44))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(*thAt<0x60, uint32_t>(this))));
+  }
+  return;
 }
 
 // ---- setScale @ 0x00cd5d20 ----
@@ -998,15 +988,15 @@ void ActorBody::updatePlayAnim()
 {
 }
 
-void ActorBody::updatePlayAnim(float)
-{
-}
-
 void ActorBody::updateRenderYawOffset()
 {
 }
 
 void ActorBody::updateSkinEffect()
+{
+}
+
+void ActorBody::alterAvatarPartColor(float, float, float, int, int, int)
 {
 }
 

@@ -1233,6 +1233,11 @@ LAB_00f0d324:
 }
 
 // ---- SetTextColor @ 00f0d7e4
+void FontString::SetTextColor(unsigned int)
+{
+}
+
+// ---- SetTextColor @ 00f0d7e4
 void FontString::SetTextColor(int n1, int n2, int n3)
 {
   int *piVar1;
@@ -1355,14 +1360,6 @@ LAB_00f0d8ea:
   (*(int32_t *)((char *)this + 0x134)) = (*(int32_t *)((char *)this + 0x134)) + 1;
 LAB_00f0d90e:
   *(uint32_t *)(iVar7 + 0x14) = (*(uint32_t *)((char *)this + 0xac));
-  return;
-}
-
-// ---- SetTextColor @ 00f0d9bc
-void FontString::SetTextColor(unsigned int)
-{
-  uint32_t v1 = 0;
-  this->SetTextColor((v1 & 0xffffff) >> 0x10, (v1 & 0xffff) >> 8, v1 & 0xff);
   return;
 }
 

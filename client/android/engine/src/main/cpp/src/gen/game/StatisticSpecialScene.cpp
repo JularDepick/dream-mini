@@ -2,9 +2,24 @@
 // class: StatisticSpecialScene
 #include "gen/game/StatisticSpecialScene.h"
 #include "gen/th_abi.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
+// ---- StatisticSpecialScene @ 0x00a37400 ----
 StatisticSpecialScene::StatisticSpecialScene()
 {
+  int32_t iVar1 = 0;
+  *thAt<0x10, uint32_t>(this) = ((int32_t)((uintptr_t)this + 0x2));
+  *thAt<0x14, uint32_t>(this) = ((int32_t)((uintptr_t)this + 0x2));
+  *thAt<0x8, uint32_t>(this) = 0x0;
+  *thAt<0xC, uint32_t>(this) = 0x0;
+  *thAt<0x18, uint32_t>(this) = 0x0;
+  *thAt<0x7, uint8_t>(this) = 0x0;
+  *thAt<0x20, uint32_t>(this) = 0x0;
+  return;
 }
 
 void StatisticSpecialScene::onPlayerPosChange(int, WCoord const&, World*)
@@ -15,8 +30,15 @@ void StatisticSpecialScene::clear()
 {
 }
 
+// ---- onGameExit @ 0x00a36844
 void StatisticSpecialScene::onGameExit(int)
 {
+  uintptr_t _t0 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)) + 0x18))((void *)(uintptr_t)(*(uint32_t *)((uintptr_t)this + 0x0)));
+  if (_t0) {
+    uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)((uintptr_t)this)) + 0x14))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)((uintptr_t)this)));
+  }
+  uintptr_t _t2 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)((uintptr_t)this)) + 0x4))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)((uintptr_t)this)));
+  return;
 }
 
 // ---- tick @ 00a367dc ----
@@ -28,7 +50,7 @@ void StatisticSpecialScene::tick()
   return;
 }
 
-void StatisticSpecialScene::change2Enter(int)
+void StatisticSpecialScene::change2Enter(int a1)
 {
 }
 
@@ -41,12 +63,16 @@ uint StatisticSpecialScene::isPlayerIn(int) const
   return (uint)0;
 }
 
+// ---- statisticEnter @ 0x00a367ec ----
 void StatisticSpecialScene::statisticEnter() const
 {
+  return;
 }
 
+// ---- statisticExit @ 0x00a367f0 ----
 void StatisticSpecialScene::statisticExit() const
 {
+  return;
 }
 
 static_assert(sizeof(StatisticSpecialScene_layout32) == 40, "sizeof mismatch for StatisticSpecialScene");

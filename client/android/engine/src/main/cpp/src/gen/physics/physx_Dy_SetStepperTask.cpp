@@ -14,13 +14,15 @@ physx::Dy::SetStepperTask::~SetStepperTask()
 {
 }
 
+// ---- run @ 01341754 ----
 void physx::Dy::SetStepperTask::run()
 {
+  return;
 }
 
-int physx::Dy::SetStepperTask::getName()
+const char* physx::Dy::SetStepperTask::getName() const
 {
-  return (int)0;
+  return "SetStepperTask";
 }
 
 void physx::Dy::SetStepperTask::addReference()

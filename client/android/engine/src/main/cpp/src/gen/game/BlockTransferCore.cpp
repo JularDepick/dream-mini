@@ -18,9 +18,10 @@ void BlockTransferCore::init(int)
 {
 }
 
+// ---- getClassName @ 0x006f05ec
 int BlockTransferCore::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockTransferCore";
 }
 
 // ---- createBlockMesh @ 006f0c80 ----

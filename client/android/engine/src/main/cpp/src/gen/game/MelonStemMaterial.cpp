@@ -21,14 +21,16 @@ void MelonStemMaterial::init(int)
 {
 }
 
+// ---- getClassName @ 0x006cd9b0
 int MelonStemMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"MelonStemMaterial";
 }
 
+// ---- getGeomName @ 0x006cd9e4
 int MelonStemMaterial::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"hurbs";
 }
 
 void MelonStemMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)

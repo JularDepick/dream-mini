@@ -2,12 +2,22 @@
 // class: google::protobuf::TextFormat::FieldValuePrinter
 #include "gen/data/google_protobuf_TextFormat_FieldValuePrinter.h"
 
+// 原镜像 0x01bbc1b8 处的 vtable 槽: 转写侧按本项目惯例持有零初值副本.
+static int32_t iRam01bbc1b8 = 0;
+
+
+// ---- FieldValuePrinter @ 0x01666270 (16 字节)
+// 原库: 只把 vptr 挂到本类虚表.
 google::protobuf::TextFormat::FieldValuePrinter::FieldValuePrinter()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)iRam01bbc1b8 + 8U;
 }
 
+// ---- ~FieldValuePrinter @ 0x0166580c (16 字节)
+// 原库: 只把 vptr 指回本类虚表, 无成员需要释放.
 google::protobuf::TextFormat::FieldValuePrinter::~FieldValuePrinter()
 {
+  (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)iRam01bbc1b8 + 8U;
 }
 
 void google::protobuf::TextFormat::FieldValuePrinter::PrintBool(bool) const

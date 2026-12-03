@@ -14,9 +14,10 @@ BlockPicture::~BlockPicture()
   return;
 }
 
+// ---- getClassName @ 0x006e26c8
 int BlockPicture::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockPicture";
 }
 
 void BlockPicture::createCollideData(CollisionDetect*, World*, WCoord const&)

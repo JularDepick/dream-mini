@@ -7,6 +7,11 @@
 #include "gen/th_abi.h"
 
 #include <stddef.h>
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 physx::Cct::CharacterControllerManager::CharacterControllerManager()
 {
@@ -128,7 +133,8 @@ void physx::Cct::CharacterControllerManager::setPreventVerticalSlidingAgainstCei
   mPreventVerticalSliding = enabled;
 }
 
-void physx::Cct::CharacterControllerManager::shiftOrigin(physx::PxVec3 const&)
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void physx::Cct::CharacterControllerManager::shiftOrigin(physx::PxVec3 const& p1)
 {
 }
 

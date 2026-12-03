@@ -15,9 +15,10 @@ BlockMutantLog::~BlockMutantLog()
   return;
 }
 
+// ---- getClassName @ 0x006d0be4
 int BlockMutantLog::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockMutantLog";
 }
 
 // ---- getTickRandomly @ 006d0bf0

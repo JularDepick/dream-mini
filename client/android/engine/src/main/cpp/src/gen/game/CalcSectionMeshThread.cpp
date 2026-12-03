@@ -15,9 +15,10 @@ undefined4 CalcSectionMeshThread::_run()
   return (undefined4)0;
 }
 
+// ---- getClassName @ 0x009a750c
 int CalcSectionMeshThread::getClassName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"CalcSectionMeshThread";
 }
 
 void CalcSectionMeshThread::checkMustRlease()

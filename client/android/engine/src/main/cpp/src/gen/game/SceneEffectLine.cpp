@@ -3,6 +3,12 @@
 #include "gen/game/SceneEffectLine.h"
 #include "gen/render/Ogre_Vector3.h"
 #include "gen/th_abi.h"
+#include "gen/game/CurveFaceRender.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 SceneEffectLine::SceneEffectLine()
 {
@@ -41,8 +47,23 @@ void SceneEffectLine::Refresh()
   return;
 }
 
-void SceneEffectLine::Draw(World*)
+// ---- Draw @ 0x00e48954 ----
+void SceneEffectLine::Draw(World* param_2)
 {
+  uintptr_t p1 = (uintptr_t)param_2;
+  int32_t iVar1 = 0;
+  int32_t iVar2 = 0;
+  int32_t iVar3 = 0;
+  if (((*thAt<0x30, int32_t>(this) != *thAt<0x34, int32_t>(this)) && ((iVar1 = *thAtU<0x10, int32_t>(*thAtU<0x5C0, int32_t>(p1))), (iVar1 != 0x0))))
+  {
+    iVar3 = ((uintptr_t)this + 0x60);
+    iVar2 = ((uintptr_t)this + 0x24);
+    reinterpret_cast<CurveFaceRender *>((uintptr_t)((uintptr_t)iVar1))->addRect(*thAt<0x20, uint32_t>(this), *reinterpret_cast<WCoord const *>((uintptr_t)iVar2), *( _cg_tmpl_std_vector_BlockGeomVert_std_allocator_BlockGeomVert *)(uintptr_t)((uintptr_t)this + 0x30), *( _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short *)(uintptr_t)&iVar3);
+    reinterpret_cast<CurveFaceRender *>((uintptr_t)((uintptr_t)iVar1))->addRect(*thAt<0x20, uint32_t>(this), *reinterpret_cast<WCoord const *>((uintptr_t)iVar2), *( _cg_tmpl_std_vector_BlockGeomVert_std_allocator_BlockGeomVert *)(uintptr_t)((uintptr_t)this + 0x3C), *( _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short *)(uintptr_t)&iVar3);
+    reinterpret_cast<CurveFaceRender *>((uintptr_t)((uintptr_t)iVar1))->addRect(*thAt<0x20, uint32_t>(this), *reinterpret_cast<WCoord const *>((uintptr_t)iVar2), *( _cg_tmpl_std_vector_BlockGeomVert_std_allocator_BlockGeomVert *)(uintptr_t)((uintptr_t)this + 0x48), *( _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short *)(uintptr_t)&iVar3);
+    reinterpret_cast<CurveFaceRender *>((uintptr_t)((uintptr_t)iVar1))->addRect(*thAt<0x20, uint32_t>(this), *reinterpret_cast<WCoord const *>((uintptr_t)iVar2), *( _cg_tmpl_std_vector_BlockGeomVert_std_allocator_BlockGeomVert *)(uintptr_t)((uintptr_t)this + 0x54), *( _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short *)(uintptr_t)&iVar3);
+  }
+  return;
 }
 
 undefined4 SceneEffectLine::IsActive(World*) const

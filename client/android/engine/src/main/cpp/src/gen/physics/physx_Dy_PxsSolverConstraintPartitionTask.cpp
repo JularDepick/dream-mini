@@ -11,13 +11,15 @@ physx::Dy::PxsSolverConstraintPartitionTask::~PxsSolverConstraintPartitionTask()
 {
 }
 
+// ---- run @ 0125135c ----
 void physx::Dy::PxsSolverConstraintPartitionTask::run()
 {
+  return;
 }
 
-int physx::Dy::PxsSolverConstraintPartitionTask::getName()
+const char* physx::Dy::PxsSolverConstraintPartitionTask::getName() const
 {
-  return (int)0;
+  return "PxsDynamics.solverConstraintPartition";
 }
 
 void physx::Dy::PxsSolverConstraintPartitionTask::addReference()

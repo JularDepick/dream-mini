@@ -2,12 +2,16 @@
 // class: MiniCodeAlgorithm
 #include "gen/game/MiniCodeAlgorithm.h"
 
+// ---- MiniCodeAlgorithm @ 0x0100b27c ----
 MiniCodeAlgorithm::MiniCodeAlgorithm()
 {
+  return;
 }
 
+// ---- ~MiniCodeAlgorithm @ 0x0100b280 ----
 MiniCodeAlgorithm::~MiniCodeAlgorithm()
 {
+  return;
 }
 
 void MiniCodeAlgorithm::createPos(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int)

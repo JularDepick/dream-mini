@@ -11,13 +11,15 @@ physx::Dy::UpdateArticTask::~UpdateArticTask()
 {
 }
 
+// ---- run @ 01341724 ----
 void physx::Dy::UpdateArticTask::run()
 {
+  return;
 }
 
-int physx::Dy::UpdateArticTask::getName()
+const char* physx::Dy::UpdateArticTask::getName() const
 {
-  return (int)0;
+  return "UpdateArticTask";
 }
 
 void physx::Dy::UpdateArticTask::addReference()

@@ -11,13 +11,15 @@ physx::Dy::PxsCreateArticConstraintsTask::~PxsCreateArticConstraintsTask()
 {
 }
 
+// ---- run @ 01251340 ----
 void physx::Dy::PxsCreateArticConstraintsTask::run()
 {
+  return;
 }
 
-int physx::Dy::PxsCreateArticConstraintsTask::getName()
+const char* physx::Dy::PxsCreateArticConstraintsTask::getName() const
 {
-  return (int)0;
+  return "PxsDynamics.createFinalizeContacts";
 }
 
 void physx::Dy::PxsCreateArticConstraintsTask::addReference()

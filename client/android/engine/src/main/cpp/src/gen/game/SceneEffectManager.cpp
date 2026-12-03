@@ -6,10 +6,6 @@ SceneEffectManager::SceneEffectManager()
 {
 }
 
-SceneEffectManager::SceneEffectManager(World*)
-{
-}
-
 SceneEffectManager::~SceneEffectManager()
 {
 }

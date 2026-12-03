@@ -15,13 +15,15 @@ physx::IG::PostThirdPassTask::~PostThirdPassTask()
 {
 }
 
+// ---- run @ 01303778 ----
 void physx::IG::PostThirdPassTask::run()
 {
+  return;
 }
 
-int physx::IG::PostThirdPassTask::getName()
+const char* physx::IG::PostThirdPassTask::getName() const
 {
-  return (int)0;
+  return "PostThirdPassTask";
 }
 
 void physx::IG::PostThirdPassTask::addReference()

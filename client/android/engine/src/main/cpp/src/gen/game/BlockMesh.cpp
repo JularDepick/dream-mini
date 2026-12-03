@@ -6,14 +6,6 @@ BlockMesh::BlockMesh()
 {
 }
 
-BlockMesh::BlockMesh(SectionMesh*)
-{
-}
-
-BlockMesh::BlockMesh(int)
-{
-}
-
 BlockMesh::~BlockMesh()
 {
 }

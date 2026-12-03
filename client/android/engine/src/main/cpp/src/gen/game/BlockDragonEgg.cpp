@@ -13,9 +13,10 @@ BlockDragonEgg::~BlockDragonEgg()
   // 原库尾调用 ModelBlockMaterial::~ModelBlockMaterial(); 由 C++ 析构链自动执行, 不再显式重复调用.
 }
 
+// ---- getClassName @ 0x00da2cac
 int BlockDragonEgg::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockDragonEgg";
 }
 
 undefined4 BlockDragonEgg::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)

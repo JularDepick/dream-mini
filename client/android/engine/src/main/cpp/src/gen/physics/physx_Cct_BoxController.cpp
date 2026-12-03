@@ -10,6 +10,12 @@
 #include "gen/physics/physx_ptr_slot.h"
 
 #include <stddef.h>
+#include "gen/th_abi.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 
@@ -181,7 +187,8 @@ void physx::Cct::BoxController::getState(physx::PxControllerState&)
 {
 }
 
-void physx::Cct::BoxController::getStats(physx::PxControllerStats&)
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void physx::Cct::BoxController::getStats(physx::PxControllerStats& p1)
 {
 }
 
@@ -243,8 +250,10 @@ void physx::Cct::BoxController::_vt36()
 {
 }
 
+// ---- _vt37 @ 013fe568 ----
 void physx::Cct::BoxController::_vt37()
 {
+  return;
 }
 
 void physx::Cct::BoxController::_vt38()

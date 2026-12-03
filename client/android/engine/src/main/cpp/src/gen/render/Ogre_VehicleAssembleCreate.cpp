@@ -14,11 +14,6 @@ void Ogre::VehicleAssembleCreate::createMesh(_cg_tmpl_std_vector_Ogre_BoxMesh_st
 {
 }
 
-int Ogre::VehicleAssembleCreate::createVehicle(bool)
-{
-  return (int)0;
-}
-
 void Ogre::VehicleAssembleCreate::createVehicle(_cg_tmpl_std_vector_Ogre_BoxMesh_std_allocator_Ogre_BoxMesh_const, _cg_tmpl_std_vector_Ogre_RAWMesh_std_allocator_Ogre_RAWMesh_const, Ogre::VehicleCreateParam const&, physx::PxScene*, physx::PxMaterial*)
 {
 }

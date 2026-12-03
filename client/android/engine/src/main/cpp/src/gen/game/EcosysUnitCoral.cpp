@@ -6,8 +6,10 @@ EcosysUnitCoral::EcosysUnitCoral()
 {
 }
 
+// ---- ~EcosysUnitCoral @ 0x00e0da10 ----
 EcosysUnitCoral::~EcosysUnitCoral()
 {
+  return;
 }
 
 int EcosysUnitCoral::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

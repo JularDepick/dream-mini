@@ -18,9 +18,10 @@ AltarMaterial::~AltarMaterial()
   return;
 }
 
+// ---- getClassName @ 0x00d9199c
 int AltarMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"AltarMaterial";
 }
 
 // ---- hasContainer @ 00d919a8
@@ -44,6 +45,7 @@ undefined4 AltarMaterial::onTrigger(World*, WCoord const&, DirectionType, Client
   return (undefined4)0;
 }
 
+// ---- getBlockGeomID @ 0x00d919ac
 int AltarMaterial::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   int const *c = reinterpret_cast<int const *>(&arg4);

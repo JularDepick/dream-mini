@@ -23,8 +23,56 @@ void ActorLargeFireBall::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ActorLargeFireBall::load(void const*, int)
+// ---- load @ 0x00cf0880 ----
+void ActorLargeFireBall::load(uintptr_t p1, int n2)
 {
+  intptr_t param_1 = (intptr_t)this;
+  int *param_2 = (int *)(intptr_t)p1;
+  uint *puVar1;
+  undefined4 uVar3;
+  intptr_t iVar4;
+  undefined4 uVar5;
+  uint uVar6;
+  uint *puVar7;
+  undefined4 *puVar8;
+
+  puVar7 = (uint *)((intptr_t)param_2 - *param_2);
+  uVar6 = (uint)(uint16_t)*puVar7;
+  iVar4 = 0;
+  if (4 < uVar6) {
+    puVar1 = puVar7 + 1;
+    puVar7 = (uint *)((intptr_t)param_2 + (uint)(uint16_t)*puVar1);
+    uVar6 = 0;
+    if ((uint16_t)*puVar1 != 0) {
+      uVar6 = *puVar7;
+      iVar4 = (intptr_t)puVar7 + uVar6;
+    }
+  }
+  ClientActor::loadActorCommon((uintptr_t)iVar4);
+  uVar3 = 0;
+  uVar5 = 0;
+  if ((10 < *(uint16_t *)((intptr_t)param_2 - *param_2)) && (uVar6 = (uint)((uint16_t *)((intptr_t)param_2 - *param_2))[5], uVar6 != 0)) {
+    puVar8 = (undefined4 *)((intptr_t)param_2 + uVar6);
+    uVar3 = *puVar8;
+    uVar5 = puVar8[1];
+  }
+  *(undefined4 *)(param_1 + 0x1c8) = uVar3;
+  *(undefined4 *)(param_1 + 0x1cc) = uVar5;
+  uVar3 = 0;
+  if ((8 < *(uint16_t *)((intptr_t)param_2 - *param_2)) && (uVar6 = (uint)((uint16_t *)((intptr_t)param_2 - *param_2))[4], uVar6 != 0)) {
+    uVar3 = *(undefined4 *)((intptr_t)param_2 + uVar6);
+  }
+  *(undefined4 *)(param_1 + 0x1d0) = uVar3;
+  if ((*(uint16_t *)((intptr_t)param_2 - *param_2) < 7) ||
+     (uVar6 = (uint)((uint16_t *)((intptr_t)param_2 - *param_2))[3], puVar8 = (undefined4 *)((intptr_t)param_2 + uVar6), uVar6 == 0)) {
+    __builtin_trap();
+  }
+  uVar3 = puVar8[1];
+  uVar5 = puVar8[2];
+  *(undefined4 *)(param_1 + 0x1b8) = *puVar8;
+  *(undefined4 *)(param_1 + 0x1bc) = uVar3;
+  *(undefined4 *)(param_1 + 0x1c0) = uVar5;
+  return;
 }
 
 // ---- onImpact @ 00cf0810

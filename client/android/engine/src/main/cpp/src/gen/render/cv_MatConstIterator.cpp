@@ -17,14 +17,6 @@ undefined4 * cv::MatConstIterator::pos()
   return 0;
 }
 
-void cv::MatConstIterator::pos(int*)
-{
-}
-
-void cv::MatConstIterator::seek(int, bool)
-{
-}
-
 void cv::MatConstIterator::seek(int const*, bool)
 {
 }

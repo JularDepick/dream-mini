@@ -2,6 +2,7 @@
 // class: RPictureCodeMap
 #include "gen/game/RPictureCodeMap.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/th_abi.h"
 
 RPictureCodeMap::RPictureCodeMap()
 {
@@ -66,8 +67,11 @@ done:
   return (int)(uintptr_t)((char *)iVar4 + 0x14);
 }
 
+// ---- Init @ 0x00f1a880
 void RPictureCodeMap::Init()
 {
+  int _t0 = RPictureCodeMap::Init((char const*)(uintptr_t)(*(uint32_t *)((char *)this + 0)));
+  return;
 }
 
 int RPictureCodeMap::Init(char const*)

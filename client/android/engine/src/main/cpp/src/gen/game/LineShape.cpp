@@ -28,9 +28,10 @@ int * LineShape::CreateClone()
   return (int *)clone;
 }
 
+// ---- GetTypeName @ 0x00f26c00
 int LineShape::GetTypeName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"LineShape";
 }
 
 void LineShape::Draw()
@@ -42,8 +43,21 @@ int LineShape::Save(tinyxml2::XMLElement*, bool)
   return (int)0;
 }
 
-void LineShape::CopyMembers(LineShape*)
+// ---- CopyMembers @ 0x00f26ce4
+void LineShape::CopyMembers(LineShape* a1)
 {
+  if (a1) {
+    *(uint32_t *)((uintptr_t)(a1) + 0xB4) = *thAt<0xB4, uint32_t>(this);
+    *(uint32_t *)((uintptr_t)((a1 + 0xB4)) + 0x4) = *(uint32_t *)((uintptr_t)(((uintptr_t)this + 0xB4)) + 0x4);
+    *(uint32_t *)((uintptr_t)(a1) + 0xBC) = *thAt<0xBC, uint32_t>(this);
+    *(uint32_t *)((uintptr_t)((a1 + 0xBC)) + 0x4) = *(uint32_t *)((uintptr_t)(((uintptr_t)this + 0xBC)) + 0x4);
+    *(uint32_t *)((uintptr_t)(a1) + 0xA0) = *thAt<0xA0, uint32_t>(this);
+    *(uint32_t *)((uintptr_t)(a1) + 0xA4) = *thAt<0xA4, uint32_t>(this);
+    *(uint8_t *)((uintptr_t)(a1) + 0xA8) = *thAt<0xA8, uint8_t>(this);
+    *(uint32_t *)((uintptr_t)(a1) + 0xAC) = *thAt<0xAC, uint32_t>(this);
+    LayoutFrame::CopyMembers((LayoutFrame*)(uintptr_t)(a1));
+  }
+  return;
 }
 
 // ---- SetCircle @ 00f26d8c

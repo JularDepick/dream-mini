@@ -8,14 +8,6 @@ Ogre::MeshInstance::MeshInstance()
 {
 }
 
-Ogre::MeshInstance::MeshInstance(Ogre::MeshData*, bool)
-{
-}
-
-Ogre::MeshInstance::MeshInstance(_cg_tmpl_std_vector_Ogre_ModelInstanceData_std_allocator_Ogre_ModelInstanceData, unsigned int)
-{
-}
-
 Ogre::MeshInstance::~MeshInstance()
 {
 }
@@ -71,13 +63,30 @@ void Ogre::MeshInstance::mergeSubMeshVertex(Ogre::SubMeshInstance*, _cg_tmpl_std
 }
 
 // ---- prepareContext @ 0x00ed3d4c
-void Ogre::MeshInstance::prepareContext(Ogre::ShaderContext*, Ogre::Material*, _cg_ns_Ogre_Model*, bool)
+void Ogre::MeshInstance::prepareContext(Ogre::ShaderContext* a1, Ogre::Material* a2, _cg_ns_Ogre_Model* a3, bool a4)
 {
-
 }
 
-void Ogre::MeshInstance::setColorType(int)
+// ---- setColorType @ 0x00ed3d50 ----
+// 原库把 int 实参转 float, 写进每个子网格实例 +0x24 的颜色类型槽; 表空时不动.
+// 元素表是 4 字节指针槽数组, 起点 +0x08, 终点 +0x0c.
+void Ogre::MeshInstance::setColorType(int type)
 {
+  const unsigned int begin = this->f0008_ptr;
+  const unsigned int count = (this->f000c_u32 - begin) >> 2;
+  if (count == 0u) {
+    return;
+  }
+
+  const float value = static_cast<float>(type);
+  const unsigned char* table =
+      reinterpret_cast<const unsigned char*>(static_cast<uintptr_t>(begin));
+  for (unsigned int i = 0; i < count; ++i) {
+    unsigned int item = 0;
+    __builtin_memcpy(&item, table + i * 4, 4);
+    *reinterpret_cast<float*>(
+        reinterpret_cast<unsigned char*>(static_cast<uintptr_t>(item)) + 0x24) = value;
+  }
 }
 
 void Ogre::MeshInstance::setTexture(Ogre::FixedString const&, Ogre::Texture*)

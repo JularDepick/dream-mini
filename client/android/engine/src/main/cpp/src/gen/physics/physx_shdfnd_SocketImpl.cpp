@@ -23,8 +23,7 @@ uint physx::shdfnd::SocketImpl::write(unsigned char const*, unsigned int)
 // ---- flush @ 0x016329d0 ----
 undefined4 physx::shdfnd::SocketImpl::flush()
 {
-
-  return (undefined4)0;
+  return (undefined4)1;
 }
 
 undefined1 physx::shdfnd::SocketImpl::accept(bool)

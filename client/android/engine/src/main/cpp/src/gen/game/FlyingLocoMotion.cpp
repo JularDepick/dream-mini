@@ -11,10 +11,6 @@ FlyingLocoMotion::FlyingLocoMotion()
   f002c_u32 = 0x31U;
 }
 
-FlyingLocoMotion::FlyingLocoMotion(ClientActor*)
-{
-}
-
 // ---- ~FlyingLocoMotion @ 00cf6548 ----
 FlyingLocoMotion::~FlyingLocoMotion()
 {

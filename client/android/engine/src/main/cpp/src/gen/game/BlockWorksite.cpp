@@ -25,9 +25,10 @@ void BlockWorksite::init(int arg1)
   return;
 }
 
+// ---- getClassName @ 0x006f5748
 int BlockWorksite::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockWorksite";
 }
 
 // ---- hasContainer @ 006f5754

@@ -11,9 +11,9 @@ ScBeforeSolverTask::~ScBeforeSolverTask()
   return;
 }
 
-int ScBeforeSolverTask::getName()
+const char* ScBeforeSolverTask::getName() const
 {
-  return (int)0;
+  return "ScScene.beforeSolver";
 }
 
 void ScBeforeSolverTask::runInternal()

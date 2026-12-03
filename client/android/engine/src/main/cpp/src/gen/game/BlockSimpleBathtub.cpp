@@ -2,6 +2,7 @@
 // class: BlockSimpleBathtub
 #include "gen/game/BlockSimpleBathtub.h"
 #include "gen/game/BaseSection.h"
+#include "gen/physics/CollisionDetect.h"
 
 BlockSimpleBathtub::BlockSimpleBathtub()
 {
@@ -15,9 +16,10 @@ BlockSimpleBathtub::~BlockSimpleBathtub()
   return;
 }
 
+// ---- getClassName @ 0x006e26bc
 int BlockSimpleBathtub::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockSimpleBathtub";
 }
 
 // ---- getGeomName @ 006e2708
@@ -31,7 +33,7 @@ undefined4 BlockSimpleBathtub::createBlockProtoMesh(int)
   return (undefined4)0;
 }
 
-void BlockSimpleBathtub::createCollideData(CollisionDetect*, World*, WCoord const&)
+void BlockSimpleBathtub::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
 }
 
@@ -62,6 +64,7 @@ void BlockSimpleBathtub::dropBlockAsItem(World *world, WCoord const &pos, int co
   return;
 }
 
+// ---- getBlockGeomID @ 0x006e26e0
 int BlockSimpleBathtub::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   int const *c = reinterpret_cast<int const *>(&arg4);
@@ -72,6 +75,7 @@ int BlockSimpleBathtub::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, 
   return 1;
 }
 
+// ---- getProtoBlockGeomID @ 0x006e2714
 int BlockSimpleBathtub::getProtoBlockGeomID(int *arg1, int *arg2)
 {
   *arg1 = 0;

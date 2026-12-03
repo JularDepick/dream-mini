@@ -22,9 +22,10 @@ BTNodeRoot::~BTNodeRoot()
   /* BTNodeSingle::~BTNodeSingle() 由 C++ 析构链隐式调用; 原生体仅写虚表槽 (+0x00), 按规则跳过. */
 }
 
+// ---- GetType @ 0x00fbaf4c
 int BTNodeRoot::GetType() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BTNodeRoot";
 }
 
 undefined4 BTNodeRoot::RunActive(BTNodeRunData const&)

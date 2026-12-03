@@ -14,9 +14,10 @@ AirBlockMaterial::~AirBlockMaterial()
   return;
 }
 
+// ---- getClassName @ 0x006c2d28
 int AirBlockMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"AirBlockMaterial";
 }
 
 // ---- isSolid @ 006c2d34

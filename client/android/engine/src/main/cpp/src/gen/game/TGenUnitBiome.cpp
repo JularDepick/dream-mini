@@ -6,10 +6,6 @@ TGenUnitBiome::TGenUnitBiome()
 {
 }
 
-TGenUnitBiome::TGenUnitBiome(unsigned long long, TerrIDGenUnit*, TERRAIN_TYPE, int)
-{
-}
-
 TGenUnitBiome::~TGenUnitBiome()
 {
 }

@@ -21,9 +21,10 @@ void BlockCandle::init(int arg1)
   return;
 }
 
+// ---- getClassName @ 0x00dc5b64
 int BlockCandle::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockCandle";
 }
 
 void BlockCandle::onPlayRandEffect(World*, WCoord const&)

@@ -6,10 +6,6 @@ Ogre::RFontCommonImpl::RFontCommonImpl()
 {
 }
 
-Ogre::RFontCommonImpl::RFontCommonImpl(int)
-{
-}
-
 Ogre::RFontCommonImpl::~RFontCommonImpl()
 {
 }

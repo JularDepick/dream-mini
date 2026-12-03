@@ -8,10 +8,6 @@ AITargetFollowingPlayer::AITargetFollowingPlayer()
 {
 }
 
-AITargetFollowingPlayer::AITargetFollowingPlayer(ClientMob*, int, bool, int)
-{
-}
-
 // ---- ~AITargetFollowingPlayer @ 0x006bbd2c
 AITargetFollowingPlayer::~AITargetFollowingPlayer()
 {

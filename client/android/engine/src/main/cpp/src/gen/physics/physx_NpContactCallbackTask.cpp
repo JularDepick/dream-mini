@@ -24,13 +24,15 @@ physx::NpContactCallbackTask::~NpContactCallbackTask()
 {
 }
 
+// ---- run @ 011c60d4 ----
 void physx::NpContactCallbackTask::run()
 {
+  return;
 }
 
-int physx::NpContactCallbackTask::getName()
+const char* physx::NpContactCallbackTask::getName() const
 {
-  return (int)0;
+  return "NpContactCallbackTask";
 }
 
 void physx::NpContactCallbackTask::addReference()

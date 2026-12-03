@@ -6,10 +6,6 @@ ImageMesh::ImageMesh()
 {
 }
 
-ImageMesh::ImageMesh(int, Ogre::ColorQuad*)
-{
-}
-
 ImageMesh::~ImageMesh()
 {
 }

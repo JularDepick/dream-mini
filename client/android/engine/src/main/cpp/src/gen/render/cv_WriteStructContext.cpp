@@ -6,10 +6,6 @@ cv::WriteStructContext::WriteStructContext()
 {
 }
 
-cv::WriteStructContext::WriteStructContext(cv::FileStorage&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
-{
-}
-
 cv::WriteStructContext::~WriteStructContext()
 {
 }

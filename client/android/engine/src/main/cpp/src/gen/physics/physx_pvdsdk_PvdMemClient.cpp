@@ -18,7 +18,7 @@ physx::pvdsdk::PvdMemClient::~PvdMemClient()
 
 undefined4 physx::pvdsdk::PvdMemClient::getDataStream()
 {
-  return (undefined4)0;
+  return *thAt<0xc, undefined4>(this);
 }
 
 // ---- getUserRender @ 0x01611e44 ----
@@ -60,8 +60,10 @@ void physx::pvdsdk::PvdMemClient::_vt10()
 {
 }
 
+// ---- _vt11 @ 01611ed4 ----
 void physx::pvdsdk::PvdMemClient::_vt11()
 {
+  return;
 }
 
 void physx::pvdsdk::PvdMemClient::handleBufferFlush_vt14(unsigned char const*, unsigned int)

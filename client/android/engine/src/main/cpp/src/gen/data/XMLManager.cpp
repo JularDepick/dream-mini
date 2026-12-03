@@ -2,6 +2,13 @@
 // class: XMLManager
 #include "gen/data/XMLManager.h"
 #include "gen/render/Ogre_XMLNode.h"
+#include <cstring>
+#include <string>
+#include "gen/game/Ogre.h"
+#include "gen/game/FrameManager.h"
+
+// 原镜像 0x01bb6818 处的全局槽: FrameManager 单例指针. 转写侧按本项目惯例持有零初值副本.
+static FrameManager *g_frameManager = 0;
 
 static XMLManager *g_xmlManagerInstance = 0;
 
@@ -32,14 +39,46 @@ void XMLManager::CreateObjectByType(Ogre::XMLNode, UIObject*&, XMLUIObjectParser
 {
 }
 
-int XMLManager::CreateUIObjectFromXML(char const*, char const*, Ogre::XMLNode)
+// ---- CreateUIObjectFromXML @ 0x00f4e074
+// 原库: 三参任一为空直接返回 0; 有 inherits 属性就带上第四个实参转调
+// FrameManager::CreateObject, 失败再退回不带 inherits 的一次; 最后 virtual 属性为真时
+// 把对象 +4 的字节置 1.
+int XMLManager::CreateUIObjectFromXML(char const* p1, char const* p2, Ogre::XMLNode v3)
 {
-  return (int)0;
+  if ((p1 == 0) || (p2 == 0) || (v3.isNull())) {
+    return 0;
+  }
+  int iObj = 0;
+  FrameManager *pMgr = g_frameManager;
+  if (v3.attribToString("inherits") != 0) {
+    iObj = pMgr->CreateObject(p1, p2, v3.attribToString("inherits"));
+    if (iObj != 0) {
+      goto LAB_done;
+    }
+  }
+  iObj = pMgr->CreateObject(p1, p2, 0);
+LAB_done:
+  if (v3.attribToBool("virtual")) {
+    *(uint8_t *)((char *)(uintptr_t)iObj + 4) = 1;
+  }
+  return iObj;
 }
 
-int XMLManager::GetShortName(char*)
+// ---- GetShortName @ 0x00f4e940
+// 原库: 在入参里找最后一个 '\\' (0x5c), 命中就把其后部分 strncpy 进 0xf4e960 处
+// 0x100 字节的静态缓冲并返回该缓冲; 未命中原样返回入参.
+int XMLManager::GetShortName(char* name)
 {
-  return (int)0;
+  static char s_shortName[0x100];
+  if (name == 0) {
+    return 0;
+  }
+  char *pSlash = strrchr(name, '\\');
+  if (pSlash != 0) {
+    strncpy(s_shortName, pSlash + 1, 0x100);
+    return (int)(intptr_t)s_shortName;
+  }
+  return (int)(intptr_t)name;
 }
 
 int XMLManager::LoadLuaFromXml(char const*)
@@ -95,11 +134,6 @@ undefined4 XMLManager::getTextureHuires(char const*)
   return (undefined4)0;
 }
 
-undefined4 XMLManager::loadTextureTile(Ogre::XMLNode, int&, int&, _cg_tmpl_Ogre_TRect_int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
-{
-  return (undefined4)0;
-}
-
 void XMLManager::loadTextureTile(char const*, char const*, _cg_tmpl_Ogre_TRect_int)
 {
 }
@@ -109,9 +143,22 @@ undefined4 XMLManager::loadTextureTile(char const*, char const*, int&, int&, _cg
   return (undefined4)0;
 }
 
-int XMLManager::parseLuaFileInXml(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+// ---- parseLuaFileInXml @ 0x00f4f5b4
+// 原库: 文件名里没有 ".xml" 或以 "##" 开头时视为跳过, 返回 1; 否则转调 LoadLuaFromXml,
+// 失败就拼 "load xml file error: <path>" 弹 Error 框并返回 0.
+int XMLManager::parseLuaFileInXml(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const path)
 {
-  return (int)0;
+  std::string const &sPath = *reinterpret_cast<std::string const *>(&path);
+  if ((sPath.find(".xml") == std::string::npos) || (sPath.find("##") == 0)) {
+    return 1;
+  }
+  int iRet = LoadLuaFromXml(sPath.c_str());
+  if (iRet == 0) {
+    std::string strMsg("load xml file error: ");
+    strMsg += sPath;
+    Ogre::PopMessageBox(strMsg.c_str(), "Error");
+  }
+  return iRet;
 }
 
 int XMLManager::parseSingleTOCFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
@@ -119,9 +166,22 @@ int XMLManager::parseSingleTOCFile(_cg_tmpl_std_basic_string_char_std_char_trait
   return (int)0;
 }
 
-int XMLManager::parseUIInXml(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+// ---- parseUIInXml @ 0x00f4ed74
+// 与 parseLuaFileInXml 同形: ".xml" 缺席或以 "##" 开头则跳过, 否则走 LoadUIFromXmlWithOutLuaFile,
+// 失败拼 "load xml file error: <path>" 弹 Error 框.
+int XMLManager::parseUIInXml(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const path)
 {
-  return (int)0;
+  std::string const &sPath = *reinterpret_cast<std::string const *>(&path);
+  if ((sPath.find(".xml") == std::string::npos) || (sPath.find("##") == 0)) {
+    return 1;
+  }
+  int iRet = LoadUIFromXmlWithOutLuaFile(sPath.c_str(), false);
+  if (iRet == 0) {
+    std::string strMsg("load xml file error: ");
+    strMsg += sPath;
+    Ogre::PopMessageBox(strMsg.c_str(), "Error");
+  }
+  return iRet;
 }
 
 undefined4 XMLManager::requestCommonElement(char const*, char const*)

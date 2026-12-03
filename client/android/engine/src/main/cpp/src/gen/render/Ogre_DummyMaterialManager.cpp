@@ -14,13 +14,15 @@ DummyMaterialManager::DummyMaterialManager()
 }
 
 // ---- newShaderTechImpl @ 00e75ebc
+// ---- newShaderTechImpl @ 0x00e75ebc ----
 undefined4 DummyMaterialManager::newShaderTechImpl()
 {
   return 0;
 }
 
 // ---- newCompiledShader @ 00eb169c
-undefined4 DummyMaterialManager::newCompiledShader(Ogre::COMPILED_TYPE)
+// ---- newCompiledShader @ 0x00eb169c ----
+undefined4 DummyMaterialManager::newCompiledShader(Ogre::COMPILED_TYPE a1)
 {
   return 0;
 }

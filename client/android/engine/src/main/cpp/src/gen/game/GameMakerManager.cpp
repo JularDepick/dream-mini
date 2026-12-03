@@ -9,10 +9,6 @@ GameMakerManager::GameMakerManager()
 {
 }
 
-GameMakerManager::GameMakerManager(WorldManager*)
-{
-}
-
 GameMakerManager::~GameMakerManager()
 {
 }
@@ -219,11 +215,6 @@ undefined4 GameMakerManager::getRuleOptionVal(GAMEMAKER_RULE)
 undefined4 * GameMakerManager::getSpawnPoint(int)
 {
   return 0;
-}
-
-WCoord GameMakerManager::getSpawnPoint(int, ClientPlayer*)
-{
-  return WCoord();
 }
 
 undefined4 GameMakerManager::getTeamDieTimes(int)

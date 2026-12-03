@@ -8,11 +8,6 @@ Ogre::DecalNode::DecalNode()
 {
 }
 
-Ogre::DecalNode::DecalNode(Ogre::DecalData*)
-
-{
-}
-
 Ogre::DecalNode::~DecalNode()
 
 {
@@ -159,3 +154,7 @@ static_assert(offsetof(Ogre::Ogre_DecalNode_layout32, f014c_u32) == 332, "offset
 static_assert(offsetof(Ogre::Ogre_DecalNode_layout32, f0150_u32) == 336, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_DecalNode_layout32, f0154_u32) == 340, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_DecalNode_layout32, f0158_u32) == 344, "offset mismatch");
+
+Ogre::DecalNode::DecalNode(Ogre::DecalData*)
+{
+}

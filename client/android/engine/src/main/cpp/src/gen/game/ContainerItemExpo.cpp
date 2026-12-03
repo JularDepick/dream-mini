@@ -3,6 +3,8 @@
 #include "gen/game/ContainerItemExpo.h"
 #include "gen/game/BackPackGrid.h"
 #include "gen/th_abi.h"
+#include "game/World.h"
+#include "game/WorldContainer.h"
 
 ContainerItemExpo::ContainerItemExpo()
 {

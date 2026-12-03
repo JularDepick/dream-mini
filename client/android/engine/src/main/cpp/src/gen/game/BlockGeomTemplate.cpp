@@ -10,7 +10,7 @@ void BlockGeomTemplate::getBoundBox(WCoord&, WCoord&, unsigned int, float, int, 
 {
 }
 
-void BlockGeomTemplate::getClippedFaceVerts(BlockGeomMeshInfo&, unsigned int, float, float, float, float)
+void BlockGeomTemplate::getClippedFaceVerts(BlockGeomMeshInfo& a1, unsigned a2, float a3, float a4, float a5, float a6)
 {
 }
 
@@ -60,7 +60,7 @@ bool BlockGeomTemplate::getMeshVerts(GeomRawVertex*&, unsigned short*&, unsigned
   return (bool)0;
 }
 
-void BlockGeomTemplate::getModelFaceVerts(BlockGeomMeshInfo&, unsigned int, int, float, float, float, int)
+void BlockGeomTemplate::getModelFaceVerts(BlockGeomMeshInfo& a1, unsigned a2, int a3, float a4, float a5, float a6, int a7)
 {
 }
 
@@ -116,10 +116,6 @@ void BlockGeomTemplate::loadMeshSyncNotModelFile(BlockGeomTemplate::MeshConfig&)
 }
 
 void BlockGeomTemplate::loadQuad(BlockGeomMesh*, GeomRawVertex&, GeomRawVertex&, GeomRawVertex&, GeomRawVertex&)
-{
-}
-
-void BlockGeomTemplate::loadQuad(BlockGeomMesh*, Ogre::XMLNode&)
 {
 }
 

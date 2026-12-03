@@ -21,14 +21,16 @@ void HomelandColorHerbMaterial::init(int)
 {
 }
 
+// ---- getClassName @ 0x00dbcb9c
 int HomelandColorHerbMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"HomelandColorHerbMaterial";
 }
 
+// ---- getGeomName @ 0x00dbcbac
 int HomelandColorHerbMaterial::getGeomName()
 {
-  return (int)0;
+  return (int)(uintptr_t)"hurbs";
 }
 
 void HomelandColorHerbMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
@@ -55,8 +57,15 @@ void HomelandColorHerbMaterial::onBlockRemoved(World*, WCoord const&, int, int)
 {
 }
 
-void HomelandColorHerbMaterial::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)
+// ---- dropBlockAsItem @ 0x00dbcbb8 ----
+void HomelandColorHerbMaterial::dropBlockAsItem(World* param_2, WCoord const& param_3, int param_4, BLOCK_MINE_TYPE param_5, float param_6)
 {
+  uintptr_t p1 = (uintptr_t)param_2;
+  uintptr_t p2 = (uintptr_t)&param_3;
+  auto p3 = (int32_t)param_4;
+  auto p4 = param_5;
+  auto p5 = (float)param_6;
+  return;
 }
 
 int HomelandColorHerbMaterial::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)

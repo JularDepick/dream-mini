@@ -10,6 +10,12 @@
 #include "gen/physics/physx_ptr_slot.h"
 
 #include <stddef.h>
+#include "gen/physics/physx_fpu.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 
@@ -86,8 +92,12 @@ undefined4 physx::NpRigidDynamic::NpActorTemplate_vt9()
   return (undefined4)0;
 }
 
-void physx::NpRigidDynamic::NpRigidActorTemplate(float)
+// ---- NpRigidActorTemplate @ 012e3c44 ----
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void physx::NpRigidDynamic::NpRigidActorTemplate(float p1)
 {
+  *thAt<0xc, uint32_t>(this) = p1;
+  return;
 }
 
 void physx::NpRigidDynamic::NpRigidActorTemplate(physx::PxActorFlag::Enum, bool)
@@ -448,7 +458,8 @@ void physx::NpRigidDynamic::NpRigidActorTemplate(physx::PxSerializationContext&)
 {
 }
 
-void physx::NpRigidDynamic::NpRigidActorTemplate(physx::PxDeserializationContext&)
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void physx::NpRigidDynamic::NpRigidActorTemplate(physx::PxDeserializationContext& p1)
 {
 }
 

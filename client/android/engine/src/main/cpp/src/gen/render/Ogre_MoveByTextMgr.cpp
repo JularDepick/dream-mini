@@ -6,10 +6,6 @@ Ogre::MoveByTextMgr::MoveByTextMgr()
 {
 }
 
-Ogre::MoveByTextMgr::MoveByTextMgr(int)
-{
-}
-
 Ogre::MoveByTextMgr::~MoveByTextMgr()
 {
 }

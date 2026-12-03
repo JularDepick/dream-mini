@@ -15,14 +15,6 @@ Ogre::Model::Model()
 {
 }
 
-Ogre::Model::Model(_cg_tmpl_std_vector_Ogre_ModelInstanceData_std_allocator_Ogre_ModelInstanceData)
-{
-}
-
-Ogre::Model::Model(Ogre::ModelData*, bool)
-{
-}
-
 Ogre::Model::~Model()
 {
 }
@@ -89,10 +81,6 @@ void Ogre::Model::ResourceLoaded(Ogre::Resource*, void*)
 {
 }
 
-void Ogre::Model::AddAnimation(Ogre::FixedString&)
-{
-}
-
 // ---- AddAnimation @ 0x00ed683c ----
 // 反编译: +0x118 的 ModelData 非空时委派 addAnimation(res,0,0x118,param_4);
 // 重建侧 addAnimation 只接 (AnimationData*, bool), 末两参无具名对应, 按既有口径传 false.
@@ -113,10 +101,6 @@ void Ogre::Model::ExchangeAvatarTexture(_cg_ns_Ogre_Model_Avatar_Parts, Ogre::Te
 }
 
 void Ogre::Model::FillAvatarColor(_cg_ns_Ogre_Model_Avatar_Parts, Ogre::TextureData*, Ogre::TextureData*, Ogre::ColourValue*, int)
-{
-}
-
-void Ogre::Model::FillAvatarColor(_cg_ns_Ogre_Model_Avatar_Parts, Ogre::TextureData*, Ogre::TextureData*, int, Ogre::ColourValue)
 {
 }
 
@@ -384,11 +368,6 @@ void Ogre::Model::insertCustomKeyFrame(int sequenceId, Ogre::FixedString boneNam
   }
 }
 
-undefined4 Ogre::Model::load(Ogre::ModelData*)
-{
-  return (undefined4)0;
-}
-
 int Ogre::Model::load(char const*)
 {
   return (int)0;
@@ -540,15 +519,15 @@ void Ogre::Model::setTexture(Ogre::FixedString const&, Ogre::Texture*, char cons
 {
 }
 
+void Ogre::Model::setTextureByID(int, char const*)
+{
+}
+
 void Ogre::Model::setTextureByID(int, Ogre::Texture*)
 {
 }
 
 void Ogre::Model::setTextureByID(int, Ogre::TextureDataLoader*)
-{
-}
-
-void Ogre::Model::setTextureByID(int, char const*)
 {
 }
 

@@ -6,10 +6,6 @@ VehicleBlockTickMgr::VehicleBlockTickMgr()
 {
 }
 
-VehicleBlockTickMgr::VehicleBlockTickMgr(World*, VehicleWorld*)
-{
-}
-
 VehicleBlockTickMgr::~VehicleBlockTickMgr()
 {
 }

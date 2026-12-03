@@ -3,6 +3,8 @@
 #include "gen/game/ClientActorLaser.h"
 #include "game/World.h"
 #include "gen/th_abi.h"
+#include "game/ClientActor.h"
+#include "game/ClientActorProjectile.h"
 
 ClientActorLaser::ClientActorLaser()
 {
@@ -20,7 +22,7 @@ void ClientActorLaser::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void ClientActorLaser::load(void const*, int)
+void ClientActorLaser::load(uintptr_t p1, int n2)
 {
 }
 
@@ -30,7 +32,7 @@ undefined4 ClientActorLaser::needSaveInChunk()
   return 0;
 }
 
-void ClientActorLaser::enterWorld(World*)
+void ClientActorLaser::enterWorld(World* a1)
 {
 }
 
@@ -83,7 +85,7 @@ void ClientActorLaser::onImpactWithActor(ClientActor*)
 {
 }
 
-void ClientActorLaser::onImpactWithBlock(WCoord const*, int)
+void ClientActorLaser::onImpactWithBlock(WCoord const* a1, int a2)
 {
 }
 

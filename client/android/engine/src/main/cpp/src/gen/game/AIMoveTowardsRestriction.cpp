@@ -10,10 +10,6 @@ AIMoveTowardsRestriction::AIMoveTowardsRestriction()
 {
 }
 
-AIMoveTowardsRestriction::AIMoveTowardsRestriction(ClientMob*, float)
-{
-}
-
 // ---- ~AIMoveTowardsRestriction @ 0x006b47b0
 AIMoveTowardsRestriction::~AIMoveTowardsRestriction()
 {

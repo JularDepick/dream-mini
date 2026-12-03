@@ -7,10 +7,6 @@ TackleState::TackleState()
 {
 }
 
-TackleState::TackleState(PlayerControl*)
-{
-}
-
 TackleState::~TackleState()
 {
 }

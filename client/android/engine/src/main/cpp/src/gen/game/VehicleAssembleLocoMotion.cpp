@@ -4,12 +4,15 @@
 #include "gen/render/Ogre_Quaternion.h"
 #include "gen/physics/physx_PxVehicleDriveDynData.h"
 #include "gen/th_abi.h"
+#include "gen/render/Ogre_PhysXScene.h"
+#include "gen/render/Ogre_VehicleManager.h"
+#include "gen/render/Ogre_VehicleArticulationManager.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 
 VehicleAssembleLocoMotion::VehicleAssembleLocoMotion()
-{
-}
-
-VehicleAssembleLocoMotion::VehicleAssembleLocoMotion(ClientActor*)
 {
 }
 
@@ -43,11 +46,13 @@ void VehicleAssembleLocoMotion::updateBindActor()
 {
 }
 
-void VehicleAssembleLocoMotion::detachPhysActor()
+
+
+void VehicleAssembleLocoMotion::attachPhysActor(_cg_tmpl_std_vector_Ogre_BoxMesh_std_allocator_Ogre_BoxMesh_const, _cg_tmpl_std_vector_Ogre_RAWMesh_std_allocator_Ogre_RAWMesh_const, Ogre::VehicleCreateParam&, int)
 {
 }
 
-void VehicleAssembleLocoMotion::attachPhysActor(_cg_tmpl_std_vector_Ogre_BoxMesh_std_allocator_Ogre_BoxMesh_const, _cg_tmpl_std_vector_Ogre_RAWMesh_std_allocator_Ogre_RAWMesh_const, Ogre::VehicleCreateParam&, int)
+void VehicleAssembleLocoMotion::detachPhysActor()
 {
 }
 
@@ -220,8 +225,20 @@ void VehicleAssembleLocoMotion::rotate(float, float, float)
   return;
 }
 
+// ---- setFocus @ 0x00d7f048 ----
 void VehicleAssembleLocoMotion::setFocus()
 {
+  uint32_t uVar1;
+
+  if ((*thAt<0x1a4, int32_t>(this)) != 0) {
+    uVar1 = (uint32_t)((Ogre::PhysXScene *)(uintptr_t)(*(uint32_t *)((uintptr_t)(*thAt<0xa0, uint32_t>(this)) + 0x5c)))->GetVehicleManager();
+    ((Ogre::VehicleManager *)(uintptr_t)uVar1)->setFocusVehicle((physx::PxVehicleWheels *)(uintptr_t)(*thAt<0x1a4, uint32_t>(this)));
+  }
+  if ((*thAt<0x224, int32_t>(this)) != 0) {
+    uVar1 = (uint32_t)((Ogre::PhysXScene *)(uintptr_t)(*(uint32_t *)((uintptr_t)(*thAt<0xa0, uint32_t>(this)) + 0x5c)))->GetVehicleManager();
+    ((Ogre::VehicleArticulationManager *)(uintptr_t)uVar1)->setFocusVehicleArticulation((Ogre::VehicleArticulation *)(uintptr_t)(*thAt<0x224, uint32_t>(this)));
+  }
+  return;
 }
 
 // ---- setSteerLeftAnalog @ 00d7ef80 ----
@@ -258,8 +275,20 @@ void VehicleAssembleLocoMotion::stop()
   return;
 }
 
+// ---- unsetFocus @ 0x00d7f084 ----
 void VehicleAssembleLocoMotion::unsetFocus()
 {
+  uint32_t uVar1;
+
+  if ((*thAt<0x1a4, int32_t>(this)) != 0) {
+    uVar1 = (uint32_t)((Ogre::PhysXScene *)(uintptr_t)(*(uint32_t *)((uintptr_t)(*thAt<0xa0, uint32_t>(this)) + 0x5c)))->GetVehicleManager();
+    ((Ogre::VehicleManager *)(uintptr_t)uVar1)->setFocusVehicle((physx::PxVehicleWheels *)0);
+  }
+  if ((*thAt<0x224, int32_t>(this)) != 0) {
+    uVar1 = (uint32_t)((Ogre::PhysXScene *)(uintptr_t)(*(uint32_t *)((uintptr_t)(*thAt<0xa0, uint32_t>(this)) + 0x5c)))->GetVehicleManager();
+    ((Ogre::VehicleArticulationManager *)(uintptr_t)uVar1)->setFocusVehicleArticulation((Ogre::VehicleArticulation *)0);
+  }
+  return;
 }
 
 void VehicleAssembleLocoMotion::updateVehiclePhysic(_cg_tmpl_std_vector_Ogre_VehicleCreateMesh_std_allocator_Ogre_VehicleCreateMesh_const, _cg_tmpl_std_vector_Ogre_VehicleCreateParam_std_allocator_Ogre_VehicleCreateParam, _cg_tmpl_std_vector_Ogre_JointCreateParam_std_allocator_Ogre_JointCreateParam, _cg_tmpl_std_vector_Ogre_DynamicCreateParam_std_allocator_Ogre_DynamicCreateParam, _cg_tmpl_std_vector_VehicleRopeNode_std_allocator_VehicleRopeNode)

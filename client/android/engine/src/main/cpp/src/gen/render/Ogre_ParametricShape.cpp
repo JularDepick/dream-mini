@@ -11,7 +11,6 @@ Ogre::ParametricShape::ParametricShape()
 }
 
 Ogre::ParametricShape::ParametricShape(Ogre::ParamShapeData*)
-
 {
 }
 

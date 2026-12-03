@@ -12,10 +12,6 @@ AIFollowOwner::AIFollowOwner()
 {
 }
 
-AIFollowOwner::AIFollowOwner(ClientMob*, float, int, int, int)
-{
-}
-
 // ---- ~AIFollowOwner @ 006af210
 AIFollowOwner::~AIFollowOwner()
 {

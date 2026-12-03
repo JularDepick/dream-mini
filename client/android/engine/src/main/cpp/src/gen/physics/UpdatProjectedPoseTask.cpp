@@ -11,9 +11,9 @@ UpdatProjectedPoseTask::~UpdatProjectedPoseTask()
   return;
 }
 
-int UpdatProjectedPoseTask::getName()
+const char* UpdatProjectedPoseTask::getName() const
 {
-  return (int)0;
+  return "ScScene.UpdatProjectedPoseTask";
 }
 
 void UpdatProjectedPoseTask::runInternal()

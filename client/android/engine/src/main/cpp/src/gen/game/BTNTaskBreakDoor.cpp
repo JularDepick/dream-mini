@@ -18,9 +18,10 @@ BTNTaskBreakDoor::~BTNTaskBreakDoor()
   return;
 }
 
+// ---- GetType @ 0x00fc3308
 int BTNTaskBreakDoor::GetType() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BTNTaskBreakDoor";
 }
 
 // ---- OnStart @ 0x00fc35b8 ----

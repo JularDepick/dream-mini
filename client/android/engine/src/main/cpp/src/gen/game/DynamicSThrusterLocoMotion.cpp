@@ -6,10 +6,6 @@ DynamicSThrusterLocoMotion::DynamicSThrusterLocoMotion()
 {
 }
 
-DynamicSThrusterLocoMotion::DynamicSThrusterLocoMotion(VehicleDynamic*)
-{
-}
-
 DynamicSThrusterLocoMotion::~DynamicSThrusterLocoMotion()
 {
 }
@@ -27,6 +23,10 @@ void DynamicSThrusterLocoMotion::updateQuat()
 }
 
 void DynamicSThrusterLocoMotion::updatePos()
+{
+}
+
+DynamicSThrusterLocoMotion::DynamicSThrusterLocoMotion(VehicleDynamic*)
 {
 }
 

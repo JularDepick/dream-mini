@@ -2,6 +2,7 @@
 // class: BlockChestInitial
 #include "gen/game/BlockChestInitial.h"
 #include "gen/game/BaseSection.h"
+#include "game/ClientActor.h"
 
 BlockChestInitial::BlockChestInitial()
 {
@@ -15,9 +16,10 @@ BlockChestInitial::~BlockChestInitial()
   return;
 }
 
+// ---- getClassName @ 0x00d9c46c
 int BlockChestInitial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockChestInitial";
 }
 
 // ---- hasContainer @ 00d9c478
@@ -39,8 +41,12 @@ void BlockChestInitial::onBlockRemoved(World*, WCoord const&, int, int)
 {
 }
 
-void BlockChestInitial::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)
+// ---- onBlockPlacedBy @ 0x00d9c4b0
+void BlockChestInitial::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlayer* a3)
 {
+  uintptr_t _t0 = ((ClientActor *)(uintptr_t)(a3))->getCurPlaceDir();
+  uintptr_t _t1 = (*(uintptr_t (*)(void *))(*(uintptr_t *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)) + 0x50))((void *)(uintptr_t)(*(uint32_t *)(uintptr_t)(a1)));
+  return;
 }
 
 undefined4 BlockChestInitial::onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&)
@@ -48,6 +54,7 @@ undefined4 BlockChestInitial::onTrigger(World*, WCoord const&, DirectionType, Cl
   return (undefined4)0;
 }
 
+// ---- getBlockGeomID @ 0x00d9c47c
 int BlockChestInitial::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   int const *c = reinterpret_cast<int const *>(&arg4);
@@ -58,6 +65,7 @@ int BlockChestInitial::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, W
   return 1;
 }
 
+// ---- getProtoBlockGeomID @ 0x00d9c4a4
 int BlockChestInitial::getProtoBlockGeomID(int *arg1, int *arg2)
 {
   *arg1 = 0;

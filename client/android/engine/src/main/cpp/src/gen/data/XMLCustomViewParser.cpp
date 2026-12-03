@@ -21,9 +21,15 @@ XMLCustomViewParser::~XMLCustomViewParser()
   return;
 }
 
-undefined4 XMLCustomViewParser::LoadUIObjectParam(UIObject*, Ogre::XMLNode, bool)
+// ---- LoadUIObjectParam @ 0x00f7ef40
+// 原库: 转调 XMLLayoutFrameParser 版, 再把 UIObject 挂到 this+0xc; 末尾取一次 camera
+// 属性, 其结果不被任何后续指令消费.
+undefined4 XMLCustomViewParser::LoadUIObjectParam(UIObject *p1, Ogre::XMLNode v2, bool b3)
 {
-  return (undefined4)0;
+  XMLLayoutFrameParser::LoadUIObjectParam(p1, v2, b3);
+  *(uint32_t *)((char *)this + 0x0c) = (uint32_t)(uintptr_t)p1;
+  (void)v2.hasAttrib("camera");
+  return (undefined4)1;
 }
 
 static_assert(sizeof(XMLCustomViewParser_layout32) == 16, "sizeof mismatch for XMLCustomViewParser");

@@ -2,6 +2,7 @@
 // class: ContainerWorksite
 #include "gen/game/ContainerWorksite.h"
 #include "gen/game/WCoord.h"
+#include "gen/th_abi.h"
 
 ContainerWorksite::ContainerWorksite()
 {
@@ -77,12 +78,112 @@ void ContainerWorksite::createMachine(World*, WCoord, WCoord, int)
 {
 }
 
+// ---- initMachine @ 0x0071c0fc ----
 void ContainerWorksite::initMachine()
 {
+  int32_t iVar1 = 0;
+  int32_t iVar2 = 0;
+  int32_t iVar3 = 0;
+  int32_t iVar4 = 0;
+  int32_t iVar5 = 0;
+  int32_t iVar6 = 0;
+  iVar2 = *thAt<0x68, int32_t>(this);
+  iVar3 = (iVar2 + *thAt<0x5C, int32_t>(this));
+  iVar1 = *thAt<0x64, int32_t>(this);
+  iVar4 = *thAt<0x6C, int32_t>(this);
+  iVar6 = (*thAt<0x58, int32_t>(this) + iVar1);
+  iVar5 = (iVar4 + *thAt<0x60, int32_t>(this));
+  if ((*thAt<0x58, int32_t>(this) < 0x1))
+  {
+    *thAt<0x78, int32_t>(this) = iVar6;
+    *thAt<0x84, int32_t>(this) = iVar1;
+  }
+  else
+  {
+    *thAt<0x78, int32_t>(this) = iVar1;
+    *thAt<0x84, int32_t>(this) = iVar6;
+  }
+  if ((*thAt<0x5C, int32_t>(this) < 0x1))
+  {
+    *thAt<0x7C, int32_t>(this) = iVar3;
+    *thAt<0x88, int32_t>(this) = iVar2;
+  }
+  else
+  {
+    *thAt<0x7C, int32_t>(this) = iVar2;
+    *thAt<0x88, int32_t>(this) = iVar3;
+  }
+  iVar1 = iVar4;
+  if ((*thAt<0x60, int32_t>(this) < 0x1))
+  {
+    iVar1 = iVar5;
+    iVar5 = iVar4;
+  }
+  *thAt<0x80, int32_t>(this) = iVar1;
+  *thAt<0x8C, int32_t>(this) = iVar5;
+  return;
 }
 
-void ContainerWorksite::setDim(int)
+// ---- setDim @ 0x0071c174 ----
+void ContainerWorksite::setDim(int param_2)
 {
+  auto p1 = (int32_t)param_2;
+  int32_t iVar1 = 0;
+  uint32_t uVar2 = 0;
+  if ((*thAt<0x68, int32_t>(this) == (-0x1)))
+  {
+    *thAt<0x64, uint32_t>(this) = *thAt<0x28, uint32_t>(this);
+    *thAt<0x68, uint32_t>(this) = *thAt<0x2C, uint32_t>(this);
+    *thAt<0x6C, uint32_t>(this) = *thAt<0x30, uint32_t>(this);
+  }
+  if ((p1 == 0x0))
+  {
+    uVar2 = (*thAt<0x58, int32_t>(this) >> 0x1f);
+    *thAt<0x58, uint32_t>(this) = ((*thAt<0x58, int32_t>(this) + uVar2) ^ uVar2);
+    uVar2 = (*thAt<0x5C, int32_t>(this) >> 0x1f);
+    *thAt<0x5C, uint32_t>(this) = ((*thAt<0x5C, int32_t>(this) + uVar2) ^ uVar2);
+    uVar2 = (*thAt<0x60, int32_t>(this) >> 0x1f);
+    *thAt<0x60, uint32_t>(this) = ((*thAt<0x60, int32_t>(this) + uVar2) ^ uVar2);
+    *thAt<0x64, int32_t>(this) = (*thAt<0x64, int32_t>(this) + 0x1);
+  }
+  else
+    if ((p1 == 0x1))
+    {
+      uVar2 = (*thAt<0x58, int32_t>(this) >> 0x1f);
+      *thAt<0x58, uint32_t>(this) = ((uVar2 - *thAt<0x58, int32_t>(this)) ^ uVar2);
+      uVar2 = (*thAt<0x5C, int32_t>(this) >> 0x1f);
+      *thAt<0x5C, uint32_t>(this) = ((*thAt<0x5C, int32_t>(this) + uVar2) ^ uVar2);
+      uVar2 = (*thAt<0x60, int32_t>(this) >> 0x1f);
+      *thAt<0x60, uint32_t>(this) = ((uVar2 - *thAt<0x60, int32_t>(this)) ^ uVar2);
+      *thAt<0x64, int32_t>(this) = (*thAt<0x64, int32_t>(this) + (-0x1));
+    }
+    else
+      if ((p1 == 0x2))
+      {
+        iVar1 = *thAt<0x58, int32_t>(this);
+        uVar2 = (*thAt<0x60, int32_t>(this) >> 0x1f);
+        *thAt<0x58, uint32_t>(this) = ((uVar2 - *thAt<0x60, int32_t>(this)) ^ uVar2);
+        uVar2 = (*thAt<0x5C, int32_t>(this) >> 0x1f);
+        *thAt<0x5C, uint32_t>(this) = ((*thAt<0x5C, int32_t>(this) + uVar2) ^ uVar2);
+        uVar2 = (iVar1 >> 0x1f);
+        *thAt<0x60, uint32_t>(this) = ((iVar1 + uVar2) ^ uVar2);
+        *thAt<0x6C, int32_t>(this) = (*thAt<0x6C, int32_t>(this) + 0x1);
+      }
+      else
+        if ((p1 == 0x3))
+        {
+          iVar1 = *thAt<0x58, int32_t>(this);
+          uVar2 = (*thAt<0x60, int32_t>(this) >> 0x1f);
+          *thAt<0x58, uint32_t>(this) = ((*thAt<0x60, int32_t>(this) + uVar2) ^ uVar2);
+          uVar2 = (*thAt<0x5C, int32_t>(this) >> 0x1f);
+          *thAt<0x5C, uint32_t>(this) = ((*thAt<0x5C, int32_t>(this) + uVar2) ^ uVar2);
+          uVar2 = (iVar1 >> 0x1f);
+          *thAt<0x60, uint32_t>(this) = ((uVar2 - iVar1) ^ uVar2);
+          *thAt<0x6C, int32_t>(this) = (*thAt<0x6C, int32_t>(this) + (-0x1));
+        }
+  *thAt<0x70, int32_t>(this) = p1;
+  ContainerWorksite::initMachine();
+  return;
 }
 
 static_assert(sizeof(ContainerWorksite_layout32) == 160, "sizeof mismatch for ContainerWorksite");

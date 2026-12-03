@@ -7,6 +7,12 @@
 #include "gen/physics/physx_ptr_slot.h"
 
 #include <stddef.h>
+#include "gen/th_abi.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 
@@ -141,8 +147,10 @@ void physx::Gu::ConvexMesh::_vt19()
 {
 }
 
+// ---- _vt20 @ 01501b7c ----
 void physx::Gu::ConvexMesh::_vt20()
 {
+  return;
 }
 
 void physx::Gu::ConvexMesh::_vt21()
@@ -157,7 +165,8 @@ void physx::Gu::ConvexMesh::onRefCountZero_vt23()
 {
 }
 
-void physx::Gu::ConvexMesh::importExtraData(physx::PxDeserializationContext&)
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void physx::Gu::ConvexMesh::importExtraData(physx::PxDeserializationContext& p1)
 {
 }
 

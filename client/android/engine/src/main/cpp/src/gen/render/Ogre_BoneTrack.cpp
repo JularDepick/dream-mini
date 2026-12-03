@@ -66,7 +66,6 @@ Ogre::BaseObject* Ogre::BoneTrack::newObject()
 // ---- optimize @ 0x00eb71b4
 void Ogre::BoneTrack::optimize()
 {
-
 }
 
 // ---- setBoneInfo @ 0x00eb6e40 ----

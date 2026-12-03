@@ -8,10 +8,6 @@ CTriggerObjLibManager::CTriggerObjLibManager()
 {
 }
 
-CTriggerObjLibManager::CTriggerObjLibManager(WorldManager*, bool)
-{
-}
-
 CTriggerObjLibManager::~CTriggerObjLibManager()
 {
 }
@@ -81,8 +77,16 @@ void CTriggerObjLibManager::ModefyActorName(int arg1, char* arg2)
   return;
 }
 
-void CTriggerObjLibManager::ModifyAreaNameByUUID(int, char*)
+// ---- ModifyAreaNameByUUID @ 0x00b17430 ----
+void CTriggerObjLibManager::ModifyAreaNameByUUID(int a1, char* a2)
 {
+  uintptr_t _t0 = CTriggerObjLibManager::getAreaToolMgr();
+  if (_t0) {
+    if (a2) {
+      *(uint8_t *)((uintptr_t)this + 0x0) = 1;
+      reinterpret_cast<CTriggerAreaToolManager *>((uintptr_t)(_t0))->ModifyName(a1, a2);
+    }
+  }
 }
 
 // ---- ModifyPositionNameByUUID @ 00b1763c ----

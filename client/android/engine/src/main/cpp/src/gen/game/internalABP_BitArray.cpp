@@ -6,10 +6,6 @@ internalABP::BitArray::BitArray()
 {
 }
 
-internalABP::BitArray::BitArray(unsigned int)
-{
-}
-
 // ---- ~BitArray @ 0x01310c38 ----
 internalABP::BitArray::~BitArray()
 {

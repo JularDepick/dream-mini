@@ -6,12 +6,10 @@ EcosysUnitJar::EcosysUnitJar()
 {
 }
 
-EcosysUnitJar::EcosysUnitJar(int, int)
-{
-}
-
+// ---- ~EcosysUnitJar @ 0x00e0e8b8 ----
 EcosysUnitJar::~EcosysUnitJar()
 {
+  return;
 }
 
 int EcosysUnitJar::addToWorld(WorldProxy*, ChunkRandGen&, WCoord const&)

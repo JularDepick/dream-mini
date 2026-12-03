@@ -4,17 +4,22 @@
 #include "gen/game/WCoord.h"
 #include "gen/th_abi.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/MiniCodeManager.h"
+#include "gen/game/MiniCodeRole.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 UndoOperationRolePosition::UndoOperationRolePosition()
 {
 }
 
-UndoOperationRolePosition::UndoOperationRolePosition(int, WCoord, float, WCoord, float)
-{
-}
-
+// ---- ~UndoOperationRolePosition @ 0x00fcdf08 ----
 UndoOperationRolePosition::~UndoOperationRolePosition()
 {
+  return;
 }
 
 // ---- undo @ 00fce06c ----

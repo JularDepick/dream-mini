@@ -15,9 +15,10 @@ BlockLuker::~BlockLuker()
   return;
 }
 
+// ---- getClassName @ 0x00dc84cc
 int BlockLuker::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"BlockLuker";
 }
 
 void BlockLuker::blockTick(World*, WCoord const&)
@@ -69,6 +70,7 @@ undefined4 BlockLuker::convertDirToData(int arg1, int arg2)
   return ((arg1 & 8) + arg2);
 }
 
+// ---- getBlockGeomID @ 0x00dc8560
 int BlockLuker::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCoord const &arg4)
 {
   int const *c = reinterpret_cast<int const *>(&arg4);

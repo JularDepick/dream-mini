@@ -11,13 +11,15 @@ physx::Dy::SolverArticulationUpdateTask::~SolverArticulationUpdateTask()
 {
 }
 
+// ---- run @ 01251364 ----
 void physx::Dy::SolverArticulationUpdateTask::run()
 {
+  return;
 }
 
-int physx::Dy::SolverArticulationUpdateTask::getName()
+const char* physx::Dy::SolverArticulationUpdateTask::getName() const
 {
-  return (int)0;
+  return "SolverArticulationUpdateTask";
 }
 
 void physx::Dy::SolverArticulationUpdateTask::addReference()

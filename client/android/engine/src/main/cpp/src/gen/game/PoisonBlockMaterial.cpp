@@ -14,9 +14,10 @@ PoisonBlockMaterial::~PoisonBlockMaterial()
   return;
 }
 
+// ---- getClassName @ 0x006d2b58
 int PoisonBlockMaterial::getClassName() const
 {
-  return (int)0;
+  return (int)(uintptr_t)"PoisonBlockMaterial";
 }
 
 // ---- getTickRandomly @ 006d2b64
@@ -54,9 +55,11 @@ uint PoisonBlockMaterial::canPutOntoPos(WorldProxy*, WCoord const&)
   return (uint)0;
 }
 
+// ---- newObject @ 006c4558 ----
 undefined4 PoisonBlockMaterial::newObject()
 {
-  return (undefined4)0;
+  // 原库 func_0x00a37a0c(0xa4) 分配后就地构造本类.
+  return (undefined4)(uintptr_t)new PoisonBlockMaterial();
 }
 
 static_assert(sizeof(PoisonBlockMaterial_layout32) == 196, "sizeof mismatch for PoisonBlockMaterial");

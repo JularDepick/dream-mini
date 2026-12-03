@@ -3,8 +3,17 @@
 #include "gen/game/MapEditCmdBase.h"
 #include "gen/th_abi.h"
 
+// ---- MapEditCmdBase @ 0x00DF45F0 ----
 MapEditCmdBase::MapEditCmdBase()
 {
+  *thAt<0x4, uint32_t>(this) = 0;
+  *thAt<0x8, uint32_t>(this) = 0;
+  *thAt<0xC, uint32_t>(this) = 0;
+  *thAt<0x14, uint32_t>(this) = 0;
+  *thAt<0x18, uint32_t>(this) = 0;
+  *thAt<0x24, uint32_t>(this) = 0;
+  *thAt<0x1C, uint32_t>(this) = ((uintptr_t)this + 0x14);
+  *thAt<0x20, uint32_t>(this) = ((uintptr_t)this + 0x14);
 }
 
 MapEditCmdBase::~MapEditCmdBase()

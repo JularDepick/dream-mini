@@ -6,10 +6,6 @@ Ogre::ResLoadThread::ResLoadThread()
 {
 }
 
-Ogre::ResLoadThread::ResLoadThread(Ogre::ResourceManager*)
-{
-}
-
 Ogre::ResLoadThread::~ResLoadThread()
 {
 }

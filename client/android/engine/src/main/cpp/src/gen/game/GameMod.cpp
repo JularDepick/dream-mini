@@ -2,12 +2,9 @@
 // class: GameMod
 #include "gen/game/GameMod.h"
 #include "gen/game/MonsterDef.h"
+#include "gen/th_abi.h"
 
 GameMod::GameMod()
-{
-}
-
-GameMod::GameMod(IdAllocated)
 {
 }
 
@@ -43,8 +40,90 @@ void GameMod::addExportKeyInnedId(CustomType, _cg_tmpl_std_basic_string_char_std
 {
 }
 
+// ---- clearAllocatedID @ 0x007a9414 ----
 void GameMod::clearAllocatedID()
 {
+  *thAt<0x4C, uint32_t>(this) = 0x1;
+  *thAt<0x60, uint32_t>(this) = 0x2;
+  *thAt<0x74, uint32_t>(this) = 0x3;
+  *thAt<0x3C, uint32_t>(this) = 0xffffffff;
+  *thAt<0x40, uint32_t>(this) = 0xffffffff;
+  *thAt<0x44, uint32_t>(this) = 0xffffffff;
+  *thAt<0x50, uint32_t>(this) = 0xffffffff;
+  *thAt<0x54, uint32_t>(this) = 0xffffffff;
+  *thAt<0x58, uint32_t>(this) = 0xffffffff;
+  *thAt<0x64, uint32_t>(this) = 0xffffffff;
+  *thAt<0x68, uint32_t>(this) = 0xffffffff;
+  *thAt<0x6C, uint32_t>(this) = 0xffffffff;
+  *thAt<0x78, uint32_t>(this) = 0xffffffff;
+  *thAt<0x7C, uint32_t>(this) = 0xffffffff;
+  *thAt<0x38, uint32_t>(this) = 0x0;
+  *thAt<0x48, uint32_t>(this) = 0x0;
+  *thAt<0x5C, uint32_t>(this) = 0x0;
+  *thAt<0x70, uint32_t>(this) = 0x0;
+  *thAt<0x80, uint32_t>(this) = 0xffffffff;
+  *thAt<0x84, uint32_t>(this) = 0x0;
+  *thAt<0x88, uint32_t>(this) = 0x4;
+  *thAt<0x8C, uint32_t>(this) = 0xffffffff;
+  *thAt<0x90, uint32_t>(this) = 0xffffffff;
+  *thAt<0x94, uint32_t>(this) = 0xffffffff;
+  *thAt<0x98, uint32_t>(this) = 0x0;
+  *thAt<0x9C, uint32_t>(this) = 0x5;
+  *thAt<0xA0, uint32_t>(this) = 0xffffffff;
+  *thAt<0xA4, uint32_t>(this) = 0xffffffff;
+  *thAt<0xA8, uint32_t>(this) = 0xffffffff;
+  *thAt<0xAC, uint32_t>(this) = 0x0;
+  *thAt<0xB0, uint32_t>(this) = 0x6;
+  *thAt<0xB4, uint32_t>(this) = 0xffffffff;
+  *thAt<0xB8, uint32_t>(this) = 0xffffffff;
+  *thAt<0xBC, uint32_t>(this) = 0xffffffff;
+  *thAt<0xC0, uint32_t>(this) = 0x0;
+  *thAt<0xC4, uint32_t>(this) = 0x7;
+  *thAt<0xC8, uint32_t>(this) = 0xffffffff;
+  *thAt<0xCC, uint32_t>(this) = 0xffffffff;
+  *thAt<0xD0, uint32_t>(this) = 0xffffffff;
+  *thAt<0xD4, uint32_t>(this) = 0x0;
+  *thAt<0xD8, uint32_t>(this) = 0x8;
+  *thAt<0xDC, uint32_t>(this) = 0xffffffff;
+  *thAt<0xE0, uint32_t>(this) = 0xffffffff;
+  *thAt<0xE4, uint32_t>(this) = 0xffffffff;
+  *thAt<0xE8, uint32_t>(this) = 0x0;
+  *thAt<0xEC, uint32_t>(this) = 0x9;
+  *thAt<0xF0, uint32_t>(this) = 0xffffffff;
+  *thAt<0xF4, uint32_t>(this) = 0xffffffff;
+  *thAt<0xF8, uint32_t>(this) = 0xffffffff;
+  *thAt<0xFC, uint32_t>(this) = 0x0;
+  *thAt<0x100, uint32_t>(this) = 0xA;
+  *thAt<0x104, uint32_t>(this) = 0xffffffff;
+  *thAt<0x108, uint32_t>(this) = 0xffffffff;
+  *thAt<0x10C, uint32_t>(this) = 0xffffffff;
+  *thAt<0x110, uint32_t>(this) = 0x0;
+  *thAt<0x114, uint32_t>(this) = 0xB;
+  *thAt<0x118, uint32_t>(this) = 0xffffffff;
+  *thAt<0x11C, uint32_t>(this) = 0xffffffff;
+  *thAt<0x120, uint32_t>(this) = 0xffffffff;
+  *thAt<0x124, uint32_t>(this) = 0x0;
+  *thAt<0x128, uint32_t>(this) = 0xC;
+  *thAt<0x12C, uint32_t>(this) = 0xffffffff;
+  *thAt<0x130, uint32_t>(this) = 0xffffffff;
+  *thAt<0x134, uint32_t>(this) = 0xffffffff;
+  *thAt<0x138, uint32_t>(this) = 0x0;
+  *thAt<0x13C, uint32_t>(this) = 0xD;
+  *thAt<0x140, uint32_t>(this) = 0xffffffff;
+  *thAt<0x144, uint32_t>(this) = 0xffffffff;
+  *thAt<0x148, uint32_t>(this) = 0xffffffff;
+  *thAt<0x14C, uint32_t>(this) = 0x0;
+  *thAt<0x150, uint32_t>(this) = 0xE;
+  *thAt<0x154, uint32_t>(this) = 0xffffffff;
+  *thAt<0x158, uint32_t>(this) = 0xffffffff;
+  *thAt<0x15C, uint32_t>(this) = 0xffffffff;
+  *thAt<0x160, uint32_t>(this) = 0x0;
+  *thAt<0x164, uint32_t>(this) = 0xf;
+  *thAt<0x168, uint32_t>(this) = 0xffffffff;
+  *thAt<0x16C, uint32_t>(this) = 0xffffffff;
+  *thAt<0x170, uint32_t>(this) = 0xffffffff;
+  *thAt<0x174, uint32_t>(this) = 0x0;
+  return;
 }
 
 void GameMod::clearCustomResInfo()

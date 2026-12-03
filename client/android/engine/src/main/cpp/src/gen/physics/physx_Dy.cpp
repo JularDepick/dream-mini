@@ -2,6 +2,11 @@
 // namespace: physx::Dy
 #include "gen/physics/physx_Dy.h"
 #include "gen/physics/physx_PxQuat.h"
+#include "gen/game/ClientActor.h"
+#include "gen/game/FloatingTextMgr.h"
+#include "gen/physics/physx_BigConvexData.h"
+#include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+#include "gen/render/Ogre_PhysXScene.h"
 
 void physx::Dy::PxcFsApplyJointDrives(physx::Dy::FsData&, physx::shdfnd::aos::Vec3V const*)
 {
@@ -511,7 +516,7 @@ void physx::Dy::solveContactBlock(physx::PxSolverConstraintDesc const*, unsigned
 {
 }
 
-void physx::Dy::solveContactBlockWriteBack(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
+void physx::Dy::solveContactBlockWriteBack(physx::PxSolverConstraintDesc const* p1, unsigned int, physx::Dy::SolverContext& p3)
 {
 }
 
@@ -523,16 +528,36 @@ void physx::Dy::solveContactCoulomb(physx::PxSolverConstraintDesc const&, physx:
 {
 }
 
-void physx::Dy::solveContactCoulombBlock(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
+// ---- solveContactCoulombBlock @ 0x0126c5f0
+// 原库: 按 0x20 字节步进遍历约束描述符数组, 每项调 solveContactCoulomb(desc[i], ctx);
+//   个数为 0 时立刻返回. 描述符结构只在前置声明里, 故按字节步进取地址.
+void physx::Dy::solveContactCoulombBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
+  unsigned char const* cur = reinterpret_cast<unsigned char const*>(desc);
+  for (unsigned int i = 0; i < count; ++i)
+  {
+    physx::Dy::solveContactCoulomb(*reinterpret_cast<physx::PxSolverConstraintDesc const*>(cur), ctx);
+    cur += 0x20;
+  }
 }
 
 void physx::Dy::solveContactCoulombBlockWriteBack(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
 {
 }
 
-void physx::Dy::solveContactCoulombConcludeBlock(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
+// ---- solveContactCoulombConcludeBlock @ 0x0126c62c
+// 原库: 每个描述符先 solveContactCoulomb 再 concludeContactCoulomb, 描述符 0x20 步进;
+//   镜像里两次 bl 分别落在 0x0126affc 与 0x0126c2b4.
+void physx::Dy::solveContactCoulombConcludeBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
+  unsigned char const* cur = reinterpret_cast<unsigned char const*>(desc);
+  for (unsigned int i = 0; i < count; ++i)
+  {
+    physx::PxSolverConstraintDesc const& header = *reinterpret_cast<physx::PxSolverConstraintDesc const*>(cur);
+    physx::Dy::solveContactCoulomb(header, ctx);
+    physx::Dy::concludeContactCoulomb(header, ctx);
+    cur += 0x20;
+  }
 }
 
 void physx::Dy::solveContactCoulombPreBlock(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
@@ -563,16 +588,34 @@ void physx::Dy::solveContactCoulomb_BStatic(physx::PxSolverConstraintDesc const&
 {
 }
 
-void physx::Dy::solveContactCoulomb_BStaticBlock(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
+// ---- solveContactCoulomb_BStaticBlock @ 0x0126c748
+// 原库: 遍历描述符数组, 每项调 solveContactCoulomb_BStatic(desc[i], ctx).
+void physx::Dy::solveContactCoulomb_BStaticBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
+  unsigned char const* cur = reinterpret_cast<unsigned char const*>(desc);
+  for (unsigned int i = 0; i < count; ++i)
+  {
+    physx::Dy::solveContactCoulomb_BStatic(*reinterpret_cast<physx::PxSolverConstraintDesc const*>(cur), ctx);
+    cur += 0x20;
+  }
 }
 
 void physx::Dy::solveContactCoulomb_BStaticBlockWriteBack(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
 {
 }
 
-void physx::Dy::solveContactCoulomb_BStaticConcludeBlock(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
+// ---- solveContactCoulomb_BStaticConcludeBlock @ 0x0126c784
+// 原库: 每个描述符先 solveContactCoulomb_BStatic 再 concludeContactCoulomb, 描述符 0x20 步进.
+void physx::Dy::solveContactCoulomb_BStaticConcludeBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
+  unsigned char const* cur = reinterpret_cast<unsigned char const*>(desc);
+  for (unsigned int i = 0; i < count; ++i)
+  {
+    physx::PxSolverConstraintDesc const& header = *reinterpret_cast<physx::PxSolverConstraintDesc const*>(cur);
+    physx::Dy::solveContactCoulomb_BStatic(header, ctx);
+    physx::Dy::concludeContactCoulomb(header, ctx);
+    cur += 0x20;
+  }
 }
 
 void physx::Dy::solveContactPreBlock(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
@@ -607,7 +650,7 @@ void physx::Dy::solveContact_BStaticBlock(physx::PxSolverConstraintDesc const*, 
 {
 }
 
-void physx::Dy::solveContact_BStaticBlockWriteBack(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
+void physx::Dy::solveContact_BStaticBlockWriteBack(physx::PxSolverConstraintDesc const* p1, unsigned int, physx::Dy::SolverContext& p3)
 {
 }
 
@@ -635,12 +678,22 @@ void physx::Dy::solveExt1DBlock(physx::PxSolverConstraintDesc const*, unsigned i
 {
 }
 
-void physx::Dy::solveExt1DBlockWriteBack(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
+void physx::Dy::solveExt1DBlockWriteBack(physx::PxSolverConstraintDesc const* p1, unsigned int, physx::Dy::SolverContext& p3)
 {
 }
 
-void physx::Dy::solveExt1DConcludeBlock(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
+// ---- solveExt1DConcludeBlock @ 0x01267898
+// 原库: 每个描述符先 solveExt1D(0x01265e54) 再 conclude1D(0x0126389c), 描述符 0x20 步进.
+void physx::Dy::solveExt1DConcludeBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
+  unsigned char const* cur = reinterpret_cast<unsigned char const*>(desc);
+  for (unsigned int i = 0; i < count; ++i)
+  {
+    physx::PxSolverConstraintDesc const& header = *reinterpret_cast<physx::PxSolverConstraintDesc const*>(cur);
+    physx::Dy::solveExt1D(header, ctx);
+    physx::Dy::conclude1D(header, ctx);
+    cur += 0x20;
+  }
 }
 
 void physx::Dy::solveExt1DStep(physx::PxSolverConstraintDesc const&, float, physx::Dy::SolverContext&, physx::PxTGSSolverBodyTxInertia const*)
@@ -667,24 +720,52 @@ void physx::Dy::solveExtContactBlockWriteBack(physx::PxSolverConstraintDesc cons
 {
 }
 
-void physx::Dy::solveExtContactConcludeBlock(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
+// ---- solveExtContactConcludeBlock @ 0x01267720
+// 原库: 每个描述符先 solveExtContact(0x01267324) 再 concludeContact(0x01264a48), 描述符 0x20 步进.
+void physx::Dy::solveExtContactConcludeBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
+  unsigned char const* cur = reinterpret_cast<unsigned char const*>(desc);
+  for (unsigned int i = 0; i < count; ++i)
+  {
+    physx::PxSolverConstraintDesc const& header = *reinterpret_cast<physx::PxSolverConstraintDesc const*>(cur);
+    physx::Dy::solveExtContact(header, ctx);
+    physx::Dy::concludeContact(header, ctx);
+    cur += 0x20;
+  }
 }
 
 void physx::Dy::solveExtContactCoulomb(physx::PxSolverConstraintDesc const&, physx::Dy::SolverContext&)
 {
 }
 
-void physx::Dy::solveExtContactCoulombBlock(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
+// ---- solveExtContactCoulombBlock @ 0x0126da90
+// 原库: 遍历描述符数组, 每项调 solveExtContactCoulomb(0x0126c8a0).
+void physx::Dy::solveExtContactCoulombBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
+  unsigned char const* cur = reinterpret_cast<unsigned char const*>(desc);
+  for (unsigned int i = 0; i < count; ++i)
+  {
+    physx::Dy::solveExtContactCoulomb(*reinterpret_cast<physx::PxSolverConstraintDesc const*>(cur), ctx);
+    cur += 0x20;
+  }
 }
 
 void physx::Dy::solveExtContactCoulombBlockWriteBack(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
 {
 }
 
-void physx::Dy::solveExtContactCoulombConcludeBlock(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
+// ---- solveExtContactCoulombConcludeBlock @ 0x0126dacc
+// 原库: 每个描述符先 solveExtContactCoulomb 再 concludeContactCoulomb, 描述符 0x20 步进.
+void physx::Dy::solveExtContactCoulombConcludeBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
+  unsigned char const* cur = reinterpret_cast<unsigned char const*>(desc);
+  for (unsigned int i = 0; i < count; ++i)
+  {
+    physx::PxSolverConstraintDesc const& header = *reinterpret_cast<physx::PxSolverConstraintDesc const*>(cur);
+    physx::Dy::solveExtContactCoulomb(header, ctx);
+    physx::Dy::concludeContactCoulomb(header, ctx);
+    cur += 0x20;
+  }
 }
 
 void physx::Dy::solveExtContactStep(physx::PxSolverConstraintDesc const&, bool, float, float, physx::Dy::SolverContext&)
@@ -703,28 +784,68 @@ void physx::Dy::solveExtFriction(physx::PxSolverConstraintDesc const&, physx::Dy
 {
 }
 
-void physx::Dy::solveExtFrictionBlock(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
+// ---- solveExtFrictionBlock @ 0x0126d9bc
+// 原库: 遍历描述符数组, 每项调 solveExtFriction(0x0126cf10).
+void physx::Dy::solveExtFrictionBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
+  unsigned char const* cur = reinterpret_cast<unsigned char const*>(desc);
+  for (unsigned int i = 0; i < count; ++i)
+  {
+    physx::Dy::solveExtFriction(*reinterpret_cast<physx::PxSolverConstraintDesc const*>(cur), ctx);
+    cur += 0x20;
+  }
 }
 
-void physx::Dy::solveExtFrictionBlockWriteBack(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
+// ---- solveExtFrictionBlockWriteBack @ 0x0126da34
+// 原库: 与 solveExtFrictionBlock 同形, 每项只调 solveExtFriction(0x0126cf10), 回写由求解例程自身完成.
+void physx::Dy::solveExtFrictionBlockWriteBack(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
+  unsigned char const* cur = reinterpret_cast<unsigned char const*>(desc);
+  for (unsigned int i = 0; i < count; ++i)
+  {
+    physx::Dy::solveExtFriction(*reinterpret_cast<physx::PxSolverConstraintDesc const*>(cur), ctx);
+    cur += 0x20;
+  }
 }
 
-void physx::Dy::solveExtFrictionConcludeBlock(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
+// ---- solveExtFrictionConcludeBlock @ 0x0126d9f8
+// 原库: 该变体每项只调 solveExtFriction(0x0126cf10), 收尾不再单列调用.
+void physx::Dy::solveExtFrictionConcludeBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
+  unsigned char const* cur = reinterpret_cast<unsigned char const*>(desc);
+  for (unsigned int i = 0; i < count; ++i)
+  {
+    physx::Dy::solveExtFriction(*reinterpret_cast<physx::PxSolverConstraintDesc const*>(cur), ctx);
+    cur += 0x20;
+  }
 }
 
 void physx::Dy::solveFriction(physx::PxSolverConstraintDesc const&, physx::Dy::SolverContext&)
 {
 }
 
-void physx::Dy::solveFrictionBlock(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
+// ---- solveFrictionBlock @ 0x0126c4c4
+// 原库: 遍历描述符数组, 每项调 solveFriction(0x0126b590).
+void physx::Dy::solveFrictionBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
+  unsigned char const* cur = reinterpret_cast<unsigned char const*>(desc);
+  for (unsigned int i = 0; i < count; ++i)
+  {
+    physx::Dy::solveFriction(*reinterpret_cast<physx::PxSolverConstraintDesc const*>(cur), ctx);
+    cur += 0x20;
+  }
 }
 
-void physx::Dy::solveFrictionBlockWriteBack(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
+// ---- solveFrictionBlockWriteBack @ 0x0126c500
+// 原库: 与 solveFrictionBlock 同形, 每项只调 solveFriction(0x0126b590).
+void physx::Dy::solveFrictionBlockWriteBack(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
+  unsigned char const* cur = reinterpret_cast<unsigned char const*>(desc);
+  for (unsigned int i = 0; i < count; ++i)
+  {
+    physx::Dy::solveFriction(*reinterpret_cast<physx::PxSolverConstraintDesc const*>(cur), ctx);
+    cur += 0x20;
+  }
 }
 
 void physx::Dy::solveFrictionCoulombPreBlock(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
@@ -755,16 +876,40 @@ void physx::Dy::solveFriction_BStatic(physx::PxSolverConstraintDesc const&, phys
 {
 }
 
-void physx::Dy::solveFriction_BStaticBlock(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
+// ---- solveFriction_BStaticBlock @ 0x0126c53c
+// 原库: 遍历描述符数组, 每项调 solveFriction_BStatic(0x0126bed0).
+void physx::Dy::solveFriction_BStaticBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
+  unsigned char const* cur = reinterpret_cast<unsigned char const*>(desc);
+  for (unsigned int i = 0; i < count; ++i)
+  {
+    physx::Dy::solveFriction_BStatic(*reinterpret_cast<physx::PxSolverConstraintDesc const*>(cur), ctx);
+    cur += 0x20;
+  }
 }
 
-void physx::Dy::solveFriction_BStaticBlockWriteBack(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
+// ---- solveFriction_BStaticBlockWriteBack @ 0x0126c5b4
+// 原库: 同 solveFriction_BStaticBlock, 每项只调 solveFriction_BStatic(0x0126bed0).
+void physx::Dy::solveFriction_BStaticBlockWriteBack(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
+  unsigned char const* cur = reinterpret_cast<unsigned char const*>(desc);
+  for (unsigned int i = 0; i < count; ++i)
+  {
+    physx::Dy::solveFriction_BStatic(*reinterpret_cast<physx::PxSolverConstraintDesc const*>(cur), ctx);
+    cur += 0x20;
+  }
 }
 
-void physx::Dy::solveFriction_BStaticConcludeBlock(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
+// ---- solveFriction_BStaticConcludeBlock @ 0x0126c578
+// 原库: 该变体每项只调 solveFriction_BStatic(0x0126bed0).
+void physx::Dy::solveFriction_BStaticConcludeBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
+  unsigned char const* cur = reinterpret_cast<unsigned char const*>(desc);
+  for (unsigned int i = 0; i < count; ++i)
+  {
+    physx::Dy::solveFriction_BStatic(*reinterpret_cast<physx::PxSolverConstraintDesc const*>(cur), ctx);
+    cur += 0x20;
+  }
 }
 
 void physx::Dy::solveParallel(physx::Dy::DynamicsContext&, physx::Dy::SolverIslandParams&, physx::IG::IslandSim&)

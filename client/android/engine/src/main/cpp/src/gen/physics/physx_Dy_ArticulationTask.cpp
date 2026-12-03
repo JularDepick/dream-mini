@@ -11,13 +11,15 @@ physx::Dy::ArticulationTask::~ArticulationTask()
 {
 }
 
+// ---- run @ 01341764 ----
 void physx::Dy::ArticulationTask::run()
 {
+  return;
 }
 
-int physx::Dy::ArticulationTask::getName()
+const char* physx::Dy::ArticulationTask::getName() const
 {
-  return (int)0;
+  return "ArticulationTask";
 }
 
 void physx::Dy::ArticulationTask::addReference()

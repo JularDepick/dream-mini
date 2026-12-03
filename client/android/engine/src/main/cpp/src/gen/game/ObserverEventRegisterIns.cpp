@@ -6,10 +6,6 @@ ObserverEventRegisterIns::ObserverEventRegisterIns()
 {
 }
 
-ObserverEventRegisterIns::ObserverEventRegisterIns(ObserverEventListen*)
-{
-}
-
 ObserverEventRegisterIns::~ObserverEventRegisterIns()
 {
 }
