@@ -116,6 +116,14 @@ void SkyPlane::loadSkyColor(Ogre::TextureData* a1)
 
 void SkyPlane::setCloudDensity(int arg1)
 {
+  // ---- setCloudDensity @ 0x00dee680 ----
+  uint32_t n = (uint32_t)arg1;
+  if ((int32_t)n < 0x100) {
+    n = n & (uint32_t)((int32_t)~n >> 0x1f);
+  } else {
+    n = 0xff;
+  }
+  *thAt<0x34c, uint32_t>(this) = 0xffu - n;
 }
 
 // ---- setCloudGenFullSpeed @ 00dedbf0

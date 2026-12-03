@@ -22,8 +22,10 @@ void CameraConfig::GetDefaultValue(unsigned char, CameraConfig&)
 }
 
 
-void CameraConfig::copyFrom(CameraConfig const* arg1)
+void // ---- copyFrom @ 0x0079e268 ----
+CameraConfig::copyFrom(CameraConfig const* arg1)
 {
+  *this = *arg1;
 }
 
 void CameraConfig::getCameraLookDir()

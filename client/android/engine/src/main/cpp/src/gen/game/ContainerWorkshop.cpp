@@ -346,8 +346,12 @@ void ContainerWorkshop::renderVehicleLines(WCoord)
 {
 }
 
-void ContainerWorkshop::resetFindBlock(WCoord)
+// ---- resetFindBlock @ 0x00710398 ----
+void ContainerWorkshop::resetFindBlock(WCoord a1)
 {
+  *thAt<0x254, uint32_t>(this) = (uint32_t)(uintptr_t)(const void *)&a1;
+  *thAt<0x258, uint32_t>(this) = (uint32_t)(uintptr_t)(const void *)&a1 + 4;
+  *thAt<0x25c, uint32_t>(this) = (uint32_t)(uintptr_t)(const void *)&a1 + 8;
 }
 
 void ContainerWorkshop::sendItemInfoToClient(int)

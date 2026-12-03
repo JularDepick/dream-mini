@@ -2,6 +2,8 @@
 // class: Ogre::RibbonEmitter
 #include "gen/render/Ogre_RibbonEmitter.h"
 #include "gen/render/Ogre_RuntimeClass.h"
+#include "gen/render/Ogre_RibbonSegBuffer.h"
+#include "gen/th_abi.h"
 
 Ogre::RibbonEmitter::RibbonEmitter()
 {
@@ -72,8 +74,28 @@ void Ogre::RibbonEmitter::FillSingleVert(Ogre::RIBBON_T&, Ogre::RIBBON_VERT&, Og
 {
 }
 
-void Ogre::RibbonEmitter::UpdateRibbonLife(unsigned int)
+// ---- UpdateRibbonLife @ 01038d14 ----
+// 原库: 对 +0x1a0 的段缓冲逐段把 +0x34 的寿命减去 (frameDelta/1000),
+// 然后从尾部起把寿命 <= 0 的段逐个弹出.
+void Ogre::RibbonEmitter::UpdateRibbonLife(unsigned int delta)
 {
+  Ogre::RibbonSegBuffer* const segs =
+      reinterpret_cast<Ogre::RibbonSegBuffer*>(thAt<0x1a0, unsigned char>(this));
+  segs->BeginIterate();
+  while (segs->Next()) {
+    unsigned char* const seg = segs->GetCurrent();
+    const float step = static_cast<float>(delta) / 1000.0f;
+    float* const life = reinterpret_cast<float*>(seg + 0x34);
+    *life = *life - step;
+  }
+  while (static_cast<int>(segs->GetCount()) >= 1) {
+    unsigned char* const tail = segs->GetTail();
+    const float life = *reinterpret_cast<float*>(tail + 0x34);
+    if (life > 0.0f) {
+      break;
+    }
+    segs->PopTail();
+  }
 }
 
 undefined4 Ogre::RibbonEmitter::fillVertex(Ogre::SceneRenderer*, Ogre::VertexBuffer*&, Ogre::IndexBuffer*&)

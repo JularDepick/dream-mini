@@ -74,9 +74,11 @@ undefined4 HomelandPlantMaterial::getMaxGrowStage()
   return 4;
 }
 
+// ---- newObject @ 0x006c4464 ----
 undefined4 HomelandPlantMaterial::newObject()
 {
-  return (undefined4)0;
+  // 原库按固定尺寸 operator new 后调本类构造并写回虚表; 由 new 表达式统一完成.
+  return (undefined4)(uintptr_t)new HomelandPlantMaterial();
 }
 
 static_assert(sizeof(HomelandPlantMaterial_layout32) == 188, "sizeof mismatch for HomelandPlantMaterial");

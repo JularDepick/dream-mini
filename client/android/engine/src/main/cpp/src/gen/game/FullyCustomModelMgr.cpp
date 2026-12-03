@@ -45,20 +45,60 @@ int FullyCustomModelMgr::checkVersionByClientEdit(_cg_tmpl_std_basic_string_char
   return (int)0;
 }
 
+// ---- clearEquipResFullyModels @ 0075c4c0
 void FullyCustomModelMgr::clearEquipResFullyModels()
 {
+  uint32_t *begin = (uint32_t *)f0020_u32;
+  uint32_t *end = (uint32_t *)f0024_ptr;
+  if (end - begin > 3) {
+    for (uint32_t *it = begin; it != end; ++it) {
+      if (*it) { delete reinterpret_cast<FullyCustomModel *>((uintptr_t)*it); *it = 0; begin = (uint32_t *)f0020_u32; end = (uint32_t *)f0024_ptr; }
+    }
+  }
+  f0024_ptr = (uint32_t)(uintptr_t)begin;
+  return;
 }
 
+// ---- clearMapFullyModels @ 0075c430
 void FullyCustomModelMgr::clearMapFullyModels()
 {
+  uint32_t *begin = (uint32_t *)f0008_ptr;
+  uint32_t *end = (uint32_t *)f000c_ptr;
+  if (end - begin > 3) {
+    for (uint32_t *it = begin; it != end; ++it) {
+      if (*it) { delete reinterpret_cast<FullyCustomModel *>((uintptr_t)*it); *it = 0; begin = (uint32_t *)f0008_ptr; end = (uint32_t *)f000c_ptr; }
+    }
+  }
+  f000c_ptr = (uint32_t)(uintptr_t)begin;
+  return;
 }
 
-void FullyCustomModelMgr::clearPreviewResFullyModels()
-{
-}
-
+// ---- clearResFullyModels @ 0075c478
 void FullyCustomModelMgr::clearResFullyModels()
 {
+  uint32_t *begin = (uint32_t *)f0014_ptr;
+  uint32_t *end = (uint32_t *)f0018_ptr;
+  if (end - begin > 3) {
+    for (uint32_t *it = begin; it != end; ++it) {
+      if (*it) { delete reinterpret_cast<FullyCustomModel *>((uintptr_t)*it); *it = 0; begin = (uint32_t *)f0014_ptr; end = (uint32_t *)f0018_ptr; }
+    }
+  }
+  f0018_ptr = (uint32_t)(uintptr_t)begin;
+  return;
+}
+
+// ---- clearPreviewResFullyModels @ 0075c508
+void FullyCustomModelMgr::clearPreviewResFullyModels()
+{
+  uint32_t *begin = (uint32_t *)f002c_ptr;
+  uint32_t *end = (uint32_t *)f0030_ptr;
+  if (end - begin > 3) {
+    for (uint32_t *it = begin; it != end; ++it) {
+      if (*it) { delete reinterpret_cast<FullyCustomModel *>((uintptr_t)*it); *it = 0; begin = (uint32_t *)f002c_ptr; end = (uint32_t *)f0030_ptr; }
+    }
+  }
+  f0030_ptr = (uint32_t)(uintptr_t)begin;
+  return;
 }
 
 void FullyCustomModelMgr::clientSaveEditModelByResult(int)
@@ -138,14 +178,16 @@ int FullyCustomModelMgr::getFreeId(int)
   return (int)0;
 }
 
-undefined4 FullyCustomModelMgr::getFullyCustomModelByIndex(int, int)
+// ---- getFullyCustomModelByIndex @ 00759bc4
+undefined4 FullyCustomModelMgr::getFullyCustomModelByIndex(int a1, int a2)
 {
-  return (undefined4)0;
+  if (a1 == 2 && (f0024_ptr - f0020_u32) / 4 != 0) { return *(undefined4 *)((uintptr_t)f0020_u32 + a2 * 4); } return 0;
 }
 
-int FullyCustomModelMgr::getFullyCustomModelNum(int)
+// ---- getFullyCustomModelNum @ 00759bdc
+int FullyCustomModelMgr::getFullyCustomModelNum(int p1)
 {
-  return (int)0;
+  int v = 0; if (p1 == 0) v = ((int)f000c_ptr - (int)f0008_ptr) / 4; else if (p1 == 1) v = ((int)f0018_ptr - (int)f0014_ptr) / 4; else if (p1 == 2) v = ((int)f0024_ptr - (int)f0020_u32) / 4; else if (p1 == 3) v = ((int)f0030_ptr - (int)f002c_ptr) / 4; return v;
 }
 
 void FullyCustomModelMgr::getModelIcon(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, int&, int&, int&, int&, int&, int&, int&)

@@ -257,16 +257,38 @@ void MapEditManager::SetAreaSize()
 {
 }
 
-void MapEditManager::SetBeginPos(WCoord, bool)
+void MapEditManager::SetBeginPos(WCoord pos, bool flag)
 {
+  // ---- SetBeginPos @ 0x0078d154 ----
+  uintptr_t area = *thAt<0x10, uintptr_t>(this);
+  *reinterpret_cast<uint32_t *>(area + 0xc) = (uint32_t)pos.x;
+  *reinterpret_cast<uint32_t *>(area + 0x10) = (uint32_t)pos.y;
+  *reinterpret_cast<uint32_t *>(area + 0x14) = (uint32_t)pos.z;
+  if (flag) {
+    uintptr_t preview = *thAt<0x14, uintptr_t>(this);
+    *reinterpret_cast<uint32_t *>(preview + 0xc) = (uint32_t)pos.x;
+    *reinterpret_cast<uint32_t *>(preview + 0x10) = (uint32_t)pos.y;
+    *reinterpret_cast<uint32_t *>(preview + 0x14) = (uint32_t)pos.z;
+  }
 }
 
 void MapEditManager::SetCenterPos(bool)
 {
 }
 
-void MapEditManager::SetEndPos(WCoord, bool)
+void MapEditManager::SetEndPos(WCoord pos, bool flag)
 {
+  // ---- SetEndPos @ 0x0078d174 ----
+  uintptr_t area = *thAt<0x10, uintptr_t>(this);
+  *reinterpret_cast<uint32_t *>(area + 0x18) = (uint32_t)pos.x;
+  *reinterpret_cast<uint32_t *>(area + 0x1c) = (uint32_t)pos.y;
+  *reinterpret_cast<uint32_t *>(area + 0x20) = (uint32_t)pos.z;
+  if (flag) {
+    uintptr_t preview = *thAt<0x14, uintptr_t>(this);
+    *reinterpret_cast<uint32_t *>(preview + 0x18) = (uint32_t)pos.x;
+    *reinterpret_cast<uint32_t *>(preview + 0x1c) = (uint32_t)pos.y;
+    *reinterpret_cast<uint32_t *>(preview + 0x20) = (uint32_t)pos.z;
+  }
 }
 
 // ---- SetIsStartEdit @ 0078d4a8

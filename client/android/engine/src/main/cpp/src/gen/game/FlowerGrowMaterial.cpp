@@ -81,9 +81,10 @@ uint FlowerGrowMaterial::getStage(int)
   return (uint)0;
 }
 
+// ---- newObject @ 006c52c0
 undefined4 FlowerGrowMaterial::newObject()
 {
-  return (undefined4)0;
+  return (undefined4)(uintptr_t)new FlowerGrowMaterial();
 }
 
 undefined4 FlowerGrowMaterial::onMakeFlower(World*, WCoord const&)

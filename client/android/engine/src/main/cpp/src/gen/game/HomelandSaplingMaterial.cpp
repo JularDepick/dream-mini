@@ -57,9 +57,11 @@ undefined4 HomelandSaplingMaterial::canStayOnPos(WorldProxy* arg1, WCoord const&
   return 1;
 }
 
+// ---- newObject @ 0x006c4274 ----
 int * HomelandSaplingMaterial::newObject()
 {
-  return 0;
+  // 原库按固定尺寸 operator new 后调本类构造并写回虚表; 由 new 表达式统一完成.
+  return (int *)new HomelandSaplingMaterial();
 }
 
 static_assert(sizeof(HomelandSaplingMaterial_layout32) == 4, "sizeof mismatch for HomelandSaplingMaterial");

@@ -376,8 +376,10 @@ void AbsBodyAR::setAnimTypeId(int const& arg1)
   return;
 }
 
-void AbsBodyAR::setCurLoopPlayingRow(int a1)
+// ---- setCurLoopPlayingRow @ 0x00fa7a38 ----
+void AbsBodyAR::setCurLoopPlayingRow(int)
 {
+  reinterpret_cast<AbsBodyARDemo *>((uintptr_t)(*thAt<0x84, uint32_t>(this)))->setIndex((int)(*thAt<0x84, uint32_t>(this)));
 }
 
 // ---- setDataInput @ 00fa7f6c
@@ -589,8 +591,19 @@ void AbsBodyAR::updateGuideMotions(float)
 {
 }
 
-void AbsBodyAR::updateModelViewLeft(float arg1)
+// ---- updateModelViewLeft @ 0x00fa7094 ----
+void AbsBodyAR::updateModelViewLeft(float a1)
 {
+  uint32_t const u = (uint32_t)(*thAt<0x170, uint32_t>(this));
+  if (u) {
+    int32_t const shown = (int32_t)reinterpret_cast<LayoutFrame *>((uintptr_t)u)->IsShown();
+    if (shown) {
+      int32_t const body = (int32_t)reinterpret_cast<ModelView *>((uintptr_t)u)->getActorbody(0);
+      if (body) {
+        reinterpret_cast<ActorBody *>((uintptr_t)body)->update(a1);
+      }
+    }
+  }
 }
 
 

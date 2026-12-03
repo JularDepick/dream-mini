@@ -62,8 +62,16 @@ int AchievementManager::initAchievementState(AchievementDef const* arg1)
   return iVar1;
 }
 
+void AchievementManager::loadAchievementList(tagAchievement const*, int)
+{
+}
+
+// ---- loadAchievementList @ 0x009fdc88 ----
 void AchievementManager::loadAchievementList(tagAchievementList* a1)
 {
+  if (a1) {
+    loadAchievementList((tagAchievement const *)(a1 + 2), *(int *)a1);
+  }
 }
 
 void AchievementManager::loadWorldAchievements(long long, int)

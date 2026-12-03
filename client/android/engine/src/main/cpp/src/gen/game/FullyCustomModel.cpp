@@ -76,9 +76,11 @@ int * FullyCustomModel::findFullyCustomBoneData(_cg_tmpl_std_basic_string_char_s
   return 0;
 }
 
-undefined4 FullyCustomModel::getBoneDataByIndex(int)
+// ---- getBoneDataByIndex @ 0074e584
+undefined4 FullyCustomModel::getBoneDataByIndex(int p1)
 {
-  return (undefined4)0;
+  if (p1 < 0 || ((int)f0018_ptr - (int)f0014_u32) / 4 <= p1) { return 0; }
+  return *(undefined4 *)((uintptr_t)f0014_u32 + (uintptr_t)(p1 * 4));
 }
 
 // ---- getBoneDataNum @ 0074e578
@@ -133,14 +135,16 @@ bool FullyCustomModel::isPackingFCM()
   return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x2c))) == 0x69);
 }
 
-bool FullyCustomModel::isPackingFCMRootBone(FullyCustomBoneData*)
+// ---- isPackingFCMRootBone @ 0074e710
+bool FullyCustomModel::isPackingFCMRootBone(FullyCustomBoneData* a1)
 {
-  return (bool)0;
+  if (f002c_u32 == 0x69) { return *(int *)((uintptr_t)a1 + 4 - 0xc) == 0; } return false;
 }
 
-bool FullyCustomModel::isPackingFCMValidBone(FullyCustomBoneData*)
+// ---- isPackingFCMValidBone @ 0074e6f8
+bool FullyCustomModel::isPackingFCMValidBone(FullyCustomBoneData* a1)
 {
-  return (bool)0;
+  if (f002c_u32 == 0x69) { return *(int *)((uintptr_t)a1 + 4 - 0xc) != 0; } return false;
 }
 
 void FullyCustomModel::load(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, FCMMoveFileLoadData*, bool, LoadMapModData*, int)
@@ -177,9 +181,10 @@ void FullyCustomModel::packingFcmConvertFcm()
 {
 }
 
+// ---- placeDirConverAngle @ 0074e6d8
 undefined4 FullyCustomModel::placeDirConverAngle()
 {
-  return (undefined4)0;
+  unsigned short v = f0056_u16; undefined4 r = 0x5a; if ((v != 1) && (r = 0xb4, v != 3)) { r = (v == 0) ? 0x10e : 0; } return r;
 }
 
 void FullyCustomModel::reEncrypt(long long, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int)

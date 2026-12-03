@@ -79,9 +79,10 @@ undefined4 FarmlandBlockMaterial::isWaterNearby(World*, WCoord const&)
   return (undefined4)0;
 }
 
+// ---- newObject @ 006c5610
 undefined4 FarmlandBlockMaterial::newObject()
 {
-  return (undefined4)0;
+  return (undefined4)(uintptr_t)new FarmlandBlockMaterial();
 }
 
 static_assert(sizeof(FarmlandBlockMaterial_layout32) == 328, "sizeof mismatch for FarmlandBlockMaterial");

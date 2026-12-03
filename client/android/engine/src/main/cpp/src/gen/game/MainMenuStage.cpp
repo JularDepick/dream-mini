@@ -139,6 +139,8 @@ void MainMenuStage::renderUIEffect()
 
 void MainMenuStage::setClickEffectEnabled(bool a1)
 {
+  // ---- setClickEffectEnabled @ 0x00a2c6cc ----
+  ui01_zero[0x4c] = (uint8_t)a1;
 }
 
 

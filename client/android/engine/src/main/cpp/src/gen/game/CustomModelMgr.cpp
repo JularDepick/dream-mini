@@ -405,8 +405,15 @@ void CustomModelMgr::onLoadCustomModel(long long, int, _cg_tmpl_std_basic_string
 {
 }
 
-void CustomModelMgr::onSwitchAccountSucceed(int)
+void // ---- onSwitchAccountSucceed @ 0x00733690 ----
+CustomModelMgr::onSwitchAccountSucceed(int a1)
 {
+  *thAt<0x198, uint8_t>(this) = 0;
+  ClearResCustomModels();
+  for (int i = 0; i < 9; ++i) {
+    loadResCustomModel(true, (ResourceDefineType)i, 0, 0);
+  }
+  loadEquipCustomModel(true);
 }
 
 void CustomModelMgr::preLoadMapCustomModelData(long long, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceDefineType, int)

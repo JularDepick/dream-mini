@@ -59,9 +59,11 @@ void GrassBlockMaterial::addGrassTopColor(char const*, unsigned int, Ogre::Textu
 {
 }
 
+// ---- newObject @ 0x006c55f4 ----
 undefined4 GrassBlockMaterial::newObject()
 {
-  return (undefined4)0;
+  // 原库按固定尺寸 operator new 后调本类构造并写回虚表; 由 new 表达式统一完成.
+  return (undefined4)(uintptr_t)new GrassBlockMaterial();
 }
 
 static_assert(sizeof(GrassBlockMaterial_layout32) == 224, "sizeof mismatch for GrassBlockMaterial");

@@ -132,9 +132,11 @@ undefined4 LeverMaterial::hasTriggerSThruster(World*, WCoord const&, int)
   return (undefined4)0;
 }
 
+// ---- newObject @ 0x006c5484 ----
 undefined4 LeverMaterial::newObject()
 {
-  return (undefined4)0;
+  // 原库按固定尺寸 operator new 后调本类构造并写回虚表; 由 new 表达式统一完成.
+  return (undefined4)(uintptr_t)new LeverMaterial();
 }
 
 static_assert(sizeof(LeverMaterial_layout32) == 172, "sizeof mismatch for LeverMaterial");

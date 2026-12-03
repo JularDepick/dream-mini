@@ -73,12 +73,37 @@ void GunLogical::setGunDef(GunDef const*)
 {
 }
 
-void GunLogical::setGunInfo(float, float, float, Ogre::Vector3)
+// ---- setGunInfo @ 0x0096d0d0 ----
+void GunLogical::setGunInfo(float p1, float p2, float p3, Ogre::Vector3 p4)
 {
+  // 原库把 3 个标量按位模式连同 Vector3 的 3 个分量写入 +0x10..+0x24.
+  // 非多态类用裸偏移; 浮点参数取其 32 位模式.
+  uintptr_t const b = (uintptr_t)(const void *)this;
+  uintptr_t const v = (uintptr_t)(const void *)&p4;
+  *(uint32_t *)(b + 0x10) = *(uint32_t const *)&p1;
+  *(uint32_t *)(b + 0x14) = *(uint32_t const *)&p2;
+  *(uint32_t *)(b + 0x18) = *(uint32_t const *)&p3;
+  *(uint32_t *)(b + 0x1c) = *(uint32_t const *)(v + 0x0);
+  *(uint32_t *)(b + 0x20) = *(uint32_t const *)(v + 0x4);
+  *(uint32_t *)(b + 0x24) = *(uint32_t const *)(v + 0x8);
+  return;
 }
 
-void GunLogical::setIsReload(bool)
+// ---- setIsReload @ 0x0096cea8 ----
+void GunLogical::setIsReload(bool p1)
 {
+  // 原库写入 +0x28; 开启且当前倍率为 0 时收起望远镜并置 +0x31, 同时清 +0x29.
+  uintptr_t const b = (uintptr_t)(const void *)this;
+  *(uint8_t *)(b + 0x28) = p1 ? 1 : 0;
+  if (p1) {
+    float const zoom = *(float const *)(b + 0x34);
+    if (zoom != 0.0f) {
+      closeTelescope();
+      *(uint8_t *)(b + 0x31) = 1;
+    }
+    *(uint8_t *)(b + 0x29) = 0;
+  }
+  return;
 }
 
 // ---- setMagazine @ 0096cea4

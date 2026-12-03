@@ -39,9 +39,11 @@ undefined4 GlassMaterial::getDrawType()
   return 3;
 }
 
+// ---- newObject @ 0x006c49a0 ----
 int * GlassMaterial::newObject()
 {
-  return 0;
+  // 原库按固定尺寸 operator new 后调本类构造并写回虚表; 由 new 表达式统一完成.
+  return (int *)new GlassMaterial();
 }
 
 static_assert(sizeof(GlassMaterial_layout32) == 4, "sizeof mismatch for GlassMaterial");

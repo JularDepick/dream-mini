@@ -41,9 +41,10 @@ void Fanshape::Draw()
 {
 }
 
-int Fanshape::Save(tinyxml2::XMLElement*, bool)
+// ---- Save @ 00f7e688
+int Fanshape::Save(tinyxml2::XMLElement* a1, bool a2)
 {
-  return (int)0;
+  return Frame::Save(a1, a2);
 }
 
 // ---- CopyMembers @ 00f7e5dc ----

@@ -53,9 +53,14 @@ undefined4 CBuffer::ReadShortString(unsigned char&)
   return (undefined4)0;
 }
 
-undefined4 CBuffer::ReadString(unsigned int&)
+// ---- ReadString @ 0x00eb42e4 ----
+undefined4 CBuffer::ReadString(unsigned int& a1)
 {
-  return (undefined4)0;
+  uint32_t const len = ReadUint32();
+  a1 = len;
+  uint32_t const r = (uint32_t)ReadCurData();
+  SkipReader(len);
+  return (undefined4)r;
 }
 
 ushort CBuffer::ReadUint16()

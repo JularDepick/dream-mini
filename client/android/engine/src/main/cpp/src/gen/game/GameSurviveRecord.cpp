@@ -38,6 +38,14 @@ undefined4 GameSurviveRecord::updateLoad()
   return (undefined4)0;
 }
 
+// ---- executeRecord @ 0x00a2cd30 ----
+void GameSurviveRecord::executeRecord(bool flag)
+{
+  // 原库取 RecordPkgManager 单例后把 flag 交给 executePkg.
+  RecordPkgManager::getInstance()->executePkg(flag);
+  return;
+}
+
 void GameSurviveRecord::tick()
 {
 }
@@ -97,10 +105,6 @@ void GameSurviveRecord::_vt570()
 undefined4 GameSurviveRecord::clientUpdateLoad()
 {
   return (undefined4)0;
-}
-
-void GameSurviveRecord::executeRecord(bool)
-{
 }
 
 void GameSurviveRecord_subvt1::onRSLoginRes(game::room::PB_LoginRoomServerRes const&)

@@ -94,8 +94,12 @@ void ActorAttrib::setHpForTrigger(float)
 {
 }
 
-void ActorAttrib::setImmuneType(int, bool)
+// ---- setImmuneType @ 0x00cc11e8 ----
+void ActorAttrib::setImmuneType(int a1, bool a2)
 {
+  uint32_t const t = (uint32_t)getImmuneTypeByAttackType(a1);
+  uint32_t const v = (uint32_t)(*thAt<0x24, uint32_t>(this));
+  *thAt<0x24, uint32_t>(this) = a2 ? (v | t) : (v & ~t);
 }
 
 void ActorAttrib::setMaxHP(float)

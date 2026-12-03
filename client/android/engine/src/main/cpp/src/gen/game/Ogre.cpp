@@ -5,12 +5,82 @@
 #include "gen/render/Ogre_Vector3.h"
 #include "gen/th_abi.h"
 
-void Ogre::AddQQFriend(char const*, char const*, char const*)
-{
+// 平台 JNI 转发的 C 链接声明 (定义在 OgrePlatformJNI.cpp).
+extern "C" {
+void AddQQFriendJNI(const char*, const char*, const char*);
+void DeleteFileJNI(const char*);
+void BuglyLogJNI(const char*);
+bool CanShowARCameraBackgroundJNI();
+bool CheckHasPermissionJNI(int);
+void WindowBrowserCloseWebpageJNI();
+void GameIPDoMianJNI(const char*);
+void GameExitJNI(int);
+void MoreGameJNI();
+void PayJNI(const char*, const char*, const char*, float, int, int);
+void SetAccountJNI(int, const char*);
+void StartUpdateJNI();
+void VibrateJNI(int);
+int GetMobileLangJNI();
+std::string GetPackageNameJNI();
+bool hasBuiltWithARM64JNI();
+bool HotfixCopyFileJNI(const char*, const char*);
+bool IsAppExistJNI(const char*);
+bool IsShareAppInstalledJNI(const char*);
+bool IsSdkToStartGameJNI();
+void JumpNetworkDiagnoseActivityJNI();
+void JumpToOppoGameCenterJNI();
+void OnAccountLogoutJNI();
+void MtaTrackEventJNI(const char*, const char*, const char*);
+void OnClickCopyJNI(const char*);
+void OnOmletDeepLinkJNI(int, const char*);
+void OnScreenCaptureCallbackJNI(const char*);
+void OnSdkForumJNI();
+void OnSdkGameCenterJNI();
+void OnSdkLogoutJNI();
+void OnSdkSwitchJNI();
+void ScanImageJNI(const char*);
+void setCrashReportUserIdJNI(const char*);
+void SetMobileLangJNI(int);
+void developerCertificationToMiniboxJNI(const char*);
+bool LoadSystemSoLibJNI();
+void OnSetSdkRoleInfoJNI(const char*, const char*, int, int);
+void OnStatisticsGameEventJNI(const char*, const char*, const char*, const char*, const char*, const char*, const char*);
+void OnStatisticsGameBuyRoleJNI(const char*);
+void OnStatisticsGameChooseRoleJNI(const char*, const char*, int);
+void OnStatisticsGamePurchaseMiniCoinJNI(const char*, int, float);
+void OnStatisticsGameRewardMiniCoinJNI(int, const char*);
+void OnStatisticsOnChargeRequestJNI(const char*, const char*, const char*, float, int);
+void OnStatisticsOnChargeSuccessJNI(const char*);
+void WindowBrowserOpenWebpageJNI(const char*, int, int, int, int);
+void WindowBrowserShowWebpageJNI();
+void ShareToQQJNI(const char*, const char*, const char*, const char*);
+void StartMiniwShareJNI(const char*, const char*, const char*, const char*, const char*);
+void StartOnlineShareJNI(const char*, const char*, const char*, const char*, const char*);
+void takeARCameraAvatarJNI(const char*, int, bool);
+bool showCameraQRScannerForSkinJNI();
+void OppoHyperBoostGameActionBurstJNI(int);
+void OppoHyperBoostGameActionEndJNI();
+void OppoHyperBoostGameSceneStartJNI();
+bool PullTPAppJNI(const char*, const char*);
+bool OpenQQBuLuoJNI();
+void OnAppsFlyerStatisticsGameEventJNI(const char*, const char*, const char*, const char*, const char*, const char*, const char*);
+bool OnOpenMiniProgramJNI();
+bool OnOpenMiniProgramWithTypeJNI(int);
 }
 
-void Ogre::AndroidDeleteFile(char const*)
+// ---- AddQQFriend @ 0x00ee06cc ----
+// ---- AddQQFriend @ 0x00ee06cc ----
+void Ogre::AddQQFriend(char const* p0, char const* p1, char const* p2)
 {
+  // ---- JNI forwarding ----
+  AddQQFriendJNI(p0, p1, p2);
+}
+
+// ---- AndroidDeleteFile @ 0x00ee08ac ----
+void Ogre::AndroidDeleteFile(char const* p0)
+{
+  // ---- JNI forwarding ----
+  DeleteFileJNI(p0);
 }
 
 // ---- AnimPlayTrackPred @ 00eba088 ----
@@ -60,25 +130,37 @@ void Ogre::BrowserShowWebpage(char const*, int)
 {
 }
 
-void Ogre::BuglyLog(char const*)
+// ---- BuglyLog @ 0x00ee057c ----
+void Ogre::BuglyLog(char const* p0)
 {
+  // ---- JNI forwarding ----
+  BuglyLogJNI(p0);
 }
 
 void Ogre::CalcSpreadMatrix(Ogre::Matrix4&, float, float, float, float, float)
 {
 }
 
+// ---- CanShowARCameraBackground @ 0x00ee0594 ----
 void Ogre::CanShowARCameraBackground()
 {
+  // ---- JNI forwarding ----
+  CanShowARCameraBackgroundJNI();
 }
 
-void Ogre::CheckHasPermission(DevicePermission)
+// ---- CheckHasPermission @ 0x00ee08d4 ----
+void Ogre::CheckHasPermission(DevicePermission p0)
 {
+  // ---- JNI forwarding ----
+  CheckHasPermissionJNI((int)p0);
 }
 
 
+// ---- CloseMobileWebView @ 0x00ee03a8 ----
 void Ogre::CloseMobileWebView()
 {
+  // ---- JNI forwarding ----
+  WindowBrowserCloseWebpageJNI();
 }
 
 void Ogre::Color2Opengl(_cg_tmpl_Ogre_KeyFrameArray_Ogre_ColourValue)
@@ -119,12 +201,18 @@ void Ogre::Direction2PitchYaw(float*, float*, Ogre::Vector3 const&)
 }
 
 
-void Ogre::GameDnsIps(char const*)
+// ---- GameDnsIps @ 0x00ee03d0 ----
+void Ogre::GameDnsIps(char const* p0)
 {
+  // ---- JNI forwarding ----
+  GameIPDoMianJNI(p0);
 }
 
-void Ogre::GameExit(bool)
+// ---- GameExit @ 0x00ee0370 ----
+void Ogre::GameExit(bool p0)
 {
+  // ---- JNI forwarding ----
+  GameExitJNI((int)p0);
 }
 
 undefined4 Ogre::GameHasTPPay()
@@ -132,24 +220,39 @@ undefined4 Ogre::GameHasTPPay()
   return (undefined4)0;
 }
 
+// ---- GameMoreGame @ 0x00ee0544 ----
 void Ogre::GameMoreGame()
 {
+  // ---- JNI forwarding ----
+  MoreGameJNI();
 }
 
-void Ogre::GamePay(char*, float, char*, int, int, char const*)
+// ---- GamePay @ 0x00ee05a0 ----
+void Ogre::GamePay(char* p0, float p1, char* p2, int p3, int p4, char const* p5)
 {
+  // ---- JNI forwarding ----
+  PayJNI((const char*)p0, (const char*)p2, (const char*)p5, p1, p3, p4);
 }
 
-void Ogre::GameSetAccount(int, char const*)
+// ---- GameSetAccount @ 0x00ee0570 ----
+void Ogre::GameSetAccount(int p0, char const* p1)
 {
+  // ---- JNI forwarding ----
+  SetAccountJNI(p0, p1);
 }
 
+// ---- GameStartUpdate @ 0x00ee054c ----
 void Ogre::GameStartUpdate()
 {
+  // ---- JNI forwarding ----
+  StartUpdateJNI();
 }
 
-void Ogre::GameVibrate(int)
+// ---- GameVibrate @ 0x00ee0378 ----
+void Ogre::GameVibrate(int p0)
 {
+  // ---- JNI forwarding ----
+  VibrateJNI(p0);
 }
 
 void Ogre::GenerateUniqueDeviceID(char*, int)
@@ -211,8 +314,11 @@ int Ogre::GetMaterialProperName(Ogre::ENV_ParamEnum)
   return (int)0;
 }
 
+// ---- GetMobileLang @ 0x00ee0388 ----
 void Ogre::GetMobileLang()
 {
+  // ---- JNI forwarding ----
+  GetMobileLangJNI();
 }
 
 undefined4 Ogre::GetMobilePhoneInfo()
@@ -243,8 +349,11 @@ undefined4 Ogre::GetOperatorAndNetworkType()
   return (undefined4)0;
 }
 
+// ---- GetPackageName @ 0x00ee06c4 ----
 void Ogre::GetPackageName()
 {
+  // ---- JNI forwarding ----
+  GetPackageNameJNI();
 }
 
 void Ogre::GetPerpendicular(Ogre::Vector3&, Ogre::Vector3&, Ogre::Vector3 const&)
@@ -304,12 +413,18 @@ undefined4 * Ogre::GetTransparentColor(Ogre::ColourValue const&, float, int)
   return 0;
 }
 
+// ---- HasBuiltWithARM64 @ 0x00ee058c ----
 void Ogre::HasBuiltWithARM64()
 {
+  // ---- JNI forwarding ----
+  hasBuiltWithARM64JNI();
 }
 
-void Ogre::HotfixCopyFile(char const*, char const*)
+// ---- HotfixCopyFile @ 0x00ee03c8 ----
+void Ogre::HotfixCopyFile(char const* p0, char const* p1)
 {
+  // ---- JNI forwarding ----
+  HotfixCopyFileJNI(p0, p1);
 }
 
 undefined4 Ogre::InitRadsValue()
@@ -322,12 +437,18 @@ undefined4 Ogre::Invert(Ogre::Matrix4 const&)
   return (undefined4)0;
 }
 
-void Ogre::IsAppExist(char const*)
+// ---- IsAppExist @ 0x00ee06dc ----
+void Ogre::IsAppExist(char const* p0)
 {
+  // ---- JNI forwarding ----
+  IsAppExistJNI(p0);
 }
 
-void Ogre::IsAppInstall(char const*)
+// ---- IsAppInstall @ 0x00ee06e4 ----
+void Ogre::IsAppInstall(char const* p0)
 {
+  // ---- JNI forwarding ----
+  IsShareAppInstalledJNI(p0);
 }
 
 undefined4 Ogre::IsCharInSet(wchar_t const*, int, wchar_t)
@@ -341,16 +462,25 @@ bool Ogre::IsPVRFile(char const*, int)
   return (bool)0;
 }
 
+// ---- IsSdkToStartGame @ 0x00ee0368 ----
 void Ogre::IsSdkToStartGame()
 {
+  // ---- JNI forwarding ----
+  IsSdkToStartGameJNI();
 }
 
+// ---- JumpNetworkDiagnoseActivity @ 0x00ee01cc ----
 void Ogre::JumpNetworkDiagnoseActivity()
 {
+  // ---- JNI forwarding ----
+  JumpNetworkDiagnoseActivityJNI();
 }
 
+// ---- JumpToOppoGameCenter @ 0x00ee01c4 ----
 void Ogre::JumpToOppoGameCenter()
 {
+  // ---- JNI forwarding ----
+  JumpToOppoGameCenterJNI();
 }
 
 void Ogre::KEYFRAME_HERMITE(Ogre::ColourValue&, float, Ogre::ColourValue const&, Ogre::ColourValue const&, Ogre::ColourValue const&, Ogre::ColourValue const&)
@@ -373,8 +503,11 @@ void Ogre::Lerp(Ogre::UIFaceVert const&, Ogre::UIFaceVert const&, float)
 {
 }
 
+// ---- LoadSystemSoLib @ 0x00ee08a4 ----
 void Ogre::LoadSystemSoLib()
 {
+  // ---- JNI forwarding ----
+  LoadSystemSoLibJNI();
 }
 
 undefined4 Ogre::LoadTextureFromFile(char const*, bool)
@@ -401,12 +534,18 @@ void Ogre::LogInfo(char const* param_2)
 
 
 
+// ---- Logout @ 0x00ee04dc ----
 void Ogre::Logout()
 {
+  // ---- JNI forwarding ----
+  OnAccountLogoutJNI();
 }
 
-void Ogre::MtaTrackEvent(char const*, char const*, char const*)
+// ---- MtaTrackEvent @ 0x00ee0194 ----
+void Ogre::MtaTrackEvent(char const* p0, char const* p1, char const* p2)
 {
+  // ---- JNI forwarding ----
+  MtaTrackEventJNI(p0, p1, p2);
 }
 
 void Ogre::Normalize(Ogre::Vector3&)
@@ -420,12 +559,18 @@ void Ogre::OGL_SetDefaultState()
 }
 
 
-void Ogre::OnAppsFlyerStatisticsGameEvent(char const*, char const*, char const*, char const*, char const*, char const*, char const*)
+// ---- OnAppsFlyerStatisticsGameEvent @ 0x00ee0124 ----
+void Ogre::OnAppsFlyerStatisticsGameEvent(char const* p0, char const* p1, char const* p2, char const* p3, char const* p4, char const* p5, char const* p6)
 {
+  // ---- JNI forwarding ----
+  OnAppsFlyerStatisticsGameEventJNI(p0, p1, p2, p3, p4, p5, p6);
 }
 
-void Ogre::OnClickCopy(char*)
+// ---- OnClickCopy @ 0x00ee01d4 ----
+void Ogre::OnClickCopy(char* p0)
 {
+  // ---- JNI forwarding ----
+  OnClickCopyJNI(p0);
 }
 
 void Ogre::OnContactPersons(int a1)
@@ -435,16 +580,25 @@ void Ogre::OnContactPersons(int a1)
 
 
 
-void Ogre::OnOmletDeepLink(int, char const*)
+// ---- OnOmletDeepLink @ 0x00ee018c ----
+void Ogre::OnOmletDeepLink(int p0, char const* p1)
 {
+  // ---- JNI forwarding ----
+  OnOmletDeepLinkJNI(p0, p1);
 }
 
+// ---- OnOpenMiniProgram @ 0x00ee021c ----
 void Ogre::OnOpenMiniProgram()
 {
+  // ---- JNI forwarding ----
+  OnOpenMiniProgramJNI();
 }
 
-void Ogre::OnOpenMiniProgramWithType(int)
+// ---- OnOpenMiniProgramWithType @ 0x00ee0224 ----
+void Ogre::OnOpenMiniProgramWithType(int p0)
 {
+  // ---- JNI forwarding ----
+  OnOpenMiniProgramWithTypeJNI(p0);
 }
 
 
@@ -456,30 +610,45 @@ void Ogre::OnRequestReview()
 }
 
 
-void Ogre::OnScreenCaptureCallback(char const*)
+// ---- OnScreenCaptureCallback @ 0x00ee0350 ----
+void Ogre::OnScreenCaptureCallback(char const* p0)
 {
+  // ---- JNI forwarding ----
+  OnScreenCaptureCallbackJNI(p0);
 }
 
 
 
 
+// ---- OnSdkForum @ 0x00ee01f4 ----
 void Ogre::OnSdkForum()
 {
+  // ---- JNI forwarding ----
+  OnSdkForumJNI();
 }
 
+// ---- OnSdkGameCenter @ 0x00ee01fc ----
 void Ogre::OnSdkGameCenter()
 {
+  // ---- JNI forwarding ----
+  OnSdkGameCenterJNI();
 }
 
 
 
+// ---- OnSdkLogout @ 0x00ee01ec ----
 void Ogre::OnSdkLogout()
 {
+  // ---- JNI forwarding ----
+  OnSdkLogoutJNI();
 }
 
 
+// ---- OnSdkSwitch @ 0x00ee01e4 ----
 void Ogre::OnSdkSwitch()
 {
+  // ---- JNI forwarding ----
+  OnSdkSwitchJNI();
 }
 
 undefined4 Ogre::OnSetGameEnv()
@@ -488,44 +657,74 @@ undefined4 Ogre::OnSetGameEnv()
 }
 
 
-void Ogre::OnSetSdkRoleInfo(char const*, char const*, int, int)
+// ---- OnSetSdkRoleInfo @ 0x00ee0358 ----
+void Ogre::OnSetSdkRoleInfo(char const* p0, char const* p1, int p2, int p3)
 {
+  // ---- JNI forwarding ----
+  OnSetSdkRoleInfoJNI(p0, p1, p2, p3);
 }
 
-void Ogre::OnStatisticsGameBuyRole(char*)
+// ---- OnStatisticsGameBuyRole @ 0x00ee015c ----
+void Ogre::OnStatisticsGameBuyRole(char* p0)
 {
+  // ---- JNI forwarding ----
+  OnStatisticsGameBuyRoleJNI(p0);
 }
 
-void Ogre::OnStatisticsGameChooseRole(char const*, char const*, int)
+// ---- OnStatisticsGameChooseRole @ 0x00ee0154 ----
+void Ogre::OnStatisticsGameChooseRole(char const* p0, char const* p1, int p2)
 {
+  // ---- JNI forwarding ----
+  OnStatisticsGameChooseRoleJNI(p0, p1, p2);
 }
 
-void Ogre::OnStatisticsGameEvent(char const*, char const*, char const*, char const*, char const*, char const*, char const*)
+// ---- OnStatisticsGameEvent @ 0x00ee013c ----
+void Ogre::OnStatisticsGameEvent(char const* p0, char const* p1, char const* p2, char const* p3, char const* p4, char const* p5, char const* p6)
 {
+  // ---- JNI forwarding ----
+  OnStatisticsGameEventJNI(p0, p1, p2, p3, p4, p5, p6);
 }
 
-void Ogre::OnStatisticsGamePurchaseMiniCoin(char*, int, float)
+// ---- OnStatisticsGamePurchaseMiniCoin @ 0x00ee016c ----
+void Ogre::OnStatisticsGamePurchaseMiniCoin(char* p0, int p1, float p2)
 {
+  // ---- JNI forwarding ----
+  OnStatisticsGamePurchaseMiniCoinJNI(p0, p1, p2);
 }
 
-void Ogre::OnStatisticsGameRewardMiniCoin(int, char*)
+// ---- OnStatisticsGameRewardMiniCoin @ 0x00ee0164 ----
+void Ogre::OnStatisticsGameRewardMiniCoin(int p0, char* p1)
 {
+  // ---- JNI forwarding ----
+  OnStatisticsGameRewardMiniCoinJNI(p0, p1);
 }
 
-void Ogre::OnStatisticsOnChargeRequest(char const*, char const*, char const*, float, int)
+// ---- OnStatisticsOnChargeRequest @ 0x00ee0174 ----
+void Ogre::OnStatisticsOnChargeRequest(char const* p0, char const* p1, char const* p2, float p3, int p4)
 {
+  // ---- JNI forwarding ----
+  OnStatisticsOnChargeRequestJNI(p0, p1, p2, p3, p4);
 }
 
-void Ogre::OnStatisticsOnChargeSuccess(char const*)
+// ---- OnStatisticsOnChargeSuccess @ 0x00ee0184 ----
+void Ogre::OnStatisticsOnChargeSuccess(char const* p0)
 {
+  // ---- JNI forwarding ----
+  OnStatisticsOnChargeSuccessJNI(p0);
 }
 
-void Ogre::OpenMobileWebView(char const*, int, int, int, int)
+// ---- OpenMobileWebView @ 0x00ee0398 ----
+void Ogre::OpenMobileWebView(char const* p0, int p1, int p2, int p3, int p4)
 {
+  // ---- JNI forwarding ----
+  WindowBrowserOpenWebpageJNI(p0, p1, p2, p3, p4);
 }
 
+// ---- OpenQQBuLuo @ 0x00ee06a8 ----
 void Ogre::OpenQQBuLuo()
 {
+  // ---- JNI forwarding ----
+  OpenQQBuLuoJNI();
 }
 
 
@@ -536,21 +735,33 @@ void Ogre::OpenSchemes(char const* param_2)
   return;
 }
 
-void Ogre::OppoHyperBoostGameActionBurst(int)
+// ---- OppoHyperBoostGameActionBurst @ 0x00ee01b4 ----
+void Ogre::OppoHyperBoostGameActionBurst(int p0)
 {
+  // ---- JNI forwarding ----
+  OppoHyperBoostGameActionBurstJNI(p0);
 }
 
+// ---- OppoHyperBoostGameActionEnd @ 0x00ee01bc ----
 void Ogre::OppoHyperBoostGameActionEnd()
 {
+  // ---- JNI forwarding ----
+  OppoHyperBoostGameActionEndJNI();
 }
 
 
+// ---- OppoHyperBoostGameSceneEnd @ 0x00ee01a4 ----
 void Ogre::OppoHyperBoostGameSceneEnd()
 {
+  // ---- JNI forwarding ----
+  OppoHyperBoostGameSceneStartJNI();
 }
 
+// ---- OppoHyperBoostGameSceneStart @ 0x00ee019c ----
 void Ogre::OppoHyperBoostGameSceneStart()
 {
+  // ---- JNI forwarding ----
+  OppoHyperBoostGameSceneStartJNI();
 }
 
 int * Ogre::PE_TransformPos(Ogre::ParticleEmitterFrameData const&, Ogre::Vector3 const&)
@@ -588,8 +799,11 @@ void Ogre::PopMessageBox(char const* param_2, char const* param_3)
   return;
 }
 
-void Ogre::PullTPApp(char const*, char const*)
+// ---- PullTPApp @ 0x00ee03bc ----
+void Ogre::PullTPApp(char const* p0, char const* p1)
 {
+  // ---- JNI forwarding ----
+  PullTPAppJNI(p0, p1);
 }
 
 
@@ -613,8 +827,11 @@ void Ogre::SaveImageToPng(char const* param_2, unsigned param_3, unsigned param_
 }
 
 
-void Ogre::ScanImage(char const*)
+// ---- ScanImage @ 0x00ee0534 ----
+void Ogre::ScanImage(char const* p0)
 {
+  // ---- JNI forwarding ----
+  ScanImageJNI(p0);
 }
 
 void Ogre::SegmentReduction(Ogre::Quaternion const*, unsigned int const*, unsigned int, unsigned int, char*, float)
@@ -649,12 +866,18 @@ void Ogre::SetClientVersion(char* a1)
 {
 }
 
-void Ogre::SetCrashReportUserId(char const*)
+// ---- SetCrashReportUserId @ 0x00ee0584 ----
+void Ogre::SetCrashReportUserId(char const* p0)
 {
+  // ---- JNI forwarding ----
+  setCrashReportUserIdJNI(p0);
 }
 
-void Ogre::SetMobileLang(int)
+// ---- SetMobileLang @ 0x00ee0390 ----
+void Ogre::SetMobileLang(int p0)
 {
+  // ---- JNI forwarding ----
+  SetMobileLangJNI(p0);
 }
 
 void Ogre::SetPayExtendParams(int, char*, int)
@@ -670,13 +893,19 @@ void Ogre::SetStatisticsJson(void * a1)
 {
 }
 
-void Ogre::ShareToQQ(char const*, char const*, char const*, char const*)
+// ---- ShareToQQ @ 0x00ee06a0 ----
+void Ogre::ShareToQQ(char const* p0, char const* p1, char const* p2, char const* p3)
 {
+  // ---- JNI forwarding ----
+  ShareToQQJNI(p0, p1, p2, p3);
 }
 
 
+// ---- ShowCameraQRScannerforARSkin @ 0x00ee055c ----
 void Ogre::ShowCameraQRScannerforARSkin()
 {
+  // ---- JNI forwarding ----
+  showCameraQRScannerForSkinJNI();
 }
 
 void Ogre::ShowImagePicker(char const*, void *, int, bool, int, int)
@@ -692,12 +921,18 @@ int Ogre::SqrDistance(Ogre::Ray const&, Ogre::Segment const&, float*, float*)
   return (int)0;
 }
 
-void Ogre::StartMiniwShare(char const*, char const*, char const*, char const*, char const*)
+// ---- StartMiniwShare @ 0x00ee0690 ----
+void Ogre::StartMiniwShare(char const* p0, char const* p1, char const* p2, char const* p3, char const* p4)
 {
+  // ---- JNI forwarding ----
+  StartMiniwShareJNI(p0, p1, p2, p3, p4);
 }
 
-void Ogre::StartOnlineShare(char const*, char const*, char const*, char const*, char const*)
+// ---- StartOnlineShare @ 0x00ee0680 ----
+void Ogre::StartOnlineShare(char const* p0, char const* p1, char const* p2, char const* p3, char const* p4)
 {
+  // ---- JNI forwarding ----
+  StartOnlineShareJNI(p0, p1, p2, p3, p4);
 }
 
 int Ogre::StrCatShaderHex(Ogre::FixedString, Ogre::FixedString, Ogre::FixedString)
@@ -714,8 +949,11 @@ void Ogre::SumDigestCal(char*, _cg_tmpl_std_vector_Ogre_DigestData_std_allocator
 {
 }
 
-void Ogre::TakeARAvatar(char const*, int, bool)
+// ---- TakeARAvatar @ 0x00ee0554 ----
+void Ogre::TakeARAvatar(char const* p0, int p1, bool p2)
 {
+  // ---- JNI forwarding ----
+  takeARCameraAvatarJNI(p0, p1, p2);
 }
 
 void Ogre::ThreadSleep(unsigned int)
@@ -768,16 +1006,25 @@ void Ogre::WS_Callback(lws*, lws_callback_reasons, void*, void*, unsigned int)
 {
 }
 
+// ---- WindowBrowserCloseWebpage @ 0x00ee063c ----
 void Ogre::WindowBrowserCloseWebpage()
 {
+  // ---- JNI forwarding ----
+  WindowBrowserCloseWebpageJNI();
 }
 
-void Ogre::WindowBrowserOpenWebpage(char const*, int, int, int, int)
+// ---- WindowBrowserOpenWebpage @ 0x00ee062c ----
+void Ogre::WindowBrowserOpenWebpage(char const* p0, int p1, int p2, int p3, int p4)
 {
+  // ---- JNI forwarding ----
+  WindowBrowserOpenWebpageJNI(p0, p1, p2, p3, p4);
 }
 
+// ---- WindowBrowserShowWebpage @ 0x00ee0644 ----
 void Ogre::WindowBrowserShowWebpage()
 {
+  // ---- JNI forwarding ----
+  WindowBrowserShowWebpageJNI();
 }
 
 void Ogre::addForceAtPosInternal(physx::PxRigidBody&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxForceMode::Enum, bool)
@@ -873,8 +1120,11 @@ void Ogre::decompressColor(int, int, int, void *, void *)
 {
 }
 
-void Ogre::developerCertificationToMinibox(char const*)
+// ---- developerCertificationToMinibox @ 0x00ee0900 ----
+void Ogre::developerCertificationToMinibox(char const* p0)
 {
+  // ---- JNI forwarding ----
+  developerCertificationToMiniboxJNI(p0);
 }
 
 undefined4 Ogre::fastACos(float)

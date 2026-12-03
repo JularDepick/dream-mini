@@ -7,8 +7,12 @@
 #include "gen/physics/physx_PxMaterial.h"
 #include "gen/physics/physx_PxRigidActor.h"
 #include "gen/physics/physx_ptr_slot.h"
+#include "gen/th_abi.h"
 
 #include <string.h>
+#include "gen/physics/physx_PxRigidDynamic.h"
+#include "gen/physics/physx_PxShape.h"
+#include "gen/physics/physx_PxMaterial.h"
 
 namespace {
 
@@ -161,9 +165,29 @@ undefined4 Ogre::RigidBaseActor::GetGroup()
   return (undefined4)0;
 }
 
-void Ogre::RigidBaseActor::GetMaterial(float&, float&, float&)
+// ---- GetMaterial @ 00b1ab44 ----
+// 原库: actor->getShapes 取首形状 -> shape->getMaterials 取首材质 -> 材质的三槽:
+// +0x2c 静摩擦, +0x24 动摩擦, +0x34 弹性.
+void Ogre::RigidBaseActor::GetMaterial(float& staticFriction, float& dynamicFriction, float& restitution)
 
 {
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
+  if (actor == 0) {
+    return;
+  }
+  physx::PxShape* shape = 0;
+  actor->getShapes(&shape, 1, 0);
+  if (shape == 0) {
+    return;
+  }
+  physx::PxMaterial* material = 0;
+  shape->getMaterials(&material, 1, 0);
+  if (material == 0) {
+    return;
+  }
+  staticFriction = material->getStaticFriction();
+  dynamicFriction = material->getDynamicFriction();
+  restitution = material->getRestitution();
 }
 
 // ---- GetPos @ 00b1aa68 ----
@@ -233,14 +257,49 @@ void Ogre::RigidBaseActor::SetDisableSimulation(bool disabled)
   actor->setActorFlag(static_cast<physx::PxActorFlag::Enum>(8), disabled);
 }
 
-void Ogre::RigidBaseActor::SetGroup(unsigned int)
+// ---- SetGroup @ 00b1acfc ----
+// 原库: actor 取首形状, 形状读取查询过滤数据(+0x60), 写入首个字后回写(+0x5c).
+void Ogre::RigidBaseActor::SetGroup(unsigned int group)
 
 {
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
+  if (actor == 0) {
+    return;
+  }
+  physx::PxShape* shape = 0;
+  actor->getShapes(&shape, 1, 0);
+  if (shape == 0) {
+    return;
+  }
+  physx::PxFilterData data;
+  data = shape->getQueryFilterData();
+  reinterpret_cast<unsigned int*>(&data)[0] = group;
+  shape->setQueryFilterData(data);
 }
 
-void Ogre::RigidBaseActor::SetMaterial(float, float, float)
+// ---- SetMaterial @ 00b1aaec ----
+// 原库: actor 取首形状, 形状取首材质, 依次调用材质的 vt[40]/[32]/[48] 三个 setter
+// (按原库槽位对应 static/dynamic friction 与 restitution).
+void Ogre::RigidBaseActor::SetMaterial(float staticFriction, float dynamicFriction, float restitution)
 
 {
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
+  if (actor == 0) {
+    return;
+  }
+  physx::PxShape* shape = 0;
+  actor->getShapes(&shape, 1, 0);
+  if (shape == 0) {
+    return;
+  }
+  physx::PxMaterial* material = 0;
+  shape->getMaterials(&material, 1, 0);
+  if (material == 0) {
+    return;
+  }
+  material->setStaticFriction(staticFriction);
+  material->setDynamicFriction(dynamicFriction);
+  material->setRestitution(restitution);
 }
 
 // ---- SetPos @ 00b1aa24 ----
@@ -260,19 +319,58 @@ void Ogre::RigidBaseActor::SetPos(Ogre::Vector3 const& pos, Ogre::Quaternion con
   actor->setGlobalPose(*reinterpret_cast<physx::PxTransform const*>(&stage), true);
 }
 
-void Ogre::RigidBaseActor::SetSceneQueryState(bool)
+// ---- SetSceneQueryState @ 00b1ac0c ----
+// 原库: actor 取首形状, 形状 setFlag(PxShapeFlag=2, enabled).
+void Ogre::RigidBaseActor::SetSceneQueryState(bool enabled)
 
 {
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
+  if (actor == 0) {
+    return;
+  }
+  physx::PxShape* shape = 0;
+  actor->getShapes(&shape, 1, 0);
+  if (shape == 0) {
+    return;
+  }
+  shape->setFlag(static_cast<physx::PxShapeFlag::Enum>(2), enabled);
 }
 
-void Ogre::RigidBaseActor::SetTriggerState(bool)
+// ---- SetTriggerState @ 00b1ac7c ----
+// 原库: 同 SetSceneQueryState, flag=4; enabled 为真时再调一次 flag=1 为 false.
+void Ogre::RigidBaseActor::SetTriggerState(bool enabled)
 
 {
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
+  if (actor == 0) {
+    return;
+  }
+  physx::PxShape* shape = 0;
+  actor->getShapes(&shape, 1, 0);
+  if (shape == 0) {
+    return;
+  }
+  shape->setFlag(static_cast<physx::PxShapeFlag::Enum>(4), enabled);
+  if (enabled) {
+    shape->setFlag(static_cast<physx::PxShapeFlag::Enum>(1), false);
+  }
 }
 
-void Ogre::RigidBaseActor::SetUserData(void*)
+// ---- SetUserData @ 00b1ad6c ----
+// 原库: actor 取首形状, 形状的 +0x08 槽写入用户指针的低 32 位.
+void Ogre::RigidBaseActor::SetUserData(void* data)
 
 {
+  physx::PxRigidActor* const actor = actorOf(f0004_ptr);
+  if (actor == 0) {
+    return;
+  }
+  physx::PxShape* shape = 0;
+  actor->getShapes(&shape, 1, 0);
+  if (shape == 0) {
+    return;
+  }
+  *thAt<0x08, unsigned int>(shape) = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(data));
 }
 
 void Ogre::RigidBaseActor::computeForwardSpeed()

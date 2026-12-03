@@ -104,9 +104,10 @@ int FireBlockMaterial::getChanceToEncourageFire(World*, WCoord const&, int)
   return (int)0;
 }
 
+// ---- newObject @ 006c544c
 undefined4 FireBlockMaterial::newObject()
 {
-  return (undefined4)0;
+  return (undefined4)(uintptr_t)new FireBlockMaterial();
 }
 
 void FireBlockMaterial::tryToCatchBlockOnFire(World*, WCoord const&, int, int)

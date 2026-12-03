@@ -125,9 +125,10 @@ uint DoorMaterial::isOpen(int arg1)
   return ((uint32_t)(((uint32_t)(uintptr_t)this & 0xf)) >> (uint32_t)(3));
 }
 
+// ---- newObject @ 006c5548
 undefined4 DoorMaterial::newObject()
 {
-  return (undefined4)0;
+  return (undefined4)(uintptr_t)new DoorMaterial();
 }
 
 void DoorMaterial::onPoweredBlockChange(World*, WCoord const&, bool)

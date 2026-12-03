@@ -51,9 +51,11 @@ undefined4 HomelandReedMaterial::canStayOnPos(WorldProxy* arg1, WCoord const& ar
   return 1;
 }
 
+// ---- newObject @ 0x006c4248 ----
 int * HomelandReedMaterial::newObject()
 {
-  return 0;
+  // 原库按固定尺寸 operator new 后调本类构造并写回虚表; 由 new 表达式统一完成.
+  return (int *)new HomelandReedMaterial();
 }
 
 static_assert(sizeof(HomelandReedMaterial_layout32) == 4, "sizeof mismatch for HomelandReedMaterial");

@@ -66,8 +66,24 @@ undefined4 ContainerWorksite::doOpenContainer()
   return (undefined4)0;
 }
 
-void ContainerWorksite::ProductOne()
+void // ---- ProductOne @ 0x0071c4e0 ----
+ContainerWorksite::ProductOne()
 {
+  if (*thAt<0x98, uint32_t>(this)) {
+    calculateConnectMap();
+    WCoord c1;
+    c1.x = (int32_t)(*thAt<0x68, uint32_t>(this));
+    c1.y = (int32_t)(*thAt<0x6c, uint32_t>(this));
+    c1.z = (int32_t)(*thAt<0x58, uint32_t>(this));
+    WCoord c2;
+    c2.x = (int32_t)(*thAt<0x5c, uint32_t>(this));
+    c2.y = (int32_t)(*thAt<0x60, uint32_t>(this));
+    c2.z = (int32_t)(*thAt<0x70, uint32_t>(this));
+    createMachine(reinterpret_cast<World *>((uintptr_t)(*thAt<0x20, uint32_t>(this))), c1, c2, 0);
+    *thAt<0x74, uint8_t>(this) = 0;
+    *thAt<0x94, uint32_t>(this) = 0;
+    *thAt<0x98, uint32_t>(this) = 0;
+  }
 }
 
 void ContainerWorksite::calculateConnectMap()
