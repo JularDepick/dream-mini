@@ -31,31 +31,26 @@ void physx::Dy::DynamicsTGSContext::update(physx::IG::SimpleIslandManager&, phys
 {
 }
 
-// ---- processLostPatches @ 0x01341500 ----
 void physx::Dy::DynamicsTGSContext::processLostPatches(physx::IG::SimpleIslandManager&, physx::PxsContactManager**, unsigned int, physx::PxsContactManagerOutputIterator&)
 {
 }
 
-// ---- updateBodyCore @ 0x0134171c ----
 void physx::Dy::DynamicsTGSContext::updateBodyCore(physx::PxBaseTask*)
 {
 }
 
-// ---- mergeResults @ 0x01341720 ----
 // ---- mergeResults @ 01341500 ----
 void physx::Dy::DynamicsTGSContext::mergeResults()
 {
   return;
 }
 
-// ---- setSimulationController @ 0x01341504 ----
 // 原库: str r1,[r0,#0x30] —— +0x30 是 4 字节指针槽.
 void physx::Dy::DynamicsTGSContext::setSimulationController(physx::PxsSimulationController* controller)
 {
   physx_rt::ptrSlotSet(*thAt<0x30, uint32_t>(this), controller);
 }
 
-// ---- getDataStreamBase @ 0x0134150c ----
 void physx::Dy::DynamicsTGSContext::getDataStreamBase(void*&, void*&, void*&)
 {
 }

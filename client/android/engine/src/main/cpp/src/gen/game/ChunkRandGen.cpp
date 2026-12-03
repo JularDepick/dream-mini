@@ -27,9 +27,10 @@ float ChunkRandGen::getFloat()
   return 0.0f;
 }
 
+// ---- getSeed @ 0x009d3780 ----
 ulonglong ChunkRandGen::getSeed()
 {
-  return (ulonglong)0;
+  return (ulonglong)*(uint16_t *)(const void *)this;
 }
 
 int * ChunkRandGen::randOffset(WCoord const&, int, int, int)
@@ -37,12 +38,22 @@ int * ChunkRandGen::randOffset(WCoord const&, int, int, int)
   return 0;
 }
 
-void ChunkRandGen::setSeed(unsigned int)
+// ---- setSeed @ 0x009d3758 ----
+void ChunkRandGen::setSeed(unsigned int a1)
 {
+  uint16_t *p = (uint16_t *)(void *)this;
+  p[1] = (uint16_t)a1;
+  p[0] = 0x330e;
+  p[2] = (uint16_t)((uint32_t)a1 >> 0x10);
 }
 
-void ChunkRandGen::setSeed64(long long)
+// ---- setSeed64 @ 0x009d3768 ----
+void ChunkRandGen::setSeed64(long long a1)
 {
+  uint16_t *p = (uint16_t *)(void *)this;
+  p[0] = (uint16_t)a1;
+  p[1] = (uint16_t)((uint64_t)a1 >> 0x10);
+  p[2] = (uint16_t)((uint64_t)a1 >> 0x20);
 }
 
 static_assert(sizeof(ChunkRandGen_layout32) == 20, "sizeof mismatch for ChunkRandGen");

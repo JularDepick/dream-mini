@@ -18,7 +18,6 @@ undefined4 physx::Sq::IncrementalAABBTree::build(physx::Gu::AABBTreeBuildParams&
   return (undefined4)0;
 }
 
-// ---- checkTreeLeaf @ 0x01378340 ----
 void physx::Sq::IncrementalAABBTree::checkTreeLeaf(physx::Sq::IncrementalAABBTreeNode*, unsigned int)
 {
 }
@@ -35,7 +34,6 @@ void physx::Sq::IncrementalAABBTree::copyNode(physx::Sq::IncrementalAABBTreeNode
 {
 }
 
-// ---- fixupTreeIndices @ 0x01378170
 // 原库: 取节点 +0x24 的索引表 (首字为个数, 其后逐个索引), 找到 oldIndex 的位置并改写成 newIndex;
 //   表空或找不到时原样返回. 索引表指针按 4 字节槽 + 侧表口径.
 void physx::Sq::IncrementalAABBTree::fixupTreeIndices(physx::Sq::IncrementalAABBTreeNode* node, unsigned int oldIndex, unsigned int newIndex)

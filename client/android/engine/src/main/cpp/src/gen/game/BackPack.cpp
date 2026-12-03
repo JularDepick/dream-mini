@@ -181,12 +181,14 @@ undefined4 BackPack::getContainer(int)
 
 
 // ---- getCurCraftId @ 0x009c2f50 ----
+// ---- getCurCraftId @ 0x009c2f50 ----
 undefined4 BackPack::getCurCraftId(int arg1)
 {
   return *(undefined4 *)(arg1 * 4 + ((int32_t)f00b0_u32));
 }
 
 // ---- getCurCraftIdsNum @ 009c2f40
+// ---- getCurCraftIdsNum @ 0x009c2f40 ----
 int BackPack::getCurCraftIdsNum()
 {
   return ((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xb4))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xb0))))) >> (int32_t)(2));

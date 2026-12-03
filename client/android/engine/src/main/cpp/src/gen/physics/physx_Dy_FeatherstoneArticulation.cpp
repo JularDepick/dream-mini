@@ -42,7 +42,6 @@ void physx::Dy::FeatherstoneArticulation::removeBody()
 {
 }
 
-// ---- getDataSizes @ 0x0120978c
 // 原库对三个出参一律写 0 (本实现不区分 dof 布局, 交由调用方按 0 分配).
 void physx::Dy::FeatherstoneArticulation::getDataSizes(unsigned int, unsigned int& nbLinks, unsigned int& nbDofs, unsigned int& nbRows)
 {
@@ -77,7 +76,6 @@ void physx::Dy::FeatherstoneArticulation::unpackJointData(float const*, float*)
 {
 }
 
-// ---- initializeCommonData @ 0x0123b8c8 ----
 // 原库: 以 +0x70 的内嵌 ArticulationData 逐项初始化后, 把 +0x1e8 的 1 字节标志清零.
 // 四处调用的第二参都是 this+0x70 的同一个地址; jcalc 的末两参在原库同为 param_4 (无信息),
 // 按重建侧的具名签名取 bool false.
@@ -316,7 +314,6 @@ void physx::Dy::FeatherstoneArticulation::storeStaticConstraint(physx::PxSolverC
 {
 }
 
-// ---- willStoreStaticConstraint @ 0x01209784 ----
 undefined4 physx::Dy::FeatherstoneArticulation::willStoreStaticConstraint()
 {
   return (undefined4)1;
@@ -331,7 +328,6 @@ undefined4 physx::Dy::FeatherstoneArticulation::getMotionAcceleration(unsigned i
   return (undefined4)0;
 }
 
-// ---- fillIndexedManager @ 0x01209804 ----
 // 原库: 按 32 字节步长取 +0x1bc 记录表的第 index 项, 读该项 +0x10 的指针所指对象的 +0x9f 字节;
 // 该字节为 0 时回填 2 与 (this | index) 的 32 位句柄, 否则回填 3 且不动句柄.
 void physx::Dy::FeatherstoneArticulation::fillIndexedManager(unsigned int index, unsigned int& linkIndex, unsigned char& managerStatus)
@@ -584,7 +580,6 @@ void physx::Dy::FeatherstoneArticulation::getImpulseResponseW(unsigned int, phys
 {
 }
 
-// ---- getImpulseResponseWithJ @ 0x01217960 ----
 // 落地: 原库依次调 getZ(linkIndex, data, out, in) 与 getDeltaVWithDeltaJV(b, linkIndex, data, out, floats), 返回 this.
 void physx::Dy::FeatherstoneArticulation::getImpulseResponseWithJ(unsigned int linkIndex, bool b, physx::Dy::ArticulationData const& data, physx::Cm::SpatialVectorF* out, physx::Cm::SpatialVectorF const& in, float* floats)
 {
@@ -599,7 +594,6 @@ void physx::Dy::FeatherstoneArticulation::getImpulseSelfResponse(physx::Dy::Arti
 void physx::Dy::FeatherstoneArticulation::getImpulseSelfResponseInv(bool, unsigned int, unsigned int, physx::Cm::SpatialVectorF*, physx::Cm::SpatialVector const&, physx::Cm::SpatialVector const&, physx::Cm::SpatialVector&, physx::Cm::SpatialVector&, float*)
 {
 }
-// ---- getKMatrix @ 0x0123d830 ----
 
 void physx::Dy::FeatherstoneArticulation::getKMatrix(physx::Dy::ArticulationJointCore*, unsigned int, unsigned int, physx::PxArticulationCache&)
 {
@@ -829,7 +823,6 @@ void physx::Dy::FeatherstoneArticulation::recordDeltaMotion(physx::Dy::Articulat
 void physx::Dy::FeatherstoneArticulation::saveVelocity(physx::Dy::ArticulationSolverDesc const&, physx::Cm::SpatialVectorF*)
 {
 }
-// ---- saveVelocityTGS @ 0x0120994c ----
 
 void physx::Dy::FeatherstoneArticulation::saveVelocityTGS(physx::Dy::ArticulationSolverDesc const&, float)
 {
@@ -843,13 +836,11 @@ void physx::Dy::FeatherstoneArticulation::setupInternalConstraintsRecursive(phys
 {
 }
 
-// ---- setupSolverConstraints @ 0x0122926c ----
 // 跳过: 原库含 __aeabi_fdiv 浮点除法内联调用, 实参含重复 param_4/param_5/param_6 等无法与具名签名一一对应, 按规则不落地.
 void physx::Dy::FeatherstoneArticulation::setupSolverConstraints(physx::Dy::ArticulationLink*, unsigned int, bool, physx::Dy::ArticulationData&, physx::Cm::SpatialVectorF*, unsigned int&)
 {
 }
 
-// ---- setupSolverConstraintsTGS @ 0x012292e8 ----
 // 跳过: 原库 setupInternalConstraints 传 10 个实参 (含全局 uRam01229358 与字节掩码), 与重建侧签名无法对应, 按规则不落地.
 void physx::Dy::FeatherstoneArticulation::setupSolverConstraintsTGS(physx::Dy::ArticulationSolverDesc const&, physx::PxcConstraintBlockStream&, physx::PxSolverConstraintDesc*, float, float, float, unsigned int&, physx::PxsConstraintBlockManager&, physx::Cm::SpatialVectorF*)
 {

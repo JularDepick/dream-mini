@@ -134,12 +134,14 @@ int AccountData::getAccountItemNum(int)
 }
 
 // ---- getActivityGift @ 009f9d20
+// ---- getActivityGift @ 0x009f9d20 ----
 undefined4 AccountData::getActivityGift()
 {
   return (*(unsigned int *)((char *)(const void *)this + 0x10c));
 }
 
 // ---- getActivityGiftTime @ 009f9d18
+// ---- getActivityGiftTime @ 0x009f9d18 ----
 undefined4 AccountData::getActivityGiftTime()
 {
   return (*(unsigned int *)((char *)(const void *)this + 0x108));
@@ -151,24 +153,28 @@ int AccountData::getAlreadyBuyNum(int)
 }
 
 // ---- getBagSize @ 0x009f9a60
+// ---- getBagSize @ 0x009f9a60 ----
 int AccountData::getBagSize()
 {
   return (int32_t)(*(uint32_t *)((uintptr_t)this + 0x4) - *(uint32_t *)((uintptr_t)this + 0x0)) >> 3;
 }
 
 // ---- getCollectUinNum @ 009f9b14
+// ---- getCollectUinNum @ 0x009f9b14 ----
 int AccountData::getCollectUinNum()
 {
   return ((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x28))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x24))))) >> (int32_t)(2));
 }
 
 // ---- getFirstSeventDayGift @ 009f9c60
+// ---- getFirstSeventDayGift @ 0x009f9c60 ----
 undefined4 AccountData::getFirstSeventDayGift()
 {
   return (*(unsigned int *)((char *)(const void *)this + 0x80));
 }
 
 // ---- getFirstSeventDayTimeGift @ 009f9c68
+// ---- getFirstSeventDayTimeGift @ 0x009f9c68 ----
 undefined4 AccountData::getFirstSeventDayTimeGift()
 {
   return (*(unsigned int *)((char *)(const void *)this + 0x84));
@@ -191,30 +197,35 @@ int AccountData::getHorseLevel(int)
 }
 
 // ---- getHorseNum @ 009f9b00
+// ---- getHorseNum @ 0x009f9b00 ----
 int AccountData::getHorseNum()
 {
   return ((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x1c))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x18))))) >> (int32_t)(3));
 }
 
 // ---- getMiniBean @ 0x009f9bd0
+// ---- getMiniBean @ 0x009f9bd0 ----
 uint AccountData::getMiniBean()
 {
   return (uint)(((*(uint32_t *)((uintptr_t)this + 0x70) ^ 0x385fd4acu) << 1) >> 1);
 }
 
 // ---- getMiniCoin @ 0x009f9bc0
+// ---- getMiniCoin @ 0x009f9bc0 ----
 uint AccountData::getMiniCoin()
 {
   return (uint)(((*(uint32_t *)((uintptr_t)this + 0x6c) ^ 0x385fd4acu) << 1) >> 1);
 }
 
 // ---- getNickModify @ 009f9c18
+// ---- getNickModify @ 0x009f9c18 ----
 int AccountData::getNickModify()
 {
   return ((int32_t)((int8_t)(*(unsigned char *)((char *)(const void *)this + 0x74))));
 }
 
 // ---- getNickModifyCost @ 009f9c20
+// ---- getNickModifyCost @ 0x009f9c20 ----
 undefined4 AccountData::getNickModifyCost()
 {
   return (*(unsigned int *)((char *)(const void *)this + 0x8c));
@@ -243,12 +254,14 @@ int AccountData::getQQLoginInfo()
 }
 
 // ---- getServerOrderId @ 009f9d28
+// ---- getServerOrderId @ 0x009f9d28 ----
 undefined4 AccountData::getServerOrderId()
 {
   return (*(unsigned int *)((char *)(const void *)this + 0x7c));
 }
 
 // ---- getSevenDayGiftFlag @ 009f9c70
+// ---- getSevenDayGiftFlag @ 0x009f9c70 ----
 undefined4 AccountData::getSevenDayGiftFlag()
 {
   return (*(unsigned int *)((char *)(const void *)this + 0x88));
@@ -266,12 +279,14 @@ int AccountData::getVipInfo()
 }
 
 // ---- getVipLevel @ 009f9d58
+// ---- getVipLevel @ 0x009f9d58 ----
 undefined4 AccountData::getVipLevel()
 {
   return (*(unsigned int *)((char *)(const void *)this + 0xbc));
 }
 
 // ---- getVipType @ 009f9d50
+// ---- getVipType @ 0x009f9d50 ----
 undefined4 AccountData::getVipType()
 {
   return (*(unsigned int *)((char *)(const void *)this + 0xb8));
@@ -282,6 +297,7 @@ void AccountData::init()
 }
 
 // ---- isActivity @ 009f9d48
+// ---- isActivity @ 0x009f9d48 ----
 undefined1 AccountData::isActivity()
 {
   return (*(unsigned char *)((char *)(const void *)this + 0x104));
@@ -303,6 +319,7 @@ uint AccountData::isItemUnlock(int)
 }
 
 // ---- isPaying @ 009f99ec
+// ---- isPaying @ 0x009f99ec ----
 bool AccountData::isPaying()
 {
   return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x7c))) != 0);

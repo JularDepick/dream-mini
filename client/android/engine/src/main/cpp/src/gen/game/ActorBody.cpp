@@ -199,6 +199,7 @@ int ActorBody::getCurPlayAnimIds(_cg_tmpl_std_vector_int_std_allocator_int)
 }
 
 // ---- getEntity @ 00cd5d38
+// ---- getEntity @ 0x00cd5d38 ----
 undefined4 ActorBody::getEntity()
 {
   return (*(unsigned int *)((char *)(const void *)this + 0x60));
@@ -215,6 +216,7 @@ int ActorBody::getHPChangeTextMgr()
 }
 
 // ---- getHPVisible @ 00cd4d20
+// ---- getHPVisible @ 0x00cd4d20 ----
 undefined1 ActorBody::getHPVisible()
 {
   return (*(unsigned char *)((char *)(const void *)this + 0x30c));
@@ -251,6 +253,7 @@ undefined4 ActorBody::getMotionScale(char const*)
 }
 
 // ---- getPosition @ 00cd70f0
+// ---- getPosition @ 0x00cd70f0 ----
 int ActorBody::getPosition()
 {
   return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x60))) + 8);
@@ -262,6 +265,7 @@ undefined4 ActorBody::getRight()
 }
 
 // ---- getRotation @ 00cd70f8
+// ---- getRotation @ 0x00cd70f8 ----
 int ActorBody::getRotation()
 {
   return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x60))) + 0x14);
@@ -379,6 +383,7 @@ bool ActorBody::isInPlayerAction()
 }
 
 // ---- isLoaded @ 00cd4a24
+// ---- isLoaded @ 0x00cd4a24 ----
 bool ActorBody::isLoaded()
 {
   return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x48))) != 0);
@@ -596,9 +601,18 @@ void ActorBody::rotateTo(float arg1)
   return;
 }
 
-undefined4 ActorBody::seqType2ID(int)
+static uint32_t SeqType2ID(int);
+
+static uint32_t SeqType2ID(int)
 {
-  return (undefined4)0;
+  return 0;
+}
+
+// ---- seqType2ID @ 0x00cd8898 ----
+undefined4 ActorBody::seqType2ID(int a1)
+{
+  if ((uint32_t)a1 == 0x47) return *thAt<0x260, uint32_t>(this);
+  return (uint32_t)SeqType2ID(a1);
 }
 
 void ActorBody::setAchieveIconName(char const*, char const*)

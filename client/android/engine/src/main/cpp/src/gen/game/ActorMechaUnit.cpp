@@ -131,6 +131,7 @@ int ActorMechaUnit::findSlideTargetBlock(int, WCoord const&)
 }
 
 // ---- getAngle @ 00d08fe8
+// ---- getAngle @ 0x00d08fe8 ----
 undefined4 ActorMechaUnit::getAngle()
 {
   return (*(unsigned int *)((char *)(const void *)this + 0x204));

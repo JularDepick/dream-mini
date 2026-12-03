@@ -56,14 +56,17 @@ char BaseSettingManager::getIndexByTeamId(int)
   return (char)0;
 }
 
-undefined4 BaseSettingManager::getLevelExp(int)
+// ---- getLevelExp @ 0x0079f994 ----
+undefined4 BaseSettingManager::getLevelExp(int a1)
 {
-  return (undefined4)0;
+  if ((uint32_t)a1 >= 0x33) return 0;
+  return *(uint32_t *)((uintptr_t)this + ((uint32_t)a1 + 0xda) * 4);
 }
 
-undefined4 BaseSettingManager::getLevelModelAttr(LEVEL_MODE_ATTR_TYPE)
+// ---- getLevelModelAttr @ 0x0079f980 ----
+undefined4 BaseSettingManager::getLevelModelAttr(LEVEL_MODE_ATTR_TYPE a1)
 {
-  return (undefined4)0;
+  return *(uint32_t *)((uintptr_t)this + ((uintptr_t)a1 + 0xc6) * 4);
 }
 
 undefined4 BaseSettingManager::getMapIntro(int)
@@ -78,9 +81,11 @@ void BaseSettingManager::getMaxLevel()
 {
 }
 
+// ---- getNeedShowIntroFrame @ 0x0079f530 ----
 bool BaseSettingManager::getNeedShowIntroFrame()
 {
-  return (bool)0;
+  if (*(uint8_t *)((uintptr_t)this + 0x444) == 0) return false;
+  return (int32_t)(*(uint32_t *)((uintptr_t)this + 0x438) - *(uint32_t *)((uintptr_t)this + 0x434)) > 3;
 }
 
 bool BaseSettingManager::getNeedShowSelTeamFrame()
@@ -160,14 +165,17 @@ void BaseSettingManager::getRandomTeam()
 }
 
 // ---- getTeamAssignMode @ 0079edd0
+// ---- getTeamAssignMode @ 0x0079edd0 ----
 undefined4 BaseSettingManager::getTeamAssignMode()
 {
   return (*(unsigned int *)((char *)(const void *)this + 0x440));
 }
 
-undefined1 BaseSettingManager::getTeamEnable(int)
+// ---- getTeamEnable @ 0x0079ed7c ----
+undefined1 BaseSettingManager::getTeamEnable(int a1)
 {
-  return (undefined1)0;
+  if ((uint32_t)a1 >= 7) return 0;
+  return *(uint8_t *)((uintptr_t)this + (uint32_t)a1 * 0x70 + 0x68);
 }
 
 undefined4 BaseSettingManager::getTeamName(int)
@@ -181,6 +189,7 @@ undefined4 BaseSettingManager::getTeamPlayerNum(int)
 }
 
 // ---- isOpenLevelModel @ 0079f9a4
+// ---- isOpenLevelModel @ 0x0079f9a4 ----
 bool BaseSettingManager::isOpenLevelModel()
 {
   return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x320))) == 1);

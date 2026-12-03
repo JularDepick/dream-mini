@@ -74,10 +74,21 @@ undefined4 SnapshotForGame::removeSnapshotByIndex(int)
 }
 
 // ---- requestSaveSnapshot @ 0x009f532c ----
-
-
-void SnapshotForGame::requestSaveSnapshot(int, int, bool)
+void SnapshotForGame::requestSaveSnapshot(int p1, int p2, bool b3)
 {
+  uintptr_t slots = (uintptr_t)this;
+  undefined4 uVar1 = *(undefined4 *)slots;
+  undefined4 uVar2 = *(undefined4 *)(slots + 4);
+  uint8_t oldFlag = *(uint8_t *)(slots + 8);
+
+  *(undefined4 *)slots = (undefined4)p1;
+  *(undefined4 *)(slots + 4) = (undefined4)p2;
+  *(uint8_t *)(slots + 8) = (uint8_t)b3;
+  this->requestSaveSnapshot();
+  *(undefined4 *)slots = uVar1;
+  *(undefined4 *)(slots + 4) = uVar2;
+  *(uint8_t *)(slots + 8) = oldFlag;
+  return;
 }
 
 undefined4 SnapshotForGame::saveSnapshot(int)

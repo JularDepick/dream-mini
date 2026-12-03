@@ -61,9 +61,13 @@ undefined4 CTriggerObjLibManager::DeletePosition(int)
   return (undefined4)0;
 }
 
-int CTriggerObjLibManager::GetAreaUUIDByIndex(int)
+// ---- GetAreaUUIDByIndex @ 0x00b17600 ----
+int CTriggerObjLibManager::GetAreaUUIDByIndex(int a1)
 {
-  return (int)0;
+  uint32_t begin = *(uint32_t *)((uintptr_t)this + 0x1c);
+  uint32_t end = *(uint32_t *)((uintptr_t)this + 0x20);
+  if ((uint32_t)a1 >= (end - begin) >> 2) return 0;
+  return (int)*(uint32_t *)((uintptr_t)begin + (uint32_t)a1 * 4);
 }
 
 int CTriggerObjLibManager::LockAreaUUIDs(int)
@@ -214,14 +218,20 @@ undefined4 CTriggerObjLibManager::getPositionByUUID(int)
   return (undefined4)0;
 }
 
+// ---- getPositionCount @ 0x00b1764c ----
 undefined4 CTriggerObjLibManager::getPositionCount()
 {
-  return (undefined4)0;
+  if (*(uint32_t *)((uintptr_t)this + 0xc) == 0) return 0;
+  return (uint32_t)reinterpret_cast<CTriggerPositionToolManager *>((uintptr_t)*(uint32_t *)((uintptr_t)this + 0xc))->getCount();
 }
 
+// ---- getPositionNameIndex @ 0x00b1783c ----
 undefined4 CTriggerObjLibManager::getPositionNameIndex()
 {
-  return (undefined4)0;
+  uintptr_t p8 = *(uint32_t *)((uintptr_t)this + 8);
+  uintptr_t pc = *(uint32_t *)((uintptr_t)this + 0xc);
+  if (p8 == 0 || pc == 0) return 1;
+  return (uint32_t)reinterpret_cast<CTriggerPositionToolManager *>(pc)->getNameIndex();
 }
 
 bool CTriggerObjLibManager::getRangeByUUID(int, int&, int&, int&, int&, int&, int&)

@@ -46,9 +46,15 @@ undefined4 * CameraManager::getCameraRot()
   return 0;
 }
 
+// ---- getEngineCamera @ 0x0072ac30 ----
 undefined4 CameraManager::getEngineCamera()
 {
-  return (undefined4)0;
+  uint32_t cam = *(uint32_t *)((uintptr_t)this + 0x14);
+  if (cam == 0) {
+    initGameCamera();
+    cam = *(uint32_t *)((uintptr_t)this + 0x14);
+  }
+  return *(uint32_t *)(cam + 0x20);
 }
 
 void CameraManager::initGameCamera()

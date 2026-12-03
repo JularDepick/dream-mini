@@ -2,6 +2,7 @@
 // class: BTreeCreator
 #include "gen/game/BTreeCreator.h"
 #include "gen/game/BTreeIns.h"
+#include "gen/th_abi.h"
 
 BTreeCreator::BTreeCreator()
 {
@@ -40,9 +41,12 @@ int * BTreeCreator::LoadBlackboard(char const*)
   return 0;
 }
 
+// ---- LockNodeData @ 0x00fbb834 ----
 int BTreeCreator::LockNodeData()
 {
-  return (int)0;
+  if (*thAt<0x1f8, uint8_t>(this) != 0) return 0;
+  *thAt<0x1f8, uint8_t>(this) = 1;
+  return (int)((uintptr_t)this + 0x80);
 }
 
 // ---- Release @ 0x00fbb81c ----

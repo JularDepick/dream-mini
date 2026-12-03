@@ -12,9 +12,10 @@ ClientNoviceGuide::~ClientNoviceGuide()
   return;
 }
 
+// ---- getCurGuideLevel @ 0x00a33560 ----
 undefined4 ClientNoviceGuide::getCurGuideLevel()
 {
-  return (undefined4)0;
+  return *(uint32_t *)(const void *)this;
 }
 
 // ---- getCurGuideStep @ 00a33568

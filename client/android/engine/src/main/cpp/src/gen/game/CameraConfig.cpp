@@ -42,9 +42,10 @@ undefined4 CameraConfig::getFov()
   return (*(unsigned int *)((char *)(const void *)this + 0x34));
 }
 
-undefined1 CameraConfig::getOption(unsigned char)
+// ---- getOption @ 0x0079e140 ----
+undefined1 CameraConfig::getOption(unsigned char a1)
 {
-  return (undefined1)0;
+  return *(uint8_t *)((uintptr_t)this + (uintptr_t)a1 + 10);
 }
 
 void CameraConfig::init()

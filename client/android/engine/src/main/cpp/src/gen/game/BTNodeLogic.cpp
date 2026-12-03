@@ -103,9 +103,12 @@ void BTNodeLogic::FirstChild()
   rbSetPtrSlot(f0040_ptr, uVar1);
 }
 
+// ---- GetFirstChild @ 0x00fbec94 ----
 undefined4 BTNodeLogic::GetFirstChild()
 {
-  return (undefined4)0;
+  if (*thAt<0x34, uintptr_t>(this) == *thAt<0x38, uintptr_t>(this))
+    return 0;
+  return **(uint32_t **)thAt<0x34, uintptr_t>(this);
 }
 
 // ---- GetLastChild @ 00fbeccc

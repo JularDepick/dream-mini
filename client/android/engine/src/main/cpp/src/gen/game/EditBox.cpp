@@ -129,6 +129,8 @@ static int32_t iRam00f09ef0 = 0;
 static int32_t iRam00f09ef4 = 0;
 static int32_t iRam00f09ef8 = 0;
 static int32_t iRam00f09efc = 0;
+static int32_t iRam00f079bc = 0;
+static int32_t iRam00f079c0 = 0;
 static int32_t iRam00f09f00 = 0;
 static int32_t iRam00f09f04 = 0;
 static int32_t iRam00f09f08 = 0;
@@ -1285,7 +1287,38 @@ void EditBox::Clear()
 // ---- ClearSel @ 00f078ec
 int EditBox::ClearSel()
 {
-  return (int)0;
+  uint32_t uVar2 = *(uint32_t *)((char *)this + 400);
+  uint32_t uVar4 = *(uint32_t *)((char *)this + 0x188);
+  uint32_t uVar1;
+  int iVar3;
+
+  *(uint32_t *)((char *)this + 0x1d0) = 0xffffffff;
+  if (uVar2 == uVar4) return 0;
+  uVar1 = uVar2 < uVar4 ? uVar2 : uVar4;
+  iVar3 = *(int32_t *)((char *)this + 0x178);
+  if ((int32_t)uVar4 < (int32_t)uVar2) uVar4 = uVar2;
+  if ((iVar3 & 0x20) != 0) {
+    stub_stub_func_0x01871e84((*(uint32_t *)((char *)this + 0x164)) + 0xb4, ((uintptr_t)this) + 0x17c);
+  }
+  uVar4 = uVar4 - uVar1;
+  uVar2 = *(uint32_t *)(*(uint32_t *)((*(uint32_t *)((char *)this + 0x164)) + 0xb4) - 0xc);
+  if (uVar2 < uVar1) {
+    stub_stub_func_0x018702cc(iRam00f079bc + 0xf079b8, iRam00f079c0 + 0xf079ba, uVar1);
+    return iVar3;
+  }
+  uVar2 = uVar2 - uVar1;
+  if (uVar4 < uVar2) uVar2 = uVar4;
+  stub_stub_func_0x018711d4((*(uint32_t *)((char *)this + 0x164)) + 0xb4, uVar1, uVar2, 0);
+  iVar3 = *(int32_t *)((char *)this + 0x178);
+  if ((iVar3 & 0x20) != 0) {
+    this->Encrypt();
+    iVar3 = *(int32_t *)((char *)this + 0x178);
+  }
+  if ((iVar3 & 0x10) != 0) this->CaptionToValue();
+  *(uint32_t *)((char *)this + 0x188) = uVar1;
+  *(uint32_t *)((char *)this + 400) = uVar1;
+  this->OnChangeText();
+  return 1;
 }
 
 // ---- CopyMembers @ 00f081a8

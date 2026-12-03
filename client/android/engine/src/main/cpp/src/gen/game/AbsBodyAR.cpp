@@ -118,14 +118,18 @@ int AbsBodyAR::getMonsterActorBody(int)
 }
 
 // ---- getRecordedKeyframeCount @ 00fa8c94
+// ---- getRecordedKeyframeCount @ 0x00fa8c94 ----
 undefined4 AbsBodyAR::getRecordedKeyframeCount()
 {
   return (*(unsigned int *)((char *)(const void *)this + 0x74));
 }
 
+// ---- getRecordedTicks @ 0x00fa8a20 ----
 undefined4 AbsBodyAR::getRecordedTicks()
 {
-  return (undefined4)0;
+  if (*thAt<0x1da, uint8_t>(this) == 0)
+    return *thAt<0x70, uint32_t>(this);
+  return *thAt<0x1c8, uint32_t>(this);
 }
 
 undefined4 AbsBodyAR::getRecordingFilename()
@@ -188,6 +192,7 @@ void AbsBodyAR::imitateSkinAppearance(int)
 }
 
 // ---- isRecording @ 00fa8a18
+// ---- isRecording @ 0x00fa8a18 ----
 undefined1 AbsBodyAR::isRecording()
 {
   return (*(unsigned char *)((char *)(const void *)this + 0x1d5));

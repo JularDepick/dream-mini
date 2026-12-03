@@ -110,7 +110,6 @@ void physx::Sq::AABBTree::release(bool)
 {
 }
 
-// ---- shiftIndices @ 0x0136eb08
 // 把 +0x00 指向的索引数组 (+0x04 元素数) 每项加上位移量.
 void physx::Sq::AABBTree::shiftIndices(unsigned int shift)
 {

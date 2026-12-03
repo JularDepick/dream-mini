@@ -13,7 +13,6 @@
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
 
-// ---- BV32Tree @ 0x015682b8
 physx::Gu::BV32Tree::BV32Tree()
 {
   f0004_u32 = 0;
@@ -23,7 +22,6 @@ physx::Gu::BV32Tree::BV32Tree()
   reset();
 }
 
-// ---- BV32Tree @ 0x01568474 (32 字节)
 physx::Gu::BV32Tree::BV32Tree(physx::PxEMPTY)
 {
   f0004_u32 = 0;
@@ -37,7 +35,6 @@ physx::Gu::BV32Tree::BV32Tree(physx::Gu::SourceMesh*, physx::PxBounds3 const&)
 {
 }
 
-// ---- ~BV32Tree @ 0x01568280 ----
 // 落地: 原库仅调用具名 release().
 physx::Gu::BV32Tree::~BV32Tree()
 {
@@ -56,7 +53,6 @@ void physx::Gu::BV32Tree::exportExtraData(physx::PxSerializationContext&)
 {
 }
 
-// ---- importExtraData @ 0x015684d8 ----
 // 原库把反序列化游标 (+0x04) 先上取整到 16 字节, 再按本树 +0x14 个结点 * 0x490 字节加长游标,
 // 并把对齐后的起点记到 +0x1c; 本类非多态, 裸偏移即宿主偏移.
 void physx::Gu::BV32Tree::importExtraData(physx::PxDeserializationContext& context)
@@ -83,7 +79,6 @@ void physx::Gu::BV32Tree::release()
 {
 }
 
-// ---- reset @ 0x01568294
 // 原库: 清 +0x00 网格槽与 +0x14/+0x18/+0x1c/+0x20/+0x24 五个计数/数组槽,
 //   再把 +0x28 的首字节清 0 (顺序按写点原样保留).
 void physx::Gu::BV32Tree::reset()

@@ -31,7 +31,6 @@ void physx::IG::IslandSim::activateNodeInternal(physx::IG::NodeIndex)
 {
 }
 
-// ---- addArticulation @ 0x013a4010 ----
 // 原库: addNode(param_4,param_3,0,1,node) 后把 artic 指针写到
 //   *(this+0x10 基址 + (node 原始字 >>7)*0x18 + 0x14).
 // 本模型 NodeIndex 为不透明占位类, 其前 4 字节即原库 uint 索引值.
@@ -65,7 +64,6 @@ void physx::IG::IslandSim::addNode(bool, bool, physx::IG::Node::NodeType, physx:
 {
 }
 
-// ---- addRigidBody @ 0x013a3fd0 ----
 // 原库: addNode(param_4,param_3,0,node) 后把 body 指针写到 this+0x10 基址按 node>>7 索引的槽 +0x14.
 void physx::IG::IslandSim::addRigidBody(physx::PxsRigidBody* body, bool isActive, bool isKinematic, physx::IG::NodeIndex node)
 {
@@ -82,7 +80,6 @@ undefined4 physx::IG::IslandSim::canFindRoot(physx::IG::NodeIndex, physx::IG::No
   return (undefined4)0;
 }
 
-// ---- checkInternalConsistency @ 0x0139ec04 ----
 undefined4 physx::IG::IslandSim::checkInternalConsistency()
 {
   return (undefined4)1;

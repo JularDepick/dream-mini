@@ -2,13 +2,11 @@
 // class: physx::Gu::EdgeListBuilder
 #include "gen/physics/physx_Gu_EdgeListBuilder.h"
 
-// ---- EdgeListBuilder @ 0x011b1d08 ----
 // 跳过: 原库仅委派 EdgeList::EdgeList(), 无具名字段访问.
 physx::Gu::EdgeListBuilder::EdgeListBuilder()
 {
 }
 
-// ---- ~EdgeListBuilder @ 0x011b1d1c ----
 // 跳过: 原库仅委派 EdgeList::~EdgeList(), 无具名字段访问.
 physx::Gu::EdgeListBuilder::~EdgeListBuilder()
 {

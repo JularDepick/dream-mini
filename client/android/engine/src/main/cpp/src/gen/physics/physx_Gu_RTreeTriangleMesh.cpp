@@ -110,7 +110,6 @@ void physx::Gu::RTreeTriangleMesh::onRefCountZero()
 {
 }
 
-// ---- getMidphaseID @ 0x01567538 ----
 undefined4 physx::Gu::RTreeTriangleMesh::getMidphaseID()
 {
   return (undefined4)0;
@@ -133,6 +132,7 @@ int * physx::Gu::RTreeTriangleMesh::createObject(unsigned char*&, physx::PxDeser
   return 0;
 }
 
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
 // 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
 void physx::Gu::RTreeTriangleMesh::importExtraData(physx::PxDeserializationContext& p1)
 {

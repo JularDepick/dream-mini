@@ -138,7 +138,6 @@ void physx::Ext::FixedJoint::setProjectionLinearTolerance(float)
 {
 }
 
-// ---- getProjectionLinearTolerance @ 0x01423394
 // JointData 指针在 +0x50; 线性容差槽 +0x50
 undefined4 physx::Ext::FixedJoint::getProjectionLinearTolerance()
 {
@@ -150,7 +149,6 @@ void physx::Ext::FixedJoint::setProjectionAngularTolerance(float)
 {
 }
 
-// ---- getProjectionAngularTolerance @ 0x014233bc
 // 角容差槽 +0x54
 undefined4 physx::Ext::FixedJoint::getProjectionAngularTolerance()
 {
@@ -198,7 +196,6 @@ void physx::Ext::FixedJoint::Joint_vt43()
 {
 }
 
-// ---- exportExtraData @ 0x014233e4 ----
 // 原库: +0x50 的 JointData 非空时先按 16 字节对齐, 再整段写出 (本类 0x60 字节);
 // 随后把 +0x10 的名字槽交给 writeName.
 void physx::Ext::FixedJoint::exportExtraData(physx::PxSerializationContext& context)
@@ -271,6 +268,7 @@ int * physx::Ext::FixedJoint::createObject(unsigned char*&, physx::PxDeserializa
   return 0;
 }
 
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
 // 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
 void physx::Ext::FixedJoint::importExtraData(physx::PxDeserializationContext& p1)
 {

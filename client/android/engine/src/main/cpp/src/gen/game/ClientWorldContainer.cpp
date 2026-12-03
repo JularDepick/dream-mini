@@ -112,9 +112,14 @@ undefined4 ClientWorldContainer::checkIfCanGenVehicle()
   return (undefined4)0;
 }
 
-undefined4 ClientWorldContainer::getAttrib(int)
+// ---- getAttrib @ 0x006fa8bc ----
+undefined4 ClientWorldContainer::getAttrib(int a1)
 {
-  return (undefined4)0;
+  int32_t a1v = (int32_t)a1;
+  uint32_t begin = *thAt<0x38, uint32_t>(this);
+  uint32_t end = *thAt<0x3c, uint32_t>(this);
+  if (a1v < 0 || (int32_t)((end - begin) >> 2) <= a1v) return 0;
+  return *(uint32_t *)((uintptr_t)begin + (uint32_t)a1v * 4);
 }
 
 undefined4 * ClientWorldContainer::getBrushMonsterAttr()

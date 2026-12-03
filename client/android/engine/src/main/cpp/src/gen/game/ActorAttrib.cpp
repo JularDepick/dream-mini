@@ -85,9 +85,12 @@ undefined4 ActorAttrib::getMaxHP()
   return (undefined4)0;
 }
 
-undefined4 ActorAttrib::getSpeedAtt(int)
+// ---- getSpeedAtt @ 0x00cc1060 ----
+undefined4 ActorAttrib::getSpeedAtt(int a1)
 {
-  return (undefined4)0;
+  if ((uint32_t)a1 < 5)
+    return *(uint32_t *)((char *)this + thOffset<4>() + ((uint32_t)a1 + 10) * 4);
+  return 0xbf800000u;
 }
 
 void ActorAttrib::setHpForTrigger(float)

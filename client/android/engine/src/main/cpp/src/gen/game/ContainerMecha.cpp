@@ -48,9 +48,13 @@ undefined4 ContainerMecha::remoteMarkBlockForUpdate()
   return 1;
 }
 
+// ---- calRealAngle @ 0x00702e4c ----
 int ContainerMecha::calRealAngle()
 {
-  return (int)0;
+  int32_t v = (int32_t)*thAt<0x5c, uint32_t>(this);
+  if (*thAt<0x58, uint8_t>(this) != 0 && v != 0 && v != 0x168)
+    v = 0x168 - v;
+  return v;
 }
 
 // ---- getAngle @ 00702e40
@@ -88,9 +92,10 @@ undefined4 ContainerMecha::getFuel()
   return (*(unsigned int *)((char *)(const void *)this + 0x7c));
 }
 
+// ---- getLoopType @ 0x00702e38 ----
 int ContainerMecha::getLoopType()
 {
-  return ((int32_t)((int8_t)(*(unsigned char *)((char *)(const void *)this + 0x58))));
+  return (int8_t)*thAt<0x58, uint8_t>(this);
 }
 
 // ---- getRealAngle @ 00702e48

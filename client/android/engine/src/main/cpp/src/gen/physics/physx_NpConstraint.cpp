@@ -15,7 +15,6 @@ physx::NpConstraint::NpConstraint(physx::PxRigidActor*, physx::PxRigidActor*, ph
 {
 }
 
-// ---- ~NpConstraint @ 0x012d34f4 ----
 // 跳过: 原库先按 +0x06 处的 u16 bit0 决定是否走连接器释放钩子, 该读落在 0x00..0x07 的头部区,
 // 且钩子经连接器 vt[1] 间接调用 (生成头把该槽标成 private 推断名, 非原库语义), 属未定名项;
 // 同函数余下的 NpFactory::onConstraintRelease 与 Sc::ConstraintCore 析构因此一并不落地.
@@ -42,7 +41,6 @@ bool physx::NpConstraint::isKindOf(char const*)
   return (bool)0;
 }
 
-// ---- getScene @ 0x012d3a84 ----
 int physx::NpConstraint::getScene()
 {
   if (((mFlags >> 30) - 1u < 2u) && (mScene != 0))
@@ -52,7 +50,6 @@ int physx::NpConstraint::getScene()
   return 0;
 }
 
-// ---- getActors @ 0x012d3280 ----
 void physx::NpConstraint::getActors(physx::PxRigidActor*& actor0, physx::PxRigidActor*& actor1)
 {
   actor0 = static_cast<physx::PxRigidActor*>(physx_rt::ptrSlotGet(mActor0));
@@ -63,17 +60,16 @@ void physx::NpConstraint::setActors(physx::PxRigidActor*, physx::PxRigidActor*)
 {
 }
 
-// ---- markDirty @ 0x012d3294 ----
 void physx::NpConstraint::markDirty()
 {
   mDirty = 1;
 }
 
-void physx::NpConstraint::setFlags(_cg_tmpl_physx_PxFlags_physx_PxConstraintFlag_Enum_unsigned_short)
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void physx::NpConstraint::setFlags(_cg_tmpl_physx_PxFlags_physx_PxConstraintFlag_Enum_unsigned_short p1)
 {
 }
 
-// ---- getFlags @ 0x012d3554 ----
 // 原库: 底字取 +0x74 的 u16, 与 0xfbfe 置位 (mvn #0x400; sub #1) 后作掩码;
 // 掩码再与"脏位 mFlags&4 为 0 ? 本对象 +0x1c : mCore 指向对象 +0x10"的 u16 取交集.
 unsigned short physx::NpConstraint::getFlags() const
@@ -95,7 +91,6 @@ void physx::NpConstraint::getForce(physx::PxVec3&, physx::PxVec3&)
 {
 }
 
-// ---- isValid @ 0x012d32f0 ----
 uint physx::NpConstraint::isValid()
 {
   unsigned int v0 = 0;
@@ -131,7 +126,6 @@ void physx::NpConstraint::setMinResponseThreshold(float)
 {
 }
 
-// ---- getMinResponseThreshold @ 0x012d32d8 ----
 undefined4 physx::NpConstraint::getMinResponseThreshold()
 {
   if ((mFlags & 8u) == 0)
@@ -149,19 +143,16 @@ void physx::NpConstraint::setConstraintFunctions(physx::PxConstraintConnector&, 
 {
 }
 
-// ---- requiresObjects @ 0x012d3274 ----
 // 原库空体: 约束无子对象需要上报.
 void physx::NpConstraint::requiresObjects(physx::PxProcessPxBaseCallback&)
 {
 }
 
-// ---- isSubordinate @ 0x012d3278 ----
 undefined4 physx::NpConstraint::isSubordinate()
 {
   return 1;
 }
 
-// ---- actorDeleted @ 0x012d3a40 ----
 void physx::NpConstraint::actorDeleted(physx::PxRigidActor* actor)
 {
   if (physx_rt::ptrSlotGet(mActor0) == actor)
@@ -183,7 +174,6 @@ int * physx::NpConstraint::createObject(unsigned char*&, physx::PxDeserializatio
   return 0;
 }
 
-// ---- getNpScene @ 0x012d3a58 ----
 int physx::NpConstraint::getNpScene()
 {
   if (((mFlags >> 30) - 1u < 2u) && (mScene != 0))
@@ -193,7 +183,6 @@ int physx::NpConstraint::getNpScene()
   return 0;
 }
 
-// ---- getScbRigidObject @ 0x012d3a88 ----
 int physx::NpConstraint::getScbRigidObject(physx::PxRigidActor* actor)
 {
   if (actor == 0)

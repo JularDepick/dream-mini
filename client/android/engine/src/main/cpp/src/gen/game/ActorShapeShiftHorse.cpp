@@ -107,9 +107,11 @@ undefined4 ActorShapeShiftHorse::getSetZoomTime()
   return (undefined4)0;
 }
 
-undefined4 ActorShapeShiftHorse::getSkillCD(int)
+// ---- getSkillCD @ 0x00d15150 ----
+undefined4 ActorShapeShiftHorse::getSkillCD(int a1)
 {
-  return (undefined4)0;
+  if ((uint32_t)a1 >= 3) return 0;
+  return *(uint32_t *)((char *)this + thOffset<4>() + ((uint32_t)a1 + 0x106) * 4);
 }
 
 // ---- initRotatePitch @ 00d15294

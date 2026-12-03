@@ -78,7 +78,6 @@ void physx::Sc::BodyCore::addSpatialVelocity(_cg_tmpl_physx_shdfnd_Pool_physx_Sc
 {
 }
 
-// ---- backup @ 0x01289ae0
 // 把 +0x70..+0x8c 的 8 个字槽搬进 SimStateData (+0x20..+0x3c), 再把内部缓存重置为
 // 空速度与 FLT_MAX 包围盒; 逐槽对应原库的 8 次 ldr/str.
 void physx::Sc::BodyCore::backup(physx::Sc::SimStateData& state)
@@ -102,7 +101,6 @@ void physx::Sc::BodyCore::backup(physx::Sc::SimStateData& state)
   *reinterpret_cast<unsigned int*>((char*)this + 0x74) = 0x7f7fffff;
 }
 
-// ---- checkSimStateKinematicStatus @ 0x01289abc
 bool physx::Sc::BodyCore::checkSimStateKinematicStatus(bool kinematic) const
 {
   const BodySim32* ll = simOf(mLLBodySlot);
@@ -117,7 +115,6 @@ void physx::Sc::BodyCore::clearSpatialVelocity(bool p1, bool p2)
 {
 }
 
-// ---- disableInternalCaching @ 0x01289ba4
 // 原库是两条尾调用: 状态块非空时, 关缓存转发 backup, 开缓存转发 restore.
 void physx::Sc::BodyCore::disableInternalCaching(bool disable)
 {
@@ -134,7 +131,6 @@ void physx::Sc::BodyCore::disableInternalCaching(bool disable)
   backup(*state);
 }
 
-// ---- getAngularDamping @ 0x01289620
 float physx::Sc::BodyCore::getAngularDamping() const
 {
   const BodySim32* ll = simOf(mLLBodySlot);
@@ -145,7 +141,6 @@ float physx::Sc::BodyCore::getAngularDamping() const
   return ll->angularDamping;
 }
 
-// ---- getHasValidKinematicTarget @ 0x01289db4
 bool physx::Sc::BodyCore::getHasValidKinematicTarget() const
 {
   const BodySim32* ll = simOf(mLLBodySlot);
@@ -165,7 +160,6 @@ uint physx::Sc::BodyCore::getInternalIslandNodeIndex()
   return (uint)0;
 }
 
-// ---- getInverseInertia @ 0x012894b8
 // 低层体存在且 +0x1f == 1 时返回它 +0x20 的地址, 否则返回本体 +0x80.
 physx::PxVec3 const& physx::Sc::BodyCore::getInverseInertia() const
 {
@@ -177,7 +171,6 @@ physx::PxVec3 const& physx::Sc::BodyCore::getInverseInertia() const
   return *reinterpret_cast<physx::PxVec3 const*>(ll->inverseInertia);
 }
 
-// ---- getInverseMass @ 0x01289418
 // 低层体存在且 +0x1f == 1 (动力学) 时读它的 +0x2c, 否则读本体 +0x8c.
 float physx::Sc::BodyCore::getInverseMass() const
 {
@@ -189,7 +182,6 @@ float physx::Sc::BodyCore::getInverseMass() const
   return ll->inverseMass;
 }
 
-// ---- getKinematicTarget @ 0x01289d48
 // 状态块 (+0xb0) 必须存在, +0x1f 字节为 1 (运动学), +0x1c 字节非 0 (目标有效), 才把 7 个字
 // (PxTransform: 四元数 4 字 + 位移 3 字) 拷进出参.
 undefined4 physx::Sc::BodyCore::getKinematicTarget(physx::PxTransform& target) const
@@ -211,7 +203,6 @@ undefined4 physx::Sc::BodyCore::getKinematicTarget(physx::PxTransform& target) c
   return 1;
 }
 
-// ---- getLinearDamping @ 0x01289580
 float physx::Sc::BodyCore::getLinearDamping() const
 {
   const BodySim32* ll = simOf(mLLBodySlot);
@@ -222,7 +213,6 @@ float physx::Sc::BodyCore::getLinearDamping() const
   return ll->linearDamping;
 }
 
-// ---- getMaxAngVelSq @ 0x012896c0
 float physx::Sc::BodyCore::getMaxAngVelSq() const
 {
   const BodySim32* ll = simOf(mLLBodySlot);
@@ -233,7 +223,6 @@ float physx::Sc::BodyCore::getMaxAngVelSq() const
   return ll->maxAngVelSq;
 }
 
-// ---- getMaxLinVelSq @ 0x01289760
 float physx::Sc::BodyCore::getMaxLinVelSq() const
 {
   const BodySim32* ll = simOf(mLLBodySlot);
@@ -244,27 +233,23 @@ float physx::Sc::BodyCore::getMaxLinVelSq() const
   return ll->maxLinVelSq;
 }
 
-// ---- getSim @ 0x012890a0
 unsigned int physx::Sc::BodyCore::getSim() const
 {
   return mSimSlot;
 }
 
-// ---- invalidateKinematicTarget @ 0x01289de4
 void physx::Sc::BodyCore::invalidateKinematicTarget()
 {
   BodySim32* ll = simOf(mLLBodySlot);
   ll->kinematicTargetValid = 0;
 }
 
-// ---- isFrozen @ 0x01289d18
 ushort physx::Sc::BodyCore::isFrozen() const
 {
   const BodySim32* sim = simOf(getSim());
   return static_cast<ushort>(sim->flags & 1u);
 }
 
-// ---- isSleeping @ 0x012899b0
 // 无 sim 时当作睡眠; 否则看 sim+0x98 是否 > 0xfffffffd (PxNodeIndex 的无效区).
 bool physx::Sc::BodyCore::isSleeping() const
 {
@@ -284,7 +269,6 @@ void physx::Sc::BodyCore::putToSleep()
 {
 }
 
-// ---- restore @ 0x01289b54
 // 把 SimStateData (+0xb0) 的 +0x20..+0x3c 搬回 +0x70..+0x8c, 次序与 backup 的逆映射一致.
 void physx::Sc::BodyCore::restore()
 {
@@ -300,14 +284,12 @@ void physx::Sc::BodyCore::restore()
   *reinterpret_cast<unsigned int*>((char*)this + 0x74) = in[7];
 }
 
-// ---- restoreDynamicData @ 0x01289ba0
 // 该符号是 restore 的 4 字节跳板 (b 0x01289b54), 语义等同 restore.
 void physx::Sc::BodyCore::restoreDynamicData()
 {
   restore();
 }
 
-// ---- setKinematicLink @ 0x01289df4
 // 写 sim+0x64 指向的求解器体 +0x9f 字节.
 void physx::Sc::BodyCore::setKinematicLink(bool value)
 {
@@ -347,7 +329,6 @@ void physx::Sc::BodyCore::setSleepThreshold(float)
 {
 }
 
-// ---- setSolverIterationCounts @ 0x01289d2c
 // 先写本体 +0x2e, sim 存在时同步写 sim+0x5e.
 void physx::Sc::BodyCore::setSolverIterationCounts(unsigned short counts)
 {

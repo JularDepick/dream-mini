@@ -6,6 +6,6 @@ physx::PxVehicleDriveSimDataNWGeneratedValues::PxVehicleDriveSimDataNWGeneratedV
 {
 }
 
-physx::PxVehicleDriveSimDataNWGeneratedValues::PxVehicleDriveSimDataNWGeneratedValues(physx::PxVehicleDriveSimDataNW const*)
+physx::PxVehicleDriveSimDataNWGeneratedValues::PxVehicleDriveSimDataNWGeneratedValues(physx::PxVehicleDriveSimDataNW const* p1)
 {
 }

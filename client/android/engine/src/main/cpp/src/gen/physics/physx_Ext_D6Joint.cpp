@@ -142,7 +142,6 @@ void physx::Ext::D6Joint::setMotion(physx::PxD6Axis::Enum, physx::PxD6Motion::En
 {
 }
 
-// ---- getMotion @ 0x0140f008
 // 驱动表基址 +0x50, 每轴 4 字节, 轴 0 落在 +0x50
 undefined4 physx::Ext::D6Joint::getMotion(physx::PxD6Axis::Enum axis)
 {
@@ -233,7 +232,6 @@ void physx::Ext::D6Joint::setProjectionLinearTolerance(float)
 {
 }
 
-// ---- getProjectionLinearTolerance @ 0x0140f51c
 // D6 线性容差槽 +0x1d4
 undefined4 physx::Ext::D6Joint::getProjectionLinearTolerance()
 {
@@ -245,7 +243,6 @@ void physx::Ext::D6Joint::setProjectionAngularTolerance(float)
 {
 }
 
-// ---- getProjectionAngularTolerance @ 0x0140f4f4
 // D6 角容差槽 +0x1d8
 undefined4 physx::Ext::D6Joint::getProjectionAngularTolerance()
 {
@@ -293,7 +290,6 @@ void physx::Ext::D6Joint::Joint_vt64()
 {
 }
 
-// ---- exportExtraData @ 0x0140f838 ----
 // 原库: +0x50 的 JointData 非空时先按 16 字节对齐, 再整段写出 (本类 0x1e0 字节);
 // 随后把 +0x10 的名字槽交给 writeName.
 void physx::Ext::D6Joint::exportExtraData(physx::PxSerializationContext& context)
@@ -366,6 +362,7 @@ int * physx::Ext::D6Joint::createObject(unsigned char*&, physx::PxDeserializatio
   return 0;
 }
 
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
 // 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
 void physx::Ext::D6Joint::importExtraData(physx::PxDeserializationContext& p1)
 {

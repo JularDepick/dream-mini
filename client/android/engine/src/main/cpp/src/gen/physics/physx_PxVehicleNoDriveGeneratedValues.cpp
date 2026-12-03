@@ -6,6 +6,6 @@ physx::PxVehicleNoDriveGeneratedValues::PxVehicleNoDriveGeneratedValues()
 {
 }
 
-physx::PxVehicleNoDriveGeneratedValues::PxVehicleNoDriveGeneratedValues(physx::PxVehicleNoDrive const*)
+physx::PxVehicleNoDriveGeneratedValues::PxVehicleNoDriveGeneratedValues(physx::PxVehicleNoDrive const* p1)
 {
 }

@@ -60,8 +60,12 @@ void Fanshape::DrawFanshape()
 {
 }
 
-void Fanshape::SetAngles(int, int)
+// ---- SetAngles @ 0x00f7e330 ----
+void Fanshape::SetAngles(int a1, int a2)
 {
+  *thAt<0x168, uint32_t>(this) = (uint32_t)(float)(a1 & ((int)~a1 >> 0x1f));
+  *thAt<0x16c, uint32_t>(this) = (uint32_t)(float)(a2 & ((int)~a2 >> 0x1f));
+  return;
 }
 
 

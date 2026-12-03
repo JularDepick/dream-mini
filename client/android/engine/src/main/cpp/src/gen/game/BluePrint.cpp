@@ -29,18 +29,27 @@ void BluePrint::createActorBody()
 {
 }
 
+// ---- getActorBody @ 0x00e21460 ----
 int BluePrint::getActorBody()
 {
-  return (int)0;
+  uint32_t body = *thAt<0x78, uint32_t>(this);
+  if (body == 0) {
+    createActorBody();
+    body = *thAt<0x78, uint32_t>(this);
+  }
+  return (int)body;
 }
 
 void BluePrint::getGridUserdataStr(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
 {
 }
 
-int BluePrint::getMaterialInfo(int)
+// ---- getMaterialInfo @ 0x00e1fb60 ----
+int BluePrint::getMaterialInfo(int a1)
 {
-  return (int)0;
+  int32_t n = (int32_t)a1;
+  if (n < 0 || getMaterialsNum() <= n) return 0;
+  return (int)(uintptr_t)(thAt<0x6c, uintptr_t>(this) + (uint32_t)n * 0x24);
 }
 
 // ---- getMaterialsNum @ 00e1fb40

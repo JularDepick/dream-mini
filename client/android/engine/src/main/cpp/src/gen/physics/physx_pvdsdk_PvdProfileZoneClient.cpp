@@ -27,20 +27,19 @@ undefined4 physx::pvdsdk::PvdProfileZoneClient::getDataStream()
   return *thAt<0x10, undefined4>(this);
 }
 
-// ---- getUserRender @ 0x016226a8 ----
 undefined4 physx::pvdsdk::PvdProfileZoneClient::getUserRender()
 {
 
   return (undefined4)0;
 }
 
-// ---- isConnected @ 0x016226b0
 // 连接标志 +0x20
 undefined1 physx::pvdsdk::PvdProfileZoneClient::isConnected()
 {
   return *thAt<0x20, undefined1>(this);
 }
 
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
 void physx::pvdsdk::PvdProfileZoneClient::onPvdConnected()
 {
 }
@@ -77,7 +76,6 @@ void physx::pvdsdk::PvdProfileZoneClient::onZoneAdded_vt14(physx::profile::PxPro
 void physx::pvdsdk::PvdProfileZoneClient::onZoneRemoved_vt15(physx::profile::PxProfileZone&)
 {
 }
-// ---- setObjectRegistrar @ 0x01622c08 ----
 
 void physx::pvdsdk::PvdProfileZoneClient::setObjectRegistrar(physx::pvdsdk::ObjectRegistrar*)
 {

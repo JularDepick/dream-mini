@@ -99,19 +99,67 @@ int ShaderContextPool::addTextureParam(Ogre::ShaderParamUsage, Ogre::Texture*, i
   return 0;
 }
 
-// ---- applyShaderValueParam @ 00e8015c 未落地.
-void ShaderContextPool::applyShaderValueParam(unsigned int, Ogre::ShaderTechImpl*)
+// 原库: 值参表 +0x8dc 每项 0x14; 以 +0x8cc 基址加第 4 字得数据指针, 走 tech 虚槽 +0x38 下发.
+// ---- applyShaderValueParam @ 00e8015c ----
+void ShaderContextPool::applyShaderValueParam(unsigned int index, Ogre::ShaderTechImpl* tech)
 {
+  if (tech == 0) {
+    return;
+  }
+  unsigned char* const self = reinterpret_cast<unsigned char*>(this);
+  const unsigned int table = *reinterpret_cast<unsigned int*>(self + 0x8dc);
+  unsigned int* const entry = reinterpret_cast<unsigned int*>(table + index * 0x14);
+  const unsigned int base = *reinterpret_cast<unsigned int*>(self + 0x8cc);
+  const unsigned int valuePtr = base + entry[3];
+  typedef void (*SetConstantFn)(Ogre::ShaderTechImpl*, unsigned int, unsigned int,
+                                unsigned int, unsigned int);
+  const unsigned int* const vt = *reinterpret_cast<const unsigned int**>(tech);
+  const SetConstantFn fn = reinterpret_cast<SetConstantFn>(vt[0x38 / 4]);
+  fn(tech, entry[0], valuePtr, entry[1], entry[2]);
 }
 
-// ---- getHardwareTexture @ 00e80198 未落地.
-void ShaderContextPool::getHardwareTexture(int, _cg_ns_Ogre_ShaderContextPool_HardwareTexObj&)
+// 原库: 纹理参数表 +0x8ec 每项 0xc (usage,纹理,索引); 纹理非空经 vt[0x24] 取硬件缓冲写三字.
+// ---- getHardwareTexture @ 00e80198 ----
+void ShaderContextPool::getHardwareTexture(int index, _cg_ns_Ogre_ShaderContextPool_HardwareTexObj& out)
 {
+  unsigned char* const self = reinterpret_cast<unsigned char*>(this);
+  const unsigned int table = *reinterpret_cast<unsigned int*>(self + 0x8ec);
+  unsigned int* const entry = reinterpret_cast<unsigned int*>(table + static_cast<unsigned int>(index) * 0xc);
+  unsigned int* const dst = reinterpret_cast<unsigned int*>(&out);
+  dst[0] = entry[0];
+  if (entry[1] == 0) {
+    dst[1] = 0;
+    return;
+  }
+  const unsigned int* const vt = *reinterpret_cast<const unsigned int**>(entry[1]);
+  typedef unsigned int (*GetHwFn)(unsigned int);
+  const GetHwFn fn = reinterpret_cast<GetHwFn>(vt[0x24 / 4]);
+  dst[1] = fn(entry[1]);
+  dst[2] = entry[2];
 }
 
-// ---- applyTextureParam @ 00e80268 未落地.
-void ShaderContextPool::applyTextureParam(unsigned int, Ogre::ShaderTechImpl*)
+// 原库: 同一纹理参数表; 纹理为空按 (usage,0,0) 调 vt[0x40], 否则带硬件缓冲与索引.
+// ---- applyTextureParam @ 00e80268 ----
+void ShaderContextPool::applyTextureParam(unsigned int index, Ogre::ShaderTechImpl* tech)
 {
+  if (tech == 0) {
+    return;
+  }
+  unsigned char* const self = reinterpret_cast<unsigned char*>(this);
+  const unsigned int table = *reinterpret_cast<unsigned int*>(self + 0x8ec);
+  unsigned int* const entry = reinterpret_cast<unsigned int*>(table + index * 0xc);
+  const unsigned int* const vt = *reinterpret_cast<const unsigned int**>(tech);
+  // vt[0x40] = setTexture(ShaderParamUsage, HardwarePixelBuffer*, int): this + 3 参.
+  typedef void (*SetTextureFn)(Ogre::ShaderTechImpl*, unsigned int, unsigned int, unsigned int);
+  const SetTextureFn fn = reinterpret_cast<SetTextureFn>(vt[0x40 / 4]);
+  if (entry[1] == 0) {
+    fn(tech, entry[0], 0, 0);
+    return;
+  }
+  const unsigned int* const texVt = *reinterpret_cast<const unsigned int**>(entry[1]);
+  typedef unsigned int (*GetHwFn)(unsigned int);
+  const GetHwFn getHw = reinterpret_cast<GetHwFn>(texVt[0x24 / 4]);
+  fn(tech, entry[0], getHw(entry[1]), entry[2]);
 }
 
 // ---- drawRange @ 00e80364 未落地.
@@ -259,9 +307,40 @@ undefined4 ShaderContextPool::present()
   return (undefined4)0;
 }
 
-// ---- reset @ 00e805d8 未落地(按 +0x810 计数逐个 ShaderContext::reset(pool), 再清缓存块).
+// 原库: 先逐个 ShaderContext::reset(pool), 再释放纹理参表对象, 清计数与三个缓存槽.
+// ---- reset @ 00e805d8 ----
 void ShaderContextPool::reset()
 {
+  const unsigned int count = mContextCount;
+  unsigned char* const self = reinterpret_cast<unsigned char*>(this);
+  unsigned int* const contexts = reinterpret_cast<unsigned int*>(mContextBegin);
+  for (unsigned int i = 0; i < count; i++) {
+    if (contexts[i] != 0) {
+      Ogre::ShaderContext* ctx =
+          reinterpret_cast<Ogre::ShaderContext*>(static_cast<uintptr_t>(contexts[i]));
+      ctx->reset(this);
+    }
+  }
+  const unsigned int texCount = *reinterpret_cast<unsigned int*>(self + 0x8f8);
+  const unsigned int texBegin = *reinterpret_cast<unsigned int*>(self + 0x8ec);
+  for (unsigned int i = 0; i < texCount; i++) {
+    const unsigned int obj = *reinterpret_cast<unsigned int*>(texBegin + i * 0xc + 4);
+    if (obj != 0) {
+      const unsigned int* const vt = *reinterpret_cast<const unsigned int**>(static_cast<uintptr_t>(obj));
+      typedef void (*ReleaseFn)(unsigned int);
+      reinterpret_cast<ReleaseFn>(vt[4 / 4])(obj);
+    }
+  }
+  mContextCount = 0;
+  *reinterpret_cast<unsigned int*>(self + 0x8d8) = 0;
+  *reinterpret_cast<unsigned int*>(self + 0x8e8) = 0;
+  *reinterpret_cast<unsigned int*>(self + 0x8f8) = 0;
+  // 原库以 (end - begin) >> 2 的 magic 乘积判非空; magic 为奇数可逆, 等价于移位结果非零.
+  unsigned int* const queueEnd = reinterpret_cast<unsigned int*>(self + 0x818);
+  const unsigned int queueBegin = *reinterpret_cast<unsigned int*>(self + 0x814);
+  if (((static_cast<int>(*queueEnd) - static_cast<int>(queueBegin)) >> 2) != 0) {
+    *queueEnd = queueBegin;
+  }
 }
 
 }  // namespace Ogre

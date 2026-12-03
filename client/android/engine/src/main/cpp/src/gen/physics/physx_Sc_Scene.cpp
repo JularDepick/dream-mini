@@ -311,7 +311,6 @@ void physx::Sc::Scene::checkForceThresholdContactEvents(unsigned int)
 {
 }
 
-// ---- clearOutOfBoundsAggregates @ 0x0129e104 ----
 // 原库: mov r2,#0; str r2,[r3,#0x128] — 只清长度, 不动数组首指针.
 void physx::Sc::Scene::clearOutOfBoundsAggregates()
 {
@@ -377,7 +376,6 @@ void physx::Sc::Scene::endSimulation()
 {
 }
 
-// ---- endStep @ 0x012a02b8 ----
 // 原库: +0x440 = (v+1) & 0x7fffffff (bic #0x80000000); +0x444 = v+1.
 void physx::Sc::Scene::endStep()
 {
@@ -443,14 +441,12 @@ int physx::Sc::Scene::getActiveActors(unsigned int&)
   return (int)0;
 }
 
-// ---- getArticulations @ 0x012a1524 ----
 // 原库: ldr r0,[r0,#0x4b4]; bx lr.
 undefined4 physx::Sc::Scene::getArticulations()
 {
   return f04b4_u32;
 }
 
-// ---- getBounceThresholdVelocity @ 0x0129e2c0 ----
 // 原库: ldr r3,[r0,#0x3ec]; ldr r0,[r3,#0x54]; add r0,r0,#0x80000000; bx lr.
 int physx::Sc::Scene::getBounceThresholdVelocity() const
 {
@@ -470,28 +466,24 @@ void physx::Sc::Scene::getBroadPhaseType()
 {
 }
 
-// ---- getCCDContactModifyCallback @ 0x0129e3a4 ----
 // 原库: ldr r3,[r0,#0x3dc]; ldr r0,[r3,#0x78]; bx lr — 返回 4 字节槽内原值.
 undefined4 physx::Sc::Scene::getCCDContactModifyCallback() const
 {
   return ccdContextOf(f03dc_u32)->mContactModifyCallback;
 }
 
-// ---- getCCDMaxPasses @ 0x0129e3bc ----
 // 原库: ldr r3,[r0,#0x3dc]; ldr r0,[r3,#0x134]; bx lr.
 undefined4 physx::Sc::Scene::getCCDMaxPasses() const
 {
   return ccdContextOf(f03dc_u32)->mMaxPasses;
 }
 
-// ---- getConstraints @ 0x012a1534 ----
 // 原库: ldr r0,[r0,#0x44c]; bx lr.
 undefined4 physx::Sc::Scene::getConstraints()
 {
   return f044c_u32;
 }
 
-// ---- getContactModifyCallback @ 0x0129e38c ----
 // 原库: ldr r3,[r0,#0x3d0]; ldr r0,[r3,#0x3fc]; bx lr — 返回 4 字节槽内原值.
 undefined4 physx::Sc::Scene::getContactModifyCallback() const
 {
@@ -503,7 +495,6 @@ undefined4 physx::Sc::Scene::getDefaultContactReportStreamBufferSize()
   return (undefined4)0;
 }
 
-// ---- getDominanceGroupPair @ 0x012a100c ----
 // 原库: 支配矩阵在 this+0x9e0 (每级一个 u32); (group0+0x278)*4 与 (group1+0x278)*4 定位,
 //       位 0 = m[group0]>>group1 & 1, 位 8 = (m[group1]>>group0 & 1) << 8.
 unsigned int physx::Sc::Scene::getDominanceGroupPair(unsigned char group0, unsigned char group1) const
@@ -515,21 +506,18 @@ unsigned int physx::Sc::Scene::getDominanceGroupPair(unsigned char group0, unsig
   return low | high;
 }
 
-// ---- getFlushPool @ 0x0129f248 ----
 // 原库: ldr r3,[r0,#0x3d0]; ldr r0,[r3,#0x484]; bx lr — 返回 4 字节槽内原值.
 undefined4 physx::Sc::Scene::getFlushPool()
 {
   return contextOf(f03d0_ptr)->mFlushPool;
 }
 
-// ---- getFrictionOffsetThreshold @ 0x012a135c ----
 // 原库: ldr r3,[r0,#0x3ec]; ldr r0,[r3,#0x58]; bx lr.
 undefined4 physx::Sc::Scene::getFrictionOffsetThreshold() const
 {
   return solverContextOf(f03ec_ptr)->mFrictionOffsetThreshold;
 }
 
-// ---- getFrictionType @ 0x0129e2dc ----
 // 原库: ldr r3,[r0,#0x3ec]; ldr r0,[r3,#0x70]; bx lr.
 undefined4 physx::Sc::Scene::getFrictionType() const
 {
@@ -541,7 +529,6 @@ int physx::Sc::Scene::getFrozenActors(unsigned int&)
   return (int)0;
 }
 
-// ---- getMaxNbConstraintDataBlocksUsed @ 0x012a0c90 ----
 // 原库: ldr r0,[r0,#0x3d0]; add r0,r0,#0x18; b 0x012ef84c
 //       (PxcNpMemBlockPool::getPeakConstraintBlockCount).
 undefined4 physx::Sc::Scene::getMaxNbConstraintDataBlocksUsed() const
@@ -549,7 +536,6 @@ undefined4 physx::Sc::Scene::getMaxNbConstraintDataBlocksUsed() const
   return memBlockPoolOf(contextOf(f03d0_ptr))->getPeakConstraintBlockCount();
 }
 
-// ---- getMaxNbContactDataBlocksUsed @ 0x012a0c84 ----
 // 原库: ldr r0,[r0,#0x3d0]; add r0,r0,#0x18; b 0x012ef844
 //       (PxcNpMemBlockPool::getMaxUsedBlockCount).
 undefined4 physx::Sc::Scene::getMaxNbContactDataBlocksUsed() const
@@ -557,7 +543,6 @@ undefined4 physx::Sc::Scene::getMaxNbContactDataBlocksUsed() const
   return memBlockPoolOf(contextOf(f03d0_ptr))->getMaxUsedBlockCount();
 }
 
-// ---- getNbArticulations @ 0x012a151c ----
 // 原库: ldr r0,[r0,#0x4d4]; bx lr.
 undefined4 physx::Sc::Scene::getNbArticulations() const
 {
@@ -569,14 +554,12 @@ undefined4 physx::Sc::Scene::getNbBroadPhaseRegions()
   return (undefined4)0;
 }
 
-// ---- getNbConstraints @ 0x012a152c ----
 // 原库: ldr r0,[r0,#0x46c]; bx lr.
 undefined4 physx::Sc::Scene::getNbConstraints() const
 {
   return f046c_u32;
 }
 
-// ---- getNbContactDataBlocksUsed @ 0x012a0c78 ----
 // 原库: ldr r0,[r0,#0x3d0]; add r0,r0,#0x18; b 0x012ef83c
 //       (PxcNpMemBlockPool::getUsedBlockCount, _ZNK 口径) — 尾调用而非本类字段.
 undefined4 physx::Sc::Scene::getNbContactDataBlocksUsed() const
@@ -584,14 +567,12 @@ undefined4 physx::Sc::Scene::getNbContactDataBlocksUsed() const
   return memBlockPoolOf(contextOf(f03d0_ptr))->getUsedBlockCount();
 }
 
-// ---- getNbOutOfBoundsAggregates @ 0x0129e0f8 ----
 // 原库: ldr r3,[r0,#0x3d4]; ldr r0,[r3,#0x128]; bx lr.
 undefined4 physx::Sc::Scene::getNbOutOfBoundsAggregates()
 {
   return broadPhaseOf(f03d4_u32)->mNbOutOfBoundsAggregates;
 }
 
-// ---- getOutOfBoundsAggregates @ 0x0129e0ec ----
 // 原库: ldr r3,[r0,#0x3d4]; ldr r0,[r3,#0x124]; bx lr — 返回数组首指针的 32 位原值.
 undefined4 physx::Sc::Scene::getOutOfBoundsAggregates()
 {
@@ -603,7 +584,6 @@ int physx::Sc::Scene::getQueuedContactPairHeaders()
   return (int)0;
 }
 
-// ---- getRenderBuffer @ 0x0129e2a4 ----
 // 原库: ldr r0,[r0,#0x3d0]; add r0,r0,#0xd4; bx lr — 返回 PxsContext+0xd4 的地址.
 int physx::Sc::Scene::getRenderBuffer()
 {
@@ -611,21 +591,18 @@ int physx::Sc::Scene::getRenderBuffer()
   return static_cast<int>(reinterpret_cast<intptr_t>(&ctx->mRenderBuffer));
 }
 
-// ---- getSimulationEventCallback @ 0x0129e36c ----
 // 原库: ldr r0,[r0,#0x928]; bx lr — 返回 4 字节指针槽内原值.
 undefined4 physx::Sc::Scene::getSimulationEventCallback() const
 {
   return f0928_ptr;
 }
 
-// ---- getSolverArticBatchSize @ 0x012a1070 ----
 // 原库: ldr r3,[r0,#0x3ec]; ldr r0,[r3,#0x6c]; bx lr.
 undefined4 physx::Sc::Scene::getSolverArticBatchSize() const
 {
   return solverContextOf(f03ec_ptr)->mSolverArticBatchSize;
 }
 
-// ---- getSolverBatchSize @ 0x012a1058 ----
 // 原库: ldr r3,[r0,#0x3ec]; ldr r0,[r3,#0x68]; bx lr.
 undefined4 physx::Sc::Scene::getSolverBatchSize() const
 {
@@ -636,7 +613,6 @@ void physx::Sc::Scene::getStats(physx::PxSimulationStatistics&)
 {
 }
 
-// ---- getVisualizationCullingBox @ 0x012a134c ----
 // 原库: ldr r0,[r0,#0x3d0]; add r0,r0,#0x460; add r0,r0,#8; bx lr — 返回 PxsContext+0x468.
 int physx::Sc::Scene::getVisualizationCullingBox() const
 {
@@ -644,7 +620,6 @@ int physx::Sc::Scene::getVisualizationCullingBox() const
   return static_cast<int>(reinterpret_cast<intptr_t>(&ctx->mVisualizationCullingBox));
 }
 
-// ---- getVisualizationParameter @ 0x012a10a8 ----
 // 原库: ldr r0,[r0,#0x3d0]; b 0x012fd5d0 (PxsContext::getVisualizationParameter, _ZNK 口径).
 undefined4 physx::Sc::Scene::getVisualizationParameter(physx::PxVisualizationParameter::Enum param) const
 {
@@ -655,7 +630,6 @@ void physx::Sc::Scene::initContactsIterator(physx::Sc::ContactIterator&, physx::
 {
 }
 
-// ---- initDominanceMatrix @ 0x012a14ac
 // 原库: 从 +0x9dc 起 (先自增到 +0x9e0) 到 +0xa5c 之前, 逐字写 ~(0xfffffffe 逐次左移),
 //   即 1, 3, 7 ... (非多态类, 裸偏移).
 void physx::Sc::Scene::initDominanceMatrix()
@@ -724,7 +698,6 @@ void physx::Sc::Scene::postBroadPhaseStage2(physx::PxBaseTask*)
 {
 }
 
-// ---- postBroadPhaseStage3 @ 0x012a1998 ----
 // 原库把 +0x3d4 对象的 +0x14c 与 +0x158 两个丢失计数累加进 +0x3d0 对象的 +0x704, 再刷新丢失对队列;
 // 累加按 "旧值 + 第一项" 得到中间值再与第二项相加. 本类非多态, 裸偏移即宿主偏移.
 void physx::Sc::Scene::postBroadPhaseStage3(physx::PxBaseTask*)
@@ -936,7 +909,6 @@ void physx::Sc::Scene::setActiveActors(physx::PxActor**, unsigned int)
 {
 }
 
-// ---- setBounceThresholdVelocity @ 0x0129e2b0 ----
 // 原库: ldr r3,[r0,#0x3ec]; add r1,r1,#0x80000000; str r1,[r3,#0x54]; bx lr.
 // 存的是浮点位模式异或符号位后的 32 位值 (整型加 0x80000000 与异或符号位恒等).
 void physx::Sc::Scene::setBounceThresholdVelocity(float threshold)
@@ -946,7 +918,6 @@ void physx::Sc::Scene::setBounceThresholdVelocity(float threshold)
   solverContextOf(f03ec_ptr)->mBounceThresholdVelocity = bits ^ 0x80000000u;
 }
 
-// ---- setCCDContactModifyCallback @ 0x0129e398 ----
 // 原库: ldr r3,[r0,#0x3dc]; str r1,[r3,#0x78]; bx lr — 写 4 字节指针槽.
 // 重建侧走 ptrSlotSet, 64 位真指针登记侧表, 32 位可承载时与原库逐字节一致.
 void physx::Sc::Scene::setCCDContactModifyCallback(physx::PxCCDContactModifyCallback* callback)
@@ -954,14 +925,12 @@ void physx::Sc::Scene::setCCDContactModifyCallback(physx::PxCCDContactModifyCall
   physx_rt::ptrSlotSet(ccdContextOf(f03dc_u32)->mContactModifyCallback, callback);
 }
 
-// ---- setCCDMaxPasses @ 0x0129e3b0 ----
 // 原库: ldr r3,[r0,#0x3dc]; str r1,[r3,#0x134]; bx lr.
 void physx::Sc::Scene::setCCDMaxPasses(unsigned int passes)
 {
   ccdContextOf(f03dc_u32)->mMaxPasses = passes;
 }
 
-// ---- setContactCache @ 0x0129e2f4 ----
 // 原库: ldr r3,[r0,#0x3d0]; strb r1,[r3,#0x715]; bx lr.
 void physx::Sc::Scene::setContactCache(bool enabled)
 {
@@ -988,7 +957,6 @@ void physx::Sc::Scene::setFilterShaderData(void const*, unsigned int)
 {
 }
 
-// ---- setFrictionType @ 0x0129e2d0 ----
 // 原库: ldr r3,[r0,#0x3ec]; str r1,[r3,#0x70]; bx lr — 枚举按 32 位整型直存.
 void physx::Sc::Scene::setFrictionType(physx::PxFrictionType::Enum type)
 {
@@ -999,7 +967,6 @@ void physx::Sc::Scene::setNbContactDataBlocks(unsigned int)
 {
 }
 
-// ---- setPCM @ 0x0129e2e8 ----
 // 原库: ldr r3,[r0,#0x3d0]; strb r1,[r3,#0x714]; bx lr — 一个字节.
 void physx::Sc::Scene::setPCM(bool pcm)
 {
@@ -1014,21 +981,18 @@ void physx::Sc::Scene::setSimulationEventCallback(physx::PxSimulationEventCallba
 {
 }
 
-// ---- setSolverArticBatchSize @ 0x012a1064 ----
 // 原库: ldr r3,[r0,#0x3ec]; str r1,[r3,#0x6c]; bx lr.
 void physx::Sc::Scene::setSolverArticBatchSize(unsigned int size)
 {
   solverContextOf(f03ec_ptr)->mSolverArticBatchSize = size;
 }
 
-// ---- setSolverBatchSize @ 0x012a104c ----
 // 原库: ldr r3,[r0,#0x3ec]; str r1,[r3,#0x68]; bx lr.
 void physx::Sc::Scene::setSolverBatchSize(unsigned int size)
 {
   solverContextOf(f03ec_ptr)->mSolverBatchSize = size;
 }
 
-// ---- setVisualizationCullingBox @ 0x012a1314 ----
 // 原库: 6 次 ldr/str, 把形参的 minimum.xyz 与 maximum.xyz 依次搬到 PxsContext+0x468..+0x47c.
 void physx::Sc::Scene::setVisualizationCullingBox(physx::PxBounds3 const& bounds)
 {

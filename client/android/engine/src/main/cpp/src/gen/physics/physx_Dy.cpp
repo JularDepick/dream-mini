@@ -12,7 +12,6 @@ void physx::Dy::PxcFsApplyJointDrives(physx::Dy::FsData&, physx::shdfnd::aos::Ve
 {
 }
 
-// ---- PxcFsComputeJointLoadsSimd @ 0x011f55b0 ----
 void physx::Dy::PxcFsComputeJointLoadsSimd(physx::Dy::FsData const&, physx::Dy::FsInertia const*, physx::shdfnd::aos::Mat33V*, float const*, unsigned int, unsigned int, physx::Dy::PxcFsScratchAllocator)
 {
 }
@@ -127,7 +126,6 @@ void physx::Dy::conclude1DStep4(physx::PxSolverConstraintDesc const*)
 {
 }
 
-// ---- concludeContact @ 0x0127f0cc
 // 原库该函数体就是一条 bx lr (符号尺寸 4 字节): 无参数检查、无读写、无调用,
 // 因此空实现即为等价实现.
 void physx::Dy::concludeContact(physx::PxSolverConstraintDesc const&)
@@ -138,7 +136,6 @@ void physx::Dy::concludeContact(physx::PxSolverConstraintDesc const&, physx::Dy:
 {
 }
 
-// ---- concludeContact4_Block @ 0x01365018 ----
 void physx::Dy::concludeContact4_Block(physx::PxSolverConstraintDesc const*)
 {
 }
@@ -202,14 +199,12 @@ void physx::Dy::createFinalizeSolverContacts4Coulomb(physx::PxsContactManagerOut
 {
 }
 
-// ---- createFinalizeSolverContacts4Coulomb1D @ 0x0133a4f4 ----
 // 跳过: 原库仅转调 createFinalizeSolverContacts4Coulomb, 但末参 PxFrictionType 常量未定名
 // (反编译未给出实参, 类型定义是占位), 按规则不落地.
 void physx::Dy::createFinalizeSolverContacts4Coulomb1D(physx::PxsContactManagerOutput**, _cg_ns_physx_Dy_ThreadContext&, physx::PxSolverContactDesc*, float, float, float, float, float, physx::PxConstraintAllocator&)
 {
 }
 
-// ---- createFinalizeSolverContacts4Coulomb2D @ 0x0133a538 ----
 // 跳过: 原库仅转调具名函数, 但 末参 PxFrictionType 常量未定名 (反编译未给出实参, 类型定义是占位), 按规则不落地.
 void physx::Dy::createFinalizeSolverContacts4Coulomb2D(physx::PxsContactManagerOutput**, _cg_ns_physx_Dy_ThreadContext&, physx::PxSolverContactDesc*, float, float, float, float, float, physx::PxConstraintAllocator&)
 {
@@ -227,13 +222,11 @@ void physx::Dy::createFinalizeSolverContactsCoulomb(physx::PxSolverContactDesc&,
 {
 }
 
-// ---- createFinalizeSolverContactsCoulomb1D @ 0x012511ac ----
 // 跳过: 原库仅转调具名函数, 但 末参 PxFrictionType 常量未定名 (反编译未给出实参, 类型定义是占位), 按规则不落地.
 void physx::Dy::createFinalizeSolverContactsCoulomb1D(physx::PxSolverContactDesc&, physx::PxsContactManagerOutput&, _cg_ns_physx_Dy_ThreadContext&, float, float, float, float, float, physx::PxConstraintAllocator&, physx::Cm::SpatialVectorF*)
 {
 }
 
-// ---- createFinalizeSolverContactsCoulomb2D @ 0x012511f8 ----
 // 跳过: 原库仅转调具名函数, 但 末参 PxFrictionType 常量未定名 (反编译未给出实参, 类型定义是占位), 按规则不落地.
 void physx::Dy::createFinalizeSolverContactsCoulomb2D(physx::PxSolverContactDesc&, physx::PxsContactManagerOutput&, _cg_ns_physx_Dy_ThreadContext&, float, float, float, float, float, physx::PxConstraintAllocator&, physx::Cm::SpatialVectorF*)
 {
@@ -393,7 +386,6 @@ void physx::Dy::solve1D(physx::PxSolverConstraintDesc const&, physx::Dy::SolverC
 {
 }
 
-// ---- solve1D4 @ 0x01364498 ----
 void physx::Dy::solve1D4(physx::PxConstraintBatchHeader const&, physx::PxSolverConstraintDesc const*, physx::PxTGSSolverBodyTxInertia const*, float, float, physx::Dy::SolverContext&)
 {
 }
@@ -430,7 +422,6 @@ void physx::Dy::solve1DStep(physx::PxSolverConstraintDesc const&, physx::PxTGSSo
 {
 }
 
-// ---- solve1DStep4 @ 0x0135dd6c ----
 void physx::Dy::solve1DStep4(physx::PxSolverConstraintDesc const*, physx::PxTGSSolverBodyTxInertia const*, float)
 {
 }
@@ -528,7 +519,6 @@ void physx::Dy::solveContactCoulomb(physx::PxSolverConstraintDesc const&, physx:
 {
 }
 
-// ---- solveContactCoulombBlock @ 0x0126c5f0
 // 原库: 按 0x20 字节步进遍历约束描述符数组, 每项调 solveContactCoulomb(desc[i], ctx);
 //   个数为 0 时立刻返回. 描述符结构只在前置声明里, 故按字节步进取地址.
 void physx::Dy::solveContactCoulombBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
@@ -545,7 +535,6 @@ void physx::Dy::solveContactCoulombBlockWriteBack(physx::PxSolverConstraintDesc 
 {
 }
 
-// ---- solveContactCoulombConcludeBlock @ 0x0126c62c
 // 原库: 每个描述符先 solveContactCoulomb 再 concludeContactCoulomb, 描述符 0x20 步进;
 //   镜像里两次 bl 分别落在 0x0126affc 与 0x0126c2b4.
 void physx::Dy::solveContactCoulombConcludeBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
@@ -588,7 +577,6 @@ void physx::Dy::solveContactCoulomb_BStatic(physx::PxSolverConstraintDesc const&
 {
 }
 
-// ---- solveContactCoulomb_BStaticBlock @ 0x0126c748
 // 原库: 遍历描述符数组, 每项调 solveContactCoulomb_BStatic(desc[i], ctx).
 void physx::Dy::solveContactCoulomb_BStaticBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
@@ -604,7 +592,6 @@ void physx::Dy::solveContactCoulomb_BStaticBlockWriteBack(physx::PxSolverConstra
 {
 }
 
-// ---- solveContactCoulomb_BStaticConcludeBlock @ 0x0126c784
 // 原库: 每个描述符先 solveContactCoulomb_BStatic 再 concludeContactCoulomb, 描述符 0x20 步进.
 void physx::Dy::solveContactCoulomb_BStaticConcludeBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
@@ -682,7 +669,6 @@ void physx::Dy::solveExt1DBlockWriteBack(physx::PxSolverConstraintDesc const* p1
 {
 }
 
-// ---- solveExt1DConcludeBlock @ 0x01267898
 // 原库: 每个描述符先 solveExt1D(0x01265e54) 再 conclude1D(0x0126389c), 描述符 0x20 步进.
 void physx::Dy::solveExt1DConcludeBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
@@ -720,7 +706,6 @@ void physx::Dy::solveExtContactBlockWriteBack(physx::PxSolverConstraintDesc cons
 {
 }
 
-// ---- solveExtContactConcludeBlock @ 0x01267720
 // 原库: 每个描述符先 solveExtContact(0x01267324) 再 concludeContact(0x01264a48), 描述符 0x20 步进.
 void physx::Dy::solveExtContactConcludeBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
@@ -738,7 +723,6 @@ void physx::Dy::solveExtContactCoulomb(physx::PxSolverConstraintDesc const&, phy
 {
 }
 
-// ---- solveExtContactCoulombBlock @ 0x0126da90
 // 原库: 遍历描述符数组, 每项调 solveExtContactCoulomb(0x0126c8a0).
 void physx::Dy::solveExtContactCoulombBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
@@ -754,7 +738,6 @@ void physx::Dy::solveExtContactCoulombBlockWriteBack(physx::PxSolverConstraintDe
 {
 }
 
-// ---- solveExtContactCoulombConcludeBlock @ 0x0126dacc
 // 原库: 每个描述符先 solveExtContactCoulomb 再 concludeContactCoulomb, 描述符 0x20 步进.
 void physx::Dy::solveExtContactCoulombConcludeBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
@@ -784,7 +767,6 @@ void physx::Dy::solveExtFriction(physx::PxSolverConstraintDesc const&, physx::Dy
 {
 }
 
-// ---- solveExtFrictionBlock @ 0x0126d9bc
 // 原库: 遍历描述符数组, 每项调 solveExtFriction(0x0126cf10).
 void physx::Dy::solveExtFrictionBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
@@ -796,7 +778,6 @@ void physx::Dy::solveExtFrictionBlock(physx::PxSolverConstraintDesc const* desc,
   }
 }
 
-// ---- solveExtFrictionBlockWriteBack @ 0x0126da34
 // 原库: 与 solveExtFrictionBlock 同形, 每项只调 solveExtFriction(0x0126cf10), 回写由求解例程自身完成.
 void physx::Dy::solveExtFrictionBlockWriteBack(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
@@ -808,7 +789,6 @@ void physx::Dy::solveExtFrictionBlockWriteBack(physx::PxSolverConstraintDesc con
   }
 }
 
-// ---- solveExtFrictionConcludeBlock @ 0x0126d9f8
 // 原库: 该变体每项只调 solveExtFriction(0x0126cf10), 收尾不再单列调用.
 void physx::Dy::solveExtFrictionConcludeBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
@@ -824,7 +804,6 @@ void physx::Dy::solveFriction(physx::PxSolverConstraintDesc const&, physx::Dy::S
 {
 }
 
-// ---- solveFrictionBlock @ 0x0126c4c4
 // 原库: 遍历描述符数组, 每项调 solveFriction(0x0126b590).
 void physx::Dy::solveFrictionBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
@@ -836,7 +815,6 @@ void physx::Dy::solveFrictionBlock(physx::PxSolverConstraintDesc const* desc, un
   }
 }
 
-// ---- solveFrictionBlockWriteBack @ 0x0126c500
 // 原库: 与 solveFrictionBlock 同形, 每项只调 solveFriction(0x0126b590).
 void physx::Dy::solveFrictionBlockWriteBack(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
@@ -876,7 +854,6 @@ void physx::Dy::solveFriction_BStatic(physx::PxSolverConstraintDesc const&, phys
 {
 }
 
-// ---- solveFriction_BStaticBlock @ 0x0126c53c
 // 原库: 遍历描述符数组, 每项调 solveFriction_BStatic(0x0126bed0).
 void physx::Dy::solveFriction_BStaticBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
@@ -888,7 +865,6 @@ void physx::Dy::solveFriction_BStaticBlock(physx::PxSolverConstraintDesc const* 
   }
 }
 
-// ---- solveFriction_BStaticBlockWriteBack @ 0x0126c5b4
 // 原库: 同 solveFriction_BStaticBlock, 每项只调 solveFriction_BStatic(0x0126bed0).
 void physx::Dy::solveFriction_BStaticBlockWriteBack(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
@@ -900,7 +876,6 @@ void physx::Dy::solveFriction_BStaticBlockWriteBack(physx::PxSolverConstraintDes
   }
 }
 
-// ---- solveFriction_BStaticConcludeBlock @ 0x0126c578
 // 原库: 该变体每项只调 solveFriction_BStatic(0x0126bed0).
 void physx::Dy::solveFriction_BStaticConcludeBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {

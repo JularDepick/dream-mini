@@ -85,9 +85,10 @@ int BuddyInfo::getSkinMode()
   return ((int32_t)((int8_t)(*(unsigned char *)((char *)(const void *)this + 0x5))));
 }
 
+// ---- getUin @ 0x00a08f1c ----
 undefined4 BuddyInfo::getUin()
 {
-  return (undefined4)0;
+  return *(uint32_t *)(const void *)this;
 }
 
 // ---- getVipLevel @ 00a08f40

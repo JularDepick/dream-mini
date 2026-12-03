@@ -60,7 +60,6 @@ undefined4 physx::Bp::BroadPhaseABP::getOutOfBoundsObjects()
   return (undefined4)0;
 }
 
-// ---- getType @ 0x0130fdf4
 undefined4 physx::Bp::BroadPhaseABP::getType() const
 {
   return 2;
@@ -74,31 +73,26 @@ void physx::Bp::BroadPhaseABP::update(unsigned int, physx::PxcScratchAllocator*,
 {
 }
 
-// ---- fetchBroadPhaseResults @ 0x0130fdfc
 // 原库体为空 (ABP 的对表在 update 里就地生成).
 void physx::Bp::BroadPhaseABP::fetchBroadPhaseResults(physx::PxBaseTask*)
 {
 }
 
-// ---- getNbCreatedPairs @ 0x0130fe0c
 undefined4 physx::Bp::BroadPhaseABP::getNbCreatedPairs() const
 {
   return mNbCreatedPairs;
 }
 
-// ---- getCreatedPairs @ 0x0130fe14
 undefined4 physx::Bp::BroadPhaseABP::getCreatedPairs()
 {
   return mCreatedPairs;
 }
 
-// ---- getNbDeletedPairs @ 0x0130fe1c
 undefined4 physx::Bp::BroadPhaseABP::getNbDeletedPairs() const
 {
   return mNbDeletedPairs;
 }
 
-// ---- getDeletedPairs @ 0x0130fe24
 undefined4 physx::Bp::BroadPhaseABP::getDeletedPairs()
 {
   return mDeletedPairs;
@@ -108,20 +102,17 @@ void physx::Bp::BroadPhaseABP::freeBuffers()
 {
 }
 
-// ---- shiftOrigin @ 0x013122c4
 // 原库直接返回 +0x04 槽值 (ABP 对象地址), 不搬运任何数据.
 undefined4 physx::Bp::BroadPhaseABP::shiftOrigin(physx::PxVec3 const&, physx::PxBounds3 const*, float const*)
 {
   return mABP;
 }
 
-// ---- getBroadPhasePairs @ 0x0130fe00
 undefined4 physx::Bp::BroadPhaseABP::getBroadPhasePairs() const
 {
   return 0;
 }
 
-// ---- deletePairs @ 0x0130fe08
 // 原库体为空.
 void physx::Bp::BroadPhaseABP::deletePairs()
 {
@@ -135,7 +126,6 @@ void physx::Bp::BroadPhaseABP::addObjects(physx::Bp::BroadPhaseUpdateData const&
 {
 }
 
-// ---- getCurrentNbPairs @ 0x013124d4 ----
 undefined4 physx::Bp::BroadPhaseABP::getCurrentNbPairs()
 {
   return *reinterpret_cast<const unsigned int*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mABP)) + 0x15c);
@@ -147,11 +137,11 @@ undefined4 physx::Bp::BroadPhaseABP::postUpdate()
 }
 
 // 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
 void physx::Bp::BroadPhaseABP::removeObjects(physx::Bp::BroadPhaseUpdateData const& p1)
 {
 }
 
-// ---- setScratchAllocator @ 0x013124e0 ----
 void physx::Bp::BroadPhaseABP::setScratchAllocator(physx::PxcScratchAllocator* allocator)
 {
   *reinterpret_cast<unsigned int*>(physx_rt::ptrSlotGet(mABP)) = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(allocator));

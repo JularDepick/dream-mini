@@ -146,15 +146,14 @@ void physx::NpArticulationReducedCoordinate::getArticulationFlags()
 {
 }
 
-// ---- getDofs @ 0x01399e38 ----
 // 跳过: 原库从 +0x18 槽取接口后走未定名虚调用 (jumptable 告警), 按规则不落地.
 void physx::NpArticulationReducedCoordinate::getDofs()
 {
 }
 
-// ---- createCache @ 0x01399e40 ----
 // 跳过: 原库委派 Sc::ArticulationCore::createCache 返回不透明槽,
 // 后续写 +0x38 的基址由该槽间接得到, 无具名字段访问器, 按规则整函数跳过.
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
 void physx::NpArticulationReducedCoordinate::createCache()
 {
 }
@@ -164,7 +163,6 @@ int physx::NpArticulationReducedCoordinate::getCacheDataSize()
   return (int)0;
 }
 
-// ---- zeroCache @ 0x01399e68 ----
 // 跳过: 原库获取 cache size 后经未定名函数指针 pcRam01bbc8a8 调用, 按规则不落地.
 void physx::NpArticulationReducedCoordinate::zeroCache(physx::PxArticulationCache&)
 {
@@ -174,7 +172,6 @@ void physx::NpArticulationReducedCoordinate::applyCache(physx::PxArticulationCac
 {
 }
 
-// ---- copyInternalStateToCache @ 0x01399e70
 // 原库: 把 flags 实参的首字节复制到栈上 1 字节临时量, 再以该临时量作第三参,
 // 用 this+0x18 内嵌的 Sc::ArticulationCore 走同名函数, 无返回值.
 void physx::NpArticulationReducedCoordinate::copyInternalStateToCache(physx::PxArticulationCache& cache, _cg_tmpl_physx_PxFlags_physx_PxArticulationCache_Enum_unsigned_char flags)
@@ -187,7 +184,6 @@ void physx::NpArticulationReducedCoordinate::releaseCache(physx::PxArticulationC
 {
 }
 
-// ---- packJointData @ 0x01399ea0
 // 原库: this 改写成 this+0x18 后尾调 Sc::ArticulationCore::packJointData, 两个实参原样透传.
 void physx::NpArticulationReducedCoordinate::packJointData(float const* src, float* dst)
 {
@@ -195,7 +191,6 @@ void physx::NpArticulationReducedCoordinate::packJointData(float const* src, flo
   core->packJointData(src, dst);
 }
 
-// ---- unpackJointData @ 0x01399ea8
 // 原库: this 改写成 this+0x18 后尾调 Sc::ArticulationCore::unpackJointData, 两个实参原样透传.
 void physx::NpArticulationReducedCoordinate::unpackJointData(float const* src, float* dst)
 {
@@ -203,7 +198,6 @@ void physx::NpArticulationReducedCoordinate::unpackJointData(float const* src, f
   core->unpackJointData(src, dst);
 }
 
-// ---- commonInit @ 0x01399eb0
 // 原库: this 改写成 this+0x18 后尾调 Sc::ArticulationCore::commonInit, 无实参无返回值.
 void physx::NpArticulationReducedCoordinate::commonInit()
 {
@@ -211,7 +205,6 @@ void physx::NpArticulationReducedCoordinate::commonInit()
   core->commonInit();
 }
 
-// ---- computeGeneralizedGravityForce @ 0x01399eb8
 // 原库: this 改写成 this+0x18 后尾调 Sc::ArticulationCore::computeGeneralizedGravityForce, cache 原样透传.
 void physx::NpArticulationReducedCoordinate::computeGeneralizedGravityForce(physx::PxArticulationCache& cache)
 {
@@ -219,7 +212,6 @@ void physx::NpArticulationReducedCoordinate::computeGeneralizedGravityForce(phys
   core->computeGeneralizedGravityForce(cache);
 }
 
-// ---- computeCoriolisAndCentrifugalForce @ 0x01399ec0
 // 原库: this 改写成 this+0x18 后尾调 Sc::ArticulationCore::computeCoriolisAndCentrifugalForce, cache 原样透传.
 void physx::NpArticulationReducedCoordinate::computeCoriolisAndCentrifugalForce(physx::PxArticulationCache& cache)
 {
@@ -227,7 +219,6 @@ void physx::NpArticulationReducedCoordinate::computeCoriolisAndCentrifugalForce(
   core->computeCoriolisAndCentrifugalForce(cache);
 }
 
-// ---- computeGeneralizedExternalForce @ 0x01399ec8
 // 原库: this 改写成 this+0x18 后尾调 Sc::ArticulationCore::computeGeneralizedExternalForce, cache 原样透传.
 void physx::NpArticulationReducedCoordinate::computeGeneralizedExternalForce(physx::PxArticulationCache& cache)
 {
@@ -235,7 +226,6 @@ void physx::NpArticulationReducedCoordinate::computeGeneralizedExternalForce(phy
   core->computeGeneralizedExternalForce(cache);
 }
 
-// ---- computeJointAcceleration @ 0x01399ed0
 // 原库: this 改写成 this+0x18 后尾调 Sc::ArticulationCore::computeJointAcceleration, cache 原样透传.
 void physx::NpArticulationReducedCoordinate::computeJointAcceleration(physx::PxArticulationCache& cache)
 {
@@ -243,7 +233,6 @@ void physx::NpArticulationReducedCoordinate::computeJointAcceleration(physx::PxA
   core->computeJointAcceleration(cache);
 }
 
-// ---- computeJointForce @ 0x01399ed8
 // 原库: this 改写成 this+0x18 后尾调 Sc::ArticulationCore::computeJointForce, cache 原样透传.
 void physx::NpArticulationReducedCoordinate::computeJointForce(physx::PxArticulationCache& cache)
 {
@@ -251,7 +240,6 @@ void physx::NpArticulationReducedCoordinate::computeJointForce(physx::PxArticula
   core->computeJointForce(cache);
 }
 
-// ---- computeDenseJacobian @ 0x01399ee0
 // 原库: this 改写成 this+0x18 后尾调 Sc::ArticulationCore::computeDenseJacobian, cache 与两个 out 参数原样透传.
 void physx::NpArticulationReducedCoordinate::computeDenseJacobian(physx::PxArticulationCache& cache, unsigned int& nRows, unsigned int& nCols)
 {
@@ -267,7 +255,6 @@ void physx::NpArticulationReducedCoordinate::computeLambda(physx::PxArticulation
 {
 }
 
-// ---- computeGeneralizedMassMatrix @ 0x01399f3c
 // 原库: this 改写成 this+0x18 后尾调 Sc::ArticulationCore::computeGeneralizedMassMatrix, cache 原样透传.
 void physx::NpArticulationReducedCoordinate::computeGeneralizedMassMatrix(physx::PxArticulationCache& cache)
 {
@@ -283,7 +270,6 @@ void physx::NpArticulationReducedCoordinate::removeLoopJoint(physx::PxJoint*)
 {
 }
 
-// ---- getNbLoopJoints @ 0x01399c28
 // 闭环关节计数缓存 +0x7c
 undefined4 physx::NpArticulationReducedCoordinate::getNbLoopJoints()
 {
@@ -309,7 +295,6 @@ undefined4 physx::NpArticulationReducedCoordinate::getLinkVelocity(unsigned int)
   return (undefined4)0;
 }
 
-// ---- getLinkAcceleration @ 0x0139a010 ----
 // 跳过: 原库走 sret 口径 (r0 为三浮点结果缓冲, r1 换成 this+0x18 再尾调
 // Sc::ArticulationCore::getLinkAcceleration), 而本类题头把该槽声明成 void, 与 Sc 侧
 // undefined4* 返回槽对不上; 落地只能把返回值丢弃, 按规则整函数跳过.

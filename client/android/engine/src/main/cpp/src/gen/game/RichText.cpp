@@ -108,7 +108,9 @@ static int32_t iRam00f33930 = 0;
 static int32_t iRam00f33c70 = 0;
 static int32_t iRam00f33c74 = 0;
 static int32_t iRam00f33c78 = 0;
+static int32_t iRam00f33f20 = 0;
 static int32_t iRam00f34030 = 0;
+static uint32_t uRam00f342a0 = 0;
 static int32_t iRam00f34618 = 0;
 static int32_t iRam00f34cf8 = 0;
 static int32_t iRam00f34cfc = 0;
@@ -1494,8 +1496,58 @@ void RichText::DrawPicture(RichTextPicture*, _cg_tmpl_Ogre_TRect_float_const, un
 }
 
 // ---- FinishDrawFace @ 00f3419c
-void RichText::FinishDrawFace(RichTextFace*, RFPoint const&, RFPoint const&, RFSize const&, RFSize const&, int&, Ogre::DrawRect*)
+void RichText::FinishDrawFace(RichTextFace* p1, RFPoint const& p2, RFPoint const& p3, RFSize const& p4, RFSize const& p5, int& p6, Ogre::DrawRect* p7)
 {
+  uintptr_t __b_p2 = (uintptr_t)&p2;
+  uintptr_t __b_p3 = (uintptr_t)&p3;
+  uintptr_t __b_p4 = (uintptr_t)&p4;
+  uintptr_t __b_p5 = (uintptr_t)&p5;
+  uint32_t uVar1;
+  uint32_t uVar2;
+  uint32_t uVar3;
+  uint32_t uVar4;
+  uint32_t uVar5;
+  int32_t iVar6;
+  uint32_t *puVar7;
+
+  puVar7 = (uint32_t *)((uintptr_t)p7 + (uint32_t)p6 * 0x24);
+  uVar4 = *(uint32_t *)(__b_p2);
+  uVar2 = ui01_fb(ui01_asf(uVar4) + ui01_asf(*(uint32_t *)(__b_p4)));
+  uVar5 = *(uint32_t *)(__b_p2 + 4);
+  uVar3 = ui01_fb(ui01_asf(uVar5) + ui01_asf(*(uint32_t *)(__b_p4 + 4)));
+  *puVar7 = uVar4;
+  puVar7[1] = uVar5;
+  puVar7[2] = uVar2;
+  puVar7[3] = uVar3;
+  uVar4 = *(uint32_t *)(__b_p3);
+  uVar2 = ui01_fb(ui01_asf(uVar4) + ui01_asf(*(uint32_t *)(__b_p5)));
+  uVar5 = *(uint32_t *)(__b_p3 + 4);
+  uVar3 = ui01_fb(ui01_asf(uVar5) + ui01_asf(*(uint32_t *)(__b_p5 + 4)));
+  puVar7[4] = uVar4;
+  puVar7[5] = uVar5;
+  puVar7[6] = uVar2;
+  puVar7[7] = uVar3;
+  uVar1 = (uint32_t)(uint8_t)ui01_fb(ui01_asf(*(uint32_t *)((char *)this + 0x19c)) * ui01_asf(uRam00f342a0));
+  *(uint8_t *)((uintptr_t)puVar7 + 0x22) = 0xff;
+  *(uint8_t *)((uintptr_t)puVar7 + 0x21) = 0xff;
+  *(uint8_t *)((uintptr_t)puVar7 + 0x20) = 0xff;
+  *(uint8_t *)((uintptr_t)puVar7 + 0x23) = (uint8_t)uVar1;
+  iVar6 = (int32_t)p6;
+  p6 = iVar6 + 1;
+  if (iVar6 + 1 == 200) {
+    this->RenderFaces(p7, 200);
+    p6 = 0;
+  }
+  if (*(uint32_t *)((char *)this + 0x174) == (uint32_t)(uintptr_t)p1) {
+    if (*(uint32_t *)((char *)this + 0x200) != 0) {
+      this->DrawFaceHighlightBackTex(p2, p4, p6, p7);
+    }
+    if ((int32_t)p6 == 200) {
+      this->RenderFaces(p7, 200);
+      p6 = 0;
+    }
+  }
+  return;
 }
 
 // ---- FinishDrawNormalText @ 00f33af8
@@ -2707,8 +2759,47 @@ void RichText::calculateNormalTextYViewport(RFPoint& p1, RFPoint& p2, float& p3)
 }
 
 // ---- calculateOneFaceXViewportAndUVRect @ 00f33e18
-void RichText::calculateOneFaceXViewportAndUVRect(RFPoint&, RFPoint&, RFSize&, RFSize&)
+void RichText::calculateOneFaceXViewportAndUVRect(RFPoint& p1, RFPoint& p2, RFSize& p3, RFSize& p4)
 {
+  uintptr_t __b_p1 = (uintptr_t)&p1;
+  uintptr_t __b_p2 = (uintptr_t)&p2;
+  uintptr_t __b_p3 = (uintptr_t)&p3;
+  uintptr_t __b_p4 = (uintptr_t)&p4;
+  uint32_t uVar1;
+  uint32_t uVar3;
+  uint32_t uVar5;
+  uint32_t *puVar4;
+  int32_t iVar2;
+
+  puVar4 = (uint32_t *)*(uint32_t *)(iRam00f33f20 + 0xf33e32);
+  uVar5 = *(uint32_t *)(__b_p1);
+  uVar1 = ui01_fb(ui01_asf(uVar5) + (float)(int32_t)ui01_w32(reinterpret_cast<LayoutFrame *>(puVar4[0x51])->GetLeft()));
+  uVar3 = (*(uint32_t *)((char *)this + 0x1e0));
+  iVar2 = (ui01_asf(uVar1) > ui01_asf(uVar3));
+  if ((iVar2 != 0) && (iVar2 = (ui01_asf(uVar5) < ui01_asf(uVar3)), iVar2 != 0)) {
+    uVar3 = ui01_fb(ui01_asf(uVar3) - ui01_asf(uVar5));
+    uVar5 = ui01_fb(ui01_asf(*(uint32_t *)(__b_p4)) - ui01_asf(uVar3));
+    *(uint32_t *)(__b_p4) = uVar5;
+    uVar5 = ui01_fb(ui01_asf(uVar3) * ui01_asf(puVar4[0x59]));
+    uVar5 = ui01_fb(ui01_asf(*(uint32_t *)(__b_p3)) + ui01_asf(uVar5));
+    *(uint32_t *)(__b_p3) = uVar5;
+    uVar3 = ui01_fb(ui01_asf(uVar3) * ui01_asf(puVar4[0x59]));
+    uVar3 = ui01_fb(ui01_asf(*(uint32_t *)(__b_p4)) - ui01_asf(uVar3));
+    *(uint32_t *)(__b_p4) = uVar3;
+    uVar5 = (*(uint32_t *)((char *)this + 0x1e0));
+    *(uint32_t *)(__b_p1) = uVar5;
+  }
+  uVar3 = (*(uint32_t *)((char *)this + 0x1e8));
+  iVar2 = (ui01_asf(uVar3) > ui01_asf(uVar5));
+  if ((iVar2 != 0) && (iVar2 = (ui01_asf(uVar1) > ui01_asf(uVar3)), iVar2 != 0)) {
+    uVar1 = ui01_fb(ui01_asf(uVar1) - ui01_asf(uVar3));
+    uVar3 = ui01_fb(ui01_asf(*(uint32_t *)(__b_p4)) - ui01_asf(uVar1));
+    *(uint32_t *)(__b_p4) = uVar3;
+    uVar1 = ui01_fb(ui01_asf(uVar1) * ui01_asf(puVar4[0x59]));
+    uVar1 = ui01_fb(ui01_asf(*(uint32_t *)(__b_p4)) - ui01_asf(uVar1));
+    *(uint32_t *)(__b_p4) = uVar1;
+  }
+  return;
 }
 
 // ---- calculateOneFaceYViewportAndUVRect @ 00f33f24

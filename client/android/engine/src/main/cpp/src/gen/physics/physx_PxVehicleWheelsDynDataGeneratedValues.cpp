@@ -6,6 +6,6 @@ physx::PxVehicleWheelsDynDataGeneratedValues::PxVehicleWheelsDynDataGeneratedVal
 {
 }
 
-physx::PxVehicleWheelsDynDataGeneratedValues::PxVehicleWheelsDynDataGeneratedValues(physx::PxVehicleWheelsDynData const*)
+physx::PxVehicleWheelsDynDataGeneratedValues::PxVehicleWheelsDynDataGeneratedValues(physx::PxVehicleWheelsDynData const* p1)
 {
 }

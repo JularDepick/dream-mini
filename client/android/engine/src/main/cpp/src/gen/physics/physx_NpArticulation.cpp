@@ -10,7 +10,6 @@ physx::NpArticulation::NpArticulation()
 {
 }
 
-// ---- ~NpArticulation @ 0x012c5254 ----
 // 跳过: 原库仅 vptr 写(编译器生成) + 委派两个具名函数, 无具名字段访存.
 physx::NpArticulation::~NpArticulation()
 {
@@ -145,7 +144,6 @@ void physx::NpArticulation::setMaxProjectionIterations(unsigned int)
 {
 }
 
-// ---- getMaxProjectionIterations @ 0x012c3ac4
 // +0x10 脏位 0x04 表示投影迭代次数已下发到 core; 未下发时读本地缓存 +0x24
 undefined4 physx::NpArticulation::getMaxProjectionIterations()
 {
@@ -161,7 +159,6 @@ void physx::NpArticulation::setSeparationTolerance(float)
 {
 }
 
-// ---- getSeparationTolerance @ 0x012c3adc
 // 脏位 0x08 对应分离容差
 undefined4 physx::NpArticulation::getSeparationTolerance()
 {
@@ -177,7 +174,6 @@ void physx::NpArticulation::setInternalDriveIterations(unsigned int)
 {
 }
 
-// ---- getInternalDriveIterations @ 0x012c3a94
 // 脏位 0x01 对应内部驱动迭代次数
 undefined4 physx::NpArticulation::getInternalDriveIterations()
 {
@@ -193,7 +189,6 @@ void physx::NpArticulation::setExternalDriveIterations(unsigned int)
 {
 }
 
-// ---- getExternalDriveIterations @ 0x012c3aac
 // 脏位 0x02 对应外部驱动迭代次数
 undefined4 physx::NpArticulation::getExternalDriveIterations()
 {
@@ -221,7 +216,8 @@ void physx::NpArticulation::applyImpulse(physx::PxArticulationLink*, physx::PxAr
 {
 }
 
-void physx::NpArticulation::computeImpulseResponse(physx::PxArticulationLink*, physx::PxVec3&, physx::PxVec3&, physx::PxArticulationDriveCache const&, physx::PxVec3 const&, physx::PxVec3 const&)
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void physx::NpArticulation::computeImpulseResponse(physx::PxArticulationLink* p1, physx::PxVec3& p2, physx::PxVec3& p3, physx::PxArticulationDriveCache const& p4, physx::PxVec3 const& p5, physx::PxVec3 const& p6)
 {
 }
 

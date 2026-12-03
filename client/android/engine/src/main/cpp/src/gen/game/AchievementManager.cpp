@@ -26,6 +26,7 @@ undefined4 AchievementManager::getAchievementRewardState(int)
 }
 
 // ---- getAchievementSize @ 009fdcd4
+// ---- getAchievementSize @ 0x009fdcd4 ----
 int AchievementManager::getAchievementSize()
 {
   return ((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x10))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xc))))) >> (int32_t)(4));
@@ -37,6 +38,7 @@ undefined4 AchievementManager::getAchievementState(int)
 }
 
 // ---- getCurTrackID @ 009fe050
+// ---- getCurTrackID @ 0x009fe050 ----
 undefined4 AchievementManager::getCurTrackID()
 {
   return (*(unsigned int *)((char *)(const void *)this + 0x18));

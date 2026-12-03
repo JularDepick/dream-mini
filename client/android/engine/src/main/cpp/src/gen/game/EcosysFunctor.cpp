@@ -2,6 +2,7 @@
 // class: EcosysFunctor
 #include "gen/game/EcosysFunctor.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/th_abi.h"
 
 EcosysFunctor::EcosysFunctor()
 {
@@ -15,9 +16,10 @@ EcosysFunctor::~EcosysFunctor()
 {
 }
 
-bool EcosysFunctor::canGenerateOre(int)
+// ---- canGenerateOre @ 0x00e090ac ----
+bool EcosysFunctor::canGenerateOre(int a1)
 {
-  return (bool)0;
+  return (5 < **(uint32_t **)((char *)this + thOffset<4>() + 0x174) - 0x21u) || ((uint32_t)a1 == 0x1be);
 }
 
 void EcosysFunctor::doFunction()

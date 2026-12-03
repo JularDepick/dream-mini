@@ -279,6 +279,7 @@ void BackPackGrid::clear()
 }
 
 // ---- getDuration @ 006f8180
+// ---- getDuration @ 0x006f8180 ----
 undefined4 BackPackGrid::getDuration()
 {
   return (undefined4)((*(uint32_t *)((char *)this + 0x8)));
@@ -313,12 +314,14 @@ undefined4 BackPackGrid::getDurationEnchant()
 }
 
 // ---- getEnchants @ 006f8028
+// ---- getEnchants @ 0x006f802c ----
 int BackPackGrid::getEnchants()
 {
   return (int)(((uintptr_t)this) + 0x10);
 }
 
 // ---- getIndex @ 006f7f6c
+// ---- getIndex @ 0x006f7f6c ----
 undefined4 BackPackGrid::getIndex()
 {
   return (undefined4)((*(uint32_t *)((char *)this + 0x0)));
@@ -367,6 +370,7 @@ undefined4 BackPackGrid::getItemMeshType()
 }
 
 // ---- getIthEnchant @ 006f8030
+// ---- getIthEnchant @ 0x006f8030 ----
 undefined4 BackPackGrid::getIthEnchant(int n1)
 {
   return (undefined4)(*(uint32_t *)((char *)this + 0x10 + n1 * 4));
@@ -417,6 +421,7 @@ uint BackPackGrid::getNum()
 }
 
 // ---- getNumEnchant @ 006f8024
+// ---- getNumEnchant @ 0x006f8024 ----
 undefined4 BackPackGrid::getNumEnchant()
 {
   return (undefined4)((*(uint32_t *)((char *)this + 0xc)));
@@ -442,6 +447,7 @@ int BackPackGrid::getSrcItemID()
 }
 
 // ---- isEmpty @ 006f801c
+// ---- isEmpty @ 0x006f801c ----
 bool BackPackGrid::isEmpty()
 {
   return (bool)((*(int32_t *)((char *)this + 0x24)) == 0);

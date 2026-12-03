@@ -22,7 +22,6 @@ void physx::PxsNphaseImplementationContext::updateContactManager(float, bool, bo
 {
 }
 
-// ---- postBroadPhaseUpdateContactManager @ 0x013003dc ----
 void physx::PxsNphaseImplementationContext::postBroadPhaseUpdateContactManager()
 {
 }
@@ -31,7 +30,6 @@ void physx::PxsNphaseImplementationContext::secondPassUpdateContactManager(float
 {
 }
 
-// ---- fetchUpdateContactManager @ 0x01300404 ----
 // ---- fetchUpdateContactManager @ 013003dc ----
 void physx::PxsNphaseImplementationContext::fetchUpdateContactManager()
 {
@@ -46,7 +44,8 @@ void physx::PxsNphaseImplementationContext::registerContactManagers(physx::PxsCo
 {
 }
 
-void physx::PxsNphaseImplementationContext::unregisterContactManager(physx::PxsContactManager*)
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void physx::PxsNphaseImplementationContext::unregisterContactManager(physx::PxsContactManager* p1)
 {
 }
 
@@ -54,43 +53,35 @@ void physx::PxsNphaseImplementationContext::refreshContactManager(physx::PxsCont
 {
 }
 
-// ---- registerShape @ 0x01300490 ----
 void physx::PxsNphaseImplementationContext::registerShape(physx::PxsShapeCore const&)
 {
 }
 
-// ---- unregisterShape @ 0x0130049c ----
 void physx::PxsNphaseImplementationContext::unregisterShape(physx::PxsShapeCore const&)
 {
 }
 
-// ---- registerMaterial @ 0x013004a0 ----
 void physx::PxsNphaseImplementationContext::registerMaterial(physx::PxsMaterialCore const&)
 {
 }
 
-// ---- updateMaterial @ 0x013004a4 ----
 void physx::PxsNphaseImplementationContext::updateMaterial(physx::PxsMaterialCore const&)
 {
 }
 
-// ---- unregisterMaterial @ 0x013004a8 ----
 void physx::PxsNphaseImplementationContext::unregisterMaterial(physx::PxsMaterialCore const&)
 {
 }
 
-// ---- updateShapeMaterial @ 0x01300494 ----
 void physx::PxsNphaseImplementationContext::updateShapeMaterial(physx::PxsShapeCore const&)
 {
 }
 
-// ---- getGPUContactManagerOutputBase @ 0x013003f0 ----
 undefined4 physx::PxsNphaseImplementationContext::getGPUContactManagerOutputBase()
 {
 
   return (undefined4)0;
 }
-// ---- startNarrowPhaseTasks @ 0x01300408 ----
 
 // ---- startNarrowPhaseTasks @ 01300494 ----
 void physx::PxsNphaseImplementationContext::startNarrowPhaseTasks()
@@ -111,23 +102,19 @@ void physx::PxsNphaseImplementationContext::getContactManagerOutputs()
 {
 }
 
-// ---- setContactModifyCallback @ 0x013003e0 ----
 // 原库: str r1,[r0,#0x68] —— +0x68 是 4 字节指针槽.
 void physx::PxsNphaseImplementationContext::setContactModifyCallback(physx::PxContactModifyCallback* callback)
 {
   physx_rt::ptrSlotSet(*thAt<0x68, uint32_t>(this), callback);
 }
-// ---- acquireContext @ 0x013003f8 ----
 
 void physx::PxsNphaseImplementationContext::acquireContext()
 {
 }
-// ---- releaseContext @ 0x013003fc ----
 
 void physx::PxsNphaseImplementationContext::releaseContext()
 {
 }
-// ---- preallocateNewBuffers @ 0x01300400 ----
 
 void physx::PxsNphaseImplementationContext::preallocateNewBuffers(unsigned int, unsigned int)
 {
@@ -152,7 +139,6 @@ void physx::PxsNphaseImplementationContext::unregisterContactManagerFallback(phy
 void physx::PxsNphaseImplementationContext::refreshContactManagerFallback(physx::PxsContactManager*, physx::PxsContactManagerOutput*)
 {
 }
-// ---- updateShapeContactOffset @ 0x01300498 ----
 
 void physx::PxsNphaseImplementationContext::updateShapeContactOffset(physx::PxsShapeCore const&)
 {

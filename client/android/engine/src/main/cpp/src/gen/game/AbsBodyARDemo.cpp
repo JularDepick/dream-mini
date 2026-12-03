@@ -13,6 +13,7 @@ AbsBodyARDemo::~AbsBodyARDemo()
 }
 
 // ---- getIndex @ 00fab0cc
+// ---- getIndex @ 0x00fab0cc ----
 undefined4 AbsBodyARDemo::getIndex()
 {
   return (*(unsigned int *)((char *)(const void *)this + 0x8));

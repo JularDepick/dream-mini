@@ -58,9 +58,10 @@ undefined4 ClientBuddyMgr::findBuddy(int arg1)
   return 0;
 }
 
-int ClientBuddyMgr::getBuddyDetail(int)
+// ---- getBuddyDetail @ 0x00a09344 ----
+int ClientBuddyMgr::getBuddyDetail(int a1)
 {
-  return (int)0;
+  return (int)(*(uint32_t *)(const void *)this + (uint32_t)a1 * 0x28);
 }
 
 int * ClientBuddyMgr::getBuddyDetailByUin(int)
@@ -83,9 +84,10 @@ int ClientBuddyMgr::getBuddyFindNum()
   return ((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x3c))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x38))))) >> (int32_t)(3));
 }
 
+// ---- getBuddyNum @ 0x00a09324 ----
 int ClientBuddyMgr::getBuddyNum()
 {
-  return (int)0;
+  return (int)((((uint32_t *)(const void *)this)[1] - *(uint32_t *)(const void *)this) >> 3) * -0x33333333;
 }
 
 undefined4 * ClientBuddyMgr::getChatMsg(int)

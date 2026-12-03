@@ -56,7 +56,6 @@ void physx::PxsContext::createTransformCache(physx::shdfnd::VirtualAllocatorCall
 {
 }
 
-// ---- destroyCache @ 0x012fcf9c
 // Cache (+0x07 标志位) 归还到两条空闲链之一: +0x41 字节为 1 走大块链 (+0x3a4, 计数 +0x39c),
 // 否则走普通链 (+0x280, 计数 +0x278); 归还后清 +0x00 与 +0x07.
 void physx::PxsContext::destroyCache(physx::Gu::Cache& cache)
@@ -102,7 +101,6 @@ void physx::PxsContext::fillManagerTouchEvents(physx::PxvContactManagerTouchEven
 {
 }
 
-// ---- getManagerTouchEventCount @ 0x012fd288
 // 三个出参各自可空; 分别取 +0x3e8 / +0x3e4 / +0x3ec 的计数.
 void physx::PxsContext::getManagerTouchEventCount(int* touchFound, int* touchLost, int* touchExit)
 {
@@ -121,7 +119,6 @@ void physx::PxsContext::getManagerTouchEventCount(int* touchFound, int* touchLos
 }
 
 // 原库读 [this + 0x408 + e*4], 无上界检查.
-// ---- getVisualizationParameter @ 0x012fd5d0
 undefined4 physx::PxsContext::getVisualizationParameter(physx::PxVisualizationParameter::Enum param) const
 {
   return f32Bits(mVisualizationParams[param]);
@@ -140,15 +137,16 @@ void physx::PxsContext::secondPassUpdateContactManager(float, physx::PxBaseTask*
 }
 
 // 原库把这个指针整体存进 +0x71c 的 4 字节槽 (arm 单条 str), 不解引用.
-// ---- setContactDistance @ 0x012fd004
 void physx::PxsContext::setContactDistance(
     _cg_tmpl_physx_shdfnd_Array_float_physx_shdfnd_VirtualAllocator* contactDistance)
 {
   physx_rt::ptrSlotSet(mContactDistanceArray, contactDistance);
 }
 
-void physx::PxsContext::setCreateContactStream(bool)
+void physx::PxsContext::setCreateContactStream(bool p1)
 {
+  *(uint32_t *)((unsigned char *)this + 0x71c) = ((uint32_t)(uintptr_t)p1);
+  return;
 }
 
 void physx::PxsContext::setScratchBlock(void*, unsigned int)
@@ -156,7 +154,6 @@ void physx::PxsContext::setScratchBlock(void*, unsigned int)
 }
 
 // 与 getVisualizationParameter 同一个槽位, 写入入参位模式.
-// ---- setVisualizationParameter @ 0x012fd5dc
 void physx::PxsContext::setVisualizationParameter(physx::PxVisualizationParameter::Enum param, float value)
 {
   mVisualizationParams[param] = value;

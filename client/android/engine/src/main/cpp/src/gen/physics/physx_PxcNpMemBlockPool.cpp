@@ -62,21 +62,18 @@ void physx::PxcNpMemBlockPool::flushUnused()
 }
 
 // 原库单条 ldr, 直读 +0x9c, 不取锁.
-// ---- getMaxUsedBlockCount @ 0x012ef844
 undefined4 physx::PxcNpMemBlockPool::getMaxUsedBlockCount() const
 {
   return mMaxUsedBlockCount;
 }
 
 // 原库单条 ldr, 直读 +0xac.
-// ---- getPeakConstraintBlockCount @ 0x012ef84c
 undefined4 physx::PxcNpMemBlockPool::getPeakConstraintBlockCount() const
 {
   return mPeakConstraintBlockCount;
 }
 
 // 原库单条 ldr, 直读 +0x98.
-// ---- getUsedBlockCount @ 0x012ef83c
 undefined4 physx::PxcNpMemBlockPool::getUsedBlockCount() const
 {
   return mUsedBlockCount;

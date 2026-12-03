@@ -74,8 +74,11 @@ int CutScenesMgr::spawnNoAIMob(int, int, int, int, float)
   return;
 }
 
+// ---- stopTimer @ 0x00a6b514 ----
 void CutScenesMgr::stopTimer(int a1)
 {
+  *(uint32_t *)((uintptr_t)a1 * 4 + *(uint32_t *)((uintptr_t)this + 0xc)) = 0xbf800000u;
+  return;
 }
 
 void CutScenesMgr::tick()

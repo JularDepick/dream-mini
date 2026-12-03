@@ -53,7 +53,6 @@ bool physx::NpArticulationLink::isKindOf(char const*)
   return (bool)0;
 }
 
-// ---- getType @ 0x012c7ff4
 undefined4 physx::NpArticulationLink::getType(){
   return 2;
 }
@@ -189,7 +188,6 @@ void physx::NpArticulationLink::setLinearDamping(float)
 {
 }
 
-// ---- getLinearDamping @ 0x012c8588
 float physx::NpArticulationLink::getLinearDamping() const{
   if ((mFlags & 4u) != 0)
   {
@@ -207,7 +205,6 @@ void physx::NpArticulationLink::setAngularDamping(float)
 {
 }
 
-// ---- getAngularDamping @ 0x012c85a8
 float physx::NpArticulationLink::getAngularDamping() const{
   if ((mFlags & 8u) != 0)
   {
@@ -316,32 +313,26 @@ uint physx::NpArticulationLink::NpRigidBodyTemplate_vt61()
   return (uint)0;
 }
 
-// ---- getArticulation @ 0x012c7ffc
 undefined4 physx::NpArticulationLink::getArticulation() const{
   return mArticulation;
 }
 
-// ---- getInboundJoint @ 0x012c8004
 undefined4 physx::NpArticulationLink::getInboundJoint() const{
   return mInboundJoint;
 }
 
-// ---- getInboundJointDof @ 0x012c800c
 undefined4 physx::NpArticulationLink::getInboundJointDof() const{
   return mInboundJointDof;
 }
 
-// ---- getNbChildren @ 0x012c8014
 undefined4 physx::NpArticulationLink::getNbChildren() const{
   return mNbChildren;
 }
 
-// ---- getLinkIndex @ 0x012c805c
 undefined4 physx::NpArticulationLink::getLinkIndex() const{
   return mLinkIndex;
 }
 
-// ---- getChildren @ 0x012c801c
 uint physx::NpArticulationLink::getChildren(physx::PxArticulationLink** userBuffer, unsigned int bufferSize, unsigned int startIndex) const{
   unsigned int nb = mNbChildren - startIndex;
   nb &= ~(unsigned int)((int)nb >> 31);
@@ -361,7 +352,8 @@ void physx::NpArticulationLink::exportExtraData(physx::PxSerializationContext&)
 {
 }
 
-void physx::NpArticulationLink::importExtraData(physx::PxDeserializationContext&)
+// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+void physx::NpArticulationLink::importExtraData(physx::PxDeserializationContext& p1)
 {
 }
 
@@ -381,7 +373,6 @@ void physx::NpArticulationLink::NpRigidActorTemplate_vt73()
 {
 }
 
-// ---- isSubordinate @ 0x012c7fec
 undefined4 physx::NpArticulationLink::isSubordinate() const{
   return 1;
 }
@@ -403,7 +394,6 @@ void physx::NpArticulationLink::setGlobalPoseInternal(physx::PxTransform const&,
 {
 }
 
-// ---- setKinematicLink @ 0x012cd5f0 ----
 // 跳过: 写入目标是 getSim() 返回的不透明槽索引解出的 BodySim 对象偏移,
 // 非本类具名字段, 且写入基址无具名访问器, 按规则整函数跳过.
 void physx::NpArticulationLink::setKinematicLink(bool)

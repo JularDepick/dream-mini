@@ -305,6 +305,7 @@ undefined4 ActorLiving::getMineBlockTicks(int, int, int, BLOCK_MINE_TYPE*)
 
 
 // ---- getUIViewBody @ 0x00d63b68 ----
+// ---- getUIViewBody @ 0x00d63b68 ----
 undefined4 ActorLiving::getUIViewBody()
 {
   return f01d4_u32;

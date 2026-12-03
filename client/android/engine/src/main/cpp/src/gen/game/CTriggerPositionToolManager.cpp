@@ -36,9 +36,13 @@ undefined4 CTriggerPositionToolManager::DeletePoint(int)
   return (undefined4)0;
 }
 
+// ---- GetBackPoint @ 0x00b18b88 ----
 int CTriggerPositionToolManager::GetBackPoint()
 {
-  return (int)0;
+  int32_t *p = (int32_t *)(void *)this;
+  int32_t n = (int32_t)(((uint32_t)p[1] - (uint32_t)p[0]) >> 5);
+  if (n == 0) return 0;
+  return p[0] + (n - 1) * 0x20;
 }
 
 int * CTriggerPositionToolManager::GetDataByUUID(unsigned int)
@@ -100,9 +104,10 @@ void CTriggerPositionToolManager::UpdatePreviewPos(WCoord& arg1)
   return;
 }
 
+// ---- getCount @ 0x00b189b0 ----
 int CTriggerPositionToolManager::getCount()
 {
-  return (int)0;
+  return (int)(((uint32_t *)(const void *)this)[1] - *(uint32_t *)(const void *)this) >> 5;
 }
 
 // ---- getNameIndex @ 00b189ec

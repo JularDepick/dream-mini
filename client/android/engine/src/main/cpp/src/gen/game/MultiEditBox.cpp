@@ -58,6 +58,8 @@ static inline uint64_t ui01_aeabi_dadd(uint32_t alo, uint32_t ahi, uint32_t blo,
 static inline uint64_t ui01_aeabi_dmul(uint32_t alo, uint32_t ahi, uint32_t blo, uint32_t bhi) { return ui01_db(ui01_asd2(alo, ahi) * ui01_asd2(blo, bhi)); }
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
+static int32_t iRam00f31510 = 0;
+static int32_t iRam00f3150c = 0;
 static int32_t iRam00f2d7b4 = 0;
 static int32_t iRam00f2e020 = 0;
 static int32_t iRam00f2d860 = 0;
@@ -1586,6 +1588,26 @@ void MultiEditBox::MoveSelBegin(int n1)
 void MultiEditBox::OnChar(Ogre::InputEvent const& p1, bool b2)
 {
   uintptr_t __b_p1 = (uintptr_t)&p1;
+  uint32_t uVar4;
+  int iVar2;
+  char cStack_11 = 1;
+
+  if ((int32_t)*(uint32_t *)((char *)this + 0xdc) >= 0) return;
+  uVar4 = *(uint32_t *)(__b_p1 + 4);
+  iVar2 = reinterpret_cast<Frame *>(this)->hasScriptsEvent(3) ? 0 : 1;
+  if (iVar2 == 0) {
+    reinterpret_cast<Frame *>(this)->CallFunction(3, (char const *)(uintptr_t)(iRam00f31510 + 0xf3144c),
+        *(uint32_t *)((char *)this + 0x1bc), *(uint32_t *)((char *)this + 0x1b8), &cStack_11);
+    if (cStack_11 == 0) return;
+  }
+  this->ClearSel();
+  this->Clear();
+  iVar2 = (int32_t)stub_stub_func_0x00642430(uVar4);
+  if (this->InputMultiRawChar((char const *)(uintptr_t)uVar4, iVar2) != 0) this->CalcCharsLine();
+  this->SetUpdateDirty(1);
+  *(uint32_t *)((char *)this + 0x1b8) = *(uint32_t *)((char *)this + 0x1bc);
+  reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f3150c + 0xf31406))->setCurEditBox(0);
+  return;
 }
 
 // ---- OnCopy @ 00f2e028

@@ -146,9 +146,10 @@ void ActorTrainCar::init(int)
 {
 }
 
+// ---- isHead @ 0x00d1ec98 ----
 bool ActorTrainCar::isHead()
 {
-  return (bool)0;
+  return (int)(*thAt<0x1bc, uint32_t>(this) + 0xffffca16u) == 0;
 }
 
 void ActorTrainCar::onSetRailFromPlayerCtrl(WCoord const&, int, float, int, float, float, float)
