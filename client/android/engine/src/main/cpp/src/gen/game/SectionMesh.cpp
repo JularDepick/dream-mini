@@ -2,6 +2,7 @@
 // class: SectionMesh
 #include "gen/game/SectionMesh.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/th_abi.h"
 
 SectionMesh::SectionMesh()
 {
@@ -19,8 +20,15 @@ void SectionMesh::intersectRay(Ogre::IntersectType, Ogre::Ray const&, float*)
 {
 }
 
-void SectionMesh::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
+// ---- render @ 009a8ecc ----
+  void SectionMesh::render(Ogre::SceneRenderer* renderer, Ogre::ShaderEnvData const& env)
 {
+  if ((*thAt<0x112, uint8_t>(this)) == 0) {
+    renderStatic(renderer, env);
+  } else {
+    renderDynamic(renderer, env);
+  }
+  return;
 }
 
 void SectionMesh::getMemStat(MemStat&)

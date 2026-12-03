@@ -61,6 +61,10 @@ undefined4 physx::shdfnd::ThreadImpl::setAffinityMask(unsigned int)
   return (undefined4)0;
 }
 
+// setName @ 0x01633760 (未落地)
+// 原库: str r1,[r0,#0x20] 存名字指针槽; 再判 +0x10 == 1, 成立时把 +0x14 与名字指针
+// 一起尾调用到 0x0064369c, 该地址经全局函数指针 pcRam01bbced8 中转 (不是可命名导入),
+// 签名与句柄类型都未定名, 按规则整函数跳过 (不写只覆盖 +0x20 的半截体).
 void physx::shdfnd::ThreadImpl::setName(char const*)
 {
 }

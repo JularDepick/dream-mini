@@ -83,7 +83,7 @@ void sort(void**, unsigned int, _cg_tmpl_physx_shdfnd_Less_void_const, _cg_tmpl_
 void sort(void**, unsigned int, _cg_tmpl_physx_shdfnd_Less_void_const, _cg_tmpl_physx_shdfnd_ReflectionAllocator_physx_Sc_TriggerInteraction_const, unsigned int);  // 0x01297998
 void sort(void**, unsigned int, _cg_tmpl_physx_shdfnd_Less_void_const, _cg_tmpl_physx_shdfnd_ReflectionAllocator_physx_Sq_AABBTreeIndices_const, unsigned int);  // 0x01378730
 void sort(void**, unsigned int, _cg_tmpl_physx_shdfnd_Less_void_const, _cg_tmpl_physx_shdfnd_ReflectionAllocator_physx_Sq_IncrementalAABBTreeNodePair_const, unsigned int);  // 0x01378d00
-void sscanf(char const*, char const*, ...);  // 0x01631f44
+int sscanf(char const*, char const*, ...);  // 0x01631f44 原库返回 vsscanf 的 int
 void strcmp(char const*, char const*);  // 0x01631f3c
 void stricmp(char const*, char const*);  // 0x01632194
 int strlcat(char*, unsigned int, char const*);  // 0x01632028

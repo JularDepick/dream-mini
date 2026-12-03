@@ -2,6 +2,7 @@
 // class: EffectModel
 #include "gen/game/EffectModel.h"
 #include "gen/data/jsonxx_Object.h"
+#include "gen/th_abi.h"
 
 EffectModel::EffectModel()
 {
@@ -23,8 +24,18 @@ EffectModel::~EffectModel()
 {
 }
 
+// ---- tick @ 009a5dac ----
 void EffectModel::tick()
 {
+  // 原库把 +0x10 的播放帧计数自增, 记满 +0xc 的帧数后置 +0x4 的结束标记.
+  if (0 < *thAt<0xc, int>(this)) {
+    int iVar1 = *thAt<0x10, int>(this) + 1;
+    *thAt<0x10, int>(this) = iVar1;
+    if (*thAt<0xc, int>(this) <= iVar1) {
+      *thAt<0x4, unsigned char>(this) = 1;
+    }
+  }
+  return;
 }
 
 void EffectModel::update(float)

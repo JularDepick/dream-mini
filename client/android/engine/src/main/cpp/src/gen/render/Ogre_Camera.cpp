@@ -7,6 +7,7 @@
 #include "gen/render/Ogre_Quaternion.h"
 #include "gen/render/Ogre_Vector3.h"
 #include "gen/render/Ogre_RuntimeClass.h"
+#include "gen/th_abi.h"
 
 namespace {
 
@@ -270,9 +271,17 @@ void Ogre::Camera::setViewTransform(Ogre::WorldPos const& position, Ogre::Quater
   this->invalidWorldCache();
 }
 
-void Ogre::Camera::setViewport(float, float, float, float, float, float)
-
+// ---- setViewport @ 0x00ebb004 ----
+// 原库: 六个视口参数依次写进逻辑偏移 +0xe4..+0xf8.
+void Ogre::Camera::setViewport(float left, float top, float width, float height,
+                               float nearClip, float farClip)
 {
+  *thAt<0xe4, float>(this) = left;
+  *thAt<0xe8, float>(this) = top;
+  *thAt<0xec, float>(this) = width;
+  *thAt<0xf0, float>(this) = height;
+  *thAt<0xf4, float>(this) = nearClip;
+  *thAt<0xf8, float>(this) = farClip;
 }
 
 void Ogre::Camera::setWidthFov(float, int, int)

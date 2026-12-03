@@ -39,8 +39,11 @@ void BlockRangeHydarm::createCollideData(CollisionDetect*, World*, WCoord const&
 {
 }
 
-void BlockRangeHydarm::onBlockAdded(World*, WCoord const&)
+// ---- onBlockAdded @ 006d7998 ----
+  void BlockRangeHydarm::onBlockAdded(World* world, WCoord const& pos)
 {
+  updateState(world, pos);
+  return;
 }
 
 undefined4 BlockRangeHydarm::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
@@ -62,8 +65,11 @@ undefined4 BlockRangeHydarm::onEvent(World*, WCoord const&, int, int)
   return (undefined4)0;
 }
 
-void BlockRangeHydarm::onNotify(World*, WCoord const&, int)
+// ---- onNotify @ 006d7990 ----
+  void BlockRangeHydarm::onNotify(World* world, WCoord const& pos, int)
 {
+  updateState(world, pos);
+  return;
 }
 
 undefined4 BlockRangeHydarm::convertDataByRotate(int, int)

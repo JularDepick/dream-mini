@@ -17,8 +17,15 @@ public:
   ~EdgeList();
   // ---- non-virtual member functions ----
   int load(physx::PxInputStream&);  // 0x011b1a6c
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x20];
+  // ---- 字段 (非多态: 逻辑偏移即宿主偏移) ----
+  // 构造 @ 0x011b1940 依序清 +0x00/+0x0c/+0x04/+0x10/+0x14.
+  unsigned int f0000_u32;  // +0x00
+  unsigned int f0004_u32;  // +0x04
+  unsigned int f0008_u32;  // +0x08 构造不写
+  unsigned int f000c_u32;  // +0x0c
+  unsigned int f0010_u32;  // +0x10
+  unsigned int f0014_u32;  // +0x14
+  unsigned char _pad_0018[8];  // +0x18..+0x1f
 };
 }
 

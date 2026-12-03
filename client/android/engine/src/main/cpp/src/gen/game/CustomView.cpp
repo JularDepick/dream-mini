@@ -27,12 +27,21 @@ int CustomView::GetTypeName()
   return (int)0;
 }
 
+// ---- onShowOrHide @ 00f06db8 ----
 void CustomView::onShowOrHide()
 {
+  LayoutFrame::onShowOrHide();
+  IsShown();
+  return;
 }
 
-void CustomView::CopyMembers(CustomView*)
+// ---- CopyMembers @ 00f06d84 ----
+  void CustomView::CopyMembers(CustomView* src)
 {
+  if (src != 0) {
+    LayoutFrame::CopyMembers(src);
+  }
+  return;
 }
 
 static_assert(sizeof(CustomView_layout32) == 4, "sizeof mismatch for CustomView");

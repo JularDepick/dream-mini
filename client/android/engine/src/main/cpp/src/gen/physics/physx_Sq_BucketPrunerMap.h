@@ -24,8 +24,16 @@ public:
   void removePairInternal(physx::Sq::PrunerPayload const&, unsigned int, unsigned int);  // 0x01390420
   void reserveMemory(unsigned int);  // 0x013917e8
   void shrinkMemory();  // 0x01390df0
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x20];
+  // ---- 字段 (非多态: 逻辑偏移即宿主偏移) ----
+  // 原库: 七个 str, +0x00..+0x18 全部清 0.
+  unsigned int f0000_u32;  // +0x00
+  unsigned int f0004_u32;  // +0x04
+  unsigned int f0008_u32;  // +0x08
+  unsigned int f000c_u32;  // +0x0c
+  unsigned int f0010_u32;  // +0x10
+  unsigned int f0014_u32;  // +0x14
+  unsigned int f0018_u32;  // +0x18
+  unsigned char _pad_001c[0x4];  // +0x1c..+0x1f
 };
 }
 

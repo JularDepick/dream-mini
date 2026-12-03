@@ -21,7 +21,16 @@ public:
   // ---- 字段 (原库 32 位逻辑偏移; 64 位下物理偏移 = 逻辑 + 4) ----
   // 16 个模拟输入槽 (0x40 字节); getAnalogInput/setAnalogInput 以 index*4 线性定位.
   float mAnalogInputs[16];        // +0x00..+0x3f
-  unsigned char mUnk0040[0x20];   // +0x40..+0x5f 本批未触及
+  unsigned char mGearSwitchFlag;  // +0x40 换挡输入 (构造与 setToRestState 置 0)
+  unsigned char mTargetGearFlag;  // +0x41 目标挡位输入 (构造与 setToRestState 置 0)
+  unsigned char mGearFlag;        // +0x42 挡位输入标志 (构造与 setToRestState 置 0)
+  unsigned char _pad_0043[1];     // +0x43 对齐洞, 两处都不写
+  unsigned int mUnk0044;          // +0x44 置 1
+  unsigned int mUnk0048;          // +0x48 置 1
+  unsigned int mUnk004c;          // +0x4c 置 0
+  unsigned int mUnk0050;          // +0x50 置 0
+  unsigned int mUnk0054;          // +0x54 置 0
+  unsigned char _pad_0058[8];     // +0x58..+0x5f 两处都不写
   static_assert(sizeof(float) == 4, "float must be 32-bit");
 };
 }

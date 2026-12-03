@@ -310,8 +310,22 @@ void Ogre::Entity::delayStopMotion(Ogre::FixedString const&, float)
 {
 }
 
-void Ogre::Entity::delayStopMotion(float)
+// ---- delayStopMotion @ 0x00ec20a4 ----
+// 原库: 遍历 +0x1a8 起的运动对象表, 对 +0x0c 字节或 +0x3c 字段非空的项下发达标延迟.
+void Ogre::Entity::delayStopMotion(float delay)
 {
+  const unsigned int* slots = thAt<0x1a8, unsigned int>(this);
+  const unsigned int count =
+      (*thAt<0x1ac, unsigned int>(this) - *thAt<0x1a8, unsigned int>(this)) >> 2;
+  for (unsigned int i = 0; i < count; i++) {
+    Ogre::ModelMotion* motion =
+        Ogre::RenderSlot::Ptr<Ogre::ModelMotion>(this, 0x1a8 + i * 4, slots[i]);
+    if (motion != 0 &&
+        (*thAt<0x0c, unsigned char>(motion) != 0 ||
+         *thAt<0x3c, unsigned int>(motion) != 0)) {
+      motion->DelayStop(this, delay);
+    }
+  }
 }
 
 void Ogre::Entity::delayStopMotion(int, float)

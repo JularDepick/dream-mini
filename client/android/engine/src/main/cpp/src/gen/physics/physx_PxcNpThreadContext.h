@@ -18,8 +18,16 @@ public:
   // ---- non-virtual member functions ----
   void clearStats();  // 0x012f0b74
   void reset(unsigned int);  // 0x012f0d00
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x1c50];
+  // ---- 字段 (非多态: 原库逻辑偏移即宿主偏移) ----
+  // clearStats 的写点: 两段 0xc4 字节统计区 (+0x6c, +0x130) 与 +0x1be4/+0x1be8/+0x1bec 三个字.
+  unsigned char _pad_0000[0x6c];      // +0x00..+0x6b
+  unsigned char mStats006c[0xc4];     // +0x6c..+0x12f
+  unsigned char mStats0130[0xc4];     // +0x130..+0x1f3
+  unsigned char _pad_01f4[0x19f0];    // +0x1f4..+0x1be3
+  unsigned int mUnk1be4;              // +0x1be4
+  unsigned int mUnk1be8;              // +0x1be8
+  unsigned int mUnk1bec;              // +0x1bec
+  unsigned char _pad_1bf0[0x60];      // +0x1bf0..+0x1c4f
 };
 }
 

@@ -47,8 +47,12 @@ void PlayerStateManager::setStateReal(PLAYERST_TYPE, bool)
 {
 }
 
+// ---- tick @ 00981888 ----
 void PlayerStateManager::tick()
 {
+  // 原库把每帧推进全部转交 updateState.
+  updateState();
+  return;
 }
 
 void PlayerStateManager::triggerJumpState()

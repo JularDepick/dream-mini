@@ -2,8 +2,17 @@
 // class: physx::Sq::PruningPool
 #include "gen/physics/physx_Sq_PruningPool.h"
 
+// ---- PruningPool @ 0x01398ae4 ----
+// 原库写入次序: +0x00=0, +0x18=0xffffffff, +0x04..+0x14=0.
 physx::Sq::PruningPool::PruningPool()
 {
+  f0000_u32 = 0;
+  f0018_u32 = 0xffffffffu;
+  f0004_u32 = 0;
+  f0008_u32 = 0;
+  f000c_u32 = 0;
+  f0010_u32 = 0;
+  f0014_u32 = 0;
 }
 
 physx::Sq::PruningPool::~PruningPool()

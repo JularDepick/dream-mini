@@ -2,8 +2,17 @@
 // class: physx::Sq::BucketPrunerMap
 #include "gen/physics/physx_Sq_BucketPrunerMap.h"
 
+// ---- BucketPrunerMap @ 0x0138fabc ----
+// 原库: 七个 str, +0x00..+0x18 全部清 0.
 physx::Sq::BucketPrunerMap::BucketPrunerMap()
 {
+  f0000_u32 = 0;
+  f0004_u32 = 0;
+  f0008_u32 = 0;
+  f000c_u32 = 0;
+  f0010_u32 = 0;
+  f0014_u32 = 0;
+  f0018_u32 = 0;
 }
 
 physx::Sq::BucketPrunerMap::~BucketPrunerMap()

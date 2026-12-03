@@ -4,6 +4,7 @@
 #include "gen/render/render_ptr_slot.h"
 #include "gen/render/Ogre_RuntimeClass.h"
 #include "gen/render/Ogre_BoneTrack.h"
+#include "gen/th_abi.h"
 
 Ogre::AnimationData::AnimationData()
 
@@ -49,9 +50,18 @@ void Ogre::AnimationData::addMtlParamTrack(Ogre::MaterialParamTrack*)
 {
 }
 
+// ---- clearKeyframes @ 0x00eb9710 ----
+// 原库: 遍历 +0x2c..+0x30 的骨骼轨道指针表, 逐个清空关键帧.
 void Ogre::AnimationData::clearKeyframes()
-
 {
+  const unsigned int* slots = thAt<0x2c, unsigned int>(this);
+  const unsigned int count =
+      (*thAt<0x30, unsigned int>(this) - *thAt<0x2c, unsigned int>(this)) >> 2;
+  for (unsigned int i = 0; i < count; i++) {
+    Ogre::BoneTrack* track =
+        Ogre::RenderSlot::Ptr<Ogre::BoneTrack>(this, 0x2c + i * 4, slots[i]);
+    track->clearKeyframes();
+  }
 }
 
 void Ogre::AnimationData::delCustomKeyFrame(Ogre::FixedString& param_2, unsigned int param_3)
@@ -124,9 +134,21 @@ void Ogre::AnimationData::reCreateByBoneChange(_cg_tmpl_std_map_Ogre_FixedString
 {
 }
 
-void Ogre::AnimationData::setEndTime(int, unsigned int)
-
+// ---- setEndTime @ 0x00eb9738 ----
+// 原库: 在 +0x20..+0x24 的 16 字节步长动画表里按序号定位, 命中则把结束时间写进 +0x08.
+void Ogre::AnimationData::setEndTime(int sequenceId, unsigned int endTime)
 {
+  const unsigned int firstSlot = *thAt<0x20, unsigned int>(this);
+  unsigned char* first = Ogre::RenderSlot::Ptr<unsigned char>(this, 0x20, firstSlot);
+  const int count =
+      static_cast<int>(*thAt<0x24, unsigned int>(this) - firstSlot) >> 4;
+  for (int i = 0; i < count; i++) {
+    int* entry = reinterpret_cast<int*>(first + i * 16);
+    if (entry[0] == sequenceId) {
+      entry[2] = static_cast<int>(endTime);
+      return;
+    }
+  }
 }
 
 Ogre::RuntimeClass Ogre::AnimationData::m_RTTI("AnimationData", &Ogre::BaseAnimationData::m_RTTI, 100, &Ogre::AnimationData::newObject);

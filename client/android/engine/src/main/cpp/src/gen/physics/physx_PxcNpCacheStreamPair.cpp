@@ -2,6 +2,8 @@
 // class: physx::PxcNpCacheStreamPair
 #include "gen/physics/physx_PxcNpCacheStreamPair.h"
 
+#include "gen/physics/physx_ptr_slot.h"
+
 #include <stddef.h>
 #include <stdint.h>
 
@@ -14,8 +16,14 @@ physx::PxcNpCacheStreamPair::PxcNpCacheStreamPair()
 {
 }
 
-physx::PxcNpCacheStreamPair::PxcNpCacheStreamPair(physx::PxcNpMemBlockPool&)
+// ---- PxcNpCacheStreamPair @ 0x012ee2e0 ----
+// 原库: +0x00 = 入参池引用槽; +0x04 = 0; +0x08 = 0. (无参构造由 0x012ee2d0 之前的
+// 单参构造内联, 没有独立符号, 保持空体.)
+physx::PxcNpCacheStreamPair::PxcNpCacheStreamPair(physx::PxcNpMemBlockPool& pool)
 {
+  physx_rt::ptrSlotSet(mPoolRef, &pool);
+  mStreamUsed0 = 0;
+  mStreamUsed1 = 0;
 }
 
 int physx::PxcNpCacheStreamPair::reserve(unsigned int)

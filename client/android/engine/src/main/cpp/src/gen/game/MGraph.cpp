@@ -15,8 +15,15 @@ MGraph::~MGraph()
 {
 }
 
-void MGraph::AddMGraph(int)
+// ---- AddMGraph @ 00e1a96c ----
+  void MGraph::AddMGraph(int data)
 {
+  // 非多态类; +0x00 数据基址, +0x08 已用个数, +0x10 容量, 元素跨度 8.
+  if (f0008_u32 != f0010_u32) {
+    (*(uint32_t *)((uintptr_t)f0000_u32 + (uintptr_t)f0008_u32 * 8)) = (uint32_t)data;
+    f0008_u32 = f0008_u32 + 1;
+  }
+  return;
 }
 
 // ---- DeleteMGraph @ 00e1a984

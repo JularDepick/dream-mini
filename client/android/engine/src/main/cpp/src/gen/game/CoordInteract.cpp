@@ -3,6 +3,8 @@
 #include "gen/game/CoordInteract.h"
 #include "gen/render/Ogre_Vector3.h"
 #include "gen/render/Ogre_Quaternion.h"
+#include "gen/game/CCoord.h"
+#include "gen/th_abi.h"
 
 CoordInteract::CoordInteract()
 {
@@ -29,8 +31,17 @@ byte CoordInteract::OnInputMessage(int, float&, float&)
   return (byte)0;
 }
 
+// ---- Clear @ 00f7c3a4 ----
 void CoordInteract::Clear()
 {
+  UnbindFromModel();
+  // 原库经 +0x34 处 CCoord 的 vptr 第 1 槽(+4, 删除析构槽)调用释放函数, 槽对应函数未定名, 跳过该间接调用.
+  if (*thAt<0x34, void *>(this) != 0) {
+    // 跳过该间接调用.
+  }
+  *thAt<0x34, uint32_t>(this) = 0;
+  *thAt<0x30, uint32_t>(this) = 4;
+  return;
 }
 
 bool CoordInteract::OnLBtnDown(float, float)
@@ -91,20 +102,47 @@ void CoordInteract::getScale()
 {
 }
 
+// ---- resetScale @ 00f7c564 ----
 void CoordInteract::resetScale()
 {
+  if (*thAt<0x34, void *>(this) != 0) {
+    reinterpret_cast<CCoord *>(*thAt<0x34, void *>(this))->resetScale();
+  }
+  return;
 }
 
-void CoordInteract::setCoordScale(Ogre::Vector3)
+// ---- setCoordScale @ 00f7c348 ----
+void CoordInteract::setCoordScale(Ogre::Vector3 arg1)
 {
+  if (*thAt<0x34, void *>(this) != 0) {
+    reinterpret_cast<CCoord *>(*thAt<0x34, void *>(this))->setCoordScale(arg1);
+  }
+  return;
 }
 
-void CoordInteract::setCurrType(COORD_TYPE)
+// ---- setCurrType @ 00f7c544 ----
+void CoordInteract::setCurrType(COORD_TYPE arg1)
 {
+  if (*thAt<0x34, void *>(this) != 0) {
+    reinterpret_cast<CCoord *>(*thAt<0x34, void *>(this))->CreateVertex();
+    if (*thAt<0x34, void *>(this) != 0) {
+      reinterpret_cast<CCoord *>(*thAt<0x34, void *>(this))->SetCurrType(arg1);
+    }
+  }
+  return;
 }
 
-void CoordInteract::setPosition(Ogre::Vector3)
+// ---- setPosition @ 00f7c2bc ----
+void CoordInteract::setPosition(Ogre::Vector3 arg1)
 {
+  // 原库把 12 字节值参数按 param_2 指针逐字写入 +0x8..+0x10 的位置成员.
+  *thAt<0x8, Ogre::Vector3>(this) = arg1;
+  if (*thAt<0x34, void *>(this) != 0) {
+    // 原库把同一位置透传给 CCoord (反编译体省略了透传实参).
+    reinterpret_cast<CCoord *>(*thAt<0x34, void *>(this))->SetPosition(arg1);
+    reinterpret_cast<CCoord *>(*thAt<0x34, void *>(this))->UpdateCoord(0.0f);
+  }
+  return;
 }
 
 void CoordInteract::setRotation(Ogre::Quaternion)
@@ -120,8 +158,14 @@ void CoordInteract::setScale(Ogre::Vector3 arg1)
   return;
 }
 
-void CoordInteract::update(float)
+// ---- update @ 00f7c574 ----
+void CoordInteract::update(float arg1)
 {
+  if (*thAt<0x34, void *>(this) != 0) {
+    // 原库把实参原样转交 CCoord::UpdateCoord, 反编译体省略了透传实参.
+    reinterpret_cast<CCoord *>(*thAt<0x34, void *>(this))->UpdateCoord(arg1);
+  }
+  return;
 }
 
 static_assert(sizeof(CoordInteract_layout32) == 80, "sizeof mismatch for CoordInteract");

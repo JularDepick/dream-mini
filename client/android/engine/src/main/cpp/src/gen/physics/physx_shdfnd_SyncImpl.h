@@ -20,8 +20,14 @@ public:
   void reset();  // 0x01633368
   void set();  // 0x01633388
   char wait(unsigned int);  // 0x016333c8
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x20];
+  // ---- 字段 (非多态: 原库逻辑偏移即宿主偏移; getSize 返回 0x10) ----
+  // 原库 armeabi 口径: +0x00 pthread_mutex_t (4B), +0x04 pthread_cond_t (4B),
+  // +0x08 set 计数, +0x0c 已置位标志. 重建侧用 4 字节锁字 + 轮询代替两者 (见 .cpp).
+  unsigned int mState;            // +0x00 锁字 (0 空闲 / 1 占用)
+  unsigned int mCond;             // +0x04 pthread_cond_t 的 4 字节镜像 (重建侧不参与判定)
+  unsigned int mCount;            // +0x08 set 计数
+  unsigned char mSignaled;        // +0x0c 已置位
+  unsigned char _pad_000d[0x13];  // +0x0d..+0x1f
 };
 }
 

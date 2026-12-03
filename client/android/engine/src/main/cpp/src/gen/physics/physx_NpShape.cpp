@@ -4,6 +4,7 @@
 
 #include "gen/th_abi.h"
 #include "gen/physics/physx_ptr_slot.h"
+#include "gen/physics/physx_shdfnd.h"
 
 namespace {
 // 原库形状数据共享时 (+0x24 位标置位) 从 +0x28 指向的共享描述取值;
@@ -364,8 +365,17 @@ ushort physx::NpShape::isWritable()
   return 0;
 }
 
-void physx::NpShape::onActorAttach(physx::PxRigidActor&)
+// ---- onActorAttach @ 0x011daffc ----
+// 原库次序: 引用计数 +0x10 原子加; 再读 +0xc4 的独占位 (bit31), 为负时把入参 actor
+// 写进 +0x14 的 4 字节槽; 最后对 +0xc4 做原子加 (尾调用 atomicIncrement).
+void physx::NpShape::onActorAttach(physx::PxRigidActor& actor)
 {
+  physx::shdfnd::atomicIncrement(reinterpret_cast<int*>(&mRefCount));
+  if (static_cast<int>(mExclusiveFlags) < 0)
+  {
+    physx_rt::ptrSlotSet(mActorSlot, &actor);
+  }
+  physx::shdfnd::atomicIncrement(reinterpret_cast<int*>(&mExclusiveFlags));
 }
 
 void physx::NpShape::onActorDetach()

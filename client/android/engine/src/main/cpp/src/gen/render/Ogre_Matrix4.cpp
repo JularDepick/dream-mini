@@ -4,6 +4,7 @@
 #include "gen/render/Ogre_Matrix3.h"
 
 #include "gen/render/Ogre_Vector3.h"
+#include "gen/render/Ogre_Quaternion.h"
 
 #include <cmath>
 #include <cstring>
@@ -262,8 +263,17 @@ void Ogre::Matrix4::makeTranslateMatrix(Ogre::Vector3 const& offset)
   f003c_f32 = 1.0f;
 }
 
-void Ogre::Matrix4::makeViewMatrix(Ogre::Vector3 const&, Ogre::Quaternion const&)
+// ---- makeViewMatrix @ 0x00e587a8 ----
+// 原库: 先用四元数写旋转部分, 再把观察点写进 +0x30 起的平移列 (+0x3c = 1.0f), 最后原地求逆.
+void Ogre::Matrix4::makeViewMatrix(Ogre::Vector3 const& position,
+                                   Ogre::Quaternion const& orientation)
 {
+  const_cast<Ogre::Quaternion&>(orientation).getMatrix(*this);
+  f0030_f32 = position.x;
+  f0034_f32 = position.y;
+  f0038_f32 = position.z;
+  f003c_f32 = 1.0f;
+  inverse();
 }
 
 void Ogre::Matrix4::makeViewMatrix(Ogre::Vector3 const&, Ogre::Vector3 const&, Ogre::Vector3 const&)

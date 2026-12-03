@@ -2,6 +2,8 @@
 // class: PlayerAttrib
 #include "gen/game/PlayerAttrib.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/th_abi.h"
+#include "gen/game/BackPack.h"
 
 PlayerAttrib::PlayerAttrib()
 {
@@ -19,8 +21,14 @@ void PlayerAttrib::revive()
 {
 }
 
+// ---- tick @ 00cc998c ----
 void PlayerAttrib::tick()
 {
+  if (!((*thAt<8, float>(this)) <= 0.0f)) {
+    LivingAttrib::tick();
+    foodTick();
+  }
+  return;
 }
 
 uint PlayerAttrib::attackedFrom(OneAttackData&, ClientActor*)
@@ -41,8 +49,15 @@ void PlayerAttrib::addHP(float)
 {
 }
 
-void PlayerAttrib::clearrevive(int)
+// ---- clearrevive @ 00cc9634 ----
+  void PlayerAttrib::clearrevive(int mode)
 {
+  LivingAttrib::clearrevive(mode);
+  uintptr_t pack = *thAt<0xbc, uintptr_t>(this);
+  if (mode == 1 && pack != 0) {
+    reinterpret_cast<BackPack *>(pack)->clearPack();
+  }
+  return;
 }
 
 void PlayerAttrib::staminaUsed(float)

@@ -373,8 +373,14 @@ void GameMakerManager::setTeamResults(int, int)
 {
 }
 
-void GameMakerManager::setTeamScore(int, int)
+// ---- setTeamScore @ 0079c9cc ----
+  void GameMakerManager::setTeamScore(int team, int score)
 {
+  // 非多态类, 无 vptr; 队伍分数数组基址 +0xaf0, 元素跨度 0x10.
+  if ((uint32_t)team < 7u) {
+    (*(uint32_t *)((char *)this + 0xaf0 + (uintptr_t)team * 0x10)) = (uint32_t)score;
+  }
+  return;
 }
 
 void GameMakerManager::tickRunMode()

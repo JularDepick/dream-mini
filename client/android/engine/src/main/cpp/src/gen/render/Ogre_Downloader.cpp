@@ -105,8 +105,12 @@ void Ogre::Downloader::ProgressFunction(void*, double d1, double d2, double d3, 
   this->OnProgress(d1, d2, d3, d4);
 }
 
-void Ogre::Downloader::SetDownloadMaxSpeed(long long)
+// ---- SetDownloadMaxSpeed @ 0x00ec0f44 ----
+// 原库: 64 位限速值按两个字写进 +0x158/+0x15c.
+void Ogre::Downloader::SetDownloadMaxSpeed(long long bytesPerSec)
 {
+  f0158_u32 = (unsigned int)((unsigned long long)bytesPerSec & 0xffffffffull);
+  f015c_u32 = (unsigned int)(((unsigned long long)bytesPerSec >> 32) & 0xffffffffull);
 }
 
 // ---- SetFileName @ 0x00ec07d4 ----

@@ -3,6 +3,8 @@
 #include "gen/render/Ogre_ScaleDPIMgr.h"
 
 #include "gen/render/Ogre_PostEffectMgr.h"
+#include "gen/render/Ogre_Matrix4.h"
+#include "gen/render/render_ptr_slot.h"
 
 // ---- ScaleDPIMgr @ 0x00e521d8 ----
 // 反编译: +0x00 = 0x3f800000(1.0f); +0x04/+0x05/+0x06 三个 u8 清 0; +0x08/+0x0c 两个 4 字节槽清 0.
@@ -16,8 +18,20 @@ Ogre::ScaleDPIMgr::ScaleDPIMgr()
   f000c_u32 = 0;
 }
 
+// ---- ~ScaleDPIMgr @ 0x00e521ec ----
+// 原库: 释放 +0x08/+0x0c 两个 Matrix4 堆对象; +0x08 释放后槽清 0.
 Ogre::ScaleDPIMgr::~ScaleDPIMgr()
 {
+  Ogre::Matrix4* ortho = Ogre::RenderSlot::Ptr<Ogre::Matrix4>(this, 0x08, f0008_u32);
+  if (ortho != 0) {
+    delete ortho;
+    f0008_u32 = 0;
+  }
+  Ogre::Matrix4* noScale =
+      Ogre::RenderSlot::Ptr<Ogre::Matrix4>(this, 0x0c, f000c_u32);
+  if (noScale != 0) {
+    delete noScale;
+  }
 }
 
 // ---- getDPIScale @ 0x00e52224 ----

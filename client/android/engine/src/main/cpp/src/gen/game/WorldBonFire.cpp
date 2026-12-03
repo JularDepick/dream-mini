@@ -19,8 +19,11 @@ undefined4 WorldBonFire::index2Grid(int)
   return (undefined4)0;
 }
 
-void WorldBonFire::afterChangeGrid(int)
+// ---- afterChangeGrid @ 00728a60 ----
+  void WorldBonFire::afterChangeGrid(int slotIndex)
 {
+  WorldContainer::afterChangeGrid(slotIndex);
+  return;
 }
 
 // ---- getGridCount @ 0071cb84

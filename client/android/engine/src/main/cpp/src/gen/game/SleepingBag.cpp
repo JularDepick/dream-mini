@@ -6,8 +6,11 @@ SleepingBag::SleepingBag()
 {
 }
 
+// ---- ~SleepingBag @ 0x006bfb74 ----
 SleepingBag::~SleepingBag()
 {
+  /* 无自有资源, 直接转交基类析构 (vptr 区按口径跳过). */
+  ModelBlockMaterial::~ModelBlockMaterial();
 }
 
 int SleepingBag::getClassName() const

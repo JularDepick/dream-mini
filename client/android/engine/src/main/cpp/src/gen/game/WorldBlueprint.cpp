@@ -52,8 +52,11 @@ void WorldBlueprint::enterWorld(World*)
 {
 }
 
+// ---- leaveWorld @ 00728660 ----
 void WorldBlueprint::leaveWorld()
 {
+  WorldContainer::leaveWorld();
+  return;
 }
 
 // ---- getObjType @ 0071c87c

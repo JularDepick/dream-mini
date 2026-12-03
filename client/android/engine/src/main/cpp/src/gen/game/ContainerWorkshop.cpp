@@ -315,8 +315,14 @@ void ContainerWorkshop::setItemInfo(_cg_tmpl_std_basic_string_char_std_char_trai
 {
 }
 
-void ContainerWorkshop::showCarCentroidEffect(WCoord const&)
+// ---- showCarCentroidEffect @ 0070fe08 ----
+void ContainerWorkshop::showCarCentroidEffect(WCoord const &arg1)
 {
+  // 原库按 1/2/3 三种矩形序号各放一个中心指示.
+  addCarCenteriodRect(arg1, 1);
+  addCarCenteriodRect(arg1, 2);
+  addCarCenteriodRect(arg1, 3);
+  return;
 }
 
 void ContainerWorkshop::showCarDirArrowEffect(WCoord const&, WCoord&, int)

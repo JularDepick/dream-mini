@@ -2,6 +2,7 @@
 // class: ContainerRegionReplicator
 #include "gen/game/ContainerRegionReplicator.h"
 #include "gen/game/WCoord.h"
+#include "gen/th_abi.h"
 
 ContainerRegionReplicator::ContainerRegionReplicator()
 {
@@ -71,8 +72,14 @@ void ContainerRegionReplicator::markRelativeBlocksForUpdate()
 {
 }
 
-void ContainerRegionReplicator::setKnot(WCoord)
+// ---- setKnot @ 00709078 ----
+  void ContainerRegionReplicator::setKnot(WCoord knot)
 {
+  (*thAt<0x50, int32_t>(this)) = knot.x;
+  (*thAt<0x54, int32_t>(this)) = knot.y;
+  (*thAt<0x58, int32_t>(this)) = knot.z;
+  WorldContainer::afterChangeGrid(0);
+  return;
 }
 
 // ---- setState @ 00709074

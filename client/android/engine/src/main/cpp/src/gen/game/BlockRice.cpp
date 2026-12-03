@@ -24,8 +24,11 @@ int BlockRice::getGeomName()
   return (int)0;
 }
 
-void BlockRice::onBlockRemoved(World*, WCoord const&, int, int)
+// ---- onBlockRemoved @ 006f3514 ----
+  void BlockRice::onBlockRemoved(World* world, WCoord const& pos, int a, int b)
 {
+  WheatMaterial::onBlockRemoved(world, pos, a, b);
+  return;
 }
 
 uint BlockRice::canPutOntoPos(WorldProxy*, WCoord const&)

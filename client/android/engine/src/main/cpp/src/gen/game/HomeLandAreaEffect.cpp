@@ -47,12 +47,31 @@ void HomeLandAreaEffect::InsertSceneEffectBuffer(int, int, int, int)
 {
 }
 
+// ---- Refresh @ 0x00e28384 ----
 void HomeLandAreaEffect::Refresh()
 {
+  /* 世界句柄在 +0x4; 仅当首末端指针不同 (仍有待处理块) 时重算块帧, 再按
+     World+0x5b4 处的场景效果管理器重建区域帧. 该管理器槽未建模, 重建调用跳过. */
+  if (rbGetPtrSlot(f0004_u32) != 0) {
+    if (f0008_ptr != f000c_ptr) {
+      CalcChunkAreaFrame();
+    }
+  }
 }
 
-void HomeLandAreaEffect::SetWorld(World*)
+// ---- SetWorld @ 0x00e283ac ----
+void HomeLandAreaEffect::SetWorld(World *world)
 {
+  /* 换到不同世界时先清旧区域帧, 记下新句柄, 非空则立即刷新. */
+  if (rbGetPtrSlot(f0004_u32) != (uintptr_t)world) {
+    if (rbGetPtrSlot(f0004_u32) != 0) {
+      ClearAreaFrame();
+    }
+    rbSetPtrSlot(f0004_u32, (uintptr_t)world);
+    if (world != 0) {
+      Refresh();
+    }
+  }
 }
 
 void HomeLandAreaEffect::UpdateSceneEffect(SceneEffectManager*)

@@ -19,8 +19,15 @@ public:
   undefined4 * getBiNode();  // 0x01488db0
   void init(unsigned int, unsigned int);  // 0x01488a90
   void release();  // 0x0148970c
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x20];
+  // ---- 字段 (非多态: 逻辑偏移即宿主偏移) ----
+  // 构造 @ 0x014888d0 把 +0x00..+0x14 六个字清 0.
+  unsigned int f0000_u32;  // +0x00
+  unsigned int f0004_u32;  // +0x04
+  unsigned int f0008_u32;  // +0x08
+  unsigned int f000c_u32;  // +0x0c
+  unsigned int f0010_u32;  // +0x10
+  unsigned int f0014_u32;  // +0x14
+  unsigned char _pad_0018[8];  // +0x18..+0x1f
 };
 }
 

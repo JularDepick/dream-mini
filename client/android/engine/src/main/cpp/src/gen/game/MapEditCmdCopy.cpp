@@ -2,8 +2,11 @@
 // class: MapEditCmdCopy
 #include "gen/game/MapEditCmdCopy.h"
 
+// ---- MapEditCmdCopy @ 0x00df4fd0 ----
 MapEditCmdCopy::MapEditCmdCopy()
 {
+  /* 原库仅走 MapEditCmdBase 构造链 (vptr 区按口径跳过), 自身不追加初始化;
+     这是复制区域指令的空构造体. */
 }
 
 // ---- ~MapEditCmdCopy @ 00df4da4 ----

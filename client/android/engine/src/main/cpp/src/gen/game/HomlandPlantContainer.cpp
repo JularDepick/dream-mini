@@ -2,6 +2,7 @@
 // class: HomlandPlantContainer
 #include "gen/game/HomlandPlantContainer.h"
 #include "gen/game/WCoord.h"
+#include "gen/th_abi.h"
 
 HomlandPlantContainer::HomlandPlantContainer()
 {
@@ -19,8 +20,17 @@ void HomlandPlantContainer::enterWorld(World*)
 {
 }
 
+// ---- leaveWorld @ 0x00dd7450 ----
 void HomlandPlantContainer::leaveWorld()
 {
+  /* 世界句柄 (+0x20) 与 +0x50 的植物效果对象都在时, 先走效果对象的虚槽 vt[14] (+0x38) 收尾,
+     再转交 WorldContainer 退世界. */
+  WorldContainer *base2 = this;
+  if (*thAt<0x20, uintptr_t>(base2) != 0 && *thAt<0x50, uintptr_t>(base2) != 0) {
+    uintptr_t eff = *thAt<0x50, uintptr_t>(base2);
+    (*(void (**)(uintptr_t))(*(uintptr_t *)eff + 0x38))(eff);
+  }
+  WorldContainer::leaveWorld();
 }
 
 // ---- getObjType @ 00dd7448

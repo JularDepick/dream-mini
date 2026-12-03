@@ -2,8 +2,12 @@
 // class: physx::shdfnd::SListImpl
 #include "gen/physics/physx_shdfnd_SListImpl.h"
 
+// ---- SListImpl @ 0x016328bc ----
+// 原库: str r2,[r0] / str r2,[r0,#4], r2 = 0.
 physx::shdfnd::SListImpl::SListImpl()
 {
+  f0000_u32 = 0;
+  f0004_u32 = 0;
 }
 
 // ---- ~SListImpl @ 0x016328cc ----

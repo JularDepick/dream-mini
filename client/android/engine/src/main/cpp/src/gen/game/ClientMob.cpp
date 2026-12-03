@@ -3,6 +3,8 @@
 #include "gen/game/ClientMob.h"
 #include "gen/data/jsonxx_Array.h"
 #include "gen/data/jsonxx_Object.h"
+#include "gen/th_abi.h"
+#include "gen/game/ActorBody.h"
 
 ClientMob::ClientMob()
 {
@@ -871,8 +873,12 @@ undefined4 ClientMob::getBlockPathWeight(World*, WCoord const&)
   return (undefined4)0;
 }
 
+// ---- getCurToolID @ 00683b64 ----
 void ClientMob::getCurToolID()
 {
+  // 原库固定取 5 号装备槽作为当前手持物.
+  getEquipItem(5);
+  return;
 }
 
 undefined4 ClientMob::getDisplayName()
@@ -1083,8 +1089,17 @@ void ClientMob::setColor(int)
 {
 }
 
-void ClientMob::setColorEx(unsigned int)
+// ---- setColorEx @ 0069d458 ----
+  void ClientMob::setColorEx(unsigned int color)
 {
+  if ((*thAt<0x21c, uint32_t>(this)) != color) {
+    uintptr_t body = *thAt<0x70, uintptr_t>(this);
+    bool flag = (((*thAt<0x98, uint32_t>(this)) & 0x3f) >> 5) != 0;
+    reinterpret_cast<ActorBody *>(body)->setBodyColor(color, flag);
+    (*thAt<0x21c, uint32_t>(this)) = color;
+    notifyBodyChange();
+  }
+  return;
 }
 
 void ClientMob::setDisplayName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
@@ -1130,8 +1145,15 @@ void ClientMob::shortcutItemUsed(bool)
 {
 }
 
-void ClientMob::showSkin(char const*, bool)
+// ---- showSkin @ 00683b10 ----
+void ClientMob::showSkin(char const *arg1, bool arg2)
 {
+  // +0x70 处持有 ActorBody, 有身体才换皮.
+  uintptr_t body = *thAt<0x70, uintptr_t>(this);
+  if (body != 0) {
+    reinterpret_cast<ActorBody *>(body)->showSkin(arg1, arg2);
+  }
+  return;
 }
 
 void ClientMob::syscActorDisplayNameFromHost()

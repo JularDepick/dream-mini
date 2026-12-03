@@ -3,6 +3,8 @@
 #include "gen/render/Ogre_VehicleArticulationManager.h"
 #include "gen/render/render_ptr_slot.h"
 #include "gen/render/Ogre_VehicleArticulation.h"
+#include "gen/render/Ogre_VehicleManager.h"
+#include "gen/th_abi.h"
 
 Ogre::VehicleArticulationManager::VehicleArticulationManager()
 
@@ -84,9 +86,19 @@ void Ogre::VehicleArticulationManager::setFocusVehicleArticulation(Ogre::Vehicle
 {
 }
 
+// ---- shutdown @ 0x00b211ac ----
+// 原库: 先跑基类 shutdown, 再把 +0xf4..+0xf8 的绞接车指针表逐个 free.
 void Ogre::VehicleArticulationManager::shutdown()
-
 {
+  Ogre::VehicleManager::shutdown();
+  const unsigned int* slots = thAt<0xf4, unsigned int>(this);
+  const unsigned int count =
+      (*thAt<0xf8, unsigned int>(this) - *thAt<0xf4, unsigned int>(this)) >> 2;
+  for (unsigned int i = 0; i < count; i++) {
+    Ogre::VehicleArticulation* vehicle =
+        Ogre::RenderSlot::Ptr<Ogre::VehicleArticulation>(this, 0xf4 + i * 4, slots[i]);
+    free(vehicle);
+  }
 }
 
 // ---- update @ 00b21148

@@ -3,6 +3,9 @@
 #include "gen/render/Ogre_Shadowcubemap.h"
 #include "gen/render/Ogre_EffectObject.h"
 #include "gen/render/Ogre_RuntimeClass.h"
+#include "gen/render/Ogre_Camera.h"
+#include "gen/render/render_ptr_slot.h"
+#include "gen/th_abi.h"
 
 Ogre::Shadowcubemap::Shadowcubemap()
 {
@@ -44,8 +47,14 @@ void Ogre::Shadowcubemap::SetLightPosRange(Ogre::WorldPos const&, float)
 {
 }
 
-void Ogre::Shadowcubemap::getCameras(Ogre::Camera**)
+// ---- getCameras @ 0x00e9a7a4 ----
+// 原库: 把 +0x24 起的 6 个相机指针槽原样拷到 out[0..5].
+void Ogre::Shadowcubemap::getCameras(Ogre::Camera** cameras)
 {
+  const unsigned int* slots = thAt<0x24, unsigned int>(this);
+  for (unsigned int i = 0; i < 6; i++) {
+    cameras[i] = Ogre::RenderSlot::Ptr<Ogre::Camera>(this, 0x24 + i * 4, slots[i]);
+  }
 }
 
 Ogre::RuntimeClass Ogre::Shadowcubemap::m_RTTI("Shadowcubemap", &Ogre::EffectObject::m_RTTI, 100, 0);

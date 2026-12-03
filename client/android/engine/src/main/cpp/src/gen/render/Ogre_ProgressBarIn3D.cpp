@@ -2,6 +2,7 @@
 // class: Ogre::ProgressBarIn3D
 #include "gen/render/Ogre_ProgressBarIn3D.h"
 #include "gen/render/Ogre_RuntimeClass.h"
+#include "gen/th_abi.h"
 
 Ogre::ProgressBarIn3D::ProgressBarIn3D()
 
@@ -98,9 +99,24 @@ void Ogre::ProgressBarIn3D::setColor(int r, int g, int b, int a)
   f0157_u8 = static_cast<unsigned char>(a);
 }
 
-void Ogre::ProgressBarIn3D::setScaleByWidth(float)
-
+// ---- setScaleByWidth @ 0x00eebf40 ----
+// 原库: 以 +0x130 基准宽求缩放比写入 +0x14c, 再按比例换算 +0x128/+0x12c;
+// +0x15c 的上限为正且小于换算后的 +0x12c 时, +0x12c 截到该上限.
+void Ogre::ProgressBarIn3D::setScaleByWidth(float width)
 {
+  const int base = *thAt<0x130, int>(this);
+  if (base == 0) {
+    return;
+  }
+  const float scale = width / static_cast<float>(base);
+  *thAt<0x14c, float>(this) = scale;
+  *thAt<0x128, int>(this) = static_cast<int>(static_cast<float>(base) * scale);
+  int scaled = static_cast<int>(scale * static_cast<float>(*thAt<0x134, int>(this)));
+  const float maxValue = *thAt<0x15c, float>(this);
+  if (maxValue > 0.0f && maxValue < static_cast<float>(scaled)) {
+    scaled = static_cast<int>(maxValue);
+  }
+  *thAt<0x12c, int>(this) = scaled;
 }
 
 // ---- setTextVisible @ 00eec1f0
@@ -115,9 +131,17 @@ void Ogre::ProgressBarIn3D::setTextrueName(char const*, char const*)
 {
 }
 
-void Ogre::ProgressBarIn3D::setVale(int, int)
-
+// ---- setVale @ 0x00ee8790 ----
+// 原库: 上限 <= 0 或当前值 < 0 时不动; 否则 clamp 到 [0,上限] 并写进度比.
+void Ogre::ProgressBarIn3D::setVale(int value, int maximum)
 {
+  if (maximum > 0 && value >= 0) {
+    const int clamped = value < maximum ? value : maximum;
+    *thAt<0x114, int>(this) = clamped;
+    *thAt<0x118, int>(this) = maximum;
+    *thAt<0x148, float>(this) =
+        static_cast<float>(clamped) / static_cast<float>(maximum);
+  }
 }
 
 // ---- setVisible @ 00eebf38

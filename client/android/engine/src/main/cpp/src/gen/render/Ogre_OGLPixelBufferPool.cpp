@@ -6,6 +6,7 @@
 
 #include "gen/render/Ogre_OGLHardwarePixelBuffer.h"
 #include "gen/render/render_ptr_slot.h"
+#include "gen/th_abi.h"
 
 Ogre::OGLPixelBufferPool::OGLPixelBufferPool()
 
@@ -69,9 +70,21 @@ void Ogre::OGLPixelBufferPool::getSupportedParam(Ogre::HardwareBufferUsage, Ogre
 {
 }
 
-void Ogre::OGLPixelBufferPool::getSurfaceSize(unsigned int, unsigned int&, unsigned int&)
-
+// ---- getSurfaceSize @ 0x00f87454 ----
+// 原库: 宽高各自右移 level 位, 下溢到 0 时按 1 处理.
+void Ogre::OGLPixelBufferPool::getSurfaceSize(unsigned int level, unsigned int& width,
+                                             unsigned int& height)
 {
+  int w = static_cast<int>(*thAt<0x64, unsigned int>(this)) >> (level & 0xff);
+  if (w == 0) {
+    w = 1;
+  }
+  width = static_cast<unsigned int>(w);
+  int h = static_cast<int>(*thAt<0x68, unsigned int>(this)) >> (level & 0xff);
+  if (h == 0) {
+    h = 1;
+  }
+  height = static_cast<unsigned int>(h);
 }
 
 // ---- onLostDevice @ 00f87294

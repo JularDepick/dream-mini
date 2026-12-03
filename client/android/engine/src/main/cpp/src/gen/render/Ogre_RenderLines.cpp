@@ -71,12 +71,30 @@ void Ogre::RenderLines::addLine(Ogre::Vector3 const&, Ogre::Vector3 const&, Ogre
 {
 }
 
-void Ogre::RenderLines::addLineList(Ogre::Vector3 const*, unsigned int, Ogre::ColorQuad)
+// ---- addLineList @ 0x00e974f0 ----
+// 原库: 顶点数组按每两个点成一条线, 步长 0x18 (两个 Vector3), 共 count/2 条.
+void Ogre::RenderLines::addLineList(Ogre::Vector3 const* points, unsigned int count,
+                                    Ogre::ColorQuad color)
 {
+  const unsigned int pairs = count >> 1;
+  for (unsigned int i = 0; i < pairs; i++) {
+    addLine(points[i * 2], points[i * 2 + 1], color);
+  }
 }
 
-void Ogre::RenderLines::addLineStrip(Ogre::Vector3 const*, unsigned int, Ogre::ColorQuad, bool)
+// ---- addLineStrip @ 0x00e97494 ----
+// 原库: 相邻顶点两两成线; closed 为真时再补一条末点到首点.
+void Ogre::RenderLines::addLineStrip(Ogre::Vector3 const* points, unsigned int count,
+                                     Ogre::ColorQuad color, bool closed)
 {
+  if (count > 1) {
+    for (unsigned int i = 1; i < count; i++) {
+      addLine(points[i - 1], points[i], color);
+    }
+  }
+  if (closed) {
+    addLine(points[count - 1], points[0], color);
+  }
 }
 
 void Ogre::RenderLines::addSolidFan(float, float, float, unsigned int, Ogre::ColorQuad)

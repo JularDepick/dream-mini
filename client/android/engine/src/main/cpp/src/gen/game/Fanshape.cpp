@@ -44,8 +44,13 @@ int Fanshape::Save(tinyxml2::XMLElement*, bool)
   return (int)0;
 }
 
-void Fanshape::CopyMembers(Fanshape*)
+// ---- CopyMembers @ 00f7e5dc ----
+  void Fanshape::CopyMembers(Fanshape* src)
 {
+  if (src != 0) {
+    Frame::CopyMembers(src);
+  }
+  return;
 }
 
 void Fanshape::DrawFanshape()
@@ -60,8 +65,13 @@ void Fanshape::SetFanColor(int, int, int)
 {
 }
 
-void Fanshape::SetFanShape(int, int, int)
+// ---- SetFanShape @ 00f7e35c ----
+void Fanshape::SetFanShape(int arg1, int arg2, int arg3)
 {
+  // 原库依次落半径 (第 1 实参) 与两个角度 (第 2/3 实参).
+  SetRadius(arg1);
+  SetAngles(arg2, arg3);
+  return;
 }
 
 // ---- SetRadius @ 00f7e320

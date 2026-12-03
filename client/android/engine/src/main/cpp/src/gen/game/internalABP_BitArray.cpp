@@ -10,8 +10,11 @@ internalABP::BitArray::BitArray(unsigned int)
 {
 }
 
+// ---- ~BitArray @ 0x01310c38 ----
 internalABP::BitArray::~BitArray()
 {
+  /* 位数组本身无指针成员, 只是把已申请的位段归还. */
+  empty();
 }
 
 void internalABP::BitArray::empty()

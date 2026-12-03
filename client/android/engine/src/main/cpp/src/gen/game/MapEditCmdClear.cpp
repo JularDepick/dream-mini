@@ -2,8 +2,11 @@
 // class: MapEditCmdClear
 #include "gen/game/MapEditCmdClear.h"
 
+// ---- MapEditCmdClear @ 0x00df4d58 ----
 MapEditCmdClear::MapEditCmdClear()
 {
+  /* 原库仅走 MapEditCmdBase 构造链 (vptr 区按口径跳过), 自身不追加初始化;
+     这是清空区域指令的空构造体. */
 }
 
 // ---- ~MapEditCmdClear @ 00df4c6c ----

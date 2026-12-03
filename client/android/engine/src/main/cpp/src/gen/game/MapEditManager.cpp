@@ -3,6 +3,8 @@
 #include "gen/game/MapEditManager.h"
 #include "gen/game/MAP_EDIT_CMD_DATA.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/MapEditPreview.h"
+#include "gen/th_abi.h"
 
 MapEditManager::MapEditManager()
 {
@@ -58,8 +60,15 @@ undefined4 MapEditManager::CancelSelectArea()
   return (undefined4)0;
 }
 
+// ---- CancelSelectEndPos @ 0078d968 ----
 void MapEditManager::CancelSelectEndPos()
 {
+  WCoord pos;
+  pos.x = 0;
+  pos.y = 0;
+  pos.z = 0;
+  SetEndPos(pos, true);
+  return;
 }
 
 void MapEditManager::CharToInt(char*)
@@ -87,12 +96,25 @@ void MapEditManager::ClearCmdDatas()
 {
 }
 
+// ---- ClearCopyBlocks @ 0x0078dddc ----
 void MapEditManager::ClearCopyBlocks()
 {
+  /* +0x6c 的拷贝缓冲对象非空时走其虚槽 vt[9] (+0x24) 清空. */
+  uintptr_t buf = *thAt<0x6c, uintptr_t>(this);
+  if (buf != 0) {
+    (*(void (**)(uintptr_t))(*(uintptr_t *)buf + 0x24))(buf);
+  }
 }
 
+// ---- ClearPreview @ 0078ddac ----
 void MapEditManager::ClearPreview()
 {
+  // +0x7c 处持有地图编辑预览器, 有实例才清空预览网格.
+  uintptr_t preview = *thAt<0x7c, uintptr_t>(this);
+  if (preview != 0) {
+    reinterpret_cast<MapEditPreview *>(preview)->clearAllPreBlocksMesh();
+  }
+  return;
 }
 
 void MapEditManager::CmdDataCompress(MAP_EDIT_CMD_DATA*)

@@ -6,7 +6,8 @@
 
 static_assert(sizeof(physx::PxVehicleDriveDynData) == 0x60, "PxVehicleDriveDynData size");
 static_assert(offsetof(physx::PxVehicleDriveDynData, mAnalogInputs) == 0x0, "mAnalogInputs");
-static_assert(offsetof(physx::PxVehicleDriveDynData, mUnk0040) == 0x40, "mUnk0040");
+static_assert(offsetof(physx::PxVehicleDriveDynData, mUnk0044) == 0x40 + 4, "mUnk0044");
+static_assert(offsetof(physx::PxVehicleDriveDynData, mUnk0054) == 0x54, "mUnk0054");
 
 namespace
 {
@@ -19,8 +20,20 @@ inline unsigned int f32Bits(float v)
 }
 }
 
+// ---- PxVehicleDriveDynData @ 0x013a6658 ----
+// 原库先写 +0x40/+0x41/+0x42 三个输入标志与 +0x44/+0x48/=1, +0x4c/+0x50/+0x54/=0,
+// 最后 memset(this, 0, 0x40) 清 16 个模拟输入槽.
 physx::PxVehicleDriveDynData::PxVehicleDriveDynData()
 {
+  mGearSwitchFlag = 0;
+  mTargetGearFlag = 0;
+  mGearFlag = 0;
+  mUnk0044 = 1;
+  mUnk0048 = 1;
+  mUnk004c = 0;
+  mUnk0050 = 0;
+  mUnk0054 = 0;
+  memset(mAnalogInputs, 0, sizeof(mAnalogInputs));
 }
 
 // 原库读 [this + index*4], 不解引用、不检查 index 上界.
@@ -44,6 +57,17 @@ void physx::PxVehicleDriveDynData::setAnalogInput(unsigned int index, float valu
   mAnalogInputs[index] = value;
 }
 
+// ---- setToRestState @ 0x013a669c ----
+// 原库: memset(this, 0, 0x40) 清模拟输入; 再写 +0x41/+0x42=0, +0x44/+0x48=1,
+// +0x4c/+0x50/+0x54=0. 与构造函数差一处: +0x40 不在本函数里写.
 void physx::PxVehicleDriveDynData::setToRestState()
 {
+  memset(mAnalogInputs, 0, sizeof(mAnalogInputs));
+  mTargetGearFlag = 0;
+  mGearFlag = 0;
+  mUnk0044 = 1;
+  mUnk0048 = 1;
+  mUnk0050 = 0;
+  mUnk0054 = 0;
+  mUnk004c = 0;
 }

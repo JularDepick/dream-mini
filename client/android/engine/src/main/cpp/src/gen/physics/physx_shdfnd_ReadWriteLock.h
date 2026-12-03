@@ -20,8 +20,10 @@ public:
   void lockWriter();  // 0x01632858
   void unlockReader();  // 0x01632880
   void unlockWriter();  // 0x0163288c
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
+  // ---- 字段 (非多态: 原库逻辑偏移即宿主偏移) ----
+  // 原库构造从分配器取 8 字节, 存入 +0x00: {+0x00 MutexImpl 4 字节槽, +0x04 读者计数}.
+  unsigned int mLockImplSlot;      // +0x00 指向 8 字节 LockImpl 的 4 字节槽
+  unsigned char _pad_0004[0xfc];   // +0x04..+0xff 生成侧余量
 };
 }
 

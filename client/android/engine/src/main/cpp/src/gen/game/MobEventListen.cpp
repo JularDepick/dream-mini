@@ -10,8 +10,12 @@ MobEventListen::MobEventListen(ClientActor*)
 {
 }
 
+// ---- ~MobEventListen @ 0x006a23b8 ----
 MobEventListen::~MobEventListen()
 {
+  /* 先摘掉自己注册的监听, 再转交基类析构 (vptr 区按口径跳过). */
+  Release();
+  ActorEventListen::~ActorEventListen();
 }
 
 void MobEventListen::OnEvent(char const*, ObserverEvent const*)

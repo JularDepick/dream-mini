@@ -15,8 +15,20 @@ class NpActor::Offsets
 {
 public:
   Offsets();
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x90];
+  // ---- 字段 (非多态类: 原库逻辑偏移即宿主偏移) ----
+  // 原库构造把 0x90 字节清零后写两段同形的 0x48 字节镜像块:
+  //   +0x14/+0x18/+0x34 = 0x0c;  +0x5c/+0x60/+0x7c = 0x30.
+  struct Mirror
+  {
+    unsigned char _pad_0000[0x14];
+    unsigned int f0014_u32;      // +0x14
+    unsigned int f0018_u32;      // +0x18
+    unsigned char _pad_001c[0x18];  // +0x1c..+0x33
+    unsigned int f0034_u32;      // +0x34
+    unsigned char _pad_0038[0x10];  // +0x38..+0x47
+  };
+  Mirror mMirror0;  // +0x00..+0x47
+  Mirror mMirror1;  // +0x48..+0x8f
 };
 
 }

@@ -96,8 +96,15 @@ void WorldStorageBox::syncItemUserdata(ClientPlayer*)
 {
 }
 
+// ---- dropItems @ 0071feec ----
 void WorldStorageBox::dropItems()
 {
+  char *slot = reinterpret_cast<char *>(thAt<0x50>(this));
+  char *last = reinterpret_cast<char *>(thAt<0x758>(this));
+  for (; slot != last; slot += 0x3c) {
+    WorldContainer::dropOneItem((uintptr_t)slot);
+  }
+  return;
 }
 
 undefined4 WorldStorageBox::calComparatorInputOverride()

@@ -2,6 +2,8 @@
 // class: ModelItemMesh
 #include "gen/game/ModelItemMesh.h"
 #include "gen/render/Ogre_ColourValue.h"
+#include "gen/render/Ogre_Entity.h"
+#include "gen/th_abi.h"
 
 ModelItemMesh::ModelItemMesh()
 {
@@ -60,8 +62,14 @@ void ModelItemMesh::setInstanceAmbient(Ogre::ColourValue)
 {
 }
 
-void ModelItemMesh::setInstanceData(Ogre::Vector4 const&)
+// ---- setInstanceData @ 00b0417c ----
+void ModelItemMesh::setInstanceData(Ogre::Vector4 const &arg1)
 {
+  uintptr_t ent = *thAt<0x140, uintptr_t>(this);
+  if (ent != 0) {
+    reinterpret_cast<Ogre::Entity *>(ent)->setInstanceData(arg1);
+  }
+  return;
 }
 
 void ModelItemMesh::updateTick()

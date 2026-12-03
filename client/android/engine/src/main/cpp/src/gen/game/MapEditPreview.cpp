@@ -57,8 +57,12 @@ void MapEditPreview::changeTwoPointConnectionPreview(MAP_EDIT_POS*, bool)
 {
 }
 
+// ---- clearAllPreBlocksMesh @ 007932dc ----
 void MapEditPreview::clearAllPreBlocksMesh()
 {
+  clearPreBlocksMesh();
+  clearCopyPreBlocksMesh();
+  return;
 }
 
 void MapEditPreview::clearCopyPreBlocksMesh()

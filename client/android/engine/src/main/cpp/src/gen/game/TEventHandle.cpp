@@ -10,8 +10,12 @@ TEventHandle::~TEventHandle()
 {
 }
 
+// ---- DoEvent @ 00e2634c ----
 void TEventHandle::DoEvent(unsigned short, unsigned char, unsigned long, char*, int)
 {
+  // 原库依次做两次派发: 先带参数指针派发, 参数指针为空或带参派发报告未处理时再以空指针派发.
+  // 判定依据是 DoEvent_ 的返回值 (原库返 int, 具名声明丢失成 void), 无法还原该分支, 跳过整个函数.
+  return;
 }
 
 void TEventHandle::DoEvent_(unsigned short, unsigned char, unsigned long, char*, int)

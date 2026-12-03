@@ -2,6 +2,8 @@
 // class: LightningMgr
 #include "gen/game/LightningMgr.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/_rebuild32.h"
+#include <new>
 
 LightningMgr::LightningMgr()
 {
@@ -11,8 +13,14 @@ LightningMgr::LightningMgr(World*)
 {
 }
 
+// ---- ~LightningMgr @ 0x00deb0d0 ----
 LightningMgr::~LightningMgr()
 {
+  /* +0x4 的雷电数据块非空时释放: 原库只走 operator delete, 未再调元素析构. */
+  uintptr_t data = rbGetPtrSlot(f0004_ptr);
+  if (data != 0) {
+    ::operator delete(reinterpret_cast<void *>(data));
+  }
 }
 
 void LightningMgr::addLightning(WCoord*, WCoord*)

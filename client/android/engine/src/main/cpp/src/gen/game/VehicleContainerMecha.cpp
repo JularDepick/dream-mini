@@ -2,6 +2,7 @@
 // class: VehicleContainerMecha
 #include "gen/game/VehicleContainerMecha.h"
 #include "gen/game/WCoord.h"
+#include "gen/th_abi.h"
 
 VehicleContainerMecha::VehicleContainerMecha()
 {
@@ -44,8 +45,16 @@ undefined4 VehicleContainerMecha::load(void const*)
   return (undefined4)0;
 }
 
-void VehicleContainerMecha::SetActionMode(int)
+// ---- SetActionMode @ 00d8c680 ----
+void VehicleContainerMecha::SetActionMode(int arg1)
 {
+  *thAt<0x68, int>(this) = arg1;
+  uintptr_t joint = getBindJoint();
+  if (joint != 0) {
+    // 绑定关节在 +0x2c 同步同一动作模式.
+    *reinterpret_cast<int *>(joint + 0x2c) = arg1;
+  }
+  return;
 }
 
 void VehicleContainerMecha::SetActionerPos(WCoord)

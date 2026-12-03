@@ -2,8 +2,11 @@
 // class: MapEditCmdFill
 #include "gen/game/MapEditCmdFill.h"
 
+// ---- MapEditCmdFill @ 0x00df5760 ----
 MapEditCmdFill::MapEditCmdFill()
 {
+  /* 原库仅走 MapEditCmdBase 构造链 (vptr 区按口径跳过), 自身不追加初始化;
+     这是填充区域指令的空构造体. */
 }
 
 // ---- ~MapEditCmdFill @ 00df55d8 ----

@@ -2,8 +2,14 @@
 // class: physx::Sq::CompoundTreePool
 #include "gen/physics/physx_Sq_CompoundTreePool.h"
 
+// ---- CompoundTreePool @ 0x01388590 ----
+// 原库: 四个 str, +0x00..+0x0c 全部清 0.
 physx::Sq::CompoundTreePool::CompoundTreePool()
 {
+  f0000_u32 = 0;
+  f0004_u32 = 0;
+  f0008_u32 = 0;
+  f000c_u32 = 0;
 }
 
 physx::Sq::CompoundTreePool::~CompoundTreePool()

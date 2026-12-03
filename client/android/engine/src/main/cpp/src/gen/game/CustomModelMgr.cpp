@@ -3,6 +3,8 @@
 #include "gen/game/CustomModelMgr.h"
 #include "gen/game/CustomActorModelData.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/ActorBody.h"
+#include "gen/th_abi.h"
 
 CustomModelMgr::CustomModelMgr()
 {
@@ -491,12 +493,25 @@ void CustomModelMgr::syncCustomModelDataPre(ClientPlayer*, int, ResourceDefineTy
 {
 }
 
+// ---- tick @ 0072e5cc ----
 void CustomModelMgr::tick()
 {
+  if ((*thAt<0x244, uint8_t>(this)) != 0) {
+    saveCustomModelItem();
+    (*thAt<0x244, uint8_t>(this)) = 0;
+  }
+  return;
 }
 
-void CustomModelMgr::update(float)
+// ---- update @ 0072e5b8 ----
+void CustomModelMgr::update(float arg1)
 {
+  // +0x1cc 处持有身体对象, 有实例才推进它的动画.
+  uintptr_t body = *thAt<0x1cc, uintptr_t>(this);
+  if (body != 0) {
+    reinterpret_cast<ActorBody *>(body)->update(arg1);
+  }
+  return;
 }
 
 void CustomModelMgr::updateSyncModelData(_cg_ns_Ogre_Entity*, _cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_std_vector_CustomAvatarModelData_std_allocator_CustomAvatarModelData_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_std_vector_CustomAvatarModelData_std_allocator_CustomAvatarModelData, bool)

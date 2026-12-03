@@ -3,6 +3,9 @@
 #include "gen/game/MechaSection.h"
 #include "gen/game/Block.h"
 #include "gen/game/BlockLight.h"
+#include "gen/game/_rebuild32.h"
+#include "gen/th_abi.h"
+#include <new>
 
 MechaSection::MechaSection()
 {
@@ -12,8 +15,19 @@ MechaSection::MechaSection(WCoord const&, WCoord const&)
 {
 }
 
+// ---- ~MechaSection @ 0x00d075e8 ----
 MechaSection::~MechaSection()
 {
+  /* +0x24 的持有对象非空时走其虚槽 +0x4 释放并清槽; 随后把 +0x8 的缓冲直接交回 operator delete. */
+  uintptr_t holder = rbGetPtrSlot(*thAt<0x24, uint32_t>(this));
+  if (holder != 0) {
+    (*(void (**)(uintptr_t))(*(uintptr_t *)holder + 4))(holder);
+    *thAt<0x24, uint32_t>(this) = 0;
+  }
+  uintptr_t buffer = rbGetPtrSlot(*thAt<8, uint32_t>(this));
+  if (buffer != 0) {
+    ::operator delete(reinterpret_cast<void *>(buffer));
+  }
 }
 
 int MechaSection::getWorld()

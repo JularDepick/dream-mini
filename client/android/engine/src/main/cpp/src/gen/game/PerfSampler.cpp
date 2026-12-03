@@ -55,12 +55,24 @@ int PerfSampler::context()
   return (int)0;
 }
 
+// ---- endFrame @ 00eaea84 ----
 void PerfSampler::endFrame()
 {
+  // 原库把上下文里 0x83c 处的帧结束标志字节清零; 重建侧 PerfContext_t 仍是
+  // opaque 布局, 该成员名未复原, 按原字节偏移写.
+  int ctx = context();
+  if (ctx != 0)
+  {
+    *((unsigned char *)((intptr_t)ctx + 0x83c)) = 0;
+  }
+  return;
 }
 
+// ---- flush @ 00eaec44 ----
 void PerfSampler::flush()
 {
+  flushContext((PerfContext_t *)context());
+  return;
 }
 
 void PerfSampler::flushContext(PerfContext_t*)

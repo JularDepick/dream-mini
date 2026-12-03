@@ -100,8 +100,16 @@ undefined1 PCControl::GetXInputKey(int)
   return (undefined1)0;
 }
 
+// ---- addBeforeDir @ 0x00a3d68c ----
 void PCControl::addBeforeDir()
 {
+  /* +0xdc 的最低位是"已有前置方向"标志; 立起时把 +0xc8 相机对象的 +0x628 置 1.0f,
+     +0x62c 清零 (两槽都是 32 位浮点/整数共用的位模式槽). */
+  if ((f00dc_u32 & 1u) != 0) {
+    uintptr_t cam = rbGetPtrSlot(f00c8_ptr);
+    *reinterpret_cast<uint32_t *>((char *)cam + 0x628) = 0x3f800000u;
+    *reinterpret_cast<uint32_t *>((char *)cam + 0x62c) = 0;
+  }
 }
 
 bool PCControl::canOnclick()

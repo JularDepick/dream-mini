@@ -481,8 +481,20 @@ void Ogre::Model::showSkin(Ogre::FixedString const& name, bool visible)
   }
 }
 
-void Ogre::Model::showSkins(bool)
+// ---- showSkins @ 0x00ed6810 ----
+// 原库: 遍历 +0x120 起的皮肤对象表, 把每个对象的 +0x04 可见字节置成入参.
+void Ogre::Model::showSkins(bool visible)
 {
+  const unsigned int* slots = thAt<0x120, unsigned int>(this);
+  const unsigned int count =
+      (*thAt<0x124, unsigned int>(this) - *thAt<0x120, unsigned int>(this)) >> 2;
+  for (unsigned int i = 0; i < count; i++) {
+    unsigned char* skin =
+        Ogre::RenderSlot::Ptr<unsigned char>(this, 0x120 + i * 4, slots[i]);
+    if (skin != 0) {
+      skin[4] = visible ? 1 : 0;
+    }
+  }
 }
 
 void Ogre::Model::stopAnim()

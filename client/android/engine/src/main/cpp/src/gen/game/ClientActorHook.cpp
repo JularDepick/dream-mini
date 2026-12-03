@@ -2,6 +2,7 @@
 // class: ClientActorHook
 #include "gen/game/ClientActorHook.h"
 #include "game/World.h"
+#include "gen/th_abi.h"
 
 // ---- ClientActorHook @ 00d5fdd8 ----
 ClientActorHook::ClientActorHook()
@@ -40,8 +41,13 @@ void ClientActorHook::enterWorld(World *world)
   return;
 }
 
-void ClientActorHook::leaveWorld(bool)
+// ---- leaveWorld @ 00d5f294 ----
+void ClientActorHook::leaveWorld(bool arg1)
 {
+  // 原库先把本对象从 +0x90 处的世界里摘掉 (removeSpecialUnit), 再走基类离场.
+  reinterpret_cast<World *>(*thAt<0x90, uintptr_t>(this))->removeSpecialUnit(reinterpret_cast<uintptr_t>(this));
+  ClientActor::leaveWorld(arg1);
+  return;
 }
 
 void ClientActorHook::tick()
@@ -74,8 +80,15 @@ void ClientActorHook::init(int, ClientActor*)
 {
 }
 
-void ClientActorHook::onImpactWithActor(ClientActor*)
+// ---- onImpactWithActor @ 00d600e4 ----
+void ClientActorHook::onImpactWithActor(ClientActor *arg1)
 {
+  // 原库只把 +0x240 的一次性标记置 1, 再对命中目标结算攻击.
+  if (*thAt<0x240, int>(this) == 0) {
+    *thAt<0x240, int>(this) = 1;
+  }
+  onAttackActor(arg1);
+  return;
 }
 
 void ClientActorHook::onImpactWithBlock(WCoord const*, int)

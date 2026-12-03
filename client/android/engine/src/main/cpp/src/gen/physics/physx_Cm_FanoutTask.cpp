@@ -3,7 +3,12 @@
  * addReference 需要 MutexImpl::lock 与 4 字节槽上的原子加, 本批留空 (理由见 REPORT). */
 #include "gen/physics/physx_Cm_FanoutTask.h"
 
+#include "gen/physics/physx_ptr_slot.h"
+#include "gen/physics/physx_shdfnd.h"
+#include "gen/physics/physx_shdfnd_MutexImpl.h"
+
 #include <stddef.h>
+#include <stdint.h>
 
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 
@@ -37,8 +42,15 @@ undefined4 physx::Cm::FanoutTask::getName() const
   return mName;
 }
 
+// ---- addReference @ 0x011c62d4 ----
+// 原库: 取 +0x60 的锁指针 -> MutexImpl::lock; 对 +0x14 原子加一; +0x5c 置 1; unlock.
 void physx::Cm::FanoutTask::addReference()
 {
+  physx::shdfnd::MutexImpl* mutex = static_cast<physx::shdfnd::MutexImpl*>(physx_rt::ptrSlotGet(mMutex));
+  mutex->lock();
+  physx::shdfnd::atomicIncrement(reinterpret_cast<int*>(&mReference));
+  mFlag = 1;
+  mutex->unlock();
 }
 
 void physx::Cm::FanoutTask::removeReference()

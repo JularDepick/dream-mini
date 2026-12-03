@@ -2,6 +2,7 @@
 // class: LivingAttrib
 #include "gen/game/LivingAttrib.h"
 #include "gen/th_abi.h"
+#include "stubs.h"
 
 LivingAttrib::LivingAttrib()
 {
@@ -147,8 +148,16 @@ int * LivingAttrib::addOxygen(float)
   return 0;
 }
 
-void LivingAttrib::addSpecialEffect(ActorBuff*, EffectInfo const&, BuffEffectDef const*)
+// ---- addSpecialEffect @ 00cc75c4 ----
+void LivingAttrib::addSpecialEffect(ActorBuff *arg1, EffectInfo const &arg2, BuffEffectDef const *arg3)
 {
+  // 原库以 EffectInfo 首字判断效果是否有效, 再按 (效果, 定义) 取类型并执行.
+  if ((arg3 != 0) && (0 < *reinterpret_cast<int const *>(&arg2))) {
+    addNormalEffect(arg1, arg2, arg3);
+    int uVar1 = getEffectType(arg2, arg3);
+    execSpecialEffect((BuffAttrType)uVar1);
+  }
+  return;
 }
 
 void LivingAttrib::addStatusEffects(ActorBuff*)
@@ -196,8 +205,16 @@ void LivingAttrib::clearRandomBadBuff()
 {
 }
 
+// ---- clearRandomBuff @ 00cc91ec ----
 void LivingAttrib::clearRandomBuff()
 {
+  // 增益个数与 getBuffNum 同一算式: (end - begin) >> 3 再乘 -0x55555555.
+  int buffNum = (int)((((int32_t)(*thAt<0x70, uint32_t>(this))) - ((int32_t)(*thAt<0x6c, uint32_t>(this))) >> 3) * (-0x55555555));
+  if (buffNum != 0) {
+    int index = GenRandomInt(buffNum);
+    removeBuffByIndex(index);
+  }
+  return;
 }
 
 void LivingAttrib::execBuff(ActorBuff*, int)
@@ -225,8 +242,12 @@ void LivingAttrib::getArmorPoint(ATTACK_TYPE)
 {
 }
 
-void LivingAttrib::getArmorPointLua(int)
+// ---- getArmorPointLua @ 00cc1d18 ----
+void LivingAttrib::getArmorPointLua(int arg1)
 {
+  // 原库把实参原样转交 getArmorPoint(ATTACK_TYPE), 反编译体省略了透传实参.
+  getArmorPoint((ATTACK_TYPE)arg1);
+  return;
 }
 
 void LivingAttrib::getAromrPointWithStatus(ATTACK_TYPE, float)
@@ -273,8 +294,12 @@ int LivingAttrib::getBuffNumById(int)
   return (int)0;
 }
 
+// ---- getDigProbEnchant @ 00cc1630 ----
 void LivingAttrib::getDigProbEnchant()
 {
+  // 原库取附魔槽 5 的 0x11 项数值后转 int (返回值被丢弃).
+  getEquipEnchantValue((EQUIP_SLOT_TYPE)5, (ENCHANT_TYPE)0x11, (ATTACK_TYPE)-1, (ATTACK_TARGET_TYPE)-1, 0);
+  return;
 }
 
 int LivingAttrib::getEffectType(EffectInfo const&, BuffEffectDef const*)
@@ -286,12 +311,19 @@ void LivingAttrib::getEnchantArmorPoint(ATTACK_TYPE)
 {
 }
 
+// ---- getEnchantAttackPercent @ 00cc1668 ----
 void LivingAttrib::getEnchantAttackPercent(ATTACK_TYPE)
 {
+  // 原库按 "任意攻击类型/任意目标" 查询附魔槽 5 的 0xe 项, 不使用本函数实参.
+  getEquipEnchantValue((EQUIP_SLOT_TYPE)5, (ENCHANT_TYPE)0xe, (ATTACK_TYPE)-1, (ATTACK_TARGET_TYPE)-1, 0);
+  return;
 }
 
-void LivingAttrib::getEnchantAttackPoint(ATTACK_TYPE, ATTACK_TARGET_TYPE)
+// ---- getEnchantAttackPoint @ 00cc1650 ----
+void LivingAttrib::getEnchantAttackPoint(ATTACK_TYPE arg1, ATTACK_TARGET_TYPE arg2)
 {
+  getEquipEnchantValue((EQUIP_SLOT_TYPE)5, (ENCHANT_TYPE)1, arg1, arg2, 0);
+  return;
 }
 
 int LivingAttrib::getEquipEnchant(EQUIP_SLOT_TYPE, ENCHANT_TYPE, ATTACK_TYPE, ATTACK_TARGET_TYPE)
@@ -303,8 +335,13 @@ void LivingAttrib::getEquipEnchantValue(EQUIP_SLOT_TYPE, ENCHANT_TYPE, ATTACK_TY
 {
 }
 
-void LivingAttrib::getFireAspect(int&)
+// ---- getFireAspect @ 00cc1d84 ----
+void LivingAttrib::getFireAspect(int &arg1)
 {
+  float out = 0.0f;
+  getEquipEnchantValue((EQUIP_SLOT_TYPE)5, (ENCHANT_TYPE)5, (ATTACK_TYPE)-1, (ATTACK_TARGET_TYPE)-1, &out);
+  arg1 = (int)out;
+  return;
 }
 
 void LivingAttrib::getHurtPointWithStatus(ATTACK_TYPE, float, ClientActor*)
@@ -397,8 +434,15 @@ void LivingAttrib::removeOneEffect(ActorBuff*, EffectInfo const&)
 {
 }
 
-void LivingAttrib::removeSpecialEffect(ActorBuff*, EffectInfo const&, BuffEffectDef const*)
+// ---- removeSpecialEffect @ 00cc6074 ----
+void LivingAttrib::removeSpecialEffect(ActorBuff *arg1, EffectInfo const &arg2, BuffEffectDef const *arg3)
 {
+  if (0 < *reinterpret_cast<int const *>(&arg2)) {
+    removeNormalEffect(arg1, arg2, arg3);
+    int uVar1 = getEffectType(arg2, arg3);
+    execSpecialEffect((BuffAttrType)uVar1);
+  }
+  return;
 }
 
 void LivingAttrib::removeStatusEffects(ActorBuff*)

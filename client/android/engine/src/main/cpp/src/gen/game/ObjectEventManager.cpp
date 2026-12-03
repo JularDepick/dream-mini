@@ -6,8 +6,11 @@ ObjectEventManager::ObjectEventManager()
 {
 }
 
+// ---- ~ObjectEventManager @ 0x00d90150 ----
 ObjectEventManager::~ObjectEventManager()
 {
+  /* 释放登记的对象监听 (vptr 区按口径跳过). */
+  Release();
 }
 
 void ObjectEventManager::Init()

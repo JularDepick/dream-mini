@@ -39,8 +39,15 @@ bool PermitsManager::canPermit(int, int, int)
   return (bool)0;
 }
 
-void PermitsManager::canUseItem(int, int)
+// ---- canUseItem @ 00a6f1f4 ----
+void PermitsManager::canUseItem(int arg1, int arg2)
 {
+  // 宿主(房主)不受限; 否则按 9 号权限项走 canPermit.
+  if (!isHost(arg1))
+  {
+    canPermit(arg1, arg2, 9);
+  }
+  return;
 }
 
 int PermitsManager::changeToRealHost(int)
@@ -261,12 +268,38 @@ void PermitsManager::setAllMuteMode(bool)
 {
 }
 
-void PermitsManager::setBanAttackMode(bool)
+// ---- setBanAttackMode @ 00a6e768 ----
+void PermitsManager::setBanAttackMode(bool arg1)
 {
+  if (f0001_u8 == 0)
+  {
+    if (!arg1)
+    {
+      f0004_u32 = f0004_u32 & 0xfffffffb;
+    }
+    else
+    {
+      f0004_u32 = f0004_u32 | 4;
+    }
+  }
+  return;
 }
 
-void PermitsManager::setBanDangerMode(bool)
+// ---- setBanDangerMode @ 00a6e744 ----
+void PermitsManager::setBanDangerMode(bool arg1)
 {
+  if (f0001_u8 == 0)
+  {
+    if (!arg1)
+    {
+      f0004_u32 = f0004_u32 & 0xfffffffd;
+    }
+    else
+    {
+      f0004_u32 = f0004_u32 | 2;
+    }
+  }
+  return;
 }
 
 void PermitsManager::setCSPlayerPermit(int, unsigned int)
@@ -278,12 +311,32 @@ uint PermitsManager::setCSPlayerPermits(int, int, bool)
   return (uint)0;
 }
 
-void PermitsManager::setGuestMode(bool)
+// ---- setGuestMode @ 00a6e720 ----
+void PermitsManager::setGuestMode(bool arg1)
 {
+  if (f0001_u8 == 0)
+  {
+    if (!arg1)
+    {
+      f0004_u32 = f0004_u32 & 0xfffffffe;
+    }
+    else
+    {
+      f0004_u32 = f0004_u32 | 1;
+    }
+  }
+  return;
 }
 
-void PermitsManager::setMapCSOwid(long long, int)
+// ---- setMapCSOwid @ 00a70180 ----
+void PermitsManager::setMapCSOwid(long long arg1, int arg2)
 {
+  // 原生 64 位 CSOwid 拆成 +0xa0 低字 / +0xa4 高字, 第二个实参落 +0xa8.
+  f00a0_u32 = (unsigned int)((unsigned long long)arg1);
+  f00a4_u32 = (unsigned int)(((unsigned long long)arg1) >> 32);
+  f00a8_u32 = (unsigned int)arg2;
+  loadCSPermitData(0);
+  return;
 }
 
 void PermitsManager::setPlayerGamePermits(int, int, int, bool)
@@ -302,12 +355,29 @@ void PermitsManager::setPlayerPermits(int, int)
 {
 }
 
-void PermitsManager::setRandSpawnMode(bool)
+// ---- setRandSpawnMode @ 00a6e78c ----
+void PermitsManager::setRandSpawnMode(bool arg1)
 {
+  if (f0001_u8 == 0)
+  {
+    if (!arg1)
+    {
+      f0004_u32 = f0004_u32 & 0xfffffff7;
+    }
+    else
+    {
+      f0004_u32 = f0004_u32 | 8;
+    }
+  }
+  return;
 }
 
-void PermitsManager::setSpamPreventionMinutes(int)
+// ---- setSpamPreventionMinutes @ 00a70fbc ----
+void PermitsManager::setSpamPreventionMinutes(int arg1)
 {
+  f0008_u32 = (unsigned int)arg1;
+  sendPermitMsg(0);
+  return;
 }
 
 void PermitsManager::setUinSpeakingWhitelist(unsigned int, bool)

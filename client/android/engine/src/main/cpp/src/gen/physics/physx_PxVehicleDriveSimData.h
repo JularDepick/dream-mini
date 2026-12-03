@@ -20,8 +20,15 @@ public:
   void setClutchData(physx::PxVehicleClutchData const&);  // 0x013a6634
   void setEngineData(physx::PxVehicleEngineData const&);  // 0x013a65ac
   void setGearsData(physx::PxVehicleGearsData const&);  // 0x013a6620
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x120];
+  // ---- 字段 (非多态; 四段 POD 顺排, 偏移取自 set*Data 的写入区) ----
+  //   mEngine  +0x00..+0x6f   setEngineData 的 memcpy 与逐字写入区
+  //   mGears   +0x70..+0xff   setGearsData memcpy 0x90
+  //   mClutch  +0x100..+0x10f setClutchData 4 个字
+  //   mAutoBox +0x110..+0x20f setAutoBoxData memcpy 0x100
+  unsigned char mEngine[0x70];
+  unsigned char mGears[0x90];
+  unsigned char mClutch[0x10];
+  unsigned char mAutoBox[0x100];
 };
 }
 

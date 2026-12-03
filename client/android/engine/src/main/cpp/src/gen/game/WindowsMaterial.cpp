@@ -61,8 +61,11 @@ undefined4 WindowsMaterial::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-void WindowsMaterial::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)
+// ---- dropBlockAsItem @ 006f5190 ----
+  void WindowsMaterial::dropBlockAsItem(World* world, WCoord const& pos, int a, BLOCK_MINE_TYPE type, float f)
 {
+  BlockMaterial::dropBlockAsItem(world, pos, a, type, f);
+  return;
 }
 
 // ---- getDrawType @ 006f3fb4

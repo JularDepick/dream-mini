@@ -133,8 +133,12 @@ void Ogre::OGLState::setZWrite(bool)
 {
 }
 
+// ---- updateRevertCache @ 0x00f8666c ----
+// 原库: setColorMask(+0x54 的低字节), setZWrite(+0x18 字节).
 void Ogre::OGLState::updateRevertCache()
 {
+  setColorMask((unsigned char)(f0054_u32 & 0xffu));
+  setZWrite(f0018_u8 != 0);
 }
 
 static_assert(sizeof(Ogre::Ogre_OGLState_layout32) == 108, "sizeof mismatch for Ogre::OGLState");

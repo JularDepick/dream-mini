@@ -6,6 +6,8 @@
 #include "gen/physics/physx_PxSerializationContext.h"
 #include "gen/th_abi.h"
 
+#include <stdint.h>
+
 physx::Ext::SphericalJoint::SphericalJoint()
 {
 }
@@ -145,8 +147,13 @@ void physx::Ext::SphericalJoint::getSwingZAngle()
 {
 }
 
-void physx::Ext::SphericalJoint::setSphericalJointFlags(_cg_tmpl_physx_PxFlags_physx_PxSphericalJointFlag_Enum_unsigned_short)
+// ---- setSphericalJointFlags @ 0x0143624c ----
+// 原库: ldr r1,[r0,#0x50] 取 JointData 指针槽; strh r2,[r1,#0x70] —— 写 +0x70 的 u16 标志.
+// 入参占位类只有 2 字节有效, 与 setFlags 侧同口径按 u16 取值.
+void physx::Ext::SphericalJoint::setSphericalJointFlags(_cg_tmpl_physx_PxFlags_physx_PxSphericalJointFlag_Enum_unsigned_short flags)
 {
+  unsigned char* data = static_cast<unsigned char*>(physx_rt::ptrSlotGet(mData));
+  *reinterpret_cast<uint16_t*>(data + 0x70) = *reinterpret_cast<uint16_t const*>(&flags);
 }
 
 void physx::Ext::SphericalJoint::setSphericalJointFlag(physx::PxSphericalJointFlag::Enum, bool)

@@ -21,8 +21,13 @@ public:
   void removeCompound(unsigned int);  // 0x013888d4
   undefined4 resize(unsigned int);  // 0x01388668
   void shiftOrigin(physx::PxVec3 const&);  // 0x01388804
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x20];
+  // ---- 字段 (非多态: 逻辑偏移即宿主偏移) ----
+  // 原库: 四个 str, +0x00..+0x0c 全部清 0.
+  unsigned int f0000_u32;  // +0x00
+  unsigned int f0004_u32;  // +0x04
+  unsigned int f0008_u32;  // +0x08
+  unsigned int f000c_u32;  // +0x0c
+  unsigned char _pad_0010[0x10];  // +0x10..+0x1f
 };
 }
 

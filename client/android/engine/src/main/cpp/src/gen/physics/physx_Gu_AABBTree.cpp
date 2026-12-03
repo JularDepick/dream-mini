@@ -2,8 +2,13 @@
 // class: physx::Gu::AABBTree
 #include "gen/physics/physx_Gu_AABBTree.h"
 
+// ---- AABBTree @ 0x01543240 ----
+// 原库: str r2,[r0] / str r2,[r0,#4] / str r2,[r0,#8], r2 = 0.
 physx::Gu::AABBTree::AABBTree()
 {
+  f0000_u32 = 0;
+  f0004_u32 = 0;
+  f0008_u32 = 0;
 }
 
 // 原库: 调用本类 release().

@@ -6,8 +6,11 @@ ShapeShiftHorseLocomotion::ShapeShiftHorseLocomotion()
 {
 }
 
+// ---- ~ShapeShiftHorseLocomotion @ 0x00d15090 ----
 ShapeShiftHorseLocomotion::~ShapeShiftHorseLocomotion()
 {
+  /* 无自有资源, 直接转交基类析构 (vptr 区按口径跳过). */
+  LivingLocoMotion::~LivingLocoMotion();
 }
 
 void ShapeShiftHorseLocomotion::tick()

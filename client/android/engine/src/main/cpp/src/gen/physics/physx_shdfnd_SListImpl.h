@@ -20,8 +20,11 @@ public:
   undefined4 getSize();  // 0x016329c4
   void pop();  // 0x01632920
   void push(physx::shdfnd::SListEntry*);  // 0x016328d0
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
+  // ---- 字段 (非多态: 逻辑偏移即宿主偏移) ----
+  // 构造 @ 0x016328bc 两个 str: +0x00/+0x04 清 0.
+  unsigned int f0000_u32;          // +0x00
+  unsigned int f0004_u32;          // +0x04
+  unsigned char _pad_0008[0xf8];   // +0x08..+0xff
 };
 }
 

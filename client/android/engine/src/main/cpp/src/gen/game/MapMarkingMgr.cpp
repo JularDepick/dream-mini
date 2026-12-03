@@ -44,8 +44,15 @@ void MapMarkingMgr::setShapeColor(int, int, int, int)
 {
 }
 
-void MapMarkingMgr::showShape(int, bool)
+// ---- showShape @ 00a6e358 ----
+void MapMarkingMgr::showShape(int arg1, bool arg2)
 {
+  // 原库按编号取标记, 命中才改它 +4 处的显示位.
+  uintptr_t mark = findMark(arg1);
+  if (mark != 0) {
+    *reinterpret_cast<unsigned char *>(mark + 4) = (unsigned char)arg2;
+  }
+  return;
 }
 
 void MapMarkingMgr::updateCircle(int, double, double, double)

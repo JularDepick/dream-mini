@@ -2,6 +2,8 @@
 // class: VehicleAssembleLocoMotion
 #include "gen/game/VehicleAssembleLocoMotion.h"
 #include "gen/render/Ogre_Quaternion.h"
+#include "gen/physics/physx_PxVehicleDriveDynData.h"
+#include "gen/th_abi.h"
 
 VehicleAssembleLocoMotion::VehicleAssembleLocoMotion()
 {
@@ -86,8 +88,15 @@ void VehicleAssembleLocoMotion::forceGearChange(unsigned int arg1)
   return;
 }
 
+// ---- getAccelAnalog @ 00d7efd8 ----
 void VehicleAssembleLocoMotion::getAccelAnalog()
 {
+  uintptr_t vehicle = *thAt<0x1a4, uintptr_t>(this);
+  if (vehicle == 0) {
+    return;
+  }
+  reinterpret_cast<physx::PxVehicleDriveDynData *>(vehicle + 0xa0)->getAnalogInput(0);
+  return;
 }
 
 int VehicleAssembleLocoMotion::getActualSpeed()
@@ -95,8 +104,15 @@ int VehicleAssembleLocoMotion::getActualSpeed()
   return (int)0;
 }
 
+// ---- getBrakeAnalog @ 00d7eff4 ----
 void VehicleAssembleLocoMotion::getBrakeAnalog()
 {
+  uintptr_t vehicle = *thAt<0x1a4, uintptr_t>(this);
+  if (vehicle == 0) {
+    return;
+  }
+  reinterpret_cast<physx::PxVehicleDriveDynData *>(vehicle + 0xa0)->getAnalogInput(1);
+  return;
 }
 
 // ---- getCurrentGear @ 00d7efc4
@@ -149,12 +165,26 @@ uint VehicleAssembleLocoMotion::getSpeed()
   return (uint)0;
 }
 
+// ---- getSteerLeftAnalog @ 00d7f010 ----
 void VehicleAssembleLocoMotion::getSteerLeftAnalog()
 {
+  uintptr_t vehicle = *thAt<0x1a4, uintptr_t>(this);
+  if (vehicle == 0) {
+    return;
+  }
+  reinterpret_cast<physx::PxVehicleDriveDynData *>(vehicle + 0xa0)->getAnalogInput(3);
+  return;
 }
 
+// ---- getSteerRightAnalog @ 00d7f02c ----
 void VehicleAssembleLocoMotion::getSteerRightAnalog()
 {
+  uintptr_t vehicle = *thAt<0x1a4, uintptr_t>(this);
+  if (vehicle == 0) {
+    return;
+  }
+  reinterpret_cast<physx::PxVehicleDriveDynData *>(vehicle + 0xa0)->getAnalogInput(4);
+  return;
 }
 
 void VehicleAssembleLocoMotion::reset()
@@ -169,28 +199,62 @@ void VehicleAssembleLocoMotion::rotate(float, float, float)
 {
 }
 
-void VehicleAssembleLocoMotion::setAccelAnalog(float)
+// ---- setAccelAnalog @ 00d7ef50 ----
+  void VehicleAssembleLocoMotion::setAccelAnalog(float value)
 {
+  uintptr_t vehicle = *thAt<0x1a4, uintptr_t>(this);
+  if (vehicle != 0) {
+    reinterpret_cast<physx::PxVehicleDriveDynData *>(vehicle + 0xa0)->setAnalogInput(0, value);
+  }
+  return;
 }
 
-void VehicleAssembleLocoMotion::setBrakeAnalog(float)
+// ---- setBrakeAnalog @ 00d7ef68 ----
+  void VehicleAssembleLocoMotion::setBrakeAnalog(float value)
 {
+  uintptr_t vehicle = *thAt<0x1a4, uintptr_t>(this);
+  if (vehicle != 0) {
+    reinterpret_cast<physx::PxVehicleDriveDynData *>(vehicle + 0xa0)->setAnalogInput(1, value);
+  }
+  return;
 }
 
 void VehicleAssembleLocoMotion::setFocus()
 {
 }
 
-void VehicleAssembleLocoMotion::setSteerLeftAnalog(float)
+// ---- setSteerLeftAnalog @ 00d7ef80 ----
+  void VehicleAssembleLocoMotion::setSteerLeftAnalog(float value)
 {
+  uintptr_t vehicle = *thAt<0x1a4, uintptr_t>(this);
+  if (vehicle != 0) {
+    reinterpret_cast<physx::PxVehicleDriveDynData *>(vehicle + 0xa0)->setAnalogInput(3, value);
+  }
+  return;
 }
 
-void VehicleAssembleLocoMotion::setSteerRightAnalog(float)
+// ---- setSteerRightAnalog @ 00d7ef98 ----
+  void VehicleAssembleLocoMotion::setSteerRightAnalog(float value)
 {
+  uintptr_t vehicle = *thAt<0x1a4, uintptr_t>(this);
+  if (vehicle != 0) {
+    reinterpret_cast<physx::PxVehicleDriveDynData *>(vehicle + 0xa0)->setAnalogInput(4, value);
+  }
+  return;
 }
 
+// ---- stop @ 00d7ef1c ----
 void VehicleAssembleLocoMotion::stop()
 {
+  uintptr_t vehicle = *thAt<0x1a4, uintptr_t>(this);
+  if (vehicle != 0) {
+    physx::PxVehicleDriveDynData *dyn =
+        reinterpret_cast<physx::PxVehicleDriveDynData *>(vehicle + 0xa0);
+    dyn->setAnalogInput(0, 0.0f);
+    dyn->setAnalogInput(1, 0.0f);
+    dyn->setAnalogInput(2, 0.0f);
+  }
+  return;
 }
 
 void VehicleAssembleLocoMotion::unsetFocus()

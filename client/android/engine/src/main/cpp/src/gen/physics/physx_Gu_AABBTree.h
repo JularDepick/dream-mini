@@ -19,8 +19,12 @@ public:
   undefined4 buildFromMesh(physx::Gu::SourceMesh&, unsigned int);  // 0x015432ec
   void release();  // 0x01543254
   uint walk(void *, void*);  // 0x0154389c
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
+  // ---- 字段 (非多态: 逻辑偏移即宿主偏移) ----
+  // 构造 @ 0x01543240 把 +0x00/+0x04/+0x08 三个字清 0; 其余偏移本表未触及.
+  unsigned int f0000_u32;        // +0x00
+  unsigned int f0004_u32;        // +0x04
+  unsigned int f0008_u32;        // +0x08
+  unsigned char _pad_000c[0xf4];  // +0x0c..+0xff
 };
 }
 

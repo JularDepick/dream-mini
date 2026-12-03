@@ -28,8 +28,11 @@ int BlockSensorValue::getGeomName()
   return (int)0;
 }
 
-void BlockSensorValue::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
+// ---- createBlockMesh @ 006e2058 ----
+  void BlockSensorValue::createBlockMesh(BaseSection* section, WCoord const& pos, SectionMesh* mesh)
 {
+  ModelBlockMaterial::createBlockMesh(section, pos, mesh);
+  return;
 }
 
 undefined4 BlockSensorValue::createBlockProtoMesh(int)

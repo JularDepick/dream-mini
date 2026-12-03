@@ -37,8 +37,17 @@ void ClientActorImpulse::update(float)
 {
 }
 
-void ClientActorImpulse::onCollideWithPlayer(ClientPlayer*)
+// ---- onCollideWithPlayer @ 00d61cd0 ----
+void ClientActorImpulse::onCollideWithPlayer(ClientPlayer *arg1)
 {
+  // ClientPlayer 在 types.h 里只有前置声明, 其 +0xe0/+0xe4 两个整数按原库偏移读取.
+  if ((arg1 != 0) &&
+     ((*(int *)((char *)arg1 + 0xe0) != *thAt<0x1f8, int>(this) ||
+       (*(int *)((char *)arg1 + 0xe4) != *thAt<0x1fc, int>(this))) ||
+      (1 < *thAt<0x244, int>(this)))) {
+    onAttackActor((ClientActor *)arg1);
+  }
+  return;
 }
 
 // ---- onCull @ 00d61384

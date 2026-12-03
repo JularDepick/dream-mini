@@ -21,8 +21,16 @@ public:
   int removeObject(unsigned int);  // 0x0139908c
   undefined4 resize(unsigned int);  // 0x01398bb4
   void shiftOrigin(physx::PxVec3 const&);  // 0x01399138
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x20];
+  // ---- 字段 (非多态: 逻辑偏移即宿主偏移) ----
+  // 原库写入次序: +0x00=0, +0x18=0xffffffff, +0x04..+0x14=0.
+  unsigned int f0000_u32;  // +0x00
+  unsigned int f0004_u32;  // +0x04
+  unsigned int f0008_u32;  // +0x08
+  unsigned int f000c_u32;  // +0x0c
+  unsigned int f0010_u32;  // +0x10
+  unsigned int f0014_u32;  // +0x14
+  unsigned int f0018_u32;  // +0x18
+  unsigned char _pad_001c[0x4];  // +0x1c..+0x1f
 };
 }
 

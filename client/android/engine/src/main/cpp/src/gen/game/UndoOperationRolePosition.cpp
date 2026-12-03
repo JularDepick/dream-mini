@@ -15,12 +15,18 @@ UndoOperationRolePosition::~UndoOperationRolePosition()
 {
 }
 
+// ---- undo @ 00fce06c ----
 void UndoOperationRolePosition::undo()
 {
+  undoredo(false);
+  return;
 }
 
+// ---- redo @ 00fce078 ----
 void UndoOperationRolePosition::redo()
 {
+  undoredo(true);
+  return;
 }
 
 void UndoOperationRolePosition::saveChangeStatus(int, WCoord, float)

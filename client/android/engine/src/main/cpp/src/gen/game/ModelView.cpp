@@ -2,6 +2,10 @@
 // class: ModelView
 #include "gen/game/ModelView.h"
 #include "gen/game/_rebuild32.h"
+#include "gen/game/CoordInteract.h"
+#include "gen/render/Ogre_Model.h"
+#include "gen/render/Ogre_Vector3.h"
+#include "gen/th_abi.h"
 
 ModelView::ModelView()
 {
@@ -29,8 +33,17 @@ void ModelView::UpdateSelf(float)
 {
 }
 
+// ---- Draw @ 00f2af64 ----
 void ModelView::Draw()
 {
+  if (((int32_t)(*thAt<0x34, uint32_t>(this)) > 0) && ((int32_t)(*thAt<0x38, uint32_t>(this)) > 0)) {
+    if ((*thAt<0x2f4, uint8_t>(this)) == 0) {
+      NormalDraw();
+    } else {
+      FullDraw();
+    }
+  }
+  return;
 }
 
 void ModelView::onShowOrHide()
@@ -47,8 +60,13 @@ undefined4 ModelView::OnInputMessage(Ogre::InputEvent const&)
   return (undefined4)0;
 }
 
-void ModelView::CopyMembers(ModelView*)
+// ---- CopyMembers @ 00f2ad60 ----
+  void ModelView::CopyMembers(ModelView* src)
 {
+  if (src != 0) {
+    Frame::CopyMembers(src);
+  }
+  return;
 }
 
 void ModelView::FullDraw()
@@ -217,20 +235,39 @@ void ModelView::playActorAnim(int, int)
 {
 }
 
-void ModelView::playBackgroundAnim(int)
+// ---- playBackgroundAnim @ 00f2b5b0 ----
+  void ModelView::playBackgroundAnim(int anim)
 {
+  uintptr_t model = *thAt<0x178, uintptr_t>(this);
+  if (model == 0) {
+    (*thAt<0x188, uint32_t>(this)) = (uint32_t)anim;
+  } else {
+    reinterpret_cast<Ogre::Model *>(model)->playAnim(anim, 1.0f, 1.0f, -1);
+  }
+  return;
 }
 
 void ModelView::playEffect(char const*, int)
 {
 }
 
+// ---- resetCoord @ 00f2b564 ----
 void ModelView::resetCoord()
 {
+  setPosition(0.0f, 0.0f, 0.0f);
+  setRotation(0.0f, 0.0f, 0.0f, 1.0f);
+  setScale(1.0f, 1.0f, 1.0f);
+  return;
 }
 
+// ---- resetScale @ 00f2b530 ----
 void ModelView::resetScale()
 {
+  uintptr_t coord = *thAt<0x2e8, uintptr_t>(this);
+  if (coord != 0) {
+    reinterpret_cast<CoordInteract *>(coord)->resetScale();
+  }
+  return;
 }
 
 // ---- setActorCollide @ 00f2b630
@@ -294,12 +331,24 @@ void ModelView::setCameraWidthFov(float)
 {
 }
 
-void ModelView::setCoordScale(float, float, float)
+// ---- setCoordScale @ 00f2b544 ----
+  void ModelView::setCoordScale(float a, float b, float c)
 {
+  uintptr_t coord = *thAt<0x2e8, uintptr_t>(this);
+  if (coord != 0) {
+    reinterpret_cast<CoordInteract *>(coord)->setCoordScale(Ogre::Vector3(a, b, c));
+  }
+  return;
 }
 
-void ModelView::setCoordType(int)
+// ---- setCoordType @ 00f2b148 ----
+  void ModelView::setCoordType(int type)
 {
+  uintptr_t coord = *thAt<0x2e8, uintptr_t>(this);
+  if (coord != 0) {
+    reinterpret_cast<CoordInteract *>(coord)->setCurrType((COORD_TYPE)type);
+  }
+  return;
 }
 
 void ModelView::setCustomActorPosition(float, float, float, int)
@@ -317,8 +366,14 @@ void ModelView::setModelAngle(bool, float, float, float, int)
 {
 }
 
-void ModelView::setPosition(float, float, float)
+// ---- setPosition @ 00f2b488 ----
+  void ModelView::setPosition(float a, float b, float c)
 {
+  uintptr_t coord = *thAt<0x2e8, uintptr_t>(this);
+  if (coord != 0) {
+    reinterpret_cast<CoordInteract *>(coord)->setPosition(Ogre::Vector3(a, b, c));
+  }
+  return;
 }
 
 void ModelView::setRootNode(Ogre::MovableObject*, int)
@@ -353,24 +408,42 @@ void ModelView::setRotationEuler(float, float, float)
 {
 }
 
-void ModelView::setScale(float, float, float)
+// ---- setScale @ 00f2b510 ----
+  void ModelView::setScale(float a, float b, float c)
 {
+  uintptr_t coord = *thAt<0x2e8, uintptr_t>(this);
+  if (coord != 0) {
+    reinterpret_cast<CoordInteract *>(coord)->setScale(Ogre::Vector3(a, b, c));
+  }
+  return;
 }
 
 void ModelView::stopActorAnim(int, int)
 {
 }
 
+// ---- stopBackgroundAnim @ 00f2b5dc ----
 void ModelView::stopBackgroundAnim(int)
 {
+  uintptr_t model = *thAt<0x178, uintptr_t>(this);
+  if (model != 0) {
+    reinterpret_cast<Ogre::Model *>(model)->stopAnim();
+  }
+  return;
 }
 
 void ModelView::stopEffect(char const*, int)
 {
 }
 
+// ---- unbindCoordInteract @ 00f2b134 ----
 void ModelView::unbindCoordInteract()
 {
+  uintptr_t coord = *thAt<0x2e8, uintptr_t>(this);
+  if (coord != 0) {
+    reinterpret_cast<CoordInteract *>(coord)->UnbindFromModel();
+  }
+  return;
 }
 
 static_assert(sizeof(ModelView_layout32) == 760, "sizeof mismatch for ModelView");

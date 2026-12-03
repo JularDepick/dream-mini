@@ -2,8 +2,11 @@
 // class: MiniCodeRule
 #include "gen/game/MiniCodeRule.h"
 
+// ---- MiniCodeRule @ 00fcd2cc ----
 MiniCodeRule::MiniCodeRule()
 {
+  reset();
+  return;
 }
 
 void MiniCodeRule::reset()

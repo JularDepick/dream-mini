@@ -3,6 +3,9 @@
 #include "gen/game/CustomModelPacking.h"
 #include "gen/game/CustomModelData.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/ActorBody.h"
+#include "gen/th_abi.h"
+#include "gen/game/CustomModelPackingSelectArea.h"
 
 CustomModelPacking::CustomModelPacking()
 {
@@ -147,24 +150,51 @@ void CustomModelPacking::setFCMByPackingCM(FullyCustomModel*, World*, WCoord, WC
 {
 }
 
-void CustomModelPacking::setOperateDistance(int)
+// ---- setOperateDistance @ 007477e4 ----
+void CustomModelPacking::setOperateDistance(int arg1)
 {
+  uintptr_t area = *thAt<8, uintptr_t>(this);
+  if (area != 0) {
+    // 原库把实参原样转交选区对象, 反编译体省略了透传实参.
+    reinterpret_cast<CustomModelPackingSelectArea *>(area)->setOperateDistance(arg1);
+  }
+  return;
 }
 
-void CustomModelPacking::setOperateMode(PACKING_CM_MODE)
+// ---- setOperateMode @ 007477f4 ----
+void CustomModelPacking::setOperateMode(PACKING_CM_MODE arg1)
 {
+  uintptr_t area = *thAt<8, uintptr_t>(this);
+  if (area != 0) {
+    reinterpret_cast<CustomModelPackingSelectArea *>(area)->setOperateMode(arg1);
+  }
+  return;
 }
 
+// ---- startPacking @ 00747750 ----
 void CustomModelPacking::startPacking()
 {
+  (*thAt<4, uint8_t>(this)) = 1;
+  uintptr_t area = *thAt<8, uintptr_t>(this);
+  if (area != 0) {
+    reinterpret_cast<CustomModelPackingSelectArea *>(area)->init();
+  }
+  return;
 }
 
 void CustomModelPacking::tick()
 {
 }
 
-void CustomModelPacking::update(float)
+// ---- update @ 00747380 ----
+void CustomModelPacking::update(float arg1)
 {
+  // +0xc 处持有身体对象, 有实例才推进.
+  uintptr_t body = *thAt<0xc, uintptr_t>(this);
+  if (body != 0) {
+    reinterpret_cast<ActorBody *>(body)->update(arg1);
+  }
+  return;
 }
 
 static_assert(sizeof(CustomModelPacking_layout32) == 100, "sizeof mismatch for CustomModelPacking");

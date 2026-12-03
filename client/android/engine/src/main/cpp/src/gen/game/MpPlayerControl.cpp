@@ -2,13 +2,18 @@
 // class: MpPlayerControl
 #include "gen/game/MpPlayerControl.h"
 #include "gen/game/WCoord.h"
+#include "gen/th_abi.h"
 
 MpPlayerControl::MpPlayerControl()
 {
 }
 
+// ---- ~MpPlayerControl @ 0x00aae118 ----
 MpPlayerControl::~MpPlayerControl()
 {
+  /* +0x7f8 的联机会话槽先清零, 再转交 PlayerControl 析构 (vptr 区按口径跳过). */
+  *thAt<0x7f8, uint32_t>(this) = 0;
+  PlayerControl::~PlayerControl();
 }
 
 void MpPlayerControl::tick()

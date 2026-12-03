@@ -14,12 +14,18 @@ UndoOperationJimu::~UndoOperationJimu()
 {
 }
 
+// ---- undo @ 00fce7e8 ----
 void UndoOperationJimu::undo()
 {
+  undoredo(false);
+  return;
 }
 
+// ---- redo @ 00fce7f4 ----
 void UndoOperationJimu::redo()
 {
+  undoredo(true);
+  return;
 }
 
 void UndoOperationJimu::getSetBlockObj(UndoOperation*)

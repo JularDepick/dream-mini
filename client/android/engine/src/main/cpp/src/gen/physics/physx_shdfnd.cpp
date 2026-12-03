@@ -4,6 +4,8 @@
 
 #include "gen/physics/physx_shdfnd_Foundation.h"
 
+#include <stdarg.h>
+#include <stdio.h>
 #include <stdlib.h>
 
 void physx::shdfnd::TlsAlloc()
@@ -365,8 +367,15 @@ void physx::shdfnd::sort(void**, unsigned int, _cg_tmpl_physx_shdfnd_Less_void_c
 {
 }
 
-void physx::shdfnd::sscanf(char const*, char const*, ...)
+// ---- sscanf @ 0x01631f44 ----
+// 原库: 建 va_list (r2 = sp+0x10 的栈参数区) 后跳 vsscanf, 返回 vsscanf 的 int.
+int physx::shdfnd::sscanf(char const* str, char const* fmt, ...)
 {
+  va_list args;
+  va_start(args, fmt);
+  const int result = vsscanf(str, fmt, args);
+  va_end(args);
+  return result;
 }
 
 void physx::shdfnd::strcmp(char const*, char const*)

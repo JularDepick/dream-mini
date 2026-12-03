@@ -58,8 +58,14 @@ int CutScenesMgr::spawnNoAIMob(int, int, int, int, float)
   return (int)0;
 }
 
-void CutScenesMgr::startTimer(int)
+// ---- startTimer @ 00a6b504 ----
+  void CutScenesMgr::startTimer(int index)
 {
+  // 非多态类, 无 vptr, 裸偏移即宿主偏移.
+  if (index < (int32_t)f0010_u32) {
+    (*(uint32_t *)((uintptr_t)f000c_u32 + (uintptr_t)index * 4)) = 0;
+  }
+  return;
 }
 
 void CutScenesMgr::stopTimer(int)

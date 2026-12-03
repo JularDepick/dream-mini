@@ -15,12 +15,18 @@ UndoOperationSetBlock::~UndoOperationSetBlock()
 {
 }
 
+// ---- undo @ 00fce610 ----
 void UndoOperationSetBlock::undo()
 {
+  undoredo(false, true, (Chunk *)0);
+  return;
 }
 
+// ---- redo @ 00fce620 ----
 void UndoOperationSetBlock::redo()
 {
+  undoredo(true, true, (Chunk *)0);
+  return;
 }
 
 bool UndoOperationSetBlock::isInViewer(_cg_ns_UndoOperationSetBlock_SData&)

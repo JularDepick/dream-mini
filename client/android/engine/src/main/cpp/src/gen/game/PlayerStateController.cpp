@@ -6,8 +6,14 @@ PlayerStateController::PlayerStateController()
 {
 }
 
-PlayerStateController::PlayerStateController(PlayerControl*)
+// ---- PlayerStateController @ 00981250 ----
+  PlayerStateController::PlayerStateController(PlayerControl* owner)
 {
+  // 非多态类, 无 vptr; +0x08 保存拥有者指针.
+  f0008_u32 = (unsigned int)(uintptr_t)owner;
+  constructMovementFSM();
+  constructActionFSM();
+  return;
 }
 
 PlayerStateController::~PlayerStateController()

@@ -65,8 +65,11 @@ void cv::Mahalanobis(cv::_InputArray const&, cv::_InputArray const&, cv::_InputA
 {
 }
 
-void cv::Mahalonobis(cv::_InputArray const&, cv::_InputArray const&, cv::_InputArray const&)
+// ---- Mahalonobis @ 0x017997d0 ----
+void cv::Mahalonobis(cv::_InputArray const &a, cv::_InputArray const &b, cv::_InputArray const &c)
 {
+  /* 拼写错误的历史接口, 原库直接转调正确拼写的 Mahalanobis. */
+  Mahalanobis(a, b, c);
 }
 
 void cv::PCABackProject(cv::_InputArray const&, cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&)
@@ -645,12 +648,18 @@ void cv::hconcat(cv::_InputArray const&, cv::_OutputArray const&)
 {
 }
 
-void cv::idct(cv::_InputArray const&, cv::_OutputArray const&, int)
+// ---- idct @ 0x0182e9f0 ----
+void cv::idct(cv::_InputArray const &src, cv::_OutputArray const &dst, int flags)
 {
+  /* 逆变换即是把正变换的标志位 DCT_INVERSE (0x1) 或上后转调 dct. */
+  dct(src, dst, flags | 1);
 }
 
-void cv::idft(cv::_InputArray const&, cv::_OutputArray const&, int, int)
+// ---- idft @ 0x018280b0 ----
+void cv::idft(cv::_InputArray const &src, cv::_OutputArray const &dst, int flags, int nonzeroRows)
 {
+  /* 同上, 逆变换标志位或进 dft 后转调. */
+  dft(src, dst, flags | 1, nonzeroRows);
 }
 
 void cv::inRange(cv::_InputArray const&, cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&)
@@ -988,8 +997,11 @@ void cv::randShuffle(cv::_OutputArray const&, double, cv::RNG*)
 {
 }
 
-void cv::randShuffle_(cv::_OutputArray const&, double)
+// ---- randShuffle_ @ 0x016d23ec ----
+void cv::randShuffle_(cv::_OutputArray const &dst, double iterFactor)
 {
+  /* 不带随机源的版本: 第三实参 (RNG*) 为 0, 交给 randShuffle 取默认源. */
+  randShuffle(dst, iterFactor, 0);
 }
 
 void cv::randn(cv::_OutputArray const&, cv::_InputArray const&, cv::_InputArray const&)
@@ -1153,8 +1165,11 @@ void cv::split(cv::_InputArray const&, cv::_OutputArray const&)
 {
 }
 
-void cv::sqrt(cv::_InputArray const&, cv::_OutputArray const&)
+// ---- sqrt @ 0x0177ac18 ----
+void cv::sqrt(cv::_InputArray const &src, cv::_OutputArray const &dst)
 {
+  /* 原库常量池里的双字 0x3fe00000 0x00000000 即 0.5, 逐元素开方按 pow(x, 0.5) 实现. */
+  pow(src, 0.5, dst);
 }
 
 void cv::subtract(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&, cv::_InputArray const&, int)
