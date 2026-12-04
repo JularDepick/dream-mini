@@ -67,7 +67,7 @@ undefined4 SSEventData::RegEvent(_cg_tmpl_std_basic_string_char_std_char_traits_
   return (undefined4)0;
 }
 
-void SSEventData::TransformEventName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void SSEventData::TransformEventName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
 }
 

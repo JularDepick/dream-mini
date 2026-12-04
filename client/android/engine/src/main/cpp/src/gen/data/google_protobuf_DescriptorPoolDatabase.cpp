@@ -2,9 +2,6 @@
 // class: google::protobuf::DescriptorPoolDatabase
 #include "gen/data/google_protobuf_DescriptorPoolDatabase.h"
 
-google::protobuf::DescriptorPoolDatabase::DescriptorPoolDatabase()
-{
-}
 
 google::protobuf::DescriptorPoolDatabase::~DescriptorPoolDatabase()
 {

@@ -67,7 +67,7 @@ void CustomModelPacking::excuteCmdWithRBClicked()
 {
 }
 
-void CustomModelPacking::extractCustomModelDatas(_cg_tmpl_std_map_int_CustomModelData_std_less_int_std_allocator_std_pair_int_const_CustomModelData, World*, bool, WCoord&, WCoord, WCoord, WCoord)
+void CustomModelPacking::extractCustomModelDatas(_cg_tmpl_std_map_int_CustomModelData_std_less_int_std_allocator_std_pair_int_const_CustomModelData const&, World*, bool, WCoord&, WCoord, WCoord, WCoord)
 {
 }
 
@@ -159,7 +159,7 @@ char CustomModelPacking::rotateModeConverPlaceDir(PACKING_CM_RORATE_MODE a1)
   return cVar1;
 }
 
-undefined4 CustomModelPacking::setEditActorBodyByPackingBlock(_cg_tmpl_std_map_int_CustomModelData_std_less_int_std_allocator_std_pair_int_const_CustomModelData, WCoord&)
+undefined4 CustomModelPacking::setEditActorBodyByPackingBlock(_cg_tmpl_std_map_int_CustomModelData_std_less_int_std_allocator_std_pair_int_const_CustomModelData const&, WCoord&)
 {
   return (undefined4)0;
 }

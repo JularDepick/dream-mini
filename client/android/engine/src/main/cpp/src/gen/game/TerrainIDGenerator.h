@@ -14,8 +14,8 @@ public:
   TerrainIDGenerator(unsigned long long, TERRAIN_TYPE);
   // ---- virtual functions, in vtable slot order ----
   ~TerrainIDGenerator();  // no vtable slot seen for the destructor
-  virtual void getGenIDs(_cg_tmpl_std_vector_int_std_allocator_int, int, int, int, int);  // vt[0]
-  virtual void getGenIndices(_cg_tmpl_std_vector_int_std_allocator_int, int, int, int, int);  // vt[1]
+  virtual void getGenIDs(_cg_tmpl_std_vector_int_std_allocator_int&, int, int, int, int);  // vt[0]
+  virtual void getGenIndices(_cg_tmpl_std_vector_int_std_allocator_int&, int, int, int, int);  // vt[1]
   // ---- non-virtual member functions ----
   bool isBiomeAllowed(BIOME_TYPE);  // 0x00e142dc
   // ---- static data members ----

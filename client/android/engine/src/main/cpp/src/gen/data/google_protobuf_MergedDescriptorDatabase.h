@@ -14,7 +14,6 @@ namespace protobuf {
 class MergedDescriptorDatabase : public google::protobuf::DescriptorDatabase
 {
 public:
-  MergedDescriptorDatabase();
   MergedDescriptorDatabase(_cg_tmpl_std_vector_google_protobuf_DescriptorDatabase_std_allocator_google_protobuf_DescriptorDatabase_const);
   MergedDescriptorDatabase(google::protobuf::DescriptorDatabase*, google::protobuf::DescriptorDatabase*);
   // ---- virtual functions, in vtable slot order ----

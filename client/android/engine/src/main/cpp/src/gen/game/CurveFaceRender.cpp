@@ -30,7 +30,7 @@ void CurveFaceRender::addMtl(int, char const*, Ogre::BlendModeType)
 {
 }
 
-void CurveFaceRender::addRect(int, WCoord const&, _cg_tmpl_std_vector_BlockGeomVert_std_allocator_BlockGeomVert, _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short)
+void CurveFaceRender::addRect(int, WCoord const&, _cg_tmpl_std_vector_BlockGeomVert_std_allocator_BlockGeomVert&, _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short&)
 {
 }
 

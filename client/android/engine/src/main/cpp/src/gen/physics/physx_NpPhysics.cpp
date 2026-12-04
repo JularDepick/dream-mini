@@ -2,6 +2,11 @@
 // namespace: physx::NpPhysics
 #include "gen/physics/physx_NpPhysics.h"
 #include "gen/physics/physx_shdfnd_Foundation.h"
+#include "gen/physics/physx_shdfnd_MutexImpl.h"
+#include "gen/physics/physx_NpFactory.h"
+#include "gen/physics/physx_ptr_slot.h"
+
+#include <cstdint>
 
 physx::NpPhysics* physx::NpPhysics::mInstance = 0;
 
@@ -122,19 +127,38 @@ undefined4 physx::NpPhysics::getNbHeightFields()
   return (undefined4)0;
 }
 
+// ---- getNbMaterials @ 0x011c3388
+// 原库: 在 this+0x68 的互斥锁下返回材质数组 end - begin.
 int physx::NpPhysics::getNbMaterials()
 {
-  return (int)0;
+  const uintptr_t self = reinterpret_cast<uintptr_t>(this);
+  physx::shdfnd::MutexImpl* lock = static_cast<physx::shdfnd::MutexImpl*>(
+      physx_rt::ptrSlotGet(*reinterpret_cast<const unsigned int*>(self + 0x68)));
+  lock->lock();
+  const int end = *reinterpret_cast<int*>(self + 0x18);
+  const int begin = *reinterpret_cast<int*>(self + 0x20);
+  lock->unlock();
+  return end - begin;
 }
 
+// ---- getNbScenes @ 0x011c3364
+// 原库: 在 this+0x68 的互斥锁下读场景数量槽.
 undefined4 physx::NpPhysics::getNbScenes()
 {
-  return (undefined4)0;
+  const uintptr_t self = reinterpret_cast<uintptr_t>(this);
+  physx::shdfnd::MutexImpl* lock = static_cast<physx::shdfnd::MutexImpl*>(
+      physx_rt::ptrSlotGet(*reinterpret_cast<const unsigned int*>(self + 0x68)));
+  lock->lock();
+  const undefined4 count = *reinterpret_cast<undefined4*>(self + 8);
+  lock->unlock();
+  return count;
 }
 
+// ---- getNbShapes @ 0x011c3458
+// 原库: 全局 NpFactory 的形状跟踪数组长度.
 undefined4 physx::NpPhysics::getNbShapes()
 {
-  return (undefined4)0;
+  return static_cast<undefined4>(physx::NpFactory::mInstance->getNbShapes());
 }
 
 undefined4 physx::NpPhysics::getNbTriangleMeshes()
@@ -142,9 +166,11 @@ undefined4 physx::NpPhysics::getNbTriangleMeshes()
   return (undefined4)0;
 }
 
+// ---- getPhysicsInsertionCallback @ 0x011c3248
+// 原库: 返回内嵌在 Physics 对象 +0x30 的回调子对象地址.
 int physx::NpPhysics::getPhysicsInsertionCallback()
 {
-  return (int)0;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(this) + 0x30);
 }
 
 uint physx::NpPhysics::getScenes(physx::PxScene**, unsigned int, unsigned int)
@@ -157,9 +183,11 @@ uint physx::NpPhysics::getShapes(physx::PxShape**, unsigned int, unsigned int)
   return (uint)0;
 }
 
+// ---- getTolerancesScale @ 0x011c325c
+// 原库: 返回内嵌在 Physics 对象 +0x10 的容差子对象地址.
 int physx::NpPhysics::getTolerancesScale()
 {
-  return (int)0;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(this) + 0x10);
 }
 
 uint physx::NpPhysics::getTriangleMeshes(physx::PxTriangleMesh**, unsigned int, unsigned int)

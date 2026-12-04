@@ -74,7 +74,7 @@ undefined4 TombStoneContainer::load(void const*)
   return (undefined4)0;
 }
 
-undefined4 TombStoneContainer::getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData, _cg_tmpl_google_protobuf_RepeatedField_float)
+undefined4 TombStoneContainer::getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData*, _cg_tmpl_google_protobuf_RepeatedField_float*)
 {
   return (undefined4)0;
 }
@@ -204,7 +204,7 @@ undefined4 TombStoneContainer::getGridItemId()
   return *rbPtrCast<uint32_t>(slot);
 }
 
-void TombStoneContainer::getMobLootItem(ClientPlayer*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void TombStoneContainer::getMobLootItem(ClientPlayer*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
 }
 
@@ -226,7 +226,7 @@ void TombStoneContainer::setGridItemId(int)
 {
 }
 
-void TombStoneContainer::splitItemUserData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void TombStoneContainer::splitItemUserData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
 }
 

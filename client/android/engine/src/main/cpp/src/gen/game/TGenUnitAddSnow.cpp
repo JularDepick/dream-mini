@@ -14,7 +14,7 @@ TGenUnitAddSnow::~TGenUnitAddSnow()
   return;
 }
 
-void TGenUnitAddSnow::genTerrainIDs(_cg_tmpl_std_vector_int_std_allocator_int, int, int, int, int)
+void TGenUnitAddSnow::genTerrainIDs(_cg_tmpl_std_vector_int_std_allocator_int&, int, int, int, int)
 {
 }
 

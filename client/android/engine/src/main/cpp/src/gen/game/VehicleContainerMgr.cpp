@@ -54,7 +54,7 @@ void VehicleContainerMgr::doDeleteContainer(WorldContainer*)
 {
 }
 
-void VehicleContainerMgr::getContainersVec(_cg_tmpl_std_vector_WorldContainer_std_allocator_WorldContainer)
+void VehicleContainerMgr::getContainersVec(_cg_tmpl_std_vector_WorldContainer_std_allocator_WorldContainer&)
 {
 }
 

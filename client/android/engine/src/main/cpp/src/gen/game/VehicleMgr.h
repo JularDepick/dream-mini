@@ -16,8 +16,8 @@ public:
   // ---- non-virtual member functions ----
   void VehicleCentroidDisplay(bool);  // 0x00a817d8
   void addOneItem(int, bool);  // 0x00a89f34
-  void buildVehicleAllBlock(World*, WCoord, WCoord, ContainerWorkshop*, int, _cg_tmpl_std_vector_BlockData_std_allocator_BlockData, _cg_tmpl_std_map_WCoord_char_std_less_WCoord_std_allocator_std_pair_WCoord_const_char);  // 0x00a85fe8
-  void buildVehicleOneBlock(World*, WCoord, WCoord, int, ContainerWorkshop*, int, _cg_tmpl_std_vector_BlockData_std_allocator_BlockData, _cg_tmpl_std_map_WCoord_char_std_less_WCoord_std_allocator_std_pair_WCoord_const_char);  // 0x00a8573c
+  void buildVehicleAllBlock(World*, WCoord, WCoord, ContainerWorkshop*, int, _cg_tmpl_std_vector_BlockData_std_allocator_BlockData&, _cg_tmpl_std_map_WCoord_char_std_less_WCoord_std_allocator_std_pair_WCoord_const_char const&);  // 0x00a85fe8
+  void buildVehicleOneBlock(World*, WCoord, WCoord, int, ContainerWorkshop*, int, _cg_tmpl_std_vector_BlockData_std_allocator_BlockData&, _cg_tmpl_std_map_WCoord_char_std_less_WCoord_std_allocator_std_pair_WCoord_const_char const&);  // 0x00a8573c
   void caculateConnectByLua();  // 0x00a82540
   char caculateRotateType(int, int);  // 0x00a81a28
   char changeDirToSquence(int);  // 0x00a81a10
@@ -30,9 +30,9 @@ public:
   void converBlockPosByPlaceDir(WCoord&, int, WCoord&, int);  // 0x00a811a0
   void convertWcoordByRotate(int, WCoord);  // 0x00a817f0
   void createVehicleWithItem(ClientPlayer*, int, int, int, int, int);  // 0x00a816b8
-  int doCheckNeighborCore(ClientActor*, WCoord const&, _cg_tmpl_Ogre_HashTable_WCoord_bool_WCoordHashCoder, WCoord const&, WCoord const&);  // 0x00a80ec4
+  int doCheckNeighborCore(ClientActor*, WCoord const&, _cg_tmpl_Ogre_HashTable_WCoord_bool_WCoordHashCoder&, WCoord const&, WCoord const&);  // 0x00a80ec4
   int dropItem(ClientPlayer*, ActorVehicleAssemble*, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a8af08
-  void dropItem(ClientPlayer*, void *, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, WCoord, _cg_tmpl_std_vector_VehicleBlockLine_std_allocator_VehicleBlockLine);  // 0x00a89f98
+  void dropItem(ClientPlayer*, void *, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, WCoord, _cg_tmpl_std_vector_VehicleBlockLine_std_allocator_VehicleBlockLine&);  // 0x00a89f98
   uint findBlockLinesOrder(int, int);  // 0x00a8232c
   int findDefaultConnect(int, int, bool&);  // 0x00a82498
   void findTheVehicleBlock();  // 0x00a84228
@@ -43,7 +43,7 @@ public:
   void getModelIcon(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, int&, int&, int&, int&, int&, int&, int&);  // 0x00a87504
   uint getRealPosByBit(int, int);  // 0x00a81220
   void goInOutVehicleWorkshop(bool, WCoord);  // 0x00a822c8
-  void interruptVehicleBuild(World*, WCoord, WCoord, int, ContainerWorkshop*, int, _cg_tmpl_std_vector_BlockData_std_allocator_BlockData);  // 0x00a818d8
+  void interruptVehicleBuild(World*, WCoord, WCoord, int, ContainerWorkshop*, int, _cg_tmpl_std_vector_BlockData_std_allocator_BlockData&);  // 0x00a818d8
   float isLineMatch(int, int, WCoord);  // 0x00a840b8
   undefined4 isNodeMatch(int);  // 0x00a8229c
   bool isOutBox(WCoord const&, WCoord const&, WCoord const&);  // 0x00a80e8c
@@ -53,15 +53,15 @@ public:
   void makesureVehicleActorEndLink();  // 0x00a8b980
   undefined4 makesureVehicleEndLink();  // 0x00a8c5cc
   void makesureWorkshopEndLink();  // 0x00a8bff0
-  int parseUserdatastr(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_vector_BlockData_std_allocator_BlockData, _cg_tmpl_std_vector_int_std_allocator_int, _cg_tmpl_std_vector_int_std_allocator_int, _cg_tmpl_std_vector_int_std_allocator_int, int&, _cg_tmpl_std_map_WCoord_char_std_less_WCoord_std_allocator_std_pair_WCoord_const_char, ActorVehicleAssemble*, bool);  // 0x00a88530
-  bool parseUserdatastrForNameDesc(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a84aa0
+  int parseUserdatastr(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_vector_BlockData_std_allocator_BlockData&, _cg_tmpl_std_vector_int_std_allocator_int&, _cg_tmpl_std_vector_int_std_allocator_int&, _cg_tmpl_std_vector_int_std_allocator_int&, int&, _cg_tmpl_std_map_WCoord_char_std_less_WCoord_std_allocator_std_pair_WCoord_const_char const&, ActorVehicleAssemble*, bool);  // 0x00a88530
+  bool parseUserdatastrForNameDesc(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00a84aa0
   void playBuildSound(World*, int, WCoord);  // 0x00a8123c
-  void preVehicleBlock(World*, WCoord, WCoord, _cg_tmpl_std_vector_PreBlocksData_std_allocator_PreBlocksData, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, MachineInfo&);  // 0x00a84df0
+  void preVehicleBlock(World*, WCoord, WCoord, _cg_tmpl_std_vector_PreBlocksData_std_allocator_PreBlocksData&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, MachineInfo&);  // 0x00a84df0
   void removeOneItem(int);  // 0x00a81674
   void removePlayerInWorkshop(ContainerWorkshop*);  // 0x00a815d4
   void removeWorkshop(ContainerWorkshop*);  // 0x00a812d0
   void renderVehicleUnendLink();  // 0x00a81ba8
-  void resetWorkshopConnectCoreBlock(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord);  // 0x00a823b8
+  void resetWorkshopConnectCoreBlock(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&);  // 0x00a823b8
   void saveOriginalFB(ClientPlayer*, void *, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, int);  // 0x00a83920
   undefined4 saveVehicleItemidFile();  // 0x00a82690
   void sendBuildInfoToClient(bool, int, WCoord&);  // 0x00a8b8f4

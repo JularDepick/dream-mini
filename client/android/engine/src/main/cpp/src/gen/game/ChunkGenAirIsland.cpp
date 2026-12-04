@@ -30,11 +30,11 @@ void ChunkGenAirIsland::generateTerrain(unsigned short *arg1, int arg2, int arg3
   return;
 }
 
-void ChunkGenAirIsland::initNoiseCache(_cg_tmpl_std_vector_double_std_allocator_double, int, int, int, int, int, int)
+void ChunkGenAirIsland::initNoiseCache(_cg_tmpl_std_vector_double_std_allocator_double&, int, int, int, int, int, int)
 {
 }
 
-void ChunkGenAirIsland::noise2ChunkData(unsigned short*, int, int, int, _cg_tmpl_std_vector_double_std_allocator_double)
+void ChunkGenAirIsland::noise2ChunkData(unsigned short*, int, int, int, _cg_tmpl_std_vector_double_std_allocator_double&)
 {
 }
 

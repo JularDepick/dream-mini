@@ -19,7 +19,7 @@ public:
   virtual undefined4 * getARUpperBodyVector();  // vt[4]
   virtual undefined4 getHeadIndex();  // vt[5]
   virtual int transformSDKData(IBodyARSDKData*);  // vt[6]
-  virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3);  // vt[7]
+  virtual void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString&, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3&, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion&, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3&);  // vt[7]
   virtual undefined4 getBoneNamesInSDKOrder();  // vt[8]
   virtual undefined4 getBoneNameCount();  // vt[9]
   virtual void createVRBoneSortMapping();  // vt[10]

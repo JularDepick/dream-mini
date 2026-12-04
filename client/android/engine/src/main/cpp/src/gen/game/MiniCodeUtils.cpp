@@ -18,7 +18,7 @@ void MiniCodeUtils::basic_string(jsonxx::Array, int)
 {
 }
 
-void MiniCodeUtils::changeBackSlash(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void MiniCodeUtils::changeBackSlash(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
 }
 
@@ -27,7 +27,7 @@ bool MiniCodeUtils::compressFolder(char const*, char const*)
   return (bool)0;
 }
 
-void MiniCodeUtils::decodeBase64(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void MiniCodeUtils::decodeBase64(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
 }
 
@@ -36,7 +36,7 @@ undefined4 MiniCodeUtils::decrypt(_cg_tmpl_std_basic_string_char_std_char_traits
   return (undefined4)0;
 }
 
-void MiniCodeUtils::encodeBase64(unsigned char const*, unsigned int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void MiniCodeUtils::encodeBase64(unsigned char const*, unsigned int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
 }
 
@@ -70,7 +70,7 @@ int MiniCodeUtils::getRandomInt(unsigned int, unsigned int)
   return (int)0;
 }
 
-void MiniCodeUtils::intToString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int)
+void MiniCodeUtils::intToString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, int)
 {
 }
 
@@ -81,7 +81,7 @@ undefined4 MiniCodeUtils::readFromFile(_cg_tmpl_std_basic_string_char_std_char_t
   return 0;
 }
 
-undefined4 MiniCodeUtils::stringToWString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+undefined4 MiniCodeUtils::stringToWString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
   return (undefined4)0;
 }

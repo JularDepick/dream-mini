@@ -13,7 +13,7 @@ public:
   GenCustomModelManager();
   ~GenCustomModelManager();
   // ---- non-virtual member functions ----
-  void addFullyModelData(Ogre::FixedString, _cg_tmpl_std_vector_Ogre_MeshData_std_allocator_Ogre_MeshData);  // 0x00992138
+  void addFullyModelData(Ogre::FixedString, _cg_tmpl_std_vector_Ogre_MeshData_std_allocator_Ogre_MeshData*);  // 0x00992138
   void bindCusntomObjs(_cg_ns_Ogre_Entity*);  // 0x00992290
   void gcCustomModel(int);  // 0x00992408
   undefined4 genAnimModel(Ogre::FixedString, unsigned char*, int);  // 0x009929b0

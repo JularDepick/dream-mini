@@ -82,7 +82,7 @@ undefined4 ActorFlySnakeGod::atkDis(ClientActor*)
   return (undefined4)0;
 }
 
-void ActorFlySnakeGod::attackAndCollideActors(_cg_tmpl_std_vector_ClientActor_std_allocator_ClientActor)
+void ActorFlySnakeGod::attackAndCollideActors(_cg_tmpl_std_vector_ClientActor_std_allocator_ClientActor&)
 {
 }
 

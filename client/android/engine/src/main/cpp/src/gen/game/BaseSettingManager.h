@@ -42,7 +42,7 @@ public:
   undefined4 getTeamPlayerNum(int);  // 0x0079ec38
   bool isOpenLevelModel();  // 0x0079f9a4
   void load(FBSave::BaseSetterData const*);  // 0x007a56bc
-  void parsePlayerBaseModelID(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x0079e9b0
+  void parsePlayerBaseModelID(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, int);  // 0x0079e9b0
   undefined4 removeMapIntro(int);  // 0x0079f0e0
   void resetMapIntro(char const*);  // 0x0079f264
   undefined4 save(flatbuffers::FlatBufferBuilder&);  // 0x007a4aac

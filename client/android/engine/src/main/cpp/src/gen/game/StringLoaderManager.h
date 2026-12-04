@@ -15,7 +15,7 @@ public:
   // ---- non-virtual member functions ----
   void CompressAndUpLoad(long long, int);  // 0x00e29cc8
   void DownloadMap(long long);  // 0x00e2a168
-  void InitComletedList(char const*, _cg_tmpl_std_map_long_long_int_std_less_long_long_std_allocator_std_pair_long_long_const_int);  // 0x00e2973c
+  void InitComletedList(char const*, _cg_tmpl_std_map_long_long_int_std_less_long_long_std_allocator_std_pair_long_long_const_int const&);  // 0x00e2973c
   int LoadListFile(char const*);  // 0x00e2a860
   void LoadWorldString(long long, int);  // 0x00e28964
   void Release();  // 0x00e28bc8

@@ -201,7 +201,7 @@ int ActorBody::getCurMotionName()
   return (int)0;
 }
 
-int ActorBody::getCurPlayAnimIds(_cg_tmpl_std_vector_int_std_allocator_int)
+int ActorBody::getCurPlayAnimIds(_cg_tmpl_std_vector_int_std_allocator_int&)
 {
   return (int)0;
 }

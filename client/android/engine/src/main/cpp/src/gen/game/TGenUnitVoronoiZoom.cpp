@@ -14,7 +14,7 @@ TGenUnitVoronoiZoom::~TGenUnitVoronoiZoom()
   return;
 }
 
-void TGenUnitVoronoiZoom::genTerrainIDs(_cg_tmpl_std_vector_int_std_allocator_int, int, int, int, int)
+void TGenUnitVoronoiZoom::genTerrainIDs(_cg_tmpl_std_vector_int_std_allocator_int&, int, int, int, int)
 {
 }
 

@@ -38,7 +38,7 @@ public:
   void copyToRenderTexBuff(char*, int, int, int);  // 0x00fc696c
   void createModForEdu(long long);  // 0x00fc7434
   void createOneArrow(int);  // 0x00fc502c
-  void createOneMonsterDef(int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, bool);  // 0x00fc914c
+  void createOneMonsterDef(int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, int, bool);  // 0x00fc914c
   undefined4 curlGet(char const*);  // 0x00fc6438
   void doAction(int, char const*, int);  // 0x00fc4c18
   int downloadFile(char const*, char const*, int);  // 0x00fc7ea0
@@ -47,11 +47,11 @@ public:
   undefined1 getAutoSaveFlag();  // 0x00fc7e50
   int getBlockDirByBlockData(int, int);  // 0x00fc80e0
   int getInstance();  // 0x00fc8c0c
-  void getIntPos(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int&, int&, int&);  // 0x00fc5fe8
-  void getNewMapPathOfUin(int, long long*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00fc7594
-  undefined4 getPlayerInitInfoResult(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00fc84e4
-  undefined4 getPlayerPosInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00fc76d4
-  undefined4 getPlayerShortcutInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00fc81cc
+  void getIntPos(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, int&, int&, int&);  // 0x00fc5fe8
+  void getNewMapPathOfUin(int, long long*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*);  // 0x00fc7594
+  undefined4 getPlayerInitInfoResult(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00fc84e4
+  undefined4 getPlayerPosInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00fc76d4
+  undefined4 getPlayerShortcutInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00fc81cc
   void getPosByBlockPos(WCoord&);  // 0x00fc5688
   int getRoleByObjId(int);  // 0x00fc551c
   void getRoleSpawnBlockPos(int, WCoord&);  // 0x00fc9070
@@ -87,10 +87,10 @@ public:
   void setMapLoadingState(int);  // 0x00fc55d0
   void setMouseFilter(bool, int);  // 0x00fc55d4
   void setPlayerBackpackPriority(int);  // 0x00fc572c
-  void setPlayerInitInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00fc7cb0
-  undefined4 setPlayerPosInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00fc78d4
-  undefined4 setPlayerShortcutInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00fc7b80
-  void setPotentialSpawnPoints(int, int, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord, WCoord&);  // 0x00fc8f9c
+  void setPlayerInitInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00fc7cb0
+  undefined4 setPlayerPosInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00fc78d4
+  undefined4 setPlayerShortcutInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00fc7b80
+  void setPotentialSpawnPoints(int, int, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, WCoord&);  // 0x00fc8f9c
   void setRTInputMode(int, bool);  // 0x00fc7ffc
   void setRenderTexBuff(char*, int);  // 0x00fc683c
   void setRule(int, bool);  // 0x00fc6e50

@@ -14,10 +14,10 @@ public:
   ~ClientDnsResolver();
   // ---- non-virtual member functions ----
   void addDomain(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00a0bb20
-  void convertIP(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a0b980
+  void convertIP(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00a0b980
   void dnsCallback(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00a0c0dc
   int * echoAllResolveDnsResultsInfo();  // 0x00a0bc70
-  void getNeedResolveDomains(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a0b83c
+  void getNeedResolveDomains(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00a0b83c
   void getResolveDnsResultsInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a0bc2c
   void start();  // 0x00a0b8e0
   // ---- fields (offset / type / confidence), from struct-extract ----

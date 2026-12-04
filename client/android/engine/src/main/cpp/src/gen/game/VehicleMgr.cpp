@@ -33,11 +33,11 @@ void VehicleMgr::addOneItem(int, bool)
 {
 }
 
-void VehicleMgr::buildVehicleAllBlock(World*, WCoord, WCoord, ContainerWorkshop*, int, _cg_tmpl_std_vector_BlockData_std_allocator_BlockData, _cg_tmpl_std_map_WCoord_char_std_less_WCoord_std_allocator_std_pair_WCoord_const_char)
+void VehicleMgr::buildVehicleAllBlock(World*, WCoord, WCoord, ContainerWorkshop*, int, _cg_tmpl_std_vector_BlockData_std_allocator_BlockData&, _cg_tmpl_std_map_WCoord_char_std_less_WCoord_std_allocator_std_pair_WCoord_const_char const&)
 {
 }
 
-void VehicleMgr::buildVehicleOneBlock(World*, WCoord, WCoord, int, ContainerWorkshop*, int, _cg_tmpl_std_vector_BlockData_std_allocator_BlockData, _cg_tmpl_std_map_WCoord_char_std_less_WCoord_std_allocator_std_pair_WCoord_const_char)
+void VehicleMgr::buildVehicleOneBlock(World*, WCoord, WCoord, int, ContainerWorkshop*, int, _cg_tmpl_std_vector_BlockData_std_allocator_BlockData&, _cg_tmpl_std_map_WCoord_char_std_less_WCoord_std_allocator_std_pair_WCoord_const_char const&)
 {
 }
 
@@ -171,12 +171,12 @@ unsigned char _lcl[0x45C];
   return;
 }
 
-int VehicleMgr::doCheckNeighborCore(ClientActor*, WCoord const&, _cg_tmpl_Ogre_HashTable_WCoord_bool_WCoordHashCoder, WCoord const&, WCoord const&)
+int VehicleMgr::doCheckNeighborCore(ClientActor*, WCoord const&, _cg_tmpl_Ogre_HashTable_WCoord_bool_WCoordHashCoder&, WCoord const&, WCoord const&)
 {
   return (int)0;
 }
 
-void VehicleMgr::dropItem(ClientPlayer*, void *, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, WCoord, _cg_tmpl_std_vector_VehicleBlockLine_std_allocator_VehicleBlockLine)
+void VehicleMgr::dropItem(ClientPlayer*, void *, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, WCoord, _cg_tmpl_std_vector_VehicleBlockLine_std_allocator_VehicleBlockLine&)
 {
 }
 
@@ -241,7 +241,7 @@ void VehicleMgr::goInOutVehicleWorkshop(bool, WCoord)
 {
 }
 
-void VehicleMgr::interruptVehicleBuild(World*, WCoord, WCoord, int, ContainerWorkshop*, int, _cg_tmpl_std_vector_BlockData_std_allocator_BlockData)
+void VehicleMgr::interruptVehicleBuild(World*, WCoord, WCoord, int, ContainerWorkshop*, int, _cg_tmpl_std_vector_BlockData_std_allocator_BlockData&)
 {
 }
 
@@ -325,12 +325,12 @@ void VehicleMgr::makesureWorkshopEndLink()
 {
 }
 
-int VehicleMgr::parseUserdatastr(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_vector_BlockData_std_allocator_BlockData, _cg_tmpl_std_vector_int_std_allocator_int, _cg_tmpl_std_vector_int_std_allocator_int, _cg_tmpl_std_vector_int_std_allocator_int, int&, _cg_tmpl_std_map_WCoord_char_std_less_WCoord_std_allocator_std_pair_WCoord_const_char, ActorVehicleAssemble*, bool)
+int VehicleMgr::parseUserdatastr(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_vector_BlockData_std_allocator_BlockData&, _cg_tmpl_std_vector_int_std_allocator_int&, _cg_tmpl_std_vector_int_std_allocator_int&, _cg_tmpl_std_vector_int_std_allocator_int&, int&, _cg_tmpl_std_map_WCoord_char_std_less_WCoord_std_allocator_std_pair_WCoord_const_char const&, ActorVehicleAssemble*, bool)
 {
   return (int)0;
 }
 
-bool VehicleMgr::parseUserdatastrForNameDesc(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+bool VehicleMgr::parseUserdatastrForNameDesc(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
   return (bool)0;
 }
@@ -339,7 +339,7 @@ void VehicleMgr::playBuildSound(World*, int, WCoord)
 {
 }
 
-void VehicleMgr::preVehicleBlock(World*, WCoord, WCoord, _cg_tmpl_std_vector_PreBlocksData_std_allocator_PreBlocksData, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, MachineInfo&)
+void VehicleMgr::preVehicleBlock(World*, WCoord, WCoord, _cg_tmpl_std_vector_PreBlocksData_std_allocator_PreBlocksData&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, MachineInfo&)
 {
 }
 
@@ -432,7 +432,7 @@ void VehicleMgr::renderVehicleUnendLink()
 {
 }
 
-void VehicleMgr::resetWorkshopConnectCoreBlock(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord)
+void VehicleMgr::resetWorkshopConnectCoreBlock(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&)
 {
 }
 

@@ -44,7 +44,7 @@ void MapEditCmdCopy::ClearBlocks()
   return;
 }
 
-undefined4 MapEditCmdCopy::ExcuteWithSaveBlocks(MAP_EDIT_PARAM*, MAP_EDIT_POS*, _cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData, _cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData)
+undefined4 MapEditCmdCopy::ExcuteWithSaveBlocks(MAP_EDIT_PARAM*, MAP_EDIT_POS*, _cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData, _cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData&)
 {
   return (undefined4)0;
 }

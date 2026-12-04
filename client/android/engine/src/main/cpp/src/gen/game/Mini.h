@@ -7,7 +7,7 @@
 
 namespace Mini {
 undefined4 basic_string(int const&);  // 0x00f928e0
-undefined4 getMmkvObj(char const*, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00f9a9f0
+undefined4 getMmkvObj(char const*, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*);  // 0x00f9a9f0
 void initMMKV(char const*);  // 0x00f9a974
 void mmkvActualSize(char const*, int);  // 0x00f9aab0
 undefined4 * mmkvAllKeys(char const*, int);  // 0x00f9b3b0
@@ -18,11 +18,11 @@ undefined8 mmkvGetDouble(char const*, char const*, int);  // 0x00f9b220
 undefined4 mmkvGetFloat(char const*, char const*, int);  // 0x00f9b19c
 undefined4 mmkvGetInt(char const*, char const*, int);  // 0x00f9b094
 undefined8 mmkvGetLong(char const*, char const*, int);  // 0x00f9b114
-void mmkvGetString(char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, char const*, int);  // 0x00f9b330
-void mmkvGetVector(char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char, char const*, int);  // 0x00f9b2b0
+void mmkvGetString(char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, char const*, int);  // 0x00f9b330
+void mmkvGetVector(char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char&, char const*, int);  // 0x00f9b2b0
 undefined4 mmkvIsValid();  // 0x00f9a9ec
 void mmkvRemoveValueForKey(char const*, char const*, int);  // 0x00f9aac8
-void mmkvRemoveValuesForKeys(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char, char const*, int);  // 0x00f9ab3c
+void mmkvRemoveValuesForKeys(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char&, char const*, int);  // 0x00f9ab3c
 void mmkvSet(char const*, bool, char const*, int);  // 0x00f9abfc
 void mmkvSet(char const*, char const*, char const*, int);  // 0x00f9ad88
 void mmkvSet(char const*, double, char const*, int);  // 0x00f9acfc
@@ -30,7 +30,7 @@ void mmkvSet(char const*, float, char const*, int);  // 0x00f9ac7c
 void mmkvSet(char const*, int, char const*, int);  // 0x00f9af08
 void mmkvSet(char const*, long long, char const*, int);  // 0x00f9af88
 void mmkvSet(char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, char const*, int);  // 0x00f9ae08
-void mmkvSet(char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char_const, char const*, int);  // 0x00f9ae88
+void mmkvSet(char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char_const const&, char const*, int);  // 0x00f9ae88
 void mmkvTotalSize(char const*, int);  // 0x00f9aa98
 void mmkvTrim(char const*, int);  // 0x00f9abd4
 bool stringCompare(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00f902a8

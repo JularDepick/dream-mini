@@ -99,7 +99,7 @@ void WorldContainerMgr::doDeleteContainer(WorldContainer*)
 {
 }
 
-void WorldContainerMgr::generateChestItems(_cg_tmpl_std_vector_GenerateItemDesc_std_allocator_GenerateItemDesc, int, ChunkRandGen*, int)
+void WorldContainerMgr::generateChestItems(_cg_tmpl_std_vector_GenerateItemDesc_std_allocator_GenerateItemDesc&, int, ChunkRandGen*, int)
 {
 }
 

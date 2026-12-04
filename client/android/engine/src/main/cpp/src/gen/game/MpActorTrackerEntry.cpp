@@ -18,11 +18,11 @@ void MpActorTrackerEntry::checkPlayerChangeToSelf(ClientPlayer*)
 {
 }
 
-void MpActorTrackerEntry::checkTrackingPlayersChange(_cg_tmpl_std_set_ClientPlayer_std_less_ClientPlayer_std_allocator_ClientPlayer_const)
+void MpActorTrackerEntry::checkTrackingPlayersChange(_cg_tmpl_std_set_ClientPlayer_std_less_ClientPlayer_std_allocator_ClientPlayer_const const&)
 {
 }
 
-void MpActorTrackerEntry::forceTrack(_cg_tmpl_std_set_ClientPlayer_std_less_ClientPlayer_std_allocator_ClientPlayer_const)
+void MpActorTrackerEntry::forceTrack(_cg_tmpl_std_set_ClientPlayer_std_less_ClientPlayer_std_allocator_ClientPlayer_const const&)
 {
 }
 
@@ -69,7 +69,7 @@ undefined1 MpActorTrackerEntry::shouldRemoveEntry()
   return (*(unsigned char *)((char *)(const void *)this + 0x1c));
 }
 
-void MpActorTrackerEntry::updateTracker(_cg_tmpl_std_set_ClientPlayer_std_less_ClientPlayer_std_allocator_ClientPlayer_const)
+void MpActorTrackerEntry::updateTracker(_cg_tmpl_std_set_ClientPlayer_std_less_ClientPlayer_std_allocator_ClientPlayer_const const&)
 {
 }
 

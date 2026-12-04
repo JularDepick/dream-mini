@@ -26,7 +26,7 @@ public:
   virtual undefined4 save(flatbuffers::FlatBufferBuilder&);  // vt[17] aligned-to-base:WorldContainer
   virtual undefined4 load(void const*);  // vt[18] aligned-to-base:WorldContainer
   virtual undefined4 canAddToChunk(Chunk*);  // vt[19] aligned-to-base:WorldContainer
-  virtual undefined4 getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData, _cg_tmpl_google_protobuf_RepeatedField_float);  // vt[20]
+  virtual undefined4 getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData*, _cg_tmpl_google_protobuf_RepeatedField_float*);  // vt[20]
   virtual undefined4 syncFullyCustomModelData(ClientPlayer*);  // vt[23] aligned-to-base:WorldContainer
   virtual void updateFullyCustomModelData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // vt[25]
   virtual void updateTick();  // vt[26]

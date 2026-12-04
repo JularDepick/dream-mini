@@ -146,7 +146,7 @@ undefined4 ClientWorldContainer::getTombStoneTitle()
   return (undefined4)0;
 }
 
-void ClientWorldContainer::reset(int, int, _cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData_const, int, _cg_tmpl_google_protobuf_RepeatedField_float_const, int, char const*)
+void ClientWorldContainer::reset(int, int, _cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData_const const*, int, _cg_tmpl_google_protobuf_RepeatedField_float_const const*, int, char const*)
 {
 }
 
@@ -162,7 +162,7 @@ void ClientWorldContainer::setTombStoneTitle(_cg_tmpl_std_basic_string_char_std_
 {
 }
 
-void ClientWorldContainer::update(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData_const, int, _cg_tmpl_google_protobuf_RepeatedField_float_const, int, char const*)
+void ClientWorldContainer::update(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData_const const*, int, _cg_tmpl_google_protobuf_RepeatedField_float_const const*, int, char const*)
 {
 }
 

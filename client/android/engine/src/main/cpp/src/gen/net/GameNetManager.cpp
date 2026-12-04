@@ -806,17 +806,17 @@ GameNetManager::~GameNetManager()
   if ((iVar3 != ((uint32_t)__unres())) && (iVar4 = __unres(__nf<uint32_t>(this, 0x84) + -4,0xffffffff), iVar4 < 1)) {
   __unres(iVar3,auStack_2c);
   }
-  __unres(((uintptr_t)((uintptr_t)this) + 0x16));
+  __unres(((uintptr_t)((uintptr_t)this) + 0x58));
   iVar3 = __nf<uint32_t>(this, 0x44);
   while (iVar3 != 0) {
-  __unres(((uintptr_t)((uintptr_t)this) + 0xf),((uint32_t)__unres()));
+  __unres(((uintptr_t)((uintptr_t)this) + 0x3c),((uint32_t)__unres()));
   iVar4 = ((uint32_t)__unres());
   __unres(iVar3);
   iVar3 = iVar4;
   }
   iVar3 = __nf<uint32_t>(this, 0x28);
   while (iVar3 != 0) {
-  __unres(((uintptr_t)((uintptr_t)this) + 8),((uint32_t)__unres()));
+  __unres(((uintptr_t)((uintptr_t)this) + 0x20),((uint32_t)__unres()));
   iVar4 = ((uint32_t)__unres());
   __unres(iVar3);
   iVar3 = iVar4;

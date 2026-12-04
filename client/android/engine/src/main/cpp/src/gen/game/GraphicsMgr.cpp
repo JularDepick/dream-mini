@@ -87,7 +87,7 @@ void GraphicsMgr::removeGraphicsByPos(WCoord const&, int, int, bool)
 {
 }
 
-void GraphicsMgr::removeListen(_cg_tmpl_std_vector_int_std_allocator_int_const)
+void GraphicsMgr::removeListen(_cg_tmpl_std_vector_int_std_allocator_int_const const&)
 {
 }
 
@@ -107,7 +107,7 @@ void GraphicsMgr::snycCreateGraphicsText(long long, int, WCoord const&, char con
 {
 }
 
-void GraphicsMgr::snycRemoveGraphics(_cg_tmpl_std_vector_int_std_allocator_int_const)
+void GraphicsMgr::snycRemoveGraphics(_cg_tmpl_std_vector_int_std_allocator_int_const const&)
 {
 }
 

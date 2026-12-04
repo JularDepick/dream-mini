@@ -17,11 +17,11 @@ void EcosysMgrNormal::setDebugBiome(int arg1)
   return;
 }
 
-void EcosysMgrNormal::getGenEcosystems(_cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem, int, int, int, int)
+void EcosysMgrNormal::getGenEcosystems(_cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem&, int, int, int, int)
 {
 }
 
-void EcosysMgrNormal::getIndexEcosystems(_cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem, int, int, int, int)
+void EcosysMgrNormal::getIndexEcosystems(_cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem&, int, int, int, int)
 {
 }
 

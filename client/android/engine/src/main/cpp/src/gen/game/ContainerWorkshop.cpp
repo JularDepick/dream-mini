@@ -75,7 +75,7 @@ undefined4 ContainerWorkshop::canAddToChunk(Chunk*)
   return (undefined4)0;
 }
 
-undefined4 ContainerWorkshop::getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData, _cg_tmpl_google_protobuf_RepeatedField_float)
+undefined4 ContainerWorkshop::getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData*, _cg_tmpl_google_protobuf_RepeatedField_float*)
 {
   return (undefined4)0;
 }
@@ -171,11 +171,11 @@ void ContainerWorkshop::addVehicleRope(WCoord, WCoord, _cg_tmpl_std_vector_WCoor
 {
 }
 
-void ContainerWorkshop::attatchMeshByHost(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_PreBlockData_const)
+void ContainerWorkshop::attatchMeshByHost(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_PreBlockData_const const*)
 {
 }
 
-void ContainerWorkshop::calConnectCoreBlock(WCoord const&, int, bool, _cg_tmpl_std_map_WCoord_int_std_less_WCoord_std_allocator_std_pair_WCoord_const_int)
+void ContainerWorkshop::calConnectCoreBlock(WCoord const&, int, bool, _cg_tmpl_std_map_WCoord_int_std_less_WCoord_std_allocator_std_pair_WCoord_const_int const*)
 {
 }
 
@@ -268,7 +268,7 @@ void ContainerWorkshop::getCenterPos(WCoord)
 {
 }
 
-void ContainerWorkshop::getFromPartInfo(WCoord, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord)
+void ContainerWorkshop::getFromPartInfo(WCoord, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord&)
 {
 }
 
@@ -282,7 +282,7 @@ int ContainerWorkshop::getPartsNum(int, bool)
   return (int)0;
 }
 
-void ContainerWorkshop::getToPartInfo(WCoord, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord)
+void ContainerWorkshop::getToPartInfo(WCoord, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord&)
 {
 }
 
@@ -358,7 +358,7 @@ undefined4 ContainerWorkshop::isVehicleBlockRope(WCoord const& a1)
   return 0;
 }
 
-void ContainerWorkshop::onAttatchMeshByScene(_cg_tmpl_std_vector_PreBlocksData_std_allocator_PreBlocksData)
+void ContainerWorkshop::onAttatchMeshByScene(_cg_tmpl_std_vector_PreBlocksData_std_allocator_PreBlocksData&)
 {
 }
 

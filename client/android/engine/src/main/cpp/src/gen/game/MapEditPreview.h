@@ -30,9 +30,9 @@ public:
   void clearCustomSections();  // 0x00793f6c
   void clearPreBlocksMesh();  // 0x0079327c
   void copyPreview(int, int, WCoord);  // 0x00797200
-  void createPreMesh(_cg_tmpl_std_map_Section_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData_std_less_Section_std_allocator_std_pair_Section_const_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData);  // 0x007953c0
+  void createPreMesh(_cg_tmpl_std_map_Section_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData_std_less_Section_std_allocator_std_pair_Section_const_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData const*);  // 0x007953c0
   int * createPreMeshStack(_cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData, bool);  // 0x00796e38
-  void filterNoNeedShowPreBlock(_cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData);  // 0x00793944
+  void filterNoNeedShowPreBlock(_cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData*);  // 0x00793944
   void getCenterPosWihtBlocks(_cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData);  // 0x0079385c
   int * getPreBlocks();  // 0x00793534
   void getPreBlocksWithParam(MAP_EDIT_PARAM*, MAP_EDIT_POS*, ClientPlayer*);  // 0x00794498

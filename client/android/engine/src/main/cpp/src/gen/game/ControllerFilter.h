@@ -12,7 +12,7 @@ class ControllerFilter
 public:
   ControllerFilter();
   // ---- virtual functions, in vtable slot order ----
-  virtual uint preFilter(physx::PxFilterData const&, physx::PxShape const*, physx::PxRigidActor const*, _cg_tmpl_physx_PxFlags_physx_PxHitFlag_Enum_unsigned_short);  // vt[0]
+  virtual uint preFilter(physx::PxFilterData const&, physx::PxShape const*, physx::PxRigidActor const*, _cg_tmpl_physx_PxFlags_physx_PxHitFlag_Enum_unsigned_short&);  // vt[0]
   virtual undefined4 postFilter(physx::PxFilterData const&, physx::PxQueryHit const&);  // vt[1]
   virtual ~ControllerFilter();  // vt[2..3]
   // ---- fields (offset / type / confidence), from struct-extract ----

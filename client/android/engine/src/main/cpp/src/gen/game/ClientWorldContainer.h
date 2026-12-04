@@ -38,11 +38,11 @@ public:
   void getMachineAttribute(int, bool);  // 0x006fa928
   undefined4 getTombStoneContent();  // 0x006faae4
   undefined4 getTombStoneTitle();  // 0x006fa9b4
-  void reset(int, int, _cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData_const, int, _cg_tmpl_google_protobuf_RepeatedField_float_const, int, char const*);  // 0x006faeb0
+  void reset(int, int, _cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData_const const*, int, _cg_tmpl_google_protobuf_RepeatedField_float_const const*, int, char const*);  // 0x006faeb0
   void setBrushMonsterAttr(int, int, int, int, int, int, bool, bool);  // 0x006fb494
   void setPassword(int);  // 0x006fb1a8
   void setTombStoneTitle(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x006fb87c
-  void update(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData_const, int, _cg_tmpl_google_protobuf_RepeatedField_float_const, int, char const*);  // 0x006fa808
+  void update(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData_const const*, int, _cg_tmpl_google_protobuf_RepeatedField_float_const const*, int, char const*);  // 0x006fa808
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // high
   unsigned int f0008_u32;  // guess

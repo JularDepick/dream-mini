@@ -89,7 +89,7 @@ public:
   float getKnockbackResistance();  // 0x00cc4b60, 返回槽在 r0
   undefined4 getModAttrib(int);  // 0x00cc18a4
   float getRandomAttValueWithStatus(int);  // 0x00cc5a08, 返回槽在 r0
-  void getStatusAddAttInfo(int, _cg_tmpl_std_vector_StatusAttInfo_std_allocator_StatusAttInfo);  // 0x00cc4200
+  void getStatusAddAttInfo(int, _cg_tmpl_std_vector_StatusAttInfo_std_allocator_StatusAttInfo&);  // 0x00cc4200
   undefined4 hasBuff(int, int);  // 0x00cc1278
   undefined4 hasBuffByNature(int);  // 0x00cc1dcc
   char hasNeedSwitchTPSBuff();  // 0x00cc2068

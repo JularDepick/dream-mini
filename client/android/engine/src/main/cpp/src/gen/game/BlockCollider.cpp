@@ -120,7 +120,7 @@ void BlockCollider::canTriggerByCollided(int, ClientActor*, World*, WCoord const
 {
 }
 
-void BlockCollider::doCheckNeighbor(ClientActor*, World*, WCoord const&, _cg_tmpl_Ogre_HashTable_WCoord_WorldContainer_WCoordHashCoder, int, bool&)
+void BlockCollider::doCheckNeighbor(ClientActor*, World*, WCoord const&, _cg_tmpl_Ogre_HashTable_WCoord_WorldContainer_WCoordHashCoder&, int, bool&)
 {
 }
 

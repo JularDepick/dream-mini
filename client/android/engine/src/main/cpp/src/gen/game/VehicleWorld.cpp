@@ -300,7 +300,7 @@ void VehicleWorld::getGroupIdWithPos(WCoord const&)
 {
 }
 
-int VehicleWorld::getLinePowerLevelToForId(WCoord const&, _cg_tmpl_std_vector_int_std_allocator_int)
+int VehicleWorld::getLinePowerLevelToForId(WCoord const&, _cg_tmpl_std_vector_int_std_allocator_int&)
 {
   return (int)0;
 }

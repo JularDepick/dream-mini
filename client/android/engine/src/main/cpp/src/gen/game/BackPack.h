@@ -16,7 +16,7 @@ public:
   // ---- non-virtual member functions ----
   void ItemChangeForTrigger(bool, WCoord&, int, int, int);  // 0x009c6a24
   void ItemChangeForTrigger(bool, int, int, int);  // 0x009c6bb4
-  void addBackPackData(int, int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int);  // 0x009c4d1c
+  void addBackPackData(int, int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int const&);  // 0x009c4d1c
   undefined4 addCraftProduct(CraftingDef const*, PackContainer*, int);  // 0x009c4b4c
   void addItem(int, int, int);  // 0x009c2028
   int addItem(int, int, int, int, int const*, void*, char const*);  // 0x009c1f58
@@ -26,13 +26,13 @@ public:
   void afterChangeGrid(int);  // 0x009c1c40
   void attachContainer(BaseContainer*);  // 0x009c2a14
   undefined4 canPutItem(int);  // 0x009c29b4
-  undefined4 checkCanCraftNum(int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int);  // 0x009c36bc, 返回槽在 r0
+  undefined4 checkCanCraftNum(int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int const&);  // 0x009c36bc, 返回槽在 r0
   uint checkCraftingMaterial(int);  // 0x009c42c0
-  undefined4 checkOneMaterialCraftNum(int, int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int, bool);  // 0x009c2e0c, 返回槽在 r0
+  undefined4 checkOneMaterialCraftNum(int, int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int const&, bool);  // 0x009c2e0c, 返回槽在 r0
   void clearEnchant(int);  // 0x009c3030
   void clearPack();  // 0x009c2a8c
   void clearPackByType(int);  // 0x009c2a80
-  void consumeOneMaterial(int, int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int, bool);  // 0x009c2ea8
+  void consumeOneMaterial(int, int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int const&, bool);  // 0x009c2ea8
   void detachContainer(BaseContainer*);  // 0x009c2a48
   void discardItem(int, int);  // 0x009c2764
   void doCrafting(int, int*);  // 0x009c6310
@@ -79,13 +79,13 @@ public:
   void removeItemFromEquip(int, int);  // 0x009c7308
   int removeItemInNormalPack(int, int);  // 0x009c2204
   void replaceItem(int, int, int, int, int, int*, void*, char const*);  // 0x009c1c88
-  void setBackPackData(_cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int);  // 0x009c4948
+  void setBackPackData(_cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int const&);  // 0x009c4948
   void setCreateModeShortCut();  // 0x009c2ac8
   void setItem(int, int, int, char const*);  // 0x009c1ce0
   void setItemWithoutLimit(int, int, int, char const*, char const*);  // 0x009c3960
   undefined4 shiftMoveItem(int, int);  // 0x009c7074
   uint showRecipeProduct();  // 0x009c2f5c
-  void simulationDoCrafting(int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int, _cg_tmpl_std_vector_int_std_allocator_int, int, int);  // 0x009c4d60
+  void simulationDoCrafting(int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int const&, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int const&, _cg_tmpl_std_vector_int_std_allocator_int&, int, int);  // 0x009c4d60
   void sortPack(int, bool);  // 0x009c5e78
   void sortStorageBox();  // 0x009c5b2c
   void swapItem(int, int);  // 0x009c24c4

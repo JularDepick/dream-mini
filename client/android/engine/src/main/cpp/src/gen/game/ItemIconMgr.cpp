@@ -52,7 +52,7 @@ int ItemIconMgr::findItemIconDesc(int key)
   return (int)piVar1[2];
 }
 
-void ItemIconMgr::getIconTexture(int, _cg_tmpl_Ogre_TRect_int, Ogre::ColorQuad&)
+void ItemIconMgr::getIconTexture(int, _cg_tmpl_Ogre_TRect_int&, Ogre::ColorQuad&)
 {
 }
 

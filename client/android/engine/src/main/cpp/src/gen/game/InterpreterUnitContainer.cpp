@@ -81,7 +81,7 @@ undefined4 InterpreterUnitContainer::load(void const*)
   return (undefined4)0;
 }
 
-undefined4 InterpreterUnitContainer::getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData, _cg_tmpl_google_protobuf_RepeatedField_float)
+undefined4 InterpreterUnitContainer::getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData*, _cg_tmpl_google_protobuf_RepeatedField_float*)
 {
   return (undefined4)0;
 }
@@ -186,7 +186,7 @@ undefined4 InterpreterUnitContainer::getInputFromGridByLinePos(int, int)
   return (undefined4)0;
 }
 
-undefined4 InterpreterUnitContainer::interpreterOne(World*, WCoord const&, int, void *)
+undefined4 InterpreterUnitContainer::interpreterOne(World*, WCoord const&, int, void *&)
 {
   return (undefined4)0;
 }
@@ -196,7 +196,7 @@ undefined4 InterpreterUnitContainer::isTriggerItem(int)
   return (undefined4)0;
 }
 
-void InterpreterUnitContainer::parseInputGrid(BackPackGrid*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void InterpreterUnitContainer::parseInputGrid(BackPackGrid*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
 }
 

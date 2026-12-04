@@ -15,7 +15,6 @@ namespace io {
 class ConcatenatingInputStream : public google::protobuf::io::ZeroCopyInputStream
 {
 public:
-  ConcatenatingInputStream();
   ConcatenatingInputStream(google::protobuf::io::ZeroCopyInputStream* const*, int);
   // ---- virtual functions, in vtable slot order ----
   virtual ~ConcatenatingInputStream();  // vt[0..1]

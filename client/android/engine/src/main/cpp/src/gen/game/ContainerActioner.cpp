@@ -112,12 +112,12 @@ void ContainerActioner::ResetCtrledBlocks(World*)
 {
 }
 
-undefined4 ContainerActioner::getBanList(_cg_tmpl_std_vector_int_std_allocator_int)
+undefined4 ContainerActioner::getBanList(_cg_tmpl_std_vector_int_std_allocator_int&)
 {
   return (undefined4)0;
 }
 
-void ContainerActioner::parseStrData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_int_std_allocator_int)
+void ContainerActioner::parseStrData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_int_std_allocator_int&)
 {
 }
 

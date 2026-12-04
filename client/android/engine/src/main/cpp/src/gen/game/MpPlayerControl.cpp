@@ -41,7 +41,7 @@ void MpPlayerControl::digBlock(WCoord const&, DirectionType, int, DIG_METHOD_T)
 {
 }
 
-int MpPlayerControl::useItemSkill(int, int, int, Ogre::Vector3&, Ogre::Vector3&, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord, _cg_tmpl_std_vector_long_long_std_allocator_long_long, WCoord&)
+int MpPlayerControl::useItemSkill(int, int, int, Ogre::Vector3&, Ogre::Vector3&, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, _cg_tmpl_std_vector_long_long_std_allocator_long_long&, WCoord&)
 {
   return (int)0;
 }

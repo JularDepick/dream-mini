@@ -24,7 +24,7 @@ void ChunkViewer::leaveWorld(World*)
 {
 }
 
-void ChunkViewer::makeViewChunks(_cg_tmpl_std_vector_ChunkIndex_std_allocator_ChunkIndex, int, int, int)
+void ChunkViewer::makeViewChunks(_cg_tmpl_std_vector_ChunkIndex_std_allocator_ChunkIndex&, int, int, int)
 {
 }
 

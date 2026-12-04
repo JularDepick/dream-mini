@@ -14,7 +14,7 @@ TGenUnitShore::~TGenUnitShore()
   return;
 }
 
-void TGenUnitShore::genTerrainIDs(_cg_tmpl_std_vector_int_std_allocator_int, int, int, int, int)
+void TGenUnitShore::genTerrainIDs(_cg_tmpl_std_vector_int_std_allocator_int&, int, int, int, int)
 {
 }
 

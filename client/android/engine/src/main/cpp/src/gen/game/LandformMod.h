@@ -15,7 +15,7 @@ public:
   virtual ~LandformMod();  // vt[0..1]
   virtual void recursiveModify(World*, int, int, int, int, ChunkGenData&) = 0;  // vt[2] descendant own=__cxa_pure_virtual
   // ---- non-virtual member functions ----
-  void modifyLand(ChunkGenerator*, World*, int, int, ChunkGenData&, _cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem);  // 0x00e11e10
+  void modifyLand(ChunkGenerator*, World*, int, int, ChunkGenData&, _cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem*);  // 0x00e11e10
   // ---- fields (offset / type / confidence), from struct-extract ----
 };
 

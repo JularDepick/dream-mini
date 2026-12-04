@@ -18,7 +18,7 @@ public:
   void addResPackingFcm(FullyCustomModel*);  // 0x00772dec
   void clearReviewMesh();  // 0x00771004
   void converRelativePosByPlaceDir(WCoord&, int);  // 0x00771180
-  void createReviewMesh(_cg_tmpl_std_map_WCoord_std_vector_WCoord_std_allocator_WCoord_std_less_WCoord_std_allocator_std_pair_WCoord_const_std_vector_WCoord_std_allocator_WCoord, _cg_tmpl_std_map_WCoord_std_vector_WCoord_std_allocator_WCoord_std_less_WCoord_std_allocator_std_pair_WCoord_const_std_vector_WCoord_std_allocator_WCoord);  // 0x0077329c
+  void createReviewMesh(_cg_tmpl_std_map_WCoord_std_vector_WCoord_std_allocator_WCoord_std_less_WCoord_std_allocator_std_pair_WCoord_const_std_vector_WCoord_std_allocator_WCoord const&, _cg_tmpl_std_map_WCoord_std_vector_WCoord_std_allocator_WCoord_std_less_WCoord_std_allocator_std_pair_WCoord_const_std_vector_WCoord_std_allocator_WCoord const&);  // 0x0077329c
   undefined4 findPackingFcm(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00770e10
   uint getRealPlaceDir(int, int);  // 0x007711b4
   void handlePackingFcmItemUseResult(int);  // 0x00773e68

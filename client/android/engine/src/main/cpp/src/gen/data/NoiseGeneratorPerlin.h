@@ -10,7 +10,6 @@
 class NoiseGeneratorPerlin
 {
 public:
-  NoiseGeneratorPerlin();
   NoiseGeneratorPerlin(ChunkRandGen&);
   // ---- non-virtual member functions ----
   void populateNoiseArray(_cg_tmpl_std_vector_double_std_allocator_double, double, double, double, int, int, int, double, double, double, double);  // 0x00e13400

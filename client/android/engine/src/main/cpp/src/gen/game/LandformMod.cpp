@@ -10,7 +10,7 @@ LandformMod::~LandformMod()
 {
 }
 
-void LandformMod::modifyLand(ChunkGenerator*, World*, int, int, ChunkGenData&, _cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem)
+void LandformMod::modifyLand(ChunkGenerator*, World*, int, int, ChunkGenData&, _cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem*)
 {
 }
 

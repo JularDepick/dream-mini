@@ -46,7 +46,7 @@ public:
   void onSubtractItem(int, int);  // 0x00d777bc
   void searchForOtherItemsNearby();  // 0x00d782d4
   void setPickOnce(bool);  // 0x00d783f0
-  void setServerID(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00d783e0
+  void setServerID(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00d783e0
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // guess
   unsigned char _pad_0008[16];

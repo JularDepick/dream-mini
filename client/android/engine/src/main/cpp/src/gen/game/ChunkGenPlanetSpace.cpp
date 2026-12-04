@@ -78,7 +78,7 @@ bool ChunkGenPlanetSpace::canAddToWorld(WCoord&)
   return (bool)0;
 }
 
-void ChunkGenPlanetSpace::genAirlandOffsetHeights(_cg_tmpl_std_vector_int_std_allocator_int, int, int, int, int)
+void ChunkGenPlanetSpace::genAirlandOffsetHeights(_cg_tmpl_std_vector_int_std_allocator_int&, int, int, int, int)
 {
 }
 
@@ -90,7 +90,7 @@ void ChunkGenPlanetSpace::generateAirLandTerrain(ChunkGenData& a1, int a2, int a
 {
 }
 
-void ChunkGenPlanetSpace::initializeNoiseField(_cg_tmpl_std_vector_double_std_allocator_double, int, int, int, int, int, int)
+void ChunkGenPlanetSpace::initializeNoiseField(_cg_tmpl_std_vector_double_std_allocator_double&, int, int, int, int, int, int)
 {
 }
 
@@ -100,19 +100,19 @@ bool ChunkGenPlanetSpace::isAirland(int arg1)
   return ((uint32_t)((arg1 - 0x21)) < (uint32_t)(6));
 }
 
-void ChunkGenPlanetSpace::noise2AirlandChunkData(unsigned short*, int, int, int, _cg_tmpl_std_vector_double_std_allocator_double)
+void ChunkGenPlanetSpace::noise2AirlandChunkData(unsigned short*, int, int, int, _cg_tmpl_std_vector_double_std_allocator_double&)
 {
 }
 
-void ChunkGenPlanetSpace::noise2BottomChunkData(unsigned short*, int, int, int, _cg_tmpl_std_vector_double_std_allocator_double)
+void ChunkGenPlanetSpace::noise2BottomChunkData(unsigned short*, int, int, int, _cg_tmpl_std_vector_double_std_allocator_double&)
 {
 }
 
-void ChunkGenPlanetSpace::replaceEcosysBlocks(int, int, unsigned short*, _cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem)
+void ChunkGenPlanetSpace::replaceEcosysBlocks(int, int, unsigned short*, _cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem&)
 {
 }
 
-void ChunkGenPlanetSpace::replaceEcosysBlocks2(int, int, unsigned short*, _cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem)
+void ChunkGenPlanetSpace::replaceEcosysBlocks2(int, int, unsigned short*, _cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem&)
 {
 }
 

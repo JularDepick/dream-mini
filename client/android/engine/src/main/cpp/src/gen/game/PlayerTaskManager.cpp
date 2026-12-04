@@ -91,7 +91,7 @@ void PlayerTaskManager::save(flatbuffers::FlatBufferBuilder&)
 {
 }
 
-void PlayerTaskManager::syncTaskByEnterWorld(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_TaskInfoData_const)
+void PlayerTaskManager::syncTaskByEnterWorld(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_TaskInfoData_const const*)
 {
 }
 

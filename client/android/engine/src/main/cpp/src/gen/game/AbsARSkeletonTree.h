@@ -10,7 +10,7 @@ undefined4 checkBoneNamesMatch();  // 0x00fb1c38
 void clearTPose();  // 0x00fb1b80
 void createARBoneNodes(int);  // 0x00fb4c6c
 undefined4 getBoneCount();  // 0x00fb1b88
-void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3);  // 0x00fb3f0c
+void getCustomKeyFrameByArData(_cg_tmpl_std_vector_Ogre_FixedString_std_allocator_Ogre_FixedString&, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3&, _cg_tmpl_std_vector_Ogre_Quaternion_std_allocator_Ogre_Quaternion&, _cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3&);  // 0x00fb3f0c
 void getLocalVectors();  // 0x00fb2870
 undefined4 getRealAngle(Ogre::Vector3 const&, Ogre::Vector3 const&);  // 0x00fb1d2c
 undefined4 * getTranslate(int const&);  // 0x00fb1be4

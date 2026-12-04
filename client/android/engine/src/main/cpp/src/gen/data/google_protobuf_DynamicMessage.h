@@ -14,7 +14,6 @@ namespace protobuf {
 class DynamicMessage : public google::protobuf::Message
 {
 public:
-  DynamicMessage();
   DynamicMessage(_cg_ns_google_protobuf_DynamicMessage_TypeInfo*);
   // ---- virtual functions, in vtable slot order ----
   // vt[2][4][5][6][7][8][9][10][11][13][14][15][16][18] 原库 _ZTV 指向基类实现, 本类不覆盖 (逐槽证据: temp/ovrbatch/REPORT.md)

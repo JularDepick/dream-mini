@@ -64,7 +64,7 @@ undefined4 MiniCodeFileManager::isExist(char const*)
   return (undefined4)0;
 }
 
-void MiniCodeFileManager::readFromFile(char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void MiniCodeFileManager::readFromFile(char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
 }
 
@@ -72,7 +72,7 @@ void MiniCodeFileManager::removeDirectory(char const*)
 {
 }
 
-void MiniCodeFileManager::removeDirectorySpec(char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void MiniCodeFileManager::removeDirectorySpec(char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char&, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
 }
 

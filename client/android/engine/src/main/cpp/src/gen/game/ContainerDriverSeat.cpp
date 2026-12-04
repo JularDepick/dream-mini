@@ -98,7 +98,7 @@ undefined1 ContainerDriverSeat::getPartData(WCoord)
   return (undefined1)0;
 }
 
-void ContainerDriverSeat::resetPartData(_cg_tmpl_std_vector_SeatPartData_std_allocator_SeatPartData)
+void ContainerDriverSeat::resetPartData(_cg_tmpl_std_vector_SeatPartData_std_allocator_SeatPartData&)
 {
 }
 

@@ -19,7 +19,7 @@ public:
   int * getInteractState(PLAYERST_TYPE);  // 0x00981614
   bool getKeepState(PLAYERST_TYPE);  // 0x009815ec
   bool getNeedSyncState(PLAYERST_TYPE);  // 0x00981608
-  int regListen(PLAYERST_TYPE, _cg_tmpl_std_function_void_const);  // 0x00981ad0
+  int regListen(PLAYERST_TYPE, _cg_tmpl_std_function_void_const const&);  // 0x00981ad0
   void setState(PLAYERST_TYPE, bool);  // 0x00981734
   void setStateReal(PLAYERST_TYPE, bool);  // 0x009816dc
   void tick();  // 0x00981888

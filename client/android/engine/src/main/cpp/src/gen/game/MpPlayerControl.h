@@ -20,7 +20,7 @@ public:
   virtual int interactActor(ClientActor*, int, bool);  // vt[193] aligned-to-base:PlayerControl
   virtual void interactBlock(WCoord const&, DirectionType, Ogre::Vector3 const&);  // vt[194]
   virtual void digBlock(WCoord const&, DirectionType, int, DIG_METHOD_T);  // vt[195] aligned-to-base:PlayerControl
-  virtual int useItemSkill(int, int, int, Ogre::Vector3&, Ogre::Vector3&, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord, _cg_tmpl_std_vector_long_long_std_allocator_long_long, WCoord&);  // vt[198]
+  virtual int useItemSkill(int, int, int, Ogre::Vector3&, Ogre::Vector3&, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, _cg_tmpl_std_vector_long_long_std_allocator_long_long&, WCoord&);  // vt[198]
   virtual void doSpecialSkill();  // vt[199] aligned-to-base:PlayerControl
   virtual void doKickBall(int, float, ClientActor*);  // vt[202]
   virtual undefined4 doCatchBall(ClientActor*);  // vt[203] aligned-to-base:PlayerControl

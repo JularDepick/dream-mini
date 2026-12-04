@@ -7,21 +7,21 @@
 
 namespace jsonxx {
 void assertion(char const*, int, char const*, bool);  // 0x01639514
-bool match(char const*, _cg_tmpl_std_basic_istream_char_std_char_traits_char);  // 0x016397e0
-void parse_array(_cg_tmpl_std_basic_istream_char_std_char_traits_char, jsonxx::Array&);  // 0x0163d6a4
-void parse_bool(_cg_tmpl_std_basic_istream_char_std_char_traits_char, bool&);  // 0x0163987c
-undefined4 parse_comment(_cg_tmpl_std_basic_istream_char_std_char_traits_char);  // 0x016396e8
-bool parse_identifier(_cg_tmpl_std_basic_istream_char_std_char_traits_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0163955c
-uint parse_null(_cg_tmpl_std_basic_istream_char_std_char_traits_char);  // 0x016398b0
-bool parse_number(_cg_tmpl_std_basic_istream_char_std_char_traits_char, long double&);  // 0x01639698
-void parse_object(_cg_tmpl_std_basic_istream_char_std_char_traits_char, jsonxx::Object&);  // 0x0163d3d4
-int parse_string(_cg_tmpl_std_basic_istream_char_std_char_traits_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x016398d4
-void parse_value(_cg_tmpl_std_basic_istream_char_std_char_traits_char, jsonxx::Value&);  // 0x0163d53c
-int * reformat(_cg_tmpl_std_basic_istream_char_std_char_traits_char);  // 0x0163dcb0
+bool match(char const*, _cg_tmpl_std_basic_istream_char_std_char_traits_char&);  // 0x016397e0
+void parse_array(_cg_tmpl_std_basic_istream_char_std_char_traits_char&, jsonxx::Array&);  // 0x0163d6a4
+void parse_bool(_cg_tmpl_std_basic_istream_char_std_char_traits_char&, bool&);  // 0x0163987c
+undefined4 parse_comment(_cg_tmpl_std_basic_istream_char_std_char_traits_char&);  // 0x016396e8
+bool parse_identifier(_cg_tmpl_std_basic_istream_char_std_char_traits_char&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x0163955c
+uint parse_null(_cg_tmpl_std_basic_istream_char_std_char_traits_char&);  // 0x016398b0
+bool parse_number(_cg_tmpl_std_basic_istream_char_std_char_traits_char&, long double&);  // 0x01639698
+void parse_object(_cg_tmpl_std_basic_istream_char_std_char_traits_char&, jsonxx::Object&);  // 0x0163d3d4
+int parse_string(_cg_tmpl_std_basic_istream_char_std_char_traits_char&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x016398d4
+void parse_value(_cg_tmpl_std_basic_istream_char_std_char_traits_char&, jsonxx::Value&);  // 0x0163d53c
+int * reformat(_cg_tmpl_std_basic_istream_char_std_char_traits_char&);  // 0x0163dcb0
 undefined4 reformat(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0163dd88
-undefined4 validate(_cg_tmpl_std_basic_istream_char_std_char_traits_char);  // 0x0163da44
+undefined4 validate(_cg_tmpl_std_basic_istream_char_std_char_traits_char&);  // 0x0163da44
 undefined4 validate(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0163daec
-undefined4 xml(_cg_tmpl_std_basic_istream_char_std_char_traits_char, unsigned int);  // 0x0163df50
+undefined4 xml(_cg_tmpl_std_basic_istream_char_std_char_traits_char&, unsigned int);  // 0x0163df50
 undefined4 xml(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, unsigned int);  // 0x0163e158
 }
 

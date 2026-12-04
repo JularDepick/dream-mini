@@ -2,9 +2,6 @@
 // class: google::protobuf::DynamicMessage
 #include "gen/data/google_protobuf_DynamicMessage.h"
 
-google::protobuf::DynamicMessage::DynamicMessage()
-{
-}
 
 google::protobuf::DynamicMessage::~DynamicMessage()
 {

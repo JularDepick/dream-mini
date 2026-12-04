@@ -15,9 +15,9 @@ public:
   virtual ~SandBoxManager();  // vt[0..1]
   // ---- non-virtual member functions ----
   void DoEvent(unsigned short, unsigned char, unsigned long, char*, int);  // 0x009f3498
-  void action_get_enginestate(int, jsonxx::Array*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x009f2ea8
-  void action_set_accountauth(int, jsonxx::Array*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x009f3558
-  void addAction(unsigned int, _cg_tmpl_void_SandBoxManager_int_jsonxx_Array_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x009f3720
+  void action_get_enginestate(int, jsonxx::Array*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x009f2ea8
+  void action_set_accountauth(int, jsonxx::Array*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x009f3558
+  void addAction(unsigned int, _cg_tmpl_void_SandBoxManager_int_jsonxx_Array_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x009f3720
   void doAction(int, char const*);  // 0x009f306c
   void doAction(int, jsonxx::Array*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x009f3174
   void doActionRet(int, char const*);  // 0x009f305c

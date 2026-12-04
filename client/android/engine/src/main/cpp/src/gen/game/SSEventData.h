@@ -27,7 +27,7 @@ public:
   void OnItem(char const*, ObserverEvent const*);  // 0x00f8da5c
   void OnPlot(char const*, ObserverEvent const*);  // 0x00f8dbd4
   undefined4 RegEvent(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00f8ddf0
-  void TransformEventName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00f8d508
+  void TransformEventName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00f8d508
   void UnregAllEvents();  // 0x00f8d7fc
   undefined4 UnregEvent(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00f8e158
   // ---- fields (offset / type / confidence), from struct-extract ----

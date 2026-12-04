@@ -6,7 +6,7 @@
 #include "gen/types.h"
 
 namespace BlockGeomTemplate {
-void genGeom(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, _cg_tmpl_std_vector_unsigned_int_std_allocator_unsigned_int, Ogre::FixedString const&);  // 0x007832b0
+void genGeom(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, _cg_tmpl_std_vector_unsigned_int_std_allocator_unsigned_int&, Ogre::FixedString const&);  // 0x007832b0
 void getBoundBox(WCoord&, WCoord&, unsigned int, float, int, bool);  // 0x00781ea0
 void getClippedFaceVerts(BlockGeomMeshInfo&, unsigned int, float, float, float, float);  // 0x0078301c
 uint getFaceVerts(BlockGeomMeshInfo&, unsigned int, GetGeomDesc const*);  // 0x00782a48
@@ -20,16 +20,16 @@ int getMeshCount();  // 0x00781e10
 bool getMeshVerts(GeomRawVertex*&, unsigned short*&, unsigned int&, unsigned int&, unsigned int);  // 0x00781e44
 void getModelFaceVerts(BlockGeomMeshInfo&, unsigned int, int, float, float, float, int);  // 0x00782f80
 void getMorphCubeFaceVerts(BlockGeomMeshInfo&, unsigned int, float*, Ogre::Matrix3 const*);  // 0x00782fc0
-int getPhisicMeshBitBase(char*, _cg_tmpl_std_vector_BlockGeomMeshInfo_std_allocator_BlockGeomMeshInfo);  // 0x0077ea24
+int getPhisicMeshBitBase(char*, _cg_tmpl_std_vector_BlockGeomMeshInfo_std_allocator_BlockGeomMeshInfo&);  // 0x0077ea24
 undefined4 getPhisicMeshBitBaseCache(char*);  // 0x0077e900
-int getPhisicMeshBitBaseWithType(char*, _cg_tmpl_std_vector_BlockGeomMeshInfo_std_allocator_BlockGeomMeshInfo, int, int);  // 0x0077f15c
+int getPhisicMeshBitBaseWithType(char*, _cg_tmpl_std_vector_BlockGeomMeshInfo_std_allocator_BlockGeomMeshInfo&, int, int);  // 0x0077f15c
 void initGetGeomDesc(GetGeomDesc&);  // 0x0077b424
 void loadFromJson(jsonxx::Object&, GameMod*);  // 0x00781578
 void loadFromModelModelFile(Ogre::XMLNode&);  // 0x0077def0
 void loadFromModelNotModelFile(Ogre::XMLNode&, BlockGeomTemplate::MeshConfig&);  // 0x0077e1d8
 void loadFromXML(Ogre::XMLNode&);  // 0x0077e408
 void loadMeshSync();  // 0x00781d74
-void loadMeshSyncModelFile(char const*, _cg_tmpl_std_vector_BlockGeomTemplate_MeshConfig_std_allocator_BlockGeomTemplate_MeshConfig);  // 0x00781c5c
+void loadMeshSyncModelFile(char const*, _cg_tmpl_std_vector_BlockGeomTemplate_MeshConfig_std_allocator_BlockGeomTemplate_MeshConfig&);  // 0x00781c5c
 void loadMeshSyncNotModelFile(BlockGeomTemplate::MeshConfig&);  // 0x0077d7fc
 void loadQuad(BlockGeomMesh*, GeomRawVertex&, GeomRawVertex&, GeomRawVertex&, GeomRawVertex&);  // 0x0077d43c
 void loadQuad(BlockGeomMesh*, Ogre::XMLNode&);  // 0x0077cfb8

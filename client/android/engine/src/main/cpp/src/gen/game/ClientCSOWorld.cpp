@@ -97,7 +97,7 @@ int ClientCSOWorld::getMapServer()
   return (int)0;
 }
 
-void ClientCSOWorld::getS2(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void ClientCSOWorld::getS2(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
 }
 
@@ -303,7 +303,7 @@ int ClientCSOWorld::unzipFile2StdioDirAndDecrypt(char const*, char const*, char 
   return (int)0;
 }
 
-int ClientCSOWorld::uploadTempFile(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_function_void_int_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+int ClientCSOWorld::uploadTempFile(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_function_void_int_std_basic_string_char_std_char_traits_char_std_allocator_char_const const&)
 {
   return (int)0;
 }

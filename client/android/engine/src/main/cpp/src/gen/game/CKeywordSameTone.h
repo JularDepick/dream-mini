@@ -17,7 +17,7 @@ public:
   virtual void Release();  // vt[0]
   virtual undefined4 Filtrate(char*, int, int&);  // vt[1]
   virtual undefined4 getWord();  // vt[2]
-  virtual void SetKeyword(_cg_tmpl_std_vector_CKeyword_std_allocator_CKeyword, int, unsigned short, unsigned char);  // vt[3]
+  virtual void SetKeyword(_cg_tmpl_std_vector_CKeyword_std_allocator_CKeyword*, int, unsigned short, unsigned char);  // vt[3]
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_ptr;  // certain
   unsigned short f0008_u16;  // guess

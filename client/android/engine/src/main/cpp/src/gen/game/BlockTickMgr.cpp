@@ -51,7 +51,7 @@ void BlockTickMgr::getActiveChunks()
 {
 }
 
-void BlockTickMgr::getChunkPendingSchedule(_cg_tmpl_std_vector_ScheduleBlock_const_std_allocator_ScheduleBlock_const, Chunk*)
+void BlockTickMgr::getChunkPendingSchedule(_cg_tmpl_std_vector_ScheduleBlock_const_std_allocator_ScheduleBlock_const const&, Chunk*)
 {
 }
 

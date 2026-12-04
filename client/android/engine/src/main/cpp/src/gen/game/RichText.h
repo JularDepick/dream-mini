@@ -24,16 +24,16 @@ public:
   virtual void setAbsRect(float, float, float, float);  // vt[16]
   virtual void resizeRect(int, int);  // vt[17]
   virtual undefined4 OnInputMessage(Ogre::InputEvent const&);  // vt[23] aligned-to-base:Frame
-  virtual void FindFrameOnPoint(int, int, _cg_tmpl_std_vector_Frame_std_allocator_Frame);  // vt[28]
+  virtual void FindFrameOnPoint(int, int, _cg_tmpl_std_vector_Frame_std_allocator_Frame&);  // vt[28]
   // ---- non-virtual member functions ----
   void AddRenderText(char const*, Ogre::ColorQuad const&);  // 0x00f32418
   void AddText(char const*, int, int, int);  // 0x00f34b40
   void Clear();  // 0x00f330fc
   void CopyMembers(RichText*);  // 0x00f3236c
-  void DrawFace(RichTextFace*, _cg_tmpl_Ogre_TRect_float_const, unsigned int, int&, Ogre::DrawRect*);  // 0x00f342a4
+  void DrawFace(RichTextFace*, _cg_tmpl_Ogre_TRect_float_const const&, unsigned int, int&, Ogre::DrawRect*);  // 0x00f342a4
   void DrawFaceHighlightBackTex(RFPoint const&, RFSize const&, int&, Ogre::DrawRect*);  // 0x00f340ac
-  void DrawNormalText(RichTextText const*, _cg_tmpl_Ogre_TRect_float_const, unsigned int);  // 0x00f33c7c
-  void DrawPicture(RichTextPicture*, _cg_tmpl_Ogre_TRect_float_const, unsigned int, int&, Ogre::DrawRect*);  // 0x00f346d8
+  void DrawNormalText(RichTextText const*, _cg_tmpl_Ogre_TRect_float_const const&, unsigned int);  // 0x00f33c7c
+  void DrawPicture(RichTextPicture*, _cg_tmpl_Ogre_TRect_float_const const&, unsigned int, int&, Ogre::DrawRect*);  // 0x00f346d8
   void FinishDrawFace(RichTextFace*, RFPoint const&, RFPoint const&, RFSize const&, RFSize const&, int&, Ogre::DrawRect*);  // 0x00f3419c
   void FinishDrawNormalText(RichTextText const*, RFPoint const&, _cg_tmpl_Ogre_TRect_float_const, unsigned int);  // 0x00f33af8
   void FinishDrawPicture(RFPoint const&, RFPoint const&, RFSize const&, RFSize const&, int&, Ogre::DrawRect*);  // 0x00f3461c

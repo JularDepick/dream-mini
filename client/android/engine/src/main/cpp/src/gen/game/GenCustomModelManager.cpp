@@ -11,7 +11,7 @@ GenCustomModelManager::~GenCustomModelManager()
 {
 }
 
-void GenCustomModelManager::addFullyModelData(Ogre::FixedString, _cg_tmpl_std_vector_Ogre_MeshData_std_allocator_Ogre_MeshData)
+void GenCustomModelManager::addFullyModelData(Ogre::FixedString, _cg_tmpl_std_vector_Ogre_MeshData_std_allocator_Ogre_MeshData*)
 {
 }
 

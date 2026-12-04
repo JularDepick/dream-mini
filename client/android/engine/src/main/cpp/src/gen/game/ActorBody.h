@@ -51,7 +51,7 @@ public:
   void getBindPointPos(int, int&, int&, int&);  // 0x00cd3f34
   undefined4 getBodyDir();  // 0x00cd6870
   int getCurMotionName();  // 0x00cd8350
-  int getCurPlayAnimIds(_cg_tmpl_std_vector_int_std_allocator_int);  // 0x00cdad60
+  int getCurPlayAnimIds(_cg_tmpl_std_vector_int_std_allocator_int&);  // 0x00cdad60
   undefined4 getEntity();  // 0x00cd5d38
   undefined4 getForward();  // 0x00cd711c
   int getHPChangeTextMgr();  // 0x00cd4d90

@@ -32,7 +32,7 @@ public:
   void leaveWorld();  // 0x0076aebc
   void loadMapImportCustomModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0076b0d8
   void loadMapImportCustomModelData(long long, int, int);  // 0x0076c4e0
-  void loadOneMapImportCustomModelData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0076ca40
+  void loadOneMapImportCustomModelData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x0076ca40
   void loadOneModImportCustomRes(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool);  // 0x00770148
   void loadPreImportCustomModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0076dba4
   void loadResImportCustomModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0076b3b4

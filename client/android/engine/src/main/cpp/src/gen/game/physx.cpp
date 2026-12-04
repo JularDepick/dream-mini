@@ -187,35 +187,35 @@ void physx::PxVehicleCopyDynamicsData(physx::PxVehicleCopyDynamicsMap const&, ph
 {
 }
 
-void physx::PxVehicleDrive4WSmoothAnalogRawInputsAndSetAnalogInputs(physx::PxVehiclePadSmoothingData const&, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const, physx::PxVehicleDrive4WRawInputData const&, float, bool, physx::PxVehicleDrive4W&)
+void physx::PxVehicleDrive4WSmoothAnalogRawInputsAndSetAnalogInputs(physx::PxVehiclePadSmoothingData const&, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const const&, physx::PxVehicleDrive4WRawInputData const&, float, bool, physx::PxVehicleDrive4W&)
 {
 }
 
-void physx::PxVehicleDrive4WSmoothDigitalRawInputsAndSetAnalogInputs(physx::PxVehicleKeySmoothingData const&, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const, physx::PxVehicleDrive4WRawInputData const&, float, bool, physx::PxVehicleDrive4W&)
+void physx::PxVehicleDrive4WSmoothDigitalRawInputsAndSetAnalogInputs(physx::PxVehicleKeySmoothingData const&, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const const&, physx::PxVehicleDrive4WRawInputData const&, float, bool, physx::PxVehicleDrive4W&)
 {
 }
 
-void physx::PxVehicleDriveCustomSmoothAnalogRawInputsAndSetAnalogInputs(physx::PxVehiclePadSmoothingData const&, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const, physx::PxVehicleDriveCustomRawInputData const&, float, bool, physx::PxVehicleDriveCustom&)
+void physx::PxVehicleDriveCustomSmoothAnalogRawInputsAndSetAnalogInputs(physx::PxVehiclePadSmoothingData const&, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const const&, physx::PxVehicleDriveCustomRawInputData const&, float, bool, physx::PxVehicleDriveCustom&)
 {
 }
 
-void physx::PxVehicleDriveCustomSmoothDigitalRawInputsAndSetAnalogInputs(physx::PxVehicleKeySmoothingData const&, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const, physx::PxVehicleDriveCustomRawInputData const&, float, bool, physx::PxVehicleDriveCustom&)
+void physx::PxVehicleDriveCustomSmoothDigitalRawInputsAndSetAnalogInputs(physx::PxVehicleKeySmoothingData const&, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const const&, physx::PxVehicleDriveCustomRawInputData const&, float, bool, physx::PxVehicleDriveCustom&)
 {
 }
 
-void physx::PxVehicleDriveNWSmoothAnalogRawInputsAndSetAnalogInputs(physx::PxVehiclePadSmoothingData const&, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const, physx::PxVehicleDriveNWRawInputData const&, float, bool, physx::PxVehicleDriveNW&)
+void physx::PxVehicleDriveNWSmoothAnalogRawInputsAndSetAnalogInputs(physx::PxVehiclePadSmoothingData const&, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const const&, physx::PxVehicleDriveNWRawInputData const&, float, bool, physx::PxVehicleDriveNW&)
 {
 }
 
-void physx::PxVehicleDriveNWSmoothDigitalRawInputsAndSetAnalogInputs(physx::PxVehicleKeySmoothingData const&, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const, physx::PxVehicleDriveNWRawInputData const&, float, bool, physx::PxVehicleDriveNW&)
+void physx::PxVehicleDriveNWSmoothDigitalRawInputsAndSetAnalogInputs(physx::PxVehicleKeySmoothingData const&, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const const&, physx::PxVehicleDriveNWRawInputData const&, float, bool, physx::PxVehicleDriveNW&)
 {
 }
 
-void physx::PxVehicleDriveSmoothAnalogRawInputsAndSetAnalogInputs(physx::PxVehiclePadSmoothingData const&, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const, physx::PxVehicleDrive4WRawInputData const&, float, bool, physx::PxVehicleWheels const&, physx::PxVehicleDriveDynData&)
+void physx::PxVehicleDriveSmoothAnalogRawInputsAndSetAnalogInputs(physx::PxVehiclePadSmoothingData const&, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const const&, physx::PxVehicleDrive4WRawInputData const&, float, bool, physx::PxVehicleWheels const&, physx::PxVehicleDriveDynData&)
 {
 }
 
-void physx::PxVehicleDriveSmoothDigitalRawInputsAndSetAnalogInputs(physx::PxVehicleKeySmoothingData const&, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const, physx::PxVehicleDrive4WRawInputData const&, float, bool, physx::PxVehicleWheels const&, physx::PxVehicleDriveDynData&)
+void physx::PxVehicleDriveSmoothDigitalRawInputsAndSetAnalogInputs(physx::PxVehicleKeySmoothingData const&, _cg_tmpl_physx_PxFixedSizeLookupTable_8u_const const&, physx::PxVehicleDrive4WRawInputData const&, float, bool, physx::PxVehicleWheels const&, physx::PxVehicleDriveDynData&)
 {
 }
 
@@ -261,11 +261,11 @@ void physx::PxVehicleShiftOrigin(physx::PxVec3 const&, unsigned int, physx::PxVe
 {
 }
 
-void physx::PxVehicleSuspensionRaycasts(physx::PxBatchQuery*, unsigned int, physx::PxVehicleWheels**, unsigned int, _cg_tmpl_physx_PxBatchQueryResult_physx_PxRaycastHit, bool const*)
+void physx::PxVehicleSuspensionRaycasts(physx::PxBatchQuery*, unsigned int, physx::PxVehicleWheels**, unsigned int, _cg_tmpl_physx_PxBatchQueryResult_physx_PxRaycastHit*, bool const*)
 {
 }
 
-void physx::PxVehicleSuspensionSweeps(physx::PxBatchQuery*, unsigned int, physx::PxVehicleWheels**, unsigned int, _cg_tmpl_physx_PxBatchQueryResult_physx_PxSweepHit, unsigned short, bool const*, float, float)
+void physx::PxVehicleSuspensionSweeps(physx::PxBatchQuery*, unsigned int, physx::PxVehicleWheels**, unsigned int, _cg_tmpl_physx_PxBatchQueryResult_physx_PxSweepHit*, unsigned short, bool const*, float, float)
 {
 }
 
@@ -281,7 +281,7 @@ void physx::PxVehicleUpdates(float, physx::PxVec3 const&, physx::PxVehicleDrivab
 {
 }
 
-int physx::PxcCacheLocalContacts(physx::PxcNpThreadContext&, physx::Gu::Cache&, physx::PxTransform const&, physx::PxTransform const&, void *, physx::Gu::GeometryUnion const&, physx::Gu::GeometryUnion const&)
+int physx::PxcCacheLocalContacts(physx::PxcNpThreadContext&, physx::Gu::Cache&, physx::PxTransform const&, physx::PxTransform const&, void * const&, physx::Gu::GeometryUnion const&, physx::Gu::GeometryUnion const&)
 {
   return (int)0;
 }

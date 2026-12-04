@@ -17,7 +17,7 @@ public:
   void banItem(int, bool);  // 0x00a6ea50
   bool canCSPermit(int, int, int);  // 0x00a6f6d8
   undefined4 canInteractorActor(int);  // 0x00a6e800
-  undefined4 * canInteractorBlock(int, int, int, _cg_tmpl_std_vector_CSPermitBitType_std_allocator_CSPermitBitType);  // 0x00a6f7b8, 返回槽在 r0
+  undefined4 * canInteractorBlock(int, int, int, _cg_tmpl_std_vector_CSPermitBitType_std_allocator_CSPermitBitType&);  // 0x00a6f7b8, 返回槽在 r0
   bool canPermit(int, int, int);  // 0x00a6f184
   undefined4 canUseItem(int, int);  // 0x00a6f1f4, 返回槽在 r0
   int changeToRealHost(int);  // 0x00a6e924

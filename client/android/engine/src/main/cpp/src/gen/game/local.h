@@ -6,9 +6,9 @@
 #include "gen/types.h"
 
 namespace local {
-undefined4 * addExpandPoint(local::ExpandPoint const&, _cg_tmpl_physx_shdfnd_Array_local_ExpandPoint_physx_shdfnd_ReflectionAllocator_local_ExpandPoint);  // 0x011a6d08
+undefined4 * addExpandPoint(local::ExpandPoint const&, _cg_tmpl_physx_shdfnd_Array_local_ExpandPoint_physx_shdfnd_ReflectionAllocator_local_ExpandPoint&);  // 0x011a6d08
 void computeOBBSIMD(unsigned int, physx::shdfnd::aos::Vec4V const*, physx::shdfnd::aos::Vec4V&, physx::shdfnd::aos::Vec4V const&, physx::shdfnd::aos::Vec4V&);  // 0x011bc7b8
-void getExpandPoint(local::QuickHullHalfEdge const&, local::ExpandPoint&, _cg_tmpl_physx_shdfnd_Array_unsigned_int_physx_shdfnd_ReflectionAllocator_unsigned_int_const);  // 0x011a2138
+void getExpandPoint(local::QuickHullHalfEdge const&, local::ExpandPoint&, _cg_tmpl_physx_shdfnd_Array_unsigned_int_physx_shdfnd_ReflectionAllocator_unsigned_int_const const*);  // 0x011a2138
 }
 
 #endif

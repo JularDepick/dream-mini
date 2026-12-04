@@ -27,15 +27,15 @@ void ChunkGenNormal::generateTerrain(unsigned short* a1, int a2, int a3)
 {
 }
 
-void ChunkGenNormal::initializeNoiseField(_cg_tmpl_std_vector_double_std_allocator_double, int, int, int, int, int, int)
+void ChunkGenNormal::initializeNoiseField(_cg_tmpl_std_vector_double_std_allocator_double&, int, int, int, int, int, int)
 {
 }
 
-void ChunkGenNormal::noise2ChunkData(unsigned short*, int, int, int, _cg_tmpl_std_vector_double_std_allocator_double)
+void ChunkGenNormal::noise2ChunkData(unsigned short*, int, int, int, _cg_tmpl_std_vector_double_std_allocator_double&)
 {
 }
 
-void ChunkGenNormal::replaceEcosysBlocks(int, int, unsigned short*, _cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem)
+void ChunkGenNormal::replaceEcosysBlocks(int, int, unsigned short*, _cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem&)
 {
 }
 

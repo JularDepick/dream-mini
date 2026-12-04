@@ -51,18 +51,18 @@ undefined4 * boundingRect(cv::_InputArray const&);  // 0x017bb900
 void boxFilter(cv::_InputArray const&, cv::_OutputArray const&, int, _cg_tmpl_cv_Size_int, _cg_tmpl_cv_Point_int, bool, int);  // 0x01808308
 void calcBackProject(cv::Mat const*, int, int const*, _cg_ns_cv_SparseMat&, cv::_OutputArray const&, float const**, double, bool);  // 0x017e9e08
 void calcBackProject(cv::Mat const*, int, int const*, cv::_InputArray const&, cv::_OutputArray const&, float const**, double, bool);  // 0x017e8240
-void calcBackProject(cv::_InputArray const&, _cg_tmpl_std_vector_int_std_allocator_int_const, cv::_InputArray const&, cv::_OutputArray const&, _cg_tmpl_std_vector_float_std_allocator_float_const, double);  // 0x017eaad4
+void calcBackProject(cv::_InputArray const&, _cg_tmpl_std_vector_int_std_allocator_int_const const&, cv::_InputArray const&, cv::_OutputArray const&, _cg_tmpl_std_vector_float_std_allocator_float_const const&, double);  // 0x017eaad4
 void calcCovarMatrix(cv::Mat const*, int, cv::Mat&, cv::Mat&, int, int);  // 0x0179b9f0
 void calcCovarMatrix(cv::_InputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, int, int);  // 0x0179a750
 void calcHist(cv::Mat const*, int, int const*, cv::_InputArray const&, _cg_ns_cv_SparseMat&, int, int const*, float const**, bool, bool);  // 0x017e7af8
 void calcHist(cv::Mat const*, int, int const*, cv::_InputArray const&, cv::_OutputArray const&, int, int const*, float const**, bool, bool);  // 0x017e43f8
-void calcHist(cv::_InputArray const&, _cg_tmpl_std_vector_int_std_allocator_int_const, cv::_InputArray const&, cv::_OutputArray const&, _cg_tmpl_std_vector_int_std_allocator_int_const, _cg_tmpl_std_vector_float_std_allocator_float_const, bool);  // 0x017e7bb8
+void calcHist(cv::_InputArray const&, _cg_tmpl_std_vector_int_std_allocator_int_const const&, cv::_InputArray const&, cv::_OutputArray const&, _cg_tmpl_std_vector_int_std_allocator_int_const const&, _cg_tmpl_std_vector_float_std_allocator_float_const const&, bool);  // 0x017e7bb8
 void cartToPolar(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, bool);  // 0x01779190
 undefined1 checkHardwareSupport(int);  // 0x016e223c
 uint checkIntegerRange(cv::Mat, _cg_tmpl_cv_Point_int, int, int, double&);  // 0x01777cf0
-int checkRange(cv::_InputArray const&, bool, _cg_tmpl_cv_Point_int, double, double);  // 0x0177ac38
+int checkRange(cv::_InputArray const&, bool, _cg_tmpl_cv_Point_int*, double, double);  // 0x0177ac38
 bool checkScalar(cv::Mat const&, int, int, int);  // 0x0172a6a4
-void circle(cv::Mat&, _cg_tmpl_cv_Point_int, int, _cg_tmpl_cv_Scalar_double_const, int, int, int);  // 0x01822fdc
+void circle(cv::Mat&, _cg_tmpl_cv_Point_int, int, _cg_tmpl_cv_Scalar_double_const const&, int, int, int);  // 0x01822fdc
 void clearSeq(CvSeq*);  // 0x0175cba0
 void clipLine(_cg_tmpl_cv_Rect_int, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point_int);  // 0x0181fabc
 void clipLine(_cg_tmpl_cv_Size_int, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point_int);  // 0x0181f204
@@ -78,14 +78,14 @@ void convertScaleAbs(cv::_InputArray const&, cv::_OutputArray const&, double, do
 void convertScaleData_(void const*, void*, int, double, double);  // 0x016a3cac
 void convexHull(cv::_InputArray const&, cv::_OutputArray const&, bool, bool);  // 0x017bc800
 void convexityDefects(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&);  // 0x017bced8
-void copyMakeBorder(cv::_InputArray const&, cv::_OutputArray const&, int, int, int, int, int, _cg_tmpl_cv_Scalar_double_const);  // 0x01816178
+void copyMakeBorder(cv::_InputArray const&, cv::_OutputArray const&, int, int, int, int, int, _cg_tmpl_cv_Scalar_double_const const&);  // 0x01816178
 int countNonZero(cv::_InputArray const&);  // 0x016dc120
 void createBoxFilter(int, int, _cg_tmpl_cv_Size_int, _cg_tmpl_cv_Point_int, bool, int);  // 0x01808090
 int * createCLAHE(double, _cg_tmpl_cv_Size_int);  // 0x017e3534
 void createDerivFilter(int, int, int, int, int, int);  // 0x017c3168
 void createGaussianFilter(int, _cg_tmpl_cv_Size_int, double, double, int);  // 0x0180be00
-void createLinearFilter(int, int, cv::_InputArray const&, _cg_tmpl_cv_Point_int, double, int, int, _cg_tmpl_cv_Scalar_double_const);  // 0x017d9d78
-void createSeparableLinearFilter(int, int, cv::_InputArray const&, cv::_InputArray const&, _cg_tmpl_cv_Point_int, double, int, int, _cg_tmpl_cv_Scalar_double_const);  // 0x017dee88
+void createLinearFilter(int, int, cv::_InputArray const&, _cg_tmpl_cv_Point_int, double, int, int, _cg_tmpl_cv_Scalar_double_const const&);  // 0x017d9d78
+void createSeparableLinearFilter(int, int, cv::_InputArray const&, cv::_InputArray const&, _cg_tmpl_cv_Point_int, double, int, int, _cg_tmpl_cv_Scalar_double_const const&);  // 0x017dee88
 void crossCorr(cv::Mat const&, cv::Mat const&, cv::Mat&, _cg_tmpl_cv_Size_int, int, _cg_tmpl_cv_Point_int, double, int);  // 0x0180ffc8
 uint cubeRoot(float);  // 0x01778680
 uint * cvarrToMat(void const*, bool, bool, int);  // 0x016c2af0
@@ -95,13 +95,13 @@ undefined8 determinant(cv::_InputArray const&);  // 0x0176dc40
 void dft(cv::_InputArray const&, cv::_OutputArray const&, int, int);  // 0x01826cb8
 void divide(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&, double, int);  // 0x0172ea20
 void divide(double, cv::_InputArray const&, cv::_OutputArray const&, int);  // 0x0172ea54
-void drawContours(cv::_OutputArray const&, cv::_InputArray const&, int, _cg_tmpl_cv_Scalar_double_const, int, int, cv::_InputArray const&, int, _cg_tmpl_cv_Point_int);  // 0x017ba6e0
+void drawContours(cv::_OutputArray const&, cv::_InputArray const&, int, _cg_tmpl_cv_Scalar_double_const const&, int, int, cv::_InputArray const&, int, _cg_tmpl_cv_Point_int);  // 0x017ba6e0
 void eigen(cv::_InputArray const&, bool, cv::_OutputArray const&, cv::_OutputArray const&);  // 0x0176ffd8
 void eigen(cv::_InputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, int, int);  // 0x017706f0
 void eigen(cv::_InputArray const&, cv::_OutputArray const&, int, int);  // 0x017706d8
 void ellipse(cv::Mat&, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Size_int, double, double, double, _cg_tmpl_cv_Scalar_double_const, int, int, int);  // 0x018232cc
 void ellipse(cv::Mat&, cv::RotatedRect const&, _cg_tmpl_cv_Scalar_double_const, int, int);  // 0x018235c4
-void ellipse2Poly(_cg_tmpl_cv_Point_int, _cg_tmpl_cv_Size_int, int, int, int, int, _cg_tmpl_std_vector_cv_Point_int_std_allocator_cv_Point_int);  // 0x0181fd2c
+void ellipse2Poly(_cg_tmpl_cv_Point_int, _cg_tmpl_cv_Size_int, int, int, int, int, _cg_tmpl_std_vector_cv_Point_int_std_allocator_cv_Point_int&);  // 0x0181fd2c
 void equalizeHist(cv::_InputArray const&, cv::_OutputArray const&);  // 0x017f18a0
 void error(cv::Exception const&);  // 0x016e2a94
 void exp(cv::_InputArray const&, cv::_OutputArray const&);  // 0x01779e4c
@@ -114,7 +114,7 @@ void fastFree(void*);  // 0x01694c28
 uint fastMalloc(unsigned int);  // 0x01694c40
 void fillConvexPoly(cv::Mat&, _cg_tmpl_cv_Point_int_const, int, _cg_tmpl_cv_Scalar_double_const, int, int);  // 0x0182381c
 void fillConvexPoly(cv::_OutputArray const&, cv::_InputArray const&, _cg_tmpl_cv_Scalar_double_const, int, int);  // 0x01824560
-void fillPoly(cv::Mat&, _cg_tmpl_cv_Point_int_const, int const*, int, _cg_tmpl_cv_Scalar_double_const, int, int, _cg_tmpl_cv_Point_int);  // 0x01823a74
+void fillPoly(cv::Mat&, _cg_tmpl_cv_Point_int_const const*, int const*, int, _cg_tmpl_cv_Scalar_double_const const&, int, int, _cg_tmpl_cv_Point_int);  // 0x01823a74
 void fillPoly(cv::_OutputArray const&, cv::_InputArray const&, _cg_tmpl_cv_Scalar_double_const, int, int, _cg_tmpl_cv_Point_int);  // 0x018247d8
 void filter2D(cv::_InputArray const&, cv::_OutputArray const&, int, cv::_InputArray const&, _cg_tmpl_cv_Point_int, double, int);  // 0x017da108
 void findContours(cv::_OutputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, int, int, _cg_tmpl_cv_Point_int);  // 0x017ba0b0
@@ -176,7 +176,7 @@ void invert(cv::_InputArray const&, cv::_OutputArray const&, int);  // 0x01771a8
 void invertAffineTransform(cv::_InputArray const&, cv::_OutputArray const&);  // 0x01719368
 int isContourConvex(cv::_InputArray const&);  // 0x017bdbd8
 void kmeans(cv::_InputArray const&, int, cv::_OutputArray const&, cv::TermCriteria, int, int, cv::_OutputArray const&);  // 0x016c5a78
-void line(cv::Mat&, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Scalar_double_const, int, int, int);  // 0x01822658
+void line(cv::Mat&, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Scalar_double_const const&, int, int, int);  // 0x01822658
 void log(cv::_InputArray const&, cv::_OutputArray const&);  // 0x0177a128
 void log(float const*, float*, int);  // 0x017787f0
 void magnitude(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&);  // 0x0177886c
@@ -194,7 +194,7 @@ void meanStdDev(cv::_InputArray const&, cv::_OutputArray const&, cv::_OutputArra
 void medianBlur(cv::_InputArray const&, cv::_OutputArray const&, int);  // 0x0180c680
 void merge(cv::Mat const*, unsigned int, cv::_OutputArray const&);  // 0x0174fee0
 void merge(cv::_InputArray const&, cv::_OutputArray const&);  // 0x0175064c
-void merge(_cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat_const, cv::_OutputArray const&);  // 0x01750728
+void merge(_cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat_const const&, cv::_OutputArray const&);  // 0x01750728
 undefined4 * min(cv::Mat const&, cv::Mat const&);  // 0x0169b1c0
 void min(cv::Mat const&, cv::Mat const&, cv::Mat&);  // 0x0172d128
 undefined4 min(cv::Mat const&, double);  // 0x0169bec8
@@ -202,10 +202,10 @@ void min(cv::Mat const&, double, cv::Mat&);  // 0x0172d1bc
 void min(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&);  // 0x0172d0b4
 void min(double, cv::Mat const&);  // 0x0169bf10
 undefined4 * minAreaRect(cv::_InputArray const&);  // 0x017bbdfc
-void minEnclosingCircle(cv::_InputArray const&, _cg_tmpl_cv_Point_float, float&);  // 0x017bc084
+void minEnclosingCircle(cv::_InputArray const&, _cg_tmpl_cv_Point_float&, float&);  // 0x017bc084
 void minMaxIdx(cv::_InputArray const&, double*, double*, int*, int*, cv::_InputArray const&);  // 0x016dd2f8
 void minMaxLoc(_cg_ns_cv_SparseMat&, double*, double*, int*, int*);  // 0x016b7068
-void minMaxLoc(cv::_InputArray const&, double*, double*, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point_int, cv::_InputArray const&);  // 0x016dd890
+void minMaxLoc(cv::_InputArray const&, double*, double*, _cg_tmpl_cv_Point_int*, _cg_tmpl_cv_Point_int*, cv::_InputArray const&);  // 0x016dd890
 void mixChannels(cv::Mat const*, unsigned int, cv::Mat*, unsigned int, int const*, unsigned int);  // 0x0174f258
 void mixChannels(cv::_InputArray const&, cv::_InputArray const&, _cg_tmpl_std_vector_int_std_allocator_int_const);  // 0x01750748
 void mixChannels(_cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat_const, _cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat, int const*, unsigned int);  // 0x0174fa58
@@ -233,10 +233,10 @@ void perspectiveTransform(cv::_InputArray const&, cv::_OutputArray const&, cv::_
 void phase(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&, bool);  // 0x01778c2c
 undefined8 pointPolygonTest(cv::_InputArray const&, _cg_tmpl_cv_Point_float, bool);  // 0x017be68c
 void polarToCart(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&, cv::_OutputArray const&, bool);  // 0x01779798
-void polylines(cv::Mat&, _cg_tmpl_cv_Point_int_const, int const*, int, bool, _cg_tmpl_cv_Scalar_double_const, int, int, int);  // 0x01823d60
+void polylines(cv::Mat&, _cg_tmpl_cv_Point_int_const const*, int const*, int, bool, _cg_tmpl_cv_Scalar_double_const const&, int, int, int);  // 0x01823d60
 void polylines(cv::_OutputArray const&, cv::_InputArray const&, bool, _cg_tmpl_cv_Scalar_double_const, int, int, int);  // 0x01824c2c
 void pow(cv::_InputArray const&, double, cv::_OutputArray const&);  // 0x0177a408
-void preprocess2DKernel(cv::Mat const&, _cg_tmpl_std_vector_cv_Point_int_std_allocator_cv_Point_int, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char);  // 0x017d7768
+void preprocess2DKernel(cv::Mat const&, _cg_tmpl_std_vector_cv_Point_int_std_allocator_cv_Point_int&, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char&);  // 0x017d7768
 void putText(cv::Mat&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_cv_Point_int, int, double, _cg_tmpl_cv_Scalar_double, int, int, bool);  // 0x018241d0
 void randShuffle(cv::_OutputArray const&, double, cv::RNG*);  // 0x016d2060
 void randShuffle_(cv::_OutputArray const&, double);  // 0x016d23ec
@@ -248,14 +248,14 @@ void rectangle(cv::Mat&, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point_int, _cg_tmpl_
 void rectangle(cv::Mat&, _cg_tmpl_cv_Rect_int, _cg_tmpl_cv_Scalar_double_const, int, int, int);  // 0x01822d74
 undefined4 redirectError(void *, void*, void**);  // 0x016e26c4
 void reduce(cv::_InputArray const&, cv::_OutputArray const&, int, int, int);  // 0x016c4890
-void remap(cv::_InputArray const&, cv::_OutputArray const&, cv::_InputArray const&, cv::_InputArray const&, int, int, _cg_tmpl_cv_Scalar_double_const);  // 0x0171b808
+void remap(cv::_InputArray const&, cv::_OutputArray const&, cv::_InputArray const&, cv::_InputArray const&, int, int, _cg_tmpl_cv_Scalar_double_const const&);  // 0x0171b808
 void render(cv::GlArrays const&, int, _cg_tmpl_cv_Scalar_double);  // 0x016cb9cc
 void render(cv::GlTexture const&, _cg_tmpl_cv_Rect_double, _cg_tmpl_cv_Rect_double);  // 0x016cb8a4
 void render(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_cv_Ptr_cv_GlFont_const, _cg_tmpl_cv_Scalar_double, _cg_tmpl_cv_Point_double);  // 0x016cbaf8
 undefined4 * repeat(cv::Mat const&, int, int);  // 0x01756bec
 void repeat(cv::_InputArray const&, int, int, cv::_OutputArray const&);  // 0x017568d0
 void resize(cv::_InputArray const&, cv::_OutputArray const&, _cg_tmpl_cv_Size_int, double, double, int);  // 0x017107d8
-void scalarToRawData(_cg_tmpl_cv_Scalar_double_const, void*, int, int);  // 0x016ae884
+void scalarToRawData(_cg_tmpl_cv_Scalar_double_const const&, void*, int, int);  // 0x016ae884
 void scaleAdd(cv::_InputArray const&, double, cv::_InputArray const&, cv::_OutputArray const&);  // 0x017988f8
 void sepFilter2D(cv::_InputArray const&, cv::_OutputArray const&, int, cv::_InputArray const&, cv::_InputArray const&, _cg_tmpl_cv_Point_int, double, int);  // 0x017df520
 void seqInsertSlice(CvSeq*, int, void const*);  // 0x0175dba8
@@ -266,7 +266,7 @@ void seqPushFront(CvSeq*, void const*);  // 0x0175ba08
 void seqRemove(CvSeq*, int);  // 0x0175c428
 void seqRemoveSlice(CvSeq*, CvSlice);  // 0x0175d3f0
 void * setBreakOnError(bool);  // 0x016e26b4
-void setIdentity(cv::_OutputArray const&, _cg_tmpl_cv_Scalar_double_const);  // 0x016b86f8
+void setIdentity(cv::_OutputArray const&, _cg_tmpl_cv_Scalar_double_const const&);  // 0x016b86f8
 void setNumThreads(int);  // 0x016cc8e8
 void setUseOptimized(bool);  // 0x016e224c
 uint solve(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&, int);  // 0x0176e448
@@ -277,7 +277,7 @@ void sortIdx(cv::_InputArray const&, cv::_OutputArray const&, int);  // 0x016b96
 void sorted_vector();  // 0x0181749c
 undefined4 sorted_vector(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, void *);  // 0x01817728
 void split(cv::Mat const&, cv::Mat*);  // 0x0174ecb0
-void split(cv::Mat const&, _cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat);  // 0x0174f230
+void split(cv::Mat const&, _cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat&);  // 0x0174f230
 void split(cv::_InputArray const&, cv::_OutputArray const&);  // 0x0174ef94
 void sqrt(cv::_InputArray const&, cv::_OutputArray const&);  // 0x0177ac18
 void subtract(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&, cv::_InputArray const&, int);  // 0x0172e998
@@ -300,8 +300,8 @@ void vBinOp8(signed char const*, unsigned int, signed char const*, unsigned int,
 void vconcat(cv::Mat const*, unsigned int, cv::_OutputArray const&);  // 0x016b1720
 void vconcat(cv::_InputArray const&, cv::_InputArray const&, cv::_OutputArray const&);  // 0x016b1a50
 void vconcat(cv::_InputArray const&, cv::_OutputArray const&);  // 0x016b1b24
-void warpAffine(cv::_InputArray const&, cv::_OutputArray const&, cv::_InputArray const&, _cg_tmpl_cv_Size_int, int, int, _cg_tmpl_cv_Scalar_double_const);  // 0x01717fd0
-void warpPerspective(cv::_InputArray const&, cv::_OutputArray const&, cv::_InputArray const&, _cg_tmpl_cv_Size_int, int, int, _cg_tmpl_cv_Scalar_double_const);  // 0x01718b00
+void warpAffine(cv::_InputArray const&, cv::_OutputArray const&, cv::_InputArray const&, _cg_tmpl_cv_Size_int, int, int, _cg_tmpl_cv_Scalar_double_const const&);  // 0x01717fd0
+void warpPerspective(cv::_InputArray const&, cv::_OutputArray const&, cv::_InputArray const&, _cg_tmpl_cv_Size_int, int, int, _cg_tmpl_cv_Scalar_double_const const&);  // 0x01718b00
 void write(cv::FileStorage&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, cv::Mat const&);  // 0x017acab4
 void write(cv::FileStorage&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_ns_cv_SparseMat&);  // 0x017acb6c
 void write(cv::FileStorage&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, double);  // 0x017aa744

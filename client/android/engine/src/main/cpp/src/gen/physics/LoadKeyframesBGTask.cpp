@@ -51,7 +51,7 @@ void LoadKeyframesBGTask::onComplete()
   {
     return;
   }
-  ar->onCompleteLoadingRecordedKeyFrames(*keyframes);
+  ar->onCompleteLoadingRecordedKeyFrames(const_cast<_cg_tmpl_std_vector_LoadedBoneKeyframes_std_allocator_LoadedBoneKeyframes*>(keyframes));
 }
 
 static_assert(sizeof(LoadKeyframesBGTask_layout32) == 16, "sizeof mismatch for LoadKeyframesBGTask");

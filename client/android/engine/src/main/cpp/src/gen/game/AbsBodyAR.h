@@ -60,7 +60,7 @@ public:
   int newRoleActorBody(int);  // 0x00fa9c98
   undefined4 newSkinActorBody(int);  // 0x00fa99d0
   void onCompleteInsertingRecordedKeyFrames();  // 0x00fa8db8
-  void onCompleteLoadingRecordedKeyFrames(_cg_tmpl_std_vector_LoadedBoneKeyframes_std_allocator_LoadedBoneKeyframes);  // 0x00fa8d70
+  void onCompleteLoadingRecordedKeyFrames(_cg_tmpl_std_vector_LoadedBoneKeyframes_std_allocator_LoadedBoneKeyframes*);  // 0x00fa8d70
   void onLoadRecordedKeyFramesFail();  // 0x00fa8d54
   void onPostCreateActorBody(ActorBody*, int, int);  // 0x00fa7334
   void onPostGetActorBodyCache(ActorBody*);  // 0x00fa735c

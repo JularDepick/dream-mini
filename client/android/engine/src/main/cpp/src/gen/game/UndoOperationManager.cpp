@@ -11,7 +11,7 @@ UndoOperationManager::~UndoOperationManager()
 {
 }
 
-void UndoOperationManager::clearJimuMap(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void UndoOperationManager::clearJimuMap(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
 }
 
@@ -55,7 +55,7 @@ int UndoOperationManager::getInstance()
   return (int)0;
 }
 
-void UndoOperationManager::getUndoRedoUseful(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, int)
+void UndoOperationManager::getUndoRedoUseful(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, int, int)
 {
 }
 
@@ -77,15 +77,15 @@ void UndoOperationManager::resetData(bool)
 {
 }
 
-void UndoOperationManager::saveJimuRunOperationBegin(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void UndoOperationManager::saveJimuRunOperationBegin(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
 }
 
-void UndoOperationManager::saveJimuRunOperationEnd(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void UndoOperationManager::saveJimuRunOperationEnd(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
 }
 
-uint UndoOperationManager::saveJimuRunOperationSaveSubOper(UndoOperation*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+uint UndoOperationManager::saveJimuRunOperationSaveSubOper(UndoOperation*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
   return (uint)0;
 }

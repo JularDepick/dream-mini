@@ -7,7 +7,7 @@ undefined4 Mini::basic_string(int const&)
   return (undefined4)0;
 }
 
-undefined4 Mini::getMmkvObj(char const*, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+undefined4 Mini::getMmkvObj(char const*, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*)
 {
   return (undefined4)0;
 }
@@ -59,11 +59,11 @@ undefined8 Mini::mmkvGetLong(char const*, char const*, int)
   return (undefined8)0;
 }
 
-void Mini::mmkvGetString(char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, char const*, int)
+void Mini::mmkvGetString(char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, char const*, int)
 {
 }
 
-void Mini::mmkvGetVector(char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char, char const*, int)
+void Mini::mmkvGetVector(char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char&, char const*, int)
 {
 }
 
@@ -78,7 +78,7 @@ void Mini::mmkvRemoveValueForKey(char const*, char const*, int)
 {
 }
 
-void Mini::mmkvRemoveValuesForKeys(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char, char const*, int)
+void Mini::mmkvRemoveValuesForKeys(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char&, char const*, int)
 {
 }
 
@@ -110,7 +110,7 @@ void Mini::mmkvSet(char const*, _cg_tmpl_std_basic_string_char_std_char_traits_c
 {
 }
 
-void Mini::mmkvSet(char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char_const, char const*, int)
+void Mini::mmkvSet(char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char_const const&, char const*, int)
 {
 }
 

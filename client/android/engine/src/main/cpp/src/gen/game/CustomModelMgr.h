@@ -21,7 +21,7 @@ public:
   void addCustomActorBySync(CustomActorModelData);  // 0x00743e58
   void addCustomItemData(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, short, int);  // 0x007469b4
   void addCustomModel(World*, int, WCoord, WCoord, ClientPlayer*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ContainerModelCraft*, int);  // 0x00733814
-  void addCustomModelByHostSync(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord, int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, bool);  // 0x00737b74
+  void addCustomModelByHostSync(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short&, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, bool);  // 0x00737b74
   void addDefToMap(int, int, CustomModel*);  // 0x0073009c
   void addWaitDelCustomItem(int);  // 0x00745a44
   void addWaitDelCustomItem(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00745b04
@@ -48,7 +48,7 @@ public:
   int findCustomActorModelData(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0073cfa8
   int genActorTexture(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0073d0cc
   undefined4 getActorBody();  // 0x0073cdc8
-  int * getActorEntity(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_std_vector_CustomAvatarModelData_std_allocator_CustomAvatarModelData_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_std_vector_CustomAvatarModelData_std_allocator_CustomAvatarModelData);  // 0x007417bc
+  int * getActorEntity(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_std_vector_CustomAvatarModelData_std_allocator_CustomAvatarModelData_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_std_vector_CustomAvatarModelData_std_allocator_CustomAvatarModelData const*);  // 0x007417bc
   undefined4 getAvatarModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ITEM_MESH_TYPE);  // 0x00736790
   undefined4 getCurEditActorModelType();  // 0x0073cf88
   undefined1 getCurEditActorSkinDisplay();  // 0x0073cf90
@@ -80,14 +80,14 @@ public:
   void loadCustomActor(int, int);  // 0x00742a60
   void loadCustomActor(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x007420f8
   void loadCustomModelItem();  // 0x00746b74
-  void loadDownloadSubCMs(int, _cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_bool_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_bool);  // 0x0073da90
+  void loadDownloadSubCMs(int, _cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_bool_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_bool const*);  // 0x0073da90
   undefined4 loadEditableCustomActorModel(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00741fc8
   void loadEquipCustomModel(bool);  // 0x007333c0
   void loadMapCustomModelData(long long, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceDefineType, int);  // 0x00732bf4
   void loadMapCustomModelDataImpl(long long, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceDefineType, int);  // 0x007326b0
   int * loadOneCustomModelNew(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool);  // 0x007374ac
   int loadOneMapCustomModel(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, int, bool, bool);  // 0x00732d94
-  void loadOneMapCustomModelDataImpl(long long, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x00732434
+  void loadOneMapCustomModelDataImpl(long long, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, int);  // 0x00732434
   void loadOneModCustomActorRes(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool);  // 0x00743734
   void loadOneModCustomRes(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool);  // 0x00737130
   void loadOneResCustomModel(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool);  // 0x007372e4
@@ -95,7 +95,7 @@ public:
   undefined4 moveActorModelRes(int, CustomActorModelData*, ResourceFolderSetInfo*);  // 0x00744bd8, 返回槽在 r0
   void moveCustomItemClass(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00745940
   int moveCustomModelRes(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceFolderSetInfo*);  // 0x00737708
-  void onLoadCustomModel(long long, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, CustomModel*, bool, _cg_tmpl_std_tr1_function_void_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x007330a0
+  void onLoadCustomModel(long long, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, CustomModel*, bool, _cg_tmpl_std_tr1_function_void_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x007330a0
   void onSwitchAccountSucceed(int);  // 0x00733690
   void preLoadMapCustomModelData(long long, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, ResourceDefineType, int);  // 0x0073152c
   undefined4 reEncryptCustomActor(long long, int, int);  // 0x0073fe0c, 返回槽在 r0
@@ -120,7 +120,7 @@ public:
   void syncCustomModelDataPre(ClientPlayer*, int, ResourceDefineType);  // 0x0072eb04
   void tick();  // 0x0072e5cc
   void update(float);  // 0x0072e5b8
-  void updateSyncModelData(_cg_ns_Ogre_Entity*, _cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_std_vector_CustomAvatarModelData_std_allocator_CustomAvatarModelData_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_std_vector_CustomAvatarModelData_std_allocator_CustomAvatarModelData, bool);  // 0x00736968
+  void updateSyncModelData(_cg_ns_Ogre_Entity*, _cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_std_vector_CustomAvatarModelData_std_allocator_CustomAvatarModelData_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_std_vector_CustomAvatarModelData_std_allocator_CustomAvatarModelData const&, bool);  // 0x00736968
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_ptr;  // certain
   unsigned int f0008_ptr;  // certain

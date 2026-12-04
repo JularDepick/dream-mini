@@ -84,11 +84,11 @@ void ChunkGenEarthCore::generateTerrain(unsigned short *arg1, int arg2, int arg3
   return;
 }
 
-void ChunkGenEarthCore::initializeNoiseField(_cg_tmpl_std_vector_double_std_allocator_double, int, int, int, int, int, int)
+void ChunkGenEarthCore::initializeNoiseField(_cg_tmpl_std_vector_double_std_allocator_double&, int, int, int, int, int, int)
 {
 }
 
-void ChunkGenEarthCore::noise2ChunkData(unsigned short*, int, int, int, _cg_tmpl_std_vector_double_std_allocator_double)
+void ChunkGenEarthCore::noise2ChunkData(unsigned short*, int, int, int, _cg_tmpl_std_vector_double_std_allocator_double&)
 {
 }
 

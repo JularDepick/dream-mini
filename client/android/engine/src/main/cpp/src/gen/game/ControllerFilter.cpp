@@ -12,7 +12,7 @@ ControllerFilter::~ControllerFilter()
   return;
 }
 
-uint ControllerFilter::preFilter(physx::PxFilterData const&, physx::PxShape const*, physx::PxRigidActor const*, _cg_tmpl_physx_PxFlags_physx_PxHitFlag_Enum_unsigned_short)
+uint ControllerFilter::preFilter(physx::PxFilterData const&, physx::PxShape const*, physx::PxRigidActor const*, _cg_tmpl_physx_PxFlags_physx_PxHitFlag_Enum_unsigned_short&)
 {
   return (uint)0;
 }

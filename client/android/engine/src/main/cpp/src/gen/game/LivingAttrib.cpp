@@ -424,7 +424,7 @@ float LivingAttrib::getRandomAttValueWithStatus(int)
   return 0.0f;
 }
 
-void LivingAttrib::getStatusAddAttInfo(int, _cg_tmpl_std_vector_StatusAttInfo_std_allocator_StatusAttInfo)
+void LivingAttrib::getStatusAddAttInfo(int, _cg_tmpl_std_vector_StatusAttInfo_std_allocator_StatusAttInfo&)
 {
 }
 

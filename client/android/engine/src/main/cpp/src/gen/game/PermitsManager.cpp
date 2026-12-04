@@ -30,7 +30,7 @@ undefined4 PermitsManager::canInteractorActor(int arg1)
   return 1;
 }
 
-undefined4 * PermitsManager::canInteractorBlock(int, int, int, _cg_tmpl_std_vector_CSPermitBitType_std_allocator_CSPermitBitType)
+undefined4 * PermitsManager::canInteractorBlock(int, int, int, _cg_tmpl_std_vector_CSPermitBitType_std_allocator_CSPermitBitType&)
 {
   return (undefined4 *)0;
 }

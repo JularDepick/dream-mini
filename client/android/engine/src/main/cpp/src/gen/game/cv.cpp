@@ -184,7 +184,7 @@ void cv::calcBackProject(cv::Mat const*, int, int const*, cv::_InputArray const&
 {
 }
 
-void cv::calcBackProject(cv::_InputArray const&, _cg_tmpl_std_vector_int_std_allocator_int_const, cv::_InputArray const&, cv::_OutputArray const&, _cg_tmpl_std_vector_float_std_allocator_float_const, double)
+void cv::calcBackProject(cv::_InputArray const&, _cg_tmpl_std_vector_int_std_allocator_int_const const&, cv::_InputArray const&, cv::_OutputArray const&, _cg_tmpl_std_vector_float_std_allocator_float_const const&, double)
 {
 }
 
@@ -204,7 +204,7 @@ void cv::calcHist(cv::Mat const*, int, int const*, cv::_InputArray const&, cv::_
 {
 }
 
-void cv::calcHist(cv::_InputArray const&, _cg_tmpl_std_vector_int_std_allocator_int_const, cv::_InputArray const&, cv::_OutputArray const&, _cg_tmpl_std_vector_int_std_allocator_int_const, _cg_tmpl_std_vector_float_std_allocator_float_const, bool)
+void cv::calcHist(cv::_InputArray const&, _cg_tmpl_std_vector_int_std_allocator_int_const const&, cv::_InputArray const&, cv::_OutputArray const&, _cg_tmpl_std_vector_int_std_allocator_int_const const&, _cg_tmpl_std_vector_float_std_allocator_float_const const&, bool)
 {
 }
 
@@ -222,7 +222,7 @@ uint cv::checkIntegerRange(cv::Mat, _cg_tmpl_cv_Point_int, int, int, double&)
   return (uint)0;
 }
 
-int cv::checkRange(cv::_InputArray const&, bool, _cg_tmpl_cv_Point_int, double, double)
+int cv::checkRange(cv::_InputArray const&, bool, _cg_tmpl_cv_Point_int*, double, double)
 {
   return (int)0;
 }
@@ -232,7 +232,7 @@ bool cv::checkScalar(cv::Mat const&, int, int, int)
   return (bool)0;
 }
 
-void cv::circle(cv::Mat&, _cg_tmpl_cv_Point_int, int, _cg_tmpl_cv_Scalar_double_const, int, int, int)
+void cv::circle(cv::Mat&, _cg_tmpl_cv_Point_int, int, _cg_tmpl_cv_Scalar_double_const const&, int, int, int)
 {
 }
 
@@ -290,7 +290,7 @@ void cv::convexityDefects(cv::_InputArray const&, cv::_InputArray const&, cv::_O
 {
 }
 
-void cv::copyMakeBorder(cv::_InputArray const&, cv::_OutputArray const&, int, int, int, int, int, _cg_tmpl_cv_Scalar_double_const)
+void cv::copyMakeBorder(cv::_InputArray const&, cv::_OutputArray const&, int, int, int, int, int, _cg_tmpl_cv_Scalar_double_const const&)
 {
 }
 
@@ -316,11 +316,11 @@ void cv::createGaussianFilter(int, _cg_tmpl_cv_Size_int, double, double, int)
 {
 }
 
-void cv::createLinearFilter(int, int, cv::_InputArray const&, _cg_tmpl_cv_Point_int, double, int, int, _cg_tmpl_cv_Scalar_double_const)
+void cv::createLinearFilter(int, int, cv::_InputArray const&, _cg_tmpl_cv_Point_int, double, int, int, _cg_tmpl_cv_Scalar_double_const const&)
 {
 }
 
-void cv::createSeparableLinearFilter(int, int, cv::_InputArray const&, cv::_InputArray const&, _cg_tmpl_cv_Point_int, double, int, int, _cg_tmpl_cv_Scalar_double_const)
+void cv::createSeparableLinearFilter(int, int, cv::_InputArray const&, cv::_InputArray const&, _cg_tmpl_cv_Point_int, double, int, int, _cg_tmpl_cv_Scalar_double_const const&)
 {
 }
 
@@ -363,7 +363,7 @@ void cv::divide(double, cv::_InputArray const&, cv::_OutputArray const&, int)
 {
 }
 
-void cv::drawContours(cv::_OutputArray const&, cv::_InputArray const&, int, _cg_tmpl_cv_Scalar_double_const, int, int, cv::_InputArray const&, int, _cg_tmpl_cv_Point_int)
+void cv::drawContours(cv::_OutputArray const&, cv::_InputArray const&, int, _cg_tmpl_cv_Scalar_double_const const&, int, int, cv::_InputArray const&, int, _cg_tmpl_cv_Point_int)
 {
 }
 
@@ -379,7 +379,7 @@ void cv::ellipse(cv::Mat&, cv::RotatedRect const&, _cg_tmpl_cv_Scalar_double_con
 {
 }
 
-void cv::ellipse2Poly(_cg_tmpl_cv_Point_int, _cg_tmpl_cv_Size_int, int, int, int, int, _cg_tmpl_std_vector_cv_Point_int_std_allocator_cv_Point_int)
+void cv::ellipse2Poly(_cg_tmpl_cv_Point_int, _cg_tmpl_cv_Size_int, int, int, int, int, _cg_tmpl_std_vector_cv_Point_int_std_allocator_cv_Point_int&)
 {
 }
 
@@ -424,7 +424,7 @@ void cv::fillConvexPoly(cv::_OutputArray const&, cv::_InputArray const&, _cg_tmp
 {
 }
 
-void cv::fillPoly(cv::Mat&, _cg_tmpl_cv_Point_int_const, int const*, int, _cg_tmpl_cv_Scalar_double_const, int, int, _cg_tmpl_cv_Point_int)
+void cv::fillPoly(cv::Mat&, _cg_tmpl_cv_Point_int_const const*, int const*, int, _cg_tmpl_cv_Scalar_double_const const&, int, int, _cg_tmpl_cv_Point_int)
 {
 }
 
@@ -683,7 +683,7 @@ void cv::kmeans(cv::_InputArray const&, int, cv::_OutputArray const&, cv::TermCr
 {
 }
 
-void cv::line(cv::Mat&, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Scalar_double_const, int, int, int)
+void cv::line(cv::Mat&, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Scalar_double_const const&, int, int, int)
 {
 }
 
@@ -757,7 +757,7 @@ void cv::merge(cv::_InputArray const&, cv::_OutputArray const&)
 {
 }
 
-void cv::merge(_cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat_const, cv::_OutputArray const&)
+void cv::merge(_cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat_const const&, cv::_OutputArray const&)
 {
 }
 
@@ -792,7 +792,7 @@ undefined4 * cv::minAreaRect(cv::_InputArray const&)
   return 0;
 }
 
-void cv::minEnclosingCircle(cv::_InputArray const&, _cg_tmpl_cv_Point_float, float&)
+void cv::minEnclosingCircle(cv::_InputArray const&, _cg_tmpl_cv_Point_float&, float&)
 {
 }
 
@@ -800,7 +800,7 @@ void cv::minMaxIdx(cv::_InputArray const&, double*, double*, int*, int*, cv::_In
 {
 }
 
-void cv::minMaxLoc(cv::_InputArray const&, double*, double*, _cg_tmpl_cv_Point_int, _cg_tmpl_cv_Point_int, cv::_InputArray const&)
+void cv::minMaxLoc(cv::_InputArray const&, double*, double*, _cg_tmpl_cv_Point_int*, _cg_tmpl_cv_Point_int*, cv::_InputArray const&)
 {
 }
 
@@ -915,7 +915,7 @@ void cv::polarToCart(cv::_InputArray const&, cv::_InputArray const&, cv::_Output
 {
 }
 
-void cv::polylines(cv::Mat&, _cg_tmpl_cv_Point_int_const, int const*, int, bool, _cg_tmpl_cv_Scalar_double_const, int, int, int)
+void cv::polylines(cv::Mat&, _cg_tmpl_cv_Point_int_const const*, int const*, int, bool, _cg_tmpl_cv_Scalar_double_const const&, int, int, int)
 {
 }
 
@@ -927,7 +927,7 @@ void cv::pow(cv::_InputArray const&, double, cv::_OutputArray const&)
 {
 }
 
-void cv::preprocess2DKernel(cv::Mat const&, _cg_tmpl_std_vector_cv_Point_int_std_allocator_cv_Point_int, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char)
+void cv::preprocess2DKernel(cv::Mat const&, _cg_tmpl_std_vector_cv_Point_int_std_allocator_cv_Point_int&, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char&)
 {
 }
 
@@ -975,7 +975,7 @@ void cv::reduce(cv::_InputArray const&, cv::_OutputArray const&, int, int, int)
 {
 }
 
-void cv::remap(cv::_InputArray const&, cv::_OutputArray const&, cv::_InputArray const&, cv::_InputArray const&, int, int, _cg_tmpl_cv_Scalar_double_const)
+void cv::remap(cv::_InputArray const&, cv::_OutputArray const&, cv::_InputArray const&, cv::_InputArray const&, int, int, _cg_tmpl_cv_Scalar_double_const const&)
 {
 }
 
@@ -1000,7 +1000,7 @@ void cv::resize(cv::_InputArray const&, cv::_OutputArray const&, _cg_tmpl_cv_Siz
 {
 }
 
-void cv::scalarToRawData(_cg_tmpl_cv_Scalar_double_const, void*, int, int)
+void cv::scalarToRawData(_cg_tmpl_cv_Scalar_double_const const&, void*, int, int)
 {
 }
 
@@ -1045,7 +1045,7 @@ void * cv::setBreakOnError(bool)
   return 0;
 }
 
-void cv::setIdentity(cv::_OutputArray const&, _cg_tmpl_cv_Scalar_double_const)
+void cv::setIdentity(cv::_OutputArray const&, _cg_tmpl_cv_Scalar_double_const const&)
 {
 }
 
@@ -1094,7 +1094,7 @@ void cv::split(cv::Mat const&, cv::Mat*)
 {
 }
 
-void cv::split(cv::Mat const&, _cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat)
+void cv::split(cv::Mat const&, _cg_tmpl_std_vector_cv_Mat_std_allocator_cv_Mat&)
 {
 }
 
@@ -1194,11 +1194,11 @@ void cv::vconcat(cv::_InputArray const&, cv::_OutputArray const&)
 {
 }
 
-void cv::warpAffine(cv::_InputArray const&, cv::_OutputArray const&, cv::_InputArray const&, _cg_tmpl_cv_Size_int, int, int, _cg_tmpl_cv_Scalar_double_const)
+void cv::warpAffine(cv::_InputArray const&, cv::_OutputArray const&, cv::_InputArray const&, _cg_tmpl_cv_Size_int, int, int, _cg_tmpl_cv_Scalar_double_const const&)
 {
 }
 
-void cv::warpPerspective(cv::_InputArray const&, cv::_OutputArray const&, cv::_InputArray const&, _cg_tmpl_cv_Size_int, int, int, _cg_tmpl_cv_Scalar_double_const)
+void cv::warpPerspective(cv::_InputArray const&, cv::_OutputArray const&, cv::_InputArray const&, _cg_tmpl_cv_Size_int, int, int, _cg_tmpl_cv_Scalar_double_const const&)
 {
 }
 

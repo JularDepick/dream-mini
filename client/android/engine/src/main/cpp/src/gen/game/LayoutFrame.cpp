@@ -1298,7 +1298,7 @@ bool LayoutFrame::FindRelFrame(LayoutFrame* p1)
 }
 
 // ---- GetAbsRect @ 00f232e8
-void LayoutFrame::GetAbsRect(_cg_tmpl_Ogre_TRect_int)
+void LayoutFrame::GetAbsRect(_cg_tmpl_Ogre_TRect_int&)
 {
 }
 

@@ -24,7 +24,7 @@ void ObserverEventManager::OnTriggerEvent(char const*, ObserverEvent const*)
 {
 }
 
-void ObserverEventManager::RegisterEvent(char const*, ObserverEventListen*, void *)
+void ObserverEventManager::RegisterEvent(char const*, ObserverEventListen*, void * const&)
 {
 }
 

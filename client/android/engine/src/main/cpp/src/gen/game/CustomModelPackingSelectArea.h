@@ -17,7 +17,7 @@ public:
   void checkAreaBoxChange();  // 0x0074cc14
   void clearPreBlocksMesh();  // 0x0074bde4
   int confirmArea();  // 0x0074caf0
-  void createAreaBoxMesh(_cg_tmpl_std_map_WCoord_std_vector_WCoord_std_allocator_WCoord_std_less_WCoord_std_allocator_std_pair_WCoord_const_std_vector_WCoord_std_allocator_WCoord);  // 0x0074c100
+  void createAreaBoxMesh(_cg_tmpl_std_map_WCoord_std_vector_WCoord_std_allocator_WCoord_std_less_WCoord_std_allocator_std_pair_WCoord_const_std_vector_WCoord_std_allocator_WCoord const&);  // 0x0074c100
   void getAreaSize(WCoord&, WCoord&);  // 0x0074beac
   int * getCurOperatePos();  // 0x0074bf3c
   undefined4 getOperateMode();  // 0x0074bea8

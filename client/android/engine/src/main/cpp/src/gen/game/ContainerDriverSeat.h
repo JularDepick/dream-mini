@@ -32,7 +32,7 @@ public:
   void addOnePartData(WCoord, bool);  // 0x006fc93c
   void deleteOnePartData(WCoord);  // 0x006fbc40
   undefined1 getPartData(WCoord);  // 0x006fbca4
-  void resetPartData(_cg_tmpl_std_vector_SeatPartData_std_allocator_SeatPartData);  // 0x006fbe2c
+  void resetPartData(_cg_tmpl_std_vector_SeatPartData_std_allocator_SeatPartData&);  // 0x006fbe2c
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];
   unsigned char f0008_u8;  // high

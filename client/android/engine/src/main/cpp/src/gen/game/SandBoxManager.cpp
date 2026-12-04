@@ -19,15 +19,15 @@ void SandBoxManager::DoEvent(unsigned short a, unsigned char b, unsigned long c,
   thAt<0x28, TEventHandle>(this)->DoEvent(a, b, c, d, e);
 }
 
-void SandBoxManager::action_get_enginestate(int, jsonxx::Array*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void SandBoxManager::action_get_enginestate(int, jsonxx::Array*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
 }
 
-void SandBoxManager::action_set_accountauth(int, jsonxx::Array*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void SandBoxManager::action_set_accountauth(int, jsonxx::Array*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
 }
 
-void SandBoxManager::addAction(unsigned int, _cg_tmpl_void_SandBoxManager_int_jsonxx_Array_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void SandBoxManager::addAction(unsigned int, _cg_tmpl_void_SandBoxManager_int_jsonxx_Array_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
 }
 

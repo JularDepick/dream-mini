@@ -19,7 +19,7 @@ public:
   // ---- non-virtual member functions ----
   void addCurve(int, Ogre::CatmullRomCurve const&, WCoord const&, WCoord const&, float, float);  // 0x00eb555c
   void addMtl(int, char const*, Ogre::BlendModeType);  // 0x00eb52dc
-  void addRect(int, Ogre::WorldPos&, WCoord const&, _cg_tmpl_std_vector_BlockGeomVert_std_allocator_BlockGeomVert, _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short);  // 0x00eb57c8
+  void addRect(int, Ogre::WorldPos&, WCoord const&, _cg_tmpl_std_vector_BlockGeomVert_std_allocator_BlockGeomVert&, _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short&);  // 0x00eb57c8
   void resetFaces();  // 0x00eb5068
   // ---- fields (具名成员, 原库 32 位偏移以注释为准; 只列基类尾之后的派生层) ----
   // 基类范围内另有未知宽度的取址访问: 0x48 (反编译证据, 本类不再声明)

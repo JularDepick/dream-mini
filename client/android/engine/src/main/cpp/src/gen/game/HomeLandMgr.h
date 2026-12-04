@@ -56,8 +56,8 @@ public:
   void freePet(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00b0ad28
   void getChunkListByType(HomeLandRegionType);  // 0x00b07ef4
   int getHomeLandLivingData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00b097c8
-  undefined4 getHomeLandLivingProgressData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int&, int&);  // 0x00b098d8, 返回槽在 r0
-  void getHomeRegionConfig(int, int, _cg_tmpl_std_vector_int_std_allocator_int);  // 0x00b0be28
+  undefined4 getHomeLandLivingProgressData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, int&, int&);  // 0x00b098d8, 返回槽在 r0
+  void getHomeRegionConfig(int, int, _cg_tmpl_std_vector_int_std_allocator_int&);  // 0x00b0be28
   uint getHomelandNoSelfBuildChangeBlock(int, int);  // 0x00b0a3f4
   undefined4 getNpcActor(HomeLandNpcType);  // 0x00b0880c
   undefined4 getPetByUin(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00b08354
@@ -86,7 +86,7 @@ public:
   void makeFlower(WCoord const&, int, FarmLandData&);  // 0x00b07f80
   void makeReed(WCoord const&, int, int, FarmLandData&);  // 0x00b08140
   byte notifyHomePrayEvent(ClientActor*);  // 0x00b07938
-  int pickUpDropItem(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, long long, ClientPlayer*, int);  // 0x00b0727c
+  int pickUpDropItem(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, long long, ClientPlayer*, int);  // 0x00b0727c
   void recoverAnimals(ClientActor*, int);  // 0x00b08678
   void recoverCrop(WCoord const&, int);  // 0x00b0d5d4
   void requestHomeLandInfoAfterChunkLoad(World*, int, int);  // 0x00b0ef90
@@ -112,8 +112,8 @@ public:
   void updateHomeLandLivesList(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, RankAnimalData);  // 0x00b09b1c
   void updateHomelandPetData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, int, int, int, WCoord, bool);  // 0x00b0aae0
   void updateHomelandPetData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, int, int, int, int, int, int, bool);  // 0x00b0b378
-  void updatePetPostion(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, WCoord&, bool);  // 0x00b0a838
-  void updateViewAnimal(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool);  // 0x00b0c6d8
+  void updatePetPostion(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, WCoord&, bool);  // 0x00b0a838
+  void updateViewAnimal(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, bool);  // 0x00b0c6d8
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // high
   unsigned int f0008_u32;  // certain

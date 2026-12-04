@@ -144,7 +144,7 @@ void MiniCodeManager::createOneArrow(int)
 {
 }
 
-void MiniCodeManager::createOneMonsterDef(int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, bool)
+void MiniCodeManager::createOneMonsterDef(int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, int, bool)
 {
 }
 
@@ -188,25 +188,25 @@ int MiniCodeManager::getInstance()
   return (int)0;
 }
 
-void MiniCodeManager::getIntPos(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int&, int&, int&)
+void MiniCodeManager::getIntPos(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, int&, int&, int&)
 {
 }
 
-void MiniCodeManager::getNewMapPathOfUin(int, long long*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void MiniCodeManager::getNewMapPathOfUin(int, long long*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*)
 {
 }
 
-undefined4 MiniCodeManager::getPlayerInitInfoResult(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
-{
-  return (undefined4)0;
-}
-
-undefined4 MiniCodeManager::getPlayerPosInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+undefined4 MiniCodeManager::getPlayerInitInfoResult(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
   return (undefined4)0;
 }
 
-undefined4 MiniCodeManager::getPlayerShortcutInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+undefined4 MiniCodeManager::getPlayerPosInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
+{
+  return (undefined4)0;
+}
+
+undefined4 MiniCodeManager::getPlayerShortcutInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
   return (undefined4)0;
 }
@@ -418,21 +418,21 @@ void MiniCodeManager::setPlayerBackpackPriority(int arg1)
   return;
 }
 
-void MiniCodeManager::setPlayerInitInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void MiniCodeManager::setPlayerInitInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
 }
 
-undefined4 MiniCodeManager::setPlayerPosInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
-{
-  return (undefined4)0;
-}
-
-undefined4 MiniCodeManager::setPlayerShortcutInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+undefined4 MiniCodeManager::setPlayerPosInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
   return (undefined4)0;
 }
 
-void MiniCodeManager::setPotentialSpawnPoints(int, int, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord, WCoord&)
+undefined4 MiniCodeManager::setPlayerShortcutInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
+{
+  return (undefined4)0;
+}
+
+void MiniCodeManager::setPotentialSpawnPoints(int, int, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, WCoord&)
 {
 }
 

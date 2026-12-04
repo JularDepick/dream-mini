@@ -90,7 +90,7 @@ undefined4 ContainerActorModel::canAddToChunk(Chunk* arg1)
 
 
 // ---- getItemAndAttrib @ 0x00dcb5a8 ----
-undefined4 ContainerActorModel::getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData, _cg_tmpl_google_protobuf_RepeatedField_float)
+undefined4 ContainerActorModel::getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData*, _cg_tmpl_google_protobuf_RepeatedField_float*)
 {
   return 0;
 }

@@ -32,8 +32,8 @@ public:
   undefined4 ExecuteLineByIndex(World*, int);  // 0x00dc9830
   int FindNextActiveLine(int);  // 0x00dc9adc
   void ResetCtrledBlocks(World*);  // 0x00dc9a3c
-  undefined4 getBanList(_cg_tmpl_std_vector_int_std_allocator_int);  // 0x00dca81c
-  void parseStrData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_int_std_allocator_int);  // 0x00dca934
+  undefined4 getBanList(_cg_tmpl_std_vector_int_std_allocator_int&);  // 0x00dca81c
+  void parseStrData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_int_std_allocator_int&);  // 0x00dca934
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // certain
   unsigned char f0008_u8;  // high

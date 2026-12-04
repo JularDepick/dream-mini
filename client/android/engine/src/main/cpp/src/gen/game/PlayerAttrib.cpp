@@ -240,7 +240,7 @@ void PlayerAttrib::getFoodSatLevel()
 {
 }
 
-void PlayerAttrib::getItemAttAction(_cg_tmpl_std_vector_int_std_allocator_int)
+void PlayerAttrib::getItemAttAction(_cg_tmpl_std_vector_int_std_allocator_int&)
 {
 }
 

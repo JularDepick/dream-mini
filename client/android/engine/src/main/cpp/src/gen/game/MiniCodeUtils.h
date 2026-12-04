@@ -14,20 +14,20 @@ public:
   // ---- non-virtual member functions ----
   void ANSItoUTF8(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00fcd368
   void basic_string(jsonxx::Array, int);  // 0x01000208
-  void changeBackSlash(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00fcde58
+  void changeBackSlash(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00fcde58
   bool compressFolder(char const*, char const*);  // 0x00fcdadc
-  void decodeBase64(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00fcd5b0
+  void decodeBase64(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00fcd5b0
   undefined4 decrypt(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, char const*, int);  // 0x00fcd86c
-  void encodeBase64(unsigned char const*, unsigned int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00fcd390
+  void encodeBase64(unsigned char const*, unsigned int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00fcd390
   int * encrypt(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, char const*, int);  // 0x00fcd794
   int * escapeQuote(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00fcdb08
   undefined4 getInstance();  // 0x00fcd2fc
   int * getJsCurTime();  // 0x00fcdc10
   undefined4 getJsonArrVal(jsonxx::Array, int);  // 0x01003458, 返回槽在 r0
   int getRandomInt(unsigned int, unsigned int);  // 0x00fcd348
-  void intToString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x00fcd884
+  void intToString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, int);  // 0x00fcd884
   undefined4 readFromFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00fcd38c
-  undefined4 stringToWString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00fcd36c
+  undefined4 stringToWString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00fcd36c
   bool uncompressZip(char const*, char const*);  // 0x00fcdaf4
   void wcharToString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, wchar_t*);  // 0x00fcd388
   undefined4 writeToFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00fcd78c

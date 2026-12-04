@@ -18,7 +18,7 @@ public:
   undefined4 buildImageMeshData(IconDesc&);  // 0x00a6d4e4
   void clear();  // 0x00a6c760
   int findItemIconDesc(int);  // 0x00a6c898
-  void getIconTexture(int, _cg_tmpl_Ogre_TRect_int, Ogre::ColorQuad&);  // 0x00a6d1d4
+  void getIconTexture(int, _cg_tmpl_Ogre_TRect_int&, Ogre::ColorQuad&);  // 0x00a6d1d4
   undefined4 * getImageMeshData(int);  // 0x00a6d1fc, 返回槽在 r0
   int getItemIcon(int);  // 0x00a6cee4
   int getItemIconDesc(int, bool);  // 0x00a6caa4

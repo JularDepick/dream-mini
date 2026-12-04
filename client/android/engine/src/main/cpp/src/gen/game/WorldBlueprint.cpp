@@ -81,7 +81,7 @@ undefined4 WorldBlueprint::load(void const*)
   return (undefined4)0;
 }
 
-undefined4 WorldBlueprint::getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData, _cg_tmpl_google_protobuf_RepeatedField_float)
+undefined4 WorldBlueprint::getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData*, _cg_tmpl_google_protobuf_RepeatedField_float*)
 {
   return (undefined4)0;
 }
@@ -113,7 +113,7 @@ void WorldBlueprint::SetFileInfo(char*, char const*, WCoord, WCoord, WCoord)
 {
 }
 
-void WorldBlueprint::SetSheetData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void WorldBlueprint::SetSheetData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
 }
 

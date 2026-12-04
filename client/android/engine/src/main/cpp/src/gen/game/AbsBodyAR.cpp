@@ -262,7 +262,7 @@ void AbsBodyAR::onCompleteInsertingRecordedKeyFrames()
   return;
 }
 
-void AbsBodyAR::onCompleteLoadingRecordedKeyFrames(_cg_tmpl_std_vector_LoadedBoneKeyframes_std_allocator_LoadedBoneKeyframes)
+void AbsBodyAR::onCompleteLoadingRecordedKeyFrames(_cg_tmpl_std_vector_LoadedBoneKeyframes_std_allocator_LoadedBoneKeyframes*)
 {
 }
 

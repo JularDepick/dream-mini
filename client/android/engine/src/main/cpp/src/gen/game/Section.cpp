@@ -176,11 +176,11 @@ void Section::createPaneMesh(SectionMesh*, PaneGrid*, int*, int*, int*, Directio
 {
 }
 
-void Section::createPhysMesh(_cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short)
+void Section::createPhysMesh(_cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3&, _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short&)
 {
 }
 
-void Section::createPhysPaneMesh(_cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short, PaneGrid*, int*, int*, int*, DirectionType)
+void Section::createPhysPaneMesh(_cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3&, _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short&, PaneGrid*, int*, int*, int*, DirectionType)
 {
 }
 

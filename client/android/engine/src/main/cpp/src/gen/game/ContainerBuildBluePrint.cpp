@@ -67,7 +67,7 @@ undefined4 ContainerBuildBluePrint::load(void const*)
   return (undefined4)0;
 }
 
-undefined4 ContainerBuildBluePrint::getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData, _cg_tmpl_google_protobuf_RepeatedField_float)
+undefined4 ContainerBuildBluePrint::getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData*, _cg_tmpl_google_protobuf_RepeatedField_float*)
 {
   return (undefined4)0;
 }
@@ -115,7 +115,7 @@ undefined4 ContainerBuildBluePrint::getGridNum()
   return 300;
 }
 
-void ContainerBuildBluePrint::attatchMeshByClient(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_PreBlockData_const)
+void ContainerBuildBluePrint::attatchMeshByClient(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_PreBlockData_const const*)
 {
 }
 
@@ -161,7 +161,7 @@ void ContainerBuildBluePrint::markRelativeBlocksForUpdate()
   return;
 }
 
-void ContainerBuildBluePrint::onAttatchMeshByScene(_cg_tmpl_std_vector_PreBlocksData_std_allocator_PreBlocksData)
+void ContainerBuildBluePrint::onAttatchMeshByScene(_cg_tmpl_std_vector_PreBlocksData_std_allocator_PreBlocksData&)
 {
 }
 

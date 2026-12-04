@@ -10,7 +10,6 @@
 class NoiseGeneratorOctaves
 {
 public:
-  NoiseGeneratorOctaves();
   NoiseGeneratorOctaves(ChunkRandGen&, int);
   ~NoiseGeneratorOctaves();
   // ---- non-virtual member functions ----

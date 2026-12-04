@@ -12,7 +12,7 @@ TerrainIDGenerator::~TerrainIDGenerator()
 }
 
 // ---- getGenIDs @ 0x00e14254
-void TerrainIDGenerator::getGenIDs(_cg_tmpl_std_vector_int_std_allocator_int, int, int, int, int)
+void TerrainIDGenerator::getGenIDs(_cg_tmpl_std_vector_int_std_allocator_int&, int, int, int, int)
 {
 unsigned char _lcl[0x454];
   *(uint32_t *)(_lcl + 0x3F4) = *(uint32_t *)(_lcl + 0x40C);
@@ -22,7 +22,7 @@ unsigned char _lcl[0x454];
 }
 
 // ---- getGenIndices @ 0x00e1426c
-void TerrainIDGenerator::getGenIndices(_cg_tmpl_std_vector_int_std_allocator_int, int, int, int, int)
+void TerrainIDGenerator::getGenIndices(_cg_tmpl_std_vector_int_std_allocator_int&, int, int, int, int)
 {
 unsigned char _lcl[0x454];
   *(uint32_t *)(_lcl + 0x3F4) = *(uint32_t *)(_lcl + 0x40C);

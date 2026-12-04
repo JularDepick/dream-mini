@@ -929,7 +929,7 @@ undefined4 ClientMob::getEquipItem(int)
   return (undefined4)0;
 }
 
-undefined4 ClientMob::getInteractData(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_IntertactData)
+undefined4 ClientMob::getInteractData(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_IntertactData*)
 {
   return (undefined4)0;
 }
@@ -962,7 +962,7 @@ undefined4 ClientMob::getMonsterDef()
   return (*(unsigned int *)((char *)(const void *)this + 0x210));
 }
 
-int ClientMob::getNearbyItem(_cg_tmpl_std_vector_int_std_allocator_int_const, int)
+int ClientMob::getNearbyItem(_cg_tmpl_std_vector_int_std_allocator_int_const const&, int)
 {
   return (int)0;
 }
@@ -977,7 +977,7 @@ int ClientMob::getNearbyMob()
   return (int)0;
 }
 
-int ClientMob::getNearbyMobForCombine(_cg_tmpl_std_vector_int_std_allocator_int_const, int)
+int ClientMob::getNearbyMobForCombine(_cg_tmpl_std_vector_int_std_allocator_int_const const&, int)
 {
   return (int)0;
 }
@@ -1108,7 +1108,7 @@ void ClientMob::removeOpenDialogueUIN(int)
 {
 }
 
-void ClientMob::resetInteractData(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_IntertactData_const)
+void ClientMob::resetInteractData(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_IntertactData_const const*)
 {
 }
 

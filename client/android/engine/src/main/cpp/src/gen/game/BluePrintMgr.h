@@ -18,7 +18,7 @@ public:
   void createBluePrint(World*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, WCoord const&, WCoord const&);  // 0x00a68834
   int * getBluePrint(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, long long);  // 0x00a68034
   int getBluePrintInfo(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a683f8
-  void getGridUserdataStr(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a68690
+  void getGridUserdataStr(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00a68690
   undefined4 getHomeLandBPAuthName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a67840
   void getHomeLandBPDim(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int&, int&, int&);  // 0x00a67810
   void getMaterialInfoByBP(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x00a68378
@@ -26,7 +26,7 @@ public:
   undefined4 getUIActorBody(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a68614
   void leaveWorld();  // 0x00a6731c
   void loadHomeLandBP();  // 0x00a67c28
-  void saveWaitLoadBluePrintAreas(flatbuffers::FlatBufferBuilder&, _cg_tmpl_std_vector_flatbuffers_Offset_FBSave_BluePrintData_std_allocator_flatbuffers_Offset_FBSave_BluePrintData);  // 0x00a66f5c
+  void saveWaitLoadBluePrintAreas(flatbuffers::FlatBufferBuilder&, _cg_tmpl_std_vector_flatbuffers_Offset_FBSave_BluePrintData_std_allocator_flatbuffers_Offset_FBSave_BluePrintData*);  // 0x00a66f5c
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[4];
   unsigned int f0004_u32;  // certain

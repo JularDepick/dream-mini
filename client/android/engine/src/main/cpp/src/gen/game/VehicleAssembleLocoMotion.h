@@ -22,13 +22,13 @@ public:
   virtual void doBlockCollision();  // vt[20]
   virtual void updateBindActor();  // vt[24]
   virtual void detachPhysActor();  // vt[26]
-  virtual void attachPhysActor(_cg_tmpl_std_vector_Ogre_BoxMesh_std_allocator_Ogre_BoxMesh_const, _cg_tmpl_std_vector_Ogre_RAWMesh_std_allocator_Ogre_RAWMesh_const, Ogre::VehicleCreateParam&, int);  // vt[30]
+  virtual void attachPhysActor(_cg_tmpl_std_vector_Ogre_BoxMesh_std_allocator_Ogre_BoxMesh_const const&, _cg_tmpl_std_vector_Ogre_RAWMesh_std_allocator_Ogre_RAWMesh_const const&, Ogre::VehicleCreateParam&, int);  // vt[30]
   virtual void detachPhysActor(int);  // vt[31]
   virtual void collideWithNearbyActors();  // vt[32]
   // ---- non-virtual member functions ----
-  void attachPhysRopeArticulations(_cg_tmpl_std_vector_Ogre_VehicleCreateMesh_std_allocator_Ogre_VehicleCreateMesh_const, _cg_tmpl_std_vector_Ogre_VehicleCreateParam_std_allocator_Ogre_VehicleCreateParam, _cg_tmpl_std_vector_Ogre_JointCreateParam_std_allocator_Ogre_JointCreateParam, _cg_tmpl_std_vector_VehicleRopeNode_std_allocator_VehicleRopeNode, _cg_tmpl_std_vector_Ogre_RigidDynamicActor_std_allocator_Ogre_RigidDynamicActor);  // 0x00d82d2c
+  void attachPhysRopeArticulations(_cg_tmpl_std_vector_Ogre_VehicleCreateMesh_std_allocator_Ogre_VehicleCreateMesh_const const&, _cg_tmpl_std_vector_Ogre_VehicleCreateParam_std_allocator_Ogre_VehicleCreateParam&, _cg_tmpl_std_vector_Ogre_JointCreateParam_std_allocator_Ogre_JointCreateParam&, _cg_tmpl_std_vector_VehicleRopeNode_std_allocator_VehicleRopeNode&, _cg_tmpl_std_vector_Ogre_RigidDynamicActor_std_allocator_Ogre_RigidDynamicActor*);  // 0x00d82d2c
   void attachPhysVehicleArticulation(Ogre::Vector3 const&, Ogre::VehicleArticulation*, Ogre::RigidDynamicActor*, Ogre::VehicleCreateMesh const&, Ogre::VehicleCreateParam&, bool, Ogre::Quaternion);  // 0x00d82644
-  void attachPhysVehicleArticulations(_cg_tmpl_std_vector_Ogre_VehicleCreateMesh_std_allocator_Ogre_VehicleCreateMesh_const, _cg_tmpl_std_vector_Ogre_VehicleCreateParam_std_allocator_Ogre_VehicleCreateParam, _cg_tmpl_std_vector_Ogre_JointCreateParam_std_allocator_Ogre_JointCreateParam, _cg_tmpl_std_vector_Ogre_DynamicCreateParam_std_allocator_Ogre_DynamicCreateParam, _cg_tmpl_std_vector_VehicleRopeNode_std_allocator_VehicleRopeNode, Ogre::RigidDynamicActor*, Ogre::VehicleArticulation*);  // 0x00d83b24
+  void attachPhysVehicleArticulations(_cg_tmpl_std_vector_Ogre_VehicleCreateMesh_std_allocator_Ogre_VehicleCreateMesh_const const&, _cg_tmpl_std_vector_Ogre_VehicleCreateParam_std_allocator_Ogre_VehicleCreateParam&, _cg_tmpl_std_vector_Ogre_JointCreateParam_std_allocator_Ogre_JointCreateParam&, _cg_tmpl_std_vector_Ogre_DynamicCreateParam_std_allocator_Ogre_DynamicCreateParam&, _cg_tmpl_std_vector_VehicleRopeNode_std_allocator_VehicleRopeNode&, Ogre::RigidDynamicActor*, Ogre::VehicleArticulation*);  // 0x00d83b24
   void calculateCarPos();  // 0x00d7f6a8
   void forceGearChange(unsigned int);  // 0x00d7efb0
   void getAccelAnalog();  // 0x00d7efd8
@@ -52,7 +52,7 @@ public:
   void setSteerRightAnalog(float);  // 0x00d7ef98
   void stop();  // 0x00d7ef1c
   void unsetFocus();  // 0x00d7f084
-  void updateVehiclePhysic(_cg_tmpl_std_vector_Ogre_VehicleCreateMesh_std_allocator_Ogre_VehicleCreateMesh_const, _cg_tmpl_std_vector_Ogre_VehicleCreateParam_std_allocator_Ogre_VehicleCreateParam, _cg_tmpl_std_vector_Ogre_JointCreateParam_std_allocator_Ogre_JointCreateParam, _cg_tmpl_std_vector_Ogre_DynamicCreateParam_std_allocator_Ogre_DynamicCreateParam, _cg_tmpl_std_vector_VehicleRopeNode_std_allocator_VehicleRopeNode);  // 0x00d857d0
+  void updateVehiclePhysic(_cg_tmpl_std_vector_Ogre_VehicleCreateMesh_std_allocator_Ogre_VehicleCreateMesh_const const&, _cg_tmpl_std_vector_Ogre_VehicleCreateParam_std_allocator_Ogre_VehicleCreateParam&, _cg_tmpl_std_vector_Ogre_JointCreateParam_std_allocator_Ogre_JointCreateParam&, _cg_tmpl_std_vector_Ogre_DynamicCreateParam_std_allocator_Ogre_DynamicCreateParam&, _cg_tmpl_std_vector_VehicleRopeNode_std_allocator_VehicleRopeNode);  // 0x00d857d0
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[8];
   unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc

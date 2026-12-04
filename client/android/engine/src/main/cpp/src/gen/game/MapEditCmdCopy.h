@@ -18,7 +18,7 @@ public:
   virtual undefined4 Revoke();  // vt[5]
   virtual undefined4 Recover();  // vt[6]
   virtual void ClearBlocks();  // vt[9]
-  virtual undefined4 ExcuteWithSaveBlocks(MAP_EDIT_PARAM*, MAP_EDIT_POS*, _cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData, _cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData);  // vt[11]
+  virtual undefined4 ExcuteWithSaveBlocks(MAP_EDIT_PARAM*, MAP_EDIT_POS*, _cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData, _cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData&);  // vt[11]
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // high
   unsigned int f0008_u32;  // high

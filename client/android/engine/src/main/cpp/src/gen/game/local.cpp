@@ -2,7 +2,7 @@
 // namespace: local
 #include "gen/game/local.h"
 
-undefined4 * local::addExpandPoint(local::ExpandPoint const&, _cg_tmpl_physx_shdfnd_Array_local_ExpandPoint_physx_shdfnd_ReflectionAllocator_local_ExpandPoint)
+undefined4 * local::addExpandPoint(local::ExpandPoint const&, _cg_tmpl_physx_shdfnd_Array_local_ExpandPoint_physx_shdfnd_ReflectionAllocator_local_ExpandPoint&)
 {
   return 0;
 }
@@ -11,6 +11,6 @@ void local::computeOBBSIMD(unsigned int, physx::shdfnd::aos::Vec4V const*, physx
 {
 }
 
-void local::getExpandPoint(local::QuickHullHalfEdge const&, local::ExpandPoint&, _cg_tmpl_physx_shdfnd_Array_unsigned_int_physx_shdfnd_ReflectionAllocator_unsigned_int_const)
+void local::getExpandPoint(local::QuickHullHalfEdge const&, local::ExpandPoint&, _cg_tmpl_physx_shdfnd_Array_unsigned_int_physx_shdfnd_ReflectionAllocator_unsigned_int_const const*)
 {
 }

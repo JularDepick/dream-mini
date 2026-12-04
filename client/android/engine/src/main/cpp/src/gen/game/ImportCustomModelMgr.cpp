@@ -94,7 +94,7 @@ void ImportCustomModelMgr::loadMapImportCustomModelData(long long, int, int)
 {
 }
 
-void ImportCustomModelMgr::loadOneMapImportCustomModelData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void ImportCustomModelMgr::loadOneMapImportCustomModelData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
 }
 

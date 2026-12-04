@@ -190,7 +190,7 @@ bool CBuffer::isEnd()
   return ((uint32_t)((*(unsigned int *)((char *)(const void *)this + 0x8))) <= (uint32_t)((*(unsigned int *)((char *)(const void *)this + 0xc))));
 }
 
-void CBuffer::ReadString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void CBuffer::ReadString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
 }
 

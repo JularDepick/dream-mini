@@ -21,9 +21,9 @@ public:
   undefined4 getInstance();  // 0x0100d178
   bool isEmptyString(char const*);  // 0x0100d2b4
   undefined4 isExist(char const*);  // 0x0100d4d0
-  void readFromFile(char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0100d4ec
+  void readFromFile(char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x0100d4ec
   void removeDirectory(char const*);  // 0x0100d6ec
-  void removeDirectorySpec(char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0100d94c
+  void removeDirectorySpec(char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char&, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x0100d94c
   void writeToFile(char const*, char const*, int);  // 0x0100d2dc
   // ---- static data members ----
   static unsigned int ins_;

@@ -27,7 +27,7 @@ public:
   virtual undefined4 getUnionType();  // vt[16]
   virtual undefined4 save(flatbuffers::FlatBufferBuilder&);  // vt[17] aligned-to-base:WorldContainer
   virtual undefined4 load(void const*);  // vt[18]
-  virtual undefined4 getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData, _cg_tmpl_google_protobuf_RepeatedField_float);  // vt[20]
+  virtual undefined4 getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData*, _cg_tmpl_google_protobuf_RepeatedField_float*);  // vt[20]
   virtual void updateTick();  // vt[26]
   virtual undefined4 getAttrib(int);  // vt[40]
   virtual void StartWorking(char const*, char const*);  // vt[46]
@@ -35,7 +35,7 @@ public:
   // ---- non-virtual member functions ----
   void ProductOne();  // 0x0072120c
   void SetFileInfo(char*, char const*, WCoord, WCoord, WCoord);  // 0x0072154c
-  void SetSheetData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00720a10
+  void SetSheetData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00720a10
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // certain
   unsigned char f0008_u8;  // high

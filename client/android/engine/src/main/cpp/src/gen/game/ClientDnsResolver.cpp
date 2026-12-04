@@ -14,7 +14,7 @@ void ClientDnsResolver::addDomain(_cg_tmpl_std_basic_string_char_std_char_traits
 {
 }
 
-void ClientDnsResolver::convertIP(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void ClientDnsResolver::convertIP(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
 }
 
@@ -27,7 +27,7 @@ int * ClientDnsResolver::echoAllResolveDnsResultsInfo()
   return 0;
 }
 
-void ClientDnsResolver::getNeedResolveDomains(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void ClientDnsResolver::getNeedResolveDomains(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
 }
 

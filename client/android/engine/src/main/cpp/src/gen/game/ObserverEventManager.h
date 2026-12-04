@@ -17,7 +17,7 @@ public:
   bool CheckEventRegistered(char const*);  // 0x00ab60e4
   bool IsEnable();  // 0x00ab595c
   void OnTriggerEvent(char const*, ObserverEvent const*);  // 0x00ab746c
-  void RegisterEvent(char const*, ObserverEventListen*, void *);  // 0x00ab6c74
+  void RegisterEvent(char const*, ObserverEventListen*, void * const&);  // 0x00ab6c74
   void UnregisterEvent(ObserverEventListen*);  // 0x00ab64a8
   void UnregisterEvent(char const*);  // 0x00ab6144
   void UnregisterEvent(char const*, ObserverEventListen*);  // 0x00ab6360

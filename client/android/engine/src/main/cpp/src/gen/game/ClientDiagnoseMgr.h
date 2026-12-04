@@ -20,7 +20,7 @@ public:
   void uploadWhenCompressDone(long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00b011c4
   void zipAndUploadFile(long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x00b00054
   void zipAndUploadSpecFile(long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00aff4c4
-  void zipAndUploadSpecFileWithIgnoreList(long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00aff114
+  void zipAndUploadSpecFileWithIgnoreList(long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00aff114
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0000_u32;  // 0x00 真字段 (getDataFiles 访问 *param_1)
   unsigned int f0004_u32;  // certain

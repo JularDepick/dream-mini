@@ -11,63 +11,63 @@ void jsonxx::assertion(char const*, int, char const*, bool)
 {
 }
 
-bool jsonxx::match(char const*, _cg_tmpl_std_basic_istream_char_std_char_traits_char)
+bool jsonxx::match(char const*, _cg_tmpl_std_basic_istream_char_std_char_traits_char&)
 {
   return (bool)0;
 }
 
-void jsonxx::parse_array(_cg_tmpl_std_basic_istream_char_std_char_traits_char, jsonxx::Array&)
+void jsonxx::parse_array(_cg_tmpl_std_basic_istream_char_std_char_traits_char&, jsonxx::Array&)
 {
 }
 
-void jsonxx::parse_bool(_cg_tmpl_std_basic_istream_char_std_char_traits_char, bool&)
+void jsonxx::parse_bool(_cg_tmpl_std_basic_istream_char_std_char_traits_char&, bool&)
 {
 }
 
-undefined4 jsonxx::parse_comment(_cg_tmpl_std_basic_istream_char_std_char_traits_char)
+undefined4 jsonxx::parse_comment(_cg_tmpl_std_basic_istream_char_std_char_traits_char&)
 {
   return (undefined4)0;
 }
 
-bool jsonxx::parse_identifier(_cg_tmpl_std_basic_istream_char_std_char_traits_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+bool jsonxx::parse_identifier(_cg_tmpl_std_basic_istream_char_std_char_traits_char&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
   return (bool)0;
 }
 
-uint jsonxx::parse_null(_cg_tmpl_std_basic_istream_char_std_char_traits_char)
+uint jsonxx::parse_null(_cg_tmpl_std_basic_istream_char_std_char_traits_char&)
 {
   return (uint)0;
 }
 
-bool jsonxx::parse_number(_cg_tmpl_std_basic_istream_char_std_char_traits_char, long double&)
+bool jsonxx::parse_number(_cg_tmpl_std_basic_istream_char_std_char_traits_char&, long double&)
 {
   return (bool)0;
 }
 
-void jsonxx::parse_object(_cg_tmpl_std_basic_istream_char_std_char_traits_char, jsonxx::Object&)
+void jsonxx::parse_object(_cg_tmpl_std_basic_istream_char_std_char_traits_char&, jsonxx::Object&)
 {
 }
 
-int jsonxx::parse_string(_cg_tmpl_std_basic_istream_char_std_char_traits_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
-{
-  return 0;
-}
-
-void jsonxx::parse_value(_cg_tmpl_std_basic_istream_char_std_char_traits_char, jsonxx::Value&)
-{
-}
-
-int * jsonxx::reformat(_cg_tmpl_std_basic_istream_char_std_char_traits_char)
+int jsonxx::parse_string(_cg_tmpl_std_basic_istream_char_std_char_traits_char&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
   return 0;
 }
 
-undefined4 jsonxx::validate(_cg_tmpl_std_basic_istream_char_std_char_traits_char)
+void jsonxx::parse_value(_cg_tmpl_std_basic_istream_char_std_char_traits_char&, jsonxx::Value&)
+{
+}
+
+int * jsonxx::reformat(_cg_tmpl_std_basic_istream_char_std_char_traits_char&)
+{
+  return 0;
+}
+
+undefined4 jsonxx::validate(_cg_tmpl_std_basic_istream_char_std_char_traits_char&)
 {
   return (undefined4)0;
 }
 
-undefined4 jsonxx::xml(_cg_tmpl_std_basic_istream_char_std_char_traits_char, unsigned int)
+undefined4 jsonxx::xml(_cg_tmpl_std_basic_istream_char_std_char_traits_char&, unsigned int)
 {
   return (undefined4)0;
 }

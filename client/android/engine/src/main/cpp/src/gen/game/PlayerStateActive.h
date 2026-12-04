@@ -16,7 +16,7 @@ public:
   undefined1 getActive();  // 0x009815dc
   undefined1 getNeedSync();  // 0x009815e8
   void init(PLAYERST_TYPE, bool, bool, bool);  // 0x00981588
-  void initInteractST(_cg_tmpl_std_vector_PLAYERST_TYPE_std_allocator_PLAYERST_TYPE_const, _cg_tmpl_std_function_void_PLAYERST_TYPE_bool_const);  // 0x00981b54
+  void initInteractST(_cg_tmpl_std_vector_PLAYERST_TYPE_std_allocator_PLAYERST_TYPE_const const&, _cg_tmpl_std_function_void_PLAYERST_TYPE_bool_const const&);  // 0x00981b54
   void setActive(bool);  // 0x00981598
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[1];

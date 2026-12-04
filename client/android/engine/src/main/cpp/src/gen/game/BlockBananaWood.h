@@ -21,7 +21,7 @@ public:
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
   virtual undefined4 canStayOnPos(WorldProxy*, WCoord const&);  // vt[51] aligned-to-base:ModelBlockMaterial
   // ---- non-virtual member functions ----
-  undefined4 checkSuitableFruitPos(World*, WCoord const&, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord, _cg_tmpl_std_vector_int_std_allocator_int);  // 0x00d93444, 返回槽在 r0
+  undefined4 checkSuitableFruitPos(World*, WCoord const&, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, _cg_tmpl_std_vector_int_std_allocator_int&);  // 0x00d93444, 返回槽在 r0
   int * newObject();  // 0x006c3ba4
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];

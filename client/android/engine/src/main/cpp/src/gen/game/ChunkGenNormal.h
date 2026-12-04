@@ -20,9 +20,9 @@ public:
   virtual void createChunkData(unsigned short*&, unsigned char*&, unsigned char*&, int, int);  // vt[16]
   // ---- non-virtual member functions ----
   void generateTerrain(unsigned short*, int, int);  // 0x00e04bf8
-  void initializeNoiseField(_cg_tmpl_std_vector_double_std_allocator_double, int, int, int, int, int, int);  // 0x00e03730
-  void noise2ChunkData(unsigned short*, int, int, int, _cg_tmpl_std_vector_double_std_allocator_double);  // 0x00e043b8
-  void replaceEcosysBlocks(int, int, unsigned short*, _cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem);  // 0x00e03428
+  void initializeNoiseField(_cg_tmpl_std_vector_double_std_allocator_double&, int, int, int, int, int, int);  // 0x00e03730
+  void noise2ChunkData(unsigned short*, int, int, int, _cg_tmpl_std_vector_double_std_allocator_double&);  // 0x00e043b8
+  void replaceEcosysBlocks(int, int, unsigned short*, _cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem&);  // 0x00e03428
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0004[4];
   unsigned int f0008_ptr;  // high

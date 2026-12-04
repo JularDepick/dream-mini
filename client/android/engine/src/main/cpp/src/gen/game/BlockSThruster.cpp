@@ -30,7 +30,7 @@ void BlockSThruster::onNotify(World*, WCoord const&, int)
 {
 }
 
-int BlockSThruster::getIndirectlyPower(VehicleWorld*, WCoord const&, _cg_tmpl_std_vector_int_std_allocator_int)
+int BlockSThruster::getIndirectlyPower(VehicleWorld*, WCoord const&, _cg_tmpl_std_vector_int_std_allocator_int&)
 {
   return (int)0;
 }

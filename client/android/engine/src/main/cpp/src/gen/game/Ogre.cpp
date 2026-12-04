@@ -165,7 +165,7 @@ void Ogre::CloseMobileWebView()
   WindowBrowserCloseWebpageJNI();
 }
 
-void Ogre::Color2Opengl(_cg_tmpl_Ogre_KeyFrameArray_Ogre_ColourValue)
+void Ogre::Color2Opengl(_cg_tmpl_Ogre_KeyFrameArray_Ogre_ColourValue&)
 {
 }
 
@@ -793,7 +793,7 @@ bool Ogre::PkgLess(Ogre::FilePkgBase *arg1, Ogre::FilePkgBase *arg2)
   return (*(int32_t *)((char *)arg2 + 0xc)) < (*(int32_t *)((char *)arg1 + 0xc));
 }
 
-void Ogre::PolygonRectClip(Ogre::UIFaceVert*, int, Ogre::UIFaceVert*, int, _cg_tmpl_Ogre_TRect_float_const)
+void Ogre::PolygonRectClip(Ogre::UIFaceVert*, int, Ogre::UIFaceVert*, int, _cg_tmpl_Ogre_TRect_float_const const&)
 {
 }
 
@@ -951,7 +951,7 @@ undefined4 Ogre::Stricmp(char const*, char const*)
   return (undefined4)0;
 }
 
-void Ogre::SumDigestCal(char*, _cg_tmpl_std_vector_Ogre_DigestData_std_allocator_Ogre_DigestData)
+void Ogre::SumDigestCal(char*, _cg_tmpl_std_vector_Ogre_DigestData_std_allocator_Ogre_DigestData&)
 {
 }
 

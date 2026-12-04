@@ -30,7 +30,7 @@ void CurveScreenRender::addMtl(int, char const*, Ogre::BlendModeType)
 {
 }
 
-void CurveScreenRender::addRect(int, Ogre::WorldPos&, WCoord const&, _cg_tmpl_std_vector_BlockGeomVert_std_allocator_BlockGeomVert, _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short)
+void CurveScreenRender::addRect(int, Ogre::WorldPos&, WCoord const&, _cg_tmpl_std_vector_BlockGeomVert_std_allocator_BlockGeomVert&, _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short&)
 {
 }
 

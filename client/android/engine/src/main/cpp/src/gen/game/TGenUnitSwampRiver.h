@@ -14,7 +14,7 @@ public:
   TGenUnitSwampRiver();
   // ---- virtual functions, in vtable slot order ----
   virtual ~TGenUnitSwampRiver();  // vt[0..1]
-  virtual void genTerrainIDs(_cg_tmpl_std_vector_int_std_allocator_int, int, int, int, int);  // vt[4]
+  virtual void genTerrainIDs(_cg_tmpl_std_vector_int_std_allocator_int&, int, int, int, int);  // vt[4]
   // ---- fields (offset / type / confidence), from struct-extract ----
 };
 

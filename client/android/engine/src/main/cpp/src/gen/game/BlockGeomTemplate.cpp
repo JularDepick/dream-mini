@@ -2,7 +2,7 @@
 // namespace: BlockGeomTemplate
 #include "gen/game/BlockGeomTemplate.h"
 
-void BlockGeomTemplate::genGeom(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, _cg_tmpl_std_vector_unsigned_int_std_allocator_unsigned_int, Ogre::FixedString const&)
+void BlockGeomTemplate::genGeom(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, _cg_tmpl_std_vector_unsigned_int_std_allocator_unsigned_int&, Ogre::FixedString const&)
 {
 }
 
@@ -68,7 +68,7 @@ void BlockGeomTemplate::getMorphCubeFaceVerts(BlockGeomMeshInfo&, unsigned int, 
 {
 }
 
-int BlockGeomTemplate::getPhisicMeshBitBase(char*, _cg_tmpl_std_vector_BlockGeomMeshInfo_std_allocator_BlockGeomMeshInfo)
+int BlockGeomTemplate::getPhisicMeshBitBase(char*, _cg_tmpl_std_vector_BlockGeomMeshInfo_std_allocator_BlockGeomMeshInfo&)
 {
   return (int)0;
 }
@@ -78,7 +78,7 @@ undefined4 BlockGeomTemplate::getPhisicMeshBitBaseCache(char*)
   return (undefined4)0;
 }
 
-int BlockGeomTemplate::getPhisicMeshBitBaseWithType(char*, _cg_tmpl_std_vector_BlockGeomMeshInfo_std_allocator_BlockGeomMeshInfo, int, int)
+int BlockGeomTemplate::getPhisicMeshBitBaseWithType(char*, _cg_tmpl_std_vector_BlockGeomMeshInfo_std_allocator_BlockGeomMeshInfo&, int, int)
 {
   return (int)0;
 }
@@ -107,7 +107,7 @@ void BlockGeomTemplate::loadMeshSync()
 {
 }
 
-void BlockGeomTemplate::loadMeshSyncModelFile(char const*, _cg_tmpl_std_vector_BlockGeomTemplate_MeshConfig_std_allocator_BlockGeomTemplate_MeshConfig)
+void BlockGeomTemplate::loadMeshSyncModelFile(char const*, _cg_tmpl_std_vector_BlockGeomTemplate_MeshConfig_std_allocator_BlockGeomTemplate_MeshConfig&)
 {
 }
 

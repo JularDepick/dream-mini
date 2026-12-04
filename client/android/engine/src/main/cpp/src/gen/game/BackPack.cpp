@@ -25,7 +25,7 @@ void BackPack::ItemChangeForTrigger(bool, int, int, int)
 {
 }
 
-void BackPack::addBackPackData(int, int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int)
+void BackPack::addBackPackData(int, int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int const&)
 {
 }
 
@@ -76,7 +76,7 @@ undefined4 BackPack::canPutItem(int)
 }
 
 // ---- checkCanCraftNum @ 0x009c36bc ----
-undefined4 BackPack::checkCanCraftNum(int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int)
+undefined4 BackPack::checkCanCraftNum(int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int const&)
 {
   /* 原生体经 DefManager::getCraftingDef 与 GetNeedMaterialID 两张未定名依赖, 整函数跳过. */
   return (undefined4)0;
@@ -87,7 +87,7 @@ uint BackPack::checkCraftingMaterial(int)
   return (uint)0;
 }
 
-undefined4 BackPack::checkOneMaterialCraftNum(int, int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int, bool)
+undefined4 BackPack::checkOneMaterialCraftNum(int, int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int const&, bool)
 {
   return (undefined4)0;
 }
@@ -126,7 +126,7 @@ void BackPack::clearPackByType(int)
   }
 }
 
-void BackPack::consumeOneMaterial(int, int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int, bool)
+void BackPack::consumeOneMaterial(int, int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int const&, bool)
 {
 }
 
@@ -378,7 +378,7 @@ void BackPack::replaceItem(int arg1, int arg2, int arg3, int arg4, int arg5, int
   (void)arg7;
 }
 
-void BackPack::setBackPackData(_cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int)
+void BackPack::setBackPackData(_cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int const&)
 {
 }
 
@@ -404,7 +404,7 @@ uint BackPack::showRecipeProduct()
   return (uint)0;
 }
 
-void BackPack::simulationDoCrafting(int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int, _cg_tmpl_std_vector_int_std_allocator_int, int, int)
+void BackPack::simulationDoCrafting(int, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int const&, _cg_tmpl_std_map_int_int_std_less_int_std_allocator_std_pair_int_const_int const&, _cg_tmpl_std_vector_int_std_allocator_int&, int, int)
 {
 }
 

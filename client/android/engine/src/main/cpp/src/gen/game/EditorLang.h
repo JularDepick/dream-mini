@@ -18,10 +18,10 @@ public:
   void getFilePath(long long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x009f0d48
   void getLangByKey(long long, long long, char const*);  // 0x009f2c38
   undefined4 loadLangFile(long long, char const*, char const*);  // 0x009f2830, 返回槽在 r0
-  void releaseWorld(_cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_LangDesc_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_LangDesc);  // 0x009f139c
+  void releaseWorld(_cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_LangDesc_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_LangDesc const&);  // 0x009f139c
   void saveLangFile(long long);  // 0x009f2090
-  void saveTriggerLangFile(long long, _cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_LangDesc_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_LangDesc);  // 0x009f19b4
-  void saveWorldLangMap(long long, _cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_LangDesc_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_LangDesc);  // 0x009f1c74
+  void saveTriggerLangFile(long long, _cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_LangDesc_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_LangDesc const&);  // 0x009f19b4
+  void saveWorldLangMap(long long, _cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_LangDesc_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_LangDesc const&);  // 0x009f1c74
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[4];
   unsigned int f0004_u32;  // certain

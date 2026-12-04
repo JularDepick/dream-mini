@@ -33,7 +33,7 @@ bool PlayerStateManager::getNeedSyncState(PLAYERST_TYPE state)
   return (uint32_t)(state - 2) < 5;
 }
 
-int PlayerStateManager::regListen(PLAYERST_TYPE, _cg_tmpl_std_function_void_const)
+int PlayerStateManager::regListen(PLAYERST_TYPE, _cg_tmpl_std_function_void_const const&)
 {
   return (int)0;
 }

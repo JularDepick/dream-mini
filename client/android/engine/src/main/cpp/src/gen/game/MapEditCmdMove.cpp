@@ -43,7 +43,7 @@ void MapEditCmdMove::ClearBlocks()
   return;
 }
 
-void MapEditCmdMove::ExcuteWithSaveBlocks(MAP_EDIT_PARAM*, MAP_EDIT_POS*, _cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData, _cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData, World*)
+void MapEditCmdMove::ExcuteWithSaveBlocks(MAP_EDIT_PARAM*, MAP_EDIT_POS*, _cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData, _cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData&, World*)
 {
 }
 

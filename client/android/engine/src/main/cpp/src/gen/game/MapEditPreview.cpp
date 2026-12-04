@@ -139,7 +139,7 @@ void MapEditPreview::copyPreview(int, int, WCoord)
 {
 }
 
-void MapEditPreview::createPreMesh(_cg_tmpl_std_map_Section_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData_std_less_Section_std_allocator_std_pair_Section_const_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData)
+void MapEditPreview::createPreMesh(_cg_tmpl_std_map_Section_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData_std_less_Section_std_allocator_std_pair_Section_const_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData const*)
 {
 }
 
@@ -148,7 +148,7 @@ int * MapEditPreview::createPreMeshStack(_cg_tmpl_std_vector_MapEdittPreBlocksDa
   return 0;
 }
 
-void MapEditPreview::filterNoNeedShowPreBlock(_cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData)
+void MapEditPreview::filterNoNeedShowPreBlock(_cg_tmpl_std_vector_MapEdittPreBlocksData_std_allocator_MapEdittPreBlocksData*)
 {
 }
 

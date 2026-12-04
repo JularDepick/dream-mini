@@ -30,7 +30,7 @@ public:
   virtual undefined4 getUnionType();  // vt[16]
   virtual undefined4 save(flatbuffers::FlatBufferBuilder&);  // vt[17] aligned-to-base:WorldContainer
   virtual undefined4 load(void const*);  // vt[18]
-  virtual undefined4 getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData, _cg_tmpl_google_protobuf_RepeatedField_float);  // vt[20] aligned-to-base:WorldContainer
+  virtual undefined4 getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData*, _cg_tmpl_google_protobuf_RepeatedField_float*);  // vt[20] aligned-to-base:WorldContainer
   virtual void syncItemUserdata(ClientPlayer*);  // vt[21]
   virtual void dropItems();  // vt[28]
   virtual undefined4 calComparatorInputOverride();  // vt[29] aligned-to-base:WorldContainer

@@ -57,12 +57,12 @@ void RakNet::RemoteClient::SendOrBuffer(char const** p1, unsigned int const* p2,
 // ---- SetActive @ 0102ccac
 void RakNet::RemoteClient::SetActive(bool b1)
 {
-  if (__nf<uint8_t>(this, 0xa) != (uint8_t)b1) {
-    __nf<uint8_t>(this, 0xa) = (uint8_t)b1;
+  if (__nf<uint8_t>(this, 0x28) != (uint8_t)b1) {
+    __nf<uint8_t>(this, 0x28) = (uint8_t)b1;
     ((RakNet::SimpleMutex *)((char *)this + 0x2c))->Lock();
     ((DataStructures::ByteQueue *)((char *)this + 0x18))->Clear("F:/trunk/env2/client/miniModule/RakNet/Source/TCPInterface.h", 0xfb);
     ((RakNet::SimpleMutex *)((char *)this + 0x2c))->Unlock();
-    if ((__nf<uint8_t>(this, 0xa) == 0) && (__nf<uint32_t>(this, 0x0) != 0)) {
+    if ((__nf<uint8_t>(this, 0x28) == 0) && (__nf<uint32_t>(this, 0x0) != 0)) {
       ::close((int)__nf<uint32_t>(this, 0x0));
       __nf<uint32_t>(this, 0x0) = 0;
     }

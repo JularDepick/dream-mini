@@ -21,15 +21,15 @@ public:
   void convertWcoordByRotate(int, WCoord);  // 0x00e1fa48
   void createActorBody();  // 0x00e212a8
   int getActorBody();  // 0x00e21460
-  void getGridUserdataStr(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00e214fc
+  void getGridUserdataStr(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00e214fc
   int getMaterialInfo(int);  // 0x00e1fb60
   int getMaterialsNum();  // 0x00e1fb40
-  void getPreBlocks(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, _cg_tmpl_std_vector_unsigned_int_std_allocator_unsigned_int);  // 0x00e20f4c
+  void getPreBlocks(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, _cg_tmpl_std_vector_unsigned_int_std_allocator_unsigned_int&);  // 0x00e20f4c
   void load(long long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x00e22464
   void load(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00e2253c
   int loadData(void*, int);  // 0x00e21e5c
   void playBuildSound(World*, int, WCoord);  // 0x00e1faac
-  void preBuildBluePrint(World*, WCoord, _cg_tmpl_std_vector_PreBlocksData_std_allocator_PreBlocksData, int);  // 0x00e20c80
+  void preBuildBluePrint(World*, WCoord, _cg_tmpl_std_vector_PreBlocksData_std_allocator_PreBlocksData&, int);  // 0x00e20c80
   void save(long long, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, bool);  // 0x00e22594
   void setAreaInfo(WCoord const&, WCoord const&);  // 0x00e1fb84
   void setBluePrintData(World*, bool);  // 0x00e22bfc

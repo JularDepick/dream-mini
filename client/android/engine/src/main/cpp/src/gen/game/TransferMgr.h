@@ -40,7 +40,7 @@ public:
   int syncTransferData(ClientPlayer*, int);  // 0x00a780e8
   void transferTargetByClient(game::hc::PB_TransferTargetHC&);  // 0x00a72e6c
   undefined4 transferToTargetPos(int, int);  // 0x00a77d94
-  void updateTransferCoreInfo(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool, bool, int);  // 0x00a77bc8
+  void updateTransferCoreInfo(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, bool, bool, int);  // 0x00a77bc8
   undefined4 updateTransferDataByOthers(game::hc::PB_TransferRecordHC&, bool);  // 0x00a74898
   bool updateTransferRecord(char const*);  // 0x00a77060
   void updateTransferStatus(int, WCoord const&, int, ActorVehicleAssemble*);  // 0x00a77d14

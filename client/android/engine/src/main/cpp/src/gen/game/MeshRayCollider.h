@@ -13,7 +13,7 @@ public:
   MeshRayCollider();
   // ---- non-virtual member functions ----
   void collide(physx::PxVec3 const&, physx::PxVec3 const&, float, bool, physx::Gu::RTreeTriangleMesh const*, _cg_tmpl_physx_Gu_MeshHitCallback_physx_PxRaycastHit, physx::PxVec3 const*);  // 0x0154fa84
-  void collideOBB(physx::Gu::Box const&, bool, physx::Gu::RTreeTriangleMesh const*, _cg_tmpl_physx_Gu_MeshHitCallback_physx_PxRaycastHit, bool);  // 0x0154d0b8
+  void collideOBB(physx::Gu::Box const&, bool, physx::Gu::RTreeTriangleMesh const*, _cg_tmpl_physx_Gu_MeshHitCallback_physx_PxRaycastHit&, bool);  // 0x0154d0b8
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

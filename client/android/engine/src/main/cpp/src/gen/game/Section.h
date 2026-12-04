@@ -41,8 +41,8 @@ public:
   void createOneBlockMesh(int, int, int);  // 0x009db31c
   void createOneBlockMinimapMesh(unsigned int*, int, int, int, SectionSubMesh*, _cg_ns_BlockGeomTemplate*);  // 0x009db394
   void createPaneMesh(SectionMesh*, PaneGrid*, int*, int*, int*, DirectionType);  // 0x009da838
-  void createPhysMesh(_cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short);  // 0x009dd160
-  void createPhysPaneMesh(_cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3, _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short, PaneGrid*, int*, int*, int*, DirectionType);  // 0x009dcca4
+  void createPhysMesh(_cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3&, _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short&);  // 0x009dd160
+  void createPhysPaneMesh(_cg_tmpl_std_vector_Ogre_Vector3_std_allocator_Ogre_Vector3&, _cg_tmpl_std_vector_unsigned_short_std_allocator_unsigned_short&, PaneGrid*, int*, int*, int*, DirectionType);  // 0x009dcca4
   void createRawMesh(WCoord const&, SectionMesh*);  // 0x009dcba4
   void genConnectGraph();  // 0x009d9b0c
   WCoord getNeighborCoord(WCoord const&, DirectionType);  // 0x009d9924, sret 12B

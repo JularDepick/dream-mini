@@ -14,7 +14,7 @@ public:
   TGenUnitAirlandEdge();
   // ---- virtual functions, in vtable slot order ----
   virtual ~TGenUnitAirlandEdge();  // vt[0..1]
-  virtual void genTerrainIDs(_cg_tmpl_std_vector_int_std_allocator_int, int, int, int, int);  // vt[4]
+  virtual void genTerrainIDs(_cg_tmpl_std_vector_int_std_allocator_int&, int, int, int, int);  // vt[4]
   // ---- non-virtual member functions ----
   bool isAirlandCenter(int);  // 0x00e14af0
   // ---- fields (offset / type / confidence), from struct-extract ----

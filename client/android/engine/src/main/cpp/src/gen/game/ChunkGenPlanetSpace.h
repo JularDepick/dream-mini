@@ -29,15 +29,15 @@ public:
   // ---- non-virtual member functions ----
   void addOneTotem(WCoord, int, int, bool);  // 0x00e05c78
   bool canAddToWorld(WCoord&);  // 0x00e05c34
-  void genAirlandOffsetHeights(_cg_tmpl_std_vector_int_std_allocator_int, int, int, int, int);  // 0x00e07588
+  void genAirlandOffsetHeights(_cg_tmpl_std_vector_int_std_allocator_int&, int, int, int, int);  // 0x00e07588
   void geneBottomChunkData(ChunkGenData&, unsigned char*&, int, int);  // 0x00e08360
   void generateAirLandTerrain(ChunkGenData&, int, int, _cg_tmpl_std_vector_int_std_allocator_int);  // 0x00e08484
-  void initializeNoiseField(_cg_tmpl_std_vector_double_std_allocator_double, int, int, int, int, int, int);  // 0x00e07a10
+  void initializeNoiseField(_cg_tmpl_std_vector_double_std_allocator_double&, int, int, int, int, int, int);  // 0x00e07a10
   bool isAirland(int);  // 0x00e056b4
-  void noise2AirlandChunkData(unsigned short*, int, int, int, _cg_tmpl_std_vector_double_std_allocator_double);  // 0x00e06d20
-  void noise2BottomChunkData(unsigned short*, int, int, int, _cg_tmpl_std_vector_double_std_allocator_double);  // 0x00e070d8
-  void replaceEcosysBlocks(int, int, unsigned short*, _cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem);  // 0x00e06768
-  void replaceEcosysBlocks2(int, int, unsigned short*, _cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem);  // 0x00e06a60
+  void noise2AirlandChunkData(unsigned short*, int, int, int, _cg_tmpl_std_vector_double_std_allocator_double&);  // 0x00e06d20
+  void noise2BottomChunkData(unsigned short*, int, int, int, _cg_tmpl_std_vector_double_std_allocator_double&);  // 0x00e070d8
+  void replaceEcosysBlocks(int, int, unsigned short*, _cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem&);  // 0x00e06768
+  void replaceEcosysBlocks2(int, int, unsigned short*, _cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem&);  // 0x00e06a60
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // high
   unsigned int f0008_ptr;  // high

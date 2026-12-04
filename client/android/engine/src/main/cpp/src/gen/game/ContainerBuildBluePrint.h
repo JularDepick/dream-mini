@@ -25,7 +25,7 @@ public:
   virtual undefined4 getUnionType();  // vt[16]
   virtual undefined4 save(flatbuffers::FlatBufferBuilder&);  // vt[17] aligned-to-base:WorldContainer
   virtual undefined4 load(void const*);  // vt[18] aligned-to-base:WorldContainer
-  virtual undefined4 getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData, _cg_tmpl_google_protobuf_RepeatedField_float);  // vt[20] aligned-to-base:WorldContainer
+  virtual undefined4 getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData*, _cg_tmpl_google_protobuf_RepeatedField_float*);  // vt[20] aligned-to-base:WorldContainer
   virtual void updateTick();  // vt[26]
   virtual void updateDisplay(float);  // vt[27]
   virtual void dropItems();  // vt[28]
@@ -36,7 +36,7 @@ public:
   virtual undefined4 outsideWorkArea();  // vt[52] aligned-to-base:WorldContainer
   virtual undefined4 getGridNum();  // vt[79]
   // ---- non-virtual member functions ----
-  void attatchMeshByClient(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_PreBlockData_const);  // 0x00dd2cc4
+  void attatchMeshByClient(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_PreBlockData_const const*);  // 0x00dd2cc4
   void changeDim(int);  // 0x00dd2fb0
   undefined4 checkMaterialEnough();  // 0x00dd0ad4
   void clearPreBlocksMesh();  // 0x00dd0e10
@@ -46,7 +46,7 @@ public:
   void getStartPos();  // 0x00dd0d28
   void initGridByMaterial();  // 0x00dd0c50
   void markRelativeBlocksForUpdate();  // 0x00dd0bbc
-  void onAttatchMeshByScene(_cg_tmpl_std_vector_PreBlocksData_std_allocator_PreBlocksData);  // 0x00dd28a4
+  void onAttatchMeshByScene(_cg_tmpl_std_vector_PreBlocksData_std_allocator_PreBlocksData&);  // 0x00dd28a4
   void preBuildBluePrint();  // 0x00dd2d70
   void removeItem(int, int);  // 0x00dd0d44
   void setBuildPrintData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x00dd241c

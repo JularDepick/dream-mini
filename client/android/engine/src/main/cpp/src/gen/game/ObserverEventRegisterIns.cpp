@@ -10,7 +10,7 @@ ObserverEventRegisterIns::~ObserverEventRegisterIns()
 {
 }
 
-undefined4 ObserverEventRegisterIns::RegisterEvent(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, void *)
+undefined4 ObserverEventRegisterIns::RegisterEvent(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, void * const&)
 {
   return (undefined4)0;
 }

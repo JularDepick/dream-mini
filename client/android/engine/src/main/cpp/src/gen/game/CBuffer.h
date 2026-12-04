@@ -22,7 +22,7 @@ public:
   int ReadCurData();  // 0x00eb4130
   void ReadShortString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00eb4250
   undefined4 ReadShortString(unsigned char&);  // 0x00eb4230
-  void ReadString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00eb4304
+  void ReadString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00eb4304
   undefined4 ReadString(unsigned int&);  // 0x00eb42e4
   ushort ReadUint16();  // 0x00eb4160
   uint ReadUint32();  // 0x00eb4198

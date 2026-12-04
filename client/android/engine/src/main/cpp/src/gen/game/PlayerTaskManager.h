@@ -28,7 +28,7 @@ public:
   void notifyTaskByEnterWorld();  // 0x00984004
   void removeTask(int);  // 0x009836a0
   void save(flatbuffers::FlatBufferBuilder&);  // 0x00982bfc
-  void syncTaskByEnterWorld(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_TaskInfoData_const);  // 0x00983c7c
+  void syncTaskByEnterWorld(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_TaskInfoData_const const*);  // 0x00983c7c
   void updateTask(PLAYERTASK_TYPE, int, int);  // 0x00983150
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[4];

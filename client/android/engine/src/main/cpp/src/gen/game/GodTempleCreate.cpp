@@ -57,7 +57,7 @@ WCoord GodTempleCreate::getOffsetPos(int, int, int)
   return WCoord();
 }
 
-int GodTempleCreate::getRandomPos(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord)
+int GodTempleCreate::getRandomPos(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&)
 {
   return (int)0;
 }

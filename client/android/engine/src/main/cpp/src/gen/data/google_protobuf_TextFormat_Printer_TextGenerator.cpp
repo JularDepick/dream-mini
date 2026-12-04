@@ -2,9 +2,6 @@
 // class: google::protobuf::TextFormat::Printer::TextGenerator
 #include "gen/data/google_protobuf_TextFormat_Printer_TextGenerator.h"
 
-google::protobuf::TextFormat::Printer::TextGenerator::TextGenerator()
-{
-}
 
 google::protobuf::TextFormat::Printer::TextGenerator::~TextGenerator()
 {

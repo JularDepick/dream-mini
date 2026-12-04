@@ -172,7 +172,7 @@ undefined4 TransferMgr::transferToTargetPos(int, int)
   return (undefined4)0;
 }
 
-void TransferMgr::updateTransferCoreInfo(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool, bool, int)
+void TransferMgr::updateTransferCoreInfo(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, bool, bool, int)
 {
 }
 

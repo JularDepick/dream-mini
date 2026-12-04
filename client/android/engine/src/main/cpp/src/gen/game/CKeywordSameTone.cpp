@@ -31,7 +31,7 @@ undefined4 CKeywordSameTone::getWord()
   return 0;
 }
 
-void CKeywordSameTone::SetKeyword(_cg_tmpl_std_vector_CKeyword_std_allocator_CKeyword, int, unsigned short, unsigned char)
+void CKeywordSameTone::SetKeyword(_cg_tmpl_std_vector_CKeyword_std_allocator_CKeyword*, int, unsigned short, unsigned char)
 {
 }
 

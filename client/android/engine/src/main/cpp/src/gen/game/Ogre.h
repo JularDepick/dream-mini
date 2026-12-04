@@ -19,7 +19,7 @@ void CanShowARCameraBackground();  // 0x00ee0594
 void CheckHasPermission(DevicePermission);  // 0x00ee08d4
 void CheckQQLogin(bool);  // 0x00ee06d4
 void CloseMobileWebView();  // 0x00ee03a8
-void Color2Opengl(_cg_tmpl_Ogre_KeyFrameArray_Ogre_ColourValue);  // 0x00e68be8
+void Color2Opengl(_cg_tmpl_Ogre_KeyFrameArray_Ogre_ColourValue&);  // 0x00e68be8
 void ColorAddBlendAlpha(Ogre::ColourValue&, float, int);  // 0x00e60ac8
 void ConvertArabicString(wchar_t*);  // 0x00e7286c
 uint Crc32Calc(void const*, unsigned int, unsigned long);  // 0x00ea0084
@@ -155,7 +155,7 @@ int * PE_TransformPos(Ogre::ParticleEmitterFrameData const&, Ogre::Vector3 const
 int PVRTDecompressPVRTC(void const*, int, int, void*, bool);  // 0x00ef81bc
 bool ParamCompare(Ogre::MaterialParam*, Ogre::MaterialParam*);  // 0x00e73ec0
 bool PkgLess(Ogre::FilePkgBase*, Ogre::FilePkgBase*);  // 0x00ea479c
-void PolygonRectClip(Ogre::UIFaceVert*, int, Ogre::UIFaceVert*, int, _cg_tmpl_Ogre_TRect_float_const);  // 0x00ef8dc0
+void PolygonRectClip(Ogre::UIFaceVert*, int, Ogre::UIFaceVert*, int, _cg_tmpl_Ogre_TRect_float_const const&);  // 0x00ef8dc0
 void PopMessageBox(char const*, char const*);  // 0x00ee004c
 void PullTPApp(char const*, char const*);  // 0x00ee03bc
 void QueryContactPersons(void *);  // 0x00ee079c
@@ -189,7 +189,7 @@ void StartMiniwShare(char const*, char const*, char const*, char const*, char co
 void StartOnlineShare(char const*, char const*, char const*, char const*, char const*);  // 0x00ee0680
 int StrCatShaderHex(Ogre::FixedString, Ogre::FixedString, Ogre::FixedString);  // 0x00e84654
 undefined4 Stricmp(char const*, char const*);  // 0x00ead504, 返回槽在 r0
-void SumDigestCal(char*, _cg_tmpl_std_vector_Ogre_DigestData_std_allocator_Ogre_DigestData);  // 0x00eab298
+void SumDigestCal(char*, _cg_tmpl_std_vector_Ogre_DigestData_std_allocator_Ogre_DigestData&);  // 0x00eab298
 void TakeARAvatar(char const*, int, bool);  // 0x00ee0554
 void ThreadSleep(unsigned int);  // 0x00ee0014
 void TransformUV(Ogre::Vector2&, Ogre::Vector2 const&, Ogre::Vector2 const&, Ogre::Vector2 const&, Ogre::Vector4 const&);  // 0x0103d604

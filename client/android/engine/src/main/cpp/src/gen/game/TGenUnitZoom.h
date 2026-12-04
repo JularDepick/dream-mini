@@ -14,7 +14,7 @@ public:
   TGenUnitZoom();
   // ---- virtual functions, in vtable slot order ----
   virtual ~TGenUnitZoom();  // vt[0..1]
-  virtual void genTerrainIDs(_cg_tmpl_std_vector_int_std_allocator_int, int, int, int, int);  // vt[4]
+  virtual void genTerrainIDs(_cg_tmpl_std_vector_int_std_allocator_int&, int, int, int, int);  // vt[4]
   // ---- non-virtual member functions ----
   int getMostFreq(int, int, int, int);  // 0x00e149c0
   int * magnify(unsigned long long, TerrIDGenUnit*, int, int);  // 0x00e176a0

@@ -25,7 +25,7 @@ public:
   virtual undefined4 getUnionType();  // vt[16]
   virtual undefined4 save(flatbuffers::FlatBufferBuilder&);  // vt[17] aligned-to-base:WorldFurnace
   virtual undefined4 load(void const*);  // vt[18]
-  virtual undefined4 getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData, _cg_tmpl_google_protobuf_RepeatedField_float);  // vt[20]
+  virtual undefined4 getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData*, _cg_tmpl_google_protobuf_RepeatedField_float*);  // vt[20]
   virtual void updateTick();  // vt[26]
   virtual undefined4 getAttrib(int);  // vt[40] aligned-to-base:WorldFurnace
   // ---- non-virtual member functions ----

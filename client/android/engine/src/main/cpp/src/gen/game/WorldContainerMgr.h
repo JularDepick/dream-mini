@@ -31,7 +31,7 @@ public:
   void addFurnace(int, int, int);  // 0x00721fb0
   void addStorageBox(int, int, int);  // 0x00721f58
   void doDeleteContainer(WorldContainer*);  // 0x007220c4
-  void generateChestItems(_cg_tmpl_std_vector_GenerateItemDesc_std_allocator_GenerateItemDesc, int, ChunkRandGen*, int);  // 0x00727860
+  void generateChestItems(_cg_tmpl_std_vector_GenerateItemDesc_std_allocator_GenerateItemDesc&, int, ChunkRandGen*, int);  // 0x00727860
   void getComparator(WCoord const&);  // 0x00722058
   int * getContainer(int, int, int);  // 0x00721e30
   undefined4 getFurnace(int, int, int);  // 0x00721d54

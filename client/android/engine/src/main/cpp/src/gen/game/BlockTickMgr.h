@@ -24,7 +24,7 @@ public:
   void addBlockEvent(WCoord const&, int, int, int);  // 0x009c8b1c
   void flushFrameChangeBlocks();  // 0x009c8b18
   void getActiveChunks();  // 0x009c8f4c
-  void getChunkPendingSchedule(_cg_tmpl_std_vector_ScheduleBlock_const_std_allocator_ScheduleBlock_const, Chunk*);  // 0x009c98e0
+  void getChunkPendingSchedule(_cg_tmpl_std_vector_ScheduleBlock_const_std_allocator_ScheduleBlock_const const&, Chunk*);  // 0x009c98e0
   undefined4 onBlockEventReceived(BlockEventData const&);  // 0x009c8d00
   void onEraseChunk(Chunk*);  // 0x009c7c94
   void onInsertChunk(Chunk*);  // 0x009c7c90

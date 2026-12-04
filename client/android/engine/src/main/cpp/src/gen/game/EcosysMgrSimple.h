@@ -16,8 +16,8 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~EcosysMgrSimple();  // vt[0..1]
   virtual void setDebugBiome(int);  // vt[2]
-  virtual void getGenEcosystems(_cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem, int, int, int, int);  // vt[3]
-  virtual void getIndexEcosystems(_cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem, int, int, int, int);  // vt[4]
+  virtual void getGenEcosystems(_cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem&, int, int, int, int);  // vt[3]
+  virtual void getIndexEcosystems(_cg_tmpl_std_vector_Ecosystem_std_allocator_Ecosystem&, int, int, int, int);  // vt[4]
   virtual void getEcosystem(int);  // vt[5] aligned-to-base:EcosystemManager
   virtual uint findEcosystemOn(WCoord&, int, int, int, int, ChunkRandGen&);  // vt[6] aligned-to-base:EcosystemManager
   virtual void findEcosystemOn(WCoord&, int, int, int, int, int);  // vt[7] aligned-to-base:EcosystemManager

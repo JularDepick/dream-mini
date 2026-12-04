@@ -14,7 +14,6 @@ namespace io {
 class Tokenizer
 {
 public:
-  Tokenizer();
   Tokenizer(google::protobuf::io::ZeroCopyInputStream*, google::protobuf::io::ErrorCollector*);
   ~Tokenizer();
   // ---- non-virtual member functions ----

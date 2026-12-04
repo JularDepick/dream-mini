@@ -65,7 +65,7 @@ undefined4 BlockMaterialMgr::genBlockIcon()
   return 1;
 }
 
-void BlockMaterialMgr::genGeomTemplate(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, _cg_tmpl_std_vector_unsigned_int_std_allocator_unsigned_int, Ogre::FixedString const&)
+void BlockMaterialMgr::genGeomTemplate(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, _cg_tmpl_std_vector_unsigned_int_std_allocator_unsigned_int&, Ogre::FixedString const&)
 {
 }
 
@@ -203,7 +203,7 @@ BlockMaterialMgr::resetBlockSettingAtt()
   }
 }
 
-void BlockMaterialMgr::saveBlockSettingAtt(_cg_tmpl_std_vector_int_std_allocator_int)
+void BlockMaterialMgr::saveBlockSettingAtt(_cg_tmpl_std_vector_int_std_allocator_int&)
 {
 }
 

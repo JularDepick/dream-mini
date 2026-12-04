@@ -32,7 +32,7 @@ int BluePrintMgr::getBluePrintInfo(_cg_tmpl_std_basic_string_char_std_char_trait
   return (int)0;
 }
 
-void BluePrintMgr::getGridUserdataStr(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void BluePrintMgr::getGridUserdataStr(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
 }
 
@@ -67,7 +67,7 @@ void BluePrintMgr::loadHomeLandBP()
 {
 }
 
-void BluePrintMgr::saveWaitLoadBluePrintAreas(flatbuffers::FlatBufferBuilder&, _cg_tmpl_std_vector_flatbuffers_Offset_FBSave_BluePrintData_std_allocator_flatbuffers_Offset_FBSave_BluePrintData)
+void BluePrintMgr::saveWaitLoadBluePrintAreas(flatbuffers::FlatBufferBuilder&, _cg_tmpl_std_vector_flatbuffers_Offset_FBSave_BluePrintData_std_allocator_flatbuffers_Offset_FBSave_BluePrintData*)
 {
 }
 

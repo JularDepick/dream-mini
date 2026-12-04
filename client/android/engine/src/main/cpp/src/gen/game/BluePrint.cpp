@@ -40,7 +40,7 @@ int BluePrint::getActorBody()
   return (int)body;
 }
 
-void BluePrint::getGridUserdataStr(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void BluePrint::getGridUserdataStr(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
 }
 
@@ -58,7 +58,7 @@ int BluePrint::getMaterialsNum()
   return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x70))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x6c))))) >> (int32_t)(2)) * 0x38e38e39);
 }
 
-void BluePrint::getPreBlocks(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, _cg_tmpl_std_vector_unsigned_int_std_allocator_unsigned_int)
+void BluePrint::getPreBlocks(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, _cg_tmpl_std_vector_unsigned_int_std_allocator_unsigned_int&)
 {
 }
 
@@ -75,7 +75,7 @@ void BluePrint::playBuildSound(World*, int, WCoord)
 {
 }
 
-void BluePrint::preBuildBluePrint(World*, WCoord, _cg_tmpl_std_vector_PreBlocksData_std_allocator_PreBlocksData, int)
+void BluePrint::preBuildBluePrint(World*, WCoord, _cg_tmpl_std_vector_PreBlocksData_std_allocator_PreBlocksData&, int)
 {
 }
 

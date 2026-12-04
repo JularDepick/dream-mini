@@ -14,8 +14,8 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~HomeLandAreaEffectMgr();  // vt[0..1]
   // ---- non-virtual member functions ----
-  void SetActiveAreaEffect(_cg_tmpl_std_vector_HomeChunkListInfo_std_allocator_HomeChunkListInfo_const, CURVEFACEMTLTYPE, int, int);  // 0x00e284c4
-  void SetDisactiveAreaEffect(_cg_tmpl_std_vector_HomeChunkListInfo_std_allocator_HomeChunkListInfo_const, CURVEFACEMTLTYPE, int, int);  // 0x00e284e4
+  void SetActiveAreaEffect(_cg_tmpl_std_vector_HomeChunkListInfo_std_allocator_HomeChunkListInfo_const const&, CURVEFACEMTLTYPE, int, int);  // 0x00e284c4
+  void SetDisactiveAreaEffect(_cg_tmpl_std_vector_HomeChunkListInfo_std_allocator_HomeChunkListInfo_const const&, CURVEFACEMTLTYPE, int, int);  // 0x00e284e4
   void SetWorld(World*);  // 0x00e2846c
   // ---- fields (offset / type / confidence), from struct-extract ----
   // f0004_unknown: width unknown (guess)

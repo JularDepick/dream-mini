@@ -2,7 +2,7 @@
 // namespace: lodepng
 #include "gen/game/lodepng.h"
 
-void lodepng::compress(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char_const, LodePNGCompressSettings const&)
+void lodepng::compress(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char&, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char_const const&, LodePNGCompressSettings const&)
 {
 }
 
@@ -33,7 +33,7 @@ int lodepng::decode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_cha
   return (int)0;
 }
 
-void lodepng::decompress(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char_const, LodePNGDecompressSettings const&)
+void lodepng::decompress(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char&, _cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char_const const&, LodePNGDecompressSettings const&)
 {
 }
 
@@ -56,11 +56,11 @@ void lodepng::encode(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_ch
 {
 }
 
-void lodepng::load_file(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+void lodepng::load_file(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
 }
 
-undefined4 lodepng::save_file(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+undefined4 lodepng::save_file(_cg_tmpl_std_vector_unsigned_char_std_allocator_unsigned_char_const const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
   return (undefined4)0;
 }

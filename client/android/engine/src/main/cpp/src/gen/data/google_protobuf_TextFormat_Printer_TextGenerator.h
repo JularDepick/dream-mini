@@ -15,7 +15,6 @@ namespace Printer {
 class TextGenerator
 {
 public:
-  TextGenerator();
   TextGenerator(google::protobuf::io::ZeroCopyOutputStream*, int);
   ~TextGenerator();
   // ---- non-virtual member functions ----

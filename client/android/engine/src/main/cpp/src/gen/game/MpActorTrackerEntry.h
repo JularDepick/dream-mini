@@ -17,8 +17,8 @@ public:
   // ---- non-virtual member functions ----
   void broadAttribChanges(ClientPlayer*);  // 0x00a8f388
   void checkPlayerChangeToSelf(ClientPlayer*);  // 0x00a8eea0
-  void checkTrackingPlayersChange(_cg_tmpl_std_set_ClientPlayer_std_less_ClientPlayer_std_allocator_ClientPlayer_const);  // 0x00a8ea90
-  void forceTrack(_cg_tmpl_std_set_ClientPlayer_std_less_ClientPlayer_std_allocator_ClientPlayer_const);  // 0x00a90c54
+  void checkTrackingPlayersChange(_cg_tmpl_std_set_ClientPlayer_std_less_ClientPlayer_std_allocator_ClientPlayer_const const&);  // 0x00a8ea90
+  void forceTrack(_cg_tmpl_std_set_ClientPlayer_std_less_ClientPlayer_std_allocator_ClientPlayer_const const&);  // 0x00a90c54
   uint inTrackingDistance(WCoord const&, WCoord const&);  // 0x00a8d17c
   void removeEntryNextUpdate();  // 0x00a8ea24
   void removeTrackingPlayer(ClientPlayer*);  // 0x00a8d4d4
@@ -29,7 +29,7 @@ public:
   void sendMsgToTrackingPlayers(game::common::ePBMsgCode, google::protobuf::Message const&, bool, bool, PacketReliability);  // 0x00a8d240
   void sendPlayerEnterToClient(int, ClientPlayer*);  // 0x00a8d7c8
   undefined1 shouldRemoveEntry();  // 0x00a8d178
-  void updateTracker(_cg_tmpl_std_set_ClientPlayer_std_less_ClientPlayer_std_allocator_ClientPlayer_const);  // 0x00a90a48
+  void updateTracker(_cg_tmpl_std_set_ClientPlayer_std_less_ClientPlayer_std_allocator_ClientPlayer_const const&);  // 0x00a90a48
   // ---- fields (offset / type / confidence), from struct-extract ----
   // f0004_unknown: width unknown (guess)
   unsigned char _pad_0004[3];

@@ -40,7 +40,7 @@ int lw_00b7d818(lua_State *L) {
   MAP_EDIT_CMD_DATA *a4 = (MAP_EDIT_CMD_DATA *)::LuaWrap::Self(L, 4, "MAP_EDIT_CMD_DATA");
   if (!a4) return ::LuaWrap::MissArg();
   int a5 = (int)::LuaWrap::Num(L, 5);
-  self->CheckCmd(*p2, a3, a4, a5);
+  self->CheckCmd(p2, a3, a4, a5);
   return 0;
 }
 

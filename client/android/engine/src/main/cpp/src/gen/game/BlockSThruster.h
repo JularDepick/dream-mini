@@ -19,7 +19,7 @@ public:
   virtual int getGeomName();  // vt[7]
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
   // ---- non-virtual member functions ----
-  int getIndirectlyPower(VehicleWorld*, WCoord const&, _cg_tmpl_std_vector_int_std_allocator_int);  // 0x006dce54
+  int getIndirectlyPower(VehicleWorld*, WCoord const&, _cg_tmpl_std_vector_int_std_allocator_int&);  // 0x006dce54
   int * newObject();  // 0x006c3b4c
   void onNotifyVehicleWorld(VehicleWorld*, WCoord const&, int);  // 0x006dcff0
   // ---- fields (offset / type / confidence), from struct-extract ----

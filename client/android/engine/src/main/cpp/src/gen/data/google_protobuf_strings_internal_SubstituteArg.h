@@ -15,7 +15,6 @@ namespace internal {
 class SubstituteArg
 {
 public:
-  SubstituteArg();
   SubstituteArg(int);
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];

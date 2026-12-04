@@ -13,19 +13,19 @@ public:
   UndoOperationManager();
   ~UndoOperationManager();
   // ---- non-virtual member functions ----
-  void clearJimuMap(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00fcf7f8
+  void clearJimuMap(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00fcf7f8
   void createRolePosOper(int, WCoord, float, WCoord, float);  // 0x00fceba4
   int createSetBlockOper(WCoord, int, int, int, int);  // 0x00fceb64
   uint curInxIsVaild(bool);  // 0x00fce928
   int getInstance();  // 0x00fcfdb0
-  void getUndoRedoUseful(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, int);  // 0x00fce828
+  void getUndoRedoUseful(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, int, int);  // 0x00fce828
   int getUseftulOperSize();  // 0x00fcec08
   undefined1 isSwitchOpen();  // 0x00fce800
   void redo();  // 0x00fcea70
   void resetData(bool);  // 0x00fcf034
-  void saveJimuRunOperationBegin(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00fcfc18
-  void saveJimuRunOperationEnd(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00fcf860
-  uint saveJimuRunOperationSaveSubOper(UndoOperation*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00fcf8c8
+  void saveJimuRunOperationBegin(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00fcfc18
+  void saveJimuRunOperationEnd(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00fcf860
+  uint saveJimuRunOperationSaveSubOper(UndoOperation*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00fcf8c8
   void saveOperation(UndoOperation*, bool, int);  // 0x00fcf2b8
   void saveRolePosOperation(int, WCoord, float, WCoord, float);  // 0x00fcf614
   void saveSetBlockOperation(WCoord, int, int, int, int);  // 0x00fcf5d0

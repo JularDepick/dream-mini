@@ -15,7 +15,6 @@ namespace io {
 class LimitingInputStream : public google::protobuf::io::ZeroCopyInputStream
 {
 public:
-  LimitingInputStream();
   LimitingInputStream(google::protobuf::io::ZeroCopyInputStream*, long long);
   // ---- virtual functions, in vtable slot order ----
   virtual ~LimitingInputStream();  // vt[0..1]

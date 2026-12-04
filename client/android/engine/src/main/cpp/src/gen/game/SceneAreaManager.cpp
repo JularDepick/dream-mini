@@ -199,7 +199,7 @@ ulonglong SceneAreaManager::getLockedObjInAreaRange(int)
   return (ulonglong)0;
 }
 
-int SceneAreaManager::lock_allobjInAreaRange(WCoord const&, WCoord const&, int, _cg_tmpl_std_function_bool_int_int_const)
+int SceneAreaManager::lock_allobjInAreaRange(WCoord const&, WCoord const&, int, _cg_tmpl_std_function_bool_int_int_const const&)
 {
   return (int)0;
 }

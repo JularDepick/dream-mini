@@ -40,7 +40,7 @@ int CustomModelPackingSelectArea::confirmArea()
   return (int)0;
 }
 
-void CustomModelPackingSelectArea::createAreaBoxMesh(_cg_tmpl_std_map_WCoord_std_vector_WCoord_std_allocator_WCoord_std_less_WCoord_std_allocator_std_pair_WCoord_const_std_vector_WCoord_std_allocator_WCoord)
+void CustomModelPackingSelectArea::createAreaBoxMesh(_cg_tmpl_std_map_WCoord_std_vector_WCoord_std_allocator_WCoord_std_less_WCoord_std_allocator_std_pair_WCoord_const_std_vector_WCoord_std_allocator_WCoord const&)
 {
 }
 

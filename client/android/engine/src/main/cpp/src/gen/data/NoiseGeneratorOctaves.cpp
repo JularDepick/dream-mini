@@ -4,9 +4,6 @@
 #include "gen/data/NoiseGeneratorOctaves.h"
 #include "gen/data/NoiseGeneratorPerlin.h"
 
-NoiseGeneratorOctaves::NoiseGeneratorOctaves()
-{
-}
 
 // ---- NoiseGeneratorOctaves @ 0x00e12fb0 (212 字节)
 // 原库: 先按 octave 数把 vector 撑到 count 并清零(旧内容为空, 拷贝段不生效),

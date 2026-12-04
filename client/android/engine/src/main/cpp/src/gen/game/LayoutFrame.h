@@ -43,7 +43,7 @@ public:
   void DrawShow(bool);  // 0x00f22fa8
   undefined4 FP2Name(FRAMEPOINT_T);  // 0x00f22a74
   bool FindRelFrame(LayoutFrame*);  // 0x00f238ec
-  void GetAbsRect(_cg_tmpl_Ogre_TRect_int);  // 0x00f232e8
+  void GetAbsRect(_cg_tmpl_Ogre_TRect_int&);  // 0x00f232e8
   float GetAnchorOffsetX();  // 0x00f22ff4, 返回槽在 r0
   float GetAnchorOffsetY();  // 0x00f23000, 返回槽在 r0
   undefined4 GetBottom();  // 0x00f22df8

@@ -24,12 +24,12 @@ void SceneArea::getActorArray(tagOBJ_TYPE a1, _cg_tmpl_std_vector_long_long_std_
 {
 }
 
-int SceneArea::getActorArrayByIdx(int, _cg_tmpl_std_vector_long_long_std_allocator_long_long)
+int SceneArea::getActorArrayByIdx(int, _cg_tmpl_std_vector_long_long_std_allocator_long_long&)
 {
   return (int)0;
 }
 
-int SceneArea::getMultiActorArray(int, _cg_tmpl_std_vector_long_long_std_allocator_long_long)
+int SceneArea::getMultiActorArray(int, _cg_tmpl_std_vector_long_long_std_allocator_long_long&)
 {
   return (int)0;
 }

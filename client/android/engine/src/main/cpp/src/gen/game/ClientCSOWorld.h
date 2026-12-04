@@ -32,7 +32,7 @@ public:
   undefined4 getDownloadMapThumbMd5();  // 0x00a235fc
   int getDownloadServerNum();  // 0x00a1f7a0
   int getMapServer();  // 0x00a1f6c4
-  void getS2(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a1f780
+  void getS2(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00a1f780
   void getUploadTempPreUrl(int);  // 0x00a232ac
   undefined4 getWorldBackupDir(long long);  // 0x00a21518
   int getWorldBackupInfo(int);  // 0x00a23214
@@ -73,7 +73,7 @@ public:
   void setS2(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00a1f768
   int unzipFile2StdioDir(char const*, char const*);  // 0x00a1fab8
   int unzipFile2StdioDirAndDecrypt(char const*, char const*, char const*);  // 0x00a1fd64
-  int uploadTempFile(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_function_void_int_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00a268c4
+  int uploadTempFile(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_function_void_int_std_basic_string_char_std_char_traits_char_std_allocator_char_const const&);  // 0x00a268c4
   void uploadTempFileFinish(UploadTempFileInfo&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00a25100
   int zipStdioDir2File(char const*, char const*);  // 0x00a1f930
   int zipStdioDir2FileAndEncrypt(char const*, char const*, char const*);  // 0x00a1fbc8

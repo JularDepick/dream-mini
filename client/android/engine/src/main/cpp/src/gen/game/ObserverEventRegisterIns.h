@@ -15,7 +15,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~ObserverEventRegisterIns();  // vt[0..1]
   // ---- non-virtual member functions ----
-  undefined4 RegisterEvent(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, void *);  // 0x00ab6e78
+  undefined4 RegisterEvent(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, void * const&);  // 0x00ab6e78
   void UnregisterAllEvent();  // 0x00ab65d8
   undefined4 UnregisterEvent(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00ab6808
   // ---- fields (offset / type / confidence), from struct-extract ----

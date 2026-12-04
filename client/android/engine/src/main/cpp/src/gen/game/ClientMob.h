@@ -208,16 +208,16 @@ public:
   undefined4 getCurToolID();  // 0x00683b64, 返回槽在 r0
   undefined4 getDisplayName();  // 0x00688010
   undefined4 getEquipItem(int);  // 0x0068344c, 返回槽在 r0
-  undefined4 getInteractData(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_IntertactData);  // 0x0068322c, 返回槽在 r0
+  undefined4 getInteractData(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_IntertactData*);  // 0x0068322c, 返回槽在 r0
   int getInteractDef(int);  // 0x00683d0c
   int getInteractNum();  // 0x00683ce4
   bool getIsHomeLandPet();  // 0x00688114
   bool getIsPet();  // 0x00682114
   undefined4 getMonsterDef();  // 0x00683d1c
-  int getNearbyItem(_cg_tmpl_std_vector_int_std_allocator_int_const, int);  // 0x006821c8
+  int getNearbyItem(_cg_tmpl_std_vector_int_std_allocator_int_const const&, int);  // 0x006821c8
   int * getNearbyMate();  // 0x0068267c
   int getNearbyMob();  // 0x006824f4
-  int getNearbyMobForCombine(_cg_tmpl_std_vector_int_std_allocator_int_const, int);  // 0x00682340
+  int getNearbyMobForCombine(_cg_tmpl_std_vector_int_std_allocator_int_const const&, int);  // 0x00682340
   undefined4 getOccupyMob(WCoord const&);  // 0x00682c08
   undefined4 getTamedOwner();  // 0x006821a0
   void initBreedItem();  // 0x00689efc
@@ -245,7 +245,7 @@ public:
   void removeAiTaskTempt(AIBase*);  // 0x00684c98
   int removeItemInNormalPack(int, int);  // 0x00683c9c
   void removeOpenDialogueUIN(int);  // 0x0069c87c
-  void resetInteractData(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_IntertactData_const);  // 0x00689b20
+  void resetInteractData(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_IntertactData_const const*);  // 0x00689b20
   undefined4 saveMob(flatbuffers::FlatBufferBuilder&);  // 0x006896f8, 返回槽在 r0
   int * selectAllMobs(int, int, int);  // 0x0068283c
   int selectNearMob(int, int, int);  // 0x00682a08

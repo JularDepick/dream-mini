@@ -21,7 +21,7 @@ public:
   void createPackingFcmResultHandle(CreatePackingFcmResult);  // 0x0074b970
   void endPacking();  // 0x00747764
   void excuteCmdWithRBClicked();  // 0x0074a638
-  void extractCustomModelDatas(_cg_tmpl_std_map_int_CustomModelData_std_less_int_std_allocator_std_pair_int_const_CustomModelData, World*, bool, WCoord&, WCoord, WCoord, WCoord);  // 0x0074a028
+  void extractCustomModelDatas(_cg_tmpl_std_map_int_CustomModelData_std_less_int_std_allocator_std_pair_int_const_CustomModelData const&, World*, bool, WCoord&, WCoord, WCoord, WCoord);  // 0x0074a028
   undefined4 getEditActorBody();  // 0x00747804
   void getOffsetRange(int&, int&, int&, int&, int&, int&);  // 0x00747930
   uint getRealPlaceDir(int, int);  // 0x007482b8
@@ -32,7 +32,7 @@ public:
   undefined4 placeDirConverRotateMode(int);  // 0x00748268
   void requestCreatePackingFcm(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, int, int, PACKING_CM_RORATE_MODE, int, ClientPlayer*);  // 0x0074b5e0
   char rotateModeConverPlaceDir(PACKING_CM_RORATE_MODE);  // 0x0074824c
-  undefined4 setEditActorBodyByPackingBlock(_cg_tmpl_std_map_int_CustomModelData_std_less_int_std_allocator_std_pair_int_const_CustomModelData, WCoord&);  // 0x00749028, 返回槽在 r0
+  undefined4 setEditActorBodyByPackingBlock(_cg_tmpl_std_map_int_CustomModelData_std_less_int_std_allocator_std_pair_int_const_CustomModelData const&, WCoord&);  // 0x00749028, 返回槽在 r0
   void setEditActorBodyByPackingCM(World*);  // 0x00749548
   void setEditData(int, int, int, PACKING_CM_RORATE_MODE);  // 0x00747808
   void setEditPos(PACKING_CM_MODE);  // 0x00748310

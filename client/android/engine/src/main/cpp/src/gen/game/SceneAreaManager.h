@@ -49,7 +49,7 @@ public:
   void blockInAreaRange(int, int, int, int, int, int, int);  // 0x00e1e9ec
   void buildBlock();  // 0x00e1e8a8
   ulonglong getLockedObjInAreaRange(int);  // 0x00e1ed64
-  int lock_allobjInAreaRange(WCoord const&, WCoord const&, int, _cg_tmpl_std_function_bool_int_int_const);  // 0x00e1ea7c
+  int lock_allobjInAreaRange(WCoord const&, WCoord const&, int, _cg_tmpl_std_function_bool_int_int_const const&);  // 0x00e1ea7c
   void replaceAreaBlock(unsigned int, int, int, int);  // 0x00e1f3a8
   void replaceAreaRangeBlock(int, int, int, int, int, int, int, int, int);  // 0x00e1e938
   void tick();  // 0x00e1ee78

@@ -15,7 +15,7 @@ public:
   TGenUnitBiome(unsigned long long, TerrIDGenUnit*, TERRAIN_TYPE, int);
   // ---- virtual functions, in vtable slot order ----
   virtual ~TGenUnitBiome();  // vt[0..1]
-  virtual void genTerrainIDs(_cg_tmpl_std_vector_int_std_allocator_int, int, int, int, int);  // vt[4]
+  virtual void genTerrainIDs(_cg_tmpl_std_vector_int_std_allocator_int&, int, int, int, int);  // vt[4]
   // ---- non-virtual member functions ----
   int genRandomBiome();  // 0x00e14948
   // ---- fields (offset / type / confidence), from struct-extract ----

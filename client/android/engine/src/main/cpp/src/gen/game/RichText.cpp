@@ -1323,7 +1323,7 @@ undefined4 RichText::OnInputMessage(Ogre::InputEvent const& p1)
 }
 
 // ---- FindFrameOnPoint @ 00f37064
-void RichText::FindFrameOnPoint(int, int, _cg_tmpl_std_vector_Frame_std_allocator_Frame)
+void RichText::FindFrameOnPoint(int, int, _cg_tmpl_std_vector_Frame_std_allocator_Frame&)
 {
 }
 
@@ -1508,7 +1508,7 @@ void RichText::CopyMembers(RichText* p1)
 }
 
 // ---- DrawFace @ 00f342a4
-void RichText::DrawFace(RichTextFace*, _cg_tmpl_Ogre_TRect_float_const, unsigned int, int&, Ogre::DrawRect*)
+void RichText::DrawFace(RichTextFace*, _cg_tmpl_Ogre_TRect_float_const const&, unsigned int, int&, Ogre::DrawRect*)
 {
 }
 
@@ -1559,12 +1559,12 @@ void RichText::DrawFaceHighlightBackTex(RFPoint const& p1, RFSize const& p2, int
 }
 
 // ---- DrawNormalText @ 00f33c7c
-void RichText::DrawNormalText(RichTextText const*, _cg_tmpl_Ogre_TRect_float_const, unsigned int)
+void RichText::DrawNormalText(RichTextText const*, _cg_tmpl_Ogre_TRect_float_const const&, unsigned int)
 {
 }
 
 // ---- DrawPicture @ 00f346d8
-void RichText::DrawPicture(RichTextPicture*, _cg_tmpl_Ogre_TRect_float_const, unsigned int, int&, Ogre::DrawRect*)
+void RichText::DrawPicture(RichTextPicture*, _cg_tmpl_Ogre_TRect_float_const const&, unsigned int, int&, Ogre::DrawRect*)
 {
 }
 

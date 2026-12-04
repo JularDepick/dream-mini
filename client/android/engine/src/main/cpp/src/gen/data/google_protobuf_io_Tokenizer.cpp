@@ -2,9 +2,6 @@
 // class: google::protobuf::io::Tokenizer
 #include "gen/data/google_protobuf_io_Tokenizer.h"
 
-google::protobuf::io::Tokenizer::Tokenizer()
-{
-}
 
 google::protobuf::io::Tokenizer::~Tokenizer()
 {

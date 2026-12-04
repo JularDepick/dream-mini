@@ -14,7 +14,7 @@ TGenUnitBasinEdge::~TGenUnitBasinEdge()
   return;
 }
 
-void TGenUnitBasinEdge::genTerrainIDs(_cg_tmpl_std_vector_int_std_allocator_int, int, int, int, int)
+void TGenUnitBasinEdge::genTerrainIDs(_cg_tmpl_std_vector_int_std_allocator_int&, int, int, int, int)
 {
 }
 

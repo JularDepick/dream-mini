@@ -18,27 +18,27 @@ void MiniCodeAlgorithm::createPos(_cg_tmpl_std_basic_string_char_std_char_traits
 {
 }
 
-void MiniCodeAlgorithm::generateBlocksPosAtCircleInner(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, WCoord const&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+void MiniCodeAlgorithm::generateBlocksPosAtCircleInner(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, WCoord const&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
 }
 
-void MiniCodeAlgorithm::generateBlocksPosAtCircleOuter(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, WCoord const&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+void MiniCodeAlgorithm::generateBlocksPosAtCircleOuter(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, WCoord const&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
 {
 }
 
-void MiniCodeAlgorithm::generateBlocksPosAtCube(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord, WCoord const&, WCoord const&)
+void MiniCodeAlgorithm::generateBlocksPosAtCube(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, WCoord const&, WCoord const&)
 {
 }
 
-void MiniCodeAlgorithm::generateBlocksPosAtLine(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, WCoord const&, WCoord const&)
+void MiniCodeAlgorithm::generateBlocksPosAtLine(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, WCoord const&, WCoord const&)
 {
 }
 
-void MiniCodeAlgorithm::generateBlocksPosAtSphereInner(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, WCoord const&, int)
+void MiniCodeAlgorithm::generateBlocksPosAtSphereInner(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, WCoord const&, int)
 {
 }
 
-void MiniCodeAlgorithm::generateBlocksPosAtSphereOuter(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, WCoord const&, int)
+void MiniCodeAlgorithm::generateBlocksPosAtSphereOuter(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, WCoord const&, int)
 {
 }
 
@@ -56,6 +56,6 @@ undefined4 MiniCodeAlgorithm::squaredDistance(double, double, double, double, do
   return (undefined4)0;
 }
 
-void MiniCodeAlgorithm::stretchToAxis(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, int, int, int, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord)
+void MiniCodeAlgorithm::stretchToAxis(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, int, int, int, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord&)
 {
 }

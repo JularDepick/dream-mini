@@ -36,7 +36,7 @@ public:
   undefined4 calculatePower(World*, WCoord const&, int);  // 0x00d942a4
   bool calculatePowerByActor(World*, WCoord const&, ClientActor*);  // 0x00d94c84
   void canTriggerByCollided(int, ClientActor*, World*, WCoord const&);  // 0x00d94704
-  void doCheckNeighbor(ClientActor*, World*, WCoord const&, _cg_tmpl_Ogre_HashTable_WCoord_WorldContainer_WCoordHashCoder, int, bool&);  // 0x00d944dc
+  void doCheckNeighbor(ClientActor*, World*, WCoord const&, _cg_tmpl_Ogre_HashTable_WCoord_WorldContainer_WCoordHashCoder&, int, bool&);  // 0x00d944dc
   int * newObject();  // 0x006c3a18
   void onNotifyByActor(World*, WCoord const&, int, ClientActor*);  // 0x00d94df4
   // ---- fields (offset / type / confidence), from struct-extract ----

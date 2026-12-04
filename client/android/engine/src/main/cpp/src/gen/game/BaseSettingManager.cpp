@@ -199,7 +199,7 @@ void BaseSettingManager::load(FBSave::BaseSetterData const*)
 {
 }
 
-void BaseSettingManager::parsePlayerBaseModelID(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int)
+void BaseSettingManager::parsePlayerBaseModelID(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, int)
 {
 }
 

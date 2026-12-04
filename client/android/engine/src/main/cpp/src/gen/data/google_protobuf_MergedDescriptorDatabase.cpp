@@ -2,9 +2,6 @@
 // class: google::protobuf::MergedDescriptorDatabase
 #include "gen/data/google_protobuf_MergedDescriptorDatabase.h"
 
-google::protobuf::MergedDescriptorDatabase::MergedDescriptorDatabase()
-{
-}
 
 google::protobuf::MergedDescriptorDatabase::~MergedDescriptorDatabase()
 {

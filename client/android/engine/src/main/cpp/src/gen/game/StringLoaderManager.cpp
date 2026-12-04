@@ -18,7 +18,7 @@ void StringLoaderManager::DownloadMap(long long)
 {
 }
 
-void StringLoaderManager::InitComletedList(char const*, _cg_tmpl_std_map_long_long_int_std_less_long_long_std_allocator_std_pair_long_long_const_int)
+void StringLoaderManager::InitComletedList(char const*, _cg_tmpl_std_map_long_long_int_std_less_long_long_std_allocator_std_pair_long_long_const_int const&)
 {
 }
 

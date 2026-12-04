@@ -14,7 +14,6 @@ namespace protobuf {
 class DescriptorPoolDatabase : public google::protobuf::DescriptorDatabase
 {
 public:
-  DescriptorPoolDatabase();
   DescriptorPoolDatabase(_cg_ns_google_protobuf_DescriptorPool&);
   // ---- virtual functions, in vtable slot order ----
   virtual ~DescriptorPoolDatabase();  // vt[0..1]

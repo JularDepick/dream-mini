@@ -25,7 +25,7 @@ public:
   virtual undefined4 getUnionType();  // vt[16]
   virtual undefined4 save(flatbuffers::FlatBufferBuilder&);  // vt[17] aligned-to-base:WorldContainer
   virtual undefined4 load(void const*);  // vt[18]
-  virtual undefined4 getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData, _cg_tmpl_google_protobuf_RepeatedField_float);  // vt[20]
+  virtual undefined4 getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData*, _cg_tmpl_google_protobuf_RepeatedField_float*);  // vt[20]
   virtual void updateTick();  // vt[26]
   virtual void updateDisplay(float);  // vt[27]
   virtual void dropItems();  // vt[28]
@@ -48,11 +48,11 @@ public:
   bool canPlaceMode(ClientPlayer*);  // 0x0070d46c
   undefined4 getAllText();  // 0x0070d6e4
   undefined4 getGridItemId();  // 0x0070d4f4
-  void getMobLootItem(ClientPlayer*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0070d648
+  void getMobLootItem(ClientPlayer*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x0070d648
   void init();  // 0x0070d080
   void setFontColor(int, int, int);  // 0x0070d430
   void setGridItemId(int);  // 0x0070d504
-  void splitItemUserData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0070d538
+  void splitItemUserData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x0070d538
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // certain
   unsigned char _pad_0008[4];

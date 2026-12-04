@@ -21,7 +21,7 @@ public:
   undefined4 CancelSelectArea();  // 0x0078d940
   void CancelSelectEndPos();  // 0x0078d968
   undefined4 CharToInt(char*);  // 0x0078de04, 返回槽在 r0
-  void CheckCmd(_cg_tmpl_std_vector_MAP_EDIT_CMD_DATA_std_allocator_MAP_EDIT_CMD_DATA, int&, MAP_EDIT_CMD_DATA*, int);  // 0x00790624
+  void CheckCmd(_cg_tmpl_std_vector_MAP_EDIT_CMD_DATA_std_allocator_MAP_EDIT_CMD_DATA*, int&, MAP_EDIT_CMD_DATA*, int);  // 0x00790624
   uint CheckEditParam(MAP_EDIT_PARAM*);  // 0x0078de10
   void ClearBlocks();  // 0x0078ddbc
   void ClearCmdData(MAP_EDIT_CMD_DATA*, bool);  // 0x0078e9b0

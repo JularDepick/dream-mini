@@ -220,12 +220,12 @@ int HomeLandMgr::getHomeLandLivingData(_cg_tmpl_std_basic_string_char_std_char_t
   return (int)0;
 }
 
-undefined4 HomeLandMgr::getHomeLandLivingProgressData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int&, int&)
+undefined4 HomeLandMgr::getHomeLandLivingProgressData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, int&, int&)
 {
   return (undefined4)0;
 }
 
-void HomeLandMgr::getHomeRegionConfig(int, int, _cg_tmpl_std_vector_int_std_allocator_int)
+void HomeLandMgr::getHomeRegionConfig(int, int, _cg_tmpl_std_vector_int_std_allocator_int&)
 {
 }
 
@@ -362,7 +362,7 @@ byte HomeLandMgr::notifyHomePrayEvent(ClientActor*)
   return (byte)0;
 }
 
-int HomeLandMgr::pickUpDropItem(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, long long, ClientPlayer*, int)
+int HomeLandMgr::pickUpDropItem(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, long long, ClientPlayer*, int)
 {
   return (int)0;
 }
@@ -451,11 +451,11 @@ void HomeLandMgr::updateHomelandPetData(_cg_tmpl_std_basic_string_char_std_char_
 {
 }
 
-void HomeLandMgr::updatePetPostion(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, WCoord&, bool)
+void HomeLandMgr::updatePetPostion(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, WCoord&, bool)
 {
 }
 
-void HomeLandMgr::updateViewAnimal(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool)
+void HomeLandMgr::updateViewAnimal(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, bool)
 {
 }
 

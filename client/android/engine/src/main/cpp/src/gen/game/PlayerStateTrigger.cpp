@@ -11,7 +11,7 @@ undefined4 PlayerStateTrigger::makeInsid()
   return (undefined4)0;
 }
 
-undefined4 PlayerStateTrigger::regListen(_cg_tmpl_std_function_void_const)
+undefined4 PlayerStateTrigger::regListen(_cg_tmpl_std_function_void_const const&)
 {
   return (undefined4)0;
 }

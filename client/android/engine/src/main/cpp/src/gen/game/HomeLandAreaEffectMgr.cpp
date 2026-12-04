@@ -22,11 +22,11 @@ HomeLandAreaEffectMgr::~HomeLandAreaEffectMgr()
   thAt<0x4, HomeLandAreaEffect>(this)->~HomeLandAreaEffect();
 }
 
-void HomeLandAreaEffectMgr::SetActiveAreaEffect(_cg_tmpl_std_vector_HomeChunkListInfo_std_allocator_HomeChunkListInfo_const, CURVEFACEMTLTYPE, int, int)
+void HomeLandAreaEffectMgr::SetActiveAreaEffect(_cg_tmpl_std_vector_HomeChunkListInfo_std_allocator_HomeChunkListInfo_const const&, CURVEFACEMTLTYPE, int, int)
 {
 }
 
-void HomeLandAreaEffectMgr::SetDisactiveAreaEffect(_cg_tmpl_std_vector_HomeChunkListInfo_std_allocator_HomeChunkListInfo_const, CURVEFACEMTLTYPE, int, int)
+void HomeLandAreaEffectMgr::SetDisactiveAreaEffect(_cg_tmpl_std_vector_HomeChunkListInfo_std_allocator_HomeChunkListInfo_const const&, CURVEFACEMTLTYPE, int, int)
 {
 }
 

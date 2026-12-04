@@ -26,7 +26,7 @@ public:
   virtual undefined4 save(flatbuffers::FlatBufferBuilder&);  // vt[17]
   virtual undefined4 load(void const*);  // vt[18] aligned-to-base:WorldContainer
   virtual undefined4 canAddToChunk(Chunk*);  // vt[19] aligned-to-base:WorldContainer
-  virtual undefined4 getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData, _cg_tmpl_google_protobuf_RepeatedField_float);  // vt[20]
+  virtual undefined4 getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData*, _cg_tmpl_google_protobuf_RepeatedField_float*);  // vt[20]
   virtual void syncItemUserdata(ClientPlayer*);  // vt[21]
   virtual void updateTick();  // vt[26]
   virtual void updateDisplay(float);  // vt[27]
@@ -48,8 +48,8 @@ public:
   void addBlockLines(WCoord, WCoord);  // 0x007134f8
   void addCarCenteriodRect(WCoord const&, int);  // 0x0070f890
   void addVehicleRope(WCoord, WCoord, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord);  // 0x007141d0
-  void attatchMeshByHost(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_PreBlockData_const);  // 0x00718e40
-  void calConnectCoreBlock(WCoord const&, int, bool, _cg_tmpl_std_map_WCoord_int_std_less_WCoord_std_allocator_std_pair_WCoord_const_int);  // 0x00716bec
+  void attatchMeshByHost(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_PreBlockData_const const*);  // 0x00718e40
+  void calConnectCoreBlock(WCoord const&, int, bool, _cg_tmpl_std_map_WCoord_int_std_less_WCoord_std_allocator_std_pair_WCoord_const_int const*);  // 0x00716bec
   void calConnectCoreBlockMap(WCoord const&);  // 0x0071683c
   void calVehicleCentroid();  // 0x0070f80c
   void calculateConnectMap();  // 0x00717ebc
@@ -65,15 +65,15 @@ public:
   void genVehicleBlockNode(bool);  // 0x007198b4
   undefined4 * getBlocks();  // 0x00713ce8
   void getCenterPos(WCoord);  // 0x0070f7b8
-  void getFromPartInfo(WCoord, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord);  // 0x00713b48
+  void getFromPartInfo(WCoord, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord&);  // 0x00713b48
   int getOriGroupid(WCoord const&);  // 0x0071386c
   int getPartsNum(int, bool);  // 0x00718848
-  void getToPartInfo(WCoord, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord);  // 0x00713c18
+  void getToPartInfo(WCoord, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord&);  // 0x00713c18
   void goInOutVehicleWorkshop(int);  // 0x0071ab3c
   void initMachine();  // 0x0070f470
   void interruptVehicleBuild();  // 0x0070f71c
   undefined4 isVehicleBlockRope(WCoord const&);  // 0x00710b88
-  void onAttatchMeshByScene(_cg_tmpl_std_vector_PreBlocksData_std_allocator_PreBlocksData);  // 0x00718a2c
+  void onAttatchMeshByScene(_cg_tmpl_std_vector_PreBlocksData_std_allocator_PreBlocksData&);  // 0x00718a2c
   void removeBlockContainerInfo(WCoord);  // 0x00710fc8
   void removeVehicleRope(WCoord);  // 0x00710418
   void renderVehicleActionerBlockNumber(WCoord);  // 0x007150cc

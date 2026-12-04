@@ -27,7 +27,7 @@ public:
   virtual undefined4 getUnionType();  // vt[16]
   virtual undefined4 save(flatbuffers::FlatBufferBuilder&);  // vt[17] aligned-to-base:RadioUnitContainer
   virtual undefined4 load(void const*);  // vt[18] aligned-to-base:RadioUnitContainer
-  virtual undefined4 getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData, _cg_tmpl_google_protobuf_RepeatedField_float);  // vt[20] aligned-to-base:RadioUnitContainer
+  virtual undefined4 getItemAndAttrib(_cg_tmpl_google_protobuf_RepeatedPtrField_game_common_PB_ItemData*, _cg_tmpl_google_protobuf_RepeatedField_float*);  // vt[20] aligned-to-base:RadioUnitContainer
   virtual void dropItems();  // vt[28]
   virtual void onAttachToMech();  // vt[30]
   virtual undefined4 getGridNum();  // vt[79] aligned-to-base:RadioUnitContainer
@@ -44,9 +44,9 @@ public:
   undefined4 getActiveInterID();  // 0x00ddadb0
   int getActiveInterSpeed();  // 0x00ddadb8
   undefined4 getInputFromGridByLinePos(int, int);  // 0x00ddae04, 返回槽在 r0
-  undefined4 interpreterOne(World*, WCoord const&, int, void *);  // 0x00ddaefc
+  undefined4 interpreterOne(World*, WCoord const&, int, void *&);  // 0x00ddaefc
   undefined4 isTriggerItem(int);  // 0x00ddad34
-  void parseInputGrid(BackPackGrid*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00ddbe78
+  void parseInputGrid(BackPackGrid*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x00ddbe78
   void resetActiveInter();  // 0x00ddadcc
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // certain

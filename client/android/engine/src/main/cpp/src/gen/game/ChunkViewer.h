@@ -15,7 +15,7 @@ public:
   // ---- non-virtual member functions ----
   void enterWorld(World*, WCoord const&, int);  // 0x009a018c
   void leaveWorld(World*);  // 0x0099f0b4
-  void makeViewChunks(_cg_tmpl_std_vector_ChunkIndex_std_allocator_ChunkIndex, int, int, int);  // 0x0099fab4
+  void makeViewChunks(_cg_tmpl_std_vector_ChunkIndex_std_allocator_ChunkIndex&, int, int, int);  // 0x0099fab4
   void onMoveViewFrustum(World*, WCoord const&);  // 0x0099ff44
   void onResetViewFrustum(World*, WCoord const&, int);  // 0x009a0090
   void sortLoadChunks();  // 0x0099fd24

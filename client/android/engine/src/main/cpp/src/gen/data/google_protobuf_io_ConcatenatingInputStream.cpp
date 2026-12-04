@@ -2,9 +2,6 @@
 // class: google::protobuf::io::ConcatenatingInputStream
 #include "gen/data/google_protobuf_io_ConcatenatingInputStream.h"
 
-google::protobuf::io::ConcatenatingInputStream::ConcatenatingInputStream()
-{
-}
 
 google::protobuf::io::ConcatenatingInputStream::ConcatenatingInputStream(google::protobuf::io::ZeroCopyInputStream* const*, int)
 {

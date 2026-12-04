@@ -10,6 +10,6 @@ void MeshRayCollider::collide(physx::PxVec3 const&, physx::PxVec3 const&, float,
 {
 }
 
-void MeshRayCollider::collideOBB(physx::Gu::Box const&, bool, physx::Gu::RTreeTriangleMesh const*, _cg_tmpl_physx_Gu_MeshHitCallback_physx_PxRaycastHit, bool)
+void MeshRayCollider::collideOBB(physx::Gu::Box const&, bool, physx::Gu::RTreeTriangleMesh const*, _cg_tmpl_physx_Gu_MeshHitCallback_physx_PxRaycastHit&, bool)
 {
 }

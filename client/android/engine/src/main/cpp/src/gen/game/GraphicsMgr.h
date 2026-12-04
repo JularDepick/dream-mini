@@ -30,12 +30,12 @@ public:
   void removeGraphicsByID(int);  // 0x00e1c290
   void removeGraphicsByObj(long long, int, int, bool);  // 0x00e1dee0
   void removeGraphicsByPos(WCoord const&, int, int, bool);  // 0x00e1dcfc
-  void removeListen(_cg_tmpl_std_vector_int_std_allocator_int_const);  // 0x00e1ba50
+  void removeListen(_cg_tmpl_std_vector_int_std_allocator_int_const const&);  // 0x00e1ba50
   void snycAllGraphics(int);  // 0x00e1e0a0
   void snycCreateFloatingText(long long, int, WCoord const&, char const*, int, int, int, int);  // 0x00e1d038
   void snycCreateGraphicsProgress(long long, int, WCoord const&, int, int, unsigned int, int, int, int);  // 0x00e1d488
   void snycCreateGraphicsText(long long, int, WCoord const&, char const*, int, int, int, int, int);  // 0x00e1c960
-  void snycRemoveGraphics(_cg_tmpl_std_vector_int_std_allocator_int_const);  // 0x00e1da44
+  void snycRemoveGraphics(_cg_tmpl_std_vector_int_std_allocator_int_const const&);  // 0x00e1da44
   void updateFloatingTextById(int, char const*);  // 0x00e1ba44
   void updateGraphicsById(int, int, int, int);  // 0x00e1c320
   void updateGraphicsTextById(int, char const*, int, int);  // 0x00e1c190

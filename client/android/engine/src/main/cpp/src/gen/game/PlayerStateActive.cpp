@@ -52,7 +52,7 @@ void PlayerStateActive::init(PLAYERST_TYPE arg1, bool arg2, bool arg3, bool arg4
   return;
 }
 
-void PlayerStateActive::initInteractST(_cg_tmpl_std_vector_PLAYERST_TYPE_std_allocator_PLAYERST_TYPE_const, _cg_tmpl_std_function_void_PLAYERST_TYPE_bool_const)
+void PlayerStateActive::initInteractST(_cg_tmpl_std_vector_PLAYERST_TYPE_std_allocator_PLAYERST_TYPE_const const&, _cg_tmpl_std_function_void_PLAYERST_TYPE_bool_const const&)
 {
 }
 

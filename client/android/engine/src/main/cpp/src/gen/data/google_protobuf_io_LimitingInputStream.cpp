@@ -2,9 +2,6 @@
 // class: google::protobuf::io::LimitingInputStream
 #include "gen/data/google_protobuf_io_LimitingInputStream.h"
 
-google::protobuf::io::LimitingInputStream::LimitingInputStream()
-{
-}
 
 google::protobuf::io::LimitingInputStream::~LimitingInputStream()
 {

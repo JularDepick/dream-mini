@@ -14,16 +14,16 @@ public:
   ~MiniCodeAlgorithm();
   // ---- non-virtual member functions ----
   void createPos(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int);  // 0x0100b46c
-  void generateBlocksPosAtCircleInner(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, WCoord const&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0100be68
-  void generateBlocksPosAtCircleOuter(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, WCoord const&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0100b9b8
-  void generateBlocksPosAtCube(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord, WCoord const&, WCoord const&);  // 0x0100bd60
-  void generateBlocksPosAtLine(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, WCoord const&, WCoord const&);  // 0x0100b514
-  void generateBlocksPosAtSphereInner(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, WCoord const&, int);  // 0x0100c910
-  void generateBlocksPosAtSphereOuter(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord, WCoord const&, int);  // 0x0100c250
+  void generateBlocksPosAtCircleInner(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, WCoord const&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0100be68
+  void generateBlocksPosAtCircleOuter(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, WCoord const&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0100b9b8
+  void generateBlocksPosAtCube(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, WCoord const&, WCoord const&);  // 0x0100bd60
+  void generateBlocksPosAtLine(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, WCoord const&, WCoord const&);  // 0x0100b514
+  void generateBlocksPosAtSphereInner(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, WCoord const&, int);  // 0x0100c910
+  void generateBlocksPosAtSphereOuter(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, WCoord const&, int);  // 0x0100c250
   undefined4 getValueOfAxis(WCoord const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0100b3e8, 返回槽在 r0
   void setPos(WCoord&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int);  // 0x0100b420
   undefined4 squaredDistance(double, double, double, double, double, double);  // 0x0100b498, 返回槽在 r0
-  void stretchToAxis(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, int, int, int, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord);  // 0x0100b288
+  void stretchToAxis(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, int, int, int, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord&);  // 0x0100b288
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x100];
 };

@@ -46,7 +46,7 @@ public:
   byte checkifCanWorking(VehiclePartAction*);  // 0x00d8782c
   void convertPostoWCoord(WCoord, bool, int);  // 0x00d879cc
   undefined4 getPartPosByIndex(int, WCoord&);  // 0x00d8a718
-  void parseStrData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_int_std_allocator_int);  // 0x00d8b18c
+  void parseStrData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_int_std_allocator_int&);  // 0x00d8b18c
   void refreshData();  // 0x00d8a55c
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // certain

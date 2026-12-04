@@ -26,7 +26,7 @@ public:
   void addContainer(WorldContainer*);  // 0x00d8d768
   void addContainerByServer(WorldContainer*);  // 0x00d8dc38
   void doDeleteContainer(WorldContainer*);  // 0x00d8dad4
-  void getContainersVec(_cg_tmpl_std_vector_WorldContainer_std_allocator_WorldContainer);  // 0x00d8d9b8
+  void getContainersVec(_cg_tmpl_std_vector_WorldContainer_std_allocator_WorldContainer&);  // 0x00d8d9b8
   void removeContainer(WorldContainer*);  // 0x00d8d81c
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4

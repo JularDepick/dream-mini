@@ -44,7 +44,7 @@ undefined4 BlockBananaWood::canStayOnPos(WorldProxy*, WCoord const&)
   return (undefined4)0;
 }
 
-undefined4 BlockBananaWood::checkSuitableFruitPos(World*, WCoord const&, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord, _cg_tmpl_std_vector_int_std_allocator_int)
+undefined4 BlockBananaWood::checkSuitableFruitPos(World*, WCoord const&, _cg_tmpl_std_vector_WCoord_std_allocator_WCoord&, _cg_tmpl_std_vector_int_std_allocator_int&)
 {
   return (undefined4)0;
 }

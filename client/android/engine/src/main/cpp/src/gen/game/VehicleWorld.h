@@ -67,7 +67,7 @@ public:
   // ---- non-virtual member functions ----
   void getBlock(int, int, int);  // 0x00d8fbf4
   void getGroupIdWithPos(WCoord const&);  // 0x00d8fc40
-  int getLinePowerLevelToForId(WCoord const&, _cg_tmpl_std_vector_int_std_allocator_int);  // 0x00d8fd3c
+  int getLinePowerLevelToForId(WCoord const&, _cg_tmpl_std_vector_int_std_allocator_int&);  // 0x00d8fd3c
   void getNeighborBlock(WCoord const&, DirectionType);  // 0x00d8fc30
   void init(World*, ActorVehicleAssemble*);  // 0x00d8fb88
   undefined4 notifyBlockLineIncludeBlock(WCoord const&, int);  // 0x00d8fc50
