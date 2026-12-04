@@ -20,11 +20,12 @@ class DebugObject;
 class MemStat
 {
 public:
+  /* 12 字节条目: +0x00 count +0x04 peak +0x08 total (addSize/end 按 e-> 成员访问). */
   struct MemProfileEntry
   {
-    unsigned int count;
-    unsigned int peak;
-    unsigned int total;
+    unsigned int count;   // +0x00
+    unsigned int peak;    // +0x04
+    unsigned int total;   // +0x08
   };
 
   MemStat();
@@ -41,29 +42,31 @@ public:
   void trackObj(DebugObject* obj);  // 0x00eaef70
   void untrackObj(DebugObject* obj);  // 0x00eaef74
 
-  /* 原库 0x020dba88 处的 60 字节静态单例. */
+  /* 原库 0x020dba88 处的 60 字节静态单例, 不占对象内偏移. */
   static MemStat singleton;
 
   // ---- fields (offset / type / confidence), from struct-extract ----
-  std::vector<unsigned int> mStack;               // +0x00 计数栈
-  std::map<std::string, MemProfileEntry> mEntries;  // +0x0c 按名条目
-  std::map<DebugObject*, bool> mTracked;           // +0x24 调试对象表(原库未启用)
+  /* 32 位 sizeof = 0x3c = 60: 12 字节 vector + 24 字节 map + 24 字节 map,
+     后两者的比较器槽在 +0x0c/+0x24, 树头分别从 +0x10/+0x28 起. */
+  std::vector<unsigned int> mStack;               // +0x00 0x00..0x0b 计数栈
+  std::map<std::string, MemProfileEntry> mEntries;  // +0x0c 0x0c..0x23 按名条目
+  std::map<DebugObject*, bool> mTracked;           // +0x24 0x24..0x3b 调试对象表(原库未启用)
 };
 
 #pragma pack(push, 1)
 struct MemStat_layout32
 {
-  unsigned char _pad_0000[3];
-  unsigned char _pad_0003[1];
-  unsigned int f0004_ptr;
-  unsigned int f0008_u32;
-  unsigned char _pad_000c[8];
-  unsigned int f0014_u32;
-  unsigned int f0018_u32;
-  unsigned int f001c_u32;
-  unsigned int f0020_u32;
-  unsigned char _pad_0024[8];
-  unsigned int f002c_u32;
+  unsigned char _pad_0000[3];  // +0x00..0x02
+  unsigned char _pad_0003[1];  // +0x03
+  unsigned int f0004_ptr;      // +0x04
+  unsigned int f0008_u32;      // +0x08
+  unsigned char _pad_000c[8];  // +0x0c..0x13
+  unsigned int f0014_u32;      // +0x14
+  unsigned int f0018_u32;      // +0x18
+  unsigned int f001c_u32;      // +0x1c
+  unsigned int f0020_u32;      // +0x20
+  unsigned char _pad_0024[8];  // +0x24..0x2b
+  unsigned int f002c_u32;      // +0x2c 最后一个槽, 合计 0x30
 };
 #pragma pack(pop)
 #endif

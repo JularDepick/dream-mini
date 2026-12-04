@@ -8,6 +8,8 @@
 #include "gen/data/google_protobuf_internal_ReflectionOps.h"
 #include "gen/data/google_protobuf_internal_WireFormat.h"
 
+static intptr_t iRam01663fd8 = 0;
+
 google::protobuf::Message::Message()
 {
 }
@@ -42,11 +44,12 @@ void google::protobuf::Message::Clear()
 
 // ---- IsInitialized @ 0x01663d5e (2 字节)
 // 原库体: 尾调 internal::ReflectionOps::IsInitialized(*this).
-// 原库回传 bool; 本骨架声明仍是 void (bool 返回未还原, 见 REPORT 第 3 处结构问题).
+// 原库回传 bool; 头契约已订正为 bool (本轮 r54-hdrc3).
 // ---- IsInitialized @ 0x01663d5e
-void google::protobuf::Message::IsInitialized() const
+bool google::protobuf::Message::IsInitialized() const
 {
-  google::protobuf::internal::ReflectionOps::IsInitialized(*this);
+  // 原库体 (0x01663d5e, 2 字节): 尾调 internal::ReflectionOps::IsInitialized(*this), 直接转发其 bool.
+  return google::protobuf::internal::ReflectionOps::IsInitialized(*this) != 0;
 }
 
 // ---- DiscardUnknownFields @ 0x01663d66 (2 字节)

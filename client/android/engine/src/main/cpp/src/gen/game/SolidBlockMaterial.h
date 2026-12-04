@@ -26,7 +26,7 @@ public:
   virtual undefined4 coverNeighbor(int, SolidBlockMaterial*, int, DirectionType);  // vt[65] aligned-to-base:BlockMaterial
   virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[77]
   virtual int getProtoBlockGeomID(int*, int*);  // vt[78]
-  virtual void getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&) = 0;  // vt[79] descendant own=__cxa_pure_virtual
+  virtual uint getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&) = 0;  // vt[79] descendant own=__cxa_pure_virtual
   virtual undefined4 getBlockHeight(int);  // vt[80]
   virtual undefined4 isFullHeight();  // vt[81]
   // ---- fields (offset / type / confidence), from struct-extract ----

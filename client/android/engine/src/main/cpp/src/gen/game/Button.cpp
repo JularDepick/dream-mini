@@ -9,6 +9,52 @@
 #include "gen/game/RichText.h"
 #include "gen/game/Texture.h"
 #include "gen/game/UIObject.h"
+
+static int32_t iRam00f74730 = 0;
+static int32_t iRam00f747fc = 0;
+static int32_t iRam00f7493c = 0;
+static int32_t iRam00f74940 = 0;
+static int32_t iRam00f74944 = 0;
+static int32_t iRam00f74bd8 = 0;
+static int32_t iRam00f74948 = 0;
+static int32_t iRam00f74dc4 = 0;
+static int32_t iRam00f74eac = 0;
+static int32_t iRam00f75348 = 0;
+static int32_t iRam00f75a90 = 0;
+static int32_t iRam00f762fc = 0;
+static int32_t iRam00f76698 = 0;
+static int32_t iRam00f76da8 = 0;
+static int32_t iRam00f77624 = 0;
+static int32_t iRam00f77710 = 0;
+static int32_t iRam00f77714 = 0;
+static int32_t iRam00f77718 = 0;
+static int32_t iRam00f77974 = 0;
+static int32_t iRam00f77978 = 0;
+static int32_t iRam00f7797c = 0;
+static int32_t iRam00f77980 = 0;
+static int32_t iRam00f77a04 = 0;
+static int32_t iRam00f77c38 = 0;
+static int32_t iRam00f77c3c = 0;
+static int32_t iRam00f77c40 = 0;
+static int32_t iRam00f77c44 = 0;
+static int32_t iRam00f77c48 = 0;
+static int32_t iRam00f77c4c = 0;
+static int32_t iRam00f77c50 = 0;
+static int32_t iRam00f77c54 = 0;
+static int32_t iRam00f77c58 = 0;
+static int32_t iRam00f77c5c = 0;
+static int32_t iRam00f78168 = 0;
+static int32_t iRam00f7816c = 0;
+static uint32_t uRam00f75a94 = 0;
+static uint32_t uRam00f75a98 = 0;
+static uint32_t uRam00f762f4 = 0;
+static uint32_t uRam00f762f8 = 0;
+static uint32_t uRam00f76dac = 0;
+static uint32_t uRam00f76db0 = 0;
+static uint32_t uRam00f7761c = 0;
+static uint32_t uRam00f77620 = 0;
+static uint32_t uRam00f78164 = 0;
+
 // 原库 0x0064240c 为 PLT memset; 解析自 temp/r34plt/PLT.tsv.
 static inline void * r52_memset(const void *d, int c, size_t n) { return ::memset((void *)d, c, n); }
 template <typename A, typename B>
@@ -92,56 +138,12 @@ static inline uint64_t ui01_aeabi_f2d(uint32_t fb) { return ui01_db((double)ui01
 static inline uint32_t ui01_aeabi_d2f(uint32_t lo, uint32_t hi) { return ui01_fb((float)ui01_asd2(lo, hi)); }
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
-static int32_t iRam00f74730 = 0;
-static int32_t iRam00f747fc = 0;
-static int32_t iRam00f7493c = 0;
-static int32_t iRam00f74940 = 0;
-static int32_t iRam00f74944 = 0;
-static int32_t iRam00f74bd8 = 0;
-static int32_t iRam00f74948 = 0;
-static int32_t iRam00f74dc4 = 0;
-static int32_t iRam00f74eac = 0;
-static int32_t iRam00f75348 = 0;
-static int32_t iRam00f75a90 = 0;
-static int32_t iRam00f762fc = 0;
-static int32_t iRam00f76698 = 0;
-static int32_t iRam00f76da8 = 0;
-static int32_t iRam00f77624 = 0;
-static int32_t iRam00f77710 = 0;
-static int32_t iRam00f77714 = 0;
-static int32_t iRam00f77718 = 0;
-static int32_t iRam00f77974 = 0;
-static int32_t iRam00f77978 = 0;
-static int32_t iRam00f7797c = 0;
-static int32_t iRam00f77980 = 0;
-static int32_t iRam00f77a04 = 0;
-static int32_t iRam00f77c38 = 0;
-static int32_t iRam00f77c3c = 0;
-static int32_t iRam00f77c40 = 0;
-static int32_t iRam00f77c44 = 0;
-static int32_t iRam00f77c48 = 0;
-static int32_t iRam00f77c4c = 0;
-static int32_t iRam00f77c50 = 0;
-static int32_t iRam00f77c54 = 0;
-static int32_t iRam00f77c58 = 0;
-static int32_t iRam00f77c5c = 0;
-static int32_t iRam00f78168 = 0;
-static int32_t iRam00f7816c = 0;
 static uint32_t uRam00000090 = 0;
 static uint32_t uRam00000094 = 0;
 static uint32_t uRam00000098 = 0;
 static uint32_t uRam0000009c = 0;
 static uint32_t uRam000000a0 = 0;
 static uint32_t uRam000000a4 = 0;
-static uint32_t uRam00f75a94 = 0;
-static uint32_t uRam00f75a98 = 0;
-static uint32_t uRam00f762f4 = 0;
-static uint32_t uRam00f762f8 = 0;
-static uint32_t uRam00f76dac = 0;
-static uint32_t uRam00f76db0 = 0;
-static uint32_t uRam00f7761c = 0;
-static uint32_t uRam00f77620 = 0;
-static uint32_t uRam00f78164 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub___builtin_trap(...) { return 0; }
 static inline intptr_t stub___dynamic_cast(...) { return 0; }

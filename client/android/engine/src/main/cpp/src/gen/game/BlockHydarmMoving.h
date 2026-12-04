@@ -19,7 +19,7 @@ public:
   virtual undefined4 onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // vt[42] aligned-to-base:BlockMaterial
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
   virtual uint canPutOntoPos(WorldProxy*, WCoord const&);  // vt[49] aligned-to-base:BlockMaterial
-  virtual void canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50] aligned-to-base:BlockMaterial
+  virtual bool canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50] aligned-to-base:BlockMaterial
   virtual undefined4 canAttachedToMecha(int, DirectionType, int, int);  // vt[57]
   virtual void dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float);  // vt[60]
   // ---- non-virtual member functions ----

@@ -2,6 +2,7 @@
 // class: MobSpawnerBase
 #include "gen/game/MobSpawnerBase.h"
 #include "gen/th_abi.h"
+#include "stubs.h"
 
 // ---- MobSpawnerBase @ 0x00729ef0 ----
 MobSpawnerBase::MobSpawnerBase()
@@ -30,6 +31,11 @@ MobSpawnerBase::~MobSpawnerBase()
 
 void MobSpawnerBase::initSpawnDelay()
 {
+  undefined4 uVar1;
+
+  uVar1 = (undefined4)GenRandomInt_2((int32_t)f000c_u32, (int32_t)f0010_u32);
+  f0004_u32 = uVar1;
+  f0008_u32 = uVar1;
 }
 
 

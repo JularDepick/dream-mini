@@ -4,6 +4,7 @@
 #include "gen/physics/physx_PxVehicleTelemetryData.h"
 #include "gen/th_abi.h"
 #include "gen/render/render_ptr_slot.h"
+#include "gen/render/Ogre_VehicleDebug.h"
 
 Ogre::VehicleManager::VehicleManager()
 {
@@ -13,8 +14,32 @@ Ogre::VehicleManager::~VehicleManager()
 {
 }
 
-void Ogre::VehicleManager::debugRender(unsigned int, unsigned int, Ogre::UIRenderer*, void* const&, Ogre::DebugRenderer*)
+// ---- debugRender @ 0x00b226d8 ----
+// 选中下标 +0x38 只在 (0 <= idx < 车辆数) 时有效; 车辆数 = (+0x08 - +0x04) >> 2,
+// 车辆对象表在 +0x04 (4 字节槽), 每车 8 字节的查询结果表在 +0x10 (步长 8).
+// 内嵌在 +0xe4 的 VehicleDebug 子对象负责画 HUD/车身/车轮, 遥测数据取 +0xf0 槽.
+void Ogre::VehicleManager::debugRender(unsigned int a2, unsigned int a3, Ogre::UIRenderer* a4, void* const& a5, Ogre::DebugRenderer* a6)
 {
+  unsigned int const index = this->f0038_u32;
+  unsigned int const count = (this->f0008_ptr - this->f0004_ptr) >> 2;
+  if (count == 0 || index >= count) {
+    return;
+  }
+  unsigned int const* wheelSlots = thAt<0x04, unsigned int>(this);
+  physx::PxVehicleWheels* wheel = static_cast<physx::PxVehicleWheels*>(
+      Ogre::RenderSlot::Get(this, 0x04 + index * 4, wheelSlots[index]));
+  unsigned char* queryBase = static_cast<unsigned char*>(
+      Ogre::RenderSlot::Ptr<void>(this, 0x10, this->f0010_u32));
+  physx::PxVehicleWheelQueryResult const& query =
+      *reinterpret_cast<physx::PxVehicleWheelQueryResult const*>(queryBase + index * 8);
+  physx::PxVehicleTelemetryData const& telemetry =
+      *static_cast<physx::PxVehicleTelemetryData const*>(
+          Ogre::RenderSlot::Ptr<void>(this, 0xf0, this->f00f0_u32));
+  Ogre::VehicleDebug* debug = thAt<0xe4, Ogre::VehicleDebug>(this);
+  this->drawGraphsAndPrintTireSurfaceTypes(*wheel, query, a2, a3, a4, a5);
+  debug->drawHud(*wheel, a4, a5);
+  debug->drawVehicleDebug(*wheel, query, telemetry, a6);
+  debug->drawWheels(this, a6);
 }
 
 void Ogre::VehicleManager::addVehicle(unsigned int, physx::PxVehicleWheels*)
@@ -73,9 +98,24 @@ undefined4 Ogre::VehicleManager::getFocusVehicle()
   return 0;
 }
 
-int Ogre::VehicleManager::getVehicleId(physx::PxVehicleWheels*)
+// ---- getVehicleId @ 00b22860
+// 反编译: 车指针为空返回 -1; 否则在 +0x04/+0x08 的指针数组里做 std::find_if 等值查找,
+// 命中返回下标 (4 字节步长), 未命中返回 -1.
+int Ogre::VehicleManager::getVehicleId(physx::PxVehicleWheels* vehicle)
 {
-  return (int)0;
+  if (vehicle == 0) {
+    return -1;
+  }
+  physx::PxVehicleWheels** begin = reinterpret_cast<physx::PxVehicleWheels**>(static_cast<uintptr_t>(this->f0004_ptr));
+  physx::PxVehicleWheels** end = reinterpret_cast<physx::PxVehicleWheels**>(static_cast<uintptr_t>(this->f0008_ptr));
+  physx::PxVehicleWheels** it = begin;
+  while (it != end && *it != vehicle) {
+    ++it;
+  }
+  if (it == end) {
+    return -1;
+  }
+  return static_cast<int>(it - begin);
 }
 
 void Ogre::VehicleManager::init(physx::PxPhysics&, Ogre::VehicleManagerParam const&)

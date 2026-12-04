@@ -3,13 +3,15 @@
 #include "gen/game/AIHungry.h"
 #include "gen/game/ClientActor.h"
 
+
+static int32_t iRam006b0d24 = 0;
+static int32_t iRam006b0dc8 = 0;
+
 // ---- 转写支撑层: 32 位虚表槽与本地调用桩 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static inline int32_t GenRandomInt_2(int32_t a, int32_t b) { (void)a; (void)b; return 0; }
 static inline void stub_stub_ClientActor_playSound(uintptr_t a, uintptr_t b, float c, float d, int e) { (void)a; (void)b; (void)c; (void)d; (void)e; }
 
-static int32_t iRam006b0d24 = 0;
-static int32_t iRam006b0dc8 = 0;
 
 AIHungry::AIHungry()
 {

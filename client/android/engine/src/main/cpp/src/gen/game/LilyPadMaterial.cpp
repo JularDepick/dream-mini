@@ -6,6 +6,9 @@
 #include "gen/game/BaseSection.h"
 #include "gen/game/WCoord.h"
 
+static intptr_t uRam00dc75a0 = 0;
+static intptr_t uRam00dc75a4 = 0;
+
 LilyPadMaterial::LilyPadMaterial()
 {
 }
@@ -46,8 +49,9 @@ uint LilyPadMaterial::canPutOntoPos(WorldProxy*, WCoord const&)
   return (uint)0;
 }
 
-void LilyPadMaterial::canPutOntoFace(WorldProxy*, WCoord const&, int)
+bool LilyPadMaterial::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
+  return (bool)1;
 }
 
 // ---- canAttachedToMecha @ 00dc72bc ----

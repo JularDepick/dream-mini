@@ -50,8 +50,9 @@ undefined4 BlueprintBlockMaterial::onTrigger(World*, WCoord const&, DirectionTyp
   return (undefined4)0;
 }
 
-void BlueprintBlockMaterial::canPutOntoFace(WorldProxy*, WCoord const&, int)
+bool BlueprintBlockMaterial::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
+  return (bool)0;
 }
 
 // ---- canOutputQuantityEnergy @ 00d95304

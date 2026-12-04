@@ -6,17 +6,17 @@
 // ---- ChangeModelMgr @ 0x00a68df8 ----
 ChangeModelMgr::ChangeModelMgr()
 {
-  *thAt<0x4, uint32_t>(this) = 0x0;
-  *thAt<0x8, uint32_t>(this) = 0x0;
-  *thAt<0x14, uint32_t>(this) = 0x0;
-  *thAt<0xC, int32_t>(this) = ((uintptr_t)this + 0x4);
-  *thAt<0x10, int32_t>(this) = ((uintptr_t)this + 0x4);
-  *thAt<0x18, uint32_t>(this) = 0x0;
-  *thAt<0x1C, uint32_t>(this) = 0x0;
-  *thAt<0x20, uint32_t>(this) = 0x0;
-  *thAt<0x24, uint32_t>(this) = 0x0;
-  *thAt<0x28, uint32_t>(this) = 0x0;
-  *thAt<0x2C, uint32_t>(this) = 0x0;
+  *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x4) = 0x0;
+  *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x8) = 0x0;
+  *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x14) = 0x0;
+  *reinterpret_cast<int32_t*>(reinterpret_cast<char*>(this) + 0xC) = ((uintptr_t)this + 0x4);
+  *reinterpret_cast<int32_t*>(reinterpret_cast<char*>(this) + 0x10) = ((uintptr_t)this + 0x4);
+  *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x18) = 0x0;
+  *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x1C) = 0x0;
+  *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x20) = 0x0;
+  *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x24) = 0x0;
+  *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x28) = 0x0;
+  *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x2C) = 0x0;
   return;
 }
 

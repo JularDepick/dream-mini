@@ -2,17 +2,30 @@
 // class: RakNet::RNS2_Berkley
 #include "gen/net/RakNet_RNS2_Berkley.h"
 #include "gen/net/RakNet_RakThread.h"
+#include "gen/net/RakNet_LocklessUint32_t.h"
+#include "gen/net/RakNet_SystemAddress.h"
 #include "gen/net/netrt.h"
+#include <new>
+#include <stdio.h>
+#include <string.h>
 #include <sys/socket.h>
+#include <netinet/in.h>
+#include <arpa/inet.h>
+#include <unistd.h>
 #include <fcntl.h>
 
+static intptr_t iRam010162cc = 0;
+
 // ---- RNS2_Berkley @ 01015ff0
+// 机器码: 01015ff4 bl 0x1015ed8 是基类 RakNetSocket2::RakNetSocket2 的构造 (重建侧由编译器
+// 在成员初始化表里隐式完成, 不手写); 01015ffa..01016004 写 vptr(+8) 同样归编译器;
+// 01016006 bl 0x1031d04 = LocklessUint32_t::LocklessUint32_t(this + 0x58), 该类型在重建侧
+// 是完整类且自身用 placement new 构造 SimpleMutex 基类, 这里照同一手法在固定偏移构造;
+// 0101600a movs r3,#1 / 0101600c rsbs r3,r3,#0 (= -1) / 01016010 str r3,[r4,#0x24].
 RakNet::RNS2_Berkley::RNS2_Berkley()
 {
-  __unres();
-  __nf<uint32_t>(this, 0x0) = (uint32_t)(((uint32_t)__unres()) + 8);
-  __unres(((uintptr_t)((uintptr_t)this) + 88));
-  __nf<uint32_t>(this, 0x24) = -1;
+  ::new (raw_at(this, 0x58)) RakNet::LocklessUint32_t();
+  __nf<int32_t>(this, 0x24) = -1;
   return;
 }
 
@@ -65,40 +78,53 @@ int RakNet::RNS2_Berkley::BindShared(RakNet::RNS2_BerkleyBindParameters* p1, cha
 }
 
 // ---- BindSharedIPV4 @ 01015dd0
+// 套接字层偏移与调用全部按机器码落位 (跨平台常量按原库 ARM 值):
+//   01015dd2 r7 = this+0xc (boundAddress/sockaddr_in), r5 = p1, r4 = this
+//   01015de0 bl 0x64240c memset(this+0xc,0,0x10)
+//   01015de4 ldrh r3,[r5] + 01015de8..01015dec 高低字节交换 -> 01015dee strh r3,[r4,#0xe]
+//   01015df0 ldrh r0,[r5,#8] / 01015df2 ldr r1,[r5,#0xc] / 01015df4 ldr r2,[r5,#0x10]
+//   01015df6 bl 0x64330c socket(addressFamily, type, protocol) -> 01015dfa str r0,[r4,#0x24]
+//   01015e04..01015e1e SetSocketOptions / SetNonBlockingSocket / SetBroadcastSocket / SetIPHdrIncl
+//   01015e22 strh r6,[r4,#0xc] 写 sin_family=2; 01015e24 ldr r0,[r5,#4] 是 hostAddress 串指针
+//   01015e36..01015e46 bl 0x643318 bind -> 成功走 0x1015d8c GetSystemAddressIPV4, 失败走 close
+//   + 0x6425c8 printf("Unknown bind__() error %i.\n", rc) (串在 0x01a8b660)
+// 返回形态: 机器码返回 0/2 (RNS2BindResult), .h 声明 void -> 已登记缺陷, 本批不改头.
 void RakNet::RNS2_Berkley::BindSharedIPV4(RakNet::RNS2_BerkleyBindParameters* p1, char const* p2, unsigned int n3)
 {
   int32_t iVar1 = 0;
-  uint32_t uVar2 = 0;
-  int32_t iVar3 = 0;
-  iVar3 = ((uintptr_t)((uintptr_t)this) + 12);
-  __unres(iVar3,0,0x10,n3,n3);
-  uVar2 = 2;
-  __nf<uint16_t>(this, 0xe) = ((uint32_t)__unres()) >> 8 | ((uint32_t)__unres()) << 8;
-  iVar1 = __unres(__nf<uint16_t>(p1, 0x8),__nf<uint32_t>(p1, 0xc),__nf<uint32_t>(p1, 0x10));
+  uint16_t uPort = 0;
+  void *sockaddrBase = raw_at(this, 0xc);
+  ::memset(sockaddrBase, 0, 0x10);
+  uPort = __nf<uint16_t>(p1, 0x0);
+  __nf<uint16_t>(this, 0xe) = (uint16_t)((uint16_t)(uPort << 8) | (uint16_t)(uPort >> 8));
+  iVar1 = (int32_t)::socket((int)__nf<uint16_t>(p1, 0x8), (int)__nf<uint32_t>(p1, 0xc),
+                            (int)__nf<uint32_t>(p1, 0x10));
   __nf<int32_t>(this, 0x24) = iVar1;
-  if (iVar1 != -1) {
-  __unres(((uintptr_t)this));
-  __unres(((uintptr_t)this),(char)__nf<uint16_t>(p1, 0x14));
-  __unres(((uintptr_t)this),__nf<uint32_t>(p1, 0x18));
-  __unres(((uintptr_t)this),__nf<uint32_t>(p1, 0x1c));
+  if (iVar1 == -1) {
+  return;
+  }
+  SetSocketOptions();
+  SetNonBlockingSocket((unsigned long)__nf<uint8_t>(p1, 0x14));
+  SetBroadcastSocket((int)__nf<uint32_t>(p1, 0x18));
+  SetIPHdrIncl((int)__nf<uint32_t>(p1, 0x1c));
   __nf<uint16_t>(this, 0xc) = 2;
-if (0) {
+  if ((__nf<uint32_t>(p1, 0x4) == 0) ||
+      (*(char *)(uintptr_t)__nf<uint32_t>(p1, 0x4) == '\0')) {
   __nf<uint32_t>(this, 0x10) = 0;
   }
   else {
-  uVar2 = __unres();
-  __nf<uint32_t>(this, 0x10) = uVar2;
+  __nf<uint32_t>(this, 0x10) =
+      (uint32_t)::inet_addr((char const *)(uintptr_t)__nf<uint32_t>(p1, 0x4));
   }
-  iVar1 = __unres(__nf<uint32_t>(this, 0x24),iVar3,0x10);
+  iVar1 = (int32_t)::bind(__nf<int32_t>(this, 0x24), (struct sockaddr *)sockaddrBase,
+                          (socklen_t)0x10);
   if (iVar1 < 0) {
-  __unres(__nf<uint32_t>(this, 0x24));
-  __unres(__unres() + 0x1015e5c,iVar1);
-  uVar2 = 2;
+  ::close(__nf<int32_t>(this, 0x24));
+  ::printf("Unknown bind__() error %i.\n", (int)iVar1);
   }
   else {
-  __unres(__nf<uint32_t>(this, 0x24),iVar3);
-  uVar2 = 0;
-  }
+  GetSystemAddressIPV4(__nf<int32_t>(this, 0x24),
+                       (RakNet::SystemAddress *)sockaddrBase);
   }
   return;
 }

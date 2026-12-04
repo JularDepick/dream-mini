@@ -82,8 +82,8 @@ void ReleaseMessage(int, google::protobuf::MessageLite const&);  // 0x0165ba02
 void RemoveLast(int);  // 0x0165d0d0
 void SerializeMessageSetWithCachedSizes(google::protobuf::io::CodedOutputStream*);  // 0x0165ea70
 void SerializeMessageSetWithCachedSizesToArray(unsigned char*);  // 0x0165eac2
-void SerializeWithCachedSizes(int, int, google::protobuf::io::CodedOutputStream*);  // 0x0165ab26
-undefined4 SerializeWithCachedSizesToArray(int, int, unsigned char*);  // 0x0165eaee, 返回槽在 r0
+void SerializeWithCachedSizes(_cg_ns_google_protobuf_internal_ExtensionSet*, int, int, google::protobuf::io::CodedOutputStream*);  // 0x0165ab26
+undefined4 SerializeWithCachedSizesToArray(_cg_ns_google_protobuf_internal_ExtensionSet*, int, int, unsigned char*);  // 0x0165eaee, 返回槽在 r0
 void SetAllocatedMessage(int, unsigned char, _cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::MessageLite*);  // 0x0165d26e
 void SetBool(int, unsigned char, bool, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x0165bf06
 void SetDouble(int, unsigned char, double, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x0165be84

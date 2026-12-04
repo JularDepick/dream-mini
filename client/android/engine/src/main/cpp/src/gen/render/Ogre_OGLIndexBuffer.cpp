@@ -46,9 +46,18 @@ void Ogre::OGLIndexBuffer::onLostDevice()
   return;
 }
 
+// ---- onResetDevice @ 00f86b74
+// 反编译: +0x1c 标志置位时, 名字槽 (+0x20) 不是有效 buffer 就 glGenBuffers 生成一个,
+// 并把 +0xc 的 "已建" 字节置 1; 恒返回 1.
 undefined4 Ogre::OGLIndexBuffer::onResetDevice()
 {
-  return (undefined4)0;
+  if (this->f001c_u8 != 0) {
+    if (glIsBuffer(static_cast<GLuint>(this->f0020_u32)) == 0) {
+      glGenBuffers(1, &this->f0020_u32);
+    }
+    this->f000c_u8 = 1;
+  }
+  return static_cast<undefined4>(1);
 }
 
 // ---- isVaild @ 00f868bc

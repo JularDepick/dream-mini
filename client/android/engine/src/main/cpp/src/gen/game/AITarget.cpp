@@ -24,6 +24,7 @@ void AITarget::start()
 
 void AITarget::reset()
 {
+  reinterpret_cast<ClientActor *>((uintptr_t)f0008_ptr)->setToAttackTarget(0);
 }
 
 int AITarget::isSuitableTarget(ClientActor*)

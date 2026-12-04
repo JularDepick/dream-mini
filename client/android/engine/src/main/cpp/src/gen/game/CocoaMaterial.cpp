@@ -3,6 +3,7 @@
 #include "gen/game/CocoaMaterial.h"
 #include "gen/game/BaseSection.h"
 #include "gen/game/WCoord.h"
+#include "gen/game/RenderBlockMaterial.h"
 
 // ---- CocoaMaterial @ 00d9d808 ----
 CocoaMaterial::CocoaMaterial()
@@ -43,9 +44,17 @@ undefined4 CocoaMaterial::createBlockProtoMesh(int arg1)
   return 0;
 }
 
-undefined4 CocoaMaterial::getDestroyTexture(Block*, BlockTexDesc&)
+undefined4 CocoaMaterial::getDestroyTexture(Block* a1, BlockTexDesc& a2)
 {
-  return (undefined4)0;
+  uint8_t *const desc = reinterpret_cast<uint8_t *>(&a2);
+  RenderBlockMaterial *const rm = reinterpret_cast<RenderBlockMaterial *>((uintptr_t)f00b0_u32);
+
+  *reinterpret_cast<uint32_t *>(desc) = 1;
+  desc[4] = 0;
+  if (rm->f0024_u32 == 0) {
+    rm->gainResource(2);
+  }
+  return (undefined4)rm->f0024_u32;
 }
 
 // ---- getTickRandomly @ 00d9d250

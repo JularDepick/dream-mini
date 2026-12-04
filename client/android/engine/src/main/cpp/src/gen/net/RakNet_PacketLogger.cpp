@@ -6,6 +6,19 @@
 #include "gen/net/RakNet_SystemAddress.h"
 #include <stdio.h>
 
+static intptr_t iRam01014db8 = 0;
+static intptr_t iRam01014dbc = 0;
+static intptr_t iRam01014e7c = 0;
+static intptr_t iRam01014e80 = 0;
+static intptr_t iRam01014f44 = 0;
+static intptr_t iRam01014f4c = 0;
+static intptr_t iRam01014f50 = 0;
+static intptr_t iRam010150b4 = 0;
+static intptr_t iRam010152b0 = 0;
+static intptr_t iRam01015364 = 0;
+static intptr_t iRam01015400 = 0;
+static intptr_t iRam01015404 = 0;
+
 // ---- PacketLogger @ 01014ff8
 RakNet::PacketLogger::PacketLogger()
 {

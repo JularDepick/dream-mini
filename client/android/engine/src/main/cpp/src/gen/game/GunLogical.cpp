@@ -28,7 +28,7 @@ undefined4 GunLogical::fireOnce()
 
 undefined4 GunLogical::getGunDef()
 {
-  return (undefined4)0;
+  return f0000_ptr;
 }
 
 undefined4 GunLogical::getGunSpeedRatio()

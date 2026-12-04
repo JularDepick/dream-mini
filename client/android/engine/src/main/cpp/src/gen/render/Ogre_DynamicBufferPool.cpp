@@ -52,9 +52,20 @@ Ogre::DynamicBufferPool::~DynamicBufferPool()
 {
 }
 
-int Ogre::DynamicBufferPool::allocBuffer(unsigned int, bool)
+// ---- allocBuffer @ 00e82f60
+// 反编译: 申请量先按 4 字节对齐 (size+3 & ~3), 与已用量 (+0x08) 相加后判余量:
+// 普通分配比整池 (+0x04), 标记位非 0 时只比 3/4 池. 放得下就抬 +0x08 并返回旧已用量, 否则 -1.
+int Ogre::DynamicBufferPool::allocBuffer(unsigned int size, bool partial)
 {
-  return (int)0;
+  unsigned int const need = (size + 3u) & 0xfffffffcu;
+  unsigned int const used = this->f0008_u32;
+  unsigned int const total = this->f0004_u32;
+  unsigned int const limit = (partial == 0) ? total : ((total * 3u) >> 2);
+  if (need + used > limit) {
+    return -1;
+  }
+  this->f0008_u32 = need + used;
+  return static_cast<int>(used);
 }
 
 // ---- allocIndexBuffer @ 0x00e83070

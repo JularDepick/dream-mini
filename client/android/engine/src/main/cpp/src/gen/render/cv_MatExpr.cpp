@@ -8,10 +8,10 @@ cv::MatExpr::MatExpr()
 {
   uint32_t uVar1;
   uint32_t uVar2;
-  this->f0068_u32 = (uint32_t)(uintptr_t)thAt<0x12, uint8_t>(this);
-  this->f006c_u32 = (uint32_t)(uintptr_t)thAt<0x1c, uint8_t>(this);
-  this->f0030_u32 = (uint32_t)(uintptr_t)thAt<0x4, uint8_t>(this);
-  this->f0034_u32 = (uint32_t)(uintptr_t)thAt<0xe, uint8_t>(this);
+  this->f0068_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x12);
+  this->f006c_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x1c);
+  this->f0030_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x4);
+  this->f0034_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0xe);
   uVar1 = 0x42ff0000u;
   (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x0)) = 0u;
   this->f0004_u32 = 0u;
@@ -39,8 +39,8 @@ cv::MatExpr::MatExpr()
   this->f0050_u32 = 0u;
   this->f0054_u32 = 0u;
   this->f0064_u32 = 0u;
-  this->f00a0_u32 = (uint32_t)(uintptr_t)thAt<0x20, uint8_t>(this);
-  this->f00a4_u32 = (uint32_t)(uintptr_t)thAt<0x2a, uint8_t>(this);
+  this->f00a0_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x20);
+  this->f00a4_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x2a);
   this->f00ac_u32 = 0u;
   this->f00a8_u32 = 0u;
   this->f0078_u32 = uVar1;
@@ -75,10 +75,10 @@ cv::MatExpr::MatExpr(cv::Mat const&)
 {
   uint32_t uVar1;
   uint32_t uVar2;
-  this->f0068_u32 = (uint32_t)(uintptr_t)thAt<0x12, uint8_t>(this);
-  this->f006c_u32 = (uint32_t)(uintptr_t)thAt<0x1c, uint8_t>(this);
-  this->f0030_u32 = (uint32_t)(uintptr_t)thAt<0x4, uint8_t>(this);
-  this->f0034_u32 = (uint32_t)(uintptr_t)thAt<0xe, uint8_t>(this);
+  this->f0068_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x12);
+  this->f006c_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x1c);
+  this->f0030_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x4);
+  this->f0034_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0xe);
   uVar1 = 0x42ff0000u;
   (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x0)) = 0u;
   this->f0004_u32 = 0u;
@@ -106,8 +106,8 @@ cv::MatExpr::MatExpr(cv::Mat const&)
   this->f0050_u32 = 0u;
   this->f0054_u32 = 0u;
   this->f0064_u32 = 0u;
-  this->f00a0_u32 = (uint32_t)(uintptr_t)thAt<0x20, uint8_t>(this);
-  this->f00a4_u32 = (uint32_t)(uintptr_t)thAt<0x2a, uint8_t>(this);
+  this->f00a0_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x20);
+  this->f00a4_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x2a);
   this->f00ac_u32 = 0u;
   this->f00a8_u32 = 0u;
   this->f0078_u32 = uVar1;
@@ -142,10 +142,10 @@ cv::MatExpr::MatExpr(cv::MatOp const*, int, cv::Mat const&, cv::Mat const&, cv::
 {
   uint32_t uVar1;
   uint32_t uVar2;
-  this->f0068_u32 = (uint32_t)(uintptr_t)thAt<0x12, uint8_t>(this);
-  this->f006c_u32 = (uint32_t)(uintptr_t)thAt<0x1c, uint8_t>(this);
-  this->f0030_u32 = (uint32_t)(uintptr_t)thAt<0x4, uint8_t>(this);
-  this->f0034_u32 = (uint32_t)(uintptr_t)thAt<0xe, uint8_t>(this);
+  this->f0068_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x12);
+  this->f006c_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x1c);
+  this->f0030_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x4);
+  this->f0034_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0xe);
   uVar1 = 0x42ff0000u;
   (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x0)) = 0u;
   this->f0004_u32 = 0u;
@@ -173,8 +173,8 @@ cv::MatExpr::MatExpr(cv::MatOp const*, int, cv::Mat const&, cv::Mat const&, cv::
   this->f0050_u32 = 0u;
   this->f0054_u32 = 0u;
   this->f0064_u32 = 0u;
-  this->f00a0_u32 = (uint32_t)(uintptr_t)thAt<0x20, uint8_t>(this);
-  this->f00a4_u32 = (uint32_t)(uintptr_t)thAt<0x2a, uint8_t>(this);
+  this->f00a0_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x20);
+  this->f00a4_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x2a);
   this->f00ac_u32 = 0u;
   this->f00a8_u32 = 0u;
   this->f0078_u32 = uVar1;
@@ -209,10 +209,10 @@ cv::MatExpr::~MatExpr()
 {
   uint32_t uVar1;
   uint32_t uVar2;
-  this->f0068_u32 = (uint32_t)(uintptr_t)thAt<0x12, uint8_t>(this);
-  this->f006c_u32 = (uint32_t)(uintptr_t)thAt<0x1c, uint8_t>(this);
-  this->f0030_u32 = (uint32_t)(uintptr_t)thAt<0x4, uint8_t>(this);
-  this->f0034_u32 = (uint32_t)(uintptr_t)thAt<0xe, uint8_t>(this);
+  this->f0068_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x12);
+  this->f006c_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x1c);
+  this->f0030_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x4);
+  this->f0034_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0xe);
   uVar1 = 0x42ff0000u;
   (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x0)) = 0u;
   this->f0004_u32 = 0u;
@@ -240,8 +240,8 @@ cv::MatExpr::~MatExpr()
   this->f0050_u32 = 0u;
   this->f0054_u32 = 0u;
   this->f0064_u32 = 0u;
-  this->f00a0_u32 = (uint32_t)(uintptr_t)thAt<0x20, uint8_t>(this);
-  this->f00a4_u32 = (uint32_t)(uintptr_t)thAt<0x2a, uint8_t>(this);
+  this->f00a0_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x20);
+  this->f00a4_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x2a);
   this->f00ac_u32 = 0u;
   this->f00a8_u32 = 0u;
   this->f0078_u32 = uVar1;

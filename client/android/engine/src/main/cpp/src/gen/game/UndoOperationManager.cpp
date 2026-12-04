@@ -98,8 +98,15 @@ void UndoOperationManager::saveRolePosOperation(int, WCoord, float, WCoord, floa
 {
 }
 
-void UndoOperationManager::saveSetBlockOperation(WCoord, int, int, int, int)
+void UndoOperationManager::saveSetBlockOperation(WCoord arg1, int arg2, int arg3, int arg4, int arg5)
 {
+  /* 开关打开时才记录: 先造操作对象, 再按 "1 / -1" 的撤销口径入栈. */
+  if (isSwitchOpen() != 0) {
+    UndoOperation *const oper = reinterpret_cast<UndoOperation *>(
+        static_cast<uintptr_t>(createSetBlockOper(arg1, arg2, arg3, arg4, arg5)));
+    saveOperation(oper, true, -1);
+  }
+  return;
 }
 
 // ---- setSwitchOpen @ 00fce820

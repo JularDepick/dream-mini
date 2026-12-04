@@ -274,16 +274,19 @@ int YouMeVoiceEngineImp::joinTeamRoom()
   ::memset(userName, 0, sizeof(userName));
   ::memset(password, 0, sizeof(password));
   userName[0] = 0;
-  void *curGame = (void *)(uintptr_t)wire1_client_manager()->getCurGame();
+  void *curGame =
+      (void *)(uintptr_t)(wire1_client_manager() ? wire1_client_manager()->getCurGame() : 0);
   uint32_t extra = 0;
   if (curGame != 0) {
-    if (__m<uint32_t>((char *)curGame + 0x460) != 0 && __m<uint32_t>((char *)curGame + 0x1c4) == 0) {
+    // 反载体 0x00ab1d70: getMaxPlayerNum() 与 0x15 比; 小于 0x15 队伍号取 0,
+    // 否则取游戏对象 +0x1c4. 两分支之外都要算 uin 文本 (原实现漏了这条公共路径).
+    if (__obj<ClientGame *>(curGame)->getMaxPlayerNum() < 0x15) {
       extra = 0;
     } else {
       extra = __m<uint32_t>((char *)curGame + 0x1c4);
-      ::snprintf(uidText, sizeof(uidText), "%d", (int)stub_ClientPlayer_getUin());
-      ::snprintf(userName, sizeof(userName), "%s", uidText);
     }
+    ::snprintf(uidText, sizeof(uidText), "%d", (int)stub_ClientPlayer_getUin());
+    ::snprintf(userName, sizeof(userName), "%s", uidText);
   }
   char roomName[64];
   ::snprintf(roomName, sizeof(roomName), "%d_229546948ed9bc3008943cfed67b91e7_%d", (int)roomId,
@@ -446,18 +449,22 @@ void YouMeVoiceEngineImp::setWhiteUserList(char const *a, char const *b)
 }
 
 // ---- setOutputToSpeaker @ 00ab2230
-void YouMeVoiceEngineImp::setOutputToSpeaker(bool on)
+undefined4 YouMeVoiceEngineImp::setOutputToSpeaker(bool on)
 {
+  // 证据: 0x00ab223a cmp r0,#0 / 0x00ab223c beq 0x00ab225a; 0x00ab225a movs r0,#4; 0x00ab225c
+  // rsbs r0,r0,#0 -> 返回 -4; 0x00ab224c beq 0x00ab2260; 0x00ab2260 movs r0,#6; rsbs -> -6;
+  // 成功路径 0x00ab2254 blx (engine->setOutputToSpeaker) 的 r0 直达 0x00ab2258 pop {r3,r4,r5,pc}.
   if (isInit() == 0) {
-    return;
+    return 0xfffffffcu;
   }
   if (audio_rt::cow_compare(f1fa8_channel, "") == 0) {
-    return;
+    return 0xfffffffau;
   }
   IYouMeVoiceEngine *engine = youme_engine();
   if (engine) {
-    engine->setOutputToSpeaker(on);
+    return (undefined4)engine->setOutputToSpeaker(on);
   }
+  return 0;
 }
 
 // ---- setSpeakerMute @ 00ab2270
@@ -714,22 +721,25 @@ undefined4 YouMeVoiceEngineImp::talk_SetMicLevelCallback(int level)
 }
 
 // ---- playBackgroundMusic @ 00ab2610
-void YouMeVoiceEngineImp::playBackgroundMusic(char const *path, bool loop)
+undefined4 YouMeVoiceEngineImp::playBackgroundMusic(char const *path, bool loop)
 {
+  // 证据: 0x00ab261e / 0x00ab2626 / 0x00ab2632 三个 beq 都跳 0x00ab2674 (movs r0,#4;
+  // rsbs r0,r0,#0 -> -4); role 判 5/4 失败分支 0x00ab2662 ldr r0,[pc,#0x24] -> 字面池
+  // 0x00ab2688 = 0xfffffc18 (-1000); 成功分支 0x00ab266e blx 的 r0 直达 0x00ab2672 pop.
   if (isInit() == 0 || audio_rt::cow_compare(f1fa8_channel, "") == 0) {
-    return;
+    return 0xfffffffcu;
   }
   IYouMeVoiceEngine *engine = youme_engine();
   if (engine == 0) {
-    return;
+    return 0xfffffffcu;
   }
   int role = engine->getUserRole();
   if (role != 5 && role != 4) {
     Ogre::LogSetCurParam(kSrcFile, 0x248, 2);
     Ogre::LogMessage("Not Host Player Do It!!!");
-    return;
+    return 0xfffffc18u;
   }
-  engine->playBackgroundMusic(path, loop);
+  return (undefined4)engine->playBackgroundMusic(path, loop);
 }
 
 // ---- stopBackgroundMusic @ 00ab268c

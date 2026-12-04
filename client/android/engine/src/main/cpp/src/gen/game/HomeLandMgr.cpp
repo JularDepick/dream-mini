@@ -97,9 +97,24 @@ int * HomeLandMgr::SwitchFarmlandIDToPos(int)
   return 0;
 }
 
-int HomeLandMgr::SwitchPosToFarmlandID(WCoord const&)
+int HomeLandMgr::SwitchPosToFarmlandID(WCoord const& a1)
 {
-  return (int)0;
+  int iVar1;
+  uint uVar2;
+  uint uVar3;
+  int iVar4;
+  
+  iVar4 = a1.x + (int)f0070_u32 * -0x10;
+  uVar2 = (uint)(a1.z + (int)f0074_u32 * -0x10);
+  if (-1 < a1.y - (int)f0078_u32) {
+    uVar3 = 0x10 - f0088_u32;
+    if ((((int)(uVar3 - f007c_u32) < (int)uVar2) &&
+        (((((int)uVar3 >> 0x1f) - ((int)uVar2 >> 0x1f)) + (uint)(uVar2 <= uVar3) & 0xff) != 0)) &&
+       (iVar1 = 0x10 - f0084_u32, iVar4 <= iVar1)) {
+      return (int)f007c_u32 * (iVar1 - iVar4) + (int)(uVar3 - uVar2);
+    }
+  }
+  return -1;
 }
 
 void HomeLandMgr::SyncEnterWorldHost(int)
@@ -311,9 +326,10 @@ undefined1 HomeLandMgr::isRightTool(int)
   return (undefined1)0;
 }
 
-bool HomeLandMgr::isTimberTree(int)
+bool HomeLandMgr::isTimberTree(int blockID)
 {
-  return (bool)0;
+  /* 字面量池 00b082d4 = 0xffff0dbb (-62021); 00b082cc = 0xffff0dac (-62036); 00b082d0 = 0xffff0db6 (-62026) */
+  return (uint)(blockID + -62021) < 3 || (blockID + -62036 == 0 || blockID + -62026 == 0);
 }
 
 bool HomeLandMgr::judgePetByUin(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int)

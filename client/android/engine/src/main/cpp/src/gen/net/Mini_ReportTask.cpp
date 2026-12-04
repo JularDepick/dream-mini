@@ -3,6 +3,22 @@
 #include "gen/net/Mini_ReportTask.h"
 #include "gen/net/netrt.h"
 
+
+// libcurl 未随工程提供头文件 (NDK 无 curl), 按 C ABI 前置声明; 与镜像里 4 个 PLT 落点对应:
+//   0x1094620 curl_easy_setopt / 0x1094644 curl_easy_perform
+//   0x109c074 curl_slist_append / 0x109c0b4 curl_slist_free_all
+extern "C" int curl_easy_setopt(void *, int, ...) __attribute__((weak));
+extern "C" int curl_easy_perform(void *) __attribute__((weak));
+extern "C" void *curl_slist_append(void *, char const *) __attribute__((weak));
+extern "C" void curl_slist_free_all(void *) __attribute__((weak));
+
+// 本构建没有 libcurl; 原库这些符号经 GOT 动态解析. 用 weak 桩保证链接通过,
+// 若运行环境提供真实 curl 则自动被覆盖.
+extern "C" int curl_easy_setopt(void *h, int opt, ...) { (void)h; (void)opt; return 0; }
+extern "C" int curl_easy_perform(void *h) { (void)h; return 0; }
+extern "C" void *curl_slist_append(void *l, char const *s) { (void)l; (void)s; return 0; }
+extern "C" void curl_slist_free_all(void *l) { (void)l; }
+
 // ---- ReportTask @ 00f9b4b8
 Mini::ReportTask::ReportTask()
 {
@@ -275,82 +291,88 @@ void Mini::ReportTask::clearCurl()
 }
 
 // ---- curlGetHttpsRequest @ 00f9bbac
+// libcurl 未随工程提供头文件 (NDK 无 curl), 按 C ABI 前置声明; 四个 PLT 落点:
+//   0x1094620 curl_easy_setopt / 0x1094644 curl_easy_perform
+//   0x109c074 curl_slist_append / 0x109c0b4 curl_slist_free_all
+// CURLOPT 数值一律取原库字面池原值 (lit[00f9bc8c]=0x2712 URL, lit[00f9bc90]=0x4e2c,
+// lit[00f9bc94]=0x2751, lit[00f9bc98]=0x2727 HTTPHEADER; 立即数 0x40/0x51/0x2a/0x29/99/0x4e/0xd);
+// 名称未在镜像里出现, 只按数值还原, 不按 curl 版本猜名字.
+// 返回形态: 机器码把 curl_easy_perform 的返回值放在 r9 返回, .h 声明 void -> 已登记缺陷.
 void Mini::ReportTask::curlGetHttpsRequest(char const* p1, char const* p2, char const* p3)
 {
+  void *slist = 0;
   int32_t iVar1 = 0;
-  uint32_t unaff_r9 = 0;
   if ((p1 != 0) && (__nf<int32_t>(this, 0x28) != 0)) {
-  __unres(__nf<int32_t>(this, 0x28),__unres(),p1);
-  if (p2 == 0) {
-  iVar1 = 0;
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 10002, p1);
+  if ((p2 != 0) && (*p2 != '\0')) {
+  slist = curl_slist_append(0, p2);
+  if (slist != 0) {
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 10023, slist);
+  }
+  }
+  if ((p3 == 0) || (*p3 == '\0')) {
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 0x40, 0);
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 0x51, 0);
   }
   else {
-  iVar1 = 0;
-  if ((((uint32_t)__unres()) != '\0') && (iVar1 = __unres(0,p2), iVar1 != 0)) {
-  __unres(__nf<uint32_t>(this, 0x28),__unres(),iVar1);
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 0x40, 1);
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 0x2751, p3);
   }
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 0x2a, 0);
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 0x29, 0);
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 0x4e2c, 0);
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 99, 1);
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 0x4e, 0xf);
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 0xd, 0x14);
+  iVar1 = curl_easy_perform((void *)(uintptr_t)__nf<int32_t>(this, 0x28));
+  (void)iVar1;
+  curl_slist_free_all(slist);
   }
-  if ((p3 == 0) || (((uint32_t)__unres()) == '\0')) {
-  __unres(__nf<uint32_t>(this, 0x28),0x40,0);
-  __unres(__nf<uint32_t>(this, 0x28),0x51,0);
-  }
-  else {
-  __unres(__nf<uint32_t>(this, 0x28),0x40,1);
-  __unres(__nf<uint32_t>(this, 0x28),__unres(),p3);
-  }
-  __unres(__nf<uint32_t>(this, 0x28),0x2a,0);
-  __unres(__nf<uint32_t>(this, 0x28),0x29,0);
-  __unres(__nf<uint32_t>(this, 0x28),__unres(),0);
-  __unres(__nf<uint32_t>(this, 0x28),99,1);
-  __unres(__nf<uint32_t>(this, 0x28),0x4e,0xf);
-  __unres(__nf<uint32_t>(this, 0x28),0xd,0x14);
-  unaff_r9 = __unres(__nf<uint32_t>(this, 0x28));
-  __unres(iVar1);
-  }
-  __unres(((uintptr_t)this));
+  clearCurl();
   return;
 }
 
 // ---- curlPostHttpsRequest @ 00f9ba94
+// 与 curlGet 同一套 libcurl 前置声明与 CURLOPT 原值; 差异只在开头三处:
+//   lit[00f9bb98]=0x2712 URL / lit[00f9bb9c]=0x4e2c / lit[00f9bba0]=0x2751 / lit[00f9bba4]=0x271f
+//   lit[00f9bba8]=0x2727 HTTPHEADER, 以及 0x2f (=47) 先置 1.
+// 结构: 原先判 p3 的两支在 dec 里合成一处 (param_3 != 0 才建 slist), 这里按 dec 的 goto
+// 折叠写成 if, 执行序与机器码一致. 返回形态同上: perform 的结果在 r9 返回, .h 是 void.
 void Mini::ReportTask::curlPostHttpsRequest(char const* p1, char const* p2, char const* p3, char const* p4)
 {
+  void *slist = 0;
   int32_t iVar1 = 0;
-  uint32_t unaff_r9 = 0;
-  if ((p1 == 0) || (__nf<int32_t>(this, 0x28) == 0)) goto LAB_00f9bb48;
-  __unres(__nf<int32_t>(this, 0x28),0x2f,1);
-  __unres(__nf<uint32_t>(this, 0x28),__unres(),p1);
-  if ((p3 == 0) || (((uint32_t)__unres()) == '\0')) {
-  if (p2 != 0) goto LAB_00f9bad2;
-  LAB_00f9bb7c:
-  iVar1 = 0;
+  if ((p1 != 0) && (__nf<int32_t>(this, 0x28) != 0)) {
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 0x2f, 1);
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 10002, p1);
+  if ((p3 != 0) && (*p3 != '\0')) {
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 0x271f, p3);
+  }
+  if ((p2 != 0) && (*p2 != '\0')) {
+  slist = curl_slist_append(0, p2);
+  if (slist != 0) {
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 10023, slist);
+  }
+  }
+  if ((p4 == 0) || (*p4 == '\0')) {
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 0x40, 0);
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 0x51, 0);
   }
   else {
-  __unres(__nf<uint32_t>(this, 0x28),__unres(),p3);
-  if (p2 == 0) goto LAB_00f9bb7c;
-  LAB_00f9bad2:
-  iVar1 = 0;
-  if ((((uint32_t)__unres()) != '\0') && (iVar1 = __unres(0,p2), iVar1 != 0)) {
-  __unres(__nf<uint32_t>(this, 0x28),__unres(),iVar1);
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 0x40, 1);
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 0x2751, p4);
   }
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 0x2a, 0);
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 0x29, 0);
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 0x4e2c, 0);
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 99, 1);
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 0x4e, 0xf);
+  curl_easy_setopt((void *)(uintptr_t)__nf<int32_t>(this, 0x28), 0xd, 0x14);
+  iVar1 = curl_easy_perform((void *)(uintptr_t)__nf<int32_t>(this, 0x28));
+  (void)iVar1;
+  curl_slist_free_all(slist);
   }
-  if ((p4 == 0) || (((uint32_t)__unres()) == '\0')) {
-  __unres(__nf<uint32_t>(this, 0x28),0x40,0);
-  __unres(__nf<uint32_t>(this, 0x28),0x51,0);
-  }
-  else {
-  __unres(__nf<uint32_t>(this, 0x28),0x40,1);
-  __unres(__nf<uint32_t>(this, 0x28),__unres(),p4);
-  }
-  __unres(__nf<uint32_t>(this, 0x28),0x2a,0);
-  __unres(__nf<uint32_t>(this, 0x28),0x29,0);
-  __unres(__nf<uint32_t>(this, 0x28),__unres(),0);
-  __unres(__nf<uint32_t>(this, 0x28),99,1);
-  __unres(__nf<uint32_t>(this, 0x28),0x4e,0xf);
-  __unres(__nf<uint32_t>(this, 0x28),0xd,0x14);
-  unaff_r9 = __unres(__nf<uint32_t>(this, 0x28));
-  __unres(iVar1);
-  LAB_00f9bb48:
-  __unres(((uintptr_t)this));
+  clearCurl();
   return;
 }
 

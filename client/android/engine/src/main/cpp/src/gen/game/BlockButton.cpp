@@ -18,6 +18,29 @@
 #include <cstdlib>
 #include <cmath>
 #include <new>
+
+static int32_t iRam00d988a8 = 0;
+static int32_t iRam00d988cc = 0;
+static int32_t iRam00d99668 = 0;
+static int32_t iRam00d9966c = 0;
+static int32_t iRam00d99670 = 0;
+static int32_t iRam00d99868 = 0;
+static int32_t iRam00d9986c = 0;
+static int32_t iRam00d99874 = 0;
+static int32_t iRam00d99878 = 0;
+static int32_t iRam00d9987c = 0;
+static int32_t iRam00d99884 = 0;
+static int32_t iRam00d99888 = 0;
+static int32_t iRam00d999e8 = 0;
+static int32_t iRam00d999f0 = 0;
+static int32_t iRam00d99a48 = 0;
+static int32_t iRam00d99a4c = 0;
+static int32_t iRam00d99a50 = 0;
+static int32_t iRam00d992cc = 0;
+static uint32_t uRam00d99870 = 0;
+static uint32_t uRam00d99880 = 0;
+static uint32_t uRam00d999ec = 0;
+
 // 原库 0x00642448 为 PLT sprintf; 解析自 temp/r34plt/PLT.tsv.
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wformat-security"
@@ -71,27 +94,6 @@ static inline uint64_t ui01_llsl(uint64_t a, uint32_t b) { return a << (b & 63);
 static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (a > b ? 1 : 0); }
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
-static int32_t iRam00d988a8 = 0;
-static int32_t iRam00d988cc = 0;
-static int32_t iRam00d99668 = 0;
-static int32_t iRam00d9966c = 0;
-static int32_t iRam00d99670 = 0;
-static int32_t iRam00d99868 = 0;
-static int32_t iRam00d9986c = 0;
-static int32_t iRam00d99874 = 0;
-static int32_t iRam00d99878 = 0;
-static int32_t iRam00d9987c = 0;
-static int32_t iRam00d99884 = 0;
-static int32_t iRam00d99888 = 0;
-static int32_t iRam00d999e8 = 0;
-static int32_t iRam00d999f0 = 0;
-static int32_t iRam00d99a48 = 0;
-static int32_t iRam00d99a4c = 0;
-static int32_t iRam00d99a50 = 0;
-static int32_t iRam00d992cc = 0;
-static uint32_t uRam00d99870 = 0;
-static uint32_t uRam00d99880 = 0;
-static uint32_t uRam00d999ec = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub___dynamic_cast(...) { return 0; }
 static inline intptr_t stub_stub_ActorVehicleAssemble_convertWcoord_2(...) { return 0; }
@@ -496,7 +498,7 @@ uint BlockButton::canPutOntoPos(WorldProxy*, WCoord const&)
 }
 
 // ---- canPutOntoFace @ 00d98e84
-void BlockButton::canPutOntoFace(WorldProxy* p1, WCoord const& p2, int n3)
+bool BlockButton::canPutOntoFace(WorldProxy* p1, WCoord const& p2, int n3)
 {
   uintptr_t __b_p1 = (uintptr_t)p1;
   uintptr_t __b_p2 = (uintptr_t)&p2;
@@ -510,7 +512,7 @@ void BlockButton::canPutOntoFace(WorldProxy* p1, WCoord const& p2, int n3)
     puVar1 = (uint16_t *)((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x14)))();
     uVar2 = reinterpret_cast<BlockMaterial *>(*puVar1 & 0xfff)->isNormalCube(0);
   }
-  return;
+  return (bool)uVar2;
 }
 
 // ---- outputStrongEnergy @ 00d98988

@@ -27,7 +27,7 @@ public:
   virtual undefined4 GetTypeName() const = 0;  // vt[2] descendant own=__cxa_pure_virtual
   virtual undefined4 New() const = 0;  // vt[3] descendant own=__cxa_pure_virtual
   virtual void Clear() = 0;  // vt[4] descendant own=__cxa_pure_virtual
-  virtual void IsInitialized() const = 0;  // vt[5] descendant own=__cxa_pure_virtual
+  virtual bool IsInitialized() const = 0;  // vt[5] descendant own=__cxa_pure_virtual
   virtual void InitializationErrorString() const;  // vt[6]
   virtual void CheckTypeAndMergeFrom(google::protobuf::MessageLite const&) = 0;  // vt[7] descendant own=__cxa_pure_virtual
   virtual bool MergePartialFromCodedStream(google::protobuf::io::CodedInputStream*) = 0;  // vt[8] descendant own=__cxa_pure_virtual

@@ -57,9 +57,23 @@ void HWARUpperSkeletonTree::createVRBoneSortMapping()
 {
 }
 
-bool HWARUpperSkeletonTree::checkUseful(HWBodyARSDKData*, int)
+bool HWARUpperSkeletonTree::checkUseful(HWBodyARSDKData* a1, int a2)
 {
-  return (bool)0;
+  uint uVar1;
+  int32_t iVar2;
+
+  if (a1 == 0) {
+    uVar1 = 0;
+  }
+  else {
+    uVar1 = 0;
+    if ((((*(int32_t *)((char *)a1 + 0x1c)) != 0) && (a2 < (*(int32_t *)((char *)a1 + 0x28)))) &&
+        ((*(int32_t *)((char *)a1 + 0x24)) != 0)) {
+      iVar2 = (*(int32_t *)((uintptr_t)(*(uint32_t *)((char *)a1 + 0x24)) + a2 * 4));
+      uVar1 = (uint)((iVar2 >> 0x1f) - iVar2) >> 0x1f;
+    }
+  }
+  return uVar1;
 }
 
 undefined4 HWARUpperSkeletonTree::checkBoneValid(HWBodyARSDKData*)

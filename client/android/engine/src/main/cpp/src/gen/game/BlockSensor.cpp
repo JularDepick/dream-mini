@@ -2,6 +2,7 @@
 // class: BlockSensor
 #include "gen/game/BlockSensor.h"
 #include "game/ClientActor.h"
+#include "gen/game/RenderBlockMaterial.h"
 
 // ---- BlockSensor @ 006e0114 ----
 BlockSensor::BlockSensor()
@@ -26,9 +27,17 @@ int BlockSensor::getClassName() const
   return (int)(uintptr_t)"BlockSensor";
 }
 
-undefined4 BlockSensor::getDestroyTexture(Block*, BlockTexDesc&)
+undefined4 BlockSensor::getDestroyTexture(Block* a1, BlockTexDesc& a2)
 {
-  return (undefined4)0;
+  uint8_t *const desc = reinterpret_cast<uint8_t *>(&a2);
+  RenderBlockMaterial *const rm = reinterpret_cast<RenderBlockMaterial *>((uintptr_t)f00a8_u32);
+
+  *reinterpret_cast<uint32_t *>(desc) = 0;
+  desc[4] = 0;
+  if (rm->f0024_u32 == 0) {
+    rm->gainResource(2);
+  }
+  return (undefined4)rm->f0024_u32;
 }
 
 // ---- canProvidePower @ 006dfe14
@@ -90,8 +99,16 @@ undefined4 BlockSensor::convertDirToData(int arg1, int arg2)
   return (arg1 & 0xf);
 }
 
-void BlockSensor::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&)
+uint BlockSensor::getFaceMtl(BiomeDef const*, DirectionType p2, int p3, BlockVector&)
 {
+  uint32_t uVar1;
+  if (((uint32_t)p3 & 3) == (uint32_t)p2) {
+    uVar1 = *(uint32_t *)((uintptr_t)this + 0xac);
+  }
+  else {
+    uVar1 = *(uint32_t *)((uintptr_t)this + 0xa8);
+  }
+  return (uint)uVar1;
 }
 
 undefined4 BlockSensor::newObject()

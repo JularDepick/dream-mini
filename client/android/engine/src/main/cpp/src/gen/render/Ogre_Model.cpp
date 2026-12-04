@@ -9,7 +9,15 @@
 #include "gen/render/Ogre_AnimationPlayer.h"
 #include "gen/render/Ogre_SkeletonData.h"
 #include "gen/render/Ogre_SkeletonInstance.h"
+#include "gen/render/Ogre_BoxBound.h"
+#include "gen/render/Ogre_BoxSphereBound.h"
 #include "gen/th_abi.h"
+
+#include <cmath>
+
+namespace {
+inline unsigned int bitsOf(float v) { unsigned int u; __builtin_memcpy(&u, &v, 4); return u; }
+}  // namespace
 
 Ogre::Model::Model()
 {
@@ -176,8 +184,28 @@ void Ogre::Model::applyAnimation(Ogre::AnimPlayTrack**, unsigned int)
 {
 }
 
+// ---- buildAllCunsomData @ 0x00ed7b50 ----
+// 先让 +0x118 的 ModelData 重建自定义数据, 然后若 +0x11c 有骨架实例就销毁重建:
+// 新实例的实参取 ModelData +0x20 的骨架数据槽, 分配量 0x28 与 SkeletonInstance 的
+// 32 位镜像 sizeof 一致. ModelData 为空时原库会直接解引用 +0x20, 这里沿用同类
+// addCustomBone 的防空写法, 置空骨架数据.
 void Ogre::Model::buildAllCunsomData()
 {
+  Ogre::ModelData* data = Ogre::RenderSlot::Ptr<Ogre::ModelData>(this, 0x118, f0118_ptr);
+  if (data != 0) {
+    data->buildAllCunsomData();
+  }
+  Ogre::SkeletonInstance* skeleton = Ogre::RenderSlot::Ptr<Ogre::SkeletonInstance>(this, 0x11c, f011c_u32);
+  if (skeleton == 0) {
+    return;
+  }
+  delete skeleton;
+  Ogre::SkeletonData* skeletonData = 0;
+  if (data != 0) {
+    skeletonData = Ogre::RenderSlot::Ptr<Ogre::SkeletonData>(data, 0x20, data->mSkeletonSlot);
+  }
+  skeleton = new Ogre::SkeletonInstance(skeletonData);
+  f011c_u32 = Ogre::RenderSlot::Put(this, 0x11c, skeleton);
 }
 
 void Ogre::Model::changeCustomBoneFather(Ogre::FixedString, Ogre::FixedString)
@@ -244,8 +272,21 @@ undefined4 Ogre::Model::findMesh(Ogre::FixedString const&)
   return (undefined4)0;
 }
 
-void Ogre::Model::fromBoxBound(Ogre::BoxBound const&)
+// ---- fromBoxBound @ 0x00ed7a4c ----
+// 盒子的 min/max 各三分量取中点落 +0x1fc..+0x204, 半长 (max-min)*0.5 落 +0x208..+0x210,
+// 末尾把半长长度 sqrt(hx^2+hy^2+hz^2) 落 +0x214. 0x3f000000 即 0.5f.
+void Ogre::Model::fromBoxBound(Ogre::BoxBound const& box)
 {
+  float const hx = (box.max[0] - box.min[0]) * 0.5f;
+  float const hy = (box.max[1] - box.min[1]) * 0.5f;
+  float const hz = (box.max[2] - box.min[2]) * 0.5f;
+  this->f01fc_u32 = bitsOf((box.min[0] + box.max[0]) * 0.5f);
+  this->f0200_u32 = bitsOf((box.min[1] + box.max[1]) * 0.5f);
+  this->f0204_u32 = bitsOf((box.min[2] + box.max[2]) * 0.5f);
+  this->f0208_u32 = bitsOf(hx);
+  this->f020c_u32 = bitsOf(hy);
+  this->f0210_u32 = bitsOf(hz);
+  this->f0214_u32 = bitsOf(std::sqrt(hx * hx + hy * hy + hz * hz));
 }
 
 int Ogre::Model::getAnchors(_cg_tmpl_std_vector_int_std_allocator_int)
@@ -295,8 +336,27 @@ undefined4 Ogre::Model::getIthSkin(unsigned int index)
   return 0;
 }
 
-void Ogre::Model::getLocalBounds(Ogre::BoxSphereBound&)
+// ---- getLocalBounds @ 0x00ed4fc0 ----
+// 源盒取自 +0x118 的 ModelData 对象: 该对象 +0x34 起是 min[3], +0x40 起是 max[3]
+// (同一对象在 fromBoxBound 侧是写入目标的镜像). 中段落 center, 半长段落 halfExtent,
+// 末尾落半长长度. 出参 BoxSphereBound 按 7 个 float 顺排访问.
+void Ogre::Model::getLocalBounds(Ogre::BoxSphereBound& out)
 {
+  Ogre::ModelData* data = Ogre::RenderSlot::Ptr<Ogre::ModelData>(this, 0x118, this->f0118_ptr);
+  if (data == 0) {
+    return;
+  }
+  float const* b = reinterpret_cast<float const*>(reinterpret_cast<unsigned char const*>(data) + 0x34);
+  float const hx = (b[3] - b[0]) * 0.5f;
+  float const hy = (b[4] - b[1]) * 0.5f;
+  float const hz = (b[5] - b[2]) * 0.5f;
+  out.center[0] = (b[0] + b[3]) * 0.5f;
+  out.center[1] = (b[1] + b[4]) * 0.5f;
+  out.center[2] = (b[2] + b[5]) * 0.5f;
+  out.halfExtent[0] = hx;
+  out.halfExtent[1] = hy;
+  out.halfExtent[2] = hz;
+  out.radius = std::sqrt(hx * hx + hy * hy + hz * hz);
 }
 
 // ---- getNumSkin @ 00ed67dc

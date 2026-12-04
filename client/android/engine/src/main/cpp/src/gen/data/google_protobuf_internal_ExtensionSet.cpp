@@ -296,11 +296,13 @@ void google::protobuf::internal::ExtensionSet::SerializeMessageSetWithCachedSize
 {
 }
 
-void google::protobuf::internal::ExtensionSet::SerializeWithCachedSizes(int, int, google::protobuf::io::CodedOutputStream*)
+// 首参 self: 原库调用点一律 4 实参 (this, 1000, 0x20000000, out), 头原先缺 self 槽.
+void google::protobuf::internal::ExtensionSet::SerializeWithCachedSizes(_cg_ns_google_protobuf_internal_ExtensionSet*, int, int, google::protobuf::io::CodedOutputStream*)
 {
 }
 
-undefined4 google::protobuf::internal::ExtensionSet::SerializeWithCachedSizesToArray(int, int, unsigned char*)
+// 首参 self: 同 SerializeWithCachedSizes, 原库调用点为 4 实参.
+undefined4 google::protobuf::internal::ExtensionSet::SerializeWithCachedSizesToArray(_cg_ns_google_protobuf_internal_ExtensionSet*, int, int, unsigned char*)
 {
   return (undefined4)0;
 }

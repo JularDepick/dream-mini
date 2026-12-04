@@ -4,6 +4,13 @@
 #include "gen/net/netrt.h"
 #include "gen/render/Ogre_OSThread.h"
 #include "gen/net/netrt_string_cow.h"
+#include <cstdlib>
+#include <cstring>
+
+static intptr_t iRam00f928d8 = 0;
+static intptr_t iRam00f969e0 = 0;
+static intptr_t uRam00f97138 = 0;
+static intptr_t uRam00f9713c = 0;
 
 // 原型在 src/gen/game/Ogre.h (0x00ee0908), 该头不在本批范围.
 namespace Ogre { undefined4 GetTimeStamp(); }
@@ -1282,39 +1289,46 @@ if (0) {
 }
 
 // ---- decrypt @ 00f92050
-void Mini::HttpReportMgr::decrypt(char const* p1, unsigned int n2, unsigned int* p3)
+undefined4 Mini::HttpReportMgr::decrypt(char const* p1, unsigned int n2, unsigned int* p3)
 {
-  uintptr_t piVar1 = 0;
-  int32_t iVar2 = 0;
-  uint32_t uVar3 = 0;
-  uint32_t uVar4 = 0;
-  uint8_t auStack_24[4];
   uint32_t uStack_20 = 0;
-  uintptr_t piStack_1c = 0;
-  iVar2 = __unres();
+  uint8_t auStack_24[4] = { 0, 0, 0, 0 };
+  uint32_t *piStack_1c = 0;
+  uintptr_t uRet = 0;
+  // 0x00f9205a: b64_decode_ex(p1, n2, &uStack_20) 返回 base64 解码字节数.
+  int32_t iVar2 = b64_decode_ex(p1, n2, &uStack_20);
   if (iVar2 == 0) {
-  uVar3 = 0;
+  // 0x00f9205e: dec 的 uVar3 = 0 (b64 解码失败直接返回 0).
+  return 0;
   }
-  else {
-  __unres(&piStack_1c,iVar2,uStack_20,auStack_24);
-  __unres(iVar2);
-  piVar1 = piStack_1c;
-  uVar4 = uStack_20 >> 2;
-  uVar3 = __unres(((uintptr_t)this));
-  __unres(((uintptr_t)this),piVar1,uVar4,uVar3);
-  iVar2 = ((uint32_t)__unres());
-  uVar3 = 0;
-  if (iVar2 + 4U <= uStack_20) {
-  __nf<uint32_t>(p3, 0x0) = (uint32_t)(iVar2);
-  uVar3 = __unres(iVar2);
-  __unres(uVar3,0,iVar2);
-  __unres(uVar3,piVar1 + 1,iVar2);
+  // 0x00f9206e: libstdc++ std::string 内部辅助 (R18_STDLIB_STRING, 未逐函数定名), 产出 piStack_1c.
+  __unres((uintptr_t)&piStack_1c, (uintptr_t)iVar2, (uintptr_t)uStack_20, (uintptr_t)auStack_24);
+  free((void *)(uintptr_t)iVar2);
+  uint32_t *piVar1 = piStack_1c;
+  uint32_t uVar4 = uStack_20 >> 2;
+  // 0x00f9208c: getXXTeaKey() 实际返回密钥数组指针 (.h 标 int, 见缺陷清单); XXTEA 就地解密.
+  uint32_t *uVar3 = (uint32_t *)(uintptr_t)getXXTeaKey();
+  xxtea_decrypt(piVar1, uVar4, uVar3);
+  // 0x00f92096: 首字 = 明文长度; 长度 + 4 不超解码长度才取数据.
+  iVar2 = (int32_t)*piVar1;
+  if ((uint32_t)(iVar2 + 4U) <= uStack_20) {
+  *p3 = (uint32_t)iVar2;
+  // MAP: 00642370 = malloc, 0064240c = memset, 0064237c = memcpy; 首 4 字节是长度, 其后才是明文.
+  char *pOut = (char *)malloc((size_t)iVar2);
+  uRet = (uintptr_t)pOut;
+  memset(pOut, 0, (size_t)iVar2);
+  memcpy(pOut, piVar1 + 1, (size_t)iVar2);
   }
-  if ((piStack_1c + -3 != ((uint32_t)__unres())) && (iVar2 = __unres(piStack_1c + -1,0xffffffff), iVar2 < 1)) {
-  __unres(piStack_1c + -3,auStack_24);
+  // 0x00f920c8: std::string 引用计数 -1 归零才释放 (MAP: 018858cc = __exchange_and_add, 01871148 = operator delete).
+  if (piStack_1c + -3 != (uint32_t *)(uintptr_t)__unres()) {
+  int32_t iVarTmp = (int32_t)__sync_fetch_and_add((int32_t *)(piStack_1c - 1), -1);
+  if (iVarTmp < 1) {
+  operator delete((void *)(piStack_1c - 3));
   }
   }
-  return;
+  // dec 末句 return uVar3;: uVar3 在成功分支被赋成 malloc 出的明文缓冲 (0x00f920a4 bl malloc),
+  // 失败分支保持 0. 调用点 00f95314 (iVar2 = decrypt(...), iVar2 != 0) 亦按返回值使用.
+  return (undefined4)uRet;
 }
 
 // ---- encrypt @ 00f91b68
@@ -1766,7 +1780,7 @@ int Mini::HttpReportMgr::getTaskFromCache()
 }
 
 // ---- getTaskFromMmkv @ 00f95ab4
-void Mini::HttpReportMgr::getTaskFromMmkv()
+int Mini::HttpReportMgr::getTaskFromMmkv()
 {
   int32_t iVar1 = 0;
   int32_t iVar2 = 0;
@@ -1894,7 +1908,7 @@ void Mini::HttpReportMgr::getTaskFromMmkv()
   if (piVar14 != 0) {
   __unres(piVar14);
   }
-  return;
+  return 0;
   }
   if (iVar2 == 0) goto LAB_00f95d88;
   LAB_00f95d08:
@@ -1931,18 +1945,22 @@ void Mini::HttpReportMgr::getTaskFromMmkv()
   __unres();
   }
   }
-  return;
+  // 纯契约订正: dec 声明 int 且有 return iVar1; / return 0; 两处, 但体内取值链仍大量跨占位调用
+  // (00f95ab4 有 3 处 jumptable 警告与 2 处降级语句), 本批只落实契约, 值按 0 承接.
+  return 0;
 }
 
 // ---- getXXTeaKey @ 00f915dc
-int Mini::HttpReportMgr::getXXTeaKey()
+unsigned int *Mini::HttpReportMgr::getXXTeaKey()
 {
   // 0x00f915dc: 返回 .rodata 里 16 字节 XXTea 密钥首地址 (镜像 0x01aed668 起 16 字节).
-  static unsigned char const s_key[16] = {
+  static unsigned char s_key[16] = {
     0xb4, 0x8e, 0x6e, 0xf4, 0x4e, 0xd1, 0x3e, 0xee,
     0x60, 0x61, 0x41, 0x75, 0x0e, 0x72, 0x9c, 0xf4,
   };
-  return (int)(uintptr_t)s_key;
+  // 类型修正: 原 .h 返回 int 而调用点 (decrypt 0x00f9208c) 把它当 unsigned int* 传给 xxtea_decrypt,
+  // a64 上 int 会截断 64 位指针, 故订正为 unsigned int*.
+  return (unsigned int *)(uintptr_t)s_key;
 }
 
 // ---- init @ 00f90b6c

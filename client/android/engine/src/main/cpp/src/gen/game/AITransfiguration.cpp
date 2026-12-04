@@ -2,6 +2,8 @@
 // class: AITransfiguration
 #include "gen/game/AITransfiguration.h"
 
+
+
 static int32_t iRam006be090 = 0;
 
 AITransfiguration::AITransfiguration()

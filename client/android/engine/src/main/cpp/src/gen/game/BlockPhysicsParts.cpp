@@ -15,6 +15,7 @@
 #include "game/World.h"
 #include "gen/fullrt.h"
 #include "gen/th_abi.h"
+
 extern "C" int32_t iRam006c3ac4;
 extern "C" int32_t iRam006d1cec;
 extern "C" int32_t iRam006d1d24;
@@ -155,8 +156,9 @@ void BlockPhysicsParts::onNotify(World* a1, WCoord const& a2, int a3)
   return;
 }
 
-void BlockPhysicsParts::canPutOntoFace(WorldProxy*, WCoord const&, int)
+bool BlockPhysicsParts::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
+  return (bool)0;
 }
 
 // convertDataByRotate @ 006d22d4

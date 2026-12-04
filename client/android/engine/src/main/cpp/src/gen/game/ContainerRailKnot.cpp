@@ -3,6 +3,7 @@
 #include "gen/game/ContainerRailKnot.h"
 #include "gen/th_abi.h"
 #include "game/WorldContainer.h"
+#include "gen/game/WCoord.h"
 
 ContainerRailKnot::ContainerRailKnot()
 {
@@ -110,9 +111,23 @@ undefined4 ContainerRailKnot::findEmptyOutKnot()
   return uVar1;
 }
 
-undefined4 ContainerRailKnot::findOutKnot(WCoord const&)
+undefined4 ContainerRailKnot::findOutKnot(WCoord const& a1)
 {
-  return (undefined4)0;
+  undefined4 uVar1;
+
+  if (((a1.x == (int32_t)f0050_u32) && (a1.y == (int32_t)f0054_u32)) && (a1.z == (int32_t)f0058_u32)) {
+    uVar1 = 0;
+  }
+  else if ((a1.x == (int32_t)f005c_u32) && (a1.y == (int32_t)f0060_u32)) {
+    uVar1 = 1;
+    if (a1.z != (int32_t)f0064_u32) {
+      uVar1 = 0xffffffff;
+    }
+  }
+  else {
+    uVar1 = 0xffffffff;
+  }
+  return uVar1;
 }
 
 int ContainerRailKnot::getCloseKnot(Ogre::Vector3 const&, int, int)
@@ -129,9 +144,20 @@ int ContainerRailKnot::getInKnot(WCoord const&)
   return (int)0;
 }
 
-bool ContainerRailKnot::hasOutKnot(WCoord const&)
+bool ContainerRailKnot::hasOutKnot(WCoord const& a1)
 {
-  return (bool)0;
+  bool bVar1;
+
+  if (((a1.x == (int32_t)f0050_u32) && (a1.y == (int32_t)f0054_u32)) && (a1.z == (int32_t)f0058_u32)) {
+    bVar1 = true;
+  }
+  else {
+    bVar1 = false;
+    if ((a1.x == (int32_t)f005c_u32) && (a1.y == (int32_t)f0060_u32)) {
+      bVar1 = (a1.z == (int32_t)f0064_u32);
+    }
+  }
+  return bVar1;
 }
 
 void ContainerRailKnot::markRelativeBlocksForUpdate()

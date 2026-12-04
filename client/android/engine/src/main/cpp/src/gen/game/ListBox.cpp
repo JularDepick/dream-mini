@@ -51,9 +51,11 @@ void ListBox::CopyMembers(ListBox* arg1)
   return;
 }
 
-undefined4 ListBox::GetItemFrame(int, int)
+undefined4 ListBox::GetItemFrame(int a1, int a2)
 {
-  return (undefined4)0;
+  int32_t const table = (int32_t)f0170_u32;
+  int32_t const row = *(int32_t *)(table + a1 * 0x18 + 0xc);
+  return *(undefined4 *)(row + a2 * 4);
 }
 
 int ListBox::GetTotalHeight()

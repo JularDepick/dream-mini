@@ -3,6 +3,8 @@
 #include "gen/game/AIWizardAttack.h"
 #include "gen/game/ClientActor.h"
 
+
+
 static int32_t iRam006beb70 = 0;
 
 AIWizardAttack::AIWizardAttack()

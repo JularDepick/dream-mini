@@ -19,7 +19,7 @@ public:
   virtual undefined4 getDestroyTexture(Block*, BlockTexDesc&);  // vt[13] aligned-to-base:SolidBlockMaterial
   virtual undefined4 getRenderType();  // vt[24]
   virtual void onBlockAdded(World*, WCoord const&);  // vt[37]
-  virtual void getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&);  // vt[79] aligned-to-base:SolidBlockMaterial
+  virtual uint getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&);  // vt[79] aligned-to-base:SolidBlockMaterial
   virtual undefined4 getBlockHeight(int);  // vt[80]
   // ---- non-virtual member functions ----
   undefined4 newObject();  // 0x006c45f4

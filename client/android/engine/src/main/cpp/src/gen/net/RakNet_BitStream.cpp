@@ -8,6 +8,11 @@
 #include <string.h>
 #include <stdio.h>
 
+static intptr_t iRam010111d8 = 0;
+static intptr_t iRam010111dc = 0;
+static intptr_t iRam01011238 = 0;
+static intptr_t iRam0101123c = 0;
+
 // ---- BitStream @ 0101115c
 RakNet::BitStream::BitStream()
 {

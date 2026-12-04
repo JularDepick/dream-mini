@@ -80,9 +80,24 @@ void MapEditManager::CheckCmd(_cg_tmpl_std_vector_MAP_EDIT_CMD_DATA_std_allocato
 {
 }
 
-uint MapEditManager::CheckEditParam(MAP_EDIT_PARAM*)
+uint MapEditManager::CheckEditParam(MAP_EDIT_PARAM* a1)
 {
-  return (uint)0;
+  uint uVar1;
+  int32_t const *const p = reinterpret_cast<int32_t const *>(a1);
+
+  uVar1 = 0;
+  if ((uint)(p[1] - 1) < 7) {
+    uVar1 = (uint)((uint)(p[0] - 1) < 2);
+  }
+  if (((uint)p[4] < 0x41) && ((uint)p[3] < 0x41)) {
+    uVar1 = uVar1 & -(uint)((uint)(p[2] - 1) < 8) & -(uint)((uint)p[10] < 7) &
+            -((uint)((uint)p[6] < 0x11) - (uint)(p[6] >> 0x1f)) &
+            -((uint)((uint)p[5] < 0x41) - (uint)(p[5] >> 0x1f));
+  }
+  else {
+    uVar1 = 0;
+  }
+  return uVar1;
 }
 
 // ---- ClearBlocks @ 0x0078ddbc ----

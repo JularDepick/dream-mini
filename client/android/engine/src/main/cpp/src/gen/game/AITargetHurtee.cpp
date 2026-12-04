@@ -2,6 +2,8 @@
 // class: AITargetHurtee
 #include "gen/game/AITargetHurtee.h"
 
+
+
 static int32_t iRam006bc894 = 0;
 static int32_t iRam006bc690 = 0;
 

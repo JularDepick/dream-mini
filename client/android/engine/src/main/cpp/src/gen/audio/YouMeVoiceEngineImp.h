@@ -46,7 +46,7 @@ public:
   undefined4 joinVoiceRoom();  // 0x00ab2160
   void kickOtherFromChannel(char const*, char const*, int);  // 0x00ab2890
   undefined4 pauseChannel();  // 0x00ab2548
-  void playBackgroundMusic(char const*, bool);  // 0x00ab2610
+  undefined4 playBackgroundMusic(char const*, bool);  // 0x00ab2610
   int quitRoom();  // 0x00ab2100
   undefined4 releaseGrabMic();  // 0x00ab2ac8
   undefined4 releaseMicSync();  // 0x00ab2508
@@ -67,7 +67,7 @@ public:
   undefined4 setMicrophoneMute(bool);  // 0x00ab2ba4
   undefined4 setOtherMicMute(char const*, bool);  // 0x00ab2428
   void setOtherSpeakerMute(char const*, bool);  // 0x00ab2458
-  void setOutputToSpeaker(bool);  // 0x00ab2230
+  undefined4 setOutputToSpeaker(bool);  // 0x00ab2230
   void setPlayingTimeMs(unsigned int);  // 0x00ab2838
   void setRecordingTimeMs(unsigned int);  // 0x00ab2820
   undefined4 setReleaseMicWhenMute(bool);  // 0x00ab24b8

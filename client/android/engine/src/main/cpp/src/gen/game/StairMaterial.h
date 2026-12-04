@@ -18,7 +18,7 @@ public:
   virtual int getGeomName();  // vt[7] aligned-to-base:ModelBlockMaterial
   virtual void createBlockMesh(BaseSection*, WCoord const&, SectionMesh*);  // vt[9]
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]
-  virtual void hasSolidTopSurface(int);  // vt[26] aligned-to-base:ModelBlockMaterial
+  virtual bool hasSolidTopSurface(int);  // vt[26] aligned-to-base:ModelBlockMaterial
   virtual undefined4 getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int);  // vt[39]
   virtual void onBlockPlacedBy(World*, WCoord const&, ClientPlayer*);  // vt[40]
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:ModelBlockMaterial

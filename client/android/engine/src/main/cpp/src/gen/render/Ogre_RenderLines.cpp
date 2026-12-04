@@ -107,8 +107,37 @@ void Ogre::RenderLines::addTriangleFan(Ogre::Vector3 const*, unsigned int, Ogre:
 {
 }
 
-void Ogre::RenderLines::addTriangleList(Ogre::Vector3 const*, Ogre::ColorQuad const*, unsigned int, unsigned short*, unsigned int)
+// ---- addTriangleList @ 0x00e97520 ----
+// 索引表按 3 个一组读, 三个顶点两两连成 "首点-次点 / 首点-末点 / 末点-次点" 三条线;
+// 前两条用首点颜色, 第三条用次点颜色. 顶点步长 0xc (Vector3), 颜色步长 4 (ColorQuad),
+// 每处理完一个三角形, 顶点基址与颜色基址一起加 stride, 索引指针前进 3.
+// 三角形个数取 count 的无符号除 3.
+void Ogre::RenderLines::addTriangleList(Ogre::Vector3 const* verts, Ogre::ColorQuad const* colors, unsigned int stride, unsigned short* indices, unsigned int count)
 {
+  unsigned int const tris = count / 3u;
+  if (tris == 0) {
+    return;
+  }
+  unsigned char* v = reinterpret_cast<unsigned char*>(const_cast<Ogre::Vector3*>(verts));
+  unsigned char* c = reinterpret_cast<unsigned char*>(const_cast<Ogre::ColorQuad*>(colors));
+  unsigned short* idx = indices;
+  unsigned short* const last = indices + tris * 3u;
+  do {
+    unsigned int const i0 = idx[0];
+    unsigned int const i1 = idx[1];
+    unsigned int const i2 = idx[2];
+    Ogre::ColorQuad const color0 = *reinterpret_cast<Ogre::ColorQuad const*>(c + i0 * 4u);
+    Ogre::ColorQuad const color1 = *reinterpret_cast<Ogre::ColorQuad const*>(c + i1 * 4u);
+    Ogre::Vector3 const& p0 = *reinterpret_cast<Ogre::Vector3 const*>(v + i0 * 0xcu);
+    Ogre::Vector3 const& p1 = *reinterpret_cast<Ogre::Vector3 const*>(v + i1 * 0xcu);
+    Ogre::Vector3 const& p2 = *reinterpret_cast<Ogre::Vector3 const*>(v + i2 * 0xcu);
+    this->addLine(p0, p1, color0);
+    this->addLine(p0, p2, color0);
+    this->addLine(p2, p1, color1);
+    v += stride;
+    c += stride;
+    idx += 3;
+  } while (idx != last);
 }
 
 // ---- newObject @ 00e96e84

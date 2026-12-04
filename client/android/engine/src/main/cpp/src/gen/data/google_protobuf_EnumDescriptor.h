@@ -24,9 +24,11 @@ public:
   google::protobuf::EnumValueDescriptor const *FindValueByNumber(int) const;  // 0x01641328
   undefined8 GetLocationPath(_cg_tmpl_std_vector_int_std_allocator_int);  // 0x016470c0
   void GetSourceLocation(google::protobuf::SourceLocation*);  // 0x01647100
-  int index();  // 0x01640c7c
+  int index() const;  // 0x01640c7c (修饰名 _ZNK...indexEv: 原库是 const 成员)
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[16];
+  unsigned char _pad_0000[8];
+  unsigned int f0008_ptr;  // high (file_ 槽: 原库 ldr [this+8])
+  unsigned int f000c_ptr;  // high (containing_type_ 槽: 原库 ldr [this+0xc])
   unsigned int f0010_u32;  // high
   unsigned char _pad_0014[4];
   unsigned int f0018_u32;  // guess
@@ -39,7 +41,9 @@ public:
 #pragma pack(push, 1)
 struct google_protobuf_EnumDescriptor_layout32
 {
-  unsigned char _pad_0000[16];
+  unsigned char _pad_0000[8];
+  unsigned int f0008_ptr;
+  unsigned int f000c_ptr;
   unsigned int f0010_u32;
   unsigned char _pad_0014[4];
   unsigned int f0018_u32;

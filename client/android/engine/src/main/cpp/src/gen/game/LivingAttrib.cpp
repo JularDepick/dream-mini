@@ -280,9 +280,17 @@ float LivingAttrib::getAromrPointWithStatus(ATTACK_TYPE, float)
   return 0.0f;
 }
 
-undefined4 LivingAttrib::getAttackAndDefenseBase(int, bool)
+undefined4 LivingAttrib::getAttackAndDefenseBase(int a1, bool a2)
 {
-  return (undefined4)0;
+  undefined4 uVar1;
+  
+  if (a2 == 0) {
+    uVar1 = *(undefined4 *)((char *)this + (-(uint)(a1 == 0) + 0x13) * 4);
+  }
+  else {
+    uVar1 = *(undefined4 *)((char *)this + (-(uint)(a1 == 0) + 0x11) * 4);
+  }
+  return uVar1;
 }
 
 int LivingAttrib::getAttackBaseLua(int)
@@ -316,9 +324,26 @@ int LivingAttrib::getBuffNum()
   return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x70))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x6c))))) >> (int32_t)(3)) * (-(0x55555555)));
 }
 
-int LivingAttrib::getBuffNumById(int)
+int LivingAttrib::getBuffNumById(int a1)
 {
-  return (int)0;
+  int iVar1;
+  int *piVar2;
+  
+  piVar2 = reinterpret_cast<int *>(static_cast<uintptr_t>(f006c_ptr));
+  iVar1 = 0;
+  do {
+    if (piVar2 == reinterpret_cast<int *>(static_cast<uintptr_t>(f0070_ptr))) {
+      return iVar1;
+    }
+    while (*piVar2 != a1) {
+      piVar2 = piVar2 + 6;
+      if (reinterpret_cast<int *>(static_cast<uintptr_t>(f0070_ptr)) == piVar2) {
+        return iVar1;
+      }
+    }
+    piVar2 = piVar2 + 6;
+    iVar1 = iVar1 + 1;
+  } while (true);
 }
 
 // ---- getDigProbEnchant @ 00cc1630 ----

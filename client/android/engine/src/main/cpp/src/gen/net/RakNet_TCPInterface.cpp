@@ -2,12 +2,18 @@
 // class: RakNet::TCPInterface
 #include "gen/net/RakNet_TCPInterface.h"
 #include "gen/net/netrt.h"
+#include "gen/net/RakNet_Packet.h"
 #include "gen/net/RakNet_SystemAddress.h"
 #include "gen/net/RakNet_LocklessUint32_t.h"
 #include "gen/net/RakNet_SimpleMutex.h"
 #include "gen/net/RakNet_StringCompressor.h"
 #include "gen/net/RakNet_StringTable.h"
 #include <stdlib.h>
+
+static intptr_t iRam0102c714 = 0;
+static intptr_t iRam0102c718 = 0;
+static intptr_t iRam0102c720 = 0;
+static intptr_t uRam0102c71c = 0;
 
 namespace {
 
@@ -316,15 +322,16 @@ int RakNet::TCPInterface::Receive()
 }
 
 // ---- PushBackPacket @ 0102d204
+// b2==0 收未发送队列 (this+0x3c), 否则收立即发送队列 (this+0x2c); 两者都是 Queue<Packet*>::Push.
 void RakNet::TCPInterface::PushBackPacket(RakNet::Packet* p1, bool b2)
 {
   uint32_t auStack_c[4];
-// 编译降级: auStack_c[0] = p1;
+  auStack_c[0] = (uint32_t)(uintptr_t)p1;
   if (b2 == 0) {
-// 编译降级: __unres()<__unres()*>::__unres(((uintptr_t)((uintptr_t)this) + 60),((uintptr_t)auStack_c),__unres() + 0x102d21a,0x288);
+  __unres(raw_at(this, 0x3c), raw_at(auStack_c, 0), __unres() + 0x102d21a, 0x288);
   }
   else {
-// 编译降级: __unres()<__unres()*>::__unres(((uintptr_t)((uintptr_t)this) + 44),((uintptr_t)auStack_c),__unres() + 0x102d22c,__unres());
+  __unres(raw_at(this, 0x2c), raw_at(auStack_c, 0), __unres() + 0x102d22c, __unres());
   }
   return;
 }
@@ -680,22 +687,25 @@ void RakNet::TCPInterface::CreateListenSocket(unsigned short n1, unsigned short 
 }
 
 // ---- DeallocatePacket @ 0102da40
+// deleteData(p+0x34) 为 0 时只卸数据块再 delete 包; 否则卸数据块 -> SimpleMutex::Lock(this+0x68)
+// -> MemoryPool<Packet>::Release(this+0x54, p) -> SimpleMutex::Unlock(this+0x68).
+// 指令级证据: 0102da80 adds r5,#0x68 / 0102da84 adds r7,#0x54 / 0102da88 bl 0x102b5a4 (Lock)
+//             / 0102da94 bl 0x102d97c (Release) / 0102da9a bl 0x102b5b4 (Unlock).
 void RakNet::TCPInterface::DeallocatePacket(RakNet::Packet* p1)
 {
   uintptr_t x2 = 0;
-  uintptr_t x3 = 0;
-  int32_t iVar1 = 0;
+  uintptr_t iVar1 = 0;
   if (p1 != 0) {
-  if (__nf<int8_t>(p1, 0x34) == '\0') {
-  // 未还原: (*(code *)**(undefined4 **)(iRam0102daa0 + 0x102da5c)) (*(undefined4 *)(param_2 + 0x30),iRam0102daa4 + 0x102da60,uRam0102daa8);
-  __unres(p1);
+  if (p1->deleteData == 0) {
+  __unres(p1->data, __unres() + 0x102da60, __unres());
+  delete p1;
   }
   else {
   iVar1 = __unres() + 0x102da7c;
-  // 未还原: (*(code *)**(undefined4 **)(iRam0102daac + 0x102da78)) (*(undefined4 *)(param_2 + 0x30),iVar1,uRam0102dab4, (code *)**(undefined4 **)(iRam0102daac + 0x102da78),param_4);
-  __unres(((uintptr_t)((uintptr_t)this) + 104));
-// 编译降级: __unres()<__unres()>::__unres(((uintptr_t)((uintptr_t)this) + 84),p1,iVar1,__unres()) ;
-  __unres(((uintptr_t)((uintptr_t)this) + 104));
+  __unres(p1->data, iVar1, __unres());
+  ((RakNet::SimpleMutex *)raw_at(this, 0x68))->Lock();
+  __unres(raw_at(this, 0x54), p1, iVar1, __unres());
+  ((RakNet::SimpleMutex *)raw_at(this, 0x68))->Unlock();
   }
   }
   return;
@@ -794,7 +804,7 @@ void RakNet::TCPInterface::GetConnectionList(RakNet::SystemAddress* p1, unsigned
   int32_t iVar3 = 0;
   int32_t iVar4 = 0;
   uint32_t uVar5 = 0;
-  uVar1 = ((uint32_t)__unres());
+  uVar1 = __nf<uint16_t>(p2, 0x0);
   iVar2 = __nf<int32_t>(this, 0x50);
   if (iVar2 < 1) {
   uVar5 = 0;
@@ -804,9 +814,10 @@ void RakNet::TCPInterface::GetConnectionList(RakNet::SystemAddress* p1, unsigned
   uVar5 = 0;
   do {
   iVar3 = iVar4 * 0x3c + __nf<int32_t>(this, 0x4c);
-  if (((uint32_t)__unres()) != '\0') {
+  if (__nf<int8_t>((void *)(uintptr_t)iVar3, 0x28) != '\0') {
   if (uVar5 < uVar1) {
-  __unres(uVar5 * 0x14 + p1,iVar3 + 4);
+  *(RakNet::SystemAddress *)(uintptr_t)(uVar5 * 0x14 + (uintptr_t)p1) =
+      *(RakNet::SystemAddress const *)(uintptr_t)(iVar3 + 4);
   iVar2 = __nf<int32_t>(this, 0x50);
   }
   uVar5 = uVar5 + 1 & 0xffff;

@@ -55,7 +55,7 @@ int GrayLeafMaterial::getClassName() const
 }
 
 // ---- getFaceMtl @ 00db91cc  (_ZNK16GrayLeafMaterial10getFaceMtlEPK8BiomeDef13DirectionTypeiR10BlockVector)
-void GrayLeafMaterial::getFaceMtl(BiomeDef const *p1, DirectionType d2, int n3, BlockVector &r4)
+uint GrayLeafMaterial::getFaceMtl(BiomeDef const *p1, DirectionType d2, int n3, BlockVector &r4)
 {
   (void)p1;
   (void)d2;
@@ -64,6 +64,7 @@ void GrayLeafMaterial::getFaceMtl(BiomeDef const *p1, DirectionType d2, int n3, 
   /* 原库不看出参/方向, 直接把 +0xa8 的面材质指针作为返回值放在 r0; gen 侧该槽为 void,
    * 返回通道在接口层丢失 (调用点不使用该返回值). */
   (void)m_faceMtl();
+  return (uint)0;
 }
 
 // ---- getDestroyTexture @ 00db91e8  (_ZN16GrayLeafMaterial17getDestroyTextureEP5BlockR12BlockTexDesc)

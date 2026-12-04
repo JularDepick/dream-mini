@@ -22,9 +22,21 @@ physx::Bp::PairManagerData::~PairManagerData()
   purge();
 }
 
-uint physx::Bp::PairManagerData::growPairs(unsigned int)
+// ---- growPairs @ 0x01320800
+// 原库: 以 +0x08 槽 +1 为起点做五次"右移或"扩散到 2^n-1, 写入 +0x04,
+// +0x00 记 n+1, 再重分配对表, 返回 (+0x04 & 入参).
+uint physx::Bp::PairManagerData::growPairs(unsigned int param1)
 {
-  return (uint)0;
+  unsigned int n = *reinterpret_cast<unsigned int*>((char*)this + 0x08) + 1u;
+  n |= n >> 1;
+  n |= n >> 2;
+  n |= n >> 4;
+  n |= n >> 8;
+  n |= n >> 16;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x04) = n;
+  *reinterpret_cast<unsigned int*>((char*)this + 0x00) = n + 1u;
+  reallocPairs();
+  return *reinterpret_cast<unsigned int*>((char*)this + 0x04) & param1;
 }
 
 void physx::Bp::PairManagerData::purge()

@@ -35,9 +35,17 @@ void FluidBlockMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMes
 {
 }
 
-undefined4 FluidBlockMaterial::getDestroyTexture(Block*, BlockTexDesc&)
+undefined4 FluidBlockMaterial::getDestroyTexture(Block* a1, BlockTexDesc& a2)
 {
-  return (undefined4)0;
+  uint8_t *const desc = reinterpret_cast<uint8_t *>(&a2);
+  RenderBlockMaterial *const rm = reinterpret_cast<RenderBlockMaterial *>((uintptr_t)f00a8_u32);
+
+  *reinterpret_cast<uint32_t *>(desc) = 3;
+  desc[4] = 0;
+  if (rm->f0024_u32 == 0) {
+    rm->gainResource(2);
+  }
+  return (undefined4)rm->f0024_u32;
 }
 
 
@@ -127,8 +135,9 @@ undefined4 FluidBlockMaterial::coverNeighbor(int, SolidBlockMaterial*, int, Dire
 }
 
 
-void FluidBlockMaterial::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&)
+uint FluidBlockMaterial::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&)
 {
+  return (uint)*(uint32_t *)((uintptr_t)this + 0xa8);
 }
 
 

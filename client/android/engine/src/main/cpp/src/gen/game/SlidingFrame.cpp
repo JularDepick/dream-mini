@@ -870,8 +870,17 @@ undefined4 SlidingFrame::OnInputMessage(Ogre::InputEvent const& p1)
 }
 
 // ---- FindFrameOnPoint @ 00f3caa8
-void SlidingFrame::FindFrameOnPoint(int, int, _cg_tmpl_std_vector_Frame_std_allocator_Frame)
+void SlidingFrame::FindFrameOnPoint(int arg1, int arg2, _cg_tmpl_std_vector_Frame_std_allocator_Frame arg3)
 {
+  /* 先过布局矩形, 再过滑动平面, 两道都命中才交给基类收集帧. */
+  if (!PointInLayoutFrame(arg1, arg2)) {
+    return;
+  }
+  if (PointInSlidingPlane(arg1, arg2) == 0) {
+    return;
+  }
+  Frame::FindFrameOnPoint(arg1, arg2, arg3);
+  return;
 }
 
 // ---- scrollViewDidScroll @ 00f3a894

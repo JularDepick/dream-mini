@@ -6,6 +6,8 @@
 #include "gen/game/ClientMob.h"
 #include "gen/th_abi.h"
 
+
+
 static int32_t iRam006be2b8 = 0;
 
 AIWarning::AIWarning()

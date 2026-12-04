@@ -55,8 +55,9 @@ undefined4 HomelandLogMaterial::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-void HomelandLogMaterial::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&)
+uint HomelandLogMaterial::getFaceMtl(BiomeDef const*, DirectionType p2, int, BlockVector&)
 {
+  return (uint)*(uint32_t *)((uintptr_t)this + ((uint32_t)p2 + 0x2a) * 4);
 }
 
 // ---- newObject @ 006c4400 ----

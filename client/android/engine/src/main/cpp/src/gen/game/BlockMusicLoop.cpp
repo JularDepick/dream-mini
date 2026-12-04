@@ -3,6 +3,7 @@
 #include "gen/game/BlockMusicLoop.h"
 #include "gen/game/EffectManager.h"
 #include "gen/fullrt.h"
+
 extern "C" int32_t iRam006c4a4c;
 extern "C" int32_t iRam006cfa70;
 extern "C" int32_t iRam006cfbe4;

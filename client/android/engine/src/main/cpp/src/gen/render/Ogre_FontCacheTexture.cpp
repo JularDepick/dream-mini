@@ -42,13 +42,13 @@ void Ogre::FontCacheTexture::prepareCollectOldCache(_cg_tmpl_std_vector_Ogre_Cac
 // ---- unlock_2 @ 0x01035558
 void Ogre::FontCacheTexture::unlock()
 {
-  if (*thAt<0x14, unsigned int>(this) != 0u) {
+  if (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x14) != 0u) {
     Ogre::TextureData* texture = reinterpret_cast<Ogre::TextureData*>(
-        static_cast<uintptr_t>(*thAt<0xc, unsigned int>(this)));
+        static_cast<uintptr_t>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0xc)));
     texture->unlock(0, 0);
-    *thAt<0x14, unsigned int>(this) = 0u;
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x14) = 0u;
   }
-  *thAt<0x1c, unsigned int>(this) = *thAt<0x1c, unsigned int>(this) + 1u;
+  *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x1c) = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x1c) + 1u;
 }
 
 void Ogre::FontCacheTexture::updateTexture(int, unsigned char*, int, int)

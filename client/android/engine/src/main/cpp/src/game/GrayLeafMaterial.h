@@ -27,7 +27,7 @@ public:
                        Ogre::Vector3 const &v5) override;                                 // vt[42]
   undefined4 coverNeighbor(int n1, SolidBlockMaterial *s2, int n3, DirectionType d4) override;  // vt[65]
   /* 原库把选中的面材质指针放在 r0 返回; gen 侧该槽声明为 void, 返回通道在接口层丢失. */
-  void getFaceMtl(BiomeDef const *p1, DirectionType d2, int n3, BlockVector &r4) override;    // vt[79]
+  uint getFaceMtl(BiomeDef const *p1, DirectionType d2, int n3, BlockVector &r4) override;    // vt[79]
 
   /* ---- 非虚函数 ---- */
   BlockMaterial *newObject();   // 0x006c526c

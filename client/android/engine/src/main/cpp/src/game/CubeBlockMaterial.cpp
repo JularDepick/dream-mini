@@ -57,7 +57,7 @@ undefined4 CubeBlockMaterial::getDestroyTexture(Block *p1, BlockTexDesc &r2)
 }
 
 // ---- getFaceMtl @ 006c0ae4  (_ZN17CubeBlockMaterial10getFaceMtlEPK8BiomeDef13DirectionTypeiR10BlockVector)
-void CubeBlockMaterial::getFaceMtl(BiomeDef const *p1, DirectionType d2, int n3, BlockVector &r4)
+uint CubeBlockMaterial::getFaceMtl(BiomeDef const *p1, DirectionType d2, int n3, BlockVector &r4)
 {
   (void)p1;
   /* 基类 6 向取值表 (SolidBlockMaterial +0x5c 起) 只在 +0x58 标志非零时回填给调用方. */
@@ -66,6 +66,7 @@ void CubeBlockMaterial::getFaceMtl(BiomeDef const *p1, DirectionType d2, int n3,
   }
   /* 原库同时把该方向的面材质指针放在 r0 返回, gen 侧该槽为 void, 返回值在此丢失. */
   (void)m_faceMtl(gt13DirWord(d2));
+  return (uint)0;
 }
 
 // ---- setFaceMtl @ 006c21d8  (_ZN17CubeBlockMaterial10setFaceMtlE13DirectionTypeP19RenderBlockMaterial)

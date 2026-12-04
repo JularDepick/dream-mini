@@ -17,7 +17,7 @@ public:
   virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7]
   virtual void createBlockMesh(BaseSection*, WCoord const&, SectionMesh*);  // vt[9]
-  virtual void hasSolidTopSurface(int);  // vt[26] aligned-to-base:ModelBlockMaterial
+  virtual bool hasSolidTopSurface(int);  // vt[26] aligned-to-base:ModelBlockMaterial
   virtual undefined4 hasContainer();  // vt[30]
   virtual undefined4 createContainer(World*, WCoord const&);  // vt[31]
   virtual void onBlockAdded(World*, WCoord const&);  // vt[37]

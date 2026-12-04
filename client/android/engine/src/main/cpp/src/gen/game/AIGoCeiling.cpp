@@ -2,6 +2,8 @@
 // class: AIGoCeiling
 #include "gen/game/AIGoCeiling.h"
 
+
+
 static int32_t iRam006afdf4 = 0;
 
 AIGoCeiling::AIGoCeiling()

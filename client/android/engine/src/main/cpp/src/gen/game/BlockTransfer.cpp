@@ -97,8 +97,19 @@ undefined4 BlockTransfer::coverNeighbor(int arg1, SolidBlockMaterial* arg2, int 
   return *(int *)(arg2 + 8) == ((int32_t)f0008_u32);
 }
 
-void BlockTransfer::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&)
+uint BlockTransfer::getFaceMtl(BiomeDef const*, DirectionType, int p3, BlockVector&)
 {
+  uint32_t uVar1;
+  if (p3 == 0) {
+    uVar1 = *(uint32_t *)((uintptr_t)this + 0xe8);
+  }
+  else if (p3 == 1) {
+    uVar1 = *(uint32_t *)((uintptr_t)this + 0xe4);
+  }
+  else {
+    uVar1 = *(uint32_t *)((uintptr_t)this + 0xe0);
+  }
+  return (uint)uVar1;
 }
 
 int BlockTransfer::GetNeighborTransferPower(World*, WCoord const&, WCoord const&)

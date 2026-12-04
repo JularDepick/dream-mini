@@ -227,8 +227,37 @@ void Ogre::Matrix4::makeRFTMatrix(Ogre::Quaternion const& quat, float scale, Ogr
   m[15] = 1.0f;
 }
 
-void Ogre::Matrix4::makeReflectMatrix(Ogre::Vector4 const&)
+// ---- makeReflectMatrix @ 0x00e58d00 ----
+// 平面四分量先按 xyz 长度归一, 再以 n 与 -2.0f (字面池 0xc0000000) 展成反射矩阵:
+// 3x3 取 -2*ni*nj (对角 +1), 平移列取 -2*ni*d, 末元素 1.0f, 第 4 行/列补 0.
+// Vector4 在重建侧只有前向声明, 四分量按 float 顺序读.
+void Ogre::Matrix4::makeReflectMatrix(Ogre::Vector4 const& plane)
 {
+  const float* p = reinterpret_cast<const float*>(&plane);
+  const float len = std::sqrt(p[0] * p[0] + p[1] * p[1] + p[2] * p[2]);
+  const float nx = p[0] / len;
+  const float ny = p[1] / len;
+  const float nz = p[2] / len;
+  const float d = p[3] / len;
+  const float rx = nx * -2.0f;
+  const float ry = ny * -2.0f;
+  const float rz = nz * -2.0f;
+  this->f0000_f32 = rx * nx + 1.0f;
+  this->f0004_f32 = ry * nx;
+  this->f0008_f32 = rz * nx;
+  this->f000c_f32 = 0.0f;
+  this->f0010_f32 = rx * ny;
+  this->f0014_f32 = ry * ny + 1.0f;
+  this->f0018_f32 = rz * ny;
+  this->f001c_f32 = 0.0f;
+  this->f0020_f32 = rx * nz;
+  this->f0024_f32 = ry * nz;
+  this->f0028_f32 = rz * nz + 1.0f;
+  this->f002c_f32 = 0.0f;
+  this->f0030_f32 = rx * d;
+  this->f0034_f32 = ry * d;
+  this->f0038_f32 = rz * d;
+  this->f003c_f32 = 1.0f;
 }
 
 // ---- makeRotateMatrix @ 0x00e58158

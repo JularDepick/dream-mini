@@ -16,7 +16,7 @@ public:
   ~ReliabilityLayer();
   // ---- non-virtual member functions ----
   byte AckTimeout(unsigned long long);  // 0x010253e8
-  void AddFirstToDatagramHistory(RakNet::uint24_t, RakNet::uint24_t, unsigned long long);  // 0x01027d80
+  _cg_ns_RakNet_ReliabilityLayer_MessageNumberNode *AddFirstToDatagramHistory(RakNet::uint24_t, RakNet::uint24_t, unsigned long long);  // 0x01027d80
   void AddFirstToDatagramHistory(RakNet::uint24_t, unsigned long long);  // 0x01027c04
   void AddSubsequentToDatagramHistory(_cg_ns_RakNet_ReliabilityLayer_MessageNumberNode*, RakNet::uint24_t);  // 0x01027e1c
   void AddToListTail(RakNet::InternalPacket*, bool);  // 0x01025570
@@ -24,7 +24,7 @@ public:
   void AllocInternalPacketData(RakNet::InternalPacket*, RakNet::InternalPacketRefCountedData**, unsigned char*, unsigned char*);  // 0x01027f50
   void AllocInternalPacketData(RakNet::InternalPacket*, unsigned char*);  // 0x01025978
   void AllocInternalPacketData(RakNet::InternalPacket*, unsigned int, bool, char const*, unsigned int);  // 0x01025980
-  void AllocateFromInternalPacketPool();  // 0x010271b8
+  RakNet::InternalPacket *AllocateFromInternalPacketPool();  // 0x010271b8
   void ApplyNetworkSimulator(double, unsigned int, unsigned int);  // 0x01024fb8
   bool AreAcksWaiting();  // 0x01024fa8
   int BuildPacketFromSplitPacketList(RakNet::SplitPacketChannel*, unsigned long long);  // 0x0102727c

@@ -112,11 +112,19 @@ void RakNet::SocketLayer::GetMyIP(RakNet::SystemAddress* p1)
 }
 
 // ---- GetFirstBindableIP @ 01032004
-// 原库取 GetMyIP 填充的 10 个地址, 与两个 .bss 单例比对后回写文本形式;
-// GetMyIP 与单例都未还原, 保留骨架控制流与占位.
+// 原库取 GetMyIP 填充的 10 个地址, 与 .bss 单例比对后回写文本形式. 机器码口径:
+//   0103200c sub sp,#0xcc / 01032012-01032018 表基 sp..sp+0xc8 / 0103201c adds r4,#0x14
+//     -> 元素步长 0x14 (SystemAddress 20 字节), 旧代码按 40 字节步进是错位.
+//   0103203e ldr r1,<.bss 单例 A> / 01032044 bl 0x10164ac SystemAddress::operator==
+//   0103204e bl 0x101652c GetIPVersion / 01032052 cmp r0,#4 / 0103206a subs r4,#0xa (ipVersion==10)
+//   01032088 ldr r1,<.bss 单例 B> / 0103208e bl 0x10164ac; 命中后 r4=0 经 010320a6 返回 0
+//   0103209a ToString(0, ipList, '|') 的实参 r1=0 / r2=r8(ipList) / r3=0x7c; 010320a4 movs r4,#1
+//   0103207c 表用尽后拿 sp+0xc8 再做一次比对, 结果丢弃
+// GetMyIP 仍是占位 (GetMyIP_Win32 无符号), 地址表内容不可知; 控制流与返回形态按机器码还原.
 undefined4 RakNet::SocketLayer::GetFirstBindableIP(char* p1, int n2)
 {
-  unsigned char storage[10 * 40];
+  // 第 11 个槽对应原库栈帧里的 sp+0xc8 (表尾哨兵), 只承接最后那次丢弃结果的比对.
+  unsigned char storage[11 * 20];
   ::memset(storage, 0, sizeof(storage));
   GetMyIP((RakNet::SystemAddress *)storage);
   if (n2 == 0) {
@@ -124,14 +132,19 @@ undefined4 RakNet::SocketLayer::GetFirstBindableIP(char* p1, int n2)
   return 1;
   }
   for (int32_t i = 0; i < 10; i++) {
-  RakNet::SystemAddress *addr = (RakNet::SystemAddress *)(storage + i * 40);
+  RakNet::SystemAddress *addr = (RakNet::SystemAddress *)(storage + i * 20);
   if (addr->EqualsExcludingPort(*(RakNet::SystemAddress *)__unassigned_addr()) ||
       (addr->GetIPVersion() == 4 && n2 == 2) ||
       (n2 == 10 && addr->GetIPVersion() == 6)) {
+  if (addr->EqualsExcludingPort(*(RakNet::SystemAddress *)__unassigned_addr())) {
+  return 0;
+  }
   addr->ToString_Old(false, p1, '|');
   return 1;
   }
   }
+  ((RakNet::SystemAddress *)(storage + 10 * 20))
+      ->EqualsExcludingPort(*(RakNet::SystemAddress *)__unassigned_addr());
   return 0;
 }
 

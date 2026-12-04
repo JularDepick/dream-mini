@@ -237,7 +237,7 @@ void PermitsManager::onCSReset(game::hc::PB_CSPlayerPermitHC&)
 // ---- onCSReset @ 00a6e920
 void PermitsManager::onCSReset(int arg1)
 {
-  (*(unsigned int *)((char *)(const void *)this + 0x6c)) = arg1;
+  f006c_u32 = static_cast<unsigned int>(arg1);
   return;
 }
 
@@ -298,8 +298,16 @@ void PermitsManager::sendPermitMsg(int)
 {
 }
 
-void PermitsManager::setAllMuteMode(bool)
+void PermitsManager::setAllMuteMode(bool arg1)
 {
+  /* +0x04 是权限位图, bit4 = 全员禁言; 改完统一发一次许可消息(类型 0). */
+  if (arg1 == 0) {
+    f0004_u32 &= ~0x10u;
+  } else {
+    f0004_u32 |= 0x10u;
+  }
+  sendPermitMsg(0);
+  return;
 }
 
 // ---- setBanAttackMode @ 00a6e768 ----

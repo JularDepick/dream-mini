@@ -11,6 +11,14 @@
 #include "gen/render/Ogre_Text3D.h"
 #include "gen/render/Ogre_Entity.h"
 
+static intptr_t iRam00cd3f30 = 0;
+static intptr_t iRam00cd404c = 0;
+static intptr_t iRam00cd4050 = 0;
+static intptr_t iRam00cd407c = 0;
+static intptr_t iRam00cd4080 = 0;
+static intptr_t iRam00cd40e4 = 0;
+static intptr_t iRam00cd40e8 = 0;
+
 typedef uintptr_t (*ui01_Fn)(...);
 #include "gen/render/Ogre_ColourValue.h"
 #include "gen/th_abi.h"

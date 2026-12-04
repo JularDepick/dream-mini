@@ -32,8 +32,9 @@ void BlockBomb::createCollideData(CollisionDetect* a1, World* a2, WCoord const& 
 }
 
 
-void BlockBomb::getCollisionBoundingBox(CollideAABB&, World*, WCoord const&)
+bool BlockBomb::getCollisionBoundingBox(CollideAABB&, World*, WCoord const&)
 {
+  return (bool)0;
 }
 
 void BlockBomb::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)

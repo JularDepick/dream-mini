@@ -4,6 +4,11 @@
 #include "gen/net/netrt.h"
 #include <ctime>
 
+static intptr_t iRam0084bca8 = 0;
+static intptr_t iRam0084bcac = 0;
+static intptr_t iRam0084bd08 = 0;
+static intptr_t uRam0084bd0c = 0;
+
 // ---- HttpFileTask @ 0084b7d8
 HttpFileTask::HttpFileTask()
 {

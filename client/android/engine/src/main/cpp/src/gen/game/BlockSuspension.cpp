@@ -59,8 +59,9 @@ undefined4 BlockSuspension::getRenderType()
 }
 
 
-void BlockSuspension::hasSolidTopSurface(int)
+bool BlockSuspension::hasSolidTopSurface(int)
 {
+  return (bool)1;
 }
 
 // ---- hasContainer @ 006eb874

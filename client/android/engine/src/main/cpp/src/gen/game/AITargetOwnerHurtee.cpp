@@ -7,8 +7,10 @@
 #include "gen/game/AITarget.h"
 #include "game/ClientActor.h"
 
-static int32_t iRam006bcc94 = 0;
 
+
+
+static int32_t iRam006bcc94 = 0;
 static int32_t iRam006bcbd8 = 0;
 
 AITargetOwnerHurtee::AITargetOwnerHurtee()

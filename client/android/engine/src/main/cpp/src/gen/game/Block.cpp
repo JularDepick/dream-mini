@@ -20,20 +20,33 @@ void Block::clear()
   return;
 }
 
-void Block::clickCollide()
+uint Block::clickCollide()
 {
+  uint32_t const id = *(uint16_t *)((uintptr_t)this) & 0xfff;
+  DefManager *dm = reinterpret_cast<DefManager *>((uintptr_t)**(uint32_t **)(iRam011eed98 + 0x9c7960));
+
+  return (uint)*(uint32_t *)((uintptr_t)dm->getBlockDef((int)id, true) + 0xc);
 }
 
-void Block::getHeight()
+float Block::getHeight()
 {
+  uint32_t const id = *(uint16_t *)((uintptr_t)this) & 0xfff;
+  DefManager *dm = reinterpret_cast<DefManager *>((uintptr_t)**(uint32_t **)(iRam011eed98 + 0x9c7960));
+
+  return (float)*(int32_t *)((uintptr_t)dm->getBlockDef((int)id, true) + 0x50);
 }
 
-void Block::gravityEffect()
+uint Block::gravityEffect()
 {
+  uint32_t const id = *(uint16_t *)((uintptr_t)this) & 0xfff;
+  DefManager *dm = reinterpret_cast<DefManager *>((uintptr_t)**(uint32_t **)(iRam011eed98 + 0x9c7960));
+
+  return (uint)*(uint32_t *)((uintptr_t)dm->getBlockDef((int)id, true) + 0x20);
 }
 
 void Block::hasSolidTopSurface()
 {
+  return;
 }
 
 // ---- lightAtten @ 0x009c79c0

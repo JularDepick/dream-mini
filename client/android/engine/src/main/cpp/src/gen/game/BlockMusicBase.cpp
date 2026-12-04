@@ -4,6 +4,7 @@
 #include "gen/game/EffectManager.h"
 #include "gen/fullrt.h"
 #include "game/World.h"
+
 extern "C" int32_t iRam006cfc3c;
 extern "C" int32_t iRam006d0990;
 extern "C" int32_t iRam006d0994;

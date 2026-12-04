@@ -1,6 +1,8 @@
 // class: ScSimulationControllerCallback
 #include "gen/physics/ScSimulationControllerCallback.h"
 
+#include "gen/physics/physx_ptr_slot.h"
+
 ScSimulationControllerCallback::ScSimulationControllerCallback()
 {
 }
@@ -15,9 +17,13 @@ void ScSimulationControllerCallback::updateScBodyAndShapeSim(physx::PxBaseTask*)
 {
 }
 
+// ---- getNbCcdBodies @ 0x0129c724
+// 原库: 取 +0x04 槽持有的仿真控制器指针, 再读其 +0x488 处的 CCD 刚体计数.
 undefined4 ScSimulationControllerCallback::getNbCcdBodies()
 {
-  return (undefined4)0;
+  const unsigned char* const controller =
+      static_cast<const unsigned char*>(physx_rt::ptrSlotGet(f0004_u32));
+  return *reinterpret_cast<unsigned int const*>(controller + 0x488);
 }
 
 static_assert(sizeof(ScSimulationControllerCallback_layout32) == 8, "sizeof mismatch for ScSimulationControllerCallback");

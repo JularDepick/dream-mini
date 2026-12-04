@@ -2,6 +2,8 @@
 // class: AIRandomFly
 #include "gen/game/AIRandomFly.h"
 
+
+
 static int32_t iRam006b8fe4 = 0;
 
 AIRandomFly::AIRandomFly()

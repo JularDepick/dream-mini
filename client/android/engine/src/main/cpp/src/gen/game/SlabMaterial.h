@@ -19,7 +19,7 @@ public:
   virtual int getGeomName();  // vt[7]
   virtual undefined4 isOpaqueCube();  // vt[23]
   virtual undefined4 getRenderType();  // vt[24]
-  virtual void hasSolidTopSurface(int);  // vt[26] aligned-to-base:CubeBlockMaterial
+  virtual bool hasSolidTopSurface(int);  // vt[26] aligned-to-base:CubeBlockMaterial
   virtual undefined4 getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int);  // vt[39] aligned-to-base:CubeBlockMaterial
   virtual undefined4 canAttachedToMecha(int, DirectionType, int, int);  // vt[57] aligned-to-base:CubeBlockMaterial
   virtual void dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float);  // vt[60]

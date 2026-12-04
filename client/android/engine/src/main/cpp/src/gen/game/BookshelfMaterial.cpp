@@ -29,8 +29,9 @@ undefined4 BookshelfMaterial::getPlaceBlockData(World*, WCoord const&, Direction
   return (undefined4)0;
 }
 
-void BookshelfMaterial::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&)
+uint BookshelfMaterial::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&)
 {
+  return (uint)0;
 }
 
 // ---- newObject @ 006c4350 ----

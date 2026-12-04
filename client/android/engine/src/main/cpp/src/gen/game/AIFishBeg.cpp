@@ -2,6 +2,8 @@
 // class: AIFishBeg
 #include "gen/game/AIFishBeg.h"
 
+
+
 static int32_t iRam006ad7b0 = 0;
 
 AIFishBeg::AIFishBeg()

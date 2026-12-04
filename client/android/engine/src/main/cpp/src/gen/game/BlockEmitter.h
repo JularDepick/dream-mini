@@ -16,7 +16,7 @@ public:
   virtual ~BlockEmitter();  // vt[0..1]
   virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7]
-  virtual void hasSolidTopSurface(int);  // vt[26] aligned-to-base:ModelBlockMaterial
+  virtual bool hasSolidTopSurface(int);  // vt[26] aligned-to-base:ModelBlockMaterial
   virtual bool isBuddyBlockID(int);  // vt[27]
   virtual undefined4 hasContainer();  // vt[30]
   virtual undefined4 createContainer(World*, WCoord const&);  // vt[31]

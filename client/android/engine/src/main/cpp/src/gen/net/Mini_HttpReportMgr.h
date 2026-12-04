@@ -29,14 +29,14 @@ public:
   void clearAllData();  // 0x00f9123c
   void customReport(char const*, char const*);  // 0x00f93250
   void data2Task(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00f95314
-  void decrypt(char const*, unsigned int, unsigned int*);  // 0x00f92050
+  undefined4 decrypt(char const*, unsigned int, unsigned int*);  // 0x00f92050
   int encrypt(char const*, unsigned int*);  // 0x00f91b68
   void finishTask(Mini::ReportTask*, bool);  // 0x00f93c18
   undefined4 getNetWorkState();  // 0x00f91198
   int getTask();  // 0x00f9a6a8
   int getTaskFromCache();  // 0x00f94c38
-  void getTaskFromMmkv();  // 0x00f95ab4
-  int getXXTeaKey();  // 0x00f915dc
+  int getTaskFromMmkv();  // 0x00f95ab4
+  unsigned int *getXXTeaKey();  // 0x00f915dc
   void init();  // 0x00f90b6c
   void initLog();  // 0x00f91458
   void mmkvTest1(bool);  // 0x00f91454

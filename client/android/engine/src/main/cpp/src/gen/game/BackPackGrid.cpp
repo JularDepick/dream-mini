@@ -4,6 +4,22 @@
 #include <cstring>
 #include "gen/types.h"
 #include "gen/game/DefManager.h"
+
+static int32_t iRam006f7fa4 = 0;
+static int32_t iRam006f8114 = 0;
+static int32_t iRam006f814c = 0;
+static int32_t iRam006f8394 = 0;
+static int32_t iRam006f85b8 = 0;
+static int32_t iRam006f85e4 = 0;
+static int32_t iRam006f8244 = 0;
+static int32_t iRam006f8884 = 0;
+static int32_t iRam006f8888 = 0;
+static int32_t iRam006f8ac0 = 0;
+static uint32_t uRam006f888c = 0;
+static int32_t iRam006f8b70 = 0;
+static uint32_t uRam006f7f80 = 0;
+static uint32_t uRam006f805c = 0;
+
 // 原库 0x0064240c 为 PLT memset; 解析自 temp/r34plt/PLT.tsv.
 static inline void * r52_memset(const void *d, int c, size_t n) { return ::memset((void *)d, c, n); }
 static inline void * r52_memset(uintptr_t d, int c, size_t n) { return ::memset((void *)d, c, n); }
@@ -73,20 +89,6 @@ static inline uint64_t ui01_llsl(uint64_t a, uint32_t b) { return a << (b & 63);
 static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (a > b ? 1 : 0); }
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
-static int32_t iRam006f7fa4 = 0;
-static int32_t iRam006f8114 = 0;
-static int32_t iRam006f814c = 0;
-static int32_t iRam006f8394 = 0;
-static int32_t iRam006f85b8 = 0;
-static int32_t iRam006f85e4 = 0;
-static int32_t iRam006f8244 = 0;
-static int32_t iRam006f8884 = 0;
-static int32_t iRam006f8888 = 0;
-static int32_t iRam006f8ac0 = 0;
-static uint32_t uRam006f888c = 0;
-static int32_t iRam006f8b70 = 0;
-static uint32_t uRam006f7f80 = 0;
-static uint32_t uRam006f805c = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_setItem_2(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00a37a18(...) { return 0; }

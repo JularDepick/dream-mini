@@ -3,6 +3,8 @@
 #include "gen/game/AISit.h"
 #include "gen/th_abi.h"
 
+
+
 static int32_t iRam006ba06c = 0;
 
 AISit::AISit()

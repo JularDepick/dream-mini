@@ -24,7 +24,7 @@ public:
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]
   virtual void createPickData(CollisionDetect*, World*, WCoord const&);  // vt[15]
   virtual undefined4 isOpaqueCube();  // vt[23]
-  virtual void hasSolidTopSurface(int);  // vt[26] aligned-to-base:BlockMaterial
+  virtual bool hasSolidTopSurface(int);  // vt[26] aligned-to-base:BlockMaterial
   virtual undefined4 canAttachedToMecha(int, DirectionType, int, int);  // vt[57]
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:BlockMaterial
   virtual undefined4 getDrawType();  // vt[67]

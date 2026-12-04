@@ -94,8 +94,9 @@ uint BlockRopeTail::canPutOntoPos(WorldProxy*, WCoord const&)
   return (uint)0;
 }
 
-void BlockRopeTail::canPutOntoFace(WorldProxy*, WCoord const&, int)
+bool BlockRopeTail::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
+  return (bool)0;
 }
 
 undefined4 BlockRopeTail::convertDataByRotate(int, int)

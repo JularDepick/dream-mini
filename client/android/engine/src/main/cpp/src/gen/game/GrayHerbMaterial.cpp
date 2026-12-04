@@ -7,6 +7,7 @@
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
 #include "gen/physics/CollisionDetect.h"
+#include "gen/game/RenderBlockMaterial.h"
 
 // ---- GrayHerbMaterial @ 00db90a0 ----
 GrayHerbMaterial::GrayHerbMaterial()
@@ -42,9 +43,27 @@ void GrayHerbMaterial::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*
 {
 }
 
-undefined4 GrayHerbMaterial::getDestroyTexture(Block*, BlockTexDesc&)
+undefined4 GrayHerbMaterial::getDestroyTexture(Block* a1, BlockTexDesc& a2)
 {
-  return (undefined4)0;
+  uint8_t *const desc = reinterpret_cast<uint8_t *>(&a2);
+  uint32_t const blockWord = (uint32_t)(*(uint16_t *)(uintptr_t)a1);
+  RenderBlockMaterial *rm = reinterpret_cast<RenderBlockMaterial *>((uintptr_t)f00b0_u32);
+  int32_t iVar1;
+
+  *reinterpret_cast<uint32_t *>(desc) = 1;
+  desc[4] = 1;
+  if ((blockWord >> 12) == 0 || rm == 0) {
+    rm = reinterpret_cast<RenderBlockMaterial *>((uintptr_t)f00ac_u32);
+    iVar1 = (int32_t)rm->f0024_u32;
+  }
+  else {
+    iVar1 = (int32_t)rm->f0024_u32;
+  }
+  if (iVar1 == 0) {
+    rm->gainResource(2);
+    iVar1 = (int32_t)rm->f0024_u32;
+  }
+  return (undefined4)iVar1;
 }
 
 // ---- createCollideData @ 0x00db887c

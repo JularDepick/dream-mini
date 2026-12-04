@@ -139,8 +139,14 @@ void local::QuickHull::releaseHull()
 {
 }
 
-void local::QuickHull::removeEyePointFromFace(local::QuickHullFace&, local::QuickHullVertex const*)
+// ---- removeEyePointFromFace @ 0x011a13b4 ----
+// 反汇编 (ARM): ldr r3,[r1,#8] / ldr r3,[r3,#0x14] / str r3,[r1,#8] / bx lr.
+// 把 face+0x08 的链表指针换成该结点 +0x14 处的下一个结点, 即单向前移一格.
+void local::QuickHull::removeEyePointFromFace(local::QuickHullFace& face, local::QuickHullVertex const*)
 {
+  char* slot = reinterpret_cast<char*>(&face) + 0x08;
+  void* node = *reinterpret_cast<void**>(slot);
+  *reinterpret_cast<void**>(slot) = *reinterpret_cast<void**>(reinterpret_cast<char*>(node) + 0x14);
 }
 
 void local::QuickHull::resolveUnclaimedPoints(_cg_tmpl_physx_shdfnd_Array_local_QuickHullFace_physx_shdfnd_ReflectionAllocator_local_QuickHullFace_const)

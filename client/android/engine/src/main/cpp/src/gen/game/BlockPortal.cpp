@@ -97,8 +97,9 @@ void BlockPortal::onNotify(World*, WCoord const&, int)
 {
 }
 
-void BlockPortal::canPutOntoFace(WorldProxy*, WCoord const&, int)
+bool BlockPortal::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
+  return (bool)0;
 }
 
 

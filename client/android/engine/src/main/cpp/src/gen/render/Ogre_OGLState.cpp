@@ -8,6 +8,8 @@ extern "C" void glEnable(unsigned int);
 extern "C" void glDisable(unsigned int);
 extern "C" void glDepthMask(unsigned char);
 extern "C" void glColorMask(unsigned char, unsigned char, unsigned char, unsigned char);
+extern "C" void glFrontFace(unsigned int);
+extern "C" void glBlendFunc(unsigned int, unsigned int);
 
 // GLES2 枚举: GL_DEPTH_TEST 0x0b71, GL_BLEND 0x0be2 (原库字面池同值).
 namespace {
@@ -49,8 +51,25 @@ undefined1 Ogre::OGLState::GetSRGBWrite()
   return *(uint8_t *)((uintptr_t)this + 0x68);
 }
 
+// ---- Reset @ 00f8669c
+// 反编译: 先复位内嵌在 +0x10 的 OGLStateCache, 再关裁剪/模板、置正面为 CCW,
+// 然后按本对象缓存字段重放 z 写/测试/比较函数/剔除/颜色掩码/混合开关, 最后按两个混合因子设 blend func.
 void Ogre::OGLState::Reset()
 {
+  Ogre::OGLStateCache* cache = reinterpret_cast<Ogre::OGLStateCache*>(reinterpret_cast<char*>(this) + 0x10);
+  cache->Reset();
+  glDisable(0xbd0u);
+  glFrontFace(0x900u);
+  glDisable(0xb90u);
+  this->setZWrite(this->f0018_u8 != 0);
+  this->setZTest(this->f0010_u8 != 0);
+  this->setZTestFunc(static_cast<Ogre::CompareFunction>(this->f0014_u32));
+  this->setCullMode(static_cast<Ogre::CullMode>(this->f0038_u32));
+  this->setColorMask(static_cast<unsigned char>(this->f0054_u32 & 0xffu));
+  this->setBlendEnable(this->f0019_u8 != 0);
+  unsigned int const src = static_cast<unsigned int>(this->getBlendFactor(static_cast<Ogre::BlendModeFactor>(this->f001c_u32)));
+  unsigned int const dst = static_cast<unsigned int>(this->getBlendFactor(static_cast<Ogre::BlendModeFactor>(this->f0020_u32)));
+  glBlendFunc(src, dst);
 }
 
 void Ogre::OGLState::SetBlendState(Ogre::BlendMode const&)

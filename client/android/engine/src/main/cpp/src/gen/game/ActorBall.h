@@ -41,7 +41,7 @@ public:
   int create(World*, int, int, int, float, float, float);  // 0x00ccb710
   void dribblingRotate(Ogre::Vector3, float);  // 0x00ccb944
   void init();  // 0x00ccabc8
-  void isPhysics();  // 0x00ccb9b8
+  bool isPhysics();  // 0x00ccb9b8
   void kickedByPlayer(int, float, ClientPlayer*);  // 0x00ccb3d8
   void playSoundByPhysCollision();  // 0x00ccb89c
   undefined4 tryCatchBall(ClientPlayer*);  // 0x00ccad88

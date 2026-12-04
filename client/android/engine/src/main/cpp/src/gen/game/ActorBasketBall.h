@@ -47,7 +47,7 @@ public:
   void doPassFollow();  // 0x00cce59c
   undefined4 doPlayerPick(PlayerControl*, int&, float&, float&, WCoord&);  // 0x00ccec98, 返回槽在 r0
   void init();  // 0x00ccda30
-  void isPhysics();  // 0x00ccff80
+  bool isPhysics();  // 0x00ccff80
   void playDribbleMotion();  // 0x00ccd9d4
   void playSoundByPhysCollision();  // 0x00ccfcd4
   void playedByPlayer(int, int, float, ClientActor*, WCoord const&);  // 0x00ccde28

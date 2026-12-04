@@ -2,6 +2,7 @@
 // class: ChunkGenEarthCore
 #include "gen/game/ChunkGenEarthCore.h"
 #include "gen/th_abi.h"
+#include "gen/game/WCoord.h"
 
 ChunkGenEarthCore::ChunkGenEarthCore()
 {
@@ -44,9 +45,12 @@ bool ChunkGenEarthCore::canCoordBeSpawn(int, int)
   return (bool)0;
 }
 
-undefined4 ChunkGenEarthCore::getBossInfo(WCoord&)
+undefined4 ChunkGenEarthCore::getBossInfo(WCoord& a1)
 {
-  return (undefined4)0;
+  a1.x = (int32_t)f0038_u32;
+  a1.y = (int32_t)f003c_u32;
+  a1.z = (int32_t)f0040_u32;
+  return 1;
 }
 
 // ---- getActualHeight @ 00e000c0

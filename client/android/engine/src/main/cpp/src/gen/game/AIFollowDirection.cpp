@@ -2,6 +2,8 @@
 // class: AIFollowDirection
 #include "gen/game/AIFollowDirection.h"
 
+
+
 static int32_t iRam006aeb78 = 0;
 
 AIFollowDirection::AIFollowDirection()

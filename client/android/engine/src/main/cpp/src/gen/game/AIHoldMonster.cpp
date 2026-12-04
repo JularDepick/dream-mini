@@ -2,9 +2,11 @@
 // class: AIHoldMonster
 #include "gen/game/AIHoldMonster.h"
 
+
+
+
 static uint32_t uRam006b03a4 = 0;
 static uint32_t uRam006b03a8 = 0;
-
 static int32_t iRam006b0350 = 0;
 
 AIHoldMonster::AIHoldMonster()

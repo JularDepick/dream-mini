@@ -4,6 +4,8 @@
 #include "gen/th_abi.h"
 #include "gen/game/StatisticBlockUsedNum.h"
 
+static intptr_t iRam00a36d60 = 0;
+
 StatisticRainforest::StatisticRainforest()
 {
 }

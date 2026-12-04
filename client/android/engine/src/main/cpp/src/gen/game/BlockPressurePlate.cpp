@@ -122,9 +122,15 @@ undefined4 BlockPressurePlate::convertDataByRotate(int arg1, int arg2)
   return arg1;
 }
 
-undefined4 BlockPressurePlate::convertDirToData(int, int)
+undefined4 BlockPressurePlate::convertDirToData(int a1, int a2)
 {
-  return (undefined4)0;
+  if (a2 == 5) {
+    a1 = a1 | 2;
+  }
+  else if (a2 == 4) {
+    a1 = a1 & 0xfffffffd;
+  }
+  return (undefined4)a1;
 }
 
 // ---- getBaseTexName @ 0x006d409c ----

@@ -4,8 +4,10 @@
 #include "gen/game/WorldManager.h"
 #include "gen/game/BaseSection.h"
 
-/* 原库 0x006ef5c4 处的全局槽: 指向世界管理器单例指针的二级槽, 转写侧持零初值副本. */
+
 static int32_t iRam006ef5c4 = 0;
+
+/* 原库 0x006ef5c4 处的全局槽: 指向世界管理器单例指针的二级槽, 转写侧持零初值副本. */
 
 // ---- BlockTotem @ 006ef900 ----
 BlockTotem::BlockTotem()

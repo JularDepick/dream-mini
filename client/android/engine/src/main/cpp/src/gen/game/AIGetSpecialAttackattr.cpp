@@ -7,6 +7,8 @@
 #include "gen/game/ClientMob.h"
 #include "gen/game/ClientActorMgr.h"
 
+
+
 static int32_t iRam006af7f8 = 0;
 
 AIGetSpecialAttackattr::AIGetSpecialAttackattr()

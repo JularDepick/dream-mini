@@ -3,12 +3,16 @@
 #include "gen/game/ActorMoonMount.h"
 #include "gen/th_abi.h"
 
+
+static intptr_t iRam00d0e6d8 = 0;
+
+static uint32_t iRam00d0e374 = 0;
+
 ActorMoonMount::ActorMoonMount()
 {
 }
 
 // 原库 GOT 槽 0xd0e374 -> 本类 vtab 基址, 宿主无法取得真实值, 以 0 占位保留字段写入.
-static uint32_t iRam00d0e374 = 0;
 
 // ---- ~ActorMoonMount @ 00d0e34c
 ActorMoonMount::~ActorMoonMount()

@@ -33,8 +33,9 @@ undefined4 CarpetMaterial::getRenderType()
 }
 
 
-void CarpetMaterial::hasSolidTopSurface(int)
+bool CarpetMaterial::hasSolidTopSurface(int)
 {
+  return (bool)0;
 }
 
 // ---- canBlocksMovement @ 00d99fd8

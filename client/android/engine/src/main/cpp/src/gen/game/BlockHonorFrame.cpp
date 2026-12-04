@@ -6,6 +6,15 @@
 #include "gen/physics/CollisionDetect.h"
 #include "gen/game/HonorFrameContainer.h"
 #include "gen/game/ModelBlockMaterial.h"
+
+static int32_t iRam006c400c = 0;
+static int32_t iRam00dc06c8 = 0;
+static int32_t iRam00dc072c = 0;
+static int32_t iRam00dc0730 = 0;
+static int32_t iRam00dc0820 = 0;
+static int32_t iRam00dc0824 = 0;
+static int32_t iRam00dc0828 = 0;
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -53,13 +62,6 @@ static inline uint64_t ui01_llsl(uint64_t a, uint32_t b) { return a << (b & 63);
 static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (a > b ? 1 : 0); }
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
-static int32_t iRam006c400c = 0;
-static int32_t iRam00dc06c8 = 0;
-static int32_t iRam00dc072c = 0;
-static int32_t iRam00dc0730 = 0;
-static int32_t iRam00dc0820 = 0;
-static int32_t iRam00dc0824 = 0;
-static int32_t iRam00dc0828 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub___dynamic_cast(...) { return 0; }
 static inline intptr_t stub_stub_ClientPlayer_getUin(...) { return 0; }

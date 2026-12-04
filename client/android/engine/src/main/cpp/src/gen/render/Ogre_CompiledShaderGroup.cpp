@@ -35,7 +35,7 @@ void Ogre::CompiledShaderGroup::onLostDevice()
   uint32_t node = this->f0014_ptr;
   unsigned int guard1 = 0;
   while (node != 0 && guard1++ < 1024) {
-    uint32_t shader = *thAt<0x8, uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(node)));
+    uint32_t shader = *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(static_cast<uintptr_t>(node)) + 0x8);
     if (shader != 0) {
       reinterpret_cast<Ogre::CompiledShader*>(static_cast<uintptr_t>(shader))->onLostDevice();
     }
@@ -44,7 +44,7 @@ void Ogre::CompiledShaderGroup::onLostDevice()
   node = this->f0030_ptr;
   unsigned int guard2 = 0;
   while (node != 0 && guard2++ < 1024) {
-    uint32_t shader = *thAt<0x8, uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(node)));
+    uint32_t shader = *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(static_cast<uintptr_t>(node)) + 0x8);
     if (shader != 0) {
       reinterpret_cast<Ogre::CompiledShader*>(static_cast<uintptr_t>(shader))->onLostDevice();
     }

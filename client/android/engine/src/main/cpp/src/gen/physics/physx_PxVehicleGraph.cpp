@@ -20,8 +20,16 @@ physx::PxVehicleGraph::~PxVehicleGraph()
   return;
 }
 
+// ---- clearRecordedChannelData @ 0x013f477c ----
+// 原库: +0x3dd0 置 0, 再从 +0xdb0 起按 0x400 步长 memset 到 +0x3db0 为止 (共 12 段).
 void physx::PxVehicleGraph::clearRecordedChannelData()
 {
+  *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x3dd0) = 0;
+  char* const end = reinterpret_cast<char*>(this) + 0x3db0;
+  for (char* p = reinterpret_cast<char*>(this) + 0xdb0; p != end; p += 0x400)
+  {
+    memset(p, 0, 0x400);
+  }
 }
 
 void physx::PxVehicleGraph::computeGraphChannel(unsigned int, float*, physx::PxVec3*, char*)

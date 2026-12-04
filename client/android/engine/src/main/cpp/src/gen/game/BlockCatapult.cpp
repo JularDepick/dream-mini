@@ -53,8 +53,9 @@ void BlockCatapult::onNotify(World*, WCoord const&, int)
 {
 }
 
-void BlockCatapult::canPutOntoFace(WorldProxy*, WCoord const&, int)
+bool BlockCatapult::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
+  return (bool)0;
 }
 
 undefined4 BlockCatapult::convertDataByRotate(int, int)

@@ -23,7 +23,7 @@ public:
   virtual void blockTick(World*, WCoord const&);  // vt[33]
   virtual void onBlockPlacedBy(World*, WCoord const&, ClientPlayer*);  // vt[40]
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
-  virtual void getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&);  // vt[79] aligned-to-base:SolidBlockMaterial
+  virtual uint getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&);  // vt[79] aligned-to-base:SolidBlockMaterial
   virtual undefined4 getBlockHeight(int);  // vt[80]
   virtual undefined1 isCropsNearby(World*, WCoord const&);  // vt[82]
   // ---- non-virtual member functions ----

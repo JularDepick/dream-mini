@@ -5,8 +5,11 @@
 #include "gen/lua/BTLuaDataGroup.h"
 #include "gen/render/Ogre_ScriptVM.h"
 
+
+
 static int32_t iRam00fbac6c = 0;
 static int32_t iRam00fbac70 = 0;
+  static int32_t iRam00fbaca4 = 0;
 
 BTBlackboard::BTBlackboard()
 {
@@ -36,7 +39,6 @@ undefined4 BTBlackboard::DestroyData(char const*)
 // ---- GetDataLua @ 0x00fbac88 ----
 void BTBlackboard::GetDataLua(char const* name, BTLuaData*& out)
 {
-  static int32_t iRam00fbaca4 = 0;
   if (out == 0) {
     out = (BTLuaData *)((uintptr_t)(iRam00fbaca4 + 0xfbac9e));
   }

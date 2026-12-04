@@ -5,6 +5,9 @@
 #include "gen/net/netrt_globals.h"
 #include "gen/net/HttpFileUpDownMgr.h"
 
+static intptr_t iRam00862ad8 = 0;
+static intptr_t iRam00862bc8 = 0;
+
 // ---- RoomSyncResMgr @ 00860404
 RoomSyncResMgr::RoomSyncResMgr()
 {

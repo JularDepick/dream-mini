@@ -212,9 +212,12 @@ undefined1 Ogre::PhysXScene::GetNeedUpdateState()
   return this->f0004_u8;
 }
 
+// ---- GetVehicleManager @ 00b1ca78
+// 反编译: 直接返回 this+0x78 处的 VehicleManager 子对象地址. 本类有 vtable,
+// 逻辑偏移经 thAt 补偿后再窄化成题头声明的 int 返回.
 int Ogre::PhysXScene::GetVehicleManager()
 {
-  return (int)0;
+  return static_cast<int>(reinterpret_cast<intptr_t>(thAt<0x78, void>(this)));
 }
 
 // ---- IsCCDEnabled @ 0x00b1c0ec

@@ -43,7 +43,7 @@ public:
   virtual void CloseConnection(RakNet::AddressOrGUID, bool, unsigned char, PacketPriority) = 0;  // vt[27] descendant own=__cxa_pure_virtual
   virtual undefined4 GetConnectionState(RakNet::AddressOrGUID) = 0;  // vt[28] descendant own=__cxa_pure_virtual
   virtual void CancelConnectionAttempt(RakNet::SystemAddress) = 0;  // vt[29] descendant own=__cxa_pure_virtual
-  virtual void GetIndexFromSystemAddress(RakNet::SystemAddress) const = 0;  // vt[30] descendant own=__cxa_pure_virtual
+  virtual int GetIndexFromSystemAddress(RakNet::SystemAddress) const = 0;  // vt[30] descendant own=__cxa_pure_virtual
   virtual void GetSystemAddressFromIndex(unsigned int) = 0;  // vt[31] descendant own=__cxa_pure_virtual
   virtual undefined4 GetGUIDFromIndex(unsigned int) = 0;  // vt[32] descendant own=__cxa_pure_virtual
   virtual void GetSystemList(_cg_tmpl_DataStructures_List_RakNet_SystemAddress, _cg_tmpl_DataStructures_List_RakNet_RakNetGUID) = 0;  // vt[33] descendant own=__cxa_pure_virtual
@@ -72,8 +72,8 @@ public:
   virtual void GetSystemAddressFromGuid(RakNet::RakNetGUID) const = 0;  // vt[55] descendant own=__cxa_pure_virtual
   virtual undefined4 GetClientPublicKeyFromSystemAddress(RakNet::SystemAddress, char*) const = 0;  // vt[56] descendant own=__cxa_pure_virtual
   virtual void SetTimeoutTime(unsigned int, RakNet::SystemAddress) = 0;  // vt[57] descendant own=__cxa_pure_virtual
-  virtual void GetTimeoutTime(RakNet::SystemAddress) = 0;  // vt[58] descendant own=__cxa_pure_virtual
-  virtual void GetMTUSize(RakNet::SystemAddress) const = 0;  // vt[59] descendant own=__cxa_pure_virtual
+  virtual uint GetTimeoutTime(RakNet::SystemAddress) = 0;  // vt[58] descendant own=__cxa_pure_virtual
+  virtual uint GetMTUSize(RakNet::SystemAddress) const = 0;  // vt[59] descendant own=__cxa_pure_virtual
   virtual int GetNumberOfAddresses() = 0;  // vt[60] descendant own=__cxa_pure_virtual
   virtual int GetLocalIP(unsigned int) = 0;  // vt[61] descendant own=__cxa_pure_virtual
   virtual undefined4 IsLocalIP(char const*) = 0;  // vt[62] descendant own=__cxa_pure_virtual

@@ -14,6 +14,7 @@
 #include "src/game/ClientManager.h"
 #include "src/game/ClientPlayer.h"
 #include "gen/fullrt.h"
+
 extern "C" int32_t iRam0097c3b0;
 extern "C" int32_t iRam0097c3b4;
 extern "C" int32_t iRam0097c3b8;
@@ -116,34 +117,45 @@ static int stub_PlayerInputHelper_func_0x0097e3b2(...) { return 0; }
 static int stub_PlayerInputHelper_func_0x0185ead8(...) { return 0; }
 
 // ---- PlayerInputHelper @ 0097c294
+// 反载体只有带参构造一个符号 (C1/C2 同在 0x0097c294, 0x0097c294..0x0097c2b0 共 36 字节);
+// 无参版本按同一段落给值, 指针槽取 0.
+// 逐槽写回: 0x04/0x08/0x0c/0x10/0x14/0x18/0x1c 七个 dword 同写 uRam0097c2b4,
+// 0x20 写 0, 0x00 写构造参数, 0x24 写字节 1 (strb r2,[r0,r3], r3=0x24).
 PlayerInputHelper::PlayerInputHelper()
 {
-    uintptr_t uVar1;
+    uint32_t uVar1 = (uint32_t)uRam0097c2b4;
 
-    uVar1 = uRam0097c2b4;
-    __ma<uint8_t>(&this->f0004_u32, 3) = uRam0097c2b4;
-    __ma<uint8_t>(&this->f0000_ptr, 1) = uVar1;
-    __ma<uint8_t>(&this->f0000_ptr, 2) = uVar1;
-    __ma<uint8_t>(&this->f0000_ptr, 3) = uVar1;
-    __ma<uint8_t>(&this->f0004_u32, 1) = uVar1;
-    __ma<uint8_t>(&this->f0004_u32, 2) = uVar1;
-    __ma<uint8_t>(&this->f0008_u32, 1) = 1;
+    this->f0000_ptr = 0;
+    this->f0004_u32 = uVar1;
+    this->f0008_u32 = uVar1;
+    this->f000c_u32 = uVar1;
+    this->f0010_u32 = uVar1;
+    this->f0014_u32 = uVar1;
+    this->f0018_u32 = uVar1;
+    this->f001c_u32 = uVar1;
+    this->f0020_u32 = 0;
+    __ma<uint8_t>(&this->_pad_0024[0], 0) = 1;
     return;
 }
 
 // ---- PlayerInputHelper @ 0097c294
+// 反载体: str r3,[r0,#0x1c] 与 str r3,[r0,#0x04..0x18] 共七个 dword 写 uRam0097c2b4,
+// str r3(=0),[r0,#0x20]; str r1,[r0] (构造参数); strb r2(=1),[r0,#0x24].
+// 原实现把这七处降级成单字节写, 指针槽 0x00 也没写, 0x24 尾字节缺.
 PlayerInputHelper::PlayerInputHelper(PlayerControl* p1)
 {
-    uintptr_t uVar1;
+    uint32_t uVar1 = (uint32_t)uRam0097c2b4;
 
-    uVar1 = uRam0097c2b4;
-    __ma<uint8_t>(&this->f0004_u32, 3) = uRam0097c2b4;
-    __ma<uint8_t>(&this->f0000_ptr, 1) = uVar1;
-    __ma<uint8_t>(&this->f0000_ptr, 2) = uVar1;
-    __ma<uint8_t>(&this->f0000_ptr, 3) = uVar1;
-    __ma<uint8_t>(&this->f0004_u32, 1) = uVar1;
-    __ma<uint8_t>(&this->f0004_u32, 2) = uVar1;
-    __ma<uint8_t>(&this->f0008_u32, 1) = 1;
+    this->f0000_ptr = (uint32_t)(uintptr_t)p1;
+    this->f0004_u32 = uVar1;
+    this->f0008_u32 = uVar1;
+    this->f000c_u32 = uVar1;
+    this->f0010_u32 = uVar1;
+    this->f0014_u32 = uVar1;
+    this->f0018_u32 = uVar1;
+    this->f001c_u32 = uVar1;
+    this->f0020_u32 = 0;
+    __ma<uint8_t>(&this->_pad_0024[0], 0) = 1;
     return;
 }
 

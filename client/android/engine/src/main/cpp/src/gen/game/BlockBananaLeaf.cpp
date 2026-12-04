@@ -41,10 +41,11 @@ void BlockBananaLeaf::onNotify(World*, WCoord const&, int)
 }
 
 // ---- canPutOntoFace @ 00d92dec ----
-void BlockBananaLeaf::canPutOntoFace(WorldProxy*, WCoord const&, int)
+bool BlockBananaLeaf::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
   // 原库在面号 4/5 之外转调未定名 func_0x00d92d98(...), 该符号不在类/全局表里,
   // 且头文件声明返回 void 与原库返回 undefined4 不符, 按口径整处跳过.
+  return (bool)0;
 }
 
 // ---- getBlockGeomID @ 0x00d92e60

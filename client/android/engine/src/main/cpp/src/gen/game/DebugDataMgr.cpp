@@ -2,8 +2,10 @@
 // class: DebugDataMgr
 #include "gen/game/DebugDataMgr.h"
 
-/* 原库 0x00a348dc 处的全局槽, 转写侧持零初值副本. */
+
 static int32_t iRam00a348dc = 0;
+
+/* 原库 0x00a348dc 处的全局槽, 转写侧持零初值副本. */
 
 DebugDataMgr::DebugDataMgr()
 {

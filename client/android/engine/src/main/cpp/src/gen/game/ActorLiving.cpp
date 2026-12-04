@@ -4,6 +4,8 @@
 #include "gen/game/LivingAttrib.h"
 #include "gen/th_abi.h"
 
+static intptr_t uRam00d63510 = 0;
+
 ActorLiving::ActorLiving()
 {
 }

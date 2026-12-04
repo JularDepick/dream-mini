@@ -20,6 +20,14 @@
 
 #include <stddef.h>
 
+static intptr_t uRam009914f4 = 0;
+static intptr_t uRam0099154c = 0;
+static intptr_t uRam00991c0c = 0;
+static intptr_t uRam00991c10 = 0;
+static intptr_t uRam00991c18 = 0;
+static intptr_t uRam00991c4c = 0;
+static intptr_t uRam00991ec8 = 0;
+
 // WCoord/CollideAABB 在 types.h 中是逐字节不透明体; 原库反编译按 3/6 个连续 int32 访问。
 namespace {
 

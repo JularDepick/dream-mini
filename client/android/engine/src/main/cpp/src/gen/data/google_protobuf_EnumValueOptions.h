@@ -22,7 +22,7 @@ public:
   virtual ~EnumValueOptions();  // vt[0..1]
   virtual undefined4 New() const;  // vt[3]
   virtual void Clear();  // vt[4]
-  virtual void IsInitialized() const;  // vt[5]
+  virtual bool IsInitialized() const;  // vt[5]
   virtual bool MergePartialFromCodedStream(google::protobuf::io::CodedInputStream*);  // vt[8] aligned-to-base:google::protobuf::Message
   virtual int ByteSize() const;  // vt[9] aligned-to-base:google::protobuf::Message
   virtual void SerializeWithCachedSizes(google::protobuf::io::CodedOutputStream*) const;  // vt[10]

@@ -32,8 +32,9 @@ void BlockFunnel::createBlockMesh(BaseSection*, WCoord const&, SectionMesh*)
 }
 
 
-void BlockFunnel::hasSolidTopSurface(int)
+bool BlockFunnel::hasSolidTopSurface(int)
 {
+  return (bool)1;
 }
 
 // ---- hasContainer @ 00daf9d0

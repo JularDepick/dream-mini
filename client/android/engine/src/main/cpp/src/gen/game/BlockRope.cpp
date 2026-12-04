@@ -94,8 +94,9 @@ uint BlockRope::canPutOntoPos(WorldProxy*, WCoord const&)
   return (uint)0;
 }
 
-void BlockRope::canPutOntoFace(WorldProxy*, WCoord const&, int)
+bool BlockRope::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
+  return (bool)0;
 }
 
 undefined4 BlockRope::convertDataByRotate(int, int)

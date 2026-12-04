@@ -17,7 +17,7 @@ public:
   virtual void init(int);  // vt[2]
   virtual int getClassName() const;  // vt[5]
   virtual undefined4 getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int);  // vt[39] aligned-to-base:CubeBlockMaterial
-  virtual void getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&);  // vt[79] aligned-to-base:CubeBlockMaterial
+  virtual uint getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&);  // vt[79] aligned-to-base:CubeBlockMaterial
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c4350
   // ---- fields (offset / type / confidence), from struct-extract ----

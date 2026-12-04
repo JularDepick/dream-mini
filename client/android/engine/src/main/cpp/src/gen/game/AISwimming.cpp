@@ -3,6 +3,8 @@
 #include "gen/game/AISwimming.h"
 #include "gen/th_abi.h"
 
+
+
 static int32_t iRam006bb4e8 = 0;
 
 AISwimming::AISwimming()

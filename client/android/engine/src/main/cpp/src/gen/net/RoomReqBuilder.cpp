@@ -2,6 +2,7 @@
 // class: RoomReqBuilder
 #include "gen/net/RoomReqBuilder.h"
 #include "gen/net/netrt.h"
+#include <string.h>
 
 // ---- RoomReqBuilder @ 0084fae4
 RoomReqBuilder::RoomReqBuilder()
@@ -23,7 +24,7 @@ RoomReqBuilder::RoomReqBuilder()
   iVar7 = ((uint32_t)__unres());
   __nf<uint32_t>(this, 0x2c) = iVar7 + 8;
   __nf<uint32_t>(this, 0x9c) = 0;
-  __nf<uint8_t>(this, 0x28) = 0;
+  __nf<uint8_t>(this, 0xa0) = 0;  // dec param_1[0x28] 是 int* 步长 -> 字节 0xa0
   __nf<uint8_t>(this, 0xa1) = 0;
   __nf<uint32_t>(this, 0xa4) = 0;
   __nf<uint32_t>(this, 0xa8) = 0;
@@ -57,7 +58,7 @@ RoomReqBuilder::RoomReqBuilder()
   __unres(((uintptr_t)((uintptr_t)this) + 0x38));
   __nf<uint32_t>(this, 0xe0) = iVar7 + 8;
   __nf<uint32_t>(this, 0x150) = 0;
-  __nf<uint8_t>(this, 0x55) = 0;
+  __nf<uint8_t>(this, 0x154) = 0;  // dec param_1[0x55] 是 int* 步长 -> 字节 0x154
   __nf<uint8_t>(this, 0x155) = 0;
   __nf<uint32_t>(this, 0x158) = 0;
   __nf<uint32_t>(this, 0x15c) = 0;
@@ -75,7 +76,7 @@ RoomReqBuilder::RoomReqBuilder()
   __nf<uint32_t>(this, 0xc8) = 0;
   __nf<uint32_t>(this, 0xcc) = 0;
   __nf<uint32_t>(this, 0xd0) = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 0x35));
+  __unres(((uintptr_t)((uintptr_t)this) + 0xd4));
   __nf<uint32_t>(this, 0xb8) = iVar6 + 8;
   __nf<uint32_t>(this, 0xd8) = 0x10;
   __nf<uint32_t>(this, 0xdc) = iVar9 + 0xc;
@@ -86,7 +87,7 @@ RoomReqBuilder::RoomReqBuilder()
   __unres(iVar9,((uint32_t)__unres()) | 1);
   }
   else {
-  uVar3 = __unres(x2);
+  uVar3 = (uint32_t)::strlen((char const *)x2);  // 0x00642430 strlen
   __unres(piVar2,x2,uVar3);
   }
   __unres(piVar2,__unres() + 0x84fc88,1);
@@ -114,7 +115,7 @@ int * RoomReqBuilder::addParam(char const* p1, char const* p2, bool b3)
   if (0 < __nf<uint32_t>(this, 0x168)) {
   iVar3 = __unres() + 0x84fd9c;
   __unres(((uintptr_t)this),iVar3,1);
-  __unres(((uintptr_t)((uintptr_t)this) + 0x2d),iVar3,1);
+  __unres((uintptr_t)raw_at(this, 0xb4),iVar3,1);  // dec param_1 + 0x2d -> 字节 0xb4
   }
   if (b3 == 0) {
   if (p1 == 0) {
@@ -122,7 +123,7 @@ int * RoomReqBuilder::addParam(char const* p1, char const* p2, bool b3)
   __unres(iVar2,((uint32_t)__unres()) | 1);
   }
   else {
-  uVar1 = __unres(p1);
+  uVar1 = (uint32_t)::strlen(p1);  // 0x00642430 strlen
   __unres(((uintptr_t)this),p1,uVar1);
   }
   __unres(((uintptr_t)this),__unres() + 0x84fe52,1);
@@ -131,7 +132,7 @@ int * RoomReqBuilder::addParam(char const* p1, char const* p2, bool b3)
   __unres(iVar2,((uint32_t)__unres()) | 1);
   }
   else {
-  uVar1 = __unres(p2);
+  uVar1 = (uint32_t)::strlen(p2);  // 0x00642430 strlen
   __unres(((uintptr_t)this),p2,uVar1);
   }
   }
@@ -141,7 +142,7 @@ int * RoomReqBuilder::addParam(char const* p1, char const* p2, bool b3)
   __unres(iVar3,((uint32_t)__unres()) | 1);
   }
   else {
-  uVar1 = __unres(p1);
+  uVar1 = (uint32_t)::strlen(p1);  // 0x00642430 strlen
   __unres(((uintptr_t)this),p1,uVar1);
   }
   __unres(((uintptr_t)this),__unres() + 0x84fdd0,1);
@@ -156,13 +157,13 @@ int * RoomReqBuilder::addParam(char const* p1, char const* p2, bool b3)
   __unres(iStack_28 + -0xc,&iStack_24);
   }
   }
-  piVar4 = ((uintptr_t)((uintptr_t)this) + 0x2d);
+  piVar4 = (uintptr_t)raw_at(this, 0xb4);  // dec param_1 + 0x2d 是 int* 步长 -> 字节 0xb4
   if (p1 == 0) {
   iVar2 = (uintptr_t)piVar4 + ((uint32_t)__unres());
   __unres(iVar2,((uint32_t)__unres()) | 1);
   }
   else {
-  uVar1 = __unres(p1);
+  uVar1 = (uint32_t)::strlen(p1);  // 0x00642430 strlen
   __unres(piVar4,p1,uVar1);
   }
   __unres(piVar4,__unres() + 0x84fe8a,1);
@@ -171,7 +172,7 @@ int * RoomReqBuilder::addParam(char const* p1, char const* p2, bool b3)
   __unres(iVar2,((uint32_t)__unres()) | 1);
   }
   else {
-  uVar1 = __unres(p2);
+  uVar1 = (uint32_t)::strlen(p2);  // 0x00642430 strlen
   __unres(piVar4,p2,uVar1);
   }
   __nf<uint32_t>(this, 0x168) = __nf<uint32_t>(this, 0x168) + 1;

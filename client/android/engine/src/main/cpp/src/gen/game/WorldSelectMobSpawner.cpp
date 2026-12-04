@@ -121,6 +121,7 @@ void WorldSelectMobSpawner::getSpawnCenter()
 // ---- checkDataValid @ 0x0071cb68 ----
 undefined4 WorldSelectMobSpawner::checkDataValid()
 {
+  /* 选定怪物生成器不校验数据, 恒为有效. */
   return 1;
 }
 

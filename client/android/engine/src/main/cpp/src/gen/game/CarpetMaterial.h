@@ -17,7 +17,7 @@ public:
   virtual int getClassName() const;  // vt[5]
   virtual undefined4 isOpaqueCube();  // vt[23]
   virtual undefined4 getRenderType();  // vt[24]
-  virtual void hasSolidTopSurface(int);  // vt[26] aligned-to-base:BasicBlockMaterial
+  virtual bool hasSolidTopSurface(int);  // vt[26] aligned-to-base:BasicBlockMaterial
   virtual uint canBlocksMovement(World*, WCoord const&);  // vt[28] aligned-to-base:BasicBlockMaterial
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
   virtual uint canPutOntoPos(WorldProxy*, WCoord const&);  // vt[49] aligned-to-base:BasicBlockMaterial

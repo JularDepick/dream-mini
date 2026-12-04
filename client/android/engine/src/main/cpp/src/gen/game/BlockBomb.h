@@ -17,7 +17,7 @@ public:
   virtual int getClassName() const;  // vt[5]
   virtual void createBlockMesh(BaseSection*, WCoord const&, SectionMesh*);  // vt[9]
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]
-  virtual void getCollisionBoundingBox(CollideAABB&, World*, WCoord const&);  // vt[16] aligned-to-base:ModelBlockMaterial
+  virtual bool getCollisionBoundingBox(CollideAABB&, World*, WCoord const&);  // vt[16] aligned-to-base:ModelBlockMaterial
   virtual void onBlockPlacedBy(World*, WCoord const&, ClientPlayer*);  // vt[40]
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c3004

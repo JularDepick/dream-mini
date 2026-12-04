@@ -2,6 +2,8 @@
 // class: AIWizardFly
 #include "gen/game/AIWizardFly.h"
 
+
+
 static int32_t iRam006bf0cc = 0;
 
 AIWizardFly::AIWizardFly()

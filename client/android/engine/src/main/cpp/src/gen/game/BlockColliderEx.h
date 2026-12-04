@@ -20,7 +20,7 @@ public:
   virtual undefined4 hasContainer();  // vt[30]
   virtual undefined4 createContainer(World*, WCoord const&);  // vt[31] aligned-to-base:BlockCollider
   virtual undefined4 onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // vt[42] aligned-to-base:BlockCollider
-  virtual void getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&);  // vt[79]
+  virtual uint getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&);  // vt[79]
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c4c08
   // ---- fields (offset / type / confidence), from struct-extract ----

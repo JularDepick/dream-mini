@@ -81,8 +81,9 @@ void BlockTransferCore::onNotify(World*, WCoord const&, int)
 }
 
 
-void BlockTransferCore::canPutOntoFace(WorldProxy*, WCoord const&, int)
+bool BlockTransferCore::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
+  return (bool)1;
 }
 
 // ---- getDrawType @ 006f0600

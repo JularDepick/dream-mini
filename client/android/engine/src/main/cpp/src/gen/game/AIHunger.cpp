@@ -3,6 +3,8 @@
 #include "gen/game/AIHunger.h"
 #include "stubs.h"
 
+
+
 static int32_t iRam006b0b00 = 0;
 
 AIHunger::AIHunger()

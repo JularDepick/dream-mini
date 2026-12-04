@@ -29,8 +29,17 @@ void google::protobuf::UninterpretedOption::Clear()
 {
 }
 
-void google::protobuf::UninterpretedOption::IsInitialized() const
+// ---- IsInitialized @ 0x0164c21e (40 字节)
+// 原库体: 逐个判 name (+0x10 元素表 / +0x14 计数) 的 IsInitialized (虚槽 +0x14), 全真回 1.
+bool google::protobuf::UninterpretedOption::IsInitialized() const
 {
+  for (int iVar1 = 0; iVar1 < *(int *)((char *)this + 0x14); iVar1 = iVar1 + 1) {
+    if (!((google::protobuf::MessageLite *)(uintptr_t)*(uint32_t *)(uintptr_t)
+              (iVar1 * 4 + *(int *)((char *)this + 0x10)))->IsInitialized()) {
+      return false;
+    }
+  }
+  return true;
 }
 
 

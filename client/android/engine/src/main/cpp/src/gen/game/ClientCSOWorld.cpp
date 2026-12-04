@@ -132,7 +132,23 @@ void ClientCSOWorld::getWorldBackupZipPath(WorldBackupInfo const&)
 
 int ClientCSOWorld::getWorldOrdinaryBackupInfoNum()
 {
-  return (int)0;
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar3 = (int)f003c_u32;
+  iVar2 = 0;
+  if ((((int)f0040_u32 - iVar3 >> 3)) * -0x33333333 != 0) {
+    do {
+      iVar1 = iVar2 + 1;
+      if (*(char *)((uintptr_t)iVar3 + 0x18) != 0) {
+        iVar1 = iVar2;
+      }
+      iVar2 = iVar1;
+      iVar3 = iVar3 + 0x28;
+    } while ((int)f0040_u32 != iVar3);
+  }
+  return iVar2;
 }
 
 undefined4 ClientCSOWorld::isDownloading()

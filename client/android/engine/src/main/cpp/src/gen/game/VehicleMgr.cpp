@@ -10,6 +10,7 @@
 #include "gen/physics/physx_BigConvexData.h"
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
+#include <cstring>
 
 VehicleMgr::VehicleMgr()
 {
@@ -342,16 +343,89 @@ void VehicleMgr::preVehicleBlock(World*, WCoord, WCoord, _cg_tmpl_std_vector_Pre
 {
 }
 
-void VehicleMgr::removeOneItem(int)
+void VehicleMgr::removeOneItem(int item)
 {
+  /* +0x34/+0x38 是 std::vector<int> 的 begin/end, 反载体按 4 字节步长推进. */
+  uint32_t *p = (uint32_t *)(uintptr_t)this->f0034_ptr;
+  uint32_t *end = (uint32_t *)(uintptr_t)this->f0038_ptr;
+  if (p == end) {
+    return;
+  }
+  int cur = (int)*p;
+  while (cur != item) {
+    p = p + 1;
+    if (p == end) {
+      return;
+    }
+    cur = (int)*p;
+  }
+  if ((p + 1 != end) && ((((char *)end - (char *)(p + 1)) >> 2) != 0)) {
+    memmove(p, p + 1, (size_t)((char *)end - (char *)(p + 1)));
+    end = (uint32_t *)(uintptr_t)this->f0038_ptr;
+  }
+  this->f0038_ptr = (unsigned int)(uintptr_t)(end - 1);
 }
 
-void VehicleMgr::removePlayerInWorkshop(ContainerWorkshop*)
+void VehicleMgr::removePlayerInWorkshop(ContainerWorkshop *ws)
 {
+  /* +0x28/+0x2c 是 std::vector<ContainerWorkshop*> 的 begin/end. */
+  if (ws == 0) {
+    return;
+  }
+  uint32_t *p = (uint32_t *)(uintptr_t)this->f0028_ptr;
+  uint32_t *end = (uint32_t *)(uintptr_t)this->f002c_ptr;
+  if (((char *)end - (char *)p) <= 3) {
+    return;
+  }
+  if ((uintptr_t)*p != (uintptr_t)ws) {
+    do {
+      p = p + 1;
+      if (p == end) {
+        return;
+      }
+    } while ((uintptr_t)*p != (uintptr_t)ws);
+  }
+  uint32_t *next = p + 1;
+  if (end != next) {
+    if ((((char *)end - (char *)next) >> 2) != 0) {
+      memmove(p, next, (size_t)((char *)end - (char *)next));
+      this->f002c_ptr = (unsigned int)(uintptr_t)(((uint32_t *)(uintptr_t)this->f002c_ptr) - 1);
+      return;
+    }
+    next = end;
+  }
+  this->f002c_ptr = (unsigned int)(uintptr_t)(next - 1);
 }
 
-void VehicleMgr::removeWorkshop(ContainerWorkshop*)
+void VehicleMgr::removeWorkshop(ContainerWorkshop *ws)
 {
+  /* +0x1c/+0x20 是 std::vector<ContainerWorkshop*> 的 begin/end. */
+  if (ws == 0) {
+    return;
+  }
+  uint32_t *p = (uint32_t *)(uintptr_t)this->f001c_ptr;
+  uint32_t *end = (uint32_t *)(uintptr_t)this->f0020_ptr;
+  if (((char *)end - (char *)p) <= 3) {
+    return;
+  }
+  if ((uintptr_t)*p != (uintptr_t)ws) {
+    do {
+      p = p + 1;
+      if (p == end) {
+        return;
+      }
+    } while ((uintptr_t)*p != (uintptr_t)ws);
+  }
+  uint32_t *next = p + 1;
+  if (end != next) {
+    if ((((char *)end - (char *)next) >> 2) != 0) {
+      memmove(p, next, (size_t)((char *)end - (char *)next));
+      this->f0020_ptr = (unsigned int)(uintptr_t)(((uint32_t *)(uintptr_t)this->f0020_ptr) - 1);
+      return;
+    }
+    next = end;
+  }
+  this->f0020_ptr = (unsigned int)(uintptr_t)(next - 1);
 }
 
 void VehicleMgr::renderVehicleUnendLink()

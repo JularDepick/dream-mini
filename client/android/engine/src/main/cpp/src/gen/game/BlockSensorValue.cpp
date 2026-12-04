@@ -111,8 +111,9 @@ void BlockSensorValue::onNotify(World* a1, WCoord const& a2, int a3)
   return;
 }
 
-void BlockSensorValue::canPutOntoFace(WorldProxy*, WCoord const&, int)
+bool BlockSensorValue::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
+  return (bool)0;
 }
 
 undefined4 BlockSensorValue::outputStrongEnergy(World*, WCoord const&, DirectionType)

@@ -27,14 +27,18 @@ Map::~Map()
 {
 }
 
-bool Map::CellIsObstacle(int, int, int)
+bool Map::CellIsObstacle(int a1, int a2, int a3)
 {
-  return (bool)0;
+  int32_t const l1 = *(int32_t *)((int32_t)f0000_u32 + a1 * 4);
+  int32_t const l2 = *(int32_t *)(l1 + a2 * 4);
+  return *(int32_t *)(l2 + a3 * 4) == 1;
 }
 
-bool Map::CellIsTraversable(int, int, int)
+bool Map::CellIsTraversable(int a1, int a2, int a3)
 {
-  return (bool)0;
+  int32_t const l1 = *(int32_t *)((int32_t)f0000_u32 + a1 * 4);
+  int32_t const l2 = *(int32_t *)(l1 + a2 * 4);
+  return *(int32_t *)(l2 + a3 * 4) == 0;
 }
 
 // ---- CellOnGrid @ 0098fcf8

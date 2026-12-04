@@ -31,8 +31,10 @@ void google::protobuf::MessageOptions::Clear()
 {
 }
 
-void google::protobuf::MessageOptions::IsInitialized() const
+bool google::protobuf::MessageOptions::IsInitialized() const
 {
+  // 原库体未转写, 空档占位返回 false (布尔契约已订正, 体见 REPORT 缺陷清单).
+  return false;
 }
 
 

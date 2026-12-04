@@ -61,8 +61,9 @@ void BlockLamp::onBlockPlacedBy(World *world, WCoord const &pos, ClientPlayer *p
   return;
 }
 
-void BlockLamp::canPutOntoFace(WorldProxy*, WCoord const&, int)
+bool BlockLamp::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
+  return (bool)0;
 }
 
 undefined4 BlockLamp::convertDataByRotate(int, int)
@@ -72,7 +73,8 @@ undefined4 BlockLamp::convertDataByRotate(int, int)
 
 undefined4 BlockLamp::getDrawType()
 {
-  return (undefined4)0;
+  /* 字面量池 00dc5b9c = 0xfffffc91 (-879); 00dc5ba0 = 0xfffffc50 (-944) */
+  return (undefined4)(((uint)(*reinterpret_cast<int *>(reinterpret_cast<char *>(this) + 8) + -879) < 2) || (*reinterpret_cast<int *>(reinterpret_cast<char *>(this) + 8) + -944 == 0));
 }
 
 // ---- newObject @ 006c355c ----

@@ -18,7 +18,7 @@ public:
   virtual undefined4 getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int);  // vt[39] aligned-to-base:FlatPieceMaterial
   virtual void onBlockPlacedBy(World*, WCoord const&, ClientPlayer*);  // vt[40]
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
-  virtual void canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50]
+  virtual bool canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50]
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:FlatPieceMaterial
   virtual void getRenderColor();  // vt[78]
   // ---- non-virtual member functions ----

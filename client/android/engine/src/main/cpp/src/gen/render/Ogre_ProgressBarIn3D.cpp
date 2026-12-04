@@ -63,10 +63,17 @@ void Ogre::ProgressBarIn3D::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData con
 
 
 
+// ---- getFontSizeByHeight @ 00eec200
+// 反编译: 高度字段 (+0x12c) 减 6 得到字号, 夹到 [8, 0x3c].
 int Ogre::ProgressBarIn3D::getFontSizeByHeight()
-
 {
-  return (int)0;
+  int size = static_cast<int>(this->f012c_u32) - 6;
+  if (size < 8) {
+    size = 8;
+  } else if (size > 0x3c) {
+    size = 0x3c;
+  }
+  return size;
 }
 
 // ---- getHeight @ 00eec1f8

@@ -2,6 +2,7 @@
 // class: BlockSensorDistance
 #include "gen/game/BlockSensorDistance.h"
 #include "game/ClientPlayer.h"
+#include "gen/game/RenderBlockMaterial.h"
 
 // ---- BlockSensorDistance @ 006e0a30 ----
 BlockSensorDistance::BlockSensorDistance()
@@ -33,9 +34,17 @@ undefined4 BlockSensorDistance::createBlockProtoMesh(int)
   return (undefined4)0;
 }
 
-undefined4 BlockSensorDistance::getDestroyTexture(Block*, BlockTexDesc&)
+undefined4 BlockSensorDistance::getDestroyTexture(Block* a1, BlockTexDesc& a2)
 {
-  return (undefined4)0;
+  uint8_t *const desc = reinterpret_cast<uint8_t *>(&a2);
+  RenderBlockMaterial *const rm = reinterpret_cast<RenderBlockMaterial *>((uintptr_t)f00a8_u32);
+
+  *reinterpret_cast<uint32_t *>(desc) = 0;
+  desc[4] = 0;
+  if (rm->f0024_u32 == 0) {
+    rm->gainResource(2);
+  }
+  return (undefined4)rm->f0024_u32;
 }
 
 // ---- canProvidePower @ 006e0598
@@ -102,8 +111,9 @@ undefined4 BlockSensorDistance::convertDirToData(int arg1, int arg2)
   return ((arg1 & 0xc) + (arg1 & 7));
 }
 
-void BlockSensorDistance::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&)
+uint BlockSensorDistance::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&)
 {
+  return (uint)0;
 }
 
 undefined4 BlockSensorDistance::newObject()

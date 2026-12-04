@@ -56,9 +56,22 @@ int CTriggerLivingToolMgr::getAllLivingToolNumber()
   return (int)0;
 }
 
-int * CTriggerLivingToolMgr::getLivingTool(int)
+int * CTriggerLivingToolMgr::getLivingTool(int a1)
 {
-  return 0;
+  int32_t *piVar2;
+  int32_t *const notFound = 0;
+  
+  piVar2 = reinterpret_cast<int32_t *>(static_cast<uintptr_t>(f0004_ptr));
+  if (piVar2 == reinterpret_cast<int32_t *>(static_cast<uintptr_t>(f0008_ptr))) {
+    return notFound;
+  }
+  while (*piVar2 != a1) {
+    piVar2 = piVar2 + 10;
+    if (piVar2 == reinterpret_cast<int32_t *>(static_cast<uintptr_t>(f0008_ptr))) {
+      return notFound;
+    }
+  }
+  return piVar2;
 }
 
 // ---- getLivingToolByIndex @ 00b133f8

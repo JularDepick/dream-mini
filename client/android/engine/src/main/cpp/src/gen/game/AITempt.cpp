@@ -6,6 +6,8 @@
 #include "gen/game/ClientMob.h"
 #include "gen/game/ClientActorMgr.h"
 
+
+
 static int32_t iRam006bd7bc = 0;
 
 AITempt::AITempt()

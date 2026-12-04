@@ -2,6 +2,7 @@
 // class: AILookIdle
 #include "gen/game/AILookIdle.h"
 #include "gen/th_abi.h"
+#include "stubs.h"
 
 AILookIdle::AILookIdle()
 {
@@ -36,7 +37,10 @@ AILookIdle::~AILookIdle()
 
 undefined4 AILookIdle::willRun()
 {
-  return (undefined4)0;
+  int32_t iVar1;
+
+  iVar1 = GenRandomInt((int32_t)f0020_u32);
+  return (undefined4)(iVar1 == 0);
 }
 
 

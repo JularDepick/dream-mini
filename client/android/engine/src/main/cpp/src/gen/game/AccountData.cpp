@@ -3,6 +3,10 @@
 #include "gen/game/AccountData.h"
 #include "gen/game/GameEventQue.h"
 
+static intptr_t uRam009fc534 = 0;
+static intptr_t uRam009fc56c = 0;
+static intptr_t uRam009fc598 = 0;
+
 AccountData::AccountData()
 {
 }

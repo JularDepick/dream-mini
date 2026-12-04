@@ -45,7 +45,7 @@ public:
   virtual void CloseConnection(RakNet::AddressOrGUID, bool, unsigned char, PacketPriority) override;  // vt[27]
   virtual undefined4 GetConnectionState(RakNet::AddressOrGUID) override;  // vt[28]
   virtual void CancelConnectionAttempt(RakNet::SystemAddress) override;  // vt[29]
-  virtual void GetIndexFromSystemAddress(RakNet::SystemAddress) const override;  // vt[30]
+  virtual int GetIndexFromSystemAddress(RakNet::SystemAddress) const override;  // vt[30]
   virtual void GetSystemAddressFromIndex(unsigned int) override;  // vt[31]
   virtual undefined4 GetGUIDFromIndex(unsigned int) override;  // vt[32]
   virtual void GetSystemList(_cg_tmpl_DataStructures_List_RakNet_SystemAddress, _cg_tmpl_DataStructures_List_RakNet_RakNetGUID) override;  // vt[33]
@@ -73,8 +73,8 @@ public:
   virtual void GetSystemAddressFromGuid(RakNet::RakNetGUID) const override;  // vt[55]
   virtual undefined4 GetClientPublicKeyFromSystemAddress(RakNet::SystemAddress, char*) const override;  // vt[56]
   virtual void SetTimeoutTime(unsigned int, RakNet::SystemAddress) override;  // vt[57]
-  virtual void GetTimeoutTime(RakNet::SystemAddress) override;  // vt[58]
-  virtual void GetMTUSize(RakNet::SystemAddress) const override;  // vt[59]
+  virtual uint GetTimeoutTime(RakNet::SystemAddress) override;  // vt[58]
+  virtual uint GetMTUSize(RakNet::SystemAddress) const override;  // vt[59]
   virtual int GetNumberOfAddresses() override;  // vt[60]
   virtual int GetLocalIP(unsigned int) override;  // vt[61]
   virtual undefined4 IsLocalIP(char const*) override;  // vt[62]
@@ -134,10 +134,10 @@ public:
   RakNet::SystemAddress GetLoopbackAddress();  // 0x01019118
   int GetNumberOfRemoteInitiatedConnections();  // 0x010182ec
   uint GetRakNetSocketFromUserConnectionSocketIndex(unsigned int);  // 0x01019c68
-  void GetRemoteSystem(RakNet::AddressOrGUID, bool, bool);  // 0x01018ca4
+  _cg_ns_RakNet_RakPeer_RemoteSystemStruct *GetRemoteSystem(RakNet::AddressOrGUID, bool, bool);  // 0x01018ca4
   int GetRemoteSystem(RakNet::SystemAddress const&);  // 0x01018fac
-  void GetRemoteSystemFromGUID(RakNet::RakNetGUID, bool);  // 0x01018264
-  void GetRemoteSystemFromSystemAddress(RakNet::SystemAddress, bool, bool);  // 0x01018770
+  _cg_ns_RakNet_RakPeer_RemoteSystemStruct *GetRemoteSystemFromGUID(RakNet::RakNetGUID, bool);  // 0x01018264
+  _cg_ns_RakNet_RakPeer_RemoteSystemStruct *GetRemoteSystemFromSystemAddress(RakNet::SystemAddress, bool, bool);  // 0x01018770
   int GetRemoteSystemIndex(RakNet::SystemAddress const&);  // 0x010184b8
   void GetSystemIndexFromGuid(RakNet::RakNetGUID);  // 0x010180a0
   int IsLoopbackAddress(RakNet::AddressOrGUID const&, bool);  // 0x01019068

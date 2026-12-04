@@ -36,8 +36,9 @@ void StairMaterial::createCollideData(CollisionDetect*, World*, WCoord const&)
 {
 }
 
-void StairMaterial::hasSolidTopSurface(int a1)
+bool StairMaterial::hasSolidTopSurface(int p1)
 {
+  return (bool)((p1 & 7) >> 2);
 }
 
 undefined4 StairMaterial::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)

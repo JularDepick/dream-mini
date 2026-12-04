@@ -79,7 +79,8 @@ void ClientMob::onCollideWithPlayer(ClientPlayer *arg1)
 
 undefined4 ClientMob::getMoveMode()
 {
-  return (undefined4)0;
+  /* 字面量池 0067fc6c = 0xfffff2aa (-3414), 用作动作模式差 */
+  return (undefined4)(((uint)(**reinterpret_cast<int **>(reinterpret_cast<char *>(this) + 0x210) + -3414) < 2));
 }
 
 // ---- getAttackTargetType @ 0067fcfc
@@ -227,7 +228,15 @@ undefined4 ClientMob::canAttackByItemSkill(int, ClientPlayer*)
 
 undefined4 ClientMob::getDefID()
 {
-  return (undefined4)0;
+  undefined4 uVar1;
+
+  if (f0210_ptr == 0) {
+    uVar1 = 0;
+  }
+  else {
+    uVar1 = (*(uint32_t *)(uintptr_t)f0210_ptr);
+  }
+  return uVar1;
 }
 
 void ClientMob::LoadActorEventListen()

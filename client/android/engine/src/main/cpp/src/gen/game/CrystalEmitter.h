@@ -16,14 +16,14 @@ public:
   virtual ~CrystalEmitter();  // vt[0..1]
   virtual void init(int);  // vt[2]
   virtual int getClassName() const;  // vt[5]
-  virtual void hasSolidTopSurface(int);  // vt[26] aligned-to-base:CubeBlockMaterial
+  virtual bool hasSolidTopSurface(int);  // vt[26] aligned-to-base:CubeBlockMaterial
   virtual void blockTick(World*, WCoord const&);  // vt[33]
   virtual undefined4 getTickInterval();  // vt[35]
   virtual void onBlockAdded(World*, WCoord const&);  // vt[37]
   virtual void onBlockPlacedBy(World*, WCoord const&, ClientPlayer*);  // vt[40]
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:CubeBlockMaterial
   virtual undefined4 convertDirToData(int, int);  // vt[59] aligned-to-base:CubeBlockMaterial
-  virtual void getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&);  // vt[79] aligned-to-base:CubeBlockMaterial
+  virtual uint getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&);  // vt[79] aligned-to-base:CubeBlockMaterial
   // ---- non-virtual member functions ----
   int * findTopEmitterPos(World*, WCoord const&, DirectionType, int);  // 0x00da03bc
   void imposeAllMobs(World*, WCoord&, DirectionType, int, int);  // 0x00da0510

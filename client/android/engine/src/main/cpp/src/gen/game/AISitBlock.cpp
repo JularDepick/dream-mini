@@ -5,6 +5,8 @@
 #include "gen/game/NavigationPath.h"
 #include "gen/th_abi.h"
 
+
+
 static int32_t iRam006ba194 = 0;
 
 AISitBlock::AISitBlock()

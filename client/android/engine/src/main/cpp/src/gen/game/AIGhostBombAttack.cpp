@@ -8,8 +8,10 @@
 #include "gen/game/ClientMob.h"
 #include "gen/game/ClientActorMgr.h"
 
-static int32_t iRam006afb88 = 0;
 
+
+
+static int32_t iRam006afb88 = 0;
 static int32_t iRam006afb30 = 0;
 
 // ---- AIGhostBombAttack @ 006afb54

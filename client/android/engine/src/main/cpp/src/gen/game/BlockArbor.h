@@ -18,7 +18,7 @@ public:
   virtual int getGeomName();  // vt[7]
   virtual undefined4 getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int);  // vt[39]
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
-  virtual void canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50] aligned-to-base:ModelBlockMaterial
+  virtual bool canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50] aligned-to-base:ModelBlockMaterial
   virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c3c5c

@@ -209,8 +209,12 @@ void Texture::SetAngle(float arg1, int arg2)
   return;
 }
 
-void Texture::SetBlendAlpha(float)
+void Texture::SetBlendAlpha(float arg1)
 {
+  /* 原库: FloatToInt(alpha * 255.0f), FloatToInt(x) = (int)(x + 0.5f), 结果只留低 8 位. */
+  *thAt<0xb3, unsigned char>(this) =
+      static_cast<unsigned char>(static_cast<int>(arg1 * 255.0f + 0.5f));
+  return;
 }
 
 // ---- SetBlendMode @ 00f3e9e8
@@ -334,10 +338,11 @@ void Texture::SetTexUV(char const*)
 // ---- SetTexUV @ 00f3efd0
 void Texture::SetTexUV(int arg1, int arg2, int arg3, int arg4)
 {
-  (*(unsigned int *)((char *)(const void *)this + 0xc0)) = arg1;
-  (*(unsigned int *)((char *)(const void *)this + 0xc4)) = arg2;
-  (*(unsigned int *)((char *)(const void *)this + 0xc8)) = arg3;
-  (*(unsigned int *)((char *)(const void *)this + 0xcc)) = arg4;
+  /* 四元组 UV 直接落到 +0xc0..+0xcc. */
+  f00c0_u32 = static_cast<unsigned int>(arg1);
+  f00c4_u32 = static_cast<unsigned int>(arg2);
+  f00c8_u32 = static_cast<unsigned int>(arg3);
+  f00cc_u32 = static_cast<unsigned int>(arg4);
   return;
 }
 
@@ -414,6 +419,9 @@ void Texture::StopAlphaAmin()
 
 void Texture::StopUVAnim()
 {
+  f00dc_u8 = 0;
+  DrawShow(false);
+  return;
 }
 
 // ---- getRelHeight @ 00f3f0f0

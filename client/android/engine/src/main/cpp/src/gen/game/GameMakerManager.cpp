@@ -232,9 +232,15 @@ undefined4 GameMakerManager::getTeamResults(int)
   return (undefined4)0;
 }
 
-undefined4 GameMakerManager::getTeamScore(int)
+undefined4 GameMakerManager::getTeamScore(int a1)
 {
-  return (undefined4)0;
+  undefined4 uVar1;
+  
+  uVar1 = 0;
+  if (a1 < 7) {
+    uVar1 = *(undefined4 *)((char *)this + (a1 + 0xaf) * 0x10);
+  }
+  return uVar1;
 }
 
 uint GameMakerManager::hasFixedPoint(int)
@@ -242,9 +248,15 @@ uint GameMakerManager::hasFixedPoint(int)
   return (uint)0;
 }
 
-uint GameMakerManager::hasInitialPoint(int)
+uint GameMakerManager::hasInitialPoint(int a1)
 {
-  return (uint)0;
+  uint uVar1;
+  
+  uVar1 = 1;
+  if (*(int *)((char *)this + a1 * 0xc + 0x74) < 0) {
+    uVar1 = ~f0074_u32 >> 0x1f;
+  }
+  return uVar1;
 }
 
 uint GameMakerManager::hasPrePoint(int)
@@ -252,9 +264,15 @@ uint GameMakerManager::hasPrePoint(int)
   return (uint)0;
 }
 
-uint GameMakerManager::hasSpawnPoint(int)
+uint GameMakerManager::hasSpawnPoint(int a1)
 {
-  return (uint)0;
+  uint uVar1;
+  
+  uVar1 = 1;
+  if (*(int *)((char *)this + a1 * 0x78 + 200) < 0) {
+    uVar1 = ~f00c8_u32 >> 0x1f;
+  }
+  return uVar1;
 }
 
 void GameMakerManager::initPlayerAttr(ClientPlayer*)

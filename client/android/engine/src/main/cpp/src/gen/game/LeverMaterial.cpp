@@ -77,8 +77,9 @@ uint LeverMaterial::canPutOntoPos(WorldProxy*, WCoord const&)
   return (uint)0;
 }
 
-void LeverMaterial::canPutOntoFace(WorldProxy*, WCoord const&, int)
+bool LeverMaterial::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
+  return (bool)0;
 }
 
 undefined4 LeverMaterial::outputStrongEnergy(World*, WCoord const&, DirectionType)

@@ -30,8 +30,9 @@ int CrystalEmitter::getClassName() const
 }
 
 
-void CrystalEmitter::hasSolidTopSurface(int)
+bool CrystalEmitter::hasSolidTopSurface(int)
 {
+  return (bool)1;
 }
 
 void CrystalEmitter::blockTick(World*, WCoord const&)
@@ -63,8 +64,9 @@ undefined4 CrystalEmitter::convertDirToData(int arg1, int arg2)
   return (((arg1 & 8) + arg2) + 1);
 }
 
-void CrystalEmitter::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&)
+uint CrystalEmitter::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&)
 {
+  return (uint)0;
 }
 
 int * CrystalEmitter::findTopEmitterPos(World*, WCoord const&, DirectionType, int)

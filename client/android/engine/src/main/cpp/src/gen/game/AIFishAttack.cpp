@@ -2,6 +2,8 @@
 // class: AIFishAttack
 #include "gen/game/AIFishAttack.h"
 
+
+
 static int32_t iRam006ad498 = 0;
 
 AIFishAttack::AIFishAttack()

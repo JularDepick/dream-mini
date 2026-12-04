@@ -5,6 +5,8 @@
 #include "gen/render/Ogre_FontGlyphMapFreeType.h"
 #include <cstring>
 
+static intptr_t iRam01034744 = 0;
+
 Ogre::RFontCommonImpl::RFontCommonImpl()
 {
 }

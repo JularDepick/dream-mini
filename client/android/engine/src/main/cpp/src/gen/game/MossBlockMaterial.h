@@ -18,7 +18,7 @@ public:
   virtual undefined4 getDestroyTexture(Block*, BlockTexDesc&);  // vt[13] aligned-to-base:FlatPieceMaterial
   virtual undefined4 getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int);  // vt[39]
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
-  virtual void canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50]
+  virtual bool canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50]
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:FlatPieceMaterial
   virtual undefined4 isDoubleSide();  // vt[79]
   virtual undefined4 isFarHide();  // vt[80]

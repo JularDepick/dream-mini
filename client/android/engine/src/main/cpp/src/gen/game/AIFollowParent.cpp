@@ -3,6 +3,8 @@
 #include "gen/game/AIFollowParent.h"
 #include "gen/th_abi.h"
 
+
+
 static int32_t iRam006af750 = 0;
 
 AIFollowParent::AIFollowParent()

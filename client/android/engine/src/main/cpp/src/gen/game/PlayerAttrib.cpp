@@ -291,12 +291,27 @@ void PlayerAttrib::setExp(int)
 {
 }
 
-void PlayerAttrib::setFoodLevel(int)
+void PlayerAttrib::setFoodLevel(int arg1)
 {
+  if (arg1 >= 0) {
+    if (getFoodMaxLevel() < arg1) {
+      arg1 = getFoodMaxLevel();
+    }
+    f00a4_f32 = static_cast<float>(arg1);
+  }
+  return;
 }
 
-void PlayerAttrib::setFoodMaxLevel(int)
+void PlayerAttrib::setFoodMaxLevel(int arg1)
 {
+  if (arg1 > 0 && f0004_ptr != 0) {
+    float const v = static_cast<float>(arg1);
+    f00b0_u32 = rb_fb(v);
+    if (v < f00a4_f32) {
+      f00a4_f32 = v;
+    }
+  }
+  return;
 }
 
 void PlayerAttrib::setItemAttAction(int, int, bool)

@@ -18,7 +18,7 @@ public:
   virtual int getGeomName();  // vt[7]
   virtual undefined4 getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int);  // vt[39]
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
-  virtual void canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50] aligned-to-base:ModelBlockMaterial
+  virtual bool canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50] aligned-to-base:ModelBlockMaterial
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c3bd0
   // ---- fields (offset / type / confidence), from struct-extract ----

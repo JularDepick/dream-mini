@@ -28,7 +28,7 @@ public:
   virtual undefined4 onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // vt[42]
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
   virtual uint canPutOntoPos(WorldProxy*, WCoord const&);  // vt[49] aligned-to-base:ModelBlockMaterial
-  virtual void canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50]
+  virtual bool canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50]
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:ModelBlockMaterial
   virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]
   // ---- non-virtual member functions ----

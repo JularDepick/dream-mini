@@ -8,6 +8,7 @@
 #include "src/game/ClientActor.h"
 #include "src/game/ClientPlayer.h"
 #include "gen/fullrt.h"
+
 extern "C" int32_t iRam006c3dc4;
 extern "C" int32_t iRam006d09b8;
 extern "C" int32_t iRam006d0a10;

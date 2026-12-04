@@ -7,6 +7,7 @@
 
 #include "gen/physics/physx_ptr_slot.h"
 #include "gen/physics/physx_shdfnd.h"
+#include "gen/physics/physx_shdfnd_MutexImpl.h"
 
 #include <stddef.h>
 
@@ -75,9 +76,18 @@ uint physx::PxTaskMgr::submitUnnamedTask(physx::PxTask&, physx::PxTaskType::Enum
   return 0;
 }
 
-undefined4 physx::PxTaskMgr::getTaskFromID(unsigned int)
+// ---- getTaskFromID @ 0x01365210 ----
+// 原库: 持 mMutex 锁期间从 mTaskTable 取第 id 条 (步长 0x14) 的首字, 取完立刻解锁.
+undefined4 physx::PxTaskMgr::getTaskFromID(unsigned int id)
 {
-  return (undefined4)0;
+  physx::shdfnd::MutexImpl* const mutex =
+      static_cast<physx::shdfnd::MutexImpl*>(physx_rt::ptrSlotGet(mMutex));
+  mutex->lock();
+  unsigned char const* const table =
+      static_cast<unsigned char const*>(physx_rt::ptrSlotGet(mTaskTable));
+  undefined4 const task = *reinterpret_cast<undefined4 const*>(table + id * 0x14u);
+  mutex->unlock();
+  return task;
 }
 
 void physx::PxTaskMgr::release()

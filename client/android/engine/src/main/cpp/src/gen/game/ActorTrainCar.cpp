@@ -112,9 +112,23 @@ void ActorTrainCar::stopBodyEffect(ACTORBODY_EFFECT)
 {
 }
 
-undefined4 ActorTrainCar::getRiddenBindRot(ClientActor*, Ogre::Quaternion&)
+undefined4 ActorTrainCar::getRiddenBindRot(ClientActor* a1, Ogre::Quaternion& a2)
 {
-  return (undefined4)0;
+  undefined4 uVar1;
+  int32_t const iVar2 = (int32_t)f00a8_u32;
+  
+  if ((iVar2 == 0) || (*(int32_t *)((uintptr_t)iVar2 + 0x118) < 0)) {
+    uVar1 = 0;
+  }
+  else {
+    uint32_t *const out = reinterpret_cast<uint32_t *>(&a2);
+    uVar1 = 1;
+    out[0] = *(uint32_t const *)((uintptr_t)iVar2 + 0x100);
+    out[1] = *(uint32_t const *)((uintptr_t)iVar2 + 0x104);
+    out[2] = *(uint32_t const *)((uintptr_t)iVar2 + 0x108);
+    out[3] = *(uint32_t const *)((uintptr_t)iVar2 + 0x10c);
+  }
+  return uVar1;
 }
 
 undefined4 ActorTrainCar::getOnRailState(WCoord&, int&, float&, int&)

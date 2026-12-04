@@ -15,12 +15,21 @@ void PackingFullyCustomModelMgr::addPackingFcm(int, FullyCustomModel*)
 {
 }
 
-void PackingFullyCustomModelMgr::addPackingFcmBySync(FullyCustomModel*)
+void PackingFullyCustomModelMgr::addPackingFcmBySync(FullyCustomModel *fcm)
 {
+  /* 原库内联了 vector<FullyCustomModel*>::push_back 的快路径:
+     +0x44 begin / +0x48 finish / +0x4c end_of_storage; 满时走 0x0075d53c (_M_emplace_back_aux). */
+  std::vector<FullyCustomModel *> *const v =
+      reinterpret_cast<std::vector<FullyCustomModel *> *>(thAt<0x44, uint32_t>(this));
+  v->push_back(fcm);
 }
 
-void PackingFullyCustomModelMgr::addResPackingFcm(FullyCustomModel*)
+void PackingFullyCustomModelMgr::addResPackingFcm(FullyCustomModel *fcm)
 {
+  /* +0x50 begin / +0x54 finish / +0x58 end_of_storage, 与 addPackingFcmBySync 同构. */
+  std::vector<FullyCustomModel *> *const v =
+      reinterpret_cast<std::vector<FullyCustomModel *> *>(thAt<0x50, uint32_t>(this));
+  v->push_back(fcm);
 }
 
 void PackingFullyCustomModelMgr::clearReviewMesh()

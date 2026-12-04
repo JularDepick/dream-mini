@@ -45,9 +45,18 @@ void Ogre::OGLVertexBuffer::onLostDevice()
   return;
 }
 
+// ---- onResetDevice @ 00f86ba0
+// 反编译: 与索引缓冲同一口径: +0x1c 置位时校验名字槽 (+0x20), 无效则 glGenBuffers,
+// 再置 +0xc 的 "已建" 字节; 恒返回 1.
 undefined4 Ogre::OGLVertexBuffer::onResetDevice()
 {
-  return (undefined4)0;
+  if (this->f001c_u8 != 0) {
+    if (glIsBuffer(static_cast<GLuint>(this->f0020_u32)) == 0) {
+      glGenBuffers(1, &this->f0020_u32);
+    }
+    this->f000c_u8 = 1;
+  }
+  return static_cast<undefined4>(1);
 }
 
 // ---- isVaild @ 00f868d0

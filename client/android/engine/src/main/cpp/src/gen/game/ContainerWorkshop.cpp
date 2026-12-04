@@ -22,9 +22,10 @@ undefined4 ContainerWorkshop::index2Grid(int arg1)
   return ((uint32_t)(uintptr_t)this + 0x60);
 }
 
-undefined4 ContainerWorkshop::canPutItem(int)
+undefined4 ContainerWorkshop::canPutItem(int itemID)
 {
-  return (undefined4)0;
+  /* 字面量池 0070eff4 = 0xffff7f18 (-33000) */
+  return (undefined4)(itemID + -33000 == 0);
 }
 
 void ContainerWorkshop::onAttachUI()
@@ -190,9 +191,18 @@ void ContainerWorkshop::calculateConnectMap()
 {
 }
 
-uint ContainerWorkshop::checkIfBlockInWorkshop(WCoord const&)
+uint ContainerWorkshop::checkIfBlockInWorkshop(WCoord const& a1)
 {
-  return (uint)0;
+  uint uVar1;
+  int32_t iVar2;
+
+  uVar1 = 0;
+  if (((((int32_t)f0178_u32 <= a1.x) && (a1.x <= (int32_t)f0184_u32)) && ((int32_t)f017c_u32 <= a1.y)) &&
+      ((a1.y <= (int32_t)f0188_u32) && (iVar2 = a1.z, (int32_t)f0180_u32 <= iVar2))) {
+    uVar1 = ((((int32_t)f018c_u32 >> 0x1f) - (iVar2 >> 0x1f)) +
+             (uint)((uint32_t)iVar2 <= f018c_u32)) & 0xff;
+  }
+  return uVar1;
 }
 
 int ContainerWorkshop::checkIfConnectCore(WCoord const&)
@@ -226,9 +236,23 @@ int ContainerWorkshop::findBlockLines(WCoord, WCoord)
   return (int)0;
 }
 
-undefined4 ContainerWorkshop::findBlockNode(int)
+undefined4 ContainerWorkshop::findBlockNode(int a1)
 {
-  return (undefined4)0;
+  undefined4 uVar1;
+  int *piVar3;
+  
+  uVar1 = 0;
+  piVar3 = reinterpret_cast<int *>(static_cast<uintptr_t>(f0248_ptr));
+  if (piVar3 == reinterpret_cast<int *>(static_cast<uintptr_t>(f024c_ptr))) {
+    return uVar1;
+  }
+  while (*piVar3 != a1) {
+    piVar3 = piVar3 + 5;
+    if (reinterpret_cast<int *>(static_cast<uintptr_t>(f024c_ptr)) == piVar3) {
+      return uVar1;
+    }
+  }
+  return 1;
 }
 
 void ContainerWorkshop::genVehicleBlockNode(bool)
@@ -313,9 +337,25 @@ void ContainerWorkshop::interruptVehicleBuild()
 {
 }
 
-undefined4 ContainerWorkshop::isVehicleBlockRope(WCoord const&)
+undefined4 ContainerWorkshop::isVehicleBlockRope(WCoord const& a1)
 {
-  return (undefined4)0;
+  int iVar1;
+  int *piVar2;
+  int iVar3;
+  
+  iVar3 = (int)f0294_u32;
+  iVar1 = (int)f0298_u32 - iVar3;
+  if (0 < (iVar1 >> 2) * 0x286bca1b) {
+    piVar2 = (int *)((uintptr_t)iVar3 + 4);
+    do {
+      if ((((*piVar2 == a1.x) && (a1.z == piVar2[2])) && (a1.y <= piVar2[1])) &&
+         (piVar2[4] <= a1.y)) {
+        return 1;
+      }
+      piVar2 = piVar2 + 0x13;
+    } while (piVar2 != (int *)((uintptr_t)(iVar3 + iVar1) + 4));
+  }
+  return 0;
 }
 
 void ContainerWorkshop::onAttatchMeshByScene(_cg_tmpl_std_vector_PreBlocksData_std_allocator_PreBlocksData)

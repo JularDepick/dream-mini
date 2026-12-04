@@ -4,6 +4,7 @@
 #include "gen/th_abi.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/game/BackPackGrid.h"
+#include "gen/game/BackPackGrid.h"
 
 WorldColliderContainer::WorldColliderContainer()
 {
@@ -124,9 +125,26 @@ undefined4 WorldColliderContainer::remoteMarkBlockForUpdate()
   return 1;
 }
 
+// ---- isEmpty @ 00dd3a0c
 undefined4 WorldColliderContainer::isEmpty()
 {
-  return (undefined4)0;
+  /* +0x50/+0x54 是首尾指针, 元素为 0x3c 字节的 BackPackGrid; 原库用 15 的模倒数
+   * (0x11111111 与 -0x11111111 同体) 把 (字节差 >> 2) 折算成格数. */
+  int32_t span = ((int32_t)f0054_u32 - (int32_t)f0050_u32) >> 2;
+  if ((int32_t)((uint32_t)span * 0x11111111u) != 0) {
+    uint32_t seen = 0;
+    int32_t off = 0;
+    do {
+      char *const base = (char *)(uintptr_t)f0050_u32;
+      if (!reinterpret_cast<BackPackGrid *>(base + off)->isEmpty()) {
+        return 0;
+      }
+      seen = seen + 1;
+      off = off + 0x3c;
+      span = ((int32_t)f0054_u32 - (int32_t)f0050_u32) >> 2;
+    } while (seen < (uint32_t)((int32_t)((uint32_t)span * 0xEEEEEEEFu)));
+  }
+  return 1;
 }
 
 uint WorldColliderContainer::isTriggerItem(int)

@@ -6,6 +6,7 @@
 #include "gen/render/Ogre_SkeletonData.h"
 #include "gen/render/render_ptr_slot.h"
 #include "gen/render/Ogre_AnimationData.h"
+#include "gen/render/Ogre_BoneTrack.h"
 #include "gen/th_abi.h"
 
 Ogre::ModelData::ModelData()
@@ -75,8 +76,26 @@ void Ogre::ModelData::changeCustomBoneName(Ogre::FixedString, Ogre::FixedString)
 {
 }
 
-void Ogre::ModelData::clearKeyframes(int const&)
+// ---- clearKeyframes @ 00edd534
+// 反编译: 序列号 < 0 直接返回; 找到动画数据且骨轨数 > 0 时, 逐条 BoneTrack::clearKeyframes().
+void Ogre::ModelData::clearKeyframes(int const& sequenceId)
 {
+  if (sequenceId < 0) {
+    return;
+  }
+  int const anim = this->findAnimationDataBySequenceId(sequenceId);
+  if (anim == 0) {
+    return;
+  }
+  Ogre::AnimationData* data = reinterpret_cast<Ogre::AnimationData*>(static_cast<uintptr_t>(static_cast<unsigned int>(anim)));
+  int const numTracks = data->getNumBoneTrack();
+  if (numTracks <= 0) {
+    return;
+  }
+  for (int i = 0; i < numTracks; ++i) {
+    Ogre::BoneTrack* track = reinterpret_cast<Ogre::BoneTrack*>(static_cast<uintptr_t>(static_cast<unsigned int>(data->getBoneTrack(static_cast<unsigned int>(i)))));
+    track->clearKeyframes();
+  }
 }
 
 // ---- delCustomBone @ 0x00edea30
@@ -98,9 +117,16 @@ int Ogre::ModelData::findAnimationDataBySequenceId(int)
   return (int)0;
 }
 
-undefined4 Ogre::ModelData::findBoneData(int const&)
+// ---- findBoneData @ 00edcea4
+// 反编译: 骨架槽 (+0x20) 为空返回 0; 否则取 SkeletonData 骨数组基址 (+0x14) 的第 index 项 (4 字节步长).
+undefined4 Ogre::ModelData::findBoneData(int const& index)
 {
-  return (undefined4)0;
+  if (this->mSkeletonSlot == 0) {
+    return static_cast<undefined4>(0);
+  }
+  Ogre::SkeletonData* skeleton = Ogre::RenderSlot::Ptr<Ogre::SkeletonData>(this, 0x20, this->mSkeletonSlot);
+  int const* bones = reinterpret_cast<int const*>(static_cast<uintptr_t>(skeleton->f0014_ptr));
+  return static_cast<undefined4>(static_cast<unsigned int>(bones[index]));
 }
 
 void Ogre::ModelData::findSequenceDesc(int)
@@ -150,9 +176,24 @@ void Ogre::ModelData::getCustomKeyFrameEx(int, int const&, unsigned int, Ogre::V
 {
 }
 
-int Ogre::ModelData::getMeshByName(Ogre::FixedString const&)
+// ---- getMeshByName @ 00edce60
+// 反编译: 线性扫 +0x14/+0x18 的 mesh 指针数组 (4 字节步长), 命中条件是 mesh 的 +0x14 名字槽
+// 与传入名字同值; 数组为空返回 0.
+int Ogre::ModelData::getMeshByName(Ogre::FixedString const& name)
 {
-  return (int)0;
+  int const* begin = reinterpret_cast<int const*>(static_cast<uintptr_t>(this->f0014_u32));
+  int count = static_cast<int>((static_cast<intptr_t>(this->f0018_u32) - static_cast<intptr_t>(this->f0014_u32)) >> 2);
+  if (count == 0) {
+    return 0;
+  }
+  unsigned int const key = Ogre::RenderSlot::Value(name.c_str());
+  for (int i = 0; i < count; ++i) {
+    int const mesh = begin[i];
+    if (*thAtU<0x14, unsigned int>(static_cast<uintptr_t>(static_cast<unsigned int>(mesh))) == key) {
+      return mesh;
+    }
+  }
+  return 0;
 }
 
 undefined4 Ogre::ModelData::getParentBoneData(Ogre::FixedString const&)
@@ -165,9 +206,21 @@ undefined4 Ogre::ModelData::getRootMatrix(Ogre::BoneData*, Ogre::Matrix4&)
   return (undefined4)0;
 }
 
-undefined4 Ogre::ModelData::getSequenceIdByIndex(int)
+// ---- getSequenceIdByIndex @ 00edffa8
+// 反编译: 序列 id 表 (+0x5c/+0x60) 为空时先 getSequenceIdList() 重建表, 再按下标取; 越界返回 0.
+undefined4 Ogre::ModelData::getSequenceIdByIndex(int index)
 {
-  return (undefined4)0;
+  int* begin = reinterpret_cast<int*>(static_cast<uintptr_t>(this->f005c_ptr));
+  int count = static_cast<int>((static_cast<intptr_t>(this->f0060_ptr) - static_cast<intptr_t>(this->f005c_ptr)) >> 2);
+  if (count == 0) {
+    this->getSequenceIdList();
+    begin = reinterpret_cast<int*>(static_cast<uintptr_t>(this->f005c_ptr));
+    count = static_cast<int>((static_cast<intptr_t>(this->f0060_ptr) - static_cast<intptr_t>(this->f005c_ptr)) >> 2);
+  }
+  if (index < count) {
+    return static_cast<undefined4>(static_cast<unsigned int>(begin[index]));
+  }
+  return static_cast<undefined4>(0);
 }
 
 void Ogre::ModelData::getSequenceIdList()

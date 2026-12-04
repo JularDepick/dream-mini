@@ -2,6 +2,8 @@
 // class: AITargetFollowingPlayer
 #include "gen/game/AITargetFollowingPlayer.h"
 
+
+
 static int32_t iRam006bbd44 = 0;
 
 AITargetFollowingPlayer::AITargetFollowingPlayer()

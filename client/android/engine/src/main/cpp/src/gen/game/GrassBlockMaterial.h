@@ -22,7 +22,7 @@ public:
   virtual void onPlayRandEffect(World*, WCoord const&);  // vt[34]
   virtual void onBlockPlacedBy(World*, WCoord const&, ClientPlayer*);  // vt[40]
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
-  virtual void getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&);  // vt[79]
+  virtual uint getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&);  // vt[79]
   // ---- non-virtual member functions ----
   void addGrassSideColor(char const*, unsigned int, Ogre::TextureData*, Ogre::TextureData*);  // 0x00db6fc0
   void addGrassTopColor(char const*, unsigned int, Ogre::TextureData*);  // 0x00db70cc

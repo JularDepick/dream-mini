@@ -3,6 +3,7 @@
 #include "gen/physics/physx_Sc_BodySim.h"
 #include "gen/physics/physx_ptr_slot.h"
 #include "gen/physics/physx_Sc_ShapeSim.h"
+#include "gen/physics/physx_Sc_Scene.h"
 #include "gen/th_abi.h"
 
 #include <cstddef>
@@ -75,9 +76,19 @@ void physx::Sc::BodySim::destroySqBounds()
   }
 }
 
+// ---- disableCompound @ 0x0128c4bc ----
+// 原库: 复合体句柄 (+0x98) 落在无效区 (>= 0xfffffffe) 时跳过活动表移除;
+//   否则取 +0x28 的场景 (ActorSim 槽) 调 removeFromActiveCompoundBodyList; 最后清 +0x94 的 bit12.
 // 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
 void physx::Sc::BodySim::disableCompound()
 {
+  if (*thAt<0x98, unsigned int>(this) < 0xfffffffeu)
+  {
+    physx::Sc::Scene* const scene = static_cast<physx::Sc::Scene*>(
+        physx_rt::ptrSlotGet(*thAt<0x28, unsigned int>(this)));
+    scene->removeFromActiveCompoundBodyList(*this);
+  }
+  mBodyFlags = static_cast<unsigned short>(mBodyFlags & 0xefff);
 }
 
 // ---- freezeTransforms @ 0x0128c480

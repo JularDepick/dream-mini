@@ -180,9 +180,17 @@ undefined4 * ActorRocket::getRiddenBindPos(ClientActor*)
   return 0;
 }
 
-undefined4 ActorRocket::getRiddenBindRot(ClientActor*, Ogre::Quaternion&)
+undefined4 ActorRocket::getRiddenBindRot(ClientActor* a1, Ogre::Quaternion& a2)
 {
-  return (undefined4)0;
+  uint8_t const *const rig =
+      reinterpret_cast<uint8_t const *>(static_cast<uintptr_t>(f00a8_u32));
+  uint32_t *const out = reinterpret_cast<uint32_t *>(&a2);
+  
+  out[0] = *(uint32_t const *)(rig + 0x108);
+  out[1] = *(uint32_t const *)(rig + 0x10c);
+  out[2] = *(uint32_t const *)(rig + 0x110);
+  out[3] = *(uint32_t const *)(rig + 0x114);
+  return 1;
 }
 
 // ---- getRiddenChangeFPSView @ 00d11b8c

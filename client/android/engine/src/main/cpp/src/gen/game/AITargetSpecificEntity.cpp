@@ -2,6 +2,8 @@
 // class: AITargetSpecificEntity
 #include "gen/game/AITargetSpecificEntity.h"
 
+
+
 static int32_t iRam006bcfc4 = 0;
 
 AITargetSpecificEntity::AITargetSpecificEntity()

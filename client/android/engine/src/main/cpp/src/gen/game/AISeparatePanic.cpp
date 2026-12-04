@@ -6,6 +6,8 @@
 #include "gen/game/NavigationPath.h"
 #include "gen/th_abi.h"
 
+
+
 static int32_t iRam006b9e94 = 0;
 
 AISeparatePanic::AISeparatePanic()
@@ -44,6 +46,18 @@ void AISeparatePanic::reset()
 
 void AISeparatePanic::update()
 {
+  ClientActor *const mob = reinterpret_cast<ClientActor *>((uintptr_t)f0008_ptr);
+  NavigationPath *const path =
+      reinterpret_cast<NavigationPath *>(*(uint32_t *)((uintptr_t)f0008_ptr + 0xbc));
+
+  mob->setToAttackTarget(0);
+  if (path->noPath() != 0) {
+    reinterpret_cast<ActorLocoMotion *>(*(uint32_t *)((uintptr_t)f0008_ptr + 0xa8))
+        ->findRandTargetBlock(*reinterpret_cast<WCoord *>(&f000c_u32), 5, 4, 0, 10);
+    path->tryMoveTo((int)f000c_u32, (int)f0010_u32, (int)f0014_u32,
+                    *reinterpret_cast<float const *>(&f0018_u32), -1, -1, false);
+  }
+  f001c_u32 = f001c_u32 - 1;
 }
 
 undefined4 AISeparatePanic::canInterruptInteract()

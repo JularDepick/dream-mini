@@ -93,23 +93,31 @@ void ContainerArmPrismatic::SetActionMode(int arg1)
 }
 
 // ---- SetActionerPos @ 0x00dcf338 ----
+/* 反汇编 0x00dcf338: ldr r1,[r4,#0x78] / ldr r2,[r4,#0x7c] / ldr r3,[r4,#0x80]
+ * 组成 prev, bl 0x00dcf324 (SetLastActionerPos), 之后把 a1 的三个字
+ * 依次 str 回 this+0x78/0x7c/0x80. 本函数只碰 0x78 一组, 0xa4 一组由被调方写入. */
 void ContainerArmPrismatic::SetActionerPos(WCoord a1)
 {
-  WCoord const prev;
-  *thAt<0xa4, uint32_t>(this) = (uint32_t)(uintptr_t)(const void *)&a1;
-  *thAt<0xa8, uint32_t>(this) = (uint32_t)(uintptr_t)(const void *)&a1 + 4;
-  *thAt<0xac, uint32_t>(this) = (uint32_t)(uintptr_t)(const void *)&a1 + 8;
-  *thAt<0x78, uint32_t>(this) = (uint32_t)(uintptr_t)(const void *)&a1;
-  *thAt<0x7c, uint32_t>(this) = (uint32_t)(uintptr_t)(const void *)&a1 + 4;
-  *thAt<0x80, uint32_t>(this) = (uint32_t)(uintptr_t)(const void *)&a1 + 8;
+  WCoord prev;
+  prev.x = (int32_t)f0078_u32;
+  prev.y = (int32_t)f007c_u32;
+  prev.z = (int32_t)f0080_u32;
+  this->SetLastActionerPos(prev);
+  f0078_u32 = (uint32_t)a1.x;
+  f007c_u32 = (uint32_t)a1.y;
+  f0080_u32 = (uint32_t)a1.z;
+  return;
 }
 
 // ---- SetLastActionerPos @ 0x00dcf324 ----
+/* 反汇编 0x00dcf324: movs r4,#0xa4 / str r1,[r0,r4] / str r2,[r0,#0x4] / str r3,[r0,#0x8]
+ * 即把 a1 的三个字直接存入 this+0xa4/0xa8/0xac, 不取地址. */
 void ContainerArmPrismatic::SetLastActionerPos(WCoord a1)
 {
-  *thAt<0xa4, uint32_t>(this) = (uint32_t)(uintptr_t)(const void *)&a1;
-  *thAt<0xa8, uint32_t>(this) = (uint32_t)(uintptr_t)(const void *)&a1 + 4;
-  *thAt<0xac, uint32_t>(this) = (uint32_t)(uintptr_t)(const void *)&a1 + 8;
+  f00a4_u32 = (uint32_t)a1.x;
+  f00a8_u32 = (uint32_t)a1.y;
+  f00ac_u32 = (uint32_t)a1.z;
+  return;
 }
 
 // ---- actionerStopOlder @ 00dcf2a0

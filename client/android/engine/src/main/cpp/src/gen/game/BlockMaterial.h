@@ -27,7 +27,7 @@ public:
   virtual undefined4 getDestroyTexture(Block*, BlockTexDesc&);  // vt[13]
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]
   virtual void createPickData(CollisionDetect*, World*, WCoord const&);  // vt[15]
-  virtual void getCollisionBoundingBox(CollideAABB&, World*, WCoord const&);  // vt[16]
+  virtual bool getCollisionBoundingBox(CollideAABB&, World*, WCoord const&);  // vt[16]
   virtual undefined4 isSolid();  // vt[17]
   virtual undefined4 isLiquid();  // vt[18]
   virtual undefined4 isAir();  // vt[19]
@@ -37,7 +37,7 @@ public:
   virtual undefined4 isOpaqueCube();  // vt[23]
   virtual undefined4 getRenderType();  // vt[24]
   virtual undefined4 canProvidePower();  // vt[25]
-  virtual void hasSolidTopSurface(int);  // vt[26]
+  virtual bool hasSolidTopSurface(int);  // vt[26]
   virtual bool isBuddyBlockID(int);  // vt[27]
   virtual uint canBlocksMovement(World*, WCoord const&);  // vt[28]
   virtual undefined4 renderTexRotByDir();  // vt[29]
@@ -61,7 +61,7 @@ public:
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
   virtual undefined4 onFertilized(World*, WCoord const&, int);  // vt[48]
   virtual uint canPutOntoPos(WorldProxy*, WCoord const&);  // vt[49]
-  virtual void canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50]
+  virtual bool canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50]
   virtual undefined4 canStayOnPos(WorldProxy*, WCoord const&);  // vt[51]
   virtual undefined4 outputStrongEnergy(World*, WCoord const&, DirectionType);  // vt[52]
   virtual undefined4 outputStrongEnergy(World*, WCoord const&, WCoord const&);  // vt[53]
@@ -89,7 +89,7 @@ public:
   virtual void tickCS();  // vt[75]
   virtual undefined1 getBlockLightSrc(int);  // vt[76]
   // ---- non-virtual member functions ----
-  void canPutOntoFace(World*, WCoord const&, int);  // 0x006c1dd0
+  bool canPutOntoFace(World*, WCoord const&, int);  // 0x006c1dd0
   void canPutOntoPos(World*, WCoord const&);  // 0x006c1dac
   undefined4 canStayOnPos(World*, WCoord const&);  // 0x006c1df4
   void clearBlockProtoMesh(int);  // 0x006c1b1c

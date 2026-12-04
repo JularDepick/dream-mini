@@ -6,6 +6,48 @@
 #include "gen/game/UICursor.h"
 #include "gen/data/XMLManager.h"
 #include "gen/render/Ogre_Timer.h"
+
+static int32_t iRam00f1d198 = 0;
+static int32_t iRam00f1d542 = 0;
+static int32_t iRam00f1d570 = 0;
+static int32_t iRam00f1d1a0 = 0;
+static int32_t iRam00f1d1a4 = 0;
+static int32_t iRam00f1d1a8 = 0;
+static int32_t iRam00f1d1ac = 0;
+static int32_t iRam00f1d1b0 = 0;
+static int32_t iRam00f1d1b4 = 0;
+static int32_t iRam00f1d1b8 = 0;
+static int32_t iRam00f1d1bc = 0;
+static int32_t iRam00f1d20c = 0;
+static int32_t iRam00f1d214 = 0;
+static int32_t iRam00f1d218 = 0;
+static int32_t iRam00f1d21c = 0;
+static int32_t iRam00f1d230 = 0;
+static int32_t iRam00f1d258 = 0;
+static int32_t iRam00f1d270 = 0;
+static int32_t iRam00f1d284 = 0;
+static int32_t iRam00f1d2ac = 0;
+static int32_t iRam00f1d2c4 = 0;
+static int32_t iRam00f1d31c = 0;
+static int32_t iRam00f1d348 = 0;
+static int32_t iRam00f1d35c = 0;
+static int32_t iRam00f1d394 = 0;
+static int32_t iRam00f1d3a8 = 0;
+static int32_t iRam00f1d4d0 = 0;
+static int32_t iRam00f1d3c4 = 0;
+static int32_t iRam00f1d37c = 0;
+static int32_t iRam00f1db6c = 0;
+static int32_t iRam00f1db64 = 0;
+static int32_t iRam00f1db68 = 0;
+static int32_t iRam00f1db70 = 0;
+static int32_t iRam00f1d448 = 0;
+static int32_t iRam00f1d44c = 0;
+static int32_t iRam00f1d450 = 0;
+static int32_t iRam00f1d454 = 0;
+static int32_t iRam00f1d458 = 0;
+static int32_t iRam00f1d510 = 0;
+static int32_t iRam00f1d540 = 0;
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -53,35 +95,6 @@ static inline uint64_t ui01_llsl(uint64_t a, uint32_t b) { return a << (b & 63);
 static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (a > b ? 1 : 0); }
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
-static int32_t iRam00f1d198 = 0;
-static int32_t iRam00f1d542 = 0;
-static int32_t iRam00f1d570 = 0;
-static int32_t iRam00f1d1a0 = 0;
-static int32_t iRam00f1d1a4 = 0;
-static int32_t iRam00f1d1a8 = 0;
-static int32_t iRam00f1d1ac = 0;
-static int32_t iRam00f1d1b0 = 0;
-static int32_t iRam00f1d1b4 = 0;
-static int32_t iRam00f1d1b8 = 0;
-static int32_t iRam00f1d1bc = 0;
-static int32_t iRam00f1d20c = 0;
-static int32_t iRam00f1d214 = 0;
-static int32_t iRam00f1d218 = 0;
-static int32_t iRam00f1d21c = 0;
-static int32_t iRam00f1d230 = 0;
-static int32_t iRam00f1d258 = 0;
-static int32_t iRam00f1d270 = 0;
-static int32_t iRam00f1d284 = 0;
-static int32_t iRam00f1d2ac = 0;
-static int32_t iRam00f1d2c4 = 0;
-static int32_t iRam00f1d31c = 0;
-static int32_t iRam00f1d348 = 0;
-static int32_t iRam00f1d35c = 0;
-static int32_t iRam00f1d394 = 0;
-static int32_t iRam00f1d3a8 = 0;
-static int32_t iRam00f1d4d0 = 0;
-static int32_t iRam00f1d3c4 = 0;
-static int32_t iRam00f1d37c = 0;
 static int32_t iRam00c9cbda = 0;
 static int32_t iRam00c9cb9e = 0;
 static int32_t iRam00c9cc6e = 0;
@@ -94,17 +107,6 @@ static inline intptr_t stub_stub_ScriptVM_callFunction(...) { return 0; }
 static inline intptr_t stub_stub_ScriptVM_setUserTypePointer(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 
-static int32_t iRam00f1db6c = 0;
-static int32_t iRam00f1db64 = 0;
-static int32_t iRam00f1db68 = 0;
-static int32_t iRam00f1db70 = 0;
-static int32_t iRam00f1d448 = 0;
-static int32_t iRam00f1d44c = 0;
-static int32_t iRam00f1d450 = 0;
-static int32_t iRam00f1d454 = 0;
-static int32_t iRam00f1d458 = 0;
-static int32_t iRam00f1d510 = 0;
-static int32_t iRam00f1d540 = 0;
 static inline intptr_t stub_Ogre_LogSetCurParam(...) { return 0; }
 static inline intptr_t stub_Ogre_LogMessage(...) { return 0; }
 static inline intptr_t stub_XMLManager_parseSingleTOCFile(...) { return 0; }

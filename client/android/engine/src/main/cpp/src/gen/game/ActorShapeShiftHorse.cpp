@@ -4,12 +4,14 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/th_abi.h"
 
+
+static uint32_t iRam00d14fac = 0;
+
 ActorShapeShiftHorse::ActorShapeShiftHorse()
 {
 }
 
 // 原库 GOT 槽 0xd14fac -> 本类 vtab 基址, 宿主无法取得真实值, 以 0 占位保留字段写入.
-static uint32_t iRam00d14fac = 0;
 
 // ---- ~ActorShapeShiftHorse @ 00d14f84
 ActorShapeShiftHorse::~ActorShapeShiftHorse()

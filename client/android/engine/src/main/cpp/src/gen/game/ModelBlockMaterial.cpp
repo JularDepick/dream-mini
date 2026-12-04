@@ -3,6 +3,7 @@
 #include "gen/game/ModelBlockMaterial.h"
 #include "gen/th_abi.h"
 #include "gen/game/BaseSection.h"
+#include "gen/game/RenderBlockMaterial.h"
 
 // ---- ModelBlockMaterial @ 006c2210 ----
 ModelBlockMaterial::ModelBlockMaterial()
@@ -46,9 +47,17 @@ undefined4 ModelBlockMaterial::createBlockProtoMesh(int)
   return (undefined4)0;
 }
 
-undefined4 ModelBlockMaterial::getDestroyTexture(Block*, BlockTexDesc&)
+undefined4 ModelBlockMaterial::getDestroyTexture(Block* a1, BlockTexDesc& a2)
 {
-  return (undefined4)0;
+  uint8_t *const desc = reinterpret_cast<uint8_t *>(&a2);
+  RenderBlockMaterial *const rm = reinterpret_cast<RenderBlockMaterial *>((uintptr_t)f00a4_u32);
+
+  *reinterpret_cast<uint32_t *>(desc) = 1;
+  desc[4] = 0;
+  if (rm->f0024_u32 == 0) {
+    rm->gainResource(2);
+  }
+  return (undefined4)rm->f0024_u32;
 }
 
 void ModelBlockMaterial::createCollideData(CollisionDetect*, World*, WCoord const&)
@@ -65,8 +74,9 @@ undefined4 ModelBlockMaterial::isOpaqueCube()
   return 0;
 }
 
-void ModelBlockMaterial::hasSolidTopSurface(int)
+bool ModelBlockMaterial::hasSolidTopSurface(int)
 {
+  return (bool)0;
 }
 
 // ---- canAttachedToMecha @ 006bf9e4 ----

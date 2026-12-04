@@ -6,6 +6,8 @@
 #include "gen/game/ClientMob.h"
 #include "common/stubs.h"
 
+
+
 static int32_t iRam006add88 = 0;
 
 AIFleeSun::AIFleeSun()

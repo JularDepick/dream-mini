@@ -19,7 +19,7 @@ public:
   virtual undefined4 getRenderType();  // vt[24]
   virtual void onBlockPlacedBy(World*, WCoord const&, ClientPlayer*);  // vt[40]
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
-  virtual void getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&);  // vt[79] aligned-to-base:CubeBlockMaterial
+  virtual uint getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&);  // vt[79] aligned-to-base:CubeBlockMaterial
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c43d4
   // ---- fields (offset / type / confidence), from struct-extract ----

@@ -92,8 +92,8 @@ void CutScenesMgr::translateCamera(int, int, int, float, float, float, float, fl
 void // ---- update @ 0x00a6b4bc ----
 CutScenesMgr::update(float a1)
 {
-  int32_t const n = (int32_t)(*thAt<0x10, uint32_t>(this));
-  uintptr_t const base = (uintptr_t)(*thAt<0xc, uint32_t>(this));
+  int32_t const n = (int32_t)(*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x10));
+  uintptr_t const base = (uintptr_t)(*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0xc));
   for (int32_t i = 0; i < n; ++i) {
     float const v = *reinterpret_cast<float *>(base + (uintptr_t)i * 4);
     if (v >= 0.0f) {

@@ -37,6 +37,19 @@ undefined4 * EffectManager::checkSoundPath(char const*)
 
 void EffectManager::clearParticleEffect()
 {
+  intptr_t iVar1;
+  int32_t *piVar2;
+
+  piVar2 = reinterpret_cast<int32_t *>((uintptr_t)f0008_ptr);
+  if ((((int32_t)((intptr_t)f000c_ptr - (intptr_t)piVar2) >> 2) != 0) &&
+      (piVar2 != reinterpret_cast<int32_t *>((uintptr_t)f000c_ptr))) {
+    do {
+      iVar1 = *piVar2;
+      piVar2 = piVar2 + 1;
+      (*(uint8_t *)((char *)iVar1 + 4)) = 1;
+    } while (reinterpret_cast<int32_t *>((uintptr_t)f000c_ptr) != piVar2);
+  }
+  return;
 }
 
 int EffectManager::getParticleOnPos(WCoord const&, char const*)

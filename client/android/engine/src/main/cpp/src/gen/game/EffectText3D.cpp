@@ -4,6 +4,16 @@
 #include <cstring>
 #include "gen/types.h"
 #include "gen/game/World.h"
+
+static int32_t iRam009a6108 = 0;
+static int32_t iRam009a6120 = 0;
+static uint32_t uRam009a5d68 = 0;
+static uint32_t uRam009a610c = 0;
+static uint32_t uRam009a6110 = 0;
+static uint32_t uRam009a6114 = 0;
+static uint32_t uRam009a6118 = 0;
+static uint32_t uRam009a611c = 0;
+
 // 原库 0x00642430 为 PLT strlen; 解析自 temp/r34plt/PLT.tsv.
 static inline size_t r52_strlen(const void *s) { return ::strlen((char const *)s); }
 static inline size_t r52_strlen(uintptr_t s) { return ::strlen((char const *)s); }
@@ -71,14 +81,6 @@ static inline int32_t ui01_aeabi_f2iz(uint32_t fb) {
 }
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
-static int32_t iRam009a6108 = 0;
-static int32_t iRam009a6120 = 0;
-static uint32_t uRam009a5d68 = 0;
-static uint32_t uRam009a610c = 0;
-static uint32_t uRam009a6110 = 0;
-static uint32_t uRam009a6114 = 0;
-static uint32_t uRam009a6118 = 0;
-static uint32_t uRam009a611c = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_stub_Text3D_Text3D(...) { return 0; }
 static inline intptr_t stub_stub_Text3D_setTextColor(...) { return 0; }

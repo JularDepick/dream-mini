@@ -22,7 +22,7 @@ public:
   virtual void onBlockRemoved(World*, WCoord const&, int, int);  // vt[38]
   virtual undefined4 getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int);  // vt[39] aligned-to-base:CubeBlockMaterial
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:CubeBlockMaterial
-  virtual void getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&);  // vt[79] aligned-to-base:CubeBlockMaterial
+  virtual uint getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&);  // vt[79] aligned-to-base:CubeBlockMaterial
   // ---- non-virtual member functions ----
   int * newObject();  // 0x006c4400
   // ---- fields (offset / type / confidence), from struct-extract ----

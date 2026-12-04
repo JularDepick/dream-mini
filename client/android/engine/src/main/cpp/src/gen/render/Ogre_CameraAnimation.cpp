@@ -42,9 +42,15 @@ void Ogre::CameraAnimation::endPlay()
   this->mPlayIndex = -1;
 }
 
+// ---- isPlaying @ 00ebcf40
+// 反编译: 相机槽 (+0x90) 为空返回 0; 否则对播放帧号 (+0xa0) 取反后取符号位,
+// 等价于 "帧号 >= 0 即播放中".
 uint Ogre::CameraAnimation::isPlaying()
 {
-  return (uint)0;
+  if (this->mCameraSlot == 0) {
+    return 0u;
+  }
+  return (~static_cast<unsigned int>(this->mPlayIndex)) >> 31;
 }
 
 void Ogre::CameraAnimation::update()

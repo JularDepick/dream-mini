@@ -8,6 +8,10 @@
 #include "gen/net/RakNet_SystemAddress.h"
 #include <stdlib.h>
 
+static intptr_t iRam01012dac = 0;
+static intptr_t iRam01012db4 = 0;
+static intptr_t iRam010130e8 = 0;
+
 namespace {
 
 // 4 字节指针槽 -> 真指针.

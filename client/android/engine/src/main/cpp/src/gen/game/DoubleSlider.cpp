@@ -7,6 +7,58 @@
 #include "gen/game/Frame.h"
 #include "gen/game/Texture.h"
 #include "gen/game/UIObject.h"
+
+static int32_t iRam00f7cb2c = 0;
+static int32_t iRam00f7de70 = 0;
+static int32_t iRam00f7cc10 = 0;
+static int32_t iRam00f7cc14 = 0;
+static int32_t iRam00f7cc18 = 0;
+static int32_t iRam00f7cc1c = 0;
+static int32_t iRam00f7d060 = 0;
+static int32_t iRam00f7d064 = 0;
+static int32_t iRam00f7d388 = 0;
+static int32_t iRam00f7d390 = 0;
+static int32_t iRam00f7d39c = 0;
+static int32_t iRam00f7d3a0 = 0;
+static int32_t iRam00f7d3a4 = 0;
+static int32_t iRam00f7d3a8 = 0;
+static int32_t iRam00f7d3ac = 0;
+static int32_t iRam00f7d3b0 = 0;
+static int32_t iRam00f7d3b4 = 0;
+static int32_t iRam00f7d708 = 0;
+static int32_t iRam00f7d70c = 0;
+static int32_t iRam00f7d710 = 0;
+static int32_t iRam00f7d714 = 0;
+static int32_t iRam00f7d718 = 0;
+static int32_t iRam00f7d71c = 0;
+static int32_t iRam00f7d720 = 0;
+static int32_t iRam00f7d724 = 0;
+static int32_t iRam00f7d730 = 0;
+static int32_t iRam00f7d734 = 0;
+static int32_t iRam00f7d978 = 0;
+static int32_t iRam00f7d97c = 0;
+static int32_t iRam00f7d984 = 0;
+static int32_t iRam00f7d98c = 0;
+static int32_t iRam00f7d990 = 0;
+static int32_t iRam00f7d994 = 0;
+static int32_t iRam00f7d998 = 0;
+static int32_t iRam00f7d99c = 0;
+static int32_t iRam00f7d9a0 = 0;
+static int32_t iRam00f7d9a4 = 0;
+static uint32_t uRam00f7d380 = 0;
+static uint32_t uRam00f7d384 = 0;
+static uint32_t uRam00f7d38c = 0;
+static uint32_t uRam00f7d394 = 0;
+static uint32_t uRam00f7d398 = 0;
+static uint32_t uRam00f7d700 = 0;
+static uint32_t uRam00f7d704 = 0;
+static uint32_t uRam00f7d728 = 0;
+static uint32_t uRam00f7d72c = 0;
+static uint32_t uRam00f7d974 = 0;
+static uint32_t uRam00f7d980 = 0;
+static uint32_t uRam00f7d988 = 0;
+static int32_t iRam00f7ce60 = 0;
+
 // 原库 0x00642454 为 PLT strcmp; 解析自 temp/r34plt/PLT.tsv.
 static inline int r52_strcmp(const void *a, const void *b) { return ::strcmp((char const *)a, (char const *)b); }
 template <typename A, typename B>
@@ -74,55 +126,6 @@ static inline int32_t ui01_aeabi_dcmple(uint32_t alo, uint32_t ahi, uint32_t blo
 static inline int32_t ui01_aeabi_dcmpge(uint32_t alo, uint32_t ahi, uint32_t blo, uint32_t bhi) { return (ui01_asd2(alo, ahi) >= ui01_asd2(blo, bhi)) ? 1 : 0; }
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
-static int32_t iRam00f7cb2c = 0;
-static int32_t iRam00f7de70 = 0;
-static int32_t iRam00f7cc10 = 0;
-static int32_t iRam00f7cc14 = 0;
-static int32_t iRam00f7cc18 = 0;
-static int32_t iRam00f7cc1c = 0;
-static int32_t iRam00f7d060 = 0;
-static int32_t iRam00f7d064 = 0;
-static int32_t iRam00f7d388 = 0;
-static int32_t iRam00f7d390 = 0;
-static int32_t iRam00f7d39c = 0;
-static int32_t iRam00f7d3a0 = 0;
-static int32_t iRam00f7d3a4 = 0;
-static int32_t iRam00f7d3a8 = 0;
-static int32_t iRam00f7d3ac = 0;
-static int32_t iRam00f7d3b0 = 0;
-static int32_t iRam00f7d3b4 = 0;
-static int32_t iRam00f7d708 = 0;
-static int32_t iRam00f7d70c = 0;
-static int32_t iRam00f7d710 = 0;
-static int32_t iRam00f7d714 = 0;
-static int32_t iRam00f7d718 = 0;
-static int32_t iRam00f7d71c = 0;
-static int32_t iRam00f7d720 = 0;
-static int32_t iRam00f7d724 = 0;
-static int32_t iRam00f7d730 = 0;
-static int32_t iRam00f7d734 = 0;
-static int32_t iRam00f7d978 = 0;
-static int32_t iRam00f7d97c = 0;
-static int32_t iRam00f7d984 = 0;
-static int32_t iRam00f7d98c = 0;
-static int32_t iRam00f7d990 = 0;
-static int32_t iRam00f7d994 = 0;
-static int32_t iRam00f7d998 = 0;
-static int32_t iRam00f7d99c = 0;
-static int32_t iRam00f7d9a0 = 0;
-static int32_t iRam00f7d9a4 = 0;
-static uint32_t uRam00f7d380 = 0;
-static uint32_t uRam00f7d384 = 0;
-static uint32_t uRam00f7d38c = 0;
-static uint32_t uRam00f7d394 = 0;
-static uint32_t uRam00f7d398 = 0;
-static uint32_t uRam00f7d700 = 0;
-static uint32_t uRam00f7d704 = 0;
-static uint32_t uRam00f7d728 = 0;
-static uint32_t uRam00f7d72c = 0;
-static uint32_t uRam00f7d974 = 0;
-static uint32_t uRam00f7d980 = 0;
-static uint32_t uRam00f7d988 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_stub_FixedString_insert(...) { return 0; }
 static inline intptr_t stub_stub_FixedString_release(...) { return 0; }
@@ -137,7 +140,6 @@ static inline intptr_t stub_stub_XMLNode_SetValue(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f08558(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f7d970(...) { return 0; }
 
-static int32_t iRam00f7ce60 = 0;
 static inline intptr_t stub_LayoutFrame_GetSize(...) { return 0; }
 static inline intptr_t stub_LayoutDim_GetX(...) { return 0; }
 static inline intptr_t stub_FloatToInt(...) { return 0; }

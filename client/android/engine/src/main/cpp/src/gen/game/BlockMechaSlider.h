@@ -26,7 +26,7 @@ public:
   virtual undefined4 canAttachedToMecha(int, DirectionType, int, int);  // vt[57] aligned-to-base:SolidBlockMaterial
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:SolidBlockMaterial
   virtual undefined4 convertDirToData(int, int);  // vt[59] aligned-to-base:SolidBlockMaterial
-  virtual void getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&);  // vt[79] aligned-to-base:SolidBlockMaterial
+  virtual uint getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&);  // vt[79] aligned-to-base:SolidBlockMaterial
   // ---- non-virtual member functions ----
   undefined4 newObject();  // 0x006c5314
   void onNotifyVehicleWorld(VehicleWorld*, WCoord const&, int);  // 0x006cd334

@@ -47,8 +47,9 @@ undefined4 BlockPiecePlaque::onTrigger(World*, WCoord const&, DirectionType, Cli
   return (undefined4)0;
 }
 
-void BlockPiecePlaque::canPutOntoFace(WorldProxy*, WCoord const&, int)
+bool BlockPiecePlaque::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
+  return (bool)0;
 }
 
 void BlockPiecePlaque::getRenderColor()

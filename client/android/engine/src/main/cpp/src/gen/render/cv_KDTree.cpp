@@ -25,8 +25,8 @@ cv::KDTree::KDTree()
   this->f0048_u32 = 0u;
   this->f004c_u32 = 0u;
   this->f0050_u32 = 0xffffffffu;
-  this->f0034_u32 = (uint32_t)(uintptr_t)thAt<0x5, uint8_t>(this);
-  this->f0038_u32 = (uint32_t)(uintptr_t)thAt<0xf, uint8_t>(this);
+  this->f0034_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x5);
+  this->f0038_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0xf);
   uVar1 = 0x42ff0000u;
   this->f0054_u32 = 4u;
   this->f000c_u32 = uVar1;
@@ -55,8 +55,8 @@ cv::KDTree::KDTree(cv::_InputArray const&, bool)
   this->f0048_u32 = 0u;
   this->f004c_u32 = 0u;
   this->f0050_u32 = 0xffffffffu;
-  this->f0034_u32 = (uint32_t)(uintptr_t)thAt<0x5, uint8_t>(this);
-  this->f0038_u32 = (uint32_t)(uintptr_t)thAt<0xf, uint8_t>(this);
+  this->f0034_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x5);
+  this->f0038_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0xf);
   uVar1 = 0x42ff0000u;
   this->f0054_u32 = 4u;
   this->f000c_u32 = uVar1;
@@ -85,8 +85,8 @@ cv::KDTree::KDTree(cv::_InputArray const&, cv::_InputArray const&, bool)
   this->f0048_u32 = 0u;
   this->f004c_u32 = 0u;
   this->f0050_u32 = 0xffffffffu;
-  this->f0034_u32 = (uint32_t)(uintptr_t)thAt<0x5, uint8_t>(this);
-  this->f0038_u32 = (uint32_t)(uintptr_t)thAt<0xf, uint8_t>(this);
+  this->f0034_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0x5);
+  this->f0038_u32 = (uint32_t)(uintptr_t)reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(this) + 0xf);
   uVar1 = 0x42ff0000u;
   this->f0054_u32 = 4u;
   this->f000c_u32 = uVar1;

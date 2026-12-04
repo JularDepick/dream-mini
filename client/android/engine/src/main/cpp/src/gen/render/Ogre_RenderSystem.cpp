@@ -7,6 +7,8 @@
 #include "gen/render/Ogre_RenderWindow.h"
 #include "gen/render/render_ptr_slot.h"
 
+static intptr_t iRam00e7c0b0 = 0;
+
 namespace Ogre {
 
 // 构造函数 0x00e7c05c 与析构函数 0x00e7c0b8 写的是全局单例槽

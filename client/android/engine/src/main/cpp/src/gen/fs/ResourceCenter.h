@@ -1,4 +1,5 @@
 // ResourceCenter: 原库 61 个反编译函数 / 头文件 63 个声明 (含 ctor/dtor), 非多态, sizeof 0xec = 236.
+// 32 位 sizeof = 0xec: 字段覆盖 +0x00..+0xeb, 末三字节 mPad00e9[3] 对齐到 0xec.
 // 布局来源: temp/trials/struct-extract + 本文件 ctor(0x00a497cc) / dtor(0x00a428b0) /
 // clearResItemInfoHashMap(0x00a42ba8) 三方交叉验证, 全部为 32 位目标布局.
 //
@@ -22,17 +23,17 @@
 // 32 位容器视图: 每个槽都是 4 字节, 两侧 ABI 宽度一致, sizeof 不随 ABI 变化.
 struct RcVector32
 {
-  unsigned int mSlot[3];
+  unsigned int mSlot[3];   // +0x00..0x0b: start / finish / end_of_storage
 };
 
 struct RcRbTree32
 {
-  unsigned int mSlot[6];
+  unsigned int mSlot[6];   // +0x00..0x17: 分配器 / color / parent / left / right / count
 };
 
 struct RcHashtable32
 {
-  unsigned int mSlot[5];
+  unsigned int mSlot[5];   // +0x00..0x13: 分配器 / buckets / bucket_count / before_begin / size
 };
 
 class ResourceCenter

@@ -15,6 +15,16 @@
 #include <cstdlib>
 #include <cmath>
 #include <new>
+
+static int32_t iRam006c3634 = 0;
+static int32_t iRam006d1b28 = 0;
+static int32_t iRam006d1ba8 = 0;
+static int32_t iRam006d1cd0 = 0;
+static int32_t iRam006d1cd4 = 0;
+static int32_t iRam006d1cd8 = 0;
+static int32_t iRam006d1cdc = 0;
+static uint32_t uRam006d1ce0 = 0;
+
 // 原库 0x00a37a0c 为 operator new(unsigned int) 的 veneer; 解析自 temp/r38veneer/VENEER_ALL.tsv.
 template <typename A> static inline uintptr_t r53_opnew(A n) { return (uintptr_t)::operator new((size_t)n); }
 
@@ -65,14 +75,6 @@ static inline uint64_t ui01_llsl(uint64_t a, uint32_t b) { return a << (b & 63);
 static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (a > b ? 1 : 0); }
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
-static int32_t iRam006c3634 = 0;
-static int32_t iRam006d1b28 = 0;
-static int32_t iRam006d1ba8 = 0;
-static int32_t iRam006d1cd0 = 0;
-static int32_t iRam006d1cd4 = 0;
-static int32_t iRam006d1cd8 = 0;
-static int32_t iRam006d1cdc = 0;
-static uint32_t uRam006d1ce0 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_stub_BackPackGrid_isEmpty(...) { return 0; }
 static inline intptr_t stub_stub_BackPack_getShortcutStartIndex(...) { return 0; }
@@ -175,7 +177,7 @@ undefined4 BlockPhotoFrame::onTrigger(World* p1, WCoord const& p2, DirectionType
 }
 
 // ---- canPutOntoFace @ 006d1b5c
-void BlockPhotoFrame::canPutOntoFace(WorldProxy* p1, WCoord const& p2, int n3)
+bool BlockPhotoFrame::canPutOntoFace(WorldProxy* p1, WCoord const& p2, int n3)
 {
   uintptr_t __b_p1 = (uintptr_t)p1;
   uintptr_t __b_p2 = (uintptr_t)&p2;
@@ -191,7 +193,7 @@ void BlockPhotoFrame::canPutOntoFace(WorldProxy* p1, WCoord const& p2, int n3)
   iStack_14 = *(int *)(iVar1 + 8) + ui01_fldd((uintptr_t)__b_p2, (2) * 4);
   puVar2 = (uint16_t *)((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x14)))(__b_p1,&iStack_1c);
   reinterpret_cast<BlockMaterial *>(*puVar2 & 0xfff)->isNormalCube(0);
-  return;
+  return (bool)0;
 }
 
 // ---- getBlockGeomID @ 006d1b34

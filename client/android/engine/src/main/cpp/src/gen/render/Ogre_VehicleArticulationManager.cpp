@@ -57,10 +57,24 @@ undefined4 Ogre::VehicleArticulationManager::getFocusVehicleArticulation()
   return 0;
 }
 
-int Ogre::VehicleArticulationManager::getVehicleArticulationId(Ogre::VehicleArticulation*)
-
+// ---- getVehicleArticulationId @ 00b212d0
+// 反编译: 铰接车指针为空返回 -1; 否则在 +0xf4/+0xf8 的指针数组里做 std::find_if 等值查找,
+// 命中返回下标 (4 字节步长), 未命中返回 -1.
+int Ogre::VehicleArticulationManager::getVehicleArticulationId(Ogre::VehicleArticulation* articulation)
 {
-  return (int)0;
+  if (articulation == 0) {
+    return -1;
+  }
+  Ogre::VehicleArticulation** begin = reinterpret_cast<Ogre::VehicleArticulation**>(static_cast<uintptr_t>(this->f00f4_u32));
+  Ogre::VehicleArticulation** end = reinterpret_cast<Ogre::VehicleArticulation**>(static_cast<uintptr_t>(this->f00f8_ptr));
+  Ogre::VehicleArticulation** it = begin;
+  while (it != end && *it != articulation) {
+    ++it;
+  }
+  if (it == end) {
+    return -1;
+  }
+  return static_cast<int>(it - begin);
 }
 
 // ---- resetVehicleArticulation#0 @ 00b21150

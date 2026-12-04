@@ -9,6 +9,8 @@
 #include "gen/data/google_protobuf_internal_LogFinisher.h"
 #include "gen/data/google_protobuf_internal_LogMessage.h"
 
+static intptr_t iRam0166de28 = 0;
+
 namespace {
 
 // 原库 Next 的上限比较字 (iRam0166de28) 与最小扩容字 0x10.

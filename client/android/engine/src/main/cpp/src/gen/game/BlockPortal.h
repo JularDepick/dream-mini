@@ -28,7 +28,7 @@ public:
   virtual undefined4 hasActorCollidedWithBlockLogic();  // vt[44]
   virtual undefined4 onActorCollidedWithBlock(World*, WCoord const&, ClientActor*);  // vt[45] aligned-to-base:BasicBlockMaterial
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
-  virtual void canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50] aligned-to-base:BasicBlockMaterial
+  virtual bool canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50] aligned-to-base:BasicBlockMaterial
   virtual undefined4 coverNeighbor(int, SolidBlockMaterial*, int, DirectionType);  // vt[65] aligned-to-base:BasicBlockMaterial
   virtual undefined4 getDrawType();  // vt[67]
   // ---- non-virtual member functions ----

@@ -11,6 +11,10 @@
 #include "gen/th_abi.h"
 #include "gen/game/Ogre.h"
 
+
+
+static intptr_t uRam00fa74d4 = 0;
+
 static int32_t iRam00fa7920 = 0;
 static int32_t iRam00fa7940 = 0;
 static int32_t iRam00fa7f38 = 0;

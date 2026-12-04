@@ -47,14 +47,14 @@ undefined4 BlockColliderEx::onTrigger(World*, WCoord const&, DirectionType, Clie
 }
 
 // ---- getFaceMtl @ 00d9d96c ----
-void BlockColliderEx::getFaceMtl(BiomeDef const *arg1, DirectionType, int arg3, BlockVector &arg4)
+uint BlockColliderEx::getFaceMtl(BiomeDef const *arg1, DirectionType d2, int arg3, BlockVector &arg4)
 {
   // 原库在 +0x58 非空时, 按 (面序号 + 0x16) 取表里的一项写进材质输出;
-  // 另外还按 (方向 + 0x2a) 取一项作为返回值, 具名声明为 void, 该返回值无处回传.
+  // 返回值按 (方向 + 0x2a) 取一项 (契约订正后由本函数返回).
   if (*thAt<0x58, int>(this) != 0) {
     *reinterpret_cast<int *>(&arg4) = *reinterpret_cast<int *>(reinterpret_cast<char *>(this) + thOffset<4>() + (arg3 + 0x16) * 4 + 4);
   }
-  return;
+  return (uint)*(uint32_t *)((uintptr_t)this + ((uint32_t)d2 + 0x2a) * 4);
 }
 
 // ---- newObject @ 006c4c08

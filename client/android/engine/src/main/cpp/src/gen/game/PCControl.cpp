@@ -171,8 +171,11 @@ void PCControl::setReversalY(int arg1)
   return;
 }
 
-void PCControl::setSensitivity(int)
+void PCControl::setSensitivity(int arg1)
 {
+  /* 原库: i2f(arg) / 50.0f + 2.0f, 结果按 32 位位模式存进 +0xd0. */
+  f00d0_u32 = rb_fb(static_cast<float>(arg1) / 50.0f + 2.0f);
+  return;
 }
 
 // ---- setSensitivity2 @ 00a3d7f8

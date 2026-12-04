@@ -21,6 +21,7 @@ const int kOriginalStringObjectSize = 4;
 google::protobuf::UnknownFieldSet::UnknownFieldSet()
     : fields_(0)
 {
+  fields_ = 0;
 }
 
 // ---- ~UnknownFieldSet @ 0x016690fa (34 字节)

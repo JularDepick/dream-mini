@@ -63,6 +63,18 @@ void AIPlayerPanic::reset()
 
 void AIPlayerPanic::update()
 {
+  ClientActor *const mob = reinterpret_cast<ClientActor *>((uintptr_t)f0008_ptr);
+  NavigationPath *const path =
+      reinterpret_cast<NavigationPath *>(*(uint32_t *)((uintptr_t)f0008_ptr + 0xbc));
+
+  mob->setToAttackTarget(0);
+  if (path->noPath() != 0) {
+    reinterpret_cast<ActorLocoMotion *>(*(uint32_t *)((uintptr_t)f0008_ptr + 0xa8))
+        ->findRandTargetBlock(*reinterpret_cast<WCoord *>(&f0024_u32), 5, 4, 0, 10);
+    path->tryMoveTo((int)f0024_u32, (int)f0028_u32, (int)f002c_u32,
+                    *reinterpret_cast<float const *>(&f000c_u32), -1, -1, false);
+  }
+  f0014_u32 = f0014_u32 - 1;
 }
 
 undefined4 AIPlayerPanic::canInterruptedByInteract()

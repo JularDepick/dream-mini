@@ -216,7 +216,7 @@ void GameCamera::stopAnim()
 void GameCamera::tick()
 {
   // +0x5c 处持有相机模型, 有实例才推进.
-  uintptr_t model = *thAt<0x5c, uintptr_t>(this);
+  uintptr_t model = *reinterpret_cast<uintptr_t*>(reinterpret_cast<char*>(this) + 0x5c);
   if (model != 0) {
     reinterpret_cast<CameraModel *>(model)->tick();
   }

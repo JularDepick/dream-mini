@@ -5,8 +5,10 @@
 #include "gen/game/World.h"
 #include <new>
 
-/* 原库 0x00dc24e0 处的全局槽: 指向事件队列单例指针的二级槽, 转写侧持零初值副本. */
+
 static int32_t iRam00dc24e0 = 0;
+
+/* 原库 0x00dc24e0 处的全局槽: 指向事件队列单例指针的二级槽, 转写侧持零初值副本. */
 
 BlockJarEx::BlockJarEx()
 {

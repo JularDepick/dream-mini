@@ -18,7 +18,7 @@ public:
   virtual int getClassName() const;  // vt[5]
   virtual int getGeomName();  // vt[7]
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]
-  virtual void hasSolidTopSurface(int);  // vt[26] aligned-to-base:ModelBlockMaterial
+  virtual bool hasSolidTopSurface(int);  // vt[26] aligned-to-base:ModelBlockMaterial
   virtual void onBlockPlacedBy(World*, WCoord const&, ClientPlayer*);  // vt[40]
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:ModelBlockMaterial

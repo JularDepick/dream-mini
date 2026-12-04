@@ -54,8 +54,9 @@ undefined4 LogBlockMaterial::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-void LogBlockMaterial::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&)
+uint LogBlockMaterial::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&)
 {
+  return (uint)0;
 }
 
 // ---- newObject @ 006c42a0 ----

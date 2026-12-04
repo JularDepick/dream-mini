@@ -19,7 +19,7 @@ public:
   virtual void createBlockMesh(BaseSection*, WCoord const&, SectionMesh*);  // vt[9]
   virtual undefined4 createBlockProtoMesh(int);  // vt[12] aligned-to-base:CubeBlockMaterial
   virtual undefined4 getDrawType();  // vt[67] aligned-to-base:CubeBlockMaterial
-  virtual void getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&);  // vt[79]
+  virtual uint getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&);  // vt[79]
   virtual undefined4 getTextureType();  // vt[82]
   // ---- non-virtual member functions ----
   undefined4 newObject();  // 0x006c5648

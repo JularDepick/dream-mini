@@ -289,7 +289,7 @@ void BaseSettingManager::setPlayerBaseModelData(char const* param_2, int param_3
       return;
     }
   }
-  reinterpret_cast<PlayerSetter *>((uintptr_t)*thAt<0x4, uint32_t>(this))->setBaseModelData(reinterpret_cast<char const *>((uintptr_t)p1));
+  reinterpret_cast<PlayerSetter *>((uintptr_t)*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x4))->setBaseModelData(reinterpret_cast<char const *>((uintptr_t)p1));
   return;
 }
 

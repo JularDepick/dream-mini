@@ -9,6 +9,8 @@
 #include "gen/game/ClientActorMgr.h"
 #include "gen/th_abi.h"
 
+
+
 static int32_t iRam006ba61c = 0;
 
 AISitbyItem::AISitbyItem()

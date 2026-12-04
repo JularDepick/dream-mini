@@ -2,6 +2,8 @@
 // class: WorldList
 #include "gen/game/WorldList.h"
 #include "gen/game/_rebuild32.h"
+#include <cstring>
+#include "gen/game/WorldDesc.h"
 
 // ---- WorldList @ 0x00a33740 ----
 WorldList::WorldList()
@@ -27,8 +29,32 @@ void WorldList::clear()
 {
 }
 
-void WorldList::deleteWorldDesc(long long)
+void WorldList::deleteWorldDesc(long long id)
 {
+  /* +0x00/+0x04 是 std::vector<WorldDesc*> 的 begin/end; 世界 id 落在 WorldDesc 头 8 字节. */
+  uint32_t const lo = (uint32_t)(uint64_t)id;
+  uint32_t const hi = (uint32_t)((uint64_t)id >> 32);
+  uint32_t *p = (uint32_t *)(uintptr_t)this->f0000_u32;
+  uint32_t *end = (uint32_t *)(uintptr_t)this->f0004_ptr;
+  for (;;) {
+    if (p == end) {
+      return;
+    }
+    WorldDesc *const cand = (WorldDesc *)(uintptr_t)*p;
+    if ((cand->f0000_u32 == lo) && (cand->f0004_u32 == hi)) {
+      break;
+    }
+    p = p + 1;
+  }
+  WorldDesc *const desc = (WorldDesc *)(uintptr_t)*p;
+  delete desc;
+  *p = 0;
+  end = (uint32_t *)(uintptr_t)this->f0004_ptr;
+  if ((p + 1 != end) && ((((char *)end - (char *)(p + 1)) >> 2) != 0)) {
+    memmove(p, p + 1, (size_t)((char *)end - (char *)(p + 1)));
+    end = (uint32_t *)(uintptr_t)this->f0004_ptr;
+  }
+  this->f0004_ptr = (unsigned int)(uintptr_t)(end - 1);
 }
 
 int * WorldList::findWorldDesc(long long)

@@ -2,6 +2,10 @@
 // class: physx::pvdsdk::MetaDataProvider
 #include "gen/physics/physx_pvdsdk_MetaDataProvider.h"
 
+#include "gen/th_abi.h"
+#include "gen/physics/physx_ptr_slot.h"
+#include "gen/physics/physx_shdfnd_MutexImpl.h"
+
 physx::pvdsdk::MetaDataProvider::MetaDataProvider()
 {
 }
@@ -18,9 +22,14 @@ void physx::pvdsdk::MetaDataProvider::release()
 {
 }
 
+// ---- lock @ 0x0160fba8
+// 原库: 先对 +0x08 槽持有的互斥量加锁, 再返回 +0x04 槽的值.
 undefined4 physx::pvdsdk::MetaDataProvider::lock()
 {
-  return (undefined4)0;
+  physx::shdfnd::MutexImpl* const mutex = static_cast<physx::shdfnd::MutexImpl*>(
+      physx_rt::ptrSlotGet(*thAt<0x8, unsigned int>(this)));
+  mutex->lock();
+  return *thAt<0x4, unsigned int>(this);
 }
 
 void physx::pvdsdk::MetaDataProvider::unlock()

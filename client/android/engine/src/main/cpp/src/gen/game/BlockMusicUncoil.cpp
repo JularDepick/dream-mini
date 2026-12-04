@@ -3,6 +3,7 @@
 #include "gen/game/BlockMusicUncoil.h"
 #include "gen/game/EffectManager.h"
 #include "gen/fullrt.h"
+
 extern "C" int32_t iRam006c4a78;
 extern "C" int32_t iRam006cfa80;
 extern "C" int32_t iRam006cfcf0;

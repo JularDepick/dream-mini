@@ -32,7 +32,7 @@ public:
   undefined4 getTickRandomly() override;                                            // vt[32]
   void onBlockRemoved(World *w1, WCoord const &p2, int n3, int n4) override;         // vt[38]
   /* 基类该槽登记成 void; 原库这里按 r0 返回所选材质指针, 返回类型随基类声明, 调用方读 r0. */
-  void getFaceMtl(BiomeDef const *p1, DirectionType d2, int n3, BlockVector &v4) override;  // vt[79]
+  uint getFaceMtl(BiomeDef const *p1, DirectionType d2, int n3, BlockVector &v4) override;  // vt[79]
   undefined4 getBlockHeight(int n1) override;                                       // vt[80]
 
   /* ---- 非虚函数 ---- */

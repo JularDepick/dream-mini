@@ -2,6 +2,7 @@
 // class: HomelandColorHerbMaterial
 #include "gen/game/HomelandColorHerbMaterial.h"
 #include "gen/th_abi.h"
+#include "gen/game/RenderBlockMaterial.h"
 
 // ---- HomelandColorHerbMaterial @ 00dbcdcc ----
 HomelandColorHerbMaterial::HomelandColorHerbMaterial()
@@ -37,9 +38,28 @@ void HomelandColorHerbMaterial::createBlockMesh(BaseSection*, WCoord const&, Sec
 {
 }
 
-undefined4 HomelandColorHerbMaterial::getDestroyTexture(Block*, BlockTexDesc&)
+undefined4 HomelandColorHerbMaterial::getDestroyTexture(Block* a1, BlockTexDesc& a2)
 {
-  return (undefined4)0;
+  uint8_t *const desc = reinterpret_cast<uint8_t *>(&a2);
+  uint32_t const blockWord = (uint32_t)(*(uint16_t *)(uintptr_t)a1);
+  RenderBlockMaterial *rm;
+  int32_t iVar1;
+
+  *reinterpret_cast<uint32_t *>(desc) = 1;
+  desc[4] = 0;
+  if ((blockWord >> 12) == 0) {
+    rm = reinterpret_cast<RenderBlockMaterial *>((uintptr_t)f00b0_u32);
+    iVar1 = (int32_t)rm->f0024_u32;
+  }
+  else {
+    rm = reinterpret_cast<RenderBlockMaterial *>((uintptr_t)f00ac_u32);
+    iVar1 = (int32_t)rm->f0024_u32;
+  }
+  if (iVar1 == 0) {
+    rm->gainResource(2);
+    iVar1 = (int32_t)rm->f0024_u32;
+  }
+  return (undefined4)iVar1;
 }
 
 // ---- hasContainer @ 00dbcba8

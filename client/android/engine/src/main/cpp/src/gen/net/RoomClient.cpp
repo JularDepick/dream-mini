@@ -10,6 +10,83 @@
 #include "ogre/utils/OgreLockSection.h"
 #include "gen/net/RakNet_RakPeerInterface.h"
 
+#include <cstring>
+
+static intptr_t iRam00851ad0 = 0;
+static intptr_t iRam00851ad4 = 0;
+static intptr_t iRam00851ae4 = 0;
+static intptr_t iRam00851ae8 = 0;
+static intptr_t iRam00851af8 = 0;
+static intptr_t iRam00851afc = 0;
+static intptr_t iRam00851b00 = 0;
+static intptr_t iRam00851b08 = 0;
+static intptr_t iRam00851b10 = 0;
+static intptr_t iRam00851b14 = 0;
+static intptr_t iRam00851b20 = 0;
+static intptr_t iRam00851b24 = 0;
+static intptr_t iRam00851b28 = 0;
+static intptr_t iRam00851b2c = 0;
+static intptr_t iRam00851b30 = 0;
+static intptr_t iRam00851b34 = 0;
+static intptr_t iRam00851edc = 0;
+static intptr_t iRam0085239c = 0;
+static intptr_t iRam0085248c = 0;
+static intptr_t iRam00852490 = 0;
+static intptr_t iRam00852814 = 0;
+static intptr_t iRam00853260 = 0;
+static intptr_t iRam008532a8 = 0;
+static intptr_t iRam008532b0 = 0;
+static intptr_t iRam008539d4 = 0;
+static intptr_t iRam008539f0 = 0;
+static intptr_t iRam00853ff8 = 0;
+static intptr_t iRam00853ffc = 0;
+static intptr_t iRam00854768 = 0;
+static intptr_t iRam00854d80 = 0;
+static intptr_t iRam00854da4 = 0;
+static intptr_t iRam00854df4 = 0;
+static intptr_t iRam00854e00 = 0;
+static intptr_t iRam00855264 = 0;
+static intptr_t iRam008552a4 = 0;
+static intptr_t iRam008552d8 = 0;
+static intptr_t iRam008552e4 = 0;
+static intptr_t iRam00856ff4 = 0;
+static intptr_t iRam00857004 = 0;
+static intptr_t iRam008575c8 = 0;
+static intptr_t iRam008575d4 = 0;
+static intptr_t iRam00858194 = 0;
+static intptr_t iRam008581b4 = 0;
+static intptr_t iRam008581cc = 0;
+static intptr_t iRam00858554 = 0;
+static intptr_t iRam0085855c = 0;
+static intptr_t iRam00858de4 = 0;
+static intptr_t iRam00858de8 = 0;
+static intptr_t iRam0085a480 = 0;
+static intptr_t iRam0085a848 = 0;
+static intptr_t iRam0085a860 = 0;
+static intptr_t iRam0085ac70 = 0;
+static intptr_t iRam0085ac78 = 0;
+static intptr_t iRam0085b620 = 0;
+static intptr_t iRam0085bb50 = 0;
+static intptr_t iRam0085c3b8 = 0;
+static intptr_t iRam0085c3c8 = 0;
+static intptr_t iRam0085cf40 = 0;
+static intptr_t iRam0085e010 = 0;
+static intptr_t iRam0085e014 = 0;
+static intptr_t iRam0085ef98 = 0;
+static intptr_t iRam0085efa0 = 0;
+static intptr_t iRam0085f0d0 = 0;
+static intptr_t iRam0085f448 = 0;
+static intptr_t iRam0085f44c = 0;
+static intptr_t iRam0085f45c = 0;
+static intptr_t iRam0085f464 = 0;
+static intptr_t iRam0085f594 = 0;
+static intptr_t iRam0085f7dc = 0;
+static intptr_t iRam0085fba0 = 0;
+static intptr_t uRam00856e04 = 0;
+static intptr_t uRam008573f8 = 0;
+static intptr_t uRam0085efa4 = 0;
+static intptr_t uRam0085f468 = 0;
+
 // ---- RoomClient @ 00851778
 RoomClient::RoomClient()
 {
@@ -22,7 +99,7 @@ RoomClient::RoomClient()
   __nf<uint32_t>(this, 0x4) = 0;
   __nf<uint32_t>(this, 0x8) = 0;
   __nf<uint8_t>(this, 0x3) = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 0x162));
+  __unres(((uintptr_t)((uintptr_t)this) + 0x588));
   // 未还原: *(undefined4 *)((int)param_1 + iRam00851ad4) = 0xffffffff;
   iVar1 = (uintptr_t)((uintptr_t)this) + __unres();
   __nf<uint32_t>(this, 0x5b4) = iVar1;
@@ -83,7 +160,7 @@ RoomClient::RoomClient()
   __nf<uint32_t>(this, 0x690) = 0;
   // 未还原: *(undefined4 *)((int)param_1 + iRam00851b10) = 0;
   __nf<uint32_t>(this, 0x6a0) = iVar3;
-  __nf<uint8_t>(this, 0x1aa) = 0;
+  __nf<uint8_t>(this, 0x6a8) = 0;
   iVar3 = __unres();
   // 未还原: *(undefined4 *)((int)param_1 + iRam00851b14) = 0;
   // 未还原: *(undefined4 *)((int)param_1 + iVar3 + 4) = 0;
@@ -91,7 +168,7 @@ RoomClient::RoomClient()
   __nf<uint32_t>(this, 0x6b8) = 0;
   __nf<uint32_t>(this, 0x6bc) = 0;
   __nf<uint32_t>(this, 0x6c0) = 0;
-  __unres((uintptr_t)((uintptr_t)this) + __unres(),iVar1 + 0x85189c,((uintptr_t)auStack_2c),((uintptr_t)auStack_2c),((uintptr_t)auStack_2c), iVar2,iVar4,((uintptr_t)((uintptr_t)this) + 0x1ae));
+  __unres((uintptr_t)((uintptr_t)this) + __unres(),iVar1 + 0x85189c,((uintptr_t)auStack_2c),((uintptr_t)auStack_2c),((uintptr_t)auStack_2c), iVar2,iVar4,((uintptr_t)((uintptr_t)this) + 0x6b8));
   __unres((uintptr_t)((uintptr_t)this) + __unres());
   // 未还原: *(undefined4 *)((int)param_1 + iRam00851b20) = 0;
   __nf<uint32_t>(this, 0x5a0) = 0;
@@ -109,7 +186,7 @@ RoomClient::RoomClient()
   // 未还原: *(undefined4 *)((int)param_1 + iRam00851b34) = 0;
   __nf<uint32_t>(this, 0x698) = 0;
   __nf<uint32_t>(this, 0x6c8) = 0;
-  __nf<uint8_t>(this, 0x1b4) = 0;
+  __nf<uint8_t>(this, 0x6d0) = 0;
   return;
 }
 
@@ -166,7 +243,7 @@ RoomClient::~RoomClient()
   iVar2 = iVar3;
   if (iVar3 != 0) {
   do {
-  __unres(((uintptr_t)((uintptr_t)this) + 0x19a),((uint32_t)__unres()));
+  __unres(((uintptr_t)((uintptr_t)this) + 0x668),((uint32_t)__unres()));
   iVar3 = ((uint32_t)__unres());
   iVar4 = ((uint32_t)__unres()) + -0xc;
   if ((iVar4 == iVar5) || (iVar1 = __unres(((uint32_t)__unres()) + -4,0xffffffff), 0 < iVar1)) {
@@ -224,7 +301,7 @@ RoomClient::~RoomClient()
   iVar3 = __nf<uint32_t>(this, 0x620);
   while (iVar2 = iVar3, iVar3 != 0) {
   while( true ) {
-  __unres(((uintptr_t)((uintptr_t)this) + 0x186),((uint32_t)__unres()));
+  __unres(((uintptr_t)((uintptr_t)this) + 0x618),((uint32_t)__unres()));
   iVar3 = ((uint32_t)__unres());
   iVar4 = ((uint32_t)__unres()) + -0xc;
   if ((iVar4 == iVar5) || (iVar1 = __unres(((uint32_t)__unres()) + -4,0xffffffff), 0 < iVar1)) break;
@@ -238,16 +315,16 @@ RoomClient::~RoomClient()
   LAB_00851dd0:
   iVar3 = __nf<uint32_t>(this, 0x608);
   while (iVar3 != 0) {
-  __unres(((uintptr_t)((uintptr_t)this) + 0x180),((uint32_t)__unres()));
+  __unres(((uintptr_t)((uintptr_t)this) + 0x600),((uint32_t)__unres()));
   iVar2 = ((uint32_t)__unres());
   __unres(iVar3);
   iVar3 = iVar2;
   }
-  __unres(((uintptr_t)((uintptr_t)this) + 0x17a));
+  __unres(((uintptr_t)((uintptr_t)this) + 0x5e8));
   iVar3 = __nf<uint32_t>(this, 0x5c8);
   while (iVar2 = iVar3, iVar3 != 0) {
   while( true ) {
-  __unres(((uintptr_t)((uintptr_t)this) + 0x170),((uint32_t)__unres()));
+  __unres(((uintptr_t)((uintptr_t)this) + 0x5c0),((uint32_t)__unres()));
   iVar3 = ((uint32_t)__unres());
   iVar4 = ((uint32_t)__unres()) + -0xc;
   if ((iVar4 == iVar5) || (iVar1 = __unres(((uint32_t)__unres()) + -4,0xffffffff), 0 < iVar1)) break;
@@ -261,7 +338,7 @@ RoomClient::~RoomClient()
   LAB_00851e5c:
   iVar3 = __nf<uint32_t>(this, 0x5b0);
   while (iVar3 != 0) {
-  __unres(((uintptr_t)((uintptr_t)this) + 0x16a),((uint32_t)__unres()));
+  __unres(((uintptr_t)((uintptr_t)this) + 0x5a8),((uint32_t)__unres()));
   iVar5 = ((uint32_t)__unres());
   __unres(iVar3);
   iVar3 = iVar5;
@@ -480,7 +557,12 @@ bool RoomClient::connectNearbyLan()
 }
 
 // ---- createRoom @ 008601ec
-void RoomClient::createRoom(int n1, tagRoomInfo const& p2, int n3, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p4)
+// 先置 this+0x64c=1 / this+0x64d=0 (字面池 0x00860328=0x64c, 0x0086032c=0x64d), 清空 this+0x600 的
+// 容器 (节点头 +0x604 即 0x00860330), 头槽写回 this+0x60c (0x00860334), 计数 +0x608 / 尾槽 +0x610 /
+// +0x614 归零; 再把房间信息整块抄 0x578 字节到 this+0x10 (0106024e movs r2,#0xaf; lsls r2,#3 -> 0x578);
+// 名字校验写 this+0x38; 房号写 this+0x6a4 (0x0086033c); 房名串走 this+0x6a0;
+// 非局域网分支 (this+0xc == 0) 另清 this+0x5dc (0x00860340) / 0x5e0 (0xbc<<3) / 0x5e4 (0x00860344).
+undefined4 RoomClient::createRoom(int n1, tagRoomInfo const& p2, int n3, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p4)
 {
   uint32_t uVar1 = 0;
   uint32_t uVar2 = 0;
@@ -491,42 +573,46 @@ void RoomClient::createRoom(int n1, tagRoomInfo const& p2, int n3, _cg_tmpl_std_
   uint8_t auStack_28[4];
   int32_t iStack_24 = 0;
   iVar3 = __unres() + 0x860200;
-  // 未还原: *(undefined1 *)(param_1 + iRam00860328) = 1;
-  // 未还原: *(undefined1 *)(param_1 + iRam0086032c) = 0;
+  __nf<uint8_t>(this, 0x64c) = 1;
+  __nf<uint8_t>(this, 0x64d) = 0;
   iVar4 = __nf<int32_t>(this, 0x608);
   while (iVar4 != 0) {
-  __unres(((uintptr_t)((uintptr_t)this) + 0x600),((uint32_t)__unres()));
-  iVar6 = ((uint32_t)__unres());
+  __unres(((uintptr_t)((uintptr_t)this) + 0x600),__nf<uint32_t>((void *)(uintptr_t)iVar4, 0xc));
+  iVar6 = __nf<int32_t>((void *)(uintptr_t)iVar4, 0x8);
   __unres(iVar4);
   iVar4 = iVar6;
   }
-  iVar4 = ((uintptr_t)this) + __unres();
-  // 未还原: *(int *)(param_1 + iRam00860334) = iVar4;
+  iVar4 = (int32_t)(uintptr_t)raw_at(this, 0x604);
+  __nf<int32_t>(this, 0x60c) = iVar4;
   __nf<uint32_t>(this, 0x608) = 0;
   __nf<int32_t>(this, 0x610) = iVar4;
   __nf<uint32_t>(this, 0x614) = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 0x10),p2,0x578);
-  puVar5 = ((uint32_t)__unres());
-  __unres(((uint32_t)__unres()),((uintptr_t)((uintptr_t)this) + 0x38));
-  // 未还原: *(undefined4 *)(param_1 + iRam0086033c) = *param_3;
-  __unres(((uintptr_t)((uintptr_t)this) + 0x6a0),p4);
+  memcpy(raw_at(this, 0x10), &p2, 0x578);
+  puVar5 = __nf<uint32_t>((void *)(uintptr_t)iVar3, 0x0);
+  __unres(__nf<uint32_t>((void *)puVar5, 0x0),raw_at(this, 0x38));
+  __nf<uint32_t>(this, 0x6a4) = __nf<uint32_t>((void const *)&p2, 0x0);
+  __unres(raw_at(this, 0x6a0),p4);
   if (__nf<int8_t>(this, 0xc) == '\0') {
-  uVar1 = ((uint32_t)__unres());
-  // 未还原: *(undefined4 *)(param_1 + iRam00860340) = 0;
+  uVar1 = __nf<uint32_t>((void *)puVar5, 0x0);
+  __nf<uint32_t>(this, 0x5dc) = 0;
   __nf<uint32_t>(this, 0x5e0) = 0;
-  // 未还原: *(undefined4 *)(param_1 + iRam00860344) = 0;
-  uVar1 = __unres(uVar1);
-// 编译降级: uVar2 = __unres(*((uint32_t)__unres()));
+  __nf<uint32_t>(this, 0x5e4) = 0;
+  uVar1 = (uint32_t)__unres(uVar1);
+  // 游客模式来自 PermitsManager 单例 (010602a0 ldr r3,[r2,r3] / 010602a2 ldr r0,[r3] / bl 0xa6e73c),
+  // 单例表经全局基址双间接, 保持占位.
+  uVar2 = (uint32_t)__unres();
   __unres(&iStack_24,p4);
-  uVar1 = __unres(((uintptr_t)this),p2,uVar1,uVar2,&iStack_24);
-  if ((iStack_24 + -0xc != ((uint32_t)__unres())) && (iVar4 = __unres(iStack_24 + -4,0xffffffff), iVar4 < 1)) {
+  uVar1 = (uint32_t)__unres(((uintptr_t)this),&p2,uVar1,uVar2,&iStack_24);
+  if ((iStack_24 + -0xc != __nf<int32_t>((void *)(uintptr_t)iVar3, 0x0)) && (iVar4 = (int32_t)__unres(iStack_24 + -4,0xffffffff), iVar4 < 1)) {
   __unres(iStack_24 + -0xc,auStack_28);
   }
   }
   else {
-  uVar1 = __unres(((uintptr_t)this),n1,p2);
+  uVar1 = (uint32_t)__unres(((uintptr_t)this),n1,&p2);
   }
-  return;
+  // 0x008601ec: dec 末句 return uVar1; (uVar1 分别取自 reqCreateRoom / updateRoom 的 r0),
+  // 返回前 0x008603f4 adds r0,r4,#0x0 给 r0 赋该值.
+  return (undefined4)uVar1;
 }
 
 // ---- deleteRoom @ 008543d0
@@ -554,21 +640,26 @@ undefined4 RoomClient::disconnect()
 }
 
 // ---- doUpdateHeartbeatHttp @ 00855410
+// 分支标志按字节读 this+0x64c (字面池 0x0085544c / 00855416 ldrb r3,[r0,r3]);
+// 房间号按字读 this+0x69c (字面池 0x00855458 / 00855442 ldr r2,[r4,r3]);
+// 两处 getUin 的接收者是 .bss 单例 (字面池 0x00855450 / 0x00855454 经 pc 相对二次取址).
 void RoomClient::doUpdateHeartbeatHttp()
 {
   uint32_t uVar1 = 0;
-  if (((uint32_t)__unres()) == '\0') {
-// 编译降级: uVar1 = __unres(*((uint32_t)__unres()));
+  if (__nf<uint8_t>(this, 0x64c) == 0) {
+  uVar1 = __unres();
   __unres(((uintptr_t)this),uVar1);
   }
   else {
-// 编译降级: uVar1 = __unres(*((uint32_t)__unres()));
-  __unres(((uintptr_t)this),uVar1,((uint32_t)__unres()));
+  uVar1 = __unres();
+  __unres(((uintptr_t)this),uVar1,__nf<uint32_t>(this, 0x69c));
   }
   return;
 }
 
 // ---- findHostAddrByUin @ 00850ad4
+// 红黑树查 uin: 根 this+0x5b0, 头哨兵 this+0x5ac (字面池 0x00850b14=0x5ac),
+// 节点键 +0x10, 左右子 +0x8/+0xc, 命中返回节点 +0x14 起的地址块.
 int RoomClient::findHostAddrByUin(int n1)
 {
   uintptr_t piVar1 = 0;
@@ -576,21 +667,24 @@ int RoomClient::findHostAddrByUin(int n1)
   int32_t iVar3 = 0;
   int32_t iVar4 = 0;
   if (__nf<int32_t>(this, 0x5b0) != 0) {
-  iVar3 = ((uintptr_t)this) + __unres();
+  iVar3 = (int32_t)(uintptr_t)raw_at(this, 0x5ac);
   iVar2 = __nf<int32_t>(this, 0x5b0);
-  do {
-  while (iVar4 = iVar2, n1 <= ((uint32_t)__unres())) {
+  for (;;) {
+  for (;;) {
+  iVar4 = iVar2;
+  if (!(n1 <= __nf<int32_t>((void *)(uintptr_t)iVar4, 0x10))) break;
   iVar3 = iVar4;
-  iVar2 = ((uint32_t)__unres());
-  if (((uint32_t)__unres()) == 0) goto LAB_00850afe;
+  iVar2 = __nf<int32_t>((void *)(uintptr_t)iVar4, 0x8);
+  if (iVar2 == 0) goto LAB_00850afe;
   }
   piVar1 = (uintptr_t)(iVar4 + 0xc);
   iVar4 = iVar3;
-  iVar2 = ((uint32_t)__unres());
-  } while (((uint32_t)__unres()) != 0);
+  iVar2 = __nf<int32_t>((void *)piVar1, 0x0);
+  if (iVar2 == 0) break;
+  }
   LAB_00850afe:
-  if (((uintptr_t)this) + __unres() != iVar4) {
-  if (n1 < ((uint32_t)__unres())) {
+  if ((int32_t)((uintptr_t)this + 0x5ac) != iVar4) {
+  if (n1 < __nf<int32_t>((void *)(uintptr_t)iVar4, 0x10)) {
   return 0;
   }
   return iVar4 + 0x14;
@@ -716,6 +810,7 @@ undefined4 RoomClient::getRoomServer()
 }
 
 // ---- getRoomServerByUin @ 00850c8c
+// 与 findHostAddrByUin 同形: 根 this+0x670, 头哨兵 this+0x66c (字面池 0x00850ccc=0x66c).
 int RoomClient::getRoomServerByUin(int n1)
 {
   uintptr_t piVar1 = 0;
@@ -723,21 +818,24 @@ int RoomClient::getRoomServerByUin(int n1)
   int32_t iVar3 = 0;
   int32_t iVar4 = 0;
   if (__nf<int32_t>(this, 0x670) != 0) {
-  iVar3 = ((uintptr_t)this) + __unres();
+  iVar3 = (int32_t)(uintptr_t)raw_at(this, 0x66c);
   iVar2 = __nf<int32_t>(this, 0x670);
-  do {
-  while (iVar4 = iVar2, n1 <= ((uint32_t)__unres())) {
+  for (;;) {
+  for (;;) {
+  iVar4 = iVar2;
+  if (!(n1 <= __nf<int32_t>((void *)(uintptr_t)iVar4, 0x10))) break;
   iVar3 = iVar4;
-  iVar2 = ((uint32_t)__unres());
-  if (((uint32_t)__unres()) == 0) goto LAB_00850cb6;
+  iVar2 = __nf<int32_t>((void *)(uintptr_t)iVar4, 0x8);
+  if (iVar2 == 0) goto LAB_00850cb6;
   }
   piVar1 = (uintptr_t)(iVar4 + 0xc);
   iVar4 = iVar3;
-  iVar2 = ((uint32_t)__unres());
-  } while (((uint32_t)__unres()) != 0);
+  iVar2 = __nf<int32_t>((void *)piVar1, 0x0);
+  if (iVar2 == 0) break;
+  }
   LAB_00850cb6:
-  if (((uintptr_t)this) + __unres() != iVar4) {
-  if (n1 < ((uint32_t)__unres())) {
+  if ((int32_t)((uintptr_t)this + 0x66c) != iVar4) {
+  if (n1 < __nf<int32_t>((void *)(uintptr_t)iVar4, 0x10)) {
   return 0;
   }
   return iVar4 + 0x14;
@@ -775,7 +873,8 @@ undefined4 RoomClient::getRoomServerUrl(GameNetCfg const* p1)
 }
 
 // ---- getRooms @ 0085e6bc
-void RoomClient::getRooms(int n1, int n2, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p3, int n4, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p5)
+// 参数串成员在 this+0x6c4 (字面池 0x0085e780 = 0x000006c4, 0085e6c8 adds r0,r0,r3 后 blx 0xa37a18).
+undefined4 RoomClient::getRooms(int n1, int n2, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p3, int n4, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p5)
 {
   uint32_t uVar1 = 0;
   int32_t iVar2 = 0;
@@ -784,7 +883,7 @@ void RoomClient::getRooms(int n1, int n2, _cg_tmpl_std_basic_string_char_std_cha
   int32_t iStack_20 = 0;
   int32_t aiStack_1c[4];
   iVar3 = __unres();
-  __unres(((uintptr_t)this) + __unres(),p5);
+  __unres(raw_at(this, 0x6c4),p5);
   if (__nf<int8_t>(this, 0xc) == '\0') {
   __unres(&iStack_20,p3);
   __unres(((uintptr_t)aiStack_1c),p5);
@@ -800,11 +899,12 @@ void RoomClient::getRooms(int n1, int n2, _cg_tmpl_std_basic_string_char_std_cha
   else {
   uVar1 = __unres(((uintptr_t)this));
   }
-  return;
+  // 0x0085e6bc: dec 写作 return uVar1; 返回前 0x0085e75a adds r0,r4,#0x0 给 r0 赋该值.
+  return (undefined4)uVar1;
 }
 
 // ---- getRoomsByGamelabel @ 0085e7bc
-void RoomClient::getRoomsByGamelabel(int n1, int n2, int n3, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p4, int n5, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p6)
+undefined4 RoomClient::getRoomsByGamelabel(int n1, int n2, int n3, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p4, int n5, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p6)
 {
   uint32_t uVar1 = 0;
   int32_t iVar2 = 0;
@@ -813,7 +913,7 @@ void RoomClient::getRoomsByGamelabel(int n1, int n2, int n3, _cg_tmpl_std_basic_
   int32_t iStack_20 = 0;
   int32_t iStack_1c = 0;
   iVar3 = __unres();
-  __unres(((uintptr_t)this) + __unres(),p6);
+  __unres(raw_at(this, 0x6c4),p6);
   if (__nf<int8_t>(this, 0xc) == '\0') {
   __unres(&iStack_20,p4);
   __unres(&iStack_1c,p6);
@@ -829,13 +929,15 @@ void RoomClient::getRoomsByGamelabel(int n1, int n2, int n3, _cg_tmpl_std_basic_
   else {
   uVar1 = __unres(((uintptr_t)this));
   }
-  return;
+  // 0x0085e7bc: dec 写作 return uVar1;, 返回前 0x0085e7eb adds r0,r4,#0x0 同上.
+  return (undefined4)uVar1;
 }
 
 // ---- getRoomsByUins @ 0085e78c
+// 参数串成员在 this+0x6c4 (字面池 0x0085e7b8 = 0x000006c4, 0085e798 adds r0,r0,r3 后 blx 0xa37a18).
 void RoomClient::getRoomsByUins(int n1, int* p2, int n3, int n4, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p5)
 {
-  __unres(((uintptr_t)this) + __unres(),p5);
+  __unres(raw_at(this, 0x6c4),p5);
   if (__nf<int8_t>(this, 0xc) == '\0') {
   __unres(((uintptr_t)this),p2,n3);
   }
@@ -1119,9 +1221,10 @@ undefined1 RoomClient::isServerRoom(int n1)
   int32_t iVar7 = 0;
   int32_t aiStack_c8[24];
   uint8_t uStack_67 = 0;
-  iVar4 = __unres();
-  iVar1 = __unres();
-  iVar3 = ((uint32_t)__unres());
+  // 本地 RoomDesc 缓冲: 起 this+0x65c, 止 this+0x660, 元素步长 0xa8;
+  // (止-起)>>3 乘魔数 0x3cf3cf3d 即房间数 (原库汇编的除 0xa8 展开).
+  iVar4 = 0x3cf3cf3du;
+  iVar3 = __nf<int32_t>(this, 0x65c);
   if (0xa7 < __nf<int32_t>(this, 0x660) - iVar3) {
   iVar5 = 0;
   iVar7 = 0;
@@ -1132,19 +1235,19 @@ undefined1 RoomClient::isServerRoom(int n1)
   return uStack_67;
   }
   __unres(aiStack_c8);
-  iVar3 = ((uint32_t)__unres());
+  iVar3 = __nf<int32_t>(this, 0x65c);
   iVar7 = iVar7 + 1;
   iVar5 = iVar5 + 0xa8;
-  } while (iVar7 < (__nf<int32_t>(this, 0x660) - iVar3 >> 3) * iVar4);
+  } while (iVar7 < (int32_t)((((uint32_t)(__nf<int32_t>(this, 0x660) - iVar3)) >> 3) * iVar4));
   }
   iVar4 = 0;
-  puVar6 = ((uint32_t)__unres());
-  iVar1 = __unres(((uint32_t)__unres()));
+  puVar6 = (uintptr_t)__unres();
+  iVar1 = (int32_t)__unres(__nf<uint32_t>((void *)puVar6, 0x0));
   if (0 < iVar1) {
   do {
-  piVar2 = (uintptr_t)__unres(((uint32_t)__unres()),iVar4);
-  if (((uint32_t)__unres()) == n1) {
-  return ((uint32_t)__unres());
+  piVar2 = (uintptr_t)__unres(__nf<uint32_t>((void *)puVar6, 0x0),iVar4);
+  if (__nf<int32_t>((void *)piVar2, 0x0) == n1) {
+  return __nf<uint8_t>((void *)piVar2, 0x61);
   }
   iVar4 = iVar4 + 1;
   } while (iVar4 != iVar1);
@@ -1163,6 +1266,9 @@ int RoomClient::joinRentRoom(char const *p1, char const *p2)
 }
 
 // ---- joinRoom @ 00860350
+// 入房前清标志字节 this+0x64c (字面池 0x008603e8 / 0086035a strb r6,[r4,r0]);
+// 目标房间号写 this+0x6a4 (字面池 0x008603ec / 0086035e str r2,[r4,r0]);
+// 服务器地址对象在 this+0x588 (00860372 movs r3,#0xb1 / 00860374 lsls r3,r3,#3).
 uint RoomClient::joinRoom(int n1, int n2, char const* p3, int n4)
 {
   int32_t iVar1 = 0;
@@ -1171,8 +1277,8 @@ uint RoomClient::joinRoom(int n1, int n2, char const* p3, int n4)
   uint8_t auStack_98[8];
   uint32_t uStack_90 = 0;
   uint32_t uStack_88 = 0;
-  // 未还原: *(undefined1 *)(param_1 + iRam008603e8) = 0;
-  // 未还原: *(undefined4 *)(param_1 + iRam008603ec) = param_3;
+  __nf<uint8_t>(this, 0x64c) = 0;
+  __nf<uint32_t>(this, 0x6a4) = (uint32_t)(uintptr_t)p3;
   uVar3 = (uint)__nf<uint8_t>(this, 0xc);
   if (uVar3 == 0) {
   uVar3 = __unres(((uintptr_t)this));
@@ -1926,6 +2032,10 @@ if (0) {
 }
 
 // ---- reCreatRoom @ 00860124
+// 标志位按字节读 this+0x64c (字面池 0x008601d0); 三个计数清零: this+0x5dc (008601d8) /
+// this+0x5e0 (00860148 movs r2,#0xbc / 0086014a lsls r2,r2,#3) / this+0x5e4 (008601dc);
+// 置位字节 this+0x6d0 (0086015e movs r3,#0xda / 00860162 lsls r3,r3,#3);
+// 房间名串成员在 this+0x6a0 (00860172 movs r3,#0xd4 / 00860174 lsls r3,r3,#3).
 void RoomClient::reCreatRoom()
 {
   uint32_t uVar1 = 0;
@@ -1934,13 +2044,13 @@ void RoomClient::reCreatRoom()
   uint8_t auStack_20[4];
   int32_t iStack_1c = 0;
   iVar3 = __unres() + 0x860136;
-  if (((uint32_t)__unres()) != '\0') {
-  // 未还原: *(undefined4 *)(param_1 + iRam008601d8) = 0;
+  if (__nf<uint8_t>(this, 0x64c) != 0) {
+  __nf<uint32_t>(this, 0x5dc) = 0;
   __nf<uint32_t>(this, 0x5e0) = 0;
-  // 未还原: *(undefined4 *)(param_1 + iRam008601dc) = 0;
-// 编译降级: uVar1 = __unres(*((uint32_t)__unres()));
+  __nf<uint32_t>(this, 0x5e4) = 0;
+  uVar1 = __unres();
   __nf<uint8_t>(this, 0x6d0) = 1;
-// 编译降级: uVar2 = __unres(*((uint32_t)__unres()));
+  uVar2 = __unres();
   __unres(&iStack_1c,((uintptr_t)((uintptr_t)this) + 0x6a0));
   __unres(((uintptr_t)this),((uintptr_t)((uintptr_t)this) + 0x10),uVar1,uVar2,&iStack_1c);
   if ((iStack_1c + -0xc != ((uint32_t)__unres())) && (iVar3 = __unres(iStack_1c + -4,0xffffffff), iVar3 < 1)) {
@@ -4770,6 +4880,11 @@ void RoomClient::respCloseRoom(int n1, jsonxx::Object* p2)
 }
 
 // ---- respCreateRoom @ 00857c48
+// 建房应答: 首分支 (n1==0) 把耗时写 this+0x694 (字面池 0x00857db8) = 现在 - this+0x690
+// (0xd2<<3, 指令 00857d26/00857d2a), 再拿账号 uin 与房号 this+0x69c (0x00857dc0) 发 reqHostUpdateRoom
+// (00857d46 bl 0x00854ee4), 并把房主类型清 0; json 分支取 "roomid" 键 (00857c92 起 std::string 构造 /
+// 00857c9e func_0x00676918 find), 命中后 (00857ca8 ldr r3,[r0,#0x14] / 00857caa ldr r3,[r3]) 取整数键值
+// (00857cdc func_0x00676a20 / 00857ce4 func_0x00a37bcc), 末尾统一清 this+0x6d0 房主标志.
 void RoomClient::respCreateRoom(int n1, jsonxx::Object* p2)
 {
   int32_t iVar1 = 0;
@@ -4784,11 +4899,11 @@ void RoomClient::respCreateRoom(int n1, jsonxx::Object* p2)
   __unres(__unres() + 0x857c62,__unres(),2);
   __unres(__unres() + 0x857c70,n1);
   if (n1 == 0) {
-  iVar1 = __unres();
-  // 未还原: *(int *)(param_1 + iRam00857db8) = iVar1 - *(int *)(param_1 + 0x690);
-// 编译降级: uVar3 = __unres(*((uint32_t)__unres()));
-  __unres(((uintptr_t)this),uVar3,((uint32_t)__unres()));
-// 编译降级: __unres(*((uint32_t)__unres()),0);
+  iVar1 = (int32_t)__unres();
+  __nf<int32_t>(this, 0x694) = iVar1 - __nf<int32_t>(this, 0x690);
+  uVar3 = (uint32_t)__unres();
+  __unres(((uintptr_t)this),uVar3,__nf<uint32_t>(this, 0x69c));
+  __unres(__unres(),0);
   goto LAB_00857d08;
   }
   if (__nf<int8_t>(this, 0x6d0) != '\0') goto LAB_00857d08;
@@ -4798,25 +4913,25 @@ void RoomClient::respCreateRoom(int n1, jsonxx::Object* p2)
   }
   else {
   __unres(((uintptr_t)aiStack_2c),__unres() + 0x857c94,auStack_34);
-  iVar1 = __unres(p2,aiStack_2c);
+  iVar1 = (int32_t)__unres(p2,aiStack_2c);
   bVar6 = false;
   if (iVar1 != ((uintptr_t)p2 + 4)) {
-// 编译降级: bVar6 = *((uint32_t)__unres()) == 0;
+  bVar6 = __nf<uint32_t>((void *)(uintptr_t)__nf<uint32_t>((void *)(uintptr_t)iVar1, 0x14), 0x0) == 0;
   }
-  iVar1 = ((uint32_t)__unres());
+  iVar1 = (int32_t)__unres();
   iVar5 = aiStack_2c[0] + -0xc;
-  if ((iVar5 != iVar1) && (iVar4 = __unres(aiStack_2c[0] + -4,0xffffffff), iVar4 < 1)) {
+  if ((iVar5 != iVar1) && (iVar4 = (int32_t)__unres(aiStack_2c[0] + -4,0xffffffff), iVar4 < 1)) {
   __unres(iVar5,auStack_30);
   }
   if (!bVar6) goto LAB_00857d1e;
   __unres(((uintptr_t)aiStack_2c),__unres() + 0x857cd4,auStack_34);
   puVar2 = (uintptr_t)__unres(p2,aiStack_2c);
-  uVar3 = __unres(((uint32_t)__unres()),((uint32_t)__unres()));
-  if ((aiStack_2c[0] + -0xc != iVar1) && (iVar1 = __unres(aiStack_2c[0] + -4,0xffffffff), iVar1 < 1)) {
+  uVar3 = (uint32_t)__unres(__nf<uint32_t>((void *)puVar2, 0x0),__nf<uint32_t>((void *)puVar2, 0x4));
+  if ((aiStack_2c[0] + -0xc != iVar1) && (iVar1 = (int32_t)__unres(aiStack_2c[0] + -4,0xffffffff), iVar1 < 1)) {
   __unres(aiStack_2c[0] + -0xc,auStack_30);
   }
   }
-// 编译降级: __unres(*((uint32_t)__unres()),n1,uVar3);
+  __unres(__unres(),n1,uVar3);
   LAB_00857d08:
   __nf<uint8_t>(this, 0x6d0) = 0;
   return;
@@ -5789,6 +5904,7 @@ void RoomClient::respManorRoom(int n1, jsonxx::Object* p2)
   uint8_t uStack0000019c = 0;
   uint8_t auStack_7ffffffe[4];
   int32_t aiStack_7ffffffc[32];
+  uintptr_t uBase65c = 0;
   iVar8 = __unres();
   iVar15 = __unres() + 0x7fffffd8;
 // 编译降级: puVar1 = ((uintptr_t)&x27 + __unres)();
@@ -5824,9 +5940,11 @@ void RoomClient::respManorRoom(int n1, jsonxx::Object* p2)
   __unres(((uintptr_t)this),uVar14,puVar1);
   (&uStack000000bc)[iVar8] = 1;
   // 未还原: *(undefined4 *)((int)register0x00000054 + iVar8 + 0x2dc) = 0;
-  // 未还原: param_1 = param_1 + iRam0085c3c8;
+  // 反编译体 param_1 = param_1 + iRam0085c3c8 即把基址重定位到 this+0x65c 的成员子对象
+  // (字面池 0x0085c3c8=0x65c; 该半段后续两处调用都以它为第一个实参).
+  uBase65c = (uintptr_t)raw_at(this, 0x65c);
   __unres((int)__reg_00000054 + iVar8 + 0x2e4,puVar1);
-  __unres(((uintptr_t)this),(int)__reg_00000054 + iVar8 + 0x2dc);
+  __unres(uBase65c,(int)__reg_00000054 + iVar8 + 0x2dc);
   __unres((int)__reg_00000054 + iVar8 + 0x2e4);
   __unres(__unres() + 0x85c2dc,__unres(),2);
   __unres(__unres() + 0x85c2e4);
@@ -7254,6 +7372,7 @@ if (0) {
 }
 
 // ---- respUploadRoomThumb @ 0085135c
+// 房间缩略图串成员在 this+0x684 (字面池 0x008513b0 = 0x00000684, 00851388 ldr r3,[pc,#0x24]).
 void RoomClient::respUploadRoomThumb(int n1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p2)
 {
   uint32_t uVar1 = 0;
@@ -7263,7 +7382,7 @@ void RoomClient::respUploadRoomThumb(int n1, _cg_tmpl_std_basic_string_char_std_
   uVar1 = __unres();
   iVar2 = __unres(uVar1,0);
   if (iVar2 != 0) {
-  __unres(((uintptr_t)this) + __unres(),p2);
+  __unres(raw_at(this, 0x684),p2);
 if (0) {
   __unres();
   }
@@ -7645,22 +7764,34 @@ void RoomClient::update()
 }
 
 // ---- updateHeartbeatHttp @ 0085ebe4
+// 两个心跳计数器: this+0x5e4 上界 0x4af (字面池 0x0085ec34 / 0x0085ec38), this+0x5dc 上界 399=0x18f
+// (字面池 0x0085ec3c, 0085ec0c movs r2,#0x90 / 0085ec0e adds r2,#0xff); 超限时取 uin 后调 reqHostUpdateRoom.
 undefined4 RoomClient::updateHeartbeatHttp()
 {
   uint32_t uVar1 = 0;
   int32_t iVar2 = 0;
   __unres();
-if (0) {
+  if (-1 < __nf<int32_t>(this, 0x5e4)) {
+  iVar2 = __nf<int32_t>(this, 0x5e4) + 1;
+  __nf<int32_t>(this, 0x5e4) = iVar2;
+  if (0x4af < iVar2) {
   return 0;
   }
-if (0) {
-// 编译降级: uVar1 = __unres(*((uint32_t)__unres()));
-  __unres(((uintptr_t)this),uVar1,((uint32_t)__unres()));
+  }
+  if (-1 < __nf<int32_t>(this, 0x5dc)) {
+  iVar2 = __nf<int32_t>(this, 0x5dc) + 1;
+  __nf<int32_t>(this, 0x5dc) = iVar2;
+  if (0x18f < iVar2) {
+  uVar1 = __unres();
+  __unres(((uintptr_t)this),uVar1,__nf<uint32_t>(this, 0x69c));
+  }
   }
   return 1;
 }
 
 // ---- updateHeartbeatLan @ 0085efac
+// 标志位按字节读 this+0x64c (字面池 0x0085f0c8 / 0085f012 ldrb r3,[r4,r3]);
+// 时间戳快照写 this+0x59c 与 this+0x5a0 (字面池 0x0085f0c0 = 0x0000059c, 0085f000 / 0085f006 两处 str).
 undefined4 RoomClient::updateHeartbeatLan()
 {
   int32_t iVar1 = 0;
@@ -7687,9 +7818,9 @@ undefined4 RoomClient::updateHeartbeatLan()
   iVar1 = __unres(iVar3 - __nf<int32_t>(this, 0x5a0),1000);
   iVar3 = __unres();
   if (__unres() < iVar4 * 1000 + iVar1) {
-  // 未还原: *(int *)(param_1 + iRam0085f0c0) = iStack_50;
-  // 未还原: *(int *)(param_1 + iVar3 + 4) = iStack_4c;
-  if (((uint32_t)__unres()) == '\0') {
+  __nf<int32_t>(this, 0x59c) = iStack_50;
+  __nf<int32_t>(this, 0x5a0) = iStack_4c;
+  if (__nf<uint8_t>(this, 0x64c) == 0) {
   __unres();
   }
   piVar6 = (uintptr_t)__nf<uint32_t>(this, 0x4);

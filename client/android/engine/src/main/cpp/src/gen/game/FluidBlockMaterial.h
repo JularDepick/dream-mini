@@ -31,7 +31,7 @@ public:
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
   virtual undefined4 canAttachedToMecha(int, DirectionType, int, int);  // vt[57]
   virtual undefined4 coverNeighbor(int, SolidBlockMaterial*, int, DirectionType);  // vt[65] aligned-to-base:SolidBlockMaterial
-  virtual void getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&);  // vt[79] aligned-to-base:SolidBlockMaterial
+  virtual uint getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&);  // vt[79] aligned-to-base:SolidBlockMaterial
   virtual undefined4 isFullHeight();  // vt[81]
   virtual undefined4 isFlowMaterial() = 0;  // vt[82] descendant own=__cxa_pure_virtual
   // ---- non-virtual member functions ----

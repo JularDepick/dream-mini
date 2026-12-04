@@ -44,8 +44,9 @@ uint BlockHydarmMoving::canPutOntoPos(WorldProxy* arg1, WCoord const& arg2)
 }
 
 
-void BlockHydarmMoving::canPutOntoFace(WorldProxy*, WCoord const&, int)
+bool BlockHydarmMoving::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
+  return (bool)0;
 }
 
 

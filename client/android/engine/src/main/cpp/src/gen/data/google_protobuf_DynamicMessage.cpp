@@ -52,8 +52,8 @@ void google::protobuf::DynamicMessage::CrossLinkPrototypes()
 }
 
 bool google::protobuf::DynamicMessage::is_prototype()
-{
-  return (bool)0;
+{  int iVar1 = *(int *)(uintptr_t)(*(int *)((char *)this + 4) + 0x28);
+  return iVar1 == (int)(intptr_t)this || iVar1 == 0;
 }
 
 static_assert(sizeof(google::protobuf::google_protobuf_DynamicMessage_layout32) == 12, "sizeof mismatch for google::protobuf::DynamicMessage");

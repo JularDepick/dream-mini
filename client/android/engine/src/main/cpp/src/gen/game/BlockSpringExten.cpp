@@ -35,8 +35,9 @@ uint BlockSpringExten::canPutOntoPos(WorldProxy* arg1, WCoord const& arg2)
 }
 
 
-void BlockSpringExten::canPutOntoFace(WorldProxy*, WCoord const&, int)
+bool BlockSpringExten::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
+  return (bool)0;
 }
 
 undefined4 BlockSpringExten::canAttachedToMecha(int, DirectionType, int, int)

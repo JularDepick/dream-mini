@@ -2,6 +2,8 @@
 // class: AIRideHorse
 #include "gen/game/AIRideHorse.h"
 
+
+
 static int32_t iRam006b9454 = 0;
 
 AIRideHorse::AIRideHorse()

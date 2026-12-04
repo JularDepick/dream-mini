@@ -19,7 +19,7 @@ public:
   undefined4 connectLan();  // 0x0085e58c
   void connectLobby();  // 0x0085244c
   bool connectNearbyLan();  // 0x00851460
-  void createRoom(int, tagRoomInfo const&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x008601ec
+  undefined4 createRoom(int, tagRoomInfo const&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x008601ec
   void deleteRoom(int);  // 0x008543d0
   undefined4 disconnect();  // 0x00850bdc
   void doUpdateHeartbeatHttp();  // 0x00855410
@@ -32,8 +32,8 @@ public:
   int getRoomServerByUin(int);  // 0x00850c8c
   int getRoomServerDefault();  // 0x00850c80
   undefined4 getRoomServerUrl(GameNetCfg const*);  // 0x00850cd0
-  void getRooms(int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0085e6bc
-  void getRoomsByGamelabel(int, int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0085e7bc
+  undefined4 getRooms(int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0085e6bc
+  undefined4 getRoomsByGamelabel(int, int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0085e7bc
   void getRoomsByUins(int, int*, int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0085e78c
   undefined4 gethttpServer(int);  // 0x008509b8
   void handleNearbyRoomMsg(RakNet::Packet*, tagPackData const*, unsigned int);  // 0x0085eab0

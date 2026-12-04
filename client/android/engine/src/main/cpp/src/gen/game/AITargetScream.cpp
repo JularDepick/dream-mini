@@ -2,6 +2,8 @@
 // class: AITargetScream
 #include "gen/game/AITargetScream.h"
 
+
+
 static int32_t iRam006bcd8c = 0;
 
 AITargetScream::AITargetScream()

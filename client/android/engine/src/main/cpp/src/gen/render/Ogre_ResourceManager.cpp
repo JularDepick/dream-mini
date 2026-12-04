@@ -2,6 +2,8 @@
 // class: Ogre::ResourceManager
 #include "gen/render/Ogre_ResourceManager.h"
 
+static intptr_t uRam00ee4d94 = 0;
+
 Ogre::ResourceManager::ResourceManager()
 {
 }

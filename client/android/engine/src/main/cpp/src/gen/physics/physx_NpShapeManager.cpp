@@ -4,14 +4,22 @@
 #include "gen/physics/physx_Cm_PtrTable.h"
 
 #include "gen/physics/physx_ptr_slot.h"
+
+#include <new>
 #include "gen/game/ClientActor.h"
 #include "gen/game/FloatingTextMgr.h"
 #include "gen/physics/physx_BigConvexData.h"
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
 
+// ---- NpShapeManager @ 0x011dcee8 ----
+// 原库: 依次把 +0x00 与 +0x08 两个 Cm::PtrTable 就地构造, 再置 +0x10 = -1, +0x14 = 0.
 physx::NpShapeManager::NpShapeManager()
 {
+  ::new (static_cast<void*>(this)) physx::Cm::PtrTable();
+  ::new (static_cast<void*>(reinterpret_cast<char*>(this) + 0x08)) physx::Cm::PtrTable();
+  *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x10) = 0xffffffffu;
+  *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x14) = 0;
 }
 
 physx::NpShapeManager::NpShapeManager(physx::PxEMPTY)

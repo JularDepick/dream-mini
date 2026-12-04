@@ -16,8 +16,22 @@ SkyPlane::~SkyPlane()
 {
 }
 
-void SkyPlane::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
+void SkyPlane::render(Ogre::SceneRenderer *p1, Ogre::ShaderEnvData const &p2)
 {
+  /* 云层生成句柄在 +0x3a0, 生成器状态 3 表示本轮结果待提交; +0x114 非 0 时不画日月云. */
+  int32_t const gen = (*thAt<0x3a0, int32_t>(this));
+  if ((gen != 0) && (*(int32_t *)((char *)(uintptr_t)gen + 0x1c) == 3)) {
+    if (*(float *)((char *)(uintptr_t)gen + 0x28) < 0.0f) {
+      *(float *)((char *)(uintptr_t)gen + 0x28) = 0.0f;
+    }
+    OnCloudGenOutput();
+  }
+  RenderSky(p1, p2);
+  RenderMoon(p1, p2);
+  if ((*thAt<0x114, int32_t>(this)) == 0) {
+    RenderSun(p1, p2);
+    RenderCloud(p1, p2);
+  }
 }
 
 void SkyPlane::CreateCloudVB()

@@ -13,6 +13,17 @@
 #include <cstdlib>
 #include <cmath>
 #include <new>
+
+static int32_t iRam006cb4c0 = 0;
+static int32_t iRam006cb8ec = 0;
+static int32_t iRam006cb8f0 = 0;
+static int32_t iRam006cd760 = 0;
+static int32_t iRam006cd764 = 0;
+static int32_t iRam006cd85c = 0;
+static int32_t iRam006cd860 = 0;
+static int32_t iRam006cd864 = 0;
+static int32_t iRam006cd868 = 0;
+
 // 原库 0x00a37a0c 为 operator new(unsigned int) 的 veneer; 解析自 temp/r38veneer/VENEER_ALL.tsv.
 template <typename A> static inline uintptr_t r53_opnew(A n) { return (uintptr_t)::operator new((size_t)n); }
 // 原库 0x00642448 为 PLT sprintf; 解析自 temp/r34plt/PLT.tsv.
@@ -68,15 +79,6 @@ static inline uint64_t ui01_llsl(uint64_t a, uint32_t b) { return a << (b & 63);
 static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (a > b ? 1 : 0); }
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
-static int32_t iRam006cb4c0 = 0;
-static int32_t iRam006cb8ec = 0;
-static int32_t iRam006cb8f0 = 0;
-static int32_t iRam006cd760 = 0;
-static int32_t iRam006cd764 = 0;
-static int32_t iRam006cd85c = 0;
-static int32_t iRam006cd860 = 0;
-static int32_t iRam006cd864 = 0;
-static int32_t iRam006cd868 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_stub_SolidBlockMaterial_init(...) { return 0; }
 static inline intptr_t stub_stub_func_0x006cb6f8(...) { return 0; }
@@ -349,7 +351,7 @@ undefined4 BlockMechaSlider::convertDirToData(int n1, int n2)
 }
 
 // ---- getFaceMtl @ 006cb4e8
-void BlockMechaSlider::getFaceMtl(BiomeDef const* p1, DirectionType v2, int n3, BlockVector& p4)
+uint BlockMechaSlider::getFaceMtl(BiomeDef const* p1, DirectionType v2, int n3, BlockVector& p4)
 {
   uintptr_t __b_p1 = (uintptr_t)p1;
   uintptr_t __b_v2 = (uintptr_t)&v2;
@@ -362,7 +364,7 @@ void BlockMechaSlider::getFaceMtl(BiomeDef const* p1, DirectionType v2, int n3, 
   else {
     uVar1 = *(uint32_t *)((char *)this + 0xa8 + (((int)n3 >> 3) * 4));
   }
-  return;
+  return (uint)0;
 }
 
 // ---- newObject @ 006c5314

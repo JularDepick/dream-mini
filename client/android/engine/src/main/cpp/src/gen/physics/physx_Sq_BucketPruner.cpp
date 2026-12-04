@@ -6,9 +6,15 @@
 #include "gen/th_abi.h"
 
 #include <cstdint>
+#include <new>
 
+// ---- BucketPruner @ 0x0139008c ----
+// 原库: vptr 就位后把 +0x10 处就地构造为 Sq::BucketPrunerCore(true),
+//   再把 +0x1df0 处就地构造为 Sq::PruningPool (0x1dc0 + 0x30, 与 removeObjects 的 +0x1df0 一致).
 physx::Sq::BucketPruner::BucketPruner()
 {
+  ::new (thAt<0x10, physx::Sq::BucketPrunerCore>(this)) physx::Sq::BucketPrunerCore(true);
+  ::new (thAt<0x1df0, physx::Sq::PruningPool>(this)) physx::Sq::PruningPool();
 }
 
 physx::Sq::BucketPruner::~BucketPruner()

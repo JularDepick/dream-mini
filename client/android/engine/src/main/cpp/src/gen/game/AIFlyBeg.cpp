@@ -2,6 +2,8 @@
 // class: AIFlyBeg
 #include "gen/game/AIFlyBeg.h"
 
+
+
 static int32_t iRam006ae35c = 0;
 
 AIFlyBeg::AIFlyBeg()

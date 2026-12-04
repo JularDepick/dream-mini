@@ -3,104 +3,106 @@
 #include "gen/game/ARInterface.h"
 #include "platform/JavaMethodInvoker.h"
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 static int32_t iRam00e39590 = 0;
-
 static int32_t iRam00e39594 = 0;
-
 static int32_t iRam00e39598 = 0;
-
 static int32_t iRam00e3959c = 0;
-
 static int32_t iRam00e395d0 = 0;
-
 static int32_t iRam00e395d4 = 0;
-
 static int32_t iRam00e395d8 = 0;
-
 static int32_t iRam00e395dc = 0;
-
 static int32_t iRam00e396d0 = 0;
-
 static int32_t iRam00e396d4 = 0;
-
 static int32_t iRam00e396d8 = 0;
-
 static int32_t iRam00e396dc = 0;
-
 static int32_t iRam00e39694 = 0;
-
 static int32_t iRam00e39698 = 0;
-
 static int32_t iRam00e3969c = 0;
-
 static int32_t iRam00e396a0 = 0;
-
 static int32_t iRam00e394d0 = 0;
-
 static int32_t iRam00e394d4 = 0;
-
 static int32_t iRam00e394d8 = 0;
-
 static int32_t iRam00e394dc = 0;
-
 static int32_t iRam00e3941c = 0;
-
 static int32_t iRam00e39420 = 0;
-
 static int32_t iRam00e39424 = 0;
-
 static int32_t iRam00e39428 = 0;
-
 static int32_t iRam00e39458 = 0;
-
 static int32_t iRam00e3945c = 0;
-
 static int32_t iRam00e39460 = 0;
-
 static int32_t iRam00e39464 = 0;
-
 static int32_t iRam00e39494 = 0;
-
 static int32_t iRam00e39498 = 0;
-
 static int32_t iRam00e3949c = 0;
-
 static int32_t iRam00e394a0 = 0;
-
 static int32_t iRam00e393a8 = 0;
-
 static int32_t iRam00e393ac = 0;
-
 static int32_t iRam00e393b0 = 0;
-
 static int32_t iRam00e39618 = 0;
-
 static int32_t iRam00e3961c = 0;
-
 static int32_t iRam00e39620 = 0;
-
 static int32_t iRam00e3965c = 0;
-
 static int32_t iRam00e39660 = 0;
-
 static int32_t iRam00e39664 = 0;
-
 static int32_t iRam00e39754 = 0;
-
 static int32_t iRam00e39758 = 0;
-
 static int32_t iRam00e3975c = 0;
-
 static int32_t iRam00e39798 = 0;
-
 static int32_t iRam00e3979c = 0;
-
 static int32_t iRam00e397a0 = 0;
-
 static int32_t iRam00e397dc = 0;
-
 static int32_t iRam00e397e0 = 0;
-
 static int32_t iRam00e397e4 = 0;
 
 ARInterface::ARInterface()

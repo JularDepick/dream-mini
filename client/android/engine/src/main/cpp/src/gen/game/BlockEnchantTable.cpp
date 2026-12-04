@@ -4,6 +4,12 @@
 #include "gen/types.h"
 #include "gen/game/EffectManager.h"
 #include "gen/game/ModelBlockMaterial.h"
+
+static int32_t iRam00da88f8 = 0;
+static int32_t iRam00da8904 = 0;
+static int32_t iRam00da89c0 = 0;
+static int32_t iRam00da89c4 = 0;
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -51,10 +57,6 @@ static inline uint64_t ui01_llsl(uint64_t a, uint32_t b) { return a << (b & 63);
 static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (a > b ? 1 : 0); }
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
-static int32_t iRam00da88f8 = 0;
-static int32_t iRam00da8904 = 0;
-static int32_t iRam00da89c0 = 0;
-static int32_t iRam00da89c4 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_stub_ClientPlayer_notifyOpenWindow2Self(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00a37a0c(...) { return 0; }

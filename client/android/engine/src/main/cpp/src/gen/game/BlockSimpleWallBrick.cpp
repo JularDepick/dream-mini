@@ -34,8 +34,21 @@ void BlockSimpleWallBrick::onNotify(World*, WCoord const&, int)
 {
 }
 
-void BlockSimpleWallBrick::getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&)
+uint BlockSimpleWallBrick::getFaceMtl(BiomeDef const*, DirectionType p2, int p3, BlockVector&)
 {
+  uint32_t uVar1;
+  if ((uint32_t)p2 < 4) {
+    if (p3 == 1) {
+      uVar1 = *(uint32_t *)((uintptr_t)this + 0xc0);
+    }
+    else {
+      uVar1 = *(uint32_t *)((uintptr_t)this + 0xc4);
+    }
+  }
+  else {
+    uVar1 = *(uint32_t *)((uintptr_t)this + ((uint32_t)p2 + 0x2a) * 4);
+  }
+  return (uint)uVar1;
 }
 
 // ---- newObject @ 006c43d4 ----

@@ -21,7 +21,7 @@ public:
   virtual undefined4 createBlockProtoMesh(int);  // vt[12] aligned-to-base:ModelBlockMaterial
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]
   virtual undefined4 getRenderType();  // vt[24]
-  virtual void hasSolidTopSurface(int);  // vt[26] aligned-to-base:ModelBlockMaterial
+  virtual bool hasSolidTopSurface(int);  // vt[26] aligned-to-base:ModelBlockMaterial
   virtual undefined4 hasContainer();  // vt[30]
   virtual undefined4 createContainer(World*, WCoord const&);  // vt[31] aligned-to-base:ModelBlockMaterial
   virtual void onBlockRemoved(World*, WCoord const&, int, int);  // vt[38]

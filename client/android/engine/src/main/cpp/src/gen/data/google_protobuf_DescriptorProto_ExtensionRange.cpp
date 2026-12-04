@@ -58,10 +58,11 @@ void google::protobuf::DescriptorProto_ExtensionRange::Clear()
 }
 
 // ---- IsInitialized @ 0x0164bfa0 (4 字节)
-// 原库体: 直接回 1 (本消息没有 required 字段). 骨架声明是 void, bool 回传缺口.
-void google::protobuf::DescriptorProto_ExtensionRange::IsInitialized() const
+// 原库体: 直接回 1 (本消息没有 required 字段). 头契约已订正为 bool (本轮 r54-hdrc3).
+bool google::protobuf::DescriptorProto_ExtensionRange::IsInitialized() const
 {
-  // 原库回 true.
+  // 原库体 (0x0164bfa0, 4 字节 = movs r0,#1 / bx lr): 本消息没有 required 字段, 恒真.
+  return true;
 }
 
 // 原库体: 两个 int32 各按 VarintSize32SignExtended 计 + 1 字节 tag, 再叠加未知字段,

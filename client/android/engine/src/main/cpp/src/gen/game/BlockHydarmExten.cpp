@@ -47,8 +47,9 @@ uint BlockHydarmExten::canPutOntoPos(WorldProxy* arg1, WCoord const& arg2)
 }
 
 
-void BlockHydarmExten::canPutOntoFace(WorldProxy*, WCoord const&, int)
+bool BlockHydarmExten::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
+  return (bool)0;
 }
 
 undefined4 BlockHydarmExten::canAttachedToMecha(int, DirectionType, int, int)

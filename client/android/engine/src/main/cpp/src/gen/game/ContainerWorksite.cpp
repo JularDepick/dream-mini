@@ -50,9 +50,12 @@ void ContainerWorksite::MakeCustoModel(int, char const*, char const*, int)
 {
 }
 
-undefined4 ContainerWorksite::getMachineAttribute(int, bool)
+undefined4 ContainerWorksite::getMachineAttribute(int a1, bool a2)
 {
-  return (undefined4)0;
+  if (a2 != 0) {
+    calculateConnectMap();
+  }
+  return 1;
 }
 
 // ---- checkIfCanGenVehicle @ 0071b218

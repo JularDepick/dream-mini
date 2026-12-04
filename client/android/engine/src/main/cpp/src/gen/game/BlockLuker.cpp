@@ -55,8 +55,9 @@ void BlockLuker::onNotify(World*, WCoord const&, int)
 {
 }
 
-void BlockLuker::canPutOntoFace(WorldProxy*, WCoord const&, int)
+bool BlockLuker::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
+  return (bool)0;
 }
 
 undefined4 BlockLuker::convertDataByRotate(int, int)

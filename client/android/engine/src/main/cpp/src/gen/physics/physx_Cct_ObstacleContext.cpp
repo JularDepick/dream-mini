@@ -3,15 +3,29 @@
 #include "gen/physics/physx_Cct_ObstacleContext.h"
 
 #include "gen/physics/physx_ptr_slot.h"
+#include "gen/physics/physx_Cct_HandleManager.h"
+#include "gen/th_abi.h"
 
 #include <stddef.h>
+#include <new>
 
 physx::Cct::ObstacleContext::ObstacleContext()
 {
 }
 
-physx::Cct::ObstacleContext::ObstacleContext(physx::Cct::CharacterControllerManager&)
+// ---- ObstacleContext @ 0x013ff960 ----
+// 原库: 先把 +0x04..+0x18 的 6 个字清零 (vptr 由编译器落 +0x00),
+//   再在 +0x1c 就地构造 Cct::HandleManager, 最后把控制器管理器写进 +0x38 的 4 字节槽.
+physx::Cct::ObstacleContext::ObstacleContext(physx::Cct::CharacterControllerManager& mgr)
 {
+  *thAt<0x04, unsigned int>(this) = 0;
+  *thAt<0x08, unsigned int>(this) = 0;
+  *thAt<0x0c, unsigned int>(this) = 0;
+  *thAt<0x10, unsigned int>(this) = 0;
+  *thAt<0x14, unsigned int>(this) = 0;
+  *thAt<0x18, unsigned int>(this) = 0;
+  ::new (thAt<0x1c, physx::Cct::HandleManager>(this)) physx::Cct::HandleManager();
+  physx_rt::ptrSlotSet(mControllerManager, &mgr);
 }
 
 physx::Cct::ObstacleContext::~ObstacleContext()

@@ -13,9 +13,9 @@ public:
   Block();
   // ---- non-virtual member functions ----
   void clear();  // 0x009c7a38
-  void clickCollide();  // 0x009c7974
-  void getHeight();  // 0x009c79d4
-  void gravityEffect();  // 0x009c7a18
+  uint clickCollide();  // 0x009c7974
+  float getHeight();  // 0x009c79d4
+  uint gravityEffect();  // 0x009c7a18
   void hasSolidTopSurface();  // 0x009c7a5c
   undefined1 lightAtten();  // 0x009c79c0
   void lightSource();  // 0x009c7994

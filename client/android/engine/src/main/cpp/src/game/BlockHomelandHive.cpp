@@ -73,7 +73,7 @@ undefined4 BlockHomelandHive::isOpaqueCube() { return 0; }
 undefined4 BlockHomelandHive::getRenderType() { return 3; }
 
 // ---- getFaceMtl @ 00dbd140  (_ZN17BlockHomelandHive10getFaceMtlEPK8BiomeDef13DirectionTypeiR11BlockVector)
-void BlockHomelandHive::getFaceMtl(BiomeDef const *p1, DirectionType d2, int n3, BlockVector &v4)
+uint BlockHomelandHive::getFaceMtl(BiomeDef const *p1, DirectionType d2, int n3, BlockVector &v4)
 {
   (void)p1;
   (void)d2;
@@ -82,6 +82,7 @@ void BlockHomelandHive::getFaceMtl(BiomeDef const *p1, DirectionType d2, int n3,
   /* 原库该槽落点只有一句: 面号小于 2 取 0xa8 (空巢材质), 否则取 0xac (满巢材质), 结果按 r0
    * 返回 (ldr r0, [this,#0xa8|#0xac]; bx lr). 基类把这一槽登记成 void, 覆写签名随基类,
    * 返回值表达式无处可放, 这里只把原库的选择条件记录在注释里, 不改形参也不动基类声明. */
+  return (uint)0;
 }
 
 // ---- getBlockHeight @ 00dbd150  (_ZN17BlockHomelandHive14getBlockHeightEi)

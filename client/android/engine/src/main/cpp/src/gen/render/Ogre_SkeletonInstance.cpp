@@ -25,9 +25,13 @@ int Ogre::SkeletonInstance::findBoneID(Ogre::FixedString const&)
   return (int)0;
 }
 
-int Ogre::SkeletonInstance::getBoneName(int)
+// ---- getBoneName @ 00ee6e1c
+// 反编译: 骨数组基址 (+0x04) 加 index*0x7c 取出骨对象指针, 再取骨对象 +0x14 的名字槽并返回.
+int Ogre::SkeletonInstance::getBoneName(int index)
 {
-  return (int)0;
+  uintptr_t const bones = static_cast<uintptr_t>(this->f0004_ptr);
+  int const bone = *reinterpret_cast<int const*>(bones + static_cast<uintptr_t>(static_cast<intptr_t>(index) * 0x7c));
+  return bone + 0x14;
 }
 
 // ---- getBoneRotation @ 0x00ee6e78

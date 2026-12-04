@@ -95,13 +95,13 @@ undefined4 BlockPlaque::onTrigger(World *w1, WCoord const &p2, DirectionType d3,
 }
 
 // ---- canPutOntoFace @ 006d2ae4  (_ZN11BlockPlaque14canPutOntoFaceEP10WorldProxyRK6WCoordi)
-void BlockPlaque::canPutOntoFace(WorldProxy *p1, WCoord const &p2, int n3)
+bool BlockPlaque::canPutOntoFace(WorldProxy *p1, WCoord const &p2, int n3)
 {
   /* 原库: 贴在朝向 4/5 (上下两面) 时直接拒绝; 其余朝向取相邻格, 判它是不是普通立方体.
    * 该槽在基类里登记成 void, 原库的判定结果放在 r0 里返回, 这里取不到返回值,
    * 只保留原库的求值过程 (相邻格与 isNormalCube 的调用都照原序发生). */
   if ((uint32_t)(n3 - 4) < 2u)
-    return;
+    return (bool)0;
   int32_t const *c = (int32_t const *)(const void *)&p2;
   int32_t const *d = &g_DirectionCoord[3 * n3];
   int32_t neighbor[3];
@@ -113,7 +113,7 @@ void BlockPlaque::canPutOntoFace(WorldProxy *p1, WCoord const &p2, int n3)
   uintptr_t slot = *reinterpret_cast<uintptr_t *>(*reinterpret_cast<uintptr_t *>(p1) + 0x14);
   typedef uint16_t const *(*GetBlockCell)(void *, void const *);
   uint16_t const *cell = reinterpret_cast<GetBlockCell>(slot)(p1, neighbor);
-  (void)BlockMaterial::isNormalCube((int)(*cell & 0xfff));
+  return BlockMaterial::isNormalCube((int)(*cell & 0xfff));
 }
 
 // ---- createContainer @ 006d2a38  (_ZN11BlockPlaque15createContainerEP5WorldRK6WCoord)

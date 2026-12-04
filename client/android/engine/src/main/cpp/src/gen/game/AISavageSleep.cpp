@@ -7,11 +7,13 @@
 #include "gen/game/NavigationPath.h"
 #include "gen/th_abi.h"
 
+
+static int32_t iRam006b9958 = 0;
+
 /* 原库 ActorLocoMotion::getBrightness 返回 float (r0 是浮点位型), gen 侧登记成 void;
  * 按原库符号名另开一处 extern "C" 桥接取回 r0, 不改 gen 侧声明. */
 extern "C" float r37GetBrightness(void *p) __asm__("_ZN15ActorLocoMotion13getBrightnessEv");
 
-static int32_t iRam006b9958 = 0;
 
 AISavageSleep::AISavageSleep()
 {

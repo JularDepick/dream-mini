@@ -5,6 +5,8 @@
 #include "gen/game/ClientActorMgr.h"
 #include "gen/th_abi.h"
 
+
+
 static int32_t iRam006ad26c = 0;
 
 AIFearPlayer::AIFearPlayer()

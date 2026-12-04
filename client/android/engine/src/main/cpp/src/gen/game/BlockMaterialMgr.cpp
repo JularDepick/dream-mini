@@ -192,8 +192,8 @@ void BlockMaterialMgr::removeGenGeomTemplate(Ogre::FixedString const&)
 void // ---- resetBlockSettingAtt @ 0x006c5b70 ----
 BlockMaterialMgr::resetBlockSettingAtt()
 {
-  uintptr_t base = (uintptr_t)(*thAt<0x134, uint32_t>(this));
-  uintptr_t const end = (uintptr_t)(*thAt<0x138, uint32_t>(this));
+  uintptr_t base = (uintptr_t)(*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x134));
+  uintptr_t const end = (uintptr_t)(*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x138));
   while (base != end) {
     uintptr_t const p = (uintptr_t)(*(uint32_t *)base);
     if (p) {

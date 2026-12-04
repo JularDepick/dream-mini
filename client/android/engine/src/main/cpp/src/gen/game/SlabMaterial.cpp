@@ -42,8 +42,9 @@ undefined4 SlabMaterial::getRenderType()
   return 3;
 }
 
-void SlabMaterial::hasSolidTopSurface(int)
+bool SlabMaterial::hasSolidTopSurface(int p1)
 {
+  return (bool)(p1 != 0);
 }
 
 undefined4 SlabMaterial::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)
@@ -56,8 +57,14 @@ undefined4 SlabMaterial::canAttachedToMecha(int, DirectionType, int, int)
   return (undefined4)0;
 }
 
-void SlabMaterial::dropBlockAsItem(World*, WCoord const&, int, BLOCK_MINE_TYPE, float)
+void SlabMaterial::dropBlockAsItem(World *a1, WCoord const &a2, int a3, BLOCK_MINE_TYPE a4, float a5)
 {
+  /* 原库先无条件走一次基类掉落, 半砖(挖掘类型 > 1)再补一次. */
+  BlockMaterial::dropBlockAsItem(a1, a2, a3, a4, a5);
+  if (static_cast<int>(a4) > 1) {
+    BlockMaterial::dropBlockAsItem(a1, a2, a3, a4, a5);
+  }
+  return;
 }
 
 undefined4 * SlabMaterial::getPhisicMeshBit(BaseSection*, WCoord const&)

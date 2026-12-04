@@ -101,9 +101,10 @@ void GodTempleCreate::initYAxisLayer()
 {
 }
 
-bool GodTempleCreate::isSpecialBlockSignRoomPos(int)
+bool GodTempleCreate::isSpecialBlockSignRoomPos(int signBlockID)
 {
-  return (bool)0;
+  /* 字面量池 00db5128 = 0xfffffd61 (-671); 00db512c = 0xfffffd5a (-678) */
+  return signBlockID + -671 == 0 || signBlockID + -678 == 0;
 }
 
 bool GodTempleCreate::popBlock2Create(World*)

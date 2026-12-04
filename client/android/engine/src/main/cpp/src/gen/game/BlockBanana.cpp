@@ -34,8 +34,9 @@ void BlockBanana::onNotify(World*, WCoord const&, int)
 {
 }
 
-void BlockBanana::canPutOntoFace(WorldProxy*, WCoord const&, int)
+bool BlockBanana::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
+  return (bool)0;
 }
 
 // ---- newObject @ 006c3bd0 ----

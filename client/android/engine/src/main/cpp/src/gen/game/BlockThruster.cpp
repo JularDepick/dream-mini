@@ -37,8 +37,9 @@ void BlockThruster::createCollideData(CollisionDetect* a1, World* a2, WCoord con
 }
 
 
-void BlockThruster::hasSolidTopSurface(int)
+bool BlockThruster::hasSolidTopSurface(int)
 {
+  return (bool)1;
 }
 
 void BlockThruster::onBlockPlacedBy(World* a1, WCoord const& a2, ClientPlayer* a3)

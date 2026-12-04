@@ -3,6 +3,11 @@
 #include "gen/physics/physx_NpScene.h"
 
 #include "gen/th_abi.h"
+#include "gen/physics/physx_ptr_slot.h"
+#include "gen/physics/physx_Scb_Scene.h"
+#include "gen/physics/physx_Scb_Body.h"
+#include "gen/physics/physx_NpShapeManager.h"
+#include "gen/physics/physx_NpArticulationLink.h"
 
 physx::NpScene::NpScene(physx::PxSceneDesc const&)
 {
@@ -711,9 +716,12 @@ void* physx::NpScene::getScenePvdClient()
 }
 
 // ---- vt[113] ----
+// ---- getSimulationController @ 0x011c60a4
+// 原库: 直接读 +0x414 的 4 字节指针槽返回.
 physx::PxsSimulationController* physx::NpScene::getSimulationController()
 {
-  return 0;
+  return reinterpret_cast<physx::PxsSimulationController*>(
+      physx_rt::ptrSlotGet(*thAt<0x414, unsigned int>(this)));
 }
 
 // ---- vt[114] ----
@@ -795,10 +803,15 @@ void physx::NpScene::addArticulationLink(physx::NpArticulationLink&)
 
 }
 
-// ---- 0x011cbc2c ----
-void physx::NpScene::addArticulationLinkBody(physx::NpArticulationLink&)
+// ---- addArticulationLinkBody @ 0x011cbc2c ----
+// 原库: 内嵌在 +0x10 的 Scb::Scene 收下 link+0x30 的 Scb::Body (bounds/bvh 两个实参皆 0),
+//   随后由 link+0x14 的内嵌 NpShapeManager 为该 actor 建查询 (bounds/bvh 亦空).
+void physx::NpScene::addArticulationLinkBody(physx::NpArticulationLink& link)
 {
-
+  thAt<0x10, physx::Scb::Scene>(this)->addActor(*thAt<0x30, physx::Scb::Body>(&link), false, nullptr, nullptr);
+  thAt<0x14, physx::NpShapeManager>(&link)->setupAllSceneQuery(
+      reinterpret_cast<_cg_ns_physx_NpScene*>(this),
+      reinterpret_cast<physx::PxRigidActor const&>(link), false, nullptr, nullptr);
 }
 
 // ---- 0x011cbc7c ----

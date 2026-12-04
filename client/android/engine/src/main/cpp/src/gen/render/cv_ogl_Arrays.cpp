@@ -4,8 +4,20 @@
 #include "gen/render/cv_ogl_Buffer.h"
 #include "gen/th_abi.h"
 
+#include <new>
+
+// ---- Arrays @ 0x016c8498 ----
+// 只做两件事: +0x00 的字清零(自动释放标志), 再在 +0x04/+0x18/+0x2c/+0x40 四处
+// 各原地构造一个 cv::ogl::Buffer (步长 0x14 = sizeof(Buffer), 四个数组: 顶点/法线/纹理坐标/颜色).
+// 原库对四个子对象各发一次 Buffer 默认构造.
 cv::ogl::Arrays::Arrays()
 {
+  unsigned char* base = reinterpret_cast<unsigned char*>(this);
+  *reinterpret_cast<unsigned int*>(base) = 0u;
+  new (base + 0x04) cv::ogl::Buffer();
+  new (base + 0x18) cv::ogl::Buffer();
+  new (base + 0x2c) cv::ogl::Buffer();
+  new (base + 0x40) cv::ogl::Buffer();
 }
 
 void cv::ogl::Arrays::bind()
@@ -25,19 +37,19 @@ void cv::ogl::Arrays::release()
 // ---- resetColorArray @ 0x016c82ac
 void cv::ogl::Arrays::resetColorArray()
 {
-  (thAt<0x18, cv::ogl::Buffer>(this))->release();
+  (reinterpret_cast<cv::ogl::Buffer*>(reinterpret_cast<char*>(this) + 0x18))->release();
 }
 
 // ---- resetNormalArray @ 0x016c82b8
 void cv::ogl::Arrays::resetNormalArray()
 {
-  (thAt<0x2c, cv::ogl::Buffer>(this))->release();
+  (reinterpret_cast<cv::ogl::Buffer*>(reinterpret_cast<char*>(this) + 0x2c))->release();
 }
 
 // ---- resetTexCoordArray @ 0x016c82c4
 void cv::ogl::Arrays::resetTexCoordArray()
 {
-  (thAt<0x40, cv::ogl::Buffer>(this))->release();
+  (reinterpret_cast<cv::ogl::Buffer*>(reinterpret_cast<char*>(this) + 0x40))->release();
 }
 
 // ---- resetVertexArray @ 0x016c829c ----
@@ -51,10 +63,10 @@ void cv::ogl::Arrays::resetVertexArray()
 // ---- setAutoRelease @ 0x016c85d0
 void cv::ogl::Arrays::setAutoRelease(bool param_2)
 {
-  (thAt<0x4, cv::ogl::Buffer>(this))->setAutoRelease(param_2);
-  (thAt<0x18, cv::ogl::Buffer>(this))->setAutoRelease(param_2);
-  (thAt<0x2c, cv::ogl::Buffer>(this))->setAutoRelease(param_2);
-  (thAt<0x40, cv::ogl::Buffer>(this))->setAutoRelease(param_2);
+  (reinterpret_cast<cv::ogl::Buffer*>(reinterpret_cast<char*>(this) + 0x4))->setAutoRelease(param_2);
+  (reinterpret_cast<cv::ogl::Buffer*>(reinterpret_cast<char*>(this) + 0x18))->setAutoRelease(param_2);
+  (reinterpret_cast<cv::ogl::Buffer*>(reinterpret_cast<char*>(this) + 0x2c))->setAutoRelease(param_2);
+  (reinterpret_cast<cv::ogl::Buffer*>(reinterpret_cast<char*>(this) + 0x40))->setAutoRelease(param_2);
 }
 
 void cv::ogl::Arrays::setColorArray(cv::_InputArray const&)

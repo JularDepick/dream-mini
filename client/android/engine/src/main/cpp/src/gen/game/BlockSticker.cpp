@@ -36,8 +36,9 @@ void BlockSticker::onNotify(World*, WCoord const&, int)
 {
 }
 
-void BlockSticker::canPutOntoFace(WorldProxy*, WCoord const&, int)
+bool BlockSticker::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
+  return (bool)0;
 }
 
 undefined4 BlockSticker::convertDataByRotate(int, int)

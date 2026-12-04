@@ -120,18 +120,43 @@ undefined4 CustomModelPacking::onInputEvent(Ogre::InputEvent const&)
   return (undefined4)0;
 }
 
-undefined4 CustomModelPacking::placeDirConverRotateMode(int)
+undefined4 CustomModelPacking::placeDirConverRotateMode(int a1)
 {
-  return (undefined4)0;
+  undefined4 uVar1;
+
+  if (a1 == 1) {
+    uVar1 = 0x10e;
+  }
+  else if (a1 == 2) {
+    uVar1 = 0;
+  }
+  else {
+    uVar1 = 0x5a;
+    if (a1 != 0) {
+      uVar1 = 0xb4;
+    }
+  }
+  return uVar1;
 }
 
 void CustomModelPacking::requestCreatePackingFcm(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, int, int, PACKING_CM_RORATE_MODE, int, ClientPlayer*)
 {
 }
 
-char CustomModelPacking::rotateModeConverPlaceDir(PACKING_CM_RORATE_MODE)
+char CustomModelPacking::rotateModeConverPlaceDir(PACKING_CM_RORATE_MODE a1)
 {
-  return (char)0;
+  char cVar1;
+
+  if (a1 == 0x5a) {
+    cVar1 = '\x01';
+  }
+  else {
+    cVar1 = '\x03';
+    if (a1 != 0xb4) {
+      cVar1 = (char)((a1 != 0x10e) * 2);
+    }
+  }
+  return cVar1;
 }
 
 undefined4 CustomModelPacking::setEditActorBodyByPackingBlock(_cg_tmpl_std_map_int_CustomModelData_std_less_int_std_allocator_std_pair_int_const_CustomModelData, WCoord&)

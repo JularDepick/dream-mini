@@ -33,8 +33,9 @@ undefined4 SnowBlockMaterial::getRenderType()
   return 3;
 }
 
-void SnowBlockMaterial::hasSolidTopSurface(int)
+bool SnowBlockMaterial::hasSolidTopSurface(int p1)
 {
+  return (bool)(p1 == 7);
 }
 
 // ---- canBlocksMovement @ 006e7dd0

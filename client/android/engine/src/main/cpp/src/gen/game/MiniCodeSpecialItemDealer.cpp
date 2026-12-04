@@ -26,9 +26,10 @@ void MiniCodeSpecialItemDealer::dealWithSpecialItemBeforePlace(int a1, WCoord& a
   }
 }
 
-bool MiniCodeSpecialItemDealer::isForbbidenByEdu(int)
+bool MiniCodeSpecialItemDealer::isForbbidenByEdu(int itemID)
 {
-  return (bool)0;
+  /* 字面量池 00fcdefc = 0xffffd1df (-11809); 00fcdf00 = 0xfffffbbc (-1092) */
+  return itemID + -11809 == 0 || itemID + -1092 == 0;
 }
 
 // ---- reset @ 00fcdec0 ----

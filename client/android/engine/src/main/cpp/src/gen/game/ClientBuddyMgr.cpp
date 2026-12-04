@@ -35,8 +35,8 @@ void ClientBuddyMgr::answerAddBuddy(int arg1, char const* arg2, bool arg3)
 void // ---- clearCurChatBuddyNoReadNum @ 0x00a09550 ----
 ClientBuddyMgr::clearCurChatBuddyNoReadNum(int a1)
 {
-  uintptr_t begin = (uintptr_t)(*thAt<0x1c, uint32_t>(this));
-  uintptr_t const end = (uintptr_t)(*thAt<0x20, uint32_t>(this));
+  uintptr_t begin = (uintptr_t)(*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x1c));
+  uintptr_t const end = (uintptr_t)(*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x20));
   uint32_t i = 0;
   uint32_t const count = (uint32_t)((end - begin) >> 3);
   while (i < count) {

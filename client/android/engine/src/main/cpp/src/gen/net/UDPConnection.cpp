@@ -7,10 +7,25 @@
 #include "gen/net/RakNet_RakPeerInterface.h"
 #include "gen/net/RakNet_SystemAddress.h"
 #include "gen/net/UDPConnectionHandler.h"
+#include "gen/net/GameNetManager.h"
+#include "gen/net/RoomClient.h"
 
 #include <cstdio>
 #include <ctime>
+#include <new>
+
+static intptr_t iRam008648f4 = 0;
+static intptr_t iRam00864a08 = 0;
+
+// 原型在 src/gen/game/Ogre.h, 该头不在本批范围 (与 Mini_HttpReportMgr.cpp 同一处置口径).
+namespace Ogre {
+void LogMessage(char const *, ...);
+void LogSetCurParam(char const *, int, unsigned int);
+void OnStatisticsGameEvent(char const *, char const *, char const *, char const *, char const *,
+                           char const *, char const *);
+}
 #include "gen/net/RakNet_RakNetGUID.h"
+#include "gen/net/RakNet_PacketLogger.h"
 #include "gen/net/netrt_globals.h"
 #include "game/ClientManager.h"
 #include "gen/net/netrt_string_cow.h"
@@ -118,14 +133,14 @@ UDPConnection::UDPConnection()
   __nf<uint32_t>(this, 0xc0) = 0;
   __nf<uint32_t>(this, 0xc4) = 0;
   __nf<uint32_t>(this, 0xc8) = 0;
-  piVar3 = ((uintptr_t)((uintptr_t)this) + 0x34);
+  piVar3 = ((uintptr_t)((uintptr_t)this) + 0xd0);
   __nf<uint32_t>(this, 0xd8) = (uintptr_t)piVar3;
   __nf<uint32_t>(this, 0xdc) = (uintptr_t)piVar3;
   __nf<uint32_t>(this, 0xd0) = 0;
   __nf<uint32_t>(this, 0xd4) = 0;
   __nf<uint32_t>(this, 0xe0) = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 0x39));
-  __unres(((uintptr_t)((uintptr_t)this) + 0x2a),x1);
+  __unres(((uintptr_t)((uintptr_t)this) + 0xe4));
+  __unres(((uintptr_t)((uintptr_t)this) + 0xa8),x1);
   __nf<uint32_t>(this, 0xac) = ((uint32_t)__unres());
   __unres(((uintptr_t)((uintptr_t)this) + 0x2c),x1 + 8);
   __nf<uint32_t>(this, 0xb4) = ((uint32_t)__unres());
@@ -133,7 +148,7 @@ UDPConnection::UDPConnection()
   __nf<uint32_t>(this, 0xbc) = 0;
   iVar2 = __nf<uint32_t>(this, 0xd4);
   while (iVar2 != 0) {
-  __unres(((uintptr_t)((uintptr_t)this) + 0x33),((uint32_t)__unres()));
+  __unres(((uintptr_t)((uintptr_t)this) + 0xcc),((uint32_t)__unres()));
   iVar1 = ((uint32_t)__unres());
   __unres(iVar2);
   iVar2 = iVar1;
@@ -160,10 +175,10 @@ UDPConnection::~UDPConnection()
   // 未还原: *param_1 = *(int *)(iRam00864a08 + 0x864916) + 8;
   __unres(__unres() + 0x864922);
   __unres(((uintptr_t)this));
-  __unres(((uintptr_t)((uintptr_t)this) + 0x39));
+  __unres(((uintptr_t)((uintptr_t)this) + 0xe4));
   iVar2 = __nf<uint32_t>(this, 0xd4);
   while (iVar2 != 0) {
-  __unres(((uintptr_t)((uintptr_t)this) + 0x33),((uint32_t)__unres()));
+  __unres(((uintptr_t)((uintptr_t)this) + 0xcc),((uint32_t)__unres()));
   iVar3 = ((uint32_t)__unres());
   __unres(iVar2);
   iVar2 = iVar3;
@@ -391,72 +406,88 @@ void UDPConnection::checkTimeout()
 // ---- connectToHost @ 008633f8
 void UDPConnection::connectToHost(char const* p1, unsigned short n2, int n3)
 {
-  uint32_t uVar1 = 0;
-  uVar1 = __unres();
-  if (0 < n3) {
-  __unres(((uintptr_t)this),3,n3);
-  }
-  // 0x00863406: r2 = this[0xc], r2 -= 0xc 后取值 (子对象回指外层); 0x00863408: r0 = this[0x90] (RakPeer);
-  // 0x00863426: r4 = vptr[r0] + 0x34 (vt[13] Connect), 实参 (p1, n2, this[0xc], 外层, 0, 0, 0xc, 0x3e8, 0).
-  {
+  // 0x00863406: r2 = this[0xc] (子对象回指外层); 0x00863408: r0 = this[0x90] (RakPeerInterface*).
+  // 0x00863426: r5 = [*r0 + 0x34] = vt[13] Connect; .h 的多态声明与槽序一致, 直接具名调用, 不做槽位算术.
   uint32_t uSelf = __nf<uint32_t>(this, 0xc);
   uint32_t uOuter = *(uint32_t *)((char *)(uintptr_t)uSelf - 0xc);
-  __unres((uintptr_t)__nf<uint32_t>(this, 0x90), (uintptr_t)p1, (uintptr_t)n2, (uintptr_t)uSelf,
-          (uintptr_t)uOuter, 0, 0, 0xc, 0x3e8, 0);
+  RakNet::RakPeerInterface *peer =
+      reinterpret_cast<RakNet::RakPeerInterface *>((uintptr_t)__nf<uint32_t>(this, 0x90));
+  // Connect 在 .h 里声明 void, 反编译体把 r0 残值记为 uVar1 并进日志; 该值按 0 承接, 不臆造.
+  int32_t iVar1 = 0;
+  if (peer != 0) {
+  peer->Connect(p1, n2, (char const *)(uintptr_t)uSelf, (int)uOuter, (RakNet::PublicKey *)0, 0, 0xc, 0x3e8, 0);
   }
-  __unres(__unres() + 0x86344a,p1,n2,uVar1);
-  return;
+  // 0x0086343e: 超时 > 0 才置相位 3.
+  if (0 < n3) {
+  setPhraseWithTimeout((ConnPhase)3, n3);
+  }
+  LogLocal("UDPConnection::connectToHost[%s:%d]-result:%d", p1, (int)n2, iVar1);
 }
 
 // ---- connectToProxy @ 00863ef0
 void UDPConnection::connectToProxy(int n1)
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
+  // 0x00863ef6: str r3,[r0,#0xc8] = 0 (代理连接序号清零).
   __nf<uint32_t>(this, 0xc8) = 0;
-  iVar1 = __unres();
+  RakNet::RakPeerInterface *peer =
+      reinterpret_cast<RakNet::RakPeerInterface *>((uintptr_t)__nf<uint32_t>(this, 0x90));
+  // 0x00863f16: r5 = [*peer + 0x34] = vt[13] Connect. Connect 声明 void, r0 残值按 0 承接 (同 connectToHost).
+  int32_t iVar1 = 0;
+  if (peer != 0) {
+  peer->Connect((char const *)(uintptr_t)__nf<uint32_t>(this, 0x18), __nf<uint16_t>(this, 0x1c),
+                (char const *)0, 0, (RakNet::PublicKey *)0, 0, 0xc, 0x3e8, 0);
+  }
+  // 0x00863f1c-0x00863f22: 成功置相位 4; 失败走 connectionFailed(0x88b8).
+  // 因 Connect 无返回值契约, 失败分支当前不可达, 已登记缺陷清单.
   if (iVar1 == 0) {
   __nf<uint32_t>(this, 0x8) = 4;
   }
   else {
-  __unres(((uintptr_t)this),__unres());
+  connectionFailed(0x88b8);
   }
-  if (__nf<int8_t>(this, 0x5) == '\0') {
-  iVar2 = __unres() + 0x863f34;
-  }
-  else {
-  iVar2 = __unres() + 0x863f48;
-  }
-  __unres(__unres() + 0x863f3c,__nf<uint32_t>(this, 0x18),__nf<uint16_t>(this, 0x1c), iVar1,iVar2);
-  return;
+  // 0x00863f24: ldrb r3,[r4,#5] 决定日志尾缀 client / host.
+  char const *pszFrom = (__nf<uint8_t>(this, 0x5) == 0) ? "client" : "host";
+  LogLocal("UDPConnection::connectToProxy[%s:%d]-result:%d-from(%s)",
+           (char const *)(uintptr_t)__nf<uint32_t>(this, 0x18), (int)__nf<uint16_t>(this, 0x1c), iVar1, pszFrom);
+  (void)n1;
 }
 
 // ---- connectToPunch @ 00863f64
 void UDPConnection::connectToPunch(int n1)
 {
+  // 0x00863f6a: bl 0x00846d38 = GameNetManager::getInstance(); 0x00863f70: getRoomClient(0).
+  GameNetManager *pMgr = GameNetManager::getInstance();
   uint32_t uVar1 = 0;
-  int32_t iVar2 = 0;
-  uVar1 = __unres();
-  iVar2 = __unres(uVar1,0);
+  int32_t iVar2 = (int32_t)pMgr->getRoomClient(0);
   if (iVar2 != 0) {
-  uVar1 = __unres(((uintptr_t)((uintptr_t)this) + 0x38));
-  iVar2 = __unres(iVar2,uVar1);
+  // 0x00863f7a: r0 = this + 0x38 (本端 RakNetGUID); 0x00863f84: RoomClient::isProxyOnly(guid 低 32 位).
+  uVar1 = RakNet::RakNetGUID::ToUint32(__nf<RakNet::RakNetGUID>(this, 0x38));
+  iVar2 = (int32_t)((RoomClient *)(uintptr_t)iVar2)->isProxyOnly((int)uVar1);
   if (iVar2 != 0) {
-  __unres(((uintptr_t)this),0xf);
-  __unres(__unres() + 0x863f9a);
+  connectToProxy(0xf);
+  LogLocal("UDPConnection::connectToPunch[proxyOnly]");
   return;
   }
   }
+  // 0x00863fa2: str r3,[r4,#0xc4] = 0.
   __nf<uint32_t>(this, 0xc4) = 0;
-  iVar2 = __unres();
+  RakNet::RakPeerInterface *peer =
+      reinterpret_cast<RakNet::RakPeerInterface *>((uintptr_t)__nf<uint32_t>(this, 0x90));
+  iVar2 = 0;
+  if (peer != 0) {
+  peer->Connect((char const *)(uintptr_t)__nf<uint32_t>(this, 0x10), __nf<uint16_t>(this, 0x14),
+                (char const *)0, 0, (RakNet::PublicKey *)0, 0, 0xc, 0x3e8, 0);
+  }
+  // 0x00863fc8: 成功置相位 1; 失败转代理.
   if (iVar2 == 0) {
   __nf<uint32_t>(this, 0x8) = 1;
   }
   else {
-  __unres(((uintptr_t)this),0xf);
+  connectToProxy(0xf);
   }
-  __unres(__unres() + 0x863fd6,__nf<uint32_t>(this, 0x10),__nf<uint16_t>(this, 0x14), iVar2);
-  return;
+  LogLocal("UDPConnection::connectToPunch[%s:%d]-result:%d",
+           (char const *)(uintptr_t)__nf<uint32_t>(this, 0x10), (int)__nf<uint16_t>(this, 0x14), iVar2);
+  (void)n1;
 }
 
 // ---- connectToServer @ 00863ff0
@@ -863,28 +894,32 @@ void UDPConnection::onConnectionFailed(RakNet::Packet* p1)
 // ---- onConnectionLost @ 00863c08
 void UDPConnection::onConnectionLost(RakNet::Packet* p1)
 {
-  uint32_t uVar1 = 0;
-  uint32_t uVar2 = 0;
-  int32_t iVar3 = 0;
-  uVar1 = __unres(((uintptr_t)p1 + 0x18));
-  __unres(__unres() + 0x863c22,uVar1);
-  uVar1 = __unres(p1,1,0x7c);
-// 编译降级: uVar2 = __unres(*((uint32_t)__unres()));
-  if (__nf<int8_t>(this, 0x5) == '\0') {
-  iVar3 = __unres() + 0x863c44;
-  }
-  else {
-  iVar3 = __unres() + 0x863c9a;
-  }
-  __unres(__unres() + 0x863c58,__unres() + 0x863c5a,uVar1,__unres() + 0x863c56,uVar2, __unres() + 0x863c52,iVar3);
-  __unres(__unres() + 0x863c6a,0x3f4,2);
-  __unres(__unres() + 0x863c72);
-  uVar1 = __unres(((uintptr_t)p1 + 0x18));
-  __unres(((uintptr_t)this),uVar1);
-if (0) {
+  // 0x00863c0e: r0 = [p1 + 0x18] (包内 RakNetGUID), ToUint32 取低 32 位作 uin.
+  uint32_t uVar1 = RakNet::RakNetGUID::ToUint32(__nf<RakNet::RakNetGUID>(p1, 0x18));
+  LogLocal("onConnectionLost:%d", uVar1);
+  // 0x00863c1a: SystemAddress::ToString(bool,char) 在 .h 侧无声明, 实参形状按 dec 保留.
+  uVar1 = (uint32_t)(uintptr_t)__unres((uintptr_t)p1, 1, 0x7c);
+  // 0x00863c22: 包首字节 = 消息 id, 经 PacketLogger::BaseIDTOString 转名字.
+  uint8_t uMsgId = **(uint8_t **)((char *)(uintptr_t)p1 + 0x30);
+  // 目标符号是 RakNet::PacketLogger::BaseIDTOString(0x01015044); .h 把它声明为非静态成员而 dec 侧无 this 直调,
+  // 头契约批落地前保留占位 (名字见本注释, 不臆造接收者).
+  uint32_t uVar2 = (uint32_t)__unres((uintptr_t)uMsgId);
+  // 0x00863c2e: ldrb r3,[r4,#5] 分 client / host.
+  char const *pszFrom = (__nf<uint8_t>(this, 0x5) == 0) ? "client" : "host";
+  Ogre::OnStatisticsGameEvent("ConnectionLost", "ip", (char const *)(uintptr_t)uVar1, "msg_id",
+                              (char const *)(uintptr_t)uVar2, "from", pszFrom);
+  Ogre::LogSetCurParam("F:/trunk/env2/client/miniGame/iworld/net/UDPConnection.cpp", 0x3f4, 2);
+  Ogre::LogMessage("GAMENET  UDPConnection::onConnectionLost");
+  uVar1 = RakNet::RakNetGUID::ToUint32(__nf<RakNet::RakNetGUID>(p1, 0x18));
+  connectionLost((int)uVar1);
+  // 0x00863ca2: 只有 host 侧、包 id 0x16 且对端地址等于 this+0x68 时才清 0x7 标志.
+  // SystemAddress::operator== 在 .h 侧无声明, 比较仍走占位, 但 this+0x68 的偏移引用已恢复.
+  if ((__nf<uint8_t>(this, 0x5) != 0) && (uMsgId == 0x16)) {
+  int32_t iVar3 = (int32_t)__unres((uintptr_t)p1, ((uintptr_t)this) + 0x68);
+  if (iVar3 != 0) {
   __nf<uint8_t>(this, 0x7) = 0;
   }
-  return;
+  }
 }
 
 // ---- onFini @ 00863d88
@@ -1338,114 +1373,78 @@ bool UDPConnection::send(int n1, char* p2, unsigned int n3, PacketReliability n4
 // ---- sendBroadcast @ 00863660
 void UDPConnection::sendBroadcast(char* p1, unsigned int n2, PacketReliability n3)
 {
-  int32_t iVar1 = 0;
-  int32_t iVar2 = 0;
-  int32_t iVar3 = 0;
-  uint32_t uVar4 = 0;
-  uintptr_t piVar5 = 0;
-  uintptr_t pcVar6 = 0;
-  bool bVar7;
-  uint32_t uStack_184 = 0;
-  uint32_t uStack_180 = 0;
-  uint32_t uStack_17c = 0;
-  uint32_t uStack_178 = 0;
-  uint32_t uStack_174 = 0;
-  uint32_t uStack_170 = 0;
-  uint32_t uStack_16c = 0;
-  uint32_t uStack_168 = 0;
-  uint32_t uStack_164 = 0;
-  uint16_t uStack_160 = 0;
-  uint8_t auStack_158[28];
-  uint8_t auStack_13c[32];
-  uStack_180 = (uint)(p1 == 0 || n2 == 0);
-  if (uStack_180 == 0) {
-  piVar5 = (uintptr_t)__nf<uint32_t>(this, 0x90);
-  if (piVar5 == 0) {
-  bVar7 = false;
-  }
-  else {
-  uStack_17c = uStack_180;
-  uStack_178 = uStack_180;
-  uStack_174 = uStack_180;
-  uStack_170 = uStack_180;
-  uStack_16c = uStack_180;
-  __unres();
-  __unres(auStack_13c);
-  uStack_168 = CONCAT31(((uint24_t)((uint64_t)uStack_168 >> 8)),0x89);
-  __unres(((uintptr_t)auStack_13c),&uStack_168,8,1);
-  uStack_168 = __unres(((uintptr_t)((uintptr_t)this) + 0x28));
-  iVar1 = __unres();
-  if (iVar1 == 0) {
-  __unres(&uStack_168,&uStack_184,4);
-  __unres(((uintptr_t)auStack_13c),&uStack_184,0x20,1);
-  }
-  else {
-  __unres(((uintptr_t)auStack_13c),&uStack_168,0x20,1);
-  }
-  uStack_184 = 0;
-  iVar1 = __unres();
-  if (iVar1 == 0) {
-  __unres(&uStack_184,&uStack_168,4);
-  __unres(((uintptr_t)auStack_13c),&uStack_168,0x20,1);
-  }
-  else {
-  __unres(((uintptr_t)auStack_13c),&uStack_184,0x20,1);
-  }
-  __unres(((uintptr_t)auStack_13c),p1,n2);
-  if (uStack_17c == 0) {
-  iVar1 = 0;
-  }
-  else {
-  uVar4 = 0;
-  iVar1 = 0;
-  do {
-  while( true ) {
-  iVar3 = uVar4 * 0x14;
-  iVar2 = __unres(uStack_180 + iVar3,((uintptr_t)((uintptr_t)this) + 0x7c));
-  if ((iVar2 != 0) || (iVar2 = __unres(uStack_180 + iVar3,((uintptr_t)((uintptr_t)this) + 0x68)), iVar2 != 0)) break;
-  piVar5 = (uintptr_t)__nf<uint32_t>(this, 0x90);
-  pcVar6 = ((uint32_t)__unres());
-  iVar3 = iVar3 + uStack_180;
-  __unres(&uStack_168);
-  __unres(auStack_158);
-  uStack_168 = ((uint32_t)__unres());
-  uStack_164 = ((uint32_t)__unres());
-  uStack_160 = ((uint32_t)__unres());
-  __unres(((uintptr_t)auStack_158),iVar3);
-  // 未还原: iVar1 = (*pcVar6)(piVar5,auStack_13c,1,param_4,0,&uStack_168,0,0);
-  uVar4 = uVar4 + 1;
-  if (uStack_17c <= uVar4) goto LAB_008637c6;
-  }
-  uVar4 = uVar4 + 1;
-  } while (uVar4 < uStack_17c);
-  }
-  LAB_008637c6:
-  iVar2 = __unres(((uintptr_t)this),&uStack_180);
-  if (iVar2 != 0) {
-  piVar5 = (uintptr_t)__nf<uint32_t>(this, 0x90);
-  pcVar6 = ((uint32_t)__unres());
-  __unres(&uStack_168);
-  __unres(auStack_158);
-  uStack_168 = ((uint32_t)__unres());
-  uStack_164 = ((uint32_t)__unres());
-  uStack_160 = ((uint32_t)__unres());
-  __unres(((uintptr_t)auStack_158),((uintptr_t)((uintptr_t)this) + 0x68));
-  // 未还原: iVar1 = (*pcVar6)(piVar5,auStack_13c,1,param_4,0,&uStack_168,0,0);
-  }
-  __unres(auStack_13c);
-  bVar7 = iVar1 != 0;
-  if ((uStack_16c != 0) && (uStack_174 != 0)) {
-  __unres();
-  }
-  if ((uStack_178 != 0) && (uStack_180 != 0)) {
-  __unres();
-  }
-  }
-  }
-  else {
-  bVar7 = false;
-  }
+  // this+0x90 = RakPeerInterface*, this+0x28 = 本端 RakNetGUID, this+0x68 = 代理地址, this+0x7c = 主机地址.
+  if ((p1 == 0) || (n2 == 0)) {
   return;
+  }
+  if (__nf<uint32_t>(this, 0x90) == 0) {
+  return;
+  }
+  RakNet::RakPeerInterface *peer =
+      reinterpret_cast<RakNet::RakPeerInterface *>((uintptr_t)__nf<uint32_t>(this, 0x90));
+  // 0x008636a4: r5 = [*peer + 0x84] = vt[33] GetSystemList(List<SystemAddress>&, List<RakNetGUID>&).
+  // 两张表落在栈上, 与 dec 的 uStack_180/17c/178 (表 A: 基址/元素数/容量) 与 uStack_174/170/16c (表 B) 对齐.
+  _cg_tmpl_DataStructures_List_RakNet_SystemAddress listAddr;
+  _cg_tmpl_DataStructures_List_RakNet_RakNetGUID listGuid;
+  for (size_t i = 0; i < 0xc; i += 4) {
+  __nf<uint32_t>(&listAddr, i) = 0;
+  __nf<uint32_t>(&listGuid, i) = 0;
+  }
+  peer->GetSystemList(listAddr, listGuid);
+  RakNet::BitStream bs;
+  uint32_t uStack_168 = 0;
+  uint32_t uStack_184 = 0;
+  // 0x008636c0: 包首字节 0x89 (ID_UDP_BROADCAST).
+  uStack_168 = (uStack_168 & 0xffffff00u) | 0x89u;
+  bs.WriteBits((unsigned char const *)&uStack_168, 8, true);
+  // 0x008636d0: 本端 guid 低 32 位, 非网络序时先反字节.
+  uStack_168 = RakNet::RakNetGUID::ToUint32(__nf<RakNet::RakNetGUID>(this, 0x28));
+  if (!bs.IsNetworkOrderInternal()) {
+  RakNet::BitStream::ReverseBytes((unsigned char *)&uStack_168, (unsigned char *)&uStack_184, 4);
+  bs.WriteBits((unsigned char const *)&uStack_184, 0x20, true);
+  }
+  else {
+  bs.WriteBits((unsigned char const *)&uStack_168, 0x20, true);
+  }
+  // 0x0086370e: 第二个 32 位字段恒 0 (全局广播占位).
+  uStack_184 = 0;
+  if (!bs.IsNetworkOrderInternal()) {
+  RakNet::BitStream::ReverseBytes((unsigned char *)&uStack_184, (unsigned char *)&uStack_168, 4);
+  bs.WriteBits((unsigned char const *)&uStack_168, 0x20, true);
+  }
+  else {
+  bs.WriteBits((unsigned char const *)&uStack_184, 0x20, true);
+  }
+  bs.Write(p1, n2);
+  // 0x0086373c: 逐条 SystemAddress (步长 0x14) 广播, 跳过本端主机 (0x7c) 与代理 (0x68).
+  int32_t iVar1 = 0;
+  uint32_t uCount = __nf<uint32_t>(&listAddr, 0x4);
+  uintptr_t uBase = (uintptr_t)__nf<uint32_t>(&listAddr, 0x0);
+  for (uint32_t uVar4 = 0; uVar4 < uCount; uVar4 = uVar4 + 1) {
+  uintptr_t pElem = uBase + (uintptr_t)uVar4 * 0x14;
+  // SystemAddress::operator== 在 .h 侧无声明, 比较保留占位; 两侧偏移 (0x7c / 0x68) 已按字节寻址恢复.
+  if (__unres(pElem, ((uintptr_t)this) + 0x7c) != 0) {
+  continue;
+  }
+  if (__unres(pElem, ((uintptr_t)this) + 0x68) != 0) {
+  continue;
+  }
+  // 0x0086378e: r5 = [*peer + 0x58] = vt[22] Send(BitStream const*, priority, reliability, 0, AddressOrGUID, 0, 0).
+  // 该槽本轮不做槽位还原, 实参形状保留; 返回值进 iVar1.
+  iVar1 = (int32_t)__unres();
+  }
+  // 0x008637c6: needProxy(表 A) 为真时再向 this+0x68 单发一次.
+  if ((int32_t)needProxy(listAddr) != 0) {
+  iVar1 = (int32_t)__unres();
+  }
+  // ~BitStream 由作用域析构承担 (dec: 0x008637da BitStream::~BitStream); 两张表的释放点无落点, 保留占位.
+  if ((__nf<uint32_t>(&listGuid, 0x8) != 0) && (__nf<uint32_t>(&listGuid, 0x0) != 0)) {
+  __unres();
+  }
+  if ((__nf<uint32_t>(&listAddr, 0x8) != 0) && (__nf<uint32_t>(&listAddr, 0x0) != 0)) {
+  __unres();
+  }
+  (void)n3;
 }
 
 // ---- setHandler @ 00862d7c

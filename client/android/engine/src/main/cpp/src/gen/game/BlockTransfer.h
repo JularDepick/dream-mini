@@ -28,7 +28,7 @@ public:
   virtual undefined4 onActorCollidedWithBlock(World*, WCoord const&, ClientActor*);  // vt[45] aligned-to-base:BasicBlockMaterial
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
   virtual undefined4 coverNeighbor(int, SolidBlockMaterial*, int, DirectionType);  // vt[65] aligned-to-base:BasicBlockMaterial
-  virtual void getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&);  // vt[79] aligned-to-base:BasicBlockMaterial
+  virtual uint getFaceMtl(BiomeDef const*, DirectionType, int, BlockVector&);  // vt[79] aligned-to-base:BasicBlockMaterial
   // ---- non-virtual member functions ----
   int GetNeighborTransferPower(World*, WCoord const&, WCoord const&);  // 0x006efe8c
   undefined4 needNotify(World*, WCoord const&);  // 0x006eff4c

@@ -19,7 +19,7 @@ public:
   virtual void createCollideData(CollisionDetect*, World*, WCoord const&);  // vt[14]
   virtual undefined4 getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int);  // vt[39] aligned-to-base:ModelBlockMaterial
   virtual void onBlockPlacedBy(World*, WCoord const&, ClientPlayer*);  // vt[40]
-  virtual void canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50] aligned-to-base:ModelBlockMaterial
+  virtual bool canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50] aligned-to-base:ModelBlockMaterial
   virtual undefined4 convertDataByRotate(int, int);  // vt[58] aligned-to-base:ModelBlockMaterial
   virtual undefined4 getDrawType();  // vt[67] aligned-to-base:ModelBlockMaterial
   // ---- non-virtual member functions ----

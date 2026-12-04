@@ -81,9 +81,23 @@ undefined4 BTNodeLogic::MaxChildren()
   return 0x32;
 }
 
-undefined4 BTNodeLogic::CheckChild(BTNodeBase*)
+undefined4 BTNodeLogic::CheckChild(BTNodeBase* a1)
 {
-  return (undefined4)0;
+  undefined4 uVar1;
+  int *piVar3;
+  
+  uVar1 = 0;
+  piVar3 = reinterpret_cast<int *>(static_cast<uintptr_t>(f0034_ptr));
+  if (piVar3 == reinterpret_cast<int *>(static_cast<uintptr_t>(f0038_ptr))) {
+    return uVar1;
+  }
+  while (*piVar3 != (int)(int32_t)(uintptr_t)a1) {
+    piVar3 = piVar3 + 1;
+    if (reinterpret_cast<int *>(static_cast<uintptr_t>(f0038_ptr)) == piVar3) {
+      return uVar1;
+    }
+  }
+  return 1;
 }
 
 void BTNodeLogic::CleanChildren()

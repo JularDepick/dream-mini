@@ -9,6 +9,17 @@
 #include <string.h>
 #include <sys/time.h>
 
+static intptr_t iRam0101be58 = 0;
+static intptr_t iRam0101be5c = 0;
+static intptr_t iRam0101be68 = 0;
+static intptr_t iRam0101cd2c = 0;
+static intptr_t iRam0102eda8 = 0;
+static intptr_t iRam0102efb0 = 0;
+static intptr_t iRam0102efcc = 0;
+static intptr_t iRam0102efd0 = 0;
+static intptr_t uRam0102efb4 = 0;
+static intptr_t uRam0102efd4 = 0;
+
 namespace {
 
 // GetTimeUS_Linux (0x010122d8) 的算术口径: gettimeofday(&tv,0) 之后
@@ -111,36 +122,47 @@ unsigned long long RakNet::GetTimeUS()
 }
 
 // ---- GreaterThan @ 01012408
+// 比较器按有符号 64 位理解: 参数 n1/n2 落在 r0:r1 / r2:r3, 即 (lo,hi).
+// 机器码 01012408..0101241a: cmp r2,r0 / beq 01012414 比高位 / subs r2,r2,r0 +
+// sbcs r3,r1 求 (b-a) 高字 / lsrs r0,r3,#0x1f 取符号位. 高位也相等时走 01012418
+// movs r0,#0 返回 0. 即 a>b 返回 1.
 uint RakNet::GreaterThan(unsigned long long n1, unsigned long long n2)
 {
-  uintptr_t x3 = 0;
-  uint32_t uVar1 = 0;
-if (0) {
-  uVar1 = 0;
+  uint32_t loA = (uint32_t)n1;
+  uint32_t hiA = (uint32_t)(n1 >> 32);
+  uint32_t loB = (uint32_t)n2;
+  uint32_t hiB = (uint32_t)(n2 >> 32);
+  if (loB == loA && hiB == hiA) {
+    return 0;
   }
-  else {
-// 编译降级: uVar1 = (x3 - n1) - (uint)(n2 < ((uintptr_t)this)) >> 0x1f;
-  }
-  return uVar1;
+  uint32_t hiDiff = (hiB - hiA) - (uint32_t)(loB < loA);
+  return (uint)(hiDiff >> 31);
 }
 
 // ---- LessThan @ 0101241c
+// 与 GreaterThan 同一套 (b-a) 高字, 但阈值来自字面池 0x01012448 = 0x7fffffff:
+// 01012428 cmp r3,r1 / 0101242a bls 01012434 (高字 <= 阈值) / 0101242c movs r0,#0 (否则 0);
+// 01012434 cmp r3,r1 / 01012436 bne 0101242e (高字 != 阈值 -> 尾巴只做 8 位掩码, 返回 1);
+// 01012438 adds r3,r2,#2 看低位进位: 低位为 0xfffffffe/0xffffffff 时进位置位
+// 落到 0101242c 返回 0, 其余仍返回 1. 低位等于时走 0101243e 比高位, 全等返回 0.
 undefined4 RakNet::LessThan(unsigned long long n1, unsigned long long n2)
 {
-  uintptr_t x3 = 0;
-  uint32_t uVar1 = 0;
-  uint32_t uVar2 = 0;
-if (0) {
-  uVar1 = 0;
+  uint32_t loA = (uint32_t)n1;
+  uint32_t hiA = (uint32_t)(n1 >> 32);
+  uint32_t loB = (uint32_t)n2;
+  uint32_t hiB = (uint32_t)(n2 >> 32);
+  if (loB == loA && hiB == hiA) {
+    return 0;
   }
-  else {
-// 编译降级: uVar2 = (x3 - n1) - (uint)(n2 < ((uintptr_t)this));
-  uVar1 = 1;
-if (0) {
-  uVar1 = 0;
+  uint32_t hiDiff = (hiB - hiA) - (uint32_t)(loB < loA);
+  if (hiDiff > 0x7fffffffu) {
+    return 0;
   }
+  if (hiDiff != 0x7fffffffu) {
+    return 1;
   }
-  return uVar1;
+  uint32_t loDiff = loB - loA;
+  return (loDiff >= 0xfffffffeu) ? 0u : 1u;
 }
 
 // ---- NonNumericHostString @ 01016390
@@ -202,15 +224,20 @@ void RakNet::ProcessNetworkPacket(RakNet::SystemAddress n1, char const* p2, int 
 }
 
 // ---- ProcessNetworkPacket @ 0101db58
+// 6 参重载转 7 参重载. 原库多出来的 socket 实参是两跳 ldr 取出来的:
+//   0101db70  movs r3,#0xd9 / 0101db74 lsls r3,r3,#2      ; r3 = 0x364
+//   0101db76  ldr r3,[r2,r3]                              ; 取 RakPeer+0x364 槽
+//   0101db7c  ldr r3,[r3]                                 ; 取该指针首字
+//   0101db7e  str r3,[sp,#0x10]                           ; 落到 7 参重载的第 5 个形参
+// Ghidra 把这次尾调成对判成 UNRECOVERED_JUMPTABLE, 那是尾调还原失败, 不是代码;
+// 这里按 7 参重载直呼.
 void RakNet::ProcessNetworkPacket(RakNet::SystemAddress n1, char const* p2, int n3, _cg_ns_RakNet_RakPeer* p4, unsigned long long n5, RakNet::BitStream& p6)
 {
-  uintptr_t x7 = 0;
-  uintptr_t UNRECOVERED_JUMPTABLE = 0;
-// 编译降级: __unres(((uintptr_t)this),n1,p2,n3,p4,n5,p6,x7, *((uint32_t)__unres()));
-  // 未还原: /* WARNING: Could not recover jumptable at 0x0101dba0. Too many branches */
-  // 未还原: /* WARNING: Treating indirect jump as call */
-  // 未还原: (*UNRECOVERED_JUMPTABLE)();
-  return;
+  uint32_t listSlot = __slot(p4, 0x364);
+  RakNet::RakNetSocket2 *sock =
+      reinterpret_cast<RakNet::RakNetSocket2 *>(
+          __slot(reinterpret_cast<void *>(static_cast<uintptr_t>(listSlot)), 0x0));
+  ProcessNetworkPacket(n1, p2, n3, p4, sock, n5, p6);
 }
 
 // ---- ProcessOfflineNetworkPacket @ 0101bae8

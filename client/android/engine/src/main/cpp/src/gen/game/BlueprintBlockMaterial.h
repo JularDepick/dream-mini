@@ -21,7 +21,7 @@ public:
   virtual void onBlockRemoved(World*, WCoord const&, int, int);  // vt[38]
   virtual void onBlockPlacedBy(World*, WCoord const&, ClientPlayer*);  // vt[40]
   virtual undefined4 onTrigger(World*, WCoord const&, DirectionType, ClientPlayer*, Ogre::Vector3 const&);  // vt[42] aligned-to-base:ModelBlockMaterial
-  virtual void canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50] aligned-to-base:ModelBlockMaterial
+  virtual bool canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50] aligned-to-base:ModelBlockMaterial
   virtual undefined4 canOutputQuantityEnergy();  // vt[55]
   virtual undefined4 outputQuantityEnergy(World*, WCoord const&, DirectionType);  // vt[56] aligned-to-base:ModelBlockMaterial
   // ---- non-virtual member functions ----

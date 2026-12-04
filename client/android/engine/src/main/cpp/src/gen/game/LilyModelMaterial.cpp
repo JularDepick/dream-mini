@@ -6,6 +6,9 @@
 #include "gen/game/BaseSection.h"
 #include "gen/game/WCoord.h"
 
+static intptr_t uRam00dc7290 = 0;
+static intptr_t uRam00dc7294 = 0;
+
 LilyModelMaterial::LilyModelMaterial()
 {
 }
@@ -33,8 +36,9 @@ uint LilyModelMaterial::canPutOntoPos(WorldProxy*, WCoord const&)
   return (uint)0;
 }
 
-void LilyModelMaterial::canPutOntoFace(WorldProxy*, WCoord const&, int)
+bool LilyModelMaterial::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
+  return (bool)1;
 }
 
 undefined4 LilyModelMaterial::canAttachedToMecha(int, DirectionType, int, int)

@@ -94,8 +94,18 @@ void BlockMaterial::createPickData(CollisionDetect* p1, World* p2, WCoord const&
   return;
 }
 
-void BlockMaterial::getCollisionBoundingBox(CollideAABB&, World*, WCoord const&)
+bool BlockMaterial::getCollisionBoundingBox(CollideAABB& dst, World*, WCoord const& coord)
 {
+  int32_t *const d = reinterpret_cast<int32_t *>(&dst);
+  int32_t const *const s = reinterpret_cast<int32_t const *>(&coord);
+
+  d[2] = s[2] * 100;
+  d[0] = s[0] * 100;
+  d[1] = s[1] * 100;
+  d[3] = 100;
+  d[4] = 100;
+  d[5] = 100;
+  return (bool)1;
 }
 
 // ---- isSolid @ 006c09bc
@@ -156,12 +166,12 @@ undefined4 BlockMaterial::canProvidePower()
 }
 
 // ---- hasSolidTopSurface @ 0x006c09e4
-void BlockMaterial::hasSolidTopSurface(int p1)
+bool BlockMaterial::hasSolidTopSurface(int p1)
 {
   uintptr_t const vt = *(uint32_t *)((char *)(const void *)this);
 
   ((void (*)(uintptr_t, int))(*(uint32_t *)(vt + 0x5c)))((uintptr_t)this, p1);
-  return;
+  return (bool)0;
 }
 
 // ---- isBuddyBlockID @ 006c09f0
@@ -309,8 +319,9 @@ uint BlockMaterial::canPutOntoPos(WorldProxy*, WCoord const&)
   return (uint)0;
 }
 
-void BlockMaterial::canPutOntoFace(WorldProxy*, WCoord const&, int)
+bool BlockMaterial::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
+  return (bool)0;
 }
 
 
@@ -478,12 +489,12 @@ undefined1 BlockMaterial::getBlockLightSrc(int)
 }
 
 // ---- canPutOntoFace @ 0x006c0a4c
-void BlockMaterial::canPutOntoFace(World* p1, WCoord const& p2, int p3)
+bool BlockMaterial::canPutOntoFace(World* p1, WCoord const& p2, int p3)
 {
   uintptr_t const vt = *(uint32_t *)((char *)(const void *)this);
 
   ((void (*)(uintptr_t, World *, WCoord const &, int))(*(uint32_t *)(vt + 0xc4)))((uintptr_t)this, p1, p2, p3);
-  return;
+  return (bool)0;
 }
 
 void BlockMaterial::canPutOntoPos(World*, WCoord const&)

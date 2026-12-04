@@ -4,6 +4,11 @@
 #include "gen/render/Ogre_WorldPos.h"
 #include "gen/render/Ogre_Vector3.h"
 #include "gen/types.h"
+
+static int32_t iRam00e46f8c = 0;
+static int32_t iRam00e46f90 = 0;
+static int32_t iRam00e46f94 = 0;
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -51,9 +56,6 @@ static inline uint64_t ui01_llsl(uint64_t a, uint32_t b) { return a << (b & 63);
 static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (a > b ? 1 : 0); }
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
-static int32_t iRam00e46f8c = 0;
-static int32_t iRam00e46f90 = 0;
-static int32_t iRam00e46f94 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_stub_OnlyText3D_setString(...) { return 0; }
 static inline intptr_t stub_stub_cxa(...) { return 0; }

@@ -61,8 +61,9 @@ void VineMaterial::onNotify(World*, WCoord const&, int)
 {
 }
 
-void VineMaterial::canPutOntoFace(WorldProxy*, WCoord const&, int)
+bool VineMaterial::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
+  return (bool)0;
 }
 
 undefined4 VineMaterial::convertDataByRotate(int, int)

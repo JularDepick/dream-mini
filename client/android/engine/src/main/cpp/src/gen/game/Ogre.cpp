@@ -4,6 +4,8 @@
 #include "gen/render/Ogre_FixedString.h"
 #include "gen/render/Ogre_Vector3.h"
 #include "gen/th_abi.h"
+#include <cstring>
+#include <time.h>
 
 // 平台 JNI 转发的 C 链接声明 (定义在 OgrePlatformJNI.cpp).
 extern "C" {
@@ -398,9 +400,13 @@ undefined4 Ogre::GetSpecialReviewMode()
   return 0;
 }
 
+// ---- GetTimeStamp @ 00ee0908
 undefined4 Ogre::GetTimeStamp()
 {
-  return (undefined4)0;
+  /* 原库把 time_t 槽的地址交给 time(), 再从该槽取回时间戳. */
+  time_t stamp = 0;
+  time(&stamp);
+  return (undefined4)stamp;
 }
 
 undefined4 Ogre::GetTraceRouteInfo(char const*)
@@ -956,8 +962,13 @@ void Ogre::TakeARAvatar(char const* p0, int p1, bool p2)
   takeARCameraAvatarJNI(p0, p1, p2);
 }
 
-void Ogre::ThreadSleep(unsigned int)
+void Ogre::ThreadSleep(unsigned int ms)
 {
+  /* 原库 0x00ee0014: uidiv/uidivmod 把毫秒拆成 tv_sec/tv_nsec, 再 nanosleep(ts, 0). */
+  struct timespec ts;
+  ts.tv_sec = (time_t)(ms / 1000u);
+  ts.tv_nsec = (long)((ms % 1000u) * 1000000u);
+  (void)nanosleep(&ts, 0);
 }
 
 void Ogre::TransformUV(Ogre::Vector2&, Ogre::Vector2 const&, Ogre::Vector2 const&, Ogre::Vector2 const&, Ogre::Vector4 const&)
@@ -1182,8 +1193,10 @@ undefined4 Ogre::getStatisticsJson()
   return (undefined4)0;
 }
 
-void Ogre::insertStr(char*, int, char const*, int)
+void Ogre::insertStr(char *dst, int off, char const *src, int n)
 {
+  /* 原库 0x00e84644: func_0x0064237c 在 MAP 中命中 IMPORT_GOT memcpy, 写入地址为 dst + off. */
+  memcpy(dst + off, src, (size_t)n);
 }
 
 // ---- isCCDActive @ 00b1a788 ----
@@ -1284,8 +1297,23 @@ void Ogre::t_ntohlvec(unsigned int* data, int count)
   }
 }
 
-void Ogre::unstuff57bits(unsigned int, unsigned int, unsigned int&, unsigned int&)
+void Ogre::unstuff57bits(unsigned int a, unsigned int b, unsigned int& out1, unsigned int& out2)
 {
+  out1 = 0;
+  out2 = 0;
+  unsigned int lo = ((a >> 0x19) << 0x1a) | (out1 & 0x3ffffffu);
+  lo = (lo & 0xfdffffffu) | ((a >> 0x18 & 1u) << 0x19);
+  lo = (lo & 0xfe07ffffu) | ((a >> 0x11 & 0x3fu) << 0x13);
+  lo = (lo & 0xfffbffffu) | ((a >> 0x10 & 1u) << 0x12);
+  lo = (lo & 0xfffcffffu) | (((a & 0x1fffu) >> 0xb) << 0x10);
+  lo = (lo & 0xffff1fffu) | (((a & 0x3ffu) >> 7) << 0xd);
+  lo = (lo & 0xffffe0ffu) & 0xffffff00u;
+  out1 = ((a & 1u) << 7) | lo | (((a & 0x7fu) >> 2) << 8) | (b >> 0x19);
+  unsigned int hi = (((b >> 0x13) << 0x1a) | (out2 & 0x3ffffffu)) & 0xfc0fffffu;
+  hi = hi | ((b >> 0xd & 0x3fu) << 0x14);
+  hi = (0xfff01fffu & hi) | ((b >> 6 & 0x7fu) << 0xd);
+  out2 = ((b & 0x3fu) << 7) | (hi & 0xffffe07fu);
+  return;
 }
 
 // ---- unstuff58bits @ 00ef4d38
@@ -1299,8 +1327,13 @@ void Ogre::unstuff58bits(unsigned int a, unsigned int b, unsigned int& out1, uns
   return;
 }
 
-void Ogre::unstuff59bits(unsigned int, unsigned int, unsigned int&, unsigned int&)
+void Ogre::unstuff59bits(unsigned int a, unsigned int b, unsigned int& out1, unsigned int& out2)
 {
+  /* 59 位拆包: 先把原位序还原成 32 位整数, 再补回最高 7 位. */
+  out1 = ((a >> 1 & 0xfffffffeu) | (a & 1u)) & 0xf9ffffffu & 0x7ffffffu |
+         ((a & 0x1fffffffu) >> 0x1b) << 0x19;
+  out2 = b;
+  return;
 }
 
 // ---- util_number_is_power_2 @ 00ef81e0 ----

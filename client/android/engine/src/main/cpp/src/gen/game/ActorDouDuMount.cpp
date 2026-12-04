@@ -4,6 +4,8 @@
 #include "gen/game/_rebuild32.h"
 #include "gen/th_abi.h"
 
+static intptr_t iRam00ce7c00 = 0;
+
 ActorDouDuMount::ActorDouDuMount()
 {
 }

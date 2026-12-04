@@ -3,6 +3,8 @@
 #include "gen/game/AISeparate.h"
 #include "gen/th_abi.h"
 
+
+
 static int32_t iRam006b9be0 = 0;
 
 AISeparate::AISeparate()

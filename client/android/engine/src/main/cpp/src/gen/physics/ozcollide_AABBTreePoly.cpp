@@ -18,8 +18,24 @@ ozcollide::AABBTreePoly::AABBTreePoly()
 {
 }
 
-ozcollide::AABBTreePoly::AABBTreePoly(int)
+// ---- AABBTreePoly @ 0x0118875c
+// 原库: 先跑 AABBTree(叶类型 0, 入参), 再 vptr 改写(编译器生成),
+// 随后清零 12 个 32 位槽: +0x24, +0x2c, +0x8c..+0x98(连续四个), +0x9c, +0xa0, +0xf0..+0xfc(连续四个).
+ozcollide::AABBTreePoly::AABBTreePoly(int param1)
+  : ozcollide::AABBTree((ozcollide::AABBTREE_LEAFTYPE)0, param1)
 {
+  *thAt<0x24, unsigned int>(this) = 0u;
+  *thAt<0x2c, unsigned int>(this) = 0u;
+  *thAt<0x8c, unsigned int>(this) = 0u;
+  *thAt<0x90, unsigned int>(this) = 0u;
+  *thAt<0x94, unsigned int>(this) = 0u;
+  *thAt<0x98, unsigned int>(this) = 0u;
+  *thAt<0x9c, unsigned int>(this) = 0u;
+  *thAt<0xa0, unsigned int>(this) = 0u;
+  *thAt<0xf0, unsigned int>(this) = 0u;
+  *thAt<0xf4, unsigned int>(this) = 0u;
+  *thAt<0xf8, unsigned int>(this) = 0u;
+  *thAt<0xfc, unsigned int>(this) = 0u;
 }
 
 ozcollide::AABBTreePoly::~AABBTreePoly()

@@ -2,6 +2,7 @@
 // class: BlockMusicNote
 #include "gen/game/BlockMusicNote.h"
 #include "gen/fullrt.h"
+
 extern "C" int32_t iRam006c4aa4;
 extern "C" int32_t iRam006cfa8c;
 extern "C" int32_t iRam006cfcb4;

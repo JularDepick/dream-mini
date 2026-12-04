@@ -29,13 +29,15 @@ int BlockEmitter::getGeomName()
 }
 
 
-void BlockEmitter::hasSolidTopSurface(int)
+bool BlockEmitter::hasSolidTopSurface(int)
 {
+  return (bool)1;
 }
 
-bool BlockEmitter::isBuddyBlockID(int)
+bool BlockEmitter::isBuddyBlockID(int buddyBlockID)
 {
-  return (bool)0;
+  /* 字面量池 00da7564 = 0xfffffd30 (-720); 00da7568 = 0xfffffd33 (-717) */
+  return buddyBlockID + -720 == 0 || buddyBlockID + -717 == 0;
 }
 
 // ---- hasContainer @ 00da7540

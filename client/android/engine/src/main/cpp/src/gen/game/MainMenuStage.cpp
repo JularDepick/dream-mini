@@ -3,6 +3,10 @@
 #include "gen/game/MainMenuStage.h"
 #include "gen/types.h"
 #include "gen/game/ClientGame.h"
+
+static int32_t iRam00a2b804 = 0;
+static int32_t iRam00a2b810 = 0;
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -50,8 +54,6 @@ static inline uint64_t ui01_llsl(uint64_t a, uint32_t b) { return a << (b & 63);
 static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (a > b ? 1 : 0); }
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
-static int32_t iRam00a2b804 = 0;
-static int32_t iRam00a2b810 = 0;
 
 // ---- applayGameSetData @ 00a2bdcc
 void MainMenuStage::applayGameSetData(bool)

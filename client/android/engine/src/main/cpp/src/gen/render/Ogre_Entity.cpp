@@ -7,6 +7,7 @@
 #include "gen/render/Ogre_FixedString.h"
 #include "gen/render/Ogre_Vector3.h"
 #include "gen/render/Ogre_Model.h"
+#include "gen/render/Ogre_MeshInstance.h"
 #include "gen/render/Ogre_TextureData.h"
 #include "gen/render/Ogre_Material.h"
 #include "gen/render/Ogre_ModelMotion.h"
@@ -354,8 +355,38 @@ void Ogre::Entity::delayStopMotion(int, float)
 {
 }
 
-void Ogre::Entity::enableDeadEffect(bool)
+// ---- enableDeadEffect @ 0x00ec1d34 的姊妹实现 @ 0x00ec1cc0 ----
+// 先把使能字节落 +0x188, 再对模型里每个 MeshInstance 的每个子实例把 +0x28 字节一律置成同一值.
+// (原库两函数体只差写入偏移与宽度: 本函数写 +0x28 字节, setDeadScale 写 +0x2c 字.)
+void Ogre::Entity::enableDeadEffect(bool enable)
 {
+  unsigned char const raw = *reinterpret_cast<unsigned char const*>(&enable);
+  this->f0188_u8 = raw;
+  Ogre::Model* model = Ogre::RenderSlot::Ptr<Ogre::Model>(this, 0x184, this->mModelSlot);
+  if (model == 0) {
+    return;
+  }
+  unsigned int const meshCount = (model->f0124_ptr - model->f0120_ptr) >> 2;
+  unsigned int const* meshSlots = thAt<0x120, unsigned int>(model);
+  for (unsigned int i = 0; i < meshCount; ++i) {
+    Ogre::MeshInstance* mesh =
+        Ogre::RenderSlot::Ptr<Ogre::MeshInstance>(model, 0x120 + i * 4, meshSlots[i]);
+    if (mesh == 0) {
+      continue;
+    }
+    // MeshInstance 非多态, 逻辑偏移即宿主偏移, 子实例槽表按裸偏移取.
+    unsigned int const* subSlots =
+        reinterpret_cast<unsigned int const*>(reinterpret_cast<unsigned char const*>(mesh) + 0x08);
+    unsigned int const subCount = (mesh->f000c_u32 - mesh->f0008_ptr) >> 2;
+    for (unsigned int k = 0; k < subCount; ++k) {
+      unsigned char* sub =
+          static_cast<unsigned char*>(Ogre::RenderSlot::Get(mesh, 0x08 + k * 4, subSlots[k]));
+      if (sub == 0) {
+        continue;
+      }
+      sub[0x28] = raw;
+    }
+  }
 }
 
 void Ogre::Entity::eraseBindObj(_cg_ns_Ogre_Entity_BindObj*)
@@ -662,8 +693,35 @@ void Ogre::Entity::setCustomSequenceEndtime(int param_2, int param_3)
   }
 }
 
-void Ogre::Entity::setDeadScale(float)
+// ---- setDeadScale @ 0x00ec1d34 ----
+// 先把缩放位型落 +0x18c, 再对模型里每个 MeshInstance 的每个子实例把 +0x2c 字一律置成同一值.
+void Ogre::Entity::setDeadScale(float scale)
 {
+  this->f018c_u32 = bitsOf(scale);
+  Ogre::Model* model = Ogre::RenderSlot::Ptr<Ogre::Model>(this, 0x184, this->mModelSlot);
+  if (model == 0) {
+    return;
+  }
+  unsigned int const meshCount = (model->f0124_ptr - model->f0120_ptr) >> 2;
+  unsigned int const* meshSlots = thAt<0x120, unsigned int>(model);
+  for (unsigned int i = 0; i < meshCount; ++i) {
+    Ogre::MeshInstance* mesh =
+        Ogre::RenderSlot::Ptr<Ogre::MeshInstance>(model, 0x120 + i * 4, meshSlots[i]);
+    if (mesh == 0) {
+      continue;
+    }
+    unsigned int const* subSlots =
+        reinterpret_cast<unsigned int const*>(reinterpret_cast<unsigned char const*>(mesh) + 0x08);
+    unsigned int const subCount = (mesh->f000c_u32 - mesh->f0008_ptr) >> 2;
+    for (unsigned int k = 0; k < subCount; ++k) {
+      unsigned char* sub =
+          static_cast<unsigned char*>(Ogre::RenderSlot::Get(mesh, 0x08 + k * 4, subSlots[k]));
+      if (sub == 0) {
+        continue;
+      }
+      *reinterpret_cast<unsigned int*>(sub + 0x2c) = this->f018c_u32;
+    }
+  }
 }
 
 void Ogre::Entity::setInstanceAmbient(Ogre::ColourValue const&)
@@ -780,8 +838,28 @@ void Ogre::Entity::unbindRange(int, int)
 {
 }
 
+// ---- unpackBindCunstomObjs @ 0x00ec2cc8 ----
+// 有模型时先让模型撤掉自定义网格, 再把 +0x13c..+0x140 绑定对象表里每个元素的 +0xc 字节清零
+// (+0xc 是"自定义绑定已展开"标志; 元素类型在重建侧未定名, 按反汇编实测偏移访问).
 void Ogre::Entity::unpackBindCunstomObjs()
 {
+  Ogre::Model* model = Ogre::RenderSlot::Ptr<Ogre::Model>(this, 0x184, this->mModelSlot);
+  if (model == 0) {
+    return;
+  }
+  model->removeCustomMesh();
+  unsigned int const count = (this->f0140_ptr - this->f013c_ptr) >> 2;
+  unsigned int const* bindSlots = thAt<0x13c, unsigned int>(this);
+  for (unsigned int i = 0; i < count; ++i) {
+    unsigned char* bind =
+        static_cast<unsigned char*>(Ogre::RenderSlot::Get(this, 0x13c + i * 4, bindSlots[i]));
+    if (bind == 0) {
+      continue;
+    }
+    if (bind[0xc] != 0) {
+      bind[0xc] = 0;
+    }
+  }
 }
 
 void Ogre::Entity::unregisterEvent(Ogre::FixedString, Ogre::MotionEventHandler*)

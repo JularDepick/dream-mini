@@ -4,55 +4,75 @@
 #include "gen/net/netrt.h"
 #include "gen/lua/ScriptRPC.h"
 #include "gen/render/Ogre_OSThread.h"
+#include "ogre/utils/OgreLockSection.h"
+#include <deque>
+#include <string>
+
+static intptr_t iRam00f8b968 = 0;
+static intptr_t iRam00f8bc1c = 0;
+
+namespace {
+
+// +0x28 起的子对象在原库是 std::deque<std::string> (符号 0x00f8b694 = ~deque(),
+// 0x00f8badc = _M_initialize_map); 头里只留了 4 字节槽位, 故按类型显式构造/析构.
+typedef std::deque<std::string> WsDeque;
+
+}
 
 // ---- WebSocketService @ 00f8bb8c
+// 反载体步长 4 (16/16 站点): 伪 C 的 param_1+N 是 int* 索引, 字节位移为 4N.
+// +8 / +0x24 是两把 Ogre::LockSection (0x00ea746c), +0x28 是 deque 的 _M_initialize_map
+// (0x00f8badc), 0x18/0x1c 指向 +0x10 的树头, 末字节 0x54 是 f0054_u8.
 WebSocketService::WebSocketService()
 {
   // 未还原: *param_1 = *(int *)(iRam00f8bc1c + 0xf8bb9a) + 8;
-  __unres(((uintptr_t)((uintptr_t)this) + 2));
-  __nf<uint32_t>(this, 0x10) = 0;
-  __nf<uint32_t>(this, 0x14) = 0;
-  __nf<uint32_t>(this, 0x20) = 0;
-  __nf<uint32_t>(this, 0x18) = (int)(((uintptr_t)((uintptr_t)this) + 4));
-  __nf<uint32_t>(this, 0x1c) = (int)(((uintptr_t)((uintptr_t)this) + 4));
-  __unres(((uintptr_t)((uintptr_t)this) + 9));
-  __nf<uint32_t>(this, 0x28) = 0;
-  __nf<uint32_t>(this, 0x2c) = 0;
-  __nf<uint32_t>(this, 0x30) = 0;
-  __nf<uint32_t>(this, 0x34) = 0;
-  __nf<uint32_t>(this, 0x38) = 0;
-  __nf<uint32_t>(this, 0x3c) = 0;
-  __nf<uint32_t>(this, 0x40) = 0;
-  __nf<uint32_t>(this, 0x44) = 0;
-  __nf<uint32_t>(this, 0x48) = 0;
-  __nf<uint32_t>(this, 0x4c) = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 10),0);
-  __nf<uint32_t>(this, 0x50) = 0;
-  __nf<uint8_t>(this, 0x15) = 1;
+  __unres(raw_at(this, 0x8));
+  this->f0010_u32 = 0;
+  this->f0014_u32 = 0;
+  this->f0020_u32 = 0;
+  this->f0018_u32 = (uint32_t)(uintptr_t)raw_at(this, 0x10);
+  this->f001c_u32 = (uint32_t)(uintptr_t)raw_at(this, 0x10);
+  __unres(raw_at(this, 0x24));
+  this->f0028_u32 = 0;
+  this->f002c_u32 = 0;
+  this->f0030_u32 = 0;
+  this->f0034_u32 = 0;
+  this->f0038_u32 = 0;
+  this->f003c_u32 = 0;
+  this->f0040_u32 = 0;
+  this->f0044_u32 = 0;
+  this->f0048_u32 = 0;
+  this->f004c_u32 = 0;
+  __unres(raw_at(this, 0x28),0);
+  this->f0050_u32 = 0;
+  this->f0054_u8 = 1;
   return;
 }
 
 // ---- ~WebSocketService @ 00f8b90c
+// 反载体步长 4 (4/4 站点, exact): 伪 C 的 param_1+N / param_1[N] 都按 int* 索引,
+// 字节位移为 4N -- 0x2->0x8 (LockSection) / 0x3->0xc (树头) / 0x9->0x24 (LockSection) /
+// 0xa->0x28 (deque) / 0x15->0x54 (f0054_u8); 0x14 与 0x50 原就是字节位移.
 WebSocketService::~WebSocketService()
 {
   int32_t iVar1 = 0;
   int32_t iVar2 = 0;
   // 未还原: *param_1 = *(int *)(iRam00f8b968 + 0xf8b916) + 8;
-  __nf<uint8_t>(this, 0x15) = 0;
-  if ((uintptr_t)__nf<uint32_t>(this, 0x50) != 0) {
-  __unres();
-  __nf<uint32_t>(this, 0x50) = 0;
+  this->f0054_u8 = 0;
+  if (this->f0050_u32 != 0) {
+  delete reinterpret_cast<Ogre::OSThread *>(this->f0050_u32);
+  this->f0050_u32 = 0;
   }
-  __unres(((uintptr_t)((uintptr_t)this) + 10));
-  __unres(((uintptr_t)((uintptr_t)this) + 9));
-  iVar1 = __nf<uint32_t>(this, 0x14);
+  reinterpret_cast<WsDeque *>(raw_at(this, 0x28))->~WsDeque();
+  reinterpret_cast<Ogre::LockSection *>(raw_at(this, 0x24))->~LockSection();
+  iVar1 = (int32_t)this->f0014_u32;
   while (iVar1 != 0) {
-  __unres(((uintptr_t)((uintptr_t)this) + 3),((uint32_t)__unres()));
-  iVar2 = ((uint32_t)__unres());
-  __unres(iVar1);
+  __unres(raw_at(this, 0xc), __nf<uint32_t>((void *)(uintptr_t)iVar1, 0xc));
+  iVar2 = __nf<int32_t>((void *)(uintptr_t)iVar1, 8);
+  ::operator delete((void *)(uintptr_t)iVar1);
   iVar1 = iVar2;
   }
-  __unres(((uintptr_t)((uintptr_t)this) + 2));
+  reinterpret_cast<Ogre::LockSection *>(raw_at(this, 0x8))->~LockSection();
   return;
 }
 

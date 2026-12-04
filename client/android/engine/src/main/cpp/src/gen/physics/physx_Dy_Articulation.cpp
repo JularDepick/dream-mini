@@ -235,8 +235,13 @@ void physx::Dy::Articulation::getMotionAcceleration(unsigned int)
 {
 }
 
-void physx::Dy::Articulation::fillIndexedManager(unsigned int, unsigned int&, unsigned char&)
+// ---- fillIndexedManager @ 0x011e9d70 ----
+// 反汇编 (ARM): mov r12,#2 / orr r1,r0,r1 / strb r12,[r3] / str r1,[r2] / bx lr.
+// 入参 3 落字节 2, 入参 2 得到 (this 值与入参 1 的按位或), 与原库逐位一致.
+void physx::Dy::Articulation::fillIndexedManager(unsigned int index, unsigned int& packed, unsigned char& kind)
 {
+  kind = 2;
+  packed = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(this)) | index;
 }
 
 void physx::Dy::Articulation::applyImpulses(physx::Dy::FsData const&, physx::Cm::SpatialVectorV*, physx::Cm::SpatialVectorV*)

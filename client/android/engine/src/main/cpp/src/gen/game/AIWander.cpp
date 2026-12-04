@@ -2,12 +2,14 @@
 // class: AIWander
 #include "gen/game/AIWander.h"
 
-static int32_t iRam006be14c = 0;
 #include "gen/game/ActorBody.h"
 #include "gen/game/NavigationPath.h"
 #include "gen/game/ClientActor.h"
 #include "gen/game/ClientMob.h"
 #include "gen/game/ClientActorMgr.h"
+
+
+static int32_t iRam006be14c = 0;
 
 AIWander::AIWander()
 {

@@ -4,6 +4,58 @@
 #include <cstring>
 #include "gen/types.h"
 #include "gen/game/WorldContainer.h"
+
+static int32_t iRam00dd8784 = 0;
+static int32_t iRam00dd87dc = 0;
+static int32_t iRam00dd87e0 = 0;
+static int32_t iRam00dd8adc = 0;
+static int32_t iRam00dd8ae0 = 0;
+static int32_t iRam00dd8ae4 = 0;
+static int32_t iRam00dd8b2c = 0;
+static int32_t iRam00dd8b30 = 0;
+static int32_t iRam00dd8b34 = 0;
+static int32_t iRam00dd8b38 = 0;
+static int32_t iRam00dd8b3c = 0;
+static int32_t iRam00dd8b40 = 0;
+static int32_t iRam00dd8b44 = 0;
+static int32_t iRam00dd8b48 = 0;
+static int32_t iRam00dd8b4c = 0;
+static int32_t iRam00dd8b50 = 0;
+static int32_t iRam00dd8b54 = 0;
+static int32_t iRam00dd8b58 = 0;
+static int32_t iRam00dd8b5c = 0;
+static int32_t iRam00dd8b60 = 0;
+static int32_t iRam00dd8b64 = 0;
+static int32_t iRam00dd8b68 = 0;
+static int32_t iRam00dd8b6c = 0;
+static int32_t iRam00dd8b70 = 0;
+static int32_t iRam00dd8b74 = 0;
+static int32_t iRam00dd8b78 = 0;
+static int32_t iRam00dd8b7c = 0;
+static int32_t iRam00dd8b80 = 0;
+static int32_t iRam00dd8b84 = 0;
+static int32_t iRam00dd8b88 = 0;
+static int32_t iRam00dd8b8c = 0;
+static int32_t iRam00dd8b90 = 0;
+static int32_t iRam00dd8d1c = 0;
+static uint32_t uRam00dd8ae8 = 0;
+static uint32_t uRam00dd8aec = 0;
+static uint32_t uRam00dd8af0 = 0;
+static uint32_t uRam00dd8af4 = 0;
+static uint32_t uRam00dd8af8 = 0;
+static uint32_t uRam00dd8afc = 0;
+static uint32_t uRam00dd8b00 = 0;
+static uint32_t uRam00dd8b04 = 0;
+static uint32_t uRam00dd8b08 = 0;
+static uint32_t uRam00dd8b0c = 0;
+static uint32_t uRam00dd8b10 = 0;
+static uint32_t uRam00dd8b14 = 0;
+static uint32_t uRam00dd8b18 = 0;
+static uint32_t uRam00dd8b1c = 0;
+static uint32_t uRam00dd8b20 = 0;
+static uint32_t uRam00dd8b24 = 0;
+static uint32_t uRam00dd8b28 = 0;
+
 // 原库 0x00642430 为 PLT strlen; 解析自 temp/r34plt/PLT.tsv.
 static inline size_t r52_strlen(const void *s) { return ::strlen((char const *)s); }
 static inline size_t r52_strlen(uintptr_t s) { return ::strlen((char const *)s); }
@@ -55,56 +107,6 @@ static inline uint64_t ui01_llsl(uint64_t a, uint32_t b) { return a << (b & 63);
 static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (a > b ? 1 : 0); }
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
-static int32_t iRam00dd8784 = 0;
-static int32_t iRam00dd87dc = 0;
-static int32_t iRam00dd87e0 = 0;
-static int32_t iRam00dd8adc = 0;
-static int32_t iRam00dd8ae0 = 0;
-static int32_t iRam00dd8ae4 = 0;
-static int32_t iRam00dd8b2c = 0;
-static int32_t iRam00dd8b30 = 0;
-static int32_t iRam00dd8b34 = 0;
-static int32_t iRam00dd8b38 = 0;
-static int32_t iRam00dd8b3c = 0;
-static int32_t iRam00dd8b40 = 0;
-static int32_t iRam00dd8b44 = 0;
-static int32_t iRam00dd8b48 = 0;
-static int32_t iRam00dd8b4c = 0;
-static int32_t iRam00dd8b50 = 0;
-static int32_t iRam00dd8b54 = 0;
-static int32_t iRam00dd8b58 = 0;
-static int32_t iRam00dd8b5c = 0;
-static int32_t iRam00dd8b60 = 0;
-static int32_t iRam00dd8b64 = 0;
-static int32_t iRam00dd8b68 = 0;
-static int32_t iRam00dd8b6c = 0;
-static int32_t iRam00dd8b70 = 0;
-static int32_t iRam00dd8b74 = 0;
-static int32_t iRam00dd8b78 = 0;
-static int32_t iRam00dd8b7c = 0;
-static int32_t iRam00dd8b80 = 0;
-static int32_t iRam00dd8b84 = 0;
-static int32_t iRam00dd8b88 = 0;
-static int32_t iRam00dd8b8c = 0;
-static int32_t iRam00dd8b90 = 0;
-static int32_t iRam00dd8d1c = 0;
-static uint32_t uRam00dd8ae8 = 0;
-static uint32_t uRam00dd8aec = 0;
-static uint32_t uRam00dd8af0 = 0;
-static uint32_t uRam00dd8af4 = 0;
-static uint32_t uRam00dd8af8 = 0;
-static uint32_t uRam00dd8afc = 0;
-static uint32_t uRam00dd8b00 = 0;
-static uint32_t uRam00dd8b04 = 0;
-static uint32_t uRam00dd8b08 = 0;
-static uint32_t uRam00dd8b0c = 0;
-static uint32_t uRam00dd8b10 = 0;
-static uint32_t uRam00dd8b14 = 0;
-static uint32_t uRam00dd8b18 = 0;
-static uint32_t uRam00dd8b1c = 0;
-static uint32_t uRam00dd8b20 = 0;
-static uint32_t uRam00dd8b24 = 0;
-static uint32_t uRam00dd8b28 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }

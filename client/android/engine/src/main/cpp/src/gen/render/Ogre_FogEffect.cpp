@@ -84,8 +84,30 @@ void Ogre::FogEffect::prepare(Ogre::SceneRenderer* a1, unsigned int a2)
   return;
 }
 
-void Ogre::FogEffect::queryShaderEnv(Ogre::ShaderEnvData&, Ogre::Matrix4 const&)
+// ---- queryShaderEnv @ 0x00e96228 (76 字节) ----
+// 与 1 参版 @ 0x00e961dc 逐指令同体: 矩阵实参不参与, 只按雾类型把 +0xe4..+0xfc
+// 六个数搬到 ShaderEnvData 的雾段; 雾类型 0 走 +0x48/+0x4c/+0x58..+0x64 段并置位 8,
+// 非 0 走 +0x50/+0x54/+0x68..+0x74 段并置位 0x10. 段首字节按位或, 不清旧位.
+void Ogre::FogEffect::queryShaderEnv(Ogre::ShaderEnvData& env, Ogre::Matrix4 const&)
 {
+  unsigned char* e = reinterpret_cast<unsigned char*>(&env);
+  if (this->f00e0_u32 == 0u) {
+    e[0] = static_cast<unsigned char>(e[0] | 8u);
+    *reinterpret_cast<unsigned int*>(e + 0x48) = this->f00f8_u32;
+    *reinterpret_cast<unsigned int*>(e + 0x4c) = this->f00fc_u32;
+    *reinterpret_cast<unsigned int*>(e + 0x58) = this->f00e4_u32;
+    *reinterpret_cast<unsigned int*>(e + 0x5c) = this->f00e8_u32;
+    *reinterpret_cast<unsigned int*>(e + 0x60) = this->f00ec_u32;
+    *reinterpret_cast<unsigned int*>(e + 0x64) = this->f00f0_u32;
+  } else {
+    e[0] = static_cast<unsigned char>(e[0] | 0x10u);
+    *reinterpret_cast<unsigned int*>(e + 0x50) = this->f00f8_u32;
+    *reinterpret_cast<unsigned int*>(e + 0x54) = this->f00fc_u32;
+    *reinterpret_cast<unsigned int*>(e + 0x68) = this->f00e4_u32;
+    *reinterpret_cast<unsigned int*>(e + 0x6c) = this->f00e8_u32;
+    *reinterpret_cast<unsigned int*>(e + 0x70) = this->f00ec_u32;
+    *reinterpret_cast<unsigned int*>(e + 0x74) = this->f00f0_u32;
+  }
 }
 
 // ---- queryShaderEnv @ 0x00e96228 (76 字节)
@@ -95,24 +117,24 @@ void Ogre::FogEffect::queryShaderEnv(Ogre::ShaderEnvData& p2)
   uint32_t uVar2;
   if (this->f00e0_u32 == 0u) {
     (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x0)) = ((*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x0)) | 8u);
-    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x120)) = this->f00f8_u32;
-    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x130)) = this->f00fc_u32;
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x48)) = this->f00f8_u32;
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x4c)) = this->f00fc_u32;
     uVar1 = this->f00e8_u32;
     uVar2 = this->f00ec_u32;
-    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x160)) = this->f00e4_u32;
-    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x170)) = uVar1;
-    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x180)) = uVar2;
-    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x190)) = this->f00f0_u32;
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x58)) = this->f00e4_u32;
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x5c)) = uVar1;
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x60)) = uVar2;
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x64)) = this->f00f0_u32;
   } else {
     (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x0)) = ((*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x0)) | 0x10u);
-    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x140)) = this->f00f8_u32;
-    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x150)) = this->f00fc_u32;
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x50)) = this->f00f8_u32;
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x54)) = this->f00fc_u32;
     uVar1 = this->f00e8_u32;
     uVar2 = this->f00ec_u32;
-    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x1a0)) = this->f00e4_u32;
-    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x1b0)) = uVar1;
-    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x1c0)) = uVar2;
-    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x1d0)) = this->f00f0_u32;
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x68)) = this->f00e4_u32;
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x6c)) = uVar1;
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x70)) = uVar2;
+    (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(&p2) + 0x74)) = this->f00f0_u32;
   }
   return;
 }

@@ -7,6 +7,8 @@
 #include "gen/game/ClientActorMgr.h"
 #include "common/stubs.h"
 
+
+
 static int32_t iRam006bac40 = 0;
 
 AIStoreItem::AIStoreItem()

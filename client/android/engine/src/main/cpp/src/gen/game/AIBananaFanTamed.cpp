@@ -5,6 +5,8 @@
 #include "gen/th_abi.h"
 #include "gen/game/ClientActor.h"
 
+static intptr_t iRam006a46fc = 0;
+
 AIBananaFanTamed::AIBananaFanTamed()
 {
 }
@@ -63,6 +65,13 @@ void AIBananaFanTamed::start()
 
 void AIBananaFanTamed::reset()
 {
+  ClientActor *const mob = reinterpret_cast<ClientActor *>((uintptr_t)f0008_ptr);
+
+  mob->setHeadDisplayIcon(0, static_cast<int>(0xffffffffU));
+  f0024_u16 = 0xa0;
+  f0026_u16 = 0xffff;
+  f0028_u8 = 0;
+  f002c_u32 = **(uint32_t **)(iRam006a46fc + 0x6a46f4);
 }
 
 // ---- update @ 0x006a4738 ----

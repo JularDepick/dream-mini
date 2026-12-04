@@ -47,8 +47,15 @@ void Ogre::OGLHardwareBufferManager::createStaticIB(unsigned int count)
   }
 }
 
-void Ogre::OGLHardwareBufferManager::createDynamicVB(unsigned int, unsigned int)
+// ---- createDynamicVB @ 0x00f868ec ----
+// 反汇编: 0x2c 槽上的动态顶点缓冲对象被复用 —— size 写进它 +0x10 槽, 类型写进 +0x18 槽,
+// 再把这个对象原样返回. 原库不做空判, 这里保持一致.
+void Ogre::OGLHardwareBufferManager::createDynamicVB(unsigned int size, unsigned int type)
 {
+  unsigned char* buffer =
+      static_cast<unsigned char*>(Ogre::RenderSlot::Ptr<void>(this, 0x2c, this->f002c_ptr));
+  *reinterpret_cast<unsigned int*>(buffer + 0x10) = size;
+  *reinterpret_cast<unsigned int*>(buffer + 0x18) = type;
 }
 
 // ---- createDynamicIB @ 0x00f868f8 ----

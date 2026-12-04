@@ -3,6 +3,7 @@
 #include "gen/physics/PhysicsBuildingAssemble.h"
 #include "gen/game/WCoord.h"
 #include "gen/fullrt.h"
+
 extern "C" int32_t iRam00d7ad70;
 extern "C" int32_t iRam00d7ad74;
 extern "C" int32_t iRam00d7ad78;

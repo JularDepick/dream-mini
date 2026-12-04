@@ -8,8 +8,10 @@
 #include "gen/game/ActorLiving.h"
 #include "game/ClientActor.h"
 
-static int32_t iRam006bccb4 = 0;
 
+
+
+static int32_t iRam006bccb4 = 0;
 static int32_t iRam006bcd70 = 0;
 
 AITargetOwnerHurter::AITargetOwnerHurter()

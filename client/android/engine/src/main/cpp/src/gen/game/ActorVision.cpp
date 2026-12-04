@@ -10,11 +10,11 @@ ActorVision::ActorVision()
 // ---- ~ActorVision @ 0x00d4d4ec ----
 ActorVision::~ActorVision()
 {
-  if (*thAt<0x1c, uintptr_t>(this) != 0) {
-    ::operator delete(reinterpret_cast<void *>(*thAt<0x1c, uintptr_t>(this)));
+  if (*reinterpret_cast<uintptr_t*>(reinterpret_cast<char*>(this) + 0x1c) != 0) {
+    ::operator delete(reinterpret_cast<void *>(*reinterpret_cast<uintptr_t*>(reinterpret_cast<char*>(this) + 0x1c)));
   }
-  if (*thAt<0x10, uintptr_t>(this) != 0) {
-    ::operator delete(reinterpret_cast<void *>(*thAt<0x10, uintptr_t>(this)));
+  if (*reinterpret_cast<uintptr_t*>(reinterpret_cast<char*>(this) + 0x10) != 0) {
+    ::operator delete(reinterpret_cast<void *>(*reinterpret_cast<uintptr_t*>(reinterpret_cast<char*>(this) + 0x10)));
   }
   return;
 }

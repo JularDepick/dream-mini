@@ -3,6 +3,7 @@
 #include "gen/render/Ogre_IndexData.h"
 #include "gen/render/Ogre_RuntimeClass.h"
 #include "gen/render/render_ptr_slot.h"
+#include "gen/th_abi.h"
 
 // ---- IndexData @ 0x00e82c44 ----
 // 原库 (36 字节体): 引用计数 1, +0xc 标志字节 1, +0x08 资源名 0 (FixedString 默认即 0),
@@ -49,9 +50,22 @@ int * Ogre::IndexData::getHBuf()
   return 0;
 }
 
+// ---- getMemSize @ 00e82efc
+// 反编译: 固定开销 0x28; 32 位索引 (+0x1c 非 0) 时再加 2*索引数 (+0x20).
+// 另加缓冲对象 (+0x24) 的 +0x14 字节数, 缓冲为空按 0.
 int Ogre::IndexData::getMemSize()
 {
-  return (int)0;
+  int extra;
+  if (this->f001c_u32 == 0) {
+    extra = 0x28;
+  } else {
+    extra = static_cast<int>(this->f0020_u32) * 2 + 0x28;
+  }
+  int bytes = 0;
+  if (this->f0024_ptr != 0) {
+    bytes = *thAtU<0x14, int32_t>(static_cast<uintptr_t>(this->f0024_ptr));
+  }
+  return bytes + extra;
 }
 
 // ---- lock @ 0x00e82f20

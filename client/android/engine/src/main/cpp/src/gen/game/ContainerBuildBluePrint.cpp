@@ -86,7 +86,8 @@ void ContainerBuildBluePrint::dropItems()
 
 undefined4 ContainerBuildBluePrint::getText()
 {
-  return (undefined4)0;
+  /* 字面量池 00dd037c = 0x000046a4 (字段偏移 18084 字节) */
+  return *reinterpret_cast<undefined4 *>(reinterpret_cast<char *>(this) + 0x46a4);
 }
 
 undefined4 ContainerBuildBluePrint::getBPFileName()

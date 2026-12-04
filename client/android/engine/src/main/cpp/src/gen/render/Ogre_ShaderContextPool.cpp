@@ -80,10 +80,25 @@ ShaderContextPool::~ShaderContextPool()
 {
 }
 
-// ---- LessThan @ 00e7f08c 未落地(按 +0x18 排序键与 +0x14 距离比较, 依赖 isTransparent).
-bool ShaderContextPool::LessThan(Ogre::ShaderContext const*, Ogre::ShaderContext const*)
+// ---- LessThan @ 0x00e7f08c ----
+// 反编译: 先比 +0x18 排序键, 不等则按键升序; 相等时看 a->isTransparent() (0x00e7f084):
+//   不透明 -> 比 +0x0c 着色技术槽, 仍相等则比 +0x14 排序距离升序;
+//   透明   -> +0x14 排序距离降序.
+// 重建侧 isTransparent() 声明为非 const(原库符号不带 const 限定), 这里用 const_cast
+// 承接同一个对象指针, 不改头契约.
+bool ShaderContextPool::LessThan(Ogre::ShaderContext const* a, Ogre::ShaderContext const* b)
 {
-  return false;
+  if (a->mSortKey != b->mSortKey) {
+    return a->mSortKey < b->mSortKey;
+  }
+  Ogre::ShaderContext* const lhs = const_cast<Ogre::ShaderContext*>(a);
+  if (lhs->isTransparent() == 0) {
+    if (a->mTechSlot != b->mTechSlot) {
+      return a->mTechSlot < b->mTechSlot;
+    }
+    return a->mSortDistance < b->mSortDistance;
+  }
+  return a->mSortDistance > b->mSortDistance;
 }
 
 // ---- addValueParam @ 00e7f0d8 未落地(724 字节: 数值参数存储区扩容 + 参数表 0x14 字节项增长).

@@ -10,8 +10,11 @@ void google::protobuf::internal::ReflectionOps::Clear(google::protobuf::Message*
 {
 }
 
-void google::protobuf::internal::ReflectionOps::Copy(google::protobuf::Message const&, google::protobuf::Message*)
-{
+void google::protobuf::internal::ReflectionOps::Copy(google::protobuf::Message const& from, google::protobuf::Message* to)
+{  if (&from != to) {
+    Clear(to);
+    Merge(from, to);
+  }
 }
 
 void google::protobuf::internal::ReflectionOps::DiscardUnknownFields(google::protobuf::Message*)

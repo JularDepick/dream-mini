@@ -46,7 +46,7 @@ public:
   virtual undefined4 GetTypeName() const;  // vt[2] 原库按值回传 std::string (sret), 属未还原项
   virtual undefined4 New() const = 0;  // vt[3] descendant own=__cxa_pure_virtual
   virtual void Clear();  // vt[4]
-  virtual void IsInitialized() const;  // vt[5]
+  virtual bool IsInitialized() const;  // vt[5]
   virtual void InitializationErrorString() const;  // vt[6] aligned-to-base:google::protobuf::MessageLite
   virtual void CheckTypeAndMergeFrom(google::protobuf::MessageLite const&);  // vt[7]
   virtual bool MergePartialFromCodedStream(google::protobuf::io::CodedInputStream*);  // vt[8]

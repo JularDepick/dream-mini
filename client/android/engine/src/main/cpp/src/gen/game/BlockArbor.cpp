@@ -35,8 +35,9 @@ void BlockArbor::onNotify(World*, WCoord const&, int)
 {
 }
 
-void BlockArbor::canPutOntoFace(WorldProxy*, WCoord const&, int)
+bool BlockArbor::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
+  return (bool)0;
 }
 
 // ---- getBlockGeomID @ 0x00d92114

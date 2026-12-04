@@ -17,7 +17,7 @@ public:
   virtual int getClassName() const;  // vt[5]
   virtual void onNotify(World*, WCoord const&, int);  // vt[47]
   virtual uint canPutOntoPos(WorldProxy*, WCoord const&);  // vt[49] aligned-to-base:ModelBlockMaterial
-  virtual void canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50] aligned-to-base:ModelBlockMaterial
+  virtual bool canPutOntoFace(WorldProxy*, WCoord const&, int);  // vt[50] aligned-to-base:ModelBlockMaterial
   virtual undefined4 canAttachedToMecha(int, DirectionType, int, int);  // vt[57]
   virtual undefined4 getDrawType();  // vt[67]
   virtual int getBlockGeomID(int*, int*, BaseSection*, WCoord const&);  // vt[80]

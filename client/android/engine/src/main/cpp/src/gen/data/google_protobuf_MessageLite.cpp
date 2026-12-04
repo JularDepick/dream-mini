@@ -5,7 +5,7 @@
 //         vt[12]=GetCachedSize(0x30). 一律按 this->方法名() 派发, 不出现槽位算术.
 // 缺口 (结构性卡点, 见 REPORT):
 //   * 凡需要 IsInitialized() 的 bool 回传的 (MergeFromCodedStream / ParseFromCodedStream / ParseFromArray /
-//     SerializeToArray / SerializeToCodedStream 的初始化判定) —— 骨架把 IsInitialized 声明成 void,
+//     SerializeToArray / SerializeToCodedStream 的初始化判定) —— 骨架曾把 IsInitialized 声明成 void (r54-hdrc3 已订正为 bool, 判定逻辑仍缺),
 //     改回 bool 会牵动 22 个派生消息类, 属专门批次;
 //   * 凡以 std::string 为形参/返回值的 (ParseFromString / ParsePartialFromString / AppendPartialToString /
 //     SerializeToString / SerializePartialToString / SerializeAsString / SerializePartialAsString) ——
@@ -90,7 +90,7 @@ bool google::protobuf::MessageLite::ParsePartialFromBoundedZeroCopyStream(
 
 // ---- MergeFromCodedStream @ 0x016649b8 (92 字节)
 // 原库体: MergePartialFromCodedStream 为真后再判 IsInitialized, 不解初始化时打 ERROR
-//         "Message missing required fields: ..." 并回 false. IsInitialized 的 bool 回传缺口,
+//         "Message missing required fields: ..." 并回 false. IsInitialized 的回传已订正 (r54-hdrc3), 该层判定仍缺,
 //         故这里只留前半段的成败回传 (日志与二次判据见文件头).
 int google::protobuf::MessageLite::MergeFromCodedStream(google::protobuf::io::CodedInputStream *input)
 {
@@ -99,7 +99,7 @@ int google::protobuf::MessageLite::MergeFromCodedStream(google::protobuf::io::Co
 
 // ---- ParseFromCodedStream @ 0x01664a14 (104 字节)
 // 原库体: Clear() -> MergePartialFromCodedStream -> IsInitialized -> 取 consumed 标志.
-// IsInitialized 的 bool 回传缺口, 该层判定缺省.
+// IsInitialized 的回传已订正为 bool (r54-hdrc3), 该层判定仍缺省.
 int google::protobuf::MessageLite::ParseFromCodedStream(google::protobuf::io::CodedInputStream *input)
 {
   this->Clear();

@@ -12,6 +12,12 @@
 #include <cstdlib>
 #include <cmath>
 #include <new>
+static intptr_t iRam00f4aac8 = 0;
+static intptr_t uRam00f4aab8 = 0;
+static intptr_t uRam00f4aabc = 0;
+static intptr_t uRam00f4aac0 = 0;
+static intptr_t uRam00f4aac4 = 0;
+
 // 原库 0x00642430 为 PLT strlen; 解析自 temp/r34plt/PLT.tsv.
 template <typename A> static inline size_t r53_strlen(A s) { return ::strlen((char const *)(uintptr_t)s); }
 

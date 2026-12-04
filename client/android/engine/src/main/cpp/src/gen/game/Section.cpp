@@ -109,6 +109,21 @@ uint Section::calViewDirFaceMask(WCoord const&)
 
 void Section::clearBlocks()
 {
+  if (f0018_ptr != 0) {
+    ::operator delete[]((void *)(uintptr_t)f0018_ptr);
+    f0018_ptr = 0;
+  }
+  if (f001c_ptr != 0) {
+    ::operator delete[]((void *)(uintptr_t)f001c_ptr);
+    f001c_ptr = 0;
+  }
+  f0048_u32 = f0044_u32;
+  f002a_u16 = 0;
+  f002c_u16 = 0;
+  setMeshInvalid(true);
+  setPhyInvalid();
+  f0031_u8 = 1;
+  return;
 }
 
 // ---- clearMinimapMesh @ 0x009db2f0 ----

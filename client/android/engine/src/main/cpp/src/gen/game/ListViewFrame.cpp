@@ -10,6 +10,59 @@
 #include "gen/game/LayoutFrame.h"
 #include "gen/game/SlidingFrame.h"
 #include "gen/game/UIObject.h"
+
+static int32_t iRam00f28930 = 0;
+static int32_t iRam00f28aa8 = 0;
+static int32_t iRam00f28aac = 0;
+static int32_t iRam00f28ab0 = 0;
+static int32_t iRam00f28ab4 = 0;
+static int32_t iRam00f28ab8 = 0;
+static int32_t iRam00f28c28 = 0;
+static int32_t iRam00f28c2c = 0;
+static int32_t iRam00f28c30 = 0;
+static int32_t iRam00f28c34 = 0;
+static int32_t iRam00f28c38 = 0;
+static int32_t iRam00f28cd8 = 0;
+static int32_t iRam00f28cdc = 0;
+static int32_t iRam00f28ce0 = 0;
+static int32_t iRam00f28ce4 = 0;
+static int32_t iRam00f28ce8 = 0;
+static int32_t iRam00f28d6c = 0;
+static int32_t iRam00f28d70 = 0;
+static int32_t iRam00f28d74 = 0;
+static int32_t iRam00f28d78 = 0;
+static int32_t iRam00f28d7c = 0;
+static int32_t iRam00f28e2c = 0;
+static int32_t iRam00f28e30 = 0;
+static int32_t iRam00f28e34 = 0;
+static int32_t iRam00f28e38 = 0;
+static int32_t iRam00f28e3c = 0;
+static int32_t iRam00f28eac = 0;
+static int32_t iRam00f28f30 = 0;
+static int32_t iRam00f28f34 = 0;
+static int32_t iRam00f28f38 = 0;
+static int32_t iRam00f28f3c = 0;
+static int32_t iRam00f28f40 = 0;
+static int32_t iRam00f28fc4 = 0;
+static int32_t iRam00f28fc8 = 0;
+static int32_t iRam00f28fcc = 0;
+static int32_t iRam00f28fd0 = 0;
+static int32_t iRam00f28fd4 = 0;
+static int32_t iRam00f29054 = 0;
+static int32_t iRam00f29058 = 0;
+static int32_t iRam00f2905c = 0;
+static int32_t iRam00f29060 = 0;
+static int32_t iRam00f29064 = 0;
+static int32_t iRam00f29648 = 0;
+static int32_t iRam00f29710 = 0;
+static int32_t iRam00f2993c = 0;
+static uint32_t uRam00f29448 = 0;
+static uint32_t uRam00f2944c = 0;
+static uint32_t uRam00f294b4 = 0;
+static uint32_t uRam00f294b8 = 0;
+static uint32_t uRam00f29528 = 0;
+static uint32_t uRam00f2952c = 0;
+
 // 原库 0x00642454 为 PLT strcmp; 解析自 temp/r34plt/PLT.tsv.
 static inline int r52_strcmp(const void *a, const void *b) { return ::strcmp((char const *)a, (char const *)b); }
 template <typename A, typename B>
@@ -65,57 +118,6 @@ static inline uint64_t ui01_llsl(uint64_t a, uint32_t b) { return a << (b & 63);
 static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (a > b ? 1 : 0); }
 
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
-static int32_t iRam00f28930 = 0;
-static int32_t iRam00f28aa8 = 0;
-static int32_t iRam00f28aac = 0;
-static int32_t iRam00f28ab0 = 0;
-static int32_t iRam00f28ab4 = 0;
-static int32_t iRam00f28ab8 = 0;
-static int32_t iRam00f28c28 = 0;
-static int32_t iRam00f28c2c = 0;
-static int32_t iRam00f28c30 = 0;
-static int32_t iRam00f28c34 = 0;
-static int32_t iRam00f28c38 = 0;
-static int32_t iRam00f28cd8 = 0;
-static int32_t iRam00f28cdc = 0;
-static int32_t iRam00f28ce0 = 0;
-static int32_t iRam00f28ce4 = 0;
-static int32_t iRam00f28ce8 = 0;
-static int32_t iRam00f28d6c = 0;
-static int32_t iRam00f28d70 = 0;
-static int32_t iRam00f28d74 = 0;
-static int32_t iRam00f28d78 = 0;
-static int32_t iRam00f28d7c = 0;
-static int32_t iRam00f28e2c = 0;
-static int32_t iRam00f28e30 = 0;
-static int32_t iRam00f28e34 = 0;
-static int32_t iRam00f28e38 = 0;
-static int32_t iRam00f28e3c = 0;
-static int32_t iRam00f28eac = 0;
-static int32_t iRam00f28f30 = 0;
-static int32_t iRam00f28f34 = 0;
-static int32_t iRam00f28f38 = 0;
-static int32_t iRam00f28f3c = 0;
-static int32_t iRam00f28f40 = 0;
-static int32_t iRam00f28fc4 = 0;
-static int32_t iRam00f28fc8 = 0;
-static int32_t iRam00f28fcc = 0;
-static int32_t iRam00f28fd0 = 0;
-static int32_t iRam00f28fd4 = 0;
-static int32_t iRam00f29054 = 0;
-static int32_t iRam00f29058 = 0;
-static int32_t iRam00f2905c = 0;
-static int32_t iRam00f29060 = 0;
-static int32_t iRam00f29064 = 0;
-static int32_t iRam00f29648 = 0;
-static int32_t iRam00f29710 = 0;
-static int32_t iRam00f2993c = 0;
-static uint32_t uRam00f29448 = 0;
-static uint32_t uRam00f2944c = 0;
-static uint32_t uRam00f294b4 = 0;
-static uint32_t uRam00f294b8 = 0;
-static uint32_t uRam00f29528 = 0;
-static uint32_t uRam00f2952c = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_GetCursorPosY(...) { return 0; }
 static inline intptr_t stub_stub_FrameManager_FindUIObjectOnPoint_2(...) { return 0; }

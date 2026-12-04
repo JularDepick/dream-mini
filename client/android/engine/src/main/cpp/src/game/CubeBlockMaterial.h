@@ -18,7 +18,7 @@ public:
   /* ---- 覆写基类虚槽 (槽号 = 原库 vtable 下标) ---- */
   /* 原库把选中的面材质指针放在 r0 返回; gen 侧该槽声明为 void, 返回通道在接口层丢失. */
   undefined4 getDestroyTexture(Block *p1, BlockTexDesc &r2) override;                              // vt[13]
-  void getFaceMtl(BiomeDef const *p1, DirectionType d2, int n3, BlockVector &r4) override;        // vt[79]
+  uint getFaceMtl(BiomeDef const *p1, DirectionType d2, int n3, BlockVector &r4) override;        // vt[79]
 
   /* ---- 非虚函数 ---- */
   void setFaceMtl(DirectionType d1, RenderBlockMaterial *p2);   // 0x006c21d8

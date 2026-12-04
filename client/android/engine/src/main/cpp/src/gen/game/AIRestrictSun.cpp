@@ -2,6 +2,8 @@
 // class: AIRestrictSun
 #include "gen/game/AIRestrictSun.h"
 
+
+
 static int32_t iRam006b93f0 = 0;
 
 AIRestrictSun::AIRestrictSun()

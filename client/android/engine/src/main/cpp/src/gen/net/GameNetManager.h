@@ -60,9 +60,9 @@ public:
   void setClientMsgHandler(GameNetClientMsgHandler*);  // 0x008485c8
   void setHostMsgHandler(GameNetHostMsgHandler*);  // 0x008485c4
   void setRentPassword(char const*);  // 0x00848f48
-  void startClient(int, int, char const*, int, int, int);  // 0x00848c54
-  void startHost(int, tagRoomInfo const&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00848af0
-  void startRentClient(int, int, char const*, int, int, int, char const*);  // 0x00848f58
+  undefined4 startClient(int, int, char const*, int, int, int);  // 0x00848c54
+  undefined4 startHost(int, tagRoomInfo const&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00848af0
+  undefined4 startRentClient(int, int, char const*, int, int, int, char const*);  // 0x00848f58
   undefined4 terminateMpGame();  // 0x00849050
   void tick();  // 0x00849f10
   void updateNetCfg(GameNetCfg const&);  // 0x00848ea8

@@ -88,8 +88,9 @@ uint BlockActioner::canPutOntoPos(WorldProxy*, WCoord const&)
   return (uint)0;
 }
 
-void BlockActioner::canPutOntoFace(WorldProxy*, WCoord const&, int)
+bool BlockActioner::canPutOntoFace(WorldProxy*, WCoord const&, int)
 {
+  return (bool)0;
 }
 
 undefined4 BlockActioner::convertDataByRotate(int, int)
