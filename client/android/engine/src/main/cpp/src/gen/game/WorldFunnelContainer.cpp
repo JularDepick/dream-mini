@@ -107,8 +107,17 @@ undefined4 WorldFunnelContainer::checkPutItem(int, int)
   return (undefined4)0;
 }
 
-undefined4 WorldFunnelContainer::getGridByItemID(int)
+// ---- getGridByItemID @ 00dd5c80 ----
+undefined4 WorldFunnelContainer::getGridByItemID(int arg1)
 {
+  /* 固定 5 格 (5 * 0x3c = 300 字节) 的格子数组, 首址在 +0x54 的 4 字节指针槽. */
+  char *base = rbPtrCast<char>(*thAt<0x54, uint32_t>(this));
+  for (int off = 0; off != 300; off += 0x3c) {
+    BackPackGrid *grid = reinterpret_cast<BackPackGrid *>(base + off);
+    if ((int32_t)grid->getItemID() == arg1) {
+      return (undefined4)(uintptr_t)grid;
+    }
+  }
   return (undefined4)0;
 }
 

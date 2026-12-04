@@ -2,6 +2,10 @@
 // class: physx::BV4TriangleMeshBuilder
 #include "gen/physics/physx_BV4TriangleMeshBuilder.h"
 
+#include "gen/physics/physx_Gu_BV4Tree.h"
+#include "gen/physics/physx_Gu_SourceMesh.h"
+#include "gen/physics/physx_Gu_TriangleMeshData.h"
+#include "gen/physics/physx_TriangleMeshBuilder.h"
 #include "gen/th_abi.h"
 
 physx::BV4TriangleMeshBuilder::BV4TriangleMeshBuilder()
@@ -14,18 +18,15 @@ physx::BV4TriangleMeshBuilder::BV4TriangleMeshBuilder(physx::PxCookingParams con
 
 // ---- ~BV4TriangleMeshBuilder @ 0x01196bb8
 // 原库写 vptr (编译器生成), +0x4 子对象 vptr 重写, 再依次析构四个内嵌子对象.
-static void stub_BV4TriangleMeshBuilder_subdtor(...);
-void stub_BV4TriangleMeshBuilder_subdtor(...)
-{
-
-}
+// 按反编译体把四次变参桩展开为对应子对象的真实析构调用; 非多态子对象用裸偏移,
+// 多态子对象用 thAt<> 补偿宿主虚表槽宽.
 physx::BV4TriangleMeshBuilder::~BV4TriangleMeshBuilder()
 {
   *thAt<0x4, uintptr_t>(this) = 0u;
-  stub_BV4TriangleMeshBuilder_subdtor(thAt<0x20, void>(this));
-  stub_BV4TriangleMeshBuilder_subdtor(thAt<0x1a, void>(this));
-  stub_BV4TriangleMeshBuilder_subdtor(thAt<0x4, void>(this));
-  stub_BV4TriangleMeshBuilder_subdtor(this);
+  reinterpret_cast<physx::Gu::BV4Tree*>(reinterpret_cast<unsigned char*>(this) + 0x20)->~BV4Tree();
+  reinterpret_cast<physx::Gu::SourceMesh*>(reinterpret_cast<unsigned char*>(this) + 0x1a)->~SourceMesh();
+  thAt<0x4, physx::Gu::TriangleMeshData>(this)->~TriangleMeshData();
+  reinterpret_cast<physx::TriangleMeshBuilder*>(this)->~TriangleMeshBuilder();
 }
 
 // ---- getMidphaseID @ 0x0119454c ----

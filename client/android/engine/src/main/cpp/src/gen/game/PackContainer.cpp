@@ -3,6 +3,7 @@
 #include "gen/game/PackContainer.h"
 #include "gen/game/BackPackGrid.h"
 #include "gen/th_abi.h"
+#include "gen/game/_rebuild32.h"
 
 PackContainer::PackContainer()
 {
@@ -12,8 +13,17 @@ PackContainer::~PackContainer()
 {
 }
 
-undefined4 PackContainer::index2Grid(int)
+// ---- index2Grid @ 006f9c58 ----
+undefined4 PackContainer::index2Grid(int arg1)
 {
+  int32_t first = *thAt<0x04, int32_t>(this);
+  if (first <= arg1) {
+    int32_t idx = arg1 - first;
+    int32_t count = ((*thAt<0x10, int32_t>(this)) - (*thAt<0x0c, int32_t>(this)) >> 2) * -0x11111111;
+    if (idx < count) {
+      return (undefined4)((int32_t)(*thAt<0x0c, int32_t>(this)) + idx * 0x3c);
+    }
+  }
   return (undefined4)0;
 }
 
@@ -50,9 +60,18 @@ undefined4 PackContainer::addItem(int, int, int, int, int const*, void*, char co
   return (undefined4)0;
 }
 
-undefined4 PackContainer::checkEmptyGrid(int)
+// ---- checkEmptyGrid @ 006fa54c ----
+undefined4 PackContainer::checkEmptyGrid(int arg1)
 {
-  return (undefined4)0;
+  char *base = rbPtrCast<char>(*thAt<0x0c, uint32_t>(this));
+  int32_t count = ((*thAt<0x10, int32_t>(this)) - (*thAt<0x0c, int32_t>(this)) >> 2) * -0x11111111;
+  for (int32_t i = 0; i < count; ++i) {
+    BackPackGrid *grid = reinterpret_cast<BackPackGrid *>(base + i * 0x3c);
+    if (grid->isEmpty() || ((int32_t)grid->getItemID() == arg1)) {
+      return 1;
+    }
+  }
+  return 0;
 }
 
 undefined4 PackContainer::checkPutItem(int, int)
@@ -69,14 +88,33 @@ undefined4 PackContainer::findItem(int)
   return (undefined4)0;
 }
 
-int PackContainer::getGridByItemID(int)
+// ---- getGridByItemID @ 006fa670 ----
+int PackContainer::getGridByItemID(int arg1)
 {
+  char *base = rbPtrCast<char>(*thAt<0x0c, uint32_t>(this));
+  int32_t count = ((*thAt<0x10, int32_t>(this)) - (*thAt<0x0c, int32_t>(this)) >> 2) * -0x11111111;
+  for (int32_t i = 0; i < count; ++i) {
+    BackPackGrid *grid = reinterpret_cast<BackPackGrid *>(base + i * 0x3c);
+    if ((int32_t)grid->getItemID() == arg1) {
+      return (int)(int32_t)(uintptr_t)grid;
+    }
+  }
   return (int)0;
 }
 
-int PackContainer::getItemCount(int)
+// ---- getItemCount @ 006fa6e0 ----
+int PackContainer::getItemCount(int arg1)
 {
-  return (int)0;
+  char *base = rbPtrCast<char>(*thAt<0x0c, uint32_t>(this));
+  int32_t count = ((*thAt<0x10, int32_t>(this)) - (*thAt<0x0c, int32_t>(this)) >> 2) * -0x11111111;
+  int32_t total = 0;
+  for (int32_t i = 0; i < count; ++i) {
+    BackPackGrid *grid = reinterpret_cast<BackPackGrid *>(base + i * 0x3c);
+    if ((int32_t)grid->getItemID() == arg1) {
+      total += (int32_t)grid->getNum();
+    }
+  }
+  return total;
 }
 
 // ---- initGrids @ 0x006fa49c ----

@@ -98,8 +98,17 @@ undefined4 WorldColliderContainer::checkPutItem(int, int)
   return (undefined4)0;
 }
 
-undefined4 WorldColliderContainer::getGridByItemID(int)
+// ---- getGridByItemID @ 00dd35e8 ----
+undefined4 WorldColliderContainer::getGridByItemID(int arg1)
 {
+  char *base = rbPtrCast<char>(*thAt<0x50, uint32_t>(this));
+  int32_t count = ((*thAt<0x54, int32_t>(this)) - (*thAt<0x50, int32_t>(this)) >> 2) * -0x11111111;
+  for (int32_t i = 0; i < count; ++i) {
+    BackPackGrid *grid = reinterpret_cast<BackPackGrid *>(base + i * 0x3c);
+    if ((int32_t)grid->getItemID() == arg1) {
+      return (undefined4)(uintptr_t)grid;
+    }
+  }
   return (undefined4)0;
 }
 

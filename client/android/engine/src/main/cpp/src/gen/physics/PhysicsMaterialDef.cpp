@@ -2,12 +2,20 @@
 // class: PhysicsMaterialDef
 #include "gen/physics/PhysicsMaterialDef.h"
 #include "gen/fullrt.h"
+#include "gen/gnustl_abi.h"
 extern "C" int32_t iRam007a9368;
 
-// ---- 翻译依赖: 未解析的跨类符号退化为变参桩/零槽, 语义为空 ----
-static int stub_PhysicsMaterialDef_func_0x00a3795c(...) { return 0; }
-static int stub_PhysicsMaterialDef_func_0x00a3796c(...) { return 0; }
-static int stub_PhysicsMaterialDef_func_0x01871e10(...) { return 0; }
+// 0x00a3795c 是 COW string 引用计数减一 (__gnu_cxx::__exchange_and_add(p,-1));
+// 0x00a3796c 是 COW string 释放; 0x01871e10 是 string 拷贝赋值 (共享共享 rep).
+// 三者都按 gnustl_abi 的真实语义落地, 不再使用变参零桩.
+static inline intptr_t cowRefDec(uintptr_t refcountAddr, uint32_t delta)
+{
+  return __atomic_fetch_add((int32_t *)(uintptr_t)refcountAddr, (int32_t)delta, __ATOMIC_ACQ_REL);
+}
+static inline void cowDispose(uintptr_t p)
+{
+  audio_rt::cow_dispose(p);
+}
 
 // PhysicsMaterialDef @ 00ac7130
 PhysicsMaterialDef::PhysicsMaterialDef()
@@ -19,12 +27,12 @@ PhysicsMaterialDef::PhysicsMaterialDef()
     __ma<uint8_t>(&this->f0004_u32, 2) = (uint32_t)((uint32_t *)(uintptr_t)(0))[6];
     __ma<uint8_t>(&this->f0004_u32, 3) = (uint32_t)((uint32_t *)(uintptr_t)(0))[7];
     __ma<uint8_t>(&this->f0008_u32, 1) = (uint32_t)((uint32_t *)(uintptr_t)(0))[9];
-    stub_PhysicsMaterialDef_func_0x01871e10((void *)((char *)&this->f0008_u32 + 2),(uint32_t)0 + 10);
-    stub_PhysicsMaterialDef_func_0x01871e10((void *)((char *)&this->f0008_u32 + 3),(uint32_t)0 + 0xb);
-    stub_PhysicsMaterialDef_func_0x01871e10((void *)((char *)&this->f000c_u32 + 1),(uint32_t)0 + 0xd);
-    stub_PhysicsMaterialDef_func_0x01871e10((void *)((char *)&this->f000c_u32 + 2),(uint32_t)0 + 0xe);
-    stub_PhysicsMaterialDef_func_0x01871e10((void *)((char *)&this->f000c_u32 + 3),(uint32_t)0 + 0xf);
-    stub_PhysicsMaterialDef_func_0x01871e10((void *)&this->f0010_u32,(uint32_t)0 + 0x10);
+    gnustl_abi::copy_ctor(*reinterpret_cast<uint32_t *>((char *)&this->f0008_u32 + 2), 0 + 10);
+    gnustl_abi::copy_ctor(*reinterpret_cast<uint32_t *>((char *)&this->f0008_u32 + 3), 0 + 0xb);
+    gnustl_abi::copy_ctor(*reinterpret_cast<uint32_t *>((char *)&this->f000c_u32 + 1), 0 + 0xd);
+    gnustl_abi::copy_ctor(*reinterpret_cast<uint32_t *>((char *)&this->f000c_u32 + 2), 0 + 0xe);
+    gnustl_abi::copy_ctor(*reinterpret_cast<uint32_t *>((char *)&this->f000c_u32 + 3), 0 + 0xf);
+    gnustl_abi::copy_ctor(this->f0010_u32, 0 + 0x10);
     return;
 }
 
@@ -43,33 +51,33 @@ PhysicsMaterialDef::~PhysicsMaterialDef()
     iVar2 = *(intptr_t *)((uintptr_t)iRam007a9368 + 0x7a9296);
     iVar3 = __m<uint32_t>(&this->f0040_u32) + -0xc;
     if ((iVar3 != iVar2) &&
-       (iVar1 = stub_PhysicsMaterialDef_func_0x00a3795c(__m<uint32_t>(&this->f0040_u32) + -4,0xffffffff), iVar1 < 1)) {
-      stub_PhysicsMaterialDef_func_0x00a3796c(iVar3,auStack_14);
+       (iVar1 = cowRefDec(__m<uint32_t>(&this->f0040_u32) + -4,0xffffffff), iVar1 < 1)) {
+      cowDispose((uintptr_t)(iVar3 + 0xc));
     }
     iVar3 = __m<uint32_t>(&this->f003c_u32) + -0xc;
     if ((iVar3 != iVar2) &&
-       (iVar1 = stub_PhysicsMaterialDef_func_0x00a3795c(__m<uint32_t>(&this->f003c_u32) + -4,0xffffffff), iVar1 < 1)) {
-      stub_PhysicsMaterialDef_func_0x00a3796c(iVar3,auStack_14);
+       (iVar1 = cowRefDec(__m<uint32_t>(&this->f003c_u32) + -4,0xffffffff), iVar1 < 1)) {
+      cowDispose((uintptr_t)(iVar3 + 0xc));
     }
     iVar3 = __m<uint32_t>(&this->f0038_u32) + -0xc;
     if ((iVar3 != iVar2) &&
-       (iVar1 = stub_PhysicsMaterialDef_func_0x00a3795c(__m<uint32_t>(&this->f0038_u32) + -4,0xffffffff), iVar1 < 1)) {
-      stub_PhysicsMaterialDef_func_0x00a3796c(iVar3,auStack_14);
+       (iVar1 = cowRefDec(__m<uint32_t>(&this->f0038_u32) + -4,0xffffffff), iVar1 < 1)) {
+      cowDispose((uintptr_t)(iVar3 + 0xc));
     }
     iVar3 = __m<uint32_t>(&this->f0034_u32) + -0xc;
     if ((iVar3 != iVar2) &&
-       (iVar1 = stub_PhysicsMaterialDef_func_0x00a3795c(__m<uint32_t>(&this->f0034_u32) + -4,0xffffffff), iVar1 < 1)) {
-      stub_PhysicsMaterialDef_func_0x00a3796c(iVar3,auStack_14);
+       (iVar1 = cowRefDec(__m<uint32_t>(&this->f0034_u32) + -4,0xffffffff), iVar1 < 1)) {
+      cowDispose((uintptr_t)(iVar3 + 0xc));
     }
     iVar3 = __m<uint32_t>(&this->f002c_u32) + -0xc;
     if ((iVar3 != iVar2) &&
-       (iVar1 = stub_PhysicsMaterialDef_func_0x00a3795c(__m<uint32_t>(&this->f002c_u32) + -4,0xffffffff), iVar1 < 1)) {
-      stub_PhysicsMaterialDef_func_0x00a3796c(iVar3,auStack_14);
+       (iVar1 = cowRefDec(__m<uint32_t>(&this->f002c_u32) + -4,0xffffffff), iVar1 < 1)) {
+      cowDispose((uintptr_t)(iVar3 + 0xc));
     }
     iVar3 = __m<uint32_t>(&this->f0028_u32) + -0xc;
     if ((iVar3 != iVar2) &&
-       (iVar2 = stub_PhysicsMaterialDef_func_0x00a3795c(__m<uint32_t>(&this->f0028_u32) + -4,0xffffffff), iVar2 < 1)) {
-      stub_PhysicsMaterialDef_func_0x00a3796c(iVar3,auStack_14);
+       (iVar2 = cowRefDec(__m<uint32_t>(&this->f0028_u32) + -4,0xffffffff), iVar2 < 1)) {
+      cowDispose((uintptr_t)(iVar3 + 0xc));
     }
     return;
 }

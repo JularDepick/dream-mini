@@ -67,3 +67,4 @@ extern "C" int32_t iRam00d7bb24 = 0;
 extern "C" int32_t iRam00fc42ec = 0;
 extern "C" int32_t iRam00fc42f4 = 0;
 extern "C" int32_t uRam00a4a63c = 0;
+extern "C" int32_t iRam007a9368 = 0;
