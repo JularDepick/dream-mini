@@ -58,8 +58,17 @@ int physx::shdfnd::atomicDecrement(int volatile* p)
   return __sync_sub_and_fetch(const_cast<int*>(p), 1);
 }
 
-void physx::shdfnd::atomicExchange(int volatile*, int)
+// ---- atomicExchange @ 0x01632520
+// 原库: 以 atomicCompareExchange(旧值交换) 做 CAS 循环, 直到读到旧值等于交换返回值.
+void physx::shdfnd::atomicExchange(int volatile* p, int v)
 {
+  int oldValue;
+  int exchanged;
+  do
+  {
+    oldValue = *p;
+    exchanged = physx::shdfnd::atomicCompareExchange(p, v, oldValue);
+  } while (oldValue != exchanged);
 }
 
 // ---- atomicIncrement @ 0x016324b8

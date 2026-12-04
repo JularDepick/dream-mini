@@ -21,8 +21,17 @@ undefined4 AIEatFood::willRun()
   return (undefined4)0;
 }
 
+// ---- continueRun @ 0x006ab530 ----
 int AIEatFood::continueRun()
 {
+  if (f0008_ptr == 0) {
+    return 0;
+  }
+  if ((int32_t)f0020_u32 < 0 && f0028_u8 != 0) {
+    *(uint32_t *)((uintptr_t)f0008_ptr + 0x98) &= 0xffffdfffU;
+    return 0;
+  }
+  return 1;
 }
 
 void AIEatFood::start()

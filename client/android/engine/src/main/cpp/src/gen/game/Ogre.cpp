@@ -1116,8 +1116,27 @@ void Ogre::decompressBlockTHUMB59Tc(unsigned int, unsigned int, unsigned char*, 
 {
 }
 
-void Ogre::decompressColor(int, int, int, void *, void *)
+// ---- decompressColor @ 00ef4a60
+void Ogre::decompressColor(int bitsR, int bitsG, int bitsB, void* src, void* dst)
 {
+  unsigned char* in = static_cast<unsigned char*>(src);
+  unsigned char* out = static_cast<unsigned char*>(dst);
+  unsigned int shiftR = (unsigned int)(bitsR * 2 - 8);
+  unsigned int shiftG = (unsigned int)(bitsG * 2 - 8);
+  unsigned int shiftB = (unsigned int)(bitsB * 2 - 8);
+  out[0] = (unsigned char)((unsigned int)in[0] << ((8U - (unsigned int)bitsR) & 0xff)) |
+           (unsigned char)((unsigned int)in[0] >> (shiftR & 0xff));
+  out[1] = (unsigned char)((unsigned int)in[1] << ((8U - (unsigned int)bitsG) & 0xff)) |
+           (unsigned char)((unsigned int)in[1] >> (shiftG & 0xff));
+  out[2] = (unsigned char)((unsigned int)in[2] << ((8U - (unsigned int)bitsB) & 0xff)) |
+           (unsigned char)((unsigned int)in[2] >> (shiftB & 0xff));
+  out[3] = (unsigned char)((unsigned int)in[3] << ((8U - (unsigned int)bitsR) & 0xff)) |
+           (unsigned char)((unsigned int)in[3] >> (shiftR & 0xff));
+  out[4] = (unsigned char)((unsigned int)in[4] << ((8U - (unsigned int)bitsG) & 0xff)) |
+           (unsigned char)((unsigned int)in[4] >> (shiftG & 0xff));
+  out[5] = (unsigned char)((unsigned int)in[5] << ((8U - (unsigned int)bitsB) & 0xff)) |
+           (unsigned char)((unsigned int)in[5] >> (shiftB & 0xff));
+  return;
 }
 
 // ---- developerCertificationToMinibox @ 0x00ee0900 ----
@@ -1269,8 +1288,15 @@ void Ogre::unstuff57bits(unsigned int, unsigned int, unsigned int&, unsigned int
 {
 }
 
-void Ogre::unstuff58bits(unsigned int, unsigned int, unsigned int&, unsigned int&)
+// ---- unstuff58bits @ 00ef4d38
+void Ogre::unstuff58bits(unsigned int a, unsigned int b, unsigned int& out1, unsigned int& out2)
 {
+  out1 = a & 1u |
+         ((a & 0x7fffffffu) >> 0x18) << 0x13 |
+         ((a & 0x1fffffu) >> 0x13) << 0x11 |
+         ((a & 0x3ffffu) >> 2) << 1;
+  out2 = b;
+  return;
 }
 
 void Ogre::unstuff59bits(unsigned int, unsigned int, unsigned int&, unsigned int&)

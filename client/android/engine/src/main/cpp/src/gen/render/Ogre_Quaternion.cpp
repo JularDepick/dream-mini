@@ -143,22 +143,55 @@ void Ogre::Quaternion::decompressFromInt(unsigned int p2)
   return;
 }
 
-// ---- getAxisX @ 0x00e5aed0
-undefined4 * Ogre::Quaternion::getAxisX()
+// ---- getAxisX @ 0x00e5aed0 ----
+// 原库 sret 写三槽向量: x = 1 - 2(y*y + z*z), y = 2(x*y + z*w), z = 2(z*x - w*y).
+Ogre::Vector3 Ogre::Quaternion::getAxisX()
 {
-  return 0;
+  const float x = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x0);
+  const float y = this->f0004_f32;
+  const float z = this->f0008_f32;
+  const float w = this->f000c_f32;
+  const float twoX = x + x;
+  const float twoY = y + y;
+  const float twoZ = z + z;
+  return Ogre::Vector3(
+    1.0f - y * twoY - z * twoZ,
+    x * twoY + twoZ * w,
+    twoY * x - w * twoZ);
 }
 
-// ---- getAxisY @ 0x00e5af6c
-undefined4 * Ogre::Quaternion::getAxisY()
+// ---- getAxisY @ 0x00e5af6c ----
+// 原库 sret 写三槽向量: x = 2(x*y - w*z), y = 1 - 2(x*x + z*z), z = 2(y*z + x*w).
+Ogre::Vector3 Ogre::Quaternion::getAxisY()
 {
-  return 0;
+  const float x = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x0);
+  const float y = this->f0004_f32;
+  const float z = this->f0008_f32;
+  const float w = this->f000c_f32;
+  const float twoX = x + x;
+  const float twoY = y + y;
+  const float twoZ = z + z;
+  return Ogre::Vector3(
+    x * twoY - w * twoZ,
+    1.0f - x * twoX - z * twoZ,
+    y * twoZ + w * twoX);
 }
 
-// ---- getAxisZ @ 0x00e5b010
-undefined4 * Ogre::Quaternion::getAxisZ()
+// ---- getAxisZ @ 0x00e5b010 ----
+// 原库 sret 写三槽向量: x = 2(x*z + y*w), y = 2(y*z - x*w), z = 1 - 2(x*x + y*y).
+Ogre::Vector3 Ogre::Quaternion::getAxisZ()
 {
-  return 0;
+  const float x = *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x0);
+  const float y = this->f0004_f32;
+  const float z = this->f0008_f32;
+  const float w = this->f000c_f32;
+  const float twoX = x + x;
+  const float twoY = y + y;
+  const float twoZ = z + z;
+  return Ogre::Vector3(
+    x * twoZ + twoY * w,
+    y * twoZ - w * twoX,
+    1.0f - x * twoX - y * twoY);
 }
 
 // ---- getMatrix @ 0x00e5a6f8 ----

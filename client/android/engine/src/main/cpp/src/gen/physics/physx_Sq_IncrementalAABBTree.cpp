@@ -82,8 +82,19 @@ int physx::Sq::IncrementalAABBTree::insert(unsigned int, physx::PxBounds3 const*
   return (int)0;
 }
 
+// ---- release @ 0x013775ac
+// 原库: +0x24c 为根节点槽, 非空时以 (this, 根节点) 调 releaseNode, 随后清零.
+// 原生 ARM: e590124c(ldr r1,[r0,#0x24c]) / ebffffca(bl 0x013774f0=releaseNode), r0 仍为 this.
 void physx::Sq::IncrementalAABBTree::release()
 {
+  unsigned char* const self = reinterpret_cast<unsigned char*>(this);
+  void* const root = *reinterpret_cast<void**>(self + 0x24c);
+  if (root == 0)
+  {
+    return;
+  }
+  releaseNode(static_cast<physx::Sq::IncrementalAABBTreeNode*>(root));
+  *reinterpret_cast<void**>(self + 0x24c) = 0;
 }
 
 void physx::Sq::IncrementalAABBTree::releaseNode(physx::Sq::IncrementalAABBTreeNode*)

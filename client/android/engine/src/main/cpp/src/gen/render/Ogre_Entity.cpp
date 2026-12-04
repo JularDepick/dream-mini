@@ -479,8 +479,16 @@ undefined4 Ogre::Entity::getPostSceneRenderer()
   return this->f01e4_u32;
 }
 
-void Ogre::Entity::getUVMaskSpeed()
+// ---- getUVMaskSpeed @ 0x00ec1db4 ----
+// 原库 sret 写两个 float: param_1[0] = this+0x194, param_1[1] = this+0x198.
+// Vector2 在本工程 types.h 仍是占位枚举, 按 Vector3 承载两个分量.
+Ogre::Vector3 Ogre::Entity::getUVMaskSpeed()
 {
+  Ogre::Vector3 speed;
+  speed.x = bitsToF(this->f0194_u32);
+  speed.y = bitsToF(this->f0198_u32);
+  speed.z = 0.0f;
+  return speed;
 }
 
 undefined4 Ogre::Entity::hasAnimPlaying(int)

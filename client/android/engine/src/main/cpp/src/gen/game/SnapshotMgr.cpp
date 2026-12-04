@@ -65,8 +65,18 @@ void SnapshotMgr::requestSnapshot()
 {
 }
 
-void SnapshotMgr::requestSnapshot(int, int, bool)
+// ---- requestSnapshot @ 009f7674
+void SnapshotMgr::requestSnapshot(int arg1, int arg2, bool arg3)
 {
+  unsigned int saved1 = f0004_u32;
+  unsigned int saved2 = f0008_u32;
+  f000c_u8 = (unsigned char)(arg3 ? 1 : 0);
+  f0004_u32 = (unsigned int)arg1;
+  f0008_u32 = (unsigned int)arg2;
+  requestSnapshot();
+  f0004_u32 = saved1;
+  f0008_u32 = saved2;
+  return;
 }
 
 void SnapshotMgr::saveCurSnapshot(long long, int)

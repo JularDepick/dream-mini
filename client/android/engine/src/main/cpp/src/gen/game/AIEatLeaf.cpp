@@ -37,8 +37,11 @@ void AIEatLeaf::start()
   *(uint32_t *)((uintptr_t)f0008_u32 + 0x98) |= 0x2000U;
 }
 
+// ---- reset @ 0x006abe3c ----
 void AIEatLeaf::reset()
 {
+  f000c_u32 = 0;
+  *(uint32_t *)((uintptr_t)f0008_u32 + 0x98) &= 0xffffdfffU;
 }
 
 void AIEatLeaf::update()

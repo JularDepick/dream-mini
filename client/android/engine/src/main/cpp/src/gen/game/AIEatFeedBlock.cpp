@@ -36,8 +36,12 @@ void AIEatFeedBlock::start()
   f000c_u32 = 0;
 }
 
+// ---- reset @ 0x006aad8c ----
 void AIEatFeedBlock::reset()
 {
+  reinterpret_cast<NavigationPath *>(*(uint32_t *)((uintptr_t)f0008_u32 + 0xbc))->clearPathEntity();
+  *(uint32_t *)((uintptr_t)f0008_u32 + 0x98) &= 0xffffdfffU;
+  f000c_u32 = 0;
 }
 
 void AIEatFeedBlock::update()

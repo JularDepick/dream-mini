@@ -85,7 +85,9 @@ public:
   int getMotionScale(char const*);  // 0x00ec5a4c
   int getNumMotion();  // 0x00ec1e6c
   undefined4 getPostSceneRenderer();  // 0x00ec2e8c
-  void getUVMaskSpeed();  // 0x00ec1db4
+  // 0x00ec1db4: 原库首参是 sret 输出, 写 +0x194/+0x198 两个 float;
+  // Vector2 在 types.h 仍是占位枚举, 暂按 Vector3 (12B) 承载两个分量.
+  Ogre::Vector3 getUVMaskSpeed();  // 0x00ec1db4
   undefined4 hasAnimPlaying(int);  // 0x00ec2278
   void insertCustomKeyFrame(int, Ogre::FixedString, unsigned int, Ogre::Vector3&, Ogre::Quaternion&, Ogre::Vector3&);  // 0x00ec35cc
   undefined1 isDeadEffectEnabled();  // 0x00ec1d2c

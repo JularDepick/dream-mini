@@ -50,9 +50,12 @@ void physx::IG::SimpleIslandManager::additionalSpeculativeActivation()
 {
 }
 
+// ---- checkInternalConsistency @ 0x01303cc8
+// 原库: 委托内嵌 IslandSim(+0xa8) 的同名检查, 结果原样返回.
 undefined4 physx::IG::SimpleIslandManager::checkInternalConsistency()
 {
-  return (undefined4)0;
+  return reinterpret_cast<physx::IG::IslandSim*>(
+      reinterpret_cast<unsigned char*>(this) + 0xa8)->checkInternalConsistency();
 }
 
 // ---- clearDestroyedEdges @ 0x01303cf0
@@ -126,8 +129,22 @@ void physx::IG::SimpleIslandManager::setEdgeConnected(unsigned int)
 {
 }
 
-void physx::IG::SimpleIslandManager::setEdgeDisconnected(unsigned int)
+// ---- setEdgeDisconnected @ 0x01303e18
+// 原库: 若边连通位图的对应位为 1, 在内嵌 IslandSim(+0xa8) 上移除该边并清位.
+// 反编译体漏了 removeConnection 的第二个实参, 原生 ARM 指令 e1a05000/e28000a8/eb026c96
+// 证实 r0=this+0xa8, r1=原样传入的边号, 与 _ZN5physx2IG9IslandSim16removeConnectionEj 的双参原型一致.
+void physx::IG::SimpleIslandManager::setEdgeDisconnected(unsigned int edge)
 {
+  const unsigned int word = edge >> 5;
+  const unsigned int mask = 1u << (edge & 0x1fu);
+  unsigned int* const bits =
+      static_cast<unsigned int*>(physx_rt::ptrSlotGet(mEdgeConnectivity));
+  if ((bits[word] & mask) == 0u)
+  {
+    return;
+  }
+  reinterpret_cast<physx::IG::IslandSim*>(reinterpret_cast<unsigned char*>(this) + 0xa8)->removeConnection(edge);
+  bits[word] &= ~mask;
 }
 
 // ---- setEdgeRigidCM @ 0x01303e5c ----

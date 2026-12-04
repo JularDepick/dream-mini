@@ -661,8 +661,20 @@ void physx::Dy::solveExt1DBlock(physx::PxConstraintBatchHeader const&, physx::Px
 {
 }
 
-void physx::Dy::solveExt1DBlock(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
+// ---- solveExt1DBlock @ 0x0126785c
+// 原库: count 为 0 时直接返回, 否则对每个描述符调用 solveExt1D(0x01265e54), 步长 0x20.
+void physx::Dy::solveExt1DBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
+  if (count == 0u)
+  {
+    return;
+  }
+  unsigned char const* cur = reinterpret_cast<unsigned char const*>(desc);
+  for (unsigned int i = 0; i < count; ++i)
+  {
+    physx::Dy::solveExt1D(*reinterpret_cast<physx::PxSolverConstraintDesc const*>(cur), ctx);
+    cur += 0x20;
+  }
 }
 
 void physx::Dy::solveExt1DBlockWriteBack(physx::PxSolverConstraintDesc const* p1, unsigned int, physx::Dy::SolverContext& p3)
@@ -698,8 +710,20 @@ void physx::Dy::solveExtContactBlock(physx::PxConstraintBatchHeader const&, phys
 {
 }
 
-void physx::Dy::solveExtContactBlock(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)
+// ---- solveExtContactBlock @ 0x012676e4
+// 原库: count 为 0 时直接返回, 否则对每个描述符调用 solveExtContact(0x01267324), 步长 0x20.
+void physx::Dy::solveExtContactBlock(physx::PxSolverConstraintDesc const* desc, unsigned int count, physx::Dy::SolverContext& ctx)
 {
+  if (count == 0u)
+  {
+    return;
+  }
+  unsigned char const* cur = reinterpret_cast<unsigned char const*>(desc);
+  for (unsigned int i = 0; i < count; ++i)
+  {
+    physx::Dy::solveExtContact(*reinterpret_cast<physx::PxSolverConstraintDesc const*>(cur), ctx);
+    cur += 0x20;
+  }
 }
 
 void physx::Dy::solveExtContactBlockWriteBack(physx::PxSolverConstraintDesc const*, unsigned int, physx::Dy::SolverContext&)

@@ -286,8 +286,21 @@ bool VehicleMgr::isOutBox(WCoord const& arg1, WCoord const& arg2, WCoord const& 
   return bVar1;
 }
 
+// ---- leaveWorld @ 00a82a1c
 void VehicleMgr::leaveWorld()
 {
+  saveVehicleItemidFile();
+  f0040_u32 = 0;
+  f0044_u32 = 0;
+  clearItemDef();
+  clearVehicleEndLink(0LL);
+  clearWorkshopEndLink();
+  f004c_u32 = 0;
+  f0050_u32 = 0;
+  f0054_u32 = 0;
+  f00c0_u32 = 0;
+  f00c4_u32 = 0;
+  return;
 }
 
 void VehicleMgr::loadPhysicsPartsConnectInfo()

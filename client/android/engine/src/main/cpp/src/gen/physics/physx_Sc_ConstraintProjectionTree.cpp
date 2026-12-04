@@ -14,8 +14,17 @@ void physx::Sc::ConstraintProjectionTree::getConstraintStatus(physx::Sc::Constra
 {
 }
 
-void physx::Sc::ConstraintProjectionTree::projectPose(physx::Sc::ConstraintGroupNode&, _cg_tmpl_physx_shdfnd_Array_physx_Sc_BodySim_physx_shdfnd_ReflectionAllocator_physx_Sc_BodySim)
+// ---- projectPose @ 0x0128f404
+// 原库: 从 this+0x14 取子树根, 沿 +0x18 的 next 链逐节点调本类 projectPoseForTree.
+void physx::Sc::ConstraintProjectionTree::projectPose(physx::Sc::ConstraintGroupNode& root, _cg_tmpl_physx_shdfnd_Array_physx_Sc_BodySim_physx_shdfnd_ReflectionAllocator_physx_Sc_BodySim bodies)
 {
+  physx::Sc::ConstraintGroupNode* node =
+      *reinterpret_cast<physx::Sc::ConstraintGroupNode**>(reinterpret_cast<unsigned char*>(this) + 0x14);
+  while (node != 0)
+  {
+    projectPoseForTree(*node, bodies);
+    node = *reinterpret_cast<physx::Sc::ConstraintGroupNode**>(reinterpret_cast<unsigned char*>(node) + 0x18);
+  }
 }
 
 void physx::Sc::ConstraintProjectionTree::projectPoseForTree(physx::Sc::ConstraintGroupNode&, _cg_tmpl_physx_shdfnd_Array_physx_Sc_BodySim_physx_shdfnd_ReflectionAllocator_physx_Sc_BodySim)

@@ -26,9 +26,10 @@ public:
   Ogre::Quaternion XYZAngleToQuat(float, float, float);  // 0x00e5b780
   uint compressToInt();  // 0x00e5c530
   void decompressFromInt(unsigned int);  // 0x00e5c5f0
-  undefined4 * getAxisX();  // 0x00e5aed0
-  undefined4 * getAxisY();  // 0x00e5af6c
-  undefined4 * getAxisZ();  // 0x00e5b010
+  // 0x00e5aed0/af6c/b010: 原库把 param_1 当 sret 输出缓冲, 连续写 3 个 float 后返回 param_1.
+  Ogre::Vector3 getAxisX();  // 0x00e5aed0
+  Ogre::Vector3 getAxisY();  // 0x00e5af6c
+  Ogre::Vector3 getAxisZ();  // 0x00e5b010
   void getMatrix(Ogre::Matrix3&);  // 0x00e5abc8
   void getMatrix(Ogre::Matrix4&);  // 0x00e5a6f8
   undefined4 magnitude();  // 0x00e59760

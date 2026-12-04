@@ -155,12 +155,24 @@ void physx::PxTransformFromSegment(physx::PxVec3 const&, physx::PxVec3 const&, f
 {
 }
 
-void physx::PxVehicle4WEnable3WDeltaMode(physx::PxVehicleWheelsSimData&, physx::PxVehicleWheelsDynData&, physx::PxVehicleDriveSimData4W&)
+// ---- PxVehicle4WEnable3WDeltaMode @ 013f3e70
+void physx::PxVehicle4WEnable3WDeltaMode(physx::PxVehicleWheelsSimData& simData, physx::PxVehicleWheelsDynData& dynData, physx::PxVehicleDriveSimData4W& driveSimData)
 {
+  unsigned int a = 0xffffffffu;
+  unsigned int b = 0xffffffffu;
+  computeDirection(a, b);
+  enable3WMode(a, b, true, simData, dynData, driveSimData);
+  return;
 }
 
-void physx::PxVehicle4WEnable3WTadpoleMode(physx::PxVehicleWheelsSimData&, physx::PxVehicleWheelsDynData&, physx::PxVehicleDriveSimData4W&)
+// ---- PxVehicle4WEnable3WTadpoleMode @ 013f3e20
+void physx::PxVehicle4WEnable3WTadpoleMode(physx::PxVehicleWheelsSimData& simData, physx::PxVehicleWheelsDynData& dynData, physx::PxVehicleDriveSimData4W& driveSimData)
 {
+  unsigned int a = 0xffffffffu;
+  unsigned int b = 0xffffffffu;
+  computeDirection(a, b);
+  enable3WMode(a, b, false, simData, dynData, driveSimData);
+  return;
 }
 
 void physx::PxVehicleComputeSprungMasses(unsigned int, physx::PxVec3 const*, physx::PxVec3 const&, float, unsigned int, float*)
