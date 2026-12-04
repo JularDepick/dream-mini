@@ -2,6 +2,8 @@
 // class: ozcollide::AABBTreePolyBuilder
 #include "gen/physics/ozcollide_AABBTreePolyBuilder.h"
 
+#include <cstdlib>
+
 // ---- AABBTreePolyBuilder @ 0x0118abe8
 // 原库只清 +0x00..+0x08 三个字槽.
 ozcollide::AABBTreePolyBuilder::AABBTreePolyBuilder()
@@ -12,17 +14,13 @@ ozcollide::AABBTreePolyBuilder::AABBTreePolyBuilder()
 }
 
 // ---- ~AABBTreePolyBuilder @ 0x0118abf4
-// 原库: +0x00 非空时调用释放辅助.
-static void stub_AABBTreePolyBuilder_func_0x006424a8(...);
-void stub_AABBTreePolyBuilder_func_0x006424a8(...)
-{
-
-}
+// 原库: 反汇编 ldr r0,[r4] / cmp / bl 0x006424a8(PLT free);
+// Ghidra 丢了实参, 实参是 +0x00 字段本身.
 ozcollide::AABBTreePolyBuilder::~AABBTreePolyBuilder()
 {
   if (f0000_u32 != 0u)
   {
-    stub_AABBTreePolyBuilder_func_0x006424a8();
+    ::free(reinterpret_cast<void*>(static_cast<uintptr_t>(f0000_u32)));
   }
 }
 

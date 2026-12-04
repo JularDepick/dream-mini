@@ -200,12 +200,10 @@ int BlockPhotoFrame::getBlockGeomID(int *arg1, int *arg2, BaseSection *arg3, WCo
 // ---- newObject @ 006c360c
 int * BlockPhotoFrame::newObject()
 {
-  int *piVar1;
-
-  piVar1 = (int *)stub_stub_func_0x00a37a0c(0xa8);
-  ((void)0);
-  *piVar1 = *(int *)(iRam006c3634 + 0x6c3622) + 8;
-  return (int *)(uintptr_t)(piVar1);
+  // 原库 func_0x00a37a0c(0xa8) 即 operator new(0xa8), 就地构造写回本类虚表.
+  BlockPhotoFrame *pObj = (BlockPhotoFrame *)::operator new(0xa8);
+  ::new ((void *)pObj) BlockPhotoFrame();
+  return (int *)pObj;
 }
 
 static_assert(sizeof(BlockPhotoFrame_layout32) == 4, "sizeof mismatch for BlockPhotoFrame");

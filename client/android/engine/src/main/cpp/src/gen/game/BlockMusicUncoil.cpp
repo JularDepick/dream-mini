@@ -47,12 +47,10 @@ void BlockMusicUncoil::onNotify(World*, WCoord const&, int)
 // ---- newObject @ 006c4a50
 int * BlockMusicUncoil::newObject()
 {
-    intptr_t *piVar1;
-
-    piVar1 = (intptr_t *)stub_BlockMusicUncoil_func_0x00a37a0c(0xe8);
-    stub_BlockMusicUncoil_BasicBlockMaterial_BasicBlockMaterial();
-    *piVar1 = *(intptr_t *)((uintptr_t)iRam006c4a78 + 0x6c4a66) + 8;
-    return (int *)(piVar1);
+  // 原库 func_0x00a37a0c(0xe8) 即 operator new(0xe8), 就地构造写回本类虚表.
+  BlockMusicUncoil *pObj = (BlockMusicUncoil *)::operator new(0xe8);
+  ::new ((void *)pObj) BlockMusicUncoil();
+  return (int *)pObj;
 }
 
 static_assert(sizeof(BlockMusicUncoil_layout32) == 4, "sizeof mismatch for BlockMusicUncoil");

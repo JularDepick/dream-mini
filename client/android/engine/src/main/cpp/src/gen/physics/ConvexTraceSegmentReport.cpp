@@ -12,11 +12,6 @@ extern "C" int32_t uRam0152798c;
 extern "C" int32_t uRam01527990;
 extern "C" int32_t uRam0152f210;
 
-// ---- 翻译依赖: 未解析的跨类符号退化为变参桩/零槽, 语义为空 ----
-static int stub_ConvexTraceSegmentReport_free_HintPreloadData(...) { return 0; }
-static int stub_ConvexTraceSegmentReport_func_0x00642544(...) { return 0; }
-static int stub_ConvexTraceSegmentReport_func_0x0152e18c(...) { return 0; }
-
 ConvexTraceSegmentReport::ConvexTraceSegmentReport()
 {
 }

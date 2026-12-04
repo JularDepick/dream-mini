@@ -76,7 +76,7 @@ static inline intptr_t stub_stub_Frame_CopyMembers(...) { return 0; }
 static inline intptr_t stub_stub_Frame_Draw(...) { return 0; }
 static inline intptr_t stub_stub___gnu_thumb1_case_sqi(...) { return 0; }
 static inline intptr_t stub_stub_cxa(...) { return 0; }
-static inline intptr_t stub_stub_func_0x0064243c(...) { return 0; }
+static inline intptr_t atoi(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00646234(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f4a080(...) { return 0; }
 static inline intptr_t stub_stub_func_0x018702cc(...) { return 0; }
@@ -309,7 +309,7 @@ int TreeFrame::DelNode(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_a
       stub_stub_func_0x01871148(iVar3,aiStack_2c);
     }
     uVar8 = uVar2 + 1;
-    iVar3 = stub_stub_func_0x0064243c(iStack_34);
+    iVar3 = atoi(iStack_34);
     uVar2 = iVar3 - 1;
     if ((int)uVar2 < 0) {
 LAB_00f49bb6:
@@ -363,7 +363,7 @@ LAB_00f49d70:
   if ((iVar3 != iVar5) && (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(aiStack_2c[0] + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
     stub_stub_func_0x01871148(iVar3,&iStack_30);
   }
-  iVar3 = stub_stub_func_0x0064243c(iStack_34);
+  iVar3 = atoi(iStack_34);
   iVar3 = iVar3 + -1;
   if (-1 < iVar3) {
     if (piVar7 == 0) {
@@ -552,7 +552,7 @@ int * TreeFrame::GetInfoByKey(_cg_tmpl_std_basic_string_char_std_char_traits_cha
         }
         uVar7 = iVar2 + 1;
       }
-      iVar2 = stub_stub_func_0x0064243c(iStack_34);
+      iVar2 = atoi(iStack_34);
       uVar5 = iVar2 - 1;
       if (-1 < (int)uVar5) {
         if (piVar8 == 0) {

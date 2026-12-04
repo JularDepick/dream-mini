@@ -415,11 +415,10 @@ LAB_006da354:
 // ---- newObject @ 006c53f8
 undefined4 BlockRepairTable::newObject()
 {
-  uint32_t uVar1;
-
-  uVar1 = stub_stub_func_0x00a37a0c(0xb4);
-  ((void)0);
-  return (undefined4)(uVar1);
+  // 原库 func_0x00a37a0c(0xb4) 即 operator new(0xb4), 随后就地构造并写回虚表.
+  BlockRepairTable *pObj = (BlockRepairTable *)::operator new(0xb4);
+  ::new ((void *)pObj) BlockRepairTable();
+  return (undefined4)(uintptr_t)(const void *)pObj;
 }
 
 static_assert(sizeof(BlockRepairTable_layout32) == 180, "sizeof mismatch for BlockRepairTable");

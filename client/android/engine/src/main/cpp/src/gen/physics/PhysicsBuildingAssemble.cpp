@@ -59,7 +59,6 @@ extern "C" int32_t uRam00d7b244;
 static int stub_PhysicsBuildingAssemble_ClientActorMgr_spawnActor_2(...) { return 0; }
 static int stub_PhysicsBuildingAssemble_ClientActorProjectile_ClientActorProjectile(...) { return 0; }
 static int stub_PhysicsBuildingAssemble_World_syncLoadChunk(...) { return 0; }
-static int stub_PhysicsBuildingAssemble_free_create_2(...) { return 0; }
 
 PhysicsBuildingAssemble::PhysicsBuildingAssemble()
 {

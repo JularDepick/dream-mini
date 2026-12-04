@@ -3,10 +3,6 @@
 #include "gen/physics/ConvexMeshContactGenerationCallback.h"
 #include "gen/fullrt.h"
 
-// ---- 翻译依赖: 未解析的跨类符号退化为变参桩/零槽, 语义为空 ----
-static int stub_ConvexMeshContactGenerationCallback_func_0x014f3e5c(...) { return 0; }
-static int stub_ConvexMeshContactGenerationCallback_physx__Gu_intersectTriangleBox(...) { return 0; }
-
 ConvexMeshContactGenerationCallback::ConvexMeshContactGenerationCallback()
 {
 }

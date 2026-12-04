@@ -128,11 +128,10 @@ undefined4 BlockEnchantTable::onTrigger(World* p1, WCoord const& p2, DirectionTy
 // ---- newObject @ 006c5414
 undefined4 BlockEnchantTable::newObject()
 {
-  uint32_t uVar1;
-
-  uVar1 = stub_stub_func_0x00a37a0c(0xa8);
-  ((void)0);
-  return (undefined4)(uVar1);
+  // 原库 func_0x00a37a0c(0xa8) 即 operator new(0xa8), 随后就地构造并写回虚表.
+  BlockEnchantTable *pObj = (BlockEnchantTable *)::operator new(0xa8);
+  ::new ((void *)pObj) BlockEnchantTable();
+  return (undefined4)(uintptr_t)(const void *)pObj;
 }
 
 static_assert(sizeof(BlockEnchantTable_layout32) == 4, "sizeof mismatch for BlockEnchantTable");

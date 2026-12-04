@@ -214,4 +214,9 @@ struct GameNetClientMsgHandler_layout32
 
 // secondary vtable 1: addr 0x01b7edcc, offset_to_top 35842, typeinfo 0x01b7e888, 0 slots
 // (no slot could be sized for this sub-vtable)
+
+// R51 L2 persistent per-slot _ZTV target assertions (orig = VTABLE_SLOTS.tsv).
+// Each logical vt[N] maps to physical slot N+2; pure slots still compare by original address.
+
+
 #endif

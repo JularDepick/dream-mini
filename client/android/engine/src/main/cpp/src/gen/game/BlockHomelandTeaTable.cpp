@@ -167,12 +167,10 @@ LAB_00dc0140:
 // ---- newObject @ 006c40c0
 int * BlockHomelandTeaTable::newObject()
 {
-  int *piVar1;
-
-  piVar1 = (int *)stub_stub_func_0x00a37a0c(0xa8);
-  ((void)0);
-  *piVar1 = *(int *)(iRam006c40e8 + 0x6c40d6) + 8;
-  return (int *)(uintptr_t)(piVar1);
+  // 原库 func_0x00a37a0c(0xa8) 即 operator new(0xa8), 就地构造写回本类虚表.
+  BlockHomelandTeaTable *pObj = (BlockHomelandTeaTable *)::operator new(0xa8);
+  ::new ((void *)pObj) BlockHomelandTeaTable();
+  return (int *)pObj;
 }
 
 static_assert(sizeof(BlockHomelandTeaTable_layout32) == 4, "sizeof mismatch for BlockHomelandTeaTable");

@@ -258,7 +258,7 @@ int ListViewFrame::GetTypeName()
 // ---- PostInit @ 00f2aad0
 void ListViewFrame::PostInit()
 {
-  stub_stub_Frame_PostInit();
+  Frame::PostInit();
   this->reset();
   return;
 }
@@ -279,7 +279,7 @@ int ListViewFrame::Save(tinyxml2::XMLElement*, bool)
 // ---- Tick @ 00f2aae0
 void ListViewFrame::Tick()
 {
-  stub_stub_SlidingFrame_Tick();
+  SlidingFrame::Tick();
   return;
 }
 

@@ -356,11 +356,10 @@ void BlockMechaSlider::getFaceMtl(BiomeDef const* p1, DirectionType v2, int n3, 
 // ---- newObject @ 006c5314
 undefined4 BlockMechaSlider::newObject()
 {
-  uint32_t uVar1;
-
-  uVar1 = stub_stub_func_0x00a37a0c(0xb4);
-  ((void)0);
-  return (undefined4)(uVar1);
+  // 原库 func_0x00a37a0c(0xb4) 即 operator new(0xb4), 随后就地构造并写回虚表.
+  BlockMechaSlider *pObj = (BlockMechaSlider *)::operator new(0xb4);
+  ::new ((void *)pObj) BlockMechaSlider();
+  return (undefined4)(uintptr_t)(const void *)pObj;
 }
 
 // ---- onNotifyVehicleWorld @ 006cd334

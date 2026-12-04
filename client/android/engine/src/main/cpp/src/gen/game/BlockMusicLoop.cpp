@@ -72,12 +72,10 @@ undefined4 BlockMusicLoop::getActivateSound()
 // ---- newObject @ 006c4a24
 int * BlockMusicLoop::newObject()
 {
-    intptr_t *piVar1;
-
-    piVar1 = (intptr_t *)stub_BlockMusicLoop_func_0x00a37a0c(0xe4);
-    stub_BlockMusicLoop_BasicBlockMaterial_BasicBlockMaterial();
-    *piVar1 = *(intptr_t *)((uintptr_t)iRam006c4a4c + 0x6c4a3a) + 8;
-    return (int *)(piVar1);
+  // 原库 func_0x00a37a0c(0xe4) 即 operator new(0xe4), 就地构造写回本类虚表.
+  BlockMusicLoop *pObj = (BlockMusicLoop *)::operator new(0xe4);
+  ::new ((void *)pObj) BlockMusicLoop();
+  return (int *)pObj;
 }
 
 static_assert(sizeof(BlockMusicLoop_layout32) == 332, "sizeof mismatch for BlockMusicLoop");

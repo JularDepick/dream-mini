@@ -2,6 +2,8 @@
 // class: ozcollide::AABBTreePoly
 #include "gen/physics/ozcollide_AABBTreePoly.h"
 
+#include "gen/physics/physx_ptr_slot.h"
+
 #include "gen/th_abi.h"
 #include "gen/physics/physx_fpu.h"
 #include <cstdlib>
@@ -81,29 +83,22 @@ void ozcollide::AABBTreePoly::collideWithOBB(ozcollide::OBB const&, _cg_ns_ozcol
 }
 
 // ---- collideWithOBB @ 0x011891e4
-// 原库: OBB 非空时写 +0x30/+0x34 的 OBB 指针与参数, 清 +0x3c/+0xec,
-// 经辅助把 box 拷到 +0xb0, 再以 +0x8 的树根调用 collideWithBox_2.
-static void stub_AABBTreePoly_func_0x0064237c(...);
-void stub_AABBTreePoly_func_0x0064237c(...)
+// 原库: 第三个参数(回调)非空时写 +0x30/+0x34 的回调与用户数据, 清 +0x3c/+0xec,
+// 把 OBB(0x3c 字节)拷到 +0xb0, 再以 +0x8 的树根调用 collideWithBox_2(0x01188ecc).
+void ozcollide::AABBTreePoly::collideWithOBB(ozcollide::OBB const& obb, void* callback, void* userData)
 {
-
-}
-static void stub_AABBTreePoly_collideWithBox_2(...);
-void stub_AABBTreePoly_collideWithBox_2(...)
-{
-
-}
-void ozcollide::AABBTreePoly::collideWithOBB(ozcollide::OBB const&, void*, void* result)
-{
-  if (&result != nullptr)
+  if (callback == nullptr)
   {
-    *thAt<0x30, uintptr_t>(this) = reinterpret_cast<uintptr_t>(&result);
-    *thAt<0x34, unsigned int>(this) = 0u;
-    *thAt<0x3c, unsigned int>(this) = 0u;
-    *thAt<0xec, unsigned int>(this) = 0u;
-    stub_AABBTreePoly_func_0x0064237c(thAt<0xb0, void>(this), 0u, 0x3c);
-    stub_AABBTreePoly_collideWithBox_2(this, *thAt<0x8, uintptr_t>(this));
+    return;
   }
+  physx_rt::ptrSlotSet(*thAt<0x30, uint32_t>(this), callback);
+  physx_rt::ptrSlotSet(*thAt<0x34, uint32_t>(this), userData);
+  *thAt<0x3c, unsigned int>(this) = 0u;
+  *thAt<0xec, unsigned int>(this) = 0u;
+  ::memcpy(thAt<0xb0, void>(this), &obb, 0x3cu);
+  ozcollide::AABBTreeNode const* root =
+      static_cast<ozcollide::AABBTreeNode const*>(physx_rt::ptrSlotGet(*thAt<0x8, uint32_t>(this)));
+  this->collideWithBox(*root);
 }
 
 void ozcollide::AABBTreePoly::collideWithSegment(ozcollide::AABBTreeNode const&)

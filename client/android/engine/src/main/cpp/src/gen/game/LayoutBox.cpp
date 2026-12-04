@@ -145,8 +145,7 @@ void LayoutBox::PostInit()
 // ---- Save @ 00f21fc4
 int LayoutBox::Save(tinyxml2::XMLElement* p1, bool b2)
 {
-  uintptr_t __b_p1 = (uintptr_t)p1;
-  stub_stub_Frame_Save();
+  Frame::Save(p1, b2);
   return 0;
 }
 
@@ -155,7 +154,7 @@ undefined4 LayoutBox::AdjustHeight()
 {
   uint32_t uVar1;
 
-  uVar1 = stub_stub_LayoutFrame_GetWidth();
+  uVar1 = reinterpret_cast<LayoutFrame *>(this)->GetWidth();
   reinterpret_cast<LayoutFrame *>(this)->SetSizeNoRecal(uVar1, (*(uint32_t *)((char *)this + 0x188)));
   return (undefined4)((*(uint32_t *)((char *)this + 0x188)));
 }
@@ -167,7 +166,7 @@ undefined4 LayoutBox::AdjustWidth()
   uint32_t uVar2;
 
   uVar2 = (*(uint32_t *)((char *)this + 0x184));
-  uVar1 = stub_stub_LayoutFrame_GetHeight();
+  uVar1 = reinterpret_cast<LayoutFrame *>(this)->GetHeight();
   reinterpret_cast<LayoutFrame *>(this)->SetSizeNoRecal(uVar2, uVar1);
   return (undefined4)((*(uint32_t *)((char *)this + 0x184)));
 }

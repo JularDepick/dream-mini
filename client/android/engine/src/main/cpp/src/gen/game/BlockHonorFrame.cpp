@@ -187,12 +187,10 @@ void BlockHonorFrame::onNotify(World* p1, WCoord const& p2, int n3)
 // ---- newObject @ 006c3fe4
 int * BlockHonorFrame::newObject()
 {
-  int *piVar1;
-
-  piVar1 = (int *)stub_stub_func_0x00a37a0c(0xa8);
-  ((void)0);
-  *piVar1 = *(int *)(iRam006c400c + 0x6c3ffa) + 8;
-  return (int *)(uintptr_t)(piVar1);
+  // 原库 func_0x00a37a0c(0xa8) 即 operator new(0xa8), 就地构造写回本类虚表.
+  BlockHonorFrame *pObj = (BlockHonorFrame *)::operator new(0xa8);
+  ::new ((void *)pObj) BlockHonorFrame();
+  return (int *)pObj;
 }
 
 static_assert(sizeof(BlockHonorFrame_layout32) == 16, "sizeof mismatch for BlockHonorFrame");

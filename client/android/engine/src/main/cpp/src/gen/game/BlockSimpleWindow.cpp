@@ -84,7 +84,7 @@ BlockSimpleWindow::~BlockSimpleWindow()
 // ---- init @ 006e74f8
 void BlockSimpleWindow::init(int n1)
 {
-  stub_stub_ModelBlockMaterial_init();
+  ModelBlockMaterial::init(n1);
   return;
 }
 
@@ -377,11 +377,10 @@ void BlockSimpleWindow::getBaseTexName(char *p1, BlockDef const *p2, int &n3)
 // ---- newObject @ 006c44ac
 undefined4 BlockSimpleWindow::newObject()
 {
-  uint32_t uVar1;
-
-  uVar1 = stub_stub_func_0x00a37a0c(0xa8);
-  ((void)0);
-  return (undefined4)(uVar1);
+  // 原库 func_0x00a37a0c(0xa8) 即 operator new(0xa8), 随后就地构造并写回虚表.
+  BlockSimpleWindow *pObj = (BlockSimpleWindow *)::operator new(0xa8);
+  ::new ((void *)pObj) BlockSimpleWindow();
+  return (undefined4)(uintptr_t)(const void *)pObj;
 }
 
 static_assert(sizeof(BlockSimpleWindow_layout32) == 188, "sizeof mismatch for BlockSimpleWindow");

@@ -730,11 +730,10 @@ undefined4 BlockButton::actorCollide(World* p1, WCoord const& p2)
 // ---- newObject @ 006c53a4
 undefined4 BlockButton::newObject()
 {
-  uint32_t uVar1;
-
-  uVar1 = stub_stub_func_0x00a37a0c(0xb4);
-  ((void)0);
-  return (undefined4)(uVar1);
+  // 原库 func_0x00a37a0c(0xb4) 即 operator new(0xb4), 随后就地构造并写回虚表.
+  BlockButton *pObj = (BlockButton *)::operator new(0xb4);
+  ::new ((void *)pObj) BlockButton();
+  return (undefined4)(uintptr_t)(const void *)pObj;
 }
 
 // ---- onChangeState @ 00d99190

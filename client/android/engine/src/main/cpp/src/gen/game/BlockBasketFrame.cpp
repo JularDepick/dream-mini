@@ -419,12 +419,10 @@ void BlockBasketFrame::doCheckNeighbor(ClientActor*, World*, WCoord const&, _cg_
 // ---- newObject @ 006c3a18
 int * BlockBasketFrame::newObject()
 {
-  int *piVar1;
-
-  piVar1 = (int *)stub_stub_func_0x00a37a0c(0xb0);
-  ((void)0);
-  *piVar1 = *(int *)(iRam006c3a40 + 0x6c3a2e) + 8;
-  return (int *)(uintptr_t)(piVar1);
+  // 原库 func_0x00a37a0c(0xb0) 即 operator new(0xb0), 就地构造写回本类虚表.
+  BlockBasketFrame *pObj = (BlockBasketFrame *)::operator new(0xb0);
+  ::new ((void *)pObj) BlockBasketFrame();
+  return (int *)pObj;
 }
 
 // ---- onNotifyByActor @ 00d94df4

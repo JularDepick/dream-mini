@@ -249,12 +249,10 @@ int BlockSimpleTable::mergeTable(_cg_tmpl_std_vector_WCoord_std_allocator_WCoord
 // ---- newObject @ 006c3f54
 int * BlockSimpleTable::newObject()
 {
-  int *piVar1;
-
-  piVar1 = (int *)stub_stub_func_0x00a37a0c(0xa8);
-  ((void)0);
-  *piVar1 = *(int *)(iRam006c3f7c + 0x6c3f6a) + 8;
-  return (int *)(uintptr_t)(piVar1);
+  // 原库 func_0x00a37a0c(0xa8) 即 operator new(0xa8), 就地构造写回本类虚表.
+  BlockSimpleTable *pObj = (BlockSimpleTable *)::operator new(0xa8);
+  ::new ((void *)pObj) BlockSimpleTable();
+  return (int *)pObj;
 }
 
 // ---- rebuildTableBlocks @ 006e5664

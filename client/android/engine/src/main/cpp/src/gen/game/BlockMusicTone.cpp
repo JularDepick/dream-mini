@@ -27,7 +27,7 @@ BlockMusicTone::~BlockMusicTone()
 // ---- init @ 006d09a0
 void BlockMusicTone::init(int n1)
 {
-    stub_BlockMusicTone_BlockMusicBase_init();
+    BlockMusicBase::init(n1);
     __ma<uint32_t>(&((BlockMaterial *)(uintptr_t)this)->_pad_00a4, 60) = 0xc;
     return;
 }
@@ -53,12 +53,10 @@ undefined4 BlockMusicTone::getSegmentMask()
 // ---- newObject @ 006c4aa8
 int * BlockMusicTone::newObject()
 {
-    intptr_t *piVar1;
-
-    piVar1 = (intptr_t *)stub_BlockMusicTone_func_0x00a37a0c(0xe4);
-    stub_BlockMusicTone_BasicBlockMaterial_BasicBlockMaterial();
-    *piVar1 = *(intptr_t *)((uintptr_t)iRam006c4ad0 + 0x6c4abe) + 8;
-    return (int *)(piVar1);
+  // 原库 func_0x00a37a0c(0xe4) 即 operator new(0xe4), 就地构造写回本类虚表.
+  BlockMusicTone *pObj = (BlockMusicTone *)::operator new(0xe4);
+  ::new ((void *)pObj) BlockMusicTone();
+  return (int *)pObj;
 }
 
 static_assert(sizeof(BlockMusicTone_layout32) == 4, "sizeof mismatch for BlockMusicTone");

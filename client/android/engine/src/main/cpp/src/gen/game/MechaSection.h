@@ -63,4 +63,9 @@ struct MechaSection_layout32
   unsigned int f0028_ptr;
 };
 #pragma pack(pop)
+
+// R51 L2 persistent per-slot _ZTV target assertions (orig = VTABLE_SLOTS.tsv).
+// Each logical vt[N] maps to physical slot N+2; pure slots still compare by original address.
+
+
 #endif

@@ -79,7 +79,7 @@ static inline intptr_t stub_stub_Frame_Save(...) { return 0; }
 static inline intptr_t stub_stub_LayoutFrame_PointInLayoutFrame(...) { return 0; }
 static inline intptr_t stub_stub_XMLDocument_NewElement(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_InsertEndChild(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642520(...) { return 0; }
+static inline intptr_t ceilf(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f38720(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f387cc(...) { return 0; }
 
@@ -464,7 +464,7 @@ void ScrollFrame::CalHorizonalScrollRange()
     iVar6 = (*(int32_t *)((char *)this + 0x164));
     uVar1 = ui01_fb((float)(int32_t)ui01_w32(iVar6));
     ui01_fb(ui01_asf(uVar8) / ui01_asf(uVar1));
-    stub_stub_func_0x00642520();
+    ceilf();
     iVar3 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(uVar8) / ui01_asf(uVar1)));
     iVar6 = iVar3 * iVar6;
   }
@@ -530,7 +530,7 @@ void ScrollFrame::CalVerticalScrollRange()
     iVar6 = (*(int32_t *)((char *)this + 0x164));
     uVar1 = ui01_fb((float)(int32_t)ui01_w32(iVar6));
     ui01_fb(ui01_asf(uVar8) / ui01_asf(uVar1));
-    stub_stub_func_0x00642520();
+    ceilf();
     iVar3 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(uVar8) / ui01_asf(uVar1)));
     iVar6 = iVar3 * iVar6;
   }

@@ -1353,9 +1353,9 @@ void Button::SetPushedState()
 // ---- SetText @ 00f74d94
 void Button::SetText(char const* p1)
 {
-  uintptr_t __b_p1 = (uintptr_t)p1;
-  if ((__b_p1 != 0) && ((*(int32_t *)((char *)this + 0x188)) != 0)) {
-    stub_stub_FontString_SetText();
+  uint32_t fs = *(uint32_t *)((char *)this + 0x188);
+  if ((p1 != 0) && (fs != 0)) {
+    reinterpret_cast<FontString *>((uintptr_t)fs)->SetText(p1);
   }
   return;
 }

@@ -77,12 +77,10 @@ void BlockMusicBox::onNotify(World* arg1, WCoord const& arg2, int arg3)
 // ---- newObject @ 006c3d9c
 int * BlockMusicBox::newObject()
 {
-    intptr_t *piVar1;
-
-    piVar1 = (intptr_t *)stub_BlockMusicBox_func_0x00a37a0c(0xa8);
-    stub_BlockMusicBox_ModelBlockMaterial_ModelBlockMaterial();
-    *piVar1 = *(intptr_t *)((uintptr_t)iRam006c3dc4 + 0x6c3db2) + 8;
-    return (int *)(piVar1);
+  // 原库 func_0x00a37a0c(0xa8) 即 operator new(0xa8), 就地构造写回本类虚表.
+  BlockMusicBox *pObj = (BlockMusicBox *)::operator new(0xa8);
+  ::new ((void *)pObj) BlockMusicBox();
+  return (int *)pObj;
 }
 
 static_assert(sizeof(BlockMusicBox_layout32) == 16, "sizeof mismatch for BlockMusicBox");

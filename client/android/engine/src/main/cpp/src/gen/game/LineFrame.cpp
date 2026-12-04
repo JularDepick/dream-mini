@@ -249,9 +249,8 @@ void LineFrame::AddLine(int n1, int n2, int n3, int n4, int n5, int n6, int n7)
 // ---- CopyMembers @ 00f265c8
 void LineFrame::CopyMembers(LineFrame* p1)
 {
-  uintptr_t __b_p1 = (uintptr_t)p1;
-  if (__b_p1 != 0) {
-    stub_stub_Frame_CopyMembers();
+  if (p1 != 0) {
+    Frame::CopyMembers(p1);
   }
   return;
 }

@@ -65,7 +65,7 @@ static inline intptr_t stub_UTF8_GetCharBytes(...) { return 0; }
 static inline intptr_t stub___builtin_trap(...) { return 0; }
 static inline intptr_t stub_stub_Timer_getSystemTick(...) { return 0; }
 static inline intptr_t stub_stub___gnu_thumb1_case_sqi(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642430(...) { return 0; }
+static inline intptr_t strlen(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01847f24(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01870a48(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01870a7c(...) { return 0; }
@@ -85,7 +85,7 @@ RRichTextBuilder::RRichTextBuilder()
 static int32_t iRam00f58338 = 0;
 static int32_t iRam00f5833c = 0;
 static inline intptr_t stub_stub_func_0x01884ef8(...) { return 0; }
-static inline intptr_t stub_stub_func_0x006424d8(...) { return 0; }
+static inline intptr_t strcpy(...) { return 0; }
 // ---- BuildNewOneLine @ 00f58d84
 uint RRichTextBuilder::BuildNewOneLine(RichTextLine*&)
 {
@@ -117,7 +117,7 @@ int * RRichTextBuilder::BuildNewOneTextObject(char const* p1, _cg_tmpl_Ogre_TRec
     iVar4 = (int32_t)ui01_fb(ui01_asf((uint32_t)iVar6) + ui01_asf(uVar1));
     (*(int32_t *)(uintptr_t)(__b_p2 + 8)) = iVar4;
   }
-  iVar4 = (int32_t)stub_stub_func_0x00642430((uint32_t)(uintptr_t)p1);
+  iVar4 = (int32_t)strlen((uint32_t)(uintptr_t)p1);
   piVar3 = (int32_t *)(uintptr_t)::operator new(0x28);
   piVar3[0] = (*(int32_t *)(iRam00f58338 + 0xf582ee)) + 8;
   piVar3[9] = (*(int32_t *)(iRam00f5833c + 0xf582f8)) + 0xc;
@@ -134,7 +134,7 @@ int * RRichTextBuilder::BuildNewOneTextObject(char const* p1, _cg_tmpl_Ogre_TRec
   (*(int8_t *)(uintptr_t)(piVar3 + 6)) = (*(int8_t *)((char *)this + 0x21));
   iVar4 = (int32_t)(uintptr_t)::operator new((uintptr_t)(iVar4 + 1));
   piVar3[8] = iVar4;
-  stub_stub_func_0x006424d8(iVar4, (uint32_t)(uintptr_t)p1);
+  strcpy(iVar4, (uint32_t)(uintptr_t)p1);
   return piVar3;
 }
 
@@ -391,7 +391,7 @@ undefined4 RRichTextBuilder::OnParseLinkChar()
 
   iVar3 = (*(int32_t *)((char *)this + 0x14)) + 2;
   (*(int32_t *)((char *)this + 0x14)) = iVar3;
-  uVar1 = stub_stub_func_0x00642430(iVar3);
+  uVar1 = strlen(iVar3);
   iVar6 = ((uintptr_t)this) + 0x24;
   stub_stub_func_0x0187157c(iVar6,iVar3,uVar1);
   iVar3 = stub_stub_func_0x01870a7c(iVar6,iRam00f5803c + 0xf57fac,0,2);
