@@ -2,9 +2,17 @@
 // class: Ogre::InputManager
 #include "gen/render/Ogre_InputManager.h"
 #include "gen/render/render_ptr_slot.h"
+#include <cstring>
+#include <strings.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <new>
+// 原库 0x00642430 为 PLT strlen; 解析自 temp/r34plt/PLT.tsv.
+template <typename A> static inline size_t r53_strlen(A s) { return ::strlen((char const *)(uintptr_t)s); }
+
 
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号.
-static inline intptr_t stub_stub_func_0x00642430(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }
 
 Ogre::InputManager::InputManager()
@@ -157,7 +165,7 @@ void Ogre::InputManager::setInitialInput(char const* input)
 {
   // 原库: uVar1 = func_0x00642430(input); func_0x0187157c(this+0x80,input,uVar1).
   uintptr_t in = (uintptr_t)input;
-  uintptr_t uVar1 = stub_stub_func_0x00642430(in);
+  uintptr_t uVar1 = r53_strlen(in);
   stub_stub_func_0x0187157c(((uintptr_t)this) + 0x80, in, uVar1);
 }
 

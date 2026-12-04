@@ -15,6 +15,14 @@ template <typename A, typename B>
 static inline int r52_strcmp(A a, B b) { return ::strcmp((char const *)(uintptr_t)a, (char const *)(uintptr_t)b); }
 static inline int r52_strcmp(uintptr_t a, uintptr_t b) { return ::strcmp((char const *)a, (char const *)b); }
 
+#include <strings.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <new>
+// 原库 0x01884ef8 为 __aeabi_fsub; 解析自 temp/r38veneer/VENEER_ALL.tsv.
+template <typename A, typename B> static inline uint32_t r53_fsub(A a, B b) { uint32_t ua = (uint32_t)a, ub = (uint32_t)b; float x, y; __builtin_memcpy(&x, &ua, 4); __builtin_memcpy(&y, &ub, 4); float r = x - y; uint32_t o; __builtin_memcpy(&o, &r, 4); return o; }
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -130,7 +138,6 @@ static inline intptr_t stub_stub_func_0x00f08558(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f7d970(...) { return 0; }
 
 static int32_t iRam00f7ce60 = 0;
-static inline intptr_t stub_stub_func_0x01884ef8(...) { return 0; }
 static inline intptr_t stub_LayoutFrame_GetSize(...) { return 0; }
 static inline intptr_t stub_LayoutDim_GetX(...) { return 0; }
 static inline intptr_t stub_FloatToInt(...) { return 0; }
@@ -715,8 +722,8 @@ void DoubleSlider::CalSliderTexturePos(float f1, Texture* p2)
   uVar4 = (*(uint32_t *)((char *)this + 0x170));
   if ((ui01_asf(ui01_fb(f1)) <= ui01_asf(uVar4))) {
     uVar3 = (*(uint32_t *)((char *)this + 0x16c));
-    uVar2 = (uint32_t)stub_stub_func_0x01884ef8(ui01_fb(f1), uVar3);
-    uVar4 = (uint32_t)stub_stub_func_0x01884ef8(uVar4, uVar3);
+    uVar2 = (uint32_t)r53_fsub(ui01_fb(f1), uVar3);
+    uVar4 = (uint32_t)r53_fsub(uVar4, uVar3);
     uVar4 = ui01_fb(ui01_asf(uVar2) / ui01_asf(uVar4));
   }
   else {
@@ -725,7 +732,7 @@ void DoubleSlider::CalSliderTexturePos(float f1, Texture* p2)
   stub_LayoutFrame_GetSize(auStack_24, (uintptr_t)this);
   uVar2 = (uint32_t)stub_LayoutDim_GetX(auStack_24);
   uVar4 = ui01_fb(ui01_asf(uVar4) * ui01_asf(uVar2));
-  uVar4 = (uint32_t)stub_stub_func_0x01884ef8(uVar4, 0x40000000);
+  uVar4 = (uint32_t)r53_fsub(uVar4, 0x40000000);
   if (p2 != 0) {
     uVar2 = (*(uint32_t *)((char *)this + 0x10));
     uVar4 = (uint32_t)stub_FloatToInt(uVar4);

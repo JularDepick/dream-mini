@@ -4,6 +4,17 @@
 #include "gen/render/Ogre_XMLNode.h"
 #include "gen/types.h"
 #include "gen/data/XMLFrameParser.h"
+#include <cstring>
+#include <strings.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <new>
+// 原库 0x00642508 为 PLT strcasecmp; 解析自 temp/r34plt/PLT.tsv.
+template <typename A, typename B, typename... R> static inline int r53_strcasecmp(A a, B b, R...) { return ::strcasecmp((char const *)(uintptr_t)a, (char const *)(uintptr_t)b); }
+// 原库 0x00642430 为 PLT strlen; 解析自 temp/r34plt/PLT.tsv.
+template <typename A> static inline size_t r53_strlen(A s) { return ::strlen((char const *)(uintptr_t)s); }
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -83,8 +94,6 @@ static inline intptr_t stub_stub_XMLNode_getName(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_hasAttrib(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_iterateChild(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_iterateChild_2(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642430(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642508(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01870f5c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }
 
@@ -127,7 +136,7 @@ undefined4 XMLMultiEditBoxParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode 
   if (iVar2 != 0) {
     iVar2 = (*(int32_t *)((char *)this + 0xc));
     uVar3 = stub_stub_XMLNode_attribToString(auStack_34, iVar8);
-    uVar4 = stub_stub_func_0x00642430();
+    uVar4 = r53_strlen(uVar3);
     stub_stub_func_0x0187157c(iVar2 + 0x164,uVar3,uVar4);
   }
   iVar8 = iRam00f811e0 + 0xf80f14;
@@ -152,7 +161,7 @@ undefined4 XMLMultiEditBoxParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode 
   iVar2 = stub_stub_XMLNode_attribToString(auStack_34, iVar8);
   if (iVar2 != 0) {
     uVar3 = stub_stub_XMLNode_attribToString(auStack_34, iVar8);
-    iVar2 = stub_stub_func_0x00642508(uVar3,iRam00f811f0 + 0xf80f78);
+    iVar2 = r53_strcasecmp(uVar3,iRam00f811f0 + 0xf80f78);
     if (iVar2 == 0) {
       *(uint8_t *)((*(int32_t *)((char *)this + 0xc)) + 0x18c) = 0;
     }
@@ -173,7 +182,7 @@ undefined4 XMLMultiEditBoxParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode 
       if (iVar5 == 0) {
         iVar9 = (*(int32_t *)((char *)this + 0xc));
         uVar3 = stub_stub_XMLNode_attribToString(auStack_34, iVar8);
-        uVar4 = stub_stub_func_0x00642430();
+        uVar4 = r53_strlen(uVar3);
         stub_stub_func_0x0187157c(iVar9 + 400,uVar3,uVar4);
         *(int *)((*(int32_t *)((char *)this + 0xc)) + 0x17c) = iVar2;
         break;
@@ -190,7 +199,7 @@ undefined4 XMLMultiEditBoxParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode 
     do {
       while( true ) {
         uVar3 = stub_stub_XMLNode_getName(aiStack_2c);
-        iVar5 = stub_stub_func_0x00642508(uVar3,iVar9);
+        iVar5 = r53_strcasecmp(uVar3,iVar9);
         if (iVar5 == 0) {
           iVar5 = stub_stub_XMLNode_attribToString(aiStack_2c, iVar2);
           if (iVar5 != 0) {
@@ -213,7 +222,7 @@ undefined4 XMLMultiEditBoxParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode 
           }
         }
         uVar3 = stub_stub_XMLNode_getName(aiStack_2c);
-        iVar5 = stub_stub_func_0x00642508(uVar3,iRam00f81208 + 0xf81060);
+        iVar5 = r53_strcasecmp(uVar3,iRam00f81208 + 0xf81060);
         if (iVar5 == 0) {
           iVar7 = iRam00f81338 + 0xf812a6;
           iVar5 = stub_stub_XMLNode_attribToString(aiStack_2c, iVar7);
@@ -238,7 +247,7 @@ undefined4 XMLMultiEditBoxParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode 
           }
         }
         uVar3 = stub_stub_XMLNode_getName(aiStack_2c);
-        iVar5 = stub_stub_func_0x00642508(uVar3,iRam00f8120c + 0xf81074);
+        iVar5 = r53_strcasecmp(uVar3,iRam00f8120c + 0xf81074);
         if (iVar5 == 0) {
           iVar7 = iRam00f8132c + 0xf81230;
           iVar5 = stub_stub_XMLNode_attribToString(aiStack_2c, iVar7);
@@ -263,7 +272,7 @@ undefined4 XMLMultiEditBoxParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode 
           }
         }
         uVar3 = stub_stub_XMLNode_getName(aiStack_2c);
-        iVar5 = stub_stub_func_0x00642508(uVar3,iRam00f81210 + 0xf81088);
+        iVar5 = r53_strcasecmp(uVar3,iRam00f81210 + 0xf81088);
         if (iVar5 == 0) break;
 LAB_00f8108e:
         aiStack_2c[0] = stub_stub_XMLNode_iterateChild_2(auStack_34, aiStack_2c[0]);

@@ -47,6 +47,22 @@ static inline void * r52_memset(uintptr_t d, int c, size_t n) { return ::memset(
 static inline size_t r52_strlen(const void *s) { return ::strlen((char const *)s); }
 static inline size_t r52_strlen(uintptr_t s) { return ::strlen((char const *)s); }
 
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <new>
+// 原库 0x006423b8 为 PLT memcmp; 解析自 temp/r34plt/PLT.tsv.
+template <typename A, typename B, typename C> static inline int r53_memcmp(A a, B b, C n) { return ::memcmp((void const *)(uintptr_t)a, (void const *)(uintptr_t)b, (size_t)n); }
+// 原库 0x006424e4 为 PLT memmove; 解析自 temp/r34plt/PLT.tsv.
+template <typename A, typename B, typename C> static inline void * r53_memmove(A d, B s, C n) { return ::memmove((void *)(uintptr_t)d, (void const *)(uintptr_t)s, (size_t)n); }
+// 原库 0x00642448 为 PLT sprintf; 解析自 temp/r34plt/PLT.tsv.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wformat-security"
+template <typename D, typename F, typename... A> static inline int r53_sprintf(D d, F f, A... a) { return ::sprintf((char *)(uintptr_t)d, (char const *)(uintptr_t)f, a...); }
+#pragma clang diagnostic pop
+// 原库 0x00642454 为 PLT strcmp; 解析自 temp/r34plt/PLT.tsv.
+template <typename A, typename B> static inline int r53_strcmp(A a, B b) { return ::strcmp((char const *)(uintptr_t)a, (char const *)(uintptr_t)b); }
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -246,8 +262,6 @@ static inline intptr_t stub_stub_UIObjectFactory_createObject(...) { return 0; }
 static inline intptr_t stub_stub___gnu_thumb1_case_shi(...) { return 0; }
 static inline intptr_t stub_stub___gnu_thumb1_case_uqi(...) { return 0; }
 static inline intptr_t stub_stub_func_0x006423b8(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642448(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642454(...) { return 0; }
 static inline intptr_t stub_stub_func_0x006424e4(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0077c0c0(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00849030(...) { return 0; }
@@ -835,7 +849,7 @@ void FrameManager::CreateFrameListByIndex(char const* p1, char const* p2, char c
     uVar1 = this->FindLayoutFrame((*(Ogre::FixedString *)(uintptr_t)(__b_p4)));
     iVar4 = iRam00f19f0c + 0xf19e8c;
     do {
-      stub_stub_func_0x00642448(&uStack_128,iVar4,__b_p2,n5);
+      r53_sprintf(&uStack_128,iVar4,__b_p2,n5);
       iVar2 = this->FindLayoutFrame((*(Ogre::FixedString *)(uintptr_t)(&uStack_128)));
       if ((iVar2 == 0) &&
          (piVar3 = (int *)this->CreateObject((char const *)(uintptr_t)(__b_p1), (char const *)(uintptr_t)(&uStack_128), (char const *)(uintptr_t)(__b_p3)), piVar3 != 0))
@@ -1417,7 +1431,7 @@ int FrameManager::GetRootFrame(Frame* p1)
 
   uVar3 = **(uint32_t **)(iRam00f16f0c + 0xf16eee);
   while ((iVar2 = *(int *)(__b_p1 + 0x50), iVar2 != 0 &&
-         (iVar1 = stub_stub_func_0x00642454(uVar3,*(uint32_t *)(iVar2 + 0x10)), iVar1 != 0))) {
+         (iVar1 = r53_strcmp(uVar3,*(uint32_t *)(iVar2 + 0x10)), iVar1 != 0))) {
     __b_p1 = (uintptr_t) iVar2;
   }
   return (int)(__b_p1);
@@ -2111,7 +2125,7 @@ void FrameManager::SendEvent(char const* p1)
         if (uVar9 < uVar6) {
           uVar5 = uVar9;
         }
-        iVar2 = stub_stub_func_0x006423b8(*(int *)(iVar8 + 0x10),aiStack_2c[0],uVar5);
+        iVar2 = r53_memcmp(*(int *)(iVar8 + 0x10),aiStack_2c[0],uVar5);
         if (iVar2 == 0) {
           iVar2 = uVar6 - uVar9;
         }
@@ -2128,7 +2142,7 @@ LAB_00f17318:
     if (iVar8 != iVar3 + 4) {
       uVar5 = *(uint *)(*(int *)(iVar8 + 0x10) + -0xc);
       if (uVar9 < uVar5) {
-        iVar2 = stub_stub_func_0x006423b8(aiStack_2c[0],*(int *)(iVar8 + 0x10),uVar9);
+        iVar2 = r53_memcmp(aiStack_2c[0],*(int *)(iVar8 + 0x10),uVar9);
       }
       else {
         iVar2 = stub_stub_func_0x006423b8(aiStack_2c[0]);
@@ -3333,7 +3347,7 @@ LAB_00f178c6:
     iVar6 = (*(int32_t *)((char *)this + 0x1a8)) - iVar4;
   }
   if ((iVar6 >> 2) * -0x55555555 != 0) {
-    stub_stub_func_0x006424e4(iVar1,iVar4,iVar6);
+    r53_memmove(iVar1,iVar4,iVar6);
     iVar4 = (*(int32_t *)((char *)this + 0x1a4));
   }
   if (iVar4 != 0) {
@@ -3467,7 +3481,7 @@ void FrameManager::setCursor(char const* p1)
   }
   if (__b_p1 != 0) {
     uVar2 = reinterpret_cast<UICursor *>((*(uint32_t *)((char *)this + 0xcc)))->getCursor();
-    iVar1 = stub_stub_func_0x00642454(__b_p1,uVar2);
+    iVar1 = r53_strcmp(__b_p1,uVar2);
     if (iVar1 != 0) {
       reinterpret_cast<UICursor *>((*(uint32_t *)((char *)this + 0xcc)))->setCursor((char const *)(uintptr_t)(__b_p1));
     }

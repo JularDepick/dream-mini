@@ -21,6 +21,18 @@ static inline void * r52_memset(uintptr_t d, int c, size_t n) { return ::memset(
 static inline int r52_strcmp(const void *a, const void *b) { return ::strcmp((char const *)a, (char const *)b); }
 static inline int r52_strcmp(uintptr_t a, uintptr_t b) { return ::strcmp((char const *)a, (char const *)b); }
 
+#include <strings.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <new>
+// 原库 0x00642520 为 PLT ceilf; 解析自 temp/r34plt/PLT.tsv.
+template <typename A> static inline uint32_t r53_ceilf(A b) { uint32_t u = (uint32_t)b; float x; __builtin_memcpy(&x, &u, 4); float r = ::ceilf(x); uint32_t o; __builtin_memcpy(&o, &r, 4); return o; }
+// 原库 0x00642430 为 PLT strlen; 解析自 temp/r34plt/PLT.tsv.
+template <typename A> static inline size_t r53_strlen(A s) { return ::strlen((char const *)(uintptr_t)s); }
+// 原库 0x006429b8 为 PLT tan; 解析自 temp/r34plt/PLT.tsv.
+template <typename A> static inline uint64_t r53_tan(A d) { uint64_t u = (uint64_t)d; double x; __builtin_memcpy(&x, &u, 8); double r = ::tan(x); uint64_t o; __builtin_memcpy(&o, &r, 8); return o; }
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -149,9 +161,6 @@ static inline intptr_t stub_stub_LayoutFrame_IsShown(...) { return 0; }
 static inline intptr_t stub_stub_UIObject_GetName(...) { return 0; }
 static inline intptr_t stub_stub___gnu_thumb1_case_shi(...) { return 0; }
 static inline intptr_t stub_stub___gnu_thumb1_case_uhi(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642430(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642520(...) { return 0; }
-static inline intptr_t stub_stub_func_0x006429b8(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f7473c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01870f5c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
@@ -797,8 +806,7 @@ void Button::DrawCooldownLastTriangle(Ogre::Vector2* p1, int n2, float f3, float
       uVar2 = ui01_fb(ui01_asf(__v_f4) * ui01_asf(0x3f000000));
       uVar3 = ui01_fb(ui01_asf(__v_f3) * ui01_asf(0x3f000000));
       uVar4 = ui01_fb(ui01_asf(uRam00f75a94) - ui01_asf(__v_f5));
-      ui01_aeabi_f2d(ui01_fb(ui01_asf(uVar4) * ui01_asf(uRam00f75a98)));
-      uVar8 = stub_stub_func_0x006429b8();
+      uVar8 = r53_tan(ui01_aeabi_f2d(ui01_fb(ui01_asf(uVar4) * ui01_asf(uRam00f75a98))));
       uVar4 = ui01_fb((float)(int32_t)ui01_w32(*(uint32_t *)(n2 + 0x30)));
       uVar5 = ui01_fb((float)(int32_t)ui01_w32(*(uint32_t *)(n2 + 400)));
       uVar5 = ui01_fb(ui01_asf(uVar5) + ui01_asf(uVar2));
@@ -848,8 +856,7 @@ void Button::DrawFade()
 
   uVar1 = ui01_fb(ui01_asf((*(uint32_t *)((char *)this + 0x1a0))) / ui01_asf((*(uint32_t *)((char *)this + 0x1a4))));
   uVar1 = ui01_fb(ui01_asf(uVar1) * ui01_asf(uRam00f7761c));
-  ui01_fb(ui01_asf(uVar1) / ui01_asf(uRam00f77620));
-  stub_stub_func_0x00642520();
+  r53_ceilf(ui01_fb(ui01_asf(uVar1) / ui01_asf(uRam00f77620)));
   iVar2 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(uVar1) / ui01_asf(uRam00f77620)));
   if (iVar2 != 0) {
     if ((uint)(iVar2 * 3) < 0xfe00001) {
@@ -1013,8 +1020,7 @@ void Button::DrawFadeLastTriangle(Ogre::Vector2* p1, int n2, float f3, float f4,
       uVar2 = uRam00f76dac;
       *(uint32_t *)(iVar6 + 0xa0) = uVar5;
       uVar2 = ui01_fb(ui01_asf(__v_f5) - ui01_asf(uVar2));
-      ui01_aeabi_f2d(ui01_fb(ui01_asf(uVar2) * ui01_asf(uRam00f76db0)));
-      uVar7 = stub_stub_func_0x006429b8();
+      uVar7 = r53_tan(ui01_aeabi_f2d(ui01_fb(ui01_asf(uVar2) * ui01_asf(uRam00f76db0))));
       uVar2 = ui01_fb((float)(int32_t)ui01_w32((*(uint32_t *)((char *)this + 0x30))));
       uVar5 = ui01_fb((float)(int32_t)ui01_w32((*(uint32_t *)((char *)this + 0x190))));
       uVar3 = ui01_fb(ui01_asf(uVar3) + ui01_asf(uVar5));
@@ -1392,9 +1398,9 @@ void Button::SetText(char const* p1, char const* p2)
   if (__b_p2 == 0) {
     return;
   }
-  uVar1 = stub_stub_func_0x00642430(__b_p1);
+  uVar1 = r53_strlen(__b_p1);
   stub_stub_func_0x0187157c(((uintptr_t)this) + 0x1c4,__b_p1,uVar1);
-  uVar1 = stub_stub_func_0x00642430(__b_p2);
+  uVar1 = r53_strlen(__b_p2);
   stub_stub_func_0x0187157c(((uintptr_t)this) + 0x1cc,__b_p2,uVar1);
   stub_stub_func_0x018722e4(&iStack_28,iRam00f77c3c + 0xf77a6c,&iStack_24);
   iVar2 = reinterpret_cast<Frame *>(this)->GetChildFrame((char const *)(uintptr_t)(iStack_28));
@@ -1403,7 +1409,7 @@ void Button::SetText(char const* p1, char const* p2)
                                      *(uint32_t *)(iVar5 + iRam00f77c44),0), piVar4 == 0)
      ) {
     uVar1 = reinterpret_cast<UIObject *>(this)->GetName();
-    uVar3 = stub_stub_func_0x00642430();
+    uVar3 = r53_strlen(uVar1);
     stub_stub_func_0x0187157c(&iStack_28,uVar1,uVar3);
     stub_stub_func_0x01871b44(&iStack_28,iRam00f77c58 + 0xf77b88,4);
     iVar2 = reinterpret_cast<Frame *>(this)->GetChildFrame((char const *)(uintptr_t)(iStack_28));
@@ -1429,7 +1435,7 @@ LAB_00f77a9a:
      (iVar2 = stub___dynamic_cast(iVar2,*(uint32_t *)(iVar5 + iRam00f77c4c),
                              *(uint32_t *)(iVar5 + iRam00f77c50),0), iVar2 == 0)) {
     uVar1 = reinterpret_cast<UIObject *>((*(uint32_t *)((char *)this + 0x1c8)))->GetName();
-    uVar3 = stub_stub_func_0x00642430();
+    uVar3 = r53_strlen(uVar1);
     stub_stub_func_0x0187157c(&iStack_24,uVar1,uVar3);
     stub_stub_func_0x01871b44(&iStack_24,iRam00f77c5c + 0xf77bd8,4);
     iVar2 = reinterpret_cast<Frame *>((*(uint32_t *)((char *)this + 0x1c8)))->findDrawRegion((char const *)(uintptr_t)(iStack_24));

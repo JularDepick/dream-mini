@@ -4,6 +4,15 @@
 #include "gen/types.h"
 #include "gen/game/FrameManager.h"
 #include "gen/game/RichTextLine.h"
+#include <cstring>
+#include <strings.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <new>
+// 原库 0x01884ef8 为 __aeabi_fsub; 解析自 temp/r38veneer/VENEER_ALL.tsv.
+template <typename A, typename B> static inline uint32_t r53_fsub(A a, B b) { uint32_t ua = (uint32_t)a, ub = (uint32_t)b; float x, y; __builtin_memcpy(&x, &ua, 4); __builtin_memcpy(&y, &ub, 4); float r = x - y; uint32_t o; __builtin_memcpy(&o, &r, 4); return o; }
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -84,7 +93,6 @@ RRichTextBuilder::RRichTextBuilder()
 
 static int32_t iRam00f58338 = 0;
 static int32_t iRam00f5833c = 0;
-static inline intptr_t stub_stub_func_0x01884ef8(...) { return 0; }
 static inline intptr_t strcpy(...) { return 0; }
 // ---- BuildNewOneLine @ 00f58d84
 uint RRichTextBuilder::BuildNewOneLine(RichTextLine*&)
@@ -106,11 +114,11 @@ int * RRichTextBuilder::BuildNewOneTextObject(char const* p1, _cg_tmpl_Ogre_TRec
   if ((*(int8_t *)((char *)this)) != '\0') {
     iVar4 = (*(int32_t *)(uintptr_t)__b_p2);
     iVar6 = (*(int32_t *)(uintptr_t)(__b_p2 + 8));
-    uVar1 = (uint32_t)stub_stub_func_0x01884ef8(
+    uVar1 = (uint32_t)r53_fsub(
         (*(uint32_t *)(uintptr_t)((*(int32_t *)((char *)this + 0xc)) + 0x1e8)),
         (*(uint32_t *)(uintptr_t)((*(int32_t *)((char *)this + 0xc)) + 0x1e0)));
-    uVar2 = (uint32_t)stub_stub_func_0x01884ef8((uint32_t)iVar6, (uint32_t)iVar4);
-    uVar1 = (uint32_t)stub_stub_func_0x01884ef8(uVar1, uVar2);
+    uVar2 = (uint32_t)r53_fsub((uint32_t)iVar6, (uint32_t)iVar4);
+    uVar1 = (uint32_t)r53_fsub(uVar1, uVar2);
     uVar1 = ui01_fb(ui01_asf(uVar1) * ui01_asf(0x3f000000));
     iVar4 = (int32_t)ui01_fb(ui01_asf((uint32_t)iVar4) + ui01_asf(uVar1));
     (*(int32_t *)(uintptr_t)__b_p2) = iVar4;

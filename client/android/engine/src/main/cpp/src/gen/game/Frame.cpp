@@ -50,6 +50,18 @@ static inline int r52_strcmp(uintptr_t a, uintptr_t b) { return ::strcmp((char c
 static inline size_t r52_strlen(const void *s) { return ::strlen((char const *)s); }
 static inline size_t r52_strlen(uintptr_t s) { return ::strlen((char const *)s); }
 
+// 原库 0x006424d8 为 PLT strcpy; 解析自 temp/r34plt/PLT.tsv.
+static inline char * r53_strcpy(uintptr_t d, uintptr_t s) { return ::strcpy((char *)d, (char const *)s); }
+
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <new>
+// 原库 0x00642520 为 PLT ceilf; 解析自 temp/r34plt/PLT.tsv.
+template <typename A> static inline uint32_t r53_ceilf(A b) { uint32_t u = (uint32_t)b; float x; __builtin_memcpy(&x, &u, 4); float r = ::ceilf(x); uint32_t o; __builtin_memcpy(&o, &r, 4); return o; }
+// 原库 0x006424e4 为 PLT memmove; 解析自 temp/r34plt/PLT.tsv.
+template <typename A, typename B, typename C> static inline void * r53_memmove(A d, B s, C n) { return ::memmove((void *)(uintptr_t)d, (void const *)(uintptr_t)s, (size_t)n); }
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -297,10 +309,6 @@ static inline intptr_t stub_stub___gnu_thumb1_case_shi(...) { return 0; }
 static inline intptr_t stub_stub___gnu_thumb1_case_uhi(...) { return 0; }
 static inline intptr_t stub_stub___gnu_thumb1_case_uqi(...) { return 0; }
 static inline intptr_t stub_stub_cxa(...) { return 0; }
-static inline intptr_t stub_stub_func_0x0064237c(...) { return 0; }
-static inline intptr_t stub_stub_func_0x006424d8(...) { return 0; }
-static inline intptr_t stub_stub_func_0x006424e4(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642520(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f08558(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f12538(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f12620(...) { return 0; }
@@ -795,7 +803,7 @@ LAB_00f145da:
   (*(uint32_t *)((char *)this + 0xf8)) = *(int *)(__b_p1 + 0xf8);
   (*(uint32_t *)((char *)this + 0xfc)) = *(int *)(__b_p1 + 0xfc);
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xb7) = *(uint8_t *)(__b_p1 + 0xb7);
-  stub_stub_func_0x0064237c(reinterpret_cast<uintptr_t>(this) + 0x100,__b_p1 + 0x100,0x10,0xb7,iVar7);
+  r52_memcpy(reinterpret_cast<uintptr_t>(this) + 0x100,__b_p1 + 0x100,0x10);
   (*(uint8_t *)((char *)this + 0xb8)) = *(uint8_t *)(__b_p1 + 0xb8);
   (*(uint32_t *)((char *)this + 0x110)) = *(int *)(__b_p1 + 0x110);
   (*(uint32_t *)((char *)this + 0x114)) = *(int *)(__b_p1 + 0x114);
@@ -2162,11 +2170,9 @@ undefined4 Frame::OnInputMessage(Ogre::InputEvent const& p1)
       uVar6 = ui01_fb(ui01_asf(*(uint32_t *)*puVar15) * ui01_asf(((uint32_t *)*puVar15)[5]));
       iVar10 = (int)sVar1;
       uVar7 = ui01_fb((float)(int32_t)ui01_w32(iVar10));
-      ui01_fb(ui01_asf(uVar7) / ui01_asf(uVar6));
-      uVar7 = stub_stub_func_0x00642520();
+      uVar7 = r53_ceilf(ui01_fb(ui01_asf(uVar7) / ui01_asf(uVar6)));
       uVar8 = ui01_fb((float)(int32_t)ui01_w32(*(uint32_t *)(iVar13 + 300)));
-      ui01_fb(ui01_asf(uVar8) / ui01_asf(uVar6));
-      uVar6 = stub_stub_func_0x00642520();
+      uVar6 = r53_ceilf(ui01_fb(ui01_asf(uVar8) / ui01_asf(uVar6)));
       uVar8 = ui01_fb((float)(int32_t)ui01_w32(*(int *)(iVar13 + 0x2c) - iStack_38));
       uVar5 = ui01_fb(ui01_asf(uVar5) + ui01_asf(uVar8));
       uVar5 = ui01_fb(ui01_asf(uVar5) + ui01_asf(uVar7));
@@ -2174,11 +2180,9 @@ undefined4 Frame::OnInputMessage(Ogre::InputEvent const& p1)
       uVar6 = reinterpret_cast<LayoutDim *>(iVar13 + 0x6c)->GetY();
       uVar7 = ui01_fb(ui01_asf(*(uint32_t *)*puVar15) * ui01_asf(((uint32_t *)*puVar15)[5]));
       uVar8 = ui01_fb((float)(int32_t)ui01_w32(iVar14));
-      ui01_fb(ui01_asf(uVar8) / ui01_asf(uVar7));
-      uVar8 = stub_stub_func_0x00642520();
+      uVar8 = r53_ceilf(ui01_fb(ui01_asf(uVar8) / ui01_asf(uVar7)));
       uVar9 = ui01_fb((float)(int32_t)ui01_w32(*(uint32_t *)(iVar13 + 0x130)));
-      ui01_fb(ui01_asf(uVar9) / ui01_asf(uVar7));
-      uVar7 = stub_stub_func_0x00642520();
+      uVar7 = r53_ceilf(ui01_fb(ui01_asf(uVar9) / ui01_asf(uVar7)));
       uVar9 = ui01_fb((float)(int32_t)ui01_w32(*(int *)(iVar13 + 0x30) - iStack_34));
       uVar6 = ui01_fb(ui01_asf(uVar6) + ui01_asf(uVar9));
       uVar6 = ui01_fb(ui01_asf(uVar6) + ui01_asf(uVar8));
@@ -2600,7 +2604,7 @@ void Frame::CallFunction(int n1, char const* p2, ...)
         puVar6 = puStack_34 + 1;
         uVar7 = *puStack_34;
         uVar2 = stub_lua_tolstring(uVar1,iVar9,0);
-        stub_stub_func_0x006424d8(uVar7,uVar2);
+        r53_strcpy(uVar7,uVar2);
         puStack_34 = puStack_34 + 2;
         pcVar11 = (char *)*puVar6;
         iVar4 = stub_lua_toboolean(uVar1,iVar9);
@@ -2770,7 +2774,7 @@ LAB_00f11718:
         iVar12 = 0;
       }
       if (uVar6 != 0) {
-        stub_stub_func_0x006424e4(iVar12,iVar8,iVar5);
+        r53_memmove(iVar12,iVar8,iVar5);
       }
       uVar6 = uVar13;
       puVar9 = (uint32_t *)(iVar5 + iVar12);
@@ -2930,7 +2934,7 @@ LAB_00f114c2:
   *(uint32_t *)(__b_p1 + 0xf8) = (*(uint32_t *)((char *)this + 0xf8));
   *(uint32_t *)(__b_p1 + 0xfc) = (*(uint32_t *)((char *)this + 0xfc));
   *(uint8_t *)(__b_p1 + 0xb7) = (*(uint32_t *)((char *)this + 0xb7));
-  stub_stub_func_0x0064237c(__b_p1 + 0x100,((uintptr_t)this) + 0x100,0x10);
+  r52_memcpy(__b_p1 + 0x100,((uintptr_t)this) + 0x100,0x10);
   uVar2 = reinterpret_cast<UIObject *>(this)->AssignHUIRes((void *)(uintptr_t)((*(uint32_t *)((char *)this + 0x120))));
   *(uint32_t *)(__b_p1 + 0x120) = uVar2;
   uVar2 = reinterpret_cast<UIObject *>(this)->AssignHUIRes((void *)(uintptr_t)((*(uint32_t *)((char *)this + 0x124))));
@@ -2974,7 +2978,7 @@ void Frame::DeleteChildFrame(char const* p1)
           iVar5 = (*(int32_t *)((char *)this + 0xf0));
           iVar3 = (*(int32_t *)((char *)this + 0xec)) + iVar4 + 4;
           if ((iVar3 != iVar5) && (iVar5 - iVar3 >> 2 != 0)) {
-            stub_stub_func_0x006424e4();
+            r53_memmove((*(int32_t *)((char *)this + 0xec)) + iVar4, iVar3, iVar5 - iVar3);
             iVar5 = (*(int32_t *)((char *)this + 0xf0));
           }
           (*(int32_t *)((char *)this + 0xf0)) = iVar5 + -4;
@@ -3001,7 +3005,7 @@ void Frame::DeleteChildFrame(char const* p1)
           iVar5 = (*(int32_t *)((char *)this + 0xa4));
           iVar3 = (*(int32_t *)((char *)this + 0xa0)) + iVar4 + 8;
           if ((iVar3 != iVar5) && (iVar5 - iVar3 >> 3 != 0)) {
-            stub_stub_func_0x006424e4();
+            r53_memmove((*(int32_t *)((char *)this + 0xa0)) + iVar4, iVar3, iVar5 - iVar3);
             iVar5 = (*(int32_t *)((char *)this + 0xa4));
           }
           (*(int32_t *)((char *)this + 0xa4)) = iVar5 + -8;

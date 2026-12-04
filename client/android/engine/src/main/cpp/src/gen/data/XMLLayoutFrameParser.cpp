@@ -10,6 +10,17 @@
 #include "gen/game/UIObject.h"
 #include "gen/data/XMLUIObjectParser.h"
 #include "gen/th_abi.h"
+#include <cstring>
+#include <strings.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <new>
+// 原库 0x00642508 为 PLT strcasecmp; 解析自 temp/r34plt/PLT.tsv.
+template <typename A, typename B, typename... R> static inline int r53_strcasecmp(A a, B b, R...) { return ::strcasecmp((char const *)(uintptr_t)a, (char const *)(uintptr_t)b); }
+// 原库 0x00642454 为 PLT strcmp; 解析自 temp/r34plt/PLT.tsv.
+template <typename A, typename B> static inline int r53_strcmp(A a, B b) { return ::strcmp((char const *)(uintptr_t)a, (char const *)(uintptr_t)b); }
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -132,8 +143,6 @@ static inline intptr_t stub_stub_XMLNode_getName(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_hasAttrib(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_iterateChild(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_iterateChild_2(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642454(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642508(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f4ba5c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871e10(...) { return 0; }
@@ -176,7 +185,7 @@ undefined4 XMLLayoutFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v
   reinterpret_cast<XMLUIObjectParser *>(this)->LoadUIObjectParam((UIObject *)(uintptr_t)(__b_p1), (*(Ogre::XMLNode *)(uintptr_t)(uStack_5c)), false);
   if (stub_stub_XMLNode_attribToString(&uStack_5c, iRam00f4c1b8 + 0xf4beac) != 0) {
     uVar2 = stub_stub_XMLNode_attribToString(&uStack_5c, iRam00f4c1b8 + 0xf4beac);
-    uVar2 = stub_stub_func_0x00642508(uVar2, iRam00f4c1bc + 0xf4bece);
+    uVar2 = r53_strcasecmp(uVar2, iRam00f4c1bc + 0xf4bece);
     reinterpret_cast<LayoutFrame *>(pObj)->DrawShow(uVar2 == 0);
   }
   if (stub_stub_XMLNode_hasAttrib(&uStack_5c, iRam00f4c1c0 + 0xf4bee8) != 0) {
@@ -228,7 +237,7 @@ undefined4 XMLLayoutFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v
   int iStack_50 = stub_stub_XMLNode_iterateChild(&uStack_5c);
   while (iStack_50 != 0) {
     uVar2 = stub_stub_XMLNode_getName(&iStack_50);
-    if ((stub_stub_func_0x00642508(uVar2, iRam00f4c1dc + 0xf4bf92) == 0) &&
+    if ((r53_strcasecmp(uVar2, iRam00f4c1dc + 0xf4bf92) == 0) &&
        (stub_IsUsedForCurPlatform(&iStack_50) != 0)) {
       LayoutDim dim = this->SizeParser((*(Ogre::XMLNode *)(uintptr_t)(iStack_50)));
       reinterpret_cast<LayoutFrame *>(pObj)->SetLayOutSize(dim);
@@ -238,7 +247,7 @@ undefined4 XMLLayoutFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v
       }
     }
     uVar2 = stub_stub_XMLNode_getName(&iStack_50);
-    if (stub_stub_func_0x00642508(uVar2, iRam00f4c1e0 + 0xf4bfb0) == 0) {
+    if (r53_strcasecmp(uVar2, iRam00f4c1e0 + 0xf4bfb0) == 0) {
       std::string anchorName;
       if (*(uint32_t *)(reinterpret_cast<char *>(pObj) + 0x50) == 0) {
         anchorName.assign((char const *)(uintptr_t)(iRam00f4c1f0 + 0xf4c11a));
@@ -313,7 +322,7 @@ void XMLLayoutFrameParser::AnchorsParser(Ogre::XMLNode v1, _cg_tmpl_std_basic_st
   else {
     do {
       uVar1 = stub_stub_XMLNode_getName(&iStack_54);
-      iVar2 = stub_stub_func_0x00642508(uVar1,iVar7);
+      iVar2 = r53_strcasecmp(uVar1,iVar7);
       if (iVar2 == 0) {
         sStack_3c = 0;
         sStack_3a = 0;
@@ -323,7 +332,7 @@ void XMLLayoutFrameParser::AnchorsParser(Ogre::XMLNode v1, _cg_tmpl_std_basic_st
           iVar2 = 0;
           do {
             uVar3 = reinterpret_cast<LayoutFrame *>(iVar2)->FP2Name((*(FRAMEPOINT_T *)(void *)ui01_zero));
-            iVar4 = stub_stub_func_0x00642508(uVar1,uVar3);
+            iVar4 = r53_strcasecmp(uVar1,uVar3);
             if (iVar4 == 0) {
               sStack_3c = (short)iVar2;
               goto LAB_00f4bb96;
@@ -354,12 +363,12 @@ LAB_00f4bb96:
             stub_stub_func_0x01871148(iVar4,&iStack_4c);
           }
           uVar1 = stub_stub_XMLNode_attribToString(&iStack_54, iRam00f4be58 + 0xf4bbfa);
-          iVar4 = stub_stub_func_0x00642454(uVar1,iRam00f4be5c + 0xf4bc02);
+          iVar4 = r53_strcmp(uVar1,iRam00f4be5c + 0xf4bc02);
           if (iVar4 != 0) {
             if (*(int *)(iStack_58 + 0x50) != 0) {
               uVar1 = stub_stub_XMLNode_attribToString(&iStack_54, iRam00f4be60 + 0xf4bc18);
               uVar3 = reinterpret_cast<UIObject *>(*(uint32_t *)(iStack_58 + 0x50))->GetName();
-              iVar4 = stub_stub_func_0x00642454(uVar1,uVar3);
+              iVar4 = r53_strcmp(uVar1,uVar3);
               if (iVar4 == 0) goto LAB_00f4bc60;
             }
             if ((**(int **)(iVar6 + iRam00f4be64) != 0) &&
@@ -395,7 +404,7 @@ LAB_00f4bc60:
           iVar2 = 0;
           do {
             uVar3 = reinterpret_cast<LayoutFrame *>(iVar2)->FP2Name((*(FRAMEPOINT_T *)(void *)ui01_zero));
-            iVar4 = stub_stub_func_0x00642508(uVar1,uVar3);
+            iVar4 = r53_strcasecmp(uVar1,uVar3);
             if (iVar4 == 0) {
               sStack_3a = (short)iVar2;
               goto LAB_00f4bcaa;
@@ -410,7 +419,7 @@ LAB_00f4bcaa:
         iVar4 = iRam00f4be74 + 0xf4bcc0;
         for (; iStack_4c != 0; iStack_4c = stub_stub_XMLNode_iterateChild_2(&iStack_54, iStack_4c)) {
           uVar1 = stub_stub_XMLNode_getName(&iStack_4c);
-          iVar5 = stub_stub_func_0x00642508(uVar1,iVar2);
+          iVar5 = r53_strcasecmp(uVar1,iVar2);
           if ((iVar5 == 0) && (iVar5 = stub_IsUsedForCurPlatform(&iStack_4c), iVar5 != 0)) {
             iVar5 = (int)sStack_3c;
             iVar9 = (int)sStack_3a;
@@ -442,52 +451,52 @@ void XMLLayoutFrameParser::FrameStrataParser(char const* p1)
   uint32_t uVar2;
 
   if (__b_p1 != 0) {
-    iVar1 = stub_stub_func_0x00642508(__b_p1,iRam00f4ba34 + 0xf4b982,v2,v3,v3);
+    iVar1 = r53_strcasecmp(__b_p1,iRam00f4ba34 + 0xf4b982,v2,v3,v3);
     if (iVar1 == 0) {
       uVar2 = 0;
     }
     else {
-      iVar1 = stub_stub_func_0x00642508(__b_p1,iRam00f4ba38 + 0xf4b990);
+      iVar1 = r53_strcasecmp(__b_p1,iRam00f4ba38 + 0xf4b990);
       if (iVar1 == 0) {
         uVar2 = 1;
       }
       else {
-        iVar1 = stub_stub_func_0x00642508(__b_p1,iRam00f4ba3c + 0xf4b99e);
+        iVar1 = r53_strcasecmp(__b_p1,iRam00f4ba3c + 0xf4b99e);
         if (iVar1 == 0) {
           uVar2 = 2;
         }
         else {
-          iVar1 = stub_stub_func_0x00642508(__b_p1,iRam00f4ba40 + 0xf4b9ac);
+          iVar1 = r53_strcasecmp(__b_p1,iRam00f4ba40 + 0xf4b9ac);
           if (iVar1 == 0) {
             uVar2 = 3;
           }
           else {
-            iVar1 = stub_stub_func_0x00642508(__b_p1,iRam00f4ba44 + 0xf4b9ba);
+            iVar1 = r53_strcasecmp(__b_p1,iRam00f4ba44 + 0xf4b9ba);
             if (iVar1 == 0) {
               uVar2 = 4;
             }
             else {
-              iVar1 = stub_stub_func_0x00642508(__b_p1,iRam00f4ba48 + 0xf4b9c8);
+              iVar1 = r53_strcasecmp(__b_p1,iRam00f4ba48 + 0xf4b9c8);
               if (iVar1 == 0) {
                 uVar2 = 5;
               }
               else {
-                iVar1 = stub_stub_func_0x00642508(__b_p1,iRam00f4ba4c + 0xf4b9d6);
+                iVar1 = r53_strcasecmp(__b_p1,iRam00f4ba4c + 0xf4b9d6);
                 if (iVar1 == 0) {
                   uVar2 = 6;
                 }
                 else {
-                  iVar1 = stub_stub_func_0x00642508(__b_p1,iRam00f4ba50 + 0xf4b9e4);
+                  iVar1 = r53_strcasecmp(__b_p1,iRam00f4ba50 + 0xf4b9e4);
                   if (iVar1 == 0) {
                     uVar2 = 7;
                   }
                   else {
-                    iVar1 = stub_stub_func_0x00642508(__b_p1,iRam00f4ba54 + 0xf4b9f2);
+                    iVar1 = r53_strcasecmp(__b_p1,iRam00f4ba54 + 0xf4b9f2);
                     if (iVar1 == 0) {
                       uVar2 = 8;
                     }
                     else {
-                      iVar1 = stub_stub_func_0x00642508(__b_p1,iRam00f4ba58 + 0xf4ba00);
+                      iVar1 = r53_strcasecmp(__b_p1,iRam00f4ba58 + 0xf4ba00);
                       uVar2 = 9;
                       if (iVar1 != 0) {
                         return;
@@ -522,7 +531,7 @@ LayoutDim XMLLayoutFrameParser::SizeParser(Ogre::XMLNode v1)
   iStack_24 = stub_stub_XMLNode_iterateChild(&uStack_2c);
   while (iStack_24 != 0) {
     uVar2 = stub_stub_XMLNode_getName(&iStack_24);
-    if (stub_stub_func_0x00642508(uVar2, iRam00f4b93c + 0xf4b824) == 0) {
+    if (r53_strcasecmp(uVar2, iRam00f4b93c + 0xf4b824) == 0) {
       uVar2 = stub_stub_XMLNode_attribToInt(&iStack_24, iRam00f4b940 + 0xf4b82e);
       uVar4 = stub_stub_XMLNode_attribToInt(&iStack_24, iRam00f4b944 + 0xf4b838);
       ret.SetAbsDim((int)(uVar2), (int)(uVar4));
@@ -531,13 +540,13 @@ LayoutDim XMLLayoutFrameParser::SizeParser(Ogre::XMLNode v1)
     }
     else {
       uVar2 = stub_stub_XMLNode_getName(&iStack_24);
-      if (stub_stub_func_0x00642508(uVar2, iRam00f4b938 + 0xf4b820) == 0) {
+      if (r53_strcasecmp(uVar2, iRam00f4b938 + 0xf4b820) == 0) {
         ret.SetRelDim(ui01_asf((uint32_t)(stub_stub_XMLNode_attribToFloat(&iStack_24, iRam00f4b94c + 0xf4b88a))),
                       ui01_asf((uint32_t)(stub_stub_XMLNode_attribToFloat(&iStack_24, iRam00f4b950 + 0xf4b894))));
       }
       else {
         uVar2 = stub_stub_XMLNode_getName(&iStack_24);
-        if (stub_stub_func_0x00642508(uVar2, iRam00f4b954 + 0xf4b8b0) != 0) {
+        if (r53_strcasecmp(uVar2, iRam00f4b954 + 0xf4b8b0) != 0) {
           return ret;
         }
         if (stub_stub_XMLNode_hasAttrib(&iStack_24, iRam00f4b958 + 0xf4b8be) == 0) {

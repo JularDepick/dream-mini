@@ -6,6 +6,14 @@
 #include "gen/game/TreeInfo.h"
 #include "gen/th_abi.h"
 #include <cstring>
+#include <strings.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <new>
+// 原库 0x01884ef8 为 __aeabi_fsub; 解析自 temp/r38veneer/VENEER_ALL.tsv.
+template <typename A, typename B> static inline uint32_t r53_fsub(A a, B b) { uint32_t ua = (uint32_t)a, ub = (uint32_t)b; float x, y; __builtin_memcpy(&x, &ua, 4); __builtin_memcpy(&y, &ub, 4); float r = x - y; uint32_t o; __builtin_memcpy(&o, &r, 4); return o; }
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -87,7 +95,6 @@ static inline intptr_t stub_stub_func_0x01871f40(...) { return 0; }
 
 static int32_t iRam00f497ec = 0;
 static int32_t iRam00f49eb4 = 0;
-static inline intptr_t stub_stub_func_0x01884ef8(...) { return 0; }
 static inline int32_t ui01_aeabi_f2iz(uint32_t fb) {
   float f = ui01_asf(fb);
   if (f != f) return 0;
@@ -634,10 +641,10 @@ undefined4 TreeFrame::IsNeedShow(_cg_tmpl_std_basic_string_char_std_char_traits_
     iVar4 = ui01_fb(ui01_asf(uVar2) + ui01_asf(uVar6));
     uVar2 = ui01_aeabi_i2f((*(int32_t *)(**(int **)(iRam00f49eb4 + 0xf49e68) + 8)));
     uVar2 = ui01_fb(ui01_asf(iVar3) + ui01_asf(uVar2));
-    uVar2 = (uint32_t)stub_stub_func_0x01884ef8(uVar2, iVar3);
+    uVar2 = (uint32_t)r53_fsub(uVar2, iVar3);
     uVar5 = ui01_aeabi_i2f((*(int32_t *)((char *)this + 0x38)));
     uVar5 = ui01_fb(ui01_asf(uVar6) + ui01_asf(uVar5));
-    uVar5 = (uint32_t)stub_stub_func_0x01884ef8(uVar5, iVar4);
+    uVar5 = (uint32_t)r53_fsub(uVar5, iVar4);
     uVar2 = (uint32_t)reinterpret_cast<TreeInfo *>((uintptr_t)iVar1)->CheckDrawRange(
         (float)ui01_asf(iVar3), (float)ui01_asf(iVar4), (float)ui01_asf(uVar2), (float)ui01_asf(uVar5));
   }

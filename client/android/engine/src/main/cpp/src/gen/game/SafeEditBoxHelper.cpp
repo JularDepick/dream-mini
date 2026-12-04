@@ -4,6 +4,14 @@
 #include "gen/types.h"
 #include "gen/game/SafeEditBox.h"
 #include <cstring>
+#include <strings.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <new>
+// 原库 0x00a37a0c 为 operator new(unsigned int) 的 veneer; 解析自 temp/r38veneer/VENEER_ALL.tsv.
+template <typename A> static inline uintptr_t r53_opnew(A n) { return (uintptr_t)::operator new((size_t)n); }
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -51,7 +59,6 @@ static inline uint64_t ui01_llsl(uint64_t a, uint32_t b) { return a << (b & 63);
 static inline int32_t ui01_ulcmp(uint32_t a, uint32_t b) { return a < b ? -1 : (a > b ? 1 : 0); }
 
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
-static inline intptr_t stub_stub_func_0x00a37a0c(...) { return 0; }
 
 // ---- SafeEditBoxHelper @ -
 SafeEditBoxHelper::SafeEditBoxHelper()
@@ -63,7 +70,7 @@ undefined4 SafeEditBoxHelper::creatObjFunc()
 {
   uint32_t uVar1;
 
-  uVar1 = stub_stub_func_0x00a37a0c(0x1e0);
+  uVar1 = r53_opnew(0x1e0);
   ((void)0);
   return (undefined4)(uVar1);
 }

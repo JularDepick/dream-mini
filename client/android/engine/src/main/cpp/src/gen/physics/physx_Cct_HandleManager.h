@@ -21,8 +21,14 @@ public:
   void Remove(unsigned int);  // 0x013ff3f0
   void SetupLists(void**, unsigned short*, unsigned short*, unsigned short*);  // 0x013fef90
   undefined4 UpdateObject(unsigned int, void*);  // 0x013ff6f8
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x100];
+  // ---- 字段 (原库 32 位逻辑偏移; 本类无 vtable, 64 位下偏移不变) ----
+  unsigned int f0000_ptr;      // +0x00 对象表基址 (UpdateObject 唯一写点)
+  unsigned int f0004_u32;      // +0x04 本批未触及
+  unsigned int f0008_u32;      // +0x08 句柄表容量
+  unsigned int f000c_ptr;      // +0x0c 句柄 -> 槽号索引表 (每项 2 字节)
+  unsigned char _pad_0010[0x04];  // +0x10..+0x13 本批未触及
+  unsigned int f0014_ptr;      // +0x14 句柄 -> 版本号表 (每项 2 字节)
+  unsigned char _pad_0018[0xe8];  // +0x18..+0xff 本批未触及
 };
 }
 

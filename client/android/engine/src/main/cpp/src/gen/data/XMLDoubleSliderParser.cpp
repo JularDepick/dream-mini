@@ -10,6 +10,17 @@
 #include "gen/data/XMLFrameParser.h"
 #include "gen/data/XMLTextureParser.h"
 #include "gen/data/XMLUIObjectParser.h"
+#include <cstring>
+#include <strings.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <new>
+// 原库 0x00642508 为 PLT strcasecmp; 解析自 temp/r34plt/PLT.tsv.
+template <typename A, typename B, typename... R> static inline int r53_strcasecmp(A a, B b, R...) { return ::strcasecmp((char const *)(uintptr_t)a, (char const *)(uintptr_t)b); }
+// 原库 0x00642430 为 PLT strlen; 解析自 temp/r34plt/PLT.tsv.
+template <typename A> static inline size_t r53_strlen(A s) { return ::strlen((char const *)(uintptr_t)s); }
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -82,8 +93,6 @@ static inline intptr_t stub_stub_XMLNode_attribToString(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_getName(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_iterateChild(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_iterateChild_2(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642430(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642508(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }
 static inline intptr_t stub_stub_operator_FixedString_assign(...) { return 0; }
@@ -174,11 +183,11 @@ undefined4 XMLDoubleSliderParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode 
     iVar6 = stub_stub_XMLNode_attribToString(&iStack_30, iVar5);
     if (iVar6 != 0) {
       uVar2 = stub_stub_XMLNode_attribToString(&iStack_30, iRam00f7f274 + 0xf7f0ac);
-      uVar7 = stub_stub_func_0x00642430();
+      uVar7 = r53_strlen(uVar2);
       stub_stub_func_0x0187157c(aiStack_2c,uVar2,uVar7);
     }
     uVar2 = stub_stub_XMLNode_getName(&iStack_30);
-    iVar6 = stub_stub_func_0x00642508(uVar2,iRam00f7f278 + 0xf7f0ca);
+    iVar6 = r53_strcasecmp(uVar2,iRam00f7f278 + 0xf7f0ca);
     if (iVar6 == 0) {
       puVar3 = (uint32_t *)(uintptr_t)::operator new(0xc);
       ((void)0);
@@ -190,7 +199,7 @@ undefined4 XMLDoubleSliderParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode 
       ::operator delete((void *)puVar3);
     }
     uVar2 = stub_stub_XMLNode_getName(&iStack_30);
-    iVar6 = stub_stub_func_0x00642508(uVar2,iRam00f7f27c + 0xf7f11e);
+    iVar6 = r53_strcasecmp(uVar2,iRam00f7f27c + 0xf7f11e);
     if (iVar6 == 0) {
       puVar3 = (uint32_t *)(uintptr_t)::operator new(0xc);
       ((void)0);

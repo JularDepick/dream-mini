@@ -2,6 +2,17 @@
 // class: DialogueDef
 #include "gen/game/DialogueDef.h"
 #include "gen/types.h"
+#include <cstring>
+#include <strings.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <new>
+// 原库 0x00a379c4 为 operator delete(void*) 的 veneer; 解析自 temp/r38veneer/VENEER_ALL.tsv.
+template <typename A> static inline void r53_opdelete(A p) { ::operator delete((void *)(uintptr_t)p); }
+// 原库 0x00a37a0c 为 operator new(unsigned int) 的 veneer; 解析自 temp/r38veneer/VENEER_ALL.tsv.
+template <typename A> static inline uintptr_t r53_opnew(A n) { return (uintptr_t)::operator new((size_t)n); }
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -60,8 +71,6 @@ static inline intptr_t stub_stub_func_0x00a3795c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00a3796c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00a37984(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00a37990(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00a379c4(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00a37a0c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00a37bd8(...) { return 0; }
 
 // ---- DialogueDef @ 007e6428
@@ -103,7 +112,7 @@ DialogueDef::DialogueDef()
         iVar3 = *(int *)(iVar1 + 0x7e644a + iRam007e6500);
       } while( true );
     }
-    iVar3 = stub_stub_func_0x00a37a0c(iVar4);
+    iVar3 = r53_opnew(iVar4);
   }
   (*(uint32_t *)((char *)this + 0x14)) = iVar3;
   (*(uint32_t *)((char *)this + 0x18)) = iVar3;
@@ -152,7 +161,7 @@ DialogueDef::DialogueDef(DialogueDef const& p1)
         iVar3 = *(int *)(iVar1 + 0x7e644a + iRam007e6500);
       } while( true );
     }
-    iVar3 = stub_stub_func_0x00a37a0c(iVar4);
+    iVar3 = r53_opnew(iVar4);
   }
   (*(uint32_t *)((char *)this + 0x14)) = iVar3;
   (*(uint32_t *)((char *)this + 0x18)) = iVar3;
@@ -204,7 +213,7 @@ LAB_007e0544:
     piVar5 = ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x14)));
   }
   if (piVar5 != 0) {
-    stub_stub_func_0x00a379c4(piVar5);
+    r53_opdelete(piVar5);
   }
   iVar2 = (*(int32_t *)((char *)this + 0x10)) + -0xc;
   if ((iVar2 != iVar4) &&

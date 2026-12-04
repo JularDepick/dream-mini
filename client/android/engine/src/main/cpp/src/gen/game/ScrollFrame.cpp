@@ -8,6 +8,18 @@
 #include "gen/game/LayoutFrame.h"
 #include "gen/game/UIObject.h"
 #include <cstring>
+// ---- 原库 tinyxml2 具名落点: 接到工程内受控子集 src/ogre/core/OgreTinyXml.h 的真实现 ----
+// 重载身份按符号表地址对表: XMLAttribute::SetAttribute=0x01636524=(int),
+// SetAttribute_2=0x01636518=(char const*), XMLElement::Attribute=0x01636824=(char const*,char const*),
+// FindOrCreateAttribute=0x01636cec, NewElement=0x01636e48, InsertEndChild=0x01636134, SetValue=0x01635f68.
+// SetAttribute_4(unsigned)/_5(float) 在子集里没有对应重载, 仍留原桩.
+template <typename P>
+static inline intptr_t r53xml_new_element(intptr_t d, P n)
+{ return (intptr_t)(uintptr_t)((tinyxml2::XMLDocument *)(uintptr_t)d)->NewElement((char const *)(uintptr_t)n); }
+template <typename P>
+static inline intptr_t r53xml_insert_end_child(intptr_t n, P c)
+{ return (intptr_t)(uintptr_t)((tinyxml2::XMLNode *)(uintptr_t)n)->InsertEndChild((tinyxml2::XMLNode *)(uintptr_t)c); }
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -76,10 +88,8 @@ static inline intptr_t stub_stub_Frame_CopyMembers(...) { return 0; }
 static inline intptr_t stub_stub_Frame_Frame_2(...) { return 0; }
 static inline intptr_t stub_stub_Frame_OnInputMessage(...) { return 0; }
 static inline intptr_t stub_stub_Frame_Save(...) { return 0; }
-static inline intptr_t stub_stub_LayoutFrame_PointInLayoutFrame(...) { return 0; }
-static inline intptr_t stub_stub_XMLDocument_NewElement(...) { return 0; }
-static inline intptr_t stub_stub_XMLNode_InsertEndChild(...) { return 0; }
-static inline intptr_t ceilf(...) { return 0; }
+// ---- ceilf: 实参与返回值都按 32 位浮点位型传递 ----
+static inline uint32_t r53_ceilf(uint32_t fb = 0) { return ui01_fb(::ceilf(ui01_asf(fb))); }
 static inline intptr_t stub_stub_func_0x00f38720(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f387cc(...) { return 0; }
 
@@ -268,8 +278,8 @@ int ScrollFrame::Save(tinyxml2::XMLElement* p1, bool b2)
     iVar1 = 0;
   }
   else if ((*(int32_t *)((char *)this + 0xec)) != (*(int32_t *)((char *)this + 0xf0))) {
-    uVar2 = stub_stub_XMLDocument_NewElement(*(uint32_t *)(iVar1 + 4), iRam00f38b94 + 0xf38b34);
-    stub_stub_XMLNode_InsertEndChild(iVar1, uVar2);
+    uVar2 = r53xml_new_element(*(uint32_t *)(iVar1 + 4), iRam00f38b94 + 0xf38b34);
+    r53xml_insert_end_child(iVar1, uVar2);
     iVar4 = (*(int32_t *)((char *)this + 0xec));
     if ((*(int32_t *)((char *)this + 0xf0)) - iVar4 >> 2 != 0) {
       uVar5 = 0;
@@ -464,7 +474,7 @@ void ScrollFrame::CalHorizonalScrollRange()
     iVar6 = (*(int32_t *)((char *)this + 0x164));
     uVar1 = ui01_fb((float)(int32_t)ui01_w32(iVar6));
     ui01_fb(ui01_asf(uVar8) / ui01_asf(uVar1));
-    ceilf();
+    r53_ceilf();
     iVar3 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(uVar8) / ui01_asf(uVar1)));
     iVar6 = iVar3 * iVar6;
   }
@@ -530,7 +540,7 @@ void ScrollFrame::CalVerticalScrollRange()
     iVar6 = (*(int32_t *)((char *)this + 0x164));
     uVar1 = ui01_fb((float)(int32_t)ui01_w32(iVar6));
     ui01_fb(ui01_asf(uVar8) / ui01_asf(uVar1));
-    ceilf();
+    r53_ceilf();
     iVar3 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(uVar8) / ui01_asf(uVar1)));
     iVar6 = iVar3 * iVar6;
   }

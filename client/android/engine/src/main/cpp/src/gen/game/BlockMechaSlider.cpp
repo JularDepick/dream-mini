@@ -7,6 +7,20 @@
 #include "gen/game/RenderBlockMaterial.h"
 #include "gen/game/SolidBlockMaterial.h"
 #include "gen/game/VehicleContainerMecha.h"
+#include <cstring>
+#include <strings.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <new>
+// 原库 0x00a37a0c 为 operator new(unsigned int) 的 veneer; 解析自 temp/r38veneer/VENEER_ALL.tsv.
+template <typename A> static inline uintptr_t r53_opnew(A n) { return (uintptr_t)::operator new((size_t)n); }
+// 原库 0x00642448 为 PLT sprintf; 解析自 temp/r34plt/PLT.tsv.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wformat-security"
+template <typename D, typename F, typename... A> static inline int r53_sprintf(D d, F f, A... a) { return ::sprintf((char *)(uintptr_t)d, (char const *)(uintptr_t)f, a...); }
+#pragma clang diagnostic pop
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -65,9 +79,7 @@ static int32_t iRam006cd864 = 0;
 static int32_t iRam006cd868 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_stub_SolidBlockMaterial_init(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642448(...) { return 0; }
 static inline intptr_t stub_stub_func_0x006cb6f8(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00a37a0c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00a37b90(...) { return 0; }
 
 // ---- BlockMechaSlider @ 006cc408
@@ -126,13 +138,13 @@ void BlockMechaSlider::init(int n1)
 
   stub_stub_SolidBlockMaterial_init();
   if (**(char **)(iRam006cd85c + 0x6cd7ca) == '\0') {
-    stub_stub_func_0x00642448(auStack_120,iRam006cd860 + 0x6cd7ec,
+    r53_sprintf(auStack_120,iRam006cd860 + 0x6cd7ec,
                     *(uint32_t *)((*(int32_t *)((char *)this + 0xc)) + 0xb4));
     puVar2 = *(uint32_t **)(iRam006cd864 + 0x6cd802);
     uVar1 = reinterpret_cast<BlockMaterialMgr *>(*puVar2)->createRenderMaterial((char const *)(uintptr_t)(auStack_120), (GameMod *)(uintptr_t)(*(uint32_t *)((*(int32_t *)((char *)this + 0xc)) + 0x1c4)), 1, (*(BlockDrawType *)(void *)ui01_zero), 0, 0)
     ;
     (*(uint32_t *)((char *)this + 0xa8)) = uVar1;
-    stub_stub_func_0x00642448(auStack_120,iRam006cd868 + 0x6cd824,
+    r53_sprintf(auStack_120,iRam006cd868 + 0x6cd824,
                     *(uint32_t *)((*(int32_t *)((char *)this + 0xc)) + 0xb4));
     uVar1 = reinterpret_cast<BlockMaterialMgr *>(*puVar2)->createRenderMaterial((char const *)(uintptr_t)(auStack_120), (GameMod *)(uintptr_t)(*(uint32_t *)((*(int32_t *)((char *)this + 0xc)) + 0x1c4)), 1, (*(BlockDrawType *)(void *)ui01_zero), 0, 0)
     ;
@@ -184,11 +196,11 @@ undefined4 BlockMechaSlider::createContainer(World* p1, WCoord const& p2)
   if ((__b_p1 == 0) ||
      (iVar1 = stub_stub_func_0x00a37b90(__b_p1,*(uint32_t *)(iRam006cb8ec + 0x6cb8b0),
                               *(uint32_t *)(iRam006cb8f0 + 0x6cb8b2),0,v3), iVar1 == 0)) {
-    uVar2 = stub_stub_func_0x00a37a0c(0x80);
+    uVar2 = r53_opnew(0x80);
     (::new ((void *)(uVar2)) ContainerMecha());
   }
   else {
-    uVar2 = stub_stub_func_0x00a37a0c(0xa0);
+    uVar2 = r53_opnew(0xa0);
     (::new ((void *)(uVar2)) VehicleContainerMecha());
   }
   return (undefined4)(uVar2);

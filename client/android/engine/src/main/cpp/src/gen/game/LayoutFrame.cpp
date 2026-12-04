@@ -24,6 +24,15 @@ static inline int r52_strcmp(A a, B b) { return ::strcmp((char const *)(uintptr_
 static inline int r52_strcmp(const void *a, const void *b) { return ::strcmp((char const *)a, (char const *)b); }
 static inline int r52_strcmp(uintptr_t a, uintptr_t b) { return ::strcmp((char const *)a, (char const *)b); }
 
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <new>
+// 原库 0x006424e4 为 PLT memmove; 解析自 temp/r34plt/PLT.tsv.
+template <typename A, typename B, typename C> static inline void * r53_memmove(A d, B s, C n) { return ::memmove((void *)(uintptr_t)d, (void const *)(uintptr_t)s, (size_t)n); }
+// 原库 0x00642430 为 PLT strlen; 解析自 temp/r34plt/PLT.tsv.
+template <typename A> static inline size_t r53_strlen(A s) { return ::strlen((char const *)(uintptr_t)s); }
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -203,8 +212,6 @@ static inline intptr_t stub_stub_XMLElement_Attribute(...) { return 0; }
 static inline intptr_t stub_stub_XMLElement_FindOrCreateAttribute(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_InsertEndChild(...) { return 0; }
 static inline intptr_t stub_stub___gnu_thumb1_case_uqi(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642430(...) { return 0; }
-static inline intptr_t stub_stub_func_0x006424e4(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f08558(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f220c8(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f221fc(...) { return 0; }
@@ -686,13 +693,12 @@ int LayoutFrame::Save(tinyxml2::XMLElement* p1, bool b2)
     stub_stub_func_0x00f25444();
   }
   uVar1 = this->GetParent();
-  uVar3 = stub_stub_func_0x00642430();
+  uVar3 = r53_strlen(uVar1);
   iVar2 = stub_stub_func_0x01870a7c(&iStack_204,uVar1,0,uVar3);
   if (iVar2 != 0) {
     stub_stub_func_0x00f25444();
   }
-  this->GetParent();
-  uVar15 = stub_stub_func_0x00642430();
+  uVar15 = r53_strlen((uintptr_t)this->GetParent());
   uVar9 = (uint)uVar15;
   if (*(uint *)(iStack_204 + -0xc) < uVar9) {
     stub_stub_func_0x00f26228(uVar9,(int)((uint64_t)uVar15 >> 0x20),uVar9);
@@ -1954,7 +1960,7 @@ void LayoutFrame::removeRelFrames(LayoutFrame* p1)
   iVar2 = (*(int32_t *)((char *)this + 0x98));
   if (iVar2 != iVar1) {
     if ((iVar2 != iVar1 + 4) && (iVar2 - (iVar1 + 4) >> 2 != 0)) {
-      stub_stub_func_0x006424e4();
+      r53_memmove(iVar1, iVar1 + 4, iVar2 - (iVar1 + 4));
       iVar2 = (*(int32_t *)((char *)this + 0x98));
     }
     (*(int32_t *)((char *)this + 0x98)) = iVar2 + -4;

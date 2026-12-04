@@ -13,6 +13,23 @@
 #include "gen/render/Ogre_CWebp.h"
 #include "gen/render/Ogre_RenderSystem.h"
 #include <cstring>
+#include <strings.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <new>
+// 原库 0x01885cb0 为 __atomic_add_fetch_4; 另经反汇编核对为 4 字节原子加.
+template <typename A, typename B> static inline uint32_t r53_atomic_add_fetch(A p, B v) { return __atomic_add_fetch((uint32_t *)(uintptr_t)p, (uint32_t)v, __ATOMIC_SEQ_CST); }
+// 原库 0x00642754 为 PLT remove; 解析自 temp/r34plt/PLT.tsv.
+template <typename A> static inline int r53_remove(A p) { return ::remove((char const *)(uintptr_t)p); }
+// 原库 0x00642448 为 PLT sprintf; 解析自 temp/r34plt/PLT.tsv.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wformat-security"
+template <typename D, typename F, typename... A> static inline int r53_sprintf(D d, F f, A... a) { return ::sprintf((char *)(uintptr_t)d, (char const *)(uintptr_t)f, a...); }
+#pragma clang diagnostic pop
+// 原库 0x00642430 为 PLT strlen; 解析自 temp/r34plt/PLT.tsv.
+template <typename A> static inline size_t r53_strlen(A s) { return ::strlen((char const *)(uintptr_t)s); }
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -70,7 +87,6 @@ static inline int32_t ui01_aeabi_f2iz(uint32_t fb) {
 // 原镜像里的全局槽: 转写侧各自持有零初值副本, 不引入跨翻译单元符号
 static int32_t iRam00a784c8 = 0;
 static int32_t iRam00a7878c = 0;
-static inline intptr_t stub_stub_func_0x01885cb0(...) { return 0; }
 static int32_t iRam00a785a4 = 0;
 static int32_t iRam00a785a8 = 0;
 static int32_t iRam00a785ac = 0;
@@ -198,10 +214,7 @@ static inline intptr_t stub_stub_TextureData_convertToBit16Depend(...) { return 
 static inline intptr_t stub_stub_TextureData_loadFromImageFile(...) { return 0; }
 static inline intptr_t stub_stub_TextureRenderGen_genOne(...) { return 0; }
 static inline intptr_t stub_stub_Value_reset(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642430(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642448(...) { return 0; }
 static inline intptr_t stub_stub_func_0x006424e4(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642754(...) { return 0; }
 static inline intptr_t stub_stub_func_0x006a8e18(...) { return 0; }
 static inline intptr_t stub_stub_func_0x006a9008(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00731638(...) { return 0; }
@@ -664,8 +677,8 @@ void UIActorBodyMgr::RemoveAvatarIcon(int n1, int n2)
 {
   uint8_t auStack_108 [256];
 
-  stub_stub_func_0x00642448(auStack_108,iRam00a78bb4 + 0xa78ba6,n2,n1);
-  stub_stub_func_0x00642754(auStack_108);
+  r53_sprintf(auStack_108,iRam00a78bb4 + 0xa78ba6,n2,n1);
+  r53_remove(auStack_108);
   return;
 }
 
@@ -683,7 +696,7 @@ void UIActorBodyMgr::SaveAvatarIcon(int n1, int n2, int n3)
   if (iVar1 != 0) {
     piVar2 = (int *)this->genBodyHeadTexture((ActorBody *)(uintptr_t)(*puVar4), iVar1, 0xa0, 200);
     if (piVar2 != 0) {
-      stub_stub_func_0x00642448(auStack_118,iRam00a7b720 + 0xa7b6e8,n3,n2);
+      r53_sprintf(auStack_118,iRam00a7b720 + 0xa7b6e8,n3,n2);
       uVar3 = ((ui01_Fn)(*(void **)(*piVar2 + 0x4c)))(piVar2,0,0,1);
       stub_stub_SurfaceData_saveToPngFile(uVar3, auStack_118);
       ((ui01_Fn)(*(void **)(*piVar2 + 0x50)))(piVar2,0,0);
@@ -1832,7 +1845,7 @@ LAB_00a7ac6a:
       uVar2 = (uintptr_t)::operator new(sizeof(ActorBody));
       (::new ((void *)(uVar2)) ActorBody());
       uStack_11c = uVar2;
-      stub_stub_func_0x00642448(auStack_118,iRam00a7ad0c + 0xa7ac84,auStack_124[0]);
+      r53_sprintf(auStack_118,iRam00a7ad0c + 0xa7ac84,auStack_124[0]);
       reinterpret_cast<ActorBody *>(uStack_11c)->initMonster((char const *)(uintptr_t)(auStack_118), 0x3f800000, 0, 0, 0, 0);
       puVar3 = (uint32_t *)stub_stub_func_0x00a7a8bc(reinterpret_cast<uintptr_t>(this) + 0x8c,auStack_124);
       *puVar3 = uStack_11c;
@@ -2054,7 +2067,7 @@ LAB_00a7a9f0:
       uVar2 = (uintptr_t)::operator new(sizeof(ActorBody));
       (::new ((void *)(uVar2)) ActorBody());
       uStack_11c = uVar2;
-      stub_stub_func_0x00642448(auStack_118,iRam00a7aa9c + 0xa7aa14,auStack_124[0] + iRam00a7aa98);
+      r53_sprintf(auStack_118,iRam00a7aa9c + 0xa7aa14,auStack_124[0] + iRam00a7aa98);
       reinterpret_cast<ActorBody *>(uStack_11c)->initMonster((char const *)(uintptr_t)(auStack_118), 0x3f800000, 0, 0, 0, 0);
       reinterpret_cast<ActorBody *>(uStack_11c)->setIsInUI(1);
       puVar3 = (uint32_t *)stub_stub_func_0x00a7a8bc(reinterpret_cast<uintptr_t>(this) + 0xc,auStack_124);
@@ -2105,7 +2118,7 @@ undefined4 UIActorBodyMgr::getRoleBodyWithoutCache(int n1)
   uVar1 = (uintptr_t)::operator new(sizeof(ActorBody));
   (::new ((void *)(uVar1)) ActorBody());
   uStack_114 = uVar1;
-  stub_stub_func_0x00642448(auStack_110,iRam00a79f30 + 0xa79ec6,
+  r53_sprintf(auStack_110,iRam00a79f30 + 0xa79ec6,
                   (n1 & -(uint)(n1 < 10)) + iRam00a79f2c);
   reinterpret_cast<ActorBody *>(uStack_114)->initMonster((char const *)(uintptr_t)(auStack_110), 0x3f800000, 0, 0, 0, 0);
   reinterpret_cast<ActorBody *>(uStack_114)->setIsInUI(1);
@@ -2214,7 +2227,7 @@ int UIActorBodyMgr::getSkinBodyIcon(int n1)
   else {
     iVar2 = *(int *)(iVar1 + 0x18);
     if (iVar2 == 0) {
-      stub_stub_func_0x00642448(auStack_118,iRam00a7b298 + 0xa7b264,uStack_124);
+      r53_sprintf(auStack_118,iRam00a7b298 + 0xa7b264,uStack_124);
       uStack_120 = 0xa0;
       uStack_11c = 200;
       iVar2 = ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00a7b29c + 0xa7b27a) + 0x50)))
@@ -4138,7 +4151,7 @@ undefined4 UIActorBodyMgr::resetAvatarTexture(int n1, char const* p2)
     if (iVar2 != 0) {
       Ogre::CWebp::cropArPng2Wepb((char const *)(uintptr_t)(iRam00a7a340 + 0xa7a2c6), (char const *)(uintptr_t)__b_p2, 100);
     }
-    uVar3 = stub_stub_func_0x00642430(__b_p2);
+    uVar3 = r53_strlen(__b_p2);
     stub_stub_func_0x0187157c(*(int *)(iVar1 + 0x14) + 0x19c,__b_p2,uVar3);
     uVar3 = reinterpret_cast<ActorBody *>(*(uint32_t *)(iVar1 + 0x14))->resetAcotorTexture(0);
     if ((iStack_20 + -0xc != iVar4) &&
@@ -4162,7 +4175,7 @@ void UIActorBodyMgr::setCurARCarmeraTexture(Ogre::Texture* p1)
       ((ui01_Fn)(uintptr_t)uVar3)((void *)p1);
     }
     else {
-      stub_stub_func_0x01885cb0((char *)p1 + 4, 1);
+      r53_atomic_add_fetch((char *)p1 + 4, 1);
     }
   }
   uVar1 = (*(uint32_t *)((char *)this + 0x4));
@@ -4208,7 +4221,7 @@ undefined8 UIActorBodyMgr::unAvatarResZip(char const* p1)
     uStack_100 = *(uint32_t *)(iRam00a78b28 + 0xa78b08);
     uStack_fc = *(uint16_t *)(iRam00a78b28 + 0xa78b0c);
     uStack_fa = *(uint8_t *)(iRam00a78b28 + 0xa78b0e);
-    stub_stub_func_0x00642448(auStack_210,iRam00a78b2c + 0xa78b0c,__b_p1);
+    r53_sprintf(auStack_210,iRam00a78b2c + 0xa78b0c,__b_p1);
     iVar1 = stub_stub_CompressTool_uncompressZipInPkg(auStack_210, &uStack_110, 0);
     uVar2 = (uint)(iVar1 == 0);
   }

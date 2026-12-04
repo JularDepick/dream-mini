@@ -12,6 +12,20 @@ static inline void * r52_memset(uintptr_t d, int c, size_t n) { return ::memset(
 static inline size_t r52_strlen(const void *s) { return ::strlen((char const *)s); }
 static inline size_t r52_strlen(uintptr_t s) { return ::strlen((char const *)s); }
 
+#include <strings.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <new>
+// 原库 0x00a37bb4 为 __aeabi_f2iz 的 veneer; 解析自 temp/r38veneer/VENEER_ALL.tsv.
+template <typename A> static inline int32_t r53_f2iz(A b) { uint32_t u = (uint32_t)b; float f; __builtin_memcpy(&f, &u, 4); if (f != f) return 0; if (!(f >= -2147483648.0f)) return (int32_t)0x80000000; if (!(f < 2147483648.0f)) return (int32_t)0x7fffffff; return (int32_t)f; }
+// 原库 0x00a37b20 为 __aeabi_idiv 的 veneer; 解析自 temp/r38veneer/VENEER_ALL.tsv.
+template <typename A, typename B> static inline int32_t r53_idiv(A a, B b) { int32_t x = (int32_t)a, y = (int32_t)b; return y ? (int32_t)(x / y) : 0; }
+// 原库 0x00a37d90 为 __aeabi_idivmod 的 veneer; 解析自 temp/r38veneer/VENEER_ALL.tsv.
+template <typename A, typename B> static inline uint64_t r53_idivmod(A a, B b) { int32_t x = (int32_t)a, y = (int32_t)b; int32_t q = y ? (int32_t)(x / y) : 0, r = y ? (int32_t)(x % y) : 0; return ((uint64_t)(uint32_t)r << 32) | (uint32_t)q; }
+// 原库 0x006424e4 为 PLT memmove; 解析自 temp/r34plt/PLT.tsv.
+template <typename A, typename B, typename C> static inline void * r53_memmove(A d, B s, C n) { return ::memmove((void *)(uintptr_t)d, (void const *)(uintptr_t)s, (size_t)n); }
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -75,12 +89,8 @@ static uint32_t uRam006f7f80 = 0;
 static uint32_t uRam006f805c = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_setItem_2(...) { return 0; }
-static inline intptr_t stub_stub_func_0x006424e4(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00a37a18(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00a37b14(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00a37b20(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00a37bb4(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00a37d90(...) { return 0; }
 
 // ---- BackPackGrid @ 006f8ac4
 BackPackGrid::BackPackGrid()
@@ -187,16 +197,16 @@ undefined4 BackPackGrid::addEnchant(int n1, bool b2)
   if (*(int *)(iVar1 + 0x44) == 8) {
     uStack_2c = this->getDurationEnchant();
   }
-  iVar2 = stub_stub_func_0x00a37b20(n1,100);
+  iVar2 = r53_idiv(n1,100);
   iVar6 = (*(int32_t *)((char *)this + 0xc));
   if (0 < iVar6) {
     uVar5 = (*(uint32_t *)((char *)this + 0x10));
-    iVar3 = stub_stub_func_0x00a37b20(uVar5,100);
+    iVar3 = r53_idiv(uVar5,100);
     if (iVar3 == iVar2) {
       iVar2 = 0;
 LAB_006f8352:
-      stub_stub_func_0x00a37d90(n1,100);
-      stub_stub_func_0x00a37d90(uVar5,100);
+      r53_idivmod(n1,100);
+      r53_idivmod(uVar5,100);
       if (extraout_r1 <= extraout_r1_00) {
         return 0;
       }
@@ -208,28 +218,28 @@ LAB_006f8352:
     }
     if (iVar6 != 1) {
       uVar5 = (*(uint32_t *)((char *)this + 0x14));
-      iVar3 = stub_stub_func_0x00a37b20(uVar5,100);
+      iVar3 = r53_idiv(uVar5,100);
       if (iVar3 == iVar2) {
         iVar2 = 1;
         goto LAB_006f8352;
       }
       if (iVar6 != 2) {
         uVar5 = (*(uint32_t *)((char *)this + 0x18));
-        iVar3 = stub_stub_func_0x00a37b20(uVar5,100);
+        iVar3 = r53_idiv(uVar5,100);
         if (iVar3 == iVar2) {
           iVar2 = 2;
           goto LAB_006f8352;
         }
         if (iVar6 != 3) {
           uVar5 = (*(uint32_t *)((char *)this + 0x1c));
-          iVar3 = stub_stub_func_0x00a37b20(uVar5,100);
+          iVar3 = r53_idiv(uVar5,100);
           if (iVar3 == iVar2) {
             iVar2 = 3;
             goto LAB_006f8352;
           }
           if (iVar6 != 4) {
             uVar5 = (*(uint32_t *)((char *)this + 0x20));
-            iVar3 = stub_stub_func_0x00a37b20(uVar5,100);
+            iVar3 = r53_idiv(uVar5,100);
             if (iVar3 == iVar2) {
               iVar2 = 4;
               goto LAB_006f8352;
@@ -308,7 +318,7 @@ undefined4 BackPackGrid::getDurationEnchant()
       if (0 < *piVar3) {
         iVar2 = reinterpret_cast<DefManager *>(**(uint32_t **)(iRam006f8114 + 0x6f80ec))->getEnchantDef(0);
         if ((iVar2 != 0) && (*(int *)(iVar2 + 0x44) == 8)) {
-          uVar1 = stub_stub_func_0x00a37bb4(*(uint32_t *)(iVar2 + 0x4c));
+          uVar1 = r53_f2iz(*(uint32_t *)(iVar2 + 0x4c));
           return (undefined4)(uVar1);
         }
         iVar2 = (*(int32_t *)((char *)this + 0xc));
@@ -402,7 +412,7 @@ int BackPackGrid::getMaxDuration()
   else {
     iVar4 = *(int *)(iVar1 + 100);
     iVar1 = this->getDurationEnchant();
-    uVar2 = stub_stub_func_0x00a37b20(iVar4 * (iVar1 + 100),100);
+    uVar2 = r53_idiv(iVar4 * (iVar1 + 100),100);
   }
   return (int)uVar2;
 }
@@ -679,7 +689,7 @@ void BackPackGrid::onEnchantChange(int n1)
   }
   iVar3 = (int)this->getDurationEnchant();
   iVar4 = *(int *)((uintptr_t)puCur + 0x6c);
-  iVar3 = stub_stub_func_0x00a37b20(iVar4 * (iVar3 - n1), 100);
+  iVar3 = r53_idiv(iVar4 * (iVar3 - n1), 100);
   (*(int32_t *)((char *)this + 0x8)) = iVar3 + (*(int32_t *)((char *)this + 0x8));
   iVar3 = this->getMaxDuration();
   iVar4 = (*(int32_t *)((char *)this + 0x8));
@@ -705,8 +715,8 @@ undefined4 BackPackGrid::removeEnchant(int n1)
     uVar1 = this->getDurationEnchant();
     iVar4 = (*(int32_t *)((char *)this + 0xc));
     if (0 < iVar4) {
-      iVar2 = stub_stub_func_0x00a37b20(n1,100);
-      iVar3 = stub_stub_func_0x00a37b20((*(uint32_t *)((char *)this + 0x10)),100);
+      iVar2 = r53_idiv(n1,100);
+      iVar3 = r53_idiv((*(uint32_t *)((char *)this + 0x10)),100);
       if (iVar3 == iVar2) {
         iVar2 = 0;
       }
@@ -714,7 +724,7 @@ undefined4 BackPackGrid::removeEnchant(int n1)
         if (iVar4 == 1) {
           return 0;
         }
-        iVar3 = stub_stub_func_0x00a37b20((*(uint32_t *)((char *)this + 0x14)),100);
+        iVar3 = r53_idiv((*(uint32_t *)((char *)this + 0x14)),100);
         if (iVar3 == iVar2) {
           iVar2 = 1;
         }
@@ -722,7 +732,7 @@ undefined4 BackPackGrid::removeEnchant(int n1)
           if (iVar4 == 2) {
             return 0;
           }
-          iVar3 = stub_stub_func_0x00a37b20((*(uint32_t *)((char *)this + 0x18)),100);
+          iVar3 = r53_idiv((*(uint32_t *)((char *)this + 0x18)),100);
           if (iVar3 == iVar2) {
             iVar2 = 2;
           }
@@ -730,7 +740,7 @@ undefined4 BackPackGrid::removeEnchant(int n1)
             if (iVar4 == 3) {
               return 0;
             }
-            iVar3 = stub_stub_func_0x00a37b20((*(uint32_t *)((char *)this + 0x1c)),100);
+            iVar3 = r53_idiv((*(uint32_t *)((char *)this + 0x1c)),100);
             if (iVar3 == iVar2) {
               iVar2 = 3;
             }
@@ -738,7 +748,7 @@ undefined4 BackPackGrid::removeEnchant(int n1)
               if (iVar4 == 4) {
                 return 0;
               }
-              iVar3 = stub_stub_func_0x00a37b20((*(uint32_t *)((char *)this + 0x20)),100);
+              iVar3 = r53_idiv((*(uint32_t *)((char *)this + 0x20)),100);
               if (iVar3 != iVar2) {
                 return 0;
               }
@@ -750,7 +760,7 @@ undefined4 BackPackGrid::removeEnchant(int n1)
       iVar4 = iVar4 + -1;
       (*(int32_t *)((char *)this + 0xc)) = iVar4;
       if (iVar2 < iVar4) {
-        stub_stub_func_0x006424e4(((uintptr_t)this) + (iVar2 + 4) * 4,((uintptr_t)this) + (iVar2 + 5) * 4,(iVar4 - iVar2) * 4);
+        r53_memmove(((uintptr_t)this) + (iVar2 + 4) * 4,((uintptr_t)this) + (iVar2 + 5) * 4,(iVar4 - iVar2) * 4);
         iVar4 = (*(int32_t *)((char *)this + 0xc));
       }
       *(uint32_t *)((iVar4 + 4) * 4 + ((uintptr_t)this)) = 0;

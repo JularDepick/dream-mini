@@ -64,9 +64,34 @@ void physx::Sq::IncrementalAABBTree::fixupTreeIndices(physx::Sq::IncrementalAABB
   indices[i + 1] = newIndex;
 }
 
-int physx::Sq::IncrementalAABBTree::getTreeLeafDepth(physx::Sq::IncrementalAABBTreeNode*)
+// ---- getTreeLeafDepth @ 0x01378344
+// 原库: ldr r3,[r1,#0x20]; mov r0,#1; cmp r3,#0; beq -> 返回 1;
+//       循环 ldr r3,[r3,#0x20]; add r0,#1; cmp r3,#0; bne. 即沿 +0x20 的父链上溯计数.
+// 节点类在 types.h 里只有前置声明, 本批按访问点展开镜像 (只触及 +0x20 一个 4 字节槽).
+namespace {
+
+struct IncrementalAABBNodeView32
 {
-  return (int)0;
+  unsigned char _pad_0000[0x20];
+  unsigned int mParent;  // +0x20 父节点 4 字节指针槽
+};
+
+static_assert(offsetof(IncrementalAABBNodeView32, mParent) == 0x20, "IncrementalAABBNodeView32 +0x20");
+
+}  // namespace
+
+int physx::Sq::IncrementalAABBTree::getTreeLeafDepth(physx::Sq::IncrementalAABBTreeNode* node)
+{
+  const IncrementalAABBNodeView32* cur = reinterpret_cast<const IncrementalAABBNodeView32*>(node);
+  int depth = 1;
+  unsigned int parent = cur->mParent;
+  while (parent != 0)
+  {
+    cur = static_cast<const IncrementalAABBNodeView32*>(physx_rt::ptrSlotGet(parent));
+    ++depth;
+    parent = cur->mParent;
+  }
+  return depth;
 }
 
 void physx::Sq::IncrementalAABBTree::hierarchyCheck(physx::PxBounds3 const*)

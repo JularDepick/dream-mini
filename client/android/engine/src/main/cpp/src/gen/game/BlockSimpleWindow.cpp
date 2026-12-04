@@ -9,6 +9,15 @@
 #include "gen/game/ModelBlockMaterial.h"
 #include "gen/game/RenderBlockMaterial.h"
 #include "gen/game/SectionSubMesh.h"
+#include <cstring>
+#include <strings.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <new>
+// 原库 0x00a37a0c 为 operator new(unsigned int) 的 veneer; 解析自 temp/r38veneer/VENEER_ALL.tsv.
+template <typename A> static inline uintptr_t r53_opnew(A n) { return (uintptr_t)::operator new((size_t)n); }
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -63,7 +72,6 @@ static int32_t iRam006e74d8 = 0;
 // 无法解析到具体类的跨类调用: 文件内空实现, 避免链接期未定义符号
 static inline intptr_t stub_stub_BlockGeomTemplate_getFaceVerts_2(...) { return 0; }
 static inline intptr_t stub_stub_ModelBlockMaterial_init(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00a37a0c(...) { return 0; }
 static inline intptr_t stub_stub_BlockGeomTemplate_getFaceVerts(...) { return 0; }
 static inline intptr_t stub_stub_SectionMesh_SectionMesh(...) { return 0; }
 
@@ -252,7 +260,7 @@ undefined4 BlockSimpleWindow::createBlockProtoMesh(int n1)
 {
   int *piVar1;
 
-  piVar1 = (int *)stub_stub_func_0x00a37a0c(0x14c);
+  piVar1 = (int *)r53_opnew(0x14c);
   stub_stub_SectionMesh_SectionMesh((uintptr_t)piVar1,1);
   ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)piVar1, 0) + 0x78)))(piVar1,(*(uint32_t *)((char *)this + 0xa4)),1);
   stub_stub_BlockGeomTemplate_getFaceVerts((*(uint32_t *)((char *)this + 0x14)),0,0,0x3f800000,0,2,0,0,0,0);

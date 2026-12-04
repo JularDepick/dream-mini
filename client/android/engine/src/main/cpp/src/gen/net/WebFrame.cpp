@@ -6,6 +6,15 @@
 #include "gen/types.h"
 #include "gen/game/Frame.h"
 #include "gen/game/Ogre.h"
+#include <cstring>
+#include <strings.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <new>
+// 原库 0x00642430 为 PLT strlen; 解析自 temp/r34plt/PLT.tsv.
+template <typename A> static inline size_t r53_strlen(A s) { return ::strlen((char const *)(uintptr_t)s); }
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -60,7 +69,6 @@ static int32_t iRam00f4a924 = 0;
 static inline intptr_t stub_stub_Frame_CopyMembers(...) { return 0; }
 static inline intptr_t stub_stub_Frame_Hide(...) { return 0; }
 static inline intptr_t stub_stub_Ogre_CloseMobileWebView(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642430(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871e84(...) { return 0; }
@@ -195,7 +203,7 @@ void WebFrame::LoadUrl(char const* p1)
   uintptr_t __b_p1 = (uintptr_t)p1;
   uint32_t uVar1;
 
-  uVar1 = stub_stub_func_0x00642430(__b_p1);
+  uVar1 = r53_strlen(__b_p1);
   stub_stub_func_0x0187157c(((uintptr_t)this) + 0x164,__b_p1,uVar1);
   this->ResetBrowserPosition();
   this->ShowBrowserPanel(1);

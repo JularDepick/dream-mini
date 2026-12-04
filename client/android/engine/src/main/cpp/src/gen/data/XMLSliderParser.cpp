@@ -10,6 +10,17 @@
 #include "gen/data/XMLFrameParser.h"
 #include "gen/data/XMLTextureParser.h"
 #include "gen/data/XMLUIObjectParser.h"
+#include <cstring>
+#include <strings.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <new>
+// 原库 0x00642508 为 PLT strcasecmp; 解析自 temp/r34plt/PLT.tsv.
+template <typename A, typename B, typename... R> static inline int r53_strcasecmp(A a, B b, R...) { return ::strcasecmp((char const *)(uintptr_t)a, (char const *)(uintptr_t)b); }
+// 原库 0x00642430 为 PLT strlen; 解析自 temp/r34plt/PLT.tsv.
+template <typename A> static inline size_t r53_strlen(A s) { return ::strlen((char const *)(uintptr_t)s); }
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -89,8 +100,6 @@ static inline intptr_t stub_stub_XMLNode_getName(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_hasAttrib(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_iterateChild(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_iterateChild_2(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642430(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642508(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }
 static inline intptr_t stub_stub_operator_FixedString_assign(...) { return 0; }
@@ -134,13 +143,13 @@ undefined4 XMLSliderParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, bo
   iVar2 = stub_stub_XMLNode_attribToString(auStack_3c, iVar7);
   if (iVar2 != 0) {
     uVar3 = stub_stub_XMLNode_attribToString(auStack_3c, iVar7);
-    iVar2 = stub_stub_func_0x00642508(uVar3,iRam00f8228c + 0xf81f70);
+    iVar2 = r53_strcasecmp(uVar3,iRam00f8228c + 0xf81f70);
     if (iVar2 == 0) {
       uVar3 = 1;
     }
     else {
       uVar3 = stub_stub_XMLNode_attribToString(auStack_3c, iVar7);
-      iVar2 = stub_stub_func_0x00642508(uVar3,iRam00f822c8 + 0xf821a8);
+      iVar2 = r53_strcasecmp(uVar3,iRam00f822c8 + 0xf821a8);
       if (iVar2 != 0) goto LAB_00f81f84;
       uVar3 = 2;
     }
@@ -151,25 +160,25 @@ LAB_00f81f84:
   iVar2 = stub_stub_XMLNode_attribToString(auStack_3c, iVar7);
   if (iVar2 != 0) {
     uVar3 = stub_stub_XMLNode_attribToString(auStack_3c, iVar7);
-    iVar2 = stub_stub_func_0x00642508(uVar3,iRam00f82294 + 0xf81fa2);
+    iVar2 = r53_strcasecmp(uVar3,iRam00f82294 + 0xf81fa2);
     if (iVar2 == 0) {
       uVar3 = 4;
     }
     else {
       uVar3 = stub_stub_XMLNode_attribToString(auStack_3c, iVar7);
-      iVar2 = stub_stub_func_0x00642508(uVar3,iRam00f822cc + 0xf821c2);
+      iVar2 = r53_strcasecmp(uVar3,iRam00f822cc + 0xf821c2);
       if (iVar2 == 0) {
         uVar3 = 5;
       }
       else {
         uVar3 = stub_stub_XMLNode_attribToString(auStack_3c, iVar7);
-        iVar2 = stub_stub_func_0x00642508(uVar3,iRam00f822d0 + 0xf82224);
+        iVar2 = r53_strcasecmp(uVar3,iRam00f822d0 + 0xf82224);
         if (iVar2 == 0) {
           uVar3 = 6;
         }
         else {
           uVar3 = stub_stub_XMLNode_attribToString(auStack_3c, iVar7);
-          iVar2 = stub_stub_func_0x00642508(uVar3,iRam00f822e4 + 0xf82266);
+          iVar2 = r53_strcasecmp(uVar3,iRam00f822e4 + 0xf82266);
           if (iVar2 != 0) goto LAB_00f81fb6;
           uVar3 = 7;
         }
@@ -243,11 +252,11 @@ LAB_00f81fb6:
         iVar4 = stub_stub_XMLNode_attribToString(&iStack_30, iVar7);
         if (iVar4 != 0) {
           uVar3 = stub_stub_XMLNode_attribToString(&iStack_30, iRam00f822c0 + 0xf820e8);
-          uVar8 = stub_stub_func_0x00642430();
+          uVar8 = r53_strlen(uVar3);
           stub_stub_func_0x0187157c(aiStack_2c,uVar3,uVar8);
         }
         uVar3 = stub_stub_XMLNode_getName(&iStack_30);
-        iVar4 = stub_stub_func_0x00642508(uVar3,iRam00f822c4 + 0xf82106);
+        iVar4 = r53_strcasecmp(uVar3,iRam00f822c4 + 0xf82106);
         if (iVar4 == 0) {
           puVar5 = (uint32_t *)(uintptr_t)::operator new(0xc);
           ((void)0);

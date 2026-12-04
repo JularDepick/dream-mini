@@ -11,6 +11,16 @@
 static inline size_t r52_strlen(const void *s) { return ::strlen((char const *)s); }
 static inline size_t r52_strlen(uintptr_t s) { return ::strlen((char const *)s); }
 
+#include <strings.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <new>
+// 原库 0x006423b8 为 PLT memcmp; 解析自 temp/r34plt/PLT.tsv.
+template <typename A, typename B, typename C> static inline int r53_memcmp(A a, B b, C n) { return ::memcmp((void const *)(uintptr_t)a, (void const *)(uintptr_t)b, (size_t)n); }
+// 原库 0x0064237c 为 PLT memcpy; 解析自 temp/r34plt/PLT.tsv.
+template <typename A, typename B, typename C, typename... R> static inline void * r53_memcpy(A d, B s, C n, R...) { return ::memcpy((void *)(uintptr_t)d, (void const *)(uintptr_t)s, (size_t)n); }
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -196,8 +206,6 @@ static inline intptr_t stub_stub_XMLDocument_NewElement(...) { return 0; }
 static inline intptr_t stub_stub_XMLElement_Attribute(...) { return 0; }
 static inline intptr_t stub_stub_XMLElement_FindOrCreateAttribute(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_InsertEndChild(...) { return 0; }
-static inline intptr_t stub_stub_func_0x0064237c(...) { return 0; }
-static inline intptr_t stub_stub_func_0x006423b8(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f08558(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f30558(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f3071a(...) { return 0; }
@@ -510,7 +518,7 @@ int MultiEditBox::Save(tinyxml2::XMLElement* p1, bool b2)
         iVar7 = *(int *)(iVar10 + -0xc);
         iVar3 = *(int *)(*(int *)(iVar3 + 0x14) + 0x164);
         if (((iVar7 != *(int *)(iVar3 + -0xc)) ||
-            (iVar3 = stub_stub_func_0x006423b8(iVar10,iVar3,iVar7), iVar3 != 0)) && (iVar7 != 0)) {
+            (iVar3 = r53_memcmp(iVar10,iVar3,iVar7), iVar3 != 0)) && (iVar7 != 0)) {
           uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iRam00f310e0 + 0xf30ea6);
           stub_stub_XMLAttribute_SetAttribute_2(uVar6, iVar10);
         }
@@ -595,7 +603,7 @@ LAB_00f30a16:
         iVar7 = *(int *)(iVar10 + -0xc);
         iVar3 = *(int *)(*(int *)(iVar3 + 0x14) + 400);
         if (((iVar7 != *(int *)(iVar3 + -0xc)) ||
-            (iVar3 = stub_stub_func_0x006423b8(iVar10,iVar3,iVar7), iVar3 != 0)) && (iVar7 != 0)) {
+            (iVar3 = r53_memcmp(iVar10,iVar3,iVar7), iVar3 != 0)) && (iVar7 != 0)) {
           uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iRam00f31100 + 0xf31042);
           stub_stub_XMLAttribute_SetAttribute_2(uVar6, iVar10);
         }
@@ -831,7 +839,7 @@ LAB_00f304e8:
     iVar7 = *(int *)(iVar10 + -0xc);
     iVar3 = *(int *)(*(int *)(iVar3 + 0x14) + 0x164);
     if ((iVar7 != *(int *)(iVar3 + -0xc)) ||
-       (iVar3 = stub_stub_func_0x006423b8(iVar10,iVar3,iVar7), iVar3 != 0)) {
+       (iVar3 = r53_memcmp(iVar10,iVar3,iVar7), iVar3 != 0)) {
       if (iVar7 != 0) {
         uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iRam00f306f0 + 0xf306a0);
         stub_stub_XMLAttribute_SetAttribute_2(uVar6, iVar10);
@@ -840,7 +848,7 @@ LAB_00f304e8:
       goto SUB_00f3071a;
     }
     stub_stub_func_0x00f3071a((*(uint32_t *)((char *)this + 0x14)));
-    iVar3 = stub_stub_func_0x006423b8(iVar10,extraout_r1,iVar7);
+    iVar3 = r53_memcmp(iVar10,extraout_r1,iVar7);
     if (iVar3 == 0) {
       stub_stub_func_0x00f30558();
       return 0;
@@ -1228,7 +1236,7 @@ int MultiEditBox::EraseRichChar(int n1)
       if ((iVar2 != iVar3) && (0 < (iVar2 - iVar3 >> 2) * -0x49249249)) {
         iVar1 = iVar3;
         iVar6 = iVar5;
-        while (iVar4 = iVar1, stub_stub_func_0x0064237c(iVar6,iVar4,0x19), iVar4 != iVar5 + (iVar2 - iVar3)) {
+        while (iVar4 = iVar1, r53_memcpy(iVar6,iVar4,0x19), iVar4 != iVar5 + (iVar2 - iVar3)) {
           iVar6 = iVar4;
           iVar1 = iVar4 + 0x1c;
         }

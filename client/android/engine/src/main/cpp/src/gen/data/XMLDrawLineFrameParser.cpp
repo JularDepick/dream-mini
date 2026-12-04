@@ -5,6 +5,15 @@
 #include "gen/types.h"
 #include "gen/data/XMLLayoutFrameParser.h"
 #include "gen/data/XMLManager.h"
+#include <cstring>
+#include <strings.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <new>
+// 原库 0x00642508 为 PLT strcasecmp; 解析自 temp/r34plt/PLT.tsv.
+template <typename A, typename B, typename... R> static inline int r53_strcasecmp(A a, B b, R...) { return ::strcasecmp((char const *)(uintptr_t)a, (char const *)(uintptr_t)b); }
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -66,7 +75,6 @@ static inline intptr_t stub_stub_XMLNode_attribToString(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_getName(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_iterateChild(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_iterateChild_2(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642508(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 
 // ---- XMLDrawLineFrameParser @ 00f7f29c
@@ -135,7 +143,7 @@ undefined4 XMLDrawLineFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode
     do {
       while( true ) {
         uVar3 = stub_stub_XMLNode_getName(&iStack_40);
-        iVar4 = stub_stub_func_0x00642508(uVar3,iVar7);
+        iVar4 = r53_strcasecmp(uVar3,iVar7);
         if (iVar4 != 0) break;
         iVar4 = stub_stub_XMLNode_attribToString(&iStack_40, iVar2);
         if (iVar4 != 0) {

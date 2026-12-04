@@ -39,8 +39,10 @@ public:
   void updateCached(unsigned int, _cg_tmpl_physx_Cm_BitMapBase_physx_shdfnd_VirtualAllocator);  // 0x012bda08
   void updateContactDistance(float*, float, physx::PxVec3, float, physx::Bp::BoundsArray&);  // 0x012bdc20
   undefined4 updateSweptBounds();  // 0x012bdd80
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x30];
+  // ---- 字段 (原库 32 位逻辑偏移; 本类无 vtable, 64 位下偏移不变) ----
+  unsigned char _pad_0000[0x04];  // +0x00..+0x03 本批未触及
+  unsigned int f0004_ptr;      // +0x04 RigidSim* 的 4 字节指针槽 (getBodySim/getPxsRigidCore 唯一读取点)
+  unsigned char _pad_0008[0x28];  // +0x08..+0x2f 本批未触及
 };
 }
 

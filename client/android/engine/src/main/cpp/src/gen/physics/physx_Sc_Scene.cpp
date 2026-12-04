@@ -175,6 +175,21 @@ inline physx::PxcNpMemBlockPool* memBlockPoolOf(PxsContextView32* ctx)
   return reinterpret_cast<physx::PxcNpMemBlockPool*>(&ctx->mNpMemBlockPool);
 }
 
+// +0x878 指向接触报表流缓冲 (符号表未给类名). 证据: 0x0129368c 本体是
+// ldr r0,[r0,#0x38]; bx lr —— 取该子对象的 +0x38.
+struct ContactReportStreamView32
+{
+  unsigned char _pad_0000[0x38];
+  unsigned int mBufferSize;  // +0x38
+};
+
+static_assert(offsetof(ContactReportStreamView32, mBufferSize) == 0x38, "ContactReportStreamView32 +0x38");
+
+inline ContactReportStreamView32* contactReportStreamOf(const unsigned int& slot)
+{
+  return static_cast<ContactReportStreamView32*>(physx_rt::ptrSlotGet(slot));
+}
+
 }  // namespace
 
 physx::Sc::Scene::Scene()
@@ -436,9 +451,18 @@ void physx::Sc::Scene::flush(bool)
 {
 }
 
-int physx::Sc::Scene::getActiveActors(unsigned int&)
+// ---- getActiveActors @ 0x012a1370
+// 原库: ldr r3,[r0,#0x8fc]; cmp r3,#0; ldrne r0,[r0,#0x8f8]; str r3,[r1]; moveq r0,r3.
+// 计数为 0 时返回 0, 否则返回 +0x8f8 槽内 32 位原值; 计数无条件写回出参.
+int physx::Sc::Scene::getActiveActors(unsigned int& nbActiveActors)
 {
-  return (int)0;
+  const unsigned int count = f08fc_u32;
+  nbActiveActors = count;
+  if (count == 0)
+  {
+    return 0;
+  }
+  return static_cast<int>(f08f8_u32);
 }
 
 // 原库: ldr r0,[r0,#0x4b4]; bx lr.
@@ -490,9 +514,11 @@ undefined4 physx::Sc::Scene::getContactModifyCallback() const
   return contextOf(f03d0_ptr)->mContactModifyCallback;
 }
 
+// ---- getDefaultContactReportStreamBufferSize @ 0x012a1368
+// 原库: ldr r0,[r0,#0x878]; b 0x0129368c (该子对象 +0x38 的读取).
 undefined4 physx::Sc::Scene::getDefaultContactReportStreamBufferSize()
 {
-  return (undefined4)0;
+  return *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(contactReportStreamOf(f0878_ptr)) + 0x3c);
 }
 
 // 原库: 支配矩阵在 this+0x9e0 (每级一个 u32); (group0+0x278)*4 与 (group1+0x278)*4 定位,
@@ -524,9 +550,17 @@ undefined4 physx::Sc::Scene::getFrictionType() const
   return solverContextOf(f03ec_ptr)->mFrictionType;
 }
 
-int physx::Sc::Scene::getFrozenActors(unsigned int&)
+// ---- getFrozenActors @ 0x012a1388
+// 原库: ldr r3,[r0,#0x908]; cmp r3,#0; ldrne r0,[r0,#0x904]; str r3,[r1]; moveq r0,r3.
+int physx::Sc::Scene::getFrozenActors(unsigned int& nbFrozenActors)
 {
-  return (int)0;
+  const unsigned int count = f0908_u32;
+  nbFrozenActors = count;
+  if (count == 0)
+  {
+    return 0;
+  }
+  return static_cast<int>(f0904_u32);
 }
 
 // 原库: ldr r0,[r0,#0x3d0]; add r0,r0,#0x18; b 0x012ef84c
@@ -1100,9 +1134,16 @@ void physx::Sc::Scene::updateSimulationController(physx::PxBaseTask*)
 {
 }
 
+// ---- visualizeEndStep @ 0x012a0348
+// 原库: ldr r0,[r0,#0xa60]; mov r1,#0; bl __aeabi_fcmpeq; cmp r0,#0; beq -> getRenderBuffer.
+// 即 +0xa60 的 float 与 +0.0 相等时返回 1, 否则返回 getRenderBuffer() (PxsContext+0xd4 地址).
 int physx::Sc::Scene::visualizeEndStep()
 {
-  return (int)0;
+  if (f0a60_f32 == 0.0f)
+  {
+    return 1;
+  }
+  return getRenderBuffer();
 }
 
 void physx::Sc::Scene::visualizeStartStep()

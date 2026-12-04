@@ -23,8 +23,10 @@ public:
   void setupEngineGraph(float, float, float, float, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&);  // 0x013f4adc
   void setupWheelGraph(float, float, float, float, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxVec3 const&);  // 0x013f5010
   void updateTimeSlice(float const*);  // 0x013f47b8
-  // ---- no field evidence: placeholder storage ----
-  unsigned char _opaque[0x3de0];
+  // ---- 字段 (原库 32 位逻辑偏移; 本类无 vtable, 64 位下偏移不变) ----
+  unsigned char _pad_0000[0x3dd0];  // +0x00..+0x3dcf 本批未触及
+  unsigned int f3dd0_u32;           // +0x3dd0 getLatestValue 的通道基址 (以 dword 为单位)
+  unsigned char _pad_3dd4[0x0c];    // +0x3dd4..+0x3ddf 本批未触及
 };
 }
 

@@ -5,6 +5,15 @@
 #include "gen/types.h"
 #include "gen/game/Frame.h"
 #include "gen/data/XMLFrameParser.h"
+#include <cstring>
+#include <strings.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <new>
+// 原库 0x00642430 为 PLT strlen; 解析自 temp/r34plt/PLT.tsv.
+template <typename A> static inline size_t r53_strlen(A s) { return ::strlen((char const *)(uintptr_t)s); }
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -73,7 +82,6 @@ static inline intptr_t stub_stub_XMLNode_attribToBool(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_attribToInt(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_attribToString(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_hasAttrib(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642430(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }
 
 // ---- XMLSlidingFrameParser @ 00f82300
@@ -108,7 +116,7 @@ undefined4 XMLSlidingFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode 
      (iVar4 = stub_stub_XMLNode_hasAttrib(auStack_1c, iRam00f82590 + 0xf8235c), iVar4 != 0)) {
     iVar4 = iRam00f825c8 + 0xf8246c;
     uVar2 = stub_stub_XMLNode_attribToString(auStack_1c, iVar4);
-    uVar3 = stub_stub_func_0x00642430();
+    uVar3 = r53_strlen(uVar2);
     stub_stub_func_0x0187157c(__b_p1 + 0x1e0,uVar2,uVar3);
     uVar2 = stub_stub_XMLNode_attribToString(auStack_1c, iVar4);
     uVar2 = reinterpret_cast<Frame *>(__b_p1)->GetChildFrame((char const *)(uintptr_t)(uVar2));
@@ -187,7 +195,7 @@ undefined4 XMLSlidingFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode 
   iVar4 = stub_stub_XMLNode_hasAttrib(auStack_1c, iVar5);
   if (iVar4 != 0) {
     uVar2 = stub_stub_XMLNode_attribToString(auStack_1c, iVar5);
-    uVar3 = stub_stub_func_0x00642430();
+    uVar3 = r53_strlen(uVar2);
     stub_stub_func_0x0187157c(__b_p1 + 0x1dc,uVar2,uVar3);
   }
   iVar5 = iRam00f825c0 + 0xf82438;

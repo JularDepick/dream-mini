@@ -28,9 +28,16 @@ void physx::PxVehicleGraph::computeGraphChannel(unsigned int, float*, physx::PxV
 {
 }
 
-undefined4 physx::PxVehicleGraph::getLatestValue(unsigned int)
+static_assert(offsetof(physx::PxVehicleGraph, f3dd0_u32) == 0x3dd0, "PxVehicleGraph +0x3dd0");
+static_assert(sizeof(physx::PxVehicleGraph) == 0x3de0, "PxVehicleGraph sizeof");
+
+// ---- getLatestValue @ 0x013f4ac4
+// 原库: add r3,r0,#0x3000; ldr r3,[r3,#0xdd0]; add r1,r3,r1,lsl #8; add r1,r1,#0x36c;
+//       ldr r0,[r0,r1,lsl #2]. 下标 = +0x3dd0 + channel*0x100 + 0x36c, 再按 dword 取本对象内.
+undefined4 physx::PxVehicleGraph::getLatestValue(unsigned int channel)
 {
-  return (undefined4)0;
+  const unsigned int index = f3dd0_u32 + channel * 0x100u + 0x36c;
+  return *reinterpret_cast<const undefined4*>(reinterpret_cast<const char*>(this) + index * 4u);
 }
 
 void physx::PxVehicleGraph::setChannel(physx::PxVehicleGraphChannelDesc&, unsigned int)

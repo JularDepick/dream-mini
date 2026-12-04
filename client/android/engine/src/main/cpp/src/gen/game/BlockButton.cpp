@@ -12,6 +12,18 @@
 #include "gen/game/ModelBlockMaterial.h"
 #include "gen/game/RenderBlockMaterial.h"
 #include "gen/game/SectionSubMesh.h"
+#include <cstring>
+#include <strings.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <new>
+// 原库 0x00642448 为 PLT sprintf; 解析自 temp/r34plt/PLT.tsv.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wformat-security"
+template <typename D, typename F, typename... A> static inline int r53_sprintf(D d, F f, A... a) { return ::sprintf((char *)(uintptr_t)d, (char const *)(uintptr_t)f, a...); }
+#pragma clang diagnostic pop
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -87,8 +99,6 @@ static inline intptr_t stub_stub_BlockGeomTemplate_getFaceVerts_2(...) { return 
 static inline intptr_t stub_stub_ClientPlayer_getCurToolID(...) { return 0; }
 static inline intptr_t stub_stub_EffectManager_playSound_2(...) { return 0; }
 static inline intptr_t stub_stub_ModelBlockMaterial_init(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642448(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00a37a0c(...) { return 0; }
 
 // ---- BlockButton @ 00d99168
 BlockButton::BlockButton()
@@ -129,7 +139,7 @@ void BlockButton::init(int n1)
   stub_stub_ModelBlockMaterial_init();
   iVar1 = iRam00d99a4c;
   (*(int8_t *)((char *)this + 0xa8)) = '\x01' - (n1 + iRam00d99a48 == 0);
-  stub_stub_func_0x00642448(auStack_110,iVar1 + 0xd99a1e,*(uint32_t *)((*(int32_t *)((char *)this + 0xc)) + 0xb0));
+  r53_sprintf(auStack_110,iVar1 + 0xd99a1e,*(uint32_t *)((*(int32_t *)((char *)this + 0xc)) + 0xb0));
   uVar2 = reinterpret_cast<BlockMaterialMgr *>(**(uint32_t **)(iRam00d99a50 + 0xd99a2a))->createRenderMaterial((char const *)(uintptr_t)(auStack_110), (GameMod *)(uintptr_t)(*(uint32_t *)((*(int32_t *)((char *)this + 0xc)) + 0x1c4)), 1, (*(BlockDrawType *)(void *)ui01_zero), 0, 0);
   (*(uint32_t *)((char *)this + 0xac)) = uVar2;
   return;

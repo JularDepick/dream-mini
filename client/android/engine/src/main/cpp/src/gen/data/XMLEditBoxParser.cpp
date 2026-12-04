@@ -11,6 +11,17 @@
 #include "gen/data/XMLFontStringParser.h"
 #include "gen/data/XMLFrameParser.h"
 #include "gen/data/XMLUIObjectParser.h"
+#include <cstring>
+#include <strings.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <new>
+// 原库 0x00642508 为 PLT strcasecmp; 解析自 temp/r34plt/PLT.tsv.
+template <typename A, typename B, typename... R> static inline int r53_strcasecmp(A a, B b, R...) { return ::strcasecmp((char const *)(uintptr_t)a, (char const *)(uintptr_t)b); }
+// 原库 0x00642430 为 PLT strlen; 解析自 temp/r34plt/PLT.tsv.
+template <typename A> static inline size_t r53_strlen(A s) { return ::strlen((char const *)(uintptr_t)s); }
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -91,8 +102,6 @@ static inline intptr_t stub_stub_XMLNode_getName(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_hasAttrib(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_iterateChild(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_iterateChild_2(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642430(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642508(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871148(...) { return 0; }
 static inline intptr_t stub_stub_func_0x0187157c(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01871b44(...) { return 0; }
@@ -245,11 +254,11 @@ undefined4 XMLEditBoxParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2, b
         iVar5 = stub_stub_XMLNode_attribToString(&iStack_30, iVar2);
         if (iVar5 != 0) {
           uVar3 = stub_stub_XMLNode_attribToString(&iStack_30, iRam00f7f87c + 0xf7f71c);
-          uVar6 = stub_stub_func_0x00642430();
+          uVar6 = r53_strlen(uVar3);
           stub_stub_func_0x0187157c(aiStack_2c,uVar3,uVar6);
         }
         uVar3 = stub_stub_XMLNode_getName(&iStack_30);
-        iVar5 = stub_stub_func_0x00642508(uVar3,iRam00f7f880 + 0xf7f73a);
+        iVar5 = r53_strcasecmp(uVar3,iRam00f7f880 + 0xf7f73a);
         if (iVar5 == 0) {
           puVar7 = (uint32_t *)(uintptr_t)::operator new(0xc);
           ((void)0);

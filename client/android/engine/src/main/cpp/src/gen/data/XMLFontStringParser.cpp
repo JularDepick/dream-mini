@@ -6,6 +6,21 @@
 #include "gen/game/FontString.h"
 #include "gen/game/FrameManager.h"
 #include "gen/data/XMLLayoutFrameParser.h"
+#include <cstring>
+#include <strings.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <new>
+// 原库 0x0064243c 为 PLT atoi; 解析自 temp/r34plt/PLT.tsv.
+template <typename A> static inline int r53_atoi(A s) { return ::atoi((char const *)(uintptr_t)s); }
+// 原库 0x006424c0 为 PLT sscanf; 解析自 temp/r34plt/PLT.tsv.
+template <typename S, typename F, typename... A> static inline int r53_sscanf(S s, F f, A... a) { return ::sscanf((char const *)(uintptr_t)s, (char const *)(uintptr_t)f, a...); }
+// 原库 0x00642508 为 PLT strcasecmp; 解析自 temp/r34plt/PLT.tsv.
+template <typename A, typename B, typename... R> static inline int r53_strcasecmp(A a, B b, R...) { return ::strcasecmp((char const *)(uintptr_t)a, (char const *)(uintptr_t)b); }
+// 原库 0x00642430 为 PLT strlen; 解析自 temp/r34plt/PLT.tsv.
+template <typename A> static inline size_t r53_strlen(A s) { return ::strlen((char const *)(uintptr_t)s); }
+
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -109,10 +124,6 @@ static inline intptr_t stub_stub_XMLNode_hasAttrib(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_iterateChild(...) { return 0; }
 static inline intptr_t stub_stub_XMLNode_iterateChild_2(...) { return 0; }
 static inline intptr_t stub_stub_cxa(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642430(...) { return 0; }
-static inline intptr_t stub_stub_func_0x0064243c(...) { return 0; }
-static inline intptr_t stub_stub_func_0x006424c0(...) { return 0; }
-static inline intptr_t stub_stub_func_0x00642508(...) { return 0; }
 static inline intptr_t stub_stub_func_0x00f7fb70(...) { return 0; }
 static inline intptr_t stub_stub_func_0x018702cc(...) { return 0; }
 static inline intptr_t stub_stub_func_0x01870a48(...) { return 0; }
@@ -162,7 +173,7 @@ undefined4 XMLFontStringParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2
   iVar4 = iRam00f7ff3c;
   (*(uint32_t *)((char *)this + 0x8)) = __b_p1;
   uVar2 = stub_stub_XMLNode_attribToString(auStack_3c, iVar4 + 0xf7fbf6);
-  uVar3 = stub_stub_func_0x00642430();
+  uVar3 = r53_strlen(uVar2);
   stub_stub_func_0x0187157c((*(int32_t *)((char *)this + 0x8)) + 0xbc,uVar2,uVar3);
   puVar9 = *(uint32_t **)(iVar6 + iRam00f7ff40);
   iVar4 = reinterpret_cast<FrameManager *>(*puVar9)->getUIFontByName((char const *)(uintptr_t)(uVar2));
@@ -177,17 +188,17 @@ undefined4 XMLFontStringParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2
   iVar4 = stub_stub_XMLNode_attribToString(auStack_3c, iVar8);
   if (iVar4 != 0) {
     uVar2 = stub_stub_XMLNode_attribToString(auStack_3c, iVar8);
-    iVar4 = stub_stub_func_0x00642508(uVar2,iRam00f7ff48 + 0xf7fc5e);
+    iVar4 = r53_strcasecmp(uVar2,iRam00f7ff48 + 0xf7fc5e);
     if (iVar4 == 0) {
       *(uint16_t *)((*(int32_t *)((char *)this + 0x8)) + 0xcc) = 1;
     }
     uVar2 = stub_stub_XMLNode_attribToString(auStack_3c, iRam00f7ff4c + 0xf7fc72);
-    iVar4 = stub_stub_func_0x00642508(uVar2,iRam00f7ff50 + 0xf7fc7a);
+    iVar4 = r53_strcasecmp(uVar2,iRam00f7ff50 + 0xf7fc7a);
     if (iVar4 == 0) {
       *(uint16_t *)((*(int32_t *)((char *)this + 0x8)) + 0xcc) = 2;
     }
     uVar2 = stub_stub_XMLNode_attribToString(auStack_3c, iRam00f7ff54 + 0xf7fc90);
-    iVar4 = stub_stub_func_0x00642508(uVar2,iRam00f7ff58 + 0xf7fc98);
+    iVar4 = r53_strcasecmp(uVar2,iRam00f7ff58 + 0xf7fc98);
     if (iVar4 == 0) {
       *(uint16_t *)((*(int32_t *)((char *)this + 0x8)) + 0xcc) = 3;
     }
@@ -245,7 +256,7 @@ undefined4 XMLFontStringParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2
         goto LAB_00f801ca;
       }
       stub_stub_func_0x01871f40(aiStack_2c,&iStack_30);
-      stub_stub_func_0x0064243c(aiStack_2c[0]);
+      r53_atoi(aiStack_2c[0]);
       uVar3 = (*(uint32_t *)((char *)this + 0x8));
       uVar2 = (*(ui01_Fn)**(uint32_t **)(iVar6 + iRam00f7ff78))();
       reinterpret_cast<FontString *>(uVar3)->SetText((char const *)(uintptr_t)(uVar2));
@@ -299,7 +310,7 @@ LAB_00f801ca:
         stub_stub_func_0x01871148(aiStack_2c[0] + -0xc,auStack_34);
       }
     }
-    stub_stub_func_0x006424c0(iStack_30,iRam00f7ff88 + 0xf7fe56,(*(int32_t *)((char *)this + 0x8)) + 0xac);
+    r53_sscanf(iStack_30,iRam00f7ff88 + 0xf7fe56,(*(int32_t *)((char *)this + 0x8)) + 0xac);
     if ((iStack_30 + -0xc != iVar4) &&
        (iVar4 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_30 + -4)),-1,__ATOMIC_SEQ_CST), iVar4 < 1)) {
       stub_stub_func_0x01871148(iStack_30 + -0xc,aiStack_2c);
@@ -309,7 +320,7 @@ LAB_00f801ca:
   iVar4 = stub_stub_XMLNode_hasAttrib(auStack_3c, iVar6);
   if (iVar4 != 0) {
     uVar2 = stub_stub_XMLNode_attribToString(auStack_3c, iVar6);
-    stub_stub_func_0x006424c0(uVar2,iRam00f80208 + 0xf800e6,(*(int32_t *)((char *)this + 0x8)) + 0xb0);
+    r53_sscanf(uVar2,iRam00f80208 + 0xf800e6,(*(int32_t *)((char *)this + 0x8)) + 0xb0);
   }
   iVar6 = iRam00f7ff90 + 0xf7fe82;
   iVar4 = stub_stub_XMLNode_hasAttrib(auStack_3c, iVar6);
@@ -322,17 +333,17 @@ LAB_00f801ca:
   iVar4 = stub_stub_XMLNode_attribToString(auStack_3c, iVar6);
   if (iVar4 != 0) {
     uVar2 = stub_stub_XMLNode_attribToString(auStack_3c, iVar6);
-    iVar4 = stub_stub_func_0x00642508(uVar2,iRam00f7ff98 + 0xf7feaa);
+    iVar4 = r53_strcasecmp(uVar2,iRam00f7ff98 + 0xf7feaa);
     if (iVar4 == 0) {
       *(uint32_t *)((*(int32_t *)((char *)this + 0x8)) + 200) = 0;
     }
     uVar2 = stub_stub_XMLNode_attribToString(auStack_3c, iRam00f7ff9c + 0xf7febe);
-    iVar4 = stub_stub_func_0x00642508(uVar2,iRam00f7ffa0 + 0xf7fec6);
+    iVar4 = r53_strcasecmp(uVar2,iRam00f7ffa0 + 0xf7fec6);
     if (iVar4 == 0) {
       *(uint32_t *)((*(int32_t *)((char *)this + 0x8)) + 200) = 1;
     }
     uVar2 = stub_stub_XMLNode_attribToString(auStack_3c, iRam00f7ffa4 + 0xf7fedc);
-    iVar4 = stub_stub_func_0x00642508(uVar2,iRam00f7ffa8 + 0xf7fee4);
+    iVar4 = r53_strcasecmp(uVar2,iRam00f7ffa8 + 0xf7fee4);
     if (iVar4 == 0) {
       *(uint32_t *)((*(int32_t *)((char *)this + 0x8)) + 200) = 2;
     }
@@ -341,17 +352,17 @@ LAB_00f801ca:
   iVar4 = stub_stub_XMLNode_attribToString(auStack_3c, iVar6);
   if (iVar4 != 0) {
     uVar2 = stub_stub_XMLNode_attribToString(auStack_3c, iVar6);
-    iVar4 = stub_stub_func_0x00642508(uVar2,iRam00f7ffb0 + 0xf7ff0a);
+    iVar4 = r53_strcasecmp(uVar2,iRam00f7ffb0 + 0xf7ff0a);
     if (iVar4 == 0) {
       *(uint32_t *)((*(int32_t *)((char *)this + 0x8)) + 0xc4) = 0;
     }
     uVar2 = stub_stub_XMLNode_attribToString(auStack_3c, iRam00f7ffb4 + 0xf7ff1e);
-    iVar4 = stub_stub_func_0x00642508(uVar2,iRam00f7ffb8 + 0xf7ff26);
+    iVar4 = r53_strcasecmp(uVar2,iRam00f7ffb8 + 0xf7ff26);
     if (iVar4 == 0) {
       *(uint32_t *)((*(int32_t *)((char *)this + 0x8)) + 0xc4) = 1;
     }
     uVar2 = stub_stub_XMLNode_attribToString(auStack_3c, iRam00f801ec + 0xf7ffc4);
-    iVar4 = stub_stub_func_0x00642508(uVar2,iRam00f801f0 + 0xf7ffcc);
+    iVar4 = r53_strcasecmp(uVar2,iRam00f801f0 + 0xf7ffcc);
     if (iVar4 == 0) {
       *(uint32_t *)((*(int32_t *)((char *)this + 0x8)) + 0xc4) = 2;
     }
@@ -371,7 +382,7 @@ LAB_00f801ca:
     do {
       while( true ) {
         uVar2 = stub_stub_XMLNode_getName(aiStack_2c);
-        iVar5 = stub_stub_func_0x00642508(uVar2,iVar8);
+        iVar5 = r53_strcasecmp(uVar2,iVar8);
         if (iVar5 == 0) break;
 LAB_00f80006:
         aiStack_2c[0] = stub_stub_XMLNode_iterateChild_2(auStack_3c, aiStack_2c[0]);
