@@ -34,9 +34,10 @@ void PlanetTerrainIDGenerator::getGenIndices(_cg_tmpl_std_vector_int_std_allocat
     return;
 }
 
-bool PlanetTerrainIDGenerator::isBiomeAllowed(BIOME_TYPE)
+// ---- isBiomeAllowed @ 00e14284
+bool PlanetTerrainIDGenerator::isBiomeAllowed(BIOME_TYPE biome)
 {
-  return (bool)0;
+  return biome == (BIOME_TYPE)0x1b;
 }
 
 void PlanetTerrainIDGenerator::switchGenID(TERRAIN_TYPE)

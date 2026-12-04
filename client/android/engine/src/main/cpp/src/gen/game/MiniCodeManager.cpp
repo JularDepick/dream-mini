@@ -506,8 +506,23 @@ undefined4 MiniCodeManager::showFloatingMsg(char const*)
   return (undefined4)0;
 }
 
-void MiniCodeManager::startMiniCodeRT(int, int)
+// ---- startMiniCodeRT @ 0x00fc684c ----
+void MiniCodeManager::startMiniCodeRT(int p1, int p2)
 {
+  if ((*thAt<0x11c, uint8_t>(this)) == 0) {
+    if ((p1 > 0) && (p2 > 0) && (*thAt<0x110, uint32_t>(this)) == 0) {
+      *thAt<0x114, int32_t>(this) = p1;
+      *thAt<0x118, int32_t>(this) = p2;
+      RecordPkgManager::getInstance()->startMinicodeRT(p1, p2);
+      *thAt<0x110, uint32_t>(this) = 1;
+    }
+  }
+  else if ((p1 > 0) && (p2 > 0)) {
+    *thAt<0x114, int32_t>(this) = p1;
+    *thAt<0x118, int32_t>(this) = p2;
+    *thAt<0x110, uint32_t>(this) = 1;
+  }
+  return;
 }
 
 void MiniCodeManager::startMiniCodeRTFromSnapShot()

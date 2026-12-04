@@ -55,9 +55,17 @@ undefined4 NavigationPath::getPath()
   return (*(uint32_t *)((char *)this + 0x0c));
 }
 
+// ---- getPathLeft @ 00995448
 int NavigationPath::getPathLeft()
 {
-  return (int)0;
+  if (noPath() != 0) {
+    return 0;
+  }
+  uint32_t const path = *thAt<0xc, uint32_t>(this);
+  if (path == 0) {
+    return 0;
+  }
+  return (int)(*(uint32_t *)(uintptr_t)(path + 0x10) - *(uint32_t *)(uintptr_t)(path + 0xc));
 }
 
 undefined4 NavigationPath::getPathSearchRange()

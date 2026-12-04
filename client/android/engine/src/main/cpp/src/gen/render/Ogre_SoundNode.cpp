@@ -139,9 +139,17 @@ void Ogre::SoundNode::setSoundFullRange(float range)
   std::memcpy(&f0218_u32, &range, 4);
 }
 
-void Ogre::SoundNode::setVelocity(Ogre::Vector3 const&)
+// ---- setVelocity @ 0x010406d8 ----
+// 原库: 把 Vector3 的三个字写入 +0x200..+0x208, 再对 +0x21c 的 ISound 走 +0x38(slot14)
+// setVelocity 下发.
+void Ogre::SoundNode::setVelocity(Ogre::Vector3 const& velocity)
 
 {
+  std::memcpy(&f0200_u32, &velocity, 12);
+  Ogre::ISound* sound = Ogre::RenderSlot::Ptr<Ogre::ISound>(this, 0x21c, this->f021c_ptr);
+  if (sound != 0) {
+    sound->setVelocity(velocity);
+  }
 }
 
 // ---- setVolume @ 010404ac ----

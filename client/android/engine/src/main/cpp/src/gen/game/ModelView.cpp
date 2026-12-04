@@ -329,8 +329,16 @@ void ModelView::setActorCollide(bool arg1, int arg2)
   return;
 }
 
-void ModelView::setActorPosition(float, float, float, int)
+// ---- setActorPosition @ 0x00f2b644 ----
+void ModelView::setActorPosition(float p1, float p2, float p3, int p4)
 {
+  if (p4 < 6) {
+    uintptr_t const slot = (uintptr_t)this + (uintptr_t)p4 * 0x30 + 0x198;
+    *reinterpret_cast<int32_t *>(slot + 8) = (int32_t)(p1 * 10.0f);
+    *reinterpret_cast<int32_t *>(slot + 0xc) = (int32_t)(p2 * 10.0f);
+    *reinterpret_cast<int32_t *>(slot + 0x10) = (int32_t)(p3 * 10.0f);
+  }
+  return;
 }
 
 // ---- setActorScale @ 0x00f2b608

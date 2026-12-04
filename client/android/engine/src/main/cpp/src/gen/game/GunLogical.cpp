@@ -61,8 +61,23 @@ void GunLogical::openTelescope()
 {
 }
 
+// ---- reset @ 0x0096cbf0 ----
 void GunLogical::reset()
 {
+  setZoom(false);
+  f0008_u32 = 0xbf800000U;
+  f0010_f32 = 10.0f;
+  f000c_u32 = 0xffffffffU;
+  f0000_ptr = 0;
+  *(uint8_t *)((uintptr_t)this + 0xc) = 0;
+  f002c_u32 = 0;
+  f0034_f32 = 0.0f;
+  f0038_f32 = 0.0f;
+  *(uint8_t *)((uintptr_t)this + 0x31) = 0;
+  f003c_u32 = 0xffffffffU;
+  f0014_u32 = 0;
+  f0018_u32 = 0;
+  return;
 }
 
 void GunLogical::resetRecoil()

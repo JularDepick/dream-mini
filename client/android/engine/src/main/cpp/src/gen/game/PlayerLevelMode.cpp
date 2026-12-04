@@ -6,8 +6,14 @@ PlayerLevelMode::PlayerLevelMode()
 {
 }
 
+// ---- PlayerLevelMode @ 00cc3398
 PlayerLevelMode::PlayerLevelMode(PlayerAttrib* a1)
 {
+  f000c_u32 = (uint32_t)(uintptr_t)a1;
+  f0000_u32 = 0;
+  f0008_u32 = 0;
+  f0004_u32 = 0;
+  return;
 }
 
 void PlayerLevelMode::AddExp(int)

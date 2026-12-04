@@ -4,6 +4,7 @@
 #include "gen/render/Ogre_Entity.h"
 #include "game/mps_stubs.h"
 #include "gen/th_abi.h"
+#include "gen/render/Ogre_CullResult.h"
 
 ActorDungeonEye::ActorDungeonEye()
 {
@@ -77,8 +78,13 @@ void ActorDungeonEye::update(float)
 {
 }
 
-void ActorDungeonEye::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
+// ---- onCull @ 00cedb34 ----
+void ActorDungeonEye::onCull(Ogre::CullResult* arg1, Ogre::CullFrustum*)
 {
+  uintptr_t const entity = *thAt<0x1b8, uintptr_t>(this);
+  arg1->addRenderable((Ogre::GameScene *)*(uint32_t *)((char *)arg1 + 0x224),
+                      (Ogre::RenderableObject *)entity, 2, nullptr);
+  return;
 }
 
 // ---- getObjType @ 00ced964

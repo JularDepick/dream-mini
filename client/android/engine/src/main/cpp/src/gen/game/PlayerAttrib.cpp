@@ -177,9 +177,15 @@ void PlayerAttrib::eatFood(int, bool)
 {
 }
 
-int PlayerAttrib::equipSlot2Index(EQUIP_SLOT_TYPE)
+// ---- equipSlot2Index @ 00cc2cc0
+int PlayerAttrib::equipSlot2Index(EQUIP_SLOT_TYPE slot)
 {
-  return (int)0;
+  int32_t index = (int32_t)slot + 8000;
+  if (slot == (EQUIP_SLOT_TYPE)5) {
+    BackPack *const pack = (BackPack *)(uintptr_t)(*thAt<0xbc, uint32_t>(this));
+    index = (int32_t)pack->getShortcutStartIndex() + (*thAt<0xc0, int32_t>(this));
+  }
+  return index;
 }
 
 void PlayerAttrib::foodTick()

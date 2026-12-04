@@ -61,8 +61,20 @@ void MBP::prepareOverlaps()
 {
 }
 
-void MBP::purgeHandles(MBP_Object*, unsigned int)
+// ---- purgeHandles @ 0x01317138 ----
+void MBP::purgeHandles(MBP_Object* p1, unsigned int p2)
 {
+  if (p2 < 2) {
+    return;
+  }
+  uintptr_t const self = (uintptr_t)this;
+  uintptr_t const obj = (uintptr_t)p1;
+  uintptr_t const slot = self + (uintptr_t)p2 * 4;
+  uintptr_t const idx = (uintptr_t)*reinterpret_cast<uint32_t *>(obj + 8);
+  uintptr_t const table = (uintptr_t)*reinterpret_cast<uint32_t *>(self + (uintptr_t)p2 * 0xc + 0x5c);
+  *reinterpret_cast<uint32_t *>(table + idx * 4) = *reinterpret_cast<uint32_t *>(slot + 0xc68);
+  *reinterpret_cast<uint32_t *>(slot + 0xc68) = (uint32_t)idx;
+  return;
 }
 
 undefined4 MBP::removeObject(unsigned int)

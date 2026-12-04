@@ -25,9 +25,15 @@ void SpringFestivalActivityMgr::clearSpringFestivalActivityFBS(int, int)
   return;
 }
 
-int SpringFestivalActivityMgr::getSFActivityInfoListData(int)
+// ---- getSFActivityInfoListData @ 00fa4acc
+int SpringFestivalActivityMgr::getSFActivityInfoListData(int index)
 {
-  return (int)0;
+  uintptr_t const begin = (uintptr_t)*thAt<0x14, uint32_t>(this);
+  uintptr_t const end = (uintptr_t)*thAt<0x18, uint32_t>(this);
+  if (index < 0 || (int)((end - begin) >> 4) <= index) {
+    return 0;
+  }
+  return (int)(begin + (uintptr_t)index * 0x10);
 }
 
 // ---- getSFActivityInfoListNum @ 00fa4ac0 ----

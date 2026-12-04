@@ -89,8 +89,18 @@ int MGraph::GetNodeIndexByData(int data)
   return iVar1;
 }
 
+// ---- ResetNode @ 0x00e1a9e4 ----
 void MGraph::ResetNode()
 {
+  uint32_t i = 0;
+  if (f0008_u32 != 0) {
+    do {
+      uint32_t const off = i * 8;
+      i = i + 1;
+      *(uint8_t *)((uintptr_t)f0000_u32 + off + 4) = 0;
+    } while (i < f0008_u32);
+  }
+  return;
 }
 
 // ---- SetValueDirectedMatric @ 00e1aa04

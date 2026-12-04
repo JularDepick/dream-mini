@@ -28,7 +28,9 @@ undefined4 physx::PxDefaultMemoryOutputStream::getSize()
   return *thAt<0x0c, undefined4>(this);
 }
 
+// ---- getData @ 0x01422e14
+// 原库返回 +0x08 数据缓冲指针槽; 类多态, 逻辑偏移经 thAt<> 补偿.
 undefined4 physx::PxDefaultMemoryOutputStream::getData()
 {
-  return (undefined4)0;
+  return *thAt<0x08, undefined4>(this);
 }

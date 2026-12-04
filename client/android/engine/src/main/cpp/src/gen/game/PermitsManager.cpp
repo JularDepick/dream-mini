@@ -51,9 +51,13 @@ undefined4 PermitsManager::canUseItem(int arg1, int arg2)
   return (undefined4)0;
 }
 
-int PermitsManager::changeToRealHost(int)
+// ---- changeToRealHost @ 00a6e924
+int PermitsManager::changeToRealHost(int hostUin)
 {
-  return (int)0;
+  if (hostUin == 0) {
+    return 0;
+  }
+  return hostUin;
 }
 
 void PermitsManager::clearMutePlayers()
@@ -129,9 +133,37 @@ undefined4 PermitsManager::getPlayerPermits(int, int)
   return (undefined4)0;
 }
 
+// ---- getPlayerRoomCommonPermitsType @ 00a6e944
 char PermitsManager::getPlayerRoomCommonPermitsType()
 {
-  return (char)0;
+  int bit = 1;
+  int count = 2;
+  bool all_on = false;
+  bool all_off = false;
+  do {
+    uint32_t const value = getBits(f0004_u32, bit);
+    if (bit == 1) {
+      if (value == 1) {
+        all_on = true;
+      }
+      else {
+        all_off = true;
+      }
+    }
+    else {
+      all_on = all_on && value != 0;
+      all_off = all_off && value != 1;
+      if (count == 6) {
+        uint32_t const extra = getBits(f0004_u32, 0xd);
+        if ((extra != 0 || !all_on) && (all_off = all_off && extra != 1, all_on)) {
+          return 1;
+        }
+        return (char)(all_off ? 0 : 2);
+      }
+    }
+    bit = bit + 1;
+    count = count + 1;
+  } while (true);
 }
 
 // ---- getRandSpawnMode @ 00a6e7a8

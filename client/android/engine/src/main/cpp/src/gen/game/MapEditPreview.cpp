@@ -111,8 +111,28 @@ void MapEditPreview::clearCustomSections()
 {
 }
 
+// ---- clearPreBlocksMesh @ 0x0079327c ----
 void MapEditPreview::clearPreBlocksMesh()
 {
+  uintptr_t cur = (uintptr_t)*thAt<0x9c, uint32_t>(this);
+  uintptr_t const end = (uintptr_t)*thAt<0xa0, uint32_t>(this);
+  if (3 < (int32_t)(end - cur)) {
+    uint32_t i = 0;
+    do {
+      uint32_t const off = i * 4;
+      uintptr_t const item = (uintptr_t)*reinterpret_cast<uint32_t *>(cur + off);
+      if (item != 0) {
+        uintptr_t const vt = (uintptr_t)*reinterpret_cast<uint32_t *>(item);
+        reinterpret_cast<void (*)()>(*reinterpret_cast<uint32_t *>(vt + 0x38))();
+        reinterpret_cast<void (*)()>(*reinterpret_cast<uint32_t *>(vt + 0x18))();
+        *reinterpret_cast<uint32_t *>(cur + off) = 0;
+        cur = (uintptr_t)*thAt<0x9c, uint32_t>(this);
+      }
+      i = i + 1;
+    } while (i < (uint32_t)((int32_t)(end - cur) >> 2));
+  }
+  *thAt<0xa0, uint32_t>(this) = (uint32_t)cur;
+  return;
 }
 
 void MapEditPreview::copyPreview(int, int, WCoord)

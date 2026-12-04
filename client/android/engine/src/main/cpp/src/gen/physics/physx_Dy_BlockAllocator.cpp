@@ -21,7 +21,9 @@ int physx::Dy::BlockAllocator::reserveFrictionData(unsigned int)
   return (int)0;
 }
 
-undefined4 physx::Dy::BlockAllocator::findInputPatches(unsigned char*)
+// ---- findInputPatches @ 0x01251254
+// 原库原样返回传入的补丁缓冲指针; 题头返回槽为 undefined4, 用整数地址转换承载.
+undefined4 physx::Dy::BlockAllocator::findInputPatches(unsigned char* patches)
 {
-  return (undefined4)0;
+  return static_cast<undefined4>(reinterpret_cast<uintptr_t>(patches));
 }

@@ -2,6 +2,7 @@
 // class: ActorFallingGravel
 #include "gen/th_abi.h"
 #include "gen/game/ActorFallingGravel.h"
+#include "gen/render/Ogre_CullResult.h"
 #include "gen/game/_rebuild32.h"
 
 typedef uintptr_t (*ui01_Fn)(...);
@@ -115,8 +116,17 @@ undefined4 ActorFallingGravel::canBeCollidedWith()
   return ((uint32_t)((*(unsigned int *)((char *)(const void *)this + 0x18))) >> (uint32_t)(0x1f));
 }
 
-void ActorFallingGravel::onCull(Ogre::CullResult*, Ogre::CullFrustum*)
+
+
+// ---- onCull @ 00db75a4 ----
+void ActorFallingGravel::onCull(Ogre::CullResult* arg1, Ogre::CullFrustum*)
 {
+  uintptr_t const e1b8 = *thAt<0x1b8, uintptr_t>(this);
+  if (e1b8 != 0) {
+    arg1->addRenderable((Ogre::GameScene *)*(uint32_t *)((char *)arg1 + 0x224),
+                        (Ogre::RenderableObject *)e1b8, 2, nullptr);
+  }
+  return;
 }
 
 // ---- getObjType @ 00db7414

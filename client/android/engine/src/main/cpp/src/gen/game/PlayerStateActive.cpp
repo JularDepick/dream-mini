@@ -25,9 +25,13 @@ PlayerStateActive::~PlayerStateActive()
 {
 }
 
+// ---- getActive @ 009815dc
 undefined1 PlayerStateActive::getActive()
 {
-  return (undefined1)0;
+  if (f0004_u8 != 0) {
+    return f0005_u8;
+  }
+  return 0;
 }
 
 // ---- getNeedSync @ 009815e8

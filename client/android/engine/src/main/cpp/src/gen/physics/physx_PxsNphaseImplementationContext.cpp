@@ -93,9 +93,11 @@ void physx::PxsNphaseImplementationContext::appendContactManagers()
 {
 }
 
-int physx::PxsNphaseImplementationContext::getNewContactManagerOutput(unsigned int)
+// ---- getNewContactManagerOutput @ 0x01300474
+// 原库返回 +0x44 槽值加上按索引取整后的偏移; 类多态, 逻辑偏移经 thAt<> 补偿.
+int physx::PxsNphaseImplementationContext::getNewContactManagerOutput(unsigned int index)
 {
-  return (int)0;
+  return *thAt<0x44, int>(this) + static_cast<int>((index & 0x7ffffff8u) * 2u);
 }
 
 void physx::PxsNphaseImplementationContext::getContactManagerOutputs()

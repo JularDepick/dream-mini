@@ -33,9 +33,11 @@ uint physx::pvdsdk::PvdImpl::isConnected(bool)
   return (uint)0;
 }
 
+// ---- getTransport @ 0x0160f830
+// 原库返回 +0x08 指针槽; PvdImpl 多态, 逻辑偏移经 thAt<> 补偿宿主虚表槽宽.
 undefined4 physx::pvdsdk::PvdImpl::getTransport()
 {
-  return (undefined4)0;
+  return *thAt<0x08, undefined4>(this);
 }
 
 void physx::pvdsdk::PvdImpl::getInstrumentationFlags()

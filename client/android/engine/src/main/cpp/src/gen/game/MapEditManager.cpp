@@ -85,8 +85,17 @@ uint MapEditManager::CheckEditParam(MAP_EDIT_PARAM*)
   return (uint)0;
 }
 
+// ---- ClearBlocks @ 0x0078ddbc ----
 void MapEditManager::ClearBlocks()
 {
+  uintptr_t const info = (uintptr_t)*thAt<0xc, uint32_t>(this);
+  if (info != 0 && *(uint32_t *)info == 2 && *(uint32_t *)(info + 8) == 7) {
+    uintptr_t const obj = (uintptr_t)*thAt<0x74, uint32_t>(this);
+    if (obj != 0) {
+      reinterpret_cast<void (*)()>(*(uint32_t *)(*(uint32_t *)obj + 0x24))();
+    }
+  }
+  return;
 }
 
 void MapEditManager::ClearCmdData(MAP_EDIT_CMD_DATA*, bool)
@@ -253,8 +262,42 @@ void MapEditManager::RevokeCmdByClient(int)
 {
 }
 
+// ---- SetAreaSize @ 0x0078caf8 ----
 void MapEditManager::SetAreaSize()
 {
+  int32_t *const sel = reinterpret_cast<int32_t *>((uintptr_t)*thAt<0x10, uint32_t>(this));
+  int32_t x = 1;
+  int32_t y = 1;
+  int32_t z = 1;
+  if ((sel[3] != 0) || (sel[4] != 0) || (sel[5] != 0)) {
+    if ((sel[6] != 0) || (sel[7] != 0) || (sel[8] != 0)) {
+      int32_t d = sel[3] - sel[6];
+      uint32_t s = (d < 0) ? 0xffffffffU : 0U;
+      x = (int32_t)(((uint32_t)d + s ^ s) + 1);
+      d = sel[5] - sel[8];
+      s = (uint32_t)d >> 31;
+      y = (int32_t)(((uint32_t)d + s ^ s) + 1);
+      d = sel[4] - sel[7];
+      s = (uint32_t)d >> 31;
+      z = (int32_t)(((uint32_t)d + s ^ s) + 1);
+    }
+    else if (sel[8] == 0) {
+      int32_t d = sel[3] - sel[0];
+      uint32_t s = (d < 0) ? 0xffffffffU : 0U;
+      x = (int32_t)(((uint32_t)d + s ^ s) + 1);
+      d = sel[5] - sel[2];
+      s = (uint32_t)d >> 31;
+      y = (int32_t)(((uint32_t)d + s ^ s) + 1);
+      d = sel[4] - sel[1];
+      s = (uint32_t)d >> 31;
+      z = (int32_t)(((uint32_t)d + s ^ s) + 1);
+    }
+  }
+  uintptr_t const dst = (uintptr_t)*thAt<0x8, uint32_t>(this);
+  *reinterpret_cast<int32_t *>(dst + 0xc) = x;
+  *reinterpret_cast<int32_t *>(dst + 0x10) = y;
+  *reinterpret_cast<int32_t *>(dst + 0x14) = z;
+  return;
 }
 
 void MapEditManager::SetBeginPos(WCoord pos, bool flag)
@@ -298,8 +341,27 @@ void MapEditManager::SetIsStartEdit(bool arg1)
   return;
 }
 
+// ---- Tick @ 0x0078d454 ----
 void MapEditManager::Tick()
 {
+  if ((*thAt<0x4, uint8_t>(this)) != 0) {
+    OrganizeEditParam();
+    SetCenterPos(true);
+    if (EditParamIsChanged() != 0) {
+      CopyEditParam();
+      UpdatePreview();
+    }
+    if (**reinterpret_cast<uint32_t **>((uintptr_t)this + 0xc) == 2) {
+      SetAreaSize();
+    }
+  }
+  uintptr_t p = (uintptr_t)this + 0x5c;
+  do {
+    uintptr_t const obj = (uintptr_t)*reinterpret_cast<uint32_t *>(p);
+    p = p + 4;
+    reinterpret_cast<void (*)()>(*reinterpret_cast<uint32_t *>(*reinterpret_cast<uint32_t *>(obj) + 0x1c))();
+  } while (p != (uintptr_t)this + 0x7c);
+  return;
 }
 
 undefined4 MapEditManager::UpdateCurPos()

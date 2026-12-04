@@ -40,8 +40,12 @@ void cv::ogl::Arrays::resetTexCoordArray()
   (thAt<0x40, cv::ogl::Buffer>(this))->release();
 }
 
+// ---- resetVertexArray @ 0x016c829c ----
+// 原库: 对 +0x4 的 Buffer 槽调 release, 再把 +0x0 的字清 0. Arrays 非多态, 用裸偏移.
 void cv::ogl::Arrays::resetVertexArray()
 {
+  reinterpret_cast<cv::ogl::Buffer*>(reinterpret_cast<unsigned char*>(this) + 4)->release();
+  *reinterpret_cast<unsigned int*>(this) = 0u;
 }
 
 // ---- setAutoRelease @ 0x016c85d0
