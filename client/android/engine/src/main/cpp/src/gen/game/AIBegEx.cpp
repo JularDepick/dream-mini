@@ -6,6 +6,8 @@
 #include "gen/game/ClientActor.h"
 #include "gen/game/ClientMob.h"
 #include "common/stubs.h"
+#include <cmath>
+#include <new>
 
 AIBegEx::AIBegEx()
 {
@@ -15,7 +17,7 @@ AIBegEx::AIBegEx()
 AIBegEx::~AIBegEx()
 {
   if (f0018_ptr) {
-    stub_func_0x00a379c4();
+    ::operator delete(reinterpret_cast<void *>(f0018_ptr));
   }
   AIBase::~AIBase();
 }

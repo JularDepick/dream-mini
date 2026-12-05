@@ -11,6 +11,7 @@
 #include "gen/net/RakNet_RakPeerInterface.h"
 
 #include <cstring>
+#include <sys/time.h>
 
 static intptr_t iRam00851ad0 = 0;
 static intptr_t iRam00851ad4 = 0;
@@ -173,7 +174,7 @@ RoomClient::RoomClient()
   // 未还原: *(undefined4 *)((int)param_1 + iRam00851b20) = 0;
   __nf<uint32_t>(this, 0x5a0) = 0;
   __unres((uintptr_t)((uintptr_t)this) + __unres(),0);
-  __unres(((uintptr_t)((uintptr_t)this) + 4),0,0x578);
+  memset((void *)((uintptr_t)this + 4),0,0x578);
   __nf<uint32_t>(this, 0x5d8) = 0;
   // 未还原: *(undefined4 *)((int)param_1 + iRam00851b24) = 0xffffffff;
   __nf<uint32_t>(this, 0x5e0) = -1;
@@ -4791,7 +4792,7 @@ void RoomClient::reqUploadRoomThumb(long long n1, int n2)
   __nf<uint32_t>(this, 0x688) = n2;
   __nf<uint32_t>(this, 0x68c) = x3;
   iVar1 = __unres();
-  __unres(((uintptr_t)auStack_118),0,0x100);
+  memset(auStack_118,0,0x100);
   iVar1 = iVar1 + 0x85123c;
   uVar3 = extraout_r1_00;
   if (((uint32_t)__unres()) == 1) {
@@ -7808,7 +7809,7 @@ undefined4 RoomClient::updateHeartbeatLan()
   uint8_t auStack_38[28];
   if (__nf<int32_t>(this, 0x4) != 0) {
   __unres();
-  __unres(&iStack_50,0);
+  ::gettimeofday(reinterpret_cast<struct timeval *>(&iStack_50),0);
   iVar4 = iStack_50 - ((uint32_t)__unres());
   iVar3 = iStack_4c;
   if (iStack_4c < __nf<int32_t>(this, 0x5a0)) {

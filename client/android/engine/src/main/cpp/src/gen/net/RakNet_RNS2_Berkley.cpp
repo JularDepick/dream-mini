@@ -70,7 +70,7 @@ int RakNet::RNS2_Berkley::BindShared(RakNet::RNS2_BerkleyBindParameters* p1, cha
   }
   iVar1 = 3;
   if (-1 < iVar2) {
-  __unres(((uintptr_t)((uintptr_t)this) + 40),p1,0x30);
+  memcpy((void *)((uintptr_t)this + 40),p1,0x30);
   iVar1 = 0;
   }
   }
@@ -262,7 +262,7 @@ void RakNet::RNS2_Berkley::RecvFromBlockingIPV4(RakNet::RNS2RecvStruct* p1)
   uStack_24 = 0x10;
   uStack_20 = 2;
   uVar2 = __unres();
-  iVar3 = __unres(uVar2,p1,iVar1,0,&uStack_20,&uStack_24);
+  iVar3 = ::recvfrom(uVar2,p1,iVar1,0,reinterpret_cast<struct sockaddr *>(&uStack_20),reinterpret_cast<socklen_t *>(&uStack_24));
   // 未还原: *(int *)(param_2 + iVar1) = iVar3;
   if (0 < iVar3) {
   uVar4 = __unres();
@@ -358,7 +358,7 @@ void RakNet::RNS2_Berkley::SetSocketOptions()
   uint32_t uStack_18 = 0;
   uint32_t uStack_14 = 0;
   uStack_18 = 0x40000;
-  __unres(__nf<uint32_t>(this, 0x24),1,8,&uStack_18,4);
+  ::setsockopt((int)__nf<uint32_t>(this, 0x24),1,8,(char const *)&uStack_18,4);
   uStack_18 = 0;
   __unres(__nf<uint32_t>(this, 0x24),1,0xd,&uStack_18,4);
   uStack_14 = 1;

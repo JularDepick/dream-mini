@@ -3,6 +3,7 @@
 #include "gen/net/HttpDownloadMgr.h"
 #include "gen/game/Ogre.h"
 #include "gen/net/netrt.h"
+#include <ctime>
 
 // ---- HttpDownloadMgr @ 0084ea88
 HttpDownloadMgr::HttpDownloadMgr()
@@ -159,7 +160,7 @@ void HttpDownloadMgr::clearOldTask()
   puStack_30 = 0;
   puStack_2c = 0;
   iStack_34 = 0;
-  iVar2 = __unres(0);
+  iVar2 = ::time(0);
   iVar11 = __nf<int32_t>(this, 0x140);
   iVar5 = ((uintptr_t)((uintptr_t)this) + 312);
   puVar3 = puStack_30;

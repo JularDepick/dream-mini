@@ -2,6 +2,7 @@
 // class: AIArrowAttack
 #include "gen/game/AIArrowAttack.h"
 #include "gen/game/NavigationPath.h"
+#include <cmath>
 
 AIArrowAttack::AIArrowAttack()
 {

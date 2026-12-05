@@ -2,6 +2,7 @@
 // class: AIAttractBlock
 #include "gen/game/AIAttractBlock.h"
 #include "gen/game/NavigationPath.h"
+#include <cmath>
 
 AIAttractBlock::AIAttractBlock()
 {

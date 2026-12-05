@@ -6,6 +6,7 @@
 #include "gen/game/ClientActor.h"
 #include "gen/game/ClientMob.h"
 #include "gen/game/ClientActorMgr.h"
+#include <cstring>
 
 AIEatFlower::AIEatFlower()
 {

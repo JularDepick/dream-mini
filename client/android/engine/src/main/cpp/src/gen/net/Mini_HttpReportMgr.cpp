@@ -656,7 +656,7 @@ if (0) {
   cVar3 = abStack_2c[0] * '\x04';
   uVar6 = (uint)abStack_2c[2];
   cVar2 = abStack_2c[2] * '@' + abStack_2c[3];
-  iVar5 = __unres(iVar5,iStack_34 + 3);
+  iVar5 = (int32_t)(uintptr_t)::realloc((void *)(uintptr_t)iVar5,iStack_34 + 3);
   // 未还原: *(char *)(iVar5 + iStack_34) = (char)((uVar8 & 0x3f) >> 4) + cVar3;
   // 未还原: *(char *)(iVar5 + iStack_34 + 1) = (char)((uVar6 & 0x3f) >> 2) + cVar4;
   // 未还原: *(char *)(iVar5 + iStack_34 + 2) = cVar2;
@@ -721,7 +721,7 @@ int Mini::HttpReportMgr::b64_encode(unsigned char const* p1, unsigned int n2)
   int32_t iVar7 = 0;
   uintptr_t pbVar8 = 0;
   uint8_t abStack_30[12];
-  iVar2 = __unres(0);
+  iVar2 = (uint32_t)(uintptr_t)malloc(0);
   if (iVar2 == 0) {
   iVar2 = 0;
   }
@@ -739,7 +739,7 @@ if (0) {
   abStack_30[6] = (abStack_30[1] & 0xf) * '\x04' + (abStack_30[2] >> 6);
   iVar6 = iVar7 + 4;
   abStack_30[7] = abStack_30[2] & 0x3f;
-  iVar2 = __unres(iVar2,iVar6);
+  iVar2 = (int32_t)(uintptr_t)::realloc((void *)(uintptr_t)iVar2,iVar6);
   iVar4 = __unres() + 0xf918ee;
   // 未还原: *(undefined1 *)(iVar2 + iVar7) = *(undefined1 *)(iVar4 + (uint)abStack_30[4]);
   iVar7 = iVar2 + iVar7;

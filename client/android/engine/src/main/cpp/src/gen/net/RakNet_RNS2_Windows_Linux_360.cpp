@@ -2,6 +2,7 @@
 // class: RakNet::RNS2_Windows_Linux_360
 #include "gen/net/RakNet_RNS2_Windows_Linux_360.h"
 #include "gen/net/netrt.h"
+#include <sys/socket.h>
 
 RakNet::RNS2_Windows_Linux_360::RNS2_Windows_Linux_360()
 {
@@ -23,7 +24,7 @@ int RakNet::RNS2_Windows_Linux_360::Send_Windows_Linux_360NoVDP(int n1, RakNet::
   aiStack_34[0] = -1;
   aiStack_34[1] = 4;
   uVar1 = __unres(puVar3);
-  iVar2 = __unres(((uintptr_t)this),uVar1,2,((uintptr_t)aiStack_34),((uintptr_t)((uintptr_t)aiStack_34) + (1) * 4));
+  iVar2 = ::getsockopt((int32_t)(uintptr_t)this,uVar1,2,reinterpret_cast<void *>(aiStack_34),reinterpret_cast<socklen_t *>(((uintptr_t)((uintptr_t)aiStack_34) + (1) * 4)));
   if (iVar2 != -1) {
   aiStack_34[2] = ((uint32_t)__unres());
   uVar1 = __unres(puVar3);

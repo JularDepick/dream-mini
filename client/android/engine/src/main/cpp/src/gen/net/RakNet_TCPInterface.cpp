@@ -9,6 +9,8 @@
 #include "gen/net/RakNet_StringCompressor.h"
 #include "gen/net/RakNet_StringTable.h"
 #include <stdlib.h>
+#include <sys/socket.h>
+#include <netdb.h>
 
 static intptr_t iRam0102c714 = 0;
 static intptr_t iRam0102c718 = 0;
@@ -660,7 +662,7 @@ void RakNet::TCPInterface::CreateListenSocket(unsigned short n1, unsigned short 
   uint32_t uStack_24 = 0;
   uint32_t uStack_20 = 0;
   uint32_t uStack_1c = 0;
-  iVar1 = __unres(2,1,0);
+  iVar1 = ::socket(2,1,0);
   uVar2 = 0;
   __nf<int32_t>(this, 0x28) = iVar1;
   if (iVar1 != -1) {
@@ -674,12 +676,12 @@ void RakNet::TCPInterface::CreateListenSocket(unsigned short n1, unsigned short 
   }
   uStack_28 = CONCAT22((uint16_t)((uintptr_t)n1 >> 8) | (uint16_t)(n1 << 8),(uint16_t)uStack_28 );
   __unres(iVar1,0,0);
-  iVar1 = __unres(__nf<uint32_t>(this, 0x28),&uStack_28,0x10);
+  iVar1 = ::bind(__nf<uint32_t>(this, 0x28),reinterpret_cast<struct sockaddr const *>(&uStack_28),0x10);
   if (iVar1 < 0) {
   uVar2 = 0;
   }
   else {
-  __unres(__nf<uint32_t>(this, 0x28),n2);
+  ::listen(__nf<uint32_t>(this, 0x28),n2);
   uVar2 = 1;
   }
   }
@@ -1326,7 +1328,7 @@ int RakNet::TCPInterface::SocketConnect(char const* p1, unsigned short n2, unsig
   uint32_t uStack_2c = 0;
   uint32_t uStack_28 = 0;
   uint32_t uStack_24 = 0;
-  iVar1 = __unres(p1);
+  iVar1 = (int32_t)(uintptr_t)::gethostbyname(p1);
   if (iVar1 == 0) {
   return 0;
   }
@@ -1343,7 +1345,7 @@ int RakNet::TCPInterface::SocketConnect(char const* p1, unsigned short n2, unsig
   uStack_2c = __unres(p4);
   }
   uStack_34 = 0x40000;
-  __unres(iVar2,1,8,&uStack_34,4);
+  ::setsockopt(iVar2,1,8,(char const *)&uStack_34,4);
 // 编译降级: __unres(&uStack_2c,*((uint32_t)__unres()),((uint32_t)__unres()));
   iVar8 = ((uintptr_t)((uintptr_t)this) + 408);
   __unres(iVar8);
@@ -1392,7 +1394,7 @@ int RakNet::TCPInterface::SocketConnect(char const* p1, unsigned short n2, unsig
   __nf<int32_t>(this, 0x190) = __nf<int32_t>(this, 0x190) + 1;
   LAB_0102cbb0:
   __unres(iVar8);
-  iVar1 = __unres(iVar2,&uStack_30,0x10);
+  iVar1 = ::connect(iVar2,reinterpret_cast<struct sockaddr const *>(&uStack_30),0x10);
   if (iVar1 != -1) {
   return iVar2;
   }

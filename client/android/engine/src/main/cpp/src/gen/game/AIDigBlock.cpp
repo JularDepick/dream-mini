@@ -5,6 +5,9 @@
 #include "gen/game/ClientActor.h"
 #include "gen/game/ClientMob.h"
 #include "common/stubs.h"
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
 
 AIDigBlock::AIDigBlock()
 {

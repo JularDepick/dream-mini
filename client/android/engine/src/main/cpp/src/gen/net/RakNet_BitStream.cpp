@@ -1000,7 +1000,7 @@ void RakNet::BitStream::Write(RakNet::BitStream *p1, unsigned int n2)
   if (((p1->f0008_u32 & 7) == 0) && ((this->f0000_u32 & 7) == 0)) {
   uVar4 = x2 >> 3;
   uVar5 = p1->f0008_u32 >> 3;
-  __unres((this->f0000_u32 >> 3) + (uint32_t)(uintptr_t)this->f000c_ptr,(uint32_t)(uintptr_t)p1->f000c_ptr + uVar5,uVar4);
+  memcpy((void *)((this->f0000_u32 >> 3) + (uint32_t)(uintptr_t)this->f000c_ptr),(void const *)((uint32_t)(uintptr_t)p1->f000c_ptr + uVar5),uVar4);
   p1->f0008_u32 = (uVar5 + uVar4) * 8;
   x2 = x2 + uVar4 * -8;
 // 编译降级: this->f0000_u32 = (uint32_t)(uVar4 * 8 + *((uintptr_t)this));
