@@ -1892,7 +1892,7 @@ uint32_t ActorHorse::interact(uintptr_t p1, bool b2, bool b3) {
      (iVar1 = stub_ClientPlayer_getUin(__b_p1), iVar1 == fld_0x2f4_i32())) {
     uVar2 = stub_ClientPlayer_getCurToolID(__b_p1);
     iVar1 = ClientMonster::isBreedItem(uVar2);
-    if ((0 < iVar1) || (*__ptr<int *>(fld_0x210_u32()) == iRam00d01d18)) {
+    if ((0 < iVar1) || (*__ptr<int *>(fld_0x210_u32()) == 3407u)) {
       uVar2 = ClientMonster::interact(__b_p1, 0, 0);
       return uVar2;
     }

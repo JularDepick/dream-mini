@@ -3021,7 +3021,7 @@ uint32_t ClientActorMgr::performWorldGenSpawnOne(uintptr_t p1, int n2, int n3, i
       do {
         uStack_5c = 0;
         do {
-          if (iVar2 == iRam00d69948) {
+          if (iVar2 == 3107u) {
             uStack_68 = ((World *)(uintptr_t)(fld_0x0_u32()))->getMiddleSolidOrLiquidBlock((int)(uVar7), (int)(iVar8));
             bVar1 = true;
 LAB_00d69866:

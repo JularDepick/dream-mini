@@ -412,11 +412,11 @@ void ActorTrader::tick() {
   ClientMonster::tick();
   iVar1 = *(int *)(uintptr_t)(**(int **)(uintptr_t)(iRam00d191ec + 0xd1919e) + 0x134);
   if (fld_0x2e4_i32() == 1) {
-    if (fld_0x2e8_i32() + iRam00d191f4 < iVar1) {
+    if (fld_0x2e8_i32() + 60000u < iVar1) {
       ClientActor::setNeedClear(0);
     }
   }
-  else if ((fld_0x2e4_i32() == 2) && (fld_0x2e8_i32() + iRam00d191f0 < iVar1)) {
+  else if ((fld_0x2e4_i32() == 2) && (fld_0x2e8_i32() + 24000u < iVar1)) {
     ClientActor::setNeedClear(0);
   }
 }

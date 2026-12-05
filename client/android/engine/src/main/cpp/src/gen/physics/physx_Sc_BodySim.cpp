@@ -4,6 +4,7 @@
 #include "gen/physics/physx_ptr_slot.h"
 #include "gen/physics/physx_Sc_ShapeSim.h"
 #include "gen/physics/physx_Sc_Scene.h"
+#include "gen/physics/physx_IG_SimpleIslandManager.h"
 #include "gen/th_abi.h"
 
 #include <cstddef>
@@ -168,8 +169,17 @@ void physx::Sc::BodySim::postSwitchToKinematic()
 {
 }
 
+// ---- putToSleep @ 0x0128d0d4 ----
+// 原库: 先 setActive(false), 再用 Scene+0x3e8 的 SimpleIslandManager 槽让 +0x90 的节点睡眠, 最后清 mBodyFlags 的 0x0600 位.
 void physx::Sc::BodySim::putToSleep()
 {
+  setActive(false, 0);
+  const unsigned char* scene = static_cast<const unsigned char*>(physx_rt::ptrSlotGet(*thAt<0x28, unsigned int>(this)));
+  physx::IG::SimpleIslandManager* manager = static_cast<physx::IG::SimpleIslandManager*>(physx_rt::ptrSlotGet(*reinterpret_cast<const unsigned int*>(scene + 1000)));
+  physx::IG::NodeIndex node = {};
+  *reinterpret_cast<unsigned int*>(&node) = f0090_u32;
+  manager->putNodeToSleep(node);
+  mBodyFlags = static_cast<unsigned short>(mBodyFlags & 0xf9ffu);
 }
 
 // ---- resetSleepFilter @ 0x0128b488

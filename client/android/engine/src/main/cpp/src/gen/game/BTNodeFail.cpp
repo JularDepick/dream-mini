@@ -21,9 +21,11 @@ int BTNodeFail::GetType() const
   return (int)(uintptr_t)"BTNodeFail";
 }
 
-undefined4 BTNodeFail::RunActive(BTNodeRunData const&)
+undefined4 BTNodeFail::RunActive(BTNodeRunData const& a1)
 {
-  return (undefined4)0;
+  uint32_t rc = BTNodeSingle::RunActive(a1);
+  if (rc == 0) rc = 1;
+  return (undefined4)rc;
 }
 
 static_assert(sizeof(BTNodeFail_layout32) == 56, "sizeof mismatch for BTNodeFail");

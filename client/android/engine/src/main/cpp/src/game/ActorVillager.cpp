@@ -1242,7 +1242,7 @@ uint32_t ActorVillager::giveTool(uintptr_t p1) {
   }
   sVar1 = (short)fld_0x2f0_u32();
   if (sVar1 == 1) {
-    if (*piVar3 == iRam00d49090) {
+    if (*piVar3 == 11021u) {
       return 0;
     }
     uVar12 = piVar3[0x11];
@@ -1560,7 +1560,7 @@ LAB_00d4960a:
           else {
             iVar3 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(fld_0x0_u32() + 0x240)))(this));
           }
-          if (iVar3 != iRam00d4988c) goto LAB_00d497ca;
+          if (iVar3 != 3202u) goto LAB_00d497ca;
         }
         iVar3 = fld_0xb3_u32();
       }

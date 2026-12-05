@@ -10036,7 +10036,7 @@ bool ActorVehicleAssemble::checkPlayerIsInRange(int n1) {
   int *piVar5;
 
   piVar5 = (decltype(piVar5))(uintptr_t)(*(int **)(uintptr_t)(iRam00d262d8 + 0xd26262));
-  if ((*piVar5 == 0) || (iVar1 = stub_ClientPlayer_getCurToolID(), iVar1 != iRam00d262dc)) {
+  if ((*piVar5 == 0) || (iVar1 = stub_ClientPlayer_getCurToolID(), iVar1 != 11101u)) {
     *(uint8_t *)(uintptr_t)(((uintptr_t)this) + iRam00d262e0) = 0;
     return false;
   }
@@ -10784,7 +10784,7 @@ LAB_00d26f3c:
     uVar1 = 0;
   }
   else {
-    if (*(int *)(uintptr_t)(iVar5 + 0x28) != iRam00d26f4c) {
+    if (*(int *)(uintptr_t)(iVar5 + 0x28) != 1090u) {
       piVar4 = (int *)(uintptr_t)(iVar5 + 0x58);
       do {
         if (piVar4 == (int *)(uintptr_t)(iVar5 + iVar2 + 0x28)) goto LAB_00d26f3c;

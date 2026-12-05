@@ -136,9 +136,12 @@ undefined4 BlockSensorValue::convertDataByRotate(int, int)
   return (undefined4)0;
 }
 
-undefined4 BlockSensorValue::convertDirToData(int, int)
+undefined4 BlockSensorValue::convertDirToData(int arg1, int arg2)
 {
-  return (undefined4)0;
+  if ((arg1 & 7) < 4) {
+    arg1 = (arg1 & 0xc) + (arg1 & 7);
+  }
+  return (undefined4)arg1;
 }
 
 // ---- getBlockGeomID @ 0x006e16f0

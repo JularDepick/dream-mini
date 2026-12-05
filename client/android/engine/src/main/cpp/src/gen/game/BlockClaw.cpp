@@ -94,9 +94,9 @@ undefined4 BlockClaw::canAttachedToMecha(int, DirectionType, int, int)
   return 1;
 }
 
-undefined4 BlockClaw::convertDirToData(int, int)
+undefined4 BlockClaw::convertDirToData(int arg1, int arg2)
 {
-  return (undefined4)0;
+  return (undefined4)arg1;
 }
 
 undefined4 BlockClaw::newObject()

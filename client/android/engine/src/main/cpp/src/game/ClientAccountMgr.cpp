@@ -3442,7 +3442,7 @@ uint32_t ClientAccountMgr::getCurWorldPassPortEndTime(int64_t v1) {
       iVar4 = iVar3;
     } while (*piVar1 != 0);
 LAB_00a02632:
-    if (((((uintptr_t)this) + iRam00a02650 != iVar4) &&
+    if (((((uintptr_t)this) + 2404u != iVar4) &&
         (iVar2 = *(int *)(uintptr_t)(iVar4 + 0x14), iVar2 == v3 || iVar2 < v3)) &&
        ((iVar2 != v3 || (*(uint *)(uintptr_t)(iVar4 + 0x10) <= v2)))) {
       return *(uint32_t *)(uintptr_t)(iVar4 + 0x18);
@@ -4098,7 +4098,7 @@ uint32_t ClientAccountMgr::addAttentionIds(int64_t v1) {
   puVar2 = (decltype(puVar2))(uintptr_t)(__ptr<uint32_t *>(fld_0xcc_u32()));
   uStack_20 = v2;
   uStack_1c = v3;
-  if (iRam00a03978 < (int)(uintptr_t)puVar2 - iVar1) {
+  if (2047u < (int)(uintptr_t)puVar2 - iVar1) {
     puVar5 = (decltype(puVar5))(uintptr_t)((uint32_t *)(uintptr_t)(iVar1 + 8));
     puVar4 = (decltype(puVar4))(uintptr_t)(puVar5);
     if ((puVar2 != puVar5) && (puVar4 = puVar2,(( (int)(uintptr_t)puVar2 - (int)(uintptr_t)puVar5 )>> 3) != 0)) {

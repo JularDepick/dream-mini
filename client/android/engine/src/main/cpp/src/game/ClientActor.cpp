@@ -3677,7 +3677,7 @@ int ClientActor::mountActor(ClientActor *p1, bool b2, int n3) {
   stub_Ogre_LogMessage(iRam00d5228c + 0xd5203e, n3);
   iVar1 = getRidingActor();
   if (((fld_0x38_i32() == __fldd((uintptr_t)__b_p1, (0x38) * 4)) && (fld_0x3c_i32() == __fldd((uintptr_t)__b_p1, (0x39) * 4)))
-     && (iVar4 = ((ClientActor *)__b_p1)->getDefID(), iVar4 != iRam00d5229c)) {
+     && (iVar4 = ((ClientActor *)__b_p1)->getDefID(), iVar4 != 4002u)) {
     if (iVar7 != 0) {
       return 0;
     }
@@ -4183,7 +4183,7 @@ LAB_00d5288e:
     }
     if (uVar11 < 0x1d) goto LAB_00d5291c;
     uVar1 = (intptr_t)puVar5[0xe];
-    if ((uVar1 != 0) && (*(int *)((intptr_t)__b_p1 + uVar1) == iRam00d528fc)) goto LAB_00d528c8;
+    if ((uVar1 != 0) && (*(int *)((intptr_t)__b_p1 + uVar1) == 7167u)) goto LAB_00d528c8;
     pcVar10 = *(FnPtr_t *)(fld_0x0_u32() + 0x1a8);
     if (uVar1 == 0) goto LAB_00d52924;
     uVar4 = *(uint32_t *)((intptr_t)__b_p1 + uVar1);

@@ -192,9 +192,6 @@ extern "C" int stub_func_0x01871e10(...) { return 0; }
 extern "C" int stub_func_0x01871e84(...) { return 0; }
 extern "C" int stub_func_0x01871f40(...) { return 0; }
 extern "C" int stub_func_0x018722e4(...) { return 0; }
-extern "C" int stub_func_0x0188441c(...) { return 0; }
-extern "C" int stub_func_0x01884ef8(...) { return 0; }
-extern "C" int stub_func_0x018858cc(...) { return 0; }
 extern "C" int stub_jsonxx_Object_operator_lshift(...) { return 0; }
 extern "C" int stub_vector_downward_reallocate(...) { return 0; }
 extern "C" int v2(...) { return 0; }

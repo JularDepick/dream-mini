@@ -4,6 +4,8 @@
 
 #include "gen/physics/physx_ptr_slot.h"
 
+#include "gen/physics/physx_Sc_ConstraintSim.h"
+
 #include <stddef.h>
 
 physx::Sc::ConstraintCore::ConstraintCore()
@@ -70,7 +72,14 @@ void physx::Sc::ConstraintCore::setMinResponseThreshold(float threshold)
   }
 }
 
-undefined4 physx::Sc::ConstraintCore::updateConstants(void*)
+// ---- updateConstants @ 0x0128d818 ----
+// 原库: mConstraintSim 空则直接返回 0, 否则通过 4 字节槽调用 ConstraintSim::setConstantsLL 并返回 1.
+undefined4 physx::Sc::ConstraintCore::updateConstants(void* sim)
 {
-  return (undefined4)0;
+  if (mConstraintSim == 0)
+  {
+    return (undefined4)0;
+  }
+  static_cast<physx::Sc::ConstraintSim*>(physx_rt::ptrSlotGet(mConstraintSim))->setConstantsLL(sim);
+  return (undefined4)1;
 }

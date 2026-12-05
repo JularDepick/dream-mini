@@ -210,7 +210,7 @@ uint32_t ActorNpc::init(int n1) {
     iVar2 = this->newActorBody();
     fld_0x70_u32() = iVar2;
     iVar6 = *(int *)(uintptr_t)fld_0x210_u32();
-    if (iVar6 == iRam00d10288) {
+    if (iVar6 == 3837u) {
       cVar5 = '\x01';
     }
     else {

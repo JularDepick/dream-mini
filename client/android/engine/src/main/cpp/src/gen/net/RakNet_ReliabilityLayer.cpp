@@ -2745,14 +2745,14 @@ void RakNet::ReliabilityLayer::InsertIntoSplitPacketList(RakNet::InternalPacket*
   // 未还原: *(int *)(iStack_30 + 0x18) = iVar11 * 8;
 // 编译降级: *((uint32_t)__unres()) = 0x1e;
   auStack_2c[0] = ((uint32_t)__unres());
-  __unres(((uint32_t)__unres()) + 1,((uintptr_t)auStack_2c),4);
+  memcpy((void *)(((uint32_t)__unres()) + 1),(void const *)((uintptr_t)auStack_2c),4);
   iVar11 = iStack_30;
   auStack_2c[0] = ((uint32_t)__unres());
-  __unres(((uint32_t)__unres()) + 5,((uintptr_t)auStack_2c),4);
+  memcpy((void *)(((uint32_t)__unres()) + 5),(void const *)((uintptr_t)auStack_2c),4);
   auStack_2c[0] = ((uint32_t)__unres()) + 7U >> 3;
-  __unres(((uint32_t)__unres()) + 9,((uintptr_t)auStack_2c),4);
+  memcpy((void *)(((uint32_t)__unres()) + 9),(void const *)((uintptr_t)auStack_2c),4);
   iVar1 = ((uint32_t)__unres());
-  __unres(((uint32_t)__unres()) + 0xd,((uint32_t)__unres()), ((uint32_t)__unres()) + 7U >> 3);
+  memcpy((void *)(((uint32_t)__unres()) + 0xd),(void const *)((uint32_t)__unres()), ((uint32_t)__unres()) + 7U >> 3);
 // 编译降级: __unres()<__unres()*>::__unres(((uintptr_t)this),&iStack_30,iVar2,0xc80);
   }
   }

@@ -72,8 +72,11 @@ undefined4 physx::NpShape::getReferenceCount() const
   return mRefCount;
 }
 
+// ---- acquireReference @ 0x011da538 ----
+// 原库: +0x10 的引用计数执行 4 字节原子加 1.
 void physx::NpShape::acquireReference()
 {
+  physx::shdfnd::atomicIncrement(reinterpret_cast<int*>(&mRefCount));
 }
 
 // ---- getGeometryType @ 0x011da300
@@ -352,8 +355,16 @@ void physx::NpShape::importExtraData(physx::PxDeserializationContext& p1)
 {
 }
 
+// ---- incMeshRefCount @ 0x011dbbb8 ----
+// 原库: getMeshRefCountable 为 0 时返回; 否则对返回对象 +4 的引用计数原子加 1.
 void physx::NpShape::incMeshRefCount()
 {
+  int* mesh = reinterpret_cast<int*>(getMeshRefCountable());
+  if (mesh == 0)
+  {
+    return;
+  }
+  physx::shdfnd::atomicIncrement(reinterpret_cast<int*>(mesh + 1));
 }
 
 // ---- isWritable @ 0x011dbb80

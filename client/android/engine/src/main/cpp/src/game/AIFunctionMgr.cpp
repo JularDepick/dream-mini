@@ -2328,7 +2328,7 @@ joined_r0x00a5813e:
           if ((iVar5 != 0) &&
              (iStack_34 = iVar10, iStack_30 = iVar12, iStack_2c = iVar9,
              iVar5 = ((FnPtr_t)(*(void **)(uintptr_t)(*piVar1 + 0x30)))(piVar1,&iStack_34),
-             *(int *)(uintptr_t)(iVar5 + 8) == iRam00a58258)) {
+             *(int *)(uintptr_t)(iVar5 + 8) == 801u)) {
             piVar6 = (decltype(piVar6))(uintptr_t)((int *)(uintptr_t)((FnPtr_t)(*(void **)(uintptr_t)(**(int **)(uintptr_t)(__b_p1 + 0x90) + 0xa4)))());
             iStack_34 = iVar10;
             iStack_30 = iVar12;
@@ -3681,7 +3681,7 @@ void AIFunctionMgr::setSleeping(uintptr_t p1, bool b2) {
     else {
       *(uint *)(uintptr_t)(iVar1 + 0x98) = *(uint *)(uintptr_t)(iVar1 + 0x98) | 0x100;
       stub_ClientMob_updateBound(iVar1);
-      if ((iVar2 == iRam00a59aa8) && (*(int *)(uintptr_t)(iVar1 + 0x70) != 0)) {
+      if ((iVar2 == 582u) && (*(int *)(uintptr_t)(iVar1 + 0x70) != 0)) {
         stub_ActorBody_show(*(int *)(uintptr_t)(iVar1 + 0x70), 0, 0);
       }
     }

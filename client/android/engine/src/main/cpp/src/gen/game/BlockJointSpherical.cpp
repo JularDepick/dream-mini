@@ -101,9 +101,9 @@ undefined4 BlockJointSpherical::canAttachedToMecha(int, DirectionType, int, int)
   return 1;
 }
 
-undefined4 BlockJointSpherical::convertDirToData(int, int)
+undefined4 BlockJointSpherical::convertDirToData(int arg1, int arg2)
 {
-  return (undefined4)0;
+  return (undefined4)arg1;
 }
 
 undefined4 BlockJointSpherical::newObject()

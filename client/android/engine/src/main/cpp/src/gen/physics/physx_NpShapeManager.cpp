@@ -77,8 +77,21 @@ void physx::NpShapeManager::getWorldBounds(physx::PxRigidActor const&)
 {
 }
 
+// ---- importExtraData @ 0x011dd034 ----
+// 原库: 先调用内嵌 PtrTable 的反序列化, 再按 +0x0c 的条目数对齐上下文 +4 游标并写回本对象 +0x08.
 void physx::NpShapeManager::importExtraData(physx::PxDeserializationContext& p1)
 {
+  unsigned char* self = reinterpret_cast<unsigned char*>(this);
+  unsigned char* ctx = reinterpret_cast<unsigned char*>(&p1);
+  static_cast<physx::Cm::PtrTable*>(static_cast<void*>(self))->importExtraData(p1);
+  const unsigned int count = static_cast<unsigned int>(*reinterpret_cast<const unsigned short*>(self + 0x0c));
+  if (count < 2)
+  {
+    return;
+  }
+  const unsigned int aligned = (*reinterpret_cast<const unsigned int*>(ctx + 4) + 0xfu) & 0xfffffff0u;
+  *reinterpret_cast<unsigned int*>(ctx + 4) = aligned + count * 4u;
+  *reinterpret_cast<unsigned int*>(self + 8) = aligned;
 }
 
 void physx::NpShapeManager::markAllSceneQueryForUpdate(physx::Sq::SceneQueryManager&, physx::PxRigidActor const&)

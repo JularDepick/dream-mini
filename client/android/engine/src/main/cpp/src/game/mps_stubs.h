@@ -611,7 +611,5 @@ extern "C" intptr_t stub_func_0x01871c44(...);
 extern "C" intptr_t stub_func_0x01871e10(...);
 extern "C" intptr_t stub_func_0x01871e84(...);
 extern "C" intptr_t stub_func_0x018722e4(...);
-extern "C" intptr_t stub_func_0x01884ef8(...);
-extern "C" intptr_t stub_func_0x018858cc(...);
 
 #endif

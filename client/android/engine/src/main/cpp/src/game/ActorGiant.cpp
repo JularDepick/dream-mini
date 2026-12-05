@@ -684,7 +684,7 @@ void ActorGiant::onDie() {
   else {
 LAB_00cf7726:
     iVar2 = *piVar9;
-    if ((iVar2 != 0) && (iVar6 = *(int *)(uintptr_t)fld_0x328_u32(), iVar6 == iRam00cf7964)) {
+    if ((iVar2 != 0) && (iVar6 = *(int *)(uintptr_t)fld_0x328_u32(), iVar6 == 3514u)) {
       iVar5 = fld_0x50_u32();
       if (fld_0x54_u32() != 0 || iVar5 != 0) {
         iVar5 = stub_ClientPlayer_getUin();

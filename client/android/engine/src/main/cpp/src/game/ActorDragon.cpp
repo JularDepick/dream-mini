@@ -484,7 +484,7 @@ LAB_00ceb0a6:
     goto LAB_00ceb08e;
   }
   stub_ActorBody_setCurAnim(fld_0x70_u32(), 0, 0);
-  if (*(int *)(uintptr_t)fld_0x268_u32() == iRam00ceb604) {
+  if (*(int *)(uintptr_t)fld_0x268_u32() == 3502u) {
     __idivmod(fld_0x234_u32(), 0x28);
     iVar1 = extraout_r1_01;
 LAB_00ceb5ca:
@@ -1532,7 +1532,7 @@ void ActorDragon::setNewTarget() {
     iVar1 = GenRandomInt_2(uRam00ceaed4, uRam00ceaed8);
     iVar2 = iVar2 + iVar1;
     iVar1 = 200;
-    if ((199 < iVar2) && (iVar1 = iVar2, iRam00ceaedc < iVar2)) {
+    if ((199 < iVar2) && (iVar1 = iVar2, 25500u < iVar2)) {
       iVar1 = iRam00ceaedc;
     }
     fld_0x250_i32() = iVar1;

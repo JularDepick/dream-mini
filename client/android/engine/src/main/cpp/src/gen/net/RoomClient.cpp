@@ -7976,7 +7976,7 @@ void RoomClient::updateNearbyLanRoom(tagRoomInfo const& p1)
   // 未还原: *piVar20 = *(int *)(*(int *)((int)auStack_224 + iVar9) + iRam0085f594) + 0xc;
   // 未还原: *(int **)(iVar15 + 0x38) = piVar20;
   }
-  uVar17 = __unres(((uintptr_t)((uintptr_t)&p1 + 10)));
+  uVar17 = strlen((char const *)((uintptr_t)((uintptr_t)&p1 + 10)));
   __unres(piVar20,((uintptr_t)((uintptr_t)&p1 + 10)),uVar17);
   // 未还原: *(uint *)(iVar15 + 8) = *(uint *)(iVar15 + 8) | 0x100;
   piVar20 = ((uint32_t)__unres());
@@ -7985,7 +7985,7 @@ void RoomClient::updateNearbyLanRoom(tagRoomInfo const& p1)
   // 未还原: *piVar20 = *(int *)(*(int *)((int)auStack_224 + iVar8) + iRam0085f594) + 0xc;
   // 未还原: *(int **)(iVar15 + 0x3c) = piVar20;
   }
-  uVar17 = __unres((uintptr_t)((uintptr_t)((uintptr_t)&p1 + 0x5a)));
+  uVar17 = strlen((char const *)((uintptr_t)((uintptr_t)((uintptr_t)&p1 + 0x5a))));
   __unres(piVar20,(uintptr_t)((uintptr_t)((uintptr_t)&p1 + 0x5a)),uVar17);
   // 未还原: *(uint *)(iVar15 + 8) = *(uint *)(iVar15 + 8) | 0x200;
   piVar20 = ((uint32_t)__unres());
@@ -7994,7 +7994,7 @@ void RoomClient::updateNearbyLanRoom(tagRoomInfo const& p1)
   // 未还原: *piVar20 = *(int *)(*(int *)((int)auStack_224 + iVar7) + iRam0085f594) + 0xc;
   // 未还原: *(int **)(iVar15 + 0x40) = piVar20;
   }
-  uVar17 = __unres(((uintptr_t)((uintptr_t)&p1 + 0x23)));
+  uVar17 = strlen((char const *)((uintptr_t)((uintptr_t)&p1 + 0x23)));
   __unres(piVar20,((uintptr_t)((uintptr_t)&p1 + 0x23)),uVar17);
   // 未还原: *(uint *)(iVar15 + 8) = *(uint *)(iVar15 + 8) | 0x400;
   piVar20 = ((uint32_t)__unres());
@@ -8003,7 +8003,7 @@ void RoomClient::updateNearbyLanRoom(tagRoomInfo const& p1)
   // 未还原: *piVar20 = *(int *)(*(int *)((int)auStack_224 + iVar6) + iRam0085f594) + 0xc;
   // 未还原: *(int **)(iVar15 + 0x44) = piVar20;
   }
-  uVar17 = __unres(((uintptr_t)((uintptr_t)&p1 + 0x26)));
+  uVar17 = strlen((char const *)((uintptr_t)((uintptr_t)&p1 + 0x26)));
   __unres(piVar20,((uintptr_t)((uintptr_t)&p1 + 0x26)),uVar17);
   // 未还原: *(uint *)(iVar15 + 8) = *(uint *)(iVar15 + 8) | 0x800;
   piVar20 = ((uint32_t)__unres());
@@ -8012,7 +8012,7 @@ void RoomClient::updateNearbyLanRoom(tagRoomInfo const& p1)
   // 未还原: *piVar20 = *(int *)(*(int *)((int)auStack_224 + iVar5) + iRam0085f594) + 0xc;
   // 未还原: *(int **)(iVar15 + 0x48) = piVar20;
   }
-  uVar17 = __unres(((uintptr_t)((uintptr_t)&p1 + 0x58)));
+  uVar17 = strlen((char const *)((uintptr_t)((uintptr_t)&p1 + 0x58)));
   __unres(piVar20,((uintptr_t)((uintptr_t)&p1 + 0x58)),uVar17);
   piVar20 = ((uint32_t)__unres());
   // 未还原: *(undefined4 *)(iVar15 + 0x4c) = param_2[0x152];
@@ -8089,7 +8089,7 @@ void RoomClient::updateNearbyLanRoom(tagRoomInfo const& p1)
   // 未还原: *puVar1 = 0x66;
   // 未还原: *(short *)(&uStack00000016 + iVar11) = sVar12 + 6;
   // 未还原: *(short *)(&param_11 + iVar11) = sVar12;
-  __unres(((uintptr_t)&uStack0000001a + iVar11),0,0x10000);
+  memset((void *)((uintptr_t)&uStack0000001a + iVar11),0,0x10000);
   __unres(iVar13,((uintptr_t)&uStack0000001a + iVar11),sVar12);
   __unres();
   uVar17 = __unres();

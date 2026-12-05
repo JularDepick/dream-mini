@@ -218,7 +218,7 @@ void ActorEarthCoreMan::tick() {
         iStack_2c = iVar1 + iStack_2c;
         iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)fld_0x90_u32() + 0x3c)))((int *)(uintptr_t)fld_0x90_u32(),&iStack_34));
         if ((((((iVar1 == 100) || (iVar1 == 0x65)) || (iVar1 == 0x6a)) ||
-             ((iVar1 == 0x6b || (iVar1 == iRam00cef164)))) ||
+             ((iVar1 == 0x6b || (iVar1 == 834u)))) ||
             ((iVar1 == 0xf2 || ((iVar1 == 0xef || (iVar1 == 0xe6)))))) || (iVar1 == 0xe9)) {
           fld_0x2e4_u32() = iVar1;
           iVar1 = (uintptr_t)(((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)fld_0x90_u32() + 0x40)))((int *)(uintptr_t)fld_0x90_u32(),&iStack_34));
@@ -468,7 +468,7 @@ int ActorEarthCoreMan::shouldAttackPlayer(uintptr_t p1) {
   iVar1 = (uintptr_t)(((ClientPlayer *)__b_p1)->isInvulnerable((uintptr_t)(this)));
   if (((iVar1 == 0) && (iVar1 = ((ClientPlayer *)__b_p1)->isDead(), iVar1 == 0)) &&
      (iVar1 = ((FnPtr_t)(*(void **)(uintptr_t)(*(int *)(uintptr_t)__fldd((uintptr_t)__b_p1, (0x2c) * 4) + 0x38)))((int *)(uintptr_t)__fldd((uintptr_t)__b_p1, (0x2c) * 4),0),
-     iVar1 != iRam00cee618)) {
+     iVar1 != 9999u)) {
     iVar2 = stub_ActorLiving_isActorInLookDir(__b_p1, this, uRam00cee61c, 0);
     iVar1 = 0;
     if ((iVar2 != 0) && (iVar2 = stub_ActorLiving_canActorBeSeen(__b_p1, this), iVar2 != 0)) {
