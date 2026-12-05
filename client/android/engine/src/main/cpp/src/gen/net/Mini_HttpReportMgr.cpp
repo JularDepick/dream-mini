@@ -1346,7 +1346,7 @@ int Mini::HttpReportMgr::encrypt(char const* p1, unsigned int* p2)
   }
   else {
   // 未还原: *puVar3 = uVar1;
-  __unres(puVar3 + 1,p1,uVar1);
+  memcpy((void *)(puVar3 + 1),(void const *)p1,uVar1);
   uVar1 = __unres(((uintptr_t)this));
   __unres(((uintptr_t)this),puVar3,uVar2 >> 2,uVar1);
   iVar4 = __unres(((uintptr_t)this),puVar3,uVar2);
