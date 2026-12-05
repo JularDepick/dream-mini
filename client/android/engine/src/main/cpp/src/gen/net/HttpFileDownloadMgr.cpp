@@ -3,6 +3,7 @@
 #include "gen/net/HttpFileDownloadMgr.h"
 #include "gen/net/netrt.h"
 #include "gen/net/HttpFileTask.h"
+#include <stdio.h>
 
 namespace {
 
@@ -495,7 +496,7 @@ undefined4 HttpFileDownloadMgr::init()
   uStack_2c = 0;
   uStack_28 = 0;
   uStack_24 = 0;
-  __unres(&uStack_34,iVar2,iVar4);
+  sprintf((char *)&uStack_34,(char const *)(uintptr_t)iVar2,iVar4);
   iVar4 = iVar4 + 1;
   __unres(__nf<int32_t>(this, 0x1c) + iVar5,&uStack_34);
   iVar5 = iVar5 + 0x4c;

@@ -8,6 +8,9 @@
 #include <string.h>
 #include <stdio.h>
 
+// ARM EABI float helpers used by decompiled call sites (C linkage).
+extern "C" float __aeabi_ui2f(uint32_t u);
+
 static intptr_t iRam010111d8 = 0;
 static intptr_t iRam010111dc = 0;
 static intptr_t iRam01011238 = 0;
@@ -890,7 +893,7 @@ int RakNet::BitStream::ReadFloat16(float& p1, float f2, float f3)
   iVar1 = __unres(((uintptr_t)this),((uintptr_t)auStack_22),0x10,1);
   }
   if (iVar1 != 0) {
-  uVar2 = __unres(auStack_22[0]);
+  uVar2 = (uint32_t)__aeabi_ui2f(auStack_22[0]);
   uVar2 = __unres(uVar2,__unres());
   uVar3 = __unres(f3,f2);
   uVar2 = __unres(uVar2,uVar3);
@@ -1283,7 +1286,7 @@ void RakNet::BitStream::WriteFloat16(float f1, float f2, float f3)
   uintptr_t puVar5 = 0;
   uint16_t uStack_1c = 0;
   uint16_t auStack_1a[4];
-  uVar1 = __unres(f1,f2);
+  uVar1 = (uint32_t)(f1 - f2);
   uVar1 = __unres(uVar1,__unres());
   uVar2 = __unres(f3,f2);
   uVar1 = __unres(uVar1,uVar2);

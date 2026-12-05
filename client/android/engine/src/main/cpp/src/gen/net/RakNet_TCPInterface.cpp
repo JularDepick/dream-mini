@@ -11,6 +11,7 @@
 #include <stdlib.h>
 #include <sys/socket.h>
 #include <netdb.h>
+#include <arpa/inet.h>
 
 static intptr_t iRam0102c714 = 0;
 static intptr_t iRam0102c718 = 0;
@@ -671,7 +672,7 @@ void RakNet::TCPInterface::CreateListenSocket(unsigned short n1, unsigned short 
   uStack_1c = 0;
   uStack_28 = 2;
   if ((p4 != 0) && (((uint32_t)__unres()) != '\0')) {
-  uStack_24 = __unres(p4);
+  uStack_24 = (uint32_t)::inet_addr(p4);
   iVar1 = __nf<int32_t>(this, 0x28);
   }
   uStack_28 = CONCAT22((uint16_t)((uintptr_t)n1 >> 8) | (uint16_t)(n1 << 8),(uint16_t)uStack_28 );
