@@ -56,7 +56,7 @@ physx::PxPhysics* physx::NpScene::getPhysics()
 // ---- vt[8] ----
 unsigned int physx::NpScene::getTimestamp() const
 {
-  return (unsigned int)0;
+  return *thAt<0x460, unsigned int>(this);
 }
 
 // ---- vt[9] ----
@@ -140,7 +140,7 @@ unsigned int physx::NpScene::getActiveActors(unsigned int&)
 // ---- vt[22] ----
 unsigned int physx::NpScene::getNbArticulations() const
 {
-  return (unsigned int)0;
+  return *thAt<0x175c, unsigned int>(this);
 }
 
 // ---- vt[23] ----
@@ -152,7 +152,7 @@ unsigned int physx::NpScene::getArticulations(physx::PxArticulationBase**, unsig
 // ---- vt[24] ----
 unsigned int physx::NpScene::getNbConstraints() const
 {
-  return (unsigned int)0;
+  return *thAt<0x1728, unsigned int>(this);
 }
 
 // ---- vt[25] ----
@@ -164,7 +164,7 @@ unsigned int physx::NpScene::getConstraints(physx::PxConstraint**, unsigned int,
 // ---- vt[26] ----
 unsigned int physx::NpScene::getNbAggregates() const
 {
-  return (unsigned int)0;
+  return *thAt<0x1784, unsigned int>(this);
 }
 
 // ---- vt[27] ----
@@ -212,7 +212,8 @@ void physx::NpScene::setSimulationEventCallback(physx::PxSimulationEventCallback
 // ---- vt[34] ----
 physx::PxSimulationEventCallback* physx::NpScene::getSimulationEventCallback() const
 {
-  return 0;
+  return reinterpret_cast<physx::PxSimulationEventCallback*>(
+      physx_rt::ptrSlotGet(*thAt<0x948, unsigned int>(this)));
 }
 
 // ---- vt[35] ----
@@ -230,13 +231,17 @@ void physx::NpScene::setCCDContactModifyCallback(physx::PxCCDContactModifyCallba
 // ---- vt[37] ----
 physx::PxContactModifyCallback* physx::NpScene::getContactModifyCallback() const
 {
-  return 0;
+  return reinterpret_cast<physx::PxContactModifyCallback*>(
+      physx_rt::ptrSlotGet(*reinterpret_cast<unsigned int const*>(
+          static_cast<unsigned char const*>(physx_rt::ptrSlotGet(*thAt<0x3f0, unsigned int>(this))) + 0x3fc)));
 }
 
 // ---- vt[38] ----
 physx::PxCCDContactModifyCallback* physx::NpScene::getCCDContactModifyCallback() const
 {
-  return 0;
+  return reinterpret_cast<physx::PxCCDContactModifyCallback*>(
+      physx_rt::ptrSlotGet(*reinterpret_cast<unsigned int const*>(
+          static_cast<unsigned char const*>(physx_rt::ptrSlotGet(*thAt<0x3fc, unsigned int>(this))) + 0x78)));
 }
 
 // ---- vt[39] ----
@@ -248,7 +253,8 @@ void physx::NpScene::setBroadPhaseCallback(physx::PxBroadPhaseCallback*)
 // ---- vt[40] ----
 physx::PxBroadPhaseCallback* physx::NpScene::getBroadPhaseCallback() const
 {
-  return 0;
+  return reinterpret_cast<physx::PxBroadPhaseCallback*>(
+      physx_rt::ptrSlotGet(*thAt<0x94c, unsigned int>(this)));
 }
 
 // ---- vt[41] ----
@@ -260,25 +266,28 @@ void physx::NpScene::setFilterShaderData(void const*, unsigned int)
 // ---- vt[42] ----
 void const* physx::NpScene::getFilterShaderData() const
 {
-  return 0;
+  return reinterpret_cast<void const*>(
+      physx_rt::ptrSlotGet(*thAt<0x89c, unsigned int>(this)));
 }
 
 // ---- vt[43] ----
 unsigned int physx::NpScene::getFilterShaderDataSize() const
 {
-  return (unsigned int)0;
+  return *thAt<0x8a0, unsigned int>(this);
 }
 
 // ---- vt[44] ----
 void* physx::NpScene::getFilterShader() const
 {
-  return 0;
+  return reinterpret_cast<void*>(
+      physx_rt::ptrSlotGet(*thAt<0x8a8, unsigned int>(this)));
 }
 
 // ---- vt[45] ----
 physx::PxSimulationFilterCallback* physx::NpScene::getFilterCallback() const
 {
-  return 0;
+  return reinterpret_cast<physx::PxSimulationFilterCallback*>(
+      physx_rt::ptrSlotGet(*thAt<0x8ac, unsigned int>(this)));
 }
 
 // ---- vt[46] ----
@@ -503,7 +512,7 @@ void physx::NpScene::setDynamicTreeRebuildRateHint(unsigned int)
 // ---- vt[80] ----
 unsigned int physx::NpScene::getDynamicTreeRebuildRateHint() const
 {
-  return (unsigned int)0;
+  return *thAt<0x1644, unsigned int>(this);
 }
 
 // ---- vt[81] ----
@@ -564,7 +573,7 @@ void physx::NpScene::overlap(physx::PxGeometry const&, physx::PxTransform const&
 // ---- vt[90] ----
 unsigned int physx::NpScene::getSceneQueryStaticTimestamp() const
 {
-  return (unsigned int)0;
+  return *thAt<0x15f0, unsigned int>(this);
 }
 
 // ---- vt[91] ----
@@ -642,19 +651,22 @@ void physx::NpScene::setNbContactDataBlocks(unsigned int)
 // ---- vt[103] ----
 unsigned int physx::NpScene::getNbContactDataBlocksUsed() const
 {
-  return (unsigned int)0;
+  return *reinterpret_cast<unsigned int const*>(
+      static_cast<unsigned char const*>(physx_rt::ptrSlotGet(*thAt<0x3f0, unsigned int>(this))) + 0xb0);
 }
 
 // ---- vt[104] ----
 unsigned int physx::NpScene::getMaxNbContactDataBlocksUsed() const
 {
-  return (unsigned int)0;
+  return *reinterpret_cast<unsigned int const*>(
+      static_cast<unsigned char const*>(physx_rt::ptrSlotGet(*thAt<0x3f0, unsigned int>(this))) + 0xb4);
 }
 
 // ---- vt[105] ----
 unsigned int physx::NpScene::getContactReportStreamBufferSize() const
 {
-  return (unsigned int)0;
+  return *reinterpret_cast<unsigned int const*>(
+      static_cast<unsigned char const*>(physx_rt::ptrSlotGet(*thAt<0x898, unsigned int>(this))) + 0x38);
 }
 
 // ---- vt[106] ---- @ 0x011c6960
@@ -674,7 +686,12 @@ void physx::NpScene::setSolverBatchSize(unsigned int batchSize)
 // ---- vt[107] ----
 unsigned int physx::NpScene::getSolverBatchSize() const
 {
-  return (unsigned int)0;
+  if ((*thAt<0x15cc, unsigned int>(this) & 0x10u) == 0u)
+  {
+    return *reinterpret_cast<unsigned int const*>(
+        static_cast<unsigned char const*>(physx_rt::ptrSlotGet(*thAt<0x40c, unsigned int>(this))) + 0x68);
+  }
+  return *thAt<0x15c0, unsigned int>(this);
 }
 
 // ---- vt[108] ---- @ 0x011c69ac
@@ -694,7 +711,12 @@ void physx::NpScene::setSolverArticulationBatchSize(unsigned int batchSize)
 // ---- vt[109] ----
 unsigned int physx::NpScene::getSolverArticulationBatchSize() const
 {
-  return (unsigned int)0;
+  if ((*thAt<0x15cc, unsigned int>(this) & 0x80u) == 0u)
+  {
+    return *reinterpret_cast<unsigned int const*>(
+        static_cast<unsigned char const*>(physx_rt::ptrSlotGet(*thAt<0x40c, unsigned int>(this))) + 0x6c);
+  }
+  return *thAt<0x15c0, unsigned int>(this);
 }
 
 // ---- vt[110] ----

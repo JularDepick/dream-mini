@@ -29,7 +29,7 @@ public:
   virtual undefined4 getGravityFactor(bool);  // vt[27]
   virtual void moveEntityWithHeading(float, float);  // vt[28]
   virtual void doPickThrough();  // vt[33]
-  virtual void getAddMotion();  // vt[34]
+  virtual WCoord getAddMotion();  // vt[34], sret 12B
   virtual void setAddMotion(WCoord&);  // vt[35]
   // ---- non-virtual member functions ----
   void attachPhysActor();  // 0x0097ef14

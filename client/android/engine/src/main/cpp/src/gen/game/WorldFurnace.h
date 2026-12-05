@@ -37,8 +37,8 @@ public:
   virtual undefined4 getGridNum();  // vt[79]
   // ---- non-virtual member functions ----
   void addHeatOnce();  // 0x0071fbd0
-  void getHeatPercent();  // 0x0071ff2c
-  void getMeltTicksPercent();  // 0x0071ff50
+  float getHeatPercent();  // 0x0071ff2c
+  float getMeltTicksPercent();  // 0x0071ff50
   void meltOnce();  // 0x00728ec4
   void onHeatOnOff();  // 0x0071fd28
   // ---- fields (offset / type / confidence), from struct-extract ----

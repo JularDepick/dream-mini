@@ -38,7 +38,9 @@ struct BodySim32
   unsigned short solverIterationCounts; // +0x5e
   unsigned char _pad_0060[4];
   unsigned int solverBodySlot;         // +0x64
-  unsigned char _pad_0068[0x30];
+  unsigned char _pad_0068[0x28];
+  unsigned int islandNodeIndexBits;    // +0x90 原始位, getInternalIslandNodeIndex 右移 7 取
+  unsigned char _pad_0094[4];
   unsigned int islandNodeIndex;        // +0x98
 };
 struct SolverBody32
@@ -155,9 +157,16 @@ bool physx::Sc::BodyCore::getHasValidKinematicTarget() const
   return false;
 }
 
+// ---- getInternalIslandNodeIndex @ 0x01289854
+// 原库: iVar1 = getSim(); 空槽返回 0x1ffffff, 否则取 sim+0x90 再逻辑右移 7 位.
 uint physx::Sc::BodyCore::getInternalIslandNodeIndex()
 {
-  return (uint)0;
+  const BodySim32* const sim = simOf(getSim());
+  if (sim == 0)
+  {
+    return 0x1ffffffu;
+  }
+  return sim->islandNodeIndexBits >> 7;
 }
 
 // 低层体存在且 +0x1f == 1 时返回它 +0x20 的地址, 否则返回本体 +0x80.

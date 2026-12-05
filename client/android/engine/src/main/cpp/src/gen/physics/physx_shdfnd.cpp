@@ -79,9 +79,17 @@ void physx::shdfnd::atomicIncrement(int volatile* p)
   __sync_add_and_fetch(const_cast<int*>(p), 1);
 }
 
-int physx::shdfnd::atomicMax(int volatile*, int)
+int physx::shdfnd::atomicMax(int volatile* p, int v)
 {
-  return (int)0;
+  int oldValue = *p;
+  int exchanged;
+  do
+  {
+    oldValue = *p;
+    const int candidate = oldValue < v ? v : oldValue;
+    exchanged = physx::shdfnd::atomicCompareExchange(p, candidate, oldValue);
+  } while (oldValue != exchanged);
+  return *p;
 }
 
 // ---- disableFPExceptions @ 0x0163255c

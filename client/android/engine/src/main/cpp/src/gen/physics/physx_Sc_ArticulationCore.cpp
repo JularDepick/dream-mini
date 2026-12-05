@@ -202,9 +202,13 @@ int physx::Sc::ArticulationCore::getCacheDataSize() const
   return static_cast<physx::Sc::ArticulationSim*>(physx_rt::ptrSlotGet(mArticulation))->getCacheDataSize();
 }
 
-undefined2 physx::Sc::ArticulationCore::getCacheLinkCount(physx::Dy::FsData const&)
+// ---- getCacheLinkCount @ 0x0128586c
+// 原库: return *(ushort *)(param_2 + 4); 形参 FsData 在本工程只有前置声明,
+// 按引用对象的裸字节偏移读, 不做不完整类型的成员访问.
+undefined2 physx::Sc::ArticulationCore::getCacheLinkCount(physx::Dy::FsData const& data)
 {
-  return (undefined2)0;
+  return *reinterpret_cast<undefined2 const*>(
+      reinterpret_cast<unsigned char const*>(&data) + 4);
 }
 
 // ---- getCoefficientMatrixSize @ 0x01285a78

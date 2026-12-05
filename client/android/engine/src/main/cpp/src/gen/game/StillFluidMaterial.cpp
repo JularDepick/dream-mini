@@ -25,8 +25,12 @@ int StillFluidMaterial::getClassName() const
 
 undefined4 StillFluidMaterial::getTickRandomly()
 {
-  return (undefined4)0;
+
+  /* 原库取 this+8 的流体号交给 FluidBlockMaterial::isLava. */
+  FluidBlockMaterial::isLava(*(int *)((char *)this + 8));
+  return 0;
 }
+
 
 void StillFluidMaterial::blockTick(World*, WCoord const&)
 {
@@ -53,8 +57,10 @@ undefined4 StillFluidMaterial::isFlowMaterial()
 
 uint StillFluidMaterial::isFlammable(World*, WCoord const&)
 {
+
   return (uint)0;
 }
+
 
 // ---- newObject @ 006c55c8 ----
 int * StillFluidMaterial::newObject()

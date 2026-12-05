@@ -45,8 +45,10 @@ undefined4 SolidBlockMaterial::isOpaqueCube()
 
 undefined4 SolidBlockMaterial::getRenderType()
 {
+
   return (undefined4)0;
 }
+
 
 // ---- canBlocksMovement @ 006c0900
 uint SolidBlockMaterial::canBlocksMovement(World* arg1, WCoord const& arg2)
@@ -56,8 +58,11 @@ uint SolidBlockMaterial::canBlocksMovement(World* arg1, WCoord const& arg2)
 
 undefined4 SolidBlockMaterial::canAttachedToMecha(int, DirectionType, int, int)
 {
-  return (undefined4)0;
+
+  /* 原库读 this+8 的方块号与 199 比较. */
+  return 199 < *(int *)((char *)this + 8);
 }
+
 
 undefined4 SolidBlockMaterial::coverNeighbor(int, SolidBlockMaterial*, int, DirectionType)
 {

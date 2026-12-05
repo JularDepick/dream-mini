@@ -16,7 +16,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~MechaSection();  // vt[0..1]
   virtual int getWorld();  // vt[2]
-  virtual void getOrigin();  // vt[3]
+  virtual WCoord getOrigin();  // vt[3], sret 12B
   virtual undefined4 getBiomeGen(WCoord const&);  // vt[4]
   virtual uint16_t *getBlock(int, int, int);  // vt[5]
   virtual int getNeighborBlock(WCoord const&, DirectionType);  // vt[6]

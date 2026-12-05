@@ -2,6 +2,7 @@
 // class: SkyPlane
 #include "gen/game/SkyPlane.h"
 #include "gen/render/Ogre_ColourValue.h"
+#include "gen/th_abi.h"
 #include "gen/game/ClientActor.h"
 #include "gen/game/FloatingTextMgr.h"
 #include "gen/physics/physx_BigConvexData.h"
@@ -52,7 +53,9 @@ void SkyPlane::OnCloudGenOutput()
 
 void SkyPlane::RenderCloud(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 {
+
 }
+
 
 void SkyPlane::RenderMoon(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 {
@@ -60,7 +63,9 @@ void SkyPlane::RenderMoon(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 
 void SkyPlane::RenderSky(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 {
+
 }
+
 
 void SkyPlane::RenderSun(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&)
 {
@@ -98,16 +103,32 @@ undefined4 SkyPlane::getNumSunFlare()
 
 undefined4 SkyPlane::getSkyFogColor(Ogre::Vector3 const&)
 {
+
   return (undefined4)0;
 }
 
-void SkyPlane::getSkyLight()
+Ogre::ColourValue SkyPlane::getSkyLight()
 {
+
+  Ogre::ColourValue out;
+  out.mR = *thAt<0x16c, float>(this);
+  out.mG = *thAt<0x170, float>(this);
+  out.mB = *thAt<0x174, float>(this);
+  out.mA = *thAt<0x178, float>(this);
+  return out;
 }
 
-void SkyPlane::getSunDirect()
+
+Ogre::Vector3 SkyPlane::getSunDirect()
 {
+
+  Ogre::Vector3 out;
+  out.x = *thAt<0x118, float>(this);
+  out.y = *thAt<0x11c, float>(this);
+  out.z = *thAt<0x120, float>(this);
+  return out;
 }
+
 
 // ---- getSunFOV @ 00dee6a8
 undefined4 SkyPlane::getSunFOV()
@@ -117,7 +138,9 @@ undefined4 SkyPlane::getSunFOV()
 
 void SkyPlane::getSunPosition(Ogre::Camera*)
 {
+
 }
+
 
 int SkyPlane::loadDayNightColor(char const*)
 {

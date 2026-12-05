@@ -52,8 +52,15 @@ int ActorFlySnakeGod::getObjType()
   return 0x44;
 }
 
-void ActorFlySnakeGod::saveBossData(WorldBossData*)
+void ActorFlySnakeGod::saveBossData(WorldBossData* a2)
 {
+  uint32_t *const out = reinterpret_cast<uint32_t *>(a2);
+  out[0] = **(uint32_t **)rbGetPtrSlot(f025c_ptr);
+  out[2] = f022c_u32;
+  out[1] = *(uint32_t const *)((uintptr_t)rbGetPtrSlot(f00b0_ptr) + 8);
+  out[3] = f0278_u32;
+  out[4] = f027c_u32;
+  out[5] = f0280_u32;
 }
 
 void ActorFlySnakeGod::loadBossData(WorldBossData*)

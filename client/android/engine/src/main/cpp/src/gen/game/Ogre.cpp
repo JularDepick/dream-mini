@@ -1042,7 +1042,7 @@ void Ogre::addForceAtPosInternal(physx::PxRigidBody&, physx::PxVec3 const&, phys
 {
 }
 
-void Ogre::alloc(unsigned int)
+void * Ogre::alloc(unsigned int)
 {
 }
 
@@ -1250,7 +1250,7 @@ void Ogre::release(void*)
 {
 }
 
-void Ogre::resize(void*, unsigned int)
+void * Ogre::resize(void*, unsigned int)
 {
 }
 

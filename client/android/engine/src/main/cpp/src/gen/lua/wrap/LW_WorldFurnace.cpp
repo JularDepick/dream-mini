@@ -11,8 +11,8 @@ int lw_00c2acec(lua_State *L) {
   ++::LuaWrap::g_calls;
   WorldFurnace *self = (WorldFurnace *)::LuaWrap::Self(L, 1, "WorldFurnace");
   if (!self) return ::LuaWrap::MissSelf();
-  self->getMeltTicksPercent();
-  return 0;
+  float const r = self->getMeltTicksPercent();
+  return ::LuaWrap::PushNum(L, (double)r);
 }
 
 // 0x00c2ad68  ClientToLua:1975  WorldFurnace::getHeatPercent  [骨架空体]
@@ -20,8 +20,8 @@ int lw_00c2ad68(lua_State *L) {
   ++::LuaWrap::g_calls;
   WorldFurnace *self = (WorldFurnace *)::LuaWrap::Self(L, 1, "WorldFurnace");
   if (!self) return ::LuaWrap::MissSelf();
-  self->getHeatPercent();
-  return 0;
+  float const r = self->getHeatPercent();
+  return ::LuaWrap::PushNum(L, (double)r);
 }
 
 }  // namespace LuaWrapFn

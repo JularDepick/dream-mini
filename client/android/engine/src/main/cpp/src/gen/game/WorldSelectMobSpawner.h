@@ -32,7 +32,7 @@ public:
   virtual void setIsFirstSpawn(bool);  // vt[88]
   virtual undefined1 getIsFirstSpawn();  // vt[89]
   virtual undefined4 getSpawnWorld();  // vt[90]
-  virtual void getSpawnCenter();  // vt[91]
+  virtual WCoord getSpawnCenter();  // vt[91], sret 12B
   virtual undefined4 checkDataValid();  // vt[92]
   virtual void _vt93();  // vt[93] unresolved
   virtual void _vt94();  // vt[94] unresolved own=typeinfo for WorldSelectMobSpawner
@@ -162,7 +162,7 @@ class WorldSelectMobSpawner_subvt1
 {
 public:
   virtual void getSpawnWorld();  // vt[0] non-virtual thunk to WorldSelectMobSpawner::getSpawnWorld()
-  virtual void getSpawnCenter();  // vt[1] non-virtual thunk to WorldSelectMobSpawner::getSpawnCenter()
+  virtual WCoord getSpawnCenter();  // vt[1] non-virtual thunk to WorldSelectMobSpawner::getSpawnCenter(), sret 12B
   virtual void checkDataValid();  // vt[2] non-virtual thunk to WorldSelectMobSpawner::checkDataValid()
   virtual void initSpawnDelay();  // vt[3] MobSpawnerBase::initSpawnDelay()
   virtual void _vt4();  // vt[4] unresolved

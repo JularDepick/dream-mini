@@ -15,7 +15,7 @@ public:
   virtual ~PlayerSetter();  // vt[0..1]
   // ---- non-virtual member functions ----
   void InitAttrWithDefualt(int);  // 0x0079e270
-  void getBaseAttr(PRIME_ATTR_TYPE);  // 0x0079e3e4
+  float getBaseAttr(PRIME_ATTR_TYPE);  // 0x0079e3e4
   undefined4 getBaseItem(int);  // 0x007a2d6c
   bool getCustomFuncState(int);  // 0x0079e3c4
   bool getPermitState(int);  // 0x0079e3a4

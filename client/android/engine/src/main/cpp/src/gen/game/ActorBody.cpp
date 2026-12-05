@@ -247,7 +247,9 @@ undefined4 ActorBody::getModelData()
 
 undefined4 ActorBody::getMotionCount()
 {
-  return (undefined4)0;
+  uint32_t const e = *thAt<0x60, uint32_t>(this);
+  if (e == 0) return (undefined4)0;
+  return (undefined4)reinterpret_cast<Ogre::Entity *>(rbGetPtrSlot(e))->getMotionCount();
 }
 
 undefined4 ActorBody::getMotionNameByIndex(int, int)
@@ -304,9 +306,11 @@ int * ActorBody::getWorldMatrix()
   return (int *)((char *)puVar1 + 0x3c);
 }
 
-undefined4 ActorBody::hasAnimPlaying(int)
+undefined4 ActorBody::hasAnimPlaying(int a2)
 {
-  return (undefined4)0;
+  if (*thAt<0x60, uint32_t>(this) == 0 || (uint)a2 >= 0x79) return (undefined4)0;
+  undefined4 const id = this->seqType2ID(a2);
+  return reinterpret_cast<Ogre::Entity *>(rbGetPtrSlot(*thAt<0x60, uint32_t>(this)))->hasAnimPlaying((int)id);
 }
 
 undefined4 ActorBody::hasWeaponAnimPlaying(int)

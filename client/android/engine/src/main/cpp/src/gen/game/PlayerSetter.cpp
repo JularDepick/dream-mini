@@ -21,8 +21,9 @@ void PlayerSetter::InitAttrWithDefualt(int)
   return;
 }
 
-void PlayerSetter::getBaseAttr(PRIME_ATTR_TYPE)
+float PlayerSetter::getBaseAttr(PRIME_ATTR_TYPE attr)
 {
+  return (float)(int16_t)*(uint16_t *)((char *)this + 0x14 + (int)attr * 2);
 }
 
 undefined4 PlayerSetter::getBaseItem(int)

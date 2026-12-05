@@ -31,8 +31,10 @@ void PlayerAttrib::tick()
 
 uint PlayerAttrib::attackedFrom(OneAttackData&, ClientActor*)
 {
+
   return (uint)0;
 }
+
 
 void PlayerAttrib::resetByToggleGameMakerMode()
 {
@@ -89,11 +91,15 @@ undefined4 PlayerAttrib::damageEquipItem(EQUIP_SLOT_TYPE, int)
 
 void PlayerAttrib::dropEquipItems()
 {
+
 }
+
 
 void PlayerAttrib::dropEquipItemsToChest(int)
 {
+
 }
+
 
 // ---- getEquipGrid @ 0x00cc2ce4
 undefined4 PlayerAttrib::getEquipGrid(EQUIP_SLOT_TYPE p1)
@@ -114,8 +120,10 @@ void PlayerAttrib::SyncWeaponEnchantEffect()
 
 undefined4 PlayerAttrib::getKnockback(ATTACK_TYPE, ATTACK_TARGET_TYPE)
 {
+
   return (undefined4)0;
 }
+
 
 void PlayerAttrib::damageArmor(float, ClientActor*)
 {
@@ -131,7 +139,9 @@ void PlayerAttrib::addItemAttAction(int)
 
 void PlayerAttrib::addLevelModelExp(int)
 {
+
 }
+
 
 // ---- autoAddCurShortcutItem @ 0x00cc2f1c ----
 void PlayerAttrib::autoAddCurShortcutItem(int arg1)
@@ -233,12 +243,17 @@ int PlayerAttrib::getFoodLevel()
 
 int PlayerAttrib::getFoodMaxLevel()
 {
+
   return (int)0;
 }
 
-void PlayerAttrib::getFoodSatLevel()
+
+int32_t PlayerAttrib::getFoodSatLevel()
 {
+
+  return (int32_t)*thAt<0xa8, float>(this);
 }
+
 
 void PlayerAttrib::getItemAttAction(_cg_tmpl_std_vector_int_std_allocator_int&)
 {

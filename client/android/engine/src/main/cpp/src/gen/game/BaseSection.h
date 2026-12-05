@@ -14,7 +14,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   virtual ~BaseSection();  // vt[0..1]
   virtual int getWorld() = 0;  // vt[2] descendant own=__cxa_pure_virtual
-  virtual void getOrigin() = 0;  // vt[3] descendant own=__cxa_pure_virtual
+  virtual WCoord getOrigin() = 0;  // vt[3] descendant own=__cxa_pure_virtual, sret 12B
   virtual undefined4 getBiomeGen(WCoord const&) = 0;  // vt[4] descendant own=__cxa_pure_virtual
   virtual uint16_t *getBlock(int, int, int) = 0;  // vt[5] descendant own=__cxa_pure_virtual
   virtual int getNeighborBlock(WCoord const&, DirectionType) = 0;  // vt[6] descendant own=__cxa_pure_virtual

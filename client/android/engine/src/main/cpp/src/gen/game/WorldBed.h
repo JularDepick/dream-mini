@@ -22,7 +22,7 @@ public:
   virtual undefined4 save(flatbuffers::FlatBufferBuilder&);  // vt[17] aligned-to-base:WorldContainer
   virtual undefined4 load(void const*);  // vt[18]
   // ---- non-virtual member functions ----
-  void getEffectPos(int);  // 0x00722cfc
+  WCoord getEffectPos(int);  // 0x00722cfc, sret 12B
   void setBedStatus(short);  // 0x00723030
   void stopBedEffect();  // 0x00723010
   void stopBedEffectByBlockdata(int);  // 0x00722f80

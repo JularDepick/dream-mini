@@ -23,6 +23,11 @@ void ComponentLocoMotion::attachPhysActor(int)
 
 void ComponentLocoMotion::detachPhysActor()
 {
+  uint32_t const actor = *thAt<0xf4, uint32_t>(this);
+  if (actor != 0) {
+    reinterpret_cast<Ogre::PhysXScene *>((uintptr_t)(*(uint32_t *)((uintptr_t)*thAt<0xa0, uint32_t>(this) + 0x5c)))->DeleteRigidActor(reinterpret_cast<Ogre::RigidBaseActor *>((uintptr_t)actor));
+    *thAt<0xf4, uint32_t>(this) = 0;
+  }
 }
 
 void ComponentLocoMotion::attachPhysJoint(Ogre::RigidDynamicActor*)

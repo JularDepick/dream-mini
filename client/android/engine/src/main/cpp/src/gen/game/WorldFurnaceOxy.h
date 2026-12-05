@@ -30,7 +30,7 @@ public:
   virtual undefined4 getAttrib(int);  // vt[40] aligned-to-base:WorldFurnace
   // ---- non-virtual member functions ----
   undefined4 GetDegree();  // 0x00720664
-  void GetOxygenValue();  // 0x00720654
+  float GetOxygenValue();  // 0x00720654
   void ShowCover();  // 0x0072024c
   void addHeatOnce();  // 0x007200d8
   void deleteOxy();  // 0x007203b8

@@ -33,8 +33,8 @@ public:
   Ogre::ColourValue getDayNightColor(DAYNIGHT_COLOR, float);  // 0x00dee708, sret 16B
   undefined4 getNumSunFlare();  // 0x00dee704
   undefined4 getSkyFogColor(Ogre::Vector3 const&);  // 0x00dee838
-  void getSkyLight();  // 0x00dedc00
-  void getSunDirect();  // 0x00dee6b0
+  Ogre::ColourValue getSkyLight();  // 0x00dedc00, sret 16B
+  Ogre::Vector3 getSunDirect();  // 0x00dee6b0, sret 12B
   undefined4 getSunFOV();  // 0x00dee6a8
   void getSunPosition(Ogre::Camera*);  // 0x00dee6c8
   int loadDayNightColor(char const*);  // 0x00deebb0

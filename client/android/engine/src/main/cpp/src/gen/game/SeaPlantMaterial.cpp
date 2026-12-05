@@ -66,9 +66,10 @@ undefined4 SeaPlantMaterial::hasDestroyScore(int arg1)
   return (arg1 == 0xf);
 }
 
-undefined4 SeaPlantMaterial::coverNeighbor(int, SolidBlockMaterial*, int, DirectionType)
+undefined4 SeaPlantMaterial::coverNeighbor(int p1, SolidBlockMaterial* p2, int p3, DirectionType p4)
 {
-  return (undefined4)0;
+  uint32_t v = *reinterpret_cast<uint32_t *>((uintptr_t)p2 + 8);
+  return (undefined4)(v - 3u < 2u);
 }
 
 // ---- newObject @ 006c41f0 ----

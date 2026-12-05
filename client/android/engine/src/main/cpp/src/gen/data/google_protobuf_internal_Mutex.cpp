@@ -24,7 +24,8 @@ google::protobuf::internal::Mutex::~Mutex()
   delete mu_;
 }
 
-// ---- AssertHeld @ 0x01640358 (2 字节: 仅 bx lr)
+// ---- AssertHeld @ 0x01640358
+// 原库为 2 字节 bx lr; release 构建下不做运行时断言.
 void google::protobuf::internal::Mutex::AssertHeld()
 {
 }

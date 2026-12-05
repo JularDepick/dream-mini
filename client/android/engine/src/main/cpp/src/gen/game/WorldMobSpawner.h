@@ -22,7 +22,7 @@ public:
   virtual undefined4 load(void const*);  // vt[18]
   virtual void updateTick();  // vt[26]
   virtual undefined4 getSpawnWorld();  // vt[86]
-  virtual void getSpawnCenter();  // vt[87]
+  virtual WCoord getSpawnCenter();  // vt[87], sret 12B
   virtual void checkDataValid();  // vt[88]
   virtual void _vt89();  // vt[89] unresolved
   virtual void _vt90();  // vt[90] unresolved own=typeinfo for WorldMobSpawner
@@ -113,7 +113,7 @@ class WorldMobSpawner_subvt1
 {
 public:
   virtual void getSpawnWorld();  // vt[0] non-virtual thunk to WorldMobSpawner::getSpawnWorld()
-  virtual void getSpawnCenter();  // vt[1] non-virtual thunk to WorldMobSpawner::getSpawnCenter()
+  virtual WCoord getSpawnCenter();  // vt[1] non-virtual thunk to WorldMobSpawner::getSpawnCenter(), sret 12B
   virtual void checkDataValid();  // vt[2] non-virtual thunk to WorldMobSpawner::checkDataValid()
   virtual void initSpawnDelay();  // vt[3] MobSpawnerBase::initSpawnDelay()
   virtual void _vt4();  // vt[4] unresolved

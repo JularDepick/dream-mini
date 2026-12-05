@@ -94,8 +94,9 @@ undefined4 WorldFurnaceOxy::GetDegree()
   return (undefined4)0;
 }
 
-void WorldFurnaceOxy::GetOxygenValue()
+float WorldFurnaceOxy::GetOxygenValue()
 {
+  return (float)*thAt<0x118, int32_t>(this);
 }
 
 void WorldFurnaceOxy::ShowCover()

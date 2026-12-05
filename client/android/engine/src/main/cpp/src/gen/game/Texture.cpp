@@ -60,8 +60,58 @@ void Texture::CopyMembers(Texture*)
 {
 }
 
-void Texture::CopyNineSquareUV(Texture*)
+void Texture::CopyNineSquareUV(Texture* p1)
 {
+  uintptr_t src = (uintptr_t)this;
+  uintptr_t dst = (uintptr_t)p1;
+  int16_t s1 = *reinterpret_cast<int16_t *>(src + 0xe8);
+  int16_t s2 = *reinterpret_cast<int16_t *>(src + 0xea);
+  int16_t s3 = static_cast<int16_t>(s1 * 2);
+  int16_t s5 = static_cast<int16_t>(s2 * 2);
+  *reinterpret_cast<uint32_t *>(dst + 0xc0) = *reinterpret_cast<uint32_t *>(src + 0xc0);
+  *reinterpret_cast<uint32_t *>(dst + 0xc4) = *reinterpret_cast<uint32_t *>(src + 0xc4);
+  *reinterpret_cast<uint32_t *>(dst + 200) = *reinterpret_cast<uint32_t *>(src + 200);
+  *reinterpret_cast<uint32_t *>(dst + 0xcc) = *reinterpret_cast<uint32_t *>(src + 0xcc);
+  *reinterpret_cast<uint16_t *>(dst + 0x154) = *reinterpret_cast<uint16_t *>(src + 0x154);
+  *reinterpret_cast<uint16_t *>(dst + 0x156) = *reinterpret_cast<uint16_t *>(src + 0x156);
+  *reinterpret_cast<uint16_t *>(dst + 0xe4) = *reinterpret_cast<uint16_t *>(src + 0xc0);
+  *reinterpret_cast<int16_t *>(dst + 0xe6) = static_cast<int16_t>(*reinterpret_cast<uint32_t *>(src + 0xc4));
+  *reinterpret_cast<int16_t *>(dst + 0xe8) = s1;
+  *reinterpret_cast<int16_t *>(dst + 0xea) = s2;
+  *reinterpret_cast<int16_t *>(dst + 0xf0) = static_cast<int16_t>(*reinterpret_cast<uint32_t *>(src + 0xc0)) + s1;
+  *reinterpret_cast<int16_t *>(dst + 0xf2) = static_cast<int16_t>(*reinterpret_cast<uint32_t *>(src + 0xc4));
+  *reinterpret_cast<int16_t *>(dst + 0xf4) = s1;
+  *reinterpret_cast<int16_t *>(dst + 0xf6) = s2;
+  *reinterpret_cast<int16_t *>(dst + 0xfc) = static_cast<int16_t>(*reinterpret_cast<uint32_t *>(src + 0xc0)) + s3;
+  *reinterpret_cast<int16_t *>(dst + 0xfe) = static_cast<int16_t>(*reinterpret_cast<uint32_t *>(src + 0xc4));
+  *reinterpret_cast<int16_t *>(dst + 0x100) = s1;
+  *reinterpret_cast<int16_t *>(dst + 0x102) = s2;
+  *reinterpret_cast<uint16_t *>(dst + 0x108) = *reinterpret_cast<uint16_t *>(src + 0xc0);
+  *reinterpret_cast<int16_t *>(dst + 0x10a) = static_cast<int16_t>(*reinterpret_cast<uint32_t *>(src + 0xc4)) + s2;
+  *reinterpret_cast<int16_t *>(dst + 0x10c) = s1;
+  *reinterpret_cast<int16_t *>(dst + 0x10e) = s2;
+  *reinterpret_cast<int16_t *>(dst + 0x114) = static_cast<int16_t>(*reinterpret_cast<uint32_t *>(src + 0xc0)) + s1;
+  *reinterpret_cast<int16_t *>(dst + 0x116) = static_cast<int16_t>(*reinterpret_cast<uint32_t *>(src + 0xc4)) + s2;
+  *reinterpret_cast<int16_t *>(dst + 0x118) = s1;
+  *reinterpret_cast<int16_t *>(dst + 0x11a) = s2;
+  *reinterpret_cast<int16_t *>(dst + 0x120) = static_cast<int16_t>(*reinterpret_cast<uint32_t *>(src + 0xc0)) + s3;
+  *reinterpret_cast<int16_t *>(dst + 0x122) = static_cast<int16_t>(*reinterpret_cast<uint32_t *>(src + 0xc4)) + s2;
+  *reinterpret_cast<int16_t *>(dst + 0x124) = s1;
+  *reinterpret_cast<int16_t *>(dst + 0x126) = s2;
+  *reinterpret_cast<uint16_t *>(dst + 300) = *reinterpret_cast<uint16_t *>(src + 0xc0);
+  *reinterpret_cast<int16_t *>(dst + 0x12e) = static_cast<int16_t>(*reinterpret_cast<uint32_t *>(src + 0xc4)) + s5;
+  *reinterpret_cast<int16_t *>(dst + 0x130) = s1;
+  *reinterpret_cast<int16_t *>(dst + 0x132) = s2;
+  *reinterpret_cast<int16_t *>(dst + 0x138) = s1 + static_cast<int16_t>(*reinterpret_cast<uint32_t *>(src + 0xc0));
+  *reinterpret_cast<int16_t *>(dst + 0x13a) = static_cast<int16_t>(*reinterpret_cast<uint32_t *>(src + 0xc4)) + s5;
+  *reinterpret_cast<int16_t *>(dst + 0x13c) = s1;
+  *reinterpret_cast<int16_t *>(dst + 0x13e) = s2;
+  *reinterpret_cast<int16_t *>(dst + 0x144) = static_cast<int16_t>(*reinterpret_cast<uint32_t *>(src + 0xc0)) + s3;
+  *reinterpret_cast<int16_t *>(dst + 0x146) = s5 + static_cast<int16_t>(*reinterpret_cast<uint32_t *>(src + 0xc4));
+  *reinterpret_cast<int16_t *>(dst + 0x148) = s1;
+  *reinterpret_cast<int16_t *>(dst + 0x14a) = s2;
+  *reinterpret_cast<int16_t *>(dst + 0x150) = s1;
+  *reinterpret_cast<int16_t *>(dst + 0x152) = s2;
 }
 
 void Texture::DrawAsBackDrop()

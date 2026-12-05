@@ -20,8 +20,8 @@ int lw_00c2ac70(lua_State *L) {
   ++::LuaWrap::g_calls;
   WorldFurnaceOxy *self = (WorldFurnaceOxy *)::LuaWrap::Self(L, 1, "WorldFurnaceOxy");
   if (!self) return ::LuaWrap::MissSelf();
-  self->GetOxygenValue();
-  return 0;
+  float const r = self->GetOxygenValue();
+  return ::LuaWrap::PushNum(L, (double)r);
 }
 
 }  // namespace LuaWrapFn

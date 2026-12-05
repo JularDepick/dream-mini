@@ -24,14 +24,23 @@ int Section::getWorld()
   return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x8)) + 0x600));
 }
 
-void Section::getOrigin()
+WCoord Section::getOrigin()
 {
+
+  WCoord out;
+  out.x = *thAt<0xc, int32_t>(this);
+  out.y = *thAt<0x10, int32_t>(this);
+  out.z = *thAt<0x14, int32_t>(this);
+  return out;
 }
+
 
 undefined4 Section::getBiomeGen(WCoord const&)
 {
+
   return (undefined4)0;
 }
+
 
 // ---- getBlock @ 0x006cd9c0 ----
 uint16_t *Section::getBlock(int x, int z, int y)
@@ -46,8 +55,10 @@ uint16_t *Section::getBlock(int x, int z, int y)
 
 int Section::getNeighborBlock(WCoord const&, DirectionType)
 {
+
   return (int)0;
 }
+
 
 int Section::getNeighborBlock(WCoord const&, WCoord const&)
 {
@@ -56,8 +67,10 @@ int Section::getNeighborBlock(WCoord const&, WCoord const&)
 
 undefined4 Section::getLight2(WCoord const&, bool)
 {
+
   return (undefined4)0;
 }
+
 
 // ---- getMemStat @ 0x009d9480
 void Section::getMemStat(MemStat& a1)
@@ -85,7 +98,9 @@ void Section::getMemStat(MemStat& a1)
 
 void Section::addActor(ClientActor*)
 {
+
 }
+
 
 void Section::allocBlocks()
 {

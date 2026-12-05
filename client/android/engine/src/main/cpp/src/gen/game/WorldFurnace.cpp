@@ -95,20 +95,18 @@ void WorldFurnace::dropItems()
 
 undefined4 WorldFurnace::calComparatorInputOverride()
 {
+
   return (undefined4)0;
 }
+
 
 // ---- getAttrib @ 0x0071ff6c ----
 undefined4 WorldFurnace::getAttrib(int arg1)
 {
-  // 两个分支都只写 UI, 原库此函数不落值.
   if (arg1 == 0) {
-    getHeatPercent();
+    return getHeatPercent();
   }
-  else {
-    getMeltTicksPercent();
-  }
-  return 0;
+  return getMeltTicksPercent();
 }
 
 void WorldFurnace::clear()
@@ -134,12 +132,14 @@ void WorldFurnace::addHeatOnce()
 {
 }
 
-void WorldFurnace::getHeatPercent()
+float WorldFurnace::getHeatPercent()
 {
+  return (float)*thAt<0x104, int32_t>(this) / (float)*thAt<0x108, int32_t>(this);
 }
 
-void WorldFurnace::getMeltTicksPercent()
+float WorldFurnace::getMeltTicksPercent()
 {
+  return (float)*thAt<0x10c, int32_t>(this) / (float)*thAt<0x114, int32_t>(this);
 }
 
 void WorldFurnace::meltOnce()

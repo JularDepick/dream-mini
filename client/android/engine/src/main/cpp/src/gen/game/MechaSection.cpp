@@ -37,12 +37,13 @@ int MechaSection::getWorld()
 }
 
 // ---- getOrigin @ 0x00d07480
-void MechaSection::getOrigin()
+WCoord MechaSection::getOrigin()
 {
-  // 原库此处写 vptr 区(+0x0..0x3), 按口径跳过.
-  *thAt<0x4, uint32_t>(this) = 0;
-  *thAt<0x8, uint32_t>(this) = 0;
-  return;
+  WCoord out;
+  out.x = 0;
+  out.y = 0;
+  out.z = 0;
+  return out;
 }
 
 // ---- getBiomeGen @ 00d0748c

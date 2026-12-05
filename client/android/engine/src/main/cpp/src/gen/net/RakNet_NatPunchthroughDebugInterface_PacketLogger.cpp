@@ -11,9 +11,9 @@ RakNet::NatPunchthroughDebugInterface_PacketLogger::NatPunchthroughDebugInterfac
 }
 
 // ---- ~NatPunchthroughDebugInterface_PacketLogger @ 0101248c
+// 原库体为 bx lr; 编译器生成的虚表回写与基类析构由语言语义承担.
 RakNet::NatPunchthroughDebugInterface_PacketLogger::~NatPunchthroughDebugInterface_PacketLogger()
 {
-  // 原库空体
 }
 
 // ---- OnClientMessage @ 01012490

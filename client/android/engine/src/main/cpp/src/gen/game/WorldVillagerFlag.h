@@ -22,7 +22,7 @@ public:
   virtual undefined4 save(flatbuffers::FlatBufferBuilder&);  // vt[17] aligned-to-base:WorldContainer
   virtual undefined4 load(void const*);  // vt[18]
   // ---- non-virtual member functions ----
-  void getEffectPos();  // 0x00723298
+  WCoord getEffectPos();  // 0x00723298, sret 12B
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0004_u32;  // certain
   unsigned int f0008_u32;  // guess

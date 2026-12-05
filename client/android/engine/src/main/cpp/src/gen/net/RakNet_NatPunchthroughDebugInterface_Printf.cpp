@@ -12,9 +12,9 @@ RakNet::NatPunchthroughDebugInterface_Printf::NatPunchthroughDebugInterface_Prin
 }
 
 // ---- ~NatPunchthroughDebugInterface_Printf @ 010124ac
+// 原库体为 bx lr; 编译器生成的虚表回写与基类析构由语言语义承担.
 RakNet::NatPunchthroughDebugInterface_Printf::~NatPunchthroughDebugInterface_Printf()
 {
-  // 原库空体
 }
 
 // ---- OnClientMessage @ 010124b0

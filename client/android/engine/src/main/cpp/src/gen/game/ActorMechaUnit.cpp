@@ -139,7 +139,8 @@ undefined4 ActorMechaUnit::getAngle()
 
 undefined4 ActorMechaUnit::getCurAngle()
 {
-  return (undefined4)0;
+  uint32_t const p = *thAt<0xa8, uint32_t>(this);
+  return p != 0 ? (undefined4)reinterpret_cast<MechaLocoMotion *>(rbGetPtrSlot(p))->getCurAngle() : (undefined4)0;
 }
 
 // ---- getLoopType @ 00d08fe0

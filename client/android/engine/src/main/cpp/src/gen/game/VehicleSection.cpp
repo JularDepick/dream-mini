@@ -2,6 +2,7 @@
 // class: VehicleSection
 #include "gen/game/VehicleSection.h"
 #include "gen/th_abi.h"
+#include "gen/game/WCoord.h"
 
 VehicleSection::VehicleSection()
 {
@@ -17,12 +18,13 @@ int VehicleSection::getWorld()
 }
 
 // ---- getOrigin @ 0x00d8e9b4
-void VehicleSection::getOrigin()
+WCoord VehicleSection::getOrigin()
 {
-  *(uint32_t *)((uintptr_t)this + 0x0) = 0;
-  *thAt<0x4, uint32_t>(this) = 0;
-  *thAt<0x8, uint32_t>(this) = 0;
-  return;
+  WCoord out;
+  out.x = 0;
+  out.y = 0;
+  out.z = 0;
+  return out;
 }
 
 // ---- getBiomeGen @ 00d8e9c0
@@ -33,13 +35,17 @@ undefined4 VehicleSection::getBiomeGen(WCoord const& arg1)
 
 uint16_t *VehicleSection::getBlock(int, int, int)
 {
+
   return nullptr;
 }
 
+
 int VehicleSection::getNeighborBlock(WCoord const&, DirectionType)
 {
+
   return (int)0;
 }
+
 
 int VehicleSection::getNeighborBlock(WCoord const&, WCoord const&)
 {
@@ -48,8 +54,10 @@ int VehicleSection::getNeighborBlock(WCoord const&, WCoord const&)
 
 undefined4 VehicleSection::getLight2(WCoord const&, bool)
 {
+
   return (undefined4)0;
 }
+
 
 // ---- getFaceVertexLight @ 0x00d8ea68 ----
 void VehicleSection::getFaceVertexLight(WCoord const& arg1, DirectionType arg2, float *arg3)

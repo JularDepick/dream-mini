@@ -120,11 +120,10 @@ float BaseSettingManager::getPlayerBaseAttr(PRIME_ATTR_TYPE type, int team)
   if ((unsigned int)team < 7) {
     PlayerSetter *setter = reinterpret_cast<PlayerSetter *>((char *)this + team * 0x70 + 8);
     if (setter->getCustomFuncState(4)) {
-      setter->getBaseAttr(type);
-      return 0.0f;
+      return setter->getBaseAttr(type);
     }
   }
-  reinterpret_cast<PlayerSetter *>((uintptr_t)f0004_u32)->getBaseAttr(type);
+  return reinterpret_cast<PlayerSetter *>((uintptr_t)f0004_u32)->getBaseAttr(type);
 }
 
 // ---- getPlayerBaseItem @ 0x007a2d8c ----

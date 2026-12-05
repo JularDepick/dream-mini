@@ -2,6 +2,7 @@
 // class: physx::pvdsdk::PvdDefaultSocketTransport
 #include "gen/physics/physx_pvdsdk_PvdDefaultSocketTransport.h"
 #include "gen/physics/physx_shdfnd_Socket.h"
+#include "gen/physics/physx_shdfnd_MutexImpl.h"
 #include "gen/th_abi.h"
 
 #include <cstdint>
@@ -51,7 +52,10 @@ char physx::pvdsdk::PvdDefaultSocketTransport::write(unsigned char const*, unsig
 
 int physx::pvdsdk::PvdDefaultSocketTransport::lock()
 {
-  return (int)0;
+  physx::shdfnd::MutexImpl* const mtx = static_cast<physx::shdfnd::MutexImpl*>(
+      physx_rt::ptrSlotGet(*thAt<0x28, unsigned int>(this)));
+  mtx->lock();
+  return static_cast<int>(reinterpret_cast<uintptr_t>(this));
 }
 
 void physx::pvdsdk::PvdDefaultSocketTransport::unlock()

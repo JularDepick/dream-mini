@@ -243,8 +243,8 @@ int lw_00c2a43c(lua_State *L) {
   ++::LuaWrap::g_calls;
   PlayerAttrib *self = (PlayerAttrib *)::LuaWrap::Self(L, 1, "PlayerAttrib");
   if (!self) return ::LuaWrap::MissSelf();
-  self->getFoodSatLevel();
-  return 0;
+  int32_t const r = self->getFoodSatLevel();
+  return ::LuaWrap::PushNum(L, (double)r);
 }
 
 // 0x00c2a4b8  ClientToLua:2375  PlayerAttrib::getFoodLevel  [骨架空体]

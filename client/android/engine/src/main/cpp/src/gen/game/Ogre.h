@@ -205,7 +205,7 @@ void WindowBrowserCloseWebpage();  // 0x00ee063c
 void WindowBrowserOpenWebpage(char const*, int, int, int, int);  // 0x00ee062c
 void WindowBrowserShowWebpage();  // 0x00ee0644
 void addForceAtPosInternal(physx::PxRigidBody&, physx::PxVec3 const&, physx::PxVec3 const&, physx::PxForceMode::Enum, bool);  // 0x00b1b980
-void alloc(unsigned int);  // 0x00eb0d18
+void * alloc(unsigned int);  // 0x00eb0d18
 void blend2(Ogre::Vector3, Ogre::Vector3, float);  // 0x00ed43b8
 Ogre::Vector3 blend3(Ogre::Vector3, Ogre::Vector3, Ogre::Vector3, float);  // 0x00ed443c, sret 12B
 void calculatePaintColors58H(unsigned char, unsigned char, void *, void *);  // 0x00ef4d5c
@@ -246,8 +246,8 @@ void luaL_openextlibs(lua_State*);  // 0x00ee5b58
 int nVertex2nPrimitive(Ogre::PrimitiveType, unsigned int);  // 0x00e82154
 void onCameraQRScanned(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00ee08b4
 void onImagePicked(int);  // 0x00ee0774
-void release(void*);  // 0x00eb0d54
-void resize(void*, unsigned int);  // 0x00eb0d6c
+void release(void*);  // 0x00eb0d54, maps to free
+void * resize(void*, unsigned int);  // 0x00eb0d6c
 void setCCDActive(physx::PxShape&, physx::PxRigidBody*);  // 0x00b1a760
 void setCCTFlag(physx::PxShape&, physx::PxRigidBody*);  // 0x00b1a790
 void setLogFileSaveState(int);  // 0x00ed078c

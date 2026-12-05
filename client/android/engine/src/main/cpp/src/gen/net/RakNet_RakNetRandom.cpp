@@ -146,9 +146,9 @@ RakNet::RakNetRandom::RakNetRandom()
 }
 
 // ---- ~RakNetRandom @ 01024848
+// 0x01024848: bx lr. 源码空体由编译器生成等价的析构序列.
 RakNet::RakNetRandom::~RakNetRandom()
 {
-  // 0x01024848: bx lr, 空析构
 }
 
 // ---- FillBufferMT @ 010248c0
