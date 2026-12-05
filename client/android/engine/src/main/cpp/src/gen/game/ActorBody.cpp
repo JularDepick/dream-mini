@@ -94,7 +94,8 @@ void ActorBody::alterAvatarPartColor(Ogre::ColourValue, int, int, int)
 
 undefined4 ActorBody::alterBodyStyle(float, float, float, float, bool)
 {
-  return (undefined4)0;
+  alterBodyStyleInnel(0.0f, 0.0f, 0.0f, 0.0f, false);
+  return (undefined4)1;
 }
 
 void ActorBody::alterBodyStyleInnel(float, float, float, float, bool)

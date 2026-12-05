@@ -2873,7 +2873,7 @@ void Mini::HttpReportMgr::standReport(Mini::MiniStandInData* p1)
   if (uVar11 < uVar14) {
   uVar14 = uVar11;
   }
-  iVar6 = __unres(iVar10,iVar6,uVar14);
+  iVar6 = (int32_t)memcmp((void const *)iVar10,(void const *)iVar6,uVar14);
   if (iVar6 != 0) {
   __unres();
   }

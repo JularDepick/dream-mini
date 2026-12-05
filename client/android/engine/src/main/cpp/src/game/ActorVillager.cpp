@@ -210,7 +210,7 @@ LAB_00d4c948:
           uVar3 = __fb(__asf(uVar3) * __asf(uRam00d4cbd8));
           __fb(__asf(uVar3) / __asf(uRam00d4cbdc));
           sVar8 = __aeabi_f2iz();
-          if (iRam00d4cbe0 < sVar8) goto LAB_00d4c948;
+          if (23999u < sVar8) goto LAB_00d4c948;
           *(short *)(uintptr_t)(iVar7 + 0xcc) = sVar8;
         }
       }
@@ -1958,12 +1958,12 @@ void ActorVillager::generateKeepsakePackage(bool b1) {
       if (iVar13 == 0xc80) {
         uVar11 = uRam00d4a454;
       }
-      else if (iVar13 == iRam00d4a2e8) {
+      else if (iVar13 == 3201u) {
         uVar11 = uRam00d4a458;
       }
       else {
         uVar11 = 0;
-        if (iVar13 == iRam00d4a2ec) {
+        if (iVar13 == 3202u) {
           uVar11 = uRam00d4a45c;
         }
       }

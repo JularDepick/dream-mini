@@ -1364,7 +1364,7 @@ uint ClientManager::isExpObjTool() {
   uint uVar2;
 
   uVar2 = 0;
-  if (fld_0xe8_i32() == iRam0066da30) {
+  if (fld_0xe8_i32() == 999u) {
     if (*(int *)(iRam0066da34 + 0x66d9ec) << 0x1f < 0) {
       uVar2 = (uint)*(uint8_t *)(iRam0066da38 + 0x66d9f6);
     }
@@ -5319,7 +5319,7 @@ bool ClientManager::CheckOverseasVer() {
   int iVar2;
 
   iVar1 = getApiId();
-  if (iVar1 == iRam006733cc) {
+  if (iVar1 == 999u) {
     iVar2 = getGameData((uintptr_t)("overseas_ver"));
     if (iVar2 == 0) {
       return false;
@@ -9348,7 +9348,7 @@ void ClientManager::doFrame() {
   iVar10 = iVar10 + 0x67b76c;
   puVar12 = *(uint **)(iVar10 + iRam0067ba90);
   if (*puVar12 == 0) {
-    if (fld_0xe8_u32() == iRam0067ba94) {
+    if (fld_0xe8_u32() == 999u) {
       if ((*(FnPtr_t *)(fld_0x0_u32() + 0xc0) == (FnPtr_t)(iRam0067be50 + 0x67bd7a)) ||
          (iVar2 = this->isPC(), iVar2 == 0)) {
 LAB_0067b78e:

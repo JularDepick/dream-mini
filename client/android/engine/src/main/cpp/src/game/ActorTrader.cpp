@@ -464,7 +464,7 @@ uint32_t ActorTrader::init(int n1) {
   if (iVar4 == 0) {
     return 0;
   }
-  if (n1 == iRam00d1b220) {
+  if (n1 == 3010u) {
     fld_0x2e4_u32() = 1;
   }
   else if ((uint)(n1 + iRam00d1b224) < 5) {

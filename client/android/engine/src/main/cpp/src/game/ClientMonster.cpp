@@ -787,7 +787,7 @@ void ClientMonster::enterWorld(uintptr_t p1) {
       stub_func_0x00a37b20(uVar1,100);
       stub_func_0x00a37b20(uVar4,100);
       iVar3 = (*pcVar5)(__b_p1);
-      if (iVar3 == iRam0069ba98) {
+      if (iVar3 == 582u) {
         ((FnPtr_t)(*(void **)(fld_0x0_u32() + 0x2e8)))(this);
       }
     }

@@ -4383,7 +4383,7 @@ void AIFunctionMgr::setWakeupTime(uintptr_t p1, float f2) {
     uVar3 = __fb(__asf(__v_f2) * __asf(uRam00a5a6a4));
     __fb(__asf(uVar3) / __asf(uRam00a5a6a8));
     sVar1 = __aeabi_f2iz();
-    if (iRam00a5a6ac < sVar1) {
+    if (23999u < sVar1) {
       *(uint16_t *)(uintptr_t)(iVar2 + 0xcc) = (uint32_t)(uintptr_t)(0);
     }
     else {
@@ -4429,7 +4429,7 @@ void AIFunctionMgr::setSleepTime(uintptr_t p1, float f2) {
     uVar3 = __fb(__asf(__v_f2) * __asf(uRam00a5a764));
     __fb(__asf(uVar3) / __asf(uRam00a5a768));
     sVar1 = __aeabi_f2iz();
-    if (iRam00a5a76c < sVar1) {
+    if (23999u < sVar1) {
       *(uint16_t *)(uintptr_t)(iVar2 + 0xce) = (uint32_t)(uintptr_t)(0);
     }
     else {
@@ -4475,7 +4475,7 @@ void AIFunctionMgr::setStayupTime(uintptr_t p1, float f2) {
     uVar3 = __fb(__asf(__v_f2) * __asf(uRam00a5a820));
     __fb(__asf(uVar3) / __asf(uRam00a5a824));
     sVar1 = __aeabi_f2iz();
-    if (iRam00a5a828 < sVar1) {
+    if (23999u < sVar1) {
       *(uint16_t *)(uintptr_t)(iVar2 + 0xd0) = (uint32_t)(uintptr_t)(0);
     }
     else {

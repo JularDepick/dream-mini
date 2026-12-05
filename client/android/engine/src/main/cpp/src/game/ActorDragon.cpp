@@ -609,14 +609,14 @@ LAB_00ce9662:
     *piVar10 = iVar2;
   }
   stub_StatisticRainforest_reportKillBossByOldInterface(iVar2, *(uint32_t *)(uintptr_t)fld_0x268_u32());
-  if (*(int *)(uintptr_t)fld_0x268_u32() == iRam00ce9950) {
+  if (*(int *)(uintptr_t)fld_0x268_u32() == 3502u) {
     puVar11 = (decltype(puVar11))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar8 + iRam00ce9a08));
     ((GameEventQue*)(uintptr_t)(*puVar11))->postMissionComplete((int)(2));
     puVar9 = (decltype(puVar9))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar8 + iRam00ce9a0c));
     ((WorldManager*)(uintptr_t)(*puVar9))->addUnlockItem((int)(1));
     ((WorldManager*)(uintptr_t)(*puVar9))->setTraderCertainID((int)(0x2b40));
   }
-  else if (*(int *)(uintptr_t)fld_0x268_u32() == iRam00ce9954) {
+  else if (*(int *)(uintptr_t)fld_0x268_u32() == 3503u) {
     puVar11 = (decltype(puVar11))(uintptr_t)(*(uint32_t **)(uintptr_t)(iVar8 + iRam00ce9958));
     ((GameEventQue*)(uintptr_t)(*puVar11))->postMissionComplete((int)(4));
     ((GameEventQue*)(uintptr_t)(*puVar11))->postGameDialogue((int)(uRam00ce997c));
@@ -926,7 +926,7 @@ LAB_00ce9d98:
         uVar3 = __aeabi_f2iz();
         stub_ActorLargeFireBall_ActorLargeFireBall_2(iVar10, this, &uStack_74, uVar3);
       }
-      else if (*__ptr<int *>(fld_0x268_u32()) == iRam00cea0a4) {
+      else if (*__ptr<int *>(fld_0x268_u32()) == 3503u) {
         iVar10 = (uintptr_t)::operator new(0x1e0);
         uVar3 = __fb((float)(int32_t)__w32((int)*(short *)(uintptr_t)(fld_0x268_i32() + 0x118)));
         __fb(__asf(uVar3) * __asf(iStack_8c));

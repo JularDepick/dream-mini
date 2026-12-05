@@ -448,7 +448,7 @@ void RakNet::ProcessOfflineNetworkPacket(RakNet::SystemAddress n1, char const* p
   iVar12 = ((uint32_t)__unres()) + 1;
   iVar16 = __unres() + 0x101c4ec;
   }
-  uVar31 = __unres(iVar12,iVar16,0x10);
+  uVar31 = (uint32_t)memcmp((void const *)iVar12,(void const *)iVar16,0x10);
   uVar13 = (uint)((uint64_t)uVar31 >> 0x20);
   bVar29 = (int)uVar31 == 0;
   // 未还原: *(bool *)*(undefined4 *)((int)register0x00000054 + iVar10 + 0x468) = bVar29;
@@ -692,7 +692,7 @@ if (0) {
   }
   __unres(iVar16,0x10);
   // 未还原: *(undefined1 **)(&uStack00000024 + iVar10) = &uStack0000007c + iVar10;
-  __unres(((uintptr_t)&uStack0000007c + iVar10),__unres() + 0x101c292,0x10);
+  memcpy((void *)(((uintptr_t)&uStack0000007c + iVar10)),(void const *)(__unres() + 0x101c292),0x10);
   iVar12 = __unres();
   if (iVar12 != 0) {
   __unres();
@@ -917,11 +917,11 @@ if (0) {
   // 未还原: *(int *)(iVar16 + 0x28) = iVar12;
   // 未还原: *(int *)(iVar16 + 0x2c) = iVar12 * 8;
 // 编译降级: *((uint32_t)__unres()) = 0x1d;
-  __unres(((uint32_t)__unres()) + 1, ((uint32_t)__unres()) + 0x1a,uVar13);
+  memcpy((void *)(((uint32_t)__unres()) + 1),(void const *)(((uint32_t)__unres()) + 0x1a),uVar13);
   }
   else {
 // 编译降级: *((uint32_t)__unres()) = 0xd;
-  __unres(((uint32_t)__unres()) + 1, ((uint32_t)__unres()) + 0x19, ((uint32_t)__unres()) + -0x19);
+  memcpy((void *)(((uint32_t)__unres()) + 1),(void const *)(((uint32_t)__unres()) + 0x19), ((uint32_t)__unres()) + -0x19);
   }
   __unres(iVar16,(int)__reg_00000054 + iVar10 + 0x444);
   // 未还原: *(undefined4 *)((int)auStack_7ffffffc + iVar10 + 0x7fffffd0) = 1;
@@ -1043,9 +1043,9 @@ if (0) {
   iStack_1c0 = 0;
   uStack_1bc = uVar1;
   LAB_0102eaca:
-  __unres(((uintptr_t)auStack_1a8),0,0x80);
-  __unres(((uintptr_t)auStack_128),0,0x80);
-  __unres(((uintptr_t)auStack_a8),0,0x80);
+  memset((void *)((uintptr_t)auStack_1a8),0,0x80);
+  memset((void *)((uintptr_t)auStack_128),0,0x80);
+  memset((void *)((uintptr_t)auStack_a8),0,0x80);
 // 编译降级: uStack_1fc = __nf<uint32_t>(this, 0x28);
   if (uStack_1fc != 0) {
   uVar8 = 1 << (uStack_1fc & 0x1f);
@@ -1186,7 +1186,7 @@ if (0) {
   }
   // 未还原: uVar7 = (*(code *)*puVar10)(iVar11 + 1,iRam0102efb0 + 0x102ee28,uRam0102efb4);
   // 未还原: *(undefined4 *)(iVar6 + 0x30) = uVar7;
-  __unres(uVar7,uVar2,iVar11);
+  memcpy((void *)uVar7,(void const *)uVar2,iVar11);
   // 未还原: *(undefined1 *)(*(int *)(iVar6 + 0x30) + iVar11) = 0;
   // 未还原: *(int *)(iVar6 + 0x28) = iVar11;
   // 未还原: *(undefined1 *)(iVar6 + 0x34) = 1;

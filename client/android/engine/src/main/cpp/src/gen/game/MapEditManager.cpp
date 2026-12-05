@@ -57,7 +57,10 @@ uint MapEditManager::CanRevokeCmd()
 
 undefined4 MapEditManager::CancelSelectArea()
 {
-  return (undefined4)0;
+  WCoord pos = {};
+  SetBeginPos(pos, true);
+  SetEndPos(pos, true);
+  return (undefined4)1;
 }
 
 // ---- CancelSelectEndPos @ 0078d968 ----

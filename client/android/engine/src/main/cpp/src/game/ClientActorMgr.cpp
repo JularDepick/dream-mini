@@ -3036,7 +3036,7 @@ LAB_00d698cc:
               iStack_3c = uStack_68;
               uStack_40 = uVar7;
               iStack_38 = iVar8;
-              if (iVar2 != iRam00d69950) goto LAB_00d6987a;
+              if (iVar2 != 3413u) goto LAB_00d6987a;
 LAB_00d6983e:
               uStack_68 = iStack_3c;
               uStack_40 = uVar7;
@@ -3065,7 +3065,7 @@ LAB_00d69848:
             uStack_68 = 0;
           }
           else {
-            if (iVar2 == iRam00d6994c) {
+            if (iVar2 == 3103u) {
               uStack_68 = GenRandomInt_2(*(uint32_t *)(iVar3 + 0x154),
                                          *(uint32_t *)(iVar3 + 0x158));
               bVar1 = false;

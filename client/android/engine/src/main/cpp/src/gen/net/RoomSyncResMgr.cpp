@@ -774,7 +774,7 @@ void RoomSyncResMgr::respPreUploadRoomRes(UploadResFileInfo& p1, int n2, _cg_tmp
   do {
   while( true ) {
   iVar9 = ((uint32_t)__unres());
-  iVar1 = __unres(iVar9,iVar5,5);
+  iVar1 = (int32_t)strncmp((char const *)iVar9,(char const *)iVar5,5);
   if (iVar1 == 0) {
   if (((uint32_t)__unres()) < 5) {
   __unres();

@@ -87,12 +87,12 @@ int ClientItem::getObjType()
 
 undefined4 ClientItem::GetItemId()
 {
-  return (undefined4)0;
+  return (undefined4)this->getItemID();
 }
 
 undefined4 ClientItem::getDropItemNum()
 {
-  return (undefined4)0;
+  return (undefined4)this->getItemNum();
 }
 
 undefined4 ClientItem::getDefID()

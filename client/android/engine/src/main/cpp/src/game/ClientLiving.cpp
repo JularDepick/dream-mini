@@ -1693,7 +1693,7 @@ uintptr_t ClientLiving::isInsideTotem() {
       {
         piVar4 = __ptr<int *>(fld_0x90_u32());
         if ((piVar4 != (int *)0x0) &&
-           (iVar7 = ((FnPtr_t)(*(void **)(*piVar4 + 0x3c)))(piVar4,&uStack_34), iVar7 == iRam00d6423c)) {
+           (iVar7 = ((FnPtr_t)(*(void **)(*piVar4 + 0x3c)))(piVar4,&uStack_34), iVar7 == 1058u)) {
           iVar7 = ((LivingAttrib*)(uintptr_t)(fld_0xb0_u32()))->isNewStatus();
           if (iVar7 == 0) {
             iVar7 = stub_DefManager_getBuffDef(*puVar6, 0x43, 1);

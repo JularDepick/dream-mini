@@ -4,6 +4,7 @@
 #include "gen/physics/physx_Sq_BucketPrunerCore.h"
 #include "gen/physics/physx_Sq_PruningPool.h"
 #include "gen/th_abi.h"
+#include "gen/physics/physx_ptr_slot.h"
 
 #include <cstdint>
 #include <new>
@@ -89,9 +90,10 @@ void physx::Sq::BucketPruner::sweep(physx::Gu::ShapeData const&, physx::PxVec3 c
 {
 }
 
-int physx::Sq::BucketPruner::getPayload(unsigned int)
+int physx::Sq::BucketPruner::getPayload(unsigned int index)
 {
-  return (int)0;
+  const int* const payloads = static_cast<const int*>(physx_rt::ptrSlotGet(*thAt<0x1e00, unsigned int>(this)));
+  return *thAt<0x1dfc, int>(this) + payloads[index] * 8;
 }
 
 void physx::Sq::BucketPruner::getPayload(unsigned int, physx::PxBounds3*&)

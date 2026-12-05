@@ -5,6 +5,7 @@
 #include <stddef.h>
 
 #include "gen/th_abi.h"
+#include "gen/physics/physx_ptr_slot.h"
 
 physx::Sq::AABBPruner::AABBPruner()
 {
@@ -56,9 +57,10 @@ void physx::Sq::AABBPruner::sweep(physx::Gu::ShapeData const&, physx::PxVec3 con
 {
 }
 
-int physx::Sq::AABBPruner::getPayload(unsigned int)
+int physx::Sq::AABBPruner::getPayload(unsigned int index)
 {
-  return (int)0;
+  const int* const payloads = static_cast<const int*>(physx_rt::ptrSlotGet(*thAt<0x12c, unsigned int>(this)));
+  return *thAt<0x128, int>(this) + payloads[index] * 8;
 }
 
 void physx::Sq::AABBPruner::getPayload(unsigned int, physx::PxBounds3*&)

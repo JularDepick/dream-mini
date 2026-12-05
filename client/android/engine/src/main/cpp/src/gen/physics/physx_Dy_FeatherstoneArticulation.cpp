@@ -56,7 +56,12 @@ void physx::Dy::FeatherstoneArticulation::getDataSizes(unsigned int, unsigned in
 
 int physx::Dy::FeatherstoneArticulation::getDofs()
 {
-  return (int)0;
+  if (*thAt<0x1d4, int>(this) == -1)
+  {
+    computeDofs();
+    return *thAt<0x1d4, int>(this);
+  }
+  return *thAt<0x1d4, int>(this);
 }
 
 // ---- getDof @ 0x012097a4
@@ -308,14 +313,14 @@ void physx::Dy::FeatherstoneArticulation::pxcFsGetVelocityTGS(unsigned int)
 {
 }
 
-int physx::Dy::FeatherstoneArticulation::getCurrentTransform(unsigned int)
+int physx::Dy::FeatherstoneArticulation::getCurrentTransform(unsigned int index)
 {
-  return (int)0;
+  return static_cast<int>(index * 0x1cu) + *thAt<0x1f0, int>(this);
 }
 
-int physx::Dy::FeatherstoneArticulation::getDeltaQ(unsigned int)
+int physx::Dy::FeatherstoneArticulation::getDeltaQ(unsigned int index)
 {
-  return (int)0;
+  return *thAt<0x1fc, int>(this) + static_cast<int>(index * 0x10u);
 }
 
 void physx::Dy::FeatherstoneArticulation::storeStaticConstraint(physx::PxSolverConstraintDesc const&)

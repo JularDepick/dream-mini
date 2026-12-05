@@ -4559,7 +4559,7 @@ uint32_t ActorVehicleAssemble::interact(uintptr_t p1, bool b2, bool b3) {
         goto LAB_00d44920;
       }
     }
-    else if ((iVar6 == iRam00d44af4) && (iVar13 << 0x1d < 0)) {
+    else if ((iVar6 == 722u) && (iVar13 << 0x1d < 0)) {
       stub_Ogre_LogSetCurParam(iRam00d44b20 + 0xd449b4, uRam00d44b24, 2);
       stub_Ogre_LogMessage(iRam00d44b28 + 0xd449c0, iStack_140, iStack_13c, iStack_138);
       if ((((((((uVar1 & 0xfffffffd) + iRam00d44b2c != 0) && (6 < uVar1 + iRam00d44b30)) &&
@@ -4892,7 +4892,7 @@ uint32_t ActorVehicleAssemble::canBeRided(uintptr_t p1) {
         iStack_40 = iStack_4c;
         iStack_3c = iStack_48;
         iVar4 = getBlockID((uintptr_t)(&iStack_40));
-        if ((iVar4 != iRam00d2ddc0) && (iVar4 != iRam00d2ddc4)) {
+        if ((iVar4 != 1089u) && (iVar4 != iRam00d2ddc4)) {
           piVar5 = (int *)(uintptr_t)stub_BlockMaterialMgr_getMaterial(**(uint32_t **)(uintptr_t)(iRam00d2ddc8 + 0xd2dcc8), iVar4);
           if ((piVar5 == (int *)(uintptr_t)0x0) ||
              (iVar6 = ((BlockMaterial*)(uintptr_t)(piVar5))->getBlockSettingAttState((int)(2)), iVar6 < 1)) {
@@ -8716,7 +8716,7 @@ LAB_00d244e0:
         }
       }
     }
-    else if (*(int *)(uintptr_t)(iVar8 + 0x28) != iRam00d24510) {
+    else if (*(int *)(uintptr_t)(iVar8 + 0x28) != 1090u) {
       piVar4 = (int *)(uintptr_t)(iVar8 + 0x58);
       do {
         if (piVar4 == (int *)(uintptr_t)(iVar8 + iVar2 + 0x28)) goto LAB_00d2447a;
