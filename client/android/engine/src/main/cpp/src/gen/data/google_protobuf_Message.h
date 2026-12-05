@@ -63,7 +63,7 @@ public:
   // ---- non-virtual member functions ----
   void CheckInitialized();  // 0x016640ac
   int * DebugString();  // 0x01668f30 原库按值回传 std::string, 属未还原项
-  void FindInitializationErrors(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x01663fe4
+  void FindInitializationErrors(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char*);  // 0x01663fe4
   Descriptor const *GetDescriptor() const;  // 0x01640c92
   bool ParseFromFileDescriptor(int);  // 0x01664636
   uint ParseFromIstream(_cg_tmpl_std_basic_istream_char_std_char_traits_char);  // 0x01664696
@@ -71,9 +71,9 @@ public:
   uint ParsePartialFromIstream(_cg_tmpl_std_basic_istream_char_std_char_traits_char);  // 0x016646d0
   undefined8 PrintDebugString();  // 0x01668f50
   void SerializePartialToFileDescriptor(int);  // 0x01664730
-  void SerializePartialToOstream(_cg_tmpl_std_basic_ostream_char_std_char_traits_char);  // 0x01664796
+  void SerializePartialToOstream(_cg_tmpl_std_basic_ostream_char_std_char_traits_char*);  // 0x01664796
   void SerializeToFileDescriptor(int);  // 0x0166470a
-  bool SerializeToOstream(_cg_tmpl_std_basic_ostream_char_std_char_traits_char);  // 0x01664756
+  bool SerializeToOstream(_cg_tmpl_std_basic_ostream_char_std_char_traits_char*);  // 0x01664756
   int * ShortDebugString();  // 0x01668e6c 原库按值回传 std::string, 属未还原项
   int * Utf8DebugString();  // 0x01668ecc 原库按值回传 std::string, 属未还原项
   // ---- fields: 无 (只有编译器插入的 vptr) ----

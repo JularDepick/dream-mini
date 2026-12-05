@@ -14,10 +14,10 @@ undefined4 Parse(google::protobuf::io::ZeroCopyInputStream*, google::protobuf::M
 void ParseFieldValueFromString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::Message*);  // 0x01668e14
 undefined4 ParseFromString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, google::protobuf::Message*);  // 0x01668c8e
 undefined4 Print(google::protobuf::Message const&, google::protobuf::io::ZeroCopyOutputStream*);  // 0x0166792a
-void PrintFieldValueToString(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0166901a
-undefined4 PrintToString(google::protobuf::Message const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x01668f08
+void PrintFieldValueToString(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*);  // 0x0166901a
+undefined4 PrintToString(google::protobuf::Message const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*);  // 0x01668f08
 undefined4 PrintUnknownFields(google::protobuf::UnknownFieldSet const&, google::protobuf::io::ZeroCopyOutputStream*);  // 0x0166758e
-void PrintUnknownFieldsToString(google::protobuf::UnknownFieldSet const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x01668fa0
+void PrintUnknownFieldsToString(google::protobuf::UnknownFieldSet const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*);  // 0x01668fa0
 }
 }
 }

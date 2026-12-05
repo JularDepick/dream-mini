@@ -1381,7 +1381,7 @@ undefined4 RakNet::ReliabilityLayer::GetTimeoutTime()
 }
 
 // ---- HandleSocketReceiveFromConnectedPlayer @ 0102a168
-void RakNet::ReliabilityLayer::HandleSocketReceiveFromConnectedPlayer(char const* p1, unsigned int n2, RakNet::SystemAddress& p3, _cg_tmpl_DataStructures_List_RakNet_PluginInterface2 p4, int n5, RakNet::RakNetSocket2* p6, RakNet::RakNetRandom* p7, unsigned long long n8, RakNet::BitStream& p9)
+void RakNet::ReliabilityLayer::HandleSocketReceiveFromConnectedPlayer(char const* p1, unsigned int n2, RakNet::SystemAddress& p3, _cg_tmpl_DataStructures_List_RakNet_PluginInterface2& p4, int n5, RakNet::RakNetSocket2* p6, RakNet::RakNetRandom* p7, unsigned long long n8, RakNet::BitStream& p9)
 {
   uintptr_t x10 = 0;
   uintptr_t x11 = 0;
@@ -3107,7 +3107,7 @@ void RakNet::ReliabilityLayer::RemoveFromUnreliableLinkedList(RakNet::InternalPa
 }
 
 // ---- RemovePacketFromResendListAndDeleteOlderReliableSequenced @ 010273c8
-void RakNet::ReliabilityLayer::RemovePacketFromResendListAndDeleteOlderReliableSequenced(RakNet::uint24_t n1, unsigned long long n2, _cg_tmpl_DataStructures_List_RakNet_PluginInterface2 p3, RakNet::SystemAddress const& p4)
+void RakNet::ReliabilityLayer::RemovePacketFromResendListAndDeleteOlderReliableSequenced(RakNet::uint24_t n1, unsigned long long n2, _cg_tmpl_DataStructures_List_RakNet_PluginInterface2& p3, RakNet::SystemAddress const& p4)
 {
   uintptr_t x5 = 0;
   uintptr_t piVar1 = 0;
@@ -3699,7 +3699,7 @@ bool RakNet::ReliabilityLayer::TagMostRecentPushAsSecondOfPacketPair()
 }
 
 // ---- Update @ 01028f20
-void RakNet::ReliabilityLayer::Update(RakNet::RakNetSocket2* p1, RakNet::SystemAddress& p2, int n3, unsigned long long n4, unsigned int n5, _cg_tmpl_DataStructures_List_RakNet_PluginInterface2 p6, RakNet::RakNetRandom* p7, RakNet::BitStream& p8)
+void RakNet::ReliabilityLayer::Update(RakNet::RakNetSocket2* p1, RakNet::SystemAddress& p2, int n3, unsigned long long n4, unsigned int n5, _cg_tmpl_DataStructures_List_RakNet_PluginInterface2& p6, RakNet::RakNetRandom* p7, RakNet::BitStream& p8)
 {
   uintptr_t x9 = 0;
   int64_t lVar1 = 0;

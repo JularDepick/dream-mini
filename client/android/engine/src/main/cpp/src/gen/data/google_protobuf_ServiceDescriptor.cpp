@@ -20,7 +20,7 @@ void google::protobuf::ServiceDescriptor::FindMethodByName(_cg_tmpl_std_basic_st
 {
 }
 
-void google::protobuf::ServiceDescriptor::GetLocationPath(_cg_tmpl_std_vector_int_std_allocator_int)
+void google::protobuf::ServiceDescriptor::GetLocationPath(_cg_tmpl_std_vector_int_std_allocator_int*)
 {
 }
 

@@ -20,7 +20,7 @@ void AddMessage(int, unsigned char, google::protobuf::MessageLite const&, _cg_ns
 void AddString(int, unsigned char, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x0165c088
 void AddUInt32(int, unsigned char, bool, unsigned int, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x0165bd38
 void AddUInt64(int, unsigned char, bool, unsigned long long, _cg_ns_google_protobuf_FieldDescriptor*);  // 0x0165bdb4
-void AppendToList(_cg_ns_google_protobuf_Descriptor*, _cg_ns_google_protobuf_DescriptorPool*, _cg_tmpl_std_vector_google_protobuf_FieldDescriptor_const_std_allocator_google_protobuf_FieldDescriptor_const);  // 0x0165ec3e
+void AppendToList(_cg_ns_google_protobuf_Descriptor*, _cg_ns_google_protobuf_DescriptorPool*, _cg_tmpl_std_vector_google_protobuf_FieldDescriptor_const_std_allocator_google_protobuf_FieldDescriptor_const const*);  // 0x0165ec3e
 void ByteSize();  // 0x0165aafc
 void Clear();  // 0x0165d234
 undefined8 ClearExtension(int);  // 0x0165d254

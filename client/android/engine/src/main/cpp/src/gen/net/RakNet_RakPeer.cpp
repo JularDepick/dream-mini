@@ -5166,7 +5166,7 @@ void RakNet::RakPeer::AssignSystemAddressToRemoteSystemList(RakNet::SystemAddres
 }
 
 // ---- CallPluginCallbacks @ 0101a1cc
-void RakNet::RakPeer::CallPluginCallbacks(_cg_tmpl_DataStructures_List_RakNet_PluginInterface2 p1, RakNet::Packet* p2)
+void RakNet::RakPeer::CallPluginCallbacks(_cg_tmpl_DataStructures_List_RakNet_PluginInterface2& p1, RakNet::Packet* p2)
 {
   uintptr_t piVar1 = 0;
   int32_t extraout_r1 = 0;

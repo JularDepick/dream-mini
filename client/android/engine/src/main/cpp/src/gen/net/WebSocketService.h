@@ -15,7 +15,7 @@ public:
   // ---- virtual functions, in vtable slot order ----
   ~WebSocketService();  // no vtable slot seen for the destructor
   virtual void newClient(unsigned int);  // vt[0]
-  virtual void message(unsigned int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // vt[1]
+  virtual void message(unsigned int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // vt[1]
   virtual void clientGone(unsigned int);  // vt[2]
   // ---- non-virtual member functions ----
   void start();  // 0x00f8b638

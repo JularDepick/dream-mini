@@ -9,7 +9,7 @@ namespace google {
 namespace protobuf {
 namespace io {
 undefined4 NoLocaleStrtod(char const*, char**);  // 0x0166bb70, 返回槽在 r0
-undefined4 mutable_string_data(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0166b384
+undefined4 mutable_string_data(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*);  // 0x0166b384
 }
 }
 }

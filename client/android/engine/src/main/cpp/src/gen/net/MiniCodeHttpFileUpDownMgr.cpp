@@ -631,7 +631,7 @@ undefined4 MiniCodeHttpFileUpDownMgr::getTaskRespCode(int n1)
 }
 
 // ---- getTaskRespData @ 0100f4b0
-void MiniCodeHttpFileUpDownMgr::getTaskRespData(int n1, int& p2, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p3)
+void MiniCodeHttpFileUpDownMgr::getTaskRespData(int n1, int& p2, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char& p3)
 {
   int32_t iVar1 = 0;
   uint32_t uVar2 = 0;

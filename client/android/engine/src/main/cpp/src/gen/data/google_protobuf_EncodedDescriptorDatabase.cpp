@@ -22,7 +22,7 @@ void google::protobuf::EncodedDescriptorDatabase::FindFileContainingExtension(_c
 {
 }
 
-undefined4 google::protobuf::EncodedDescriptorDatabase::FindAllExtensionNumbers(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_int_std_allocator_int)
+undefined4 google::protobuf::EncodedDescriptorDatabase::FindAllExtensionNumbers(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_int_std_allocator_int*)
 {
   return (undefined4)0;
 }
@@ -35,12 +35,12 @@ void google::protobuf::EncodedDescriptorDatabase::AddCopy(void const*, int)
 {
 }
 
-int google::protobuf::EncodedDescriptorDatabase::FindNameOfFileContainingSymbol(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+int google::protobuf::EncodedDescriptorDatabase::FindNameOfFileContainingSymbol(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*)
 {
   return (int)0;
 }
 
-void google::protobuf::EncodedDescriptorDatabase::MaybeParse(_cg_tmpl_std_pair_void_const_int, google::protobuf::FileDescriptorProto*)
+void google::protobuf::EncodedDescriptorDatabase::MaybeParse(_cg_tmpl_std_pair_void_const_int const*, google::protobuf::FileDescriptorProto*)
 {
 }
 

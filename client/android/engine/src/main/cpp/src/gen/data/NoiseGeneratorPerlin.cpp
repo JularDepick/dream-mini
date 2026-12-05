@@ -3,7 +3,7 @@
 #include "gen/data/NoiseGeneratorPerlin.h"
 
 
-void NoiseGeneratorPerlin::populateNoiseArray(_cg_tmpl_std_vector_double_std_allocator_double, double, double, double, int, int, int, double, double, double, double)
+void NoiseGeneratorPerlin::populateNoiseArray(_cg_tmpl_std_vector_double_std_allocator_double&, double, double, double, int, int, int, double, double, double, double)
 {
 }
 

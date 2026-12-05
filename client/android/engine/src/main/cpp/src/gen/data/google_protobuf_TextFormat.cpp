@@ -32,11 +32,11 @@ undefined4 google::protobuf::TextFormat::Print(google::protobuf::Message const&,
   return (undefined4)0;
 }
 
-void google::protobuf::TextFormat::PrintFieldValueToString(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void google::protobuf::TextFormat::PrintFieldValueToString(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*)
 {
 }
 
-undefined4 google::protobuf::TextFormat::PrintToString(google::protobuf::Message const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+undefined4 google::protobuf::TextFormat::PrintToString(google::protobuf::Message const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*)
 {
   return (undefined4)0;
 }
@@ -46,6 +46,6 @@ undefined4 google::protobuf::TextFormat::PrintUnknownFields(google::protobuf::Un
   return (undefined4)0;
 }
 
-void google::protobuf::TextFormat::PrintUnknownFieldsToString(google::protobuf::UnknownFieldSet const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void google::protobuf::TextFormat::PrintUnknownFieldsToString(google::protobuf::UnknownFieldSet const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*)
 {
 }

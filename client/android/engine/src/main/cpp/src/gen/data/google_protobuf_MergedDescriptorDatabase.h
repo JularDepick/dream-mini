@@ -14,14 +14,14 @@ namespace protobuf {
 class MergedDescriptorDatabase : public google::protobuf::DescriptorDatabase
 {
 public:
-  MergedDescriptorDatabase(_cg_tmpl_std_vector_google_protobuf_DescriptorDatabase_std_allocator_google_protobuf_DescriptorDatabase_const);
+  MergedDescriptorDatabase(_cg_tmpl_std_vector_google_protobuf_DescriptorDatabase_std_allocator_google_protobuf_DescriptorDatabase_const const&);
   MergedDescriptorDatabase(google::protobuf::DescriptorDatabase*, google::protobuf::DescriptorDatabase*);
   // ---- virtual functions, in vtable slot order ----
   virtual ~MergedDescriptorDatabase();  // vt[0..1]
   virtual void FindFileByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, google::protobuf::FileDescriptorProto*);  // vt[2]
   virtual void FindFileContainingSymbol(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, google::protobuf::FileDescriptorProto*);  // vt[3]
   virtual void FindFileContainingExtension(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, google::protobuf::FileDescriptorProto*);  // vt[4]
-  virtual undefined4 FindAllExtensionNumbers(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_int_std_allocator_int);  // vt[5] aligned-to-base:google::protobuf::DescriptorDatabase
+  virtual undefined4 FindAllExtensionNumbers(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_int_std_allocator_int*);  // vt[5] aligned-to-base:google::protobuf::DescriptorDatabase
   // ---- fields (offset / type / confidence), from struct-extract ----
   // ---- vptr 锚点: 编译器已生成 vptr, 这里只声明 32 位镜像偏移下的后续字段 ----
   static_assert(sizeof(void*) == 8 || sizeof(void*) == 4, "unsupported pointer width");

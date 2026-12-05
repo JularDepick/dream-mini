@@ -26,7 +26,7 @@ void google::protobuf::TextFormat::Parser::ParserImpl::ConsumeFieldValue(google:
 {
 }
 
-undefined4 google::protobuf::TextFormat::Parser::ParserImpl::ConsumeIdentifier(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+undefined4 google::protobuf::TextFormat::Parser::ParserImpl::ConsumeIdentifier(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*)
 {
   return (undefined4)0;
 }

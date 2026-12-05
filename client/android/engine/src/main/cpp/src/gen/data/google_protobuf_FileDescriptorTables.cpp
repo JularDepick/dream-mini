@@ -24,11 +24,11 @@ void google::protobuf::FileDescriptorTables::AddFieldByStylizedNames(_cg_ns_goog
 {
 }
 
-void google::protobuf::FileDescriptorTables::BuildLocationsByPath(_cg_tmpl_std_pair_google_protobuf_FileDescriptorTables_const_google_protobuf_SourceCodeInfo_const)
+void google::protobuf::FileDescriptorTables::BuildLocationsByPath(_cg_tmpl_std_pair_google_protobuf_FileDescriptorTables_const_google_protobuf_SourceCodeInfo_const const*)
 {
 }
 
-void google::protobuf::FileDescriptorTables::GetSourceLocation(_cg_tmpl_std_vector_int_std_allocator_int_const, google::protobuf::SourceCodeInfo const*)
+void google::protobuf::FileDescriptorTables::GetSourceLocation(_cg_tmpl_std_vector_int_std_allocator_int_const const&, google::protobuf::SourceCodeInfo const*)
 {
 }
 

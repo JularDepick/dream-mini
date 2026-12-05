@@ -25,7 +25,7 @@ public:
   uint FindExtensionByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01641412
   void FindMessageTypeByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01641392
   void FindServiceByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x016413f2
-  void GetSourceLocation(_cg_tmpl_std_vector_int_std_allocator_int_const, google::protobuf::SourceLocation*);  // 0x016420a0
+  void GetSourceLocation(_cg_tmpl_std_vector_int_std_allocator_int_const const&, google::protobuf::SourceLocation*);  // 0x016420a0
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0000_u32;  // +0x00 真字段 (CopyTo 访问 *param_1)
   unsigned int f0004_u32;  // guess

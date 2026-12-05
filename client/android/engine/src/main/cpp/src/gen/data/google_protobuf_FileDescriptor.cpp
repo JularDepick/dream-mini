@@ -47,7 +47,7 @@ void google::protobuf::FileDescriptor::FindServiceByName(_cg_tmpl_std_basic_stri
 {
 }
 
-void google::protobuf::FileDescriptor::GetSourceLocation(_cg_tmpl_std_vector_int_std_allocator_int_const, google::protobuf::SourceLocation*)
+void google::protobuf::FileDescriptor::GetSourceLocation(_cg_tmpl_std_vector_int_std_allocator_int_const const&, google::protobuf::SourceLocation*)
 {
 }
 

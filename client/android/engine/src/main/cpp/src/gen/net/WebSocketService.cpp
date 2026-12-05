@@ -128,7 +128,7 @@ void WebSocketService::newClient(unsigned int n1)
 }
 
 // ---- message @ 00f8ba8c
-void WebSocketService::message(unsigned int n1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p2)
+void WebSocketService::message(unsigned int n1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char& p2)
 {
   uintptr_t x3 = 0;
   int32_t iVar1 = 0;

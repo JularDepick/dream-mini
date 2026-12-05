@@ -21,7 +21,7 @@ void google::protobuf::internal::ReflectionOps::DiscardUnknownFields(google::pro
 {
 }
 
-void google::protobuf::internal::ReflectionOps::FindInitializationErrors(google::protobuf::Message const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void google::protobuf::internal::ReflectionOps::FindInitializationErrors(google::protobuf::Message const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char*)
 {
 }
 

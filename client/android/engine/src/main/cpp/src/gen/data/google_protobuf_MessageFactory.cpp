@@ -17,7 +17,7 @@ google::protobuf::MessageFactory::~MessageFactory()
   (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)iRam01bbc1a8 + 8U;
 }
 
-void google::protobuf::MessageFactory::InternalRegisterGeneratedFile(char const*, _cg_tmpl_void_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+void google::protobuf::MessageFactory::InternalRegisterGeneratedFile(char const*, _cg_tmpl_void_std_basic_string_char_std_char_traits_char_std_allocator_char_const const&)
 {
 }
 

@@ -18,7 +18,7 @@ public:
   virtual ~MessageFactory();  // vt[0..1]
   virtual undefined4 GetPrototype(_cg_ns_google_protobuf_Descriptor*) = 0;  // vt[2] descendant own=__cxa_pure_virtual
   // ---- non-virtual member functions ----
-  void InternalRegisterGeneratedFile(char const*, _cg_tmpl_void_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x016642a0
+  void InternalRegisterGeneratedFile(char const*, _cg_tmpl_void_std_basic_string_char_std_char_traits_char_std_allocator_char_const const&);  // 0x016642a0
   void InternalRegisterGeneratedMessage(_cg_ns_google_protobuf_Descriptor*, google::protobuf::Message const*);  // 0x01664370
   undefined4 generated_factory();  // 0x01664298, 返回槽在 r0
   // ---- no field evidence: placeholder storage ----

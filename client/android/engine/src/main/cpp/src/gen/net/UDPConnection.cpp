@@ -725,7 +725,7 @@ void UDPConnection::kickoffMember(int n1)
 }
 
 // ---- needProxy @ 008635c8
-bool UDPConnection::needProxy(_cg_tmpl_DataStructures_List_RakNet_SystemAddress p1)
+bool UDPConnection::needProxy(_cg_tmpl_DataStructures_List_RakNet_SystemAddress& p1)
 {
   bool bVar1;
   int32_t iVar2 = 0;
@@ -1503,7 +1503,7 @@ void UDPConnection::setPingResponse(char const *p1, int n2)
 // ---- setProxyIPPort @ 00862d94
 // 原库: this+0x18 走 0x00a37a18 (旧 ABI string 拷贝赋值), 端口落 this+0x1c (strh).
 // 形参按值传 std::string: 旧 ABI 下是隐式引用, 故这里写 const& 对齐 r1.
-void UDPConnection::setProxyIPPort(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p1, unsigned short n2)
+void UDPConnection::setProxyIPPort(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p1, unsigned short n2)
 {
   netrt::cow::assign_slot(
       reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x18),
@@ -1513,7 +1513,7 @@ void UDPConnection::setProxyIPPort(_cg_tmpl_std_basic_string_char_std_char_trait
 
 // ---- setPunchIPPort @ 00862d84
 // 同 setProxyIPPort, 槽换成 this+0x10 / 端口 this+0x14.
-void UDPConnection::setPunchIPPort(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p1, unsigned short n2)
+void UDPConnection::setPunchIPPort(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p1, unsigned short n2)
 {
   netrt::cow::assign_slot(
       reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x10),

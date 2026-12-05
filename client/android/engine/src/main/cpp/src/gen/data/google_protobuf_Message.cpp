@@ -145,7 +145,7 @@ void google::protobuf::Message::CheckInitialized()
 // ---- FindInitializationErrors @ 0x01663fe4 (30 字节)
 // 原库体: 建本地 std::string 前缀副本, 调 ReflectionOps::FindInitializationErrors(*this, 前缀, errors).
 // 卡在形参前缀仍是 0x40 字节占位串类型 (std::string 未落地), 属未还原项.
-void google::protobuf::Message::FindInitializationErrors(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void google::protobuf::Message::FindInitializationErrors(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char*)
 {
 }
 
@@ -216,12 +216,12 @@ void google::protobuf::Message::SerializePartialToFileDescriptor(int)
 {
 }
 
-bool google::protobuf::Message::SerializeToOstream(_cg_tmpl_std_basic_ostream_char_std_char_traits_char)
+bool google::protobuf::Message::SerializeToOstream(_cg_tmpl_std_basic_ostream_char_std_char_traits_char*)
 {
   return false;
 }
 
-void google::protobuf::Message::SerializePartialToOstream(_cg_tmpl_std_basic_ostream_char_std_char_traits_char)
+void google::protobuf::Message::SerializePartialToOstream(_cg_tmpl_std_basic_ostream_char_std_char_traits_char*)
 {
 }
 

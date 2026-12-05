@@ -19,10 +19,10 @@ public:
   // ---- non-virtual member functions ----
   undefined8 CopyTo(google::protobuf::EnumDescriptorProto*);  // 0x01641618
   int * DebugString();  // 0x016440cc
-  void DebugString(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x01643f6c
+  void DebugString(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*);  // 0x01643f6c
   void FindValueByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01641306
   google::protobuf::EnumValueDescriptor const *FindValueByNumber(int) const;  // 0x01641328
-  undefined8 GetLocationPath(_cg_tmpl_std_vector_int_std_allocator_int);  // 0x016470c0
+  undefined8 GetLocationPath(_cg_tmpl_std_vector_int_std_allocator_int*);  // 0x016470c0
   void GetSourceLocation(google::protobuf::SourceLocation*);  // 0x01647100
   int index() const;  // 0x01640c7c (修饰名 _ZNK...indexEv: 原库是 const 成员)
   // ---- fields (offset / type / confidence), from struct-extract ----

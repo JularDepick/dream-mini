@@ -43,7 +43,7 @@ void google::protobuf::internal::ExtensionSet::AddUInt64(int, unsigned char, boo
 {
 }
 
-void google::protobuf::internal::ExtensionSet::AppendToList(_cg_ns_google_protobuf_Descriptor*, _cg_ns_google_protobuf_DescriptorPool*, _cg_tmpl_std_vector_google_protobuf_FieldDescriptor_const_std_allocator_google_protobuf_FieldDescriptor_const)
+void google::protobuf::internal::ExtensionSet::AppendToList(_cg_ns_google_protobuf_Descriptor*, _cg_ns_google_protobuf_DescriptorPool*, _cg_tmpl_std_vector_google_protobuf_FieldDescriptor_const_std_allocator_google_protobuf_FieldDescriptor_const const*)
 {
 }
 

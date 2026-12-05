@@ -35,7 +35,7 @@ google::protobuf::EnumValueDescriptor const *google::protobuf::EnumDescriptor::F
   return 0;
 }
 
-undefined8 google::protobuf::EnumDescriptor::GetLocationPath(_cg_tmpl_std_vector_int_std_allocator_int)
+undefined8 google::protobuf::EnumDescriptor::GetLocationPath(_cg_tmpl_std_vector_int_std_allocator_int*)
 {
   return (undefined8)0;
 }

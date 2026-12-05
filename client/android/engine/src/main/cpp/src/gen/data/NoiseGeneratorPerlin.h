@@ -12,7 +12,7 @@ class NoiseGeneratorPerlin
 public:
   NoiseGeneratorPerlin(ChunkRandGen&);
   // ---- non-virtual member functions ----
-  void populateNoiseArray(_cg_tmpl_std_vector_double_std_allocator_double, double, double, double, int, int, int, double, double, double, double);  // 0x00e13400
+  void populateNoiseArray(_cg_tmpl_std_vector_double_std_allocator_double&, double, double, double, int, int, int, double, double, double, double);  // 0x00e13400
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[3];
   // f0003_unknown: width unknown (guess)

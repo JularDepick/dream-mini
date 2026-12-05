@@ -1070,7 +1070,7 @@ void Mini::HttpReportMgr::customReport(char const* p1, char const* p2)
 }
 
 // ---- data2Task @ 00f95314
-void Mini::HttpReportMgr::data2Task(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char p1)
+void Mini::HttpReportMgr::data2Task(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char* p1)
 {
   int32_t iVar1 = 0;
   int32_t iVar2 = 0;
@@ -2200,7 +2200,7 @@ void Mini::HttpReportMgr::setExpInfo(char* p1, char* p2, char* p3)
 // 形参按 mangled 名是 Ss 按值, 但旧 ABI 的 basic_string 只有一个 4 字节 _M_p,
 // 按值传递走"隐式引用"即 r1 是 4 字节槽地址; 这里参数类型写成 const& 与之一一对应,
 // 槽语义由 netrt_string_cow.h 提供 (assign_slot: 先 grab 新值再 dispose 旧值).
-void Mini::HttpReportMgr::setIp(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p1)
+void Mini::HttpReportMgr::setIp(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p1)
 {
   netrt::cow::assign_slot(
       reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x144),
@@ -2212,7 +2212,7 @@ void Mini::HttpReportMgr::setIp(_cg_tmpl_std_basic_string_char_std_char_traits_c
 // 形参按 mangled 名是 Ss 按值, 但旧 ABI 的 basic_string 只有一个 4 字节 _M_p,
 // 按值传递走"隐式引用"即 r1 是 4 字节槽地址; 这里参数类型写成 const& 与之一一对应,
 // 槽语义由 netrt_string_cow.h 提供 (assign_slot: 先 grab 新值再 dispose 旧值).
-void Mini::HttpReportMgr::setLoginType(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p1)
+void Mini::HttpReportMgr::setLoginType(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p1)
 {
   netrt::cow::assign_slot(
       reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x188),
@@ -2245,7 +2245,7 @@ void Mini::HttpReportMgr::setMmkvMgr(Mini::MmkvMgr *p1)
 // 形参按 mangled 名是 Ss 按值, 但旧 ABI 的 basic_string 只有一个 4 字节 _M_p,
 // 按值传递走"隐式引用"即 r1 是 4 字节槽地址; 这里参数类型写成 const& 与之一一对应,
 // 槽语义由 netrt_string_cow.h 提供 (assign_slot: 先 grab 新值再 dispose 旧值).
-void Mini::HttpReportMgr::setReferrer(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p1)
+void Mini::HttpReportMgr::setReferrer(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p1)
 {
   netrt::cow::assign_slot(
       reinterpret_cast<netrt::cow::Slot *>(reinterpret_cast<char *>(this) + 0x1bc),
@@ -2269,7 +2269,7 @@ void Mini::HttpReportMgr::setRun(bool b1)
 }
 
 // ---- standData2Task @ 00f95ef8
-void Mini::HttpReportMgr::standData2Task(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char p1)
+void Mini::HttpReportMgr::standData2Task(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char* p1)
 {
   uint32_t extraout_r1 = 0;
   uint32_t extraout_r1_00 = 0;

@@ -25,7 +25,7 @@ void google::protobuf::DescriptorPool::ClearUnusedImportTrackFiles()
 {
 }
 
-void google::protobuf::DescriptorPool::FindAllExtensions(_cg_ns_google_protobuf_Descriptor*, _cg_tmpl_std_vector_google_protobuf_FieldDescriptor_const_std_allocator_google_protobuf_FieldDescriptor_const)
+void google::protobuf::DescriptorPool::FindAllExtensions(_cg_ns_google_protobuf_Descriptor*, _cg_tmpl_std_vector_google_protobuf_FieldDescriptor_const_std_allocator_google_protobuf_FieldDescriptor_const const*)
 {
 }
 

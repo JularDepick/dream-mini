@@ -17,9 +17,9 @@ public:
   // ---- non-virtual member functions ----
   undefined8 CopyTo(google::protobuf::ServiceDescriptorProto*);  // 0x01641824
   int * DebugString();  // 0x01643f4c
-  void DebugString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x01643e68
+  void DebugString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*);  // 0x01643e68
   void FindMethodByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x01641370
-  void GetLocationPath(_cg_tmpl_std_vector_int_std_allocator_int);  // 0x01647198
+  void GetLocationPath(_cg_tmpl_std_vector_int_std_allocator_int*);  // 0x01647198
   void GetSourceLocation(google::protobuf::SourceLocation*);  // 0x016471cc
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[12];

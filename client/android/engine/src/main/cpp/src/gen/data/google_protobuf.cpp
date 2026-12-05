@@ -60,9 +60,39 @@ void google::protobuf::FastHexToBuffer(int, char*)
 {
 }
 
-char * google::protobuf::FastInt32ToBuffer(int, char*)
+char * google::protobuf::FastInt32ToBuffer(int value, char *buffer)
 {
-  return 0;
+  char *pcVar2;
+  char *pcVar3;
+  *(char *)(buffer + 0xb) = 0;
+  if (value < 0) {
+    if (-10 < value) {
+      *(char *)(buffer + 10) = '0' - (char)value;
+      *(char *)(buffer + 9) = 0x2d;
+      return buffer + 9;
+    }
+    *(char *)(buffer + 10) = (char)((-(value + 10)) % 10) + '0';
+    int iVar1 = -(value + 10);
+    iVar1 = iVar1 / 10 + 1;
+    pcVar3 = buffer + 9;
+    while (true) {
+      pcVar2 = pcVar3 + -1;
+      *pcVar3 = (char)(iVar1 % 10) + '0';
+      iVar1 = iVar1 / 10;
+      if (iVar1 == 0) break;
+      pcVar3 = pcVar2;
+    }
+    *pcVar2 = '-';
+  } else {
+    pcVar2 = buffer + 10;
+    while (true) {
+      *pcVar2 = (char)(value % 10) + '0';
+      value = value / 10;
+      if (value == 0) break;
+      pcVar2 = pcVar2 + -1;
+    }
+  }
+  return pcVar2;
 }
 
 // ---- FastInt32ToBufferLeft @ 0x0166ef6c
@@ -194,15 +224,15 @@ int google::protobuf::InternalFastHexToBuffer(unsigned long long value, char *bu
   return (int)(intptr_t)buffer;
 }
 
-void google::protobuf::JoinStrings(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char_const, char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void google::protobuf::JoinStrings(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char_const const&, char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*)
 {
 }
 
-void google::protobuf::LowerString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void google::protobuf::LowerString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*)
 {
 }
 
-void google::protobuf::SStringPrintf(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, char const*, ...)
+void google::protobuf::SStringPrintf(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*, char const*, ...)
 {
 }
 
@@ -213,7 +243,7 @@ void google::protobuf::STLDeleteContainerPointers(_cg_tmpl_gnu_cxx_normal_iterat
 // ---- SetLogHandler @ 0x01640004 (52 字节)
 // 原库体: old = g_log_handler; g_log_handler = (new_handler ? new_handler : &NullLogHandler);
 //         return old == &NullLogHandler ? 0 : old;
-google::protobuf::LogHandler google::protobuf::SetLogHandler(LogHandler new_handler)
+google::protobuf::LogHandler google::protobuf::SetLogHandler(LogHandler const& new_handler)
 {
   LogHandler old_handler = internal::g_log_handler;
   if (new_handler == 0)
@@ -243,19 +273,19 @@ void google::protobuf::SimpleItoa(int)
 {
 }
 
-void google::protobuf::SplitStringAllowEmpty(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void google::protobuf::SplitStringAllowEmpty(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char*)
 {
 }
 
-void google::protobuf::SplitStringUsing(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void google::protobuf::SplitStringUsing(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char*)
 {
 }
 
-void google::protobuf::StringAppendF(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, char const*, ...)
+void google::protobuf::StringAppendF(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*, char const*, ...)
 {
 }
 
-void google::protobuf::StringAppendV(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, char const*, _cg_ns_std_va_list)
+void google::protobuf::StringAppendV(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*, char const*, _cg_ns_std_va_list)
 {
 }
 
@@ -267,7 +297,7 @@ std::string google::protobuf::StringPrintf(char const*, ...)
   return std::string();
 }
 
-undefined4 google::protobuf::StringPrintfVector(char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char_const)
+undefined4 google::protobuf::StringPrintfVector(char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char_const const&)
 {
   return (undefined4)0;
 }
@@ -276,7 +306,7 @@ void google::protobuf::StringReplace(_cg_tmpl_std_basic_string_char_std_char_tra
 {
 }
 
-undefined8 google::protobuf::StripString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, char const*, char)
+undefined8 google::protobuf::StripString(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*, char const*, char)
 {
   return (undefined8)0;
 }
@@ -289,7 +319,7 @@ void google::protobuf::UnescapeCEscapeSequences(char const*, char*)
 {
 }
 
-undefined8 google::protobuf::UnescapeCEscapeSequences(char const*, char*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char)
+undefined8 google::protobuf::UnescapeCEscapeSequences(char const*, char*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char*)
 {
   return (undefined8)0;
 }
@@ -345,7 +375,7 @@ int google::protobuf::safe_int(_cg_tmpl_std_basic_string_char_std_char_traits_ch
   return (int)0;
 }
 
-undefined8 google::protobuf::safe_parse_sign(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, bool*)
+undefined8 google::protobuf::safe_parse_sign(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*, bool*)
 {
   return (undefined8)0;
 }

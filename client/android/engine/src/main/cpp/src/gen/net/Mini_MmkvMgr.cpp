@@ -102,14 +102,14 @@ void Mini::MmkvMgr::getLong(char const* p1, char const* p2, int n3)
 }
 
 // ---- getString @ 00f9a944
-void Mini::MmkvMgr::getString(char const* p1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char p2, char const* p3, int n4)
+void Mini::MmkvMgr::getString(char const* p1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char& p2, char const* p3, int n4)
 {
   Mini::mmkvGetString(p1, p2, p3, n4);
   return;
 }
 
 // ---- getVector @ 00f9a934
-void Mini::MmkvMgr::getVector(char const* p1, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char p2, char const* p3, int n4)
+void Mini::MmkvMgr::getVector(char const* p1, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char& p2, char const* p3, int n4)
 {
   Mini::mmkvGetVector(p1, p2, p3, n4);
   return;
@@ -137,7 +137,7 @@ void Mini::MmkvMgr::removeValueForKey(char const* p1, char const* p2, int n3)
 }
 
 // ---- removeValuesForKeys @ 00f9a80c
-void Mini::MmkvMgr::removeValuesForKeys(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char p1, char const* p2, int n3)
+void Mini::MmkvMgr::removeValuesForKeys(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char& p1, char const* p2, int n3)
 {
   Mini::mmkvRemoveValuesForKeys(p1, p2, n3);
   return;
@@ -193,7 +193,7 @@ void Mini::MmkvMgr::set(char const* p1, _cg_tmpl_std_basic_string_char_std_char_
 }
 
 // ---- set @ 00f9a8d4
-void Mini::MmkvMgr::set(char const* p1, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char_const p2, char const* p3, int n4)
+void Mini::MmkvMgr::set(char const* p1, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char_const const& p2, char const* p3, int n4)
 {
   Mini::mmkvSet(p1, p2, p3, n4);
   return;

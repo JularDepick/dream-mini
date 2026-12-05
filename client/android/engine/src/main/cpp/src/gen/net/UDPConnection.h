@@ -33,7 +33,7 @@ public:
   uint isMemberFull();  // 0x00862f48
   undefined4 kickoffClient(int, bool);  // 0x00863004
   void kickoffMember(int);  // 0x00864f20
-  bool needProxy(_cg_tmpl_DataStructures_List_RakNet_SystemAddress);  // 0x008635c8
+  bool needProxy(_cg_tmpl_DataStructures_List_RakNet_SystemAddress&);  // 0x008635c8
   void onAlreadyConnected(RakNet::Packet*);  // 0x00864254
   void onClearTimeout();  // 0x00862cfc
   void onConnectionFailed(RakNet::Packet*);  // 0x0086440c
@@ -57,8 +57,8 @@ public:
   void setPassword(char const*);  // 0x008638c4
   void setPhraseWithTimeout(ConnPhase, int);  // 0x008633e0
   void setPingResponse(char const*, int);  // 0x00862da4
-  void setProxyIPPort(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, unsigned short);  // 0x00862d94
-  void setPunchIPPort(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, unsigned short);  // 0x00862d84
+  void setProxyIPPort(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, unsigned short);  // 0x00862d94
+  void setPunchIPPort(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, unsigned short);  // 0x00862d84
   void setRentPassword(char const*);  // 0x008638c0
   undefined4 udpInit(int);  // 0x008631a0
   // 原库是 static 成员: 体里不读 this (r0 直接当第一个实参 = snprintf 的 %d),

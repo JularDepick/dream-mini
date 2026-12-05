@@ -20,12 +20,12 @@ public:
   virtual void FindFileByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, google::protobuf::FileDescriptorProto*);  // vt[2]
   virtual void FindFileContainingSymbol(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, google::protobuf::FileDescriptorProto*);  // vt[3]
   virtual void FindFileContainingExtension(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, google::protobuf::FileDescriptorProto*);  // vt[4]
-  virtual undefined4 FindAllExtensionNumbers(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_int_std_allocator_int);  // vt[5] aligned-to-base:google::protobuf::DescriptorDatabase
+  virtual undefined4 FindAllExtensionNumbers(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_int_std_allocator_int*);  // vt[5] aligned-to-base:google::protobuf::DescriptorDatabase
   // ---- non-virtual member functions ----
   void Add(void const*, int);  // 0x01658f64
   void AddCopy(void const*, int);  // 0x01658fdc
-  int FindNameOfFileContainingSymbol(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x01659024
-  void MaybeParse(_cg_tmpl_std_pair_void_const_int, google::protobuf::FileDescriptorProto*);  // 0x01657578
+  int FindNameOfFileContainingSymbol(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*);  // 0x01659024
+  void MaybeParse(_cg_tmpl_std_pair_void_const_int const*, google::protobuf::FileDescriptorProto*);  // 0x01657578
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[1];
   // f0001_unknown: width unknown (guess)

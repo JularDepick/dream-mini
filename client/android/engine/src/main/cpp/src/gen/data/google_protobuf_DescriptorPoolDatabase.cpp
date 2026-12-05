@@ -19,7 +19,7 @@ void google::protobuf::DescriptorPoolDatabase::FindFileContainingExtension(_cg_t
 {
 }
 
-undefined4 google::protobuf::DescriptorPoolDatabase::FindAllExtensionNumbers(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_int_std_allocator_int)
+undefined4 google::protobuf::DescriptorPoolDatabase::FindAllExtensionNumbers(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_int_std_allocator_int*)
 {
   return (undefined4)0;
 }

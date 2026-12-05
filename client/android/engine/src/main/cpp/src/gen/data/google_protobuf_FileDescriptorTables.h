@@ -19,8 +19,8 @@ public:
   undefined4 AddEnumValueByNumber(google::protobuf::EnumValueDescriptor const*);  // 0x01640fd6
   undefined4 AddFieldByNumber(_cg_ns_google_protobuf_FieldDescriptor*);  // 0x01640f34
   void AddFieldByStylizedNames(_cg_ns_google_protobuf_FieldDescriptor*);  // 0x01640ee4
-  void BuildLocationsByPath(_cg_tmpl_std_pair_google_protobuf_FileDescriptorTables_const_google_protobuf_SourceCodeInfo_const);  // 0x01645bcc
-  void GetSourceLocation(_cg_tmpl_std_vector_int_std_allocator_int_const, google::protobuf::SourceCodeInfo const*);  // 0x01641fb4
+  void BuildLocationsByPath(_cg_tmpl_std_pair_google_protobuf_FileDescriptorTables_const_google_protobuf_SourceCodeInfo_const const*);  // 0x01645bcc
+  void GetSourceLocation(_cg_tmpl_std_vector_int_std_allocator_int_const const&, google::protobuf::SourceCodeInfo const*);  // 0x01641fb4
   // ---- static data members ----
   static unsigned int kEmpty;
   // ---- fields (offset / type / confidence), from struct-extract ----

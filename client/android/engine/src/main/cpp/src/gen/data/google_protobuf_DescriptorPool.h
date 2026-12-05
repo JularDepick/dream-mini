@@ -13,7 +13,7 @@ undefined4 BuildFile(google::protobuf::FileDescriptorProto const&);  // 0x0164a0
 void BuildFileCollectingErrors(google::protobuf::FileDescriptorProto const&, _cg_ns_google_protobuf_DescriptorPool_ErrorCollector*);  // 0x0164a0c4
 int BuildFileFromDatabase(google::protobuf::FileDescriptorProto const&);  // 0x0164a180
 void ClearUnusedImportTrackFiles();  // 0x0164348c
-void FindAllExtensions(_cg_ns_google_protobuf_Descriptor*, _cg_tmpl_std_vector_google_protobuf_FieldDescriptor_const_std_allocator_google_protobuf_FieldDescriptor_const);  // 0x0164ba6c
+void FindAllExtensions(_cg_ns_google_protobuf_Descriptor*, _cg_tmpl_std_vector_google_protobuf_FieldDescriptor_const_std_allocator_google_protobuf_FieldDescriptor_const const*);  // 0x0164ba6c
 undefined8 FindEnumTypeByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0164a488
 undefined8 FindEnumValueByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0164a4a4
 undefined4 * FindExtensionByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x0164a446, 返回槽在 r0

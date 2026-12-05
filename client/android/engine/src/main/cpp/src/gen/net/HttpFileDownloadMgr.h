@@ -21,7 +21,7 @@ public:
   undefined4 getRemoteIp(int);  // 0x0084aa90
   undefined4 getTaskProgress(int);  // 0x0084a948
   undefined4 getTaskRespCode(int);  // 0x0084a9b0
-  void getTaskRespData(int, int&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x0084a970
+  void getTaskRespData(int, int&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&);  // 0x0084a970
   undefined4 getTaskRespString(int);  // 0x0084a9d8
   undefined4 init();  // 0x0084ad2c
   void release();  // 0x0084a850

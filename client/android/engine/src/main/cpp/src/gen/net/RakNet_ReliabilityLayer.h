@@ -48,7 +48,7 @@ public:
   int GetStatistics(RakNet::RakNetStatistics*);  // 0x01025288
   undefined8 GetTimeBetweenPackets();  // 0x0102543c
   undefined4 GetTimeoutTime();  // 0x01024f84
-  void HandleSocketReceiveFromConnectedPlayer(char const*, unsigned int, RakNet::SystemAddress&, _cg_tmpl_DataStructures_List_RakNet_PluginInterface2, int, RakNet::RakNetSocket2*, RakNet::RakNetRandom*, unsigned long long, RakNet::BitStream&);  // 0x0102a168
+  void HandleSocketReceiveFromConnectedPlayer(char const*, unsigned int, RakNet::SystemAddress&, _cg_tmpl_DataStructures_List_RakNet_PluginInterface2&, int, RakNet::RakNetSocket2*, RakNet::RakNetRandom*, unsigned long long, RakNet::BitStream&);  // 0x0102a168
   void InitHeapWeights();  // 0x01025bd8
   void InitializeVariables();  // 0x01025c20
   void InsertIntoSplitPacketList(RakNet::InternalPacket*, unsigned long long);  // 0x010277ec
@@ -68,7 +68,7 @@ public:
   void RemoveFromDatagramHistory(RakNet::uint24_t);  // 0x0102583c
   void RemoveFromList(RakNet::InternalPacket*, bool);  // 0x01025530
   void RemoveFromUnreliableLinkedList(RakNet::InternalPacket*);  // 0x01025710
-  void RemovePacketFromResendListAndDeleteOlderReliableSequenced(RakNet::uint24_t, unsigned long long, _cg_tmpl_DataStructures_List_RakNet_PluginInterface2, RakNet::SystemAddress const&);  // 0x010273c8
+  void RemovePacketFromResendListAndDeleteOlderReliableSequenced(RakNet::uint24_t, unsigned long long, _cg_tmpl_DataStructures_List_RakNet_PluginInterface2&, RakNet::SystemAddress const&);  // 0x010273c8
   bool ResendBufferOverflow();  // 0x01025794
   void Reset(bool, int, bool);  // 0x010266b0
   void ResetPacketsAndDatagrams();  // 0x0102544c
@@ -81,7 +81,7 @@ public:
   void SetUnreliableTimeout(unsigned int);  // 0x01024fc0
   void SplitPacket(RakNet::InternalPacket*);  // 0x01028688
   bool TagMostRecentPushAsSecondOfPacketPair();  // 0x010254c0
-  void Update(RakNet::RakNetSocket2*, RakNet::SystemAddress&, int, unsigned long long, unsigned int, _cg_tmpl_DataStructures_List_RakNet_PluginInterface2, RakNet::RakNetRandom*, RakNet::BitStream&);  // 0x01028f20
+  void Update(RakNet::RakNetSocket2*, RakNet::SystemAddress&, int, unsigned long long, unsigned int, _cg_tmpl_DataStructures_List_RakNet_PluginInterface2&, RakNet::RakNetRandom*, RakNet::BitStream&);  // 0x01028f20
   void UpdateWindowFromAck(unsigned long long);  // 0x01024fe8
   void UpdateWindowFromPacketloss(unsigned long long);  // 0x01024fe4
   void ValidateResendList();  // 0x01025790

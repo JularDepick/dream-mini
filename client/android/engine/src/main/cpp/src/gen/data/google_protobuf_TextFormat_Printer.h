@@ -14,12 +14,12 @@ byte Print(google::protobuf::Message const&, google::protobuf::io::ZeroCopyOutpu
 void PrintField(google::protobuf::Message const&, google::protobuf::Reflection const*, _cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::TextFormat::Printer::TextGenerator&);  // 0x016676a0
 void PrintFieldName(google::protobuf::Message const&, google::protobuf::Reflection const*, _cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::TextFormat::Printer::TextGenerator&);  // 0x0166764a
 void PrintFieldValue(google::protobuf::Message const&, google::protobuf::Reflection const*, _cg_ns_google_protobuf_FieldDescriptor*, int, google::protobuf::TextFormat::Printer::TextGenerator&);  // 0x01667950
-void PrintFieldValueToString(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x01668fc6
+void PrintFieldValueToString(google::protobuf::Message const&, _cg_ns_google_protobuf_FieldDescriptor*, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*);  // 0x01668fc6
 void PrintShortRepeatedField(google::protobuf::Message const&, google::protobuf::Reflection const*, _cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::TextFormat::Printer::TextGenerator&);  // 0x01667b5c
-void PrintToString(google::protobuf::Message const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x01668e40
+void PrintToString(google::protobuf::Message const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*);  // 0x01668e40
 void PrintUnknownFields(google::protobuf::UnknownFieldSet const&, google::protobuf::TextFormat::Printer::TextGenerator&);  // 0x01666398
 byte PrintUnknownFields(google::protobuf::UnknownFieldSet const&, google::protobuf::io::ZeroCopyOutputStream*);  // 0x01666634
-undefined4 PrintUnknownFieldsToString(google::protobuf::UnknownFieldSet const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x01668f74, 返回槽在 r0
+undefined4 PrintUnknownFieldsToString(google::protobuf::UnknownFieldSet const&, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*);  // 0x01668f74, 返回槽在 r0
 void RegisterFieldValuePrinter(_cg_ns_google_protobuf_FieldDescriptor*, google::protobuf::TextFormat::FieldValuePrinter const*);  // 0x0166630c
 void SetDefaultFieldValuePrinter(google::protobuf::TextFormat::FieldValuePrinter const*);  // 0x01666280
 void SetUseUtf8StringEscaping(bool);  // 0x0166629c

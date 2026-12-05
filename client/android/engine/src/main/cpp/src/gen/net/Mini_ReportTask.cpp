@@ -377,7 +377,7 @@ void Mini::ReportTask::curlPostHttpsRequest(char const* p1, char const* p2, char
 }
 
 // ---- report @ 00f9bc9c
-uint Mini::ReportTask::report(char const* p1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const p2, bool b3)
+uint Mini::ReportTask::report(char const* p1, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char const* p2, bool b3)
 {
   int32_t iVar1 = 0;
   uint32_t uVar2 = 0;

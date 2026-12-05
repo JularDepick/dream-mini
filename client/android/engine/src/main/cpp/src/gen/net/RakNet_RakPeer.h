@@ -114,7 +114,7 @@ public:
   int AllocPacket(unsigned int, unsigned char*, char const*, unsigned int);  // 0x0101a9f8
   bool AllowIncomingConnections();  // 0x01019130
   void AssignSystemAddressToRemoteSystemList(RakNet::SystemAddress, _cg_ns_RakNet_RakPeer_RemoteSystemStruct_ConnectMode, RakNet::RakNetSocket2*, bool*, RakNet::SystemAddress, int, RakNet::RakNetGUID, bool);  // 0x0101b7e0
-  void CallPluginCallbacks(_cg_tmpl_DataStructures_List_RakNet_PluginInterface2, RakNet::Packet*);  // 0x0101a1cc
+  void CallPluginCallbacks(_cg_tmpl_DataStructures_List_RakNet_PluginInterface2&, RakNet::Packet*);  // 0x0101a1cc
   void ClearBufferedCommands();  // 0x0101ff38
   void ClearBufferedPackets();  // 0x0101915c
   void ClearRemoteSystemLookup();  // 0x0101dc5c

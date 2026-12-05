@@ -26,12 +26,12 @@ public:
   void getFloat(char const*, char const*, int);  // 0x00f9a914
   void getInt(char const*, char const*, int);  // 0x00f9a8f4
   void getLong(char const*, char const*, int);  // 0x00f9a904
-  void getString(char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, char const*, int);  // 0x00f9a944
-  void getVector(char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char, char const*, int);  // 0x00f9a934
+  void getString(char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char&, char const*, int);  // 0x00f9a944
+  void getVector(char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char&, char const*, int);  // 0x00f9a934
   void init(char const*);  // 0x00f9a7a0
   void isValid();  // 0x00f9a7f4
   void removeValueForKey(char const*, char const*, int);  // 0x00f9a81c
-  void removeValuesForKeys(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char, char const*, int);  // 0x00f9a80c
+  void removeValuesForKeys(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char&, char const*, int);  // 0x00f9a80c
   void set(char const*, bool, char const*, int);  // 0x00f9a854
   void set(char const*, char const*, char const*, int);  // 0x00f9a8b4
   void set(char const*, double, char const*, int);  // 0x00f9a89c
@@ -39,7 +39,7 @@ public:
   void set(char const*, int, char const*, int);  // 0x00f9a864
   void set(char const*, long long, char const*, int);  // 0x00f9a874
   void set(char const*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, char const*, int);  // 0x00f9a8c4
-  void set(char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char_const, char const*, int);  // 0x00f9a8d4
+  void set(char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char_const const&, char const*, int);  // 0x00f9a8d4
   void totalSize(char const*, int);  // 0x00f9a7dc
   void trim(char const*, int);  // 0x00f9a838
   // ---- no field evidence: placeholder storage ----

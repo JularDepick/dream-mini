@@ -16,7 +16,7 @@ int * google::protobuf::MethodDescriptor::DebugString()
   return 0;
 }
 
-void google::protobuf::MethodDescriptor::GetLocationPath(_cg_tmpl_std_vector_int_std_allocator_int)
+void google::protobuf::MethodDescriptor::GetLocationPath(_cg_tmpl_std_vector_int_std_allocator_int*)
 {
 }
 

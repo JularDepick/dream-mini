@@ -10,7 +10,7 @@ namespace protobuf {
 namespace SimpleDescriptorDatabase {
 void Add(google::protobuf::FileDescriptorProto const&);  // 0x01658b4a
 void AddAndOwn(google::protobuf::FileDescriptorProto const*);  // 0x01658b18
-void FindAllExtensionNumbers(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_int_std_allocator_int);  // 0x01658c9e
+void FindAllExtensionNumbers(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_int_std_allocator_int*);  // 0x01658c9e
 void FindFileByName(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, google::protobuf::FileDescriptorProto*);  // 0x01657914
 void FindFileContainingExtension(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, int, google::protobuf::FileDescriptorProto*);  // 0x016580b2
 void FindFileContainingSymbol(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, google::protobuf::FileDescriptorProto*);  // 0x016578e0

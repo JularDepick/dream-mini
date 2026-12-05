@@ -11,11 +11,11 @@ void google::protobuf::io::Tokenizer::AddError(_cg_tmpl_std_basic_string_char_st
 {
 }
 
-void google::protobuf::io::Tokenizer::ConsumeBlockComment(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void google::protobuf::io::Tokenizer::ConsumeBlockComment(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*)
 {
 }
 
-void google::protobuf::io::Tokenizer::ConsumeLineComment(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void google::protobuf::io::Tokenizer::ConsumeLineComment(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*)
 {
 }
 
@@ -43,7 +43,7 @@ void google::protobuf::io::Tokenizer::NextChar()
 {
 }
 
-void google::protobuf::io::Tokenizer::NextWithComments(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void google::protobuf::io::Tokenizer::NextWithComments(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char*, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*)
 {
 }
 
@@ -57,7 +57,7 @@ undefined4 google::protobuf::io::Tokenizer::ParseInteger(_cg_tmpl_std_basic_stri
   return (undefined4)0;
 }
 
-void google::protobuf::io::Tokenizer::ParseStringAppend(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
+void google::protobuf::io::Tokenizer::ParseStringAppend(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*)
 {
 }
 

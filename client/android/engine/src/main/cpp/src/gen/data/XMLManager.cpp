@@ -124,7 +124,7 @@ bool XMLManager::SaveUIToXml(char const*, bool)
   return (bool)0;
 }
 
-int XMLManager::getTOCList(char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char)
+int XMLManager::getTOCList(char const*, _cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char&)
 {
   return (int)0;
 }
@@ -134,11 +134,11 @@ undefined4 XMLManager::getTextureHuires(char const*)
   return (undefined4)0;
 }
 
-void XMLManager::loadTextureTile(char const*, char const*, _cg_tmpl_Ogre_TRect_int)
+void XMLManager::loadTextureTile(char const*, char const*, _cg_tmpl_Ogre_TRect_int&)
 {
 }
 
-undefined4 XMLManager::loadTextureTile(char const*, char const*, int&, int&, _cg_tmpl_Ogre_TRect_int)
+undefined4 XMLManager::loadTextureTile(char const*, char const*, int&, int&, _cg_tmpl_Ogre_TRect_int&)
 {
   return (undefined4)0;
 }

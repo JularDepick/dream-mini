@@ -16,7 +16,7 @@ public:
   void addDownloadServer(char const*);  // 0x00860438
   int getDownloadServerNum();  // 0x0086042c
   void onGameEvent(GameEvent*);  // 0x00862688
-  void reqDownloadFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_function_void_int_std_basic_string_char_std_char_traits_char_std_allocator_char_int_const);  // 0x0086288c
+  void reqDownloadFile(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_function_void_int_std_basic_string_char_std_char_traits_char_std_allocator_char_int_const const&);  // 0x0086288c
   void reqDownloadUrl(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, int);  // 0x0086094c
   void reqDownloadUrlToHost(RoomResType, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00862a28
   void reqPreUploadRoomRes(UploadResFileInfo&);  // 0x008607c4
@@ -26,7 +26,7 @@ public:
   void respDownloadUrlToClient(int*, int, RoomResType, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00862adc
   void respPreUploadRoomRes(UploadResFileInfo&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00860ff8
   void respUploadRoomRes(UploadResFileInfo&, int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00861bac
-  int uploadRoomRes(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_function_void_int_std_basic_string_char_std_char_traits_char_std_allocator_char_std_basic_string_char_std_char_traits_char_std_allocator_char_std_basic_string_char_std_char_traits_char_std_allocator_char_const);  // 0x00861f8c
+  int uploadRoomRes(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_function_void_int_std_basic_string_char_std_char_traits_char_std_allocator_char_std_basic_string_char_std_char_traits_char_std_allocator_char_std_basic_string_char_std_char_traits_char_std_allocator_char_const const&);  // 0x00861f8c
   void uploadRoomResFinish(UploadResFileInfo&, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x00860e70
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned int f0000_u32;  // 0x00 真字段 (RoomSyncResMgr 访问 *param_1)

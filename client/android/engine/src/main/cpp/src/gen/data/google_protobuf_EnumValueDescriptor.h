@@ -17,8 +17,8 @@ public:
   // ---- non-virtual member functions ----
   void CopyTo(google::protobuf::EnumValueDescriptorProto*);  // 0x0164159c
   int * DebugString();  // 0x01643ba4
-  void DebugString(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char);  // 0x01643a3c
-  void GetLocationPath(_cg_tmpl_std_vector_int_std_allocator_int);  // 0x01647130
+  void DebugString(int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char*);  // 0x01643a3c
+  void GetLocationPath(_cg_tmpl_std_vector_int_std_allocator_int*);  // 0x01647130
   void GetSourceLocation(google::protobuf::SourceLocation*);  // 0x01647168
   // ---- fields (offset / type / confidence), from struct-extract ----
   unsigned char _pad_0000[8];
