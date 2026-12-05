@@ -26,9 +26,19 @@ void BlockTexElement::genMipmaps(int)
 {
 }
 
-int BlockTexElement::getTexture(int)
+int BlockTexElement::getTexture(int a2)
 {
-  return (int)0;
+  int iVar1;
+  int iVar2;
+  
+  iVar2 = f0028_ptr;
+  if (iVar2 == 0) {
+    iVar1 = (int)(f0030_u32 - f002c_u32) >> 2;
+    if ((iVar1 != 0) && (a2 < iVar1)) {
+      iVar2 = *(int *)((uintptr_t)f002c_u32 + a2 * 4);
+    }
+  }
+  return iVar2;
 }
 
 static_assert(sizeof(BlockTexElement_layout32) == 56, "sizeof mismatch for BlockTexElement");

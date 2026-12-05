@@ -6,6 +6,10 @@
 #include "gen/net/RakNet_RakNetSocket2.h"
 #include "gen/net/RakNet_SystemAddress.h"
 #include "gen/net/netrt.h"
+#include <netdb.h>
+#include <sys/socket.h>
+#include <arpa/inet.h>
+#include <string.h>
 
 // ---- RakNetSocket2 @ 01015ed8
 RakNet::RakNetSocket2::RakNetSocket2()
@@ -23,8 +27,20 @@ RakNet::RakNetSocket2::~RakNetSocket2()
 // ---- DomainNameToIP @ 01015f4c
 void RakNet::RakNetSocket2::DomainNameToIP(char const* p1, char* p2)
 {
-  // 原库调自由函数 DomainNameToIP_Berkley, 非本类原型, 重建侧无对应符号.
-  __unres(p1, p2);
+  // 原库尾调 DomainNameToIP_Berkley; 该函数在重建侧没有独立符号,
+  // 按 RakNet_SystemAddress.cpp 中已用的 getaddrinfo 同构语义直译.
+  addrinfo hints;
+  addrinfo* res = 0;
+  ::memset(&hints, 0, sizeof(hints));
+  hints.ai_family = AF_INET;
+  hints.ai_socktype = SOCK_STREAM;
+  if (::getaddrinfo(p1, 0, &hints, &res) == 0 && res != 0)
+  {
+    const sockaddr_in* in = (const sockaddr_in*)res->ai_addr;
+    if (in != 0 && ::inet_ntop(AF_INET, &in->sin_addr, p2, 64) != 0)
+      p2[63] = '\0';
+    ::freeaddrinfo(res);
+  }
 }
 
 // ---- GetBoundAddress @ 01015f30
@@ -43,7 +59,8 @@ undefined4 RakNet::RakNetSocket2::GetEventHandler()
 // ---- GetMyIP @ 01016388
 void RakNet::RakNetSocket2::GetMyIP(RakNet::SystemAddress* p1)
 {
-  // 原库内联到平台层; 重建侧无对应符号.
+  // 原库尾调 RakNet::RNS2_Linux::GetMyIP, 而该目标在重建侧仍是 __unres 占位;
+  // 若在此转发, 只是把一处占位换成另一处占位, 不减少工作面, 故按纪律保持原样.
   __unres(p1);
 }
 

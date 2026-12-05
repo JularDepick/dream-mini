@@ -57,7 +57,9 @@ if (0) {
 // ---- GetTotal1 @ 01024c18
 undefined8 RakNet::BPSTracker::GetTotal1(void* self)
 {
-// 编译降级: return __nf<uint64_t>(this, 0x0);
+  // 原库: ldr r0,[r0] —— 直接读 BPSTracker 的 64 位总计字段.
+  // Reset 在同一偏移 +0x0 写 0, 与本处读形成自洽的字段对.
+  return __nf<uint64_t>(self, 0x0);
 }
 
 // ---- Reset @ 01024bb8

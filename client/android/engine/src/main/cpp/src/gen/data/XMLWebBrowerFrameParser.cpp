@@ -76,8 +76,8 @@ undefined4 XMLWebBrowerFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNod
   uint32_t uStack_c;
 
   uStack_c = __b_v2;
-  stub_stub_XMLFrameParser_LoadUIObjectParam();
-  stub_stub_XMLNode_iterateChild(&uStack_c);
+  reinterpret_cast<XMLFrameParser *>(this)->LoadUIObjectParam((UIObject *)(uintptr_t)(__b_p1), (*(Ogre::XMLNode *)(void *)ui01_zero), 0);
+  (*(Ogre::XMLNode *)(void *)&uStack_c).iterateChild();
   return (undefined4)(1);
 }
 

@@ -41,9 +41,20 @@ void BTNodeLogic::Reset()
   BTNodeBase::Reset();
 }
 
-undefined4 BTNodeLogic::GetChildByIndex(int)
+undefined4 BTNodeLogic::GetChildByIndex(int a2)
 {
-  return (undefined4)0;
+  undefined4 uVar1;
+  int iVar2;
+  
+  iVar2 = (int)(f0038_ptr - f0034_ptr);
+  if ((((((int)a2 >> 0x1f) - (iVar2 >> 0x1f)) + (uint)((uint)(iVar2 >> 2) <= (uint)a2) & 0xff)
+       == 0) && (-1 < (int)a2)) {
+    uVar1 = *(undefined4 *)((uintptr_t)f0034_ptr + a2 * 4);
+  }
+  else {
+    uVar1 = 0;
+  }
+  return uVar1;
 }
 
 // ---- OnStart @ 00fbed9c
@@ -196,9 +207,18 @@ int BTNodeLogic::NextChild()
   return (int)0;
 }
 
-undefined4 BTNodeLogic::SetChild(int)
+undefined4 BTNodeLogic::SetChild(int a2)
 {
-  return (undefined4)0;
+  undefined4 uVar1;
+  
+  if ((a2 < 0) || (int)(f0038_ptr - f0034_ptr) >> 2 <= a2) {
+    uVar1 = 0;
+  }
+  else {
+    uVar1 = *(undefined4 *)((uintptr_t)f0034_ptr + a2 * 4);
+  }
+  *(undefined4 *)((uintptr_t)f0040_ptr) = uVar1;
+  return uVar1;
 }
 
 unsigned int BTNodeLogic::ms_paramkey_nextstep = 0;

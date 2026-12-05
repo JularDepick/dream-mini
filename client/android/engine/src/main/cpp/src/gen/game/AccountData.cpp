@@ -312,14 +312,36 @@ undefined4 AccountData::isCollectUin(int)
   return (undefined4)0;
 }
 
-uint AccountData::isItemSeriesAward(int)
+uint AccountData::isItemSeriesAward(int a2)
 {
-  return (uint)0;
+  uint uVar1;
+  int iVar2;
+  
+  uVar1 = 1;
+  if (a2 != 0) {
+    iVar2 = (int)(((uint)(a2 >> 0x1f) >> 0x1b) + a2) >> 5;
+    uVar1 = 0;
+    if (iVar2 < (int)(f0064_ptr - f0060_u32) >> 2) {
+      uVar1 = *(int *)((uintptr_t)f0060_u32 + iVar2 * 4) >> (a2 % 0x20 & 0xffU) & 1;
+    }
+  }
+  return uVar1;
 }
 
-uint AccountData::isItemUnlock(int)
+uint AccountData::isItemUnlock(int a2)
 {
-  return (uint)0;
+  uint uVar1;
+  int iVar2;
+  
+  uVar1 = 1;
+  if (a2 != 0) {
+    iVar2 = (int)(((uint)(a2 >> 0x1f) >> 0x1b) + a2) >> 5;
+    uVar1 = 0;
+    if (iVar2 < (int)(f0058_ptr - f0054_u32) >> 2) {
+      uVar1 = *(int *)((uintptr_t)f0054_u32 + iVar2 * 4) >> (a2 % 0x20 & 0xffU) & 1;
+    }
+  }
+  return uVar1;
 }
 
 // ---- isPaying @ 009f99ec

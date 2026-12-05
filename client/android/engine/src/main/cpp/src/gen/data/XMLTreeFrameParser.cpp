@@ -72,7 +72,7 @@ undefined4 XMLTreeFrameParser::LoadUIObjectParam(UIObject* p1, Ogre::XMLNode v2,
 {
   uintptr_t __b_p1 = (uintptr_t)p1;
   uintptr_t __b_v2 = (uintptr_t)&v2;
-  stub_stub_XMLFrameParser_LoadUIObjectParam();
+  reinterpret_cast<XMLFrameParser *>(this)->LoadUIObjectParam((UIObject *)(uintptr_t)(__b_p1), (*(Ogre::XMLNode *)(void *)ui01_zero), 0);
   return (undefined4)(1);
 }
 
