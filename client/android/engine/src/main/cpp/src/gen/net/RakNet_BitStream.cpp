@@ -1286,7 +1286,7 @@ void RakNet::BitStream::WriteFloat16(float f1, float f2, float f3)
   uintptr_t puVar5 = 0;
   uint16_t uStack_1c = 0;
   uint16_t auStack_1a[4];
-  uVar1 = (uint32_t)(f1 - f2);
+  uVar1 = [](float f) { uint32_t b; __builtin_memcpy(&b, &f, 4); return b; }(f1 - f2);
   uVar1 = __unres(uVar1,__unres());
   uVar2 = __unres(f3,f2);
   uVar1 = __unres(uVar1,uVar2);
