@@ -39,9 +39,32 @@ void TransferMgr::deleteTransferRecord(int, int)
 {
 }
 
-int * TransferMgr::getTransferDef(int, bool)
+// ---- getTransferDef @ 00a720a4 ----
+int * TransferMgr::getTransferDef(int arg1, bool arg2)
 {
-  return 0;
+  int32_t *begin = (int32_t *)(uintptr_t)f0020_ptr;
+  int32_t *end = (int32_t *)(uintptr_t)f0024_ptr;
+  int32_t *piVar1;
+  if (!arg2) {
+    piVar1 = begin;
+    if (0 < ((int32_t)(uintptr_t)end - (int32_t)(uintptr_t)piVar1 >> 3) * 0x38e38e39) {
+      if (arg1 == *piVar1) {
+        return (int *)piVar1;
+      }
+      while (piVar1 = piVar1 + 0x12, end != piVar1) {
+        if (arg1 == *piVar1) {
+          return (int *)piVar1;
+        }
+      }
+    }
+  }
+  else if (-1 < arg1) {
+    if (arg1 < ((int32_t)(uintptr_t)end - (int32_t)(uintptr_t)begin >> 3) * 0x38e38e39) {
+      return (int *)((uintptr_t)begin + (uint32_t)arg1 * 0x48);
+    }
+    return (int *)0;
+  }
+  return (int *)0;
 }
 
 // ---- getTransferDefIDByMap @ 0x00a72258 ----

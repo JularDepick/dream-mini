@@ -13,4 +13,7 @@ physx::profile::NullEventNameProvider::~NullEventNameProvider()
 
 void physx::profile::NullEventNameProvider::getProfileNames()
 {
+  unsigned int* const self = reinterpret_cast<unsigned int*>(this);
+  self[0] = 0u;
+  self[1] = 0u;
 }

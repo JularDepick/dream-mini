@@ -10814,7 +10814,7 @@ void ActorVehicleAssemble::UpdateStaticDate(int n1) {
     if (n1 == 1092u) {
       *(uint *)(uintptr_t)(((uintptr_t)this) + iRam00d271ec) = *(uint *)(uintptr_t)(((uintptr_t)this) + iRam00d271ec) | 0x10;
     }
-    if (n1 == iRam00d271a0) {
+    if (n1 == 1093u) {
       *(uint *)(uintptr_t)(((uintptr_t)this) + iRam00d271ec) = *(uint *)(uintptr_t)(((uintptr_t)this) + iRam00d271ec) | 0x20;
     }
     if ((n1 + iRam00d271a4 == 0) || (n1 + iRam00d271a8 == 0)) {
@@ -10827,10 +10827,10 @@ void ActorVehicleAssemble::UpdateStaticDate(int n1) {
   if ((uint)(n1 + iRam00d271ac) < 3) {
     *(uint *)(uintptr_t)(((uintptr_t)this) + iRam00d271ec) = *(uint *)(uintptr_t)(((uintptr_t)this) + iRam00d271ec) | 0x100;
   }
-  else if (n1 == iRam00d271b0) {
+  else if (n1 == 1161u) {
     *(uint *)(uintptr_t)(((uintptr_t)this) + iRam00d271ec) = *(uint *)(uintptr_t)(((uintptr_t)this) + iRam00d271ec) | 0x200;
   }
-  else if (n1 == iRam00d271b4) {
+  else if (n1 == 1094u) {
     *(uint *)(uintptr_t)(((uintptr_t)this) + iRam00d271ec) = *(uint *)(uintptr_t)(((uintptr_t)this) + iRam00d271ec) | 0x400;
   }
   else if (n1 == iRam00d271b8) {

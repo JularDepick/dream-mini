@@ -70,9 +70,118 @@ undefined4 TorchMaterial::canAttachedToMecha(int arg1, DirectionType arg2, int a
   return (undefined4)(arg1 == (int32_t)arg2);
 }
 
-undefined4 TorchMaterial::convertDataByRotate(int, int)
+// ---- convertDataByRotate @ 006eed30 ----
+undefined4 TorchMaterial::convertDataByRotate(int a1, int a2)
 {
-  return (undefined4)0;
+  uint32_t param_2 = (uint32_t)a1;
+  uint32_t param_3 = (uint32_t)a2;
+  uint32_t uVar1;
+  uint32_t uVar2;
+  bool bVar3;
+  bool bVar4;
+
+  if (3 < (int32_t)param_2) {
+    return (undefined4)param_2;
+  }
+  bVar3 = param_3 == 6;
+  uVar1 = (uint32_t)(param_3 == 1 || bVar3);
+  if (uVar1 == 0) {
+    bVar4 = param_3 == 5 || param_3 == 2;
+    if (param_3 == 5 || param_3 == 2) {
+      if ((param_2 & 1) == 0) {
+        param_2 = param_2 + 1;
+        uVar2 = ~param_2 >> 0x1f;
+        bVar4 = param_2 < 2 && param_3 == 4;
+      }
+      else {
+        param_2 = param_2 - 1;
+        bVar4 = param_3 == 4 && param_2 < 2;
+        uVar2 = ~param_2 >> 0x1f;
+      }
+    }
+    else if ((param_3 & 0xfffffffb) == 3) {
+      if (param_2 == 0) {
+        param_2 = 3;
+        uVar2 = 1;
+      }
+      else if (param_2 == 1) {
+        param_2 = 2;
+        uVar2 = 1;
+      }
+      else if (param_2 == 2) {
+        bVar4 = param_3 == 4;
+        param_2 = 0;
+        uVar2 = 1;
+      }
+      else if (param_2 == 3) {
+        bVar4 = param_3 == 4;
+        param_2 = 1;
+        uVar2 = 1;
+      }
+      else {
+        if ((param_2 & 1) == 0) {
+          param_2 = param_2 + 1;
+        }
+        else {
+          param_2 = param_2 - 1;
+        }
+        uVar2 = ~param_2 >> 0x1f;
+        bVar4 = param_2 < 2 && param_3 == 4;
+      }
+    }
+    else {
+    LAB_006eed5c:
+      uVar2 = ~param_2 >> 0x1f;
+      bVar4 = param_2 < 2 && param_3 == 4;
+    }
+    if (bVar4) goto LAB_006eede8;
+    uVar1 = (uint32_t)(1 < (int32_t)param_2 && param_2 != 4);
+    if (bVar3 && (1 < (int32_t)param_2 && param_2 != 4)) goto LAB_006eed88;
+  LAB_006eedc8:
+    bVar3 = uVar1 != 0;
+    uVar1 = uVar2;
+    if (bVar3 && param_3 == 7) {
+    LAB_006eed88:
+      if ((int32_t)(param_2 << 0x1f) < 0) {
+        return (undefined4)(param_2 - 1);
+      }
+      return (undefined4)(param_2 + 1);
+    }
+  }
+  else {
+    if (param_2 == 0) {
+      param_2 = 2;
+    LAB_006eedc4:
+      uVar2 = uVar1;
+      if (bVar3) goto LAB_006eed88;
+      goto LAB_006eedc8;
+    }
+    if (param_2 == 1) {
+      param_2 = 3;
+      goto LAB_006eedc4;
+    }
+    if (param_2 == 2) {
+      if (param_3 == 4) {
+        return (undefined4)0;
+      }
+      param_2 = 1;
+    }
+    else {
+      if (param_2 != 3) goto LAB_006eed5c;
+      if (param_3 == 4) {
+        return (undefined4)1;
+      }
+      param_2 = 0;
+    }
+  }
+  if ((param_3 == 5 & uVar1) == 0) {
+    return (undefined4)param_2;
+  }
+  if ((uint32_t)(param_2 < 2) == (int32_t)param_2 >> 0x1f) {
+    return (undefined4)param_2;
+  }
+LAB_006eede8:
+  return (undefined4)(uint32_t)(param_2 == 0);
 }
 
 // ---- getBlockGeomID @ 0x006eecd4

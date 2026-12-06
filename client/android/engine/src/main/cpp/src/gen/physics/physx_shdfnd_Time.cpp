@@ -13,6 +13,11 @@ int physx::shdfnd::Time::getBootCounterFrequency()
 
 void physx::shdfnd::Time::getCounterFrequency()
 {
+  unsigned int* const self = reinterpret_cast<unsigned int*>(this);
+  self[0] = 1u;
+  self[1] = 0u;
+  self[2] = 10u;
+  self[3] = 0u;
 }
 
 int physx::shdfnd::Time::getCurrentCounterValue()

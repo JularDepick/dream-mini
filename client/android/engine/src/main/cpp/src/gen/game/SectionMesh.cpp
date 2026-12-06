@@ -54,8 +54,30 @@ int SectionMesh::getSubMesh(RenderBlockMaterial*, bool)
   return (int)0;
 }
 
-void SectionMesh::getSubMeshByEngineMtl(Ogre::Material*)
+// ---- getSubMeshByEngineMtl @ 009a9048 ----
+void SectionMesh::getSubMeshByEngineMtl(Ogre::Material* arg1)
 {
+  uint32_t *piVar1 = (uint32_t *)rbGetPtrSlot(f0114_ptr);
+  uint32_t *end = (uint32_t *)rbGetPtrSlot(f0118_ptr);
+  int iVar3 = (int)((uintptr_t)end - (uintptr_t)piVar1) >> 2;
+  if (iVar3 == 0) {
+    createSubMesh(arg1);
+    return;
+  }
+  uint32_t *obj = (uint32_t *)rbPtrCast<uint32_t>(*piVar1);
+  if (*(int32_t *)((char *)obj + 0x2c) == (int32_t)(uintptr_t)arg1) {
+    return;
+  }
+  int iVar2 = 0;
+  do {
+    piVar1 = piVar1 + 1;
+    iVar2 = iVar2 + 1;
+    if (iVar2 == iVar3) {
+      createSubMesh(arg1);
+      return;
+    }
+    obj = (uint32_t *)rbPtrCast<uint32_t>(*piVar1);
+  } while (*(int32_t *)((char *)obj + 0x2c) != (int32_t)(uintptr_t)arg1);
 }
 
 // ---- isEmpty @ 009a82c4

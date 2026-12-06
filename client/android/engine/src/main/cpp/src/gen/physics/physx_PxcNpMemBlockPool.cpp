@@ -115,8 +115,18 @@ void physx::PxcNpMemBlockPool::setBlockCount(unsigned int)
 
 void physx::PxcNpMemBlockPool::swapFrictionStreams()
 {
+  unsigned char* const self = reinterpret_cast<unsigned char*>(this);
+  const _cg_tmpl_physx_shdfnd_Array_physx_PxcNpMemBlock_physx_shdfnd_ReflectionAllocator_physx_PxcNpMemBlock* const stream =
+      reinterpret_cast<const _cg_tmpl_physx_shdfnd_Array_physx_PxcNpMemBlock_physx_shdfnd_ReflectionAllocator_physx_PxcNpMemBlock*>(self + (1 - *reinterpret_cast<int*>(self + 0x80)) * 0xc + 0x28);
+  release(*const_cast<_cg_tmpl_physx_shdfnd_Array_physx_PxcNpMemBlock_physx_shdfnd_ReflectionAllocator_physx_PxcNpMemBlock*>(stream), nullptr);
+  *reinterpret_cast<int*>(self + 0x80) = 1 - *reinterpret_cast<int*>(self + 0x80);
 }
 
 void physx::PxcNpMemBlockPool::swapNpCacheStreams()
 {
+  unsigned char* const self = reinterpret_cast<unsigned char*>(this);
+  const _cg_tmpl_physx_shdfnd_Array_physx_PxcNpMemBlock_physx_shdfnd_ReflectionAllocator_physx_PxcNpMemBlock* const stream =
+      reinterpret_cast<const _cg_tmpl_physx_shdfnd_Array_physx_PxcNpMemBlock_physx_shdfnd_ReflectionAllocator_physx_PxcNpMemBlock*>(self + (1 - *reinterpret_cast<int*>(self + 0x7c)) * 0xc + 0x40);
+  release(*const_cast<_cg_tmpl_physx_shdfnd_Array_physx_PxcNpMemBlock_physx_shdfnd_ReflectionAllocator_physx_PxcNpMemBlock*>(stream), nullptr);
+  *reinterpret_cast<int*>(self + 0x7c) = 1 - *reinterpret_cast<int*>(self + 0x7c);
 }

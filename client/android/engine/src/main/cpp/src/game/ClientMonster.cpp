@@ -1587,7 +1587,7 @@ uint32_t ClientMonster::getFullyCustomModelKey() {
   uint8_t auStack_c [4];
 
   iVar1 = fld_0x210_i32();
-  if ((iVar1 == 0) || (*(int *)(iVar1 + 0x1c) != iRam0068018c)) {
+  if ((iVar1 == 0) || (*(int *)(iVar1 + 0x1c) != 50000u)) {
     stub_func_0x00a37978(__sret,iRam00680190 + 0x680178,auStack_c);
     return (uint32_t)(uintptr_t)__sret;
   }
@@ -1604,7 +1604,7 @@ void ClientMonster::updateBodyByFullyCustomModel() {
 
   iVar2 = fld_0x70_i32();
   if ((iVar2 != 0) && (iVar1 = fld_0x210_i32(), iVar1 != 0)) {
-    if (*(int *)(iVar1 + 0x1c) == iRam006809b0) {
+    if (*(int *)(iVar1 + 0x1c) == 50000u) {
       stub_func_0x00a37990(aiStack_14,iVar1 + 0x18);
       stub_ActorBody_initFullyCustomActor(iVar2, 0, 0, aiStack_14, 0, 0x3f800000);
       if ((aiStack_14[0] + -0xc != *(int *)(iRam006809b4 + 0x68097a)) &&
@@ -1628,7 +1628,7 @@ void ClientMonster::updateBodyByImportModel() {
 
   iVar3 = iRam00680aa4 + 0x6809cc;
   if (((fld_0x70_i32() != 0) && (iVar2 = fld_0x210_i32(), iVar2 != 0)) &&
-     (*(int *)(iVar2 + 0x1c) == iRam00680aa8)) {
+     (*(int *)(iVar2 + 0x1c) == 60000u)) {
     iVar5 = **(int **)(iVar3 + iRam00680aac);
     if (iVar5 != 0) {
       stub_func_0x00a37990(&iStack_1c,iVar2 + 0x18);

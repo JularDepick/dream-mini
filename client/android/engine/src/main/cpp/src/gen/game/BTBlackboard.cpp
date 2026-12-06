@@ -20,9 +20,13 @@ BTBlackboard::~BTBlackboard()
 {
 }
 
-undefined4 BTBlackboard::CreateData(char const*, BTLuaData const*)
+undefined4 BTBlackboard::CreateData(char const *name, BTLuaData const *data)
 {
-  return (undefined4)0;
+  undefined4 result = 0;
+  if (name != 0 && *name != '\0' && data != 0) {
+    result = (undefined4)reinterpret_cast<BTLuaDataGroup *>((char *)this + 0x1c)->Insert(name, data);
+  }
+  return result;
 }
 
 // ---- DestroyAllData @ 0x00fbac44 ----
@@ -32,9 +36,13 @@ void BTBlackboard::DestroyAllData()
   return;
 }
 
-undefined4 BTBlackboard::DestroyData(char const*)
+undefined4 BTBlackboard::DestroyData(char const *name)
 {
-  return (undefined4)0;
+  undefined4 result = 0;
+  if (name != 0 && *name != '\0') {
+    result = (undefined4)reinterpret_cast<BTLuaDataGroup *>((char *)this + 0x1c)->Erase(name);
+  }
+  return result;
 }
 
 // ---- GetDataLua @ 0x00fbac88 ----
@@ -103,9 +111,13 @@ void BTBlackboard::Release()
   return;
 }
 
-undefined4 BTBlackboard::SetDataLua(char const*, BTLuaData const*)
+undefined4 BTBlackboard::SetDataLua(char const *name, BTLuaData const *data)
 {
-  return (undefined4)0;
+  undefined4 result = 0;
+  if (data != 0) {
+    result = (undefined4)reinterpret_cast<BTLuaDataGroup *>((char *)this + 0x1c)->SetData(name, data);
+  }
+  return result;
 }
 
 unsigned int BTBlackboard::ms_luaData = 0;

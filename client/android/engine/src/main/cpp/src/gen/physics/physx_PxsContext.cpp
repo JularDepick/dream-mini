@@ -3,6 +3,7 @@
 #include "gen/physics/physx_PxsContext.h"
 
 #include "gen/physics/physx_ptr_slot.h"
+#include "gen/physics/physx_PxcNpMemBlockPool.h"
 
 #include <stddef.h>
 #include <string.h>
@@ -165,6 +166,13 @@ void physx::PxsContext::shiftOrigin(physx::PxVec3 const&)
 
 void physx::PxsContext::swapStreams()
 {
+  unsigned char* const self = reinterpret_cast<unsigned char*>(this);
+  physx::PxcNpMemBlockPool* const pool =
+      reinterpret_cast<physx::PxcNpMemBlockPool*>(self + 0x18);
+  const _cg_tmpl_physx_shdfnd_Array_physx_PxcNpMemBlock_physx_shdfnd_ReflectionAllocator_physx_PxcNpMemBlock* const stream =
+      reinterpret_cast<const _cg_tmpl_physx_shdfnd_Array_physx_PxcNpMemBlock_physx_shdfnd_ReflectionAllocator_physx_PxcNpMemBlock*>(self + (1 - *reinterpret_cast<int*>(self + 0x94)) * 0xc + 0x18 + 0x40);
+  pool->release(*const_cast<_cg_tmpl_physx_shdfnd_Array_physx_PxcNpMemBlock_physx_shdfnd_ReflectionAllocator_physx_PxcNpMemBlock*>(stream), nullptr);
+  *reinterpret_cast<int*>(self + 0x94) = 1 - *reinterpret_cast<int*>(self + 0x94);
 }
 
 void physx::PxsContext::updateContactManager(float, bool, bool, physx::PxBaseTask*, physx::PxBaseTask*)

@@ -69,9 +69,90 @@ uint WindowsMaterial::canPutOntoPos(WorldProxy *arg1, WCoord const& arg2)
   return BlockMaterial::canPutOntoPos(arg1, arg2);
 }
 
-undefined4 WindowsMaterial::convertDataByRotate(int, int)
+// ---- convertDataByRotate @ 006f4058 ----
+undefined4 WindowsMaterial::convertDataByRotate(int a1, int a2)
 {
-  return (undefined4)0;
+  uint32_t param_2 = (uint32_t)a1;
+  uint32_t param_3 = (uint32_t)a2;
+  uint32_t uVar1;
+  uint32_t uVar2;
+  bool bVar3;
+  bool bVar4;
+
+  bVar3 = param_3 == 6;
+  uVar1 = param_2 & 3;
+  bVar4 = param_3 == 1 || bVar3;
+  if (param_3 == 1 || bVar3) {
+    if (uVar1 == 0) {
+      uVar1 = 2;
+    LAB_006f40c2:
+      if (bVar4 && (bVar3 || param_3 == 7)) {
+        if ((int32_t)(uVar1 << 0x1f) < 0) {
+          uVar1 = uVar1 - 1;
+        }
+        else {
+          uVar1 = uVar1 + 1;
+        }
+        goto LAB_006f40d0;
+      }
+    }
+    else {
+      if (uVar1 == 1) {
+        uVar1 = 3;
+        goto LAB_006f40c2;
+      }
+      uVar1 = (uint32_t)(uVar1 == 2);
+      if (param_3 == 4) goto LAB_006f4082;
+    }
+    if (((uint32_t)(uVar1 < 2) == (int32_t)uVar1 >> 0x1f) || param_3 != 5) goto LAB_006f40d0;
+  }
+  else {
+    if (param_3 != 5 && param_3 != 2) {
+      if ((param_3 & 0xfffffffb) != 3) {
+        uVar2 = (uint32_t)(uVar1 < 2 && param_3 == 4);
+        goto LAB_006f40b0;
+      }
+      if (uVar1 != 0) {
+        if (uVar1 == 1) {
+          uVar1 = 2;
+          uVar2 = 0;
+        }
+        else {
+          if (uVar1 != 2) {
+            bVar4 = param_3 == 4;
+            uVar1 = 1;
+            goto LAB_006f413e;
+          }
+          uVar2 = (uint32_t)(param_3 == 4);
+          uVar1 = 0;
+        }
+        goto LAB_006f40b0;
+      }
+      uVar1 = 3;
+      bVar4 = false;
+    LAB_006f413e:
+      if (bVar4) {
+        uVar1 = 0;
+        goto LAB_006f40d0;
+      }
+    LAB_006f40b4:
+      bVar4 = 1 < (int32_t)uVar1 && uVar1 != 4;
+      goto LAB_006f40c2;
+    }
+    if ((param_2 & 1) == 0) {
+      uVar1 = uVar1 + 1;
+      bVar4 = uVar1 < 2 && param_3 == 4;
+      goto LAB_006f413e;
+    }
+    uVar1 = uVar1 - 1;
+    uVar2 = (uint32_t)(param_3 == 4) & (uint32_t)(uVar1 < 2) - ((int32_t)uVar1 >> 0x1f);
+  LAB_006f40b0:
+    if (uVar2 == 0) goto LAB_006f40b4;
+  }
+LAB_006f4082:
+  uVar1 = (uint32_t)(uVar1 == 0);
+LAB_006f40d0:
+  return (undefined4)((param_2 & 0xc) + uVar1);
 }
 
 // ---- dropBlockAsItem @ 006f5190 ----

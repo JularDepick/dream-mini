@@ -4196,7 +4196,7 @@ int iVar1;
   uint32_t uVar2;
   int *piVar3;
 
-  if ((n2 == iRam00a33434) || (iVar1 = this->getNumTeam(), n2 <= iVar1)) {
+  if ((n2 == 999u) || (iVar1 = this->getNumTeam(), n2 <= iVar1)) {
     if (*(FnPtr_t *)(fld_0x0_u32() + 0xb0) /* vt[44] 虚槽指针身份判等, 非虚调用 */ == (FnPtr_t)(iRam00a33438 + 0xa33340)) {
       piVar3 = (int *)fld_0x6c_u32();
     }

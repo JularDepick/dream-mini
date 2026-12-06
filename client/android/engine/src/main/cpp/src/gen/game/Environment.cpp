@@ -135,7 +135,13 @@ undefined4 Environment::getWeatherRandomTime(int)
 
 uint Environment::isLightning()
 {
-  return (uint)0;
+  uint32_t mgr = this->f0084_u32;
+  uint32_t result = 0;
+  if (mgr != 0) {
+    int32_t count = reinterpret_cast<LightningMgr *>((uintptr_t)mgr)->getLightningNum();
+    result = (uint32_t)(((uint32_t)(count >> 0x1f) - (uint32_t)count) >> 0x1f);
+  }
+  return result;
 }
 
 void Environment::load(WorldMapData*)

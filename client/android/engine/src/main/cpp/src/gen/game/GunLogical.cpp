@@ -49,7 +49,11 @@ undefined4 GunLogical::getMagazine()
 
 byte GunLogical::getZoom()
 {
-  return (byte)0;
+  byte result = 0;
+  if (this->f0034_f32 != 0.0f) {
+    result = (byte)(this->f0028_u8 ^ 1);
+  }
+  return result;
 }
 
 bool GunLogical::isFirstShoot()
