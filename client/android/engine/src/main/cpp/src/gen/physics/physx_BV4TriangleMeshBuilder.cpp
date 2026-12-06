@@ -22,7 +22,7 @@ physx::BV4TriangleMeshBuilder::BV4TriangleMeshBuilder(physx::PxCookingParams con
 // 多态子对象用 thAt<> 补偿宿主虚表槽宽.
 physx::BV4TriangleMeshBuilder::~BV4TriangleMeshBuilder()
 {
-  *thAt<0x4, uintptr_t>(this) = 0u;
+  *thAt<0x4, uint32_t>(this) = 0u;
   reinterpret_cast<physx::Gu::BV4Tree*>(reinterpret_cast<unsigned char*>(this) + 0x20)->~BV4Tree();
   reinterpret_cast<physx::Gu::SourceMesh*>(reinterpret_cast<unsigned char*>(this) + 0x1a)->~SourceMesh();
   thAt<0x4, physx::Gu::TriangleMeshData>(this)->~TriangleMeshData();

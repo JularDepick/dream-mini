@@ -3,6 +3,22 @@
 #include "gen/game/TerrainPrewView.h"
 #include <new>
 #include "gen/th_abi.h"
+#include "game/gp8_rt.h"
+
+namespace {
+
+// ---- 4 字节句柄槽解码 ----
+// 原库是 32 位 EABI, 这些成员槽内固定 4 字节. 宿主按 uintptr_t / 指针读会在 aarch64 上
+// 读 8 字节, 把相邻字段的高位并进指针值; 按 8 字节写则直接压掉相邻字段.
+// 口径与 game/gp8_rt.h、gen/physics/physx_ptr_slot.h 一致: 槽内只放 32 位令牌,
+// 真指针进侧表; 槽为 0 时解出 0, 判空语义与原库一致; 32 位目标上侧表恒为空,
+// 槽内就是指针本身, 行为与原库逐字节等价.
+inline uintptr_t gameSlotOf(unsigned int const &slot)
+{
+  return gpGetPtrSlot(slot);
+}
+
+}  // namespace
 
 TerrainPrewView::TerrainPrewView()
 {
@@ -13,10 +29,10 @@ TerrainPrewView::~TerrainPrewView()
 {
   /* +0xa0 持有的拍摄对象非空时先走其虚槽 +0x4 释放并清槽;
      +0xac 标志非空时拆掉临时世界; 最后转交 CustomView 析构. */
-  uintptr_t holder = *thAt<0xa0, uintptr_t>(this);
+  uintptr_t holder = gameSlotOf(*thAt<0xa0, unsigned int>(this));
   if (holder != 0) {
     (*(void (**)(uintptr_t))(*(uintptr_t *)holder + thVSlot<0x4>()))(holder);
-    *thAt<0xa0, uintptr_t>(this) = 0;
+    *thAt<0xa0, unsigned int>(this) = 0;
   }
   if (*thAt<0xac, uint32_t>(this) != 0) {
     clearTempWorld();

@@ -18,8 +18,20 @@ public:
   virtual void update(float);  // vt[29] orig 0x00e46cd8
   // ---- non-virtual member functions ----
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[220];
-  unsigned int f00e0_u32;  // high
+  // 原库 sizeof 392, 由 FloatingTextMgr::createMoveByText @ 0x00e47708 的 operator new(0x188) 定死.
+  // 自有字段从 +0x158 起 (基类 Ogre::MoveByText 原库 sizeof 344), +0x00..+0x157 段属基类, 已整段删除.
+  // 下列偏移全部由构造函数 @ 0x00e46e04 的 8 处 str [this+N] 取证; +0x168..+0x173 与 +0x184..+0x187
+  // 无访问证据, 按跨度留白, 其中 +0x184 之后的 4 字节由分配尺寸 0x188 反推.
+  unsigned int f0158_u32;  // certain
+  unsigned int f015c_u32;  // certain
+  unsigned int f0160_u32;  // certain
+  unsigned int f0164_u32;  // certain
+  unsigned char _pad_0168[12];
+  unsigned int f0174_u32;  // certain
+  unsigned int f0178_u32;  // certain
+  unsigned int f017c_u32;  // certain
+  unsigned int f0180_u32;  // certain
+  unsigned char _pad_0184[4];
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.
@@ -30,7 +42,18 @@ struct TriggerFloatingText_layout32
 {
   unsigned int f0000_vfptr;
   unsigned char _pad_0004[220];
-  unsigned int f00e0_u32;
+  unsigned int f00e0_u32;       // 原库 +0xe0: DebugObject 二级基类虚指针槽, 宿主由 Ogre::RenderableObject::mDebugVptr 承载
+  unsigned char _pad_00e4[116];
+  unsigned int f0158_u32;
+  unsigned int f015c_u32;
+  unsigned int f0160_u32;
+  unsigned int f0164_u32;
+  unsigned char _pad_0168[12];
+  unsigned int f0174_u32;
+  unsigned int f0178_u32;
+  unsigned int f017c_u32;
+  unsigned int f0180_u32;
+  unsigned char _pad_0184[4];
 };
 #pragma pack(pop)
 

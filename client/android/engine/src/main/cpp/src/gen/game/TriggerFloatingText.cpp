@@ -2,6 +2,7 @@
 // class: TriggerFloatingText
 #include "gen/game/TriggerFloatingText.h"
 #include "gen/types.h"
+#include "gen/th_abi.h"
 #include <cstring>
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
@@ -67,15 +68,15 @@ TriggerFloatingText::TriggerFloatingText()
 
   ((void)0);
   iVar1 = *(int *)(iRam00e46e64 + 0xe46e20);
-  (*(uint32_t *)((char *)this + 0xe0)) = iVar1 + 0x88;
-  (*(uint32_t *)((char *)this + 0x174)) = 0;
-  (*(uint32_t *)((char *)this + 0x178)) = 0;
-  (*(uint32_t *)((char *)this + 0x17c)) = 0;
-  (*(uint32_t *)((char *)this + 0x164)) = 0;
-  (*(uint32_t *)((char *)this + 0x158)) = 0;
-  (*(uint32_t *)((char *)this + 0x15c)) = 0;
-  (*(uint32_t *)((char *)this + 0x160)) = 0;
-  (*(uint32_t *)((char *)this + 0x180)) = 2;
+  (*thAt<0xe0, uint32_t>(this)) = iVar1 + 0x88;
+  (*thAt<0x174, uint32_t>(this)) = 0;
+  (*thAt<0x178, uint32_t>(this)) = 0;
+  (*thAt<0x17c, uint32_t>(this)) = 0;
+  (*thAt<0x164, uint32_t>(this)) = 0;
+  (*thAt<0x158, uint32_t>(this)) = 0;
+  (*thAt<0x15c, uint32_t>(this)) = 0;
+  (*thAt<0x160, uint32_t>(this)) = 0;
+  (*thAt<0x180, uint32_t>(this)) = 2;
   return;
 }
 
@@ -89,15 +90,15 @@ TriggerFloatingText::TriggerFloatingText(char const* p1, int n2, Ogre::ColorQuad
 
   ((void)0);
   iVar1 = *(int *)(iRam00e46e64 + 0xe46e20);
-  (*(uint32_t *)((char *)this + 0xe0)) = iVar1 + 0x88;
-  (*(uint32_t *)((char *)this + 0x174)) = 0;
-  (*(uint32_t *)((char *)this + 0x178)) = 0;
-  (*(uint32_t *)((char *)this + 0x17c)) = 0;
-  (*(uint32_t *)((char *)this + 0x164)) = 0;
-  (*(uint32_t *)((char *)this + 0x158)) = 0;
-  (*(uint32_t *)((char *)this + 0x15c)) = 0;
-  (*(uint32_t *)((char *)this + 0x160)) = 0;
-  (*(uint32_t *)((char *)this + 0x180)) = 2;
+  (*thAt<0xe0, uint32_t>(this)) = iVar1 + 0x88;
+  (*thAt<0x174, uint32_t>(this)) = 0;
+  (*thAt<0x178, uint32_t>(this)) = 0;
+  (*thAt<0x17c, uint32_t>(this)) = 0;
+  (*thAt<0x164, uint32_t>(this)) = 0;
+  (*thAt<0x158, uint32_t>(this)) = 0;
+  (*thAt<0x15c, uint32_t>(this)) = 0;
+  (*thAt<0x160, uint32_t>(this)) = 0;
+  (*thAt<0x180, uint32_t>(this)) = 2;
   return;
 }
 
@@ -107,7 +108,7 @@ TriggerFloatingText::~TriggerFloatingText()
   int iVar1;
 
   iVar1 = *(int *)(iRam00e46cac + 0xe46c94);
-  (*(uint32_t *)((char *)this + 0xe0)) = iVar1 + 0x88;
+  (*thAt<0xe0, uint32_t>(this)) = iVar1 + 0x88;
   ((void)0);
   return;
 }
@@ -160,6 +161,14 @@ void TriggerFloatingText_subvt1::_vt7()
 {
 }
 
-static_assert(sizeof(TriggerFloatingText_layout32) == 228, "sizeof mismatch for TriggerFloatingText");
+static_assert(sizeof(TriggerFloatingText_layout32) == 392, "sizeof mismatch for TriggerFloatingText");
 static_assert(offsetof(TriggerFloatingText_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(TriggerFloatingText_layout32, f00e0_u32) == 224, "offset mismatch");
+static_assert(offsetof(TriggerFloatingText_layout32, f0158_u32) == 344, "offset mismatch");
+static_assert(offsetof(TriggerFloatingText_layout32, f015c_u32) == 348, "offset mismatch");
+static_assert(offsetof(TriggerFloatingText_layout32, f0160_u32) == 352, "offset mismatch");
+static_assert(offsetof(TriggerFloatingText_layout32, f0164_u32) == 356, "offset mismatch");
+static_assert(offsetof(TriggerFloatingText_layout32, f0174_u32) == 372, "offset mismatch");
+static_assert(offsetof(TriggerFloatingText_layout32, f0178_u32) == 376, "offset mismatch");
+static_assert(offsetof(TriggerFloatingText_layout32, f017c_u32) == 380, "offset mismatch");
+static_assert(offsetof(TriggerFloatingText_layout32, f0180_u32) == 384, "offset mismatch");

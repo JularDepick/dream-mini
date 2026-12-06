@@ -3,6 +3,22 @@
 #include "gen/game/RadioUnitContainer.h"
 #include "gen/game/WCoord.h"
 #include "gen/th_abi.h"
+#include "game/gp8_rt.h"
+
+namespace {
+
+// ---- 4 字节句柄槽解码 ----
+// 原库是 32 位 EABI, 这些成员槽内固定 4 字节. 宿主按 uintptr_t / 指针读会在 aarch64 上
+// 读 8 字节, 把相邻字段的高位并进指针值; 按 8 字节写则直接压掉相邻字段.
+// 口径与 game/gp8_rt.h、gen/physics/physx_ptr_slot.h 一致: 槽内只放 32 位令牌,
+// 真指针进侧表; 槽为 0 时解出 0, 判空语义与原库一致; 32 位目标上侧表恒为空,
+// 槽内就是指针本身, 行为与原库逐字节等价.
+inline uintptr_t gameSlotOf(unsigned int const &slot)
+{
+  return gpGetPtrSlot(slot);
+}
+
+}  // namespace
 
 // ---- RadioUnitContainer @ 0x00DDD570 ----
 RadioUnitContainer::RadioUnitContainer()
@@ -146,7 +162,7 @@ uint RadioUnitContainer::getEmptySlot(int)
 void RadioUnitContainer::setConnectSlot(int arg1, WCoord const &arg2, int)
 {
   // 原库把坐标三字写进 +0x5c 数组里第 arg1 个 0xc 字节的元素, 第三个实参未使用.
-  uintptr_t slots = *thAt<0x5c, uintptr_t>(this);
+  uintptr_t slots = gameSlotOf(*thAt<0x5c, unsigned int>(this));
   int32_t *slot = reinterpret_cast<int32_t *>(slots + static_cast<std::size_t>(arg1) * 0xc);
   slot[0] = arg2.x;
   slot[1] = arg2.y;
@@ -158,8 +174,8 @@ void RadioUnitContainer::setConnectSlot(int arg1, WCoord const &arg2, int)
 void RadioUnitContainer::disconnectBy(WCoord const &arg1)
 {
   // 原库按 0xc 字节步长遍历 +0x5c..+0x60 的连接槽, 命中同坐标的一项把 y 分量写成 -1.
-  uintptr_t slots = *thAt<0x5c, uintptr_t>(this);
-  uintptr_t tail = *thAt<0x60, uintptr_t>(this);
+  uintptr_t slots = gameSlotOf(*thAt<0x5c, unsigned int>(this));
+  uintptr_t tail = gameSlotOf(*thAt<0x60, unsigned int>(this));
   std::ptrdiff_t count = static_cast<std::ptrdiff_t>(tail - slots) / 0xc;
   for (std::ptrdiff_t i = 0; i < count; ++i) {
     int32_t *slot = reinterpret_cast<int32_t *>(slots + static_cast<std::size_t>(i) * 0xc);

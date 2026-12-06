@@ -3,6 +3,22 @@
 #include "gen/game/HomlandPlantContainer.h"
 #include "gen/game/WCoord.h"
 #include "gen/th_abi.h"
+#include "game/gp8_rt.h"
+
+namespace {
+
+// ---- 4 字节句柄槽解码 ----
+// 原库是 32 位 EABI, 这些成员槽内固定 4 字节. 宿主按 uintptr_t / 指针读会在 aarch64 上
+// 读 8 字节, 把相邻字段的高位并进指针值; 按 8 字节写则直接压掉相邻字段.
+// 口径与 game/gp8_rt.h、gen/physics/physx_ptr_slot.h 一致: 槽内只放 32 位令牌,
+// 真指针进侧表; 槽为 0 时解出 0, 判空语义与原库一致; 32 位目标上侧表恒为空,
+// 槽内就是指针本身, 行为与原库逐字节等价.
+inline uintptr_t gameSlotOf(unsigned int const &slot)
+{
+  return gpGetPtrSlot(slot);
+}
+
+}  // namespace
 
 HomlandPlantContainer::HomlandPlantContainer()
 {
@@ -26,8 +42,8 @@ void HomlandPlantContainer::leaveWorld()
   /* 世界句柄 (+0x20) 与 +0x50 的植物效果对象都在时, 先走效果对象的虚槽 vt[14] (+0x38) 收尾,
      再转交 WorldContainer 退世界. */
   WorldContainer *base2 = this;
-  if (*thAt<0x20, uintptr_t>(base2) != 0 && *thAt<0x50, uintptr_t>(base2) != 0) {
-    uintptr_t eff = *thAt<0x50, uintptr_t>(base2);
+  if (gameSlotOf(*thAt<0x20, unsigned int>(base2)) != 0 && gameSlotOf(*thAt<0x50, unsigned int>(base2)) != 0) {
+    uintptr_t eff = gameSlotOf(*thAt<0x50, unsigned int>(base2));
     (*(void (**)(uintptr_t))(*(uintptr_t *)eff + thVSlot<0x38>()))(eff);
   }
   WorldContainer::leaveWorld();

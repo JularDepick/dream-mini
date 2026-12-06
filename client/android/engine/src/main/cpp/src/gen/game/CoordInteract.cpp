@@ -6,6 +6,22 @@
 #include "gen/game/CCoord.h"
 #include "gen/th_abi.h"
 #include "gen/game/Ogre.h"
+#include "game/gp8_rt.h"
+
+namespace {
+
+// ---- 4 字节句柄槽解码 ----
+// 原库是 32 位 EABI, 这些成员槽内固定 4 字节. 宿主按 uintptr_t / 指针读会在 aarch64 上
+// 读 8 字节, 把相邻字段的高位并进指针值; 按 8 字节写则直接压掉相邻字段.
+// 口径与 game/gp8_rt.h、gen/physics/physx_ptr_slot.h 一致: 槽内只放 32 位令牌,
+// 真指针进侧表; 槽为 0 时解出 0, 判空语义与原库一致; 32 位目标上侧表恒为空,
+// 槽内就是指针本身, 行为与原库逐字节等价.
+inline uintptr_t gameSlotOf(unsigned int const &slot)
+{
+  return gpGetPtrSlot(slot);
+}
+
+}  // namespace
 
 CoordInteract::CoordInteract()
 {
@@ -33,7 +49,7 @@ void CoordInteract::Clear()
 {
   UnbindFromModel();
   // 原库经 +0x34 处 CCoord 的 vptr 第 1 槽(+4, 删除析构槽)调用释放函数, 槽对应函数未定名, 跳过该间接调用.
-  if (*thAt<0x34, void *>(this) != 0) {
+  if (gameSlotOf(*thAt<0x34, unsigned int>(this)) != 0) {
     // 跳过该间接调用.
   }
   *thAt<0x34, uint32_t>(this) = 0;
@@ -103,8 +119,8 @@ Ogre::Vector3 CoordInteract::getScale()
 // ---- resetScale @ 00f7c564 ----
 void CoordInteract::resetScale()
 {
-  if (*thAt<0x34, void *>(this) != 0) {
-    reinterpret_cast<CCoord *>(*thAt<0x34, void *>(this))->resetScale();
+  if (gameSlotOf(*thAt<0x34, unsigned int>(this)) != 0) {
+    reinterpret_cast<CCoord *>(gameSlotOf(*thAt<0x34, unsigned int>(this)))->resetScale();
   }
   return;
 }
@@ -112,8 +128,8 @@ void CoordInteract::resetScale()
 // ---- setCoordScale @ 00f7c348 ----
 void CoordInteract::setCoordScale(Ogre::Vector3 arg1)
 {
-  if (*thAt<0x34, void *>(this) != 0) {
-    reinterpret_cast<CCoord *>(*thAt<0x34, void *>(this))->setCoordScale(arg1);
+  if (gameSlotOf(*thAt<0x34, unsigned int>(this)) != 0) {
+    reinterpret_cast<CCoord *>(gameSlotOf(*thAt<0x34, unsigned int>(this)))->setCoordScale(arg1);
   }
   return;
 }
@@ -121,10 +137,10 @@ void CoordInteract::setCoordScale(Ogre::Vector3 arg1)
 // ---- setCurrType @ 00f7c544 ----
 void CoordInteract::setCurrType(COORD_TYPE arg1)
 {
-  if (*thAt<0x34, void *>(this) != 0) {
-    reinterpret_cast<CCoord *>(*thAt<0x34, void *>(this))->CreateVertex();
-    if (*thAt<0x34, void *>(this) != 0) {
-      reinterpret_cast<CCoord *>(*thAt<0x34, void *>(this))->SetCurrType(arg1);
+  if (gameSlotOf(*thAt<0x34, unsigned int>(this)) != 0) {
+    reinterpret_cast<CCoord *>(gameSlotOf(*thAt<0x34, unsigned int>(this)))->CreateVertex();
+    if (gameSlotOf(*thAt<0x34, unsigned int>(this)) != 0) {
+      reinterpret_cast<CCoord *>(gameSlotOf(*thAt<0x34, unsigned int>(this)))->SetCurrType(arg1);
     }
   }
   return;
@@ -135,10 +151,10 @@ void CoordInteract::setPosition(Ogre::Vector3 arg1)
 {
   // 原库把 12 字节值参数按 param_2 指针逐字写入 +0x8..+0x10 的位置成员.
   *thAt<0x8, Ogre::Vector3>(this) = arg1;
-  if (*thAt<0x34, void *>(this) != 0) {
+  if (gameSlotOf(*thAt<0x34, unsigned int>(this)) != 0) {
     // 原库把同一位置透传给 CCoord (反编译体省略了透传实参).
-    reinterpret_cast<CCoord *>(*thAt<0x34, void *>(this))->SetPosition(arg1);
-    reinterpret_cast<CCoord *>(*thAt<0x34, void *>(this))->UpdateCoord(0.0f);
+    reinterpret_cast<CCoord *>(gameSlotOf(*thAt<0x34, unsigned int>(this)))->SetPosition(arg1);
+    reinterpret_cast<CCoord *>(gameSlotOf(*thAt<0x34, unsigned int>(this)))->UpdateCoord(0.0f);
   }
   return;
 }
@@ -159,9 +175,9 @@ void CoordInteract::setScale(Ogre::Vector3 arg1)
 // ---- update @ 00f7c574 ----
 void CoordInteract::update(float arg1)
 {
-  if (*thAt<0x34, void *>(this) != 0) {
+  if (gameSlotOf(*thAt<0x34, unsigned int>(this)) != 0) {
     // 原库把实参原样转交 CCoord::UpdateCoord, 反编译体省略了透传实参.
-    reinterpret_cast<CCoord *>(*thAt<0x34, void *>(this))->UpdateCoord(arg1);
+    reinterpret_cast<CCoord *>(gameSlotOf(*thAt<0x34, unsigned int>(this)))->UpdateCoord(arg1);
   }
   return;
 }

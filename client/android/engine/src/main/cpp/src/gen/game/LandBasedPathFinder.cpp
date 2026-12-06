@@ -3,6 +3,22 @@
 #include "gen/game/LandBasedPathFinder.h"
 #include "gen/th_abi.h"
 #include "game/WCoord.h"
+#include "game/gp8_rt.h"
+
+namespace {
+
+// ---- 4 字节句柄槽解码 ----
+// 原库是 32 位 EABI, 这些成员槽内固定 4 字节. 宿主按 uintptr_t / 指针读会在 aarch64 上
+// 读 8 字节, 把相邻字段的高位并进指针值; 按 8 字节写则直接压掉相邻字段.
+// 口径与 game/gp8_rt.h、gen/physics/physx_ptr_slot.h 一致: 槽内只放 32 位令牌,
+// 真指针进侧表; 槽为 0 时解出 0, 判空语义与原库一致; 32 位目标上侧表恒为空,
+// 槽内就是指针本身, 行为与原库逐字节等价.
+inline uintptr_t gameSlotOf(unsigned int const &slot)
+{
+  return gpGetPtrSlot(slot);
+}
+
+}  // namespace
 
 LandBasedPathFinder::LandBasedPathFinder()
 {
@@ -100,7 +116,7 @@ uint * LandBasedPathFinder::openPoint(WCoord const& p1, bool p2)
   uint uVar2 = ((z >> 0x1f) << 0xf) | ((x & 0x7fff) << 8) |
                (z << 0x18) | (uint)(unsigned char)y | (x & 0x80000000u);
   uint const buckets = *thAt<0xA4, uint>(this);
-  uintptr_t const table = *thAt<0xA0, uintptr_t>(this);
+  uintptr_t const table = gameSlotOf(*thAt<0xA0, unsigned int>(this));
   uint *slot = (uint*)*(uint*)(table + (uVar2 % buckets) * 4);
   uint *node = slot;
   if (slot == 0) {

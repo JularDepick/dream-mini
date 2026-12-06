@@ -3,6 +3,22 @@
 #include "gen/game/PlanetTerrainIDGenerator.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/th_abi.h"
+#include "game/gp8_rt.h"
+
+namespace {
+
+// ---- 4 字节句柄槽解码 ----
+// 原库是 32 位 EABI, 这些成员槽内固定 4 字节. 宿主按 uintptr_t / 指针读会在 aarch64 上
+// 读 8 字节, 把相邻字段的高位并进指针值; 按 8 字节写则直接压掉相邻字段.
+// 口径与 game/gp8_rt.h、gen/physics/physx_ptr_slot.h 一致: 槽内只放 32 位令牌,
+// 真指针进侧表; 槽为 0 时解出 0, 判空语义与原库一致; 32 位目标上侧表恒为空,
+// 槽内就是指针本身, 行为与原库逐字节等价.
+inline uintptr_t gameSlotOf(unsigned int const &slot)
+{
+  return gpGetPtrSlot(slot);
+}
+
+}  // namespace
 
 PlanetTerrainIDGenerator::PlanetTerrainIDGenerator()
 {
@@ -27,7 +43,7 @@ void PlanetTerrainIDGenerator::getGenIDs(_cg_tmpl_std_vector_int_std_allocator_i
 void PlanetTerrainIDGenerator::getGenIndices(_cg_tmpl_std_vector_int_std_allocator_int arg1, int arg2, int arg3, int arg4, int arg5)
 {
   // 原库: r0 = *(this+8), 非空时按虚表槽 4 (+0x10) 派发.
-    uint32_t *obj = *thAt<0x08, uint32_t *>(this);
+    uint32_t *obj = reinterpret_cast<uint32_t *>(gameSlotOf(*thAt<0x08, unsigned int>(this)));
     if (obj != 0) {
       reinterpret_cast<void (*)(void *)>(obj[4])(obj);
     }

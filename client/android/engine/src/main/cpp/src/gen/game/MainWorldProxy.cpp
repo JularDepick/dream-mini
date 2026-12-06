@@ -6,6 +6,22 @@
 #include "gen/game/BlockMaterialMgr.h"
 
 #include "gen/game/WorldContainerMgr.h"
+#include "game/gp8_rt.h"
+
+namespace {
+
+// ---- 4 字节句柄槽解码 ----
+// 原库是 32 位 EABI, 这些成员槽内固定 4 字节. 宿主按 uintptr_t / 指针读会在 aarch64 上
+// 读 8 字节, 把相邻字段的高位并进指针值; 按 8 字节写则直接压掉相邻字段.
+// 口径与 game/gp8_rt.h、gen/physics/physx_ptr_slot.h 一致: 槽内只放 32 位令牌,
+// 真指针进侧表; 槽为 0 时解出 0, 判空语义与原库一致; 32 位目标上侧表恒为空,
+// 槽内就是指针本身, 行为与原库逐字节等价.
+inline uintptr_t gameSlotOf(unsigned int const &slot)
+{
+  return gpGetPtrSlot(slot);
+}
+
+}  // namespace
 MainWorldProxy::MainWorldProxy()
 {
 }
@@ -19,7 +35,7 @@ MainWorldProxy::~MainWorldProxy()
 // ---- isRemoteMode @ 009c1430 ----
 void MainWorldProxy::isRemoteMode()
 {
-  World *world = reinterpret_cast<World *>(*thAt<0x4, uintptr_t>(this));
+  World *world = reinterpret_cast<World *>(gameSlotOf(*thAt<0x4, unsigned int>(this)));
   world->isRemoteMode();
   return;
 }
@@ -32,7 +48,7 @@ int MainWorldProxy::getBiomeManager()
 // ---- getBiomeGen @ 009c153c ----
 void MainWorldProxy::getBiomeGen(int arg1, int arg2)
 {
-  World *world = reinterpret_cast<World *>(*thAt<0x4, uintptr_t>(this));
+  World *world = reinterpret_cast<World *>(gameSlotOf(*thAt<0x4, unsigned int>(this)));
   world->getBiomeGen(arg1, arg2);
   return;
 }
@@ -40,7 +56,7 @@ void MainWorldProxy::getBiomeGen(int arg1, int arg2)
 // ---- getBiome @ 009c1554 ----
 void MainWorldProxy::getBiome(int arg1, int arg2)
 {
-  World *world = reinterpret_cast<World *>(*thAt<0x4, uintptr_t>(this));
+  World *world = reinterpret_cast<World *>(gameSlotOf(*thAt<0x4, unsigned int>(this)));
   world->getBiome(arg1, arg2);
   return;
 }
@@ -48,7 +64,7 @@ void MainWorldProxy::getBiome(int arg1, int arg2)
 // ---- getBiomeType @ 009c1548 ----
 void MainWorldProxy::getBiomeType(int arg1, int arg2)
 {
-  World *world = reinterpret_cast<World *>(*thAt<0x4, uintptr_t>(this));
+  World *world = reinterpret_cast<World *>(gameSlotOf(*thAt<0x4, unsigned int>(this)));
   world->getBiomeType(arg1, arg2);
   return;
 }
@@ -57,7 +73,7 @@ void MainWorldProxy::getBiomeType(int arg1, int arg2)
 void MainWorldProxy::getBlock(WCoord const& arg1)
 {
   // 原库经世界虚表 +0x34 槽 (World::getBlock) 取方块, 其余实参在尾调用里已被清空.
-  World *world = reinterpret_cast<World *>(*thAt<0x4, uintptr_t>(this));
+  World *world = reinterpret_cast<World *>(gameSlotOf(*thAt<0x4, unsigned int>(this)));
   world->getBlock(reinterpret_cast<uintptr_t>(&arg1));
   return;
 }
@@ -66,7 +82,7 @@ void MainWorldProxy::getBlock(WCoord const& arg1)
 void MainWorldProxy::setBlockAll(WCoord const& arg1, int arg2, int arg3, int arg4)
 {
   // 原库经世界虚表 +0x44 槽 (World::setBlockAll) 写方块, 末位 bool 实参清 0.
-  World *world = reinterpret_cast<World *>(*thAt<0x4, uintptr_t>(this));
+  World *world = reinterpret_cast<World *>(gameSlotOf(*thAt<0x4, unsigned int>(this)));
   world->setBlockAll(reinterpret_cast<uintptr_t>(&arg1), arg2, arg3, arg4, false);
   return;
 }
@@ -79,7 +95,7 @@ bool MainWorldProxy::hasChunk(ChunkIndex)
 // ---- getBlockSunIllum @ 009c1500 ----
 void MainWorldProxy::getBlockSunIllum(WCoord const& arg1)
 {
-  World *world = reinterpret_cast<World *>(*thAt<0x4, uintptr_t>(this));
+  World *world = reinterpret_cast<World *>(gameSlotOf(*thAt<0x4, unsigned int>(this)));
   world->getBlockSunIllum(reinterpret_cast<uintptr_t>(&arg1));
   return;
 }
@@ -87,7 +103,7 @@ void MainWorldProxy::getBlockSunIllum(WCoord const& arg1)
 // ---- getFullBlockLightValue @ 009c150c ----
 void MainWorldProxy::getFullBlockLightValue(WCoord const& arg1)
 {
-  World *world = reinterpret_cast<World *>(*thAt<0x4, uintptr_t>(this));
+  World *world = reinterpret_cast<World *>(gameSlotOf(*thAt<0x4, unsigned int>(this)));
   world->getFullBlockLightValue(reinterpret_cast<uintptr_t>(&arg1));
   return;
 }
@@ -95,7 +111,7 @@ void MainWorldProxy::getFullBlockLightValue(WCoord const& arg1)
 // ---- getTopHeight @ 009c1518 ----
 void MainWorldProxy::getTopHeight(int arg1, int arg2)
 {
-  World *world = reinterpret_cast<World *>(*thAt<0x4, uintptr_t>(this));
+  World *world = reinterpret_cast<World *>(gameSlotOf(*thAt<0x4, unsigned int>(this)));
   world->getTopHeight(arg1, arg2);
   return;
 }
@@ -103,7 +119,7 @@ void MainWorldProxy::getTopHeight(int arg1, int arg2)
 // ---- getTopSolidOrLiquidBlock @ 009c1524 ----
 void MainWorldProxy::getTopSolidOrLiquidBlock(int arg1, int arg2)
 {
-  World *world = reinterpret_cast<World *>(*thAt<0x4, uintptr_t>(this));
+  World *world = reinterpret_cast<World *>(gameSlotOf(*thAt<0x4, unsigned int>(this)));
   world->getTopSolidOrLiquidBlock(arg1, arg2);
   return;
 }
@@ -111,7 +127,7 @@ void MainWorldProxy::getTopSolidOrLiquidBlock(int arg1, int arg2)
 // ---- getPrecipitationHeight @ 009c1530 ----
 void MainWorldProxy::getPrecipitationHeight(int arg1, int arg2)
 {
-  World *world = reinterpret_cast<World *>(*thAt<0x4, uintptr_t>(this));
+  World *world = reinterpret_cast<World *>(gameSlotOf(*thAt<0x4, unsigned int>(this)));
   world->getPrecipitationHeight(arg1, arg2);
   return;
 }
@@ -125,7 +141,7 @@ undefined8 MainWorldProxy::getRandomSeed()
 void MainWorldProxy::getCurMapID()
 {
   // 原库经世界虚表 +0xac 槽 (World::getCurMapID) 取当前地图编号.
-  World *world = reinterpret_cast<World *>(*thAt<0x4, uintptr_t>(this));
+  World *world = reinterpret_cast<World *>(gameSlotOf(*thAt<0x4, unsigned int>(this)));
   world->getCurMapID();
   return;
 }
@@ -133,7 +149,7 @@ void MainWorldProxy::getCurMapID()
 // ---- cacheChunks @ 009c1560 ----
 void MainWorldProxy::cacheChunks(int arg1, int arg2, int arg3, int arg4)
 {
-  World *world = reinterpret_cast<World *>(*thAt<0x4, uintptr_t>(this));
+  World *world = reinterpret_cast<World *>(gameSlotOf(*thAt<0x4, unsigned int>(this)));
   world->cacheChunks(arg1, arg2, arg3, arg4);
   return;
 }
@@ -141,7 +157,7 @@ void MainWorldProxy::cacheChunks(int arg1, int arg2, int arg3, int arg4)
 // ---- cancelCacheChunks @ 009c1574 ----
 void MainWorldProxy::cancelCacheChunks()
 {
-  World *world = reinterpret_cast<World *>(*thAt<0x4, uintptr_t>(this));
+  World *world = reinterpret_cast<World *>(gameSlotOf(*thAt<0x4, unsigned int>(this)));
   world->cancelCacheChunks();
   return;
 }
@@ -149,7 +165,7 @@ void MainWorldProxy::cancelCacheChunks()
 // ---- clearCacheBlock @ 009c1580 ----
 void MainWorldProxy::clearCacheBlock()
 {
-  World *world = reinterpret_cast<World *>(*thAt<0x4, uintptr_t>(this));
+  World *world = reinterpret_cast<World *>(gameSlotOf(*thAt<0x4, unsigned int>(this)));
   world->clearCacheBlock();
   return;
 }

@@ -5,6 +5,22 @@
 #include "gen/game/WCoord.h"
 #include "gen/game/MapEditPreview.h"
 #include "gen/th_abi.h"
+#include "game/gp8_rt.h"
+
+namespace {
+
+// ---- 4 字节句柄槽解码 ----
+// 原库是 32 位 EABI, 这些成员槽内固定 4 字节. 宿主按 uintptr_t / 指针读会在 aarch64 上
+// 读 8 字节, 把相邻字段的高位并进指针值; 按 8 字节写则直接压掉相邻字段.
+// 口径与 game/gp8_rt.h、gen/physics/physx_ptr_slot.h 一致: 槽内只放 32 位令牌,
+// 真指针进侧表; 槽为 0 时解出 0, 判空语义与原库一致; 32 位目标上侧表恒为空,
+// 槽内就是指针本身, 行为与原库逐字节等价.
+inline uintptr_t gameSlotOf(unsigned int const &slot)
+{
+  return gpGetPtrSlot(slot);
+}
+
+}  // namespace
 
 MapEditManager::MapEditManager()
 {
@@ -128,7 +144,7 @@ void MapEditManager::ClearCmdDatas()
 void MapEditManager::ClearCopyBlocks()
 {
   /* +0x6c 的拷贝缓冲对象非空时走其虚槽 vt[9] (+0x24) 清空. */
-  uintptr_t buf = *thAt<0x6c, uintptr_t>(this);
+  uintptr_t buf = gameSlotOf(*thAt<0x6c, unsigned int>(this));
   if (buf != 0) {
     (*(void (**)(uintptr_t))(*(uintptr_t *)buf + thVSlot<0x24>()))(buf);
   }
@@ -138,7 +154,7 @@ void MapEditManager::ClearCopyBlocks()
 void MapEditManager::ClearPreview()
 {
   // +0x7c 处持有地图编辑预览器, 有实例才清空预览网格.
-  uintptr_t preview = *thAt<0x7c, uintptr_t>(this);
+  uintptr_t preview = gameSlotOf(*thAt<0x7c, unsigned int>(this));
   if (preview != 0) {
     reinterpret_cast<MapEditPreview *>(preview)->clearAllPreBlocksMesh();
   }
@@ -321,12 +337,12 @@ void MapEditManager::SetAreaSize()
 void MapEditManager::SetBeginPos(WCoord pos, bool flag)
 {
   // ---- SetBeginPos @ 0x0078d154 ----
-  uintptr_t area = *thAt<0x10, uintptr_t>(this);
+  uintptr_t area = gameSlotOf(*thAt<0x10, unsigned int>(this));
   *reinterpret_cast<uint32_t *>(area + 0xc) = (uint32_t)pos.x;
   *reinterpret_cast<uint32_t *>(area + 0x10) = (uint32_t)pos.y;
   *reinterpret_cast<uint32_t *>(area + 0x14) = (uint32_t)pos.z;
   if (flag) {
-    uintptr_t preview = *thAt<0x14, uintptr_t>(this);
+    uintptr_t preview = gameSlotOf(*thAt<0x14, unsigned int>(this));
     *reinterpret_cast<uint32_t *>(preview + 0xc) = (uint32_t)pos.x;
     *reinterpret_cast<uint32_t *>(preview + 0x10) = (uint32_t)pos.y;
     *reinterpret_cast<uint32_t *>(preview + 0x14) = (uint32_t)pos.z;
@@ -340,12 +356,12 @@ void MapEditManager::SetCenterPos(bool)
 void MapEditManager::SetEndPos(WCoord pos, bool flag)
 {
   // ---- SetEndPos @ 0x0078d174 ----
-  uintptr_t area = *thAt<0x10, uintptr_t>(this);
+  uintptr_t area = gameSlotOf(*thAt<0x10, unsigned int>(this));
   *reinterpret_cast<uint32_t *>(area + 0x18) = (uint32_t)pos.x;
   *reinterpret_cast<uint32_t *>(area + 0x1c) = (uint32_t)pos.y;
   *reinterpret_cast<uint32_t *>(area + 0x20) = (uint32_t)pos.z;
   if (flag) {
-    uintptr_t preview = *thAt<0x14, uintptr_t>(this);
+    uintptr_t preview = gameSlotOf(*thAt<0x14, unsigned int>(this));
     *reinterpret_cast<uint32_t *>(preview + 0x18) = (uint32_t)pos.x;
     *reinterpret_cast<uint32_t *>(preview + 0x1c) = (uint32_t)pos.y;
     *reinterpret_cast<uint32_t *>(preview + 0x20) = (uint32_t)pos.z;

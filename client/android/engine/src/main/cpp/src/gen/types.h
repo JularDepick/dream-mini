@@ -3959,7 +3959,11 @@ namespace physx::PxSceneQueryUpdateMode { enum Enum : int32_t { Enum_placeholder
 namespace physx::PxShapeFlag { enum Enum : int32_t { Enum_placeholder = 0 }; }
 namespace physx::PxSphericalJointFlag { enum Enum : int32_t { Enum_placeholder = 0 }; }
 namespace physx::PxTaskType { enum Enum : int32_t { Enum_placeholder = 0 }; }
-namespace physx { class PxVec3 { public: unsigned char _opaque[0x40]; }; }
+/* 原库 PxVec3 为三个 float (12 字节), x/y/z 依次落在 +0x00/+0x04/+0x08, 数组步长 0x0c.
+ * 证据: Gu::computeBoxPoints 0x01448a74 以 0x0c 步长写 8 个点 (末点 +0x54..+0x5c);
+ *       Gu::computeBoundsAroundVertices 0x01448c60 用 mov r3,#0xc 做步长乘法. */
+namespace physx { class PxVec3 { public: float x; float y; float z; }; }
+static_assert(sizeof(physx::PxVec3) == 0x0c, "PxVec3 sizeof");
 namespace physx::PxVehicleGraphType { enum Enum : int32_t { Enum_placeholder = 0 }; }
 namespace physx::PxVehicleUpdateMode { enum Enum : int32_t { Enum_placeholder = 0 }; }
 namespace physx::PxVisualizationParameter { enum Enum : int32_t { Enum_placeholder = 0 }; }

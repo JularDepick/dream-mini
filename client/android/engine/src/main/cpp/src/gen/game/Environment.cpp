@@ -3,6 +3,22 @@
 #include "gen/game/Environment.h"
 #include "gen/game/LightningMgr.h"
 #include "gen/th_abi.h"
+#include "game/gp8_rt.h"
+
+namespace {
+
+// ---- 4 字节句柄槽解码 ----
+// 原库是 32 位 EABI, 这些成员槽内固定 4 字节. 宿主按 uintptr_t / 指针读会在 aarch64 上
+// 读 8 字节, 把相邻字段的高位并进指针值; 按 8 字节写则直接压掉相邻字段.
+// 口径与 game/gp8_rt.h、gen/physics/physx_ptr_slot.h 一致: 槽内只放 32 位令牌,
+// 真指针进侧表; 槽为 0 时解出 0, 判空语义与原库一致; 32 位目标上侧表恒为空,
+// 槽内就是指针本身, 行为与原库逐字节等价.
+inline uintptr_t gameSlotOf(unsigned int const &slot)
+{
+  return gpGetPtrSlot(slot);
+}
+
+}  // namespace
 
 Environment::Environment()
 {
@@ -71,7 +87,7 @@ void Environment::calculateCelestialAngle(int)
 void Environment::addLightning(WCoord *arg1, WCoord *arg2)
 {
   // +0x84 处持有闪电管理器, 中转两端点.
-  uintptr_t mgr = *thAt<0x84, uintptr_t>(this);
+  uintptr_t mgr = gameSlotOf(*thAt<0x84, unsigned int>(this));
   if (mgr != 0) {
     reinterpret_cast<LightningMgr *>(mgr)->addLightning(arg1, arg2);
   }

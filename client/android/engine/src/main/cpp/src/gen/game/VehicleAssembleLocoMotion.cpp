@@ -7,6 +7,7 @@
 #include "gen/render/Ogre_Quaternion.h"
 #include "gen/physics/physx_PxVehicleDriveDynData.h"
 #include "gen/th_abi.h"
+#include "gen/physics/physx_ptr_slot.h"
 #include "gen/render/Ogre_PhysXScene.h"
 #include "gen/render/Ogre_VehicleManager.h"
 #include "gen/render/Ogre_VehicleArticulationManager.h"
@@ -14,6 +15,22 @@
 #include "gen/game/FloatingTextMgr.h"
 #include "gen/physics/physx_BigConvexData.h"
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
+
+namespace {
+
+// ---- 0x1a4 的 4 字节车辆指针槽 ----
+// 原库该字段是 32 位指针 (PxVehicleDrive / PxVehicleWheels 系), 重建侧槽内只放 4 字节令牌,
+// 真指针进 gen/physics/physx_ptr_slot.h 的侧表; 与基类 mPhysActor 的 physActorOf 同一口径
+// (temp/r86m2b/REPORT.md). 槽为 0 时解出空指针, 与非空判空语义一致;
+// 32 位目标上侧表恒为空, 槽内直接就是指针本身, 与原库逐字节等价.
+// 本函数只在本文件可见, 不新增对外符号; 该槽的写点 (attachPhysActor 等) 落地时
+// 必须走 physx_rt::ptrSlotSet, 与这里成对.
+inline void *vehicleSlotOf(unsigned int const &slot)
+{
+  return physx_rt::ptrSlotGet(slot);
+}
+
+}  // namespace
 
 VehicleAssembleLocoMotion::VehicleAssembleLocoMotion()
 {
@@ -99,7 +116,7 @@ void VehicleAssembleLocoMotion::forceGearChange(unsigned int arg1)
 // ---- getAccelAnalog @ 00d7efd8 ----
 void VehicleAssembleLocoMotion::getAccelAnalog()
 {
-  uintptr_t vehicle = *thAt<0x1a4, uintptr_t>(this);
+  uintptr_t vehicle = reinterpret_cast<uintptr_t>(vehicleSlotOf(*thAt<0x1a4, unsigned int>(this)));
   if (vehicle == 0) {
     return;
   }
@@ -115,7 +132,7 @@ int VehicleAssembleLocoMotion::getActualSpeed()
 // ---- getBrakeAnalog @ 00d7eff4 ----
 void VehicleAssembleLocoMotion::getBrakeAnalog()
 {
-  uintptr_t vehicle = *thAt<0x1a4, uintptr_t>(this);
+  uintptr_t vehicle = reinterpret_cast<uintptr_t>(vehicleSlotOf(*thAt<0x1a4, unsigned int>(this)));
   if (vehicle == 0) {
     return;
   }
@@ -127,13 +144,14 @@ void VehicleAssembleLocoMotion::getBrakeAnalog()
 undefined4 VehicleAssembleLocoMotion::getCurrentGear()
 {
   uint32_t uVar1 = 0;
-  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x1a4))) == 0))
+  uintptr_t vehicle = reinterpret_cast<uintptr_t>(vehicleSlotOf(*thAt<0x1a4, unsigned int>(this)));
+  if (vehicle == 0)
   {
     uVar1 = 1;
   }
   else
   {
-    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x1a4)) + 0xe4));
+    uVar1 = (*(uint32_t *)((char *)vehicle + 0xe4));
   }
   return uVar1;
 }
@@ -142,13 +160,14 @@ undefined4 VehicleAssembleLocoMotion::getCurrentGear()
 undefined4 VehicleAssembleLocoMotion::getEngineRotationSpeed()
 {
   uint32_t uVar1 = 0;
-  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x1a4))) == 0))
+  uintptr_t vehicle = reinterpret_cast<uintptr_t>(vehicleSlotOf(*thAt<0x1a4, unsigned int>(this)));
+  if (vehicle == 0)
   {
     uVar1 = 0;
   }
   else
   {
-    uVar1 = (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x1a4)) + 0xec));
+    uVar1 = (*(uint32_t *)((char *)vehicle + 0xec));
   }
   return uVar1;
 }
@@ -177,7 +196,7 @@ uint VehicleAssembleLocoMotion::getSpeed()
 // ---- getSteerLeftAnalog @ 00d7f010 ----
 void VehicleAssembleLocoMotion::getSteerLeftAnalog()
 {
-  uintptr_t vehicle = *thAt<0x1a4, uintptr_t>(this);
+  uintptr_t vehicle = reinterpret_cast<uintptr_t>(vehicleSlotOf(*thAt<0x1a4, unsigned int>(this)));
   if (vehicle == 0) {
     return;
   }
@@ -188,7 +207,7 @@ void VehicleAssembleLocoMotion::getSteerLeftAnalog()
 // ---- getSteerRightAnalog @ 00d7f02c ----
 void VehicleAssembleLocoMotion::getSteerRightAnalog()
 {
-  uintptr_t vehicle = *thAt<0x1a4, uintptr_t>(this);
+  uintptr_t vehicle = reinterpret_cast<uintptr_t>(vehicleSlotOf(*thAt<0x1a4, unsigned int>(this)));
   if (vehicle == 0) {
     return;
   }
@@ -232,7 +251,7 @@ void VehicleAssembleLocoMotion::rotate(float a1, float a2, float a3)
 // ---- setAccelAnalog @ 00d7ef50 ----
   void VehicleAssembleLocoMotion::setAccelAnalog(float value)
 {
-  uintptr_t vehicle = *thAt<0x1a4, uintptr_t>(this);
+  uintptr_t vehicle = reinterpret_cast<uintptr_t>(vehicleSlotOf(*thAt<0x1a4, unsigned int>(this)));
   if (vehicle != 0) {
     reinterpret_cast<physx::PxVehicleDriveDynData *>(vehicle + 0xa0)->setAnalogInput(0, value);
   }
@@ -242,7 +261,7 @@ void VehicleAssembleLocoMotion::rotate(float a1, float a2, float a3)
 // ---- setBrakeAnalog @ 00d7ef68 ----
   void VehicleAssembleLocoMotion::setBrakeAnalog(float value)
 {
-  uintptr_t vehicle = *thAt<0x1a4, uintptr_t>(this);
+  uintptr_t vehicle = reinterpret_cast<uintptr_t>(vehicleSlotOf(*thAt<0x1a4, unsigned int>(this)));
   if (vehicle != 0) {
     reinterpret_cast<physx::PxVehicleDriveDynData *>(vehicle + 0xa0)->setAnalogInput(1, value);
   }
@@ -268,7 +287,7 @@ void VehicleAssembleLocoMotion::setFocus()
 // ---- setSteerLeftAnalog @ 00d7ef80 ----
   void VehicleAssembleLocoMotion::setSteerLeftAnalog(float value)
 {
-  uintptr_t vehicle = *thAt<0x1a4, uintptr_t>(this);
+  uintptr_t vehicle = reinterpret_cast<uintptr_t>(vehicleSlotOf(*thAt<0x1a4, unsigned int>(this)));
   if (vehicle != 0) {
     reinterpret_cast<physx::PxVehicleDriveDynData *>(vehicle + 0xa0)->setAnalogInput(3, value);
   }
@@ -278,7 +297,7 @@ void VehicleAssembleLocoMotion::setFocus()
 // ---- setSteerRightAnalog @ 00d7ef98 ----
   void VehicleAssembleLocoMotion::setSteerRightAnalog(float value)
 {
-  uintptr_t vehicle = *thAt<0x1a4, uintptr_t>(this);
+  uintptr_t vehicle = reinterpret_cast<uintptr_t>(vehicleSlotOf(*thAt<0x1a4, unsigned int>(this)));
   if (vehicle != 0) {
     reinterpret_cast<physx::PxVehicleDriveDynData *>(vehicle + 0xa0)->setAnalogInput(4, value);
   }
@@ -288,7 +307,7 @@ void VehicleAssembleLocoMotion::setFocus()
 // ---- stop @ 00d7ef1c ----
 void VehicleAssembleLocoMotion::stop()
 {
-  uintptr_t vehicle = *thAt<0x1a4, uintptr_t>(this);
+  uintptr_t vehicle = reinterpret_cast<uintptr_t>(vehicleSlotOf(*thAt<0x1a4, unsigned int>(this)));
   if (vehicle != 0) {
     physx::PxVehicleDriveDynData *dyn =
         reinterpret_cast<physx::PxVehicleDriveDynData *>(vehicle + 0xa0);

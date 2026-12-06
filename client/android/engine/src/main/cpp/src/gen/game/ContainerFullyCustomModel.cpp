@@ -2,6 +2,22 @@
 // class: ContainerFullyCustomModel
 #include "gen/game/ContainerFullyCustomModel.h"
 #include "gen/th_abi.h"
+#include "game/gp8_rt.h"
+
+namespace {
+
+// ---- 4 字节句柄槽解码 ----
+// 原库是 32 位 EABI, 这些成员槽内固定 4 字节. 宿主按 uintptr_t / 指针读会在 aarch64 上
+// 读 8 字节, 把相邻字段的高位并进指针值; 按 8 字节写则直接压掉相邻字段.
+// 口径与 game/gp8_rt.h、gen/physics/physx_ptr_slot.h 一致: 槽内只放 32 位令牌,
+// 真指针进侧表; 槽为 0 时解出 0, 判空语义与原库一致; 32 位目标上侧表恒为空,
+// 槽内就是指针本身, 行为与原库逐字节等价.
+inline uintptr_t gameSlotOf(unsigned int const &slot)
+{
+  return gpGetPtrSlot(slot);
+}
+
+}  // namespace
 
 ContainerFullyCustomModel::ContainerFullyCustomModel()
 {
@@ -49,13 +65,13 @@ void ContainerFullyCustomModel::leaveWorld()
   // 原库先转交 WorldContainer::leaveWorld, 再对 +0x50 的持有对象走虚槽 +0x38 (释放),
   // 复核非空后走虚槽 +0x4 (删除析构) 并清槽.
   WorldContainer::leaveWorld();
-  uintptr_t holder = *thAt<0x50, uintptr_t>(this);
+  uintptr_t holder = gameSlotOf(*thAt<0x50, unsigned int>(this));
   if (holder != 0) {
     (*(void (**)(uintptr_t))(*(uintptr_t *)holder + thVSlot<0x38>()))(holder);
-    holder = *thAt<0x50, uintptr_t>(this);
+    holder = gameSlotOf(*thAt<0x50, unsigned int>(this));
     if (holder != 0) {
       (*(void (**)(uintptr_t))(*(uintptr_t *)holder + thVSlot<0x4>()))(holder);
-      *thAt<0x50, uintptr_t>(this) = 0;
+      *thAt<0x50, unsigned int>(this) = 0;
     }
   }
   return;

@@ -2,6 +2,8 @@
 // class: MiniCodeAIBase
 #include "gen/game/MiniCodeAIBase.h"
 #include "gen/th_abi.h"
+#include "game/gp8_rt.h"
+
 
 MiniCodeAIBase::MiniCodeAIBase()
 {
@@ -13,7 +15,7 @@ MiniCodeAIBase::MiniCodeAIBase(MiniCodeAIType arg1, MiniCodeRole *arg2)
   // 原库写 +0x04 的 AI 类型, +0x08 的 -1 占位与 +0x0c 的角色指针; 虚表由编译器按类填入.
   *thAt<0x4, uint32_t>(this) = static_cast<uint32_t>(arg1);
   *thAt<0x8, int32_t>(this) = -1;
-  *thAt<0xc, uintptr_t>(this) = reinterpret_cast<uintptr_t>(arg2);
+  gpSetPtrSlot(*thAt<0xc, unsigned int>(this), reinterpret_cast<uintptr_t>(arg2));
   return;
 }
 

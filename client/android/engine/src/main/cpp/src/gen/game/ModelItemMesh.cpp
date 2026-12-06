@@ -10,6 +10,22 @@
 #include "gen/physics/physx_BigConvexData.h"
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
+#include "game/gp8_rt.h"
+
+namespace {
+
+// ---- 4 字节句柄槽解码 ----
+// 原库是 32 位 EABI, 这些成员槽内固定 4 字节. 宿主按 uintptr_t / 指针读会在 aarch64 上
+// 读 8 字节, 把相邻字段的高位并进指针值; 按 8 字节写则直接压掉相邻字段.
+// 口径与 game/gp8_rt.h、gen/physics/physx_ptr_slot.h 一致: 槽内只放 32 位令牌,
+// 真指针进侧表; 槽为 0 时解出 0, 判空语义与原库一致; 32 位目标上侧表恒为空,
+// 槽内就是指针本身, 行为与原库逐字节等价.
+inline uintptr_t gameSlotOf(unsigned int const &slot)
+{
+  return gpGetPtrSlot(slot);
+}
+
+}  // namespace
 
 ModelItemMesh::ModelItemMesh()
 {
@@ -39,13 +55,13 @@ void ModelItemMesh::playMotion(char const* a1, bool a2, int a3, float a4)
 void ModelItemMesh::playAnim(int arg1)
 {
   // 原库优先用 +0x140 的实体播放动画; 否则回落到 +0x13c 的模型, 且模型确有该段动画才播.
-  if (*thAt<0x140, uintptr_t>(this) == 0) {
-    Ogre::Model *model = reinterpret_cast<Ogre::Model *>(*thAt<0x13c, uintptr_t>(this));
+  if (gameSlotOf(*thAt<0x140, unsigned int>(this)) == 0) {
+    Ogre::Model *model = reinterpret_cast<Ogre::Model *>(gameSlotOf(*thAt<0x13c, unsigned int>(this)));
     if (model != 0 && model->hasAnim(arg1) != 0) {
       model->playAnim(arg1, 1.0f, 1.0f, -1);
     }
   } else {
-    Ogre::Entity *entity = reinterpret_cast<Ogre::Entity *>(*thAt<0x140, uintptr_t>(this));
+    Ogre::Entity *entity = reinterpret_cast<Ogre::Entity *>(gameSlotOf(*thAt<0x140, unsigned int>(this)));
     entity->playAnim(arg1, -1);
   }
   return;
@@ -55,13 +71,13 @@ void ModelItemMesh::playAnim(int arg1)
 void ModelItemMesh::stopAnim(int arg1)
 {
   // 原库与 playAnim 同一套回落: 实体优先, 否则模型里确有该段动画才停.
-  if (*thAt<0x140, uintptr_t>(this) == 0) {
-    Ogre::Model *model = reinterpret_cast<Ogre::Model *>(*thAt<0x13c, uintptr_t>(this));
+  if (gameSlotOf(*thAt<0x140, unsigned int>(this)) == 0) {
+    Ogre::Model *model = reinterpret_cast<Ogre::Model *>(gameSlotOf(*thAt<0x13c, unsigned int>(this)));
     if (model != 0 && model->hasAnim(arg1) != 0) {
       model->stopAnim(arg1);
     }
   } else {
-    Ogre::Entity *entity = reinterpret_cast<Ogre::Entity *>(*thAt<0x140, uintptr_t>(this));
+    Ogre::Entity *entity = reinterpret_cast<Ogre::Entity *>(gameSlotOf(*thAt<0x140, unsigned int>(this)));
     entity->stopAnim();
   }
   return;
@@ -83,7 +99,7 @@ void ModelItemMesh::setInstanceAmbient(Ogre::ColourValue)
 // ---- setInstanceData @ 00b0417c ----
 void ModelItemMesh::setInstanceData(Ogre::Vector4 const &arg1)
 {
-  uintptr_t ent = *thAt<0x140, uintptr_t>(this);
+  uintptr_t ent = gameSlotOf(*thAt<0x140, unsigned int>(this));
   if (ent != 0) {
     reinterpret_cast<Ogre::Entity *>(ent)->setInstanceData(arg1);
   }

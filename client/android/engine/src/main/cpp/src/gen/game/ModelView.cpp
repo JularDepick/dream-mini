@@ -13,6 +13,22 @@
 #include "gen/physics/physx_BigConvexData.h"
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
+#include "game/gp8_rt.h"
+
+namespace {
+
+// ---- 4 字节句柄槽解码 ----
+// 原库是 32 位 EABI, 这些成员槽内固定 4 字节. 宿主按 uintptr_t / 指针读会在 aarch64 上
+// 读 8 字节, 把相邻字段的高位并进指针值; 按 8 字节写则直接压掉相邻字段.
+// 口径与 game/gp8_rt.h、gen/physics/physx_ptr_slot.h 一致: 槽内只放 32 位令牌,
+// 真指针进侧表; 槽为 0 时解出 0, 判空语义与原库一致; 32 位目标上侧表恒为空,
+// 槽内就是指针本身, 行为与原库逐字节等价.
+inline uintptr_t gameSlotOf(unsigned int const &slot)
+{
+  return gpGetPtrSlot(slot);
+}
+
+}  // namespace
 
 ModelView::ModelView()
 {
@@ -287,7 +303,7 @@ void ModelView::playActorAnim(int, int)
 // ---- playBackgroundAnim @ 00f2b5b0 ----
   void ModelView::playBackgroundAnim(int anim)
 {
-  uintptr_t model = *thAt<0x178, uintptr_t>(this);
+  uintptr_t model = gameSlotOf(*thAt<0x178, unsigned int>(this));
   if (model == 0) {
     (*thAt<0x188, uint32_t>(this)) = (uint32_t)anim;
   } else {
@@ -312,7 +328,7 @@ void ModelView::resetCoord()
 // ---- resetScale @ 00f2b530 ----
 void ModelView::resetScale()
 {
-  uintptr_t coord = *thAt<0x2e8, uintptr_t>(this);
+  uintptr_t coord = gameSlotOf(*thAt<0x2e8, unsigned int>(this));
   if (coord != 0) {
     reinterpret_cast<CoordInteract *>(coord)->resetScale();
   }
@@ -406,7 +422,7 @@ void ModelView::setCameraLookAt(float, float, float, float, float, float)
 void ModelView::setCameraPosition(int arg1, int arg2, int arg3)
 {
   // 原库把三个整型尺寸转交 +0x16c 处的相机对象.
-  Ogre::Camera *camera = reinterpret_cast<Ogre::Camera *>(*thAt<0x16c, uintptr_t>(this));
+  Ogre::Camera *camera = reinterpret_cast<Ogre::Camera *>(gameSlotOf(*thAt<0x16c, unsigned int>(this)));
   camera->setCamera(arg1, arg2, arg3);
   return;
 }
@@ -418,7 +434,7 @@ void ModelView::setCameraWidthFov(float)
 // ---- setCoordScale @ 00f2b544 ----
   void ModelView::setCoordScale(float a, float b, float c)
 {
-  uintptr_t coord = *thAt<0x2e8, uintptr_t>(this);
+  uintptr_t coord = gameSlotOf(*thAt<0x2e8, unsigned int>(this));
   if (coord != 0) {
     reinterpret_cast<CoordInteract *>(coord)->setCoordScale(Ogre::Vector3(a, b, c));
   }
@@ -428,7 +444,7 @@ void ModelView::setCameraWidthFov(float)
 // ---- setCoordType @ 00f2b148 ----
   void ModelView::setCoordType(int type)
 {
-  uintptr_t coord = *thAt<0x2e8, uintptr_t>(this);
+  uintptr_t coord = gameSlotOf(*thAt<0x2e8, unsigned int>(this));
   if (coord != 0) {
     reinterpret_cast<CoordInteract *>(coord)->setCurrType((COORD_TYPE)type);
   }
@@ -475,7 +491,7 @@ void ModelView::setModelAngle(bool arg1, float arg2, float arg3, float arg4, int
 // ---- setPosition @ 00f2b488 ----
   void ModelView::setPosition(float a, float b, float c)
 {
-  uintptr_t coord = *thAt<0x2e8, uintptr_t>(this);
+  uintptr_t coord = gameSlotOf(*thAt<0x2e8, unsigned int>(this));
   if (coord != 0) {
     reinterpret_cast<CoordInteract *>(coord)->setPosition(Ogre::Vector3(a, b, c));
   }
@@ -517,7 +533,7 @@ void ModelView::setRotationEuler(float, float, float)
 // ---- setScale @ 00f2b510 ----
   void ModelView::setScale(float a, float b, float c)
 {
-  uintptr_t coord = *thAt<0x2e8, uintptr_t>(this);
+  uintptr_t coord = gameSlotOf(*thAt<0x2e8, unsigned int>(this));
   if (coord != 0) {
     reinterpret_cast<CoordInteract *>(coord)->setScale(Ogre::Vector3(a, b, c));
   }
@@ -531,7 +547,7 @@ void ModelView::stopActorAnim(int, int)
 // ---- stopBackgroundAnim @ 00f2b5dc ----
 void ModelView::stopBackgroundAnim(int)
 {
-  uintptr_t model = *thAt<0x178, uintptr_t>(this);
+  uintptr_t model = gameSlotOf(*thAt<0x178, unsigned int>(this));
   if (model != 0) {
     reinterpret_cast<Ogre::Model *>(model)->stopAnim();
   }
@@ -545,7 +561,7 @@ void ModelView::stopEffect(char const*, int)
 // ---- unbindCoordInteract @ 00f2b134 ----
 void ModelView::unbindCoordInteract()
 {
-  uintptr_t coord = *thAt<0x2e8, uintptr_t>(this);
+  uintptr_t coord = gameSlotOf(*thAt<0x2e8, unsigned int>(this));
   if (coord != 0) {
     reinterpret_cast<CoordInteract *>(coord)->UnbindFromModel();
   }
