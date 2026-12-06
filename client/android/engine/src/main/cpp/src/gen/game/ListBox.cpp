@@ -66,7 +66,7 @@ int ListBox::GetTotalHeight()
 // ---- IsGroupOpen @ 00f27c18
 byte ListBox::IsGroupOpen(int arg1)
 {
-  return ((*(uint8_t *)(((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x170)) + (arg1 * 0x18)) + 8)) ^ 1);
+  return ((*(uint8_t *)(((char *)(uintptr_t)(*(unsigned int *)((char *)thAt<0x170>(this))) + (arg1 * 0x18)) + 8)) ^ 1);
 }
 
 void ListBox::Resize(int, int)

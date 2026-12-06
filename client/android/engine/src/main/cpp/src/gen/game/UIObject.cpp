@@ -3,6 +3,7 @@
 #include "gen/game/UIObject.h"
 #include "gen/render/Ogre_FixedString.h"
 #include "gen/types.h"
+#include "gen/th_abi.h"
 #include <cstring>
 // FixedString 驻留池槽操作: 原库把 4 字节指针放在对象槽里, 沿用 Ogre::FixedString.
 #include <cstdarg>
@@ -119,8 +120,8 @@ UIObject::UIObject()
 // ---- ~UIObject @ 00f06718
 UIObject::~UIObject()
 {
-  r51_fs_release((*(uint32_t *)((char *)this + 0x14)));
-  r51_fs_release((*(uint32_t *)((char *)this + 0x10)));
+  r51_fs_release((*(uint32_t *)((char *)thAt<0x14>(this))));
+  r51_fs_release((*(uint32_t *)((char *)thAt<0x10>(this))));
   return;
 }
 
@@ -188,7 +189,7 @@ void UIObject::CopyMembers(UIObject* p1)
 // ---- GetName @ 00f06aa4
 undefined4 UIObject::GetName()
 {
-  return (undefined4)((*(uint32_t *)((char *)this + 0x10)));
+  return (undefined4)((*(uint32_t *)((char *)thAt<0x10>(this))));
 }
 
 // ---- SetName @ 00f06aa8

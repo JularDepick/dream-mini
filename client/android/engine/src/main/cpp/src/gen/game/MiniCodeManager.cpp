@@ -30,7 +30,7 @@ undefined4 MiniCodeManager::isEduVersion()
 // ---- isEduRunMode @ 00fc4254
 undefined1 MiniCodeManager::isEduRunMode()
 {
-  return (*(unsigned char *)((char *)(const void *)this + 0x3d));
+  return (*(unsigned char *)((char *)thAt<0x3d>(this)));
 }
 
 uint MiniCodeManager::isEduVersionOrEduRunMode()
@@ -41,7 +41,7 @@ uint MiniCodeManager::isEduVersionOrEduRunMode()
 // ---- getModuleFileDir @ 00fc425c
 undefined4 MiniCodeManager::getModuleFileDir()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0xac));
+  return (*(unsigned int *)((char *)thAt<0xac>(this)));
 }
 
 void MiniCodeManager::miniCodeCallBack(int, char const*, int)
@@ -55,7 +55,7 @@ void MiniCodeManager::setReqDeleteUrl(_cg_tmpl_std_basic_string_char_std_char_tr
 // ---- getRTInputMode @ 00fc4264
 undefined4 MiniCodeManager::getRTInputMode()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x48));
+  return (*(unsigned int *)((char *)thAt<0x48>(this)));
 }
 
 // ---- allowFlying @ 00fc6e48
@@ -112,7 +112,7 @@ uint MiniCodeManager::checkPositionRange(int, int, int, int, int, int, int)
 // ---- checkResetBaseItem @ 00fc5734
 bool MiniCodeManager::checkResetBaseItem()
 {
-  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x128))) == 0);
+  return (((int32_t)(*(unsigned int *)((char *)thAt<0x128>(this)))) == 0);
 }
 
 void MiniCodeManager::clearUndoRedoBlocksInfo()
@@ -231,7 +231,7 @@ undefined1 MiniCodeManager::getRule(int arg1)
   uVar1 = 0;
   if ((arg1 == (-(5))))
   {
-    uVar1 = (*(unsigned char *)((char *)(const void *)this + 0x25));
+    uVar1 = (*(unsigned char *)((char *)thAt<0x25>(this)));
   }
   return uVar1;
 }
@@ -243,7 +243,7 @@ void MiniCodeManager::getSimilarity(char const*, char const*, char const*, bool)
 // ---- getSpecialItemDealer @ 00fc6a5c
 undefined4 MiniCodeManager::getSpecialItemDealer()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0xc0));
+  return (*(unsigned int *)((char *)thAt<0xc0>(this)));
 }
 
 void MiniCodeManager::getStrPos(int, int, int)
@@ -268,7 +268,7 @@ undefined4 MiniCodeManager::isEduScriptExist(long long, char const*)
 // ---- isMiniCodeRTStart @ 00fc68e4
 bool MiniCodeManager::isMiniCodeRTStart()
 {
-  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x110))) != 0);
+  return (((int32_t)(*(unsigned int *)((char *)thAt<0x110>(this)))) != 0);
 }
 
 // ---- jimuLuaReflectToJs @ 0x00fc7c9c

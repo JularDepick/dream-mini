@@ -88,7 +88,7 @@ undefined4 TransferMgr::getTransferDefIDByMap(int arg1, WCoord const& arg2, Acto
 // ---- getTransferDefNum @ 00a72454
 int TransferMgr::getTransferDefNum()
 {
-  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x24))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x20))))) >> (int32_t)(3)) * 0x38e38e39);
+  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)thAt<0x24>(this)))) - ((int32_t)(*(unsigned int *)((char *)thAt<0x20>(this)))))) >> (int32_t)(3)) * 0x38e38e39);
 }
 
 int * TransferMgr::getTransferTargetPos(int, int, ClientPlayer*)

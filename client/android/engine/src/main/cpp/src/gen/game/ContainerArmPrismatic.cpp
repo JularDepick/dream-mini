@@ -135,7 +135,7 @@ int ContainerArmPrismatic::getActionerCount()
 // ---- getBindJoint @ 00dcf1b0
 undefined4 ContainerArmPrismatic::getBindJoint()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x50));
+  return (*(unsigned int *)((char *)thAt<0x50>(this)));
 }
 
 undefined4 ContainerArmPrismatic::getBindUnit()

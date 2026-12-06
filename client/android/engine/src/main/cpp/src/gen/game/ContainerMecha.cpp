@@ -60,13 +60,13 @@ int ContainerMecha::calRealAngle()
 // ---- getAngle @ 00702e40
 undefined4 ContainerMecha::getAngle()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x5c));
+  return (*(unsigned int *)((char *)thAt<0x5c>(this)));
 }
 
 // ---- getAxisType @ 00702e2c
 int ContainerMecha::getAxisType()
 {
-  return ((int32_t)((int8_t)(*(unsigned char *)((char *)(const void *)this + 0x78))));
+  return ((int32_t)((int8_t)(*(unsigned char *)((char *)thAt<0x78>(this)))));
 }
 
 undefined4 ContainerMecha::getBindUnit()
@@ -89,7 +89,7 @@ void ContainerMecha::getCurAngle()
 // ---- getFuel @ 00702e98
 undefined4 ContainerMecha::getFuel()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x7c));
+  return (*(unsigned int *)((char *)thAt<0x7c>(this)));
 }
 
 // ---- getLoopType @ 0x00702e38 ----
@@ -101,13 +101,13 @@ int ContainerMecha::getLoopType()
 // ---- getRealAngle @ 00702e48
 undefined4 ContainerMecha::getRealAngle()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x60));
+  return (*(unsigned int *)((char *)thAt<0x60>(this)));
 }
 
 // ---- getSuspensionLevel @ 00702e90
 undefined4 ContainerMecha::getSuspensionLevel()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x74));
+  return (*(unsigned int *)((char *)thAt<0x74>(this)));
 }
 
 // ---- setAngle @ 00702e34

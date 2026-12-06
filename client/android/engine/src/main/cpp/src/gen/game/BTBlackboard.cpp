@@ -24,7 +24,7 @@ undefined4 BTBlackboard::CreateData(char const *name, BTLuaData const *data)
 {
   undefined4 result = 0;
   if (name != 0 && *name != '\0' && data != 0) {
-    result = (undefined4)reinterpret_cast<BTLuaDataGroup *>((char *)this + 0x1c)->Insert(name, data);
+    result = (undefined4)reinterpret_cast<BTLuaDataGroup *>((char *)thAt<0x1c>(this))->Insert(name, data);
   }
   return result;
 }
@@ -32,7 +32,7 @@ undefined4 BTBlackboard::CreateData(char const *name, BTLuaData const *data)
 // ---- DestroyAllData @ 0x00fbac44 ----
 void BTBlackboard::DestroyAllData()
 {
-  reinterpret_cast<BTLuaDataGroup *>((char *)this + 0x1c)->Clear();
+  reinterpret_cast<BTLuaDataGroup *>((char *)thAt<0x1c>(this))->Clear();
   return;
 }
 
@@ -40,7 +40,7 @@ undefined4 BTBlackboard::DestroyData(char const *name)
 {
   undefined4 result = 0;
   if (name != 0 && *name != '\0') {
-    result = (undefined4)reinterpret_cast<BTLuaDataGroup *>((char *)this + 0x1c)->Erase(name);
+    result = (undefined4)reinterpret_cast<BTLuaDataGroup *>((char *)thAt<0x1c>(this))->Erase(name);
   }
   return result;
 }
@@ -51,7 +51,7 @@ void BTBlackboard::GetDataLua(char const* name, BTLuaData*& out)
   if (out == 0) {
     out = (BTLuaData *)((uintptr_t)(iRam00fbaca4 + 0xfbac9e));
   }
-  reinterpret_cast<BTLuaDataGroup *>((char *)this + 0x1c)->GetData(name, out);
+  reinterpret_cast<BTLuaDataGroup *>((char *)thAt<0x1c>(this))->GetData(name, out);
   return;
 }
 
@@ -73,7 +73,7 @@ int BTBlackboard::GetData_Number(char const*, long long&)
 int BTBlackboard::GetData_Object(char const* name, long long& out)
 {
   BTLuaData *data = 0;
-  undefined4 const rc = reinterpret_cast<BTLuaDataGroup *>((char *)this + 0x1c)->GetData(name, data);
+  undefined4 const rc = reinterpret_cast<BTLuaDataGroup *>((char *)thAt<0x1c>(this))->GetData(name, data);
   if (rc == 0 || data == 0 || data->f0000_type != 6) return 0;
   int32_t const *const v = reinterpret_cast<int32_t const *>(data->GetValue_Object());
   if (v == 0) return 0;
@@ -85,7 +85,7 @@ int BTBlackboard::GetData_Object(char const* name, long long& out)
 int BTBlackboard::GetData_Vector3(char const* name, Ogre::Vector3& out)
 {
   BTLuaData *data = 0;
-  undefined4 const rc = reinterpret_cast<BTLuaDataGroup *>((char *)this + 0x1c)->GetData(name, data);
+  undefined4 const rc = reinterpret_cast<BTLuaDataGroup *>((char *)thAt<0x1c>(this))->GetData(name, data);
   if (rc == 0 || data == 0 || data->f0000_type != 4) return 0;
   float const *const v = reinterpret_cast<float const *>(data->GetValue_Vector3());
   if (v == 0) return 0;
@@ -115,7 +115,7 @@ undefined4 BTBlackboard::SetDataLua(char const *name, BTLuaData const *data)
 {
   undefined4 result = 0;
   if (data != 0) {
-    result = (undefined4)reinterpret_cast<BTLuaDataGroup *>((char *)this + 0x1c)->SetData(name, data);
+    result = (undefined4)reinterpret_cast<BTLuaDataGroup *>((char *)thAt<0x1c>(this))->SetData(name, data);
   }
   return result;
 }

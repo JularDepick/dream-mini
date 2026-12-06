@@ -12,7 +12,7 @@ MapEditCmdStack::MapEditCmdStack()
   f002c_u32 = 0;
   f0030_u32 = 0;
   f0034_u32 = 0;
-  (*(uint8_t *)((char *)this + 0x38)) = 0;
+  (*(uint8_t *)((char *)thAt<0x38>(this))) = 0;
   f003c_u32 = 0;
 }
 

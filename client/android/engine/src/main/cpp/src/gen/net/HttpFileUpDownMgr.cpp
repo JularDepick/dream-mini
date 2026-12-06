@@ -2,6 +2,7 @@
 // class: HttpFileUpDownMgr
 #include "gen/net/HttpFileUpDownMgr.h"
 #include "gen/net/netrt.h"
+#include "gen/gnustl_abi.h"
 #include "gen/audio/audio_rt.h"
 #include "gen/render/Ogre_OSEvent.h"
 
@@ -137,7 +138,7 @@ HttpFileUpDownMgr::~HttpFileUpDownMgr()
   }
   iVar1 = __nf<uint32_t>(this, 0x28);
   while (iVar1 != 0) {
-  __unres(((uintptr_t)((uintptr_t)this) + 32),((uint32_t)__unres()));
+  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar1, 0xc));
   iVar4 = ((uint32_t)__unres());
   __unres(iVar1);
   iVar1 = iVar4;
@@ -340,7 +341,7 @@ void HttpFileUpDownMgr::clearOldTask()
   if ((iVar5 != __nf<int32_t>(this, 0x2c)) || (iVar5 != iVar12)) goto LAB_0084d498;
   LAB_0084d51e:
   do {
-  __unres(((uintptr_t)((uintptr_t)this) + 32),((uint32_t)__unres()));
+  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar4, 0xc));
   iVar5 = ((uint32_t)__unres());
   __unres(iVar4);
   iVar4 = iVar5;
@@ -481,14 +482,14 @@ undefined8 HttpFileUpDownMgr::getCostTime(int n1)
   iVar2 = ((uintptr_t)((uintptr_t)this) + 28);
   auStack_1c[0] = n1;
   if (iVar2 == 0) {
-  iVar1 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_1c);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_1c);
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
   return CONCAT44(__unres(),__unres());
   }
   }
   else {
   __unres(iVar2);
-  iVar1 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_1c);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_1c);
   uVar3 = CONCAT44(__unres(),__unres());
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) goto LAB_0084cefc;
   }
@@ -511,14 +512,14 @@ undefined8 HttpFileUpDownMgr::getNetSpeed(int n1)
   iVar2 = ((uintptr_t)((uintptr_t)this) + 28);
   auStack_1c[0] = n1;
   if (iVar2 == 0) {
-  iVar1 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_1c);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_1c);
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
   return CONCAT44(__unres(),__unres());
   }
   }
   else {
   __unres(iVar2);
-  iVar1 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_1c);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_1c);
   uVar3 = CONCAT44(__unres(),__unres());
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) goto LAB_0084cf74;
   }
@@ -541,14 +542,14 @@ undefined4 HttpFileUpDownMgr::getRemoteIp(int n1)
   iVar3 = ((uintptr_t)((uintptr_t)this) + 28);
   auStack_14[0] = n1;
   if (iVar3 == 0) {
-  iVar1 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_14);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_14);
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
   return 0;
   }
   }
   else {
   __unres(iVar3);
-  iVar1 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_14);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_14);
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
   uVar2 = 0;
   goto LAB_0084cfea;
@@ -573,7 +574,7 @@ undefined4 HttpFileUpDownMgr::getTaskProgress(int n1)
   iVar3 = ((uintptr_t)((uintptr_t)this) + 28);
   auStack_14[0] = n1;
   if (iVar3 == 0) {
-  iVar3 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_14);
+  iVar3 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_14);
   if (iVar3 == ((uintptr_t)((uintptr_t)this) + 36)) {
   uVar2 = 0xfffffffe;
   }
@@ -583,7 +584,7 @@ undefined4 HttpFileUpDownMgr::getTaskProgress(int n1)
   }
   else {
   __unres(iVar3);
-  iVar1 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_14);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_14);
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
   uVar2 = 0xfffffffe;
   }
@@ -605,14 +606,14 @@ undefined4 HttpFileUpDownMgr::getTaskRespCode(int n1)
   iVar3 = ((uintptr_t)((uintptr_t)this) + 28);
   auStack_14[0] = n1;
   if (iVar3 == 0) {
-  iVar1 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_14);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_14);
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
   return 0xfffffffe;
   }
   }
   else {
   __unres(iVar3);
-  iVar1 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_14);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_14);
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
   uVar2 = 0xfffffffe;
   goto LAB_0084ce26;
@@ -638,14 +639,14 @@ void HttpFileUpDownMgr::getTaskRespData(int n1, int& p2, _cg_tmpl_std_basic_stri
   iVar4 = ((uintptr_t)((uintptr_t)this) + 28);
   auStack_1c[0] = n1;
   if (iVar4 == 0) {
-  iVar1 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_1c);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_1c);
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
   return;
   }
   }
   else {
   __unres(iVar4);
-  iVar1 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_1c);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_1c);
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
   uVar2 = 0xfffffffe;
   goto LAB_0084cdc0;
@@ -679,7 +680,7 @@ undefined4 HttpFileUpDownMgr::getTaskRespString(int n1)
   if (iVar3 != 0) {
   __unres(iVar3);
   }
-  iVar1 = __unres(n1 + 0x20,auStack_1c);
+  iVar1 = gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)n1 + 0x20), (uint32_t)(uintptr_t)auStack_1c);
   if (iVar1 == n1 + 0x24) {
   __unres(((uintptr_t)this),__unres() + 0x84ceaa,auStack_14);
   }
@@ -760,7 +761,7 @@ void HttpFileUpDownMgr::release()
   }
   iVar6 = __nf<int32_t>(this, 0x28);
   while (iVar6 != 0) {
-  __unres(((uintptr_t)((uintptr_t)this) + 32),((uint32_t)__unres()));
+  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar6, 0xc));
   iVar2 = ((uint32_t)__unres());
   __unres(iVar6);
   iVar6 = iVar2;
@@ -799,7 +800,7 @@ undefined4 HttpFileUpDownMgr::stopTask(int n1)
   if (__nf<int32_t>(this, 0x14) == 0) {
   auStack_14[0] = n1;
   __unres(((uintptr_t)((uintptr_t)this) + 28));
-  iVar1 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_14);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_14);
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
   uVar2 = 0xfffffffe;
   }

@@ -250,8 +250,8 @@ undefined4 TreeFrame::AddNode(_cg_tmpl_std_basic_string_char_std_char_traits_cha
   uintptr_t __b_p2 = (uintptr_t)p2;
   int iVar2;
 
-  iVar2 = (int)(*(uint32_t *)((char *)this + 0x18c));
-  (*(uint8_t *)((char *)this + 0x18c)) = 0;
+  iVar2 = (int)(*(uint32_t *)((char *)thAt<0x18c>(this)));
+  (*(uint8_t *)((char *)thAt<0x18c>(this))) = 0;
   return (undefined4)(uint32_t)iVar2;
 }
 
@@ -471,8 +471,8 @@ void TreeFrame::DrawNode(TreeInfo const& p1, _cg_tmpl_Ogre_TRect_float_const v2,
   int iVar11;
   int uVar13;
 
-  uVar13 = (*(int *)((char *)this + 0x194));
-  iVar11 = (*(int *)((char *)this + 0x190));
+  uVar13 = (*(int *)((char *)thAt<0x194>(this)));
+  iVar11 = (*(int *)((char *)thAt<0x190>(this)));
   if ((uVar13 - iVar11) >> 2 == 0) {
     return;
   }
@@ -490,18 +490,18 @@ void TreeFrame::DrawTree()
   uint32_t uStack_20;
   uint32_t uStack_1c;
 
-  uVar1 = ui01_aeabi_i2f((*(int32_t *)((char *)this + 0x2c)));
-  uVar1 = ui01_fb(ui01_asf(uVar1) + ui01_asf((*(uint32_t *)((char *)this + 0x19c))));
-  uVar3 = (*(uint32_t *)((char *)this + 0x1a0));
+  uVar1 = ui01_aeabi_i2f((*(int32_t *)((char *)thAt<0x2c>(this))));
+  uVar1 = ui01_fb(ui01_asf(uVar1) + ui01_asf((*(uint32_t *)((char *)thAt<0x19c>(this)))));
+  uVar3 = (*(uint32_t *)((char *)thAt<0x1a0>(this)));
   uStack_28 = uVar1;
-  uVar2 = ui01_aeabi_i2f((*(int32_t *)((char *)this + 0x30)));
+  uVar2 = ui01_aeabi_i2f((*(int32_t *)((char *)thAt<0x30>(this))));
   uStack_24 = ui01_fb(ui01_asf(uVar2) + ui01_asf(uVar3));
   uVar2 = ui01_aeabi_i2f((*(int32_t *)(**(int **)(iRam00f497ec + 0xf497a6) + 8)));
   uStack_20 = ui01_fb(ui01_asf(uVar1) + ui01_asf(uVar2));
-  uVar1 = ui01_aeabi_i2f((*(int32_t *)((char *)this + 0x38)));
+  uVar1 = ui01_aeabi_i2f((*(int32_t *)((char *)thAt<0x38>(this))));
   uStack_1c = ui01_fb(ui01_asf(uVar3) + ui01_asf(uVar1));
-  if ((*(int32_t *)((char *)this + 0x188)) != 0) {
-    this->DrawNode((*(TreeInfo const *)((char *)this + 0x164)),
+  if ((*(int32_t *)((char *)thAt<0x188>(this))) != 0) {
+    this->DrawNode((*(TreeInfo const *)((char *)thAt<0x164>(this))),
         (*(_cg_tmpl_Ogre_TRect_float_const *)(uintptr_t)&uStack_28), false, 0.0f, 0.0f);
   }
   return;
@@ -613,8 +613,8 @@ LAB_00f499d4:
 // ---- GetInfoByPos @ 00f49a24
 int * TreeFrame::GetInfoByPos(float f1, float f2)
 {
-  float fVar1 = f1 - ui01_asf((*(uint32_t *)((char *)this + 0x19c)));
-  float fVar2 = f2 - ui01_asf((*(uint32_t *)((char *)this + 0x1a0)));
+  float fVar1 = f1 - ui01_asf((*(uint32_t *)((char *)thAt<0x19c>(this))));
+  float fVar2 = f2 - ui01_asf((*(uint32_t *)((char *)thAt<0x1a0>(this))));
 
   return reinterpret_cast<TreeInfo *>(((uintptr_t)this) + 0x164)->GetNodeByPos(fVar1, fVar2);
 }
@@ -634,15 +634,15 @@ undefined4 TreeFrame::IsNeedShow(_cg_tmpl_std_basic_string_char_std_char_traits_
     uVar2 = 0;
   }
   else {
-    uVar2 = ui01_aeabi_i2f((*(int32_t *)((char *)this + 0x2c)));
-    iVar3 = ui01_fb(ui01_asf(uVar2) + ui01_asf((*(uint32_t *)((char *)this + 0x19c))));
-    uVar6 = (*(uint32_t *)((char *)this + 0x1a0));
-    uVar2 = ui01_aeabi_i2f((*(int32_t *)((char *)this + 0x30)));
+    uVar2 = ui01_aeabi_i2f((*(int32_t *)((char *)thAt<0x2c>(this))));
+    iVar3 = ui01_fb(ui01_asf(uVar2) + ui01_asf((*(uint32_t *)((char *)thAt<0x19c>(this)))));
+    uVar6 = (*(uint32_t *)((char *)thAt<0x1a0>(this)));
+    uVar2 = ui01_aeabi_i2f((*(int32_t *)((char *)thAt<0x30>(this))));
     iVar4 = ui01_fb(ui01_asf(uVar2) + ui01_asf(uVar6));
     uVar2 = ui01_aeabi_i2f((*(int32_t *)(**(int **)(iRam00f49eb4 + 0xf49e68) + 8)));
     uVar2 = ui01_fb(ui01_asf(iVar3) + ui01_asf(uVar2));
     uVar2 = (uint32_t)r53_fsub(uVar2, iVar3);
-    uVar5 = ui01_aeabi_i2f((*(int32_t *)((char *)this + 0x38)));
+    uVar5 = ui01_aeabi_i2f((*(int32_t *)((char *)thAt<0x38>(this))));
     uVar5 = ui01_fb(ui01_asf(uVar6) + ui01_asf(uVar5));
     uVar5 = (uint32_t)r53_fsub(uVar5, iVar4);
     uVar2 = (uint32_t)reinterpret_cast<TreeInfo *>((uintptr_t)iVar1)->CheckDrawRange(
@@ -664,22 +664,22 @@ void TreeFrame::Normalize()
 // ---- OnLBtnDown @ 00f49eec
 bool TreeFrame::OnLBtnDown(float f1, float f2)
 {
-  if ((*(uint8_t *)((char *)this + 0x1b0)) != 0) {
+  if ((*(uint8_t *)((char *)thAt<0x1b0>(this))) != 0) {
     return false;
   }
-  (*(uint8_t *)((char *)this + 0x1b0)) = 1;
-  (*(uint32_t *)((char *)this + 0x1b4)) = ui01_fb(f1);
-  (*(uint32_t *)((char *)this + 0x1b8)) = ui01_fb(f2);
+  (*(uint8_t *)((char *)thAt<0x1b0>(this))) = 1;
+  (*(uint32_t *)((char *)thAt<0x1b4>(this))) = ui01_fb(f1);
+  (*(uint32_t *)((char *)thAt<0x1b8>(this))) = ui01_fb(f2);
   return true;
 }
 
 // ---- OnLBtnUp @ 00f49f10
 undefined4 TreeFrame::OnLBtnUp(float f1, float f2)
 {
-  if ((*(uint8_t *)((char *)this + 0x1b0)) != 0) {
-    (*(uint8_t *)((char *)this + 0x1b0)) = 0;
-    (*(uint32_t *)((char *)this + 0x1b4)) = ui01_fb(f1);
-    (*(uint32_t *)((char *)this + 0x1b8)) = ui01_fb(f2);
+  if ((*(uint8_t *)((char *)thAt<0x1b0>(this))) != 0) {
+    (*(uint8_t *)((char *)thAt<0x1b0>(this))) = 0;
+    (*(uint32_t *)((char *)thAt<0x1b4>(this))) = ui01_fb(f1);
+    (*(uint32_t *)((char *)thAt<0x1b8>(this))) = ui01_fb(f2);
   }
   return (undefined4)0;
 }
@@ -687,17 +687,17 @@ undefined4 TreeFrame::OnLBtnUp(float f1, float f2)
 // ---- OnMouseMove @ 00f49f30
 char TreeFrame::OnMouseMove(float f1, float f2)
 {
-  uint8_t bVar1 = (*(uint8_t *)((char *)this + 0x1b0));
+  uint8_t bVar1 = (*(uint8_t *)((char *)thAt<0x1b0>(this)));
 
   if (bVar1 != 0) {
-    float fVar2 = f1 - ui01_asf((*(uint32_t *)((char *)this + 0x1b4)));
-    (*(uint32_t *)((char *)this + 0x19c)) =
-        ui01_fb(ui01_asf((*(uint32_t *)((char *)this + 0x19c))) + fVar2);
-    fVar2 = f2 - ui01_asf((*(uint32_t *)((char *)this + 0x1b8)));
-    (*(uint32_t *)((char *)this + 0x1a0)) =
-        ui01_fb(ui01_asf((*(uint32_t *)((char *)this + 0x1a0))) + fVar2);
-    (*(uint32_t *)((char *)this + 0x1b4)) = ui01_fb(f1);
-    (*(uint32_t *)((char *)this + 0x1b8)) = ui01_fb(f2);
+    float fVar2 = f1 - ui01_asf((*(uint32_t *)((char *)thAt<0x1b4>(this))));
+    (*(uint32_t *)((char *)thAt<0x19c>(this))) =
+        ui01_fb(ui01_asf((*(uint32_t *)((char *)thAt<0x19c>(this)))) + fVar2);
+    fVar2 = f2 - ui01_asf((*(uint32_t *)((char *)thAt<0x1b8>(this))));
+    (*(uint32_t *)((char *)thAt<0x1a0>(this))) =
+        ui01_fb(ui01_asf((*(uint32_t *)((char *)thAt<0x1a0>(this)))) + fVar2);
+    (*(uint32_t *)((char *)thAt<0x1b4>(this))) = ui01_fb(f1);
+    (*(uint32_t *)((char *)thAt<0x1b8>(this))) = ui01_fb(f2);
   }
   return (char)bVar1;
 }
@@ -705,15 +705,15 @@ char TreeFrame::OnMouseMove(float f1, float f2)
 // ---- OnRBtnDown @ 00f49fa4
 bool TreeFrame::OnRBtnDown(float f1, float f2)
 {
-  float fVar1 = f1 - (float)((int32_t)(*(uint32_t *)((char *)this + 0x2c)));
-  float fVar2 = f2 - (float)((int32_t)(*(uint32_t *)((char *)this + 0x30)));
+  float fVar1 = f1 - (float)((int32_t)(*(uint32_t *)((char *)thAt<0x2c>(this))));
+  float fVar2 = f2 - (float)((int32_t)(*(uint32_t *)((char *)thAt<0x30>(this))));
   int *piVar3 = this->GetInfoByPos(fVar1, fVar2);
 
   if (piVar3 == 0) {
     return false;
   }
   *(uint8_t *)((char *)piVar3 + 0x20) = *(uint8_t *)((char *)piVar3 + 0x20) ^ 1;
-  (*(uint8_t *)((char *)this + 0x18c)) = 0;
+  (*(uint8_t *)((char *)thAt<0x18c>(this))) = 0;
   return true;
 }
 

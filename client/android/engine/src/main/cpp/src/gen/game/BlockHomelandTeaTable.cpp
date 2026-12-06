@@ -2,6 +2,7 @@
 // class: BlockHomelandTeaTable
 #include "gen/game/BlockHomelandTeaTable.h"
 #include "gen/types.h"
+#include "gen/th_abi.h"
 #include "gen/physics/CollisionDetect.h"
 #include "gen/game/ModelBlockMaterial.h"
 
@@ -154,7 +155,7 @@ void BlockHomelandTeaTable::onNotify(World* p1, WCoord const& p2, int n3)
   pcVar3 = *(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x3c);
 LAB_00dc0140:
   iVar2 = (*pcVar3)(__b_p1);
-  if (iVar2 != (*(int32_t *)((char *)this + 0x8))) {
+  if (iVar2 != (*(int32_t *)((char *)thAt<0x8>(this)))) {
     pcVar3 = *(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x48);
     if (pcVar3 == *(ui01_Fn *)(iVar5 + iRam00dc01d8)) {
       ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x44)))(__b_p1,__b_p2,0,0,3,0);

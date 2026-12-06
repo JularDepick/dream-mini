@@ -91,18 +91,18 @@ void MechaLocoMotion::reverseMoveDir()
   uint32_t uVar2 = 0;
   uint32_t uVar3 = 0;
   uint32_t uVar4 = 0;
-  uVar3 = (*(unsigned int *)((char *)(const void *)this + 0x10c));
-  uVar2 = (*(unsigned int *)((char *)(const void *)this + 0x110));
-  uVar4 = (*(unsigned int *)((char *)(const void *)this + 0x108));
-  (*(unsigned int *)((char *)(const void *)this + 0x108)) = (*(unsigned int *)((char *)(const void *)this + 0x114));
-  (*(unsigned int *)((char *)(const void *)this + 0x10c)) = (*(unsigned int *)((char *)(const void *)this + 0x118));
-  (*(unsigned int *)((char *)(const void *)this + 0x110)) = (*(unsigned int *)((char *)(const void *)this + 0x11c));
-  (*(unsigned int *)((char *)(const void *)this + 0x114)) = uVar4;
-  (*(unsigned int *)((char *)(const void *)this + 0x118)) = uVar3;
-  (*(unsigned int *)((char *)(const void *)this + 0x11c)) = uVar2;
-  iVar1 = (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xf8))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0xfc))));
-  (*(unsigned int *)((char *)(const void *)this + 0xfc)) = iVar1;
-  (*(unsigned int *)((char *)(const void *)this + 0x100)) = iVar1;
+  uVar3 = (*(unsigned int *)((char *)thAt<0x10c>(this)));
+  uVar2 = (*(unsigned int *)((char *)thAt<0x110>(this)));
+  uVar4 = (*(unsigned int *)((char *)thAt<0x108>(this)));
+  (*(unsigned int *)((char *)thAt<0x108>(this))) = (*(unsigned int *)((char *)thAt<0x114>(this)));
+  (*(unsigned int *)((char *)thAt<0x10c>(this))) = (*(unsigned int *)((char *)thAt<0x118>(this)));
+  (*(unsigned int *)((char *)thAt<0x110>(this))) = (*(unsigned int *)((char *)thAt<0x11c>(this)));
+  (*(unsigned int *)((char *)thAt<0x114>(this))) = uVar4;
+  (*(unsigned int *)((char *)thAt<0x118>(this))) = uVar3;
+  (*(unsigned int *)((char *)thAt<0x11c>(this))) = uVar2;
+  iVar1 = (((int32_t)(*(unsigned int *)((char *)thAt<0xf8>(this)))) - ((int32_t)(*(unsigned int *)((char *)thAt<0xfc>(this)))));
+  (*(unsigned int *)((char *)thAt<0xfc>(this))) = iVar1;
+  (*(unsigned int *)((char *)thAt<0x100>(this))) = iVar1;
   return;
 }
 

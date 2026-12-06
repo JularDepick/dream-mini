@@ -2,6 +2,7 @@
 // class: BlockSimpleWindow
 #include "gen/game/BlockSimpleWindow.h"
 #include "gen/types.h"
+#include "gen/th_abi.h"
 #include "gen/game/BaseSection.h"
 #include "gen/game/SectionMesh.h"
 #include "gen/game/BlockGeomTemplate.h"
@@ -107,7 +108,7 @@ int BlockSimpleWindow::getClassName() const
 // ---- getGeomName @ 006e6fc8
 int BlockSimpleWindow::getGeomName()
 {
-  return (int)(*(uint32_t *)((*(int32_t *)((char *)this + 0xc)) + 0xb0));
+  return (int)(*(uint32_t *)((*(int32_t *)((char *)thAt<0xc>(this))) + 0xb0));
 }
 
 // ---- createBlockMesh @ 006e709c
@@ -185,7 +186,7 @@ void BlockSimpleWindow::createBlockMesh(BaseSection* p1, WCoord const& p2, Secti
   else {
     puVar1 = (uint16_t *)((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x14)))();
   }
-  iVar2 = (*(int32_t *)((char *)this + 0xa4));
+  iVar2 = (*(int32_t *)((char *)thAt<0xa4>(this)));
   uStack_4c = 0;
   uStack_4b = 0;
   uStack_4a = 0;
@@ -245,7 +246,7 @@ void BlockSimpleWindow::createBlockMesh(BaseSection* p1, WCoord const& p2, Secti
   else {
     uVar4 = 0;
   }
-  stub_stub_BlockGeomTemplate_getFaceVerts_2((*(uint32_t *)((char *)this + 0x14)), &uStack_c8, 0, 0x3f800000, 0, (*puVar1 & 0x3fff) >> 0xc, uVar4, 0, 0, 0);
+  stub_stub_BlockGeomTemplate_getFaceVerts_2((*(uint32_t *)((char *)thAt<0x14>(this))), &uStack_c8, 0, 0x3f800000, 0, (*puVar1 & 0x3fff) >> 0xc, uVar4, 0, 0, 0);
   uVar4 = p3->getSubMesh((RenderBlockMaterial*)(iVar2), (bool)(0));
   reinterpret_cast<BaseSection *>(__b_p1)->getBlockVertexLight((*(WCoord *)(uintptr_t)(__b_p2)), (float *)(uintptr_t)(&uStack_e8));
   iVar3 = *(int *)(iVar2 + 0x24);
@@ -264,9 +265,9 @@ undefined4 BlockSimpleWindow::createBlockProtoMesh(int n1)
 
   piVar1 = (int *)r53_opnew(0x14c);
   stub_stub_SectionMesh_SectionMesh((uintptr_t)piVar1,1);
-  ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)piVar1, 0) + 0x78)))(piVar1,(*(uint32_t *)((char *)this + 0xa4)),1);
-  stub_stub_BlockGeomTemplate_getFaceVerts((*(uint32_t *)((char *)this + 0x14)),0,0,0x3f800000,0,2,0,0,0,0);
-  stub_stub_BlockGeomTemplate_getFaceVerts((*(uint32_t *)((char *)this + 0x14)),0,0,0x3f800000,0,2,2,0,0,0);
+  ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)piVar1, 0) + 0x78)))(piVar1,(*(uint32_t *)((char *)thAt<0xa4>(this))),1);
+  stub_stub_BlockGeomTemplate_getFaceVerts((*(uint32_t *)((char *)thAt<0x14>(this))),0,0,0x3f800000,0,2,0,0,0,0);
+  stub_stub_BlockGeomTemplate_getFaceVerts((*(uint32_t *)((char *)thAt<0x14>(this))),0,0,0x3f800000,0,2,2,0,0,0);
   return (undefined4)(uintptr_t)piVar1;
 }
 
@@ -294,7 +295,7 @@ void BlockSimpleWindow::onNotify(World* p1, WCoord const& p2, int n3)
     iStack_34 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) + 1;
     uStack_30 = ui01_fldd((uintptr_t)__b_p2, (2) * 4);
     iVar2 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1,&uStack_38);
-    if (iVar2 != (*(uint32_t *)((char *)this + 0x8))) {
+    if (iVar2 != (*(uint32_t *)((char *)thAt<0x8>(this)))) {
       pcVar3 = *(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x48);
       if (pcVar3 == *(ui01_Fn *)(iVar4 + iRam006e74d8)) {
         ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x44)))(__b_p1,__b_p2,0,0,3,0);
@@ -317,7 +318,7 @@ void BlockSimpleWindow::onNotify(World* p1, WCoord const& p2, int n3)
         (*pcVar5)(__b_p1,__b_p2,3);
       }
       iVar4 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1,&uStack_38);
-      if (iVar4 == (*(uint32_t *)((char *)this + 0x8))) {
+      if (iVar4 == (*(uint32_t *)((char *)thAt<0x8>(this)))) {
         pcVar5 = *(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x48);
         if (pcVar5 == pcVar3) {
           ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x44)))(__b_p1,&uStack_38,0,0,3,0);
@@ -333,7 +334,7 @@ void BlockSimpleWindow::onNotify(World* p1, WCoord const& p2, int n3)
     iStack_28 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) + -1;
     uStack_24 = ui01_fldd((uintptr_t)__b_p2, (2) * 4);
     iVar2 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1,&uStack_2c);
-    if (iVar2 != (*(uint32_t *)((char *)this + 0x8))) {
+    if (iVar2 != (*(uint32_t *)((char *)thAt<0x8>(this)))) {
       pcVar3 = *(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x48);
       if (pcVar3 == *(ui01_Fn *)(iVar4 + iRam006e74d8)) {
         ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x44)))(__b_p1,__b_p2,0,0,3,0);
@@ -342,7 +343,7 @@ void BlockSimpleWindow::onNotify(World* p1, WCoord const& p2, int n3)
         (*pcVar3)(__b_p1,__b_p2,3);
       }
     }
-    if ((0 < n3) && ((*(uint32_t *)((char *)this + 0x8)) != n3)) {
+    if ((0 < n3) && ((*(uint32_t *)((char *)thAt<0x8>(this))) != n3)) {
       uStack_24 = ui01_fldd((uintptr_t)__b_p2, (2) * 4);
       uStack_2c = ui01_fldd((uintptr_t)__b_p2, 0);
       iStack_28 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) + -1;
@@ -378,7 +379,7 @@ undefined4 BlockSimpleWindow::getDrawType()
 // ---- getBaseTexName @ 006e6fd0
 void BlockSimpleWindow::getBaseTexName(char *p1, BlockDef const *p2, int &n3)
 {
-  uint32_t uVar1 = (*(uint32_t *)((char *)this + 0xc));
+  uint32_t uVar1 = (*(uint32_t *)((char *)thAt<0xc>(this)));
 
   n3 = 1;
   (void)*(uint32_t *)(uintptr_t)(uVar1 + 0xb0);

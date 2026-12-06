@@ -2,6 +2,7 @@
 // class: GameUI
 #include "gen/game/GameUI.h"
 #include "gen/types.h"
+#include "gen/th_abi.h"
 #include "gen/game/FrameManager.h"
 #include "gen/game/UICursor.h"
 #include "gen/data/XMLManager.h"
@@ -122,19 +123,19 @@ GameUI::GameUI()
   iVar3 = iRam00f1db64 + 0xf1daa4;
   (**(int **)(iVar3 + iRam00f1db68)) = (int)(uintptr_t)this;
   (*(uint32_t *)((char *)this)) = (*(uint32_t *)(iVar3 + iVar2)) + 8;
-  (*(uint32_t *)((char *)this + 0x4)) = 0;
-  (*(uint32_t *)((char *)this + 0x8)) = 0;
-  (*(uint32_t *)((char *)this + 0xc)) = 0;
-  (*(uint32_t *)((char *)this + 0x10)) = 0;
-  (*(uint32_t *)((char *)this + 0x14)) = 0;
-  (*(uint32_t *)((char *)this + 0x18)) = 0;
+  (*(uint32_t *)((char *)thAt<0x4>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x8>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0xc>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x10>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x14>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x18>(this))) = 0;
   uVar1 = (uint32_t)(uintptr_t)::operator new(sizeof(uVar1));
   (::new ((void *)(uintptr_t)uVar1) FrameManager());
   (**(uint32_t **)(iVar3 + iRam00f1db70)) = uVar1;
-  (*(uint8_t *)((char *)this + 0x20)) = 1;
+  (*(uint8_t *)((char *)thAt<0x20>(this))) = 1;
   iVar2 = (int32_t)(uintptr_t)::operator new(sizeof(iVar2));
   (::new ((void *)(uintptr_t)iVar2) XMLManager());
-  (*(uint32_t *)((char *)this + 0x1c)) = (uint32_t)iVar2;
+  (*(uint32_t *)((char *)thAt<0x1c>(this))) = (uint32_t)iVar2;
   return;
 }
 
@@ -150,7 +151,7 @@ GameUI::~GameUI()
   uint8_t auStack_24 [4];
 
   iVar2 = iRam00f1d198 + 0xf1d030;
-  iVar3 = (*(uint32_t *)((char *)this + 0x1c));
+  iVar3 = (*(uint32_t *)((char *)thAt<0x1c>(this)));
   if (iVar3 != 0) {
     (::new ((void *)(iVar3)) XMLManager());
     ::operator delete((void *)iVar3);
@@ -171,8 +172,8 @@ GameUI::~GameUI()
     *piVar4 = 0;
     ::operator delete((void *)iVar3);
   }
-  piVar4 = (int *)(*(uint32_t *)((char *)this + 0x10));
-  piVar6 = (int *)(*(uint32_t *)((char *)this + 0x14));
+  piVar4 = (int *)(*(uint32_t *)((char *)thAt<0x10>(this)));
+  piVar6 = (int *)(*(uint32_t *)((char *)thAt<0x14>(this)));
   if (piVar4 != piVar6) {
     iVar3 = *(int *)(iVar2 + iRam00f1d1b8);
     do {
@@ -194,13 +195,13 @@ GameUI::~GameUI()
       stub_stub_func_0x01871148(iVar5 + -0xc,auStack_24);
     } while (piVar6 != piVar4);
 LAB_00f1d122:
-    piVar6 = (int *)(*(uint32_t *)((char *)this + 0x10));
+    piVar6 = (int *)(*(uint32_t *)((char *)thAt<0x10>(this)));
   }
   if (piVar6 != 0) {
     ::operator delete((void *)piVar6);
   }
-  piVar4 = (int *)(*(uint32_t *)((char *)this + 0x4));
-  piVar6 = (int *)(*(uint32_t *)((char *)this + 0x8));
+  piVar4 = (int *)(*(uint32_t *)((char *)thAt<0x4>(this)));
+  piVar6 = (int *)(*(uint32_t *)((char *)thAt<0x8>(this)));
   if (piVar4 != piVar6) {
     iVar3 = *(int *)(iVar2 + iRam00f1d1b8);
     do {
@@ -215,7 +216,7 @@ LAB_00f1d122:
       piVar4 = piVar4 + 1;
     } while (piVar6 != piVar4);
 LAB_00f1d172:
-    piVar6 = (int *)(*(uint32_t *)((char *)this + 0x4));
+    piVar6 = (int *)(*(uint32_t *)((char *)thAt<0x4>(this)));
   }
   if (piVar6 != 0) {
     ::operator delete((void *)piVar6);
@@ -229,7 +230,7 @@ bool GameUI::onInputEvent(Ogre::InputEvent const& p1)
 {
   uintptr_t __b_p1 = (uintptr_t)&p1;
 
-  if ((*(int8_t *)((char *)this + 0x20)) != 0) {
+  if ((*(int8_t *)((char *)thAt<0x20>(this))) != 0) {
     return (bool)1;
   }
   return (bool)0;
@@ -247,7 +248,7 @@ int GameUI::AppendTOCFile(char const* p1)
   stub_Ogre_LogSetCurParam(iVar4, 0x1c4, 2, 0, 0);
   stub_Ogre_LogMessage(iRam00f1d44c + 0xf1d3e6, (uint32_t)(uintptr_t)p1);
   iVar1 = Ogre::Timer::getSystemTick();
-  iVar2 = reinterpret_cast<XMLManager *>((uintptr_t)(*(uint32_t *)((char *)this + 0x1c)))->LoadTOCFile(p1);
+  iVar2 = reinterpret_cast<XMLManager *>((uintptr_t)(*(uint32_t *)((char *)thAt<0x1c>(this))))->LoadTOCFile(p1);
   if (iVar2 != 0) {
     iVar3 = Ogre::Timer::getSystemTick();
     stub_Ogre_LogSetCurParam(iVar4, 0x1cc, 2);
@@ -333,7 +334,7 @@ int GameUI::LoadXMLFile(char const* p1)
     piVar2 = *(int **)(iRam00f1d540 + 0xf1d520);
     iVar1 = *piVar2;
     (*(uint32_t *)(uintptr_t)(iVar1 + 0x78)) = (*(uint32_t *)(uintptr_t)(iVar1 + 0x74));
-    iVar1 = (int)stub_XMLManager_LoadUIFromXml((*(uint32_t *)((char *)this + 0x1c)),
+    iVar1 = (int)stub_XMLManager_LoadUIFromXml((*(uint32_t *)((char *)thAt<0x1c>(this))),
         (uint32_t)(uintptr_t)p1, 0, (uint32_t)iVar1, 0);
     if (iVar1 != 0) {
       reinterpret_cast<FrameManager *>(*piVar2)->InitRootFramesReload();
@@ -353,7 +354,7 @@ int GameUI::LoadXMLString(char const* p1)
     piVar2 = *(int **)(iRam00f1d570 + 0xf1d550);
     iVar1 = *piVar2;
     (*(uint32_t *)(uintptr_t)(iVar1 + 0x78)) = (*(uint32_t *)(uintptr_t)(iVar1 + 0x74));
-    iVar1 = (int)stub_XMLManager_LoadUIFromXml((*(uint32_t *)((char *)this + 0x1c)),
+    iVar1 = (int)stub_XMLManager_LoadUIFromXml((*(uint32_t *)((char *)thAt<0x1c>(this))),
         (uint32_t)(uintptr_t)p1, 1, (uint32_t)iVar1, 0);
     if (iVar1 != 0) {
       reinterpret_cast<FrameManager *>(*piVar2)->InitRootFramesReload();
@@ -386,7 +387,7 @@ undefined4 GameUI::SaveXMLFile(char const* p1, bool b2)
     uVar1 = 0;
   }
   else {
-    uVar1 = reinterpret_cast<XMLManager *>((*(uint32_t *)((char *)this + 0x1c)))->SaveUIToXml(0, 0);
+    uVar1 = reinterpret_cast<XMLManager *>((*(uint32_t *)((char *)thAt<0x1c>(this))))->SaveUIToXml(0, 0);
   }
   return (undefined4)(uVar1);
 }
@@ -460,7 +461,7 @@ void GameUI::Tick()
 // ---- UIReceiveMessage @ 00f1d330
 void GameUI::UIReceiveMessage(bool b1)
 {
-  (*(uint32_t *)((char *)this + 0x20)) = b1;
+  (*(uint32_t *)((char *)thAt<0x20>(this))) = b1;
   return;
 }
 
@@ -490,9 +491,9 @@ undefined4 GameUI::parseSingleTOCFile(int n1)
 {
   undefined4 uVar1;
 
-  uVar1 = (undefined4)stub_XMLManager_parseSingleTOCFile((*(uint32_t *)((char *)this + 0x1c)),
-      (uint32_t)(*(int32_t *)((char *)this + 0x4) + n1 * 4));
-  if (n1 == ((*(int32_t *)((char *)this + 0x8) - *(int32_t *)((char *)this + 0x4)) >> 2) + -1) {
+  uVar1 = (undefined4)stub_XMLManager_parseSingleTOCFile((*(uint32_t *)((char *)thAt<0x1c>(this))),
+      (uint32_t)(*(int32_t *)((char *)thAt<0x4>(this)) + n1 * 4));
+  if (n1 == ((*(int32_t *)((char *)thAt<0x8>(this)) - *(int32_t *)((char *)thAt<0x4>(this))) >> 2) + -1) {
     (*(uint8_t *)(uintptr_t)(**(int **)(iRam00f1d510 + 0xf1d502) + 0xfc)) = 1;
     reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f1d510 + 0xf1d502))->InitRootFrames();
   }
@@ -511,8 +512,8 @@ undefined4 GameUI::readTOCList(char const* p1)
   int *piVar6;
   uint8_t auStack_2c [8];
 
-  piVar2 = ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x4)));
-  piVar6 = ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x8)));
+  piVar2 = ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x4>(this))));
+  piVar6 = ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x8>(this))));
   if (piVar2 != piVar6) {
     iVar5 = *(int *)(iRam00f1d4d0 + 0xf1d482);
     piVar3 = piVar2;
@@ -529,8 +530,8 @@ undefined4 GameUI::readTOCList(char const* p1)
     } while (piVar6 != piVar3);
   }
 LAB_00f1d4b2:
-  ui01_pfldw<int *>((*(uint32_t *)((char *)this + 0x8))) = piVar2;
-  reinterpret_cast<XMLManager *>((*(uint32_t *)((char *)this + 0x1c)))->getTOCList((char const *)(uintptr_t)(__b_p1), (*(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char *)(uintptr_t)(((uintptr_t)this) + 4)));
+  ui01_pfldw<int *>((*(uint32_t *)((char *)thAt<0x8>(this)))) = piVar2;
+  reinterpret_cast<XMLManager *>((*(uint32_t *)((char *)thAt<0x1c>(this))))->getTOCList((char const *)(uintptr_t)(__b_p1), (*(_cg_tmpl_std_vector_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_basic_string_char_std_char_traits_char_std_allocator_char *)(uintptr_t)(((uintptr_t)this) + 4)));
   return (undefined4)0;
 }
 

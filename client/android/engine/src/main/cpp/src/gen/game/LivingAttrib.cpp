@@ -321,7 +321,7 @@ undefined4 * LivingAttrib::getBuffInfo(int)
 // ---- getBuffNum @ 00cc130c
 int LivingAttrib::getBuffNum()
 {
-  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x70))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x6c))))) >> (int32_t)(3)) * (-(0x55555555)));
+  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)thAt<0x70>(this)))) - ((int32_t)(*(unsigned int *)((char *)thAt<0x6c>(this)))))) >> (int32_t)(3)) * (-(0x55555555)));
 }
 
 int LivingAttrib::getBuffNumById(int a1)

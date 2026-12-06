@@ -2,6 +2,7 @@
 // class: ScrollFrame
 #include "gen/game/ScrollFrame.h"
 #include "gen/types.h"
+#include "gen/th_abi.h"
 #include "gen/game/FontString.h"
 #include "gen/game/Frame.h"
 #include "gen/game/LayoutDim.h"
@@ -101,22 +102,22 @@ static int32_t iRam00f38d4c = 0;
 ScrollFrame::ScrollFrame()
 {
   ((void)0);
-  (*(uint32_t *)((char *)this + 0x168)) = 0;
-  (*(uint32_t *)((char *)this + 0x17c)) = 0;
-  (*(uint32_t *)((char *)this + 0x184)) = 0;
-  (*(uint32_t *)((char *)this + 0x188)) = 0;
-  (*(uint32_t *)((char *)this + 0x180)) = 0;
-  (*(uint32_t *)((char *)this + 0x18c)) = 0;
-  (*(uint32_t *)((char *)this + 0x190)) = 0;
-  (*(uint32_t *)((char *)this + 0x164)) = 1;
-  (*(uint32_t *)((char *)this + 0x198)) = 0;
-  (*(uint8_t *)((char *)this + 0x19c)) = 0;
-  (*(uint8_t *)((char *)this + 0x1a4)) = 0;
-  (*(uint32_t *)((char *)this + 0x16c)) = 0;
-  (*(uint32_t *)((char *)this + 0x174)) = 0;
-  (*(uint32_t *)((char *)this + 0x170)) = 0;
-  (*(uint32_t *)((char *)this + 0x178)) = 0;
-  (*(uint32_t *)((char *)this + 0x1a0)) = 0;
+  (*(uint32_t *)((char *)thAt<0x168>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x17c>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x184>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x188>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x180>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x18c>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x190>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x164>(this))) = 1;
+  (*(uint32_t *)((char *)thAt<0x198>(this))) = 0;
+  (*(uint8_t *)((char *)thAt<0x19c>(this))) = 0;
+  (*(uint8_t *)((char *)thAt<0x1a4>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x16c>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x174>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x170>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x178>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x1a0>(this))) = 0;
   reinterpret_cast<Frame *>(this)->SetClipState(0);
   return;
 }
@@ -128,27 +129,27 @@ ScrollFrame::ScrollFrame(ScrollFrame const& p1)
   int iVar1;
 
   stub_stub_Frame_Frame_2();
-  (*(uint32_t *)((char *)this + 0x164)) = *(int *)(__b_p1 + 0x164);
+  (*(uint32_t *)((char *)thAt<0x164>(this))) = *(int *)(__b_p1 + 0x164);
   if (*(int *)(__b_p1 + 0x168) != 0) {
     iVar1 = (uintptr_t)::operator new(sizeof(FontString));
     (::new ((void *)(iVar1)) FontString());
-    (*(uint32_t *)((char *)this + 0x168)) = iVar1;
+    (*(uint32_t *)((char *)thAt<0x168>(this))) = iVar1;
   }
-  (*(uint32_t *)((char *)this + 0x16c)) = *(int *)(__b_p1 + 0x16c);
-  (*(uint32_t *)((char *)this + 0x170)) = *(int *)(__b_p1 + 0x170);
-  (*(uint32_t *)((char *)this + 0x174)) = *(int *)(__b_p1 + 0x174);
-  (*(uint32_t *)((char *)this + 0x178)) = *(int *)(__b_p1 + 0x178);
-  (*(uint32_t *)((char *)this + 0x17c)) = *(int *)(__b_p1 + 0x17c);
-  (*(uint32_t *)((char *)this + 0x180)) = *(int *)(__b_p1 + 0x180);
-  (*(uint32_t *)((char *)this + 0x184)) = *(int *)(__b_p1 + 0x184);
-  (*(uint32_t *)((char *)this + 0x188)) = *(int *)(__b_p1 + 0x188);
-  (*(uint32_t *)((char *)this + 0x18c)) = *(int *)(__b_p1 + 0x18c);
-  (*(uint32_t *)((char *)this + 0x190)) = *(int *)(__b_p1 + 400);
-  (*(uint32_t *)((char *)this + 0x194)) = *(int *)(__b_p1 + 0x194);
-  (*(uint32_t *)((char *)this + 0x198)) = *(int *)(__b_p1 + 0x198);
-  (*(uint8_t *)((char *)this + 0x19c)) = *(uint8_t *)(__b_p1 + 0x19c);
-  (*(uint32_t *)((char *)this + 0x1a0)) = *(int *)(__b_p1 + 0x1a0);
-  (*(uint8_t *)((char *)this + 0x1a4)) = *(uint8_t *)(__b_p1 + 0x1a4);
+  (*(uint32_t *)((char *)thAt<0x16c>(this))) = *(int *)(__b_p1 + 0x16c);
+  (*(uint32_t *)((char *)thAt<0x170>(this))) = *(int *)(__b_p1 + 0x170);
+  (*(uint32_t *)((char *)thAt<0x174>(this))) = *(int *)(__b_p1 + 0x174);
+  (*(uint32_t *)((char *)thAt<0x178>(this))) = *(int *)(__b_p1 + 0x178);
+  (*(uint32_t *)((char *)thAt<0x17c>(this))) = *(int *)(__b_p1 + 0x17c);
+  (*(uint32_t *)((char *)thAt<0x180>(this))) = *(int *)(__b_p1 + 0x180);
+  (*(uint32_t *)((char *)thAt<0x184>(this))) = *(int *)(__b_p1 + 0x184);
+  (*(uint32_t *)((char *)thAt<0x188>(this))) = *(int *)(__b_p1 + 0x188);
+  (*(uint32_t *)((char *)thAt<0x18c>(this))) = *(int *)(__b_p1 + 0x18c);
+  (*(uint32_t *)((char *)thAt<0x190>(this))) = *(int *)(__b_p1 + 400);
+  (*(uint32_t *)((char *)thAt<0x194>(this))) = *(int *)(__b_p1 + 0x194);
+  (*(uint32_t *)((char *)thAt<0x198>(this))) = *(int *)(__b_p1 + 0x198);
+  (*(uint8_t *)((char *)thAt<0x19c>(this))) = *(uint8_t *)(__b_p1 + 0x19c);
+  (*(uint32_t *)((char *)thAt<0x1a0>(this))) = *(int *)(__b_p1 + 0x1a0);
+  (*(uint8_t *)((char *)thAt<0x1a4>(this))) = *(uint8_t *)(__b_p1 + 0x1a4);
   return;
 }
 
@@ -158,14 +159,14 @@ ScrollFrame::~ScrollFrame()
   int *piVar1;
   int iVar2;
 
-  piVar1 = (int *)(*(uint32_t *)((char *)this + 0x168));
+  piVar1 = (int *)(*(uint32_t *)((char *)thAt<0x168>(this)));
   if (piVar1 != 0) {
     iVar2 = piVar1[6];
     piVar1[6] = iVar2 + -1;
     if (iVar2 + -1 == 0) {
       ((ui01_Fn)(*(void **)(*piVar1 + 0x10)))();
     }
-    (*(uint32_t *)((char *)this + 0x168)) = 0;
+    (*(uint32_t *)((char *)thAt<0x168>(this))) = 0;
   }
   ((void)0);
   return;
@@ -192,7 +193,7 @@ int ScrollFrame::GetTypeName()
 void ScrollFrame::CalAbsRectSelf(unsigned int)
 {
   stub_stub_Frame_CalAbsRectSelf();
-  (*(uint32_t *)((char *)this + 0x1a4)) = 1;
+  (*(uint32_t *)((char *)thAt<0x1a4>(this))) = 1;
   return;
 }
 
@@ -201,43 +202,43 @@ void ScrollFrame::UpdateSelf(float f1)
 {
   int32_t iVar1;
 
-  if ((*(int8_t *)((char *)this + 0x29)) != '\0') {
+  if ((*(int8_t *)((char *)thAt<0x29>(this))) != '\0') {
     reinterpret_cast<Frame *>(this)->UpdateSelf(f1);
-    if (((*(int8_t *)((char *)this + 0x19c)) == '\0') ||
-       ((*(int32_t *)((char *)this + 0x1a0)) !=
-        (*(int32_t *)((char *)this + 0xf0) - *(int32_t *)((char *)this + 0xec)) >> 2)) {
+    if (((*(int8_t *)((char *)thAt<0x19c>(this))) == '\0') ||
+       ((*(int32_t *)((char *)thAt<0x1a0>(this))) !=
+        (*(int32_t *)((char *)thAt<0xf0>(this)) - *(int32_t *)((char *)thAt<0xec>(this))) >> 2)) {
       this->AdjustChildren();
     }
-    if ((*(int8_t *)((char *)this + 0x1a4)) != '\0') {
+    if ((*(int8_t *)((char *)thAt<0x1a4>(this))) != '\0') {
       this->reCalChildrenAbs();
     }
-    if (((*(int32_t *)((char *)this + 0x198)) != 0) &&
+    if (((*(int32_t *)((char *)thAt<0x198>(this))) != 0) &&
        (iVar1 = (int32_t)reinterpret_cast<Frame *>(this)->hasScriptsEvent(0x2f), iVar1 != 0)) {
       reinterpret_cast<Frame *>(this)->CallScript(0x2f, (char const *)(uintptr_t)(iRam00f38d54 + 0xf38d2a),
-          (*(uint32_t *)((char *)this + 0x198)));
-      (*(uint32_t *)((char *)this + 0x198)) = 0;
+          (*(uint32_t *)((char *)thAt<0x198>(this))));
+      (*(uint32_t *)((char *)thAt<0x198>(this))) = 0;
     }
-    if (((*(int32_t *)((char *)this + 0x194)) != 0) &&
+    if (((*(int32_t *)((char *)thAt<0x194>(this))) != 0) &&
        (iVar1 = (int32_t)reinterpret_cast<Frame *>(this)->hasScriptsEvent(0x12), iVar1 != 0)) {
       reinterpret_cast<Frame *>(this)->CallScript(0x12, (char const *)(uintptr_t)(iRam00f38d50 + 0xf38d0a),
-          (*(uint32_t *)((char *)this + 0x194)));
-      (*(uint32_t *)((char *)this + 0x194)) = 0;
+          (*(uint32_t *)((char *)thAt<0x194>(this))));
+      (*(uint32_t *)((char *)thAt<0x194>(this))) = 0;
     }
-    if ((*(int32_t *)((char *)this + 0x190)) != (*(int32_t *)((char *)this + 0x184))) {
+    if ((*(int32_t *)((char *)thAt<0x190>(this))) != (*(int32_t *)((char *)thAt<0x184>(this)))) {
       iVar1 = (int32_t)reinterpret_cast<Frame *>(this)->hasScriptsEvent(0x25);
       if (iVar1 != 0) {
         reinterpret_cast<Frame *>(this)->CallScript(0x25, (char const *)(uintptr_t)(iRam00f38d58 + 0xf38d46),
-            (*(uint32_t *)((char *)this + 0x184)));
+            (*(uint32_t *)((char *)thAt<0x184>(this))));
       }
-      (*(uint32_t *)((char *)this + 0x190)) = (*(uint32_t *)((char *)this + 0x184));
+      (*(uint32_t *)((char *)thAt<0x190>(this))) = (*(uint32_t *)((char *)thAt<0x184>(this)));
     }
-    if ((*(int32_t *)((char *)this + 0x18c)) != (*(int32_t *)((char *)this + 0x17c))) {
+    if ((*(int32_t *)((char *)thAt<0x18c>(this))) != (*(int32_t *)((char *)thAt<0x17c>(this)))) {
       iVar1 = (int32_t)reinterpret_cast<Frame *>(this)->hasScriptsEvent(0x25);
       if (iVar1 != 0) {
         reinterpret_cast<Frame *>(this)->CallScript(0x25, (char const *)(uintptr_t)(iRam00f38d4c + 0xf38cee),
-            (*(uint32_t *)((char *)this + 0x17c)));
+            (*(uint32_t *)((char *)thAt<0x17c>(this))));
       }
-      (*(uint32_t *)((char *)this + 0x18c)) = (*(uint32_t *)((char *)this + 0x17c));
+      (*(uint32_t *)((char *)thAt<0x18c>(this))) = (*(uint32_t *)((char *)thAt<0x17c>(this)));
     }
   }
   return;
@@ -250,15 +251,15 @@ void ScrollFrame::Draw()
   int iVar5;
   int iVar9;
 
-  if ((*(int *)((char *)this + 0xdc)) << 0x1c < 0) {
-    if ((*(int *)((char *)this + 0x168)) == 0) {
+  if ((*(int *)((char *)thAt<0xdc>(this))) << 0x1c < 0) {
+    if ((*(int *)((char *)thAt<0x168>(this))) == 0) {
       return;
     }
   }
-  iVar4 = (*(int *)((char *)this + 0xec));
-  iVar9 = ((*(int *)((char *)this + 0xf0)) - iVar4) >> 2;
+  iVar4 = (*(int *)((char *)thAt<0xec>(this)));
+  iVar9 = ((*(int *)((char *)thAt<0xf0>(this))) - iVar4) >> 2;
   for (iVar5 = 0; iVar5 < iVar9; iVar5 = iVar5 + 1) {
-    iVar4 = (*(int *)((char *)this + 0xec));
+    iVar4 = (*(int *)((char *)thAt<0xec>(this)));
   }
   return;
 }
@@ -277,22 +278,22 @@ int ScrollFrame::Save(tinyxml2::XMLElement* p1, bool b2)
   if (iVar1 == 0) {
     iVar1 = 0;
   }
-  else if ((*(int32_t *)((char *)this + 0xec)) != (*(int32_t *)((char *)this + 0xf0))) {
+  else if ((*(int32_t *)((char *)thAt<0xec>(this))) != (*(int32_t *)((char *)thAt<0xf0>(this)))) {
     uVar2 = r53xml_new_element(*(uint32_t *)(iVar1 + 4), iRam00f38b94 + 0xf38b34);
     r53xml_insert_end_child(iVar1, uVar2);
-    iVar4 = (*(int32_t *)((char *)this + 0xec));
-    if ((*(int32_t *)((char *)this + 0xf0)) - iVar4 >> 2 != 0) {
+    iVar4 = (*(int32_t *)((char *)thAt<0xec>(this)));
+    if ((*(int32_t *)((char *)thAt<0xf0>(this))) - iVar4 >> 2 != 0) {
       uVar5 = 0;
       do {
         while (piVar3 = *(int **)(uVar5 * 4 + iVar4), *(char *)((int)(uintptr_t)piVar3 + 6) != '\0') {
-          iVar4 = (*(int32_t *)((char *)this + 0xec));
+          iVar4 = (*(int32_t *)((char *)thAt<0xec>(this)));
           uVar5 = uVar5 + 1;
-          if ((uint)((*(int32_t *)((char *)this + 0xf0)) - iVar4 >> 2) <= uVar5) goto LAB_00f38b84;
+          if ((uint)((*(int32_t *)((char *)thAt<0xf0>(this))) - iVar4 >> 2) <= uVar5) goto LAB_00f38b84;
         }
         ((ui01_Fn)(*(void **)(*piVar3 + 0x30)))(piVar3,uVar2,b2);
-        iVar4 = (*(int32_t *)((char *)this + 0xec));
+        iVar4 = (*(int32_t *)((char *)thAt<0xec>(this)));
         uVar5 = uVar5 + 1;
-      } while (uVar5 < (uint)((*(int32_t *)((char *)this + 0xf0)) - iVar4 >> 2));
+      } while (uVar5 < (uint)((*(int32_t *)((char *)thAt<0xf0>(this))) - iVar4 >> 2));
     }
   }
 LAB_00f38b84:
@@ -308,8 +309,8 @@ undefined4 ScrollFrame::OnInputMessage(Ogre::InputEvent const& p1)
 
   iVar2 = ui01_fldd((uintptr_t)__b_p1, 0);
   if (iVar2 == 4) {
-    if (((*(uint32_t *)((char *)this + 0xe0)) & 2) != 0) {
-      (*(uint32_t *)((char *)this + 0xe0)) = (*(uint32_t *)((char *)this + 0xe0)) & 0xfffffffd;
+    if (((*(uint32_t *)((char *)thAt<0xe0>(this))) & 2) != 0) {
+      (*(uint32_t *)((char *)thAt<0xe0>(this))) = (*(uint32_t *)((char *)thAt<0xe0>(this))) & 0xfffffffd;
       iVar2 = reinterpret_cast<Frame *>(this)->hasScriptsEvent(4);
       if (iVar2 != 0) {
         reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(4), (char const *)(uintptr_t)(iRam00f38c34 + 0xf38c2a));
@@ -319,18 +320,18 @@ undefined4 ScrollFrame::OnInputMessage(Ogre::InputEvent const& p1)
   }
   else {
     if (iVar2 == 0xd) {
-      if (ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x50))) == 0) {
+      if (ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x50>(this)))) == 0) {
         return (undefined4)(1);
       }
-      uVar1 = ((ui01_Fn)(*(void **)(*ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x50))) + 0x5c)))();
+      uVar1 = ((ui01_Fn)(*(void **)(*ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x50>(this)))) + 0x5c)))();
       return (undefined4)(uVar1);
     }
     if (iVar2 != 3) {
       uVar1 = stub_stub_Frame_OnInputMessage();
       return (undefined4)(uVar1);
     }
-    if ((*(int8_t *)((char *)this + 0x29)) != '\0') {
-      (*(uint32_t *)((char *)this + 0xe0)) = (*(uint32_t *)((char *)this + 0xe0)) | 2;
+    if ((*(int8_t *)((char *)thAt<0x29>(this))) != '\0') {
+      (*(uint32_t *)((char *)thAt<0xe0>(this))) = (*(uint32_t *)((char *)thAt<0xe0>(this))) | 2;
     }
   }
   return 0;
@@ -372,16 +373,16 @@ void ScrollFrame::AdjustChildren()
   int iStack_30;
   int aiStack_2c [2];
 
-  iVar11 = (*(int32_t *)((char *)this + 0xec));
-  iVar6 = (*(int32_t *)((char *)this + 0xf0)) - iVar11;
+  iVar11 = (*(int32_t *)((char *)thAt<0xec>(this)));
+  iVar6 = (*(int32_t *)((char *)thAt<0xf0>(this))) - iVar11;
   if (3 < iVar6) {
     iVar15 = 0;
     puVar7 = *(uint32_t **)(iRam00f38990 + 0xf3889e);
     iVar8 = iRam00f38994 + 0xf388ae;
     while( true ) {
       iVar14 = *(int *)(iVar11 + iVar15);
-      iVar9 = (*(int32_t *)((char *)this + 0x2c));
-      iVar11 = (*(int32_t *)((char *)this + 0x30));
+      iVar9 = (*(int32_t *)((char *)thAt<0x2c>(this)));
+      iVar11 = (*(int32_t *)((char *)thAt<0x30>(this)));
       iVar12 = *(int *)(iVar14 + 0x2c);
       iVar10 = *(int *)(iVar14 + 0x30);
       iStack_30 = iVar14;
@@ -392,32 +393,32 @@ void ScrollFrame::AdjustChildren()
       uVar4 = ui01_fb((float)(int32_t)ui01_w32(iVar10 - iVar11));
       uVar2 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(uVar4) / ui01_asf(uVar2)));
       reinterpret_cast<LayoutFrame *>(iVar14)->SetPoint((*(FRAMEPOINT_T *)(uintptr_t)(iVar8)), (char const *)(uintptr_t)(uVar1), (*(FRAMEPOINT_T *)(uintptr_t)(iVar8)), uVar3, uVar2);
-      piVar5 = (int *)stub_stub_func_0x00f38720((*(uint32_t *)((char *)this + 0x94)),
-                                      (*(uint32_t *)((char *)this + 0x98)),&iStack_30,0);
-      piVar13 = ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x98)));
+      piVar5 = (int *)stub_stub_func_0x00f38720((*(uint32_t *)((char *)thAt<0x94>(this))),
+                                      (*(uint32_t *)((char *)thAt<0x98>(this))),&iStack_30,0);
+      piVar13 = ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x98>(this))));
       if (piVar13 == piVar5) {
         aiStack_2c[0] = iStack_30;
-        if (piVar13 == ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x9c)))) {
+        if (piVar13 == ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x9c>(this))))) {
           stub_stub_func_0x00f387cc(((uintptr_t)this) + 0x94,aiStack_2c);
         }
         else {
           iVar11 = 0;
           if (piVar13 != 0) {
             *piVar13 = iStack_30;
-            iVar11 = (*(int32_t *)((char *)this + 0x98));
+            iVar11 = (*(int32_t *)((char *)thAt<0x98>(this)));
           }
-          (*(int32_t *)((char *)this + 0x98)) = iVar11 + 4;
+          (*(int32_t *)((char *)thAt<0x98>(this))) = iVar11 + 4;
         }
       }
       if (iVar15 + 4 == iVar6) break;
       iVar15 = iVar15 + 4;
-      iVar11 = (*(int32_t *)((char *)this + 0xec));
+      iVar11 = (*(int32_t *)((char *)thAt<0xec>(this)));
     }
   }
   this->CalVerticalScrollRange();
   this->CalHorizonalScrollRange();
-  (*(uint32_t *)((char *)this + 0x19c)) = 1;
-  (*(int32_t *)((char *)this + 0x1a0)) = (*(int32_t *)((char *)this + 0xf0)) - (*(int32_t *)((char *)this + 0xec)) >> 2;
+  (*(uint32_t *)((char *)thAt<0x19c>(this))) = 1;
+  (*(int32_t *)((char *)thAt<0x1a0>(this))) = (*(int32_t *)((char *)thAt<0xf0>(this))) - (*(int32_t *)((char *)thAt<0xec>(this))) >> 2;
   return;
 }
 
@@ -434,8 +435,8 @@ void ScrollFrame::CalHorizonalScrollRange()
   uint32_t uVar8;
   uint32_t uStack_2c;
 
-  iVar3 = (*(int32_t *)((char *)this + 0xec));
-  iVar6 = (*(int32_t *)((char *)this + 0xf0)) - iVar3;
+  iVar3 = (*(int32_t *)((char *)thAt<0xec>(this)));
+  iVar6 = (*(int32_t *)((char *)thAt<0xf0>(this))) - iVar3;
   uVar4 = 0;
   if (3 < iVar6) {
     uVar8 = 0;
@@ -462,7 +463,7 @@ void ScrollFrame::CalHorizonalScrollRange()
       }
       if (uVar4 + 4 == iVar6) break;
       uVar4 = uVar4 + 4;
-      iVar3 = (*(int32_t *)((char *)this + 0xec));
+      iVar3 = (*(int32_t *)((char *)thAt<0xec>(this)));
     }
     uVar4 = ui01_fb(ui01_asf(uVar8) - ui01_asf(uStack_2c));
     uVar4 = uVar4 & 0x7fffffff;
@@ -471,7 +472,7 @@ void ScrollFrame::CalHorizonalScrollRange()
   uVar8 = ui01_fb(ui01_asf(uVar4) - ui01_asf(uVar8));
   iVar3 = (ui01_asf(uVar8) < ui01_asf(0));
   if (iVar3 == 0) {
-    iVar6 = (*(int32_t *)((char *)this + 0x164));
+    iVar6 = (*(int32_t *)((char *)thAt<0x164>(this)));
     uVar1 = ui01_fb((float)(int32_t)ui01_w32(iVar6));
     ui01_fb(ui01_asf(uVar8) / ui01_asf(uVar1));
     r53_ceilf();
@@ -482,8 +483,8 @@ void ScrollFrame::CalHorizonalScrollRange()
     iVar6 = 0;
     iVar3 = 0;
   }
-  (*(int32_t *)((char *)this + 0x184)) = iVar3;
-  (*(int32_t *)((char *)this + 0x174)) = iVar6;
+  (*(int32_t *)((char *)thAt<0x184>(this))) = iVar3;
+  (*(int32_t *)((char *)thAt<0x174>(this))) = iVar6;
   return;
 }
 
@@ -500,8 +501,8 @@ void ScrollFrame::CalVerticalScrollRange()
   uint32_t uVar8;
   uint32_t uStack_2c;
 
-  iVar3 = (*(int32_t *)((char *)this + 0xec));
-  iVar6 = (*(int32_t *)((char *)this + 0xf0)) - iVar3;
+  iVar3 = (*(int32_t *)((char *)thAt<0xec>(this)));
+  iVar6 = (*(int32_t *)((char *)thAt<0xf0>(this))) - iVar3;
   uVar4 = 0;
   if (3 < iVar6) {
     uVar8 = 0;
@@ -528,7 +529,7 @@ void ScrollFrame::CalVerticalScrollRange()
       }
       if (uVar4 + 4 == iVar6) break;
       uVar4 = uVar4 + 4;
-      iVar3 = (*(int32_t *)((char *)this + 0xec));
+      iVar3 = (*(int32_t *)((char *)thAt<0xec>(this)));
     }
     uVar4 = ui01_fb(ui01_asf(uVar8) - ui01_asf(uStack_2c));
     uVar4 = uVar4 & 0x7fffffff;
@@ -537,7 +538,7 @@ void ScrollFrame::CalVerticalScrollRange()
   uVar8 = ui01_fb(ui01_asf(uVar4) - ui01_asf(uVar8));
   iVar3 = (ui01_asf(uVar8) < ui01_asf(0));
   if (iVar3 == 0) {
-    iVar6 = (*(int32_t *)((char *)this + 0x164));
+    iVar6 = (*(int32_t *)((char *)thAt<0x164>(this)));
     uVar1 = ui01_fb((float)(int32_t)ui01_w32(iVar6));
     ui01_fb(ui01_asf(uVar8) / ui01_asf(uVar1));
     r53_ceilf();
@@ -548,8 +549,8 @@ void ScrollFrame::CalVerticalScrollRange()
     iVar6 = 0;
     iVar3 = 0;
   }
-  (*(int32_t *)((char *)this + 0x17c)) = iVar3;
-  (*(int32_t *)((char *)this + 0x16c)) = iVar6;
+  (*(int32_t *)((char *)thAt<0x17c>(this))) = iVar3;
+  (*(int32_t *)((char *)thAt<0x16c>(this))) = iVar6;
   return;
 }
 
@@ -593,20 +594,20 @@ void ScrollFrame::ClampHorizonalScroll(float f1)
 
   iVar3 = ui01_aeabi_f2iz(ui01_fb((float)(int32_t)ui01_w32(__v_f1 & 0x7fffffff)));
   iVar3 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(__v_f1) * (ui01_asf((uint32_t)iVar3) / ui01_asf(__v_f1 & 0x7fffffff))));
-  iVar5 = (*(int32_t *)((char *)this + 0x164));
-  iVar6 = (*(int32_t *)((char *)this + 0x178));
+  iVar5 = (*(int32_t *)((char *)thAt<0x164>(this)));
+  iVar6 = (*(int32_t *)((char *)thAt<0x178>(this)));
   iVar4 = iVar5 * iVar3 + iVar6;
-  if ((*(int32_t *)((char *)this + 0x174)) < iVar4) {
-    iVar3 = ui01_idiv((*(int32_t *)((char *)this + 0x174)) - iVar6, iVar5);
+  if ((*(int32_t *)((char *)thAt<0x174>(this))) < iVar4) {
+    iVar3 = ui01_idiv((*(int32_t *)((char *)thAt<0x174>(this))) - iVar6, iVar5);
     iVar4 = iVar6 + iVar5 * iVar3;
   }
   if (iVar4 < 0) {
     iVar3 = ui01_idiv(-iVar6, iVar5);
     iVar4 = iVar6 + iVar5 * iVar3;
   }
-  (*(int32_t *)((char *)this + 0x194)) = iVar3;
-  (*(int32_t *)((char *)this + 0x178)) = iVar4;
-  (*(int32_t *)((char *)this + 0x188)) = iVar3 + (*(int32_t *)((char *)this + 0x188));
+  (*(int32_t *)((char *)thAt<0x194>(this))) = iVar3;
+  (*(int32_t *)((char *)thAt<0x178>(this))) = iVar4;
+  (*(int32_t *)((char *)thAt<0x188>(this))) = iVar3 + (*(int32_t *)((char *)thAt<0x188>(this)));
   return;
 }
 
@@ -621,20 +622,20 @@ void ScrollFrame::ClampVerticalScroll(float f1)
 
   iVar3 = ui01_aeabi_f2iz(ui01_fb((float)(int32_t)ui01_w32(__v_f1 & 0x7fffffff)));
   iVar3 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(__v_f1) * (ui01_asf((uint32_t)iVar3) / ui01_asf(__v_f1 & 0x7fffffff))));
-  iVar5 = (*(int32_t *)((char *)this + 0x164));
-  iVar6 = (*(int32_t *)((char *)this + 0x170));
+  iVar5 = (*(int32_t *)((char *)thAt<0x164>(this)));
+  iVar6 = (*(int32_t *)((char *)thAt<0x170>(this)));
   iVar4 = iVar5 * iVar3 + iVar6;
-  if ((*(int32_t *)((char *)this + 0x16c)) < iVar4) {
-    iVar3 = ui01_idiv((*(int32_t *)((char *)this + 0x16c)) - iVar6, iVar5);
+  if ((*(int32_t *)((char *)thAt<0x16c>(this))) < iVar4) {
+    iVar3 = ui01_idiv((*(int32_t *)((char *)thAt<0x16c>(this))) - iVar6, iVar5);
     iVar4 = iVar6 + iVar5 * iVar3;
   }
   if (iVar4 < 0) {
     iVar3 = ui01_idiv(-iVar6, iVar5);
     iVar4 = iVar6 + iVar5 * iVar3;
   }
-  (*(int32_t *)((char *)this + 0x198)) = iVar3;
-  (*(int32_t *)((char *)this + 0x170)) = iVar4;
-  (*(int32_t *)((char *)this + 0x180)) = iVar3 + (*(int32_t *)((char *)this + 0x180));
+  (*(int32_t *)((char *)thAt<0x198>(this))) = iVar3;
+  (*(int32_t *)((char *)thAt<0x170>(this))) = iVar4;
+  (*(int32_t *)((char *)thAt<0x180>(this))) = iVar3 + (*(int32_t *)((char *)thAt<0x180>(this)));
   return;
 }
 
@@ -651,31 +652,31 @@ void ScrollFrame::CopyMembers(ScrollFrame* p1)
 // ---- GetHorizonalOffset @ 00f384c4
 undefined4 ScrollFrame::GetHorizonalOffset()
 {
-  return (undefined4)((*(uint32_t *)((char *)this + 0x188)));
+  return (undefined4)((*(uint32_t *)((char *)thAt<0x188>(this))));
 }
 
 // ---- GetHorizonalScrollRange @ 00f384d4
 undefined4 ScrollFrame::GetHorizonalScrollRange()
 {
-  return (undefined4)((*(uint32_t *)((char *)this + 0x174)));
+  return (undefined4)((*(uint32_t *)((char *)thAt<0x174>(this))));
 }
 
 // ---- GetValueStep @ 00f384a4
 undefined4 ScrollFrame::GetValueStep()
 {
-  return (undefined4)((*(uint32_t *)((char *)this + 0x164)));
+  return (undefined4)((*(uint32_t *)((char *)thAt<0x164>(this))));
 }
 
 // ---- GetVerticalOffset @ 00f384ac
 undefined4 ScrollFrame::GetVerticalOffset()
 {
-  return (undefined4)((*(uint32_t *)((char *)this + 0x180)));
+  return (undefined4)((*(uint32_t *)((char *)thAt<0x180>(this))));
 }
 
 // ---- GetVerticalScrollRange @ 00f384bc
 undefined4 ScrollFrame::GetVerticalScrollRange()
 {
-  return (undefined4)((*(uint32_t *)((char *)this + 0x17c)));
+  return (undefined4)((*(uint32_t *)((char *)thAt<0x17c>(this))));
 }
 
 // ---- IncreaseHorizonalScroll @ 00f38714 ----
@@ -695,16 +696,16 @@ void ScrollFrame::IncreaseScrollChildRect(float f1, float f2)
   float uVar3;
   float uVar4;
 
-  iVar7 = (*(int *)((char *)this + 0xec));
+  iVar7 = (*(int *)((char *)thAt<0xec>(this)));
   iVar9 = 0;
-  iVar6 = ((*(int *)((char *)this + 0xf0)) - iVar7) >> 2;
+  iVar6 = ((*(int *)((char *)thAt<0xf0>(this))) - iVar7) >> 2;
   while (iVar6 != 0) {
-    uVar3 = (float)(-(*(int *)((char *)this + 0x194)) * (*(int *)((char *)this + 0x164)));
-    uVar4 = (float)(-(*(int *)((char *)this + 0x198)) * (*(int *)((char *)this + 0x164)));
+    uVar3 = (float)(-(*(int *)((char *)thAt<0x194>(this))) * (*(int *)((char *)thAt<0x164>(this))));
+    uVar4 = (float)(-(*(int *)((char *)thAt<0x198>(this))) * (*(int *)((char *)thAt<0x164>(this))));
     if (iVar9 == iVar6) {
       break;
     }
-    iVar7 = (*(int *)((char *)this + 0xec));
+    iVar7 = (*(int *)((char *)thAt<0xec>(this)));
     iVar9 = iVar9 + 1;
   }
   return;
@@ -729,15 +730,15 @@ void ScrollFrame::SetHorizonalScroll(float arg1)
 // ---- SetHorizonalScrollRange @ 00f384cc
 void ScrollFrame::SetHorizonalScrollRange(int n1)
 {
-  (*(uint32_t *)((char *)this + 0x174)) = n1;
+  (*(uint32_t *)((char *)thAt<0x174>(this))) = n1;
   return;
 }
 
 // ---- SetScrollChildRect @ 00f386b4
 void ScrollFrame::SetScrollChildRect(float f1, float f2)
 {
-  float fVar1 = f1 - (float)((int32_t)(*(uint32_t *)((char *)this + 0x188)));
-  float fVar2 = f2 - (float)((int32_t)(*(uint32_t *)((char *)this + 0x180)));
+  float fVar1 = f1 - (float)((int32_t)(*(uint32_t *)((char *)thAt<0x188>(this))));
+  float fVar2 = f2 - (float)((int32_t)(*(uint32_t *)((char *)thAt<0x180>(this))));
 
   this->IncreaseScrollChildRect(fVar1, fVar2);
   return;
@@ -746,7 +747,7 @@ void ScrollFrame::SetScrollChildRect(float f1, float f2)
 // ---- SetValueStep @ 00f3849c
 void ScrollFrame::SetValueStep(int n1)
 {
-  (*(uint32_t *)((char *)this + 0x164)) = n1;
+  (*(uint32_t *)((char *)thAt<0x164>(this))) = n1;
   return;
 }
 
@@ -761,7 +762,7 @@ void ScrollFrame::SetVerticalScroll(float arg1)
 // ---- SetVerticalScrollRange @ 00f384b4
 void ScrollFrame::SetVerticalScrollRange(int n1)
 {
-  (*(uint32_t *)((char *)this + 0x17c)) = n1;
+  (*(uint32_t *)((char *)thAt<0x17c>(this))) = n1;
   return;
 }
 
@@ -776,36 +777,36 @@ void ScrollFrame::reCalChildrenAbs()
   uint32_t uStack_28;
   uint32_t uStack_24;
 
-  iVar2 = (*(int32_t *)((char *)this + 0xec));
-  iVar5 = (*(int32_t *)((char *)this + 0xf0)) - iVar2;
+  iVar2 = (*(int32_t *)((char *)thAt<0xec>(this)));
+  iVar5 = (*(int32_t *)((char *)thAt<0xf0>(this))) - iVar2;
   if (3 < iVar5) {
     iVar4 = 0;
     while( true ) {
       uStack_28 = *(uint32_t *)(iVar2 + iVar4);
       puVar1 = (uint32_t *)
-               stub_stub_func_0x00f38720((*(uint32_t *)((char *)this + 0x94)),(*(uint32_t *)((char *)this + 0x98)),
+               stub_stub_func_0x00f38720((*(uint32_t *)((char *)thAt<0x94>(this))),(*(uint32_t *)((char *)thAt<0x98>(this))),
                                &uStack_28,0);
-      puVar3 = ui01_ptr<uint32_t *>((*(uint32_t *)((char *)this + 0x98)));
+      puVar3 = ui01_ptr<uint32_t *>((*(uint32_t *)((char *)thAt<0x98>(this))));
       if (puVar3 == puVar1) {
         uStack_24 = uStack_28;
-        if (puVar3 == ui01_ptr<uint32_t *>((*(uint32_t *)((char *)this + 0x9c)))) {
+        if (puVar3 == ui01_ptr<uint32_t *>((*(uint32_t *)((char *)thAt<0x9c>(this))))) {
           stub_stub_func_0x00f387cc(((uintptr_t)this) + 0x94,&uStack_24);
         }
         else {
           iVar2 = 0;
           if (puVar3 != 0) {
             *puVar3 = uStack_28;
-            iVar2 = (*(int32_t *)((char *)this + 0x98));
+            iVar2 = (*(int32_t *)((char *)thAt<0x98>(this)));
           }
-          (*(int32_t *)((char *)this + 0x98)) = iVar2 + 4;
+          (*(int32_t *)((char *)thAt<0x98>(this))) = iVar2 + 4;
         }
       }
       if (iVar4 + 4 == iVar5) break;
       iVar4 = iVar4 + 4;
-      iVar2 = (*(int32_t *)((char *)this + 0xec));
+      iVar2 = (*(int32_t *)((char *)thAt<0xec>(this)));
     }
   }
-  (*(uint32_t *)((char *)this + 0x1a4)) = 0;
+  (*(uint32_t *)((char *)thAt<0x1a4>(this))) = 0;
   return;
 }
 

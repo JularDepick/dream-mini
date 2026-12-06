@@ -2,6 +2,9 @@
 // class: SectionMergeObject
 #include "gen/game/SectionMergeObject.h"
 #include "gen/render/Ogre_RuntimeClass.h"
+#include "gen/fs/MemStat.h"
+#include "gen/render/Ogre_IndexData.h"
+#include "gen/render/Ogre_VertexData.h"
 
 SectionMergeObject::SectionMergeObject()
 {
@@ -23,8 +26,34 @@ void SectionMergeObject::render(Ogre::SceneRenderer*, Ogre::ShaderEnvData const&
 {
 }
 
-void SectionMergeObject::getMemStat(MemStat&)
+// ---- getMemStat @ 00de81ac ----
+void SectionMergeObject::getMemStat(MemStat& stat)
 {
+  /* 0x120/0x124 是同一 32 位指针槽区间的起止; 元素 12 字节, +0x4 为 VertexData, +0x8 为 IndexData.
+   * 反汇编 de81f6..de81fc 的元素定位是 (index * 3) << 2, 即步长 0xc 由实例算术判定, 非按类型猜测. */
+  stat.begin();
+  stat.addSize(0x150);
+  for (uint32_t i = 0;; ++i) {
+    /* 区间起止与元素个数每轮从 0x120/0x124 重取 (原库 de8222..de8244 的循环尾). */
+    uintptr_t const base = static_cast<uintptr_t>(f0120_u32);
+    int32_t const dwords = static_cast<int32_t>((static_cast<uintptr_t>(f0124_u32) - base) >> 2);
+    uint32_t const count = static_cast<uint32_t>(dwords) * 0xAAAAAAABu;
+    if (count <= i) {
+      break;
+    }
+    uintptr_t const elem = base + static_cast<uintptr_t>(i) * 0xc;
+    Ogre::VertexData* const vd =
+        reinterpret_cast<Ogre::VertexData*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(elem + 4)));
+    if (vd != 0) {
+      stat.addSize(static_cast<unsigned int>(vd->getMemSize()));
+    }
+    Ogre::IndexData* const id =
+        reinterpret_cast<Ogre::IndexData*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(elem + 8)));
+    if (id != 0) {
+      stat.addSize(static_cast<unsigned int>(id->getMemSize()));
+    }
+  }
+  stat.end();
 }
 
 void SectionMergeObject::visitSceneRenderer(Ogre::SceneRenderer*)

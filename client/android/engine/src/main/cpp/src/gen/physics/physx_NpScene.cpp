@@ -8,6 +8,7 @@
 #include "gen/physics/physx_Scb_Body.h"
 #include "gen/physics/physx_NpShapeManager.h"
 #include "gen/physics/physx_NpArticulationLink.h"
+#include "gen/physics/physx_PxBounds3.h"
 
 physx::NpScene::NpScene(physx::PxSceneDesc const&)
 {
@@ -387,7 +388,7 @@ void physx::NpScene::setGravity(physx::PxVec3 const&)
 }
 
 // ---- vt[61] ----
-void physx::NpScene::getGravity() const
+physx::PxVec3 physx::NpScene::getGravity() const
 {
 
 }
@@ -407,7 +408,7 @@ void physx::NpScene::setBounceThresholdVelocity(float threshold)
 }
 
 // ---- vt[63] ----
-void physx::NpScene::getBounceThresholdVelocity() const
+float physx::NpScene::getBounceThresholdVelocity() const
 {
 
 }
@@ -419,13 +420,13 @@ void physx::NpScene::setCCDMaxPasses(unsigned int)
 }
 
 // ---- vt[65] ----
-void physx::NpScene::getCCDMaxPasses() const
+unsigned int physx::NpScene::getCCDMaxPasses() const
 {
 
 }
 
 // ---- vt[66] ----
-void physx::NpScene::getFrictionOffsetThreshold() const
+float physx::NpScene::getFrictionOffsetThreshold() const
 {
 
 }
@@ -438,7 +439,7 @@ void physx::NpScene::setFrictionType(physx::PxFrictionType::Enum frictionType)
 }
 
 // ---- vt[68] ----
-void physx::NpScene::getFrictionType() const
+physx::PxFrictionType::Enum physx::NpScene::getFrictionType() const
 {
 
 }
@@ -462,7 +463,7 @@ void physx::NpScene::setVisualizationCullingBox(physx::PxBounds3 const&)
 }
 
 // ---- vt[72] ----
-void physx::NpScene::getVisualizationCullingBox() const
+physx::PxBounds3 physx::NpScene::getVisualizationCullingBox() const
 {
 
 }
@@ -480,13 +481,13 @@ void physx::NpScene::getSimulationStatistics(physx::PxSimulationStatistics&) con
 }
 
 // ---- vt[75] ----
-void physx::NpScene::getStaticStructure() const
+physx::PxPruningStructure* physx::NpScene::getStaticStructure() const
 {
 
 }
 
 // ---- vt[76] ----
-void physx::NpScene::getDynamicStructure() const
+physx::PxPruningStructure* physx::NpScene::getDynamicStructure() const
 {
 
 }

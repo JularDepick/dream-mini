@@ -2,6 +2,7 @@
 // class: BlockSimpleTable
 #include "gen/game/BlockSimpleTable.h"
 #include "gen/types.h"
+#include "gen/th_abi.h"
 #include "gen/physics/CollisionDetect.h"
 #include "gen/game/ModelBlockMaterial.h"
 #include <cstring>
@@ -91,7 +92,7 @@ int BlockSimpleTable::getClassName() const
 // ---- getGeomName @ 006e4d00
 int BlockSimpleTable::getGeomName()
 {
-  return (int)(*(uint32_t *)((*(int32_t *)((char *)this + 0xc)) + 0xb4));
+  return (int)(*(uint32_t *)((*(int32_t *)((char *)thAt<0xc>(this))) + 0xb4));
 }
 
 // ---- createBlockProtoMesh @ 006e4d90
@@ -101,8 +102,8 @@ undefined4 BlockSimpleTable::createBlockProtoMesh(int n1)
 
   piVar1 = (int *)r53_opnew(0x14c);
   stub_stub_SectionMesh_SectionMesh((uintptr_t)piVar1,1);
-  ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)piVar1, 0) + 0x78)))(piVar1,(*(uint32_t *)((char *)this + 0xa4)),1);
-  stub_stub_BlockGeomTemplate_getFaceVerts((*(uint32_t *)((char *)this + 0x14)),0,3,1);
+  ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)piVar1, 0) + 0x78)))(piVar1,(*(uint32_t *)((char *)thAt<0xa4>(this))),1);
+  stub_stub_BlockGeomTemplate_getFaceVerts((*(uint32_t *)((char *)thAt<0x14>(this))),0,3,1);
   return (undefined4)(uintptr_t)piVar1;
 }
 
@@ -167,11 +168,11 @@ int BlockSimpleTable::getBlockGeomID(int*, int*, BaseSection*, WCoord const&)
 {
   int iVar7;
 
-  iVar7 = (*(int *)((char *)this + 0x8)) + iRam006e4710;
+  iVar7 = (*(int *)((char *)thAt<0x8>(this))) + iRam006e4710;
   if (iVar7 == 0) {
     return 1;
   }
-  if ((*(int *)((char *)this + 0x8)) + iRam006e4714 == 0) {
+  if ((*(int *)((char *)thAt<0x8>(this))) + iRam006e4714 == 0) {
     return 1;
   }
   return 1;
@@ -184,7 +185,7 @@ void BlockSimpleTable::changeModel(World* p1, _cg_tmpl_std_vector_WCoord_std_all
   int iVar7;
 
   iVar7 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1);
-  if (iVar7 == (*(int *)((char *)this + 0x8))) {
+  if (iVar7 == (*(int *)((char *)thAt<0x8>(this)))) {
     return;
   }
   return;
@@ -273,7 +274,7 @@ void BlockSimpleTable::rebuildTableBlocks(World* p1, WCoord const& p2, bool v3)
   int iVar1;
 
   iVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1,__b_p2);
-  if (iVar1 == (*(int *)((char *)this + 0x8))) {
+  if (iVar1 == (*(int *)((char *)thAt<0x8>(this)))) {
     return;
   }
   return;

@@ -2,6 +2,7 @@
 // class: BlockButton
 #include "gen/game/BlockButton.h"
 #include "gen/types.h"
+#include "gen/th_abi.h"
 #include "gen/game/ActorVehicleAssemble.h"
 #include "gen/game/BaseSection.h"
 #include "gen/game/SectionMesh.h"
@@ -106,9 +107,9 @@ static inline intptr_t stub_stub_ModelBlockMaterial_init(...) { return 0; }
 BlockButton::BlockButton()
 {
   ((void)0);
-  (*(uint8_t *)((char *)this + 0xa8)) = 0;
-  (*(uint32_t *)((char *)this + 0xac)) = 0;
-  (*(uint32_t *)((char *)this + 0xb0)) = 0;
+  (*(uint8_t *)((char *)thAt<0xa8>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0xac>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0xb0>(this))) = 0;
   return;
 }
 
@@ -118,14 +119,14 @@ BlockButton::~BlockButton()
   int *piVar1;
   int iVar2;
 
-  piVar1 = (int *)(*(uint32_t *)((char *)this + 0xac));
+  piVar1 = (int *)(*(uint32_t *)((char *)thAt<0xac>(this)));
   if (piVar1 != 0) {
     iVar2 = piVar1[1];
     piVar1[1] = iVar2 + -1;
     if (iVar2 + -1 == 0) {
       ((ui01_Fn)(*(void **)(*piVar1 + 4)))();
     }
-    (*(uint32_t *)((char *)this + 0xac)) = 0;
+    (*(uint32_t *)((char *)thAt<0xac>(this))) = 0;
   }
   ((void)0);
   return;
@@ -140,10 +141,10 @@ void BlockButton::init(int n1)
 
   stub_stub_ModelBlockMaterial_init();
   iVar1 = iRam00d99a4c;
-  (*(int8_t *)((char *)this + 0xa8)) = '\x01' - (n1 + iRam00d99a48 == 0);
-  r53_sprintf(auStack_110,iVar1 + 0xd99a1e,*(uint32_t *)((*(int32_t *)((char *)this + 0xc)) + 0xb0));
-  uVar2 = reinterpret_cast<BlockMaterialMgr *>(**(uint32_t **)(iRam00d99a50 + 0xd99a2a))->createRenderMaterial((char const *)(uintptr_t)(auStack_110), (GameMod *)(uintptr_t)(*(uint32_t *)((*(int32_t *)((char *)this + 0xc)) + 0x1c4)), 1, (*(BlockDrawType *)(void *)ui01_zero), 0, 0);
-  (*(uint32_t *)((char *)this + 0xac)) = uVar2;
+  (*(int8_t *)((char *)thAt<0xa8>(this))) = '\x01' - (n1 + iRam00d99a48 == 0);
+  r53_sprintf(auStack_110,iVar1 + 0xd99a1e,*(uint32_t *)((*(int32_t *)((char *)thAt<0xc>(this))) + 0xb0));
+  uVar2 = reinterpret_cast<BlockMaterialMgr *>(**(uint32_t **)(iRam00d99a50 + 0xd99a2a))->createRenderMaterial((char const *)(uintptr_t)(auStack_110), (GameMod *)(uintptr_t)(*(uint32_t *)((*(int32_t *)((char *)thAt<0xc>(this))) + 0x1c4)), 1, (*(BlockDrawType *)(void *)ui01_zero), 0, 0);
+  (*(uint32_t *)((char *)thAt<0xac>(this))) = uVar2;
   return;
 }
 
@@ -236,10 +237,10 @@ void BlockButton::createBlockMesh(BaseSection* p1, WCoord const& p2, SectionMesh
   puVar1 = (uint16_t *)((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x14)))(__b_p1,ui01_fldd((uintptr_t)__b_p2, 0),ui01_fldd((uintptr_t)__b_p2, (1) * 4),ui01_fldd((uintptr_t)__b_p2, (2) * 4));
   uVar5 = (int)(uint)*puVar1 >> 0xc;
   if ((uVar5 & 8) == 0) {
-    iVar3 = (*(int32_t *)((char *)this + 0xa4));
+    iVar3 = (*(int32_t *)((char *)thAt<0xa4>(this)));
   }
   else {
-    iVar3 = (*(int32_t *)((char *)this + 0xac));
+    iVar3 = (*(int32_t *)((char *)thAt<0xac>(this)));
   }
   uVar2 = p3->getSubMesh((RenderBlockMaterial*)(iVar3), (bool)(0));
   uStack_4c = 0;
@@ -287,7 +288,7 @@ void BlockButton::createBlockMesh(BaseSection* p1, WCoord const& p2, SectionMesh
   uStack_5c = 0;
   uStack_48 = 0;
   uStack_c8 = 0;
-  stub_stub_BlockGeomTemplate_getFaceVerts_2((*(uint32_t *)((char *)this + 0x14)), &uStack_c8, uVar5 >> 2 & 1, 0x3f800000, 0, uVar5 & 3, 0, 0, 0, 0);
+  stub_stub_BlockGeomTemplate_getFaceVerts_2((*(uint32_t *)((char *)thAt<0x14>(this))), &uStack_c8, uVar5 >> 2 & 1, 0x3f800000, 0, uVar5 & 3, 0, 0, 0, 0);
   iVar4 = *(int *)(iVar3 + 0x24);
   if (iVar4 == 0) {
     reinterpret_cast<RenderBlockMaterial *>(iVar3)->gainResource(2);
@@ -324,7 +325,7 @@ void BlockButton::blockTick(World* p1, WCoord const& p2)
     }
   }
   else {
-    if ((char)(*(uint32_t *)((char *)this + 0xa8)) == '\0') {
+    if ((char)(*(uint32_t *)((char *)thAt<0xa8>(this))) == '\0') {
       ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x50)))(__b_p1,__b_p2,uVar1 & 0xfffffffb,3);
       this->onChangeState((World *)(uintptr_t)(__b_p1), (*(WCoord *)(uintptr_t)(__b_p2)), uVar1 & 3);
       uVar2 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x20)))(__b_p1);
@@ -343,10 +344,10 @@ void BlockButton::blockTick(World* p1, WCoord const& p2)
     if ((int)(uVar1 << 0x1c) < 0) {
       piVar3 = (int *)((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x1c)))(__b_p1);
       pcVar5 = *(ui01_Fn *)(*piVar3 + 0xc);
-      iVar4 = (*(uint32_t *)((char *)this + 0x8));
+      iVar4 = (*(uint32_t *)((char *)thAt<0x8>(this)));
       if (*(ui01_Fn *)((*(uint32_t *)((char *)this + 0x0)) + 0x8c) == *(ui01_Fn *)(iRam00d999f0 + 0xd99996)) {
         uVar2 = 0x1e;
-        if ((char)(*(uint32_t *)((char *)this + 0xa8)) == '\0') {
+        if ((char)(*(uint32_t *)((char *)thAt<0xa8>(this))) == '\0') {
           uVar2 = 0x14;
         }
       }
@@ -365,7 +366,7 @@ undefined4 BlockButton::getTickInterval()
   uint32_t uVar1;
 
   uVar1 = 0x1e;
-  if ((*(int8_t *)((char *)this + 0xa8)) == '\0') {
+  if ((*(int8_t *)((char *)thAt<0xa8>(this))) == '\0') {
     uVar1 = 0x14;
   }
   return (undefined4)(uVar1);
@@ -465,11 +466,11 @@ undefined4 BlockButton::onActorCollidedWithBlock(World* p1, WCoord const& p2, Cl
   uintptr_t __b_p3 = (uintptr_t)p3;
   int iVar1;
 
-  if ((*(int8_t *)((char *)this + 0xa8)) != '\0') {
+  if ((*(int8_t *)((char *)thAt<0xa8>(this))) != '\0') {
     iVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x40)))
                       (__b_p1,__b_p2,__b_p2,*(ui01_Fn *)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x40),__b_p3);
     if ((-1 < iVar1 << 0x1d) && (this->actorCollide((World *)(uintptr_t)(__b_p1), (*(WCoord *)(uintptr_t)(__b_p2))), __b_p3 != 0)) {
-      (*(uint32_t *)((char *)this + 0xb0)) = *(uint32_t *)(__b_p3 + 0xe0);
+      (*(uint32_t *)((char *)thAt<0xb0>(this))) = *(uint32_t *)(__b_p3 + 0xe0);
     }
   }
   return (undefined4)(1);
@@ -662,7 +663,7 @@ LAB_00d98fa4:
 // ---- hasActorCollided @ 00d98a30
 void BlockButton::hasActorCollided(World*, WCoord const&, bool)
 {
-  if ((*(uint32_t *)((char *)this + 0xb0)) == 0) {
+  if ((*(uint32_t *)((char *)thAt<0xb0>(this))) == 0) {
     return;
   }
   return;
@@ -722,10 +723,10 @@ undefined4 BlockButton::actorCollide(World* p1, WCoord const& p2)
     if (uVar2 != 0) {
       piVar4 = (int *)((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x1c)))(__b_p1);
       pcVar7 = *(ui01_Fn *)(*piVar4 + 0xc);
-      iVar5 = (*(uint32_t *)((char *)this + 0x8));
+      iVar5 = (*(uint32_t *)((char *)thAt<0x8>(this)));
       if (*(ui01_Fn *)((*(uint32_t *)((char *)this + 0x0)) + 0x8c) == *(ui01_Fn *)(iRam00d99868 + 0xd996e8)) {
         uVar3 = 0x1e;
-        if ((char)(*(uint32_t *)((char *)this + 0xa8)) == '\0') {
+        if ((char)(*(uint32_t *)((char *)thAt<0xa8>(this))) == '\0') {
           uVar3 = 0x14;
         }
       }
@@ -758,12 +759,12 @@ void BlockButton::onChangeState(World* p1, WCoord const& p2, int n3)
   int iStack_28;
   int iStack_24;
 
-  ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,__b_p2,(*(uint32_t *)((char *)this + 0x8)));
+  ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,__b_p2,(*(uint32_t *)((char *)thAt<0x8>(this))));
   iVar4 = (*(int *)(iRam00d992cc + 0xd991ba)) + n3 * 0xc;
   iStack_2c = (*(int *)(iVar4)) + (*(int *)((char *)__b_p2));
   iStack_28 = (*(int *)((char *)__b_p2 + 4)) + (*(int *)(iVar4 + 4));
   iStack_24 = (*(int *)(iVar4 + 8)) + (*(int *)((char *)__b_p2 + 8));
-  ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,&iStack_2c,(*(uint32_t *)((char *)this + 0x8)));
+  ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,&iStack_2c,(*(uint32_t *)((char *)thAt<0x8>(this))));
   return;
 }
 
@@ -773,8 +774,8 @@ void BlockButton::setActive(World* p1, WCoord const& p2, int n3)
   uintptr_t __b_p1 = (uintptr_t)p1;
   uintptr_t __b_p2 = (uintptr_t)&p2;
 
-  if ((*(uint8_t *)((char *)this + 0xa8)) != 0) {
-    ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x50)))(__b_p1,__b_p2,(*(uint32_t *)((char *)this + 0x8)),3);
+  if ((*(uint8_t *)((char *)thAt<0xa8>(this))) != 0) {
+    ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x50)))(__b_p1,__b_p2,(*(uint32_t *)((char *)thAt<0x8>(this))),3);
   }
   return;
 }

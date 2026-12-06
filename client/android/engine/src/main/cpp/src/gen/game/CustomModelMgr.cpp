@@ -159,7 +159,7 @@ int CustomModelMgr::genActorTexture(_cg_tmpl_std_basic_string_char_std_char_trai
 // ---- getActorBody @ 0073cdc8
 undefined4 CustomModelMgr::getActorBody()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x1cc));
+  return (*(unsigned int *)((char *)thAt<0x1cc>(this)));
 }
 
 int * CustomModelMgr::getActorEntity(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char, _cg_tmpl_std_map_std_basic_string_char_std_char_traits_char_std_allocator_char_std_vector_CustomAvatarModelData_std_allocator_CustomAvatarModelData_std_less_std_basic_string_char_std_char_traits_char_std_allocator_char_std_allocator_std_pair_std_basic_string_char_std_char_traits_char_std_allocator_char_const_std_vector_CustomAvatarModelData_std_allocator_CustomAvatarModelData const*)
@@ -175,13 +175,13 @@ undefined4 CustomModelMgr::getAvatarModel(_cg_tmpl_std_basic_string_char_std_cha
 // ---- getCurEditActorModelType @ 0073cf88
 undefined4 CustomModelMgr::getCurEditActorModelType()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x1b8));
+  return (*(unsigned int *)((char *)thAt<0x1b8>(this)));
 }
 
 // ---- getCurEditActorSkinDisplay @ 0073cf90
 undefined1 CustomModelMgr::getCurEditActorSkinDisplay()
 {
-  return (*(unsigned char *)((char *)(const void *)this + 0x1c4));
+  return (*(unsigned char *)((char *)thAt<0x1c4>(this)));
 }
 
 // ---- getCurEditActorTemplateInfo @ 0073c944
@@ -245,7 +245,7 @@ undefined4 CustomModelMgr::getCustomItemID(_cg_tmpl_std_basic_string_char_std_ch
 // ---- getCustomItemNum @ 007457e4
 int CustomModelMgr::getCustomItemNum()
 {
-  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x8))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4))))) >> (int32_t)(3)) * (-(0x55555555)));
+  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)thAt<0x8>(this)))) - ((int32_t)(*(unsigned int *)((char *)thAt<0x4>(this)))))) >> (int32_t)(3)) * (-(0x55555555)));
 }
 
 undefined4 CustomModelMgr::getCustomModel(int, int)
@@ -312,7 +312,7 @@ undefined4 CustomModelMgr::isDownloadCM(_cg_tmpl_std_basic_string_char_std_char_
 // ---- isSecondaryCreationByEditActor @ 0073cf98
 uint CustomModelMgr::isSecondaryCreationByEditActor()
 {
-  return ((uint32_t)(((uint32_t)(((int32_t)(((int32_t)((int16_t)(*(unsigned short *)((char *)(const void *)this + 0x1c6))))) >> (int32_t)(0x1f)) - ((int32_t)((int16_t)(*(unsigned short *)((char *)(const void *)this + 0x1c6))))))) >> (uint32_t)(0x1f));
+  return ((uint32_t)(((uint32_t)(((int32_t)(((int32_t)((int16_t)(*(unsigned short *)((char *)thAt<0x1c6>(this)))))) >> (int32_t)(0x1f)) - ((int32_t)((int16_t)(*(unsigned short *)((char *)thAt<0x1c6>(this)))))))) >> (uint32_t)(0x1f));
 }
 
 undefined4 CustomModelMgr::isWaitDelCustomItem(int)

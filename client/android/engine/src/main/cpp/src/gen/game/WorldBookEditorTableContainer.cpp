@@ -2,6 +2,7 @@
 // class: WorldBookEditorTableContainer
 #include "gen/game/WorldBookEditorTableContainer.h"
 #include "gen/types.h"
+#include "gen/th_abi.h"
 #include "gen/game/BackPackGrid.h"
 #include "gen/game/GameEventQue.h"
 #include "gen/net/GameNetManager.h"
@@ -80,38 +81,38 @@ WorldBookEditorTableContainer::WorldBookEditorTableContainer()
   uint uVar2;
   int iVar3;
 
-  (*(uint32_t *)((char *)this + 0x4)) = 32000;
-  (*(uint8_t *)((char *)this + 0x8)) = 0;
-  (*(uint32_t *)((char *)this + 0xc)) = 0;
-  (*(uint32_t *)((char *)this + 0x10)) = 0;
-  (*(uint32_t *)((char *)this + 0x14)) = 0;
-  (*(uint32_t *)((char *)this + 0x20)) = 0;
-  (*(uint32_t *)((char *)this + 0x24)) = 0;
-  (*(uint32_t *)((char *)this + 0x28)) = 0;
-  (*(uint32_t *)((char *)this + 0x2c)) = 0;
-  (*(uint32_t *)((char *)this + 0x30)) = 0;
-  (*(uint8_t *)((char *)this + 0x40)) = 0;
+  (*(uint32_t *)((char *)thAt<0x4>(this))) = 32000;
+  (*(uint8_t *)((char *)thAt<0x8>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0xc>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x10>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x14>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x20>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x24>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x28>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x2c>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x30>(this))) = 0;
+  (*(uint8_t *)((char *)thAt<0x40>(this))) = 0;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x41) = 0;
-  (*(uint32_t *)((char *)this + 0x1c)) = -1;
+  (*(uint32_t *)((char *)thAt<0x1c>(this))) = -1;
   iVar1 = *(int *)(iRam00dd00e0 + 0xdd0062);
-  (*(uint32_t *)((char *)this + 0x44)) = 0;
-  (*(uint32_t *)((char *)this + 0x48)) = 0;
-  (*(uint32_t *)((char *)this + 0x4c)) = 0;
-  (*(uint32_t *)((char *)this + 0x18)) = 0;
-  (*(uint32_t *)((char *)this + 0x50)) = 0;
-  (*(uint32_t *)((char *)this + 0x54)) = 0;
-  (*(uint32_t *)((char *)this + 0x58)) = 0;
+  (*(uint32_t *)((char *)thAt<0x44>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x48>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x4c>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x18>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x50>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x54>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x58>(this))) = 0;
   stub_stub_func_0x006fac94(reinterpret_cast<uintptr_t>(this) + 0x50,0x1a);
-  iVar1 = (*(uint32_t *)((char *)this + 0x50));
+  iVar1 = (*(uint32_t *)((char *)thAt<0x50>(this)));
   iVar3 = 0;
   uVar2 = 0;
-  if (((*(uint32_t *)((char *)this + 0x54)) - iVar1 >> 2) * 0x11111111 != 0) {
+  if (((*(uint32_t *)((char *)thAt<0x54>(this))) - iVar1 >> 2) * 0x11111111 != 0) {
     do {
-      reinterpret_cast<BackPackGrid *>(iVar1 + iVar3)->reset(uVar2 + (*(uint32_t *)((char *)this + 0x4)));
-      iVar1 = (*(uint32_t *)((char *)this + 0x50));
+      reinterpret_cast<BackPackGrid *>(iVar1 + iVar3)->reset(uVar2 + (*(uint32_t *)((char *)thAt<0x4>(this))));
+      iVar1 = (*(uint32_t *)((char *)thAt<0x50>(this)));
       uVar2 = uVar2 + 1;
       iVar3 = iVar3 + 0x3c;
-    } while (uVar2 < (uint)(((*(uint32_t *)((char *)this + 0x54)) - iVar1 >> 2) * -0x11111111));
+    } while (uVar2 < (uint)(((*(uint32_t *)((char *)thAt<0x54>(this))) - iVar1 >> 2) * -0x11111111));
   }
   return;
 }
@@ -124,41 +125,41 @@ WorldBookEditorTableContainer::WorldBookEditorTableContainer(WCoord const& p1)
   uint uVar2;
   int iVar3;
 
-  (*(uint32_t *)((char *)this + 0x4)) = 32000;
+  (*(uint32_t *)((char *)thAt<0x4>(this))) = 32000;
   iVar1 = iRam00dd01a4;
-  (*(uint8_t *)((char *)this + 0x8)) = 0;
-  (*(uint32_t *)((char *)this + 0xc)) = 0;
+  (*(uint8_t *)((char *)thAt<0x8>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0xc>(this))) = 0;
   iVar1 = *(int *)(iVar1 + 0xdd00f8);
-  (*(uint32_t *)((char *)this + 0x10)) = 0;
-  (*(uint32_t *)((char *)this + 0x14)) = 0;
-  (*(uint32_t *)((char *)this + 0x20)) = 0;
-  (*(uint32_t *)((char *)this + 0x24)) = 0;
-  (*(uint32_t *)((char *)this + 0x28)) = ui01_fldd((uintptr_t)__b_p1, 0);
-  (*(uint32_t *)((char *)this + 0x2c)) = ui01_fldd((uintptr_t)__b_p1, (1) * 4);
-  (*(uint32_t *)((char *)this + 0x30)) = ui01_fldd((uintptr_t)__b_p1, (2) * 4);
-  (*(uint32_t *)((char *)this + 0x10)) = 0;
+  (*(uint32_t *)((char *)thAt<0x10>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x14>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x20>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x24>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x28>(this))) = ui01_fldd((uintptr_t)__b_p1, 0);
+  (*(uint32_t *)((char *)thAt<0x2c>(this))) = ui01_fldd((uintptr_t)__b_p1, (1) * 4);
+  (*(uint32_t *)((char *)thAt<0x30>(this))) = ui01_fldd((uintptr_t)__b_p1, (2) * 4);
+  (*(uint32_t *)((char *)thAt<0x10>(this))) = 0;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x41) = 0;
-  (*(uint32_t *)((char *)this + 0x1c)) = -1;
+  (*(uint32_t *)((char *)thAt<0x1c>(this))) = -1;
   iVar1 = iRam00dd01a8;
-  (*(uint32_t *)((char *)this + 0x44)) = 0;
-  (*(uint32_t *)((char *)this + 0x48)) = 0;
+  (*(uint32_t *)((char *)thAt<0x44>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x48>(this))) = 0;
   iVar1 = *(int *)(iVar1 + 0xdd012c);
-  (*(uint32_t *)((char *)this + 0x4c)) = 0;
-  (*(uint32_t *)((char *)this + 0x18)) = 0;
-  (*(uint32_t *)((char *)this + 0x50)) = 0;
-  (*(uint32_t *)((char *)this + 0x54)) = 0;
-  (*(uint32_t *)((char *)this + 0x58)) = 0;
+  (*(uint32_t *)((char *)thAt<0x4c>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x18>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x50>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x54>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x58>(this))) = 0;
   stub_stub_func_0x006fac94(reinterpret_cast<uintptr_t>(this) + 0x50,0x1a);
-  iVar1 = (*(uint32_t *)((char *)this + 0x50));
+  iVar1 = (*(uint32_t *)((char *)thAt<0x50>(this)));
   iVar3 = 0;
   uVar2 = 0;
-  if (((*(uint32_t *)((char *)this + 0x54)) - iVar1 >> 2) * 0x11111111 != 0) {
+  if (((*(uint32_t *)((char *)thAt<0x54>(this))) - iVar1 >> 2) * 0x11111111 != 0) {
     do {
-      reinterpret_cast<BackPackGrid *>(iVar1 + iVar3)->reset(uVar2 + (*(uint32_t *)((char *)this + 0x4)));
-      iVar1 = (*(uint32_t *)((char *)this + 0x50));
+      reinterpret_cast<BackPackGrid *>(iVar1 + iVar3)->reset(uVar2 + (*(uint32_t *)((char *)thAt<0x4>(this))));
+      iVar1 = (*(uint32_t *)((char *)thAt<0x50>(this)));
       uVar2 = uVar2 + 1;
       iVar3 = iVar3 + 0x3c;
-    } while (uVar2 < (uint)(((*(uint32_t *)((char *)this + 0x54)) - iVar1 >> 2) * -0x11111111));
+    } while (uVar2 < (uint)(((*(uint32_t *)((char *)thAt<0x54>(this))) - iVar1 >> 2) * -0x11111111));
   }
   return;
 }
@@ -173,8 +174,8 @@ WorldBookEditorTableContainer::~WorldBookEditorTableContainer()
   int iVar5;
   uint8_t auStack_24 [8];
 
-  iVar2 = (*(uint32_t *)((char *)this + 0x50));
-  iVar4 = (*(uint32_t *)((char *)this + 0x54));
+  iVar2 = (*(uint32_t *)((char *)thAt<0x50>(this)));
+  iVar4 = (*(uint32_t *)((char *)thAt<0x54>(this)));
   if (iVar2 != iVar4) {
     iVar3 = *(int *)(iRam00dcfc08 + 0xdcfb80);
     do {
@@ -197,7 +198,7 @@ WorldBookEditorTableContainer::~WorldBookEditorTableContainer()
       stub_stub_func_0x01871148(iVar5 + -0xc,auStack_24);
     } while (iVar4 != iVar2);
 LAB_00dcfbe4:
-    iVar4 = (*(uint32_t *)((char *)this + 0x50));
+    iVar4 = (*(uint32_t *)((char *)thAt<0x50>(this)));
   }
   if (iVar4 != 0) {
     ::operator delete((void *)iVar4);
@@ -209,7 +210,7 @@ LAB_00dcfbe4:
 // ---- index2Grid @ 00dcf890
 undefined4 WorldBookEditorTableContainer::index2Grid(int n1)
 {
-  return (undefined4)((*(int32_t *)((char *)this + 0x50)) + (n1 - (*(int32_t *)((char *)this + 0x4))) * 0x3c);
+  return (undefined4)((*(int32_t *)((char *)thAt<0x50>(this))) + (n1 - (*(int32_t *)((char *)thAt<0x4>(this)))) * 0x3c);
 }
 
 // ---- canPutItem @ 00dcf88c
@@ -224,14 +225,14 @@ void WorldBookEditorTableContainer::onAttachUI()
   uint uVar1;
   uint32_t *puVar2;
 
-  (*(uint32_t *)((char *)this + 0x8)) = 1;
-  if (((*(int32_t *)((char *)this + 0x54)) - (*(int32_t *)((char *)this + 0x50)) >> 2) * 0x11111111 != 0) {
+  (*(uint32_t *)((char *)thAt<0x8>(this))) = 1;
+  if (((*(int32_t *)((char *)thAt<0x54>(this))) - (*(int32_t *)((char *)thAt<0x50>(this))) >> 2) * 0x11111111 != 0) {
     uVar1 = 0;
     puVar2 = *(uint32_t **)(iRam00dcfa7c + 0xdcfa50);
     do {
       reinterpret_cast<GameEventQue *>(*puVar2)->postBackpackChange(uVar1 + 32000);
       uVar1 = uVar1 + 1;
-    } while (uVar1 < (uint)(((*(int32_t *)((char *)this + 0x54)) - (*(int32_t *)((char *)this + 0x50)) >> 2) * -0x11111111
+    } while (uVar1 < (uint)(((*(int32_t *)((char *)thAt<0x54>(this))) - (*(int32_t *)((char *)thAt<0x50>(this))) >> 2) * -0x11111111
                            ));
   }
   return;
@@ -240,18 +241,18 @@ void WorldBookEditorTableContainer::onAttachUI()
 // ---- onDetachUI @ 00dcf8a0
 void WorldBookEditorTableContainer::onDetachUI()
 {
-  (*(uint32_t *)((char *)this + 0x8)) = 0;
+  (*(uint32_t *)((char *)thAt<0x8>(this))) = 0;
   return;
 }
 
 // ---- onInsertItem @ 00dcf8a8
 undefined4 WorldBookEditorTableContainer::onInsertItem(BackPackGrid const &p1, int n2, int n3)
 {
-  uint32_t uVar1 = (*(uint32_t *)((char *)this + 0x54)) - (*(uint32_t *)((char *)this + 0x50));
+  uint32_t uVar1 = (*(uint32_t *)((char *)thAt<0x54>(this))) - (*(uint32_t *)((char *)thAt<0x50>(this)));
   int32_t iVar2 = -(int32_t)(((uint32_t)((int32_t)uVar1 >> 2)) * 0x11111111u);
 
   return (undefined4)stub_InsertItemIntoArray((void *)this,
-                                             (void *)(uintptr_t)(*(uint32_t *)((char *)this + 0x50)),
+                                             (void *)(uintptr_t)(*(uint32_t *)((char *)thAt<0x50>(this))),
                                              iVar2, (void *)&p1, n2);
 }
 
@@ -262,19 +263,19 @@ undefined4 WorldBookEditorTableContainer::onExtractItem(int n1)
   int iVar2;
   uint uVar3;
 
-  iVar1 = (*(int32_t *)((char *)this + 0x50));
+  iVar1 = (*(int32_t *)((char *)thAt<0x50>(this)));
   iVar2 = 0;
   uVar3 = 0;
-  if (((*(int32_t *)((char *)this + 0x54)) - iVar1 >> 2) * 0x11111111 != 0) {
+  if (((*(int32_t *)((char *)thAt<0x54>(this))) - iVar1 >> 2) * 0x11111111 != 0) {
     do {
       iVar1 = reinterpret_cast<BackPackGrid *>(iVar1 + iVar2)->isEmpty();
       if (iVar1 == 0) {
-        return (undefined4)((*(int32_t *)((char *)this + 0x50)) + iVar2);
+        return (undefined4)((*(int32_t *)((char *)thAt<0x50>(this))) + iVar2);
       }
-      iVar1 = (*(int32_t *)((char *)this + 0x50));
+      iVar1 = (*(int32_t *)((char *)thAt<0x50>(this)));
       uVar3 = uVar3 + 1;
       iVar2 = iVar2 + 0x3c;
-    } while (uVar3 < (uint)(((*(int32_t *)((char *)this + 0x54)) - iVar1 >> 2) * -0x11111111));
+    } while (uVar3 < (uint)(((*(int32_t *)((char *)thAt<0x54>(this))) - iVar1 >> 2) * -0x11111111));
   }
   return 0;
 }
@@ -283,7 +284,7 @@ undefined4 WorldBookEditorTableContainer::onExtractItem(int n1)
 undefined4 WorldBookEditorTableContainer::addItem(int n1, int n2, int n3, int n4, int const *p5,
                                                   void *p6, char const *p7)
 {
-  uint32_t uVar1 = (*(uint32_t *)((char *)this + 0x50));
+  uint32_t uVar1 = (*(uint32_t *)((char *)thAt<0x50>(this)));
 
   return (undefined4)stub_InsertItemToGridsByIndex((void *)this, 0, (void *)(uintptr_t)uVar1, 0x1a,
                                                    n2, n1, 1, n3, n4, p5, p6, p7);
@@ -308,17 +309,17 @@ undefined4 WorldBookEditorTableContainer::save(flatbuffers::FlatBufferBuilder& p
   int iVar4;
   uint uVar11;
 
-  iVar4 = (*(uint32_t *)((char *)this + 0x50));
-  if ((((*(uint32_t *)((char *)this + 0x54)) - iVar4) >> 2) * 0xeeeeeeef == 0) {
+  iVar4 = (*(uint32_t *)((char *)thAt<0x50>(this)));
+  if ((((*(uint32_t *)((char *)thAt<0x54>(this))) - iVar4) >> 2) * 0xeeeeeeef == 0) {
     return (undefined4)0;
   }
   uVar11 = 0;
-  while (uVar11 < (uint)(((*(uint32_t *)((char *)this + 0x54)) - iVar4) >> 2) * 0xeeeeeeef) {
+  while (uVar11 < (uint)(((*(uint32_t *)((char *)thAt<0x54>(this))) - iVar4) >> 2) * 0xeeeeeeef) {
     if ((*(uint8_t *)(__b_p1 + 0x20)) != 0) {
-      iVar4 = (*(uint32_t *)((char *)this + 0x50));
+      iVar4 = (*(uint32_t *)((char *)thAt<0x50>(this)));
     }
     uVar11 = uVar11 + 1;
-    iVar4 = (*(uint32_t *)((char *)this + 0x50));
+    iVar4 = (*(uint32_t *)((char *)thAt<0x50>(this)));
   }
   return (undefined4)0;
 }
@@ -367,7 +368,7 @@ undefined4 WorldBookEditorTableContainer::load(void const* p1)
       puVar6 = puVar6 + 1;
       pbVar1 = (uint8_t *)(iVar2 + 4 + uVar3);
       uVar3 = uVar3 + 1;
-      stub_stub_BackPackGrid_load_2((*(int32_t *)((char *)this + 0x50)) + (uint)*pbVar1 * 0x3c, (int)(uintptr_t)puVar6 + *puVar6);
+      stub_stub_BackPackGrid_load_2((*(int32_t *)((char *)thAt<0x50>(this))) + (uint)*pbVar1 * 0x3c, (int)(uintptr_t)puVar6 + *puVar6);
     } while (uVar3 < *puVar7);
   }
   return (undefined4)(1);
@@ -380,8 +381,8 @@ undefined4 WorldBookEditorTableContainer::getItemAndAttrib(_cg_tmpl_google_proto
   int iVar1;
   int iVar3;
 
-  iVar1 = (*(uint32_t *)((char *)this + 0x50));
-  iVar3 = ((*(uint32_t *)((char *)this + 0x54)) - iVar1) >> 2;
+  iVar1 = (*(uint32_t *)((char *)thAt<0x50>(this)));
+  iVar3 = ((*(uint32_t *)((char *)thAt<0x54>(this))) - iVar1) >> 2;
   uVar4 = iVar3 * 0xeeeeeeef;
   if (uVar4 == 0) {
     return (undefined4)0;
@@ -408,8 +409,8 @@ void WorldBookEditorTableContainer::syncItemUserdata(ClientPlayer* p1)
   int iStack_30;
   int iStack_2c;
 
-  iVar3 = (*(int32_t *)((char *)this + 0x50));
-  if (((*(int32_t *)((char *)this + 0x54)) - iVar3 >> 2) * 0x11111111 != 0) {
+  iVar3 = (*(int32_t *)((char *)thAt<0x50>(this)));
+  if (((*(int32_t *)((char *)thAt<0x54>(this))) - iVar3 >> 2) * 0x11111111 != 0) {
     uVar5 = 0;
     iVar6 = *(int *)(iRam00dd0364 + 0xdd01de);
     do {
@@ -440,9 +441,9 @@ void WorldBookEditorTableContainer::syncItemUserdata(ClientPlayer* p1)
       if ((iVar3 != iVar6) && (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_30 + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
         stub_stub_func_0x01871148(iVar3,auStack_84);
       }
-      iVar3 = (*(int32_t *)((char *)this + 0x50));
+      iVar3 = (*(int32_t *)((char *)thAt<0x50>(this)));
       uVar5 = uVar5 + 1;
-    } while (uVar5 < (uint)(((*(int32_t *)((char *)this + 0x54)) - iVar3 >> 2) * -0x11111111));
+    } while (uVar5 < (uint)(((*(int32_t *)((char *)thAt<0x54>(this))) - iVar3 >> 2) * -0x11111111));
   }
   return;
 }
@@ -458,16 +459,16 @@ void WorldBookEditorTableContainer::dropItems()
   uint uVar3;
   uint uVar4;
 
-  iVar1 = (*(int32_t *)((char *)this + 0x50));
+  iVar1 = (*(int32_t *)((char *)thAt<0x50>(this)));
   uVar4 = 0;
-  iVar2 = (*(int32_t *)((char *)this + 0x54)) - iVar1 >> 2;
+  iVar2 = (*(int32_t *)((char *)thAt<0x54>(this))) - iVar1 >> 2;
   uVar3 = iVar2 * 0x11111111;
   if (uVar3 != 0) {
     do {
       reinterpret_cast<WorldContainer *>(this)->dropOneItem((uintptr_t)((BackPackGrid *)(uintptr_t)(iVar1 + uVar4 * 0x3c)));
-      iVar1 = (*(int32_t *)((char *)this + 0x50));
+      iVar1 = (*(int32_t *)((char *)thAt<0x50>(this)));
       uVar4 = uVar4 + 1;
-      iVar2 = (*(int32_t *)((char *)this + 0x54)) - iVar1 >> 2;
+      iVar2 = (*(int32_t *)((char *)thAt<0x54>(this))) - iVar1 >> 2;
       uVar3 = iVar2 * -0x11111111;
     } while (uVar4 < uVar3);
   }
@@ -477,7 +478,7 @@ void WorldBookEditorTableContainer::dropItems()
 // ---- getGridNum @ 00d206f4
 undefined4 WorldBookEditorTableContainer::getGridNum()
 {
-  return (undefined4)(((*(int32_t *)((char *)this + 0x54)) - (*(int32_t *)((char *)this + 0x50)) >> 2) * -0x11111111);
+  return (undefined4)(((*(int32_t *)((char *)thAt<0x54>(this))) - (*(int32_t *)((char *)thAt<0x50>(this))) >> 2) * -0x11111111);
 }
 
 static_assert(sizeof(WorldBookEditorTableContainer_layout32) == 96, "sizeof mismatch for WorldBookEditorTableContainer");

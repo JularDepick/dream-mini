@@ -4,6 +4,7 @@
 #include <new>
 #include "gen/game/BaseSection.h"
 #include "gen/physics/CollisionDetect.h"
+#include "gen/game/WCoord.h"
 
 BlockStar::BlockStar()
 {
@@ -31,6 +32,16 @@ int BlockStar::getGeomName()
 
 void BlockStar::createPickData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
+  /* 原库以 1/100 格为单位: 下角 x100+0xc, 上角 x100+0x58. */
+  WCoord wMin;
+  wMin.x = a3.x * 100 + 0xc;
+  wMin.y = a3.y * 100 + 0xc;
+  wMin.z = a3.z * 100 + 0xc;
+  WCoord wMax;
+  wMax.x = a3.x * 100 + 0x58;
+  wMax.y = a3.y * 100 + 0x58;
+  wMax.z = a3.z * 100 + 0x58;
+  a1->addObstacle(wMin, wMax);
 }
 
 // ---- hasContainer @ 006ea6f8

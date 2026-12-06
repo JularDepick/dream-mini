@@ -20,7 +20,7 @@ WorldFunnelContainer::~WorldFunnelContainer()
 // ---- index2Grid @ 00dd5a84
 undefined4 WorldFunnelContainer::index2Grid(int arg1)
 {
-  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x54))) + ((arg1 - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4)))) * 0x3c));
+  return (((int32_t)(*(unsigned int *)((char *)thAt<0x54>(this)))) + ((arg1 - ((int32_t)(*(unsigned int *)((char *)thAt<0x4>(this))))) * 0x3c));
 }
 
 // ---- canPutItem @ 00dd5a9c
@@ -137,7 +137,7 @@ void WorldFunnelContainer::removeItemByCount(int, int)
 // ---- getGridNum @ 00dd5a68
 undefined4 WorldFunnelContainer::getGridNum()
 {
-  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x58))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x54))))) >> (int32_t)(2)) * (-(0x11111111)));
+  return (((int32_t)((((int32_t)(*(unsigned int *)((char *)thAt<0x58>(this)))) - ((int32_t)(*(unsigned int *)((char *)thAt<0x54>(this)))))) >> (int32_t)(2)) * (-(0x11111111)));
 }
 
 // ---- checkEmptyGrid @ 0x00dd64ec ----

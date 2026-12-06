@@ -3,6 +3,7 @@
 #include "gen/game/EffectText3D.h"
 #include <cstring>
 #include "gen/types.h"
+#include "gen/th_abi.h"
 #include "gen/game/World.h"
 
 static int32_t iRam009a6108 = 0;
@@ -111,22 +112,22 @@ EffectText3D::EffectText3D()
   uint32_t uStack_30;
   uint32_t uStack_2c;
 
-  (*(uint8_t *)((char *)this + 0x4)) = 0;
-  (*(uint32_t *)((char *)this + 0x8)) = 0;
+  (*(uint8_t *)((char *)thAt<0x4>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x8>(this))) = 0;
   puVar6 = *(uint32_t **)(iRam009a6108 + 0x9a5fe8);
   uStack_34 = *puVar6;
   uStack_30 = puVar6[1];
   uStack_2c = puVar6[2];
   piVar1 = (int *)(uintptr_t)::operator new(0x1bc);
   stub_stub_Text3D_Text3D(piVar1, 0x10, uRam009a6114, uRam009a6118, uRam009a610c, uRam009a6110, 1, 0, 0, 0, &uStack_34);
-  (*(uint32_t *)((char *)this + 0x8)) = (int)(uintptr_t)piVar1;
+  (*(uint32_t *)((char *)thAt<0x8>(this))) = (int)(uintptr_t)piVar1;
   iVar7 = ui01_fldd((uintptr_t)__b_p3, (1) * 4);
   iVar5 = ui01_fldd((uintptr_t)__b_p3, 0);
   piVar1[4] = ui01_fldd((uintptr_t)__b_p3, (2) * 4) * 10;
   piVar1[2] = iVar5 * 10;
   piVar1[3] = iVar7 * 10;
   ((ui01_Fn)(*(void **)(*piVar1 + 0x44)))(piVar1);
-  iVar5 = (*(uint32_t *)((char *)this + 0x8));
+  iVar5 = (*(uint32_t *)((char *)thAt<0x8>(this)));
   if (__b_p2 == 0) {
     stub_stub_func_0x0187157c(iVar5 + 0x114,iRam009a6120 + 0x9a60e0,0);
   }
@@ -135,20 +136,20 @@ EffectText3D::EffectText3D()
     stub_stub_func_0x0187157c(iVar5 + 0x114,__b_p2,uVar2);
   }
   if (__b_p5 == 0) {
-    stub_stub_Text3D_setTextColor((*(uint32_t *)((char *)this + 0x8)), 0xf6, 0xde, 0x99);
+    stub_stub_Text3D_setTextColor((*(uint32_t *)((char *)thAt<0x8>(this))), 0xf6, 0xde, 0x99);
   }
   else {
     uVar2 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(ui01_fldd((uintptr_t)__b_p5, 0)) * ui01_asf(uRam009a611c)));
     uVar3 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(ui01_fldd((uintptr_t)__b_p5, (1) * 4)) * ui01_asf(uRam009a611c)));
     uVar4 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(ui01_fldd((uintptr_t)__b_p5, (2) * 4)) * ui01_asf(uRam009a611c)));
-    stub_stub_Text3D_setTextColor((*(uint32_t *)((char *)this + 0x8)), uVar2, uVar3, uVar4);
+    stub_stub_Text3D_setTextColor((*(uint32_t *)((char *)thAt<0x8>(this))), uVar2, uVar3, uVar4);
   }
-  piVar1 = (int *)(*(uint32_t *)((char *)this + 0x8));
+  piVar1 = (int *)(*(uint32_t *)((char *)thAt<0x8>(this)));
   pcVar8 = *(ui01_Fn *)(*piVar1 + 0x34);
   uVar2 = reinterpret_cast<World *>((uintptr_t)__b_p1)->getScene();
   (*pcVar8)(piVar1,uVar2,0);
-  (*(uint32_t *)((char *)this + 0xc)) = n4;
-  (*(uint32_t *)((char *)this + 0x10)) = 0;
+  (*(uint32_t *)((char *)thAt<0xc>(this))) = n4;
+  (*(uint32_t *)((char *)thAt<0x10>(this))) = 0;
   return;
 }
 
@@ -171,22 +172,22 @@ EffectText3D::EffectText3D(World* p1, char const* p2, WCoord const& p3, int n4, 
   uint32_t uStack_30;
   uint32_t uStack_2c;
 
-  (*(uint8_t *)((char *)this + 0x4)) = 0;
-  (*(uint32_t *)((char *)this + 0x8)) = 0;
+  (*(uint8_t *)((char *)thAt<0x4>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x8>(this))) = 0;
   puVar6 = *(uint32_t **)(iRam009a6108 + 0x9a5fe8);
   uStack_34 = *puVar6;
   uStack_30 = puVar6[1];
   uStack_2c = puVar6[2];
   piVar1 = (int *)(uintptr_t)::operator new(0x1bc);
   stub_stub_Text3D_Text3D(piVar1, 0x10, uRam009a6114, uRam009a6118, uRam009a610c, uRam009a6110, 1, 0, 0, 0, &uStack_34);
-  (*(uint32_t *)((char *)this + 0x8)) = (int)(uintptr_t)piVar1;
+  (*(uint32_t *)((char *)thAt<0x8>(this))) = (int)(uintptr_t)piVar1;
   iVar7 = ui01_fldd((uintptr_t)__b_p3, (1) * 4);
   iVar5 = ui01_fldd((uintptr_t)__b_p3, 0);
   piVar1[4] = ui01_fldd((uintptr_t)__b_p3, (2) * 4) * 10;
   piVar1[2] = iVar5 * 10;
   piVar1[3] = iVar7 * 10;
   ((ui01_Fn)(*(void **)(*piVar1 + 0x44)))(piVar1);
-  iVar5 = (*(uint32_t *)((char *)this + 0x8));
+  iVar5 = (*(uint32_t *)((char *)thAt<0x8>(this)));
   if (__b_p2 == 0) {
     stub_stub_func_0x0187157c(iVar5 + 0x114,iRam009a6120 + 0x9a60e0,0);
   }
@@ -195,29 +196,29 @@ EffectText3D::EffectText3D(World* p1, char const* p2, WCoord const& p3, int n4, 
     stub_stub_func_0x0187157c(iVar5 + 0x114,__b_p2,uVar2);
   }
   if (__b_p5 == 0) {
-    stub_stub_Text3D_setTextColor((*(uint32_t *)((char *)this + 0x8)), 0xf6, 0xde, 0x99);
+    stub_stub_Text3D_setTextColor((*(uint32_t *)((char *)thAt<0x8>(this))), 0xf6, 0xde, 0x99);
   }
   else {
     uVar2 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(ui01_fldd((uintptr_t)__b_p5, 0)) * ui01_asf(uRam009a611c)));
     uVar3 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(ui01_fldd((uintptr_t)__b_p5, (1) * 4)) * ui01_asf(uRam009a611c)));
     uVar4 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(ui01_fldd((uintptr_t)__b_p5, (2) * 4)) * ui01_asf(uRam009a611c)));
-    stub_stub_Text3D_setTextColor((*(uint32_t *)((char *)this + 0x8)), uVar2, uVar3, uVar4);
+    stub_stub_Text3D_setTextColor((*(uint32_t *)((char *)thAt<0x8>(this))), uVar2, uVar3, uVar4);
   }
-  piVar1 = (int *)(*(uint32_t *)((char *)this + 0x8));
+  piVar1 = (int *)(*(uint32_t *)((char *)thAt<0x8>(this)));
   pcVar8 = *(ui01_Fn *)(*piVar1 + 0x34);
   uVar2 = reinterpret_cast<World *>((uintptr_t)__b_p1)->getScene();
   (*pcVar8)(piVar1,uVar2,0);
-  (*(uint32_t *)((char *)this + 0xc)) = n4;
-  (*(uint32_t *)((char *)this + 0x10)) = 0;
+  (*(uint32_t *)((char *)thAt<0xc>(this))) = n4;
+  (*(uint32_t *)((char *)thAt<0x10>(this))) = 0;
   return;
 }
 
 // ---- ~EffectText3D @ 009a5d04
 EffectText3D::~EffectText3D()
 {
-  if ((int *)(*(uint32_t *)((char *)this + 0x8)) != 0) {
-    ((ui01_Fn)(*(void **)(*(int *)(*(uint32_t *)((char *)this + 0x8)) + 0x38)))();
-    ((ui01_Fn)(*(void **)(*(int *)(*(uint32_t *)((char *)this + 0x8)) + 4)))();
+  if ((int *)(*(uint32_t *)((char *)thAt<0x8>(this))) != 0) {
+    ((ui01_Fn)(*(void **)(*(int *)(*(uint32_t *)((char *)thAt<0x8>(this))) + 0x38)))();
+    ((ui01_Fn)(*(void **)(*(int *)(*(uint32_t *)((char *)thAt<0x8>(this))) + 4)))();
   }
   return;
 }
@@ -227,10 +228,10 @@ void EffectText3D::tick()
 {
   int iVar1;
 
-  if ((0 < (*(int32_t *)((char *)this + 0xc))) &&
-     (iVar1 = (*(int32_t *)((char *)this + 0x10)) + 1, (*(int32_t *)((char *)this + 0x10)) = iVar1,
-     (*(int32_t *)((char *)this + 0xc)) <= iVar1)) {
-    (*(uint32_t *)((char *)this + 0x4)) = 1;
+  if ((0 < (*(int32_t *)((char *)thAt<0xc>(this)))) &&
+     (iVar1 = (*(int32_t *)((char *)thAt<0x10>(this))) + 1, (*(int32_t *)((char *)thAt<0x10>(this))) = iVar1,
+     (*(int32_t *)((char *)thAt<0xc>(this))) <= iVar1)) {
+    (*(uint32_t *)((char *)thAt<0x4>(this))) = 1;
   }
   return;
 }
@@ -244,7 +245,7 @@ void EffectText3D::update(float f1)
   uint32_t uVar1;
   int *piVar2;
 
-  piVar2 = ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x8)));
+  piVar2 = ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x8>(this))));
   if (piVar2 != 0) {
     uVar1 = ui01_aeabi_f2uiz(ui01_aeabi_fmul(__v_f1, uRam009a5d68));
     ((ui01_Fn)(*(void **)(*piVar2 + 0x2c)))(piVar2,uVar1);

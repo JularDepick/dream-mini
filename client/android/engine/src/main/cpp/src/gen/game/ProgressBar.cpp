@@ -3,6 +3,7 @@
 #include "gen/game/ProgressBar.h"
 #include "gen/render/Ogre_FixedString.h"
 #include "gen/types.h"
+#include "gen/th_abi.h"
 #include "gen/game/Frame.h"
 #include "gen/game/LayoutFrame.h"
 #include "gen/game/Texture.h"
@@ -188,14 +189,14 @@ static inline intptr_t stub_stub_func_0x01871e84(...) { return 0; }
 ProgressBar::ProgressBar()
 {
   ((void)0);
-  (*(uint32_t *)((char *)this + 0x164)) = 0;
-  (*(uint32_t *)((char *)this + 0x168)) = 0;
-  (*(uint32_t *)((char *)this + 0x16c)) = 1;
-  (*(uint32_t *)((char *)this + 0x180)) = *(int *)(iRam00f317a4 + 0xf31782) + 0xc;
-  (*(uint32_t *)((char *)this + 0x170)) = -1;
-  (*(uint32_t *)((char *)this + 0x174)) = -1;
-  (*(uint32_t *)((char *)this + 0x178)) = -1;
-  (*(uint32_t *)((char *)this + 0x17c)) = -1;
+  (*(uint32_t *)((char *)thAt<0x164>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x168>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x16c>(this))) = 1;
+  (*(uint32_t *)((char *)thAt<0x180>(this))) = *(int *)(iRam00f317a4 + 0xf31782) + 0xc;
+  (*(uint32_t *)((char *)thAt<0x170>(this))) = -1;
+  (*(uint32_t *)((char *)thAt<0x174>(this))) = -1;
+  (*(uint32_t *)((char *)thAt<0x178>(this))) = -1;
+  (*(uint32_t *)((char *)thAt<0x17c>(this))) = -1;
   return;
 }
 
@@ -207,17 +208,17 @@ ProgressBar::ProgressBar(ProgressBar const& p1)
 
   stub_stub_Frame_Frame_2();
   iVar1 = *(int *)(iRam00f31858 + 0xf317c0);
-  (*(uint32_t *)((char *)this + 0x180)) = iVar1 + 0xc;
+  (*(uint32_t *)((char *)thAt<0x180>(this))) = iVar1 + 0xc;
   if (*(int *)(__b_p1 + 0x164) == 0) {
-    (*(uint32_t *)((char *)this + 0x164)) = 0;
+    (*(uint32_t *)((char *)thAt<0x164>(this))) = 0;
   }
   else {
     iVar1 = (uintptr_t)::operator new(sizeof(Texture));
     (::new ((void *)(iVar1)) Texture());
-    (*(uint32_t *)((char *)this + 0x164)) = iVar1;
+    (*(uint32_t *)((char *)thAt<0x164>(this))) = iVar1;
   }
-  (*(uint32_t *)((char *)this + 0x168)) = *(int *)(__b_p1 + 0x168);
-  (*(uint32_t *)((char *)this + 0x16c)) = *(int *)(__b_p1 + 0x16c);
+  (*(uint32_t *)((char *)thAt<0x168>(this))) = *(int *)(__b_p1 + 0x168);
+  (*(uint32_t *)((char *)thAt<0x16c>(this))) = *(int *)(__b_p1 + 0x16c);
   r53_memcpy(((uintptr_t)this) + 0x170,__b_p1 + 0x170,0x10);
   stub_stub_func_0x01871e84(((uintptr_t)this) + 0x180,__b_p1 + 0x180);
   return;
@@ -230,9 +231,9 @@ ProgressBar::~ProgressBar()
   int iVar2;
   uint8_t auStack_14 [8];
 
-  iVar2 = (*(uint32_t *)((char *)this + 0x180)) + -0xc;
+  iVar2 = (*(uint32_t *)((char *)thAt<0x180>(this))) + -0xc;
   if ((iVar2 != *(int *)(iRam00f31734 + 0xf31706)) &&
-     (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)this + 0x180)) + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
+     (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)thAt<0x180>(this))) + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_stub_func_0x01871148(iVar2,auStack_14);
   }
   ((void)0);
@@ -259,7 +260,7 @@ int ProgressBar::GetTypeName()
 // ---- UpdateSelf @ 00f32048
 void ProgressBar::UpdateSelf(float f)
 {
-  if ((*(uint8_t *)((char *)this + 0x29)) != 0) {
+  if ((*(uint8_t *)((char *)thAt<0x29>(this))) != 0) {
     reinterpret_cast<Frame *>(this)->UpdateSelf(f);
   }
   return;
@@ -283,38 +284,38 @@ void ProgressBar::Draw()
   int *piVar13;
   int iStack_30;
 
-  ((ui01_Fn)(*(void **)(*ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x164))) + 0x1c)))
-            (ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x164))),(*(uint32_t *)((char *)this + 0x4c)));
-  iVar1 = (*(int32_t *)((char *)this + 0x164));
-  if ((*(int32_t *)((char *)this + 0x17c)) < 0) {
+  ((ui01_Fn)(*(void **)(*ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x164>(this)))) + 0x1c)))
+            (ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x164>(this)))),(*(uint32_t *)((char *)thAt<0x4c>(this))));
+  iVar1 = (*(int32_t *)((char *)thAt<0x164>(this)));
+  if ((*(int32_t *)((char *)thAt<0x17c>(this))) < 0) {
     iVar6 = *(int *)(iVar1 + 200);
     iVar11 = *(int *)(iVar1 + 0xc4);
     iVar9 = *(int *)(iVar1 + 0xc0);
     iVar1 = *(int *)(iVar1 + 0xcc);
-    (*(int32_t *)((char *)this + 0x170)) = iVar9;
-    (*(int32_t *)((char *)this + 0x174)) = iVar11;
-    (*(int32_t *)((char *)this + 0x178)) = iVar9 + iVar6;
-    (*(int32_t *)((char *)this + 0x17c)) = iVar11 + iVar1;
+    (*(int32_t *)((char *)thAt<0x170>(this))) = iVar9;
+    (*(int32_t *)((char *)thAt<0x174>(this))) = iVar11;
+    (*(int32_t *)((char *)thAt<0x178>(this))) = iVar9 + iVar6;
+    (*(int32_t *)((char *)thAt<0x17c>(this))) = iVar11 + iVar1;
   }
   iVar1 = this->GetLeft();
-  iVar6 = reinterpret_cast<LayoutFrame *>((*(uint32_t *)((char *)this + 0x164)))->GetTop();
-  iVar9 = reinterpret_cast<LayoutFrame *>((*(uint32_t *)((char *)this + 0x164)))->GetRight();
-  iVar11 = reinterpret_cast<LayoutFrame *>((*(uint32_t *)((char *)this + 0x164)))->GetBottom();
-  iVar7 = (*(int32_t *)((char *)this + 0x170));
-  iVar10 = (*(int32_t *)((char *)this + 0x174));
-  iStack_30 = (*(int32_t *)((char *)this + 0x178));
-  iVar8 = (*(int32_t *)((char *)this + 0x17c));
-  uVar12 = (*(uint32_t *)((char *)this + 0x168));
+  iVar6 = reinterpret_cast<LayoutFrame *>((*(uint32_t *)((char *)thAt<0x164>(this))))->GetTop();
+  iVar9 = reinterpret_cast<LayoutFrame *>((*(uint32_t *)((char *)thAt<0x164>(this))))->GetRight();
+  iVar11 = reinterpret_cast<LayoutFrame *>((*(uint32_t *)((char *)thAt<0x164>(this))))->GetBottom();
+  iVar7 = (*(int32_t *)((char *)thAt<0x170>(this)));
+  iVar10 = (*(int32_t *)((char *)thAt<0x174>(this)));
+  iStack_30 = (*(int32_t *)((char *)thAt<0x178>(this)));
+  iVar8 = (*(int32_t *)((char *)thAt<0x17c>(this)));
+  uVar12 = (*(uint32_t *)((char *)thAt<0x168>(this)));
   iVar2 = (ui01_asf(uVar12) < ui01_asf(0));
   if (iVar2 == 0) {
     iVar2 = (ui01_asf(uVar12) > ui01_asf(0x3f800000));
     if (iVar2 != 0) {
       uVar12 = 0x3f800000;
     }
-    iVar2 = (*(int32_t *)((char *)this + 0x16c));
+    iVar2 = (*(int32_t *)((char *)thAt<0x16c>(this)));
   }
   else {
-    iVar2 = (*(int32_t *)((char *)this + 0x16c));
+    iVar2 = (*(int32_t *)((char *)thAt<0x16c>(this)));
     uVar12 = 0;
   }
   if (iVar2 == 1) {
@@ -333,14 +334,14 @@ void ProgressBar::Draw()
     iVar10 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(uVar3) * ui01_asf(uVar12)));
     iVar10 = iVar8 - iVar10;
   }
-  piVar13 = ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x164)));
+  piVar13 = ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x164>(this))));
   iVar2 = *piVar13;
   uVar12 = ui01_fb((float)(int32_t)ui01_w32(iVar1));
   uVar3 = ui01_fb((float)(int32_t)ui01_w32(iVar6));
   uVar4 = ui01_fb((float)(int32_t)ui01_w32(iVar9));
   uVar5 = ui01_fb((float)(int32_t)ui01_w32(iVar11));
   ((ui01_Fn)(*(void **)(iVar2 + 0x40)))(piVar13,uVar12,uVar3,uVar4,uVar5);
-  reinterpret_cast<Texture *>((*(uint32_t *)((char *)this + 0x164)))->SetTexUV(iVar7, iVar10, iStack_30 - iVar7, iVar8 - iVar10);
+  reinterpret_cast<Texture *>((*(uint32_t *)((char *)thAt<0x164>(this))))->SetTexUV(iVar7, iVar10, iStack_30 - iVar7, iVar8 - iVar10);
   reinterpret_cast<Frame *>(this)->Draw();
   return;
 }
@@ -369,20 +370,20 @@ int ProgressBar::Save(tinyxml2::XMLElement* p1, bool b2)
     iVar6 = iRam00f31ddc + 0xf31c0e;
     iVar2 = r53xml_attr_value(iVar1, iVar6);
     if (iVar2 == 0) {
-      pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       if ((pcVar3 == 0) || (*pcVar3 == '\0')) {
-        iVar2 = (*(int32_t *)((char *)this + 0x180));
+        iVar2 = (*(int32_t *)((char *)thAt<0x180>(this)));
         if (*(int *)(iVar2 + -0xc) != 0) {
           uVar5 = r53xml_findorcreateattr(iVar1, iRam00f31e04 + 0xf31db6);
           r53xml_setattr_str(uVar5, iVar2);
         }
       }
-      else if ((*(int8_t *)((char *)this + 0x5)) != '\0') {
+      else if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
         iVar2 = **(int **)(iVar8 + iRam00f31dcc);
         auStack_a0[0] = r51_fs_insert(pcVar3, 0xffffffff);
         iVar2 = stub_stub_func_0x00f08558(iVar2 + 0x38,auStack_a0);
         r51_fs_release(auStack_a0[0]);
-        iVar6 = (*(int32_t *)((char *)this + 0x180));
+        iVar6 = (*(int32_t *)((char *)thAt<0x180>(this)));
         iVar7 = *(int *)(iVar6 + -0xc);
         iVar2 = *(int *)(*(int *)(iVar2 + 0x14) + 0x180);
         if (((iVar7 != *(int *)(iVar2 + -0xc)) ||
@@ -393,53 +394,53 @@ int ProgressBar::Save(tinyxml2::XMLElement* p1, bool b2)
       }
     }
     else {
-      uVar4 = (*(uint32_t *)((char *)this + 0x180));
+      uVar4 = (*(uint32_t *)((char *)thAt<0x180>(this)));
       uVar5 = r53xml_findorcreateattr(iVar1, iVar6);
       r53xml_setattr_str(uVar5, uVar4);
     }
     iVar6 = iRam00f31de0 + 0xf31c36;
     iVar2 = r53xml_attr_value(iVar1, iVar6);
     if (iVar2 == 0) {
-      pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       if ((pcVar3 == 0) || (*pcVar3 == '\0')) {
-        if ((*(int32_t *)((char *)this + 0x16c)) == 2) {
+        if ((*(int32_t *)((char *)thAt<0x16c>(this))) == 2) {
           uVar5 = r53xml_findorcreateattr(iVar1, iRam00f32038 + 0xf31fba);
           r53xml_setattr_str(uVar5, iRam00f3203c + 0xf31fc2);
         }
       }
-      else if ((*(int8_t *)((char *)this + 0x5)) != '\0') {
+      else if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
         iVar2 = **(int **)(iVar8 + iRam00f32018);
         auStack_a0[0] = r51_fs_insert(pcVar3, 0xffffffff);
         iVar2 = stub_stub_func_0x00f08558(iVar2 + 0x38,auStack_a0);
         r51_fs_release(auStack_a0[0]);
-        if (((*(int32_t *)((char *)this + 0x16c)) != *(int *)(*(int *)(iVar2 + 0x14) + 0x16c)) &&
-           ((*(int32_t *)((char *)this + 0x16c)) == 2)) {
+        if (((*(int32_t *)((char *)thAt<0x16c>(this))) != *(int *)(*(int *)(iVar2 + 0x14) + 0x16c)) &&
+           ((*(int32_t *)((char *)thAt<0x16c>(this))) == 2)) {
           uVar5 = r53xml_findorcreateattr(iVar1, iVar6);
           r53xml_setattr_str(uVar5, iRam00f32034 + 0xf31fa2);
         }
       }
     }
-    else if ((*(int32_t *)((char *)this + 0x16c)) == 2) {
+    else if ((*(int32_t *)((char *)thAt<0x16c>(this))) == 2) {
       uVar5 = r53xml_findorcreateattr(iVar1, iVar6);
       r53xml_setattr_str(uVar5, iRam00f32040 + 0xf31fe6);
     }
-    else if ((*(int32_t *)((char *)this + 0x16c)) == 1) {
+    else if ((*(int32_t *)((char *)thAt<0x16c>(this))) == 1) {
       uVar5 = r53xml_findorcreateattr(iVar1, iVar6);
       r53xml_setattr_str(uVar5, iRam00f32044 + 0xf31ff8);
     }
     iVar6 = iRam00f31de4 + 0xf31c5c;
     iVar2 = r53xml_attr_value(iVar1, iVar6);
     if (iVar2 != 0) {
-      uVar9 = ui01_db((double)ui01_asf((*(uint32_t *)((char *)this + 0x168))));
+      uVar9 = ui01_db((double)ui01_asf((*(uint32_t *)((char *)thAt<0x168>(this)))));
       sprintf(auStack_a0,iRam00f31de8 + 0xf31c7c,(int)uVar9,(int)((uint64_t)uVar9 >> 0x20))
       ;
       uVar5 = r53xml_findorcreateattr(iVar1, iVar6);
       r53xml_setattr_str(uVar5, auStack_a0);
       return (int)(iVar1);
     }
-    pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+    pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
     if ((pcVar3 == 0) || (*pcVar3 == '\0')) {
-      uVar9 = ui01_db((double)ui01_asf((*(uint32_t *)((char *)this + 0x168))));
+      uVar9 = ui01_db((double)ui01_asf((*(uint32_t *)((char *)thAt<0x168>(this)))));
       uVar4 = (uint32_t)((uint64_t)uVar9 >> 0x20);
       uVar5 = (uint32_t)uVar9;
       iVar8 = ui01_aeabi_dcmpge(uVar5, uVar4, uRam00f32010, uRam00f32014);
@@ -452,14 +453,14 @@ int ProgressBar::Save(tinyxml2::XMLElement* p1, bool b2)
       }
       return (int)(iVar1);
     }
-    if ((*(int8_t *)((char *)this + 0x5)) == '\0') {
+    if ((*(int8_t *)((char *)thAt<0x5>(this))) == '\0') {
       return (int)(iVar1);
     }
     iVar8 = **(int **)(iVar8 + iRam00f32018);
     auStack_a0[0] = r51_fs_insert(pcVar3, 0xffffffff);
     iVar8 = stub_stub_func_0x00f08558(iVar8 + 0x38,auStack_a0);
     r51_fs_release(auStack_a0[0]);
-    uVar5 = (*(uint32_t *)((char *)this + 0x168));
+    uVar5 = (*(uint32_t *)((char *)thAt<0x168>(this)));
     iVar8 = (ui01_asf(uVar5) == ui01_asf(*(uint32_t *)(*(int *)(iVar8 + 0x14) + 0x168)));
     if (iVar8 != 0) {
       return (int)(iVar1);
@@ -477,83 +478,83 @@ int ProgressBar::Save(tinyxml2::XMLElement* p1, bool b2)
     }
     return (int)(iVar1);
   }
-  pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+  pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
   if (pcVar3 == 0) {
-    iVar2 = (*(int32_t *)((char *)this + 0x180));
+    iVar2 = (*(int32_t *)((char *)thAt<0x180>(this)));
     if (*(int *)(iVar2 + -0xc) != 0) {
 LAB_00f31caa:
       uVar5 = r53xml_findorcreateattr(iVar1, iRam00f31dec + 0xf31cb2);
       r53xml_setattr_str(uVar5, iVar2);
-      pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
 LAB_00f31cbc:
       if (pcVar3 != 0) goto LAB_00f31aee;
     }
-    if ((*(int32_t *)((char *)this + 0x16c)) != 2) goto LAB_00f31ccc;
+    if ((*(int32_t *)((char *)thAt<0x16c>(this))) != 2) goto LAB_00f31ccc;
 LAB_00f31d18:
     uVar5 = r53xml_findorcreateattr(iVar1, iRam00f31df8 + 0xf31d20);
     r53xml_setattr_str(uVar5, iRam00f31dfc + 0xf31d28);
-    pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+    pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
 LAB_00f31b06:
     if (pcVar3 == 0) goto LAB_00f31ccc;
   }
   else {
     if (*pcVar3 == '\0') {
-      iVar2 = (*(int32_t *)((char *)this + 0x180));
+      iVar2 = (*(int32_t *)((char *)thAt<0x180>(this)));
       if (*(int *)(iVar2 + -0xc) != 0) goto LAB_00f31caa;
 LAB_00f31aee:
       if (*pcVar3 == '\0') {
-        if ((*(int32_t *)((char *)this + 0x16c)) == 2) goto LAB_00f31d18;
+        if ((*(int32_t *)((char *)thAt<0x16c>(this))) == 2) goto LAB_00f31d18;
       }
       else {
-        if ((*(int8_t *)((char *)this + 0x5)) == '\0') goto LAB_00f31b0e;
+        if ((*(int8_t *)((char *)thAt<0x5>(this))) == '\0') goto LAB_00f31b0e;
         iVar2 = **(int **)(iVar8 + iRam00f32018);
         auStack_a0[0] = r51_fs_insert(pcVar3, 0xffffffff);
         iVar2 = stub_stub_func_0x00f08558(iVar2 + 0x38,auStack_a0);
         r51_fs_release(auStack_a0[0]);
-        if (((*(int32_t *)((char *)this + 0x16c)) == *(int *)(*(int *)(iVar2 + 0x14) + 0x16c)) ||
-           ((*(int32_t *)((char *)this + 0x16c)) != 2)) {
-          pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+        if (((*(int32_t *)((char *)thAt<0x16c>(this))) == *(int *)(*(int *)(iVar2 + 0x14) + 0x16c)) ||
+           ((*(int32_t *)((char *)thAt<0x16c>(this))) != 2)) {
+          pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
         }
         else {
           uVar5 = r53xml_findorcreateattr(iVar1, iRam00f3202c + 0xf31f34);
           r53xml_setattr_str(uVar5, iRam00f32030 + 0xf31f3c);
-          pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+          pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
         }
       }
       goto LAB_00f31b06;
     }
-    if ((*(int8_t *)((char *)this + 0x5)) != '\0') {
+    if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
       iVar2 = **(int **)(iVar8 + iRam00f31dcc);
       auStack_a0[0] = r51_fs_insert(pcVar3, 0xffffffff);
       iVar2 = stub_stub_func_0x00f08558(iVar2 + 0x38,auStack_a0);
       r51_fs_release(auStack_a0[0]);
-      iVar6 = (*(int32_t *)((char *)this + 0x180));
+      iVar6 = (*(int32_t *)((char *)thAt<0x180>(this)));
       iVar7 = *(int *)(iVar6 + -0xc);
       iVar2 = *(int *)(*(int *)(iVar2 + 0x14) + 0x180);
       if ((iVar7 == *(int *)(iVar2 + -0xc)) &&
          (iVar2 = memcmp(iVar6,iVar2,iVar7), iVar2 == 0)) {
-        pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+        pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       }
       else {
         if (iVar7 != 0) {
           uVar5 = r53xml_findorcreateattr(iVar1, iRam00f31dd8 + 0xf31bfa);
           r53xml_setattr_str(uVar5, iVar6);
         }
-        pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+        pcVar3 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       }
       goto LAB_00f31cbc;
     }
   }
 LAB_00f31b0e:
   if (*pcVar3 != '\0') {
-    if ((*(int8_t *)((char *)this + 0x5)) == '\0') {
+    if ((*(int8_t *)((char *)thAt<0x5>(this))) == '\0') {
       return (int)(iVar1);
     }
     iVar8 = **(int **)(iVar8 + iRam00f31dcc);
     auStack_a0[0] = r51_fs_insert(pcVar3, 0xffffffff);
     iVar8 = stub_stub_func_0x00f08558(iVar8 + 0x38,auStack_a0);
     r51_fs_release(auStack_a0[0]);
-    uVar5 = (*(uint32_t *)((char *)this + 0x168));
+    uVar5 = (*(uint32_t *)((char *)thAt<0x168>(this)));
     iVar8 = (ui01_asf(uVar5) == ui01_asf(*(uint32_t *)(*(int *)(iVar8 + 0x14) + 0x168)));
     if (iVar8 != 0) {
       return (int)(iVar1);
@@ -572,7 +573,7 @@ LAB_00f31b0e:
     return (int)(iVar1);
   }
 LAB_00f31ccc:
-  uVar9 = ui01_db((double)ui01_asf((*(uint32_t *)((char *)this + 0x168))));
+  uVar9 = ui01_db((double)ui01_asf((*(uint32_t *)((char *)thAt<0x168>(this)))));
   uVar4 = (uint32_t)((uint64_t)uVar9 >> 0x20);
   uVar5 = (uint32_t)uVar9;
   iVar8 = ui01_aeabi_dcmpge(uVar5, uVar4, uRam00f31dc0, uRam00f31dc4);
@@ -591,7 +592,7 @@ void ProgressBar::CopyMembers(ProgressBar* p1)
   uintptr_t __b_p1 = (uintptr_t)p1;
   if (__b_p1 != 0) {
     stub_stub_Frame_CopyMembers();
-    *(uint32_t *)(__b_p1 + 0x168) = (*(uint32_t *)((char *)this + 0x168));
+    *(uint32_t *)(__b_p1 + 0x168) = (*(uint32_t *)((char *)thAt<0x168>(this)));
   }
   return;
 }
@@ -599,13 +600,13 @@ void ProgressBar::CopyMembers(ProgressBar* p1)
 // ---- GetValue @ 00f318e0
 undefined4 ProgressBar::GetValue()
 {
-  return (undefined4)((*(uint32_t *)((char *)this + 0x168)));
+  return (undefined4)((*(uint32_t *)((char *)thAt<0x168>(this))));
 }
 
 // ---- SetColor @ 00f318e8
 void ProgressBar::SetColor(int n1, int n2, int n3, int n4)
 {
-  reinterpret_cast<Texture *>((*(uint32_t *)((char *)this + 0x164)))->SetColor(0, 0, 0, 0);
+  reinterpret_cast<Texture *>((*(uint32_t *)((char *)thAt<0x164>(this))))->SetColor(0, 0, 0, 0);
   return;
 }
 
@@ -615,16 +616,16 @@ void ProgressBar::SetTexture(char const* p1)
   uint32_t v2 = 0;
   uint32_t v3 = 0;
   uintptr_t __b_p1 = (uintptr_t)p1;
-  reinterpret_cast<Texture *>((*(uint32_t *)((char *)this + 0x164)))->SetTexture((char const *)(uintptr_t)(__b_p1), 0, 0);
+  reinterpret_cast<Texture *>((*(uint32_t *)((char *)thAt<0x164>(this))))->SetTexture((char const *)(uintptr_t)(__b_p1), 0, 0);
   return;
 }
 
 // ---- SetValue @ 00f3189c
 void ProgressBar::SetValue(float f)
 {
-  float fVar1 = ui01_asf((*(uint32_t *)((char *)this + 0x168)));
+  float fVar1 = ui01_asf((*(uint32_t *)((char *)thAt<0x168>(this))));
 
-  (*(uint32_t *)((char *)this + 0x168)) = ui01_fb(f);
+  (*(uint32_t *)((char *)thAt<0x168>(this))) = ui01_fb(f);
   if (fVar1 == f) {
     return;
   }

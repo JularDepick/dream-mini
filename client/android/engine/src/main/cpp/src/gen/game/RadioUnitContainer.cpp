@@ -98,7 +98,7 @@ void RadioUnitContainer::setValueInt(int arg1, int arg2)
 // ---- getValueInt @ 00ddcecc
 undefined4 RadioUnitContainer::getValueInt(int arg1)
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x54));
+  return (*(unsigned int *)((char *)thAt<0x54>(this)));
 }
 
 // ---- setStateValueInt @ 00da579c
@@ -111,7 +111,7 @@ void RadioUnitContainer::setStateValueInt(int arg1)
 // ---- getStateValueInt @ 00da57a0
 undefined4 RadioUnitContainer::getStateValueInt()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x58));
+  return (*(unsigned int *)((char *)thAt<0x58>(this)));
 }
 
 undefined4 RadioUnitContainer::connectTo(RadioUnitContainer*, int)

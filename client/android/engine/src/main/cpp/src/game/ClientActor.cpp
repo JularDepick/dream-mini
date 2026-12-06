@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gen/th_abi.h"
 #include "cm_rt.h"
 #include "stubs.h"
 #include "cm_stubs.h"
@@ -381,7 +382,7 @@ uint32_t ClientActor::canBeCollidedWith() {
 // ---- isInvulnerable @ 009d37a4  (_ZN11ClientActor14isInvulnerableEPS_)
 uint8_t ClientActor::isInvulnerable(uintptr_t p1) {
   // 原库是 ldrb (单字节字段), 不是 32 位读
-  return *(uint8_t *)((char *)this + 0x29);
+  return *(uint8_t *)((char *)thAt<0x29>(this));
 }
 
 // ---- getStepHeight @ 009d37ac  (_ZN11ClientActor13getStepHeightEv)

@@ -84,7 +84,7 @@ int * ChunkGenerator::createSpawnPoint(ChunkRandGen&)
 // ---- getBiomeManager @ 009c142c
 undefined4 ChunkGenerator::getBiomeManager()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x18));
+  return (*(unsigned int *)((char *)thAt<0x18>(this)));
 }
 
 void // ---- CalOffsetRange @ 0x00e02ce4 ----

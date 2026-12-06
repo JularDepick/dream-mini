@@ -23,7 +23,7 @@ void PlayerSetter::InitAttrWithDefualt(int)
 
 float PlayerSetter::getBaseAttr(PRIME_ATTR_TYPE attr)
 {
-  return (float)(int16_t)*(uint16_t *)((char *)this + 0x14 + (int)attr * 2);
+  return (float)(int16_t)*(uint16_t *)((char *)thAt<0x14>(this) + (int)attr * 2);
 }
 
 undefined4 PlayerSetter::getBaseItem(int)
@@ -34,13 +34,13 @@ undefined4 PlayerSetter::getBaseItem(int)
 // ---- getCustomFuncState @ 0079e3c4
 bool PlayerSetter::getCustomFuncState(int arg1)
 {
-  return (((*(unsigned int *)((char *)(const void *)this + 0x58)) & arg1) != 0);
+  return (((*(unsigned int *)((char *)thAt<0x58>(this))) & arg1) != 0);
 }
 
 // ---- getPermitState @ 0079e3a4
 bool PlayerSetter::getPermitState(int arg1)
 {
-  return (((*(unsigned int *)((char *)(const void *)this + 0x54)) & arg1) != 0);
+  return (((*(unsigned int *)((char *)thAt<0x54>(this))) & arg1) != 0);
 }
 
 void PlayerSetter::load(FBSave::PlayerSetterData const*)

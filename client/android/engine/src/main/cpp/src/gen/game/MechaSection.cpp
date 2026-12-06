@@ -49,7 +49,7 @@ WCoord MechaSection::getOrigin()
 // ---- getBiomeGen @ 00d0748c
 undefined4 MechaSection::getBiomeGen(WCoord const& arg1)
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x24));
+  return (*(unsigned int *)((char *)thAt<0x24>(this)));
 }
 
 uint16_t *MechaSection::getBlock(int, int, int)
@@ -112,7 +112,7 @@ int MechaSection::getNeighborLight(WCoord const&, DirectionType)
 // ---- getVehicleWorld @ 00d09750
 undefined4 MechaSection::getVehicleWorld()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x28));
+  return (*(unsigned int *)((char *)thAt<0x28>(this)));
 }
 
 // ---- setVehicleWorld @ 00d0974c

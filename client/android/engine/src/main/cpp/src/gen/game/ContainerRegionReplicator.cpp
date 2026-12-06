@@ -66,7 +66,7 @@ WCoord ContainerRegionReplicator::getKnot()
 // ---- getState @ 00708f74
 undefined4 ContainerRegionReplicator::getState()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x5c));
+  return (*(unsigned int *)((char *)thAt<0x5c>(this)));
 }
 
 // ---- markRelativeBlocksForUpdate @ 0x00708f40

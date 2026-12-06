@@ -162,7 +162,7 @@ void ActorShapeShiftHorse::setSkillCD(int arg1, float arg2)
 {
   if ((arg1 < 3))
   {
-    (*(uint32_t *)(((char *)this + 0x41c + arg1 * 4))) = rb_fb(arg2);
+    (*(uint32_t *)(((char *)thAt<0x41c>(this) + arg1 * 4))) = rb_fb(arg2);
   }
   return;
 }

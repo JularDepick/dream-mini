@@ -2,6 +2,7 @@
 // class: LayoutBox
 #include "gen/game/LayoutBox.h"
 #include "gen/types.h"
+#include "gen/th_abi.h"
 #include "gen/game/Frame.h"
 #include "gen/game/LayoutFrame.h"
 #include "gen/game/UIObject.h"
@@ -74,20 +75,20 @@ static inline intptr_t stub_stub_func_0x018722e4(...) { return 0; }
 LayoutBox::LayoutBox()
 {
   ((void)0);
-  (*(uint32_t *)((char *)this + 0xe8)) = 0x10;
-  (*(uint32_t *)((char *)this + 0xe0)) = 0x80;
+  (*(uint32_t *)((char *)thAt<0xe8>(this))) = 0x10;
+  (*(uint32_t *)((char *)thAt<0xe0>(this))) = 0x80;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x2a) = 1;
-  (*(uint32_t *)((char *)this + 0x164)) = 0;
-  (*(uint8_t *)((char *)this + 0x168)) = 0;
+  (*(uint32_t *)((char *)thAt<0x164>(this))) = 0;
+  (*(uint8_t *)((char *)thAt<0x168>(this))) = 0;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x169) = 0;
-  (*(uint32_t *)((char *)this + 0x16c)) = 0;
-  (*(uint32_t *)((char *)this + 0x170)) = 0;
-  (*(uint8_t *)((char *)this + 0x174)) = 1;
-  (*(uint32_t *)((char *)this + 0x178)) = 0;
-  (*(uint32_t *)((char *)this + 0x17c)) = 0;
-  (*(uint32_t *)((char *)this + 0x180)) = 0;
-  (*(uint32_t *)((char *)this + 0x184)) = 0;
-  (*(uint32_t *)((char *)this + 0x188)) = 0;
+  (*(uint32_t *)((char *)thAt<0x16c>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x170>(this))) = 0;
+  (*(uint8_t *)((char *)thAt<0x174>(this))) = 1;
+  (*(uint32_t *)((char *)thAt<0x178>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x17c>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x180>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x184>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x188>(this))) = 0;
   return;
 }
 
@@ -96,11 +97,11 @@ LayoutBox::LayoutBox(LayoutBox const& p1)
 {
   uintptr_t __b_p1 = (uintptr_t)&p1;
   stub_stub_Frame_Frame_2();
-  (*(uint32_t *)((char *)this + 0x164)) = *(int *)(__b_p1 + 0x164);
-  (*(uint8_t *)((char *)this + 0x168)) = *(uint8_t *)(__b_p1 + 0x168);
+  (*(uint32_t *)((char *)thAt<0x164>(this))) = *(int *)(__b_p1 + 0x164);
+  (*(uint8_t *)((char *)thAt<0x168>(this))) = *(uint8_t *)(__b_p1 + 0x168);
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x169) = *(uint8_t *)(__b_p1 + 0x169);
-  (*(uint32_t *)((char *)this + 0x16c)) = *(int *)(__b_p1 + 0x16c);
-  (*(uint32_t *)((char *)this + 0x170)) = *(int *)(__b_p1 + 0x170);
+  (*(uint32_t *)((char *)thAt<0x16c>(this))) = *(int *)(__b_p1 + 0x16c);
+  (*(uint32_t *)((char *)thAt<0x170>(this))) = *(int *)(__b_p1 + 0x170);
   return;
 }
 
@@ -138,7 +139,7 @@ undefined4 LayoutBox::isFrame()
 void LayoutBox::PostInit()
 {
   stub_stub_Frame_PostInit();
-  if ((*(int8_t *)((char *)this + 0x174)) != '\0') {
+  if ((*(int8_t *)((char *)thAt<0x174>(this))) != '\0') {
     stub_UpdateLayout_2(this,0);
   }
   return;
@@ -157,8 +158,8 @@ undefined4 LayoutBox::AdjustHeight()
   uint32_t uVar1;
 
   uVar1 = reinterpret_cast<LayoutFrame *>(this)->GetWidth();
-  reinterpret_cast<LayoutFrame *>(this)->SetSizeNoRecal(uVar1, (*(uint32_t *)((char *)this + 0x188)));
-  return (undefined4)((*(uint32_t *)((char *)this + 0x188)));
+  reinterpret_cast<LayoutFrame *>(this)->SetSizeNoRecal(uVar1, (*(uint32_t *)((char *)thAt<0x188>(this))));
+  return (undefined4)((*(uint32_t *)((char *)thAt<0x188>(this))));
 }
 
 // ---- AdjustWidth @ 00f21f70
@@ -167,10 +168,10 @@ undefined4 LayoutBox::AdjustWidth()
   uint32_t uVar1;
   uint32_t uVar2;
 
-  uVar2 = (*(uint32_t *)((char *)this + 0x184));
+  uVar2 = (*(uint32_t *)((char *)thAt<0x184>(this)));
   uVar1 = reinterpret_cast<LayoutFrame *>(this)->GetHeight();
   reinterpret_cast<LayoutFrame *>(this)->SetSizeNoRecal(uVar2, uVar1);
-  return (undefined4)((*(uint32_t *)((char *)this + 0x184)));
+  return (undefined4)((*(uint32_t *)((char *)thAt<0x184>(this))));
 }
 
 // ---- CopyMembers @ 00f21a18
@@ -179,11 +180,11 @@ void LayoutBox::CopyMembers(LayoutBox* p1)
   uintptr_t __b_p1 = (uintptr_t)p1;
   if (__b_p1 != 0) {
     stub_stub_Frame_CopyMembers();
-    *(uint32_t *)(__b_p1 + 0x164) = (*(uint32_t *)((char *)this + 0x164));
-    *(uint8_t *)(__b_p1 + 0x168) = (*(uint32_t *)((char *)this + 0x168));
-    *(uint8_t *)(__b_p1 + 0x169) = (*(uint32_t *)((char *)this + 0x169));
-    *(uint32_t *)(__b_p1 + 0x16c) = (*(uint32_t *)((char *)this + 0x16c));
-    *(uint32_t *)(__b_p1 + 0x170) = (*(uint32_t *)((char *)this + 0x170));
+    *(uint32_t *)(__b_p1 + 0x164) = (*(uint32_t *)((char *)thAt<0x164>(this)));
+    *(uint8_t *)(__b_p1 + 0x168) = (*(uint32_t *)((char *)thAt<0x168>(this)));
+    *(uint8_t *)(__b_p1 + 0x169) = (*(uint32_t *)((char *)thAt<0x169>(this)));
+    *(uint32_t *)(__b_p1 + 0x16c) = (*(uint32_t *)((char *)thAt<0x16c>(this)));
+    *(uint32_t *)(__b_p1 + 0x170) = (*(uint32_t *)((char *)thAt<0x170>(this)));
   }
   return;
 }
@@ -195,10 +196,10 @@ undefined4 LayoutBox::GetGridSize(int &n1, int &n2)
 
   n1 = 0;
   n2 = 0;
-  uVar1 = (*(uint32_t *)((char *)this + 0xec));
-  if (((*(uint32_t *)((char *)this + 0xf0)) - uVar1 >> 2) != 0) {
+  uVar1 = (*(uint32_t *)((char *)thAt<0xec>(this)));
+  if (((*(uint32_t *)((char *)thAt<0xf0>(this))) - uVar1 >> 2) != 0) {
     n1 = (int)reinterpret_cast<LayoutFrame *>((uintptr_t)uVar1)->GetWidth();
-    n2 = (int)reinterpret_cast<LayoutFrame *>((uintptr_t)(*(uint32_t *)((char *)this + 0xec)))->GetHeight();
+    n2 = (int)reinterpret_cast<LayoutFrame *>((uintptr_t)(*(uint32_t *)((char *)thAt<0xec>(this))))->GetHeight();
   }
   return 1;
 }
@@ -212,11 +213,11 @@ int LayoutBox::GetVisibleGridCount(bool b1)
   uint uVar4;
 
   if (b1 == 0) {
-    iVar3 = (*(int32_t *)((char *)this + 0xf0)) - (*(int32_t *)((char *)this + 0xec)) >> 2;
+    iVar3 = (*(int32_t *)((char *)thAt<0xf0>(this))) - (*(int32_t *)((char *)thAt<0xec>(this))) >> 2;
   }
   else {
-    iVar2 = (*(int32_t *)((char *)this + 0xec));
-    if ((*(int32_t *)((char *)this + 0xf0)) - iVar2 >> 2 == 0) {
+    iVar2 = (*(int32_t *)((char *)thAt<0xec>(this)));
+    if ((*(int32_t *)((char *)thAt<0xf0>(this))) - iVar2 >> 2 == 0) {
       iVar3 = 0;
     }
     else {
@@ -224,10 +225,10 @@ int LayoutBox::GetVisibleGridCount(bool b1)
       uVar4 = 0;
       do {
         iVar1 = reinterpret_cast<LayoutFrame *>(*(uint32_t *)(uVar4 * 4 + iVar2))->IsShown();
-        iVar2 = (*(int32_t *)((char *)this + 0xec));
+        iVar2 = (*(int32_t *)((char *)thAt<0xec>(this)));
         uVar4 = uVar4 + 1;
         iVar3 = iVar3 + (uint)(iVar1 != 0);
-      } while (uVar4 < (uint)((*(int32_t *)((char *)this + 0xf0)) - iVar2 >> 2));
+      } while (uVar4 < (uint)((*(int32_t *)((char *)thAt<0xf0>(this))) - iVar2 >> 2));
     }
   }
   return (int)(iVar3);
@@ -268,7 +269,7 @@ undefined4 LayoutBox::String2Style(char const* p1)
 // ---- UpdateLayout @ 00f21f40
 void LayoutBox::UpdateLayout(bool b1)
 {
-  this->UpdateLayout((char const *)(uintptr_t)(*(uint32_t *)((*(int32_t *)((char *)this + 0x164)) * 4 + iRam00f21f6c + 0xf21f50)), (*(uint32_t *)((char *)this + 0x16c)), (*(uint32_t *)((char *)this + 0x170)), b1);
+  this->UpdateLayout((char const *)(uintptr_t)(*(uint32_t *)((*(int32_t *)((char *)thAt<0x164>(this))) * 4 + iRam00f21f6c + 0xf21f50)), (*(uint32_t *)((char *)thAt<0x16c>(this))), (*(uint32_t *)((char *)thAt<0x170>(this))), b1);
   return;
 }
 
@@ -278,9 +279,9 @@ void LayoutBox::UpdateLayout(char const* p1, int n2, int n3, bool v4)
   int iVar1;
 
   iVar1 = (int)this->String2Style(p1);
-  (*(uint32_t *)((char *)this + 0x164)) = (uint32_t)iVar1;
-  (*(uint32_t *)((char *)this + 0x16c)) = (uint32_t)n2;
-  (*(uint32_t *)((char *)this + 0x170)) = (uint32_t)n3;
+  (*(uint32_t *)((char *)thAt<0x164>(this))) = (uint32_t)iVar1;
+  (*(uint32_t *)((char *)thAt<0x16c>(this))) = (uint32_t)n2;
+  (*(uint32_t *)((char *)thAt<0x170>(this))) = (uint32_t)n3;
   if (5 < iVar1) {
     return;
   }
@@ -290,35 +291,35 @@ void LayoutBox::UpdateLayout(char const* p1, int n2, int n3, bool v4)
 // ---- setAdjustHeight @ 00f21be0
 void LayoutBox::setAdjustHeight(bool b1)
 {
-  (*(uint32_t *)((char *)this + 0x169)) = b1;
+  (*(uint32_t *)((char *)thAt<0x169>(this))) = b1;
   return;
 }
 
 // ---- setAdjustWidth @ 00f21bd8
 void LayoutBox::setAdjustWidth(bool b1)
 {
-  (*(uint32_t *)((char *)this + 0x168)) = b1;
+  (*(uint32_t *)((char *)thAt<0x168>(this))) = b1;
   return;
 }
 
 // ---- setAutoUpdate @ 00f21be8
 void LayoutBox::setAutoUpdate(bool b1)
 {
-  (*(uint32_t *)((char *)this + 0x174)) = b1;
+  (*(uint32_t *)((char *)thAt<0x174>(this))) = b1;
   return;
 }
 
 // ---- setSpaceX @ 00f21bc8
 void LayoutBox::setSpaceX(int n1)
 {
-  (*(uint32_t *)((char *)this + 0x16c)) = n1;
+  (*(uint32_t *)((char *)thAt<0x16c>(this))) = n1;
   return;
 }
 
 // ---- setSpaceY @ 00f21bd0
 void LayoutBox::setSpaceY(int n1)
 {
-  (*(uint32_t *)((char *)this + 0x170)) = n1;
+  (*(uint32_t *)((char *)thAt<0x170>(this))) = n1;
   return;
 }
 
@@ -329,7 +330,7 @@ void LayoutBox::setStyle(char const* p1)
   uint32_t uVar1;
 
   uVar1 = this->String2Style(0);
-  (*(uint32_t *)((char *)this + 0x164)) = uVar1;
+  (*(uint32_t *)((char *)thAt<0x164>(this))) = uVar1;
   return;
 }
 

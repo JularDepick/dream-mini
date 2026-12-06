@@ -2,6 +2,7 @@
 // class: BlockActorModel
 #include "gen/game/BlockActorModel.h"
 #include "gen/physics/CollisionDetect.h"
+#include "gen/game/WCoord.h"
 
 BlockActorModel::BlockActorModel()
 {
@@ -29,6 +30,16 @@ void BlockActorModel::createBlockMesh(BaseSection* arg1, WCoord const& arg2, Sec
 
 void BlockActorModel::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
+  /* 原库以 1/100 格为单位, 摆一块 1 格见方、高 100 的碰撞盒. */
+  WCoord wMin;
+  wMin.x = a3.x * 100;
+  wMin.y = a3.y * 100;
+  wMin.z = a3.z * 100;
+  WCoord wMax;
+  wMax.x = wMin.x + 100;
+  wMax.y = wMin.y + 100;
+  wMax.z = wMin.z + 100;
+  a1->addObstacle(wMin, wMax);
 }
 
 // ---- isOpaqueCube @ 00d90ba8

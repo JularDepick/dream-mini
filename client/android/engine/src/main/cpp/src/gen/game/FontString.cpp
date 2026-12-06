@@ -5,6 +5,7 @@
 #include "gen/gnustl_abi.h"
 #include "gen/game/_rebuild32.h"
 #include "gen/types.h"
+#include "gen/th_abi.h"
 #include "gen/game/FontInstance.h"
 #include "gen/game/FrameManager.h"
 #include "gen/game/LayoutFrame.h"
@@ -249,29 +250,29 @@ FontString::FontString()
 {
   ((void)0);
   (::new ((void *)(reinterpret_cast<uintptr_t>(this) + 0xa0)) FontInstance());
-  (*(uint32_t *)((char *)this + 0x12c)) = (int)(reinterpret_cast<uintptr_t>(this) + 0x124);
-  (*(uint32_t *)((char *)this + 0x130)) = (int)(reinterpret_cast<uintptr_t>(this) + 0x124);
-  (*(uint32_t *)((char *)this + 0x124)) = 0;
-  (*(uint32_t *)((char *)this + 0x128)) = 0;
-  (*(uint32_t *)((char *)this + 0x134)) = 0;
-  (*(uint32_t *)((char *)this + 0xe4)) = 0;
-  (*(uint32_t *)((char *)this + 0xe8)) = 0;
-  (*(uint8_t *)((char *)this + 0xdc)) = 0;
-  (*(uint8_t *)((char *)this + 0xe0)) = 0;
-  (*(uint32_t *)((char *)this + 0xec)) = 0x3f800000;
-  (*(uint32_t *)((char *)this + 0x10c)) = 0;
+  (*(uint32_t *)((char *)thAt<0x12c>(this))) = (int)(reinterpret_cast<uintptr_t>(this) + 0x124);
+  (*(uint32_t *)((char *)thAt<0x130>(this))) = (int)(reinterpret_cast<uintptr_t>(this) + 0x124);
+  (*(uint32_t *)((char *)thAt<0x124>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x128>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x134>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0xe4>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0xe8>(this))) = 0;
+  (*(uint8_t *)((char *)thAt<0xdc>(this))) = 0;
+  (*(uint8_t *)((char *)thAt<0xe0>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0xec>(this))) = 0x3f800000;
+  (*(uint32_t *)((char *)thAt<0x10c>(this))) = 0;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xdd) = 0;
-  (*(uint32_t *)((char *)this + 0xf4)) = 0;
-  (*(uint32_t *)((char *)this + 0xf0)) = 0;
+  (*(uint32_t *)((char *)thAt<0xf4>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0xf0>(this))) = 0;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xde) = 0;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xdf) = 0;
-  (*(uint32_t *)((char *)this + 0x100)) = 0;
-  (*(uint32_t *)((char *)this + 0x104)) = 0;
-  (*(uint32_t *)((char *)this + 0x108)) = 0;
-  (*(uint32_t *)((char *)this + 0x110)) = 0;
-  (*(uint32_t *)((char *)this + 0x114)) = 0;
-  (*(uint32_t *)((char *)this + 0x118)) = 0;
-  (*(uint32_t *)((char *)this + 0x11c)) = 0;
+  (*(uint32_t *)((char *)thAt<0x100>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x104>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x108>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x110>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x114>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x118>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x11c>(this))) = 0;
   return;
 }
 
@@ -281,31 +282,31 @@ FontString::FontString(FontString const& p1)
   uintptr_t __b_p1 = (uintptr_t)&p1;
   stub_stub_LayoutFrame_LayoutFrame_2();
   stub_stub_FontInstance_FontInstance_2(reinterpret_cast<uintptr_t>(this) + 0xa0, __b_p1 + 0xa0);
-  (*(uint32_t *)((char *)this + 0x124)) = 0;
-  (*(uint32_t *)((char *)this + 0x128)) = 0;
-  (*(uint32_t *)((char *)this + 0x134)) = 0;
-  (*(uint32_t *)((char *)this + 0x12c)) = (int)(reinterpret_cast<uintptr_t>(this) + 0x124);
-  (*(uint32_t *)((char *)this + 0x130)) = (int)(reinterpret_cast<uintptr_t>(this) + 0x124);
-  (*(uint8_t *)((char *)this + 0xdc)) = *(uint8_t *)(__b_p1 + 0xdc);
-  (*(uint8_t *)((char *)this + 0xe0)) = *(uint8_t *)(__b_p1 + 0xe0);
+  (*(uint32_t *)((char *)thAt<0x124>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x128>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x134>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x12c>(this))) = (int)(reinterpret_cast<uintptr_t>(this) + 0x124);
+  (*(uint32_t *)((char *)thAt<0x130>(this))) = (int)(reinterpret_cast<uintptr_t>(this) + 0x124);
+  (*(uint8_t *)((char *)thAt<0xdc>(this))) = *(uint8_t *)(__b_p1 + 0xdc);
+  (*(uint8_t *)((char *)thAt<0xe0>(this))) = *(uint8_t *)(__b_p1 + 0xe0);
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xdd) = *(uint8_t *)(__b_p1 + 0xdd);
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xde) = *(uint8_t *)(__b_p1 + 0xde);
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xdf) = *(uint8_t *)(__b_p1 + 0xdf);
-  (*(uint32_t *)((char *)this + 0x10c)) = *(int *)(__b_p1 + 0x10c);
-  (*(uint32_t *)((char *)this + 0xe4)) = *(int *)(__b_p1 + 0xe4);
-  (*(uint32_t *)((char *)this + 0xe8)) = *(int *)(__b_p1 + 0xe8);
-  (*(uint32_t *)((char *)this + 0xec)) = *(int *)(__b_p1 + 0xec);
-  (*(uint32_t *)((char *)this + 0xf0)) = *(int *)(__b_p1 + 0xf0);
-  (*(uint32_t *)((char *)this + 0xf4)) = *(int *)(__b_p1 + 0xf4);
-  (*(uint32_t *)((char *)this + 0xf8)) = *(int *)(__b_p1 + 0xf8);
-  (*(uint32_t *)((char *)this + 0xfc)) = *(int *)(__b_p1 + 0xfc);
-  (*(uint32_t *)((char *)this + 0x100)) = *(int *)(__b_p1 + 0x100);
-  (*(uint32_t *)((char *)this + 0x104)) = *(int *)(__b_p1 + 0x104);
-  (*(uint32_t *)((char *)this + 0x108)) = *(int *)(__b_p1 + 0x108);
-  (*(uint32_t *)((char *)this + 0x110)) = *(int *)(__b_p1 + 0x110);
-  (*(uint32_t *)((char *)this + 0x114)) = 0;
-  (*(uint32_t *)((char *)this + 0x118)) = 0;
-  (*(uint32_t *)((char *)this + 0x11c)) = *(int *)(__b_p1 + 0x11c);
+  (*(uint32_t *)((char *)thAt<0x10c>(this))) = *(int *)(__b_p1 + 0x10c);
+  (*(uint32_t *)((char *)thAt<0xe4>(this))) = *(int *)(__b_p1 + 0xe4);
+  (*(uint32_t *)((char *)thAt<0xe8>(this))) = *(int *)(__b_p1 + 0xe8);
+  (*(uint32_t *)((char *)thAt<0xec>(this))) = *(int *)(__b_p1 + 0xec);
+  (*(uint32_t *)((char *)thAt<0xf0>(this))) = *(int *)(__b_p1 + 0xf0);
+  (*(uint32_t *)((char *)thAt<0xf4>(this))) = *(int *)(__b_p1 + 0xf4);
+  (*(uint32_t *)((char *)thAt<0xf8>(this))) = *(int *)(__b_p1 + 0xf8);
+  (*(uint32_t *)((char *)thAt<0xfc>(this))) = *(int *)(__b_p1 + 0xfc);
+  (*(uint32_t *)((char *)thAt<0x100>(this))) = *(int *)(__b_p1 + 0x100);
+  (*(uint32_t *)((char *)thAt<0x104>(this))) = *(int *)(__b_p1 + 0x104);
+  (*(uint32_t *)((char *)thAt<0x108>(this))) = *(int *)(__b_p1 + 0x108);
+  (*(uint32_t *)((char *)thAt<0x110>(this))) = *(int *)(__b_p1 + 0x110);
+  (*(uint32_t *)((char *)thAt<0x114>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x118>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x11c>(this))) = *(int *)(__b_p1 + 0x11c);
   return;
 }
 
@@ -315,7 +316,7 @@ FontString::~FontString()
   int iVar1;
   int iVar2;
 
-  iVar1 = (*(uint32_t *)((char *)this + 0x128));
+  iVar1 = (*(uint32_t *)((char *)thAt<0x128>(this)));
   while (iVar1 != 0) {
     stub_stub_func_0x00f0d6ec(((uintptr_t)this) + 0x120,*(uint32_t *)(iVar1 + 0xc));
     iVar2 = *(int *)(iVar1 + 8);
@@ -347,14 +348,14 @@ int FontString::GetTypeName()
 // ---- UpdateSelf @ 00f0d564
 void FontString::UpdateSelf(float f)
 {
-  if ((*(uint8_t *)((char *)this + 0x29)) == 0) {
+  if ((*(uint8_t *)((char *)thAt<0x29>(this))) == 0) {
     return;
   }
-  if ((*(uint8_t *)((char *)this + 0xdd)) != 0) {
-    (*(uint32_t *)((char *)this + 0xf0)) =
-        ui01_fb(ui01_asf((*(uint32_t *)((char *)this + 0xf0))) + f);
+  if ((*(uint8_t *)((char *)thAt<0xdd>(this))) != 0) {
+    (*(uint32_t *)((char *)thAt<0xf0>(this))) =
+        ui01_fb(ui01_asf((*(uint32_t *)((char *)thAt<0xf0>(this)))) + f);
   }
-  if ((*(uint8_t *)((char *)this + 0xde)) == 0) {
+  if ((*(uint8_t *)((char *)thAt<0xde>(this))) == 0) {
     return;
   }
   stub_stub_func_0x00f0d394(this, f);
@@ -403,14 +404,14 @@ int FontString::Save(tinyxml2::XMLElement* p1, bool b2)
     if (iVar3 == 0) {
       stub_stub_func_0x00f0e5e8();
     }
-    uVar10 = (*(uint32_t *)((char *)this + 0xbc));
+    uVar10 = (*(uint32_t *)((char *)thAt<0xbc>(this)));
     uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iVar8);
     stub_stub_XMLAttribute_SetAttribute_2(uVar4, uVar10);
     iVar3 = stub_stub_XMLElement_Attribute(iVar2, iRam00f0e068 + 0xf0ddfc, 0);
     if (iVar3 == 0) {
       stub_stub_func_0x00f0eca2();
     }
-    sVar6 = (*(int16_t *)((char *)this + 0xcc));
+    sVar6 = (*(int16_t *)((char *)thAt<0xcc>(this)));
     if (sVar6 == 0) {
       stub_stub_func_0x00f0eb58();
       sVar6 = extraout_r3;
@@ -432,14 +433,14 @@ int FontString::Save(tinyxml2::XMLElement* p1, bool b2)
     if (iVar3 == 0) {
       stub_stub_func_0x00f0e9e0();
     }
-    uVar4 = ((int32_t)ui01_asf((*(uint32_t *)((char *)this + 0x108))));
+    uVar4 = ((int32_t)ui01_asf((*(uint32_t *)((char *)thAt<0x108>(this)))));
     uVar10 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iVar8);
     stub_stub_XMLAttribute_SetAttribute(uVar10, uVar4);
     iVar3 = stub_stub_XMLElement_Attribute(iVar2, iRam00f0e070 + 0xf0de6a, 0);
     if (iVar3 == 0) {
       stub_stub_func_0x00f0ed58();
     }
-    if ((*(int8_t *)((char *)this + 0xdc)) != '\0') {
+    if ((*(int8_t *)((char *)thAt<0xdc>(this))) != '\0') {
       stub_stub_func_0x00f0e6f6();
     }
     iVar3 = iRam00f0e074 + 0xf0de8a;
@@ -451,7 +452,7 @@ int FontString::Save(tinyxml2::XMLElement* p1, bool b2)
       stub_stub_func_0x00f0eab8();
     }
     r52_memset(auStack_a0,0,0x80);
-    uVar1 = ui01_uidiv((*(uint32_t *)((char *)this + 0xaf)), 0xff);
+    uVar1 = ui01_uidiv((*(uint32_t *)((char *)thAt<0xaf>(this))), 0xff);
     r53_sprintf(auStack_a0,iRam00f0e080 + 0xf0dece,uVar1);
     uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iVar8);
     stub_stub_XMLAttribute_SetAttribute_2(uVar4, auStack_a0);
@@ -460,20 +461,20 @@ int FontString::Save(tinyxml2::XMLElement* p1, bool b2)
     if (iVar3 == 0) {
       stub_stub_func_0x00f0e978();
     }
-    r53_sprintf(auStack_a0,iRam00f0e088 + 0xf0df00,(*(uint32_t *)((char *)this + 0xb0)));
+    r53_sprintf(auStack_a0,iRam00f0e088 + 0xf0df00,(*(uint32_t *)((char *)thAt<0xb0>(this))));
     uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iVar8);
     stub_stub_XMLAttribute_SetAttribute_2(uVar4, auStack_a0);
     iVar8 = iRam00f0e08c + 0xf0df18;
     iVar3 = stub_stub_XMLElement_Attribute(iVar2, iVar8, 0);
     if (iVar3 != 0) {
-      uVar4 = ((int32_t)ui01_asf((*(uint32_t *)((char *)this + 0xd8))));
+      uVar4 = ((int32_t)ui01_asf((*(uint32_t *)((char *)thAt<0xd8>(this)))));
       uVar10 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iVar8);
       stub_stub_XMLAttribute_SetAttribute(uVar10, uVar4);
       goto SUB_00f0df3e;
     }
-    pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+    pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
     if ((pcVar5 == 0) || (*pcVar5 == '\0')) {
-      uVar10 = (*(uint32_t *)((char *)this + 0xd8));
+      uVar10 = (*(uint32_t *)((char *)thAt<0xd8>(this)));
       uVar11 = ui01_db((double)ui01_asf(uVar10));
       uVar4 = (uint32_t)((uint64_t)uVar11 >> 0x20);
       iVar3 = ui01_aeabi_dcmpge((int)uVar11, uVar4, uRam00f0eb70, uRam00f0eb74);
@@ -483,14 +484,14 @@ int FontString::Save(tinyxml2::XMLElement* p1, bool b2)
       iVar3 = iRam00f0eb90 + 0xf0e978;
     }
     else {
-      if ((*(int8_t *)((char *)this + 0x5)) == '\0') {
+      if ((*(int8_t *)((char *)thAt<0x5>(this))) == '\0') {
         pcVar5 = (char *)stub_stub_func_0x00f0df3e();
       }
       iVar3 = **(int **)(iVar7 + iRam00f0eb7c);
       auStack_a0[0] = stub_stub_FixedString_insert(pcVar5, 0xffffffff);
       iVar3 = stub_stub_func_0x00f08558(iVar3 + 0x38,auStack_a0);
       stub_stub_FixedString_release(auStack_a0[0]);
-      uVar10 = (*(uint32_t *)((char *)this + 0xd8));
+      uVar10 = (*(uint32_t *)((char *)thAt<0xd8>(this)));
       iVar3 = (ui01_asf(uVar10) == ui01_asf(*(uint32_t *)(*(int *)(iVar3 + 0x14) + 0xd8)));
       if (iVar3 != 0) goto SUB_00f0df3e;
       uVar11 = ui01_db((double)ui01_asf(uVar10));
@@ -508,24 +509,24 @@ SUB_00f0df3e:
     iVar8 = iRam00f0e090 + 0xf0df46;
     iVar3 = stub_stub_XMLElement_Attribute(iVar2, iVar8, 0);
     if (iVar3 == 0) {
-      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       if ((pcVar5 == 0) || (*pcVar5 == '\0')) {
-        if ((*(int8_t *)((char *)this + 0xa2)) != '\0') {
+        if ((*(int8_t *)((char *)thAt<0xa2>(this))) != '\0') {
           stub_stub_func_0x00f0df66();
         }
         uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iRam00f0eb84 + 0xf0e896);
         stub_stub_XMLAttribute_SetAttribute_2(uVar4, iRam00f0eb88 + 0xf0e89e);
       }
       else {
-        if ((*(int8_t *)((char *)this + 0x5)) == '\0') {
+        if ((*(int8_t *)((char *)thAt<0x5>(this))) == '\0') {
           pcVar5 = (char *)stub_stub_func_0x00f0df66();
         }
         iVar3 = **(int **)(iVar7 + iRam00f0eb7c);
         auStack_a0[0] = stub_stub_FixedString_insert(pcVar5, 0xffffffff);
         iVar3 = stub_stub_func_0x00f08558(iVar3 + 0x38,auStack_a0);
         stub_stub_FixedString_release(auStack_a0[0]);
-        if (*(char *)(*(int *)(iVar3 + 0x14) + 0xa2) != (*(int8_t *)((char *)this + 0xa2))) {
-          if ((*(int8_t *)((char *)this + 0xa2)) != '\0') {
+        if (*(char *)(*(int *)(iVar3 + 0x14) + 0xa2) != (*(int8_t *)((char *)thAt<0xa2>(this)))) {
+          if ((*(int8_t *)((char *)thAt<0xa2>(this))) != '\0') {
             stub_stub_func_0x00f0df66();
           }
           uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iVar8);
@@ -534,7 +535,7 @@ SUB_00f0df3e:
       }
     }
     else {
-      uVar1 = (*(uint32_t *)((char *)this + 0xa2));
+      uVar1 = (*(uint32_t *)((char *)thAt<0xa2>(this)));
       uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iVar8);
       stub_stub_XMLAttribute_SetAttribute_3(uVar4, uVar1);
     }
@@ -543,7 +544,7 @@ SUB_00f0df3e:
     if (iVar3 == 0) {
       stub_stub_func_0x00f0ee78();
     }
-    iVar3 = (*(int32_t *)((char *)this + 0xc8));
+    iVar3 = (*(int32_t *)((char *)thAt<0xc8>(this)));
     if (iVar3 == 1) {
       stub_stub_func_0x00f0f0b6(iVar2,iVar8);
       iVar3 = extraout_r3_05;
@@ -558,7 +559,7 @@ SUB_00f0df3e:
     if (iVar3 == 0) {
       stub_stub_func_0x00f0ede2();
     }
-    iVar3 = (*(int32_t *)((char *)this + 0xc4));
+    iVar3 = (*(int32_t *)((char *)thAt<0xc4>(this)));
     if (iVar3 == 1) {
       stub_stub_func_0x00f0f0a6(iVar2,iVar8);
       iVar3 = extraout_r3_06;
@@ -571,21 +572,21 @@ SUB_00f0df3e:
     iVar8 = iRam00f0e0a4 + 0xf0dfe2;
     iVar3 = stub_stub_XMLElement_Attribute(iVar2, iVar8, 0);
     if (iVar3 == 0) {
-      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       if ((pcVar5 == 0) || (*pcVar5 == '\0')) {
-        iVar3 = (*(int32_t *)((char *)this + 0xb8));
+        iVar3 = (*(int32_t *)((char *)thAt<0xb8>(this)));
         if (*(int *)(iVar3 + -0xc) == 0) {
           stub_stub_func_0x00f0e000();
         }
         uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iRam00f0eb78 + 0xf0e80e);
         stub_stub_XMLAttribute_SetAttribute_2(uVar4, iVar3);
       }
-      else if ((*(int8_t *)((char *)this + 0x5)) != '\0') {
+      else if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
         iVar3 = **(int **)(iVar7 + iRam00f0e7a8);
         auStack_a0[0] = stub_stub_FixedString_insert(pcVar5, 0xffffffff);
         iVar3 = stub_stub_func_0x00f08558(iVar3 + 0x38,auStack_a0);
         stub_stub_FixedString_release(auStack_a0[0]);
-        iVar8 = (*(int32_t *)((char *)this + 0xb8));
+        iVar8 = (*(int32_t *)((char *)thAt<0xb8>(this)));
         iVar7 = *(int *)(iVar8 + -0xc);
         if (iVar7 == *(int *)(*(int *)(*(int *)(iVar3 + 0x14) + 0xb8) + -0xc)) {
           stub_stub_func_0x00f0f184();
@@ -597,7 +598,7 @@ SUB_00f0df3e:
       }
     }
     else {
-      uVar10 = (*(uint32_t *)((char *)this + 0xb8));
+      uVar10 = (*(uint32_t *)((char *)thAt<0xb8>(this)));
       uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iVar8);
       stub_stub_XMLAttribute_SetAttribute_2(uVar4, uVar10);
     }
@@ -606,23 +607,23 @@ SUB_00f0df3e:
     if (iVar3 == 0) {
       stub_stub_func_0x00f0ef8c();
     }
-    r53_sprintf(auStack_a0,iRam00f0e0ac + 0xf0e022,(*(uint32_t *)((char *)this + 0xac)));
+    r53_sprintf(auStack_a0,iRam00f0e0ac + 0xf0e022,(*(uint32_t *)((char *)thAt<0xac>(this))));
     uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iVar7);
     stub_stub_XMLAttribute_SetAttribute_2(uVar4, auStack_a0);
     return (int)(iVar2);
   }
-  pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+  pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
   if (pcVar5 == 0) {
-    iVar3 = (*(int32_t *)((char *)this + 0xbc));
+    iVar3 = (*(int32_t *)((char *)thAt<0xbc>(this)));
     if (*(int *)(iVar3 + -0xc) != 0) {
 LAB_00f0da20:
       uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iRam00f0dcd4 + 0xf0da28);
       stub_stub_XMLAttribute_SetAttribute_2(uVar4, iVar3);
-      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
 LAB_00f0da32:
       if (pcVar5 != 0) goto LAB_00f0da38;
     }
-    sVar6 = (*(int16_t *)((char *)this + 0xcc));
+    sVar6 = (*(int16_t *)((char *)thAt<0xcc>(this)));
     if (sVar6 != 0) {
 LAB_00f0da4c:
       iVar3 = (int)sVar6;
@@ -640,15 +641,15 @@ LAB_00f0da4c:
 LAB_00f0da68:
       if (pcVar5 != 0) goto LAB_00f0da6e;
     }
-    if ((*(int8_t *)((char *)this + 0xdc)) != '\0') {
+    if ((*(int8_t *)((char *)thAt<0xdc>(this))) != '\0') {
 LAB_00f0dd82:
       uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iRam00f0e050 + 0xf0dd8a);
       stub_stub_XMLAttribute_SetAttribute_2(uVar4, iRam00f0e054 + 0xf0dd92);
-      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       goto SUB_00f0da84;
     }
 LAB_00f0e0d4:
-    uVar10 = (*(uint32_t *)((char *)this + 0x108));
+    uVar10 = (*(uint32_t *)((char *)thAt<0x108>(this)));
     uVar11 = ui01_db((double)ui01_asf(uVar10));
     uVar4 = (uint32_t)((uint64_t)uVar11 >> 0x20);
     iVar3 = ui01_aeabi_dcmpge((int)uVar11, uVar4, uRam00f0e408, uRam00f0e40c);
@@ -658,30 +659,30 @@ LAB_00f0e1f4:
       uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iRam00f0e428 + 0xf0e1fc);
       uVar10 = ((int32_t)ui01_asf(uVar10));
       stub_stub_XMLAttribute_SetAttribute(uVar4, uVar10);
-      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       goto SUB_00f0dac8;
     }
 LAB_00f0e104:
-    if ((*(int8_t *)((char *)this + 0xaf)) != -1) {
+    if ((*(int8_t *)((char *)thAt<0xaf>(this))) != -1) {
 LAB_00f0dae2:
       r52_memset(auStack_a0,0,0x80);
       r53_sprintf(auStack_a0,iRam00f0dcd8 + 0xf0daf6,0);
       uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iRam00f0dcdc + 0xf0db02);
       stub_stub_XMLAttribute_SetAttribute_2(uVar4, auStack_a0);
-      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       goto LAB_00f0db0c;
     }
 LAB_00f0e10e:
-    if (*(int *)(iRam00f0e410 + 0xf0e118) != (*(int32_t *)((char *)this + 0xb0))) {
+    if (*(int *)(iRam00f0e410 + 0xf0e118) != (*(int32_t *)((char *)thAt<0xb0>(this)))) {
 LAB_00f0db2c:
       r53_sprintf(auStack_a0,iRam00f0dce4 + 0xf0db36);
       uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iRam00f0dce8 + 0xf0db40);
       stub_stub_XMLAttribute_SetAttribute_2(uVar4, auStack_a0);
-      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       goto LAB_00f0db4a;
     }
 LAB_00f0e11e:
-    uVar10 = (*(uint32_t *)((char *)this + 0xd8));
+    uVar10 = (*(uint32_t *)((char *)thAt<0xd8>(this)));
     uVar11 = ui01_db((double)ui01_asf(uVar10));
     uVar4 = (uint32_t)((uint64_t)uVar11 >> 0x20);
     iVar3 = ui01_aeabi_dcmpge((int)uVar11, uVar4, uRam00f0e408, uRam00f0e40c);
@@ -691,28 +692,28 @@ LAB_00f0e1d6:
       uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iRam00f0e424 + 0xf0e1de);
       uVar10 = ((int32_t)ui01_asf(uVar10));
       stub_stub_XMLAttribute_SetAttribute(uVar4, uVar10);
-      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       goto LAB_00f0db8c;
     }
 LAB_00f0e14a:
-    if ((*(int8_t *)((char *)this + 0xa2)) == '\0') {
+    if ((*(int8_t *)((char *)thAt<0xa2>(this))) == '\0') {
 LAB_00f0dd6c:
       uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iRam00f0e048 + 0xf0dd74);
       stub_stub_XMLAttribute_SetAttribute_2(uVar4, iRam00f0e04c + 0xf0dd7c);
-      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       goto LAB_00f0dba8;
     }
 LAB_00f0e154:
-    iVar3 = (*(int32_t *)((char *)this + 0xb8));
+    iVar3 = (*(int32_t *)((char *)thAt<0xb8>(this)));
     if (*(int *)(iVar3 + -0xc) != 0) {
 LAB_00f0ddb6:
       uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iRam00f0e060 + 0xf0ddbe);
       stub_stub_XMLAttribute_SetAttribute_2(uVar4, iVar3);
-      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       goto LAB_00f0dbca;
     }
 LAB_00f0e164:
-    iVar3 = (*(int32_t *)((char *)this + 0xc8));
+    iVar3 = (*(int32_t *)((char *)thAt<0xc8>(this)));
     if (iVar3 != 0) {
 LAB_00f0dd98:
       iVar8 = iVar2;
@@ -721,31 +722,31 @@ LAB_00f0dd98:
       }
       uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(iVar8, iRam00f0e058 + 0xf0dda8);
       stub_stub_XMLAttribute_SetAttribute_2(uVar4, iRam00f0e05c + 0xf0ddb0);
-      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
 LAB_00f0dbe4:
       if (pcVar5 != 0) goto LAB_00f0dbea;
     }
-    iVar3 = (*(int32_t *)((char *)this + 0xc4));
+    iVar3 = (*(int32_t *)((char *)thAt<0xc4>(this)));
     if (iVar3 == 0) goto LAB_00f0e178;
   }
   else {
     if (*pcVar5 == '\0') {
-      iVar3 = (*(int32_t *)((char *)this + 0xbc));
+      iVar3 = (*(int32_t *)((char *)thAt<0xbc>(this)));
       if (*(int *)(iVar3 + -0xc) != 0) goto LAB_00f0da20;
 LAB_00f0da38:
       if (*pcVar5 != '\0') {
         stub_stub_func_0x00f0e68c();
       }
-      sVar6 = (*(int16_t *)((char *)this + 0xcc));
+      sVar6 = (*(int16_t *)((char *)thAt<0xcc>(this)));
       if (sVar6 != 0) goto LAB_00f0da4c;
       goto LAB_00f0da68;
     }
-    if ((*(int8_t *)((char *)this + 0x5)) != '\0') {
+    if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
       iVar3 = **(int **)(iVar7 + iRam00f0e040);
       auStack_a0[0] = stub_stub_FixedString_insert(pcVar5, 0xffffffff);
       iVar3 = stub_stub_func_0x00f08558(iVar3 + 0x38,auStack_a0);
       stub_stub_FixedString_release(auStack_a0[0]);
-      iVar9 = (*(int32_t *)((char *)this + 0xbc));
+      iVar9 = (*(int32_t *)((char *)thAt<0xbc>(this)));
       iVar8 = *(int *)(iVar9 + -0xc);
       if (iVar8 == *(int *)(*(int *)(*(int *)(iVar3 + 0x14) + 0xbc) + -0xc)) {
         stub_stub_func_0x00f0f090();
@@ -754,33 +755,33 @@ LAB_00f0da38:
         uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iRam00f0e044 + 0xf0dd60);
         stub_stub_XMLAttribute_SetAttribute_2(uVar4, iVar9);
       }
-      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       goto LAB_00f0da32;
     }
 LAB_00f0da6e:
     if (*pcVar5 == '\0') {
-      if ((*(int8_t *)((char *)this + 0xdc)) != '\0') goto LAB_00f0dd82;
+      if ((*(int8_t *)((char *)thAt<0xdc>(this))) != '\0') goto LAB_00f0dd82;
     }
     else {
-      if ((*(int8_t *)((char *)this + 0x5)) == '\0') {
+      if ((*(int8_t *)((char *)thAt<0x5>(this))) == '\0') {
         stub_stub_func_0x00f0da8a();
       }
       iVar3 = **(int **)(iVar7 + iRam00f0e42c);
       auStack_a0[0] = stub_stub_FixedString_insert(pcVar5, 0xffffffff);
       iVar3 = stub_stub_func_0x00f08558(iVar3 + 0x38,auStack_a0);
       stub_stub_FixedString_release(auStack_a0[0]);
-      if (((*(int8_t *)((char *)this + 0xdc)) != *(char *)(*(int *)(iVar3 + 0x14) + 0xdc)) &&
-         ((*(int8_t *)((char *)this + 0xdc)) != '\0')) {
+      if (((*(int8_t *)((char *)thAt<0xdc>(this))) != *(char *)(*(int *)(iVar3 + 0x14) + 0xdc)) &&
+         ((*(int8_t *)((char *)thAt<0xdc>(this))) != '\0')) {
         stub_stub_func_0x00f0ebd4();
       }
-      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
     }
 SUB_00f0da84:
     if (pcVar5 == 0) goto LAB_00f0e0d4;
     if (*pcVar5 != '\0') {
       stub_stub_func_0x00f0e328();
     }
-    uVar10 = (*(uint32_t *)((char *)this + 0x108));
+    uVar10 = (*(uint32_t *)((char *)thAt<0x108>(this)));
     uVar11 = ui01_db((double)ui01_asf(uVar10));
     uVar4 = (uint32_t)((uint64_t)uVar11 >> 0x20);
     iVar3 = ui01_aeabi_dcmpge((int)uVar11, uVar4, uRam00f0dcc8, uRam00f0dccc);
@@ -792,19 +793,19 @@ SUB_00f0dac8:
     if (*pcVar5 != '\0') {
       stub_stub_func_0x00f0e2ba();
     }
-    if ((*(int8_t *)((char *)this + 0xaf)) != -1) goto LAB_00f0dae2;
+    if ((*(int8_t *)((char *)thAt<0xaf>(this))) != -1) goto LAB_00f0dae2;
 LAB_00f0db0c:
     if (pcVar5 == 0) goto LAB_00f0e10e;
     if (*pcVar5 != '\0') {
       stub_stub_func_0x00f0e4fe();
     }
-    if (*(int *)(iRam00f0dce0 + 0xf0db28) != (*(int32_t *)((char *)this + 0xb0))) goto LAB_00f0db2c;
+    if (*(int *)(iRam00f0dce0 + 0xf0db28) != (*(int32_t *)((char *)thAt<0xb0>(this)))) goto LAB_00f0db2c;
 LAB_00f0db4a:
     if (pcVar5 == 0) goto LAB_00f0e11e;
     if (*pcVar5 != '\0') {
       stub_stub_func_0x00f0e566();
     }
-    uVar10 = (*(uint32_t *)((char *)this + 0xd8));
+    uVar10 = (*(uint32_t *)((char *)thAt<0xd8>(this)));
     uVar11 = ui01_db((double)ui01_asf(uVar10));
     uVar4 = (uint32_t)((uint64_t)uVar11 >> 0x20);
     iVar3 = ui01_aeabi_dcmpge((int)uVar11, uVar4, uRam00f0dcc8, uRam00f0dccc);
@@ -816,27 +817,27 @@ LAB_00f0db8c:
     if (*pcVar5 != '\0') {
       stub_stub_func_0x00f0e4a6();
     }
-    if ((*(int8_t *)((char *)this + 0xa2)) == '\0') goto LAB_00f0dd6c;
+    if ((*(int8_t *)((char *)thAt<0xa2>(this))) == '\0') goto LAB_00f0dd6c;
 LAB_00f0dba8:
     if (pcVar5 == 0) goto LAB_00f0e154;
     if (*pcVar5 != '\0') {
       stub_stub_func_0x00f0e3a0();
     }
-    iVar3 = (*(int32_t *)((char *)this + 0xb8));
+    iVar3 = (*(int32_t *)((char *)thAt<0xb8>(this)));
     if (*(int *)(iVar3 + -0xc) != 0) goto LAB_00f0ddb6;
 LAB_00f0dbca:
     if (pcVar5 == 0) goto LAB_00f0e164;
     if (*pcVar5 == '\0') {
-      iVar3 = (*(int32_t *)((char *)this + 0xc8));
+      iVar3 = (*(int32_t *)((char *)thAt<0xc8>(this)));
       if (iVar3 == 0) goto LAB_00f0dbe4;
       goto LAB_00f0dd98;
     }
-    if ((*(int8_t *)((char *)this + 0x5)) != '\0') {
+    if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
       iVar3 = **(int **)(iVar7 + iRam00f0e42c);
       auStack_a0[0] = stub_stub_FixedString_insert(pcVar5, 0xffffffff);
       iVar3 = stub_stub_func_0x00f08558(iVar3 + 0x38,auStack_a0);
       stub_stub_FixedString_release(auStack_a0[0]);
-      iVar8 = (*(int32_t *)((char *)this + 0xc8));
+      iVar8 = (*(int32_t *)((char *)thAt<0xc8>(this)));
       if ((iVar8 != *(int *)(*(int *)(iVar3 + 0x14) + 200)) && (iVar8 != 0)) {
         iVar3 = iVar2;
         if (iVar8 == 1) {
@@ -845,14 +846,14 @@ LAB_00f0dbca:
         uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(iVar3, iRam00f0e430 + 0xf0e2ac);
         stub_stub_XMLAttribute_SetAttribute_2(uVar4, iRam00f0e434 + 0xf0e2b4);
       }
-      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       goto LAB_00f0dbe4;
     }
 LAB_00f0dbea:
     if (*pcVar5 != '\0') {
       stub_stub_func_0x00f0e448();
     }
-    iVar3 = (*(int32_t *)((char *)this + 0xc4));
+    iVar3 = (*(int32_t *)((char *)thAt<0xc4>(this)));
     if (iVar3 == 0) {
       stub_stub_func_0x00f0e5dc();
       iVar3 = extraout_r3_02;
@@ -864,45 +865,45 @@ LAB_00f0dbea:
   }
   uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(iVar8, iRam00f0dcec + 0xf0dc12);
   stub_stub_XMLAttribute_SetAttribute_2(uVar4, iRam00f0dcf0 + 0xf0dc1a);
-  pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+  pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
   if ((pcVar5 != 0) && (*pcVar5 != '\0')) {
-    if ((*(int8_t *)((char *)this + 0x5)) == '\0') {
+    if ((*(int8_t *)((char *)thAt<0x5>(this))) == '\0') {
       return (int)(iVar2);
     }
     iVar3 = **(int **)(iVar7 + iRam00f0dcf4);
     auStack_a0[0] = stub_stub_FixedString_insert(pcVar5, 0xffffffff);
     iVar3 = stub_stub_func_0x00f08558(iVar3 + 0x38,auStack_a0);
     stub_stub_FixedString_release(auStack_a0[0]);
-    if ((*(int32_t *)((char *)this + 0xac)) == *(int *)(*(int *)(iVar3 + 0x14) + 0xac)) {
+    if ((*(int32_t *)((char *)thAt<0xac>(this))) == *(int *)(*(int *)(iVar3 + 0x14) + 0xac)) {
       return (int)(iVar2);
     }
-    if ((*(int32_t *)((char *)this + 0xac)) == -1) {
+    if ((*(int32_t *)((char *)thAt<0xac>(this))) == -1) {
       return (int)(iVar2);
     }
     uVar4 = stub_stub_XMLDocument_NewElement(*(uint32_t *)(iVar2 + 4), iRam00f0dcf8 + 0xf0dc76);
     stub_stub_XMLNode_InsertEndChild(iVar2, uVar4);
-    uVar1 = (*(uint32_t *)((char *)this + 0xae));
+    uVar1 = (*(uint32_t *)((char *)thAt<0xae>(this)));
     uVar10 = stub_stub_XMLElement_FindOrCreateAttribute(uVar4, iRam00f0dcfc + 0xf0dc90);
     stub_stub_XMLAttribute_SetAttribute(uVar10, uVar1);
-    uVar1 = (*(uint32_t *)((char *)this + 0xad));
+    uVar1 = (*(uint32_t *)((char *)thAt<0xad>(this)));
     uVar10 = stub_stub_XMLElement_FindOrCreateAttribute(uVar4, iRam00f0dd00 + 0xf0dca6);
     stub_stub_XMLAttribute_SetAttribute(uVar10, uVar1);
-    uVar1 = (*(uint32_t *)((char *)this + 0xac));
+    uVar1 = (*(uint32_t *)((char *)thAt<0xac>(this)));
     uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(uVar4, iRam00f0dd04 + 0xf0dcb8);
     stub_stub_XMLAttribute_SetAttribute(uVar4, uVar1);
     return (int)(iVar2);
   }
 LAB_00f0e178:
-  if ((*(int32_t *)((char *)this + 0xac)) != -1) {
+  if ((*(int32_t *)((char *)thAt<0xac>(this))) != -1) {
     uVar4 = stub_stub_XMLDocument_NewElement(*(uint32_t *)(iVar2 + 4), iRam00f0e414 + 0xf0e18a);
     stub_stub_XMLNode_InsertEndChild(iVar2, uVar4);
-    uVar1 = (*(uint32_t *)((char *)this + 0xae));
+    uVar1 = (*(uint32_t *)((char *)thAt<0xae>(this)));
     uVar10 = stub_stub_XMLElement_FindOrCreateAttribute(uVar4, iRam00f0e418 + 0xf0e1a2);
     stub_stub_XMLAttribute_SetAttribute(uVar10, uVar1);
-    uVar1 = (*(uint32_t *)((char *)this + 0xad));
+    uVar1 = (*(uint32_t *)((char *)thAt<0xad>(this)));
     uVar10 = stub_stub_XMLElement_FindOrCreateAttribute(uVar4, iRam00f0e41c + 0xf0e1b6);
     stub_stub_XMLAttribute_SetAttribute(uVar10, uVar1);
-    uVar1 = (*(uint32_t *)((char *)this + 0xac));
+    uVar1 = (*(uint32_t *)((char *)thAt<0xac>(this)));
     uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(uVar4, iRam00f0e420 + 0xf0e1ca);
     stub_stub_XMLAttribute_SetAttribute(uVar4, uVar1);
   }
@@ -919,34 +920,34 @@ void FontString::CopyMembers(FontString* p1)
 
   if (__b_p1 != 0) {
     stub_stub_LayoutFrame_CopyMembers();
-    *(uint32_t *)(__b_p1 + 0xa4) = (*(uint32_t *)((char *)this + 0xa4));
-    *(uint32_t *)(__b_p1 + 0xa8) = (*(uint32_t *)((char *)this + 0xa8));
-    *(uint32_t *)(__b_p1 + 0xac) = (*(uint32_t *)((char *)this + 0xac));
-    uVar1 = (*(uint32_t *)((char *)this + 0xb0));
+    *(uint32_t *)(__b_p1 + 0xa4) = (*(uint32_t *)((char *)thAt<0xa4>(this)));
+    *(uint32_t *)(__b_p1 + 0xa8) = (*(uint32_t *)((char *)thAt<0xa8>(this)));
+    *(uint32_t *)(__b_p1 + 0xac) = (*(uint32_t *)((char *)thAt<0xac>(this)));
+    uVar1 = (*(uint32_t *)((char *)thAt<0xb0>(this)));
     *(uint32_t *)(__b_p1 + 0xb0) = uVar1;
     stub_stub_func_0x01871e84(__b_p1 + 0xb4,((uintptr_t)this) + 0xb4,uVar1,0xb0,v3);
     stub_stub_func_0x01871e84(__b_p1 + 0xb8,((uintptr_t)this) + 0xb8);
     stub_stub_func_0x01871e84(__b_p1 + 0xbc,((uintptr_t)this) + 0xbc);
-    *(uint32_t *)(__b_p1 + 0xc0) = (*(uint32_t *)((char *)this + 0xc0));
-    *(uint8_t *)(__b_p1 + 0xa0) = (*(uint32_t *)((char *)this + 0xa0));
-    *(uint8_t *)(__b_p1 + 0xa1) = (*(uint32_t *)((char *)this + 0xa1));
-    *(uint32_t *)(__b_p1 + 0xc4) = (*(uint32_t *)((char *)this + 0xc4));
-    *(uint32_t *)(__b_p1 + 200) = (*(uint32_t *)((char *)this + 0xc8));
-    *(uint16_t *)(__b_p1 + 0xcc) = (*(uint32_t *)((char *)this + 0xcc));
-    *(uint32_t *)(__b_p1 + 0xd8) = (*(uint32_t *)((char *)this + 0xd8));
-    *(uint32_t *)(__b_p1 + 0xe4) = (*(uint32_t *)((char *)this + 0xe4));
-    *(uint32_t *)(__b_p1 + 0xe8) = (*(uint32_t *)((char *)this + 0xe8));
-    *(uint8_t *)(__b_p1 + 0xdc) = (*(uint32_t *)((char *)this + 0xdc));
-    *(uint8_t *)(__b_p1 + 0xe0) = (*(uint32_t *)((char *)this + 0xe0));
-    *(uint32_t *)(__b_p1 + 0xec) = (*(uint32_t *)((char *)this + 0xec));
-    *(uint8_t *)(__b_p1 + 0xdd) = (*(uint32_t *)((char *)this + 0xdd));
-    *(uint32_t *)(__b_p1 + 0xf0) = (*(uint32_t *)((char *)this + 0xf0));
-    *(uint32_t *)(__b_p1 + 0xf4) = (*(uint32_t *)((char *)this + 0xf4));
-    *(uint32_t *)(__b_p1 + 0x108) = (*(uint32_t *)((char *)this + 0x108));
-    *(uint32_t *)(__b_p1 + 0x110) = (*(uint32_t *)((char *)this + 0x110));
-    *(uint32_t *)(__b_p1 + 0x11c) = (*(uint32_t *)((char *)this + 0x11c));
-    *(uint32_t *)(__b_p1 + 0xd0) = (*(uint32_t *)((char *)this + 0xd0));
-    *(uint32_t *)(__b_p1 + 0xd4) = (*(uint32_t *)((char *)this + 0xd4));
+    *(uint32_t *)(__b_p1 + 0xc0) = (*(uint32_t *)((char *)thAt<0xc0>(this)));
+    *(uint8_t *)(__b_p1 + 0xa0) = (*(uint32_t *)((char *)thAt<0xa0>(this)));
+    *(uint8_t *)(__b_p1 + 0xa1) = (*(uint32_t *)((char *)thAt<0xa1>(this)));
+    *(uint32_t *)(__b_p1 + 0xc4) = (*(uint32_t *)((char *)thAt<0xc4>(this)));
+    *(uint32_t *)(__b_p1 + 200) = (*(uint32_t *)((char *)thAt<0xc8>(this)));
+    *(uint16_t *)(__b_p1 + 0xcc) = (*(uint32_t *)((char *)thAt<0xcc>(this)));
+    *(uint32_t *)(__b_p1 + 0xd8) = (*(uint32_t *)((char *)thAt<0xd8>(this)));
+    *(uint32_t *)(__b_p1 + 0xe4) = (*(uint32_t *)((char *)thAt<0xe4>(this)));
+    *(uint32_t *)(__b_p1 + 0xe8) = (*(uint32_t *)((char *)thAt<0xe8>(this)));
+    *(uint8_t *)(__b_p1 + 0xdc) = (*(uint32_t *)((char *)thAt<0xdc>(this)));
+    *(uint8_t *)(__b_p1 + 0xe0) = (*(uint32_t *)((char *)thAt<0xe0>(this)));
+    *(uint32_t *)(__b_p1 + 0xec) = (*(uint32_t *)((char *)thAt<0xec>(this)));
+    *(uint8_t *)(__b_p1 + 0xdd) = (*(uint32_t *)((char *)thAt<0xdd>(this)));
+    *(uint32_t *)(__b_p1 + 0xf0) = (*(uint32_t *)((char *)thAt<0xf0>(this)));
+    *(uint32_t *)(__b_p1 + 0xf4) = (*(uint32_t *)((char *)thAt<0xf4>(this)));
+    *(uint32_t *)(__b_p1 + 0x108) = (*(uint32_t *)((char *)thAt<0x108>(this)));
+    *(uint32_t *)(__b_p1 + 0x110) = (*(uint32_t *)((char *)thAt<0x110>(this)));
+    *(uint32_t *)(__b_p1 + 0x11c) = (*(uint32_t *)((char *)thAt<0x11c>(this)));
+    *(uint32_t *)(__b_p1 + 0xd0) = (*(uint32_t *)((char *)thAt<0xd0>(this)));
+    *(uint32_t *)(__b_p1 + 0xd4) = (*(uint32_t *)((char *)thAt<0xd4>(this)));
   }
   return;
 }
@@ -954,7 +955,7 @@ void FontString::CopyMembers(FontString* p1)
 // ---- GetAngle @ 00f0d5c0
 undefined4 FontString::GetAngle()
 {
-  return (undefined4)((*(uint32_t *)((char *)this + 0x108)));
+  return (undefined4)((*(uint32_t *)((char *)thAt<0x108>(this))));
 }
 
 // ---- GetBlendAlpha @ 00f0d5a0
@@ -962,7 +963,7 @@ void FontString::GetBlendAlpha()
 {
   uint32_t uVar1;
 
-  uVar1 = ui01_fb((float)(uint32_t)((*(uint32_t *)((char *)this + 0xaf))));
+  uVar1 = ui01_fb((float)(uint32_t)((*(uint32_t *)((char *)thAt<0xaf>(this)))));
   ui01_fb(ui01_asf(uVar1) / ui01_asf(uRam00f0d5b4));
   return;
 }
@@ -970,19 +971,19 @@ void FontString::GetBlendAlpha()
 // ---- GetScale @ 00f0d598
 undefined4 FontString::GetScale()
 {
-  return (undefined4)((*(uint32_t *)((char *)this + 0xec)));
+  return (undefined4)((*(uint32_t *)((char *)thAt<0xec>(this))));
 }
 
 // ---- GetText @ 00f0ccc8
 undefined4 FontString::GetText()
 {
-  return (undefined4)((*(uint32_t *)((char *)this + 0xb4)));
+  return (undefined4)((*(uint32_t *)((char *)thAt<0xb4>(this))));
 }
 
 // ---- GetTextColor @ 00f0d230
 undefined4 FontString::GetTextColor()
 {
-  return (undefined4)((*(uint32_t *)((char *)this + 0xac)));
+  return (undefined4)((*(uint32_t *)((char *)thAt<0xac>(this))));
 }
 
 // ---- GetTextExtentFitInWidth @ 00f0cc50
@@ -1001,7 +1002,7 @@ void FontString::GetTextExtentFitInWidth(char const* p1, int n2, bool b3, int n4
   uint32_t uStack_24;
 
   iVar4 = iRam00f0ccc4;
-  iVar1 = reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f0ccc0 + 0xf0cc66))->getUIFontByIndex((*(uint32_t *)((char *)this + 0xa4)));
+  iVar1 = reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f0ccc0 + 0xf0cc66))->getUIFontByIndex((*(uint32_t *)((char *)thAt<0xa4>(this))));
   piVar6 = (int *)**(uint32_t **)(iVar4 + 0xf0cc7a);
   iVar4 = *piVar6;
   uVar5 = *(uint32_t *)(iVar1 + 0x14);
@@ -1021,10 +1022,10 @@ undefined4 FontString::GetTextExtentHeight(char const* p1)
   uint8_t auStack_18 [4];
   uint32_t auStack_14 [2];
 
-  iVar1 = reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f0cc48 + 0xf0cc0c))->getUIFontByIndex((*(uint32_t *)((char *)this + 0xa4)));
+  iVar1 = reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f0cc48 + 0xf0cc0c))->getUIFontByIndex((*(uint32_t *)((char *)thAt<0xa4>(this))));
   ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f0cc4c + 0xf0cc26) + 0x38)))
             ((int *)**(uint32_t **)(iRam00f0cc4c + 0xf0cc26),*(uint32_t *)(iVar1 + 0x14),__b_p1
-             ,auStack_18,auStack_14,(*(uint32_t *)((char *)this + 0xa2)));
+             ,auStack_18,auStack_14,(*(uint32_t *)((char *)thAt<0xa2>(this))));
   stub_FloatToInt(auStack_14[0]);
   return (undefined4)0;
 }
@@ -1037,10 +1038,10 @@ undefined4 FontString::GetTextExtentWidth(char const* p1)
   uint32_t uStack_18;
   uint8_t auStack_14 [8];
 
-  iVar1 = reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f0cbfc + 0xf0cbc0))->getUIFontByIndex((*(uint32_t *)((char *)this + 0xa4)));
+  iVar1 = reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f0cbfc + 0xf0cbc0))->getUIFontByIndex((*(uint32_t *)((char *)thAt<0xa4>(this))));
   ((ui01_Fn)(*(void **)(*(int *)**(uint32_t **)(iRam00f0cc00 + 0xf0cbda) + 0x38)))
             ((int *)**(uint32_t **)(iRam00f0cc00 + 0xf0cbda),*(uint32_t *)(iVar1 + 0x14),__b_p1
-             ,&uStack_18,auStack_14,(*(uint32_t *)((char *)this + 0xa2)));
+             ,&uStack_18,auStack_14,(*(uint32_t *)((char *)thAt<0xa2>(this))));
   stub_FloatToInt(uStack_18);
   return (undefined4)0;
 }
@@ -1055,16 +1056,16 @@ void FontString::SetAngle(float arg1)
 // ---- SetBlendAlpha @ 00f0d264
 void FontString::SetBlendAlpha(float f)
 {
-  (*(uint8_t *)((char *)this + 0xaf)) = (uint8_t)(int32_t)(f * 255.0f);
+  (*(uint8_t *)((char *)thAt<0xaf>(this))) = (uint8_t)(int32_t)(f * 255.0f);
   return;
 }
 
 // ---- SetBufferTimer @ 00f0d250
 void FontString::SetBufferTimer(float f1, float f2)
 {
-  (*(uint8_t *)((char *)this + 0xdd)) = 1;
-  (*(uint32_t *)((char *)this + 0xf0)) = ui01_fb(f1);
-  (*(uint32_t *)((char *)this + 0xf4)) = ui01_fb(f2);
+  (*(uint8_t *)((char *)thAt<0xdd>(this))) = 1;
+  (*(uint32_t *)((char *)thAt<0xf0>(this))) = ui01_fb(f1);
+  (*(uint32_t *)((char *)thAt<0xf4>(this))) = ui01_fb(f2);
   return;
 }
 
@@ -1086,7 +1087,7 @@ void FontString::SetFontSize(int n1)
 // ---- SetFontStyle @ 00f0d6e4
 void FontString::SetFontStyle(short h1)
 {
-  (*(uint32_t *)((char *)this + 0xcc)) = h1;
+  (*(uint32_t *)((char *)thAt<0xcc>(this))) = h1;
   return;
 }
 
@@ -1116,11 +1117,11 @@ void FontString::SetFontType(char const* p1)
   }
   else {
     uVar1 = (uint32_t)reinterpret_cast<FrameManager *>((uintptr_t)*puVar4)->getUIFontIndexByName(p1);
-    (*(uint32_t *)((char *)this + 0xa4)) = uVar1;
-    (*(uint32_t *)((char *)this + 0xa8)) = uVar1;
+    (*(uint32_t *)((char *)thAt<0xa4>(this))) = uVar1;
+    (*(uint32_t *)((char *)thAt<0xa8>(this))) = uVar1;
     iVar3 = reinterpret_cast<FrameManager *>((uintptr_t)*puVar4)->getUIFontByIndex((int)uVar1);
-    (*(uint32_t *)((char *)this + 0xd0)) = (*(uint32_t *)(uintptr_t)(iVar3 + 0x14));
-    (*(uint32_t *)((char *)this + 0xd4)) = (*(uint32_t *)(uintptr_t)(iVar3 + 0x18));
+    (*(uint32_t *)((char *)thAt<0xd0>(this))) = (*(uint32_t *)(uintptr_t)(iVar3 + 0x14));
+    (*(uint32_t *)((char *)thAt<0xd4>(this))) = (*(uint32_t *)(uintptr_t)(iVar3 + 0x18));
   }
   return;
 }
@@ -1129,13 +1130,13 @@ void FontString::SetFontType(char const* p1)
 void FontString::SetGray(bool b1)
 {
   if (b1 == 0) {
-    if ((*(int32_t *)((char *)this + 0x110)) != 0) {
-      (*(int32_t *)((char *)this + 0xac)) = (*(int32_t *)((char *)this + 0x110));
+    if ((*(int32_t *)((char *)thAt<0x110>(this))) != 0) {
+      (*(int32_t *)((char *)thAt<0xac>(this))) = (*(int32_t *)((char *)thAt<0x110>(this)));
     }
   }
   else {
-    (*(uint32_t *)((char *)this + 0x110)) = (*(uint32_t *)((char *)this + 0xac));
-    (*(uint32_t *)((char *)this + 0xac)) = uRam00f0d6e0;
+    (*(uint32_t *)((char *)thAt<0x110>(this))) = (*(uint32_t *)((char *)thAt<0xac>(this)));
+    (*(uint32_t *)((char *)thAt<0xac>(this))) = uRam00f0d6e0;
   }
   return;
 }
@@ -1150,17 +1151,17 @@ void FontString::SetScale(float arg1)
 // ---- SetScrollNumber @ 00f0cb90
 void FontString::SetScrollNumber(unsigned int n1, unsigned int n2, float f3)
 {
-  (*(uint32_t *)((char *)this + 0xf8)) = n1;
-  (*(uint32_t *)((char *)this + 0xfc)) = n2;
-  (*(uint32_t *)((char *)this + 0x100)) = ui01_fb(f3);
-  (*(uint8_t *)((char *)this + 0xde)) = 1;
+  (*(uint32_t *)((char *)thAt<0xf8>(this))) = n1;
+  (*(uint32_t *)((char *)thAt<0xfc>(this))) = n2;
+  (*(uint32_t *)((char *)thAt<0x100>(this))) = ui01_fb(f3);
+  (*(uint8_t *)((char *)thAt<0xde>(this))) = 1;
   return;
 }
 
 // ---- SetScrollNumberWithUint @ 00f0cba8
 void FontString::SetScrollNumberWithUint(unsigned int n1, unsigned int n2, float f3)
 {
-  (*(uint8_t *)((char *)this + 0xdf)) = 1;
+  (*(uint8_t *)((char *)thAt<0xdf>(this))) = 1;
   reinterpret_cast<FontString *>(this)->SetScrollNumber(n1, n2, f3);
   return;
 }
@@ -1168,17 +1169,17 @@ void FontString::SetScrollNumberWithUint(unsigned int n1, unsigned int n2, float
 // ---- SetShadowBlendAlpha @ 00f0d280
 void FontString::SetShadowBlendAlpha(float f)
 {
-  (*(uint8_t *)((char *)this + 0xb3)) = (uint8_t)(int32_t)(f * 255.0f);
+  (*(uint8_t *)((char *)thAt<0xb3>(this))) = (uint8_t)(int32_t)(f * 255.0f);
   return;
 }
 
 // ---- SetShadowColor @ 00f0d238
 void FontString::SetShadowColor(int n1, int n2, int n3)
 {
-  (*(uint32_t *)((char *)this + 0xb0)) = n3;
-  (*(uint32_t *)((char *)this + 0xb1)) = n2;
-  (*(uint32_t *)((char *)this + 0xb2)) = n1;
-  (*(uint32_t *)((char *)this + 0xb3)) = 0xff;
+  (*(uint32_t *)((char *)thAt<0xb0>(this))) = n3;
+  (*(uint32_t *)((char *)thAt<0xb1>(this))) = n2;
+  (*(uint32_t *)((char *)thAt<0xb2>(this))) = n1;
+  (*(uint32_t *)((char *)thAt<0xb3>(this))) = 0xff;
   return;
 }
 
@@ -1200,7 +1201,7 @@ void FontString::SetText(char const* p1)
   else {
     uVar1 = r52_strlen(__b_p1);
     stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(this) + 0xb4,__b_p1,uVar1);
-    (*(uint32_t *)((char *)this + 0xd0)) = 0;
+    (*(uint32_t *)((char *)thAt<0xd0>(this))) = 0;
     iVar2 = reinterpret_cast<LayoutFrame *>(this)->GetParent();
     if ((iVar2 != 0) && (piVar3 = (int *)reinterpret_cast<LayoutFrame *>(this)->GetParentFrame(), piVar3 != 0)
        ) {
@@ -1271,19 +1272,19 @@ void FontString::SetTextColor(int n1, int n2, int n3)
   int iStack_30;
   int iStack_2c;
 
-  (*(uint32_t *)((char *)this + 0xac)) = n3;
-  (*(uint32_t *)((char *)this + 0xad)) = n2;
-  (*(uint32_t *)((char *)this + 0xae)) = n1;
-  (*(uint32_t *)((char *)this + 0xaf)) = 0xff;
-  uVar4 = (*(uint32_t *)((char *)this + 0xac));
-  (*(uint32_t *)((char *)this + 0x110)) = uVar4;
+  (*(uint32_t *)((char *)thAt<0xac>(this))) = n3;
+  (*(uint32_t *)((char *)thAt<0xad>(this))) = n2;
+  (*(uint32_t *)((char *)thAt<0xae>(this))) = n1;
+  (*(uint32_t *)((char *)thAt<0xaf>(this))) = 0xff;
+  uVar4 = (*(uint32_t *)((char *)thAt<0xac>(this)));
+  (*(uint32_t *)((char *)thAt<0x110>(this))) = uVar4;
   if (*(uint *)(*(int *)(**(int **)(iRam00f0d9b4 + 0xf0d814) + 0x38) + -0xc) < 3) {
     return;
   }
   iVar5 = ((uintptr_t)this) + 0x124;
-  if ((*(int32_t *)((char *)this + 0x128)) != 0) {
+  if ((*(int32_t *)((char *)thAt<0x128>(this))) != 0) {
     iVar2 = iVar5;
-    iVar7 = (*(int32_t *)((char *)this + 0x128));
+    iVar7 = (*(int32_t *)((char *)thAt<0x128>(this)));
     do {
       while (iVar6 = iVar7, uVar4 <= *(uint *)(iVar6 + 0x10)) {
         iVar2 = iVar6;
@@ -1296,18 +1297,18 @@ void FontString::SetTextColor(int n1, int n2, int n3)
     } while (*piVar1 != 0);
 LAB_00f0d856:
     if ((iVar5 != iVar6) && (*(uint *)(iVar6 + 0x10) <= uVar4)) {
-      (*(uint32_t *)((char *)this + 0xac)) = *(uint32_t *)(iVar6 + 0x14);
+      (*(uint32_t *)((char *)thAt<0xac>(this))) = *(uint32_t *)(iVar6 + 0x14);
       return;
     }
   }
   stub_stub_SkinTextColorLoader_processFontString(**(uint32_t **)(iRam00f0d9b8 + 0xf0d870), this);
-  if ((*(int32_t *)((char *)this + 0x128)) == 0) {
+  if ((*(int32_t *)((char *)thAt<0x128>(this))) == 0) {
 LAB_00f0d928:
     iVar2 = (uintptr_t)::operator new(0x18);
     *(uint *)(iVar2 + 0x10) = uVar4;
     *(uint32_t *)(iVar2 + 0x14) = 0;
-    if (((*(int32_t *)((char *)this + 0x134)) == 0) ||
-       (iVar3 = (*(int32_t *)((char *)this + 0x130)), uVar4 <= *(uint *)(iVar3 + 0x10))) {
+    if (((*(int32_t *)((char *)thAt<0x134>(this))) == 0) ||
+       (iVar3 = (*(int32_t *)((char *)thAt<0x130>(this))), uVar4 <= *(uint *)(iVar3 + 0x10))) {
       stub_stub_func_0x00f0d768(&iStack_30,((uintptr_t)this) + 0x120,iVar2 + 0x10);
       iVar6 = iStack_30;
 LAB_00f0d98e:
@@ -1328,7 +1329,7 @@ LAB_00f0d8e2:
     iVar7 = iVar2;
   }
   else {
-    iVar2 = (*(int32_t *)((char *)this + 0x128));
+    iVar2 = (*(int32_t *)((char *)thAt<0x128>(this)));
     iVar7 = iVar5;
     do {
       if (*(uint *)(iVar2 + 0x10) < uVar4) {
@@ -1347,7 +1348,7 @@ LAB_00f0d8e2:
     *(uint32_t *)(iVar2 + 0x14) = 0;
     iVar3 = iVar7;
     if (uVar4 < *(uint *)(iVar7 + 0x10)) {
-      if ((*(int32_t *)((char *)this + 0x12c)) != iVar7) {
+      if ((*(int32_t *)((char *)thAt<0x12c>(this))) != iVar7) {
         iVar3 = stub_stub_func_0x0185ebb0(iVar7);
         if (*(uint *)(iVar3 + 0x10) < uVar4) {
           if (*(int *)(iVar3 + 0xc) != 0) goto LAB_00f0d8e0;
@@ -1364,7 +1365,7 @@ LAB_00f0d8e0:
       goto LAB_00f0d8e2;
     }
     if (uVar4 <= *(uint *)(iVar7 + 0x10)) goto LAB_00f0d920;
-    if ((*(int32_t *)((char *)this + 0x130)) != iVar7) {
+    if ((*(int32_t *)((char *)thAt<0x130>(this))) != iVar7) {
       iVar6 = gnustl_abi::rb_next(iVar7);
       if (*(uint *)(iVar6 + 0x10) <= uVar4) goto LAB_00f0d998;
       if (*(int *)(iVar7 + 0xc) != 0) {
@@ -1377,9 +1378,9 @@ LAB_00f0d8ea:
     iVar7 = iVar2;
   }
   stub_stub_func_0x0185ec2c(bVar8,iVar7,iVar3,iVar5);
-  (*(int32_t *)((char *)this + 0x134)) = (*(int32_t *)((char *)this + 0x134)) + 1;
+  (*(int32_t *)((char *)thAt<0x134>(this))) = (*(int32_t *)((char *)thAt<0x134>(this))) + 1;
 LAB_00f0d90e:
-  *(uint32_t *)(iVar7 + 0x14) = (*(uint32_t *)((char *)this + 0xac));
+  *(uint32_t *)(iVar7 + 0x14) = (*(uint32_t *)((char *)thAt<0xac>(this)));
   return;
 }
 

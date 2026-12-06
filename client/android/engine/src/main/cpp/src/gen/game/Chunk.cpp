@@ -191,7 +191,7 @@ void Chunk::onNeighbourChunkEnterWorld(int, int, Chunk*)
 // ---- onNeighbourChunkLeaveWorld @ 009caf10
 void Chunk::onNeighbourChunkLeaveWorld(int arg1, int arg2, Chunk* arg3)
 {
-  (*(uint32_t *)(((char *)this + 0x528 + ((((arg2 + 1) * 3) + arg1) * 4)))) = 0;
+  (*(uint32_t *)(((char *)thAt<0x528>(this) + ((((arg2 + 1) * 3) + arg1) * 4)))) = 0;
   return;
 }
 

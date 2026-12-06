@@ -41,8 +41,42 @@ void ParticleNode::calWorldBounds()
 {
 }
 
-void ParticleNode::calculateUpdate(float)
+// ---- calculateUpdate @ 00f01dc8 ----
+void ParticleNode::calculateUpdate(float dt)
 {
+  /* 两张 0x130/0x12c 的比例系数先按 i2f -> fdiv(1.0f, x) -> fmul 展开, 再合成粒子朝向矩阵的
+   * 6 个分量 (+0x1e4..+0x200); 末段按发射周期累加 dt, 到 1.0f 时 f2iz 取整发射并清零累加器. */
+  float uVar1 = static_cast<float>(static_cast<int32_t>(f0130_u32));
+  uVar1 = 1.0f / uVar1;
+  uVar1 = uVar1 * f02d8_f32;
+  float uVar2 = static_cast<float>(static_cast<int32_t>(f012c_u32));
+  uVar2 = 1.0f / uVar2;
+  uVar2 = uVar2 * f02dc_f32;
+  uVar2 = uVar2 / uVar1;
+  float uVar3 = uVar2 * 0.5f;
+  float uVar4 = uVar1 * 0.0f;
+  uVar2 = uVar2 * -0.5f;
+  uVar2 = uVar2 + uVar3;
+  uVar2 = uVar1 * uVar2;
+  f01e4_u32 = __builtin_bit_cast(uint32_t, uVar4);
+  f01e8_u32 = __builtin_bit_cast(uint32_t, uVar2);
+  uVar3 = uVar3 + uVar3;
+  uVar3 = uVar1 * uVar3;
+  f01ec_u32 = __builtin_bit_cast(uint32_t, uVar4);
+  f01f0_u32 = __builtin_bit_cast(uint32_t, uVar3);
+  f01f4_u32 = __builtin_bit_cast(uint32_t, uVar1);
+  f01f8_u32 = __builtin_bit_cast(uint32_t, uVar3);
+  f01fc_u32 = __builtin_bit_cast(uint32_t, uVar1);
+  f0200_u32 = __builtin_bit_cast(uint32_t, uVar2);
+  uVar1 = dt * f0170_f32;
+  uVar1 = uVar1 + f01e0_f32;
+  f01e0_f32 = uVar1;
+  if (uVar1 >= 1.0f) {
+    emitParticles(static_cast<unsigned int>(static_cast<uint32_t>(static_cast<int32_t>(uVar1))));
+    f01e0_f32 = 0.0f;
+  }
+  updateParticles(dt);
+  calWorldBounds();
 }
 
 int ParticleNode::emitParticles(unsigned int)
@@ -86,8 +120,50 @@ void ParticleNode::transformParticle(ParticleUnit&, float)
 {
 }
 
-void ParticleNode::updateParticles(float)
+// ---- updateParticles @ 00efe724 ----
+void ParticleNode::updateParticles(float dt)
 {
+  /* 0x1d0/0x1d4 是 0x3c 字节粒子元素的区间起止; 反汇编 efe760..efe766 的元素定位是
+   * (index << 4 - index) << 2, 即步长 0x3c 由实例算术判定. */
+  uint32_t const stride = 0x3c;
+  int32_t i = 0;
+  for (;;) {
+    uintptr_t const base = static_cast<uintptr_t>(f01d0_u32);
+    int32_t const dwords = static_cast<int32_t>((static_cast<uintptr_t>(f01d4_ptr) - base) >> 2);
+    /* 元素个数: 双字数与 0x3c 的倒数乘法 (原库 efe74e..efe75a 的展开, 末步取负). */
+    int32_t const count = static_cast<int32_t>(0u - static_cast<uint32_t>(dwords) * 0x11111111u);
+    if (count <= i) {
+      break;
+    }
+    uintptr_t const elem = base + static_cast<uintptr_t>(i) * stride;
+    float const life = dt + *reinterpret_cast<float*>(elem + 0x28);
+    *reinterpret_cast<float*>(elem + 0x28) = life;
+    if (!(life >= *reinterpret_cast<float*>(elem + 0x2c))) {
+      transformParticle(*reinterpret_cast<ParticleUnit*>(elem), dt);
+      ++i;
+      continue;
+    }
+    /* 到阈值: 末尾元素 15 个字整段前移覆盖当前槽 (原库 efe77e..efe7c6 的逐字搬运),
+     * 再收缩区间并把存活计数减一. */
+    uintptr_t const last = static_cast<uintptr_t>(f01d4_ptr) - stride;
+    *reinterpret_cast<uint32_t*>(elem + 0x00) = *reinterpret_cast<uint32_t*>(last + 0x00);
+    *reinterpret_cast<uint32_t*>(elem + 0x04) = *reinterpret_cast<uint32_t*>(last + 0x04);
+    *reinterpret_cast<uint32_t*>(elem + 0x08) = *reinterpret_cast<uint32_t*>(last + 0x08);
+    *reinterpret_cast<uint32_t*>(elem + 0x0c) = *reinterpret_cast<uint32_t*>(last + 0x0c);
+    *reinterpret_cast<uint32_t*>(elem + 0x10) = *reinterpret_cast<uint32_t*>(last + 0x10);
+    *reinterpret_cast<uint32_t*>(elem + 0x14) = *reinterpret_cast<uint32_t*>(last + 0x14);
+    *reinterpret_cast<uint32_t*>(elem + 0x18) = *reinterpret_cast<uint32_t*>(last + 0x18);
+    *reinterpret_cast<uint32_t*>(elem + 0x1c) = *reinterpret_cast<uint32_t*>(last + 0x1c);
+    *reinterpret_cast<uint32_t*>(elem + 0x20) = *reinterpret_cast<uint32_t*>(last + 0x20);
+    *reinterpret_cast<uint32_t*>(elem + 0x24) = *reinterpret_cast<uint32_t*>(last + 0x24);
+    *reinterpret_cast<uint32_t*>(elem + 0x28) = *reinterpret_cast<uint32_t*>(last + 0x28);
+    *reinterpret_cast<uint32_t*>(elem + 0x2c) = *reinterpret_cast<uint32_t*>(last + 0x2c);
+    *reinterpret_cast<uint32_t*>(elem + 0x30) = *reinterpret_cast<uint32_t*>(last + 0x30);
+    *reinterpret_cast<uint32_t*>(elem + 0x34) = *reinterpret_cast<uint32_t*>(last + 0x34);
+    *reinterpret_cast<uint32_t*>(elem + 0x38) = *reinterpret_cast<uint32_t*>(last + 0x38);
+    f01d4_ptr = static_cast<unsigned int>(last);
+    f01dc_u32 = f01dc_u32 - 1;
+  }
 }
 
 void ParticleNode_subvt1::printMemStat(_cg_ph_sFILE*)

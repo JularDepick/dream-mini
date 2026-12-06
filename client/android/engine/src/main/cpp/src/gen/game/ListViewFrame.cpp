@@ -4,6 +4,7 @@
 #include <cstring>
 #include "gen/game/LayoutDim.h"
 #include "gen/types.h"
+#include "gen/th_abi.h"
 #include "gen/game/Frame.h"
 #include "gen/game/FrameManager.h"
 #include "gen/game/LayoutDim.h"
@@ -151,33 +152,33 @@ ListViewFrame::ListViewFrame()
   uint8_t auStack_24 [8];
 
   stub_stub_SlidingFrame_SlidingFrame_2();
-  (*(uint32_t *)((char *)this + 0x1e8)) = 0;
-  (*(uint32_t *)((char *)this + 0x1fc)) = (int)(((uintptr_t)this) + 0x1f4);
-  (*(uint32_t *)((char *)this + 0x200)) = (int)(((uintptr_t)this) + 0x1f4);
-  (*(uint32_t *)((char *)this + 0x1f4)) = 0;
-  (*(uint32_t *)((char *)this + 0x1f8)) = 0;
-  (*(uint32_t *)((char *)this + 0x204)) = 0;
-  (*(uint32_t *)((char *)this + 0x208)) = 0;
-  (*(uint32_t *)((char *)this + 0x20c)) = 0;
-  (*(uint32_t *)((char *)this + 0x210)) = 0;
-  (*(uint32_t *)((char *)this + 0x220)) = (int)(((uintptr_t)this) + 0x218);
-  (*(uint32_t *)((char *)this + 0x224)) = (int)(((uintptr_t)this) + 0x218);
-  (*(uint32_t *)((char *)this + 0x218)) = 0;
-  (*(uint32_t *)((char *)this + 0x21c)) = 0;
-  (*(uint32_t *)((char *)this + 0x228)) = 0;
-  (*(uint32_t *)((char *)this + 0x22c)) = 0;
-  (*(uint32_t *)((char *)this + 0x230)) = 0;
-  (*(uint32_t *)((char *)this + 0x234)) = 0;
+  (*(uint32_t *)((char *)thAt<0x1e8>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x1fc>(this))) = (int)(((uintptr_t)this) + 0x1f4);
+  (*(uint32_t *)((char *)thAt<0x200>(this))) = (int)(((uintptr_t)this) + 0x1f4);
+  (*(uint32_t *)((char *)thAt<0x1f4>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x1f8>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x204>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x208>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x20c>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x210>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x220>(this))) = (int)(((uintptr_t)this) + 0x218);
+  (*(uint32_t *)((char *)thAt<0x224>(this))) = (int)(((uintptr_t)this) + 0x218);
+  (*(uint32_t *)((char *)thAt<0x218>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x21c>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x228>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x22c>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x230>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x234>(this))) = 0;
   (::new ((void *)(((uintptr_t)this) + 0x238)) LayoutDim());
   (::new ((void *)(((uintptr_t)this) + 0x244)) LayoutDim());
-  (*(uint32_t *)((char *)this + 0x250)) = 0;
-  (*(uint32_t *)((char *)this + 0x254)) = 0;
-  (*(uint32_t *)((char *)this + 0x258)) = 0;
-  (*(uint32_t *)((char *)this + 0x25c)) = 1;
-  (*(uint32_t *)((char *)this + 0x260)) = 1;
-  (*(uint32_t *)((char *)this + 0x264)) = 0;
-  (*(uint32_t *)((char *)this + 0x268)) = 0;
-  (*(uint32_t *)((char *)this + 0x26c)) = 0;
+  (*(uint32_t *)((char *)thAt<0x250>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x254>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x258>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x25c>(this))) = 1;
+  (*(uint32_t *)((char *)thAt<0x260>(this))) = 1;
+  (*(uint32_t *)((char *)thAt<0x264>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x268>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x26c>(this))) = 0;
   stub_stub_func_0x018722e4(((uintptr_t)this) + 0x270,iRam00f2993c + 0xf29894,auStack_24);
   this->reset();
   return;
@@ -188,25 +189,25 @@ ListViewFrame::ListViewFrame(ListViewFrame const& p1)
 {
   uintptr_t __b_p1 = (uintptr_t)&p1;
   stub_stub_SlidingFrame_SlidingFrame_2();
-  (*(uint32_t *)((char *)this + 0x1fc)) = (int)(((uintptr_t)this) + 0x1f4);
-  (*(uint32_t *)((char *)this + 0x200)) = (int)(((uintptr_t)this) + 0x1f4);
-  (*(uint32_t *)((char *)this + 0x1f4)) = 0;
-  (*(uint32_t *)((char *)this + 0x1f8)) = 0;
-  (*(uint32_t *)((char *)this + 0x204)) = 0;
-  (*(uint32_t *)((char *)this + 0x208)) = 0;
-  (*(uint32_t *)((char *)this + 0x20c)) = 0;
-  (*(uint32_t *)((char *)this + 0x210)) = 0;
-  (*(uint32_t *)((char *)this + 0x220)) = (int)(((uintptr_t)this) + 0x218);
-  (*(uint32_t *)((char *)this + 0x224)) = (int)(((uintptr_t)this) + 0x218);
-  (*(uint32_t *)((char *)this + 0x218)) = 0;
-  (*(uint32_t *)((char *)this + 0x21c)) = 0;
-  (*(uint32_t *)((char *)this + 0x228)) = 0;
-  (*(uint32_t *)((char *)this + 0x22c)) = 0;
-  (*(uint32_t *)((char *)this + 0x230)) = 0;
-  (*(uint32_t *)((char *)this + 0x234)) = 0;
+  (*(uint32_t *)((char *)thAt<0x1fc>(this))) = (int)(((uintptr_t)this) + 0x1f4);
+  (*(uint32_t *)((char *)thAt<0x200>(this))) = (int)(((uintptr_t)this) + 0x1f4);
+  (*(uint32_t *)((char *)thAt<0x1f4>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x1f8>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x204>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x208>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x20c>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x210>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x220>(this))) = (int)(((uintptr_t)this) + 0x218);
+  (*(uint32_t *)((char *)thAt<0x224>(this))) = (int)(((uintptr_t)this) + 0x218);
+  (*(uint32_t *)((char *)thAt<0x218>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x21c>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x228>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x22c>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x230>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x234>(this))) = 0;
   (::new ((void *)(((uintptr_t)this) + 0x238)) LayoutDim());
   (::new ((void *)(((uintptr_t)this) + 0x244)) LayoutDim());
-  (*(uint32_t *)((char *)this + 0x270)) = *(int *)(iRam00f29648 + 0xf295ce) + 0xc;
+  (*(uint32_t *)((char *)thAt<0x270>(this))) = *(int *)(iRam00f29648 + 0xf295ce) + 0xc;
   return;
 }
 
@@ -217,27 +218,27 @@ ListViewFrame::~ListViewFrame()
   int iVar2;
   uint8_t auStack_1c [8];
 
-  iVar1 = (*(uint32_t *)((char *)this + 0x270)) + -0xc;
+  iVar1 = (*(uint32_t *)((char *)thAt<0x270>(this))) + -0xc;
   if ((iVar1 != *(int *)(iRam00f29710 + 0xf2966a)) &&
-     (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)this + 0x270)) + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
+     (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)thAt<0x270>(this))) + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
     stub_stub_func_0x01871148(iVar1,auStack_1c);
   }
   (::new ((void *)(((uintptr_t)this) + 0x244)) LayoutDim());
   (::new ((void *)(((uintptr_t)this) + 0x238)) LayoutDim());
-  if ((*(uint32_t *)((char *)this + 0x22c)) != 0) {
+  if ((*(uint32_t *)((char *)thAt<0x22c>(this))) != 0) {
     ::operator delete((void *)0);
   }
-  iVar1 = (*(uint32_t *)((char *)this + 0x21c));
+  iVar1 = (*(uint32_t *)((char *)thAt<0x21c>(this)));
   while (iVar1 != 0) {
     stub_stub_func_0x00f29530(((uintptr_t)this) + 0x214,*(uint32_t *)(iVar1 + 0xc));
     iVar2 = *(int *)(iVar1 + 8);
     ::operator delete((void *)iVar1);
     iVar1 = iVar2;
   }
-  if ((*(uint32_t *)((char *)this + 0x208)) != 0) {
+  if ((*(uint32_t *)((char *)thAt<0x208>(this))) != 0) {
     ::operator delete((void *)0);
   }
-  iVar1 = (*(uint32_t *)((char *)this + 0x1f8));
+  iVar1 = (*(uint32_t *)((char *)thAt<0x1f8>(this)));
   while (iVar1 != 0) {
     stub_stub_func_0x006bb0d0(((uintptr_t)this) + 0x1f0,*(uint32_t *)(iVar1 + 0xc));
     iVar2 = *(int *)(iVar1 + 8);
@@ -300,7 +301,7 @@ undefined4 ListViewFrame::OnInputMessage(Ogre::InputEvent const& p1)
   uint32_t uVar1;
 
   uVar1 = 0;
-  if (-1 < (*(int32_t *)((char *)this + 0xe0)) << 0x1c) {
+  if (-1 < (*(int32_t *)((char *)thAt<0xe0>(this))) << 0x1c) {
     uVar1 = reinterpret_cast<SlidingFrame *>(this)->OnInputMessage((*(Ogre::InputEvent *)(void *)ui01_zero));
   }
   return (undefined4)(uVar1);
@@ -317,19 +318,19 @@ void ListViewFrame::touchBegan(int n1, int n2, int n3, int n4, int n5)
   int iVar1;
   int iVar2;
 
-  if (((*(uint32_t *)((char *)this + 0xe0)) & 8) == 0) {
-    (*(uint32_t *)((char *)this + 0xe0)) = (*(uint32_t *)((char *)this + 0xe0)) | 2;
-    (*(uint32_t *)((char *)this + 0x1e8)) = 0;
+  if (((*(uint32_t *)((char *)thAt<0xe0>(this))) & 8) == 0) {
+    (*(uint32_t *)((char *)thAt<0xe0>(this))) = (*(uint32_t *)((char *)thAt<0xe0>(this))) | 2;
+    (*(uint32_t *)((char *)thAt<0x1e8>(this))) = 0;
     iVar1 = stub_stub_FrameManager_FindUIObjectOnPoint_2(**(uint32_t **)(iRam00f28eac + 0xf28e64), n3, n4, 0);
-    iVar2 = (*(int32_t *)((char *)this + 0x220));
+    iVar2 = (*(int32_t *)((char *)thAt<0x220>(this)));
     while (iVar2 != ((uintptr_t)this) + 0x218) {
       if (iVar1 == *(int *)(iVar2 + 0x14)) {
-        (*(int32_t *)((char *)this + 0x1e8)) = iVar1;
+        (*(int32_t *)((char *)thAt<0x1e8>(this))) = iVar1;
         goto LAB_00f28e98;
       }
       iVar2 = stub_stub_func_0x0185ead8();
     }
-    iVar1 = (*(int32_t *)((char *)this + 0x1e8));
+    iVar1 = (*(int32_t *)((char *)thAt<0x1e8>(this)));
 LAB_00f28e98:
     if (iVar1 != 0) {
       this->tableCellHighlight(0);
@@ -341,10 +342,10 @@ LAB_00f28e98:
 // ---- touchEnded @ 00f28d80
 void ListViewFrame::touchEnded(int n1, int n2, int n3, int n4, int n5)
 {
-  if ((((*(int8_t *)((char *)this + 0x29)) != '\0') && ((*(int32_t *)((char *)this + 0x1e8)) != 0)) &&
-     ((*(int8_t *)((char *)this + 0x169)) == '\0')) {
+  if ((((*(int8_t *)((char *)thAt<0x29>(this))) != '\0') && ((*(int32_t *)((char *)thAt<0x1e8>(this))) != 0)) &&
+     ((*(int8_t *)((char *)thAt<0x169>(this))) == '\0')) {
     this->tableCellTouched(0);
-    (*(uint32_t *)((char *)this + 0x1e8)) = 0;
+    (*(uint32_t *)((char *)thAt<0x1e8>(this))) = 0;
   }
   return;
 }
@@ -367,13 +368,13 @@ void ListViewFrame::CopyMembers(ListViewFrame* p1)
 // ---- GetCurPageIndex @ 00f28a10
 undefined4 ListViewFrame::GetCurPageIndex()
 {
-  return (undefined4)((*(uint32_t *)((char *)this + 0x260)));
+  return (undefined4)((*(uint32_t *)((char *)thAt<0x260>(this))));
 }
 
 // ---- GetTotalPageIndex @ 00f28a18
 undefined4 ListViewFrame::GetTotalPageIndex()
 {
-  return (undefined4)((*(uint32_t *)((char *)this + 0x25c)));
+  return (undefined4)((*(uint32_t *)((char *)thAt<0x25c>(this))));
 }
 
 // ---- __indexFromOffset @ 00f29068
@@ -405,8 +406,8 @@ uint ListViewFrame::__indexFromOffset(LayoutDim v1)
       while( true ) {
         uVar4 = (iVar1 - iVar2) / 2 + iVar2;
         if (((int)uVar4 < 0) ||
-           (iVar5 = (*(int32_t *)((char *)this + 0x208)),
-           ((*(int32_t *)((char *)this + 0x20c)) - iVar5 >> 2) + -1 <= (int)uVar4)) {
+           (iVar5 = (*(int32_t *)((char *)thAt<0x208>(this))),
+           ((*(int32_t *)((char *)thAt<0x20c>(this))) - iVar5 >> 2) + -1 <= (int)uVar4)) {
           uVar6 = 0;
           uVar7 = 0;
         }
@@ -477,19 +478,19 @@ void ListViewFrame::_moveCellOutOfSight(Frame* p1, int n2)
 
   uStack_24 = __b_p1;
   this->tableCellWillRecycle(0);
-  puVar4 = ui01_ptr<uint32_t *>((*(uint32_t *)((char *)this + 0x230)));
-  if (puVar4 == ui01_ptr<uint32_t *>((*(uint32_t *)((char *)this + 0x234)))) {
+  puVar4 = ui01_ptr<uint32_t *>((*(uint32_t *)((char *)thAt<0x230>(this))));
+  if (puVar4 == ui01_ptr<uint32_t *>((*(uint32_t *)((char *)thAt<0x234>(this))))) {
     stub_stub_func_0x00f1a108(((uintptr_t)this) + 0x22c,&uStack_24);
   }
   else {
     iVar8 = 0;
     if (puVar4 != 0) {
       *puVar4 = uStack_24;
-      iVar8 = (*(int32_t *)((char *)this + 0x230));
+      iVar8 = (*(int32_t *)((char *)thAt<0x230>(this)));
     }
-    (*(int32_t *)((char *)this + 0x230)) = iVar8 + 4;
+    (*(int32_t *)((char *)thAt<0x230>(this))) = iVar8 + 4;
   }
-  iVar8 = (*(int32_t *)((char *)this + 0x21c));
+  iVar8 = (*(int32_t *)((char *)thAt<0x21c>(this)));
   iVar9 = ((uintptr_t)this) + 0x218;
   if (iVar8 != 0) {
     iVar3 = iVar8;
@@ -519,12 +520,12 @@ joined_r0x00f29a52:
             iVar2 = *(int *)(iVar3 + 0xc);
           }
         }
-        if ((iVar9 == iVar7) && (iVar5 == (*(int32_t *)((char *)this + 0x220)))) goto LAB_00f29b16;
+        if ((iVar9 == iVar7) && (iVar5 == (*(int32_t *)((char *)thAt<0x220>(this))))) goto LAB_00f29b16;
         while (iVar7 != iVar5) {
           iVar8 = stub_stub_func_0x0185eb44(iVar5);
           stub_stub_func_0x0185eda4(iVar5,iVar9);
           ::operator delete((void *)0);
-          (*(int32_t *)((char *)this + 0x228)) = (*(int32_t *)((char *)this + 0x228)) + -1;
+          (*(int32_t *)((char *)thAt<0x228>(this))) = (*(int32_t *)((char *)thAt<0x228>(this))) + -1;
           iVar5 = iVar8;
         }
         goto LAB_00f299e0;
@@ -533,9 +534,9 @@ joined_r0x00f29a52:
     } while (*(int *)(iVar6 + 0xc) != 0);
     goto LAB_00f299d0;
   }
-  if (iVar9 == (*(int32_t *)((char *)this + 0x220))) goto LAB_00f29b32;
+  if (iVar9 == (*(int32_t *)((char *)thAt<0x220>(this)))) goto LAB_00f29b32;
 LAB_00f299e0:
-  iVar8 = (*(int32_t *)((char *)this + 0x1f8));
+  iVar8 = (*(int32_t *)((char *)thAt<0x1f8>(this)));
   iVar9 = ((uintptr_t)this) + 500;
   if (iVar8 != 0) {
     iVar3 = iVar8;
@@ -565,12 +566,12 @@ joined_r0x00f29ac4:
             iVar2 = *(int *)(iVar3 + 0xc);
           }
         }
-        if ((iVar7 != iVar9) || (iVar5 != (*(int32_t *)((char *)this + 0x1fc)))) {
+        if ((iVar7 != iVar9) || (iVar5 != (*(int32_t *)((char *)thAt<0x1fc>(this))))) {
           while (iVar7 != iVar5) {
             iVar8 = stub_stub_func_0x0185eb44(iVar5);
             stub_stub_func_0x0185eda4(iVar5,iVar9);
             ::operator delete((void *)0);
-            (*(int32_t *)((char *)this + 0x204)) = (*(int32_t *)((char *)this + 0x204)) + -1;
+            (*(int32_t *)((char *)thAt<0x204>(this))) = (*(int32_t *)((char *)thAt<0x204>(this))) + -1;
             iVar5 = iVar8;
           }
           goto LAB_00f29a20;
@@ -581,12 +582,12 @@ joined_r0x00f29ac4:
     } while (*(int *)(iVar6 + 0xc) != 0);
     goto LAB_00f29a10;
   }
-  if (iVar9 == (*(int32_t *)((char *)this + 0x1fc))) {
+  if (iVar9 == (*(int32_t *)((char *)thAt<0x1fc>(this)))) {
 LAB_00f29b6a:
-    (*(int32_t *)((char *)this + 0x1fc)) = iVar9;
-    (*(uint32_t *)((char *)this + 0x1f8)) = 0;
-    (*(int32_t *)((char *)this + 0x200)) = iVar9;
-    (*(uint32_t *)((char *)this + 0x204)) = 0;
+    (*(int32_t *)((char *)thAt<0x1fc>(this))) = iVar9;
+    (*(uint32_t *)((char *)thAt<0x1f8>(this))) = 0;
+    (*(int32_t *)((char *)thAt<0x200>(this))) = iVar9;
+    (*(uint32_t *)((char *)thAt<0x204>(this))) = 0;
   }
 LAB_00f29a20:
   this->_setIndexForCell(0xffffffff, (Frame *)(uintptr_t)(uStack_24));
@@ -597,7 +598,7 @@ code_r0x00f299c8:
   if (*(int *)(iVar6 + 8) == 0) goto LAB_00f299d0;
   goto LAB_00f299c0;
 LAB_00f299d0:
-  if ((iVar9 == iVar7) && (iVar7 == (*(int32_t *)((char *)this + 0x220)))) {
+  if ((iVar9 == iVar7) && (iVar7 == (*(int32_t *)((char *)thAt<0x220>(this))))) {
 LAB_00f29b16:
     do {
       stub_stub_func_0x00f29530(((uintptr_t)this) + 0x214,*(uint32_t *)(iVar8 + 0xc));
@@ -606,10 +607,10 @@ LAB_00f29b16:
       iVar8 = iVar7;
     } while (iVar7 != 0);
 LAB_00f29b32:
-    (*(int32_t *)((char *)this + 0x220)) = iVar9;
-    (*(uint32_t *)((char *)this + 0x21c)) = 0;
-    (*(int32_t *)((char *)this + 0x224)) = iVar9;
-    (*(uint32_t *)((char *)this + 0x228)) = 0;
+    (*(int32_t *)((char *)thAt<0x220>(this))) = iVar9;
+    (*(uint32_t *)((char *)thAt<0x21c>(this))) = 0;
+    (*(int32_t *)((char *)thAt<0x224>(this))) = iVar9;
+    (*(uint32_t *)((char *)thAt<0x228>(this))) = 0;
   }
   goto LAB_00f299e0;
 code_r0x00f29a08:
@@ -618,7 +619,7 @@ code_r0x00f29a08:
   if (*(int *)(iVar6 + 8) == 0) goto LAB_00f29a10;
   goto LAB_00f29a00;
 LAB_00f29a10:
-  if ((iVar7 != (*(int32_t *)((char *)this + 0x1fc))) || (iVar7 != iVar9)) goto LAB_00f29a20;
+  if ((iVar7 != (*(int32_t *)((char *)thAt<0x1fc>(this)))) || (iVar7 != iVar9)) goto LAB_00f29a20;
 LAB_00f29b50:
   do {
     stub_stub_func_0x006bb0d0(((uintptr_t)this) + 0x1f0,*(uint32_t *)(iVar8 + 0xc));
@@ -676,11 +677,11 @@ undefined4 ListViewFrame::cellAtIndex(int n1)
   if (iVar6 == iVar4) {
     return 0;
   }
-  if ((*(int32_t *)((char *)this + 0x21c)) == 0) {
+  if ((*(int32_t *)((char *)thAt<0x21c>(this))) == 0) {
     iVar4 = iVar6;
   }
   else {
-    iVar2 = (*(int32_t *)((char *)this + 0x21c));
+    iVar2 = (*(int32_t *)((char *)thAt<0x21c>(this)));
     iVar5 = iVar6;
     do {
       while (iVar4 = iVar2, *(int *)(iVar4 + 0x10) < iStack_24) {
@@ -712,7 +713,7 @@ LAB_00f29d6a:
       bVar3 = true;
     }
     stub_stub_func_0x0185ec2c(bVar3,iVar5,iStack_1c,iVar6);
-    (*(int32_t *)((char *)this + 0x228)) = (*(int32_t *)((char *)this + 0x228)) + 1;
+    (*(int32_t *)((char *)thAt<0x228>(this))) = (*(int32_t *)((char *)thAt<0x228>(this))) + 1;
     iVar4 = iVar5;
   }
 LAB_00f29dc2:
@@ -730,13 +731,13 @@ int ListViewFrame::dequeueCell(int& p1, char const* p2)
   int32_t *piVar6;
   uintptr_t __b_p2 = (uintptr_t)&p2;
 
-  piVar4 = *(int32_t **)((char *)this + 0x22c);
-  piVar6 = *(int32_t **)((char *)this + 0x230);
+  piVar4 = *(int32_t **)((char *)thAt<0x22c>(this));
+  piVar6 = *(int32_t **)((char *)thAt<0x230>(this));
   iVar3 = (int32_t)((uintptr_t)piVar6 - (uintptr_t)piVar4) >> 2;
   if (0 < iVar3) {
     if ((*(int8_t *)(uintptr_t)__b_p2) == '\0') {
       iVar5 = piVar4[iVar3 + -1];
-      (*(uint32_t *)((char *)this + 0x230)) = (uint32_t)(uintptr_t)(piVar6 + -1);
+      (*(uint32_t *)((char *)thAt<0x230>(this))) = (uint32_t)(uintptr_t)(piVar6 + -1);
       if (iVar5 != 0) {
 LAB_00f2899a:
         p1 = 0;
@@ -754,17 +755,17 @@ LAB_00f2899a:
           if ((piVar6 != piVar1) &&
              (piVar2 = piVar6, (int32_t)((uintptr_t)piVar6 - (uintptr_t)piVar1) >> 2 != 0)) {
             stub_stub_func_0x006424e4(piVar4);
-            piVar2 = *(int32_t **)((char *)this + 0x230);
+            piVar2 = *(int32_t **)((char *)thAt<0x230>(this));
           }
-          (*(uint32_t *)((char *)this + 0x230)) = (uint32_t)(uintptr_t)(piVar2 + -1);
+          (*(uint32_t *)((char *)thAt<0x230>(this))) = (uint32_t)(uintptr_t)(piVar2 + -1);
           goto LAB_00f2899a;
         }
         piVar4 = piVar4 + 1;
       } while (piVar6 != piVar4);
     }
   }
-  iVar3 = (*(int32_t *)((char *)this + 0x258)) + 1;
-  (*(int32_t *)((char *)this + 0x258)) = iVar3;
+  iVar3 = (*(int32_t *)((char *)thAt<0x258>(this))) + 1;
+  (*(int32_t *)((char *)thAt<0x258>(this))) = iVar3;
   p1 = iVar3;
   return 0;
 }
@@ -772,7 +773,7 @@ LAB_00f2899a:
 // ---- getDirection @ 00f28a08
 undefined4 ListViewFrame::getDirection()
 {
-  return (undefined4)((*(uint32_t *)((char *)this + 0x1ec)));
+  return (undefined4)((*(uint32_t *)((char *)thAt<0x1ec>(this))));
 }
 
 // ---- initData @ 00f2a588
@@ -814,7 +815,7 @@ void ListViewFrame::insertCellAtIndex(int n1)
   iVar4 = stub_stub_func_0x00f29bb8(iVar9,&uStack_3c);
   iVar8 = ((uintptr_t)this) + 0x218;
   if (iVar8 == iVar4) goto LAB_00f2a89c;
-  if ((*(int32_t *)((char *)this + 0x21c)) == 0) {
+  if ((*(int32_t *)((char *)thAt<0x21c>(this))) == 0) {
     iVar4 = iVar8;
 LAB_00f2a78c:
     iVar5 = (uintptr_t)::operator new(0x18);
@@ -834,11 +835,11 @@ LAB_00f2a78c:
         bVar2 = true;
       }
       stub_stub_func_0x0185ec2c(bVar2,iVar5,iStack_34,iVar8);
-      (*(int32_t *)((char *)this + 0x228)) = (*(int32_t *)((char *)this + 0x228)) + 1;
+      (*(int32_t *)((char *)thAt<0x228>(this))) = (*(int32_t *)((char *)thAt<0x228>(this))) + 1;
     }
   }
   else {
-    iVar4 = (*(int32_t *)((char *)this + 0x21c));
+    iVar4 = (*(int32_t *)((char *)thAt<0x21c>(this)));
     iVar6 = iVar8;
     do {
       while (iVar5 = iVar4, (int)uStack_3c <= *(int *)(iVar5 + 0x10)) {
@@ -854,13 +855,13 @@ LAB_00f2a782:
     iVar4 = iVar5;
     if ((iVar8 == iVar5) || ((int)uStack_3c < *(int *)(iVar5 + 0x10))) goto LAB_00f2a78c;
   }
-  if ((*(int *)(iVar5 + 0x14) != 0) && (uStack_3c < (*(uint32_t *)((char *)this + 0x228)))) {
+  if ((*(int *)(iVar5 + 0x14) != 0) && (uStack_3c < (*(uint32_t *)((char *)thAt<0x228>(this))))) {
     uVar3 = uStack_3c;
     do {
-      iVar6 = (*(int32_t *)((char *)this + 0x21c));
+      iVar6 = (*(int32_t *)((char *)thAt<0x21c>(this)));
       iVar5 = iVar8;
       iVar4 = iVar8;
-      if ((*(int32_t *)((char *)this + 0x21c)) == 0) {
+      if ((*(int32_t *)((char *)thAt<0x21c>(this))) == 0) {
 LAB_00f2a832:
         iVar6 = (uintptr_t)::operator new(0x18);
         *(uint32_t *)(iVar6 + 0x14) = 0;
@@ -878,7 +879,7 @@ LAB_00f2a832:
             bVar2 = true;
           }
           stub_stub_func_0x0185ec2c(bVar2,iVar6,iStack_2c,iVar8);
-          (*(int32_t *)((char *)this + 0x228)) = (*(int32_t *)((char *)this + 0x228)) + 1;
+          (*(int32_t *)((char *)thAt<0x228>(this))) = (*(int32_t *)((char *)thAt<0x228>(this))) + 1;
           iVar4 = iVar6;
         }
       }
@@ -898,7 +899,7 @@ LAB_00f2a828:
       }
       uVar3 = uVar3 + 1;
       this->_setIndexForCell(uVar3, (Frame *)(uintptr_t)(*(uint32_t *)(iVar4 + 0x14)));
-    } while (uVar3 < (*(uint32_t *)((char *)this + 0x228)));
+    } while (uVar3 < (*(uint32_t *)((char *)thAt<0x228>(this))));
   }
 LAB_00f2a89c:
   uVar7 = this->tableCellAtIndex(uStack_3c);
@@ -945,30 +946,30 @@ void ListViewFrame::reset()
   int iVar1;
   int iVar2;
 
-  iVar1 = (*(int32_t *)((char *)this + 0x21c));
+  iVar1 = (*(int32_t *)((char *)thAt<0x21c>(this)));
   while (iVar1 != 0) {
     stub_stub_func_0x00f29530(((uintptr_t)this) + 0x214,*(uint32_t *)(iVar1 + 0xc));
     iVar2 = *(int *)(iVar1 + 8);
     ::operator delete((void *)iVar1);
     iVar1 = iVar2;
   }
-  (*(int32_t *)((char *)this + 0x220)) = ((uintptr_t)this) + 0x218;
-  (*(uint32_t *)((char *)this + 0x21c)) = 0;
-  (*(int32_t *)((char *)this + 0x224)) = ((uintptr_t)this) + 0x218;
-  (*(uint32_t *)((char *)this + 0x228)) = 0;
-  (*(uint32_t *)((char *)this + 0x230)) = (*(uint32_t *)((char *)this + 0x22c));
-  iVar1 = (*(int32_t *)((char *)this + 0x1f8));
+  (*(int32_t *)((char *)thAt<0x220>(this))) = ((uintptr_t)this) + 0x218;
+  (*(uint32_t *)((char *)thAt<0x21c>(this))) = 0;
+  (*(int32_t *)((char *)thAt<0x224>(this))) = ((uintptr_t)this) + 0x218;
+  (*(uint32_t *)((char *)thAt<0x228>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x230>(this))) = (*(uint32_t *)((char *)thAt<0x22c>(this)));
+  iVar1 = (*(int32_t *)((char *)thAt<0x1f8>(this)));
   while (iVar1 != 0) {
     stub_stub_func_0x006bb0d0(((uintptr_t)this) + 0x1f0,*(uint32_t *)(iVar1 + 0xc));
     iVar2 = *(int *)(iVar1 + 8);
     ::operator delete((void *)iVar1);
     iVar1 = iVar2;
   }
-  (*(int32_t *)((char *)this + 0x1fc)) = ((uintptr_t)this) + 500;
-  (*(uint32_t *)((char *)this + 0x1f8)) = 0;
-  (*(int32_t *)((char *)this + 0x200)) = ((uintptr_t)this) + 500;
-  (*(uint32_t *)((char *)this + 0x204)) = 0;
-  (*(uint32_t *)((char *)this + 0x20c)) = (*(uint32_t *)((char *)this + 0x208));
+  (*(int32_t *)((char *)thAt<0x1fc>(this))) = ((uintptr_t)this) + 500;
+  (*(uint32_t *)((char *)thAt<0x1f8>(this))) = 0;
+  (*(int32_t *)((char *)thAt<0x200>(this))) = ((uintptr_t)this) + 500;
+  (*(uint32_t *)((char *)thAt<0x204>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x20c>(this))) = (*(uint32_t *)((char *)thAt<0x208>(this)));
   this->setDirection((*(CCScrollViewDirection *)(uintptr_t)(1)));
   return;
 }
@@ -982,7 +983,7 @@ void ListViewFrame::scrollTo(int n1)
 
   if (n1 < 1) {
     iVar3 = stub_stub_LayoutFrame_GetHeight();
-    iVar3 = (iVar3 - (*(int32_t *)((char *)this + 0x1a0))) + 1;
+    iVar3 = (iVar3 - (*(int32_t *)((char *)thAt<0x1a0>(this)))) + 1;
     if (iVar3 < n1) {
       iVar3 = n1;
     }
@@ -992,7 +993,7 @@ void ListViewFrame::scrollTo(int n1)
     uVar1 = 0;
     iVar3 = 0;
   }
-  uVar1 = ui01_fb(ui01_asf(uVar1) - ui01_asf((*(uint32_t *)((char *)this + 0x190))));
+  uVar1 = ui01_fb(ui01_asf(uVar1) - ui01_asf((*(uint32_t *)((char *)thAt<0x190>(this)))));
   uVar1 = ui01_fb(ui01_asf(uVar1) * ui01_asf(0x3f000000));
   iVar2 = (ui01_asf(uVar1) < ui01_asf(uRam00f29528));
   if (iVar2 == 0) {
@@ -1004,7 +1005,7 @@ void ListViewFrame::scrollTo(int n1)
   else {
     uVar1 = uRam00f29528;
   }
-  (*(uint32_t *)((char *)this + 0x1a8)) = uVar1;
+  (*(uint32_t *)((char *)thAt<0x1a8>(this))) = uVar1;
   reinterpret_cast<SlidingFrame *>(this)->setCurOffsetY(iVar3);
   return;
 }
@@ -1018,11 +1019,11 @@ void ListViewFrame::scrollToBottom()
   uint uVar4;
 
   iVar1 = stub_stub_LayoutFrame_GetHeight();
-  uVar3 = iVar1 - (*(int32_t *)((char *)this + 0x1a0));
+  uVar3 = iVar1 - (*(int32_t *)((char *)thAt<0x1a0>(this)));
   uVar4 = uVar3 + 1;
   uVar4 = uVar4 & (int)(uVar3 | uVar4) >> 0x1f;
   uVar2 = ui01_fb((float)(int32_t)ui01_w32(uVar4));
-  uVar2 = ui01_fb(ui01_asf(uVar2) - ui01_asf((*(uint32_t *)((char *)this + 0x190))));
+  uVar2 = ui01_fb(ui01_asf(uVar2) - ui01_asf((*(uint32_t *)((char *)thAt<0x190>(this)))));
   uVar2 = ui01_fb(ui01_asf(uVar2) * ui01_asf(0x3f000000));
   iVar1 = (ui01_asf(uVar2) < ui01_asf(uRam00f294b4));
   if (iVar1 == 0) {
@@ -1034,7 +1035,7 @@ void ListViewFrame::scrollToBottom()
   else {
     uVar2 = uRam00f294b4;
   }
-  (*(uint32_t *)((char *)this + 0x1a8)) = uVar2;
+  (*(uint32_t *)((char *)thAt<0x1a8>(this))) = uVar2;
   reinterpret_cast<SlidingFrame *>(this)->setCurOffsetY(uVar4);
   return;
 }
@@ -1051,7 +1052,7 @@ void ListViewFrame::scrollToTop()
 
   iVar1 = stub_GetCursorPosY();
   if (iVar1 != 0) {
-    uVar2 = ui01_fb(ui01_asf(0x3f800000) - ui01_asf((*(uint32_t *)((char *)this + 0x190))));
+    uVar2 = ui01_fb(ui01_asf(0x3f800000) - ui01_asf((*(uint32_t *)((char *)thAt<0x190>(this)))));
     uVar2 = ui01_fb(ui01_asf(uVar2) * ui01_asf(0x3f000000));
     iVar1 = (ui01_asf(uVar2) < ui01_asf(uRam00f29448));
     if (iVar1 == 0) {
@@ -1063,7 +1064,7 @@ void ListViewFrame::scrollToTop()
     else {
       uVar2 = uRam00f29448;
     }
-    (*(uint32_t *)((char *)this + 0x1a8)) = uVar2;
+    (*(uint32_t *)((char *)thAt<0x1a8>(this))) = uVar2;
     reinterpret_cast<SlidingFrame *>(this)->setCurOffsetY(1);
   }
   return;
@@ -1091,7 +1092,7 @@ void ListViewFrame::scrollViewDidScrollForUsers()
 void ListViewFrame::setDirection(CCScrollViewDirection v1)
 {
   uintptr_t __b_v1 = (uintptr_t)&v1;
-  (*(uint32_t *)((char *)this + 0x1ec)) = __b_v1;
+  (*(uint32_t *)((char *)thAt<0x1ec>(this))) = __b_v1;
   return;
 }
 
@@ -1168,9 +1169,9 @@ void ListViewFrame::tableCellSizeForIndex(int n1)
   stub_stub_ScriptVM_callFunction(**(uint32_t **)(iVar2 + iRam00f28c30), iStack_1c, iRam00f28c34 + 0xf28bb4, n1, v2, &uStack_2c, &uStack_28, &uStack_24, &uStack_20);
   iVar1 = iRam00f28c38;
   (*(uint32_t *)((char *)this + 0x0)) = uStack_2c;
-  (*(uint32_t *)((char *)this + 0x4)) = uStack_28;
-  (*(uint32_t *)((char *)this + 0x8)) = uStack_24;
-  (*(uint32_t *)((char *)this + 0xc)) = uStack_20;
+  (*(uint32_t *)((char *)thAt<0x4>(this))) = uStack_28;
+  (*(uint32_t *)((char *)thAt<0x8>(this))) = uStack_24;
+  (*(uint32_t *)((char *)thAt<0xc>(this))) = uStack_20;
   if ((iStack_1c + -0xc != *(int *)(iVar2 + iVar1)) &&
      (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>(iStack_1c + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_stub_func_0x01871148(iStack_1c + -0xc,auStack_30);

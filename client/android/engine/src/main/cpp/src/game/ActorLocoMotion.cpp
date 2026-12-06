@@ -4,6 +4,7 @@
 // 浮点运算按位型语义还原 (__asf/__fb, cm_rt.h), 不经 __aeabi_* 桩, 保证与原库软浮点行为一致.
 // 未还原函数 (反编译不可靠): doMoveStep / doBlockCollision / isBlockInsideOxygen / findRandTargetBlockTowards.
 #include "prelude.h"
+#include "gen/th_abi.h"
 #include "cm_rt.h"
 #include "stubs.h"
 #include "cm_stubs.h"
@@ -553,7 +554,7 @@ void ActorLocoMotion::onEnterWorld(uintptr_t p1) {
 // ---- onDie @ 00d03c9c
 void ActorLocoMotion::onDie() {
   // 原库调 this 虚槽 vt[5] (gotoPosition(WCoord const&, float, float))
-  this->gotoPosition(*reinterpret_cast<const WCoord *>((char *)this + 0x3c), __asf(fld_0x0c_u32()), __asf(fld_0x10_u32()));
+  this->gotoPosition(*reinterpret_cast<const WCoord *>((char *)thAt<0x3c>(this)), __asf(fld_0x0c_u32()), __asf(fld_0x10_u32()));
   return;
 }
 
@@ -1145,8 +1146,8 @@ void ActorLocoMotion::doPickThrough(ClientActor* p1) {
   /* 原库虚槽 vt[2] (isRemoteMode); 已改 bool 返回, 恢复取用返回值 */
   int iVar1 = ((w != nullptr) && w->isRemoteMode()) ? 1 : 0;
   if (iVar1 == 0) {
-    CheckMotionValid((uintptr_t)((char *)this + 0x7c));
-    WCoord imBuf = this->getIntegerMotion(*reinterpret_cast<const Ogre::Vector3 *>((char *)this + 0x7c));
+    CheckMotionValid((uintptr_t)((char *)thAt<0x7c>(this)));
+    WCoord imBuf = this->getIntegerMotion(*reinterpret_cast<const Ogre::Vector3 *>((char *)thAt<0x7c>(this)));
     const int *iStack_168 = (const int *)&imBuf;
     int uVar7 = iStack_168[1];
     if (fld_0xa8_u8() != 0) {

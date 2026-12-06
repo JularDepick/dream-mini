@@ -22,7 +22,7 @@ Section::~Section()
 // ---- getWorld @ 009d9428
 int Section::getWorld()
 {
-  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)(const void *)this + 0x8)) + 0x600));
+  return (*(uint32_t *)((char *)(uintptr_t)(*(unsigned int *)((char *)thAt<0x8>(this))) + 0x600));
 }
 
 WCoord Section::getOrigin()

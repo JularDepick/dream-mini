@@ -134,7 +134,7 @@ int ActorMechaUnit::findSlideTargetBlock(int, WCoord const&)
 // ---- getAngle @ 0x00d08fe8 ----
 undefined4 ActorMechaUnit::getAngle()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x204));
+  return (*(unsigned int *)((char *)thAt<0x204>(this)));
 }
 
 undefined4 ActorMechaUnit::getCurAngle()
@@ -146,7 +146,7 @@ undefined4 ActorMechaUnit::getCurAngle()
 // ---- getLoopType @ 00d08fe0
 int ActorMechaUnit::getLoopType()
 {
-  return ((int32_t)((int8_t)(*(unsigned char *)((char *)(const void *)this + 0x200))));
+  return ((int32_t)((int8_t)(*(unsigned char *)((char *)thAt<0x200>(this)))));
 }
 
 undefined4 ActorMechaUnit::intersectBox(CollideAABB const&)

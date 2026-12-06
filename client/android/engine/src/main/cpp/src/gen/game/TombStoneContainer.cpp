@@ -105,7 +105,7 @@ void TombStoneContainer::dropItems()
 // ---- getText @ 0070c958
 undefined4 TombStoneContainer::getText()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x58));
+  return (*(unsigned int *)((char *)thAt<0x58>(this)));
 }
 
 void TombStoneContainer::setText(char const*)
@@ -124,13 +124,13 @@ void TombStoneContainer::removeItemByCount(int, int)
 // ---- getEditFlag @ 0070c924
 undefined4 TombStoneContainer::getEditFlag()
 {
-  return (*(unsigned char *)((char *)(const void *)this + 0x61));
+  return (*(unsigned char *)((char *)thAt<0x61>(this)));
 }
 
 // ---- getLootResultInfoSize @ 0070c940
 undefined4 TombStoneContainer::getLootResultInfoSize()
 {
-  return ((int32_t)((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x6c))) - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x68))))) >> (int32_t)(2));
+  return ((int32_t)((((int32_t)(*(unsigned int *)((char *)thAt<0x6c>(this)))) - ((int32_t)(*(unsigned int *)((char *)thAt<0x68>(this)))))) >> (int32_t)(2));
 }
 
 undefined4 TombStoneContainer::getLootResultInfoByType(int)
@@ -159,7 +159,7 @@ undefined4 TombStoneContainer::getTombStoneContent()
 // ---- getMobGiftNum @ 0070c94c
 undefined4 TombStoneContainer::getMobGiftNum()
 {
-  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x98))) != 0);
+  return (((int32_t)(*(unsigned int *)((char *)thAt<0x98>(this)))) != 0);
 }
 
 void TombStoneContainer::addItemByCount(int, int, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char)
@@ -215,10 +215,10 @@ void TombStoneContainer::init()
 // ---- setFontColor @ 0070d430
 void TombStoneContainer::setFontColor(int arg1, int arg2, int arg3)
 {
-  (*(unsigned char *)((char *)(const void *)this + 0x56)) = (unsigned char)arg1;
-  (*(unsigned char *)((char *)(const void *)this + 0x55)) = (unsigned char)arg2;
-  (*(unsigned char *)((char *)(const void *)this + 0x54)) = (unsigned char)arg3;
-  (*(unsigned char *)((char *)(const void *)this + 0x57)) = 0xff;
+  (*(unsigned char *)((char *)thAt<0x56>(this))) = (unsigned char)arg1;
+  (*(unsigned char *)((char *)thAt<0x55>(this))) = (unsigned char)arg2;
+  (*(unsigned char *)((char *)thAt<0x54>(this))) = (unsigned char)arg3;
+  (*(unsigned char *)((char *)thAt<0x57>(this))) = 0xff;
   return;
 }
 

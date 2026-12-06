@@ -169,7 +169,7 @@ undefined4 ModelView::getActorbody(int)
 // ---- getCameraPitch @ 00f2b82c
 undefined4 ModelView::getCameraPitch()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x2e0));
+  return (*(unsigned int *)((char *)thAt<0x2e0>(this)));
 }
 
 // ---- getCameraPosition @ 00f2b834
@@ -190,7 +190,7 @@ void ModelView::getCameraPosition(int& arg1, int& arg2, int& arg3)
 // ---- getCameraYaw @ 00f2b824
 undefined4 ModelView::getCameraYaw()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x2dc));
+  return (*(unsigned int *)((char *)thAt<0x2dc>(this)));
 }
 
 undefined4 ModelView::getCurTran()
@@ -252,7 +252,7 @@ void ModelView::getScale(float&, float&, float&)
 // ---- getScene @ 00f2ae00
 undefined4 ModelView::getScene()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x170));
+  return (*(unsigned int *)((char *)thAt<0x170>(this)));
 }
 
 // ---- moveCamera @ 0x00f2ba68

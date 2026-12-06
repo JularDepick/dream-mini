@@ -22,8 +22,8 @@ AITargetOwnerHurter::AITargetOwnerHurter()
 AITargetOwnerHurter::AITargetOwnerHurter(ClientMob* param_1) : AITarget(param_1, false)
 {
   (*(uint32_t *)((char *)this + 0x0)) = (uint32_t)(iRam006bcd70 + 0x6bcd62) + 8U;
-  (*(uint32_t *)((char *)this + 0x14)) = 0U;
-  (*(uint32_t *)((char *)this + 0x4)) = 1U;
+  (*(uint32_t *)((char *)thAt<0x14>(this))) = 0U;
+  (*(uint32_t *)((char *)thAt<0x4>(this))) = 1U;
   return;
 }
 

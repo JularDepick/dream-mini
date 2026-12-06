@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gen/th_abi.h"
 #include "cm_rt.h"
 #include "cm_stubs.h"
 #include "ClientManager.h"
@@ -1236,7 +1237,7 @@ uint32_t ClientManager::isActivationCodeRewardEnabled() {
 
 // ---- hasVersionParamsLoaded @ 0066d76c  (_ZN13ClientManager22hasVersionParamsLoadedEv)
 uint8_t ClientManager::hasVersionParamsLoaded() {
-  return *(uint8_t *)((char *)this + 0xcc);
+  return *(uint8_t *)((char *)thAt<0xcc>(this));
 }
 
 // ---- getWorldidByIntentFromowid @ 0066d774  (_ZN13ClientManager26getWorldidByIntentFromowidEPKc)
@@ -3561,7 +3562,7 @@ uint8_t ClientManager::disableVoice() {
 
 // ---- getIsIpv6Env @ 00670914  (_ZN13ClientManager12getIsIpv6EnvEv)
 uint8_t ClientManager::getIsIpv6Env() {
-  return *(uint8_t *)((char *)this + 0xf8);
+  return *(uint8_t *)((char *)thAt<0xf8>(this));
 }
 
 // ---- CheckAppExist @ 0067091c  (_ZN13ClientManager13CheckAppExistEPKc)
@@ -4243,7 +4244,7 @@ bool ClientManager::useTpRealNameAuth() {
 
 // ---- setAdult @ 00671bbc  (_ZN13ClientManager8setAdultEb)
 void ClientManager::setAdult(bool b1) {
-  *(uint8_t *)((char *)this + 0x108) = (uint8_t)b1;
+  *(uint8_t *)((char *)thAt<0x108>(this)) = (uint8_t)b1;
   return;
 }
 
@@ -4942,7 +4943,7 @@ void ClientManager::setRentLuaLogFlag(int n1) {
 
 // ---- IsCurrentUserOuterChecker @ 00672b64  (_ZN13ClientManager25IsCurrentUserOuterCheckerEv)
 uint8_t ClientManager::IsCurrentUserOuterChecker() {
-  return *(uint8_t *)((char *)this + 0x130);
+  return *(uint8_t *)((char *)thAt<0x130>(this));
 }
 
 // ---- IsArchiveMapCollaborationMode @ 00672b6c  (_ZN13ClientManager29IsArchiveMapCollaborationModeEv)
@@ -5033,7 +5034,7 @@ uint32_t ClientManager::getMiniCode(int64_t v1, uint32_t v2, uint32_t v3) {
 
 // ---- isFirstEnterGame @ 00672df0  (_ZN13ClientManager16isFirstEnterGameEv)
 uint8_t ClientManager::isFirstEnterGame() {
-  return *(uint8_t *)((char *)this + 0x1f4);
+  return *(uint8_t *)((char *)thAt<0x1f4>(this));
 }
 
 // ---- initGameDataStep @ 00672df8  (_ZN13ClientManager16initGameDataStepER15LoadStepCounter)
@@ -5310,7 +5311,7 @@ LAB_00672f52:
 
 // ---- getIsOverseasVer @ 00673364  (_ZN13ClientManager16getIsOverseasVerEv)
 uint8_t ClientManager::getIsOverseasVer() {
-  return *(uint8_t *)((char *)this + 0x1f5);
+  return *(uint8_t *)((char *)thAt<0x1f5>(this));
 }
 
 // ---- CheckOverseasVer @ 0067336c  (_ZN13ClientManager16CheckOverseasVerEv)
@@ -5334,7 +5335,7 @@ bool ClientManager::CheckOverseasVer() {
 
 // ---- getIsOverseasGrayVer @ 006733dc  (_ZN13ClientManager20getIsOverseasGrayVerEv)
 uint8_t ClientManager::getIsOverseasGrayVer() {
-  return *(uint8_t *)((char *)this + 0x1f6);
+  return *(uint8_t *)((char *)thAt<0x1f6>(this));
 }
 
 // ---- CheckOverseasGrayVer @ 006733e4  (_ZN13ClientManager20CheckOverseasGrayVerEv)

@@ -92,7 +92,7 @@ void MobAttrib::dropOneEquipItem(EQUIP_SLOT_TYPE)
 // ---- getBags @ 00cc2920
 undefined4 MobAttrib::getBags()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0xb0));
+  return (*(unsigned int *)((char *)thAt<0xb0>(this)));
 }
 
 undefined4 MobAttrib::getFoodReduce()

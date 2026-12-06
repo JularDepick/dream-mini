@@ -3,6 +3,7 @@
 #include "gen/game/MultiEditBox.h"
 #include <cstring>
 #include "gen/types.h"
+#include "gen/th_abi.h"
 #include "gen/game/Frame.h"
 #include "gen/game/FrameManager.h"
 #include "gen/game/LayoutFrame.h"
@@ -244,63 +245,63 @@ MultiEditBox::MultiEditBox()
   ((void)0);
   iVar2 = *(int *)(iRam00f2da98 + 0xf2d890);
   iVar2 = iVar2 + 0xc;
-  (*(uint32_t *)((char *)this + 0x164)) = iVar2;
-  (*(uint32_t *)((char *)this + 0x190)) = iVar2;
-  (*(uint32_t *)((char *)this + 0x1a0)) = 0;
-  (*(uint32_t *)((char *)this + 0x1a4)) = 0;
-  (*(uint32_t *)((char *)this + 0x1a8)) = 0;
-  (*(uint32_t *)((char *)this + 0x1ac)) = 0;
-  (*(uint32_t *)((char *)this + 0x1e4)) = iVar2;
-  (*(uint32_t *)((char *)this + 0x168)) = 1000;
-  (*(uint32_t *)((char *)this + 0x16c)) = 0;
-  (*(uint32_t *)((char *)this + 0x180)) = 0;
-  (*(uint32_t *)((char *)this + 0x1bc)) = 0;
-  (*(uint32_t *)((char *)this + 0x1b0)) = 1;
-  (*(uint32_t *)((char *)this + 0x1b8)) = 0;
-  (*(uint32_t *)((char *)this + 0x1cc)) = 0;
-  (*(uint32_t *)((char *)this + 0x1d0)) = 1;
-  (*(uint32_t *)((char *)this + 0x1c0)) = 1;
-  (*(uint32_t *)((char *)this + 0x1c4)) = 0;
-  (*(uint32_t *)((char *)this + 0x17c)) = 10;
-  (*(uint32_t *)((char *)this + 0x1d4)) = 700;
-  (*(uint32_t *)((char *)this + 0x1d8)) = 400;
+  (*(uint32_t *)((char *)thAt<0x164>(this))) = iVar2;
+  (*(uint32_t *)((char *)thAt<0x190>(this))) = iVar2;
+  (*(uint32_t *)((char *)thAt<0x1a0>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x1a4>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x1a8>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x1ac>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x1e4>(this))) = iVar2;
+  (*(uint32_t *)((char *)thAt<0x168>(this))) = 1000;
+  (*(uint32_t *)((char *)thAt<0x16c>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x180>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x1bc>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x1b0>(this))) = 1;
+  (*(uint32_t *)((char *)thAt<0x1b8>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x1cc>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x1d0>(this))) = 1;
+  (*(uint32_t *)((char *)thAt<0x1c0>(this))) = 1;
+  (*(uint32_t *)((char *)thAt<0x1c4>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x17c>(this))) = 10;
+  (*(uint32_t *)((char *)thAt<0x1d4>(this))) = 700;
+  (*(uint32_t *)((char *)thAt<0x1d8>(this))) = 400;
   stub_stub_func_0x0187157c(reinterpret_cast<uintptr_t>(this) + 0x164,iRam00f2da9c + 0xf2d926,0);
-  (*(uint32_t *)((char *)this + 0x184)) = -1;
-  (*(uint8_t *)((char *)this + 0x18c)) = 1;
-  (*(uint32_t *)((char *)this + 0x188)) = 0;
-  (*(uint8_t *)((char *)this + 0x1c8)) = 0;
+  (*(uint32_t *)((char *)thAt<0x184>(this))) = -1;
+  (*(uint8_t *)((char *)thAt<0x18c>(this))) = 1;
+  (*(uint32_t *)((char *)thAt<0x188>(this))) = 0;
+  (*(uint8_t *)((char *)thAt<0x1c8>(this))) = 0;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x1c9) = 0;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x1ca) = 0;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x1cb) = 0xff;
-  (*(uint8_t *)((char *)this + 0x178)) = 0xff;
+  (*(uint8_t *)((char *)thAt<0x178>(this))) = 0xff;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x179) = 0xff;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x17a) = 0xff;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x17b) = 0xff;
-  (*(uint8_t *)((char *)this + 0x170)) = 0xff;
+  (*(uint8_t *)((char *)thAt<0x170>(this))) = 0xff;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x171) = 0;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x172) = 0;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x173) = 0x80;
-  (*(uint8_t *)((char *)this + 0x174)) = 0x46;
+  (*(uint8_t *)((char *)thAt<0x174>(this))) = 0x46;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x175) = 0x45;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x176) = 0x3d;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x177) = 0xff;
   piVar1 = (int *)**(int **)(iRam00f2daa0 + 0xf2d9b4);
   if ((piVar1 != 0) && (iVar2 = **(int **)(iRam00f2daa4 + 0xf2d9c0), iVar2 != 0)) {
-    if ((uint)(*(uint32_t *)((char *)this + 0x17c)) <
+    if ((uint)(*(uint32_t *)((char *)thAt<0x17c>(this))) <
         (uint)((*(int *)(iVar2 + 0xd4) - *(int *)(iVar2 + 0xd0) >> 2) * 0x38e38e39)) {
       iVar2 = ((ui01_Fn)(*(void **)(*piVar1 + 0x24)))
                         (piVar1,*(uint32_t *)
-                                 (*(int *)(iVar2 + 0xd0) + (*(uint32_t *)((char *)this + 0x17c)) * 0x24 + 0x14));
-      (*(uint32_t *)((char *)this + 0x1dc)) = iVar2;
+                                 (*(int *)(iVar2 + 0xd0) + (*(uint32_t *)((char *)thAt<0x17c>(this))) * 0x24 + 0x14));
+      (*(uint32_t *)((char *)thAt<0x1dc>(this))) = iVar2;
       goto LAB_00f2da10;
     }
   }
-  (*(uint32_t *)((char *)this + 0x1dc)) = 5;
+  (*(uint32_t *)((char *)thAt<0x1dc>(this))) = 5;
 LAB_00f2da10:
-  (*(uint32_t *)((char *)this + 0xdc)) = 0x200000;
-  (*(uint8_t *)((char *)this + 0x19c)) = 0;
-  (*(uint32_t *)((char *)this + 0x194)) = 0;
-  (*(uint8_t *)((char *)this + 0x198)) = 0xff;
+  (*(uint32_t *)((char *)thAt<0xdc>(this))) = 0x200000;
+  (*(uint8_t *)((char *)thAt<0x19c>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x194>(this))) = 0;
+  (*(uint8_t *)((char *)thAt<0x198>(this))) = 0xff;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x199) = 0xff;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x19a) = 0xff;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x19b) = 0xff;
@@ -320,27 +321,27 @@ MultiEditBox::MultiEditBox(MultiEditBox const& p1)
 
   ((void)0);
   iVar2 = *(int *)(iRam00f2de64 + 0xf2dad8) + 0xc;
-  (*(uint32_t *)((char *)this + 0x164)) = (uint32_t)iVar2;
-  (*(uint32_t *)((char *)this + 0x190)) = (uint32_t)iVar2;
-  (*(uint32_t *)((char *)this + 0x1a4)) = 0;
-  (*(uint32_t *)((char *)this + 0x1a8)) = 0;
-  (*(uint32_t *)((char *)this + 0x1ac)) = 0;
-  (*(uint32_t *)((char *)this + 0x1e4)) = (uint32_t)iVar2;
+  (*(uint32_t *)((char *)thAt<0x164>(this))) = (uint32_t)iVar2;
+  (*(uint32_t *)((char *)thAt<0x190>(this))) = (uint32_t)iVar2;
+  (*(uint32_t *)((char *)thAt<0x1a4>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x1a8>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x1ac>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x1e4>(this))) = (uint32_t)iVar2;
   stub_stub_func_0x01871e84(reinterpret_cast<uintptr_t>(this) + 0x164, __b_p1 + 0x164);
-  (*(uint32_t *)((char *)this + 0x168)) = (*(uint32_t *)(__b_p1 + 0x168));
-  (*(uint32_t *)((char *)this + 0x16c)) = (*(uint32_t *)(__b_p1 + 0x16c));
-  (*(uint32_t *)((char *)this + 0x170)) = (*(uint32_t *)(__b_p1 + 0x170));
-  (*(uint32_t *)((char *)this + 0x174)) = (*(uint32_t *)(__b_p1 + 0x174));
-  (*(uint32_t *)((char *)this + 0x178)) = (*(uint32_t *)(__b_p1 + 0x178));
-  (*(uint32_t *)((char *)this + 0x17c)) = (*(uint32_t *)(__b_p1 + 0x17c));
-  (*(uint32_t *)((char *)this + 0x180)) = (*(uint32_t *)(__b_p1 + 0x180));
-  (*(uint32_t *)((char *)this + 0x184)) = (*(uint32_t *)(__b_p1 + 0x184));
-  (*(uint8_t *)((char *)this + 0x18c)) = 1;
+  (*(uint32_t *)((char *)thAt<0x168>(this))) = (*(uint32_t *)(__b_p1 + 0x168));
+  (*(uint32_t *)((char *)thAt<0x16c>(this))) = (*(uint32_t *)(__b_p1 + 0x16c));
+  (*(uint32_t *)((char *)thAt<0x170>(this))) = (*(uint32_t *)(__b_p1 + 0x170));
+  (*(uint32_t *)((char *)thAt<0x174>(this))) = (*(uint32_t *)(__b_p1 + 0x174));
+  (*(uint32_t *)((char *)thAt<0x178>(this))) = (*(uint32_t *)(__b_p1 + 0x178));
+  (*(uint32_t *)((char *)thAt<0x17c>(this))) = (*(uint32_t *)(__b_p1 + 0x17c));
+  (*(uint32_t *)((char *)thAt<0x180>(this))) = (*(uint32_t *)(__b_p1 + 0x180));
+  (*(uint32_t *)((char *)thAt<0x184>(this))) = (*(uint32_t *)(__b_p1 + 0x184));
+  (*(uint8_t *)((char *)thAt<0x18c>(this))) = 1;
   stub_stub_func_0x01871e84(reinterpret_cast<uintptr_t>(this) + 0x190, __b_p1 + 0x190);
-  if ((*(uint32_t *)((char *)this + 0x1a0)) != 0) {
+  if ((*(uint32_t *)((char *)thAt<0x1a0>(this))) != 0) {
     pSliding = (SlidingFrame *)::operator new(sizeof(SlidingFrame));
     (::new ((void *)(pSliding)) SlidingFrame(*(SlidingFrame const *)(uintptr_t)(*(uint32_t *)(__b_p1 + 0x1a0))));
-    (*(uint32_t *)((char *)this + 0x1a0)) = (uint32_t)(uintptr_t)pSliding;
+    (*(uint32_t *)((char *)thAt<0x1a0>(this))) = (uint32_t)(uintptr_t)pSliding;
   }
   iVar2 = (*(uint32_t *)(__b_p1 + 0x1a4));
   nCount = ((*(uint32_t *)(__b_p1 + 0x1a8)) - (uint32_t)iVar2) / 0x1c;
@@ -349,32 +350,32 @@ MultiEditBox::MultiEditBox(MultiEditBox const& p1)
     for (k = 0; k < nCount * 7; k = k + 1) {
       pNew[k] = ((uint32_t *)(uintptr_t)iVar2)[k];
     }
-    (*(uint32_t *)((char *)this + 0x1a4)) = (uint32_t)(uintptr_t)pNew;
-    (*(uint32_t *)((char *)this + 0x1a8)) = (uint32_t)(uintptr_t)(pNew + nCount * 7);
-    (*(uint32_t *)((char *)this + 0x1ac)) = (uint32_t)(uintptr_t)(pNew + nCount * 7);
+    (*(uint32_t *)((char *)thAt<0x1a4>(this))) = (uint32_t)(uintptr_t)pNew;
+    (*(uint32_t *)((char *)thAt<0x1a8>(this))) = (uint32_t)(uintptr_t)(pNew + nCount * 7);
+    (*(uint32_t *)((char *)thAt<0x1ac>(this))) = (uint32_t)(uintptr_t)(pNew + nCount * 7);
   }
   uVar10 = 0;
   while (uVar10 < nCount) {
-    (*(uint32_t *)((char *)this + 0x16c)) = (*(uint32_t *)((char *)this + 0x16c)) + (uint32_t)r52_strlen((uintptr_t)(iVar2 + uVar10 * 0x1c) + 0x11);
+    (*(uint32_t *)((char *)thAt<0x16c>(this))) = (*(uint32_t *)((char *)thAt<0x16c>(this))) + (uint32_t)r52_strlen((uintptr_t)(iVar2 + uVar10 * 0x1c) + 0x11);
     uVar10 = uVar10 + 1;
   }
-  (*(uint32_t *)((char *)this + 0x1b0)) = (*(uint32_t *)(__b_p1 + 0x1b0));
-  (*(uint32_t *)((char *)this + 0x1b4)) = (*(uint32_t *)(__b_p1 + 0x1b4));
-  (*(uint32_t *)((char *)this + 0x1b8)) = (*(uint32_t *)(__b_p1 + 0x1b8));
-  (*(uint32_t *)((char *)this + 0x1bc)) = (*(uint32_t *)(__b_p1 + 0x1bc));
-  (*(uint32_t *)((char *)this + 0x1c0)) = (*(uint32_t *)(__b_p1 + 0x1c0));
-  (*(uint32_t *)((char *)this + 0x1c8)) = (*(uint32_t *)(__b_p1 + 0x1c8));
-  (*(uint32_t *)((char *)this + 0x1cc)) = (*(uint32_t *)(__b_p1 + 0x1cc));
-  (*(uint32_t *)((char *)this + 0x1d0)) = (*(uint32_t *)(__b_p1 + 0x1d0));
-  (*(uint32_t *)((char *)this + 0x1d4)) = (*(uint32_t *)(__b_p1 + 0x1d4));
-  (*(uint32_t *)((char *)this + 0x1d8)) = (*(uint32_t *)(__b_p1 + 0x1d8));
-  (*(uint32_t *)((char *)this + 0x1dc)) = (*(uint32_t *)(__b_p1 + 0x1dc));
-  (*(uint8_t *)((char *)this + 0x1e0)) = (*(uint8_t *)(__b_p1 + 0x1e0));
+  (*(uint32_t *)((char *)thAt<0x1b0>(this))) = (*(uint32_t *)(__b_p1 + 0x1b0));
+  (*(uint32_t *)((char *)thAt<0x1b4>(this))) = (*(uint32_t *)(__b_p1 + 0x1b4));
+  (*(uint32_t *)((char *)thAt<0x1b8>(this))) = (*(uint32_t *)(__b_p1 + 0x1b8));
+  (*(uint32_t *)((char *)thAt<0x1bc>(this))) = (*(uint32_t *)(__b_p1 + 0x1bc));
+  (*(uint32_t *)((char *)thAt<0x1c0>(this))) = (*(uint32_t *)(__b_p1 + 0x1c0));
+  (*(uint32_t *)((char *)thAt<0x1c8>(this))) = (*(uint32_t *)(__b_p1 + 0x1c8));
+  (*(uint32_t *)((char *)thAt<0x1cc>(this))) = (*(uint32_t *)(__b_p1 + 0x1cc));
+  (*(uint32_t *)((char *)thAt<0x1d0>(this))) = (*(uint32_t *)(__b_p1 + 0x1d0));
+  (*(uint32_t *)((char *)thAt<0x1d4>(this))) = (*(uint32_t *)(__b_p1 + 0x1d4));
+  (*(uint32_t *)((char *)thAt<0x1d8>(this))) = (*(uint32_t *)(__b_p1 + 0x1d8));
+  (*(uint32_t *)((char *)thAt<0x1dc>(this))) = (*(uint32_t *)(__b_p1 + 0x1dc));
+  (*(uint8_t *)((char *)thAt<0x1e0>(this))) = (*(uint8_t *)(__b_p1 + 0x1e0));
   stub_stub_func_0x01871e84(reinterpret_cast<uintptr_t>(this) + 0x1e4, __b_p1 + 0x1e4);
-  (*(uint8_t *)((char *)this + 0x19c)) = (*(uint8_t *)(__b_p1 + 0x19c));
-  (*(uint32_t *)((char *)this + 0x194)) = (*(uint32_t *)(__b_p1 + 0x194));
-  (*(uint32_t *)((char *)this + 0x198)) = (*(uint32_t *)(__b_p1 + 0x198));
-  (*(uint32_t *)((char *)this + 0x188)) = (*(uint32_t *)(__b_p1 + 0x188));
+  (*(uint8_t *)((char *)thAt<0x19c>(this))) = (*(uint8_t *)(__b_p1 + 0x19c));
+  (*(uint32_t *)((char *)thAt<0x194>(this))) = (*(uint32_t *)(__b_p1 + 0x194));
+  (*(uint32_t *)((char *)thAt<0x198>(this))) = (*(uint32_t *)(__b_p1 + 0x198));
+  (*(uint32_t *)((char *)thAt<0x188>(this))) = (*(uint32_t *)(__b_p1 + 0x188));
   return;
 }
 
@@ -388,19 +389,19 @@ MultiEditBox::~MultiEditBox()
 
   iVar2 = iRam00f2d860;
   iVar2 = *(int *)(iVar2 + 0xf2d7d2);
-  iVar3 = (*(uint32_t *)((char *)this + 0x1e4)) + -0xc;
-  if ((iVar3 != iVar2) && (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)this + 0x1e4)) + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
+  iVar3 = (*(uint32_t *)((char *)thAt<0x1e4>(this))) + -0xc;
+  if ((iVar3 != iVar2) && (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)thAt<0x1e4>(this))) + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_stub_func_0x01871148(iVar3,auStack_14);
   }
-  if ((*(uint32_t *)((char *)this + 0x1a4)) != 0) {
+  if ((*(uint32_t *)((char *)thAt<0x1a4>(this))) != 0) {
     ::operator delete((void *)0);
   }
-  iVar3 = (*(uint32_t *)((char *)this + 0x190)) + -0xc;
-  if ((iVar3 != iVar2) && (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)this + 0x190)) + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
+  iVar3 = (*(uint32_t *)((char *)thAt<0x190>(this))) + -0xc;
+  if ((iVar3 != iVar2) && (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)thAt<0x190>(this))) + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_stub_func_0x01871148(iVar3,auStack_14);
   }
-  iVar3 = (*(uint32_t *)((char *)this + 0x164)) + -0xc;
-  if ((iVar3 != iVar2) && (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)this + 0x164)) + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
+  iVar3 = (*(uint32_t *)((char *)thAt<0x164>(this))) + -0xc;
+  if ((iVar3 != iVar2) && (iVar2 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)thAt<0x164>(this))) + -4)),-1,__ATOMIC_SEQ_CST), iVar2 < 1)) {
     stub_stub_func_0x01871148(iVar3,auStack_14);
   }
   ((void)0);
@@ -438,30 +439,30 @@ void MultiEditBox::UpdateSelf(float f1)
   uVar1 = ((ui01_Fn)(*(void **)((uintptr_t)iVar2 + 0x24)))(
       (int *)(uintptr_t)**(uint32_t **)(iRam00f2f2dc + 0xf2f222),
       (*(uint32_t *)(uintptr_t)((*(int32_t *)(uintptr_t)((*piVar5) + 0xd0)) +
-          (*(int32_t *)((char *)this + 0x17c)) * 0x24 + 0x14)));
-  (*(uint32_t *)((char *)this + 0x1dc)) = uVar1;
+          (*(int32_t *)((char *)thAt<0x17c>(this))) * 0x24 + 0x14)));
+  (*(uint32_t *)((char *)thAt<0x1dc>(this))) = uVar1;
   this->CheckForReason();
   iVar2 = reinterpret_cast<FrameManager *>((uintptr_t)(*piVar5))->getCurEditBox();
   if (iVar2 == (int32_t)(uintptr_t)this) {
     iVar2 = ui01_aeabi_f2iz(ui01_fb(ui01_asf(__v_f1) * ui01_asf(uRam00f2f2e4)));
-    iVar2 = iVar2 + (*(int32_t *)((char *)this + 0x1cc));
-    (*(int32_t *)((char *)this + 0x1cc)) = iVar2;
-    if ((*(int32_t *)((char *)this + 0x1d0)) == 0) {
-      iVar3 = (*(int32_t *)((char *)this + 0x1d8));
+    iVar2 = iVar2 + (*(int32_t *)((char *)thAt<0x1cc>(this)));
+    (*(int32_t *)((char *)thAt<0x1cc>(this))) = iVar2;
+    if ((*(int32_t *)((char *)thAt<0x1d0>(this))) == 0) {
+      iVar3 = (*(int32_t *)((char *)thAt<0x1d8>(this)));
     }
     else {
-      iVar3 = (*(int32_t *)((char *)this + 0x1d4));
+      iVar3 = (*(int32_t *)((char *)thAt<0x1d4>(this)));
     }
     if (iVar3 < iVar2) {
-      (*(int32_t *)((char *)this + 0x1d0)) = 1 - (*(int32_t *)((char *)this + 0x1d0));
-      (*(uint32_t *)((char *)this + 0x1cc)) = 0;
+      (*(int32_t *)((char *)thAt<0x1d0>(this))) = 1 - (*(int32_t *)((char *)thAt<0x1d0>(this)));
+      (*(uint32_t *)((char *)thAt<0x1cc>(this))) = 0;
     }
   }
   else {
-    (*(uint32_t *)((char *)this + 0x1d0)) = 1;
-    (*(uint32_t *)((char *)this + 0x1cc)) = 0;
+    (*(uint32_t *)((char *)thAt<0x1d0>(this))) = 1;
+    (*(uint32_t *)((char *)thAt<0x1cc>(this))) = 0;
   }
-  if ((*(int8_t *)((char *)this + 0x1e0)) != '\0') {
+  if ((*(int8_t *)((char *)thAt<0x1e0>(this))) != '\0') {
     this->SetUpdateDirty(0);
     this->AjustForReason();
     this->UpdateScrollBar();
@@ -503,20 +504,20 @@ int MultiEditBox::Save(tinyxml2::XMLElement* p1, bool b2)
     iVar10 = iRam00f30cfc + 0xf309b0;
     iVar3 = stub_stub_XMLElement_Attribute(iVar2, iVar10, 0);
     if (iVar3 == 0) {
-      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       if ((pcVar5 == 0) || (*pcVar5 == '\0')) {
-        iVar3 = (*(int32_t *)((char *)this + 0x164));
+        iVar3 = (*(int32_t *)((char *)thAt<0x164>(this)));
         if (*(int *)(iVar3 + -0xc) != 0) {
           uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iRam00f310f4 + 0xf30f7a);
           stub_stub_XMLAttribute_SetAttribute_2(uVar6, iVar3);
         }
       }
-      else if ((*(int8_t *)((char *)this + 0x5)) != '\0') {
+      else if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
         iVar3 = **(int **)(iVar9 + iRam00f310c8);
         iStack_24 = stub_stub_FixedString_insert(pcVar5, 0xffffffff);
         iVar3 = stub_stub_func_0x00f08558(iVar3 + 0x38,&iStack_24);
         stub_stub_FixedString_release(iStack_24);
-        iVar10 = (*(int32_t *)((char *)this + 0x164));
+        iVar10 = (*(int32_t *)((char *)thAt<0x164>(this)));
         iVar7 = *(int *)(iVar10 + -0xc);
         iVar3 = *(int *)(*(int *)(iVar3 + 0x14) + 0x164);
         if (((iVar7 != *(int *)(iVar3 + -0xc)) ||
@@ -527,60 +528,60 @@ int MultiEditBox::Save(tinyxml2::XMLElement* p1, bool b2)
       }
     }
     else {
-      uVar4 = (*(uint32_t *)((char *)this + 0x164));
+      uVar4 = (*(uint32_t *)((char *)thAt<0x164>(this)));
       uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iVar10);
       stub_stub_XMLAttribute_SetAttribute_2(uVar6, uVar4);
     }
     iVar10 = iRam00f30d00 + 0xf309d8;
     iVar3 = stub_stub_XMLElement_Attribute(iVar2, iVar10, 0);
     if (iVar3 == 0) {
-      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       if ((pcVar5 == 0) || (*pcVar5 == '\0')) {
-        iVar3 = (*(int32_t *)((char *)this + 0x168));
+        iVar3 = (*(int32_t *)((char *)thAt<0x168>(this)));
         if (iVar3 == 1000) {
           stub_stub_func_0x00f309fa();
         }
         uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iRam00f3136c + 0xf311a0);
         stub_stub_XMLAttribute_SetAttribute(uVar6, iVar3);
       }
-      else if ((*(int8_t *)((char *)this + 0x5)) != '\0') {
+      else if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
         iVar3 = **(int **)(iVar9 + iRam00f31364);
         iStack_24 = stub_stub_FixedString_insert(pcVar5, 0xffffffff);
         iVar3 = stub_stub_func_0x00f08558(iVar3 + 0x38,&iStack_24);
         stub_stub_FixedString_release(iStack_24);
-        if (((*(int32_t *)((char *)this + 0x168)) != *(int *)(*(int *)(iVar3 + 0x14) + 0x168)) &&
-           (iRam00f31368 + (*(int32_t *)((char *)this + 0x168)) != 0)) {
+        if (((*(int32_t *)((char *)thAt<0x168>(this))) != *(int *)(*(int *)(iVar3 + 0x14) + 0x168)) &&
+           (iRam00f31368 + (*(int32_t *)((char *)thAt<0x168>(this))) != 0)) {
           stub_stub_func_0x00f309ec();
         }
       }
     }
     else {
-      uVar4 = (*(uint32_t *)((char *)this + 0x168));
+      uVar4 = (*(uint32_t *)((char *)thAt<0x168>(this)));
       uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iVar10);
       stub_stub_XMLAttribute_SetAttribute(uVar6, uVar4);
     }
     iVar10 = iRam00f30d04 + 0xf30a02;
     iVar3 = stub_stub_XMLElement_Attribute(iVar2, iVar10, 0);
     if (iVar3 == 0) {
-      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       if ((pcVar5 == 0) || (*pcVar5 == '\0')) {
-        iVar3 = (*(int32_t *)((char *)this + 0x180));
+        iVar3 = (*(int32_t *)((char *)thAt<0x180>(this)));
         if (iVar3 != 0) {
           uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iRam00f31360 + 0xf3111c);
           stub_stub_XMLAttribute_SetAttribute(uVar6, iVar3);
         }
       }
-      else if ((*(int8_t *)((char *)this + 0x5)) != '\0') {
+      else if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
         iVar3 = **(int **)(iVar9 + iRam00f310c8);
         iStack_24 = stub_stub_FixedString_insert(pcVar5, 0xffffffff);
         iVar7 = stub_stub_func_0x00f08558(iVar3 + 0x38,&iStack_24);
         stub_stub_FixedString_release(iStack_24);
-        iVar3 = (*(int32_t *)((char *)this + 0x180));
+        iVar3 = (*(int32_t *)((char *)thAt<0x180>(this)));
         if ((iVar3 != *(int *)(*(int *)(iVar7 + 0x14) + 0x180)) && (iVar3 != 0)) goto LAB_00f30a16;
       }
     }
     else {
-      iVar3 = (*(int32_t *)((char *)this + 0x180));
+      iVar3 = (*(int32_t *)((char *)thAt<0x180>(this)));
 LAB_00f30a16:
       uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iVar10);
       stub_stub_XMLAttribute_SetAttribute(uVar6, iVar3);
@@ -588,20 +589,20 @@ LAB_00f30a16:
     iVar10 = iRam00f30d08 + 0xf30a2c;
     iVar3 = stub_stub_XMLElement_Attribute(iVar2, iVar10, 0);
     if (iVar3 == 0) {
-      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       if ((pcVar5 == 0) || (*pcVar5 == '\0')) {
-        iVar3 = (*(int32_t *)((char *)this + 0x190));
+        iVar3 = (*(int32_t *)((char *)thAt<0x190>(this)));
         if (*(int *)(iVar3 + -0xc) != 0) {
           uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iRam00f31104 + 0xf31066);
           stub_stub_XMLAttribute_SetAttribute_2(uVar6, iVar3);
         }
       }
-      else if ((*(int8_t *)((char *)this + 0x5)) != '\0') {
+      else if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
         iVar3 = **(int **)(iVar9 + iRam00f310c8);
         iStack_24 = stub_stub_FixedString_insert(pcVar5, 0xffffffff);
         iVar3 = stub_stub_func_0x00f08558(iVar3 + 0x38,&iStack_24);
         stub_stub_FixedString_release(iStack_24);
-        iVar10 = (*(int32_t *)((char *)this + 0x190));
+        iVar10 = (*(int32_t *)((char *)thAt<0x190>(this)));
         iVar7 = *(int *)(iVar10 + -0xc);
         iVar3 = *(int *)(*(int *)(iVar3 + 0x14) + 400);
         if (((iVar7 != *(int *)(iVar3 + -0xc)) ||
@@ -612,11 +613,11 @@ LAB_00f30a16:
       }
     }
     else {
-      uVar4 = (*(uint32_t *)((char *)this + 0x190));
+      uVar4 = (*(uint32_t *)((char *)thAt<0x190>(this)));
       uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iVar10);
       stub_stub_XMLAttribute_SetAttribute_2(uVar6, uVar4);
     }
-    if (iRam00f30d0c != (*(int32_t *)((char *)this + 0x170))) {
+    if (iRam00f30d0c != (*(int32_t *)((char *)thAt<0x170>(this)))) {
       uStack_28 = 0;
       stub_stub_func_0x018722e4(&iStack_24,iRam00f30d10 + 0xf30a66,auStack_30);
       iVar3 = stub_GetNodePointerByName(iVar2,iRam00f30d14 + 0xf30a74,&uStack_28,&iStack_24);
@@ -626,41 +627,41 @@ LAB_00f30a16:
         stub_stub_func_0x01871148(iVar10,auStack_2c);
       }
       if (iVar3 == 0) {
-        pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
-        if (((pcVar5 != 0) && (*pcVar5 != '\0')) && ((*(int8_t *)((char *)this + 0x5)) != '\0')) {
+        pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
+        if (((pcVar5 != 0) && (*pcVar5 != '\0')) && ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0')) {
           iVar3 = **(int **)(iVar9 + iRam00f30d1c);
           iStack_24 = stub_stub_FixedString_insert(pcVar5, 0xffffffff);
           iVar3 = stub_stub_func_0x00f08558(iVar3 + 0x38,&iStack_24);
           stub_stub_FixedString_release(iStack_24);
-          if ((*(int *)(*(int *)(iVar3 + 0x14) + 0x170) * 0x100 != (*(int32_t *)((char *)this + 0x170)) * 0x100
-              ) && (iRam00f30d0c != (*(int32_t *)((char *)this + 0x170)))) {
+          if ((*(int *)(*(int *)(iVar3 + 0x14) + 0x170) * 0x100 != (*(int32_t *)((char *)thAt<0x170>(this))) * 0x100
+              ) && (iRam00f30d0c != (*(int32_t *)((char *)thAt<0x170>(this))))) {
             uVar6 = stub_stub_XMLDocument_NewElement(*(uint32_t *)(iVar2 + 4), iRam00f30d20 + 0xf30af6);
             stub_stub_XMLNode_InsertEndChild(iVar2, uVar6);
-            uVar1 = (*(uint32_t *)((char *)this + 0x173));
+            uVar1 = (*(uint32_t *)((char *)thAt<0x173>(this)));
             uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(uVar6, iRam00f30d24 + 0xf30b12);
             stub_stub_XMLAttribute_SetAttribute(uVar4, uVar1);
-            uVar1 = (*(uint32_t *)((char *)this + 0x171));
+            uVar1 = (*(uint32_t *)((char *)thAt<0x171>(this)));
             uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(uVar6, iRam00f30d28 + 0xf30b2a);
             stub_stub_XMLAttribute_SetAttribute(uVar4, uVar1);
-            uVar1 = (*(uint32_t *)((char *)this + 0x170));
+            uVar1 = (*(uint32_t *)((char *)thAt<0x170>(this)));
             uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(uVar6, iRam00f30d2c + 0xf30b3c);
             stub_stub_XMLAttribute_SetAttribute(uVar6, uVar1);
           }
         }
       }
       else {
-        uVar1 = (*(uint32_t *)((char *)this + 0x173));
+        uVar1 = (*(uint32_t *)((char *)thAt<0x173>(this)));
         uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(uStack_28, iRam00f31374 + 0xf311d0);
         stub_stub_XMLAttribute_SetAttribute(uVar6, uVar1);
-        uVar1 = (*(uint32_t *)((char *)this + 0x171));
+        uVar1 = (*(uint32_t *)((char *)thAt<0x171>(this)));
         uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(uStack_28, iRam00f31378 + 0xf311e6);
         stub_stub_XMLAttribute_SetAttribute(uVar6, uVar1);
-        uVar1 = (*(uint32_t *)((char *)this + 0x170));
+        uVar1 = (*(uint32_t *)((char *)thAt<0x170>(this)));
         uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(uStack_28, iRam00f3137c + 0xf311fc);
         stub_stub_XMLAttribute_SetAttribute(uVar6, uVar1);
       }
     }
-    if (iRam00f30d30 != (*(int32_t *)((char *)this + 0x174))) {
+    if (iRam00f30d30 != (*(int32_t *)((char *)thAt<0x174>(this)))) {
       uStack_28 = 0;
       stub_stub_func_0x018722e4(&iStack_24,iRam00f30d34 + 0xf30b5c,auStack_30);
       iVar3 = stub_GetNodePointerByName(iVar2,iRam00f30d38 + 0xf30b6a,&uStack_28,&iStack_24);
@@ -670,45 +671,45 @@ LAB_00f30a16:
         stub_stub_func_0x01871148(iVar10,auStack_2c);
       }
       if (iVar3 != 0) {
-        uVar1 = (*(uint32_t *)((char *)this + 0x177));
+        uVar1 = (*(uint32_t *)((char *)thAt<0x177>(this)));
         uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(uStack_28, iRam00f31380 + 0xf31212);
         stub_stub_XMLAttribute_SetAttribute(uVar6, uVar1);
-        uVar1 = (*(uint32_t *)((char *)this + 0x175));
+        uVar1 = (*(uint32_t *)((char *)thAt<0x175>(this)));
         uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(uStack_28, iRam00f31384 + 0xf31228);
         stub_stub_XMLAttribute_SetAttribute(uVar6, uVar1);
-        uVar1 = (*(uint32_t *)((char *)this + 0x174));
+        uVar1 = (*(uint32_t *)((char *)thAt<0x174>(this)));
         uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(uStack_28, iRam00f31388 + 0xf3123e);
         stub_stub_XMLAttribute_SetAttribute(uVar6, uVar1);
-        iVar3 = (*(int32_t *)((char *)this + 0x178));
+        iVar3 = (*(int32_t *)((char *)thAt<0x178>(this)));
         goto LAB_00f30ba6;
       }
-      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
-      if (((pcVar5 != 0) && (*pcVar5 != '\0')) && ((*(int8_t *)((char *)this + 0x5)) != '\0')) {
+      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
+      if (((pcVar5 != 0) && (*pcVar5 != '\0')) && ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0')) {
         iVar3 = **(int **)(iVar9 + iRam00f310c8);
         iStack_24 = stub_stub_FixedString_insert(pcVar5, 0xffffffff);
         iVar3 = stub_stub_func_0x00f08558(iVar3 + 0x38,&iStack_24);
         stub_stub_FixedString_release(iStack_24);
-        if (*(int *)(*(int *)(iVar3 + 0x14) + 0x174) * 0x100 != (*(int32_t *)((char *)this + 0x174)) * 0x100) {
+        if (*(int *)(*(int *)(iVar3 + 0x14) + 0x174) * 0x100 != (*(int32_t *)((char *)thAt<0x174>(this))) * 0x100) {
           iVar3 = iRam00f310cc;
-          if (iRam00f310cc != (*(int32_t *)((char *)this + 0x178))) {
+          if (iRam00f310cc != (*(int32_t *)((char *)thAt<0x178>(this)))) {
             uVar6 = stub_stub_XMLDocument_NewElement(*(uint32_t *)(iVar2 + 4), iRam00f310e4 + 0xf30f0c);
             stub_stub_XMLNode_InsertEndChild(iVar2, uVar6);
-            uVar1 = (*(uint32_t *)((char *)this + 0x177));
+            uVar1 = (*(uint32_t *)((char *)thAt<0x177>(this)));
             uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(uVar6, iRam00f310e8 + 0xf30f28);
             stub_stub_XMLAttribute_SetAttribute(uVar4, uVar1);
-            uVar1 = (*(uint32_t *)((char *)this + 0x175));
+            uVar1 = (*(uint32_t *)((char *)thAt<0x175>(this)));
             uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(uVar6, iRam00f310ec + 0xf30f40);
             stub_stub_XMLAttribute_SetAttribute(uVar4, uVar1);
-            uVar1 = (*(uint32_t *)((char *)this + 0x174));
+            uVar1 = (*(uint32_t *)((char *)thAt<0x174>(this)));
             uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(uVar6, iRam00f310f0 + 0xf30f52);
             stub_stub_XMLAttribute_SetAttribute(uVar6, uVar1);
-            iVar3 = (*(int32_t *)((char *)this + 0x178));
+            iVar3 = (*(int32_t *)((char *)thAt<0x178>(this)));
           }
           goto LAB_00f30ba6;
         }
       }
     }
-    iVar3 = (*(int32_t *)((char *)this + 0x178));
+    iVar3 = (*(int32_t *)((char *)thAt<0x178>(this)));
 LAB_00f30ba6:
     if (iVar3 != -1) {
       uStack_28 = 0;
@@ -720,34 +721,34 @@ LAB_00f30ba6:
         stub_stub_func_0x01871148(iVar10,auStack_2c);
       }
       if (iVar3 != 0) {
-        uVar1 = (*(uint32_t *)((char *)this + 0x17b));
+        uVar1 = (*(uint32_t *)((char *)thAt<0x17b>(this)));
         uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(uStack_28, iRam00f3138c + 0xf3125c);
         stub_stub_XMLAttribute_SetAttribute(uVar6, uVar1);
-        uVar1 = (*(uint32_t *)((char *)this + 0x179));
+        uVar1 = (*(uint32_t *)((char *)thAt<0x179>(this)));
         uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(uStack_28, iRam00f31390 + 0xf31272);
         stub_stub_XMLAttribute_SetAttribute(uVar6, uVar1);
-        uVar1 = (*(uint32_t *)((char *)this + 0x178));
+        uVar1 = (*(uint32_t *)((char *)thAt<0x178>(this)));
         uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(uStack_28, iRam00f31394 + 0xf31288);
         stub_stub_XMLAttribute_SetAttribute(uVar6, uVar1);
         return (int)(iVar2);
       }
-      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
-      if (((pcVar5 != 0) && (*pcVar5 != '\0')) && ((*(int8_t *)((char *)this + 0x5)) != '\0')) {
+      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
+      if (((pcVar5 != 0) && (*pcVar5 != '\0')) && ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0')) {
         iVar9 = **(int **)(iVar9 + iRam00f30d1c);
         iStack_24 = stub_stub_FixedString_insert(pcVar5, 0xffffffff);
         iVar9 = stub_stub_func_0x00f08558(iVar9 + 0x38,&iStack_24);
         stub_stub_FixedString_release(iStack_24);
-        if ((*(int *)(*(int *)(iVar9 + 0x14) + 0x178) * 0x100 != (*(int32_t *)((char *)this + 0x178)) * 0x100)
-           && (iRam00f30d0c != (*(int32_t *)((char *)this + 0x178)))) {
+        if ((*(int *)(*(int *)(iVar9 + 0x14) + 0x178) * 0x100 != (*(int32_t *)((char *)thAt<0x178>(this))) * 0x100)
+           && (iRam00f30d0c != (*(int32_t *)((char *)thAt<0x178>(this))))) {
           uVar6 = stub_stub_XMLDocument_NewElement(*(uint32_t *)(iVar2 + 4), iRam00f30d44 + 0xf30c40);
           stub_stub_XMLNode_InsertEndChild(iVar2, uVar6);
-          uVar1 = (*(uint32_t *)((char *)this + 0x17b));
+          uVar1 = (*(uint32_t *)((char *)thAt<0x17b>(this)));
           uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(uVar6, iRam00f30d48 + 0xf30c5c);
           stub_stub_XMLAttribute_SetAttribute(uVar4, uVar1);
-          uVar1 = (*(uint32_t *)((char *)this + 0x179));
+          uVar1 = (*(uint32_t *)((char *)thAt<0x179>(this)));
           uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(uVar6, iRam00f30d4c + 0xf30c74);
           stub_stub_XMLAttribute_SetAttribute(uVar4, uVar1);
-          uVar1 = (*(uint32_t *)((char *)this + 0x178));
+          uVar1 = (*(uint32_t *)((char *)thAt<0x178>(this)));
           uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(uVar6, iRam00f30d50 + 0xf30c86);
           stub_stub_XMLAttribute_SetAttribute(uVar6, uVar1);
         }
@@ -755,89 +756,89 @@ LAB_00f30ba6:
     }
     return (int)(iVar2);
   }
-  pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+  pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
   if (pcVar5 == 0) {
-    iVar3 = (*(int32_t *)((char *)this + 0x164));
+    iVar3 = (*(int32_t *)((char *)thAt<0x164>(this)));
     if (*(int *)(iVar3 + -0xc) != 0) {
 LAB_00f30708:
       uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iRam00f3095c + 0xf30710);
       stub_stub_XMLAttribute_SetAttribute_2(uVar6, iVar3);
-      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
 SUB_00f3071a:
       if (pcVar5 != 0) goto LAB_00f304e8;
     }
-    iVar3 = (*(int32_t *)((char *)this + 0x168));
+    iVar3 = (*(int32_t *)((char *)thAt<0x168>(this)));
     if (iVar3 != 1000) {
 LAB_00f30502:
       uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iRam00f306c4 + 0xf3050a);
       stub_stub_XMLAttribute_SetAttribute(uVar6, iVar3);
-      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
 LAB_00f30514:
       if (pcVar5 == 0) goto LAB_00f30730;
 LAB_00f3051a:
       if (*pcVar5 != '\0') {
         pcVar5 = (char *)stub_stub_func_0x00f30d58();
       }
-      iVar3 = (*(int32_t *)((char *)this + 0x180));
+      iVar3 = (*(int32_t *)((char *)thAt<0x180>(this)));
       if (iVar3 != 0) goto LAB_00f306ac;
 SUB_00f30532:
       if (pcVar5 == 0) goto LAB_00f3073a;
       if (*pcVar5 != '\0') {
         pcVar5 = (char *)stub_stub_func_0x00f30c9a();
       }
-      iVar3 = (*(int32_t *)((char *)this + 0x190));
+      iVar3 = (*(int32_t *)((char *)thAt<0x190>(this)));
       if (*(int *)(iVar3 + -0xc) == 0) goto SUB_00f30558;
 LAB_00f30890:
       uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iRam00f30994 + 0xf30898);
       stub_stub_XMLAttribute_SetAttribute_2(uVar6, iVar3);
-      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       goto SUB_00f30558;
     }
 LAB_00f30730:
-    iVar3 = (*(int32_t *)((char *)this + 0x180));
+    iVar3 = (*(int32_t *)((char *)thAt<0x180>(this)));
     if (iVar3 != 0) {
 LAB_00f306ac:
       uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iRam00f306f4 + 0xf306b4);
       stub_stub_XMLAttribute_SetAttribute(uVar6, iVar3);
-      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       goto SUB_00f30532;
     }
 LAB_00f3073a:
-    iVar3 = (*(int32_t *)((char *)this + 0x190));
+    iVar3 = (*(int32_t *)((char *)thAt<0x190>(this)));
     if (*(int *)(iVar3 + -0xc) != 0) goto LAB_00f30890;
 LAB_00f3074c:
-    if ((*(int32_t *)((char *)this + 0x170)) == iRam00f30960) goto LAB_00f30574;
+    if ((*(int32_t *)((char *)thAt<0x170>(this))) == iRam00f30960) goto LAB_00f30574;
     uVar6 = stub_stub_XMLDocument_NewElement(*(uint32_t *)(iVar2 + 4), iRam00f30964 + 0xf30762);
     stub_stub_XMLNode_InsertEndChild(iVar2, uVar6);
-    uVar1 = (*(uint32_t *)((char *)this + 0x173));
+    uVar1 = (*(uint32_t *)((char *)thAt<0x173>(this)));
     uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(uVar6, iRam00f30968 + 0xf3077e);
     stub_stub_XMLAttribute_SetAttribute(uVar4, uVar1);
-    uVar1 = (*(uint32_t *)((char *)this + 0x171));
+    uVar1 = (*(uint32_t *)((char *)thAt<0x171>(this)));
     uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(uVar6, iRam00f3096c + 0xf30796);
     stub_stub_XMLAttribute_SetAttribute(uVar4, uVar1);
-    uVar1 = (*(uint32_t *)((char *)this + 0x170));
+    uVar1 = (*(uint32_t *)((char *)thAt<0x170>(this)));
     uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(uVar6, iRam00f30970 + 0xf307b2);
     stub_stub_XMLAttribute_SetAttribute(uVar6, uVar1);
-    if (iRam00f30974 != (*(int32_t *)((char *)this + 0x174))) goto LAB_00f30582;
+    if (iRam00f30974 != (*(int32_t *)((char *)thAt<0x174>(this)))) goto LAB_00f30582;
   }
   else {
     if (*pcVar5 == '\0') {
-      iVar3 = (*(int32_t *)((char *)this + 0x164));
+      iVar3 = (*(int32_t *)((char *)thAt<0x164>(this)));
       if (*(int *)(iVar3 + -0xc) != 0) goto LAB_00f30708;
 LAB_00f304e8:
       if (*pcVar5 != '\0') {
         pcVar5 = (char *)stub_stub_func_0x00f30f84();
       }
-      iVar3 = (*(int32_t *)((char *)this + 0x168));
+      iVar3 = (*(int32_t *)((char *)thAt<0x168>(this)));
       if (iVar3 != 1000) goto LAB_00f30502;
       goto LAB_00f30514;
     }
-    if ((*(int8_t *)((char *)this + 0x5)) == '\0') goto LAB_00f3051a;
+    if ((*(int8_t *)((char *)thAt<0x5>(this))) == '\0') goto LAB_00f3051a;
     iVar3 = **(int **)(iVar9 + iRam00f306ec);
     iStack_24 = stub_stub_FixedString_insert(pcVar5, 0xffffffff);
     iVar3 = stub_stub_func_0x00f08558(iVar3 + 0x38,&iStack_24);
     stub_stub_FixedString_release(iStack_24);
-    iVar10 = (*(int32_t *)((char *)this + 0x164));
+    iVar10 = (*(int32_t *)((char *)thAt<0x164>(this)));
     iVar7 = *(int *)(iVar10 + -0xc);
     iVar3 = *(int *)(*(int *)(iVar3 + 0x14) + 0x164);
     if ((iVar7 != *(int *)(iVar3 + -0xc)) ||
@@ -846,10 +847,10 @@ LAB_00f304e8:
         uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iRam00f306f0 + 0xf306a0);
         stub_stub_XMLAttribute_SetAttribute_2(uVar6, iVar10);
       }
-      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+      pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
       goto SUB_00f3071a;
     }
-    stub_stub_func_0x00f3071a((*(uint32_t *)((char *)this + 0x14)));
+    stub_stub_func_0x00f3071a((*(uint32_t *)((char *)thAt<0x14>(this))));
     iVar3 = r53_memcmp(iVar10,extraout_r1,iVar7);
     if (iVar3 == 0) {
       stub_stub_func_0x00f30558();
@@ -859,99 +860,99 @@ LAB_00f304e8:
       uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(iVar2, iRam00f30d54 + 0xf30cee);
       stub_stub_XMLAttribute_SetAttribute_2(uVar6, iVar10);
     }
-    pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
+    pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
 SUB_00f30558:
     if ((pcVar5 == 0) || (*pcVar5 == '\0')) goto LAB_00f3074c;
-    if ((*(int8_t *)((char *)this + 0x5)) != '\0') {
+    if ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0') {
       stub_stub_func_0x00f30da0();
     }
 LAB_00f30574:
-    if (iRam00f306c8 != (*(int32_t *)((char *)this + 0x174))) {
+    if (iRam00f306c8 != (*(int32_t *)((char *)thAt<0x174>(this)))) {
 LAB_00f30582:
       uVar6 = stub_stub_XMLDocument_NewElement(*(uint32_t *)(iVar2 + 4), iRam00f306cc + 0xf3058a);
       stub_stub_XMLNode_InsertEndChild(iVar2, uVar6);
-      uVar1 = (*(uint32_t *)((char *)this + 0x177));
+      uVar1 = (*(uint32_t *)((char *)thAt<0x177>(this)));
       uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(uVar6, iRam00f306d0 + 0xf305a6);
       stub_stub_XMLAttribute_SetAttribute(uVar4, uVar1);
-      uVar1 = (*(uint32_t *)((char *)this + 0x175));
+      uVar1 = (*(uint32_t *)((char *)thAt<0x175>(this)));
       uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(uVar6, iRam00f306d4 + 0xf305be);
       stub_stub_XMLAttribute_SetAttribute(uVar4, uVar1);
-      uVar1 = (*(uint32_t *)((char *)this + 0x174));
+      uVar1 = (*(uint32_t *)((char *)thAt<0x174>(this)));
       uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(uVar6, iRam00f306d8 + 0xf305d0);
       stub_stub_XMLAttribute_SetAttribute(uVar6, uVar1);
-      uVar8 = (*(uint32_t *)((char *)this + 0x178));
+      uVar8 = (*(uint32_t *)((char *)thAt<0x178>(this)));
       goto LAB_00f305de;
     }
   }
-  pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14)));
-  if (((pcVar5 != 0) && (*pcVar5 != '\0')) && ((*(int8_t *)((char *)this + 0x5)) != '\0')) {
+  pcVar5 = ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this))));
+  if (((pcVar5 != 0) && (*pcVar5 != '\0')) && ((*(int8_t *)((char *)thAt<0x5>(this))) != '\0')) {
     iVar3 = **(int **)(iVar9 + iRam00f30978);
     iStack_24 = stub_stub_FixedString_insert(pcVar5, 0xffffffff);
     iVar3 = stub_stub_func_0x00f08558(iVar3 + 0x38,&iStack_24);
     stub_stub_FixedString_release(iStack_24);
-    if (*(int *)(*(int *)(iVar3 + 0x14) + 0x174) * 0x100 != (*(int32_t *)((char *)this + 0x174)) * 0x100) {
+    if (*(int *)(*(int *)(iVar3 + 0x14) + 0x174) * 0x100 != (*(int32_t *)((char *)thAt<0x174>(this))) * 0x100) {
       uVar8 = uRam00f3097c & 0xff & uRam00f30980 | 0x80000000;
-      if (uVar8 != (*(uint32_t *)((char *)this + 0x178))) {
+      if (uVar8 != (*(uint32_t *)((char *)thAt<0x178>(this)))) {
         uVar6 = stub_stub_XMLDocument_NewElement(*(uint32_t *)(iVar2 + 4), iRam00f30984 + 0xf3083c);
         stub_stub_XMLNode_InsertEndChild(iVar2, uVar6);
-        uVar1 = (*(uint32_t *)((char *)this + 0x177));
+        uVar1 = (*(uint32_t *)((char *)thAt<0x177>(this)));
         uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(uVar6, iRam00f30988 + 0xf30858);
         stub_stub_XMLAttribute_SetAttribute(uVar4, uVar1);
-        uVar1 = (*(uint32_t *)((char *)this + 0x175));
+        uVar1 = (*(uint32_t *)((char *)thAt<0x175>(this)));
         uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(uVar6, iRam00f3098c + 0xf30870);
         stub_stub_XMLAttribute_SetAttribute(uVar4, uVar1);
-        uVar1 = (*(uint32_t *)((char *)this + 0x174));
+        uVar1 = (*(uint32_t *)((char *)thAt<0x174>(this)));
         uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(uVar6, iRam00f30990 + 0xf30882);
         stub_stub_XMLAttribute_SetAttribute(uVar6, uVar1);
-        uVar8 = (*(uint32_t *)((char *)this + 0x178));
+        uVar8 = (*(uint32_t *)((char *)thAt<0x178>(this)));
       }
       goto LAB_00f305de;
     }
   }
-  uVar8 = (*(uint32_t *)((char *)this + 0x178));
+  uVar8 = (*(uint32_t *)((char *)thAt<0x178>(this)));
 LAB_00f305de:
   if (uVar8 != 0xffffffff) {
     uVar6 = stub_stub_XMLDocument_NewElement(*(uint32_t *)(iVar2 + 4), iRam00f306dc + 0xf305ec);
     stub_stub_XMLNode_InsertEndChild(iVar2, uVar6);
-    uVar1 = (*(uint32_t *)((char *)this + 0x17b));
+    uVar1 = (*(uint32_t *)((char *)thAt<0x17b>(this)));
     uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(uVar6, iRam00f306e0 + 0xf30604);
     stub_stub_XMLAttribute_SetAttribute(uVar4, uVar1);
-    uVar1 = (*(uint32_t *)((char *)this + 0x179));
+    uVar1 = (*(uint32_t *)((char *)thAt<0x179>(this)));
     uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(uVar6, iRam00f306e4 + 0xf3061a);
     stub_stub_XMLAttribute_SetAttribute(uVar4, uVar1);
-    uVar1 = (*(uint32_t *)((char *)this + 0x178));
+    uVar1 = (*(uint32_t *)((char *)thAt<0x178>(this)));
     uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(uVar6, iRam00f306e8 + 0xf30630);
     stub_stub_XMLAttribute_SetAttribute(uVar6, uVar1);
     return (int)(iVar2);
   }
-  if (ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14))) == 0) {
+  if (ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this)))) == 0) {
     return (int)(iVar2);
   }
-  if (*ui01_ptr<char *>((*(uint32_t *)((char *)this + 0x14))) == '\0') {
+  if (*ui01_ptr<char *>((*(uint32_t *)((char *)thAt<0x14>(this)))) == '\0') {
     return (int)(iVar2);
   }
-  if ((*(int8_t *)((char *)this + 0x5)) == '\0') {
+  if ((*(int8_t *)((char *)thAt<0x5>(this))) == '\0') {
     return (int)(iVar2);
   }
   iVar9 = **(int **)(iVar9 + iRam00f30978);
   iStack_24 = stub_stub_FixedString_insert();
   iVar9 = stub_stub_func_0x00f08558(iVar9 + 0x38,&iStack_24);
   stub_stub_FixedString_release(iStack_24);
-  if (*(int *)(*(int *)(iVar9 + 0x14) + 0x178) * 0x100 == (*(int32_t *)((char *)this + 0x178)) * 0x100) {
+  if (*(int *)(*(int *)(iVar9 + 0x14) + 0x178) * 0x100 == (*(int32_t *)((char *)thAt<0x178>(this))) * 0x100) {
     return (int)(iVar2);
   }
-  if ((*(int32_t *)((char *)this + 0x178)) == -0x7fffff01) {
+  if ((*(int32_t *)((char *)thAt<0x178>(this))) == -0x7fffff01) {
     return (int)(iVar2);
   }
   uVar6 = stub_stub_XMLDocument_NewElement(*(uint32_t *)(iVar2 + 4), iRam00f30998 + 0xf3090a);
   stub_stub_XMLNode_InsertEndChild(iVar2, uVar6);
-  uVar1 = (*(uint32_t *)((char *)this + 0x17b));
+  uVar1 = (*(uint32_t *)((char *)thAt<0x17b>(this)));
   uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(uVar6, iRam00f3099c + 0xf30926);
   stub_stub_XMLAttribute_SetAttribute(uVar4, uVar1);
-  uVar1 = (*(uint32_t *)((char *)this + 0x179));
+  uVar1 = (*(uint32_t *)((char *)thAt<0x179>(this)));
   uVar4 = stub_stub_XMLElement_FindOrCreateAttribute(uVar6, iRam00f309a0 + 0xf3093e);
   stub_stub_XMLAttribute_SetAttribute(uVar4, uVar1);
-  uVar1 = (*(uint32_t *)((char *)this + 0x178));
+  uVar1 = (*(uint32_t *)((char *)thAt<0x178>(this)));
   uVar6 = stub_stub_XMLElement_FindOrCreateAttribute(uVar6, iRam00f309a4 + 0xf30950);
   stub_stub_XMLAttribute_SetAttribute(uVar6, uVar1);
   return (int)(iVar2);
@@ -967,7 +968,7 @@ void MultiEditBox::onAnchorChanged()
 // ---- OnInputMessage @ 00f3151c
 undefined4 MultiEditBox::OnInputMessage(Ogre::InputEvent const& p1)
 {
-  (*(int32_t *)((char *)this + 0x1c4)) = (*(int32_t *)((char *)this + 0x1c4)) + 1;
+  (*(int32_t *)((char *)thAt<0x1c4>(this))) = (*(int32_t *)((char *)thAt<0x1c4>(this))) + 1;
   if (0x12 < (*(uint32_t *)(uintptr_t)&p1)) {
     return stub_stub_Frame_OnInputMessage(this, (void *)(uintptr_t)&p1);
   }
@@ -1000,7 +1001,7 @@ void MultiEditBox::AddText(char const* p1)
 
   uVar1 = r52_strlen(__b_p1);
   this->InputMultiRawChar((char const *)(uintptr_t)(__b_p1), uVar1);
-  (*(uint32_t *)((char *)this + 0x1b8)) = (*(uint32_t *)((char *)this + 0x1bc));
+  (*(uint32_t *)((char *)thAt<0x1b8>(this))) = (*(uint32_t *)((char *)thAt<0x1bc>(this)));
   iVar2 = reinterpret_cast<Frame *>(this)->hasScriptsEvent(0x2b);
   if (iVar2 != 0) {
     reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(0x2b), (char const *)(uintptr_t)(iRam00f2fd04 + 0xf2fd00));
@@ -1033,18 +1034,18 @@ void MultiEditBox::CalcCharsLine()
   uint8_t auStack_2c [8];
 
   uVar7 = *(uint32_t *)
-           (*(int *)(**(int **)(iRam00f2e740 + 0xf2e60a) + 0xd0) + (*(int32_t *)((char *)this + 0x17c)) * 0x24
+           (*(int *)(**(int **)(iRam00f2e740 + 0xf2e60a) + 0xd0) + (*(int32_t *)((char *)thAt<0x17c>(this))) * 0x24
            + 0x14);
   puVar8 = *(uint32_t **)(iRam00f2e744 + 0xf2e630);
   piVar2 = (int *)*puVar8;
   ((ui01_Fn)(*(void **)(*piVar2 + 0x24)))(piVar2,uVar7);
-  iVar6 = (*(int32_t *)((char *)this + 0x1a4));
-  iVar9 = (*(int32_t *)((char *)this + 0x1a8)) - iVar6;
+  iVar6 = (*(int32_t *)((char *)thAt<0x1a4>(this)));
+  iVar9 = (*(int32_t *)((char *)thAt<0x1a8>(this))) - iVar6;
   if ((iVar9 >> 2) * -0x49249249 < 1) {
     iStack_48 = 0;
 LAB_00f2e714:
-    (*(int32_t *)((char *)this + 0x188)) =
-         ((*(int32_t *)((char *)this + 0x1dc)) + (*(int32_t *)((char *)this + 0x180))) * 2 + iStack_48;
+    (*(int32_t *)((char *)thAt<0x188>(this))) =
+         ((*(int32_t *)((char *)thAt<0x1dc>(this))) + (*(int32_t *)((char *)thAt<0x180>(this)))) * 2 + iStack_48;
     return;
   }
   iVar12 = 0;
@@ -1055,17 +1056,17 @@ LAB_00f2e714:
     piVar2 = (int *)*puVar8;
     ((ui01_Fn)(*(void **)(*piVar2 + 0x38)))(piVar2,uVar7,iVar6 + iVar10 + 0x11,&uStack_30,auStack_2c,0);
     uVar1 = uStack_30;
-    iVar6 = (*(int32_t *)((char *)this + 0x1a4)) + iVar10;
+    iVar6 = (*(int32_t *)((char *)thAt<0x1a4>(this))) + iVar10;
     if (*(int *)(iVar6 + 4) == 8) {
 LAB_00f2e6a6:
       iVar11 = 0;
-      iStack_48 = iStack_48 + (*(int32_t *)((char *)this + 0x180)) + (*(int32_t *)((char *)this + 0x1dc));
+      iStack_48 = iStack_48 + (*(int32_t *)((char *)thAt<0x180>(this))) + (*(int32_t *)((char *)thAt<0x1dc>(this)));
       iVar12 = iVar12 + 1;
     }
     else {
       uVar3 = ui01_fb((float)(int32_t)ui01_w32(iVar11));
       uVar3 = ui01_fb(ui01_asf(uVar3) + ui01_asf(uVar1));
-      uVar4 = ui01_fb((float)(int32_t)ui01_w32((*(int32_t *)((char *)this + 0x34)) - (*(int32_t *)((char *)this + 0x2c))));
+      uVar4 = ui01_fb((float)(int32_t)ui01_w32((*(int32_t *)((char *)thAt<0x34>(this))) - (*(int32_t *)((char *)thAt<0x2c>(this)))));
       iVar5 = (ui01_asf(uVar3) > ui01_asf(uVar4));
       if (iVar5 != 0) goto LAB_00f2e6a6;
     }
@@ -1074,7 +1075,7 @@ LAB_00f2e6a6:
     iVar10 = iVar10 + 0x1c;
     iVar11 = iVar11 + iVar6;
     if (iVar10 == iVar9) goto LAB_00f2e714;
-    iVar6 = (*(int32_t *)((char *)this + 0x1a4));
+    iVar6 = (*(int32_t *)((char *)thAt<0x1a4>(this)));
   } while( true );
 }
 
@@ -1085,8 +1086,8 @@ undefined4 MultiEditBox::CancelSel(bool b1, bool b2)
   int iVar1;
   int iVar2;
 
-  iVar2 = (*(int32_t *)((char *)this + 0x1b8));
-  iVar1 = (*(int32_t *)((char *)this + 0x1bc));
+  iVar2 = (*(int32_t *)((char *)thAt<0x1b8>(this)));
+  iVar1 = (*(int32_t *)((char *)thAt<0x1bc>(this)));
   if (iVar2 == iVar1) {
     return 0;
   }
@@ -1097,11 +1098,11 @@ undefined4 MultiEditBox::CancelSel(bool b1, bool b2)
   else if (iVar2 < iVar1) {
 LAB_00f2ec84:
     this->MoveCursor(iVar2);
-    iVar1 = (*(int32_t *)((char *)this + 0x1bc));
+    iVar1 = (*(int32_t *)((char *)thAt<0x1bc>(this)));
     goto LAB_00f2ec72;
   }
   this->MoveCursor(0);
-  iVar1 = (*(int32_t *)((char *)this + 0x1bc));
+  iVar1 = (*(int32_t *)((char *)thAt<0x1bc>(this)));
 LAB_00f2ec72:
   this->MoveSelBegin(iVar1);
   return (undefined4)(1);
@@ -1112,20 +1113,20 @@ void MultiEditBox::CheckForReason()
 {
   int iVar1;
 
-  if ((*(int32_t *)((char *)this + 0x1b8)) < 0) {
-    (*(uint32_t *)((char *)this + 0x1b8)) = 0;
+  if ((*(int32_t *)((char *)thAt<0x1b8>(this))) < 0) {
+    (*(uint32_t *)((char *)thAt<0x1b8>(this))) = 0;
   }
-  if ((*(int32_t *)((char *)this + 0x1bc)) < 0) {
-    (*(uint32_t *)((char *)this + 0x1bc)) = 0;
+  if ((*(int32_t *)((char *)thAt<0x1bc>(this))) < 0) {
+    (*(uint32_t *)((char *)thAt<0x1bc>(this))) = 0;
   }
   else {
-    iVar1 = ((*(int32_t *)((char *)this + 0x1a8)) - (*(int32_t *)((char *)this + 0x1a4)) >> 2) * -0x49249249;
-    if (iVar1 < (*(int32_t *)((char *)this + 0x1bc))) {
-      (*(int32_t *)((char *)this + 0x1bc)) = iVar1;
+    iVar1 = ((*(int32_t *)((char *)thAt<0x1a8>(this))) - (*(int32_t *)((char *)thAt<0x1a4>(this))) >> 2) * -0x49249249;
+    if (iVar1 < (*(int32_t *)((char *)thAt<0x1bc>(this)))) {
+      (*(int32_t *)((char *)thAt<0x1bc>(this))) = iVar1;
     }
   }
-  if ((*(int32_t *)((char *)this + 0x1b0)) < 0) {
-    (*(uint32_t *)((char *)this + 0x1b0)) = 0;
+  if ((*(int32_t *)((char *)thAt<0x1b0>(this))) < 0) {
+    (*(uint32_t *)((char *)thAt<0x1b0>(this))) = 0;
   }
   return;
 }
@@ -1136,10 +1137,10 @@ void MultiEditBox::Clear()
   uint32_t v1 = 0;
   uint32_t v2 = 0;
   uint32_t v3 = 0;
-  (*(uint32_t *)((char *)this + 0x1a8)) = (*(uint32_t *)((char *)this + 0x1a4));
-  (*(uint32_t *)((char *)this + 0x16c)) = 0;
+  (*(uint32_t *)((char *)thAt<0x1a8>(this))) = (*(uint32_t *)((char *)thAt<0x1a4>(this)));
+  (*(uint32_t *)((char *)thAt<0x16c>(this))) = 0;
   this->MoveCursor(0);
-  (*(uint32_t *)((char *)this + 0x1b0)) = 0;
+  (*(uint32_t *)((char *)thAt<0x1b0>(this))) = 0;
   this->MoveSelBegin(0);
   reinterpret_cast<Frame *>(this)->CallScript((char const *)(uintptr_t)(0x2b), (char const *)(uintptr_t)(iRam00f2ebdc + 0xf2ebd6));
   return;
@@ -1153,8 +1154,8 @@ undefined4 MultiEditBox::ClearSel()
   int iVar3;
   int iVar4;
 
-  iVar3 = (*(int32_t *)((char *)this + 0x1b8));
-  iVar4 = (*(int32_t *)((char *)this + 0x1bc));
+  iVar3 = (*(int32_t *)((char *)thAt<0x1b8>(this)));
+  iVar4 = (*(int32_t *)((char *)thAt<0x1bc>(this)));
   if (iVar3 == iVar4) {
     uVar2 = 0;
   }
@@ -1187,30 +1188,30 @@ void MultiEditBox::CopyMembers(MultiEditBox* p1)
 
   if (__b_p1 != 0) {
     stub_stub_Frame_CopyMembers();
-    *(uint32_t *)(__b_p1 + 0x168) = (*(uint32_t *)((char *)this + 0x168));
-    *(uint32_t *)(__b_p1 + 0x16c) = (*(uint32_t *)((char *)this + 0x16c));
-    *(uint32_t *)(__b_p1 + 0x180) = (*(uint32_t *)((char *)this + 0x180));
-    *(uint32_t *)(__b_p1 + 0x1bc) = (*(uint32_t *)((char *)this + 0x1bc));
-    *(uint32_t *)(__b_p1 + 0x1b0) = (*(uint32_t *)((char *)this + 0x1b0));
-    *(uint32_t *)(__b_p1 + 0x1b8) = (*(uint32_t *)((char *)this + 0x1b8));
-    *(uint32_t *)(__b_p1 + 0x1cc) = (*(uint32_t *)((char *)this + 0x1cc));
-    *(uint32_t *)(__b_p1 + 0x1d0) = (*(uint32_t *)((char *)this + 0x1d0));
-    *(uint32_t *)(__b_p1 + 0x1c0) = (*(uint32_t *)((char *)this + 0x1c0));
-    *(uint32_t *)(__b_p1 + 0x17c) = (*(uint32_t *)((char *)this + 0x17c));
-    *(uint32_t *)(__b_p1 + 0x1d4) = (*(uint32_t *)((char *)this + 0x1d4));
-    *(uint32_t *)(__b_p1 + 0x1d8) = (*(uint32_t *)((char *)this + 0x1d8));
-    *(uint32_t *)(__b_p1 + 0x1c8) = (*(uint32_t *)((char *)this + 0x1c8));
-    *(uint32_t *)(__b_p1 + 0x178) = (*(uint32_t *)((char *)this + 0x178));
-    *(uint32_t *)(__b_p1 + 0x170) = (*(uint32_t *)((char *)this + 0x170));
-    *(uint32_t *)(__b_p1 + 0x174) = (*(uint32_t *)((char *)this + 0x174));
-    uVar1 = (*(uint32_t *)((char *)this + 0x1dc));
+    *(uint32_t *)(__b_p1 + 0x168) = (*(uint32_t *)((char *)thAt<0x168>(this)));
+    *(uint32_t *)(__b_p1 + 0x16c) = (*(uint32_t *)((char *)thAt<0x16c>(this)));
+    *(uint32_t *)(__b_p1 + 0x180) = (*(uint32_t *)((char *)thAt<0x180>(this)));
+    *(uint32_t *)(__b_p1 + 0x1bc) = (*(uint32_t *)((char *)thAt<0x1bc>(this)));
+    *(uint32_t *)(__b_p1 + 0x1b0) = (*(uint32_t *)((char *)thAt<0x1b0>(this)));
+    *(uint32_t *)(__b_p1 + 0x1b8) = (*(uint32_t *)((char *)thAt<0x1b8>(this)));
+    *(uint32_t *)(__b_p1 + 0x1cc) = (*(uint32_t *)((char *)thAt<0x1cc>(this)));
+    *(uint32_t *)(__b_p1 + 0x1d0) = (*(uint32_t *)((char *)thAt<0x1d0>(this)));
+    *(uint32_t *)(__b_p1 + 0x1c0) = (*(uint32_t *)((char *)thAt<0x1c0>(this)));
+    *(uint32_t *)(__b_p1 + 0x17c) = (*(uint32_t *)((char *)thAt<0x17c>(this)));
+    *(uint32_t *)(__b_p1 + 0x1d4) = (*(uint32_t *)((char *)thAt<0x1d4>(this)));
+    *(uint32_t *)(__b_p1 + 0x1d8) = (*(uint32_t *)((char *)thAt<0x1d8>(this)));
+    *(uint32_t *)(__b_p1 + 0x1c8) = (*(uint32_t *)((char *)thAt<0x1c8>(this)));
+    *(uint32_t *)(__b_p1 + 0x178) = (*(uint32_t *)((char *)thAt<0x178>(this)));
+    *(uint32_t *)(__b_p1 + 0x170) = (*(uint32_t *)((char *)thAt<0x170>(this)));
+    *(uint32_t *)(__b_p1 + 0x174) = (*(uint32_t *)((char *)thAt<0x174>(this)));
+    uVar1 = (*(uint32_t *)((char *)thAt<0x1dc>(this)));
     *(uint32_t *)(__b_p1 + 0x1dc) = uVar1;
     stub_stub_func_0x01871e84(__b_p1 + 0x164,((uintptr_t)this) + 0x164,uVar1,0x1dc,v3);
-    *(uint32_t *)(__b_p1 + 0x184) = (*(uint32_t *)((char *)this + 0x184));
-    *(uint8_t *)(__b_p1 + 0x19c) = (*(uint32_t *)((char *)this + 0x19c));
-    *(uint32_t *)(__b_p1 + 0x194) = (*(uint32_t *)((char *)this + 0x194));
-    *(uint32_t *)(__b_p1 + 0x198) = (*(uint32_t *)((char *)this + 0x198));
-    *(uint32_t *)(__b_p1 + 0x188) = (*(uint32_t *)((char *)this + 0x188));
+    *(uint32_t *)(__b_p1 + 0x184) = (*(uint32_t *)((char *)thAt<0x184>(this)));
+    *(uint8_t *)(__b_p1 + 0x19c) = (*(uint32_t *)((char *)thAt<0x19c>(this)));
+    *(uint32_t *)(__b_p1 + 0x194) = (*(uint32_t *)((char *)thAt<0x194>(this)));
+    *(uint32_t *)(__b_p1 + 0x198) = (*(uint32_t *)((char *)thAt<0x198>(this)));
+    *(uint32_t *)(__b_p1 + 0x188) = (*(uint32_t *)((char *)thAt<0x188>(this)));
   }
   return;
 }
@@ -1226,15 +1227,15 @@ int MultiEditBox::EraseRichChar(int n1)
   int iVar6;
 
   if (-1 < n1) {
-    iVar2 = (*(int32_t *)((char *)this + 0x1a8));
-    if (n1 < (iVar2 - (*(int32_t *)((char *)this + 0x1a4)) >> 2) * -0x49249249) {
-      if (n1 < (*(int32_t *)((char *)this + 0x1bc))) {
-        (*(int32_t *)((char *)this + 0x1bc)) = (*(int32_t *)((char *)this + 0x1bc)) + -1;
+    iVar2 = (*(int32_t *)((char *)thAt<0x1a8>(this)));
+    if (n1 < (iVar2 - (*(int32_t *)((char *)thAt<0x1a4>(this))) >> 2) * -0x49249249) {
+      if (n1 < (*(int32_t *)((char *)thAt<0x1bc>(this)))) {
+        (*(int32_t *)((char *)thAt<0x1bc>(this))) = (*(int32_t *)((char *)thAt<0x1bc>(this))) + -1;
       }
-      iVar5 = (*(int32_t *)((char *)this + 0x1a4)) + n1 * 0x1c;
+      iVar5 = (*(int32_t *)((char *)thAt<0x1a4>(this))) + n1 * 0x1c;
       iVar1 = r52_strlen(iVar5 + 0x11);
       iVar3 = iVar5 + 0x1c;
-      (*(int32_t *)((char *)this + 0x16c)) = (*(int32_t *)((char *)this + 0x16c)) - iVar1;
+      (*(int32_t *)((char *)thAt<0x16c>(this))) = (*(int32_t *)((char *)thAt<0x16c>(this))) - iVar1;
       if ((iVar2 != iVar3) && (0 < (iVar2 - iVar3 >> 2) * -0x49249249)) {
         iVar1 = iVar3;
         iVar6 = iVar5;
@@ -1242,9 +1243,9 @@ int MultiEditBox::EraseRichChar(int n1)
           iVar6 = iVar4;
           iVar1 = iVar4 + 0x1c;
         }
-        iVar2 = (*(int32_t *)((char *)this + 0x1a8));
+        iVar2 = (*(int32_t *)((char *)thAt<0x1a8>(this)));
       }
-      (*(int32_t *)((char *)this + 0x1a8)) = iVar2 + -0x1c;
+      (*(int32_t *)((char *)thAt<0x1a8>(this))) = iVar2 + -0x1c;
       iVar2 = reinterpret_cast<Frame *>(this)->hasScriptsEvent(0x2b);
       if (iVar2 == 0) {
         return (int)(1);
@@ -1273,7 +1274,7 @@ int * MultiEditBox::GetCharPos(int n1)
   uint32_t auStack_2c [2];
 
   (*(uint32_t *)((char *)this + 0x0)) = 0;
-  (*(uint32_t *)((char *)this + 0x4)) = 0;
+  (*(uint32_t *)((char *)thAt<0x4>(this))) = 0;
   iVar3 = reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f2e244 + 0xf2e13e))->getUIFontByIndex(*(uint32_t *)(n1 + 0x17c));
   iVar6 = *(int *)(n1 + 0x1a4);
   iVar1 = (*(int *)(n1 + 0x1a8) - iVar6 >> 2) * -0x49249249;
@@ -1292,7 +1293,7 @@ int * MultiEditBox::GetCharPos(int n1)
       if (*(int *)(iVar6 + 4) == 8) {
 LAB_00f2e226:
         iStack_44 = 0;
-        (*(uint32_t *)((char *)this + 0x4)) = (*(uint32_t *)((char *)this + 0x4)) + 1;
+        (*(uint32_t *)((char *)thAt<0x4>(this))) = (*(uint32_t *)((char *)thAt<0x4>(this))) + 1;
         iVar6 = 1;
       }
       else {
@@ -1334,8 +1335,8 @@ int MultiEditBox::GetCharsInLine(int n1)
   uint32_t uStack_30;
   uint8_t auStack_2c [8];
 
-  iVar7 = (*(int32_t *)((char *)this + 0x1a4));
-  iVar1 = ((*(int32_t *)((char *)this + 0x1a8)) - iVar7 >> 2) * -0x49249249;
+  iVar7 = (*(int32_t *)((char *)thAt<0x1a4>(this)));
+  iVar1 = ((*(int32_t *)((char *)thAt<0x1a8>(this))) - iVar7 >> 2) * -0x49249249;
   if ((iVar1 < 1) || (n1 < 0)) {
     return 0;
   }
@@ -1349,10 +1350,10 @@ int MultiEditBox::GetCharsInLine(int n1)
     iVar11 = iVar8 * 0x1c + -0x1c;
     ((ui01_Fn)(*(void **)(*(int *)*puVar5 + 0x38)))
               ((int *)*puVar5,
-               *(uint32_t *)(*(int *)(*piVar6 + 0xd0) + (*(int32_t *)((char *)this + 0x17c)) * 0x24 + 0x14),
+               *(uint32_t *)(*(int *)(*piVar6 + 0xd0) + (*(int32_t *)((char *)thAt<0x17c>(this))) * 0x24 + 0x14),
                iVar7 + iVar11 + 0x11,&uStack_30,auStack_2c,0);
     uVar2 = uStack_30;
-    iVar7 = (*(int32_t *)((char *)this + 0x1a4));
+    iVar7 = (*(int32_t *)((char *)thAt<0x1a4>(this)));
     if (*(int *)(iVar7 + iVar11 + 4) == 8) {
 LAB_00f2eac0:
       iVar9 = 0;
@@ -1361,7 +1362,7 @@ LAB_00f2eac0:
     else {
       uVar3 = ui01_fb((float)(int32_t)ui01_w32(iVar9));
       uVar3 = ui01_fb(ui01_asf(uVar3) + ui01_asf(uVar2));
-      uVar4 = ui01_fb((float)(int32_t)ui01_w32((*(int32_t *)((char *)this + 0x34)) - (*(int32_t *)((char *)this + 0x2c))));
+      uVar4 = ui01_fb((float)(int32_t)ui01_w32((*(int32_t *)((char *)thAt<0x34>(this))) - (*(int32_t *)((char *)thAt<0x2c>(this)))));
       iVar11 = (ui01_asf(uVar3) > ui01_asf(uVar4));
       if (iVar11 != 0) goto LAB_00f2eac0;
     }
@@ -1405,8 +1406,8 @@ int MultiEditBox::GetPosChar(int n1, int n2)
   uint8_t auStack_2c [8];
 
   n1 = n1 & (int)~n1 >> 0x1f;
-  iVar4 = (*(int32_t *)((char *)this + 0x1a4));
-  if (0x1b < (*(int32_t *)((char *)this + 0x1a8)) - iVar4) {
+  iVar4 = (*(int32_t *)((char *)thAt<0x1a4>(this)));
+  if (0x1b < (*(int32_t *)((char *)thAt<0x1a8>(this))) - iVar4) {
     uVar8 = 0;
     uStack_44 = 0;
     puVar5 = *(uint32_t **)(iRam00f2e5f0 + 0xf2e4e2);
@@ -1416,9 +1417,9 @@ int MultiEditBox::GetPosChar(int n1, int n2)
     do {
       ((ui01_Fn)(*(void **)(*(int *)*puVar5 + 0x38)))
                 ((int *)*puVar5,
-                 *(uint32_t *)(*(int *)(*piVar6 + 0xd0) + (*(int32_t *)((char *)this + 0x17c)) * 0x24 + 0x14)
+                 *(uint32_t *)(*(int *)(*piVar6 + 0xd0) + (*(int32_t *)((char *)thAt<0x17c>(this))) * 0x24 + 0x14)
                  ,iVar4 + iVar7 * 0x1c + 0x11,&uStack_30,auStack_2c,0);
-      iVar4 = (*(int32_t *)((char *)this + 0x1a4));
+      iVar4 = (*(int32_t *)((char *)thAt<0x1a4>(this)));
       if (*(int *)(iVar4 + iVar7 * 0x1c + 4) == 8) {
 LAB_00f2e5ae:
         if (uStack_44 == n1) {
@@ -1431,7 +1432,7 @@ LAB_00f2e5ae:
       else {
         uVar1 = ui01_fb((float)(int32_t)ui01_w32(iVar9));
         uVar1 = ui01_fb(ui01_asf(uVar1) + ui01_asf(uStack_30));
-        uVar2 = ui01_fb((float)(int32_t)ui01_w32((*(int32_t *)((char *)this + 0x34)) - (*(int32_t *)((char *)this + 0x2c))));
+        uVar2 = ui01_fb((float)(int32_t)ui01_w32((*(int32_t *)((char *)thAt<0x34>(this))) - (*(int32_t *)((char *)thAt<0x2c>(this)))));
         iVar3 = (ui01_asf(uVar1) > ui01_asf(uVar2));
         if (iVar3 != 0) goto LAB_00f2e5ae;
       }
@@ -1442,7 +1443,7 @@ LAB_00f2e5ae:
       iVar3 = ((int32_t)ui01_asf(uStack_30));
       iVar9 = iVar9 + iVar3;
       iVar7 = iVar7 + 1;
-      iVar3 = ((*(int32_t *)((char *)this + 0x1a8)) - iVar4 >> 2) * -0x49249249;
+      iVar3 = ((*(int32_t *)((char *)thAt<0x1a8>(this))) - iVar4 >> 2) * -0x49249249;
       if ((uStack_44 == n1) && (iVar7 == iVar3)) {
         return (int)(iVar3);
       }
@@ -1461,11 +1462,11 @@ void MultiEditBox::GetRawString(_cg_tmpl_std_basic_string_char_std_char_traits_c
   int iVar4;
 
   if (n2 < 0) {
-    iVar3 = ((*(int32_t *)((char *)this + 0x1a8)) - (*(int32_t *)((char *)this + 0x1a4)) >> 2) * -0x49249249;
+    iVar3 = ((*(int32_t *)((char *)thAt<0x1a8>(this))) - (*(int32_t *)((char *)thAt<0x1a4>(this))) >> 2) * -0x49249249;
     n2 = 0;
   }
   else {
-    iVar3 = ((*(int32_t *)((char *)this + 0x1a8)) - (*(int32_t *)((char *)this + 0x1a4)) >> 2) * -0x49249249;
+    iVar3 = ((*(int32_t *)((char *)thAt<0x1a8>(this))) - (*(int32_t *)((char *)thAt<0x1a4>(this))) >> 2) * -0x49249249;
     if (iVar3 <= n2) {
       n2 = 0;
     }
@@ -1478,7 +1479,7 @@ void MultiEditBox::GetRawString(_cg_tmpl_std_basic_string_char_std_char_traits_c
     iVar3 = n2 * 0x1c;
     do {
       n2 = n2 + 1;
-      iVar2 = (*(int32_t *)((char *)this + 0x1a4)) + iVar3 + 0x11;
+      iVar2 = (*(int32_t *)((char *)thAt<0x1a4>(this))) + iVar3 + 0x11;
       uVar1 = r52_strlen(iVar2);
       stub_stub_func_0x01871b44(__b_p1,iVar2,uVar1);
       iVar3 = iVar3 + 0x1c;
@@ -1490,8 +1491,8 @@ void MultiEditBox::GetRawString(_cg_tmpl_std_basic_string_char_std_char_traits_c
 // ---- GetText @ 00f2e958
 undefined4 MultiEditBox::GetText()
 {
-  this->GetRawString((*(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char *)(uintptr_t)(((uintptr_t)this) + 0x1e4)), 0, ((*(int32_t *)((char *)this + 0x1a8)) - (*(int32_t *)((char *)this + 0x1a4)) >> 2) * -0x49249249);
-  return (undefined4)((*(uint32_t *)((char *)this + 0x1e4)));
+  this->GetRawString((*(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char *)(uintptr_t)(((uintptr_t)this) + 0x1e4)), 0, ((*(int32_t *)((char *)thAt<0x1a8>(this))) - (*(int32_t *)((char *)thAt<0x1a4>(this))) >> 2) * -0x49249249);
+  return (undefined4)((*(uint32_t *)((char *)thAt<0x1e4>(this))));
 }
 
 // ---- IniMultiEditSlider @ 00f2f0ac
@@ -1508,10 +1509,10 @@ void MultiEditBox::IniMultiEditSlider()
     uVar2 = stub___dynamic_cast(iVar1,*(uint32_t *)(iRam00f2f100 + 0xf2f0d0),
                            *(uint32_t *)(iRam00f2f104 + 0xf2f0d2),0);
   }
-  (*(uint32_t *)((char *)this + 0x1a0)) = uVar2;
-  (*(uint32_t *)((char *)this + 0x1b0)) = 1;
-  (*(uint32_t *)((char *)this + 0x1b8)) = 0;
-  (*(uint32_t *)((char *)this + 0x1bc)) = 0;
+  (*(uint32_t *)((char *)thAt<0x1a0>(this))) = uVar2;
+  (*(uint32_t *)((char *)thAt<0x1b0>(this))) = 1;
+  (*(uint32_t *)((char *)thAt<0x1b8>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x1bc>(this))) = 0;
   return;
 }
 
@@ -1535,14 +1536,14 @@ void MultiEditBox::InsertRichChar(int, stRichChar)
 // ---- IsCursorVisible @ 00f2dfec
 bool MultiEditBox::IsCursorVisible()
 {
-  if ((*(uint32_t *)((char *)this + 0x1b8)) != (*(uint32_t *)((char *)this + 0x1bc))) {
+  if ((*(uint32_t *)((char *)thAt<0x1b8>(this))) != (*(uint32_t *)((char *)thAt<0x1bc>(this)))) {
     return false;
   }
   if ((uint32_t)reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f2e020 + 0xf2e00a))
           ->getCurEditBox() != (uint32_t)(uintptr_t)this) {
     return false;
   }
-  return (*(int32_t *)((char *)this + 0x1d0)) > 0;
+  return (*(int32_t *)((char *)thAt<0x1d0>(this))) > 0;
 }
 
 // ---- IsHalfDBCSPre @ 00f2e748
@@ -1551,11 +1552,11 @@ bool MultiEditBox::IsHalfDBCSPre(int n1)
   bool bVar1;
 
   if ((n1 < 1) ||
-     (((*(int32_t *)((char *)this + 0x1a8)) - (*(int32_t *)((char *)this + 0x1a4)) >> 2) * -0x49249249 < n1)) {
+     (((*(int32_t *)((char *)thAt<0x1a8>(this))) - (*(int32_t *)((char *)thAt<0x1a4>(this))) >> 2) * -0x49249249 < n1)) {
     bVar1 = false;
   }
   else {
-    bVar1 = *(int *)((*(int32_t *)((char *)this + 0x1a4)) + (n1 + -1) * 0x1c + 4) == 9;
+    bVar1 = *(int *)((*(int32_t *)((char *)thAt<0x1a4>(this))) + (n1 + -1) * 0x1c + 4) == 9;
   }
   return (bool)(bVar1);
 }
@@ -1571,14 +1572,14 @@ void MultiEditBox::MoveCursor(int n1)
 {
   int iVar1;
 
-  iVar1 = ((*(int32_t *)((char *)this + 0x1a8)) - (*(int32_t *)((char *)this + 0x1a4)) >> 2) * -0x49249249;
+  iVar1 = ((*(int32_t *)((char *)thAt<0x1a8>(this))) - (*(int32_t *)((char *)thAt<0x1a4>(this))) >> 2) * -0x49249249;
   if (n1 < 0) {
     iVar1 = 0;
   }
   else if (n1 < iVar1) {
     iVar1 = n1;
   }
-  (*(int32_t *)((char *)this + 0x1bc)) = iVar1;
+  (*(int32_t *)((char *)thAt<0x1bc>(this))) = iVar1;
   return;
 }
 
@@ -1587,14 +1588,14 @@ void MultiEditBox::MoveSelBegin(int n1)
 {
   int iVar1;
 
-  iVar1 = ((*(int32_t *)((char *)this + 0x1a8)) - (*(int32_t *)((char *)this + 0x1a4)) >> 2) * -0x49249249;
+  iVar1 = ((*(int32_t *)((char *)thAt<0x1a8>(this))) - (*(int32_t *)((char *)thAt<0x1a4>(this))) >> 2) * -0x49249249;
   if (n1 < 0) {
     iVar1 = 0;
   }
   else if (n1 < iVar1) {
     iVar1 = n1;
   }
-  (*(int32_t *)((char *)this + 0x1b8)) = iVar1;
+  (*(int32_t *)((char *)thAt<0x1b8>(this))) = iVar1;
   return;
 }
 
@@ -1606,12 +1607,12 @@ void MultiEditBox::OnChar(Ogre::InputEvent const& p1, bool b2)
   int iVar2;
   char cStack_11 = 1;
 
-  if ((int32_t)*(uint32_t *)((char *)this + 0xdc) >= 0) return;
+  if ((int32_t)*(uint32_t *)((char *)thAt<0xdc>(this)) >= 0) return;
   uVar4 = *(uint32_t *)(__b_p1 + 4);
   iVar2 = reinterpret_cast<Frame *>(this)->hasScriptsEvent(3) ? 0 : 1;
   if (iVar2 == 0) {
     reinterpret_cast<Frame *>(this)->CallFunction(3, (char const *)(uintptr_t)(iRam00f31510 + 0xf3144c),
-        *(uint32_t *)((char *)this + 0x1bc), *(uint32_t *)((char *)this + 0x1b8), &cStack_11);
+        *(uint32_t *)((char *)thAt<0x1bc>(this)), *(uint32_t *)((char *)thAt<0x1b8>(this)), &cStack_11);
     if (cStack_11 == 0) return;
   }
   this->ClearSel();
@@ -1619,7 +1620,7 @@ void MultiEditBox::OnChar(Ogre::InputEvent const& p1, bool b2)
   iVar2 = (int32_t)r52_strlen(uVar4);
   if (this->InputMultiRawChar((char const *)(uintptr_t)uVar4, iVar2) != 0) this->CalcCharsLine();
   this->SetUpdateDirty(1);
-  *(uint32_t *)((char *)this + 0x1b8) = *(uint32_t *)((char *)this + 0x1bc);
+  *(uint32_t *)((char *)thAt<0x1b8>(this)) = *(uint32_t *)((char *)thAt<0x1bc>(this));
   reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f3150c + 0xf31406))->setCurEditBox(0);
   return;
 }
@@ -1653,7 +1654,7 @@ void MultiEditBox::OnPaste()
 // ---- ParseMaxSize @ 00f2e874
 undefined4 MultiEditBox::ParseMaxSize()
 {
-  return (undefined4)((*(uint32_t *)((char *)this + 0x16c)));
+  return (undefined4)((*(uint32_t *)((char *)thAt<0x16c>(this))));
 }
 
 // ---- PosToChar @ 00f2e250
@@ -1682,13 +1683,13 @@ int MultiEditBox::PosToChar(_cg_tmpl_Ogre_TVector2_int o1)
   uint32_t uStack_30;
   uint8_t auStack_2c [8];
 
-  iVar1 = reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f2e498 + 0xf2e262))->getUIFontByIndex((*(uint32_t *)((char *)this + 0x17c)));
+  iVar1 = reinterpret_cast<FrameManager *>(**(uint32_t **)(iRam00f2e498 + 0xf2e262))->getUIFontByIndex((*(uint32_t *)((char *)thAt<0x17c>(this))));
   puVar10 = *(uint32_t **)(iRam00f2e49c + 0xf2e282);
   piVar2 = (int *)*puVar10;
   iVar3 = ((ui01_Fn)(*(void **)(*piVar2 + 0x24)))(piVar2,*(uint32_t *)(iVar1 + 0x14));
-  iVar4 = ui01_idiv(v2, iVar3 + (*(int32_t *)((char *)this + 0x180)));
-  iVar9 = (*(int32_t *)((char *)this + 0x1a4));
-  iVar3 = ((*(int32_t *)((char *)this + 0x1a8)) - iVar9 >> 2) * -0x49249249;
+  iVar4 = ui01_idiv(v2, iVar3 + (*(int32_t *)((char *)thAt<0x180>(this))));
+  iVar9 = (*(int32_t *)((char *)thAt<0x1a4>(this)));
+  iVar3 = ((*(int32_t *)((char *)thAt<0x1a8>(this))) - iVar9 >> 2) * -0x49249249;
   if (iVar3 < 1) {
     return (int)(iVar3);
   }
@@ -1703,7 +1704,7 @@ int MultiEditBox::PosToChar(_cg_tmpl_Ogre_TVector2_int o1)
     ((ui01_Fn)(*(void **)(*piVar2 + 0x38)))
               (piVar2,*(uint32_t *)(iVar1 + 0x14),iVar9 + 0x11,&uStack_30,auStack_2c,0);
     uVar8 = uStack_30;
-    if ((*(int32_t *)((char *)this + 0x1b0)) <= *(int *)(iVar9 + 0xc)) {
+    if ((*(int32_t *)((char *)thAt<0x1b0>(this))) <= *(int *)(iVar9 + 0xc)) {
       if (iVar4 < iStack_5c) {
         return (int)(iStack_40);
       }
@@ -1740,11 +1741,11 @@ LAB_00f2e3fc:
         uVar12 = uVar12 + iVar9;
         uVar7 = ui01_fb((float)(int32_t)ui01_w32(uVar12));
         uVar8 = ui01_fb(ui01_asf(uVar8) + ui01_asf(uVar7));
-        uVar7 = ui01_fb((float)(int32_t)ui01_w32((*(int32_t *)((char *)this + 0x34)) - (*(int32_t *)((char *)this + 0x2c))));
+        uVar7 = ui01_fb((float)(int32_t)ui01_w32((*(int32_t *)((char *)thAt<0x34>(this))) - (*(int32_t *)((char *)thAt<0x2c>(this)))));
         iVar9 = (ui01_asf(uVar8) > ui01_asf(uVar7));
         if (iVar9 == 0) {
-          if ((*(int32_t *)((char *)this + 0x38)) - (*(int32_t *)((char *)this + 0x30)) <
-              (*(int32_t *)((char *)this + 0x1dc)) + iStack_58) {
+          if ((*(int32_t *)((char *)thAt<0x38>(this))) - (*(int32_t *)((char *)thAt<0x30>(this))) <
+              (*(int32_t *)((char *)thAt<0x1dc>(this))) + iStack_58) {
             return (int)(iStack_40);
           }
           goto LAB_00f2e30c;
@@ -1754,11 +1755,11 @@ LAB_00f2e3fc:
         iVar9 = ((int32_t)ui01_asf(uStack_30));
         goto LAB_00f2e3fc;
       }
-      iStack_58 = iStack_58 + (*(int32_t *)((char *)this + 0x1dc)) + (*(int32_t *)((char *)this + 0x180));
+      iStack_58 = iStack_58 + (*(int32_t *)((char *)thAt<0x1dc>(this))) + (*(int32_t *)((char *)thAt<0x180>(this)));
       iStack_5c = iStack_5c + 1;
       uVar12 = 0;
-      if ((*(int32_t *)((char *)this + 0x38)) - (*(int32_t *)((char *)this + 0x30)) <
-          (*(int32_t *)((char *)this + 0x1dc)) + iStack_58) {
+      if ((*(int32_t *)((char *)thAt<0x38>(this))) - (*(int32_t *)((char *)thAt<0x30>(this))) <
+          (*(int32_t *)((char *)thAt<0x1dc>(this))) + iStack_58) {
         return (int)(iStack_40);
       }
     }
@@ -1767,7 +1768,7 @@ LAB_00f2e30c:
     if (iVar11 == iVar3) {
       return (int)(iStack_40);
     }
-    iVar9 = (*(int32_t *)((char *)this + 0x1a4));
+    iVar9 = (*(int32_t *)((char *)thAt<0x1a4>(this)));
   } while( true );
 }
 
@@ -1779,7 +1780,7 @@ void MultiEditBox::SelectAllText()
   uint32_t v3 = 0;
   int iVar1;
 
-  iVar1 = (*(int32_t *)((char *)this + 0x1a8)) - (*(int32_t *)((char *)this + 0x1a4)) >> 2;
+  iVar1 = (*(int32_t *)((char *)thAt<0x1a8>(this))) - (*(int32_t *)((char *)thAt<0x1a4>(this))) >> 2;
   this->SetSel(0, iVar1 * -0x49249249);
   return;
 }
@@ -1797,7 +1798,7 @@ undefined4 MultiEditBox::SetSel(int n1, int n2)
   int iVar1;
   int iVar2;
 
-  iVar1 = ((*(int32_t *)((char *)this + 0x1a8)) - (*(int32_t *)((char *)this + 0x1a4)) >> 2) * -0x49249249;
+  iVar1 = ((*(int32_t *)((char *)thAt<0x1a8>(this))) - (*(int32_t *)((char *)thAt<0x1a4>(this))) >> 2) * -0x49249249;
   if (n1 < 0) {
     iVar2 = 0;
   }
@@ -1823,7 +1824,7 @@ void MultiEditBox::SetSliderValue(int n1)
 {
   uint32_t v2 = 0;
   uint32_t v3 = 0;
-  (*(uint32_t *)((char *)this + 0x1b0)) = n1;
+  (*(uint32_t *)((char *)thAt<0x1b0>(this))) = n1;
   this->SetUpdateDirty(0);
   return;
 }
@@ -1840,8 +1841,8 @@ void MultiEditBox::SetText(char const* p1)
     this->Clear();
     uVar1 = r52_strlen(__b_p1);
     stub_stub_func_0x0187157c(((uintptr_t)this) + 0x1e4,__b_p1,uVar1);
-    (*(uint32_t *)((char *)this + 0x1bc)) = 0;
-    (*(uint32_t *)((char *)this + 0x1b8)) = 0;
+    (*(uint32_t *)((char *)thAt<0x1bc>(this))) = 0;
+    (*(uint32_t *)((char *)thAt<0x1b8>(this))) = 0;
     this->AddText((char const *)(uintptr_t)(__b_p1));
   }
   return;
@@ -1850,17 +1851,17 @@ void MultiEditBox::SetText(char const* p1)
 // ---- SetTextColor @ 00f2e87c
 void MultiEditBox::SetTextColor(int n1, int n2, int n3)
 {
-  (*(uint32_t *)((char *)this + 0x178)) = n3;
-  (*(uint32_t *)((char *)this + 0x179)) = n2;
-  (*(uint32_t *)((char *)this + 0x17a)) = n1;
-  (*(uint32_t *)((char *)this + 0x17b)) = 0xff;
+  (*(uint32_t *)((char *)thAt<0x178>(this))) = n3;
+  (*(uint32_t *)((char *)thAt<0x179>(this))) = n2;
+  (*(uint32_t *)((char *)thAt<0x17a>(this))) = n1;
+  (*(uint32_t *)((char *)thAt<0x17b>(this))) = 0xff;
   return;
 }
 
 // ---- SetUpdateDirty @ 00f2ec98
 void MultiEditBox::SetUpdateDirty(bool b1)
 {
-  (*(uint32_t *)((char *)this + 0x1e0)) = b1;
+  (*(uint32_t *)((char *)thAt<0x1e0>(this))) = b1;
   return;
 }
 
@@ -1879,18 +1880,18 @@ void MultiEditBox::UpdateScrollBar()
   iVar2 = (*pcVar3)((int *)**(uint32_t **)(iRam00f2e11c + 0xf2e096),
                     *(uint32_t *)
                      (*(int *)(**(int **)(iRam00f2e120 + 0xf2e0a2) + 0xd0) +
-                      (*(int32_t *)((char *)this + 0x17c)) * 0x24 + 0x14),iVar2,pcVar3,v3);
-  iVar1 = ui01_idiv((*(int32_t *)((char *)this + 0x180)) +
-                       ((*(int32_t *)((char *)this + 0x38)) - (*(int32_t *)((char *)this + 0x30))), iVar2 + (*(int32_t *)((char *)this + 0x180)));
-  iVar2 = ((*(int32_t *)((char *)this + 0x1a8)) - (*(int32_t *)((char *)this + 0x1a4)) >> 2) * -0x49249249;
+                      (*(int32_t *)((char *)thAt<0x17c>(this))) * 0x24 + 0x14),iVar2,pcVar3,v3);
+  iVar1 = ui01_idiv((*(int32_t *)((char *)thAt<0x180>(this))) +
+                       ((*(int32_t *)((char *)thAt<0x38>(this))) - (*(int32_t *)((char *)thAt<0x30>(this)))), iVar2 + (*(int32_t *)((char *)thAt<0x180>(this))));
+  iVar2 = ((*(int32_t *)((char *)thAt<0x1a8>(this))) - (*(int32_t *)((char *)thAt<0x1a4>(this))) >> 2) * -0x49249249;
   if (iVar2 < 1) {
     iVar2 = 0;
   }
   else {
-    iVar2 = *(int *)((*(int32_t *)((char *)this + 0x1a4)) + (iVar2 + -1) * 0x1c + 0xc) + 1;
+    iVar2 = *(int *)((*(int32_t *)((char *)thAt<0x1a4>(this))) + (iVar2 + -1) * 0x1c + 0xc) + 1;
   }
   if (iVar2 - iVar1 < 0) {
-    (*(uint32_t *)((char *)this + 0x1b0)) = 0;
+    (*(uint32_t *)((char *)thAt<0x1b0>(this))) = 0;
   }
   return;
 }
@@ -1901,12 +1902,12 @@ void MultiEditBox::enableEdit(bool b1)
   uint uVar1;
 
   if (b1 == 0) {
-    uVar1 = uRam00f2f540 & (*(uint32_t *)((char *)this + 0xdc));
+    uVar1 = uRam00f2f540 & (*(uint32_t *)((char *)thAt<0xdc>(this)));
   }
   else {
-    uVar1 = (*(uint32_t *)((char *)this + 0xdc)) | 0x200000;
+    uVar1 = (*(uint32_t *)((char *)thAt<0xdc>(this))) | 0x200000;
   }
-  (*(uint32_t *)((char *)this + 0xdc)) = uVar1;
+  (*(uint32_t *)((char *)thAt<0xdc>(this))) = uVar1;
   return;
 }
 
@@ -1927,7 +1928,7 @@ void MultiEditBox::enableIME(bool b1, int n2)
     uVar1 = this->GetText();
     stub_stub_InputManager_setInitialInput(uVar3, uVar1);
   }
-  stub_stub_InputManager_enableIME(*puVar2, b1, 4, (*(uint32_t *)((char *)this + 0x1bc)), v3);
+  stub_stub_InputManager_enableIME(*puVar2, b1, 4, (*(uint32_t *)((char *)thAt<0x1bc>(this))), v3);
   return;
 }
 
@@ -1939,7 +1940,7 @@ int MultiEditBox::getCurLineHeight()
   int iVar3;
   int iVar4;
 
-  iVar3 = ((*(int32_t *)((char *)this + 0x1a8)) - (*(int32_t *)((char *)this + 0x1a4)) >> 2) * -0x49249249;
+  iVar3 = ((*(int32_t *)((char *)thAt<0x1a8>(this))) - (*(int32_t *)((char *)thAt<0x1a4>(this))) >> 2) * -0x49249249;
   if (iVar3 < 1) {
     iVar2 = 0;
   }
@@ -1948,15 +1949,15 @@ int MultiEditBox::getCurLineHeight()
                       ((int *)**(uint32_t **)(iRam00f2f650 + 0xf2f5ec),
                        *(uint32_t *)
                         (*(int *)(**(int **)(iRam00f2f654 + 0xf2f5fa) + 0xd0) +
-                         (*(int32_t *)((char *)this + 0x17c)) * 0x24 + 0x14));
-    iVar2 = (*(int32_t *)((char *)this + 0x180));
+                         (*(int32_t *)((char *)thAt<0x17c>(this))) * 0x24 + 0x14));
+    iVar2 = (*(int32_t *)((char *)thAt<0x180>(this)));
     iVar4 = (iVar3 + -1) * 0x1c;
     iVar1 = iVar1 + iVar2;
-    iVar3 = *(int *)((*(int32_t *)((char *)this + 0x1a4)) + iVar4 + 0xc);
+    iVar3 = *(int *)((*(int32_t *)((char *)thAt<0x1a4>(this))) + iVar4 + 0xc);
     if (iVar3 == 0) {
       this->CalcCharsLine();
-      iVar3 = *(int *)((*(int32_t *)((char *)this + 0x1a4)) + iVar4 + 0xc);
-      iVar2 = (*(int32_t *)((char *)this + 0x180));
+      iVar3 = *(int *)((*(int32_t *)((char *)thAt<0x1a4>(this))) + iVar4 + 0xc);
+      iVar2 = (*(int32_t *)((char *)thAt<0x180>(this)));
     }
     iVar2 = iVar1 * (iVar3 + 1) - iVar2;
   }
@@ -1966,13 +1967,13 @@ int MultiEditBox::getCurLineHeight()
 // ---- getCursorPos @ 00f2f544
 undefined4 MultiEditBox::getCursorPos()
 {
-  return (undefined4)((*(uint32_t *)((char *)this + 0x1bc)));
+  return (undefined4)((*(uint32_t *)((char *)thAt<0x1bc>(this))));
 }
 
 // ---- getSelBegin @ 00f2f55c
 undefined4 MultiEditBox::getSelBegin()
 {
-  return (undefined4)((*(uint32_t *)((char *)this + 0x1b8)));
+  return (undefined4)((*(uint32_t *)((char *)thAt<0x1b8>(this))));
 }
 
 // ---- getSumHeight @ 00f2f688
@@ -1981,10 +1982,10 @@ int MultiEditBox::getSumHeight()
   int iVar1;
 
   iVar1 = 0;
-  if ((((*(int32_t *)((char *)this + 0x1a8)) - (*(int32_t *)((char *)this + 0x1a4)) >> 2) * -0x49249249 != 0) &&
-     (iVar1 = (*(int32_t *)((char *)this + 0x188)), iVar1 < 1)) {
+  if ((((*(int32_t *)((char *)thAt<0x1a8>(this))) - (*(int32_t *)((char *)thAt<0x1a4>(this))) >> 2) * -0x49249249 != 0) &&
+     (iVar1 = (*(int32_t *)((char *)thAt<0x188>(this))), iVar1 < 1)) {
     this->CalcCharsLine();
-    iVar1 = (*(int32_t *)((char *)this + 0x188));
+    iVar1 = (*(int32_t *)((char *)thAt<0x188>(this)));
   }
   return (int)(iVar1);
 }
@@ -1999,7 +2000,7 @@ undefined4 MultiEditBox::getTextBegin(char const* p1, int n2)
 // ---- getTextCount @ 00f2f2e8
 int MultiEditBox::getTextCount()
 {
-  return (int)(((*(int32_t *)((char *)this + 0x1a8)) - (*(int32_t *)((char *)this + 0x1a4)) >> 2) * -0x49249249);
+  return (int)(((*(int32_t *)((char *)thAt<0x1a8>(this))) - (*(int32_t *)((char *)thAt<0x1a4>(this))) >> 2) * -0x49249249);
 }
 
 // ---- getTextEnd @ 00f2f578
@@ -2021,7 +2022,7 @@ int MultiEditBox::getTextIndexFromRichCharIndex(int n1)
     iVar4 = 0;
   }
   else {
-    iVar2 = (*(int32_t *)((char *)this + 0x1a4));
+    iVar2 = (*(int32_t *)((char *)thAt<0x1a4>(this)));
     iVar4 = 0;
     iVar3 = iVar2 + 0x11;
     do {
@@ -2036,26 +2037,26 @@ int MultiEditBox::getTextIndexFromRichCharIndex(int n1)
 // ---- setCursorPos @ 00f2f54c
 void MultiEditBox::setCursorPos(int n1)
 {
-  (*(uint32_t *)((char *)this + 0x1bc)) = n1 & (int)~n1 >> 0x1f;
+  (*(uint32_t *)((char *)thAt<0x1bc>(this))) = n1 & (int)~n1 >> 0x1f;
   return;
 }
 
 // ---- setDrawOtherColor @ 00f2f658
 void MultiEditBox::setDrawOtherColor(bool b1, int n2, int n3, int n4, int n5)
 {
-  (*(uint32_t *)((char *)this + 0x19c)) = b1;
-  (*(uint32_t *)((char *)this + 0x194)) = n2;
-  (*(uint32_t *)((char *)this + 0x198)) = n5;
-  (*(uint32_t *)((char *)this + 0x199)) = n4;
-  (*(uint32_t *)((char *)this + 0x19a)) = n3;
-  (*(uint32_t *)((char *)this + 0x19b)) = 0xff;
+  (*(uint32_t *)((char *)thAt<0x19c>(this))) = b1;
+  (*(uint32_t *)((char *)thAt<0x194>(this))) = n2;
+  (*(uint32_t *)((char *)thAt<0x198>(this))) = n5;
+  (*(uint32_t *)((char *)thAt<0x199>(this))) = n4;
+  (*(uint32_t *)((char *)thAt<0x19a>(this))) = n3;
+  (*(uint32_t *)((char *)thAt<0x19b>(this))) = 0xff;
   return;
 }
 
 // ---- setSelBegin @ 00f2f564
 void MultiEditBox::setSelBegin(int n1)
 {
-  (*(uint32_t *)((char *)this + 0x1b8)) = n1 & (int)~n1 >> 0x1f;
+  (*(uint32_t *)((char *)thAt<0x1b8>(this))) = n1 & (int)~n1 >> 0x1f;
   return;
 }
 

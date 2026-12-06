@@ -3,6 +3,7 @@
 #include "gen/net/HttpDownloadMgr.h"
 #include "gen/game/Ogre.h"
 #include "gen/net/netrt.h"
+#include "gen/gnustl_abi.h"
 #include <ctime>
 
 // ---- HttpDownloadMgr @ 0084ea88
@@ -42,7 +43,7 @@ HttpDownloadMgr::~HttpDownloadMgr()
   __unres();
   iVar3 = __nf<uint32_t>(this, 0x13c);
   while (iVar3 != 0) {
-  __unres((uintptr_t)raw_at(this, 0x134),((uint32_t)__unres()));
+  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)raw_at(this, 0x134), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar3, 0xc));
   iVar5 = ((uint32_t)__unres());
   __unres(iVar3);
   iVar3 = iVar5;
@@ -260,7 +261,7 @@ void HttpDownloadMgr::clearOldTask()
   if ((iVar6 == iVar5) && (iVar2 == __nf<int32_t>(this, 0x140))) {
   LAB_0084eeb2:
   do {
-  __unres((uintptr_t)raw_at(this, 0x134),((uint32_t)__unres()));
+  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)raw_at(this, 0x134), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar11, 0xc));
   iVar2 = ((uint32_t)__unres());
   __unres(iVar11);
   iVar11 = iVar2;
@@ -473,7 +474,7 @@ undefined4 HttpDownloadMgr::getDownloadHttpProgress(int n1)
   iVar3 = ((uintptr_t)((uintptr_t)this) + 304);
   auStack_14[0] = n1;
   if (iVar3 == 0) {
-  iVar3 = __unres((uintptr_t)raw_at(this, 0x134),auStack_14);
+  iVar3 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)raw_at(this, 0x134), (uint32_t)(uintptr_t)auStack_14);
   if (iVar3 == ((uintptr_t)((uintptr_t)this) + 312)) {
   uVar2 = 0xfffffffe;
   }
@@ -483,7 +484,7 @@ undefined4 HttpDownloadMgr::getDownloadHttpProgress(int n1)
   }
   else {
   __unres(iVar3);
-  iVar1 = __unres((uintptr_t)raw_at(this, 0x134),auStack_14);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)raw_at(this, 0x134), (uint32_t)(uintptr_t)auStack_14);
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 312)) {
   uVar2 = 0xfffffffe;
   }
@@ -504,7 +505,7 @@ int HttpDownloadMgr::getFileName(int n1)
   iVar2 = ((uintptr_t)((uintptr_t)this) + 304);
   auStack_14[0] = n1;
   if (iVar2 == 0) {
-  iVar2 = __unres((uintptr_t)raw_at(this, 0x134),auStack_14);
+  iVar2 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)raw_at(this, 0x134), (uint32_t)(uintptr_t)auStack_14);
   if (iVar2 == ((uintptr_t)((uintptr_t)this) + 312)) {
   iVar1 = __unres() + 0x84e850;
   }
@@ -514,7 +515,7 @@ int HttpDownloadMgr::getFileName(int n1)
   }
   else {
   __unres(iVar2);
-  iVar1 = __unres((uintptr_t)raw_at(this, 0x134),auStack_14);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)raw_at(this, 0x134), (uint32_t)(uintptr_t)auStack_14);
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 312)) {
   iVar1 = __unres() + 0x84e84a;
   }
@@ -536,14 +537,14 @@ undefined4 HttpDownloadMgr::getHttpContentSize(int n1)
   iVar3 = ((uintptr_t)((uintptr_t)this) + 304);
   auStack_14[0] = n1;
   if (iVar3 == 0) {
-  iVar1 = __unres((uintptr_t)raw_at(this, 0x134),auStack_14);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)raw_at(this, 0x134), (uint32_t)(uintptr_t)auStack_14);
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 312)) {
   return 0;
   }
   }
   else {
   __unres(iVar3);
-  iVar1 = __unres((uintptr_t)raw_at(this, 0x134),auStack_14);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)raw_at(this, 0x134), (uint32_t)(uintptr_t)auStack_14);
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 312)) {
   uVar2 = 0;
   goto LAB_0084e7b4;
@@ -757,7 +758,7 @@ void HttpDownloadMgr::release()
   }
   iVar3 = __nf<int32_t>(this, 0x13c);
   while (iVar3 != 0) {
-  __unres((uintptr_t)raw_at(this, 0x134),((uint32_t)__unres()));
+  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)raw_at(this, 0x134), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar3, 0xc));
   iVar5 = ((uint32_t)__unres());
   __unres(iVar3);
   iVar3 = iVar5;

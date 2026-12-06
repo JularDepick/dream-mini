@@ -139,7 +139,7 @@ MiniCodeHttpFileUpDownMgr::~MiniCodeHttpFileUpDownMgr()
   }
   iVar1 = __nf<uint32_t>(this, 0x28);
   while (iVar1 != 0) {
-  __unres(((uintptr_t)((uintptr_t)this) + 32),((uint32_t)__unres()));
+  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar1, 0xc));
   iVar4 = ((uint32_t)__unres());
   __unres(iVar1);
   iVar1 = iVar4;
@@ -333,7 +333,7 @@ iVar9 = gnustl_abi::rb_next(iVar9);
   if ((iVar5 != __nf<int32_t>(this, 0x2c)) || (iVar5 != iVar12)) goto LAB_0100fe6c;
   LAB_0100fef2:
   do {
-  __unres(((uintptr_t)((uintptr_t)this) + 32),((uint32_t)__unres()));
+  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar4, 0xc));
   iVar5 = ((uint32_t)__unres());
   __unres(iVar4);
   iVar4 = iVar5;
@@ -474,14 +474,14 @@ undefined8 MiniCodeHttpFileUpDownMgr::getCostTime(int n1)
   iVar2 = ((uintptr_t)((uintptr_t)this) + 28);
   auStack_1c[0] = n1;
   if (iVar2 == 0) {
-  iVar1 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_1c);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_1c);
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
   return CONCAT44(__unres(),__unres());
   }
   }
   else {
   __unres(iVar2);
-  iVar1 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_1c);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_1c);
   uVar3 = CONCAT44(__unres(),__unres());
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) goto LAB_0100f634;
   }
@@ -516,14 +516,14 @@ undefined8 MiniCodeHttpFileUpDownMgr::getNetSpeed(int n1)
   iVar2 = ((uintptr_t)((uintptr_t)this) + 28);
   auStack_1c[0] = n1;
   if (iVar2 == 0) {
-  iVar1 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_1c);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_1c);
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
   return CONCAT44(__unres(),__unres());
   }
   }
   else {
   __unres(iVar2);
-  iVar1 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_1c);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_1c);
   uVar3 = CONCAT44(__unres(),__unres());
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) goto LAB_0100f6ac;
   }
@@ -546,14 +546,14 @@ undefined4 MiniCodeHttpFileUpDownMgr::getRemoteIp(int n1)
   iVar3 = ((uintptr_t)((uintptr_t)this) + 28);
   auStack_14[0] = n1;
   if (iVar3 == 0) {
-  iVar1 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_14);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_14);
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
   return 0;
   }
   }
   else {
   __unres(iVar3);
-  iVar1 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_14);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_14);
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
   uVar2 = 0;
   goto LAB_0100f722;
@@ -578,7 +578,7 @@ undefined4 MiniCodeHttpFileUpDownMgr::getTaskProgress(int n1)
   iVar3 = ((uintptr_t)((uintptr_t)this) + 28);
   auStack_14[0] = n1;
   if (iVar3 == 0) {
-  iVar3 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_14);
+  iVar3 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_14);
   if (iVar3 == ((uintptr_t)((uintptr_t)this) + 36)) {
   uVar2 = 0xfffffffe;
   }
@@ -588,7 +588,7 @@ undefined4 MiniCodeHttpFileUpDownMgr::getTaskProgress(int n1)
   }
   else {
   __unres(iVar3);
-  iVar1 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_14);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_14);
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
   uVar2 = 0xfffffffe;
   }
@@ -610,14 +610,14 @@ undefined4 MiniCodeHttpFileUpDownMgr::getTaskRespCode(int n1)
   iVar3 = ((uintptr_t)((uintptr_t)this) + 28);
   auStack_14[0] = n1;
   if (iVar3 == 0) {
-  iVar1 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_14);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_14);
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
   return 0xfffffffe;
   }
   }
   else {
   __unres(iVar3);
-  iVar1 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_14);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_14);
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
   uVar2 = 0xfffffffe;
   goto LAB_0100f55e;
@@ -643,14 +643,14 @@ void MiniCodeHttpFileUpDownMgr::getTaskRespData(int n1, int& p2, _cg_tmpl_std_ba
   iVar4 = ((uintptr_t)((uintptr_t)this) + 28);
   auStack_1c[0] = n1;
   if (iVar4 == 0) {
-  iVar1 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_1c);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_1c);
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
   return;
   }
   }
   else {
   __unres(iVar4);
-  iVar1 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_1c);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_1c);
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
   uVar2 = 0xfffffffe;
   goto LAB_0100f4f8;
@@ -684,7 +684,7 @@ void MiniCodeHttpFileUpDownMgr::getTaskRespString(int n1)
   if (iVar3 != 0) {
   __unres(iVar3);
   }
-  iVar1 = __unres(n1 + 0x20,auStack_1c);
+  iVar1 = gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)n1 + 0x20), (uint32_t)(uintptr_t)auStack_1c);
   if (iVar1 == n1 + 0x24) {
   __unres(((uintptr_t)this),__unres() + 0x100f5e2,auStack_14);
   }
@@ -739,7 +739,7 @@ undefined4 MiniCodeHttpFileUpDownMgr::stopTask(int n1)
   if (__nf<int32_t>(this, 0x14) == 0) {
   auStack_14[0] = n1;
   __unres(((uintptr_t)((uintptr_t)this) + 28));
-  iVar1 = __unres(((uintptr_t)((uintptr_t)this) + 32),auStack_14);
+  iVar1 = (int32_t)gnustl_abi::rb_find_int((uint32_t)(uintptr_t)((uintptr_t)((uintptr_t)this) + 32), (uint32_t)(uintptr_t)auStack_14);
   if (iVar1 == ((uintptr_t)((uintptr_t)this) + 36)) {
   uVar2 = 0xfffffffe;
   }

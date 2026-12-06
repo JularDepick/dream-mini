@@ -19,7 +19,7 @@ WorldFurnace::~WorldFurnace()
 // ---- index2Grid @ 0071c92c
 undefined4 WorldFurnace::index2Grid(int arg1)
 {
-  return (((uint32_t)reinterpret_cast<uintptr_t>(this) + ((arg1 - ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4)))) * 0x3c)) + 0x50);
+  return (((uint32_t)reinterpret_cast<uintptr_t>(this) + ((arg1 - ((int32_t)(*(unsigned int *)((char *)thAt<0x4>(this))))) * 0x3c)) + 0x50);
 }
 
 void WorldFurnace::afterChangeGrid(int)
@@ -29,7 +29,7 @@ void WorldFurnace::afterChangeGrid(int)
 // ---- canPutItem @ 0071c944
 undefined4 WorldFurnace::canPutItem(int arg1)
 {
-  return ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x4))) + 2) != arg1);
+  return ((((int32_t)(*(unsigned int *)((char *)thAt<0x4>(this)))) + 2) != arg1);
 }
 
 void WorldFurnace::onAttachUI()

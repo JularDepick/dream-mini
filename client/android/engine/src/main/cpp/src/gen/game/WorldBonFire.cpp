@@ -140,7 +140,7 @@ undefined4 WorldBonFire::getAttractCountDown(int)
 // ---- getAttractStatus @ 00722a54
 undefined4 WorldBonFire::getAttractStatus()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0xa0));
+  return (*(unsigned int *)((char *)thAt<0xa0>(this)));
 }
 
 int WorldBonFire::getFireStatus()
@@ -167,7 +167,7 @@ undefined4 WorldBonFire::getHeatWeakRate(int)
 // ---- getMeatNum @ 00722710
 bool WorldBonFire::getMeatNum()
 {
-  return (((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x74))) != 0);
+  return (((int32_t)(*(unsigned int *)((char *)thAt<0x74>(this)))) != 0);
 }
 
 int WorldBonFire::getNextStateItemId()
@@ -183,7 +183,7 @@ undefined4 WorldBonFire::getRoastCountDown(int)
 // ---- getRoastState @ 00722a4c
 undefined4 WorldBonFire::getRoastState()
 {
-  return (*(unsigned int *)((char *)(const void *)this + 0x98));
+  return (*(unsigned int *)((char *)thAt<0x98>(this)));
 }
 
 undefined4 WorldBonFire::hasArriveActor()
@@ -206,9 +206,9 @@ uint WorldBonFire::isBurnt()
 {
   uint32_t uVar1 = 0;
   uVar1 = 0;
-  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x9c))) == 2))
+  if ((((int32_t)(*(unsigned int *)((char *)thAt<0x9c>(this)))) == 2))
   {
-    uVar1 = ((uint32_t)(((*(unsigned int *)((char *)(const void *)this + 0x98)) | ((*(unsigned int *)((char *)(const void *)this + 0x98)) - 1))) >> (uint32_t)(0x1f));
+    uVar1 = ((uint32_t)(((*(unsigned int *)((char *)thAt<0x98>(this))) | ((*(unsigned int *)((char *)thAt<0x98>(this))) - 1))) >> (uint32_t)(0x1f));
   }
   return uVar1;
 }
@@ -218,9 +218,9 @@ uint WorldBonFire::isCooked()
 {
   uint32_t uVar1 = 0;
   uVar1 = 0;
-  if ((((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x9c))) == 1))
+  if ((((int32_t)(*(unsigned int *)((char *)thAt<0x9c>(this)))) == 1))
   {
-    uVar1 = ((uint32_t)(((*(unsigned int *)((char *)(const void *)this + 0x98)) | ((*(unsigned int *)((char *)(const void *)this + 0x98)) - 1))) >> (uint32_t)(0x1f));
+    uVar1 = ((uint32_t)(((*(unsigned int *)((char *)thAt<0x98>(this))) | ((*(unsigned int *)((char *)thAt<0x98>(this))) - 1))) >> (uint32_t)(0x1f));
   }
   return uVar1;
 }

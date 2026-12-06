@@ -2,6 +2,7 @@
 // class: BlockBasketFrame
 #include "gen/game/BlockBasketFrame.h"
 #include "gen/types.h"
+#include "gen/th_abi.h"
 #include "gen/game/BlockMaterial.h"
 #include "gen/game/Chunk.h"
 #include "gen/game/EffectManager.h"
@@ -92,8 +93,8 @@ BlockBasketFrame::~BlockBasketFrame()
 void BlockBasketFrame::init(int n1)
 {
   stub_stub_ModelBlockMaterial_init();
-  (*(uint32_t *)((char *)this + 0xa8)) = 0;
-  (*(uint32_t *)((char *)this + 0xa9)) = 0;
+  (*(uint32_t *)((char *)thAt<0xa8>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0xa9>(this))) = 0;
   return;
 }
 
@@ -147,7 +148,7 @@ void BlockBasketFrame::blockTick(World* p1, WCoord const& p2)
   if ((0 < iVar1) &&
      (this->onNotify((World*)(__b_p1), *(WCoord const *)(uintptr_t)(__b_p2), (int)(uRam00d9427c)), iVar1 != 1)) {
     piVar2 = (int *)((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x1c)))(__b_p1);
-    ((ui01_Fn)(*(void **)(*piVar2 + 0xc)))(piVar2,__b_p2,(*(uint32_t *)((char *)this + 0x8)),1,0xffffffff);
+    ((ui01_Fn)(*(void **)(*piVar2 + 0xc)))(piVar2,__b_p2,(*(uint32_t *)((char *)thAt<0x8>(this))),1,0xffffffff);
   }
   return;
 }
@@ -162,7 +163,7 @@ void BlockBasketFrame::onBlockAdded(World* p1, WCoord const& p2)
   BlockMaterial::onBlockAdded(p1, p2);
   iVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x28)))(__b_p1,__b_p2);
   if (iVar1 != 0) {
-    reinterpret_cast<Chunk *>(iVar1)->addSearchBlock(ui01_fldd((uintptr_t)__b_p2, 0) - *(int *)(iVar1 + 0x110), ui01_fldd((uintptr_t)__b_p2, (1) * 4) - *(int *)(iVar1 + 0x114), ui01_fldd((uintptr_t)__b_p2, (2) * 4) - *(int *)(iVar1 + 0x118), (*(uint32_t *)((char *)this + 0x8)));
+    reinterpret_cast<Chunk *>(iVar1)->addSearchBlock(ui01_fldd((uintptr_t)__b_p2, 0) - *(int *)(iVar1 + 0x110), ui01_fldd((uintptr_t)__b_p2, (1) * 4) - *(int *)(iVar1 + 0x114), ui01_fldd((uintptr_t)__b_p2, (2) * 4) - *(int *)(iVar1 + 0x118), (*(uint32_t *)((char *)thAt<0x8>(this))));
   }
   return;
 }
@@ -177,7 +178,7 @@ void BlockBasketFrame::onBlockRemoved(World* p1, WCoord const& p2, int n3, int n
   reinterpret_cast<BlockMaterial *>(this)->onBlockRemoved((World *)(uintptr_t)(__b_p1), (*(WCoord *)(uintptr_t)(__b_p2)), n3, n4);
   iVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x28)))(__b_p1,__b_p2);
   if (iVar1 != 0) {
-    reinterpret_cast<Chunk *>(iVar1)->removeSearchBlock(ui01_fldd((uintptr_t)__b_p2, 0) - *(int *)(iVar1 + 0x110), ui01_fldd((uintptr_t)__b_p2, (1) * 4) - *(int *)(iVar1 + 0x114), ui01_fldd((uintptr_t)__b_p2, (2) * 4) - *(int *)(iVar1 + 0x118), (*(uint32_t *)((char *)this + 0x8)));
+    reinterpret_cast<Chunk *>(iVar1)->removeSearchBlock(ui01_fldd((uintptr_t)__b_p2, 0) - *(int *)(iVar1 + 0x110), ui01_fldd((uintptr_t)__b_p2, (1) * 4) - *(int *)(iVar1 + 0x114), ui01_fldd((uintptr_t)__b_p2, (2) * 4) - *(int *)(iVar1 + 0x118), (*(uint32_t *)((char *)thAt<0x8>(this))));
   }
   return;
 }
@@ -210,13 +211,13 @@ void BlockBasketFrame::onNotify(World* p1, WCoord const& p2, int n3)
   int iStack_24;
 
   iVar3 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1,__b_p2);
-  iVar4 = (*(int32_t *)((char *)this + 0x8));
+  iVar4 = (*(int32_t *)((char *)thAt<0x8>(this)));
   if (iVar3 == iVar4) {
     iVar3 = this->calculatePower((World *)(uintptr_t)(__b_p1), (*(WCoord *)(uintptr_t)(__b_p2)), n3);
     if (iVar3 == 0) {
       return;
     }
-    iVar4 = (*(int32_t *)((char *)this + 0x8));
+    iVar4 = (*(int32_t *)((char *)thAt<0x8>(this)));
   }
   ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,__b_p2,iVar4);
   piVar5 = *(int **)(iRam00d944d8 + 0xd9447c);
@@ -229,7 +230,7 @@ void BlockBasketFrame::onNotify(World* p1, WCoord const& p2, int n3)
     iStack_28 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) + *piVar1;
     iStack_24 = ui01_fldd((uintptr_t)__b_p2, (2) * 4) + *piVar2;
     iStack_2c = ui01_fldd((uintptr_t)__b_p2, 0) + iStack_2c;
-    ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,&iStack_2c,(*(uint32_t *)((char *)this + 0x8)));
+    ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,&iStack_2c,(*(uint32_t *)((char *)thAt<0x8>(this))));
   } while (piVar5 != piVar6);
   return;
 }
@@ -251,14 +252,14 @@ undefined4 BlockBasketFrame::coverNeighbor(int n1, SolidBlockMaterial* p2, int n
 {
   uintptr_t __b_p2 = (uintptr_t)p2;
   uintptr_t __b_v4 = (uintptr_t)&v4;
-  return (undefined4)((*(int32_t *)((char *)this + 0x8)) == *(int *)(__b_p2 + 8));
+  return (undefined4)((*(int32_t *)((char *)thAt<0x8>(this))) == *(int *)(__b_p2 + 8));
 }
 
 // ---- hasActorCollided @ 00d94b84
 void BlockBasketFrame::hasActorCollided(World*, WCoord const&, bool)
 {
-  if ((*(uint8_t *)((char *)this + 0xa8)) != 0) {
-    (*(uint8_t *)((char *)this + 0xa8)) = 0;
+  if ((*(uint8_t *)((char *)thAt<0xa8>(this))) != 0) {
+    (*(uint8_t *)((char *)thAt<0xa8>(this))) = 0;
   }
   return;
 }
@@ -287,12 +288,12 @@ undefined4 BlockBasketFrame::calculatePower(World* p1, WCoord const& p2, int n3)
   int iStack_30;
   int iStack_2c;
 
-  if ((*(uint32_t *)((char *)this + 0x8)) == n3) {
+  if ((*(uint32_t *)((char *)thAt<0x8>(this))) == n3) {
     return 0;
   }
   uVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x40)))(__b_p1,__b_p2);
   uStack_3c = uVar1;
-  if ((*(uint32_t *)((char *)this + 0x8)) == iRam00d94430) {
+  if ((*(uint32_t *)((char *)thAt<0x8>(this))) == iRam00d94430) {
     piVar3 = (int *)((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0xa4)))(__b_p1);
     iVar4 = ((ui01_Fn)(*(void **)(*piVar3 + 0x14)))(piVar3,__b_p2);
     if ((((iVar4 == 0) ||
@@ -318,7 +319,7 @@ LAB_00d943b6:
   uVar6 = 0;
   do {
     while( true ) {
-      uVar5 = (*(uint32_t *)((char *)this + 0x8));
+      uVar5 = (*(uint32_t *)((char *)thAt<0x8>(this)));
       iStack_30 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) + piVar3[1];
       iStack_2c = ui01_fldd((uintptr_t)__b_p2, (2) * 4) + piVar3[2];
       iStack_34 = ui01_fldd((uintptr_t)__b_p2, 0) + *piVar3;
@@ -332,7 +333,7 @@ LAB_00d943b6:
     piVar3 = piVar3 + 3;
   } while (piVar3 != piVar7);
 LAB_00d9435e:
-  if ((*(char *)(reinterpret_cast<uintptr_t>(this) + 0xa9) == '\0') || ((*(uint32_t *)((char *)this + 0x8)) != iRam00d94430)) {
+  if ((*(char *)(reinterpret_cast<uintptr_t>(this) + 0xa9) == '\0') || ((*(uint32_t *)((char *)thAt<0x8>(this))) != iRam00d94430)) {
     if ((int)uVar6 <= (int)uStack_3c) {
       if (uStack_3c == 0) goto LAB_00d94388;
       goto LAB_00d943c2;
@@ -382,7 +383,7 @@ bool BlockBasketFrame::calculatePowerByActor(World* p1, WCoord const& p2, Client
     }
     uStack_3c = 0xf;
   }
-  if ((*(uint8_t *)((char *)this + 0xa9)) == 0) {
+  if ((*(uint8_t *)((char *)thAt<0xa9>(this))) == 0) {
     if ((int)uStack_44 <= (int)uStack_44) {
       uStack_44 = uStack_44 - (uStack_44 != 0);
     }
@@ -393,8 +394,8 @@ bool BlockBasketFrame::calculatePowerByActor(World* p1, WCoord const& p2, Client
   if (uVar1 != uStack_44) {
     ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x50)))(__b_p1, __b_p2, uStack_44, 2);
   }
-  if ((*(uint8_t *)((char *)this + 0xa9)) != 0) {
-    return (bool)((*(uint32_t *)((char *)this + 0x8)) == uStack_44);
+  if ((*(uint8_t *)((char *)thAt<0xa9>(this))) != 0) {
+    return (bool)((*(uint32_t *)((char *)thAt<0x8>(this))) == uStack_44);
   }
   return (bool)0;
 }
@@ -407,7 +408,7 @@ void BlockBasketFrame::canTriggerByCollided(int n1, ClientActor* p2, World* p3, 
   if (__b_p3 == 0) {
     return;
   }
-  if ((*(uint32_t *)((char *)this + 0x8)) != iRam00d94a4c) {
+  if ((*(uint32_t *)((char *)thAt<0x8>(this))) != iRam00d94a4c) {
     return;
   }
   return;
@@ -457,11 +458,11 @@ void BlockBasketFrame::onNotifyByActor(World* p1, WCoord const& p2, int n3, Clie
     *(uint32_t *)(iVar7 + 0x1c) = uVar4;
   }
   iVar3 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1,__b_p2);
-  iVar5 = (*(int32_t *)((char *)this + 0x8));
+  iVar5 = (*(int32_t *)((char *)thAt<0x8>(this)));
   if (iVar3 == iVar5) {
     iVar3 = this->calculatePowerByActor((World *)(uintptr_t)(__b_p1), (*(WCoord *)(uintptr_t)(__b_p2)), (ClientActor *)(uintptr_t)(__b_p4));
     if (iVar3 == 0) goto LAB_00d94e92;
-    iVar5 = (*(int32_t *)((char *)this + 0x8));
+    iVar5 = (*(int32_t *)((char *)thAt<0x8>(this)));
   }
   ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,__b_p2,iVar5);
   piVar8 = *(int **)(iVar6 + iRam00d95018);
@@ -474,18 +475,18 @@ void BlockBasketFrame::onNotifyByActor(World* p1, WCoord const& p2, int n3, Clie
     iStack_30 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) + *piVar1;
     iStack_2c = ui01_fldd((uintptr_t)__b_p2, (2) * 4) + *piVar2;
     iStack_34 = ui01_fldd((uintptr_t)__b_p2, 0) + iStack_34;
-    ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,&iStack_34,(*(uint32_t *)((char *)this + 0x8)));
+    ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,&iStack_34,(*(uint32_t *)((char *)thAt<0x8>(this))));
   } while (piVar8 != piVar9);
 LAB_00d94e92:
   if ((iVar7 != 0) && (iVar3 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0xa0)))(__b_p1), iVar3 != 0)) {
     *(uint32_t *)(iVar7 + 0x18) = 0;
     *(uint32_t *)(iVar7 + 0x1c) = 0;
   }
-  (*(uint32_t *)((char *)this + 0xa9)) = 0;
+  (*(uint32_t *)((char *)thAt<0xa9>(this))) = 0;
   iVar7 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x3c)))(__b_p1,__b_p2);
-  if ((iVar7 == (*(int32_t *)((char *)this + 0x8))) &&
+  if ((iVar7 == (*(int32_t *)((char *)thAt<0x8>(this)))) &&
      (iVar7 = this->calculatePowerByActor((World *)(uintptr_t)(__b_p1), (*(WCoord *)(uintptr_t)(__b_p2)), 0), iVar7 != 0)) {
-    ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,__b_p2,(*(uint32_t *)((char *)this + 0x8)));
+    ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,__b_p2,(*(uint32_t *)((char *)thAt<0x8>(this))));
     piVar8 = *(int **)(iVar6 + iRam00d95018);
     piVar9 = piVar8 + 0x12;
     do {
@@ -496,7 +497,7 @@ LAB_00d94e92:
       iStack_30 = ui01_fldd((uintptr_t)__b_p2, (1) * 4) + *piVar1;
       iStack_2c = ui01_fldd((uintptr_t)__b_p2, (2) * 4) + *piVar2;
       iStack_34 = ui01_fldd((uintptr_t)__b_p2, 0) + iStack_34;
-      ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,&iStack_34,(*(uint32_t *)((char *)this + 0x8)));
+      ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0x54)))(__b_p1,&iStack_34,(*(uint32_t *)((char *)thAt<0x8>(this))));
     } while (piVar8 != piVar9);
     iStack_38 = ui01_fldd((uintptr_t)__b_p2, (2) * 4) * 100 + 0x32;
     iStack_3c = ui01_fldd((uintptr_t)__b_p2, (1) * 4) * 100 + 0x32;

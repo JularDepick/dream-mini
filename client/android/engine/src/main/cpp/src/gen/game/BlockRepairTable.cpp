@@ -2,6 +2,7 @@
 // class: BlockRepairTable
 #include "gen/game/BlockRepairTable.h"
 #include "gen/types.h"
+#include "gen/th_abi.h"
 #include "gen/game/BaseSection.h"
 #include "gen/game/SectionMesh.h"
 #include "gen/game/BlockGeomTemplate.h"
@@ -74,15 +75,15 @@ static inline intptr_t stub_stub_func_0x00a37a0c(...) { return 0; }
 BlockRepairTable::BlockRepairTable()
 {
   ((void)0);
-  (*(uint8_t *)((char *)this + 0xa8)) = 0;
+  (*(uint8_t *)((char *)thAt<0xa8>(this))) = 0;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xa9) = 0;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xaa) = 0;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xab) = 0;
-  (*(uint8_t *)((char *)this + 0xac)) = 0;
+  (*(uint8_t *)((char *)thAt<0xac>(this))) = 0;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xad) = 0;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xae) = 0;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xaf) = 0;
-  (*(uint8_t *)((char *)this + 0xb0)) = 0;
+  (*(uint8_t *)((char *)thAt<0xb0>(this))) = 0;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xb1) = 0;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xb2) = 0;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0xb3) = 0;
@@ -92,7 +93,7 @@ BlockRepairTable::BlockRepairTable()
 // ---- ~BlockRepairTable @ 006da284
 BlockRepairTable::~BlockRepairTable()
 {
-  uint32_t *puVar1 = (uint32_t *)((char *)this + 0xa8);
+  uint32_t *puVar1 = (uint32_t *)((char *)thAt<0xa8>(this));
 
   for (int iVar2 = 0; iVar2 < 3; iVar2 = iVar2 + 1) {
     uint32_t uVar3 = puVar1[iVar2];
@@ -121,14 +122,14 @@ void BlockRepairTable::init(int n1)
   if (*(uint8_t *)(uintptr_t)uVar1 != 0) {
     return;
   }
-  uVar2 = (*(uint32_t *)((char *)this + 0xc));
+  uVar2 = (*(uint32_t *)((char *)thAt<0xc>(this)));
   uVar3 = *(uint32_t *)(uintptr_t)(iRam006da5d0 + 0x6da598);
   stub_BlockMaterialMgr_createRenderMaterialStages(
-      (void *)(uintptr_t)(*(uint32_t *)(uintptr_t)uVar3), (void *)((char *)this + 0xa8), 3,
+      (void *)(uintptr_t)(*(uint32_t *)(uintptr_t)uVar3), (void *)((char *)thAt<0xa8>(this)), 3,
       (void *)(uintptr_t)(*(uint32_t *)((char *)uVar2 + 0x1c4)),
       (void *)(uintptr_t)(*(uint32_t *)((char *)uVar2 + 0xb0)), 1);
-  (*(uint32_t *)((char *)this + 0xa4)) = (*(uint32_t *)((char *)this + 0xa8));
-  uVar1 = (*(uint32_t *)((char *)this + 0xa8));
+  (*(uint32_t *)((char *)thAt<0xa4>(this))) = (*(uint32_t *)((char *)thAt<0xa8>(this)));
+  uVar1 = (*(uint32_t *)((char *)thAt<0xa8>(this)));
   (*(uint32_t *)((char *)uVar1 + 0x4)) = (*(uint32_t *)((char *)uVar1 + 0x4)) + 1;
   return;
 }
@@ -282,7 +283,7 @@ void BlockRepairTable::createBlockMesh(BaseSection* p1, WCoord const& p2, Sectio
     uStack_5c = 0;
     uStack_48 = 0;
     uStack_c8 = 0;
-    stub_stub_BlockGeomTemplate_getFaceVerts_2((*(uint32_t *)((char *)this + 0x14)), &uStack_c8, 0, 0x3f800000, 0, (int)(uint)uVar1 >> 0xc & 3, 0, 0, 0, 0, iVar6, uVar4);
+    stub_stub_BlockGeomTemplate_getFaceVerts_2((*(uint32_t *)((char *)thAt<0x14>(this))), &uStack_c8, 0, 0x3f800000, 0, (int)(uint)uVar1 >> 0xc & 3, 0, 0, 0, 0, iVar6, uVar4);
     iVar5 = *(int *)(iVar6 + 0xa8);
     iVar6 = *(int *)(iVar5 + 0x24);
     if (iVar6 == 0) {
@@ -323,7 +324,7 @@ undefined4 BlockRepairTable::onTrigger(World* p1, WCoord const& p2, DirectionTyp
   else {
     iVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 8)))(__b_p1);
     if (iVar1 == 0) {
-      stub_stub_ClientPlayer_notifyOpenWindow2Self(__b_p4, (*(uint32_t *)((char *)this + 0x8)));
+      stub_stub_ClientPlayer_notifyOpenWindow2Self(__b_p4, (*(uint32_t *)((char *)thAt<0x8>(this))));
       iVar1 = 1;
     }
   }

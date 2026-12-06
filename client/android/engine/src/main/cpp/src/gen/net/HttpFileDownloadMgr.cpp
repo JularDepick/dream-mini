@@ -37,12 +37,13 @@ inline uint32_t rbHeaderOf(void *self)
 }
 
 // std::_Rb_tree::find: 命中返回节点地址, 未命中返回头结点地址.
+// 比较方向按 0x0084a914 的 cmp/bge 口径: 节点键 >= 查找键走左, 否则走右 (std::less<int>).
 uint32_t rbFindIntKey(uint32_t header, int key)
 {
   uint32_t x = rbNode(header)->f0004_u32;
   uint32_t y = header;
   while (x != 0) {
-    if (!(key < (int32_t)rbNode(x)->f0010_u32)) {
+    if (!((int32_t)rbNode(x)->f0010_u32 < key)) {
       y = x;
       x = rbNode(x)->f0008_u32;
     }
@@ -419,7 +420,7 @@ void HttpFileDownloadMgr::getTaskRespData(int n1, int& p2, _cg_tmpl_std_basic_st
   uint32_t uVar2 = 0;
   uint32_t uStack_14 = 0;
   uStack_14 = n1;
-  iVar1 = __unres(((uintptr_t)this),&uStack_14);
+  iVar1 = (int32_t)rbFindIntKey(rbHeaderOf(this), (int)uStack_14);
   if ((iVar1 == ((uintptr_t)((uintptr_t)this) + 4)) || (iVar1 = ((uint32_t)__unres()), iVar1 == 0)) {
   uVar2 = 0xfffffffe;
   }

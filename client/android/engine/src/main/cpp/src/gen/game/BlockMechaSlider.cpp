@@ -2,6 +2,7 @@
 // class: BlockMechaSlider
 #include "gen/game/BlockMechaSlider.h"
 #include "gen/types.h"
+#include "gen/th_abi.h"
 #include "gen/game/BlockMaterialMgr.h"
 #include "gen/game/ContainerMecha.h"
 #include "gen/game/RenderBlockMaterial.h"
@@ -88,9 +89,9 @@ static inline intptr_t stub_stub_func_0x00a37b90(...) { return 0; }
 BlockMechaSlider::BlockMechaSlider()
 {
   ((void)0);
-  (*(uint32_t *)((char *)this + 0xb0)) = 0;
-  (*(uint32_t *)((char *)this + 0xa8)) = 0;
-  (*(uint32_t *)((char *)this + 0xac)) = 0;
+  (*(uint32_t *)((char *)thAt<0xb0>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0xa8>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0xac>(this))) = 0;
   return;
 }
 
@@ -100,32 +101,32 @@ BlockMechaSlider::~BlockMechaSlider()
   int *piVar1;
   int iVar2;
 
-  piVar1 = (int *)(*(uint32_t *)((char *)this + 0xa8));
+  piVar1 = (int *)(*(uint32_t *)((char *)thAt<0xa8>(this)));
   if (piVar1 != 0) {
     iVar2 = piVar1[1];
     piVar1[1] = iVar2 + -1;
     if (iVar2 + -1 == 0) {
       ((ui01_Fn)(*(void **)(*piVar1 + 4)))();
     }
-    (*(uint32_t *)((char *)this + 0xa8)) = 0;
+    (*(uint32_t *)((char *)thAt<0xa8>(this))) = 0;
   }
-  piVar1 = (int *)(*(uint32_t *)((char *)this + 0xac));
+  piVar1 = (int *)(*(uint32_t *)((char *)thAt<0xac>(this)));
   if (piVar1 != 0) {
     iVar2 = piVar1[1];
     piVar1[1] = iVar2 + -1;
     if (iVar2 + -1 == 0) {
       ((ui01_Fn)(*(void **)(*piVar1 + 4)))();
     }
-    (*(uint32_t *)((char *)this + 0xac)) = 0;
+    (*(uint32_t *)((char *)thAt<0xac>(this))) = 0;
   }
-  piVar1 = (int *)(*(uint32_t *)((char *)this + 0xb0));
+  piVar1 = (int *)(*(uint32_t *)((char *)thAt<0xb0>(this)));
   if (piVar1 != 0) {
     iVar2 = piVar1[1];
     piVar1[1] = iVar2 + -1;
     if (iVar2 + -1 == 0) {
       ((ui01_Fn)(*(void **)(*piVar1 + 4)))();
     }
-    (*(uint32_t *)((char *)this + 0xb0)) = 0;
+    (*(uint32_t *)((char *)thAt<0xb0>(this))) = 0;
   }
   ((void)0);
   return;
@@ -141,18 +142,18 @@ void BlockMechaSlider::init(int n1)
   stub_stub_SolidBlockMaterial_init();
   if (**(char **)(iRam006cd85c + 0x6cd7ca) == '\0') {
     r53_sprintf(auStack_120,iRam006cd860 + 0x6cd7ec,
-                    *(uint32_t *)((*(int32_t *)((char *)this + 0xc)) + 0xb4));
+                    *(uint32_t *)((*(int32_t *)((char *)thAt<0xc>(this))) + 0xb4));
     puVar2 = *(uint32_t **)(iRam006cd864 + 0x6cd802);
-    uVar1 = reinterpret_cast<BlockMaterialMgr *>(*puVar2)->createRenderMaterial((char const *)(uintptr_t)(auStack_120), (GameMod *)(uintptr_t)(*(uint32_t *)((*(int32_t *)((char *)this + 0xc)) + 0x1c4)), 1, (*(BlockDrawType *)(void *)ui01_zero), 0, 0)
+    uVar1 = reinterpret_cast<BlockMaterialMgr *>(*puVar2)->createRenderMaterial((char const *)(uintptr_t)(auStack_120), (GameMod *)(uintptr_t)(*(uint32_t *)((*(int32_t *)((char *)thAt<0xc>(this))) + 0x1c4)), 1, (*(BlockDrawType *)(void *)ui01_zero), 0, 0)
     ;
-    (*(uint32_t *)((char *)this + 0xa8)) = uVar1;
+    (*(uint32_t *)((char *)thAt<0xa8>(this))) = uVar1;
     r53_sprintf(auStack_120,iRam006cd868 + 0x6cd824,
-                    *(uint32_t *)((*(int32_t *)((char *)this + 0xc)) + 0xb4));
-    uVar1 = reinterpret_cast<BlockMaterialMgr *>(*puVar2)->createRenderMaterial((char const *)(uintptr_t)(auStack_120), (GameMod *)(uintptr_t)(*(uint32_t *)((*(int32_t *)((char *)this + 0xc)) + 0x1c4)), 1, (*(BlockDrawType *)(void *)ui01_zero), 0, 0)
+                    *(uint32_t *)((*(int32_t *)((char *)thAt<0xc>(this))) + 0xb4));
+    uVar1 = reinterpret_cast<BlockMaterialMgr *>(*puVar2)->createRenderMaterial((char const *)(uintptr_t)(auStack_120), (GameMod *)(uintptr_t)(*(uint32_t *)((*(int32_t *)((char *)thAt<0xc>(this))) + 0x1c4)), 1, (*(BlockDrawType *)(void *)ui01_zero), 0, 0)
     ;
-    (*(uint32_t *)((char *)this + 0xac)) = uVar1;
-    uVar1 = reinterpret_cast<BlockMaterialMgr *>(*puVar2)->createRenderMaterial((char const *)(uintptr_t)(*(uint32_t *)((*(int32_t *)((char *)this + 0xc)) + 0xb0)), (GameMod *)(uintptr_t)(*(uint32_t *)((*(int32_t *)((char *)this + 0xc)) + 0x1c4)), 1, (*(BlockDrawType *)(void *)ui01_zero), 0, 0);
-    (*(uint32_t *)((char *)this + 0xb0)) = uVar1;
+    (*(uint32_t *)((char *)thAt<0xac>(this))) = uVar1;
+    uVar1 = reinterpret_cast<BlockMaterialMgr *>(*puVar2)->createRenderMaterial((char const *)(uintptr_t)(*(uint32_t *)((*(int32_t *)((char *)thAt<0xc>(this))) + 0xb0)), (GameMod *)(uintptr_t)(*(uint32_t *)((*(int32_t *)((char *)thAt<0xc>(this))) + 0x1c4)), 1, (*(BlockDrawType *)(void *)ui01_zero), 0, 0);
+    (*(uint32_t *)((char *)thAt<0xb0>(this))) = uVar1;
   }
   return;
 }
@@ -171,7 +172,7 @@ undefined4 BlockMechaSlider::getDestroyTexture(Block* p1, BlockTexDesc& p2)
   int iVar1;
   int iVar2;
 
-  iVar2 = (*(int32_t *)((char *)this + 0xb0));
+  iVar2 = (*(int32_t *)((char *)thAt<0xb0>(this)));
   iVar1 = *(int *)(iVar2 + 0x24);
   if (iVar1 == 0) {
     reinterpret_cast<RenderBlockMaterial *>(iVar2)->gainResource(2);
@@ -359,10 +360,10 @@ uint BlockMechaSlider::getFaceMtl(BiomeDef const* p1, DirectionType v2, int n3, 
   uint32_t uVar1;
 
   if ((n3 & 7) == __b_v2) {
-    uVar1 = (*(uint32_t *)((char *)this + 0xb0));
+    uVar1 = (*(uint32_t *)((char *)thAt<0xb0>(this)));
   }
   else {
-    uVar1 = *(uint32_t *)((char *)this + 0xa8 + (((int)n3 >> 3) * 4));
+    uVar1 = *(uint32_t *)((char *)thAt<0xa8>(this) + (((int)n3 >> 3) * 4));
   }
   return (uint)0;
 }

@@ -113,7 +113,7 @@ undefined4 ActorFallingGravel::needWalkEffects()
 // ---- canBeCollidedWith @ 00db741c
 undefined4 ActorFallingGravel::canBeCollidedWith()
 {
-  return ((uint32_t)((*(unsigned int *)((char *)(const void *)this + 0x18))) >> (uint32_t)(0x1f));
+  return ((uint32_t)((*(unsigned int *)((char *)thAt<0x18>(this)))) >> (uint32_t)(0x1f));
 }
 
 

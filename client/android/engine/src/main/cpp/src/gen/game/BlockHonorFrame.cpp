@@ -2,6 +2,7 @@
 // class: BlockHonorFrame
 #include "gen/game/BlockHonorFrame.h"
 #include "gen/types.h"
+#include "gen/th_abi.h"
 #include "gen/game/ClientAccountMgr.h"
 #include "gen/physics/CollisionDetect.h"
 #include "gen/game/HonorFrameContainer.h"
@@ -91,7 +92,7 @@ int BlockHonorFrame::getClassName() const
 // ---- getGeomName @ 00dc06d0
 int BlockHonorFrame::getGeomName()
 {
-  return (int)(*(uint32_t *)((*(int32_t *)((char *)this + 0xc)) + 0xb4));
+  return (int)(*(uint32_t *)((*(int32_t *)((char *)thAt<0xc>(this))) + 0xb4));
 }
 
 // ---- createCollideData @ 00dc0734

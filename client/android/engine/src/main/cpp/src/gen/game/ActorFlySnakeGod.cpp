@@ -21,7 +21,7 @@ ActorFlySnakeGod::~ActorFlySnakeGod()
   if (pq != 0) {
     pq->postBossState((int)f0258_u32, -1);
   }
-  ((ChunkViewer *)((char *)this + 0x84))->~ChunkViewer();
+  ((ChunkViewer *)((char *)thAt<0x84>(this)))->~ChunkViewer();
   return;
 }
 

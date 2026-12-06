@@ -2,6 +2,7 @@
 // class: RichTextPicture
 #include "gen/game/RichTextPicture.h"
 #include "gen/types.h"
+#include "gen/th_abi.h"
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -65,9 +66,9 @@ RichTextPicture::~RichTextPicture()
   int iVar2;
   uint8_t auStack_14 [8];
 
-  iVar2 = (*(uint32_t *)((char *)this + 0x2c)) + -0xc;
+  iVar2 = (*(uint32_t *)((char *)thAt<0x2c>(this))) + -0xc;
   if ((iVar2 != *(int *)(iRam00f57d70 + 0xf57d48)) &&
-     (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)this + 0x2c)) + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
+     (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)thAt<0x2c>(this))) + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_stub_func_0x01871148(iVar2,auStack_14);
   }
   return;

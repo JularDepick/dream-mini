@@ -3,6 +3,7 @@
 #include "gen/game/HonorFrameContainer.h"
 #include <cstring>
 #include "gen/types.h"
+#include "gen/th_abi.h"
 #include "gen/game/WorldContainer.h"
 
 static int32_t iRam00dd8784 = 0;
@@ -118,28 +119,28 @@ HonorFrameContainer::HonorFrameContainer()
 {
   int iVar1;
 
-  (*(uint32_t *)((char *)this + 0x4)) = 0;
-  (*(uint8_t *)((char *)this + 0x8)) = 0;
-  (*(uint32_t *)((char *)this + 0xc)) = 0;
-  (*(uint32_t *)((char *)this + 0x10)) = 0;
-  (*(uint32_t *)((char *)this + 0x14)) = 0;
-  (*(uint32_t *)((char *)this + 0x20)) = 0;
-  (*(uint32_t *)((char *)this + 0x24)) = 0;
-  (*(uint32_t *)((char *)this + 0x28)) = 0;
-  (*(uint32_t *)((char *)this + 0x2c)) = 0;
-  (*(uint32_t *)((char *)this + 0x30)) = 0;
-  (*(uint8_t *)((char *)this + 0x40)) = 0;
+  (*(uint32_t *)((char *)thAt<0x4>(this))) = 0;
+  (*(uint8_t *)((char *)thAt<0x8>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0xc>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x10>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x14>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x20>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x24>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x28>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x2c>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x30>(this))) = 0;
+  (*(uint8_t *)((char *)thAt<0x40>(this))) = 0;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x41) = 0;
-  (*(uint32_t *)((char *)this + 0x1c)) = -1;
+  (*(uint32_t *)((char *)thAt<0x1c>(this))) = -1;
   iVar1 = iRam00dd8784;
-  (*(uint32_t *)((char *)this + 0x44)) = 0;
-  (*(uint32_t *)((char *)this + 0x48)) = 0;
+  (*(uint32_t *)((char *)thAt<0x44>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x48>(this))) = 0;
   iVar1 = *(int *)(iVar1 + 0xdd876e);
-  (*(uint32_t *)((char *)this + 0x4c)) = 0;
-  (*(uint32_t *)((char *)this + 0x18)) = 0;
-  (*(uint16_t *)((char *)this + 0x50)) = 0;
+  (*(uint32_t *)((char *)thAt<0x4c>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x18>(this))) = 0;
+  (*(uint16_t *)((char *)thAt<0x50>(this))) = 0;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x52) = 0;
-  (*(uint32_t *)((char *)this + 0x54)) = 0;
+  (*(uint32_t *)((char *)thAt<0x54>(this))) = 0;
   return;
 }
 
@@ -150,29 +151,29 @@ HonorFrameContainer::HonorFrameContainer(int n1, int n2, WCoord const& p3)
   int iVar1;
 
   iVar1 = iRam00dd87dc;
-  (*(uint32_t *)((char *)this + 0x4)) = 0;
-  (*(uint8_t *)((char *)this + 0x8)) = 0;
+  (*(uint32_t *)((char *)thAt<0x4>(this))) = 0;
+  (*(uint8_t *)((char *)thAt<0x8>(this))) = 0;
   iVar1 = *(int *)(iVar1 + 0xdd8796);
-  (*(uint32_t *)((char *)this + 0xc)) = 0;
-  (*(uint32_t *)((char *)this + 0x10)) = 0;
-  (*(uint32_t *)((char *)this + 0x14)) = 0;
-  (*(uint32_t *)((char *)this + 0x20)) = 0;
-  (*(uint32_t *)((char *)this + 0x24)) = 0;
-  (*(uint32_t *)((char *)this + 0x28)) = ui01_fldd((uintptr_t)__b_p3, 0);
-  (*(uint32_t *)((char *)this + 0x2c)) = ui01_fldd((uintptr_t)__b_p3, (1) * 4);
-  (*(uint32_t *)((char *)this + 0x30)) = ui01_fldd((uintptr_t)__b_p3, (2) * 4);
-  (*(uint32_t *)((char *)this + 0x10)) = 0;
+  (*(uint32_t *)((char *)thAt<0xc>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x10>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x14>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x20>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x24>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x28>(this))) = ui01_fldd((uintptr_t)__b_p3, 0);
+  (*(uint32_t *)((char *)thAt<0x2c>(this))) = ui01_fldd((uintptr_t)__b_p3, (1) * 4);
+  (*(uint32_t *)((char *)thAt<0x30>(this))) = ui01_fldd((uintptr_t)__b_p3, (2) * 4);
+  (*(uint32_t *)((char *)thAt<0x10>(this))) = 0;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x41) = 0;
-  (*(uint32_t *)((char *)this + 0x1c)) = -1;
+  (*(uint32_t *)((char *)thAt<0x1c>(this))) = -1;
   iVar1 = iRam00dd87e0;
-  (*(uint32_t *)((char *)this + 0x44)) = 0;
-  (*(uint32_t *)((char *)this + 0x48)) = 0;
+  (*(uint32_t *)((char *)thAt<0x44>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x48>(this))) = 0;
   iVar1 = *(int *)(iVar1 + 0xdd87c8);
-  (*(uint32_t *)((char *)this + 0x4c)) = 0;
-  (*(uint32_t *)((char *)this + 0x18)) = 0;
-  (*(uint32_t *)((char *)this + 0x14)) = n1;
+  (*(uint32_t *)((char *)thAt<0x4c>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x18>(this))) = 0;
+  (*(uint32_t *)((char *)thAt<0x14>(this))) = n1;
   *(uint8_t *)(reinterpret_cast<uintptr_t>(this) + 0x52) = n2;
-  (*(uint32_t *)((char *)this + 0x54)) = 0;
+  (*(uint32_t *)((char *)thAt<0x54>(this))) = 0;
   return;
 }
 
@@ -192,14 +193,14 @@ void HonorFrameContainer::enterWorld(World* p1)
 
   iVar1 = ((ui01_Fn)(*(void **)(ui01_fldd((uintptr_t)__b_p1, 0) + 0xc)))(__b_p1);
   if (iVar1 == 0) {
-    (*(uint32_t *)((char *)this + 0x20)) = (uint32_t)__b_p1;
+    (*(uint32_t *)((char *)thAt<0x20>(this))) = (uint32_t)__b_p1;
   }
   else {
     piVar5 = (int *)__b_p1;
-    (*(uint32_t *)((char *)this + 0x24)) = (uint32_t)(uintptr_t)piVar5;
-    (*(uint32_t *)((char *)this + 0x20)) = (uint32_t)(piVar5[0x184]);
+    (*(uint32_t *)((char *)thAt<0x24>(this))) = (uint32_t)(uintptr_t)piVar5;
+    (*(uint32_t *)((char *)thAt<0x20>(this))) = (uint32_t)(piVar5[0x184]);
   }
-  if ((*(uint32_t *)((char *)this + 0x54)) == 0) {
+  if ((*(uint32_t *)((char *)thAt<0x54>(this))) == 0) {
     return;
   }
   return;
@@ -208,11 +209,11 @@ void HonorFrameContainer::enterWorld(World* p1)
 // ---- leaveWorld @ 00dd85c8
 void HonorFrameContainer::leaveWorld()
 {
-  if (ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x54))) != 0) {
-    ((ui01_Fn)(*(void **)(*ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x54))) + 0x38)))();
-    if (ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x54))) != 0) {
-      ((ui01_Fn)(*(void **)(*ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x54))) + 4)))();
-      (*(uint32_t *)((char *)this + 0x54)) = 0;
+  if (ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x54>(this)))) != 0) {
+    ((ui01_Fn)(*(void **)(*ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x54>(this)))) + 0x38)))();
+    if (ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x54>(this)))) != 0) {
+      ((ui01_Fn)(*(void **)(*ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x54>(this)))) + 4)))();
+      (*(uint32_t *)((char *)thAt<0x54>(this))) = 0;
     }
   }
   reinterpret_cast<WorldContainer *>(this)->leaveWorld();
@@ -238,8 +239,8 @@ undefined4 HonorFrameContainer::save(flatbuffers::FlatBufferBuilder& p1)
   int16_t sVar3;
   int8_t cVar1;
 
-  sVar3 = (*(int16_t *)((char *)this + 0x50));
-  cVar1 = (*(int8_t *)((char *)this + 0x52));
+  sVar3 = (*(int16_t *)((char *)thAt<0x50>(this)));
+  cVar1 = (*(int8_t *)((char *)thAt<0x52>(this)));
   (*(uint8_t *)(__b_p1 + 0x20)) = 1;
   if ((sVar3 != 0) || ((*(int8_t *)(__b_p1 + 0x34)) != 0)) {
     return (undefined4)(uint32_t)(uint16_t)sVar3;
@@ -283,20 +284,20 @@ undefined4 HonorFrameContainer::load(void const* p1)
       uVar4 = *(uint16_t *)((intptr_t)__b_p1 + (uint)uVar4);
     }
   }
-  (*(uint32_t *)((char *)this + 0x50)) = uVar4;
+  (*(uint32_t *)((char *)thAt<0x50>(this))) = uVar4;
   uVar3 = 0;
   if ((8 < *(uint16_t *)((intptr_t)__b_p1 - ui01_fldd((uintptr_t)__b_p1, 0))) &&
      (uVar5 = (uint)((uint16_t *)((intptr_t)__b_p1 - ui01_fldd((uintptr_t)__b_p1, 0)))[4], uVar5 != 0)) {
     uVar3 = *(uint8_t *)((intptr_t)__b_p1 + uVar5);
   }
-  (*(uint32_t *)((char *)this + 0x52)) = uVar3;
+  (*(uint32_t *)((char *)thAt<0x52>(this))) = uVar3;
   return (undefined4)(1);
 }
 
 // ---- updateDisplay @ 00dd85ac
 void HonorFrameContainer::updateDisplay(float f)
 {
-  uint32_t uVar1 = (*(uint32_t *)((char *)this + 0x54));
+  uint32_t uVar1 = (*(uint32_t *)((char *)thAt<0x54>(this)));
 
   if (uVar1 != 0) {
     ((ui01_Fn)(*(void **)(*(uint32_t *)(uintptr_t)uVar1 + 0x2c)))((void *)(uintptr_t)uVar1,
@@ -324,14 +325,14 @@ void HonorFrameContainer::refresh()
   int iStack_1c;
 
   iVar5 = iRam00dd8adc + 0xdd87f6;
-  if (((*(int8_t *)((char *)this + 0x52)) == '\0') ||
-     (0x15 < ((uint)(*(uint32_t *)((char *)this + 0x50)) + iRam00dd8ae0 & 0xffff))) {
-    *(uint8_t *)((*(int32_t *)((char *)this + 0x54)) + 0x124) = 0;
+  if (((*(int8_t *)((char *)thAt<0x52>(this))) == '\0') ||
+     (0x15 < ((uint)(*(uint32_t *)((char *)thAt<0x50>(this))) + iRam00dd8ae0 & 0xffff))) {
+    *(uint8_t *)((*(int32_t *)((char *)thAt<0x54>(this))) + 0x124) = 0;
   }
   else {
-    *(uint8_t *)((*(int32_t *)((char *)this + 0x54)) + 0x124) = 1;
+    *(uint8_t *)((*(int32_t *)((char *)thAt<0x54>(this))) + 0x124) = 1;
     stub_stub_func_0x018722e4(&iStack_1c,iRam00dd8ae4 + 0xdd8836,auStack_20);
-    uVar3 = (uint)(*(uint32_t *)((char *)this + 0x50));
+    uVar3 = (uint)(*(uint32_t *)((char *)thAt<0x50>(this)));
     if (uVar3 == uRam00dd8ae8) {
       stub_stub_func_0x0187157c(&iStack_1c,iRam00dd8b3c + 0xdd8994,0xd);
     }
@@ -399,8 +400,8 @@ void HonorFrameContainer::refresh()
       stub_stub_func_0x01871670(&iStack_1c,iRam00dd8b90 + 0xdd8aac);
     }
     iVar1 = iStack_1c;
-    iVar6 = (*(int32_t *)((char *)this + 0x54));
-    iVar4 = *(int *)(((*(uint32_t *)((char *)this + 0x52)) - 1) * 4 + *(int *)(iVar5 + iRam00dd8b2c));
+    iVar6 = (*(int32_t *)((char *)thAt<0x54>(this)));
+    iVar4 = *(int *)(((*(uint32_t *)((char *)thAt<0x52>(this))) - 1) * 4 + *(int *)(iVar5 + iRam00dd8b2c));
     if (iStack_1c == 0) {
       stub_stub_func_0x0187157c(iVar6 + 0x114,iRam00dd8b38 + 0xdd8986,0);
     }
@@ -434,16 +435,16 @@ void HonorFrameContainer::setHonorIdAndLevel(unsigned short, unsigned char)
   ui01_Fn pcVar3;
   int iVar4;
 
-  (*(uint32_t *)((char *)this + 0x50)) = v1;
-  (*(int8_t *)((char *)this + 0x52)) = (char)v2;
+  (*(uint32_t *)((char *)thAt<0x50>(this))) = v1;
+  (*(int8_t *)((char *)thAt<0x52>(this))) = (char)v2;
   iVar4 = ((uintptr_t)this) + 0x28;
-  pcVar3 = *(ui01_Fn *)(*ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x20))) + 0x28);
-  iVar1 = (*pcVar3)(ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x20))),iVar4,v2,pcVar3,v3);
+  pcVar3 = *(ui01_Fn *)(*ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x20>(this)))) + 0x28);
+  iVar1 = (*pcVar3)(ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x20>(this)))),iVar4,v2,pcVar3,v3);
   *(uint8_t *)(iVar1 + iRam00dd8d1c) = 1;
   puVar2 = (uint16_t *)
-           ((ui01_Fn)(*(void **)(*ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x20))) + 0x34)))(ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x20))),iVar4);
-  ((ui01_Fn)(*(void **)(*ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x20))) + 0x5c)))
-            (ui01_ptr<int *>((*(uint32_t *)((char *)this + 0x20))),iVar4,*puVar2 & 0xfff,0);
+           ((ui01_Fn)(*(void **)(*ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x20>(this)))) + 0x34)))(ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x20>(this)))),iVar4);
+  ((ui01_Fn)(*(void **)(*ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x20>(this)))) + 0x5c)))
+            (ui01_ptr<int *>((*(uint32_t *)((char *)thAt<0x20>(this)))),iVar4,*puVar2 & 0xfff,0);
   return;
 }
 

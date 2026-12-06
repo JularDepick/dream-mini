@@ -1,4 +1,5 @@
 #include "ClientPlayer.h"
+#include "gen/th_abi.h"
 #include "ClientActor.h"
 #include "ClientActorMgr.h"
 #include "gen/game/WCoord.h"   // carryActor 的按值形参 WCoord (12 字节, 寄存器 r2/r3 + 栈) 需要完整类型
@@ -269,7 +270,7 @@ int ClientPlayer::getAttackAnimTicks(uintptr_t param_2)
 int ClientPlayer::getVipInfo(void)
 {
   /* 原库: movs r3,#0xda; lsls r3,r3,#2; add r0,ip; bx lr -> 返回 this+0x368 */
-  return (int)(long)((char *)this + 0x368);
+  return (int)(long)((char *)thAt<0x368>(this));
 }
 //@END
 

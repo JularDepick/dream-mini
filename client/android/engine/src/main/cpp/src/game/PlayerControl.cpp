@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "gen/th_abi.h"
 #include "cm_rt.h"
 #include "stubs.h"
 #include "ClientPlayer.h"
@@ -1104,8 +1105,8 @@ void PlayerControl::setCameraConfigLookDir()
   char *cfg = subobj_0x738();
   if (stub_CameraConfig_getOption(cfg, 3) == 0) {
     if (stub_CameraConfig_getOption(cfg, 0) == 2) {
-      look[0] = std::fmod(look[0], *(float *)((char *)this + 0x738) + 180.0f);
-      look[1] = std::fmod(look[1], *(float *)((char *)this + 0x73c));
+      look[0] = std::fmod(look[0], *(float *)((char *)thAt<0x738>(this)) + 180.0f);
+      look[1] = std::fmod(look[1], *(float *)((char *)thAt<0x73c>(this)));
     } else {
       const uintptr_t body = (uintptr_t)fld_0xa8_u32();
       look[0] = std::fmod(look[0], *(float *)(body + 0xc) + 180.0f);
@@ -1135,12 +1136,12 @@ void PlayerControl::setCameraConfigPosition()
   char *cfg = subobj_0x738();
   if (stub_CameraConfig_getOption(cfg, 3) == 0) {
     float bind[3] = {0.0f, 0.0f, 0.0f};
-    stub_ActorBody_getBindPointPos(bind, *(uintptr_t *)((char *)this + 0x70), 0, 0);
+    stub_ActorBody_getBindPointPos(bind, *(uintptr_t *)((char *)thAt<0x70>(this)), 0, 0);
     // 原库此处是虚表槽 87 (+0x15C) 的整型返回, 直接调会把位型带出来.
     int (*vt87)(void *) = *(int (**)(void *))(*(uintptr_t *)this + 0x15c);
     const float lift = (float)vt87(this) + 10.0f + bind[1];
     const float yaw = (stub_CameraConfig_getOption(cfg, 0) == 2)
-                          ? *(float *)((char *)this + 0x738)
+                          ? *(float *)((char *)thAt<0x738>(this))
                           : *(float *)((uintptr_t)fld_0xa8_u32() + 0xc);
     Ogre::Quaternion q;
     q.setEulerAngle(yaw + 180.0f, 0.0f, 0.0f);
@@ -1199,10 +1200,10 @@ void PlayerControl::setViewMode(int param_1, bool param_2)
   uintptr_t holder = (uintptr_t)PCF->f_00b0;
   if (holder != 0) {
     void (*vt19)(void *, void *) = *(void (**)(void *, void *))(*(uintptr_t *)holder + 0x4c);
-    vt19((void *)holder, (void *)((char *)this + 0x70));
+    vt19((void *)holder, (void *)((char *)thAt<0x70>(this)));
   }
   ClientPlayer::needHandleWeaponMotionForView(
-      (int)(*(undefined4 *)((char *)this + 0x56c)), (int)PCF->f_0570, 1);
+      (int)(*(undefined4 *)((char *)thAt<0x56c>(this))), (int)PCF->f_0570, 1);
 }
 
 // ---- isCurToolUnlocked @ 00970f80  (_ZN13PlayerControl17isCurToolUnlockedEi)

@@ -2,6 +2,7 @@
 // class: RichTextText
 #include "gen/game/RichTextText.h"
 #include "gen/types.h"
+#include "gen/th_abi.h"
 // ---- 转写支撑层: 与原库 32 位布局一致, 字段一律按 (char *)基址 + 偏移 寻址 ----
 typedef uintptr_t (*ui01_Fn)(...);
 static uint8_t ui01_zero[0x800];
@@ -66,12 +67,12 @@ RichTextText::~RichTextText()
   int iVar2;
   uint8_t auStack_14 [8];
 
-  if ((*(uint32_t *)((char *)this + 0x20)) != 0) {
+  if ((*(uint32_t *)((char *)thAt<0x20>(this))) != 0) {
     stub_delete__();
   }
-  iVar2 = (*(uint32_t *)((char *)this + 0x24)) + -0xc;
+  iVar2 = (*(uint32_t *)((char *)thAt<0x24>(this))) + -0xc;
   if ((iVar2 != *(int *)(iRam00f57e0c + 0xf57de4)) &&
-     (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)this + 0x24)) + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
+     (iVar1 = __atomic_fetch_add(reinterpret_cast<int32_t *>(static_cast<uintptr_t>((*(uint32_t *)((char *)thAt<0x24>(this))) + -4)),-1,__ATOMIC_SEQ_CST), iVar1 < 1)) {
     stub_stub_func_0x01871148(iVar2,auStack_14);
   }
   return;

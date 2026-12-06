@@ -38,7 +38,7 @@ bool RecoverState::isSameAnimal(ClientActor* arg1)
 {
   int32_t iVar1 = 0;
   uint8_t bVar2 = 0;
-  iVar1 = ((int32_t)(*(unsigned int *)((char *)(const void *)this + 0x48)));
+  iVar1 = ((int32_t)(*(unsigned int *)((char *)thAt<0x48>(this))));
   if ((iVar1 == 0))
   {
     bVar2 = 1;

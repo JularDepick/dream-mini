@@ -18,9 +18,35 @@ void TGenUnitZoom::genTerrainIDs(_cg_tmpl_std_vector_int_std_allocator_int&, int
 {
 }
 
-int TGenUnitZoom::getMostFreq(int, int, int, int)
+// ---- getMostFreq @ 00e149c0 ----
+int TGenUnitZoom::getMostFreq(int arg1, int arg2, int arg3, int arg4)
 {
-  return (int)0;
+  /* 四个候选值的两两相等组合判定; 命中组合直接返回首参, 否则 randInt(4) 取 0/1/2/其它四分支. */
+  if ((arg2 != arg3) || (arg3 != arg4)) {
+    bool const b2 = arg1 == arg3;
+    bool const b3 = arg1 == arg4;
+    if ((((b2 || b3) && arg1 == arg2) || (b2 && b3)) ||
+        ((arg1 == arg2) && (arg3 != arg4)) ||
+        ((arg2 != arg4 && b2) || (arg2 != arg3 && b3))) {
+      return arg1;
+    }
+    if (((arg2 != arg3) || (arg1 == arg4)) && ((arg2 != arg4) || (arg1 == arg3))) {
+      if ((arg1 == arg2) || (arg3 != arg4)) {
+        int const pick = static_cast<int>(randInt(4));
+        if (pick == 0) {
+          return arg1;
+        }
+        if (pick == 1) {
+          return arg2;
+        }
+        if (pick != 2) {
+          return arg4;
+        }
+      }
+      return arg3;
+    }
+  }
+  return arg2;
 }
 
 int * TGenUnitZoom::magnify(unsigned long long, TerrIDGenUnit*, int, int)
