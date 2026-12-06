@@ -131,8 +131,27 @@ undefined4 WorldStorageBox::checkPutItem(int, int)
   return (undefined4)0;
 }
 
-undefined4 WorldStorageBox::getGridByItemID(int)
+// ---- getGridByItemID @ 0071ddec ----
+undefined4 WorldStorageBox::getGridByItemID(int arg1)
 {
+  uintptr_t grid = (uintptr_t)thAt<0x50>(this);
+  do {
+    BackPackGrid *g = reinterpret_cast<BackPackGrid *>(grid);
+    if ((int)g->getItemID() == arg1) {
+      return (undefined4)grid;
+    }
+    grid += 0x3c;
+  } while (grid != (uintptr_t)thAt<0x758>(this));
+  uintptr_t extra = (uintptr_t)*thAt<0x758, uint32_t>(this);
+  if (extra == 0) {
+    return (undefined4)0;
+  }
+  for (uint32_t i = 0; i < 0x1e; ++i) {
+    uintptr_t g = extra + i * 0x3c + 0x50;
+    if ((int)reinterpret_cast<BackPackGrid *>(g)->getItemID() == arg1) {
+      return (undefined4)g;
+    }
+  }
   return (undefined4)0;
 }
 

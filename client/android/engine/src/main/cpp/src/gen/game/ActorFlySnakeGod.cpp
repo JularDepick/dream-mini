@@ -80,8 +80,15 @@ void ActorFlySnakeGod::addAtkNum(int arg1)
   return;
 }
 
-void ActorFlySnakeGod::atkActor(ClientActor* param_2)
+void ActorFlySnakeGod::atkActor(ClientActor* target)
 {
+  uintptr_t path = *thAt<0xbc, uintptr_t>(this);
+  if (path != 0) {
+    reinterpret_cast<NavigationPath *>(path)->clearPathEntity();
+  }
+  ClientActor::setToAttackTarget((uintptr_t)target);
+  setStatus((FlySnakeGodStatus)6);
+  return;
 }
 
 undefined4 ActorFlySnakeGod::atkDis(ClientActor*)

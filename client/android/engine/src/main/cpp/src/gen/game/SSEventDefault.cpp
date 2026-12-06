@@ -17,8 +17,17 @@ SSEventDefault::~SSEventDefault()
 {
 }
 
+// ---- LoadEvents @ 00f8d474 ----
 void SSEventDefault::LoadEvents()
 {
+  ObserverEventRegisterIns *ins = reinterpret_cast<ObserverEventRegisterIns *>((uintptr_t)*thAt<0x4, uint32_t>(this));
+  uintptr_t begin = (uintptr_t)*thAt<0xc, uint32_t>(this);
+  uintptr_t end = (uintptr_t)*thAt<0x10, uint32_t>(this);
+  for (uintptr_t cur = begin; cur != end; cur += 0xc) {
+    void *ev = *reinterpret_cast<void **>(cur + 4);
+    ins->RegisterEvent(reinterpret_cast<_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const>(cur), ev);
+  }
+  return;
 }
 
 void SSEventDefault::OnPlayerEnter(char const*, ObserverEvent const*)

@@ -58,9 +58,34 @@ void StatisticSpecialScene::change2Exit(int)
 {
 }
 
-uint StatisticSpecialScene::isPlayerIn(int) const
+// ---- isPlayerIn @ 00a36968 ----
+uint StatisticSpecialScene::isPlayerIn(int arg1) const
 {
-  return (uint)0;
+  uintptr_t sentinel = (uintptr_t)this + 0x8;
+  uintptr_t root = (uintptr_t)*thAt<0xc, uint32_t>(this);
+  if (root != 0) {
+    uintptr_t iVar3 = sentinel;
+    uintptr_t iVar2 = root;
+    uintptr_t iVar4;
+    int *piVar1;
+    do {
+      while ((iVar4 = iVar2, (int32_t)arg1 <= *(int32_t *)(iVar4 + 0x10))) {
+        iVar3 = iVar4;
+        iVar2 = *(uintptr_t *)(iVar4 + 8);
+        if (*(uintptr_t *)(iVar4 + 8) == 0) goto done;
+      }
+      piVar1 = (int *)(iVar4 + 0xc);
+      iVar4 = iVar3;
+      iVar2 = (uintptr_t)*piVar1;
+    } while (*piVar1 != 0);
+  done:
+    if (iVar4 != sentinel) {
+      int32_t sa = (int32_t)arg1 >> 0x1f;
+      int32_t sk = (int32_t)*(uint32_t *)(iVar4 + 0x10) >> 0x1f;
+      return (uint32_t)((sa - sk) + (int32_t)(*(uint32_t *)(iVar4 + 0x10) <= (uint32_t)arg1)) & 0xff;
+    }
+  }
+  return 0;
 }
 
 // ---- statisticEnter @ 0x00a367ec ----

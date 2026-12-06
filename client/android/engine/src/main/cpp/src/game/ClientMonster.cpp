@@ -2185,7 +2185,7 @@ void ClientMonster::doActualRangeAttack(uintptr_t p1) {
         iVar1 = fld_0x90_u32();
       }
     }
-    if (*(int *)(uintptr_t)fld_0x210_u32() == iRam00687b44) {
+    if (*(int *)(uintptr_t)fld_0x210_u32() == 3131u) {
       uVar4 = 1;
       iVar7 = 0;
     }
@@ -2955,7 +2955,7 @@ uint32_t ClientMonster::sleepInBed(uintptr_t p1) {
     *(uint32_t *)(iVar3 + 0x7c) = 0;
     *(uint32_t *)(iVar3 + 0x80) = 0;
     *(uint32_t *)(iVar3 + 0x84) = 0;
-    if ((iVar1 == iRam0069e3c4) && (fld_0x70_u32() != 0)) {
+    if ((iVar1 == 582u) && (fld_0x70_u32() != 0)) {
       stub_ActorBody_show(fld_0x70_u32(), 0, 0);
     }
   }
@@ -3212,7 +3212,7 @@ void ClientMonster::initMobBody(uintptr_t p1, uintptr_t p2, bool b3) {
     return;
   }
   iVar7 = __fldd((uintptr_t)__b_p1, (7) * 4);
-  if (iVar7 == iRam00680f18) {
+  if (iVar7 == 40000u) {
     puVar1 = &uStack000000f4 + iRam00680f14;
     stub_func_0x00a37990(puVar1,__b_p1 + 6);
     uVar10 = *(uint32_t *)((intptr_t)__b_p1 + iRam00680f50);

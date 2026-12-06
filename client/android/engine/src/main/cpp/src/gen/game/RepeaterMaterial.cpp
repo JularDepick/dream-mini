@@ -81,14 +81,16 @@ void RepeaterMaterial::canSideBlockProvidePower(int)
 {
 }
 
+// ---- getActiveID @ 00da63c0 ----
 undefined4 RepeaterMaterial::getActiveID()
 {
-  return (undefined4)0;
+  return *(unsigned int *)((char *)(const void *)this + 0x8);
 }
 
+// ---- getIdleID @ 00da63c8 ----
 undefined4 RepeaterMaterial::getIdleID()
 {
-  return (undefined4)0;
+  return *(unsigned int *)((char *)(const void *)this + 0x8);
 }
 
 // ---- getNumSwitch @ 00da6378

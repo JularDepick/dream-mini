@@ -34,6 +34,11 @@ undefined4 ClientActorLaser::needSaveInChunk()
 
 void ClientActorLaser::enterWorld(World* a1)
 {
+  ClientActor::enterWorld((uintptr_t)a1);
+  if (a1 != 0) {
+    a1->addSpecialUnit((uintptr_t)this);
+  }
+  return;
 }
 
 // ---- leaveWorld @ 00d5f294 ----
