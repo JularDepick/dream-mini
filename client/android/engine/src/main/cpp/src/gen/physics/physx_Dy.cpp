@@ -64,6 +64,31 @@ inline void emitThreshold(void* ctx, uint32_t row0, uint32_t force,
   wr32(ctx, 0x08, n + 1);
 }
 
+inline void emitThreshold4(void* ctx, unsigned char const* flags,
+                           physx::PxSolverBodyData const* const* bodyA,
+                           physx::PxSolverBodyData const* const* bodyB,
+                           uint32_t const* sums,
+                           uint32_t const* rows)
+{
+  static const unsigned kDescFlag[4] = {0x08u, 0x28u, 0x48u, 0x68u};
+  for (unsigned i = 0; i < 4; ++i) {
+    if (sums[i] == 0) continue;
+    if ((flags[i] & 1u) == 0) continue;
+    if (rd32(ctx, kDescFlag[i]) != 0xffffffffu) continue;
+    const void* const pA = bodyA[i];
+    const void* const pB = bodyB[i];
+    const uint32_t a = rd32(pA, 0x1c);
+    const uint32_t b = rd32(pB, 0x1c);
+    if (!physx_fpu::flt(a, 0x7f7fffffu) && !physx_fpu::flt(b, 0x7f7fffffu)) continue;
+    const uint32_t minImp = physx_fpu::flt(a, b) ? a : b;
+    uint32_t lo = rd32(pA, 0x48) << 7;
+    uint32_t hi = rd32(pB, 0x48) << 7;
+    if (lo >= hi) { const uint32_t t = lo; lo = hi; hi = t; }
+    const uint32_t row = rows[i];
+    emitThreshold(ctx, row, sums[i], minImp, lo, hi);
+  }
+}
+
 }  // namespace dy_desc_view
 
 void physx::Dy::PxcFsApplyJointDrives(physx::Dy::FsData&, physx::shdfnd::aos::Vec3V const*)
@@ -1108,13 +1133,132 @@ void physx::Dy::writeBackContact4(physx::PxConstraintBatchHeader const&, physx::
 {
 }
 
-void physx::Dy::writeBackContact4_Block(physx::PxSolverConstraintDesc const*, physx::Dy::SolverContext&, physx::PxSolverBodyData const**, physx::PxSolverBodyData const**)
+void physx::Dy::writeBackContact4_Block(physx::PxSolverConstraintDesc const* desc,
+                                        physx::Dy::SolverContext& ctx,
+                                        physx::PxSolverBodyData const** bodyA,
+                                        physx::PxSolverBodyData const** bodyB)
 {
+  using namespace dy_desc_view;
+  unsigned char* const outBase = static_cast<unsigned char*>(descBase(desc));
+  if (outBase == 0) return;
+  const uint32_t count = rd16(desc, 0x16);
+  unsigned char* const end = outBase + count * 0x10u;
+  const bool ext = (rd8(outBase, 0x00) == 7);
+  const unsigned pointStride = ext ? 0xa0u : 0x70u;
+  void* slots[4] = {
+    slotPtr(desc, 0x1c), slotPtr(desc, 0x3c),
+    slotPtr(desc, 0x5c), slotPtr(desc, 0x7c),
+  };
+  const unsigned gate[4] = {0x08u, 0x09u, 0x0au, 0x0bu};
+  uint32_t sums[4] = {0, 0, 0, 0};
+  bool any = false;
+  unsigned char* cur = outBase;
+  while (cur < end) {
+    const uint32_t n = rd8(cur, 0x01);
+    const uint32_t m = rd8(cur, 0x02);
+    const bool two = (rd32(cur, 0x00) & 0x1000000u) != 0;
+    unsigned char* const group = cur + n * pointStride + 0xc0u + (two ? n * 0x10u : 0u);
+    unsigned char* const next = group + (m != 0 ? 0x20u + m * pointStride : 0u);
+    if (n != 0) {
+      for (uint32_t k = 0; k < n; ++k) {
+        const uint32_t off = 0xc0u + k * 0x10u;
+        const uint32_t vals[4] = {
+          rd32(cur, off), rd32(cur, off + 4u),
+          rd32(cur, off + 8u), rd32(cur, off + 0x0cu),
+        };
+        for (unsigned j = 0; j < 4; ++j) {
+          sums[j] = physx_fpu::fadd(sums[j], vals[j]);
+          if (slots[j] != 0 && k < rd8(cur, gate[j])) {
+            *static_cast<uint32_t*>(slots[j]) = vals[j];
+            slots[j] = static_cast<unsigned char*>(slots[j]) + 4;
+          }
+        }
+      }
+      any = true;
+    }
+    if (m != 0) {
+      for (unsigned j = 0; j < 4; ++j) {
+        if (rd32(group, j * 4u) == 0 || rd8(cur, 0x0cu + j) == 0) continue;
+        void* const flagPtr = physx_rt::ptrSlotGet(rd32(group, 0x10u + j * 4u));
+        if (flagPtr != 0) *static_cast<unsigned char*>(flagPtr) = 1;
+      }
+    }
+    if (next >= end) break;
+    cur = next;
+  }
+  if (!any) return;
+  unsigned char rowFlags[4] = {
+    static_cast<unsigned char>(rd8(outBase, 0x04) & 1u),
+    static_cast<unsigned char>(rd8(outBase, 0x05) & 1u),
+    static_cast<unsigned char>(rd8(outBase, 0x06) & 1u),
+    static_cast<unsigned char>(rd8(outBase, 0x07) & 1u),
+  };
+  const uint32_t row0[4] = {
+    rd32(outBase, 0xb0), rd32(outBase, 0xb4),
+    rd32(outBase, 0xb8), rd32(outBase, 0xbc),
+  };
+  emitThreshold4(&ctx, rowFlags, bodyA, bodyB, sums, row0);
 }
 
-void physx::Dy::writeBackContact4_Block(physx::PxSolverConstraintDesc const*, physx::Dy::SolverContext*)
+
+void physx::Dy::writeBackContact4_Block(physx::PxSolverConstraintDesc const* desc,
+                                        physx::Dy::SolverContext*)
 {
+  using namespace dy_desc_view;
+  const uint32_t base = rd32(desc, 0x18);
+  const uint32_t count = rd16(desc, 0x16);
+  void* slots[4] = {
+    slotPtr(desc, 0x1c), slotPtr(desc, 0x3c),
+    slotPtr(desc, 0x5c), slotPtr(desc, 0x7c),
+  };
+  const unsigned gate[4] = {0x08u, 0x09u, 0x0au, 0x0bu};
+  uint32_t cur = base;
+  const uint32_t end = base + count * 0x10u;
+  while (cur < end) {
+    const uint32_t n = rd8(reinterpret_cast<const void*>(cur), 0x01);
+    const uint32_t m = rd8(reinterpret_cast<const void*>(cur), 0x02);
+    const bool ext = (rd8(reinterpret_cast<const void*>(cur), 0x03) & 1u) != 0;
+    const uint32_t group = cur + n * 0xa0u + n * 0x10u + 0xf0u + (ext ? n * 0x10u : 0u);
+    const uint32_t next = group + m * 0xe0u;
+    if (n != 0) {
+      for (uint32_t k = 0; k < n; ++k) {
+        const uint32_t off = 0xf0u + k * 0x10u;
+        const uint32_t vals[4] = {
+          rd32(reinterpret_cast<const void*>(cur), off),
+          rd32(reinterpret_cast<const void*>(cur), off + 4u),
+          rd32(reinterpret_cast<const void*>(cur), off + 8u),
+          rd32(reinterpret_cast<const void*>(cur), off + 0x0cu),
+        };
+        for (unsigned j = 0; j < 4; ++j) {
+          if (slots[j] != 0 && k < rd8(reinterpret_cast<const void*>(cur), gate[j])) {
+            *static_cast<uint32_t*>(slots[j]) = vals[j];
+            slots[j] = static_cast<unsigned char*>(slots[j]) + 4;
+          }
+        }
+      }
+    }
+    if (m != 0) {
+      const uint32_t chk[4] = {
+        rd32(reinterpret_cast<const void*>(cur), 0xd0),
+        rd32(reinterpret_cast<const void*>(cur), 0xd4),
+        rd32(reinterpret_cast<const void*>(cur), 0xd8),
+        rd32(reinterpret_cast<const void*>(cur), 0xdc),
+      };
+      void* const ptrs[4] = {
+        physx_rt::ptrSlotGet(rd32(reinterpret_cast<const void*>(cur), 0xe0)),
+        physx_rt::ptrSlotGet(rd32(reinterpret_cast<const void*>(cur), 0xe4)),
+        physx_rt::ptrSlotGet(rd32(reinterpret_cast<const void*>(cur), 0xe8)),
+        physx_rt::ptrSlotGet(rd32(reinterpret_cast<const void*>(cur), 0xec)),
+      };
+      for (unsigned j = 0; j < 4; ++j) {
+        if (rd8(reinterpret_cast<const void*>(cur), gate[j]) == 0 || chk[j] == 0 || ptrs[j] == 0) continue;
+        *static_cast<unsigned char*>(ptrs[j]) = 1;
+      }
+    }
+    cur = next;
+  }
 }
+
 
 // ---- writeBackContactCoulomb @ 0x0126c328 ----
 // 原库: 库仑变体, 回传块步长 0x70/0x30, 力累加槽从 +0x1c 起, 标志在 +0x24,
@@ -1171,6 +1315,55 @@ void physx::Dy::writeBackContactCoulomb(physx::PxSolverConstraintDesc const& des
   dy_desc_view::emitThreshold(&ctx, row0, sum, minImp, lo, hi);
 }
 
-void physx::Dy::writeBackContactCoulomb4(physx::PxSolverConstraintDesc const*, physx::Dy::SolverContext&, physx::PxSolverBodyData const**, physx::PxSolverBodyData const**)
+void physx::Dy::writeBackContactCoulomb4(physx::PxSolverConstraintDesc const* desc,
+                                         physx::Dy::SolverContext& ctx,
+                                         physx::PxSolverBodyData const** bodyA,
+                                         physx::PxSolverBodyData const** bodyB)
 {
+  using namespace dy_desc_view;
+  unsigned char* const outBase = static_cast<unsigned char*>(descBase(desc));
+  if (outBase == 0) return;
+  const uint32_t count = rd16(desc, 0x16);
+  unsigned char* const end = outBase + count * 0x10u;
+  const bool ext = (rd8(outBase, 0x00) == 7);
+  const unsigned pointStride = ext ? 0xb0u : 0x80u;
+  void* slots[4] = {
+    slotPtr(desc, 0x1c), slotPtr(desc, 0x3c),
+    slotPtr(desc, 0x5c), slotPtr(desc, 0x7c),
+  };
+  const unsigned gate[4] = {0x04u, 0x05u, 0x06u, 0x07u};
+  uint32_t sums[4] = {0, 0, 0, 0};
+  unsigned char rowFlags[4] = {0, 0, 0, 0};
+  bool any = false;
+  unsigned char* cur = outBase;
+  while (cur < end) {
+    const uint32_t n = rd8(cur, 0x01);
+    unsigned char* point = cur + 0xa0u;
+    if (n != 0) {
+      for (uint32_t k = 0; k < n; ++k, point += pointStride) {
+        const uint32_t vals[4] = {rd32(point, 0x30), rd32(point, 0x34), rd32(point, 0x38), rd32(point, 0x3c)};
+        for (unsigned j = 0; j < 4; ++j) {
+          sums[j] = physx_fpu::fadd(sums[j], vals[j]);
+          if (slots[j] != 0 && k < rd8(cur, gate[j])) {
+            *static_cast<uint32_t*>(slots[j]) = vals[j];
+            slots[j] = static_cast<unsigned char*>(slots[j]) + 4;
+          }
+        }
+      }
+      any = true;
+    }
+    rowFlags[0] = static_cast<unsigned char>(rd8(cur, 0x08) & 1u);
+    rowFlags[1] = static_cast<unsigned char>(rd8(cur, 0x09) & 1u);
+    rowFlags[2] = static_cast<unsigned char>(rd8(cur, 0x0a) & 1u);
+    rowFlags[3] = static_cast<unsigned char>(rd8(cur, 0x0b) & 1u);
+    unsigned char* const next = point;
+    if (next >= end) break;
+    cur = next;
+  }
+  if (!any) return;
+  const uint32_t row0[4] = {
+    rd32(outBase, 0x90), rd32(outBase, 0x94),
+    rd32(outBase, 0x98), rd32(outBase, 0x9c),
+  };
+  emitThreshold4(&ctx, rowFlags, bodyA, bodyB, sums, row0);
 }

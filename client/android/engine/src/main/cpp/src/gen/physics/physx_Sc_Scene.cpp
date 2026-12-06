@@ -177,8 +177,9 @@ inline physx::PxcNpMemBlockPool* memBlockPoolOf(PxsContextView32* ctx)
   return reinterpret_cast<physx::PxcNpMemBlockPool*>(&ctx->mNpMemBlockPool);
 }
 
-// +0x878 指向接触报表流缓冲 (符号表未给类名). 证据: 0x0129368c 本体是
-// ldr r0,[r0,#0x38]; bx lr —— 取该子对象的 +0x38.
+// +0x878 是 NPhaseCore 的 4 字节指针槽. 证据: 0x0129368c 本体是
+// ldr r0,[r0,#0x878]; b 0x0129368c, 后者读该子对象 +0x38 的
+// mContactReportStreamBufferSize, 与 NPhaseCore 同偏移.
 struct ContactReportStreamView32
 {
   unsigned char _pad_0000[0x38];
@@ -205,7 +206,7 @@ static_assert(offsetof(ConstraintSimFlagsView32, mFlags) == 0x44, "ConstraintSim
 /* collectPostSolverVelocitiesBeforeCCD 的子对象镜象 (全部按原库 32 位布局逐字节对齐).
  * 取证: 0x012a0374 本体的取址序列, 见各字段注释. */
 
-/* +0x878 指针槽指向"待收集速度的刚体列表" (符号表未给类名).
+/* +0x878 指向同一个 NPhaseCore; 下面几个偏移是其中"待收集速度列表"的局部视图.
  * 原库: ldr r8,[r0,#0x878]; ldr r5,[r8,#8] 条数; ldr r4,[r8,#4] 元素数组; ldr r10,[r8,#0x2c] 目标块基址. */
 struct CcdVelocityListView32
 {

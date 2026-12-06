@@ -6,10 +6,9 @@
 #define CODEGEN_BLOCKGEOMTEMPLATE_MESHCONFIG_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include "gen/game/BlockGeomTemplate.h"
 
-namespace BlockGeomTemplate {
-
-class MeshConfig
+class BlockGeomTemplate::MeshConfig
 {
 public:
   MeshConfig();
@@ -31,7 +30,7 @@ public:
 // pack(1) so that the compiler does not insert padding of its own: the
 // recovered offsets are the ground truth, not the host ABI.
 #pragma pack(push, 1)
-struct BlockGeomTemplate_MeshConfig_layout32
+struct BlockGeomTemplate::BlockGeomTemplate_MeshConfig_layout32
 {
   unsigned char _pad_0000[1];
   unsigned char _pad_0001[3];
@@ -44,8 +43,6 @@ struct BlockGeomTemplate_MeshConfig_layout32
   unsigned char _pad_0026[2];  // 0x0026..0x0027
 };
 #pragma pack(pop)
-}
-
 
 // 布局下界由反编译的 param_1 偏移 + 字段宽度给出, 越界写在编译期失败.
 static_assert(sizeof(BlockGeomTemplate::MeshConfig) >= 40, "layout below decompiled lower bound");

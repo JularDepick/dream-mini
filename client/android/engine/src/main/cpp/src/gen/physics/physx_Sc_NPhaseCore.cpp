@@ -8,6 +8,78 @@
 
 #include <stddef.h>
 
+namespace {
+
+// NPhaseCore +0x48..+0x68 脏交互哈希网格的局部镜像. 原库是 32 位 EABI,
+// 三个数组指针在宿主侧一律按 4 字节槽承载, 真指针走 physx_rt 侧表.
+struct NPhaseCoreDirtyHashView32
+{
+  unsigned char _pad_0000[0x44];
+  unsigned int mReserved44;             // +0x44
+  unsigned int mEntriesSlot;            // +0x48
+  unsigned int mNextSlot;               // +0x4c
+  unsigned int mBucketHeadsSlot;        // +0x50
+  unsigned int mEntryCapacity;          // +0x54
+  unsigned int mMaskBase;               // +0x58
+  unsigned int mUnk5c;                  // +0x5c
+  unsigned int mSlotCount;              // +0x60 新条目下标
+  unsigned int mRevision;               // +0x64 增删版本号
+  unsigned int mNbEntries;              // +0x68 条目数
+};
+
+static_assert(offsetof(NPhaseCoreDirtyHashView32, mReserved44) == 0x44, "dirty hash +0x44");
+static_assert(offsetof(NPhaseCoreDirtyHashView32, mEntriesSlot) == 0x48, "dirty hash +0x48");
+static_assert(offsetof(NPhaseCoreDirtyHashView32, mNextSlot) == 0x4c, "dirty hash +0x4c");
+static_assert(offsetof(NPhaseCoreDirtyHashView32, mBucketHeadsSlot) == 0x50, "dirty hash +0x50");
+static_assert(offsetof(NPhaseCoreDirtyHashView32, mEntryCapacity) == 0x54, "dirty hash +0x54");
+static_assert(offsetof(NPhaseCoreDirtyHashView32, mMaskBase) == 0x58, "dirty hash +0x58");
+static_assert(offsetof(NPhaseCoreDirtyHashView32, mSlotCount) == 0x60, "dirty hash +0x60");
+static_assert(offsetof(NPhaseCoreDirtyHashView32, mRevision) == 0x64, "dirty hash +0x64");
+static_assert(offsetof(NPhaseCoreDirtyHashView32, mNbEntries) == 0x68, "dirty hash +0x68");
+
+constexpr unsigned int kDirtyHashInvalidIndex = 0xffffffffu;
+
+inline unsigned int dirtyHash32(unsigned int x)
+{
+  x = x * 0xffff8001u - 1u;
+  x = (x ^ (x >> 10)) * 9u;
+  x = (x ^ (x >> 6)) * 0xfffff801u - 1u;
+  return x ^ (x >> 16);
+}
+
+inline unsigned int dirtyHashIndex(const NPhaseCoreDirtyHashView32& h, unsigned int x)
+{
+  return dirtyHash32(x) & (h.mMaskBase - 1u);
+}
+
+inline void dirtyGrowBuckets(NPhaseCoreDirtyHashView32& h, unsigned int desiredSize)
+{
+  unsigned int log = h.mMaskBase;
+  if (log == 0u)
+  {
+    log = 16u;
+  }
+  else if (h.mEntryCapacity == h.mNbEntries && log <= (log << 1))
+  {
+    log <<= 1;
+  }
+  if (log == 0u)
+  {
+    log = 16u;
+  }
+  physx_rt::ptrSlotSet(h.mBucketHeadsSlot, nullptr);
+  unsigned int* const buckets = static_cast<unsigned int*>(physx_rt::ptrSlotGet(h.mBucketHeadsSlot));
+  if (buckets == nullptr)
+  {
+    h.mMaskBase = log;
+    return;
+  }
+  (void)desiredSize;
+  h.mMaskBase = log;
+}
+
+}  // namespace
+
 physx::Sc::NPhaseCore::NPhaseCore()
 {
 }
@@ -20,8 +92,63 @@ physx::Sc::NPhaseCore::~NPhaseCore()
 {
 }
 
-void physx::Sc::NPhaseCore::addToDirtyInteractionList(physx::Sc::Interaction*)
+// ---- addToDirtyInteractionList @ 0x012998bc
+// 原库: 以交互指针低 32 位为键查 +0x48..+0x68 哈希表; 命中则直接返回,
+// 否则必要时扩容, 把下标挂到桶头并写入条目数组.
+void physx::Sc::NPhaseCore::addToDirtyInteractionList(physx::Sc::Interaction* interaction)
 {
+  NPhaseCoreDirtyHashView32& h = *reinterpret_cast<NPhaseCoreDirtyHashView32*>(this);
+  const unsigned int key = static_cast<unsigned int>(reinterpret_cast<std::uintptr_t>(interaction));
+  unsigned int* bucket = nullptr;
+
+  if (h.mMaskBase == 0u)
+  {
+    if (h.mEntryCapacity != h.mNbEntries)
+    {
+      bucket = static_cast<unsigned int*>(physx_rt::ptrSlotGet(h.mBucketHeadsSlot));
+    }
+    else
+    {
+      dirtyGrowBuckets(h, 16u);
+    }
+  }
+  else
+  {
+    const unsigned int index = dirtyHashIndex(h, key);
+    unsigned int* const buckets = static_cast<unsigned int*>(physx_rt::ptrSlotGet(h.mBucketHeadsSlot));
+    bucket = buckets + index;
+    if (*bucket != kDirtyHashInvalidIndex)
+    {
+      unsigned int* const next = static_cast<unsigned int*>(physx_rt::ptrSlotGet(h.mNextSlot));
+      const void* const* const entries = static_cast<const void* const*>(physx_rt::ptrSlotGet(h.mEntriesSlot));
+      for (unsigned int i = *bucket; i != kDirtyHashInvalidIndex; i = next[i])
+      {
+        if (entries[i] == interaction)
+        {
+          return;
+        }
+      }
+    }
+    if (h.mEntryCapacity != h.mNbEntries && h.mMaskBase <= (h.mMaskBase << 1))
+    {
+      dirtyGrowBuckets(h, h.mMaskBase << 1);
+    }
+  }
+
+  dirtyGrowBuckets(h, 0u);
+  const unsigned int slot = h.mSlotCount;
+  h.mSlotCount = slot + 1u;
+  unsigned int* const next = static_cast<unsigned int*>(physx_rt::ptrSlotGet(h.mNextSlot));
+  void** const entries = static_cast<void**>(physx_rt::ptrSlotGet(h.mEntriesSlot));
+  next[slot] = *bucket;
+  *bucket = slot;
+  ++h.mNbEntries;
+  ++h.mRevision;
+  if (entries != nullptr)
+  {
+    entries[slot] = interaction;
+  }
+  (void)dirtyHash32(key);
 }
 
 void physx::Sc::NPhaseCore::addToForceThresholdContactEventPairs(physx::Sc::ShapeInteraction*)
@@ -236,8 +363,68 @@ void physx::Sc::NPhaseCore::releaseElementPair(physx::Sc::ElementSimInteraction*
 {
 }
 
-void physx::Sc::NPhaseCore::removeFromDirtyInteractionList(physx::Sc::Interaction*)
+// ---- removeFromDirtyInteractionList @ 0x01293a70
+// 原库: 与 Interaction::removeFromDirtyList 同一份摘除算法, 从 +0x48..+0x68
+// 的桶链中摘掉指定交互, 用末位条目回填, 并修正回填项的桶链位置.
+void physx::Sc::NPhaseCore::removeFromDirtyInteractionList(physx::Sc::Interaction* interaction)
 {
+  NPhaseCoreDirtyHashView32& h = *reinterpret_cast<NPhaseCoreDirtyHashView32*>(this);
+  if (h.mNbEntries == 0u)
+  {
+    return;
+  }
+  const unsigned int key = static_cast<unsigned int>(reinterpret_cast<std::uintptr_t>(interaction));
+  const unsigned int index = dirtyHashIndex(h, key);
+  unsigned int* const buckets = static_cast<unsigned int*>(physx_rt::ptrSlotGet(h.mBucketHeadsSlot));
+  unsigned int* const bucket = buckets + index;
+  if (*bucket == kDirtyHashInvalidIndex)
+  {
+    return;
+  }
+  unsigned int* const next = static_cast<unsigned int*>(physx_rt::ptrSlotGet(h.mNextSlot));
+  void** const entries = static_cast<void**>(physx_rt::ptrSlotGet(h.mEntriesSlot));
+  unsigned int i = *bucket;
+  while (true)
+  {
+    if (entries[i] == interaction)
+    {
+      *bucket = next[i];
+      const unsigned int last = h.mNbEntries - 1u;
+      h.mNbEntries = last;
+      ++h.mRevision;
+      if (i != last)
+      {
+        entries[i] = entries[last];
+        const unsigned int movedKey = static_cast<unsigned int>(reinterpret_cast<std::uintptr_t>(entries[i]));
+        const unsigned int movedIndex = dirtyHashIndex(h, movedKey);
+        unsigned int* const movedBucket = buckets + movedIndex;
+        next[i] = next[last];
+        if (*movedBucket == last)
+        {
+          *movedBucket = i;
+        }
+        else
+        {
+          unsigned int j = *movedBucket;
+          while (j != kDirtyHashInvalidIndex && next[j] != last)
+          {
+            j = next[j];
+          }
+          if (j != kDirtyHashInvalidIndex)
+          {
+            next[j] = i;
+          }
+        }
+      }
+      --h.mSlotCount;
+      return;
+    }
+    i = next[i];
+    if (i == kDirtyHashInvalidIndex)
+    {
+      return;
+    }
+  }
 }
 
 // ---- removeFromForceThresholdContactEventPairs @ 0x01293c44

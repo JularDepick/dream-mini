@@ -6,10 +6,9 @@
 #define CODEGEN_BLOCKGEOMTEMPLATE_MODELCONFIG_H
 #include "gen/prelude.h"
 #include "gen/types.h"
+#include "gen/game/BlockGeomTemplate.h"
 
-namespace BlockGeomTemplate {
-
-class ModelConfig
+class BlockGeomTemplate::ModelConfig
 {
 public:
   ModelConfig();
@@ -26,7 +25,7 @@ public:
 // pack(1) so that the compiler does not insert padding of its own: the
 // recovered offsets are the ground truth, not the host ABI.
 #pragma pack(push, 1)
-struct BlockGeomTemplate_ModelConfig_layout32
+struct BlockGeomTemplate::BlockGeomTemplate_ModelConfig_layout32
 {
   unsigned int f0000_u32;  // COW std::string 槽
   unsigned int f0004_u32;
@@ -34,6 +33,5 @@ struct BlockGeomTemplate_ModelConfig_layout32
   unsigned int f000c_u32;
 };
 #pragma pack(pop)
-}
 
 #endif
