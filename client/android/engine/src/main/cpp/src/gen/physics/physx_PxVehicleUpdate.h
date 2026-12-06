@@ -18,8 +18,8 @@ public:
   char isOnDynamicActor(physx::PxVehicleWheelsSimData const&, physx::PxVehicleWheelsDynData const&);  // 0x013dd37c
   void setInternalDynamicsToZero(physx::PxVehicleWheelsDynData&);  // 0x013dd314
   void shiftOrigin(physx::PxVec3 const&, unsigned int, physx::PxVehicleWheels**);  // 0x013df704
-  void storeRaycasts(physx::PxVehicleWheels4DynData const&, physx::PxWheelQueryResult*);  // 0x013dd474
-  void storeSuspWheelTireResults(physx::ProcessSuspWheelTireOutputData const&, float const*, physx::PxWheelQueryResult*, unsigned int);  // 0x013dd6cc
+  static void storeRaycasts(physx::PxVehicleWheels4DynData const&, physx::PxWheelQueryResult*);  // 0x013dd474
+  static void storeSuspWheelTireResults(physx::ProcessSuspWheelTireOutputData const&, float const*, physx::PxWheelQueryResult*, unsigned int);  // 0x013dd6cc
   void suspensionRaycasts(physx::PxBatchQuery*, unsigned int, physx::PxVehicleWheels**, unsigned int, _cg_tmpl_physx_PxBatchQueryResult_physx_PxRaycastHit, bool const*);  // 0x013dfc50
   void suspensionSweeps(physx::PxBatchQuery*, unsigned int, physx::PxVehicleWheels**, unsigned int, _cg_tmpl_physx_PxBatchQueryResult_physx_PxSweepHit, unsigned short, bool const*, float, float);  // 0x013e00f4
   void update(float, physx::PxVec3 const&, physx::PxVehicleDrivableSurfaceToTireFrictionPairs const&, unsigned int, physx::PxVehicleWheels**, physx::PxVehicleWheelQueryResult*, physx::PxVehicleConcurrentUpdateData*);  // 0x013eec30

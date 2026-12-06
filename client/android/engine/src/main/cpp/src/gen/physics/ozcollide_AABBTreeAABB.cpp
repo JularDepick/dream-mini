@@ -4,11 +4,38 @@
 #include "gen/physics/ozcollide_DataIn.h"
 #include "gen/physics/physx_ptr_slot.h"
 #include "gen/th_abi.h"
+#include <new>
 #include "gen/game/ClientActor.h"
 #include "gen/game/FloatingTextMgr.h"
 #include "gen/physics/physx_BigConvexData.h"
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
+
+namespace {
+
+/* 原库把叶/节点记录按固定步长连续存放, 记录头部是若干连续 4 字节 float.
+ * 记录基址存在 4 字节指针槽里 (原库是 32 位地址), 宿主侧经侧表解码成真指针. */
+void scaleRecordSpan(void* base, int count, int strideBytes, int floatCount, float factor)
+{
+  unsigned char* record = static_cast<unsigned char*>(base);
+  for (int i = 0; i < count; ++i, record += strideBytes)
+  {
+    float* value = reinterpret_cast<float*>(record);
+    for (int k = 0; k < floatCount; ++k)
+    {
+      value[k] *= factor;
+    }
+  }
+}
+
+/* 0x01187018 的取证: 叶记录 0x20 字节 (头部 6 个 float = 包围盒 min[3]/max[3]),
+ * 节点记录 0x2c 字节 (头部同样 6 个 float). 记数取 +0x04 / +0x0c, 基址取 +0x08 指针槽 / f0024_u32. */
+const int kLeafRecordBytes = 0x20;
+const int kNodeRecordBytes = 0x2c;
+const int kBoxFloats = 6;
+
+}  // namespace
+
 
 ozcollide::AABBTreeAABB::AABBTreeAABB()
 {
@@ -34,8 +61,23 @@ undefined4 ozcollide::AABBTreeAABB::saveBinary(ozcollide::DataOut&)
   return (undefined4)0;
 }
 
-void ozcollide::AABBTreeAABB::scale(float)
+/* ---- scale @ 0x01187018 ----
+ * 原库: 叶记录数组 (条数 f0004_u32, 基址是 +0x08 的 4 字节指针槽) 逐条乘缩放因子,
+ * 节点记录数组 (条数 f000c_u32, 基址 f0024_u32) 同样逐条乘. */
+void ozcollide::AABBTreeAABB::scale(float factor)
 {
+  const int leafCount = static_cast<int>(f0004_u32);
+  if (leafCount > 0)
+  {
+    void* const leafBase = physx_rt::ptrSlotGet(*thAt<0x08, uint32_t>(this));
+    scaleRecordSpan(leafBase, leafCount, kLeafRecordBytes, kBoxFloats, factor);
+  }
+  const int nodeCount = static_cast<int>(f000c_u32);
+  if (nodeCount > 0)
+  {
+    void* const nodeBase = physx_rt::ptrSlotGet(f0024_u32);
+    scaleRecordSpan(nodeBase, nodeCount, kNodeRecordBytes, kBoxFloats, factor);
+  }
 }
 
 // ---- getMemoryConsumption @ 0x01187004
@@ -83,8 +125,56 @@ undefined4 ozcollide::AABBTreeAABB::loadBinary(ozcollide::DataIn&, _cg_ns_ozcoll
   return (undefined4)0;
 }
 
-void ozcollide::AABBTreeAABB::readLEFSchunk(ozcollide::DataIn&, int, int)
+/* ---- readLEFSchunk @ 0x01187498 ----
+ * 原库: 逐条叶记录 (步长 0x2c) 读 6 个 float 包围盒, +0x18/+0x1c 两字清零, 再读一个 dword
+ *   作三角形数写在 +0x20; 子项数组按 0x18 字节一个三角形分配, 头部 8 字节 {元素字节数, 个数},
+ *   数据从 +8 起, 数组基址写进 +0x24 的 4 字节指针槽. 三角形数 >= 0x5500001 时原库走 -1 尺寸分配.
+ * 旁证: 同文件 readNODSchunk 按 +0x24 指针槽 + 0x2c 步长折算叶下标, getMemoryConsumption 按 0x2c 计费. */
+void ozcollide::AABBTreeAABB::readLEFSchunk(ozcollide::DataIn& p1, int, int p3)
 {
+  if (p3 <= 0)
+  {
+    return;
+  }
+  const int kLeafRecordBytes = 0x2c;
+  const int kLeafSubCountOffset = 0x20;
+  const int kLeafSubSlotOffset = 0x24;
+  const int kTriangleBytes = 0x18;
+  const unsigned int kMaxTriangles = 0x5500001u;
+  uintptr_t const leafBase = reinterpret_cast<uintptr_t>(
+      physx_rt::ptrSlotGet(*thAt<0x24, uint32_t>(this)));
+  for (int i = 0; i != p3; ++i)
+  {
+    unsigned char* const leaf = reinterpret_cast<unsigned char*>(
+        leafBase + static_cast<uintptr_t>(i) * static_cast<uintptr_t>(kLeafRecordBytes));
+    float* const box = reinterpret_cast<float*>(leaf);
+    box[0] = p1.readFloat();
+    box[1] = p1.readFloat();
+    box[2] = p1.readFloat();
+    box[3] = p1.readFloat();
+    box[4] = p1.readFloat();
+    box[5] = p1.readFloat();
+    *reinterpret_cast<uint32_t*>(leaf + 0x18) = 0u;
+    *reinterpret_cast<uint32_t*>(leaf + 0x1c) = 0u;
+    const uint32_t nbTris = p1.readDword();
+    *reinterpret_cast<uint32_t*>(leaf + kLeafSubCountOffset) = nbTris;
+    const unsigned int bytes =
+        (nbTris < kMaxTriangles) ? (nbTris * static_cast<unsigned int>(kTriangleBytes) + 8u) : 0xffffffffu;
+    unsigned char* const raw = static_cast<unsigned char*>(::operator new(bytes));
+    *reinterpret_cast<uint32_t*>(raw) = static_cast<uint32_t>(kTriangleBytes);
+    *reinterpret_cast<uint32_t*>(raw + 4) = nbTris;
+    physx_rt::ptrSlotSet(*reinterpret_cast<uint32_t*>(leaf + kLeafSubSlotOffset), raw + 8);
+    float* verts = reinterpret_cast<float*>(raw + 8);
+    for (uint32_t t = 0; t != nbTris; ++t, verts += 6)
+    {
+      verts[0] = p1.readFloat();
+      verts[1] = p1.readFloat();
+      verts[2] = p1.readFloat();
+      verts[3] = p1.readFloat();
+      verts[4] = p1.readFloat();
+      verts[5] = p1.readFloat();
+    }
+  }
 }
 
 // ---- readNODSchunk @ 0x011873b8 ----

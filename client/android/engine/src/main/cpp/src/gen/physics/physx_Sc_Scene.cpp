@@ -40,6 +40,8 @@
 #include "gen/physics/physx_PxcNpMemBlockPool.h"
 #include "gen/physics/physx_PxsContext.h"
 #include "gen/physics/physx_ptr_slot.h"
+#include "gen/physics/physx_Sc_BodyCore.h"
+#include "gen/physics/physx_Sc_BodySim.h"
 
 #include <stddef.h>
 #include <stdint.h>
@@ -200,6 +202,131 @@ struct ConstraintSimFlagsView32
 
 static_assert(offsetof(ConstraintSimFlagsView32, mFlags) == 0x44, "ConstraintSimFlagsView32 +0x44");
 
+/* collectPostSolverVelocitiesBeforeCCD 的子对象镜象 (全部按原库 32 位布局逐字节对齐).
+ * 取证: 0x012a0374 本体的取址序列, 见各字段注释. */
+
+/* +0x878 指针槽指向"待收集速度的刚体列表" (符号表未给类名).
+ * 原库: ldr r8,[r0,#0x878]; ldr r5,[r8,#8] 条数; ldr r4,[r8,#4] 元素数组; ldr r10,[r8,#0x2c] 目标块基址. */
+struct CcdVelocityListView32
+{
+  unsigned char _pad_0000[0x04];
+  unsigned int mElements;    // +0x04 元素数组的 4 字节指针槽
+  unsigned int mNbElements;  // +0x08 元素条数
+  unsigned char _pad_000c[0x20];
+  unsigned int mTargetBase;  // +0x2c 目标块基址的 4 字节指针槽
+};
+
+/* 元素所指刚体 (BodySim 类) 的三个指针槽:
+ * ldr r2,[r9,#0x10] 形状; ldr r12,[r9,#0x8] 刚体核心所在对象; ldr lr,[r9,#0xc] 关节链接核心所在对象. */
+struct CcdBodySimView32
+{
+  unsigned char _pad_0000[0x08];
+  unsigned int mRigidCore;         // +0x08
+  unsigned int mArticulationCore;  // +0x0c
+  unsigned int mShape;             // +0x10
+};
+
+/* 形状侧访问点: ldr r0,[r2] 目标记录在目标块内的字节偏移; ldrh lr,[r2,#8]; ldrh r1,[r2,#0xa]. */
+struct CcdShapeView32
+{
+  unsigned int mTargetOffset;   // +0x00
+  unsigned int _pad_0004;       // +0x04
+  unsigned short mCollected;    // +0x08 非零才收集
+  unsigned short mFlags;        // +0x0a 位 1 = 跳过, 位 3 = 待收集
+};
+
+/* 刚体核心访问点: ldrb [r12,#0x9] 速度有效标志; +0x50 线速度 3 个 float; +0x60 角速度 3 个 float. */
+struct CcdBodyCoreView32
+{
+  unsigned char _pad_0000[0x09];
+  unsigned char mHasVelocity;  // +0x09
+  unsigned char _pad_000a[0x46];
+  float mLinearVelocity[3];    // +0x50
+  unsigned char _pad_005c[0x04];
+  float mAngularVelocity[3];   // +0x60
+};
+
+/* 目标块里的一条记录: 四组 3 个 float, 分别落在 +0x0c / +0x18 / +0x24 / +0x30 (由写点指令直接取证). */
+struct CcdSolverVelocityView32
+{
+  unsigned char _pad_0000[0x0c];
+  float mLinearVelocity[3];        // +0x0c
+  float mArticulationLinear[3];    // +0x18
+  float mAngularVelocity[3];       // +0x24
+  float mArticulationAngular[3];   // +0x30
+};
+
+const unsigned short kShapeFlagSkip = 0x0002;
+const unsigned short kShapeFlagPending = 0x0008;
+
+static_assert(offsetof(CcdVelocityListView32, mElements) == 0x04, "CcdVelocityListView32 +0x04");
+static_assert(offsetof(CcdVelocityListView32, mNbElements) == 0x08, "CcdVelocityListView32 +0x08");
+static_assert(offsetof(CcdVelocityListView32, mTargetBase) == 0x2c, "CcdVelocityListView32 +0x2c");
+static_assert(offsetof(CcdBodySimView32, mRigidCore) == 0x08, "CcdBodySimView32 +0x08");
+static_assert(offsetof(CcdBodySimView32, mArticulationCore) == 0x0c, "CcdBodySimView32 +0x0c");
+static_assert(offsetof(CcdBodySimView32, mShape) == 0x10, "CcdBodySimView32 +0x10");
+static_assert(offsetof(CcdShapeView32, mCollected) == 0x08, "CcdShapeView32 +0x08");
+static_assert(offsetof(CcdShapeView32, mFlags) == 0x0a, "CcdShapeView32 +0x0a");
+static_assert(sizeof(CcdShapeView32) == 0x0c, "CcdShapeView32 sizeof");
+static_assert(offsetof(CcdBodyCoreView32, mHasVelocity) == 0x09, "CcdBodyCoreView32 +0x09");
+static_assert(offsetof(CcdBodyCoreView32, mLinearVelocity) == 0x50, "CcdBodyCoreView32 +0x50");
+static_assert(offsetof(CcdBodyCoreView32, mAngularVelocity) == 0x60, "CcdBodyCoreView32 +0x60");
+static_assert(offsetof(CcdSolverVelocityView32, mLinearVelocity) == 0x0c, "CcdSolverVelocityView32 +0x0c");
+static_assert(offsetof(CcdSolverVelocityView32, mArticulationLinear) == 0x18, "CcdSolverVelocityView32 +0x18");
+static_assert(offsetof(CcdSolverVelocityView32, mAngularVelocity) == 0x24, "CcdSolverVelocityView32 +0x24");
+static_assert(offsetof(CcdSolverVelocityView32, mArticulationAngular) == 0x30, "CcdSolverVelocityView32 +0x30");
+static_assert(sizeof(CcdSolverVelocityView32) == 0x3c, "CcdSolverVelocityView32 sizeof");
+
+inline CcdVelocityListView32* ccdVelocityListOf(const unsigned int& slot)
+{
+  return static_cast<CcdVelocityListView32*>(physx_rt::ptrSlotGet(slot));
+}
+
+inline CcdBodySimView32* ccdBodySimOf(const unsigned int& slot)
+{
+  return static_cast<CcdBodySimView32*>(physx_rt::ptrSlotGet(slot));
+}
+
+inline CcdShapeView32* ccdShapeOf(const unsigned int& slot)
+{
+  return static_cast<CcdShapeView32*>(physx_rt::ptrSlotGet(slot));
+}
+
+/* 刚体/关节链接对象: +0x2c 才是刚体核心的 4 字节指针槽 (原库 ldr r12,[r12,#0x2c]).
+ * 因此 body 的 +0x08 / +0x0c 要经这一层才能取到核心. */
+struct CcdBodyHolderView32
+{
+  unsigned char _pad_0000[0x2c];
+  unsigned int mCore;  // +0x2c
+};
+
+static_assert(offsetof(CcdBodyHolderView32, mCore) == 0x2c, "CcdBodyHolderView32 +0x2c");
+
+inline CcdBodyCoreView32* ccdCoreOf(const unsigned int& holderSlot)
+{
+  const CcdBodyHolderView32* const holder = static_cast<const CcdBodyHolderView32*>(physx_rt::ptrSlotGet(holderSlot));
+  return static_cast<CcdBodyCoreView32*>(physx_rt::ptrSlotGet(holder->mCore));
+}
+
+/* 原库按核心的 +0x09 标志分流: 置位复制 +0x50/+0x60 两组三元组, 清零则两组都写 0.0f. */
+inline void storeVelocityTriplet(CcdBodyCoreView32* core, float* linear, float* angular)
+{
+  if (core->mHasVelocity != 0)
+  {
+    for (int k = 0; k < 3; ++k)
+    {
+      linear[k] = core->mLinearVelocity[k];
+      angular[k] = core->mAngularVelocity[k];
+    }
+    return;
+  }
+  for (int k = 0; k < 3; ++k)
+  {
+    linear[k] = 0.0f;
+    angular[k] = 0.0f;
+  }
+}
+
 }  // namespace
 
 physx::Sc::Scene::Scene()
@@ -346,8 +473,44 @@ void physx::Sc::Scene::clearSleepWakeBodies()
 {
 }
 
+/* ---- collectPostSolverVelocitiesBeforeCCD @ 0x012a0374 ----
+ * 原库: +0x120c 字节为零直接返回; 否则按 +0x878 列表逐条遍历:
+ * 形状标志位 1 置位的跳过, 其余在形状 +0x08 非零且标志位 3 置位时, 把刚体核心与关节链接核心的
+ * 线/角速度写进目标块 (+0x2c 基址 + 形状 +0x00 字节偏移) 的 +0x0c/+0x24 与 +0x18/+0x30 两组三元组,
+ * 最后清掉形状标志位 3. */
 void physx::Sc::Scene::collectPostSolverVelocitiesBeforeCCD()
 {
+  if (f120c_u8 == 0)
+  {
+    return;
+  }
+  const CcdVelocityListView32* const list = ccdVelocityListOf(f0878_ptr);
+  const unsigned int count = list->mNbElements;
+  if (count == 0)
+  {
+    return;
+  }
+  const unsigned int* const elements = static_cast<const unsigned int*>(physx_rt::ptrSlotGet(list->mElements));
+  unsigned char* const targetBase = static_cast<unsigned char*>(physx_rt::ptrSlotGet(list->mTargetBase));
+  for (unsigned int i = 0; i < count; ++i)
+  {
+    CcdBodySimView32* const body = ccdBodySimOf(elements[i]);
+    CcdShapeView32* const shape = ccdShapeOf(body->mShape);
+    const unsigned short flags = shape->mFlags;
+    if ((flags & kShapeFlagSkip) != 0)
+    {
+      continue;
+    }
+    CcdSolverVelocityView32* const target =
+        reinterpret_cast<CcdSolverVelocityView32*>(targetBase + shape->mTargetOffset);
+    if (shape->mCollected == 0 || (flags & kShapeFlagPending) == 0)
+    {
+      continue;
+    }
+    storeVelocityTriplet(ccdCoreOf(body->mRigidCore), target->mLinearVelocity, target->mAngularVelocity);
+    storeVelocityTriplet(ccdCoreOf(body->mArticulationCore), target->mArticulationLinear, target->mArticulationAngular);
+    shape->mFlags = static_cast<unsigned short>(flags & ~kShapeFlagPending);
+  }
 }
 
 void physx::Sc::Scene::collide(float, physx::PxBaseTask*)
@@ -978,8 +1141,73 @@ void physx::Sc::Scene::removeConstraint(physx::Sc::ConstraintCore&)
 {
 }
 
-void physx::Sc::Scene::removeFromActiveBodyList(physx::Sc::BodySim&)
+namespace {
+
+/* 体数组与复合体活动数组的元素都是 BodyCore 的 4 字节指针槽; 要落到 BodySim 需再经 getSim 解一次. */
+inline physx::Sc::BodySim* bodySimOfCoreSlot(unsigned int coreSlot)
 {
+  physx::Sc::BodyCore* const core =
+      static_cast<physx::Sc::BodyCore*>(physx_rt::ptrSlotGet(coreSlot));
+  return static_cast<physx::Sc::BodySim*>(physx_rt::ptrSlotGet(core->getSim()));
+}
+
+}  // namespace
+
+/* ---- removeFromActiveBodyList @ 0x0129dc38 ----
+ * 原库: BodySim 的 +0x98 是它在体数组 (+0x18) 里的下标, +0x9c 是它在复合体活动数组 (+0x28) 里的下标.
+ *   移除时先作废 +0x98; 若原下标落在醒着前缀 (+0x24 计数) 内, 先递减前缀计数并按
+ *   (体数组末位 != 前缀末位) ? 原下标 : 前缀末位 求补洞位, 用前缀末位元素补洞并改写其 +0x98;
+ *   再按 +0x94 的 0x1000 位对复合体活动表 (+0x2c 计数) 做末尾补洞; 最后把体数组末位元素搬进洞,
+ *   改写其 +0x98, 体数组计数 (+0x1c) 减一.
+ *   数组元素是 BodyCore 的 4 字节指针槽, 搬移一律 ptrSlotGet/ptrSlotSet 成对 (侧表按槽地址做键).
+ * 两处 getSim 的实参被反解体丢弃, 按同族 removeFromActiveCompoundBodyList @0x0129dbf8 的同构写法
+ *   (先搬数组元素, 再对被搬元素取 getSim, 最后写下标) 还原; 镜像函数 addToActiveBodyList @0x012a7948
+ *   逐偏移印证两个数组与体侧三个字段 (+0x94 / +0x98 / +0x9c). */
+void physx::Sc::Scene::removeFromActiveBodyList(physx::Sc::BodySim& body)
+{
+  unsigned int* const bodySlots =
+      static_cast<unsigned int*>(physx_rt::ptrSlotGet(f0018_u32));
+  unsigned int* const nodeIndex = thAt<0x98, unsigned int>(&body);
+  const unsigned int index = *nodeIndex;
+  *nodeIndex = 0xfffffffeu;
+  const unsigned int lastBodyIndex = f001c_u32 - 1u;
+  unsigned int slot = index;
+  if (index < f0024_u32)
+  {
+    const unsigned int lastAwakeIndex = f0024_u32 - 1u;
+    f0024_u32 = lastAwakeIndex;
+    const unsigned int movedSlot = (lastBodyIndex != lastAwakeIndex) ? index : lastAwakeIndex;
+    if (movedSlot < lastAwakeIndex)
+    {
+      const unsigned int moved = bodySlots[lastAwakeIndex];
+      *thAt<0x98, unsigned int>(bodySimOfCoreSlot(moved)) = index;
+      physx_rt::ptrSlotSet(bodySlots[index], physx_rt::ptrSlotGet(moved));
+      slot = lastAwakeIndex;
+    }
+  }
+  if ((*thAt<0x94, unsigned short>(&body) & 0x1000u) != 0)
+  {
+    unsigned int* const compoundSlots =
+        static_cast<unsigned int*>(physx_rt::ptrSlotGet(f0028_u32));
+    unsigned int* const compoundIndex = thAt<0x9c, unsigned int>(&body);
+    const unsigned int compoundSlot = *compoundIndex;
+    *compoundIndex = 0xfffffffeu;
+    const unsigned int lastCompoundIndex = f002c_u32 - 1u;
+    if (compoundSlot != lastCompoundIndex)
+    {
+      const unsigned int moved = compoundSlots[lastCompoundIndex];
+      physx_rt::ptrSlotSet(compoundSlots[compoundSlot], physx_rt::ptrSlotGet(moved));
+      *thAt<0x9c, unsigned int>(bodySimOfCoreSlot(moved)) = compoundSlot;
+    }
+    f002c_u32 = lastCompoundIndex;
+  }
+  if (slot != lastBodyIndex)
+  {
+    const unsigned int moved = bodySlots[lastBodyIndex];
+    physx_rt::ptrSlotSet(bodySlots[slot], physx_rt::ptrSlotGet(moved));
+    *thAt<0x98, unsigned int>(bodySimOfCoreSlot(moved)) = slot;
+  }
+  f001c_u32 = lastBodyIndex;
 }
 
 void physx::Sc::Scene::removeFromActiveCompoundBodyList(physx::Sc::BodySim&)

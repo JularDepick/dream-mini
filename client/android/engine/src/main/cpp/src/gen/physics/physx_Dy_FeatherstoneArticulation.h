@@ -106,7 +106,7 @@ public:
   void createHardLimits(physx::Dy::SolverConstraint1DExt&, physx::Dy::SolverConstraint1DExt&, physx::PxVec3 const&, float, float, float, physx::Cm::SpatialVectorV const&, physx::Cm::SpatialVectorV const&, float);  // 0x012185bc
   void createTangentialSpring(physx::Dy::ArticulationLink*, bool, physx::Cm::SpatialVectorF*, physx::Dy::ArticulationData&, unsigned int, physx::Dy::SolverConstraint1DExt&, physx::PxVec3 const&, float, float, float);  // 0x012187f4
   void createTangentialSpringTGS(physx::Dy::ArticulationLink*, bool, physx::Cm::SpatialVectorF*, physx::Dy::ArticulationData&, unsigned int, physx::Dy::SolverConstraint1DExtStep&, physx::PxVec3 const&, float, float, float);  // 0x0121bb78
-  void deltaMotionToMotionVelocity(physx::Dy::ArticulationSolverDesc const&, float);  // 0x01209834
+  static void deltaMotionToMotionVelocity(physx::Dy::ArticulationSolverDesc const&, float);  // 0x01209834
   void enforcePrismaticLimits(float*, physx::Dy::ArticulationJointCore*);  // 0x012321ec
   void getDeltaV(bool, unsigned int, physx::Dy::ArticulationData const&, physx::Cm::SpatialVectorF*);  // 0x01216fa4
   void getDeltaV(physx::Cm::SpatialVectorF*, physx::Cm::SpatialVectorF*);  // 0x01212ba8
@@ -119,7 +119,7 @@ public:
   void getImpulseSelfResponse(physx::Dy::ArticulationLink*, bool, physx::Cm::SpatialVectorF*, physx::Dy::ArticulationData const&, unsigned int, physx::Cm::SpatialVectorV const&, physx::Cm::SpatialVectorV&, unsigned int, physx::Cm::SpatialVectorV const&, physx::Cm::SpatialVectorV&);  // 0x01218250
   void getImpulseSelfResponseInv(bool, unsigned int, unsigned int, physx::Cm::SpatialVectorF*, physx::Cm::SpatialVector const&, physx::Cm::SpatialVector const&, physx::Cm::SpatialVector&, physx::Cm::SpatialVector&, float*);  // 0x0123e6a8
   void getKMatrix(physx::Dy::ArticulationJointCore*, unsigned int, unsigned int, physx::PxArticulationCache&);  // 0x0123d830
-  void getZ(unsigned int, physx::Dy::ArticulationData const&, physx::Cm::SpatialVectorF*, physx::Cm::SpatialVectorF const&);  // 0x01217590
+  static void getZ(unsigned int, physx::Dy::ArticulationData const&, physx::Cm::SpatialVectorF*, physx::Cm::SpatialVectorF const&);  // 0x01217590
   void initCompositeSpatialInertia(physx::Dy::ArticulationData&, physx::Dy::SpatialMatrix*);  // 0x01238894
   void initLinks(physx::Dy::ArticulationData&, physx::PxVec3 const&, physx::Dy::ScratchData&, physx::Cm::SpatialVectorF*, physx::Cm::SpatialVectorF*);  // 0x0122fc50
   void inverseDynamic(physx::Dy::ArticulationData&, physx::PxVec3 const&, physx::Dy::ScratchData&, bool);  // 0x0123af50
@@ -143,10 +143,10 @@ public:
   void solveInternalConstraintRecursive(float, float, physx::Cm::SpatialVectorF*, physx::Cm::SpatialVectorF*, bool, bool, float, unsigned int, physx::Cm::SpatialVectorF const&, unsigned int&, unsigned int&);  // 0x0121f708
   void teleportLinks(physx::Dy::ArticulationData&);  // 0x01225498
   void transformInertia(physx::Dy::SpatialTransform const&, physx::Dy::SpatialMatrix&);  // 0x0120be38
-  void translateInertia(physx::PxMat33 const&, physx::Dy::SpatialMatrix&);  // 0x0120ddc8
+  static void translateInertia(physx::PxMat33 const&, physx::Dy::SpatialMatrix&);  // 0x0120ddc8
   void updateArticulation(physx::Dy::ScratchData&, physx::PxVec3 const&, physx::Cm::SpatialVectorF*, physx::Cm::SpatialVectorF*);  // 0x01231eec
   void updateBodies();  // 0x012367b0
-  void updateBodies(physx::Dy::ArticulationSolverDesc const&, float);  // 0x01236798
+  static void updateBodies(physx::Dy::ArticulationSolverDesc const&, float);  // 0x01236798
   void updateBodies(physx::Dy::FeatherstoneArticulation*, float, bool);  // 0x01236424
   void updateBodiesTGS(physx::Dy::ArticulationSolverDesc const&, float);  // 0x012367a4
   void updateJointProperties(float const*, physx::Cm::SpatialVectorF const*, float*, float*);  // 0x01232b08

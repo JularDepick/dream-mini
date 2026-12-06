@@ -65,7 +65,7 @@ undefined4 TextureDataIcon::getTextureRelated()
 }
 
 static_assert(sizeof(Ogre::Ogre_TextureDataIcon_layout32) == 96, "sizeof mismatch for Ogre::TextureDataIcon");
-static_assert(sizeof(void*) == 8 ? sizeof(Ogre::TextureDataIcon) == 144 : sizeof(Ogre::TextureDataIcon) == 96,
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::TextureDataIcon) == 136 : sizeof(Ogre::TextureDataIcon) == 96,
               "TextureDataIcon 原库 new 尺寸 96 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_TextureDataIcon_layout32, mpTextureRelated) == 0x5c, "offset mismatch");
 

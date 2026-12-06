@@ -2,11 +2,11 @@
 #define ENGINE_GAME_GP8_RT_H
 
 // GAMEPLAY-8 helper header for the reconstructed high-reference game classes.
-// Target objects are 32-bit ARM layouts. Keep pointer slots 4 bytes wide and
-// store real 64-bit pointers in a side table keyed by the slot address.
+// Target objects are 32-bit ARM layouts. Keep pointer slots 4 bytes wide.
 #include <stdint.h>
 #include <string.h>
 
+#include "gen/ptr_slot_core.h"
 #include "prelude.h"
 #include "cm_rt.h"
 
@@ -20,39 +20,17 @@ inline uint8_t gpLdU8(uintptr_t base, uintptr_t off) { return *reinterpret_cast<
 inline void gpStU32(uintptr_t base, uintptr_t off, uint32_t v) { *reinterpret_cast<uint32_t *>((char *)base + off) = v; }
 inline void gpStU8(uintptr_t base, uintptr_t off, uint8_t v) { *reinterpret_cast<uint8_t *>((char *)base + off) = v; }
 
-// 4-byte pointer slot side table. On arm64 a real pointer needs 8 bytes; writing
-// one directly into a 32-bit-layout slot would clobber the adjacent field. Keep
-// the slot value as an opaque 32-bit token and resolve the full pointer here.
-constexpr uint32_t GP8_PTR_SIDE_CAP = 8192;
-extern uint32_t g_gp8PtrSlotKeys[GP8_PTR_SIDE_CAP];
-extern uintptr_t g_gp8PtrSlotVals[GP8_PTR_SIDE_CAP];
-extern uint32_t g_gp8PtrSideCount;
-
+// 4 字节指针槽: 转发全库唯一侧表 (gen/ptr_slot_core.h).
+// 32 位目标上槽内就是指针本身, 表恒空, 与原库逐字节等价; 64 位宿主上只有 4 GiB 以上的真指针才进表,
+// 槽内改写为令牌. 早期实现按"槽地址截断成 32 位"做键, 与 physx_rt / ogre_rt 互相解不出, 已废弃.
 inline void gpSetPtrSlot(uint32_t &slot, uintptr_t p)
 {
-  uint32_t key = (uint32_t)((uintptr_t)&slot);
-  for (uint32_t i = 0; i < g_gp8PtrSideCount; ++i) {
-    if (g_gp8PtrSlotKeys[i] == key) {
-      g_gp8PtrSlotVals[i] = p;
-      slot = key;
-      return;
-    }
-  }
-  if (g_gp8PtrSideCount < GP8_PTR_SIDE_CAP) {
-    uint32_t i = g_gp8PtrSideCount++;
-    g_gp8PtrSlotKeys[i] = key;
-    g_gp8PtrSlotVals[i] = p;
-    slot = key;
-  }
+  ptrslot::set(slot, p);
 }
 
 inline uintptr_t gpGetPtrSlot(const uint32_t &slot)
 {
-  uint32_t key = slot;
-  for (uint32_t i = 0; i < g_gp8PtrSideCount; ++i) {
-    if (g_gp8PtrSlotKeys[i] == key) return g_gp8PtrSlotVals[i];
-  }
-  return (uintptr_t)key;
+  return ptrslot::get(slot);
 }
 
 #endif

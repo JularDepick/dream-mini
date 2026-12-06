@@ -30,6 +30,20 @@ inline void *vehicleSlotOf(unsigned int const &slot)
   return physx_rt::ptrSlotGet(slot);
 }
 
+// ---- 基类 0x0f4 的 4 字节刚体指针槽 (PhysicsLocoMotion::mPhysActor) ----
+// 写点在基类 PhysicsLocoMotion.cpp (storePhysActor), 与那里同一张表.
+inline void *physActorSlotOf(unsigned int const &slot)
+{
+  return physx_rt::ptrSlotGet(slot);
+}
+
+// ---- 基类 0xa0 的 4 字节世界指针槽 (ActorLocoMotion::fld_0xa0) ----
+// 写点在 game/ActorLocoMotion.cpp (fld_0xa0_ptr), 与那里同一张表.
+inline uintptr_t worldSlotOf(unsigned int const &slot)
+{
+  return gpGetPtrSlot(slot);
+}
+
 }  // namespace
 
 VehicleAssembleLocoMotion::VehicleAssembleLocoMotion()
@@ -232,7 +246,7 @@ void VehicleAssembleLocoMotion::rotate(float a1, float a2, float a3)
     return;
   }
   Ogre::RigidBaseActor *actor =
-      reinterpret_cast<Ogre::RigidBaseActor *>(gpGetPtrSlot(*thAt<0xf4, uint32_t>(this)));
+      reinterpret_cast<Ogre::RigidBaseActor *>(physActorSlotOf(*thAt<0xf4, uint32_t>(this)));
   Ogre::Quaternion cur;
   float *comp = reinterpret_cast<float *>(&cur);
   comp[0] = 0.0f;
@@ -274,11 +288,11 @@ void VehicleAssembleLocoMotion::setFocus()
   uint32_t uVar1;
 
   if ((*thAt<0x1a4, int32_t>(this)) != 0) {
-    uVar1 = (uint32_t)((Ogre::PhysXScene *)(uintptr_t)(*(uint32_t *)((uintptr_t)(*thAt<0xa0, uint32_t>(this)) + 0x5c)))->GetVehicleManager();
+    uVar1 = (uint32_t)((Ogre::PhysXScene *)(uintptr_t)(*(uint32_t *)(worldSlotOf(*thAt<0xa0, uint32_t>(this)) + 0x5c)))->GetVehicleManager();
     ((Ogre::VehicleManager *)(uintptr_t)uVar1)->setFocusVehicle((physx::PxVehicleWheels *)(uintptr_t)(*thAt<0x1a4, uint32_t>(this)));
   }
   if ((*thAt<0x224, int32_t>(this)) != 0) {
-    uVar1 = (uint32_t)((Ogre::PhysXScene *)(uintptr_t)(*(uint32_t *)((uintptr_t)(*thAt<0xa0, uint32_t>(this)) + 0x5c)))->GetVehicleManager();
+    uVar1 = (uint32_t)((Ogre::PhysXScene *)(uintptr_t)(*(uint32_t *)(worldSlotOf(*thAt<0xa0, uint32_t>(this)) + 0x5c)))->GetVehicleManager();
     ((Ogre::VehicleArticulationManager *)(uintptr_t)uVar1)->setFocusVehicleArticulation((Ogre::VehicleArticulation *)(uintptr_t)(*thAt<0x224, uint32_t>(this)));
   }
   return;
@@ -324,11 +338,11 @@ void VehicleAssembleLocoMotion::unsetFocus()
   uint32_t uVar1;
 
   if ((*thAt<0x1a4, int32_t>(this)) != 0) {
-    uVar1 = (uint32_t)((Ogre::PhysXScene *)(uintptr_t)(*(uint32_t *)((uintptr_t)(*thAt<0xa0, uint32_t>(this)) + 0x5c)))->GetVehicleManager();
+    uVar1 = (uint32_t)((Ogre::PhysXScene *)(uintptr_t)(*(uint32_t *)(worldSlotOf(*thAt<0xa0, uint32_t>(this)) + 0x5c)))->GetVehicleManager();
     ((Ogre::VehicleManager *)(uintptr_t)uVar1)->setFocusVehicle((physx::PxVehicleWheels *)0);
   }
   if ((*thAt<0x224, int32_t>(this)) != 0) {
-    uVar1 = (uint32_t)((Ogre::PhysXScene *)(uintptr_t)(*(uint32_t *)((uintptr_t)(*thAt<0xa0, uint32_t>(this)) + 0x5c)))->GetVehicleManager();
+    uVar1 = (uint32_t)((Ogre::PhysXScene *)(uintptr_t)(*(uint32_t *)(worldSlotOf(*thAt<0xa0, uint32_t>(this)) + 0x5c)))->GetVehicleManager();
     ((Ogre::VehicleArticulationManager *)(uintptr_t)uVar1)->setFocusVehicleArticulation((Ogre::VehicleArticulation *)0);
   }
   return;

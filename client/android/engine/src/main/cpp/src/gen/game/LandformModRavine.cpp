@@ -38,11 +38,20 @@ void LandformModRavine::recursiveModify(World*, int, int, int, int, ChunkGenData
 }
 
 // ---- getEllipseY @ 00e11fb4
+// 原库 ldrd r0,r1,[r0,#0x38]: 一次读 8 字节. 宿主上该字段拆成两个 4 字节半字(见头文件),
+// thAt<0x38> 在 v7 指 +0x38, 在 a64 指 +0x3c, 都正好落在低半字上, 8 字节整读覆盖高低两半.
 undefined8 LandformModRavine::getEllipseY()
 {
   return (*(unsigned long long *)((char *)thAt<0x38>(this)));
 }
 
+// 宿主类偏移: 半字字段在两种 ABI 下都只允许 vptr 宽度差(原库 +4).
+static_assert(offsetof(LandformModRavine, f0038_lo_u32) == (sizeof(void*) == 8 ? 0x3c : 0x38),
+              "f0038 低半字偏移不符");
+static_assert(offsetof(LandformModRavine, f0038_hi_u32) == (sizeof(void*) == 8 ? 0x40 : 0x3c),
+              "f0038 高半字偏移不符");
+static_assert(sizeof(void*) == 8 ? sizeof(LandformModRavine) == 72 : sizeof(LandformModRavine) == 64,
+              "LandformModRavine 原库 sizeof 64, 宿主只允许 vptr 宽度差");
 static_assert(sizeof(LandformModRavine_layout32) == 64, "sizeof mismatch for LandformModRavine");
 static_assert(offsetof(LandformModRavine_layout32, f0000_vfptr) == 0, "offset mismatch");
 static_assert(offsetof(LandformModRavine_layout32, f0030_u32) == 48, "offset mismatch");

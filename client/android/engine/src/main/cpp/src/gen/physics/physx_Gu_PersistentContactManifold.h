@@ -24,14 +24,14 @@ public:
   void addManifoldContactsToContactBuffer(physx::Gu::ContactBuffer&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::PsTransformV const&, physx::shdfnd::aos::FloatV const&, physx::shdfnd::aos::FloatV const&);  // 0x015d35a0
   void addManifoldPoint(physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec4V const&, physx::shdfnd::aos::FloatV const&);  // 0x015d547c
   void addManifoldPoint2(physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec4V const&, physx::shdfnd::aos::FloatV const&);  // 0x015d553c
-  void drawLine(physx::Cm::RenderOutput&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, unsigned int);  // 0x015d04d0
+  static void drawLine(physx::Cm::RenderOutput&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, unsigned int);  // 0x015d04d0
   void drawManifold(physx::Cm::RenderOutput&, physx::shdfnd::aos::PsTransformV const&, physx::shdfnd::aos::PsTransformV const&);  // 0x015d01e4
   void drawManifold(physx::Cm::RenderOutput&, physx::shdfnd::aos::PsTransformV const&, physx::shdfnd::aos::PsTransformV const&, physx::shdfnd::aos::FloatV const&);  // 0x015d023c
   void drawManifold(physx::Gu::PersistentContact const&, physx::Cm::RenderOutput&, physx::shdfnd::aos::PsTransformV const&, physx::shdfnd::aos::PsTransformV const&);  // 0x015d02a4
   void drawPoint(physx::Cm::RenderOutput&, physx::shdfnd::aos::Vec3V const&, float, unsigned int);  // 0x015d02bc
   void drawPolygon(physx::Cm::RenderOutput&, physx::shdfnd::aos::PsMatTransformV const&, physx::shdfnd::aos::Vec3V*, unsigned int, unsigned int);  // 0x015d0b80
   void drawPolygon(physx::Cm::RenderOutput&, physx::shdfnd::aos::PsTransformV const&, physx::shdfnd::aos::Vec3V*, unsigned int, unsigned int);  // 0x015d0660
-  void drawTriangle(physx::Cm::RenderOutput&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, unsigned int);  // 0x015d0584
+  static void drawTriangle(physx::Cm::RenderOutput&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, physx::shdfnd::aos::Vec3V const&, unsigned int);  // 0x015d0584
   void recordWarmStart(unsigned char*, unsigned char*, unsigned char&);  // 0x015d0eac
   void reduceBatchContacts(physx::Gu::PersistentContact const*, unsigned int, float);  // 0x015d45c0
   void reduceBatchContacts2(physx::Gu::PersistentContact const*, unsigned int);  // 0x015d5000

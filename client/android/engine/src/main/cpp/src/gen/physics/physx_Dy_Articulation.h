@@ -69,7 +69,7 @@ public:
   void computeUnconstrainedVelocities(physx::Dy::ArticulationSolverDesc const&, float, physx::PxConstraintAllocator&, physx::PxSolverConstraintDesc*, unsigned int&, physx::PxVec3 const&, unsigned long long, physx::Cm::SpatialVectorF*, physx::Cm::SpatialVectorF*);  // 0x01201cac
   void computeUnconstrainedVelocitiesInternal(physx::Dy::ArticulationSolverDesc const&, float, physx::PxVec3 const&, unsigned long long, physx::Dy::FsInertia*, physx::Dy::ArticulationJointTransforms*, physx::Dy::PxcFsScratchAllocator&);  // 0x012011c8
   void computeUnconstrainedVelocitiesTGS(physx::Dy::ArticulationSolverDesc const&, float, physx::PxVec3 const&, unsigned long long, physx::Cm::SpatialVectorF*, physx::Cm::SpatialVectorF*);  // 0x01201d54
-  void deltaMotionToMotionVelocity(physx::Dy::ArticulationSolverDesc const&, float);  // 0x011e9f8c
+  static void deltaMotionToMotionVelocity(physx::Dy::ArticulationSolverDesc const&, float);  // 0x011e9f8c
   int getFsDataSize(unsigned int);  // 0x011f08ec
   int getLtbDataSize(unsigned int);  // 0x011f08fc
   float getResistance(float);  // 0x011f22f0
@@ -78,7 +78,7 @@ public:
   void prepareLtbMatrix(physx::Dy::FsData&, physx::Dy::FsInertia const*, physx::PxTransform const*, physx::Dy::ArticulationJointTransforms const*, float);  // 0x011f2304
   void recordDeltaMotion(physx::Dy::ArticulationSolverDesc const&, float, physx::Cm::SpatialVectorF*);  // 0x011eb7bc
   void saveVelocity(physx::Dy::ArticulationSolverDesc const&, physx::Cm::SpatialVectorF*);  // 0x011f3f90
-  void saveVelocityTGS(physx::Dy::ArticulationSolverDesc const&, float);  // 0x011f4028
+  static void saveVelocityTGS(physx::Dy::ArticulationSolverDesc const&, float);  // 0x011f4028
   void setInertia(physx::Dy::FsInertia&, physx::PxsBodyCore const&, physx::PxTransform const&);  // 0x011f0908
   void setJointTransforms(physx::Dy::ArticulationJointTransforms&, physx::PxTransform const&, physx::PxTransform const&, physx::Dy::ArticulationJointCore const&);  // 0x011f1048
   int setupSolverConstraintsTGS(physx::Dy::ArticulationSolverDesc const&, physx::PxcConstraintBlockStream&, physx::PxSolverConstraintDesc*, float, float, float, unsigned int&, physx::PxsConstraintBlockManager&, physx::Cm::SpatialVectorF*);  // 0x0127f9f8

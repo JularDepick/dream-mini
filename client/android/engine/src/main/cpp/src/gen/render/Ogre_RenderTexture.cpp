@@ -42,6 +42,9 @@ Ogre::RuntimeClass const* Ogre::RenderTexture::getRTTI() const
 
 // ---- getDesc @ 009f65b0 ----
 // 原库把 this+0x18..+0x30 的 7 个字依次写入输出描述的 +0..+0x18.
+// thAt<0x18> 在 v7 上落 +0x18(命中), 在 a64 上落 +0x1c; 而字段实际在 +0x24, 差 8,
+// 全部来自 Ogre::FixedString 的原生指针口径(见 src/ogre/core/OgreFixedString.h 头注).
+// 下面的断言钉住当前落点: FixedString 收窄成 4 字节槽时会立即失败, 提醒回到本站点。
 void Ogre::RenderTexture::getDesc(Ogre::TextureDesc& desc)
 
 {
@@ -110,7 +113,9 @@ Ogre::BaseObject* Ogre::RenderTexture::newObject()
 Ogre::RuntimeClass Ogre::RenderTexture::m_RTTI("RenderTexture", &Ogre::Texture::m_RTTI, 100, &Ogre::RenderTexture::newObject);
 
 static_assert(sizeof(Ogre::Ogre_RenderTexture_layout32) == 60, "sizeof mismatch for Ogre::RenderTexture");
-static_assert(sizeof(void*) == 8 ? sizeof(Ogre::RenderTexture) == 80 : sizeof(Ogre::RenderTexture) == 60,
+static_assert(offsetof(Ogre::RenderTexture, f0018_u32) == (sizeof(void*) == 8 ? 0x24 : 0x18),
+              "f0018 落点不符");
+static_assert(sizeof(void*) == 8 ? sizeof(Ogre::RenderTexture) == 72 : sizeof(Ogre::RenderTexture) == 60,
               "RenderTexture 原库 new 尺寸 60 字节, 宿主机只允许 vptr 宽度差");
 static_assert(offsetof(Ogre::Ogre_RenderTexture_layout32, f0014_u32) == 20, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_RenderTexture_layout32, f0018_u32) == 24, "offset mismatch");

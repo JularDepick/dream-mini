@@ -15,6 +15,34 @@
 #include "gen/physics/physx_Gu_SinglePersistentContactManifold.h"
 #include "gen/render/Ogre_PhysXScene.h"
 
+namespace {
+
+/* 原库把叶/节点记录按固定步长连续存放, 记录头部是若干连续 4 字节 float.
+ * 记录基址存在 4 字节指针槽里 (原库是 32 位地址), 宿主侧经侧表解码成真指针. */
+void scaleRecordSpan(void* base, int count, int strideBytes, int floatCount, float factor)
+{
+  unsigned char* record = static_cast<unsigned char*>(base);
+  for (int i = 0; i < count; ++i, record += strideBytes)
+  {
+    float* value = reinterpret_cast<float*>(record);
+    for (int k = 0; k < floatCount; ++k)
+    {
+      value[k] *= factor;
+    }
+  }
+}
+
+/* 0x01187f50 的取证: 顶点记录 0x0c 字节 (3 个 float, 条数 f0028_u32, 基址 f002c_u32);
+ * 叶记录 0x20 字节 / 节点记录 0x2c 字节 (头部都是 6 个 float), 记数与基址同 AABB 族. */
+const int kVertexRecordBytes = 0x0c;
+const int kVertexFloats = 3;
+const int kLeafRecordBytes = 0x20;
+const int kNodeRecordBytes = 0x2c;
+const int kBoxFloats = 6;
+
+}  // namespace
+
+
 ozcollide::AABBTreePoly::AABBTreePoly()
 {
 }
@@ -53,8 +81,29 @@ undefined4 ozcollide::AABBTreePoly::saveBinary(ozcollide::DataOut&)
   return (undefined4)0;
 }
 
-void ozcollide::AABBTreePoly::scale(float)
+/* ---- scale @ 0x01187f50 ----
+ * 原库按三段顺序缩放: 顶点数组 (f0028_u32 条, 基址 f002c_u32, 3 个 float) ->
+ * 叶记录数组 (f0004_u32 条, +0x08 指针槽, 6 个 float) -> 节点记录数组 (f000c_u32 条, f0024_u32, 6 个 float). */
+void ozcollide::AABBTreePoly::scale(float factor)
 {
+  const int vertexCount = static_cast<int>(f0028_u32);
+  if (vertexCount > 0)
+  {
+    void* const vertexBase = physx_rt::ptrSlotGet(f002c_u32);
+    scaleRecordSpan(vertexBase, vertexCount, kVertexRecordBytes, kVertexFloats, factor);
+  }
+  const int leafCount = static_cast<int>(f0004_u32);
+  if (leafCount > 0)
+  {
+    void* const leafBase = physx_rt::ptrSlotGet(*thAt<0x08, uint32_t>(this));
+    scaleRecordSpan(leafBase, leafCount, kLeafRecordBytes, kBoxFloats, factor);
+  }
+  const int nodeCount = static_cast<int>(f000c_u32);
+  if (nodeCount > 0)
+  {
+    void* const nodeBase = physx_rt::ptrSlotGet(f0024_u32);
+    scaleRecordSpan(nodeBase, nodeCount, kNodeRecordBytes, kBoxFloats, factor);
+  }
 }
 
 // ---- getMemoryConsumption @ 0x01187f30

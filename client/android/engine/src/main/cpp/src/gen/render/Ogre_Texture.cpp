@@ -74,6 +74,11 @@ Ogre::RuntimeClass Ogre::Texture::m_RTTI("Texture", &Ogre::Resource::m_RTTI, 100
 static_assert(sizeof(Ogre::Ogre_Texture_layout32) == 0x18, "sizeof mismatch for Ogre::Texture");
 static_assert(sizeof(void*) == 8 ? sizeof(Ogre::Texture) == 40 : sizeof(Ogre::Texture) == 24,
               "Texture 原库 new 尺寸 24 字节, 宿主机只允许 vptr 宽度差");
+// mDebugVptr 是 4 字节槽, v7 与 a64 下槽宽均为 4 字节. a64 上它落 +0x20 而非镜像期望的 +0x18,
+// 差额 +8 全部来自 基类 Ogre::Resource 的 Ogre::FixedString 成员: 其 char* 在 a64 上 8 字节, 把 mName 推到 +0x10 并带出对齐填充.
+// 该残留属 Ogre 链其他指针成员那一批, 本批只收口 mDebugVptr 的 4 字节槽宽.
+static_assert(offsetof(Ogre::Texture, mDebugVptr) == (sizeof(void*) == 8 ? 0x20 : 0x14),
+              "mDebugVptr 槽位偏移不符");
 static_assert(offsetof(Ogre::Ogre_Texture_layout32, refCount) == 0x04, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Texture_layout32, name) == 0x08, "offset mismatch");
 static_assert(offsetof(Ogre::Ogre_Texture_layout32, flag0c) == 0x0c, "offset mismatch");

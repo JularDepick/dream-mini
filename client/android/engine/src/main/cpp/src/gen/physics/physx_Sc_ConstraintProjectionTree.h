@@ -21,7 +21,7 @@ public:
   void projectPoseForTree(physx::Sc::ConstraintGroupNode&, _cg_tmpl_physx_shdfnd_Array_physx_Sc_BodySim_physx_shdfnd_ReflectionAllocator_physx_Sc_BodySim);  // 0x0128f350
   int projectionTreeBuildStep(physx::Sc::ConstraintGroupNode&, physx::Sc::ConstraintSim*, physx::Sc::ConstraintGroupNode**);  // 0x0128f1c4
   void purgeProjectionTrees(physx::Sc::ConstraintGroupNode&);  // 0x0128f2e0
-  void rankConstraint(physx::Sc::ConstraintSim&, physx::Sc::BodyRank&, unsigned int&, unsigned int&);  // 0x0128f034
+  static void rankConstraint(physx::Sc::ConstraintSim&, physx::Sc::BodyRank&, unsigned int&, unsigned int&);  // 0x0128f034
   // ---- no field evidence: placeholder storage ----
   unsigned char _opaque[0x50];
 };

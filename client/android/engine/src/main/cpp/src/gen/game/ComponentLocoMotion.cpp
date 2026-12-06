@@ -4,6 +4,19 @@
 #include "gen/render/Ogre_PhysXScene.h"
 #include "gen/th_abi.h"
 #include "gen/game/Ogre.h"
+#include "game/gp8_rt.h"
+#include "gen/physics/physx_ptr_slot.h"
+
+namespace {
+
+// ---- 0xa0 的 4 字节世界指针槽 (ActorLocoMotion::fld_0xa0) ----
+// 写点在 game/ActorLocoMotion.cpp (fld_0xa0_ptr), 与那里同一张表.
+inline uintptr_t worldSlotOf(unsigned int const &slot)
+{
+  return gpGetPtrSlot(slot);
+}
+
+}  // namespace
 
 // ---- ComponentLocoMotion @ 00d79790 ----
 ComponentLocoMotion::ComponentLocoMotion()
@@ -23,10 +36,11 @@ void ComponentLocoMotion::attachPhysActor(int)
 
 void ComponentLocoMotion::detachPhysActor()
 {
-  uint32_t const actor = *thAt<0xf4, uint32_t>(this);
+  Ogre::RigidBaseActor *const actor =
+      reinterpret_cast<Ogre::RigidBaseActor *>(physx_rt::ptrSlotGet(*thAt<0xf4, uint32_t>(this)));
   if (actor != 0) {
-    reinterpret_cast<Ogre::PhysXScene *>((uintptr_t)(*(uint32_t *)((uintptr_t)*thAt<0xa0, uint32_t>(this) + 0x5c)))->DeleteRigidActor(reinterpret_cast<Ogre::RigidBaseActor *>((uintptr_t)actor));
-    *thAt<0xf4, uint32_t>(this) = 0;
+    reinterpret_cast<Ogre::PhysXScene *>((uintptr_t)(*(uint32_t *)(worldSlotOf(*thAt<0xa0, uint32_t>(this)) + 0x5c)))->DeleteRigidActor(actor);
+    physx_rt::ptrSlotSet(*thAt<0xf4, uint32_t>(this), 0);
   }
 }
 
@@ -39,7 +53,7 @@ void ComponentLocoMotion::detachPhysJoint()
 {
   uintptr_t const joint = (uintptr_t)(*thAt<0x1a4, uint32_t>(this));
   if (joint) {
-    reinterpret_cast<Ogre::PhysXScene *>((uintptr_t)(*(uint32_t *)((uintptr_t)(*thAt<0xa0, uint32_t>(this)) + 0x5c)))->DeleteJoint(reinterpret_cast<Ogre::Joint *>((uintptr_t)joint));
+    reinterpret_cast<Ogre::PhysXScene *>((uintptr_t)(*(uint32_t *)(worldSlotOf(*thAt<0xa0, uint32_t>(this)) + 0x5c)))->DeleteJoint(reinterpret_cast<Ogre::Joint *>((uintptr_t)joint));
     *thAt<0x1a4, uint32_t>(this) = 0;
   }
 }

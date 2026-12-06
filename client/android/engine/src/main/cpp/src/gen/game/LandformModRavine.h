@@ -17,10 +17,12 @@ public:
   virtual void recursiveModify(World*, int, int, int, int, ChunkGenData&);  // vt[2]
   virtual undefined8 getEllipseY();  // vt[3]
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[44];
-  unsigned int f0030_u32;  // high
-  unsigned char _pad_0034[4];
-  unsigned long long f0038_u64;  // guess
+  // 基类 LandformModCaves 原库 sizeof 52 (0x34); 前缀字段属基类, 本类不再重复声明.
+  unsigned char _pad_0034[4];  // 原库 +0x34..+0x37, 8 字节字段的对齐填充
+  // 原库 +0x38 是 8 字节宽字段. aarch64 上基类子对象到 0x38 为止, 8 字节对齐会把它推到 +0x40, 与 thAt<0x38> 的 +0x3c 差 4 字节;
+  // 因此按两个 4 字节半字声明, 两 ABI 都落在原库偏移加 vptr 宽度差上. getEllipseY 按 8 字节整值读取.
+  unsigned int f0038_lo_u32;  // low half
+  unsigned int f0038_hi_u32;  // high half
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

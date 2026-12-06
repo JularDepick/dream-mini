@@ -8,6 +8,37 @@
 
 #include <stddef.h>
 
+
+#include "gen/physics/physx_Sc_Scene.h"
+#include "gen/physics/physx_fpu.h"
+
+#include <stdint.h>
+
+namespace {
+
+/* 求解上下文视图: 本批只用到 +0xa8 的约束行表 4 字节指针槽.
+ * 证据: ConstraintSim::needsProjection 走同一条 (+0x30 -> +0x3ec -> +0xa8) 取行表, 行号在 sim+0x28.
+ * 行记录步长 0x20: +0x00..+0x08 线性冲量三分量, +0x10..+0x18 角冲量三分量. */
+struct ConstraintRowTable32
+{
+  unsigned char _pad_0000[0xa8];
+  unsigned int mRows;  // +0xa8 约束行表基址 (4 字节指针槽)
+};
+
+struct ConstraintImpulseRow32
+{
+  float mLinear[3];       // +0x00
+  unsigned char _pad_000c[4];
+  float mAngular[3];      // +0x10
+  unsigned char _pad_001c[4];
+};
+
+static_assert(offsetof(ConstraintRowTable32, mRows) == 0xa8, "ConstraintRowTable32 +0xa8");
+static_assert(offsetof(ConstraintImpulseRow32, mAngular) == 0x10, "ConstraintImpulseRow32 +0x10");
+static_assert(sizeof(ConstraintImpulseRow32) == 0x20, "ConstraintImpulseRow32 行步长");
+
+}  // namespace
+
 physx::Sc::ConstraintCore::ConstraintCore()
 {
 }
@@ -37,8 +68,40 @@ void physx::Sc::ConstraintCore::getBreakForce(float& linear, float& angular)
   angular = mBreakForceAngular;
 }
 
-void physx::Sc::ConstraintCore::getForce(physx::PxVec3&, physx::PxVec3&)
+/* ---- getForce @ 0x0128d7d4 ----
+ * 原库: 约束模拟槽 (+0x3c) 为空时把两个出参共六个分量清零后返回; 否则
+ *   场景 = sim+0x30, 行乘子 = 场景+0x43c (float 槽), 行表 = (场景+0x3ec)+0xa8,
+ *   行号 = sim+0x28, 行记录步长 0x20 (线性冲量 +0x00.., 角冲量 +0x10..), 六个分量各乘一次行乘子.
+ * 同族旁证: ConstraintSim::needsProjection 用同一条链与同一个行号读 0x20 字节行记录. */
+void physx::Sc::ConstraintCore::getForce(physx::PxVec3& linear, physx::PxVec3& angular)
 {
+  physx::Sc::ConstraintSim* const sim =
+      static_cast<physx::Sc::ConstraintSim*>(physx_rt::ptrSlotGet(mConstraintSim));
+  if (sim == nullptr)
+  {
+    linear.x = 0.0f;
+    linear.y = 0.0f;
+    linear.z = 0.0f;
+    angular.x = 0.0f;
+    angular.y = 0.0f;
+    angular.z = 0.0f;
+    return;
+  }
+  unsigned char const* const simBytes = reinterpret_cast<unsigned char const*>(sim);
+  physx::Sc::Scene* const scene = static_cast<physx::Sc::Scene*>(
+      physx_rt::ptrSlotGet(*reinterpret_cast<uint32_t const*>(simBytes + 0x30)));
+  ConstraintRowTable32 const* const rows =
+      static_cast<ConstraintRowTable32 const*>(physx_rt::ptrSlotGet(scene->f03ec_ptr));
+  const int rowIndex = *reinterpret_cast<int const*>(simBytes + 0x28);
+  ConstraintImpulseRow32 const* const row =
+      static_cast<ConstraintImpulseRow32 const*>(physx_rt::ptrSlotGet(rows->mRows)) + rowIndex;
+  const float factor = physx_fpu::toFloat(scene->f043c_u32);
+  linear.x = row->mLinear[0] * factor;
+  linear.y = row->mLinear[1] * factor;
+  linear.z = row->mLinear[2] * factor;
+  angular.x = row->mAngular[0] * factor;
+  angular.y = row->mAngular[1] * factor;
+  angular.z = row->mAngular[2] * factor;
 }
 
 int physx::Sc::ConstraintCore::getPxConstraint()

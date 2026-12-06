@@ -40,7 +40,7 @@ public:
   // ---- static data members ----
   static Ogre::RuntimeClass m_RTTI;
   // ---- fields (具名成员, 原库 32 位偏移以注释为准) ----
-  void* mDebugVptr;                  // 原库 +0x14: DebugObject 二级基类子对象虚指针.
+  unsigned int mDebugVptr;           // 原库 +0x14: DebugObject 二级基类子对象虚指针, 4 字节槽.
 };
 
 // 32 位目标布局: sizeof 与每个字段偏移在 .cpp 里断言.
