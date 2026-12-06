@@ -2,6 +2,7 @@
 // class: HttpFileUpDownMgr
 #include "gen/net/HttpFileUpDownMgr.h"
 #include "gen/net/netrt.h"
+#include "gen/audio/audio_rt.h"
 #include "gen/render/Ogre_OSEvent.h"
 
 // ---- HttpFileUpDownMgr @ 0084d06c
@@ -48,7 +49,7 @@ HttpFileUpDownMgr::HttpFileUpDownMgr()
   iStack_30 = 0;
   iStack_2c = 0;
   iStack_50 = 0;
-  __unres(&iStack_50,0);
+  audio_rt::deque_init(*(audio_rt::Deque *)&iStack_50,4);
   __nf<uint32_t>(this, 0x44) = 0;
   __nf<uint32_t>(this, 0x48) = 0;
   __nf<uint32_t>(this, 0x4c) = 0;
@@ -59,7 +60,7 @@ HttpFileUpDownMgr::HttpFileUpDownMgr()
   __nf<uint32_t>(this, 0x60) = 0;
   __nf<uint32_t>(this, 0x64) = 0;
   __nf<uint32_t>(this, 0x68) = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 68),0);
+  audio_rt::deque_init(*(audio_rt::Deque *)((uintptr_t)this + 0x44),4);
   if (iStack_50 != 0) {
   iVar1 = __nf<uint32_t>(this, 0x4c);
   puVar9 = (uintptr_t)__nf<uint32_t>(this, 0x58);

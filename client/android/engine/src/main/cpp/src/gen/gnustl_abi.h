@@ -254,6 +254,107 @@ inline uint32_t rb_next(uint32_t node)
   return p;
 }
 
+// std::_Rb_tree::_M_erase 的值平凡形态: 节点值没有析构语义 (POD 键值或键值对),
+// 先递归删右子树, 再释放本节点并沿左链下降.
+// 原库形态是成员函数 _M_erase(_Rb_tree_node_base *x), 首参是 _Rb_tree 的 this;
+// 无状态分配器不参与节点释放, 因此 tree 只保留调用形态, 不参与计算.
+inline void rb_erase_trivial(uint32_t tree, uint32_t x)
+{
+  (void)tree;
+  while (x != 0) {
+    rb_erase_trivial(tree, *(uint32_t *)(uintptr_t)(x + 0xc));
+    uint32_t left = *(uint32_t *)(uintptr_t)(x + 8);
+    ::operator delete((void *)(uintptr_t)x);
+    x = left;
+  }
+}
+
+// COW string 的三路比较: 先按较短长度 memcmp, 再比长度差 (std::string::compare 语义).
+inline int rb_str_compare(uint32_t a, uint32_t b)
+{
+  uint32_t la = length(a);
+  uint32_t lb = length(b);
+  uint32_t n = la < lb ? la : lb;
+  int c = n ? ::memcmp(data(a), data(b), n) : 0;
+  if (c != 0) {
+    return c;
+  }
+  if (la == lb) {
+    return 0;
+  }
+  return la < lb ? -1 : 1;
+}
+
+// std::_Rb_tree<string, pair<string const, T>>::find 的实例 (原库 0x00676918, 130 字节).
+// 反汇编证据 (temp/r76rbtree/find_dis.txt): 哨兵 = tree + 4, 根 = 哨兵的父槽 = tree + 8,
+// 键槽 = 节点 + 0x10, 左 = +8, 右 = +0xc; 键比较按 COW string 的 length + memcmp 化简,
+// 未命中返回哨兵本身 (即 end 迭代器).
+inline uint32_t rb_find_str(uint32_t tree, uint32_t key_slot)
+{
+  uint32_t const header = tree + 4;
+  uint32_t const key = *(uint32_t *)(uintptr_t)key_slot;
+  uint32_t x = *(uint32_t *)(uintptr_t)(header + 4);
+  uint32_t y = header;
+  while (x != 0) {
+    if (rb_str_compare(*(uint32_t *)(uintptr_t)(x + 0x10), key) < 0) {
+      x = *(uint32_t *)(uintptr_t)(x + 0xc);
+    }
+    else {
+      y = x;
+      x = *(uint32_t *)(uintptr_t)(x + 8);
+    }
+  }
+  if (y == header) {
+    return header;
+  }
+  if (rb_str_compare(key, *(uint32_t *)(uintptr_t)(y + 0x10)) < 0) {
+    return header;
+  }
+  return y;
+}
+
+// std::_Rb_tree<string, pair<string const, T>>::_M_erase 的节点销毁形态:
+// 先递归删右子树, 再释放本节点的键 string 引用并 operator delete, 沿左链下降.
+// 原库 0x00730b24 / 0x0085161c (各 104 字节) 逐条证实: [x+0x10] 是键槽, 释放后删节点.
+inline void rb_erase_str_key(uint32_t tree, uint32_t x)
+{
+  (void)tree;
+  while (x != 0) {
+    rb_erase_str_key(tree, *(uint32_t *)(uintptr_t)(x + 0xc));
+    uint32_t left = *(uint32_t *)(uintptr_t)(x + 8);
+    dispose(*(uint32_t *)(uintptr_t)(x + 0x10));
+    ::operator delete((void *)(uintptr_t)x);
+    x = left;
+  }
+}
+
+// std::_Rb_tree<int, int, _Identity<int>>::find 的实例 (原库 0x00851f30, 144 字节).
+// 布局与 rb_find_str 相同 (哨兵 tree + 4, 根 tree + 8, 键槽节点 + 0x10, 左 +8, 右 +0xc),
+// 区别只在键是 4 字节 int, 比较直接用有符号整数序.
+inline uint32_t rb_find_int(uint32_t tree, uint32_t key_slot)
+{
+  uint32_t const header = tree + 4;
+  int32_t const key = *(int32_t *)(uintptr_t)key_slot;
+  uint32_t x = *(uint32_t *)(uintptr_t)(header + 4);
+  uint32_t y = header;
+  while (x != 0) {
+    if (*(int32_t *)(uintptr_t)(x + 0x10) < key) {
+      x = *(uint32_t *)(uintptr_t)(x + 0xc);
+    }
+    else {
+      y = x;
+      x = *(uint32_t *)(uintptr_t)(x + 8);
+    }
+  }
+  if (y == header) {
+    return header;
+  }
+  if (key < *(int32_t *)(uintptr_t)(y + 0x10)) {
+    return header;
+  }
+  return y;
+}
+
 // shared_ptr 控制块引用计数递减, 归零释放控制块.
 inline void shared_dec(uint32_t obj)
 {

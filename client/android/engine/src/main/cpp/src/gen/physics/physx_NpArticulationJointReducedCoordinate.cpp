@@ -183,8 +183,8 @@ void physx::NpArticulationJointReducedCoordinate::setFrictionCoefficient(float v
   {
     if (state == 2u)
     {
-      scene = reinterpret_cast<physx::Scb::Scene*>(
-          *reinterpret_cast<unsigned int*>(thAt<0x08>(this)));
+      scene = static_cast<physx::Scb::Scene*>(
+          physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
       if (*thAt<0x12b1, const unsigned char>(scene) == 0)
       {
         *thAt<0x110, unsigned int>(this) = value;
@@ -199,11 +199,11 @@ void physx::NpArticulationJointReducedCoordinate::setFrictionCoefficient(float v
   }
   else
   {
-    scene = reinterpret_cast<physx::Scb::Scene*>(
-        *reinterpret_cast<unsigned int*>(thAt<0x08>(this)));
+    scene = static_cast<physx::Scb::Scene*>(
+        physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
   }
-  unsigned char* stream = reinterpret_cast<unsigned char*>(
-      *reinterpret_cast<unsigned int*>(thAt<0x10>(this)));
+  unsigned char* stream = static_cast<unsigned char*>(
+      physx_rt::ptrSlotGet(*thAt<0x10, unsigned int>(this)));
   if (stream == 0)
   {
     stream = reinterpret_cast<unsigned char*>(scene->getStream(
@@ -225,8 +225,45 @@ undefined4 physx::NpArticulationJointReducedCoordinate::getFrictionCoefficient()
   return *reinterpret_cast<const unsigned int*>(static_cast<const unsigned char*>(physx_rt::ptrSlotGet(mCore)) + 0x5c);
 }
 
-void physx::NpArticulationJointReducedCoordinate::setMaxJointVelocity(float)
+// ---- setMaxJointVelocity @ 0x0139c400 ----
+void physx::NpArticulationJointReducedCoordinate::setMaxJointVelocity(float value)
 {
+  const unsigned int state = (mFlags >> 30) & 3u;
+  physx::Scb::Scene* scene = 0;
+  if (state != 3u)
+  {
+    if (state == 2u)
+    {
+      scene = static_cast<physx::Scb::Scene*>(
+          physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
+      if (*thAt<0x12b1, const unsigned char>(scene) == 0)
+      {
+        *thAt<0x120, unsigned int>(this) = value;
+        return;
+      }
+    }
+    else
+    {
+      *thAt<0x120, unsigned int>(this) = value;
+      return;
+    }
+  }
+  else
+  {
+    scene = static_cast<physx::Scb::Scene*>(
+        physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
+  }
+  unsigned char* stream = static_cast<unsigned char*>(
+      physx_rt::ptrSlotGet(*thAt<0x10, unsigned int>(this)));
+  if (stream == 0)
+  {
+    stream = reinterpret_cast<unsigned char*>(scene->getStream(
+        static_cast<physx::ScbType::Enum>((mFlags & 0x0f000000u) >> 24)));
+    physx_rt::ptrSlotSet(*thAt<0x10, unsigned int>(this), stream);
+  }
+  *reinterpret_cast<unsigned int*>(stream + 0x60) = reinterpret_cast<const unsigned int&>(value);
+  scene->scheduleForUpdate(*thAt<0x08, physx::Scb::Base>(this));
+  mFlags |= 0x80u;
 }
 
 // ---- getMaxJointVelocity @ 0x0139bbb0 ----

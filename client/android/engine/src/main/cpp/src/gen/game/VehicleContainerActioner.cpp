@@ -88,9 +88,74 @@ void VehicleContainerActioner::ExecuteLine_TResolute(VehicleContainerMecha*, Veh
 {
 }
 
-uint VehicleContainerActioner::FindActiveLine(int, bool, bool)
+// ---- FindActiveLine @ 00d88528 ----
+// 原库: 0x5c/0x60 求元素数; 为 1 时按 0x80 标志返回首元素; <0x40 时按 a1 前进
+// (a2 决定方向位, a3 决定是否读 0x80 标志), 用 0x6c 哨兵 / 0x70 根的红黑树判占用,
+// 全程保留原库的无符号位运算与 0x42 边界判据.
+uint VehicleContainerActioner::FindActiveLine(int a1, bool a2, bool a3)
 {
-  return (uint)0;
+  uint32_t count = (uint32_t)((int32_t)*thAt<0x60, uint32_t>(this) -
+                              (int32_t)*thAt<0x5c, uint32_t>(this)) >> 2;
+  if (count == 1) {
+    if (*thAt<0x80, uint8_t>(this) != 0) {
+      return *(uint32_t *)(uintptr_t)*thAt<0x5c, uint32_t>(this);
+    }
+  } else if (count < 0x40) {
+    uint32_t step = (uint32_t)(-(int32_t)(a2 ? 1 : 0)) | 1u;
+    uint8_t flag = 0;
+    if (!a3) {
+      flag = *thAt<0x80, uint8_t>(this);
+    }
+    uint32_t cur = (uint32_t)a1 + step;
+    if (cur + 1 < 0x42) {
+      for (;;) {
+        uint32_t cand = (uint32_t)(-(int32_t)(flag == 0 ? 1 : 0)) | 0x40u;
+        if (cur != 0xffffffff) {
+          cand = cur;
+          if (cur == 0x40) {
+            cand = (uint32_t)((flag == 0 ? 1u : 0u) * 0x40u);
+          }
+        }
+        if (*thAt<0x70, uint32_t>(this) == 0) {
+          return cand;
+        }
+        uintptr_t sentinel = (uintptr_t)thAt<0x6c>(this);
+        uint32_t node = *thAt<0x70, uint32_t>(this);
+        uintptr_t prev = sentinel;
+        uintptr_t hit;
+        for (;;) {
+          while ((int32_t)cand <= *(int32_t *)((uintptr_t)node + 0x10)) {
+            hit = (uintptr_t)node;
+            prev = hit;
+            node = *(uint32_t *)(hit + 8);
+            if (*(uint32_t *)(hit + 8) == 0) {
+              goto walk_done;
+            }
+          }
+          {
+            uint32_t *right = reinterpret_cast<uint32_t *>((uintptr_t)node + 0xc);
+            hit = prev;
+            node = *right;
+            if (*right == 0) {
+              goto walk_done;
+            }
+          }
+        }
+      walk_done:
+        if (sentinel == hit) {
+          return cand;
+        }
+        if ((int32_t)cand < *(int32_t *)(hit + 0x10)) {
+          return cand;
+        }
+        cur = step + cand;
+        if (0x41 < cur + 1) {
+          return cand;
+        }
+      }
+    }
+  }
+  return 0xffffffffu;
 }
 
 // ---- FindNextActiveLine @ 0x00d87524 ----

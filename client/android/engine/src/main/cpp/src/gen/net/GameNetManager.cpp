@@ -2,6 +2,7 @@
 // class: GameNetManager
 #include "gen/net/GameNetManager.h"
 #include "gen/audio/audio_rt.h"
+#include "gen/gnustl_abi.h"
 #include "gen/net/netrt.h"
 #include "gen/net/UDPConnection.h"
 #include "gen/net/RoomClient.h"
@@ -810,23 +811,23 @@ GameNetManager::~GameNetManager()
   __unres(((uintptr_t)((uintptr_t)this) + 0x58));
   iVar3 = __nf<uint32_t>(this, 0x44);
   while (iVar3 != 0) {
-  __unres(((uintptr_t)((uintptr_t)this) + 0x3c),((uint32_t)__unres()));
-  iVar4 = ((uint32_t)__unres());
-  __unres(iVar3);
+  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)((uintptr_t)this + 0x3c), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar3, 0xc));
+  iVar4 = __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar3, 8);
+  ::operator delete((void *)(uintptr_t)(uint32_t)iVar3);
   iVar3 = iVar4;
   }
   iVar3 = __nf<uint32_t>(this, 0x28);
   while (iVar3 != 0) {
-  __unres(((uintptr_t)((uintptr_t)this) + 0x20),((uint32_t)__unres()));
-  iVar4 = ((uint32_t)__unres());
-  __unres(iVar3);
+  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)((uintptr_t)this + 0x20), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar3, 0xc));
+  iVar4 = __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar3, 8);
+  ::operator delete((void *)(uintptr_t)(uint32_t)iVar3);
   iVar3 = iVar4;
   }
   iVar3 = __nf<uint32_t>(this, 0x10);
   while (iVar3 != 0) {
-  __unres(((uintptr_t)((uintptr_t)this) + 2),((uint32_t)__unres()));
-  iVar4 = ((uint32_t)__unres());
-  __unres(iVar3);
+  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)((uintptr_t)this + 2), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar3, 0xc));
+  iVar4 = __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar3, 8);
+  ::operator delete((void *)(uintptr_t)(uint32_t)iVar3);
   iVar3 = iVar4;
   }
   return;
@@ -2673,9 +2674,9 @@ undefined4 GameNetManager::terminateMpGame()
   __nf<uint8_t>(this, 0x4) = 1;
   iVar1 = __nf<int32_t>(this, 0x10);
   while (iVar1 != 0) {
-  __unres(((uintptr_t)((uintptr_t)this) + 8),((uint32_t)__unres()));
-  iVar2 = ((uint32_t)__unres());
-  __unres(iVar1);
+  gnustl_abi::rb_erase_trivial((uint32_t)(uintptr_t)((uintptr_t)this + 8), __nf<uint32_t>((void *)(uintptr_t)(uint32_t)iVar1, 0xc));
+  iVar2 = __nf<int32_t>((void *)(uintptr_t)(uint32_t)iVar1, 8);
+  ::operator delete((void *)(uintptr_t)(uint32_t)iVar1);
   iVar1 = iVar2;
   }
   __nf<int32_t>(this, 0x14) = ((uintptr_t)((uintptr_t)this) + 0xc);

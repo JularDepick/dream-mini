@@ -3,6 +3,7 @@
 #include "gen/physics/physx_Cct_CharacterControllerManager.h"
 
 #include "gen/physics/physx_ptr_slot.h"
+#include "gen/physics/physx_Cct_SweepTest.h"
 #include "gen/physics/physx_Cm_RenderBuffer.h"
 #include "gen/th_abi.h"
 
@@ -164,8 +165,26 @@ void physx::Cct::CharacterControllerManager::onObstacleAdded(unsigned int, physx
 {
 }
 
-void physx::Cct::CharacterControllerManager::onObstacleRemoved(unsigned int)
+// ---- onObstacleRemoved @ 0x013fc238 ----
+// 原库: +0x48 是障碍数组长度, 为 0 直接返回; 否则遍历 +0x44 数组的每一项,
+// 对其 +0x58 处的 SweepTest 广播 handle, 直到计数追上长度.
+void physx::Cct::CharacterControllerManager::onObstacleRemoved(unsigned int handle)
 {
+  unsigned char* const self = reinterpret_cast<unsigned char*>(this);
+
+  if (*reinterpret_cast<int*>(self + 0x48) == 0)
+  {
+    return;
+  }
+  unsigned int index = 0;
+  do
+  {
+    const int offset = static_cast<int>(index) * 4;
+    index = index + 1u;
+    reinterpret_cast<physx::Cct::SweepTest*>(
+        *reinterpret_cast<int*>(*reinterpret_cast<int*>(self + 0x44) + offset) + 0x58)
+        ->onObstacleRemoved(handle);
+  } while (index < *reinterpret_cast<unsigned int*>(self + 0x48));
 }
 
 void physx::Cct::CharacterControllerManager::onObstacleUpdated(unsigned int, physx::PxObstacleContext const*)

@@ -118,6 +118,7 @@ void physx::NpArticulationJoint::setDriveType(physx::PxArticulationJointDriveTyp
 {
 }
 
+
 // ---- getDriveType @ 0x012c5e04 ----
 uint physx::NpArticulationJoint::getDriveType() const
 {
@@ -136,8 +137,8 @@ void physx::NpArticulationJoint::setStiffness(float value)
   {
     if (state == 2u)
     {
-      scene = reinterpret_cast<physx::Scb::Scene*>(
-          *reinterpret_cast<unsigned int*>(thAt<0x08>(this)));
+      scene = static_cast<physx::Scb::Scene*>(
+          physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
       if (*thAt<0x12b1, const unsigned char>(scene) == 0)
       {
         *thAt<0x144, unsigned int>(this) = value;
@@ -152,11 +153,11 @@ void physx::NpArticulationJoint::setStiffness(float value)
   }
   else
   {
-    scene = reinterpret_cast<physx::Scb::Scene*>(
-        *reinterpret_cast<unsigned int*>(thAt<0x08>(this)));
+    scene = static_cast<physx::Scb::Scene*>(
+        physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
   }
-  unsigned char* stream = reinterpret_cast<unsigned char*>(
-      *reinterpret_cast<unsigned int*>(thAt<0x10>(this)));
+  unsigned char* stream = static_cast<unsigned char*>(
+      physx_rt::ptrSlotGet(*thAt<0x10, unsigned int>(this)));
   if (stream == 0)
   {
     stream = reinterpret_cast<unsigned char*>(scene->getStream(
@@ -186,8 +187,8 @@ void physx::NpArticulationJoint::setDamping(float value)
   {
     if (state == 2u)
     {
-      scene = reinterpret_cast<physx::Scb::Scene*>(
-          *reinterpret_cast<unsigned int*>(thAt<0x08>(this)));
+      scene = static_cast<physx::Scb::Scene*>(
+          physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
       if (*thAt<0x12b1, const unsigned char>(scene) == 0)
       {
         *thAt<0x148, unsigned int>(this) = value;
@@ -202,11 +203,11 @@ void physx::NpArticulationJoint::setDamping(float value)
   }
   else
   {
-    scene = reinterpret_cast<physx::Scb::Scene*>(
-        *reinterpret_cast<unsigned int*>(thAt<0x08>(this)));
+    scene = static_cast<physx::Scb::Scene*>(
+        physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
   }
-  unsigned char* stream = reinterpret_cast<unsigned char*>(
-      *reinterpret_cast<unsigned int*>(thAt<0x10>(this)));
+  unsigned char* stream = static_cast<unsigned char*>(
+      physx_rt::ptrSlotGet(*thAt<0x10, unsigned int>(this)));
   if (stream == 0)
   {
     stream = reinterpret_cast<unsigned char*>(scene->getStream(
@@ -236,8 +237,8 @@ void physx::NpArticulationJoint::setInternalCompliance(float value)
   {
     if (state == 2u)
     {
-      scene = reinterpret_cast<physx::Scb::Scene*>(
-          *reinterpret_cast<unsigned int*>(thAt<0x08>(this)));
+      scene = static_cast<physx::Scb::Scene*>(
+          physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
       if (*thAt<0x12b1, const unsigned char>(scene) == 0)
       {
         *thAt<0x14c, unsigned int>(this) = value;
@@ -252,11 +253,11 @@ void physx::NpArticulationJoint::setInternalCompliance(float value)
   }
   else
   {
-    scene = reinterpret_cast<physx::Scb::Scene*>(
-        *reinterpret_cast<unsigned int*>(thAt<0x08>(this)));
+    scene = static_cast<physx::Scb::Scene*>(
+        physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
   }
-  unsigned char* stream = reinterpret_cast<unsigned char*>(
-      *reinterpret_cast<unsigned int*>(thAt<0x10>(this)));
+  unsigned char* stream = static_cast<unsigned char*>(
+      physx_rt::ptrSlotGet(*thAt<0x10, unsigned int>(this)));
   if (stream == 0)
   {
     stream = reinterpret_cast<unsigned char*>(scene->getStream(
@@ -286,8 +287,8 @@ void physx::NpArticulationJoint::setExternalCompliance(float value)
   {
     if (state == 2u)
     {
-      scene = reinterpret_cast<physx::Scb::Scene*>(
-          *reinterpret_cast<unsigned int*>(thAt<0x08>(this)));
+      scene = static_cast<physx::Scb::Scene*>(
+          physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
       if (*thAt<0x12b1, const unsigned char>(scene) == 0)
       {
         *thAt<0x150, unsigned int>(this) = value;
@@ -302,11 +303,11 @@ void physx::NpArticulationJoint::setExternalCompliance(float value)
   }
   else
   {
-    scene = reinterpret_cast<physx::Scb::Scene*>(
-        *reinterpret_cast<unsigned int*>(thAt<0x08>(this)));
+    scene = static_cast<physx::Scb::Scene*>(
+        physx_rt::ptrSlotGet(*thAt<0x08, unsigned int>(this)));
   }
-  unsigned char* stream = reinterpret_cast<unsigned char*>(
-      *reinterpret_cast<unsigned int*>(thAt<0x10>(this)));
+  unsigned char* stream = static_cast<unsigned char*>(
+      physx_rt::ptrSlotGet(*thAt<0x10, unsigned int>(this)));
   if (stream == 0)
   {
     stream = reinterpret_cast<unsigned char*>(scene->getStream(
@@ -496,6 +497,7 @@ uint physx::NpArticulationJoint::getMotion(physx::PxArticulationAxis::Enum axis)
 void physx::NpArticulationJoint::setFrictionCoefficient(float)
 {
 }
+
 
 // ---- getFrictionCoefficient @ 0x012c5c54 ----
 undefined4 physx::NpArticulationJoint::getFrictionCoefficient() const

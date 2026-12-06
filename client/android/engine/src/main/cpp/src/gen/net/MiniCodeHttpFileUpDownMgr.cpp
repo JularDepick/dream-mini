@@ -63,7 +63,7 @@ MiniCodeHttpFileUpDownMgr::MiniCodeHttpFileUpDownMgr()
   __nf<uint32_t>(this, 0x60) = 0;
   __nf<uint32_t>(this, 0x64) = 0;
   __nf<uint32_t>(this, 0x68) = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 68),0);
+  audio_rt::deque_init(*(audio_rt::Deque *)((uintptr_t)this + 0x44),4);
   if (iStack_50 != 0) {
   iVar1 = __nf<uint32_t>(this, 0x4c);
   puVar9 = (uintptr_t)__nf<uint32_t>(this, 0x58);

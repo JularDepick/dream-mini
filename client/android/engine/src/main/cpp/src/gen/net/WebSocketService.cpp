@@ -2,6 +2,7 @@
 // class: WebSocketService
 #include "gen/net/WebSocketService.h"
 #include "gen/net/netrt.h"
+#include "gen/audio/audio_rt.h"
 #include "gen/lua/ScriptRPC.h"
 #include "gen/render/Ogre_OSThread.h"
 #include "ogre/utils/OgreLockSection.h"
@@ -43,7 +44,7 @@ WebSocketService::WebSocketService()
   this->f0044_u32 = 0;
   this->f0048_u32 = 0;
   this->f004c_u32 = 0;
-  __unres(raw_at(this, 0x28),0);
+  audio_rt::deque_init(*(audio_rt::Deque *)raw_at(this, 0x28),4);
   this->f0050_u32 = 0;
   this->f0054_u8 = 1;
   return;
@@ -309,7 +310,7 @@ void WebSocketService::update()
   iStack_5c = 0;
   uStack_58 = 0;
   iStack_54 = 0;
-  __unres(&uStack_78,0);
+  audio_rt::deque_init(*(audio_rt::Deque *)&uStack_78,4);
   iVar10 = ((uintptr_t)((uintptr_t)this) + 0x24);
   __unres(iVar10);
   iVar1 = __nf<int32_t>(this, 0x30);
@@ -356,7 +357,7 @@ void WebSocketService::update()
   uStack_34 = 0;
   uStack_30 = 0;
   uStack_2c = 0;
-  __unres(&uStack_50,0);
+  audio_rt::deque_init(*(audio_rt::Deque *)&uStack_50,4);
   uVar12 = 0;
   if (((iStack_54 - iStack_64 >> 2) + -1) * 0x80 + (iStack_60 - iStack_5c >> 2) + (iStack_68 - iStack_70 >> 2) != 0) {
   do {

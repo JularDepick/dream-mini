@@ -56,8 +56,87 @@ void Texture::ChangeTextureTemplate(char const*)
 {
 }
 
-void Texture::CopyMembers(Texture*)
+// ---- CopyMembers @ 00f3e63c ----
+// 原库: dst 非 0 时先走基类 LayoutFrame::CopyMembers(dst), 再用 UIObject::AssignHUIRes
+// 把源 0xa0 槽交接给 dst, 然后按 63 个 (偏移, 宽度) 逐字段整段拷贝.
+void Texture::CopyMembers(Texture *dst)
 {
+  if (dst == 0) {
+    return;
+  }
+  LayoutFrame::CopyMembers(dst);
+  uint32_t huiRes = (uint32_t)UIObject::AssignHUIRes(
+      reinterpret_cast<void *>((uintptr_t)*thAt<0xa0, uint32_t>(this)));
+  *thAt<0xa0, uint32_t>(dst) = huiRes;
+  *thAt<0xa8, uint32_t>(dst) = *thAt<0xa8, uint32_t>(this);
+  *thAt<0xd6, uint16_t>(dst) = *thAt<0xd6, uint16_t>(this);
+  *thAt<0xb0, uint32_t>(dst) = *thAt<0xb0, uint32_t>(this);
+  *thAt<0xb4, uint32_t>(dst) = *thAt<0xb4, uint32_t>(this);
+  *thAt<0xb8, uint32_t>(dst) = *thAt<0xb8, uint32_t>(this);
+  *thAt<0xbc, uint32_t>(dst) = *thAt<0xbc, uint32_t>(this);
+  *thAt<0xd8, uint16_t>(dst) = *thAt<0xd8, uint16_t>(this);
+  *thAt<0xda, uint16_t>(dst) = *thAt<0xda, uint16_t>(this);
+  *thAt<0xd0, uint32_t>(dst) = *thAt<0xd0, uint32_t>(this);
+  *thAt<0xd4, uint16_t>(dst) = *thAt<0xd4, uint16_t>(this);
+  *thAt<0xdc, uint8_t>(dst) = *thAt<0xdc, uint8_t>(this);
+  *thAt<0xdd, uint8_t>(dst) = *thAt<0xdd, uint8_t>(this);
+  *thAt<0x16c, uint32_t>(dst) = *thAt<0x16c, uint32_t>(this);
+  *thAt<0xc0, uint32_t>(dst) = *thAt<0xc0, uint32_t>(this);
+  *thAt<0xc4, uint32_t>(dst) = *thAt<0xc4, uint32_t>(this);
+  *thAt<0xc8, uint32_t>(dst) = *thAt<0xc8, uint32_t>(this);
+  *thAt<0xcc, uint32_t>(dst) = *thAt<0xcc, uint32_t>(this);
+  *thAt<0x170, uint32_t>(dst) = *thAt<0x170, uint32_t>(this);
+  *thAt<0xe2, uint16_t>(dst) = *thAt<0xe2, uint16_t>(this);
+  *thAt<0xe4, uint16_t>(dst) = *thAt<0xe4, uint16_t>(this);
+  *thAt<0xe6, uint16_t>(dst) = *thAt<0xe6, uint16_t>(this);
+  *thAt<0xe8, uint16_t>(dst) = *thAt<0xe8, uint16_t>(this);
+  *thAt<0xea, uint16_t>(dst) = *thAt<0xea, uint16_t>(this);
+  *thAt<0xf0, uint16_t>(dst) = *thAt<0xf0, uint16_t>(this);
+  *thAt<0xf2, uint16_t>(dst) = *thAt<0xf2, uint16_t>(this);
+  *thAt<0xf4, uint16_t>(dst) = *thAt<0xf4, uint16_t>(this);
+  *thAt<0xf6, uint16_t>(dst) = *thAt<0xf6, uint16_t>(this);
+  *thAt<0xfc, uint16_t>(dst) = *thAt<0xfc, uint16_t>(this);
+  *thAt<0xfe, uint16_t>(dst) = *thAt<0xfe, uint16_t>(this);
+  *thAt<0x100, uint16_t>(dst) = *thAt<0x100, uint16_t>(this);
+  *thAt<0x102, uint16_t>(dst) = *thAt<0x102, uint16_t>(this);
+  *thAt<0x108, uint16_t>(dst) = *thAt<0x108, uint16_t>(this);
+  *thAt<0x10a, uint16_t>(dst) = *thAt<0x10a, uint16_t>(this);
+  *thAt<0x10c, uint16_t>(dst) = *thAt<0x10c, uint16_t>(this);
+  *thAt<0x10e, uint16_t>(dst) = *thAt<0x10e, uint16_t>(this);
+  *thAt<0x114, uint16_t>(dst) = *thAt<0x114, uint16_t>(this);
+  *thAt<0x116, uint16_t>(dst) = *thAt<0x116, uint16_t>(this);
+  *thAt<0x118, uint16_t>(dst) = *thAt<0x118, uint16_t>(this);
+  *thAt<0x11a, uint16_t>(dst) = *thAt<0x11a, uint16_t>(this);
+  *thAt<0x120, uint16_t>(dst) = *thAt<0x120, uint16_t>(this);
+  *thAt<0x122, uint16_t>(dst) = *thAt<0x122, uint16_t>(this);
+  *thAt<0x124, uint16_t>(dst) = *thAt<0x124, uint16_t>(this);
+  *thAt<0x126, uint16_t>(dst) = *thAt<0x126, uint16_t>(this);
+  *thAt<0x12c, uint16_t>(dst) = *thAt<0x12c, uint16_t>(this);
+  *thAt<0x12e, uint16_t>(dst) = *thAt<0x12e, uint16_t>(this);
+  *thAt<0x130, uint16_t>(dst) = *thAt<0x130, uint16_t>(this);
+  *thAt<0x132, uint16_t>(dst) = *thAt<0x132, uint16_t>(this);
+  *thAt<0x138, uint16_t>(dst) = *thAt<0x138, uint16_t>(this);
+  *thAt<0x13a, uint16_t>(dst) = *thAt<0x13a, uint16_t>(this);
+  *thAt<0x13c, uint16_t>(dst) = *thAt<0x13c, uint16_t>(this);
+  *thAt<0x13e, uint16_t>(dst) = *thAt<0x13e, uint16_t>(this);
+  *thAt<0x144, uint16_t>(dst) = *thAt<0x144, uint16_t>(this);
+  *thAt<0x146, uint16_t>(dst) = *thAt<0x146, uint16_t>(this);
+  *thAt<0x148, uint16_t>(dst) = *thAt<0x148, uint16_t>(this);
+  *thAt<0x14a, uint16_t>(dst) = *thAt<0x14a, uint16_t>(this);
+  *thAt<0x150, uint16_t>(dst) = *thAt<0x150, uint16_t>(this);
+  *thAt<0x152, uint16_t>(dst) = *thAt<0x152, uint16_t>(this);
+  *thAt<0x154, uint16_t>(dst) = *thAt<0x154, uint16_t>(this);
+  *thAt<0x156, uint16_t>(dst) = *thAt<0x156, uint16_t>(this);
+  *thAt<0xe0, uint8_t>(dst) = *thAt<0xe0, uint8_t>(this);
+  *thAt<0xdf, uint8_t>(dst) = *thAt<0xdf, uint8_t>(this);
+  *thAt<0x158, uint32_t>(dst) = *thAt<0x158, uint32_t>(this);
+  // 原库在此调用 Ogre::FixedString::operator= (0x15c / 0x160) 做驻留计数; 重建版把
+  // 这两个槽建模为 32 位字 (f015c_u32 / f0160_u32), 8 字节 FixedString 放不进去,
+  // 按整字拷贝表达, 已在 REPORT 登记为已知偏差.
+  *thAt<0x15c, uint32_t>(dst) = *thAt<0x15c, uint32_t>(this);
+  *thAt<0x160, uint32_t>(dst) = *thAt<0x160, uint32_t>(this);
+  *thAt<0x168, uint32_t>(dst) = *thAt<0x168, uint32_t>(this);
+  return;
 }
 
 void Texture::CopyNineSquareUV(Texture* p1)

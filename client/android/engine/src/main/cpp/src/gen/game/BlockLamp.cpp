@@ -4,6 +4,7 @@
 #include "game/ClientPlayer.h"
 #include <new>
 #include "gen/physics/CollisionDetect.h"
+#include "gen/game/WCoord.h"
 
 /* 原库常量池三处字面量: 0xfffffc91, 0xfffffc5a, 0xfffff9e2 (即 -879, -934, -1566). */
 static int32_t iRam00dc6230 = (int32_t)0xfffffc91u;
@@ -42,6 +43,17 @@ int BlockLamp::getClassName() const
 
 void BlockLamp::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
+  /* 原文以 1/100 格为单位构造碰撞盒: x/z 各占 1 格, y 向高 100. */
+  WCoord wMin;
+  wMin.x = a3.x * 100;
+  wMin.y = a3.y * 100;
+  wMin.z = a3.z * 100;
+  WCoord wMax;
+  wMax.x = wMin.x + 100;
+  wMax.y = wMin.y + 100;
+  wMax.z = wMin.z + 100;
+  a1->addObstacle(wMin, wMax);
+  return;
 }
 
 undefined4 BlockLamp::getPlaceBlockData(World*, WCoord const&, DirectionType, float, float, float, int)

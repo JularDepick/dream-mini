@@ -52,7 +52,7 @@ HttpPriThread::HttpPriThread()
   __nf<uint32_t>(this, 0x3c) = 0;
   __nf<uint32_t>(this, 0x40) = 0;
   __nf<uint32_t>(this, 0x44) = 0;
-  __unres(((uintptr_t)((uintptr_t)this) + 32),0);
+  audio_rt::deque_init(*(audio_rt::Deque *)((uintptr_t)this + 0x20),4);
   if (iStack_50 != 0) {
   iVar2 = __nf<uint32_t>(this, 0x28);
   puVar10 = (uintptr_t)__nf<uint32_t>(this, 0x34);

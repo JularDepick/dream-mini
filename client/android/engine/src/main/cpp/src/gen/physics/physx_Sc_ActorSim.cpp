@@ -36,9 +36,40 @@ void physx::Sc::ActorSim::onElementAttach(_cg_ns_physx_Sc_ElementSim& element)
   f0024_u32 = count + 1u;
 }
 
-// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
-void physx::Sc::ActorSim::onElementDetach(_cg_ns_physx_Sc_ElementSim& p1)
+// ---- onElementDetach @ 0x012853b8 ----
+// 原库: 从 +0x20 的单链表头起找到 element, 命中即摘链, 随后把 +0x24 的计数减一;
+// 链表为空或 element 不在链上直接返回.
+void physx::Sc::ActorSim::onElementDetach(_cg_ns_physx_Sc_ElementSim& element)
 {
+  unsigned char* const self = reinterpret_cast<unsigned char*>(this);
+  int* prev = *reinterpret_cast<int**>(self + 0x20);
+
+  if (prev == 0)
+  {
+    return;
+  }
+  if (prev == reinterpret_cast<int*>(&element))
+  {
+    *reinterpret_cast<int*>(self + 0x20) = *prev;
+  }
+  else
+  {
+    while (true)
+    {
+      int* const next = reinterpret_cast<int*>(*prev);
+      if (next == 0)
+      {
+        return;
+      }
+      if (reinterpret_cast<int*>(&element) == next)
+      {
+        break;
+      }
+      prev = next;
+    }
+    *prev = *reinterpret_cast<int*>(&element);
+  }
+  *reinterpret_cast<int*>(self + 0x24) = *reinterpret_cast<int*>(self + 0x24) + -1;
 }
 
 // 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.

@@ -268,11 +268,32 @@ int * physx::Ext::FixedJoint::createObject(unsigned char*&, physx::PxDeserializa
   return 0;
 }
 
-// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
-// 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
-void physx::Ext::FixedJoint::importExtraData(physx::PxDeserializationContext& p1)
+// ---- importExtraData @ 0x014276e0 ----
+// 原库: +0x50 非零时按 16 字节对齐从反序列化游标切 0x60 字节额外块; 随后取游标首 4 字节长度,
+// 长度非零时把紧随其后的负载指针落到 +0x10, 游标推进 4 加长度.
+void physx::Ext::FixedJoint::importExtraData(physx::PxDeserializationContext& context)
 {
+  unsigned char* const self = reinterpret_cast<unsigned char*>(this);
+  unsigned char* const ctx = reinterpret_cast<unsigned char*>(&context);
+
+  if (*reinterpret_cast<int*>(self + 0x50) != 0)
+  {
+    const unsigned int aligned = (*reinterpret_cast<int*>(ctx + 0x04) + 0x0fu) & 0xfffffff0u;
+    *reinterpret_cast<unsigned int*>(ctx + 0x04) = aligned + 0x60u;
+    *reinterpret_cast<unsigned int*>(self + 0x50) = aligned;
+  }
+  int* const payload = *reinterpret_cast<int**>(ctx + 0x04) + 1;
+  const int length = **reinterpret_cast<int**>(ctx + 0x04);
+  int* target = payload;
+  if (length == 0)
+  {
+    target = 0;
+  }
+  *reinterpret_cast<int**>(ctx + 0x04) = payload;
+  *reinterpret_cast<int**>(self + 0x10) = target;
+  *reinterpret_cast<int*>(ctx + 0x04) = *reinterpret_cast<int*>(ctx + 0x04) + length;
 }
+
 
 void physx::Ext::FixedJoint::resolveReferences(physx::PxDeserializationContext&)
 {

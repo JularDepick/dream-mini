@@ -59,9 +59,58 @@ uint StatisticTempleScene::findIndexByPosInAABBs(WCoord const&, int) const
   return (uint)0;
 }
 
-int StatisticTempleScene::isPosInSignedTrunks(WCoord const&) const
+// ---- isPosInSignedTrunks @ 00a369a4 ----
+// 原库: WCoord.x / z 各按 16 分块 (保留两次符号修正移位), 以 0x30 所指树实现的
+// +4 处为哨兵、+8 处为根做红黑树查找; 命中节点后按 key 三分支返回 0 / 1 / 比较位.
+int StatisticTempleScene::isPosInSignedTrunks(WCoord const& arg1) const
 {
-  return (int)0;
+  int32_t ix = arg1.x;
+  int32_t iz = arg1.z;
+  int32_t qx = (int32_t)(((uint32_t)(ix >> 0x1f) >> 0x1c) + ix) >> 4;
+  qx = qx + ((ix + qx * -0x10) >> 0x1f);
+  int32_t qz0 = (int32_t)(((uint32_t)(iz >> 0x1f) >> 0x1c) + iz) >> 4;
+  uint32_t qz = (uint32_t)(qz0 + ((iz + qz0 * -0x10) >> 0x1f));
+  uintptr_t tree = (uintptr_t)*thAt<0x30, uint32_t>(this);
+  uint32_t node = *(uint32_t *)(tree + 8);
+  uintptr_t sentinel = tree + 4;
+  if (node != 0) {
+    uintptr_t prev = sentinel;
+    uintptr_t hit;
+    for (;;) {
+      for (;;) {
+        hit = (uintptr_t)node;
+        if ((qx <= *(int32_t *)(hit + 0x10)) &&
+            ((qx < *(int32_t *)(hit + 0x10)) || ((int32_t)qz <= *(int32_t *)(hit + 0x14)))) {
+          break;
+        }
+        uint32_t *right = reinterpret_cast<uint32_t *>(hit + 0xc);
+        node = *right;
+        hit = prev;
+        if (*right == 0) {
+          goto walk_done;
+        }
+      }
+      node = *(uint32_t *)(hit + 8);
+      prev = hit;
+      if (*(uint32_t *)(hit + 8) == 0) {
+        break;
+      }
+    }
+  walk_done:
+    if (hit != sentinel) {
+      int32_t hitKey = *(int32_t *)(hit + 0x10);
+      if (qx < hitKey) {
+        return 0;
+      }
+      if (hitKey < qx) {
+        return 1;
+      }
+      int32_t lhs = (int32_t)(qz >> 0x1f);
+      int32_t rhs = (int32_t)(*(uint32_t *)(hit + 0x14) >> 0x1f);
+      return (int32_t)((lhs - rhs) + (int32_t)(*(uint32_t *)(hit + 0x14) <= qz));
+    }
+  }
+  return 0;
 }
 
 void StatisticTempleScene::signTrunk(CollideAABB const&)
