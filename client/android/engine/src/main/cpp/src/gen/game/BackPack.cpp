@@ -173,8 +173,12 @@ int BackPack::findItemInNormalPack(int)
   return (int)0;
 }
 
-undefined4 BackPack::getContainer(int)
+undefined4 BackPack::getContainer(int a1)
 {
+  uint32_t idx = (uint32_t)(a1 / 1000);
+  if (idx < 0x2b) {
+    return (undefined4)(*(uint32_t *)((char *)this + idx * 4 + 4));
+  }
   return (undefined4)0;
 }
 
@@ -289,8 +293,12 @@ int BackPack::getItemCountInNormalPack(int)
   return (int)0;
 }
 
-undefined4 BackPack::getPack(int)
+undefined4 BackPack::getPack(int a1)
 {
+  uint32_t idx = (uint32_t)(a1 / 1000);
+  if (idx < 0x1f41) {
+    return (undefined4)(*(uint32_t *)((char *)this + idx * 4 + 4));
+  }
   return (undefined4)0;
 }
 

@@ -97,7 +97,7 @@ undefined4 ClientItem::getDropItemNum()
 
 undefined4 ClientItem::getDefID()
 {
-  return (undefined4)0;
+  return (undefined4)reinterpret_cast<BackPackGrid *>(thAt<0x1b8, void>(this))->getItemID();
 }
 
 int ClientItem::checkPermissionFailed(ClientPlayer*)

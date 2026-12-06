@@ -1196,7 +1196,7 @@ if (0) {
   __unres(__nf<uint32_t>(this, 0x124),iVar1,&piStack_48,((uint32_t)__unres()),1);
   if ((__nf<int8_t>(this, 0x140) != '\0') && (iVar2 = __unres(((uintptr_t)this),piStack_48,((uint32_t)__unres()),&piStack_40), iVar2 != 0)) {
   __unres(&piStack_48,iVar2,piStack_40);
-  __unres(iVar2);
+  free((void *)(uintptr_t)iVar2);
   }
   __unres(__nf<uint32_t>(this, 0x124),iVar1,((uint32_t)__unres()),1);
   uVar5 = ((uint32_t)__unres());
@@ -1842,7 +1842,7 @@ int Mini::HttpReportMgr::getTaskFromMmkv()
   __unres(__nf<uint32_t>(this, 0x124),((uint32_t)__unres()),iVar2,((uint32_t)__unres()),1) ;
   if ((__nf<int8_t>(this, 0x140) != '\0') && (iVar3 = __unres(((uintptr_t)this),((uint32_t)__unres()), ((uint32_t)__unres()),auStack_34), iVar3 != 0 )) {
   __unres(iVar2,iVar3,auStack_34[0]);
-  __unres(iVar3);
+  free((void *)(uintptr_t)iVar3);
   }
   puVar13 = ((uint32_t)__unres());
   uVar6 = __unres(__nf<uint32_t>(this, 0x124),((uint32_t)__unres()),((uint32_t)__unres()) ,1);
@@ -2399,7 +2399,7 @@ if (0) {
   __unres(__nf<uint32_t>(this, 0x124),iVar2,&piStack_48,((uint32_t)__unres()),1);
   if ((__nf<int8_t>(this, 0x140) != '\0') && (iVar10 = __unres(((uintptr_t)this),piStack_48,((uint32_t)__unres()),&piStack_40), iVar10 != 0)) {
   __unres(&piStack_48,iVar10,piStack_40);
-  __unres(iVar10);
+  free((void *)(uintptr_t)iVar10);
   }
   __unres(__nf<uint32_t>(this, 0x124),iVar2,((uint32_t)__unres()),1);
   uVar5 = ((uint32_t)__unres());

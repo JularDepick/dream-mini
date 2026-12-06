@@ -281,9 +281,9 @@ void MiniCodeHttpFileTask::upload()
   if (__nf<int8_t>(this, 0x9) == '\0') {
   iStack_d8 = __unres();
   while( true ) {
-  __unres(uVar4,0,iVar10);
+  memset((void *)uVar4,0,iVar10);
   __unres(iVar2,__nf<uint32_t>(this, 0x18),0);
-  iVar7 = __unres(uVar4,1,iVar10,iVar2);
+  iVar7 = (uint32_t)fread((void *)uVar4,1,iVar10,(FILE *)iVar2);
   __unres(__unres() + 0x10109b2,0xee,2);
   __unres(__unres() + 0x10109be,iVar7);
   iVar8 = __unres();
@@ -385,7 +385,7 @@ void MiniCodeHttpFileTask::upload()
   __nf<uint32_t>(this, 0x30) = 0xfffffffb;
   __unres(((uintptr_t)this));
   __unres(iVar3);
-  __unres(iVar2);
+  fclose((FILE *)iVar2);
   __unres(uVar4);
   if (iStack_a4 + -0xc != iStack_e8) {
   __unres(iStack_a4 + -0xc,auStack_c0);

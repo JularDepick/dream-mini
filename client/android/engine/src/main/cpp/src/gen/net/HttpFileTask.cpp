@@ -432,7 +432,7 @@ void HttpFileTask::uploadByStep()
   // 未还原: *(int *)(&uStack00000008 + iVar5) = iVar12;
   __unres(iVar6,99,1,((uint32_t)__unres()));
   puVar2 = ((uintptr_t)&uStack0000006c + iVar5);
-  __unres(puVar2,0,0x40);
+  memset((void *)puVar2,0,0x40);
   __unres(puVar2,__unres() + 0x84baec,((uint32_t)__unres()), ((uint32_t)__unres()));
   puVar3 = ((uintptr_t)&uStack0000005c + iVar5);
   __unres(puVar3,((uintptr_t)((uintptr_t)this) + 12),((uint32_t)__unres()), ((uint32_t)__unres()));
@@ -445,7 +445,7 @@ void HttpFileTask::uploadByStep()
   piVar8 = (uintptr_t)__unres(((uintptr_t)&uStack00000060 + iVar5),iVar12,7);
   // 未还原: *(int *)(&uStack00000064 + iVar5) = *piVar8;
   // 未还原: *piVar8 = iVar15 + 0xc;
-  uVar14 = __unres(puVar2);
+  uVar14 = (uint32_t)strlen((char const *)puVar2);
   // 未还原: *(undefined1 **)(&uStack00000018 + iVar5) = &uStack00000064 + iVar5;
   piVar8 = (uintptr_t)__unres(((uintptr_t)&uStack00000064 + iVar5),puVar2,uVar14);
   iVar12 = ((uint32_t)__unres());
@@ -536,7 +536,7 @@ void HttpFileTask::uploadByStep()
   __unres(uVar17,0,__unres());
   uVar14 = ((uint32_t)__unres());
   __unres(uVar14,__nf<uint32_t>(this, 0x14),0);
-  uVar9 = __unres(uVar17,1,0x20000,uVar14);
+  uVar9 = (uint32_t)fread((void *)uVar17,1,0x20000,(FILE *)uVar14);
   __unres(__unres() + 0x84bdae,0x150,2);
   __unres(__unres() + 0x84bdb8,uVar9);
   iVar6 = __unres();

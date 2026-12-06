@@ -1413,7 +1413,7 @@ int LayoutFrame::GetRealHeight()
 // ---- GetRealHeight2 @ 00f22ed0
 int LayoutFrame::GetRealHeight2()
 {
-  return (int)0;
+  return this->GetRealBottom() - this->GetRealTop();
 }
 
 // ---- GetRealLeft @ 00f22e0c
@@ -1939,7 +1939,11 @@ float LayoutFrame::getFrameSizeY()
 // ---- getRootFrame @ 00f22f44
 undefined4 LayoutFrame::getRootFrame()
 {
-  return (undefined4)0;
+  uintptr_t frame = (uintptr_t)this;
+  while (*(uint32_t *)(frame + 0x50) != 0) {
+    frame = (uintptr_t)*(uint32_t *)(frame + 0x50);
+  }
+  return (undefined4)frame;
 }
 
 // ---- getRootFrameName @ 00f22f10

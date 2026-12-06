@@ -146,7 +146,7 @@ void HttpFileDownloadMgr::clearOldTask()
   puStack_30 = 0;
   puStack_2c = 0;
   iStack_34 = 0;
-  iVar2 = __unres(0);
+  iVar2 = (int32_t)::time(0);
   iVar9 = __nf<int32_t>(this, 0xc);
   iVar4 = ((uintptr_t)((uintptr_t)this) + 4);
   if (iVar9 != iVar4) {
