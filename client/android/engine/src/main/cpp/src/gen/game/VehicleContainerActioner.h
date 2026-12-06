@@ -49,8 +49,8 @@ public:
   void parseStrData(_cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_basic_string_char_std_char_traits_char_std_allocator_char_const, _cg_tmpl_std_vector_int_std_allocator_int&);  // 0x00d8b18c
   void refreshData();  // 0x00d8a55c
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned int f0004_u32;  // certain
-  unsigned char _pad_0008[15];
+  // 派生块只保留原库偏移 >= 0x014 的字段: 0x04..0x013 属基类 VehicleContainer(宿主 sizeof 20), 已整段删除.
+  unsigned char _pad_0014[3];
   // f0017_unknown: width unknown (guess)
   unsigned char _pad_0017[3];
   // f001a_unknown: width unknown (guess)

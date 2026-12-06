@@ -16,7 +16,7 @@ public:
   ~XMLDrawLineFrameParser();  // no vtable slot seen for the destructor
   virtual undefined4 LoadUIObjectParam(UIObject*, Ogre::XMLNode, bool);  // vt[0]
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[8];  // tail to sizeof
+  unsigned char _pad_0008[4];  // +0x0008..0x000b
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

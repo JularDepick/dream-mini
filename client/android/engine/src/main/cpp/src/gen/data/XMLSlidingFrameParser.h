@@ -16,7 +16,6 @@ public:
   ~XMLSlidingFrameParser();  // no vtable slot seen for the destructor
   virtual undefined4 LoadUIObjectParam(UIObject*, Ogre::XMLNode, bool);  // vt[0] aligned-to-base:XMLFrameParser
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[8];  // tail to sizeof
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

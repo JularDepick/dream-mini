@@ -54,46 +54,7 @@ public:
   void unsetFocus();  // 0x00d7f084
   void updateVehiclePhysic(_cg_tmpl_std_vector_Ogre_VehicleCreateMesh_std_allocator_Ogre_VehicleCreateMesh_const const&, _cg_tmpl_std_vector_Ogre_VehicleCreateParam_std_allocator_Ogre_VehicleCreateParam&, _cg_tmpl_std_vector_Ogre_JointCreateParam_std_allocator_Ogre_JointCreateParam&, _cg_tmpl_std_vector_Ogre_DynamicCreateParam_std_allocator_Ogre_DynamicCreateParam&, _cg_tmpl_std_vector_VehicleRopeNode_std_allocator_VehicleRopeNode);  // 0x00d857d0
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[8];
-  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
-  unsigned int f0010_u32;  // 真字段: 反编译体访问 0x10
-  unsigned char _pad_0014[12];
-  // f0020_unknown: width unknown (guess)
-  unsigned char _pad_0020[28];
-  unsigned int f003c_u32;  // 真字段: 反编译体访问 0x3c
-  unsigned int f0040_u32;  // 真字段: 反编译体访问 0x40
-  unsigned int f0044_u32;  // 真字段: 反编译体访问 0x44
-  unsigned char _pad_0048[40];
-  // f0070_unknown: width unknown (guess)
-  unsigned char _pad_0070[6];
-  // f0076_unknown: width unknown (guess)
-  unsigned char _pad_0076[2];
-  float f0078_f32;  // high
-  unsigned char _pad_007c[4];
-  // f0080_unknown: width unknown (guess)
-  unsigned char _pad_0080[16];
-  // f0090_unknown: width unknown (guess)
-  unsigned char _pad_0090[1];
-  unsigned char f0091_u8;  // high
-  unsigned char f0092_u8;  // high
-  unsigned char _pad_0093[1];
-  unsigned char f0094_u8;  // high
-  unsigned char _pad_0095[2];
-  unsigned char f0097_u8;  // high
-  unsigned char _pad_0098[8];
-  unsigned int f00a0_ptr;  // high
-  unsigned int f00a4_ptr;  // high
-  unsigned char f00a8_u8;  // 真字段: 反编译体访问 0xa8
-  unsigned char _pad_00a9[43];
-  unsigned int f00d4_u32;  // guess
-  unsigned int f00d8_u32;  // guess
-  unsigned int f00dc_u32;  // guess
-  unsigned int f00e0_u32;  // guess
-  unsigned char _pad_00e4[16];
-  unsigned int f00f4_u32;  // high
-  unsigned char _pad_00f8[120];
-  unsigned int f0170_u32;  // high
-  unsigned char _pad_0174[48];
+  // 派生块只保留原库偏移 >= 0x1a4 的字段: 0x04..0x1a3 属基类 PhysicsLocoMotion(宿主 sizeof 420), 已整段删除.
   unsigned int f01a4_u32;  // high
   unsigned int f01a8_u32;  // high
   unsigned int f01ac_u32;  // high

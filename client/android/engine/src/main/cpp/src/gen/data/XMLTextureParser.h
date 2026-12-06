@@ -19,7 +19,6 @@ public:
   void BackDropParser(Ogre::XMLNode);  // 0x00f4c7e8
   void NineSquareParser(Ogre::XMLNode);  // 0x00f4c8dc
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[4];
   unsigned int f0008_u32;  // high
 };
 

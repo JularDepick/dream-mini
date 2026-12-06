@@ -4,6 +4,7 @@
 #include "gen/th_abi.h"
 #include "gen/game/BaseSection.h"
 #include "gen/physics/CollisionDetect.h"
+#include "gen/game/WCoord.h"
 
 BlockGravitySystem::BlockGravitySystem()
 {
@@ -31,6 +32,17 @@ int BlockGravitySystem::getGeomName()
 
 void BlockGravitySystem::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
+  /* 原库以 1/100 格为单位构造碰撞盒: x/z 各占 1 格, y 向高 1 格 */
+  WCoord wMin;
+  wMin.x = a3.x * 100;
+  wMin.y = a3.y * 100;
+  wMin.z = a3.z * 100;
+  WCoord wMax;
+  wMax.x = wMin.x + 100;
+  wMax.y = wMin.y + 100;
+  wMax.z = wMin.z + 100;
+  a1->addObstacle(wMin, wMax);
+  return;
 }
 
 void BlockGravitySystem::onBlockPlacedBy(World*, WCoord const&, ClientPlayer*)

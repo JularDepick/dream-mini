@@ -46,36 +46,6 @@ public:
   void SetTextColor(int, int, int);  // 0x00f0d7e4
   void SetTextColor(unsigned int);  // 0x00f0d9bc
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[1];
-  unsigned char f0005_u8;  // 真字段: 反编译体访问 0x5
-  unsigned char _pad_0006[34];
-  // f0028_unknown: width unknown (guess)
-  unsigned char _pad_0028[1];
-  unsigned char f0029_u8;  // guess
-  unsigned char _pad_002a[1];
-  // f002b_unknown: width unknown (guess)
-  unsigned char _pad_002b[1];
-  unsigned int f002c_u32;  // 真字段: 反编译体访问 0x2c
-  unsigned int f0030_u32;  // high
-  unsigned char _pad_0034[4];
-  unsigned int f0038_u32;  // high
-  unsigned char _pad_003c[8];
-  // f0044_unknown: width unknown (guess)
-  unsigned char _pad_0044[1];
-  // f0045_unknown: width unknown (guess)
-  unsigned char _pad_0045[1];
-  // f0046_unknown: width unknown (guess)
-  unsigned char _pad_0046[1];
-  // f0047_unknown: width unknown (guess)
-  unsigned char _pad_0047[1];
-  // f0048_unknown: width unknown (guess)
-  unsigned char _pad_0048[1];
-  // f0049_unknown: width unknown (guess)
-  unsigned char _pad_0049[11];
-  float f0054_f32;  // guess
-  unsigned char _pad_0058[57];
-  unsigned char f0091_u8;  // guess
-  unsigned char _pad_0092[14];
   unsigned char f00a0_u8;  // guess
   unsigned char f00a1_u8;  // guess
   unsigned char f00a2_u8;  // high

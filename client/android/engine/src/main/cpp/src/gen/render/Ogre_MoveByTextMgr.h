@@ -25,9 +25,7 @@ public:
   uint setVisible(bool);  // 0x00eedcac
   void update(float);  // 0x00eee5c8
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0000[2];
-  unsigned char f0002_u8;  // certain
-  unsigned char _pad_0003[1];
+  // 块首 0x00..0x03 属原库虚表槽(宿主由编译器生成 vptr), 已删除; 其余字段按原库偏移落位.
   unsigned int f0004_u32;  // high
   unsigned char f0008_u8;  // high
   unsigned char _pad_0009[3];

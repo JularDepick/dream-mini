@@ -23,10 +23,7 @@ public:
   void removeByPos(WCoord const&, int, _cg_tmpl_std_vector_int_std_allocator_int);  // 0x00e479ac
   void updateById(int, char const*);  // 0x00e46e84
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned int f0004_u32;  // high
-  unsigned char _pad_0008[4];
-  unsigned int f000c_u32;  // 真字段: 反编译体访问 0xc
-  unsigned char _pad_0010[4];  // tail to sizeof
+  // 原库无自有字段: sizeof == sizeof(Ogre::MoveByTextMgr) == 20, 块内 0x04..0x013 全属基类, 已整段删除.
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

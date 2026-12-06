@@ -568,5 +568,5 @@ LayoutDim XMLLayoutFrameParser::SizeParser(Ogre::XMLNode v1)
   return ret;
 }
 
-static_assert(sizeof(XMLLayoutFrameParser_layout32) == 4, "sizeof mismatch for XMLLayoutFrameParser");
+static_assert(sizeof(XMLLayoutFrameParser_layout32) == 8, "sizeof mismatch for XMLLayoutFrameParser");
 static_assert(offsetof(XMLLayoutFrameParser_layout32, f0000_vfptr) == 0, "offset mismatch");

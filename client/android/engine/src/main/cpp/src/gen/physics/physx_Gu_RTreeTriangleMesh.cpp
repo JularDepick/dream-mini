@@ -134,8 +134,65 @@ int * physx::Gu::RTreeTriangleMesh::createObject(unsigned char*&, physx::PxDeser
 
 // 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
 // 原库 32 位对象偏移经 thAt<> 补偿宿主虚表槽宽.
+// ---- importExtraData @ 0x0156818c ----
+// 原库: 先委派内嵌 RTree(+0x70), 再按六段各自把反序列化游标(上下文 +0x04) 上取整到 16 字节,
+//   以该对齐点为本段基址并把段长(按 +0x10/+0x14 计数与步长) 累进游标; 尾部清 +0x54..+0x60 四槽.
+//   +0x1c 段的步长按 +0x40 首字节的 2 号位选 0x0c 或 6.
 void physx::Gu::RTreeTriangleMesh::importExtraData(physx::PxDeserializationContext& p1)
 {
+  reinterpret_cast<physx::Gu::RTree*>(thAt<0x70, unsigned char>(this))->importExtraData(p1);
+  unsigned int* const cursor = reinterpret_cast<unsigned int*>(
+      reinterpret_cast<char*>(&p1) + 0x04);
+  if (*thAt<0x18, unsigned int>(this) != 0u)
+  {
+    const unsigned int start = (*cursor + 0xfU) & 0xfffffff0U;
+    *cursor = *thAt<0x10, unsigned int>(this) * 0xcU + start;
+    *thAt<0x18, unsigned int>(this) = start;
+  }
+  if (*thAt<0x1c, unsigned int>(this) != 0u)
+  {
+    unsigned int step;
+    if ((*thAt<0x40, unsigned char>(this) & 2u) == 0u)
+    {
+      step = 0xcU;
+    }
+    else
+    {
+      step = 6U;
+    }
+    const unsigned int start = (*cursor + 0xfU) & 0xfffffff0U;
+    *cursor = *thAt<0x14, unsigned int>(this) * step + start;
+    *thAt<0x1c, unsigned int>(this) = start;
+  }
+  if (*thAt<0x38, unsigned int>(this) != 0u)
+  {
+    const unsigned int start = (*cursor + 0xfU) & 0xfffffff0U;
+    *cursor = start + *thAt<0x14, unsigned int>(this);
+    *thAt<0x38, unsigned int>(this) = start;
+  }
+  if (*thAt<0x44, unsigned int>(this) != 0u)
+  {
+    const unsigned int start = (*cursor + 0xfU) & 0xfffffff0U;
+    *cursor = start + *thAt<0x14, unsigned int>(this) * 2U;
+    *thAt<0x44, unsigned int>(this) = start;
+  }
+  if (*thAt<0x48, unsigned int>(this) != 0u)
+  {
+    const unsigned int start = (*cursor + 0xfU) & 0xfffffff0U;
+    *cursor = start + *thAt<0x14, unsigned int>(this) * 4U;
+    *thAt<0x48, unsigned int>(this) = start;
+  }
+  if (*thAt<0x4c, unsigned int>(this) != 0u)
+  {
+    const unsigned int start = (*cursor + 0xfU) & 0xfffffff0U;
+    *cursor = *thAt<0x14, unsigned int>(this) * 0xcU + start;
+    *thAt<0x4c, unsigned int>(this) = start;
+  }
+  *thAt<0x54, unsigned int>(this) = 0u;
+  *thAt<0x58, unsigned int>(this) = 0u;
+  *thAt<0x5c, unsigned int>(this) = 0u;
+  *thAt<0x60, unsigned int>(this) = 0u;
+  return;
 }
 
 static_assert(sizeof(physx::Gu::physx_Gu_RTreeTriangleMesh_layout32) == 204, "sizeof mismatch for physx::Gu::RTreeTriangleMesh");

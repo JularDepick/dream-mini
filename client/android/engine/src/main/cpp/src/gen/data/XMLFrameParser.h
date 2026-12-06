@@ -22,7 +22,6 @@ public:
   undefined4 LayersParser(Ogre::XMLNode, bool);  // 0x00f4b0f0
   undefined4 LoadFrameScript(Frame*, Ogre::XMLNode);  // 0x00f4abc4
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[4];
   unsigned int f0008_u32;  // high
 };
 

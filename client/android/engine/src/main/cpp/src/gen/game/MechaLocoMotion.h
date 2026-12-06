@@ -31,26 +31,7 @@ public:
   void tickRotate();  // 0x00d0cae4
   void tickSlide();  // 0x00d0cca8
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[8];
-  float f000c_f32;  // high
-  unsigned char _pad_0010[4];
-  unsigned int f0014_u32;  // high
-  unsigned char _pad_0018[36];
-  unsigned int f003c_u32;  // high
-  unsigned int f0040_u32;  // high
-  unsigned int f0044_u32;  // high
-  unsigned char _pad_0048[6];
-  unsigned char f004e_u8;  // 真字段: 反编译体访问 0x4e
-  unsigned char _pad_004f[2];
-  unsigned char f0051_u8;  // 真字段: 反编译体访问 0x51
-  unsigned char _pad_0052[42];
-  unsigned int f007c_u32;  // 真字段: 反编译体访问 0x7c
-  unsigned int f0080_u32;  // 真字段: 反编译体访问 0x80
-  unsigned int f0084_u32;  // 真字段: 反编译体访问 0x84
-  unsigned char _pad_0088[24];
-  unsigned int f00a0_ptr;  // high
-  unsigned int f00a4_u32;  // high
-  unsigned char _pad_00a8[76];
+  // 派生块只保留原库偏移 >= 0x0f4 的字段: 0x04..0x0f3 属基类 ActorLocoMotion(宿主 sizeof 244), 已整段删除.
   unsigned int f00f4_u32;  // high
   unsigned int f00f8_u32;  // high
   unsigned int f00fc_u32;  // high

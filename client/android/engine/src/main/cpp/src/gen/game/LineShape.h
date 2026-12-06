@@ -26,17 +26,6 @@ public:
   void SetLine(int, int, int, int);  // 0x00f26d6c
   void drawClipSegment(int, int, int, int, unsigned long);  // 0x00f26f14
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[1];
-  unsigned char f0005_u8;  // high
-  unsigned char _pad_0006[14];
-  unsigned int f0014_ptr;  // high
-  unsigned char _pad_0018[17];
-  unsigned char f0029_u8;  // certain
-  unsigned char f002a_u8;  // certain
-  unsigned char _pad_002b[1];
-  unsigned int f002c_u32;  // guess
-  unsigned int f0030_u32;  // guess
-  unsigned char _pad_0034[108];
   unsigned int f00a0_u32;  // certain
   unsigned int f00a4_u32;  // high
   unsigned char f00a8_u8;  // high

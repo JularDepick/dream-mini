@@ -4,6 +4,7 @@
 #include "gen/render/Ogre_Vector3.h"
 #include "gen/game/BaseSection.h"
 #include "gen/physics/CollisionDetect.h"
+#include "gen/game/WCoord.h"
 
 BlockHomelandModelHerb::BlockHomelandModelHerb()
 {
@@ -29,6 +30,17 @@ void BlockHomelandModelHerb::createBlockMesh(BaseSection*, WCoord const&, Sectio
 
 void BlockHomelandModelHerb::createCollideData(CollisionDetect* a1, World* a2, WCoord const& a3)
 {
+  /* 原库以 1/100 格为单位构造碰撞盒: x/z 各占 1 格, y 向高 1 格 */
+  WCoord wMin;
+  wMin.x = a3.x * 100;
+  wMin.y = a3.y * 100;
+  wMin.z = a3.z * 100;
+  WCoord wMax;
+  wMax.x = wMin.x + 100;
+  wMax.y = wMin.y + 100;
+  wMax.z = wMin.z + 100;
+  a1->addObstacle(wMin, wMax);
+  return;
 }
 
 // ---- isSolid @ 00dbd628

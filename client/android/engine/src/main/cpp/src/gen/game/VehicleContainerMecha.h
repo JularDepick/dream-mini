@@ -46,7 +46,8 @@ public:
   void setLoopType(char);  // 0x00d8c5e4
   void setSuspensionLevel(int);  // 0x00d8c8fc
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[17];
+  // 派生块只保留原库偏移 >= 0x014 的字段: 0x04..0x013 属基类 VehicleContainer(宿主 sizeof 20), 已整段删除.
+  unsigned char _pad_0014[1];
   unsigned char f0015_u8;  // certain
   unsigned char _pad_0016[2];
   unsigned char f0018_u8;  // certain

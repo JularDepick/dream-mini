@@ -72,36 +72,7 @@ public:
   void init(World*, ActorVehicleAssemble*);  // 0x00d8fb88
   undefined4 notifyBlockLineIncludeBlock(WCoord const&, int);  // 0x00d8fc50
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned int f0004_u32;  // 真字段: 反编译体访问 0x4
-  unsigned int f0008_u32;  // 真字段: 反编译体访问 0x8
-  unsigned char _pad_000c[40];
-  // f0034_unknown: width unknown (guess)
-  unsigned char _pad_0034[8];
-  // f003c_unknown: width unknown (guess)
-  unsigned char _pad_003c[24];
-  // f0054_unknown: width unknown (guess)
-  unsigned char _pad_0054[8];
-  // f005c_unknown: width unknown (guess)
-  unsigned char _pad_005c[12];
-  // f0068_unknown: width unknown (guess)
-  unsigned char _pad_0068[12];
-  // f0074_unknown: width unknown (guess)
-  unsigned char _pad_0074[12];
-  // f0080_unknown: width unknown (guess)
-  unsigned char _pad_0080[4];
-  // f0084_unknown: width unknown (guess)
-  unsigned char _pad_0084[4];
-  // f0088_unknown: width unknown (guess)
-  unsigned char _pad_0088[4];
-  // f008c_unknown: width unknown (guess)
-  unsigned char _pad_008c[4];
-  // f0090_unknown: width unknown (guess)
-  unsigned char _pad_0090[48];
-  // f00c0_unknown: width unknown (guess)
-  unsigned char _pad_00c0[200];
-  unsigned char f0188_u8;  // certain
-  unsigned char _pad_0189[1159];
-  unsigned int f0610_ptr;  // certain
+  // 派生块只保留原库偏移 >= 0x614 的字段: 0x04..0x613 属基类 World(宿主 sizeof 1556), 已整段删除.
   unsigned char _pad_0614[4];
   unsigned int f0618_ptr;  // certain
   unsigned char _pad_061c[4];

@@ -32,13 +32,7 @@ public:
   undefined4 getVehicleWorld();  // 0x00d09750
   void setVehicleWorld(VehicleWorld*);  // 0x00d0974c
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned int f0004_u32;  // certain
-  unsigned int f0008_u32;  // certain
-  unsigned int f000c_u32;  // certain
-  unsigned int f0010_u32;  // certain
-  unsigned int f0014_u32;  // certain
-  unsigned int f0018_u32;  // certain
-  unsigned int f001c_u32;  // certain
+  // 派生块只保留原库偏移 >= 0x020 的字段: 0x04..0x01f 属基类 BaseSection(宿主 sizeof 32), 已整段删除.
   unsigned int f0020_u32;  // certain
   unsigned int f0024_u32;  // certain
   unsigned int f0028_ptr;  // certain

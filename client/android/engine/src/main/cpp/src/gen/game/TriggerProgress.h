@@ -18,14 +18,7 @@ public:
   // ---- non-virtual member functions ----
   void setVale(int, int);  // 0x00e47aa0
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[97];
-  unsigned char f0065_u8;  // certain
-  unsigned char _pad_0066[122];
-  unsigned int f00e0_u32;  // certain
-  unsigned char _pad_00e4[48];
-  unsigned int f0114_u32;  // guess
-  unsigned int f0118_u32;  // guess
-  unsigned char _pad_011c[76];
+  // 派生块只保留原库偏移 >= 0x168 的字段: 0x04..0x167 属基类 Ogre::ProgressBarIn3D(宿主 sizeof 360), 已整段删除.
   unsigned int f0168_u32;  // certain
   unsigned int f016c_u32;  // certain
   unsigned int f0170_u32;  // certain

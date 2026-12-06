@@ -41,8 +41,43 @@ physx::Gu::BV32Tree::~BV32Tree()
   release();
 }
 
+// ---- calculateLeafNode @ 0x01568700 ----
+// 原库: 非叶节点(标志位 0 位为 0)才处理; 子区间取 [+0x1c 高位*0x20, (低位/2 + 高位)*0x20),
+//   先数其中直接叶节点数写节点 +0xc, 再对每个子节点递归. 本类非多态, 裸偏移即宿主偏移.
+//   本函数旁证: 同文件 createSOAformatNode 与 exportExtraData 同样把 +0x18 当 BV32Data 数组基址,
+//   +0x1c 当 BV32DataPacked 数组基址 (头文件 +0x18/+0x1c 的命名与本函数冲突, 见报告).
 void physx::Gu::BV32Tree::calculateLeafNode(physx::Gu::BV32Data& p1)
 {
+  unsigned char* const node = reinterpret_cast<unsigned char*>(&p1);
+  const unsigned int flags = *reinterpret_cast<const unsigned int*>(node + 0x1c);
+  if ((flags & 1u) != 0u)
+  {
+    return;
+  }
+  const unsigned int childCount = (flags & 0x7ffu) >> 1;
+  if (childCount == 0u)
+  {
+    *reinterpret_cast<unsigned int*>(node + 0x0c) = 0u;
+    return;
+  }
+  const unsigned int first = flags >> 0xb;
+  unsigned char* const nodes = reinterpret_cast<unsigned char*>(static_cast<uintptr_t>(
+      *reinterpret_cast<const unsigned int*>(reinterpret_cast<unsigned char*>(this) + 0x18)));
+  const unsigned int begin = first * 0x20u;
+  const unsigned int end = (childCount + first) * 0x20u;
+  unsigned int leaves = 0;
+  for (unsigned int offset = begin; offset != end; offset += 0x20u)
+  {
+    if ((*reinterpret_cast<const unsigned int*>(nodes + offset + 0x1c) & 1u) != 0u)
+    {
+      ++leaves;
+    }
+  }
+  *reinterpret_cast<unsigned int*>(node + 0x0c) = leaves;
+  for (unsigned int offset = begin; offset != end; offset += 0x20u)
+  {
+    calculateLeafNode(*reinterpret_cast<physx::Gu::BV32Data*>(nodes + offset));
+  }
 }
 
 void physx::Gu::BV32Tree::createSOAformatNode(physx::Gu::BV32DataPacked&, physx::Gu::BV32Data const&, unsigned int, unsigned int&, unsigned int&)

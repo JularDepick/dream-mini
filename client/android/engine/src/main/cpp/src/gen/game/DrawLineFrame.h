@@ -22,12 +22,6 @@ public:
   void AddPoint(int, int);  // 0x00f7e06c
   void CopyMembers(DrawLineFrame*);  // 0x00f7e0f0
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[36];
-  unsigned char f0028_u8;  // guess
-  unsigned char _pad_0029[3];
-  unsigned int f002c_u32;  // guess
-  unsigned int f0030_u32;  // guess
-  unsigned char _pad_0034[108];
   unsigned int f00a0_u32;  // high
   unsigned int f00a4_u32;  // high
   unsigned int f00a8_u32;  // high

@@ -16,7 +16,6 @@ public:
   ~XMLFanshapeParser();  // no vtable slot seen for the destructor
   virtual undefined4 LoadUIObjectParam(UIObject*, Ogre::XMLNode, bool);  // vt[0]
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[8];  // tail to sizeof
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

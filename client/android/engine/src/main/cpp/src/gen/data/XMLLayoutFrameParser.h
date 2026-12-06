@@ -30,6 +30,7 @@ public:
 struct XMLLayoutFrameParser_layout32
 {
   unsigned int f0000_vfptr;
+  unsigned char _pad_0004[4];
 };
 #pragma pack(pop)
 

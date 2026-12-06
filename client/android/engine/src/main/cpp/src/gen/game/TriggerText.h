@@ -17,11 +17,7 @@ public:
   virtual void update(float);  // vt[29] orig 0x00e46c78
   // ---- non-virtual member functions ----
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[115];
-  unsigned char f0077_u8;  // certain
-  unsigned char _pad_0078[104];
-  unsigned int f00e0_u32;  // certain
-  unsigned char _pad_00e4[204];
+  // 派生块只保留原库偏移 >= 0x1b0 的字段: 0x04..0x1af 属基类 Ogre::TextBoardIn3D(宿主 sizeof 432), 已整段删除.
   unsigned int f01b0_u32;  // certain
   unsigned int f01b4_u32;  // certain
   unsigned int f01b8_u32;  // certain

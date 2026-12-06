@@ -16,6 +16,7 @@ public:
   ~XMLListViewParser();  // no vtable slot seen for the destructor
   virtual undefined4 LoadUIObjectParam(UIObject*, Ogre::XMLNode, bool);  // vt[0]
   // ---- fields (offset / type / confidence), from struct-extract ----
+  unsigned char _pad_000c[4];  // +0x000c..0x000f
 };
 
 // 32-bit target layout: sizeof and every field offset are asserted in the .cpp.

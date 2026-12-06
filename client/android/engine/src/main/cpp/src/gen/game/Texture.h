@@ -81,33 +81,6 @@ public:
   void setMask(char const*);  // 0x00f3f368
   void setUvType(int);  // 0x00f43084
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[16];
-  unsigned int f0014_u32;  // 真字段: 反编译体访问 0x14
-  unsigned char _pad_0018[17];
-  unsigned char f0029_u8;  // high
-  unsigned char _pad_002a[2];
-  unsigned int f002c_u32;  // high
-  unsigned int f0030_u32;  // high
-  unsigned int f0034_u32;  // high
-  unsigned int f0038_u32;  // high
-  unsigned short f003c_u16;  // certain
-  unsigned short f003e_u16;  // certain
-  unsigned short f0040_u16;  // certain
-  unsigned short f0042_u16;  // certain
-  unsigned short f0044_u16;  // certain
-  unsigned short f0046_u16;  // certain
-  unsigned short f0048_u16;  // certain
-  unsigned short f004a_u16;  // certain
-  unsigned short f004c_u16;  // certain
-  unsigned short f004e_u16;  // certain
-  unsigned short f0050_u16;  // certain
-  unsigned short f0052_u16;  // certain
-  unsigned short f0054_u16;  // certain
-  unsigned char _pad_0056[1];
-  // f0057_unknown: width unknown (guess)
-  unsigned char _pad_0057[1];
-  // f0058_unknown: width unknown (guess)
-  unsigned char _pad_0058[72];
   unsigned int f00a0_u32;  // certain
   unsigned int f00a4_u32;  // certain
   unsigned int f00a8_u32;  // certain

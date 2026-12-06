@@ -30,12 +30,6 @@ public:
   void setExternalWorld(WorldManager*, World*);  // 0x009f4784
   void setTempWorld(int, int, int);  // 0x009f4428
   // ---- fields (offset / type / confidence), from struct-extract ----
-  unsigned char _pad_0004[40];
-  unsigned int f002c_u32;  // guess
-  unsigned int f0030_u32;  // guess
-  unsigned int f0034_u32;  // high
-  unsigned int f0038_u32;  // high
-  unsigned char _pad_003c[100];
   unsigned int f00a0_ptr;  // certain
   unsigned int f00a4_u32;  // certain
   unsigned int f00a8_u32;  // certain
