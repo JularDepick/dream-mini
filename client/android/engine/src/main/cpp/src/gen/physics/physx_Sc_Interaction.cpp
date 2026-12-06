@@ -52,8 +52,8 @@ physx::Sc::Interaction::Interaction()
 // +0x14 = 交互类型, +0x15 = 标志字节, +0x16 = 0.
 physx::Sc::Interaction::Interaction(physx::Sc::ActorSim& a, physx::Sc::ActorSim& b, physx::Sc::InteractionType::Enum type, unsigned char flags)
 {
-  *reinterpret_cast<physx::Sc::ActorSim**>((char*)this + 0x00) = &a;
-  *reinterpret_cast<physx::Sc::ActorSim**>((char*)this + 0x04) = &b;
+  physx_rt::ptrSlotSet(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x00), &a);
+  physx_rt::ptrSlotSet(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x04), &b);
   *reinterpret_cast<unsigned char*>((char*)this + 0x14) = static_cast<unsigned char>(type);
   *reinterpret_cast<unsigned char*>((char*)this + 0x15) = flags;
   *reinterpret_cast<unsigned char*>((char*)this + 0x16) = 0;
